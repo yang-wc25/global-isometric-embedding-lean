@@ -1,4 +1,13 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.EquatorialMarkedHomology
+import CriticalEmbedding.Coefficients.NormalDiskLinearization
+import CriticalEmbedding.Coefficients.LocalRelativeHomology
+import CriticalEmbedding.Coefficients.NormalDiskExcision
+import CriticalEmbedding.Coefficients.SingularBarycentricMesh
+import CriticalEmbedding.Coefficients.OriginalPacketRankWindows
+import CriticalEmbedding.Coefficients.OriginalNominatedEquations
+import CriticalEmbedding.Coefficients.OriginalMixedEquations
+import CriticalEmbedding.Coefficients.OriginalProjectiveMarks
 import CriticalEmbedding.Coefficients.ClosedProjectiveIncidence
 import CriticalEmbedding.Coefficients.IncidenceOrientationSystem
 import CriticalEmbedding.Coefficients.MarkedOrientationTransport
@@ -424,4 +433,14 @@ nominated-root equations retained. The complete physical frame now
 reads the actual inner-strength packet from the Endpoint producer;
 its outer mask, inner donor strength and original solved rows remain
 distinct data of the same candidate.
+The same equatorial inclusion induces actual singular homology
+isomorphisms after every marking pullback, naturally over maps of covers.
+Local transverse normal disks now have an explicit pair homotopy from
+the nonlinear map to its derivative and inverse radial maps on relative
+homology. This does not yet identify a global Thom generator or prove
+excision for exceptional-set deletion. The original full packet retains
+its actual stress kernel, rank and bounded local inverses on each chosen
+parameter window. Nominated second roots and moving-root directions
+use the actual held kernel and arbitrary independent four-column
+coefficients; their projective chart dimensions retain the first root.
 -/

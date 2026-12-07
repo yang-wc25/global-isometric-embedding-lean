@@ -1,0 +1,288 @@
+import CriticalEmbedding.Coefficients.OriginalMixedEquations
+
+/-! Marking an actual projective left line and a tangent direction loses
+one dimension at each normalization. Radial changes in the left velocity
+preserve the derivative precisely at an original first root. -/
+noncomputable section
+open Set Bundle Function Manifold GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+
+open Stress NativeStress AngularPolynomial HeldHomotopy ProbeRetraction FrozenNormal EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegister Incidence.MasterGroup
+  Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+
+local notation "E₀" => CriticalEmbedding.E n
+local notation "I₀" => 𝓘(ℝ,E₀)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Freq" => Frequency (n/20)
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+
+variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
+
+local notation "Nrm" => normalSpace (I := I₀) f
+local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
+local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+
+local notation "Ang" => (Fin (n/20) → ℝ)
+local notation "Host" => HeldChartMark E₀ (n/20)
+local notation "Y₀" => StressCoordinateModel n
+local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
+local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "FC" => (Fin (2*n-1) → ℝ)
+local notation "axis" => fundedTorusAxis n
+local notation "layout" => CoupledQuint.measuring pos D.name
+  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "Sols" => solvedScalarFamily layout ds base ε
+
+variable (b : Module.Basis (Fin n) ℝ E₀)
+
+
+local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
+local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "Row" => frameOptionalRow D raw z sf ds b x
+local notation "Read" => originalNominatedRead D raw z sf ds x s b
+local notation "Offset" => originalNominatedOffset x s c b
+local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
+local notation "Mark" => (Ang × Nrm x)
+local notation "FullMark" => (Mark × Pol)
+
+
+local notation "root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "direction" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "output" => originalFourierResidual D raw z sf ds x
+
+private theorem originalValue_differentiable (a : HostCoeffs) (u : Pol) (v ω : Ang) (q : ℝ → Old x)
+    (hq : DifferentiableAt ℝ q 0) :
+    let B i := (energyColumnEquiv (V := Nrm x)).symm (a i)
+    DifferentiableAt ℝ (fun t : ℝ => output B (AngleLift (v+t•ω)) (q t)+
+      angularPolynomialValue c u (AngleLift (v+t•ω)) (q t)) 0 := by
+  intro B
+  let p (t : ℝ) := v+t•ω
+  have hp : ContDiff ℝ ∞ p := by dsimp [p]; fun_prop
+  have poly : ContDiff ℝ ∞ (fun t => angularPolynomialValue c u (AngleLift (p t))) := by
+    apply ContDiff.sum
+    intro j _
+    exact ((realPolynomial_lift_smooth (c j)).comp hp).smul contDiff_const
+  apply DifferentiableAt.add _ ((poly.differentiable (by simp) 0).clm_apply hq)
+  simp only [originalFourierResidual,LinearMap.sum_apply,LinearMap.smulRight_apply]
+  apply DifferentiableAt.fun_sum
+  intro i _
+  have row := (originalMaskedOptional D raw z sf ds x i).differentiableAt.comp 0 hq
+  have mode := (B i).toContinuousLinearMap.contDiff.comp ((integerEnergyValue_lift_smooth z.oldRows i).comp hp)
+  exact row.smul (mode.differentiable (by simp) 0)
+
+theorem originalRoot_rescale {v : Ang} {l : Nrm x} {a : HostCoeffs} {u : Pol} {t : ℝ} (ht : t≠0) :
+    root v (t•l) u a ↔ root v l u a := by
+  constructor
+  · intro h Q hQ
+    exact (mul_eq_zero.mp ((real_inner_smul_left _ _ _).symm.trans (h Q hQ))).resolve_left ht
+  · intro h Q hQ
+    rw [real_inner_smul_left,h Q hQ,mul_zero]
+
+theorem originalDirection_scale_left {v ω : Ang} {l dl : Nrm x} {a : HostCoeffs} {u : Pol} (r : ℝ)
+    (h : direction v ω l dl u a) : direction v ω (r•l) (r•dl) u a := by
+  intro q hq live
+  have zero := (h q hq live).const_mul r
+  convert zero using 1
+  · funext t
+    rw [show r•l+t•(r•dl)=r•(l+t•dl) by rw [smul_add,smul_comm t r],real_inner_smul_left]
+  · simp
+
+theorem originalDirection_scale_velocity {v ω : Ang} {l dl : Nrm x} {a : HostCoeffs} {u : Pol}
+    (r : ℝ) (hr : r≠0) (h : direction v ω l dl u a) : direction v (r•ω) l (r•dl) u a := by
+  intro q hq live
+  let p₀ t := r⁻¹*t
+  let p₁ t := r*t
+  have zp : p₀ 0=0 := mul_zero _
+  have zq : p₁ 0=0 := mul_zero _
+  have dp : HasDerivAt p₀ r⁻¹ 0 := by simpa only [mul_one] using (hasDerivAt_id (0:ℝ)).const_mul r⁻¹
+  have dq : HasDerivAt p₁ r 0 := by simpa only [mul_one] using (hasDerivAt_id (0:ℝ)).const_mul r
+  have hq' : DifferentiableAt ℝ (q ∘ p₀) 0 := (show DifferentiableAt ℝ q (p₀ 0) by rw [zp]; exact hq).comp 0 dp.differentiableAt
+  have old : ∀ᶠ t in 𝓝 (0:ℝ),(q ∘ p₀) t∈(Hold (x,AngleLift (v+t•ω),s)).ker := by
+    have near : Tendsto p₀ (𝓝 0) (𝓝 0) := zp ▸ dp.continuousAt
+    filter_upwards [near live] with t ht
+    simpa only [Function.comp_apply,p₀,smul_smul,show r⁻¹*t*r=t by field_simp <;> ring] using ht
+  have zero := h (q ∘ p₀) hq' old
+  have zero' : HasDerivAt _ (0:ℝ) (p₁ 0) := zq.symm ▸ zero
+  have obs := zero'.comp 0 dq
+  convert obs using 1
+  · funext t
+    dsimp only [Function.comp_def,p₀,p₁]
+    rw [show r⁻¹*(r*t)=t by field_simp]
+    simp only [smul_smul,mul_comm t r]
+  · simp
+
+/-- At a first root the radial part of the left velocity cancels against
+the vanishing original equation. This uses differentiability of the true
+two-frequency sum and the same enlarged polynomial on a moving stress. -/
+theorem originalDirection_add_radial {v ω : Ang} {l dl : Nrm x} {a : HostCoeffs} {u : Pol}
+    (r : ℝ) (hit : root v l u a) (h : direction v ω l dl u a) : direction v ω l (dl+r•l) u a := by
+  intro q hq live
+  let B i := (energyColumnEquiv (V := Nrm x)).symm (a i)
+  let V (t : ℝ) := output B (AngleLift (v+t•ω)) (q t)+angularPolynomialValue c u (AngleLift (v+t•ω)) (q t)
+  have dv : DifferentiableAt ℝ V 0 := originalValue_differentiable D raw z sf ds x c a u v ω q hq
+  let H t := inner ℝ l (V t)
+  have dH : DifferentiableAt ℝ H 0 := differentiableAt_const.inner ℝ dv
+  have q0 : q 0∈(Hold (x,AngleLift v,s)).ker := by simpa only [zero_smul,add_zero] using live.self_of_nhds
+  have z₀ : H 0=0 := by simpa only [H,V,zero_smul,add_zero] using hit (q 0) q0
+  have extra : HasDerivAt (fun t : ℝ => (t*r)*H t) 0 0 := by
+    simpa only [z₀,zero_mul,mul_zero,add_zero] using (((hasDerivAt_id (0:ℝ)).mul_const r).mul dH.hasDerivAt)
+  have sum := (h q hq live).add extra
+  convert sum using 1
+  · funext t
+    change inner ℝ (l+t•(dl+r•l)) (V t)=inner ℝ (l+t•dl) (V t)+(t*r)*H t
+    rw [smul_add,← add_assoc,inner_add_left,smul_smul,real_inner_smul_left]
+  · simp
+
+/-- A zero angular velocity supplies a second genuine annihilating line at
+the same angle if its left part is nonradial. -/
+theorem originalDirection_pure_left {v : Ang} {l dl : Nrm x} {a : HostCoeffs} {u : Pol}
+    (dir : direction v 0 l dl u a) : root v dl u a := by
+  intro Q hQ
+  let B i := (energyColumnEquiv (V := Nrm x)).symm (a i)
+  let V := output B (AngleLift v) Q+angularPolynomialValue c u (AngleLift v) Q
+  have live : ∀ᶠ t in 𝓝 (0:ℝ),Q∈(Hold (x,AngleLift (v+t•(0:Ang)),s)).ker :=
+    Filter.Eventually.of_forall fun _ => by simpa only [smul_zero,add_zero] using hQ
+  have zero := dir (fun _ => Q) differentiableAt_const live
+  have dl' : HasDerivAt (fun t : ℝ => l+t•dl) dl 0 := by
+    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const dl).const_add l
+  have hd := dl'.inner ℝ (hasDerivAt_const (0:ℝ) V)
+  have he : HasDerivAt (fun t : ℝ => inner ℝ (l+t•dl) V) 0 0 := by simpa only [V,smul_zero,add_zero] using zero
+  simpa only [zero_smul,add_zero,inner_zero_right,zero_add] using hd.unique he
+
+section Pivot
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {h : ℕ}
+
+def projectiveLeftChart (b : Module.Basis (Fin h) ℝ V) (j : Fin h) (u : PencilWitnessCoordinates j) : V :=
+  b.equivFun.symm (normalizedPencilCoefficients j u)
+
+def projectiveLeftVelocity (b : Module.Basis (Fin h) ℝ V) (j : Fin h) (u : PencilWitnessCoordinates j) : V :=
+  b.equivFun.symm (fun i => if hi : i=j then 0 else u ⟨i,hi⟩)
+
+theorem projectiveLeftChart_smooth (b : Module.Basis (Fin h) ℝ V) (j : Fin h) :
+    ContDiff ℝ ∞ (projectiveLeftChart b j) :=
+  b.equivFun.symm.toLinearMap.toContinuousLinearMap.contDiff.comp (contDiff_normalizedPencilCoefficients j)
+
+theorem projectiveLeftVelocity_smooth (b : Module.Basis (Fin h) ℝ V) (j : Fin h) :
+    ContDiff ℝ ∞ (projectiveLeftVelocity b j) := by
+  apply b.equivFun.symm.toLinearMap.toContinuousLinearMap.contDiff.comp
+  apply contDiff_pi.mpr
+  intro k
+  by_cases eq : k=j
+  · simp only [dif_pos eq]
+    exact contDiff_const
+  · simp only [dif_neg eq]
+    exact contDiff_apply ℝ _ ⟨k,eq⟩
+
+theorem projectiveLeftChart_coeff (b : Module.Basis (Fin h) ℝ V) (j : Fin h) (u : PencilWitnessCoordinates j) :
+    b.equivFun (projectiveLeftChart b j u) j=1 := by
+  simp [projectiveLeftChart,normalizedPencilCoefficients]
+
+theorem projectiveLeftVelocity_coeff (b : Module.Basis (Fin h) ℝ V) (j : Fin h) (u : PencilWitnessCoordinates j) :
+    b.equivFun (projectiveLeftVelocity b j u) j=0 := by simp [projectiveLeftVelocity]
+
+theorem exists_projectiveLeftChart (b : Module.Basis (Fin h) ℝ V) {l : V} (hl : l≠0) :
+    ∃ (j : Fin h) (u : PencilWitnessCoordinates j) (c : ℝ),c≠0 ∧ projectiveLeftChart b j u=c•l := by
+  have live : ∃ j,b.equivFun l j≠0 := by
+    by_contra! hz
+    exact hl (b.equivFun.injective (by ext i; simpa using hz i))
+  obtain ⟨j,hj⟩ := live
+  let c := (b.equivFun l j)⁻¹
+  let t := b.equivFun (c•l)
+  have hon : t j=1 := by simp [t,c,hj]
+  exact ⟨j,fun i => t i,c,inv_ne_zero hj,
+    (congrArg b.equivFun.symm (normalizedPencilCoefficients_represents j t hon)).trans (b.equivFun.symm_apply_apply _)⟩
+
+theorem exists_projectiveLeftVelocity (b : Module.Basis (Fin h) ℝ V) (j : Fin h) (u : PencilWitnessCoordinates j) (dl : V) :
+    ∃ (v : PencilWitnessCoordinates j) (c : ℝ),projectiveLeftVelocity b j v=dl+c•projectiveLeftChart b j u := by
+  let c := -b.equivFun dl j
+  let v := dl+c•projectiveLeftChart b j u
+  have hz : b.equivFun v j=0 := by
+    simp [v,c,projectiveLeftChart_coeff]
+  refine ⟨fun i => b.equivFun v i,c,?_⟩
+  apply b.equivFun.injective
+  ext i
+  by_cases hi : i=j
+  · subst i
+    rw [projectiveLeftVelocity_coeff]
+    exact hz.symm
+  · simp [projectiveLeftVelocity,hi,v]
+
+end Pivot
+
+/-- An arbitrary nonzero angular velocity and left representative are
+carried into pivot coordinates for both the projective mark and its
+projective tangent. The selected polynomial and the original fiber
+remain fixed while all three harmless changes of representatives occur. -/
+theorem originalDirection_projective_chart {h : ℕ} (basis : Module.Basis (Fin h) ℝ (Nrm x))
+    {v ω : Ang} {l dl : Nrm x} {a : HostCoeffs} {u : Pol} (hl : l≠0) (hω : ω≠0)
+    (hit : root v l u a) (sing : direction v ω l dl u a) :
+    ∃ (j : Fin h) (k : Fin (n/20)) (L dL : PencilWitnessCoordinates j) (ω' : PencilWitnessCoordinates k)
+      (leftScale speedScale : ℝ),leftScale≠0 ∧ speedScale≠0 ∧ projectiveLeftChart basis j L=leftScale•l ∧
+      normalizedPencilCoefficients k ω'=speedScale•ω ∧ root v (projectiveLeftChart basis j L) u a ∧
+      direction v (normalizedPencilCoefficients k ω') (projectiveLeftChart basis j L) (projectiveLeftVelocity basis j dL) u a := by
+  obtain ⟨j,L,scale,hc,hL⟩ := exists_projectiveLeftChart basis hl
+  have live : ∃ k,ω k≠0 := by by_contra! h; exact hω (funext h)
+  obtain ⟨k,hk⟩ := live
+  let e := (ω k)⁻¹
+  let ω' := e•ω
+  have he : e≠0 := inv_ne_zero hk
+  have ω₀ : ω' k=1 := by simp [ω',e,hk]
+  have wEq := normalizedPencilCoefficients_represents k ω' ω₀
+  have center := (originalRoot_rescale D raw z m ρ sf θ d ds δ C code ε x s c hc).mpr hit
+  have atLeft := originalDirection_scale_left D raw z m ρ sf θ d ds δ C code ε x s c scale sing
+  have atSpeed := originalDirection_scale_velocity D raw z m ρ sf θ d ds δ C code ε x s c e he atLeft
+  rw [← hL] at center atSpeed
+  obtain ⟨dL,α,dEq⟩ := exists_projectiveLeftVelocity basis j L (e•(scale•dl))
+  refine ⟨j,k,L,dL,fun i => ω' i,scale,e,hc,he,hL,wEq,center,?_⟩
+  rw [wEq,dEq]
+  exact originalDirection_add_radial D raw z m ρ sf θ d ds δ C code ε x s c α center atSpeed
+
+/-- The three charts pay respectively 2m, 2p+h−1 and 2m−1 marking
+coordinates. The products may include an arbitrary polynomial space U. -/
+theorem original_exceptional_mark_dimensions {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
+    {p h : ℕ} (j j' : Fin h) (k : Fin p) :
+    let m := p+(h-1)
+    Module.finrank ℝ (U × (((Fin p → ℝ) × PencilWitnessCoordinates j) × ((Fin p → ℝ) × PencilWitnessCoordinates j')))=
+      Module.finrank ℝ U+2*m ∧
+    Module.finrank ℝ (U × (((Fin p → ℝ) × (Fin p → ℝ)) × PencilWitnessCoordinates j))=Module.finrank ℝ U+2*p+(h-1) ∧
+    Module.finrank ℝ (U × (((Fin p → ℝ) × PencilWitnessCoordinates j) × (PencilWitnessCoordinates k × PencilWitnessCoordinates j)))+1=
+      Module.finrank ℝ U+2*m := by
+  intro m
+  simp only [Module.finrank_prod,Module.finrank_fin_fun,pencilWitnessCoordinates_finrank]
+  have hp := k.isLt
+  dsimp only [m]
+  omega
+
+#print axioms originalDirection_projective_chart
+#print axioms originalDirection_pure_left
+end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

@@ -206,7 +206,7 @@ all real angle lifts, without selecting discontinuous representatives. -/
 theorem character_lift_smooth (k : Frequency p) :
     ContDiff ℝ ∞ (fun v : Fin p → ℝ => character k (fun j => (v j : Real.Angle))) := by
   simp only [character,ContinuousMap.coe_mk,angleFourier_coe]
-  apply ContDiff.prod
+  apply contDiff_prod
   intro i _
   have coordinate : ContDiff ℝ ∞ (fun v : Fin p → ℝ => (v i : ℂ)) :=
     Complex.ofRealCLM.contDiff.comp (contDiff_apply ℝ _ i)
