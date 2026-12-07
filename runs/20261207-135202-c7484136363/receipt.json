@@ -1,0 +1,63 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T13:52:32Z",
+  "commit_sha": "5610d3ec14df4bf1b539945d308dba47b133eb75",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.PolynomialMomentSampling"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.centered_moments_positive",
+    "CriticalEmbedding.Endpoint.centered_augmented_moments_surjective",
+    "CriticalEmbedding.Endpoint.exists_fixed_positive_moment_strata",
+    "CriticalEmbedding.Endpoint.polynomialMoments_faithful",
+    "CriticalEmbedding.Endpoint.PositiveMomentRule.totalDegree_exact",
+    "CriticalEmbedding.Endpoint.exists_fixed_polynomial_spectral_rule",
+    "CriticalEmbedding.Endpoint.exists_fixed_polynomial_strata"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/PolynomialMomentSampling.lean": {
+      "bytes": 20424,
+      "git_blob_sha": "5b77bf1b11a9c2691310b549227b09a089dcc7cb"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.PolynomialMomentSampling",
+      "exit_code": 1,
+      "duration_sec": 8.74,
+      "output_bytes": 79750
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 32.27
+}
