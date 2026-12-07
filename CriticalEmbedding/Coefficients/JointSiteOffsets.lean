@@ -27,7 +27,17 @@ private theorem offsetCoordinates_smooth (p q : ℕ) : ContDiff ℝ ∞ (jointPa
   apply contDiff_pi.mpr
   intro i
   obtain ⟨a,rfl⟩ := finSumFinEquiv.surjective i
-  cases a <;> simp only [jointParameterCoordinates_apply,Sum.elim_inl,Sum.elim_inr] <;> fun_prop
+  rcases a with i | i
+  · have eq : (fun z : (Fin p → ℝ) × (Fin q → ℝ) =>
+        jointParameterCoordinates p q z (finSumFinEquiv (Sum.inl i))) = (fun z => z.1 i) :=
+      funext fun z => jointParameterCoordinates_apply z.1 z.2 (Sum.inl i)
+    rw [eq]
+    fun_prop
+  · have eq : (fun z : (Fin p → ℝ) × (Fin q → ℝ) =>
+        jointParameterCoordinates p q z (finSumFinEquiv (Sum.inr i))) = (fun z => z.2 i) :=
+      funext fun z => jointParameterCoordinates_apply z.1 z.2 (Sum.inr i)
+    rw [eq]
+    fun_prop
 
 theorem tieDifferences_kernel_dimension (e : Fin (d+1) ↪ Fin q) :
     Module.finrank ℝ (tieDifferences e).ker + d = q := by
@@ -62,6 +72,8 @@ theorem short_list_tie_projection_null
     have hF : ContDiffOn ℝ ∞ (F j) (O j) := by
       apply contDiffOn_pi.mpr
       intro a
+      change ContDiffOn ℝ ∞ (fun z : Z j =>
+        ∑ i, read (pi j z) a i * normalizedPencilCoefficients j z.2.2.1 i) (O j)
       apply ContDiffOn.sum
       intro i _
       exact (contDiffOn_pi.mp (contDiffOn_pi.mp hr' a) i).mul (contDiff_pi.mp hnorm i).contDiffOn
@@ -74,7 +86,8 @@ theorem short_list_tie_projection_null
     have hPi : (z.1,z.2.1) ∈ U := hz.1
     have hread := (hr.contDiffAt (hU.mem_nhds hPi)).differentiableAt (by simp)
     have hslice : DifferentiableAt ℝ (fun r => read (r,z.2.1)) z.1 :=
-      hread.comp _ (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2.1).differentiableAt
+      DifferentiableAt.comp (g := read) (f := fun r => (r,z.2.1)) z.1 hread
+        (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2.1).differentiableAt
     have hfull := ((hF.contDiffAt (ho.mem_nhds hz.1)).differentiableAt (by simp)).hasFDerivAt
     let u := normalizedPencilCoefficients j z.2.2.1
     let R := kernelRead (n := n) u
@@ -83,7 +96,10 @@ theorem short_list_tie_projection_null
     have hfix : (fun r => F j (r,z.2)) = (fun r => R (read (r,z.2.1))) := funext fun _ =>
       (kernelRead_apply _ _).symm
     change fderiv ℝ (fun r => F j (r,z.2)) z.1 = _ at fix
-    rw [hfix,(R.hasFDerivAt.comp z.1 hslice.hasFDerivAt).fderiv] at fix
+    have hder : fderiv ℝ (fun r => R (read (r,z.2.1))) z.1 =
+        R.comp (fderiv ℝ (fun r => read (r,z.2.1)) z.1) :=
+      (R.hasFDerivAt.comp z.1 hslice.hasFDerivAt).fderiv
+    rw [hfix,hder] at fix
     have hs : Surjective (fderiv ℝ (F j) z) := by
       intro y
       obtain ⟨r,hr⟩ := (hR.comp (hsub _ hPi)) y
@@ -126,10 +142,12 @@ theorem ae_offsets_avoid_short_ties
   have hnull := measure_iUnion_null (fun s => measure_iUnion_null (fun i => measure_iUnion_null (hbad s i)))
   have hpair := (measurePreserving_jointParameterCoordinates p q).quasiMeasurePreserving.ae
     (measure_eq_zero_iff_ae_notMem.mp hnull)
-  apply Measure.ae_ae_of_ae_prod
-  filter_upwards [hpair] with z hz
+  have slices := Measure.ae_ae_of_ae_prod (p := fun z =>
+    jointParameterCoordinates p q z ∉ ⋃ s, ⋃ i, ⋃ e, bad s i e) hpair
+  filter_upwards [slices] with r hr
+  filter_upwards [hr] with a ha
   rintro x hx ⟨s,i,hi⟩ e he
-  exact hz (mem_iUnion.mpr ⟨s,mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨e,z,⟨x,hx,hi,he⟩,rfl⟩⟩⟩)
+  exact ha (mem_iUnion.mpr ⟨s,mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨e,(r,a),⟨x,hx,hi,he⟩,rfl⟩⟩⟩)
 
 section CountablePrograms
 
@@ -214,8 +232,9 @@ theorem ae_affine_registered_colored_sites {K : ℕ}
     (contMDiffOn_extChartAt_symm c.val).comp contDiff_snd.contMDiff.contMDiffOn (fun _ hx => hx.2)
   have hP (c : atlas.centers) : ShortListRegular (V c) (P c) K :=
     RegisteredShort.affine_short_lists_regular w hw oL oR e atlas coords f₀ hf b names c.val
-  have hfine := ae_short_incidence_has_colored_sites I p n q d K (fun _ : atlas.centers => v) V hV P hP mark hm
-    (by have he : Module.finrank ℝ E = n := by simpa using Module.finrank_eq_card_basis b; omega)
+  have he : Module.finrank ℝ E = n := by simpa using Module.finrank_eq_card_basis b
+  have hdim : Module.finrank ℝ E + (K-1) < n+d := by omega
+  have hfine := ae_short_incidence_has_colored_sites I p n q d K (fun _ : atlas.centers => v) V hV P hP mark hm hdim
   filter_upwards [hfine] with r hr
   intro Z hZ hcovered
   apply hr Z hZ

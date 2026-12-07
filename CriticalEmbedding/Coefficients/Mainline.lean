@@ -1,4 +1,15 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.OriginalPulsePacketElection
+import CriticalEmbedding.Coefficients.OriginalInstalledFrameRows
+import CriticalEmbedding.Coefficients.SimpleRootNeighborhood
+import CriticalEmbedding.Coefficients.CompactProjectiveRoots
+import CriticalEmbedding.Coefficients.OpenRegularRoots
+import CriticalEmbedding.Coefficients.NominatedRootVariation
+import CriticalEmbedding.Coefficients.NonpolarCoefficientHomotopy
+import CriticalEmbedding.Coefficients.ProjectiveEquatorialIncidence
+import CriticalEmbedding.Coefficients.NativeEquatorialFibers
+import CriticalEmbedding.Coefficients.IncidenceNormalQuotient
+import CriticalEmbedding.Coefficients.NativeIncidenceNormal
 import CriticalEmbedding.Coefficients.AbsoluteComplexRank
 import CriticalEmbedding.Coefficients.AffineFundedStallElection
 import CriticalEmbedding.Coefficients.AffineMetricIncidence
@@ -380,4 +391,18 @@ kernel curves. Small translations make finite tests regular, and a
 cutoff preserves fixed boundary neighborhoods lying in the good set.
 These relative tests do not supply the remaining global comparison
 and elimination of the enlarged angular polynomial endpoint.
+The actual pulse packet now matches the measured paid-slot model and
+reader, with one original positive coupling and the full held operator.
+The set of parameters having only a unique simple projective root is
+open; a compact boundary inside that set can be fixed on a neighborhood
+during a small smooth translation. Root-preserving coefficient sphere
+tangents retain the measured second-root and mixed-derivative ranks.
+The nonpolar incidence has a strong equatorial deformation over its
+unchanged marking space, and the original enlarged endpoint is root-free.
+The actual parameter and mark derivatives identify the normal quotient
+with the equation space modulo its mark image. Their sole radial kernel
+gives exactly n+1-floor(n/20) normal dimensions; transverse parameter
+slices induce the identity on this displayed equation quotient.
+These constructions retain the pending deletion, Thom and relative
+homotopy comparison steps needed to remove the added polynomial.
 -/

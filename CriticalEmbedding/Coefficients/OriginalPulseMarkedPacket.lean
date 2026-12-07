@@ -213,6 +213,7 @@ variable (ordinaryRatio : Fin D.beforePulse → ℝ) (pulseRatio terminalRatio :
 local notation "debit₀" => originalHistoryDebit D raw z m ρ sf θ d ds ε δ C code strength weight
   cols F ordinaryRatio pulseRatio terminalRatio
 
+include valid doors in
 /-- Both coefficients entering the debit at the pulse stage are read
 from the same physical recipe and the same angular curve. -/
 theorem originalHistoryDebit_pulse (x : M) :
@@ -350,6 +351,7 @@ theorem graphPulse_installedAcceleration (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ)
 
 end HeightGraph
 
+include seed in
 /-- Four weak material fields and a smooth partition on the actual
 horizontal reference. The nonzero column patches cover the whole
 source by the exact coefficient energy identity. Only the weighted

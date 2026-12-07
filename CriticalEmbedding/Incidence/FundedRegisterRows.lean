@@ -205,7 +205,7 @@ abbrev FullVertex (O G Q T : Type*) := O ⊕ (Fin 2 × Vertices G Q T)
 
 abbrev FullName (N Q T : Type*) := N ⊕ (Fin 2 × PaidName Q T)
 
-private def bankVertex {O : Type*} (a : Fin 2) (s : Vertices G Q T) : FullVertex O G Q T := .inr (a,s)
+def bankVertex {O : Type*} (a : Fin 2) (s : Vertices G Q T) : FullVertex O G Q T := .inr (a,s)
 
 /-- A funded name in its own register before material substitution. -/
 def paidFirst (A : Layout G Q T) : PaidName Q T → Vertices G Q T → ℝ :=

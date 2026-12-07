@@ -105,7 +105,7 @@ theorem bank_principal [Fintype N] [Fintype O] [Fintype Q] [Fintype T]
   let angles : Fin 2 → Fin (m+12) → ℝ := 0
   let receive := fun _ : Fin q => (0 : Fin 2)
   have h := tableFormal_principal layout enabled old fallback name receive (fun _ => 1) 0 0 C code angles angles t a ha
-  simpa [bankBlock,tableFormal,combination,C,angles] using h
+  simpa [bankBlock,bankVertex,tableFormal,combination,C,angles] using h
 
 /-- A register occupied by the common first-kernel vector has a second
 occupied block. This step uses actual material column independence on
@@ -135,7 +135,8 @@ theorem occupied_bank_square [Fintype O] [Fintype V] (D : Matrix (TableVertex O 
       · exact h j (fun htag => hj ⟨hz,htag⟩)
       · exact hPu.2 j hz
     rw [hb a ha] at hker
-    exact hi (congrFun (Submodule.mem_bot.mp hker) (.inr (a,i)))
+    have hzero : u = 0 := (Submodule.mem_bot ℝ).mp hker
+    exact hi (congrFun hzero (Sum.inr (a,i)))
   obtain ⟨k,hk,huk⟩ := other
   obtain ⟨c,hc,_⟩ := opposite_scales tag diag hi huk (fun h => hk h.symm)
   have hcw (j : V) : w (.inr (a,j)) = c*u (.inr (a,j)) := hc _ rfl
@@ -196,14 +197,17 @@ theorem short_list_of_first_null [Fintype I] (e : Fin v ≃ I) (P : Matrix (Fin 
     rw [hc,add_zero,ht] at hsplit
     change (∑ i, M a i * z i) = 0
     simp_rw [entry]
-    exact (order.sum_comp (fun j : S => f j.val)).trans hsplit
+    let total (inst : Fintype S) : ℝ :=
+      (@Finset.univ S inst).sum (fun j => f j.val)
+    have same (a b : Fintype S) : total a = total b := congrArg total (Subsingleton.elim a b)
+    exact (order.sum_comp (fun j : S => f j.val)).trans ((same _ _).trans hsplit)
   change S.card ≤ K at hK
   refine ⟨⟨S.card,Nat.lt_succ_of_le hK⟩,ix,?_⟩
   change M.rank < S.card
   by_contra! hr
   have hr' : M.rank = Fintype.card (Fin S.card) := le_antisymm M.rank_le_card_width (by simpa using hr)
   have hinj : Function.Injective M.mulVec := Matrix.mulVec_injective_iff.mpr <|
-    linearIndependent_iff_card_eq_finrank_span.mpr (by rw [← Matrix.rank_eq_finrank_span_cols,hr'])
+    linearIndependent_iff_card_eq_finrank_span.mpr (by rw [Set.finrank,← Matrix.rank_eq_finrank_span_cols,hr'])
   exact hz (hinj (null.trans (by simp)))
 
 section OldDegree
@@ -321,7 +325,7 @@ theorem funded_first_null (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled 
     let D := combination B t
     combination (actualRows P B) t = 0 → D.rank ≤ 2 →
     Module.finrank ℝ (Funded.supportedFirstKernel P (columnSet D)) ≤ 1 →
-    (∀ a, enabled a → LinearIndependent ℝ (fun j : columnSet D ∩ {i | tag i = some a} => P.col j.val)) →
+    (∀ a, enabled a → LinearIndependent ℝ (fun j : {i // i ∈ columnSet D ∧ tag i = some a} => P.col j.val)) →
     ∃ u w, D = Funded.symProduct u w ∧ IsShortNull P (2*(Δ+1)+10) u := by
   intro B D hnull hr hk hbank
   have hfaith := fullTable_faithful layout enabled c hc name
@@ -361,7 +365,7 @@ theorem funded_short_witness (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabl
     let D := combination B t
     combination (actualRows P B) t = 0 → D.rank ≤ 2 →
     Module.finrank ℝ (Funded.supportedFirstKernel P (columnSet D)) ≤ 1 →
-    (∀ a, enabled a → LinearIndependent ℝ (fun j : columnSet D ∩ {i | tag i = some a} => P.col j.val)) →
+    (∀ a, enabled a → LinearIndependent ℝ (fun j : {i // i ∈ columnSet D ∧ tag i = some a} => P.col j.val)) →
     JointDetector.ShortWitness (siteColorBound Δ) (fun a j => P a (e j)) := by
   intro B D hnull hr hk hb
   obtain ⟨u,_,_,hu,hs,hPu⟩ := funded_first_null layout enabled c hc name P hL hA t ht hnull hr hk hb

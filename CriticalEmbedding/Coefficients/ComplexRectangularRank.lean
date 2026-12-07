@@ -126,8 +126,9 @@ theorem registerCoefficientMatrix_mul {n : ℕ}
     registerSynthesis oL oR oU left right raw i j
   rw [Fintype.sum_sum_type,Fintype.sum_sum_type,Fintype.sum_sum_type]
   rcases i with i | (i | (i | i)) <;>
-    simp [registerCoefficientMatrix,registerSynthesis,Sum.elim_inl,Sum.elim_inr,Matrix.add_apply,
-      Matrix.mul_apply,Pi.single_apply,add_assoc]
+    simp only [registerSynthesis, Sum.elim_inl, Sum.elim_inr] <;>
+    simp [registerCoefficientMatrix, Sum.elim_inl, Sum.elim_inr, Matrix.add_apply,
+      Matrix.mul_apply, Pi.single_apply, add_assoc]
 
 end RegisterMatrix
 
@@ -205,9 +206,10 @@ theorem contDiff_complexGraph {n a d : ℕ} (e : (Fin a ⊕ Fin d) ≃ Fin n) :
     simp only [materialGraphPlane,Matrix.submatrix_apply,Equiv.symm_apply_apply,id_eq,Matrix.fromCols_apply_inl]
     exact contDiff_const
   | inr j =>
-    simpa only [materialGraphPlane,Matrix.submatrix_apply,Equiv.symm_apply_apply,id_eq,Matrix.fromCols_apply_inr]
-      using (contDiff_apply ℂ (fun _ : Fin d => ℂ) j).comp
-        (contDiff_apply ℂ (fun _ : Fin a => Fin d → ℂ) s)
+    simpa only [materialGraphPlane, Matrix.submatrix_apply, Equiv.symm_apply_apply, id_eq,
+      Matrix.fromCols_apply_inr, Matrix.of_apply, Function.comp_def] using!
+      (contDiff_pi.mp (contDiff_pi.mp
+        (contDiff_id : ContDiff ℂ ∞ (id : (Fin a → Fin d → ℂ) → (Fin a → Fin d → ℂ))) s) j)
 
 theorem contDiff_complexSparseRows (star : Fin v → Finset (Fin v))
     (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i) :
@@ -317,6 +319,62 @@ def complexRegisteredMaterialColumns
   let P := Matrix.of fun j b => realCoefficientSlice q x (idx (j,b))
   (C*P).transpose.submatrix id ord
 
+private theorem complexLinearFamily_projection_null
+    {M F : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M] [NormedSpace ℂ M]
+    [IsScalarTower ℝ ℂ M] [FiniteDimensional ℝ M]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace ℂ F]
+    [IsScalarTower ℝ ℂ F] [FiniteDimensional ℝ F] [FiniteDimensional ℂ F]
+    (W : Set ((Fin p → ℝ) × X)) (hW : IsOpen W)
+    (raw : (Fin p → ℝ) × X → Fin q → ℝ) (hs : ContDiffOn ℝ ∞ raw W)
+    (hsub : ∀ w ∈ W, Function.Surjective (fderiv ℝ (fun t => raw (t,w.2)) w.1))
+    (G : M → (Fin q → ℂ) →L[ℂ] F)
+    (hG : ContDiff ℂ ∞ (fun z : M × (Fin q → ℂ) => G z.1 z.2))
+    (R : Set ((Fin p → ℝ) × (X × M)))
+    (hR : ∀ y ∈ R, (y.1,y.2.1) ∈ W ∧ G y.2.2 (realCoefficientSlice q (raw (y.1,y.2.1))) = 0)
+    (honto : ∀ y ∈ R, Function.Surjective (G y.2.2))
+    (hdim : Module.finrank ℝ (X × M) < Module.finrank ℂ F) :
+    volume (Prod.fst '' R) = 0 := by
+  let Z := (Fin p → ℝ) × (X × M)
+  let π := fun y : Z => (y.1,y.2.1)
+  let V := π ⁻¹' W
+  let m := fun y : Z => y.2.2
+  let g := fun z : M × (Fin q → ℂ) => G z.1 z.2
+  have hπ : ContDiff ℝ ∞ π := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
+  have hr : ContDiffOn ℝ ∞ (raw ∘ π) V :=
+    hs.comp hπ.contDiffOn (show MapsTo π V W from fun _ hy => hy)
+  have hm : ContDiff ℝ ∞ m := contDiff_snd.comp contDiff_snd
+  have hc : ContDiffOn ℝ ∞ ((realCoefficientSlice q) ∘ (raw ∘ π)) V :=
+    (realCoefficientSlice q).contDiff.comp_contDiffOn hr
+  let pair := fun y : Z => (m y, realCoefficientSlice q (raw (π y)))
+  have hpair : ContDiffOn ℝ ∞ pair V := hm.contDiffOn.prodMk hc
+  have hreal : ContDiff ℝ ∞ g := hG.restrict_scalars ℝ
+  have hread : ContDiffOn ℝ ∞ (g ∘ pair) V := hreal.comp_contDiffOn hpair
+  apply complexMarked_realParameter_projection_null (F := F) V (hW.preimage hπ.continuous)
+    (raw ∘ π) hr (fun z : X × M => (G z.2 : (Fin q → ℂ) → F)) hread R hR
+  · exact fun y hy => hsub (π y) (hR y hy).1
+  · exact fun y _ => (G y.2.2).differentiableAt
+  · intro y hy
+    rw [(G y.2.2).fderiv, LinearMap.range_eq_top.mpr (honto y hy), finrank_top]
+    exact hdim
+
+private theorem complexNineMarks_dimension {r : ℕ}
+    (C₀ : ℕ) (hn : (nineGraph_realBudget C₀).choose ≤ n) (ha : a ≤ n) (ha' : n-2 ≤ a)
+    (Δ : ℕ) (hΔ : Δ ≤ C₀*(Nat.sqrt n+1)) (star : Fin v → Finset (Fin v))
+    (hdegree : ∀ j, (star j).card ≤ Δ+1) (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i)
+    (hr : r ≤ 10000) (hX : Module.finrank ℝ X ≤ n+n/20+C₀*(Nat.sqrt n+1)) :
+    Module.finrank ℝ (X × ComplexNineMarks n a star i z) < Module.finrank ℂ (Fin a → Fin 9 → ℂ) := by
+  have hmark := complexPlaneWitness_realDimension (a := a) (d := n-a) star i z Δ hdegree
+  have matdim (u v : ℕ) : Module.finrank ℂ (Fin u → Fin v → ℂ) = u*v := by
+    rw [Module.finrank_pi_fintype]
+    simp [Module.finrank_fin_fun]
+  have hker : Module.finrank ℝ (Fin 9 → Fin (r-9) → ℂ) = 2*(9*(r-9)) := by
+    rw [finrank_real_of_complex, matdim]
+  have hfee := (nineGraph_realBudget C₀).choose_spec n hn a ha ha' Δ hΔ r hr
+  unfold ComplexNineMarks
+  rw [Module.finrank_prod, Module.finrank_prod, Module.finrank_prod, hker, matdim]
+  rw [Module.finrank_prod] at hmark
+  omega
+
 /-- For one real raw family, eliminate the simultaneous choice of all
 complex material planes and all homogeneous sparse witnesses of bounded
 formal ranks 17..10000. No complex-to-real dimension doubling of the
@@ -356,56 +414,19 @@ theorem allComplexPlanes_boundedSparse_projection_null
       (j : Fin 9 ↪ Fin r.val.val) : volume (Prod.fst '' bad r s i z j) = 0 := by
     let r₀ := r.val.val
     have hr : r₀ ≤ 10000 := by have := r.val.isLt; dsimp [r₀]; omega
-    let M := ComplexNineMarks n a star i z
-    let Z := (Fin p → ℝ) × (X × M)
-    let π := fun y : Z => (y.1,y.2.1)
-    let V := π ⁻¹' W
     let e := (completeFirstPivot s).choose
     let f := (completeFirstPivot j).choose
-    let G := fun y : X × M => (complexNineNormal idx ord C e f star i z y.2 : (Fin q → ℂ) → Fin a → Fin 9 → ℂ)
-    have hπ : ContDiff ℝ ∞ π := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
-    have hraw := hs.comp hπ.contDiffOn (show MapsTo π V W from fun _ hx => hx)
-    have hm : ContDiff ℝ ∞ (fun y : Z => y.2.2) := contDiff_snd.comp contDiff_snd
-    have hG : ContDiffOn ℝ ∞ (fun y : Z => G y.2 (realCoefficientSlice q (raw (π y)))) V :=
-      ((contDiff_complexNineNormal idx ord C e f star i z).restrict_scalars ℝ).comp_contDiffOn
-        (hm.contDiffOn.prodMk ((realCoefficientSlice q).contDiff.comp_contDiffOn hraw))
-    apply complexMarked_realParameter_projection_null V (hW.preimage hπ.continuous) (raw ∘ π)
-      hraw G hG (bad r s i z j)
-    · intro y hy
-      exact ⟨hy.1,hy.2.2⟩
-    · intro y hy
-      exact hsub (π y) hy.1
-    · intro y _
-      exact (complexNineNormal idx ord C e f star i z y.2.2).differentiableAt
+    let G := complexNineNormal idx ord C e f star i z
+    have hG : ContDiff ℂ ∞ (fun w : ComplexNineMarks n a star i z × (Fin q → ℂ) => G w.1 w.2) :=
+      contDiff_complexNineNormal idx ord C e f star i z
+    apply complexLinearFamily_projection_null W hW raw hs hsub G hG (bad r s i z j)
+    · exact fun _ hy => ⟨hy.1,hy.2.2⟩
     · intro y hy
       have hsize := (sparseStarUnion_card star i ord Δ hdegree).trans (Nat.mul_le_mul_right (Δ+1) hr)
       obtain ⟨ho,hl,hrg⟩ := hranks _ hsize
-      have hsur := registeredComplexNineNormal_surjective idx ord e f star i z y.2.2
+      exact registeredComplexNineNormal_surjective idx ord e f star i z y.2.2
         oL oR old left right hy.2.1 ho hl hrg
-      have hD := (complexNineNormal idx ord C e f star i z y.2.2).fderiv
-        (x := realCoefficientSlice q (raw (π y)))
-      change Module.finrank ℝ (X × M) < Module.finrank ℂ (LinearMap.range
-        (fderiv ℂ (fun t => complexNineNormal idx ord C e f star i z y.2.2 t) _).toLinearMap)
-      rw [hD,LinearMap.range_eq_top.mpr hsur,finrank_top]
-      have hmark := complexPlaneWitness_realDimension (a := a) (d := n-a) star i z Δ hdegree
-      have hker : Module.finrank ℝ (Fin 9 → Fin (r₀-9) → ℂ) = 2*(9*(r₀-9)) := by
-        rw [finrank_real_of_complex]
-        congr 1
-        change Module.finrank ℂ (Fin 9 → Fin (r₀-9) → ℂ) = _
-        rw [Module.finrank_pi_fintype]
-        simp [Module.finrank_fin_fun]
-      have hnorm : Module.finrank ℂ (Fin a → Fin 9 → ℂ) = a*9 := by
-        change Module.finrank ℂ (Fin a → Fin 9 → ℂ) = _
-        rw [Module.finrank_pi_fintype]
-        simp [Module.finrank_fin_fun]
-      have hfee := (nineGraph_realBudget C₀).choose_spec n hn a ha ha' Δ hΔ r₀ hr
-      change Module.finrank ℝ (X × ((Fin a → Fin (n-a) → ℂ) ×
-        (SparseWitnessCoordinates ℂ star i z × (Fin 9 → Fin (r₀-9) → ℂ)))) < _
-      rw [Module.finrank_prod,Module.finrank_prod,Module.finrank_prod,hker,hnorm]
-      rw [Module.finrank_prod] at hmark
-      change Module.finrank ℝ (Fin a → Fin (n-a) → ℂ) + Module.finrank ℝ
-        (SparseWitnessCoordinates ℂ star i z) ≤ 2*(a*(n-a))+2*(r₀*(Δ+1)-1) at hmark
-      omega
+    · exact complexNineMarks_dimension C₀ hn ha ha' Δ hΔ star hdegree i z hr hX
   apply measure_mono_null (t := ⋃ (r : T) (s : Fin a ↪ Fin n) (i : Fin r.val.val ↪ Fin v)
     (z : SparsePivotSlots star i) (j : Fin 9 ↪ Fin r.val.val), Prod.fst '' bad r s i z j)
   · rintro _ ⟨w,⟨hw,H,hH,D,hsD,hnD,hsupp,h₁₇,hlarge,hzero⟩,rfl⟩

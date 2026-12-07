@@ -28,6 +28,27 @@ abbrev Frequency (p : ℕ) := Fin p → ℤ
 
 variable {p : ℕ}
 
+private theorem angleFourier_neg (k : ℤ) (θ : Real.Angle) :
+    fourier (T := 2*Real.pi) (-k) θ = conj (fourier (T := 2*Real.pi) k θ) :=
+  fourier_neg (T := 2*Real.pi) (n := k) (x := θ)
+
+private theorem angleFourier_add (k l : ℤ) (θ : Real.Angle) :
+    fourier (T := 2*Real.pi) (k+l) θ =
+      fourier (T := 2*Real.pi) k θ * fourier (T := 2*Real.pi) l θ :=
+  fourier_add (T := 2*Real.pi) (m := k) (n := l) (x := θ)
+
+private theorem angleFourier_zero (θ : Real.Angle) :
+    fourier (T := 2*Real.pi) 0 θ=1 := fourier_zero (T := 2*Real.pi) (x := θ)
+
+private theorem angleFourier_one (θ : Real.Angle) :
+    fourier (T := 2*Real.pi) 1 θ=(AddCircle.toCircle (T := 2*Real.pi) θ : ℂ) :=
+  fourier_one (T := 2*Real.pi) (x := θ)
+
+private theorem angleFourier_coe (k : ℤ) (s : ℝ) :
+    fourier (T := 2*Real.pi) k (s : Real.Angle)=
+      Complex.exp (2*Real.pi*Complex.I*k*s/(2*Real.pi)) :=
+  fourier_coe_apply (T := 2*Real.pi) (n := k) (x := s)
+
 /-- Integral characters on the original angle torus. -/
 def character (k : Frequency p) : C(Torus p,ℂ) where
   toFun θ := ∏ i, fourier (T := 2*Real.pi) (k i) (θ i)
@@ -35,15 +56,15 @@ def character (k : Frequency p) : C(Torus p,ℂ) where
 
 theorem character_neg (k : Frequency p) (θ : Torus p) :
     character (-k) θ = conj (character k θ) := by
-  simp only [character,Pi.neg_apply,fourier_neg,ContinuousMap.coe_mk,map_prod]
+  simp only [character,Pi.neg_apply,ContinuousMap.coe_mk,angleFourier_neg,map_prod]
 
 theorem character_add (k l : Frequency p) (θ : Torus p) :
     character (k+l) θ = character k θ * character l θ := by
-  simp only [character,Pi.add_apply,fourier_add,ContinuousMap.coe_mk,← Finset.prod_mul_distrib]
+  simp only [character,Pi.add_apply,ContinuousMap.coe_mk,angleFourier_add,← Finset.prod_mul_distrib]
 
 theorem character_zero : character (0 : Frequency p) = 1 := by
   ext θ
-  simp [character]
+  simp [character,angleFourier_zero]
 
 theorem character_single (θ : Torus p) (i : Fin p) :
     character (Pi.single i 1) θ = fourier (T := 2*Real.pi) 1 (θ i) := by
@@ -53,7 +74,7 @@ theorem character_single (θ : Torus p) (i : Fin p) :
   rw [Finset.prod_singleton,Finset.prod_congr rfl (fun j hj => ?_)] at h
   · rw [← h,Finset.prod_const_one,mul_one,Pi.single_eq_same]
   · rw [Finset.mem_compl,Finset.mem_singleton] at hj
-    simp only [Pi.single_eq_of_ne hj,fourier_zero]
+    simp only [Pi.single_eq_of_ne hj,angleFourier_zero]
 
 /-- The finite Fourier algebra on the original torus. -/
 def algebra (p : ℕ) : StarSubalgebra ℂ C(Torus p,ℂ) where
@@ -81,7 +102,7 @@ theorem algebra_separates : (algebra p).SeparatesPoints := by
   obtain ⟨i,hi⟩ := hxy
   refine ⟨_,⟨character (Pi.single i 1),subset_adjoin ⟨Pi.single i 1,rfl⟩,rfl⟩,?_⟩
   dsimp only
-  rw [character_single,character_single,fourier_one,fourier_one,Ne,Subtype.coe_inj]
+  rw [character_single,character_single,angleFourier_one,angleFourier_one,Ne,Subtype.coe_inj]
   contrapose hi
   exact AddCircle.injective_toCircle (ne_of_gt (mul_pos (by norm_num) Real.pi_pos)) hi
 
@@ -126,7 +147,7 @@ theorem realPolynomial_on_superset (c : Frequency p →₀ ℂ) (S : Finset (Fre
   rw [realPolynomial_apply]
   apply Finset.sum_subset hS
   intro k _ hk
-  have hz : c k=0 := Finsupp.not_mem_support_iff.mp hk
+  have hz : c k=0 := Finsupp.notMem_support_iff.mp hk
   simp [hz]
 
 /-- Explicit finite real Fourier coefficients in the original vector
@@ -182,7 +203,7 @@ theorem scalar_uniform_approximation (f : C(Torus p,ℝ)) (η : ℝ) (hη : 0<η
 all real angle lifts, without selecting discontinuous representatives. -/
 theorem character_lift_smooth (k : Frequency p) :
     ContDiff ℝ ∞ (fun v : Fin p → ℝ => character k (fun j => (v j : Real.Angle))) := by
-  simp only [character,ContinuousMap.coe_mk,fourier_coe_apply]
+  simp only [character,ContinuousMap.coe_mk,angleFourier_coe]
   fun_prop
 
 theorem realPolynomial_lift_smooth (c : Frequency p →₀ ℂ) :
@@ -238,7 +259,7 @@ theorem finite_sampling_partition (F : X×T → V) (hF : Continuous F)
     exact mem_iUnion.mpr ⟨⟨i,hi⟩,hmem⟩
   obtain ⟨w,hw⟩ := PartitionOfUnity.exists_isSubordinate isClosed_univ (fun i : t => U i.val)
     (fun i => (hU i.val).1) covered
-  refine ⟨t,w.toFun,w.nonneg,fun θ => ?_,?_⟩
+  refine ⟨t,(fun i => w i),w.nonneg,fun θ => ?_,?_⟩
   · simpa only [finsum_eq_sum_of_fintype] using w.sum_eq_one (mem_univ θ)
   · intro i θ hθ x
     exact small i.val θ (hw i (subset_tsupport _ hθ)) x
@@ -310,7 +331,13 @@ theorem compact_family_uniform_approximation {X V : Type*}
         exact mul_le_mul (hc i θ).le (bound (x,i.val)) (norm_nonneg _) hδ.le
       _ = N*δ*B := by simp [N,mul_assoc]
       _ ≤ ε/4 := cost
-  have triangle := norm_sub_le (∑ i : t,realPolynomial (c i) θ • F (x,i.val)) P (F (x,θ))
+  have triangle : ‖(∑ i : t,realPolynomial (c i) θ • F (x,i.val))-F (x,θ)‖ ≤
+      ‖(∑ i : t,realPolynomial (c i) θ • F (x,i.val))-P‖+‖P-F (x,θ)‖ := by
+    calc
+      _ = ‖((∑ i : t,realPolynomial (c i) θ • F (x,i.val))-P)+(P-F (x,θ))‖ := by
+        congr 1
+        abel
+      _ ≤ _ := norm_add_le _ _
   linarith
 
 /-- The approximation preserves every linear fiber constraint shared
@@ -353,8 +380,11 @@ theorem sampled_joint_smoothAt {X V : Type*}
       ∑ i : t,realPolynomial (c i) (fun j => (z.2 j : Real.Angle)) • F (z.1,i.val)) (x,v) := by
   apply ContDiffAt.sum
   intro i _
+  have sample : ContDiffAt ℝ ∞ (fun q : X×(Fin p → ℝ) => F (q.1,i.val)) (x,v) :=
+    ContDiffAt.comp (f := fun y : X => F (y,i.val))
+      (g := fun q : X×(Fin p → ℝ) => q.1) (x,v) (hF i.val) contDiffAt_fst
   exact ((realPolynomial_lift_smooth (c i)).comp contDiff_snd).contDiffAt.smul
-    ((hF i.val).comp (x,v) contDiffAt_fst)
+    sample
 
 #print axioms scalar_uniform_approximation
 #print axioms sampled_fourier_expansion
