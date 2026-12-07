@@ -1456,3 +1456,97 @@ theorem finite_even_zero_sets_of_compact_regular_homotopy
   exact ⟨e₀.set_finite_iff.mp h₀, e₁.set_finite_iff.mp h₁, by simpa only [n₀,n₁] using hpar⟩
 
 end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+/-- Two smooth maps transverse to zero on a compact boundaryless manifold of the
+target dimension have finite zero sets whose cardinalities have the same parity. -/
+theorem finite_even_zero_sets_of_compact_transverse_maps
+    {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F) (s₀ s₁ : M → F)
+    (hs₀ : ContMDiff I 𝓘(ℝ, F) ∞ s₀) (hs₁ : ContMDiff I 𝓘(ℝ, F) ∞ s₁)
+    (hreg₀ : ∀ x, s₀ x = 0 → Function.Surjective (mvfderiv I s₀ x))
+    (hreg₁ : ∀ x, s₁ x = 0 → Function.Surjective (mvfderiv I s₁ x)) :
+    {x : M | s₀ x = 0}.Finite ∧ {x : M | s₁ x = 0}.Finite ∧
+      Even ({x : M | s₀ x = 0}.ncard + {x : M | s₁ x = 0}.ncard) := by
+  let Im := (𝓘(ℝ, ℝ)).prod I
+  let χ (t : ℝ) := Real.smoothTransition (3 * t - 1)
+  let η (t : ℝ) := Real.smoothTransition (6 * t - 1) * Real.smoothTransition (5 - 6 * t)
+  have hχ : ContDiff ℝ ∞ χ :=
+    Real.smoothTransition.contDiff.comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
+  have hη : ContDiff ℝ ∞ η :=
+    (Real.smoothTransition.contDiff.comp ((contDiff_const.mul contDiff_id).sub contDiff_const)).mul
+      (Real.smoothTransition.contDiff.comp (contDiff_const.sub (contDiff_const.mul contDiff_id)))
+  have hdead (t : ℝ) : η t = 0 ↔ t ≤ (1/6 : ℝ) ∨ (5/6 : ℝ) ≤ t := by
+    simp only [η, mul_eq_zero, Real.smoothTransition.zero_iff_nonpos]
+    constructor <;> rintro (h | h)
+    · exact Or.inl (by linarith)
+    · exact Or.inr (by linarith)
+    · exact Or.inl (by linarith)
+    · exact Or.inr (by linarith)
+  let F₀ (q : ℝ × M) : F := (1 - χ q.1) • s₀ q.2 + χ q.1 • s₁ q.2
+  have hχt : ContMDiff Im 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M ↦ χ q.1) :=
+    hχ.contMDiff.comp contMDiff_fst
+  have hF₀ : ContMDiff Im 𝓘(ℝ, F) ∞ F₀ :=
+    ((contMDiff_const.sub hχt).smul (hs₀.comp contMDiff_snd)).add
+      (hχt.smul (hs₁.comp contMDiff_snd))
+  have hleft (t : ℝ) (ht : t ≤ (1/6 : ℝ)) : (fun x : M ↦ F₀ (t,x)) = s₀ := by
+    have h : χ t = 0 := Real.smoothTransition.zero_of_nonpos (by linarith : 3*t - 1 ≤ 0)
+    funext x
+    simp only [F₀, h, sub_zero, one_smul, zero_smul, add_zero]
+  have hright (t : ℝ) (ht : (5/6 : ℝ) ≤ t) : (fun x : M ↦ F₀ (t,x)) = s₁ := by
+    have h : χ t = 1 := Real.smoothTransition.one_of_one_le (by linarith : 1 ≤ 3*t - 1)
+    funext x
+    simp only [F₀, h, sub_self, zero_smul, one_smul, zero_add]
+  let U (_ : Unit) := (Set.univ : Set F)
+  let ρ (_ : Unit) := (id : F → F)
+  have hsub (k : Unit) (y : F) (_hy : y ∈ U k) : Function.Surjective (fderiv ℝ (ρ k) y) := by
+    change Function.Surjective (fderiv ℝ (id : F → F) y)
+    rw [fderiv_id]
+    exact fun v ↦ ⟨v, rfl⟩
+  have hfixedreg (k : Unit) (t : ℝ) (x : M) (_ht : t ∈ (Set.univ : Set ℝ)) (heta : η t = 0)
+      (_hy : F₀ (t,x) ∈ U k) (hz : ρ k (F₀ (t,x)) = 0) :
+      Function.Surjective (mvfderiv I (fun y : M ↦ ρ k (F₀ (t,y))) x) := by
+    change F₀ (t,x) = 0 at hz
+    change Function.Surjective (mvfderiv I (fun y : M ↦ F₀ (t,y)) x)
+    rcases (hdead t).mp heta with ht | ht
+    · rw [hleft t ht]
+      exact hreg₀ x ((congrFun (hleft t ht) x).symm.trans hz)
+    · rw [hright t ht]
+      exact hreg₁ x ((congrFun (hright t ht) x).symm.trans hz)
+  obtain ⟨G, hG, hfixed, hreg⟩ :=
+    exists_relative_transverse_spacetime_map (I := I) (Y := F) (Z := F) (ι := Unit)
+      F₀ hF₀ η hη U (fun _ ↦ isOpen_univ) ρ (fun _ ↦ contDiff_id.contDiffOn) hsub
+      Set.univ hfixedreg
+  refine finite_even_zero_sets_of_compact_regular_homotopy (I := I) hdim G hG ?_ s₀ s₁ ?_ ?_
+  · rintro ⟨t,x⟩ hz
+    exact hreg () t x (Set.mem_univ _) (Set.mem_univ _) hz
+  · exact fun t ht x ↦ (hfixed t ((hdead t).mpr (Or.inl ht)) x).trans (congrFun (hleft t ht) x)
+  · exact fun t ht x ↦ (hfixed t ((hdead t).mpr (Or.inr ht)) x).trans (congrFun (hright t ht) x)
+
+/-- For a positive-dimensional vector target, comparison with a nonzero constant map
+shows that a transverse map has an even number of zeros. -/
+theorem finite_even_zero_set_of_compact_transverse_map
+    {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F) (hF : 0 < Module.finrank ℝ F)
+    (s : M → F) (hs : ContMDiff I 𝓘(ℝ, F) ∞ s)
+    (hreg : ∀ x, s x = 0 → Function.Surjective (mvfderiv I s x)) :
+    {x : M | s x = 0}.Finite ∧ Even ({x : M | s x = 0}.ncard) := by
+  obtain ⟨v, hv⟩ := (Module.finrank_pos_iff_exists_ne_zero (R := ℝ) (M := F)).mp hF
+  let c (_ : M) : F := v
+  have hc : ContMDiff I 𝓘(ℝ, F) ∞ c := contMDiff_const
+  have hrc (x : M) (hx : c x = 0) : Function.Surjective (mvfderiv I c x) := (hv hx).elim
+  obtain ⟨hfinite, _, hpar⟩ :=
+    finite_even_zero_sets_of_compact_transverse_maps (I := I) hdim s c hs hc hreg hrc
+  have hempty : {x : M | c x = 0} = ∅ := by
+    ext x
+    simp [c, hv]
+  exact ⟨hfinite, by simpa only [hempty, Set.ncard_empty, add_zero] using hpar⟩
+
+end CriticalEmbedding.NewBatch10
