@@ -1,0 +1,82 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:35:06Z",
+  "commit_sha": "c2c7b6f17329dccd0103f4b36dec1beabeb8fcf4",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 68,
+    "removed": 97
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.RealSliceDimension",
+    "CriticalEmbedding.Endpoint.ShortSupportRankAssembly",
+    "CriticalEmbedding.Endpoint.ManifoldCases",
+    "CriticalEmbedding.Endpoint.StrongInstallationAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.absoluteDimensionNumerics",
+    "CriticalEmbedding.Endpoint.prescribedMetricTarget_iff_connected_tail",
+    "CriticalEmbedding.Endpoint.outgoing_history_tensor_of_comparison",
+    "CriticalEmbedding.Endpoint.exists_joint_transfer_entry_cap",
+    "CriticalEmbedding.Endpoint.realSlice_realizedFundedKernel",
+    "CriticalEmbedding.Endpoint.realSlice_smallRank_projection_null",
+    "CriticalEmbedding.Endpoint.elect_realSlice_material_score_providers",
+    "CriticalEmbedding.Endpoint.short_unrelated_support_large_donor_rank",
+    "CriticalEmbedding.Endpoint.sparse_funded_baseline_sublist",
+    "CriticalEmbedding.Endpoint.ae_named_baseline_short_relations",
+    "CriticalEmbedding.Endpoint.exists_native_strong_frame_budget"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/RealSliceDimension.lean": {
+      "bytes": 31513,
+      "git_blob_sha": "9d26012360afe88a03be54f7a2f0e0e33dcf3115"
+    },
+    "CriticalEmbedding/Endpoint/ShortSupportRankAssembly.lean": {
+      "bytes": 24814,
+      "git_blob_sha": "12ba2c2a40809423bd6ffdef25344d68d83c17b3"
+    },
+    "CriticalEmbedding/Endpoint/ManifoldCases.lean": {
+      "bytes": 17687,
+      "git_blob_sha": "375887845fdf2a911d0401d69792e9059a8d1f04"
+    },
+    "CriticalEmbedding/Endpoint/StrongInstallationAssembly.lean": {
+      "bytes": 14145,
+      "git_blob_sha": "da87647ddb419db6dd12365931ed08394c2cb614"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.RealSliceDimension CriticalEmbedding.Endpoint.ShortSupportRankAssembly CriticalEmbedding.Endpoint.ManifoldCases CriticalEmbedding.Endpoint.StrongInstallationAssembly",
+      "exit_code": 1,
+      "duration_sec": 36.24,
+      "output_bytes": 417050
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 78.85
+}
