@@ -221,7 +221,7 @@ def FixedRotationGraphProgram : Prop :=
             (ratios := ratios) (rp := rp) (rt := rt) (strength := strength) place
 
 include maximal compact within in
-private theorem buy_fixed_rotation
+theorem buy_fixed_rotation
     (prices : GraphDebitPrices D raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (allReads : ∀ (o : Fin D.beforePulse → ℝ) (p t c : ℝ) (τ : M → Time),
       let H := Hdebit ε o p t c

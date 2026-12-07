@@ -391,17 +391,27 @@ theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
     simp
   run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan projected table"
   have h₀ : 9 ≤ n := (show 9 ≤ 600 by decide).trans ((le_max_left _ _).trans hn)
-  have hr := rewrittenFundedAffine_span h₀ pos ord (l k) (r k) (hl k) (hr k) enabled (c k) (hc k)
-    name o (H₀*Y) (H₀*metric center y*H₀.transpose) (ht k center y hallowed H₀ hH) j hj
   let segment := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n)
     (T := Triples n) (m := colors n) o
   let rows := fundedSquares (layout k) enabled (keptScale (c k) o) (name.trans (fullEquiv o))
-  let outside (N : Matrix (Fin a) (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))) ℝ) : Prop :=
-    H₀*metric center y*H₀.transpose ∉ Submodule.span ℝ
-      (Set.range (fun i : J₀ => actualRows (N.submatrix id segment) rows (j i)))
-  have before : outside ((H₀*Y).submatrix id ord.symm) := hr
-  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan span transport"
-  exact (congrArg outside hY).mp before
+  let outside (g : Matrix (Fin a) (Fin a) ℝ)
+      (N : Matrix (Fin a) (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))) ℝ) : Prop :=
+    g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => actualRows (N.submatrix id segment) rows (j i)))
+  have finish (C₁ : Matrix (Fin a) (Fin v) ℝ)
+      (N : Matrix (Fin a) (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))) ℝ)
+      (g : Matrix (Fin a) (Fin a) ℝ) (relabel : C₁.submatrix id ord.symm = N)
+      (bad : ∀ star : Fin v → Finset (Fin v), (∑ i,(star i).card) ≤ 6000000000*n*(Nat.sqrt n+1) →
+        ∀ Z : Matrix (Fin v) (Fin v) ℝ, Z.IsSymm → (∀ i j,j ∉ star i → Z i j=0) →
+          C₁*Z*C₁.transpose ≠ -g) : outside g N := by
+    have sp := rewrittenFundedAffine_span (I₀ := I₀) (J₀ := J₀) (n := n) (a := a) (v := v) (q := q)
+      h₀ pos ord (l k) (r k) (hl k) (hr k) enabled (c k) (hc k) name o C₁ g bad j hj
+    have registered : outside g (C₁.submatrix id ord.symm) := by
+      simpa only [outside,segment,rows,layout,rewrittenSpanAvoidance,rewrittenRegisteredActualRows] using sp
+    exact (congrArg (outside g) relabel).mp registered
+  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan free matrix transport"
+  have paid := ht k center y hallowed H₀ hH
+  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan raw matrix specialization"
+  exact finish (H₀*Y) (H₀*P) (H₀*metric center y*H₀.transpose) hY paid
 
 end GlobalMaterial
 

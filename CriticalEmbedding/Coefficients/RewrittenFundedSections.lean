@@ -56,6 +56,22 @@ private theorem reduce_padded_tests {X Y : Type*} [Fintype X] [Fintype Y] (Δ : 
       ((rank u).le.trans hu) ((rank w).le.trans hw) (hfull u).2 (hfull w).2
     exact (kernel_finrank_le f P (D u) (D w)).trans ((kernel_union_finrank e P (Z u) (Z w)).le.trans hp)
 
+/-- The reduced tests use the common full first matrix. Restriction to the
+retained vertices and all dependent labels are computed here. -/
+private def registeredRowResult {L A O Q T : Type*}
+    [Fintype L] [Fintype A] [Fintype O] [Fintype Q] [Fintype T]
+    {inc : L → A → Prop} [Fintype (Edge inc)] {m : ℕ}
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop)
+    (c : Edge inc → ℝ) (name : Fin q ≃ FullName (Name inc O) Q T) (o : Option L)
+    (P : Matrix (Fin n) (FundingVertex L A (O ⊕ Edge inc) Q T m) ℝ)
+    (small : (Fin q → ℝ) → Prop) : Prop :=
+    let f := vertexEmbedding (inc := inc) (I₀ := O) (Q := Q) (T := T) (m := m) o
+    let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
+    let D := fun u => combination B u
+    (∀ u,small u → evaluate (P.submatrix id f) (D u)=0 → (D u).rank≤2) ∧
+    (∀ u w,(D u).rank≤2 → (D w).rank≤2 →
+      Module.finrank ℝ (Funded.supportedFirstKernel (P.submatrix id f) (columnSet (D u)∪columnSet (D w)))≤1)
+
 /-- The two registered rank tests on the actual reduced vertex table. The generic
 incidence indices keep the physical specialization independent of their encoding. -/
 def registeredReducedTests {L A O Q T : Type*}
@@ -66,9 +82,6 @@ def registeredReducedTests {L A O Q T : Type*}
     (e : Fin v ≃ FundingVertex L A (O ⊕ Edge inc) Q T m)
     (P : Matrix (Fin n) (FundingVertex L A (O ⊕ Edge inc) Q T m) ℝ)
     (small : (Fin q → ℝ) → Prop) : Prop :=
-    let f := vertexEmbedding (inc := inc) (I₀ := O) (Q := Q) (T := T) (m := m) o
-    let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
-    let D := fun u => combination B u
     let sample := P.submatrix id e
     (∀ g : SparseStarMenu n v 6000000000 Δ,∀ Z : Matrix (Fin v) (Fin v) ℝ,Z.IsSymm →
       (∀ i j,j∉g.val i → Z i j=0) → sample*Z*sample.transpose=0 → Z.rank≤2) →
@@ -76,9 +89,7 @@ def registeredReducedTests {L A O Q T : Type*}
       Z.IsSymm → Y.IsSymm → Z.rank≤2 → Y.rank≤2 → (∀ i j,j∉g i → Z i j=0) →
       (∀ i j,j∉g i → Y i j=0) →
       Module.finrank ℝ (Funded.supportedFirstKernel sample (columnSet Z∪columnSet Y))≤1) →
-    (∀ u,small u → evaluate (P.submatrix id f) (D u)=0 → (D u).rank≤2) ∧
-    (∀ u w,(D u).rank≤2 → (D w).rank≤2 →
-      Module.finrank ℝ (Funded.supportedFirstKernel (P.submatrix id f) (columnSet (D u)∪columnSet (D w)))≤1)
+    registeredRowResult (inc := inc) layout en c name o P small
 
 private theorem reduced_of_registered_graph {L A O Q T : Type*}
     [Fintype L] [Fintype A] [Fintype O] [Fintype Q] [Fintype T]
@@ -132,16 +143,12 @@ def programRowTests (pos : 0 < n) (l r : Fin 2 → Triples n → ℝ) (hl : ∀ 
   let o := activeLine ρ x
   let en a := θ a x = 0
   let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
-  let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
-  let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
   let names := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U) (Q := Quints n) (T := Triples n)
   let F := effectiveAtoms layout c (physicalWeights w) ρ θ (activeSupply o (fun a => ¬ en a)) raw
   let fields := characterPhysicalFields w (fun j => F (names j))
-  let P := (basisFirstMatrix β (fun j => intrinsicScalarFirst (I := I) (fields j) x)).submatrix id f
-  let D := fun u => combination B u
-  (∀ u, unrelatedCount (ordinarySlots name) u ≤ 3*n → evaluate P (D u) = 0 → (D u).rank ≤ 2) ∧
-  (∀ u z, (D u).rank ≤ 2 → (D z).rank ≤ 2 →
-    Module.finrank ℝ (Funded.supportedFirstKernel P (columnSet (D u) ∪ columnSet (D z))) ≤ 1)
+  let P := basisFirstMatrix β (fun j => intrinsicScalarFirst (I := I) (fields j) x)
+  registeredRowResult (inc := oldIncidence pos) (O := I₀) (m := colors n)
+    layout en c name o P (fun u => unrelatedCount (ordinarySlots name) u≤3*n)
 
 variable [CompactSpace M]
 
@@ -294,8 +301,13 @@ theorem ae_funded_rewritten_sections (pos : 0 < n) (hn : 12 ≤ n)
   dsimp only at h
   rw [table] at h
   run_tac Lean.logInfo "ae_funded_rewritten_sections reduced"
-  exact reduced_sections (n := n) (v := v) (q := q) (I₀ := I₀)
-    ((show 9 ≤ 12 by decide).trans hn) pos e l r hl hr en c hc name o (atPattern actual) h.1 h.2
+  have rule := reduced_sections (n := n) (v := v) (q := q) (I₀ := I₀)
+    ((show 9 ≤ 12 by decide).trans hn) pos e l r hl hr en c hc name o (atPattern actual)
+  run_tac Lean.logInfo "ae_funded_rewritten_sections rule"
+  have out := rule h.1 h.2
+  run_tac Lean.logInfo "ae_funded_rewritten_sections ruled"
+  dsimp only [programRowTests] at ⊢
+  exact out
 
 #print axioms ae_funded_rewritten_sections
 
