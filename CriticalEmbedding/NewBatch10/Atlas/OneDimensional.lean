@@ -5840,3 +5840,220 @@ theorem finite_signed_boundary_sum_of_compact_one_manifold
   simp only [hsum, Finset.sum_const_zero]
 
 end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+open Set TopologicalSpace
+open scoped Manifold ContDiff BigOperators
+
+private theorem signedBoundary_extrema_outward {W : Type*} [TopologicalSpace W]
+    [ChartedSpace (EuclideanHalfSpace 1) W] [IsManifold (𝓡∂ 1) ∞ W]
+    (g : W → ℝ) (w : W) (hw : w ∈ (𝓡∂ 1).boundary W)
+    (hg : MDifferentiableAt (𝓡∂ 1) 𝓘(ℝ, ℝ) g w)
+    (u : TangentSpace (𝓡∂ 1) w)
+    (hu : mvfderiv (𝓡∂ 1) (fun y : W ↦ (extChartAt (𝓡∂ 1) w y) 0) w u < 0) :
+    (IsLocalMin g w → mvfderiv (𝓡∂ 1) g w u ≤ 0) ∧
+    (IsLocalMax g w → 0 ≤ mvfderiv (𝓡∂ 1) g w u) := by
+  let J := 𝓡∂ 1
+  let χ := extChartAt J w
+  let a := χ w
+  let c := tangentSpaceCastModel J w
+  let L := (mvfderiv J g w).comp c.symm.toContinuousLinearMap
+  have hread : (c u) 0 < 0 := by
+    rw [signedBoundary_readout_apply] at hu
+    exact hu
+  have hbase : a ∈ Set.range J := ⟨(chartAt (EuclideanHalfSpace 1) w) w, rfl⟩
+  have ha0 : a 0 = 0 := by
+    change extChartAt (𝓡∂ 1) w w ∈ frontier (Set.range (𝓡∂ 1)) at hw
+    rw [frontier_range_modelWithCornersEuclideanHalfSpace] at hw
+    exact (show (0 : ℝ) = a 0 from hw).symm
+  have hnext : a + -(c u) ∈ Set.range J := by
+    change a + -(c u) ∈ Set.range (𝓡∂ 1)
+    rw [range_modelWithCornersEuclideanHalfSpace]
+    change (0 : ℝ) ≤ a 0 + -((c u) 0)
+    rw [ha0, zero_add]
+    exact neg_nonneg.mpr hread.le
+  have hcone : -(c u) ∈ posTangentConeAt (Set.range J) a :=
+    mem_posTangentConeAt_of_segment_subset (J.convex_range.segment_subset hbase hnext)
+  have hF : HasFDerivWithinAt (g ∘ χ.symm) L (Set.range J) a := by
+    have h := hg.hasMFDerivAt.2
+    simpa only [writtenInExtChartAt, Function.comp_def, ext_chart_model_space_apply] using h
+  have hdir : L (-(c u)) = -(mvfderiv J g w u) := by
+    rw [map_neg]
+    change -(mvfderiv J g w (c.symm (c u))) = _
+    rw [c.symm_apply_apply]
+  have hinv : ContinuousAt χ.symm a := continuousAt_extChartAt_symm (I := J) w
+  have hpoint : χ.symm a = w := extChartAt_to_inv (I := J) w
+  constructor
+  · intro hm
+    have hmin : IsLocalMin g (χ.symm a) := by rwa [hpoint]
+    have h := ((hmin.comp_continuous hinv).isLocalMinOn (Set.range J)).hasFDerivWithinAt_nonneg
+      hF hcone
+    rw [hdir] at h
+    exact neg_nonneg.mp h
+  · intro hm
+    have hmax : IsLocalMax g (χ.symm a) := by rwa [hpoint]
+    have h := ((hmax.comp_continuous hinv).isLocalMaxOn (Set.range J)).hasFDerivWithinAt_nonpos
+      hF hcone
+    rw [hdir] at h
+    exact neg_nonpos.mp h
+
+/-- The two endpoint levels of a compact regular strip on an oriented curve
+have equal signed counts, using tangent vectors on which the derivative is one. -/
+theorem finite_signed_endpoint_levels_of_compact_regular_interval
+    {W : Type*} [TopologicalSpace W] [ChartedSpace (EuclideanSpace ℝ (Fin 1)) W]
+    [IsManifold (𝓡 1) ∞ W] [T2Space W] (f : W → ℝ)
+    (hf : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ f)
+    (hreg : ∀ w, f w = 0 ∨ f w = 1 → mvfderiv (𝓡 1) f w ≠ 0)
+    (hcompact : IsCompact (f ⁻¹' Set.Icc (0 : ℝ) 1))
+    (o : TangentBundle (𝓡 1) W → ℤ) (ho : ContinuousOn o {p | p.2 ≠ 0})
+    (hsign : ∀ (w : W) (v : TangentSpace (𝓡 1) w), v ≠ 0 →
+      o ⟨w, v⟩ = 1 ∨ o ⟨w, v⟩ = -1)
+    (hscale : ∀ (w : W) (a : ℝ) (v : TangentSpace (𝓡 1) w), a ≠ 0 → v ≠ 0 →
+      o ⟨w, a • v⟩ = (SignType.sign a : ℤ) * o ⟨w, v⟩) :
+    let L := f ⁻¹' ({0} : Set ℝ)
+    let R := f ⁻¹' ({1} : Set ℝ)
+    ∃ hL : L.Finite, ∃ hR : R.Finite,
+      letI := hL.fintype
+      letI := hR.fintype
+      (∃ u₀ : ∀ x : ↥L, TangentSpace (𝓡 1) x.val,
+       ∃ u₁ : ∀ x : ↥R, TangentSpace (𝓡 1) x.val,
+       (∀ x, mvfderiv (𝓡 1) f x.val (u₀ x) = 1) ∧
+       (∀ x, mvfderiv (𝓡 1) f x.val (u₁ x) = 1)) ∧
+      ∀ (u₀ : ∀ x : ↥L, TangentSpace (𝓡 1) x.val)
+        (u₁ : ∀ x : ↥R, TangentSpace (𝓡 1) x.val),
+        (∀ x, mvfderiv (𝓡 1) f x.val (u₀ x) = 1) →
+        (∀ x, mvfderiv (𝓡 1) f x.val (u₁ x) = 1) →
+        (∑ x : ↥L, o ⟨x.val, u₀ x⟩) = ∑ x : ↥R, o ⟨x.val, u₁ x⟩ := by
+  classical
+  intro L R
+  obtain ⟨hL, hR, _⟩ := finite_even_endpoint_levels_of_compact_regular_interval f hf hreg hcompact
+  refine ⟨hL, hR, ?_⟩
+  letI : Fintype ↥L := hL.fintype
+  letI : Fintype ↥R := hR.fintype
+  have hdf (w : W) (hw : f w = 0 ∨ f w = 1) : Function.Bijective (mvfderiv (𝓡 1) f w) := by
+    let D := mvfderiv (𝓡 1) f w
+    have hne : D.toLinearMap ≠ 0 := fun h ↦ hreg w hw
+      (ContinuousLinearMap.ext fun v ↦ DFunLike.congr_fun h v)
+    have hsur : Function.Surjective D :=
+      surjective_of_nonzero_of_finrank_eq_one (f := D.toLinearMap) (Module.finrank_self ℝ) hne
+    have hdim : Module.finrank ℝ (TangentSpace (𝓡 1) w) = Module.finrank ℝ ℝ :=
+      (tangentSpaceCastModel (𝓡 1) w).toLinearEquiv.finrank_eq.trans
+        (finrank_euclideanSpace_fin.trans (Module.finrank_self ℝ).symm)
+    exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim
+      (f := D.toLinearMap)).mpr hsur, hsur⟩
+  constructor
+  · choose u₀ hu₀ using fun x : ↥L ↦ (hdf x.val (Or.inl x.property)).2 1
+    choose u₁ hu₁ using fun x : ↥R ↦ (hdf x.val (Or.inr x.property)).2 1
+    exact ⟨u₀, u₁, hu₀, hu₁⟩
+  intro u₀ u₁ hu₀ hu₁
+  let I := 𝓡 1
+  let J := 𝓡∂ 1
+  let V := f ⁻¹' Set.Icc (0 : ℝ) 1
+  obtain ⟨cs, hm, hi, hdi, hb⟩ := exists_chartedSpace_regular_Icc_preimage f hf hreg
+  letI : ChartedSpace (EuclideanHalfSpace 1) ↥V := cs
+  letI : IsManifold J ∞ ↥V := hm
+  letI : CompactSpace ↥V := isCompact_iff_compactSpace.mp hcompact
+  let incl : ↥V → W := Subtype.val
+  let Di (z : ↥V) := mfderiv J I incl z
+  have hinz (z : ↥V) (v : TangentSpace J z) (hv : v ≠ 0) : Di z v ≠ 0 :=
+    fun h ↦ hv (hdi z (h.trans (map_zero (Di z)).symm))
+  let orient : TangentBundle J ↥V → ℤ := o ∘ tangentMap J I incl
+  have hcont : ContinuousOn orient {p | p.2 ≠ 0} :=
+    ho.comp (hi.continuous_tangentMap (by simp)).continuousOn (fun p hp ↦ hinz p.1 p.2 hp)
+  have hσ (z : ↥V) (v : TangentSpace J z) (hv : v ≠ 0) :
+      orient ⟨z, v⟩ = 1 ∨ orient ⟨z, v⟩ = -1 := hsign z.val (Di z v) (hinz z v hv)
+  have hsm (z : ↥V) (a : ℝ) (v : TangentSpace J z) (ha : a ≠ 0) (hv : v ≠ 0) :
+      orient ⟨z, a • v⟩ = (SignType.sign a : ℤ) * orient ⟨z, v⟩ := by
+    change o ⟨z.val, Di z (a • v)⟩ = (SignType.sign a : ℤ) * o ⟨z.val, Di z v⟩
+    rw [map_smul]
+    exact hscale z.val a _ ha (hinz z v hv)
+  let B := J.boundary ↥V
+  obtain ⟨hB, hex, hsum⟩ := finite_signed_boundary_sum_of_compact_one_manifold ↥V orient hcont hσ hsm
+  letI : Fintype ↥B := hB.fintype
+  obtain ⟨out, hout⟩ := hex
+  let g := f ∘ incl
+  let X (b : ↥B) := Di b.val (out b)
+  let a (b : ↥B) := mvfderiv I f b.val.val (X b)
+  have hlevel (b : ↥B) : f b.val.val = 0 ∨ f b.val.val = 1 := by
+    have h : b.val ∈ J.boundary ↥V := b.property
+    rw [hb] at h
+    exact h
+  have hsigns (b : ↥B) :
+      (f b.val.val = 0 → a b < 0) ∧ (f b.val.val = 1 → 0 < a b) := by
+    have hif : MDifferentiableAt J I incl b.val := (hi b.val).mdifferentiableAt (by simp)
+    have hff := (hf b.val.val).mdifferentiableAt (by simp)
+    have hg : MDifferentiableAt J 𝓘(ℝ, ℝ) g b.val := hff.comp b.val hif
+    have hchain : mvfderiv J g b.val (out b) = a b :=
+      mvfderiv_comp_apply (f := incl) (g := f) b.val hff hif (out b)
+    have hv : out b ≠ 0 := by
+      intro h
+      have hbad := hout b
+      rw [h, map_zero] at hbad
+      exact lt_irrefl _ hbad
+    have hne : a b ≠ 0 :=
+      fun h ↦ hinz b.val (out b) hv ((hdf b.val.val (hlevel b)).1
+        (h.trans (map_zero (mvfderiv I f b.val.val)).symm))
+    have hwk := signedBoundary_extrema_outward g b.val b.property hg (out b) (hout b)
+    constructor
+    · intro hl
+      have hmin : IsLocalMin g b.val := Filter.Eventually.of_forall fun z ↦ by
+        change f b.val.val ≤ f z.val
+        rw [hl]
+        exact z.property.1
+      exact lt_of_le_of_ne (hchain ▸ hwk.1 hmin) hne
+    · intro hr
+      have hmax : IsLocalMax g b.val := Filter.Eventually.of_forall fun z ↦ by
+        change f z.val ≤ f b.val.val
+        rw [hr]
+        exact z.property.2
+      exact lt_of_le_of_ne (hchain ▸ hwk.2 hmax) hne.symm
+  let weight (b : ↥B) := orient ⟨b.val, out b⟩
+  have hweight (b : ↥B) (v : TangentSpace I b.val.val)
+      (hv : mvfderiv I f b.val.val v = 1) (ha : a b ≠ 0) :
+      weight b = (SignType.sign (a b) : ℤ) * o ⟨b.val.val, v⟩ := by
+    have hvne : v ≠ 0 := by
+      intro h
+      rw [h, map_zero] at hv
+      exact zero_ne_one hv
+    have hX : X b = a b • v := by
+      apply (hdf b.val.val (hlevel b)).1
+      change a b = mvfderiv I f b.val.val (a b • v)
+      rw [map_smul, hv, smul_eq_mul, mul_one]
+    calc
+      weight b = o ⟨b.val.val, X b⟩ := rfl
+      _ = o ⟨b.val.val, a b • v⟩ := congrArg (fun w ↦ o ⟨b.val.val, w⟩) hX
+      _ = _ := hscale _ _ _ ha hvne
+  have hdisj : Disjoint L R := Set.disjoint_left.mpr fun x h₀ h₁ ↦
+    zero_ne_one ((show f x = 0 from h₀).symm.trans (show f x = 1 from h₁))
+  have hstrip (x : ↥(L ∪ R)) : x.val ∈ V := by
+    change 0 ≤ f x.val ∧ f x.val ≤ 1
+    obtain hl | hr := (show f x.val = 0 ∨ f x.val = 1 from x.property)
+    · rw [hl]; norm_num
+    · rw [hr]; norm_num
+  let eU : ↥(L ∪ R) ≃ ↥B := {
+    toFun x := ⟨⟨x.val, hstrip x⟩, by
+      change (⟨x.val, hstrip x⟩ : ↥V) ∈ J.boundary ↥V
+      rw [hb]
+      exact x.property⟩
+    invFun b := ⟨b.val.val, hlevel b⟩
+    left_inv := fun _ ↦ rfl
+    right_inv := fun _ ↦ rfl }
+  let e : ↥L ⊕ ↥R ≃ ↥B := (Equiv.Set.union hdisj).symm.trans eU
+  have hlow (x : ↥L) : weight (e (Sum.inl x)) = -o ⟨x.val, u₀ x⟩ := by
+    let b := e (Sum.inl x)
+    have hneg := (hsigns b).1 (show f b.val.val = 0 from x.property)
+    simpa only [sign_neg hneg, SignType.coe_neg_one, neg_one_mul] using
+      hweight b (u₀ x) (hu₀ x) hneg.ne
+  have hhigh (x : ↥R) : weight (e (Sum.inr x)) = o ⟨x.val, u₁ x⟩ := by
+    let b := e (Sum.inr x)
+    have hpos := (hsigns b).2 (show f b.val.val = 1 from x.property)
+    simpa only [sign_pos hpos, SignType.coe_one, one_mul] using
+      hweight b (u₁ x) (hu₁ x) hpos.ne'
+  have htotal : (∑ s : ↥L ⊕ ↥R, weight (e s)) = 0 :=
+    (e.sum_comp weight).trans (hsum out hout)
+  rw [Fintype.sum_sum_type] at htotal
+  simp only [hlow, hhigh, Finset.sum_neg_distrib] at htotal
+  omega
+
+end CriticalEmbedding.NewBatch10
