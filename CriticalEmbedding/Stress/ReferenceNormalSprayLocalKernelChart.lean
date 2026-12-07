@@ -374,4 +374,100 @@ theorem referenceNormalSprayGlobalFamily_exists_geometric_submersive_signedKerne
     p₀ hxU P hP hpP r₁ (fun i ↦ (hr₁ i).mono hU)
     (fun x hx ↦ hdetect x (hU hx)) hB (fun q hq x hx ↦ hG q hq x (hU hx))
 
+set_option maxHeartbeats 1600000 in
+/-- The physical geometric charts of one marked host give a countable set of
+anchors whose selected open domains cover that entire host. -/
+theorem referenceNormalSprayGlobalFamily_exists_countable_geometric_submersive_signedKernel_charts
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M]
+    (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M) (R χ : ι → Y → ℝ)
+    (A : ι → Y → Cols N)
+    (hf : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ f)
+    (hinj : ∀ m, Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) f m))
+    (hΩs : ContMDiff (𝓘(ℝ, Raw ι N).prod IY) 𝓘(ℝ, Raw ι N) ∞
+      (fun p : Raw ι N × Y ↦ referenceNormalSprayGlobalFamily (I := I) f π R χ A p.1 p.2))
+    (hΩn : ∀ q y i u, referenceNormalSprayGlobalFamily (I := I) f π R χ A q y i u ∈
+      normalSpace (I := I) f (π y))
+    (slow : Z → Y) (mark : X → Z) (O : Set X) (hO : IsOpen O)
+    (hslow : ContMDiffOn 𝓘(ℝ, X) IY ∞ (slow ∘ mark) O)
+    (ha : ContMDiffOn 𝓘(ℝ, X) I ∞ (fun x ↦ π (slow (mark x))) O)
+    (held : (z : Z) → V (slow z) →ₗ[ℝ] (Fin k → ℝ))
+    (row : (z : Z) → ι → V (slow z) →ₗ[ℝ] ℝ)
+    (s : ∀ x, x ∈ O → V (slow (mark x)) ≃L[ℝ] W)
+    (Bm : X → W →L[ℝ] EuclideanSpace ℝ (Fin k)) (ρ : X → ι → W →L[ℝ] ℝ)
+    (hBm : ContDiffOn ℝ ∞ Bm O) (hρ : ∀ i, ContDiffOn ℝ ∞ (fun x ↦ ρ x i) O)
+    (hBh : ∀ x (hx : x ∈ O) v, Bm x (s x hx v) =
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin k ↦ ℝ)).symm (held (mark x) v))
+    (hρh : ∀ x (hx : x ∈ O) i v, ρ x i (s x hx v) = row (mark x) i v)
+    (angle : Z → ι → Real.Angle) (r r₁ : ι → Real.Angle → D₄)
+    (hr : ∀ i, ContDiffOn ℝ ∞ (fun x ↦ r i (angle (mark x) i)) O)
+    (hr₁ : ∀ i, ContDiffOn ℝ ∞ (fun x ↦ r₁ i (angle (mark x) i)) O)
+    (hdetect : ∀ x ∈ O, ∀ w : (held (mark x)).ker,
+      (∀ i, Phase1.restrictedRow slow held row (mark x) i w = 0) → w = 0)
+    (P : Set (Raw ι N)) (hP : IsOpen P) :
+    let Host := P ×ˢ O
+    let Ω := referenceNormalSprayGlobalFamily (I := I) f π R χ A
+    let familyAt := fun (q : Raw ι N) y i ↦
+      ((Ω q y i).codRestrict (normalSpace (I := I) f (π y)) (hΩn q y i)).toLinearMap
+    let S := fun x ↦ normalSpace (I := I) f (π (slow (mark x)))
+    let d := fun x i ↦ ![r i (angle (mark x) i), r₁ i (angle (mark x) i)]
+    let G := fun (x : X) (q : Raw ι N) (i : ι) (j : Fin 2) ↦
+      (⟨Ω q (slow (mark x)) i (d x i j), hΩn q (slow (mark x)) i (d x i j)⟩ : S x)
+    (∀ p ∈ Host, Function.Surjective (held (mark p.2))) →
+    (∀ p ∈ Host, Function.Surjective
+      (Phase1.compression slow held row (familyAt p.1) angle r (mark p.2))) →
+    (∀ q ∈ P, ∀ x ∈ O, HasFDerivAt (G x) (fderiv ℝ (G x) q) q ∧
+      Function.Surjective (fderiv ℝ (G x) q)) →
+    let Good := fun (center : ↥Host) (D : Set (Raw ι N × X)) ↦
+      let p₀ := center.val
+      let ν := (S p₀.2).orthogonalProjectionOnto
+      ∃ U : Set X, IsOpen U ∧ p₀.2 ∈ U ∧ ∃ hU : U ⊆ O,
+        ∃ (J : X → (Bm p₀.2).ker →L[ℝ] W)
+          (eW : ∀ x, x ∈ U → (Bm p₀.2).ker ≃L[ℝ] (held (mark x)).ker)
+          (eS : ∀ x, x ∈ U → S x ≃L[ℝ] S p₀.2),
+          ContDiffOn ℝ ∞ J U ∧
+          (∀ x (hx : x ∈ U) w, s x (hU hx) (eW x hx w : V (slow (mark x))) = J x w) ∧
+          (∀ x (hx : x ∈ U) (v : S x), ν (v : EuclideanSpace ℝ (Fin N)) = eS x hx v) ∧
+          let τ := fun x i ↦ (ρ x i).comp (J x)
+          let C := fun p : Raw ι N × X ↦ ∑ i, (τ p.2 i).smulRight
+            (ν (Ω p.1 (slow (mark p.2)) i (r i (angle (mark p.2) i))))
+          let B := C p₀
+          ∃ hB : Function.Surjective B,
+            let Ψ := fun p : Raw ι N × X ↦ (supportedRankKernelGraph B hB (C p),
+              fun i ↦ ν (Ω p.1 (slow (mark p.2)) i (r₁ i (angle (mark p.2) i))))
+            ContDiffOn ℝ ∞ C (univ ×ˢ U) ∧
+              ∃ hDU : D ⊆ P ×ˢ U, IsOpen D ∧ p₀ ∈ D ∧
+                (∀ p ∈ D, (supportedKernelRightBlock
+                  (supportedRankKernelChartOperator B hB (C p))).IsInvertible) ∧
+                ContDiffOn ℝ ∞ Ψ D ∧
+                (∀ p ∈ D, let Fp := fun b : Raw ι N ↦ Ψ (b, p.2)
+                  HasFDerivAt Fp (fderiv ℝ Fp p.1) p.1 ∧ Function.Surjective (fderiv ℝ Fp p.1)) ∧
+                ∀ p (hp : p ∈ D), ((supportedKernelParametrization B hB (C p)).range).map
+                  (eW p.2 (hDU hp).2).toLinearMap =
+                  Phase1.signedKernel slow held row (familyAt p.1) angle r (mark p.2)
+    ∃ c : Set (↥Host), c.Countable ∧ ∃ patch : c → Set (Raw ι N × X),
+      (∀ i : c, Good i.val (patch i)) ∧ (⋃ i : c, patch i) = Host := by
+  classical
+  intro Host Ω familyAt S d G hheld hphysical hG Good
+  have localChart (p : Host) :
+      ∃ D : Set (Raw ι N × X), IsOpen D ∧ p.val ∈ D ∧ D ⊆ Host ∧ Good p D := by
+    obtain ⟨U, hu, hx, hU, J, eW, eS, hJ, hjw, hν, hB, hC, D, hDU, hD, hpD, hrest⟩ :=
+      referenceNormalSprayGlobalFamily_exists_geometric_submersive_signedKernel_chart
+        (I := I) (IY := IY) f π R χ A hf hinj hΩs hΩn slow mark O hO hslow ha
+        held row s Bm ρ hBm hρ hBh hρh angle r r₁ hr hr₁ hdetect
+        p.val p.property.2 (hheld p.val p.property) P hP p.property.1
+        (hphysical p.val p.property) hG
+    refine ⟨D, hD, hpD, fun z hz ↦ ⟨(hDU hz).1, hU (hDU hz).2⟩, ?_⟩
+    exact ⟨U, hu, hx, hU, J, eW, eS, hJ, hjw, hν, hB, hC, hDU, hD, hpD, hrest⟩
+  choose patch hopen hmem hsub hgood using localChart
+  obtain ⟨c, hc, hcover⟩ := TopologicalSpace.isOpen_iUnion_countable patch hopen
+  refine ⟨c, hc, fun i ↦ patch i.val, fun i ↦ hgood i.val, ?_⟩
+  apply Set.Subset.antisymm
+  · exact iUnion_subset (fun i ↦ hsub i.val)
+  · intro z hz
+    have h : z ∈ ⋃ p : Host, patch p := mem_iUnion.2 ⟨⟨z, hz⟩, hmem ⟨z, hz⟩⟩
+    rw [← hcover] at h
+    obtain ⟨p, hp⟩ := mem_iUnion.1 h
+    obtain ⟨hpc, hz'⟩ := mem_iUnion.1 hp
+    exact mem_iUnion.2 ⟨⟨p, hpc⟩, hz'⟩
+
 end CriticalEmbedding.Stress
