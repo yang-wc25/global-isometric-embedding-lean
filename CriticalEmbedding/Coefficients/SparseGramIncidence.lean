@@ -237,8 +237,12 @@ theorem rankGramNormal_surjective_fderiv
       (pivotFrameMap c m k).hasFDerivAt)
   obtain ⟨R, hR⟩ := pivotFrame_stressRightInverse z hz D hD
   have hG : Function.Surjective G := by
-    simpa only [(hasFDerivAt_frameGram Q hQ (pivotFrame z)).fderiv] using
-      frameGram_surjective_of_matrix_inverse D hs (Matrix.of (pivotFrame z)) R hR
+    apply frameGramDerivative_surjective_of_dual Q hQ (pivotFrame z) (fun i j => R j i)
+    intro i j
+    change finiteCoordinateStress D (fun k => R k i) (pivotFrame z j) = _
+    rw [finiteCoordinateStress_symm D hs,
+      finiteCoordinateStress_pairing D (Matrix.of (pivotFrame z)) R j i,hR,Matrix.one_apply]
+    simp only [eq_comm]
   rintro ⟨W, S⟩
   obtain ⟨H, hH⟩ := hG S
   let u : RectangularData c m k := liftPivotFrame H

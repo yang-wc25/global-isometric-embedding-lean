@@ -49,7 +49,7 @@ def rewrittenFundedFields (layout : Fin 2 → Layout (Fin (m+12)) Q T)
   | .inl (.inr (.inr (.inr (a,j)))) => fundedPaidPotential layout G a j + ρ a * supply a j
   | v => G v
 
-private theorem template_old_eq (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled : Fin 2 → Prop)
+theorem template_old_eq (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled : Fin 2 → Prop)
     (c : Edge inc → ℝ) (G : FundingVertex L A I₀ Q T m → M → ℝ) (o : Name inc I₀) :
     linearMaterialPotential (tableFirst layout enabled (old c) (fallback c) (.inl o)) G = fundedOldPotential c G o := by
   funext x
@@ -61,7 +61,7 @@ private theorem template_old_eq (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en
   · simp [linearMaterialPotential,tableFirst,Fintype.sum_sum_type,old,oldReading,namedFirst,expandName,
       elementaryCoordinate,fundedOldPotential]
 
-private theorem template_enabled_eq (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled : Fin 2 → Prop)
+theorem template_enabled_eq (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled : Fin 2 → Prop)
     (c : Edge inc → ℝ) (G : FundingVertex L A I₀ Q T m → M → ℝ) (a : Fin 2) (j : PaidName Q T) (ha : enabled a) :
     linearMaterialPotential (tableFirst layout enabled (old c) (fallback c) (.inr (a,j))) G =
       fundedPaidPotential layout G a j := by

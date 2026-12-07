@@ -254,23 +254,22 @@ section MarkedProjection
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   {p k v : ℕ}
 
-/-- The mark is an unrestricted real graph-weight vector. The actual
-Gram equation supplies its entire normal on the material frame slice. -/
-theorem affineMetricChart_projection_null (s : Fin v → Finset (Fin v))
+/-- A smooth symmetric form may depend on any finite-dimensional mark.
+Only the dimension of this parameter appears in the affine fee, even if
+the resulting matrix has many more independent-looking entries. -/
+theorem markedAffineMetric_projection_null {Mark : Type*} [NormedAddCommGroup Mark] [NormedSpace ℝ Mark]
+    [FiniteDimensional ℝ Mark] (W : Mark → Matrix (Fin v) (Fin v) ℝ) (Dsym : ∀ u, (W u).IsSymm)
+    (hsW : ContDiff ℝ ∞ W)
     (V : Set X) (hV : IsOpen V) (g : X → Matrix (Fin k) (Fin k) ℝ)
     (hgs : ∀ x, (g x).IsSymm) (hg : ContDiffOn ℝ ∞ g V)
     (Y : (Fin p → ℝ) × X → Matrix (Fin k) (Fin v) ℝ) (hY : ContDiffOn ℝ ∞ Y (univ ×ˢ V))
-    (hfee : Module.finrank ℝ X + (∑ i : Fin v, (s i).card) < (k+1).choose 2) :
+    (hfee : Module.finrank ℝ X + Module.finrank ℝ Mark < (k+1).choose 2) :
     volume (Prod.fst '' {z ∈ univ ×ˢ V | (g z.2).PosDef ∧
       Surjective (fderiv ℝ (fun t => Y (t,z.2)) z.1) ∧
-      ∃ D : Matrix (Fin v) (Fin v) ℝ, D.IsSymm ∧ (∀ i j, j ∉ s i → D i j = 0) ∧
-        Y z*D*(Y z).transpose = -(g z.2)}) = 0 := by
-  let Mark := AffineGraphSlot s → ℝ
+      ∃ u : Mark, Y z*W u*(Y z).transpose = -(g z.2)}) = 0 := by
   let Z := (Fin p → ℝ) × (X × Mark)
   let π := fun z : Z => (z.1,z.2.1)
   let Ω := π ⁻¹' (univ ×ˢ V)
-  let W := fun u : Mark => affineGraphWitness s u
-  let Dsym := affineGraphWitness_symm s
   let N := fun (u : Mark) => frameGram (finiteCoordinateStress (W u)) (finiteCoordinateStress_symm _ (Dsym u))
   let G := fun z : Z => N z.2.2 (Y (π z)) + symmetricEntries (g z.2.1) (hgs z.2.1)
   let bad := {z : Z | π z ∈ univ ×ˢ V ∧ (g z.2.1).PosDef ∧
@@ -280,7 +279,7 @@ theorem affineMetricChart_projection_null (s : Fin v → Finset (Fin v))
   have hΩ : IsOpen Ω := (isOpen_univ.prod hV).preimage hπ.continuous
   have hY' : ContDiffOn ℝ ∞ (Y ∘ π) Ω := hY.comp hπ.contDiffOn (fun _ h => h)
   have hW : ContDiff ℝ ∞ (fun z : Z => W z.2.2) :=
-    (smooth_affineGraphWitness s).comp (contDiff_snd.comp contDiff_snd)
+    hsW.comp (contDiff_snd.comp contDiff_snd)
   have hg' : ContDiffOn ℝ ∞ (fun z : Z => g z.2.1) Ω :=
     hg.comp (contDiff_fst.comp contDiff_snd).contDiffOn (fun _ h => h.2)
   have hsmooth : ContDiffOn ℝ ∞ G Ω := by
@@ -329,8 +328,8 @@ theorem affineMetricChart_projection_null (s : Fin v → Finset (Fin v))
       exact ⟨(u,0),(DFunLike.congr_fun hchain u).symm.trans hu⟩
     have hdim : Module.finrank ℝ Z < p+Module.finrank ℝ (LinearMap.range (fderiv ℝ G z).toLinearMap) := by
       rw [LinearMap.range_eq_top.mpr hsur,finrank_top,symmetricPivotCoordinates_finrank]
-      change Module.finrank ℝ ((Fin p → ℝ) × (X × (AffineGraphSlot s → ℝ))) < _
-      rw [Module.finrank_prod,Module.finrank_prod,Module.finrank_fin_fun,affineGraphWitness_finrank]
+      change Module.finrank ℝ ((Fin p → ℝ) × (X × Mark)) < _
+      rw [Module.finrank_prod,Module.finrank_prod,Module.finrank_fin_fun]
       omega
     obtain ⟨T,hT,hzT,_,hTnull⟩ := GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null
       hΩ hsmooth contDiff_fst.contDiffOn hΩz (hzero z hz) hdim
@@ -338,9 +337,26 @@ theorem affineMetricChart_projection_null (s : Fin v → Finset (Fin v))
     rintro _ ⟨y,hy,rfl⟩
     exact ⟨y,⟨hy.2,hzero y hy.1⟩,rfl⟩
   apply measure_mono_null _ hnull
+  rintro _ ⟨z,⟨h,hg₀,ho,u,hzero⟩,rfl⟩
+  exact ⟨(z.1,z.2,u),⟨h,hg₀,ho,hzero⟩,rfl⟩
+
+/-- The mark is an unrestricted real graph-weight vector. The actual
+Gram equation supplies its entire normal on the material frame slice. -/
+theorem affineMetricChart_projection_null (s : Fin v → Finset (Fin v))
+    (V : Set X) (hV : IsOpen V) (g : X → Matrix (Fin k) (Fin k) ℝ)
+    (hgs : ∀ x, (g x).IsSymm) (hg : ContDiffOn ℝ ∞ g V)
+    (Y : (Fin p → ℝ) × X → Matrix (Fin k) (Fin v) ℝ) (hY : ContDiffOn ℝ ∞ Y (univ ×ˢ V))
+    (hfee : Module.finrank ℝ X + (∑ i : Fin v, (s i).card) < (k+1).choose 2) :
+    volume (Prod.fst '' {z ∈ univ ×ˢ V | (g z.2).PosDef ∧
+      Surjective (fderiv ℝ (fun t => Y (t,z.2)) z.1) ∧
+      ∃ D : Matrix (Fin v) (Fin v) ℝ, D.IsSymm ∧ (∀ i j, j ∉ s i → D i j = 0) ∧
+        Y z*D*(Y z).transpose = -(g z.2)}) = 0 := by
+  have hnull := markedAffineMetric_projection_null (affineGraphWitness s) (affineGraphWitness_symm s)
+    (smooth_affineGraphWitness s) V hV g hgs hg Y hY (by rwa [affineGraphWitness_finrank])
+  apply measure_mono_null _ hnull
   rintro _ ⟨z,⟨h,hg₀,ho,D,hD,hsupp,hzero⟩,rfl⟩
   obtain ⟨u,hu⟩ := affineGraphWitness_covers s D hD hsupp
-  exact ⟨(z.1,z.2,u),⟨h,hg₀,ho,by simpa only [W,π,hu] using hzero⟩,rfl⟩
+  exact ⟨z,⟨h,hg₀,ho,u,by simpa only [hu] using hzero⟩,rfl⟩
 
 end MarkedProjection
 

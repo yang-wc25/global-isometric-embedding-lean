@@ -17,18 +17,23 @@ import CriticalEmbedding.Coefficients.ComplexSequentialStalls
 import CriticalEmbedding.Coefficients.ComplexRectangularRank
 import CriticalEmbedding.Coefficients.ComplexSliceRank
 import CriticalEmbedding.Coefficients.ComplexStressCharts
+import CriticalEmbedding.Coefficients.DenseFundedCharacterElection
+import CriticalEmbedding.Coefficients.DenseRewrittenFunding
 import CriticalEmbedding.Coefficients.BundleMaskedSpan
 import CriticalEmbedding.Coefficients.HeldInertia
 import CriticalEmbedding.Coefficients.ElectedMaterialWindow
 import CriticalEmbedding.Coefficients.FundedMaterialSites
 import CriticalEmbedding.Coefficients.FundedPrefixInventory
 import CriticalEmbedding.Coefficients.FundedDonorEligibility
+import CriticalEmbedding.Coefficients.FundedDirectionWindow
 import CriticalEmbedding.Coefficients.FundedScalarWindow
 import CriticalEmbedding.Coefficients.FundedRewriteScalars
 import CriticalEmbedding.Coefficients.FundedRestrictedRelations
 import CriticalEmbedding.Coefficients.FlagStarElection
+import CriticalEmbedding.Coefficients.FixedMetricCongruence
 import CriticalEmbedding.Coefficients.InstalledSiteWindow
 import CriticalEmbedding.Coefficients.IntegralSparseWindow
+import CriticalEmbedding.Coefficients.IntegerFundedPrefixTables
 import CriticalEmbedding.Coefficients.JointFirstRank
 import CriticalEmbedding.Coefficients.JointSiteOffsets
 import CriticalEmbedding.Coefficients.LargeSparseRankNormals
@@ -53,8 +58,14 @@ import CriticalEmbedding.Coefficients.RawScoreElection
 import CriticalEmbedding.Coefficients.RealInertiaElection
 import CriticalEmbedding.Coefficients.RegisteredMaterialSites
 import CriticalEmbedding.Coefficients.RetainedMaskElection
+import CriticalEmbedding.Coefficients.RewrittenAffineMetric
+import CriticalEmbedding.Coefficients.RewrittenFundedSections
 import CriticalEmbedding.Coefficients.RewrittenIntegerWindow
 import CriticalEmbedding.Coefficients.RewrittenJetSubmersion
+import CriticalEmbedding.Coefficients.RewrittenLongSupport
+import CriticalEmbedding.Coefficients.RewrittenMaterialFrame
+import CriticalEmbedding.Coefficients.RewrittenRowBudget
+import CriticalEmbedding.Coefficients.RewrittenRowEmbedding
 import CriticalEmbedding.Coefficients.RewrittenSectionElection
 import CriticalEmbedding.Coefficients.RewrittenSparseTests
 import CriticalEmbedding.Coefficients.SparseGramIncidence
@@ -115,9 +126,9 @@ Fubini election; its full real and all complex plane conclusions therefore
 use the same numerical tuple and raw parameter. Compact graph-plane charts
 give a genuine numerical neighborhood. Exact basic-image restriction charts
 and their affine election now give the absolute ambient and relative
-restriction ranks for the same measured solution. Identifying every
-integer funded table with the affine prefix recipe and producing the
-complete rewritten baseline election remain upstream obligations.
+restriction ranks for the same measured solution. The integer funded
+table is now identified with its affine prefix recipe. Producing the
+complete rewritten baseline election remains an upstream obligation.
 The finite smaller basic registers now share one actual raw election. The
 physical baseline long-support test shares that election with the short
 support tests. A closed-support flag program uses the deleted-line table
@@ -143,4 +154,14 @@ share one numerical and material section across a preselected countable
 cutoff library. The nonhomogeneous metric equation uses the inverse of
 its actual compressed right-hand side to produce the full symmetric
 normal derivative on the original joint scalar family.
+Complete arithmetic candidates, including restored real shifts, are
+preselected on a countable basis. The final material-dependent numerical
+window therefore preserves both the graph and chronological elections.
+The same named integer table yields the absolute 13603S directional
+error, including the reserve diagonal, and its bounds transfer to final
+held rows with separate nonzero factors. The actual rewritten table
+embeds into a funded table without altering relation rank, and its
+genuine active graph stays in the original sparse area budget. The
+nonhomogeneous metric exclusion also holds for each fixed integer
+numerical array and for the same actual rewritten scalar firsts.
 -/

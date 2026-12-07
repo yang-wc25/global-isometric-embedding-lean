@@ -79,7 +79,7 @@ private theorem postRead_regular {X Y Z : Type*} [NormedAddCommGroup X] [NormedS
   rw [(T.hasFDerivAt.comp t d.hasFDerivAt).fderiv]
   exact hs.comp (hl t x hx)
 
-private def fixedCoords {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+def fixedCoords {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (c : (Fin p → ℝ) ≃L[ℝ] P) : (Fin p → ℝ) ≃L[ℝ] ((Fin 0 → ℝ) × P) :=
   c.trans (({toFun := fun t => (0,t), invFun := Prod.snd, left_inv := fun _ => rfl,
     right_inv := fun t => Prod.ext (Subsingleton.elim _ _) rfl,
@@ -157,7 +157,7 @@ theorem rewritten_bounded_sparse_null (C : ℕ) (hn : (absoluteBoundedSparseGram
   let G := effectiveSampleRead (sparseWitnessRows star i z u)
   have he (t : Fin p → ℝ) : T (F (t,y.2)) = fun a j => registerSynthesis
       (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) (fun i j => w (.inr (.inr (.inl (i,j)))))
-      (fun i j => w (.inr (.inr (.inr (.inl (i,j)))))) (fun i j => w (.inr (.inr (.inr (.inr (i,j)))))))
+      (fun i j => w (.inr (.inr (.inr (.inl (i,j)))))) (fun i j => w (.inr (.inr (.inr (.inr (i,j))))))
       (F (t,y.2)) (ord j) a := by
     funext a j
     exact congrFun (congrFun (registeredSampleMap_apply _ _ _ _ _ (F (t,y.2))) (ord j)) a

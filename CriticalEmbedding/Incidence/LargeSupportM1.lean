@@ -40,7 +40,8 @@ def ordinarySquares (w : J → ℝ) (g : Jet J n) (s : Sym2 (Fin n)) : ℝ :=
   ∑ j, w j * (g j (orderedPair s).1 * g j (orderedPair s).2)
 
 private def read (i : J) (a : Fin n) : Jet J n →L[ℝ] ℝ :=
-  (ContinuousLinearMap.proj a).comp (ContinuousLinearMap.proj i)
+  (ContinuousLinearMap.proj (R := ℝ) a : (Fin n → ℝ) →L[ℝ] ℝ).comp
+    (ContinuousLinearMap.proj (R := ℝ) i : Jet J n →L[ℝ] (Fin n → ℝ))
 
 /-- Differentiate the actual squares of the ordinary covectors in both
 slots. No independent variable is introduced for a derived public sum. -/
@@ -52,15 +53,19 @@ theorem hasFDerivAt_ordinarySquares (w : J → ℝ) (g : Jet J n) :
     HasFDerivAt (ordinarySquares w) (ordinaryDerivative w g) g := by
   apply hasFDerivAt_pi.mpr
   intro s
-  apply HasFDerivAt.sum
-  intro i _
-  exact (((read (J := J) i (orderedPair s).1).hasFDerivAt.mul
-    (read i (orderedPair s).2).hasFDerivAt).const_smul (w i))
+  have each (i : J) : HasFDerivAt
+      (fun x : Jet J n => w i * (x i (orderedPair s).1 * x i (orderedPair s).2))
+      (w i • (g i (orderedPair s).1 • read i (orderedPair s).2 +
+        g i (orderedPair s).2 • read i (orderedPair s).1)) g :=
+    ((read (J := J) i (orderedPair s).1).hasFDerivAt.mul
+      (read i (orderedPair s).2).hasFDerivAt).const_smul (w i)
+  simpa only [ordinarySquares,Finset.sum_apply] using
+    (HasFDerivAt.sum (u := Finset.univ) (fun i _ => each i))
 
 private theorem derivative_entry (w : J → ℝ) (g v : Jet J n) (s : Sym2 (Fin n)) :
     ordinaryDerivative w g v s = ∑ j, w j * (g j (orderedPair s).1 * v j (orderedPair s).2 +
       g j (orderedPair s).2 * v j (orderedPair s).1) := by
-  simp [ordinaryDerivative,read,ContinuousLinearMap.sum_apply]
+  simp [ordinaryDerivative,read,ContinuousLinearMap.sum_apply,mul_add]
 
 /-- Spanning covectors and nonzero true coefficients suffice, with either
 sign. For each target column choose coefficients in the actual spanning
@@ -246,12 +251,17 @@ theorem exact_split {k : ℕ} (selected : Finset (Fin q)) (w : Fin q → ℝ) (g
   classical
   funext s
   let f := fun j => w j * (g j (orderedPair s).1 * g j (orderedPair s).2)
-  have hs := Fintype.sum_subtype_add_sum_subtype (fun j => j ∈ selected) f
+  have hs : (∑ j : selected, f j.val) + (∑ j : {j : Fin q // j ∉ selected}, f j.val) = ∑ j, f j := by
+    calc
+      _ = (∑ j ∈ selected, f j) + ∑ j ∈ selectedᶜ, f j :=
+        congrArg₂ (· + ·) (Finset.sum_subtype selected (fun _ => Iff.rfl) f).symm
+          (Finset.sum_subtype selectedᶜ (fun j => Finset.mem_compl) f).symm
+      _ = _ := Finset.sum_add_sum_compl selected f
   simp only [orderedEntries, complementReadout, combination, ordinarySquares, Matrix.sum_apply,
     Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Pi.add_apply, Funded.covectorSquare, Matrix.of_apply]
   change (∑ j, f j) + _ = ((∑ j : {j : Fin q // j ∉ selected}, f j.val) + _) + ∑ j : selected, f j.val
   rw [← hs]
-  ring
+  ac_rfl
 
 /-- Restriction of a full-source zero to the one prescribed test plane. -/
 theorem restrict_evaluate {I : Type*} [Fintype I] {a : ℕ}
@@ -331,7 +341,9 @@ theorem materialM1_scale {k : ℕ} (g : Fin q → Fin n → ℝ) (H : Fin 2 → 
     (C : Matrix (Fin k) (Fin m) ℝ) (D t : Fin q → ℝ) (v : Fin 2 → Fin m → ℝ) (c : ℝ) :
     materialM1 g H C D (c • t) (c • v) = c • materialM1 g H C D t v := by
   have he : (fun i => D i * (c • t) i) = c • fun i => D i * t i := by funext i; exact mul_left_comm _ _ _
-  simp only [materialM1,he,combination_smul,Pi.smul_apply,Matrix.mulVec_smul,smul_add,Finset.smul_sum] <;> rfl
+  unfold materialM1
+  rw [he,combination_smul]
+  simp only [Pi.smul_apply,Matrix.mulVec_smul,combination_smul,smul_add,Finset.smul_sum]
 
 /-- The projective chart removes exactly one row coefficient. Both nuisance
 vectors receive the same normalization, and the true unrelated support is
@@ -342,7 +354,7 @@ theorem exists_normalized_M1_null {k : ℕ} (g : Fin (q+1) → Fin n → ℝ)
     (ht : t ≠ 0) (hz : materialM1 g H C D t v = 0) :
     ∃ (piv : Fin (q+1)) (coord : Fin q → ℝ) (v' : Fin 2 → Fin m → ℝ),
       materialM1 g H C D (piv.insertNth 1 coord) v' = 0 ∧
-      unrelatedCount unrelated (fun i => D i * piv.insertNth 1 coord i) = unrelatedCount unrelated (fun i => D i*t i) := by
+      unrelatedCount unrelated (fun i => D i * (piv.insertNth 1 coord : Fin (q+1) → ℝ) i) = unrelatedCount unrelated (fun i => D i*t i) := by
   classical
   obtain ⟨piv,hp⟩ : ∃ i, t i ≠ 0 := by by_contra! h; exact ht (funext h)
   let c := (t piv)⁻¹
@@ -364,7 +376,11 @@ point, angle, pulse, projective coefficients and the two nuisance vectors. -/
 abbrev Mark (n p f m : ℕ) := (Fin n → ℝ) × (Fin p → ℝ) × ℝ × (Fin f → ℝ) × (Fin 2 → Fin m → ℝ)
 
 theorem mark_finrank (n p f m : ℕ) : Module.finrank ℝ (Mark n p f m) = n + p + 1 + f + 2*m := by
-  simp [Mark,Module.finrank_prod,Module.finrank_pi] <;> ring
+  have h₂ : Module.finrank ℝ (Fin 2 → Fin m → ℝ) = 2*m := by
+    rw [Module.finrank_pi_fintype]
+    simp [Module.finrank_fin_fun,two_mul]
+  simp only [Mark,Module.finrank_prod,Module.finrank_fin_fun,CommSemiring.finrank_self,h₂]
+  omega
 
 /-- The exact large-support dimensional surplus after normalization. The
 ordinary test costs N; the q−1 row parameters and both full nuisance

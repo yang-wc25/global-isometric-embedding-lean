@@ -1,0 +1,180 @@
+import CriticalEmbedding.Coefficients.RewrittenRowEmbedding
+
+/-! Sparse graphs of the actual padded rewritten combinations. Only the
+genuine original isolates consume the long-support allowance. The moved
+edges at a mark inject into the points of a single old line. -/
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows
+
+open Matrix Set Function Manifold Incidence Incidence.OldRows Incidence.OldClassification
+  Incidence.FundedBaseline Incidence.MasterGroup Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.FundedGraph Incidence.PhysicalRegister Continuation
+open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
+
+variable {A L I₀ Q T : Type*} [Fintype A] [Fintype L] [Fintype I₀] [Fintype Q] [Fintype T]
+  {inc : L → A → Prop} [Fintype (Edge inc)] {m q n s v : ℕ}
+
+def genuineActive (o : Option L)
+    (name : Fin q ≃ FullName (Name (KeptInc inc o) (I₀ ⊕ Moved inc o)) Q T) (w : Fin q → ℝ) : Finset I₀ :=
+  Finset.univ.filter fun i => w (ordinarySlot name (.inl i)) ≠ 0
+
+theorem genuineActive_original (o : Option L) (name : Fin q ≃ FullName (Name inc I₀) Q T) (w : Fin q → ℝ) :
+    genuineActive o (name.trans (fullEquiv o)) w = activeOrdinary name w := by
+  ext i
+  simp [genuineActive,activeOrdinary,ordinarySlot,ordinaryName,fullEquiv,nameEquiv]
+
+theorem ambient_ordinary_at (o : Option L)
+    (name : Fin q ≃ FullName (Name (KeptInc inc o) (I₀ ⊕ Moved inc o)) Q T)
+    (allName : Fin s ≃ FullName (Name inc (I₀ ⊕ Edge inc)) Q T) (i : I₀ ⊕ Moved inc o) :
+    ordinarySlot allName (isolateEmbedding o i) = nameInclusion o name allName (ordinarySlot name i) := by
+  simp [nameInclusion,ordinarySlot,ordinaryName,ambientName,Function.Embedding.sumMap]
+
+theorem unused_edge_outside (o : Option L)
+    (name : Fin q ≃ FullName (Name (KeptInc inc o) (I₀ ⊕ Moved inc o)) Q T)
+    (allName : Fin s ≃ FullName (Name inc (I₀ ⊕ Edge inc)) Q T) (t : Edge inc) (ht : some t.val.1 ≠ o) :
+    ordinarySlot allName (.inr t) ∉ range (nameInclusion o name allName) := by
+  rintro ⟨j,hj⟩
+  have he : ambientName o (name j) = ordinaryName (.inr t) := by
+    simpa only [nameInclusion,ordinarySlot,Function.Embedding.trans_apply,Equiv.coe_toEmbedding,
+      Equiv.apply_symm_apply] using congrArg allName hj
+  rcases h : name j with (p | (e | (i | f))) | b <;> try rw [h] at he
+  · cases he
+  · cases he
+  · cases he
+  · have hft : f.val = t := Sum.inr.inj (Sum.inr.inj (Sum.inr.inj (Sum.inl.inj he)))
+    exact ht (hft ▸ f.property)
+  · cases he
+
+/-- All nonzero ambient ordinary coefficients are supported on genuine
+active original positions together with the edges from the deleted
+line. The other potential edge slots add no fee at this mark. -/
+theorem padded_active_bound (o : Option L)
+    (name : Fin q ≃ FullName (Name (KeptInc inc o) (I₀ ⊕ Moved inc o)) Q T)
+    (allName : Fin s ≃ FullName (Name inc (I₀ ⊕ Edge inc)) Q T) (w : Fin q → ℝ) :
+    (activeOrdinary allName (ambientCoefficient (nameInclusion o name allName) w)).card ≤
+      (genuineActive o name w).card + Fintype.card A := by
+  let f := nameInclusion o name allName
+  let in₁ : I₀ ↪ I₀ ⊕ Edge inc := Function.Embedding.inl
+  let in₂ : Moved inc o ↪ I₀ ⊕ Edge inc := (Function.Embedding.subtype _).trans Function.Embedding.inr
+  let K := (genuineActive o name w).map in₁ ∪ Finset.univ.map in₂
+  have hsub : activeOrdinary allName (ambientCoefficient f w) ⊆ K := by
+    intro t ht
+    have hne := (Finset.mem_filter.mp ht).2
+    rcases t with i | e
+    · have hid : ordinarySlot allName (.inl i) = f (ordinarySlot name (.inl i)) :=
+        ambient_ordinary_at o name allName (.inl i)
+      rw [hid,ambientCoefficient_at] at hne
+      exact Finset.mem_union_left _ (Finset.mem_map.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hne⟩,rfl⟩)
+    · by_cases h : some e.val.1 = o
+      · exact Finset.mem_union_right _ (Finset.mem_map.mpr ⟨⟨e,h⟩,Finset.mem_univ _,rfl⟩)
+      · exact (hne (ambientCoefficient_outside f w _ (unused_edge_outside o name allName e h))).elim
+  exact (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans (by
+    simp only [Finset.card_map,Finset.card_univ]
+    exact Nat.add_le_add_left (moved_card_le_points (inc := inc) o) _))
+
+local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
+  Fintype.ofFinite _
+
+abbrev oldIncidence (hn : 0 < n) (l : OldLine n) (p : RetainedPlanePoint n) := p ∈ oldRetainedLines n hn l
+
+/-- The graph used in the actual registered sparse-jet test. The
+short branch bounds the number of original unrelated positions.
+Both bounds hold on the same menu element, with the published absolute
+constant. The untrimmed degree graph works for any two relations. -/
+theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)
+    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
+    (enabled : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) :
+    let Δ := extendedDegree (oldDegree n)
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+    let B := fundedSquares layout enabled (keptScale c o) (name.trans (fullEquiv o))
+    let D := fun w => (paddedSquare f (combination B w)).submatrix e e
+    ∃ whole : Fin v → Finset (Fin v), (∀ i, (whole i).card ≤ Δ+1) ∧
+      (∀ w : Fin q → ℝ, (D w).IsSymm ∧ ∀ i k, k ∉ whole i → D w i k = 0) ∧
+      ∀ w : Fin q → ℝ, unrelatedCount (ordinarySlots name) w ≤ 3*n →
+        ∃ g : SparseStarMenu n v 6000000000 Δ, ∀ i k, k ∉ g.val i → D w i k = 0 := by
+  intro Δ layout f B D
+  let E₀ := Edge (oldIncidence pos)
+  let W := I₀ ⊕ E₀
+  let allName := (Fintype.equivFin (FullPositions n pos W)).symm
+  let reduced := name.trans (fullEquiv (inc := oldIncidence pos) o)
+  let u (w : Fin q → ℝ) := ambientCoefficient (nameInclusion o reduced allName) w
+  let allB := fundedSquares layout enabled c allName
+  have hpad (w : Fin q → ℝ) : paddedSquare f (combination B w) = combination allB (u w) :=
+    padded_funded_table layout enabled c o reduced allName w
+  let K (w : Fin q → ℝ) := activeOrdinary allName (u w)
+  let split : Fin v ≃ W ⊕ PhysicalVertices n Empty := e.trans splitOrdinary
+  let S := fullStar (oldStar (oldIncidence pos)) layout
+  let whole (i : Fin v) := (S (e i)).map e.symm.toEmbedding
+  have hdeg (i : Fin v) : (whole i).card ≤ Δ+1 := by
+    rw [show (whole i).card = (S (e i)).card from Finset.card_map _]
+    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (by omega)
+  have hsup (w : Fin q → ℝ) (i j : Fin v) (hj : j ∉ whole i) : D w i j = 0 := by
+    change paddedSquare f (combination B w) (e i) (e j) = 0
+    rw [hpad]
+    exact baseline_supported layout enabled c hc allName (u w) (e i) (e j) fun h =>
+      hj (Finset.mem_map.mpr ⟨e j,h,e.symm_apply_apply j⟩)
+  refine ⟨whole,hdeg,fun w => ⟨?_,hsup w⟩,?_⟩
+  · change ((paddedSquare f (combination B w)).submatrix e e).IsSymm
+    rw [hpad]
+    apply Matrix.IsSymm.submatrix
+    ext i j
+    change (∑ k, u w k • allB k) j i = (∑ k, u w k • allB k) i j
+    simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
+    apply Finset.sum_congr rfl
+    intro k _
+    change u w k * (_ * _) = u w k * (_ * _)
+    ring
+  · intro w hw
+    let rows := retainedRows split (K w)
+    let g := trim whole rows
+    have hA : Fintype.card (RetainedPlanePoint n) ≤ 36*n := by
+      have h := oldVertexCount_le pos
+      rw [Nat.card_sum,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at h
+      omega
+    have hactive := padded_active_bound o reduced allName w
+    have hcount : (K w).card ≤ 39*n := by
+      rw [show genuineActive o reduced w = activeOrdinary name w from genuineActive_original o name w,
+        activeOrdinary_card] at hactive
+      change (K w).card ≤ _ at hactive
+      omega
+    have hrow : rows.card ≤ 7000039*n := by
+      have h := retainedRows_card split (K w)
+      have hs := special_card_le pos
+      change rows.card ≤ _ at h
+      omega
+    have area : (∑ i, (g i).card) ≤ 6000000000*n*(Nat.sqrt n+1) := by
+      calc
+        _ ≤ rows.card*(846*(Nat.sqrt n+1)) := trim_sum whole rows _ fun i => (hdeg i).trans (closed_star_846 hn)
+        _ ≤ (7000039*n)*(846*(Nat.sqrt n+1)) := Nat.mul_le_mul_right _ hrow
+        _ = (7000039*846)*n*(Nat.sqrt n+1) := by ring
+        _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
+    refine ⟨⟨g,fun i => (trim_card whole rows i).trans (hdeg i),area⟩,?_⟩
+    intro i j hj
+    by_cases hi : i ∈ rows
+    · exact hsup w i j (fun h => hj (by simpa [g,trim,hi] using h))
+    · obtain ⟨z,hez,hz⟩ := missing_row split (K w) i hi
+      have he' : e i = ordinaryVertex z := splitOrdinary.injective hez
+      change paddedSquare f (combination B w) (e i) (e j) = 0
+      rw [hpad,he']
+      have hzero : u w (ordinarySlot allName z) = 0 := by
+        by_contra! h
+        exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+      change (∑ j, u w j • allB j) (ordinaryVertex z) (e j) = 0
+      rw [Matrix.sum_apply]
+      apply Finset.sum_eq_zero
+      intro t _
+      by_cases h : allName t = ordinaryName z
+      · have ht : t = ordinarySlot allName z := allName.injective (h.trans (allName.apply_symm_apply _).symm)
+        simp [ht,hzero]
+      · change u w t * (tableFirst layout enabled (old c) (fallback c) (allName t) (ordinaryVertex z) * _) = 0
+        rw [ordinary_entry,if_neg h,zero_mul,mul_zero]
+
+#print axioms rewritten_row_graph
+
+end CriticalEmbedding.Coefficients.FlagStarRows

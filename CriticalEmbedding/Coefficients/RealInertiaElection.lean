@@ -170,7 +170,7 @@ theorem electMaterialInertiaReserve {n : ℕ} {D : Type*} [Countable D]
   intro d Q hQ hkill
   obtain ⟨c, hc, _⟩ := A.covers x
   let e := extChartAt I (c : M)
-  obtain ⟨P,hP,hps,hr,hread⟩ := materialPolarWitness b c x hc Q hQ
+  obtain ⟨P,hP,hps,hr,hread⟩ := materialPolarWitness (I := I) (M := M) b (c : M) x hc Q hQ
   rw [← hr]
   apply hraw c (e x) (e.map_source hc) d P hP hps
   intro i

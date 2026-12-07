@@ -1,0 +1,319 @@
+import CriticalEmbedding.Coefficients.FixedMetricCongruence
+import CriticalEmbedding.Coefficients.RewrittenSparseTests
+import CriticalEmbedding.Coefficients.RewrittenMaterialFrame
+
+/-!
+# Affine metric comparison on the issued flag-star table
+
+On an active buffer the firsts are those of the actual rewrite. The
+inactive choice at a zero cutoff uses the original first. A countable
+menu can correlate each numerical table, scalar cutoff and frozen
+first prescription. A plane and the coefficients of a sparse funded
+combination may be selected after the common raw perturbation.
+-/
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows
+
+open Matrix Set Function Manifold MeasureTheory Incidence Incidence.FundedBaseline Incidence.OldRows
+  Incidence.OldClassification Incidence.MasterGroup Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.FundedGraph Incidence.PhysicalRegister Continuation
+open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
+
+section RawSection
+
+variable {D S O U A L B R J E H M K : Type*} [Fintype D] [Fintype S] [Fintype O] [Fintype U]
+  [Fintype A] [Fintype L] [Fintype B] [Fintype R] [Fintype J] [Countable K]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] {n p d v a : ℕ}
+
+/-- A fixed menu member is tested on its actual smooth open chart.
+The uncovered host directions are the material coordinates and the
+real Grassmann chart. The fixed right side adds no further directions. -/
+theorem fixedRewrittenMetric_null (C : ℕ) (hn : max 600 (largeProjectedSparseRealBill (C+3)).choose ≤ n)
+    (ha : n-2 ≤ a) (han : a ≤ n) (ord : Fin v ≃ RegisteredNames O A B J)
+    (e : Fin d ≃ RegisteredInputs L R U J) (w : JointNumberSpace O U A L B R)
+    (star : Fin v → Finset (Fin v)) (hstar : (∑ i, (star i).card) ≤ C*n*(Nat.sqrt n+1))
+    (atlas : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas (D ⊕ S))
+    (f₀ : D ⊕ S → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (center : M) (act : S → Prop) (base : ScalarJets D E → S → E →L[ℝ] ℝ)
+    (hb : ∀ i, ContDiff ℝ ∞ (fun j => base j i)) (ρ : S → M → ℝ)
+    (hρ : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ i)) (b : Module.Basis (Fin n) ℝ E)
+    (names : RegisteredInputs L R U J ↪ D ⊕ S) (g : E → Matrix (Fin n) (Fin n) ℝ)
+    (hgs : ∀ x, (g x).IsSymm) (hg : ContDiffOn ℝ ∞ g (extChartAt I center).target)
+    (hpos : ∀ x ∈ (extChartAt I center).target, (g x).PosDef) :
+    let V := rewriteOpen (I := I) center act ρ
+    let first := fixedFirsts atlas coords f₀ center act base ρ b names
+    let P := fun z => realSparseMaterialColumns ord w (first z)
+    volume (Prod.fst '' {z ∈ univ ×ˢ V | ∃ H₀ : Matrix (Fin a) (Fin n) ℝ, H₀.rank = a ∧
+      ∃ Z : Matrix (Fin v) (Fin v) ℝ, Z.IsSymm ∧ (∀ i j, j ∉ star i → Z i j = 0) ∧
+        (H₀*P z)*Z*(H₀*P z).transpose = -(H₀*g z.2*H₀.transpose)}) = 0 := by
+  let V := rewriteOpen (I := I) center act ρ
+  let F := fixedFirsts atlas coords f₀ center act base ρ b names
+  let raw := fun z => rawElementaryMatrix e (F z)
+  let C₀ := physicalCoefficientColumns e ord w
+  have hh := fixedFirsts_regular atlas coords f₀ hf center act base hb ρ hρ b names
+  have hraw := (rawElementaryMatrix (n := n) e).contDiff.comp_contDiffOn hh.2.1
+  have hsub (t : Fin p → ℝ) (x : E) (hx : x ∈ V) : Surjective (fderiv ℝ (fun u => raw (u,x)) t) := by
+    have hd := (hh.2.1.contDiffAt ((isOpen_univ.prod hh.1).mem_nhds
+      (show (t,x) ∈ univ ×ˢ V from ⟨mem_univ _,hx⟩))).differentiableAt (by simp)
+    have hs := hd.comp t (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
+    have he := ((rawElementaryMatrix (n := n) e).hasFDerivAt.comp t hs.hasFDerivAt).fderiv
+    change Surjective (fderiv ℝ (fun u => rawElementaryMatrix e (F (u,x))) t)
+    rw [show fderiv ℝ (fun u => rawElementaryMatrix e (F (u,x))) t = _ from he]
+    exact (rawElementaryMatrix_onto e).comp (hh.2.2 t x hx)
+  have hn' : Module.finrank ℝ E = n := by simpa using Module.finrank_eq_card_basis b
+  have hbudget := fixedMetricAllPlaneBill C n a hn ha han
+  have hnull := fixedMetric_allRealPlanes_projection_null (a := a) C₀ star V hh.1 g hgs
+    (fun x hx => hpos x hx.1) (hg.mono inter_subset_left) raw hraw hsub (by omega)
+  apply measure_mono_null _ hnull
+  rintro _ ⟨z,⟨hz,H₀,hH,Z,hZ,hS,hzero⟩,rfl⟩
+  refine ⟨z,⟨hz,H₀,hH,Z,hZ,hS,?_⟩,rfl⟩
+  simpa only [raw,C₀,rawElementary_physicalColumns,F] using hzero
+
+/-- The library may be indexed by a product of a prospective buffered
+program and a subsequently chosen integer-character candidate. The
+cutoff and old shifts may depend on that same index. -/
+theorem ae_rewrittenAffineMetric (C : ℕ) (hn : max 600 (largeProjectedSparseRealBill (C+3)).choose ≤ n)
+    (ha : n-2 ≤ a) (han : a ≤ n) (ord : Fin v ≃ RegisteredNames O A B J)
+    (e : Fin d ≃ RegisteredInputs L R U J) (w : K → JointNumberSpace O U A L B R)
+    (atlas : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas (D ⊕ S))
+    (f₀ : D ⊕ S → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (act : K → S → Prop) (base : K → ScalarJets D E → S → E →L[ℝ] ℝ)
+    (hb : ∀ k i, ContDiff ℝ ∞ (fun j => base k j i)) (ρ : K → S → M → ℝ)
+    (hρ : ∀ k i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ k i)) (b : Module.Basis (Fin n) ℝ E)
+    (names : RegisteredInputs L R U J ↪ D ⊕ S) (g : atlas.centers → E → Matrix (Fin n) (Fin n) ℝ)
+    (hgs : ∀ c x, (g c x).IsSymm) (hg : ∀ c, ContDiffOn ℝ ∞ (g c) (extChartAt I (c : M)).target)
+    (hpos : ∀ c, ∀ x ∈ (extChartAt I (c : M)).target, (g c x).PosDef) :
+    ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ k : K, ∀ c : atlas.centers,
+      ∀ x ∈ rewriteOpen (I := I) (c : M) (act k) (ρ k), ∀ H₀ : Matrix (Fin a) (Fin n) ℝ, H₀.rank = a →
+        let P := realSparseMaterialColumns ord (w k) (fixedFirsts atlas coords f₀ (c : M) (act k)
+          (base k) (ρ k) b names (t,x))
+        ∀ star : Fin v → Finset (Fin v), (∑ i, (star i).card) ≤ C*n*(Nat.sqrt n+1) →
+          ∀ Z : Matrix (Fin v) (Fin v) ℝ, Z.IsSymm → (∀ i j, j ∉ star i → Z i j = 0) →
+            (H₀*P)*Z*(H₀*P).transpose ≠ -(H₀*g c x*H₀.transpose) := by
+  let Graph := {s : Fin v → Finset (Fin v) // (∑ i, (s i).card) ≤ C*n*(Nat.sqrt n+1)}
+  let first := fun (k : K) (c : atlas.centers) => fixedFirsts atlas coords f₀ (c : M) (act k) (base k) (ρ k) b names
+  let P := fun (k : K) (c : atlas.centers) z => realSparseMaterialColumns ord (w k) (first k c z)
+  let bad := fun (k : K) (c : atlas.centers) (s : Graph) => Prod.fst '' {z ∈ univ ×ˢ
+    rewriteOpen (I := I) (c : M) (act k) (ρ k) | ∃ H₀ : Matrix (Fin a) (Fin n) ℝ, H₀.rank = a ∧
+      ∃ Z : Matrix (Fin v) (Fin v) ℝ, Z.IsSymm ∧ (∀ i j, j ∉ s.val i → Z i j = 0) ∧
+        (H₀*P k c z)*Z*(H₀*P k c z).transpose = -(H₀*g c z.2*H₀.transpose)}
+  have hnul (k : K) (c : atlas.centers) (s : Graph) : volume (bad k c s) = 0 :=
+    fixedRewrittenMetric_null C hn ha han ord e (w k) s.val s.property atlas coords f₀ hf (c : M)
+      (act k) (base k) (hb k) (ρ k) (hρ k) b names (g c) (hgs c) (hg c) (hpos c)
+  have hall := measure_iUnion_null fun k => measure_iUnion_null fun c => measure_iUnion_null (hnul k c)
+  filter_upwards [measure_eq_zero_iff_ae_notMem.mp hall] with t ht
+  intro k c x hx H₀ hH star hstar Z hZ hs hzero
+  exact ht (mem_iUnion.mpr ⟨k,mem_iUnion.mpr ⟨c,mem_iUnion.mpr ⟨⟨star,hstar⟩,(t,x),
+    ⟨⟨mem_univ _,hx⟩,H₀,hH,Z,hZ,hs,hzero⟩,rfl⟩⟩⟩)
+
+end RawSection
+
+section Sublist
+
+variable {ι V J₀ : Type*} [Fintype ι] [Fintype V] [Fintype J₀] {a q v : ℕ}
+
+/-- Relabel the ambient firsts once, then delete the unused elementary
+columns. The result is the true reduced physical square evaluation. -/
+theorem evaluate_reindexed_padding (e : Fin v ≃ V) (f : ι ↪ V) (P : Matrix (Fin a) (Fin v) ℝ)
+    (Z : Matrix ι ι ℝ) :
+    P*(paddedSquare f Z).submatrix e e*P.transpose =
+      ((P.submatrix id e.symm).submatrix id f)*Z*((P.submatrix id e.symm).submatrix id f).transpose := by
+  let Q := P.submatrix id e.symm
+  have he : Q.submatrix id e = P := by
+    ext i j
+    simp [Q]
+  have h := congruence_reindex e Q (paddedSquare f Z)
+  rw [he] at h
+  exact h.trans (evaluate_paddedSquare f Q Z)
+
+theorem combination_actualRows (P : Matrix (Fin a) ι ℝ) (rows : Fin q → Matrix ι ι ℝ) (u : Fin q → ℝ) :
+    combination (actualRows P rows) u = P*combination rows u*P.transpose := by
+  simp only [actualRows,evaluate,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul]
+
+/-- A sublist containing at most b genuinely unrelated names contributes
+at most b active unrelated coefficients when its weights are put back
+in the full physical order. -/
+theorem unrelatedCount_extension_bound (j : J₀ ↪ Fin q) (ordinary : Finset (Fin q)) (u : J₀ → ℝ) :
+    unrelatedCount ordinary (ambientCoefficient j u) ≤ (ordinary ∩ Finset.univ.map j).card := by
+  apply Finset.card_le_card
+  intro i hi
+  obtain ⟨ho,hn⟩ := Finset.mem_filter.mp hi
+  apply Finset.mem_inter.mpr
+  refine ⟨ho,?_⟩
+  by_contra hnmem
+  have hout : i ∉ Set.range j := by
+    rintro ⟨a,rfl⟩
+    exact hnmem (Finset.mem_map.mpr ⟨a,Finset.mem_univ _,rfl⟩)
+  exact hn (ambientCoefficient_outside j u i hout)
+
+/-- An affine exclusion for all short actual combinations excludes the
+right side from the ordinary real span of every admissible sublist. -/
+theorem shortRows_not_mem_span (rows : Fin q → Matrix (Fin a) (Fin a) ℝ)
+    (g : Matrix (Fin a) (Fin a) ℝ) (ordinary : Finset (Fin q)) (bound : ℕ)
+    (hex : ∀ u : Fin q → ℝ, unrelatedCount ordinary u ≤ bound → combination rows u ≠ -g)
+    (j : J₀ ↪ Fin q) (hj : (ordinary ∩ Finset.univ.map j).card ≤ bound) :
+    g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => rows (j i))) := by
+  intro h
+  have hneg : -g ∈ Submodule.span ℝ (Set.range (fun i : J₀ => rows (j i))) :=
+    Submodule.neg_mem _ h
+  rw [← Fintype.range_linearCombination] at hneg
+  obtain ⟨u,hu⟩ := hneg
+  apply hex (ambientCoefficient j u) ((unrelatedCount_extension_bound j ordinary u).trans hj)
+  change (∑ i, ambientCoefficient j u i • rows i) = -g
+  rw [sum_ambientCoefficient]
+  simpa only [Fintype.linearCombination_apply] using hu
+
+end Sublist
+
+section IssuedTable
+
+variable {I₀ J₀ : Type*} [Fintype I₀] [Fintype J₀] {n a v q : ℕ}
+
+local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
+  Fintype.ofFinite _
+
+/-- Every sparse test at the actual physical first table gives the
+affine comparison for each real combination of the issued funded rows
+having at most 3n nonzero genuine unrelated coefficients. -/
+theorem rewrittenFundedAffine_short (hn : 9 ≤ n) (pos : 0 < n)
+    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
+    (enabled : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n))
+    (P : Matrix (Fin a) (Fin v) ℝ) (g : Matrix (Fin a) (Fin a) ℝ)
+    (he : ∀ star : Fin v → Finset (Fin v), (∑ i, (star i).card) ≤ 6000000000*n*(Nat.sqrt n+1) →
+      ∀ Z : Matrix (Fin v) (Fin v) ℝ, Z.IsSymm → (∀ i j, j ∉ star i → Z i j = 0) →
+        P*Z*P.transpose ≠ -g) :
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+    let B := fundedSquares layout enabled (keptScale c o) (name.trans (fullEquiv o))
+    let Y := (P.submatrix id e.symm).submatrix id f
+    ∀ u : Fin q → ℝ, unrelatedCount (ordinarySlots name) u ≤ 3*n → combination (actualRows Y B) u ≠ -g := by
+  intro layout f B Y u hshort
+  obtain ⟨whole,_,hs,hloc⟩ := rewritten_row_graph hn pos e l r hl hr enabled c hc name o
+  let Z := (paddedSquare f (combination B u)).submatrix e e
+  obtain ⟨graph,hgraph⟩ := hloc u hshort
+  have h := he graph.val graph.property.2 Z (hs u).1 hgraph
+  rw [combination_actualRows]
+  exact fun hx => h ((evaluate_reindexed_padding e f P (combination B u)).trans hx)
+
+/-- The number of all funded positions need not be small. Only the
+number of ordinary positions belonging to the requested sublist is
+bounded when passing from its physical row map to its span. -/
+theorem rewrittenFundedAffine_span (hn : 9 ≤ n) (pos : 0 < n)
+    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
+    (enabled : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n))
+    (P : Matrix (Fin a) (Fin v) ℝ) (g : Matrix (Fin a) (Fin a) ℝ)
+    (he : ∀ star : Fin v → Finset (Fin v), (∑ i, (star i).card) ≤ 6000000000*n*(Nat.sqrt n+1) →
+      ∀ Z : Matrix (Fin v) (Fin v) ℝ, Z.IsSymm → (∀ i j, j ∉ star i → Z i j = 0) →
+        P*Z*P.transpose ≠ -g)
+    (j : J₀ ↪ Fin q) (hsize : (ordinarySlots name ∩ Finset.univ.map j).card ≤ 3*n) :
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+    let B := fundedSquares layout enabled (keptScale c o) (name.trans (fullEquiv o))
+    let Y := (P.submatrix id e.symm).submatrix id f
+    g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => actualRows Y B (j i))) := by
+  intro layout f B Y
+  apply shortRows_not_mem_span (actualRows Y B) g (ordinarySlots name) (3*n) _ j hsize
+  exact rewrittenFundedAffine_short hn pos e l r hl hr enabled c hc name o P g he
+
+end IssuedTable
+
+section GlobalMaterial
+
+variable {I₀ U V J₀ K M E H : Type*} [Fintype I₀] [Fintype U] [Fintype V] [Fintype J₀] [Countable K]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] {n a d q v p : ℕ}
+
+local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
+  Fintype.ofFinite _
+
+/-- At every admitted material point the physical fields are the globally
+rewritten scalar fields from the elected perturbation. The metric leaves
+the span of the actual retained row sublist in every real test plane.
+The parameter event is common to all the prescribed candidate programs. -/
+theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
+    (hn : max 600 (largeProjectedSparseRealBill (6000000000+3)).choose ≤ n)
+    (ha : n-2 ≤ a) (han : a ≤ n)
+    (ord : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (input : Fin d ≃ Original n (I₀ ⊕ Edge (oldIncidence pos)) V U)
+    (weights : K → CharacterNumbers n U V (Bank n))
+    (l r : K → Fin 2 → Triples n → ℝ) (hl : ∀ k a j, l k a j ≠ 0) (hr : ∀ k a j, r k a j ≠ 0)
+    (c : K → Edge (oldIncidence pos) → ℝ) (hc : ∀ k i, c k i ≠ 0)
+    (ρ : K → OldLine n → M → ℝ) (θ : K → Fin 2 → M → ℝ)
+    (hρ : ∀ k i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ k i)) (hθ : ∀ k i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ k i))
+    (act : K → Supplies pos → Prop) (atlas : FiniteJetAtlas I M)
+    (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas (Original n I₀ V U ⊕ Supplies pos))
+    (f₀ : Original n I₀ V U ⊕ Supplies pos → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (b : Module.Basis (Fin n) ℝ E) (metric : atlas.centers → E → Matrix (Fin n) (Fin n) ℝ)
+    (hgs : ∀ c x, (metric c x).IsSymm) (hg : ∀ c, ContDiffOn ℝ ∞ (metric c) (extChartAt I (c : M)).target)
+    (hpos : ∀ c, ∀ x ∈ (extChartAt I (c : M)).target, (metric c x).PosDef) :
+    ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ k : K, ∀ center : atlas.centers, ∀ x : M,
+      ∀ hx : x ∈ (extChartAt I (center : M)).source,
+      extChartAt I (center : M) x ∈ rewriteOpen (I := I) (center : M) (act k) (slotCutoff (ρ k) (θ k)) →
+      ∀ H₀ : Matrix (Fin a) (Fin n) ℝ, H₀.rank = a → ∀ (name : Fin q ≃ FullPositions n pos I₀)
+        (o : Option (OldLine n)) (enabled : Fin 2 → Prop) (j : J₀ ↪ Fin q),
+      (ordinarySlots name ∩ Finset.univ.map j).card ≤ 3*n →
+      let layout := fun s => namedLayout (count n) (colors n) (l k s) (r k s) (hl k s) (hr k s)
+      let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+      let B := fundedSquares layout enabled (keptScale (c k) o) (name.trans (fullEquiv o))
+      let inputs := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U)
+        (Q := Quints n) (T := Triples n)
+      let atoms := effectiveAtoms layout (c k) (physicalWeights (weights k)) (ρ k) (θ k) (act k)
+        (affineGlobalField atlas f₀ (coords t))
+      let fields := characterPhysicalFields (weights k) (fun j => atoms (inputs j))
+      let P := basisFirstMatrix (materialChartBasis b hx) (fun i => intrinsicScalarFirst (I := I) (fields i) x)
+      let Y := (H₀*P).submatrix id f
+      H₀*metric center (extChartAt I (center : M) x)*H₀.transpose ∉
+        Submodule.span ℝ (Set.range (fun i : J₀ => actualRows Y B (j i))) := by
+  let layout := fun (k : K) s => namedLayout (count n) (colors n) (l k s) (r k s) (hl k s) (hr k s)
+  let names := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U) (Q := Quints n) (T := Triples n)
+  let cutoff := fun k => slotCutoff (inc := oldIncidence pos) (Q := Quints n) (T := Triples n) (ρ k) (θ k)
+  let base := fun k => slotBase (layout k) (c k) physicalWeights (weights k)
+  have hbase (k : K) (s : Supplies pos) : ContDiff ℝ ∞ (fun z => base k z s) :=
+    (slotBase_smooth (layout k) (c k) physicalWeights physicalWeights_smooth s).comp (contDiff_const.prodMk contDiff_id)
+  have hcut (k : K) (s : Supplies pos) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (cutoff k s) := by
+    rcases s with i | ⟨a,j⟩
+    · exact hρ k i.val.1
+    · exact hθ k a
+  have hall := ae_rewrittenAffineMetric 6000000000 hn ha han (ord.trans channel) input weights atlas coords
+    f₀ hf act base hbase cutoff hcut b names metric hgs hg hpos
+  filter_upwards [hall] with t ht
+  intro k center x hx hallowed H₀ hH name o enabled j hj
+  let y := extChartAt I (center : M) x
+  let atoms := effectiveAtoms (layout k) (c k) (physicalWeights (weights k)) (ρ k) (θ k) (act k)
+    (affineGlobalField atlas f₀ (coords t))
+  let fields := characterPhysicalFields (weights k) (fun j => atoms (names j))
+  let P := basisFirstMatrix (materialChartBasis b hx) (fun i => intrinsicScalarFirst (I := I) (fields i) x)
+  let read := fixedFirsts atlas coords f₀ (center : M) (act k) (base k) (cutoff k) b names (t,y)
+  let Y := realSparseMaterialColumns (ord.trans channel) (weights k) read
+  have hP : Y = P.submatrix id ord :=
+    physical_effective_table pos atlas coords f₀ hf (layout k) (c k) (weights k) (ρ k) (θ k) (hρ k) (hθ k)
+      (act k) (center : M) t x hx b ord
+  have hY : (H₀*Y).submatrix id ord.symm = H₀*P := by
+    rw [hP]
+    have hh := (Matrix.submatrix_mul_equiv H₀ (P.submatrix id ord) id (Equiv.refl _) ord.symm).symm
+    change (H₀*P.submatrix id ord).submatrix id ord.symm = H₀*P
+    rw [hh]
+    congr 1
+    ext i s
+    simp
+  have h₀ : 9 ≤ n := by have := (le_max_left _ _).trans hn; omega
+  have hr := rewrittenFundedAffine_span h₀ pos ord (l k) (r k) (hl k) (hr k) enabled (c k) (hc k)
+    name o (H₀*Y) (H₀*metric center y*H₀.transpose) (ht k center y hallowed H₀ hH) j hj
+  dsimp only at hr ⊢
+  rw [hY] at hr
+  exact hr
+
+end GlobalMaterial
+
+end CriticalEmbedding.Coefficients.FlagStarRows

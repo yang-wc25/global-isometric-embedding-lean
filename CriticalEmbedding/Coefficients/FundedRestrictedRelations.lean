@@ -410,7 +410,7 @@ def reserveOwner (e : Fin v ≃ PhysicalVertices n W) {b : ℕ} (reserve : Fin b
     have hh := e.symm.injective he
     exact reserve.injective (Sum.inl.inj (Sum.inr.inj (Sum.inr.inj (Sum.inl.inj hh))))
 
-private theorem ordinary_row_matrix {L Z Q R : Type*} {inc : L → Z → Prop} [Fintype L] [Fintype Z]
+theorem ordinary_row_matrix {L Z Q R : Type*} {inc : L → Z → Prop} [Fintype L] [Fintype Z]
     [Fintype (Edge inc)] [Fintype Q] [Fintype R] {b : ℕ}
     (layout : Fin 2 → Layout (Fin (b+12)) Q R) (enabled : Fin 2 → Prop) (c : Edge inc → ℝ)
     (name : Fin k ≃ FullName (Name inc W) Q R)

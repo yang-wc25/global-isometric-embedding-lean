@@ -273,7 +273,7 @@ private theorem basePotential_eq (layout : Fin 2 → Layout (Fin (m+12)) Q T) (c
       Finset.sum_mul,Finset.mul_sum,mul_assoc]
     rw [Finset.sum_comm]
 
-private theorem chart_first_sum (a : D → ℝ) (f : D → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f i))
+theorem chart_first_sum (a : D → ℝ) (f : D → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f i))
     (c : M) {y : E} (hy : y ∈ (extChartAt I c).target) :
     fderiv ℝ (linearMaterialPotential a f ∘ (extChartAt I c).symm) y =
       ∑ i, a i • fderiv ℝ (f i ∘ (extChartAt I c).symm) y := by
