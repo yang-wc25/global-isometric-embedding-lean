@@ -1,0 +1,76 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:38:49Z",
+  "commit_sha": "afa46009cd43734f22c47f364db3a21d702ecc27",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 59,
+    "removed": 160
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalRawGraphEntry",
+    "CriticalEmbedding.Convergence.PhysicalQuarticWeights",
+    "CriticalEmbedding.Convergence.PhysicalConstructedEndpoint"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_physicalBlockFamily_with_first",
+    "CriticalEmbedding.Convergence.exists_reference_caps_preserving_initial_amplitude",
+    "CriticalEmbedding.Convergence.uniform_physicalBlockEntrance_of_installed_jets",
+    "CriticalEmbedding.Convergence.exists_rawGraph_physicalEntry",
+    "CriticalEmbedding.Convergence.exists_reference_tail_at_installed_entrance",
+    "CriticalEmbedding.Convergence.PhysicalFiniteStep.localPhysicalPairEdge",
+    "CriticalEmbedding.Convergence.SuccessiveQuarticWeightSolvers.exists_weights",
+    "CriticalEmbedding.Convergence.physicalQuarticPacketSolve_of_individualWeights",
+    "CriticalEmbedding.Convergence.exists_fixedBlock_constructed_endpoint",
+    "CriticalEmbedding.Convergence.PhysicalEndpointAtPrice.of_firstEntrance"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalRawGraphEntry.lean": {
+      "bytes": 17978,
+      "git_blob_sha": "dce91b1e64f23d51726dcf81015479375b11c1f4"
+    },
+    "CriticalEmbedding/Convergence/PhysicalQuarticWeights.lean": {
+      "bytes": 19023,
+      "git_blob_sha": "6a805d77e46090537471ba635b68de4dfac0247a"
+    },
+    "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean": {
+      "bytes": 20419,
+      "git_blob_sha": "877a98b6d6e8c75876a3b1521d6c86d7214afbac"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalRawGraphEntry CriticalEmbedding.Convergence.PhysicalQuarticWeights CriticalEmbedding.Convergence.PhysicalConstructedEndpoint",
+      "exit_code": 1,
+      "duration_sec": 32.49,
+      "output_bytes": 266361
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 58.44
+}
