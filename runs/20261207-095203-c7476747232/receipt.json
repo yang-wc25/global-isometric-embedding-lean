@@ -1,0 +1,75 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T09:53:55Z",
+  "commit_sha": "1f9a66e4e26d566bc9264484ca0b34ffff4765ad",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Stress.ReferenceNormalSprayKernelGraph",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayKernelGraphChecks",
+    "CriticalEmbedding.Installation.CoefficientSphereRotation",
+    "CriticalEmbedding.Installation.CoefficientSphereRotationChecks"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_realizes_kernelGraphVelocity",
+    "CriticalEmbedding.Installation.PulseRotation.rotation_fourEnergyColumns_coefficientSpherePath",
+    "CriticalEmbedding.Installation.PulseRotation.fourEnergyColumns_coefficientSpherePath_mem_hemisphere",
+    "CriticalEmbedding.Installation.PulseRotation.rotation_referenceNormalSphereSpray"
+  ],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/Stress/ReferenceNormalSprayKernelGraph.lean": {
+      "bytes": 6002,
+      "git_blob_sha": "26f67b3b2408d7e4d336a25b525359524f0e7db9"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayKernelGraphChecks.lean": {
+      "bytes": 248,
+      "git_blob_sha": "12d46050dfb3171758dfa58428bde0747cedd574"
+    },
+    "CriticalEmbedding/Installation/CoefficientSphereRotation.lean": {
+      "bytes": 8892,
+      "git_blob_sha": "5096be3a29cdb4629d614e28c72fe7d544949c11"
+    },
+    "CriticalEmbedding/Installation/CoefficientSphereRotationChecks.lean": {
+      "bytes": 679,
+      "git_blob_sha": "d301abc6d86d831de1820e5e82c2e34ade9c669b"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Stress.ReferenceNormalSprayKernelGraph CriticalEmbedding.Stress.ReferenceNormalSprayKernelGraphChecks CriticalEmbedding.Installation.CoefficientSphereRotation CriticalEmbedding.Installation.CoefficientSphereRotationChecks",
+      "exit_code": 0,
+      "duration_sec": 85.43,
+      "output_bytes": 52136
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.65,
+      "output_bytes": 6286
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 114.59
+}
