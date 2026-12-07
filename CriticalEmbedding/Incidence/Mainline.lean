@@ -1,4 +1,5 @@
 import CriticalEmbedding.Incidence.ActualMasterRows
+import CriticalEmbedding.Incidence.ActualProtectedCopies
 import CriticalEmbedding.Incidence.AffineLargeSupportM1
 import CriticalEmbedding.Incidence.AlgebraLemmas
 import CriticalEmbedding.Incidence.BaselineDetectorElection
@@ -10,10 +11,13 @@ import CriticalEmbedding.Incidence.FundedRegisterRows
 import CriticalEmbedding.Incidence.FundedBaselineFaithful
 import CriticalEmbedding.Incidence.GoodCopyDerivative
 import CriticalEmbedding.Incidence.JointJetFamily
+import CriticalEmbedding.Incidence.JointBaselineDetector
 import CriticalEmbedding.Incidence.MeasuringCoupling
 import CriticalEmbedding.Incidence.MaterialTableElection
 import CriticalEmbedding.Incidence.PairPayment
 import CriticalEmbedding.Incidence.PulseReservation
+import CriticalEmbedding.Incidence.RegisteredShortKernel
+import CriticalEmbedding.Incidence.SharpBaselineWitness
 import CriticalEmbedding.Incidence.SiteCost
 import CriticalEmbedding.Coefficients.Continuation.FiniteOldPlane
 import CriticalEmbedding.Coefficients.Continuation.OldPlaneInventory
@@ -30,7 +34,10 @@ jet family. Theorems keep their existing
 namespaces so that consumers do not acquire duplicate definitions of a held
 row or of the actual measuring solution.
 
-The geometric sparse-rank and short-null exclusions are explicit premises of
-the old-row consumer.  Importing this module does not supply those elections
-or assert that the complete G01--G05 construction is closed.
+The same registered scalar family now supplies the bounded-rank short-null
+election. A joint raw/detector projection gives the common detector without
+an external material-host hypothesis. The genuine baseline produces a short
+witness charged to the old degree, and its actual funded registers give
+protected copies and donor payments. The unbounded sparse-rank election
+remains an upstream obligation for the complete construction.
 -/

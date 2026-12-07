@@ -72,7 +72,7 @@ private theorem unitBox_compact (q : ℕ) : IsCompact (unitBox q) :=
 private theorem abs_le_one_of_box {w : Fin q → ℝ} (hw : w ∈ unitBox q) (i : Fin q) : |w i| ≤ 1 :=
   abs_le.mpr (hw i (mem_univ i))
 
-private theorem rows_proportional {rows : Fin q → Matrix (Fin n) (Fin n) ℝ}
+theorem baselineRelations_proportional {rows : Fin q → Matrix (Fin n) (Fin n) ℝ}
     (hr : BaselineCorankAtMostOne rows) {w v : Fin q → ℝ} (hw : w ≠ 0)
     (hwk : combination rows w = 0) (hvk : combination rows v = 0) :
     ∃ c : ℝ, v = c • w := by
@@ -91,7 +91,7 @@ def purePointCore (slot : A ↪ Fin q) (rows : M → Fin q → Matrix (Fin n) (F
   {x | ∃ w ∈ unitBox q, w (slot a) = 1 ∧ combination (rows x) w = 0 ∧
     ∀ i ∉ range slot, w i = 0}
 
-private theorem closed_combination (rows : M → Fin q → Matrix (Fin n) (Fin n) ℝ)
+theorem isClosed_materialCombination (rows : M → Fin q → Matrix (Fin n) (Fin n) ℝ)
     (hc : ∀ i a b, Continuous (fun x => rows x i a b)) :
     IsClosed {z : M × (Fin q → ℝ) | combination (rows z.1) z.2 = 0} := by
   have h : Continuous (fun z : M × (Fin q → ℝ) => combination (rows z.1) z.2) := by
@@ -116,7 +116,7 @@ theorem purePointCore_compact (slot : A ↪ Fin q) (rows : M → Fin q → Matri
   have hT : IsClosed T := isClosed_iInter fun i =>
     isClosed_eq ((continuous_apply i.val).comp continuous_snd) continuous_const
   have hX : IsCompact X := isCompact_univ.prod (unitBox_compact q)
-  have hcmp := (hX.inter_right (hP.inter ((closed_combination rows hc).inter hT))).image continuous_fst
+  have hcmp := (hX.inter_right (hP.inter ((isClosed_materialCombination rows hc).inter hT))).image continuous_fst
   convert hcmp using 1
   ext x
   constructor
@@ -180,7 +180,7 @@ theorem purePointCore_card (slot : A ↪ Fin q) (rows : M → Fin q → Matrix (
     let f : ↥(siteCoreNames (purePointCore slot rows) x) → {b : A // w (slot b) ≠ 0} := fun b =>
       ⟨b.1, by
         obtain ⟨v, _, hvb, hv, _⟩ := (Finset.mem_filter.mp b.2).2
-        obtain ⟨c, hc⟩ := rows_proportional (hcor x) hne hw hv
+        obtain ⟨c, hc⟩ := baselineRelations_proportional (hcor x) hne hw hv
         intro hz
         simpa [hc, hz] using hvb⟩
     have hi : Injective f := fun b d heq => Subtype.ext (congrArg Subtype.val heq)
@@ -201,7 +201,7 @@ private theorem weakAt_compact (slot : A ↪ Fin q) (rows : M → Fin q → Matr
   have hP : IsClosed P := isClosed_eq (((continuous_apply _).comp continuous_snd).abs) continuous_const
   have hW : IsClosed W := isClosed_le (((continuous_apply _).comp continuous_snd).abs) continuous_const
   have hX : IsCompact X := isCompact_univ.prod (unitBox_compact q)
-  have hcmp := (hX.inter_right (hP.inter ((closed_combination rows hc).inter hW))).image continuous_fst
+  have hcmp := (hX.inter_right (hP.inter ((isClosed_materialCombination rows hc).inter hW))).image continuous_fst
   convert hcmp using 1
   ext x
   constructor
@@ -216,7 +216,7 @@ private theorem purePointCore_not_weak (slot : A ↪ Fin q) (rows : M → Fin q 
   rintro x ⟨w, hw, ha, hker, _⟩ hbad
   obtain ⟨j, v, _, hj, hvker, hvweak⟩ := mem_iUnion.mp hbad
   have hne : w ≠ 0 := by intro he; simpa [he] using ha
-  obtain ⟨c, rfl⟩ := rows_proportional (hcor x) hne hker hvker
+  obtain ⟨c, rfl⟩ := baselineRelations_proportional (hcor x) hne hker hvker
   change |c * w j| = 1 at hj
   change |c * w (slot a)| ≤ 1/2 at hvweak
   rw [ha, mul_one] at hvweak

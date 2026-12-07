@@ -1,11 +1,23 @@
 import CriticalEmbedding.Incidence.Mainline
 import CriticalEmbedding.Coefficients.CanonicalPrimeUniformBounds
+import CriticalEmbedding.Coefficients.ColoredSiteElection
+import CriticalEmbedding.Coefficients.CommonMaterialProjection
+import CriticalEmbedding.Coefficients.ComplexOrdinaryIncidence
+import CriticalEmbedding.Coefficients.ComplexRectangularRank
 import CriticalEmbedding.Coefficients.ComplexSliceRank
+import CriticalEmbedding.Coefficients.ComplexStressCharts
 import CriticalEmbedding.Coefficients.BundleMaskedSpan
 import CriticalEmbedding.Coefficients.HeldInertia
+import CriticalEmbedding.Coefficients.ElectedMaterialWindow
+import CriticalEmbedding.Coefficients.FundedMaterialSites
+import CriticalEmbedding.Coefficients.InstalledSiteWindow
 import CriticalEmbedding.Coefficients.JointFirstRank
+import CriticalEmbedding.Coefficients.JointSiteOffsets
+import CriticalEmbedding.Coefficients.LargeSparseRankNormals
 import CriticalEmbedding.Coefficients.MaskedSpan
 import CriticalEmbedding.Coefficients.MaterialRawScores
+import CriticalEmbedding.Coefficients.MaterialRelationSites
+import CriticalEmbedding.Coefficients.MaterialSquareRows
 import CriticalEmbedding.Coefficients.OptionalMaskBudget
 import CriticalEmbedding.Coefficients.PencilStallStrata
 import CriticalEmbedding.Coefficients.PhysicalCoefficientWindow
@@ -15,6 +27,7 @@ import CriticalEmbedding.Coefficients.PurePointSites
 import CriticalEmbedding.Coefficients.QuadraticIncidence
 import CriticalEmbedding.Coefficients.RawScoreElection
 import CriticalEmbedding.Coefficients.RealInertiaElection
+import CriticalEmbedding.Coefficients.RegisteredMaterialSites
 import CriticalEmbedding.Coefficients.RetainedMaskElection
 import CriticalEmbedding.Coefficients.SparseGramIncidence
 import CriticalEmbedding.Coefficients.SparseGramWitness
@@ -56,6 +69,14 @@ and radical equations for an individual pencil stall are also exported.
 physical tensor sections, masks and measuring solution through every finite
 jet order. The polynomial prefix kernel frame and causal joint normal map
 retain all raw-dependent unselected data as ancillary data.
-The raw sparse elections and the exclusion of eight square-root-many
-prefix stalls remain mathematical inputs to their respective consumers.
+The complex ordinary-square projection is proved using the real and
+imaginary forms of the same normalized witness and all actual singular
+branches. Its complex chart parameters are charged at their full real
+dimension. The all-complex-plane bounded sparse election, common finite
+integer projections, and the two large-sparse normal branches are exported.
+The material square relations, countable-menu joint label election, actual
+colored sites and same-solution physical window are linked through the
+original scalar fields. The full large-sparse projection and joint integer
+specialization, and the simultaneous prefix-stall exclusion with the revised
+32S real bill, remain separate upstream obligations.
 -/

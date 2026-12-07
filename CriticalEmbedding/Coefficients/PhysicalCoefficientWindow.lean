@@ -178,8 +178,9 @@ theorem protectedChartRows_smooth (b : Module.Basis (Fin n) ℝ E) (c : M)
   have hα (i : Fin q) : ContDiffOn ℝ ∞ (protectedChartFirst (I := I) b c (recipe i)) (T ×ˢ univ) := by
     apply contDiffOn_pi.mpr
     intro j
-    have hD := (smooth_recipeChart c (recipe i) (hr i)).fderiv_of_isOpen
-      ((isOpen_extChartAt_target (I := I) c).prod isOpen_univ) (m := ∞) (by simp)
+    have hD : ContDiffOn ℝ ∞ (fun z => fderiv ℝ (recipeChart (I := I) c (recipe i)) z) (T ×ˢ univ) :=
+      (smooth_recipeChart c (recipe i) (hr i)).fderiv_of_isOpen
+        ((isOpen_extChartAt_target (I := I) c).prod isOpen_univ) (by simp)
     apply (hD.comp hbase.contDiffOn (fun _ hz => ⟨hz.1, mem_univ _⟩)).clm_apply
     exact (show ContDiff ℝ ∞ (fun z : E × (K → ℝ × (Fin n → ℝ)) => (b j, fun k => (z.2 k).2 j)) by fun_prop).contDiffOn
   apply contDiffOn_pi.mpr

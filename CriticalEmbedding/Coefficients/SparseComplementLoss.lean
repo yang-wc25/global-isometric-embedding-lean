@@ -25,7 +25,7 @@ section Support
 
 variable {K M : Type*} [Field K] [Fintype M] {v : ℕ}
 
-private theorem columnLeftInverse {T : Type*} [Fintype T] (A : Matrix M T K)
+theorem columnLeftInverse {T : Type*} [Fintype T] (A : Matrix M T K)
     (h : A.rank = Fintype.card T) : ∃ L : Matrix T M K, L * A = 1 := by
   classical
   have hs := Matrix.mulVec_surjective_iff_rank_eq_card.mpr (A.rank_transpose.trans h)
