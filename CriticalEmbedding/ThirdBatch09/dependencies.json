@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: original 20 canonical nodes plus SLQ1 have actual native target and named standard-axiom acceptance. Original 7 unused historical standalone checks remain archived/uncompiled. SLQ2 same-module Banach extension has a registered interface/reuse DAG and no native execution yet. Unconditional Theorem1 and repository-wide build remain OPEN.",
+  "proof_status": "Phase 2: all 22 canonical nodes in the expanded original ledger (20 original plus C-delegated SLQ1/SLQ2) have actual native target and named standard-axiom acceptance. The original 7 unused historical checks remain archived/uncompiled. Unconditional Theorem1 and the repository-wide build remain OPEN; continue actual physical-source/finite-grid consumption and only complementary unclaimed work.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2713,7 +2713,7 @@
       ],
       "canonical_file_present": true,
       "proof_body_started": true,
-      "native_execution_count": 4,
+      "native_execution_count": 5,
       "actual_type": "CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound : ∀ (n N : ℕ),\n  ∃ C,\n    0 < C ∧\n      ∀ (f : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ) (δ : ℝ) (t : EuclideanSpace ℝ (Fin n)),\n        0 < δ →\n          δ ≤ 1 →\n            ‖δ ^ n • ∑' (z : Fin n → ℤ), f (t + δ • WithLp.toLp 2 fun i => ↑(z i)) -\n                  ∫ (x : EuclideanSpace ℝ (Fin n)), f x‖ ≤\n              C * δ ^ N *\n                ∑ j ∈ Finset.range (N + n + 1 + 1), ∫ (x : EuclideanSpace ℝ (Fin n)), ‖iteratedFDeriv ℝ j (⇑f) x‖",
       "actual_axioms": [
         "propext",
@@ -2763,7 +2763,27 @@
           "build_exit": 1,
           "duration_seconds": 17.47
         }
-      ]
+      ],
+      "latest_native_acceptance": {
+        "source_commit": "44b9a54eb00adf4431d78494e56e207bf065e869",
+        "request": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486642095",
+        "reply": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7487256107",
+        "receipt_ref": "c887d69f262689a9395ea956496f50539e4c779c",
+        "receipt_directory": "runs/20261207-153522-c7486642095",
+        "target": "CriticalEmbedding.Endpoint.SpatialLatticeQuadrature",
+        "build_exit": 0,
+        "build_duration_seconds": 13.8,
+        "query_exit": 0,
+        "query_duration_seconds": 5.29,
+        "actual_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "full_type_printed": true,
+        "current_canonical_source_matches": true
+      }
     },
     {
       "id": "T3.09.SLQ2",
@@ -2771,7 +2791,7 @@
       "file": "CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean",
       "kind": "same canonical section: real Banach-valued quadrature",
       "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7486421245",
-      "status": "phase-one interface and reuse DAG registered; proof candidates being assembled; no native execution",
+      "status": "canonical; actual target exit0 and complete named type/standard-axiom query exit0",
       "planned_public_names": [
         "CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound_banach"
       ],
@@ -2801,17 +2821,46 @@
         "C selected before codomain B, function, mesh and translation"
       ],
       "remaining_obligations": [
-        "finish exact composition and native target/named-axiom acceptance",
-        "same physical source and uniform L1 prices remain C producers"
+        "C supplies the actual physical Schwartz field and its uniform spatial/mixed L1 derivative prices",
+        "C/B identify the same selected finite physical center grid and original source measure/Jacobian",
+        "Theorem1 and the full repository build remain open"
       ],
       "canonical_file_present": true,
       "proof_body_started": true,
-      "native_execution_count": 0,
-      "actual_type": null,
-      "actual_axioms": null,
-      "actual_native_exit": null,
-      "public_declaration_present": false,
-      "source_integration_started": false
+      "native_execution_count": 1,
+      "actual_type": "CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound_banach : ∀ (n N : ℕ),\n  ∃ C,\n    0 < C ∧\n      ∀ (B : Type u_1) [inst : NormedAddCommGroup B] [inst_1 : NormedSpace ℝ B] [CompleteSpace B]\n        (f : SchwartzMap (EuclideanSpace ℝ (Fin n)) B) (δ : ℝ) (t : EuclideanSpace ℝ (Fin n)),\n        0 < δ →\n          δ ≤ 1 →\n            ‖δ ^ n • ∑' (z : Fin n → ℤ), f (t + δ • WithLp.toLp 2 fun i => ↑(z i)) -\n                  ∫ (x : EuclideanSpace ℝ (Fin n)), f x‖ ≤\n              C * δ ^ N *\n                ∑ j ∈ Finset.range (N + n + 1 + 1), ∫ (x : EuclideanSpace ℝ (Fin n)), ‖iteratedFDeriv ℝ j (⇑f) x‖",
+      "actual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_native_exit": {
+        "target": 0,
+        "query": 0
+      },
+      "public_declaration_present": true,
+      "source_integration_started": true,
+      "public_name": "CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound_banach",
+      "native_acceptance": {
+        "source_commit": "44b9a54eb00adf4431d78494e56e207bf065e869",
+        "request": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486642095",
+        "reply": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7487256107",
+        "receipt_ref": "c887d69f262689a9395ea956496f50539e4c779c",
+        "receipt_directory": "runs/20261207-153522-c7486642095",
+        "target": "CriticalEmbedding.Endpoint.SpatialLatticeQuadrature",
+        "build_exit": 0,
+        "build_duration_seconds": 13.8,
+        "query_exit": 0,
+        "query_duration_seconds": 5.29,
+        "actual_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "full_type_printed": true,
+        "current_canonical_source_matches": true
+      }
     }
   ],
   "additional_claims": [
@@ -2899,31 +2948,29 @@
     "theorem1": "OPEN"
   },
   "canonical_acceptance_rollup": {
-    "canonical_nodes": 20,
+    "canonical_nodes": 22,
     "historical_standalone_checks": 7,
-    "total_claimed_nodes": 27,
-    "scope": "Individual canonical node gates recorded in this same ledger; not an end-to-end Theorem1 or a repository-wide build claim.",
+    "total_claimed_nodes": 29,
+    "scope": "Original 27-node ledger plus the two explicitly delegated canonical spatial quadrature nodes in the same Endpoint/SpatialLatticeQuadrature.lean module; no other team's paths.",
     "latest_gate": {
-      "request": 7484392126,
-      "reply": 7484430955,
-      "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
-      "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
-      "targets": [
-        "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
-        "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
-        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
-      ],
-      "target_build_exit": 0,
-      "target_build_seconds": 39.05,
-      "actual_query_exit": 0,
-      "actual_query_seconds": 5.55,
-      "axioms": [
+      "source_commit": "44b9a54eb00adf4431d78494e56e207bf065e869",
+      "request": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486642095",
+      "reply": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7487256107",
+      "receipt_ref": "c887d69f262689a9395ea956496f50539e4c779c",
+      "receipt_directory": "runs/20261207-153522-c7486642095",
+      "target": "CriticalEmbedding.Endpoint.SpatialLatticeQuadrature",
+      "build_exit": 0,
+      "build_duration_seconds": 13.8,
+      "query_exit": 0,
+      "query_duration_seconds": 5.29,
+      "actual_axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "placeholder_scan": [],
-      "current_source_equal_to_tested": true
+      "full_type_printed": true,
+      "current_canonical_source_matches": true
     },
     "remaining_mainline_inputs": [
       "genuine same-comparison physical forcing annihilation and full chosen normal/strength geometry",
@@ -2932,16 +2979,16 @@
       "original Q03/Q04, support/gluing and the unconditional Theorem1"
     ],
     "spatial_mainline_acceptance": {
-      "source_commit": "49b51df7c2653bf9179057fa59a328b724844e2e",
-      "request": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486157236",
-      "reply": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486216141",
-      "receipt_ref": "86d842daca7e9244d59a8281371d492180a0b928",
-      "receipt_directory": "runs/20261207-150415-c7486157236",
+      "source_commit": "44b9a54eb00adf4431d78494e56e207bf065e869",
+      "request": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486642095",
+      "reply": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7487256107",
+      "receipt_ref": "c887d69f262689a9395ea956496f50539e4c779c",
+      "receipt_directory": "runs/20261207-153522-c7486642095",
       "target": "CriticalEmbedding.Endpoint.SpatialLatticeQuadrature",
       "build_exit": 0,
-      "build_duration_seconds": 8.04,
+      "build_duration_seconds": 13.8,
       "query_exit": 0,
-      "query_duration_seconds": 3.82,
+      "query_duration_seconds": 5.29,
       "actual_axioms": [
         "propext",
         "Classical.choice",
@@ -2954,8 +3001,8 @@
     "expanded_scope": {
       "original_claimed_nodes": 27,
       "additional_mainline_nodes": 2,
-      "accepted_canonical_nodes": 21,
-      "pending_mainline_nodes": 1,
+      "accepted_canonical_nodes": 22,
+      "pending_mainline_nodes": 0,
       "historical_unused_checks": 7,
       "issue": 7486421245
     }
