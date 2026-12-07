@@ -1,0 +1,140 @@
+import CriticalEmbedding.Coefficients.MarkedSliceProduct
+import CriticalEmbedding.Coefficients.OrientationRestrictionArrow
+
+/-! A marked rectangle on a discriminant is a literal subspace of the
+original pullback cover. Both directions of the homeomorphism preserve
+the actual lifted orientation point. Under a slice the local cover map
+is the restriction of the original global map. -/
+
+noncomputable section
+set_option autoImplicit false
+namespace CriticalEmbedding.Coefficients.MarkedRectangleRestrictions
+
+open Set Function CategoryTheory IntegralOrientationCover MarkedSliceProduct
+  SignedSingular SignedNormalChainComparison OriginalNormalProductComparison
+open scoped Classical Topology
+
+variable {B I : Type} [TopologicalSpace B] {L : B → Type} [∀ b,AddCommGroup (L b)]
+  (S : Atlas (ι := I) L) (i : I) {D A : Type} [TopologicalSpace D] [TopologicalSpace A]
+  (U : Set D) (e : A ≃ₜ U) (μ : C(D,B)) (m : C(A,B)) (eq : ∀ a,m a=μ (e a).val)
+
+def markedSet : Set (Atlas.PullbackTotal S μ) := {p | p.val.1∈U ∧ μ p.val.1∈S.domain i}
+local notation "Dom" => Domain S i m
+local notation "Rng" => markedSet S i U μ
+
+def fullFlip : TopCat.of (Atlas.PullbackTotal S μ) ⟶ TopCat.of (Atlas.PullbackTotal S μ) :=
+  TopCat.ofHom ⟨Atlas.pullbackNeg S μ,
+    (continuous_fst.comp continuous_subtype_val |>.prodMk (S.continuous_deck.comp
+      (continuous_snd.comp continuous_subtype_val))).subtype_mk _⟩
+
+theorem fullFlip_squared (p : Atlas.PullbackTotal S μ) : fullFlip S μ (fullFlip S μ p)=p :=
+  Atlas.pullback_deck_square S μ p
+
+theorem fullFlip_free (p : Atlas.PullbackTotal S μ) : fullFlip S μ p≠p := fun h =>
+  S.deck_free p.val.2 (congrArg (fun q : Atlas.PullbackTotal S μ => q.val.2) h)
+
+theorem invariant : SignedExcision.Invariant (fullFlip S μ) Rng := fun _ => Iff.rfl
+
+def inCover (z : Dom) : Atlas.PullbackTotal S μ :=
+  ⟨((e z.val.val.1).val,z.val.val.2),(eq _).symm.trans z.val.property⟩
+
+theorem continuous_inCover : Continuous (inCover S i U e μ m eq) := by
+  let h : C(Dom,A) := (base S i m).hom
+  have left : Continuous (fun z : Dom => (e (h z)).val) :=
+    continuous_subtype_val.comp (e.continuous.comp h.continuous)
+  exact (left.prodMk (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val))).subtype_mk _
+
+def toFull : Dom ≃ₜ Rng where
+  toFun z := ⟨inCover S i U e μ m eq z,(e z.val.val.1).property,(eq _) ▸ z.property⟩
+  invFun w := by
+    let t : U := ⟨w.val.val.1,w.property.1⟩
+    let q := e.symm t
+    have read : m q=μ w.val.val.1 := (eq q).trans
+      (congrArg (fun v : U => μ v.val) (e.apply_symm_apply t))
+    exact ⟨⟨(q,w.val.val.2),read.trans w.val.property⟩,read.symm ▸ w.property.2⟩
+  left_inv z := Subtype.ext (Subtype.ext (Prod.ext (e.symm_apply_apply _) rfl))
+  right_inv w := Subtype.ext (Subtype.ext (Prod.ext
+    (congrArg Subtype.val (e.apply_symm_apply ⟨w.val.val.1,w.property.1⟩)) rfl))
+  continuous_toFun := (continuous_inCover S i U e μ m eq).subtype_mk _
+  continuous_invFun := by
+    let u : C(Rng,U) := ⟨fun w => ⟨w.val.val.1,w.property.1⟩,
+      (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _⟩
+    have cq : Continuous (fun w : Rng => e.symm (u w)) := e.symm.continuous.comp u.continuous
+    exact ((cq.prodMk (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val))).subtype_mk _).subtype_mk _
+
+local notation "E" => toFull S i U e μ m eq
+local notation "deck₀" => SignedSubspaceChains.deck (fullFlip S μ) Rng (invariant S i U μ)
+
+theorem same_orientation (w : Dom) : (E w).val.val.2=w.val.val.2 := rfl
+
+theorem deck_square (w : Dom) : E (flipAt S i m w)=deck₀ (E w) := rfl
+
+def globalSign : C(Rng,Sheet) :=
+  (sign S i m).comp ⟨(E).symm,(E).symm.continuous⟩
+
+theorem reads_sign (w : Dom) : globalSign S i U e μ m eq (E w)=sign S i m w :=
+  congrArg (sign S i m) ((E).symm_apply_apply w)
+
+section Bad
+
+variable {Z W : Type} [TopologicalSpace Z] [TopologicalSpace W] (A₀ : Set Z) (B₀ : Set W)
+  (U₀ : Set Z) (V₀ : Set W) (b : U₀ ≃ₜ V₀) (matches : ∀ z : U₀,z.val∈A₀ ↔ (b z).val∈B₀)
+
+/-- Interchange the two subtype restrictions after applying the
+actual parameter homeomorphism on a rectangle. -/
+def badCoordinates : {z : U₀ // z.val∉A₀} ≃ₜ {w : (B₀ᶜ : Set W) // w.val∈V₀} where
+  toFun z := ⟨⟨(b z.val).val,fun good => z.property ((matches z.val).mpr good)⟩,(b z.val).property⟩
+  invFun w := by
+    let v : V₀ := ⟨w.val.val,w.property⟩
+    exact ⟨b.symm v,fun h => w.val.property ((b.apply_symm_apply v) ▸ (matches _).mp h)⟩
+  left_inv z := Subtype.ext (b.symm_apply_apply z.val)
+  right_inv w := Subtype.ext (Subtype.ext (congrArg Subtype.val (b.apply_symm_apply ⟨w.val.val,w.property⟩)))
+  continuous_toFun := (((continuous_subtype_val.comp b.continuous).comp continuous_subtype_val).subtype_mk _).subtype_mk _
+  continuous_invFun := by
+    let v : C({w : (B₀ᶜ : Set W) // w.val∈V₀},V₀) :=
+      ⟨fun w => ⟨w.val.val,w.property⟩,(continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+    exact (b.symm.continuous.comp v.continuous).subtype_mk _
+
+end Bad
+
+section Map
+
+variable {D' A' : Type} [TopologicalSpace D'] [TopologicalSpace A']
+  (V : Set D') (l : A' ≃ₜ V) (ν : C(D',B)) (n : C(A',B)) (nl : ∀ v,n v=ν (l v).val)
+  (j : C(D,D')) (overMark : ∀ v,μ v=ν (j v)) (h : C(A,A'))
+  (overPatch : ∀ v,j (e v).val=(l (h v)).val)
+
+private theorem root_same (a : A) : m a=n (h a) :=
+  (eq a).trans ((overMark _).trans ((congrArg ν (overPatch a)).trans (nl _).symm))
+
+local notation "loc" => lift S i m n (TopCat.ofHom h) (root_same U e μ m eq V l ν n nl j overMark h overPatch)
+
+def globalLift : C(Atlas.PullbackTotal S μ,Atlas.PullbackTotal S ν) :=
+  ⟨fun w => ⟨(j w.val.1,w.val.2),(overMark _).symm.trans w.property⟩,
+    ((j.continuous.comp (continuous_fst.comp continuous_subtype_val)).prodMk
+      (continuous_snd.comp continuous_subtype_val)).subtype_mk _⟩
+
+local notation "Φ" => globalLift S μ ν j overMark
+
+theorem globalLift_deck (w : Atlas.PullbackTotal S μ) : Φ (fullFlip S μ w)=fullFlip S ν (Φ w) := rfl
+
+theorem into (w : Rng) : Φ w.val∈markedSet S i V ν := by
+  let v : U := ⟨w.val.val.1,w.property.1⟩
+  have back : (e (e.symm v)).val=w.val.val.1 := congrArg Subtype.val (e.apply_symm_apply v)
+  have val : j w.val.val.1=(l (h (e.symm v))).val := (congrArg j back).symm.trans (overPatch _)
+  exact ⟨val.symm ▸ (l (h (e.symm v))).property,(overMark _) ▸ w.property.2⟩
+
+def onRestriction : C(Rng,markedSet S i V ν) :=
+  ⟨fun w => ⟨Φ w.val,into S i U e μ V l ν j overMark h overPatch w⟩,
+    ((Φ).continuous.comp continuous_subtype_val).subtype_mk _⟩
+
+local notation "ψ" => onRestriction S i U e μ V l ν j overMark h overPatch
+
+theorem global_square (w : Dom) :
+    ψ (E w)=toFull S i V l ν n nl (loc w) := by
+  apply Subtype.ext
+  apply Subtype.ext
+  exact Prod.ext (overPatch w.val.val.1) rfl
+
+end Map
+end CriticalEmbedding.Coefficients.MarkedRectangleRestrictions

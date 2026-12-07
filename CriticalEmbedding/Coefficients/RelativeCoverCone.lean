@@ -63,10 +63,12 @@ theorem split_succ (k : ℕ) (x : (Cone f).X (k+1)) :
   have h : homotopyCofiber.fstX f (k+1) k rfl ≫ homotopyCofiber.inlX f k (k+1) rfl+
       homotopyCofiber.sndX f (k+1) ≫ homotopyCofiber.inrX f (k+1)=𝟙 _ := by
     apply homotopyCofiber.ext_to_X f (k+1) k rfl
-    · simp only [Preadditive.add_comp,Category.assoc,homotopyCofiber.inlX_fstX,
-        homotopyCofiber.inrX_fstX,Category.comp_id,comp_zero,add_zero,Category.id_comp]
-    · simp only [Preadditive.add_comp,Category.assoc,homotopyCofiber.inlX_sndX,
-        homotopyCofiber.inrX_sndX,comp_zero,Category.comp_id,zero_add,Category.id_comp]
+    · rw [Preadditive.add_comp,Category.id_comp,Category.assoc,Category.assoc,
+        homotopyCofiber.inlX_fstX f k (k+1) rfl,
+        homotopyCofiber.inrX_fstX f (k+1) k rfl,Category.comp_id,comp_zero,add_zero]
+    · rw [Preadditive.add_comp,Category.id_comp,Category.assoc,Category.assoc,
+        homotopyCofiber.inlX_sndX f k (k+1) rfl,
+        homotopyCofiber.inrX_sndX f (k+1),comp_zero,Category.comp_id,zero_add]
   exact congrArg (fun g : (Cone f).X (k+1) ⟶ (Cone f).X (k+1) => g x) h
 
 theorem ext_zero {x y : (Cone f).X 0} (h : second f 0 x=second f 0 y) : x=y := by
@@ -77,11 +79,9 @@ theorem ext_succ (k : ℕ) {x y : (Cone f).X (k+1)}
   rw [← split_succ f k x,← split_succ f k y,h₁,h₂]
 
 theorem first_boundary (k : ℕ) (x : (Cone f).X (k+2)) :
-    first f k ((Cone f).d (k+2) (k+1) x)= -K.d (k+1) k (first f (k+1) x) := by
-  have h := congrArg (fun g : (Cone f).X (k+2) ⟶ K.X k => g x)
+    first f k ((Cone f).d (k+2) (k+1) x)= -K.d (k+1) k (first f (k+1) x) :=
+  congrArg (fun g : (Cone f).X (k+2) ⟶ K.X k => g x)
     (homotopyCofiber.d_fstX f (k+2) (k+1) k rfl rfl)
-  change first f k ((Cone f).d (k+2) (k+1) x)=K.d (k+1) k (-first f (k+1) x) at h
-  simpa only [map_neg] using h
 
 theorem second_boundary (k : ℕ) (x : (Cone f).X (k+1)) :
     second f k ((Cone f).d (k+1) k x)=f.f k (first f k x)+L.d (k+1) k (second f (k+1) x) :=
@@ -100,12 +100,9 @@ theorem boundary_putFirst_zero (a : K.X 0) :
 
 theorem boundary_putFirst_succ (k : ℕ) (a : K.X (k+1)) :
     (Cone f).d (k+2) (k+1) (putFirst f (k+1) a)=
-      -putFirst f k (K.d (k+1) k a)+putSecond f (k+1) (f.f (k+1) a) := by
-  have h := congrArg (fun g : K.X (k+1) ⟶ (Cone f).X (k+1) => g a)
+      -putFirst f k (K.d (k+1) k a)+putSecond f (k+1) (f.f (k+1) a) :=
+  congrArg (fun g : K.X (k+1) ⟶ (Cone f).X (k+1) => g a)
     (homotopyCofiber.inlX_d f (k+2) (k+1) k rfl rfl)
-  change (Cone f).d (k+2) (k+1) (putFirst f (k+1) a)=
-    putFirst f k (-K.d (k+1) k a)+putSecond f (k+1) (f.f (k+1) a) at h
-  simpa only [map_neg] using h
 
 theorem map_boundary (i j : ℕ) (a : K.X i) :
     L.d i j (f.f i a)=f.f j (K.d i j a) :=
@@ -126,7 +123,10 @@ theorem collapse_apply (k : ℕ) (x : (Cone f).X k) :
     | zero => exact homotopyCofiber.desc_f' f g (_root_.Homotopy.ofEq zero) 0 no_out_zero
     | succ k =>
       rw [collapse,homotopyCofiber.desc_f f g (_root_.Homotopy.ofEq zero) (k+1) k rfl]
-      simp only [_root_.Homotopy.ofEq_hom,comp_zero,zero_add]
+      simp only [_root_.Homotopy.ofEq_hom]
+      change homotopyCofiber.fstX f (k+1) k rfl ≫ (0 : K.X k ⟶ M.X (k+1))+
+        homotopyCofiber.sndX f (k+1) ≫ g.f (k+1)= _
+      rw [comp_zero,zero_add]
   exact congrArg (fun h : (Cone f).X k ⟶ M.X k => h x) eq
 
 theorem collapse_left (k : ℕ) (a : K.X k) : (collapse f g zero).f (k+1) (putFirst f k a)=0 := by
@@ -141,6 +141,7 @@ theorem inr_collapse : homotopyCofiber.inr f ≫ collapse f g zero=g :=
 variable (exactAt : ∀ k,Function.Exact (f.f k) (g.f k))
   (injective : ∀ k,Injective (f.f k)) (surjective : ∀ k,Surjective (g.f k))
 
+include exactAt injective surjective in
 /-- Correct a lift of the supplied original cycle by one actual
 overlap chain. Degree zero has no artificial incoming overlap term. -/
 theorem lift_cycle (k : ℕ) (y : M.X k) (closed : M.d k (k-1) y=0) :
@@ -168,6 +169,7 @@ theorem lift_cycle (k : ℕ) (y : M.X k) (closed : M.d k (k-1) y=0) :
         rw [map_sub,boundary_putSecond,boundary_putFirst_succ,da,map_zero,neg_zero,zero_add,ha,sub_self]
     · rw [map_sub,collapse_right,collapse_left,sub_zero,hb]
 
+include exactAt injective surjective in
 /-- A filling of the image is lifted first; exactness supplies the
 remaining overlap coordinate. The cycle equation fixes its derivative. -/
 theorem lift_filling (k : ℕ) (x : (Cone f).X k) (closed : (Cone f).d k (k-1) x=0)
@@ -201,6 +203,7 @@ theorem lift_filling (k : ℕ) (x : (Cone f).X k) (closed : (Cone f).d k (k-1) x
             L.d (k+1) k (second f (k+1) x) := by rw [hc,zero_sub]
       _ = f.f k (first f k x) := add_sub_cancel_right _ _
 
+include exactAt injective surjective in
 /-- This is the library homology map of the actual collapse, in every
 degree, proved by genuine representatives and genuine fillings. -/
 theorem collapse_homology (k : ℕ) : IsIso (homologyMap (collapse f g zero) k) := by
@@ -219,7 +222,7 @@ end Coordinates
 
 section OriginalCover
 
-open RelativeCoverSequence TwoOpenExcision
+open RelativeCoverSequence TwoOpenExcision SupportedSingular
 
 variable {X : TopCat.{0}} (U V A : Set X)
 
@@ -299,7 +302,10 @@ theorem glued_restricts (k : ℕ) :
   have eq : homologyMap (homotopyCofiber.inr (overlapComplex U V A)) k ≫
       (smallHomologyIso U V A k).hom=homologyMap (additionComplex U V A) k := by
     change homologyMap _ k ≫ homologyMap _ k=homologyMap _ k
-    rw [← homologyMap_comp,inr_collapse]
+    rw [← homologyMap_comp]
+    change homologyMap (homotopyCofiber.inr (overlapComplex U V A) ≫
+      collapse (overlapComplex U V A) (additionComplex U V A) (overlap_addition U V A)) k= _
+    rw [inr_collapse]
   unfold gluedSmallHomology
   rw [← eq,← Category.assoc,Iso.hom_inv_id_assoc,← homologyMap_comp,inr_glue]
 

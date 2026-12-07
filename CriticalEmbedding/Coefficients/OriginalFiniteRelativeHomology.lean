@@ -74,7 +74,8 @@ theorem transition_comp {F G H : Finset J} (h : F⊆G) (l : G⊆H) (k : ℕ) :
   rw [← Functor.map_comp,pairTransition_comp]
 
 theorem transition_id (F : Finset J) (k : ℕ) : transition U A (show F⊆F from le_rfl) k=𝟙 _ := by
-  rw [transition,pairTransition_id,Functor.map_id]
+  rw [transition,pairTransition_id]
+  exact (LocalRelativeHomology.integral k).map_id _
 
 theorem wholeClassIso_square (k : ℕ) :
     (LocalRelativeHomology.integral k).map (univPairIso A).hom ≫ (wholeClassIso A k).hom=
@@ -88,8 +89,12 @@ not merely an isomorphism between their homology modules. -/
 theorem include_class_square (F : Finset J) (k : ℕ) :
     includeClass U A F k ≫ (wholeClassIso A k).hom=
       (finiteClassIso U A F k).hom ≫ ModuleCat.ofHom (includeClasses U A F k) := by
-  unfold includeClass pairInclusion
-  rw [Functor.map_comp,Category.assoc,wholeClassIso_square]
+  let a : finitePair U A F ⟶ actualPair (subset_univ A) :=
+    pairArrow inter_subset_left (subset_univ A) (subset_univ _) inter_subset_right
+  have comp : includeClass U A F k=(LocalRelativeHomology.integral k).map a ≫
+      (LocalRelativeHomology.integral k).map (univPairIso A).hom :=
+    (LocalRelativeHomology.integral k).map_comp a (univPairIso A).hom
+  rw [comp,Category.assoc,wholeClassIso_square]
   exact nativeClass_natural inter_subset_left (subset_univ A) (subset_univ _) inter_subset_right k
 
 theorem transition_class_square {F G : Finset J} (h : F⊆G) (k : ℕ) :
@@ -100,9 +105,9 @@ theorem transition_class_square {F G : Finset J} (h : F⊆G) (k : ℕ) :
 
 variable (oU : ∀ j,IsOpen (U j)) (cover : ∀ x : X,∃ j,x∈U j)
 
+include oU cover in
 /-- Every original relative integral class is represented in a finite
 union of the specified patches by its actual pair inclusion. -/
-include oU cover in
 theorem classes_finite_support (k : ℕ) (x : WholeGroup A k) :
     ∃ F : Finset J,∃ y : FiniteGroup U A F k,includeClass U A F k y=x := by
   obtain ⟨F,q,hq⟩ := FiniteRelativeSupports.classes_finite_support U A oU cover k
@@ -119,9 +124,9 @@ theorem classes_finite_support (k : ℕ) (x : WholeGroup A k) :
       ModuleCat.of ℤ (Group X (finiteUnion U F) (finiteUnion U F∩A) k) => g q) e.inv_hom_id
   exact read.trans ((congrArg (includeClasses U A F k) same).trans hq)
 
+include oU cover in
 /-- An original finite relative class which bounds globally already
 bounds in a finite enlargement, through the original inclusion maps. -/
-include oU cover in
 theorem zero_after_finite_enlargement (F : Finset J) (k : ℕ) (x : FiniteGroup U A F k)
     (zero : includeClass U A F k x=0) :
     ∃ G : Finset J,∃ h : F⊆G,transition U A h k x=0 := by
@@ -142,9 +147,9 @@ theorem zero_after_finite_enlargement (F : Finset J) (k : ℕ) (x : FiniteGroup 
       (transition_class_square U A h k)
   exact same.trans (hq.trans ((finiteClassIso U A G k).hom.hom.map_zero).symm)
 
+include oU cover in
 /-- Two finite representatives of the same original class become
 equal after one actual common finite enlargement. -/
-include oU cover in
 theorem equal_after_finite_enlargement (F G : Finset J) (k : ℕ)
     (x : FiniteGroup U A F k) (y : FiniteGroup U A G k)
     (same : includeClass U A F k x=includeClass U A G k y) :
@@ -168,9 +173,9 @@ theorem equal_after_finite_enlargement (F G : Finset J) (k : ℕ)
   rw [map_sub,fEq,gEq] at hkill
   exact sub_eq_zero.mp hkill
 
+include oU cover in
 /-- Morphisms from the actual relative group are determined by the
 original finite pair inclusions. -/
-include oU cover in
 theorem hom_ext (k : ℕ) {Z : IntMod} (f g : WholeGroup A k ⟶ Z)
     (same : ∀ F : Finset J,includeClass U A F k ≫ f=includeClass U A F k ≫ g) : f=g := by
   apply ModuleCat.hom_ext

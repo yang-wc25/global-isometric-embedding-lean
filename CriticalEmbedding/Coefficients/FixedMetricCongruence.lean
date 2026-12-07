@@ -75,7 +75,8 @@ theorem rawElementary_physicalColumns (e : Fin d ≃ RegisteredInputs L R U J)
     (registeredSampleMap_apply l₀ r₀ u₀ l₁ r₁ α)
   calc
     _ = ∑ u : Fin d, α (e u) i*C₀ (ord j) (e u) := rfl
-    _ = ∑ u, α u i*C₀ (ord j) u := e.sum_comp _
+    _ = ∑ u : RegisteredInputs L R U J, α u i*C₀ (ord j) u :=
+      e.sum_comp (fun u : RegisteredInputs L R U J => α u i*C₀ (ord j) u)
     _ = P (ord j) i := transposed_product_entry C₀ α P hC (ord j) i
     _ = _ := hsample.symm
 

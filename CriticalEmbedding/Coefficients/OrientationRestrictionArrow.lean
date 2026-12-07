@@ -149,6 +149,7 @@ theorem little_square (a : SM) :
     restrictionLift T f cf g (littleEquiv T f cf g P μ e proj a)=e (markInclusion f cf P μ a) :=
   congrArg (fun v : PullbackTotal T f => v.val.2) ((restrictedEquiv T f cf g).apply_symm_apply _)
 
+include deck in
 theorem little_deck (a : SM) :
     littleEquiv T f cf g P μ e proj (pullbackNeg P (μ ∘ f) a)=(U).deck (littleEquiv T f cf g P μ e proj a) := by
   apply (restrictedEquiv T f cf g).injective
@@ -156,7 +157,7 @@ theorem little_deck (a : SM) :
   change restrictedEquiv T f cf g ((restrictedEquiv T f cf g).symm _) =
     pullbackNeg T f (restrictedEquiv T f cf g ((restrictedEquiv T f cf g).symm _))
   rw [Homeomorph.apply_symm_apply,Homeomorph.apply_symm_apply]
-  exact Subtype.ext (Prod.ext rfl (deck _))
+  exact Subtype.ext (Prod.ext rfl (deck (markInclusion f cf P μ a)))
 
 end Pullback
 

@@ -48,7 +48,7 @@ theorem actual_column (ord : Fin v ≃ RegisteredNames O A B J) (w : JointNumber
   obtain ⟨t,rfl⟩ := ord.symm.surjective j
   rcases t with o | (u | (u | u)) <;>
     simp [actualSparseColumns,registerSynthesis,registerWeight,Fintype.sum_sum_type,Matrix.mul_apply,
-      Matrix.map_apply,Matrix.add_apply,ite_mul]
+      Matrix.map_apply,Matrix.add_apply,ite_mul] <;> first | rfl | exact add_assoc _ _ _
 
 /-- Synthesize an entire genuine special row on the original raw scalar
 index set. This definition does not remove prospective ordinary inputs. -/
@@ -66,6 +66,7 @@ theorem actual_mulVec (ord : Fin v ≃ RegisteredNames O A B J) (w : JointNumber
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro k _
+  rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro j _
   ring
@@ -168,6 +169,7 @@ theorem fundedFirsts_isolate {b : ℕ} (hn : 0<n)
       if name i = ordinaryName j then 1 else 0 := by
   change tableFirst layout enabled (old c) (fallback c) (name i) (e (e.symm (ordinaryVertex j))) = _
   rw [e.apply_symm_apply,ordinary_entry]
+  by_cases h : name i=ordinaryName j <;> simp [h]
 
 theorem not_ordinary_name {hn : 0<n} (slotName : Fin q ≃ FullPositions n hn W)
     (i : Fin q) (hi : i ∉ ordinarySlots slotName) (j : W) : slotName i ≠ ordinaryName j := by
@@ -273,8 +275,11 @@ theorem tableWeights_read {r : ℕ} (hn : 0<n)
     change weights e w raw f (rawLabels raw (remainingNames s reserve erased j)) = 0
     rw [weight_at_isolate]
     change fundedFirsts hn layout enabled c name e _ _ = 0
-    rw [fundedFirsts_isolate,if_neg]
-    exact not_ordinary_name name _ (specials_not_ordinary s erased (ordered_mem _ i)) _
+    let k := ordered (specials s erased) i
+    let j' := remainingNames s reserve erased j
+    have ne : name k≠ordinaryName j' := not_ordinary_name name k
+      (specials_not_ordinary s erased (ordered_mem _ i)) j'
+    exact (fundedFirsts_isolate (b := colors n) hn layout enabled c name e k j').trans (if_neg ne)
   funext b
   change P.mulVec (fun j => (f j : ℂ)) b =
     (∑ k : Outside fresh, weights e w raw f k.val * α k.val b : ℝ)
@@ -311,7 +316,7 @@ theorem funded_material_split {r : ℕ} (hn : 0<n)
   | inr i =>
     rw [initial_right,ordinary_fundedFirst]
     let x := e.symm (ordinaryVertex (reserveNames s reserve erased i))
-    have hsingle : (fun j : Fin v => ((Pi.single x (1 : ℝ) j : ℝ) : ℂ)) = Pi.single x 1 := by
+    have hsingle : (fun j : Fin v => (((Pi.single x 1 : Fin v → ℝ) j : ℝ) : ℂ)) = Pi.single x 1 := by
       funext j
       by_cases he : x=j
       · subst j
@@ -338,7 +343,10 @@ theorem recipe_actual {r : ℕ} {X : Type*} (hn : 0<n)
     (recipe ord graph (fun _ => C) (savedLabels s reserve erased labels) (x,fun k : Outside fresh => z k.val)).1 =
       restrictedInitial T (materialRows P (namedDecode e (fundedSquares layout enabled c name) (initial s reserve erased))) := by
   intro s labels fresh C P T
-  rw [recipe_eq_restricted,funded_material_split hn layout enabled c name e w raw reserve erased (fun j => (z j).2)]
+  rw [funded_material_split hn layout enabled c name e w raw reserve erased (fun j => (z j).2)]
+  let point : ℝ × Raw (Outside fresh) n := (0,fun k => z k.val)
+  exact recipe_eq_restricted ord (fun _ : ℝ => graph x) (fun _ => C)
+    (savedLabels s reserve erased labels) point
 
 end Physical
 

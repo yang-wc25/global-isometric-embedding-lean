@@ -1,4 +1,20 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.NestedThomEvaluation
+import CriticalEmbedding.Coefficients.NestedFlagHomotopies
+import CriticalEmbedding.Coefficients.NestedFlagTransport
+import CriticalEmbedding.Coefficients.MarkedRectangleRestrictions
+import CriticalEmbedding.Coefficients.NativeMatchedRectangles
+import CriticalEmbedding.Coefficients.MatchedNormalCarriers
+import CriticalEmbedding.Coefficients.NativeMatchedFlagCarriers
+import CriticalEmbedding.Coefficients.NativeMatchedRefinements
+import CriticalEmbedding.Coefficients.NestedCarrierHorizontalExactness
+import CriticalEmbedding.Coefficients.AugmentedCarrierRows
+import CriticalEmbedding.Coefficients.AugmentedCarrierFiltration
+import CriticalEmbedding.Coefficients.OriginalCarrierAugmentation
+import CriticalEmbedding.Coefficients.CarrierBasisAugmentation
+import CriticalEmbedding.Coefficients.RealizedCarrierAtlas
+import CriticalEmbedding.Coefficients.NativeCubicProjectedCharts
+import CriticalEmbedding.Coefficients.NativeCubicFrameCover
 import CriticalEmbedding.Coefficients.NativeRetainedPairPresentation
 import CriticalEmbedding.Coefficients.MarkedSliceProduct
 import CriticalEmbedding.Coefficients.OriginalEnergySliceProduct
@@ -842,4 +858,11 @@ actual cone fillings. The carrier augmentation comparison remains open.
 The same physical cubic form has its original register label budget and
 local four-direction genericity near a fixed actual independent mark;
 this is not yet uniform avoidance over all marks.
+The actual normal flag operators now evaluate in the normal truncation
+of the original relative pair. Subdivision and finite descending row
+fillings supply the actual signed augmentation comparison. Cofinal
+matched rectangles retain both physical supports and both lifted marks.
+The target evaluation comparison and its natural global Thom square
+remain to be proved. Countable physical four-direction charts keep the
+same selected raw parameter; the other bad strata remain separate.
 -/

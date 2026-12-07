@@ -23,7 +23,9 @@ def genuineActive (o : Option L)
 theorem genuineActive_original (o : Option L) (name : Fin q ≃ FullName (Name inc I₀) Q T) (w : Fin q → ℝ) :
     genuineActive o (name.trans (fullEquiv o)) w = activeOrdinary name w := by
   ext i
-  simp [genuineActive,activeOrdinary,ordinarySlot,ordinaryName,fullEquiv,nameEquiv]
+  change i∈Finset.univ.filter _ ↔ i∈Finset.univ.filter _
+  simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+  rfl
 
 theorem ambient_ordinary_at (o : Option L)
     (name : Fin q ≃ FullName (Name (KeptInc inc o) (I₀ ⊕ Moved inc o)) Q T)
@@ -37,8 +39,8 @@ theorem unused_edge_outside (o : Option L)
     ordinarySlot allName (.inr t) ∉ range (nameInclusion o name allName) := by
   rintro ⟨j,hj⟩
   have he : ambientName o (name j) = ordinaryName (.inr t) := by
-    simpa only [nameInclusion,ordinarySlot,Function.Embedding.trans_apply,Equiv.coe_toEmbedding,
-      Equiv.apply_symm_apply] using congrArg allName hj
+    change allName.symm (ambientName o (name j))=allName.symm (ordinaryName (.inr t)) at hj
+    exact allName.symm.injective hj
   rcases h : name j with (p | (e | (i | f))) | b <;> try rw [h] at he
   · cases he
   · cases he
@@ -79,6 +81,59 @@ local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoin
   Fintype.ofFinite _
 
 abbrev oldIncidence (hn : 0 < n) (l : OldLine n) (p : RetainedPlanePoint n) := p ∈ oldRetainedLines n hn l
+
+private theorem trim_rewritten_rows {Z F L' : Type*} [Fintype Z] [Fintype F]
+    (hn : 9≤n) (split : Fin v ≃ Z ⊕ F) (K : Finset Z) (whole : Fin v → Finset (Fin v))
+    (M : Matrix (Fin v) (Fin v) ℝ) (diag : L' → Fin v)
+    (degree : ∀ i,(whole i).card ≤ extendedDegree (oldDegree n)+1)
+    (closed : ∀ l,diag l∈whole (diag l)) (special : ∀ l z,split (diag l)≠Sum.inl z)
+    (support : ∀ i j,j∉whole i → M i j=0)
+    (inactive : ∀ i z,split i=Sum.inl z → z∉K → ∀ j,M i j=0)
+    (size : Fintype.card F≤7000000*n) (active : K.card≤39*n) :
+    ∃ g : SparseStarMenu n v 6000000000 (extendedDegree (oldDegree n)),
+      (∀ l,diag l∈g.val (diag l)) ∧ ∀ i j,j∉g.val i → M i j=0 := by
+  let rows := retainedRows split K
+  let g := trim whole rows
+  have rowSize : rows.card≤7000039*n := by
+    have h := retainedRows_card split K
+    change rows.card ≤ _ at h
+    omega
+  have area : ∑ i,(g i).card ≤ 6000000000*n*(Nat.sqrt n+1) := by
+    calc
+      _ ≤ rows.card*(846*(Nat.sqrt n+1)) := trim_sum whole rows _ (fun i => (degree i).trans (closed_star_846 hn))
+      _ ≤ (7000039*n)*(846*(Nat.sqrt n+1)) := Nat.mul_le_mul_right _ rowSize
+      _ = (7000039*846)*n*(Nat.sqrt n+1) := by ring
+      _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
+  refine ⟨⟨g,fun i => (trim_card whole rows i).trans (degree i),area⟩,?_,?_⟩
+  · intro l
+    have inside : diag l∈rows := by
+      by_contra h
+      obtain ⟨z,eq,_⟩ := missing_row split K _ h
+      exact special l z eq
+    simpa only [g,trim,if_pos inside] using closed l
+  · intro i j hj
+    by_cases hi : i∈rows
+    · exact support i j (fun h => hj (by simpa only [g,trim,if_pos hi] using h))
+    · obtain ⟨z,eq,hz⟩ := missing_row split K i hi
+      exact inactive i z eq hz j
+
+private theorem inactive_funded_row {W : Type*} [Fintype W]
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled : Fin 2 → Prop) (c : Edge inc → ℝ)
+    (name : Fin q ≃ FullName (Name inc W) Q T) (w : Fin q → ℝ)
+    (z : W) (hz : z ∉ activeOrdinary name w) (i : AllVertices L A W (Fin (m+12)) Q T) :
+    combination (fundedSquares layout enabled c name) w (ordinaryVertex z) i=0 := by
+  have zero : w (ordinarySlot name z)=0 := by
+    by_contra h
+    exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+  change (∑ j,w j • fundedSquares layout enabled c name j) (ordinaryVertex z) i = 0
+  rw [Matrix.sum_apply]
+  apply Finset.sum_eq_zero
+  intro t _
+  by_cases h : name t=ordinaryName z
+  · have ht : t=ordinarySlot name z := name.injective (h.trans (name.apply_symm_apply _).symm)
+    simp [ht,zero]
+  · change w t*(tableFirst layout enabled (old c) (fallback c) (name t) (ordinaryVertex z)*_)=0
+    rw [ordinary_entry,if_neg h,zero_mul,mul_zero]
 
 /-- The graph used in the actual registered sparse-jet test. The
 short branch bounds the number of original unrelated positions.
@@ -139,57 +194,27 @@ theorem rewritten_row_graph_with_line_diagonals (hn : 9 ≤ n) (pos : 0 < n)
     change u w k * (_ * _) = u w k * (_ * _)
     ring
   · intro w hw
-    let rows := retainedRows split (K w)
-    let g := trim whole rows
-    have hA : Fintype.card (RetainedPlanePoint n) ≤ 36*n := by
+    have hA : Fintype.card (RetainedPlanePoint n)≤36*n := by
       have h := oldVertexCount_le pos
       rw [Nat.card_sum,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at h
       omega
-    have hactive := padded_active_bound o reduced allName w
-    have hcount : (K w).card ≤ 39*n := by
-      rw [show genuineActive o reduced w = activeOrdinary name w from genuineActive_original o name w,
-        activeOrdinary_card] at hactive
-      change (K w).card ≤ _ at hactive
+    have hcount : (K w).card≤39*n := by
+      have h := padded_active_bound o reduced allName w
+      rw [show genuineActive o reduced w=activeOrdinary name w from genuineActive_original o name w,
+        activeOrdinary_card] at h
+      change (K w).card ≤ _ at h
       omega
-    have hrow : rows.card ≤ 7000039*n := by
-      have h := retainedRows_card split (K w)
-      have hs := special_card_le pos
-      change rows.card ≤ _ at h
-      omega
-    have area : (∑ i, (g i).card) ≤ 6000000000*n*(Nat.sqrt n+1) := by
-      calc
-        _ ≤ rows.card*(846*(Nat.sqrt n+1)) := trim_sum whole rows _ fun i => (hdeg i).trans (closed_star_846 hn)
-        _ ≤ (7000039*n)*(846*(Nat.sqrt n+1)) := Nat.mul_le_mul_right _ hrow
-        _ = (7000039*846)*n*(Nat.sqrt n+1) := by ring
-        _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
-    have hgline (j : OldLine n) : e.symm (.inl (.inl j)) ∈ g (e.symm (.inl (.inl j))) := by
-      have hkeep : e.symm (.inl (.inl j)) ∈ rows := by
-        by_contra hmiss
-        obtain ⟨z,hz,_⟩ := missing_row split (K w) _ hmiss
-        change splitOrdinary (e (e.symm (.inl (.inl j)))) = Sum.inl z at hz
-        rw [e.apply_symm_apply] at hz
-        cases hz
-      simpa [g,trim,hkeep] using hline j
-    refine ⟨⟨g,fun i => (trim_card whole rows i).trans (hdeg i),area⟩,hgline,?_⟩
-    intro i j hj
-    by_cases hi : i ∈ rows
-    · exact hsup w i j (fun h => hj (by simpa [g,trim,hi] using h))
-    · obtain ⟨z,hez,hz⟩ := missing_row split (K w) i hi
-      have he' : e i = ordinaryVertex z := splitOrdinary.injective hez
-      change paddedSquare f (combination B w) (e i) (e j) = 0
-      rw [hpad,he']
-      have hzero : u w (ordinarySlot allName z) = 0 := by
-        by_contra! h
-        exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
-      change (∑ j, u w j • allB j) (ordinaryVertex z) (e j) = 0
-      rw [Matrix.sum_apply]
-      apply Finset.sum_eq_zero
-      intro t _
-      by_cases h : allName t = ordinaryName z
-      · have ht : t = ordinarySlot allName z := allName.injective (h.trans (allName.apply_symm_apply _).symm)
-        simp [ht,hzero]
-      · change u w t * (tableFirst layout enabled (old c) (fallback c) (allName t) (ordinaryVertex z) * _) = 0
-        rw [ordinary_entry,if_neg h,zero_mul,mul_zero]
+    apply trim_rewritten_rows hn split (K w) whole (D w)
+      (fun j : OldLine n => e.symm (.inl (.inl j))) hdeg hline _ (hsup w) _ (special_card_le pos) hcount
+    · intro j z he
+      change splitOrdinary (e (e.symm (.inl (.inl j))))=Sum.inl z at he
+      rw [e.apply_symm_apply] at he
+      cases he
+    · intro i z he hz j
+      have eq : e i=ordinaryVertex z := splitOrdinary.injective he
+      change paddedSquare f (combination B w) (e i) (e j)=0
+      rw [hpad,eq]
+      exact inactive_funded_row layout enabled c allName (u w) z hz (e j)
 
 /-- The original graph interface with the same absolute inventory. -/
 theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)

@@ -89,7 +89,9 @@ theorem transfer (k : ℕ) (source : IsIso (homologyMap (chainMap τ σ f hf) k)
   let witness := E.symm ≪≫ (A ≪≫ D)
   have eq : homologyMap (chainMap δ γ g hg) k=witness.hom := by
     change _=E.inv ≫ A.hom ≫ D.hom
-    rw [← comm,Iso.inv_hom_id_assoc]
+    calc
+      _=E.inv ≫ (E.hom ≫ homologyMap (chainMap δ γ g hg) k) := (E.inv_hom_id_assoc _).symm
+      _=E.inv ≫ (A.hom ≫ D.hom) := congrArg (fun h => E.inv ≫ h) comm
   exact eq.symm ▸ (inferInstance : IsIso witness.hom)
 
 end CriticalEmbedding.Coefficients.SignedCoverArrows
