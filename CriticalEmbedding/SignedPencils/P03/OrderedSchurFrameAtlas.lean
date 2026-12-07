@@ -27,7 +27,7 @@ variable (e : K ≃ₗ[ℝ] H) (T : K →ₗ[ℝ] W) (v : X)
 
 private def newFrame := T.comp e.symm.toLinearMap
 
-private def reindexFrameLeft :
+def reindexFrameLeft :
     (framedSchurForm W T v).ker ≃ₗ[ℝ] (framedSchurForm W (newFrame W e T) v).ker where
   toFun a := ⟨e (a : K),by
     change framedSchurForm W T v (e.symm (e (a : K))) = 0
@@ -39,7 +39,7 @@ private def reindexFrameLeft :
   map_add' _ _ := Subtype.ext (map_add _ _ _)
   map_smul' _ _ := Subtype.ext (map_smul _ _ _)
 
-private def reindexFrameRight :
+def reindexFrameRight :
     (framedSchurForm W T v).flip.ker ≃ₗ[ℝ] (framedSchurForm W (newFrame W e T) v).flip.ker where
   toFun a := ⟨(a : X),by
     ext h
@@ -130,6 +130,7 @@ variable {G r : ℕ}
   (hW : finrank ℝ W = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
   (J : ℕ) (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (schurDoubleStressKernel W v w) ≤ J)
 
+include hsym hW hn hdouble in
 /-- Recenter the true incidence charts at any injective ordered frame
 by using the canonical quotient of the material row space by its
 range. The projected open neighborhood is in the original, fixed
@@ -195,6 +196,7 @@ def orderedSchurFailureSet : Set (OrderedFrameTupleSpace W K G) :=
   {z | orderedSchurFailureTuple W P r ((cubicKernelCoordinatesEquiv _).symm z.1)
     (fun i => (cubicKernelCoordinatesEquiv X).symm (z.2 i))}
 
+include hsym hW hn hdouble in
 /-- Countably many genuine smooth images cover the full joint failure
 set of any fixed corank, with the identical ordered-frame parameter
 space for every choice of reference materials and directions. -/
@@ -233,6 +235,7 @@ theorem orderedSchurFailure_global_charts :
   obtain ⟨z,hz,he⟩ := hi
   exact mem_iUnion.mpr ⟨⟨⟨a,haT⟩,i⟩,z,hz,he.trans (hb b)⟩
 
+include hsym hW hn hdouble in
 /-- Recover the full direction contribution at almost every ordered
 frame. The immersed tuple may be selected after that frame is fixed. -/
 theorem ae_orderedSchurFailure_avoids_immersed {d : ℕ}

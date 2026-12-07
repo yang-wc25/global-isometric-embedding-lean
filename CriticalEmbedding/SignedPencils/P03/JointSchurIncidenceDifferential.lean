@@ -268,7 +268,7 @@ theorem movingJointEquations_smooth :
 private def holdSchurAxes (x : CubicKernelCoordinates (Shape W C)) : JointSource (G := G) (r := r) W C :=
   (x,fun i => cubicKernelCoordinatesEquiv X (u i),Λ)
 
-private theorem movingJointSchur_rank
+theorem movingJointSchur_rank
     (hsym : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
     (hL : LinearIndependent ℝ (schurMarkedLeft W C u L))
     (hR : LinearIndependent ℝ (fun k : Fin G × Fin r => (W.subtype.flip (u k.1)).flip (R k.1 k.2 : X)))

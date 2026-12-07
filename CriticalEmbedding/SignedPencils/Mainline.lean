@@ -1,3 +1,4 @@
+import CriticalEmbedding.SignedPencils.P03.MovingMaterialSchurEquations
 import CriticalEmbedding.SignedPencils.P02.RealPencilCorank
 import CriticalEmbedding.SignedPencils.P03.SignedGroupDimension
 import CriticalEmbedding.SignedPencils.P03.PhysicalDefinitePlanes
@@ -75,6 +76,11 @@ import CriticalEmbedding.SignedPencils.P03.SchurMarkedDimension
 import CriticalEmbedding.SignedPencils.P04.NativeGaussianHost
 import CriticalEmbedding.SignedPencils.P04.NativeShapeFrames
 
+import CriticalEmbedding.SignedPencils.P03.MovingMaterialCubicIncidence
+import CriticalEmbedding.SignedPencils.P03.RawCubicDirectionFibers
+import CriticalEmbedding.SignedPencils.P03.MarkedSchurFiberElection
+import CriticalEmbedding.SignedPencils.P03.RawSchurGraphElection
+
 /-!
 # Signed-pencil mainline
 
@@ -106,4 +112,39 @@ theorem absolute_realPencil_corank96 :
   exact P02.exists_highCorank_of_parameter_dimension (by norm_num) hc
     (A.comp D.subtype) (by simpa only [hD] using hd)
 
+/-- All signed-pencil dimension tails are selected together, before any
+manifold, metric, material chart, coefficient family or subsequent order.
+The only datum is the absolute constant in the upstream sqrt(n) bound. -/
+theorem absolute_signedPencil_threshold (C : ℝ) (hC : 0 ≤ C) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      100000 ≤ n ∧ 96 ≤ n ∧ SignedPencilScratch.pencilTestDim 96 n+1 ≤ n/9 ∧
+      ∀ J : ℕ, (J : ℝ) ≤ C*Real.sqrt (n : ℝ) →
+        P03.SignedGroupDimensionBounds n J ∧
+        (∀ j : ℕ, j < 2*⌈Real.sqrt (n : ℝ)⌉₊ → P03.SchurMarkedDimension n j J) ∧
+        (∀ marks : ℕ, marks ≤ 3*n →
+          marks < n*(n-J) ∧
+            marks < (2*⌈Real.sqrt (n : ℝ)⌉₊)*(2*⌈Real.sqrt (n : ℝ)⌉₊)) ∧
+        (∀ H : ℕ, H ≤ 96*(n/(17*96)) →
+          n-(97*n)/100+H+2 < n/9-1-96^2 ∧
+            H+n < (n/9-1-96^2)+(97*n)/100) ∧
+        (∀ p m : ℕ, p ≤ n/20 →
+          m+4*((n-1)-(3*96+2*p))+4 ≤ 4*(n-1)+n*(n-1)+4*(2*96*96) →
+            m+(n+1+n/20) < n*(n-1)+4*(n-1-96*96)) := by
+  obtain ⟨Ngroup,hgroup⟩ := P03.absoluteSignedGroupDimension_affine C hC
+  obtain ⟨Nzero,hzero⟩ := P03.absolute_initial_pencil_costs C hC
+  obtain ⟨N,hN,hschur⟩ := P03.absoluteSchurMarkedDimension C hC (max 100000 (max Ngroup Nzero))
+  refine ⟨N,?_⟩
+  intro n hn
+  have hbase := hN.trans hn
+  have hlarge : 100000 ≤ n := (le_max_left 100000 _).trans hbase
+  have hother : max Ngroup Nzero ≤ n := (le_max_right 100000 _).trans hbase
+  obtain ⟨hr,hd,hleft,hgroups⟩ := hgroup n ((le_max_left Ngroup Nzero).trans hother)
+  refine ⟨hlarge,hr,hd,?_⟩
+  intro J hJ
+  exact ⟨hgroups J hJ,fun j hj => hschur n hn j J hj hJ,
+    fun marks hm => hzero n ((le_max_right Ngroup Nzero).trans hother) J marks hJ hm,
+    hleft,fun p m hp hm => P03.actual_varying_four_cubic_96_cost hlarge hp hm⟩
+
 end CriticalEmbedding.SignedPencils
+
+#print axioms CriticalEmbedding.SignedPencils.absolute_signedPencil_threshold

@@ -160,6 +160,45 @@ theorem guarded_transverse_exact_corank_arc
   filter_upwards [hcorank,hnear.filter_mono nhdsWithin_le_nhds] with t ht hg
   exact ⟨ht,hg.1,hg.2⟩
 
+/-- A transverse square-pencil point has genuinely invertible values
+arbitrarily near it in the same allowed affine plane. -/
+theorem exists_bijective_affine_pencil_near
+    {P V W : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (B : V →L[ℝ] W) (hsquare : finrank ℝ V = finrank ℝ W)
+    (D : P →L[ℝ] (V →L[ℝ] W)) (hn : Function.Surjective ((rankQNormalBlock B).comp D))
+    (G : Set P) (hG : G ∈ 𝓝 0) :
+    ∃ p ∈ G, Function.Bijective (B + D p) := by
+  obtain ⟨γ,_hzero,_hanalytic,hnear⟩ := guarded_transverse_exact_corank_arc
+    (r := 0) (Nat.zero_le (finrank ℝ B.ker)) B hsquare rfl D hn G hG
+  obtain ⟨t,ht⟩ := hnear.exists
+  have hi : Function.Injective (B + D (γ t)) :=
+    LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp ht.1)
+  exact ⟨γ t,ht.2.1,hi,(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hsquare).mp hi⟩
+
+/-- Invertibility is attained by the original linear pencil, with its
+original angular inclusion, inside any prescribed neighborhood. -/
+theorem exists_bijective_original_pencil_near
+    {X P V W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (A : X →L[ℝ] (V →L[ℝ] W)) (ξ : X) (L : P →L[ℝ] X)
+    (hsquare : finrank ℝ V = finrank ℝ W)
+    (hn : Function.Surjective ((rankQNormalBlock (A ξ)).comp (A.comp L)))
+    (G : Set X) (hG : G ∈ 𝓝 ξ) :
+    ∃ p : P, ξ + L p ∈ G ∧ Function.Bijective (A (ξ + L p)) := by
+  let shift : P → X := fun p => ξ + L p
+  have hs : ContinuousAt shift 0 := continuousAt_const.add L.continuous.continuousAt
+  have hzero : shift 0 = ξ := by simp only [shift,map_zero,add_zero]
+  have hg : shift ⁻¹' G ∈ 𝓝 (0 : P) := hs.preimage_mem_nhds (hzero.symm ▸ hG)
+  obtain ⟨p,hp,hbij⟩ := exists_bijective_affine_pencil_near (A ξ) hsquare (A.comp L) hn
+    (shift ⁻¹' G) hg
+  refine ⟨p,hp,?_⟩
+  rw [map_add]
+  exact hbij
+
 /-- The sheet construction for an arbitrary linear operator pencil and
 continuous scalar sign reading. All calculations stay in fixed spaces. -/
 theorem affine_pencil_exact_corank_local_sheet
@@ -293,3 +332,5 @@ end CriticalEmbedding.SignedPencils.P03
 
 #print axioms CriticalEmbedding.SignedPencils.P03.exists_exact_corank_sheet_coordinates
 #print axioms CriticalEmbedding.SignedPencils.P03.physical_signed_exact_corank_sheet_coordinates
+
+#print axioms CriticalEmbedding.SignedPencils.P03.exists_bijective_original_pencil_near

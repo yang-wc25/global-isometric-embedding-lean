@@ -1,5 +1,6 @@
 import CriticalEmbedding.SignedPencils.P03.MeasuredPencilInjectivity
 import CriticalEmbedding.Stress.ReferenceNormalSprayCurrentKernelGraph
+import Mathlib.Analysis.Real.Sqrt
 
 /-! # The original two-reading parameter pays both pencil exclusions
 
@@ -313,6 +314,119 @@ theorem exists_original_material_pencil_bounds
 
 end OriginalMaterialMarks
 
+section ActualHeldDimensions
+
+variable {W E Z : Type*}
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+
+/-- The square residual kernel is derived from the actual held dimensions
+and the onto compression. It is not an additional pencil hypothesis. -/
+theorem actual_held_kernel_finrank {n : ℕ} (hn : 1 ≤ n)
+    (hW : finrank ℝ W = 2*n-1) (hE : finrank ℝ E = n-1)
+    (C : W →L[ℝ] E) (hC : Function.Surjective C) : finrank ℝ C.ker = n := by
+  have h := C.toLinearMap.finrank_range_add_finrank_ker
+  have hr : finrank ℝ C.range = n-1 := by
+    rw [LinearMap.range_eq_top.mpr hC,finrank_top,hE]
+  rw [hr,hW] at h
+  omega
+
+/-- The evaluation rank bound follows from the actual annihilator bound
+in W, at every original direction, including directions where evaluation
+is not onto. -/
+theorem actual_held_evaluation_rank {n J : ℕ} (hn : 1 ≤ n)
+    (hW : finrank ℝ W = 2*n-1) (R : W →L[ℝ] Z)
+    (hker : finrank ℝ R.ker ≤ n-1+J) : n-J ≤ finrank ℝ R.range := by
+  have h := R.toLinearMap.finrank_range_add_finrank_ker
+  rw [hW] at h
+  omega
+
+end ActualHeldDimensions
+
+/-- Even allowing three n-dimensional blocks of real marking variables,
+the actual zero-pencil and high-corank normal costs are strict. -/
+theorem actual_marked_pencil_costs {n J marks : ℕ} (hn : 8 ≤ n)
+    (hJ : 2*J ≤ n) (hmarks : marks ≤ 3*n) :
+    marks < n*(n-J) ∧
+      marks < (2*⌈Real.sqrt (n : ℝ)⌉₊)*(2*⌈Real.sqrt (n : ℝ)⌉₊) := by
+  have hj : 4 ≤ n-J := by omega
+  have hz : 4*n ≤ n*(n-J) := by
+    simpa only [mul_comm n 4] using Nat.mul_le_mul_left n hj
+  have hs := Nat.le_ceil (Real.sqrt (n : ℝ))
+  have hsq := Real.mul_self_sqrt (Nat.cast_nonneg n)
+  have hnon := Real.sqrt_nonneg (n : ℝ)
+  have hc : (n : ℝ) ≤ (⌈Real.sqrt (n : ℝ)⌉₊ : ℝ)*(⌈Real.sqrt (n : ℝ)⌉₊ : ℝ) := by
+    nlinarith [sq_nonneg ((⌈Real.sqrt (n : ℝ)⌉₊ : ℝ)-Real.sqrt (n : ℝ))]
+  have hnceil : n ≤ ⌈Real.sqrt (n : ℝ)⌉₊*⌈Real.sqrt (n : ℝ)⌉₊ := by exact_mod_cast hc
+  have hh : 4*n ≤ (2*⌈Real.sqrt (n : ℝ)⌉₊)*(2*⌈Real.sqrt (n : ℝ)⌉₊) := by
+    nlinarith
+  constructor <;> omega
+
+/-- This threshold depends only on the absolute coefficient in J=O(sqrt n).
+It is fixed before the material manifold, metric, atlas or raw family. -/
+theorem absolute_initial_pencil_costs (C : ℝ) (hC : 0 ≤ C) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ J marks : ℕ,
+      (J : ℝ) ≤ C*Real.sqrt (n : ℝ) → marks ≤ 3*n →
+        marks < n*(n-J) ∧
+          marks < (2*⌈Real.sqrt (n : ℝ)⌉₊)*(2*⌈Real.sqrt (n : ℝ)⌉₊) := by
+  obtain ⟨K,hK⟩ := exists_nat_ge ((2*C)^2)
+  refine ⟨max K 8,?_⟩
+  intro n hn J marks hJ hmarks
+  have hKn : K ≤ n := (le_max_left K 8).trans hn
+  have hn8 : 8 ≤ n := (le_max_right K 8).trans hn
+  have hs : 2*C ≤ Real.sqrt (n : ℝ) :=
+    (Real.le_sqrt (by positivity) (Nat.cast_nonneg n)).mpr
+      (hK.trans (by exact_mod_cast hKn))
+  have hsq := Real.mul_self_sqrt (Nat.cast_nonneg n)
+  have hmul := mul_le_mul_of_nonneg_right hs (Real.sqrt_nonneg (n : ℝ))
+  have hJ' : 2*J ≤ n := by
+    have : (2 : ℝ)*J ≤ n := by nlinarith
+    exact_mod_cast this
+  exact actual_marked_pencil_costs hn8 hJ' hmarks
+
+section OriginalHeldBounds
+
+variable {ι M W E Z : Type*} [Fintype ι]
+    [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
+
+/-- The original manuscript held hypotheses pay the two pencil elections.
+The kernel dimension, evaluation rank, square stack dimension and both
+strict codimension costs are all established inside this theorem. -/
+theorem ae_original_held_compression_pencil_bounds {p n J : ℕ}
+    (hn : 8 ≤ n) (hJ : 2*J ≤ n) (hmarks : finrank ℝ M ≤ 3*n)
+    (hW : finrank ℝ W = 2*n-1) (hE : finrank ℝ E = n-1) (hZ : finrank ℝ Z = n)
+    (O : Set ((Fin p → ℝ) × M)) (hO : IsOpen O)
+    (row : M → ι → W →L[ℝ] ℝ)
+    (hrow : ∀ i, ContDiffOn ℝ ∞ (fun x : (Fin p → ℝ) × M => row x.2 i) O)
+    (G : ((Fin p → ℝ) × M) → ι → Fin 2 → E) (hG : ContDiffOn ℝ ∞ G O)
+    (hdetect : ∀ x ∈ O, ∀ w : W, (∀ i, row x.2 i w = 0) → w = 0)
+    (honto : ∀ x ∈ O, Function.Surjective (fderiv ℝ (fun q : Fin p → ℝ => G (q,x.2)) x.1))
+    (hCsurj : ∀ x ∈ O, Function.Surjective (movingMeasuredCompression row G x))
+    (R : M → W →L[ℝ] Z) (hR : ContDiffOn ℝ ∞ (fun x : (Fin p → ℝ) × M => R x.2) O)
+    (hRker : ∀ x ∈ O, finrank ℝ (R x.2).ker ≤ n-1+J) :
+    ∀ᵐ q : Fin p → ℝ, ∀ t : M, (q,t) ∈ O →
+      (R t).domRestrict (movingMeasuredCompression row G (q,t)).ker ≠ 0 ∧
+      (Function.Surjective (R t) →
+        finrank ℝ ((R t).domRestrict (movingMeasuredCompression row G (q,t)).ker).ker <
+          2*⌈Real.sqrt (n : ℝ)⌉₊) := by
+  have hn1 : 1 ≤ n := by omega
+  have hsquare : finrank ℝ W = finrank ℝ E+finrank ℝ Z := by
+    rw [hW,hE,hZ]
+    omega
+  have hk (x) (hx : x ∈ O) : finrank ℝ (movingMeasuredCompression row G x).ker = n :=
+    actual_held_kernel_finrank hn1 hW hE _ (hCsurj x hx)
+  have hr (x) (hx : x ∈ O) : n-J ≤ finrank ℝ (R x.2).range :=
+    actual_held_evaluation_rank hn1 hW _ (hRker x hx)
+  obtain ⟨hzeroCost,hhighCost⟩ := actual_marked_pencil_costs hn hJ hmarks
+  exact ae_actual_compression_pencil_bounds O hO row hrow G hG hdetect honto R hR hsquare
+    hCsurj hk hr hzeroCost hhighCost
+
+end OriginalHeldBounds
+
 section OriginalGlobalSpray
 
 open Manifold
@@ -373,6 +487,51 @@ theorem reference_spray_compression_velocity_submersive
   exact measuredCompressionAndVelocity_hasSurjectiveFDerivAt (row z) (hdetect z) G 0
     hG.1.differentiableAt hG.2
 
+/-- One raw ball works simultaneously at every mark of the same compact
+family. Different stress fibers need no common frame or continuous choice
+of bases: the uniform ball is inherited from the actual double readings. -/
+theorem reference_spray_exists_ball_compression_velocity_submersive
+    [IsManifold IY 1 Y] [TopologicalSpace Mark] [CompactSpace Mark]
+    (f : M → Ambient) (π : Y → M) (radius mask : ι → Y → ℝ) (A : ι → Y → Cols)
+    (hf : ContMDiff IM 𝓘(ℝ,Ambient) ∞ f)
+    (hinj : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,Ambient) f x))
+    (hπ : ContMDiff IY IM ∞ π)
+    (hpositive : ∀ i y, 0 < radius i y)
+    (hradius : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (radius i))
+    (hmask : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (mask i))
+    (hA : ∀ i, ContMDiff IY 𝓘(ℝ,Cols) ∞ (A i))
+    (hnormal : ∀ y i v, A i y v ∈ normalSpace (I := IM) f (π y))
+    (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2) = radius i y^2)
+    (slow : Mark → Y) (axes : Mark → ι → Fin 2 → D₄)
+    (hslow : Continuous slow) (haxesContinuous : ∀ i k, Continuous (fun z => axes z i k))
+    (haxes : ∀ z i, LinearIndependent ℝ (axes z i))
+    (hplateau : ∀ z i, mask i (slow z) = 1)
+    (hrank : ∀ z i, 3 ≤ finrank ℝ
+      (((A i (slow z)).codRestrict (normalSpace (I := IM) f (π (slow z)))
+        (hnormal (slow z) i)).toLinearMap.range))
+    (W : Mark → Type uW) [∀ z, NormedAddCommGroup (W z)] [∀ z, NormedSpace ℝ (W z)]
+    [∀ z, FiniteDimensional ℝ (W z)]
+    (row : ∀ z, ι → W z →L[ℝ] ℝ)
+    (hdetect : ∀ z (w : W z), (∀ i, row z i w = 0) → w = 0) :
+    let Ω := referenceNormalSprayGlobalFamily (I := IM) f π radius mask A
+    ∃ hn : ∀ q y i v, Ω q y i v ∈ normalSpace (I := IM) f (π y),
+      ∃ ε > 0, ∀ q ∈ Metric.ball (0 : ι → Cols) ε, ∀ z : Mark,
+        let G : (ι → Cols) → ι → Fin 2 → normalSpace (I := IM) f (π (slow z)) :=
+          fun b i j => ⟨Ω b (slow z) i (axes z i j),hn b (slow z) i (axes z i j)⟩
+        let F := fun b : ι → Cols =>
+          (∑ i, (row z i).smulRight (G b i 0),fun i => G b i 1)
+        HasFDerivAt F (fderiv ℝ F q) q ∧ Function.Surjective (fderiv ℝ F q) := by
+  intro Ω
+  obtain ⟨hn,ε,hε,hread⟩ :=
+    referenceNormalSprayGlobalFamily_exists_ball_surjective_doubleReadings (I := IM) (IY := IY)
+      f π radius mask A hf hinj hπ hpositive hradius hmask hA hnormal henergy
+      slow axes hslow haxesContinuous haxes hplateau hrank
+  refine ⟨hn,ε,hε,?_⟩
+  intro q hq z G F
+  have hG := hread q hq z
+  exact measuredCompressionAndVelocity_hasSurjectiveFDerivAt (row z) (hdetect z) G q
+    hG.1.differentiableAt hG.2
+
 end OriginalGlobalSpray
 
 end CriticalEmbedding.SignedPencils.P03
@@ -383,3 +542,8 @@ end CriticalEmbedding.SignedPencils.P03
 #print axioms CriticalEmbedding.SignedPencils.P03.exists_actual_compression_pencil_bounds
 #print axioms CriticalEmbedding.SignedPencils.P03.reference_spray_compression_velocity_submersive
 #print axioms CriticalEmbedding.SignedPencils.P03.exists_original_material_pencil_bounds
+
+#print axioms CriticalEmbedding.SignedPencils.P03.absolute_initial_pencil_costs
+#print axioms CriticalEmbedding.SignedPencils.P03.ae_original_held_compression_pencil_bounds
+
+#print axioms CriticalEmbedding.SignedPencils.P03.reference_spray_exists_ball_compression_velocity_submersive

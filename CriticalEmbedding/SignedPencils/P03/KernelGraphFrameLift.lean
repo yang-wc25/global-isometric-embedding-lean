@@ -20,7 +20,7 @@ variable {K Y Q : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimen
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
   [NormedAddCommGroup Q] [NormedSpace ℝ Q]
 
-private def joinKernelFrame :
+def joinKernelFrame :
     ((K →L[ℝ] K) × (K →L[ℝ] Y)) ≃L[ℝ] (K →L[ℝ] (K × Y)) :=
   LinearEquiv.toContinuousLinearEquiv {
     toFun := fun z => z.1.prod z.2
