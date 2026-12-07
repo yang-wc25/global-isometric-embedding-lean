@@ -17,10 +17,16 @@ noncomputable section
 
 namespace CriticalEmbedding.Coefficients
 
-open Matrix Set Function Manifold MeasureTheory Incidence Incidence.FundedBaseline Incidence.OldRows
+open Matrix Set Function Manifold MeasureTheory Incidence Incidence.LargeSupport Incidence.FundedBaseline Incidence.OldRows
   Incidence.OldClassification Incidence.MasterGroup Incidence.BaselineBlocks Incidence.FundedInventory
   Incidence.SharpBaseline Incidence.FundedGraph Incidence.PhysicalRegister Continuation
 open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
+
+private local instance prescribedMatrixNorm {A B : Type*} [Fintype A] [Fintype B] :
+    NormedAddCommGroup (Matrix A B ℝ) := inferInstanceAs (NormedAddCommGroup (A → B → ℝ))
+
+private local instance prescribedMatrixSpace {A B : Type*} [Fintype A] [Fintype B] :
+    NormedSpace ℝ (Matrix A B ℝ) := inferInstanceAs (NormedSpace ℝ (A → B → ℝ))
 
 section Separation
 
@@ -80,7 +86,7 @@ theorem exists_realMetricStress_of_outside_span (rows : Fin q → Matrix (Fin n)
   let W := Submodule.span ℝ (range rows)
   have hq : W.mkQ g ≠ 0 := by
     change Submodule.Quotient.mk g ≠ (0 : Matrix (Fin n) (Fin n) ℝ ⧸ W)
-    exact fun h => hout (Submodule.Quotient.mk_eq_zero.mp h)
+    exact fun h => hout ((Submodule.Quotient.mk_eq_zero W).mp h)
   obtain ⟨T,hT⟩ := Module.Projective.exists_dual_eq_one ℝ hq
   let L := T.comp W.mkQ
   let Z : Matrix (Fin n) (Fin n) ℝ := fun i j => L (Matrix.single i j 1)
@@ -97,7 +103,7 @@ theorem exists_realMetricStress_of_outside_span (rows : Fin q → Matrix (Fin n)
     simpa [hz,realMetricPair] using hunit
   · intro i
     have hmem : rows i ∈ W := Submodule.subset_span ⟨i,rfl⟩
-    have hz : W.mkQ (rows i) = 0 := Submodule.Quotient.mk_eq_zero.mpr hmem
+    have hz : W.mkQ (rows i) = 0 := (Submodule.Quotient.mk_eq_zero W).mpr hmem
     rw [he _ (hs i)]
     change T (W.mkQ (rows i)) = 0
     rw [hz,map_zero]
@@ -149,8 +155,10 @@ theorem fullMeasuredMetric_projection_null (C : Matrix (Fin d) J ℝ) (B : Fin q
   have hsym (i : Fin q) : (F i).IsSymm := congruence_symmetric C _ (hsB i)
   have hd : Module.finrank ℝ X + Module.finrank ℝ (Fin q → ℝ) < (n+1).choose 2 := by
     rwa [Module.finrank_fin_fun]
-  have hn := markedAffineMetric_projection_null W (combination_symmetric_rows F hsym)
-    W.toContinuousLinearMap.contDiff V hV g hgs hg raw hs hd
+  let W' : (Fin q → ℝ) →L[ℝ] Matrix (Fin d) (Fin d) ℝ := W.toContinuousLinearMap
+  have smoothW : ContDiff ℝ ∞ (fun u : Fin q → ℝ => W u) := W'.contDiff
+  have hn := markedAffineMetric_projection_null (fun u : Fin q → ℝ => W u)
+    (combination_symmetric_rows F hsym) smoothW V hV g hgs hg raw hs hd
   apply measure_mono_null _ hn
   rintro _ ⟨z,⟨hz,u,hu⟩,rfl⟩
   refine ⟨z,⟨hz,hpos _ hz.2,hsub _ _ hz.2,u,?_⟩,rfl⟩
@@ -198,14 +206,16 @@ theorem rewrittenFullMetricChart (hn : 2 ≤ n) (hq : q = (n-1).choose 2)
         Q.IsSymm ∧ Q ≠ 0 ∧ realMetricPair (g x) Q = 1 ∧ ∀ i, realMetricPair (A i) Q = 0 := by
   let V := rewriteOpen (I := I) center act ρ
   let F := fixedFirsts atlas coords f₀ center act base ρ b names
-  let X := fun z => rawElementaryMatrix e (F z)
+  let X := fun z : (Fin p → ℝ) × E => rawElementaryMatrix e (F z)
   let C := physicalCoefficientColumns e ord w
   have hh := fixedFirsts_regular atlas coords f₀ hf center act base hb ρ hρ b names
   have hr := (rawElementaryMatrix (n := n) e).contDiff.comp_contDiffOn hh.2.1
   have hsub (t : Fin p → ℝ) (x : E) (hx : x ∈ V) : Surjective (fderiv ℝ (fun u => X (u,x)) t) := by
     have hd := (hh.2.1.contDiffAt ((isOpen_univ.prod hh.1).mem_nhds
       (show (t,x) ∈ univ ×ˢ V from ⟨mem_univ _,hx⟩))).differentiableAt (by simp)
-    have hsl := hd.comp t (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
+    have hsl : DifferentiableAt ℝ (fun u => F (u,x)) t :=
+      DifferentiableAt.comp (g := F) (f := fun u : Fin p → ℝ => (u,x)) t hd
+        (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
     have he := ((rawElementaryMatrix (n := n) e).hasFDerivAt.comp t hsl.hasFDerivAt).fderiv
     change Surjective (fderiv ℝ (fun u => rawElementaryMatrix e (F (u,x))) t)
     rw [show fderiv ℝ (fun u => rawElementaryMatrix e (F (u,x))) t = _ from he]
@@ -235,9 +245,7 @@ variable {I₀ U V K M E H : Type*} [Fintype I₀] [Fintype U] [Fintype V] [Coun
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] {n d q v p : ℕ}
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 /-- Original full-source metric and the actual q held rows at the
 material point and in the prescribed chart basis. Both the line and bank
@@ -277,8 +285,8 @@ theorem ae_fullMaterialPrescribedMetric (pos : 0 < n) (hn : 2 ≤ n) (hq : q = (
     (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas (Original n I₀ V U ⊕ Supplies pos))
     (f₀ : Original n I₀ V U ⊕ Supplies pos → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i))
     (b : Module.Basis (Fin n) ℝ E) (metric : atlas.centers → E → Matrix (Fin n) (Fin n) ℝ)
-    (hgs : ∀ c x, (metric c x).IsSymm) (hg : ∀ c, ContDiffOn ℝ ∞ (metric c) (extChartAt I (c : M)).target)
-    (hpos : ∀ c, ∀ x ∈ (extChartAt I (c : M)).target, (metric c x).PosDef) :
+    (hgs : ∀ c x, (metric c x).IsSymm) (hg : ∀ c : atlas.centers, ContDiffOn ℝ ∞ (metric c) (extChartAt I (c : M)).target)
+    (hpos : ∀ c : atlas.centers, ∀ x ∈ (extChartAt I (c : M)).target, (metric c x).PosDef) :
     ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ k : K, ∀ center : atlas.centers, ∀ x : M,
       ∀ hx : x ∈ (extChartAt I (center : M)).source, measuredMetricSeparation (I := I) pos (w k)
         (layout k) (c k) name (ρ k) (θ k) (affineGlobalField atlas f₀ (coords t)) x
@@ -287,9 +295,9 @@ theorem ae_fullMaterialPrescribedMetric (pos : 0 < n) (hn : 2 ≤ n) (hq : q = (
   let Prog := (K × atlas.centers) × Option (OldLine n) × (Fin 2 → Bool)
   let cut := fun k => slotCutoff (inc := oldIncidence pos) (Q := Quints n) (T := Triples n) (ρ k) (θ k)
   let names := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U) (Q := Quints n) (T := Triples n)
-  let g := fun w => physicalWeights (I₀ := I₀) (U := U) (V := V) w
-  let base := fun k => slotBase (layout k) (c k) g (w k)
-  have hbase (k : K) (s : Supplies pos) : ContDiff ℝ ∞ (fun j => base k j s) :=
+  let g := physicalWeights (n := n) (I₀ := I₀) (U := U) (V := V)
+  let base (k : K) := slotBase (E := E) (layout k) (c k) g (w k)
+  have hbase (k : K) (s : Supplies pos) : ContDiff ℝ ∞ (fun j : ScalarJets (Original n I₀ V U) E => base k j s) :=
     (slotBase_smooth (layout k) (c k) g physicalWeights_smooth s).comp (contDiff_const.prodMk contDiff_id)
   have hcut (k : K) (s : Supplies pos) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (cut k s) := by
     rcases s with i | ⟨a,j⟩
@@ -393,7 +401,10 @@ theorem prescribedMetricStress_on_cutoffs (pos : 0 < n) (w : CharacterNumbers n 
   let T := effectiveAtoms layout c (physicalWeights w) ρ θ (activeSupply o (fun a => ¬ en a)) raw
   let F := characterPhysicalFields w (fun i => T (names i))
   let P := (basisFirstMatrix b (fun i => intrinsicScalarFirst (I := I) (F i) x)).submatrix id f
-  let r := fun i => tableFirst layout en (old (keptScale c o)) (fallback (keptScale c o)) ((name.trans (fullEquiv o)) i)
+  let Vertex := FundingVertex (Kept o) (RetainedPlanePoint n) (I₀ ⊕ Moved (oldIncidence pos) o)
+    (Quints n) (Triples n) (colors n)
+  let r (i : Fin q) : Vertex → ℝ :=
+    tableFirst layout en (old (keptScale c o)) (fallback (keptScale c o)) ((name.trans (fullEquiv o)) i)
   let issued := scalar layout c G ρ supp θ bank
   have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hraw (.inl j))
   have hS := starFields_smooth o c G ρ supp hG hρ (fun i => hraw (.inr (.inl i)))
@@ -406,19 +417,24 @@ theorem prescribedMetricStress_on_cutoffs (pos : 0 < n) (w : CharacterNumbers n 
         ((name.trans (fullEquiv o)) i))
   have hread (i : Fin q) : P.mulVec (r i) = fun k => intrinsicScalarFirst (I := I) (issued (name i)) x (b k) := by
     funext k
-    rw [hfirst,← basisFirstMatrix_mulVec b α (r i) k]
-    apply Finset.sum_congr rfl
-    intro j _
-    by_cases hl : live en j
-    · exact congrArg (fun z => z * r i j) (congrFun (hcol j hl) k)
-    · have hz : r i j = 0 := first_zero_outside_live layout en (keptScale c o) _ j hl
-      rw [hz,mul_zero,mul_zero]
+    calc
+      (P.mulVec (r i)) k = ((basisFirstMatrix b α).mulVec (r i)) k := by
+        change (∑ j : Vertex,P k j * r i j) = ∑ j : Vertex,basisFirstMatrix b α k j * r i j
+        apply Finset.sum_congr rfl
+        intro j _
+        by_cases hl : live en j
+        · exact congrArg (fun z => z * r i j) (congrFun (hcol j hl) k)
+        · have hz : r i j = 0 := first_zero_outside_live layout en (keptScale c o) _ j hl
+          simp only [hz,mul_zero]
+      _ = linearMaterialFirst (r i) α (b k) := basisFirstMatrix_mulVec b α (r i) k
+      _ = _ := (DFunLike.congr_fun (hfirst i) (b k)).symm
   let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
   have he : actualRows P B = fun i => Funded.covectorSquare
       (fun k => intrinsicScalarFirst (I := I) (issued (name i)) x (b k)) := by
     funext i
     change evaluate P (Funded.covectorSquare (r i)) = _
-    rw [Incidence.LargeSupport.FundedMaterial.evaluate_square,hread]
+    exact (Incidence.LargeSupport.FundedMaterial.evaluate_square (V := Vertex) P (r i)).trans
+      (congrArg Funded.covectorSquare (hread i))
   change g ∉ Submodule.span ℝ (range (actualRows P B)) ∧
     ∃ Q : Matrix (Fin n) (Fin n) ℝ, Q.IsSymm ∧ Q ≠ 0 ∧ realMetricPair g Q = 1 ∧
       ∀ i, realMetricPair (actualRows P B i) Q = 0 at htest
@@ -458,8 +474,8 @@ theorem ae_issuedPrescribedMetricStress (pos : 0 < n) (hn : 2 ≤ n) (hq : q = (
     (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas (Original n I₀ V U ⊕ Supplies pos))
     (f₀ : Original n I₀ V U ⊕ Supplies pos → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i))
     (b : Module.Basis (Fin n) ℝ E) (metric : atlas.centers → E → Matrix (Fin n) (Fin n) ℝ)
-    (hgs : ∀ c x, (metric c x).IsSymm) (hg : ∀ c, ContDiffOn ℝ ∞ (metric c) (extChartAt I (c : M)).target)
-    (hpos : ∀ c, ∀ x ∈ (extChartAt I (c : M)).target, (metric c x).PosDef) :
+    (hgs : ∀ c x, (metric c x).IsSymm) (hg : ∀ c : atlas.centers, ContDiffOn ℝ ∞ (metric c) (extChartAt I (c : M)).target)
+    (hpos : ∀ c : atlas.centers, ∀ x ∈ (extChartAt I (c : M)).target, (metric c x).PosDef) :
     ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ k : K,
       let raw := affineGlobalField atlas f₀ (coords t)
       let G := characterPhysicalFields (w k) (fun i => raw (.inl i))

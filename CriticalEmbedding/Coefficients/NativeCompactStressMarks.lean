@@ -126,7 +126,7 @@ def materialUnitStressMarks (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ 
       (lo := lo) (hi := hi) radius B q) :=
   {y | stressMetricForm g y.val.1.proj y.val.1.snd y.val.1.snd=1}
 
-private theorem originalStressEnergy_continuous :
+theorem originalStressEnergy_continuous :
     Continuous (fun v : TotalSpace SF (fun x : M => Old x) => stressMetricForm g v.proj v.snd v.snd) := by
   apply continuous_iff_continuousAt.mpr
   intro v₀
@@ -154,7 +154,7 @@ private theorem originalStressEnergy_continuous :
 
 /-- A compact base bounds the unit shell of a continuous field of positive
 quadratic forms, including a zero-dimensional model fiber. -/
-private theorem compact_energy_shell {X V : Type*} [TopologicalSpace X] [CompactSpace X]
+theorem compact_energy_shell {X V : Type*} [TopologicalSpace X] [CompactSpace X]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     (E : X×V → ℝ) (co : Continuous E)
     (positive : ∀ x v,v≠0 → 0<E (x,v))

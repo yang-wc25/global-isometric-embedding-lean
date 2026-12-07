@@ -62,6 +62,14 @@ private theorem ambient_mulVec_reduced {I₀ L A Q T J : Type*} [Fintype I₀] [
     _ = (P*selection f).mulVec r := by rw [← Matrix.mulVec_mulVec,hz]
     _ = _ := by rw [mul_selection]
 
+/-- Sum over either enumeration of the same retained vertices. -/
+private theorem mulVec_read_enumeration {K J : Type*} {ei ej : Fintype J}
+    (P : Matrix K J ℝ) {u v : J → ℝ} (same : u=v) :
+    @Matrix.mulVec K J ℝ _ ei P u=@Matrix.mulVec K J ℝ _ ej P v := by
+  cases Subsingleton.elim ei ej
+  cases same
+  rfl
+
 /-- Reindex just the finite row and the arbitrary coordinate matrix.
 The matrix of material derivatives is substituted after both index
 families have been identified. -/
@@ -77,9 +85,15 @@ private theorem issued_reduced_read (pos : 0<n)
     (P.submatrix id e).mulVec (rewrittenScoreFirst pos e layout en c name o j)=
       (P.submatrix id f).mulVec (tableFirst layout en (old (keptScale c o))
         (fallback (keptScale c o)) (fullEquiv o (name j))) := by
-  exact ambient_mulVec_reduced (I₀:=I₀) (L:=OldLine n) (A:=RetainedPlanePoint n)
+  intro f
+  have raw := ambient_mulVec_reduced (I₀:=I₀) (L:=OldLine n) (A:=RetainedPlanePoint n)
     (Q:=Quints n) (T:=Triples n) (J:=Fin n) (inc:=oldIncidence pos) (m:=colors n)
     layout en c o e P (fullEquiv o (name j))
+  refine Eq.trans ?_ (Eq.trans raw ?_)
+  · apply mulVec_read_enumeration (P.submatrix id e)
+    rfl
+  · apply mulVec_read_enumeration (P.submatrix id f)
+    rfl
 
 /-- The effective and uneffected elementary old-line potentials agree
 globally, including the line selected by `activeLine`. -/
@@ -160,7 +174,7 @@ theorem effective_issued_first (pos : 0 < n)
       fun k => intrinsicScalarFirst (I:=I) (F (name j)) x (b k) := by
     funext k
     exact (basisFirstMatrix_mulVec b α (reduced j) k).trans
-      (congrArg (fun ω : TangentSpace I x →ₗ[ℝ] ℝ => ω (b k)) (hfirst j).symm)
+      (congrArg (fun (form : TangentSpace I x →ₗ[ℝ] ℝ) => form (b k)) (hfirst j).symm)
   exact (Matrix.mulVec_mulVec (read j) plane (P.submatrix id e)).symm.trans
     (congrArg plane.mulVec (hred.trans (hlive.trans hphys)))
 

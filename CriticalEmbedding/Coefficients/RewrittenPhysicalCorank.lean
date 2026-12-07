@@ -5,6 +5,7 @@ import CriticalEmbedding.Incidence.ActualProtectedCopies
 short/long and union tests and by both bank rank tests. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
@@ -44,10 +45,14 @@ theorem enabled_reduced (pos : 0 < n) (hn : 9 ≤ n)
   let S (i : v') := (whole (e.symm i)).map e.toEmbedding
   have hZsym : Z.IsSymm := by
     ext i j
-    simpa only [Matrix.submatrix_apply,Equiv.apply_symm_apply] using ((hsup u).1.apply (e.symm i) (e.symm j))
+    change Z j i=Z i j
+    have eq := (hsup u).1.apply (e.symm i) (e.symm j)
+    change Z (e (e.symm j)) (e (e.symm i))=Z (e (e.symm i)) (e (e.symm j)) at eq
+    simpa only [e.apply_symm_apply] using eq
   have hZsupported (i j : v') (hj : j ∉ S i) : Z i j = 0 := by
     have h := (hsup u).2 (e.symm i) (e.symm j) (fun h => hj (Finset.mem_map.mpr ⟨_,h,e.apply_symm_apply _⟩))
-    simpa only [Matrix.submatrix_apply,Equiv.apply_symm_apply] using h
+    change Z (e (e.symm i)) (e (e.symm j))=0 at h
+    simpa only [e.apply_symm_apply] using h
   have hdeg' (i : v') : (S i).card ≤ extendedDegree (oldDegree n)+1 := by simpa [S] using hdeg (e.symm i)
   have hcard := (columns_card Z hZsym S hZsupported hdeg').trans
     (Nat.mul_le_mul_right _ ((paddedSquare_rank emb D).le.trans hu))
@@ -111,6 +116,7 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
   let P₁ := basisFirstMatrix β (fun i => intrinsicScalarFirst (I := I) (eff i) x)
   let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
   let Z (u : Fin q → ℝ) := combination B u
+  run_tac Lean.logInfo "material_corank inputs"
   have hraw i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i) := (hf i).add (finiteJetField_contMDiff atlas (coords t) i)
   have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hraw (.inl j))
   have hcol i (hi : live en i) : (P₁.submatrix id f).col i = P.col i := by
@@ -124,11 +130,13 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
     exact Finset.sum_congr rfl fun s _ => congrArg (fun x => u s*x) (mul_comm _ _)
   have hnull u (hz : combination (actualRows P B) u = 0) : evaluate P (Z u) = 0 := by
     simpa only [Z,evaluate,combination,actualRows,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using hz
+  run_tac Lean.logInfo "material_corank column identities"
   have actual (u : Fin q → ℝ) :
       (∑ i,u i • intrinsicScalarSquare (I := I) (F (name i)) x)=0 ↔
         combination (actualRows P B) u=0 :=
     scalar_square_relation layout c G ρ sf supp θ bank prog hG
       (fun i => hraw _) hθ (fun _ _ => hraw _) hpos name x β u
+  run_tac Lean.logInfo "material_corank original relation"
   have bound (u : Fin q → ℝ) (hz : combination (actualRows P B) u = 0) : (Z u).rank ≤ 2 := by
     have hshort : unrelatedCount (ordinarySlots name) u ≤ 3*n := by
       by_contra! hl
@@ -136,6 +144,7 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
     have projected : evaluate (P₁.submatrix id f) (Z u)=0 :=
       (evaluate_on_columns _ _ (Z u) (sym u) (fun i hi => hcol i (hs u hi))).trans (hnull u hz)
     exact tests.1 u hshort projected
+  run_tac Lean.logInfo "material_corank rank bound"
   let e := (Fintype.equivFin (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))).symm
   have he₁ := physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hθ act center t x hx b e
   dsimp only at he₁
@@ -144,6 +153,7 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
   have he : native = P₁ := by
     ext i j
     simpa [Matrix.submatrix_apply] using congrFun (congrFun he₁ i) (e.symm j)
+  run_tac Lean.logInfo "material_corank original physical table"
   have pair (u z : Fin q → ℝ) (hu : combination (actualRows P B) u = 0)
       (hz : combination (actualRows P B) z = 0) :
       Module.finrank ℝ (Funded.supportedFirstKernel P (columnSet (Z u) ∪ columnSet (Z z))) ≤ 1 := by
@@ -152,6 +162,7 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
       exact hcol i (hi.elim (fun h => hs u h) (fun h => hs z h)))
     rw [← hρk]
     exact tests.2 u z (bound u hu) (bound z hz)
+  run_tac Lean.logInfo "material_corank union support"
   have bankLI (u : Fin q → ℝ) (hu : combination (actualRows P B) u = 0) (a : Fin 2) (ha : en a) :
       LinearIndependent ℝ (fun j : {i // i ∈ columnSet (Z u) ∧ tag i = some a} => P.col j.val) := by
     have bank' := enabled_reduced pos hn l r hl hr en c hc name o w hw read hL hR u (bound u hu) a ha
@@ -159,6 +170,7 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
     rw [he] at bank'
     have hc' (j : {i // i ∈ columnSet (Z u) ∧ tag i = some a}) : P₁.col (f j.val) = P.col j.val := hcol _ (hs u j.property.1)
     simpa only [hc'] using bank'
+  run_tac Lean.logInfo "material_corank enabled banks"
   constructor
   · exact scalar_corank_of_three_tests layout c hc (fun hij hab h₁ h₂ h₃ h₄ => hab (oldLines_noFourCycle pos hij h₁ h₂ h₃ h₄))
       G ρ sf supp θ bank prog hG (fun _ => hraw _) hθ (fun _ _ => hraw _) hpos name x β bound

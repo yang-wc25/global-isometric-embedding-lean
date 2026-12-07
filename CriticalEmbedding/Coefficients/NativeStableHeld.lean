@@ -235,7 +235,7 @@ private local instance originalFinite (x : M) : FiniteDimensional ℝ (Old x) :=
 variable (b : Module.Basis (Fin n) ℝ E) (c : M)
   (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
 
-private theorem smoothAt_of_basis_evaluation {V F Z : Type*}
+theorem smoothAt_of_basis_evaluation {V F Z : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] (f : Z → V →L[ℝ] F) (z : Z)

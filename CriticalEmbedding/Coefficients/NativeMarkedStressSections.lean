@@ -127,7 +127,7 @@ abbrev OriginalStressMarks (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ �
     v.1.snd ∈ materialAmbientKernel D raw z m ρ sf θ d ds ε δ C code (f := f) radius B (materialRawDecode q)
       (v.1.proj,v.2)}
 
-private theorem local_section_on_open {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+theorem local_section_on_open {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (p : X → Y) {U : Set X} (openU : IsOpen U) (x : U) (sectionAt : LocalMarkSectionAt p x.val) :
     LocalMarkSectionAt (fun v : U => p v.val) x := by
   obtain ⟨l,cl,lx,back⟩ := sectionAt
@@ -196,12 +196,12 @@ def MaterialKernelPatch.originalStressMarkMap (q : Parameter) (a : ChartSpace) (
 def MaterialKernelPatch.originalStressAnchor (v : TotalSpace SF (fun x : M => Old x)) : StressModel :=
   P.anchor_model ((trivializationAt SF (fun x : M => Old x) P.anchor) v).2
 
-private theorem MaterialKernelPatch.originalStressAnchor_apply
+theorem MaterialKernelPatch.originalStressAnchor_apply
     (x : ChartSpace) (hx : x∈P.support) (v : Old (μ x).1.1) :
     P.originalStressAnchor (TotalSpace.mk' SF (E := fun x : M => Old x) (μ x).1.1 v)=P.ambient x hx v :=
   (P.ambient_eq x hx v).symm
 
-private theorem MaterialKernelPatch.originalStressAnchor_continuousAt
+theorem MaterialKernelPatch.originalStressAnchor_continuousAt
     (v : TotalSpace SF (fun x : M => Old x))
     (h : v.proj∈(trivializationAt SF (fun x : M => Old x) P.anchor).baseSet) :
     ContinuousAt P.originalStressAnchor v := by

@@ -614,6 +614,15 @@ import CriticalEmbedding.Coefficients.NativeRawSignedTables
 import CriticalEmbedding.Coefficients.NativeIncomingRadialPrices
 import CriticalEmbedding.Coefficients.NativeMovingGaussianMatrices
 
+import CriticalEmbedding.Coefficients.NativeMovingStressMarks
+import CriticalEmbedding.Coefficients.NativeMovingUnitStressWindow
+import CriticalEmbedding.Coefficients.NativeGaussianCenterDerivative
+import CriticalEmbedding.Coefficients.NativeGaussianImageReadings
+import CriticalEmbedding.Coefficients.NativeElectedEventJets
+import CriticalEmbedding.Coefficients.NativeFundedOccurrencePrices
+
+import CriticalEmbedding.Coefficients.NativeGaussianRawReadings
+
 /-!
 # Incidence and coefficient mainline
 
