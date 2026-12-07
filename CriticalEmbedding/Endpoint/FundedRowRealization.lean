@@ -599,7 +599,11 @@ theorem fundedCoefficients_of_privateRows {n m : ℕ} {O : Type*} (hn : 0 < n)
     intro z
     have hh := hlocal (threeNames a c p q h) (.pairPrivate a c (fundedPrivatePair p q h)) z trivial
       (fun s hs => threeNames_of_private_member hn a c p q h s hs)
-    simpa [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, threeNames, Fin.sum_univ_succ, add_assoc] using hh
+    have donor : threeNames a c p q h 0 = .donor a c (fundedPrivatePair p q h) := rfl
+    have left : threeNames a c p q h 1 = .shifted a c p q h := rfl
+    have right : threeNames a c p q h 2 = .shifted a c q p (Ne.symm h) := rfl
+    simpa [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Fin.sum_univ_succ,
+      donor, left, right, add_assoc] using hh
   have hall (s : FundedMeasurement n) : W s = 0 := by
     cases s with
     | five a c p color t => exact congrFun (hfive a c p color) t
@@ -718,15 +722,17 @@ private theorem inGroup_mem_primary {n : ℕ} {O : Type*} (a : Fin 2) (p : Funde
     exact h (if_neg he)
   rcases hb with hsum | hsingle
   · have he : incidentPrimary (n := n) g j 1 = (g, b) := by
-      apply Prod.ext rfl
-      apply Fin.ext
-      simpa [incidentPrimary] using hsum.symm
+      apply Prod.ext
+      · rfl
+      · apply Fin.ext
+        simpa [incidentPrimary] using hsum.symm
     rw [← he]
     exact primary_mem_of_incident (n := n) (O := O) a g j 1
   · have he : incidentPrimary (n := n) g j 0 = (g, b) := by
-      apply Prod.ext rfl
-      apply Fin.ext
-      simpa [incidentPrimary] using hsingle.symm
+      apply Prod.ext
+      · rfl
+      · apply Fin.ext
+        simpa [incidentPrimary] using hsingle.symm
     rw [← he]
     exact primary_mem_of_incident (n := n) (O := O) a g j 0
 
