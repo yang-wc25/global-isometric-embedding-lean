@@ -1421,7 +1421,7 @@ theorem finite_even_zero_sets_of_compact_regular_homotopy
       _ = 1 := hd
     intro h
     rw [h] at hu1
-    exact zero_ne_one (by simpa using hu1)
+    simpa using hu1
   have hclosed : IsClosed Z := isClosed_eq hG.continuous continuous_const
   have hbox : IsCompact (Set.Icc (0 : ℝ) 1 ×ˢ (Set.univ : Set M)) :=
     isCompact_Icc.prod isCompact_univ
