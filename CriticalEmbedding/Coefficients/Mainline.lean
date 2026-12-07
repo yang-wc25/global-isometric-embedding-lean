@@ -1,4 +1,18 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.SignedRelativeNaturality
+import CriticalEmbedding.Coefficients.LowNormalHomology
+import CriticalEmbedding.Coefficients.NormalHomologyDegrees
+import CriticalEmbedding.Coefficients.NormalProductPatches
+import CriticalEmbedding.Coefficients.ResidualHomologyPatch
+import CriticalEmbedding.Coefficients.NativeDiscriminantLocalGroups
+import CriticalEmbedding.Coefficients.ResidualChartTransition
+import CriticalEmbedding.Coefficients.ResidualPatchOrientation
+import CriticalEmbedding.Coefficients.SingularChartAvoidance
+import CriticalEmbedding.Coefficients.OriginalChartGeneralPosition
+import CriticalEmbedding.Coefficients.GoodFiberAvoidance
+import CriticalEmbedding.Coefficients.NativeSphereFillings
+import CriticalEmbedding.Coefficients.NativeGenuinePathSection
+import CriticalEmbedding.Coefficients.NativePathFiberConnectivity
 import CriticalEmbedding.Coefficients.SignedSubspaceChains
 import CriticalEmbedding.Coefficients.SignedRelativeChains
 import CriticalEmbedding.Coefficients.NormalMatrixCharacter
@@ -550,4 +564,16 @@ orientation lattice. The genuine nonpolar incidence has local charts
 of its own dimension. Relative chart avoidance fixes prescribed compact
 boundary data, while colorful cores and face-compatible maps assemble
 an actual continuous section once the required face fillings are supplied.
+The original signed cokernel comparisons commute with actual inclusions
+of invariant subspaces. All local normal groups outside the normal degree
+vanish; in the normal degree the original residual charts identify the
+group with its intrinsic orientation lattice. Cofinal overlaps act by
+the determinant sign of the derivative of the actual change of charts.
+Moving faces of an original singular simplex extend with the same time
+parameter before relative chart avoidance is applied. The original
+energy and incidence windows supply the required dimension estimates.
+Standard sphere fillings give the specific colorful simplex fillings,
+and relative disk contractions of the genuine small-to-large pair give
+the original path fiber sphere contractions. Producing those relative
+disk contractions and the global homological comparison remains required.
 -/
