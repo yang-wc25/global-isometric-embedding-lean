@@ -175,3 +175,40 @@ example {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 ```
 
 Here P is defined from the original A, H and t. The positive radius and physical energy equation are explicit. The path-to-hemisphere identity and the existing rotation's unit/denominator premises are obligations inside the future proof body. No finite dimension, completeness, rank, orientation, frame or nonzero tangent is assumed. The same existing rotation can be identified with `lineRotation` once its unit and denominator hypotheses are proved; the displayed interface states its action on a. This local check does not implement the original owner's entire slow family.
+
+## TB01.SR1.O: joint smoothness of the same ambient four-column operator
+
+The anonymous consumer planned in `NormalSprayOperatorChecks.lean` is registered under [7472356765](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7472356765). The frozen complete head below is 1669 UTF-8 bytes including its final LF, Git `18f1e5b6a8800f76cf07b63cadf13cca947823f2`, SHA256 `ed08d0515cd4e03c70f0f896502d386d8da28f74a47862e7ab8842be3baa7646`. There is no body at this stage.
+
+```lean
+import CriticalEmbedding.Stress.ReferenceNormalSphereSpray
+import GlobalEmbedding.Paper.ManifoldFiniteOperatorSmoothness
+
+open Manifold CriticalEmbedding.Stress
+open scoped ContDiff
+
+universe u v w u' v' w'
+
+example {E : Type u} {H : Type v} {M : Type w} {EY : Type u'} {HY : Type v'} {Y : Type w'}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]
+    {IY : ModelWithCorners ℝ EY HY} [TopologicalSpace Y] [ChartedSpace HY Y]
+    [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M]
+    {N : ℕ} (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M) (R χ : Y → ℝ)
+    (A : Y → EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))
+    (hf : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ f)
+    (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) f x))
+    (hπ : ContMDiff IY I ∞ π) (hR : ∀ y, 0 < R y)
+    (hRs : ContMDiff IY 𝓘(ℝ) ∞ R) (hχ : ContMDiff IY 𝓘(ℝ) ∞ χ)
+    (hAs : ContMDiff IY
+      𝓘(ℝ, EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N)) ∞ A) :
+    ContMDiff ((𝓘(ℝ).prod
+      𝓘(ℝ, EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))).prod IY)
+      𝓘(ℝ, EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N)) ∞
+      (fun z : (ℝ × (EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))) × Y ↦
+        LinearMap.toContinuousLinearMap
+          (referenceNormalSphereSpray (I := I) f π R χ A z.1.2 z.1.1 z.2))
+```
+
+The exact same z supplies raw a, real t and slow y to every vector evaluation. Finite-dimensionality of the operator input is automatic from Fin 4. No finite-dimensional or boundaryless assumption is imposed on Y. The target is the fixed ambient CLM space, so a smooth varying normal-bundle morphism remains a separate original obligation. The proof is a direct application of the existing per-vector joint theorem and the existing finite-domain operator iff; no public producer is added.

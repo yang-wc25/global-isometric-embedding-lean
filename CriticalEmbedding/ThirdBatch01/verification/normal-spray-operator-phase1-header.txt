@@ -1,0 +1,28 @@
+import CriticalEmbedding.Stress.ReferenceNormalSphereSpray
+import GlobalEmbedding.Paper.ManifoldFiniteOperatorSmoothness
+
+open Manifold CriticalEmbedding.Stress
+open scoped ContDiff
+
+universe u v w u' v' w'
+
+example {E : Type u} {H : Type v} {M : Type w} {EY : Type u'} {HY : Type v'} {Y : Type w'}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]
+    {IY : ModelWithCorners ℝ EY HY} [TopologicalSpace Y] [ChartedSpace HY Y]
+    [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M]
+    {N : ℕ} (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M) (R χ : Y → ℝ)
+    (A : Y → EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))
+    (hf : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ f)
+    (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) f x))
+    (hπ : ContMDiff IY I ∞ π) (hR : ∀ y, 0 < R y)
+    (hRs : ContMDiff IY 𝓘(ℝ) ∞ R) (hχ : ContMDiff IY 𝓘(ℝ) ∞ χ)
+    (hAs : ContMDiff IY
+      𝓘(ℝ, EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N)) ∞ A) :
+    ContMDiff ((𝓘(ℝ).prod
+      𝓘(ℝ, EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))).prod IY)
+      𝓘(ℝ, EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N)) ∞
+      (fun z : (ℝ × (EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))) × Y ↦
+        LinearMap.toContinuousLinearMap
+          (referenceNormalSphereSpray (I := I) f π R χ A z.1.2 z.1.1 z.2))

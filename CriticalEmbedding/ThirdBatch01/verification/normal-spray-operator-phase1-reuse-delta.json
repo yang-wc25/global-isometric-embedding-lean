@@ -1,0 +1,106 @@
+{
+  "schema": "tb01-sr1-o-project-source-delta-1",
+  "target_ref": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+  "globalEmbedding_ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "mathlib_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "identity_fields": [
+    "utf8_bytes",
+    "git_blob_sha1",
+    "content_sha256"
+  ],
+  "prior_source_table": {
+    "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-phase1-reuse.md",
+    "id": [
+      10891,
+      "72e92a680053e5884068f5365d4af0f257f597aa",
+      "284de46ac27220c107920ed93d9d35868856275aa1bfe20e840fa8b9ffa964b7"
+    ]
+  },
+  "direct_project_roots": [
+    {
+      "module": "CriticalEmbedding.Stress.ReferenceNormalSphereSpray",
+      "path": "CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean",
+      "status": "shared_with_SR1",
+      "id": [
+        9736,
+        "7f9eb5e968ed58912105f113c52d174cf4db91ad",
+        "12a2c6e1cce9e863e2da4f9f961e1edad6e839fee98cc6c7742bcf1331185bf2"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.ManifoldFiniteOperatorSmoothness",
+      "path": "src/Foundations/GlobalEmbedding/Paper/ManifoldFiniteOperatorSmoothness.lean",
+      "status": "new_project_root",
+      "id": [
+        1316,
+        "01c3a87b653eb8071edc768bbc6fffb78ec2e4ad",
+        "942335253f7128b417c63279e8288c851ce21acb8587e265f5696d952d8d5af9"
+      ],
+      "project_imports": []
+    }
+  ],
+  "mathlib_imports_of_new_root": [
+    {
+      "module": "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+      "path": "Mathlib/Geometry/Manifold/ContMDiff/NormedSpace.lean",
+      "id": [
+        23375,
+        "990e7586d1fc62124a890181af2fc85fe24fe300",
+        "eedfbb94e6c824a9f52cda8c9180d3aad79a5e114e06f1982c21d0867d6c5208"
+      ],
+      "other_direct_parent_in_prior_closure": "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.lean",
+      "id": [
+        3851,
+        "0211864272e25f535311fe0cbb9c187e6909d214",
+        "d70ce33b1379763d5ecbf93a75b134ee9e66ade89b317b87341c0f905a9c353d"
+      ],
+      "other_direct_parent_in_prior_closure": null
+    }
+  ],
+  "before_and_after": {
+    "target_modules": [
+      5,
+      5
+    ],
+    "globalEmbedding_modules": [
+      13,
+      14
+    ],
+    "project_sources": [
+      18,
+      19
+    ],
+    "project_source_bytes": [
+      69033,
+      70349
+    ],
+    "edges_with_both_ends_inside_project_inputs": [
+      20,
+      20
+    ],
+    "direct_mathlib_import_edges": [
+      32,
+      34
+    ],
+    "distinct_direct_mathlib_roots": [
+      30,
+      31
+    ]
+  },
+  "counts_exclude_proposed_consumer": true,
+  "proposed_consumer_import_edges": 2,
+  "last_issue_comment": 7472199739,
+  "issue_comment_count": 1002,
+  "duplicate_scan": {
+    "canonical_sources": 280,
+    "archived_source_texts": 7,
+    "utf8_bytes": 1624634,
+    "exact_whole_operator_consumer_observed": false
+  },
+  "mathlib_transitive_build_checked": false,
+  "native_invocations": 0
+}

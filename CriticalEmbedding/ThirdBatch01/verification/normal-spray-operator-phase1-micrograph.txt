@@ -1,0 +1,2 @@
+1. Fix a point z = ((t,a),y) of the original product. Apply GlobalEmbedding.Paper.manifold_finite_operator_smooth_iff in the evaluations-to-operator direction to the displayed operator field at z, with domain EuclideanSpace ℝ (Fin 4).
+2. For every fixed input u, LinearMap.toContinuousLinearMap evaluates by definition to the same linear map at u. At the very same z take the pointwise conclusion of CriticalEmbedding.Stress.referenceNormalSphereSpray_joint for this u and the original data. Quantifying over z gives ContMDiff of the entire operator field.

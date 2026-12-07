@@ -421,3 +421,13 @@ The [rotation candidate archive](verification/normal-spray-rotation-candidate-01
 [ActualCoefficientRankNeighborhoodReuse.md](ActualCoefficientRankNeighborhoodReuse.md) connects the original scalar rank-window results to the open rank locus and compact all-mark neighborhood argument. It requires the same actual family's joint continuity and the original surjectivity inputs. Its lower-rank statement does not assert constant rank along perturbations. The source record retains the reversible wording clarification and distinguishes the original owner's historical strict native evidence from this session.
 
 The later current-mount observations are archived with the four complete SR1.R phase-one receipts. A read-only root command can run, but the original task, shared-lock and compiler paths were not present in the visible mount. No old terminal status was recovered, no replacement controller or lock was made, and no new Lean/Lake invocation occurred. The old A1 exits remain UNKNOWN. The original environment or matching snapshot has been requested; source work continues under the same ownership. Exact Theorem 1 remains OPEN.
+
+## SR1.O whole-operator consumer — phase one registered
+
+[Claim 7472356765](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7472356765) adds one complementary anonymous application inside the existing SR1 graph: the same full-time reference spray is jointly smooth as an ambient four-column continuous linear map. The upstream pointwise joint theorem and finite-domain operator criterion already supply the two steps; no new public producer is needed.
+
+The unchanged 1669-byte head, 559-byte micrograph, original 1739-byte independent interface review, 3081-byte reuse delta and complete 19-project source inventory are in `verification/normal-spray-operator-phase1-*`. The complete actual project source reads total 70349B. Runtime and recursive Mathlib checks are pending. The plan and interfaces preserve all original prefixes and explain the exact parameter order and assumptions.
+
+This phase also archives the six complete original SR1.R PRE/rebase-PRE/actual-POST tickets from [7472311405](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7472311405), preserving their original timestamps and then-current fields. SR1.R's actual main commit was a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1; its source remains uncompiled.
+
+SR1.O has no proof body, canonical Lean or new native result. Implementation follows only after both phase-one actual full POST reviews. All original runtime/lock and A1 UNKNOWN states are retained; no replacement runtime is assumed. The original three-agent team and owner boundaries continue. Exact Theorem 1 remains OPEN.

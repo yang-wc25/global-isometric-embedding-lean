@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "node": "TB01.SR1.O",
+  "phase": 1,
+  "status": "FROZEN_INTERFACE_NO_BODY",
+  "prepared_at_utc": "2026-12-07 05:07:13 UTC",
+  "claim_comment": 7472356765,
+  "claim_identity": {
+    "bytes": 5696,
+    "git_blob": "86ca293126b0b09bdb8deceff04e170356ec3d1b",
+    "sha256": "38f8210ecaf8d0980aa685d0e7b405d3546889bdd8051c30e984a5c470a8b9a8"
+  },
+  "preparation_main": "2f44fc9bef3c7d8a4bec8841baf65f022ee585ef",
+  "preparation_root": "f33ef5197a7d0a430c98f350f5a3e8ab84620da6",
+  "preparation_CriticalEmbedding": "a5ce67c2b91b1d107253f6ea2b65fc7380f118e5",
+  "preparation_owned_tree": "b7a8d217b377513a6ba010b0da0beb5311d3c54f",
+  "owned_prefix": "CriticalEmbedding/ThirdBatch01/",
+  "planned_consumer": "CriticalEmbedding/ThirdBatch01/NormalSprayOperatorChecks.lean",
+  "public_names": [],
+  "head": {
+    "bytes": 1669,
+    "git_blob": "18f1e5b6a8800f76cf07b63cadf13cca947823f2",
+    "sha256": "ed08d0515cd4e03c70f0f896502d386d8da28f74a47862e7ab8842be3baa7646"
+  },
+  "micrograph": {
+    "bytes": 559,
+    "git_blob": "0b91fdde3fde81594c75a66dadb05d86468edcfc",
+    "sha256": "b1080c238682ed7adbc216cf67932f5d8dc647b63aedb083ffd771e681664bce"
+  },
+  "independent_interface_review": {
+    "bytes": 1739,
+    "git_blob": "4c30211451dbada655d15e2ec230917d31c25baa",
+    "sha256": "4389dd2335afb05e215440121634ff572c8ca55e225e3387656d1fe907e873de"
+  },
+  "reuse_delta": {
+    "bytes": 3081,
+    "git_blob": "a49e7954aa97ccdf4a64504de0ece72e5f0b6cab",
+    "sha256": "ce8681ddeeb4b8f867f6f29608263c5278635bfcf66a43feffb42dc9665a5eaf"
+  },
+  "source_inventory": {
+    "bytes": 13341,
+    "git_blob": "888581a505828472717a9e444e52d8112e0491c0",
+    "sha256": "4466d0b5f02769ace0738a030f6c6a5d45082492316156aeed96a2a7cc968572"
+  },
+  "source_project_modules_bytes": [
+    19,
+    70349
+  ],
+  "internal_project_edges": 20,
+  "consumer_project_edges": 2,
+  "direct_Mathlib_edges_and_roots": [
+    34,
+    31
+  ],
+  "project_source_root_fresh_GET_count": 19,
+  "independent_project_source_fresh_GET_count": 19,
+  "root_project_source_ref": "8b71041425718dd95b0fa25608e907258570cabb",
+  "independent_project_source_ref": "a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1",
+  "unchanged_foreign_advances": [
+    {
+      "commit": "8b71041425718dd95b0fa25608e907258570cabb",
+      "owner": "ThirdBatch10",
+      "files": 11
+    },
+    {
+      "commit": "2f44fc9bef3c7d8a4bec8841baf65f022ee585ef",
+      "owner": "ThirdBatch07",
+      "files": 8
+    }
+  ],
+  "Mathlib_recursive_closure_checked": false,
+  "root_support_full_GET_files": [
+    {
+      "path": "Mathlib/Geometry/Manifold/ContMDiff/NormedSpace.lean",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 23375,
+      "git_blob": "990e7586d1fc62124a890181af2fc85fe24fe300",
+      "sha256": "eedfbb94e6c824a9f52cda8c9180d3aad79a5e114e06f1982c21d0867d6c5208"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.lean",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 3851,
+      "git_blob": "0211864272e25f535311fe0cbb9c187e6909d214",
+      "sha256": "d70ce33b1379763d5ecbf93a75b134ee9e66ade89b317b87341c0f905a9c353d"
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/ContMDiff/Defs.lean",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 47721,
+      "git_blob": "9bcb5a42381639f0cee183ca0ad9d411821ef04f",
+      "sha256": "bf3e4d841d5a03bf772b5b047597464c501c9c67da98a359975f16597feeea82"
+    },
+    {
+      "path": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 40074,
+      "git_blob": "14ed5b52791ce6824bdd67e73021ccabdb947644",
+      "sha256": "4c37eb90287932214ecf2a1efe28f1ddb8943147e071ceeb1490334b18bf367b"
+    }
+  ],
+  "root_support_full_GET_bytes": 115021,
+  "controls": [
+    {
+      "path": "COORDINATION.md",
+      "bytes": 2276,
+      "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "bytes": 3843,
+      "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20"
+    },
+    {
+      "path": "lakefile.lean",
+      "bytes": 360,
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "lake-manifest.json",
+      "bytes": 3531,
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  ],
+  "parent_SR1R_actual_commit": "a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1",
+  "original_SR1R_receipts_issue": 7472311405,
+  "original_SR1R_receipt_bytes": [
+    1101,
+    1664,
+    1020,
+    1200,
+    1711,
+    1724
+  ],
+  "new_proof_body_bytes": 0,
+  "new_Lean_or_Lake_invocations": 0,
+  "new_canonical_Lean_files": 0,
+  "new_public_names": 0,
+  "Lake_configuration_changes": 0,
+  "aggregate_changes": 0,
+  "actual_type": null,
+  "actual_axioms": null,
+  "loaded_artifacts_verified": false,
+  "body_gate": "Publish exact phase-one package; complete both actual full POST checks before starting any proof body.",
+  "old_A1_dependency_exit": null,
+  "old_A1_controller_exit": null,
+  "old_A1_lock_release_observed": false,
+  "new_shared_lock_or_controller_operations": 0,
+  "Theorem_1": "OPEN",
+  "changes": {
+    "append": 3,
+    "add": 13,
+    "delete": 0,
+    "owned_before": 158,
+    "owned_after": 171,
+    "old_leaves_unchanged": 155
+  },
+  "non_manifest_UTF8_bytes": 118590,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "bytes": 39795,
+      "git_blob": "bb12254a732515cc83a4661ff39f72936c39ce08",
+      "sha256": "014e1b51c04c331fe5b2cbec27ac7dc02e2e8df62071dbeda949ee0eaf945a38",
+      "operation": "append",
+      "parent_git_blob": "a2ad2ea2dbe3daf0eede1e6908071b87d771187a",
+      "parent_bytes": 38173,
+      "append_bytes": 1622
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/INTERFACES.md",
+      "bytes": 16086,
+      "git_blob": "f32c915ecee5b4e71f2f3e34a007cedf61b4b87f",
+      "sha256": "e47ebd49622589ef455476fb891240b93991a88068bd00fff6c456eaea0aa923",
+      "operation": "append",
+      "parent_git_blob": "77240dd9fbfcf65ddd1484c127dfbe0a6d6b30bc",
+      "parent_bytes": 13413,
+      "append_bytes": 2673
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/NormalSprayParameterCheckPlan.md",
+      "bytes": 27720,
+      "git_blob": "c469ce8119e56b75f140d834e5d92d15da255396",
+      "sha256": "11e846f3b2b67474d33093b4c92151565caaab414ed325545a621c844ad80f09",
+      "operation": "append",
+      "parent_git_blob": "2fde90c0b062864d6ecbc873ef31f135ba13ba8c",
+      "parent_bytes": 25023,
+      "append_bytes": 2697
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-operator-phase1-header.txt",
+      "bytes": 1669,
+      "git_blob": "18f1e5b6a8800f76cf07b63cadf13cca947823f2",
+      "sha256": "ed08d0515cd4e03c70f0f896502d386d8da28f74a47862e7ab8842be3baa7646",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-operator-phase1-micrograph.txt",
+      "bytes": 559,
+      "git_blob": "0b91fdde3fde81594c75a66dadb05d86468edcfc",
+      "sha256": "b1080c238682ed7adbc216cf67932f5d8dc647b63aedb083ffd771e681664bce",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-operator-phase1-reuse.md",
+      "bytes": 6180,
+      "git_blob": "39681b2fe40e6f2af799e68a8731b53ff1e09169",
+      "sha256": "2cdae8f544c2ea09d9011dc404bf8a3fd1d9dee12f5b9d2fa3d9353f0b823e2c",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-operator-phase1-sources.json",
+      "bytes": 13341,
+      "git_blob": "888581a505828472717a9e444e52d8112e0491c0",
+      "sha256": "4466d0b5f02769ace0738a030f6c6a5d45082492316156aeed96a2a7cc968572",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-operator-phase1-reuse-delta.json",
+      "bytes": 3081,
+      "git_blob": "a49e7954aa97ccdf4a64504de0ece72e5f0b6cab",
+      "sha256": "ce8681ddeeb4b8f867f6f29608263c5278635bfcf66a43feffb42dc9665a5eaf",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-operator-phase1-interface-audit.json",
+      "bytes": 1739,
+      "git_blob": "4c30211451dbada655d15e2ec230917d31c25baa",
+      "sha256": "4389dd2335afb05e215440121634ff572c8ca55e225e3387656d1fe907e873de",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-phase2-root-pre.json",
+      "bytes": 1101,
+      "git_blob": "86844f46bac814ceec5adf9268c302a7a20fc533",
+      "sha256": "4cef2b28eac442192ace5d9ab0608f24e6d084d3d73f9aea1b250795e280f78a",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-phase2-independent-pre.json",
+      "bytes": 1664,
+      "git_blob": "f24e8adfadcb58fba6806dcec7e71ffcffe171f6",
+      "sha256": "741375bc3205472ecacaa203c662a7a68e011df204edc63ccd47c0d4879c007a",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-phase2-root-rebase-pre.json",
+      "bytes": 1020,
+      "git_blob": "63f76e01051e0bb09d33c0ff6cc11de170440701",
+      "sha256": "9e01d9e05c2275675ccf9ca0a8af6d81e19eb8fac4947addfc3dd206ce1bcea3",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-phase2-independent-rebase-pre.json",
+      "bytes": 1200,
+      "git_blob": "ab591355f4285b6f7c445264737c9bb9af80fd85",
+      "sha256": "f1e5bc7c2935812eb996ad078fd5a41548fdbb6bbb3affdb33542319ba438a52",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-phase2-publication.json",
+      "bytes": 1711,
+      "git_blob": "b4b8e0ad463e7591a25458d142ec788dad3e161c",
+      "sha256": "d943a95e77da3d8297c127036cbec3790939f613454bb288ea3f19fdec6a2a8f",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-phase2-independent-post.json",
+      "bytes": 1724,
+      "git_blob": "e5ff9a6154297ed80268bdd70715d5d401b07b16",
+      "sha256": "4ada676b461187276fa820343ed95fc66bcc8ace8ef8f6f1190053e3aa111fc1",
+      "operation": "add"
+    }
+  ]
+}
