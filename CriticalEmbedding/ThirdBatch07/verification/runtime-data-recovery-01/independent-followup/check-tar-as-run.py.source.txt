@@ -1,0 +1,66 @@
+import collections, hashlib, io, json, os, stat, tarfile, zlib
+from pathlib import Path, PurePosixPath
+
+base=Path('/workspace/scratch/c07-recovery-20261207')
+arr=base/'data-recovery-followup-archive-01'
+archive=arr/'data-recovery-followup-evidence-01.tar.gz'
+manifest_path=arr/'PAYLOAD-MANIFEST.json'
+def fid(b):
+    return dict(bytes=len(b),git=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),sha256=hashlib.sha256(b).hexdigest())
+def local(p):
+    st=p.lstat()
+    assert stat.S_ISREG(st.st_mode) and p.resolve()==p
+    b=p.read_bytes()
+    assert p.lstat()==st or (p.lstat().st_ino,p.lstat().st_size,p.lstat().st_mtime_ns)==(st.st_ino,st.st_size,st.st_mtime_ns)
+    return b
+payloads=local(archive); rawmanifest=local(manifest_path)
+assert tuple(fid(payloads).values())==(1684185,'258a6ae6efdb87124a6638ebc71aef5a32a271cc','bfaab9aa509916110256ee795704432b53f9e1a41763488b74b45ba5ed2ef012')
+assert tuple(fid(rawmanifest).values())==(36458,'d1c4b765f1cba48302fa9a414618f6921e12a5d5','1209ca1b85f94b04d44124bc2e06acae2929143b8aef985248cea040ba640636')
+infl=zlib.decompressobj(16+zlib.MAX_WBITS);raw=infl.decompress(payloads)+infl.flush()
+assert infl.eof and not infl.unused_data and not infl.unconsumed_tail
+assert zlib.crc32(raw)==int.from_bytes(payloads[-8:-4],'little') and len(raw)%(2**32)==int.from_bytes(payloads[-4:],'little')
+with tarfile.open(fileobj=io.BytesIO(raw),mode='r:') as tar:
+    mem=tar.getmembers()
+    assert len(mem)==len({t.name for t in mem})==77
+    for t in mem:
+        pp=PurePosixPath(t.name)
+        assert not pp.is_absolute() and '..' not in pp.parts and pp.as_posix()==t.name and '\\' not in t.name and '\0' not in t.name
+        assert t.type==tarfile.REGTYPE and t.mode==0o444 and not t.linkname and not t.pax_headers and not t.sparse
+    bodies={t.name:tar.extractfile(t).read() for t in mem}
+    assert all(len(bodies[t.name])==t.size for t in mem)
+    end=mem[-1].offset_data+512*((mem[-1].size+511)//512)
+    assert len(raw)-end>=1024 and not any(raw[end:])
+assert bodies['PAYLOAD-MANIFEST.json']==rawmanifest
+meta=json.loads(rawmanifest)
+assert meta['source_root']==str(base) and meta['schema']=='C07-data-recovery-followup-archive-01'
+ids={x['archive_path']:x for x in meta['files']}
+assert len(ids)==len(meta['files'])==meta['payload_count_before_this_manifest']==76
+assert set(ids)|{'PAYLOAD-MANIFEST.json'}==set(bodies)
+for n,record in ids.items():
+    assert record['preservation']=='exact' and record['original_path']==str(base/n)
+    assert bodies[n]==local(base/n) and record['original_identity']==fid(bodies[n])
+expected=[18,15,5,16,5,1,6,10]
+counts=collections.Counter(n.split('/')[0] for n in ids)
+assert [counts[d] for d in meta['directories']]==expected and len(counts)==len(expected)
+assert sum(len(bodies[n]) for n in ids)==meta['payload_bytes_before_this_manifest']==5272125
+nested={}
+for d in meta['directories']:
+    keys=[n for n in ids if n.startswith(d+'/') and n.split('/')[-1].lower()=='manifest.json']
+    for k in keys:
+        rows=json.loads(bodies[k])['files']
+        entries=rows if isinstance(rows,dict) else {r['name']:{ky:r[ky] for ky in ('bytes','git','sha256')} for r in rows}
+        for nm,e in entries.items():
+            orig=bodies[d+'/'+nm]
+            assert fid(orig)==e
+        nested[k]={'entries':len(entries),'sha256':fid(bodies[k])['sha256']}
+prior=meta['related_prior_archive']
+assert prior.pop('reference_only') is True
+pname=prior.pop('name')
+assert not any(k.endswith(pname) for k in bodies)
+assert prior==fid(local(base/'data-recovery-archive-01'/pname))
+same={'C07-compiler-wrapper-v3.py.source.txt':'compiler-wrapper-v3.py.source.txt','C07-private-sysroot-spec.md':'private-sysroot-spec.md','C07-gate-constraints-v2.md':'gate-constraints-v2.md','C07-compiler-and-q2-independent-source-review.md':'compiler-and-q2-independent-source-review.md'}
+for k,v in same.items():
+    assert bodies['b06-monitor-reuse-source-review-01/'+k]==bodies['monitor-reuse-source-inputs-01/'+v]
+assert fid(bodies['monitor-reuse-source-inputs-01/monitor-preimplementation-review.md'])['git']=='1e7bbc66b7a2a5ba6726358e90b7a4a93c94967a'
+assert len(nested)==6
+print(json.dumps(dict(archive=fid(payloads),manifest=fid(rawmanifest),gzip_crc32=f'{zlib.crc32(raw):08x}',uncompressed_bytes=len(raw),tar_zero_tail_bytes=len(raw)-end,regular_members=len(mem),original_files=len(ids),original_bytes=5272125,subdirs=counts,nested_manifests=nested,nested_rows=sum(r['entries'] for r in nested.values()),four_alias_pairs_equal=True,prior_reference_bytes_verified=prior['bytes'],fs_extraction=0,package_execution=0,native=0,lock=0),sort_keys=True,indent=2))

@@ -1,0 +1,18 @@
+{
+  "format": "C07 actual local tool return objects; fields preserved, serialized for this publication",
+  "original": {
+    "chunk_id": "1267e1",
+    "wall_time_seconds": 0.017549421,
+    "exit_code": 0,
+    "original_token_count": 327,
+    "output": "{\"archive\": {\"bytes\": 3728579, \"git\": \"5a487c654131add793dcf3fb4c8c874c07eaa9f3\", \"sha256\": \"ddbbf7bdfe003a073c832dd7b8e55f63db4854bc03710ecdb60717f5129188da\"}, \"exact_originals_reopened\": 117, \"explicit_redactions\": 1, \"fresh_remote_GETs\": 0, \"interpretation\": \"Verified bytes, original-path preservation, declared single-field redaction and safe normalized data-container metadata. No bundled script was imported or run; cache facets and toolchain loadability are not established.\", \"kind\": \"ROOT_INDEPENDENT_LOCAL_DATA_ARCHIVE_FULL_READBACK\", \"manifest\": {\"bytes\": 84132, \"git\": \"1d9973e320e2647afc0d5f4f02a6927b48ae572e\", \"sha256\": \"16717c43343230a18cf90a58047d3c421d30d90748db033abdca8a13ba556094\"}, \"native_or_lock_operations\": 0, \"ordinary_readonly_tar_members\": 119, \"payload_bytes\": 11531158, \"payloads\": 118, \"redacted_fields\": [\"source_file_id\"], \"sealed_nested_manifest_hashes\": {\"independent-r13-cache-review-01/manifest.json\": \"4822347fcc58d6bf21661d1e5ce460ef9b3c8bcd\", \"independent-toolchain-data-plan-review-01/manifest.json\": \"9ed8a514a98bd69c262a18be19aadd21c0b30ce2\", \"r13-cache-inspection-01/MANIFEST.json\": \"ba3c1b53149f182bd197de453264880da94eb700\", \"root-data-recovery-receipts-01/manifest.json\": \"7653fa8361dc7c930227cb08a90dc6ce22edc82f\"}, \"toolchain_materializer_executed\": false}\n"
+  },
+  "followup": {
+    "chunk_id": "b06494",
+    "wall_time_seconds": 0.000023706,
+    "exit_code": 0,
+    "original_token_count": 262,
+    "output": "{\"all_exact\": true, \"archive\": {\"bytes\": 1684185, \"git\": \"258a6ae6efdb87124a6638ebc71aef5a32a271cc\", \"sha256\": \"bfaab9aa509916110256ee795704432b53f9e1a41763488b74b45ba5ed2ef012\"}, \"directories\": [\"r13-header-source-crosscheck-01\", \"r13-core-implicit-init-01\", \"independent-r13-init-closure-review-01\", \"b06-monitor-reuse-source-review-01\", \"monitor-reuse-source-inputs-01\", \"root-data-archive-review-01\", \"independent-data-recovery-archive-review-01\", \"root-recovery-followup-receipts-01\"], \"executed_archive_members\": 0, \"kind\": \"ROOT_FULL_LOCAL_FOLLOWUP_ARCHIVE_READBACK\", \"manifest\": {\"bytes\": 36458, \"git\": \"d1c4b765f1cba48302fa9a414618f6921e12a5d5\", \"sha256\": \"1209ca1b85f94b04d44124bc2e06acae2929143b8aef985248cea040ba640636\"}, \"members\": 77, \"new_locks\": 0, \"new_native\": 0, \"new_remote_GETs\": 0, \"original_paths_reopened\": 76, \"payload_bytes\": 5272125, \"payloads\": 76, \"scope\": \"Independent data-container and exact-original-byte comparison only. Historical tool records retain their original stages; no runtime or theorem acceptance.\"}\n"
+  },
+  "scope": "Host Python data-container/original-byte checks only; no archived program, Lean, Lake or lock action."
+}

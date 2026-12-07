@@ -1,0 +1,23 @@
+{
+  "all_original_paths_reopened_after_pack": true,
+  "archive": {
+    "bytes": 3728579,
+    "git": "5a487c654131add793dcf3fb4c8c874c07eaa9f3",
+    "sha256": "ddbbf7bdfe003a073c832dd7b8e55f63db4854bc03710ecdb60717f5129188da"
+  },
+  "archive_file": "data-recovery-evidence-01.tar.gz",
+  "archive_members_including_manifest": 119,
+  "deterministic_second_assembly_bytewise": true,
+  "explicitly_excluded_sensitive_values": "No signed URL, credential or internal provider file ID in emitted public members.",
+  "explicitly_redacted_files": 1,
+  "manifest": {
+    "bytes": 84132,
+    "git": "1d9973e320e2647afc0d5f4f02a6927b48ae572e",
+    "sha256": "16717c43343230a18cf90a58047d3c421d30d90748db033abdca8a13ba556094"
+  },
+  "native_commands": 0,
+  "payload_bytes": 11531158,
+  "payload_count": 118,
+  "raw_original_files": 117,
+  "toolchain_data_created": false
+}

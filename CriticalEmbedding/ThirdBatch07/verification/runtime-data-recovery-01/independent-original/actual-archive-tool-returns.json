@@ -1,0 +1,16 @@
+{
+  "start": {
+    "chunk_id": "080f6d",
+    "wall_time_seconds": 1.001392659,
+    "session_id": 58860,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "end": {
+    "chunk_id": "2340cd",
+    "wall_time_seconds": 0.000022755,
+    "exit_code": 0,
+    "original_token_count": 334,
+    "output": "{\"all_texts_scanned\": 122, \"archive\": {\"bytes\": 3728579, \"git\": \"5a487c654131add793dcf3fb4c8c874c07eaa9f3\", \"sha256\": \"ddbbf7bdfe003a073c832dd7b8e55f63db4854bc03710ecdb60717f5129188da\"}, \"exact_source_bytes_files\": 117, \"manifest\": {\"bytes\": 84132, \"git\": \"1d9973e320e2647afc0d5f4f02a6927b48ae572e\", \"sha256\": \"16717c43343230a18cf90a58047d3c421d30d90748db033abdca8a13ba556094\"}, \"matches_by_credential_family\": {}, \"native_commands\": 0, \"nested_manifest_refs\": {\"independent-r13-cache-review-01/manifest.json\": 5, \"independent-toolchain-data-plan-review-01/manifest.json\": 4, \"r13-cache-inspection-01/MANIFEST.json\": 46, \"root-data-recovery-receipts-01/manifest.json\": 9, \"toolchain-data-plan-01/C-independent-manifest.json\": 4}, \"nested_zip_members_crc_all\": 4, \"payload_bytes\": 11531158, \"proposed_private_target_exists\": false, \"query_keys_observed\": {\"name,label}\": 1, \"since,all,participating}\": 1, \"v\": 2}, \"redacted_files\": 1, \"redacted_id_absent\": true, \"redaction_path\": \"mathlib-provider/mathlib-cache-staging-11820118656.download.REDACTED.json\", \"tar_regular\": 119, \"total_unpacked_text_scanned\": 24786770, \"urls_by_host\": {\"api.github.com\": 108, \"avatars.githubusercontent.com\": 2, \"doc.rust-lang.org\": 1, \"docs.github.com\": 2, \"github.com\": 58, \"lean-lang.org\": 2, \"reservoir.lean-lang.org\": 4, \"uploads.github.com\": 1}}\n"
+  }
+}

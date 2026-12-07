@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Independent root read-only verification of the frozen data-evidence tar."""
+import collections
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import stat
+import tarfile
+
+BASE = Path("/workspace/scratch/c07-recovery-20261207/data-recovery-archive-01")
+EXPECTED_ARCHIVE = {"bytes":3728579, "git":"5a487c654131add793dcf3fb4c8c874c07eaa9f3", "sha256":"ddbbf7bdfe003a073c832dd7b8e55f63db4854bc03710ecdb60717f5129188da"}
+EXPECTED_MANIFEST = {"bytes":84132, "git":"1d9973e320e2647afc0d5f4f02a6927b48ae572e", "sha256":"16717c43343230a18cf90a58047d3c421d30d90748db033abdca8a13ba556094"}
+
+def identity(b):
+    return {"bytes":len(b), "git":hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest(), "sha256":hashlib.sha256(b).hexdigest()}
+
+def stamp(s):
+    return s.st_dev,s.st_ino,s.st_mode,s.st_nlink,s.st_size,s.st_uid,s.st_mtime_ns,s.st_ctime_ns
+
+def read_stable(p):
+    p=Path(p)
+    with os.fdopen(os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC),"rb") as f:
+        s=os.fstat(f.fileno())
+        assert stat.S_ISREG(s.st_mode)
+        assert stamp(s)==stamp(p.lstat())
+        b=f.read()
+        assert len(b)==s.st_size and stamp(os.fstat(f.fileno()))==stamp(s)==stamp(p.lstat())
+    return b
+
+mb=read_stable(BASE/"PAYLOAD-MANIFEST.json")
+ab=read_stable(BASE/"data-recovery-evidence-01.tar.gz")
+assert identity(mb)==EXPECTED_MANIFEST
+assert identity(ab)==EXPECTED_ARCHIVE
+m=json.loads(mb)
+rows=m["files"]
+assert len(rows)==118 and sum(x["payload_identity"]["bytes"] for x in rows)==11531158
+assert len({x["archive_path"] for x in rows})==118
+expected={r["archive_path"]:r for r in rows}
+members={}
+with tarfile.open(fileobj=io.BytesIO(ab),mode="r:gz") as t:
+    for item in t:
+        n=item.name
+        p=PurePosixPath(n)
+        assert not p.is_absolute() and all(x not in ("",".","..") for x in n.split("/"))
+        assert n not in members and item.type==b"0" and item.isreg()
+        assert (item.mode,item.uid,item.gid,item.mtime,item.uname,item.gname)==(0o444,0,0,0,"","")
+        assert not item.pax_headers
+        f=t.extractfile(item)
+        assert f is not None
+        b=f.read()
+        assert len(b)==item.size
+        members[n]=b
+assert list(members)==["PAYLOAD-MANIFEST.json"]+sorted(expected)
+assert members["PAYLOAD-MANIFEST.json"]==mb
+exact=redacted=0
+for n,row in expected.items():
+    data=members[n]
+    assert identity(data)==row["payload_identity"],n
+    original=read_stable(row["original_path"])
+    assert identity(original)==row["original_identity"],n
+    if row["preservation"]=="exact":
+        assert data==original and row["redacted_fields"]==[],n
+        exact+=1
+    else:
+        assert row["preservation"]=="redacted" and row["redacted_fields"]==["source_file_id"],n
+        old,new=json.loads(original),json.loads(data)
+        assert set(old)==set(new)
+        assert {k for k in old if old[k]!=new[k]}=={"source_file_id"}
+        assert isinstance(new["source_file_id"],str) and "REDACTED" in new["source_file_id"]
+        redacted+=1
+assert (exact,redacted)==(117,1)
+sealed={
+ "r13-cache-inspection-01/MANIFEST.json":"ba3c1b53149f182bd197de453264880da94eb700",
+ "independent-r13-cache-review-01/manifest.json":"4822347fcc58d6bf21661d1e5ce460ef9b3c8bcd",
+ "independent-toolchain-data-plan-review-01/manifest.json":"9ed8a514a98bd69c262a18be19aadd21c0b30ce2",
+ "root-data-recovery-receipts-01/manifest.json":"7653fa8361dc7c930227cb08a90dc6ce22edc82f"
+}
+for n,g in sealed.items():
+    assert identity(members[n])["git"]==g,n
+assert identity(members["toolchain-data-plan-01/materialize-toolchain-data-v2.py"])["git"]=="4e8d257e26fda659420804bfbd0abfb9196bf374"
+assert identity(members["toolchain-data-plan-01/FROZEN-INPUTS-AND-PLAN-v2.json"])["git"]=="71f2634b1348c620736eb926965b40abf7a2d099"
+assert not (BASE.parent/"toolchain-data-01").exists()
+report={
+ "kind":"ROOT_INDEPENDENT_LOCAL_DATA_ARCHIVE_FULL_READBACK",
+ "archive":EXPECTED_ARCHIVE,"manifest":EXPECTED_MANIFEST,
+ "ordinary_readonly_tar_members":len(members),"payloads":len(rows),
+ "payload_bytes":11531158,"exact_originals_reopened":exact,
+ "explicit_redactions":redacted,"redacted_fields":["source_file_id"],
+ "sealed_nested_manifest_hashes":sealed,
+ "fresh_remote_GETs":0,"native_or_lock_operations":0,
+ "toolchain_materializer_executed":False,
+ "interpretation":"Verified bytes, original-path preservation, declared single-field redaction and safe normalized data-container metadata. No bundled script was imported or run; cache facets and toolchain loadability are not established."
+}
+print(json.dumps(report,sort_keys=True))

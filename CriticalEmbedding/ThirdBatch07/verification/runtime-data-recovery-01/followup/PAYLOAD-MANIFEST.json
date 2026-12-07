@@ -1,0 +1,786 @@
+{
+  "directories": [
+    "r13-header-source-crosscheck-01",
+    "r13-core-implicit-init-01",
+    "independent-r13-init-closure-review-01",
+    "b06-monitor-reuse-source-review-01",
+    "monitor-reuse-source-inputs-01",
+    "root-data-archive-review-01",
+    "independent-data-recovery-archive-review-01",
+    "root-recovery-followup-receipts-01"
+  ],
+  "files": [
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/B06-single-gate-spec-v3.json",
+      "original_identity": {
+        "bytes": 5437,
+        "git": "6632051c73503f4e517b0b69c34543fe67962b6d",
+        "sha256": "ad71be18fc2fbdd2aac4487b064f6baf37b0c6e20fe54fec1f9d51d35ee2fc1f"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/B06-single-gate-spec-v3.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/B06-single-gate-v3.py.source.txt",
+      "original_identity": {
+        "bytes": 47342,
+        "git": "9be5a2317a2159c429270ba344e1ea1b2e7c90dc",
+        "sha256": "965a9fbf9a1ef16457dba4ae2111150721c868d872f1fada2e9c942c234d4de5"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/B06-single-gate-v3.py.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/B06-supervisor.py.source.txt",
+      "original_identity": {
+        "bytes": 5879,
+        "git": "811578b2c59e879d837cc7fc630fc79e34e80d96",
+        "sha256": "d2731f0f3a5a90eddc30bf594459c1b8be493b09158bb7c628c68f0f2da69dc2"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/B06-supervisor.py.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/C07-WRAPPER-COMPATIBILITY.md",
+      "original_identity": {
+        "bytes": 4268,
+        "git": "03b6b4305a750666c769206150fb4271d594d0d1",
+        "sha256": "b33e325ae34f7133f8650a30d20d09d7c89561ad02278ef9243d19c85b1f0630"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/C07-WRAPPER-COMPATIBILITY.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/C07-compiler-and-q2-independent-source-review.md",
+      "original_identity": {
+        "bytes": 2193,
+        "git": "2dcfd38d5c0aad7a166d2bb4b705ef588c3362ec",
+        "sha256": "3151e54f7798440e9287c2dc4fd2054e67944f30f993ad6a2533c7b9e6f016da"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/C07-compiler-and-q2-independent-source-review.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/C07-compiler-wrapper-v3.py.source.txt",
+      "original_identity": {
+        "bytes": 4497,
+        "git": "521ba7bb23abbb11bd4ca55299829524c662335b",
+        "sha256": "a1938709af8d55855b30fb1a1522593d401384f5da954eb64d1cf5b0ef26e44a"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/C07-compiler-wrapper-v3.py.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/C07-gate-constraints-v2.md",
+      "original_identity": {
+        "bytes": 3645,
+        "git": "3314d1c0dfd578956fee8da0bcb0d07a3cd6ca3d",
+        "sha256": "72df901122c76ebd590df393445c8f1887d96231fe8355c841e027f801bd91af"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/C07-gate-constraints-v2.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/C07-original-input-identities.json",
+      "original_identity": {
+        "bytes": 1471,
+        "git": "9ec039a979245474bb8554f5e1b5d6e47d2d1f0e",
+        "sha256": "a89843f04999031e7f35c939284224670199fdf0e3c88d1ad038754301fa43e0"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/C07-original-input-identities.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/C07-private-sysroot-spec.md",
+      "original_identity": {
+        "bytes": 3897,
+        "git": "126594ad5dd211b5542b86ad8fc6470b86f34030",
+        "sha256": "8735199cc3088f7eb8f4d27deb3de48fe3ba33b857ecdc48baabeab85b5714f0"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/C07-private-sysroot-spec.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/C5-old-controller.py.source.txt",
+      "original_identity": {
+        "bytes": 19612,
+        "git": "f925c1255d938fa867bc1d908fa399a4870d63ea",
+        "sha256": "00dbabb4e998e023d611bb791588d2b1dea5b6b56727b6196ec777082f3de2f7"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/C5-old-controller.py.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/C5-supervisor.py.source.txt",
+      "original_identity": {
+        "bytes": 5879,
+        "git": "329ea817f3fc6119945d5fb358eefa527c70e3e0",
+        "sha256": "f48c92f5f02558a2fa43598b322d1cbbf647e2d269612e8c07f4200bf3a6f94c"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/C5-supervisor.py.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/MANIFEST.json",
+      "original_identity": {
+        "bytes": 3244,
+        "git": "e7318e3b9647494aa124926327f45192f332edbd",
+        "sha256": "e587c3f177a2ee1e952a3f60f18dd2549eaa587a2ec64da3431faac0f2735da3"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/MANIFEST.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/comparison-original-tool-receipts.json",
+      "original_identity": {
+        "bytes": 3117,
+        "git": "a89dc9f104f9c96e92f248e696002b2ac4524a87",
+        "sha256": "e954b6806afa84b8f803a41906e7f016d37b716dae1681d640a231b56b312aa6"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/comparison-original-tool-receipts.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/function-identities.json",
+      "original_identity": {
+        "bytes": 2077,
+        "git": "2a836ffcd76725a391804e026417226f4a5b4fcd",
+        "sha256": "aad0708740aead7d8b07ae80d40b43f8f04c80c884820ed38e375654e2492037"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/function-identities.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/original-paths-and-digests.json",
+      "original_identity": {
+        "bytes": 1015,
+        "git": "5b568df7ab9369a3a2c33a31f2c96070519f4514",
+        "sha256": "0d6efd6c2476ebcef6beab40a43da1912013cc45a7bbce2f61d38fb5ee28dd45"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/original-paths-and-digests.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "b06-monitor-reuse-source-review-01/supervisor-only-change.diff",
+      "original_identity": {
+        "bytes": 434,
+        "git": "119e6bc0cee72475a32fc0702339826bc53fb43c",
+        "sha256": "55e0851090cd8017f7d941a52aa1ee3ba840b948e8af778fc803885eb855c6ae"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/b06-monitor-reuse-source-review-01/supervisor-only-change.diff",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-data-recovery-archive-review-01/actual-archive-tool-returns.json",
+      "original_identity": {
+        "bytes": 1731,
+        "git": "834cf91a5e3307e40cb3ba7e4c10e19869887590",
+        "sha256": "f5c92ee0a93a6f8c5c0f57bcdb1ad9ba407299aa101f31c01ec4aef87ac70691"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-data-recovery-archive-review-01/actual-archive-tool-returns.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-data-recovery-archive-review-01/actual-scan-tool-returns.json",
+      "original_identity": {
+        "bytes": 396,
+        "git": "b5bdb7e2440a747da8c48cfbab65504dbcfa67d2",
+        "sha256": "a60998ca49858177b56854cbdfdff5d2a5cbe5dffebc7c55bbc505d178cb5fab"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-data-recovery-archive-review-01/actual-scan-tool-returns.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-data-recovery-archive-review-01/manifest.json",
+      "original_identity": {
+        "bytes": 1235,
+        "git": "9d9be4aafe61ea7bbd2936040ecfd103bdbba89f",
+        "sha256": "74498bcac566b5d62afad1dfebfb428dbb3fcd08e81b38ab0c7201f9e3338915"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-data-recovery-archive-review-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-data-recovery-archive-review-01/review.md",
+      "original_identity": {
+        "bytes": 3009,
+        "git": "f8d987864f9c17d98f11607c91a20713fcc35b86",
+        "sha256": "5d217c493de5b3e5fdbd1c252a586fc13fdbc30aa5bc047b3aa9c4bf79fb5a62"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-data-recovery-archive-review-01/review.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-data-recovery-archive-review-01/scan-labelled-values-as-run.py",
+      "original_identity": {
+        "bytes": 1332,
+        "git": "161ef4a769377e3da8c7dc9f7a839e61fbdb0436",
+        "sha256": "af3c3f6eeffeaa6ab0e415d78698531d2662e441b9a0ad68bb790d3ed8c6e7d8"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-data-recovery-archive-review-01/scan-labelled-values-as-run.py",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-data-recovery-archive-review-01/verify-archive-as-run.py",
+      "original_identity": {
+        "bytes": 6451,
+        "git": "3670b7a1adc45959005bb065d9f6478f16c9adee",
+        "sha256": "4ca76403199f66d245d64628f5b0ae33a41a6d3c356562faa59dd46f00b3083a"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-data-recovery-archive-review-01/verify-archive-as-run.py",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-r13-init-closure-review-01/actual-independent-tool-returns.json",
+      "original_identity": {
+        "bytes": 2153,
+        "git": "7bc6ff43fd098d85747a9c72298a3ef4baa11922",
+        "sha256": "d82b0f2af602958be61e5f66a6c1840dfcb192718d6e54f573dfd62100855964"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-r13-init-closure-review-01/actual-independent-tool-returns.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-r13-init-closure-review-01/manifest.json",
+      "original_identity": {
+        "bytes": 992,
+        "git": "9713afa3946c675f91e567b9647a642c14bc8b09",
+        "sha256": "49389291988612198bf98544830ba9378fe102dadf6f0b7822c667dbe7370a26"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-r13-init-closure-review-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-r13-init-closure-review-01/review.md",
+      "original_identity": {
+        "bytes": 3286,
+        "git": "8a47cef1255944d8c9ce7f79049adadac73c0aa9",
+        "sha256": "98ac3e33f39201e85030207462001da11d1dd49960d109fd4321137ee0d1ebe8"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-r13-init-closure-review-01/review.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-r13-init-closure-review-01/source-audit-replay-returns.json",
+      "original_identity": {
+        "bytes": 1837,
+        "git": "35c0febec21f9c66eb9e2e7cea96e9f3d7d8944d",
+        "sha256": "4d5ec5427e40f239a65761dc147d1d2759fb586b9efbdb71d243056cd7740eb1"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-r13-init-closure-review-01/source-audit-replay-returns.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-r13-init-closure-review-01/verify-core-and-init-as-run.py",
+      "original_identity": {
+        "bytes": 7698,
+        "git": "395484d1a5416ce6565c9f88a07527d264f69741",
+        "sha256": "84d1c024824cd12af73bb650e967a6a58291a1920e2c67aac898ae10e8f1bd3b"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-r13-init-closure-review-01/verify-core-and-init-as-run.py",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "monitor-reuse-source-inputs-01/compiler-and-q2-independent-source-review.md",
+      "original_identity": {
+        "bytes": 2193,
+        "git": "2dcfd38d5c0aad7a166d2bb4b705ef588c3362ec",
+        "sha256": "3151e54f7798440e9287c2dc4fd2054e67944f30f993ad6a2533c7b9e6f016da"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/monitor-reuse-source-inputs-01/compiler-and-q2-independent-source-review.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "monitor-reuse-source-inputs-01/compiler-wrapper-v3.py.source.txt",
+      "original_identity": {
+        "bytes": 4497,
+        "git": "521ba7bb23abbb11bd4ca55299829524c662335b",
+        "sha256": "a1938709af8d55855b30fb1a1522593d401384f5da954eb64d1cf5b0ef26e44a"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/monitor-reuse-source-inputs-01/compiler-wrapper-v3.py.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "monitor-reuse-source-inputs-01/gate-constraints-v2.md",
+      "original_identity": {
+        "bytes": 3645,
+        "git": "3314d1c0dfd578956fee8da0bcb0d07a3cd6ca3d",
+        "sha256": "72df901122c76ebd590df393445c8f1887d96231fe8355c841e027f801bd91af"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/monitor-reuse-source-inputs-01/gate-constraints-v2.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "monitor-reuse-source-inputs-01/monitor-preimplementation-review.md",
+      "original_identity": {
+        "bytes": 4444,
+        "git": "1e7bbc66b7a2a5ba6726358e90b7a4a93c94967a",
+        "sha256": "baca18740f9de99ebc2a470483ff12979fdfeaf79f684a9a550bad9b6ef3afce"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/monitor-reuse-source-inputs-01/monitor-preimplementation-review.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "monitor-reuse-source-inputs-01/private-sysroot-spec.md",
+      "original_identity": {
+        "bytes": 3897,
+        "git": "126594ad5dd211b5542b86ad8fc6470b86f34030",
+        "sha256": "8735199cc3088f7eb8f4d27deb3de48fe3ba33b857ecdc48baabeab85b5714f0"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/monitor-reuse-source-inputs-01/private-sysroot-spec.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/CORE-AND-CONFIG-BOUNDARIES.md",
+      "original_identity": {
+        "bytes": 3325,
+        "git": "f5aa22acb821012669cfaac264a99c1657a62fae",
+        "sha256": "7341aec89f484aa8a59b34ddd66beefeae3d38b8858e9939888a38ae0c4aa596"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/CORE-AND-CONFIG-BOUNDARIES.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/Init-direct-44.jsonl",
+      "original_identity": {
+        "bytes": 1569,
+        "git": "461b02fed3d6c40944fa0126b9d5e4c3346ad45f",
+        "sha256": "5f679e622ebf97580a80626982abb26b949f3e87dc2da160dff0a36899881bec"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/Init-direct-44.jsonl",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/MANIFEST.json",
+      "original_identity": {
+        "bytes": 3016,
+        "git": "1805c0b5b454d5622deccbd9a4ae82ce4e3b8dbd",
+        "sha256": "ca62f016bea4399435fe99cc2f5c504ce53e3fad6c42c69891007244e46eab07"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/MANIFEST.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/SUMMARY.json",
+      "original_identity": {
+        "bytes": 912,
+        "git": "06169b4fd494069a4635f4940afb350ab37329e7",
+        "sha256": "2c64843e6cc9c2fa35b2c099b0901d9aacb41af858ae8b0f30003943a753cc9d"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/SUMMARY.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/actual-core-source-and-ilean-1656.jsonl",
+      "original_identity": {
+        "bytes": 960463,
+        "git": "5fe621c6ecc613b08aa05b6c53ee483ec45b7469",
+        "sha256": "fec80bb697e50b5695ba4a11be7824fe935da9a3d306030af617db3ec14f19a8"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/actual-core-source-and-ilean-1656.jsonl",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/actual-read-only-recheck.json",
+      "original_identity": {
+        "bytes": 1180,
+        "git": "8d603c39d765e5e300da360ff5c6bcd435d982e4",
+        "sha256": "397b9537d7499f82049f40c86ca25ac90bce63d62949ee14d800a9a0070f1a47"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/actual-read-only-recheck.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/additional-Init-151.txt",
+      "original_identity": {
+        "bytes": 3896,
+        "git": "5181fe7766bf525a0995ad1f5e7445d232c9a15f",
+        "sha256": "65fd7d579d71a6059e753f979777a54e938643727a836a164263f4c80809ad7b"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/additional-Init-151.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/core-facets-9936.jsonl",
+      "original_identity": {
+        "bytes": 1578236,
+        "git": "de580ac1d936c45f4ac16adf940578f060889c6a",
+        "sha256": "bfcbe0dc63dbee584d9ded87f4a6313958b41cf3571cdf8174ccaecc92c7b017"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/core-facets-9936.jsonl",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/core-source-and-facet-run.actual.json",
+      "original_identity": {
+        "bytes": 3013,
+        "git": "e3d53ced547fec7d18b8f5bf486093f877b34d11",
+        "sha256": "adb735ceb94ecfd51242e0e066de646ec2a4d561d2cf77cd535566211b46180d"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/core-source-and-facet-run.actual.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/explicit-from-frontier-1505.txt",
+      "original_identity": {
+        "bytes": 40935,
+        "git": "7c8d5c53dba8aea8e58d221d999af9f4c44ee96a",
+        "sha256": "45e18c91361a41653e7f8bbf0e0f8b786f76af2c4b4667a6af0b917fbdd41b96"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/explicit-from-frontier-1505.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/from-Init-653.txt",
+      "original_identity": {
+        "bytes": 17083,
+        "git": "399de7d93694744a217c3809187ef78c848c41de",
+        "sha256": "08826d78b130caa3f4459d601a3d785a40fd0cbe40fdd9d7741a13fcbc85bdb0"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/from-Init-653.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/frontier-with-Init-1656.txt",
+      "original_identity": {
+        "bytes": 44831,
+        "git": "7d998b72be747af68439b9e79aa0b1e26091e31f",
+        "sha256": "0cbed20f8987c56b6fa5e60393b77043b64e74945c76afb3dd17e8161a57ea97"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/frontier-with-Init-1656.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/old-and-Init-502.txt",
+      "original_identity": {
+        "bytes": 13187,
+        "git": "866622021ef0ab34ce78b7f0270504532305ff91",
+        "sha256": "fd34066cf233264f6e3170fa5ed12b5e4ddb2d96594c95f9abb7d004bc55febf"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/old-and-Init-502.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/verify-core-implicit-init.py",
+      "original_identity": {
+        "bytes": 6667,
+        "git": "0eca4d1d8b78c95083f5b974a8d2b12c536f36b4",
+        "sha256": "0527a59d93d519a195b598cb74dc4b07ff976c9292d75d7072741fa832734f0b"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/verify-core-implicit-init.py",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-core-implicit-init-01/widget-source-vs-selected-view.json",
+      "original_identity": {
+        "bytes": 13564,
+        "git": "db873e5e3db7f2bb4bb01180984573f0e0d85b52",
+        "sha256": "a4490307a1623ccf4d4aed03b714349192f502e457c0c9219616aff9c982dcd9"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/widget-source-vs-selected-view.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/27-provider-configs.jsonl",
+      "original_identity": {
+        "bytes": 4629,
+        "git": "5d2c5dd4cfcdaa5e7a1da583d52861be4958d900",
+        "sha256": "93869f92583abdaa77d78886aefa405406ab641beaf18cd8a7bf097e61483e9c"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/27-provider-configs.jsonl",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/MANIFEST.json",
+      "original_identity": {
+        "bytes": 3677,
+        "git": "ae72560586e0727fd554b6800327419bb3b19fdc",
+        "sha256": "84a423a1af1a8ab2543a6674b569d6ea551693f0b1efffe2c741687b535d8110"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/MANIFEST.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/NB10-only-40.tsv",
+      "original_identity": {
+        "bytes": 5712,
+        "git": "8c5d7e64f30f3021caec6aff85609f20e30a7cf4",
+        "sha256": "a85d3f9166eae005a92db627592f6cbfe4c0886d78c630d7013e3b8d4e582e06"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/NB10-only-40.tsv",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/R13-SOURCE-AND-CONFIG-COVERAGE.md",
+      "original_identity": {
+        "bytes": 4178,
+        "git": "32cb704a8ffbb14cfdf0d3aa7c5a14c3ddaea808",
+        "sha256": "6ed178c69c2507540b8bdf798dd44a1796f07b1ad2c99db8d8836059aa74896a"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/R13-SOURCE-AND-CONFIG-COVERAGE.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/R13-external-2850.tsv",
+      "original_identity": {
+        "bytes": 549504,
+        "git": "3bbfcd3eea65be53277547d5b554edb8fe3ca043",
+        "sha256": "0cb4f75ba6e9a203f50a91ab0e383aaf55afe3f6b476280f7bdbf8e4226ef3d1"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/R13-external-2850.tsv",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/R13-materialized-gap-77.tsv",
+      "original_identity": {
+        "bytes": 16222,
+        "git": "1293a08140c810393926bb22d0c5e8eefc70e1c1",
+        "sha256": "944b473fd6ec1d95073e671b6bc3af3bc74f0bd32692ef4bd3a31e426f8726bc"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/R13-materialized-gap-77.tsv",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/R13-materialized-overlap-2777.tsv",
+      "original_identity": {
+        "bytes": 534292,
+        "git": "461adcd4022bc95821f34009c89c3036e64619bb",
+        "sha256": "2061ff98ff9c255e32e67ccb638bfc4bb2413f3ca66403a0b81970c5587b7eb7"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/R13-materialized-overlap-2777.tsv",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/R13-nine-project-global.tsv",
+      "original_identity": {
+        "bytes": 2238,
+        "git": "489d0ddaab06aa2ccba0b5d58a365e10905441cc",
+        "sha256": "8cede215e34530e22c3dd255a0a9aca79c7b66ab8e883574515669b9a53ec191"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/R13-nine-project-global.tsv",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/R13-ordered-header-and-ilean-2859.jsonl",
+      "original_identity": {
+        "bytes": 1188192,
+        "git": "f18f41b2e8f985ac78574bc83ca37749f9c229b8",
+        "sha256": "7f2b59436afcf5d35ce4b0ba57f768c01407c0242a5e7bb7b3452cec969f4962"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/R13-ordered-header-and-ilean-2859.jsonl",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/SUMMARY.json",
+      "original_identity": {
+        "bytes": 1377,
+        "git": "846639dd00b71917f3ad8d19b6b1ef53376e3283",
+        "sha256": "d51a0224ea6ff8f4e5fcde8085b80d092c7d21ceed4ea4944f443c07287f8155"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/SUMMARY.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/actual-local-source-audit-receipts.json",
+      "original_identity": {
+        "bytes": 6838,
+        "git": "edf6d135b014fdbeb82fd8b96d2c7892574e8065",
+        "sha256": "012ea923b89982cf1fffd1c3ad6a0b6ffcfb4ff16ab054b5bb2e934b19a19d4c"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/actual-local-source-audit-receipts.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/actual-read-only-replay.json",
+      "original_identity": {
+        "bytes": 1838,
+        "git": "93c37ff3c2d3f0bf4bc9328ac1c1f1ae7b88b10e",
+        "sha256": "511207705020973b775aa7a6ded70b107879f188ac7ee5490068538e45ba4ca3"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/actual-read-only-replay.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/audit-r13-header-sources.py",
+      "original_identity": {
+        "bytes": 9112,
+        "git": "e3b90dca5d185b17fbb8714b813047232a853e83",
+        "sha256": "d6cb4646d12e415653ccb6a1d325f1d68983c060b7055ce938d5e30e140c2b7e"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/audit-r13-header-sources.py",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/fixed-lean-Elab-Import.lean.source.txt",
+      "original_identity": {
+        "bytes": 8468,
+        "git": "1335a89776762c65c6df53f3028fbae9cba85513",
+        "sha256": "5d46fc36944ed3cbb9b862cb954fdd8ea2d2036f135e4b48adc368b69dc8b8fc"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/fixed-lean-Elab-Import.lean.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/fixed-lean-Lsp-Internal.lean.source.txt",
+      "original_identity": {
+        "bytes": 15354,
+        "git": "bd64732ada62ab8127091ef690fa13f85acb4071",
+        "sha256": "ebcd1850babf4c78f50d03f76d7d1b15b0bd1f3506a8fb8b29db39682a53f6c2"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/fixed-lean-Lsp-Internal.lean.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/fixed-lean-Parser-Module.lean.source.txt",
+      "original_identity": {
+        "bytes": 9192,
+        "git": "4986a2e01eb04b16d0c35f85e49cc846677b67e8",
+        "sha256": "e6e18dc8a1679132639b0b07b30234583eac29e1b4b636a9a6f54343466637b3"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/fixed-lean-Parser-Module.lean.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/nine-fixed-trees.jsonl",
+      "original_identity": {
+        "bytes": 2184,
+        "git": "d62881d2e96b3dc3d8901833fa8a87523f2dd698",
+        "sha256": "0070111bbb1238eb151ba6a9e98a331f709d36a12cb02500e4927aea9f981b5c"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/nine-fixed-trees.jsonl",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "r13-header-source-crosscheck-01/project-configs-published-identities.json",
+      "original_identity": {
+        "bytes": 1115,
+        "git": "d3e91a67812ba0d2616cf9b0fb7b0cdf1c1f3d5d",
+        "sha256": "d0199ad0ad116db70aef828076f3a655691e848b6d6eec3ad98bd316c609aa89"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r13-header-source-crosscheck-01/project-configs-published-identities.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-data-archive-review-01/verify-frozen-archive.py",
+      "original_identity": {
+        "bytes": 4606,
+        "git": "60bfe5262bf5b8e2a7e7f3ec2ce284284cc015fa",
+        "sha256": "41292688cd024b970aa9f30bf936ca45ef7319fe1d05a30ba992329bbae080a0"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-data-archive-review-01/verify-frozen-archive.py",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-recovery-followup-receipts-01/binary-read-interface-limitations.json",
+      "original_identity": {
+        "bytes": 1473,
+        "git": "a2485af781e7432eabeb0643ec7030beca5600d0",
+        "sha256": "626bbc76f5a9621118a05ac6da4fe62619a02191bdd4112981e7dfc532897079"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-recovery-followup-receipts-01/binary-read-interface-limitations.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-recovery-followup-receipts-01/github-base-preservation-observation.json",
+      "original_identity": {
+        "bytes": 12083,
+        "git": "1e255aa29a0061a345e5a513c29ffc45a7a05269",
+        "sha256": "a7e1a72ac101b03c0aea4edd90515fcc3132b6823f0da946f0526be7892bdd34"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-recovery-followup-receipts-01/github-base-preservation-observation.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-recovery-followup-receipts-01/github-resumed-main-read.json",
+      "original_identity": {
+        "bytes": 1455,
+        "git": "bc621c38b94ffe978baccb211d64eb6839afea73",
+        "sha256": "765732456eff2a9c1792d08e15aed08cf7f7de31b10b9a5628ee88562cb630f9"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-recovery-followup-receipts-01/github-resumed-main-read.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-recovery-followup-receipts-01/manifest.json",
+      "original_identity": {
+        "bytes": 2207,
+        "git": "ea149de2f7250387b156fcfc875bd37eee55dec7",
+        "sha256": "27526b6f348b2a42ade1725bf617d2cf206683a9790687c64cd69647777d3208"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-recovery-followup-receipts-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-recovery-followup-receipts-01/root-original-archive-audit-actual-return.json",
+      "original_identity": {
+        "bytes": 1507,
+        "git": "cbe41f24eb968b431c105371b0e6c800b452db4a",
+        "sha256": "f0ca725ac4fb6a805e78741d7ed671873d6e12c9b3ad2238e941454de53d62a9"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-recovery-followup-receipts-01/root-original-archive-audit-actual-return.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-recovery-followup-receipts-01/root-original-archive-audit-script-identity.json",
+      "original_identity": {
+        "bytes": 153,
+        "git": "9c35bb68ded34ba7a10bcb6408a7a61763a251bb",
+        "sha256": "117aa4f07e8793f043f1cfdaeb9075da6615bbd731abc3377b2fdaabf2ba26b7"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-recovery-followup-receipts-01/root-original-archive-audit-script-identity.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-recovery-followup-receipts-01/root-source-audit-actual-replay.json",
+      "original_identity": {
+        "bytes": 1707,
+        "git": "17918db75d442bcdeee8576fe3e49e05cc24c3a4",
+        "sha256": "24740d6878c89c2e8039797a8e568317d6ec28b7b297ba7597a4acf730ae2d19"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-recovery-followup-receipts-01/root-source-audit-actual-replay.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-recovery-followup-receipts-01/root-source-audit-manifest-readback.json",
+      "original_identity": {
+        "bytes": 4624,
+        "git": "14faa594e7c9a9c6af0d5bfca6a75ffca1cb5ca7",
+        "sha256": "5f1531d50b722a7bf54f3ce1da780393738ac17b91fc608d63d3cdf97c5ff71e"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-recovery-followup-receipts-01/root-source-audit-manifest-readback.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-recovery-followup-receipts-01/root-source-audit-program-and-manifest-read.json",
+      "original_identity": {
+        "bytes": 15535,
+        "git": "112f3eb7c4027d8ce538fc1639c1ba5826f02a2b",
+        "sha256": "da50af7dcca8d67d9b836b62248c5cbed9cbc6e2c5d3f20fe325d0a228724d55"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-recovery-followup-receipts-01/root-source-audit-program-and-manifest-read.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-recovery-followup-receipts-01/source-and-init-issue-handoff.json",
+      "original_identity": {
+        "bytes": 7973,
+        "git": "afbd874c85512f3b2e82f5ea16b8d327dc117d1d",
+        "sha256": "49818007f3f83d0134e63755a36e7ca38d93c1131be339c85d3ec8ddeeba4174"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-recovery-followup-receipts-01/source-and-init-issue-handoff.json",
+      "preservation": "exact"
+    }
+  ],
+  "payload_bytes_before_this_manifest": 5272125,
+  "payload_count_before_this_manifest": 76,
+  "related_prior_archive": {
+    "bytes": 3728579,
+    "git": "5a487c654131add793dcf3fb4c8c874c07eaa9f3",
+    "name": "data-recovery-evidence-01.tar.gz",
+    "reference_only": true,
+    "sha256": "ddbbf7bdfe003a073c832dd7b8e55f63db4854bc03710ecdb60717f5129188da"
+  },
+  "schema": "C07-data-recovery-followup-archive-01",
+  "source_root": "/workspace/scratch/c07-recovery-20261207",
+  "state": "Source, data and existing receipts. Native validation count in this archive is zero. The B06 controller source and the C07 wrapper reviews confer no execution authority."
+}

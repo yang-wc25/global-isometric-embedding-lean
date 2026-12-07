@@ -1,0 +1,16 @@
+{
+  "start": {
+    "chunk_id": "e58f06",
+    "wall_time_seconds": 1.001328777,
+    "session_id": 5618,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "end": {
+    "chunk_id": "d145f7",
+    "wall_time_seconds": 0.000022734,
+    "exit_code": 0,
+    "original_token_count": 22,
+    "output": "{\"literal_labelled_value_candidates\": [], \"opaque_id_matches_in_all_raw_members\": 0}\n"
+  }
+}

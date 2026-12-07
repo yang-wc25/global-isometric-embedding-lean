@@ -1,0 +1,23 @@
+{
+  "scope": "Independent local follow-up archive check",
+  "files": [
+    {
+      "path": "review.md",
+      "bytes": 2374,
+      "git": "d1b63eeb39d5837fe43706ab48419b6eea8065d1",
+      "sha256": "08972bbffb682db6b0f56beb82321fc1439241df3e0635818d76d2e09b2d5b1d"
+    },
+    {
+      "path": "check-tar-as-run.py",
+      "bytes": 4635,
+      "git": "4f996f0bc7c24b2eb75d59cc5d2d12b33b4185d4",
+      "sha256": "e061cece7c94d5f948cb264c28990afc4bbdb7a94dd6bc5f89d7b825230e5154"
+    },
+    {
+      "path": "actual-check-return.json",
+      "bytes": 2426,
+      "git": "228694139fcb5a37e0daac19fc2c1fbd13822b84",
+      "sha256": "22232b764a54a547171fc62d02077aea3fe2109a6a176d0d57d9a1c8669a66d6"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema": "C07 runtime recovery publication files v1",
+  "status": "DATA_AND_SOURCE_ONLY",
+  "parent_observed": "f9d2f754222ff9e01073c8eae00c2d836992cd28",
+  "owned_prefix": "CriticalEmbedding/ThirdBatch07/",
+  "packet_prefix": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/",
+  "payloads": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/original/PAYLOAD-MANIFEST.json",
+      "bytes": 84132,
+      "git": "1d9973e320e2647afc0d5f4f02a6927b48ae572e",
+      "sha256": "16717c43343230a18cf90a58047d3c421d30d90748db033abdca8a13ba556094",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/original/ARCHIVE-IDENTITY.json",
+      "bytes": 859,
+      "git": "fdbcb8231bd74279abe3283a6f9abc69390d8bc4",
+      "sha256": "d9dae2de489903854d72c41a7135497f6c831be77c7a39f8e4d1aeded361a717",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/followup/PAYLOAD-MANIFEST.json",
+      "bytes": 36458,
+      "git": "d1c4b765f1cba48302fa9a414618f6921e12a5d5",
+      "sha256": "1209ca1b85f94b04d44124bc2e06acae2929143b8aef985248cea040ba640636",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/root/verify-frozen-archive.py.source.txt",
+      "bytes": 4606,
+      "git": "60bfe5262bf5b8e2a7e7f3ec2ce284284cc015fa",
+      "sha256": "41292688cd024b970aa9f30bf936ca45ef7319fe1d05a30ba992329bbae080a0",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/root/verify-followup.py.source.txt",
+      "bytes": 2341,
+      "git": "00cb556a01b226498d2faa3b40df71e467db1d43",
+      "sha256": "ceecc4961fbfe7b3a598ca371cca407eb4758b577cc21aaddff5a8e1127641f7",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/independent-original/actual-archive-tool-returns.json",
+      "bytes": 1731,
+      "git": "834cf91a5e3307e40cb3ba7e4c10e19869887590",
+      "sha256": "f5c92ee0a93a6f8c5c0f57bcdb1ad9ba407299aa101f31c01ec4aef87ac70691",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/independent-original/actual-scan-tool-returns.json",
+      "bytes": 396,
+      "git": "b5bdb7e2440a747da8c48cfbab65504dbcfa67d2",
+      "sha256": "a60998ca49858177b56854cbdfdff5d2a5cbe5dffebc7c55bbc505d178cb5fab",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/independent-original/manifest.json",
+      "bytes": 1235,
+      "git": "9d9be4aafe61ea7bbd2936040ecfd103bdbba89f",
+      "sha256": "74498bcac566b5d62afad1dfebfb428dbb3fcd08e81b38ab0c7201f9e3338915",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/independent-original/review.md",
+      "bytes": 3009,
+      "git": "f8d987864f9c17d98f11607c91a20713fcc35b86",
+      "sha256": "5d217c493de5b3e5fdbd1c252a586fc13fdbc30aa5bc047b3aa9c4bf79fb5a62",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/independent-original/scan-labelled-values-as-run.py.source.txt",
+      "bytes": 1332,
+      "git": "161ef4a769377e3da8c7dc9f7a839e61fbdb0436",
+      "sha256": "af3c3f6eeffeaa6ab0e415d78698531d2662e441b9a0ad68bb790d3ed8c6e7d8",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/independent-original/verify-archive-as-run.py.source.txt",
+      "bytes": 6451,
+      "git": "3670b7a1adc45959005bb065d9f6478f16c9adee",
+      "sha256": "4ca76403199f66d245d64628f5b0ae33a41a6d3c356562faa59dd46f00b3083a",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/independent-followup/actual-check-return.json",
+      "bytes": 2426,
+      "git": "228694139fcb5a37e0daac19fc2c1fbd13822b84",
+      "sha256": "22232b764a54a547171fc62d02077aea3fe2109a6a176d0d57d9a1c8669a66d6",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/independent-followup/check-tar-as-run.py.source.txt",
+      "bytes": 4635,
+      "git": "4f996f0bc7c24b2eb75d59cc5d2d12b33b4185d4",
+      "sha256": "e061cece7c94d5f948cb264c28990afc4bbdb7a94dd6bc5f89d7b825230e5154",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/independent-followup/manifest.json",
+      "bytes": 704,
+      "git": "07fb0296fdc4252d788f3b23db95a7730c77f599",
+      "sha256": "15b2df3969171003fd69e3bd4ed65068afe5f8f784d677830d16bbc3b20ad48e",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/independent-followup/review.md",
+      "bytes": 2374,
+      "git": "d1b63eeb39d5837fe43706ab48419b6eea8065d1",
+      "sha256": "08972bbffb682db6b0f56beb82321fc1439241df3e0635818d76d2e09b2d5b1d",
+      "kind": "exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/root/actual-local-tool-returns.json",
+      "bytes": 3025,
+      "git": "3a64faa2ff4adf457ab29666c5da3436c1a973ad",
+      "sha256": "5d62bb862f4fc72278a5713d4f24eaeee1b6b73b8b3d7f3c80f69ae3f8159af8",
+      "kind": "serialized_actual_tool_returns"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/source-handoff-issue-7473497379.md",
+      "bytes": 7502,
+      "git": "1e433c8c3246fb89bd92ff2a96971a8a52b61045",
+      "sha256": "ff1ae2fc248a416fd5dfada1ef4d94123f7819fffbf11f93bd7c2beaddeae90e",
+      "kind": "exact_published_issue_body"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/README.md",
+      "bytes": 6315,
+      "git": "653d94fd353d406281d081765c36e9bb3685eec5",
+      "sha256": "0fe6a835569b7815a936827a2ca59d02fb907c26e2871c3e64b0236280f492a5",
+      "kind": "new_data_handoff"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/README.md",
+      "bytes": 15120,
+      "git": "a71901a545bb13c0743c29be3d7958129f678d8f",
+      "sha256": "6b61b595e985dc15ae91e69ac18205b242dd9181aa9ca2ec031aabfcfd046255",
+      "kind": "append_only_owner_readme"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/original/data-recovery-evidence-01.tar.gz",
+      "bytes": 3728579,
+      "git": "5a487c654131add793dcf3fb4c8c874c07eaa9f3",
+      "sha256": "ddbbf7bdfe003a073c832dd7b8e55f63db4854bc03710ecdb60717f5129188da",
+      "kind": "binary_exact_original"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/runtime-data-recovery-01/followup/data-recovery-followup-evidence-01.tar.gz",
+      "bytes": 1684185,
+      "git": "258a6ae6efdb87124a6638ebc71aef5a32a271cc",
+      "sha256": "bfaab9aa509916110256ee795704432b53f9e1a41763488b74b45ba5ed2ef012",
+      "kind": "binary_exact_original"
+    }
+  ],
+  "owner_readme_original": {
+    "bytes": 14416,
+    "git": "992dd010116ff5c462f024ad1ec83e7c3ecb80bd",
+    "sha256": "e9a7fb431b3a5b479f6a873d2bc7e2b37e082d442e464c29b1dc51337c1842cc"
+  },
+  "new_canonical_Lean": 0,
+  "new_native": 0,
+  "new_locks": 0,
+  "new_acceptances": 0,
+  "old_terminal_states": "UNKNOWN",
+  "Theorem1": "OPEN"
+}

@@ -1,0 +1,33 @@
+{
+  "files": {
+    "review.md": {
+      "bytes": 3009,
+      "git": "f8d987864f9c17d98f11607c91a20713fcc35b86",
+      "sha256": "5d217c493de5b3e5fdbd1c252a586fc13fdbc30aa5bc047b3aa9c4bf79fb5a62"
+    },
+    "verify-archive-as-run.py": {
+      "bytes": 6451,
+      "git": "3670b7a1adc45959005bb065d9f6478f16c9adee",
+      "sha256": "4ca76403199f66d245d64628f5b0ae33a41a6d3c356562faa59dd46f00b3083a"
+    },
+    "actual-archive-tool-returns.json": {
+      "bytes": 1731,
+      "git": "834cf91a5e3307e40cb3ba7e4c10e19869887590",
+      "sha256": "f5c92ee0a93a6f8c5c0f57bcdb1ad9ba407299aa101f31c01ec4aef87ac70691"
+    },
+    "scan-labelled-values-as-run.py": {
+      "bytes": 1332,
+      "git": "161ef4a769377e3da8c7dc9f7a839e61fbdb0436",
+      "sha256": "af3c3f6eeffeaa6ab0e415d78698531d2662e441b9a0ad68bb790d3ed8c6e7d8"
+    },
+    "actual-scan-tool-returns.json": {
+      "bytes": 396,
+      "git": "b5bdb7e2440a747da8c48cfbab65504dbcfa67d2",
+      "sha256": "a60998ca49858177b56854cbdfdff5d2a5cbe5dffebc7c55bbc505d178cb5fab"
+    }
+  },
+  "sealed_archive_path": "/workspace/scratch/c07-recovery-20261207/data-recovery-archive-01/data-recovery-evidence-01.tar.gz",
+  "extraction_to_disk": 0,
+  "native_commands": 0,
+  "lock_operations": 0
+}

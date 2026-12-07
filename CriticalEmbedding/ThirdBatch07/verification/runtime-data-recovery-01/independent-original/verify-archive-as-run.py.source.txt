@@ -1,0 +1,101 @@
+import collections,gzip,hashlib,html,io,json,os,re,stat,tarfile,urllib.parse,zipfile
+from pathlib import Path,PurePosixPath
+D=Path('/workspace/scratch/c07-recovery-20261207/data-recovery-archive-01')
+def ident(b):
+    return {'bytes':len(b),'git':hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest()}
+def inv(st): return st.st_dev,st.st_ino,st.st_mode,st.st_size,st.st_mtime_ns,st.st_ctime_ns
+def read_actual(p):
+    p=Path(p)
+    assert p.is_absolute() and p.is_relative_to('/workspace/scratch') and '..' not in p.parts
+    with os.fdopen(os.open(p,os.O_RDONLY|os.O_NOFOLLOW),'rb') as f:
+        a=os.fstat(f.fileno())
+        assert stat.S_ISREG(a.st_mode) and inv(a)==inv(p.lstat())
+        b=f.read()
+        assert len(b)==a.st_size and inv(a)==inv(os.fstat(f.fileno()))==inv(p.lstat())
+    return b
+def safe(s):
+    p=PurePosixPath(s)
+    assert s and not p.is_absolute() and s==p.as_posix() and '..' not in p.parts and '\\' not in s
+    return s
+def obj(b):
+    def dup(p):
+        o=dict(p);assert len(o)==len(p);return o
+    return json.loads(b,object_pairs_hook=dup)
+A=read_actual(D/'data-recovery-evidence-01.tar.gz'); M=read_actual(D/'PAYLOAD-MANIFEST.json')
+I=obj(read_actual(D/'ARCHIVE-IDENTITY.json'))
+assert I['archive']==ident(A)==dict(bytes=3728579,git='5a487c654131add793dcf3fb4c8c874c07eaa9f3',sha256='ddbbf7bdfe003a073c832dd7b8e55f63db4854bc03710ecdb60717f5129188da')
+assert I['manifest']==ident(M)==dict(bytes=84132,git='1d9973e320e2647afc0d5f4f02a6927b48ae572e',sha256='16717c43343230a18cf90a58047d3c421d30d90748db033abdca8a13ba556094')
+T=gzip.decompress(A);files={}
+with tarfile.open(fileobj=io.BytesIO(T),mode='r:') as t:
+    for u in t:
+        n=safe(u.name); assert n not in files and u.type==tarfile.REGTYPE and u.mode==0o444 and not u.linkname
+        b=t.extractfile(u).read();assert len(b)==u.size;files[n]=b
+    assert not any(T[t.offset:]) and len(T)-t.offset>=1024
+assert files['PAYLOAD-MANIFEST.json']==M
+m=obj(M); rows=m['files']; assert 118==len(rows)==len({r['archive_path'] for r in rows})
+assert set(files)=={r['archive_path'] for r in rows}|{'PAYLOAD-MANIFEST.json'}
+counts=collections.Counter();opaque=None;last_red=None
+for r in rows:
+    n=r['archive_path'];a=read_actual(r['original_path']);b=files[n]
+    assert ident(a)==r['original_identity'] and ident(b)==r['payload_identity']
+    counts[r['preservation']]+=1
+    if r['preservation']=='exact':
+        assert a==b and not r['redacted_fields']
+    else:
+        assert r['preservation']=='redacted' and r['redacted_fields']==['source_file_id']
+        oj,pj=obj(a),obj(b);opaque=oj['source_file_id'].encode()
+        assert oj.keys()==pj.keys() and pj['source_file_id']=='[REDACTED: internal file reference]'
+        assert len(opaque)==37 and a.count(opaque)==1 and a.replace(opaque,pj['source_file_id'].encode())==b
+        last_red=n
+assert counts=={'exact':117,'redacted':1}
+assert m['payload_bytes_before_this_manifest']==sum(map(len,files.values()))-len(M)==11531158
+linked={}
+for n,d in files.items():
+    if not (n.endswith('/manifest.json') or n.endswith('/MANIFEST.json') or n.endswith('/C-independent-manifest.json')):continue
+    o=obj(d);pref=n.rsplit('/',1)[0]+'/'
+    if 'files' in o: refs=[(x,y) for x,y in o['files'].items()]
+    else: refs=[(row.get('path',row.get('name')),row.get('identity',row)) for row in o.get('payloads',o.get('items',[]))]
+    assert refs
+    for path_,target_id in refs:
+        path_=safe(path_); actual=files[pref+('C-independent-' if n.endswith('/C-independent-manifest.json') else '')+path_]
+        assert all(target_id[k]==v for k,v in ident(actual).items())
+    linked[n]=len(refs)
+assert sorted(linked.values())==[4,4,5,9,46]
+# Scan text, including encoded layers of tool messages, public API metadata and embedded archives.
+# No matched string or raw identifying value is printed.
+sources={};zip_count=0
+for n,b in files.items():
+    if n.endswith('.zip'):
+        with zipfile.ZipFile(io.BytesIO(b)) as z:
+            assert z.testzip() is None and len(z.infolist())==len(set(z.namelist()))
+            for it in z.infolist():
+                nn=safe(it.filename);sources[n+'/'+nn]=z.read(it);zip_count+=1
+    else:sources[n]=b
+patterns={
+'github_token':r'\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{35,})\b',
+'cloud_access_key':r'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b',
+'actual_bearer':r'(?i)\bBearer[ \t]+[A-Za-z0-9._~+/=-]{22,}',
+'actual_private_key':r'-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----[\r\n]+[A-Za-z0-9+/=]{32,}',
+'three_part_json_token':r'\beyJ[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{18,}',
+'presigned_parameter':r'(?i)[?&](?:sig|x-amz-signature|x-goog-signature|x-ms-signature|x-amz-credential|x-amz-security-token|access_token|oauth_token|id_token)=[A-Za-z0-9+%/._~=-]{12,}',
+'openai_secret':r'\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{28,}',
+'url_password':r'https?://[A-Za-z0-9_.%-]+:[A-Za-z0-9%._~+=-]{8,}@[A-Za-z0-9._-]+'
+}
+host_counts=collections.Counter();qkeys=collections.Counter();hits=collections.Counter();covered=0
+for n,b in sources.items():
+    assert opaque not in b,n
+    s=b.decode('utf-8');covered+=len(b)
+    candidates={s};v=s
+    for _ in range(3):
+        v=urllib.parse.unquote(html.unescape(v.replace('\\/','/').replace('\\u0026','&').replace('\\u003d','=')));candidates.add(v)
+    for key,pt in patterns.items():
+        if any(re.search(pt,v) for v in candidates):hits[key]+=1
+    for url in set(re.findall(r'(?i)https?://[^\s"\'<>\\]+',v)):
+        try:
+            u=urllib.parse.urlsplit(url)
+            if u.hostname:host_counts[u.hostname]+=1
+            if u.query:
+                for k,_ in urllib.parse.parse_qsl(u.query,keep_blank_values=True):
+                    qkeys[k]+=1
+        except ValueError:pass
+print(json.dumps({'archive':ident(A),'manifest':ident(M),'tar_regular':len(files),'payload_bytes':m['payload_bytes_before_this_manifest'],'exact_source_bytes_files':counts['exact'],'redacted_files':counts['redacted'],'redaction_path':last_red,'redacted_id_absent':True,'nested_manifest_refs':linked,'nested_zip_members_crc_all':zip_count,'all_texts_scanned':len(sources),'total_unpacked_text_scanned':covered,'matches_by_credential_family':hits,'urls_by_host':host_counts,'query_keys_observed':qkeys,'proposed_private_target_exists':os.path.lexists('/workspace/scratch/c07-recovery-20261207/toolchain-data-01'),'native_commands':0},sort_keys=True))

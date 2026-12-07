@@ -1,0 +1,23 @@
+from pathlib import Path
+import tarfile,json,re,gzip,io,zipfile,collections
+p=Path('/workspace/scratch/c07-recovery-20261207/data-recovery-archive-01')
+d=json.loads((p/'PAYLOAD-MANIFEST.json').read_bytes())
+rr=next(r for r in d['files'] if r['preservation']=='redacted')
+actual=json.loads(Path(rr['original_path']).read_bytes())['source_file_id'].encode()
+with tarfile.open(p/'data-recovery-evidence-01.tar.gz','r:gz') as t:
+    all_data={m.name:t.extractfile(m).read() for m in t}
+for n,v in all_data.items():
+    assert actual not in v
+buf=next(x for k,x in all_data.items() if k.endswith('.zip'))
+with zipfile.ZipFile(io.BytesIO(buf)) as z:
+    for zi in z.infolist():all_data['[zip]/'+zi.filename]=z.read(zi)
+patt=re.compile(rb'''(?ix)
+ ["']?(?P<name>password|passwd|access[_-]?token|refresh[_-]?token|client[_-]?secret|api[_-]?key|oauth[_-]?token|credential|private[_-]?key|authorization)["']?
+ [\s]*[:=][\s]*["']?(?P<value>[A-Za-z0-9._/+=:-]{16,})
+''')
+hits=collections.Counter()
+for name,data in all_data.items():
+    for m in patt.finditer(data):
+        # expose only path, field and length; never emit matched content
+        hits[(name,m['name'].decode(),len(m['value']))]+=1
+print(json.dumps({'literal_labelled_value_candidates':[list(k)+[n] for k,n in sorted(hits.items())], 'opaque_id_matches_in_all_raw_members':0}))

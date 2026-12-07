@@ -91,3 +91,8 @@ The existing [pulse blueprint](PULSE_RECEIVER_BUDGET_BLUEPRINT.md) now records t
 ## Common-copy quintuple candidate and witness
 
 [The uncompiled anonymous candidate](verification/common-copy-quintuple-candidate-01/README.md) retains the exact published common-copy head and adds the proof using the original one-copy payment and supported partition identities. Its reversible private witness records the intended full-type and axiom queries without claiming any output. Both source reviews keep inactive copies, private Dbar, arbitrary slots and epsilon=0. Actual compilation, fresh consumption and artifact checks remain pending; no canonical source, public declaration or acceptance count changes here.
+
+
+## Runtime recovery evidence: preserved data and source checks
+
+The new [runtime recovery packet](verification/runtime-data-recovery-01/README.md) preserves the two fixed evidence archives (118 and 76 payloads), with original manifests, root checks and independent reviews. It records the actual 2,859-source R13 closure and corrected 1,656-module platform closure, and keeps the Cli/ProofWidgets configuration and C07 wrapper-drain limits explicit. This publication does not run Lean/Lake, claim new axioms output or theorem acceptance, or create another runtime domain; TB01 remains the shared recovery owner. The mathematical candidate and exact Theorem 1 retain their prior unaccepted/open status.
