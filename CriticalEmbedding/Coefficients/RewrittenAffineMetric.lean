@@ -256,6 +256,7 @@ theorem rewrittenFundedAffine_short (hn : 9 ≤ n) (pos : 0 < n)
     (fun j : OldLine n => e.symm (.inl (.inl j)))
     (rewritten_row_graph_with_line_diagonals hn pos e l r hl hr enabled c hc name o)
 
+set_option maxHeartbeats 800000 in
 /-- The number of all funded positions need not be small. Only the
 number of ordinary positions belonging to the requested sublist is
 bounded when passing from its physical row map to its span. -/

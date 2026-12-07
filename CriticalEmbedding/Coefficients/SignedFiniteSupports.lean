@@ -47,12 +47,14 @@ theorem classOf_eq (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : �
     classOf K k x=classOf K k y ↔ ∃ a : K.X (k+1),K.d (k+1) k a=x.val-y.val := by
   have inj : Injective (ShortComplex.homologyMapIso (chainAt K k)).inv :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
-  change _ (represented (Cut K k) x)=_ (represented (Cut K k) y) ↔ _
+  change (ShortComplex.homologyMapIso (chainAt K k)).inv (represented (Cut K k) x)=
+    (ShortComplex.homologyMapIso (chainAt K k)).inv (represented (Cut K k) y) ↔ _
   rw [inj.eq_iff]
   exact represented_eq (Cut K k) x y
 
 theorem classOf_zero (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : ℕ) : classOf K k 0=0 := by
   rw [classOf,represented_zero,map_zero]
+  rfl
 
 theorem classOf_eq_zero (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : ℕ) (x : Cycle K k) :
     classOf K k x=0 ↔ ∃ a : K.X (k+1),K.d (k+1) k a=x.val := by
@@ -194,10 +196,10 @@ finite unions of the given open cover, including degree zero. -/
 theorem classes_finite_support (k : ℕ) (x : (SignedChainComplex.complex τ).homology k) :
     ∃ F : Finset J,∃ z : FiniteGroup τ U F k,includeClass τ U F k z=x := by
   obtain ⟨y,rfl⟩ := classOf_surjective (SignedChainComplex.complex τ) k x
-  have closed : outgoing τ k y.val=0 := by
-    rw [← SignedCoverHomology.large_d_outgoing]
-    exact y.property
-  obtain ⟨F,q,hq,dq,b,hb⟩ := finite_representative τ U oU cover y.val closed
+  let y₀ : ChainGroup τ k := y.val
+  have closed : outgoing τ k y₀=0 :=
+    (SignedCoverHomology.large_d_outgoing τ k y₀).symm.trans y.property
+  obtain ⟨F,q,hq,dq,b,hb⟩ := finite_representative τ U oU cover y₀ closed
   let z := supportedCycle τ (finiteUnion U F) k q hq dq
   refine ⟨F,classOf (subComplex τ (finiteUnion U F)) k z,?_⟩
   change homologyMap (ambient τ (finiteUnion U F)) k (classOf _ k z)=classOf _ k y
@@ -205,8 +207,8 @@ theorem classes_finite_support (k : ℕ) (x : (SignedChainComplex.complex τ).ho
   symm
   apply (classOf_eq _ _ _ _).mpr
   refine ⟨b,?_⟩
-  change (SignedChainComplex.complex τ).d (k+1) k b=y.val-q
-  rwa [SignedChainComplex.complex_d]
+  change (SignedChainComplex.complex τ).d (k+1) k b=y₀-q
+  exact (SignedCoverHomology.large_d_apply τ k b).trans hb
 
 include oU cover in
 /-- A relation in the original homology has a genuine filling in one

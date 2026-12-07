@@ -88,6 +88,7 @@ private theorem reduce_registered_tests {L A O Q T : Type*}
   intro f B D R sample graph hshort hpair
   exact reduce_padded_tests Δ e f P D small graph hshort hpair
 
+set_option maxHeartbeats 800000 in
 /-- On the canonical full material sample, the formal rank and pair
 tests descend to the actual reduced graph with the identical coefficients. -/
 theorem reduced_sections (hn : 9 ≤ n) (pos : 0 < n)

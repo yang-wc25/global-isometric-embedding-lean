@@ -319,6 +319,7 @@ def rewrittenScoreFirst (pos : 0 < n)
     (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) (j : Fin q) : Fin v → ℝ :=
   fun i => tableFirst layout enabled (old c) (fallback c) (ambientName o (fullEquiv o (name j))) (e i)
 
+set_option maxHeartbeats 800000 in
 /-- The full funding graph and the pointwise short-support graph both
 see exactly the optional diagonals. Testing their true score kernel
 against the fixed-plane sparse election gives the actual relation bound

@@ -497,6 +497,8 @@ import CriticalEmbedding.Coefficients.NativeFourDirectionFiber
 import CriticalEmbedding.Coefficients.NativeElectedFourierDebit
 import CriticalEmbedding.Coefficients.NativeElectedDebitAmplitude
 import CriticalEmbedding.Coefficients.NativeMovingDirectionCorank
+import CriticalEmbedding.Coefficients.NativeCriticalReferenceFiber
+import CriticalEmbedding.Coefficients.NativeRadialDirectionFibers
 
 /-!
 # Coefficients mainline exports
