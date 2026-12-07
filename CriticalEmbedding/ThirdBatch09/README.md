@@ -2132,3 +2132,94 @@ exists_zeroMean_geometry_prices_of_finite_tests from its canonical
 exists_zeroMean_geometry_prices_of_unit, alongside its two calls to
 intensity_eq_in_coordinates. These actual source consumers were read at
 e79deb67; they are not native acceptance evidence.
+
+## MTJ1 next interface: prices from the same named complete columns
+
+The complete public head and four-step dependency chain are frozen in
+named_full_columns_extension of the existing dependencies.json before
+its proof is written. The canonical twenty-two-export Lean source is
+unchanged by this freeze. The new name is
+SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns.
+
+For the same original G.labels, retain three actual fields on one broad
+open W: each full StrongDual column, its original selected scalar offset,
+and its original selected scalar linear response. The entire original
+offset is their finite scalar-column sum. The entire original response
+is the finite sum of their smulRight operators minus the identity.
+Equality is proved from the original two finite menu sums, without
+assuming that projected coordinates determine an arbitrary full column.
+
+Buy raw derivatives of each of these two complete smooth fields on one
+compact Kx containing D.domain and lying in W. The existing
+exists_compact_coefficient_jet_price supplies both constants, including
+empty sets. Widths at most one only decrease the weighted jet norms.
+Equality on D's open domain transfers the actual germs and all derivatives
+to the original zeroMeanOffset and zeroMeanResponse. Thus these constants
+are fixed before later width, tensor and amplitude, exactly as required
+by zeroDifference_forcingJet_of_offset_response. They are not asserted
+uniform across a subsequently changing G or geometric family.
+
+C71's actual native-graph selection already receives full smooth columns
+and their sameColumn/named identities. Preserve those inputs when
+constructing its selected-label geometry; its returned projected fields
+alone are insufficient. The same caller already has compact closure U
+inside every label's good open set. Take their finite intersection as W
+and Kx=closure U. The original extendedOffset and extendedResponse supply
+the other two fields. The resulting whole-U prices also cover U
+intersected with any original physical sampling body by restriction.
+There is no requirement that the whole sampling body lie inside every
+label window. C70's original full-covector equality can supply a column
+at its actual caller; its material-coordinate partial prices must not be
+mistaken for physical derivatives after a varying substitution.
+
+This directly discharges a degree-zero obligation. Higher original
+Taylor grades and raw material derivatives can still require full
+all-width coefficients. No new C import, source record, nonempty-index
+assumption, basis, inner product on S or whole-difference smoothness
+premise is introduced. The original three agents divide exact finite
+identities, complete smooth-field assembly and compact jet purchase.
+
+### Existing unit-coefficient constructor: the actual remaining inputs
+
+SpatialGaussianFamily.coefficientsOfGrowing and centeredMenuOfGrowing
+already provide the complete source constructor; do not duplicate them.
+For a selected original factor in the common product angle, use the
+parameter (d,(x,extendedCenter(x)+a*projection(theta))). Here d is the
+physical width and a is the fixed original angular scale. The center
+extension must agree with the same original section on the compact
+body and be genuinely smooth on the required buffer.
+
+The domain order matters. First construct the original cells and T on
+a broad physical chart Dplus and a common good window. Then the final
+D must satisfy D.domain subset Kx compact subset that window subset
+Dplus.domain. Requiring Kx to contain the whole same D.domain and also
+lie in the same-D good ball would instead force a nonempty ordinary
+open chart domain to be compact. The existing restrictDomain retains
+the original physical fields but also requires inclusion of Dplus's
+original support; that support cannot silently be discarded.
+
+The original G.menu must actually have the chosen growing menu's full
+data, or have its exact dataId proved. A one-slot ground seed cannot
+replace an already fixed multi-grade NativeFrozenSlot array merely
+because a law or leading covector agrees. Export 22's full ground mark
+identity does hold for every real width. Consequently resetting only
+the width field after evaluation at d/b recovers the same seed at d.
+This does not extend to an arbitrary original higher-order mark array.
+
+The common product law uses the original factor weight divided by the
+other unweighted Haar masses. Its density needs an actual smooth real
+representative of that original weight, together with the actual
+Jacobian regularity. Continuity alone does not supply it. Choosing
+weight one is valid only when that was the original choice. The scalar
+amplitude, measure density, Jacobian and Gaussian mass retain separate
+roles and each occurs once; an auxiliary angularMenu density can
+otherwise be counted twice. C70 also fixes the standard Euclidean
+coordinate map in its Gaussian mass, so export 22's caller must choose
+that same map or prove the genuine coordinate-change identity.
+
+The original cutoff needs its real unit plateau, in addition to smooth
+compact support. Placement and compact reached conditions remain actual
+inputs for the same T and labels. Original A/C retain the full source
+construction and early uniform-family obligations. All MTJ exports remain
+unverified natively, the unanswered upstream B scope remains untouched,
+and PrescribedMetricTarget and the whole build remain OPEN.
