@@ -159,6 +159,14 @@ theorem atlasSquareSection_relation (A : FiniteJetAtlas I M) (b : Module.Basis (
     ext st
     simpa [hh] using h st.1 st.2
 
+/-- Independence on any finite sublist follows from the exact square relation
+in its own coefficient space. No choice of complementary positions enters this lemma. -/
+theorem atlasSquareSection_linearIndependent (A : FiniteJetAtlas I M) (b : Module.Basis (Fin n) ℝ E)
+    (F : J → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (F i)) (x : M) :
+    LinearIndependent ℝ (fun i => atlasSquareSection A b (F i) x) ↔
+      LinearIndependent ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x) := by
+  simp only [Fintype.linearIndependent_iff,atlasSquareSection_relation A b F hf x]
+
 end MaterialFrame
 
 section TrueSites
@@ -234,11 +242,11 @@ theorem exists_intrinsic_scalar_sites (A : FiniteJetAtlas I M) (b : Module.Basis
       (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x)).ker := by
     ext w
     simpa only [LinearMap.mem_ker,Fintype.linearCombination_apply] using atlasSquareSection_relation A b F hF x w
-  have hsub a x (hx : x ∈ disabled a) : LinearIndependent ℝ (fun i : {j : Fin q // j ∉ funding a} => held x i.val) := by
-    apply Fintype.linearIndependent_iff.mpr
-    intro w hw
-    exact Fintype.linearIndependent_iff.mp (hcomp a x hx) w
-      ((atlasSquareSection_relation A b (fun i : {j : Fin q // j ∉ funding a} => F i.val) (fun i => hF i.val) x w).mp hw)
+  have hsub (a : Fin 2) (x : M) (hx : x ∈ disabled a) :
+      LinearIndependent ℝ (fun i : {j : Fin q // j ∉ funding a} => held x i.val) := by
+    let rows (i : {j : Fin q // j ∉ funding a}) : M → ℝ := F i.val
+    have hrows (i) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (rows i) := hF i.val
+    exact (atlasSquareSection_linearIndependent A b rows hrows x).mpr (hcomp a x hx)
   have hZ : materialLoss held = intrinsicSquareLoss (I := I) F := atlasSquareSection_loss A b F hF
   have heldCorank (x : M) : Module.finrank ℝ (Fintype.linearCombination ℝ (held x)).ker ≤ 1 := by
     rw [hker]

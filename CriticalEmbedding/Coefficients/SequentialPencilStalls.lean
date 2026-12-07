@@ -44,7 +44,7 @@ theorem lowerTriangular_surjective (L : ((i : Fin m) → E i) →ₗ[ℝ] ((i : 
   obtain ⟨f, hf, hkill⟩ := Submodule.exists_dual_map_eq_bot_of_lt_top hr inferInstance
   have hsum (y : (i : Fin m) → F i) : f y = ∑ i, f (Pi.single i (y i)) := by
     calc
-      f y = f (∑ i, Pi.single i (y i)) := congrArg f (LinearMap.sum_single_apply y).symm
+      f y = f (∑ i, Pi.single i (y i)) := congrArg f (LinearMap.sum_single_apply F y).symm
       _ = _ := map_sum f _ _
   let active : Finset (Fin m) := Finset.univ.filter fun i => ∃ v : F i, f (Pi.single i v) ≠ 0
   have hactive : active.Nonempty := by
@@ -54,13 +54,16 @@ theorem lowerTriangular_surjective (L : ((i : Fin m) → E i) →ₗ[ℝ] ((i : 
       by_contra hv
       exact hn ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, ⟨v,hv⟩⟩⟩
     apply hf
-    ext y
-    rw [hsum]
-    simp only [hz, Finset.sum_const_zero, LinearMap.zero_apply]
+    apply LinearMap.ext
+    intro y
+    change f y = 0
+    rw [hsum y]
+    exact Finset.sum_eq_zero fun i _ => hz i (y i)
   let j := active.max' hactive
   have hj : j ∈ active := active.max'_mem hactive
   obtain ⟨y, hy⟩ := (Finset.mem_filter.mp hj).2
   obtain ⟨v, hv⟩ := hdiag j y
+  change L (Pi.single j v) j = y at hv
   have hother : ∀ i ∈ Finset.univ, i ≠ j → f (Pi.single i (L (Pi.single j v) i)) = 0 := by
     intro i _ hij
     rcases lt_or_gt_of_ne hij with hlt | hgt
@@ -87,7 +90,7 @@ variable {m : ℕ} {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def priorIndex (i : Fin m) : Fin i.val ↪ Fin m :=
   ⟨fun j => ⟨j.val, j.isLt.trans i.isLt⟩, by
     intro a b h
-    exact Fin.ext (congrArg Fin.val h)⟩
+    exact Fin.ext (congrArg (fun z : Fin m => z.val) h)⟩
 
 def priorFirsts (i : Fin m) : (Fin m → E) →L[ℝ] (Fin i.val → E) :=
   Pi.compRightL ℝ (fun _ : Fin m => E) (priorIndex i)
@@ -102,7 +105,7 @@ theorem priorFirsts_single (i j : Fin m) (hij : i ≤ j) (v : E) :
     have hlt := a.isLt
     change a.val = j.val at heq
     omega
-  change Pi.single j v (priorIndex i a) = 0
+  change (Pi.single j v : Fin m → E) (priorIndex i a) = 0
   simp [Pi.single_apply, hne, Ne.symm hne]
 
 /-- The actual arguments of a prefix equation: the common witness/mark,
@@ -115,13 +118,14 @@ def causalArgument (i : Fin m) :
 
 theorem causalArgument_future (i j : Fin m) (hij : i < j) (v : E) :
     causalArgument (X := X) i (Pi.single j v,0) = 0 := by
-  change (0, (priorFirsts i (Pi.single j v), Pi.single j v i)) = 0
+  change ((0 : X), priorFirsts (E := E) i (Pi.single j v), (Pi.single j v : Fin m → E) i) = 0
   rw [priorFirsts_single i j hij.le]
   simp [Pi.single_apply, ne_of_lt hij, ne_of_gt hij]
 
 theorem causalArgument_current (i : Fin m) (v : E) :
     causalArgument (X := X) i (Pi.single i v,0) = (0,(0,v)) := by
-  change (0, (priorFirsts i (Pi.single i v), Pi.single i v i)) = (0,(0,v))
+  change ((0 : X), priorFirsts (E := E) i (Pi.single i v), (Pi.single i v : Fin m → E) i) =
+    ((0 : X),(0 : Fin i.val → E),v)
   rw [priorFirsts_single i i le_rfl]
   simp
 
@@ -136,7 +140,7 @@ theorem contDiff_causalEquations
     (hsmooth : ∀ i, ContDiff ℝ ∞ (normal i)) : ContDiff ℝ ∞ (causalEquations normal) := by
   apply contDiff_pi.mpr
   intro i
-  exact (hsmooth i).comp (causalArgument i).contDiff
+  exact (hsmooth i).comp (causalArgument (X := X) (E := E) i).contDiff
 
 def causalDerivative (normal : (i : Fin m) → X × ((Fin i.val → E) × E) → F i)
     (z : (Fin m → E) × X) : ((Fin m → E) × X) →L[ℝ] ((i : Fin m) → F i) :=
@@ -150,7 +154,7 @@ theorem hasFDerivAt_causalEquations
     HasFDerivAt (causalEquations normal) (causalDerivative normal z) z := by
   apply hasFDerivAt_pi.mpr
   intro i
-  exact (hdiff i).hasFDerivAt.comp z (causalArgument i).hasFDerivAt
+  exact (hdiff i).hasFDerivAt.comp z (causalArgument (X := X) (E := E) i).hasFDerivAt
 
 /-- Each diagonal block is the genuine new-first derivative of that
 stall's selected normal equations. The full prefix derivative is obtained
@@ -221,6 +225,7 @@ theorem sequentialStall_projection_null (r : Fin m → ℕ)
     have hjetv : fderiv ℝ jet z (v,0) = w :=
       (DFunLike.congr_fun hslice v).symm.trans hv
     refine ⟨(v,0),?_⟩
+    change fderiv ℝ F z = _ at hc
     rw [hc]
     change fderiv ℝ (causalEquations normal) (jet z,z.2)
       (fderiv ℝ jet z (v,0),0) = y
@@ -282,6 +287,7 @@ theorem sequentialStall_projection_null_of_fixed_ancillary (r : Fin m → ℕ)
       (fun i => (hsmooth i).differentiable (by simp) _) hdiag y
     obtain ⟨v,hvj,hva⟩ := hlift z hz w
     refine ⟨(v,0),?_⟩
+    change fderiv ℝ F z = _ at hc
     rw [hc]
     change fderiv ℝ (causalEquations normal) (jet z,ancillary z)
       (fderiv ℝ jet z (v,0),fderiv ℝ ancillary z (v,0)) = y
@@ -334,6 +340,7 @@ def RegularAt (B : PrefixStallNormal X n d r)
   | .squares Q => Function.Surjective (pencilSquareDerivative (Q (z.1,z.2.1)) z.2.2)
   | .radical rows cols D => ((Matrix.of (D (z.1,z.2.1))).submatrix rows cols).det ≠ 0
 
+set_option backward.isDefEq.respectTransparency false in
 theorem contDiff_equation (B : PrefixStallNormal X n d r) (hB : B.IsSmooth) :
     ContDiff ℝ ∞ B.equation := by
   cases B with
@@ -342,12 +349,14 @@ theorem contDiff_equation (B : PrefixStallNormal X n d r) (hB : B.IsSmooth) :
           (z.1,z.2.1)) := by fun_prop
       have hc : ContDiff ℝ ∞ (fun z : X × ((Fin d → Fin n → ℝ) × (Fin n → ℝ)) =>
           z.2.2) := by fun_prop
-      exact contDiff_jointPencilSquares.comp ((hB.comp hp).prodMk hc)
+      change ContDiff ℝ ∞ Q at hB
+      exact (contDiff_jointPencilSquares (E := Fin n → ℝ) (k := r)).comp ((hB.comp hp).prodMk hc)
   | radical rows cols D =>
       have hp : ContDiff ℝ ∞ (fun z : X × ((Fin d → Fin n → ℝ) × (Fin n → ℝ)) =>
           (z.1,z.2.1)) := by fun_prop
       have hc : ContDiff ℝ ∞ (fun z : X × ((Fin d → Fin n → ℝ) × (Fin n → ℝ)) =>
           z.2.2) := by fun_prop
+      change ContDiff ℝ ∞ D at hB
       exact (contDiff_jointSelectedRadicalRows rows).comp ((hB.comp hp).prodMk hc)
 
 /-- All previous firsts and the witness stay fixed in the diagonal
@@ -367,19 +376,16 @@ theorem ownFirst_surjective (B : PrefixStallNormal X n d r) (hB : B.IsSmooth)
   have hc := (hd.comp z.2.2 he).fderiv
   cases B with
   | squares Q =>
-      have hf : fderiv ℝ (fun v => equation (.squares Q) (z.1,(z.2.1,v))) z.2.2 =
-          pencilSquareDerivative (Q (z.1,z.2.1)) z.2.2 :=
-        (hasFDerivAt_pencilSquares _ _).fderiv
-      rw [hf] at hc
+      change fderiv ℝ (pencilSquares (Q (z.1,z.2.1))) z.2.2 = _ at hc
+      rw [(hasFDerivAt_pencilSquares (E := Fin n → ℝ) (Q (z.1,z.2.1)) z.2.2).fderiv] at hc
+      change Function.Surjective (pencilSquareDerivative (Q (z.1,z.2.1)) z.2.2) at hreg
       intro y
       obtain ⟨v,hv⟩ := hreg y
       refine ⟨v,?_⟩
       exact (DFunLike.congr_fun hc v).symm.trans hv
   | radical rows cols D =>
-      have hf : fderiv ℝ (fun v => equation (.radical rows cols D) (z.1,(z.2.1,v))) z.2.2 =
-          selectedRadicalRows rows (D (z.1,z.2.1)) :=
-        (selectedRadicalRows rows (D (z.1,z.2.1))).hasFDerivAt.fderiv
-      rw [hf] at hc
+      change fderiv ℝ (selectedRadicalRows rows (D (z.1,z.2.1))) z.2.2 = _ at hc
+      rw [(selectedRadicalRows rows (D (z.1,z.2.1))).hasFDerivAt.fderiv] at hc
       intro y
       obtain ⟨v,hv⟩ := selectedRadicalRows_surjective rows cols (D (z.1,z.2.1)) hreg y
       refine ⟨v,?_⟩

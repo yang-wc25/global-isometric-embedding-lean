@@ -51,7 +51,7 @@ theorem sparseGram_injectiveOnSupport (P : Matrix M (Fin v) K) (D : Matrix (Fin 
   let e : ↥S ⊕ T ≃ Fin v := Equiv.sumCompl (· ∈ S)
   let A := P.submatrix id (Subtype.val : ↥S → Fin v)
   let B := P.submatrix id (Subtype.val : T → Fin v)
-  let Q := D.submatrix (Subtype.val : ↥S → Fin v) Subtype.val
+  let Q : Matrix ↥S ↥S K := D.submatrix (Subtype.val : ↥S → Fin v) (Subtype.val : ↥S → Fin v)
   have h₁ : P.submatrix id e = Matrix.fromCols A B := by
     ext x y
     cases y <;> rfl
@@ -152,23 +152,23 @@ theorem kernelRead_surjective (u : Fin k → ℝ) (j : Fin k) (hj : u j = 1) :
   refine ⟨fun i => Pi.single j (y i), ?_⟩
   rw [kernelRead_apply]
   funext i
-  change (∑ l : Fin k, Pi.single j (y i) l * u l) = y i
+  change (∑ l : Fin k, (Pi.single j (y i) : Fin k → ℝ) l * u l) = y i
   rw [Finset.sum_eq_single j]
   · simp [hj]
   · intro l _ h
     simp [Pi.single_eq_of_ne h]
   · simp
 
-private theorem contDiff_kernelRead :
-    ContDiff ℝ ∞ (fun z : (Fin k → ℝ) × RectBlock n k => kernelRead z.1 z.2) := by
-  apply contDiff_pi.mpr
+private theorem kernelRead_smoothOn {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (D : Set Z) (u : Z → Fin k → ℝ) (A : Z → RectBlock n k)
+    (hu : ContDiffOn ℝ ∞ u D) (hA : ContDiffOn ℝ ∞ A D) :
+    ContDiffOn ℝ ∞ (fun z => kernelRead (u z) (A z)) D := by
+  apply contDiffOn_pi.mpr
   intro i
-  simp only [kernelRead_apply, Matrix.mulVec, dotProduct, Matrix.of_apply]
-  apply ContDiff.sum
+  simp only [kernelRead_apply,Matrix.mulVec,dotProduct,Matrix.of_apply]
+  apply ContDiffOn.sum
   intro j _
-  exact (((contDiff_apply ℝ (fun _ : Fin k => ℝ) j).comp
-    ((contDiff_apply ℝ (fun _ : Fin n => Fin k → ℝ) i).comp contDiff_snd))).mul
-    ((contDiff_apply ℝ (fun _ : Fin k => ℝ) j).comp contDiff_fst)
+  exact (contDiffOn_pi.mp (contDiffOn_pi.mp hA i) j).mul (contDiffOn_pi.mp hu j)
 
 end KernelCharts
 
@@ -200,20 +200,23 @@ theorem complementaryRankLoss_projection_null
     let π := fun z : (Fin p → ℝ) × Y' => (z.1,z.2.1)
     have hπ : ContDiff ℝ ∞ π := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
     have hV : IsOpen (V i j) := hU.preimage hπ.continuous
-    have hread := hsmooth.comp hπ.contDiffOn (show MapsTo π (V i j) U from fun _ hz => hz)
+    have hread : ContDiffOn ℝ ∞ (fun z => read (π z)) (V i j) := hsmooth.comp hπ.contDiffOn (show MapsTo π (V i j) U from fun _ hz => hz)
     have hu : ContDiff ℝ ∞ (fun z : (Fin p → ℝ) × Y' => normalizedPencilCoefficients i z.2.2.1) :=
       (contDiff_normalizedPencilCoefficients i).comp (contDiff_fst.comp (contDiff_snd.comp contDiff_snd))
     have hv : ContDiff ℝ ∞ (fun z : (Fin p → ℝ) × Y' => normalizedPencilCoefficients j z.2.2.2) :=
       (contDiff_normalizedPencilCoefficients j).comp (contDiff_snd.comp (contDiff_snd.comp contDiff_snd))
     have hF : ContDiffOn ℝ ∞ (F i j) (V i j) :=
-      (contDiff_kernelRead.comp_contDiffOn (hu.contDiffOn.prodMk hread.fst)).prodMk
-        (contDiff_kernelRead.comp_contDiffOn (hv.contDiffOn.prodMk hread.snd))
+      (kernelRead_smoothOn (n := n) (k := k) (V i j) (fun z => normalizedPencilCoefficients i z.2.2.1)
+        (fun z => (read (π z)).1) hu.contDiffOn hread.fst).prodMk
+        (kernelRead_smoothOn (n := n) (k := s) (V i j) (fun z => normalizedPencilCoefficients j z.2.2.2)
+          (fun z => (read (π z)).2) hv.contDiffOn hread.snd)
     apply GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume (bad i j) Prod.fst
     intro z hz
     have hzU : (z.1,z.2.1) ∈ U := hz.1
     have hd := (hsmooth.contDiffAt (hU.mem_nhds hzU)).differentiableAt (by simp)
     have hslice : DifferentiableAt ℝ (fun t => read (t,z.2.1)) z.1 :=
-      hd.comp z.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2.1).differentiableAt
+      DifferentiableAt.comp (g := read) (f := fun t => (t,z.2.1)) z.1 hd
+        (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2.1).differentiableAt
     let u := normalizedPencilCoefficients i z.2.2.1
     let v := normalizedPencilCoefficients j z.2.2.2
     let C := (kernelRead (n := n) u).prodMap (kernelRead (n := n) v)
@@ -289,9 +292,11 @@ theorem complementaryLowSparseGram_projection_null
   let bad (S : T) := {w ∈ U | (Matrix.of (A w)).rank < k ∧ (Matrix.of (B S w)).rank < S.val.card}
   have hnull (S : T) : volume (Prod.fst '' bad S) = 0 := by
     have hs := S.property
-    exact complementaryRankLoss_projection_null U hU (fun w => (A w,B S w))
+    have hcost : k + Fintype.card ↥S.val ≤ n+1 := by rw [Fintype.card_coe]; omega
+    have h := complementaryRankLoss_projection_null U hU (fun w => (A w,B S w))
       (hA.prodMk ((selectedComplementColumns (idx S)).contDiff.comp_contDiffOn hP))
-      (hsub S.val hs) hX (by omega)
+      (hsub S.val hs) hX hcost
+    simpa only [bad,Fintype.card_coe] using h
   apply measure_mono_null (t := ⋃ S : T, Prod.fst '' bad S) _ (measure_iUnion_null hnull)
   rintro _ ⟨w,⟨hw,hr,D,hs,hn,hrD,hstar,hzero⟩,rfl⟩
   obtain ⟨hcard,hdep⟩ := lowSparseGram_forces_dependentSublist star Δ hdegree (Matrix.of (P w)) D
@@ -331,6 +336,7 @@ theorem frozenRegister_and_complement_surjective
     Function.Surjective ((frozenRegisterRead (R := R) (U := U) (J := J)).prod
       ((selectedComplementColumns idx).comp T)) := by
   classical
+  intro T
   let f := idx.trans e.toEmbedding
   let S := Finset.univ.map f
   let SO := {j : O // Sum.inl j ∈ S}
@@ -438,19 +444,24 @@ theorem electAffineComplementaryLowSparseExclusion
   apply complementaryLowSparseGram_projection_null V (isOpen_univ.prod hopen) A P
     (N₀.contDiff.comp_contDiffOn hreg) (C₀.contDiff.comp_contDiffOn hreg)
     star Δ hstar hE.le (by omega)
-  intro S hS
-  let idx := (Fintype.equivFin ↥S).symm.toEmbedding.trans (Function.Embedding.subtype _)
+  intro S hS idx
   let used := Finset.univ.map (idx.trans e.toEmbedding)
   have hsize : used.card ≤ K := by
     simpa only [used, Finset.card_map, Finset.card_univ, Fintype.card_fin, Fintype.card_coe] using hS.trans hK'
   obtain ⟨ho,_,hr⟩ := hall used hsize
   let F := N₀.prod ((selectedComplementColumns idx).comp C₀)
-  have hF : Function.Surjective F := frozenRegister_and_complement_surjective e idx oL oR old rig ho hr
+  have hF : Function.Surjective F := by
+    apply frozenRegister_and_complement_surjective e idx oL oR old rig
+    · change (old.submatrix (fun i : {j : O // Sum.inl j ∈ used} => i.val) id).rank = _
+      simpa only [old,Matrix.submatrix,Matrix.of_apply,id_eq] using! ho
+    · change (rig.submatrix (fun i : {j : B // Sum.inr (Sum.inr (Sum.inl j)) ∈ used} => i.val) id).rank = _
+      simpa only [rig,Matrix.submatrix,Matrix.of_apply,id_eq] using! hr
   intro z hz
   have hdiff := (hraw.1.contDiffAt ((isOpen_univ.prod hopen).mem_nhds
     (show (coords z.1,z.2) ∈ univ ×ˢ target from ⟨mem_univ _,hz.2⟩))).differentiableAt (by simp)
   have hs : DifferentiableAt ℝ (fun t => raw (t,z.2)) (coords z.1) :=
-    hdiff.comp _ (hasFDerivAt_prodMk_left (𝕜 := ℝ) _ z.2).differentiableAt
+    DifferentiableAt.comp (g := raw) (f := fun q => (q,z.2)) (coords z.1) hdiff
+      (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords z.1) z.2).differentiableAt
   have hh := ((F.hasFDerivAt.comp (coords z.1) hs.hasFDerivAt).comp z.1
     coords.toContinuousLinearMap.hasFDerivAt).fderiv
   change Function.Surjective (fderiv ℝ (((fun y => F y) ∘ fun q => raw (q,z.2)) ∘ fun t => coords t) z.1)

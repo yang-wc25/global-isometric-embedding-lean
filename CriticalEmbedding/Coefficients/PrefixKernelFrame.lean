@@ -79,7 +79,10 @@ theorem prefixPivotRows_killFrame (i : Fin r ↪ Fin h) (e : (Fin r ⊕ Fin d) �
     _ = (P.submatrix i id).submatrix id e * (prefixKernelFrame i e w P).submatrix e id := by
       rw [Matrix.submatrix_mul_equiv, Matrix.submatrix_id_id]
     _ = Matrix.fromCols A B * G.submatrix id w := by rw [hrows,hG]
-    _ = (Matrix.fromCols A B * G).submatrix id w := Matrix.submatrix_mul_equiv _ _ id (Equiv.refl _) w
+    _ = (Matrix.fromCols A B * G).submatrix id w := by
+      simpa only [Equiv.refl_apply,Matrix.submatrix_id_id] using
+        (Matrix.submatrix_mul_equiv (Matrix.fromCols A B) G id
+          (Equiv.refl (Fin r ⊕ Fin d)) w)
     _ = 0 := by rw [hcancel]; rfl
 
 /-- Every prefix row kills the frame on the attained rank. -/
@@ -387,7 +390,9 @@ theorem contDiffOn_actualPrefixScoreTable
   intro i
   obtain ⟨j,rfl⟩ := (finSumFinEquiv : (Fin h ⊕ Fin l) ≃ Fin (h+l)).surjective i
   cases j with
-  | inl j => simpa only [actualPrefixScoreTable,Equiv.symm_apply_apply] using contDiffOn_pi.mp hbase' j
+  | inl j =>
+    simpa only [actualPrefixScoreTable,Equiv.symm_apply_apply,Sum.elim_inl,baseInput,
+      Function.comp_apply] using contDiffOn_pi.mp hbase' j
   | inr j =>
     apply contDiffOn_pi.mpr
     intro a
@@ -396,7 +401,8 @@ theorem contDiffOn_actualPrefixScoreTable
     have hsq : ContDiff ℝ ∞ (fun z : X × ((K ⊕ Fin l) → ℝ × (Fin n → ℝ)) =>
         materialStress n (Pi.single a 1) (z.2 (.inr j)).2 (z.2 (.inr j)).2) :=
       (contDiff_const.clm_apply hfirst).clm_apply hfirst
-    simpa only [actualPrefixScoreTable,Equiv.symm_apply_apply,materialSquareRow] using hsq.contDiffOn
+    simpa only [actualPrefixScoreTable,Equiv.symm_apply_apply,Sum.elim_inr,
+      materialSquareRow] using hsq.contDiffOn
 
 /-- An actual global affine parameter variation realizes any prescribed
 change of the next material first, fixing the derivative of every
@@ -424,7 +430,7 @@ theorem truePrefixPencil_nextVariation {p : ℕ} {N : Type*} [Fintype N]
   let input := fun q : (Fin p → ℝ) × X => (q.2,special (raw q))
   let B := fun y : Y => (y.1, fun a : K => y.2 (.inl a))
   have hb : Continuous B := continuous_fst.prodMk (continuous_pi fun a =>
-    (continuous_apply (.inl a)).comp continuous_snd)
+    (continuous_apply (Sum.inl a : K ⊕ Fin l)).comp continuous_snd)
   have hT := contDiffOn_actualPrefixScoreTable (l := l) base O hbase
   have hdT := (hT.contDiffAt ((hO.preimage hb).mem_nhds (show input z ∈ B ⁻¹' O from hmem))).differentiableAt (by simp)
   have hdQ := (contDiff_prefixMaterialPencil chart).differentiable (by simp) (actualPrefixScoreTable base (input z))
@@ -512,7 +518,8 @@ theorem contDiff_causalPrefixScoreTable (base : X → RectBlock h ((n+1).choose 
   obtain ⟨j,rfl⟩ := (finSumFinEquiv : (Fin h ⊕ Fin l) ≃ Fin (h+l)).surjective i
   cases j with
   | inl j =>
-    simpa only [causalPrefixScoreTable,Equiv.symm_apply_apply] using (contDiff_pi.mp hb j).comp contDiff_fst
+    simpa only [causalPrefixScoreTable,Equiv.symm_apply_apply,Sum.elim_inl,
+      Function.comp_apply] using (contDiff_pi.mp hb j).comp contDiff_fst
   | inr j =>
     apply contDiff_pi.mpr
     intro a
@@ -521,7 +528,7 @@ theorem contDiff_causalPrefixScoreTable (base : X → RectBlock h ((n+1).choose 
     have hq : ContDiff ℝ ∞ (fun z : X × (Fin l → Fin n → ℝ) =>
         materialStress n (Pi.single a 1) (z.2 j) (z.2 j)) :=
       (contDiff_const.clm_apply hv).clm_apply hv
-    simpa only [causalPrefixScoreTable,Equiv.symm_apply_apply,materialSquareRow] using hq
+    simpa only [causalPrefixScoreTable,Equiv.symm_apply_apply,Sum.elim_inr,materialSquareRow] using hq
 
 def causalPrefixMaterialPencil (base : X → RectBlock h ((n+1).choose 2))
     (chart : PrefixKernelChart (h+l) ((n+1).choose 2) k)

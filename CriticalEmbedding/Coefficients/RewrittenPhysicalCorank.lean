@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.RewrittenLiveRows
+import CriticalEmbedding.Incidence.ActualProtectedCopies
 
 /-! Pointwise corank of the actual funded scalar map, shared by the
 short/long and union tests and by both bank rank tests. -/
@@ -71,7 +72,7 @@ theorem enabled_reduced (pos : 0 < n) (hn : 9 ≤ n)
 /-- Once the active program covers the basic rank losses, the actual
 measured tensor family has corank at most one. The auxiliary sample is
 identified on the full support of every nonzero row. -/
-theorem material_corank_at (pos : 0 < n) (hn : 9 ≤ n)
+theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
     (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
     (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0) (name : Fin q ≃ FullPositions n pos I₀)
     (w : CharacterNumbers n U V (Bank n))
@@ -91,7 +92,9 @@ theorem material_corank_at (pos : 0 < n) (hn : 9 ≤ n)
     (∀ u, 3*n < unrelatedCount (ordinarySlots name) u → (∑ i, u i • intrinsicScalarSquare (I := I) (F (name i)) x) ≠ 0) →
     (θ 0 x = 0 → (Matrix.of fun k (j : V) => α (.inl j) k).rank = Fintype.card V) →
     (θ 1 x = 0 → (Matrix.of fun k (j : V) => α (.inr (.inl j)) k).rank = Fintype.card V) →
-    Module.finrank ℝ (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F (name i)) x)).ker ≤ 1 := by
+    Module.finrank ℝ (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F (name i)) x)).ker ≤ 1 ∧
+    ∀ u : Fin q → ℝ, u ≠ 0 → (∑ i, u i • intrinsicScalarSquare (I := I) (F (name i)) x) = 0 →
+      ∀ a, θ a x = 0 → ActualCopies.OnePaidGroup (fun j => u (name.symm (.inr (a,j)))) := by
   intro raw G layout F y α prog tests hlong hL hR
   let o := activeLine ρ x
   let en a := θ a x = 0
@@ -136,20 +139,58 @@ theorem material_corank_at (pos : 0 < n) (hn : 9 ≤ n)
   have he : native = P₁ := by
     ext i j
     simpa [Matrix.submatrix_apply] using congrFun (congrFun he₁ i) (e.symm j)
-  apply scalar_corank_of_three_tests layout c hc (fun hij hab h₁ h₂ h₃ h₄ => hab (oldLines_noFourCycle pos hij h₁ h₂ h₃ h₄))
-    G ρ sf supp θ bank prog hG (fun _ => hraw _) hθ (fun _ _ => hraw _) hpos name x β bound
-  · intro u z hu hz _ _
+  have pair (u z : Fin q → ℝ) (hu : combination (actualRows P B) u = 0)
+      (hz : combination (actualRows P B) z = 0) :
+      Module.finrank ℝ (Funded.supportedFirstKernel P (columnSet (Z u) ∪ columnSet (Z z))) ≤ 1 := by
     have hρk := kernel_on_columns (P₁.submatrix id f) P (columnSet (Z u) ∪ columnSet (Z z)) (by
       intro i hi
       exact hcol i (hi.elim (fun h => hs u h) (fun h => hs z h)))
     rw [← hρk]
     exact tests.2 u z (bound u hu) (bound z hz)
-  · intro u hu _ a ha
+  have bankLI (u : Fin q → ℝ) (hu : combination (actualRows P B) u = 0) (a : Fin 2) (ha : en a) :
+      LinearIndependent ℝ (fun j : columnSet (Z u) ∩ {i | tag i = some a} => P.col j.val) := by
     have bank' := enabled_reduced pos hn l r hl hr en c hc name o w hw read hL hR u (bound u hu) a ha
     change LinearIndependent ℝ (fun j : columnSet (Z u) ∩ {i | tag i = some a} => native.col (f j.val)) at bank'
     rw [he] at bank'
     have hc' (j : columnSet (Z u) ∩ {i | tag i = some a}) : P₁.col (f j.val) = P.col j.val := hcol _ (hs u j.property.1)
     simpa only [hc'] using bank'
+  constructor
+  · exact scalar_corank_of_three_tests layout c hc (fun hij hab h₁ h₂ h₃ h₄ => hab (oldLines_noFourCycle pos hij h₁ h₂ h₃ h₄))
+      G ρ sf supp θ bank prog hG (fun _ => hraw _) hθ (fun _ _ => hraw _) hpos name x β bound
+      (fun u z hu hz _ _ => pair u z hu hz) (fun u hu _ => bankLI u hu)
+  · intro u hne hsum a ha
+    have hu := (actual u).mp hsum
+    exact ActualCopies.actual_one_paid_group layout en (keptScale c o) (fun e => hc (wholeEdge o e))
+      (name.trans (fullEquiv o)) P u hne hu (bound u hu) (by simpa only [Set.union_self] using pair u u hu hu)
+      (bankLI u hu) a ha
+
+/-- Once the active program covers the basic rank losses, the actual
+measured tensor family has corank at most one. The auxiliary sample is
+identified on the full support of every nonzero row. -/
+theorem material_corank_at (pos : 0 < n) (hn : 9 ≤ n)
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
+    (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0) (name : Fin q ≃ FullPositions n pos I₀)
+    (w : CharacterNumbers n U V (Bank n))
+    (hw : smallNumericalRegisters (J := Free n (I₀ ⊕ Edge (oldIncidence pos))) (10000*(extendedDegree (oldDegree n)+1)) w)
+    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (hθ : ∀ a, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a)) (hpos : ∀ a x, 0 ≤ θ a x)
+    (atlas : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas (Original n I₀ V U ⊕ Supplies pos))
+    (f₀ : Original n I₀ V U ⊕ Supplies pos → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (b : Module.Basis (Fin n) ℝ E) (center : M) (t : Fin p → ℝ) (x : M) (hx : x ∈ (extChartAt I center).source) :
+    let raw := affineGlobalField atlas f₀ (coords t)
+    let G := characterPhysicalFields w (fun i => raw (.inl i))
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let F := scalar layout c G ρ (fun j => raw (.inr (.inl j))) θ (fun a j => raw (.inr (.inr (a,j))))
+    let y := extChartAt I center x
+    let α := rawAt atlas coords f₀ b (Function.Embedding.inl : Original n I₀ V U ↪ _) center (t,y)
+    MaterialFlagProgram (I := I) (pointShift c) (originalFields G) ρ sf →
+    programRowTests (I := I) pos l r hl hr c name w ρ θ raw x (materialChartBasis b hx) →
+    (∀ u, 3*n < unrelatedCount (ordinarySlots name) u → (∑ i, u i • intrinsicScalarSquare (I := I) (F (name i)) x) ≠ 0) →
+    (θ 0 x = 0 → (Matrix.of fun k (j : V) => α (.inl j) k).rank = Fintype.card V) →
+    (θ 1 x = 0 → (Matrix.of fun k (j : V) => α (.inr (.inl j)) k).rank = Fintype.card V) →
+    Module.finrank ℝ (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F (name i)) x)).ker ≤ 1 := by
+  intro raw G layout F y α prog tests hlong hL hR
+  exact (material_corank_and_paid_group_at pos hn l r hl hr c hc name w hw ρ sf θ hθ hpos atlas coords f₀ hf b
+    center t x hx prog tests hlong hL hR).1
 
 #print axioms material_corank_at
 

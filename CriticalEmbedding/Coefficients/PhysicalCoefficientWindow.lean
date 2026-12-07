@@ -410,15 +410,15 @@ def PhysicalWindow (layout : MeasuringLayout Site Color (Fin q)) (sw : Site → 
 /-- The same elected mask program supplies its outer measuring selectors,
 its inner donor amplitudes and all mask losses. The physical section
 regularity is used only at the zero-coupling slice. -/
-theorem physicalWindow_of_material_election
+theorem physicalWindow_of_active_site_bound
     (htail : 6400*(2048+1) ≤ n) (hq : q = (n-1).choose 2)
-    (layout : MeasuringLayout Site (Fin (siteColorBound (2^retainedPlaneExponent n+1))) (Fin q))
+    (layout : MeasuringLayout Site Color (Fin q))
     (tag : Site → RetainedPlanePoint n ⊕ RetainedOldLineName n)
     (K U : Site → Set M) (F Vf : RetainedOldLineName n → Set M)
     (f sf : RetainedOldLineName n → M → ℝ) (donor sw : Site → M → ℝ)
     (hmasks : OldMaskLayout I (retainedPointStar (n := n) (by omega)) tag K U F Vf (retainedOldMaskLoss n)
       f sf donor sw)
-    (hcolor : ∀ i j, i ≠ j → layout.color i = layout.color j → Disjoint (K i) (K j))
+    (hsite : ∀ x : M, (activeSiteNames donor x).card ≤ siteColorBound (2^retainedPlaneExponent n+1))
     (base : M → Fin q → ℝ) (hb : ContMDiff I 𝓘(ℝ,Fin q → ℝ) ∞ base)
     (opt : RetainedOldLineName n → M → ℝ)
     (hraw : MaterialDeletedSquares (I := I) base opt (siteColorBound (2^retainedPlaneExponent n+1))
@@ -442,9 +442,6 @@ theorem physicalWindow_of_material_election
   letI : ∀ z, FiniteDimensional ℝ (V z) := fun z => VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
   intro B row mask hcont
   have hn : 0 < n := by omega
-  have hsite (x : M) : (activeSiteNames donor x).card ≤ siteColorBound (2^retainedPlaneExponent n+1) := by
-    simpa only [Fintype.card_fin] using colored_site_tsupport_card_le K donor layout.color hcolor
-      (fun t => (hmasks.donor_incidence t).mpr) x
   obtain ⟨hcost, hloss⟩ := oldMaskLayout_score_budget I htail tag K U F Vf f sf donor sw hmasks foot
   obtain ⟨κ, hκ, hnear⟩ := compact_bundle_masked_scores (S := StressCoordinateModel n)
     B row mask (0 : ℝ) ((123*n+39)/40) (retainedOldMaskLoss n) ((31*n+9)/10)
@@ -491,6 +488,44 @@ theorem physicalWindow_of_material_election
   have hm := physical_marked_score_consequences (by omega : 100 ≤ n) hq hdV (B (ε,mark))
     (row (ε,mark)) (mask (ε,mark)) κ hκ hfixed
   exact ⟨hfixed,hspan,hsecond,fun s hs => (hm.2 s hs).2⟩
+
+/-- The same elected mask program supplies its outer measuring selectors,
+its inner donor amplitudes and all mask losses. The physical section
+regularity is used only at the zero-coupling slice. -/
+theorem physicalWindow_of_material_election
+    (htail : 6400*(2048+1) ≤ n) (hq : q = (n-1).choose 2)
+    (layout : MeasuringLayout Site (Fin (siteColorBound (2^retainedPlaneExponent n+1))) (Fin q))
+    (tag : Site → RetainedPlanePoint n ⊕ RetainedOldLineName n)
+    (K U : Site → Set M) (F Vf : RetainedOldLineName n → Set M)
+    (f sf : RetainedOldLineName n → M → ℝ) (donor sw : Site → M → ℝ)
+    (hmasks : OldMaskLayout I (retainedPointStar (n := n) (by omega)) tag K U F Vf (retainedOldMaskLoss n)
+      f sf donor sw)
+    (hcolor : ∀ i j, i ≠ j → layout.color i = layout.color j → Disjoint (K i) (K j))
+    (base : M → Fin q → ℝ) (hb : ContMDiff I 𝓘(ℝ,Fin q → ℝ) ∞ base)
+    (opt : RetainedOldLineName n → M → ℝ)
+    (hraw : MaterialDeletedSquares (I := I) base opt (siteColorBound (2^retainedPlaneExponent n+1))
+      ((123*n+39)/40))
+    (foot : Mark → M)
+    (σ : ∀ z : ℝ × Mark, V z →ₗ[ℝ] QuadraticForm ℝ (TangentSpace I (foot z.2) →L[ℝ] ℝ))
+    (hσ : ∀ z, Injective (σ z))
+    (receiver : Fin q → Fin 2) (diag : ℝ × Mark → Fin q → ℝ) (hdiag : ∀ mark j, diag (0,mark) j ≠ 0)
+    (δ : ℝ) (code : Matrix (Fin k) (Fin m) ℝ) (detector : Fin q → Fin m → ℝ)
+    (harm : (z : ℝ × Mark) → Fin 2 → Fin k → V z →L[ℝ] ℝ) :
+    let B := coupledPhysicalHeld (n := n) foot σ layout sw donor base receiver diag δ code detector harm
+    let row := physicalOptionalReading (n := n) foot σ opt
+    let mask := fun (z : ℝ × Mark) i => oldOptionalMask (retainedPointStar (n := n) (by omega)) tag sf sw i (foot z.2)
+    (∀ s : Finset (RetainedOldLineName n), s.card = (31*n+9)/10 → ∀ mark : Mark,
+      ContinuousAt (fun z : ℝ × Mark =>
+        (TotalSpace.mk' (StressCoordinateModel n →L[ℝ] EuclideanSpace ℝ (Fin q ⊕ RetainedOldLineName n)) z
+          (heldMaskedReadout (B z) (row z) (mask z) s) :
+          TotalSpace (StressCoordinateModel n →L[ℝ] EuclideanSpace ℝ (Fin q ⊕ RetainedOldLineName n))
+            (fun z => V z →L[ℝ] Bundle.Trivial (ℝ × Mark) (EuclideanSpace ℝ (Fin q ⊕ RetainedOldLineName n)) z))) (0,mark)) →
+    PhysicalWindow (I := I) layout sw base B row mask := by
+  have hsite (x : M) : (activeSiteNames donor x).card ≤ siteColorBound (2^retainedPlaneExponent n+1) := by
+    simpa only [Fintype.card_fin] using colored_site_tsupport_card_le K donor layout.color hcolor
+      (fun t => (hmasks.donor_incidence t).mpr) x
+  exact physicalWindow_of_active_site_bound htail hq layout tag K U F Vf f sf donor sw hmasks hsite
+    base hb opt hraw foot σ hσ receiver diag hdiag δ code detector harm
 
 end Window
 

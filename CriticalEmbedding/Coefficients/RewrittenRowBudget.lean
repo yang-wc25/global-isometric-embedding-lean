@@ -84,7 +84,7 @@ abbrev oldIncidence (hn : 0 < n) (l : OldLine n) (p : RetainedPlanePoint n) := p
 short branch bounds the number of original unrelated positions.
 Both bounds hold on the same menu element, with the published absolute
 constant. The untrimmed degree graph works for any two relations. -/
-theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)
+theorem rewritten_row_graph_with_line_diagonals (hn : 9 ≤ n) (pos : 0 < n)
     (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
     (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
     (enabled : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0)
@@ -95,9 +95,12 @@ theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)
     let B := fundedSquares layout enabled (keptScale c o) (name.trans (fullEquiv o))
     let D := fun w => (paddedSquare f (combination B w)).submatrix e e
     ∃ whole : Fin v → Finset (Fin v), (∀ i, (whole i).card ≤ Δ+1) ∧
+      (∀ j : OldLine n, e.symm (.inl (.inl j)) ∈ whole (e.symm (.inl (.inl j)))) ∧
       (∀ w : Fin q → ℝ, (D w).IsSymm ∧ ∀ i k, k ∉ whole i → D w i k = 0) ∧
       ∀ w : Fin q → ℝ, unrelatedCount (ordinarySlots name) w ≤ 3*n →
-        ∃ g : SparseStarMenu n v 6000000000 Δ, ∀ i k, k ∉ g.val i → D w i k = 0 := by
+        ∃ g : SparseStarMenu n v 6000000000 Δ,
+          (∀ j : OldLine n, e.symm (.inl (.inl j)) ∈ g.val (e.symm (.inl (.inl j)))) ∧
+          ∀ i k, k ∉ g.val i → D w i k = 0 := by
   intro Δ layout f B D
   let E₀ := Edge (oldIncidence pos)
   let W := I₀ ⊕ E₀
@@ -119,7 +122,12 @@ theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)
     rw [hpad]
     exact baseline_supported layout enabled c hc allName (u w) (e i) (e j) fun h =>
       hj (Finset.mem_map.mpr ⟨e j,h,e.symm_apply_apply j⟩)
-  refine ⟨whole,hdeg,fun w => ⟨?_,hsup w⟩,?_⟩
+  have hline (j : OldLine n) : e.symm (.inl (.inl j)) ∈ whole (e.symm (.inl (.inl j))) := by
+    apply Finset.mem_map.mpr
+    refine ⟨.inl (.inl j), ?_, rfl⟩
+    rw [e.apply_symm_apply]
+    exact Finset.mem_image.mpr ⟨.inl j, Finset.mem_insert_self _ _, rfl⟩
+  refine ⟨whole,hdeg,hline,fun w => ⟨?_,hsup w⟩,?_⟩
   · change ((paddedSquare f (combination B w)).submatrix e e).IsSymm
     rw [hpad]
     apply Matrix.IsSymm.submatrix
@@ -154,7 +162,15 @@ theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)
         _ ≤ (7000039*n)*(846*(Nat.sqrt n+1)) := Nat.mul_le_mul_right _ hrow
         _ = (7000039*846)*n*(Nat.sqrt n+1) := by ring
         _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
-    refine ⟨⟨g,fun i => (trim_card whole rows i).trans (hdeg i),area⟩,?_⟩
+    have hgline (j : OldLine n) : e.symm (.inl (.inl j)) ∈ g (e.symm (.inl (.inl j))) := by
+      have hkeep : e.symm (.inl (.inl j)) ∈ rows := by
+        by_contra hmiss
+        obtain ⟨z,hz,_⟩ := missing_row split (K w) _ hmiss
+        change splitOrdinary (e (e.symm (.inl (.inl j)))) = Sum.inl z at hz
+        rw [e.apply_symm_apply] at hz
+        cases hz
+      simpa [g,trim,hkeep] using hline j
+    refine ⟨⟨g,fun i => (trim_card whole rows i).trans (hdeg i),area⟩,hgline,?_⟩
     intro i j hj
     by_cases hi : i ∈ rows
     · exact hsup w i j (fun h => hj (by simpa [g,trim,hi] using h))
@@ -175,6 +191,30 @@ theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)
       · change u w t * (tableFirst layout enabled (old c) (fallback c) (allName t) (ordinaryVertex z) * _) = 0
         rw [ordinary_entry,if_neg h,zero_mul,mul_zero]
 
+/-- The original graph interface with the same absolute inventory. -/
+theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)
+    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
+    (enabled : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) :
+    let Δ := extendedDegree (oldDegree n)
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+    let B := fundedSquares layout enabled (keptScale c o) (name.trans (fullEquiv o))
+    let D := fun w => (paddedSquare f (combination B w)).submatrix e e
+    ∃ whole : Fin v → Finset (Fin v), (∀ i, (whole i).card ≤ Δ+1) ∧
+      (∀ w : Fin q → ℝ, (D w).IsSymm ∧ ∀ i k, k ∉ whole i → D w i k = 0) ∧
+      ∀ w : Fin q → ℝ, unrelatedCount (ordinarySlots name) w ≤ 3*n →
+        ∃ g : SparseStarMenu n v 6000000000 Δ, ∀ i k, k ∉ g.val i → D w i k = 0 := by
+  intro Δ layout f B D
+  obtain ⟨whole,degree,_,hs,hm⟩ := rewritten_row_graph_with_line_diagonals
+    (I₀ := I₀) hn pos e l r hl hr enabled c hc name o
+  refine ⟨whole,degree,hs,?_⟩
+  intro w hw
+  obtain ⟨g,_,hg⟩ := hm w hw
+  exact ⟨g,hg⟩
+
+#print axioms rewritten_row_graph_with_line_diagonals
 #print axioms rewritten_row_graph
 
 end CriticalEmbedding.Coefficients.FlagStarRows

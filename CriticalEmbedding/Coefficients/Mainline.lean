@@ -97,6 +97,19 @@ import CriticalEmbedding.Coefficients.PrescribedMetricIntegerTransfer
 import CriticalEmbedding.Coefficients.RawScoreKernelWindow
 import CriticalEmbedding.Coefficients.RewrittenShortWitness
 import CriticalEmbedding.Coefficients.RewrittenSiteMasks
+import CriticalEmbedding.Coefficients.FundedScoreRelations
+import CriticalEmbedding.Coefficients.FundedScoreElection
+import CriticalEmbedding.Coefficients.FundedRawScoreInput
+import CriticalEmbedding.Coefficients.RewrittenPurePoint
+import CriticalEmbedding.Coefficients.RewrittenDonorWindow
+import CriticalEmbedding.Coefficients.RewrittenInstalledElection
+import CriticalEmbedding.Coefficients.RewrittenDetectorElection
+import CriticalEmbedding.Coefficients.IntegerDetectorWindow
+import CriticalEmbedding.Coefficients.IntegerDetectedGeometry
+import CriticalEmbedding.Coefficients.RewrittenProtectedSites
+import CriticalEmbedding.Coefficients.ProtectedIntegerGeometry
+import CriticalEmbedding.Coefficients.InstalledPaidWindow
+import CriticalEmbedding.Coefficients.NativeStressCoordinates
 
 /-!
 # Coefficients mainline exports
@@ -193,4 +206,14 @@ C05 uses compact bounds for the actual score-relation spaces and the
 same countable numerical library. The rewritten scalar loss has its
 actual finite colored sites, with the original flag cutoffs retained
 when choosing the later donor masks.
+The same preselected real detector code is retained on a compact positive
+pulse interval under integer restoration. Both protected copies and their
+actual smooth allocations use the same closed support and installed tuple.
+The paid five-row measuring inverse uses its actual receiver and color
+slots while retaining the original deletion count. The native C05 stress
+model is identified fiber by fiber with the original symmetric tangent
+quotient, with the prescribed continuous metric transported through this
+identification. Its polar coframe continuity is proved in the original
+matching inverse charts. These interfaces do not assert an unconditional
+surjectivity theorem for the final held stack.
 -/
