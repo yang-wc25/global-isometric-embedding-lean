@@ -109,3 +109,7 @@ The supported strong-donor Hessian source is now archived in `verification/stron
 ## DH1: first real native diagnostic and exact-head repair
 
 The actual Issue 2 run for request 7475485953 failed in the proof's extra nested-operator topology; the downstream query and independent consumer were not reached. [The first repair](verification/strong-donor-hessian-repair-01/README.md) retains the complete original receipt/log and changes only two proof-body fragments, preserving the 1253-byte head. Its 8772-byte producer and 9114-byte witness await a fresh run, with the original independent consumer unchanged. Strict/type/axiom/provider gates and acceptance counts remain pending/unchanged; the same I02/H7 assembly continues.
+
+## R11: actual ordinary build and deprecation repair
+
+The two existing R11 sources now have a real ordinary Lake exit 0 and three named standard-axiom outputs. [The native record and exact API repair](verification/r11-native-result-and-repair-01/README.md) retain the complete original receipt/log and change only two deprecated dependent-if lemma names in each source. The revised pair still needs its actual run; strict commands and artifact-provider evidence were not present in the original result. The frozen estimates, same-coefficient H7 application, canonical files and acceptance counts remain unchanged.

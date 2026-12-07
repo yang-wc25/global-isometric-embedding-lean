@@ -1,0 +1,125 @@
+{
+  "node": "Existing R11 strong-coefficient budget",
+  "preparation_baseline": "3151ede36647b852eea824501cda217b71713083",
+  "owner_prefix": "CriticalEmbedding/ThirdBatch07/",
+  "original_source_ref": "f270230d5d4033b7804717978c0ec4ee14e614b0",
+  "original_request": 7475649360,
+  "original_response": 7475732931,
+  "original_run_ref": "4ea2d38f5295c17cd09c05646b2be537e5c5ad87",
+  "scope": {
+    "payloads_including_manifest": 13,
+    "additions_including_manifest": 12,
+    "pure_appends": 1,
+    "deletions": 0,
+    "canonical_changes": 0,
+    "new_public_names": 0,
+    "new_acceptance": 0,
+    "new_native_run_for_repair": 0,
+    "Theorem1": "OPEN"
+  },
+  "identity_scope": "Every other payload is bound below; this manifest excludes its own hash. Original no-final-LF receipt and all old source history remain intact. The original ordinary success and the unexecuted API repair are separate states.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/README.md",
+      "bytes": 18057,
+      "git": "a4813d27d5e77dd177fb5fcf3ee87daa901be566",
+      "sha256": "a65ef9c2ddd4eabb27ac8db2e45c3d942f09f40b1b5a7f7aaa7a263b9767de48",
+      "kind": "pure-append",
+      "original": {
+        "bytes": 17442,
+        "git": "bdf3bc9bd77b85c36c5e29833b4444ce84df4ed4",
+        "sha256": "7573a6f667581a0a96acb7294f193dcc882afe4a2c05418a625131e04c4cf24d"
+      },
+      "append": {
+        "bytes": 615,
+        "git": "a7506de57cde6b90e792b784e570845ffe3e5ef3",
+        "sha256": "98c3539e2a4116193d24b9c30c2bcb459b36b5483710890300e88d0cef447165"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/independent-review.md",
+      "bytes": 1404,
+      "git": "16316ea40130fd4ac212a9231948974ad28cafde",
+      "sha256": "9c045ed9ed48c61cdb76b055281c437fe096f610a95a4f82a27d024031794fef",
+      "kind": "exact-original",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-r11-provider-review-01/review.md"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/native-attempt01/build.log",
+      "bytes": 114400,
+      "git": "96e5418bd3b406707440ea0516624fbeab85d281",
+      "sha256": "3f29e9c260f344af461a7a888eb2bed91da006e1d06e54cab1b0e59d9949dab2",
+      "kind": "exact-original",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r11-colab-actual-source-review-01/build.log"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/native-attempt01/receipt.json",
+      "bytes": 3322,
+      "git": "d2cf617fa5ee6362eaf5058cecf2085045137f15",
+      "sha256": "a5cbf4dd325d507aa155f223ab7acb13de40d2bb8161b6bae4fee8efa6d1c85a",
+      "kind": "exact-original",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r11-colab-actual-source-review-01/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/native-attempt01/reuse-audit-original.json",
+      "bytes": 7043,
+      "git": "645dd21e366b89b9d60e058b828d9b43c19aa01e",
+      "sha256": "48442714eb89f487cff387509fab5e13f96b1caa8485794348b258c2808659dc",
+      "kind": "exact-original",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r11-colab-actual-source-review-01/target-source-audit.json"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/native-verification-plan.json",
+      "bytes": 3172,
+      "git": "5bc888f5625291cb1789411625b230b6c0e67416",
+      "sha256": "efedf98995c2149600a9ea1d57b4fb46caf772cdfb5e4af2e4ec7becb800e2b3",
+      "kind": "new-text"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/R11.lean.source.txt",
+      "bytes": 7396,
+      "git": "0acb7f9c624f591018b50975cc3976d3f051073c",
+      "sha256": "034b54c3f81e1e77b7b668a4594deff4aa90fbb01ab1021a6ed7877b3dd035dd",
+      "kind": "exact-original",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r11-deprecation-repair-01/R11.lean.source.txt"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/README.md",
+      "bytes": 2604,
+      "git": "17b507e7286c5d46524f6757c077f23de3e71e5c",
+      "sha256": "eb3c19861d634109c896465d920e0e985ce11b80db29783c982a6c5f1a72652c",
+      "kind": "new-text"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/repair-verification-original.json",
+      "bytes": 4262,
+      "git": "083edbba442f35015769216c47f22efb73586af3",
+      "sha256": "2924d63d7432818852dced88599b23ab4ee3359c823c47244e0fd6d2f0a895fa",
+      "kind": "exact-original",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r11-deprecation-repair-01/repair-verification.json"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/repair.diff",
+      "bytes": 2080,
+      "git": "ce7c6ba6e62c5fccd8901522a7aacb80072b0afc",
+      "sha256": "01460808dc260dc99f9be6a7dd04767f7d4c8450a68874956a31b09197c1e6ca",
+      "kind": "exact-original",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r11-deprecation-repair-01/repair.diff"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/root-review.json",
+      "bytes": 5304,
+      "git": "16cf621651d82aff499680839bf1ecd7babced25",
+      "sha256": "ac7b2876ce0b66e7ae05ece442426dc004de7c6774d6df0d379f8532f6ab62d3",
+      "kind": "new-text"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/StrongCoefficientBudgetChecks.lean.source.txt",
+      "bytes": 7175,
+      "git": "8d5540beee56454095f94a9e2826f9d9e7172278",
+      "sha256": "9a665a64419f536bb4845cbf8c62bf81a50bde8cffa3a18110dae96bf24f1421",
+      "kind": "exact-original",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r11-deprecation-repair-01/StrongCoefficientBudgetChecks.lean.source.txt"
+    }
+  ]
+}

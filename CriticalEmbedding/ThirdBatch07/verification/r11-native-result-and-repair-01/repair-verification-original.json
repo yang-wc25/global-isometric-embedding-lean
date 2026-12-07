@@ -1,0 +1,113 @@
+{
+  "StrongCoefficientBudgetChecks": {
+    "input": {
+      "bytes": 7165,
+      "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+      "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22"
+    },
+    "candidate": {
+      "bytes": 7175,
+      "git": "8d5540beee56454095f94a9e2826f9d9e7172278",
+      "sha256": "9a665a64419f536bb4845cbf8c62bf81a50bde8cffa3a18110dae96bf24f1421"
+    },
+    "sites": [
+      {
+        "line": 50,
+        "column_0based": 22,
+        "old_utf8_byte_offset": 2883,
+        "old_token": "dif_pos",
+        "new_token": "dite_eq_left"
+      },
+      {
+        "line": 90,
+        "column_0based": 23,
+        "old_utf8_byte_offset": 5487,
+        "old_token": "dif_pos",
+        "new_token": "dite_eq_left"
+      }
+    ],
+    "restored_by_token_inverse": true
+  },
+  "R11": {
+    "input": {
+      "bytes": 7386,
+      "git": "671719fe7eed1ad4dfef7a6a240d17fda50b39b4",
+      "sha256": "3555362154868964861d935eea64de25f8a96ab1c8f66e5158ed66856f6f0d6d"
+    },
+    "candidate": {
+      "bytes": 7396,
+      "git": "0acb7f9c624f591018b50975cc3976d3f051073c",
+      "sha256": "034b54c3f81e1e77b7b668a4594deff4aa90fbb01ab1021a6ed7877b3dd035dd"
+    },
+    "sites": [
+      {
+        "line": 50,
+        "column_0based": 22,
+        "old_utf8_byte_offset": 2883,
+        "old_token": "dif_pos",
+        "new_token": "dite_eq_left"
+      },
+      {
+        "line": 90,
+        "column_0based": 23,
+        "old_utf8_byte_offset": 5487,
+        "old_token": "dif_pos",
+        "new_token": "dite_eq_left"
+      }
+    ],
+    "restored_by_token_inverse": true
+  },
+  "canonical_frozen_head_0": {
+    "bytes": 1238,
+    "git": "357eeafb599eb47f67e3c19a2bfb2bf87a36a6d8",
+    "sha256": "fb66c378ba450febcb1e5bcc7757c0eba704f31f6914967aa44bd0d7452168ce"
+  },
+  "canonical_frozen_head_1": {
+    "bytes": 1195,
+    "git": "92de1179232c1fb8bec3a8c0e1d2fd8a25c2b469",
+    "sha256": "d3cac08cdb18de7d59a5a58ddcef71b89ded6f8d7a340e727ce4ee3bc6ede6de"
+  },
+  "mirror_reader_head": {
+    "bytes": 1226,
+    "git": "53518ed8336e9733a6599f6ffa598a13ed91677b",
+    "sha256": "a061bf1ca3a801c3326774861b65013af1c020c6d9ed69fc02554d5205503b27"
+  },
+  "stage": "CANDIDATES_ONLY_NOT_EXECUTED",
+  "actual_original_run": "4ea2d38f5295c17cd09c05646b2be537e5c5ad87/runs/20261207-080308-c7475649360",
+  "actual_original_lake_exit": 0,
+  "actual_original_strict_exit": null,
+  "candidate_native_count": 0,
+  "kernel_source_path": "src/lean/Init/Core.lean",
+  "kernel_source_identity": {
+    "bytes": 96402,
+    "git": "23e784c3806badcabd1e8f19c50946d66bc3c87a",
+    "sha256": "264a0b48fedc91fadf55fc5caac8d91003e3908a6e5e42736e2ac8bf1f7cdf99"
+  },
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "kernel_source_lines_1203_through_1210": [
+    "@[suggest_for dite_pos dite_of_pos]",
+    "theorem dite_eq_left {c : Prop} {h : Decidable c} (hc : c) {α : Sort u} {t : c → α} {e : ¬ c → α} : (dite c t e) = t hc :=",
+    "  match h with",
+    "  | isTrue  _   => rfl",
+    "  | isFalse hnc => absurd hc hnc",
+    "",
+    "@[deprecated dite_eq_left (since := \"2026-07-21\")]",
+    "theorem dif_pos {c : Prop} {h : Decidable c} (hc : c) {α : Sort u} {t : c → α} {e : ¬c → α} : dite c t e = t hc := dite_eq_left hc"
+  ],
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "api_scope": "Both names come from Lean Init; the deprecated theorem has the same binders and conclusion and its proof is dite_eq_left hc. No Mathlib name or import changed.",
+  "frozen_head_recovery_rule": "start at the declaration keyword, end at the B before the proof assignment, append the frozen LF; all header source bytes at each identity are unchanged in its proposed replacement",
+  "independent_reader": {
+    "bytes": 1385,
+    "git": "7183eaa3be64b34b1977e25524b69473ffe3877c",
+    "sha256": "fff5724f84f908c94e4bd83d4a3cc0ab6870f63406927682c8211368f962b113"
+  },
+  "canonical_reader_and_queries_suffix_unchanged": true,
+  "mirror_reader_and_queries_suffix_unchanged": true,
+  "original_and_candidate_mirror_forward_inverse_exact": true,
+  "unified_diff": {
+    "bytes": 2080,
+    "git": "ce7c6ba6e62c5fccd8901522a7aacb80072b0afc",
+    "sha256": "01460808dc260dc99f9be6a7dd04767f7d4c8450a68874956a31b09197c1e6ca"
+  }
+}

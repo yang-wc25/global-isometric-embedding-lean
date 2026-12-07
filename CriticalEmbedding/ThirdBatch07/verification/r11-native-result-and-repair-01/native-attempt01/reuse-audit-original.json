@@ -1,0 +1,192 @@
+{
+  "archive_ref": "4ea2d38f5295c17cd09c05646b2be537e5c5ad87",
+  "archive_directory": "runs/20261207-080308-c7475649360",
+  "request_id": 7475649360,
+  "result_id": 7475732931,
+  "source_commit": "f270230d5d4033b7804717978c0ec4ee14e614b0",
+  "receipt": {
+    "bytes": 3322,
+    "git": "d2cf617fa5ee6362eaf5058cecf2085045137f15",
+    "sha256": "a5cbf4dd325d507aa155f223ab7acb13de40d2bb8161b6bae4fee8efa6d1c85a"
+  },
+  "log": {
+    "bytes": 114400,
+    "git": "96e5418bd3b406707440ea0516624fbeab85d281",
+    "sha256": "3f29e9c260f344af461a7a888eb2bed91da006e1d06e54cab1b0e59d9949dab2"
+  },
+  "command_output": {
+    "bytes": 114253,
+    "git": "aa711778614e1234dfdf163f05db365397058428",
+    "sha256": "1a9124d14145ae07d6403f66631e36833bfda72b1db933b40a769a61caa8865f"
+  },
+  "build": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks CriticalEmbedding.ThirdBatch07.AuditEvidence.R11",
+      "exit_code": 0,
+      "duration_sec": 9.51,
+      "output_bytes": 114253
+    }
+  ],
+  "targets_built": [
+    {
+      "line": 382,
+      "raw": "⚠ [3761/3762] Built CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks (5.3s)"
+    },
+    {
+      "line": 429,
+      "raw": "⚠ [3762/3762] Built CriticalEmbedding.ThirdBatch07.AuditEvidence.R11 (5.6s)"
+    }
+  ],
+  "complete": "Build completed successfully (3762 jobs).",
+  "inputs": [
+    {
+      "src": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongCoefficientBudgetChecks.lean.source.txt",
+      "dst": "CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean",
+      "bytes": 7165,
+      "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+      "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22",
+      "matched_receipt_as_source_and_destination": true
+    },
+    {
+      "src": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/anonymous/payloads/R11.lean.source.txt",
+      "dst": "CriticalEmbedding/ThirdBatch07/AuditEvidence/R11.lean",
+      "bytes": 7386,
+      "git": "671719fe7eed1ad4dfef7a6a240d17fda50b39b4",
+      "sha256": "3555362154868964861d935eea64de25f8a96ab1c8f66e5158ed66856f6f0d6d",
+      "matched_receipt_as_source_and_destination": true
+    }
+  ],
+  "independent_reader": {
+    "canonical_byte_range_half_open": [
+      5744,
+      7129
+    ],
+    "fragment": {
+      "bytes": 1385,
+      "git": "7183eaa3be64b34b1977e25524b69473ffe3877c",
+      "sha256": "fff5724f84f908c94e4bd83d4a3cc0ab6870f63406927682c8211368f962b113"
+    },
+    "retained_reader_reverse_edit_equal_to_canonical": true
+  },
+  "types": [
+    {
+      "line_start": 391,
+      "line_end": 425,
+      "kernel_name_bound_by_adjacent_axiom": "_private.CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks.0.CriticalEmbedding.ThirdBatch07.strong_coefficient_budget_consumer",
+      "mode": "ordinary #check",
+      "omission_or_unsolved_markers": [],
+      "display_sha": {
+        "bytes": 2263,
+        "git": "2fce134c86eec54ee46479b19f25869ce0fd313d",
+        "sha256": "49d4d716267d5c6828404e800465ad941b3e6cda9c4b05a264e87a9ead29ff4a"
+      },
+      "last_line": "B"
+    },
+    {
+      "line_start": 438,
+      "line_end": 472,
+      "kernel_name_bound_by_adjacent_axiom": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.R11.0.CriticalEmbedding.ThirdBatch07.strong_coefficient_budget_consumer",
+      "mode": "ordinary #check",
+      "omission_or_unsolved_markers": [],
+      "display_sha": {
+        "bytes": 2251,
+        "git": "af9c17b1fb8693f55f6c2c4e46bd69b63e515472",
+        "sha256": "5db366f2388f643b27cdd2b45d61caba9b64312b35de493ecbf3d5cd8092891c"
+      },
+      "last_line": "B"
+    },
+    {
+      "line_start": 476,
+      "line_end": 1108,
+      "kernel_name_bound_by_adjacent_axiom": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.R11.0.CriticalEmbedding.ThirdBatch07.audit_consumer_witness",
+      "mode": "pp.all=true pp.maxSteps=1000000",
+      "omission_or_unsolved_markers": [],
+      "display_sha": {
+        "bytes": 56760,
+        "git": "a7f2c61e5c941a9b72f118354d48e6c6466abb71",
+        "sha256": "369308b809de1d2e9a27320668d45583c7655c20420d14aefe3dc90a40cf6ff3"
+      },
+      "last_line": "B))))"
+    }
+  ],
+  "axioms": [
+    {
+      "line_start": 426,
+      "line_end": 428,
+      "actual_kernel_name": "_private.CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks.0.CriticalEmbedding.ThirdBatch07.strong_coefficient_budget_consumer",
+      "actual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "raw": {
+        "bytes": 280,
+        "git": "5a68d5e058f9d1290443796d3e83f17e48c5b341",
+        "sha256": "39a10008a989c32ba37066826f4645bb25e8ef5c94a207db5a497e772ec5dbcc"
+      }
+    },
+    {
+      "line_start": 473,
+      "line_end": 475,
+      "actual_kernel_name": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.R11.0.CriticalEmbedding.ThirdBatch07.strong_coefficient_budget_consumer",
+      "actual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "raw": {
+        "bytes": 256,
+        "git": "4855a1865556fc66de97f8f95c4c80a1258807a3",
+        "sha256": "bdda82d7cdb55ea9b14d0a53a40e70241902e22c1f2443434bb74a8317b55a34"
+      }
+    },
+    {
+      "line_start": 1109,
+      "line_end": 1111,
+      "actual_kernel_name": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.R11.0.CriticalEmbedding.ThirdBatch07.audit_consumer_witness",
+      "actual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "raw": {
+        "bytes": 244,
+        "git": "9276a44496ceb47b076bc1f61016e29edd087a02",
+        "sha256": "3559104d2438aa2dee5b86c7ec8b4920b6dcc2b296754e807731cc4cbe031f91"
+      }
+    }
+  ],
+  "target_warnings": [
+    [
+      383,
+      "warning: CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean:50:22: `dif_pos` has been deprecated: Use `dite_eq_left` instead"
+    ],
+    [
+      387,
+      "warning: CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean:90:23: `dif_pos` has been deprecated: Use `dite_eq_left` instead"
+    ],
+    [
+      430,
+      "warning: CriticalEmbedding/ThirdBatch07/AuditEvidence/R11.lean:50:22: `dif_pos` has been deprecated: Use `dite_eq_left` instead"
+    ],
+    [
+      434,
+      "warning: CriticalEmbedding/ThirdBatch07/AuditEvidence/R11.lean:90:23: `dif_pos` has been deprecated: Use `dite_eq_left` instead"
+    ]
+  ],
+  "strict": {
+    "actual_commands": [],
+    "actual_exit": null,
+    "reported_status": "NOT_RUN",
+    "deprecation_in_both_sources_at": [
+      50,
+      90
+    ]
+  },
+  "object_provenance": {
+    "produced_olean_content_hash": null,
+    "selected_imported_olean_first_hit_paths_or_hashes": null,
+    "trace_hashes": null
+  },
+  "scope": "Two new Lake Built target reports, one aggregate exit. Original erased example checked as part of its source. Retained-C query names the C mirror. Neither fresh per-file strict nor canonical publication is established."
+}

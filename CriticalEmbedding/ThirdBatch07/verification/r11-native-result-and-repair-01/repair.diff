@@ -1,0 +1,32 @@
+--- original/CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean
++++ repaired/CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean
+@@ -48,5 +48,5 @@
+     if hi : i ∈ I then (2:ℝ)^(J+1)*(V i+1)*P ⟨i, hi⟩ else 0
+   have hprice (i : ι) (hi : i ∈ I) : 0 ≤ price i := by
+-    simp only [price, dif_pos hi]
++    simp only [price, dite_eq_left hi]
+     exact mul_nonneg (mul_nonneg (by positivity) (add_nonneg (hV i hi) zero_le_one)) (hP _).le
+   refine ⟨1+∑ i ∈ I, price i, add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg hprice), ?_⟩
+@@ -88,5 +88,5 @@
+       intro k hk y hy
+       simpa [nativeScale] using hprofile ⟨i, hi⟩ (angle i) c s hs y (hobs hy) k hk
+-    simpa only [price, dif_pos hi, smul_eq_mul] using JetBudget.smul hO hSO physical cosine
++    simpa only [price, dite_eq_left hi, smul_eq_mul] using JetBudget.smul hO hSO physical cosine
+   apply JetBudget.le (coefficient_sum_budget hO hSO I
+     (fun i y => q i (point y) * Real.cos (angle i + nativePhase (φ i) c s y)) price rows)
+--- original/CriticalEmbedding/ThirdBatch07/AuditEvidence/R11.lean
++++ repaired/CriticalEmbedding/ThirdBatch07/AuditEvidence/R11.lean
+@@ -48,5 +48,5 @@
+     if hi : i ∈ I then (2:ℝ)^(J+1)*(V i+1)*P ⟨i, hi⟩ else 0
+   have hprice (i : ι) (hi : i ∈ I) : 0 ≤ price i := by
+-    simp only [price, dif_pos hi]
++    simp only [price, dite_eq_left hi]
+     exact mul_nonneg (mul_nonneg (by positivity) (add_nonneg (hV i hi) zero_le_one)) (hP _).le
+   refine ⟨1+∑ i ∈ I, price i, add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg hprice), ?_⟩
+@@ -88,5 +88,5 @@
+       intro k hk y hy
+       simpa [nativeScale] using hprofile ⟨i, hi⟩ (angle i) c s hs y (hobs hy) k hk
+-    simpa only [price, dif_pos hi, smul_eq_mul] using JetBudget.smul hO hSO physical cosine
++    simpa only [price, dite_eq_left hi, smul_eq_mul] using JetBudget.smul hO hSO physical cosine
+   apply JetBudget.le (coefficient_sum_budget hO hSO I
+     (fun i y => q i (point y) * Real.cos (angle i + nativePhase (φ i) c s y)) price rows)

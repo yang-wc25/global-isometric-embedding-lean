@@ -1,0 +1,79 @@
+{
+  "node": "Existing R11 strong-coefficient budget",
+  "state": "ORIGINAL_ORDINARY_BUILD_PASSED; DEPRECATION_REPAIR_UNCOMPILED",
+  "preparation_baseline": "3151ede36647b852eea824501cda217b71713083",
+  "original_source_ref": "f270230d5d4033b7804717978c0ec4ee14e614b0",
+  "original_request": 7475649360,
+  "original_response": 7475732931,
+  "original_run_ref": "4ea2d38f5295c17cd09c05646b2be537e5c5ad87",
+  "original_actual_command": {
+    "cmd": "lake build CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks CriticalEmbedding.ThirdBatch07.AuditEvidence.R11",
+    "exit_code": 0,
+    "duration_sec": 9.51,
+    "output_bytes": 114253
+  },
+  "original_strict": "NOT RUN",
+  "staging": [
+    {
+      "source": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/StrongCoefficientBudgetChecks.lean.source.txt",
+      "destination": "CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks",
+      "bytes": 7175,
+      "git": "8d5540beee56454095f94a9e2826f9d9e7172278",
+      "sha256": "9a665a64419f536bb4845cbf8c62bf81a50bde8cffa3a18110dae96bf24f1421"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch07/verification/r11-native-result-and-repair-01/R11.lean.source.txt",
+      "destination": "CriticalEmbedding/ThirdBatch07/AuditEvidence/R11.lean",
+      "module": "CriticalEmbedding.ThirdBatch07.AuditEvidence.R11",
+      "bytes": 7396,
+      "git": "0acb7f9c624f591018b50975cc3976d3f051073c",
+      "sha256": "034b54c3f81e1e77b7b668a4594deff4aa90fbb01ab1021a6ed7877b3dd035dd"
+    }
+  ],
+  "requested_build": [
+    "lake",
+    "build",
+    "CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks",
+    "CriticalEmbedding.ThirdBatch07.AuditEvidence.R11"
+  ],
+  "requested_strict": [
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "-R",
+      ".",
+      "CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "-R",
+      ".",
+      "CriticalEmbedding/ThirdBatch07/AuditEvidence/R11.lean"
+    ]
+  ],
+  "expected_private_names": [
+    "_private.CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks.0.CriticalEmbedding.ThirdBatch07.strong_coefficient_budget_consumer",
+    "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.R11.0.CriticalEmbedding.ThirdBatch07.strong_coefficient_budget_consumer",
+    "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.R11.0.CriticalEmbedding.ThirdBatch07.audit_consumer_witness"
+  ],
+  "source_scope": "The mirrored witness is a self-contained same-body file. It does not import the other staged producer. Both sources use their exact real module roots; all native outputs are attributed to the actual module that printed them.",
+  "actual_revised_build": null,
+  "actual_revised_strict": null,
+  "actual_revised_types": null,
+  "actual_revised_axioms": null,
+  "actual_import_object_first_hits": null,
+  "new_public_names": 0,
+  "new_canonical_Lean": 0,
+  "new_acceptances": 0,
+  "Theorem1": "OPEN"
+}

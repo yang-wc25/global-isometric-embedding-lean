@@ -1,0 +1,78 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T08:03:43Z",
+  "commit_sha": "f270230d5d4033b7804717978c0ec4ee14e614b0",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks",
+    "CriticalEmbedding.ThirdBatch07.AuditEvidence.R11"
+  ],
+  "files": [],
+  "overlays": [
+    {
+      "src": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongCoefficientBudgetChecks.lean.source.txt",
+      "dst": "CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean"
+    },
+    {
+      "src": "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/anonymous/payloads/R11.lean.source.txt",
+      "dst": "CriticalEmbedding/ThirdBatch07/AuditEvidence/R11.lean"
+    }
+  ],
+  "axioms_queried": [],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongCoefficientBudgetChecks.lean.source.txt -> CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean": {
+      "bytes": 7165,
+      "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22",
+      "git_blob_sha": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361"
+    },
+    "CriticalEmbedding/ThirdBatch07/verification/executor-offline-recovery-01/anonymous/payloads/R11.lean.source.txt -> CriticalEmbedding/ThirdBatch07/AuditEvidence/R11.lean": {
+      "bytes": 7386,
+      "sha256": "3555362154868964861d935eea64de25f8a96ab1c8f66e5158ed66856f6f0d6d",
+      "git_blob_sha": "671719fe7eed1ad4dfef7a6a240d17fda50b39b4"
+    },
+    "CriticalEmbedding/ThirdBatch07/StrongCoefficientBudgetChecks.lean": {
+      "bytes": 7165,
+      "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22",
+      "git_blob_sha": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361"
+    },
+    "CriticalEmbedding/ThirdBatch07/AuditEvidence/R11.lean": {
+      "bytes": 7386,
+      "sha256": "3555362154868964861d935eea64de25f8a96ab1c8f66e5158ed66856f6f0d6d",
+      "git_blob_sha": "671719fe7eed1ad4dfef7a6a240d17fda50b39b4"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch07.StrongCoefficientBudgetChecks CriticalEmbedding.ThirdBatch07.AuditEvidence.R11",
+      "exit_code": 0,
+      "duration_sec": 9.51,
+      "output_bytes": 114253
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 35.2
+}
