@@ -1509,7 +1509,7 @@ private theorem master_velocity (a : ℝ) (U : V) (t : ℝ) :
 
 /-- The assembled main position consists of the actual weak four-mode
 primitives and the actual one-mode master cosines, retaining every site. -/
-private theorem position_eq (T : TerminalFourierData Reg Res Mode D W)
+theorem position_eq (T : TerminalFourierData Reg Res Mode D W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site D)
     (Q : (x : D) → W x →ₗᵢ[ℝ] V) (axis : Ax → D → V)
     (c : D) (s : Scale) (y : D)
