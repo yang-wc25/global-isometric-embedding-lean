@@ -297,4 +297,183 @@ theorem referenceNormalSprayGlobalFamily_geometric_bad_projection_null_and_elect
     P O patch hcov hB (fun a ↦ (hchart a).1) (fun a ↦ (hchart a).2.2.2.1)
     (fun a p hp ↦ ((hchart a).2.2.2.2.1 p hp).2) physical
 
+/-- Each chart contributes its null projection in one parameter coordinate system.
+The coverage of the actual marks is what permits a single global election. -/
+private theorem elect_marks_of_local_sheets
+    {Q Z κ BPred : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q] [Countable κ] {n : ℕ}
+    {Xa : κ → Type*} (e : Q ≃L[ℝ] (Fin n → ℝ)) (P : Set Q) (O : (b : κ) → Set (Xa b))
+    (mark : (b : κ) → Xa b → Z) (hatlas : ∀ z, ∃ b, ∃ x ∈ O b, mark b x = z)
+    (physical : BPred → Q → Z → Prop) (geom : κ → (BPred → Prop) → Prop)
+    (hlocal : ∀ b, ∃ covered, geom b covered ∧ ∀ bad, covered bad →
+      volume ((fun p : Q × Xa b ↦ e p.1) '' {p | p ∈ P ×ˢ O b ∧ physical bad p.1 (mark b p.2)}) = 0) :
+    ∃ covered : κ → BPred → Prop, (∀ b, geom b (covered b)) ∧
+      ∀ bad, (∀ b, covered b bad) →
+        volume ((fun p : Q × Z ↦ e p.1) '' {p | p.1 ∈ P ∧ physical bad p.1 p.2}) = 0 ∧
+        ∀ P' : Set Q, P' ⊆ P → IsOpen P' → P'.Nonempty →
+          ∃ q ∈ P', ∀ z, ¬ physical bad q z := by
+  refine (Classical.axiomOfChoice hlocal).elim (fun covered hc ↦ ?_)
+  refine ⟨covered, fun b ↦ (hc b).1, ?_⟩
+  intro bad hpaid
+  let chartBad (b : κ) := (fun p : Q × Xa b ↦ e p.1) ''
+    {p | p ∈ P ×ˢ O b ∧ physical bad p.1 (mark b p.2)}
+  let total := (fun p : Q × Z ↦ e p.1) '' {p | p.1 ∈ P ∧ physical bad p.1 p.2}
+  have hnull : volume total = 0 := by
+    refine measure_mono_null (t := ⋃ b, chartBad b) ?_
+      (measure_iUnion_null (fun b ↦ (hc b).2 bad (hpaid b)))
+    rintro v ⟨⟨q, z⟩, ⟨hq, hb⟩, rfl⟩
+    obtain ⟨b, x, hx, rfl⟩ := hatlas z
+    exact mem_iUnion.2 ⟨b, ⟨(q, x), ⟨⟨hq, hx⟩, hb⟩, rfl⟩⟩
+  refine ⟨hnull, ?_⟩
+  intro P' hP' ho hne
+  have hop : IsOpen (e '' P') := e.toHomeomorph.isOpenMap P' ho
+  obtain ⟨v, hv, havoid⟩ := CriticalEmbedding.Coefficients.Continuation.existsAvoidingCountableNull
+    (e '' P') (hop.measure_pos volume (hne.image e)) (fun _ : Unit ↦ total) (fun _ ↦ hnull)
+  obtain ⟨q, hq, rfl⟩ := hv
+  exact ⟨q, hq, fun z hb ↦ havoid () ⟨(q, z), ⟨hP' hq, hb⟩, rfl⟩⟩
+
+set_option maxHeartbeats 2000000 in
+/-- A countable atlas of the actual mark space elects one raw parameter for all
+marks. Each chosen local geometry characterizes its required sheet coverage. -/
+theorem referenceNormalSprayGlobalFamily_allMarks_bad_projection_null_and_election
+    {κ : Type*} [Countable κ] {Xa : κ → Type*} {Wa : κ → Type*}
+    [∀ b, NormedAddCommGroup (Xa b)] [∀ b, NormedSpace ℝ (Xa b)]
+    [∀ b, FiniteDimensional ℝ (Xa b)] [∀ b, NormedAddCommGroup (Wa b)]
+    [∀ b, InnerProductSpace ℝ (Wa b)] [∀ b, FiniteDimensional ℝ (Wa b)]
+    [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M]
+    (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M) (R χ : ι → Y → ℝ)
+    (A : ι → Y → Cols N)
+    (hf : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ f)
+    (hinj : ∀ m, Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) f m))
+    (hΩs : ContMDiff (𝓘(ℝ, Raw ι N).prod IY) 𝓘(ℝ, Raw ι N) ∞
+      (fun p : Raw ι N × Y ↦ referenceNormalSprayGlobalFamily (I := I) f π R χ A p.1 p.2))
+    (hΩn : ∀ q y i u, referenceNormalSprayGlobalFamily (I := I) f π R χ A q y i u ∈
+      normalSpace (I := I) f (π y))
+    (slow : Z → Y) (mark : (b : κ) → Xa b → Z) (O : (b : κ) → Set (Xa b))
+    (hO : ∀ b, IsOpen (O b)) (hatlas : ∀ z, ∃ b, ∃ x ∈ O b, mark b x = z)
+    (hslow : ∀ b, ContMDiffOn 𝓘(ℝ, Xa b) IY ∞ (slow ∘ mark b) (O b))
+    (ha : ∀ b, ContMDiffOn 𝓘(ℝ, Xa b) I ∞ (fun x ↦ π (slow (mark b x))) (O b))
+    (held : (z : Z) → V (slow z) →ₗ[ℝ] (Fin k → ℝ)) (row : (z : Z) → ι → V (slow z) →ₗ[ℝ] ℝ)
+    (s : (b : κ) → ∀ x, x ∈ O b → V (slow (mark b x)) ≃L[ℝ] Wa b)
+    (Bm : (b : κ) → Xa b → Wa b →L[ℝ] EuclideanSpace ℝ (Fin k))
+    (ρ : (b : κ) → Xa b → ι → Wa b →L[ℝ] ℝ)
+    (hBm : ∀ b, ContDiffOn ℝ ∞ (Bm b) (O b))
+    (hρ : ∀ b i, ContDiffOn ℝ ∞ (fun x ↦ ρ b x i) (O b))
+    (hBh : ∀ b x (hx : x ∈ O b) v, Bm b x (s b x hx v) =
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin k ↦ ℝ)).symm (held (mark b x) v))
+    (hρh : ∀ b x (hx : x ∈ O b) i v, ρ b x i (s b x hx v) = row (mark b x) i v)
+    (angle : Z → ι → Real.Angle) (r r₁ : ι → Real.Angle → D₄)
+    (hr : ∀ b i, ContDiffOn ℝ ∞ (fun x ↦ r i (angle (mark b x) i)) (O b))
+    (hr₁ : ∀ b i, ContDiffOn ℝ ∞ (fun x ↦ r₁ i (angle (mark b x) i)) (O b))
+    (hdetect : ∀ b x, x ∈ O b → ∀ w : (held (mark b x)).ker,
+      (∀ i, Phase1.restrictedRow slow held row (mark b x) i w = 0) → w = 0)
+    (P : Set (Raw ι N)) (hP : IsOpen P) :
+    let Ω := referenceNormalSprayGlobalFamily (I := I) f π R χ A
+    let familyAt := fun (q : Raw ι N) y i ↦
+      ((Ω q y i).codRestrict (normalSpace (I := I) f (π y)) (hΩn q y i)).toLinearMap
+    let S := fun z : Z ↦ normalSpace (I := I) f (π (slow z))
+    let d := fun z i ↦ ![r i (angle z i), r₁ i (angle z i)]
+    let G := fun (z : Z) (q : Raw ι N) (i : ι) (j : Fin 2) ↦
+      (⟨Ω q (slow z) i (d z i j), hΩn q (slow z) i (d z i j)⟩ : S z)
+    (∀ q ∈ P, ∀ z, Function.Surjective (held z)) →
+    (∀ q ∈ P, ∀ z, Function.Surjective (Phase1.compression slow held row (familyAt q) angle r z)) →
+    (∀ q ∈ P, ∀ z, HasFDerivAt (G z) (fderiv ℝ (G z) q) q ∧
+      Function.Surjective (fderiv ℝ (G z) q)) →
+    let BadPred := (z : Z) → Submodule ℝ (held z).ker → (ι → S z) → Prop
+    let Physical := fun (bad : BadPred) (q : Raw ι N) (z : Z) ↦
+      bad z (Phase1.signedKernel slow held row (familyAt q) angle r z)
+        (fun i ↦ familyAt q (slow z) i (r₁ i (angle z i)))
+    let Geom := fun (b : κ) (covered : BadPred → Prop) ↦
+      let Host := P ×ˢ O b
+      ∃ c : Set (↥Host), c.Countable ∧ ∃ patch : c → Set (Raw ι N × (Xa b)),
+        (⋃ i : c, patch i) = Host ∧
+        ∃ (U : c → Set (Xa b)) (hU : ∀ i, U i ⊆ (O b))
+          (J : (i : c) → (Xa b) → (Bm b i.1.1.2).ker →L[ℝ] (Wa b))
+          (eW : (i : c) → ∀ x, x ∈ U i → (Bm b i.1.1.2).ker ≃L[ℝ] (held (mark b x)).ker)
+          (eS : (i : c) → ∀ x, x ∈ U i → S (mark b x) ≃L[ℝ] S (mark b i.1.1.2)),
+          (∀ i, IsOpen (U i) ∧ i.1.1.2 ∈ U i ∧ ContDiffOn ℝ ∞ (J i) (U i) ∧
+            (∀ x (hx : x ∈ U i) w, s b x (hU i hx) (eW i x hx w : V (slow (mark b x))) = J i x w) ∧
+            ∀ x (hx : x ∈ U i) (v : S (mark b x)),
+              (S (mark b i.1.1.2)).orthogonalProjectionOnto (v : EuclideanSpace ℝ (Fin N)) = eS i x hx v) ∧
+          let τ : (a : c) → (Xa b) → ι → (Bm b a.1.1.2).ker →L[ℝ] ℝ := fun a x i ↦ (ρ b x i).comp (J a x)
+          let ν : (a : c) → EuclideanSpace ℝ (Fin N) →L[ℝ] S (mark b a.1.1.2) :=
+            fun a ↦ (S (mark b a.1.1.2)).orthogonalProjectionOnto
+          let C : (a : c) → Raw ι N × (Xa b) → (Bm b a.1.1.2).ker →L[ℝ] S (mark b a.1.1.2) := fun a p ↦ ∑ i, (τ a p.2 i).smulRight
+            (ν a (Ω p.1 (slow (mark b p.2)) i (r i (angle (mark b p.2) i))))
+          let B : (a : c) → (Bm b a.1.1.2).ker →L[ℝ] S (mark b a.1.1.2) := fun a ↦ C a a.1.1
+          ∃ hB : ∀ a, Function.Surjective (B a),
+            let Ψ : (a : c) → Raw ι N × (Xa b) → ((B a).ker →L[ℝ] (B a).kerᗮ) × (ι → S (mark b a.1.1.2)) :=
+              fun a p ↦ (supportedRankKernelGraph (B a) (hB a) (C a p),
+                fun i ↦ ν a (Ω p.1 (slow (mark b p.2)) i (r₁ i (angle (mark b p.2) i))))
+            ∃ hDU : ∀ a, patch a ⊆ P ×ˢ U a,
+              (∀ a, ContDiffOn ℝ ∞ (C a) (univ ×ˢ U a) ∧ IsOpen (patch a) ∧ a.1.1 ∈ patch a ∧
+                (∀ p ∈ patch a, (supportedKernelRightBlock
+                  (supportedRankKernelChartOperator (B a) (hB a) (C a p))).IsInvertible) ∧
+                ContDiffOn ℝ ∞ (Ψ a) (patch a) ∧
+                (∀ p ∈ patch a, let Fp := fun b : Raw ι N ↦ Ψ a (b, p.2)
+                  HasFDerivAt Fp (fderiv ℝ Fp p.1) p.1 ∧ Function.Surjective (fderiv ℝ Fp p.1)) ∧
+                ∀ p (hp : p ∈ patch a), ((supportedKernelParametrization (B a) (hB a) (C a p)).range).map
+                  (eW a p.2 (hDU a hp).2).toLinearMap =
+                  Phase1.signedKernel slow held row (familyAt p.1) angle r (mark b p.2)) ∧
+              ∀ bad : BadPred, covered bad ↔
+                ∃ (L : c → Set ℕ) (m : (a : c) → L a → ℕ),
+                  let T := fun (a : c) (j : L a) ↦ Fin (m a j) → ℝ
+                  ∃ (Oγ : (a : c) → (j : L a) → Set ((ι → S (mark b a.1.1.2)) × (Xa b × T a j)))
+                    (γ : (a : c) → (j : L a) → (ι → S (mark b a.1.1.2)) × (Xa b × T a j) →
+                      ((B a).ker →L[ℝ] (B a).kerᗮ)),
+                    (∀ a j, IsOpen (Oγ a j)) ∧ (∀ a j, ContDiffOn ℝ ∞ (γ a j) (Oγ a j)) ∧
+                    (∀ a j, Module.finrank ℝ (Xa b) + m a j <
+                      Module.finrank ℝ ((B a).ker →L[ℝ] (B a).kerᗮ)) ∧
+                    ∀ a p, p ∈ patch a → Physical bad p.1 (mark b p.2) → ∃ (j : L a) (t : T a j),
+                      ((Ψ a p).2, p.2, t) ∈ Oγ a j ∧ (Ψ a p).1 = γ a j ((Ψ a p).2, p.2, t)
+    let e : Raw ι N ≃L[ℝ] (Fin (Module.finrank ℝ (Raw ι N)) → ℝ) :=
+      (Module.finBasis ℝ (Raw ι N)).equivFun.toContinuousLinearEquiv
+    ∃ covered : κ → BadPred → Prop, (∀ b, Geom b (covered b)) ∧
+      ∀ bad, (∀ b, covered b bad) →
+        volume ((fun p : Raw ι N × Z ↦ e p.1) '' {p | p.1 ∈ P ∧ Physical bad p.1 p.2}) = 0 ∧
+          ∀ P' : Set (Raw ι N), P' ⊆ P → IsOpen P' → P'.Nonempty →
+            ∃ q ∈ P', ∀ z, ¬ Physical bad q z := by
+  classical
+  intro Ω familyAt S d G hheld hphysical hG BadPred Physical Geom e
+  refine elect_marks_of_local_sheets e P O mark hatlas Physical Geom ?_
+  intro b
+  have hg := referenceNormalSprayGlobalFamily_geometric_bad_projection_null_and_election
+    (I := I) (IY := IY) f π R χ A hf hinj hΩs hΩn slow (mark b) (O b) (hO b) (hslow b) (ha b)
+    held row (s b) (Bm b) (ρ b) (hBm b) (hρ b) (hBh b) (hρh b) angle r r₁ (hr b) (hr₁ b)
+    (hdetect b) P hP (fun p hp ↦ hheld p.1 hp.1 (mark b p.2))
+    (fun p hp ↦ hphysical p.1 hp.1 (mark b p.2)) (fun q hq x _ ↦ hG q hq (mark b x))
+  refine hg.elim (fun c hc ↦ ?_)
+  refine hc.2.elim (fun patch hp ↦ ?_)
+  refine hp.2.elim (fun U hu ↦ ?_)
+  refine hu.elim (fun hU hJ ↦ ?_)
+  refine hJ.elim (fun J hew ↦ ?_)
+  refine hew.elim (fun eW hes ↦ ?_)
+  refine hes.elim (fun eS hgeom ↦ ?_)
+  let τ := fun (a : c) (x : Xa b) i ↦ (ρ b x i).comp (J a x)
+  let ν := fun a : c ↦ (S (mark b a.1.1.2)).orthogonalProjectionOnto
+  let C := fun (a : c) (p : Raw ι N × Xa b) ↦ ∑ i, (τ a p.2 i).smulRight
+    (ν a (Ω p.1 (slow (mark b p.2)) i (r i (angle (mark b p.2) i))))
+  let B := fun a : c ↦ C a a.1.1
+  refine hgeom.2.elim (fun hB hψ ↦ ?_)
+  let Ψ := fun (a : c) (p : Raw ι N × Xa b) ↦
+    (supportedRankKernelGraph (B a) (hB a) (C a p),
+      fun i ↦ ν a (Ω p.1 (slow (mark b p.2)) i (r₁ i (angle (mark b p.2) i))))
+  refine hψ.elim (fun hDU hall ↦ ?_)
+  let covers := fun (bad : BadPred) ↦ ∃ (L : c → Set ℕ) (m : (a : c) → L a → ℕ),
+    let T := fun (a : c) (j : L a) ↦ Fin (m a j) → ℝ
+    ∃ (Oγ : (a : c) → (j : L a) → Set ((ι → S (mark b a.1.1.2)) × (Xa b × T a j)))
+      (γ : (a : c) → (j : L a) → (ι → S (mark b a.1.1.2)) × (Xa b × T a j) →
+        ((B a).ker →L[ℝ] (B a).kerᗮ)),
+      (∀ a j, IsOpen (Oγ a j)) ∧ (∀ a j, ContDiffOn ℝ ∞ (γ a j) (Oγ a j)) ∧
+      (∀ a j, Module.finrank ℝ (Xa b) + m a j < Module.finrank ℝ ((B a).ker →L[ℝ] (B a).kerᗮ)) ∧
+      ∀ a p, p ∈ patch a → Physical bad p.1 (mark b p.2) → ∃ (j : L a) (t : T a j),
+        ((Ψ a p).2, p.2, t) ∈ Oγ a j ∧ (Ψ a p).1 = γ a j ((Ψ a p).2, p.2, t)
+  refine ⟨covers, ?_, ?_⟩
+  · exact ⟨c, hc.1, patch, hp.1, U, hU, J, eW, eS, hgeom.1, hB, hDU, hall.1, fun _ ↦ Iff.rfl⟩
+  · intro bad hcov
+    refine Exists.elim hcov (fun L hm ↦ ?_)
+    refine hm.elim (fun m ho ↦ ?_)
+    refine ho.elim (fun Oγ hγ ↦ ?_)
+    refine hγ.elim (fun γ hg ↦ ?_)
+    exact (hall.2 bad L m Oγ hg.1 γ hg.2.1 hg.2.2.1 hg.2.2.2).1
+
 end CriticalEmbedding.Stress
