@@ -354,6 +354,100 @@ private theorem finite_linear_rows_jet_bound
     _ ≤ ∑ i, K * R i := Finset.sum_le_sum fun i _ => hi i
     _ = K * ∑ i, R i := (Finset.mul_sum ..).symm
 
+section FixedShapeOperators
+
+set_option backward.isDefEq.respectTransparency false
+
+variable {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+
+private abbrev shapeReadEntries (d : ℕ) := EuclideanSpace ℝ (Fin d × Fin d)
+private abbrev shapeReadForm (d : ℕ) := E d →L[ℝ] E d →L[ℝ] ℝ
+
+private local instance readDualSemi (d : ℕ) : SeminormedAddCommGroup (E d →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup
+    (σ₁₂ := RingHom.id ℝ) (E := E d) (F := ℝ)
+private local instance readFormSemi (d : ℕ) : SeminormedAddCommGroup (shapeReadForm d) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup
+    (σ₁₂ := RingHom.id ℝ) (E := E d) (F := E d →L[ℝ] ℝ)
+private local instance readColumnsSemi (d k : ℕ) :
+    SeminormedAddCommGroup (E k →L[ℝ] shapeReadEntries d) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup
+    (σ₁₂ := RingHom.id ℝ) (E := E k) (F := shapeReadEntries d)
+private local instance readInsertSemi (d k : ℕ) :
+    SeminormedAddCommGroup (shapeReadForm d →L[ℝ] E k →L[ℝ] shapeReadEntries d) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup
+    (σ₁₂ := RingHom.id ℝ) (E := shapeReadForm d) (F := E k →L[ℝ] shapeReadEntries d)
+private local instance readFinalSemi (d k : ℕ) :
+    SeminormedAddCommGroup (shapeReadForm d →L[ℝ] S →L[ℝ] E k) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup
+    (σ₁₂ := RingHom.id ℝ) (E := shapeReadForm d) (F := S →L[ℝ] E k)
+private local instance readPostSemi (d k : ℕ) :
+    SeminormedAddCommGroup ((E k →L[ℝ] shapeReadEntries d) →L[ℝ] S →L[ℝ] E k) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup
+    (σ₁₂ := RingHom.id ℝ) (E := E k →L[ℝ] shapeReadEntries d) (F := S →L[ℝ] E k)
+
+private theorem exists_shape_adjoint_reader (q : ℕ) (Jj : S →L[ℝ] shapeReadEntries n) :
+    ∃ P : (E q →L[ℝ] shapeReadEntries n) →L[ℝ] (S →L[ℝ] E q),
+      (∀ A, P A = A.adjoint.comp Jj) ∧ ‖P‖ ≤ ‖Jj‖ := by
+  let adj : (E q →L[ℝ] shapeReadEntries n) →L[ℝ] (shapeReadEntries n →L[ℝ] E q) :=
+    (ContinuousLinearMap.adjoint (𝕜 := ℝ) (E := E q)
+      (F := shapeReadEntries n)).toLinearIsometry.toContinuousLinearMap
+  let P := (ContinuousLinearMap.precomp (E q) Jj).comp adj
+  refine ⟨P, fun _ => rfl, ?_⟩
+  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+  intro A
+  change ‖A.adjoint.comp Jj‖ ≤ ‖Jj‖ * ‖A‖
+  calc
+    _ ≤ ‖A.adjoint‖ * ‖Jj‖ := ContinuousLinearMap.opNorm_comp_le _ _
+    _ = _ := by rw [ContinuousLinearMap.adjoint.norm_map, mul_comm]
+
+private theorem exists_shape_entry_insertion (n q : ℕ) :
+    ∃ L : Fin q → shapeReadForm n →L[ℝ] (E q →L[ℝ] shapeReadEntries n),
+      (∀ i W v, L i W v = (v i) • bilinearEntries n W) ∧
+      ∀ i, ‖L i‖ ≤ Real.sqrt (n : ℝ) := by
+  let coord : Fin q → E q →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin q => ℝ)
+  let ins (i : Fin q) := ContinuousLinearMap.smulRightL ℝ (E q) (shapeReadEntries n) (coord i)
+  let L (i : Fin q) := (ins i).comp (bilinearEntries n)
+  refine ⟨L, fun _ _ _ => rfl, ?_⟩
+  intro i
+  apply ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _)
+  intro W
+  apply ContinuousLinearMap.opNorm_le_bound _
+    (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg W))
+  intro v
+  change ‖(v i) • (bilinearEntries n W)‖ ≤ (Real.sqrt (n : ℝ) * ‖W‖) * ‖v‖
+  rw [norm_smul]
+  exact (mul_le_mul (PiLp.norm_apply_le v i) (NewBatch09.norm_bilinearEntries_le n W)
+    (norm_nonneg _) (norm_nonneg _)).trans_eq (mul_comm _ _)
+
+private theorem exists_priced_shape_row_operators (q : ℕ) (Jj : S →L[ℝ] shapeReadEntries n) :
+    ∃ T : Fin q → shapeReadForm n →L[ℝ] (S →L[ℝ] E q),
+      (∀ i, ‖T i‖ ≤ 1 + ‖Jj‖ * Real.sqrt (n : ℝ)) ∧
+      ∀ (A : E q →L[ℝ] shapeReadEntries n) (W : Fin q → shapeReadForm n),
+        (∀ v : E q, A v = ∑ i, (v i) • bilinearEntries n (W i)) →
+        A.adjoint.comp Jj = ∑ i, T i (W i) := by
+  classical
+  obtain ⟨P, hPeval, hP⟩ := exists_shape_adjoint_reader (n := n) q Jj
+  obtain ⟨L, hLeval, hL⟩ := exists_shape_entry_insertion n q
+  refine ⟨fun i => P.comp (L i), ?_, ?_⟩
+  · intro i
+    calc
+      _ ≤ ‖P‖ * ‖L i‖ := ContinuousLinearMap.opNorm_comp_le _ _
+      _ ≤ ‖Jj‖ * Real.sqrt (n : ℝ) :=
+        mul_le_mul hP (hL i) (norm_nonneg _) (norm_nonneg _)
+      _ ≤ _ := le_add_of_nonneg_left zero_le_one
+  · intro A W hA
+    have hcols : A = ∑ i, L i (W i) := by
+      apply ContinuousLinearMap.ext
+      intro v
+      rw [hA v, _root_.sum_apply]
+      exact Finset.sum_congr rfl (fun i _ => (hLeval i (W i) v).symm)
+    calc
+      A.adjoint.comp Jj = P A := (hPeval A).symm
+      _ = P (∑ i, L i (W i)) := congrArg P hcols
+      _ = ∑ i, (P.comp (L i)) (W i) := by
+        simp only [map_sum, ContinuousLinearMap.comp_apply]
+
 theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
     {n : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) :
@@ -375,82 +469,28 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
         ContDiffOn ℝ r B Ω ∧ ∀ y ∈ Ω,
           b^(r-1) * ‖iteratedFDeriv ℝ r B y‖ ≤ K * ∑ i, R i := by
   classical
-  let Entries := EuclideanSpace ℝ (Fin n × Fin n)
-  let Form := E n →L[ℝ] E n →L[ℝ] ℝ
-  let : SeminormedAddCommGroup (E n →L[ℝ] ℝ) :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-      (σ₁₂ := RingHom.id ℝ) (E := E n) (F := ℝ)
-  let : SeminormedAddCommGroup Form :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-      (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)
   let Jj := actualStressMatrixReading j
   let K := 1 + ‖Jj‖ * Real.sqrt (n : ℝ)
   have hK : 0 < K := add_pos_of_pos_of_nonneg zero_lt_one
     (mul_nonneg (norm_nonneg Jj) (Real.sqrt_nonneg _))
   refine ⟨K, hK, ?_⟩
   intro q N r b μ _hr hb Ω hΩ F frame strength B hshape U R hrow hR
-  let : SeminormedAddCommGroup (E q →L[ℝ] Entries) :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-      (σ₁₂ := RingHom.id ℝ) (E := E q) (F := Entries)
-  let : SeminormedAddCommGroup (Form →L[ℝ] E q →L[ℝ] Entries) :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-      (σ₁₂ := RingHom.id ℝ) (E := Form) (F := E q →L[ℝ] Entries)
-  let : SeminormedAddCommGroup (Form →L[ℝ] S →L[ℝ] E q) :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-      (σ₁₂ := RingHom.id ℝ) (E := Form) (F := S →L[ℝ] E q)
   let row (i : Fin q) := normalizedNormalShapeRow μ F (U i)
-  let adjLin : (E q →L[ℝ] Entries) →ₗ[ℝ] (Entries →L[ℝ] E q) :=
-    { toFun := fun A => A.adjoint
-      map_add' := fun A D => ContinuousLinearMap.adjoint.map_add A D
-      map_smul' := fun c A => by
-        simpa using (map_smulₛₗ (ContinuousLinearMap.adjoint
-          (𝕜 := ℝ) (E := E q) (F := Entries)) c A) }
-  let P : (E q →L[ℝ] Entries) →L[ℝ] (S →L[ℝ] E q) :=
-    (ContinuousLinearMap.precomp (E q) Jj).comp adjLin.toContinuousLinearMap
-  have hP : ‖P‖ ≤ ‖Jj‖ := by
-    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
-    intro A
-    change ‖A.adjoint.comp Jj‖ ≤ ‖Jj‖ * ‖A‖
-    calc
-      _ ≤ ‖A.adjoint‖ * ‖Jj‖ := ContinuousLinearMap.opNorm_comp_le _ _
-      _ = _ := by rw [ContinuousLinearMap.adjoint.norm_map, mul_comm]
-  let coord : Fin q → E q →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin q => ℝ)
-  let ins (i : Fin q) := ContinuousLinearMap.smulRightL ℝ (E q) Entries (coord i)
-  let L (i : Fin q) := (ins i).comp (bilinearEntries n)
-  have hL (i : Fin q) : ‖L i‖ ≤ Real.sqrt (n : ℝ) := by
-    apply ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _)
-    intro W
-    apply ContinuousLinearMap.opNorm_le_bound _
-      (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg W))
-    intro v
-    change ‖(v i) • (bilinearEntries n W)‖ ≤ (Real.sqrt (n : ℝ) * ‖W‖) * ‖v‖
-    rw [norm_smul]
-    exact (mul_le_mul (PiLp.norm_apply_le v i) (NewBatch09.norm_bilinearEntries_le n W)
-      (norm_nonneg _) (norm_nonneg _)).trans_eq (mul_comm _ _)
-  let T (i : Fin q) : Form →L[ℝ] (S →L[ℝ] E q) := P.comp (L i)
-  let g (i : Fin q) (x : E n) := T i (row i x)
-  have hT (i : Fin q) : ‖T i‖ ≤ K := by
-    calc
-      _ ≤ ‖P‖ * ‖L i‖ := ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ ‖Jj‖ * Real.sqrt (n : ℝ) :=
-        mul_le_mul hP (hL i) (norm_nonneg _) (norm_nonneg _)
-      _ ≤ _ := by dsimp only [K]; exact le_add_of_nonneg_left zero_le_one
-  have hentry (x : E n) : normalRowEntryMap μ F U x = ∑ i, L i (row i x) := by
-    apply ContinuousLinearMap.ext
-    intro e
-    rw [normalRowEntryMap_apply, map_sum, _root_.sum_apply]
-    apply Finset.sum_congr rfl
-    intro i _
-    exact (bilinearEntries n).map_smul (e i) (normalizedNormalShapeRow μ F (U i) x)
-  have hsum : Set.EqOn B (fun x => ∑ i, g i x) Ω := by
+  obtain ⟨T, hT, hrepr⟩ := exists_priced_shape_row_operators (n := n) q Jj
+  have hsum : Set.EqOn B (fun x => ∑ i, T i (row i x)) Ω := by
     intro y hy
     calc
-      B y = P (normalRowEntryMap μ F U y) :=
+      B y = (normalRowEntryMap μ F U y).adjoint.comp Jj :=
         actualShapeMap_eq_adjoint_entry_map j μ F frame strength B y (hshape y hy)
-      _ = P (∑ i, L i (row i y)) := congrArg P (hentry y)
-      _ = ∑ i, g i y := by
-        change P (∑ i, L i (row i y)) = ∑ i, P (L i (row i y))
-        rw [map_sum]
+      _ = ∑ i, T i (row i y) := by
+        apply hrepr (normalRowEntryMap μ F U y) (fun i => row i y)
+        intro v
+        rw [normalRowEntryMap_apply, map_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        exact (bilinearEntries n).map_smul (v i) (row i y)
   exact finite_linear_rows_jet_bound (r := r) (K := K) hΩ hb B T row R hsum hT hrow hR
+
+end FixedShapeOperators
 
 end CriticalEmbedding.ThirdBatch09

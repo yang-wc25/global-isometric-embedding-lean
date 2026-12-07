@@ -93,6 +93,7 @@ private theorem transportedRow_budget_of_eqOn
   rw [((heq.eventuallyEq_of_mem (hO.mem_nhds hx)).iteratedFDeriv ℝ j).eq_of_nhds]
   exact bsum.2.2 j hj x hx
 
+set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in
 theorem normalizedNormalShapeRow_transport_jetBudget
     (J : ℕ) (σ : {r : ℝ // 0 < r}) (O : Set X) (hO : IsOpen O)
@@ -108,7 +109,9 @@ theorem normalizedNormalShapeRow_transport_jetBudget
     JetBudget J σ O O
       (NewBatch09.normalizedNormalShapeRow μ (f + μ • u) (ShapeResponse.transportedColumn f u μ ν))
       (Rold + 2 ^ J * Q * Hf + 2 ^ J * (V + Q) * Hu) := by
-  exact transportedRow_budget_of_eqOn J σ O hO μ hμ hμ₁
+  exact transportedRow_budget_of_eqOn
+    (D := X) (V₀ := Y) (H := X →L[ℝ] X →L[ℝ] Y) (G := X →L[ℝ] X →L[ℝ] ℝ)
+    J σ O hO μ hμ hμ₁
     (NewBatch09.normalHessianPair («X» := X) (H := Y))
     (NewBatch09.norm_normalHessianPair_le_one («X» := X) (H := Y))
     ν (NormalColumns.actualColumnResponse f u μ ν) (ShapeResponse.transportedColumn f u μ ν)
