@@ -143,6 +143,76 @@ the raw parameter. A real crossing of its central fiber gives the full
 Haar sampling estimate for the actual ratio of all nearby full shapes.
 The comparison of the central time derivatives is proved using the
 physical two-plane transition law. -/
+theorem smooth_joint_native_haar_of_physical_crossing
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
+    (C : A → S →L[ℝ] N) (D : A → V →L[ℝ] S →L[ℝ] N) (p₀ : A)
+    (hon : Function.Surjective (C p₀)) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    [FiniteDimensional ℝ Z] [MeasurableSpace Z] [BorelSpace Z] (m : Measure Z) [m.IsAddHaarMeasure]
+    (ξ : A × Z → StrongDual ℝ V) (Ψ : P → Z) (x : ℝ → P) (t₀ : ℝ)
+    (hx : DifferentiableAt ℝ x t₀) (hΨ : DifferentiableAt ℝ Ψ (x t₀))
+    (hshape : ∀ᶠ y in 𝓝 (p₀,Ψ (x t₀)),
+      ContDiffAt ℝ ∞ (fun y : A × Z => C y.1) y ∧ ContDiffAt ℝ ∞ (fun y : A × Z => D y.1) y ∧
+      ContDiffAt ℝ ∞ ξ y ∧ finrank ℝ (mixedStressPencil j (C y.1) (ξ y)).ker = 2)
+    (b : ℝ → Fin 2 → StrongDual ℝ V) (Q : ℝ → Fin 2 → S) (H : ℝ → Matrix ι ι ℂ)
+    (trace : NativePhysicalCrossingTrace j metric e (C p₀) (D p₀) (fun t => ξ (p₀,Ψ (x t))) b Q H t₀) :
+    ∃ b' : A × Z → Fin 2 → StrongDual ℝ V, ∃ Q' : A × Z → Fin 2 → S, ∃ H' : A × Z → Matrix ι ι ℂ,
+    ∃ U : Set (A × Z),
+      let o := (p₀,Ψ (x t₀))
+      let rate := fun y : A × Z => nativePhysicalRatio j metric e (C y.1) (D y.1) (ξ y) (b' y) (Q' y) (H' y)
+      IsOpen U ∧ o ∈ U ∧ b' o = b t₀ ∧ Q' o = Q t₀ ∧ H' o = H t₀ ∧
+      (∀ y ∈ U, let cols := nativePhysicalPair j metric e (C y.1) (D y.1) (ξ y) (b' y) (Q' y)
+        (∀ i, mixedStressPencil j (C y.1) (ξ y) (b' y i) = 0) ∧
+        (∀ i, Q' y i ∈ (C y.1).ker ∧ ∀ v, mixedStressCovector j (ξ y) v (Q' y i) = 0) ∧
+        (H' y).transpose = H' y ∧ H' y * cols.1 = cols.2 ∧ (phaseImaginaryWeight (H' y)).PosDef ∧
+        phaseCompatibilityMatrix cols.1 cols.2 = 0 ∧ (phaseRowGram cols.1 cols.2).PosDef ∧ ContDiffAt ℝ ∞ rate y) ∧
+      0 < fderiv ℝ rate o (0,fderiv ℝ Ψ (x t₀) (deriv x t₀)) ∧
+      (∀ K : Set Z, IsCompact K → NativeHaarSampling m rate p₀ (Ψ (x t₀)) U K) ∧
+      (∀ i, ContDiffOn ℝ ∞ (fun y => b' y i) U) ∧
+      (∀ i, ContDiffOn ℝ ∞ (fun y => Q' y i) U) ∧ ContDiffOn ℝ ∞ H' U := by
+  let c := fun t => (p₀,Ψ (x t))
+  let o := c t₀
+  have hco : ContinuousAt c t₀ := continuousAt_const.prodMk (hΨ.continuousAt.comp hx.continuousAt)
+  obtain ⟨hcont,hpos,htrace⟩ := trace
+  obtain ⟨_,hR₀,hQ₀,hseed⟩ := htrace.self_of_nhds
+  obtain ⟨b',Q',H',hb',hQ',hH',k,hk,hgood⟩ := exists_smooth_anchored_native_shape_spectrum j metric hm e
+    (fun y : A × Z => C y.1) (fun y : A × Z => D y.1) ξ o hon
+    (hshape.mono fun _ h => ⟨h.1,h.2.1,h.2.2.1⟩) (hshape.mono fun _ h => h.2.2.2)
+    (b t₀) (Q t₀) (H t₀) hR₀ hQ₀ hseed
+  let rate := fun y : A × Z => nativePhysicalRatio j metric e (C y.1) (D y.1) (ξ y) (b' y) (Q' y) (H' y)
+  have hcc (i : Fin 2) := (hgood.self_of_nhds.1 i)
+  have ht := hco.tendsto.eventually hgood
+  have hn := htrace.and ht
+  have hcomp := actual_ordinary_curve_ratio_deriv_eq j metric (C p₀) (D p₀) e hon hdim
+    (ξ ∘ c) b (b' ∘ c) Q (Q' ∘ c) H (H' ∘ c) t₀ hb' hQ'
+    (fun i => ⟨(hcont i).1,(hcc i).1.continuousAt.comp hco,(hcont i).2,(hcc i).2.continuousAt.comp hco⟩)
+    (hn.mono fun t h => ⟨h.1.1,fun i => ⟨h.1.2.1 i,h.2.2.1 i⟩,h.1.2.2.1,h.2.2.2.1⟩)
+    ⟨hseed.2.2.1,by
+      filter_upwards [hn] with t h
+      obtain ⟨_,_,_,hΩ,hi,_,hs,hF,hp⟩ := h.1
+      obtain ⟨_,_,_,_,hs',hF',hp',hΩ',_⟩ := h.2
+      exact ⟨hΩ,hi,hΩ',hs,hF,hp,hs',hF',hp'⟩⟩
+  have hsame : (fun t => rate (c t)) =ᶠ[𝓝 t₀]
+      (fun t => nativePhysicalRatio j metric e (C p₀) (D p₀) (ξ (c t)) (b t) (Q t) (H t)) := hcomp.1
+  obtain ⟨U,hU,hopen,ho⟩ := mem_nhds_iff.mp hgood
+  have hr (y : A × Z) (hy : y ∈ U) : ContDiffAt ℝ ∞ rate y :=
+    (hU hy).2.2.2.2.2.2.2.2.2.2.2.2
+  refine ⟨b',Q',H',U,hopen,ho,hb',hQ',hH',?_,?_,?_,?_,?_,?_⟩
+  · intro y hy
+    obtain ⟨_,hb,hQ,_,hs,hF,hp,hΩ,hG,_⟩ := hU hy
+    exact ⟨hb,hQ,hs,hF,hp,hΩ,hG,hr y hy⟩
+  · exact native_spectral_partial_positive rate p₀ Ψ x t₀ _ hx hΨ ((hr o ho).differentiableAt (by simp)) hsame hpos
+  · intro K hK
+    exact native_haar_sampling_of_physical_curve m rate p₀ Ψ x t₀ _ hx hΨ ((hr o ho).of_le (by simp)) hsame hpos hopen ho hK
+  · intro i y hy
+    exact ((hU hy).1 i).1.contDiffWithinAt
+  · intro i y hy
+    exact ((hU hy).1 i).2.contDiffWithinAt
+  · intro y hy
+    exact (hU hy).2.2.2.1.contDiffWithinAt
+
+/-- Retain the original public conclusion by forgetting only the extra
+smoothness fields of these same selected families. -/
 theorem joint_native_haar_of_physical_crossing
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
@@ -168,40 +238,10 @@ theorem joint_native_haar_of_physical_crossing
         phaseCompatibilityMatrix cols.1 cols.2 = 0 ∧ (phaseRowGram cols.1 cols.2).PosDef ∧ ContDiffAt ℝ ∞ rate y) ∧
       0 < fderiv ℝ rate o (0,fderiv ℝ Ψ (x t₀) (deriv x t₀)) ∧
       ∀ K : Set Z, IsCompact K → NativeHaarSampling m rate p₀ (Ψ (x t₀)) U K := by
-  let c := fun t => (p₀,Ψ (x t))
-  let o := c t₀
-  have hco : ContinuousAt c t₀ := continuousAt_const.prodMk (hΨ.continuousAt.comp hx.continuousAt)
-  obtain ⟨hcont,hpos,htrace⟩ := trace
-  obtain ⟨_,hR₀,hQ₀,hseed⟩ := htrace.self_of_nhds
-  obtain ⟨b',Q',H',hb',hQ',hH',k,hk,hgood⟩ := exists_anchored_native_shape_spectrum j metric hm e
-    (fun y : A × Z => C y.1) (fun y : A × Z => D y.1) ξ o hon
-    (hshape.mono fun _ h => ⟨h.1,h.2.1,h.2.2.1⟩) (hshape.mono fun _ h => h.2.2.2)
-    (b t₀) (Q t₀) (H t₀) hR₀ hQ₀ hseed
-  let rate := fun y : A × Z => nativePhysicalRatio j metric e (C y.1) (D y.1) (ξ y) (b' y) (Q' y) (H' y)
-  have hcc (i : Fin 2) := (hgood.self_of_nhds.1 i)
-  have ht := hco.tendsto.eventually hgood
-  have hn := htrace.and ht
-  have hcomp := actual_ordinary_curve_ratio_deriv_eq j metric (C p₀) (D p₀) e hon hdim
-    (ξ ∘ c) b (b' ∘ c) Q (Q' ∘ c) H (H' ∘ c) t₀ hb' hQ'
-    (fun i => ⟨(hcont i).1,(hcc i).1.comp hco,(hcont i).2,(hcc i).2.comp hco⟩)
-    (hn.mono fun t h => ⟨h.1.1,fun i => ⟨h.1.2.1 i,h.2.2.1 i⟩,h.1.2.2.1,h.2.2.2.1⟩)
-    ⟨hseed.2.2.1,by
-      filter_upwards [hn] with t h
-      obtain ⟨_,_,_,hΩ,hi,_,hs,hF,hp⟩ := h.1
-      obtain ⟨_,_,_,_,hs',hF',hp',hΩ',_⟩ := h.2
-      exact ⟨hΩ,hi,hΩ',hs,hF,hp,hs',hF',hp'⟩⟩
-  have hsame : (fun t => rate (c t)) =ᶠ[𝓝 t₀]
-      (fun t => nativePhysicalRatio j metric e (C p₀) (D p₀) (ξ (c t)) (b t) (Q t) (H t)) := hcomp.1
-  obtain ⟨U,hU,hopen,ho⟩ := mem_nhds_iff.mp hgood
-  have hr (y : A × Z) (hy : y ∈ U) : ContDiffAt ℝ ∞ rate y :=
-    (hU hy).2.2.2.2.2.2.2.2.2.2.2.2
-  refine ⟨b',Q',H',U,hopen,ho,hb',hQ',hH',?_,?_,?_⟩
-  · intro y hy
-    obtain ⟨_,hb,hQ,_,hs,hF,hp,hΩ,hG,_⟩ := hU hy
-    exact ⟨hb,hQ,hs,hF,hp,hΩ,hG,hr y hy⟩
-  · exact native_spectral_partial_positive rate p₀ Ψ x t₀ _ hx hΨ ((hr o ho).differentiableAt (by simp)) hsame hpos
-  · intro K hK
-    exact native_haar_sampling_of_physical_curve m rate p₀ Ψ x t₀ _ hx hΨ ((hr o ho).of_le (by simp)) hsame hpos hopen ho hK
+  obtain ⟨b',Q',H',U,hU,ho,hb,hQ,hH,hworks,hslope,hhaar,_,_,_⟩ :=
+    smooth_joint_native_haar_of_physical_crossing j metric hm e C D p₀ hon hdim m
+      ξ Ψ x t₀ hx hΨ hshape b Q H trace
+  exact ⟨b',Q',H',U,hU,ho,hb,hQ,hH,hworks,hslope,hhaar⟩
 
 end CriticalEmbedding.SignedPencils.P04
 
@@ -209,3 +249,5 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.ambient_spectral_direction_native_haar
 
 #print axioms CriticalEmbedding.SignedPencils.P04.joint_native_haar_of_physical_crossing
+
+#print axioms CriticalEmbedding.SignedPencils.P04.smooth_joint_native_haar_of_physical_crossing

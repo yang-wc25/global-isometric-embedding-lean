@@ -88,6 +88,13 @@ structure NativeMarkedCell (r : ℕ) (A P V S N ι : Type*) [NormedAddCommGroup 
   constant : ℝ
   cutoff : ℕ
 
+/-- The actual two kernel frames, Hessian and angular map are smooth
+on this cell's original joint material and angular guard. -/
+def NativeMarkedCell.smoothOnGuard {r : ℕ} (c : NativeMarkedCell r A P V S N ι) : Prop :=
+  (∀ i, ContDiffOn ℝ ∞ (fun w => c.right w i) c.guard) ∧
+  (∀ i, ContDiffOn ℝ ∞ (fun w => c.left w i) c.guard) ∧
+  ContDiffOn ℝ ∞ c.hessian c.guard ∧ ContDiffOn ℝ ∞ c.angle c.guard
+
 /-- The measure estimate and the Gaussian correction evaluate the very
 same continued point and same two physical frames in this cell. -/
 def NativeMarkedCell.works {r : ℕ} (c : NativeMarkedCell r A P V S N ι)
@@ -111,7 +118,7 @@ def NativeMarkedCell.works {r : ℕ} (c : NativeMarkedCell r A P V S N ι)
       ∀ y ∈ c.angleDomain, (finrank ℝ (mixedStressPencil j t.1.2.1 (s.chart (1,y))).ker = 2 ∧ c.inverse y = t.2) ↔ c.angle t = y) ∧
     NativeFiberSampling μ rate v (c.sectionPoint v) c.guard L c.scale c.constant c.cutoff
 
-theorem exists_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
+theorem exists_smooth_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
     (C₀ : Shape) (D₀ : Jet) (s : NativeCubicCenter r j metric e C₀ D₀ P K κ)
@@ -119,13 +126,13 @@ theorem exists_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
     (x : A) (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
     (μ : ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ d, (μ d).IsAddHaarMeasure)
     (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
-    ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.scale ∧ 0 < c.constant ∧ IsOpen c.guard ∧
+    ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.scale ∧ 0 < c.constant ∧ IsOpen c.guard ∧ c.smoothOnGuard ∧
       ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Metric.ball (x,(C₀,D₀)) δ, c.works j metric e s (μ c.d) (L c.d) v := by
   obtain ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,_,_,hU,_,hW,_,_,_,_,hψ,_,hpts,h⟩ :=
-    exists_native_full_jet_gaussian_sampling hr j metric hm e C₀ D₀ s.onto hdim s.chart s.slice s.stress s.sign
+    exists_smooth_native_full_jet_gaussian_sampling hr j metric hm e C₀ D₀ s.onto hdim s.chart s.slice s.stress s.sign
       s.positive s.corank s.normal (s.right 0) (s.right 1) s.target s.readings g x base hbase
   let o : Raw := (x,(C₀,D₀))
-  obtain ⟨b,Q,H,z,G,ρ,hρ,hG,_,hsub,hz,hsample,hH,hmarks⟩ := h (μ d) (haar d)
+  obtain ⟨b,Q,H,z,G,ρ,hρ,hG,_,hsub,hz,hsample,hbSmooth,hQSmooth,hHSmooth,hH,hmarks⟩ := h (μ d) (haar d)
   obtain ⟨Op,Wb,a₀,C,n,ho,hp,hw,hb,ha,hC,hs⟩ := hH (L d) (hL d)
   let c : NativeMarkedCell r A P V S N ι := ⟨d,Ψ,ψ,z,G,E,b,Q,H,q,a₀,C,n⟩
   have marks (v : Raw) (hv : v ∈ Metric.ball o ρ) :=
@@ -139,11 +146,28 @@ theorem exists_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
   have hnb : ∀ᶠ v : Raw in 𝓝 o, v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb :=
     (Metric.ball_mem_nhds o hρ).and ((ho.mem_nhds hp).and (hreg.continuousAt.eventually (hw.mem_nhds (hz.symm ▸ hb))))
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hnb
-  refine ⟨c,ha,hC,hG,δ,hδ,?_⟩
+  have hsmooth : c.smoothOnGuard := ⟨hbSmooth,hQSmooth,hHSmooth,hψ.mono hsub⟩
+  refine ⟨c,ha,hC,hG,hsmooth,δ,hδ,?_⟩
   intro v hv
   obtain ⟨hρv,hop,hzv⟩ := hball hv
   obtain ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss⟩ := marks v hρv
   exact ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss,hψ.contDiffAt ((hU.prod hW).mem_nhds (hsub hGv)),hsample,fun t ht => hpts t.1 (hsub ht).1 t.2 (hsub ht).2,hs v hop (z v) hzv⟩
+
+/-- The original cell statement is the projection of the same smooth
+cell, with all source and measure fields unchanged. -/
+theorem exists_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (C₀ : Shape) (D₀ : Jet) (s : NativeCubicCenter r j metric e C₀ D₀ P K κ)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (x : A) (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ d, (μ d).IsAddHaarMeasure)
+    (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
+    ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.scale ∧ 0 < c.constant ∧ IsOpen c.guard ∧
+      ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Metric.ball (x,(C₀,D₀)) δ, c.works j metric e s (μ c.d) (L c.d) v := by
+  obtain ⟨c,hscale,hconstant,hguard,_,δ,hδ,hworks⟩ :=
+    exists_smooth_native_marked_cell hr j metric hm e hdim C₀ D₀ s g x base hbase μ haar L hL
+  exact ⟨c,hscale,hconstant,hguard,δ,hδ,hworks⟩
 
 theorem positive_floor_on_finset {T : Type*} (f : T → ℝ) (hf : ∀ t, 0 < f t) (s : Finset T) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ s, δ ≤ f t := by
@@ -162,7 +186,7 @@ theorem positive_floor_on_finset {T : Type*} (f : T → ℝ) (hf : ∀ t, 0 < f 
 closed tolerance for the material coordinate and both operator norms.
 Each nominated source retains its measure, support and Gaussian Hessian.
 The same tolerance is also a lower bound on the scale cap of every Haar source. -/
-theorem compact_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
+theorem compact_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
     (B : Set A) (hB : IsCompact B) (C₀ : A → Shape) (D₀ : A → Jet)
@@ -177,12 +201,12 @@ theorem compact_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
     ∃ centers : Finset B, ∃ c : (i : centers) → NativeMarkedCell r A (P₁ i.val) V S N ι,
     ∃ U : centers → Set B, ∃ ρ : ℝ, 0 < ρ ∧ (∀ z : B, ∃ i, z ∈ U i) ∧
       ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
-      ∀ z ∈ U i, ∀ p : A, dist p (z:A) ≤ ρ → ∀ C : Shape, ‖C-C₀ z‖ ≤ ρ → ∀ D : Jet, ‖D-D₀ z‖ ≤ ρ →
+      (c i).smoothOnGuard ∧ ∀ z ∈ U i, ∀ p : A, dist p (z:A) ≤ ρ → ∀ C : Shape, ‖C-C₀ z‖ ≤ ρ → ∀ D : Jet, ‖D-D₀ z‖ ≤ ρ →
         (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,D)) := by
   classical
   letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
-  choose c hc hconst hguard δ hδ hwork using fun x : B =>
-    exists_native_marked_cell hr j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val base hbase (μ x) (haar x) (L x) (hL x)
+  choose c hc hconst hguard hsmooth δ hδ hwork using fun x : B =>
+    exists_smooth_native_marked_cell hr j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val base hbase (μ x) (haar x) (L x) (hL x)
   let nom := fun x : B => ((x:A),(C₀ x,D₀ x))
   have hnom : Continuous nom := continuous_subtype_val.prodMk
     ((continuousOn_iff_continuous_restrict.mp hC).prodMk (continuousOn_iff_continuous_restrict.mp hD))
@@ -200,7 +224,7 @@ theorem compact_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
     exact ⟨⟨x,hxt⟩,hw⟩
   · intro i
     have hi := hfloor i.val i.property
-    refine ⟨hopen _,hx _,hi.trans (min_le_right _ _),hconst _,hguard _,?_⟩
+    refine ⟨hopen _,hx _,hi.trans (min_le_right _ _),hconst _,hguard _,hsmooth _,?_⟩
     intro z hz p hp C hC' D hD'
     apply hwork i.val
     apply Metric.mem_ball.mpr
@@ -211,7 +235,37 @@ theorem compact_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
     have hsmall : ρ ≤ δ i.val / 2 := hi.trans (min_le_left _ _)
     exact (dist_triangle (p,(C,D)) (nom z) (nom i.val)).trans_lt (by linarith)
 
+/-- Forgetting the smoothness field retains precisely the nominated
+finite family and its common material and operator tolerances. -/
+theorem compact_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (B : Set A) (hB : IsCompact B) (C₀ : A → Shape) (D₀ : A → Jet)
+    (hC : ContinuousOn C₀ B) (hD : ContinuousOn D₀ B)
+    {P₁ K₁ : B → Type*} [∀ x, NormedAddCommGroup (P₁ x)] [∀ x, NormedSpace ℝ (P₁ x)] [∀ x, FiniteDimensional ℝ (P₁ x)]
+    [∀ x, NormedAddCommGroup (K₁ x)] [∀ x, NormedSpace ℝ (K₁ x)] [∀ x, FiniteDimensional ℝ (K₁ x)]
+    (s : ∀ x : B, NativeCubicCenter r j metric e (C₀ x) (D₀ x) (P₁ x) (K₁ x) κ)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : B → ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ x d, (μ x d).IsAddHaarMeasure)
+    (L : B → ∀ d, Set (NativeMarkSource r d)) (hL : ∀ x d, IsCompact (L x d)) :
+    ∃ centers : Finset B, ∃ c : (i : centers) → NativeMarkedCell r A (P₁ i.val) V S N ι,
+    ∃ U : centers → Set B, ∃ ρ : ℝ, 0 < ρ ∧ (∀ z : B, ∃ i, z ∈ U i) ∧
+      ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
+      ∀ z ∈ U i, ∀ p : A, dist p (z:A) ≤ ρ → ∀ C : Shape, ‖C-C₀ z‖ ≤ ρ → ∀ D : Jet, ‖D-D₀ z‖ ≤ ρ →
+        (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,D)) := by
+  obtain ⟨centers,c,U,ρ,hρ,hcover,hcell⟩ :=
+    compact_smooth_native_full_jet_gaussian_sampling hr j metric hm e hdim B hB C₀ D₀ hC hD
+      s g base hbase μ haar L hL
+  refine ⟨centers,c,U,ρ,hρ,hcover,?_⟩
+  intro i
+  obtain ⟨hU,hi,hscale,hconstant,hguard,_,hworks⟩ := hcell i
+  exact ⟨hU,hi,hscale,hconstant,hguard,hworks⟩
+
 end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_native_marked_cell
 #print axioms CriticalEmbedding.SignedPencils.P04.compact_native_full_jet_gaussian_sampling
+
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_smooth_native_marked_cell
+#print axioms CriticalEmbedding.SignedPencils.P04.compact_smooth_native_full_jet_gaussian_sampling

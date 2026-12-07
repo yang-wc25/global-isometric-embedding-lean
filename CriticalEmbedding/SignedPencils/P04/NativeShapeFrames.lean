@@ -108,7 +108,19 @@ def nativePhysicalRatio (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[�
 /-- The simple compatible graph varies on the whole native chart,
 including changes of the full shape. Both physical speeds and their ratio
 are read from its positive Hessian and the full material jet. -/
-theorem exists_anchored_native_shape_spectrum (j : S ≃ₗ[ℝ] SymmetricSquare V)
+theorem realRowsOfChart_contDiffAt {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (b : Y → Fin 2 → W) (g : Y → ℂ) (y : Y)
+    (hb : ∀ i, ContDiffAt ℝ ∞ (fun x => b x i) y) (hg : ContDiffAt ℝ ∞ g y) (i : Fin 2) :
+    ContDiffAt ℝ ∞ (fun x => realRowsOfChart (b x) (g x) i) y := by
+  have hre := Complex.reCLM.contDiff.contDiffAt.comp y hg
+  have him := Complex.imCLM.contDiff.contDiffAt.comp y hg
+  fin_cases i
+  · exact ((contDiffAt_const.add hre).smul (hb 0)).add (him.smul (hb 1))
+  · exact (him.smul (hb 0)).add ((contDiffAt_const.sub hre).smul (hb 1))
+
+/-- The original anchored construction retains the smoothness of its
+actual right and left families, including the compatibility correction. -/
+theorem exists_smooth_anchored_native_shape_spectrum (j : S ≃ₗ[ℝ] SymmetricSquare V)
     (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
     (C : Y → S →L[ℝ] F) (D : Y → V →L[ℝ] S →L[ℝ] F) (ξ : Y → StrongDual ℝ V)
     (o : Y) (hon : Function.Surjective (C o))
@@ -125,7 +137,7 @@ theorem exists_anchored_native_shape_spectrum (j : S ≃ₗ[ℝ] SymmetricSquare
       r o = b ∧ l o = Q ∧ H o = H₀ ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ y in 𝓝 o,
       let pair := nativePhysicalPair j metric e (C y) (D y) (ξ y) (r y) (l y)
       let W := sqrtWeightedColumns (phaseImaginaryWeight (H y)) pair.1
-      (∀ i, ContinuousAt (fun z => r z i) y ∧ ContinuousAt (fun z => l z i) y) ∧
+      (∀ i, ContDiffAt ℝ ∞ (fun z => r z i) y ∧ ContDiffAt ℝ ∞ (fun z => l z i) y) ∧
         (∀ i, mixedStressPencil j (C y) (ξ y) (r y i) = 0) ∧
         (∀ i, l y i ∈ (C y).ker ∧ ∀ v, mixedStressCovector j (ξ y) v (l y i) = 0) ∧
         ContDiffAt ℝ ∞ H y ∧ (H y).transpose = H y ∧ H y * pair.1 = pair.2 ∧
@@ -157,14 +169,49 @@ theorem exists_anchored_native_shape_spectrum (j : S ≃ₗ[ℝ] SymmetricSquare
   refine ⟨r',l,H,by simp only [r',hg,realRowsOfChart_zero,hr],hl,hH,c,hc,?_⟩
   filter_upwards [hGeo,hphase] with y hG hP
   obtain ⟨hg',_,hHs,hHt,hHU,hpos,hΩ,hgram,heq,hp,hn,hR,_,_⟩ := hP
-  have hcR (i) := realRowsOfChart_continuousAt r g y (fun k => (hG.2.1 k).1.continuousAt) hg'.continuousAt i
+  have hcR (i) := realRowsOfChart_contDiffAt r g y (fun k => (hG.2.1 k).1) hg' i
   have hrK (i) : r' y i ∈ (mixedStressPencil j (C y) (ξ y)).ker :=
     realRowsOfChart_mem _ _ _ (fun k => hG.2.2.1 k) i
-  refine ⟨fun i => ⟨hcR i,(hG.2.1 i).2.continuousAt⟩,hrK,hG.2.2.2,hHs,hHt,?_,hpos,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨fun i => ⟨hcR i,(hG.2.1 i).2⟩,hrK,hG.2.2.2,hHs,hHt,?_,hpos,?_,?_,?_,?_,?_,?_⟩
   all_goals simp only [nativePhysicalRatio,tbl] <;> assumption
+
+/-- The continuous public interface is a projection of the same smooth
+families, with no second selection. -/
+theorem exists_anchored_native_shape_spectrum (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
+    (C : Y → S →L[ℝ] F) (D : Y → V →L[ℝ] S →L[ℝ] F) (ξ : Y → StrongDual ℝ V)
+    (o : Y) (hon : Function.Surjective (C o))
+    (hs : ∀ᶠ y in 𝓝 o, ContDiffAt ℝ ∞ C y ∧ ContDiffAt ℝ ∞ D y ∧ ContDiffAt ℝ ∞ ξ y)
+    (h₂ : ∀ᶠ y in 𝓝 o, finrank ℝ (mixedStressPencil j (C y) (ξ y)).ker = 2)
+    (b : Fin 2 → StrongDual ℝ V) (Q : Fin 2 → S) (H₀ : Matrix ι ι ℂ)
+    (hb : ∀ i, mixedStressPencil j (C o) (ξ o) (b i) = 0)
+    (hQ : ∀ i, Q i ∈ (C o).ker ∧ ∀ v, mixedStressCovector j (ξ o) v (Q i) = 0)
+    (hseed :
+      let T := nativePhysicalPair j metric e (C o) (D o) (ξ o) b Q
+      phaseCompatibilityMatrix T.1 T.2 = 0 ∧ (phaseRowGram T.1 T.2 0 1).im ≠ 0 ∧ (phaseRowGram T.1 T.2).PosDef ∧
+        H₀.transpose = H₀ ∧ H₀*T.1 = T.2 ∧ (phaseImaginaryWeight H₀).PosDef) :
+    ∃ r : Y → Fin 2 → StrongDual ℝ V, ∃ l : Y → Fin 2 → S, ∃ H : Y → Matrix ι ι ℂ,
+      r o = b ∧ l o = Q ∧ H o = H₀ ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ y in 𝓝 o,
+      let pair := nativePhysicalPair j metric e (C y) (D y) (ξ y) (r y) (l y)
+      let W := sqrtWeightedColumns (phaseImaginaryWeight (H y)) pair.1
+      (∀ i, ContinuousAt (fun z => r z i) y ∧ ContinuousAt (fun z => l z i) y) ∧
+        (∀ i, mixedStressPencil j (C y) (ξ y) (r y i) = 0) ∧
+        (∀ i, l y i ∈ (C y).ker ∧ ∀ v, mixedStressCovector j (ξ y) v (l y i) = 0) ∧
+        ContDiffAt ℝ ∞ H y ∧ (H y).transpose = H y ∧ H y * pair.1 = pair.2 ∧
+        (phaseImaginaryWeight (H y)).PosDef ∧ phaseCompatibilityMatrix pair.1 pair.2 = 0 ∧
+        (phaseRowGram pair.1 pair.2).PosDef ∧ twoColumnGram W = phaseRowGram pair.1 pair.2 ∧
+        c < spectralPlus (gramCross W) (gramDet W) ∧ c < |spectralMinus (gramCross W) (gramDet W)| ∧
+        ContDiffAt ℝ ∞ (fun z => nativePhysicalRatio j metric e (C z) (D z) (ξ z) (r z) (l z) (H z)) y := by
+  obtain ⟨r,l,H,hr,hl,hH,c,hc,hgood⟩ := exists_smooth_anchored_native_shape_spectrum
+    j metric hm e C D ξ o hon hs h₂ b Q H₀ hb hQ hseed
+  refine ⟨r,l,H,hr,hl,hH,c,hc,?_⟩
+  filter_upwards [hgood] with y hy
+  exact ⟨fun i => ⟨(hy.1 i).1.continuousAt,(hy.1 i).2.continuousAt⟩,hy.2⟩
 
 end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_frames_on_native_shape
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_anchored_native_shape_spectrum
+
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_smooth_anchored_native_shape_spectrum

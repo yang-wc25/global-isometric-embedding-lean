@@ -44,7 +44,7 @@ theorem NativePhysicalCrossingTrace.congr_angle
 neighborhood of actual tensors. The native angular right/left inverse
 is retained on all its domains. Every Gaussian in the radius uses the
 same positive Hessian as the Haar ratio on that source. -/
-theorem exists_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
+theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
     (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hon : Function.Surjective C₀)
@@ -86,6 +86,8 @@ theorem exists_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
           let rate := fun w : Raw × Z => nativePhysicalRatio j metric e w.1.2.1 w.1.2.2 (ξ w) (b w) (Q w) (H w)
           0 < ρ ∧ IsOpen G ∧ (v₀,z₀) ∈ G ∧ G ⊆ U ×ˢ W ∧ z v₀ = z₀ ∧
           (∀ w ∈ G, NativePhysicalSampleAt j metric e w.1.2.1 w.1.2.2 (ξ w) (b w) (Q w) (H w) ∧ ContDiffAt ℝ ∞ rate w) ∧
+          (∀ i, ContDiffOn ℝ ∞ (fun w => b w i) G) ∧
+          (∀ i, ContDiffOn ℝ ∞ (fun w => Q w i) G) ∧ ContDiffOn ℝ ∞ H G ∧
           (∀ support : Set Z, IsCompact support → NativeHaarSampling μ rate v₀ z₀ G support) ∧
           ∀ p : A, dist p p₀ ≤ ρ → ∀ C : S →L[ℝ] N, ‖C-C₀‖ ≤ ρ → ∀ D : V →L[ℝ] S →L[ℝ] N,
           ‖D-d₀‖ ≤ ρ →
@@ -171,17 +173,83 @@ theorem exists_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
   refine ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,hsiz,hzΦ,hU,hvU,hW,hzW,hWΦ,hE,hΦ.symm ▸ hxE,hψ,href,hpts,?_⟩
   intro μ hμ
   letI := hμ
-  obtain ⟨b',Q',H',z,G,ρ',hr,hG,hoG,hsub,hz₀,_,hphase,hHaar,hmarks⟩ :=
-    full_jet_native_sampling_reserve μ j metric hm e C₀ d₀ hon hdim p₀ Ψ x t₀
+  obtain ⟨b',Q',H',z,G,ρ',hr,hG,hoG,hsub,hz₀,_,hphase,hbSmooth,hQSmooth,hHSmooth,hHaar,hmarks⟩ :=
+    smooth_full_jet_native_sampling_reserve μ j metric hm e C₀ d₀ hon hdim p₀ Ψ x t₀
       (hx.differentiableAt (by simp)) hΨ.differentiableAt q ξ V' hoV hcenter (fun w hw => hξ w (hV' hw).1)
       (b ∘ y) (Q ∘ y) (H ∘ y) (trace.congr_angle hsame)
       (by rw [hsame.self_of_nhds]; exact hit)
-  refine ⟨b',Q',H',z,G,ρ',hr,hG,hbaseΨ ▸ hoG,(fun w hw => (hV' (hsub hw)).1),hz₀.trans hbaseΨ,hphase,hbaseΨ ▸ hHaar,?_⟩
+  refine ⟨b',Q',H',z,G,ρ',hr,hG,hbaseΨ ▸ hoG,(fun w hw => (hV' (hsub hw)).1),hz₀.trans hbaseΨ,hphase,hbSmooth,hQSmooth,hHSmooth,hbaseΨ ▸ hHaar,?_⟩
   intro p hp C hC D hD
   obtain ⟨hg,hreg,hq,hb,hQ,hcorrection⟩ := hmarks p hp C hC D hD
   obtain ⟨hdom,hσ',hpos⟩ := hV' (hsub hg)
   exact ⟨hg,hreg,(hpts _ hdom.1 _ hdom.2).2.1,hexact _ hdom.1 _ hdom.2,hσ',hpos,hq,hb,hQ,hcorrection⟩
+/-- The original sampling statement uses the very same smooth frames,
+Hessian, section and measure window. -/
+theorem exists_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
+    (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hon : Function.Surjective C₀)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (slice : K →L[ℝ] P) (σ : C₀.ker) (sign : ℝ)
+    (hsign : 0 < sign * mixedStressPencil j C₀ (chart (1,0)) (chart (1,0)) σ)
+    (hcor : finrank ℝ (mixedStressPencil j C₀ (chart (1,0))).ker = r)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ (chart (1,0)))).comp
+      ((mixedStressRieszPencil j C₀).comp (affineAngularSlice chart slice))))
+    (b₁ b₂ : (mixedStressRieszPencil j C₀ (chart (1,0))).ker)
+    (target : Basis κ ℝ (mixedStressRieszPencil j C₀ (chart (1,0))).rangeᗮ)
+    (hgood :
+      let u := chart (1,0)
+      let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
+      let row := fun k => (target.coord k).toContinuousLinearMap.comp red
+      let A := materialShapeTables j metric C₀ d₀ e u b₁ row
+      let B := materialShapeTables j metric C₀ d₀ e u b₂ row
+      let X := columnsOfRealImag A.1 B.1
+      let F := columnsOfRealImag A.2 B.2
+      9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧ ∃ a : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i a))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (p₀ : A) (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base) :
+    let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
+    let Raw := A × J
+    let v₀ : Raw := (p₀,(C₀,d₀))
+    let rank := fun v : Raw => fun y : P => finrank ℝ (mixedStressPencil j v.2.1 (chart (1,y))).ker
+    ∃ d : ℕ,
+      let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+      ∃ Φ : OpenPartialHomeomorph Z {v : P // rank v₀ v = 2}, ∃ Ψ : P → Z, ∃ z₀ : Z,
+      ∃ U : Set Raw, ∃ W : Set Z, ∃ X : Set P, ∃ ψ : Raw × Z → P, ∃ q : ℚ,
+        finrank ℝ Z + 5 = finrank ℝ V ∧ z₀ ∈ Φ.source ∧ IsOpen U ∧ v₀ ∈ U ∧ IsOpen W ∧
+        z₀ ∈ W ∧ W ⊆ Φ.source ∧ IsOpen X ∧ (Φ z₀).val ∈ X ∧ ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧
+        (∀ z ∈ W, ψ (v₀,z) = (Φ z).val) ∧
+        (∀ v ∈ U, ∀ z ∈ W, ψ (v,z) ∈ X ∧ Ψ (ψ (v,z)) = z ∧ ∀ y ∈ X, (rank v y = 2 ∧ Ψ y = z) ↔ ψ (v,z) = y) ∧
+        ∀ μ : Measure Z, IsAddHaarMeasure μ →
+        ∃ b : Raw × Z → Fin 2 → StrongDual ℝ V, ∃ Q : Raw × Z → Fin 2 → S,
+        ∃ H : Raw × Z → Matrix ι ι ℂ, ∃ z : Raw → Z, ∃ G : Set (Raw × Z), ∃ ρ : ℝ,
+          let ξ := fun w => chart (1,ψ w)
+          let rate := fun w : Raw × Z => nativePhysicalRatio j metric e w.1.2.1 w.1.2.2 (ξ w) (b w) (Q w) (H w)
+          0 < ρ ∧ IsOpen G ∧ (v₀,z₀) ∈ G ∧ G ⊆ U ×ˢ W ∧ z v₀ = z₀ ∧
+          (∀ w ∈ G, NativePhysicalSampleAt j metric e w.1.2.1 w.1.2.2 (ξ w) (b w) (Q w) (H w) ∧ ContDiffAt ℝ ∞ rate w) ∧
+          (∀ support : Set Z, IsCompact support → NativeHaarSampling μ rate v₀ z₀ G support) ∧
+          ∀ p : A, dist p p₀ ≤ ρ → ∀ C : S →L[ℝ] N, ‖C-C₀‖ ≤ ρ → ∀ D : V →L[ℝ] S →L[ℝ] N,
+          ‖D-d₀‖ ≤ ρ →
+            let v : Raw := (p,(C,D))
+            let w := (v,z v)
+            let T := nativePhysicalPair j metric e C D (ξ w) (b w) (Q w)
+            w ∈ G ∧ ContDiffAt ℝ ∞ z v ∧ Ψ (ψ w) = z v ∧ rank v (ψ w) = 2 ∧
+            rankQKernelGraph C₀ C σ ∈ C.ker ∧
+            0 < sign * mixedStressCovector j (ξ w) (ξ w) (rankQKernelGraph C₀ C σ) ∧
+            rate w = quadraticSurd q ∧ (∀ i, mixedStressPencil j C (ξ w) (b w i) = 0) ∧
+            (∀ i, Q w i ∈ C.ker ∧ ∀ y, mixedStressCovector j (ξ w) y (Q w i) = 0) ∧
+            OpenedScalarCorrection e (ξ w) (H w) T.1 T.2 := by
+  intro J Raw v₀ rank
+  obtain ⟨d,Φ,Ψ,z₀,U,W,X,ψ,q,hsize,hsource,hU,ho,hW,hz,hWsource,hX,hXzero,hψ,href,hpoint,hfamily⟩ :=
+    exists_smooth_native_full_jet_gaussian_sampling hr j metric hm e C₀ d₀ hon hdim chart slice σ sign
+      hsign hcor hn b₁ b₂ target hgood g p₀ base hbase
+  refine ⟨d,Φ,Ψ,z₀,U,W,X,ψ,q,hsize,hsource,hU,ho,hW,hz,hWsource,hX,hXzero,hψ,href,hpoint,?_⟩
+  intro μ hμ
+  obtain ⟨b,Q,H,z,G,ρ,hρ,hG,hcenter,hsub,hz₀,hphase,_,_,_,hhaar,hmarks⟩ := hfamily μ hμ
+  exact ⟨b,Q,H,z,G,ρ,hρ,hG,hcenter,hsub,hz₀,hphase,hhaar,hmarks⟩
 
 end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_native_full_jet_gaussian_sampling
+
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_smooth_native_full_jet_gaussian_sampling
