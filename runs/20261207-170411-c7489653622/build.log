@@ -1,0 +1,197 @@
+$ lake build CriticalEmbedding.Coefficients.SmallMaterialTopology CriticalEmbedding.Coefficients.SingularSubdivisionRealization
+[exit=1 duration=9.69s]
+⚠ [2564/2778] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2778] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [3463/3466] Building CriticalEmbedding.Coefficients.SmallMaterialTopology (3.1s)
+warning: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean: imports `Mathlib.Logic.Small.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean: imports `Mathlib.Topology.Category.TopPair` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean: imports `Mathlib.Topology.Homotopy.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean: imports `Mathlib.Topology.Homeomorph.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Coefficients/SmallMaterialTopology.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/SmallMaterialTopology.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/SmallMaterialTopology.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/SmallMaterialTopology.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/SmallMaterialTopology.setup.json --json
+warning: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:64:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:140:4: unknown free variable `_fvar.11862`
+error: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:150:60: Invalid field `subsetMap`: The environment does not contain `CriticalEmbedding.Coefficients.SmallMaterialTopology.Presentation.subsetMap`, so it is not possible to project the field `subsetMap` from an expression
+  P
+of type `Presentation X`
+error: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:158:4: Type mismatch
+  DFunLike.congr_fun (map_id P) ↑x
+has type
+  (P.map P (ContinuousMap.id X)) ↑x = (ContinuousMap.id ↑P.space) ↑x
+but is expected to have type
+  ↑((ConcreteCategory.hom (P.pairMap P A A (ContinuousMap.id X) ⋯).left) x) =
+    ↑((ConcreteCategory.hom (𝟙 (P.pair A)).left) x)
+error: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:161:4: Type mismatch
+  DFunLike.congr_fun (map_id P) x
+has type
+  (P.map P (ContinuousMap.id X)) x = (ContinuousMap.id ↑P.space) x
+but is expected to have type
+  (ConcreteCategory.hom (P.pairMap P A A (ContinuousMap.id X) ⋯).right) x =
+    (ConcreteCategory.hom (𝟙 (P.pair A)).right) x
+error: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:171:4: Type mismatch
+  DFunLike.congr_fun (map_comp P Q R g f) ↑x
+has type
+  (P.map R (g.comp f)) ↑x = ((Q.map R g).comp (P.map Q f)) ↑x
+but is expected to have type
+  ↑((ConcreteCategory.hom (P.pairMap R A D (g.comp f) ⋯).left) x) =
+    ↑((ConcreteCategory.hom (P.pairMap Q A B f hf ≫ Q.pairMap R B D g hg).left) x)
+error: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:174:4: Type mismatch
+  DFunLike.congr_fun (map_comp P Q R g f) x
+has type
+  (P.map R (g.comp f)) x = ((Q.map R g).comp (P.map Q f)) x
+but is expected to have type
+  (ConcreteCategory.hom (P.pairMap R A D (g.comp f) ⋯).right) x =
+    (ConcreteCategory.hom (P.pairMap Q A B f hf ≫ Q.pairMap R B D g hg).right) x
+info: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:192:0: 'CriticalEmbedding.Coefficients.SmallMaterialTopology.material_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:193:0: 'CriticalEmbedding.Coefficients.SmallMaterialTopology.material' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:194:0: 'CriticalEmbedding.Coefficients.SmallMaterialTopology.Presentation.pairMap_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:195:0: 'CriticalEmbedding.Coefficients.SmallMaterialTopology.Presentation.map_equivariant' depends on axioms: [propext,
+ Quot.sound]
+⚠ [3464/3466] Built CriticalEmbedding.Coefficients.SingularBarycentricMesh (3.2s)
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Geometry.Convex.ConvexSpace.Barycenter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.AlgebraicTopology.SingularSet` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:55:8: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:164:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [a, he]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:284:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.blend_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:285:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.center_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:286:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.child_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:287:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.cell_diameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:288:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.small_finite_singular_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [3465/3466] Building CriticalEmbedding.Coefficients.SingularSubdivisionChains (3.6s)
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean: imports `Mathlib.LinearAlgebra.Finsupp.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean: imports `Mathlib.LinearAlgebra.Finsupp.Supported` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean: imports `Mathlib.Data.Fin.Tuple.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/SingularSubdivisionChains.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/SingularSubdivisionChains.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/SingularSubdivisionChains.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/SingularSubdivisionChains.setup.json --json
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:58:65: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:58:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:73:90: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:73:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:104:15: This simp argument is unused:
+  Fin.succ_succAbove_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [face]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:111:38: This simp argument is unused:
+  Fin.sum_univ_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [face_cone_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:154:8: typeclass instance problem is stuck
+  AddCommGroup ?m.29
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommGroup` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:196:8: typeclass instance problem is stuck
+  AddCommGroup ?m.55
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommGroup` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:217:54: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (boundary ?m.386 ?n) ((subdivide ?b (?n + 1)) ?c)
+in the target expression
+  generator v - (subdivide b (n + 1 + 1)) (generator v) - (prism b (n + 1)) ((boundary X (n + 1)) (generator v)) -
+        ((cone (n + 1) (b (n + 1) v)) ((boundary X (n + 1)) (generator v - (subdivide b (n + 1 + 1)) (generator v))) -
+          (cone (n + 1) (b (n + 1) v))
+            ((boundary X (n + 1)) ((prism b (n + 1)) ((boundary X (n + 1)) (generator v))))) +
+      (prism b (n + 1)) ((boundary X (n + 1)) (generator v)) =
+    generator v - (subdivide b (n + 2)) (generator v)
+
+case succ
+X : Type u_1
+b : Centers X
+n : ℕ
+ih :
+  ∀ (c : Chain X (n + 1)),
+    (boundary X (n + 1)) ((prism b (n + 1)) c) + (prism b n) ((boundary X n) c) = c - (subdivide b (n + 1)) c
+c : Chain X (n + 1 + 1)
+v : Tuple X (n + 2)
+h :
+  (boundary X (n + 1)) ((prism b (n + 1)) ((boundary X (n + 1)) (generator v))) =
+    (boundary X (n + 1)) (generator v) - (subdivide b (n + 1)) ((boundary X (n + 1)) (generator v))
+⊢ generator v - (subdivide b (n + 1 + 1)) (generator v) - (prism b (n + 1)) ((boundary X (n + 1)) (generator v)) -
+        ((cone (n + 1) (b (n + 1) v)) ((boundary X (n + 1)) (generator v - (subdivide b (n + 1 + 1)) (generator v))) -
+          (cone (n + 1) (b (n + 1) v))
+            ((boundary X (n + 1)) ((prism b (n + 1)) ((boundary X (n + 1)) (generator v))))) +
+      (prism b (n + 1)) ((boundary X (n + 1)) (generator v)) =
+    generator v - (subdivide b (n + 2)) (generator v)
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:348:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.boundary_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:349:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.boundary_subdivide' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:350:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.boundary_prism' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:351:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.push_prism' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:352:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.subdivided_cycle' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+⚠ [3466/3466] Ran CriticalEmbedding.Coefficients.SingularSubdivisionRealization
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean: imports `Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.SmallMaterialTopology
+- CriticalEmbedding.Coefficients.SingularSubdivisionChains
+error: build failed
