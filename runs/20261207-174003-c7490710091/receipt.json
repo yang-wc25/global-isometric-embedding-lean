@@ -1,0 +1,114 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T17:47:15Z",
+  "commit_sha": "5bd15a642ac03eb9697403abb1607263ef1702d9",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 10,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeMeanColumnMaterial",
+    "CriticalEmbedding.Endpoint.NativeRecursionJetBudget",
+    "CriticalEmbedding.Endpoint.NativePrefixHeightAssembly",
+    "CriticalEmbedding.Endpoint.NativeOrdinaryRecursionFamily",
+    "CriticalEmbedding.Endpoint.NativeCutReceiverTail"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.nativeHessian_standard_mass_smoothOn",
+    "CriticalEmbedding.Endpoint.compact_parameter_integral_smoothOn",
+    "CriticalEmbedding.Endpoint.compact_parameter_integral_jet",
+    "CriticalEmbedding.Endpoint.exists_compact_parameter_forcingJet",
+    "CriticalEmbedding.Endpoint.NativeAngularField.unitColumn_smooth",
+    "CriticalEmbedding.Endpoint.NativeAngularField.affineColumnMean_original",
+    "CriticalEmbedding.Endpoint.NativeAngularField.exists_affineColumnMean_price",
+    "CriticalEmbedding.Endpoint.nativeMeanGraphRead_smooth",
+    "CriticalEmbedding.Endpoint.nativeMeanGraphRead_same",
+    "CriticalEmbedding.Endpoint.nativeMeanGraphAngularColumn_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.bufferedRows_read",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.history_equations",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.bufferedRows_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.exists_divisor_collar",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.exists_buffered_history_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.exists_imageWindow",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.ImageWindow.exists_history_observer_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.exists_recursion_lattice_metric",
+    "CriticalEmbedding.Endpoint.prefix_recipe_scalar_radius",
+    "CriticalEmbedding.Endpoint.native_prefix_history_price",
+    "CriticalEmbedding.Endpoint.native_initial_half_of_reference_debit",
+    "CriticalEmbedding.Endpoint.native_reference_common_height",
+    "CriticalEmbedding.Endpoint.native_reference_first_prefix_and_terminal_height",
+    "CriticalEmbedding.Endpoint.absolute_native_reference_first_height",
+    "CriticalEmbedding.Endpoint.NativeAngularGround.exists_irrational_near",
+    "CriticalEmbedding.Endpoint.originalCell_ordinary",
+    "CriticalEmbedding.Endpoint.exists_originalCell_recursion_section",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.OrdinaryRecursionMaterial.exists_surd_tubes",
+    "CriticalEmbedding.Endpoint.OrdinaryAngularSection.exists_affine_lattice",
+    "CriticalEmbedding.Endpoint.NativeAngularField.irrational_two_rows",
+    "CriticalEmbedding.Endpoint.exists_original_ordinary_lattice",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.cutNormalEntry_read",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.positive_forward_cut_read",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeCutSlow_tempered",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_native_cut_energy_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.placed_cut_hermitian",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_all_offset_cut_hermitian",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_measured_cut_receiver"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeMeanColumnMaterial.lean": {
+      "bytes": 23916,
+      "git_blob_sha": "e5f85d44245654cbfa14d4c40dbedd90d44a6a5f"
+    },
+    "CriticalEmbedding/Endpoint/NativeRecursionJetBudget.lean": {
+      "bytes": 36859,
+      "git_blob_sha": "392a3c969b7e8baa0b9e2a4fa8ea2bc1a60f205c"
+    },
+    "CriticalEmbedding/Endpoint/NativePrefixHeightAssembly.lean": {
+      "bytes": 47844,
+      "git_blob_sha": "06b4a895ad7f9e1ca3e5caf654e7fc4f6510b698"
+    },
+    "CriticalEmbedding/Endpoint/NativeOrdinaryRecursionFamily.lean": {
+      "bytes": 38324,
+      "git_blob_sha": "962eae8dda6d879708413e520b4d6a7e93f1baa5"
+    },
+    "CriticalEmbedding/Endpoint/NativeCutReceiverTail.lean": {
+      "bytes": 61446,
+      "git_blob_sha": "67ab3263f675630954a02728aa87a90ce95c1521"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeMeanColumnMaterial CriticalEmbedding.Endpoint.NativeRecursionJetBudget CriticalEmbedding.Endpoint.NativePrefixHeightAssembly CriticalEmbedding.Endpoint.NativeOrdinaryRecursionFamily CriticalEmbedding.Endpoint.NativeCutReceiverTail",
+      "exit_code": 1,
+      "duration_sec": 418.06,
+      "output_bytes": 1460493
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 436.84
+}
