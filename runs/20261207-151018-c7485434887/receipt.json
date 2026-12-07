@@ -1,0 +1,73 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T15:16:43Z",
+  "commit_sha": "efe9aa16c861aa3a88ef21a4a1b92b1a495cab20",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 30,
+    "removed": 49
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.CubicPrimaryMean",
+    "CriticalEmbedding.Endpoint.MaterialNormalPosition"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.primaryGram_no_single_character",
+    "CriticalEmbedding.Endpoint.quadraticReturn_no_single_velocity",
+    "CriticalEmbedding.Endpoint.cubic_formalMean_eq_zero",
+    "CriticalEmbedding.Endpoint.actualSecondReturn_cubicMeanData",
+    "CriticalEmbedding.Endpoint.SampledPrimaryCosts.cubicMeanData",
+    "CriticalEmbedding.Endpoint.MaterialIntegralRows.integral_jet",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.entry_injective",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.material_position_eq",
+    "CriticalEmbedding.Endpoint.MaterialPrimaryTable.difference_eq_nativeIntegral",
+    "CriticalEmbedding.Endpoint.MaterialPrimaryTable.difference_native_budget",
+    "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
+    "CriticalEmbedding.Endpoint.exists_finiteGaussian_normal_rows"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/CubicPrimaryMean.lean": {
+      "bytes": 22363,
+      "git_blob_sha": "fb758afcac6d29c16542893acc943cee3ba12182"
+    },
+    "CriticalEmbedding/Endpoint/MaterialNormalPosition.lean": {
+      "bytes": 27836,
+      "git_blob_sha": "daf7b1410027fb523ec0c5bf33acdd476dc9eaf0"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.CubicPrimaryMean CriticalEmbedding.Endpoint.MaterialNormalPosition",
+      "exit_code": 1,
+      "duration_sec": 110.86,
+      "output_bytes": 695639
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 389.79
+}
