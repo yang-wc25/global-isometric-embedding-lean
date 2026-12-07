@@ -1,0 +1,131 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T19:47:58Z",
+  "commit_sha": "e9d9872d773364b2e3030bc738732def67e1adf7",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 11,
+    "removed": 28
+  },
+  "targets": [
+    "CriticalEmbedding.NewBatch05.AllMaterialOperatorNorm",
+    "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm",
+    "CriticalEmbedding.NewBatch05.ChecksTorusSmoothness",
+    "CriticalEmbedding.NewBatch05.ChecksTorusApproximation",
+    "CriticalEmbedding.NewBatch05.ChecksMaterialFloor",
+    "CriticalEmbedding.NewBatch05.ChecksMetricOperators",
+    "CriticalEmbedding.NewBatch05.ChecksHomAngle",
+    "CriticalEmbedding.NewBatch05.ChecksMaterialComparison",
+    "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison",
+    "CriticalEmbedding.NewBatch05.ChecksKernelChain",
+    "CriticalEmbedding.NewBatch05.ChecksCancellation",
+    "CriticalEmbedding.NewBatch05.ChecksNext",
+    "CriticalEmbedding.NewBatch05.Checks",
+    "CriticalEmbedding"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.NewBatch05.continuous_hom_bundle_opNorm",
+    "CriticalEmbedding.NewBatch05.contMDiff_pullback_bundleHom_iff_material_lift",
+    "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_opNorm_of_prescribed_metrics",
+    "CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm.continuous_material_marked_opNorm_and_difference"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/NewBatch05/AllMaterialOperatorNorm.lean": {
+      "bytes": 167,
+      "git_blob_sha": "74c42ed206a596bfc73228436a4215c46f91e798"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksMaterialOperatorNorm.lean": {
+      "bytes": 10344,
+      "git_blob_sha": "84694d855d4c584f15d4159f2e61211fa31a6c78"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksTorusSmoothness.lean": {
+      "bytes": 9360,
+      "git_blob_sha": "380637295d6f1fbb5e3d0e07b6d03a859d097ab7"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean": {
+      "bytes": 6572,
+      "git_blob_sha": "8309dc8bc3576ec7c6065edf5ac5cedf520af8c1"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean": {
+      "bytes": 12750,
+      "git_blob_sha": "84d24f6f8254a671e1dd72f79952886dbe1c297b"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksMetricOperators.lean": {
+      "bytes": 9085,
+      "git_blob_sha": "eab52fd06473760be549d9c1539be159f92981ac"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksHomAngle.lean": {
+      "bytes": 12748,
+      "git_blob_sha": "a9aa8e900209df9887c79926bfd759c08b76ed4a"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean": {
+      "bytes": 20190,
+      "git_blob_sha": "6ccaee8e3b1fbc5530b4eac1f0c88f3dfc0a480e"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean": {
+      "bytes": 11017,
+      "git_blob_sha": "29f9a8bdd53cb1d61179b7b1b52b47bac440107d"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksKernelChain.lean": {
+      "bytes": 7992,
+      "git_blob_sha": "5784a83840266df0b1e2dd18880e9f68df8ee43f"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksCancellation.lean": {
+      "bytes": 8653,
+      "git_blob_sha": "f0bd78b705c33a1d1c02fa7200b630df0b190ed9"
+    },
+    "CriticalEmbedding/NewBatch05/ChecksNext.lean": {
+      "bytes": 7338,
+      "git_blob_sha": "722019b8d3b52376b57c862d36e780fc83a34956"
+    },
+    "CriticalEmbedding/NewBatch05/Checks.lean": {
+      "bytes": 7881,
+      "git_blob_sha": "0a0745cd4d697729e803e427e0359b7e7a37d4b9"
+    },
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.NewBatch05.AllMaterialOperatorNorm CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm CriticalEmbedding.NewBatch05.ChecksTorusSmoothness CriticalEmbedding.NewBatch05.ChecksTorusApproximation CriticalEmbedding.NewBatch05.ChecksMaterialFloor CriticalEmbedding.NewBatch05.ChecksMetricOperators CriticalEmbedding.NewBatch05.ChecksHomAngle CriticalEmbedding.NewBatch05.ChecksMaterialComparison CriticalEmbedding.NewBatch05.ChecksFullKernelComparison CriticalEmbedding.NewBatch05.ChecksKernelChain CriticalEmbedding.NewBatch05.ChecksCancellation CriticalEmbedding.NewBatch05.ChecksNext CriticalEmbedding.NewBatch05.Checks CriticalEmbedding",
+      "exit_code": 0,
+      "duration_sec": 480.04,
+      "output_bytes": 245474
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.1,
+      "output_bytes": 6185
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 502.57
+}
