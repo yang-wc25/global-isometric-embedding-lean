@@ -1,0 +1,98 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T13:13:37Z",
+  "commit_sha": "bf1d494b0421e5839d6965e612d4fc0500054112",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 8,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+    "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+    "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets",
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonFirstArray",
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+    "CriticalEmbedding.ThirdBatch09.ScheduledReturnAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
+    "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_physical_stress_annihilation",
+    "CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds",
+    "CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero",
+    "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation",
+    "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_jetBudget",
+    "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_refined_jetBound",
+    "CriticalEmbedding.ThirdBatch09.exists_later_threshold_for_smoothed_comparison_first_array",
+    "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_first_jet_guard",
+    "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound",
+    "CriticalEmbedding.ThirdBatch09.scheduled_embedding_of_same_return_estimates"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean": {
+      "bytes": 26245,
+      "git_blob_sha": "1671b78cf831149936e289064af34c6eaddf55fa"
+    },
+    "CriticalEmbedding/ThirdBatch09/FullNormalStressKernel.lean": {
+      "bytes": 7382,
+      "git_blob_sha": "d20335222dd7717ebfe4e9d51faa93033b5d72a6"
+    },
+    "CriticalEmbedding/ThirdBatch09/TransportedShapeRowJets.lean": {
+      "bytes": 14166,
+      "git_blob_sha": "0c73b402b077864ae3aaf024549a7adaecf6c870"
+    },
+    "CriticalEmbedding/ThirdBatch09/SmoothedComparisonFirstArray.lean": {
+      "bytes": 9287,
+      "git_blob_sha": "94585311f24880f917e04d68c9901b6042149a63"
+    },
+    "CriticalEmbedding/ThirdBatch09/SmoothedComparisonLowGuard.lean": {
+      "bytes": 8535,
+      "git_blob_sha": "a962bac68c05aab087be3f9244e96db98b06e02b"
+    },
+    "CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean": {
+      "bytes": 26692,
+      "git_blob_sha": "2c0ee04f8288cfdaed15b6b706074b8e71146bf9"
+    },
+    "CriticalEmbedding/ThirdBatch09/ScheduledReturnAssembly.lean": {
+      "bytes": 11174,
+      "git_blob_sha": "3745ee024fa7aea703ee7d2b85b26c53694669a0"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch09.PhysicalStressImage CriticalEmbedding.ThirdBatch09.FullNormalStressKernel CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets CriticalEmbedding.ThirdBatch09.SmoothedComparisonFirstArray CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor CriticalEmbedding.ThirdBatch09.ScheduledReturnAssembly",
+      "exit_code": 1,
+      "duration_sec": 167.28,
+      "output_bytes": 195565
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 188.91
+}
