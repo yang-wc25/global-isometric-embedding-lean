@@ -198,23 +198,23 @@ variable {p n k m : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] 
 /-- Joint elimination of both scalar fields on the original real
 parameter space. All finite Schur chart orderings and both possible
 basic ranks are selected after observing the actual firsts. -/
-theorem ae_basicRestriction_of_fixed_lifts (B : (Fin p → ℝ) × X → RectBlock n k)
+theorem ae_basicRestriction_of_fixed_lifts_ge (minRank : ℕ) (B : (Fin p → ℝ) × X → RectBlock n k)
     (jet : (Fin p → ℝ) × X → Fin m → Fin n → ℝ)
     (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U) (hB : ContDiffOn ℝ ∞ B U) (hj : ContDiffOn ℝ ∞ jet U)
     (hlift : ∀ z ∈ U, ∀ v : Fin m → Fin n → ℝ, ∃ y : Fin p → ℝ,
       fderiv ℝ jet z (y,0) = v ∧ fderiv ℝ B z (y,0) = 0)
-    (hfee : ∀ t ≤ n, n/20-1 ≤ t → ∀ r ≤ 9*t/10,
+    (hfee : ∀ t ≤ n, minRank ≤ t → ∀ r ≤ 9*t/10,
       Module.finrank ℝ X + Module.finrank ℝ (BasicRestrictionParameters ℝ t (n-t) r) < m)
     (hreserve : ∀ᵐ y ∂(volume : Measure (Fin p → ℝ)), ∀ x, (y,x) ∈ U →
       ∀ P : RectBlock n n, (Matrix.of P).IsSymm → P ≠ 0 →
         (∀ i, coordinateStress n P (jet (y,x) i) (jet (y,x) i) = 0) → 3 ≤ (Matrix.of P).rank) :
     ∀ᵐ y ∂(volume : Measure (Fin p → ℝ)), ∀ x, (y,x) ∈ U →
       let P := Matrix.of (B (y,x))
-      n/20-1 ≤ P.rank → ∀ Q : Matrix (Fin n) (Fin n) ℂ, Q ≠ 0 → Q.IsSymm →
+      minRank ≤ P.rank → ∀ Q : Matrix (Fin n) (Fin n) ℂ, Q ≠ 0 → Q.IsSymm →
         (∀ i, complexCoordinateSquare Q (jet (y,x) i) = 0) →
         9*P.rank < 10*(basicStressRestriction (P.map (algebraMap ℝ ℂ)) Q).rank := by
   classical
-  let T := {t : Fin (n+1) // n/20-1 ≤ t.val}
+  let T := {t : Fin (n+1) // minRank ≤ t.val}
   let φ := algebraMap ℝ ℂ
   let C := fun z => complexifyBasicRead n k (B z)
   have hC : ContDiffOn ℝ ∞ C U := (complexifyBasicRead n k).contDiff.comp_contDiffOn hB
@@ -307,6 +307,24 @@ theorem ae_basicRestriction_of_fixed_lifts (B : (Fin p → ℝ) × X → RectBlo
     rw [hw]
     exact ⟨⟨a,b,hunit⟩,him,hzD⟩
 
+/-- The full public-register specialization. -/
+theorem ae_basicRestriction_of_fixed_lifts (B : (Fin p → ℝ) × X → RectBlock n k)
+    (jet : (Fin p → ℝ) × X → Fin m → Fin n → ℝ)
+    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U) (hB : ContDiffOn ℝ ∞ B U) (hj : ContDiffOn ℝ ∞ jet U)
+    (hlift : ∀ z ∈ U, ∀ v : Fin m → Fin n → ℝ, ∃ y : Fin p → ℝ,
+      fderiv ℝ jet z (y,0) = v ∧ fderiv ℝ B z (y,0) = 0)
+    (hfee : ∀ t ≤ n, n/20-1 ≤ t → ∀ r ≤ 9*t/10,
+      Module.finrank ℝ X + Module.finrank ℝ (BasicRestrictionParameters ℝ t (n-t) r) < m)
+    (hreserve : ∀ᵐ y ∂(volume : Measure (Fin p → ℝ)), ∀ x, (y,x) ∈ U →
+      ∀ P : RectBlock n n, (Matrix.of P).IsSymm → P ≠ 0 →
+        (∀ i, coordinateStress n P (jet (y,x) i) (jet (y,x) i) = 0) → 3 ≤ (Matrix.of P).rank) :
+    ∀ᵐ y ∂(volume : Measure (Fin p → ℝ)), ∀ x, (y,x) ∈ U →
+      let P := Matrix.of (B (y,x))
+      n/20-1 ≤ P.rank → ∀ Q : Matrix (Fin n) (Fin n) ℂ, Q ≠ 0 → Q.IsSymm →
+        (∀ i, complexCoordinateSquare Q (jet (y,x) i) = 0) →
+        9*P.rank < 10*(basicStressRestriction (P.map (algebraMap ℝ ℂ)) Q).rank :=
+  ae_basicRestriction_of_fixed_lifts_ge (n/20-1) B jet U hU hB hj hlift hfee hreserve
+
 end Joint
 
 private def joinBasicOrdinary {A B N : Type*} (a : A ↪ N) (b : B ↪ N) (h : Disjoint (range a) (range b)) :
@@ -328,7 +346,7 @@ private theorem complexify_square_zero {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ
   rw [hi,map_zero]
   rfl
 
-private theorem realRankReserve_of_complex {n m : ℕ} (jets : Fin m → Fin n → ℝ)
+theorem realRankReserve_of_complex {n m : ℕ} (jets : Fin m → Fin n → ℝ)
     (hr : ∀ Q : Matrix (Fin n) (Fin n) ℂ, Q ≠ 0 → Q.IsSymm →
       (∀ i, complexCoordinateSquare Q (jets i) = 0) → 2 < Q.rank) :
     ∀ P : RectBlock n n, (Matrix.of P).IsSymm → P ≠ 0 →
@@ -355,7 +373,7 @@ variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M] [Fintype N] {p n m k C : ℕ}
 
-private theorem actualBasicOrdinaryJets_regular (A : FiniteJetAtlas I M)
+theorem actualBasicOrdinaryJets_regular (A : FiniteJetAtlas I M)
     (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N) (f₀ : N → M → ℝ)
     (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i)) (b : Module.Basis (Fin n) ℝ E)
     (c : M) (basic : Fin k ↪ N) (ordinary : Fin m ↪ N) (hdis : Disjoint (range basic) (range ordinary)) :

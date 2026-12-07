@@ -8,7 +8,9 @@ import CriticalEmbedding.Coefficients.CommonMaterialProjection
 import CriticalEmbedding.Coefficients.CommonSparseSupports
 import CriticalEmbedding.Coefficients.CompactSparseElection
 import CriticalEmbedding.Coefficients.ComplexOrdinaryIncidence
+import CriticalEmbedding.Coefficients.ComplexPencilNormals
 import CriticalEmbedding.Coefficients.ComplexPrefixFrame
+import CriticalEmbedding.Coefficients.ComplexSequentialStalls
 import CriticalEmbedding.Coefficients.ComplexRectangularRank
 import CriticalEmbedding.Coefficients.ComplexSliceRank
 import CriticalEmbedding.Coefficients.ComplexStressCharts
@@ -19,7 +21,9 @@ import CriticalEmbedding.Coefficients.FundedMaterialSites
 import CriticalEmbedding.Coefficients.FundedDonorEligibility
 import CriticalEmbedding.Coefficients.FundedScalarWindow
 import CriticalEmbedding.Coefficients.FundedRewriteScalars
+import CriticalEmbedding.Coefficients.FlagStarElection
 import CriticalEmbedding.Coefficients.InstalledSiteWindow
+import CriticalEmbedding.Coefficients.IntegralSparseWindow
 import CriticalEmbedding.Coefficients.JointFirstRank
 import CriticalEmbedding.Coefficients.JointSiteOffsets
 import CriticalEmbedding.Coefficients.LargeSparseRankNormals
@@ -28,9 +32,14 @@ import CriticalEmbedding.Coefficients.MaskedSpan
 import CriticalEmbedding.Coefficients.MaterialRawScores
 import CriticalEmbedding.Coefficients.MaterialRelationSites
 import CriticalEmbedding.Coefficients.MaterialSquareRows
+import CriticalEmbedding.Coefficients.MaterialDirectionKernel
+import CriticalEmbedding.Coefficients.MaterialFlagStarRows
+import CriticalEmbedding.Coefficients.NamedBasicRestriction
 import CriticalEmbedding.Coefficients.OptionalMaskBudget
 import CriticalEmbedding.Coefficients.PencilStallStrata
 import CriticalEmbedding.Coefficients.PhysicalCoefficientWindow
+import CriticalEmbedding.Coefficients.PhysicalBaselineRelations
+import CriticalEmbedding.Coefficients.PhysicalPrefixStalls
 import CriticalEmbedding.Coefficients.PrefixKernelFrame
 import CriticalEmbedding.Coefficients.ProjectiveScoreCharts
 import CriticalEmbedding.Coefficients.PurePointSites
@@ -97,7 +106,17 @@ Fubini election; its full real and all complex plane conclusions therefore
 use the same numerical tuple and raw parameter. Compact graph-plane charts
 give a genuine numerical neighborhood. Exact basic-image restriction charts
 and their affine election now give the absolute ambient and relative
-restriction ranks for the same measured solution. Fixed integer specialization,
-the finite family of smaller basic images, and the simultaneous prefix-stall
-exclusion with the revised 32S real bill remain upstream obligations.
+restriction ranks for the same measured solution. The full finite-pattern
+prefix exclusion and the rewritten baseline election remain upstream obligations.
+The finite smaller basic registers now share one actual raw election. The
+physical baseline long-support test shares that election with the short
+support tests. A closed-support flag program uses the deleted-line table
+on an active buffer. The complex causal normal maps pay their singular
+projective coordinates at full real dimension, and the ordered physical
+prefixes retain every unselected earlier first as ancillary data. Exact
+material quotient kernels transfer the resulting direction bounds back
+to the original ambient stresses and their retained subspaces.
+The numerical open window now preserves actual sparse relation dimensions
+and supplies an integral specialization. The active flag-star table reads
+the genuine scalar fields and their same supplementary first variations.
 -/
