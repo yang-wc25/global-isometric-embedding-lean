@@ -1,0 +1,264 @@
+import CriticalEmbedding.SignedPencils.P04.ActualCubicShapeDerivative
+import CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch
+
+/-! # Continuation of an ordinary mark when the entire shape changes
+
+The moving kernel of the shape is first graphed over the original stress
+kernel. The pulled mixed pencil therefore has fixed source and target.
+Four genuine angular pivot variables then solve its ordinary Schur block.
+Both kernel graphs use the same current physical shape and angular label.
+-/
+
+noncomputable section
+open Module Filter Topology Set GlobalEmbedding.Upgrade GlobalEmbedding.Paper
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.Phase1
+open scoped InnerProductSpace ContDiff
+
+namespace CriticalEmbedding.SignedPencils.P04
+
+variable {Y V H P : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+
+/-- Solve the actual normal coordinates while the rest of the data varies.
+At an ordinary square pencil the solved space is the four-dimensional
+space of maps from its two-dimensional kernel to its two-dimensional
+cokernel. The angular right inverse is obtained from the given normal. -/
+theorem exists_ordinary_angular_pivot (B : V →L[ℝ] H) (D : P →L[ℝ] (V →L[ℝ] H))
+    (F : Y × P → V →L[ℝ] H) (y₀ : Y)
+    (hF : ∀ᶠ z in 𝓝 (y₀,0), ContDiffAt ℝ ∞ F z)
+    (hbase : ∀ p, F (y₀,p) = B + D p)
+    (honto : Function.Surjective ((rankQNormalBlock B).comp D)) :
+    ∃ p : Y → P, p y₀ = 0 ∧ ∀ᶠ y in 𝓝 y₀,
+      let A := F (y,p y)
+      ContDiffAt ℝ ∞ p y ∧ ContDiffAt ℝ ∞ (fun w => F (w,p w)) y ∧
+        (rankQBlockA B A).IsInvertible ∧ rankQSchur B A = 0 ∧
+        finrank ℝ A.ker = finrank ℝ B.ker := by
+  let T := (rankQNormalBlock B).comp D
+  obtain ⟨R,hR⟩ := T.exists_rightInverse_of_surjective honto
+  let V₀ := B.ker →L[ℝ] B.rangeᗮ
+  let pair := fun z : Y × V₀ => (z.1,R z.2)
+  let K := fun z : Y × V₀ => rankQSchur B (F (pair z))
+  have hpair : ContDiff ℝ ∞ pair := contDiff_fst.prodMk (R.contDiff.comp contDiff_snd)
+  have hp₀ : pair (y₀,0) = (y₀,0) := by simp [pair]
+  have hbase₀ : F (y₀,0) = B := by simp [hbase]
+  have hi : (rankQBlockA B B).IsInvertible := by
+    rw [rankQBlockA_self]
+    exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
+  have ht : Tendsto pair (𝓝 ((y₀,0):Y × V₀)) (𝓝 (y₀,0)) := by
+    simpa only [hp₀] using (hpair.continuous.continuousAt (x := (y₀,(0:V₀)))).tendsto
+  have hmodel : Tendsto (F ∘ pair) (𝓝 ((y₀,0):Y × V₀)) (𝓝 B) := by
+    simpa only [hbase₀] using hF.self_of_nhds.continuousAt.tendsto.comp ht
+  have hpivot := (((rankQBlockA_contDiff B).continuous.continuousAt (x := B)).tendsto.comp hmodel).eventually
+    (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hi)
+  have hK : ∀ᶠ z in 𝓝 ((y₀,0):Y × V₀), ContDiffAt ℝ ∞ K z := by
+    filter_upwards [hpivot,ht.eventually hF] with z hz hf
+    exact (rankQSchur_contDiffAt B _ hz).comp z (hf.comp z hpair.contDiffAt)
+  have hK₀ : K (y₀,0) = 0 := by simp [K,hp₀,hbase₀]
+  have hvert : HasFDerivAt (fun v : V₀ => K (y₀,v)) (ContinuousLinearMap.id ℝ V₀) 0 := by
+    have hd := rankQSchur_hasFDerivAt_add_packet B (D.comp R)
+    have hid : (rankQNormalBlock B).comp (D.comp R) = ContinuousLinearMap.id ℝ V₀ := hR
+    rw [hid] at hd
+    simpa only [K,pair,hbase,ContinuousLinearMap.comp_apply] using hd
+  have hinr : HasFDerivAt (fun v : V₀ => (y₀,v)) (ContinuousLinearMap.inr ℝ Y V₀) 0 :=
+    (hasFDerivAt_const (0:V₀) y₀).prodMk (hasFDerivAt_id 0)
+  have hiv : (fderiv ℝ K ((y₀,0):Y × V₀) ∘L ContinuousLinearMap.inr ℝ Y V₀).IsInvertible := by
+    have hd := (hK.self_of_nhds.differentiableAt (by simp)).hasFDerivAt.comp 0 hinr
+    rw [hd.unique hvert]
+    exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
+  let g := hK.self_of_nhds.implicitFunction (by simp) hiv
+  have hg₀ : g y₀ = 0 := hK.self_of_nhds.implicitFunction_apply_self (by simp) hiv
+  have hg : ContDiffAt ℝ ∞ g y₀ := hK.self_of_nhds.contDiffAt_implicitFunction (by simp) hiv
+  have hroot : ∀ᶠ y in 𝓝 y₀, K (y,g y) = 0 := by
+    simpa only [hK₀] using hK.self_of_nhds.eventually_apply_implicitFunction (by simp) hiv
+  have hgs : ∀ᶠ y in 𝓝 y₀, ContDiffAt ℝ ∞ g y :=
+    smoothNear_implicit_branch K g y₀ (by simpa only [hg₀] using hK) hg
+      (by simpa only [hg₀] using hiv) hroot
+  have hgraph : Tendsto (fun y => (y,g y)) (𝓝 y₀) (𝓝 ((y₀,0):Y × V₀)) := by
+    simpa only [hg₀] using (continuousAt_id.prodMk hg.continuousAt).tendsto
+  refine ⟨R ∘ g,by simp [hg₀],?_⟩
+  filter_upwards [hgs,hroot,hgraph.eventually hpivot,(ht.comp hgraph).eventually hF] with y hy hzero hpi hfy
+  let A := F (y,R (g y))
+  have hcor := (rankQSchurKernelEquiv B A hpi).finrank_eq.symm
+  change rankQSchur B A = 0 at hzero
+  rw [hzero] at hcor
+  exact ⟨R.contDiffAt.comp y hy,hfy.comp y (contDiffAt_id.prodMk (R.contDiffAt.comp y hy)),
+    hpi,hzero,by simpa using hcor⟩
+
+variable {S N : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+
+/-- When the original shape is onto, its Schur kernel graph takes the
+whole reference kernel bijectively onto the current true kernel. -/
+theorem shape_kernel_graph_range (C₀ C : S →L[ℝ] N) (h₀ : Function.Surjective C₀)
+    (hp : (rankQBlockA C₀ C).IsInvertible) :
+    (rankQKernelGraph C₀ C).range = C.ker := by
+  have hn : C₀.rangeᗮ = ⊥ := by simp [show C₀.range = ⊤ from LinearMap.range_eq_top.mpr h₀]
+  apply le_antisymm
+  · rintro _ ⟨k,rfl⟩
+    apply (rankQKernelGraph_mem_ker_iff C₀ C hp k).mpr
+    apply Subtype.ext
+    have h := (rankQSchur C₀ C k).property
+    simpa only [hn,Submodule.mem_bot] using h
+  · intro x hx
+    exact ⟨rankQKernelProjection C₀ x,rankQKernelGraph_projection_of_mem_ker C₀ C hp x hx⟩
+
+/-- The angular mixed contraction on the whole stress fiber before a moving
+kernel is inserted. -/
+def ambientMixedAngularPencil (j : S ≃ₗ[ℝ] SymmetricSquare V) :
+    StrongDual ℝ V →L[ℝ] (StrongDual ℝ V →L[ℝ] StrongDual ℝ S) :=
+  (ContinuousLinearMap.precomp (StrongDual ℝ S) (contractionKernelCovectorOperator j.toLinearMap)).comp
+    (ContinuousLinearMap.compL ℝ S V ℝ)
+
+/-- Pull the moving stress kernel back to its reference fiber by the *actual*
+shape's kernel graph, and use the Euclidean Riesz map there. -/
+def shapeTrivializedPencil (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ C : S →L[ℝ] N)
+    (ξ : StrongDual ℝ V) : StrongDual ℝ V →L[ℝ] C₀.ker :=
+  let pull := (ContinuousLinearMap.compL ℝ C₀.ker S ℝ).flip (rankQKernelGraph C₀ C)
+  (InnerProductSpace.toDual ℝ C₀.ker).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+    (pull.comp (ambientMixedAngularPencil j ξ))
+
+theorem shapeTrivializedPencil_read (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ C : S →L[ℝ] N)
+    (ξ β : StrongDual ℝ V) (q : C₀.ker) :
+    ⟪shapeTrivializedPencil j C₀ C ξ β,q⟫_ℝ =
+      mixedStressCovector j ξ β (rankQKernelGraph C₀ C q) := InnerProductSpace.toDual_symm_apply
+
+theorem shapeTrivializedPencil_self (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] N) (ξ : StrongDual ℝ V) :
+    shapeTrivializedPencil j C C ξ = mixedStressRieszPencil j C ξ := by
+  apply ContinuousLinearMap.ext
+  intro β
+  apply (InnerProductSpace.toDual ℝ C.ker).injective
+  ext q
+  change ⟪shapeTrivializedPencil j C C ξ β,q⟫_ℝ = ⟪mixedStressRieszPencil j C ξ β,q⟫_ℝ
+  rw [shapeTrivializedPencil_read,openedKernelGraph_self]
+  exact InnerProductSpace.toDual_symm_apply.symm
+
+theorem shapeTrivializedPencil_ker (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ C : S →L[ℝ] N)
+    (h₀ : Function.Surjective C₀) (hp : (rankQBlockA C₀ C).IsInvertible) (ξ : StrongDual ℝ V) :
+    (shapeTrivializedPencil j C₀ C ξ).ker = (mixedStressPencil j C ξ).ker := by
+  ext β
+  change shapeTrivializedPencil j C₀ C ξ β = 0 ↔ mixedStressPencil j C ξ β = 0
+  constructor
+  · intro h
+    ext q
+    obtain ⟨z,hz⟩ := show (q : S) ∈ (rankQKernelGraph C₀ C).range by
+      rw [shape_kernel_graph_range C₀ C h₀ hp]; exact q.property
+    have hr := shapeTrivializedPencil_read j C₀ C ξ β z
+    rw [h,zero_inner,hz] at hr
+    exact hr.symm
+  · intro h
+    apply (InnerProductSpace.toDual ℝ C₀.ker).injective
+    ext z
+    change ⟪shapeTrivializedPencil j C₀ C ξ β,z⟫_ℝ = 0
+    rw [shapeTrivializedPencil_read]
+    have hmem : rankQKernelGraph C₀ C z ∈ C.ker :=
+      shape_kernel_graph_range C₀ C h₀ hp ▸ ⟨z,rfl⟩
+    exact DFunLike.congr_fun h ⟨_,hmem⟩
+
+/-- Smooth dependence of the actual pulled pencil on *both* the full shape
+and the angular label. -/
+theorem shapeTrivializedPencil_smooth (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ C : S →L[ℝ] N)
+    (hp : (rankQBlockA C₀ C).IsInvertible) (ξ : StrongDual ℝ V) :
+    ContDiffAt ℝ ∞ (fun z : (S →L[ℝ] N) × StrongDual ℝ V => shapeTrivializedPencil j C₀ z.1 z.2) (C,ξ) := by
+  let E := (InnerProductSpace.toDual ℝ C₀.ker).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  let L := (ContinuousLinearMap.compL ℝ C₀.ker S ℝ).flip
+  have hG := (schur_graphs_smooth_at_pivot C₀ C hp).1.comp (C,ξ) contDiffAt_fst
+  exact contDiffAt_const.clm_comp ((L.contDiffAt.comp (C,ξ) hG).clm_comp
+    ((ambientMixedAngularPencil j).contDiffAt.comp (C,ξ) contDiffAt_snd))
+
+
+/-- Continue the actual signed ordinary point and its nominated left and
+right rows under changes of the entire shape. The stress vectors now live
+in the kernel of the *new* shape; every null equation uses its own pencil. -/
+theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (C₀ : S →L[ℝ] N) (hC : Function.Surjective C₀) (ξ₀ : StrongDual ℝ V)
+    (D : P →L[ℝ] StrongDual ℝ V)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ ξ₀)).comp
+      ((mixedStressRieszPencil j C₀).comp D)))
+    (h₂ : finrank ℝ (mixedStressPencil j C₀ ξ₀).ker = 2)
+    (b : Fin 2 → (mixedStressRieszPencil j C₀ ξ₀).ker)
+    (a : Fin 2 → (mixedStressRieszPencil j C₀ ξ₀).rangeᗮ) (σ : C₀.ker) (s : ℝ)
+    (hsign : 0 < s * mixedStressPencil j C₀ ξ₀ ξ₀ σ) :
+    ∃ p : (S →L[ℝ] N) → P, ∃ r : (S →L[ℝ] N) → Fin 2 → StrongDual ℝ V,
+      ∃ Q : (S →L[ℝ] N) → Fin 2 → S,
+      let ξ := fun C => ξ₀ + D (p C)
+      let τ := fun C => rankQKernelGraph C₀ C σ
+      p C₀ = 0 ∧ (∀ i, r C₀ i = (b i : StrongDual ℝ V)) ∧
+      (∀ i, Q C₀ i = ((a i : C₀.ker) : S)) ∧
+      ∀ᶠ C in 𝓝 C₀, Function.Surjective C ∧ ContDiffAt ℝ ∞ ξ C ∧
+        (∀ i, ContDiffAt ℝ ∞ (fun C => r C i) C) ∧
+        (∀ i, ContDiffAt ℝ ∞ (fun C => Q C i) C) ∧
+        finrank ℝ (mixedStressPencil j C (ξ C)).ker = 2 ∧
+        τ C ∈ C.ker ∧ 0 < s * mixedStressCovector j (ξ C) (ξ C) (τ C) ∧
+        (∀ i, mixedStressPencil j C (ξ C) (r C i) = 0) ∧
+        ∀ i, Q C i ∈ C.ker ∧ ∀ β, mixedStressCovector j (ξ C) β (Q C i) = 0 := by
+  let B := mixedStressRieszPencil j C₀ ξ₀
+  let L := (mixedStressRieszPencil j C₀).comp D
+  let angle := fun v : P => ξ₀ + D v
+  let F := fun z : (S →L[ℝ] N) × P => shapeTrivializedPencil j C₀ z.1 (angle z.2)
+  have hi : (rankQBlockA C₀ C₀).IsInvertible := by
+    rw [rankQBlockA_self]
+    exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
+  have hshape : ∀ᶠ C in 𝓝 C₀, (rankQBlockA C₀ C).IsInvertible :=
+    ((rankQBlockA_contDiff C₀).continuous.continuousAt (x := C₀)).eventually
+      (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hi)
+  have hF : ∀ᶠ z in 𝓝 (C₀,(0:P)), ContDiffAt ℝ ∞ F z := by
+    filter_upwards [continuous_fst.continuousAt.tendsto.eventually hshape] with z hz
+    exact (shapeTrivializedPencil_smooth j C₀ z.1 hz (angle z.2)).comp z
+      (contDiffAt_fst.prodMk (contDiffAt_const.add (D.contDiffAt.comp z contDiffAt_snd)))
+  have hbase (v : P) : F (C₀,v) = B + L v := by
+    rw [show F (C₀,v) = mixedStressRieszPencil j C₀ (angle v) from shapeTrivializedPencil_self _ _ _]
+    exact map_add _ _ _
+  obtain ⟨p,hp₀,hp⟩ := exists_ordinary_angular_pivot B L F C₀ hF hbase hn
+  let ξ := fun C => angle (p C)
+  let A := fun C => F (C,p C)
+  let r := fun C i => rankQKernelGraph B (A C) (b i)
+  let q := fun C i => schurCokernelGraph B (A C) (a i)
+  let Q := fun C i => rankQKernelGraph C₀ C (q C i)
+  let τ := fun C => rankQKernelGraph C₀ C σ
+  have hA₀ : A C₀ = B := by simp [A,hp₀,hbase]
+  have hξ₀ : ξ C₀ = ξ₀ := by simp [ξ,angle,hp₀]
+  have hθ : ContDiffAt ℝ ∞ ξ C₀ := contDiffAt_const.add (D.contDiffAt.comp C₀ hp.self_of_nhds.1)
+  have hτ : ContDiffAt ℝ ∞ τ C₀ := (schur_graphs_smooth_at_pivot C₀ C₀ hi).1.clm_apply contDiffAt_const
+  have hread : ContinuousAt (fun C => s * mixedStressCovector j (ξ C) (ξ C) (τ C)) C₀ :=
+    continuousAt_const.mul ((((ambientMixedAngularPencil j).continuousAt.comp hθ.continuousAt).clm_apply
+      hθ.continuousAt).clm_apply hτ.continuousAt)
+  have hsg := hread.eventually (isOpen_Ioi.mem_nhds (show 0 < s * mixedStressCovector j
+    (ξ C₀) (ξ C₀) (τ C₀) by simpa only [hξ₀,τ,openedKernelGraph_self] using hsign))
+  have hsurj : ∀ᶠ C in 𝓝 C₀, Function.Surjective C :=
+    CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds hC
+  refine ⟨p,r,Q,hp₀,fun i => by simp [r,hA₀],fun i => by simp [Q,q,hA₀],?_⟩
+  filter_upwards [hp,hshape,hsg,hsurj] with C hC' hpi hpos hend
+  obtain ⟨hpc,hAc,hBi,hZ,hdim⟩ := hC'
+  have hK : (A C).ker = (mixedStressPencil j C (ξ C)).ker :=
+    shapeTrivializedPencil_ker j C₀ C hC hpi (ξ C)
+  have hBr : finrank ℝ B.ker = 2 := by
+    change finrank ℝ (mixedStressRieszPencil j C₀ ξ₀).ker = 2
+    rw [mixedStressRieszPencil_ker,h₂]
+  have hq (i : Fin 2) : ContDiffAt ℝ ∞ (fun C => q C i) C :=
+    (schur_lifted_pair_smooth B A (fun _ => a i) (fun _ => b i) C hAc
+      contDiffAt_const contDiffAt_const hBi).2
+  have him := shape_kernel_graph_range C₀ C hC hpi
+  refine ⟨hend,contDiffAt_const.add (D.contDiffAt.comp C hpc),fun i =>
+    (schur_lifted_pair_smooth B A (fun _ => a i) (fun _ => b i) C hAc
+      contDiffAt_const contDiffAt_const hBi).1,
+    fun i => (schur_graphs_smooth_at_pivot C₀ C hpi).1.clm_apply (hq i),
+    (congrArg (finrank ℝ ·) hK).symm.trans (hdim.trans hBr),him ▸ ⟨σ,rfl⟩,hpos,?_,?_⟩
+  · intro i
+    change r C i ∈ (mixedStressPencil j C (ξ C)).ker
+    rw [← hK]
+    exact (rankQKernelGraph_mem_ker_iff B (A C) hBi _).mpr (by simp [hZ])
+  · intro i
+    refine ⟨him ▸ ⟨q C i,rfl⟩,?_⟩
+    intro β
+    rw [show Q C i = rankQKernelGraph C₀ C (q C i) by rfl,
+      ← shapeTrivializedPencil_read,real_inner_comm]
+    change ⟪schurCokernelGraph B (A C) (a i),A C β⟫_ℝ = 0
+    rw [schurCokernelGraph_inner,schurCokernelProjection_apply_pencil _ _ hBi,hZ]
+    simp
+
+end CriticalEmbedding.SignedPencils.P04
+
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_ordinary_angular_pivot
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_ordinary_mark_for_nearby_shapes
