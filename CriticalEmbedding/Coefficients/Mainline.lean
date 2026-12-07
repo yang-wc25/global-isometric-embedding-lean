@@ -473,6 +473,24 @@ import CriticalEmbedding.Coefficients.TwoRootTranslation
 import CriticalEmbedding.Coefficients.MixedRootTranslation
 import CriticalEmbedding.Coefficients.RootDirectionFrames
 import CriticalEmbedding.Coefficients.RelativeRootTranslations
+import CriticalEmbedding.Coefficients.NestedFlagCuts
+import CriticalEmbedding.Coefficients.RelativeFlagFaces
+import CriticalEmbedding.Coefficients.NestedSplitFaceBoundary
+import CriticalEmbedding.Coefficients.NestedThomLiftBoundary
+import CriticalEmbedding.Coefficients.SignedCarrierPieces
+import CriticalEmbedding.Coefficients.LeadingRoomCycles
+import CriticalEmbedding.Coefficients.LeadingFlagReadings
+import CriticalEmbedding.Coefficients.LeadingColumnComparison
+import CriticalEmbedding.Coefficients.RelativeVerticalVanishing
+import CriticalEmbedding.Coefficients.TriangularColumnBounds
+import CriticalEmbedding.Coefficients.TriangularCyclePairs
+import CriticalEmbedding.Coefficients.TriangularColumnElimination
+import CriticalEmbedding.Coefficients.ElectedThomTotalComparison
+import CriticalEmbedding.Coefficients.NativeCubicFrameSlices
+import CriticalEmbedding.Coefficients.NativeCubicHighNode
+import CriticalEmbedding.Coefficients.NativeMaterialSignedGroups
+import CriticalEmbedding.Coefficients.NativeGlobalThom
+import CriticalEmbedding.Coefficients.NativeOriginalGraphSelection
 
 /-!
 # Coefficients mainline exports
@@ -930,8 +948,11 @@ The linked small-side local isomorphism uses its complete tangent ball
 and actual primitive costalk readings. The retained original pair arrow
 is reduced to the two specified total evaluations through an explicit
 homotopy square. The prefix-tail lift has the required total signs and
-recovers the same ambient evaluation under augmentation. Its full chain
-identity and the filtered homology comparison remain to be supplied.
+recovers the same ambient evaluation under augmentation. The full chain
+identity and finite filtered homology comparison now have source proofs.
+Their same-map assembly yields the original retained comparison and
+path-fiber contraction statement; this new chain still awaits native
+verification.
 The physical signed cubic groups retain a single chosen parameter and
 actual test plane, with the high node and registered Schur regularity
 still genuine geometric prerequisites.

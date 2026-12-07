@@ -1,0 +1,131 @@
+import CriticalEmbedding.Coefficients.LeadingColumnComparison
+
+/-! The map on a chain supported through horizontal column r has its
+highest component in that same column. The concrete source and target
+insertions used to remove it preserve every higher-column bound. -/
+
+noncomputable section
+set_option autoImplicit false
+namespace CriticalEmbedding.Coefficients.NestedThomTargetLifts
+open CategoryTheory Function NestedCarrierResolution NestedNormalFlags NestedFlagHomotopies
+open scoped Classical BigOperators
+
+def BelowRow {C : ℕ → ℕ → Type*} [∀ r k,Zero (C r k)] (b : ℕ) (z : ∀ r k,C r k) : Prop :=
+  ∀ r k,b≤r → z r k=0
+
+theorem BelowRow.sub {C : ℕ → ℕ → Type*} [∀ r k,AddCommGroup (C r k)]
+    {b : ℕ} {z w : ∀ r k,C r k} (a : BelowRow b z) (d : BelowRow b w) : BelowRow b (z-w) := by
+  intro r k hr
+  change z r k-w r k=0
+  rw [a _ _ hr,d _ _ hr,sub_self]
+
+theorem BelowRow.tighten {C : ℕ → ℕ → Type*} [∀ r k,Zero (C r k)] {b : ℕ} {z : ∀ r k,C r k}
+    (a : BelowRow (b+1) z) (row : ∀ k,z b k=0) : BelowRow b z := by
+  intro r k h
+  rcases Nat.eq_or_lt_of_le h with e|lt
+  · exact e ▸ row k
+  · exact a r k lt
+
+theorem BelowRow.weaken {C : ℕ → ℕ → Type*} [∀ r k,Zero (C r k)] {a b : ℕ} {z : ∀ r k,C r k}
+    (h : BelowRow a z) (le : a≤b) : BelowRow b z := fun r k d => h r k (le.trans d)
+
+variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M) {I : Type} [Preorder I] (N : I →o Carrier τ M) {c : ℕ}
+local notation "R" => rooms τ N
+local notation "Sv" => verticalD τ N
+local notation "Tv" => RelativeCarrierResolution.vertical G R
+local notation "B" => RelativeCarrierResolution.columnGrid G R
+local notation "diagS" => diagonal τ N
+local notation "diagT" => RelativeCarrierResolution.cutAt G R c
+variable (A : System τ G N c)
+
+theorem cutValue_below {n b : ℕ} {z : diagS n} (h : BelowRow b z.val) :
+    BelowRow b (cutValue τ G N A n z).val.val := by
+  intro r j high
+  change liftTotal τ G N A n z r j=0
+  simp only [liftTotal,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply,
+    Submodule.subtype_apply,Finset.sum_apply]
+  apply Finset.sum_eq_zero
+  intro p _
+  by_cases old : b≤p.1
+  · rw [h _ _ old,map_zero] <;> rfl
+  · exact liftAt_above τ G N A p.1 p.2 _ r j (by omega)
+
+theorem cutValue_top {n r k : ℕ} (sum : r+k=n) (z : diagS n) (h : BelowRow (r+1) z.val) :
+    (cutValue τ G N A n z).val.val r (c+k)=leading τ G N A r k (z.val r k) := by
+  change liftTotal τ G N A n z r (c+k)=_
+  simp only [liftTotal,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply,
+    Submodule.subtype_apply,Finset.sum_apply]
+  rw [Finset.sum_eq_single_of_mem (r,k) (Finset.Nat.mem_antidiagonal.mpr sum)]
+  · exact liftAt_top τ G N A r k _
+  · intro p hp ne
+    have deg := Finset.Nat.mem_antidiagonal.mp hp
+    by_cases high : r+1≤p.1
+    · rw [h _ _ high,map_zero] <;> rfl
+    · apply liftAt_above
+      by_contra h'
+      apply ne
+      apply Prod.ext <;> omega
+
+def signedSlot {n : ℕ} (r k : ℕ) (total : r+k=n) (z : Signed τ N r k) : diagS n :=
+  ⟨Pi.single r (Pi.single k z),by
+    intro u j off
+    by_cases e : u=r
+    · subst u
+      simp [Pi.single_eq_same,show j≠k by omega]
+    · simp [e]⟩
+
+theorem signedSlot_at {n r k : ℕ} (sum : r+k=n) (z : Signed τ N r k) :
+    (signedSlot τ N r k sum z).val r k=z := by simp [signedSlot]
+
+theorem signedSlot_below {n r k : ℕ} (sum : r+k=n) (z : Signed τ N r k) :
+    BelowRow (r+1) (signedSlot τ N r k sum z).val := by
+  intro u j hu
+  simp [signedSlot,show u≠r by omega]
+
+def normalSlot {n : ℕ} (r k : ℕ) (sum : r+(k+1)=n) (z : RelativeCarrierResolution.Group G R r (c+k+1)) : diagT n := by
+  let w := CarrierGrid.single B r (c+k+1) z
+  have deg : CarrierGrid.degree B (c+n) w := CarrierGrid.single_degree B z (by omega)
+  refine ⟨⟨w,deg⟩,?_,?_⟩
+  · intro u j low
+    exact CarrierGrid.single_off B z (Or.inr (by omega))
+  · intro u
+    have e : w u c=0 := CarrierGrid.single_off B z (Or.inr (by omega))
+    rw [e]
+    cases c with
+    | zero => trivial
+    | succ c => exact map_zero _
+
+theorem normalSlot_at {n r k : ℕ} (sum : r+(k+1)=n) (z : RelativeCarrierResolution.Group G R r (c+k+1)) :
+    (normalSlot τ G N r k sum z).val.val r (c+k+1)=z := CarrierGrid.single_self B r (c+k+1) z
+
+theorem normalSlot_below {n r k : ℕ} (sum : r+(k+1)=n) (z : RelativeCarrierResolution.Group G R r (c+k+1)) :
+    BelowRow (r+1) (normalSlot τ G N r k sum z).val.val :=
+  fun u j h => CarrierGrid.single_off B z (Or.inl (by omega))
+
+theorem signedD_below {n b : ℕ} (q : diagS (n+1)) (h : BelowRow b q.val) :
+    BelowRow b (totalD τ N n q).val := by
+  intro r j high
+  change horizontalD τ N r j (q.val (r+1) j)+_ • Sv r j (q.val r (j+1))=0
+  rw [h _ _ (by omega),h _ _ high,map_zero,map_zero,smul_zero,add_zero]
+
+theorem normalD_below {n b : ℕ} (q : diagT (n+1)) (h : BelowRow b q.val.val) :
+    BelowRow b (RelativeCarrierResolution.cutBoundary G R c n q).val.val := by
+  intro r j high
+  change RelativeCarrierResolution.horizontal G R r j (q.val.val (r+1) j)+_ • Tv r j (q.val.val r (j+1))=0
+  rw [h _ _ (by omega),h _ _ high,map_zero,map_zero,smul_zero,add_zero]
+
+theorem signedD_read {n r : ℕ} (q : diagS (n+1)) (h : BelowRow (r+1) q.val) (k : ℕ) :
+    (totalD τ N n q).val r k=((-1:ℤ)^r) • Sv r k (q.val r (k+1)) := by
+  change horizontalD τ N r k _+_ = _
+  rw [h _ _ le_rfl,map_zero,zero_add]
+
+theorem normalD_read {n r : ℕ} (q : diagT (n+1)) (h : BelowRow (r+1) q.val.val) (k : ℕ) :
+    (RelativeCarrierResolution.cutBoundary G R c n q).val.val r k=((-1:ℤ)^r) • Tv r k (q.val.val r (k+1)) := by
+  change RelativeCarrierResolution.horizontal G R r k _+_ = _
+  rw [h _ _ le_rfl,map_zero,zero_add]
+
+theorem double_sign {V : Type*} [AddCommGroup V] (r : ℕ) (x : V) : ((-1:ℤ)^r) • (((-1:ℤ)^r) • x)=x := by
+  rw [smul_smul,←mul_pow]
+  norm_num
+
+end CriticalEmbedding.Coefficients.NestedThomTargetLifts

@@ -1,0 +1,248 @@
+import CriticalEmbedding.Coefficients.NestedSplitFaceBoundary
+import CriticalEmbedding.Coefficients.RelativeTruncatedAugmentation
+
+/-! The filtered normal lift commutes with the two actual integral
+differentials. In each target row the two internal cuts have a shared
+face, and at the first cut only the ordinary local normal operator
+remains. -/
+
+noncomputable section
+set_option autoImplicit false
+namespace CriticalEmbedding.Coefficients.NestedThomLiftBoundary
+
+open CategoryTheory CategoryTheory.Limits HomologicalComplex Function
+open NestedNormalFlags NestedFlagHomotopies NestedCarrierResolution NestedThomTargetLifts
+open NestedFlagCuts NestedSplitBoundary SingularChainComparison
+open scoped Classical BigOperators
+
+variable {I : Type} [Preorder I] {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M) (N : I →o Carrier τ M)
+  {c : ℕ} (A : System τ G N c)
+local notation "R" => rooms τ N
+local notation "TG" r k => RelativeCarrierResolution.Group G R r k
+local notation "dH" b k => RelativeCarrierResolution.horizontal G R b k
+local notation "dV" b k => RelativeCarrierResolution.vertical G R b k
+local notation "at₀" => liftAt τ G N A
+local notation "P" => TopPair.ofSubset G
+
+theorem index_read (r k : ℕ) (i : Fin (r+1)) (q : Signed τ N r k) :
+    at₀ r k q (r-i.val) (c+i.val+k)=cutSign i.val (r-i.val) •
+      splitSigned τ G N (b := r-i.val) (A.value i.val k (c+i.val+k) rfl)
+        (castSource τ N (show r=i.val+(r-i.val) by omega) k q) := by
+  simp only [liftAt,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.comp_apply,Finset.sum_apply,Pi.smul_apply]
+  rw [Finset.sum_eq_single i]
+  · exact congrArg (fun x => cutSign i.val (r-i.val) • x) (put_same τ G N (r-i.val) (c+i.val+k) _)
+  · intro j _ ne
+    have distinct : i.val≠j.val := fun e => ne (Fin.ext e.symm)
+    rw [splitGraded_row_ne τ G N _ _ (r-i.val) (c+i.val+k) (by have := i.isLt; have := j.isLt; omega),smul_zero]
+  · simp
+
+theorem slot {r k a b t : ℕ} (row : r=a+b) (deg : c+a+k=t) (q : Signed τ N r k) :
+    at₀ r k q b t=cutSign a b • splitSigned τ G N (b := b) (A.value a k t deg) (castSource τ N row k q) := by
+  subst t
+  let i : Fin (r+1) := ⟨a,by omega⟩
+  have cut : r-i.val=b := by change r-a=b; omega
+  simpa only [cut,i] using index_read τ G N A r k i q
+
+theorem cast_vertical {r s : ℕ} (h : r=s) (k : ℕ) (q : Signed τ N r (k+1)) :
+    verticalD τ N s k (castSource τ N h (k+1) q)=castSource τ N h k (verticalD τ N r k q) := by
+  subst s
+  rfl
+
+def firstInput (b m : ℕ) : (r k : ℕ) → Signed τ N r k → TG b m
+  | 0,_,_ => 0
+  | r+1,k,q => at₀ r k (horizontalD τ N r k q) b m
+
+def secondInput (b m : ℕ) : (r k : ℕ) → Signed τ N r k → TG b m
+  | _,0,_ => 0
+  | r,k+1,q => ((-1:ℤ)^r) • at₀ r k (verticalD τ N r k q) b m
+
+local notation "hIn" => firstInput τ G N A
+local notation "vIn" => secondInput τ G N A
+
+private theorem split_smul {Z : Type*} [AddCommGroup Z] (a b : ℕ) (x y : Z) :
+    ((-1:ℤ)^b) • (cutSign (a+1) b • (x+parity (a+1) • y))=
+      (cutSign (a+1) b * (-1)^b) • x+
+      ((-1:ℤ)^(a+b+1)) • (cutSign (a+1) b • y) := by
+  rw [NestedThomEvaluation.parity_pow,smul_add,smul_add]
+  simp only [←mul_smul]
+  apply congrArg₂ (·+·)
+  · exact congrArg (fun t : ℤ => t • x) (mul_comm _ _)
+  · apply congrArg (fun t : ℤ => t • y)
+    have e : ((-1:ℤ)^(a+b+1))=(-1)^b*(-1)^(a+1) := by
+      rw [←pow_add]
+      congr 1
+      omega
+    rw [e]
+    ring
+
+/-- Interior cut when there are no singular faces of the input. -/
+private theorem interior_zero (a b : ℕ) (q : Signed τ N (a+b+1) 0) :
+    dH b (c+a) (at₀ (a+b+1) 0 q (b+1) (c+a))+
+    ((-1:ℤ)^b) • dV b (c+a) (at₀ (a+b+1) 0 q b (c+a+1))=
+      hIn b (c+a) (a+b+1) 0 q+vIn b (c+a) (a+b+1) 0 q := by
+  change _=at₀ (a+b) 0 (horizontalD τ N (a+b) 0 q) b (c+a)+0
+  rw [add_zero,slot τ G N A (a := a) (b := b+1) rfl rfl q,
+    slot τ G N A (a := a+1) (b := b) (r := a+b+1) (t := c+a+1) (by omega) (by omega) q,
+    slot τ G N A (a := a) (b := b) rfl rfl (horizontalD τ N (a+b) 0 q),map_smul,map_smul,split_target,
+    A.next_zero a (c+a) rfl]
+  simp only [castSource_refl]
+  rw [←mul_smul,mul_comm ((-1:ℤ)^b),add_comm]
+  exact split_horizontal τ G N (A.value a 0 (c+a) rfl) q
+
+private theorem interior_succ (a b k : ℕ) (q : Signed τ N (a+b+1) (k+1)) :
+    dH b (c+a+(k+1)) (at₀ (a+b+1) (k+1) q (b+1) (c+a+(k+1)))+
+    ((-1:ℤ)^b) • dV b (c+a+(k+1)) (at₀ (a+b+1) (k+1) q b (c+a+(k+1)+1))=
+      hIn b (c+a+(k+1)) (a+b+1) (k+1) q+vIn b (c+a+(k+1)) (a+b+1) (k+1) q := by
+  let m := c+a+(k+1)
+  let h : c+(a+1)+k=m := by dsimp [m]; omega
+  let U := A.value a (k+1) m rfl
+  let V := A.value (a+1) k m h
+  let q' := castSource τ N (show a+b+1=(a+1)+b by omega) (k+1) q
+  change dH b m _+((-1:ℤ)^b) • dV b m _=
+    at₀ (a+b) (k+1) (horizontalD τ N (a+b) (k+1) q) b m+
+      ((-1:ℤ)^(a+b+1)) • at₀ (a+b+1) k (verticalD τ N (a+b+1) k q) b m
+  rw [slot τ G N A (a := a) (b := b+1) rfl rfl q,
+    slot τ G N A (a := a+1) (b := b) (r := a+b+1) (t := m+1) (by omega) (by dsimp [m]; omega) q,
+    slot τ G N A (a := a) (b := b) rfl rfl (horizontalD τ N (a+b) (k+1) q),
+    slot τ G N A (a := a+1) (b := b) (r := a+b+1) (by omega) h (verticalD τ N (a+b+1) k q),
+    map_smul,map_smul,split_target,
+    A.next_succ a k m h,split_add_scale,split_source]
+  simp only [castSource_refl,cast_vertical,split_smul]
+  rw [←add_assoc,add_comm (cutSign a (b+1) • _),split_horizontal τ G N U q]
+
+private theorem leading_succ (b k : ℕ) (q : Signed τ N b (k+1)) :
+    dV b (c+k) (leading τ G N A b (k+1) q)=leading τ G N A b k (verticalD τ N b k q) := by
+  unfold leading
+  simp only [LinearMap.comp_apply,split_target,A.vertex_succ,split_source,cast_vertical]
+
+private theorem no_first_at_top (b m k : ℕ) (q : Signed τ N b k) :
+    hIn b m b k q=0 := by
+  cases b with
+  | zero => rfl
+  | succ b => exact liftAt_above τ G N A b k _ (b+1) m (by omega)
+
+private theorem top_row (b m k : ℕ) (deg : b+m+1=c+b+k) (q : Signed τ N b k) :
+    dH b m (at₀ b k q (b+1) m)+((-1:ℤ)^b) • dV b m (at₀ b k q b (m+1))=
+      hIn b m b k q+vIn b m b k q := by
+  rw [liftAt_above τ G N A b k q (b+1) m (by omega),map_zero,zero_add,
+    no_first_at_top,zero_add]
+  cases k with
+  | zero =>
+    change _=0
+    have e : c=m+1 := by omega
+    subst c
+    rw [liftAt_top,leading_vertex_cycle,smul_zero]
+  | succ k =>
+    have e : m=c+k := by omega
+    subst m
+    change _=((-1:ℤ)^b) • at₀ b k (verticalD τ N b k q) b (c+k)
+    rw [liftAt_top,liftAt_top,leading_succ]
+
+theorem cell_boundary (r k : ℕ) (q : Signed τ N r k) (b m : ℕ) :
+    dH b m (at₀ r k q (b+1) m)+((-1:ℤ)^b) • dV b m (at₀ r k q b (m+1))=
+      hIn b m r k q+vIn b m r k q := by
+  by_cases deg : b+m+1=c+r+k
+  · rcases lt_trichotomy r b with high | eq | low
+    · rw [liftAt_above τ G N A r k q (b+1) m (by omega),
+        liftAt_above τ G N A r k q b (m+1) high,map_zero,map_zero,smul_zero,add_zero]
+      have h : hIn b m r k q=0 := by
+        cases r with
+        | zero => rfl
+        | succ r => exact liftAt_above τ G N A r k _ b m (by omega)
+      rw [h,zero_add]
+      cases k with
+      | zero => rfl
+      | succ k =>
+        change 0=((-1:ℤ)^r) • at₀ r k _ b m
+        rw [liftAt_above τ G N A r k _ b m high,smul_zero]
+    · subst r
+      exact top_row τ G N A b m k deg q
+    · obtain ⟨a,ea⟩ : ∃ a,r=a+b+1 := ⟨r-b-1,by omega⟩
+      subst r
+      have em : m=c+a+k := by omega
+      subst m
+      cases k with
+      | zero => exact interior_zero τ G N A a b q
+      | succ k => exact interior_succ τ G N A a b k q
+  · rw [liftAt_support τ G N A r k q (b+1) m (by omega),
+      liftAt_support τ G N A r k q b (m+1) (by omega),map_zero,map_zero,smul_zero,add_zero]
+    have h : hIn b m r k q=0 := by
+      cases r with
+      | zero => rfl
+      | succ r => exact liftAt_support τ G N A r k _ b m (by omega)
+    rw [h,zero_add]
+    cases k with
+    | zero => rfl
+    | succ k =>
+      change 0=((-1:ℤ)^r) • at₀ r k _ b m
+      rw [liftAt_support τ G N A r k _ b m (by omega),smul_zero]
+
+theorem liftTotal_read (n : ℕ) (z : diagonal τ N n) (b m : ℕ) :
+    liftTotal τ G N A n z b m=
+      ∑ p∈Finset.Nat.antidiagonal n,at₀ p.1 p.2 (z.val p.1 p.2) b m := by
+  simp only [liftTotal,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply,
+    Submodule.subtype_apply,Finset.sum_apply]
+
+theorem diagonal_inputs (n b m : ℕ) (z : diagonal τ N (n+1)) :
+    (∑ p∈Finset.Nat.antidiagonal (n+1),hIn b m p.1 p.2 (z.val p.1 p.2))+
+    (∑ p∈Finset.Nat.antidiagonal (n+1),vIn b m p.1 p.2 (z.val p.1 p.2))=
+    liftTotal τ G N A n (totalD τ N n z) b m := by
+  rw [liftTotal_read,Finset.Nat.sum_antidiagonal_succ,Finset.Nat.sum_antidiagonal_succ']
+  simp only [firstInput,secondInput,add_zero,zero_add]
+  rw [←Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro p _
+  change at₀ p.1 p.2 (horizontalD τ N p.1 p.2 (z.val (p.1+1) p.2)) b m+
+    ((-1:ℤ)^p.1) • at₀ p.1 p.2 (verticalD τ N p.1 p.2 (z.val p.1 (p.2+1))) b m=
+    at₀ p.1 p.2 (horizontalD τ N p.1 p.2 (z.val (p.1+1) p.2)+
+      ((-1:ℤ)^p.1) • verticalD τ N p.1 p.2 (z.val p.1 (p.2+1))) b m
+  rw [map_add,map_smul] <;> rfl
+
+theorem total_boundary (n : ℕ) (z : diagonal τ N (n+1)) :
+    RelativeCarrierResolution.boundary G R (c+n) (targetValue τ G N A (n+1) z)=
+      targetValue τ G N A n (totalD τ N n z) := by
+  apply Subtype.ext
+  funext b m
+  change dH b m (liftTotal τ G N A (n+1) z (b+1) m)+
+    ((-1:ℤ)^b) • dV b m (liftTotal τ G N A (n+1) z b (m+1))=
+      liftTotal τ G N A n (totalD τ N n z) b m
+  rw [←diagonal_inputs τ G N A n b m z,liftTotal_read,liftTotal_read,
+    map_sum,map_sum,Finset.smul_sum,←Finset.sum_add_distrib,←Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun p _ => cell_boundary τ G N A p.1 p.2 (z.val p.1 p.2) b m
+
+def liftChain : total τ N ⟶ RelativeCarrierResolution.cutTotal G R c :=
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (cutValue τ G N A n)) (fun n => by
+    rw [total_d,RelativeCarrierResolution.cutTotal_d]
+    apply ModuleCat.hom_ext
+    apply LinearMap.ext
+    intro z
+    exact Subtype.ext (total_boundary τ G N A n z))
+
+theorem liftChain_f (n : ℕ) :
+    (liftChain τ G N A).f n=ModuleCat.ofHom (cutValue τ G N A n) := rfl
+
+/-- Forgetting all carrier flags gives the actual original system map,
+including its value in the module of cycles at the first degree. -/
+theorem liftChain_augmentation :
+    liftChain τ G N A ≫ RelativeTruncatedAugmentation.chainMap G R c=
+      SignedNormalTotals.systemMap τ G N A := by
+  apply HomologicalComplex.hom_ext
+  intro n
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  intro z
+  apply NormalCycleTruncation.inclusion_injective P c n
+  change NormalCycleTruncation.inclusion P c n
+    ((RelativeTruncatedAugmentation.chainMap G R c).f n (cutValue τ G N A n z))=
+    NormalCycleTruncation.inclusion P c n (SignedNormalTotals.value τ G N A n z)
+  rw [RelativeTruncatedAugmentation.chainMap_read,SignedNormalTotals.value_read]
+  change (fullIso G).inv.f (c+n)
+    (RelativeCarrierResolution.augmentAt G R (c+n) (targetValue τ G N A n z))=_
+  rw [targetValue_augmentation]
+  exact congrArg (fun f : (relative P).X (c+n) ⟶ (relative P).X (c+n) =>
+    f (SignedNormalTotals.component τ G N A n z)) ((HomologicalComplex.eval _ _ (c+n)).mapIso (fullIso G)).hom_inv_id
+
+#print axioms cell_boundary
+#print axioms liftChain
+#print axioms liftChain_augmentation
+end CriticalEmbedding.Coefficients.NestedThomLiftBoundary

@@ -1,0 +1,253 @@
+import CriticalEmbedding.Coefficients.NativeCubicHighNode
+
+/-! # The two signed group elections for the original material pencil
+
+The original prescribed-stress signs are read on the same positive
+coupling interval as the paid geometry. The chart coordinate change
+preserves the definite subspaces of each nominated stress. -/
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Function Filter Module MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical BigOperators ContDiff InnerProductSpace Topology MeasureTheory
+
+section SignTransfer
+
+variable {X Y : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  [AddCommGroup Y] [Module ℝ Y] [FiniteDimensional ℝ Y]
+
+/-- Transport an actual positive or negative subspace through the
+cotangent equivalence. Both quadratic readings are evaluated on the
+same vector. -/
+theorem signed_index_of_reindex (e : X ≃ₗ[ℝ] Y) (A : QuadraticForm ℝ X) (B : QuadraticForm ℝ Y)
+    (agree : ∀ x,A x=B (e x)) (sign : ℝ) : signedInertiaIndex B sign≤signedInertiaIndex A sign := by
+  obtain ⟨D,dim,positive⟩ := exists_definite_testPlane_of_index B sign (le_refl (signedInertiaIndex B sign))
+  let H := D.map e.symm.toLinearMap
+  have dimH : finrank ℝ H=finrank ℝ D := (D.equivMapOfInjective e.symm.toLinearMap e.symm.injective).finrank_eq.symm
+  have good : ∀ x∈H,x≠0 → 0<sign*A x := by
+    rintro x ⟨y,hy,rfl⟩ ne
+    rw [agree,e.apply_symm_apply]
+    exact positive y hy (fun z => ne (by rw [z,map_zero]))
+  exact (dim.symm.trans dimH.symm).le.trans (definite_testPlane_finrank_le_index A sign H good)
+
+end SignTransfer
+
+open Bundle Manifold Matrix CriticalEmbedding.Phase1 GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped BigOperators InnerProductSpace TensorProduct Bundle
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Arr" => FourColumnFamily n Amb
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
+  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "UnitSlow" => M × Icc (0 : ℝ) 1
+local notation "UnitMark" => UnitSlow × Angles
+local notation "Label" => Fin (4*n)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+
+local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
+local notation "Cov" => (Model →L[ℝ] ℝ)
+local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+
+local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
+
+open CriticalEmbedding.SignedPencils
+open CriticalEmbedding.SignedPencils.P03
+open SignedPencilScratch MeasureTheory
+open scoped MeasureTheory
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+
+
+local notation "Mark" => PaidMark n M lo hi
+local notation "OldHeld" e' y => nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code e' y
+
+def originalMaterialSigns (e' : ℝ) : Prop :=
+  ∀ y : Mark,∀ Q : originalHeldForms y.1 (OldHeld e' y),Q≠0 →
+    n/8≤sigPos Q.val.toQuadraticMap ∧ n/8≤sigNeg Q.val.toQuadraticMap
+
+/-- On every positive coupling in the original paid interval the
+actual held pencil has both sign bounds at all material, angle and
+pulse marks. The output retains the original geometry at that same
+coupling. -/
+theorem original_material_signature_window
+    (window : NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
+    ∃ a κ : ℝ,0<a ∧ 0<κ ∧ ∀ e'∈Ioc 0 a,
+      NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code e' κ ∧
+      originalMaterialSigns D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) e' := by
+  let foot : Mark → M := Prod.fst
+  letI : RiemannianBundle (NativeStress.core (I := IM) b foot continuous_fst).Fiber :=
+    ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
+  let σ := NativeStress.reading (I := IM) b foot continuous_fst
+  let axis := fundedTorusAxis n
+  let recv := fundedReceiver D.name
+  let det := restoredMasterCode z D.name recv (rowCode code)
+  let A := CoupledQuint.measuring pos D.name (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+    (paidSiteColor (n := n))
+  let base := fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+  let angles (a l i) (mark : Mark) := publicAngle axis z.elementary a l i mark.2.1
+  let pub := publicScalar axis z raw
+  let orig := originalPublicHarmonic (I := IM) foot angles pub
+  let diag := paidPulse (Fin.last D.beforePulse) (lo := lo) (hi := hi) (M := M)
+  have same : NativeStress.pullbackHarmonics b foot continuous_fst orig=publicHarmonic (n := n) foot σ angles pub :=
+    funext fun w => funext fun a => funext fun l => (publicHarmonic_is_pullback foot angles pub b continuous_fst g w a l).symm
+  obtain ⟨κ,hκ,paid⟩ := window
+  obtain ⟨_,_,a,_,ha,_,_,_,_,_,_,works⟩ := paid
+  refine ⟨a,κ,ha,hκ,?_⟩
+  intro e' he
+  have combined := works e' he
+  refine ⟨combined.2,?_⟩
+  have paidSign : HeldStressInertia foot σ (coupledPhysicalHeld (n := n) foot σ A ds d base recv diag
+      δ C det (NativeStress.pullbackHarmonics b foot continuous_fst orig)) (n/8) e' := by
+    rw [same]
+    exact combined.1.1.1.2.2.1
+  have held := originalHeld_signature g b foot continuous_fst A ds d base recv diag δ C det orig e' paidSign
+  intro y
+  exact originalHeldForms_inertia y.1 (OldHeld e' y) (n/8) (held y)
+
+section Patch
+variable {D raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
+variable (P : Patch ord radius B μ)
+local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
+local notation "Point" P => (ChartSpace×Velocities P)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+
+private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+local notation "Kmark" s:arg => sprayMark ord (μ s.1)
+local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+
+local notation "Dim₄" => (n-1-96*96)
+local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
+
+
+/-- Every nonzero nominated stress in the actual compression inherits
+both original definite subspaces in these same material coordinates. -/
+theorem MaterialKernelPatch.original_material_signed_indices
+    (signs : originalMaterialSigns D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) :
+    let W := Forms b P s
+    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let C₀ := P.cubicCompression b q s hs imm
+    ∀ τ : C₀.ker,τ≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
+      n/9≤signedInertiaIndex (kernelForm W C₀ τ).toQuadraticMap sign := by
+  intro W hs C₀ τ ht sign sg
+  let e := P.cotangentReindex s hs
+  let Q := P.toOriginalForm b s hs (τ:W)
+  have neW : (τ:W)≠0 := fun h => ht (Subtype.ext h)
+  have ne : Q≠0 := fun h => neW ((P.toOriginalForm b s hs).map_eq_zero_iff.mp h)
+  obtain ⟨hp,hn⟩ := signs (Kmark s) Q ne
+  have matchDiag (x : Cov) : (kernelForm W C₀ τ).toQuadraticMap x=Q.val.toQuadraticMap (e x) :=
+    P.toOriginalForm_apply b s hs τ.val x x
+  have transfer := signed_index_of_reindex e _ _ matchDiag sign
+  have hk : n/9≤n/8 := by omega
+  rcases sg with rfl | rfl
+  · rw [signedInertiaIndex_one_eq_sigPos] at transfer
+    exact (hk.trans hp).trans transfer
+  · rw [signedInertiaIndex_neg_one_eq_sigNeg] at transfer
+    exact (hk.trans hn).trans transfer
+
+/-- All actual signed group data at one elected compression. The only
+remaining exceptional-image input concerns the normalized high
+directions where the registered normal fails. The cubic image cover,
+both signs and the high-node election are produced inside. -/
+theorem MaterialKernelPatch.original_material_signed_groups
+    (tail : 1000000000000≤n) (topology : signedHighNodeThreshold96≤n)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) {κ : ℝ} (geom : Runtime κ)
+    (signs : originalMaterialSigns D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
+    (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) (second : (P.rawRead (q,s.1)).2=s.2)
+    (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
+      (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
+      IsOpen T → z∈T → ContDiffAt ℝ ∞ φ z → Injective (fderiv ℝ φ z) →
+        ∃ w∈T,∀ j : Fin (finrank ℝ Cov),(q,φ w)∉P.ambientFailures b (fun _ => originalMaterialPivot j) univ imm)
+    {a : ℕ} (fee : a+(pencilTestDim 96 n+1)≤n) :
+    let W := Forms b P s
+    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let C₀ := P.cubicCompression b q s hs imm
+    (∀ j : Fin (finrank ℝ Cov),differentiableImageCover
+      (highRegisteredSchurFailure W C₀ (RegSpace P s) (originalMaterialPivot j) 96) a) →
+    ∃ hC : Surjective C₀,∀ τ : C₀.ker,τ≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
+      ∃ (A : Submodule ℝ Cov) (j : Fin (finrank ℝ Cov)),finrank ℝ A=n/9 ∧
+      signedCubicGroups W C₀ hC τ sign (univ∩(A:Set Cov)∩{x | (originalMaterialPivot j).read x=1})
+        (P.cubicBeta s) (P.cubicMask s) n := by
+  intro W hs C₀ high
+  obtain ⟨dimX,dimW,square,symm,_,double,minrank⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
+  have hC : Surjective C₀ := (P.normalCoord s imm).surjective.comp (P.formCompression_onto b
+    (materialRawDecode q) s hs onto)
+  have cubic (j : Fin (finrank ℝ Cov)) : differentiableImageCover
+      (regularCubicFailures W C₀ (RegSpace P s) (originalMaterialPivot j) 96 (P.cubicBeta s) (P.cubicMask s)) Dim₄ := by
+    apply ambient_regular_cubic_image_cover W C₀ (RegSpace P s) _ 96 _ _ (square.trans dimX.symm) (by omega)
+    intro U φ openU analytic immersed regular
+    have one (T : Set (Fin 4 → RealChartSpace Dim₄)) (ψ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (v : Fin 4 → RealChartSpace Dim₄)
+        (op : IsOpen T) (hv : v∈T) (smooth : ContDiffAt ℝ ∞ ψ v) (inj : Injective (fderiv ℝ ψ v)) :
+        ∃ w∈T,(q,ψ w)∉P.ambientFailures b (fun _ => originalMaterialPivot j) univ imm := by
+      obtain ⟨w,hw,all⟩ := fiber T ψ v op hv smooth inj
+      exact ⟨w,hw,all j⟩
+    exact P.original_intrinsic_cubic_bad_charts b g (by omega) imm geom q s hq second onto _ one U openU φ
+      analytic immersed (fun y hy => (regular y hy).1) (fun y hy => (regular y hy).2.1)
+      (fun y hy => (regular y hy).2.2)
+  have dimension : finrank ℝ (Fin (n-1) → ℝ)=n-1 := by simp
+  refine ⟨hC,?_⟩
+  intro τ ht sign choice
+  have definite := P.original_material_signed_indices b signs imm q s hq τ ht sign choice
+  exact original_groups_of_two_incidence_covers W C₀ tail topology dimX dimW dimension square hC (RegSpace P s)
+    (P.cubicBeta s) (P.cubicMask s) symm double minrank τ sign definite high fee cubic
+
+end Patch
+
+#print axioms signed_index_of_reindex
+#print axioms original_material_signature_window
+#print axioms MaterialKernelPatch.original_material_signed_indices
+#print axioms MaterialKernelPatch.original_material_signed_groups
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

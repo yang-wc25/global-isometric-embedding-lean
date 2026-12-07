@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.SignedNormalTotals
 import CriticalEmbedding.Coefficients.RelativeCarrierResolution
+import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
 
 /-!
 # Lifting the same normal operators to the actual target resolution
@@ -130,6 +131,10 @@ theorem splitGraded_degree_ne (A : Array τ G N a k m) (q : Signed τ N (a+b) k)
     exact put_degree_ne τ G N b m j ne _
   · exact put_row_ne τ G N b m i j row _
 
+theorem splitGraded_row_ne (A : Array τ G N a k m) (q : Signed τ N (a+b) k)
+    (i j : ℕ) (ne : i≠b) : splitGraded τ G N A q i j=0 :=
+  put_row_ne τ G N b m i j ne _
+
 def fullIso : relative P ≅ RelativeSmallChains.fullComplex G :=
   relativeIso P ≪≫ RelativeSmallChains.nativeIso G
 
@@ -195,6 +200,12 @@ theorem castSource_refl (r k : ℕ) (q : Signed τ N r k) : castSource τ N rfl 
 
 variable {c : ℕ} (A : System τ G N c)
 
+/-- The leading column is the same vertex normal operator on each
+original flag, before any higher flag corrections. -/
+def leading (r k : ℕ) : Signed τ N r k →ₗ[ℤ] TG r (c+k) :=
+  (splitSigned τ G N (a := 0) (b := r) (A.value 0 k (c+k) rfl)).comp
+    (castSource τ N (show r=0+r by omega) k)
+
 def liftAt (r k : ℕ) : Signed τ N r k →ₗ[ℤ] Grid τ G N :=
   ∑ i : Fin (r+1), ((-1:ℤ)^(i.val*(r-i.val))) •
     ((splitGraded τ G N (b := r-i.val) (A.value i.val k (c+i.val+k) rfl)).comp
@@ -213,6 +224,48 @@ theorem liftAt_below (r k : ℕ) (q : Signed τ N r k) (i j : ℕ) (low : j<c) :
   apply Finset.sum_eq_zero
   intro p _
   rw [splitGraded_degree_ne τ G N _ _ i j (by omega),smul_zero]
+
+theorem liftAt_above (r k : ℕ) (q : Signed τ N r k) (i j : ℕ) (high : r<i) :
+    liftAt τ G N A r k q i j=0 := by
+  simp only [liftAt,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.comp_apply,Finset.sum_apply,Pi.smul_apply]
+  apply Finset.sum_eq_zero
+  intro p _
+  rw [splitGraded_row_ne τ G N _ _ i j (by omega),smul_zero]
+
+theorem liftAt_top (r k : ℕ) (q : Signed τ N r k) :
+    liftAt τ G N A r k q r (c+k)=leading τ G N A r k q := by
+  simp only [liftAt,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.comp_apply,Finset.sum_apply,Pi.smul_apply]
+  rw [Finset.sum_eq_single (0 : Fin (r+1))]
+  · simp only [Fin.val_zero,Nat.zero_mul,Nat.sub_zero,pow_zero,one_smul]
+    exact put_same τ G N r (c+k) _
+  · intro p _ ne
+    have pos : 0<p.val := by
+      have nz : p.val≠0 := fun e => ne (Fin.ext e)
+      omega
+    rw [splitGraded_row_ne τ G N _ _ r (c+k) (by omega),smul_zero]
+  · simp
+
+theorem leading_vertex_cycle (t r : ℕ) (D : System τ G N (t+1)) (q : Signed τ N r 0) :
+    RelativeCarrierResolution.vertical G R r t (leading τ G N D r 0 q)=0 := by
+  let V := D.value 0 0 (t+1) rfl
+  have eq : (RelativeCarrierResolution.vertical G R r t).comp (splitRaw τ G N (b := r) V)=0 := by
+    apply equal_on_labels
+    intro v z
+    simp only [LinearMap.comp_apply,splitRaw_attach,LinearMap.zero_apply]
+    change RelativeCarrierResolution.vertical G R r t
+      (RelativeCarrierResolution.relativeInsert G R (tailFlag 0 r v) (t+1)
+        (V (front 0 r v) (projection (sideDeck τ N v) 0 z)))=0
+    rw [RelativeCarrierResolution.relativeInsert_vertical]
+    have closed := congrArg (fun B : Array τ G N 0 0 t =>
+      B (front 0 r v) (projection (sideDeck τ N v) 0 z)) D.vertex_zero
+    change (relative (region τ G (N (front 0 r v (Fin.last 0))))).d (t+1) t
+      (V (front 0 r v) (projection (sideDeck τ N v) 0 z))=0 at closed
+    rw [closed,map_zero]
+  let q₀ := castSource τ N (show r=0+r by omega) 0 q
+  obtain ⟨z,hz⟩ := SignedCoinvariant.project_surjective (NestedCarrierResolution.flip τ N (0+r) 0) q₀
+  change RelativeCarrierResolution.vertical G R r t (splitSigned τ G N V q₀)=0
+  rw [←hz,splitSigned_project]
+  exact DFunLike.congr_fun eq z
 
 theorem forget_liftAt (r k : ℕ) (q : Signed τ N r k) :
     forgetGrid τ G N (liftAt τ G N A r k q)=
@@ -250,10 +303,47 @@ theorem liftTotal_below (n : ℕ) (z : diagonal τ N n) (i j : ℕ) (low : j<c) 
   intro p _
   exact liftAt_below τ G N A p.1 p.2 (z.val p.1 p.2) i j low
 
+theorem liftTotal_top (n : ℕ) (z : diagonal τ N n) :
+    liftTotal τ G N A n z n c=leading τ G N A n 0 (z.val n 0) := by
+  simp only [liftTotal,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply,
+    Submodule.subtype_apply,Finset.sum_apply]
+  rw [Finset.sum_eq_single (n,0)]
+  · exact liftAt_top τ G N A n 0 (z.val n 0)
+  · intro p hp ne
+    have sum := Finset.Nat.mem_antidiagonal.mp hp
+    have lt : p.1<n := by
+      have hn : p.1≠n := by
+        intro eq
+        apply ne
+        apply Prod.ext eq
+        omega
+      omega
+    exact liftAt_above τ G N A p.1 p.2 (z.val p.1 p.2) n c lt
+  · simp
+
 /-- This is a graded map into the original target resolution in degree
 c+n. Its chain identity is proved after the cut-face cancellation. -/
 def targetValue (n : ℕ) : diagonal τ N n →ₗ[ℤ] RelativeCarrierResolution.diagonal G R (c+n) :=
   (liftTotal τ G N A n).codRestrict _ (liftTotal_support τ G N A n)
+
+theorem targetValue_above (n : ℕ) (z : diagonal τ N n) :
+    RelativeCarrierResolution.AboveFloor G R c (targetValue τ G N A n z).val := by
+  refine ⟨liftTotal_below τ G N A n z,?_⟩
+  intro r
+  cases c with
+  | zero => trivial
+  | succ c =>
+    change RelativeCarrierResolution.vertical G R r c (liftTotal τ G N A n z r (c+1))=0
+    by_cases eq : r=n
+    · subst r
+      rw [liftTotal_top]
+      exact leading_vertex_cycle τ G N c n A (z.val n 0)
+    · rw [liftTotal_support τ G N A n z r (c+1) (by omega),map_zero]
+
+/-- The original graded lift lands in the target with the exact degree-c
+cycles used by the relative truncation comparison. -/
+def cutValue (n : ℕ) : diagonal τ N n →ₗ[ℤ] RelativeCarrierResolution.cutAt G R c n :=
+  (targetValue τ G N A n).codRestrict _ (targetValue_above τ G N A n)
 
 theorem forget_liftTotal (n : ℕ) (z : diagonal τ N n) :
     forgetGrid τ G N (liftTotal τ G N A n z)=
@@ -276,5 +366,7 @@ theorem targetValue_augmentation (n : ℕ) (z : diagonal τ N n) :
 #print axioms splitSigned
 #print axioms liftTotal_below
 #print axioms targetValue_augmentation
+#print axioms liftAt_top
+#print axioms cutValue
 
 end CriticalEmbedding.Coefficients.NestedThomTargetLifts
