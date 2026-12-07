@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T13:02:31Z",
+  "commit_sha": "5fb6585b72eb7e5069eb922a0b11fea983292e09",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 5,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.NewBatch10.Atlas.RiemannianMetricExistence",
+    "CriticalEmbedding.NewBatch10.Atlas.OneDimensional"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "MathlibExt.Geometry.Manifold.RiemannianMetricExistenceWanted.riemannianMetricExistence",
+    "MathlibExt.Geometry.Manifold.OneDimensionalWanted.compact_connected_one_manifold_with_boundary_classification",
+    "CriticalEmbedding.NewBatch10.finite_even_boundary_of_compact_one_manifold"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean": {
+      "bytes": 21926,
+      "git_blob_sha": "ff29c80c3ae001668c215ae5b352669fb6df2f1d"
+    },
+    "CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean": {
+      "bytes": 266735,
+      "git_blob_sha": "3cdb63758f1e6c09bf242ab048ccdb828d358e3d"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.NewBatch10.Atlas.RiemannianMetricExistence CriticalEmbedding.NewBatch10.Atlas.OneDimensional",
+      "exit_code": 1,
+      "duration_sec": 43.87,
+      "output_bytes": 10405
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 64.98
+}
