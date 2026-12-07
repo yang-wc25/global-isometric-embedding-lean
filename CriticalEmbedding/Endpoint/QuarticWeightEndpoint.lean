@@ -355,18 +355,38 @@ def InstalledWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas 
             K L β cap ρ (PhysicalIterationState.first h seed.1 seed.2.1) →
           InstalledWeightResult g auxiliary A B P raw cb db K L analytic β hα ρ hρ allowance T
 
-/-- The high observations, normalized map, prices, native tensor, height
-and chosen packet displacement all refer to the actual selected installation.
-The protected physical sequence is constructed from locally attainable steps. -/
-theorem exists_installed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+/-- A fixed installation can be evaluated with any subsequently chosen analytic
+caps that still admit its first state. The atlas price, reserve and the blocks
+are fixed before the starting map, its scale, or its individual weight solves. -/
+def FixedWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M) (price : ℝ) : Prop :=
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  ∀ {a : ℕ} (P : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
+    ∃ reserve : ℝ, 0 < reserve ∧ (‖P‖ * price) * reserve < cb ∧
+      2 * ((‖P‖ * price) * reserve) < db ∧
+      ∀ K L : ℕ → Fin 4 → ℝ≥0, ∃ B : PhysicalTransferBlocks A,
+        QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice (Convergence.Checks.outputGrade
+          (blockExponent (r + 1))) (K r) (L r)) (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+        ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ reserve → ∀ (analytic β : ℕ → ℝ),
+          (∀ r, 0 < analytic r) → (∀ r, 0 ≤ β r) → (∀ r, 2 * β r ≤ blockExponent r / 4096) →
+          ∀ (Fstar : M → V), ContMDiff IM IV ∞ Fstar → ∀ (c : ι → X) (s : {r : ℝ // 0 < r})
+            (hs : (s : ℝ) ≤ 1) (μ : ℝ), 0 < μ → μ ≤ 1 → ∀ (h : ℝ) (hp : 0 < h) (hsmall : h < 1),
+            let σ := (s : ℝ) * μ
+            let cap := finiteExitCap A B analytic ρ hρ
+            let start := PhysicalIterationState.first (n := n) (M := M) h hp hsmall
+            PhysicalIterationStandard A c s hs B.block g Fstar σ 0 start → h ≤ cap 0 →
+            ReachableQuarticComponentSupply A c s hs B.block g Fstar σ K L β cap ρ start →
+            Reference.Draft.heightMargins (P ∘ Fstar) (fun x y ↦ (riemannianEDist IM x y).toReal) cb db →
+            RecordedWeightResult A c s hs B.block g Fstar K L β cap ρ μ h hp hsmall
+
+theorem exists_fixed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
-    ∃ price : ℝ, 0 < price ∧ InstalledWeightEndpoint g auxiliary A price := by
+    ∃ price : ℝ, 0 < price ∧ FixedWeightEndpoint g auxiliary A price := by
   classical
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   obtain ⟨price, hprice, uniform⟩ := exists_uniform_local_physical_pair_series.{u,v} g auxiliary A
   refine ⟨price, hprice, ?_⟩
-  intro a P raw hraw cb db height
-  obtain ⟨reserve, hr, hchord, hvalue, use⟩ := uniform P (half_pos height.1) (half_pos height.2.1)
+  intro a P cb db hcb hdb
+  obtain ⟨reserve, hr, hchord, hvalue, use⟩ := uniform P hcb hdb
   refine ⟨reserve, hr, hchord, hvalue, ?_⟩
   intro K L
   obtain ⟨b, shape, blockUse⟩ := exists_physicalBlockFamily_of_weightPrices A K L
@@ -374,10 +394,60 @@ theorem exists_installed_weight_endpoint (g auxiliary : MetricData) (A : Buffere
   have eps := fun r ↦ (shape r).2.1
   let B := physicalTransferBlocksOfExitFamily A b grades (fun c s hs ↦ (blockUse c s hs).1)
   refine ⟨B, shape, ?_⟩
+  intro ρ hρ hreserve analytic β hα hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall
+    σ cap start initial paid solvers height
+  let D := finiteExitSystem A c s hs b g Fstar σ β cap ρ
+  let record := ExecutedQuarticWeights A c s hs b g Fstar σ K L β
+  let E := D.withRecordedSteps record start
+  have capBounds := finiteExitCap_spec A B c s hs analytic hα ρ hρ
+  have comp (r : ℕ) : quarticBlockComparisonPrice (b (r + 1)).grade (K r) (L r) ≤ (b r).comparisonPrice := by
+    exact le_of_eq (by rw [grades (r + 1), (shape r).2.2.1])
+  have cont : E.Continuation cap ρ := weightContinuation_of_reachable_solves A c s hs
+    b g Fstar σ hA smooth (mul_pos s.property hμ).ne' K L β cap ρ hρ start grades eps
+    (fun r ↦ (shape r).2.2.2.symm.le) comp hβ₀ hβ (fun r ↦ (capBounds r).2.2.1)
+    (fun r ↦ (capBounds r).2.2.2) (blockUse c s hs).1 solvers
+  have startClass : E.standard 0 start := ⟨initial, LocalCorrectionSystem.Reached.initial⟩
+  have zero : E.position start = E.reference := PhysicalIterationState.first_low A c s h hp hsmall
+  have startReg : ContMDiff IM IV ∞ ((s : ℝ) • start.position) := by
+    change ContMDiff IM IV ∞ ((s : ℝ) • (0 : M → V))
+    rw [smul_zero]
+    exact contMDiff_const
+  have firstHeight : Reference.Draft.heightMargins
+      (fun x ↦ P (installedPosition Fstar ((s : ℝ) • start.position) μ x))
+      (fun x y ↦ (riemannianEDist IM x y).toReal) cb db := by
+    simpa only [start, PhysicalIterationState.first, installedPosition, smul_zero, add_zero,
+      Function.comp_apply] using height
+  have edges (r : ℕ) (p q : State) (hop : E.raw r p q) :
+      Nonempty (LocalPhysicalPairEdge A (b r) g Fstar ((s : ℝ) • p.position) ((s : ℝ) • q.position)
+        ((s : ℝ) • p.move q) r c s hs μ p.amplitude (b r).velocityPrice (β r)) :=
+    ⟨PhysicalFiniteStep.localPhysicalPairEdge hop.1 hμ.ne' grades (eps r) (hβ₀ r) (hβ r)⟩
+  let α := physicalUniformThreshold A b analytic ρ hρ
+  obtain ⟨H, metric⟩ := use B State (A.JetSpace c s 0 3 V) ρ hρ hreserve E α β
+    (fun r ↦ (physicalUniformThreshold_spec A b analytic ρ hρ hα r).1) hβ₀ hβ c s hs
+    μ hμ hμ1 start startClass hp hsmall paid zero cont Fstar
+    (fun p ↦ (s : ℝ) • p.position) (fun _ p q ↦ (s : ℝ) • p.move q) smooth startReg edges firstHeight
+  refine ⟨H.forgetStepRecords, fun j ↦ (H.edge j).2, ?_⟩
+  rwa [physicalSeries_first_eq_installedQuarticSeries H Fstar s μ] at metric
+
+/-- The high observations, normalized map, prices, native tensor, height
+and chosen packet displacement all refer to the actual selected installation.
+The protected physical sequence is constructed from locally attainable steps. -/
+theorem exists_installed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    ∃ price : ℝ, 0 < price ∧ InstalledWeightEndpoint g auxiliary A price := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  obtain ⟨price, hprice, fixed⟩ := exists_fixed_weight_endpoint g auxiliary A hA
+  refine ⟨price, hprice, ?_⟩
+  intro a P raw hraw cb db height
+  obtain ⟨reserve, hr, hc, hv, family⟩ := fixed P (half_pos height.1) (half_pos height.2.1)
+  refine ⟨reserve, hr, hc, hv, ?_⟩
+  intro K L
+  obtain ⟨B, shape, use⟩ := family K L
+  refine ⟨B, shape, ?_⟩
   intro ρ hρ hreserve analytic β hα hβ₀ hβ h seed cap
   have hcap (r : ℕ) : 0 < cap r :=
     (finiteExitCap_spec A B (fun _ ↦ 0) ⟨1, zero_lt_one⟩ le_rfl analytic hα ρ hρ r).1
-  obtain ⟨_, _, installer⟩ := exists_finite_installation_height_and_entry_at_scale g auxiliary A b cap ρ hρ hcap a
+  obtain ⟨_, _, installer⟩ := exists_finite_installation_height_and_entry_at_scale g auxiliary A B.block cap ρ hρ hcap a
   obtain ⟨allowance, ha, _, _, install⟩ := installer P cb db height.1 height.2.1
   refine ⟨allowance, ha, ?_⟩
   intro T solvers
@@ -387,40 +457,13 @@ theorem exists_installed_weight_endpoint (g auxiliary : MetricData) (A : Buffere
   obtain ⟨I, hK, hF, hU, smooth, installedHeight, initial⟩ := install T.F T.debit T.width T.slope T.cost
     T.m T.μ T.c T.s T.scale_le_one rawReg rawHeight T.μ_pos T.slope_pos T.debit_smooth T.steps
     T.derivative T.value T.remainder T.stage
-  let Fstar := T.F T.m
-  let σ : ℝ := (T.s : ℝ) * T.μ
-  let D := finiteExitSystem A T.c T.s T.scale_le_one b g Fstar σ β cap ρ
-  let start := PhysicalIterationState.first (n := n) (M := M) h seed.1 seed.2.1
-  let record := ExecutedQuarticWeights A T.c T.s T.scale_le_one b g Fstar σ K L β
-  let E := D.withRecordedSteps record start
-  have capBounds := finiteExitCap_spec A B T.c T.s T.scale_le_one analytic hα ρ hρ
-  have comp (r : ℕ) : quarticBlockComparisonPrice (b (r + 1)).grade (K r) (L r) ≤ (b r).comparisonPrice := by
-    exact le_of_eq (by rw [grades (r + 1), (shape r).2.2.1])
-  have cont : E.Continuation cap ρ := weightContinuation_of_reachable_solves A T.c T.s T.scale_le_one
-    b g Fstar σ hA smooth (mul_pos T.s.property T.μ_pos).ne' K L β cap ρ hρ start grades eps
-    (fun r ↦ (shape r).2.2.2.symm.le) comp hβ₀ hβ (fun r ↦ (capBounds r).2.2.1)
-    (fun r ↦ (capBounds r).2.2.2) (blockUse T.c T.s T.scale_le_one).1 solvers
-  have startClass : E.standard 0 start := ⟨initial.1, LocalCorrectionSystem.Reached.initial⟩
-  have zero : E.position start = E.reference := PhysicalIterationState.first_low A T.c T.s h seed.1 seed.2.1
-  have startReg : ContMDiff IM IV ∞ ((T.s : ℝ) • start.position) := by
-    change ContMDiff IM IV ∞ ((T.s : ℝ) • (0 : M → V))
-    rw [smul_zero]
-    exact contMDiff_const
-  have firstHeight : Reference.Draft.heightMargins
-      (fun x ↦ P (installedPosition Fstar ((T.s : ℝ) • start.position) T.μ x))
+  have terminal : Reference.Draft.heightMargins (P ∘ T.F T.m)
       (fun x y ↦ (riemannianEDist IM x y).toReal) (cb / 2) (db / 2) := by
-    simpa only [start, PhysicalIterationState.first, installedPosition, Pi.smul_apply, smul_zero, Pi.add_apply,
-      add_zero, Fstar] using installedHeight
-  have edges (r : ℕ) (p q : State) (hop : E.raw r p q) :
-      Nonempty (LocalPhysicalPairEdge A (b r) g Fstar ((T.s : ℝ) • p.position) ((T.s : ℝ) • q.position)
-        ((T.s : ℝ) • p.move q) r T.c T.s T.scale_le_one T.μ p.amplitude (b r).velocityPrice (β r)) :=
-    ⟨PhysicalFiniteStep.localPhysicalPairEdge hop.1 T.μ_pos.ne' grades (eps r) (hβ₀ r) (hβ r)⟩
-  let α := physicalUniformThreshold A b analytic ρ hρ
-  obtain ⟨H, metric⟩ := use B State (A.JetSpace T.c T.s 0 3 V) ρ hρ hreserve E α β
-    (fun r ↦ (physicalUniformThreshold_spec A b analytic ρ hρ hα r).1) hβ₀ hβ T.c T.s T.scale_le_one
-    T.μ T.μ_pos T.μ_le_one start startClass seed.1 seed.2.1 seed.2.2 zero cont Fstar
-    (fun p ↦ (T.s : ℝ) • p.position) (fun _ p q ↦ (T.s : ℝ) • p.move q) smooth startReg edges firstHeight
-  refine ⟨I, hK, hF, hU, H.forgetStepRecords, fun j ↦ (H.edge j).2, ?_⟩
-  rwa [physicalSeries_first_eq_installedQuarticSeries H Fstar T.s T.μ] at metric
+    have same : installedPosition (T.F T.m) (fun _ ↦ 0) ((T.s : ℝ) * T.μ) = T.F T.m := by
+      funext x
+      simp [installedPosition]
+    simpa only [same, Function.comp_apply] using installedHeight
+  exact ⟨I, hK, hF, hU, use ρ hρ hreserve analytic β hα hβ₀ hβ (T.F T.m) smooth T.c T.s
+    T.scale_le_one T.μ T.μ_pos T.μ_le_one h seed.1 seed.2.1 initial.1 seed.2.2 solvers terminal⟩
 
 end CriticalEmbedding.Endpoint
