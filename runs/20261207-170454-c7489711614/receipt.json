@@ -1,0 +1,78 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T17:05:38Z",
+  "commit_sha": "c6f69ef63ea5f89698a81a380aa1d51d44022909",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 12,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.EquatorialSignedHomology",
+    "CriticalEmbedding.Coefficients.NormalProductSuspension",
+    "CriticalEmbedding.Coefficients.FullEnergyDiscriminant",
+    "CriticalEmbedding.Coefficients.NativeSmallPathOpen"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.EquivariantSingularHomotopy.integral_equivariant",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.signedPullbackHomologyIso",
+    "CriticalEmbedding.Coefficients.NormalProductSuspension.diskGenerator",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.full_energy_discriminant_slice",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialPathDomain_open",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_prescribed_radii_endpoint",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.bare_of_path_section"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/EquatorialSignedHomology.lean": {
+      "bytes": 6600,
+      "git_blob_sha": "abd2fae56f671938970e72757af07460b137e170"
+    },
+    "CriticalEmbedding/Coefficients/NormalProductSuspension.lean": {
+      "bytes": 14482,
+      "git_blob_sha": "8b6d6872cd4aec33569c15b25bb25f2f12dd6dda"
+    },
+    "CriticalEmbedding/Coefficients/FullEnergyDiscriminant.lean": {
+      "bytes": 20480,
+      "git_blob_sha": "eb35c313c0a081ce4fd3d2c73b665a01d2217002"
+    },
+    "CriticalEmbedding/Coefficients/NativeSmallPathOpen.lean": {
+      "bytes": 22350,
+      "git_blob_sha": "28ffbe749ac842cd089ae31e47741326f41aad5f"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.EquatorialSignedHomology CriticalEmbedding.Coefficients.NormalProductSuspension CriticalEmbedding.Coefficients.FullEnergyDiscriminant CriticalEmbedding.Coefficients.NativeSmallPathOpen",
+      "exit_code": 1,
+      "duration_sec": 29.83,
+      "output_bytes": 465115
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 48.99
+}
