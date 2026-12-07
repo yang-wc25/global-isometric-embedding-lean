@@ -71,7 +71,7 @@
         "FixedChartResidualBounds of the original g",
         "same increment derivative/value budgets and retained height margins"
       ],
-      "status": "canonical; first native failed; four local elaboration repairs await Colab",
+      "status": "canonical four local repairs; retry after infrastructure failure awaits Colab",
       "phase2_mainline": {
         "file": "ScheduledReturnAssembly.lean",
         "public_name": "CriticalEmbedding.ThirdBatch09.scheduled_embedding_of_same_return_estimates",
@@ -91,12 +91,17 @@
           "original metric g and same installed position"
         ],
         "body_started": true,
-        "native_status": "REPAIR_PENDING",
+        "native_status": "RETRY_PENDING_AFTER_HOST_TIMEOUT",
         "candidate": "verification/same-return-assembly/ScheduledReturnAssembly.lean",
         "colab_request": 7476480845,
         "canonical_path": "CriticalEmbedding/ThirdBatch09/ScheduledReturnAssembly.lean",
         "first_native_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/0fb08d115e2a6f215ce59e559c9c78d86361af23/runs/20261207-085500-c7476480845",
-        "repair": "Compose ordinary smooth scalar multiplication in two places; normalize Nat.zero_add in two order-one jets. Public statement unchanged."
+        "repair": "Compose ordinary smooth scalar multiplication in two places; normalize Nat.zero_add in two order-one jets. Public statement unchanged.",
+        "repaired_request": 7477073901,
+        "infrastructure_reply": 7478884801,
+        "infrastructure_error": "Host git rev-parse timed out after 120 seconds; no Lean result returned.",
+        "current_request": 7479021775,
+        "current_request_ref": "efd433141c183206c3a901a1673f467ea4c719ff"
       },
       "historical_status": "canonical-Checks-target-exit0; fresh-independent-strict-and-same-body-private-type-axiom-gates-pending",
       "historical_file": "Checks.lean"
@@ -456,7 +461,7 @@
       "parent": "I04/L01 actual normalized row price",
       "file": "TransportedShapeRowJets.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_jetBudget",
-      "status": "canonical original producer awaits Colab",
+      "status": "canonical original producer; old host execution failed; already covered by later joint producer and refined-consumer request",
       "claim": 7462944129,
       "contract_sha256": "d437ea99134c280e695e2240a5b530bf5ee434f3dec4c61371be86c1b86f82bf",
       "contract_git_blob": "af849ff5f140a2cd5f973cbb6f854a30b9c179c8",
@@ -530,7 +535,14 @@
         "original legal Q04 actuator and metric residual"
       ],
       "historical_status": "implementation-uncompiled",
-      "phase2_mainline": "same transported-column full row budget -> existing shape-floor coefficient estimator"
+      "phase2_mainline": "same transported-column full row budget -> existing shape-floor coefficient estimator",
+      "latest_native_execution": {
+        "request": 7477261327,
+        "reply": 7479094012,
+        "result": "Host git fetch colab-builds timed out after 120 seconds; no Lean result returned in the reply.",
+        "existing_followup_request": 7478667385,
+        "duplicate_retry_submitted": false
+      }
     },
     {
       "id": "T3.09.WSR1.C",
@@ -754,7 +766,7 @@
       "file": "PhysicalStressImage.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
       "claim": 7464743439,
-      "status": "canonical existing producer awaits Colab",
+      "status": "canonical; actual native producer failure minimally repaired; actual shape-map derivative consumer implemented; awaits Colab",
       "contract_sha256": "9d9c59029c12030a76c6c52eabd07e5c20e0611e9cdf65a67df66f4aecb58341",
       "contract_git_blob": "e2231fa9a88ef578988953ae95b89b69aa590424",
       "dependencies": [
@@ -805,17 +817,18 @@
         "public_name": "CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds",
         "file": "PhysicalStressImage.lean",
         "parent_goal": "T3.09.PI1.2",
-        "status": "phase-1 type and dependency boundary frozen; proof not yet written",
+        "status": "canonical complete proof; original frozen public head retained; native validation pending",
         "same_fields": "Actual TB10 hshape; same F, B, frame, strength, ordered columns and amplitude",
         "quantifier_order": "n, the given normed finite-dimensional S and fixed j -> positive K -> q,N,r,b,mu,open domain and actual fields",
         "dependencies": [
           "Phase1.mixedStressCovector",
           "NewBatch09.normalizedNormalShapeRow_frame_apply",
-          "NewBatch09.contDiffOn_normalRowEntryMap",
+          "NewBatch09.normalRowEntryMap_apply",
+          "NewBatch09.bilinearEntries",
           "NewBatch08.weighted_finset_sum_jet_le",
           "ContinuousLinearMap.norm_iteratedFDeriv_comp_left",
           "real adjoint linear isometry and composition",
-          "symmetricSquareRelations.linearMap_qext and TensorProduct.ext'"
+          "symmetricSquareRelations.linearMap_qext and TensorProduct.ext"
         ],
         "retained_obligations": [
           "actual projected-Hessian hshape on the same open domain",
@@ -827,7 +840,19 @@
           "zero-order symbol or inverse estimate",
           "forcing or global quartic residual"
         ],
-        "node_count_change": 0
+        "node_count_change": 0,
+        "proof": "Construct fixed stress reading, derive B=entryMap.adjoint.comp reading on the same open domain from hshape, then transport only the supplied same-order row budgets through fixed linear maps.",
+        "constant": "1 + norm(fixed stress reading) * norm(bilinearEntries n), chosen before q,N,r,b,mu and all actual fields"
+      },
+      "latest_native_execution": {
+        "request": 7477074260,
+        "reply": 7479000506,
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/0c5f55609932b5177b8266f875924026ffec796f/runs/20261207-101821-c7477074260",
+        "target_build_exit": 1,
+        "target_build_seconds": 204.06,
+        "axioms_ran": false,
+        "errors": "PI1 line 61 rewrite under an unreduced lambda; line 63 residual definitional equality for toLinearMap₁₂.",
+        "repair": "Explicitly change the same chart derivative application before rewriting; close the same two-slot reading coercions by rfl. Public head unchanged."
       }
     },
     {
@@ -836,7 +861,7 @@
       "file": "PhysicalStressImage.lean",
       "kind": "canonical-same-native-canonical-normal-strain-consumer",
       "public_constants_added": 1,
-      "status": "canonical named original consumer awaits Colab",
+      "status": "canonical original consumer; requires repaired PI1 and awaits public native gate",
       "contract_sha256": "cceecf3ff9f083d5ea84364032afd1a64b70e2bd2fcbc0c73f5b1c9f906c874d",
       "contract_git_blob": "13ad4e0abb576cd9f3e6bbe9c8fe2e225fb089a0",
       "dependencies": [
@@ -887,7 +912,7 @@
       "file": "FullNormalStressKernel.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero",
       "claim": 7465193850,
-      "status": "canonical existing producer awaits Colab",
+      "status": "original canonical producer module built in the failed combined request; public axioms and current consumer still await Colab",
       "contract_sha256": "9ecc18f2b29260e6ed0c2394dbb860126963c596e4c7389163e83a7b031d529a",
       "contract_git_blob": "34b580f384e03f32b82356594771615c5704ba30",
       "dependencies": [
@@ -932,7 +957,15 @@
       ],
       "implementation_sha256": "1fde723c933d3df65ab6d9b9d7dfe055dc6ee57db26ddee11e5932389b6cb2d3",
       "historical_status": "implementation-uncompiled",
-      "phase2_mainline": "full normal menu identifies selected-row kernel with the same trueSecondForm kernel"
+      "phase2_mainline": "full normal menu identifies selected-row kernel with the same trueSecondForm kernel",
+      "latest_native_execution": {
+        "request": 7477074260,
+        "reply": 7479000506,
+        "module_result": "Built CriticalEmbedding.ThirdBatch09.FullNormalStressKernel (6.5s)",
+        "combined_target_exit": 1,
+        "axioms_ran": false,
+        "scope": "The original PI2 module compiled; this is not acceptance of the failed two-target request or the later consumer."
+      }
     },
     {
       "id": "T3.09.PI2.C",
@@ -940,7 +973,7 @@
       "file": "FullNormalStressKernel.lean",
       "kind": "canonical-same-comparison-complete-normal-kernel-to-full-strain",
       "public_constants_added": 1,
-      "status": "canonical named original consumer awaits Colab",
+      "status": "canonical original consumer; imported repaired PI1 and public native gate pending",
       "contract_sha256": "2b3d317dbd9786a56167e31d2b5a173785292be194d030ac6ee33bf5bfeb5d20",
       "contract_git_blob": "672f81061226b6ed72e517fb5076f043114d8c0d",
       "dependencies": [
@@ -1116,7 +1149,7 @@
       "file": "TransportedShapeRowJets.lean",
       "kind": "canonical-existing-same-field-refined-positive-order-row-consumer",
       "claim": 7472818205,
-      "status": "canonical original head and proof named; awaits Colab",
+      "status": "canonical original head and proof named; joint request 7478667385 awaits actual Colab result",
       "public_constants_added": 1,
       "contract_bytes": 1595,
       "contract_sha256": "b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850",

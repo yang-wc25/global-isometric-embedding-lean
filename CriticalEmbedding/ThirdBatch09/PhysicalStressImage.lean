@@ -1,3 +1,5 @@
+import CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading
+import CriticalEmbedding.NewBatch09.Normal.StrengthenedFrameShape
 import CriticalEmbedding.Installation.NativeShapeTransform
 import CriticalEmbedding.Foundations.Phase1.TensorInterfaces
 import CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain
@@ -58,12 +60,14 @@ theorem native_row_image_iff_physical_stress_annihilation
         congrArg (fun z : E n => (s : ℝ) • z) hvw
     · intro z
       obtain ⟨v, hv⟩ := hchartDeriv.surjective ((s : ℝ) • z)
-      exact ⟨v, by rw [hv, smul_smul, inv_mul_cancel₀ s.property.ne', one_smul]⟩
+      refine ⟨v, ?_⟩
+      change (s : ℝ)⁻¹ • (mvfderiv 𝓘(ℝ, E n) (e : M → E n) x) v = z
+      rw [hv, smul_smul, inv_mul_cancel₀ s.property.ne', one_smul]
   have hread (v w : V) :
       reading (symmetricSquareProduct V v w) = W (L v) (L w) := by
     change symmetricBilinearDescend W.toLinearMap₁₂ hW.eq
       (symmetricSquareLinearMap L.toLinearMap (symmetricSquareProduct V v w)) = _
-    rw [Phase1.symmetricSquareLinearMap_product, symmetricBilinearDescend_product]
+    rw [Phase1.symmetricSquareLinearMap_product, symmetricBilinearDescend_product] <;> rfl
   have hrow (i : Fin q) (v w : V) :
       B (symmetricSquareProduct V v w) i =
         d * normalizedNormalShapeRow μ f (U i) y (L v) (L w) := by
@@ -180,5 +184,246 @@ theorem inImage_normal_strain_eqOn_of_physical_stress_annihilation
   have hxy : c + (s : ℝ) • y = e x := (e.right_inv (hchart hy)).symm
   exact (native_row_image_iff_physical_stress_annihilation F hF e he x hx c s y hxy
     μ hμ U (W y) (hsym y hy)).2 (hstress y hy)
+
+open CriticalEmbedding.Phase1
+
+private def actualStressMatrixReading {n : ℕ} {S : Type*}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) :
+    S →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n) :=
+  (EuclideanSpace.equiv (Fin n × Fin n) ℝ).symm.toContinuousLinearMap.comp
+    (ContinuousLinearMap.pi fun ab : Fin n × Fin n =>
+      Phase1.mixedStressCovector j (EuclideanSpace.proj ab.1) (EuclideanSpace.proj ab.2))
+
+private theorem actualShapeMap_eq_adjoint_entry_map {n q N : ℕ} {S : Type*}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (μ : ℝ) (F : E n → E N)
+    (frame : E n → E q →L[ℝ] E N) (strength : E n → E q →L[ℝ] E q)
+    (B : E n → S →L[ℝ] E q) (y : E n)
+    (hshape : ∀ v z : E n,
+      B y (j.symm (symmetricSquareProduct (E n) v z)) =
+        μ⁻¹ • ((frame y).comp (strength y)).adjoint
+          ((LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ.starProjection
+            (fderiv ℝ (fderiv ℝ F) y v z))) :
+    B y = (normalRowEntryMap μ F
+      (fun (i : Fin q) (x : E n) => frame x (strength x (EuclideanSpace.single i (1 : ℝ))))
+      y).adjoint.comp (actualStressMatrixReading j) := by
+  classical
+  let U := fun (i : Fin q) (x : E n) => frame x (strength x (EuclideanSpace.single i (1 : ℝ)))
+  let row := fun i : Fin q => normalizedNormalShapeRow μ F (U i) y
+  let A := normalRowEntryMap μ F U y
+  let e := fun a : Fin n => (EuclideanSpace.single a (1 : ℝ) : E n)
+  let t := fun a b : Fin n => j.symm (symmetricSquareProduct (E n) (e a) (e b))
+  have hread (i : Fin q) (v w : E n) :
+      (B y (j.symm (symmetricSquareProduct (E n) v w))) i = row i v w := by
+    change _ = normalizedNormalShapeRow μ F
+      (fun x => frame x (strength x (EuclideanSpace.single i (1 : ℝ)))) y v w
+    rw [hshape v w, normalizedNormalShapeRow_frame_apply, ContinuousLinearMap.adjoint_comp]
+    change μ⁻¹ * ((strength y).adjoint ((frame y).adjoint (nativeSecondFormArray F y v w))) i =
+      ((strength y).adjoint ((frame y).adjoint (nativeSecondFormArray F y v w))) i / μ
+    rw [div_eq_mul_inv, mul_comm]
+  have hsym (i : Fin q) (v w : E n) : row i v w = row i w v := by
+    calc
+      _ = (B y (j.symm (symmetricSquareProduct (E n) v w))) i := (hread i v w).symm
+      _ = (B y (j.symm (symmetricSquareProduct (E n) w v))) i := by
+        rw [symmetricSquareProduct_comm (E n) v w]
+      _ = _ := hread i w v
+  have hJ (a b : Fin n) : actualStressMatrixReading j (t a b) =
+      (1 / 2 : ℝ) • (EuclideanSpace.single (a,b) (1 : ℝ) +
+        EuclideanSpace.single (b,a) (1 : ℝ)) := by
+    apply (EuclideanSpace.equiv (Fin n × Fin n) ℝ).injective
+    funext ab
+    rcases ab with ⟨c,d⟩
+    change Phase1.mixedStressCovector j (EuclideanSpace.proj c) (EuclideanSpace.proj d)
+      (j.symm (symmetricSquareProduct (E n) (e a) (e b))) = _
+    rw [Phase1.mixedStressCovector_apply, LinearEquiv.apply_symm_apply,
+      contractionKernelCovectorEval_apply, contractionKernelQuotientMap_product]
+    change (1/2 : ℝ) * (e a d * e b c + e b d * e a c) = (1/2 : ℝ) *
+      ((EuclideanSpace.single (a,b) (1 : ℝ) : EuclideanSpace ℝ (Fin n × Fin n)) (c,d) +
+        (EuclideanSpace.single (b,a) (1 : ℝ) : EuclideanSpace ℝ (Fin n × Fin n)) (c,d))
+    simp only [e, EuclideanSpace.single, PiLp.single_apply, Prod.mk.injEq]
+    have mulIndicator (p q : Prop) [Decidable p] [Decidable q] :
+        (if p then (1 : ℝ) else 0) * (if q then (1 : ℝ) else 0) =
+          (if p ∧ q then (1 : ℝ) else 0) := by
+      by_cases hp : p <;> by_cases hq : q <;> simp [hp, hq]
+    rw [mulIndicator (d = a) (c = b), mulIndicator (d = b) (c = a),
+      and_comm (d = a) (c = b), and_comm (d = b) (c = a)]
+    ring
+  have hA (i : Fin q) :
+      A (EuclideanSpace.single i (1 : ℝ)) = bilinearEntries n (row i) := by
+    change normalRowEntryMap μ F U y _ = _
+    rw [normalRowEntryMap_apply]
+    apply congrArg (bilinearEntries n)
+    change (∑ k : Fin q, (EuclideanSpace.single i (1 : ℝ) : E q) k • row k) = row i
+    calc
+      _ = (EuclideanSpace.single i (1 : ℝ) : E q) i • row i := by
+        apply Finset.sum_eq_single i
+        · intro k _ hki
+          simp only [EuclideanSpace.single, PiLp.single_eq_of_ne hki, zero_smul]
+        · simp
+      _ = _ := by simp only [EuclideanSpace.single, PiLp.single_eq_same, one_smul]
+  have hpair (a b : Fin n) :
+      B y (t a b) = A.adjoint (actualStressMatrixReading j (t a b)) := by
+    apply (EuclideanSpace.equiv (Fin q) ℝ).injective
+    funext i
+    change (B y (t a b)) i = (A.adjoint (actualStressMatrixReading j (t a b))) i
+    calc
+      _ = row i (e a) (e b) := hread i (e a) (e b)
+      _ = (1/2 : ℝ) * (row i (e a) (e b) + row i (e b) (e a)) := by
+        rw [hsym i (e b) (e a)]
+        ring
+      _ = inner ℝ (actualStressMatrixReading j (t a b))
+          (A (EuclideanSpace.single i (1 : ℝ))) := by
+        rw [hJ a b, hA i, real_inner_smul_left, inner_add_left]
+        simp only [EuclideanSpace.inner_single_left, map_one, one_mul, bilinearEntries_apply, e]
+      _ = inner ℝ (EuclideanSpace.single i (1 : ℝ))
+          (A.adjoint (actualStressMatrixReading j (t a b))) :=
+        (real_inner_comm _ _).trans (A.adjoint_inner_right _ _).symm
+      _ = _ := by simp only [EuclideanSpace.inner_single_left, map_one, one_mul]
+  have hall : (B y).toLinearMap.comp j.symm.toLinearMap =
+      (A.adjoint.comp (actualStressMatrixReading j)).toLinearMap.comp j.symm.toLinearMap := by
+    apply (symmetricSquareRelations (E n)).linearMap_qext
+    apply TensorProduct.ext
+    apply (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.ext
+    intro a
+    apply (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.ext
+    intro b
+    change B y (j.symm (symmetricSquareProduct (E n) (EuclideanSpace.basisFun (Fin n) ℝ a)
+      (EuclideanSpace.basisFun (Fin n) ℝ b))) =
+      A.adjoint (actualStressMatrixReading j (j.symm (symmetricSquareProduct (E n)
+        (EuclideanSpace.basisFun (Fin n) ℝ a) (EuclideanSpace.basisFun (Fin n) ℝ b))))
+    simp only [EuclideanSpace.basisFun_apply]
+    exact hpair a b
+  apply ContinuousLinearMap.ext
+  intro v
+  have h := DFunLike.congr_fun hall (j v)
+  change B y (j.symm (j v)) = A.adjoint (actualStressMatrixReading j (j.symm (j v))) at h
+  simpa only [j.symm_apply_apply] using h
+
+theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
+    {n : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) :
+    ∃ K : ℝ, 0 < K ∧ ∀ (q N r : ℕ) (b μ : ℝ), 1 ≤ r → 0 ≤ b →
+      ∀ (Ω : Set (E n)), IsOpen Ω → ∀ (F : E n → E N)
+        (frame : E n → E q →L[ℝ] E N) (strength : E n → E q →L[ℝ] E q)
+        (B : E n → S →L[ℝ] E q),
+      (∀ y ∈ Ω, ∀ v z : E n,
+        B y (j.symm (symmetricSquareProduct (E n) v z)) =
+          μ⁻¹ • ((frame y).comp (strength y)).adjoint
+            ((LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ.starProjection
+              (fderiv ℝ (fderiv ℝ F) y v z))) →
+      let U := fun (i : Fin q) (y : E n) =>
+        frame y (strength y (EuclideanSpace.single i (1 : ℝ)))
+      ∀ R : Fin q → ℝ,
+        (∀ i, ContDiffOn ℝ r (normalizedNormalShapeRow μ F (U i)) Ω) →
+        (∀ i, ∀ y ∈ Ω, b^(r-1) * ‖iteratedFDeriv ℝ r
+          (normalizedNormalShapeRow μ F (U i)) y‖ ≤ R i) →
+        ContDiffOn ℝ r B Ω ∧ ∀ y ∈ Ω,
+          b^(r-1) * ‖iteratedFDeriv ℝ r B y‖ ≤ K * ∑ i, R i := by
+  classical
+  let Jj := actualStressMatrixReading j
+  let K := 1 + ‖Jj‖ * ‖bilinearEntries n‖
+  have hK : 0 < K := by
+    dsimp only [K]
+    positivity
+  refine ⟨K, hK, ?_⟩
+  intro q N r b μ _hr hb Ω hΩ F frame strength B hshape U R hrow hR
+  let Entries := EuclideanSpace ℝ (Fin n × Fin n)
+  let Form := E n →L[ℝ] E n →L[ℝ] ℝ
+  let row (i : Fin q) := normalizedNormalShapeRow μ F (U i)
+  let adjLin : (E q →L[ℝ] Entries) →ₗ[ℝ] (Entries →L[ℝ] E q) :=
+    { toFun := fun A => A.adjoint
+      map_add' := fun A D => ContinuousLinearMap.adjoint.map_add A D
+      map_smul' := fun c A => by
+        simpa using (map_smulₛₗ (ContinuousLinearMap.adjoint
+          (𝕜 := ℝ) (E := E q) (F := Entries)) c A) }
+  let P : (E q →L[ℝ] Entries) →L[ℝ] (S →L[ℝ] E q) :=
+    (ContinuousLinearMap.precomp (E q) Jj).comp adjLin.toContinuousLinearMap
+  have hP : ‖P‖ ≤ ‖Jj‖ := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    intro A
+    change ‖A.adjoint.comp Jj‖ ≤ ‖Jj‖ * ‖A‖
+    calc
+      _ ≤ ‖A.adjoint‖ * ‖Jj‖ := ContinuousLinearMap.opNorm_comp_le _ _
+      _ = _ := by rw [ContinuousLinearMap.adjoint.norm_map, mul_comm]
+  let coord : Fin q → E q →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin q => ℝ)
+  let ins (i : Fin q) := ContinuousLinearMap.smulRightL ℝ (E q) Entries (coord i)
+  let L (i : Fin q) := (ins i).comp (bilinearEntries n)
+  have hcoord (i : Fin q) : ‖coord i‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    simpa only [one_mul, coord, PiLp.proj_apply] using PiLp.norm_apply_le v i
+  have hins (i : Fin q) : ‖ins i‖ ≤ 1 := by
+    calc
+      _ ≤ ‖ContinuousLinearMap.smulRightL ℝ (E q) Entries‖ * ‖coord i‖ :=
+        (ContinuousLinearMap.smulRightL ℝ (E q) Entries).le_opNorm (coord i)
+      _ ≤ 1 * 1 := mul_le_mul ContinuousLinearMap.norm_smulRightL_le (hcoord i)
+        (coord i).opNorm_nonneg zero_le_one
+      _ = 1 := one_mul _
+  have hL (i : Fin q) : ‖L i‖ ≤ ‖bilinearEntries n‖ := by
+    calc
+      _ ≤ ‖ins i‖ * ‖bilinearEntries n‖ := ContinuousLinearMap.opNorm_comp_le _ _
+      _ ≤ 1 * ‖bilinearEntries n‖ := mul_le_mul_of_nonneg_right (hins i) (norm_nonneg _)
+      _ = _ := one_mul _
+  let T (i : Fin q) : Form →L[ℝ] (S →L[ℝ] E q) := P.comp (L i)
+  let g (i : Fin q) (x : E n) := T i (row i x)
+  have hT (i : Fin q) : ‖T i‖ ≤ K := by
+    calc
+      _ ≤ ‖P‖ * ‖L i‖ := ContinuousLinearMap.opNorm_comp_le _ _
+      _ ≤ ‖Jj‖ * ‖bilinearEntries n‖ :=
+        mul_le_mul hP (hL i) (norm_nonneg _) (norm_nonneg _)
+      _ ≤ _ := by dsimp only [K]; linarith
+  have hentry (x : E n) : normalRowEntryMap μ F U x = ∑ i, L i (row i x) := by
+    apply ContinuousLinearMap.ext
+    intro e
+    rw [normalRowEntryMap_apply, map_sum, _root_.sum_apply]
+    apply Finset.sum_congr rfl
+    intro i _
+    exact (bilinearEntries n).map_smul (e i) (normalizedNormalShapeRow μ F (U i) x)
+  have hsum : Set.EqOn B (fun x => ∑ i, g i x) Ω := by
+    intro y hy
+    calc
+      B y = P (normalRowEntryMap μ F U y) :=
+        actualShapeMap_eq_adjoint_entry_map j μ F frame strength B y (hshape y hy)
+      _ = P (∑ i, L i (row i y)) := congrArg P (hentry y)
+      _ = ∑ i, g i y := by
+        change P (∑ i, L i (row i y)) = ∑ i, P (L i (row i y))
+        rw [map_sum]
+  have hg (i : Fin q) : ContDiffOn ℝ r (g i) Ω :=
+    (T i).contDiff.comp_contDiffOn (hrow i)
+  have hsumreg : ContDiffOn ℝ r (fun x => ∑ i, g i x) Ω := by
+    apply ContDiffOn.sum
+    intro i _
+    exact hg i
+  refine ⟨hsumreg.congr hsum, ?_⟩
+  intro y hy
+  have heq : iteratedFDeriv ℝ r B y = iteratedFDeriv ℝ r (fun x => ∑ i, g i x) y := by
+    simpa only [iteratedFDerivWithin_of_isOpen _ hΩ hy] using
+      (iteratedFDerivWithin_congr (𝕜 := ℝ) hsum hy r)
+  have htriangle : ‖iteratedFDeriv ℝ r (fun x => ∑ i, g i x) y‖ ≤
+      ∑ i, ‖iteratedFDeriv ℝ r (g i) y‖ := by
+    have hs := NewBatch08.weighted_finset_sum_jet_le Finset.univ hΩ.uniqueDiffOn hy g
+      (fun i _ => hg i y hy) (δ := 1) zero_le_one
+      (fun i => ‖iteratedFDerivWithin ℝ r (g i) Ω y‖)
+      (fun i _ => by simp only [one_pow, one_mul, le_refl])
+    simpa only [one_pow, one_mul, iteratedFDerivWithin_of_isOpen _ hΩ hy] using hs
+  have hweight : 0 ≤ b^(r-1) := pow_nonneg hb _
+  have hi (i : Fin q) : b^(r-1) * ‖iteratedFDeriv ℝ r (g i) y‖ ≤ K * R i := by
+    have hd := (T i).norm_iteratedFDeriv_comp_left
+      ((hrow i).contDiffAt (hΩ.mem_nhds hy)) (n := r) le_rfl
+    have hRi : 0 ≤ R i := (mul_nonneg hweight (norm_nonneg _)).trans (hR i y hy)
+    calc
+      _ ≤ b^(r-1) * (‖T i‖ * ‖iteratedFDeriv ℝ r (row i) y‖) :=
+        mul_le_mul_of_nonneg_left hd hweight
+      _ = ‖T i‖ * (b^(r-1) * ‖iteratedFDeriv ℝ r (row i) y‖) := by ring
+      _ ≤ ‖T i‖ * R i := mul_le_mul_of_nonneg_left (hR i y hy) (norm_nonneg _)
+      _ ≤ K * R i := mul_le_mul_of_nonneg_right (hT i) hRi
+  rw [heq]
+  calc
+    _ ≤ b^(r-1) * ∑ i, ‖iteratedFDeriv ℝ r (g i) y‖ :=
+      mul_le_mul_of_nonneg_left htriangle hweight
+    _ = ∑ i, b^(r-1) * ‖iteratedFDeriv ℝ r (g i) y‖ := Finset.mul_sum ..
+    _ ≤ ∑ i, K * R i := Finset.sum_le_sum fun i _ => hi i
+    _ = K * ∑ i, R i := (Finset.mul_sum ..).symm
 
 end CriticalEmbedding.ThirdBatch09
