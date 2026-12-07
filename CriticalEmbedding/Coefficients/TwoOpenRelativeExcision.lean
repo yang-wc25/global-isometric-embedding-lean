@@ -30,7 +30,7 @@ def inside (X : TopCat) (U : Set X) (k : ℕ) : Submodule ℤ (SingularChain X k
 theorem in_iff (U : Set X) (c : SingularChain X k) :
     c∈inside X U k ↔ ∀ σ∈c.support,range (TopCat.toSSetObjEquiv X _ σ)⊆U := Iff.rfl
 
-theorem in_mono {U V : Set X} (h : U⊆V) : inside X U k≤inside X V k :=
+theorem in_mono {U V : Set X} (h : U⊆V) : inside X U k ≤ inside X V k :=
   fun _ hc _ hσ => (hc hσ).trans h
 
 theorem in_univ (X : TopCat) (k : ℕ) (c : SingularChain X k) : c∈inside X univ k :=
@@ -240,7 +240,9 @@ theorem inclusion_injective (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (cover
   intro q hq
   obtain ⟨c,rfl⟩ := (cycleBoundaries X U (U∩V) k).mkQ_surjective q
   change (cycleBoundaries X univ V k).mkQ (includeCycles U V k c)=0 at hq
-  have hb : c.val∈boundaries X univ V k := (Submodule.Quotient.mk_eq_zero _).mp hq
+  have hb' : includeCycles U V k c∈cycleBoundaries X univ V k :=
+    (Submodule.Quotient.mk_eq_zero (cycleBoundaries X univ V k)).mp hq
+  have hb : c.val∈boundaries X univ V k := hb'
   obtain ⟨b,_,v,hv,eq⟩ := (mem_boundaries univ V _).mp hb
   obtain ⟨a,ha,t,ht,e⟩ := relative_filling U V hU hV cover _ c.property.1 c.property.2 b v hv eq
   apply (Submodule.mem_bot ℤ).mpr

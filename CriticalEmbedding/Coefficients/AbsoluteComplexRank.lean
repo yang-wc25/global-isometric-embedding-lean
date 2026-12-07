@@ -64,6 +64,12 @@ selected later. -/
 def absoluteComplexRankThreshold (C : ℕ) : ℕ :=
   max (inertiaSquareRootReserve (10000*(C+1))).choose 100
 
+private theorem tailTerm_le_reserve (s t : ℕ) : t ≤ 80*(1+s+2*t) := by omega
+
+private theorem lower_rank_cutoff (n : ℕ) (large : 100≤n) : 2≤49*n/50 := by omega
+
+private theorem mul_le_rank_cutoff (n r : ℕ) (h : r≤49*n/50) : 50*r≤49*n := by omega
+
 theorem absoluteComplexRankThreshold_fee (C n m : ℕ)
     (hn : absoluteComplexRankThreshold C ≤ n)
     (hinv : (n+1).choose 2 ≤ m+C*n*(Nat.sqrt n+1)) :
@@ -71,12 +77,13 @@ theorem absoluteComplexRankThreshold_fee (C n m : ℕ)
       n + ((r+1).choose 2 - 1 + r*(n-r)) < m := by
   have hn0 : (inertiaSquareRootReserve (10000*(C+1))).choose ≤ n := (le_max_left _ _).trans hn
   have hn100 : 100 ≤ n := (le_max_right _ _).trans hn
-  have hreserve := (inertiaSquareRootReserve (10000*(C+1))).choose_spec n hn0
-    (10000*(C+1)*(Nat.sqrt n+1)) le_rfl
-  have htail : 10000*(C+1)*(Nat.sqrt n+1) ≤ n := by omega
-  refine ⟨by omega,?_⟩
+  have htail : 10000*(C+1)*(Nat.sqrt n+1) ≤ n :=
+    (tailTerm_le_reserve (Nat.sqrt n+1) _).trans
+      ((inertiaSquareRootReserve (10000*(C+1))).choose_spec n hn0 _ le_rfl)
+  refine ⟨lower_rank_cutoff n hn100,?_⟩
   intro r hr
-  exact complexRankChartFee (by omega) (by omega) (by omega) htail hinv
+  exact complexRankChartFee ((by decide : 1≤100).trans hn100) (Nat.le_add_left 1 (Nat.sqrt n))
+    (mul_le_rank_cutoff n r hr) htail hinv
 
 /-- Every nonzero complex form annihilating the true surviving ordinary
 list has rank above the 98-percent cutoff on a conull subset of the

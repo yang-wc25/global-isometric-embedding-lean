@@ -513,23 +513,24 @@ private theorem elect_sparse_matrix_normal {n v : ℕ} (C : ℕ) (hn : (largePro
     (sparseCentralForm i S) nonsing (P*S.transpose) isotropic
   exact ⟨i,z,u,s,pivot,hit,onto,bill⟩
 
-private theorem pull_elected_matrix_normal {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [Fintype V]
-    {a v r : ℕ} (ord : Fin v ≃ V) (X : E → V → Fin a → ℂ) (w : E) (dx : DifferentiableAt ℂ X w)
-    (sx : Function.Surjective (fderiv ℂ X w)) (s : LargeSparseRankChart a r) (i : Fin r ↪ Fin v)
-    (S : Matrix (Fin r) (Fin v) ℂ) (pivot : (S.submatrix id i).det≠0)
-    (F : Matrix (Fin r) (Fin r) ℂ)
-    (zero : largeSparseNormal s F ((Matrix.of fun h j => X w (ord j) h)*S.transpose)=0)
-    (onto : Function.Surjective (fderiv ℂ (largeSparseNormal s F) ((Matrix.of fun h j => X w (ord j) h)*S.transpose))) :
-    let G (t : E) := largeSparseNormal s F (projectedEffectiveFrame ord S (X t))
-    G w=0 ∧ Function.Surjective (fderiv ℂ G w) := by
-  let L := projectedEffectiveFrame (a := a) ord S
-  have arg : L (X w)=(Matrix.of fun h j => X w (ord j) h)*S.transpose := projectedEffectiveFrame_apply ord S (X w)
-  have sm : ContDiff ℂ ∞ (largeSparseNormal s F) :=
-    (contDiff_largeSparseNormal s).comp (contDiff_const.prodMk contDiff_id)
-  refine ⟨arg.symm ▸ zero,surjective_normal_pull X L (largeSparseNormal s F) w dx
-    (sm.differentiable (by simp) _) sx (projectedEffectiveFrame_surjective ord S i pivot) ?_⟩
-  rw [arg]
-  exact onto
+private theorem pull_normal_at_value {E H P W : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup H] [NormedSpace ℂ H]
+    [NormedAddCommGroup P] [NormedSpace ℂ P] [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (X : E → H) (L : H →L[ℂ] P) (N : P → W) (w : E) (y : P)
+    (value : L (X w)=y) (dx : DifferentiableAt ℂ X w) (sx : Function.Surjective (fderiv ℂ X w))
+    (sl : Function.Surjective L) (hit : N y=0) (dn : DifferentiableAt ℂ N y)
+    (sn : Function.Surjective (fderiv ℂ N y)) :
+    N (L (X w))=0 ∧ Function.Surjective (fderiv ℂ (fun t => N (L (X t))) w) := by
+  subst y
+  exact ⟨hit,surjective_normal_pull X L N w dx dn sx sl sn⟩
+
+private theorem matrix_normal_fixed_differentiable {a r : ℕ} (s : LargeSparseRankChart a r)
+    (F : Fin r → Fin r → ℂ) (y : Fin a → Fin r → ℂ) :
+    DifferentiableAt ℂ (largeSparseNormal s F) y := by
+  have joint := (contDiff_largeSparseNormal s).differentiable (by simp) (F,y)
+  have slice : DifferentiableAt ℂ (fun t : Fin a → Fin r → ℂ => (F,t)) y :=
+    differentiableAt_const.prodMk differentiableAt_id
+  exact joint.comp y slice
 
 private theorem joint_register_differentiable {k n : ℕ} (H : Matrix (Fin k) (Fin n) ℂ)
     (old : Matrix (Fin n) U ℂ) (left : Matrix (Fin n) L ℂ) (right : Matrix (Fin n) R ℂ)
@@ -572,9 +573,18 @@ theorem projectedJointLargeSparseChart
     projectedJointRegisterValues T old left right oL oR
   let P : Matrix (Fin (((n/20)/5)/2)) (Fin v) ℂ := Matrix.of fun h j => X w (ord j) h
   obtain ⟨i,z,u,s,pivot,zero,onto,bill⟩ := elect_sparse_matrix_normal C hn Δ hΔ star hdegree htotal D hD hlarge hsupp P hz
-  let S := sparseWitnessRows star i z u
-  have base := pull_elected_matrix_normal ord X w (joint_register_differentiable T old left right oL oR w)
-    (projectedJointRegisterValues_submersive T old left right oL oR w ho hl hr) s i S pivot (sparseCentralForm i S) zero onto
+  let a := ((n/20)/5)/2
+  let S : Fin D.rank → Fin v → ℂ := sparseWitnessRows star i z u
+  let Q : Fin a → Fin D.rank → ℂ := P*Matrix.transpose S
+  let reader : (RegisteredNames O A B J → Fin a → ℂ) →L[ℂ] (Fin a → Fin D.rank → ℂ) :=
+    projectedEffectiveFrame ord S
+  let normal : (Fin a → Fin D.rank → ℂ) → Fin (largeChartHeight s) → Fin (largeChartWidth s) → ℂ :=
+    largeSparseNormal s (sparseCentralForm i S)
+  have coord : reader (X w)=Q := projectedEffectiveFrame_apply ord S (X w)
+  have sr : Function.Surjective reader := projectedEffectiveFrame_surjective ord S i pivot
+  have dn : DifferentiableAt ℂ normal Q := matrix_normal_fixed_differentiable s (sparseCentralForm i S) Q
+  have base := pull_normal_at_value X reader normal w Q coord (joint_register_differentiable T old left right oL oR w)
+    (projectedJointRegisterValues_submersive T old left right oL oR w ho hl hr) sr zero dn onto
   exact ⟨i,z,u,s,base.1,base.2,bill⟩
 
 end JointNumerical

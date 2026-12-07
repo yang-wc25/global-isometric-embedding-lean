@@ -186,7 +186,7 @@ theorem exists_basicRestrictionChart (P : Matrix (Fin n) (Fin p) K) (Q : Matrix 
   let B := s⁻¹ • (F.transpose * Q₀ * F)
   have hB : B.IsSymm := by
     have h₀ : Q₀.transpose = Q₀ := hs.submatrix e
-    change (s⁻¹ • (F.transpose * Q₀ * F)).transpose = _
+    change (s⁻¹ • (F.transpose * Q₀ * F)).transpose = s⁻¹ • (F.transpose * Q₀ * F)
     simp only [Matrix.transpose_smul,Matrix.transpose_mul,Matrix.transpose_transpose,h₀,Matrix.mul_assoc]
   let A := B.submatrix Sum.inl Sum.inl
   have hA : A = s⁻¹ • (basicStressRestriction P Q).submatrix j j := by
@@ -229,10 +229,11 @@ private theorem triangular_add (a b : ℕ) :
   induction b with
   | zero => simp
   | succ b ih =>
-    have h₁ := Nat.choose_succ_succ (a+b+1) 1
-    have h₂ := Nat.choose_succ_succ (b+1) 1
+    have h₁ : (a+b+1+1).choose 2=(a+b+1).choose 1+(a+b+1).choose 2 := Nat.choose_succ_succ (a+b+1) 1
+    have h₂ : (b+1+1).choose 2=(b+1).choose 1+(b+1).choose 2 := Nat.choose_succ_succ (b+1) 1
     simp only [Nat.choose_one_right] at h₁ h₂
-    rw [Nat.mul_succ]
+    change (a+b+1+1).choose 2=(a+1).choose 2+a*(b+1)+(b+1+1).choose 2
+    rw [h₁,h₂,Nat.mul_succ,ih]
     omega
 
 theorem basicRestrictionParameters_finrank (K : Type*) [Field K] (t u r : ℕ) :
@@ -260,6 +261,12 @@ theorem complexBasicRestrictionParameters_realDimension {t u r : ℕ} (hr : r �
   omega
 
 end Algebra
+
+private local instance basicMatrixPiNorm {I J K : Type*} [Fintype I] [Fintype J] [NormedAddCommGroup K] :
+    NormedAddCommGroup (Matrix I J K) := inferInstanceAs (NormedAddCommGroup (I → J → K))
+private local instance basicMatrixPiSpace {I J K : Type*} [Fintype I] [Fintype J]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] : NormedSpace ℝ (Matrix I J K) :=
+  inferInstanceAs (NormedSpace ℝ (I → J → K))
 
 section Smooth
 
@@ -349,7 +356,8 @@ theorem basicRestrictionChart_fixed_direction (e : BasicSplit t u ≃ Fin n) (j 
   let chart := fun d : Matrix (Fin n) (Fin p) K × BasicRestrictionParameters K t u r =>
     basicRestrictionChart e j f d.1 d.2
   have hc : DifferentiableAt ℝ chart (read z) := (contDiff_basicRestrictionChart e j f).differentiableAt (by simp)
-  have hread := hP.hasFDerivAt.prodMk hw.hasFDerivAt
+  have hread : HasFDerivAt read ((fderiv ℝ P z).prod (fderiv ℝ w z)) z :=
+    HasFDerivAt.prodMk (f₁ := P) (f₂ := w) hP.hasFDerivAt hw.hasFDerivAt
   have h := (hc.hasFDerivAt.comp z hread).fderiv
   rw [show fderiv ℝ (fun x => basicRestrictionChart e j f (P x) (w x)) z = _ from h]
   change fderiv ℝ chart (read z) (fderiv ℝ P z v,fderiv ℝ w z v) = _
@@ -416,12 +424,19 @@ theorem affineBasicChart_ordinary_lifts (A : FiniteJetAtlas I M)
   have hz' : z ∈ (univ : Set (Fin p → ℝ)) ×ˢ (extChartAt I c).target := ⟨mem_univ _,hz⟩
   have hd : DifferentiableAt ℝ raw z :=
     (hreg.1.contDiffAt ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) c)).mem_nhds hz')).differentiableAt (by simp)
-  let spec := fun a => specialJetReadout names (raw a)
-  have hspec : DifferentiableAt ℝ spec z := (specialJetReadout names).differentiableAt.comp z hd
-  have hjet : DifferentiableAt ℝ jet z := (ordinaryFirstReadout names).differentiableAt.comp z hd
-  have hs := hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2
-  obtain ⟨y,hy,hy'⟩ := selectOrdinaryFirsts_fix_special names (fun a => raw (a,z.2)) z.1
-    (hd.comp z.1 hs.differentiableAt) (hreg.2 z hz') v
+  let specRead := specialJetReadout (E := Fin n → ℝ) names
+  let ordRead := ordinaryFirstReadout (E := Fin n → ℝ) names
+  let spec := fun a => specRead (raw a)
+  have hspec : DifferentiableAt ℝ spec z :=
+    DifferentiableAt.comp (g := fun q => specRead q) (f := raw) z specRead.differentiableAt hd
+  have hjet : DifferentiableAt ℝ jet z :=
+    DifferentiableAt.comp (g := fun q => ordRead q) (f := raw) z ordRead.differentiableAt hd
+  let incl (y : Fin p → ℝ) := (y,z.2)
+  have hs : HasFDerivAt incl (ContinuousLinearMap.inl ℝ (Fin p → ℝ) E) z.1 :=
+    hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2
+  have sliced : DifferentiableAt ℝ (raw ∘ incl) z.1 :=
+    DifferentiableAt.comp (g := raw) (f := incl) z.1 hd hs.differentiableAt
+  obtain ⟨y,hy,hy'⟩ := selectOrdinaryFirsts_fix_special names (raw ∘ incl) z.1 sliced (hreg.2 z hz') v
   have hfix : fderiv ℝ spec z (y,0) = 0 := (DFunLike.congr_fun (hspec.hasFDerivAt.comp z.1 hs).fderiv y).symm.trans hy
   have hbasic : HasFDerivAt basic ((basicColumnRead ι n k).comp (fderiv ℝ spec z)) z :=
     (basicColumnRead ι n k).hasFDerivAt.comp z hspec.hasFDerivAt

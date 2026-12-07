@@ -318,7 +318,9 @@ theorem push_refine (f : X ⟶ Y) (r k : ℕ) (c : SingularChain X k) :
 theorem push_deformation (f : X ⟶ Y) (r k : ℕ) (c : SingularChain X k) :
     push f (k+1) (SmallChains.deformation X r k c)=SmallChains.deformation Y r k (push f k c) := by
   induction r with
-  | zero => simp only [SmallChains.deformation,LinearMap.zero_apply,map_zero]
+  | zero =>
+    change push f (k+1) 0=0
+    exact map_zero _
   | succ r ih =>
     simp only [SmallChains.deformation_step,LinearMap.add_apply,LinearMap.comp_apply,map_add,
       push_homotopy,push_refine,ih]

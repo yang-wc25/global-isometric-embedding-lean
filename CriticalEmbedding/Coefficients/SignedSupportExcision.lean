@@ -94,7 +94,7 @@ def signedCut (τ : X ⟶ X) (U : Set X) (hU : Invariant τ U) (k : ℕ) :
 def inside (τ : X ⟶ X) (U : Set X) (k : ℕ) : Submodule ℤ (ChainGroup τ k) :=
   (TwoOpenExcision.inside X U k).map (projection τ k)
 
-theorem inside_mono (τ : X ⟶ X) {U V : Set X} (h : U⊆V) : inside τ U k≤inside τ V k := by
+theorem inside_mono (τ : X ⟶ X) {U V : Set X} (h : U⊆V) : inside τ U k ≤ inside τ V k := by
   rintro q ⟨c,hc,rfl⟩
   exact ⟨c,TwoOpenExcision.in_mono h hc,rfl⟩
 
@@ -309,7 +309,9 @@ theorem inclusion_injective (τ : X ⟶ X) (U V : Set X) (inv : Invariant τ U)
   intro q hq
   obtain ⟨c,rfl⟩ := (cycleBoundaries τ U (U∩V) k).mkQ_surjective q
   change (cycleBoundaries τ univ V k).mkQ (includeCycles τ U V k c)=0 at hq
-  have hb : c.val∈boundaries τ univ V k := (Submodule.Quotient.mk_eq_zero _).mp hq
+  have hb' : includeCycles τ U V k c∈cycleBoundaries τ univ V k :=
+    (Submodule.Quotient.mk_eq_zero (cycleBoundaries τ univ V k)).mp hq
+  have hb : c.val∈boundaries τ univ V k := hb'
   obtain ⟨b,_,v,hv,eq⟩ := (mem_boundaries τ univ V _).mp hb
   obtain ⟨a,ha,t,ht,e⟩ := relative_filling τ U V inv hU hV cover _ c.property.1 c.property.2 b v hv eq
   apply (Submodule.mem_bot ℤ).mpr

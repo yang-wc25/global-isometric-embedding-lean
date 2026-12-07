@@ -240,6 +240,41 @@ theorem intrinsic_purePoint_rank (x : M) (b : Module.Basis (Fin n) ℝ (TangentS
   exact (funded_purePoint_rank layout enabled c name w hp).trans
     (hr w ((funded_material_relation_iff x b layout enabled c name G hg w).mp hnull))
 
+/-- Evaluate a bilinear form on both vectors of the same tangent basis. -/
+private def donorBasisRead {U : Type*} [AddCommGroup U] [Module ℝ U]
+    (b : Module.Basis (Fin n) ℝ U) : LinearMap.BilinForm ℝ U →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ where
+  toFun S j k := S (b j) (b k)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+private theorem donorBasisRead_square {J : Type*} [Fintype J] (x : M)
+    (b : Module.Basis (Fin n) ℝ (TangentSpace I x)) (a : J → ℝ) (G : J → M → ℝ)
+    (hg : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i)) :
+    donorBasisRead b (intrinsicScalarSquare (I := I) (linearMaterialPotential a G) x)=
+      evaluate (basisFirstMatrix b (fun j => intrinsicScalarFirst (I := I) (G j) x)) (Funded.covectorSquare a) := by
+  let α (j : J) := intrinsicScalarFirst (I := I) (G j) x
+  have read : intrinsicScalarFirst (I := I) (linearMaterialPotential a G) x=linearMaterialFirst a α :=
+    linearMaterialPotential_first a G hg x
+  rw [LargeSupport.FundedMaterial.evaluate_square]
+  ext j k
+  change intrinsicScalarFirst (I := I) (linearMaterialPotential a G) x (b j) *
+      intrinsicScalarFirst (I := I) (linearMaterialPotential a G) x (b k)=
+    (basisFirstMatrix b α).mulVec a j * (basisFirstMatrix b α).mulVec a k
+  rw [read,basisFirstMatrix_mulVec,basisFirstMatrix_mulVec]
+
+/-- Transport independence before specializing the elementary index and
+the retained names. This only uses the forward linear map on tensors. -/
+private theorem donor_independence_of_read {J K : Type*} [Fintype J] (x : M)
+    (b : Module.Basis (Fin n) ℝ (TangentSpace I x)) (a : K → J → ℝ) (G : J → M → ℝ)
+    (hg : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i))
+    (independent : LinearIndependent ℝ (fun i => evaluate
+      (basisFirstMatrix b (fun j => intrinsicScalarFirst (I := I) (G j) x)) (Funded.covectorSquare (a i)))) :
+    LinearIndependent ℝ (fun i => intrinsicScalarSquare (I := I) (linearMaterialPotential (a i) G) x) := by
+  let V (i : K) := intrinsicScalarSquare (I := I) (linearMaterialPotential (a i) G) x
+  let W (i : K) := evaluate (basisFirstMatrix b (fun j => intrinsicScalarFirst (I := I) (G j) x)) (Funded.covectorSquare (a i))
+  have eq : donorBasisRead b ∘ V=W := funext fun i => donorBasisRead_square x b (a i) G hg
+  exact LinearIndependent.of_comp (donorBasisRead b) (eq.symm ▸ independent)
+
 /-- Complementary independence is transported from the elected matrix
 on the exact paid-name complement to the same material quadratic forms. -/
 theorem intrinsic_funding_complement (x : M) (b : Module.Basis (Fin n) ℝ (TangentSpace I x))
@@ -253,10 +288,8 @@ theorem intrinsic_funding_complement (x : M) (b : Module.Basis (Fin n) ℝ (Tang
     LinearIndependent ℝ (fun i : {j : Fin q // j ∉ fundedPositions name a} => actualRows P B i.val) →
       LinearIndependent ℝ (fun i : {j : Fin q // j ∉ fundedPositions name a} => intrinsicScalarSquare (I := I) (F i.val) x) := by
   intro P B F h
-  exact Fintype.linearIndependent_iff.mpr fun w hw =>
-    Fintype.linearIndependent_iff.mp h w
-      ((funded_material_relation_iff x b layout enabled c
-        (fun i : {j : Fin q // j ∉ fundedPositions name a} => name i.val) G hg w).mp hw)
+  let r (i : {j : Fin q // j ∉ fundedPositions name a}) := tableFirst layout enabled (old c) (fallback c) (name i.val)
+  exact donor_independence_of_read x b r G hg h
 
 end PhysicalRank
 
