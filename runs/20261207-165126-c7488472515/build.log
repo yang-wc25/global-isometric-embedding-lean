@@ -1,0 +1,432 @@
+$ lake build CriticalEmbedding.NewBatch10.Atlas.OneDimensional
+[exit=0 duration=38.86s]
+⚠ [2895/2939] Replayed CriticalEmbedding.NewBatch10.Atlas.RiemannianMetricExistence
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:44:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:46:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:48:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:50:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:198:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:239:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:241:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:242:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:243:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2938/2939] Built CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv (8.8s)
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:423:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:432:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:449:6: Unused tactic linter: `change (g (q w)).1 = w.1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:589:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:604:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1067:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1067:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1130:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1146:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1273:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2939/2939] Built CriticalEmbedding.NewBatch10.Atlas.OneDimensional (27s)
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5453:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5454:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5456:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5480:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5481:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5508:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5510:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5509:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5514:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5546:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5547:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5548:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5591:59: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5591:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5747:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5754:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5755:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5757:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5769:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5771:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5772:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5930:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5931:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5952:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5953:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5954:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5971:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (2939 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.07s]
+@CriticalEmbedding.NewBatch10.exists_smooth_regular_zero_continuation_on_compact_set : ∀ {E : Type u_1} {F : Type u_2}
+  {H : Type u_3} {M : Type u_4} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_6 : TopologicalSpace H]
+  [inst_7 : TopologicalSpace M] [T2Space M] [inst_9 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [IsManifold I (↑⊤) M],
+  Module.finrank ℝ E = Module.finrank ℝ F →
+    ∀ (K : Set M),
+      IsCompact K →
+        ∀ (G : ℝ × M → F),
+          ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I) (modelWithCornersSelf ℝ F) (↑⊤) G →
+            (∀ x ∈ K, G (0, x) = 0 → x ∈ interior K ∧ Function.Surjective ⇑((d% fun y => G (0, y)) x)) →
+              have Z₀ := {x | x ∈ K ∧ G (0, x) = 0};
+              Z₀.Finite ∧
+                ∃ ε,
+                  0 < ε ∧
+                    ∃ β,
+                      (∀ (z : ↑Z₀), β z 0 = ↑z ∧ ContMDiffOn (modelWithCornersSelf ℝ ℝ) I (↑⊤) (β z) (Set.Ioo (-ε) ε)) ∧
+                        ∀ t ∈ Set.Ioo (-ε) ε,
+                          Set.BijOn (fun z => β z t) Set.univ {x | x ∈ K ∧ G (t, x) = 0} ∧
+                            ∀ x ∈ K, G (t, x) = 0 → x ∈ interior K ∧ Function.Bijective ⇑((d% fun y => G (t, y)) x)
+'CriticalEmbedding.NewBatch10.exists_smooth_regular_zero_continuation_on_compact_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch10.exists_smooth_zero_continuation_on_compact_set : ∀ {E : Type u_1} {F : Type u_2}
+  {H : Type u_3} {M : Type u_4} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_6 : TopologicalSpace H]
+  [inst_7 : TopologicalSpace M] [T2Space M] [inst_9 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [IsManifold I (↑⊤) M],
+  Module.finrank ℝ E = Module.finrank ℝ F →
+    ∀ (K : Set M),
+      IsCompact K →
+        ∀ (G : ℝ × M → F),
+          ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I) (modelWithCornersSelf ℝ F) (↑⊤) G →
+            (∀ x ∈ K, G (0, x) = 0 → x ∈ interior K ∧ Function.Surjective ⇑((d% fun y => G (0, y)) x)) →
+              have Z₀ := {x | x ∈ K ∧ G (0, x) = 0};
+              Z₀.Finite ∧
+                ∃ ε,
+                  0 < ε ∧
+                    ∃ β,
+                      (∀ (z : ↑Z₀), β z 0 = ↑z ∧ ContMDiffOn (modelWithCornersSelf ℝ ℝ) I (↑⊤) (β z) (Set.Ioo (-ε) ε)) ∧
+                        ∀ t ∈ Set.Ioo (-ε) ε, Set.BijOn (fun z => β z t) Set.univ {x | x ∈ K ∧ G (t, x) = 0}
+'CriticalEmbedding.NewBatch10.exists_smooth_zero_continuation_on_compact_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch10.finite_signed_boundary_sum_of_compact_one_manifold : ∀ (W : Type u_1)
+  [inst : TopologicalSpace W] [inst_1 : ChartedSpace (EuclideanHalfSpace 1) W]
+  [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 1) (↑⊤) W] [T2Space W] [CompactSpace W]
+  (o : TangentBundle (modelWithCornersEuclideanHalfSpace 1) W → ℤ),
+  ContinuousOn o {p | p.snd ≠ 0} →
+    (∀ (w : W) (v : TangentSpace (modelWithCornersEuclideanHalfSpace 1) w), v ≠ 0 → o ⟨w, v⟩ = 1 ∨ o ⟨w, v⟩ = -1) →
+      (∀ (w : W) (a : ℝ) (v : TangentSpace (modelWithCornersEuclideanHalfSpace 1) w),
+          a ≠ 0 → v ≠ 0 → o ⟨w, a • v⟩ = ↑(SignType.sign a) * o ⟨w, v⟩) →
+        have B := ModelWithCorners.boundary W;
+        ∃ (hB : B.Finite),
+          (∃ u,
+              ∀ (w : ↑B),
+                ((d% fun y => (↑(extChartAt (modelWithCornersEuclideanHalfSpace 1) ↑w) y).ofLp 0) ↑w) (u w) < 0) ∧
+            ∀ (u : (w : ↑B) → TangentSpace (modelWithCornersEuclideanHalfSpace 1) ↑w),
+              (∀ (w : ↑B),
+                  ((d% fun y => (↑(extChartAt (modelWithCornersEuclideanHalfSpace 1) ↑w) y).ofLp 0) ↑w) (u w) < 0) →
+                ∑ w, o ⟨↑w, u w⟩ = 0
+'CriticalEmbedding.NewBatch10.finite_signed_boundary_sum_of_compact_one_manifold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch10.finite_signed_endpoint_levels_of_compact_regular_interval : ∀ {W : Type u_1}
+  [inst : TopologicalSpace W] [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin 1)) W]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 1))) (↑⊤) W] [T2Space W] (f : W → ℝ),
+  ContMDiff (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 1))) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+    (∀ (w : W), f w = 0 ∨ f w = 1 → d% f w ≠ 0) →
+      IsCompact (f ⁻¹' Set.Icc 0 1) →
+        ∀ (o : TangentBundle (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 1))) W → ℤ),
+          ContinuousOn o {p | p.snd ≠ 0} →
+            (∀ (w : W) (v : TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 1))) w),
+                v ≠ 0 → o ⟨w, v⟩ = 1 ∨ o ⟨w, v⟩ = -1) →
+              (∀ (w : W) (a : ℝ) (v : TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 1))) w),
+                  a ≠ 0 → v ≠ 0 → o ⟨w, a • v⟩ = ↑(SignType.sign a) * o ⟨w, v⟩) →
+                have L := f ⁻¹' {0};
+                have R := f ⁻¹' {1};
+                ∃ (hL : L.Finite) (hR : R.Finite),
+                  (∃ u₀ u₁, (∀ (x : ↑L), (d% f ↑x) (u₀ x) = 1) ∧ ∀ (x : ↑R), (d% f ↑x) (u₁ x) = 1) ∧
+                    ∀ (u₀ : (x : ↑L) → TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 1))) ↑x)
+                      (u₁ : (x : ↑R) → TangentSpace (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 1))) ↑x),
+                      (∀ (x : ↑L), (d% f ↑x) (u₀ x) = 1) →
+                        (∀ (x : ↑R), (d% f ↑x) (u₁ x) = 1) → ∑ x, o ⟨↑x, u₀ x⟩ = ∑ x, o ⟨↑x, u₁ x⟩
+'CriticalEmbedding.NewBatch10.finite_signed_endpoint_levels_of_compact_regular_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
