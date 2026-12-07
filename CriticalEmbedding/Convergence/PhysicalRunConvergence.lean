@@ -1,0 +1,388 @@
+import CriticalEmbedding.Convergence.PhysicalRunMetricSeries
+import CriticalEmbedding.Endpoint.InstalledHeight
+import GlobalEmbedding.Offline.ChartSeriesLimit
+
+/-! All-order convergence and remaining height margins on a specified
+physical run. The tail starts at the named attained operation, including
+any remaining operations in its current block. -/
+
+noncomputable section
+open Manifold IsManifold Bundle Set Filter GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped ContDiff BigOperators Topology NNReal ENNReal Manifold
+
+namespace CriticalEmbedding.Convergence
+open Installation Correction.Phase1 Smoothing
+
+/-- The remaining charge after the first `N` operations. -/
+def physicalRunTail (t : ℕ → ℝ) (N : ℕ) : ℝ := ∑' j, t (j+N)
+
+private theorem tsum_truncated_cost (f : ℕ → ℝ) (hf : Summable f) (hn : ∀ j, 0 ≤ f j) (N : ℕ) :
+    (∑' j, if N ≤ j then f j else 0) = physicalRunTail f N := by
+  let g := fun j ↦ if N ≤ j then f j else 0
+  have h0 (j : ℕ) : 0 ≤ g j := by dsimp [g]; split <;> simp [hn]
+  have hle (j : ℕ) : g j ≤ f j := by dsimp [g]; split <;> simp [hn]
+  have hg := hf.of_nonneg_of_le h0 hle
+  change (∑' j, g j) = _
+  rw [← hg.sum_add_tsum_nat_add N]
+  have vanish : ∑ j ∈ Finset.range N, g j = 0 := Finset.sum_eq_zero fun j hj ↦
+    if_neg (not_le.mpr (Finset.mem_range.mp hj))
+  rw [vanish, zero_add]
+  exact tsum_congr fun j ↦ if_pos (by omega : N ≤ j+N)
+
+/-- The unspent part of the current finite block and all subsequent
+blocks fit inside the dyadic suffix starting at the current block. -/
+theorem physicalRunTail_le_dyadic (entry : ℕ → ℕ) (strict : StrictMono entry) (hz : entry 0 = 0)
+    (t : ℕ → ℝ) (ht : 0 ≤ t) (hs : Summable t) {ρ : ℝ} (hρ : 0 < ρ)
+    (blocks : ∀ r, ∑ j ∈ Finset.Ico (entry r) (entry (r+1)), t j ≤ movementQuota ρ r) (N : ℕ) :
+    physicalRunTail t N ≤ (1/2 : ℝ)^(stageIndex entry N) * (ρ/4) := by
+  let R := stageIndex entry N
+  let f (j : ℕ) := if N ≤ j then t j else 0
+  let q (r : ℕ) := if R ≤ r then movementQuota ρ r else 0
+  have qp (r : ℕ) : 0 ≤ movementQuota ρ r := by unfold movementQuota; positivity
+  have fp (j : ℕ) : 0 ≤ f j := by dsimp [f]; split <;> simp [ht j]
+  have q0 (j : ℕ) : 0 ≤ q j := by dsimp [q]; split <;> simp [qp]
+  have qle (j : ℕ) : q j ≤ movementQuota ρ j := by dsimp [q]; split <;> simp [qp]
+  have hq := (hasSum_movementQuota ρ).summable.of_nonneg_of_le q0 qle
+  have book (r : ℕ) : ∑ j ∈ Finset.Ico (entry r) (entry (r+1)), f j ≤ q r := by
+    by_cases hr : R ≤ r
+    · rw [show q r = movementQuota ρ r from if_pos hr]
+      refine le_trans ?_ (blocks r)
+      apply Finset.sum_le_sum
+      intro j _
+      dsimp only [f]
+      split <;> simp [ht j]
+    · rw [show q r = 0 from if_neg hr]
+      apply le_of_eq
+      apply Finset.sum_eq_zero
+      intro j hj
+      have hstop : entry (r+1) ≤ entry R := strict.monotone (by omega)
+      have hbefore : j < N := (Finset.mem_Ico.mp hj).2.trans_le
+        (hstop.trans (stageIndex_entered entry hz N))
+      exact if_neg (not_le.mpr hbefore)
+  have bound := (Endpoint.tsum_le_of_finite_block_quotas f q
+    (fun r ↦ Finset.Ico (entry r) (entry (r+1))) fp hq
+    (Endpoint.scheduled_block_cover entry strict hz) book).2
+  have split (j : ℕ) : movementQuota ρ (j+R) = (1/2 : ℝ)^R * movementQuota ρ j := by
+    unfold movementQuota
+    rw [pow_add]
+    ring
+  have sumQ : (∑' j, q j) = (1/2 : ℝ)^R * (ρ/4) := by
+    rw [tsum_truncated_cost (movementQuota ρ) (hasSum_movementQuota ρ).summable qp R]
+    unfold physicalRunTail
+    simp only [split, (hasSum_movementQuota ρ).summable.tsum_mul_left, (hasSum_movementQuota ρ).tsum_eq]
+  exact (tsum_truncated_cost t hs ht N) ▸ (bound.trans_eq sumQ)
+
+section Chart
+variable {Z V : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+
+/-- All derivative orders on this one open neighborhood concern the same
+pointwise sum and the same actual map at every finite operation index. -/
+def PhysicalChartPrefixConvergence (O : Set Z) (F U : ℕ → Z → V) (t : ℕ → ℝ) : Prop :=
+    let P := fun z ↦ F 0 z + ∑' j, U j z
+    ContDiffOn ℝ ∞ P O ∧ ∀ k,
+      (∀ z ∈ O, Summable (fun j ↦ ‖iteratedFDerivWithin ℝ k (U j) O z‖)) ∧
+      TendstoUniformlyOn (fun N z ↦ ∑ j ∈ Finset.range N, ‖iteratedFDerivWithin ℝ k (U j) O z‖)
+        (fun z ↦ ∑' j, ‖iteratedFDerivWithin ℝ k (U j) O z‖) atTop O ∧
+      (∀ z ∈ O, iteratedFDerivWithin ℝ k P O z =
+        iteratedFDerivWithin ℝ k (F 0) O z + ∑' j, iteratedFDerivWithin ℝ k (U j) O z) ∧
+      TendstoUniformlyOn (fun N ↦ iteratedFDerivWithin ℝ k (F N) O) (iteratedFDerivWithin ℝ k P O) atTop O ∧
+      ∃ C : ℝ, 0 ≤ C ∧ ∃ J, ∀ N ≥ J, ∀ z ∈ O,
+        ‖iteratedFDerivWithin ℝ k P O z - iteratedFDerivWithin ℝ k (F N) O z‖ ≤ C*physicalRunTail t N
+
+/-- A fixed initial map may be added to the same smooth displacement
+series. The order-dependent waiting time is only needed for the
+quantitative remainder. The series of norms also converges uniformly. -/
+theorem physical_chart_prefix_series {O : Set Z} (hO : IsOpen O)
+    (F U : ℕ → Z → V) (step : ∀ j z, F (j+1) z = F j z + U j z)
+    (first : ContDiffOn ℝ ∞ (F 0) O) (reg : ∀ j, ContDiffOn ℝ ∞ (U j) O)
+    (t : ℕ → ℝ) (ht : 0 ≤ t) (hs : Summable t)
+    (est : ∀ k, ∃ C : ℝ, ∃ J : ℕ, ∀ j ≥ J, ∀ z ∈ O, ‖iteratedFDerivWithin ℝ k (U j) O z‖ ≤ C*t j) :
+    PhysicalChartPrefixConvergence O F U t := by
+  intro P
+  obtain ⟨smooth, identity, _⟩ := smooth_series_on_of_eventual_scaled_bound hO U t reg hs est
+  refine ⟨first.add smooth, ?_⟩
+  intro k
+  let D := fun j ↦ iteratedFDerivWithin ℝ k (U j) O
+  obtain ⟨C,J,late⟩ := est k
+  let K := max 0 C
+  have bound (j : ℕ) (hj : J ≤ j) (z : Z) (hz : z ∈ O) : ‖D j z‖ ≤ K*t j :=
+    (late j hj z hz).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (ht j))
+  have normBound : ∀ᶠ j in atTop, ∀ z ∈ O, ‖‖D j z‖‖ ≤ K*t j :=
+    eventually_atTop.mpr ⟨J, fun j hj z hz ↦ by simpa only [norm_norm] using bound j hj z hz⟩
+  have absSum (z : Z) (hz : z ∈ O) : Summable (fun j ↦ ‖D j z‖) :=
+    Summable.of_norm_bounded_eventually_nat (hs.mul_left K) (normBound.mono fun j hj ↦ hj z hz)
+  have final (z : Z) (hz : z ∈ O) : iteratedFDerivWithin ℝ k P O z =
+      iteratedFDerivWithin ℝ k (F 0) O z + ∑' j, D j z := by
+    rw [show P = F 0 + (fun y ↦ ∑' j, U j y) from rfl,
+      iteratedFDerivWithin_add_apply ((first z hz).of_le (by simp)) ((smooth z hz).of_le (by simp)) hO.uniqueDiffOn hz,
+      identity k z hz]
+  have partial (N : ℕ) (z : Z) (hz : z ∈ O) : iteratedFDerivWithin ℝ k (F N) O z =
+      iteratedFDerivWithin ℝ k (F 0) O z + ∑ j ∈ Finset.range N, D j z := by
+    have hpartial : ContDiffWithinAt ℝ k (fun y ↦ ∑ j ∈ Finset.range N, U j y) O z :=
+      ContDiffWithinAt.sum (s := Finset.range N) (f := U) (fun j _ ↦ (reg j z hz).of_le (by simp))
+    have repr : F N = F 0 + (fun y ↦ ∑ j ∈ Finset.range N, U j y) :=
+      Endpoint.actualIterate_eq_partialSum F U step N
+    rw [repr, iteratedFDerivWithin_add_apply ((first z hz).of_le (by simp)) hpartial hO.uniqueDiffOn hz,
+      iteratedFDerivWithin_fun_sum_apply hO.uniqueDiffOn hz (fun j _ ↦ (reg j z hz).of_le (by simp))]
+  have jetUniform : TendstoUniformlyOn (fun N z ↦ ∑ j ∈ Finset.range N, D j z)
+      (fun z ↦ ∑' j, D j z) atTop O :=
+    tendstoUniformlyOn_tsum_nat_eventually (hs.mul_left K) (eventually_atTop.mpr ⟨J, bound⟩)
+  refine ⟨absSum, tendstoUniformlyOn_tsum_nat_eventually (hs.mul_left K) normBound, final, ?_, K,
+    le_max_left _ _, J, ?_⟩
+  · rw [Metric.tendstoUniformlyOn_iff] at jetUniform ⊢
+    intro ε hε
+    filter_upwards [jetUniform ε hε] with N hn
+    intro z hz
+    simpa only [partial N z hz, final z hz, dist_eq_norm, add_sub_add_left_eq_sub] using hn z hz
+  · intro N hN z hz
+    have split := (absSum z hz).of_norm.sum_add_tsum_nat_add N
+    have diff : iteratedFDerivWithin ℝ k P O z - iteratedFDerivWithin ℝ k (F N) O z =
+        ∑' l, D (l+N) z := by rw [final z hz, partial N z hz, ← split]; abel
+    rw [diff]
+    have tails := (summable_nat_add_iff N).mpr (absSum z hz)
+    have big := (summable_nat_add_iff N).mpr hs
+    exact (norm_tsum_le_tsum_norm tails).trans
+      ((tails.tsum_le_tsum (fun l ↦ bound (l+N) (by omega) z hz) (big.mul_left K)).trans_eq (big.tsum_mul_left K))
+
+end Chart
+
+private theorem norm_limit_sub_prefix {V : Type*} [NormedAddCommGroup V] [CompleteSpace V]
+    (f u : ℕ → V) (v : V) (step : ∀ j, f (j+1) = f j + u j) (limit : Tendsto f atTop (𝓝 v))
+    (t : ℕ → ℝ) (hs : Summable t) (K : ℝ) (cost : ∀ j, ‖u j‖ ≤ K*t j) (N : ℕ) :
+    ‖v - f N‖ ≤ K*physicalRunTail t N := by
+  have hu : Summable u := (hs.mul_left K).of_norm_bounded cost
+  have absSum : Summable (fun j ↦ ‖u j‖) := (hs.mul_left K).of_nonneg_of_le (fun j ↦ norm_nonneg _) cost
+  have prefix (n : ℕ) : f n = f 0 + ∑ j ∈ Finset.range n, u j := by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [step, ih, Finset.sum_range_succ, add_assoc]
+  have actual : v = f 0 + ∑' j, u j := tendsto_nhds_unique limit
+    ((hu.hasSum.tendsto_sum_nat.const_add (f 0)).congr' (Eventually.of_forall fun n ↦ (prefix n).symm))
+  have diff : v - f N = ∑' l, u (l+N) := by
+    rw [actual, prefix N, ← hu.sum_add_tsum_nat_add N]
+    abel
+  rw [diff]
+  have tails := (summable_nat_add_iff N).mpr absSum
+  have big := (summable_nat_add_iff N).mpr hs
+  exact (norm_tsum_le_tsum_norm tails).trans ((tails.tsum_le_tsum (fun j ↦ cost (j+N))
+    (big.mul_left K)).trans_eq (big.tsum_mul_left K))
+
+/-- Retain the same quantitative margins at every actual prefix and at
+the limiting projection. The tail inequalities measure the difference
+from the specified prefix, with the unspent multiplier at its own index. -/
+structure PhysicalRunHeightConvergence {M : Type*} [TopologicalSpace M] {a : ℕ}
+    (H : ℕ → M → E a) (P : M → E a) (d : M → M → ℝ) (tail : ℕ → ℝ)
+    (chord value budget cb db : ℝ) : Prop where
+  prefixes : ∀ N, Reference.Draft.heightMargins (H N) d (cb-chord*budget) (db-2*(value*budget))
+  limit : Reference.Draft.heightMargins P d (cb-chord*budget) (db-2*(value*budget))
+  tailValue : ∀ N x, ‖P x - H N x‖ ≤ value*tail N
+  tailChord : ∀ N x y, y ∈ connectedComponent x →
+    ‖(P x-H N x) - (P y-H N y)‖ ≤ chord*tail N*d x y
+
+private theorem physical_height_prefix_and_tail {M : Type*} [TopologicalSpace M] {a : ℕ}
+    (H W : ℕ → M → E a) (P : M → E a) (step : ∀ j x, H (j+1) x = H j x + W j x)
+    (limit : ∀ x, Tendsto (fun j ↦ H j x) atTop (𝓝 (P x)))
+    (t : ℕ → ℝ) (ht : 0 ≤ t) (hs : Summable t) {budget : ℝ} (total : ∑' j, t j ≤ budget)
+    (tail : ℕ → ℝ) (htail : ∀ N, physicalRunTail t N ≤ tail N)
+    (d : M → M → ℝ) (hd : ∀ x y, 0 ≤ d x y) {chord value cb db : ℝ} (hc : 0 ≤ chord) (hv : 0 ≤ value)
+    (ch : ∀ j x y, y ∈ connectedComponent x → ‖W j x - W j y‖ ≤ chord*t j*d x y)
+    (val : ∀ j x, ‖W j x‖ ≤ value*t j) (initial : Reference.Draft.heightMargins (H 0) d cb db)
+    (hr : chord*budget < cb) (hdist : 2*(value*budget) < db) :
+    PhysicalRunHeightConvergence H P d tail chord value budget cb db := by
+  have vp (N : ℕ) (x : M) : ‖P x - H N x‖ ≤ value*physicalRunTail t N :=
+    norm_limit_sub_prefix (fun j ↦ H j x) (fun j ↦ W j x) (P x) (fun j ↦ step j x) (limit x)
+      t hs value (fun j ↦ val j x) N
+  have cp (N : ℕ) (x y : M) (hy : y ∈ connectedComponent x) :
+      ‖(P x-H N x)-(P y-H N y)‖ ≤ chord*physicalRunTail t N*d x y := by
+    have pairStep (j : ℕ) : H (j+1) x-H (j+1) y = (H j x-H j y) + (W j x-W j y) := by
+      rw [step, step]; abel
+    have paid (j : ℕ) : ‖W j x-W j y‖ ≤ (chord*d x y)*t j := by
+      simpa only [mul_right_comm chord] using ch j x y hy
+    have h := norm_limit_sub_prefix (fun j ↦ H j x-H j y) (fun j ↦ W j x-W j y)
+      (P x-P y) pairStep ((limit x).sub (limit y)) t hs (chord*d x y) paid N
+    rwa [show (P x - P y) - (H N x - H N y) = (P x - H N x) - (P y - H N y) by abel,
+      mul_right_comm chord] at h
+  have prefix (K : ℝ) (hK : 0 ≤ K) (N : ℕ) : ∑ j ∈ Finset.range N, K*t j ≤ K*budget := by
+    rw [← Finset.mul_sum]
+    exact mul_le_mul_of_nonneg_left ((hs.sum_le_tsum _ (fun j _ ↦ ht j)).trans total) hK
+  have lips := Endpoint.finiteHeightBudgets H (fun x y ↦ y ∈ connectedComponent x) d
+    (fun j ↦ chord*t j) (fun j ↦ value*t j) (fun x y _ ↦ hd x y)
+    (fun j x y hy ↦ by simpa only [step, add_sub_cancel_left] using ch j x y hy)
+    (fun j x ↦ by simpa only [step, add_sub_cancel_left] using val j x) (prefix chord hc) (prefix value hv)
+  have z : physicalRunTail t 0 ≤ budget := by simpa only [physicalRunTail, Nat.add_zero] using total
+  refine ⟨fun N ↦ Endpoint.heightMargins_of_perturbation _ _ d initial hr hdist (lips.1 N) (lips.2 N),
+    Endpoint.heightMargins_of_perturbation _ _ d initial hr hdist
+      (fun x y hy ↦ (cp 0 x y hy).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left z hc) (hd x y)))
+      (fun x ↦ (vp 0 x).trans (mul_le_mul_of_nonneg_left z hv)), ?_, ?_⟩
+  · intro N x
+    exact (vp N x).trans (mul_le_mul_of_nonneg_left (htail N) hv)
+  · intro N x y hy
+    exact (cp N x y hy).trans
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (htail N) hc) (hd x y))
+
+variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι] [CompactSpace M] [T2Space M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "IY" => 𝓘(ℝ,Y)
+local notation "State" => PhysicalIterationState (n := n) (M := M)
+
+/-- Every derivative order uses the same receiving chart window and the
+same physical limit. Its explicit geometric tail depends on the stage
+which actually contains the chosen operation. -/
+def PhysicalRunChartConvergence (F U : ℕ → M → Y) (t tail : ℕ → ℝ) : Prop :=
+  ∀ x : M, ∃ O : Set X, IsOpen O ∧ extChartAt IM x x ∈ O ∧
+    let d := (extChartAt IM x).symm
+    let P := fun y ↦ F 0 y + ∑' j, U j y
+    PhysicalChartPrefixConvergence O (fun j ↦ F j ∘ d) (fun j ↦ U j ∘ d) t ∧
+    ∀ k : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∃ J : ℕ, ∀ N ≥ J, ∀ z ∈ O,
+      ‖iteratedFDerivWithin ℝ k (P ∘ d) O z - iteratedFDerivWithin ℝ k (F N ∘ d) O z‖ ≤ C*tail N
+
+private theorem run_charts_of_block_jets (F U : ℕ → M → Y) (step : ∀ j x, F (j+1) x = F j x + U j x)
+    (hF : ContMDiff IM IY ∞ (F 0)) (entry : ℕ → ℕ) (strict : StrictMono entry) (hz : entry 0 = 0)
+    (t : ℕ → ℝ) (ht : 0 ≤ t) (ρ : ℝ) (hρ : 0 < ρ)
+    (blocks : ∀ r, ∑ j ∈ Finset.Ico (entry r) (entry (r+1)), t j ≤ movementQuota ρ r)
+    (jets : ∀ x : M, ∃ W : Set X, IsOpen W ∧ extChartAt IM x x ∈ W ∧
+      (∀ j, ContDiffOn ℝ ∞ (U j ∘ (extChartAt IM x).symm) W) ∧
+      (∀ k : ℕ, ∃ C : ℝ, ∀ r, k ≤ Checks.observedGrade (blockExponent r) →
+        ∀ j ∈ Finset.Ico (entry r) (entry (r+1)), ∀ z ∈ W,
+        ‖iteratedFDerivWithin ℝ k (U j ∘ (extChartAt IM x).symm) W z‖ ≤ C*t j)) :
+    PhysicalRunChartConvergence F U t (fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)) := by
+  obtain ⟨hs, control⟩ := Endpoint.chartControl_of_finiteBlocks U t (movementQuota ρ)
+    (fun r ↦ Finset.Ico (entry r) (entry (r+1))) (fun r ↦ Checks.observedGrade (blockExponent r))
+    (Endpoint.observedGrade_tendsto_of_blockScale blockExponent blockExponent_zero blockExponent_succ)
+    ht (hasSum_movementQuota ρ).summable (Endpoint.scheduled_block_cover entry strict hz) blocks jets
+  intro x
+  obtain ⟨W, hopen, hx, smooth, costs⟩ := control x
+  let e := chartAt X x
+  let d := (extChartAt IM x).symm
+  let O := W ∩ e.target
+  have ho : IsOpen O := hopen.inter e.open_target
+  have center : extChartAt IM x x ∈ O := ⟨hx, e.map_source (mem_chart_source X x)⟩
+  have base : ContDiffOn ℝ ∞ (F 0 ∘ d) O := ((hF.comp_contMDiffOn
+    (contMDiffOn_symm_of_mem_maximalAtlas (chart_mem_maximalAtlas x))).contDiffOn).mono inter_subset_right
+  have hcost (k : ℕ) : ∃ C : ℝ, ∃ J : ℕ, ∀ j ≥ J, ∀ z ∈ O,
+      ‖iteratedFDerivWithin ℝ k (U j ∘ d) O z‖ ≤ C*t j := by
+    obtain ⟨C,J,hJ⟩ := costs k
+    refine ⟨C,J,?_⟩
+    intro j hj z hm
+    rw [iteratedFDerivWithin_of_isOpen k ho hm, ← iteratedFDerivWithin_of_isOpen k hopen hm.1]
+    exact hJ j hj z hm.1
+  have out := physical_chart_prefix_series ho (fun j ↦ F j ∘ d) (fun j ↦ U j ∘ d)
+    (fun j z ↦ step j (d z)) base (fun j ↦ (smooth j).mono inter_subset_left) t ht hs hcost
+  refine ⟨O, ho, center, out, ?_⟩
+  intro k
+  obtain ⟨C,hC,J,hJ⟩ := (out.2 k).2.2.2.2
+  exact ⟨C,hC,J,fun N hN z hm ↦ (hJ N hN z hm).trans
+    (mul_le_mul_of_nonneg_left (physicalRunTail_le_dyadic entry strict hz t ht hs hρ blocks N) hC)⟩
+
+/-- On this very run, all orders converge uniformly to the derivatives
+of the actual limiting map on each preferred chart. Every finite prefix
+and the limit retain the same lower height margins, and the unspent
+value and componentwise chord costs decay with the attained block. -/
+theorem physicalRunConvergence_of_physical_run
+    (A : BufferedScalarAtlas ι n M) (B : ℕ → TransferBlock) (g auxiliary : Reference.Draft.Metric n M)
+    (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar)
+    (grades : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r)) (heps : ∀ r, (B r).ε = blockExponent r/2048)
+    (β threshold : ℕ → ℝ) (hβ0 : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
+    (ρ : ℝ) (hρ : 0 < ρ) (under : ∀ r, threshold r ≤ movementThreshold (B r).velocityPrice ρ hρ r)
+    (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1)
+    (entry : ℕ → ℕ) (hzero : entry 0 = 0) (strict : StrictMono entry)
+    (start : State) (state : ℕ → State) (hstart : state 0 = start)
+    (legal : ∀ j, PhysicalFiniteStep A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ
+      (stageIndex entry j) (state j) (state (j+1))) {a : ℕ} (project : Y →L[ℝ] E a) {cb db : ℝ} :
+    let σ := (s : ℝ)*μ
+    let F := fun j ↦ installedPosition Fstar (state j).position σ
+    let U := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+    let P := fun x ↦ F 0 x + ∑' j, U j x
+    let price := physicalRunMetricPrice A auxiliary
+    let chord := ‖project‖*(price*μ)
+    let value := ‖project‖*(price*σ)
+    let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
+    let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    Reference.Draft.heightMargins (project ∘ installedPosition Fstar start.position σ) d cb db →
+    chord*(ρ/4) < cb → 2*(value*(ρ/4)) < db →
+      ContMDiff IM IY ∞ P ∧ PhysicalRunChartConvergence F U t tail ∧
+      PhysicalRunHeightConvergence (fun j ↦ project ∘ F j) (project ∘ P) d tail chord value (ρ/4) cb db := by
+  let σ := (s : ℝ)*μ
+  let stage := stageIndex entry
+  let C := fun r ↦ ((B r).velocityPrice : ℝ)
+  let h := fun j ↦ (state j).amplitude
+  let F := fun j ↦ installedPosition Fstar (state j).position σ
+  let U := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+  let P := fun x ↦ F 0 x + ∑' j, U j x
+  let price := physicalRunMetricPrice A auxiliary
+  let t := fun j ↦ C (stage j)*h j^(1/3 : ℝ)
+  let tail := fun N ↦ (1/2 : ℝ)^(stage N)*(ρ/4)
+  let chord := ‖project‖*(price*μ)
+  let value := ‖project‖*(price*σ)
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  letI : IsContinuousRiemannianBundle X (TangentSpace IM : M → Type _) :=
+    ⟨⟨auxiliary.inner, auxiliary.contMDiff.continuous, fun _ _ _ ↦ rfl⟩⟩
+  let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+  intro height reserve separation
+  obtain ⟨hp,_,_,fees,_⟩ := physicalMetricSeries_of_physical_run A B g auxiliary Fstar hstar grades heps β threshold
+    hβ0 hβ ρ hρ under c s hs μ hμ hμ1 entry hzero strict start state hstart legal
+  have hprice : 0 < price := hp
+  have hC (r : ℕ) : 0 ≤ C r := (B r).velocityPrice.property
+  have hpos (j : ℕ) : 0 < h j := (state j).positive
+  have hsmall (j : ℕ) : h j ≤ 1 := (state j).small.le
+  have step (j : ℕ) (x : M) : F (j+1) x = F j x + U j x :=
+    congrFun (installedPosition_step Fstar (fun i ↦ (state i).position)
+      (fun i ↦ PhysicalIterationState.move (state i) (state (i+1))) σ
+      (fun i ↦ (state i).install (state (i+1))) j) x
+  have first : ContMDiff IM IY ∞ (F 0) := hstar.add (contMDiff_const_rescale _ (state 0).smooth σ)
+  have smooth (j : ℕ) : ContMDiff IM IY ∞ (U j) :=
+    contMDiff_const_rescale _ ((state j).move_smooth (state (j+1))) σ
+  have germs (j : ℕ) (x : M) : Endpoint.MovingVelocityGerm A.chart A.observationBody (U j) s μ
+      (stage j) (h j) (C (stage j)) (β (stage j)) x := by
+    have ueq : U j = μ • ((s : ℝ) • PhysicalIterationState.move (state j) (state (j+1))) := by
+      dsimp only [U, σ]
+      rw [smul_smul, mul_comm μ]
+    rw [ueq]
+    exact ((legal j).localPhysicalPairEdge hμ.ne' grades (heps _) (hβ0 _) (hβ _)).germs x
+  have jets := Endpoint.chart_jets_of_moving_velocity A.chart A.smoothChart A.observationBody
+    (fun i ↦ (A.compact_observationBody i).isClosed) A.observationBody_subset_source U s μ hμ.le
+    entry strict hzero h C β hpos hsmall hC hβ0 hβ germs
+  obtain ⟨ht,books,summable,total⟩ := physical_run_movement_budget A B g Fstar c s hs σ β threshold ρ hρ
+    under entry hzero strict state legal
+  have charts : PhysicalRunChartConvergence F U t tail :=
+    run_charts_of_block_jets F U step first entry strict hzero t ht ρ hρ books jets
+  have hP : ContMDiff IM IY ∞ P := by
+    intro x
+    obtain ⟨O,ho,hx,hq,_⟩ := charts x
+    exact contMDiffAt_of_contDiffOn_extChartAt ho hx hq.1
+  refine ⟨hP,charts,?_⟩
+  have hσ : 0 ≤ σ := mul_nonneg s.property.le hμ.le
+  have hv : 0 ≤ value := mul_nonneg (norm_nonneg project) (mul_nonneg hprice.le hσ)
+  have hc : 0 ≤ chord := mul_nonneg (norm_nonneg project) (mul_nonneg hprice.le hμ.le)
+  have summ (x : M) : Summable (fun j ↦ U j x) := fees.valueSummable.of_norm_bounded fun j ↦ fees.valueStep j x
+  have endMap (x : M) : Tendsto (fun j ↦ project (F j x)) atTop (𝓝 (project (P x))) :=
+    (project.continuous.tendsto _).comp (Endpoint.actualIterate_tendsto_series F U step x (summ x))
+  have cost (j : ℕ) : ((price*μ*t j).toNNReal : ℝ) = price*μ*t j :=
+    Real.coe_toNNReal _ (mul_nonneg (mul_nonneg hprice.le hμ.le) (ht j))
+  refine physical_height_prefix_and_tail (fun j ↦ project ∘ F j) (fun j ↦ project ∘ U j) (project ∘ P)
+    (fun j x ↦ by change project (F (j+1) x) = _; rw [step, map_add]) endMap t ht summable total tail
+    (physicalRunTail_le_dyadic entry strict hzero t ht summable hρ books) d (fun _ _ ↦ ENNReal.toReal_nonneg)
+    hc hv ?_ ?_ ?_ reserve separation
+  · intro j x y hy
+    have pair := Endpoint.projectedIncrement_chord_of_derivative U project _
+      (fun j ↦ (smooth j).of_le (by simp)) fees.derivativeStep j x y hy
+    calc
+      _ ≤ (‖project‖*(price*μ*t j))*d x y := by simpa only [cost] using pair
+      _ = _ := by dsimp [chord]; ring
+  · intro j x
+    exact (project.le_opNorm _).trans
+      ((mul_le_mul_of_nonneg_left (fees.valueStep j x) (norm_nonneg project)).trans_eq (by dsimp [value, σ]; ring))
+  · simpa only [Function.comp_def, F, hstart] using height
+
+#print axioms physicalRunTail_le_dyadic
+#print axioms physical_chart_prefix_series
+#print axioms physicalRunConvergence_of_physical_run
+
+end CriticalEmbedding.Convergence
+end
