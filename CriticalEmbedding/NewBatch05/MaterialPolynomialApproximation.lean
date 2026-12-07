@@ -2,6 +2,9 @@ import CriticalEmbedding.NewBatch05.ChecksMaterialOperatorNorm
 import CriticalEmbedding.NewBatch05.ChecksTorusSmoothness
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.CompactOpen
+import Mathlib.Topology.VectorBundle.FiniteDimensional
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import GlobalEmbedding.Paper.LinearMapLowerBoundPerturbation
 
 /-! Finite polynomial approximation of a smooth operator family in its material Hom bundle. -/
 
@@ -302,7 +305,9 @@ theorem exists_smooth_material_polynomial_of_compact [CompactSpace K]
       have hdist : dist (e (k, (θ, θ'))) (e (k, (θ, θ))) < ε / 2 :=
         (ContinuousMap.dist_apply_le_dist (f := slices θ') (g := slices θ) (k, θ)).trans_lt
           (slices.dist_lt_of_dist_lt_modulus (ε / 2) hhalf hd)
-      have hn : 0 ≤ e (k, (θ, θ')) := norm_nonneg _
+      have hn : 0 ≤ e (k, (θ, θ')) := by
+        change 0 ≤ ‖A (k, θ') - A (k, θ)‖
+        exact norm_nonneg _
       have he' : e (k, (θ, θ')) < ε / 2 := by
         simpa only [hdiag k θ, Real.dist_0_eq_abs, abs_of_nonneg hn] using hdist
       exact he'.le
@@ -313,5 +318,150 @@ theorem exists_smooth_material_polynomial_of_compact [CompactSpace K]
   obtain ⟨hcoeff, hQ, hsample, hnum⟩ := hall A hA
   obtain ⟨r, hr, hfin⟩ := hnum
   exact ⟨m, τ, p, S, hsupport, hω, hcoeff, hQ, hsample, r, hr, hfin hbound hnear⟩
+
+private theorem material_kernel_half_floor
+    {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (U : Submodule ℝ X) (A Q : X →L[ℝ] Y) (D : Y →L[ℝ] U)
+    (κ : ℝ) (hκ : 0 < κ)
+    (hp : ∀ y w, inner ℝ (D y) w = inner ℝ y (A (w : X)))
+    (hf : ∀ y, κ * ‖y‖ ≤ ‖D y‖)
+    (he : ‖Q - A‖ < κ / 2) :
+    (∀ y, (κ / 2) * ‖y‖ ≤ ‖(Q.comp U.subtypeL).adjoint y‖) ∧
+      Function.Surjective (Q.comp U.subtypeL) := by
+  let C : U →L[ℝ] Y := A.comp U.subtypeL
+  let N : U →L[ℝ] Y := Q.comp U.subtypeL
+  have hD : D = C.adjoint := (ContinuousLinearMap.eq_adjoint_iff D C).mpr hp
+  let adj := ContinuousLinearMap.adjoint (𝕜 := ℝ) (E := U) (F := Y)
+  have hd : ‖C.adjoint - N.adjoint‖ ≤ κ / 2 := calc
+    ‖C.adjoint - N.adjoint‖ = ‖adj (C - N)‖ := by rw [map_sub]
+    _ = ‖C - N‖ := adj.norm_map _
+    _ = ‖(A - Q).comp U.subtypeL‖ :=
+      congrArg (fun L : U →L[ℝ] Y => ‖L‖) (ContinuousLinearMap.sub_comp A Q U.subtypeL).symm
+    _ ≤ ‖A - Q‖ * ‖U.subtypeL‖ := (A - Q).opNorm_comp_le _
+    _ ≤ ‖A - Q‖ := mul_le_of_le_one_right (norm_nonneg _) U.norm_subtypeL_le
+    _ ≤ κ / 2 := by rw [norm_sub_rev A Q]; exact he.le
+  have lower (y : Y) : (κ / 2) * ‖y‖ ≤ ‖N.adjoint y‖ := by
+    have h := GlobalEmbedding.Paper.linear_map_lower_bound_perturbation
+      C.adjoint N.adjoint κ (κ / 2) (fun v => hD ▸ hf v) hd y
+    rwa [show κ - κ / 2 = κ / 2 by ring] at h
+  have hi : Function.Injective N.adjoint := by
+    intro y y' hy
+    apply sub_eq_zero.mp
+    by_contra h
+    have hn : (κ / 2) * ‖y - y'‖ ≤ 0 := by
+      simpa only [map_sub, hy, sub_self, norm_zero] using lower (y - y')
+    exact (not_lt_of_ge hn) (mul_pos (half_pos hκ) (norm_pos_iff.mpr h))
+  have hGram : Function.Injective (N.comp N.adjoint).toLinearMap :=
+    N.self_comp_adjoint_injective_iff.mpr hi
+  have ontoGram : Function.Surjective (N.comp N.adjoint).toLinearMap :=
+    LinearMap.injective_iff_surjective.mp hGram
+  refine ⟨lower, ?_⟩
+  intro y
+  obtain ⟨u, hu⟩ := ontoGram y
+  exact ⟨N.adjoint u, hu⟩
+
+/-- A smooth material polynomial approximates the original family while retaining half of its
+given adjoint lower bound on every held kernel. Its restriction there, and the full operator,
+are both surjective. -/
+theorem exists_smooth_material_polynomial_with_kernel_adjoint_floor [CompactSpace K]
+    [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
+    {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (A : (z : K × Θ) → V (b z.1) →L[ℝ] E (b z.1))
+    (hA : ContMDiff (IK.prod IT) ((IK.prod IT).prod 𝓘(ℝ, FG)) ∞
+      (fun z => TotalSpace.mk' FG (E := fun s => VZ s →L[ℝ] EZ s) z (A z)))
+    (gV : ContinuousRiemannianMetric F V) (gE : ContinuousRiemannianMetric G E)
+    (H : (z : K × Θ) → V (b z.1) →L[ℝ] W)
+    (D : (z : K × Θ) → E (b z.1) →L[ℝ] (H z).ker)
+    (hpair : ∀ (z : K × Θ) (y : E (b z.1)) (w : (H z).ker),
+      gV.inner (b z.1) (D z y).val w.val = gE.inner (b z.1) y (A z w.val))
+    (κ : ℝ) (hκ : 0 < κ)
+    (hfloor : ∀ (z : K × Θ) (y : E (b z.1)),
+      κ * Real.sqrt (gE.inner (b z.1) y y) ≤
+        Real.sqrt (gV.inner (b z.1) (D z y).val (D z y).val)) :
+    ∃ (m : ℕ) (τ : Fin m → Θ)
+      (p : Fin m → ((P → ℤ) →₀ ℝ) × ((P → ℤ) →₀ ℝ))
+      (S : Finset (P → ℤ)),
+      let a : (P → ℤ) → (k : K) → V (b k) →L[ℝ] E (b k) := fun n k =>
+        ∑ j, (p j).1 n • A (k, τ j)
+      let d : (P → ℤ) → (k : K) → V (b k) →L[ℝ] E (b k) := fun n k =>
+        ∑ j, (p j).2 n • A (k, τ j)
+      let Q : (k : K) → Θ → V (b k) →L[ℝ] E (b k) := fun k θ =>
+        ∑ n ∈ S, ((integerRowCharacter n θ).cos • a n k +
+          (integerRowCharacter n θ).sin • d n k)
+      (∀ j, (p j).1.support ⊆ S ∧ (p j).2.support ⊆ S) ∧
+      (∀ j, ContMDiff IT 𝓘(ℝ, ℝ) ω (torusPolynomial (p j))) ∧
+      (∀ n : P → ℤ,
+        ContMDiff IK (IK.prod 𝓘(ℝ, FG)) ∞
+            (fun k => TotalSpace.mk' FG (E := Uslow) k (a n k)) ∧
+          ContMDiff IK (IK.prod 𝓘(ℝ, FG)) ∞
+            (fun k => TotalSpace.mk' FG (E := Uslow) k (d n k))) ∧
+      ContMDiff (IK.prod IT) ((IK.prod IT).prod 𝓘(ℝ, FG)) ∞
+        (fun z : K × Θ => TotalSpace.mk' FG
+          (E := fun s => VZ s →L[ℝ] EZ s) z (Q z.1 z.2)) ∧
+      (∀ (k : K) (θ : Θ), Q k θ =
+        ∑ j, torusPolynomial (p j) θ • A (k, τ j)) ∧
+      (letI : RiemannianBundle V := ⟨gV.toRiemannianMetric⟩
+       letI : ∀ x, NormedAddCommGroup (V x) := fun x =>
+         Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+           (E := V) x
+       letI : ∀ x, InnerProductSpace ℝ (V x) := fun x =>
+         Bundle.instInnerProductSpaceReal (E := V) x
+       letI : RiemannianBundle E := ⟨gE.toRiemannianMetric⟩
+       letI : ∀ x, NormedAddCommGroup (E x) := fun x =>
+         Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+           (E := E) x
+       letI : ∀ x, InnerProductSpace ℝ (E x) := fun x =>
+         Bundle.instInnerProductSpaceReal (E := E) x
+       letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
+       letI : ∀ x, FiniteDimensional ℝ (E x) := fun x => VectorBundle.finiteDimensional ℝ G E x
+       let N : (z : K × Θ) → (H z).ker →L[ℝ] E (b z.1) :=
+         fun z => (Q z.1 z.2).comp (H z).ker.subtypeL
+       ∃ r : C(K × Θ, ℝ),
+         (∀ z : K × Θ, r z = ‖Q z.1 z.2 - A z‖) ∧
+         (∀ (k : K) (θ : Θ), ‖Q k θ - A (k, θ)‖ < κ / 2) ∧ ‖r‖ < κ / 2 ∧
+         ∀ (z : K × Θ), (∀ y : E (b z.1),
+           (κ / 2) * Real.sqrt (gE.inner (b z.1) y y) ≤
+             Real.sqrt (gV.inner (b z.1) ((N z).adjoint y).val ((N z).adjoint y).val)) ∧
+           Function.Surjective (N z) ∧ Function.Surjective (Q z.1 z.2)) := by
+  classical
+  obtain ⟨m, τ, p, S, h⟩ :=
+    exists_smooth_material_polynomial_of_compact (F := F) (G := G) (V := V) (E := E)
+      P b A hA gV gE (κ / 2) (half_pos hκ)
+  refine ⟨m, τ, p, S, ?_⟩
+  intro a d Q
+  obtain ⟨hs, hω, hcoeff, hQ, hsample, hnum⟩ := h
+  refine ⟨hs, hω, hcoeff, hQ, hsample, ?_⟩
+  let : RiemannianBundle V := ⟨gV.toRiemannianMetric⟩
+  let : ∀ x, NormedAddCommGroup (V x) := fun x =>
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+      (E := V) x
+  let : ∀ x, InnerProductSpace ℝ (V x) := fun x =>
+    Bundle.instInnerProductSpaceReal (E := V) x
+  let : RiemannianBundle E := ⟨gE.toRiemannianMetric⟩
+  let : ∀ x, NormedAddCommGroup (E x) := fun x =>
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+      (E := E) x
+  let : ∀ x, InnerProductSpace ℝ (E x) := fun x =>
+    Bundle.instInnerProductSpaceReal (E := E) x
+  let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
+  let : ∀ x, FiniteDimensional ℝ (E x) := fun x => VectorBundle.finiteDimensional ℝ G E x
+  let N (z : K × Θ) : (H z).ker →L[ℝ] E (b z.1) := (Q z.1 z.2).comp (H z).ker.subtypeL
+  obtain ⟨r, hr, hpoint, hsup⟩ := hnum
+  refine ⟨r, hr, hpoint, hsup, ?_⟩
+  intro z
+  have old (y : E (b z.1)) : κ * ‖y‖ ≤ ‖D z y‖ := by
+    rw [norm_eq_sqrt_real_inner y, norm_eq_sqrt_real_inner (D z y)]
+    exact hfloor z y
+  obtain ⟨hl, onto⟩ := material_kernel_half_floor
+    (H z).ker (A z) (Q z.1 z.2) (D z) κ hκ (hpair z) old (hpoint z.1 z.2)
+  refine ⟨?_, onto, ?_⟩
+  · intro y
+    have h' : (κ / 2) * ‖y‖ ≤ ‖(N z).adjoint y‖ := hl y
+    rw [norm_eq_sqrt_real_inner y, norm_eq_sqrt_real_inner ((N z).adjoint y)] at h'
+    exact h'
+  · intro y
+    obtain ⟨w, hw⟩ := onto y
+    exact ⟨w.val, hw⟩
 
 end CriticalEmbedding.NewBatch05
