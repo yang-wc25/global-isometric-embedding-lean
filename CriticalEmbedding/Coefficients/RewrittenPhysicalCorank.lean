@@ -47,6 +47,22 @@ private theorem supported_kernel_enumeration {A : Type*} {i₁ i₂ : Fintype A}
   cases columns
   rfl
 
+private theorem evaluate_zero_enumeration {A : Type*} {i₁ i₂ : Fintype A} {a : ℕ}
+    {P Q : Matrix (Fin a) A ℝ} {S T : Matrix A A ℝ} (firsts : P=Q) (matrix : S=T) :
+    (letI : Fintype A := i₁; evaluate P S=0) ↔
+      (letI : Fintype A := i₂; evaluate Q T=0) := by
+  cases Subsingleton.elim i₁ i₂
+  cases firsts
+  cases matrix
+  rfl
+
+private theorem square_rank_enumeration {A : Type*} {i₁ i₂ : Fintype A}
+    {S T : Matrix A A ℝ} (matrix : S=T) :
+    (letI : Fintype A := i₁; S.rank)=(letI : Fintype A := i₂; T.rank) := by
+  cases Subsingleton.elim i₁ i₂
+  cases matrix
+  rfl
+
 /-- The physically enabled-bank test for a reduced matrix is inherited
 from its padded original support and the unchanged basic columns. -/
 theorem enabled_reduced (pos : 0 < n) (hn : 9 ≤ n)
@@ -176,7 +192,8 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
       exact hlong u hl ((actual u).mpr hz)
     have projected : evaluate (P₁.submatrix id f) (Z u)=0 :=
       (evaluate_on_columns _ _ (Z u) (sym u) (fun i hi => hcol i (hs u hi))).trans (hnull u hz)
-    exact tests.1 u hshort projected
+    have tested := tests.1 u hshort ((evaluate_zero_enumeration rfl rfl).mp projected)
+    exact (square_rank_enumeration rfl).trans_le tested
   run_tac Lean.logInfo "material_corank rank bound"
   let e := (Fintype.equivFin (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))).symm
   have he₁ := physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hθ act center t x hx b e
@@ -194,11 +211,14 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
       intro i hi
       exact hcol i (hi.elim (fun h => hs u h) (fun h => hs z h)))
     rw [← hρk]
-    exact tests.2 u z (bound u hu) (bound z hz)
+    exact (supported_kernel_enumeration rfl rfl).trans_le
+      (tests.2 u z ((square_rank_enumeration rfl).trans_le (bound u hu))
+        ((square_rank_enumeration rfl).trans_le (bound z hz)))
   run_tac Lean.logInfo "material_corank union support"
   have bankLI (u : Fin q → ℝ) (hu : combination (actualRows P B) u = 0) (a : Fin 2) (ha : en a) :
       LinearIndependent ℝ (fun j : {i // i ∈ columnSet (Z u) ∧ tag i = some a} => P.col j.val) := by
-    have bank' := enabled_reduced pos hn l r hl hr en c hc name o w hw read hL hR u (bound u hu) a ha
+    have bank' := enabled_reduced pos hn l r hl hr en c hc name o w hw read hL hR u
+      ((square_rank_enumeration rfl).trans_le (bound u hu)) a ha
     change LinearIndependent ℝ (fun j : {i // i ∈ columnSet (Z u) ∧ tag i = some a} => native.col (f j.val)) at bank'
     rw [he] at bank'
     have hc' (j : {i // i ∈ columnSet (Z u) ∧ tag i = some a}) : P₁.col (f j.val) = P.col j.val := hcol _ (hs u j.property.1)
@@ -208,7 +228,7 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
   · apply scalar_corank_of_three_tests layout c hc (fun hij hab h₁ h₂ h₃ h₄ => hab (oldLines_noFourCycle pos hij h₁ h₂ h₃ h₄))
       G ρ sf supp θ bank prog hG (fun _ => hraw _) hθ (fun _ _ => hraw _) hpos name x β
     · intro u hu
-      exact bound u ((actual_zero_enumeration rfl rfl u).mp hu)
+      exact (square_rank_enumeration rfl).trans_le (bound u ((actual_zero_enumeration rfl rfl u).mp hu))
     · intro u z hu hz _ _
       have hu' : combination (actualRows P B) u=0 := (actual_zero_enumeration rfl rfl u).mp hu
       have hz' : combination (actualRows P B) z=0 := (actual_zero_enumeration rfl rfl z).mp hz

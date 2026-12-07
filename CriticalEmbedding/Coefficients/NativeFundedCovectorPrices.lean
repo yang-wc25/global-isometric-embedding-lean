@@ -148,7 +148,7 @@ theorem elected_covector_jet_prices (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ
       (o : Fin D.beforePulse → ℝ) (up rt strength : ℝ) (L : Split) (l : ι),
     let p := incomingPulseMark data cols F st valid carry rp
     let pull := ((e l).symm : Model → M)
-    let T := terminalFourierChartData (Table (fun x => physicalPulseCoordinate ord₄ (p x))) pull
+    let T := terminalFourierChartData (Table (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (p x))) pull
     let H := terminalDebitChartData (Debit o up rt strength) pull
     let axes := fun a y => terminalNamedAxis (L (pull y)) a
     let size := fun a y => paidHistoryStrength D σ strength (fun x => (p x).val) a (pull y)

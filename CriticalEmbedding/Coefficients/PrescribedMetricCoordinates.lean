@@ -20,6 +20,12 @@ namespace CriticalEmbedding.Coefficients
 open Set Function Filter Bundle Manifold MeasureTheory Incidence Continuation Matrix
 open scoped Classical ContDiff Topology BigOperators AtlasParameterInstances
 
+private local instance materialCoordinateMatrixNorm {J L : Type*} [Fintype J] [Fintype L] :
+    NormedAddCommGroup (Matrix J L ℝ) := inferInstanceAs (NormedAddCommGroup (J → L → ℝ))
+
+private local instance materialCoordinateMatrixSpace {J L : Type*} [Fintype J] [Fintype L] :
+    NormedSpace ℝ (Matrix J L ℝ) := inferInstanceAs (NormedSpace ℝ (J → L → ℝ))
+
 section Metric
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -38,7 +44,9 @@ theorem chartFirst_inverseMaterialVector (c : M) (y : E) (hy : y ∈ (extChartAt
   have hds : MDifferentiableAt 𝓘(ℝ,E) I e.symm y :=
     ((contMDiffOn_extChartAt_symm (I := I) (n := ∞) c).contMDiffAt
       ((isOpen_extChartAt_target (I := I) c).mem_nhds hy)).mdifferentiableAt (by simp)
-  have hde : MDifferentiableAt I 𝓘(ℝ,E) e (e.symm y) := mdifferentiableAt_extChartAt (e.map_target hy)
+  have hde : MDifferentiableAt I 𝓘(ℝ,E) e (e.symm y) := by
+    apply mdifferentiableAt_extChartAt
+    simpa only [e,extChartAt_source] using e.map_target hy
   have hid : (e ∘ e.symm) =ᶠ[𝓝 y] id := by
     filter_upwards [(isOpen_extChartAt_target (I := I) c).mem_nhds hy] with z hz
     exact e.right_inv hz
@@ -123,7 +131,12 @@ theorem prescribedMaterialMetric_at (g : ContMDiffRiemannianMetric I ∞ E (Tang
       g.inner (e.symm y) (materialChartBasis b (e.map_target hy) i) (materialChartBasis b (e.map_target hy) j) := by
     unfold prescribedMaterialMetric
     rw [inverseMaterialVector_eq_basis b c y hy i,inverseMaterialVector_eq_basis b c y hy j]
-  simpa only [e.left_inv hx] using h (e x) (e.map_source hx)
+  have atPoint (y : E) (hy : y∈e.target) (x' : M) (hx' : x'∈e.source) (eq : e.symm y=x') :
+      prescribedMaterialMetric g b c y i j =
+        g.inner x' (materialChartBasis b hx' i) (materialChartBasis b hx' j) := by
+    subst x'
+    exact h y hy
+  exact atPoint (e x) (e.map_source hx) x hx (e.left_inv hx)
 
 private theorem metricGram_posDef {T : Type*} [AddCommGroup T] [Module ℝ T]
     (B : T →ₗ[ℝ] T →ₗ[ℝ] ℝ) (hs : ∀ v w, B v w = B w v) (hp : ∀ v, v ≠ 0 → 0 < B v v)
@@ -137,7 +150,7 @@ private theorem metricGram_posDef {T : Type*} [AddCommGroup T] [Module ℝ T]
     have h := hp _ hn
     rw [b.equivFun_symm_apply] at h
     simp only [map_sum,map_smul,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul] at h
-    simpa only [dotProduct,Matrix.mulVec,Matrix.of_apply,Pi.star_apply,star_trivial,Finset.mul_sum,mul_assoc,mul_left_comm,mul_comm] using h
+    simpa only [dotProduct,Matrix.mulVec,Matrix.of_apply,Pi.star_apply,star_trivial,Finset.mul_sum,mul_assoc,mul_left_comm,mul_comm,hs] using h
 
 theorem prescribedMaterialMetric_posDef (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (b : Module.Basis (Fin n) ℝ E) (c : M) (y : E) (hy : y ∈ (extChartAt I c).target) :
@@ -214,6 +227,7 @@ namespace FlagStarRows
 
 open Incidence.FundedBaseline Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.BaselineBlocks Incidence.FundedInventory Incidence.SharpBaseline Incidence.PhysicalRegister
+  Incidence.FundedGraph
 
 variable {I₀ U V K E H M : Type*} [Fintype I₀] [Fintype U] [Fintype V] [Countable K]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]

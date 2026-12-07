@@ -635,6 +635,10 @@ import CriticalEmbedding.Coefficients.NativeGaussianSpeedPacket
 import CriticalEmbedding.Coefficients.NativeGaussianSpeedContraction
 import CriticalEmbedding.Coefficients.NativeGaussianGroupRegularity
 
+import CriticalEmbedding.Coefficients.NativePersistentRotationElection
+import CriticalEmbedding.Coefficients.NativeGaussianChartElection
+import CriticalEmbedding.Coefficients.NativeElectedWindowCoordinates
+
 /-!
 # Incidence and coefficient mainline
 
