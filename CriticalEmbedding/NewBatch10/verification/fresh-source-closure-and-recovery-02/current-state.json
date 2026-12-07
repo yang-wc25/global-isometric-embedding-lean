@@ -1,0 +1,57 @@
+{
+  "kind": "CURRENT_RECOVERY_AND_PHASE_ONE_STATUS",
+  "actual_registration": 7473263919,
+  "audit_base": "4d46e3c507363dc5402d2eea51b80daa95cb9e87",
+  "owned_base": "be9cbdd3737dde4d7554ddf3fb4dc194e2630da8",
+  "source_closure": {
+    "scalar": 2817,
+    "nonflat": 2759,
+    "ER4": 1916,
+    "ER4_extra": 1,
+    "union": 2818,
+    "core_frontiers": [
+      204,
+      203
+    ],
+    "implicit_or_core_transitive_counted": false
+  },
+  "actual_selected_source_files": 2844,
+  "actual_selected_source_bytes": 36985348,
+  "actual_cache_ilean_modules": 2815,
+  "separate_ER4_extra_cache_module": 1,
+  "compiled_olean_content_reconstructed": false,
+  "recovered_originals": [
+    {
+      "name": "s1_t28_query_text_01a.py",
+      "bytes": 7060,
+      "git_sha": "90be948ac59e89c725c23f7d13b3157f5fce6b0f",
+      "sha256": "1912fab8fe5dd53f0caea4409eff57dfc4c394993fcee9de28d321c311766d94"
+    },
+    {
+      "name": "run_post_t28_candidate_v3.py",
+      "bytes": 37943,
+      "git_sha": "93c3b1a6fcc5e05dcca8b54b5b50658483e9cd74",
+      "sha256": "f2b888c7cf7d9b33df15c469566ec351c199c848565d235f5050097c47007c8a"
+    },
+    {
+      "name": "rematerialize_cache_01.py",
+      "bytes": 21624,
+      "git_sha": "f60b917bd8887591f6a8ea5613d2aa3b5e05afdc",
+      "sha256": "d359e4ea234734341d1091f3874a1e18fa0d208bc9bf815a712e3e4e69ca7d10"
+    }
+  ],
+  "alternative_parser_01_and_02": "UNIMPLEMENTED_HISTORICAL_SOURCE_DRAFTS; replacement deferred after genuine original recovery",
+  "missing_4114_ancillary_ticket": "UNRECOVERED_ORIGINAL; no reconstruction claimed",
+  "ER4_565B_declaration": "NO_BODY; wait for both actual publication POSTs",
+  "historical_public_names": 107,
+  "theorems": 90,
+  "definitions": 17,
+  "new_acceptances": 0,
+  "T29": "UNACCEPTED",
+  "S1": "UNACCEPTED",
+  "old_session_86928": "UNKNOWN",
+  "native_Lean_Lake_invocations": 0,
+  "shared_locks": 0,
+  "canonical_Lean_changes": 0,
+  "Theorem1": "OPEN"
+}

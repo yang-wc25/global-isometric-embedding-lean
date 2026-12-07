@@ -1,0 +1,86 @@
+import os,stat,json,hashlib,urllib.request,urllib.parse,tarfile,datetime,sys
+BASE='/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01'
+PLAN_SHA='fcf93f1d055591f67dca5105187b6b383be38f73c0476c61ddc01bb19987e414'
+LIMITS={"globalEmbedding":28035086,"mathlib":103826487,"plausible":163599,"LeanSearchClient":54854,"importGraph":662909,"proofwidgets":9603808,"aesop":833512,"Qq":111634,"batteries":1480231}
+def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def ident(b):return {'bytes':len(b),'git':hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),'sha256':hashlib.sha256(b).hexdigest()}
+def emit(v):print(json.dumps(v,sort_keys=True),flush=True)
+def read_file(path):
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW);s=os.fstat(fd)
+    assert stat.S_ISREG(s.st_mode) and s.st_nlink==1
+    with os.fdopen(fd,'rb') as f:b=f.read();t=os.fstat(f.fileno())
+    assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)
+    return b,t
+def write_new(path,b):
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try:
+        view=memoryview(b)
+        while view:
+            n=os.write(fd,view);assert n>0;view=view[n:]
+        os.fsync(fd);os.fchmod(fd,0o444)
+    finally:os.close(fd)
+def mkdirs_under(root,rel):
+    at=root
+    for part in rel.split('/'):
+        assert part not in ('','.','..')
+        at+='/'+part
+        try:os.mkdir(at,0o700)
+        except FileExistsError:pass
+        s=os.lstat(at);assert stat.S_ISDIR(s.st_mode) and s.st_uid==os.getuid() and not stat.S_ISLNK(s.st_mode)
+s=os.lstat(BASE);assert stat.S_ISDIR(s.st_mode) and s.st_dev==65040 and s.st_ino==658368
+pr,pstat=read_file(BASE+'/selected-plan.json');assert hashlib.sha256(pr).hexdigest()==PLAN_SHA
+plan=json.loads(pr);assert plan['base']==BASE and plan['expected_modules']==2817
+for sub in ('archives','sources'):os.mkdir(BASE+'/'+sub,0o700)
+began=utc();receipts=[];file_records=[];errors=[]
+for p in plan['packages']:
+    start=utc();name=p['name'];assert name.isalnum()
+    arc=BASE+'/archives/'+name+'-'+p['rev']+'.tar.gz'
+    try:
+        fd=os.open(arc,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+        h=hashlib.sha256();length=0
+        try:
+            with urllib.request.urlopen(p['url'],timeout=30) as response:
+                final=urllib.parse.urlsplit(response.url)
+                assert response.status==200 and final.scheme=='https' and final.hostname=='codeload.github.com'
+                while True:
+                    b=response.read(1048576)
+                    if not b:break
+                    length+=len(b);assert length<=LIMITS[name]+8388608
+                    h.update(b);view=memoryview(b)
+                    while view:
+                        n=os.write(fd,view);assert n>0;view=view[n:]
+            os.fsync(fd);os.fchmod(fd,0o444)
+        finally:os.close(fd)
+        ar,ast=read_file(arc);assert len(ar)==length and hashlib.sha256(ar).hexdigest()==h.hexdigest()
+        archive_id=ident(ar);del ar
+        dest=BASE+'/sources/'+name;os.mkdir(dest,0o700)
+        selected={x['path']:x for x in p['selection']};found=set();seen=set();root=None;entry_count=0;regular_bytes=0
+        with tarfile.open(arc,mode='r:gz') as tf:
+            for m in tf:
+                entry_count+=1;parts=m.name.split('/')
+                assert not m.name.startswith('/') and '..' not in parts and '\0' not in m.name
+                if root is None:root=parts[0]
+                assert parts[0]==root and m.name not in seen;seen.add(m.name)
+                if m.isfile():
+                    regular_bytes+=m.size;assert regular_bytes<=LIMITS[name]+1048576
+                rel='/'.join(parts[1:])
+                if rel not in selected:continue
+                x=selected[rel];assert m.isfile() and m.size==x['bytes'] and rel not in found
+                stream=tf.extractfile(m);assert stream is not None
+                b=stream.read();stream.close();id=ident(b);assert id['bytes']==x['bytes'] and id['git']==x['git']
+                b.decode('utf-8',errors='strict')
+                if '/' in rel:mkdirs_under(dest,rel.rsplit('/',1)[0])
+                path=dest+'/'+rel;write_new(path,b)
+                rb,rs=read_file(path);assert rb==b
+                file_records.append({'package':name,'module':x['module'],'relative':rel,'path':path,**id,'dev':rs.st_dev,'inode':rs.st_ino,'mode':oct(stat.S_IMODE(rs.st_mode)),'nlink':rs.st_nlink})
+                found.add(rel)
+        assert found==set(selected),'Selection missing '+repr(sorted(set(selected)-found))
+        receipts.append({'package':name,'repository':p['repo'],'commit':p['rev'],'tree':p['tree'],'url':p['url'],'archive_path':arc,'archive':archive_id,'archive_stat':{'dev':ast.st_dev,'inode':ast.st_ino,'mode':oct(stat.S_IMODE(ast.st_mode)),'nlink':ast.st_nlink},'members':entry_count,'regular_bytes':regular_bytes,'selected_files':len(found),'selected_bytes':sum(x['bytes'] for x in p['selection']),'utc':[start,utc()]})
+        emit({'package':name,'status':'PASS_SOURCE_DATA_BYTES','archive_bytes':length,'selected_files':len(found),'utc':utc()})
+    except Exception as e:
+        err={'package':name,'error_type':type(e).__name__,'error':str(e),'utc':utc()};errors.append(err);emit(err)
+record={'schema':'b10.fixed-source-data-materialization.v1','utc':[began,utc()],'plan':ident(pr),'package_receipts':receipts,'file_records':file_records,'errors':errors,'complete':len(receipts)==9 and not errors,'new_Lean_Lake_calls':0,'source_or_config_executed':0,'locks':0,'source_graph_scanned':False}
+raw=(json.dumps(record,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n').encode()
+write_new(BASE+'/materialization-record.json',raw)
+emit({'decision':'PASS_SOURCE_DATA_MATERIALIZATION' if record['complete'] else 'PARTIAL_SOURCE_DATA_MATERIALIZATION','receipt':ident(raw),'files':len(file_records),'bytes':sum(x['bytes'] for x in file_records),'packages':len(receipts),'errors':len(errors),'graph_scanned':False})
+sys.exit(0 if record['complete'] else 1)

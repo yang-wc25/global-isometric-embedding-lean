@@ -1,0 +1,154 @@
+"""Pure stdout readers for frozen T28F J and S1F K. No IO or native execution."""
+from dataclasses import dataclass
+from hashlib import sha256
+import re
+
+PUBLIC = "CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval"
+SHORT = "t28S1SchwartzAudit"
+PRIVATE = "_private.S1PrivateAudit.0." + SHORT
+STANDARD = frozenset(("propext", "Classical.choice", "Quot.sound"))
+PUBLIC_TYPE = "fa40ca8d9453c4d023d82d68147c17417e39875cea98089c80d4bdb8f2ad37cc"
+HISTORICAL_PROOF = "02f1a1279d1e77bf28dc4025e5789cd3df3a1b7940091d8478bf9656cf0846e0"
+
+
+class QueryError(ValueError):
+    pass
+
+
+def require(condition, reason):
+    if not condition:
+        raise QueryError(reason)
+
+
+def digest(text):
+    return sha256(text.encode("utf-8")).hexdigest()
+
+
+def normalized(text):
+    return " ".join(text.split())
+
+
+def stream(stdout, stderr, exit_code):
+    require(exit_code == 0 and stderr == b"", "failed exit or strict stderr")
+    text = stdout.decode("utf-8", errors="strict")
+    require(text.endswith("\n"), "incomplete stdout framing")
+    require(not any((ord(c) < 32 and c not in "\n\t") or ord(c) == 127 for c in text),
+            "control character in query output")
+    require(not any(t in text for t in ("sorryAx", "⋯", "…", "...")), "recovery or elision")
+    return text
+
+
+def report(text, subject):
+    hits = list(re.finditer(r"(?m)^'", text))
+    require(len(hits) == 1, "expected exactly one column-zero quoted axiom report")
+    offset = hits[0].start()
+    body, tail = text[:offset], text[offset:]
+    prefix = "'" + subject + "' "
+    require(tail.startswith(prefix), "wrong axiom subject")
+    content = tail[len(prefix):].rstrip(" \t\n")
+    if content == "does not depend on any axioms":
+        axioms = ()
+    else:
+        found = re.fullmatch(r"depends on axioms:[ \t\n]*\[([^\[\]]+)\]", content)
+        require(found is not None, "malformed report or trailing output")
+        axioms = tuple(v.strip() for v in found.group(1).split(","))
+        require(all(name in STANDARD for name in axioms), "nonstandard or empty axiom")
+        require(len(set(axioms)) == len(axioms), "duplicate axiom")
+    return body, tail, axioms
+
+
+def check_type(text, subjects):
+    names = "|".join(re.escape(name) for name in subjects)
+    binding = re.match(r"@?(?:" + names + r")(?:\.\{[^{}\n]*\})?[ \t]*:[ \t\n]*", text)
+    require(binding is not None, "wrong or missing #check binding")
+    require(all(not line or line[0].isspace() for line in text.splitlines()[1:]),
+            "extra top-level output in #check")
+    value = text[binding.end():].rstrip(" \t\n")
+    require(value and ":=" not in value, "missing type or unexpected definition")
+    return value
+
+
+@dataclass(frozen=True)
+class Observation:
+    subject: str
+    stdout_sha256: str
+    checked: str
+    declared: str
+    proof: str
+    axiom_report: str
+    axioms: tuple
+
+    def block_ids(self):
+        return {name: {"bytes": len(value.encode("utf-8")), "sha256": digest(value)}
+                for name, value in (("checked_type", self.checked),
+                                    ("declared_type", self.declared),
+                                    ("printed_proof", self.proof),
+                                    ("axiom_report", self.axiom_report)) if value}
+
+
+def parse_j(stdout, stderr, exit_code):
+    text = stream(stdout, stderr, exit_code)
+    head, tail, axioms = report(text, PUBLIC)
+    require(set(axioms) == STANDARD, "T28F lacks its exact standard trio")
+    check, sep, dec = head.partition("\ntheorem ")
+    require(sep and "\ntheorem " not in dec, "expected one theorem print")
+    checked = check_type(check, (PUBLIC,))
+    binding = re.match(re.escape(PUBLIC) + r"(?:\.\{[^{}\n]*\})?[ \t]*:[ \t\n]*", dec)
+    require(binding is not None, "wrong #print theorem")
+    # Only the first line-final := after the theorem binding terminates this frozen type.
+    # Subsequent proof-local lets/haves also contain :=.
+    start = binding.end()
+    boundary = re.search(r"[ \t]+:=[ \t]*\n", dec[start:])
+    require(boundary is not None, "missing printed theorem/proof boundary")
+    declared = dec[start:start + boundary.start()]
+    proof = dec[start + boundary.end():].rstrip("\n")
+    require(normalized(checked) == normalized(declared), "different ascribed and declared types")
+    require(digest(normalized(declared)) == PUBLIC_TYPE, "unrecognized frozen public type")
+    require(proof.startswith("fun ") and len(proof.splitlines()) > 1, "missing proof")
+    require(all(not line or line[0].isspace() for line in proof.splitlines()[1:]),
+            "extra top-level output in proof")
+    return Observation(PUBLIC, sha256(stdout).hexdigest(), checked, declared, proof, tail, axioms)
+
+
+def parse_k(stdout, stderr, exit_code):
+    text = stream(stdout, stderr, exit_code)
+    head, tail, axioms = report(text, PRIVATE)
+    checked = check_type(head, (SHORT, PRIVATE))
+    # Screening only. The first real complete privately printed type needs source sign-off.
+    for token in ("Fintype", "NormedAddCommGroup", "NormedSpace", "MvPolynomial",
+                  "HasFDerivAt", "fderiv", "pderiv"):
+        require(token in checked, "private type missing " + token)
+    require("SchwartzMap" in checked or "𝓢(" in checked, "private type missing Schwartz space")
+    return Observation(PRIVATE, sha256(stdout).hexdigest(), checked, "", "", tail, axioms)
+
+
+def compare_fresh(direct, formal):
+    require(direct.subject == formal.subject, "different subjects")
+    require(direct.checked == formal.checked and direct.declared == formal.declared,
+            "complete type mismatch")
+    require(direct.proof == formal.proof, "different printed proofs")
+    require(direct.axioms == formal.axioms, "different reported axiom lists")
+    return {"subject": direct.subject, "direct_stdout": direct.stdout_sha256,
+            "formal_stdout": formal.stdout_sha256, "blocks": direct.block_ids(),
+            "axioms": list(direct.axioms)}
+
+
+def verify_content_review(observation, reviewed_private_type_sha256=None,
+                          reviewed_public_proof_sha256=None):
+    """External review digests must bind the full indicated fresh block, not be self-supplied."""
+    if observation.subject == PRIVATE:
+        require(reviewed_private_type_sha256 == digest(observation.checked),
+                "pending actual complete private type review")
+    else:
+        require(observation.subject == PUBLIC, "unexpected query subject")
+        known = digest(normalized(observation.proof)) == HISTORICAL_PROOF
+        require(known or reviewed_public_proof_sha256 == digest(observation.proof),
+                "changed or truncated printed proof requires explicit content review")
+
+
+def verify_fresh_pair(direct, formal, reviewed_private_type_sha256=None,
+                      reviewed_public_proof_sha256=None):
+    result = compare_fresh(direct, formal)
+    verify_content_review(direct, reviewed_private_type_sha256, reviewed_public_proof_sha256)
+    verify_content_review(formal, reviewed_private_type_sha256, reviewed_public_proof_sha256)
+    return result

@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Conservative, data-only parser for the encountered fixed Lean header subset.
+No Lean/Lake/source/config execution. Stops at first body token. Keeps repeats.
+Grammar checked against lean4 eb6cafb7290e8bd5f2937522d8d804f58f02bafc:
+Module/Syntax.lean, Module.lean, Basic.lean and Extra.lean.
+"""
+import collections
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+
+BASE = Path("/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01")
+OUT = BASE / "root-header-scan-01"
+CORE = {"Init", "Lean", "Std", "Lake"}
+IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*")
+
+def identity(data):
+    return {"bytes":len(data),
+            "git":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest(),
+            "sha256":hashlib.sha256(data).hexdigest()}
+
+def read_regular(path, expected=None, read_only=False):
+    path = Path(path)
+    prior = os.lstat(path)
+    assert stat.S_ISREG(prior.st_mode) and prior.st_nlink == 1, str(path)
+    if read_only:
+        assert stat.S_IMODE(prior.st_mode) == 0o444, str(path)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        first = os.fstat(fd)
+        with os.fdopen(os.dup(fd), "rb") as f:
+            data = f.read()
+        after = os.fstat(fd)
+        later = os.lstat(path)
+        fields = ("st_dev","st_ino","st_size","st_mode","st_nlink","st_mtime_ns","st_ctime_ns")
+        assert all(getattr(prior,k)==getattr(first,k)==getattr(after,k)==getattr(later,k)
+                   for k in fields), str(path)
+    finally:
+        os.close(fd)
+    ident = identity(data)
+    if expected:
+        for key,value in expected.items():
+            assert ident[key] == value, (str(path),key,ident[key],value)
+    data.decode("utf-8", errors="strict")
+    return data,ident
+
+def write_new(name, data):
+    if isinstance(data,str):
+        data = data.encode()
+    path = OUT / name
+    fd = os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o444)
+    try:
+        with os.fdopen(os.dup(fd),"wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+    finally:
+        os.close(fd)
+    got,ident = read_regular(path,identity(data),True)
+    assert got == data
+    return ident
+
+def canonical_json(obj):
+    return json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n"
+
+class Header:
+    def __init__(self, raw, name):
+        self.text=raw.decode("utf-8", errors="strict")
+        self.p=0
+        self.name=name
+        self.comment_count=0
+        self.max_comment_depth=0
+        self.lines=[0]
+        self.lines.extend(m.end() for m in re.finditer("\n",self.text))
+    def fail(self,msg):
+        raise ValueError(f"{self.name}:{self.line(self.p)}:{self.column(self.p)}: {msg}")
+    def line(self,p):
+        import bisect
+        return bisect.bisect_right(self.lines,p)
+    def column(self,p):
+        return p-self.lines[self.line(p)-1]+1
+    def trivia(self):
+        s=self.text
+        while self.p<len(s):
+            if s[self.p] in " \n":
+                self.p+=1
+            elif s[self.p].isspace() or s[self.p]=="\ufeff":
+                self.fail("unsupported whitespace/BOM outside comments")
+            elif s.startswith("--",self.p):
+                self.comment_count+=1
+                e=s.find("\n",self.p+2)
+                self.p=len(s) if e<0 else e
+            elif s.startswith("/-",self.p) and not (
+                    s.startswith("/--",self.p) or s.startswith("/-!",self.p)):
+                self.comment_count+=1
+                depth=1
+                self.max_comment_depth=max(self.max_comment_depth,depth)
+                self.p+=2
+                while depth:
+                    if self.p>=len(s):
+                        self.fail("unclosed ordinary block comment")
+                    if s.startswith("/-",self.p):
+                        depth+=1
+                        self.max_comment_depth=max(self.max_comment_depth,depth)
+                        self.p+=2
+                    elif s.startswith("-/",self.p):
+                        depth-=1
+                        self.p+=2
+                    else:
+                        self.p+=1
+            else:
+                return
+    def keyword(self,word):
+        s=self.text
+        if not s.startswith(word,self.p):
+            return False
+        q=self.p+len(word)
+        if q<len(s) and (s[q].isalnum() or s[q] in "_'.«»"):
+            return False
+        self.p=q
+        self.trivia()
+        return True
+    def parse(self):
+        self.trivia()
+        modern=self.keyword("module")
+        prelude=self.keyword("prelude")
+        imports=[]
+        while True:
+            self.trivia()
+            start=self.p
+            pub=self.keyword("public")
+            meta=self.keyword("meta")
+            import_at=self.p
+            if not self.keyword("import"):
+                # atomic import parser backtracks when a body starts with public/meta.
+                self.p=start
+                break
+            if (pub or meta) and not modern:
+                self.fail("modern modifier in legacy module")
+            all_=self.keyword("all")
+            if all_ and not modern:
+                self.fail("import all in legacy module")
+            if pub and all_:
+                self.fail("public import all is rejected by fixed Module.lean")
+            target_at=self.p
+            match=IDENT.match(self.text,self.p)
+            if not match:
+                self.fail("unsupported or absent ASCII module identifier")
+            target=match.group()
+            self.p=match.end()
+            if self.p<len(self.text) and (self.text[self.p].isalnum()
+                or self.text[self.p] in "_.«»'"):
+                self.fail("unsupported identifier boundary or trailing component")
+            form=("public meta" if pub and meta else "public" if pub else
+                  "meta" if meta else "all" if all_ else "ordinary")
+            imports.append({"ordinal":len(imports),"module":target,
+                            "public":pub,"meta":meta,"all":all_,"form":form,
+                            "directive_line":self.line(start),
+                            "import_line":self.line(import_at),
+                            "target_line":self.line(target_at),
+                            "directive_column":self.column(start),
+                            "target_column":self.column(target_at)})
+        s=self.text
+        stop=self.p
+        if stop==len(s):
+            first="EOF"
+        elif s.startswith("/-!",stop):
+            first="/-!"
+        elif s.startswith("/--",stop):
+            first="/--"
+        else:
+            m=re.match(r"[A-Za-z_][A-Za-z_0-9']*|.",s[stop:])
+            first=m.group() if m else ""
+        # Body is deliberately not parsed. Never scan later imports/strings.
+        return {"modern":modern,"prelude":prelude,
+                "header_end_utf8_byte":len(s[:stop].encode()),
+                "header_end_line":self.line(stop),
+                "first_body_token":first,"imports":imports,
+                "ordinary_header_comments":self.comment_count,
+                "max_ordinary_comment_depth":self.max_comment_depth}
+
+def reachable(roots, graph):
+    pending=list(roots)
+    seen=set()
+    core=set()
+    while pending:
+        m=pending.pop()
+        if m.split(".",1)[0] in CORE:
+            core.add(m)
+            continue
+        if m in seen:
+            continue
+        assert m in graph, ("missing explicit external source",m)
+        seen.add(m)
+        pending.extend(e["module"] for e in graph[m]["imports"])
+    return seen,core
+
+def main():
+    start=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    os.mkdir(OUT,0o700)
+    plan_raw,plan_id=read_regular(BASE/"selected-plan.json",{
+        "bytes":718041,"git":"6474a8203185a2303f6db6ce1487abb93118be03",
+        "sha256":"fcf93f1d055591f67dca5105187b6b383be38f73c0476c61ddc01bb19987e414"})
+    record_raw,record_id=read_regular(BASE/"materialization-record.json",{
+        "bytes":1273953,"git":"8a2ac17cf20f864e0b02e8cfcbd21c1a7dccb1f5",
+        "sha256":"a9eba645d00f964f31763d151f5e4965a97088ddda94d438c4c6ccd10b4b90a3"})
+    plan=json.loads(plan_raw)
+    record=json.loads(record_raw)
+    assert record["complete"] and not record["errors"]
+    by_module={r["module"]:r for r in record["file_records"] if r["module"]}
+    graph={}
+    package_counts=collections.Counter()
+    for package in plan["packages"]:
+        for leaf in package["selection"]:
+            module=leaf["module"]
+            if module is None:
+                continue
+            assert module not in graph
+            row=by_module[module]
+            path=BASE/"sources"/package["name"]/leaf["path"]
+            assert str(path)==row["path"]
+            assert row["package"]==package["name"] and row["relative"]==leaf["path"]
+            data,ident=read_regular(path,{"bytes":leaf["bytes"],"git":leaf["git"],
+                                         "sha256":row["sha256"]},True)
+            node=Header(data,module).parse()
+            node.update({"source":ident,"package":package["name"],"path":leaf["path"]})
+            graph[module]=node
+            package_counts[package["name"]]+=1
+    assert len(graph)==len(by_module)==2817
+    entries={}
+    entry_pins={
+        "combined02":(17136,"6a7c79a540c7e3468ebcfbdf02f818d9deea3288"),
+        "audit02":(18189,"6f64635ef1ab1af872d602907bb81fa4fee06187"),
+        "nonflat02":(7827,"3a6441e922f3b28b3f08209af0a393f4a74652f7")}
+    for name,(size,git) in entry_pins.items():
+        data,ident=read_regular(BASE/"root-inputs"/(name+".lean.txt"),{"bytes":size,"git":git})
+        node=Header(data,name).parse()
+        node["source"]=ident
+        entries[name]=node
+    edges=[e for node in graph.values() for e in node["imports"]]
+    unknown=sorted({e["module"] for e in edges
+                    if e["module"] not in graph and e["module"].split(".",1)[0] not in CORE})
+    assert not unknown, unknown
+    results={}
+    sets={}
+    core_sets={}
+    roots={name:[e["module"] for e in node["imports"]] for name,node in entries.items()}
+    roots["old_taylor"]=["GlobalEmbedding.Offline.TaylorAlongLine"]
+    roots["old_hausdorff"]=["Mathlib.Topology.MetricSpace.HausdorffDimension"]
+    for name,r in roots.items():
+        reached,core=reachable(r,graph)
+        sets[name]=reached
+        core_sets[name]=core
+        tsv="".join(m+"\t"+graph[m]["source"]["git"]+"\n" for m in sorted(reached))
+        results[name]={"roots":r,"reachable":len(reached),"core_boundary":len(core),
+                       "source_set":write_new(name+"-source-set.tsv",tsv)}
+    all_nodes=set(graph)
+    assert sets["combined02"]==sets["audit02"]==all_nodes
+    core_all={e["module"] for e in edges if e["module"].split(".",1)[0] in CORE}
+    core_id=write_new("core-boundary.txt","".join(m+"\n" for m in sorted(core_all)))
+    graph_id=write_new("header-graph.json",canonical_json({
+        "schema":"b10.actual-fixed-explicit-source-header-graph.root.v1",
+        "nodes":graph,"entries":entries}))
+    pair_union=sets["old_taylor"]|sets["old_hausdorff"]
+    summary={
+        "kind":"ROOT_ACTUAL_FIXED_SOURCE_HEADER_SCAN","utc_start":start,
+        "utc_end":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "plan":plan_id,"materialization":record_id,"graph":graph_id,
+        "files":len(graph),"source_bytes":sum(n["source"]["bytes"] for n in graph.values()),
+        "packages":dict(sorted(package_counts.items())),
+        "modern":sum(n["modern"] for n in graph.values()),
+        "legacy":[m for m,n in graph.items() if not n["modern"]],
+        "explicit_preludes":sum(n["prelude"] for n in graph.values()),
+        "empty_explicit_headers":sum(not n["imports"] for n in graph.values()),
+        "edge_count":len(edges),"package_edges":sum(e["module"] in graph for e in edges),
+        "core_edges":sum(e["module"] not in graph for e in edges),
+        "edge_forms":dict(collections.Counter(e["form"] for e in edges)),
+        "unknown_package_targets":unknown,
+        "distinct_core":len(core_all),"core_names":core_id,"entry_results":results,
+        "old_pair_union":len(pair_union),
+        "old_pair_intersection":len(sets["old_taylor"]&sets["old_hausdorff"]),
+        "added_to_old_pair":sorted(all_nodes-pair_union),
+        "nonflat_excludes":sorted(all_nodes-sets["nonflat02"]),
+        "scope":"Fresh traversal of actual explicit source headers. Repeats retained. "
+                "Implicit Init imports and dependencies beyond Init/Lean/Std/Lake frontier excluded. "
+                "No prior adjacency data, full Lean parse, code execution, object/cache availability "
+                "or native acceptance is inferred.",
+        "Lean_Lake_calls":0,"shared_locks":0,"source_config_execution":False,
+        "source_input_copy_note":"Initial apply_patch copies had one extra terminal LF; "
+                "before scan, each was checked as exact frozen bytes plus one LF and "
+                "that sole extra LF was removed. Frozen source identities checked here."}
+    summary_id=write_new("summary.json",canonical_json(summary))
+    print(json.dumps({"summary":summary_id,"path":str(OUT),"result":summary},ensure_ascii=False))
+
+if __name__=="__main__":
+    main()

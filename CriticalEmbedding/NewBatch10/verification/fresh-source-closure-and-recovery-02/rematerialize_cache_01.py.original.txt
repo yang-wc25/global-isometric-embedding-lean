@@ -1,0 +1,365 @@
+"""Candidate for one root-invoked cache rematerialization round. No mathematical acceptance."""
+import argparse
+import fcntl
+import gzip
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import stat
+import sys
+import traceback
+
+HERE = Path(__file__).resolve().parent
+REC = HERE.parent
+FREEZE = REC / 's1-lake-freeze-01.json'
+FACETS = HERE / 'base-default-s1-donor-facets-01.jsonl.gz'
+OFFICIAL = REC / 'combined-t28-02/official-artifacts-independent-inventory.json'
+FREEZE_SHA = 'ae8c98d5f98ca738bef79e4721ffc165ebc4a79019a2ffb85bef6ad84159d738'
+FACET_SHA = 'dba6360c2a4c92c10c1de4adcb835316e65fc04fa04eab8f4f5adae6e5e549db'
+OFFICIAL_SHA = '0068f2c510a9684c6f81ed8d16625f6393c6884e688b21b703895ce37fb4e56e'
+SCHWARTZ = 'Mathlib.Analysis.Distribution.SchwartzSpace.Basic'
+TARGETS = ['@mathlib/+' + SCHWARTZ, 'CriticalEmbedding.NewBatch10.MvPolynomialEvalChecks']
+STEPS = ['lake-schwartz-basic', 'lake-t28-checks']
+BASE_SHA = '4f4cfd320647e1c637293d6f3412eda58bf16f75f7825932fb897779e6df58ef'
+POST_SHA = 'f2b888c7cf7d9b33df15c469566ec351c199c848565d235f5050097c47007c8a'
+CACHE_SHA = 'a35808d437c6e8130b1abe69a9769bb1b524471dc38cdc6e83b635242d0492de'
+
+
+def reviewed(name, filename, digest):
+    path = REC / filename
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError(f'Changed reviewed primitive: {path}')
+    m = importlib.util.module_from_spec(importlib.util.spec_from_file_location(name, path))
+    exec(compile(raw, str(path), 'exec'), m.__dict__)
+    return m
+
+
+def bound(path, sha):
+    raw = cache.read(path)[0]
+    base.checked(hashlib.sha256(raw).hexdigest() == sha, f'Changed evidence: {path}')
+    return raw
+
+
+def out_json(path, data):
+    with path.open('x', encoding='utf-8') as stream:
+        json.dump(data, stream, ensure_ascii=False, indent=2)
+        stream.write('\n')
+    return dict(path=str(path), **base.ident(path.read_bytes()))
+
+
+class Busy(RuntimeError):
+    pass
+
+
+def build_driver():
+    class Driver(base.Round):
+        def __init__(self, args):
+            super().__init__(args)
+            self.r.update(schema='B10.source-cache-rematerialization.v1', stage='REBUILD_ONLY',
+                          admission='external post-copy independent readback required',
+                          lock_policy='one attempt per historical inode; LOCK_EX|LOCK_NB; no retries',
+                          planned_commands=[[str(base.BIN / 'lake'), '--no-cache', 'build', t] for t in TARGETS],
+                          historical_T28_accepted=107, accepted_new_names=0, S1='UNACCEPTED', T29='UNACCEPTED')
+            for key in list(self.env):
+                if key.startswith(('LEAN_', 'LAKE_', 'GIT_CONFIG_')) and key not in (
+                        'LEAN_NUM_THREADS', 'LEAN_SYSROOT', 'LAKE_CACHE_DIR'):
+                    del self.env[key]
+            self.env.update(GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1', GIT_ALLOW_PROTOCOL='file',
+                            GIT_TERMINAL_PROMPT='0', LAKE_RESTORE_ARTIFACTS='true')
+            self.r['environment'] = {k:self.env.get(k) for k in ('PATH','LEAN_SYSROOT','LEAN','LAKE',
+                'LEAN_PATH','LEAN_NUM_THREADS','LAKE_CACHE_DIR','XDG_CACHE_HOME','LAKE_RESTORE_ARTIFACTS')}
+            self.save()
+
+        def acquire(self):
+            self.r['state'] = 'TRYING_ORIGINAL_LOCKS_ONCE'
+            self.save()
+            for path, key in base.LOCKS.items():
+                fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                e = dict(path=str(path), acquired=False, state='OPEN', attempted_utc=base.now())
+                self.fds.append((fd,e))
+                self.r['locks'].append(e)
+                st = os.fstat(fd)
+                e.update(device=st.st_dev, inode=st.st_ino)
+                base.checked(stat.S_ISREG(st.st_mode) and (st.st_dev,st.st_ino)==key,'Changed original lock inode')
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError as exc:
+                    e.update(state='BUSY', busy_utc=base.now())
+                    self.save()
+                    raise Busy(str(path)) from exc
+                e.update(state='ACQUIRED', acquired=True, acquired_utc=base.now())
+                self.save()
+            self.active = True
+            self.check_lock_paths()
+
+        def check_lock_paths(self):
+            super().check_lock_paths()
+            for fd,e in self.fds:
+                st=os.fstat(fd)
+                base.checked(e['acquired'] and (st.st_dev,st.st_ino)==base.LOCKS[Path(e['path'])],
+                             f'Wrong open lock fd: {e["path"]}')
+
+        def admission(self):
+            a=self.args
+            self.raw=bound(FREEZE,FREEZE_SHA)
+            self.freeze=cache.json_data(self.raw)
+            self.facets=[json.loads(l) for l in gzip.decompress(bound(FACETS,FACET_SHA)).splitlines()]
+            self.official=cache.json_data(bound(OFFICIAL,OFFICIAL_SHA))['modules']
+            cp=cache.json_data(bound(a.copy_receipt,a.copy_sha256))
+            rv=cache.json_data(bound(a.independent_review,a.review_sha256))
+            copy_req=dict(schema='b10.file-only-supply.v1',state='VERIFIED_FILE_SUPPLY',exit_code=0,
+                          requested_apply=True,applied=True,private_created=True,
+                          target=str(base.PRIVATE),dest_created=61075,excluded_d6=225,official_t28_files_supplied=0,source_verified=61075,
+                          dest_verified=61075,artifact_verified=46642,package_regular_verified=14432,
+                          package_symlink_verified=1,logical_bytes_verified=2881463711,native=False)
+            review_req=dict(decision='PASS_RESTORED_SOURCE_AND_ARTIFACTS',restore_receipt_sha256=a.copy_sha256,
+                            freeze_sha256=FREEZE_SHA,facet_inventory_sha256=FACET_SHA,source_files_verified=93,
+                            source_trees_verified=11,heads_verified=10,artifact_files_verified=46642,
+                            artifact_bytes_verified=2694676830)
+            for rec,req in [(cp,copy_req),(rv,review_req)]:
+                base.checked(all(type(rec.get(k)) is type(v) and rec[k]==v for k,v in req.items()),
+                             'Missing actual copy or independent post-copy acceptance')
+            journal=a.copy_receipt.parent/'journal.jsonl'
+            base.checked(cp['journal']['path']==str(journal) and
+                         base.ident(cache.read(journal)[0])==cache.digest_fields(cp['journal']),
+                         'Unbound installed-file journal')
+            base.checked(a.copy_receipt!=a.independent_review and len(self.facets)==46867 and
+                         len(self.freeze['files'])==93 and len(self.freeze['pins'])==10,
+                         'Wrong evidence shape')
+            self.r['immutable_inputs']={str(p):s for p,s in [(FREEZE,FREEZE_SHA),(FACETS,FACET_SHA),
+                (OFFICIAL,OFFICIAL_SHA),(a.copy_receipt,a.copy_sha256),(a.independent_review,a.review_sha256),
+                            (journal,cp['journal']['sha256']),
+                (Path(__file__).resolve(),a.runner_sha256)]}
+            self.expected={'D6':{},'T28':{}}
+            for stage,pkg,rel,mod,_,n,git,sha,mode,selected,decision in self.facets:
+                if selected is None:
+                    base.checked((stage,pkg,decision)==('S1','mathlib','unavailable'),'Unknown missing group')
+                    p=base.PRIVATE/'packages'/pkg/'.lake/build'/rel
+                    self.expected['D6'].setdefault(mod,{})[p.name]=(p,dict(bytes=n,git_sha=git,sha256=sha),int(mode,8))
+            for mod,m in self.official.items():
+                self.expected['T28'][mod]={k:(Path(v['path']),cache.digest_fields(v),None)
+                                           for k,v in m['family'].items()}
+            base.checked(len(self.expected['D6'])==15 and SCHWARTZ in self.expected['D6'] and
+                         set(self.expected['T28'])=={TARGETS[1],TARGETS[1].removesuffix('Checks')} and
+                         all(len(d)==15 for sets in self.expected.values() for d in sets.values()),
+                         'Wrong expected D6/T28 output families')
+            self.save()
+
+        def writable_paths(self,root,packages):
+            # The one intended repo/.lake alias is checked separately. Every other writable
+            # directory or file must be owned, regular, and free from redirection or hardlinks.
+            scanned=0
+            def scan_error(err):raise err
+            for parent in [root,*[p/'.lake' for p in packages.values()]]:
+                if not os.path.lexists(parent):
+                    continue
+                base.checked(parent.resolve(strict=True)==parent and parent.is_dir(),'Redirected Lake root')
+                for directory,dirs,files in os.walk(parent,onerror=scan_error,followlinks=False):
+                    here=Path(directory)
+                    if here==root and 'packages' in dirs:
+                        dirs.remove('packages')  # tracked package sources may have a valid docs symlink
+                    for name in [*dirs,*files]:
+                        p=here/name;s=p.lstat()
+                        base.checked(s.st_uid==os.geteuid() and
+                                     (stat.S_ISDIR(s.st_mode) or (stat.S_ISREG(s.st_mode) and s.st_nlink==1)),
+                                     f'Shared, redirected or special writable entry: {p}')
+                        scanned+=1
+            return scanned
+
+        def guard(self,label):
+            base.checked(self.active,'Both locks required')
+            self.check_lock_paths()
+            for name,sha in self.r['immutable_inputs'].items():
+                bound(Path(name),sha)
+            root=base.PRIVATE
+            base.checked(root.resolve(strict=True)==root and (base.REPO/'.lake').resolve(strict=True)==root and
+                         root.stat().st_uid==os.geteuid() and stat.S_IMODE(root.stat().st_mode)==0o700,
+                         'Private writable root identity')
+            packages={name:root/'packages'/name for name in self.freeze['pins']}
+            for p in [*packages.values(),root/'build',root/'lake-artifact-cache',root/'xdg-cache',
+                      *[d/'.lake/build' for d in packages.values()]]:
+                base.checked(p.resolve()==p and p.is_relative_to(root),f'Redirected private writable path: {p}')
+            files={}
+            for name,e in self.freeze['files'].items():
+                raw=cache.read(Path(name),aliases=True)[0]
+                files[name]=base.ident(raw)
+                base.checked(files[name]==post.identity(e),f'Source/config freeze mismatch: {name}')
+            manifest=cache.json_data((base.REPO/'lake-manifest.json').read_bytes())
+            pins={p['name']:p['rev'] for p in manifest['packages']}
+            heads={k:cache.head(p) for k,p in packages.items()}
+            trees={k:post.source_tree(p) for k,p in {'project':base.REPO,**packages}.items()}
+            base.checked(heads==pins==self.freeze['pins'] and len(pins)==len(manifest['packages'])==10 and
+                         trees==self.freeze['source_trees'] and len(trees)==11,'Pin or source tree guard mismatch')
+            scanned=self.writable_paths(root,packages)
+            self.r[label]=dict(at=base.now(),files=files,heads=heads,source_trees=trees,
+                               reviewed_private_writable_entries=scanned)
+            self.save()
+
+        def check_supplied(self,label):
+            differences=[]; count=size=invalid=0
+            for _,pkg,rel,_,_,n,git,sha,mode,source,_ in self.facets:
+                if source is None:continue
+                p=base.PRIVATE/'packages'/pkg/'.lake/build'/rel
+                count+=1;size+=n
+                expected=dict(bytes=n,git_sha=git,sha256=sha)
+                try:
+                    raw,_,st=cache.read(p)
+                    actual=base.ident(raw);actual_mode=stat.S_IMODE(st[5])
+                    owned=st[6]==os.geteuid() and st[7]==1
+                    invalid+=int(not owned)
+                    same=actual==expected and actual_mode==int(mode,8) and owned
+                    if not same:
+                        differences.append(dict(path=str(p),old=expected,new=actual,old_mode=mode,
+                                                new_mode=oct(actual_mode),uid=st[6],nlink=st[7]))
+                except (OSError,ValueError) as e:
+                    invalid+=1
+                    differences.append(dict(path=str(p),error=str(e)))
+            base.checked((count,size)==(46642,2694676830),'Wrong supplied scope')
+            self.r[label]=out_json(self.out/(label+'.json'),dict(utc=base.now(),files=count,bytes=size,
+                                                               invalid_or_missing=invalid,differences=differences))
+            self.save()
+            base.checked(invalid==0,'Missing, redirected or shared previously supplied file')
+            return len(differences)
+
+        def initial_absence(self,groups,label):
+            counts={}
+            for name in groups:
+                group=self.expected[name];counts[name]=sum(map(len,group.values()))
+                for family in group.values():
+                    for p,_,_ in family.values():
+                        base.checked(p.resolve()==p and not os.path.lexists(p),f'Prior/redirected output: {p}')
+            self.r[label]=dict(facets=counts,at=base.now())
+            self.save()
+
+        def snapshot_outputs(self,group,label):
+            modules={}; errors=[];changed=0
+            for mod,family in self.expected[group].items():
+                stages={};live={}
+                for k,(p,old,old_mode) in family.items():
+                    try:
+                        raw,_,stamp=cache.read(p)
+                        base.checked(stamp[6]==os.geteuid() and stamp[7]==1,'Unowned/shared artifact')
+                        live[k]=raw
+                        actual=base.ident(raw); mode=stat.S_IMODE(stamp[5])
+                        same=actual==old
+                        if not same or (old_mode is not None and old_mode!=mode):changed+=1
+                        stages[k]=dict(path=str(p),new=actual,historical=old,same_content=same,
+                                       new_mode=oct(mode),historical_mode=None if old_mode is None else oct(old_mode))
+                    except (OSError,ValueError,RuntimeError) as e:
+                        stages[k]=dict(path=str(p),historical=old,error=str(e));errors.append([mod,k,str(e)])
+                short=mod.split('.')[-1]
+                trace_text=None;src_binding=None
+                if len(live)==15:
+                    try:
+                        trace_text=live[short+'.trace'].decode()
+                        t=cache.json_data(trace_text);descr=cache.trace_hashes(t,True)
+                        src=(base.PRIVATE/'packages/mathlib' if group=='D6' else base.REPO)/post.rel_module(mod)
+                        srcraw=cache.read(src)[0]
+                        base.checked(cache.source_modern(srcraw) and t.get('schemaVersion')=='2025-09-10',
+                                     'Wrong source header or trace schema')
+                        source_lake=cache.lake_bytes(srcraw)
+                        src_binding=dict(path=str(src),**base.ident(srcraw),lake_hash=source_lake,
+                                         trace_has_detailed_inputs='inputs' in t)
+                        if 'inputs' in t:
+                            inputs=t['inputs']
+                            pkgroot=base.PRIVATE/'packages/mathlib' if group=='D6' else base.REPO
+                            source_rows=[x for x in inputs if isinstance(x,list) and len(x)==2 and
+                                         isinstance(x[0],str) and x[0].endswith('.lean') and
+                                         any((cwd/Path(x[0])).resolve()==src for cwd in (base.REPO,pkgroot))]
+                            base.checked(len(source_rows)==1 and source_rows[0][1]==source_lake,
+                                         f'Detailed trace has a different source: {mod}')
+                            src_binding['trace_source_row']=source_rows[0]
+                            base.checked(any(isinstance(x,list) and len(x)==2 and x[0]==
+                                             f'Lean 4.35.0, commit {base.LEAN_REV}' for x in inputs),
+                                         f'Detailed trace has a different compiler: {mod}')
+                        for ext,token in descr.items():
+                            base.checked(live[short+'.'+ext+'.hash']==token.encode() and
+                                         cache.lake_bytes(live[short+'.'+ext])==token,f'False Lake digest: {ext}')
+                    except (KeyError,TypeError,ValueError,RuntimeError,OSError) as e:
+                        errors.append([mod,'trace-content',str(e)])
+                modules[mod]=dict(files=stages,trace_text=trace_text,source=src_binding)
+            art=dict(utc=base.now(),group=group,modules=modules,differences_among_present=changed,errors=errors)
+            self.r[label]=out_json(self.out/(label+'.json'),art)
+            if group=='D6':
+                self.r[label+'_schwartz15']=out_json(self.out/(label+'-schwartz15.json'),modules[SCHWARTZ])
+            self.save()
+            return len(errors),changed
+
+    return Driver
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run',required=True,action='store_true')
+    parser.add_argument('--round',required=True,help='A fresh directory name under recovery; an attempt never resumes')
+    for n in ['copy-receipt','independent-review']: parser.add_argument('--'+n,required=True,type=Path)
+    for n in ['copy-sha256','review-sha256','runner-sha256']: parser.add_argument('--'+n,required=True)
+    parser.add_argument('--timeout',type=int,default=7200,help='Seconds per Lake payload, excluding evidence reads')
+    args=parser.parse_args()
+    if not re.fullmatch(r'cache-rematerialization-[0-9]{2,}',args.round) or args.timeout<=0:
+        parser.error('Need fresh cache-rematerialization-NN round and positive timeout')
+    if not all(HERE in p.parents and p.resolve()==p for p in (args.copy_receipt,args.independent_review)):
+        parser.error('Approval and supply must be actual local evidence under runtime-restoration-01')
+    for h in (args.copy_sha256,args.review_sha256,args.runner_sha256):
+        if not re.fullmatch(r'[0-9a-f]{64}',h):parser.error('Bad SHA256')
+    if hashlib.sha256(Path(__file__).read_bytes()).hexdigest()!=args.runner_sha256:
+        parser.error('Wrong reviewed driver')
+    global base,post,cache
+    post=reviewed('b10_post_reviewed','run_post_t28_candidate_v3.py',POST_SHA)
+    cache=reviewed('b10_file_reviewed','prepare_post_t28_cache_candidate_v3.py',CACHE_SHA)
+    base=post.base
+    if base.ident((REC/'run_t28_combined.py').read_bytes())['sha256']!=BASE_SHA:raise ValueError('Wrong base')
+    args.freeze_path=FREEZE
+    run=build_driver()(args)
+    def interrupted(signum,frame):raise InterruptedError(f'Signal {signum}')
+    for sig in (signal.SIGTERM,signal.SIGHUP):signal.signal(sig,interrupted)
+    code=1;payload_attempted=False
+    try:
+        run.admission();run.acquire();run.guard('locked_input_before')
+        base.checked(run.check_supplied('supplied_before')==0,'Private installed cache changed')
+        run.initial_absence(('D6','T28'),'verified_absent_before')
+        for si,(label,target) in enumerate(zip(STEPS,TARGETS)):
+            if si:
+                run.initial_absence(('T28',),'t28_absent_after_schwartz')
+            payload_attempted=True
+            run.command(label,[base.BIN/'lake','--no-cache','build',target],base.REPO,run.env,args.timeout)
+            group=('D6','T28')[si]
+            errors,_=run.snapshot_outputs(group,'after_'+label)
+            base.checked(errors==0,f'Invalid or incomplete {group} output')
+            run.guard('guard_after_'+label)
+        code=0
+    except BaseException as e:
+        code=72 if isinstance(e,Busy) else e.code if isinstance(e,base.GateFailure) else 1
+        run.r.update(error=repr(e),traceback=traceback.format_exc())
+    finally:
+        if run.active and payload_attempted:
+            for label,fn in [('final_source',lambda:run.guard('locked_input_after')),
+                             ('final_supplied',lambda:run.check_supplied('supplied_after')),
+                             ('final_D6',lambda:run.snapshot_outputs('D6','final_D6')),
+                             ('final_T28',lambda:run.snapshot_outputs('T28','final_T28'))]:
+                try:
+                    result=fn()
+                    if isinstance(result,tuple) and result[0]:code=code or 1
+                    elif label=='final_supplied' and result:
+                        run.r['post_build_supplied_differences_require_independent_review']=result
+                except BaseException:
+                    run.r.setdefault('post_errors',{})[label]=traceback.format_exc()
+                    code=code or 1
+        try:run.release()
+        except BaseException:
+            run.r['release_error']=traceback.format_exc();code=code or 1
+        run.r.update(state='BUSY_NO_PAYLOAD' if code==72 else
+                     ('BOTH_TARGETS_EXIT_ZERO_PENDING_INDEPENDENT_ARTIFACT_REVIEW' if code==0 else 'STOPPED'),
+                     runner_exit=code,finished_utc=base.now(),
+                     scope='Only two Lake targets for artifact recovery; zero new accepted names or S1/T29 decisions.')
+        run.save()
+    return code
+
+
+if __name__=='__main__':
+    sys.exit(main())

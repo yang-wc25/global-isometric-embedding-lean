@@ -1,0 +1,39 @@
+{
+  "kind": "ROOT_ER4_NEW_IMPORT_ACTUAL_SOURCE_AND_DAG_REVIEW",
+  "source": {
+    "bytes": 7276,
+    "git_sha": "0184b323e97f097fb4587f3de88a49fd879f7461",
+    "sha256": "c1c71d5a7c684ecc2c918aa09b9f3bf076aa46808c98d070c67419d287a8352e"
+  },
+  "fixed_mathlib_root": "0db52fa68e6b0c5b917c22bc6383325391a00610",
+  "complete_merkle_levels": 5,
+  "actual_header_tool_result": {
+    "chunk_id": "fa070a",
+    "wall_time_seconds": 0.000028403,
+    "exit_code": 0,
+    "original_token_count": 195,
+    "output": "{\"source_bytes\": 7276, \"root_parse_equals_record\": true, \"actual_header\": {\"modern\": true, \"prelude\": false, \"header_end_utf8_byte\": 312, \"header_end_line\": 11, \"first_body_token\": \"/-!\", \"imports\": [{\"ordinal\": 0, \"module\": \"Mathlib.Analysis.Normed.Operator.Bilinear\", \"public\": true, \"meta\": false, \"all\": false, \"form\": \"public\", \"directive_line\": 8, \"import_line\": 8, \"target_line\": 8, \"directive_column\": 1, \"target_column\": 15}, {\"ordinal\": 1, \"module\": \"Mathlib.Topology.Algebra.Module.Equiv.Prod\", \"public\": true, \"meta\": false, \"all\": false, \"form\": \"public\", \"directive_line\": 9, \"import_line\": 9, \"target_line\": 9, \"directive_column\": 1, \"target_column\": 15}], \"ordinary_header_comments\": 1, \"max_ordinary_comment_depth\": 1}, \"Lean_Lake\": 0, \"data_parser_only\": true}\n"
+  },
+  "source_closure": {
+    "modules": 1916,
+    "explicit_edges": 5845,
+    "package_edges": 5302,
+    "core_edges": 543,
+    "distinct_core": 203,
+    "new_vs_scalar": 1,
+    "shared_with_scalar": 1915,
+    "scalar_original_unchanged": 2817,
+    "union": 2818,
+    "tsv": {
+      "bytes": 438512,
+      "git_sha": "7a9e14d34aad2beca76cac4422740bd000d620fe",
+      "sha256": "bf68fe322ecf97fba5af1927f9977296b24dfb2a1008ccdf214240315e4fedc5"
+    },
+    "core": {
+      "bytes": 4697,
+      "git_sha": "b1ba9826b1257b6a3102ff279f644ccd61bb9d4d",
+      "sha256": "d98195b0fe2d23a5517ce594e3a0054c7c71d68c216bf412ce10e11fcaeadbd2"
+    }
+  },
+  "scope": "Separate source-only import increment; no implicit/core-transitive closure or cache/native acceptance. New 565B private statement is still bodyless."
+}

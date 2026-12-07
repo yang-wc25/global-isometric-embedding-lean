@@ -1,0 +1,389 @@
+{
+  "schema": "b10.fresh-source-closure-and-original-recovery-packet.v1",
+  "prefix": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02",
+  "audit_base": "4d46e3c507363dc5402d2eea51b80daa95cb9e87",
+  "registration_comment": 7473263919,
+  "nonself_file_count": 42,
+  "nonself_bytes": 3927597,
+  "scope": "Add only this new owned verification directory. No canonical Lean changes, ownership transfer, public names, new Lean proof body or replacement query parser implementation, native, shared locks, or accepted theorem.",
+  "files": [
+    {
+      "name": "t28-public-reader-phase1-01.md",
+      "bytes": 7671,
+      "git_sha": "8779fdb900dd4916434c7fb50da9172b89e4666b",
+      "sha256": "ce0f12c9f54d4a882f0d45e0e8d3b56b7d15bb1366f23dfd5abf860f767ca290",
+      "role": "source-review-or-phase-one-draft",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/t28-public-reader-phase1-01.md",
+      "ends_with_LF": true
+    },
+    {
+      "name": "t28-public-reader-phase1-02.md",
+      "bytes": 8338,
+      "git_sha": "72e53095cebd1b49e077bea0f052291686d75e97",
+      "sha256": "22f5ed9e83f5452d0e39eacb8c2137009df4f514d91fdcf6c8a393180b555ca7",
+      "role": "source-review-or-phase-one-draft",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/t28-public-reader-phase1-02.md",
+      "ends_with_LF": true
+    },
+    {
+      "name": "t28-public-reader-definitions-review-01.json",
+      "bytes": 1283,
+      "git_sha": "3d2039c47afa199df5030294ac44c6979d0c2977",
+      "sha256": "e25d1c6b34f2969c0db7fde0afa4cedcdda3518f69325b8f63e98de259aa7de0",
+      "role": "source-review-or-phase-one-draft",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/t28-public-reader-definitions-review-01.json",
+      "ends_with_LF": false
+    },
+    {
+      "name": "t28-public-reader-independent-review-01.json",
+      "bytes": 1478,
+      "git_sha": "1ec262847f2b8ed60a09c935aa3f6143cb42d6c6",
+      "sha256": "75cf966e502a397d10cea7ff3c14641a974364d705dd78796e57c438514d0d93",
+      "role": "source-review-or-phase-one-draft",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/t28-public-reader-independent-review-01.json",
+      "ends_with_LF": false
+    },
+    {
+      "name": "t28-public-reader-root-fixture-extraction.json",
+      "bytes": 5626,
+      "git_sha": "4d3bb5a0d37c6ff0accc13531db9af7b977583b4",
+      "sha256": "fc61e87ff619d387e6ae4423fc69b45f5bde999ac19e17312b15d2385a4f8cb5",
+      "role": "source-review-or-phase-one-draft",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/t28-public-reader-root-fixture-extraction.json",
+      "ends_with_LF": true
+    },
+    {
+      "name": "slice-projection-declaration.lean.txt",
+      "bytes": 565,
+      "git_sha": "2ed63384b0acde1313460f3fb24c8e6f1598c09e",
+      "sha256": "197b75a1059cd76867107e0b123a6fc639dd94fcf9c7e48dbe48b7caa14afa56",
+      "role": "source-review-or-phase-one-draft",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/slice-projection-declaration.lean.txt",
+      "ends_with_LF": true
+    },
+    {
+      "name": "slice-projection-independent-review.json",
+      "bytes": 1196,
+      "git_sha": "4ddddf6012d2c3c84763746449e5a0587051147a",
+      "sha256": "ff3fa97037181388553a80a4b85ac614c4467ad92d8d613875d4cbcd005d9f4e",
+      "role": "source-review-or-phase-one-draft",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/slice-projection-independent-review.json",
+      "ends_with_LF": false
+    },
+    {
+      "name": "header-lexical-census.json",
+      "bytes": 1810,
+      "git_sha": "5fa5d05d65e6061022c880f4d9da622d85fec55b",
+      "sha256": "a1ed1567a8e921948e402b624b079ae1c6303f4b32bc673a47ae00cf98bfb3db",
+      "role": "source-review-or-phase-one-draft",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/header-lexical-census.json",
+      "ends_with_LF": false
+    },
+    {
+      "name": "t28-public-reader-definitions-review-02.json",
+      "role": "historical-prospective-reader-spec-review-not-implementation",
+      "bytes": 1191,
+      "git_sha": "108a923e48d3075bf7600f4348f9ffb13ebaa1ff",
+      "sha256": "fd8185afc2139f94c14c9043e514d3cec2c780dcddeacaf12c71d2b244014cb0",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/t28-public-reader-definitions-review-02.json",
+      "ends_with_LF": false
+    },
+    {
+      "name": "t28-public-reader-independent-review-02.json",
+      "role": "historical-prospective-reader-spec-review-not-implementation",
+      "bytes": 1292,
+      "git_sha": "5421bfd5593ebc380e1c132910bb100f73885db8",
+      "sha256": "0dd8c34d97a85f1aa9e6c44a1e1e7f8b16d751b6133e223de365a8f43139d24e",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/t28-public-reader-independent-review-02.json",
+      "ends_with_LF": false
+    },
+    {
+      "name": "previous-publication-original-records.json",
+      "role": "six-complete-original-d9e-publication-records",
+      "bytes": 26988,
+      "git_sha": "7cbd4af90827a3365fe87c8addf8d4db0f62b17a",
+      "sha256": "b3b380399a5af5dcfd0380370d65cc9b6a69a09355714c189726b5a48fca89f0",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/previous-publication-original-records.json",
+      "ends_with_LF": true
+    },
+    {
+      "name": "root-actual-data-tool-results.json",
+      "role": "actual-data-only-tool-returns",
+      "bytes": 64631,
+      "git_sha": "22d4d7aced7eb6f74c9409888fd6e6cef615ef2d",
+      "sha256": "3f8267e832ce1eafe488a58e7d235d0a4ed36bfcd632829d4e67a23b7a586617",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/root-actual-data-tool-results.json",
+      "ends_with_LF": true
+    },
+    {
+      "name": "source-materializer.py.txt",
+      "role": "exact-actually-used-data-materializer-source",
+      "bytes": 6083,
+      "git_sha": "67e9580b8ca8c546f01b210a0501ebd7296d38ed",
+      "sha256": "7e71da43fb125179d85eb321cb578b182d10d2c34e22d4cb7d6f39b466b38fa0",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/source-materializer.py.txt",
+      "ends_with_LF": true
+    },
+    {
+      "name": "root-header-scanner.py.txt",
+      "role": "exact-actually-used-conservative-data-header-parser",
+      "bytes": 13315,
+      "git_sha": "472f52b20053ca68ca67ac69bb7f0f6381e29ad5",
+      "sha256": "a04794dc9de0a0987439fe55cc9d384ec2b2060abc5676131907d07009681d5f",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/root-header-scanner.py.txt",
+      "ends_with_LF": true
+    },
+    {
+      "name": "evidence-bundle.part-001.txt",
+      "role": "ordered-ascii-part-of-complete-evidence-bundle",
+      "bytes": 524288,
+      "git_sha": "c9fe49bd959cc924465029c4ea51da9e290ccf13",
+      "sha256": "35adbf4f56b79556c26dbc2e77ce317e15c2f795a08139c4ec16a95fe700e074",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/evidence-bundle.part-001.txt",
+      "ends_with_LF": false
+    },
+    {
+      "name": "evidence-bundle.part-002.txt",
+      "role": "ordered-ascii-part-of-complete-evidence-bundle",
+      "bytes": 524288,
+      "git_sha": "e4fd4ae65a4caf671fc706e159cf818942e3bb4e",
+      "sha256": "be964de91af461f340e39e6ee0e327146da90ec3b7b9f27d11fb4a1a4cdb8d72",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/evidence-bundle.part-002.txt",
+      "ends_with_LF": false
+    },
+    {
+      "name": "evidence-bundle.part-003.txt",
+      "role": "ordered-ascii-part-of-complete-evidence-bundle",
+      "bytes": 524288,
+      "git_sha": "566db6ddd5c22dd6cb62f6f433fa304efa8461f4",
+      "sha256": "94dd6cab4e67893c61c3d425e0c9dbc2d1c9fd7c589cd7e7403e053bf3e6b525",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/evidence-bundle.part-003.txt",
+      "ends_with_LF": false
+    },
+    {
+      "name": "evidence-bundle.part-004.txt",
+      "role": "ordered-ascii-part-of-complete-evidence-bundle",
+      "bytes": 524288,
+      "git_sha": "2c539bf0d6b0314c5393995e795f7cbda1709cd6",
+      "sha256": "2d8fbb91bf7bd1e851e33ce25a673c9ed38ee707aea59d646e3bd1b086e590a8",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/evidence-bundle.part-004.txt",
+      "ends_with_LF": false
+    },
+    {
+      "name": "evidence-bundle.part-005.txt",
+      "role": "ordered-ascii-part-of-complete-evidence-bundle",
+      "bytes": 524288,
+      "git_sha": "ed6e870ca6eebe7173602017c054cf8858795f03",
+      "sha256": "1cbcd619859ce90e4b0414b5ad3e85f21bdc8987ab396976a4dabf4cff0d711b",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/evidence-bundle.part-005.txt",
+      "ends_with_LF": false
+    },
+    {
+      "name": "evidence-bundle.part-006.txt",
+      "role": "ordered-ascii-part-of-complete-evidence-bundle",
+      "bytes": 199979,
+      "git_sha": "ca0ded3e639586614887cdd66f045dd6a034a3c5",
+      "sha256": "2deb46fab4f61745267d25a7d0e33bf76c237c434a46aed8b8b6d32b674243e4",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/evidence-bundle.part-006.txt",
+      "ends_with_LF": true
+    },
+    {
+      "name": "evidence-bundle-parts.json",
+      "role": "exact-reconstruction-and-hash-manifest",
+      "bytes": 2634,
+      "git_sha": "c7da53a804dc3b6254643b45f46cb0885b02e2f3",
+      "sha256": "9abd6eb2db42f91e9740971c35fc8e0e691b02a7a4a85152791c63c2cec787af",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/evidence-bundle-parts.json",
+      "ends_with_LF": true
+    },
+    {
+      "name": "evidence-bundle-index.json",
+      "role": "63-originals-byte-Git-SHA-LF-index",
+      "bytes": 19257,
+      "git_sha": "53e5ee4a8b4412934f558274fa2614b334e2c204",
+      "sha256": "235ba2788c73ac21f408da2bd4d1a47d35c4e4d53ed97291bd7aa7ae496a44f7",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/evidence-bundle-index.json",
+      "ends_with_LF": true
+    },
+    {
+      "name": "slice-projection-phase1.md",
+      "role": "no-body-private-pointwise-contract-and-DAG",
+      "bytes": 3928,
+      "git_sha": "61406a3fa70a5a8ea56eaab3f81bf79079d4a4b5",
+      "sha256": "948407e2a3c54def3717bbdb7309fdad6ab02dfdc94164d3b9da3a3fa7811893",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/slice-projection-phase1.md",
+      "ends_with_LF": true
+    },
+    {
+      "name": "s1_t28_query_text_01a.py.original.txt",
+      "role": "recovered-exact-original-7060-source-not-executed",
+      "bytes": 7060,
+      "git_sha": "90be948ac59e89c725c23f7d13b3157f5fce6b0f",
+      "sha256": "1912fab8fe5dd53f0caea4409eff57dfc4c394993fcee9de28d321c311766d94",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/s1_t28_query_text_01a.py.original.txt",
+      "ends_with_LF": true
+    },
+    {
+      "name": "run_post_t28_candidate_v3.py.original.txt",
+      "role": "recovered-exact-original-37943-source-not-imported",
+      "bytes": 37943,
+      "git_sha": "93c3b1a6fcc5e05dcca8b54b5b50658483e9cd74",
+      "sha256": "f2b888c7cf7d9b33df15c469566ec351c199c848565d235f5050097c47007c8a",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/run_post_t28_candidate_v3.py.original.txt",
+      "ends_with_LF": true
+    },
+    {
+      "name": "rematerialize_cache_01.py.original.txt",
+      "role": "recovered-exact-original-21624-source-not-imported",
+      "bytes": 21624,
+      "git_sha": "f60b917bd8887591f6a8ea5613d2aa3b5e05afdc",
+      "sha256": "d359e4ea234734341d1091f3874a1e18fa0d208bc9bf815a712e3e4e69ca7d10",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/rematerialize_cache_01.py.original.txt",
+      "ends_with_LF": true
+    },
+    {
+      "name": "source-closure-summary.json",
+      "role": "actual-fixed-source-scan-summary",
+      "bytes": 7441,
+      "git_sha": "45b56e236104cddf205bbae637cae01e70af714e",
+      "sha256": "2780a2f6d85938488091dd7369b207ab88b9af3ed70a3b37f12a744b3b865353",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/source-closure-summary.json",
+      "ends_with_LF": true
+    },
+    {
+      "name": "scalar-combined02-fixed-api-review.md",
+      "role": "source-review-of-unchanged-uncompiled-private-candidate",
+      "bytes": 5798,
+      "git_sha": "2d9e46e3cce3ecaa0898134945ab796c484c0168",
+      "sha256": "8a88a6c9d29c99738b792241f3beef790c37569df36a562ff22a6566f0e1e0f0",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/scalar-combined02-fixed-api-review.md",
+      "ends_with_LF": true
+    },
+    {
+      "name": "phase1-registration.md",
+      "role": "exact-Issue-7473263919-body",
+      "bytes": 6042,
+      "git_sha": "64dfdbb6a9bb7b1aebea731a06b34837dee93905",
+      "sha256": "da91c3e37a3f7dfcf737ac58091a0c365af27f02f56bb9a7eb2ec0950cef915f",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/phase1-registration.md",
+      "ends_with_LF": true
+    },
+    {
+      "name": "additional-recovery-tool-results.json",
+      "role": "complete-fresh-tool-results-and-explicit-analysis-failures",
+      "bytes": 370278,
+      "git_sha": "8efc144e0bf97b8b2fed18abdda243200eabba23",
+      "sha256": "da1ad4160b4251df1ecfc3275c96ec01547288c622fa97f118e7704613edda66",
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/additional-recovery-tool-results.json",
+      "ends_with_LF": true
+    },
+    {
+      "name": "er4-receipt.json",
+      "role": "separate-pointwise-import-source-increment",
+      "bytes": 3022,
+      "git_sha": "f8c9141a1df28892a57ba2b859b850ca6509e54b",
+      "sha256": "e127a8703690afb1fa4f61c3727a3a6d26dcf2ff45b166a7adc3949c3b997471",
+      "ends_with_LF": true,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/er4-receipt.json"
+    },
+    {
+      "name": "er4-reached-external-1916.tsv",
+      "role": "separate-pointwise-import-source-increment",
+      "bytes": 438512,
+      "git_sha": "7a9e14d34aad2beca76cac4422740bd000d620fe",
+      "sha256": "bf68fe322ecf97fba5af1927f9977296b24dfb2a1008ccdf214240315e4fedc5",
+      "ends_with_LF": true,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/er4-reached-external-1916.tsv"
+    },
+    {
+      "name": "er4-Operator-Prod.lean.txt",
+      "role": "separate-pointwise-import-source-increment",
+      "bytes": 7276,
+      "git_sha": "0184b323e97f097fb4587f3de88a49fd879f7461",
+      "sha256": "c1c71d5a7c684ecc2c918aa09b9f3bf076aa46808c98d070c67419d287a8352e",
+      "ends_with_LF": true,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/er4-Operator-Prod.lean.txt"
+    },
+    {
+      "name": "er4-explicit-core-frontier-203.txt",
+      "role": "separate-pointwise-import-source-increment",
+      "bytes": 4697,
+      "git_sha": "b1ba9826b1257b6a3102ff279f644ccd61bb9d4d",
+      "sha256": "d98195b0fe2d23a5517ce594e3a0054c7c71d68c216bf412ce10e11fcaeadbd2",
+      "ends_with_LF": true,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/er4-explicit-core-frontier-203.txt"
+    },
+    {
+      "name": "er4-mathlib-new-leaf-git-path.json",
+      "role": "separate-pointwise-import-source-increment",
+      "bytes": 8161,
+      "git_sha": "53cd78528c9d28765c9d6de4b0040de3ca56fc3d",
+      "sha256": "5f571219ed1a3593b2e2f46b8d4fc0055e6706c26f200bf2d35d2d67062e4be1",
+      "ends_with_LF": true,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/er4-mathlib-new-leaf-git-path.json"
+    },
+    {
+      "name": "er4-new-header.json",
+      "role": "separate-pointwise-import-source-increment",
+      "bytes": 1263,
+      "git_sha": "9b71c71b02f2e18917fd602d99acc94846cfe090",
+      "sha256": "9dd3c1a37afe73f0b756dbc1432abf5dbc76b6a86acb9dc5f9e3c761735c6b95",
+      "ends_with_LF": true,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/er4-new-header.json"
+    },
+    {
+      "name": "er4-single-ltar-data-readback.json",
+      "role": "separate-pointwise-import-source-increment",
+      "bytes": 3570,
+      "git_sha": "b6b17b3c389a0fafb5ee059f1d18566fe71ed3f5",
+      "sha256": "5153686dcab4b05ce763717102f0e191efbd337df80fdd0be33f1f625e751f4b",
+      "ends_with_LF": true,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/er4-single-ltar-data-readback.json"
+    },
+    {
+      "name": "er4-independent-source-closure-review.json",
+      "role": "separate-pointwise-import-source-increment",
+      "bytes": 1463,
+      "git_sha": "db9befd3dbbed1eac3241e1b9873fc06b41cfbc8",
+      "sha256": "b4345479a19fcff3264189b9b6e461648ad34a3867547a5ed287fa5269ebd179",
+      "ends_with_LF": false,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/er4-independent-source-closure-review.json"
+    },
+    {
+      "name": "bundle63-local-independent-pre.json",
+      "role": "local-content-PRE-not-remote-PRE",
+      "bytes": 1542,
+      "git_sha": "1e67d5cb5f4dbe05ff6b2d3f9108e90bfded4730",
+      "sha256": "d96ab6977815e3509d2f172cbdc0d4d266623f26f69ead5409ff9fae9affcd15",
+      "ends_with_LF": false,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/bundle63-local-independent-pre.json"
+    },
+    {
+      "name": "er4-root-source-closure-review.json",
+      "role": "root-actual-header-and-Merkle-and-BFS-readback",
+      "bytes": 2175,
+      "git_sha": "f6a25c40246eed641d602e9837336c62e6b25f86",
+      "sha256": "594e0ee6528c686772ab5bc7ca219d0f5c24876284184b770fad7c7aba668751",
+      "ends_with_LF": true,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/er4-root-source-closure-review.json"
+    },
+    {
+      "name": "README.md",
+      "role": "current-facts-decisions-and-explicit-unfinished-gates",
+      "bytes": 9100,
+      "git_sha": "e96882105790d6cc686cf5ad0449874b6cd16f26",
+      "sha256": "719dfaef98adaecdf1de975b5cb45171c89aff8fc264b4496154dc7c2d60f7a5",
+      "ends_with_LF": true,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/README.md"
+    },
+    {
+      "name": "current-state.json",
+      "role": "current-state-without-retroactive-status-edits",
+      "bytes": 1925,
+      "git_sha": "5813a3986af1a304d33a87a309c6d5adfe3a3d07",
+      "sha256": "e7d9e75b16c96ebc1671ba96ece5d1a50780e06e3516a9ff655d4e5df40c1692",
+      "ends_with_LF": true,
+      "path": "CriticalEmbedding/NewBatch10/verification/fresh-source-closure-and-recovery-02/current-state.json"
+    }
+  ]
+}

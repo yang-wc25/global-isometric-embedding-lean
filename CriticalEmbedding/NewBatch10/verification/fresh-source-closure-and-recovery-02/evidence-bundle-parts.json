@@ -1,0 +1,71 @@
+{
+  "schema": "b10.ascii-evidence-bundle-parts.v1",
+  "join_rule": "Concatenate exact UTF-8 bytes in listed order with no separators. Parse reconstructed JSON. Decode canonical base64, verify compressed bytes/Git/SHA, gunzip one member with exact bound 9686456 bytes, verify payload identity, then every nested file and final LF flag.",
+  "reconstructed_archive": {
+    "bytes": 2821419,
+    "git_sha": "ff1e2868ca66ad567bce4940d2aa0392f8ee1fb6",
+    "sha256": "31a2ff24bcac2fe7e6ca97ba4c079cbe9a53e5e495d7348ab5232f7ce0d55337"
+  },
+  "compressed": {
+    "bytes": 2101704,
+    "git_sha": "f6cf04f73e641c644780f57be7f6c6fea841f927",
+    "sha256": "c95c83bc5a1966b0e87138d6a66b439119fb7af8c07b0059661caac5374425f3"
+  },
+  "payload": {
+    "bytes": 9686456,
+    "git_sha": "b263763e8a97628b97ad23aec386bf403ed371b2",
+    "sha256": "2426e50d6af59f84130c18e2f2099270595345c299840bfd72eb811f71a5c1f6"
+  },
+  "files": 63,
+  "original_bytes": 8990460,
+  "parts": [
+    {
+      "name": "evidence-bundle.part-001.txt",
+      "offset": 0,
+      "bytes": 524288,
+      "git_sha": "c9fe49bd959cc924465029c4ea51da9e290ccf13",
+      "sha256": "35adbf4f56b79556c26dbc2e77ce317e15c2f795a08139c4ec16a95fe700e074",
+      "ends_with_LF": false
+    },
+    {
+      "name": "evidence-bundle.part-002.txt",
+      "offset": 524288,
+      "bytes": 524288,
+      "git_sha": "e4fd4ae65a4caf671fc706e159cf818942e3bb4e",
+      "sha256": "be964de91af461f340e39e6ee0e327146da90ec3b7b9f27d11fb4a1a4cdb8d72",
+      "ends_with_LF": false
+    },
+    {
+      "name": "evidence-bundle.part-003.txt",
+      "offset": 1048576,
+      "bytes": 524288,
+      "git_sha": "566db6ddd5c22dd6cb62f6f433fa304efa8461f4",
+      "sha256": "94dd6cab4e67893c61c3d425e0c9dbc2d1c9fd7c589cd7e7403e053bf3e6b525",
+      "ends_with_LF": false
+    },
+    {
+      "name": "evidence-bundle.part-004.txt",
+      "offset": 1572864,
+      "bytes": 524288,
+      "git_sha": "2c539bf0d6b0314c5393995e795f7cbda1709cd6",
+      "sha256": "2d8fbb91bf7bd1e851e33ce25a673c9ed38ee707aea59d646e3bd1b086e590a8",
+      "ends_with_LF": false
+    },
+    {
+      "name": "evidence-bundle.part-005.txt",
+      "offset": 2097152,
+      "bytes": 524288,
+      "git_sha": "ed6e870ca6eebe7173602017c054cf8858795f03",
+      "sha256": "1cbcd619859ce90e4b0414b5ad3e85f21bdc8987ab396976a4dabf4cff0d711b",
+      "ends_with_LF": false
+    },
+    {
+      "name": "evidence-bundle.part-006.txt",
+      "offset": 2621440,
+      "bytes": 199979,
+      "git_sha": "ca0ded3e639586614887cdd66f045dd6a034a3c5",
+      "sha256": "2deb46fab4f61745267d25a7d0e33bf76c237c434a46aed8b8b6d32b674243e4",
+      "ends_with_LF": true
+    }
+  ]
+}

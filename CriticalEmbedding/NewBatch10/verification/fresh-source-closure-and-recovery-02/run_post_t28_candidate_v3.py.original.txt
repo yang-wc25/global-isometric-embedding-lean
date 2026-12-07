@@ -1,0 +1,659 @@
+"""Candidate for separately frozen S1 and T29 native rounds. See post-t28-candidate.md."""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import stat
+import sys
+import traceback
+
+# Only reuse the already reviewed process/lock/receipt primitives. No T28 main or gates.
+REC = Path(__file__).resolve().parent
+BASE_FILE = REC / "run_t28_combined.py"
+BASE_SHA = "4f4cfd320647e1c637293d6f3412eda58bf16f75f7825932fb897779e6df58ef"
+base_bytes = BASE_FILE.read_bytes()
+if hashlib.sha256(base_bytes).hexdigest() != BASE_SHA:
+    raise RuntimeError("Reviewed base driver changed")
+spec = importlib.util.spec_from_file_location("b10_reviewed_native_primitives", BASE_FILE)
+base = importlib.util.module_from_spec(spec)
+exec(compile(base_bytes, str(BASE_FILE), "exec"), base.__dict__)
+ident, require, now = base.ident, base.checked, base.now
+REPO, PRIVATE, BIN = base.REPO, base.PRIVATE, base.BIN
+PREFIX = "CriticalEmbedding.NewBatch10."
+T29_NAME = PREFIX + "volume_image_eq_zero_of_iteratedFDeriv_eq_zero"
+T28_NAME = PREFIX + "hasFDerivAt_mvPolynomial_eval"
+ROOTS = {
+    "S1": ["MvPolynomialSchwartzChecks"],
+    "T29": ["FlatJetImage", "FlatJetImageChecks"],
+}
+MIRRORS = {"S1": "S1PrivateAudit", "T29": "T29PrivateAudit"}
+PRIVATE_NAMES = {
+    "S1": ["t28S1SchwartzAudit"],
+    "T29": ["t29FlatGradientAudit", "t29FlatHessianAudit"],
+}
+# Source contracts and the explicit T29 public ascription. New mathematics requires re-review.
+HEADER_GITS = {"S1": "50a43e0b569efae59f1736f55b26808f9bca95f1",
+               "T29": "5cc06d5c6b5049c9bfd5a240ab013dc23caebcb7"}
+PUBLIC_QUERY_GIT = "22f73286a342c26f08c0ad899bd762e7b96dd7bf"
+T29_EXAMPLES_GIT = "35958a50b9ac04b3e9ac555ca46360e60433a332"
+MIRROR_TAILS = {
+    "S1": "\nset_option pp.deepTerms true\nset_option pp.universes true\n\n"
+          "#check @t28S1SchwartzAudit\nset_option pp.all false in\n"
+          "set_option pp.universes false in\n#print axioms t28S1SchwartzAudit\n",
+    "T29": "\nsection\nset_option pp.deepTerms true\nset_option pp.all true\n"
+           "set_option pp.universes true\n\n#check @t29FlatGradientAudit\n"
+           "#check @t29FlatHessianAudit\n\nend\n\nsection\nset_option pp.all false\n"
+           "set_option pp.universes false\n\n#print axioms t29FlatGradientAudit\n"
+           "#print axioms t29FlatHessianAudit\n\nend\n",
+}
+STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+SCHEMA = "B10.post-T28.native.v1"
+HASH = re.compile(r"[0-9a-f]{64}\Z")
+MOD = re.compile(r"[A-Za-z0-9_']+(?:\.[A-Za-z0-9_']+)*\Z")
+RECORD = re.compile(r"^'([^'\n]+)' (?:depends on axioms:\s*\[([^\]]*)\]|"
+                    r"does not depend on any axioms)\s*$", re.M)
+AXIOM_LINE = re.compile(r"^'[^\n]*' (?:depends on axioms|does not depend on any axioms)", re.M)
+STRICT = ["-j", "1", "-DwarningAsError=true", "-Dpp.maxSteps=2000000"]
+
+
+def rel_module(module, ext=".lean"):
+    require(bool(MOD.fullmatch(module)), f"Bad module name: {module}")
+    return Path(*module.split(".")).with_suffix(ext)
+
+
+def identity(record):
+    return {k: record[k] for k in ("bytes", "git_sha", "sha256")}
+
+
+def require_file(path, expected):
+    data = path.read_bytes()
+    require(ident(data) == identity(expected), f"Hash/size mismatch: {path}")
+    return data
+
+
+def artifact_family(root, module, *, modern, official=False):
+    """The pinned direct -o ABI, or the project's official no-LLVM Lake product family."""
+    stem = root / rel_module(module, ".olean")
+    exts = [".olean"] + ([".olean.server", ".olean.private", ".ir", ".ir.sig"] if modern else [])
+    paths = {ext[1:]: stem.with_suffix(ext) for ext in exts}
+    if official:
+        paths["ilean"] = stem.with_suffix(".ilean")
+        paths["c"] = root.parent.parent / "ir" / rel_module(module, ".c")
+    for key, p in paths.items():
+        require(p.is_file() and p.stat().st_size > 0 and p.resolve(strict=True) == p,
+                f"Missing/redirected {key} for {module}: {p}")
+    if official:
+        trace = stem.with_suffix(".trace")
+        require(trace.resolve(strict=True) == trace, f"Trace redirected: {trace}")
+        t = json_unique(trace.read_bytes())
+        outputs = t["outputs"]
+        require(t.get("synthetic", False) is False and outputs["m"] is modern,
+                f"Wrong actual module mode in {trace}")
+        o = outputs["o"]
+        require(isinstance(o, list) and len(o) == (3 if modern else 1), f"Wrong olean descriptor: {trace}")
+        keys = {"olean": o[0], "ilean": outputs["i"], "c": outputs["c"]}
+        if modern:
+            keys.update({"olean.server": o[1], "olean.private": o[2], "ir": outputs["r"], "ir.sig": outputs["rs"]})
+        require(not outputs.get("b"), f"Unexpected LLVM product in pinned no-LLVM build: {trace}")
+        if not modern:
+            require(not outputs.get("r") and not outputs.get("rs"), f"Unexpected legacy IR descriptors: {trace}")
+        for ext, reference in keys.items():
+            p = paths[ext]
+            hash_file = Path(str(p) + ".hash")
+            require(hash_file.resolve(strict=True) == hash_file, f"Hash file redirected: {hash_file}")
+            h = hash_file.read_text().strip()
+            require(re.fullmatch(r"[0-9a-fA-F]{16}", h) and reference == h + "." + ext,
+                    f"Lake trace/hash disagreement: {p}")
+            paths[ext + ".hash"] = hash_file
+        paths["trace"] = trace
+    return {p.name: dict(path=str(p), **ident(p.read_bytes())) for p in paths.values()}
+
+
+T28_ROUND = REC / "combined-t28-02"
+T28_RECEIPT_ID = {
+    "bytes": 84248, "git_sha": "06ab6f5d249fa671ab6ff9875c426b7cbdd295ab",
+    "sha256": "4407bf689ee226a283c05d1dd3aa8a6596a0e28c9bd4cfff16e130806f8c80e2",
+}
+T28_INVENTORY = {
+    "path": str(T28_ROUND / "official-artifacts-independent-inventory.json"),
+    "bytes": 11476, "git_sha": "b4e4b8a8a5ec4516abd14f595cf815e531d304d1",
+    "sha256": "0068f2c510a9684c6f81ed8d16625f6393c6884e688b21b703895ce37fb4e56e",
+}
+
+
+def verified_t28_official(a, receipt_path, receipt_raw, machine, read_input, read_output, digest, parse):
+    """Verify the independent official inventory. Direct artifacts have separate machine evidence."""
+    require(receipt_path == T28_ROUND / "receipt.json" and digest(receipt_raw) == T28_RECEIPT_ID,
+            "T28 inventory applies only to this exact completed machine round")
+    require(a["official_inventory"] == T28_INVENTORY, "T28 acceptance must bind the independent inventory")
+    raw = read_input(Path(T28_INVENTORY["path"]))
+    require({"path": T28_INVENTORY["path"], **digest(raw)} == T28_INVENTORY, "T28 inventory changed")
+    inv = parse(raw)
+    require(inv["schema"] == "B10.T28.independent-official-Lake-output-inventory.v1"
+            and inv["decision"] == "PASS_ACTUAL_OFFICIAL_ARTIFACTS"
+            and inv["machine_receipt"] == {"path": str(receipt_path), **T28_RECEIPT_ID}
+            and inv["formal_family_count"] == 30, "Invalid T28 inventory or machine receipt binding")
+    module = "CriticalEmbedding.NewBatch10.MvPolynomialEval"
+    require(set(inv["modules"]) == {module, module + "Checks"}, "Wrong inventoried T28 modules")
+    exts = ("olean", "olean.server", "olean.private", "ilean", "ir", "ir.sig", "c")
+    families = {}
+    for name, item in inv["modules"].items():
+        rel = Path(*name.split("."))
+        src = REPO / rel.with_suffix(".lean")
+        src_row = item["source"]
+        src_id = digest(read_input(src))
+        require(src_row["path"] == str(src) and src_id == {k: src_row[k] for k in src_id}
+                and src_id == machine["input_before"][str(src)] == machine["input_after"][str(src)],
+                f"T28 official source not bound to the machine round: {name}")
+        wanted = (*exts, *(ext + ".hash" for ext in exts), "trace")
+        require(set(item["family"]) == {rel.name + "." + ext for ext in wanted},
+                f"Wrong official family members: {name}")
+        family = {}
+        hashes = {}
+        for ext in wanted:
+            directory = "ir" if ext in ("c", "c.hash") else "lib/lean"
+            path = PRIVATE / "build" / directory / rel.with_suffix("." + ext)
+            row = item["family"][path.name]
+            require(row["path"] == str(path), f"Wrong T28 official path: {path.name}")
+            body = read_output(path)
+            actual = digest(body)
+            require(body and actual == {k: row[k] for k in actual}, f"T28 official bytes changed: {path}")
+            family[path.name] = {"path": str(path), **actual}
+            if ext == "trace":
+                trace = parse(body)
+            elif ext.endswith(".hash"):
+                hashes[ext[:-5]] = body.decode("ascii")
+        out = trace["outputs"]
+        require(trace["synthetic"] is False and out["m"] is True
+                and set(out) == {"m", "o", "i", "r", "rs", "c"} and len(out["o"]) == 3
+                and trace["depHash"] == item["trace_depHash"]
+                and [str(src), src_row["lake_hash"]] in trace["inputs"], f"T28 trace/source mismatch: {name}")
+        descriptors = (*out["o"], out["i"], out["r"], out["rs"], out["c"])
+        require(all(re.fullmatch(r"[0-9a-f]{16}", hashes[e]) and token == hashes[e] + "." + e
+                    for e, token in zip(exts, descriptors, strict=True)), f"T28 trace/hash mismatch: {name}")
+        families[name] = family
+    require(a["official_family"] == families[module], "Acceptance/independent T28 official family mismatch")
+    return families[module]
+
+
+def source_tree(root):
+    """Conservative source/config superset fingerprint, with deterministic paths and per-file hashes."""
+    digest = hashlib.sha256()
+    count = 0
+    def fail(error):
+        raise error
+    for parent, dirs, files in os.walk(root, topdown=True, onerror=fail, followlinks=False):
+        dirs[:] = sorted(d for d in dirs if d not in {".git", ".lake"})
+        # Staging must enumerate a symlinked source directory independently, or reject it.
+        for d in dirs:
+            require(not (Path(parent) / d).is_symlink(), f"Unscanned directory symlink: {parent}/{d}")
+        for name in sorted(files):
+            if not (name.endswith(".lean") or name in {"lakefile.toml", "lake-manifest.json", "lean-toolchain"}):
+                continue
+            p = Path(parent) / name
+            require(p.resolve(strict=True).is_relative_to(root.resolve(strict=True)), f"Source escapes: {p}")
+            h = hashlib.sha256(p.read_bytes()).hexdigest()
+            digest.update(p.relative_to(root).as_posix().encode() + b"\0" + h.encode() + b"\n")
+            count += 1
+    require(count > 0, f"Empty source tree: {root}")
+    return {"count": count, "sha256": digest.hexdigest()}
+
+
+def parse_reports(text, subjects):
+    require("sorryAx" not in text, "Recovery axiom in output")
+    found = list(RECORD.finditer(text))
+    require(len(found) == len(AXIOM_LINE.findall(text)), "Unparsed axiom report")
+    require([m[1] for m in found] == subjects, f"Wrong axiom subjects/order; expected {subjects}")
+    result = {}
+    for m in found:
+        names = [] if m[2] is None or not m[2].strip() else [s.strip() for s in m[2].split(",")]
+        require(len(names) == len(set(names)) and set(names) <= STANDARD, f"Unexpected axioms: {names}")
+        result[m[1]] = names
+    return result
+
+
+def type_blocks(text, requested):
+    # #check starts a new top-level pretty-printed expression. Continuation lines are indented.
+    first_report = RECORD.search(text)
+    require(first_report is not None, "Missing complete axiom report following type output")
+    head = text[:first_report.start()].strip()
+    tail = text[first_report.start():]
+    require(not RECORD.sub("", tail).strip(), "Unexpected text among or after axiom reports")
+    blocks = re.split(r"\n(?=@?(?:_private\.|CriticalEmbedding\.|t28S1SchwartzAudit|t29Flat))", head)
+    require(len(blocks) == len(requested), f"Expected {len(requested)} actual #check blocks")
+    for block, name in zip(blocks, requested):
+        leaf = name.rsplit(".", 1)[-1]
+        require(re.search(r"(?<![\w'])" + re.escape(leaf) + r"(?![\w'])", block.splitlines()[0])
+                and ":" in block and "⋯" not in block and "…" not in block and "..." not in block,
+                f"Missing, truncated or misbound type for {name}")
+        groups = (("SchwartzMap",), ("HasFDerivAt",), ("pderiv",), ("fderiv",)) if leaf.startswith("t28") else (
+            (("ContDiffAt",), ("iteratedFDeriv",), ("finrank",), ("volume",)) if name == T29_NAME else
+            (("ContDiff",), ("fderiv",), ("volume",)))
+        if leaf == "t29FlatHessianAudit":
+            groups += (("iteratedFDeriv",),)
+        for group in groups:
+            require(any(t in block for t in group), f"Incomplete {name} type: {group}")
+    return [dict(subject=n, **ident(b.encode())) for n, b in zip(requested, blocks)]
+
+
+def json_unique(data):
+    def unique(pairs):
+        result = dict(pairs)
+        require(len(result) == len(pairs), "Duplicate JSON key")
+        return result
+    return json.loads(data, object_pairs_hook=unique)
+
+
+class PostRound(base.Round):
+    def __init__(self, args):
+        super().__init__(args)
+        self.stage = args.stage
+        self.r.update(schema=SCHEMA, stage=args.stage, content_audit="PENDING")
+        self.accepted = self.out / "accepted-lib"
+        self.stage_modules = [PREFIX + n for n in ROOTS[self.stage]]
+        self.private_subjects = [f"_private.{MIRRORS[self.stage]}.0.{n}" for n in PRIVATE_NAMES[self.stage]]
+        # Do not inherit an alternate Lean/Lake search path, package overlay or build cache.
+        for key in list(self.env):
+            if key.startswith(("LEAN_", "LAKE_")) and key not in {
+                    "LEAN_NUM_THREADS", "LEAN_SYSROOT", "LAKE_CACHE_DIR"}:
+                del self.env[key]
+        self.env["GIT_OPTIONAL_LOCKS"] = "0"
+        self.r["planned_commands"] = [row[0] for row in self.gates()]
+
+    def check_lock_paths(self):
+        super().check_lock_paths()
+        for fd, e in self.fds:
+            st = os.fstat(fd)
+            require(stat.S_ISREG(st.st_mode) and (st.st_dev, st.st_ino) == base.LOCKS[Path(e["path"])],
+                    f"Open lock identity changed: {e['path']}")
+
+    def required(self, path):
+        return require_file(path, self.freeze["files"][str(path)])
+
+    def prepare(self):
+        self.raw = self.freeze_path.read_bytes()
+        require(ident(self.raw)["sha256"] == self.args.freeze_sha256, "Freeze digest")
+        self.freeze = json_unique(self.raw)
+        f = self.freeze
+        require(f["schema"] == "B10.post-T28.freeze.v1" and f["stage"] == self.stage, "Wrong freeze")
+        require(self.required(Path(__file__)) == Path(__file__).read_bytes(), "Driver binding")
+        self.required(BASE_FILE)
+        self.r["freeze_manifest"] = dict(path=str(self.freeze_path), **ident(self.raw))
+        (self.out / "freeze.json").write_bytes(self.raw)
+        self.sources = {rel_module(name): REPO / rel_module(name) for name in self.stage_modules}
+        self.mirror = Path(MIRRORS[self.stage] + ".lean")
+        self.sources[self.mirror] = Path(f["private_query"])
+        if self.stage == "T29":
+            self.public = Path("T29PublicAudit.lean")
+            self.sources[self.public] = Path(f["public_query"])
+            require(ident(self.required(self.sources[self.public]))["git_sha"] == PUBLIC_QUERY_GIT,
+                    "Wrong public query or full ascription")
+        header = self.required(Path(f["producer_or_consumer_header"]))
+        require(ident(header)["git_sha"] == HEADER_GITS[self.stage] and
+                self.required(self.sources[rel_module(self.stage_modules[0])]).startswith(header),
+                "Frozen declaration prefix mismatch")
+        checks = self.required(self.sources[rel_module(self.stage_modules[-1])])
+        if self.stage == "T29":
+            spec_bytes = self.required(Path(f["example_headers"]))
+            require(ident(spec_bytes)["git_sha"] == T29_EXAMPLES_GIT, "Wrong example declarations")
+            for prefix in spec_bytes.rstrip(b"\n").split(b"\n\n")[1:]:
+                require(checks.count(prefix + b" := by") == 1, "Frozen example type mismatch")
+        mirror = self.required(self.sources[self.mirror])
+        suffix = MIRROR_TAILS[self.stage].encode()
+        require(mirror.endswith(suffix), "Unexpected private query commands")
+        recovered = mirror[:-len(suffix)]
+        for name in PRIVATE_NAMES[self.stage]:
+            token = b"\nprivate theorem " + name.encode() + b" "
+            require(recovered.count(token) == 1, f"Private body token: {name}")
+            recovered = recovered.replace(token, b"\nexample ", 1)
+        require(recovered == checks, "Private proofs do not reverse to canonical Checks")
+        self.r["mirror_recovery"] = {"canonical": ident(checks), "mirror": ident(mirror), "same_bytes": True}
+        for d in (self.src, self.author, self.ind, self.accepted):
+            d.mkdir(mode=0o700)
+        for rel, path in self.sources.items():
+            dest = self.src / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(self.required(path))
+        for d in (self.author, self.ind):
+            (d / "CriticalEmbedding/NewBatch10").mkdir(parents=True)
+        self.parent_receipt = Path(f["predecessor_receipt"])
+        self.parent_acceptance = Path(f["predecessor_acceptance"])
+        self.check_environment()
+        self.check_parent(stage_dependency=True)
+        self.r["input_before"] = self.guard()
+        self.save()
+
+    def check_parent(self, *, stage_dependency=False):
+        receipt_raw = self.required(self.parent_receipt)
+        acceptance_raw = self.required(self.parent_acceptance)
+        r, a = json_unique(receipt_raw), json_unique(acceptance_raw)
+        parent, dep = ("T28", "MvPolynomialEval") if self.stage == "S1" else ("S1", "MvPolynomialSchwartzChecks")
+        require(a["schema"] == "B10.native.accepted-dependency.v1" and a["stage"] == parent and
+                a["decision"] == "ACCEPTED" and a["machine_receipt"] == ident(receipt_raw),
+                "No reviewed acceptance for this exact predecessor")
+        review = Path(a["content_review"]["path"])
+        require(review not in (self.parent_receipt, self.parent_acceptance) and
+                ident(self.required(review)) == identity(a["content_review"]), "Missing actual content audit")
+        require(r.get("runner_exit") == 0 and not r.get("post_guard_errors") and not r.get("release_error") and
+                r.get("native_started") is True and r.get("state", "").endswith("AWAITING_CONTENT_AUDIT"),
+                "Prior machine round did not complete")
+        require([e["path"] for e in r["locks"]] == list(map(str, base.LOCKS)) and
+                all(e["state"] == "RELEASED" and e["acquired"] is True for e in r["locks"]),
+                "Predecessor lock closure")
+        if parent == "T28":
+            want = ["lean-version", "lake-version", "author-producer", "author-consumer",
+                    "independent-producer", "independent-consumer", "independent-type-axioms",
+                    "explicit-new-module", "default-root", "fresh-types-axioms"]
+            require(r["schema"] == "B10.T28.single-lock.direct-and-lake.v1", "Wrong T28 round")
+            named = ["independent-type-axioms", "fresh-types-axioms"]
+            subjects = [T28_NAME]
+        else:
+            want = ["lean-version", "lake-version", "author-consumer", "independent-consumer",
+                    "independent-private", "explicit-new-module", "default-root", "fresh-private"]
+            require(r["schema"] == SCHEMA and r.get("stage") == "S1", "Wrong S1 round")
+            named = ["independent-private", "fresh-private"]
+            subjects = ["_private.S1PrivateAudit.0.t28S1SchwartzAudit"]
+        require(r["planned_commands"] == want and [c["label"] for c in r["commands"]] == want,
+                "Predecessor sequence incomplete")
+        prior_dir = self.parent_receipt.parent.resolve(strict=True)
+        require(prior_dir.is_relative_to(REC) and r["package_heads_before"] == r["package_heads_after"]
+                == self.freeze["pins"], "Predecessor root or pin mismatch")
+        require(r["input_before"] == r["input_locked_before"] == r["input_after"], "Predecessor inputs changed")
+        cmd = {}
+        for c in r["commands"]:
+            require(c["launched"] and c["returncode"] == 0 and not c["timed_out"], f"Prior gate: {c['label']}")
+            for stream in ("stdout", "stderr"):
+                p = Path(c[stream]["path"])
+                require(p.resolve(strict=True).parent == prior_dir, "Unexpected predecessor log")
+                require_file(p, c[stream])
+            cmd[c["label"]] = c
+        for label in named:
+            raw = Path(cmd[label]["stdout"]["path"]).read_text()
+            observed = parse_reports(raw, subjects)
+            if parent == "T28":
+                require(set(observed[T28_NAME]) == STANDARD, "T28 predecessor standard trio mismatch")
+        module = PREFIX + dep
+        source = REPO / rel_module(module)
+        require(a["module"] == module and r["input_before"][str(source)] == identity(a["source"]) and
+                ident(self.required(source)) == identity(a["source"]), "Predecessor actual source differs")
+        previous_formal = "CriticalEmbedding.NewBatch10." + ("MvPolynomialEvalChecks" if parent == "T28" else dep)
+        require(cmd["explicit-new-module"]["argv"][-1] == previous_formal, "Wrong previous explicit target")
+        role_root = prior_dir / "independent-lib"
+        formal_root = PRIVATE / "build/lib/lean"
+        prior_outputs = {o["path"]: o for o in r["output_files"]}
+        t28_evidence = []
+        if parent == "T28":
+            def read_official(path):
+                require(path.resolve(strict=True) == path, f"Redirected T28 official artifact: {path}")
+                return path.read_bytes()
+            t28_family = verified_t28_official(a, self.parent_receipt, receipt_raw, r,
+                                               self.required, read_official, ident, json_unique)
+            # The successor freeze binds the acceptance, its independent review, both publication
+            # readbacks and the separate official inventory. The machine receipt is preserved.
+            t28_evidence = [{"path": str(self.parent_acceptance), **ident(acceptance_raw)}, T28_INVENTORY]
+            for item in (a["content_review"], a["publication"]["root_post"], a["publication"]["independent_post"]):
+                p = Path(item["path"])
+                require(p.is_absolute() and p.is_relative_to(REC) and p.resolve(strict=True) == p,
+                        f"Invalid T28 evidence path: {p}")
+                require(ident(self.required(p)) == identity(item), f"Missing frozen T28 evidence: {p}")
+                t28_evidence.append({"path": str(p), **identity(item)})
+            require(len({row["path"] for row in t28_evidence}) == 5, "Aliased T28 evidence files")
+        else:
+            # S1's *own* official family still comes solely from its machine output. Carry the
+            # five original T28 evidence files into this freeze without reclassifying S1 products.
+            t28_evidence = r["predecessor"]["t28_evidence"]
+            require(len(t28_evidence) == len({row["path"] for row in t28_evidence}) == 5
+                    and T28_INVENTORY in t28_evidence
+                    and identity(t28_evidence[0]) == r["predecessor"]["acceptance"], "Missing T28 ancestry")
+            for row in t28_evidence:
+                p = Path(row["path"])
+                require(p.is_absolute() and p.is_relative_to(REC) and p.resolve(strict=True) == p and
+                        ident(self.required(p)) == identity(row) == r["input_after"][str(p)],
+                        f"Changed frozen T28 ancestry: {p}")
+        for key, root in [("independent_family", role_root), ("official_family", formal_root)]:
+            if key == "official_family" and parent == "T28":
+                family = t28_family
+            else:
+                family = artifact_family(root, module, modern=True, official=key == "official_family")
+            require(dep + ".olean" in family and family == a[key], f"Missing or changed predecessor {key}")
+            for name, item in family.items():
+                p = Path(item["path"])
+                require(p.resolve(strict=True).is_relative_to((root.parent.parent if key == "official_family" else root).resolve(strict=True)) and item["bytes"] > 0,
+                        f"Invalid predecessor artifact {p}")
+                if key == "independent_family":
+                    require(identity(prior_outputs[str(p)]) == identity(item), "Not in prior direct output inventory")
+                    if self.stage == "S1":
+                        target = self.accepted / rel_module(module).parent / name
+                        if stage_dependency:
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            target.write_bytes(require_file(p, item))
+                            target.chmod(0o444)
+                        require_file(target, item)
+                if parent == "S1" and key == "official_family":
+                    require(r["official_families"][module][name] == item, "Previous Lake artifact mismatch")
+        direct_label = "independent-producer" if parent == "T28" else "independent-consumer"
+        args = cmd[direct_label]["argv"]
+        require(args[args.index("-o") + 1] == str(role_root / rel_module(module, ".olean")),
+                "Previous direct artifact does not belong to producing command")
+        self.r["predecessor"] = {"stage": parent, "module": module, "source": ident(self.required(source)),
+                                 "receipt": ident(receipt_raw), "acceptance": ident(acceptance_raw),
+                                 "independent_family": a["independent_family"], "official_family": a["official_family"],
+                                 "t28_evidence": t28_evidence}
+        staged_files = {str(p.relative_to(self.accepted)) for p in self.accepted.rglob("*") if p.is_file()}
+        expected_files = ({str(rel_module(module).parent / name) for name in a["independent_family"]}
+                          if self.stage == "S1" else set())
+        require(staged_files == expected_files, "Unexpected files in the accepted-artifact overlay")
+
+    def check_environment(self):
+        f = self.freeze
+        for exe in (BIN / "lean", BIN / "lake"):
+            self.required(exe)
+        require((REPO / ".lake").resolve(strict=True) == PRIVATE and PRIVATE.resolve(strict=True) == PRIVATE and
+                PRIVATE.stat().st_uid == os.geteuid() and stat.S_IMODE(PRIVATE.stat().st_mode) == 0o700,
+                "Wrong private writable Lake workspace")
+        for d in (self.out, self.src, self.author, self.ind, self.accepted):
+            require(d.resolve(strict=True) == d and stat.S_IMODE(d.stat().st_mode) == 0o700 and
+                    d.stat().st_uid == os.geteuid(), f"Staging path changed: {d}")
+        manifest = json_unique(self.required(REPO / "lake-manifest.json"))
+        pins = {p["name"]: p["rev"] for p in manifest["packages"]}
+        require(len(pins) == len(manifest["packages"]) and pins == f["pins"], "Wrong registered dependency pins")
+        package_roots = {pkg: PRIVATE / "packages" / pkg for pkg in pins}
+        package_libs = {root / ".lake/build/lib/lean" for root in package_roots.values()}
+        for root in package_roots.values():
+            require(root.resolve(strict=True) == root, f"Package checkout redirected: {root}")
+        targets = [PRIVATE / "build", PRIVATE / "lake-artifact-cache", PRIVATE / "xdg-cache"]
+        targets += [d / ".lake/build" for d in package_roots.values()]
+        for d in targets:
+            require(d.resolve().is_relative_to(PRIVATE), f"Writable path escapes: {d}")
+        self.r["writable_output_realpaths"] = {str(d): str(d.resolve()) for d in targets}
+        for pkgroot in [REPO, *package_roots.values()]:
+            for config in ("lakefile.lean", "lakefile.toml", "lean-toolchain", "lake-manifest.json"):
+                p = pkgroot / config
+                if p.is_file():
+                    # Canonical or package-resolved spellings may be bound in the freeze.
+                    registered = str(p)
+                    if registered not in f["files"] and pkgroot != REPO:
+                        registered = str(REPO / ".lake" / p.relative_to(PRIVATE))
+                    self.required(Path(registered))
+        trees = {"project": REPO, **package_roots}
+        require(set(f["source_trees"]) == set(trees), "Missing source tree")
+        observed = {name: source_tree(p) for name, p in trees.items()}
+        require(observed == f["source_trees"], "Source/config inventory mismatch: " +
+                ", ".join(k for k in observed if observed[k] != f["source_trees"][k]))
+        self.r["source_trees_verified"] = observed
+        paths = json_unique(self.required(Path(f["direct_path_manifest"])))
+        self.paths = [Path(p) for p in paths]
+        require(len(set(self.paths)) == len(paths) and self.paths and
+                all(d in package_libs and d.resolve(strict=True) == d for d in self.paths),
+                "Direct search list includes an unexpected path")
+        required_modules = (["Mathlib.Analysis.Distribution.SchwartzSpace.Basic"] if self.stage == "S1" else
+                            ["GlobalEmbedding.Offline.TaylorAlongLine", "Mathlib.Topology.MetricSpace.HausdorffDimension"])
+        for name in required_modules:
+            copies = [d / rel_module(name, ".olean") for d in self.paths if (d / rel_module(name, ".olean")).exists()]
+            require(len(copies) == 1, f"Missing/ambiguous prerequisite artifact: {name}")
+            d = next(d for d in self.paths if d / rel_module(name, ".olean") == copies[0])
+            actual = artifact_family(d, name, modern=name.startswith("Mathlib."), official=True)
+            require(actual == f["dependency_families"][name], f"Prerequisite family changed: {name}")
+        for name in [*self.stage_modules, PREFIX + "MvPolynomialEval"]:
+            require(not any((d / rel_module(name, ".olean")).exists() for d in self.paths),
+                    f"Stale project module in package search list: {name}")
+        self.r["direct_package_paths"] = paths
+
+    def guard(self):
+        require(self.freeze_path.read_bytes() == (self.out / "freeze.json").read_bytes() == self.raw,
+                "Freeze changed")
+        self.check_environment()
+        inputs = {p: ident(self.required(Path(p))) for p in self.freeze["files"]}
+        for rel, src in self.sources.items():
+            copy = self.src / rel
+            require(copy.resolve(strict=True) == copy and ident(copy.read_bytes()) == inputs[str(src)],
+                    f"Source snapshot changed: {rel}")
+        self.check_parent()
+        if self.active:
+            self.check_lock_paths()
+        return inputs
+
+    def gates(self):
+        rows = [("lean-version", "lean", "--version"), ("lake-version", "lake", "--version")]
+        for role in ("author", "independent"):
+            for idx, module in enumerate(self.stage_modules):
+                kind = "consumer" if idx == len(self.stage_modules) - 1 else "producer"
+                rows.append((role + "-" + kind, "compile", module))
+        if self.stage == "T29":
+            rows.append(("independent-public", "direct-query", "public"))
+        rows += [("independent-private", "direct-query", "private"),
+                 ("explicit-new-module", "build", self.stage_modules[-1]), ("default-root", "build", "")]
+        if self.stage == "T29":
+            rows.append(("fresh-public", "lake-query", "public"))
+        rows.append(("fresh-private", "lake-query", "private"))
+        return rows
+
+    def formal_products(self):
+        prodroot = PRIVATE / "build/lib/lean"
+        result = {}
+        for name in self.stage_modules:
+            family = artifact_family(prodroot, name, modern=self.stage == "S1", official=True)
+            require(rel_module(name, ".olean").name in family and all(v["bytes"] for v in family.values()),
+                    f"Missing empty/official artifact: {name}")
+            for entry in family.values():
+                p = Path(entry["path"])
+                require(p.resolve(strict=True).is_relative_to((PRIVATE / "build").resolve(strict=True)), f"Formal output escapes: {p}")
+            result[name] = family
+        return result
+
+    def run_gates(self):
+        lean, lake = BIN / "lean", BIN / "lake"
+        for label, mode, value in self.gates():
+            env, cwd, timeout = self.env, self.src, 120
+            subjects, types, out = [], [], None
+            if mode in ("lean", "lake"):
+                argv = [BIN / mode, value]
+            elif mode == "build":
+                cwd, timeout = REPO, 600
+                argv = [lake, "--no-cache", "build"] + ([value] if value else [])
+            else:
+                prefix = self.author if label.startswith("author-") else self.ind
+                paths = [prefix] + ([self.accepted] if self.stage == "S1" else []) + self.paths
+                env = dict(self.env, LEAN_PATH=os.pathsep.join(map(str, paths)))
+                argv = [lean, *STRICT, "--root=" + str(self.src)]
+                if mode == "compile":
+                    out = prefix / rel_module(value, ".olean")
+                    require(not out.exists(), f"Direct output already exists: {out}")
+                    argv += ["-o", out, self.src / rel_module(value)]
+                    if self.stage == "T29" and label.endswith("-producer"):
+                        subjects = [T29_NAME]
+                else:
+                    query = self.src / (self.mirror if value == "private" else self.public)
+                    subjects = self.private_subjects if value == "private" else [T29_NAME]
+                    types = self.private_subjects if value == "private" else [T29_NAME, T29_NAME]
+                    if mode == "lake-query":
+                        cwd, env, timeout = REPO, self.env, 600
+                        argv = [lake, "env", "lean", *STRICT, "--root=" + str(self.src)]
+                    argv.append(query)
+            if label == "explicit-new-module":
+                self.guard()
+            text = self.command(label, argv, cwd, env, timeout)
+            item = self.r["commands"][-1]
+            if mode in ("lean", "lake"):
+                expected = ("version 4.35.0," in text and base.LEAN_REV in text) if mode == "lean" else (
+                    "5.0.0-src+eb6cafb" in text and "Lean version 4.35.0" in text)
+                require(expected, f"Wrong {mode} version")
+            elif mode == "build":
+                if label == "explicit-new-module":
+                    self.r["official_families"] = self.formal_products()
+            else:
+                err = Path(item["stderr"]["path"]).read_bytes()
+                require(not err.strip(), f"Strict {label} has stderr diagnostics")
+                item["axioms"] = parse_reports(text, subjects)
+                if types:
+                    item["type_blocks"] = type_blocks(text, types)
+                else:
+                    require(not RECORD.sub("", text).strip(), f"Unexpected additional output in {label}")
+                if out:
+                    require(out.resolve(strict=True) == out and out.stat().st_size > 0,
+                            f"Missing/redirected direct artifact: {out}")
+                    item["direct_family"] = artifact_family(prefix, value, modern=self.stage == "S1")
+            self.save()
+        require(self.formal_products() == self.r["official_families"], "Explicit products changed before fresh queries")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=ROOTS)
+    parser.add_argument("round")
+    parser.add_argument("freeze_path", type=Path)
+    parser.add_argument("freeze_sha256")
+    args = parser.parse_args()
+    require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.round) and HASH.fullmatch(args.freeze_sha256),
+            "Expected a new local directory name and SHA256")
+    run = PostRound(args)
+    r = run.r
+    code = 1
+
+    def interrupted(signum, frame):
+        raise InterruptedError(f"Received signal {signum}")
+
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, interrupted)
+    try:
+        run.prepare()
+        run.acquire()
+        r["input_locked_before"] = run.guard()
+        run.pins("before")
+        run.run_gates()
+        code = 0
+    except BaseException as e:
+        code = 75 if isinstance(e, base.AltBusy) else e.code if isinstance(e, base.GateFailure) else 1
+        r.update(state="STOPPED", error=repr(e), traceback=traceback.format_exc())
+    finally:
+        try:
+            if run.active:
+                for key, fun in (("input_after", run.guard), ("pins_after", lambda: run.pins("after")),
+                                 ("output_files", run.capture_direct_outputs)):
+                    try:
+                        r[key] = fun()
+                    except BaseException:
+                        r.setdefault("post_guard_errors", {})[key] = traceback.format_exc()
+                        code = code or 1
+        finally:
+            try:
+                run.release()
+            except BaseException:
+                r["release_error"] = traceback.format_exc()
+                code = code or 1
+        r.update(runner_exit=code, finished_utc=now())
+        if code == 0:
+            r["state"] = "GATES_EXIT_ZERO_AWAITING_CONTENT_AUDIT"
+        elif r["state"] != "STOPPED":
+            r["state"] = "POST_GUARD_FAILED"
+        run.save()
+        print(json.dumps({k: r[k] for k in ("stage", "state", "runner_exit", "finished_utc")}, ensure_ascii=False))
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
