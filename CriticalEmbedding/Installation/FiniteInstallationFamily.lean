@@ -12526,3 +12526,105 @@ theorem exists_installation_chart_domains {M : Type*} [TopologicalSpace M] {n m 
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
+
+noncomputable section
+open Set GlobalEmbedding.Paper
+open scoped ContDiff InnerProductSpace
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+open NativeAccelerationJets
+open CriticalEmbedding.Coefficients.Continuation
+
+/-- A finite family of signed charges reconstructed from its zero and unit
+readings on a compact parameter set. The value bound precedes the price of
+the weight derivatives. Both bounds precede the physical widths and the
+choice of the carried spare and weak columns. -/
+theorem exists_parametric_affine_pulse_charge_prices {n : ℕ} {Entry Param : Type*}
+    [Finite Entry] [NormedAddCommGroup Param] [NormedSpace ℝ Param]
+    (k g : ℕ) (Kpar : Set Param) (K Ω : Set (EuclideanSpace ℝ (Fin n)))
+    (hpar : IsCompact Kpar) (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (A B : Entry → Param × EuclideanSpace ℝ (Fin n) → ℝ)
+    (hA : ∀ e, ContDiffOn ℝ ∞ (A e) (univ ×ˢ Ω))
+    (hB : ∀ e, ContDiffOn ℝ ∞ (B e) (univ ×ˢ Ω))
+    (ψ : EuclideanSpace ℝ (Fin n) → ℝ) (hψ : ContDiffOn ℝ ∞ ψ Ω) :
+    ∃ value > (0:ℝ), ∀ M : ℝ, 0 ≤ M → ∃ Q > (0:ℝ),
+      ∀ (a : Param), a ∈ Kpar → ∀ (s r : Scale), (s:ℝ) ≤ r → (r:ℝ) ≤ 1 →
+      ∀ (U S : Set (E n)), IsOpen U → U ⊆ Ω → S ⊆ U → S ⊆ K →
+      ∀ (Y : Type*) [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+        (w : E n → Fin k → ℝ) (p : E n → Y) (v : Fin k → E n → Y),
+      JetBudget g r U S w M →
+      (∀ x ∈ U, inner ℝ (p x) (p x) = 1) →
+      (∀ x ∈ U, ∀ i, |w x i| ≤ 1) →
+      (∀ x ∈ U, ∀ i, w x i ≠ 0 →
+        inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →
+      ∀ e : Entry,
+        let charge := fun x => A e (a,x) + (B e (a,x)-A e (a,x)) *
+          ‖PulseWindowAcceleration.acceleration (p x) (w x) (fun i => v i x) (ψ x / (s:ℝ))‖
+        JetBudget g s U S charge Q ∧ ∀ x ∈ S, |charge x| ≤ value := by
+  classical
+  let F : Entry ⊕ Entry → Param × E n → ℝ :=
+    Sum.elim A (fun e z => B e z - A e z)
+  have regular (i : Entry ⊕ Entry) : ContDiffOn ℝ ∞ (F i) (univ ×ˢ Ω) := by
+    cases i with
+    | inl e => exact hA e
+    | inr e => exact (hB e).sub (hA e)
+  have readings (j : ℕ) := compactSmoothParameterFiniteOrdersOn j F
+    (fun _ => (univ : Set Param) ×ˢ Ω) (fun _ => isOpen_univ.prod hΩ)
+    (fun i => (regular i).of_le (by simp)) Kpar K hpar hK
+    (fun _ z hz => ⟨mem_univ _, hKΩ hz.2⟩)
+  obtain ⟨C₀,hC₀,atZero⟩ := readings 0
+  obtain ⟨L₀,hL₀,atLength⟩ :=
+    CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget
+      k 0 0 le_rfl
+  refine ⟨C₀+C₀*L₀, add_pos hC₀ (mul_pos hC₀ hL₀), ?_⟩
+  intro M hM
+  obtain ⟨C,hC,atGrade⟩ := readings g
+  obtain ⟨phaseCap,_,phaseBound⟩ := compactChartFiniteOrders (I:=Unit) g
+    (fun _ => ψ) (fun _ => K) (fun _ => Ω) (fun _ => hK) (fun _ => hΩ)
+    (fun _ => hKΩ) (fun _ => hψ.of_le (by simp))
+  obtain ⟨L,hL,buyLength⟩ :=
+    CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget
+      k g (max M phaseCap) (hM.trans (le_max_left _ _))
+  refine ⟨C+(2:ℝ)^g*C*L, by positivity, ?_⟩
+  intro a ha s r hsr hr U S hU hUΩ hSU hSK Y _ _ w p v bw hp hw hv
+  let length := fun x => ‖PulseWindowAcceleration.acceleration (p x) (w x)
+    (fun i => v i x) (ψ x / (s:ℝ))‖
+  have bzero : JetBudget 0 s U S length L₀ := by
+    simpa only [length, zero_add] using atLength (E n) Y U S hU hSU s 0 p w v ψ
+      (bw.1.of_le (by simp)) ((hψ.mono hUΩ).of_le (by simp)) hp hw hv
+      (fun j hj hj₀ => by omega) (fun j hj hj₀ => by omega)
+  have weight := fold_weighted (s:=s) le_rfl hsr Subset.rfl le_rfl bw.2
+  have bLength : JetBudget g s U S length L := by
+    simpa only [length, zero_add] using buyLength (E n) Y U S hU hSU s 0 p w v ψ
+      bw.1 ((hψ.mono hUΩ).of_le (by simp)) hp hw hv
+      (fun j _ hj x hx => (weight.2 j hj x hx).trans (le_max_left _ _))
+      (fun j _ hj x hx =>
+        ((mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ s.property.le (hsr.trans hr))).trans
+          (phaseBound () j hj x (hSK hx))).trans (le_max_right _ _))
+  have bRead (i : Entry ⊕ Entry) : JetBudget g s U S (fun x => F i (a,x)) C := by
+    have slice : ContDiffOn ℝ ∞ (fun x : E n => (a,x)) U :=
+      contDiffOn_const.prodMk contDiffOn_id
+    refine ⟨(((regular i).comp slice (fun x hx => ⟨mem_univ _,hUΩ hx⟩)).of_le (by simp)),hC.le,?_⟩
+    intro j hj x hx
+    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ s.property.le (hsr.trans hr))).trans
+      (atGrade i j hj a ha x (hSK hx))
+  intro e charge
+  have bA : JetBudget g s U S (fun x => A e (a,x)) C := bRead (.inl e)
+  have bDiff : JetBudget g s U S (fun x => B e (a,x)-A e (a,x)) C := bRead (.inr e)
+  constructor
+  · simpa only [charge, length, Pi.add_apply, smul_eq_mul] using
+      JetBudget.add hU hSU bA (JetBudget.smul hU hSU bDiff bLength)
+  · intro x hx
+    have small (i : Entry ⊕ Entry) : |F i (a,x)| ≤ C₀ := by
+      simpa only [norm_iteratedFDeriv_zero, Real.norm_eq_abs] using
+        atZero i 0 le_rfl a ha x (hSK hx)
+    have mark : |length x| ≤ L₀ := by
+      simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero, Real.norm_eq_abs] using
+        bzero.2.2 0 le_rfl x hx
+    change |A e (a,x) + (B e (a,x)-A e (a,x))*length x| ≤ C₀+C₀*L₀
+    refine (abs_add_le _ _).trans ?_
+    rw [abs_mul]
+    exact add_le_add (small (.inl e))
+      (mul_le_mul (small (.inr e)) mark (abs_nonneg _) hC₀.le)
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
