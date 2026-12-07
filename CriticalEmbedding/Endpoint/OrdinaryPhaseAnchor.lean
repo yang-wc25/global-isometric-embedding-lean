@@ -681,4 +681,119 @@ theorem absoluteSignedEndpoint_registered_rows {n v q : ℕ} {W : Type*} [Fintyp
 
 end Dimension
 
+section MeasuredDimension
+
+universe u
+
+/-- One absolute tail also pays the measured terminal span's possible
+one-dimensional defect. The coefficient 27206 is the fixed conversion
+of the registered integer loss, not a chart count or a regularity price. -/
+def absoluteMeasuredEndpointThreshold : ℕ :=
+  max absoluteSignedEndpointThreshold
+    (SignedPencils.P03.measuredSignedGroupThreshold 27206 (by norm_num))
+
+theorem absoluteMeasuredEndpoint_signed {n : ℕ} (hn : absoluteMeasuredEndpointThreshold ≤ n) :
+    absoluteSignedEndpointThreshold ≤ n := (le_max_left _ _).trans hn
+
+theorem absoluteMeasuredEndpoint_base {n : ℕ} (hn : absoluteMeasuredEndpointThreshold ≤ n) :
+    absoluteEndpointThreshold ≤ n := absoluteSignedEndpoint_base (absoluteMeasuredEndpoint_signed hn)
+
+/-- All former reference, sparse, complex, pencil and exact-target
+budgets remain available at the same new absolute tail. -/
+theorem absoluteMeasuredEndpoint_dimension {n : ℕ} (hn : absoluteMeasuredEndpointThreshold ≤ n) :
+    EndpointDimensionData n := absoluteEndpointDimensionData (absoluteMeasuredEndpoint_base hn)
+
+/-- The terminal labels can span only p-1 dimensions. The measured
+Schur test is therefore paid at J+1, while the actual one- and
+two-direction kernel loss is still the original J. -/
+theorem absoluteMeasuredEndpoint_group_costs {n J : ℕ} (hn : absoluteMeasuredEndpointThreshold ≤ n)
+    (hJ : J ≤ 13603*ceilSqrt n) :
+    100000 ≤ n ∧ 96 ≤ n ∧ SignedPencilScratch.pencilTestDim 96 n+1 ≤ n/9 ∧
+      (∀ r < 2*⌈Real.sqrt (n : ℝ)⌉₊, SignedPencils.P03.SchurMarkedDimension n r (J+1)) ∧
+      96*(n/(17*96))+n < (n/9-1-96*96)+97*n/100 ∧
+      2*(n/(17*96))+J < n/9-1-96*96 ∧
+      J < n-1-SignedPencilScratch.pencilTestDim 96 n ∧
+      (n-1-SignedPencilScratch.pencilTestDim 96 n)+(SignedPencilScratch.pencilTestDim 96 n+1) ≤ n ∧
+      96*4+n < (n-1-96*96)+97*n/100 ∧ 96*4+J < n-1-96*96 := by
+  have positive : 0 < n := by
+    have large := (absoluteMeasuredEndpoint_dimension hn).source
+    omega
+  exact (SignedPencils.P03.absolute_measured_group_costs 27206 (by norm_num)).choose_spec
+    n ((le_max_right _ _).trans hn) J (registeredDirectionalLoss_real positive hJ)
+
+/-- The threshold remains unchanged for empty sources and for any
+number of connected components. The existing same-map component
+assembly uses one coordinate already in the critical target. -/
+theorem absoluteMeasuredEndpoint_connected_iff {n : ℕ} (hn : absoluteMeasuredEndpointThreshold ≤ n) :
+    PrescribedMetricAt.{u} n ↔ PrescribedMetricAtConnected.{u} n :=
+  prescribedMetricAt_iff_connected (absoluteMeasuredEndpoint_dimension hn).targetCoordinate
+
+theorem prescribedMetricTarget_of_absoluteMeasuredConnected
+    (connected : ∀ n ≥ absoluteMeasuredEndpointThreshold, PrescribedMetricAtConnected.{u} n) :
+    PrescribedMetricTarget.{u} :=
+  ⟨absoluteMeasuredEndpointThreshold,fun n hn => (absoluteMeasuredEndpoint_connected_iff hn).mpr (connected n hn)⟩
+
+open Module Submodule MeasureTheory GlobalEmbedding.Paper SignedPencilScratch SignedPencils.P03
+open scoped MeasureTheory
+
+variable {I Z N V S X : Type*} [Fintype I]
+  [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+
+local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
+/-- Apply A's measured joint election at the literal registered loss.
+The absolute threshold is already fixed when the material spaces,
+original stress operator, labels, masks and raw chart are supplied.
+All three exceptional sets use one original raw parameter and all
+subsequent stress directions and signs are quantified afterward. -/
+theorem ae_absoluteMeasured_signed_patches {n p b e l : ℕ}
+    (hn : absoluteMeasuredEndpointThreshold ≤ n)
+    (B : Z →L[ℝ] N) (hB : Function.Surjective B)
+    (T : S × V → MaterialCubicOperator Z X)
+    (β : S × V → I → X) (mask : S × V → I → ℝ)
+    (hX : finrank ℝ X=n) (hZ : finrank ℝ Z=n+(n-1)) (hN : finrank ℝ N=n-1)
+    (hmarks : finrank ℝ S≤n+1+n/20)
+    (O : Set (S × V)) (hO : IsOpen O) (hT : ContDiffOn ℝ ∞ T O)
+    (hβ : ∀ i, ContDiffOn ℝ ∞ (fun s => β s i) O)
+    (hmask : ∀ i, ContDiffOn ℝ ∞ (fun s => mask s i) O)
+    (Ω : Set (RealChartSpace p × S)) (hΩ : IsOpen Ω)
+    (C : RealChartSpace p × S → Z →L[ℝ] N) (second : RealChartSpace p × S → V)
+    (hpivot : ∀ z∈Ω,
+      (supportedKernelRightBlock (supportedRankKernelChartOperator B hB (C z))).IsInvertible)
+    (hΨ : ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph B hB (C z),second z)) Ω)
+    (hraw : ∀ z∈Ω, Function.Surjective (fderiv ℝ
+      (fun q => (supportedRankKernelGraph B hB (C (q,z.2)),second (q,z.2))) z.1))
+    (hl : l≤n/20) :
+    ∀ᵐ q : RealChartSpace p, ∀ a : S, (q,a)∈Ω →
+      let s := (a,second (q,a))
+      s∈O → ∀ hi : Function.Injective (materialCubicForm (T s)),
+      let W := materialCubicHeld (T s)
+      let D := supportedMaterialResidual (T s) hi (C (q,a))
+      let P := span ℝ (range (β s))
+      n/20-1≤finrank ℝ P → finrank ℝ P≤l →
+      (∀ L : Finset I, L.card=b → span ℝ (measuredTerminalLabel (β s) '' (L : Set I))=⊤) →
+      e+b≤(Finset.univ.filter (fun i => mask s i≠0)).card+1 →
+      (∀ L : Finset I, L.card=e → (∀ i∈L, mask s i≠0) →
+        span ℝ (heldCubicSquare W P (measuredTerminalLabel (β s)) (mask s) '' (L : Set I))=⊤) →
+      (∀ v : W, ∀ x y : X, (v : LinearMap.BilinForm ℝ X) x y=v y x) →
+      (∀ x : X, x≠0 → finrank ℝ (W.subtype.flip x).ker≤n-1+13603*ceilSqrt n) →
+      (∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤13603*ceilSqrt n) →
+      (∀ v : D.ker, v≠0 → 97*n/100≤finrank ℝ (kernelForm W D v).range) →
+      ∃ hD : Function.Surjective D, ∀ (τ : D.ker) (sign : ℝ),
+        n/9≤signedInertiaIndex (materialStressQuadratic W D τ) sign →
+        let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
+        Nonempty (MaterialSignedGroupPatch W D hD τ sign bad (β s) (mask s)
+          96 (n/(17*96)) (n/9)) := by
+  have positive : 0<n := by have h := (absoluteMeasuredEndpoint_dimension hn).source; omega
+  exact ae_supported_material_signed_patches (J := 13603*ceilSqrt n) 27206 (by norm_num)
+    ((le_max_right _ _).trans hn) (registeredDirectionalLoss_real positive le_rfl)
+    B hB T β mask hX hZ hN hmarks O hO hT hβ hmask Ω hΩ C second hpivot hΨ hraw hl
+
+end MeasuredDimension
+
 end CriticalEmbedding.Endpoint
