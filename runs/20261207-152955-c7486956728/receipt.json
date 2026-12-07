@@ -1,0 +1,77 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T15:33:00Z",
+  "commit_sha": "a30d0b7806eb58c3536dd8ac85797778b60c2664",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 37,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.AngularGaussianSourceRows",
+    "CriticalEmbedding.Endpoint.SpatialMaterialRows",
+    "CriticalEmbedding.Endpoint.SpatialPrimaryPolarization"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.GaussianSourcePlan.materialFromEnergy",
+    "CriticalEmbedding.Endpoint.nativeGaussianProfile_normalized",
+    "CriticalEmbedding.Endpoint.nativeGaussianProfile_tensor_integrable",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_nativeReading_rows",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_diagonal_rows",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_positive_difference_price",
+    "CriticalEmbedding.Endpoint.native_marked_ground",
+    "CriticalEmbedding.Endpoint.native_marked_signed_column",
+    "CriticalEmbedding.Endpoint.nativeComplexMenu",
+    "CriticalEmbedding.Endpoint.withGaussianGround_zero_slot",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.energyOfNativeGround"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/AngularGaussianSourceRows.lean": {
+      "bytes": 53088,
+      "git_blob_sha": "11de0364679736785490c68e9875367a890e77f4"
+    },
+    "CriticalEmbedding/Endpoint/SpatialMaterialRows.lean": {
+      "bytes": 60481,
+      "git_blob_sha": "e39485e37046188f631c4a2cd333ca3f300882ca"
+    },
+    "CriticalEmbedding/Endpoint/SpatialPrimaryPolarization.lean": {
+      "bytes": 27695,
+      "git_blob_sha": "3b5bdb6cf689bff16d835efa52f11cc8ba92c464"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.AngularGaussianSourceRows CriticalEmbedding.Endpoint.SpatialMaterialRows CriticalEmbedding.Endpoint.SpatialPrimaryPolarization",
+      "exit_code": 1,
+      "duration_sec": 160.2,
+      "output_bytes": 1009010
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 190.91
+}
