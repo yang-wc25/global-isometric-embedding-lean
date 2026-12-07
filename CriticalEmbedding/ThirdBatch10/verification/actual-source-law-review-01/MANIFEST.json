@@ -1,0 +1,91 @@
+{
+  "schema": "tb10-actual-source-law-review-manifest-v1",
+  "source_review_base": "27fdb0124a190e5c858693de3515835560dab455",
+  "scope": "Owned static review only; exact Theorem 1 remains open",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/same-source-law.md",
+      "bytes": 5191,
+      "git_blob": "0ed538b9351a5fa472f250ddc8c597550969e375",
+      "sha256": "ca331f9a63845645856e6e109472898cab303e8e73543fe0631f77ea7d067beb",
+      "provenance": "Original team source/mathematical review; no Lean run"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/buffered-gram-models.md",
+      "bytes": 4783,
+      "git_blob": "53ba86262e803071f03728e68646cd307e469b30",
+      "sha256": "1c9dd5a0fd080f7458d3d96546c658b0c11f740cc1a65f038b8e87cc957506ec",
+      "provenance": "Original team source/mathematical review; no Lean run"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/independent-law-review.md",
+      "bytes": 3130,
+      "git_blob": "cf8b67f6dffa2eb8878e899aabf0ad97f27f9605",
+      "sha256": "af2cb4354be60efbb63d1f2154a29154ff4a4bc6a92e7a8b1e1c626bb7989cc0",
+      "provenance": "Original team source/mathematical review; no Lean run"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/independent-matrix-models.md",
+      "bytes": 2457,
+      "git_blob": "01015aef2dd4a4601c7ccbf92bc8162ff4a6a86e",
+      "sha256": "eb02e2bfd95e74510e54027ca8f1c0dad8abe98bfcf84a30145495d765c19bf8",
+      "provenance": "Original team source/mathematical review; no Lean run"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/h31-buffered-pullback.md",
+      "bytes": 4260,
+      "git_blob": "0e793b3865fc456ef13342ce330b7f2f5edec8d2",
+      "sha256": "b7ba77153d923e39762d8a76ae6d76c52f09f335f6250073971bc176d595d1ac",
+      "provenance": "Original team source/mathematical review; no Lean run"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/independent-h31-pullback.md",
+      "bytes": 2814,
+      "git_blob": "1353f397800d3d2982cc6ea6f561bdbbdf655a77",
+      "sha256": "8ebf0693a1fd40a3a12398fb243efeaa4b64af03f8e518f3b7dffc2b1982cade",
+      "provenance": "Original team source/mathematical review; no Lean run"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/SOURCE_REVIEW.json",
+      "bytes": 32360,
+      "git_blob": "936d5d9abe93ddebc16a569d64328371435183dd",
+      "sha256": "d96f8482bf7ed9accaef28c8fa32b8c9dad76182c3e3a3597d50fcdd2fd1acc8",
+      "provenance": "Root source identities, exact reversible review changes and explicit native boundary"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/README.md",
+      "bytes": 3481,
+      "git_blob": "ec8f604c390b622f266873a75047f04ff84bacc7",
+      "sha256": "faad32ec2b7e4e64aaafa847a864aea5be67de1a1bc0c563fca3f068d245e056",
+      "provenance": "Packet index and exact scope"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 33790,
+      "git_blob": "15143d2678a72d9c20ac5d022e78c6b3e9bb8dad",
+      "sha256": "78b5b552970cf77bb44d03af9b28cf8866df36c40a1bdf7e9cc1973c36396589",
+      "provenance": "Append-only owner index; previous 32280-byte prefix exact"
+    }
+  ],
+  "nonself_files": 9,
+  "nonself_bytes": 92266,
+  "append_only_readme": {
+    "old": {
+      "bytes": 32280,
+      "git_blob": "93f3e9a0bf8bd609018617b741099bc3c5c7689e",
+      "sha256": "d3c3a0f625087adfcfd8d8e28e90c10045f9cbbbcce047acfbd949003de5eccc"
+    },
+    "append": {
+      "bytes": 1510,
+      "git_blob": "d277d78cb5c916817e4926d120ee83f904739bba",
+      "sha256": "b66a4c242db271c11fe5cc210ef0cbb71dd7ebb6f3ff39cf0d13288c3c933349"
+    }
+  },
+  "unchanged_subgraph": {
+    "bytes": 35305,
+    "git_blob": "8ed769ed548d3516f9f0121d6db35aa6694810f8",
+    "sha256": "b13d427f4fa2d3840b7e4369973f8f4a03159482970fff61f33a30055acb05fb"
+  },
+  "no_canonical_Lean_or_query_changes": true,
+  "new_native_results": 0
+}

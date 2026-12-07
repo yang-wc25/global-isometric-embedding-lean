@@ -1,0 +1,9 @@
+# 同一实际源律上的谱比替换
+
+固定 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679。设 Q、σ 是同一源空间的测度，ν 是目标测度，M,C∈ℝ≥0∞。已有 Q≤M•σ、hσ : AEMeasurable raw σ、σ.map raw≤C•ν，实际图身份只给 h : actual=ᵐ[Q]raw。则 AEMeasurable actual Q 且 Q.map actual≤(M*C)•ν。此处可测空间任意，未用有限性、σ-有限性或概率归一化。
+
+1. Measure.absolutelyContinuous_of_le_smul hdom 给 Q≪σ；hσ.mono_ac 得 raw 在 Q 的 AEM，再用 .congr h.symm 得 actual 在 Q 的 AEM。MeasureSpaceDef.lean:445 的 congr 按从左至右的 AE 等式传递。依据 AbsolutelyContinuous.lean:163–167，Git 30635b7d938e8a46f699172c8ef5263591fa030e；AEMeasurable.lean:52–53，Git 5a7cd57a934038ad63390c86d76ae493153a304d；MeasureSpaceDef.lean，Git 587c646b4c7a0890fdc68977253d5f7276a75ae9。
+2. 在 Q 下用 Measure.map_congr h 得 Q.map actual=Q.map raw。用 Measure.map_mono_of_aemeasurable hdom (hσ.smul_measure M) 得 Q.map raw≤(M•σ).map raw。该单调引理要较大测度 M•σ 下的 AEM；AEMeasurable.lean:143–145、366–368 正好适用。Measure.map_smul M hσ 给右侧等于 M•(σ.map raw)，由标量作用单调及 smul_smul 得目标。Map.lean:130、142–143、213，Git 9956e81d2d7b34a10e3a5517cd5db39e71b525a3；其普通 map_mono 要全域 Measurable。该版 map 在非零源且非 AEM 时由定义 L99–105 回退到一个选取的 Dirac，故实际读数在 Q 下的 AEM 应明确给出。
+3. M=0 迫 Q=0。M=∞ 仍有 Q≪σ；ν(A)=0 时即使 M*C=∞ 也有 (M*C)*ν(A)=0。C=0 时目标测度为零，包括 M=∞ 的情形。C=∞、M>0 时上界仍排除 ν-零集上的质量，在 ν(A)>0 处一般不给有限数值。没有把 ∞ 当作有限密度常数，或把 M=0,C=∞ 写成不定式。不能逆推 Q-AE 到 σ-AE：取 σ 为 [0,1] 上的 Lebesgue 律，Q 为左半区间上归一化的律，Q≤2σ；raw(t)=t，actual 在左半与之相等，右半恒零。两者 Q-AE 相等，σ 下 actual 的推前在 0 有质量 1/2。
+4. 项目按 f092cd7f 的现有接口使用。已验 N01 在 raw 全域可测并有整片导数地板时给 raw 的 σ.map 界；hσ 来自该可测性。C5 候选头 c346d9dcdccecb129e07d5da8c3651aa11ca842b 的开缓冲前提可同时给 hσ 和 map 界。C4 匿名头 10f3b129059bd1d619712927b8f4243f34ae67e5 的相位图等式在 σ-AE 下成立；若只有 Q-AE，在 Q 上识别两读数，原始列地板仍须在全闭盒逐点给出。源律转移本身不传任何导数。
+5. B07 InverseChartMeasure.lean:50 的既有公名处理 σ.withDensity ρ、有限 D∈ℝ≥0 及同一 f（Git e47d9c3b9ab18e60be1f055536ddfb723cb95b4f）。TB08 PHASE1_B.md 的合同用任意 M 的源支配、全域可测 f 和 Q-AE 范围来界算术事件；ACTUAL_SAMPLING_REUSE.md 已说明实际源与积测度之间的支配。TB08 固定目录两份规范 Lean 文件未给上述两读数合同。原有 Mathlib 声明可直接完成此步，归属和候选头均无需调整。此为源码审查；无新 Lean 执行、公名、认领或主定理结论。

@@ -1,0 +1,446 @@
+{
+  "schema": "tb10-actual-source-law-source-review-v1",
+  "status": "STATIC_SOURCE_AND_MATHEMATICAL_REVIEW_ONLY_NO_NEW_LEAN_RUN",
+  "source_review_main": "27fdb0124a190e5c858693de3515835560dab455",
+  "reviews": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/same-source-law.md",
+      "bytes": 5191,
+      "git_blob": "0ed538b9351a5fa472f250ddc8c597550969e375",
+      "sha256": "ca331f9a63845645856e6e109472898cab303e8e73543fe0631f77ea7d067beb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/buffered-gram-models.md",
+      "bytes": 4783,
+      "git_blob": "53ba86262e803071f03728e68646cd307e469b30",
+      "sha256": "1c9dd5a0fd080f7458d3d96546c658b0c11f740cc1a65f038b8e87cc957506ec"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/independent-law-review.md",
+      "bytes": 3130,
+      "git_blob": "cf8b67f6dffa2eb8878e899aabf0ad97f27f9605",
+      "sha256": "af2cb4354be60efbb63d1f2154a29154ff4a4bc6a92e7a8b1e1c626bb7989cc0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/independent-matrix-models.md",
+      "bytes": 2457,
+      "git_blob": "01015aef2dd4a4601c7ccbf92bc8162ff4a6a86e",
+      "sha256": "eb02e2bfd95e74510e54027ca8f1c0dad8abe98bfcf84a30145495d765c19bf8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/h31-buffered-pullback.md",
+      "bytes": 4260,
+      "git_blob": "0e793b3865fc456ef13342ce330b7f2f5edec8d2",
+      "sha256": "b7ba77153d923e39762d8a76ae6d76c52f09f335f6250073971bc176d595d1ac"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/actual-source-law-review-01/independent-h31-pullback.md",
+      "bytes": 2814,
+      "git_blob": "1353f397800d3d2982cc6ea6f561bdbbdf655a77",
+      "sha256": "8ebf0693a1fd40a3a12398fb243efeaa4b64af03f8e518f3b7dffc2b1982cade"
+    }
+  ],
+  "review_count": 6,
+  "review_bytes": 22635,
+  "sources": [
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/AEMeasurable.lean",
+      "bytes": 25942,
+      "git_blob": "5a7cd57a934038ad63390c86d76ae493153a304d",
+      "sha256": "4a954b8a71f5ca6e0028c9247a8d11e2f2f218b3dbff6923096fa44007dc104c",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/AbsolutelyContinuous.lean",
+      "bytes": 8231,
+      "git_blob": "30635b7d938e8a46f699172c8ef5263591fa030e",
+      "sha256": "5f38646e129d59859d229e9d087c808ef1ac12b583ce4e48fea98587a833a8cd",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/Restrict.lean",
+      "bytes": 55774,
+      "git_blob": "a94352f677cc690b17f9e30c6bdd4097cefcf715",
+      "sha256": "fc802f69c2356f4cb875149865e21a9e8d3c40af0b23960a80134d4800aa819a",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/WithDensity.lean",
+      "bytes": 40643,
+      "git_blob": "eb903a31a76bc17f66d718db95ea55ea8db3e892",
+      "sha256": "cb47f52f610d82f9ad76e1146e551839d4b762f7157800d12a16b0d2e618e6d3",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/Map.lean",
+      "bytes": 14164,
+      "git_blob": "9956e81d2d7b34a10e3a5517cd5db39e71b525a3",
+      "sha256": "7bae8f174146d4ef4055f79757c2a0a3af6a9090dda3d28ea17fbd54540e9593",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "27fdb0124a190e5c858693de3515835560dab455",
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean",
+      "bytes": 3633,
+      "git_blob": "e47d9c3b9ab18e60be1f055536ddfb723cb95b4f",
+      "sha256": "8b8253aee345373b591ab7c871bfca5c8b7a6e8cba8621731d80b2b75cf98ce5",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "bytes": 64696,
+      "git_blob": "c589e5644a4a5d3317e398c306ec04bea45041fd",
+      "sha256": "c436e0c185d3a52da5be9be371a3c954e7a63714288aaba7ae67bc769f32b825",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean",
+      "bytes": 34536,
+      "git_blob": "a7ed6e2bc514a11e0020534b4fdcbbcaeee21481",
+      "sha256": "cce89ada259b3f3c7c03c5cb707f96a70419ed6d8c4af62bfeb1fb3152df1978",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+      "bytes": 41752,
+      "git_blob": "64a3edebd48743d74c55c3c4c5df9066505f13b5",
+      "sha256": "dd352fffb359617554c964789280b3011c34161aff36f6dec249ae765c73fbb4",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/TangentCone/Real.lean",
+      "bytes": 5838,
+      "git_blob": "4bbe9f914c84b934f5a86f3826f5d5b2b27e795a",
+      "sha256": "ccda9bfd0ec62ec0e9b8530fe82aa1fbc82b0dbcdaac0045ed38488f382af48c",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "27fdb0124a190e5c858693de3515835560dab455",
+      "path": "CriticalEmbedding/NewBatch06/PhysicalGram.lean",
+      "bytes": 3860,
+      "git_blob": "3edb960d764b1677df311a55251b1e2071cb6867",
+      "sha256": "e8aaab0d933f01baa02bf80deafe80bc2eb9ff9f8ebfe88d2880bc82b9622720",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "27fdb0124a190e5c858693de3515835560dab455",
+      "path": "CriticalEmbedding/NewBatch06/GramTransport.lean",
+      "bytes": 4135,
+      "git_blob": "de1cbbf1e5975d32360101686cbddb2e2c3c15a5",
+      "sha256": "a78cb91d29b30d8ce3af81b185732e624e44515088793a6f6af8c43770e7ee09",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "27fdb0124a190e5c858693de3515835560dab455",
+      "path": "CriticalEmbedding/NewBatch06/GramSpectrum.lean",
+      "bytes": 5609,
+      "git_blob": "d5b50c454dd4be3ed2546e8b99b10eeee39aaa00",
+      "sha256": "3ebaa668a150966426514c28f4a13d2c350f96906cbe0ddcf68ec58858828720",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "27fdb0124a190e5c858693de3515835560dab455",
+      "path": "CriticalEmbedding/NewBatch06/SpectralRatioSmooth.lean",
+      "bytes": 3463,
+      "git_blob": "5b1343c63478c70b0cc02e8b93452ef0247e35c4",
+      "sha256": "157ce7b7b0c80cf1b3378f35a4604644a2452728f348118efda4d9082bcac38c",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean",
+      "bytes": 49245,
+      "git_blob": "004cb1d61a3fe1089678116e8723cee7c418a3b2",
+      "sha256": "00f6755d9eddd2f79e8f986bfe044639fd3d2e31fe825b4f12131b303fbd08f1",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean",
+      "bytes": 37983,
+      "git_blob": "f87b7280cdf13b5533c20cf7f3b0c4c5a18202df",
+      "sha256": "83f1fa5b1663ebb56a320cdb3e118f2bd882df2a7b8302ca8a07e36f1bd90ceb",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean",
+      "bytes": 21465,
+      "git_blob": "587c646b4c7a0890fdc68977253d5f7276a75ae9",
+      "sha256": "3853c6899a36759a64c9658969fb2f1ea97f0d026598c0f0468c30fe2a5d7356",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "bytes": 64445,
+      "git_blob": "ebd90697174928d089cae1164c6e8909bb2dabbe",
+      "sha256": "7862947cd5187f8314c0bc6abbd0a9b5a60b250bf8a852e4b5000804f9f8d0d7",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean",
+      "bytes": 32503,
+      "git_blob": "a3b647cb2528d026c2be78882fc226b9d7720f75",
+      "sha256": "2e2e13beb50f04d7a3c9ea208e75ed86a23bec24b297ec116287f6773a8bf527",
+      "observation": "fresh complete GET and root hash, current review"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch06/FixedMaterialDivisorReserve.lean",
+      "bytes": 7972,
+      "git_blob": "8e3ca2629cd3ee5de2ea1b461309b290dc1a91f9",
+      "sha256": "dd64b06081d2e3be7c84b8484569569e2b6a19bd9165a595f5bfdde3b1892b43",
+      "observation": "reuse root complete pinned GET already performed in same ongoing task"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch08/ACTUAL_SAMPLING_REUSE.md",
+      "bytes": 15548,
+      "git_blob": "d15f3f76bafc0b49722dfeb8569d4f125203108c",
+      "sha256": "094f88e51815c162972723199a084307208bffefe7ec7bfb78460a987712484c",
+      "observation": "reuse root complete pinned GET already performed in same ongoing task"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch06/SpectralRatio.lean",
+      "bytes": 6197,
+      "git_blob": "3b50d716d522684150ce03b75f94220609168e6b",
+      "sha256": "e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31",
+      "observation": "reuse root complete pinned GET already performed in same ongoing task"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
+      "bytes": 4485,
+      "git_blob": "3cd89cfff3484a29c8370215d146bf67856eca7f",
+      "sha256": "77d562a7eb85df3f87c0a78f037f654c47943ac18ff32b31d294434dfa45e7ef",
+      "observation": "reuse root complete pinned GET already performed in same ongoing task"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f092cd7f8c60391f471bd54fbe61346f4c7eb149",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/SpectralRatioMeasureCheck.lean.txt",
+      "bytes": 4510,
+      "git_blob": "19feae16c3b95fb42b29db383420e8cd8adfffa5",
+      "sha256": "53310563634904281db522be843f6d969c01551fc1c70ea8cc2e2215ca00c04d",
+      "observation": "unchanged C2 v2 full body previously root POST verified"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f092cd7f8c60391f471bd54fbe61346f4c7eb149",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetCheck.lean.txt",
+      "bytes": 5374,
+      "git_blob": "3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e",
+      "sha256": "a427f3b4c411925c9412455dbb51092224b898e02ef975ef8e69e2dcb700dc32",
+      "observation": "fresh complete immutable blob GET and root hash"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f092cd7f8c60391f471bd54fbe61346f4c7eb149",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawCheck.lean.txt",
+      "bytes": 3724,
+      "git_blob": "dd83801e315638f1eada17e645973bd14de6bb3d",
+      "sha256": "45509bec406a7df2539663cd487fcabde06facc540cce89c82ae00561b07c6be",
+      "observation": "reuse root complete pinned GET and exact frozen-head recovery"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f092cd7f8c60391f471bd54fbe61346f4c7eb149",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/Producer.lean.txt",
+      "bytes": 1814,
+      "git_blob": "992068d1a593bb67c255d200415579bb4af42cbc",
+      "sha256": "cc931c1359d07efbadc18a7124d64aacbe09b370a4a76d90e1b099048efadc6e",
+      "observation": "reuse root complete pinned GET of unchanged C5 candidate"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f092cd7f8c60391f471bd54fbe61346f4c7eb149",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/PublicSignatureQuery.lean.txt",
+      "bytes": 1852,
+      "git_blob": "2e2077cfa51979037c81ee6a84f677bcce6c0847",
+      "sha256": "6ddc68f0a2713e3b6285f0367b547ce0070a0bcb3601ab1dbe49964f9a258a3e",
+      "observation": "reuse root complete pinned GET of unchanged C5 public query"
+    }
+  ],
+  "exact_reversible_review_revisions": {
+    "reuse": {
+      "old": {
+        "bytes": 5060,
+        "git_blob": "aca8691fc30c27c9e31d472bbf23d960e77e37bd",
+        "sha256": "a9136d1de82abdf2f12af83536e9299c9fff6ab645fa40f93a56d91ae00de703"
+      },
+      "final": {
+        "bytes": 5191,
+        "git_blob": "0ed538b9351a5fa472f250ddc8c597550969e375",
+        "sha256": "ca331f9a63845645856e6e109472898cab303e8e73543fe0631f77ea7d067beb"
+      },
+      "changes": [
+        {
+          "from": "For each measurable target T apply Measure.map_apply_of_aemeasurable on both sides and the order Q<=M*sigma to the actual preimage of T. Hence Q.map g <= (M*C)*volume even for ENNReal M=infinity; a finite numerical estimate requires finite factors or a separate zero-mass argument. This bypasses Measure.map_mono's extra global Measurable premise (Map.lean 166,213, 9956e81d2d7b34a10e3a5517cd5db39e71b525a3).",
+          "to": "With hf : AEMeasurable g sigma and hdom : Q<=M*sigma, Measure.map_mono_of_aemeasurable hdom (hf.smul_measure M) compares the two pushforwards (AEMeasurable.lean 143,366). Rewrite the upper one with Measure.map_smul M hf, scale the known sigma.map g estimate by M, then use smul_smul. Thus Q.map g <= (M*C)*volume even for ENNReal M=infinity; a finite numerical estimate requires finite factors or a separate zero-mass argument. Ordinary Measure.map_mono needs global Measurable (Map.lean 142,213, 9956e81d2d7b34a10e3a5517cd5db39e71b525a3)."
+        }
+      ],
+      "original_text": "# Restricted source law for the actual scalar\n\nRead-only source review by the original TB10 definition/reuse reviewer. The N01 and B07 sources and the TB08 sampling note match at 29351dba8920dc806f96f2702897a6ad2dbf48f9 and 27fdb0124a190e5c858693de3515835560dab455. Mathlib is 56a005855ea17e0b0958f73ec801ae140b0a1679.\n\n1. Write S=B x Icc(lo,hi), lambda=mu.prod(volume), sigma=lambda.restrict(S) and C=mu(B)*(ofReal c)^(-1). The canonical TB10 map_restrict_prod_Icc_le_of_abs_deriv_ge (SubmersionSlicing.lean 72-80, 3cd89cfff3484a29c8370215d146bf67856eca7f) gives sigma.map g <= C*volume for a globally jointly measurable g with an ambient derivative floor c>0 for every y in B and t in the closed slice. The only structure on Y is a measurable space; B is measurable and mu arbitrary. The C5 frozen head (c346d9dcdccecb129e07d5da8c3651aa11ca842b) replaces global measurability by measurable restriction to W and vertical neighborhood containment at every box point. It outputs AEMeasurable g sigma and the same inequality. Its proof path constructs a measurable extension agreeing pointwise on W, including the vertical endpoint germs. The C4 head (10f3b129059bd1d619712927b8f4243f34ae67e5) provides the pair for the actual weighted-Gram ratio when the graph identity holds sigma-a.e.; C2 (ce6bdb92464868decf6198dd75ea8912c8731953) consumes the actual normalized floor and global measurability of u. C2/C4 are anonymous checks. The pinned TB10 directory contains their specification files and the C5 specification, without the three canonical candidate modules.\n\n2. For Q=sigma.withDensity w and w<=D sigma-a.e., canonical B07 Sublevel.map_withDensity_le_of_map_le_smul (InverseChartMeasure.lean 50-55, e47d9c3b9ab18e60be1f055536ddfb723cb95b4f) uses exactly AEMeasurable g sigma and sigma.map g <= C*volume to give Q.map g <= (D*C)*volume. D is finite NNReal, C is ENNReal; this declaration itself asks for no measurability of w, finite measure, topology, product density or chart inverse. For a density originally restricted after weighting, restrict_withDensity hS moves the measurable guard inside, with no SFinite requirement (WithDensity.lean 233, eb903a31a76bc17f66d718db95ea55ea8db3e892). For an inner stratum K contained in S with w<=D only under lambda.restrict K, withDensity_mono and withDensity_const dominate (lambda.restrict K).withDensity w by D*(lambda.restrict K); Measure.restrict_mono_set then dominates it by D*sigma. This uses no density bound on S outside K. If the input is instead (lambda.withDensity w).restrict K, the preceding commutation needs K measurable. The earlier affine weighted check already combines N01 and B07 on a Euclidean box (TB10/Checks.lean, 258a7db6fea7fdcf57ae3e631a0b03d9094bff96).\n\n3. If Q is given only by Q<=M*lambda and Q-a.e. membership in S, restrict the inequality to S using Measure.restrict_mono_measure then Measure.restrict_smul and Measure.restrict_eq_self_of_ae_mem. This yields Q<=M*sigma without choosing a density (Restrict.lean 93,193,347, a94352f677cc690b17f9e30c6bdd4097cefcf715). For any such domination, Measure.absolutelyContinuous_of_le_smul gives Q absolutely continuous w.r.t. sigma (AbsolutelyContinuous.lean 165, 30635b7d938e8a46f699172c8ef5263591fa030e). AEMeasurable.mono_ac gives the same raw g measurable a.e. under Q (AEMeasurable.lean 52, 5a7cd57a934038ad63390c86d76ae493153a304d). For each measurable target T apply Measure.map_apply_of_aemeasurable on both sides and the order Q<=M*sigma to the actual preimage of T. Hence Q.map g <= (M*C)*volume even for ENNReal M=infinity; a finite numerical estimate requires finite factors or a separate zero-mass argument. This bypasses Measure.map_mono's extra global Measurable premise (Map.lean 166,213, 9956e81d2d7b34a10e3a5517cd5db39e71b525a3).\n\n4. If the physical graph is known only Q-a.e., first slice the raw scalar g. For the actual weighted readout r, apply its pointwise Gram identity under Q to get r=g Q-a.e., hence AEMeasurable r Q and Q.map r=Q.map g by Measure.map_congr (Map.lean 130). This covers an H with no measurable extension. Q<<sigma does not transfer a Q-a.e. graph identity to sigma, so a conclusion about sigma.map r needs extra input. Neither law transport step transfers ambient derivatives from an arbitrary a.e. representative. In particular the measurable version hf.mk g of an a.e.-measurable function alone cannot provide the pointwise floor in the stronger TB08 B contract. Use the actual raw globally measurable g or the extension agreeing on the vertical buffer when that contract is needed. The canonical TB08 DiophantineBadSet.lean (d18e6f406edc659c292ec810feb1ddac8947b7ad, 24,118) supplies measurability and the scalar volume estimate; the reviewed canonical directory lacks DominatedDiophantine.lean. ACTUAL_SAMPLING_REUSE.md (d15f3f76bafc0b49722dfeb8569d4f125203108c, 34-46) is a source-level handoff. It leaves the true angular draw, density domination, chart identification, full contracted guard and derivative floor with their original owners. No further public TB10 adapter is required.\n"
+    },
+    "proof": {
+      "old": {
+        "bytes": 4728,
+        "git_blob": "de41b29fb23cd11d2ca8e7ddb054f664e405580c",
+        "sha256": "92d1ee08e9a811fcb385997732dcb5b3cfe4b60256851410c530eac671dabaf9"
+      },
+      "intermediate": {
+        "bytes": 4778,
+        "git_blob": "2a014cf66853ed7286e09e43b0857a8bc9791eac",
+        "sha256": "36671f74dd6c45dca6d00e9171dbaf623d400b3ed259f3131d27ab7531a137f2"
+      },
+      "final": {
+        "bytes": 4783,
+        "git_blob": "53ba86262e803071f03728e68646cd307e469b30",
+        "sha256": "1c9dd5a0fd080f7458d3d96546c658b0c11f740cc1a65f038b8e87cc957506ec"
+      },
+      "changes": [
+        {
+          "from": "且每点的时间纤维都含在 W 内的实线邻域",
+          "to": "且对每个 (y,t) 宽域的时间纤维 {s | (y,s)∈W} 含 t 的实线邻域"
+        },
+        {
+          "from": "直接调用原 C4 时，其第14–15行仍要求原来的 X,F 各条目全域可测。",
+          "to": "原 C4 为匿名 example，第14–15行要求原来的 X,F 各条目全域可测；这里复用其论证步骤。"
+        },
+        {
+          "from": "且对每个 (y,t) 宽域的时间纤维 {s | (y,s)∈W} 含 t 的实线邻域",
+          "to": "且对该闭盒中每个 (y,t)，时间纤维 {s | (y,s)∈W} 含 t 的实线邻域"
+        }
+      ],
+      "original_text": "# C5 标量缓冲、C4 原列代表与实际抽样测度\n\n项目固定 29351dba8920dc806f96f2702897a6ad2dbf48f9。C5 源 1814 B，Git 992068d1a593bb67c255d200415579bb4af42cbc；公开查询 1852 B，Git 2e2077cfa51979037c81ee6a84f677bcce6c0847；C4 源 3724 B，Git dd83801e315638f1eada17e645973bd14de6bb3d。复查为静态，无新增原生结论。\n\n**扩张的真实类型。** 固定 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679。Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean:184–193（004cb1d61a3fe1089678116e8723cee7c418a3b2）在 W 上给 comap Subtype.val。C5 的 hf 正是这个子类型上的联合 Measurable。Embedding.lean:86–88、113–117（f87b7280cdf13b5533c20cf7f3b0c4c5a18202df）将 hf 扩张为可测 g，g∘coe 与原限制按函数相等，非空目标由实数 0 提供。不要求 Y 有拓扑、W 是乘积开集或标准 Borel 基。C5 第24–27行用每条实线的环境芽传导数，第30–34行才在同一 σ 上传 AE 等价。Deriv/Basic.lean:639 的 eventuallyEq 正是此强度。query 第14、25、34–37行核完整实名类型、15 个实参和传递公理；此处没有找到具体需要改的源行。\n\n**可复用的组合。** 设 raw=spectralRatio(Im T01,Re det T)，T=phaseRowGram X F。即使两个原始表只在 W 的子类型上逐项可测，C4 第31–54行的有限和、行列式、实部、虚部及总化除法照样给 Measurable(raw|W)。只有 raw 的此项可测性也足够。若同一闭盒上有 raw 的环境导数地板，且每点的时间纤维都含在 W 内的实线邻域，C5 对 raw 给 AEMeasurable 与同 σ 的 map 界。再按 C4 第57–65行，用实际 H 的矩阵关系在相应源测度下几乎处处将 r 认回 raw。直接调用原 C4 时，其第14–15行仍要求原来的 X,F 各条目全域可测。C5 无此矩阵前件，但若直接作用在 r，它要求 r 自身的导数地板。\n\n**同一实际 2×2 模型说明差别。** 取 Y 为单点概率空间，σ 为 [0,1] 上 Lebesgue 限制，t 是整条环境实线参数。记 X(t) 的两行为 (1,it)、(0,1)，F(t)=iX(t)。则 phaseRowGram X F=(2i)⁻¹(X*F−F*X)=X*X，条目从左上起为 1,it,−it,1+t²，故 b=t、d=1。由 B06/SpectralRatio.lean:23–28,76，raw(t)=(t+√(1+t²))²，在 [0,1] 满足 raw′=2raw/√(1+t²)≥√2。令 H=iI 于无理数、H=0 于有理数。无理点有 HX=F 和 Im H=I，B06/PhysicalGram.lean:77–79 给 r=raw；有理点的权重为零，Gram 为零，总化比值为 0。因此 r 与 raw 在 σ 下几乎处处相等，C4 的全部假设可满足，但 r 在每个 t∈[0,1] 的环境都不连续，导数总化为零（Deriv/Basic.lean:240）。连有理点的坏集都是 Borel；区别来自 AE 与导数芽的强度。这说明 full C4 不能推出“对 physical r 直接调用 C5”的前提。此例仅检验接口。\n\n**只在 Q 上匹配的情形。** 保持相同 X,F，改取 H=iI 于 [0,1/2]、其他点取零，Q=2·σ|[0,1/2]。这是一个满足 Q≤2σ 的概率测度。r=raw 在 Q 下几乎处处成立，σ.map r 却在 0 有质量 1/2，任一 C•volume 在 {0} 的质量都是 0。一般 Q≤M•σ 时，由 C5 得 hraw:AEMeasurable raw σ 与 σ.map raw≤K•volume。用 hraw.smul_measure M、Measure.map_mono_of_aemeasurable 把 Q.map raw 控至 (M•σ).map raw，Measure.map_smul 给 M•(σ.map raw)；Q≪σ 又给 hraw.mono_ac。最后仅在 Q 上通过 AEMeasurable.congr 及 Measure.map_congr 转为 r 的法则。Mathlib/MeasureTheory/Measure/AEMeasurable.lean:52–53,143–145,366–368（5a7cd57a934038ad63390c86d76ae493153a304d），Map.lean:130–149（9956e81d2d7b34a10e3a5517cd5db39e71b525a3）。同文件第17行的概述与定义不一致，以93–106、121–130为准：非零源且函数非 AEMeasurable 时，map 取一个选择的 Dirac 质量；零源的 map 恒为零。此处始终有实际源上的 AEMeasurable 证书。\n\n**端点与零源。** 若只知闭区间上相等，|t| 与 t 在 [0,1] 的端点 0 已使环境总化导数 0 与 1 不同。可采用包含两个端点的纤维缓冲，或在已同时证明两条函数环境可微及区间非退化时另证导数相同。hi<lo 使闭盒空；hi=lo 时闭盒可非空，但其乘积测度仍为零。Prod.lean:224,234（ebd90697174928d089cae1164c6e8909bb2dabbe）只要求右因子 SFinite，Lebesgue/Basic.lean:87 给实区间体积，Restrict.lean:237 给限制测度为零的充要条件。包括 μ B=∞ 时也有 ∞·0=0；对零源任意 r 的 AEMeasurable 和 map_zero 分别见 AEMeasurable.lean:37 及 Map.lean:121。单点窗的地板/缓冲仍是原 C5 头逐点量化的假设；若结论因零源而直接成立，可以绕过该调用。以上接线只复用现存接口。\n"
+    },
+    "both_final_to_original_and_original_to_final_exact": true,
+    "intermediate_proof_recovery": "Apply exactly the first two proof changes to the original to obtain 4778 bytes; apply the third for the 4783-byte final. Reverse in reverse order."
+  },
+  "mathematical_scope": {
+    "source_law": "Q <= M smul sigma; raw AEMeasurable sigma; sigma.map raw <= C smul nu; actual = raw Q-a.e. imply actual AEMeasurable Q and Q.map actual <= (M*C) smul nu. All M,C are ENNReal; no SFinite or finite-measure premise.",
+    "exact_API_chain": [
+      "Measure.absolutelyContinuous_of_le_smul",
+      "AEMeasurable.mono_ac",
+      "AEMeasurable.congr with the symmetric equality when h is actual=raw",
+      "AEMeasurable.smul_measure",
+      "Measure.map_mono_of_aemeasurable at the dominating measure",
+      "Measure.map_smul",
+      "Measure.map_congr at Q",
+      "smul_smul"
+    ],
+    "h31_model": "Apply the C5 candidate to the same actual ratio after a measurable affine parameter pullback into the full H31 closed guard. Use finite C1 to construct the buffer; no compactness of the P-ball or global measurability of the original ratio is assumed.",
+    "h31_raw_endpoint": "For raw choose its own regularity buffer. Its equality to actual on the nondegenerate H31 interval transfers endpoint derivatives only after both ambient differentiabilities and UniqueDiffOn Icc are established.",
+    "C3_algebra": "The displayed m^2*(p+m)*r'=16*J is a mathematical consequence of the unchanged C3 division formula, together with the actual B06 branch identities p*m=4*d and p+m=4*sqrt(b^2+d). It is not a separately exported C3 theorem or observed Lean result; a positive floor from gamma requires gamma>0.",
+    "ownership": "Actual positive-opening coordinates, physical identification, and actual source law remain with the existing P04/Installation/TB08 owners. No new public adapter, claim, interface head or dependency edge.",
+    "matrix_models": "Both examples use the same actual two-column matrices on the whole real line. They distinguish pointwise derivative germs, sigma-a.e. equality, and Q-a.e. equality. Neither is a counterexample to the paper."
+  },
+  "coordination": {
+    "existing_issue_comment": 7471020299,
+    "comment_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7471020299",
+    "body": {
+      "bytes": 26314,
+      "git_blob": "aecdb4adebc0f6378a45a10d81f1437ca27a4d64",
+      "sha256": "5b15298d1aae0c92d18d082982f14285eb93c8baea8bce0d6637afc215501b5f"
+    },
+    "root_actual_full_comment_POST_equal": true,
+    "prior_main_publication": "f092cd7f8c60391f471bd54fbe61346f4c7eb149",
+    "intervening_from_f092": {
+      "commits": [
+        "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+        "8631c409e15006d1dac2632ff7e4f2484244f2a5",
+        "dbfbc4e99b692c1c4dcba1bc3000e2abe41bfa64",
+        "27fdb0124a190e5c858693de3515835560dab455"
+      ],
+      "paths": 92,
+      "owner_counts": {
+        "NewBatch10": 21,
+        "ThirdBatch01": 12,
+        "ThirdBatch07": 32,
+        "ThirdBatch09": 27
+      },
+      "no_owned_or_H31_source_changes": true
+    },
+    "read_issue_through": 7471020299,
+    "comments_observed": 990
+  },
+  "native_boundary": {
+    "latest_actual_root_recovery": {
+      "observed_utc": "2026-12-07 03:38:40 UTC",
+      "command": "pwd",
+      "result": "CreateProcess failed before process creation while querying executor capabilities: HTTP 502 Bad Gateway"
+    },
+    "new_Lean_commands": 0,
+    "new_axiom_outputs": 0,
+    "new_acceptances": 0,
+    "accepted_public_theorems": 2,
+    "accepted_anonymous_consumers": 4,
+    "C5": "Candidate remains unchanged and unaccepted; latest actual strict01 was busy75 with zero commands and children.",
+    "old_17": "All retain their original UNRUN_IN_COMBINED_01_BUSY state; no V2 result backfilled.",
+    "N02_stage15": "UNRUN",
+    "B06_supply43": "HOLD",
+    "original_two_default_gates": "UNPAID",
+    "next_B06_gate": "lake build CriticalEmbedding.NewBatch06.SpectralRatio, from the fixed canonical 6197-byte source; not a C2 success and not a cache replay acceptance.",
+    "execution_adapter": "No current executable or lock state has been observed. The historical C5 strict controller binds C5 and cannot be used unchanged for this B06 target; a separately reviewed target binding/spec and fresh physical preflight remain required.",
+    "Theorem1": "OPEN",
+    "acceptance_scope": "ThirdBatch10 only"
+  },
+  "changes": {
+    "canonical_Lean_files": 0,
+    "Lean_source_or_query_edits": 0,
+    "new_public_names": 0,
+    "new_claims": 0,
+    "subgraph_changes": 0,
+    "public_configuration_changes": 0,
+    "new_teams": 0,
+    "new_child_agents": 0,
+    "new_schedules": 0
+  },
+  "preservation": {
+    "old_readme": {
+      "bytes": 32280,
+      "git_blob": "93f3e9a0bf8bd609018617b741099bc3c5c7689e",
+      "sha256": "d3c3a0f625087adfcfd8d8e28e90c10045f9cbbbcce047acfbd949003de5eccc"
+    },
+    "subgraph_unchanged": {
+      "bytes": 35305,
+      "git_blob": "8ed769ed548d3516f9f0121d6db35aa6694810f8",
+      "sha256": "b13d427f4fa2d3840b7e4369973f8f4a03159482970fff61f33a30055acb05fb"
+    },
+    "old_owned_tree": "fcbc191dca4c4affb1ce9361aa313ffe779a1e9f"
+  }
+}
