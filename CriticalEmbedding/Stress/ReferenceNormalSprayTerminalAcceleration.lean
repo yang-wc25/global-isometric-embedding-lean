@@ -1,5 +1,6 @@
 import CriticalEmbedding.Stress.ReferenceNormalSprayFourierEnergy
 import CriticalEmbedding.Installation.TerminalShapeBudget
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
 open Manifold GlobalEmbedding.Paper
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.SlowDebit
@@ -388,6 +389,93 @@ theorem referenceNormalSprayGlobalFamily_installedAcceleration_native_fderiv
   refine ⟨hWeak.1.add hMaster.1, fun h ↦ ?_⟩
   exact (DFunLike.congr_fun (fderiv_fun_add hWeak.1 hMaster.1) h).trans
     (congrArg₂ (fun l r : F ↦ l + r) (hWeak.2 h) (hMaster.2 h))
+
+
+
+/-- The complete read packet tensor is differentiable in the native chart
+when it agrees with this installed spray on an open neighborhood. Evaluating its
+spatial derivative on both material vectors gives the derivative of the same
+installed acceleration with its moving native reader. -/
+theorem referenceNormalSprayGlobalFamily_packet_tensor_native_fderiv
+    {E H M Pulse Reg Res Ord Ax Mode Site Lab : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    [Fintype Reg] [Fintype Lab] {n N d pF qtarget : ℕ}
+    (fRef : M → Eu N) (point : Eu n → M) (pulse : Eu n → Pulse)
+    (T : TerminalFourierData Reg Res Mode (Eu n)
+      (fun x ↦ normalSpace (I := I) fRef (point x)))
+    (data : FourPartData Ord Res Ax Mode Site (Eu n))
+    (Q : (x : Eu n) → normalSpace (I := I) fRef (point x) →ₗᵢ[ℝ] Eu d)
+    (axis : Ax → Eu n → Eu d)
+    (R χ : Res → M × Pulse → ℝ) (A : Res → M × Pulse → Raw N)
+    (p : MainPacket Reg Lab n pF d) :
+    let Ω := referenceNormalSprayGlobalFamily (I := I) fRef (Prod.fst : M × Pulse → M) R χ A
+    ∀ (hΩ : ∀ q z i u, Ω q z i u ∈ normalSpace (I := I) fRef z.1)
+      (q : Res → Raw N) (c : Eu n) (s : Scale) (y : Eu n)
+      (L : Eu n → Eu d →L[ℝ] Eu qtarget) (U : Set (Eu n)),
+      let B := fun (j : Res) (a : Eu n) ↦ (Ω q (point a, pulse a) j).codRestrict
+        (normalSpace (I := I) fRef (point a)) (hΩ q (point a, pulse a) j)
+      let C := fun (j : Res) (a : Eu n) (k : Fin 2) ↦
+        (Real.sqrt 2 * (TerminalFourierData.harmonicOrder k : ℝ)) •
+          B j a (EuclideanSpace.single (![0, 2] k) 1)
+      let S := fun (j : Res) (a : Eu n) (k : Fin 2) ↦
+        (Real.sqrt 2 * (TerminalFourierData.harmonicOrder k : ℝ)) •
+          B j a (EuclideanSpace.single (![1, 3] k) 1)
+      let Tact := { T with cosAccel := C, sinAccel := S }
+      let BQ := fun (j : ↥data.residual) (a : Eu n) ↦ (Q a).toContinuousLinearMap.comp (B j a)
+      let φ := fun j : ↥data.residual ↦ T.read (T.residualRow j)
+      let phase := fun m : InstalledPacket.MasterEntry data ↦ T.read (T.masterRow (m.2.2.1, m.2.2.2))
+      let x := c + (s : ℝ) • y
+      let output := fun z : Eu n ↦
+        TerminalShapeBudget.readTensor (L z) (TerminalShapeBudget.packetAcceleration p c s z)
+      IsOpen U → y ∈ U →
+      (∀ z ∈ U, ∀ v u : Eu n, TerminalShapeBudget.packetAcceleration p c s z v u =
+        TerminalShapeBudget.installedAcceleration Tact data Q axis c s z v u) →
+      (∀ j, DifferentiableAt ℝ (BQ j) x) →
+      (∀ j, DifferentiableAt ℝ (φ j) x) →
+      (∀ j, DifferentiableAt ℝ (fderiv ℝ (φ j)) x) →
+      (∀ j : ↥data.residual, DifferentiableAt ℝ (data.residualMask j) x) →
+      (∀ m, DifferentiableAt ℝ (phase m) x) →
+      (∀ m, DifferentiableAt ℝ (fderiv ℝ (phase m)) x) →
+      (∀ m : InstalledPacket.MasterEntry data, DifferentiableAt ℝ (data.cutoff m.2.1) x) →
+      (∀ i : ↥data.axes, DifferentiableAt ℝ (axis i) x) →
+      DifferentiableAt ℝ L y →
+      DifferentiableAt ℝ output y ∧ ∀ v u h : Eu n, (fderiv ℝ output y h) v u =
+        fderiv ℝ (fun z ↦ L z (TerminalShapeBudget.installedAcceleration Tact data Q axis c s z v u)) y h := by
+  classical
+  intro Ω hΩ q c s y L U B C S Tact BQ φ phase x output hU hy hpacket
+    hBQ hφ hgrad hmask hphase hphaseGrad hcut haxis hL
+  let installed := fun (v u : Eu n) (z : Eu n) ↦
+    L z (TerminalShapeBudget.installedAcceleration Tact data Q axis c s z v u)
+  have heq (v u : Eu n) : Filter.EventuallyEq (nhds y)
+      (fun z ↦ output z v u) (installed v u) := by
+    filter_upwards [hU.mem_nhds hy] with z hz
+    change L z (TerminalShapeBudget.packetAcceleration p c s z v u) =
+      L z (TerminalShapeBudget.installedAcceleration Tact data Q axis c s z v u)
+    exact congrArg (fun a : Eu d ↦ L z a) (hpacket z hz v u)
+  have hslot (v u : Eu n) : DifferentiableAt ℝ (fun z ↦ output z v u) y := by
+    have hi : DifferentiableAt ℝ (installed v u) y :=
+      (referenceNormalSprayGlobalFamily_installedAcceleration_native_fderiv (I := I)
+        fRef point pulse T data Q axis R χ A hΩ q c s y v u L
+        hBQ hφ hgrad hmask hphase hphaseGrad hcut haxis hL).1
+    exact hi.congr_of_eventuallyEq (heq v u)
+  let e : Eu n ≃L[ℝ] (Fin n → ℝ) := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n ↦ ℝ)
+  have lift {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      (G : Eu n → Eu n →L[ℝ] V)
+      (hG : ∀ v, DifferentiableAt ℝ (fun z ↦ G z v) y) : DifferentiableAt ℝ G y := by
+    let coords := (e.arrowCongr (1 : V ≃L[ℝ] V)).trans (ContinuousLinearEquiv.piRing (Fin n))
+    apply coords.comp_differentiableAt_iff.mp
+    exact differentiableAt_pi.mpr (fun i ↦ hG _)
+  have hp : DifferentiableAt ℝ output y :=
+    lift output (fun v ↦ lift (fun z ↦ output z v) (hslot v))
+  refine ⟨hp, fun v u h ↦ ?_⟩
+  have hv : HasFDerivAt (fun z ↦ output z v) ((fderiv ℝ output y).flip v) y := by
+    simpa using hp.hasFDerivAt.clm_apply (hasFDerivAt_const (𝕜 := ℝ) v y)
+  have hu : HasFDerivAt (fun z ↦ output z v u) (((fderiv ℝ output y).flip v).flip u) y := by
+    simpa using hv.clm_apply (hasFDerivAt_const (𝕜 := ℝ) u y)
+  have hpair : fderiv ℝ (fun z ↦ output z v u) y h = (fderiv ℝ output y h) v u :=
+    DFunLike.congr_fun hu.fderiv h
+  exact hpair.symm.trans (DFunLike.congr_fun ((heq v u).fderiv_eq (𝕜 := ℝ)) h)
 
 
 end
