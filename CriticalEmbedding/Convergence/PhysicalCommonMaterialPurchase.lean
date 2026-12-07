@@ -1,0 +1,288 @@
+import CriticalEmbedding.Convergence.PhysicalSelectedGridStages
+
+/-! One physical partition serves the three orders of the successive
+quartic. Its early spectral fraction is the least of the three fractions,
+and its determinant price is the largest of the three prices. The
+chosen mesh and its finite truncation precede all three finite spectra. -/
+
+noncomputable section
+open Set Function Filter Metric Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing
+
+variable {κ ι J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype ι] [DecidableEq ι]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Weight" => MixedPhysicalWeight κ n M
+local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Row" => κ →₀ ℤ
+local notation "Pos" => {t : ℝ // 0 < t}
+
+def commonMaterialSpectralFraction (f : Fin 3 → Pos) : Pos :=
+  ⟨min (f 0:ℝ) (min (f 1:ℝ) (f 2:ℝ)),lt_min (f 0).2 (lt_min (f 1).2 (f 2).2)⟩
+
+def commonMaterialDeterminantPrice (p : Fin 3 → Pos) : Pos :=
+  ⟨max (p 0:ℝ) (max (p 1:ℝ) (p 2:ℝ)),(p 0).2.trans_le (le_max_left _ _)⟩
+
+theorem commonMaterialSpectralFraction_le (f : Fin 3 → Pos) (i : Fin 3) :
+    (commonMaterialSpectralFraction f:ℝ) ≤ f i := by
+  fin_cases i
+  · exact min_le_left _ _
+  · exact (min_le_right _ _).trans (min_le_left _ _)
+  · exact (min_le_right _ _).trans (min_le_right _ _)
+
+theorem le_commonMaterialDeterminantPrice (p : Fin 3 → Pos) (i : Fin 3) :
+    (p i:ℝ) ≤ commonMaterialDeterminantPrice p := by
+  fin_cases i
+  · exact le_max_left _ _
+  · exact (le_max_left _ _).trans (le_max_right _ _)
+  · exact (le_max_right _ _).trans (le_max_right _ _)
+
+variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F)
+variable (inverse : Fin 3 → MixedInverseRates) (kernel : Fin 3 → MaterialGridKernelCosts) (cost : NativeGridSeedCosts)
+local notation "frac" => commonMaterialSpectralFraction (fun i ↦ (kernel i).spectralFraction j β u (inverse i))
+local notation "price" => commonMaterialDeterminantPrice cost.determinant
+local notation "raw" => (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates u (inverse i))
+local notation "buffered" => (fun i : Fin 3 ↦ (raw i).buffered)
+
+/-- The single mesh fraction is defined from the fixed atlas and all
+three material inverse costs. -/
+def commonMaterialMeshFraction (A : BufferedScalarAtlas ι n M) : Pos :=
+  materialGridFraction n ⟨A.radius,A.radius_pos⟩ frac price
+
+/-- The cap also pays all six fast and slow unit returns. In particular
+it does not change after the first mixed output is selected. -/
+def commonMaterialGridCap (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (r m : ℕ) : ℝ :=
+  pricedGridAmplitudeCap (κ := κ) (q := q) j β u A windows r m raw cost
+    (commonMaterialMeshFraction j β u inverse kernel cost A)
+
+theorem commonMaterialGridCap_spec (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (r m : ℕ) :
+    let f := commonMaterialMeshFraction j β u inverse kernel cost A
+    let limit := commonMaterialGridCap (κ := κ) (q := q) j β u inverse kernel cost A windows r m
+    let K := cost.physicalAtlasPrices A windows.window windows.closed windows.inside r m
+    0 < limit ∧ limit < 1 ∧ limit ≤ physicalFeedbackEntryCap r (f:ℝ)⁻¹ 1 ∧
+      limit ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β u r m (nativeGridFeedbackDepth n r) buffered K :=
+  pricedGridAmplitudeCap_spec (κ := κ) (q := q) j β u A windows r m raw cost
+    (commonMaterialMeshFraction j β u inverse kernel cost A)
+
+variable (L : Site) {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)}
+  {Fstar : M → Y} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
+local notation "windows₀" => (⟨L.window,L.closed,L.inside⟩ : MixedPriceGeometry L.atlas)
+variable (m : ℕ)
+local notation "depth₀" => nativeGridFeedbackDepth n r
+local notation "ord₀" => quarticFeedbackSourceOrder m depth₀
+local notation "param₀" => pricedGridParameters (κ := κ) (q := q) j β u L.atlas windows₀ r m raw cost
+local notation "limit₀" => commonMaterialGridCap (κ := κ) (q := q) j β u inverse kernel cost L.atlas windows₀ r m
+
+/-- Purchase a mesh on the reached standard state once, then choose
+one finite box for each origin family. Each of the three grades uses
+the very same box, mask functions, phase register and mesh, including
+when one of the three selected spectra is empty. -/
+theorem PhysicalIterationStandard.exists_common_material_grid
+    (std : PhysicalIterationStandard L.atlas L.center L.scale L.smallScale B metric Fstar σ r p)
+    (same : L.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
+    (cap : L.amplitude ≤ limit₀) :
+    let P := param₀
+    let f := commonMaterialMeshFraction j β u inverse kernel cost L.atlas
+    ∃ b : Pos, (b:ℝ) = physicalGridSpacing L.amplitude p.width (B r).ε P.detLoss f ∧ (b:ℝ) ≤ 1 ∧
+      (∀ y, y = blockExponent r ∨ y = blockExponent r+2*P.β → Real.sqrt (L.amplitude^y) ≤ b) ∧
+      ∀ o : ι → X, ∃ box : Finset (Fin n → ℤ), ∃ stencil : ∀ c z, z ∈ tsupport (L.atlas.part c) →
+        gridCardinalStencil (nativeChart (L.chart c) (o c) b z) ⊆ box,
+        ∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) L o b box j β u (inverse i) (kernel i)
+          (ord₀ i) (L.amplitude^P.detLoss) (cost.det i) stencil := by
+  intro P f
+  have limits := commonMaterialGridCap_spec (κ := κ) (q := q) j β u inverse kernel cost L.atlas windows₀ r m
+  have meshCap : p.amplitude ≤ physicalFeedbackEntryCap r (f:ℝ)⁻¹ 1 := by
+    rw [← same]
+    exact cap.trans limits.2.2.1
+  obtain ⟨pos,small,collar,bands,size⟩ := std.material_grid_spacing exp P frac price meshCap
+  let b : Pos := ⟨physicalGridSpacing p.amplitude p.width (B r).ε P.detLoss f,pos⟩
+  refine ⟨b,by rw [same],small,fun y hy ↦ by rw [same]; exact bands y hy,?_⟩
+  intro o
+  obtain ⟨box,enough⟩ := exists_gridStencil_truncation L.atlas L.center L.scale o b
+  refine ⟨box,enough,?_⟩
+  intro i U V Z stage primary x Δ palette selected rad floors material
+  have right (c) (l : ↥(selected c)) : 0 < Δ c l := pos_of_mul_pos_right
+    ((Real.rpow_pos_of_pos L.positive P.detLoss).trans_le (floors c l).2) (cost.det i).2
+  have locality (c) (l : ↥(selected c)) : rad ≤ ((kernel i).spectralFraction j β u (inverse i):ℝ)*Δ c l := by
+    have threshold : p.amplitude^P.detLoss ≤ (price:ℝ)*Δ c l := by
+      rw [← same]
+      exact (floors c l).2.trans (mul_le_mul_of_nonneg_right (le_commonMaterialDeterminantPrice cost.determinant i) (right c l).le)
+    exact (size (Δ c l) threshold).trans (mul_le_mul_of_nonneg_right
+      (commonMaterialSpectralFraction_le (fun k ↦ (kernel k).spectralFraction j β u (inverse k)) i) (right c l).le)
+  exact exists_selected_material_grid_geometry L o b box enough j β u (inverse i) (kernel i) (ord₀ i) U V Z stage primary
+    x Δ collar (fun c l ↦ ⟨right c l,(floors c l).1,locality c l⟩) material
+
+section ActualStage
+variable (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+local notation "siteₐ" => site.withMaterialPhases phase wave
+local notation "winₐ" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
+local notation "Pₐ" => pricedGridParameters (κ := κ) (q := q) j β u site.atlas winₐ r m raw cost
+local notation "depthₐ" => nativeGridFeedbackDepth n r
+variable (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+local notation "Iₐ" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
+local notation "Bₐ" => (fun c : Iₐ ↦ physicalGridSourceBody site.atlas site.center site.scale o b c.val.1 c.val.2)
+local notation "centerₐ" => (fun c : Iₐ ↦ nativeGridCenter (o c.val.1) b c.val.2)
+variable (U : Weight) (cover : MixedPrimaryCover siteₐ U) (V Z : Weight) (i : Fin 3)
+local notation "Nₐ" => quarticFeedbackSourceOrder m depthₐ i
+local notation "paletteₐ" => (fun c : Iₐ ↦ fourierCellPrimaryPalette siteₐ U cover c.val.1
+  (nativeGridPaletteWindow siteₐ o b c.val.1 c.val.2))
+local notation "labelsₐ" => (fun c : Iₐ ↦ selectedReturnWordSet (paletteₐ c) (i.val+2) (Bₐ c)
+  ((siteₐ).forcing U V Z i c.val.1))
+
+/-- The realized ingredients on one common mesh. Frequencies are
+probed only on surviving words and their certified observing ball.
+The determinant upper bound and reserve relate to that same word. -/
+structure CommonGridMaterialData where
+  exponent determinant : Iₐ → Row → ℝ
+  band : ∀ c (l : ↥(labelsₐ c)), exponent c l = blockExponent r ∨ exponent c l = blockExponent r+2*(Pₐ).β
+  determinantBudget : ∀ c (l : ↥(labelsₐ c)), determinant c l ≤ 1 ∧
+    site.amplitude^(Pₐ).detLoss ≤ (cost.det i:ℝ)*determinant c l
+  material : ∀ c (l : ↥(labelsₐ c)), closedBall (centerₐ c) (materialGridRadius n b) ⊆ (siteₐ).obs c.val.1 →
+    MaterialGridCarrierSource siteₐ j β u (inverse i) (kernel i) Nₐ c.val.1 l (centerₐ c) (materialGridRadius n b)
+      (exponent c l) (determinant c l)
+  mean : MaterialGridMeanData (q := q) j β u site phase wave r m raw cost U V Z i
+
+/-- Apply an already purchased common partition to one source family.
+The raw word keeps its original selected chart, frequency and phase.
+The old full determinant debit pays the returned half determinant. -/
+def CommonGridMaterialData.install
+    (D : CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover V Z i)
+    (enough : ∀ a z, z ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box)
+    (purchase : PhysicalGridSelectedPurchase (q := q) siteₐ o b box j β u (inverse i) (kernel i) Nₐ
+      (site.amplitude^(Pₐ).detLoss) (cost.det i) enough) :
+    SelectedMaterialGridForcing (q := q) j β u site phase wave r m raw cost o b box U cover V Z i := by
+  refine ⟨?_,D.mean⟩
+  obtain ⟨_,seen,W,installed⟩ := purchase U V Z i cover D.exponent D.determinant D.determinantBudget D.material
+  intro c l
+  have row := installed c l (seen c l)
+  refine ⟨W c l,row.origin,row.frequency,row.phase,row.wavelength,row.samples,row.outer.trans row.samples,?_,?_,?_,?_⟩
+  · rw [← row.samples]
+    exact row.solving
+  · rw [row.exponent]
+    exact D.band c l
+  · rw [row.determinant]
+    exact cost.buffered_floor i (D.determinantBudget c l).2
+  · rw [row.origin]
+    exact row.raw
+
+end ActualStage
+
+section ThreeWeights
+variable (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
+  (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+local notation "L₃" => site.withMaterialPhases phase wave
+local notation "w₃" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
+local notation "P₃" => pricedGridParameters (κ := κ) (q := q) j β u site.atlas w₃ r m raw cost
+local notation "d₃" => nativeGridFeedbackDepth n r
+local notation "K₃" => cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+local notation "c₃" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β u r m d₃ buffered K₃ (nativeGridCountRate ι n) P₃
+local notation "I₃" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
+variable (U : Weight) (cover : MixedPrimaryCover L₃ U)
+local notation "raw₃" => CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover
+local notation "stage₃" => (fun (i : Fin 3) (V Z : Weight) ↦ MixedStageInput (Cut := I₃) (q := q)
+  j β u L₃ (buffered i) (c₃ i) (quarticFeedbackBase m d₃ i) d₃ U V Z i cover)
+local notation "receipt₃" => MaterialGridReturn j β u site phase wave r m raw cost box U cover
+
+/-- Each source solver receives the preceding realized positions and
+material receipts on the single common grid. Its deliverable is an
+original center/mean source, before any selected inverse word exists. -/
+structure CommonGridPrimitiveStages where
+  first : raw₃ U U 0
+  second : ∀ s : stage₃ 0 U U, receipt₃ s → Nonempty (raw₃ (s.output j β u) U 1)
+  third : ∀ (s : stage₃ 0 U U) (t : stage₃ 1 (s.output j β u) U), receipt₃ s → receipt₃ t →
+    Nonempty (raw₃ (s.output j β u) (t.output j β u) 2)
+
+end ThreeWeights
+
+section FixedMenu
+variable {Θ Vₘ : Type*} [MeasurableSpace Θ] [NormedAddCommGroup Vₘ] [InnerProductSpace ℝ Vₘ]
+  [FiniteDimensional ℝ Vₘ] {μ : Measure Θ} {φ : Θ → Vₘ} {N : ℕ}
+local notation "Key" => (ℕ ⊕ ℕ)
+variable {Index Param : Type*} [Fintype Index] [NormedAddCommGroup Param] [NormedSpace ℝ Param]
+  (menu : PrimaryChirpedMenu Index Param n) (site : MixedPhysicalSite Key ι n M) (origin : Θ → ι)
+  (center : Θ → X) (ξ : Θ → StrongDual ℝ X) (spatial : Θ → Pos)
+  (target : ∀ θ, primaryCutoffBody menu.cutoff (center θ) (spatial θ) ⊆ (site.chart (origin θ)).target)
+  (windows : ∀ θ, (site.chart (origin θ)).symm '' primaryCutoffBody menu.cutoff (center θ) (spatial θ) ⊆ site.window (origin θ))
+  (coordinate : Θ → Param) (factor : Θ → ℝ) (rule : PositiveMomentRule μ φ N)
+  (other : Key → M → ℝ) (oldWave : Key → ℝ)
+local notation "materialₘ" => (fun θ ↦ menu.material site (origin θ) (center θ) (ξ θ) (spatial θ)
+  (target θ) (windows θ) (coordinate θ) (factor θ))
+local notation "φₘ" => fixedGaussianMaterial_phases site materialₘ rule other
+local notation "λₘ" => fixedGaussianMaterial_waves site materialₘ rule oldWave
+local notation "Lₘ" => site.withMaterialPhases φₘ λₘ
+local notation "wₘ" => (fun t : Fin N ↦ ((spatial (rule.node t)):ℝ)^2)
+local notation "cellsₘ" => (fixedLabelCells N)
+local notation "marksₘ" => ((FixedGaussianMaterial.family materialₘ).select rule.node)
+local notation "winₘ" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
+variable (freq : ℝ≥0)
+local notation "dₘ" => nativeGridFeedbackDepth n r
+local notation "ordₘ" => quarticFeedbackOrder m dₘ
+local notation "rawₘ" => cost.withFixedMomentGaussian site.atlas winₘ r m N (menu.cutoffPrice (ordₘ+1)) (menu.gaussianSumPrice (ordₘ+1)) freq
+local notation "Qₘ" => (rawₘ).physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+local notation "Pₘ" => pricedGridParameters (κ := Key) (q := q) j β u site.atlas winₘ r m raw rawₘ
+local notation "cₘ" => prepaidGridRates (κ := Key) (ι := ι) (q := q) (M := M) j β u r m dₘ buffered Qₘ (nativeGridCountRate ι n) Pₘ
+local notation "fₘ" => commonMaterialMeshFraction j β u inverse kernel rawₘ site.atlas
+local notation "tₘ" => commonMaterialGridCap (κ := Key) (q := q) j β u inverse kernel rawₘ site.atlas winₘ r m
+variable {K₀ E₀ : ℝ}
+variable (primary : SampledPrimaryCosts cellsₘ rule.indexMass id marksₘ wₘ Lₘ m dₘ K₀ E₀)
+local notation "chosenₘ" => (primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected
+local notation "coverₘ" => fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary
+
+/-- Move from a reached standard state to the actual fixed-rule
+quartic. The same late mesh and the same finite box support every
+successive source in the conclusion. The position at weight one is
+precisely the original positive-rule quadrature. -/
+theorem PhysicalIterationStandard.exists_common_material_quartic
+    (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
+    (same : site.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
+    (cap : site.amplitude ≤ tₘ) (width : site.exponent = blockExponent r+2*(Pₘ).β)
+    (carried : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (x : Fin N → ℝ) (radius : ∀ t, (spatial (rule.node t):ℝ) = Real.sqrt (site.amplitude^(x t)))
+    (bands : ∀ t, x t = blockExponent r ∨ x t = blockExponent r+2*(Pₘ).β)
+    (membership : ∀ t, coordinate (rule.node t) ∈ menu.parameters)
+    (sizes : ∀ t, (spatial (rule.node t):ℝ) ∈ menu.kernelWidth)
+    (factors : ∀ t, |factor (rule.node t)| ≤ 1) (frequency : ∀ t, ‖ξ (rule.node t)‖ ≤ freq)
+    (block : TransferBlock) :
+    let total := earlyMixedTotals (κ := Key) (q := q) j β u site.atlas winₘ m dₘ buffered cₘ N K₀ E₀
+    (4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice) →
+    ∃ b : Pos, (b:ℝ) = physicalGridSpacing site.amplitude p.width (B r).ε (Pₘ).detLoss fₘ ∧
+      ∀ o : ι → X, ∃ box : Finset (Fin n → ℤ), ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+        gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
+      (∀ z, ((physicalGridPartition site.atlas site.center site.scale o b box stencil).fintsupport z).card ≤ Fintype.card ι*2^n) ∧
+      (CommonGridPrimitiveStages (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ →
+        ∃ pack : QuarticPacketFamily n M, pack.field 0 = (rule.weightField (FixedGaussianMaterial.family materialₘ) wₘ).field ∧
+          ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
+            (Real.sqrt site.amplitude) (Lₘ).σ site.amplitude (Lₘ).δ)) := by
+  intro total budget
+  have bound := commonMaterialGridCap_spec (κ := Key) (q := q) j β u inverse kernel rawₘ site.atlas winₘ r m
+  obtain ⟨b,equal,small,fit,chooseBox⟩ := std.exists_common_material_grid j β u inverse kernel rawₘ Lₘ m same exp cap
+  refine ⟨b,equal,?_⟩
+  intro o
+  obtain ⟨box,stencil,purchase⟩ := chooseBox o
+  refine ⟨box,stencil,(physicalGridPartition_spec site.atlas site.center site.scale o b box stencil).2.2.1,?_⟩
+  intro D
+  have build (V Z : MixedPhysicalWeight Key n M) (i : Fin 3)
+      (M₀ : CommonGridMaterialData (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ V Z i) :=
+    CommonGridMaterialData.install j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ V Z i M₀ stencil (purchase i)
+  exact PrimaryChirpedMenu.exists_selected_quartic (j := j) (β := β) (basis := u) (r := r) (m := m) (rawRates := raw)
+    (o := o) (b := b) (box := box) (menu := menu) (base := site) (origin := origin) (center := center) (ξ := ξ)
+    (spatial := spatial) (target := target) (windows := windows) (coordinate := coordinate) (factor := factor)
+    (rule := rule) (other := other) (oldWave := oldWave) (freq₀ := freq) (rawFee := cost) (prim := primary)
+    stencil small fit width (cap.trans bound.2.2.2) carried x radius bands membership sizes factors frequency
+    (build _ _ _ D.first) (fun s hs ↦ (D.second s hs).map (build _ _ _))
+    (fun s t hs ht ↦ (D.third s t hs ht).map (build _ _ _)) block budget
+
+end FixedMenu
+
+#print axioms commonMaterialGridCap_spec
+#print axioms PhysicalIterationStandard.exists_common_material_grid
+#print axioms CommonGridMaterialData.install
+#print axioms PhysicalIterationStandard.exists_common_material_quartic
+end CriticalEmbedding.Convergence
+end
