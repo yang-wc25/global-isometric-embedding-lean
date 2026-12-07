@@ -1,5 +1,7 @@
 import CriticalEmbedding.ThirdBatch07.TerminalMixedGram
 import CriticalEmbedding.Installation.NativeAccelerationJets
+import CriticalEmbedding.Installation.StrongCoefficientBudget
+import CriticalEmbedding.Incidence.SiteCutoffs
 
 /-! # The strong donor Gram with unit zeroth-order columns
 
@@ -180,5 +182,99 @@ theorem strong_donor_uniform_gram_consumer
     _ = (4*H^3*A^2)/C^2 := by ring
     _ ≤ (1+4*H^3*A^2)/C^2 :=
       div_le_div_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (sq_nonneg C)
+
+theorem strong_donor_siteAmplitude_gram_jets {ι : Type*} [Fintype ι]
+    (J : ℕ) (L : Finset κ) (φ : ι → D → ℝ) (K Ω : Set D)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) Ω)
+    (V₀ : ι → ℝ) (hV₀ : ∀ i, 0 ≤ V₀ i) :
+    ∃ H > (0 : ℝ), ∀ (Q : ι → ℝ) (Q_U : κ → ℝ),
+      (∀ i, 0 ≤ Q i) → (∀ j ∈ L, 0 ≤ Q_U j) →
+      ∃ δ > (0 : ℝ),
+        δ = min ((1 + ∑ i, Q i)⁻¹) ((1 + (Fintype.card ι : ℝ) * ∑ j ∈ L, Q_U j)⁻¹) ∧ δ ≤ 1 ∧
+        ∀ (μ C t : ℝ), 0 < μ → 1 ≤ C → 0 ≤ t → t ≤ δ →
+        ∀ (c : D) (s : {w : ℝ // 0 < w}) (r : ι → {w : ℝ // 0 < w}),
+          (s : ℝ) ≤ 1 → (∀ i, (s : ℝ) / (r i : ℝ) ≤ δ) →
+        ∀ (O S : Set D) (q : ι → D → ℝ) (angle : ι → ℝ)
+          (pay : ι → ↥L) (U : κ → D → V),
+          let point := fun y : D => c + (s : ℝ) • y
+          IsOpen O → S ⊆ O → Set.MapsTo point O Ω → Set.MapsTo point S K →
+          (∀ i, ContDiffOn ℝ (J+1 : ℕ) (q i) Ω) →
+          (∀ i, ∀ z ∈ point '' S, |q i z| ≤ V₀ i) →
+          (∀ i, ∀ k : ℕ, 1 ≤ k → k ≤ J+1 → ∀ z ∈ point '' S,
+            (r i : ℝ)^k * ‖iteratedFDeriv ℝ k (q i) z‖ ≤ Q i) →
+          (∀ j ∈ L, ContDiffOn ℝ (J+1 : ℕ) (U j) O) →
+          (∀ j ∈ L, ∀ y ∈ S, ‖U j y‖ ≤ 1) →
+          (∀ j ∈ L, positiveJets J S (U j) (t * Q_U j)) →
+          let b := CriticalEmbedding.Incidence.siteAmplitude (fun i => (pay i : κ))
+            (fun i y => q i (point y) * Real.cos (angle i + nativePhase (φ i) c s y))
+          let strong := (μ/(2*C)) • packetPosition L b U
+          JetBudget J nativeScale O S
+            (fun y => (μ^2)⁻¹ • gramOperator strong y) (H / C^2)
+  := by
+  classical
+  have singleton (i : ι) :=
+    strong_coefficient_budget_consumer (n := n) J ({i} : Finset ι) φ K Ω
+      hK hΩ hKΩ (fun a _ => hφ a) V₀ (fun a _ => hV₀ a)
+  choose p hp oneRow using singleton
+  obtain ⟨H, hH, columns⟩ := strong_donor_uniform_gram_consumer (n := n) (N := N)
+    J (Finset.univ : Finset ι) p (fun i _ => (hp i).le)
+  refine ⟨H, hH, ?_⟩
+  intro Q Q_U hQ hQ_U
+  let G := ∑ j ∈ L, Q_U j
+  have hG : 0 ≤ G := Finset.sum_nonneg hQ_U
+  obtain ⟨δU, hδU, hδUeq, hδU₁, gram⟩ := columns (fun _ : ι => G) (fun _ _ => hG)
+  have hδUformula : δU = (1 + (Fintype.card ι : ℝ) * ∑ j ∈ L, Q_U j)⁻¹ := by
+    simpa [G, nsmul_eq_mul] using hδUeq
+  let ξ := (1 + ∑ i, Q i)⁻¹
+  have hsum : 0 ≤ ∑ i, Q i := Finset.sum_nonneg (fun i _ => hQ i)
+  have hsumPos : 0 < 1 + ∑ i, Q i := add_pos_of_pos_of_nonneg zero_lt_one hsum
+  have hξ : 0 < ξ := inv_pos.mpr hsumPos
+  refine ⟨min ξ δU, lt_min hξ hδU, ?_, (min_le_right ξ δU).trans hδU₁, ?_⟩
+  · rw [hδUformula]
+  intro μ C t hμ hC ht htδ c s r hs hrowRatio O S q angle pay U point
+    hO hSO hmap hobs hreg hvalue hder hUreg hUval hUjets b strong
+  let row := fun (i : ι) (y : D) =>
+    q i (point y) * Real.cos (angle i + nativePhase (φ i) c s y)
+  have hrows (i : ι) : JetBudget (J+1) nativeScale O S (row i) (p i) := by
+    obtain ⟨δi, _, hδi, _, entry⟩ := oneRow i Q (fun a _ => hQ a)
+    have hδieq : δi = (1 + Q i)⁻¹ := by simpa only [Finset.sum_singleton] using hδi
+    have hQi : Q i ≤ ∑ a, Q a :=
+      Finset.single_le_sum (fun a _ => hQ a) (Finset.mem_univ i)
+    have hden : 0 < 1 + Q i := add_pos_of_pos_of_nonneg zero_lt_one (hQ i)
+    have hξi : ξ ≤ δi := by
+      rw [hδieq]
+      exact (inv_le_inv₀ hsumPos hden).2 (add_le_add_right hQi 1)
+    have hwidth (a : ι) (_ : a ∈ ({i} : Finset ι)) : (s : ℝ) / (r a : ℝ) ≤ δi :=
+      (hrowRatio a).trans ((min_le_left ξ δU).trans hξi)
+    have he := entry c s r hs hwidth O S q angle hO hSO hmap hobs
+      (fun a _ => hreg a) (fun a _ => hvalue a) (fun a _ => hder a)
+    simpa only [Finset.sum_singleton] using he
+  have hcol (i : ι) : positiveJets J S (U (pay i)) (t * G) := by
+    have hle : Q_U (pay i) ≤ G := Finset.single_le_sum hQ_U (pay i).property
+    have hprice := mul_le_mul_of_nonneg_left hle ht
+    have h := hUjets (pay i) (pay i).property
+    exact ⟨h.1.trans hprice, fun k hk y hy => (h.2 k hk y hy).trans hprice⟩
+  have raw := gram μ C t hμ hC ht (htδ.trans (min_le_right ξ δU)) O S row
+    (fun i => U (pay i)) hO hSO (fun i _ => hrows i)
+    (fun i _ => hUreg (pay i) (pay i).property)
+    (fun i _ => hUval (pay i) (pay i).property) (fun i _ => hcol i)
+  have same : packetPosition L b U =
+      packetPosition Finset.univ row (fun i => U (pay i)) := by
+    funext y
+    change (∑ j ∈ L, (∑ i, if (pay i : κ) = j then row i y else 0) • U j y) =
+      ∑ i, row i y • U (pay i) y
+    simp_rw [Finset.sum_smul]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.sum_eq_single_of_mem (pay i : κ) (pay i).property]
+    · simp
+    · intro j _ hj
+      simp [Ne.symm hj]
+  change JetBudget J nativeScale O S
+    (fun y => (μ^2)⁻¹ • gramOperator ((μ/(2*C)) • packetPosition L b U) y) (H/C^2)
+  rw [same]
+  exact raw
 
 end CriticalEmbedding.ThirdBatch07
