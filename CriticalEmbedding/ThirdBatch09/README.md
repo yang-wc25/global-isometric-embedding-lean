@@ -12724,3 +12724,343 @@ Both declarations keep their own `open scoped NNReal in`. The late actual-label/
 The same-witness assertion concerns one destructured strong result. It does not identify Classical.choose values obtained independently from the old and new existential propositions. D's floor consumer should first destructure the strong method once, then derive any old strict fact from that same tuple. In b790's Measured13373–13395, the current Anchors.exists_physical_template_prices call can use the new method and the same slots.symm/Equiv.apply_symm_apply readout to retain1≤; that foreign path remains D's responsibility.
 
 Root and the original three roles checked the arithmetic, binder order, every old public head and the exact source suffix. The resulting canonical candidate is274776 JavaScript characters/4779 splitlines, compared with268415/4687. These are source checks only. No44-name native result exists at this code snapshot. The new gate must build the original canonical target and actually execute all43 old named queries plus this floor declaration, with complete types and only the standard Lean axioms. Prior service errors, source-level declarations and this strengthened interface do not close the main theorem.
+
+## Same-source slow-scale history and 44-name service result
+
+The owner-requested floor is actually present in main commit b714054b6aade11a9081d52cacad0700d8a5a68a, MTJ blob86d87585f78d4ef1b072c6485a999608f9d9d8bc. The three owned files were completely read back. The original43 public heads remain unchanged and the44th is the one selected-unit floor interface. It was submitted once as [7516317510](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7516317510), with the original canonical target and all44 names. [7516625419](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7516625419) is its terminal SERVICE ERROR: worker lean-builder-2, outer command exit1, configured timeout720, Python TimeoutExpired. It reports no normal lake exit, receipt, raw Lean log, complete type query or axiom query. Query execution is UNKNOWN; the number of accepted query outputs is0. The colab-builds ref remained b29542a7156e7f984408b3ab8ae646361d831cae; the completely read475-entry runs tree87984660aba2e3b9da2ea5ab66b09279d6657015 contained no7516317510 run. No unchanged-source request was repeated. Last actual own Lean remains7508189717→FAIL7508816366, fixed5deb4744add66c5fb1da3a1ed9b35744cec778c7, lake91.88s/1,total124s,0/43 executed queries. All44 current MTJ exports remain UNVERIFIED; the earlier22 accepted nodes and total30 nodes are unchanged.
+
+### Current actual reuse, not another history implementation
+
+Root completely read D's mathematical commits fe445f201ba2b11cbdc0e648de05320d8548ec55 and b70c9be24334e8bfa0d6352a18f2c07442f76c92. These mathematical drafts are not this window's main publication or native acceptance. At b70 the source blobs are Election d04cd98ad7b24e19fc9899786d9816b2e98bc5ee, Measured f30f209481a211cdc67b630a03d94151156b6e3c, Purchased47c778c13fc13f691af8c749b92f8c9e44cf1d8d. The current first partition uses the original on-flight quantitative construction once for the same R/E0, including PhysicalBumps, original amplitudes, early derivative prices and pointwise physicalMaterialOverlap. The old arbitrary finite-subcover construction survives as another export; it is no longer the actual first construction. The former lack of an early price for that first partition is therefore not a current missing supplier.
+
+In particular, [paid_shared_source_jets](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b70c9be24334e8bfa0d6352a18f2c07442f76c92/CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean) is actually implemented at11167–11265. It proves both normalized target and every actual densityRead price, with order depth-k and the original materialFeedbackPrice. The two previous indices add exactly to the original depth. Our independently developed local induction is superseded by this existing public declaration. The following source-reviewed fragments consume it; they are not a second history implementation and have not been Lean-compiled.
+
+The required context is the same first_spatial_partition construction and its one original report, with depth≤J for the one J purchased for both templateRaw and JointCoefficientPrice. A nominal-reader receipt at J+513 does not increase those two prices. ratePos is retained from the same early anchors.PrepaidGaussianBounds choice of rate: the bare GaussianBounds predicate alone does not assert positivity. The same productMassFee and original, unnormalized angular laws are used. The returned enumeration below proves the relevant properties on the same packet; independent existential choices are not asserted definitionally equal. If a receiver requires literal menu.slots, take menu and W by projecting the original report once, then define slots from that menu.
+
+### Slow estimate scale on the same physical field
+
+B05's existing7512926349 slow-width argument is reused with denominator128, matching the actual first bump scale t/128. Here h is the original state amplitude, e the original blockExponent, gain=min(e/2,min(beta+eta,physicalFeedbackMargin)). It is positive, and u=h^(e/2-gain) is at most t, the original smoothing width and1. Thus ell=u/128 fits the actual bump, raw-price, Gaussian-price and demand-price interfaces simultaneously. This changes an estimate parameter only; the physical d, original family, cutoff and centers are unchanged. The earlier optional extra threshold forcing physical d≤t/128 is not needed for this slow-scale history call.
+
+### Original slow estimate scale
+
+This is a receiver fragment after state/standard/exp/par/t are available. The same positive gain is fixed by the physical stage parameters before h. Its final ratio estimate is for both original bands.
+
+```lean
+let exponent : ℝ := blockExponent stage
+let h := state.amplitude
+have epos : 0<exponent := blockExponent_pos stage
+let gain := min (exponent/2) (min (par.β+par.η) (physicalFeedbackMargin stage))
+have gainPos : 0<gain := lt_min (half_pos epos)
+  (lt_min (add_pos par.beta_pos par.eta_pos) (physicalFeedbackMargin_pos stage))
+have ge : gain≤exponent/2 := min_le_left _ _
+have gb : gain≤par.β+par.η := (min_le_right _ _).trans (min_le_left _ _)
+have gm : gain≤physicalFeedbackMargin stage := (min_le_right _ _).trans (min_le_right _ _)
+have margin : physicalFeedbackMargin stage <
+    exponent/2-state.incomingExponent-(blocks.block stage).ε := standard.feedback_margin exp
+let u := h^(exponent/2-gain)
+have up : 0<u := Real.rpow_pos_of_pos state.positive _
+let ell : {v:ℝ // 0<v} := ⟨u/128,div_pos up (by norm_num)⟩
+have u1 : u≤1 := Real.rpow_le_one state.positive.le state.small.le (sub_nonneg.mpr ge)
+have uRoom : u≤t := calc
+  u≤h^(exponent/2-par.β-par.η) :=
+    Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le (by linarith only [gb])
+  _≤t := le_mul_of_one_le_left (Real.rpow_nonneg state.positive.le _)
+    (by linarith only [hb] : 1≤1+b)
+have uSmooth : u≤state.width*h^(blocks.block stage).ε := by
+  change h^(exponent/2-gain)≤h^state.incomingExponent*h^(blocks.block stage).ε
+  rw [←Real.rpow_add state.positive]
+  exact Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le (by linarith only [gm,margin])
+have ellOne : (ell:ℝ)≤1 := by change u/128≤1; linarith only [u1]
+have ellRoom : (ell:ℝ)≤t/128 := div_le_div_of_nonneg_right uRoom (by norm_num)
+have ellSmooth : (ell:ℝ)≤state.width*h^(blocks.block stage).ε := by
+  change u/128≤_; linarith only [up,uSmooth]
+have tpos : 0<t := mul_pos (by linarith only [hb]) (Real.rpow_pos_of_pos state.positive _)
+have ellJoint : (ell:ℝ)≤2*t := ellRoom.trans (by linarith only [tpos])
+have both (x:ℝ) (band:x=exponent ∨ x=exponent+2*par.β) :
+    let d := Real.sqrt (h^x)
+    0<d ∧ d≤1 ∧ d/(ell:ℝ)≤128*h^gain ∧
+    ∀ g:ℕ,d^g/(ell:ℝ)^g≤(128:ℝ)^g*h^(gain*(g:ℝ)) := by
+  intro d
+  have hx : exponent≤x := by rcases band with rfl|rfl <;> linarith only [par.beta_pos]
+  have dp : 0<d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)
+  have rd : d=h^(x/2) := by
+    change Real.sqrt (h^x)=_
+    rw [Real.sqrt_eq_rpow,←Real.rpow_mul state.positive.le]
+    congr 1 <;> ring
+  have x0 : 0≤x/2 := by linarith only [hx,epos]
+  have d1 : d≤1 := rd.trans_le (Real.rpow_le_one state.positive.le state.small.le x0)
+  have denom : h^gain*u=h^(exponent/2) := by
+    dsimp only [u]
+    rw [←Real.rpow_add state.positive]
+    congr 1 <;> ring
+  have scale : d/(ell:ℝ)≤128*h^gain := by
+    apply (div_le_iff₀ ell.property).mpr
+    calc
+      d=h^(x/2) := rd
+      _≤h^(exponent/2) :=
+        Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le (by linarith only [hx])
+      _=h^gain*u := denom.symm
+      _=128*h^gain*(ell:ℝ) := by change _=128*h^gain*(u/128); ring
+  refine ⟨dp,d1,scale,?_⟩
+  intro g
+  rw [←div_pow,Real.rpow_mul_natCast state.positive.le,←mul_pow]
+  exact pow_le_pow_left₀ (div_nonneg dp.le ell.property.le) scale g
+```
+
+### Original per-label source receipts
+
+Use the original report, depthLe:depth≤J, ellOne and ellJoint from the preceding block. No room, material family or partition is re-elected. The finite label reindexing is only used with its proved same-packet receipts.
+
+```lean
+  let O := fun i : ↥E₀.labels ↦ (E₀.equation R i).domain
+  let bank := ∑ j : «ι», Fintype.card (anchors.Label j true)
+  let rawBound := max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1
+  let gFee := (J.factorial:ℝ)*jointFee*(1+((J:ℝ)+1)*
+    max (r*max angularCap 1) (max (max anchors.stemBudget (max H H)) 2))^J
+  have per (i : ↥E₀.labels) :
+      ∃ (m : ℕ) (e : Fin m ≃ Fin (R i.val).packet.count), m≤bank ∧
+        (∀ z∈O i, ‖(R i.val).packet.templateRaw e z‖≤rawBound) ∧
+        (∀ z∈O i, ∀ a : Fin m, ∀ u : Model, ‖u‖=1 →
+          let p := (R i.val).packet.templateRaw e z a
+          ∃ q, γ/2≤inner ℝ (p.2.1 (p.1 q)) u) ∧
+        WeightedJetBound depth ell (O i) ((R i.val).packet.templateRaw e) slow ∧
+        (∀ K⊆(R i.val).packet.window, (R i.val).packet.JointCoefficientPrice depth ell K gFee) ∧
+        (R i.val).packet.PolynomialGaussianBounds r rate gaussianValue ∧
+        (E₀.gaussian R order i).law₀.real univ≤anchors.productMassFee ∧
+        (∀ a, ((R i.val).packet.density a:ℝ)≤anchors.productMassFee) ∧
+        O i⊆site.obs (own i.val) ∧ (R i.val).ground.cut=physicalGroundCutoff n := by
+    obtain ⟨_,_,_,_,_,_,_,menu,_,W,eq,cost,damp,joints,hMass,obs,_,cut⟩ := report i.val
+    let e := menu.slots anchors (hx i.val) _ _ _
+    have legal : O i⊆W.domain := by rw [eq]; exact (R i.val).subset
+    have counted : Fintype.card menu.active≤bank := by
+      have h := Fintype.card_congr e
+      simp only [Fintype.card_fin] at h
+      exact h.le.trans (menu.count_uniform anchors (hx i.val) _ _ _)
+    have paid := cost ell ellJoint (O i) legal
+    refine ⟨_,e,counted,(fun z hz ↦ W.cost z (legal hz)),
+      (fun z hz a u hu ↦ W.margin z (legal hz) a u hu),
+      ⟨paid.1,fun l hl ↦ paid.2 l (hl.trans depthLe)⟩,?_,damp,hMass.1,hMass.2,obs,cut⟩
+    intro K hK a coeffDim co same col
+    have p := joints ell ellJoint ellOne K (by simpa only [eq] using hK) a coeffDim co same col
+    exact ⟨p.1,fun j hj ↦ p.2 j (hj.trans depthLe)⟩
+  choose m₀ slots number rawValue rawHull ordinary jointPaid damping lawMass sheetMass obsHit cut using per
+```
+
+### Demand price before the state
+
+These lines belong before the actual state. The public MTJ demand supplier is uniform in that state and uses the original physical residual.
+
+```lean
+  obtain ⟨E_D,hED,demandSupply⟩ := CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_forcingJet_bound
+    (κ:=ℕ⊕ℕ) atlas (Checks.outputGrade (blockExponent stage)) depth
+  let initial := ‖integerFeedbackStressRead j₀‖*E_D
+```
+
+### Actual demand and existing shared-history consumer
+
+These lines follow the same report and ell. grade is the actual block.grade equality, not a new hypothesis about another block. finiteExitCap pays the complete smoothing buffer; ellSmooth supplies the distinct smoothing-width condition. The seed chart is the actual allocated equation E0.equation; MTJ's seed theorem permits its original F. This must not be confused with the divided family used in the later floor transfer.
+
+```lean
+  have buffer := (physicalUniformThreshold_buffer atlas blocks.block caps guard hg stage state.positive
+    (withinBudget.trans (finiteExitCap_le_uniform atlas blocks caps guard hg stage))
+    state.width_pos state.width_le_one).2.2
+  have highAt (i : ↥E₀.labels) := demandSupply geometry centers terminalWidth small (blocks.block stage) grade
+    g Fout smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wavelength
+    standard.1 buffer ell ellSmooth (own i.val)
+  have first (C₀ : ℝ) (i : ↥E₀.labels) : WeightedJetBound depth ell (O i)
+      ((E₀.sharedTargets R order C₀ 0).chartRead i) initial := by
+    let N := E₀.equation R i
+    have high := highAt i
+    have paid := N.zeroGrade_forcingJet_of_chartTensor site.demand depth ell E_D
+      (high.smooth.mono N.inside) (show WeightedJetBound depth ell (O i)
+        (chartTensorField (site.chart (own i.val)) site.demand.val) E_D from
+        ⟨high.budget.2.1,fun k hk z hz ↦ high.budget.2.2 k hk z (obsHit i hz)⟩)
+    have sameStress : N.stress=j₀ := (R i.val).tensor_eq
+    rw [sameStress] at paid
+    refine ⟨paid.budget.2.1,?_⟩
+    intro k hk z hz
+    have same : (E₀.sharedTargets R order C₀ 0).chartRead i =ᶠ[𝓝 z] N.gradeTarget site.demand 0 := by
+      filter_upwards [N.openDomain.mem_nhds hz] with y hy
+      calc
+        _ = N.readGlobalMeanTensor (E₀.sharedTargets R order C₀ 0).tensorField y :=
+          (E₀.sharedTargets R order C₀ 0).same i hy
+        _ = _ := by simpa [NormalMeanChart.gradeTarget] using
+          congrArg (fun T ↦ N.readGlobalMeanTensor T y) (E₀.sharedTargets_zero R order C₀)
+    rw [(same.iteratedFDeriv ℝ k).eq_of_nhds]
+    exact paid.budget.2.2 k hk z hz
+  let bumpWidth : {u:ℝ // 0<u} := ⟨t/128,div_pos tpos (by norm_num)⟩
+  have solved (C₀ : ℝ) := E₀.paid_shared_source_jets R order depth C₀ initial bumpWidth ell ellRoom ellOne
+    bumps small bank rate gaussianValue anchors.productMassFee gFee rawBound (γ/2) slow
+    ratePos anchors.productMassFee_one (half_pos hγ) oneSlow m₀ slots number cut damping
+    lawMass sheetMass rawValue rawHull ordinary jointPaid (first C₀)
+```
+
+### Uniform scalar majorant of the same numerical table
+
+The sheet/slot/reader terms are exactly those in the actual b70 declaration. This optional scalar separation proves budgetOf C k≤max1(norm C)*budgetOf1 k. For a fixed already early C, the actual table at C can be used directly. These are numerical comparisons and do not assert that the actual target field is linear in C. The same early atlas and geometry define A/ampFee before the state; the site form below is their original definitional presentation.
+
+```lean
+  let A := fun s : ℕ ↦ (compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
+    (fun l ↦ (site.closed l).isCompact) site.inside (s+1)).choose
+  let ampFee := fun s : ℕ ↦ materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (s+1)
+  let sheet := fun s : ℕ ↦ (2:ℝ)^s*((s.factorial:ℝ)*materialSheetPrice (StrongDual ℝ Vg) n bank rawBound
+    (γ/2) (half_pos hγ) s*slow^s)
+  let slotFee := fun s k : ℕ ↦ materialTensorPullbackPrice s (A s)*
+    nativeMaterialCoefficientPrice n bank s k (ampFee s) anchors.productMassFee gFee rate gaussianValue ratePos
+  let reader := ‖integerFeedbackStressRead j₀‖*(physicalMaterialOverlap (n:=n) M «ι»:ℝ)
+  let budgetOf := fun c₀ : ℝ ↦ materialFeedbackPrice initial anchors.productMassFee reader sheet slotFee c₀ depth
+  have sheetNN (s:ℕ) : 0≤sheet s := by
+    have sf : 0≤materialSheetPrice (StrongDual ℝ Vg) n bank rawBound (γ/2) (half_pos hγ) s :=
+      Finset.sum_nonneg (fun j _ ↦ (exists_material_sheet_jet_fee _ _ j _ _ (half_pos hγ) s).choose_spec.1.le)
+    have slo : 0≤slow := zero_le_one.trans oneSlow
+    dsimp only [sheet]
+    positivity
+  have slotNN (s k:ℕ) : 0≤slotFee s k := by
+    have ap : 0≤A s := zero_le_one.trans
+      (compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
+        (fun l ↦ (site.closed l).isCompact) site.inside (s+1)).choose_spec.1
+    have tp : 0≤materialTensorPullbackPrice s (A s) := by dsimp only [materialTensorPullbackPrice]; positivity
+    exact mul_nonneg tp (nativeMaterialCoefficientPrice_nonneg _ _ _ _ _ _ _ _ _ anchors.productMassFee_one ratePos)
+  have readerNN : 0≤reader := mul_nonneg (norm_nonneg _) (Nat.cast_nonneg _)
+  have massNN : 0≤anchors.productMassFee := zero_le_one.trans anchors.productMassFee_one
+  have initialNN : 0≤initial := mul_nonneg (norm_nonneg _) hED
+  let uC := max 1 ‖C‖
+  have u1 : 1 ≤ uC := le_max_left _ _
+  have u0 : 0 ≤ uC := zero_le_one.trans u1
+  have p0 (c₀ : ℝ) : budgetOf c₀ 0 = initial := by
+    change materialFeedbackPrice initial anchors.productMassFee reader sheet slotFee c₀ depth 0 = initial
+    rw [materialFeedbackPrice,Nat.strongRecOn_eq]
+  have pS (c₀ : ℝ) (j : ℕ) : budgetOf c₀ (j+1) = reader*∑ b : Fin(j+1),
+      let l := (j+1)-(b.val+1)
+      slotFee (depth-(j+1)) (b.val+1)*(1+anchors.productMassFee*(sheet (depth-l)*max ‖c₀‖ (budgetOf c₀ l))) := by
+    change materialFeedbackPrice initial anchors.productMassFee reader sheet slotFee c₀ depth (j+1) = _
+    rw [materialFeedbackPrice,Nat.strongRecOn_eq]
+  have priced (k : ℕ) : budgetOf C k ≤ uC*budgetOf 1 k := by
+    induction k using Nat.strong_induction_on with
+    | h k ih =>
+      cases k with
+      | zero =>
+        rw [p0,p0]
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right u1 initialNN
+      | succ j =>
+        let lower := fun b : Fin(j+1) ↦ (j+1)-(b.val+1)
+        let term := fun (c₀ : ℝ) (b : Fin(j+1)) ↦ slotFee (depth-(j+1)) (b.val+1)*
+          (1+anchors.productMassFee*(sheet (depth-lower b)*max ‖c₀‖ (budgetOf c₀ (lower b))))
+        have per (b : Fin(j+1)) : term C b ≤ uC*term 1 b := by
+          have isLt := b.isLt
+          have lt : lower b < j+1 := by dsimp only [lower]; omega
+          let m₀ := max 1 (budgetOf 1 (lower b))
+          have lead : ‖C‖ ≤ uC*m₀ := (le_max_right 1 ‖C‖).trans
+            ((mul_one uC).symm.le.trans (mul_le_mul_of_nonneg_left (le_max_left _ _) u0))
+          have back : budgetOf C (lower b) ≤ uC*m₀ := (ih (lower b) lt).trans
+            (mul_le_mul_of_nonneg_left (le_max_right _ _) u0)
+          have w := mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_left (max_le lead back) (sheetNN (depth-lower b))) massNN
+          have s := mul_le_mul_of_nonneg_left (add_le_add u1 w) (slotNN (depth-(j+1)) (b.val+1))
+          dsimp only [term]
+          rw [norm_one]
+          exact s.trans_eq (by dsimp only [m₀]; ring)
+        rw [pS C j,pS 1 j]
+        change reader*(∑ b,term C b) ≤ uC*(reader*(∑ b,term 1 b))
+        calc
+          _ ≤ reader*(∑ b,uC*term 1 b) := mul_le_mul_of_nonneg_left
+            (Finset.sum_le_sum (fun b _ ↦ per b)) readerNN
+          _ = _ := by rw [←Finset.mul_sum]; ring
+```
+
+### Restoring the original physical width powers
+
+Fix x to either band and d=sqrt(h^x), with dPos from both. This preserves the original function and restores its k-th physical width power. To change the observation derivative scale from ell to d or any smaller observation length, weighted_jet_scale_comparison separately charges at most128^s through observation order s. It is not legitimate to silently replace that charge by1 without first paying d≤ell.
+
+```lean
+  have transfer {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+      (f : Model → Y) (O : Set Model) (op : IsOpen O) (sf : ContDiffOn ℝ ∞ f O)
+      (k s : ℕ) (B B₁ : ℝ) (pb : WeightedJetBound s ell O (fun z ↦ (ell:ℝ)^k • f z) B)
+      (upper : B ≤ B₁) : WeightedJetBound s ell O (fun z ↦ d^k • f z)
+        (((128:ℝ)^k * h^(gain*(k:ℝ)))*B₁) := by
+    let c := d^k/(ell:ℝ)^k
+    have cNN : 0 ≤ c := div_nonneg (pow_nonneg dPos.le _) (pow_nonneg ell.property.le _)
+    have paid := weighted_jet_fixed_scalar (fun z ↦ (ell:ℝ)^k • f z) op
+      (sf.const_smul _) Set.Subset.rfl ell s pb c
+    have cancel : c*(ell:ℝ)^k=d^k := div_mul_cancel₀ _ (pow_ne_zero _ ell.property.ne')
+    have same : (fun z ↦ c • ((ell:ℝ)^k • f z)) = (fun z ↦ d^k • f z) := by
+      funext z
+      rw [smul_smul,cancel]
+    rw [same,abs_of_nonneg cNN] at paid
+    have bu : c ≤ (128:ℝ)^k*h^(gain*(k:ℝ)) := (both x band).2.2.2 k
+    have lift := mul_le_mul bu upper pb.1 (cNN.trans bu)
+    exact ⟨paid.1.trans lift,fun l hl z hz ↦ (paid.2 l hl z hz).trans lift⟩
+```
+
+### Direct finite density tail
+
+Use the actual density half of solved C, with Bname k=sheet(depth-k)*max(norm C,materialFeedbackPrice ... C depth k), or the proved scalar majorant. Set B(j)=128^(j+1)*Bname(j+1), f(k)=(sharedTargets R order C k).densityRead R E0 order k C i a z, center=the same domain point. Require p≤depth, hBn k:0≤Bname k, namePaid equal to that density price, ratio k from the original band, hh:0<h,h₁:h≤1,hd:0≤d. Pre-purchase entry h≤fixedSourceThreshold(sum B) gain (1/2). fixedSourceThreshold_spec gives cash:h^gain*(sum B)≤1/2. leadF:1≤f0 must come from the same first strong floor, through densityRead_spec, not from a newly attained state-dependent minimum. For every0≤d≤the physical band endpoint, the endpoint ratio also bounds d by monotonicity. The displayed tail works for p=0 and d=0 and needs no new response-operator norm or second angular mass.
+
+```lean
+  have term (j : Fin p) : |d^(j.val+1)*f (j.val+1)| ≤ h^gain*B j := by
+    let k := j.val+1
+    have hk : k ≤ depth := (Nat.succ_le_of_lt j.isLt).trans pDepth
+    have pk : |(ell:ℝ)^k * f k| ≤ Bname k := by
+      simpa only [f, pow_zero, one_mul, norm_iteratedFDeriv_zero, Real.norm_eq_abs, smul_eq_mul] using
+        (namePaid k hk i a).2 0 (Nat.zero_le _) z center.property
+    have hk1 : (1:ℝ)≤(k:ℝ) := by exact_mod_cast (show 1≤k by dsimp only [k]; omega)
+    have shrink := Real.rpow_le_rpow_of_exponent_ge hh h₁ (le_mul_of_one_le_right gainPos.le hk1)
+    have split : d^k*f k = (d^k/(ell:ℝ)^k)*((ell:ℝ)^k*f k) := by
+      field_simp [(pow_pos ell.property k).ne'] <;> ring
+    change |d^k*f k| ≤ _
+    rw [split, abs_mul, abs_of_nonneg (div_nonneg (pow_nonneg hd k) (pow_nonneg ell.property.le k))]
+    calc
+      _ ≤ ((128:ℝ)^k*h^(gain*(k:ℝ)))*Bname k :=
+        mul_le_mul (ratio k) pk (abs_nonneg _) (by positivity)
+      _ ≤ ((128:ℝ)^k*h^gain)*Bname k :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left shrink (by positivity)) (hBn k)
+      _ = _ := by dsimp only [B,k]; ring
+  have tail : |∑ j : Fin p, d^(j.val+1)*f (j.val+1)| ≤ 1/2 := calc
+    _ ≤ ∑ j : Fin p, |d^(j.val+1)*f (j.val+1)| := by
+      simpa only [Real.norm_eq_abs] using
+        norm_sum_le Finset.univ (fun j : Fin p ↦ d^(j.val+1)*f (j.val+1))
+    _ ≤ ∑ j : Fin p, h^gain*B j := Finset.sum_le_sum (fun j _ ↦ term j)
+    _ = h^gain*∑ j : Fin p, B j := by rw [Finset.mul_sum]
+    _ ≤ _ := cash
+  change 1/2 ≤ ∑ j : Fin (p+1), d^j.val*f j.val
+  rw [Fin.sum_univ_succ]
+  simp only [Fin.val_zero,pow_zero,one_mul,Fin.val_succ]
+  linarith only [leadF,(abs_le.mp tail).1]
+```
+
+### Original uncut width-zero coefficient consumer
+
+Set st=sharedTargets R order C, f=(st k).densityRead R E0 order k C i a, df to its actual normalized bound, hk:k≤depth and hle:m+l≤depth-k. unscale_material_source is private in the same Election file; a foreign-file consumer must use the existing public fixed-scalar operation instead. This is the actual uncut originalMovingSlotCoefficient and includes positive even width orders. Its final cost retains the genuine ell^(-k-l). It is not a cutoff-difference estimate and is not extrapolated outside the original allowed observation set.
+
+```lean
+  have nd := (solved C k hk i).2 a
+  have plain := unscale_material_source (E₀.equation R i).openDomain f
+    ((st k).densityRead_spec R E₀ order k C i a).1.contDiffOn ell k df nd
+  have cutDown : WeightedJetBound (m+l) ell (O i) f (df/(ell:ℝ)^k) :=
+    ⟨plain.1,fun a ha ↦ plain.2 a (ha.trans hle)⟩
+  have actualRow := (st k).paid_taylor_row R E₀ order k C i a (cut i)
+    rate gaussianValue ratePos (damping i) test slot0 m l ell ellOne (O i) (E₀.equation R i).openDomain
+    Set.Subset.rfl anchors.productMassFee (df/(ell:ℝ)^k) gFee anchors.productMassFee_one
+    (lawMass i) (sheetMass i a) cutDown
+    (by intro K fits a₀ size co same name
+        have p₀ := jointPaid i K fits a₀ size co same name
+        exact ⟨p₀.1,fun p hp ↦ p₀.2 p (hp.trans (hle.trans (Nat.sub_le _ _)))⟩)
+```
+
+### Floor propagation still required in the actual receiver
+
+The b70 draft includes MTJ's strong interface because its parent includes b714. The actual Measured public chain still calls the old weak name at14161; its PhysicalMeanPrice predicate at10252 and the final Election selected result at12622 remain strict0<. The owner's latest progress comment is not used as proof that a stronger result exists at this fixed source pin. Root verified that the full71-line Anchors.exists_physical_template_prices block is unchanged from fe445. Its strong variant needs exactly the theorem name, selected0<→1≤, and the first MTJ call changed; all other binders and the slots.symm reindexing are retained. An old weak head can project the strong tuple with zero_lt_one.trans_le, without choosing another scalar or unit.
+
+The direct receiver chain is PhysicalMeanPrice / Anchors.exists_physical_template_prices → first_gaussian_material_and_coefficient_prices → first_spatial_flight_program → first_spatial_partition. Preserve one strong receipt along that branch and only forget its floor when producing an old weak result. The final divided_material_price use must use the original dividedEquation/dividedCover/dividedGaussian/dividedEnergy and their actual template readings. E0.gaussian and E0.energy are the allocated version; they cannot be substituted as though those families were definitionally identical. The existing divided/allocated identities are what connect the original final readout. Preserve the existing same-family helper and strengthen its input/output floor, then use sharedTargets_zero and the original active⊆obs proof. Do not create a fictional E0.pol field. The side branches first_gaussian_material_prices and quarticMaterialStages are not required to propagate this direct floor.
+
+One definite existing source call correction remains in b70 Election9675: (E0.sharedTargets R order C (j+1)).same i z hz supplies an explicit point where Set.EqOn has an implicit point. Its same field at4244 is EqOn, and the existing uses4285/4300/4589 supply only the membership proof. The local correction is .same i hz, retaining the same actual field and domain.
+
+### Same-run high-order purchase, and the remaining first entrance
+
+The four masked orders0,3,3,4 require a common observation-plus-width budget m+q+5. With a rectangular history/width truncation p,q, depth=m+p+q+5 is sufficient; a triangular truncation q_k=Q-k only needs depth=m+Q+5. The first construction still supplies one original J. Its early amplitude prices may be available at every order, but its raw and joint prices are not thereby upgraded.
+
+The paper at pin60a95780, lines3195–3249, chooses the late Taylor/cubature orders after the small exponents and then buys the maximum finite input order before h. It does not impose Q≤feedbackDepth. A usable caller adjustment is to keep the physical output m and the same par/forced depth, but ask the Gaussian first source for auxiliary mBuy=m+Q+2. Then quarticFeedbackBase mBuy returns 0+3 = quarticFeedbackBase m returns 0+(Q+5). The existing native_quartic_moment_orders applies to every mBuy and pays the nominal-reader514 overhead. The real row/frame suppliers change finite fees and entry only; their physical h-gain exponent is independent of that requested J. Merely increasing shapeOrder, or keeping a late all-order nominal receipt, does not upgrade an already installed low-order correction state.
+
+The remaining supply is the actual initial installation: its firstMeasuredFeedbackOrder currently caps the first state at the former quartic order. The existing exists_correctionOrder_block, exists_correctionOrder_blockFamily_with_first and exists_prepaid_physicalCorrectionOrderClass can choose the new orders before firstCap/initial/h0 while preserving physical block.grade, epsilon, comparison and velocity fields. OriginalInstalledPositiveRows supplies actual high jets of the same installed F at the same terminal width; choose the shape purchase large enough before that installation. The whole original high-order receipt and first entry must be carried into the same run. Later positive block caps can preserve the original h0 only after this first purchase is complete.
+
+These receiver fragments do not settle the owner's separate current issue that gamma may be selected after held and hence cannot be retroactively inserted into the first PDE budget. Our numerical tables are early relative to a fixed legitimate early book; they do not move a held-dependent margin before held. The same weak-E, original-ground lower-bound supplier remains an actual first-entrance obligation. ExactTheorem1, the unconditional PrescribedMetricTarget and the whole-repository native build remain OPEN. Original three direct agents continue; no new files, branches, runtimes, automation, descendants or accepted nodes are introduced by this handoff.

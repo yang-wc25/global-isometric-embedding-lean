@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Canonical MTJ now has44 exports: owner-requested unit-floor template interface added, original43 public heads unchanged. All44 remain UNVERIFIED; earlier22 accepted frozen. New source awaits actual44-name native gate. Last MTJ43 request7513865646->SERVICE ERROR7514587766 has no normal lake/query result; execution UNKNOWN. Last actual own Lean7508189717->FAIL7508816366 at5deb4744 remains lake91.88s/1,total124s,0/43 executed queries. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+  "proof_status": "Canonical MTJ44 at b714054b6aade11a9081d52cacad0700d8a5a68a is UNVERIFIED. Request7516317510->SERVICE ERROR7516625419: lean-builder-2 outer exit1/TimeoutExpired, timeout720, no normal lake/query receipt; execution UNKNOWN,0 accepted query outputs. Archive b29542/runs475 has no request run; no unchanged-source retry. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. Earlier22 accepted and30 nodes unchanged. D b70 actual shared-history core reused; ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2924,7 +2924,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "Canonical MTJ now has44 exports: owner-requested unit-floor template interface added, original43 public heads unchanged. All44 remain UNVERIFIED; earlier22 accepted frozen. New source awaits actual44-name native gate. Last MTJ43 request7513865646->SERVICE ERROR7514587766 has no normal lake/query result; execution UNKNOWN. Last actual own Lean7508189717->FAIL7508816366 at5deb4744 remains lake91.88s/1,total124s,0/43 executed queries. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+      "status": "Canonical MTJ44 at b714054b6aade11a9081d52cacad0700d8a5a68a is UNVERIFIED. Request7516317510->SERVICE ERROR7516625419: lean-builder-2 outer exit1/TimeoutExpired, timeout720, no normal lake/query receipt; execution UNKNOWN,0 accepted query outputs. Archive b29542/runs475 has no request run; no unchanged-source retry. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. Earlier22 accepted and30 nodes unchanged. D b70 actual shared-history core reused; ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -4927,6 +4927,34 @@
             "new_runtime": false
           },
           "acceptance_rule": "lake exit0 and all43 actually executed complete named types and standard axiom lists; metadata/source prints/error recovery do not qualify"
+        },
+        {
+          "request": 7516317510,
+          "source_commit": "b714054b6aade11a9081d52cacad0700d8a5a68a",
+          "target": "CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "planned_queries": 44,
+          "status": "SERVICE_ERROR",
+          "reply": 7516625419,
+          "worker": "lean-builder-2",
+          "outer_command_exit": 1,
+          "configured_timeout_seconds": 720,
+          "normal_lake_exit": null,
+          "query_execution": "UNKNOWN; no actual named-query output or normal receipt",
+          "accepted_query_outputs": 0,
+          "archive_ref": "b29542a7156e7f984408b3ab8ae646361d831cae",
+          "retry": "No unchanged-source resubmission",
+          "requested_at": "2026-12-08T12:04:28Z",
+          "responded_at": "2026-12-08T12:16:34Z",
+          "request_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7516317510",
+          "response_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7516625419",
+          "archive_runs_tree": "87984660aba2e3b9da2ea5ab66b09279d6657015",
+          "archive_runs_count": 475,
+          "archive_truncated": false,
+          "archive_matching_runs": [],
+          "full_request_readback": true,
+          "full_response_readback": true,
+          "source_blob": "86d87585f78d4ef1b072c6485a999608f9d9d8bc",
+          "executed_query_count": null
         }
       ],
       "consumer_handoffs": [
@@ -7829,7 +7857,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Same original owned MaterialTargetJets file and three direct agents. Owner7514819876 explicitly requested the same-witness unit-floor extension, with old public heads projected unchanged; one new public declaration, no new Lean file. All44 await native acceptance; no unrelated expansion.",
         "current_public_exports": 44,
-        "native_status": "Canonical MTJ now has44 exports: owner-requested unit-floor template interface added, original43 public heads unchanged. All44 remain UNVERIFIED; earlier22 accepted frozen. New source awaits actual44-name native gate. Last MTJ43 request7513865646->SERVICE ERROR7514587766 has no normal lake/query result; execution UNKNOWN. Last actual own Lean7508189717->FAIL7508816366 at5deb4744 remains lake91.88s/1,total124s,0/43 executed queries. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+        "native_status": "Canonical MTJ44 at b714054b6aade11a9081d52cacad0700d8a5a68a is UNVERIFIED. Request7516317510->SERVICE ERROR7516625419: lean-builder-2 outer exit1/TimeoutExpired, timeout720, no normal lake/query receipt; execution UNKNOWN,0 accepted query outputs. Archive b29542/runs475 has no request run; no unchanged-source retry. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. Earlier22 accepted and30 nodes unchanged. D b70 actual shared-history core reused; ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -12430,7 +12458,7 @@
           }
         },
         "owner_requested_unit_floor": {
-          "status": "IMPLEMENTED_SOURCE_REVIEWED_UNCOMPILED",
+          "status": "CANONICAL_PUBLISHED_NATIVE_SERVICE_ERROR_UNVERIFIED",
           "owner_comment": 7514819876,
           "owner_login": "yang-wc25",
           "owner_comment_created_at": "2026-12-08T11:01:28Z",
@@ -12506,17 +12534,159 @@
           "new_lean_files": 0,
           "new_dag_nodes": 0,
           "new_public_exports": 1,
-          "actual_native_result": null,
-          "candidate_gate": "Original canonical module, all43 old query names in the original order, then new44th floor query.",
-          "receiver": {
-            "draft_commit": "b7905f9fff465692dbc8d69067267a277eacae82",
-            "path": "CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean",
-            "declaration": "OriginalTerminalTemplates.Anchors.exists_physical_template_prices",
-            "first_call": 13373,
-            "foreign_file_edited": false
+          "actual_native_result": {
+            "request": 7516317510,
+            "source_commit": "b714054b6aade11a9081d52cacad0700d8a5a68a",
+            "target": "CriticalEmbedding.Endpoint.MaterialTargetJets",
+            "planned_queries": 44,
+            "status": "SERVICE_ERROR",
+            "reply": 7516625419,
+            "worker": "lean-builder-2",
+            "outer_command_exit": 1,
+            "configured_timeout_seconds": 720,
+            "normal_lake_exit": null,
+            "query_execution": "UNKNOWN; no actual named-query output or normal receipt",
+            "accepted_query_outputs": 0,
+            "archive_ref": "b29542a7156e7f984408b3ab8ae646361d831cae",
+            "retry": "No unchanged-source resubmission",
+            "requested_at": "2026-12-08T12:04:28Z",
+            "responded_at": "2026-12-08T12:16:34Z",
+            "request_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7516317510",
+            "response_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7516625419",
+            "archive_runs_tree": "87984660aba2e3b9da2ea5ab66b09279d6657015",
+            "archive_runs_count": 475,
+            "archive_truncated": false,
+            "archive_matching_runs": [],
+            "full_request_readback": true,
+            "full_response_readback": true,
+            "source_blob": "86d87585f78d4ef1b072c6485a999608f9d9d8bc",
+            "executed_query_count": null
           },
+          "candidate_gate": "Original canonical module, all43 old query names in the original order, then new44th floor query.",
+          "receiver": "b70 contains MTJ44, but actual D PhysicalMeanPrice/template/first-partition chain remains strict. Propagate the same strong receipt through the original divided family; do not identify allocated and divided families or independent choose values.",
           "remaining": "Native gate and exact same-witness D consumption, then original global obligations.",
-          "publication_preflight_main": "f83b3984a1b8d3579d1f16aada57d2e782bd1b1e"
+          "publication_preflight_main": "f83b3984a1b8d3579d1f16aada57d2e782bd1b1e",
+          "publication_commit": "b714054b6aade11a9081d52cacad0700d8a5a68a",
+          "publication_full_owned_readback": true
+        },
+        "same_source_slow_history": {
+          "status": "EXISTING_D_CORE_REUSED; RECEIVER_CANDIDATES_SOURCE_REVIEWED_UNCOMPILED",
+          "canonical_mtj_ref": "b714054b6aade11a9081d52cacad0700d8a5a68a",
+          "mathematical_ref": "b70c9be24334e8bfa0d6352a18f2c07442f76c92",
+          "mathematical_ref_is_main": false,
+          "files": {
+            "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean": {
+              "blob": "d04cd98ad7b24e19fc9899786d9816b2e98bc5ee",
+              "chars": 741859,
+              "split_lines": 12740
+            },
+            "CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean": {
+              "blob": "f30f209481a211cdc67b630a03d94151156b6e3c",
+              "chars": 1153571,
+              "split_lines": 17600
+            },
+            "CriticalEmbedding/Coefficients/NativePurchasedShapeHistory.lean": {
+              "blob": "47c778c13fc13f691af8c749b92f8c9e44cf1d8d",
+              "chars": 631586,
+              "split_lines": 10838
+            }
+          },
+          "reuse": [
+            "Actual once-selected on-flight R/E0,PhysicalBumps,all-order amplitude fee,pointwise physicalMaterialOverlap.",
+            "Actual ReachedGaussianPartition.paid_shared_source_jets11167-11265 supplies both target and named density at depth-k. No duplicate history declaration prepared.",
+            "B05 7512926349 slow argument with denominator128 matching the actual t/128 bump scale.",
+            "Same positive rate retained from anchors.PrepaidGaussianBounds; actual original productMassFee_one and unnormalized laws."
+          ],
+          "receipt_requirements": [
+            "depth<=the same first raw/joint J; nominal J+513 alone is insufficient.",
+            "Early MTJ demand purchase at actualdepth and originalblock grade.",
+            "Original finiteExitCap buffer, ell<=smoothingWidth, ell<=bumpWidth and ell<=2t.",
+            "Same selectedC and original densityRead_spec, same-label floor1 transferred through the divided identities."
+          ],
+          "slow_scale": "gain=min(e/2,min(beta+eta,physicalFeedbackMargin));u=h^(e/2-gain);ell=u/128<=min(t/128,smoothingWidth,1). d^k/ell^k<=128^k*h^(gain*k). Physical d,field,R/E0 unchanged.",
+          "scalar_majorant": "materialFeedbackPrice(C,k)<=max(1,norm C)*materialFeedbackPrice(1,k); numerical only. For a fixed legitimate early C the original table can be used directly.",
+          "observation_scale": "Changing weighted observation derivatives from ell to d requires the additional128^s; do not infer d<=ell for free.",
+          "positive_tail": "Use actual named density price, pre-buy fixedSourceThreshold(sum B)gain(1/2), then same floor1 yields actualStrength>=1/2 for both bands. No extra response norm or angular mass.",
+          "current_floor_boundary": "MTJ44 is present, but b70 Measured14161 calls weak method,PhysicalMeanPrice10252 and Election12622 stillstrict. Same strong receipt must traverse original consumer chain; different choose values and allocated/divided families must not be conflated.",
+          "definite_source_fix": {
+            "path": "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean",
+            "line": 9675,
+            "old": ".same i z hz",
+            "proposed": ".same i hz",
+            "basis": "same4244:Set.EqOn with implicitpoint; existing4285/4300/4589 use membership only.",
+            "native_result": null
+          },
+          "purchase_orders": {
+            "rectangular": "depth=m+p+q+5 sufficient",
+            "triangular": "depth=m+Q+5 sufficient",
+            "gaussian_auxiliary": "Keep physicalm/par/returns; ask originalGaussian source withmBuy=m+Q+2, giving JBuy=base(m)+Q+5. native_quartic_moment_orders pays514 overhead.",
+            "remaining": "Actual initial installed correction/order and entry must be purchased before sameh0. Do not forceQ<=returns or upgrade an already installed low-order state.",
+            "paper": "60a95780c6dbbfca98a43b67b6837965cf17ff1d:3195-3249"
+          },
+          "first_entrance_remaining": "A held-dependent gamma cannot be inserted retrospectively into the first PDE budget. Current same weak-E/original-ground lower-bound supplier remains OPEN.",
+          "candidates": [
+            {
+              "title": "Original slow estimate scale",
+              "key": "tb09_slow128_candidate",
+              "lines": 59,
+              "chars": 3105,
+              "status": "SOURCE_REVIEWED_UNCOMPILED_RECEIVER_FRAGMENT"
+            },
+            {
+              "title": "Original per-label source receipts",
+              "key": "tb09_slow_original_receipt_consumer",
+              "lines": 32,
+              "chars": 2061,
+              "status": "SOURCE_REVIEWED_UNCOMPILED_RECEIVER_FRAGMENT"
+            },
+            {
+              "title": "Demand price before the state",
+              "key": "tb09_slow_initial_purchase",
+              "lines": 3,
+              "chars": 230,
+              "status": "SOURCE_REVIEWED_UNCOMPILED_RECEIVER_FRAGMENT"
+            },
+            {
+              "title": "Actual demand and existing shared-history consumer",
+              "key": "tb09_slow_initial_after_state",
+              "lines": 32,
+              "chars": 2108,
+              "status": "SOURCE_REVIEWED_UNCOMPILED_RECEIVER_FRAGMENT"
+            },
+            {
+              "title": "Uniform scalar majorant of the same numerical table",
+              "key": "tb09_slow_scalar_actual_candidate",
+              "lines": 66,
+              "chars": 4181,
+              "status": "SOURCE_REVIEWED_UNCOMPILED_RECEIVER_FRAGMENT"
+            },
+            {
+              "title": "Restoring the original physical width powers",
+              "key": "tb09_slow_physical_transfer_candidate",
+              "lines": 17,
+              "chars": 1038,
+              "status": "SOURCE_REVIEWED_UNCOMPILED_RECEIVER_FRAGMENT"
+            },
+            {
+              "title": "Direct finite density tail",
+              "key": "tb09_slow_direct_positive_tail_candidate",
+              "lines": 29,
+              "chars": 1657,
+              "status": "SOURCE_REVIEWED_UNCOMPILED_RECEIVER_FRAGMENT"
+            },
+            {
+              "title": "Original uncut width-zero coefficient consumer",
+              "key": "tb09_slow_uncut_consumer",
+              "lines": 12,
+              "chars": 783,
+              "status": "SOURCE_REVIEWED_UNCOMPILED_RECEIVER_FRAGMENT"
+            }
+          ],
+          "archive": "CriticalEmbedding/ThirdBatch09/README.md#same-source-slow-scale-history-and-44-name-service-result",
+          "no_new_files": true,
+          "no_new_nodes": true,
+          "no_new_native_request": true,
+          "no_acceptance_added": true
         }
       }
     }
@@ -12685,22 +12855,22 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "Canonical MTJ now has44 exports: owner-requested unit-floor template interface added, original43 public heads unchanged. All44 remain UNVERIFIED; earlier22 accepted frozen. New source awaits actual44-name native gate. Last MTJ43 request7513865646->SERVICE ERROR7514587766 has no normal lake/query result; execution UNKNOWN. Last actual own Lean7508189717->FAIL7508816366 at5deb4744 remains lake91.88s/1,total124s,0/43 executed queries. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+      "status": "Canonical MTJ44 at b714054b6aade11a9081d52cacad0700d8a5a68a is UNVERIFIED. Request7516317510->SERVICE ERROR7516625419: lean-builder-2 outer exit1/TimeoutExpired, timeout720, no normal lake/query receipt; execution UNKNOWN,0 accepted query outputs. Archive b29542/runs475 has no request run; no unchanged-source retry. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. Earlier22 accepted and30 nodes unchanged. D b70 actual shared-history core reused; ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
-      "latest_native_request": 7513865646,
-      "latest_native_response": 7514587766,
-      "latest_source_commit": "707afe199dbc1cda49e74f5723f4dd21e5396f36",
-      "latest_terminal_request": 7513865646,
+      "latest_native_request": 7516317510,
+      "latest_native_response": 7516625419,
+      "latest_source_commit": "b714054b6aade11a9081d52cacad0700d8a5a68a",
+      "latest_terminal_request": 7516317510,
       "latest_terminal_receipt": null,
-      "latest_service_terminal_request": 7513865646,
-      "latest_service_terminal_response": 7514587766,
+      "latest_service_terminal_request": 7516317510,
+      "latest_service_terminal_response": 7516625419,
       "latest_lean_terminal_request": 7508189717,
       "latest_lean_terminal_response": 7508816366,
       "latest_pending_request": null,
-      "latest_canonical_source_review": "e52fb570940e84bcacf7db0a91ef9f910d0d4fc2",
-      "latest_mathematical_draft_review": "b7905f9fff465692dbc8d69067267a277eacae82",
+      "latest_canonical_source_review": "b714054b6aade11a9081d52cacad0700d8a5a68a",
+      "latest_mathematical_draft_review": "b70c9be24334e8bfa0d6352a18f2c07442f76c92",
       "mathematical_draft_is_main": false,
       "current_public_exports": 44,
       "new_owner_requested_export": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor"
