@@ -12,6 +12,12 @@ open scoped ContDiff Topology BigOperators
 namespace CriticalEmbedding.Convergence
 open Correction.Phase1 Installation Smoothing
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2100) packetTransitionFormSeminorm
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] : SeminormedAddCommGroup (ChartForm V) :=
+  inferInstanceAs (SeminormedAddCommGroup (V →L[ℝ] (V →L[ℝ] ℝ)))
+
 variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
@@ -178,11 +184,16 @@ theorem quarticPacketComponent_chart_transition (e d : OpenPartialHomeomorph M X
         H x u w := by
     have transport {y : M} (hy : y=x) (v₁ v₂ : TangentSpace IM y) :
         H y v₁ v₂ = H x (hy ▸ v₁) (hy ▸ v₂) := by subst y; rfl
-    change H (e.symm (e x)) (backwardChartFrame e (e x) _) (backwardChartFrame e (e x) _) = _
-    rw [transport (e.left_inv hc), ← maximalChartFrame_symm_apply he hc, ← maximalChartFrame_symm_apply he hc]
-    change H x ((maximalChartFrame he hc).symm (maximalChartFrame he hc u))
-      ((maximalChartFrame he hc).symm (maximalChartFrame he hc w)) = _
-    simp only [ContinuousLinearEquiv.symm_apply_apply]
+    have hx : x ∈ e.source := hc
+    have slot (v : TangentSpace IM x) :
+        ((e.left_inv hx) ▸ backwardChartFrame e (e x) (forwardChartFrame e x v) : TangentSpace IM x) = v :=
+      (maximalChartFrame_symm_apply he hx (forwardChartFrame e x v)).symm.trans
+        ((maximalChartFrame he hx).symm_apply_apply v)
+    change H (e.symm (e x))
+      (backwardChartFrame e (e x) (forwardChartFrame e x u))
+      (backwardChartFrame e (e x) (forwardChartFrame e x w)) = H x u w
+    exact (transport (e.left_inv hx) _ _).trans
+      (congrArg₂ (fun v t : TangentSpace IM x => H x v t) (slot u) (slot w))
   rw [← maximalChartTransition_apply he hd hz hc a, ← maximalChartTransition_apply he hd hz hc b]
   exact (self (backwardChartFrame d z a) (backwardChartFrame d z b)).symm
 
@@ -197,10 +208,10 @@ theorem packet_demodulation_chart_transition (e d : OpenPartialHomeomorph M X)
     let J := fderiv ℝ R z
     let γ := fun (c : OpenPartialHomeomorph M X) (x u v : X) (W : M → Y) (t : ℝ) ↦
       quarticPacketComponent c u v (inducedMetric (I := IM) (fun y ↦ F y + t • W y)) x
-    (∀ u v, (carrier (R z))⁻¹ * ((deriv (γ e (R z) u v WR) 0 : ℂ) +
-      Complex.I * (deriv (γ e (R z) u v WI) 0 : ℂ)) =
+    (∀ u v, (carrier (R z))⁻¹ * (Complex.ofReal (deriv (γ e (R z) u v WR : ℝ → ℝ) (0 : ℝ)) +
+      Complex.I * Complex.ofReal (deriv (γ e (R z) u v WI : ℝ → ℝ) (0 : ℝ))) =
       (σ : ℂ) * (principal (R z) u v + (w : ℂ) * transport (R z) u v)) →
-    (carrier (R z))⁻¹ * ((deriv (γ d z a b WR) 0 : ℂ) + Complex.I * (deriv (γ d z a b WI) 0 : ℂ)) =
+    (carrier (R z))⁻¹ * (Complex.ofReal (deriv (γ d z a b WR : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ d z a b WI : ℝ → ℝ) (0 : ℝ))) =
       (σ : ℂ) * (principal (R z) (J a) (J b) + (w : ℂ) * transport (R z) (J a) (J b)) := by
   intro R J γ source
   have path (W : M → Y) : γ d z a b W = γ e (R z) (J a) (J b) W := by
@@ -262,7 +273,8 @@ theorem packetTransport_chart_jet {Ω U : Set X} (hΩ : IsOpen Ω) (hU : IsOpen 
       dsimp only [J]
       rw [norm_iteratedFDeriv_fderiv]
       exact transition _ (by omega) (by omega)
-    exact (mul_le_mul (mul_le_mul_of_nonneg_left (compose q (hqi.trans hi)) (by positivity))
+    exact (mul_le_mul (mul_le_mul_of_nonneg_left (compose q (hqi.trans hi))
+      (show (0 : ℝ) ≤ (i.choose q : ℝ) by positivity))
       jac (norm_nonneg _) (by positivity)).trans_eq (by ring)
   have full : ‖iteratedFDeriv ℝ k B z‖ ≤ packetTransportPrice T k * P := by
     apply (bilinearPullback_jet_le hU hz (hG.comp hR maps) regJ k).trans
@@ -275,7 +287,8 @@ theorem packetTransport_chart_jet {Ω U : Set X} (hΩ : IsOpen Ω) (hU : IsOpen 
       dsimp only [J]
       rw [norm_iteratedFDeriv_fderiv]
       exact transition _ (by omega) (by omega)
-    exact (mul_le_mul (mul_le_mul_of_nonneg_left (innerBound i hik) (by positivity))
+    exact (mul_le_mul (mul_le_mul_of_nonneg_left (innerBound i hik)
+      (show (0 : ℝ) ≤ (k.choose i : ℝ) by positivity))
       jac (norm_nonneg _) (by positivity)).trans_eq (by ring)
   have atB : ContDiffAt ℝ k B z := (regB.contDiffAt (hU.mem_nhds hz)).of_le (by simp)
   have slot := bilinear_coefficient_jet_norm_le atB a b
@@ -301,7 +314,7 @@ structure QuarticSourceMode (e : OpenPartialHomeomorph M X) (Ω : Set X)
   metric : ∀ y ∈ Ω, ∀ u t,
     let γ := fun (W : M → Y) (r : ℝ) ↦
       quarticPacketComponent e u t (inducedMetric (I := IM) (fun x ↦ F x + r • W x)) y
-    (carrier y)⁻¹ * ((deriv (γ V.realField) 0 : ℂ) + Complex.I * (deriv (γ V.imagField) 0 : ℂ)) =
+    (carrier y)⁻¹ * (Complex.ofReal (deriv (γ V.realField : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ V.imagField : ℝ → ℝ) (0 : ℝ))) =
       (σ : ℂ) * (principal y u t + (w : ℂ) * transport y u t)
 
 /-- Bilinear form of the coordinate Levi-Civita transport of the actual
@@ -339,7 +352,7 @@ def QuarticSourceMode.of_leviCivita (e : OpenPartialHomeomorph M X) (Ω : Set X)
     (∀ y ∈ Ω, ∀ u t,
       let γ := fun (W : M → Y) (r : ℝ) ↦
         quarticPacketComponent e u t (inducedMetric (I := IM) (fun x ↦ F x + r • W x)) y
-      (carrier y)⁻¹ * ((deriv (γ V.realField) 0 : ℂ) + Complex.I * (deriv (γ V.imagField) 0 : ℂ)) =
+      (carrier y)⁻¹ * (Complex.ofReal (deriv (γ V.realField : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ V.imagField : ℝ → ℝ) (0 : ℝ))) =
         (σ : ℂ) * (principal y u t + (w : ℂ) * tr y u t)) →
     QuarticSourceMode e Ω F V σ w := by
   intro G LR LI tr smooth nonzero metric

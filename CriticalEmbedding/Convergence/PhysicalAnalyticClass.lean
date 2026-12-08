@@ -136,7 +136,7 @@ theorem exists_prepaid_physicalAnalyticClass (A : BufferedScalarAtlas ι n M)
   refine ⟨referenceMetric,analytic,fun r ↦ ⟨(payment r).1,(payment r).2.trans (min_le_left _ _)⟩,
     same,threshold.trans sameInitial,height.trans sameInitial,?_,?_⟩
   · exact physical_first_entrance_at_coefficient_cap A B initial analytic ρ hρ hi same c s hs g F μ entrance
-  · intro r p standard entry low width σ current D pair
+  · intro r p standard entry low
     have ha (k : ℕ) : 0 < analytic k := (payment k).1
     have capped : p.amplitude ≤ ellipticCap :=
       ((entry.trans (physicalUniformThreshold_spec A B analytic ρ hρ ha r).2.2.1).trans (payment r).2).trans

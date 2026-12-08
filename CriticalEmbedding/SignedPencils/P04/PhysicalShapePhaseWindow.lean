@@ -250,8 +250,11 @@ private theorem two_endpoint_phase_ball {J : Type*} [PseudoMetricSpace J]
     (holds : ∀ i, ∀ᶠ z in 𝓝 o,F i (endpointRatioRegion i q η) z) :
     ∃ ε>0,∀ z∈Metric.ball o ε,
       F 0 (Iio (quadraticSurd q-η)) z ∧ F 1 (Ioi (quadraticSurd q+η)) z := by
+  have region₀ : endpointRatioRegion (0 : Fin 2) q η = Iio (quadraticSurd q-η) := by
+    unfold endpointRatioRegion
+    exact if_pos rfl
   have h₀ : ∀ᶠ z in 𝓝 o,F 0 (Iio (quadraticSurd q-η)) z := by
-    simpa only [endpointRatioRegion,if_pos rfl] using holds 0
+    simpa only [region₀] using holds 0
   have h₁ : ∀ᶠ z in 𝓝 o,F 1 (Ioi (quadraticSurd q+η)) z := by
     simpa only [endpointRatioRegion,if_neg (show (1:Fin 2) ≠ 0 by decide)] using holds 1
   obtain ⟨ε,pos,sub⟩ := Metric.mem_nhds_iff.mp (h₀.and h₁)

@@ -252,7 +252,7 @@ end Reading
 section FourPart
 open TerminalMetricBudget.InstalledPacket
 variable {Ord Res Ax Mode Site Reg Donor Copy : Type*} [Fintype Reg] [Fintype Donor] [Fintype Copy]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
+variable {W : CriticalEmbedding.E n → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 /-- Material phase data used before choosing any held strength. -/
@@ -397,7 +397,7 @@ theorem nativeInstallationStage_pairing (g : Reference.Draft.Metric n M)
 section Entrance
 open TerminalMetricBudget.InstalledPacket
 variable {Ord Res Ax Mode Site Reg Donor Copy : Type*} [Fintype Reg] [Fintype Donor] [Fintype Copy]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
+variable {W : CriticalEmbedding.E n → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 variable [Fintype ι] [Fintype L]
 

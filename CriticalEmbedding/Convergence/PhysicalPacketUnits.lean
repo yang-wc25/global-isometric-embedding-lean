@@ -100,13 +100,7 @@ def QuarticModeGerm.reference_rescale {V : QuarticModeField n M} {F : M → Y}
   rw [quartic_path_deriv_reference_smul F V.realField hF V.realSmooth a e v w y,
     quartic_path_deriv_reference_smul F V.imagField hF hI a e v w y]
   push_cast
-  calc
-    _ = (a : ℂ) * ((carrier y)⁻¹ *
-        ((deriv (fun t : ℝ ↦ quarticPacketComponent e v w
-          (inducedMetric (I := IM) (fun x ↦ F x + t • V.realField x)) y) 0 : ℂ) +
-        Complex.I * (deriv (fun t : ℝ ↦ quarticPacketComponent e v w
-          (inducedMetric (I := IM) (fun x ↦ F x + t • V.imagField x)) y) 0 : ℂ))) := by ring
-    _ = _ := by rw [source]; ring
+  linear_combination (a : ℂ) * source
 
 /-- The fields returned by the actual global carrier producer are smooth
 in both components. Their native packet budget is independent of which

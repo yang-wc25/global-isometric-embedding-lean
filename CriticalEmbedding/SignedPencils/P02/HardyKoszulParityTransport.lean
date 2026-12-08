@@ -21,7 +21,9 @@ def hardyFaceDiagonal {m : ℕ} (T : sphereHardySpace m →L[ℂ] sphereHardySpa
 @[simp] theorem hardyFaceDiagonal_apply {m : ℕ} (T : sphereHardySpace m →L[ℂ] sphereHardySpace m)
     (x : HardyExteriorHilbert m) (s : KoszulFaces (Fin m)) :
     hardyFaceDiagonal T x s = (koszulFaceParity s : ℂ) • T (x s) := by
-  simp [hardyFaceDiagonal,matrixAmplification_apply,Matrix.diagonal_apply]
+  classical
+  simp only [hardyFaceDiagonal,matrixAmplification_apply,Matrix.diagonal_apply]
+  rw [Finset.sum_eq_single s (fun t _ ht => by simp [Ne.symm ht]) (by simp)] <;> simp
 
 abbrev hardyGeometricParity (m : ℕ) := hardyFaceDiagonal (1 : sphereHardySpace m →L[ℂ] sphereHardySpace m)
 abbrev hardyGeometricAntipodal (m : ℕ) := hardyFaceDiagonal (hardyAntipodal m)
@@ -51,8 +53,8 @@ private theorem blockParity_unit {m : ℕ} (k : KoszulMultidegreeIndex m) :
   obtain ⟨γ,s⟩ := k
   apply lp.ext
   funext η
-  change koszulBlockParity (lp.single 2 γ (EuclideanSpace.single s 1) η) =
-    (koszulFaceParity s : ℂ) • lp.single 2 γ (EuclideanSpace.single s 1) η
+  change koszulBlockParity (lp.single (E := KoszulBlock (m := m)) 2 γ (EuclideanSpace.single s (1 : ℂ)) η) =
+    (koszulFaceParity s : ℂ) • lp.single (E := KoszulBlock (m := m)) 2 γ (EuclideanSpace.single s (1 : ℂ)) η
   by_cases h : η = γ
   · subst η
     rw [lp.single_apply_self]
@@ -61,19 +63,19 @@ private theorem blockParity_unit {m : ℕ} (k : KoszulMultidegreeIndex m) :
     change (koszulFaceParity t : ℂ) * EuclideanSpace.single s (1 : ℂ) t =
       (koszulFaceParity s : ℂ) * EuclideanSpace.single s (1 : ℂ) t
     by_cases ht : t = s <;> simp [PiLp.single_apply,ht]
-  · rw [lp.single_apply_ne _ _ _ h,map_zero,smul_zero]
+  · rw [lp.single_apply_ne (E := KoszulBlock (m := m)) 2 γ (EuclideanSpace.single s (1 : ℂ)) h,map_zero,smul_zero]
 
 private theorem blockAntipodal_unit {m : ℕ} (k : KoszulMultidegreeIndex m) :
     hardyKoszulAntipodal m (koszulBlockUnit k) = ((-1 : ℂ)^(∑ i, k.1 i)) • koszulBlockUnit k := by
   obtain ⟨γ,s⟩ := k
   apply lp.ext
   funext η
-  change ((-1 : ℂ)^(∑ i, η i)) • lp.single 2 γ (EuclideanSpace.single s 1) η =
-    ((-1 : ℂ)^(∑ i, γ i)) • lp.single 2 γ (EuclideanSpace.single s 1) η
+  change ((-1 : ℂ)^(∑ i, η i)) • lp.single (E := KoszulBlock (m := m)) 2 γ (EuclideanSpace.single s (1 : ℂ)) η =
+    ((-1 : ℂ)^(∑ i, γ i)) • lp.single (E := KoszulBlock (m := m)) 2 γ (EuclideanSpace.single s (1 : ℂ)) η
   by_cases h : η = γ
   · subst η
     rfl
-  · simp [lp.single_apply_ne _ _ _ h]
+  · simp [lp.single_apply_ne (E := KoszulBlock (m := m)) 2 γ (EuclideanSpace.single s (1 : ℂ)) h]
 
 private theorem geometricDiagonal_unit {m : ℕ} (hm : 0 < m) (k : HardyExteriorIndex m)
     (T : sphereHardySpace m →L[ℂ] sphereHardySpace m) (c : ℂ)
@@ -126,7 +128,7 @@ theorem hardyKoszulCoordinates_antipodal {m : ℕ} (hm : 0 < m) (x : HardyExteri
       hardyKoszulCoordinates hm (hardyFaceDiagonal _ (hardyExteriorMonomial hm k))
     rw [hardyKoszulCoordinates_monomial,blockAntipodal_unit,geometricDiagonal_unit hm k _ _
       (hardyAntipodal_monomialBasis hm k.2),map_smul,hardyKoszulCoordinates_monomial,koszulFaceParity_pow]
-    change ((-1 : ℂ)^(∑ i, k.2 i + (if k.1 i then 1 else 0))) • _ = _
+    change ((-1 : ℂ)^(∑ i, (k.2 i + (if k.1 i then 1 else 0)))) • _ = _
     rw [Finset.sum_add_distrib,pow_add,mul_comm]
   exact DFunLike.congr_fun he x
 

@@ -141,8 +141,13 @@ theorem exists_fixed_scale_quartic_endpoint (g auxiliary : MetricData)
   have height₀ : Reference.Draft.heightMargins
       (fun x ↦ P (installedPosition Fstar ((s : ℝ) • start.position) μ x))
       (fun x y ↦ (riemannianEDist IM x y).toReal) cb db := by
-    simpa only [start, PhysicalIterationState.first, smul_zero, installedPosition, add_zero,
-      Function.comp] using height
+    have projected : (fun x : M ↦ P (installedPosition Fstar ((s : ℝ) • start.position) μ x)) =
+        (P : V → CriticalEmbedding.E a) ∘ Fstar := by
+      funext x
+      simp only [start, PhysicalIterationState.first, Pi.smul_apply, Pi.zero_apply,
+        smul_zero, installedPosition, add_zero, Function.comp_apply]
+    rw [projected]
+    exact height
   obtain ⟨H, hw⟩ := use B State (A.JetSpace c s 0 3 V) ρ hρ hreserve D α β
     (fun r ↦ (physicalUniformThreshold_spec A b analytic ρ hρ hα r).1) hβ₀ hβ c s hs μ hμ hμ₁
     start standard hpos hsmall hentry href continuation Fstar (fun p ↦ (s : ℝ) • p.position)
@@ -299,7 +304,13 @@ theorem installedQuarticEndpoint_of_fixed_scale (g auxiliary : MetricData)
     have sameMap : installedPosition (T.F T.m) (fun _ ↦ 0) ((T.s : ℝ) * T.μ) = T.F T.m := by
       funext x
       simp [installedPosition]
-    simpa only [sameMap, Function.comp] using terminalHeight
+    have projected :
+        (fun x : M ↦ P (installedPosition (T.F T.m) (fun _ ↦ 0) ((T.s : ℝ) * T.μ) x)) =
+          (P : V → CriticalEmbedding.E a) ∘ T.F T.m := by
+      funext x
+      exact congrArg P (congrFun sameMap x)
+    rw [← projected]
+    exact terminalHeight
   refine ⟨I, stages, same, increments, ?_⟩
   exact use ρ hρ hreserve analytic β hα hβ₀ hβ (T.F T.m) smooth T.c T.s
     T.scale_le_one T.μ T.μ_pos T.μ_le_one h seed.1 seed.2.1 entrance.1 seed.2.2 packets terminal
@@ -356,7 +367,7 @@ theorem installedQuarticSeries_of_run (A : BufferedScalarAtlas ι n M) (B : Phys
   · have pointSum_eq (N : ℕ) : Fstar x + ∑ j ∈ Finset.range N, U j =
         installedPosition Fstar ((s : ℝ) • (H.state N).position) μ x := by
       change Fstar x + ∑ j ∈ Finset.range N, σ • ((H.state (j + 1)).position x - (H.state j).position x) = _
-      rw [← Finset.smul_sum, Finset.sum_range_sub, H.initial]
+      rw [← Finset.smul_sum, Finset.sum_range_sub (fun j : ℕ ↦ (H.state j).position x) N, H.initial]
       simp only [PhysicalIterationState.first, Pi.zero_apply, sub_zero, installedPosition, Pi.add_apply,
         Pi.smul_apply, smul_smul, mul_comm μ (s : ℝ), σ]
     exact (summable.hasSum.tendsto_sum_nat.const_add (Fstar x)).congr'

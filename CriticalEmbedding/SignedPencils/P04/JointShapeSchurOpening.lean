@@ -182,7 +182,11 @@ private theorem opening_section_germs
   have hs : ∀ᶠ z in 𝓝 o, ContDiffAt ℝ ∞ ξ z ∧ ContDiffAt ℝ ∞ A z ∧ ContDiffAt ℝ ∞ τ z := by
     filter_upwards [hp,hshape] with z h hz
     have hξ : ContDiffAt ℝ ∞ ξ z := contDiffAt_const.add (D.contDiff.contDiffAt.comp z (h.1.comp z hw.contDiffAt))
-    exact ⟨hξ,(shapeTrivializedPencil_smooth j C₀ (C z) hz _).comp z (hCs.contDiffAt.prodMk hξ),
+    have hA : ContDiffAt ℝ ∞ A z := ContDiffAt.comp
+      (f:=fun t : OpeningDomain S N => (C t,ξ t))
+      (g:=fun t : (S→L[ℝ] N) × StrongDual ℝ V => shapeTrivializedPencil j C₀ t.1 t.2) z
+      (shapeTrivializedPencil_smooth j C₀ (C z) hz (ξ z)) (hCs.contDiffAt.prodMk hξ)
+    exact ⟨hξ,hA,
       ((schur_graphs_smooth_at_pivot C₀ (C z) hz).1.comp z hCs.contDiffAt).clm_apply contDiffAt_const⟩
   have hlim : Tendsto (fun z => (C z,ξ z)) (𝓝 o) (𝓝 (C₀,u)) := by
     simpa only [o,C,hξ₀] using ((hCs.continuous.continuousAt (x:=o)).prodMk hs.self_of_nhds.1.continuousAt).tendsto
@@ -193,7 +197,7 @@ private theorem opening_section_germs
       hs.self_of_nhds.1.continuousAt).clm_apply hs.self_of_nhds.1.continuousAt).clm_apply
       hs.self_of_nhds.2.2.continuousAt)
   have hsg := hpos.eventually (isOpen_Ioi.mem_nhds (show 0 < sign * mixedStressCovector j
-    (ξ o) (ξ o) (τ o) by simpa only [o,hξ₀,τ,C,openedKernelGraph_self] using hsign))
+    (ξ o) (ξ o) (τ o) by simpa only [o,hξ₀,τ,C,openedKernelGraph_self,mixedStressPencil_apply,mixedStressCovector_apply] using hsign))
   refine ⟨fun t => ⟨hξ₀ t,hA₀ t⟩,?_⟩
   filter_upwards [hs,hp,hshape,hpiv,hsg,hsurj,hang] with z hz he hc hb hg ho ha
   exact ⟨ho,hz.1,hz.2.1,hc,hb,he.2,hg,ha⟩
@@ -235,6 +239,45 @@ private theorem material_stress_coordinate_inverse {H κ : Type*} [NormedAddComm
       L.orthogonalProjectionOnto) = (materialStressCoordinates target a : H) := by
   exact (congrArg (InnerProductSpace.toDual ℝ H).symm (materialStressCoordinates_as_row L target a).symm).trans
     ((InnerProductSpace.toDual ℝ H).symm_apply_apply _)
+
+private theorem opening_center_stress_pair {H κ : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [Fintype κ] [DecidableEq κ]
+    (L : Submodule ℝ H) (target : Basis κ ℝ L) (a c₀ c₁ : κ→ℝ) (t : ℝ) (i : Fin 2) :
+    let e := materialStressCoordinates target
+    let row := fun x : κ→ℝ => (target.dualBasis.equivFun.symm x).toContinuousLinearMap.comp
+      L.orthogonalProjectionOnto
+    ((![e a,e c₀+t • e c₁] i : L) : H)=
+      (InnerProductSpace.toDual ℝ H).symm (![row a,row (c₀+t • c₁)] i) := by
+  intro e row
+  fin_cases i
+  · exact (material_stress_coordinate_inverse L target a).symm
+  · change ((e c₀ + t • e c₁ : L) : H)=(InnerProductSpace.toDual ℝ H).symm (row (c₀+t • c₁))
+    rw [←map_smul e,←map_add e]
+    exact (material_stress_coordinate_inverse L target (c₀+t • c₁)).symm
+
+private theorem opening_physical_nulls (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (C₀ C : S→L[ℝ] N) (hC : Function.Surjective C₀) (hp : (rankQBlockA C₀ C).IsInvertible)
+    (ξ : StrongDual ℝ V) (r : Fin 2→StrongDual ℝ V) (q : Fin 2→C₀.ker) (s : ℝ)
+    (right : ∀ i,r i∈(shapeTrivializedPencil j C₀ C ξ).ker)
+    (left : ∀ i β,⟪q i,shapeTrivializedPencil j C₀ C ξ β⟫_ℝ=0)
+    (corank : s≠0 → finrank ℝ (shapeTrivializedPencil j C₀ C ξ).ker=2) :
+    (∀ i,mixedStressPencil j C ξ (r i)=0) ∧
+    (∀ i,rankQKernelGraph C₀ C (q i)∈C.ker ∧
+      ∀ β,mixedStressCovector j ξ β (rankQKernelGraph C₀ C (q i))=0) ∧
+    (s≠0 → finrank ℝ (mixedStressPencil j C ξ).ker=2) := by
+  have kernels := shapeTrivializedPencil_ker j C₀ C hC hp ξ
+  have image := shape_kernel_graph_range C₀ C hC hp
+  refine ⟨?_,?_,?_⟩
+  · intro i
+    change r i∈(mixedStressPencil j C ξ).ker
+    rw [←kernels]
+    exact right i
+  · intro i
+    refine ⟨image ▸ ⟨q i,rfl⟩,?_⟩
+    intro β
+    rw [←shapeTrivializedPencil_read,real_inner_comm]
+    exact left i β
+  · rwa [←kernels]
 
 /-- All shapes and times use one angular section. The ambient stress vectors
 land in the actual shape kernel along the entire graph. At zero opening and
@@ -299,15 +342,10 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
   have htime := (continuous_snd.continuousAt (x := o)).tendsto.eventually hkerZ
   refine ⟨p,r,Q,fun t => ⟨hξ₀ t,funext fun i => by simp only [r,hA₀,openedKernelGraph_self]⟩,?_,?_⟩
   · intro t i
-    fin_cases i
-    · simpa only [Q,q,C,hA₀,v,Matrix.cons_val_zero,openedKernelGraph_self,schurCokernelGraph_self] using
-        (congrArg (fun k : C₀.ker => (k:S)) (material_stress_coordinate_inverse B.rangeᗮ target a)).symm
-    · simpa only [Q,q,C,hA₀,v,Matrix.cons_val_one,Matrix.cons_val_zero,openedKernelGraph_self,
-        schurCokernelGraph_self,map_add,map_smul] using
-        (congrArg (fun k : C₀.ker => (k:S)) (material_stress_coordinate_inverse B.rangeᗮ target (c₀+t • c₁))).symm
+    have read := congrArg (fun k : C₀.ker => (k:S)) (opening_center_stress_pair B.rangeᗮ target a c₀ c₁ t i)
+    simpa only [Q,q,C,hA₀,openedKernelGraph_self,schurCokernelGraph_self] using read
   · filter_upwards [germ,htime] with z hlocal hK
     obtain ⟨honto,hξ,hA,hshape,hpi,hSch,hsg,hang⟩ := hlocal
-    have hk := shapeTrivializedPencil_ker j C₀ (C z) hC hshape (ξ z)
     have him := shape_kernel_graph_range C₀ (C z) hC hshape
     have hv (i : Fin 2) : ContDiff ℝ ∞ (fun z => v z i) := by
       fin_cases i
@@ -320,20 +358,11 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
       · exact (hlZ z.2 k).1
       · exact (hlZ z.2 k).2
     have nulls := opening_graph_nulls B (A z) hpi b hb (v z) (Z z.2) z.1.2 hSch (hrZ z.2) hl hK
-    refine ⟨honto,hξ,fun i => (hqr i).1,fun i => ((schur_graphs_smooth_at_pivot C₀ (C z) hshape).1.comp
-      z hCs.contDiffAt).clm_apply (hqr i).2,him,him ▸ ⟨σ,rfl⟩,hsg,?_,?_,?_,hang⟩
-    · intro i
-      change r z i ∈ (mixedStressPencil j (C z) (ξ z)).ker
-      rw [← hk]
-      exact nulls.1 i
-    · intro i
-      refine ⟨him ▸ ⟨q z i,rfl⟩,?_⟩
-      intro β
-      change mixedStressCovector j (ξ z) β (rankQKernelGraph C₀ (C z) (q z i)) = 0
-      rw [← shapeTrivializedPencil_read,real_inner_comm]
-      exact nulls.2.1 i β
-    · rw [← hk]
-      exact nulls.2.2
+    have physical := opening_physical_nulls j C₀ (C z) hC hshape (ξ z) (r z) (q z) z.1.2
+      nulls.1 nulls.2.1 nulls.2.2
+    exact ⟨honto,hξ,fun i => (hqr i).1,fun i =>
+      ((schur_graphs_smooth_at_pivot C₀ (C z) hshape).1.comp z hCs.contDiffAt).clm_apply (hqr i).2,
+      him,him ▸ ⟨σ,rfl⟩,hsg,physical.1,physical.2.1,physical.2.2,hang⟩
 
 end CriticalEmbedding.SignedPencils.P04
 
