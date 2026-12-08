@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED; earlier22 accepted unchanged. Last actual own Lean7508189717→FAIL7508816366 at5deb4744:lake91.88s/1,total124s,0/43 actual queries. Own7509277062→service error7509819295 has no receipt/log/query. External D7510675630→7511453806 reports truncated TimeoutExpired on lake build, no receipt/full raw/query, not own acceptance or successful service recovery. No own pending/retry. Same original MTJ1 source-only work continues; exactTheorem1, unconditional PrescribedMetricTarget/full build OPEN.",
+  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED; earlier22 accepted frozen. Latest own7513865646 fixed707afe199dbc1cda49e74f5723f4dd21e5396f36 ended in SERVICE ERROR7514587766:worker lean-builder,outerexit1,TimeoutExpired public tail,no receipt/buildlog/normal lake exit/named query output. Original colab-builds b29542a7 full475-run tree has no own request archive. Lean/query execution UNKNOWN;no own pending or replacement request. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,total124s,0/43 executed queries. D e570 default-budget sparse split now main but7514191501->SERVICE ERROR7514624340 has no Lean result. ExactTheorem1,unconditional PrescribedMetricTarget/full build OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Renewed single own request7513865646 at fixed707afe199dbc1cda49e74f5723f4dd21e5396f36 is PENDING, same43 names/order and unchanged source, full body read back. Earlier own7509277062->SERVICE ERROR7509819295 remains historical; last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/exit1,total124s,0/43 executed post-build queries. Existing service resumed actual Lean:external7513311774->FAIL7513442474,fullb29542a7 receipt/raw,one lake277.51s/exit1,total310.32s,0/4 requested query runs. Earlier22 accepted frozen;ExactTheorem1/unconditional target/full build OPEN.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED; earlier22 accepted frozen. Latest own7513865646 fixed707afe199dbc1cda49e74f5723f4dd21e5396f36 ended in SERVICE ERROR7514587766:worker lean-builder,outerexit1,TimeoutExpired public tail,no receipt/buildlog/normal lake exit/named query output. Original colab-builds b29542a7 full475-run tree has no own request archive. Lean/query execution UNKNOWN;no own pending or replacement request. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,total124s,0/43 executed queries. D e570 default-budget sparse split now main but7514191501->SERVICE ERROR7514624340 has no Lean result. ExactTheorem1,unconditional PrescribedMetricTarget/full build OPEN.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -4826,6 +4826,106 @@
             "new_runtime": false,
             "root_full_comment_readback": true
           }
+        },
+        {
+          "request_comment": 7513865646,
+          "source_commit": "707afe199dbc1cda49e74f5723f4dd21e5396f36",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "requested_names": [
+            "CriticalEmbedding.Endpoint.NormalMeanChart.readGlobalMeanTensor_eq_fixedStressRead",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_forcingJet_of_chartTensor",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_originalTransferDemand",
+            "CriticalEmbedding.Endpoint.MaterialPrimaryTable.difference_zero_budget_of_chartTensor",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zero_difference_price_of_chartTensor",
+            "CriticalEmbedding.Endpoint.materialNormalSourcePrices_of_chartTensor",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanOffset",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanResponse",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference_zero_eq_affine",
+            "CriticalEmbedding.Endpoint.MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests",
+            "CriticalEmbedding.Endpoint.physicalMixedSite_demand_forcingJet_on_normalGrid",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.nativeColumn_contDiffOn_of_unitIntensity",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity",
+            "CriticalEmbedding.Endpoint.PhysicalMeanMenu.intensity_eq_in_coordinates",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.originalAngularProduct_columns",
+            "CriticalEmbedding.Endpoint.PhysicalMeanMenu.signed_iff_kernel_column",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.groundEnergy_pos_of_native_gram",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.primaryColumn_pos_of_native_gram",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_sliced_markedCellAngularField",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_growing_primary_of_sliced_marked_cell",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data",
+            "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_norm_bound",
+            "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_forcingJet_bound",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_grid_zeroMean_sources",
+            "CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound",
+            "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn",
+            "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_observer_active_reading",
+            "CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed",
+            "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets",
+            "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_active_grid",
+            "CriticalEmbedding.Endpoint.exists_early_grid_material_support_assignment",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sources",
+            "CriticalEmbedding.Endpoint.exists_physical_cover_grid_material_support_assignment",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_covered_placed_physical_grid_zeroMean_sources",
+            "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude"
+          ],
+          "status": "SERVICE ERROR; Lean status UNKNOWN",
+          "exit_code": null,
+          "axiom_query_executed": null,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
+          "exact_request_readback": true,
+          "request_physical_lines": 4,
+          "request_created_utc": "2026-12-08T10:22:22Z",
+          "response_comment": 7514587766,
+          "original_worker_pool_only": true,
+          "duplicate_pending_requests": 0,
+          "reason": "The previous own request had a terminal service error. An external complete native receipt proved service execution had resumed; fresh main, all owned source and the ordered43-name request were fully checked before the single request. No new own request follows this timeout.",
+          "compiled_input_expected": {
+            "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
+            "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7",
+            "characters": 268415,
+            "split_lines": 4687,
+            "bytes": 282902
+          },
+          "actual_compiled_input_receipt_available": false,
+          "service_terminal": {
+            "request": 7513865646,
+            "response": 7514587766,
+            "source_commit": "707afe199dbc1cda49e74f5723f4dd21e5396f36",
+            "created_utc": "2026-12-08T10:51:32Z",
+            "worker": "lean-builder",
+            "service_command_exit": 1,
+            "error": "Python subprocess TimeoutExpired; public stderr truncated inside remote_pool_runner invocation",
+            "timeout_argument_seconds": 720,
+            "observed_outer_timeout_seconds": null,
+            "receipt_available": false,
+            "raw_build_log_available": false,
+            "lean_exit": null,
+            "lean_execution_status": "UNKNOWN",
+            "axiom_query_execution_status": "UNKNOWN",
+            "actual_named_type_output_available": 0,
+            "actual_named_axiom_output_available": 0,
+            "root_full_comment_readback": true,
+            "root_readback_exact": true,
+            "independent_audit_full_comment_and_archive": true,
+            "archive_ref": "b29542a7156e7f984408b3ab8ae646361d831cae",
+            "archive_runs_tree": "87984660aba2e3b9da2ea5ab66b09279d6657015",
+            "archive_runs_count": 475,
+            "archive_truncated": false,
+            "own_request_archived": false,
+            "duplicate_retry": false,
+            "new_runtime": false
+          },
+          "acceptance_rule": "lake exit0 and all43 actually executed complete named types and standard axiom lists; metadata/source prints/error recovery do not qualify"
         }
       ],
       "consumer_handoffs": [
@@ -7728,7 +7828,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Renewed single own request7513865646 at fixed707afe199dbc1cda49e74f5723f4dd21e5396f36 is PENDING, same43 names/order and unchanged source, full body read back. Earlier own7509277062->SERVICE ERROR7509819295 remains historical; last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/exit1,total124s,0/43 executed post-build queries. Existing service resumed actual Lean:external7513311774->FAIL7513442474,fullb29542a7 receipt/raw,one lake277.51s/exit1,total310.32s,0/4 requested query runs. Earlier22 accepted frozen;ExactTheorem1/unconditional target/full build OPEN.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED; earlier22 accepted frozen. Latest own7513865646 fixed707afe199dbc1cda49e74f5723f4dd21e5396f36 ended in SERVICE ERROR7514587766:worker lean-builder,outerexit1,TimeoutExpired public tail,no receipt/buildlog/normal lake exit/named query output. Original colab-builds b29542a7 full475-run tree has no own request archive. Lean/query execution UNKNOWN;no own pending or replacement request. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,total124s,0/43 executed queries. D e570 default-budget sparse split now main but7514191501->SERVICE ERROR7514624340 has no Lean result. ExactTheorem1,unconditional PrescribedMetricTarget/full build OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -7762,7 +7862,7 @@
           }
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
-        "next_work": "Consume the one pending own43-name native gate and fix concrete current-core failures through the existing path owner. Reuse9757 implemented fixed-run full observer integral and same-history contributions; do not duplicate B05's recurrence. Within original MTJ node continue actual first-choice full Gaussian raw and canonical cutoff identities, common early damping/parameter prices, true weighted row/derivative/frame/reader/density budgets, same observation set and first-h gates. No new file/export/team/runtime,foreign write or replacement history.",
+        "next_work": "Continue original MTJ1 only: source-reviewed first-choice data through actual state/firstP, full joint Gaussian prices and genuine early suppliers; no duplicate native request after terminal service timeout. No new canonical file or44th export until core acceptance.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
         "latest_existing_repair": "The two bottom P02 modules retain the independently verified PASS7503845376. D100 preserves the five repaired modules' public declarations; D99's Quartic source makes six intended real-to-complex derivative casts explicit, so its mathematical interface is unchanged but its header text is not asserted byte-identical.",
         "p02_bottom_pair_verified": {
@@ -11334,8 +11434,8 @@
           "ordered_names_unchanged": true,
           "canonical_source_unchanged": true,
           "request_body_readback_exact": true,
-          "status": "PENDING",
-          "own_pending_count": 1,
+          "status": "SERVICE ERROR7514587766;Lean/query execution UNKNOWN",
+          "own_pending_count": 0,
           "recovery_evidence": {
             "request": 7513311774,
             "response": 7513442474,
@@ -11356,7 +11456,35 @@
             "status": "worker3 remote_pool_runner TimeoutExpired;no normal lake exit/full raw/query"
           },
           "duplicate_request_issued": false,
-          "acceptance_changed": false
+          "acceptance_changed": false,
+          "terminal": {
+            "request": 7513865646,
+            "response": 7514587766,
+            "source_commit": "707afe199dbc1cda49e74f5723f4dd21e5396f36",
+            "created_utc": "2026-12-08T10:51:32Z",
+            "worker": "lean-builder",
+            "service_command_exit": 1,
+            "error": "Python subprocess TimeoutExpired; public stderr truncated inside remote_pool_runner invocation",
+            "timeout_argument_seconds": 720,
+            "observed_outer_timeout_seconds": null,
+            "receipt_available": false,
+            "raw_build_log_available": false,
+            "lean_exit": null,
+            "lean_execution_status": "UNKNOWN",
+            "axiom_query_execution_status": "UNKNOWN",
+            "actual_named_type_output_available": 0,
+            "actual_named_axiom_output_available": 0,
+            "root_full_comment_readback": true,
+            "root_readback_exact": true,
+            "independent_audit_full_comment_and_archive": true,
+            "archive_ref": "b29542a7156e7f984408b3ab8ae646361d831cae",
+            "archive_runs_tree": "87984660aba2e3b9da2ea5ab66b09279d6657015",
+            "archive_runs_count": 475,
+            "archive_truncated": false,
+            "own_request_archived": false,
+            "duplicate_retry": false,
+            "new_runtime": false
+          }
         },
         "early_zero_tail_and_original_raw": {
           "status": "SOURCE_REVIEWED_UNCOMPILED;fixed9757 inventory and original-node candidate sources",
@@ -11486,6 +11614,445 @@
           "new_export_count": 0,
           "new_node_count": 0,
           "acceptance_changed": false
+        },
+        "first_source_and_full_joint_prices": {
+          "status": "SOURCE_REVIEWED_UNCOMPILED",
+          "source_commit": "e52fb570940e84bcacf7db0a91ef9f910d0d4fc2",
+          "source_parent": "707afe199dbc1cda49e74f5723f4dd21e5396f36",
+          "publication_preflight_main": "ae5eec4bb1b681eaf5b8f718f53210479b759f7f",
+          "root_complete_source_reads": [
+            {
+              "file": "CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean",
+              "characters": 771851,
+              "split_lines": 12028
+            },
+            {
+              "file": "CriticalEmbedding/Coefficients/NativePurchasedShapeHistory.lean",
+              "characters": 458999,
+              "split_lines": 7719
+            },
+            {
+              "file": "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean",
+              "characters": 511400,
+              "split_lines": 8908
+            }
+          ],
+          "existing_assets": [
+            "Election8609 original all-width cylinder and constant unit sheet density",
+            "Election8620 actual raw Hessian independent of width and same floor at every real width",
+            "Election8648 full-width fixed-run mixed jet prices",
+            "9757 original full-offset integration, all spatial jets, real Gram and masked history preserved"
+          ],
+          "proof_candidates": [
+            {
+              "name": "actual_box_components",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 8625,
+              "split_lines": 149,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "source_ref": "e52fb570940e84bcacf7db0a91ef9f910d0d4fc2",
+                "checks": [
+                  "same complete choose tree in head and proof",
+                  "subst stressEq preserves N and proof irrelevance",
+                  "right/Hessian original definitions reduce to same cell",
+                  "old public header and original Haar/integral/sign outputs preserved",
+                  "root capture corrected extraneous t only; final 8625 chars"
+                ],
+                "boundary": "Identity is relative to this exact ActualNormalBox.choose; earlier registered source/cell membership is not supplied."
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "first_selected_data",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 9920,
+              "split_lines": 154,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "source_ref": "e52fb570940e84bcacf7db0a91ef9f910d0d4fc2",
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewers": [
+                  "/root",
+                  "/root/audit",
+                  "/root/reuse_bridge"
+                ],
+                "chars": 9920,
+                "lines": 154,
+                "old_public_header_exact": true,
+                "original_finite_cover_preserved": true,
+                "no_new_record": true,
+                "no_new_public_name": true,
+                "limits": [
+                  "returns same selected datum and Checked, not equality to externally recomputed hits.choose",
+                  "must consume datum directly; forget-to-box.choose does not preserve it",
+                  "same +/- parameter; Boolean signs keep original possibly different finite menus",
+                  "no early registered finite book parameter or membership proof has been supplied"
+                ]
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "two_sign_same_ball",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 7572,
+              "split_lines": 115,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "chars": 7572,
+                "lines": 115,
+                "original_public_head_unchanged": true,
+                "same_forcing_closed_ball": true,
+                "same_four_jet_prices": true,
+                "both_original_signs": true,
+                "new_early_book_assumption": false
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "direct_cell_shader",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 5829,
+              "split_lines": 96,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "place": "Same NativeMeasuredSmoothedShape/FundedMeanColumns section after MaterialHaarField declaration and before ActualNormalBox provider",
+                "no_choice_in_body": true,
+                "identity_count": 5,
+                "preserves": "Same source/cell/stem/Bdy/mu/r/rad/sg, full integral smoothness and strict sign",
+                "remaining": "Actual first datum/Checked must reach same later P and visible LocalPayment stronger consumer."
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "checked_consumer",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 2249,
+              "split_lines": 42,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "same_datum_generalized_in_proof_and_goal": true,
+                "sigma_fields_match": true,
+                "preserves_actual_original_parameters": true,
+                "not_from_weak_payment": true
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "same_first_room",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 4743,
+              "split_lines": 75,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "same_sigma_projections": true,
+                "original_graph_window_and_Haar_measure_preserved": true,
+                "field_choice_with_trace": true,
+                "source_suffix_repair": "After subst j0, original signed proof must use N.stress; previously established readUnit/nullity remain the same.",
+                "external_return_limit": "Return same P together with index/count transport and dependent mark/field identities; bare exists P.Signed erases them.",
+                "weak_payment_limit": "Weak FullNormalMeanPaymentAt does not contain datum/x/hx. It cannot be upgraded by forgetting a strong receipt."
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "existential_room_transport",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 1465,
+              "split_lines": 24,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "chars": 1465,
+                "lines": 24,
+                "count_cast_direction": "P0.count=count; Fin.cast h maps Fin P0.count to Fin count",
+                "dependent_identities": "sheet/arity Eq, mark plus five field identities HEq",
+                "signed_original_stress": "N.stress after subst j0",
+                "same_P_witness": true
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "open_geometry",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 5494,
+              "split_lines": 93,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "source_ref": "e52fb570940e84bcacf7db0a91ef9f910d0d4fc2",
+                "base_ref": "9757fd53889f12f666513ea2805f303b037a1d26",
+                "reviewer": "/root/audit",
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "checks": [
+                  "same original compact raw tube and onto row",
+                  "a=0 uses section point; a>0 actual fiber",
+                  "two true ground branches with metricRowRightInverse",
+                  "empty compact sets and n=0 require no Nonempty",
+                  "for every M choose positive B before all a,theta,w,b,j",
+                  "frame norm <=1 and scaling from offset to theta must be supplied"
+                ],
+                "new_open_guard": "Genuine open base with works and onto, intersect original node guard; never infer C-infinity neighborhood from C-infinity at a single point."
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "actual_host",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 2073,
+              "split_lines": 31,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "reviewer": "/root/audit",
+                "actual_inputs_required": true
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "universal_kernel",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 1427,
+              "split_lines": 27,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "reviewer": "/root/audit",
+                "actual_inputs_required": true
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "centered_helpers",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 2751,
+              "split_lines": 53,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "helper_universes": "Type0 intentionally, since proof-local Type* creates rigid level parameters at pinned TypeStar9ad0340489994df097c9e41a6636511233b7becf",
+                "actual_inner_cost": "max(v,max(1,PΓ)); all independent rho, physical width, center, offset slots preserved",
+                "normalization": "one D_h only; actual neighborhood ag remains mandatory",
+                "unweighted": "min(1,v)^(-m), only use v^(-m) with v<=1"
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "full_joint_variables",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 7005,
+              "split_lines": 117,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "helper_universes": "Type0 intentionally, since proof-local Type* creates rigid level parameters at pinned TypeStar9ad0340489994df097c9e41a6636511233b7becf",
+                "actual_inner_cost": "max(v,max(1,PΓ)); all independent rho, physical width, center, offset slots preserved",
+                "normalization": "one D_h only; actual neighborhood ag remains mandatory",
+                "unweighted": "min(1,v)^(-m), only use v^(-m) with v<=1"
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "remove_observation_weight",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 583,
+              "split_lines": 12,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "helper_universes": "Type0 intentionally, since proof-local Type* creates rigid level parameters at pinned TypeStar9ad0340489994df097c9e41a6636511233b7becf",
+                "actual_inner_cost": "max(v,max(1,PΓ)); all independent rho, physical width, center, offset slots preserved",
+                "normalization": "one D_h only; actual neighborhood ag remains mandatory",
+                "unweighted": "min(1,v)^(-m), only use v^(-m) with v<=1"
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "early_numeric_loss",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 4941,
+              "split_lines": 87,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "inputs": [
+                  "0<h<=1",
+                  "h^aLoss<=v<=1",
+                  "0<=bLoss",
+                  "0<=Roff",
+                  "hostBound:Rhost<=H0*h^(-bLoss)",
+                  "densityBound:D_h<=D0*h^(-cLoss)",
+                  "same hdh:0<D_h",
+                  "same early Bg,C positive; use nonnegative versions inside algebra"
+                ],
+                "output": "B0*h^(-(cLoss+aLoss*m+bLoss*m*m))*exp(-(lambda/2)*normY0^2)",
+                "nonnegative_B0_proved": true,
+                "late_order_increase": false,
+                "boundary": "Actual common early D0,H0 and across-state inequalities not supplied by this algebra."
+              },
+              "canonical_source_mutated": false
+            },
+            {
+              "name": "actual_signed_density",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md",
+              "appendix": "First-choice original source data and uniform joint Gaussian prices",
+              "characters": 1345,
+              "split_lines": 24,
+              "status": "SOURCE_REVIEWED_UNCOMPILED",
+              "review": {
+                "status": "SOURCE_ONLY_UNCOMPILED",
+                "reviewer": "/root/audit",
+                "source_ref": "e52fb570940e84bcacf7db0a91ef9f910d0d4fc2",
+                "sources": [
+                  "Election1396/1563-77 original ground mark weight1",
+                  "Election4181 densityRead=selected geometry extendedSelected",
+                  "Election8406 coefficient_unit_density",
+                  "Election8609 unitPacket_cylinder",
+                  "AngularGaussianSourceRows318/397 weightedGaussianMark and angularMenu"
+                ],
+                "name_repair": "chartData instead of local D, avoiding project notation",
+                "full_open_s_x_germ": true,
+                "angle_fixed": true,
+                "sheet_not_bounded_by_one": true,
+                "limits": "Per signed coefficient j; total actualStrength contains width powers and is not width independent."
+              },
+              "canonical_source_mutated": false
+            }
+          ],
+          "first_choice_route": [
+            "Measured5933-5947 first original old/R/T/node/pivot/source/cell election retains datum",
+            "Measured6027 strong two-sign producer retains same d and forcing/jet purchases",
+            "Measured6251 same reachedN/forcing/hits calls strong producer",
+            "Measured6396 returns sameN and data",
+            "Election516 state producer must use visible stronger result",
+            "Election417-446 retains chosen receipt instead of only weak LocalPayment",
+            "Election2010 consumes same positive datum into firstP",
+            "Election2015 preserves same firstW/cutoff"
+          ],
+          "weak_receipt_boundary": "The old weak FullNormalMeanPaymentAt lacks original x/hx/datum. Do not turn weakPaid into strongPaid through a forgetful implication in reverse. Preserve old proof or supply a common assembler.",
+          "cross_module_boundary": "At least one stronger producer/result must be visible from NativeSmoothedShapeElection; entirely private helpers are insufficient.",
+          "specific_early_book_membership": "OPEN: fallback contains no designated early book parameter. No equality to a separately elected old P or recomputed hits.choose is inferred.",
+          "joint_prices": {
+            "geometry": "Actual frequency,ImH,ReH,ground0,ground1 on compact original offsets x (H x frame unit ball),price before all late a/theta/raw/frame",
+            "open_guard": "Union of original raw balls intersect actual onto and original guard;not inferred from pointwise infinity smoothness",
+            "host": "One actual frozen_mean_host_weighted_jets call;max(max normstem(max R(R/v)))S,or independently priced derivative-row R1",
+            "offset": "One common Roff from compact offsets,before a/theta",
+            "universal": "Real compact geometry image preserves positive damping; original J/coordinate/grade/multi/cutoff;tail0",
+            "full_domain": "((rho',(s,x)),Y),theta fixed;independent rho' input,not derivative of d^nu",
+            "inner": "max(v,max(1,PΓ));Y0 absent from inner zeroth-order cost",
+            "density": "One positive D_h restores whole original scalar exactly once via actual neighborhood ag",
+            "unweighted": "min(1,v)^(-m);v^(-m) only with v<=1",
+            "early_inputs": [
+              "0<h<=1",
+              "h^aLoss<=v<=1",
+              "0<=bLoss",
+              "Rhost<=H0*h^(-bLoss)",
+              "D_h<=D0*h^(-cLoss)",
+              "same actual early geometric/floor/cutoff data"
+            ],
+            "ell": "cLoss+aLoss*m+bLoss*m*m",
+            "B0": "D0*m!*C*(1+(m+1)*max(1,m!*Bg*(1+(m+1)*max(Roff,H0))^m))^m",
+            "late_tail": "Use existing same actual windowDifference_N0_to_late_tail with base rate lambda/2;final rate lambda/4;no higher m purchase"
+          },
+          "universe_repair": {
+            "file": "Mathlib/Tactic/TypeStar.lean",
+            "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+            "blob": "9ad0340489994df097c9e41a6636511233b7becf",
+            "problem": "proof-local Type* introduces rigid mkLevelParam",
+            "repair": "Both local centered helpers use Type0 for the actual real finite-dimensional domains; no public universes changed"
+          },
+          "actual_density": {
+            "identity": "For each fixed original signed coefficient j and theta, sigma(s,x)=packet.density a*geo.extendedSelected j C(Hj.chartRead i)x on whole open cylinder",
+            "source": [
+              "Election1396",
+              "Election1563-77",
+              "Election3899-3910",
+              "Election4181",
+              "Election8406",
+              "Election8609",
+              "AngularGaussianSourceRows318/397"
+            ],
+            "scope": "Per j only; total actualStrength contains sum of width powers",
+            "sheet": "Not<=1;reciprocal of other sheet masses;count original angular law once",
+            "remaining": "Actual named offset/response + original previousMaterialRows jets and early uniform budget"
+          },
+          "native": {
+            "own": {
+              "request": 7513865646,
+              "response": 7514587766,
+              "source_commit": "707afe199dbc1cda49e74f5723f4dd21e5396f36",
+              "created_utc": "2026-12-08T10:51:32Z",
+              "worker": "lean-builder",
+              "service_command_exit": 1,
+              "error": "Python subprocess TimeoutExpired; public stderr truncated inside remote_pool_runner invocation",
+              "timeout_argument_seconds": 720,
+              "observed_outer_timeout_seconds": null,
+              "receipt_available": false,
+              "raw_build_log_available": false,
+              "lean_exit": null,
+              "lean_execution_status": "UNKNOWN",
+              "axiom_query_execution_status": "UNKNOWN",
+              "actual_named_type_output_available": 0,
+              "actual_named_axiom_output_available": 0,
+              "root_full_comment_readback": true,
+              "root_readback_exact": true,
+              "independent_audit_full_comment_and_archive": true,
+              "archive_ref": "b29542a7156e7f984408b3ab8ae646361d831cae",
+              "archive_runs_tree": "87984660aba2e3b9da2ea5ab66b09279d6657015",
+              "archive_runs_count": 475,
+              "archive_truncated": false,
+              "own_request_archived": false,
+              "duplicate_retry": false,
+              "new_runtime": false
+            },
+            "sparse_source_commit": "e57032b7c7a914fa34807447defa73e2e862fee1",
+            "sparse_default_budget_restored": true,
+            "sparse_complete_source_characters": 19637,
+            "sparse_complete_source_split_lines": 340,
+            "sparse_request": 7514191501,
+            "sparse_terminal": 7514624340,
+            "sparse_status": "SERVICE ERROR,no native result",
+            "sparse_exec_timeout_argument": 720,
+            "sparse_observed_outer_timeout_seconds": 780,
+            "prior_actual_sparse_failure": "7513311774->FAIL7513442474;lake277.51s/1,total310.32s,0/4 queries",
+            "b05_separate_service_terminal": "7513863032->7514586687"
+          },
+          "remaining": [
+            "Actual MTJ43 native gate with executed complete types/axioms",
+            "Actual cross-module first-choice propagation and same initial cutoff",
+            "Designated early finite-book membership of actual source/cell",
+            "Early across-state row,drow,frame,named-reader and full-density/history bounds",
+            "Original observation domain/tube/track/both-band caps and all observer-mask/offset-derivative terms"
+          ],
+          "new_public_exports": 0,
+          "new_nodes": 0,
+          "accepted_count_changed": false,
+          "canonical_source_mutated": false
         }
       }
     }
@@ -11654,21 +12221,21 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Original7509277062 at fixed7bf6b2da ended in service error7509819295 (07:39:50 UTC): Colab exec exit1,SSLError/Max retries; no Lean receipt/raw or actual43-query output. The720s field is a command argument,not an observed timeout. No own request is pending or retried. Last actual Lean result remains7508189717→FAIL7508816366:lake91.88s/exit1,total124s,0/43 executed queries. Earlier22 accepted frozen;exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED; earlier22 accepted frozen. Latest own7513865646 fixed707afe199dbc1cda49e74f5723f4dd21e5396f36 ended in SERVICE ERROR7514587766:worker lean-builder,outerexit1,TimeoutExpired public tail,no receipt/buildlog/normal lake exit/named query output. Original colab-builds b29542a7 full475-run tree has no own request archive. Lean/query execution UNKNOWN;no own pending or replacement request. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,total124s,0/43 executed queries. D e570 default-budget sparse split now main but7514191501->SERVICE ERROR7514624340 has no Lean result. ExactTheorem1,unconditional PrescribedMetricTarget/full build OPEN.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
-      "latest_native_request": 7509277062,
-      "latest_native_response": 7509819295,
-      "latest_source_commit": "7bf6b2da29f835d82db3679e06af40eeb2f6ea38",
-      "latest_terminal_request": 7509277062,
+      "latest_native_request": 7513865646,
+      "latest_native_response": 7514587766,
+      "latest_source_commit": "707afe199dbc1cda49e74f5723f4dd21e5396f36",
+      "latest_terminal_request": 7513865646,
       "latest_terminal_receipt": null,
-      "latest_service_terminal_request": 7509277062,
-      "latest_service_terminal_response": 7509819295,
+      "latest_service_terminal_request": 7513865646,
+      "latest_service_terminal_response": 7514587766,
       "latest_lean_terminal_request": 7508189717,
       "latest_lean_terminal_response": 7508816366,
       "latest_pending_request": null,
-      "latest_canonical_source_review": "ba738841ab96b6f78fe1a4325448b7b2b7fc75f2"
+      "latest_canonical_source_review": "e52fb570940e84bcacf7db0a91ef9f910d0d4fc2"
     }
   }
 }

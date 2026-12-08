@@ -2,9 +2,9 @@
 
 ## Current verified boundary
 
-Original[7508189717](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7508189717) returned[FAIL7508816366](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7508816366),fixed5deb4744. Actual lake91.88s/exit1,total124s;the43 type/axiom queries were not executed. Five old roots actually Built;D114ba738841 has now changed all7 actual failed inputs. Root andthe original3 completed source review at7dd45bce;no new native result is claimed. There is no own pending request before this publication. Laterf346 restores the general InstalledWeightResult definition,but is not covered by this pin. Earlier22accepted remain frozen;MTJ43,Theorem1,unconditional PrescribedMetricTarget andfull build remain OPEN. Historical sections preserve their original state;the final appendices contain the latest full receipt and concrete original-owner repair candidates.
+The latest own MTJ43 request [7513865646](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7513865646), fixed 707afe199dbc1cda49e74f5723f4dd21e5396f36, ended in [SERVICE ERROR7514587766](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7514587766). The public worker TimeoutExpired response contains no normal lake exit or actual named query output, and the original 475-run archive at b29542a7 contains no own receipt. No own request is pending or duplicated. Last actual own Lean remains7508189717 -> FAIL7508816366 at5deb4744:lake91.88s/exit1,total124s,0/43 executed post-build queries. All43 canonical MTJ exports remain UNVERIFIED; earlier22 accepted remain frozen. The final appendix gives the current e52 first-source identities, joint-jet price candidates and exact remaining early-uniform obligations. ExactTheorem1, unconditional PrescribedMetricTarget and full build remain OPEN.
 
-This new complementary window works only in CriticalEmbedding/ThirdBatch09. BLUEPRINT.md, INTERFACES.md, dependencies.json, REUSE.md and AUDIT.md refine the existing shared DAG and preserve the original owners. The common graph has not been declared globally frozen.
+Current owned writes are exactly CriticalEmbedding/Endpoint/MaterialTargetJets.lean, CriticalEmbedding/ThirdBatch09/README.md and CriticalEmbedding/ThirdBatch09/dependencies.json. Older local blueprint/reuse/audit notes are historical; they are not extra current write claims. This window refines the existing shared DAG under the current Phase2.5 build-first directive and preserves all original owners.
 
 V1 removes the native velocity weights through the attained observed grade, with the separate same-increment position bound needed at order zero. V2 converts the same scheduled increments, fixed material representation and buffer into the existing physical-chart series consumer. The varying block cost stays block-dependent. V1 has one actual strict native exit0 at 17:00:39–42 UTC on 2026-12-06; full type/axiom and independent package acceptance remain pending. V2 and its anonymous endpoint consumer are not yet accepted. These local source candidates are not included in this phase-one documentation commit.
 
@@ -10038,3 +10038,1283 @@ theorem rewritten_master_graph (hn : 9≤n) (pos : 0<n)
 ```
 
 Both original proof and audit agents checked the public helper visibility, actual splitOrdinary/special_card_le instantiation, matrix entry equality and the existential/universal order. No native run has tested this candidate. If D chooses to test the default-budget alternative against 707afe, remove that commit's local maxHeartbeats800000 line before inserting the private helper; otherwise the option would merely attach to the new helper. The existing D commit is preserved, and this window issues no duplicate D build request.
+
+## First-choice original source data and uniform joint Gaussian prices
+
+### Status and fixed sources
+
+This checkpoint extends the existing MTJ1 dependency node only. The canonical MaterialTargetJets source, its 43 public declarations, the 30 registered nodes and the earlier 22 accepted nodes are unchanged. Every new proof block below is SOURCE-REVIEWED, UNCOMPILED. A completed source review is not a successful Lean elaboration, a successful lake build or an executed axiom query. ExactTheorem1, the unconditional PrescribedMetricTarget and the full repository build remain OPEN.
+
+The current mathematical source is D's detached [e52fb570](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/e52fb570940e84bcacf7db0a91ef9f910d0d4fc2), parent 707afe199dbc1cda49e74f5723f4dd21e5396f36. Root completely read NativeMeasuredSmoothedShape (771851 JS characters, 12028 split lines), NativePurchasedShapeHistory (458999, 7719) and NativeSmoothedShapeElection (511400, 8908). These are source observations, not verified modules. All positions below refer to this pin.
+
+The new source already supplies the original full-width cylinder and constant unit sheet density (Election8609), same raw damping at every real width (8620), and a full-width fixed-run source jet price (8648). The original full-offset integration, mixed spatial derivatives, real Gram identities and masked global history consumers from 9757 remain present. They are not new missing tasks. Their constants are still selected after the actual run/material data; the early uniform supplier is a separate obligation.
+
+### Native terminal results and default-budget repair
+
+The single MTJ43 request [7513865646](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7513865646), fixed 707afe199dbc1cda49e74f5723f4dd21e5396f36 and unchanged ordered 43 names, ended in [SERVICE ERROR7514587766](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7514587766). The worker was lean-builder; its outer command returned 1 and the public stderr ends inside Python TimeoutExpired. No normal lake exit, complete Lean build log, complete type output or named axiom-query output was returned. Execution of Lean or of the queries is UNKNOWN. There is now no pending own request and no replacement request was submitted.
+
+Root read that terminal comment in full and exactly read it back. The independent audit read the complete, untruncated 475-entry runs tree 87984660aba2e3b9da2ea5ab66b09279d6657015 at the original colab-builds head b29542a7156e7f984408b3ab8ae646361d831cae; no directory contains this own request identifier. The last actual own Lean result remains 7508189717 -> FAIL7508816366 at 5deb4744: lake 91.88s/exit1, total124s, and 0/43 executed post-build queries. The earlier 7509277062 -> SERVICE ERROR7509819295 remains separate history.
+
+D's new main commit [e57032b7](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/e57032b7c7a914fa34807447defa73e2e862fee1) splits RewrittenMasterSparse into ambient_master_support_menu and padded matrix transport. Root read the complete 19637-character/340-split-line source: there is no added set_option budget, and the previously raised local 800000 budget is gone. This implements the original owner's default-budget repair; the older alternative in the preceding appendix is archived review material and must not be duplicated. D's request 7514191501 at e570 ended in SERVICE ERROR7514624340, with exec timeout720 and an explicitly observed outer timeout780. B05's 7513863032 separately ended in SERVICE ERROR7514586687. Neither response is a new Lean proof result.
+
+The last actual Sparse result remains 7513311774 -> FAIL7513442474 at 951d801f: its full immutable receipt/raw was previously read, lake277.51s/exit1, total310.32s, only a build step and 0/4 executed requested queries. Source error-recovery prints, including a printed downstream name, are not acceptance. No new runtime, process control, query file, duplicate issue request or foreign-source edit was used.
+
+### One actual box and its original field
+
+The first block strengthens the actual fallback ActualNormalBox provider. Its head and proof follow exactly the same box.choose tree. This is useful for the existing weak box interface, but it identifies only that box's selected fields. It does not identify an earlier datum forgotten into the box, and it does not prove membership in a separately registered early book. The public wrapper has the exact old 991-character head.
+
+
+```lean
+private theorem ActualNormalBox.haar_column_with_field_components
+    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
+    (isHaar : ∀ l k,(law l k).IsAddHaarMeasure)
+    (compact : ∀ l k,IsCompact (support l k)) (mass : ∀ l k,0<law l k (support l k))
+    (r sg : ℝ) (y : Model) (v : Vg) (rad : ℝ)
+    (box : ActualNormalBox (names:=names) (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray)
+      j₀ basis₀ met eb chart i law support r sg N y v rad) :
+    let w := Classical.choose box
+    let rooms := Classical.choose_spec box
+    let R := Classical.choose rooms
+    let room := Classical.choose_spec rooms
+    let rotations := room.2.2
+    let T := Classical.choose rotations
+    let marks := (Classical.choose_spec rotations).2
+    let x := Classical.choose marks
+    let pivots := Classical.choose_spec marks
+    let pivot := Classical.choose pivots
+    let sources := Classical.choose_spec pivots
+    let source := Classical.choose sources
+    let cells := Classical.choose_spec sources
+    let cell := Classical.choose cells
+    let sheet₀ : pencilShell := ⟨x.val.1,R.subset x.property.1⟩
+    let stem₀ := (w,T)
+    let off₀ := fun z : Model => cell.sectionPoint (frozen_mean_jet N stem₀ z)
+    let inc₀ := frozen_mean_point (N:=N) cell stem₀
+    let freq₀ := fun p => source.chart (1,cell.angle (inc₀ p))
+    let hess₀ := fun p => cell.hessian (inc₀ p)
+    let right₀ := fun p => cell.right (inc₀ p)
+    let mark₀ := fun (z : Model) (t : support sheet₀ cell.d) =>
+      let p := (z,off₀ z+r • t.val)
+      N.complexColumnMark z (freq₀ p) (right₀ p 0) (right₀ p 1)
+        (1*nativeGaussianMass (markHessianForm (hess₀ p)
+          (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)*1)
+    0<rad ∧ ∃ l : pencilShell,∃ k : ℕ,∃ mark : Model→support l k→MeanAngularMark n,
+      let ν := compactMaterialHaar (support l k) (law l k)
+      0<ν univ ∧
+      (∃ F₁ : MaterialHaarField N eb k (support l k) (Metric.ball y rad) r mark,
+        l=sheet₀ ∧ k=cell.d ∧ HEq mark mark₀ ∧ HEq F₁.anchor (y,off₀ y) ∧
+        HEq F₁.offset off₀ ∧ HEq F₁.frequency freq₀ ∧
+        HEq F₁.angular.hessian hess₀ ∧ HEq F₁.angular.right right₀) ∧
+      ContDiffOn ℝ ∞ (fun z => N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
+      ∀ z∈Metric.ball y rad,
+        Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
+        ∀ w∈Metric.ball v rad, (∀ t,0<sg*N.primaryIntegrand z (mark z t) w) ∧
+          0<sg*N.primaryColumn z ν (mark z) w := by
+  classical
+  let Shell := pencilShell
+  subst j₀
+  let w := Classical.choose box
+  let rooms := Classical.choose_spec box
+  let R := Classical.choose rooms
+  let room := Classical.choose_spec rooms
+  let rotations := room.2.2
+  let T := Classical.choose rotations
+  let marks := (Classical.choose_spec rotations).2
+  let x := Classical.choose marks
+  let pivots := Classical.choose_spec marks
+  let pivot := Classical.choose pivots
+  let sources := Classical.choose_spec pivots
+  let source := Classical.choose sources
+  let cells := Classical.choose_spec sources
+  let cell := Classical.choose cells
+  have rules := Classical.choose_spec cells
+  obtain ⟨atStress,sign,hr,hscale,constant,op,sm,hrad,dom,price⟩ := rules
+  let l : Shell := ⟨x.val.1,R.subset x.property.1⟩
+  let Bdy := support l cell.d
+  let ν := compactMaterialHaar Bdy (law l cell.d)
+  letI : (law l cell.d).IsAddHaarMeasure := isHaar l cell.d
+  letI : CompactSpace Bdy := isCompact_iff_compactSpace.mp (compact l cell.d)
+  letI : IsFiniteMeasure ν := (compactMaterialHaar_spec Bdy (law l cell.d) (compact l cell.d)).1
+  let stem := (w,T)
+  let jet := frozen_mean_jet N stem
+  let offset := fun z => cell.sectionPoint (jet z)
+  let markPoint := fun (z : Model) (t : Bdy) => (jet z,offset z+r • t.val)
+  let ξ := fun z (t : Bdy) => source.chart (1,cell.angle (markPoint z t))
+  let geom := EuclideanSpace.equiv (Fin n) ℝ
+  let damp := fun z (t : Bdy) => markHessianForm (cell.hessian (markPoint z t)) geom Complex.imCLM
+  let mark := fun z (t : Bdy) => N.complexColumnMark z (ξ z t) (cell.right (markPoint z t) 0)
+    (cell.right (markPoint z t) 1) (1*nativeGaussianMass (damp z t)*1)
+  have one (z : Model) (hz : z∈Metric.ball y rad) :
+      Integrable (fun t : Bdy => N.primaryIntegrand z (mark z t)) ν ∧ 0<ν univ ∧
+      ∀ w'∈Metric.ball v rad,(∀ t : Bdy,0<sg*N.primaryIntegrand z (mark z t) w') ∧
+        0<sg*N.primaryColumn z ν (mark z) w' := by
+    obtain ⟨works,read⟩ := price z hz
+    let co := (stdOrthonormalBasis ℝ (N.row z).ker).repr.toContinuousLinearEquiv
+    obtain ⟨int,mass',col⟩ := purchased_angular_column (N:=N) (hy:=dom hz)
+      (metric:=met) (basis:=eb) (source:=source) (cell:=cell) (stem:=stem)
+      (opened:=op) (smooth:=sm) (works:=works) metricPos (compact l cell.d)
+      (mass l cell.d) geom co r hr hscale 1 zero_lt_one (fun _ => 1) continuous_const (fun _ => zero_lt_one)
+    refine ⟨int,mass',?_⟩
+    intro w' hw'
+    exact col sg w' (fun t => hr.trans (read w' hw' r hr.le le_rfl t.val t.property))
+  have yc : y∈Metric.ball y rad := Metric.mem_ball_self hrad
+  let O := Metric.ball y rad
+  let G := frozen_purchased_angular_field (N:=N) (hy:=dom yc) (metric:=met) (basis:=eb)
+    (source:=source) (cell:=cell) (stem:=stem) (opened:=op) (smooth:=sm) (works:=(price y yc).1) metricPos
+  let Z := NativeMarkSource 96 cell.d
+  let site : Z × Model → Model × Z := fun p => (p.2,offset p.2+r • p.1)
+  let W := Prod.snd ⁻¹' O ∩ site ⁻¹' G.guard
+  have offsetSmooth : ContDiffOn ℝ ∞ offset O := by
+    intro z hz
+    exact ((price z hz).1.2.1.comp z
+      ((frozen_mean_jet_smooth N stem).contDiffAt (N.openDomain.mem_nhds (dom hz)))).contDiffWithinAt
+  have reg : ContDiffOn ℝ ∞ site (Prod.snd ⁻¹' O) :=
+    contDiffOn_snd.prodMk ((offsetSmooth.comp contDiffOn_snd (fun _ h => h)).add (contDiffOn_fst.const_smul r))
+  have openD : IsOpen (Prod.snd ⁻¹' O : Set (Z×Model)) := Metric.isOpen_ball.preimage continuous_snd
+  have openW : IsOpen W := reg.continuousOn.isOpen_inter_preimage openD G.isOpen_guard
+  have mj := G.unitColumn_smooth.comp (reg.mono (show W⊆Prod.snd ⁻¹' O from inter_subset_left))
+    (show MapsTo site W G.guard from fun _ h => h.2)
+  have joint (z : Model) (hz : z∈O) (t : Bdy) : (t.val,z)∈W := by
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := (price z hz).1
+    exact ⟨hz,dom hz,(fiber r hr hscale).1 t.property⟩
+  let shader : MaterialHaarField N eb cell.d Bdy O r mark :=
+    { anchor:=(y,offset y), frequency:=fun p => source.chart (1,cell.angle (frozen_mean_point (N:=N) cell stem p)),
+      angular:=G, offset:=offset, offsetSmooth:=offsetSmooth, inside:=fun z hz t => (joint z hz t).2,
+      realizes:=by
+        intro z hz t
+        change N.complexColumnMark z (ξ z t) _ _ (1*nativeGaussianMass (damp z t)*1)=
+          N.complexColumnMark z (ξ z t) _ _ (nativeGaussianMass (damp z t))
+        simp only [one_mul,mul_one] }
+  refine ⟨hrad,l,cell.d,mark,(one y yc).2.1,⟨shader,rfl,rfl,HEq.rfl,HEq.rfl,HEq.rfl,HEq.rfl,HEq.rfl,HEq.rfl⟩,
+    ?_,fun z hz => ⟨(one z hz).1,(one z hz).2.2⟩⟩
+  apply (compact_parameter_integral_smoothOn ν W openW O Metric.isOpen_ball
+    (fun p => G.unitColumn (site p)) mj ((↑) : Bdy→Z) continuous_subtype_val joint).congr
+  intro z hz
+  apply integral_congr_ae
+  exact ae_of_all _ fun t => by
+    have same := G.unitColumn_same (site (t.val,z)) 1 1
+    simpa only [one_mul,one_smul] using same
+
+theorem ActualNormalBox.haar_column_with_field
+    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
+    (isHaar : ∀ l k,(law l k).IsAddHaarMeasure)
+    (compact : ∀ l k,IsCompact (support l k)) (mass : ∀ l k,0<law l k (support l k))
+    (r sg : ℝ) (y : Model) (v : Vg) (rad : ℝ)
+    (box : ActualNormalBox (names:=names) (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray)
+      j₀ basis₀ met eb chart i law support r sg N y v rad) :
+    0<rad ∧ ∃ l : pencilShell,∃ k : ℕ,∃ mark : Model→support l k→MeanAngularMark n,
+      let ν := compactMaterialHaar (support l k) (law l k)
+      0<ν univ ∧ Nonempty (MaterialHaarField N eb k (support l k) (Metric.ball y rad) r mark) ∧ ContDiffOn ℝ ∞ (fun z => N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
+      ∀ z∈Metric.ball y rad,
+        Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
+        ∀ w∈Metric.ball v rad, (∀ t,0<sg*N.primaryIntegrand z (mark z t) w) ∧
+          0<sg*N.primaryColumn z ν (mark z) w := by
+  obtain ⟨pos,l,k,m,nz,⟨F₁,_⟩,regular,pointwise⟩ :=
+    ActualNormalBox.haar_column_with_field_components (names:=names) (atlas:=atlas) (g:=g)
+      (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart i law support N
+      metricPos stressEq isHaar compact mass r sg y v rad box
+  exact ⟨pos,l,k,m,nz,⟨F₁⟩,regular,pointwise⟩
+```
+
+### Retain the actual source data at the first election
+
+The earlier failure of provenance occurs at Measured5933-5947: the source, cell and old kernel vector are packed into a proposition before the finite cover is selected. The following 154-line candidate retains them as a dependent tuple, with its original checked facts, and restricts this same tuple along the original finite cover. It introduces no record and preserves the old public head by a direct forgetful wrapper.
+
+The explicit elect function uses the original hits and normal_mean_room_open_box. The exported guarantee concerns the returned datum and Checked proof. It does not claim equality to an independently recomputed hits.choose. A consumer must use this datum directly; reconstructing ActualNormalBox and then choosing from it loses the identity again. Both empty finite covers and the original +/- sign parameter remain supported.
+
+
+```lean
+private theorem finite_normal_mean_kernel_cells_with_data
+    (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
+    (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
+    (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
+    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
+    (r : ℝ) (i : «ι») (x : M) (hx : x∈(extChartAt IM (chart i)).source)
+    {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
+    (N : NormalMeanChart Fibre qFrame F e σ) (y : Model) (hy : y∈N.domain)
+    (point : Model→Model) (hpoint : ContinuousOn point N.domain)
+    (hdom : MapsTo point N.domain (extChartAt IM (chart i)).target)
+    (atPoint : point y=(extChartAt IM (chart i)) x)
+    (hits : meanRooms basis₀ metric coords chart law support r i x hx N y) (sg : ℝ) (sign : sg=1 ∨ sg= -1) :
+    let ref := extChartAt IM (chart i)
+    let S := {v : Fibre | v∈(N.row y).ker ∧
+      nominalChartEnergy basis₀ (chart i) tensor g (point y,v)=1}
+    let packet := fun z₀ : ObsHost => nominalShape basis₀ (chart i) z₀.1
+    let angular := fun z₀ : ObsHost => nominalJet basis₀ (chart i) z₀.1
+    let Key := Σ _old : Old x, Σ R : outputRoom basis₀ chart i,
+      Σ _T : ObsOut →L[ℝ] ObsOut, Σ node : ↥(R.core ×ˢ orthogonalOutputActions ObsOut),
+      Σ pivot : StrongDual ℝ (StrongDual ℝ Model),
+      Σ _source : NativeCubicCenter 96 tensor metric coords (outputOrbitShape (R.shape packet) node)
+        (outputOrbitJet (R.jet angular) node) pivot.ker pivot.ker (Fin 96),
+        NativeMarkedCell 96 (ObsHost × (ObsOut→L[ℝ] ObsOut)) pivot.ker Model Fibre ObsOut (Fin n)
+    let Checked (v : S) (d : ℝ) (datum : Key) : Prop := match datum with
+      | ⟨old,R,T,node,pivot,source,cell⟩ =>
+        let w : ObsHost := (terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old)
+        let here : roomShell basis₀ chart i := ⟨node.val.1,R.subset node.property.1⟩
+        stressMetricForm g x old old=1 ∧ old∈actualAngularKernel terminalWidth x ∧
+        ‖v.val-w.2‖<r ∧ w∈R.core ∧ r≤R.margin ∧ T∈orthogonalOutputActions ObsOut ∧
+        (source.stress:Fibre)=node.val.1.2 ∧ source.sign=sg ∧ 0<r ∧ r≤cell.scale ∧
+        0<cell.constant ∧ IsOpen cell.guard ∧ cell.smoothOnGuard ∧ 0<d ∧
+        Metric.ball y d⊆N.domain ∧
+        ∀ z₀∈Metric.ball y d,let sample := ((w,T),(N.row z₀,fderiv ℝ N.row z₀))
+          cell.works tensor metric coords source (law i here cell.d) (support i here cell.d) sample ∧
+          ∀ v'∈Metric.ball v.val d,∀ a : ℝ,0≤a → a≤r → ∀ t∈support i here cell.d,
+            r<cell.sampledStress tensor source.chart sample v' sg a t
+    ∃ I : Finset S,∃ size : S→ℝ,∃ datum : (u : ↥I)→Key,
+      (∀ v∈I,ActualNormalBox (names:=names) (atlas:=atlas) (fields:=fields) (spray:=spray)
+        (g:=g) tensor basis₀ metric coords chart i (law i) (support i) r sg N y v.val (size v)) ∧
+      (∀ u : ↥I,Checked u.val (size u.val) (datum u)) ∧
+      ∃ O : Set Model,IsOpen O ∧ y∈O ∧ O⊆N.domain ∧
+        ∀ z∈O,∀ v∈(N.row z).ker,
+          nominalChartEnergy basis₀ (chart i) tensor g (point z,v)=1 →
+          ∃ j∈I,z∈Metric.ball y (size j) ∧ v∈Metric.ball j.val (size j) := by
+  classical
+  intro ref S packet angular Key Checked
+  obtain ⟨K,compactK,V,openV,inV,Vsub,cap⟩ :=
+    local_chart_unit_bound (g:=g) (atlas:=atlas) (tensor:=tensor) basis₀ chart charts i N.domain N.openDomain point hpoint hdom y hy
+  let energy (u : Model×Fibre) := nominalChartEnergy basis₀ (chart i) tensor g (point u.1,u.2)
+  let data (u : Model×Fibre) := (N.row u.1 u.2,energy u)
+  let domain := N.domain ×ˢ (univ : Set Fibre)
+  have opened : IsOpen domain := N.openDomain.prod isOpen_univ
+  have pointCont : ContinuousOn (fun u : Model×Fibre => (point u.1,u.2)) domain :=
+    (hpoint.comp continuousOn_fst (fun _ h => h.1)).prodMk continuousOn_snd
+  have energyCont : ContinuousOn energy domain :=
+    (nominalChartEnergy_continuousOn basis₀ (chart i) tensor g).comp pointCont
+      (fun _ h => ⟨hdom h.1,mem_univ _⟩)
+  have rowCont : ContinuousOn (fun u : Model×Fibre => N.row u.1 u.2) domain :=
+    (N.rowSmooth.continuousOn.comp continuousOn_fst (fun _ h => h.1)).clm_apply continuousOn_snd
+  have dataCont : ContinuousOn data domain := rowCont.prodMk energyCont
+  let discard := domain ∩ data ⁻¹' ({((0:ObsOut),(1:ℝ))}ᶜ)
+  have openD : IsOpen discard := dataCont.isOpen_inter_preimage opened isClosed_singleton.isOpen_compl
+  let elect (v : S) : {p : ℝ × Key // 0<p.1 ∧ Checked v p.1 p.2} := by
+    have unit : stressMetricForm g x ((originalChartTensorEquiv tensor hx).symm v.val)
+        ((originalChartTensorEquiv tensor hx).symm v.val)=1 := by
+      have val := v.property.2
+      rw [atPoint,nominalChartEnergy_original basis₀ (chart i) tensor g x hx] at val
+      exact val
+    let oldData := hits v.val v.property.1 unit
+    let old := Classical.choose oldData
+    let okOld := Classical.choose_spec oldData
+    let w : ObsHost := (terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old)
+    let rooms₀ := okOld.2.2.2 sg sign
+    let R := Classical.choose rooms₀
+    let okR := Classical.choose_spec rooms₀
+    let actions := normal_mean_room_open_box (names:=names) (atlas:=atlas) (fields:=fields)
+      (spray:=spray) (g:=g) tensor basis₀ metric coords chart i (law i) (support i) r sg
+      R N y hy (fun _=>w) continuousAt_const v.val okR.2.2.1
+    let T := Classical.choose actions
+    let okT := Classical.choose_spec actions
+    let node := Classical.choose okT.2
+    let pivots := Classical.choose_spec okT.2
+    let pivot := Classical.choose pivots
+    let sources := Classical.choose_spec pivots
+    let source := Classical.choose sources
+    let cells := Classical.choose_spec sources
+    let cell := Classical.choose cells
+    let paid := Classical.choose_spec cells
+    let widths := paid.2.2.2.2.2.2.2
+    let rad := Classical.choose widths
+    let okRad := Classical.choose_spec widths
+    refine ⟨(rad,⟨old,R,T,node,pivot,source,cell⟩),okRad.1,?_⟩
+    exact ⟨okOld.1,okOld.2.1,okOld.2.2.1,okR.1,okR.2.1,okT.1,
+      paid.1,paid.2.1,paid.2.2.1,paid.2.2.2.1,paid.2.2.2.2.1,paid.2.2.2.2.2.1,
+      paid.2.2.2.2.2.2.1,okRad.1,okRad.2.1,okRad.2.2⟩
+  let size := fun v : S => (elect v).val.1
+  have pos (v : S) : 0<size v := (elect v).property.1
+  let keys := fun v : S => (elect v).val.2
+  have checked (v : S) : Checked v (size v) (keys v) := (elect v).property.2
+  have forget (v : S) (d : ℝ) (key : Key) (h : Checked v d key) :
+      ActualNormalBox (names:=names) (atlas:=atlas) (fields:=fields) (spray:=spray) (g:=g)
+        tensor basis₀ metric coords chart i (law i) (support i) r sg N y v.val d := by
+    rcases key with ⟨old,R,T,node,pivot,source,cell⟩
+    obtain ⟨_,_,_,member,margin,hT,paid⟩ := h
+    exact ⟨(terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old),
+      R,member,margin,T,hT,node,pivot,source,cell,paid⟩
+  let box (j : S) := Metric.ball y (size j) ×ˢ Metric.ball j.val (size j)
+  have cover (v : Fibre) (_ : v∈K) : (y,v)∈discard ∨ ∃ j,(y,v)∈box j := by
+    by_cases good : v∈S
+    · exact Or.inr ⟨⟨v,good⟩,Metric.mem_ball_self (pos _),Metric.mem_ball_self (pos _)⟩
+    · apply Or.inl
+      refine ⟨⟨hy,mem_univ _⟩,?_⟩
+      intro eq
+      have eq₁ : data (y,v)=((0:ObsOut),(1:ℝ)) := eq
+      exact good ⟨congrArg Prod.fst eq₁,congrArg Prod.snd eq₁⟩
+  obtain ⟨I,O,openO,yO,covered⟩ := finite_cells_on_compact_fiber y K compactK discard openD box
+    (fun _ => Metric.isOpen_ball.prod Metric.isOpen_ball) cover
+  refine ⟨I,size,(fun u => keys u.val),(fun v _ => forget v (size v) (keys v) (checked v)),
+    (fun u => checked u.val),O∩V,openO.inter openV,⟨yO,inV⟩,inter_subset_right.trans Vsub,?_⟩
+  intro z hz v null unit
+  have vK : v∈K := cap z hz.2 v unit
+  have value : data (z,v)=((0:ObsOut),(1:ℝ)) := Prod.ext null unit
+  exact covered z hz.1 v vK (fun outside => outside.2 value)
+
+theorem finite_normal_mean_kernel_cells_all
+    (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
+    (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
+    (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
+    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
+    (r : ℝ) (i : «ι») (x : M) (hx : x∈(extChartAt IM (chart i)).source)
+    {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
+    (N : NormalMeanChart Fibre qFrame F e σ) (y : Model) (hy : y∈N.domain)
+    (point : Model→Model) (hpoint : ContinuousOn point N.domain)
+    (hdom : MapsTo point N.domain (extChartAt IM (chart i)).target)
+    (atPoint : point y=(extChartAt IM (chart i)) x)
+    (hits : meanRooms basis₀ metric coords chart law support r i x hx N y) (sg : ℝ) (sign : sg=1 ∨ sg= -1) :
+    let ref := extChartAt IM (chart i)
+    let S := {v : Fibre | v∈(N.row y).ker ∧
+      nominalChartEnergy basis₀ (chart i) tensor g (point y,v)=1}
+    ∃ indices : Finset S,∃ size : S→ℝ,(∀ v∈indices,
+        ActualNormalBox (names:=names) (atlas:=atlas) (fields:=fields) (spray:=spray) (g:=g)
+          tensor basis₀ metric coords chart i (law i) (support i) r sg N y v.val (size v)) ∧
+      ∃ O : Set Model,IsOpen O ∧ y∈O ∧ O⊆N.domain ∧
+        ∀ z∈O,∀ v∈(N.row z).ker,
+          nominalChartEnergy basis₀ (chart i) tensor g (point z,v)=1 →
+          ∃ j∈indices,z∈Metric.ball y (size j) ∧ v∈Metric.ball j.val (size j) := by
+  intro ref S
+  obtain ⟨I,size,_,boxes,_,window⟩ := finite_normal_mean_kernel_cells_with_data
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors) (hh:=hh)
+    (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray)
+    tensor basis₀ metric coords chart charts law support r i x hx N y hy point hpoint hdom atPoint hits sg sign
+  exact ⟨I,size,boxes,window⟩
+```
+
+### Preserve both original signs and the common paid ball
+
+The next candidate replaces the first call of finite_signed_normal_mean_prices_all by an internal stronger call. The same two open sets, forcing germ, closed ball, frame/row/forcing/position prices and coverage are retained. Each Boolean sign keeps its own finite indices and data. There is no assertion that the positive and negative signs have the same cells.
+
+
+```lean
+private theorem finite_signed_normal_mean_prices_all_with_data
+    (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
+    (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
+    (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
+    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
+    (r : ℝ) (i : «ι») (x : M) (hx : x∈(extChartAt IM (chart i)).source)
+    {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
+    (N : NormalMeanChart Fibre qFrame F e σ) (y : Model) (hy : y∈N.domain)
+    (point : Model→Model) (hpoint : ContinuousOn point N.domain)
+    (hdom : MapsTo point N.domain (extChartAt IM (chart i)).target)
+    (atPoint : point y=(extChartAt IM (chart i)) x)
+    (hits : meanRooms basis₀ metric coords chart law support r i x hx N y)
+    (demand : Model→StrongDual ℝ Fibre) (forcing : N.forcing=ᶠ[𝓝 y] demand) :
+    let ref := extChartAt IM (chart i)
+    let S := {v : Fibre | v∈(N.row y).ker ∧ nominalChartEnergy basis₀ (chart i) tensor g (point y,v)=1}
+    let polarity := fun b : Bool => if b then (1:ℝ) else -1
+    let packet := fun z₀ : ObsHost => nominalShape basis₀ (chart i) z₀.1
+    let angular := fun z₀ : ObsHost => nominalJet basis₀ (chart i) z₀.1
+    let Key := Σ _old : Old x, Σ R : outputRoom basis₀ chart i,
+      Σ _T : ObsOut →L[ℝ] ObsOut, Σ node : ↥(R.core ×ˢ orthogonalOutputActions ObsOut),
+      Σ pivot : StrongDual ℝ (StrongDual ℝ Model),
+      Σ _source : NativeCubicCenter 96 tensor metric coords (outputOrbitShape (R.shape packet) node)
+        (outputOrbitJet (R.jet angular) node) pivot.ker pivot.ker (Fin 96),
+        NativeMarkedCell 96 (ObsHost × (ObsOut→L[ℝ] ObsOut)) pivot.ker Model Fibre ObsOut (Fin n)
+    let Checked (sg : ℝ) (v : S) (d : ℝ) (datum : Key) : Prop := match datum with
+      | ⟨old,R,T,node,pivot,source,cell⟩ =>
+        let w : ObsHost := (terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old)
+        let here : roomShell basis₀ chart i := ⟨node.val.1,R.subset node.property.1⟩
+        stressMetricForm g x old old=1 ∧ old∈actualAngularKernel terminalWidth x ∧
+        ‖v.val-w.2‖<r ∧ w∈R.core ∧ r≤R.margin ∧ T∈orthogonalOutputActions ObsOut ∧
+        (source.stress:Fibre)=node.val.1.2 ∧ source.sign=sg ∧ 0<r ∧ r≤cell.scale ∧
+        0<cell.constant ∧ IsOpen cell.guard ∧ cell.smoothOnGuard ∧ 0<d ∧
+        Metric.ball y d⊆N.domain ∧
+        ∀ z₀∈Metric.ball y d,let sample := ((w,T),(N.row z₀,fderiv ℝ N.row z₀))
+          cell.works tensor metric coords source (law i here cell.d) (support i here cell.d) sample ∧
+          ∀ v'∈Metric.ball v.val d,∀ a : ℝ,0≤a → a≤r → ∀ t∈support i here cell.d,
+            r<cell.sampledStress tensor source.chart sample v' sg a t
+    ∃ d>0,let ball := Metric.closedBall y d
+      ball⊆N.domain ∧ EqOn N.forcing demand ball ∧
+      (∀ m : ℕ,∃ C≥0,∀ z∈ball,∀ k≤m,
+          ‖iteratedFDeriv ℝ k N.frame z‖≤C ∧ ‖iteratedFDeriv ℝ k N.row z‖≤C ∧
+          ‖iteratedFDeriv ℝ k N.forcing z‖≤C ∧ ‖iteratedFDeriv ℝ k N.position z‖≤C) ∧
+      ∀ b : Bool,∃ indices : Finset S,∃ size : S→ℝ,∃ datum : (u : ↥indices)→Key,
+          (∀ v∈indices,
+        ActualNormalBox (names:=names) (atlas:=atlas) (fields:=fields) (spray:=spray) (g:=g)
+          tensor basis₀ metric coords chart i (law i) (support i) r (polarity b) N y v.val (size v)) ∧
+        (∀ u : ↥indices,Checked (polarity b) u.val (size u.val) (datum u)) ∧
+        ∀ z∈ball,∀ v∈(N.row z).ker,
+          nominalChartEnergy basis₀ (chart i) tensor g (point z,v)=1 →
+          ∃ j∈indices,z∈Metric.ball y (size j) ∧ v∈Metric.ball j.val (size j) := by
+  classical
+  intro ref S polarity packet angular Key Checked
+  have both (b : Bool) : polarity b=1 ∨ polarity b= -1 := by cases b <;> simp [polarity]
+  have one (b : Bool) := finite_normal_mean_kernel_cells_with_data (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors)
+    (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray)
+    tensor basis₀ metric coords chart charts law support r i x hx N y hy point hpoint hdom atPoint hits
+    (polarity b) (both b)
+  choose indices size datum cells checked O opened atO inDomain covers using one
+  have localEq : {z : Model | N.forcing z=demand z}∈𝓝 y := forcing
+  have area := ((opened true).mem_nhds (atO true)).inter (((opened false).mem_nhds (atO false)).inter localEq)
+  obtain ⟨ε,he,within⟩ := Metric.mem_nhds_iff.mp area
+  let d := ε/2
+  have hd : 0<d := half_pos he
+  have fit := (Metric.closedBall_subset_ball (half_lt_self he)).trans within
+  have domain : Metric.closedBall y d⊆N.domain := fun _ hz => inDomain true (fit hz).1
+  refine ⟨d,hd,domain,(fun z hz => (fit hz).2.2),?_,?_⟩
+  · exact priced_normal_chart_on_closed_ball N y d domain
+  · intro b
+    refine ⟨indices b,size b,datum b,cells b,checked b,?_⟩
+    intro z hz
+    have zO : z∈O b := by
+      cases b with
+      | false => exact (fit hz).2.1
+      | true => exact (fit hz).1
+    exact covers b z zO
+
+theorem finite_signed_normal_mean_prices_all
+    (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
+    (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
+    (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
+    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
+    (r : ℝ) (i : «ι») (x : M) (hx : x∈(extChartAt IM (chart i)).source)
+    {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
+    (N : NormalMeanChart Fibre qFrame F e σ) (y : Model) (hy : y∈N.domain)
+    (point : Model→Model) (hpoint : ContinuousOn point N.domain)
+    (hdom : MapsTo point N.domain (extChartAt IM (chart i)).target)
+    (atPoint : point y=(extChartAt IM (chart i)) x)
+    (hits : meanRooms basis₀ metric coords chart law support r i x hx N y)
+    (demand : Model→StrongDual ℝ Fibre) (forcing : N.forcing=ᶠ[𝓝 y] demand) :
+    let ref := extChartAt IM (chart i)
+    let S := {v : Fibre | v∈(N.row y).ker ∧ nominalChartEnergy basis₀ (chart i) tensor g (point y,v)=1}
+    let polarity := fun b : Bool => if b then (1:ℝ) else -1
+    ∃ d>0,let ball := Metric.closedBall y d
+      ball⊆N.domain ∧ EqOn N.forcing demand ball ∧
+      (∀ m : ℕ,∃ C≥0,∀ z∈ball,∀ k≤m,
+          ‖iteratedFDeriv ℝ k N.frame z‖≤C ∧ ‖iteratedFDeriv ℝ k N.row z‖≤C ∧
+          ‖iteratedFDeriv ℝ k N.forcing z‖≤C ∧ ‖iteratedFDeriv ℝ k N.position z‖≤C) ∧
+      ∀ b : Bool,∃ indices : Finset S,∃ size : S→ℝ,(∀ v∈indices,
+        ActualNormalBox (names:=names) (atlas:=atlas) (fields:=fields) (spray:=spray) (g:=g)
+          tensor basis₀ metric coords chart i (law i) (support i) r (polarity b) N y v.val (size v)) ∧
+        ∀ z∈ball,∀ v∈(N.row z).ker,
+          nominalChartEnergy basis₀ (chart i) tensor g (point z,v)=1 →
+          ∃ j∈indices,z∈Metric.ball y (size j) ∧ v∈Metric.ball j.val (size j) := by
+  intro ref S polarity
+  obtain ⟨d,positive,domain,same,prices,both⟩ := finite_signed_normal_mean_prices_all_with_data
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors)
+    (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray)
+    tensor basis₀ metric coords chart charts law support r i x hx N y hy point hpoint hdom atPoint hits
+    demand forcing
+  refine ⟨d,positive,domain,same,prices,?_⟩
+  intro b
+  obtain ⟨I,size,_,boxes,_,cover⟩ := both b
+  exact ⟨I,size,boxes,cover⟩
+```
+
+### Build the field directly from the selected cell
+
+MaterialHaarField is declared only later, at Measured8252. Therefore the earlier election carries raw data and checked facts; the following 96-line private helper belongs after that declaration. It consumes the actual cell, source, stem, Haar measure and radius without any box.choose. All five field equalities are ordinary equalities on the same types. The mass, integral, smoothness and strict signed readings remain those of the original source.
+
+
+```lean
+private theorem haar_column_of_selected_cell
+    {C₀ : Vg →L[ℝ] CriticalEmbedding.E qFrame}
+    {dC₀ : Model →L[ℝ] Vg →L[ℝ] CriticalEmbedding.E qFrame}
+    (pivot : StrongDual ℝ (StrongDual ℝ Model))
+    (source : NativeCubicCenter 96 N.stress met eb C₀ dC₀ pivot.ker pivot.ker (Fin 96))
+    (cell : NativeMarkedCell 96
+      ((HeldChartMark Model (n/20) × Vg) × (CriticalEmbedding.E qFrame →L[ℝ] CriticalEmbedding.E qFrame))
+      pivot.ker Model Vg (CriticalEmbedding.E qFrame) (Fin n))
+    (stem : (HeldChartMark Model (n/20) × Vg) × (CriticalEmbedding.E qFrame →L[ℝ] CriticalEmbedding.E qFrame))
+    (Bdy : Set (NativeMarkSource 96 cell.d)) (μ : Measure (NativeMarkSource 96 cell.d))
+    [μ.IsAddHaarMeasure] (compact : IsCompact Bdy) (mass : 0<μ Bdy)
+    (metricPos : ∀ v : Vg,v≠0 → 0<met v v)
+    (r sg : ℝ) (y : Model) (v : Vg) (rad : ℝ)
+    (hr : 0<r) (hscale : r≤cell.scale) (op : IsOpen cell.guard) (sm : cell.smoothOnGuard)
+    (hrad : 0<rad) (dom : Metric.ball y rad⊆N.domain)
+    (price : ∀ z₀∈Metric.ball y rad,
+      let sample := frozen_mean_jet N stem z₀
+      cell.works N.stress met eb source μ Bdy sample ∧
+      ∀ v'∈Metric.ball v rad,∀ a : ℝ,0≤a → a≤r → ∀ t∈Bdy,
+        r<cell.sampledStress N.stress source.chart sample v' sg a t) :
+    let ν := compactMaterialHaar Bdy μ
+    let O := Metric.ball y rad
+    let jet := frozen_mean_jet N stem
+    let offset := fun z => cell.sectionPoint (jet z)
+    let inc := frozen_mean_point (N:=N) cell stem
+    let freq := fun p => source.chart (1,cell.angle (inc p))
+    let H := fun p => cell.hessian (inc p)
+    let right := fun p => cell.right (inc p)
+    let mark := fun (z : Model) (t : Bdy) =>
+      let p := (z,offset z+r • t.val)
+      N.complexColumnMark z (freq p) (right p 0) (right p 1)
+        (1*nativeGaussianMass (markHessianForm (H p)
+          (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)*1)
+    0<ν univ ∧
+    (∃ F₁ : MaterialHaarField N eb cell.d Bdy O r mark,
+      F₁.anchor=(y,offset y) ∧ F₁.offset=offset ∧ F₁.frequency=freq ∧
+      F₁.angular.hessian=H ∧ F₁.angular.right=right) ∧
+    ContDiffOn ℝ ∞ (fun z => N.primaryColumn z ν (mark z)) O ∧
+    ∀ z∈O,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
+      ∀ w∈Metric.ball v rad,(∀ t,0<sg*N.primaryIntegrand z (mark z t) w) ∧
+        0<sg*N.primaryColumn z ν (mark z) w := by
+  classical
+  intro ν O jet offset inc freq H right mark
+  letI : CompactSpace Bdy := isCompact_iff_compactSpace.mp compact
+  letI : IsFiniteMeasure ν := (compactMaterialHaar_spec Bdy μ compact).1
+  let geom := EuclideanSpace.equiv (Fin n) ℝ
+  have one (z : Model) (hz : z∈Metric.ball y rad) :
+      Integrable (fun t : Bdy => N.primaryIntegrand z (mark z t)) ν ∧ 0<ν univ ∧
+      ∀ w'∈Metric.ball v rad,(∀ t : Bdy,0<sg*N.primaryIntegrand z (mark z t) w') ∧
+        0<sg*N.primaryColumn z ν (mark z) w' := by
+    obtain ⟨works,read⟩ := price z hz
+    let co := (stdOrthonormalBasis ℝ (N.row z).ker).repr.toContinuousLinearEquiv
+    obtain ⟨int,mass',col⟩ := purchased_angular_column (N:=N) (hy:=dom hz)
+      (metric:=met) (basis:=eb) (source:=source) (cell:=cell) (stem:=stem)
+      (opened:=op) (smooth:=sm) (works:=works) metricPos compact
+      mass geom co r hr hscale 1 zero_lt_one (fun _ => 1) continuous_const (fun _ => zero_lt_one)
+    refine ⟨int,mass',?_⟩
+    intro w' hw'
+    exact col sg w' (fun t => hr.trans (read w' hw' r hr.le le_rfl t.val t.property))
+  have yc : y∈Metric.ball y rad := Metric.mem_ball_self hrad
+  let G := frozen_purchased_angular_field (N:=N) (hy:=dom yc) (metric:=met) (basis:=eb)
+    (source:=source) (cell:=cell) (stem:=stem) (opened:=op) (smooth:=sm) (works:=(price y yc).1) metricPos
+  let Z := NativeMarkSource 96 cell.d
+  let site : Z × Model → Model × Z := fun p => (p.2,offset p.2+r • p.1)
+  let W := Prod.snd ⁻¹' O ∩ site ⁻¹' G.guard
+  have offsetSmooth : ContDiffOn ℝ ∞ offset O := by
+    intro z hz
+    exact ((price z hz).1.2.1.comp z
+      ((frozen_mean_jet_smooth N stem).contDiffAt (N.openDomain.mem_nhds (dom hz)))).contDiffWithinAt
+  have reg : ContDiffOn ℝ ∞ site (Prod.snd ⁻¹' O) :=
+    contDiffOn_snd.prodMk ((offsetSmooth.comp contDiffOn_snd (fun _ h => h)).add (contDiffOn_fst.const_smul r))
+  have openD : IsOpen (Prod.snd ⁻¹' O : Set (Z×Model)) := Metric.isOpen_ball.preimage continuous_snd
+  have openW : IsOpen W := reg.continuousOn.isOpen_inter_preimage openD G.isOpen_guard
+  have mj := G.unitColumn_smooth.comp (reg.mono (show W⊆Prod.snd ⁻¹' O from inter_subset_left))
+    (show MapsTo site W G.guard from fun _ h => h.2)
+  have joint (z : Model) (hz : z∈O) (t : Bdy) : (t.val,z)∈W := by
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := (price z hz).1
+    exact ⟨hz,dom hz,(fiber r hr hscale).1 t.property⟩
+  let shader : MaterialHaarField N eb cell.d Bdy O r mark :=
+    { anchor:=(y,offset y), frequency:=fun p => source.chart (1,cell.angle (frozen_mean_point (N:=N) cell stem p)),
+      angular:=G, offset:=offset, offsetSmooth:=offsetSmooth, inside:=fun z hz t => (joint z hz t).2,
+      realizes:=by
+        intro z hz t
+        change N.complexColumnMark z (freq (z,offset z+r • t.val)) _ _
+            (1*nativeGaussianMass (markHessianForm (H (z,offset z+r • t.val)) geom Complex.imCLM)*1)=
+          N.complexColumnMark z (freq (z,offset z+r • t.val)) _ _
+            (nativeGaussianMass (markHessianForm (H (z,offset z+r • t.val)) geom Complex.imCLM))
+        simp only [one_mul,mul_one] }
+  refine ⟨(one y yc).2.1,⟨shader,rfl,rfl,rfl,rfl,rfl⟩,?_,fun z hz => ⟨(one z hz).1,(one z hz).2.2⟩⟩
+  apply (compact_parameter_integral_smoothOn ν W openW O Metric.isOpen_ball
+    (fun p => G.unitColumn (site p)) mj ((↑) : Bdy→Z) continuous_subtype_val joint).congr
+  intro z hz
+  apply integral_congr_ae
+  exact ae_of_all _ fun t => by
+    have same := G.unitColumn_same (site (t.val,z)) 1 1
+    simpa only [one_mul,one_smul] using same
+```
+
+The following complete local consumer uses the same datum in the goal and in Checked. The simultaneous generalize followed by Sigma elimination avoids changing the source behind the proof. Its context is a strong room constructor that already has the 154-line result I, size, datum and checked, plus the original N.stress=j₀. It is not a conversion from an arbitrary weak FullNormalMeanPaymentAt.
+
+
+```lean
+  let Shell := pencilShell
+  subst j₀
+  let FieldAt (u : ↥I) : Prop := match datum u with
+    | ⟨old,R,T,node,pivot,source,cell⟩ =>
+      let w := (terminalMark (chart i) terminalWidth x,originalChartTensorEquiv N.stress hx old)
+      let here : Shell := ⟨node.val.1,R.subset node.property.1⟩
+      let stem := (w,T)
+      let Bdy := bodies i here cell.d
+      let ν := compactMaterialHaar Bdy (laws i here cell.d)
+      let O := Metric.ball y (size u.val)
+      let offset := fun z : Model => cell.sectionPoint (frozen_mean_jet N stem z)
+      let inc := frozen_mean_point (N:=N) cell stem
+      let freq := fun p => source.chart (1,cell.angle (inc p))
+      let H := fun p => cell.hessian (inc p)
+      let right := fun p => cell.right (inc p)
+      let mark := fun (z : Model) (t : Bdy) =>
+        let p := (z,offset z+r • t.val)
+        N.complexColumnMark z (freq p) (right p 0) (right p 1)
+          (1*nativeGaussianMass (markHessianForm (H p)
+            (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)*1)
+      0<ν univ ∧
+      (∃ F₁ : MaterialHaarField N eb cell.d Bdy O r mark,
+        F₁.anchor=(y,offset y) ∧ F₁.offset=offset ∧ F₁.frequency=freq ∧
+        F₁.angular.hessian=H ∧ F₁.angular.right=right) ∧
+      ContDiffOn ℝ ∞ (fun z => N.primaryColumn z ν (mark z)) O ∧
+      ∀ z∈O,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
+        ∀ w'∈Metric.ball u.val.val (size u.val),
+          (∀ t,0<sg*N.primaryIntegrand z (mark z t) w') ∧
+          0<sg*N.primaryColumn z ν (mark z) w'
+  have each (u : ↥I) : FieldAt u := by
+    have h := checked u
+    dsimp only [FieldAt]
+    generalize hkey : datum u = key at h ⊢
+    rcases key with ⟨old,R,T,node,pivot,source,cell⟩
+    obtain ⟨_,_,_,_,_,_,_,_,hr,hscale,_,op,sm,hrad,dom,price⟩ := h
+    let w := (terminalMark (chart i) terminalWidth x,originalChartTensorEquiv N.stress hx old)
+    let here : Shell := ⟨node.val.1,R.subset node.property.1⟩
+    letI : (laws i here cell.d).IsAddHaarMeasure := isHaar here cell.d
+    exact haar_column_of_selected_cell (N:=N) (met:=met) (eb:=eb)
+      pivot source cell (w,T) (bodies i here cell.d) (laws i here cell.d)
+      (compact here cell.d) (mass here cell.d) metricPos r sg y u.val.val (size u.val)
+      hr hscale op sm hrad dom price
+```
+
+### Carry the same data into the first physical room
+
+Use the existing positive-sign coverage, actual index : Fin count ≃ ↥I, rad j=size(index j).val, nonempty unit direction, readUnit and nullity from Measured11796-11809. The following 75 lines replace the old selection of a bare field and keep its accompanying identities. The graph, window, radius, measure, original mark, integrals and regularity in P remain the actual construction. If earlier statements are placed after subst j₀, their former j₀ argument must also be N.stress.
+
+
+```lean
+  let raw (j : Fin count) := datum (index j)
+  let source (j : Fin count) := (raw j).2.2.2.2.2.1
+  let cell (j : Fin count) := (raw j).2.2.2.2.2.2
+  let sheet (j : Fin count) : Shell :=
+    ⟨(raw j).2.2.2.1.val.1,(raw j).2.1.subset (raw j).2.2.2.1.property.1⟩
+  let arity (j : Fin count) := (cell j).d
+  let Bdy (j : Fin count) := bodies i (sheet j) (arity j)
+  let ν (j : Fin count) := compactMaterialHaar (Bdy j) (laws i (sheet j) (arity j))
+  let stem (j : Fin count) :=
+    ((terminalMark (chart i) terminalWidth x,originalChartTensorEquiv N.stress hx (raw j).1),
+      (raw j).2.2.1)
+  let off (j : Fin count) (z : Model) := (cell j).sectionPoint (frozen_mean_jet N (stem j) z)
+  let inc (j : Fin count) := frozen_mean_point (N:=N) (cell j) (stem j)
+  let freq (j : Fin count) (p : Model×NativeMarkSource 96 (arity j)) :=
+    (source j).chart (1,(cell j).angle (inc j p))
+  let H (j : Fin count) (p : Model×NativeMarkSource 96 (arity j)) := (cell j).hessian (inc j p)
+  let right (j : Fin count) (p : Model×NativeMarkSource 96 (arity j)) := (cell j).right (inc j p)
+  let mark (j : Fin count) (z : Model) (t : Bdy j) :=
+    let p := (z,off j z+r • t.val)
+    N.complexColumnMark z (freq j p) (right j p 0) (right j p 1)
+      (1*nativeGaussianMass (markHessianForm (H j p)
+        (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)*1)
+  let Field (j : Fin count) := MaterialHaarField N eb (arity j) (Bdy j) (Metric.ball y (rad j)) r (mark j)
+  let Trace (j : Fin count) (F₁ : Field j) : Prop :=
+    F₁.anchor=(y,off j y) ∧ F₁.offset=off j ∧ F₁.frequency=freq j ∧
+    F₁.angular.hessian=H j ∧ F₁.angular.right=right j
+  have col (j : Fin count) :
+      0<ν j univ ∧ (∃ F₁ : Field j,Trace j F₁) ∧
+      ContDiffOn ℝ ∞ (fun z => N.primaryColumn z (ν j) (mark j z)) (Metric.ball y (rad j)) ∧
+      ∀ z∈Metric.ball y (rad j),Integrable (fun t => N.primaryIntegrand z (mark j z t)) (ν j) ∧
+        ∀ v'∈Metric.ball (index j).val.val (rad j),
+          (∀ t,0<(1:ℝ)*N.primaryIntegrand z (mark j z t) v') ∧
+          0<(1:ℝ)*N.primaryColumn z (ν j) (mark j z) v' := by
+    have h := each (index j)
+    dsimp only [FieldAt] at h
+    dsimp only [Trace,Field,mark,freq,H,right,inc,off,stem,ν,Bdy,arity,sheet,cell,source,raw]
+    generalize he : datum (index j) = key at h ⊢
+    rcases key with ⟨old,R,T,node,pivot,src,c⟩
+    exact h
+  let charged (j : Fin count) : {F₁ : Field j // Trace j F₁} :=
+    ⟨(col j).2.1.choose,(col j).2.1.choose_spec⟩
+  let field (j : Fin count) : Field j := (charged j).val
+  have hRad (u : ↥I) : 0<r ∧ 0<size u.val := by
+    have hu := checked u
+    generalize he : datum u = key at hu
+    rcases key with ⟨old,R,T,node,pivot,src,c⟩
+    obtain ⟨_,_,_,_,_,_,_,_,hr,_,_,_,_,hrad,_,_⟩ := hu
+    exact ⟨hr,hrad⟩
+  have hp (j : Fin count) : 0<rad j := (hRad (index j)).2
+  have posR : 0<r := (hRad ⟨v₀,inSet⟩).1
+  obtain ⟨graph,graphInside⟩ := PrimaryGaussianTransport.exists_native_kernel_graph N y atN
+  let coords : (N.row y).ker≃L[ℝ]CriticalEmbedding.E n := by
+    let e := (stdOrthonormalBasis ℝ (N.row y).ker).repr.toContinuousLinearEquiv
+    exact (congrArg (fun k => (N.row y).ker≃L[ℝ]CriticalEmbedding.E k) nullity).mp e
+  let W := (Metric.ball y d₀ ∩ graph.domain) ∩ ⋂ j : Fin count,Metric.ball y (rad j)
+  have openW : IsOpen W :=
+    (Metric.isOpen_ball.inter graph.isOpen_domain).inter (isOpen_iInter_of_finite fun _ => Metric.isOpen_ball)
+  have yc : y∈W := ⟨⟨Metric.mem_ball_self hd₀,graph.center_mem⟩,mem_iInter.mpr fun j => Metric.mem_ball_self (hp j)⟩
+  have into (j : Fin count) : W⊆Metric.ball y (rad j) := fun _ hz => mem_iInter.mp hz.2 j
+  let P : MaterialHaarRoom (laws i) (bodies i) N y :=
+    { count:=count, positiveCount:=positiveCount, sheet:=sheet, arity:=arity, mark:=mark,
+      graph:=graph, coordinates:=coords, window:=W, openWindow:=openW, atCenter:=yc,
+      basis:=eb, samplingRadius:=r, radius_pos:=posR,
+      original:=fun j => { anchor:=(field j).anchor, frequency:=(field j).frequency,
+        angular:=(field j).angular, offset:=(field j).offset,
+        offsetSmooth:=(field j).offsetSmooth.mono (into j),
+        inside:=fun z hz t => (field j).inside z (into j hz) t,
+        realizes:=fun z hz t => (field j).realizes z (into j hz) t },
+      inGraph:=fun _ h => h.1.2, inDomain:=fun _ h => graphInside h.1.2, mass:=fun j => (col j).1,
+      integrable:=fun z hz j => ((col j).2.2.2 z (into j hz)).1, regular:=fun j => (col j).2.2.1.mono (into j) }
+  have components (j : Fin P.count) :
+      P.sheet j=sheet j ∧ P.arity j=arity j ∧ P.mark j=mark j ∧
+      (P.original j).anchor=(y,off j y) ∧ (P.original j).offset=off j ∧
+      (P.original j).frequency=freq j ∧ (P.original j).angular.hessian=H j ∧
+      (P.original j).angular.right=right j := ⟨rfl,rfl,rfl,(charged j).property⟩
+```
+
+When leaving this local construction, carry the count identity and the dependent field identities with the same P. The signed tail below is the original proof with its eliminated j₀ argument corrected to N.stress. Fin.cast rfl reduces to the original index. The exterior theorem must retain the datum/index that define the right-hand sides; returning only the old bare existence discards this result.
+
+
+```lean
+  have signed : (P.menu y P.atCenter).Signed := by
+    apply physical_menu_signed_of_unit_stresses (P.menu y P.atCenter) N.stress g x hx
+    intro w ker uw
+    obtain ⟨u,iu,yu,wu⟩ := covered y center w ker ((readUnit w).trans uw)
+    let j := index.symm ⟨u,iu⟩
+    have found : (index j).val=u := congrArg Subtype.val (index.apply_symm_apply ⟨u,iu⟩)
+    have near : w∈Metric.ball (index j).val.val (rad j) := by simpa only [rad,found] using wu
+    have sign := (((col j).2.2.2 y (into j yc)).2 w near).2
+    refine ⟨j,?_⟩
+    rw [P.menu_column y P.atCenter]
+    simpa only [one_mul] using sign
+  have result : ∃ P₀ : MaterialHaarRoom (laws i) (bodies i) N y,
+      P₀.samplingRadius=r ∧ P₀.window⊆Metric.ball y d₀ ∧ EqOn N.forcing demand P₀.window ∧
+      (P₀.menu y P₀.atCenter).Signed ∧ ∃ h : P₀.count=count,∀ j : Fin P₀.count,
+        let k : Fin count := Fin.cast h j
+        P₀.sheet j=sheet k ∧ P₀.arity j=arity k ∧ HEq (P₀.mark j) (mark k) ∧
+        HEq (P₀.original j).anchor (y,off k y) ∧ HEq (P₀.original j).offset (off k) ∧
+        HEq (P₀.original j).frequency (freq k) ∧ HEq (P₀.original j).angular.hessian (H k) ∧
+        HEq (P₀.original j).angular.right (right k) := by
+    refine ⟨P,rfl,(fun _ hz => hz.1.1),(fun z hz => same (Metric.ball_subset_closedBall hz.1.1)),
+      signed,rfl,?_⟩
+    intro j
+    obtain ⟨s₁,s₂,s₃,s₄,s₅,s₆,s₇,s₈⟩ := components j
+    exact ⟨s₁,s₂,heq_of_eq s₃,heq_of_eq s₄,heq_of_eq s₅,heq_of_eq s₆,heq_of_eq s₇,heq_of_eq s₈⟩
+```
+
+The real first-election route is now pinned precisely:
+
+| Existing source point | Required preservation |
+| --- | --- |
+| Measured6251, reached_finite_normal_mean_prices_all_affine | Call the stronger two-sign producer at the original N/forcing/hits choice. |
+| Measured6396-6402, reached_finite_normal_mean_prices_all | Return that same data with the same N; the old wrapper may forget it. |
+| Election516-522, state producer | Consume one visible stronger result and store its dependent data with the original state. |
+| Election417-446, OriginalNormalMeanState | Preserve the first data, original x/hx and proof, not just the weak LocalPayment proposition. |
+| Election2003/2010, original_prepared | Build P from the retained positive datum once. Repeating an election from the old hits does not identify the old I/size. |
+| Election2015, prepare_spatial_tables | Preserve the same P and, separately, the first canonical cutoff identity already described in the preceding appendix. |
+
+This path is OPEN until D connects it. The 154/115 old public wrappers are legitimate because their inputs include the original hits and x/hx. A weak FullNormalMeanPaymentAt lacks these data, so it cannot call a strong constructor merely by a forgetful implication in reverse. Either retain its original proof or use a shared private assembler with two genuine suppliers. The cross-module stronger LocalPayment/prepared result must be visible to Election; making every helper private cannot supply that interface. No early book/address is passed to this fallback path, so a specific early registered membership remains a real missing premise supplied by the earlier producer, not a consequence of these identities.
+
+### Original geometry on a real open tube
+
+This complete local block reuses the raw compact tube in jointPhysicalHaarColumn_signed_tube: H, kH, raw, works, original bought, source src, cell, metric and tensor. It prices the actual frequency, both parts of the complex Hessian and both actual ground vectors for every finite m. The price is chosen before the angular scale, angle, raw point and frame in the compact set.
+
+The open set Wg is constructed from the original works on the union of raw balls, the actual surjective row and the original guard. It is not inferred from C-infinity at one point. The zero angular scale uses the original section point; positive scales use the original fiber condition. Empty compact sets and n=0 do not require an invented witness. The fixed frame unit-ball hypothesis is genuine and must come from the actual funded frame.
+
+
+```lean
+  let Θ := NativeMarkSource r cell.d
+  let offsets : Set Θ := (fun p : ℝ × Θ => p.1 • p.2) '' (Icc 0 ρ ×ˢ L)
+  have kOffsets : IsCompact offsets :=
+    (isCompact_Icc.prod compact).image (continuous_fst.smul continuous_snd)
+  let geomK := offsets ×ˢ (H ×ˢ Metric.closedBall (0 : JFrame) 1)
+  have kGeom : IsCompact geomK :=
+    kOffsets.prod (kH.prod (isCompact_closedBall (0 : JFrame) 1))
+  let hostRaw : Θ × JHost → JRaw := fun p => p.2.1
+  let node : Θ × JHost → JRaw × Θ := fun p =>
+    (hostRaw p, cell.sectionPoint (hostRaw p) + p.1)
+  let co := EuclideanSpace.equiv (Fin n) ℝ
+  let face := fun p : Θ × JHost => src.chart (1, cell.angle (node p))
+  let form := fun (part : ℂ →L[ℝ] ℝ) (p : Θ × JHost) =>
+    markHessianForm (cell.hessian (node p)) co part
+  let ground := fun (i : Fin 2) (p : Θ × JHost) =>
+    jointPhysicalGround tensor metric (hostRaw p).2.1 p.2.2 (face p) (cell.right (node p) i)
+  let geom := fun p : Θ × JHost =>
+    (face p, form Complex.imCLM p, form Complex.reCLM p, ground 0 p, ground 1 p)
+  have formSmooth (part : ℂ →L[ℝ] ℝ) :
+      ContDiffOn ℝ ∞ (fun v : JRaw × Θ => markHessianForm (cell.hessian v) co part) cell.guard := by
+    have entries (i j : Fin n) : ContDiffOn ℝ ∞ (fun v => cell.hessian v i j) cell.guard :=
+      contDiffOn_pi.mp (contDiffOn_pi.mp rg.2.2.1 i) j
+    unfold markHessianForm materialPhaseBilinear
+    fun_prop
+  have sRaw : ContDiff ℝ ∞ hostRaw := contDiff_fst.comp contDiff_snd
+  have sRow : ContDiff ℝ ∞ (fun p : Θ × JHost => (hostRaw p).2.1) :=
+    contDiff_fst.comp (contDiff_snd.comp sRaw)
+  have gateK (p : Θ×JHost) (hp : p∈geomK) : node p∈cell.guard := by
+    obtain ⟨⟨a,θ⟩,⟨ha,hθ⟩,shift⟩ := hp.1
+    have work := works (hostRaw p) hp.2.1
+    change (hostRaw p,cell.sectionPoint (hostRaw p)+p.1)∈cell.guard
+    rw [←shift]
+    by_cases zero : a=0
+    · simpa only [zero,zero_smul,add_zero] using work.1
+    · obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := work
+      exact (fiber a (lt_of_le_of_ne ha.1 (Ne.symm zero)) (ha.2.trans small)).1 hθ
+  have geomAt (p : Θ×JHost) (work : cell.works tensor metric basis src μ L (hostRaw p))
+      (hsur : Surjective (hostRaw p).2.1) (hit : node p∈cell.guard) : ContDiffAt ℝ ∞ geom p := by
+    have sec : ContDiffAt ℝ ∞ (fun x : Θ × JHost => cell.sectionPoint (hostRaw x)) p :=
+      work.2.1.comp p sRaw.contDiffAt
+    have sn : ContDiffAt ℝ ∞ node p :=
+      sRaw.contDiffAt.prodMk (sec.add contDiff_fst.contDiffAt)
+    have sf : ContDiffAt ℝ ∞ face p := src.chart.contDiff.contDiffAt.comp p
+      (contDiffAt_const.prodMk ((rg.2.2.2.contDiffAt (og.mem_nhds hit)).comp p sn))
+    have sh (part : ℂ →L[ℝ] ℝ) : ContDiffAt ℝ ∞ (form part) p :=
+      ((formSmooth part).contDiffAt (og.mem_nhds hit)).comp p sn
+    have inv := (metricRowRightInverse_smooth metric positive (hostRaw p).2.1
+      hsur).comp p sRow.contDiffAt
+    have sg (i : Fin 2) : ContDiffAt ℝ ∞ (ground i) p := by
+      have ri := ((rg.1 i).contDiffAt (og.mem_nhds hit)).comp p sn
+      have mixed := sf.clm_comp
+        ((contractionKernelCovectorOperator tensor.toLinearMap).contDiff.contDiffAt.comp p ri)
+      let sharp := (InnerProductSpace.toDual ℝ JOut).symm.toContinuousLinearEquiv
+      exact (contDiff_snd.comp contDiff_snd).contDiffAt.clm_apply
+        (sharp.toContinuousLinearMap.contDiff.contDiffAt.comp p (mixed.clm_comp inv))
+    exact sf.prodMk ((sh Complex.imCLM).prodMk ((sh Complex.reCLM).prodMk
+      ((sg 0).prodMk (sg 1))))
+  let near : Set JRaw := ⋃ z : V, Metric.ball (z:JRaw) ρ
+  have on : IsOpen near := isOpen_iUnion fun _ => Metric.isOpen_ball
+  let base : Set (Θ × JHost) := hostRaw ⁻¹' near ∩ {p | Surjective (hostRaw p).2.1}
+  have ob : IsOpen base := (on.preimage sRaw.continuous).inter
+    (CriticalEmbedding.Stress.isOpen_surjective_finite_target.preimage sRow.continuous)
+  have workBase (p : Θ × JHost) (hp : p ∈ base) : cell.works tensor metric basis src μ L (hostRaw p) := by
+    obtain ⟨z, hz⟩ := mem_iUnion.mp hp.1
+    exact bought z.val z.property _ (Metric.mem_ball.mp hz).le
+  have sNode : ContDiffOn ℝ ∞ node base := by
+    intro p hp
+    exact (sRaw.contDiffAt.prodMk (((workBase p hp).2.1.comp p sRaw.contDiffAt).add
+      contDiff_fst.contDiffAt)).contDiffWithinAt
+  let Wg := base ∩ node ⁻¹' cell.guard
+  have ow : IsOpen Wg := sNode.continuousOn.isOpen_inter_preimage ob og
+  have regG : ContDiffOn ℝ ∞ geom Wg := fun p hp =>
+    (geomAt p (workBase p hp.1) hp.1.2 hp.2).contDiffWithinAt
+  have inWg : geomK ⊆ Wg := by
+    intro p hp
+    obtain ⟨hsur, z, hz, hdist⟩ := raw (hostRaw p) hp.2.1
+    exact ⟨⟨mem_iUnion.mpr ⟨⟨z,hz⟩, Metric.mem_ball.mpr hdist⟩,hsur⟩,gateK p hp⟩
+  have sGeom (p : Θ × JHost) (hp : p ∈ geomK) : ContDiffAt ℝ ∞ geom p :=
+    regG.contDiffAt (ow.mem_nhds (inWg hp))
+  have geomPrice (M : ℕ) : ∃ B : ℝ, 0 < B ∧ ∀ a ∈ Icc 0 ρ, ∀ θ ∈ L, ∀ w ∈ H,
+      ∀ b : JFrame, ‖b‖ ≤ 1 → ∀ j ≤ M,
+      ‖iteratedFDeriv ℝ j geom (a • θ, (w, b))‖ ≤ B := by
+    obtain ⟨A₀, hA₀, price⟩ := exists_compact_coefficient_jet_price (fun _ : Unit => geomK)
+      (fun _ => kGeom) (fun _ : Unit => geom) (fun _ p hp => sGeom p hp) 0 M
+    refine ⟨A₀ + 1, add_pos_of_nonneg_of_pos hA₀ zero_lt_one, ?_⟩
+    intro a ha θ hθ w hw b hb j hj
+    have mem : (a • θ, (w, b)) ∈ geomK :=
+      ⟨⟨(a, θ), ⟨ha, hθ⟩, rfl⟩, hw, by
+        simpa only [Metric.mem_closedBall, dist_zero_right] using hb⟩
+    exact (show ‖iteratedFDeriv ℝ j geom (a • θ, (w, b))‖ ≤ A₀ by
+      simpa only [Nat.add_zero] using price () j hj (a • θ, (w, b)) mem).trans
+      (le_add_of_nonneg_right zero_le_one)
+```
+
+The original 54-line dampingFloor block in the preceding appendix applies to this same H and offsets, independently of the frame and density. Its positive λ is taken before the late point and scale. The common offset norm bound below is also taken before the angle: no late norm(a*theta) is hidden in the final constant.
+
+The next block assumes the actual N₀, stem, Z⊆N₀.domain, x₀∈Z, rowPrice through m+1 and framePrice through m, together with hw : frozen_mean_jet N₀ stem x₀∈H and hb : norm(N₀.frame x₀)≤1. It calls the existing host supplier exactly once. An independently purchased derivative-row budget may instead use frozen_mean_host_weighted_of_jet and replace R/v by that actual R₁; this is not an automatic replacement.
+
+
+```lean
+  obtain ⟨Bg,hBg,gBound⟩ := geomPrice m
+  obtain ⟨Roff₀, capOff⟩ := kOffsets.exists_bound_of_continuousOn (f:=id) continuous_id.continuousOn
+  let Roff : ℝ := max Roff₀ 0
+  have uniformOff (a : ℝ) (ha : a∈Icc 0 ρ) (θ : Θ) (hθ : θ∈L) : ‖a • θ‖ ≤ Roff :=
+    (capOff _ (show a • θ∈offsets from ⟨(a,θ),⟨ha,hθ⟩,rfl⟩)).trans (le_max_left _ _)
+  let Rhost : ℝ := max (max ‖stem‖ (max R (R/(v:ℝ)))) S
+  have hHost : WeightedJetBound m v Z (frozen_mean_host N₀ stem) Rhost :=
+    frozen_mean_host_weighted_jets N₀ stem inside v m rowPrice framePrice
+  let PΓ : ℝ := (m.factorial:ℝ) * Bg * (1+((m:ℝ)+1)*max Roff Rhost)^m
+  let ins := fun x : Model => (a • θ, frozen_mean_host N₀ stem x)
+  have memIns : ins x₀∈geomK := ⟨⟨(a,θ),⟨ha,hθ⟩,rfl⟩,hw,by
+    simpa only [Metric.mem_closedBall,dist_zero_right] using hb⟩
+  have entered : ins x₀∈Wg := inWg memIns
+  have sIns : ContDiffOn ℝ ∞ ins N₀.domain := contDiffOn_const.prodMk (frozen_mean_host_smooth N₀ stem)
+  have offPaid : WeightedJetBound m v Z (fun _ : Model => a • θ) Roff :=
+    ⟨le_max_right _ _, fun j hj x hx =>
+      ((weighted_jet_constant (a • θ) Z v m).2 j hj x hx).trans (uniformOff a ha θ hθ)⟩
+  have pIns : WeightedJetBound m v Z ins (max Roff Rhost) :=
+    weighted_jet_pair (fun _ : Model => a • θ) (frozen_mean_host N₀ stem)
+      N₀.openDomain contDiffOn_const (frozen_mean_host_smooth N₀ stem) inside v m offPaid hHost
+  let ox := N₀.domain ∩ ins ⁻¹' Wg
+  have openX : IsOpen ox := sIns.continuousOn.isOpen_inter_preimage N₀.openDomain ow
+  let GX := geom ∘ ins
+  have sGX : ContDiffOn ℝ ∞ GX ox := regG.comp (sIns.mono inter_subset_left) (fun _ hy => hy.2)
+  have paidGX (j : ℕ) (hj : j≤m) : (v:ℝ)^j*‖iteratedFDeriv ℝ j GX x₀‖≤PΓ :=
+    weighted_spatial_operator_comp_price ins geom N₀.openDomain ow sIns regG x₀
+      (inside hx₀) hx₀ entered v m (max Roff Rhost) Bg pIns
+      (fun i hi => gBound a ha θ hθ (frozen_mean_jet N₀ stem x₀) hw (N₀.frame x₀) hb i hi) j hj
+  have nonnegΓ : 0≤PΓ := (norm_nonneg (iteratedFDeriv ℝ 0 GX x₀)).trans (by
+    simpa only [pow_zero,one_mul] using paidGX 0 (Nat.zero_le _))
+```
+
+### Universal original kernel, before the actual point
+
+Use the actual compact geometry image, not a ball of arbitrary bilinear forms: an arbitrary coefficient ball would not preserve positive damping. The following block calls the original finite_polynomial_growing_tail at tail order zero. The original coordinate, grade, multi-index, two reading directions, cutoff and finite coefficient index J are retained. Repetition of the two ground vectors is legitimate only when the actual original menu is the corresponding repeatGroundCoefficient data. It does not identify an arbitrary polynomial packet with repeated ground data.
+
+Here χ is the same fixed cutoff already bought before future states, cap is the actual common width slab, and dampingFloor is the same original-tube proof above. The constant C in this and the following numerical blocks is the universal Gaussian tail price; it is distinct from the original affine offset scalar used in the signed history. The full normalized density remains a separate actual input.
+
+
+```lean
+  let Form := Model →L[ℝ] Model →L[ℝ] ℝ
+  let Amb := CriticalEmbedding.E (criticalDim n)
+  let Γ := StrongDual ℝ Model × Form × Form × Amb × Amb
+  let Param := ℝ × (ℝ × Γ)
+  let Big := (ℝ × Param) × Model
+  let UM : Param → PolynomialMark J n (criticalDim n) := fun p =>
+    ⟨p.1,p.2.1,p.2.2.1,p.2.2.2.1,p.2.2.2.2.1,
+      fun _ => p.2.2.2.2.2.1,fun _ => p.2.2.2.2.2.2⟩
+  have smoothUM : PolynomialMarkSmooth UM := by
+    constructor <;> intros <;> dsimp only [UM] <;> fun_prop
+  let KI : Set Γ := geom '' geomK
+  have kI : IsCompact KI := kGeom.image_of_continuousOn (fun p hp => (sGeom p hp).continuousAt.continuousWithinAt)
+  let KU : Set Param := Icc (-cap) cap ×ˢ (Icc (-1:ℝ) 1 ×ˢ KI)
+  have kU : IsCompact KU := isCompact_Icc.prod (isCompact_Icc.prod kI)
+  obtain ⟨λ,hλ,damped⟩ := dampingFloor
+  have low (p : Param) (hp : p∈KU) (y : Model) : λ*‖y‖^2 ≤ (UM p).damping y y := by
+    obtain ⟨g,hg,hge⟩ := hp.2.2
+    obtain ⟨⟨a₁,θ₁⟩,⟨ha₁,hθ₁⟩,off⟩ := hg.1
+    change λ*‖y‖^2 ≤ p.2.2.2.1 y y
+    rw [←hge]
+    change λ*‖y‖^2 ≤ markHessianForm (cell.hessian (g.2.1,cell.sectionPoint g.2.1+g.1)) co Complex.imCLM y y
+    rw [←off]
+    exact damped a₁ ha₁ θ₁ hθ₁ g.2.1 hg.2.1 y
+  let Euniv := fun q : Big => (UM q.1.2).windowDifference χ coord grade multi u t q.1.1 q.2
+  obtain ⟨C,hC,_int,⟨f,sf,loc⟩,_at,bound⟩ := finite_polynomial_growing_tail UM smoothUM χ
+    compactχ smoothχ plateau coord grade multi u t KU kU hλ low m 0
+```
+
+### Recenter all joint variables with their true weighted cost
+
+The following two local helper proofs intentionally use Type, not Type*. At pinned Mathlib56a00585, Tactic/TypeStar.lean (blob9ad0340489994df097c9e41a6636511233b7becf) uses mkFreshLevelParam. A proof-local Type* binder creates a rigid level; these actual calls use only Type0 products of real finite-dimensional spaces. This corrects an elaboration risk without changing any exterior declaration's universe.
+
+The first helper pays v for a centered linear projection: value zero, first derivative norm at most one, all higher derivatives zero. The second pulls an already paid field through a contraction and centers its value. Both use the real original open smooth domain.
+
+
+```lean
+  have linCentered {A₁ B₁ : Type} [NormedAddCommGroup A₁] [NormedSpace ℝ A₁]
+      [NormedAddCommGroup B₁] [NormedSpace ℝ B₁]
+      (L₁ : A₁ →L[ℝ] B₁) (hL : ‖L₁‖ ≤ 1) (p : A₁) :
+      WeightedJetBound m v ({p} : Set A₁) (fun z => L₁ z - L₁ p) (v : ℝ) := by
+    let g := fun z : A₁ => L₁ z - L₁ p
+    have dg : fderiv ℝ g = fun _ : A₁ => L₁ := by
+      funext z
+      exact (L₁.hasFDerivAt.sub_const (L₁ p)).fderiv
+    refine ⟨v.property.le, ?_⟩
+    intro j _ z hz
+    have hzp : z = p := Set.mem_singleton_iff.mp hz
+    subst z
+    change (v : ℝ)^j * ‖iteratedFDeriv ℝ j g p‖ ≤ _
+    cases j with
+    | zero => simpa only [g, pow_zero, norm_iteratedFDeriv_zero, sub_self, norm_zero, mul_zero] using v.property.le
+    | succ i =>
+      rw [← norm_iteratedFDeriv_fderiv, dg]
+      cases i with
+      | zero =>
+        simpa only [pow_one, norm_iteratedFDeriv_zero, mul_one] using
+          (mul_le_mul_of_nonneg_left hL v.property.le)
+      | succ i =>
+        rw [iteratedFDeriv_succ_const, Pi.zero_apply, norm_zero, mul_zero]
+        exact v.property.le
+
+  have pullCentered {A₁ B₁ C₁ : Type} [NormedAddCommGroup A₁] [NormedSpace ℝ A₁]
+      [NormedAddCommGroup B₁] [NormedSpace ℝ B₁] [NormedAddCommGroup C₁] [NormedSpace ℝ C₁]
+      (L₁ : A₁ →L[ℝ] B₁) (hL : ‖L₁‖ ≤ 1) (p : A₁)
+      (f₁ : B₁ → C₁) (O : Set B₁) (openO : IsOpen O) (reg : ContDiffOn ℝ ∞ f₁ O)
+      (here : L₁ p ∈ O) {cost : ℝ} (nonneg : 0 ≤ cost)
+      (paid : ∀ j ≤ m, (v:ℝ)^j * ‖iteratedFDeriv ℝ j f₁ (L₁ p)‖ ≤ cost) :
+      WeightedJetBound m v ({p} : Set A₁) (fun z => f₁ (L₁ z) - f₁ (L₁ p)) cost := by
+    have ot := openO.preimage L₁.continuous
+    have mem : p ∈ L₁ ⁻¹' O := here
+    have reg' := reg.comp_continuousLinearMap L₁
+    refine ⟨nonneg, ?_⟩
+    intro j hj z hz
+    have hzp : z = p := Set.mem_singleton_iff.mp hz
+    subst z
+    by_cases zero : j = 0
+    · simpa only [zero, pow_zero, norm_iteratedFDeriv_zero, sub_self, norm_zero, mul_zero] using nonneg
+    · change (v : ℝ)^j * ‖iteratedFDeriv ℝ j ((f₁ ∘ L₁) - fun _ : A₁ => f₁ (L₁ p)) p‖ ≤ cost
+      rw [iteratedFDeriv_sub_apply ((reg'.contDiffAt (ot.mem_nhds mem)).of_le (by simp))
+        contDiffAt_const, iteratedFDeriv_const_of_ne zero, Pi.zero_apply, sub_zero]
+      refine le_trans ?_ (paid j hj)
+      apply mul_le_mul_of_nonneg_left _ (pow_nonneg v.property.le _)
+      rw [← iteratedFDerivWithin_of_isOpen j ot mem,
+        L₁.iteratedFDerivWithin_comp_right reg openO.uniqueDiffOn ot.uniqueDiffOn here (by simp),
+        iteratedFDerivWithin_of_isOpen j openO here]
+      apply ((iteratedFDeriv ℝ j f₁ (L₁ p)).norm_compContinuousLinearMap_le _).trans
+      rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+      exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hL)
+```
+
+The next complete joint block assumes the genuine fixed-angle scalar σθ(s,x), its true open smooth domain Ωσ, a single positive D_h, and den j hj : v^j*norm(D^j σθ(s₀,x₀))≤D_h for every j≤m. The source point is x₀, the width point s₀ belongs to the actual symmetric cap interval, and ρ₀∈Ioc 0 1. The same universal KU/f/loc/bound and original GX are used.
+
+The domain is ((rho',(s,x)),Y). Both rho' and Y remain independent input variables; evaluating at rho₀=d^ν afterward does not differentiate d↦d^ν. Four pairings give Rinner=max(v,max(1,PΓ)). Recentring removes the value of Y₀ from the inner cost; the outer Gaussian is still evaluated at the original Y₀.
+
+
+```lean
+  let P₀ := ℝ × Model
+  let pb : P₀ := (s₀,x₀)
+  let sig := fun p : P₀ => D_h⁻¹ • σθ p
+  have sSig : ContDiffOn ℝ ∞ sig Ωσ := sσ.const_smul _
+  have paidSig (j : ℕ) (hj : j≤m) : (v:ℝ)^j*‖iteratedFDeriv ℝ j sig pb‖ ≤ 1 := by
+    change (v:ℝ)^j*‖iteratedFDeriv ℝ j (fun p => D_h⁻¹ • σθ p) pb‖ ≤ 1
+    rw [iteratedFDeriv_const_smul_apply' ((sσ.contDiffAt (openσ.mem_nhds hbσ)).of_le (by simp)),
+      norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hdh)]
+    calc
+      _ = D_h⁻¹ * ((v:ℝ)^j * ‖iteratedFDeriv ℝ j σθ pb‖) := by ring
+      _ ≤ D_h⁻¹ * D_h := mul_le_mul_of_nonneg_left (den j hj) (inv_pos.mpr hdh).le
+      _ = 1 := inv_mul_cancel₀ hdh.ne'
+  let Z₀ := (ℝ × P₀) × Model
+  let z₀ : Z₀ := ((ρ₀,pb),Y₀)
+  let roof := ContinuousLinearMap.fst ℝ (ℝ × P₀) Model
+  let pr : Z₀ →L[ℝ] ℝ := (ContinuousLinearMap.fst ℝ ℝ P₀).comp roof
+  let pp : Z₀ →L[ℝ] P₀ := (ContinuousLinearMap.snd ℝ ℝ P₀).comp roof
+  let py : Z₀ →L[ℝ] Model := ContinuousLinearMap.snd ℝ (ℝ × P₀) Model
+  let ps : Z₀ →L[ℝ] ℝ := (ContinuousLinearMap.fst ℝ ℝ Model).comp pp
+  let px : Z₀ →L[ℝ] Model := (ContinuousLinearMap.snd ℝ ℝ Model).comp pp
+  have nr : ‖pr‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun z => by
+    simpa only [one_mul] using ((le_max_left ‖z.1.1‖ ‖z.1.2‖).trans (le_max_left ‖z.1‖ ‖z.2‖)))
+  have np : ‖pp‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun z => by
+    simpa only [one_mul] using ((le_max_right ‖z.1.1‖ ‖z.1.2‖).trans (le_max_left ‖z.1‖ ‖z.2‖)))
+  have ny : ‖py‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun z => by
+    simpa only [one_mul] using (le_max_right ‖z.1‖ ‖z.2‖))
+  have ns : ‖ps‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun z => by
+    simpa only [one_mul] using ((le_max_left ‖z.1.2.1‖ ‖z.1.2.2‖).trans
+      ((le_max_right ‖z.1.1‖ ‖z.1.2‖).trans (le_max_left ‖z.1‖ ‖z.2‖))))
+  have nx : ‖px‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun z => by
+    simpa only [one_mul] using ((le_max_right ‖z.1.2.1‖ ‖z.1.2.2‖).trans
+      ((le_max_right ‖z.1.1‖ ‖z.1.2‖).trans (le_max_left ‖z.1‖ ‖z.2‖))))
+  let dS := fun z : Z₀ => ps z - ps z₀
+  let dD := fun z : Z₀ => sig (pp z) - sig (pp z₀)
+  let dG := fun z : Z₀ => GX (px z) - GX (px z₀)
+  let dY := fun z : Z₀ => py z - py z₀
+  have pS := linCentered ps ns z₀
+  have pD := pullCentered pp np z₀ sig Ωσ openσ sSig hbσ zero_le_one paidSig
+  have pG := pullCentered px nx z₀ GX ox openX sGX (show x₀∈ox from ⟨inside hx₀,entered⟩)
+    nonnegΓ paidGX
+  have pY := linCentered py ny z₀
+  let O := pp ⁻¹' Ωσ ∩ px ⁻¹' ox
+  have oo : IsOpen O := (openσ.preimage pp.continuous).inter (openX.preimage px.continuous)
+  have hpO : z₀∈O := ⟨hbσ,inside hx₀,entered⟩
+  have singleIn : ({z₀} : Set Z₀) ⊆ O := Set.singleton_subset_iff.mpr hpO
+  have sdS : ContDiffOn ℝ ∞ dS O := ps.contDiff.contDiffOn.sub contDiffOn_const
+  have sdY : ContDiffOn ℝ ∞ dY O := py.contDiff.contDiffOn.sub contDiffOn_const
+  have sdD : ContDiffOn ℝ ∞ dD O :=
+    ((sSig.comp_continuousLinearMap pp).mono inter_subset_left).sub contDiffOn_const
+  have sdG : ContDiffOn ℝ ∞ dG O :=
+    ((sGX.comp_continuousLinearMap px).mono inter_subset_right).sub contDiffOn_const
+  let dDG := fun z : Z₀ => (dD z,dG z)
+  let dF := fun z : Z₀ => (dS z,dDG z)
+  have pDG := weighted_jet_pair dD dG oo sdD sdG singleIn v m pD pG
+  have pF := weighted_jet_pair dS dDG oo sdS (sdD.prodMk sdG) singleIn v m pS pDG
+  let dR := fun z : Z₀ => pr z - pr z₀
+  have pR := linCentered pr nr z₀
+  have sdR : ContDiffOn ℝ ∞ dR O := pr.contDiff.contDiffOn.sub contDiffOn_const
+  let dRF := fun z : Z₀ => (dR z,dF z)
+  let row := fun z : Z₀ => (dRF z,dY z)
+  let Rinner := max (max (v:ℝ) (max (v:ℝ) (max 1 PΓ))) (v:ℝ)
+  have pRF := weighted_jet_pair dR dF oo sdR (sdS.prodMk (sdD.prodMk sdG)) singleIn v m pR pF
+  have pRow : WeightedJetBound m v ({z₀} : Set Z₀) row Rinner :=
+    weighted_jet_pair dRF dY oo (sdR.prodMk (sdS.prodMk (sdD.prodMk sdG))) sdY singleIn v m pRF pY
+  have srow : ContDiffOn ℝ ∞ row O := (sdR.prodMk (sdS.prodMk (sdD.prodMk sdG))).prodMk sdY
+  let full := fun z : Z₀ => ((pr z,(ps z,(sig (pp z),GX (px z)))),py z)
+  let base₀ := full z₀
+  have shift (z : Z₀) : base₀ + row z = full z := by
+    exact Prod.ext (Prod.ext (by change pr z₀ + (pr z-pr z₀)=pr z; abel)
+      (Prod.ext (by change ps z₀ + (ps z-ps z₀)=ps z; abel)
+        (Prod.ext (by change sig (pp z₀)+(sig (pp z)-sig (pp z₀))=sig (pp z); abel)
+          (by change GX (px z₀)+(GX (px z)-GX (px z₀))=GX (px z); abel))))
+      (by change py z₀+(py z-py z₀)=py z; abel)
+  have zeroRow : row z₀ = 0 := by simp [row,dRF,dR,dF,dDG,dS,dD,dG,dY]
+  have sigAbs : |sig pb| ≤ 1 := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs] using paidSig 0 (Nat.zero_le _)
+  have coeffInK : (s₀,(sig pb,GX x₀))∈KU :=
+    ⟨widthMem,abs_le.mp sigAbs,⟨ins x₀,memIns,rfl⟩⟩
+  let op := fun q : Big => f (base₀+q)
+  have so : ContDiff ℝ ∞ op := sf.comp (contDiff_const.add contDiff_id)
+  have out (j : ℕ) (hj : j≤m) : ‖iteratedFDeriv ℝ j op (row z₀)‖ ≤ C * Real.exp (-(λ/2)*‖Y₀‖^2) := by
+    rw [zeroRow]
+    have sh : iteratedFDeriv ℝ j op 0 = iteratedFDeriv ℝ j f base₀ := by
+      simpa only [op,add_zero] using iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=f) j base₀ 0
+    rw [sh, ← ((loc ρ₀ _ coeffInK Y₀).iteratedFDeriv ℝ j).eq_of_nhds]
+    simpa only [Nat.cast_zero,zero_mul,Real.rpow_zero,one_mul,Real.rpow_one] using
+      (bound (h:=ρ₀) (ν:=1) hρ₀ zero_le_one _ coeffInK Y₀ j hj)
+  have priced j hj := weighted_spatial_operator_comp_price row op oo isOpen_univ srow so.contDiffOn
+    z₀ hpO (Set.mem_singleton z₀) (Set.mem_univ _) v m Rinner _ pRow out j hj
+  have rowAt : ContDiffAt ℝ ∞ row z₀ := srow.contDiffAt (oo.mem_nhds hpO)
+  have fullCont : ContinuousAt full z₀ := by
+    rw [← (funext shift : (fun z => base₀ + row z) = full)]
+    exact continuousAt_const.add rowAt.continuousAt
+  have actualGerm : (Euniv ∘ full) =ᶠ[𝓝 z₀] (op ∘ row) := by
+    have near := (loc ρ₀ _ coeffInK Y₀).comp_tendsto fullCont.tendsto
+    filter_upwards [near] with z hz
+    change Euniv (full z) = f (base₀ + row z)
+    rw [shift]
+    exact hz
+  have regNorm : ContDiffAt ℝ ∞ (Euniv ∘ full) z₀ :=
+    (so.contDiffAt.comp z₀ rowAt).congr_of_eventuallyEq actualGerm
+  let Bfinal := (m.factorial:ℝ) * (C * Real.exp (-(λ/2)*‖Y₀‖^2)) *
+    (1+((m:ℝ)+1)*Rinner)^m
+  have normPaid (j : ℕ) (hj : j ≤ m) :
+      (v:ℝ)^j * ‖iteratedFDeriv ℝ j (Euniv ∘ full) z₀‖ ≤ Bfinal := by
+    rw [(actualGerm.iteratedFDeriv ℝ j).eq_of_nhds]
+    exact priced j hj
+  have originalPaid (actual : Z₀ → ℝ)
+      (ag : actual =ᶠ[𝓝 z₀] fun z => D_h • (Euniv ∘ full) z) (j : ℕ) (hj : j ≤ m) :
+      (v:ℝ)^j * ‖iteratedFDeriv ℝ j actual z₀‖ ≤ D_h * Bfinal := by
+    rw [(ag.iteratedFDeriv ℝ j).eq_of_nhds,
+      iteratedFDeriv_const_smul_apply' (regNorm.of_le (by simp)), norm_smul,
+      Real.norm_eq_abs, abs_of_pos hdh]
+    calc
+      _ = D_h * ((v:ℝ)^j * ‖iteratedFDeriv ℝ j (Euniv ∘ full) z₀‖) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (normPaid j hj) hdh.le
+```
+
+The algebraic scalar step is already supported by AngularGaussianSourceRows318-325: weightedGaussianMark changes only weight, and its cutSlot is linear in that weight. The corresponding local windowDifference proof is:
+
+
+```lean
+  have linearWeight (w : ℝ) (Q : PolynomialMark J n (criticalDim n)) (r : ℝ) (y : Model) :
+      (weightedGaussianMark w Q).windowDifference χ coord grade multi u t r y =
+        w * Q.windowDifference χ coord grade multi u t r y := by
+    change (w * Q.weight) * _ = w * (Q.weight * _)
+    exact mul_assoc _ _ _
+```
+
+This pays one D_h after D_h*(D_h⁻¹*σθ)=σθ. The ag argument of originalPaid remains an actual whole-neighborhood identity between the original weighted raw field and this normalized model. Value equality on a closed angular set is insufficient for ambient angular derivatives. Fixing each real angle and using the original open (s,x) domain is sufficient for the joint block here. No second density, Jacobian, Gaussian mass or angular law is inserted.
+
+### Remove the observation weight and keep every loss
+
+For arbitrary v>0 the following factor is min(1,v)^(-m). It may be simplified to v^(-m) only with the actual additional v≤1. In particular v>1 cannot suppress the zeroth-order term.
+
+
+```lean
+  let τ : ℝ := min 1 (v:ℝ)
+  have hτ : 0 < τ := lt_min zero_lt_one v.property
+  have unweighted (j : ℕ) (hj : j ≤ m) :
+      ‖iteratedFDeriv ℝ j actual z₀‖ ≤ (τ^m)⁻¹ * (D_h * Bfinal) := by
+    have powle : τ^m ≤ (v:ℝ)^j :=
+      (pow_le_pow_of_le_one hτ.le (min_le_left _ _) hj).trans
+        (pow_le_pow_left₀ hτ.le (min_le_right _ _) j)
+    have paid := (mul_le_mul_of_nonneg_right powle
+      (norm_nonneg (iteratedFDeriv ℝ j actual z₀))).trans (originalPaid actual ag j hj)
+    rw [← div_eq_inv_mul]
+    exact (le_div_iff₀ (pow_pos hτ m)).2 (by simpa only [mul_comm] using paid)
+```
+
+To convert this to the earlier N=0 hypothesis, assume the actual early bounds
+0<h≤1, h^aLoss≤v≤1, 0≤bLoss, hostBound:Rhost≤H0*h^(-bLoss), densityBound:D_h≤D0*h^(-cLoss), and hoff:0≤Roff. The following complete arithmetic block uses the same hdh:0<D_h, hBg:0<Bg, hC:0<C. The symbol h is the physical amplitude in this numerical block, not a normal-row dimension. The earlier constructed PΓ, Rinner and Bfinal retain their definitions.
+
+It gives ell=cLoss+aLoss*m+bLoss*m*m. The aLoss*m term removes the v weights; the two chain-rule powers give bLoss*m*m. Any R/v already in Rhost must be included in bLoss. The two supplier bounds are real obligations; a late finite bound for one reached state does not prove them uniformly.
+
+
+```lean
+  let loss (e : ℝ) := h ^ (-e)
+  let orderFactor : ℝ := (m : ℝ) + 1
+  let KH : ℝ := max Roff H0
+  let KΓ : ℝ := (m.factorial : ℝ) * Bg * (1 + orderFactor * KH)^m
+  let Kinner : ℝ := max 1 KΓ
+  let gaussFactor : ℝ := Real.exp (-(λ / 2) * ‖Y₀‖^2)
+  let Kout : ℝ := (m.factorial : ℝ) * C * (1 + orderFactor * Kinner)^m
+  let B0 : ℝ := D0 * Kout
+  have bgNonneg : 0 ≤ Bg := hBg.le
+  have constantNonneg : 0 ≤ C := hC.le
+  have lp (e : ℝ) : 0 < loss e := Real.rpow_pos_of_pos hh _
+  have pone {e : ℝ} (he : 0 ≤ e) : (1 : ℝ) ≤ loss e :=
+    Real.one_le_rpow_of_pos_of_le_one_of_nonpos hh hh1 (neg_nonpos.mpr he)
+  have pprod (e f : ℝ) : loss e * loss f = loss (e+f) := by
+    change h^(-e) * h^(-f) = h^(-(e+f))
+    rw [show -(e+f) = -e + -f by ring, Real.rpow_add hh]
+  have ppow (e : ℝ) : (loss e)^m = loss (e*(m:ℝ)) := by
+    change (h^(-e))^m = h^(-(e*(m:ℝ)))
+    rw [← Real.rpow_mul_natCast hh.le, show (-e)*(m:ℝ) = -(e*(m:ℝ)) by ring]
+  have ht : 0 ≤ orderFactor := by dsimp only [orderFactor]; positivity
+  have inflate {X K e : ℝ} (he : 0 ≤ e) (hX : 0 ≤ X) (paidX : X ≤ K*loss e) :
+      (1+orderFactor*X)^m ≤ (1+orderFactor*K)^m * loss (e*(m:ℝ)) := by
+    have base : 1+orderFactor*X ≤ (1+orderFactor*K)*loss e := by
+      calc
+        _ ≤ loss e + orderFactor*(K*loss e) :=
+          add_le_add (pone he) (mul_le_mul_of_nonneg_left paidX ht)
+        _ = _ := by ring
+    calc
+      _ ≤ ((1+orderFactor*K)*loss e)^m :=
+        pow_le_pow_left₀ (add_nonneg zero_le_one (mul_nonneg ht hX)) base m
+      _ = _ := by rw [mul_pow, ppow]
+  have hm : 0 ≤ (m:ℝ) := Nat.cast_nonneg _
+  have hKH : 0 ≤ KH := hoff.trans (le_max_left _ _)
+  have khCost : KH ≤ KH*loss bLoss :=
+    (mul_one KH).symm.le.trans (mul_le_mul_of_nonneg_left (pone hbLoss) hKH)
+  have mx : max Roff Rhost ≤ KH*loss bLoss := max_le
+    ((le_max_left Roff H0).trans khCost)
+    (hostBound.trans (mul_le_mul_of_nonneg_right (le_max_right Roff H0) (lp bLoss).le))
+  have pg : PΓ ≤ KΓ*loss (bLoss*(m:ℝ)) := by
+    calc
+      _ ≤ ((m.factorial:ℝ)*Bg)*((1+orderFactor*KH)^m*loss (bLoss*(m:ℝ))) :=
+        mul_le_mul_of_nonneg_left (inflate hbLoss (hoff.trans (le_max_left _ _)) mx)
+          (mul_nonneg (Nat.cast_nonneg _) bgNonneg)
+      _ = _ := by dsimp only [KΓ]; ring
+  have hKI : 0 ≤ Kinner := zero_le_one.trans (le_max_left _ _)
+  have eb : 0 ≤ bLoss*(m:ℝ) := mul_nonneg hbLoss hm
+  have oneI : 1 ≤ Kinner*loss (bLoss*(m:ℝ)) := (le_max_left _ _).trans
+    ((mul_one Kinner).symm.le.trans (mul_le_mul_of_nonneg_left (pone eb) hKI))
+  have maxI : PΓ ≤ Kinner*loss (bLoss*(m:ℝ)) := pg.trans
+    (mul_le_mul_of_nonneg_right (le_max_right (1:ℝ) KΓ) (lp _).le)
+  have ri : Rinner ≤ Kinner*loss (bLoss*(m:ℝ)) :=
+    max_le (max_le (hv1.trans oneI) (max_le (hv1.trans oneI) (max_le oneI maxI))) (hv1.trans oneI)
+  have rpos : 0 ≤ Rinner := v.property.le.trans (le_max_right _ _)
+  have hG : 0 ≤ gaussFactor := (Real.exp_pos _).le
+  have hout : Bfinal ≤ Kout*loss (bLoss*(m:ℝ)*(m:ℝ))*gaussFactor := by
+    calc
+      _ ≤ (m.factorial:ℝ)*(C*gaussFactor)*((1+orderFactor*Kinner)^m*loss (bLoss*(m:ℝ)*(m:ℝ))) :=
+        mul_le_mul_of_nonneg_left (inflate eb rpos ri)
+          (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg constantNonneg hG))
+      _ = _ := by dsimp only [Kout]; ring
+  have hd0 : 0 ≤ D0 := by
+    by_contra! hneg
+    exact (not_le_of_gt hdh) (densityBound.trans (mul_nonpos_of_nonpos_of_nonneg hneg.le (lp cLoss).le))
+  have out0 : 0 ≤ Bfinal := mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg constantNonneg hG))
+    (pow_nonneg (add_nonneg zero_le_one (mul_nonneg ht rpos)) m)
+  have iv : ((v:ℝ)^m)⁻¹ ≤ loss (aLoss*(m:ℝ)) := by
+    change ((v:ℝ)^m)⁻¹ ≤ h^(-(aLoss*(m:ℝ)))
+    rw [Real.rpow_neg hh.le, Real.rpow_mul_natCast hh.le]
+    exact (inv_le_inv₀ (pow_pos v.property m) (pow_pos (Real.rpow_pos_of_pos hh aLoss) m)).mpr
+      (pow_le_pow_left₀ (Real.rpow_pos_of_pos hh aLoss).le hvlow m)
+  have dw := mul_le_mul densityBound hout out0 (mul_nonneg hd0 (lp cLoss).le)
+  have unscalePrice : ((v:ℝ)^m)⁻¹ * (D_h * Bfinal) ≤
+      B0 * h^(-(cLoss+aLoss*(m:ℝ)+bLoss*(m:ℝ)*(m:ℝ))) * gaussFactor := by
+    calc
+      _ ≤ loss (aLoss*(m:ℝ)) * ((D0*loss cLoss)*(Kout*loss (bLoss*(m:ℝ)*(m:ℝ))*gaussFactor)) :=
+        mul_le_mul iv dw (mul_nonneg hdh.le out0) (lp _).le
+      _ = B0 * (loss cLoss * loss (aLoss*(m:ℝ)) * loss (bLoss*(m:ℝ)*(m:ℝ))) * gaussFactor := by
+        dsimp only [B0]; ring
+      _ = _ := by rw [pprod cLoss (aLoss*(m:ℝ)), pprod (cLoss+aLoss*(m:ℝ)) (bLoss*(m:ℝ)*(m:ℝ))]
+  have nonnegB0 : 0 ≤ B0 := mul_nonneg hd0
+    (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) constantNonneg)
+      (pow_nonneg (add_nonneg zero_le_one (mul_nonneg ht hKI)) _))
+  have paidN0 (j : ℕ) (hj : j ≤ m) : ‖iteratedFDeriv ℝ j actual z₀‖ ≤
+      B0 * h^(-(cLoss+aLoss*(m:ℝ)+bLoss*(m:ℝ)*(m:ℝ))) * gaussFactor := by
+    exact (show ‖iteratedFDeriv ℝ j actual z₀‖ ≤ ((v:ℝ)^m)⁻¹*(D_h*Bfinal) by
+      simpa only [τ, min_eq_right hv1] using unweighted j hj).trans unscalePrice
+```
+
+Set P=(ℝ×Model) and G=the original actual mark at the fixed angle in windowDifference_N0_to_late_tail from the preceding appendix. The domains now agree exactly: ((rho',(s,x)),Y). Feed the displayed B0, nonnegB0 and ell, with base decay λ/2. The late tail order N is still selected afterward, without increasing m; its final Gaussian rate is λ/4. The proof does not enlarge the original physical width or change the first chosen h. Zero m and zero numerical fees are covered by the algebra; the instantiated compact prices are chosen positive.
+
+### Actual per-stage density has an open spatial germ
+
+The exact current source supplies more than a generic scalar-weight hypothesis. For the same fixed run, label, stage j and actual angle, coefficient_unit_density, unitPacket_cylinder and raw.marks identify the full signed scalar as the original packet sheet constant times the original selected spatial scalar. The following block is in Election's original scope. chartData avoids the existing D notation. Its source equality is on the entire open cylinder, so all mixed width/center derivatives are identified.
+
+
+```lean
+  let chartData := E₀.equation R i
+  let G := E₀.gaussian R order i
+  let row := H₁.coefficient R E₀ order j C i a
+  let geo := (R i.val).selectedGeometry (materialChartPart (site.chart (owner i.val)) (E₀.part i))
+    (E₀.charts i).1 (E₀.charts i).2.1 (E₀.charts i).2.2.1 order a
+  let sheet := ((R i.val).packet.density a:ℝ)
+  let scalarX := geo.extendedSelected j C (H₁.chartRead i)
+  let σθ := fun p : ℝ×Model => row.density (θ.val,p)*(row.raw (θ.val,p)).weight
+  have actualWeight (p : ℝ×Model) (hx : p.2∈chartData.domain) : (row.raw (θ.val,p)).weight = 1 := by
+    have hp : p∈row.buffer := by
+      rw [(E₀.unitPacket_cylinder R order i a).1]
+      exact hx
+    exact (congrArg PolynomialMark.weight (row.marks p hp θ)).trans
+      (show ((G.menu a).mark θ p).weight=1 by rfl)
+  have sameSigma (p : ℝ×Model) (hx : p.2∈chartData.domain) : σθ p = sheet * scalarX p.2 := by
+    rcases p with ⟨s,x⟩
+    change row.density (θ.val,(s,x))*(row.raw (θ.val,(s,x))).weight = _
+    rw [actualWeight (s,x) hx, mul_one, H₁.coefficient_unit_density R E₀ order j C i a,
+      (E₀.unitPacket_cylinder R order i a).2]
+    exact mul_comm _ _
+  have germ (p : ℝ×Model) (hx : p.2∈chartData.domain) :
+      σθ =ᶠ[𝓝 p] (fun p : ℝ×Model ↦ sheet * scalarX p.2) :=
+    ((chartData.openDomain.preimage continuous_snd).mem_nhds hx).mono (fun q hq ↦ sameSigma q hq)
+```
+
+The actual source citations are Election1396/1563-77 (groundPacket weight1 and original family), 3899-3910 (unit.of_unit coefficient), 4181 (densityRead definition), 8406 (coefficient_unit_density) and 8609 (cylinder). AngularGaussianSourceRows397 retains the original coordinates, grade, powers, cutoff and mark with weight=density*raw.weight.
+
+This statement is per fixed signed coefficient j. The complete actualStrength history at Election8411 contains sum d^j*scalar_j, so it is not width-independent. The factor sheet is not at most one: it is the reciprocal of the other original sheet masses. The later integral must retain the true common angular law and count it once. The next quantitative edge is the original named offset/response prices plus the real previousMaterialRows history; a fixed-run attained price cannot be promoted to an early uniform one.
+
+### Remaining direct obligations
+
+The concrete next edges remain inside the existing MTJ1 node:
+
+1. Obtain an actual native MTJ43 gate and current-core Lean diagnostics from the original service. The latest own response is a terminal service error; no build or query is claimed.
+2. Wire the stronger first-election payload through the actual reached state and first P, preserving the exact original mark functions and a visible cross-module result. The standalone private blocks do not complete this propagation.
+3. Retain the first canonical cutoff identity and the specified early registered source/cell membership. The fallback path currently has no early-book parameter.
+4. Pay actual row, derivative-row, frame and named reader/response jets, the same original raw tube membership and funded frame bound, and the full signed density/history fee before the already fixed physical amplitude.
+5. Preserve the original observation domain, original material track/width caps, both physical bands, offset-derivative slots and full observer-mask derivatives. The new scalar and geometric estimates do not replace those hypotheses.
+
+No source-only block is added to the accepted count, and no public export or shared graph node is added. The original three direct agents continue on these edges; no additional team, runtime, branch, automation or foreign path is created.
