@@ -1,0 +1,96 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796749687652",
+  "timestamp_utc": "2026-12-08T17:09:44Z",
+  "commit_sha": "18dcf77266e5cfcfb6c8703a64967794612e56cb",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 8,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.SignedHighNode",
+    "CriticalEmbedding.SignedPencils.P03.CubicGoodSheetOpen",
+    "CriticalEmbedding.SignedPencils.P04.MovingHostCoverage",
+    "CriticalEmbedding.Endpoint.MeanFourierAssembly",
+    "CriticalEmbedding.Endpoint.FiniteStageBudgetAssembly",
+    "CriticalEmbedding.Endpoint.PencilDimensionAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.exists_unit_mixedStress_highNode",
+    "CriticalEmbedding.SignedPencils.P03.signed_exact_corank_sheet_from_definite_plane",
+    "CriticalEmbedding.SignedPencils.P03.eventually_both_signed_highNodes",
+    "CriticalEmbedding.SignedPencils.P03.isOpen_cubic_good_on_square_sheet",
+    "CriticalEmbedding.SignedPencils.P03.exists_cubic_good_subpatch",
+    "CriticalEmbedding.SignedPencils.P04.moving_host_contains_nearby_ordinary",
+    "CriticalEmbedding.Endpoint.materialIntegerPhase_pair_labels",
+    "CriticalEmbedding.Endpoint.quartic_forcing_fourier",
+    "CriticalEmbedding.Endpoint.meanReady_of_actual_fourier_sampling",
+    "CriticalEmbedding.Endpoint.exists_finite_stage_metric_rows",
+    "CriticalEmbedding.Endpoint.exists_mixed_installation_metric_entrance",
+    "CriticalEmbedding.Endpoint.measuredHeldForms_finrank",
+    "CriticalEmbedding.Endpoint.exists_positive_measured_plane",
+    "CriticalEmbedding.Endpoint.MaterialRankInertia.signedCompressionNodes"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/SignedHighNode.lean": {
+      "bytes": 20916,
+      "git_blob_sha": "cb1d04bb3f4e1027ec991be22b6de7bc5e9ddf1e"
+    },
+    "CriticalEmbedding/SignedPencils/P03/CubicGoodSheetOpen.lean": {
+      "bytes": 20878,
+      "git_blob_sha": "5d20932cfdd148525e3ba4a8452539b3fa74e1ea"
+    },
+    "CriticalEmbedding/SignedPencils/P04/MovingHostCoverage.lean": {
+      "bytes": 5767,
+      "git_blob_sha": "073da7332e7e74cec34167e2c813905092a0699b"
+    },
+    "CriticalEmbedding/Endpoint/MeanFourierAssembly.lean": {
+      "bytes": 43102,
+      "git_blob_sha": "48221e48275c3015327ddd639b1ffd0949d9cc21"
+    },
+    "CriticalEmbedding/Endpoint/FiniteStageBudgetAssembly.lean": {
+      "bytes": 29057,
+      "git_blob_sha": "02fdc462340a22a9d11d172ed9328a2969a478f3"
+    },
+    "CriticalEmbedding/Endpoint/PencilDimensionAssembly.lean": {
+      "bytes": 21037,
+      "git_blob_sha": "bf35488a861e220439dfc6be520cd6ce2c094f27"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.SignedHighNode CriticalEmbedding.SignedPencils.P03.CubicGoodSheetOpen CriticalEmbedding.SignedPencils.P04.MovingHostCoverage CriticalEmbedding.Endpoint.MeanFourierAssembly CriticalEmbedding.Endpoint.FiniteStageBudgetAssembly CriticalEmbedding.Endpoint.PencilDimensionAssembly",
+      "exit_code": 1,
+      "duration_sec": 81.26,
+      "output_bytes": 957306
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 399.48
+}
