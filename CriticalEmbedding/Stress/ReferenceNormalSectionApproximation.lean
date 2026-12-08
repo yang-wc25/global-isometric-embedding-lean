@@ -6464,3 +6464,208 @@ theorem horizontalStart_of_nonvanishing_stabilized_normal_section {n : ℕ} {M :
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Filter CriticalEmbedding.NewBatch10
+open scoped Classical ContDiff Topology BigOperators
+
+private theorem exists_component_bubble_sites {n : ℕ} {M J : Type*}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (PreEu n) M] [Fintype J]
+    (hpos : 0 < n) (s : M → PreEu (2*n)) (hs : Continuous s)
+    (hfinite : {y | s y = 0}.Finite) (a : J → M) (z : J → ℤ)
+    (hdiff : Pairwise (fun j l ↦ connectedComponent (a j) ≠ connectedComponent (a l)))
+    (V : Set M) (hV : IsOpen V)
+    (hmeet : ∀ j, z j ≠ 0 → (V ∩ connectedComponent (a j)).Nonempty) :
+    ∃ (m : (Σ j, Fin (z j).natAbs) → M) (U : (Σ j, Fin (z j).natAbs) → Set M),
+      (∀ q, s (m q) ≠ 0 ∧ IsOpen (U q) ∧ m q ∈ U q ∧
+        U q ⊆ V ∩ connectedComponent (a q.1)) ∧
+      Pairwise (fun q t ↦ Disjoint (U q) (U t)) := by
+  classical
+  letI : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace (PreEu n) M
+  have each (j : J) :
+      ∃ (m : Fin (z j).natAbs → M) (U : Fin (z j).natAbs → Set M),
+        (∀ k, IsOpen (U k) ∧ m k ∈ U k ∧
+          U k ⊆ (V ∩ connectedComponent (a j)) ∩ {x | s x ≠ 0}) ∧
+        Pairwise (fun k l ↦ Disjoint (U k) (U l)) := by
+    by_cases hz : z j = 0
+    · have empty (k : Fin (z j).natAbs) : False := by
+        have hk := k.isLt
+        simp [hz] at hk
+      exact ⟨fun k ↦ (empty k).elim, fun k ↦ (empty k).elim,
+        fun k ↦ (empty k).elim, by intro k l hkl; exact (empty k).elim⟩
+    · have hOpen : IsOpen (V ∩ connectedComponent (a j)) :=
+        hV.inter (isOpen_connectedComponent (x := a j))
+      obtain ⟨x,hx,hsx⟩ := exists_nonzero_in_open_of_finite_zero_set
+        hpos s hfinite hOpen (hmeet j hz)
+      obtain ⟨m,U,_,hU,hdis⟩ := exists_finite_disjoint_nonzero_neighborhoods
+        hpos s hs x hsx (V ∩ connectedComponent (a j)) hOpen hx (z j).natAbs
+      exact ⟨m,U,hU,hdis⟩
+  choose m U hg using each
+  refine ⟨fun q ↦ m q.1 q.2, fun q ↦ U q.1 q.2, ?_, ?_⟩
+  · rintro ⟨j,k⟩
+    obtain ⟨ho,hin,hsub⟩ := (hg j).1 k
+    exact ⟨(hsub hin).2,ho,hin,fun _ hx ↦ (hsub hx).1⟩
+  · rintro ⟨j,k⟩ ⟨l,t⟩ hne
+    by_cases hjl : j = l
+    · subst l
+      apply (hg j).2
+      intro hkt
+      apply hne
+      cases hkt
+      rfl
+    · exact (connectedComponent_disjoint (hdiff hjl)).mono
+        (fun _ hx ↦ (((hg j).1 k).2.2 hx).1.2)
+        (fun _ hx ↦ (((hg l).1 t).2.2 hx).1.2)
+
+/-- Adjust the signed zero sums on finitely many distinct connected components
+using the same two fields and the same index coordinates on all components. -/
+theorem exists_global_even_dim_finite_component_bubble_zero_index_adjustment_in {n : ℕ} {M J : Type*}
+    [Fintype J]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (PreEu n) M]
+    [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (s : M → PreEu (2*n)) (hs : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ s)
+    (hn : ∀ x, s x ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (hpos : 0 < n) (heven : Even n) (a : J → M) (z : J → ℤ)
+    (hdist : Pairwise (fun j l ↦ connectedComponent (a j) ≠ connectedComponent (a l)))
+    (V : Set M) (hV : IsOpen V)
+    (hmeet : ∀ j, z j ≠ 0 → (V ∩ connectedComponent (a j)).Nonempty)
+    (hfinite : {y | s y = 0}.Finite)
+    (htrans : ∀ y, s y = 0 → (mvfderiv 𝓘(ℝ,PreEu n) s y).toLinearMap.range =
+      normalSpace (I := 𝓘(ℝ,PreEu n)) i y) :
+    let X := PreEu n
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let κ := fun y : M ↦ extChartAt I y
+    let D := fun y ↦ fderiv ℝ (i ∘ (κ y).symm) (κ y y)
+    let ds := fun y ↦ fderiv ℝ (s ∘ (κ y).symm) (κ y y)
+    let ν := fun y ↦ normalSpace (I := I) i y
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    let last := WithLp.toLp 2 ((0:PreEu (2*n)),(1:ℝ))
+    let β := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    let oi := fun y ↦ relativeZeroIndex β (D y).toLinearMap (ds y).toLinearMap
+    let wt := fun (b y : M) ↦ if y ∈ connectedComponent b then (1:ℤ) else 0
+    ∃ (b₀ : Module.Basis (Fin (n+1)) ℝ (X × ℝ))
+      (c : (G × ℝ) ≃ₗ[ℝ] PreEu (2*(n+1)))
+      (A B : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] PreEu (2*(n+1)))
+      (ε : ℤ) (p : ((Σ j : J, Fin (z j).natAbs) × Bool) ↪ M) (N S : M → G)
+      (hZ : {y | S y = 0}.Finite) (idx : M → ℤ),
+      let ri := fun F ↦ relativeZeroIndex b₀ (A F) (B F)
+      (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) ∧
+      (∀ H h t, B H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) ∧
+      (ε = 1 ∨ ε = -1) ∧ (∀ u, p u ∈ V ∩ connectedComponent (a u.1.1) ∧ s (p u) ≠ 0) ∧
+      (∀ y, s y = 0 → ∀ᶠ x in 𝓝 y, N x = last ∧ S x = hor (s x)) ∧
+      ContMDiff I 𝓘(ℝ,G) ∞ N ∧ ContMDiff I 𝓘(ℝ,G) ∞ S ∧
+      (∀ y, ‖N y‖ = 1 ∧ (N y).fst ∈ ν y ∧ (S y).fst ∈ ν y ∧ inner ℝ (S y) (N y) = 0) ∧
+      (∀ y, y ∉ V ∨ (∀ j, z j ≠ 0 → y ∉ connectedComponent (a j)) →
+        N y = last ∧ S y = hor (s y)) ∧
+      {y | S y = 0} = {y | s y = 0} ∪ Set.range p ∧
+      {y | S y = 0}.ncard = {y | s y = 0}.ncard + 2 * (∑ j, (z j).natAbs) ∧
+      (∀ y, S y = 0 →
+        ∃ F : Y ≃ₗ[ℝ] G, (∀ (v h : X) (t : ℝ), F (v,WithLp.toLp 2 (h,t)) =
+          hor (D y v) + fderiv ℝ (S ∘ (κ y).symm) (κ y y) h + t • N y) ∧ idx y = ri F) ∧
+      (∀ y, S y = 0 →
+        let DS := fderiv ℝ (S ∘ (κ y).symm) (κ y y)
+        HasFDerivAt (S ∘ (κ y).symm) DS (κ y y) ∧ DS.toLinearMap.range =
+          (ν y).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N y)ᗮ) ∧
+      (∀ y, S y = 0 → idx y = 1 ∨ idx y = -1) ∧
+      (∀ y, s y = 0 → idx y = ε * oi y) ∧
+      (∀ u, idx (p u) = if decide (0 ≤ ε * z u.1.1) then (1 : ℤ) else -1) ∧
+      (∀ b : M, ∑ y ∈ hZ.toFinset, wt b y * idx y =
+        ε * ((∑ y ∈ hfinite.toFinset, wt b y * oi y) +
+          2 * (∑ j, if connectedComponent b = connectedComponent (a j) then z j else 0))) := by
+  classical
+  intro X Y G I κ D ds ν hor last β oi wt
+  let Sites := Sigma (fun j : J ↦ Fin (z j).natAbs)
+  obtain ⟨m,U,hsite,hsep⟩ := exists_component_bubble_sites
+    hpos s hs.continuous hfinite a z hdist V hV hmeet
+  obtain ⟨b₀,c,A,B,ε,K,E,p,N,S,H⟩ := exists_global_finite_prescribed_bubble_zero_index_sum_in
+    i hi hinj s hs hn heven m (fun q ↦ (hsite q).1) U
+    (fun q ↦ (hsite q).2.1) (fun q ↦ (hsite q).2.2.1) hsep hfinite htrans
+  obtain ⟨hA,hB,hε,_,_,_,_,hpin,hgerm,hchoose⟩ := H
+  have hp (u : Sites × Bool) : p u ∈ V ∩ connectedComponent (a u.1.1) ∧ s (p u) ≠ 0 :=
+    ⟨(hsite u.1).2.2.2 (hpin u).1,(hpin u).2⟩
+  let tag := fun bit : Bool ↦ if bit then (1:ℤ) else -1
+  let wanted (q : Sites) : Bool := decide (0 ≤ ε * z q.1)
+  have htag (j : J) : (∑ l : Fin (z j).natAbs, tag (wanted ⟨j,l⟩)) = ε * z j := by
+    have hmag : ((z j).natAbs : ℤ) = |ε * z j| := by
+      rcases hε with h | h <;> rw [h] <;> simp [Int.natCast_natAbs]
+    by_cases h : 0 ≤ ε * z j
+    · have hval := hmag.trans (abs_of_nonneg h)
+      simpa [tag,wanted,h,nsmul_eq_mul] using hval
+    · have hval : -((z j).natAbs : ℤ) = ε * z j := by
+        rw [hmag,abs_of_neg (lt_of_not_ge h),neg_neg]
+      simpa [tag,wanted,h,nsmul_eq_mul] using hval
+  obtain ⟨bits,_,hN,hS,hfiber,hout,hz,hZ,idx,hreal,hown,hsign,hold,hpole,hwActual,_⟩ :=
+    hchoose wanted
+  refine ⟨b₀,c,A,B,ε,p,N bits,S bits,hZ,idx,?_⟩
+  intro ri
+  refine ⟨hA,hB,hε,hp,?_,hN,hS,hfiber,?_,hz,?_,hreal,hown,hsign,hold,hpole,?_⟩
+  · intro y hy
+    filter_upwards [hgerm y hy] with x hx
+    exact hx bits
+  · intro y hy
+    apply hout y
+    intro h
+    obtain ⟨q,hq⟩ := Set.mem_iUnion.mp h
+    have hin := (hsite q).2.2.2 hq
+    rcases hy with hv | hc
+    · exact hv hin.1
+    · have hactive : z q.1 ≠ 0 := by
+        intro hzero
+        have hk : 0 < (z q.1).natAbs := Nat.zero_lt_of_lt q.2.isLt
+        simp [hzero] at hk
+      exact hc q.1 hactive hin.2
+  · have hdis : Disjoint {y | s y = 0} (Set.range p) := by
+      apply Set.disjoint_left.mpr
+      rintro _ hy ⟨u,rfl⟩
+      exact (hpin u).2 hy
+    have hcard : Fintype.card Sites = ∑ j : J, (z j).natAbs := by
+      change Fintype.card (Sigma (fun j : J ↦ Fin (z j).natAbs)) = _
+      simp only [Fintype.card_sigma,Fintype.card_fin]
+    rw [hz,Set.ncard_union_eq hdis hfinite (Set.finite_range p),
+      Set.ncard_range_of_injective p.injective,Nat.card_eq_fintype_card,
+      Fintype.card_prod,Fintype.card_bool,Nat.mul_comm (Fintype.card Sites) 2,hcard]
+  · intro b
+    let sel (j : J) : Prop := connectedComponent b = connectedComponent (a j)
+    have hsumW : (∑ y ∈ hZ.toFinset, wt b y * idx y) =
+        ε * (∑ y ∈ hfinite.toFinset, wt b y * oi y) +
+          ∑ u : Sites × Bool, wt b (p u) * tag (wanted u.1) := hwActual (wt b)
+    have hw (u : Sites × Bool) : wt b (p u) = (if sel u.1.1 then (1:ℤ) else 0) := by
+      have hm : p u ∈ connectedComponent b ↔ sel u.1.1 := by
+        constructor
+        · intro h
+          exact (connectedComponent_eq h).trans (connectedComponent_eq (hp u).1.2).symm
+        · intro h
+          change connectedComponent b = connectedComponent (a u.1.1) at h
+          rw [h]
+          exact (hp u).1.2
+      simp only [wt,hm]
+    have block (j : J) :
+        (∑ l : Fin (z j).natAbs, (if sel j then (1:ℤ) else 0) * tag (wanted ⟨j,l⟩)) =
+          ε * (if sel j then z j else 0) := by
+      by_cases hj : sel j
+      · simpa only [if_pos hj,one_mul] using htag j
+      · simp [hj]
+    have hgroup : (∑ q : Sites, (if sel q.1 then (1:ℤ) else 0) * tag (wanted q)) =
+        ε * ∑ j : J, if sel j then z j else 0 := by
+      change (∑ q : Sigma (fun j : J ↦ Fin (z j).natAbs), _) = _
+      rw [Fintype.sum_sigma,Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun j _ ↦ block j)
+    have hnew : (∑ u : Sites × Bool, wt b (p u) * tag (wanted u.1)) =
+        ε * (2 * ∑ j : J, if sel j then z j else 0) := by
+      simp_rw [hw]
+      rw [Fintype.sum_prod_type]
+      simp_rw [Fintype.sum_bool]
+      simp only [Finset.sum_add_distrib,hgroup]
+      ring
+    change (∑ y ∈ hZ.toFinset, wt b y * idx y) =
+      ε * ((∑ y ∈ hfinite.toFinset, wt b y * oi y) + 2 * ∑ j : J, if sel j then z j else 0)
+    rw [hsumW,hnew,mul_add]
+
+end CriticalEmbedding.Stress
+end
