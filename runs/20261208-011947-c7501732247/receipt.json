@@ -1,0 +1,74 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T01:28:46Z",
+  "commit_sha": "00197adbdbd7e6d0a1410a0af50cd6bc6139b8a5",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 32,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.RewrittenShortWitness",
+    "CriticalEmbedding.Coefficients.IntegerMetricElection",
+    "CriticalEmbedding.Coefficients.NativePhysicalGradeBall"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.short_on_rewritten_loss",
+    "CriticalEmbedding.Coefficients.FlagStarRows.patternPlane_regular",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_colored_rewritten_seed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.elect_integer_metric_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.elect_integer_rewritten_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_quadratic_linear_floor",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_finite_grade_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalFiniteGradeWindow.moving_centers"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/RewrittenShortWitness.lean": {
+      "bytes": 30038,
+      "git_blob_sha": "d67ee81cbdf1b72e3bef2f92f8704e96251cabff"
+    },
+    "CriticalEmbedding/Coefficients/IntegerMetricElection.lean": {
+      "bytes": 11447,
+      "git_blob_sha": "db54d587205795da84af03497a47d3385f5ddd45"
+    },
+    "CriticalEmbedding/Coefficients/NativePhysicalGradeBall.lean": {
+      "bytes": 9194,
+      "git_blob_sha": "0bd0ebcaa393333f4c498454e4f697d4e703ddca"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.RewrittenShortWitness CriticalEmbedding.Coefficients.IntegerMetricElection CriticalEmbedding.Coefficients.NativePhysicalGradeBall",
+      "exit_code": 1,
+      "duration_sec": 494.09,
+      "output_bytes": 508961
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 542.93
+}
