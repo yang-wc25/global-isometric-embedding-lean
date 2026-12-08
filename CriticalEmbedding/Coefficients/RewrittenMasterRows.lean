@@ -96,7 +96,8 @@ theorem hessian_eq_padded_group (θ φ : Fin 2 → G → ℝ) (a : Fin 2) (g : G
 private theorem two_covector_coordinates [AddCommGroup X] [Module ℝ X]
     (b : Module.Basis (Fin n) ℝ X) (ξ : Fin 2 → X →ₗ[ℝ] ℝ) (θ φ : ℝ) :
     bilinearCoordinates b (groupTensor ξ θ φ) =
-      basisFirstMatrix b ξ * primaryHessian θ φ * (basisFirstMatrix b ξ).transpose := by
+      basisFirstMatrix b ξ * (primaryHessian θ φ : Matrix (Fin 2) (Fin 2) ℝ) *
+        (basisFirstMatrix b ξ).transpose := by
   apply Matrix.ext
   intro i j
   change groupTensor ξ θ φ (b i) (b j) = _
@@ -201,6 +202,18 @@ theorem signed_master_zero_iff {X O Q T : Type*} [AddCommGroup X] [Module ℝ X]
   rw [← (bilinearCoordinates_injective b).eq_iff, map_zero,eq]
   rfl
 
+private theorem independent_of_computed_rows {A B : Type*} [AddCommGroup A] [Module ℝ A]
+    [AddCommGroup B] [Module ℝ B] (read : A →ₗ[ℝ] B) (family : Fin q → A) (rows : Fin q → B)
+    (value : ∀ i, read (family i) = rows i)
+    (kernel : ∀ w : Fin q → ℝ, (∑ i, w i • rows i) = 0 → w = 0) :
+    LinearIndependent ℝ family := by
+  apply Fintype.linearIndependent_iff.mpr
+  intro w zero i
+  have eqn := congrArg read zero
+  change read (∑ j, w j • family j) = read 0 at eqn
+  simp only [map_sum, map_smul, value, map_zero] at eqn
+  exact congrFun (kernel w eqn) i
+
 private theorem independent_from_basis_rows {W : Type*} [AddCommGroup W] [Module ℝ W]
     (b : Module.Basis (Fin n) ℝ W) (A : Fin q → W →ₗ[ℝ] W →ₗ[ℝ] ℝ)
     (K : Fin 2 → Fin k → W →ₗ[ℝ] W →ₗ[ℝ] ℝ)
@@ -215,16 +228,13 @@ private theorem independent_from_basis_rows {W : Type*} [AddCommGroup W] [Module
   let Γ := fun i => D i • A i + (δ*z i) • ∑ g, C.mulVec (v i) g • K (recv i) g
   have coords (i) : bilinearCoordinates b (Γ i) = masterRows base recv D z δ C v groups i := by
     simp only [Γ,masterRows,map_add,map_sum,map_smul,br,kr]
-  apply Fintype.linearIndependent_iff.mpr
-  intro w zero i
-  have h := congrArg (bilinearCoordinates b) zero
-  change bilinearCoordinates b (∑ j, w j • Γ j) = bilinearCoordinates b 0 at h
-  simp only [map_sum,map_smul,coords,map_zero] at h
-  have kernel : combinationLinearMap (masterRows base recv D z δ C v groups) w =
-      combinationLinearMap (masterRows base recv D z δ C v groups) 0 := by
+  let rows := masterRows base recv D z δ C v groups
+  have kernel (w : Fin q → ℝ) (zero : (∑ j, w j • rows j) = 0) : w = 0 := by
+    apply independent
+    change combinationLinearMap rows w = combinationLinearMap rows 0
     rw [map_zero]
-    exact h
-  exact congrFun (independent kernel) i
+    exact zero
+  exact independent_of_computed_rows (bilinearCoordinates b) Γ rows coords kernel
 
 /-- Separate the two rank tests while the rewritten vertex set is still arbitrary. -/
 private theorem rows_of_master_tests {S Y Z V₀ W : Type*}
@@ -246,7 +256,7 @@ private theorem rows_of_master_tests {S Y Z V₀ W : Type*}
     (∀ wt, unrelatedCount unrelated wt≤3*n → ∀ coeff : Fin 2 → Fin (m+12) → ℝ,
       let F := combination B wt + ∑ a, combination (H a) (coeff a)
       evaluate P F=0 → F.rank≤2) →
-    (∀ w, 3*n<unrelatedCount unrelated (fun i => D i*w i) → ∀ out : Fin 2 → Fin m → ℝ,
+    (∀ w : Fin q → ℝ, 3*n<unrelatedCount unrelated (fun i => D i*w i) → ∀ out : Fin 2 → Fin m → ℝ,
       (∑ i,(D i*w i) • A i) + (∑ a,∑ g,C.mulVec (out a) g • K a g)≠0) →
     LinearIndependent ℝ (fun i => D i • A i + (δ*z i) • ∑ g, C.mulVec (v i) g • K (recv i) g) := by
   intro B H br kr detects off short long
@@ -296,7 +306,7 @@ private theorem master_independent_at (pos : 0<n)
     (∀ wt, unrelatedCount (ordinarySlots name) wt≤3*n → ∀ coeff,
       let Z := masterEquation layout en scale names wt coeff u v'
       evaluate P Z=0 → Z.rank≤2) →
-    (∀ w,3*n<unrelatedCount (ordinarySlots name) (fun i => D i*w i) → ∀ out : Fin 2 → Fin (colors n) → ℝ,
+    (∀ w : Fin (f+1) → ℝ,3*n<unrelatedCount (ordinarySlots name) (fun i => D i*w i) → ∀ out : Fin 2 → Fin (colors n) → ℝ,
       (∑ i,(D i*w i) • A i) + (∑ a,∑ g,C.mulVec (out a) g • K a g)≠0) →
     LinearIndependent ℝ (intrinsicMasterRows (I:=I) F pub recv D (fun i => amp i x) δ C v u v' x) := by
   intro G pub F o en scale names P D A K prog det off short long
@@ -396,3 +406,4 @@ theorem installed_amplitude_off [CompactSpace M] (pos : 0<n) (name : Fin q ≃ F
 #print axioms installed_amplitude_off
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+
