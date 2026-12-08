@@ -18204,7 +18204,8 @@ than the original field is the explicit positive radial dilation. -/
 theorem MaterialHaarRoom.RadialGaussianReadings.frozen_angular_jets
     {H₀:Type*} {law:H₀→∀k,Measure (NativeMarkSource 96 k)} {body:H₀→∀k,Set (NativeMarkSource 96 k)}
     {N₀:NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {P:MaterialHaarRoom law body N₀ y}
-    {P':MaterialHaarRoom (nativeRadialLaws law) (nativeRadialBodies body) N₀ y}
+    {y':Model} {N':NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ}
+    {P':MaterialHaarRoom (nativeRadialLaws law) (nativeRadialBodies body) N' y'}
     {labels:Fin P.count≃Fin P'.count} (same:P.RadialGaussianReadings P' labels)
     (window:P'.window=P.window) (radii:P'.samplingRadius=P.samplingRadius)
     (J:ℕ) {radius cost outer:ℝ} (cap:P.samplingRadius≤radius) (cn:0≤cost)
