@@ -28,6 +28,9 @@ private theorem pivot_pair_smooth {A Y P : Type*}
   contDiff_fst.prodMk (ContDiff.comp (f := (Prod.snd : Y × A → A)) (g := (R : A → P))
     R.contDiff contDiff_snd)
 
+private abbrev pivotIdentityDerivative {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (f : A → A) : Prop := HasFDerivAt f (ContinuousLinearMap.id ℝ A) 0
+
 private theorem pivot_right_derivative {A P : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
     [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -76,13 +79,13 @@ theorem exists_ordinary_angular_pivot (B : V →L[ℝ] H) (D : P →L[ℝ] (V �
     filter_upwards [hpivot,ht.eventually hF] with z hz hf
     exact (rankQSchur_contDiffAt B _ hz).comp z (hf.comp z hpair.contDiffAt)
   have hK₀ : K (y₀,0) = 0 := by simp [K,hp₀,hbase₀]
-  have hvert : HasFDerivAt (fun v : V₀ => K (y₀,v)) (ContinuousLinearMap.id ℝ V₀) 0 := by
+  have hvert : pivotIdentityDerivative (A := V₀) (fun v => K (y₀,v)) := by
     have hd : HasFDerivAt (fun p : P => rankQSchur B (B+D p)) T 0 :=
       rankQSchur_hasFDerivAt_add_packet B D
     have right (v : V₀) : T (R v)=v := DFunLike.congr_fun hR v
     have pulled := pivot_right_derivative (A := V₀) (P := P)
       (fun p : P => rankQSchur B (B+D p)) T R.toLinearMap hd right
-    simpa only [K,pair,hbase] using pulled
+    simpa only [pivotIdentityDerivative,K,pair,hbase] using! pulled
   have hinr : HasFDerivAt (fun v : V₀ => (y₀,v)) (ContinuousLinearMap.inr ℝ Y V₀) 0 :=
     hasFDerivAt_prodMk_right (𝕜 := ℝ) y₀ (0:V₀)
   have hiv : (fderiv ℝ K ((y₀,0):Y × V₀) ∘L ContinuousLinearMap.inr ℝ Y V₀).IsInvertible := by
@@ -98,15 +101,24 @@ theorem exists_ordinary_angular_pivot (B : V →L[ℝ] H) (D : P →L[ℝ] (V �
     smoothNear_implicit_branch K g y₀ (by simpa only [hg₀] using hK) hg
       (by simpa only [hg₀] using hiv) hroot
   have hgraph : Tendsto (fun y => (y,g y)) (𝓝 y₀) (𝓝 ((y₀,0):Y × V₀)) := by
-    simpa only [hg₀] using (continuousAt_id.prodMk hg.continuousAt).tendsto
+    simpa only [hg₀,id_eq] using! (continuousAt_id.prodMk hg.continuousAt).tendsto
   refine ⟨R ∘ g,by simp [hg₀],?_⟩
   filter_upwards [hgs,hroot,hgraph.eventually hpivot,(ht.comp hgraph).eventually hF] with y hy hzero hpi hfy
   let A := F (y,R (g y))
   have hcor := (rankQSchurKernelEquiv B A hpi).finrank_eq.symm
   change rankQSchur B A = 0 at hzero
   rw [hzero] at hcor
-  exact ⟨R.contDiff.contDiffAt.comp y hy,hfy.comp y (contDiffAt_id.prodMk (R.contDiff.contDiffAt.comp y hy)),
-    hpi,hzero,by simpa using hcor⟩
+  have dim : finrank ℝ A.ker=finrank ℝ B.ker := by
+    calc
+      _ = finrank ℝ ((0 : B.ker →ₗ[ℝ] B.rangeᗮ).ker) := hcor
+      _ = _ := by rw [LinearMap.ker_zero,Submodule.finrank_top]
+  have graphSmooth : ContDiffAt ℝ ∞ (fun w : Y => (w,g w)) y := contDiffAt_id.prodMk hy
+  have fullPair : ContDiffAt ℝ ∞ (fun w : Y => pair (w,g w)) y :=
+    ContDiffAt.comp (f := fun w : Y => (w,g w)) (g := pair) y hpair.contDiffAt graphSmooth
+  have selected : ContDiffAt ℝ ∞ (R ∘ g) y := fullPair.snd
+  have composed : ContDiffAt ℝ ∞ (fun w : Y => F (w,R (g w))) y :=
+    ContDiffAt.comp (f := fun w : Y => pair (w,g w)) (g := F) y hfy fullPair
+  exact ⟨selected,composed,hpi,hzero,dim⟩
 
 variable {S N : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]

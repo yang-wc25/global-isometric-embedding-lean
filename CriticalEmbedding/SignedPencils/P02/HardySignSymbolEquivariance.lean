@@ -51,7 +51,7 @@ theorem hardyMatrixSignAction_involution (m : ℕ) (S : Matrix ι ι ℂ) (hS : 
   apply finiteAmplificationAction_involution _ _ _ (hardyAntipodal_involution m) x
   intro q
   change (S.mulVecLin.comp S.mulVecLin) q = q
-  rw [← Matrix.mulVecLin_mul,hS,Matrix.mulVecLin_one]
+  rw [← Matrix.mulVecLin_mul,hS,Matrix.mulVecLin_one,LinearMap.id_apply]
 
 theorem hardyMatrixSignAction_one_involution (m : ℕ) (x : HardyVectorSpace m ι) :
     hardyMatrixSignAction m (1 : Matrix ι ι ℂ) (hardyMatrixSignAction m 1 x) = x :=
@@ -85,21 +85,26 @@ theorem sphereMatrixToeplitz_intertwines_sign (A : Matrix ι ι C(HardySphere m,
       hardyMatrixSignAction m 1 (sphereMatrixToeplitz A x) := by
   apply (PiLp.continuousLinearEquiv 2 ℂ (fun _ : ι => sphereHardySpace m)).injective
   funext i
-  change matrixAmplification (fun i j => sphereToeplitz m (A i j)) (hardyMatrixSignAction m S x) i =
-    hardyMatrixSignAction m 1 (sphereMatrixToeplitz A x) i
-  rw [matrixAmplification_apply,hardyMatrixSignAction_one_apply]
-  change (∑ k, sphereToeplitz m (A i k) (hardyMatrixSignAction m S x k)) =
-    hardyAntipodal m (matrixAmplification (fun i j => sphereToeplitz m (A i j)) x i)
-  simp only [hardyMatrixSignAction_apply, matrixAmplification_apply, map_sum, map_smul]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro j _
-  have h := congrArg (fun L : sphereHardySpace m →L[ℂ] sphereHardySpace m =>
-    L (hardyAntipodal m (x j))) (sign_toeplitz_column A S hA i j)
+  let T : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) :=
+    fun k j => sphereToeplitz m (A k j)
+  have row (y : HardyVectorSpace m ι) (k : ι) :
+      sphereMatrixToeplitz A y k = ∑ j,sphereToeplitz m (A k j) (y j) :=
+    matrixAmplification_apply T y k
   calc
-    _ = sphereToeplitz m ((A i j).comp (hardySphereNeg m)) (hardyAntipodal m (x j)) := by
-      simpa only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply] using h
-    _ = _ := (DFunLike.congr_fun (hardyAntipodal_toeplitz (A i j)) (x j)).symm
+    _ = ∑ k,sphereToeplitz m (A i k) (hardyMatrixSignAction m S x k) := row _ i
+    _ = hardyAntipodal m (∑ j,sphereToeplitz m (A i j) (x j)) := by
+      simp only [hardyMatrixSignAction_apply,map_sum,map_smul]
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro j _
+      have h := congrArg (fun L : sphereHardySpace m →L[ℂ] sphereHardySpace m =>
+        L (hardyAntipodal m (x j))) (sign_toeplitz_column A S hA i j)
+      calc
+        _ = sphereToeplitz m ((A i j).comp (hardySphereNeg m)) (hardyAntipodal m (x j)) := by
+          simpa only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply] using h
+        _ = _ := (DFunLike.congr_fun (hardyAntipodal_toeplitz (A i j)) (x j)).symm
+    _ = _ := (congrArg (hardyAntipodal m) (row x i).symm).trans
+      (hardyMatrixSignAction_one_apply (sphereMatrixToeplitz A x) i).symm
 
 end Matrices
 

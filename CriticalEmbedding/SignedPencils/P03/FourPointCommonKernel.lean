@@ -113,7 +113,7 @@ theorem fourPoint_frozen_dimension (P : Submodule 𝕂 X) (i : Fin 4) (b : Fin 2
   have hinf := Submodule.finrank_sup_add_finrank_inf_eq F.ker L.ker
   have hc := finrank_le_frozenCubicRows_add W P (fourRightAnnihilator W C u R) (u i) b
   rw [fourRightAnnihilator_inf_ker] at hc
-  change finrank 𝕂 (F.ker ⊓ L.ker) ≤ _ at hc
+  change finrank 𝕂 ↥(F.ker ⊓ L.ker : Submodule 𝕂 W) ≤ _ at hc
   omega
 
 end FourAnnihilator
@@ -212,7 +212,10 @@ private theorem joint_linear_variations_open (x : I → Y) (T : I → Θ →ₗ[
     funext i
     change e (x i) + e (T i (h.symm (h t))) = _
     rw [h.symm_apply_apply,map_add]
-  exact hft ▸ ht
+  change LinearIndependent 𝕂 (f (h t)) at ht
+  change LinearIndependent 𝕂 (fun i => e (x i + T i t))
+  rw [←hft]
+  exact ht
 
 def commonKernelRetract (C : V →ₗ[𝕂] E) : V →ₗ[𝕂] C.ker :=
   C.ker.projectionOnto (Classical.choose C.ker.exists_isCompl) (Classical.choose_spec C.ker.exists_isCompl)
@@ -291,6 +294,10 @@ end Motion
 
 section FourFrames
 
+private local instance (priority := low) fourSubspaceGroup {A : Type*}
+    [AddCommMonoid A] [Module 𝕂 A] (H : Submodule 𝕂 A) : AddCommGroup H :=
+  Module.addCommMonoidToAddCommGroup 𝕂
+
 variable {X E : Type*} [AddCommGroup X] [Module 𝕂 X] [FiniteDimensional 𝕂 X]
     [AddCommGroup E] [Module 𝕂 E] {r : ℕ}
     (W : Submodule 𝕂 (LinearMap.BilinForm 𝕂 X)) (C : W →ₗ[𝕂] E)
@@ -303,12 +310,17 @@ def fourMarkedLeft (k : FourCubicIndex r) : C.ker := (L k.1 k.2 : C.ker)
 def fourFrozenRows (i : Fin 4) : Submodule 𝕂 W :=
   frozenCubicRows W P (fourRightAnnihilator W C u R) (u i) (fun ν => (R i (pick ν) : X))
 
+private theorem fourSubmoduleComplement {A : Type*} [AddCommMonoid A] [Module 𝕂 A]
+    (S : Submodule 𝕂 A) : ∃ T : Submodule 𝕂 A, IsCompl S T := by
+  letI : AddCommGroup A := Module.addCommMonoidToAddCommGroup 𝕂
+  exact S.exists_isCompl
+
 def fourFreeDirections : Submodule 𝕂 (fourRightAnnihilator W C u R) :=
-  Classical.choose ((C.ker.comap (fourRightAnnihilator W C u R).subtype).exists_isCompl)
+  Classical.choose (fourSubmoduleComplement (C.ker.comap (fourRightAnnihilator W C u R).subtype))
 
 theorem fourFreeDirections_isCompl :
     IsCompl (C.ker.comap (fourRightAnnihilator W C u R).subtype) (fourFreeDirections W C u R) :=
-  Classical.choose_spec ((C.ker.comap (fourRightAnnihilator W C u R).subtype).exists_isCompl)
+  Classical.choose_spec (fourSubmoduleComplement (C.ker.comap (fourRightAnnihilator W C u R).subtype))
 
 def kernelInsideFourAnnihilator :
     C.ker ≃ₗ[𝕂] C.ker.comap (fourRightAnnihilator W C u R).subtype where
