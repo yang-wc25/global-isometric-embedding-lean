@@ -356,9 +356,11 @@ theorem exists_terminal_frame_strength_budget (J : ℕ) (p : ShapePrices)
   obtain ⟨sr,st⟩ := mat.held raw.valid.openDomain raw.valid.observed raw.valid.C_ge
   refine ⟨unweighted_frame_smooth raw regL diff,paid,sr,st,hReader.2.1,?_⟩
   intro y hy
-  have hor := hReader.2.2 y hy
-  change (terminalCarrierReader w f y).comp (firstJetNormal (fderiv ℝ (w.old+w.μ • u) y)).starProjection = _ at hor
-  simpa only [project y] using hor
+  let read : Y →L[ℝ] Q := terminalCarrierReader w f y
+  have previous : read.comp (firstJetNormal (fderiv ℝ (w.old+w.μ • u) y)).starProjection = read :=
+    hReader.2.2 y hy
+  have moved := congrArg (fun B : Y →L[ℝ] Y ↦ read.comp B) (project y)
+  exact moved.symm.trans previous
 
 section Source
 

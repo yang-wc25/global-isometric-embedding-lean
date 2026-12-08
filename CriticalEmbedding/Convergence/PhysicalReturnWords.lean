@@ -450,57 +450,55 @@ structure PhysicalReturnWordPiece (S : Type*) [NormedAddCommGroup S] [NormedSpac
       (∑ d : Fin (depth+1), (geometry.positions firstSource carrier d.val).1)
       (∑ d : Fin (depth+1), (geometry.positions firstSource carrier d.val).2)
 
-namespace PhysicalReturnWordPiece
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {m : Label} {φ : κ → X → ℝ} {«λ₀» : κ → ℝ}
-variable (p : PhysicalReturnWordPiece S q F e m φ «λ₀»)
-
 /-- The actual complex position is the parent formal character times the
 sum of this inverse's unmodulated envelopes on its native buffer. -/
-theorem position_germ (z : X) (hz : z ∈ p.domain) (c : Fin (criticalDim n)) :
-    let C : ℕ → (X → Y) × (X → Y) := fun d ↦ p.geometry.envelopes p.firstSource d
-    (fun y ↦ (p.paid.mode.realField (e.symm y) c : ℂ)+Complex.I*(p.paid.mode.imagField (e.symm y) c : ℂ))
-      =ᶠ[𝓝 z] (fun y ↦ materialIntegerPhase m φ «λ₀» y * integerComplexEnvelope
-        (∑ j : Fin (p.depth+1), (C j.val).1) (∑ j : Fin (p.depth+1), (C j.val).2) c y) := by
+theorem _root_.CriticalEmbedding.Convergence.PhysicalReturnWordPiece.position_germ
+    {F : M → Y} {e : OpenPartialHomeomorph M X} {m : Label} {φ : κ → X → ℝ}
+    {wavelength : κ → ℝ} (piece : PhysicalReturnWordPiece S q F e m φ wavelength)
+    (z : X) (hz : z ∈ piece.domain) (c : Fin (criticalDim n)) :
+    let C : ℕ → (X → Y) × (X → Y) := fun d ↦ piece.geometry.envelopes piece.firstSource d
+    (fun y ↦ (piece.paid.mode.realField (e.symm y) c : ℂ)+Complex.I*(piece.paid.mode.imagField (e.symm y) c : ℂ))
+      =ᶠ[𝓝 z] (fun y ↦ materialIntegerPhase m φ wavelength y * integerComplexEnvelope
+        (∑ j : Fin (piece.depth+1), (C j.val).1) (∑ j : Fin (piece.depth+1), (C j.val).2) c y) := by
   intro C
-  rw [p.paid.realPlacement,p.paid.imagPlacement]
-  let a := materialIntegerPhase m φ «λ₀»
-  let P := fun d : Fin (p.depth+1) ↦ (C d.val).1
-  let Q := fun d : Fin (p.depth+1) ↦ (C d.val).2
+  rw [piece.paid.realPlacement,piece.paid.imagPlacement]
+  let a := materialIntegerPhase m φ wavelength
+  let P := fun d : Fin (piece.depth+1) ↦ (C d.val).1
+  let Q := fun d : Fin (piece.depth+1) ↦ (C d.val).2
   have sum := integerModulatedPositions_sum Finset.univ a P Q
-  change (fun y ↦ (integerReturnPlace e p.domain (∑ j, (integerModulatedPositions a (P j) (Q j)).1) (e.symm y) c : ℂ) +
-    Complex.I*(integerReturnPlace e p.domain (∑ j, (integerModulatedPositions a (P j) (Q j)).2) (e.symm y) c : ℂ)) =ᶠ[𝓝 z] _
+  change (fun y ↦ (integerReturnPlace e piece.domain (∑ j, (integerModulatedPositions a (P j) (Q j)).1) (e.symm y) c : ℂ) +
+    Complex.I*(integerReturnPlace e piece.domain (∑ j, (integerModulatedPositions a (P j) (Q j)).2) (e.symm y) c : ℂ)) =ᶠ[𝓝 z] _
   rw [sum.1,sum.2]
-  exact integerReturnPlace_physical_germ e p.domain p.openDomain a _ _ z hz (p.inChart hz) c
+  exact integerReturnPlace_physical_germ e piece.domain piece.openDomain a _ _ z hz (piece.inChart hz) c
 
 /-- This packet's full chart velocity on the same physical mode of the
 emerging weight. Its carrier is evaluated at the unchanged integer word. -/
-theorem full_velocity (he : e ∈ maximalAtlas IM ∞ M) (W : QuarticWeight n M) (phase : Fin W.count → X → ℂ)
-    (i : Fin W.count) (hr : W.realField i = p.paid.mode.realField) (hi : W.imagField i = p.paid.mode.imagField)
-    (same : phase i = materialIntegerPhase m φ «λ₀») (z u : X) (hz : z ∈ p.domain) (c : Fin (criticalDim n))
-    (phaseReg : DifferentiableAt ℝ (materialIntegerPhase m φ «λ₀») z)
+theorem _root_.CriticalEmbedding.Convergence.PhysicalReturnWordPiece.full_velocity
+    {F : M → Y} {e : OpenPartialHomeomorph M X} {m : Label} {φ : κ → X → ℝ}
+    {wavelength : κ → ℝ} (piece : PhysicalReturnWordPiece S q F e m φ wavelength)
+    (he : e ∈ maximalAtlas IM ∞ M) (W : QuarticWeight n M) (phase : Fin W.count → X → ℂ)
+    (i : Fin W.count) (hr : W.realField i = piece.paid.mode.realField) (hi : W.imagField i = piece.paid.mode.imagField)
+    (same : phase i = materialIntegerPhase m φ wavelength) (z u : X) (hz : z ∈ piece.domain) (c : Fin (criticalDim n))
+    (phaseReg : DifferentiableAt ℝ (materialIntegerPhase m φ wavelength) z)
     (reg : DifferentiableAt ℝ (integerComplexEnvelope
-      (∑ d : Fin (p.depth+1), (p.geometry.envelopes p.firstSource d.val).1)
-      (∑ d : Fin (p.depth+1), (p.geometry.envelopes p.firstSource d.val).2) c) z) :
-    let a := materialIntegerPhase m φ «λ₀»
-    let C := integerComplexEnvelope (∑ d : Fin (p.depth+1), (p.geometry.envelopes p.firstSource d.val).1)
-      (∑ d : Fin (p.depth+1), (p.geometry.envelopes p.firstSource d.val).2) c
+      (∑ d : Fin (piece.depth+1), (piece.geometry.envelopes piece.firstSource d.val).1)
+      (∑ d : Fin (piece.depth+1), (piece.geometry.envelopes piece.firstSource d.val).2) c) z) :
+    let a := materialIntegerPhase m φ wavelength
+    let C := integerComplexEnvelope (∑ d : Fin (piece.depth+1), (piece.geometry.envelopes piece.firstSource d.val).1)
+      (∑ d : Fin (piece.depth+1), (piece.geometry.envelopes piece.firstSource d.val).2) c
     weightFourierVelocity W phase e (some i) z u c =
       fderiv ℝ C z u + ((a z)⁻¹*fderiv ℝ a z u)*C z := by
   intro a C
   have nz : a z ≠ 0 := fun h ↦ by
-    have norm := materialIntegerPhase_unit m φ «λ₀» z
+    have norm := materialIntegerPhase_unit m φ wavelength z
     change ‖a z‖ = 1 at norm
     rw [h,norm_zero] at norm
     exact zero_ne_one norm
-  have actual := weightFourierVelocity_of_placed_envelope W phase e he i z u (p.inChart hz)
-    (by rw [hi]; exact p.paid.imagSmooth) c C reg (by rw [same]; exact phaseReg) (by rw [same]; exact nz)
-    (by rw [hr,hi,same]; exact p.position_germ z hz c)
+  have actual := weightFourierVelocity_of_placed_envelope W phase e he i z u (piece.inChart hz)
+    (by rw [hi]; exact piece.paid.imagSmooth) c C reg (by rw [same]; exact phaseReg) (by rw [same]; exact nz)
+    (by rw [hr,hi,same]; exact piece.position_germ z hz c)
   simpa only [same] using actual
 
-
-#print axioms full_velocity
-
-end PhysicalReturnWordPiece
 
 /-- From actual combined returns on a family of solving charts to the
 physical source-use premise for any observing chart. The equality tested
@@ -775,6 +773,7 @@ end QuarticReturn
 #print axioms integerReturnRows_zero_on
 #print axioms actual_integer_word_source_support
 #print axioms selectedPhysicalWeight_uses_source
+#print axioms CriticalEmbedding.Convergence.PhysicalReturnWordPiece.full_velocity
 #print axioms actualWordWeight_uses_source
 #print axioms quarticFoldedSourceRows_principal
 #print axioms quartic_actual_feedback_uses_source

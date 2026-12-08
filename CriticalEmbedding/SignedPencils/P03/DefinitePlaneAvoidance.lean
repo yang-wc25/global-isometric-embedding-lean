@@ -98,8 +98,9 @@ theorem testPlaneGraph_bad_image_null (D W : Submodule ℝ X) (h : IsCompl D W)
     let read : (T × (Fin a → ℝ)) →L[ℝ] (Fin (finrank ℝ T) → ℝ) :=
       e.toContinuousLinearMap.comp (ContinuousLinearMap.fst ℝ T (Fin a → ℝ))
     change ContDiff ℝ ∞ read
-    with_unfolding_all exact ContinuousLinearMap.contDiff
-      (𝕜 := ℝ) (E := T × (Fin a → ℝ)) (F := Fin (finrank ℝ T) → ℝ) read
+    with_unfolding_all
+      exact ContinuousLinearMap.contDiff
+        (𝕜 := ℝ) (E := T × (Fin a → ℝ)) (F := Fin (finrank ℝ T) → ℝ) (n := ∞) read
   have hnull : volume (α '' bad) = 0 := by
     apply avoidance_image_null_of_locally_null volume bad α
     intro p hp
@@ -110,16 +111,14 @@ theorem testPlaneGraph_bad_image_null (D W : Submodule ℝ X) (h : IsCompl D W)
     let inc : T →L[ℝ] T × (Fin a → ℝ) := ContinuousLinearMap.inl ℝ T (Fin a → ℝ)
     let eval : T →L[ℝ] W := -(ContinuousLinearMap.apply ℝ W (π (γ p.2)))
     have hcomp : (fderiv ℝ f p).comp inc = eval := by
-      have hi : HasFDerivAt (fun L : T => (L,p.2)) inc p.1 := by
-        have linear : HasFDerivAt (fun L : T => inc L) inc p.1 :=
-          ContinuousLinearMap.hasFDerivAt (𝕜 := ℝ) (E := T) (F := T × (Fin a → ℝ)) inc
-        simpa only [inc,ContinuousLinearMap.inl_apply,Prod.mk_add_mk,add_zero,zero_add]
-          using HasFDerivAt.add_const (𝕜 := ℝ) (E := T) (F := T × (Fin a → ℝ))
-            ((0 : T),p.2) linear
+      have hi : HasFDerivAt (fun L : T => (L,p.2)) inc p.1 :=
+        hasFDerivAt_prodMk_left (𝕜 := ℝ) (E := T) (F := Fin a → ℝ) p.1 p.2
       have derivative : HasFDerivAt f (fderiv ℝ f p) p :=
         ((hf.contDiffAt (hU.mem_nhds hpU)).differentiableAt (by simp)).hasFDerivAt
-      have hd := HasFDerivAt.comp (𝕜 := ℝ) (E := T) (F := T × (Fin a → ℝ)) (G := W)
-        p.1 derivative hi
+      have hd : HasFDerivAt (fun L : T => f (L,p.2)) ((fderiv ℝ f p).comp inc) p.1 :=
+        HasFDerivAt.comp (𝕜 := ℝ) (E := T) (F := T × (Fin a → ℝ)) (G := W)
+          (f := fun L : T => (L,p.2)) (f' := inc) (g := f) (g' := fderiv ℝ f p)
+          p.1 derivative hi
       have heval : HasFDerivAt (fun L : T => θ (γ p.2)-L (π (γ p.2))) eval p.1 := by
         simpa only [zero_sub] using (hasFDerivAt_const (θ (γ p.2)) p.1).sub
           (ContinuousLinearMap.apply ℝ W (π (γ p.2))).hasFDerivAt

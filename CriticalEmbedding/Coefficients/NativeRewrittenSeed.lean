@@ -139,7 +139,11 @@ theorem NativeInventory.elect_full_rank_rewritten (Cdrop : ℕ) (hn : nativeCoef
   have m₁ := smallNumericalRegisters_in_open (J := Free n I₀) K (cap u₀) (cap v₀) (cap v₀) W₀ h₀ m₀open
   obtain ⟨w,hw⟩ := smallNumericalRegisters_in_open (J := Free n (I₀ ⊕ E₀)) K (cap u₀) (cap v₀) (cap v₀) W₁ h₁ m₁
   have freq := frequently_ae_mem_iff.mpr (((h₂.preimage num.continuous).measure_pos volume
-    (show (num ⁻¹' W₂).Nonempty from ⟨num.symm w,by simpa only [Set.mem_preimage,num.apply_symm_apply,W₂,S,Set.mem_inter_iff,Set.mem_setOf_eq] using hw⟩)).ne')
+    (show (num ⁻¹' W₂).Nonempty from ⟨num.symm w,by
+      change num (num.symm w) ∈ W₂
+      rw [num.apply_symm_apply]
+      change w ∈ W₁ ∧ smallNumericalRegisters (J := Free n (I₀ ⊕ E₀)) K w
+      exact hw⟩)).ne')
   obtain ⟨u,hu,helm,hrows,hgraph⟩ := (freq.and_eventually (main.and (rows.and graphTests))).exists
   obtain ⟨t,ht,hcandidate,hmat,hgraphAt,hprefix⟩ := ((frequently_ae_mem_iff.mpr hP.ne').and_eventually
     ((helm hu.1.2 hu.2).and ((hrows hu.2).and ((hgraph hu.2).and prefixTests)))).exists

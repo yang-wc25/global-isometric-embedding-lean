@@ -76,7 +76,8 @@ theorem UnitReferenceSeed.deformed_zero (i : OldLine n) (x : M) :
     simp [coefficientSpherePath,columnEnergy,energyRadiusFactor]
   apply ContinuousLinearMap.ext
   intro u
-  simpa only [UnitReferenceSeed.deformed,Pi.zero_apply,LinearMap.coe_toContinuousLinearMap']
+  simpa only [UnitReferenceSeed.deformed,Pi.zero_apply,LinearMap.coe_toContinuousLinearMap',
+    ContinuousLinearMap.coe_coe]
     using congrArg (fun L : FourEnergy →ₗ[ℝ] ReferenceAmbient n => L u) hz
 
 theorem UnitReferenceSeed.deformed_normal (a : NormalCoefficientParameters n) (i : OldLine n) (x : M) (u : FourEnergy) :

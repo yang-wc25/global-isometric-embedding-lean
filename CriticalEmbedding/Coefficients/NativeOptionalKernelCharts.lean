@@ -59,7 +59,8 @@ theorem frame_span_of_detects {I : Type*} [Fintype I] (r : I → (Fin k → ℝ)
     obtain ⟨d,hd⟩ := Stress.exists_tensor_sum_of_detects (fun i : s => r i.val)
       (fun u h => detect u fun i hi => h ⟨i,hi⟩) T
     have he : (∑ i : s, d i • r i.val) = T := by
-      ext u
+      apply LinearMap.ext
+      intro u
       simpa only [LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul,mul_comm] using hd u
     rw [← he]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i,rfl⟩)
@@ -144,7 +145,7 @@ def originalMaskedOptional (x : M) (j : OldLine n) : Old x →L[ℝ] ℝ :=
 
 def chartOptionalRow (j : OldLine n) (y : X) : Y →L[ℝ] ℝ :=
   installedOptionalMask D sf ds j ((extChartAt I c).symm y.1) •
-    heldChartSquare b c (installedOptionalScalar D raw z j) y.1
+    heldChartSquare (I := I) b c (installedOptionalScalar D raw z j) y.1
 
 def frameOptionalRow (frame : Fin k → X → Y) (j : OldLine n) (y : X) : (Fin k → ℝ) →L[ℝ] ℝ :=
   rowInFrame frame (chartOptionalRow D raw z sf ds b c j) y
@@ -157,7 +158,7 @@ theorem frameOptionalRow_smooth (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw 
   apply rowInFrame_smooth _ _ _ hframe
   have hmask := ((installedOptionalMask_smooth D sf ds hsf hds j).comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn
   exact (hmask.comp contDiff_fst.contDiffOn (fun _ hy => (sub hy).1)).smul
-    ((heldChartSquare_smooth b c _ (installedOptionalScalar_smooth D raw z hf j)).comp contDiff_fst.contDiffOn
+    ((heldChartSquare_smooth (I := I) b c _ (installedOptionalScalar_smooth D raw z hf j)).comp contDiff_fst.contDiffOn
       (fun _ hy => (sub hy).1))
 
 theorem frameOptionalRow_original (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i)) (frame : Fin k → X → Y)
@@ -169,7 +170,7 @@ theorem frameOptionalRow_original (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ra
   intro y
   rw [frameOptionalRow,rowInFrame_apply]
   simp only [chartOptionalRow,originalMaskedOptional,ContinuousLinearMap.smul_apply,y,(extChartAt I c).left_inv hx]
-  rw [heldChartSquare_original b c _ (installedOptionalScalar_smooth D raw z hf j)]
+  rw [heldChartSquare_original (I := I) b c _ (installedOptionalScalar_smooth D raw z hf j)]
 
 variable (m : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d : RetainedSite n (D.beforePulse+1) → M → ℝ) (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
@@ -225,7 +226,7 @@ def NativeOptionalFramesOn (ε κ : ℝ) : Prop :=
           κ*stressMetricForm metric x Q Q ≤ ∑ j ∈ s, (R j y u)^2) ∧
         (∀ S : Finset (OldLine n), (31*n+9)/10 ≤ S.card →
           Submodule.span ℝ (range fun i : S => (R i.val y).toLinearMap) = ⊤) ∧
-        (∀ ω : Fin (n/20) → ℝ, ω≠0 → let S := varyingTorusRows z.oldRows ω
+        (∀ direction : Fin (n/20) → ℝ, direction≠0 → let S := varyingTorusRows z.oldRows direction
           Submodule.span ℝ (range fun i : S => (R i.val y).toLinearMap) = ⊤) ∧
         (∀ S : Finset (OldLine n), S.card ≤ (31*n+9)/10 →
           2*n-1 + S.card - (31*n+9)/10 ≤ Module.finrank ℝ (Stress.markedRowSpan (fun i => (R i y).toLinearMap) S)) ∧
@@ -298,7 +299,7 @@ theorem NativeExactHeldWindow.optional_frames (hn : 100≤n) (hf : ∀ i, ContMD
     rw [Subspace.dual_finrank_eq,Module.finrank_fin_fun] at h
     omega
   refine ⟨A,hA,hy,sub,frame,hfr,span,fun j => frameOptionalRow_smooth D raw z sf ds b center hf hsf hds sub frame hfr j,
-    floor,fun S hS => (full S hS).1,fun ω hω => (full _ (varying_torus_count z.oldRows z.primeTests ω hω)).1,lower,?_⟩
+    floor,fun S hS => (full S hS).1,fun direction hdirection => (full _ (varying_torus_count z.oldRows z.primeTests direction hdirection)).1,lower,?_⟩
   intro S hS
   have dim := distinguishingScoreDimension hn
   have h := lower S (by omega)
@@ -306,28 +307,28 @@ theorem NativeExactHeldWindow.optional_frames (hn : 100≤n) (hf : ∀ i, ContMD
 
 /-- The physical torus line in a real angle lift. Material and pulse
 coordinates have zero velocity. -/
-def kernelFrameAngleLine (y : X) (ω : Fin (n/20) → ℝ) (t : ℝ) : X :=
-  y + t • (0,ω,0)
+def kernelFrameAngleLine (y : X) (direction : Fin (n/20) → ℝ) (t : ℝ) : X :=
+  y + t • (0,direction,0)
 
-@[simp] theorem kernelFrameAngleLine_zero (y : X) (ω : Fin (n/20) → ℝ) :
-    kernelFrameAngleLine y ω 0 = y := by simp [kernelFrameAngleLine]
+@[simp] theorem kernelFrameAngleLine_zero (y : X) (direction : Fin (n/20) → ℝ) :
+    kernelFrameAngleLine y direction 0 = y := by simp [kernelFrameAngleLine]
 
-theorem kernelFrameAngleLine_coe (y : X) (ω : Fin (n/20) → ℝ) (t : ℝ) (i : Fin (n/20)) :
-    ((kernelFrameAngleLine y ω t).2.1 i : Real.Angle) = (y.2.1 i : Real.Angle) + ((t*ω i : ℝ) : Real.Angle) :=
+theorem kernelFrameAngleLine_coe (y : X) (direction : Fin (n/20) → ℝ) (t : ℝ) (i : Fin (n/20)) :
+    ((kernelFrameAngleLine y direction t).2.1 i : Real.Angle) = (y.2.1 i : Real.Angle) + ((t*direction i : ℝ) : Real.Angle) :=
   Real.Angle.coe_add _ _
 
 /-- The derivative required by the mixed incidence is taken on the true
 moving frame. It is computed along the very same integer torus line. -/
 theorem kernelFrameAngleLine_optional_derivative {A : Set X} (hA : IsOpen A) (y : X) (hy : y∈A)
-    (ω : Fin (n/20) → ℝ) (R : OldLine n → X → (Fin k → ℝ) →L[ℝ] ℝ)
+    (direction : Fin (n/20) → ℝ) (R : OldLine n → X → (Fin k → ℝ) →L[ℝ] ℝ)
     (hR : ∀ j, ContDiffOn ℝ ∞ (R j) A) (j : OldLine n) (u : Fin k → ℝ) :
-    HasDerivAt (fun t => R j (kernelFrameAngleLine y ω t) u)
-      ((fderiv ℝ (R j) y (0,ω,0)) u) 0 := by
-  let v : X := (0,ω,0)
-  have line : HasDerivAt (kernelFrameAngleLine y ω) v 0 := by
-    simpa only [kernelFrameAngleLine,v,one_smul] using
+    HasDerivAt (fun t => R j (kernelFrameAngleLine y direction t) u)
+      ((fderiv ℝ (R j) y (0,direction,0)) u) 0 := by
+  let v : X := (0,direction,0)
+  have line : HasDerivAt (kernelFrameAngleLine y direction) v 0 := by
+    simpa only [kernelFrameAngleLine,v,one_smul,id_eq] using
       (((hasDerivAt_id (0:ℝ)).smul_const v).const_add y)
-  have chart : HasFDerivAt (R j) (fderiv ℝ (R j) y) (kernelFrameAngleLine y ω 0) := by
+  have chart : HasFDerivAt (R j) (fderiv ℝ (R j) y) (kernelFrameAngleLine y direction 0) := by
     rw [kernelFrameAngleLine_zero]
     exact ((hR j).contDiffAt (hA.mem_nhds hy)).differentiableAt (by simp) |>.hasFDerivAt
   exact (ContinuousLinearMap.apply ℝ ℝ u).hasFDerivAt.comp_hasDerivAt 0 (chart.comp_hasDerivAt 0 line)

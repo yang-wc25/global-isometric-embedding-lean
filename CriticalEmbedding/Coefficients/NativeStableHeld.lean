@@ -44,31 +44,27 @@ def system (G : V →L[ℝ] DV) (H : V →L[ℝ] F) : (V × DF) →L[ℝ] (DV ×
 theorem system_apply (G : V →L[ℝ] DV) (H : V →L[ℝ] F) (v : V) (l : DF) :
     system G H (v,l) = (G v+l.comp H,H v) := rfl
 
-private def assembly : ((V →L[ℝ] DV) × (V →L[ℝ] F)) →L[ℝ] ((V × DF) →L[ℝ] (DV × F)) :=
-  LinearMap.toContinuousLinearMap {
-    toFun := fun z => system z.1 z.2
-    map_add' := by
-      intro z w
-      apply ContinuousLinearMap.ext
-      rintro ⟨v,l⟩
-      apply Prod.ext
-      · apply ContinuousLinearMap.ext
-        intro u
-        change (z.1 v u + w.1 v u) + l (z.2 u + w.2 u) =
-          (z.1 v u + l (z.2 u)) + (w.1 v u + l (w.2 u))
-        rw [map_add]
-        abel
-      · rfl
-    map_smul' := by
-      intro a z
-      apply ContinuousLinearMap.ext
-      rintro ⟨v,l⟩
-      apply Prod.ext
-      · apply ContinuousLinearMap.ext
-        intro u
-        change (a • z.1) v u + l ((a • z.2) u) = a • (z.1 v u+l (z.2 u))
-        simp only [ContinuousLinearMap.smul_apply,map_smul,smul_add]
-      · rfl }
+private theorem prod_maps_smoothAt {A B C Z : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup C] [NormedSpace ℝ C] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (f : Z → A →L[ℝ] B) (g : Z → A →L[ℝ] C) (z : Z)
+    (hf : ContDiffAt ℝ ∞ f z) (hg : ContDiffAt ℝ ∞ g z) :
+    ContDiffAt ℝ ∞ (fun t => (f t).prod (g t)) z :=
+  (ContinuousLinearMap.prodₗᵢ (E := A) (F := B) (G := C) ℝ).contDiff.contDiffAt.comp z
+    (hf.prodMk hg)
+
+private theorem system_smoothAt (G : X → V →L[ℝ] DV) (H : X → V →L[ℝ] F) (x : X)
+    (hg : ContDiffAt ℝ ∞ G x) (hh : ContDiffAt ℝ ∞ H x) :
+    ContDiffAt ℝ ∞ (fun t => system (G t) (H t)) x := by
+  let p := ContinuousLinearMap.fst ℝ V DF
+  let l := ContinuousLinearMap.snd ℝ V DF
+  let pre : (V →L[ℝ] F) →L[ℝ] (DF →L[ℝ] DV) := (ContinuousLinearMap.compL ℝ V F ℝ).flip
+  have dual : ContDiffAt ℝ ∞ (pre ∘ H) x := pre.contDiff.contDiffAt.comp x hh
+  have one : ContDiffAt ℝ ∞ (fun t => (G t).comp p + (pre (H t)).comp l) x :=
+    (hg.clm_comp (contDiffAt_const (c := p))).add (dual.clm_comp (contDiffAt_const (c := l)))
+  have two : ContDiffAt ℝ ∞ (fun t => (H t).comp p) x :=
+    hh.clm_comp (contDiffAt_const (c := p))
+  exact prod_maps_smoothAt _ _ x one two
 
 private theorem dual_count (T : Type*) [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T] :
     Module.finrank ℝ (T →L[ℝ] ℝ) = Module.finrank ℝ T :=
@@ -77,9 +73,10 @@ private theorem dual_count (T : Type*) [NormedAddCommGroup T] [NormedSpace ℝ T
 theorem system_invertible (G : V →L[ℝ] DV) (H : V →L[ℝ] F)
     (pos : ∀ v : V, v≠0 → 0<G v v) (onto : Surjective H) : (system G H).IsInvertible := by
   have inj : Injective (system G H) := by
-    apply LinearMap.ker_eq_bot.mp
-    apply Submodule.eq_bot_iff.mpr
+    apply (LinearMap.ker_eq_bot (f := (system G H).toLinearMap)).mp
+    refine le_antisymm ?_ bot_le
     rintro ⟨v,l⟩ hz
+    change (v,l) = 0
     have h := (show system G H (v,l) = 0 from hz)
     have hv : H v = 0 := congrArg Prod.snd h
     have eq (u : V) : G v u + l (H u) = 0 :=
@@ -97,7 +94,7 @@ theorem system_invertible (G : V →L[ℝ] DV) (H : V →L[ℝ] F)
     simp [hl]
   have dims : Module.finrank ℝ (V × DF) = Module.finrank ℝ (DV × F) := by
     rw [Module.finrank_prod,Module.finrank_prod,dual_count V,dual_count F]
-  have sur := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank dims).mp inj
+  have sur := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := (system G H).toLinearMap) dims).mp inj
   let e := (LinearEquiv.ofBijective (system G H).toLinearMap ⟨inj,sur⟩).toContinuousLinearEquiv
   exact ⟨e,rfl⟩
 
@@ -123,7 +120,7 @@ theorem orthogonal_solution_unique (G : V →L[ℝ] DV) (H : V →L[ℝ] F)
   have zero : H (u-v) = 0 := by rw [map_sub,same,sub_self]
   by_contra hn
   have h := pos (u-v) (sub_ne_zero.mpr hn)
-  rw [map_sub,ContinuousLinearMap.sub_apply,hu _ zero,hv _ zero,sub_zero] at h
+  rw [map_sub G u v,ContinuousLinearMap.sub_apply,hu _ zero,hv _ zero,sub_zero] at h
   exact (lt_irrefl 0) h
 
 /-- This right inverse is independent of material stress coordinates
@@ -158,7 +155,7 @@ theorem lift_smoothAt (G : X → V →L[ℝ] DV) (H : X → V →L[ℝ] F) (x : 
     ContDiffAt ℝ ∞ (fun y => lift (G y) (H y)) x := by
   letI : CompleteSpace (V × DF) := FiniteDimensional.complete ℝ _
   have hsys : ContDiffAt ℝ ∞ (fun y => system (G y) (H y)) x :=
-    assembly.contDiff.contDiffAt.comp x (hg.prodMk hh)
+    system_smoothAt G H x hg hh
   have inv : ContDiffAt ℝ ∞ (fun y => (system (G y) (H y)).inverse) x :=
     (system_invertible (G x) (H x) pos onto).contDiffAt_map_inverse.comp x hsys
   exact contDiffAt_const.clm_comp (inv.clm_comp contDiffAt_const)
@@ -264,8 +261,12 @@ def stressChartMetric (y : E) : Y →L[ℝ] Y →L[ℝ] ℝ :=
 theorem stressChartMetric_original (x : M) (hx : x ∈ (extChartAt I c).source) (u v : Y) :
     stressChartMetric b c g (extChartAt I c x) u v =
       stressMetricForm g x (originalStressFrame b c x hx u) (originalStressFrame b c x hx v) := by
-  simp only [stressChartMetric,(extChartAt I c).left_inv hx,ContinuousLinearMap.bilinearComp_apply,
-    ContinuousLinearMap.comp_apply,originalStressFrame_apply] <;> rfl
+  simp only [originalStressFrame_apply]
+  let val (p : M) := stressMetricCLM g p
+    ((trivializationAt S (stressBundleCore I M).Fiber c).symmL ℝ p ((NativeStress.coordinateEquiv b).symm u))
+    ((trivializationAt S (stressBundleCore I M).Fiber c).symmL ℝ p ((NativeStress.coordinateEquiv b).symm v))
+  change val ((extChartAt I c).symm ((extChartAt I c) x)) = val x
+  exact congrArg val ((extChartAt I c).left_inv hx)
 
 private theorem smoothAt_metric_entries (u v : S) :
     ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun x => stressMetricCLM g x
@@ -276,7 +277,9 @@ private theorem smoothAt_metric_entries (u v : S) :
   apply he.congr_of_eventuallyEq
   filter_upwards [(trivializationAt S (stressBundleCore I M).Fiber c).open_baseSet.mem_nhds
     (mem_baseSet_trivializationAt S (stressBundleCore I M).Fiber c)] with x hx
-  simpa only [Trivialization.symmL_apply _ hx] using
+  have scalar (r : ℝ) : (trivializationAt ℝ (fun _ : M => ℝ) c).linearMapAt ℝ x r = r := by
+    rw [Trivialization.linearMapAt_apply, if_pos (show x ∈ (trivializationAt ℝ (fun _ : M => ℝ) c).baseSet from mem_univ x)]
+  simpa only [Trivialization.symmL_apply _ hx, scalar] using
     (inCoordinates_apply_eq₂ (F₃ := ℝ) (E₃ := fun _ : M => ℝ)
       (ϕ := stressMetricCLM g x) (v := u) (w := v) hx hx (mem_univ x)).symm
 
@@ -434,7 +437,13 @@ theorem stableHeldChartExtension_smooth (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) �
     ⟨(extChartAt I c).map_source (mem_extChartAt_source (I := I) c),mem_univ _⟩
   have hH₀ := (nativeIntegerHeldChart_smooth b c D raw z m ρ θ d ds δ C code ε hf hd hs).contDiffAt
     (((isOpen_extChartAt_target (I := I) c).prod isOpen_univ).mem_nhds ht₀)
-  exact stableExtension_smoothAt _ _ _ t₁ hR₁ (hR₀.comp t₁ hfr.contDiffAt) (hH₀.comp t₁ hfr.contDiffAt)
+  let R := displayHeldLift b c g D raw z m ρ θ d ds δ C code ε
+  have fr : ContDiffAt ℝ ∞ frozen t₁ := hfr.contDiffAt
+  have regR : ContDiffAt ℝ ∞ R (frozen t₁) := hR₀
+  have regH : ContDiffAt ℝ ∞ Hchart (frozen t₁) := hH₀
+  have fixedR : ContDiffAt ℝ ∞ (R ∘ frozen) t₁ := regR.comp t₁ fr
+  have fixedH : ContDiffAt ℝ ∞ (Hchart ∘ frozen) t₁ := regH.comp t₁ fr
+  exact stableExtension_smoothAt R (R ∘ frozen) (Hchart ∘ frozen) t₁ hR₁ fixedR fixedH
 
 /-- Equality on both components with the stable map of the actual
 bundles. A charted input consists of a kernel vector and one tuple of
@@ -457,7 +466,7 @@ theorem stableHeldChartExtension_original (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ)
   let mark₁ : PaidMark n M lo hi := (x,(fun j => (v₁ j : Real.Angle)),s₁)
   let mark₀ : PaidMark n M lo hi := (x,(fun j => (v₀ j : Real.Angle)),s₀)
   let R := displayHeldLift b c g D raw z m ρ θ d ds δ C code ε
-  let oldR := originalHeldLift g D raw z m ρ θ d ds δ C code ε
+  let oldR := originalHeldLift (lo := lo) (hi := hi) g D raw z m ρ θ d ds δ C code ε
   let w := u + R t₁ a
   have hw : e w = e u + oldR mark₁ (fun j => a j) := by
     rw [show e w = e u + e (R t₁ a) from map_add e _ _]

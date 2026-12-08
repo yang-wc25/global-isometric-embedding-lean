@@ -1,6 +1,7 @@
 import CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
 /-!
 # The finite primary curl in the original Gaussian polynomial coordinates
@@ -1510,6 +1511,282 @@ theorem physicalSchwartzTransport_uniform_scaled_prices (R : ℝ) (hR : 1 ≤ R)
 #print axioms physicalSchwartzTransport_uniform_prices
 #print axioms physicalSchwartzTransport_uniform_signed_prices
 #print axioms physicalSchwartzTransport_uniform_scaled_prices
+
+
+/-- The joint derivative estimate on a bounded parameter set retains
+derivatives in the parameters themselves. -/
+private theorem physicalSchwartz_joint_bounded_growth {Q V : Type*}
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (f : Q × X → V)
+    (hf : f.HasTemperateGrowth) (R : ℝ) (hR : 0 ≤ R) (N : ℕ) :
+    ∃ l : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ p : Q, ‖p‖ ≤ R →
+      ∀ j ≤ N, ∀ x : X, ‖iteratedFDeriv ℝ j f (p,x)‖ ≤ C*(1+‖x‖)^l := by
+  obtain ⟨l,A,hA,paid⟩ := hf.norm_iteratedFDeriv_le_uniform N
+  refine ⟨l,A*(1+R)^l,by positivity,?_⟩
+  intro p hp j hj x
+  have prod : ‖(p,x)‖ ≤ R+‖x‖ := by
+    rw [Prod.norm_def]
+    exact max_le (hp.trans (le_add_of_nonneg_right (norm_nonneg x)))
+      (le_add_of_nonneg_left hR)
+  have grow : 1+‖(p,x)‖ ≤ (1+R)*(1+‖x‖) := by
+    nlinarith only [prod,mul_nonneg hR (norm_nonneg x)]
+  calc
+    _ ≤ A*(1+‖(p,x)‖)^l := paid j hj (p,x)
+    _ ≤ A*((1+R)*(1+‖x‖))^l :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) grow l) hA
+    _ = (A*(1+R)^l)*(1+‖x‖)^l := by rw [mul_pow]; ring
+
+/-- The whitening is allowed to vary in its actual ambient linear-map
+space. Its inverse is only used to pay decay at the chosen point. -/
+abbrev PhysicalTransportData (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] :=
+  PhysicalChirpData X × (X →L[ℝ] X)
+
+def jointPhysicalAffine (p : PhysicalTransportData X × X) : X :=
+  p.1.2 (p.2-p.1.1.2.2.2)
+
+def jointPhysicalPhase (p : PhysicalTransportData X × X) : ℂ :=
+  jointPhysicalSchwartzChirp (p.1.1,p.2)
+
+theorem jointPhysicalAffine_temperate :
+    (jointPhysicalAffine (X := X)).HasTemperateGrowth :=
+  (ContinuousLinearMap.id ℝ (X →L[ℝ] X)).bilinear_hasTemperateGrowth
+    (by fun_prop) (by fun_prop)
+
+theorem jointPhysicalPhase_temperate :
+    (jointPhysicalPhase (X := X)).HasTemperateGrowth :=
+  jointPhysicalSchwartzChirp_temperate.comp (by fun_prop)
+
+/-- Simultaneous variation of the phase, centre and real coordinate map,
+with the same original Schwartz amplitude. -/
+def jointPhysicalSchwartzRestore (f : SchwartzMap X ℂ) (p : PhysicalTransportData X × X) : ℂ :=
+  jointPhysicalPhase p * f (jointPhysicalAffine p)
+
+theorem jointPhysicalSchwartzRestore_smooth (f : SchwartzMap X ℂ) :
+    ContDiff ℝ ∞ (jointPhysicalSchwartzRestore f) :=
+  (jointPhysicalPhase_temperate (X := X)).1.mul (f.smooth'.comp (jointPhysicalAffine_temperate (X := X)).1)
+
+theorem jointPhysicalSchwartzRestore_apply (m : ℝ) (ξ : X →L[ℝ] ℝ)
+    (B : X →L[ℝ] X →L[ℝ] ℝ) (e : X ≃L[ℝ] X) (z x : X)
+    (f : SchwartzMap X ℂ) :
+    jointPhysicalSchwartzRestore f (((m,ξ,B,z),e.toContinuousLinearMap),x) =
+      physicalSchwartzTransport m ξ B e z f x := rfl
+
+
+/-- The explicit numerical cost of the original joint transform, from
+the joint growth estimates of its actual phase and affine map. -/
+private theorem jointPhysicalSchwartzRestore_price_of_growth
+    (R : ℝ) (hR : 1 ≤ R) (k n u v : ℕ) (A D : ℝ) (hA : 0 ≤ A) (hD : 0 ≤ D)
+    (phase : ∀ p : PhysicalTransportData X, ‖p‖ ≤ R → ∀ j ≤ n, ∀ x : X,
+      ‖iteratedFDeriv ℝ j jointPhysicalPhase (p,x)‖ ≤ A*(1+‖x‖)^u)
+    (affine : ∀ p : PhysicalTransportData X, ‖p‖ ≤ R → ∀ j ≤ n, ∀ x : X,
+      ‖iteratedFDeriv ℝ j jointPhysicalAffine (p,x)‖ ≤ D*(1+‖x‖)^v) :
+    let q := k+u+v*n
+    let K : ℝ := (n.choose (n/2):ℝ)*A*(n.factorial:ℝ)*(D+1)^n*2^q
+    let H := K*(1+R)^q
+    ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ)
+      (e : X ≃L[ℝ] X) (z : X),
+      ‖(m,ξ,B,z)‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R →
+      ‖e.symm.toContinuousLinearMap‖ ≤ R →
+      ∀ (f : SchwartzMap X ℂ) (x : X),
+      (1+‖x‖)^k *
+        ‖iteratedFDeriv ℝ n (jointPhysicalSchwartzRestore f)
+          (((m,ξ,B,z),e.toContinuousLinearMap),x)‖ ≤
+        (((n:ℝ)+1)*H)*((Finset.Iic (q,n)).sup (schwartzSeminormFamily ℝ X ℂ)) f := by
+  intro q K H
+  have hRp : 0 ≤ R := zero_le_one.trans hR
+  intro m ξ B e z hdata he hei f x
+  let p : PhysicalTransportData X := ((m,ξ,B,z),e.toContinuousLinearMap)
+  have hp : ‖p‖ ≤ R := by
+    change max ‖(m,ξ,B,z)‖ ‖e.toContinuousLinearMap‖ ≤ R
+    exact max_le hdata he
+  have hz : ‖z‖ ≤ R := by
+    simp only [Prod.norm_def] at hdata
+    exact (le_max_right _ _).trans ((le_max_right _ _).trans
+      ((le_max_right _ _).trans hdata))
+  let y := e (x-z)
+  let Q := ((Finset.Iic (q,n)).sup (schwartzSeminormFamily ℝ X ℂ)) f
+  have hQ : 0 ≤ Q := apply_nonneg _ _
+  have den : 0 < (1+‖y‖)^q := by positivity
+  let F := 2^q*Q/(1+‖y‖)^q
+  have hF : 0 ≤ F := by dsimp only [F]; positivity
+  have point (i : ℕ) (hi : i ≤ n) : ‖iteratedFDeriv ℝ i f y‖ ≤ F := by
+    apply (le_div_iff₀' den).mpr
+    exact SchwartzMap.one_add_le_sup_seminorm_apply ℝ le_rfl hi f y
+  let J := (D+1)*(1+‖x‖)^v
+  have hJ : 1 ≤ J := by
+    have first : 1 ≤ D+1 := by linarith
+    have second : 1 ≤ (1+‖x‖)^v := one_le_pow₀ (by simp)
+    simpa only [one_mul] using
+      mul_le_mul first second zero_le_one (zero_le_one.trans first)
+  have derivative (j : ℕ) (hj : j ≤ n) :
+      ‖iteratedFDeriv ℝ j (f ∘ jointPhysicalAffine) (p,x)‖ ≤
+        (n.factorial:ℝ)*F*J^n := by
+    have inner (i : ℕ) (hip : 1 ≤ i) (hi : i ≤ j) :
+        ‖iteratedFDeriv ℝ i jointPhysicalAffine (p,x)‖ ≤ J^i := by
+      calc
+        _ ≤ D*(1+‖x‖)^v := affine p hp i (hi.trans hj) x
+        _ ≤ (D+1)*(1+‖x‖)^v :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (by positivity)
+        _ ≤ J^i := le_self_pow₀ hJ (by omega)
+    have outer (i : ℕ) (hi : i ≤ j) :
+        ‖iteratedFDeriv ℝ i f (jointPhysicalAffine (p,x))‖ ≤ F :=
+      point i (hi.trans hj)
+    have comp := norm_iteratedFDeriv_comp_le f.smooth' (jointPhysicalAffine_temperate (X := X)).1
+      (n := j) (by simp) (p,x) outer inner
+    have fact : (j.factorial:ℝ) ≤ (n.factorial:ℝ) := by
+      exact_mod_cast Nat.factorial_le_factorial hj
+    exact comp.trans (mul_le_mul
+      (mul_le_mul_of_nonneg_right fact hF)
+      (pow_le_pow_right₀ hJ hj) (pow_nonneg (zero_le_one.trans hJ) _)
+      (mul_nonneg (Nat.cast_nonneg _) hF))
+  have weight : (1+‖x‖)^q/(1+‖y‖)^q ≤ (1+R)^q := by
+    apply (div_le_iff₀ den).mpr
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (by positivity)
+      (physicalSchwartz_affine_weight R hRp e z x hei hz) q
+  have hK : 0 ≤ K := by dsimp only [K]; positivity
+  have term (i : ℕ) (hi : i ∈ Finset.range (n+1)) :
+      (1+‖x‖)^k *
+        ((n.choose i:ℝ)*‖iteratedFDeriv ℝ i jointPhysicalPhase (p,x)‖*
+          ‖iteratedFDeriv ℝ (n-i) (f ∘ jointPhysicalAffine) (p,x)‖) ≤ H*Q := by
+    have hin : i ≤ n := Finset.mem_range_succ_iff.mp hi
+    have hchoose : (n.choose i:ℝ) ≤ (n.choose (n/2):ℝ) := by
+      exact_mod_cast i.choose_le_middle n
+    have hp := phase p hp i hin x
+    have hd := derivative (n-i) (Nat.sub_le n i)
+    have power : (1+‖x‖)^q = (1+‖x‖)^k*(1+‖x‖)^u*((1+‖x‖)^v)^n := by
+      simp only [q,pow_add,pow_mul,mul_assoc]
+    calc
+      _ ≤ (1+‖x‖)^k*((n.choose (n/2):ℝ)*(A*(1+‖x‖)^u)*
+          ((n.factorial:ℝ)*F*J^n)) := by gcongr
+      _ = K*((1+‖x‖)^q/(1+‖y‖)^q)*Q := by
+        rw [power]
+        dsimp only [K,F,J]
+        rw [mul_pow]
+        ring
+      _ ≤ K*(1+R)^q*Q := by
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left weight hK) hQ
+      _ = H*Q := rfl
+  change (1+‖x‖)^k *
+    ‖iteratedFDeriv ℝ n (fun t : PhysicalTransportData X × X =>
+      jointPhysicalPhase t*(f ∘ jointPhysicalAffine) t) (p,x)‖ ≤ ((n:ℝ)+1)*H*Q
+  calc
+    _ ≤ (1+‖x‖)^k*∑ i ∈ Finset.range (n+1),
+        (n.choose i:ℝ)*‖iteratedFDeriv ℝ i jointPhysicalPhase (p,x)‖*
+          ‖iteratedFDeriv ℝ (n-i) (f ∘ jointPhysicalAffine) (p,x)‖ :=
+      mul_le_mul_of_nonneg_left
+        (norm_iteratedFDeriv_mul_le (jointPhysicalPhase_temperate (X := X)).1
+          (f.smooth'.comp (jointPhysicalAffine_temperate (X := X)).1) (p,x) (n := n) (by simp))
+        (by positivity)
+    _ = ∑ i ∈ Finset.range (n+1), (1+‖x‖)^k*
+        ((n.choose i:ℝ)*‖iteratedFDeriv ℝ i jointPhysicalPhase (p,x)‖*
+          ‖iteratedFDeriv ℝ (n-i) (f ∘ jointPhysicalAffine) (p,x)‖) := Finset.mul_sum
+    _ ≤ ∑ _i ∈ Finset.range (n+1), H*Q := Finset.sum_le_sum term
+    _ = ((n:ℝ)+1)*H*Q := by
+      simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul,Nat.cast_add,Nat.cast_one]
+      ring
+
+
+private theorem physicalSchwartz_joint_growth_bound {Q V : Type*}
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (f : Q × X → V)
+    (N l : ℕ) (A : ℝ) (hA : 0 ≤ A)
+    (paid : ∀ j ≤ N, ∀ t, ‖iteratedFDeriv ℝ j f t‖ ≤ A*(1+‖t‖)^l)
+    (R : ℝ) (hR : 0 ≤ R) (p : Q) (hp : ‖p‖ ≤ R) (j : ℕ) (hj : j ≤ N) (x : X) :
+    ‖iteratedFDeriv ℝ j f (p,x)‖ ≤ (A*(1+R)^l)*(1+‖x‖)^l := by
+  have prod : ‖(p,x)‖ ≤ R+‖x‖ := by
+    rw [Prod.norm_def]
+    exact max_le (hp.trans (le_add_of_nonneg_right (norm_nonneg x)))
+      (le_add_of_nonneg_left hR)
+  have grow : 1+‖(p,x)‖ ≤ (1+R)*(1+‖x‖) := by
+    nlinarith only [prod,mul_nonneg hR (norm_nonneg x)]
+  calc
+    _ ≤ A*(1+‖(p,x)‖)^l := paid j hj (p,x)
+    _ ≤ A*((1+R)*(1+‖x‖))^l :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) grow l) hA
+    _ = _ := by rw [mul_pow]; ring
+
+/-- The exponent and coefficient are chosen before the parameter radius.
+Thus a later radius with a proved scale loss contributes only its
+explicit power, rather than an unspecified late constant. -/
+theorem jointPhysicalSchwartzRestore_polynomial_prices (k n : ℕ) :
+    ∃ q p : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ R : ℝ, 1 ≤ R →
+      ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ)
+        (e : X ≃L[ℝ] X) (z : X),
+        ‖(m,ξ,B,z)‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R →
+        ‖e.symm.toContinuousLinearMap‖ ≤ R →
+        ∀ (f : SchwartzMap X ℂ) (x : X),
+        (1+‖x‖)^k *
+          ‖iteratedFDeriv ℝ n (jointPhysicalSchwartzRestore f)
+            (((m,ξ,B,z),e.toContinuousLinearMap),x)‖ ≤
+          (C*R^p)*((Finset.Iic (q,n)).sup (schwartzSeminormFamily ℝ X ℂ)) f := by
+  obtain ⟨u,A,hA,phase⟩ := (jointPhysicalPhase_temperate (X := X)).norm_iteratedFDeriv_le_uniform n
+  obtain ⟨v,D,hD,affine⟩ := (jointPhysicalAffine_temperate (X := X)).norm_iteratedFDeriv_le_uniform n
+  let q := k+u+v*n
+  let power := u+v*n+q
+  let base : ℝ := ((n:ℝ)+1)*(n.choose (n/2):ℝ)*A*(n.factorial:ℝ)*(D+1)^n*2^q
+  have hb : 0 ≤ base := by dsimp only [base]; positivity
+  refine ⟨q,power,(base+1)*2^power,by positivity,?_⟩
+  intro R hR m ξ B e z hp he hei f x
+  have hRp : 0 ≤ R := zero_le_one.trans hR
+  have phaseR := physicalSchwartz_joint_growth_bound
+    (jointPhysicalPhase (X := X)) n u A hA phase R hRp
+  have affineR := physicalSchwartz_joint_growth_bound
+    (jointPhysicalAffine (X := X)) n v D hD affine R hRp
+  have paid := jointPhysicalSchwartzRestore_price_of_growth R hR k n u v
+    (A*(1+R)^u) (D*(1+R)^v) (by positivity) (by positivity) phaseR affineR
+    m ξ B e z hp he hei f x
+  let fee : ℝ := ((n:ℝ)+1)*((n.choose (n/2):ℝ)*(A*(1+R)^u)*
+    (n.factorial:ℝ)*(D*(1+R)^v+1)^n*2^q*(1+R)^q)
+  have estimate : fee ≤ ((base+1)*2^power)*R^power := by
+    have unit : 1 ≤ (1+R)^v := one_le_pow₀ (by linarith)
+    have inflate : D*(1+R)^v+1 ≤ (D+1)*(1+R)^v := by nlinarith only [unit]
+    have powerEq : (1+R)^power = (1+R)^u*((1+R)^v)^n*(1+R)^q := by
+      simp only [power,pow_add,pow_mul,mul_assoc]
+    have reduced : fee ≤ base*(1+R)^power := by
+      calc
+        _ ≤ ((n:ℝ)+1)*((n.choose (n/2):ℝ)*(A*(1+R)^u)*
+            (n.factorial:ℝ)*((D+1)*(1+R)^v)^n*2^q*(1+R)^q) := by
+          dsimp only [fee]
+          gcongr
+        _ = base*(1+R)^power := by
+          rw [powerEq,mul_pow]
+          dsimp only [base]
+          ring
+    have radius : (1+R)^power ≤ 2^power*R^power := by
+      rw [← mul_pow]
+      exact pow_le_pow_left₀ (by positivity) (by linarith) _
+    calc
+      fee ≤ base*(1+R)^power := reduced
+      _ ≤ (base+1)*(2^power*R^power) :=
+        mul_le_mul (le_add_of_nonneg_right zero_le_one) radius (by positivity) (by positivity)
+      _ = ((base+1)*2^power)*R^power := by ring
+  exact paid.trans (mul_le_mul_of_nonneg_right estimate (apply_nonneg _ _))
+
+/-- All mixed derivatives have a uniform finite Schwartz budget on any
+prescribed bounded set of the actual physical data. -/
+theorem jointPhysicalSchwartzRestore_uniform_prices (R : ℝ) (hR : 1 ≤ R) (k n : ℕ) :
+    ∃ q : ℕ, ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ)
+        (e : X ≃L[ℝ] X) (z : X),
+        ‖(m,ξ,B,z)‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R →
+        ‖e.symm.toContinuousLinearMap‖ ≤ R →
+        ∀ (f : SchwartzMap X ℂ) (x : X),
+        (1+‖x‖)^k *
+          ‖iteratedFDeriv ℝ n (jointPhysicalSchwartzRestore f)
+            (((m,ξ,B,z),e.toContinuousLinearMap),x)‖ ≤
+          C*((Finset.Iic (q,n)).sup (schwartzSeminormFamily ℝ X ℂ)) f := by
+  obtain ⟨q,p,C,hC,paid⟩ := jointPhysicalSchwartzRestore_polynomial_prices (X := X) k n
+  refine ⟨q,C*R^p,mul_nonneg hC.le (pow_nonneg (zero_le_one.trans hR) p),?_⟩
+  exact paid R hR
+
+#print axioms jointPhysicalSchwartzRestore_polynomial_prices
+
+#print axioms jointPhysicalAffine_temperate
+#print axioms jointPhysicalPhase_temperate
+#print axioms jointPhysicalSchwartzRestore_smooth
+#print axioms jointPhysicalSchwartzRestore_uniform_prices
 
 end PhysicalSchwartzCoordinates
 

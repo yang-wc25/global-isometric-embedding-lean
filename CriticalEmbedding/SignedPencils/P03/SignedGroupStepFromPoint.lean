@@ -100,8 +100,9 @@ theorem exists_signed_group_on_election_chart [Countable ι]
   let Q : C.ker →L[ℝ] X →L[ℝ] StrongDual ℝ X :=
     { toLinearMap := q
       cont := by
-        with_unfolding_all exact LinearMap.continuous_of_finiteDimensional
-          (𝕜 := ℝ) (E := C.ker) (F' := X →L[ℝ] StrongDual ℝ X) q }
+        with_unfolding_all
+          exact LinearMap.continuous_of_finiteDimensional
+            (𝕜 := ℝ) (E := C.ker) (F' := X →L[ℝ] StrongDual ℝ X) q }
   have hR (q : H) (hq : q ≠ 0) : R ≤ finrank ℝ (Q (q : C.ker)).range := by
     change R ≤ finrank ℝ (continuousFormRows (kernelForm W C (q : C.ker))).range
     rw [continuousFormRows_rank]

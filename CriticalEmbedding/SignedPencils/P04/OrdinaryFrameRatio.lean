@@ -36,7 +36,7 @@ private theorem two_matrix_det_continuousAt {D : Type*} [TopologicalSpace D]
     {F : D → Matrix (Fin 2) (Fin 2) ℝ} {t : D} (hF : ContinuousAt F t) :
     ContinuousAt (fun x => (F x).det) t := by
   have h (i j : Fin 2) := continuousAt_pi.mp (continuousAt_pi.mp hF i) j
-  simpa only [Matrix.det_fin_two] using
+  simpa only [Matrix.det_fin_two,Pi.mul_def,Pi.sub_def] using
     ((h 0 0).mul (h 1 1)).sub ((h 0 1).mul (h 1 0))
 
 /-- Compute rather than assume the transition matrix of two real frames in

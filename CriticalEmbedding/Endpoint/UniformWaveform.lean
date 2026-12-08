@@ -44,29 +44,37 @@ local instance (priority := 2100) uniformWaveformChartNorm {Z : Type*}
 
 /-- The data filled in after the leading strength is held. The terminal
 ratio is the *common* one for the final operation on every chart. -/
-structure TerminalBackground (Ord D : Type*) where
-  weight : Ord → D → ℝ
-  pulseAmplitude pulseEnergy : D → ℝ
+structure TerminalBackground (Ord «D» : Type*) where
+  weight : Ord → «D» → ℝ
+  pulseAmplitude : «D» → ℝ
+  pulseEnergy : «D» → ℝ
   ordinaryRatio : Ord → ℝ
   pulseRatio : ℝ
 
 variable {Ord Res Ax Mode Site Reg Donor Copy Labels : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype Labels]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
 
 def TerminalBackground.install (p : TerminalBackground Ord X)
     (base : SlowDebit.FourPartData Ord Res Ax Mode Site X) (rFinal : ℝ) :
     SlowDebit.FourPartData Ord Res Ax Mode Site X :=
-  {base with ordinaryWeight := p.weight, pulseAmplitude := p.pulseAmplitude, pulseEnergy := p.pulseEnergy,
-    ordinaryRatio := p.ordinaryRatio, pulseRatio := p.pulseRatio, terminalRatio := rFinal}
+  { base with
+    ordinaryWeight := p.weight
+    pulseAmplitude := p.pulseAmplitude
+    pulseEnergy := p.pulseEnergy
+    ordinaryRatio := p.ordinaryRatio
+    pulseRatio := p.pulseRatio
+    terminalRatio := rFinal }
 
 /-- The measured phases and their finite Fourier inventory depend only
 on the held geometry. The subsequent ordinary weights and strength
 ratios leave these material inputs definitionally available. -/
-def terminalMaterialWithBackground {T : TerminalFourierData Reg Res Mode X W}
-    {base : SlowDebit.FourPartData Ord Res Ax Mode Site X} (S : FourPartEntryMaterial T base)
-    (p : TerminalBackground Ord X) (rFinal : ℝ) : FourPartEntryMaterial T (p.install base rFinal) where
+def terminalMaterialWithBackground {T : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
+    {base : SlowDebit.FourPartData Ord Res Ax Mode Site X} (S : FourPartEntryMaterial (W := «W») T base)
+    (p : TerminalBackground Ord X) (rFinal : ℝ) : FourPartEntryMaterial (W := «W») T (p.install base rFinal) where
   compact := S.compact
   openSet := S.openSet
   initial := S.initial
@@ -104,13 +112,13 @@ theorem earlier_ratio_share_can_be_smaller (m : ℕ) {η rStage floor : ℝ}
 /-- The shape bound is a reading of the updated physical graph. An
 independent cutoff price can be used in the limiting multiplier row
 without requiring any inverse of that limiting multiplier. -/
-def TerminalShapeReadingAt {Lab : Type*} [Fintype Lab] {q J : ℕ}
+def TerminalShapeReadingAt.{shapeU} {Lab : Type*} [Fintype Lab] {q J : ℕ}
     {K Ω : Set X} {initial : MainPacket.Event Lab (criticalDim n) → ℝ} {history : ShapePrices}
     {w : Window Reg Lab Donor Copy n (criticalDim n) (criticalDim n)}
     (frame : OldFrame n (criticalDim n) q) (h : ShapeInputs J K Ω initial history w frame)
     (C shapeTolerance gainPrice gainTolerance : ℝ) : Prop :=
   JetBudget J nativeScale w.domain w.observations (shapeResidual w frame) shapeTolerance ∧
-  ReadsTrueShape h.physicalOld w.old (w.μ⁻¹ • w.Z) w.center w.scale w.μ h.stageSlope (frame.reader C) w.domain ∧
+  ReadsTrueShape.{shapeU} h.physicalOld w.old (w.μ⁻¹ • w.Z) w.center w.scale w.μ h.stageSlope (frame.reader C) w.domain ∧
   (∀ y ∈ w.domain, (terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y).comp
     (Installation.PolarGap.firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection =
       terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y) ∧
@@ -136,9 +144,9 @@ private theorem common_response_radius {L : Type*} [Fintype L] (r : L → ℝ) (
 ratio and amplitude. The returned divided residual and ordered debit
 reading use the same terminal window as the optional physical shape
 reading. The latter uses the independently measured old frame. -/
-def UniformTerminalReceipt (T : Labels → TerminalFourierData Reg Res Mode X W)
+def UniformTerminalReceipt.{shapeU} (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (base l)) (J q m : ℕ)
+    (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ)
     (C δ η shapeTolerance gainPrice gainTolerance : ℝ)
     (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices) : Prop :=
   ∀ (p : Labels → TerminalBackground Ord X) (rFinal : ℝ) (a : ℝ), 0 < rFinal → 0 < a → a*rFinal ≤ δ →
@@ -150,19 +158,19 @@ def UniformTerminalReceipt (T : Labels → TerminalFourierData Reg Res Mode X W)
       w.ReadsDebit (terminalDebit (T l) data a) ∧
       ∀ (frame : OldFrame n (criticalDim n) q)
         (h : ShapeInputs J (S l).compact (S l).openSet (S l).initial (shapeHist l) w frame),
-        TerminalShapeReadingAt frame h C shapeTolerance gainPrice gainTolerance
+        TerminalShapeReadingAt.{shapeU} frame h C shapeTolerance gainPrice gainTolerance
 
 /-- The common leading strength is fixed ahead of both history classes,
 the background and all three ratios. The positive cutoff includes the
 physical shape response radius as well as both slow remainder prices. -/
-theorem exists_uniform_terminal_receipt (T : Labels → TerminalFourierData Reg Res Mode X W)
+theorem exists_uniform_terminal_receipt.{shapeU} (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (base l)) (J q m : ℕ)
+    (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ)
     (η shapeTolerance gainPrice gainTolerance : ℝ)
     (hη : 0 < η) (hshape : 0 < shapeTolerance) (hgain : 0 < gainTolerance) :
     ∃ C : ℝ, 1 ≤ C ∧ gainPrice/C ≤ gainTolerance ∧
       ∀ (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices), ∃ δ : ℝ,
-        0 < δ ∧ δ ≤ 1 ∧ UniformTerminalReceipt (Donor:=Donor) (Copy:=Copy) T base S J q m
+        0 < δ ∧ δ ≤ 1 ∧ UniformTerminalReceipt.{shapeU} (Donor:=Donor) (Copy:=Copy) T base S J q m
           C δ η shapeTolerance gainPrice gainTolerance hist shapeHist := by
   classical
   choose M hM metric using fun l ↦ exists_four_part_terminal_metric_budget_uniform_ratios
@@ -184,7 +192,7 @@ theorem exists_uniform_terminal_receipt (T : Labels → TerminalFourierData Reg 
     apply (div_le_iff₀ positive).mpr
     have := (div_le_iff₀ hgain).mp (show gainPrice/gainTolerance ≤ C from le_max_right _ _)
     linarith only [this,mul_comm C gainTolerance]
-  have lead (l : Labels) : leading l/C^2 ≤ τ/2 := by
+  have lead (l : Labels) : leading l / C ^ 2 ≤ τ/2 := by
     apply le_trans _ (held l)
     exact div_le_div_of_nonneg_left ((hM l).le.trans (le_max_left _ _))
       (sq_pos_of_pos (lt_of_lt_of_le zero_lt_one hC₀)) (pow_le_pow_left₀ (by linarith) grow 2)
@@ -203,7 +211,7 @@ theorem exists_uniform_terminal_receipt (T : Labels → TerminalFourierData Reg 
   have rest := slow l w.eOld w.t w.μ (old.trans (min_le_right _ _)) (size.trans (min_le_right _ _))
     (hμ.trans (min_le_right _ _))
   have pay (x y : ℝ) (leadBound : x ≤ leading l) (slowBound : y ≤ max (K l) (B l)) :
-      x/C^2+y*(w.eOld+w.t+w.μ) ≤ τ :=
+      x / C ^ 2+y*(w.eOld+w.t+w.μ) ≤ τ :=
     (add_le_add ((div_le_div_of_nonneg_right leadBound (sq_nonneg _)).trans (lead l))
       ((mul_le_mul_of_nonneg_right slowBound hsum).trans rest)).trans_eq (by ring)
   have out := readM l (p l).weight (p l).pulseAmplitude (p l).pulseEnergy (p l).ordinaryRatio
@@ -219,16 +227,16 @@ theorem exists_uniform_terminal_receipt (T : Labels → TerminalFourierData Reg 
   exact ⟨next.1.le ((pay _ _ (le_max_right _ _) (le_max_right _ _)).trans (min_le_right _ _)),
     next.2.2.2.2,next.2.2.1,fun i table ↦ (next.2.2.2.1 i gainPrice table).le gain⟩
 
-variable {T : Labels → TerminalFourierData Reg Res Mode X W}
+variable {T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
   {base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X}
-  {S : ∀ l, FourPartEntryMaterial (T l) (base l)}
+  {S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)}
 
 /-- Read the received derivatives of the actual last stage. The ratio
 cancels because its applied slope equals the terminal slope. The chart
 dilation at positive derivative order can only improve this row. -/
-theorem UniformTerminalReceipt.last_stage {J q m Jpos : ℕ} {C δ η shapeTol gainPrice gainTol : ℝ}
+theorem UniformTerminalReceipt.last_stage.{shapeU} {J q m Jpos : ℕ} {C δ η shapeTol gainPrice gainTol : ℝ}
     {hist : Labels → HistoryPrices} {shapeHist : Labels → ShapePrices}
-    (read : UniformTerminalReceipt (Donor:=Donor) (Copy:=Copy) T base S J q m C δ η
+    (read : UniformTerminalReceipt.{shapeU} (Donor:=Donor) (Copy:=Copy) T base S J q m C δ η
       shapeTol gainPrice gainTol hist shapeHist)
     (p : Labels → TerminalBackground Ord X) {rFinal a : ℝ} (hr : 0 < rFinal) (ha : 0 < a)
     (small : a*rFinal ≤ δ) (hη : 0 ≤ η) {F : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ} {i : ℕ}
@@ -341,22 +349,30 @@ theorem exists_preterminal_metric_rows_after_cutoff (A : BufferedScalarAtlas ι 
     have openO : IsOpen O := by
       apply isOpen_iInter_of_finite
       intro i
-      exact (leaf i).openDomain.preimage (show Continuous (point i) from continuous_const.add (continuous_id.const_smul _))
+      apply (leaf i).openDomain.preimage
+      change Continuous (fun y : CriticalEmbedding.E n ↦
+        ((width i : ℝ)⁻¹ • (c j-(leaf i).origin)) + ((s : ℝ)/(width i : ℝ)) • y)
+      exact continuous_const.add (by fun_prop)
     have included : {z} ⊆ O := fun y hy ↦ Set.mem_iInter.mpr
       (fun i ↦ (leaf i).included (observe i hy))
     obtain ⟨each,all⟩ := metric (A.chart j) (fun i ↦ (leaf i).origin) (c j) (fun i ↦ (leaf i).domain)
       (fun i ↦ (leaf i).observed) O {z} openO included send observe (fun i ↦ (leaf i).metric)
     refine ⟨fun i k hk ↦ ?_,fun k hk ↦ ?_⟩
-    · simpa only [nativeScale,one_pow,one_mul,nativeInstallationStage,initialStageTolerance] using
+    · change ‖iteratedFDeriv ℝ k (fun y : CriticalEmbedding.E n ↦
+          chartTensorField (A.chart j) (ActualMetricHistory.stageError F D slope i.val) (c j+(s:ℝ) • y)) z‖ ≤ _
+      simpa only [nativeScale,one_pow,one_mul,initialStageTolerance] using
         (each i).2.2 k hk z (Set.mem_singleton z)
-    · simpa only [nativeScale,one_pow,one_mul,nativeInstallationStage] using all.2.2 k hk z (Set.mem_singleton z)
+    · change ‖iteratedFDeriv ℝ k (fun y : CriticalEmbedding.E n ↦ ∑ i : Fin m,
+          (slope i.val/(a*totalRatio τ t))^2 • chartTensorField (A.chart j)
+            (ActualMetricHistory.stageError F D slope i.val) (c j+(s:ℝ) • y)) z‖ ≤ _
+      simpa only [nativeScale,one_pow,one_mul] using all.2.2 k hk z (Set.mem_singleton z)
   exact ⟨fun i hi j z hz ↦ (atPoint j z hz).1 ⟨i,hi⟩,fun j z hz ↦ (atPoint j z hz).2⟩
 
 /-- One actual final chart. Its old error comes from the measured H6
 history, its physical radius is the installed terminal radius, and the
 old frame is read at the immediately preceding physical radius. -/
-structure AppliedLastWaveform (T : TerminalFourierData Reg Res Mode X W)
-    (data : SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : FourPartEntryMaterial T data)
+structure AppliedLastWaveform (T : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : FourPartEntryMaterial (W := «W») T data)
     (hist : HistoryPrices) (shapeHist : ShapePrices) (J q m : ℕ) (C a anchorFee oldError oldWidth : ℝ)
     (F : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ)
     (e : OpenPartialHomeomorph M X) (c z : X) (s : Scale) where
@@ -374,14 +390,17 @@ structure AppliedLastWaveform (T : TerminalFourierData Reg Res Mode X W)
 
 /-- Reading the final-to-previous radius from the actual shape input
 recovers the elected terminal ratio, before applying either estimator. -/
-theorem AppliedLastWaveform.width_ratio {T₀ : TerminalFourierData Reg Res Mode X W}
-    {data : SlowDebit.FourPartData Ord Res Ax Mode Site X} {S₀ : FourPartEntryMaterial T₀ data}
+theorem AppliedLastWaveform.width_ratio {T₀ : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
+    {data : SlowDebit.FourPartData Ord Res Ax Mode Site X} {S₀ : FourPartEntryMaterial (W := «W») T₀ data}
     {hist : HistoryPrices} {shapeHist : ShapePrices} {J q m : ℕ} {C a fee old oldWidth : ℝ}
     {F : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ} {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale}
     (w : AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) T₀ data S₀ hist shapeHist J q m C a fee old oldWidth
       F D slope e c z s) (τ : ℝ) (size : (s : ℝ) = τ*oldWidth) : w.window.t = τ := by
   have nonzero : oldWidth ≠ 0 := w.previousWidth ▸ w.shape.previousWidth.property.ne'
-  rw [w.shape.ratio,w.finalWidth,w.previousWidth,size,mul_div_cancel_right₀ _ nonzero]
+  calc
+    w.window.t = (w.window.scale : ℝ)/(w.shape.previousWidth : ℝ) := w.shape.ratio
+    _ = (s : ℝ)/oldWidth := by rw [w.finalWidth,w.previousWidth]
+    _ = τ := by rw [size,mul_div_cancel_right₀ _ nonzero]
 
 /-- The same local full metric window supplies any earlier derivative order. -/
 def NativeStageMetricWindow.lowerGrade {J j : ℕ} {F : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ}
@@ -415,7 +434,7 @@ def UniformInstalledWaveform (A : BufferedScalarAtlas ι n M) (b : ℕ → Trans
   ∀ (l : Labels) j z, ∀ w : AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) (T l) ((p l).install (base l) rFinal)
     (terminalMaterialWithBackground (S l) (p l) rFinal) (hist l) (shapeHist l) J q m C a (anchorFee l) err oldWidth
     F D slope (A.chart j) (c j) z s, w.window.eOld ≤ δ ∧ w.window.t ≤ δ ∧
-    TerminalShapeReadingAt w.frame w.shape C shapeTol gainPrice gainTol
+    TerminalShapeReadingAt.{u} w.frame w.shape C shapeTol gainPrice gainTol
 
 /-- Select the strength, histories, cutoff, H6 prices and backward ratios,
 then fill in the ordinary weights, pulse energy and all strength ratios.
@@ -426,8 +445,8 @@ terminal chart with the immediately preceding shape and width. -/
 theorem exists_late_background_waveform_entrance (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (b : ℕ → TransferBlock) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (positive : ∀ i, 0 < analytic i)
     (R : V →L[ℝ] E aDim) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
-    (T : Labels → TerminalFourierData Reg Res Mode X W) (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (base l)) (J q m : ℕ) (hJ : 2 ≤ J)
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W») (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ) (hJ : 2 ≤ J)
     (grade : (b 0).grade ≤ (b 1).grade+1) (hfirst : (b 0).grade ≤ J) (hnext : (b 1).grade ≤ J)
     (shapeTol gainPrice gainTol : ℝ) (hshape : 0 < shapeTol) (hgain : 0 < gainTol) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
@@ -473,10 +492,11 @@ theorem exists_late_background_waveform_entrance (g auxiliary : MetricData) (A :
           hist shapeHist p rFinal a (e m) ((r₀ : ℝ)*(∏ i, t i)) anchorFee c s hs F P D slope := by
   classical
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-  intro dist h
+  let dist := fun x y : M ↦ (riemannianEDist IM x y).toReal
+  let h := physicalInitialAmplitude A b analytic ρ hρ
   have bounds := physicalInitialAmplitude_spec A b analytic ρ hρ positive
   have hp : 0 < h := bounds.1
-  obtain ⟨C,hC,gain,quote⟩ := exists_uniform_terminal_receipt (Donor:=Donor) (Copy:=Copy)
+  obtain ⟨C,hC,gain,quote⟩ := exists_uniform_terminal_receipt.{u} (Donor:=Donor) (Copy:=Copy)
     T base S J q (m+1) (h/2) shapeTol gainPrice gainTol (half_pos hp) hshape hgain
   refine ⟨C,hC,gain,?_⟩
   intro hist shapeHist
@@ -542,8 +562,8 @@ theorem exists_late_background_waveform_entrance (g auxiliary : MetricData) (A :
     have slopePos : 0 < slope i.val := by rw [str]; exact mul_pos (div_pos ha r₀.property) (width i).property
     have weight := add_nonneg (add_nonneg (e i.val).property (ratios i).1.le) slopePos.le
     rcases preterminal i j z hz with spare | ordinary
-    · obtain ⟨l,oldWidth,matches,⟨w⟩⟩ := spare
-      have oldEq : oldWidth = stagePrecedingWidth t (fun i ↦ (ratios i).1) r₀ i := Subtype.ext matches
+    · obtain ⟨l,oldWidth,widthMatches,⟨w⟩⟩ := spare
+      have oldEq : oldWidth = stagePrecedingWidth t (fun i ↦ (ratios i).1) r₀ i := Subtype.ext widthMatches
       subst oldWidth
       have received := pulseRead l F D slope i.val (A.chart j) (c j) s (width i) _ z _ (e i.val)
         (stageScale i).2.1 (stageScale i).1 (div_pos ha r₀.property) str slopeUnit (e i.val).property

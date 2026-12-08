@@ -207,7 +207,10 @@ theorem EndpointCorrectionOrderReader.on_reached
 
 /-- The retained source uses exactly the block and state of each recorded
 physical edge, rather than a separately elected comparison map. -/
-theorem EndpointCorrectionOrderReader.on_run
+theorem EndpointCorrectionOrderReader.on_run {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
+    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
+    {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionOrderReader A B orders c s hs g Fstar μ L α h analytic ρ hρ)
     (H : AttainedLocalRun (finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β
       (finiteExitCap A B analytic ρ hρ) ρ) (finiteExitCap A B analytic ρ hρ) ρ
@@ -216,7 +219,15 @@ theorem EndpointCorrectionOrderReader.on_run
       (orders (stageIndex H.entry j)) (H.state j) := by
   have edge : PhysicalFiniteStep A c s hs B.block g Fstar ((s : ℝ)*μ) β
       (finiteExitCap A B analytic ρ hρ) ρ (stageIndex H.entry j) (H.state j) (H.state (j+1)) := H.edge j
-  exact reader _ _ edge.input (attained_weight_amplitude_le_initial H j) edge.entry edge.low.le
+  have amplitude := amplitude_closed_form (fun k ↦ (H.state k).amplitude)
+    (H.state 0).positive H.next j
+  rw [H.initial] at amplitude
+  change (H.state j).amplitude = h ^ ((65/32 : ℝ)^j) at amplitude
+  have small : (H.state j).amplitude ≤ h := by
+    rw [amplitude]
+    simpa only [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_ge hp hsmall.le
+      (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 65/32) : 1 ≤ (65/32 : ℝ)^j)
+  exact reader _ _ edge.input small edge.entry edge.low.le
 
 end Reached
 
@@ -300,7 +311,8 @@ theorem feedback_source_preparation_of_installation {A : BufferedScalarAtlas ι 
         ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤ referenceJetStageQuarter m (slope i)) :
     FeedbackSourcePreparation A B orders g (F m) μ c s hs K fee initial β positive ρ hρ L α := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-  intro h seed
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  have seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
   have original := (entered.2 initial rfl (fun _ ↦ le_rfl)).2.1
   have endSmooth := installed_maps_smooth F P m s slope raw smooth step m le_rfl
   obtain ⟨analytic,priceTail,sameStart,sameAmplitude,reference,reader⟩ :=
@@ -313,14 +325,15 @@ theorem feedback_source_preparation_of_installation {A : BufferedScalarAtlas ι 
   let σ := (s : ℝ)*μ
   let start := PhysicalIterationState.first (n := n) (M := M) h seed.1 seed.2.1
   have supply : ReachableQuarticComponentSupply A c s hs B.block g (F m) σ K fee β cap ρ start := by
-    intro r p reached standard entry near
-    exact component r p reached standard entry near (reader.on_reached reached standard entry near.le)
+    dsimp only [ReachableQuarticComponentSupply]
+    intro r p reached standard entry «near»
+    exact component r p reached standard entry «near» (reader.on_reached reached standard entry «near».le)
       (reference.before_step rows reached entry)
   have entrance := (entered.2 analytic sameStart (fun r ↦ (priceTail r).2)).2.1
   obtain ⟨_,_,_,_,_,projected⟩ := height
   have paidHeight : Reference.Draft.heightMargins (R ∘ F m) (fun x y ↦ (riemannianEDist IM x y).toReal)
       (cb/2) (db/2) := by
-    simpa only [installedPosition,Pi.zero_apply,Pi.smul_apply,smul_zero,Pi.add_apply,add_zero,Function.comp_apply] using projected
+    simpa only [installedPosition,Pi.zero_apply,Pi.smul_apply,smul_zero,Pi.add_apply,add_zero,Function.comp_def] using projected
   have recorded := useSeries ρ hρ within analytic β (fun r ↦ (priceTail r).1) hβ₀ hβ (F m) endSmooth
     c s hs μ hμ hμ1 h seed.1 seed.2.1 entrance paidHeight supply
   obtain ⟨H,W,weights,displacement,witness⟩ := RecordedWeightResult.packetSeries A c s hs B.block g (F m) recorded
@@ -333,8 +346,10 @@ section Waveforms
 variable [CompactSpace M] [T2Space M]
 variable {Ord Res Ax Mode Site Reg Donor Copy Labels Harm Channel Leaves : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype Labels] [Fintype Leaves]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
 
 /-- A finite return count is fixed at each block before the installation.
 All later material windows use the same prepaid first order, while the
@@ -342,8 +357,8 @@ recorded source retains the complete table of future feedback orders. -/
 def FeedbackSourceInstallationPlan (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (B : PhysicalTransferBlocks A) (returns : ℕ → ℕ) (R : V →L[ℝ] E a) (cb db L α : ℝ)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r) (ρ : ℝ) (hρ : 0 < ρ)
-    (T : Labels → TerminalFourierData Reg Res Mode X W)
-    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
     (m : ℕ) (rFinal : ℝ) (ratio : ℕ → ℝ) : Prop :=
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -364,7 +379,7 @@ def FeedbackSourceInstallationPlan (g auxiliary : MetricData) (A : BufferedScala
       (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
       (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-        AnchoredTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist anchorFee (B.block 0).grade
+        AnchoredTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist anchorFee (B.block 0).grade
           J C δ a' F D slope i (A.chart j) (c j) s z ∨
         StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
         let Z := ((s : ℝ)*slope i) • P i
@@ -394,8 +409,8 @@ theorem exists_anchored_feedback_source_endpoint (g auxiliary : MetricData) (A :
         ∀ (request β : ℕ → ℝ) (requestPos : ∀ r, 0 < request r), (∀ r, 0 ≤ β r) →
           (∀ r, 2*β r ≤ blockExponent r/4096) →
         let initial := weightInitialAllowance request firstCap
-        ∀ (T : Labels → TerminalFourierData Reg Res Mode X W)
-          (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+        ∀ (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+          (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
           (m : ℕ) (rFinal : ℝ), 0 < rFinal → (∀ l, 0 < (data l).terminalRatio) →
           ∀ ratio : ℕ → ℝ, (∀ i < m, 0 < ratio i) →
             ∃ positive : ∀ r, 0 < initial r, FeedbackSourceInstallationPlan
@@ -440,11 +455,13 @@ theorem exists_anchored_feedback_source_endpoint (g auxiliary : MetricData) (A :
   have paidFirst : initial 0 ≤ sourceCap := (min_le_right _ firstCap).trans (min_le_right _ _)
   refine ⟨positive,?_⟩
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-  intro distance h allOrders J
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  let allOrders := fun r ↦ (B.block (r+1)).grade+3+returns r
+  let J := allOrders 0
   have enoughFirst : (B.block 1).grade ≤ J := by dsimp [J,allOrders]; omega
   have two : 2 ≤ J := by dsimp [J,allOrders]; omega
   obtain ⟨C,hC,windows⟩ := exists_anchored_waveform_height_endpoint_at_order
-    (Donor := Donor) (Copy := Copy) (Harm := Harm) (Channel := Channel) (Leaves := Leaves)
+    (W := «W») (Donor := Donor) (Copy := Copy) (Harm := Harm) (Channel := Channel) (Leaves := Leaves)
     g auxiliary A metric guard B J enoughFirst two initial positive capped ρ hρ lowWeight
     R cb db hcb hdb T data S m hf ht ratio hr
   refine ⟨C,hC,?_⟩
@@ -456,7 +473,9 @@ theorem exists_anchored_feedback_source_endpoint (g auxiliary : MetricData) (A :
   refine ⟨stagePrice,min a₀ (1/rFinal),hsPrice,lt_min ha₀ (one_div_pos.mpr hf),?_⟩
   intro a' ha bound hn g' b δgraph f fRef u H Cgraph aGraph η src c s hs graph F P D slope
     start rawHeight prices step split regular debits operations
-  have stageGrade : (B.block 0).grade ≤ (B.block 1).grade+1 := (grow 0).trans (by omega)
+  have stageGrade : (B.block 0).grade ≤ (B.block 1).grade+1 := by
+    have first : (B.block 0).grade ≤ (B.block 1).grade := by simpa only [Nat.zero_add] using grow 0
+    exact first.trans (Nat.le_succ _)
   obtain ⟨steps,height,entered,low,quarters⟩ := perform a' ha (bound.trans (min_le_left _ _)) hn g' b δgraph
     f fRef u H Cgraph aGraph η src stageGrade c s hs graph F P D slope start rawHeight prices step split regular debits operations
   have μsmall : a'*rFinal ≤ 1 := (le_div_iff₀ hf).mp (bound.trans (min_le_right _ _))
