@@ -12260,6 +12260,73 @@ theorem OriginalTerminalTemplates.Address.gaussian_guard_domain {side:Bool} (a:b
   · obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩:=data
     exact (fiber scale (lt_of_le_of_ne hs.1 (Ne.symm zero)) (hs.2.trans small)).1 hθ
 
+/-- The ordinary ratio of the addressed physical pencil. The Hessian and both
+kernel frames are evaluated at the same translated mark as the Gaussian. -/
+def OriginalTerminalTemplates.Address.ordinaryRatio {side:Bool} (a:book.Address i side)
+    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
+    (N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁)
+    (stem:(HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut)) (z:Model)
+    (radius:ℝ) (t:NativeMarkSource 96 (a.haarArity (registry:=book))) : ℝ :=
+  let T:=book.template i side a.room
+  let cell:=T.cell a.center
+  let w:=frozen_mean_jet N₁ stem z
+  let pt:=(w,cell.sectionPoint w+radius • t)
+  nativePhysicalRatio j₀ met eb (N₁.row z) (fderiv ℝ N₁.row z)
+    ((T.source a.center.val).chart (1,cell.angle pt)) (cell.right pt) (cell.left pt) (cell.hessian pt)
+
+def OriginalTerminalTemplates.Address.ordinaryRatioFee {side:Bool} (a:book.Address i side) : ℝ :=
+  let cell:=(book.template i side a.room).cell a.center
+  cell.constant * (4*(2*(cell.cutoff:ℝ)+3))
+
+open MeasureTheory Endpoint in
+/-- The same native source used by the physical Gaussian controls the excluded
+integer ratios for every positive angular radius in the purchased interval. -/
+theorem OriginalTerminalTemplates.Address.ordinary_ratio_failure {side:Bool} (a:book.Address i side)
+    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
+    (N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁)
+    (stem:(HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))
+    (z:Model) (hz:z∈N₁.domain)
+    (inside:_root_.dist (frozen_mean_jet N₁ stem z) ((a.mark,a.action),a.nominalJetPair book)<r)
+    (radius:ℝ) (positive:0<radius) (small:radius≤r)
+    (isHaar:∀l k,(laws i l k).IsAddHaarMeasure) (compact:∀l k,IsCompact (bodies i l k))
+    (ε₀:ℝ) (nonneg:0≤ε₀) (unit:ε₀≤1) :
+    let T:=book.template i side a.room
+    let cell:=T.cell a.center
+    let key:=a.haarSheet (registry:=book)
+    let K:=bodies i key cell.d
+    let law:=laws i key cell.d
+    let ratio:=a.ordinaryRatio book N₁ stem z radius
+    0<a.ordinaryRatioFee book ∧
+      (compactMaterialHaar K law) (spectralFailure (fun t:K=>ratio t.val) ε₀)≤
+        ENNReal.ofReal (a.ordinaryRatioFee book*ε₀/radius) := by
+  intro T cell key K law ratio
+  letI : law.IsAddHaarMeasure:=isHaar key cell.d
+  let w:=frozen_mean_jet N₁ stem z
+  obtain ⟨_,_,_,raw,_⟩:=a.gaussian_guard_domain book
+  have works:cell.works j₀ met eb (T.source a.center.val) law K w:=
+    (raw w ⟨N₁.onto z hz,inside⟩).2
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩:=works
+  obtain ⟨_,_,fits,constant,_,_,_⟩:=T.paid a.center
+  have cpos:0<cell.constant:=constant
+  have feePos:0<a.ordinaryRatioFee book:=by
+    change 0<cell.constant*(4*(2*(cell.cutoff:ℝ)+3));positivity
+  have bound:=((fiber radius positive (small.trans fits)).2 K (compact key cell.d).measurableSet
+    Subset.rfl (fun _=>1) 1 (Filter.Eventually.of_forall (fun _=>le_rfl))).2.2 ε₀ nonneg unit
+  have estimate: law.restrict K (spectralFailure ratio ε₀)≤
+      ENNReal.ofReal (cell.constant/radius)*ENNReal.ofReal (4*(2*(cell.cutoff:ℝ)+3)*ε₀):=by
+    simpa only [MeasureTheory.withDensity_const,ENNReal.coe_one,one_smul,one_mul] using bound
+  have prod:ENNReal.ofReal (cell.constant/radius)*ENNReal.ofReal (4*(2*(cell.cutoff:ℝ)+3)*ε₀)=
+      ENNReal.ofReal (a.ordinaryRatioFee book*ε₀/radius):=by
+    rw [←ENNReal.ofReal_mul (div_nonneg cpos.le positive.le)]
+    congr 1
+    change cell.constant/radius*(4*(2*(cell.cutoff:ℝ)+3)*ε₀)=
+      cell.constant*(4*(2*(cell.cutoff:ℝ)+3))*ε₀/radius
+    ring
+  refine ⟨feePos,?_⟩
+  exact (spectral_failure_bound_of_source_law (compactMaterialHaar K law) (law.restrict K)
+    Subtype.val measurable_subtype_coe (compactMaterialHaar_spec K law (compact key cell.d)).2
+    ratio ε₀ _ estimate).trans_eq prod
+
 /-- The entire joint ball is licensed by the original cell at the live
 address. Only surjective rows are used. The stem of a frozen column
 may differ from this address inside that ball. -/
@@ -16250,6 +16317,86 @@ def OriginalTerminalTemplates.Anchors.HaarMenu.CommonPair
   ∀ j:Fin P.count,let l:anchors.Label i true:=(menu.index j).val
     ∃ z:l.1.val.core ×ˢ orthogonalOutputActions ObsOut,∃ member:z∈(anchors.family i true l.1).window l.2,
       (anchors.matched l z member).nominalJetPair book=nominal
+
+open MeasureTheory Endpoint in
+private theorem matchingAngularSpace_failure {H:Type*}
+    (body:H→∀ k,Set (NativeMarkSource 96 k)) (law:H→∀k,Measure (NativeMarkSource 96 k))
+    {i₁ i₂:H} {k₁ k₂:ℕ} (sheet:i₁=i₂) (arity:k₁=k₂)
+    (f:NativeMarkSource 96 k₂→ℝ) (τ₀:ℝ) :
+    compactMaterialHaar (body i₁ k₁) (law i₁ k₁)
+      (spectralFailure (fun t:body i₁ k₁=>f (matchingAngularSpace arity t.val)) τ₀)=
+    compactMaterialHaar (body i₂ k₂) (law i₂ k₂)
+      (spectralFailure (fun t:body i₂ k₂=>f t.val) τ₀) := by
+  cases sheet
+  cases arity
+  rfl
+
+/-- All candidate sheets are finite before any spatial site or angular mark is selected. -/
+def OriginalTerminalTemplates.Anchors.ordinaryRatioBudget : ℝ :=
+  1+∑i:«ι»,∑l:anchors.Label i true,|((anchors.frozen l).ordinaryRatioFee book)|
+
+theorem OriginalTerminalTemplates.Anchors.ordinaryRatioBudget_spec :
+    1≤anchors.ordinaryRatioBudget ∧ ∀i,∀l:anchors.Label i true,
+      (anchors.frozen l).ordinaryRatioFee book≤anchors.ordinaryRatioBudget := by
+  classical
+  let fee:=fun (i:«ι»)(l:anchors.Label i true)=>(anchors.frozen l).ordinaryRatioFee book
+  have nonneg(i:«ι»):0≤∑l:anchors.Label i true,|fee i l|:=Finset.sum_nonneg fun _ _=>abs_nonneg _
+  have total:0≤∑i:«ι»,∑l:anchors.Label i true,|fee i l|:=Finset.sum_nonneg fun i _=>nonneg i
+  change 1≤1+_ ∧ _
+  constructor
+  · linarith
+  intro i l
+  have first:=Finset.single_le_sum (f:=fun l:anchors.Label i true=>|fee i l|)
+    (fun _ _=>abs_nonneg _) (Finset.mem_univ l)
+  have second:=Finset.single_le_sum (f:=fun i:«ι»=>∑l:anchors.Label i true,|fee i l|)
+    (fun i _=>nonneg i) (Finset.mem_univ i)
+  change fee i l≤1+∑i:«ι»,∑l:anchors.Label i true,|fee i l|
+  linarith [le_abs_self (fee i l)]
+
+/-- The rate on the actual sheet is calculated before cubature. Its source coordinate
+is exactly the one used to evaluate the Gaussian at this site. -/
+def OriginalTerminalTemplates.Anchors.HaarMenu.ordinaryRatio
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (j:Fin P.count) (z:Model) (θ:bodies i (P.sheet j) (P.arity j)) : ℝ :=
+  let a:=anchors.frozen (menu.index j).val
+  a.ordinaryRatio book N (a.mark,a.action) z P.samplingRadius
+    (menu.sourceAngle anchors hx stamp kernel frames j θ.val)
+
+open MeasureTheory Endpoint in
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.ordinary_ratio_sheet_failure
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (nominal:(Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut))
+    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (isHaar:∀l k,(laws i l k).IsAddHaarMeasure) (compact:∀l k,IsCompact (bodies i l k))
+    (z:Model) (hz:z∈N.domain) (close:_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    (j:Fin P.count) (ε₀:ℝ) (nonneg:0≤ε₀) (unit:ε₀≤1) :
+    P.sheetLaw j (spectralFailure (menu.ordinaryRatio anchors hx stamp kernel frames j z) ε₀)≤
+      ENNReal.ofReal (anchors.ordinaryRatioBudget*ε₀/P.samplingRadius) := by
+  let l:anchors.Label i true:=(menu.index j).val
+  let a:=anchors.frozen l
+  obtain ⟨obs,member,pair⟩:=registered j
+  let live:=anchors.matched l obs member
+  let stem:=(a.mark,a.action)
+  have move:_root_.dist stem (live.mark,live.action)<δ₁:=
+    ((anchors.family i true l.1).stem_near l.2 obs member).trans_le (by linarith only [δpos])
+  have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)<δ₁:=by
+    rw [show live.nominalJetPair book=nominal from pair]
+    exact close
+  have whole:_root_.dist (frozen_mean_jet N stem z) ((live.mark,live.action),live.nominalJetPair book)<r:=
+    (max_lt_iff.mpr ⟨move,fits⟩).trans_le δsmall
+  have measured:=live.ordinary_ratio_failure book N stem z hz whole P.samplingRadius
+    P.radius_pos (menu.radius.le.trans menu.scale_le) isHaar compact ε₀ nonneg unit
+  let fz:=a.ordinaryRatio book N stem z P.samplingRadius
+  rw [show P.sheetLaw j (spectralFailure (menu.ordinaryRatio anchors hx stamp kernel frames j z) ε₀)=
+      compactMaterialHaar (bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)))
+        (laws i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)))
+        (spectralFailure (fun t=>fz t.val) ε₀) from
+    matchingAngularSpace_failure (bodies i) (laws i) (menu.sheet_eq j) (menu.arity_eq j) fz ε₀]
+  apply measured.2.trans (ENNReal.ofReal_le_ofReal _)
+  exact div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (anchors.ordinaryRatioBudget_spec.2 i l) nonneg) P.radius_pos.le
 
 /-- The live stress and its output action select the guard. The source
 and the angular coordinate are those of the matching fixed label. -/
@@ -25708,6 +25855,8 @@ end OriginalReferenceSampling
 #print axioms FundedPolarChartCover.initial_gaussian_flight_threshold
 #print axioms FundedPolarChartCover.initial_affine_flight_purchase
 #print axioms OriginalTerminalTemplates.tested_haar_floor_of_gaussian
+#print axioms OriginalTerminalTemplates.Address.ordinary_ratio_failure
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.ordinary_ratio_sheet_failure
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_prices
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_template_window
 #print axioms first_flight_spatial_fields
