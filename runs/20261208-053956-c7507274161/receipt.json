@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T05:42:21Z",
+  "commit_sha": "2c00ca24e26c8ff931d8de088376ab4020a036d3",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 15,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Stress.ReferenceNormalSectionApproximation"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Stress.exists_global_even_dim_opposite_bubble_pair_in",
+    "CriticalEmbedding.Stress.exists_global_finite_even_dim_opposite_bubble_pairs_in",
+    "CriticalEmbedding.Stress.exists_global_even_dim_k_bubble_pairs_in",
+    "CriticalEmbedding.Stress.exists_stabilized_relative_zero_index_coordinates",
+    "CriticalEmbedding.Stress.exists_stabilized_relative_zero_index_coordinates_with_baseline",
+    "CriticalEmbedding.Stress.exists_stabilized_normal_derivative_column_frame",
+    "CriticalEmbedding.Stress.exists_global_even_dim_k_bubble_pairs_with_transverse_zero_set_in",
+    "CriticalEmbedding.Stress.exists_global_even_dim_prescribed_bubble_zero_index_sum_in"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Stress/ReferenceNormalSectionApproximation.lean": {
+      "bytes": 319066,
+      "git_blob_sha": "900ec1db0ebebc7f09fbb33e81be87b33481d853"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Stress.ReferenceNormalSectionApproximation",
+      "exit_code": 1,
+      "duration_sec": 129.99,
+      "output_bytes": 75296
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 150.35
+}
