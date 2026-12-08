@@ -90,6 +90,7 @@ theorem padded_master_equation (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
+set_option maxHeartbeats 800000 in
 /-- One menu element works for all two-bank coefficients and all angles
 when the ordinary support is fixed. Moved edges consume at most the
 points of one line in addition to the genuine three-n allowance. -/
