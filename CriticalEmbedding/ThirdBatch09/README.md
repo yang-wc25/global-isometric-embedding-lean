@@ -5760,3 +5760,37 @@ nonnegativity of the final intensity polynomial must still be paid.
 The old degree-zero field and unit fee are not automatically the
 whole positive-width construction. These are remaining interface
 obligations; no counterexample to the original paper is asserted.
+
+## Phase 2.5: existing native gate takes priority
+
+The owner directive in Issue3
+[7502859946](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7502859946)
+was read in full at 9346470e. The existing MTJ source remains exactly
+the 43-export module published at 673d7f1f. No next declaration or new
+Lean file is being added. The same original three agents are checking
+concrete existing failures and dependency paths.
+
+At 9346470e the four B files PhysicalComparisonFirstArray,
+PhysicalQuarticContinuation, PhysicalInstalledJetBalance and
+PhysicalConstructedEndpoint, and the two A files HardyKoszulIndex and
+HilbertAmplification were each read in full. All six are unchanged from
+1e9c6c74. Removing redundant direct MTJ imports does not repair the
+mandatory material/physical dependency chain. The sole MTJ run still
+stopped upstream, with no own-module diagnostic or named axiom query.
+
+The complete existing B-owner repair handoff and original bounded-scope
+request 7489432577 remain available above. The already recorded
+HardyKoszulIndex repair remains uncompiled. Those paths retain their
+original owners; this directive is not treated as permission to overwrite
+another active claim. Original owners can apply the concrete repairs or
+give a bounded delegation. No unchanged-failure job is resubmitted.
+
+The proposed signed global tensor bridge was only inventoried. Existing
+TensorSymmetry.integral_bilinear_isSymm and the actual invertible two-slot
+chart transports suffice for the symmetry and naturality of a fixed-width
+whole-ChartForm double integral; no extra fiber norm is needed. This does
+not permit scalar evaluation through a nonintegrable Bochner integral,
+unconditional linearity in a sum of signed intensities, smoothness,
+positive-degree Taylor coefficients or their prices. No 44th head/body
+has been frozen or written. All 43 exports remain UNVERIFIED, one node is
+pending, and the 22 earlier acceptances are unchanged.

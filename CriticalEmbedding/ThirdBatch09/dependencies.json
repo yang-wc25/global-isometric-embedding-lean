@@ -5801,6 +5801,48 @@
         "same_position_and_prices": "Positive-grade forcing can be combined in the same old D using the existing weighted_meanGradeDifference_kills_kernel, ForcingJet sum/scale APIs and one actual placement. Its genuine aggregate fee and total-intensity nonnegativity still need payment. One field per occupied cell is retained; neither the old zero-grade field nor its unit reserve automatically represents the full polynomial.",
         "no_counterexample_claim": "This is a remaining formalization interface obligation, not a counterexample to the original paper or to the proved local cancellation lemmas.",
         "ownership": "Reuse original C positive-grade and full-price producers; no duplicate local recurrence or fake global closure."
+      },
+      "phase25_build_first": {
+        "directive_comment": 7502859946,
+        "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
+        "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
+        "current_public_exports": 43,
+        "native_status": "The only MTJ run, 7488564942 -> FAIL7488626906, did not reach the own target or any named axiom query. All 43 remain UNVERIFIED; the 22 earlier accepted nodes are unchanged.",
+        "source_check": [
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
+            "chars": 19295,
+            "same": true
+          },
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
+            "chars": 27930,
+            "same": true
+          },
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
+            "chars": 16440,
+            "same": true
+          },
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean",
+            "chars": 19345,
+            "same": true
+          },
+          {
+            "path": "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean",
+            "chars": 11945,
+            "same": true
+          },
+          {
+            "path": "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean",
+            "chars": 9171,
+            "same": true
+          }
+        ],
+        "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
+        "next_work": "Repair and validate existing failures first. Check concrete own-source diagnostics when the target becomes reachable; preserve exact public signatures and default budgets. No unchanged-failure build resubmission.",
+        "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed."
       }
     }
   ],
