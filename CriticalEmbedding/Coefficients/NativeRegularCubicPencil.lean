@@ -186,7 +186,7 @@ theorem original_regular_normalized_sheet (square : finrank ℝ C.ker=finrank �
         BijOn ψ U (O ∩ {v | finrank ℝ (rightAt W C (u+(v:X)))=r}) ∧
         (∀ y∈U,read (ψ y)=y) ∧ (∀ v∈O,Surjective (intrinsicTerminalSchur W P C (u+(v:X)))) := by
   let B := op u
-  let D := op.comp pivot.read.ker.subtypeL
+  let «D» := op.comp pivot.read.ker.subtypeL
   let E₀ := op.comp P.subtypeL
   let shift (p : pivot.read.ker) := u+(p:X)
   have hs : Continuous shift := continuous_const.add pivot.read.ker.subtypeL.continuous
@@ -203,17 +203,17 @@ theorem original_regular_normalized_sheet (square : finrank ℝ C.ker=finrank �
     rw [show B.ker=rightAt W C u from originalDirectionOperator_ker W C u]
     exact rank
   obtain ⟨d,dim,ψ,read,U,O,openU,zu,openO,zo,good,ψ0,an,bij,inv,_⟩ :=
-    exists_exact_corank_sheet_coordinates B opSquare hr D (normalized_plane_onto W C P u pivot hu onP)
+    exists_exact_corank_sheet_coordinates B opSquare hr «D» (normalized_plane_onto W C P u pivot hu onP)
       G (openG.mem_nhds hG)
   have hdim := pivot.finrank_kernel_add_one
-  have eqRank (p : pivot.read.ker) : finrank ℝ (B+D p).ker=finrank ℝ (rightAt W C (shift p)) := by
-    have he : op (shift p)=B+D p := map_add op u (p:X)
+  have eqRank (p : pivot.read.ker) : finrank ℝ (B+«D» p).ker=finrank ℝ (rightAt W C (shift p)) := by
+    have he : op (shift p)=B+«D» p := map_add op u (p:X)
     rw [←he,originalDirectionOperator_ker]
   refine ⟨d,by omega,ψ,read,U,O,openU,zu,openO,zo,ψ0,an,?_,inv,?_⟩
-  · have levels : {p : pivot.read.ker | finrank ℝ (B+D p).ker=r}=
+  · have levels : {p : pivot.read.ker | finrank ℝ (B+«D» p).ker=r}=
         {p | finrank ℝ (rightAt W C (u+(p:X)))=r} := by
       ext p
-      change finrank ℝ (B+D p).ker=r ↔ finrank ℝ (rightAt W C (shift p))=r
+      change finrank ℝ (B+«D» p).ker=r ↔ finrank ℝ (rightAt W C (shift p))=r
       rw [eqRank]
     rwa [levels] at bij
   · intro v hv
@@ -301,11 +301,11 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
@@ -326,9 +326,9 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
@@ -337,7 +337,7 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
 local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
@@ -348,7 +348,7 @@ private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 local notation "Kmark" s:arg => sprayMark ord (μ s.1)
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
@@ -387,6 +387,67 @@ theorem MaterialKernelPatch.original_regular_direction_bad_charts
   refine ⟨φ,U,openU,base,center,analytic,immersed,normed,exactRank,ontoP,?_⟩
   exact P.original_intrinsic_cubic_bad_charts b g tail imm geom q s hq second onto pivot fiber U openU φ
     analytic immersed normed exactRank ontoP
+
+/-- Use the original positive coupling window before choosing a raw
+rotation or a material patch. On that same rotation the full velocity
+is its second chart readout and the compression is onto by its actual
+kernel graph. The complex radical bounds below apply to the compressed
+forms that enter the cubic sheet at this point. -/
+theorem original_regular_cubic_charts_on_window
+    (hn : nativeComplexDirectionThreshold ≤ n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (paid : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code)
+    (upper : ℝ) (hu : 0 < upper) :
+    100*(13603*(Nat.sqrt n+1)) < n ∧ ∃ ε' ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
+      NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε' κ ∧
+      ∀ {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
+        {markChart : ChartSpace → UnitMark}
+        (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B markChart)
+        (q : Parameter) (v : ChartSpace) (inSource : (q,v)∈P.rawSource)
+        (pivot : CubicWitnessPivot Cov ℝ),
+        (∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
+          (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (u : Fin 4 → RealChartSpace Dim₄),
+          IsOpen T → u∈T → ContDiffAt ℝ ∞ φ u → Injective (fderiv ℝ φ u) →
+            ∃ w∈T,(q,φ w)∉P.ambientFailures b (fun _ => pivot) univ imm) →
+        ∀ u : Cov, pivot.read u = 1 →
+          let s := (v,(P.rawRead (q,v)).2)
+          let hs := P.within_support (materialRawDecode q,v) inSource
+          let W := Forms b P s
+          let C₀ := P.cubicCompression b q s hs imm
+          finrank ℝ (rightAt W C₀ u) = 96 → Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ u) →
+          ∃ (c : «D».atlas.centers) (hx : (markChart v).1.1 ∈ (extChartAt IM (c : M)).source),
+            «D».atlas.bump c (markChart v).1.1 = 1 ∧
+            let basis := (materialCoframe b hx).map (P.cotangentReindex s hs).symm
+            let residual := cubicComplexResidual basis W C₀
+            finrank ℝ C₀.ker = n ∧
+            (∀ a : Fin n → ℂ, a ≠ 0 → finrank ℂ
+              (complexPencilRadical residual (Submodule.span ℂ ({a} : Set _))) ≤
+                n-1+13603*(Nat.sqrt n+1)) ∧
+            (∀ a : Fin 2 → Fin n → ℂ, LinearIndependent ℂ a →
+              finrank ℂ (complexPencilRadical residual (Submodule.span ℂ (range a))) ≤
+                13603*(Nat.sqrt n+1)) ∧
+            ∃ (φ : RealChartSpace Dim₄ → Cov) (O : Set (RealChartSpace Dim₄)),
+              IsOpen O ∧ 0∈O ∧ φ 0=u ∧ AnalyticOnNhd ℝ φ O ∧
+              (∀ y∈O,Injective (fderiv ℝ φ y)) ∧ (∀ y∈O,pivot.read (φ y)=1) ∧
+              (∀ y∈O,finrank ℝ (rightAt W C₀ (φ y))=96) ∧
+              (∀ y∈O,Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ (φ y))) ∧
+              ∃ (J : Type) (_ : Countable J),
+                Nonempty (IntrinsicCubicBadCharts W C₀ (P.cubicBeta s) (P.cubicMask s) φ O J) := by
+  have tail : 1000000000 ≤ n :=
+    (by norm_num : 1000000000 ≤ (2*(100*13603)+1)^2).trans ((le_max_right _ _).trans hn)
+  obtain ⟨ε',he,κ,hκ,geom,atMark⟩ :=
+    NativeMainlineWindow.complex_directions «D» raw smooth z m ρ sf θ d ds b g lo hi δ C code paid upper hu
+  refine ⟨nativeComplexDirectionThreshold_fee hn,ε',he,κ,hκ,geom,?_⟩
+  intro ord radius B markChart P q v inSource pivot fiber u normalized s hs W C₀ corank regular
+  have onto := P.compression_onto_on_rawSource b g imm geom q s inSource
+  have dimension : finrank ℝ C₀.ker = n :=
+    (P.original_direction_geometry b g (by omega) imm geom q s inSource onto).2.2.1
+  have sheet := P.original_regular_direction_bad_charts b g tail imm geom q s inSource rfl
+    onto pivot fiber u normalized corank regular
+  obtain ⟨c,hx,hp,same,sub,bounds⟩ :=
+    P.complex_direction_geometry b imm q s inSource (atMark (sprayMark ord (markChart v))).2
+  obtain ⟨one,two⟩ := bounds _ sub
+  exact ⟨c,hx,hp,dimension,one,two,sheet⟩
 
 end Patch
 
