@@ -7385,3 +7385,84 @@ theorem exists_component_preserving_equiv_of_balanced_zero_indices
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open CriticalEmbedding.NewBatch10
+
+/-- In a fixed residual frame, the determinant of the coordinate derivative gives the
+factor between the reference frame and the actual section's full column frame. -/
+theorem stabilized_relative_zero_index_of_residual_coordinates (n : ℕ) :
+    let X := PreEu n
+    let E := PreEu (2*n)
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let Z := PreEu (2*(n+1))
+    let hor := fun v : E ↦ WithLp.toLp 2 (v,(0:ℝ))
+    ∀ (b : Module.Basis (Fin (n+1)) ℝ (X × ℝ)) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+      (A C : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] Z),
+      (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) →
+      (∀ H h t, C H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) →
+      ∀ (di : X →L[ℝ] E) (N : G), N.fst ∈ di.toLinearMap.rangeᗮ →
+        let W := (di.toLinearMap.rangeᗮ).comap (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓ (ℝ ∙ N)ᗮ
+        ∀ (J : X →L[ℝ] G) (Q : G →L[ℝ] X) (e : X ≃ₗᵢ[ℝ] W),
+          (∀ h, J h = (e h : G)) → (∀ w : W, Q (w : G) = e.symm w) →
+          ∃ E₀ : Y ≃ₗ[ℝ] G,
+            (∀ (v h : X) (t : ℝ), E₀ (v,WithLp.toLp 2 (h,t)) = hor (di v) + J h + t • N) ∧
+            ∀ (DS : X →L[ℝ] G), DS.toLinearMap.range ≤ W → ∀ F : Y ≃ₗ[ℝ] G,
+              (∀ (v h : X) (t : ℝ), F (v,WithLp.toLp 2 (h,t)) = hor (di v) + DS h + t • N) →
+              (E₀.symm.toLinearMap.comp F.toLinearMap).det = (Q.comp DS).toLinearMap.det ∧
+              relativeZeroIndex b (A F) (C F) = relativeZeroIndex b (A E₀) (C E₀) *
+                (SignType.sign (Q.comp DS).toLinearMap.det : ℤ) := by
+  classical
+  intro X E Y G Z hor b c A C hA hC di N hN W J Q e hJ hQ
+  have hJR : J.toLinearMap.range = W := by
+    ext w
+    constructor
+    · rintro ⟨v,rfl⟩
+      change J v ∈ W
+      rw [hJ v]
+      exact (e v).property
+    · intro hw
+      let u : W := ⟨w,hw⟩
+      refine ⟨e.symm u,?_⟩
+      exact (hJ (e.symm u)).trans (congrArg Subtype.val (e.apply_symm_apply u))
+  obtain ⟨E₀,hE₀⟩ := exists_stabilized_normal_derivative_column_frame di N hN J hJR
+  refine ⟨E₀,hE₀,?_⟩
+  intro DS hDS F hF
+  have recover (h : X) : J (Q (DS h)) = DS h := by
+    let w : W := ⟨DS h,hDS ⟨h,rfl⟩⟩
+    change J (Q (w : G)) = (w : G)
+    rw [hQ w]
+    exact (hJ (e.symm w)).trans (congrArg Subtype.val (e.apply_symm_apply w))
+  let K := WithLp.linearEquiv 2 ℝ (X × ℝ)
+  let U := (Q.comp DS).toLinearMap.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)
+  let T := K.symm.toLinearMap.comp (U.comp K.toLinearMap)
+  let L := (LinearMap.id : X →ₗ[ℝ] X).prodMap T
+  have hL : E₀.symm.toLinearMap.comp F.toLinearMap = L := by
+    apply LinearMap.ext
+    intro w
+    apply E₀.injective
+    change E₀ (E₀.symm (F (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd)))) =
+      E₀ (w.1,WithLp.toLp 2 (Q (DS w.2.fst),w.2.snd))
+    rw [E₀.apply_symm_apply,hF,hE₀,recover]
+  have hdet : (E₀.symm.toLinearMap.comp F.toLinearMap).det = (Q.comp DS).toLinearMap.det := by
+    rw [hL]
+    calc
+      L.det = T.det := by
+        change ((LinearMap.id : X →ₗ[ℝ] X).prodMap T).det = T.det
+        rw [LinearMap.det_prodMap,LinearMap.det_id,one_mul]
+      _ = U.det := LinearMap.det_conj U K.symm
+      _ = _ := by
+        change ((Q.comp DS).toLinearMap.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).det = _
+        rw [LinearMap.det_prodMap,LinearMap.det_id,mul_one]
+  refine ⟨hdet,?_⟩
+  have hcmp := (stabilized_relative_zero_index_comparison_of_columns n b c A C hA hC E₀ F).1
+  change (SignType.sign (relativeZeroDet b (A F) (C F)) : ℤ) =
+    (SignType.sign (relativeZeroDet b (A E₀) (C E₀)) : ℤ) *
+      (SignType.sign (Q.comp DS).toLinearMap.det : ℤ)
+  rw [hcmp,hdet,sign_mul,SignType.coe_mul]
+
+end CriticalEmbedding.Stress
+end
