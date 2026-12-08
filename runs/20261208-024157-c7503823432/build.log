@@ -1,0 +1,704 @@
+$ lake build CriticalEmbedding.SignedPencils.P02.HilbertAmplification CriticalEmbedding.SignedPencils.P02.HardyKoszulIndex
+[exit=0 duration=14.75s]
+⚠ [3070/3122] Replayed CriticalEmbedding.SignedPencils.P02.HardyToeplitz
+warning: CriticalEmbedding/SignedPencils/P02/HardyToeplitz.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyToeplitz.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyToeplitz.lean: imports `Mathlib.MeasureTheory.Constructions.HaarToSphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyToeplitz.lean: imports `Mathlib.MeasureTheory.Function.Holder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyToeplitz.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyToeplitz.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3075/3122] Replayed CriticalEmbedding.SignedPencils.P02.HardySphereSymmetry
+warning: CriticalEmbedding/SignedPencils/P02/HardySphereSymmetry.lean: imports `Mathlib.RingTheory.RootsOfUnity.Complex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardySphereSymmetry.lean:29:8: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.SignedPencils.P02.HardySphereSymmetry.0.CriticalEmbedding.SignedPencils.P02.preimage_radial_cone`:
+  [FiniteDimensional ℝ E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3081/3122] Replayed CriticalEmbedding.SignedPencils.P02.HardyMonomialShift
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialShift.lean: imports `Mathlib.Analysis.InnerProductSpace.l2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialShift.lean:68:99: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialShift.lean:68:99: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialShift.lean:81:48: This simp argument is unused:
+  mem_sphere_zero_iff_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3082/3122] Replayed CriticalEmbedding.SignedPencils.P02.HardyMonomialMoments
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:32:25: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pairCoordinate, Ne.symm hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:36:25: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pairCoordinate, Ne.symm hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:76:33: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:76:44: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:76:65: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:59:33: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pairCoordinate, hi, hj, Ne.symm hij, mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:64:33: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pairCoordinate, hi, hj, Ne.symm hij, Complex.real_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:125:41: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rotatedPolynomial, pairCoordinate, Ne.symm hij, Complex.real_smul, hardySphereCoordinate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:125:98: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:125:98: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:150:80: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:150:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:164:53: This simp argument is unused:
+  Ne.symm hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pairIndex, outsideIndex, monomialUnitIndex, hij, nsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean:258:13: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+⚠ [3083/3122] Replayed CriticalEmbedding.SignedPencils.P02.CompactCommutators
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Analysis.Normed.Operator.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:110:0: 'CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:111:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:112:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:113:0: 'CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3085/3122] Replayed CriticalEmbedding.SignedPencils.P02.HardyCompactCommutator
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean: imports `Mathlib.Analysis.Normed.Lp.lpHolder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:51:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:52:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:64:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:68:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:112:61: This simp argument is unused:
+  add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hardyDegree, monomialUnitIndex, Finset.sum_add_distrib, add_left_comm, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:196:71: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:196:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:236:56: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:254:83: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:258:75: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:256:24: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:259:24: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:256:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:259:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:280:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:282:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:293:23: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:294:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:304:6: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:306:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:306:48: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:307:6: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:307:39: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:308:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:308:48: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:309:6: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean:309:39: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+⚠ [3086/3122] Replayed CriticalEmbedding.SignedPencils.P02.HardySymbolCalculus
+warning: CriticalEmbedding/SignedPencils/P02/HardySymbolCalculus.lean: imports `Mathlib.Topology.ContinuousMap.StoneWeierstrass` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/HardySymbolCalculus.lean:295:0: 'CriticalEmbedding.SignedPencils.P02.sphereToeplitz_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/HardySymbolCalculus.lean:296:0: 'CriticalEmbedding.SignedPencils.P02.sphereToeplitz_polynomials_compactCommute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/HardySymbolCalculus.lean:297:0: 'CriticalEmbedding.SignedPencils.P02.sphereToeplitz_mul_sub_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3097/3122] Replayed CriticalEmbedding.SignedPencils.P02.FredholmParametrix
+warning: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean: imports `Mathlib.Analysis.Normed.Operator.Fredholm.Open` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean: imports `Mathlib.Topology.LocallyConstant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:150:0: 'CriticalEmbedding.SignedPencils.P02.exists_finiteRank_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:151:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:152:0: 'CriticalEmbedding.SignedPencils.P02.index_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:153:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_of_compact_parametrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:154:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_iff_exists_compact_parametrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:155:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_restrict_of_compact_parametrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3098/3122] Replayed CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle
+warning: CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean:116:0: 'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean:117:0: 'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.fiberEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3099/3122] Replayed CriticalEmbedding.SignedPencils.P02.ProjectorDirectSum
+warning: CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean: imports `Mathlib.Topology.Algebra.Module.Equiv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean:128:0: 'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.classOf_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean:129:0: 'CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.classOf_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3101/3122] Replayed CriticalEmbedding.SignedPencils.P02.ProjectorGrothendieck
+warning: CriticalEmbedding/SignedPencils/P02/ProjectorGrothendieck.lean: imports `Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/ProjectorGrothendieck.lean: imports `Mathlib.Topology.Algebra.Module.Equiv.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/ProjectorGrothendieck.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/ProjectorGrothendieck.lean:52:49: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/ProjectorGrothendieck.lean:52:53: Unused tactic linter: `abel` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/ProjectorGrothendieck.lean:55:22: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/ProjectorGrothendieck.lean:55:26: Unused tactic linter: `abel` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/ProjectorGrothendieck.lean:52:53: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CriticalEmbedding/SignedPencils/P02/ProjectorGrothendieck.lean:55:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3103/3122] Replayed CriticalEmbedding.SignedPencils.P02.ClosedGapCover
+warning: CriticalEmbedding/SignedPencils/P02/ClosedGapCover.lean: imports `Mathlib.Topology.ShrinkingLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/ClosedGapCover.lean:18:0: 'CriticalEmbedding.SignedPencils.P02.compactClosedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3107/3122] Replayed CriticalEmbedding.SignedPencils.P02.SingularGap
+warning: CriticalEmbedding/SignedPencils/P02/SingularGap.lean: imports `Mathlib.Analysis.InnerProductSpace.SingularValues` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/SingularGap.lean:65:0: 'CriticalEmbedding.SignedPencils.P02.singularGap_at_corank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/SingularGap.lean:66:0: 'CriticalEmbedding.SignedPencils.P02.compactClosedSingularGapCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3108/3122] Replayed CriticalEmbedding.SignedPencils.P02.SingularValueContinuity
+warning: CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean:122:0: 'CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean:123:0: 'CriticalEmbedding.SignedPencils.P02.continuous_singularValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3111/3122] Replayed CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover
+warning: CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.lean: imports `Mathlib.Analysis.Normed.Group.BallSphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.lean: imports `Mathlib.LinearAlgebra.Projectivization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.lean:145:0: 'CriticalEmbedding.SignedPencils.P02.projectiveTestPlaneEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.lean:146:0: 'CriticalEmbedding.SignedPencils.P02.continuous_projectiveSingularValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.lean:147:0: 'CriticalEmbedding.SignedPencils.P02.projectiveGapCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3112/3122] Replayed CriticalEmbedding.SignedPencils.P02.ComplexTautologicalLine
+warning: CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean:88:0: 'CriticalEmbedding.SignedPencils.P02.complexTautologicalLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean:89:0: 'CriticalEmbedding.SignedPencils.P02.tautologicalSphereFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean:90:0: 'CriticalEmbedding.SignedPencils.P02.tautologicalSphereFrame_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean:91:0: 'CriticalEmbedding.SignedPencils.P02.continuous_tautologicalSphereFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean:92:0: 'CriticalEmbedding.SignedPencils.P02.continuous_tautologicalSphereFrame_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3114/3122] Replayed CriticalEmbedding.SignedPencils.P02.HardyMatrixSymbol
+warning: CriticalEmbedding/SignedPencils/P02/HardyMatrixSymbol.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyMatrixSymbol.lean:35:8: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.hilbertCopyInsert_apply`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMatrixSymbol.lean:47:68: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [matrixAmplification, Pi.single_apply, Finset.sum_ite_irrel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMatrixSymbol.lean:57:58: `ContinuousLinearMap.add_apply` has been deprecated: Use `_root_.add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `_root_.add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵_̲r̲o̲o̲t̲_̲.̲a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyMatrixSymbol.lean:68:10: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMatrixSymbol.lean:70:10: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hji.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMatrixSymbol.lean:80:58: `ContinuousLinearMap.sum_apply` has been deprecated: Use `_root_.sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `_root_.sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵_̲r̲o̲o̲t̲_̲.̲s̲u̲m̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyMatrixSymbol.lean:81:4: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyMatrixSymbol.lean:163:12: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyMatrixSymbol.lean:270:27: Variable name `hV` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hV
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3129/3138] Replayed CriticalEmbedding.SignedPencils.P02.TensorIndexAlgebra
+warning: CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean: imports `Mathlib.RingTheory.Flat.Equalizer` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean: imports `Mathlib.Algebra.Module.LinearMap.Index` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean: imports `Mathlib.Algebra.Module.LinearMap.FiniteRange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean: imports `Mathlib.LinearAlgebra.TensorProduct.RightExactness` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean: imports `Mathlib.LinearAlgebra.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean:52:0: 'CriticalEmbedding.SignedPencils.P02.index_lTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean:53:0: 'CriticalEmbedding.SignedPencils.P02.finiteRange_lTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3130/3138] Replayed CriticalEmbedding.SignedPencils.P02.TensorIndexTrace
+info: CriticalEmbedding/SignedPencils/P02/TensorIndexTrace.lean:84:0: 'CriticalEmbedding.SignedPencils.P02.linearIndexTrace_lTensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3131/3138] Replayed CriticalEmbedding.SignedPencils.P02.AlgebraInvolutionTrace
+warning: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean: imports `Mathlib.LinearAlgebra.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean:82:0: 'CriticalEmbedding.SignedPencils.P02.trace_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean:83:0: 'CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean:84:0: 'CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_virtual_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3132/3138] Replayed CriticalEmbedding.SignedPencils.P02.FredholmInvolution
+warning: CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean: imports `Mathlib.Analysis.Normed.Operator.Fredholm.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:71:0: 'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_isInt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:72:0: 'CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_fredholmIndexTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3133/3138] Replayed CriticalEmbedding.SignedPencils.P02.IndexTraceTransport
+warning: CriticalEmbedding/SignedPencils/P02/IndexTraceTransport.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3135/3138] Replayed CriticalEmbedding.SignedPencils.P02.HardyKoszulBlock
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:29:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.koszulFlip_self`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:33:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.koszulFlip_comm`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:103:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:117:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:117:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:119:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:119:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:133:53: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:166:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:199:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.koszulFaceParity_pow`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:204:34: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitSign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:206:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.koszulFaceParity_sq`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulBlock.lean:338:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3136/3138] Replayed CriticalEmbedding.SignedPencils.P02.FredholmSignSectors
+warning: CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean:132:0: 'CriticalEmbedding.SignedPencils.P02.signRestriction_fredholm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean:133:0: 'CriticalEmbedding.SignedPencils.P02.signIndex_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean:134:0: 'CriticalEmbedding.SignedPencils.P02.signIndex_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3137/3138] Built CriticalEmbedding.SignedPencils.P02.HilbertAmplification (7.9s)
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:51:8: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.copiesOperator_apply`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:54:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.copiesOperator_comp`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:62:8: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.copiesOperator_id`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:70:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.copiesOperator_sub`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:86:10: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:88:10: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hji.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:126:12: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hjk, Ne.symm hjk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:126:29: This simp argument is unused:
+  hjk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.single_apply, Ne.symm hjk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:209:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:210:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean:203:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.copiesOperator_indexTrace`:
+  [CompleteSpace E]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3138/3138] Built CriticalEmbedding.SignedPencils.P02.HardyKoszulIndex (11s)
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean: imports `Mathlib.Analysis.Normed.Lp.lpHolder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean:129:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean:259:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean:260:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (3138 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.82s]
+@CriticalEmbedding.SignedPencils.P02.copiesOperator_eq_diagonal : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {ι : Type u_2} [inst_2 : Fintype ι] [inst_3 : DecidableEq ι] (T : E →L[ℂ] E),
+  CriticalEmbedding.SignedPencils.P02.copiesOperator T =
+    CriticalEmbedding.SignedPencils.P02.matrixAmplification (Matrix.diagonal fun x => T)
+'CriticalEmbedding.SignedPencils.P02.copiesOperator_eq_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction_tmul : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {ι : Type u_2} [inst_2 : Fintype ι] [inst_3 : DecidableEq ι] (c : Module.End ℂ (ι → ℂ))
+  (a : E →L[ℂ] E) (q : ι → ℂ) (x : E),
+  (CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction c a)
+      ((CriticalEmbedding.SignedPencils.P02.finiteTensorCoordinates E ι) (q ⊗ₜ[ℂ] x)) =
+    (CriticalEmbedding.SignedPencils.P02.finiteTensorCoordinates E ι) (c q ⊗ₜ[ℂ] a x)
+'CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction_intertwines : ∀ {E : Type u_1} {F : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F]
+  {ι : Type u_2} [inst_4 : Fintype ι] [inst_5 : DecidableEq ι] (T : E →L[ℂ] F) (a : E →L[ℂ] E) (b : F →L[ℂ] F),
+  (∀ (x : E), T (a x) = b (T x)) →
+    ∀ (c : Module.End ℂ (ι → ℂ)) (x : CriticalEmbedding.SignedPencils.P02.HilbertCopies E ι),
+      (CriticalEmbedding.SignedPencils.P02.copiesOperator T)
+          ((CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction c a) x) =
+        (CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction c b)
+          ((CriticalEmbedding.SignedPencils.P02.copiesOperator T) x)
+'CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.SignedPencils.P02.copiesOperator_fredholm : ∀ {E : Type u_1} {F : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [CompleteSpace E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace ℂ F] [CompleteSpace F] {ι : Type u_2} [Fintype ι] [DecidableEq ι] (T : E →L[ℂ] F),
+  T.IsFredholm → (CriticalEmbedding.SignedPencils.P02.copiesOperator T).IsFredholm
+'CriticalEmbedding.SignedPencils.P02.copiesOperator_fredholm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.SignedPencils.P02.copiesOperator_indexTrace : ∀ {E : Type u_1} {F : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [CompleteSpace E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace ℂ F] [CompleteSpace F] {ι : Type u_2} [inst_6 : Fintype ι] [inst_7 : DecidableEq ι]
+  (T : E →L[ℂ] F),
+  T.IsFredholm →
+    ∀ (a : E →L[ℂ] E) (b : F →L[ℂ] F) (ht : ∀ (x : E), T (a x) = b (T x)) (c : Module.End ℂ (ι → ℂ)),
+      CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace (CriticalEmbedding.SignedPencils.P02.copiesOperator T)
+          ↑(CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction c a)
+          ↑(CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction c b) ⋯ =
+        (LinearMap.trace ℂ (ι → ℂ)) c * CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace T (↑a) (↑b) ht
+'CriticalEmbedding.SignedPencils.P02.copiesOperator_indexTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.SignedPencils.P02.hardyKoszulPlus_kernel_finrank : ∀ (m : ℕ),
+  Module.finrank ℂ ↥(↑(CriticalEmbedding.SignedPencils.P02.hardyKoszulPlus m)).ker = 1
+'CriticalEmbedding.SignedPencils.P02.hardyKoszulPlus_kernel_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.SignedPencils.P02.hardyKoszulPlus_indexTrace : ∀ (m : ℕ),
+  CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace (CriticalEmbedding.SignedPencils.P02.hardyKoszulPlus m)
+      ↑(CriticalEmbedding.SignedPencils.P02.hardyKoszulSectorAction m 1)
+      ↑(CriticalEmbedding.SignedPencils.P02.hardyKoszulSectorAction m (-1)) ⋯ =
+    1
+'CriticalEmbedding.SignedPencils.P02.hardyKoszulPlus_indexTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
