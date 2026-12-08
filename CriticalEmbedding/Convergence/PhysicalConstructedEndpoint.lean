@@ -196,10 +196,20 @@ theorem exists_fixedBlock_constructed_endpoint [CompactSpace M] [T2Space M]
   refine ⟨entry,state,hzero,hstrict,hstart,legal,fun j => ?_,?_⟩
   · have hj : dist (0 : A.JetSpace c s 0 3 Y) ((state j).low A c s) < ρ / 4 := near j
     exact (dist_zero_left ((state j).low A c s)) ▸ hj
-  · have ueq (j : ℕ) (x : M) : U j x = σ • PhysicalIterationState.move (state j) (state (j+1)) x := by
-      change μ • ((s : ℝ) • _) = ((s : ℝ)*μ) • _
-      rw [smul_smul,mul_comm μ]
-    simpa only [hF0,ueq] using limit
+  · have same : (fun x ↦ F 0 x + ∑' j, U j x) =
+        (fun x ↦ installedPosition Fstar start.position σ x +
+          ∑' j, σ • PhysicalIterationState.move (state j) (state (j+1)) x) := by
+      funext x
+      have term : (fun j : ℕ ↦ U j x) =
+          (fun j : ℕ ↦ σ • PhysicalIterationState.move (state j) (state (j+1)) x) := by
+        funext j
+        change μ • ((s : ℝ) • PhysicalIterationState.move (state j) (state (j+1)) x) =
+          ((s : ℝ)*μ) • PhysicalIterationState.move (state j) (state (j+1)) x
+        rw [smul_smul, mul_comm μ (s : ℝ)]
+      exact congrArg₂ (fun y w : Y ↦ y + w) (congrFun hF0 x)
+        (congrArg (fun seq : ℕ → Y ↦ ∑' j, seq j) term)
+    change Endpoint.PrescribedMetricWitness g (fun x ↦ F 0 x + ∑' j, U j x) at limit
+    exact (congrArg (Endpoint.PrescribedMetricWitness g) same).mp limit
 
 /-- For source classes that elect all block prices together, choose the
 actual family once with next-grade observation prices. This uses the

@@ -220,6 +220,11 @@ theorem nativeInstallation_jet_le (g : MetricData) (F : ℕ → M → Y) (H : �
   refine (norm_sub_le _ _).trans (add_le_add slow ((norm_sum_le _ _).trans ?_))
   apply Finset.sum_le_sum
   intro i hi
+  letI : IsBoundedSMul ℝ (X →L[ℝ] ℝ) :=
+    .of_norm_smul_le (fun c f ↦ ContinuousLinearMap.opNorm_smul_le c f)
+  letI : IsBoundedSMul ℝ (ChartForm X) :=
+    .of_norm_smul_le (fun c (f : X →L[ℝ] X →L[ℝ] ℝ) ↦
+      ContinuousLinearMap.opNorm_smul_le c f)
   have bound := ContinuousMultilinearMap.opNorm_smul_le ((slope i / μ)^2)
     (iteratedFDeriv ℝ k (nativeInstallationStage F H slope i e c s) y)
   rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (slope i / μ))] at bound

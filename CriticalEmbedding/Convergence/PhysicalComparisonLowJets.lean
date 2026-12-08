@@ -56,7 +56,7 @@ theorem PhysicalImmersionGuardAt.firstArray_low_rows
   by_cases zero : j = 0
   · subst j
     rw [norm_iteratedFDeriv_zero]
-    exact guard.2.1.1.trans (add_le_add_right (le_max_left B R) _)
+    exact guard.2.1.1.trans (add_le_add (le_max_left B R) le_rfl)
   have order : j+1 = 2 ∨ j+1 = 3 := by omega
   have old : ‖iteratedFDeriv ℝ (j+1) f z‖ ≤ R := by
     rcases order with h | h
@@ -118,12 +118,15 @@ theorem UniformPhysicalImmersionGuard.comparisonLowJets (g : Reference.Draft.Met
     (guard F hF relative c s hs μ hμ hμ1 W hW low m b hb hbuf D).2
   have smoothZero : ContMDiff IM IY ∞ (0 : M → Y) := contMDiff_const
   have zeroLow : ‖A.lowPosition c s 0 smoothZero‖ ≤ ρ := by
-    rw [A.lowPosition_zero c s smoothZero, norm_zero]
-    exact hρ
+    calc
+      ‖A.lowPosition c s 0 smoothZero‖ = ‖(0 : A.JetSpace c s 0 3 Y)‖ :=
+        congrArg (fun z : A.JetSpace c s 0 3 Y => ‖z‖) (A.lowPosition_zero c s smoothZero)
+      _ = 0 := norm_zero
+      _ ≤ ρ := hρ
   have unperturbed := (guard F hF relative c s hs μ hμ hμ1 0 smoothZero zeroLow m b hb hbuf D).1
   have same : installedPosition F (0 : M → Y) ((s : ℝ)*μ) = F := by
     simp only [installedPosition,smul_zero,add_zero]
-  have upper : B+a/12 ≤ max B R + a/12 := add_le_add_right (le_max_left B R) _
+  have upper : B+a/12 ≤ max B R + a/12 := add_le_add (le_max_left B R) le_rfl
   refine ⟨?_,?_,physicalComparison_contMDiff A s μ m b F W hF hW D,smoothed.2,?_,?_⟩
   · simpa only [same] using unperturbed.2
   · intro i z hz

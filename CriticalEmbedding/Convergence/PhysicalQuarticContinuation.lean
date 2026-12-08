@@ -375,10 +375,13 @@ theorem exists_guarded_quartic_packet
   obtain ⟨_, _, hdem⟩ := observed x hx v z
   have dem : (a x)⁻¹ * (Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ))) =
       (μ : ℂ) * (principal + (w : ℂ) * transport) := by
-    refine hdem.trans ?_
-    dsimp only [principal, transport]
-    push_cast
-    ring
+    have collect (r i u t : ℝ) :
+        (μ : ℂ) * (((r + w * u : ℝ) : ℂ) + Complex.I * ((i + w * t : ℝ) : ℂ)) =
+          (μ : ℂ) * (((r : ℂ) + Complex.I * (i : ℂ)) +
+            (w : ℂ) * ((u : ℂ) + Complex.I * (t : ℂ))) := by
+      push_cast
+      ring
+    exact hdem.trans (collect (TR x q) (TI x q) (L CR) (L CI))
   exact ⟨unit, dem, real_packet_strain_of_demodulation G WR WI hG hR (d.symm x)
     (inverseChartTangent d x v) (inverseChartTangent d x z) hμ w unit principal transport dem⟩
 
@@ -397,7 +400,8 @@ finite packets of one solve at the actual inherited width. Chart-dependent
 symbols and prices are chosen after the single global family. -/
 def PhysicalQuarticPacketSolve (r : ℕ) (β : ℝ) (p : State) : Prop :=
   let v := p.amplitude ^ (blockExponent r + 2 * β)
-  let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+  let d : SymTensor := originalTransferDemand (n := n) (M := M) g
+    (installedPosition (n := n) (M := M) Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
     (G).part (G).chart (G).cutoff p.position d
   ∃ Q : QuarticPacketFamily n M, ∀ a, ∀ z ∈ A.observationSet c s a,
@@ -416,7 +420,8 @@ theorem physicalCorrection_of_quarticPackets (hstar : ContMDiff IM IY ∞ Fstar)
       ∀ a, ∀ z ∈ A.observationSet c s a,
         ExitCorrectionAt G (b r) (b (r+1)).grade g Fstar p.position U σ p.amplitude p.width
           (p.amplitude ^ (blockExponent r + 2 * β)) ((G).chart a) z := by
-  let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+  let d : SymTensor := originalTransferDemand (n := n) (M := M) g
+    (installedPosition (n := n) (M := M) Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
     (G).part (G).chart (G).cutoff p.position d
   let v := p.amplitude ^ (blockExponent r + 2 * β)
