@@ -127,7 +127,7 @@ theorem donorCover_pivot {S : Type*} [Fintype S]
     ∃ i, w i * siteAmplitude target χ i x ≠ 0 := by
   obtain ⟨a,ha⟩ : ∃ a, w a ≠ 0 := by simpa only [Function.ne_iff] using hn
   obtain ⟨j,_,hj⟩ := Finset.exists_max_image (Finset.univ : Finset (Fin q)) (fun i => |w i|) ⟨a,Finset.mem_univ _⟩
-  have hpos : 0<|w j| := (abs_pos.mpr ha).trans_le (hj a (Finset.mem_univ _))
+  have hpos : 0 < |w j| := (abs_pos.mpr ha).trans_le (hj a (Finset.mem_univ _))
   let u (i : Fin q) := |w j|⁻¹ * w i
   have hu (i) : |u i| = |w i| / |w j| := by simp only [u,abs_mul,abs_of_pos (inv_pos.mpr hpos),div_eq_inv_mul]
   have hsum : (∑ i, u i • intrinsicScalarSquare (I := I) (F i) x) = 0 := by
@@ -273,6 +273,7 @@ theorem ae_program_detector {J : Type*} [Countable J] (pos : 0<n) (hn : 12 ≤ n
     detectorChartRows_relation pos b (center : M) (num u) layout c name (ρ j) (θ j) (hρ j) (hθ j) atlas coords f₀ hf t x hx v
   have hker : (combinationLinearMap rows).ker = (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x)).ker := by
     ext v
+    change combination rows v = 0 ↔ _
     simpa only [LinearMap.mem_ker,Fintype.linearCombination_apply] using same v
   have hbase : BaselineCorankAtMostOne rows := by unfold BaselineCorankAtMostOne; rw [hker]; exact hcor x
   have h := hall key y s hy hs hbase (by
@@ -282,8 +283,8 @@ theorem ae_program_detector {J : Type*} [Countable J] (pos : 0<n) (hn : 12 ≤ n
     change ShortWitness _ (patternPlane pos atlas coords f₀ b e layout c (num u) (ρ j) (θ j)
       (center : M) o (fun a => d a = true) (t,y)) ∧ _
     refine ⟨by rwa [hpattern],?_⟩
-    simpa only [y,(extChartAt I (center : M)).left_inv hx] using donorCover_pivot hη (hnχ j) cover x a hne hrel)
-  simpa only [y,(extChartAt I (center : M)).left_inv hx] using h.2 z hn ((same z).mpr hz)
+    simpa only [key,y,(extChartAt I (center : M)).left_inv hx] using donorCover_pivot hη (hnχ j) cover x a hne hrel)
+  simpa only [key,y,(extChartAt I (center : M)).left_inv hx] using h.2 z hn ((same z).mpr hz)
 
 end Pattern
 
@@ -338,7 +339,8 @@ theorem ae_installed_detector [CompactSpace M] (pos : 0<n) (hn : 12 ≤ n) (hq :
   intro raw base ρ hρ sf prog θ hθ sw tubes F good K O d ds η sites
   let j : J := (⟨ρ,hρ,prog.smooth⟩,⟨θ,hθ⟩,⟨d,sites.donor_mem,sites.layout.donor_smooth,
     fun s x => (sites.layout.donor_range s ⟨x,rfl⟩).1⟩)
-  exact hcode j sf prog (fun a x haz hk => zero_ne_one (haz.symm.trans (interior_subset (tubes.core a hk))))
+  exact hcode j sf prog (fun a x haz hk => zero_ne_one (haz.symm.trans
+    ((interior_subset (s := {y : M | θ a y = 1})) (tubes.core a hk))))
     good.1 η sites.positive sites.detect
 
 #print axioms ae_detector_branch

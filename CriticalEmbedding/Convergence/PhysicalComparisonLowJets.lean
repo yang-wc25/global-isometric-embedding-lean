@@ -121,14 +121,16 @@ theorem UniformPhysicalImmersionGuard.comparisonLowJets (g : Reference.Draft.Met
     calc
       ‖A.lowPosition c s 0 smoothZero‖ = ‖(0 : A.JetSpace c s 0 3 Y)‖ :=
         congrArg (fun z : A.JetSpace c s 0 3 Y => ‖z‖) (A.lowPosition_zero c s smoothZero)
-      _ = 0 := norm_zero
+      _ = 0 := (dist_zero_left (0 : A.JetSpace c s 0 3 Y)).symm.trans (dist_self _)
       _ ≤ ρ := hρ
   have unperturbed := (guard F hF relative c s hs μ hμ hμ1 0 smoothZero zeroLow m b hb hbuf D).1
   have same : installedPosition F (0 : M → Y) ((s : ℝ)*μ) = F := by
     simp only [installedPosition,smul_zero,add_zero]
   have upper : B+a/12 ≤ max B R + a/12 := add_le_add (le_max_left B R) le_rfl
   refine ⟨?_,?_,physicalComparison_contMDiff A s μ m b F W hF hW D,smoothed.2,?_,?_⟩
-  · simpa only [same] using unperturbed.2
+  · let immersive (f : M → Y) : Prop :=
+      ∀ x : M, Function.Injective (mfderiv IM IY f x)
+    exact (congrArg immersive same).mp unperturbed.2
   · intro i z hz
     have raw : fderiv ℝ (nativePosition
         (installedPosition F (0 : M → Y) ((s : ℝ)*μ) ∘ ((A.chart i).symm : X → M)) (c i) s) z ∈

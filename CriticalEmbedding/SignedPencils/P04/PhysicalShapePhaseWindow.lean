@@ -38,8 +38,10 @@ def fullShapeJetTable (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ
 theorem metricRowRightInverse_smooth (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (C : S →L[ℝ] N) (hC : Function.Surjective C) :
     ContDiffAt ℝ ∞ (metricRowRightInverse metric) C := by
-  let L := (ContinuousLinearMap.compL ℝ S N ℝ).flip
-  have hT : ContDiff ℝ ∞ (metricRowTranspose (V := S) (W := N)) := L.contDiff
+  have hT : ContDiff ℝ ∞ (fun A : S →L[ℝ] N => metricRowTranspose A) := by
+    apply contDiff_clm_apply_iff.mpr
+    intro f
+    exact (contDiff_const (c := f)).clm_comp contDiff_id
   have hG : ContDiff ℝ ∞ (metricRowGram metric (W := N)) :=
     contDiff_id.clm_comp (contDiff_const.clm_comp hT)
   have hi := (metricRowGram_isInvertible metric hm C hC).contDiffAt_map_inverse.comp C hG.contDiffAt
@@ -80,7 +82,7 @@ theorem simple_root_at_recentered_columns (U F : Matrix ι (Fin 2) ℂ)
     (hΩ : phaseCompatibilityMatrix U F = 0) (hi : (phaseRowGram U F 0 1).im ≠ 0) :
     let d : ℂ := ((-4 * (phaseRowGram U F 0 1).im : ℝ) : ℂ)
     HasDerivAt (physicalCompatibilityCurve U F) d 0 ∧ d ≠ 0 := by
-  let b := fun ν : Fin 2 => Pi.single ν (1 : ℝ)
+  let b : Fin 2 → (Fin 2 → ℝ) := fun ν => Pi.single ν 1
   let M := fun A : Matrix ι (Fin 2) ℂ =>
     Fintype.linearCombination ℝ ![A.map Complex.re,A.map Complex.im]
   have hM (A : Matrix ι (Fin 2) ℂ) : physicalRightColumns (M A) b = A := by
@@ -143,7 +145,7 @@ theorem eventually_ordinary_shape_phase_in (j : S ≃ₗ[ℝ] SymmetricSquare V)
   let tab := fun (z : J) ν => fullShapeJetTable j metric e z (ξ z.1) (r z.1 ν) (Q z.1)
   let X := fun (z : J) => Fintype.linearCombination ℝ (fun ν => (tab z ν).1)
   let F := fun (z : J) => Fintype.linearCombination ℝ (fun ν => (tab z ν).2)
-  let b' := fun ν : Fin 2 => Pi.single ν (1 : ℝ)
+  let b' : Fin 2 → (Fin 2 → ℝ) := fun ν => Pi.single ν 1
   have hx (z : J) (ν : Fin 2) : X z (b' ν) = (tab z ν).1 :=
     (Fintype.linearCombination_apply_single ℝ _ ν 1).trans (one_smul ℝ _)
   have hf (z : J) (ν : Fin 2) : F z (b' ν) = (tab z ν).2 :=
@@ -235,7 +237,11 @@ theorem eventually_full_shape_spectral_endpoints (j : S ≃ₗ[ℝ] SymmetricSqu
   have hR := eventually_ordinary_shape_phase_in j metric hm e C₀ d₀ hC (u 1) (D 1) (hn 1) (h₂ 1)
     (b 1) (a 1) σ s (hs 1) (Set.Ioi (quadraticSurd q + η)) isOpen_Ioi
     ⟨hr₀,hr₁,hr₂,by simpa using hr⟩
-  obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp (hL.and hR)
+  let O := {z : (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N) |
+    OrdinaryShapePhaseIn j metric e z (u 0) (D 0) (rankQKernelGraph C₀ z.1 σ) s (Set.Iio (quadraticSurd q - η)) ∧
+    OrdinaryShapePhaseIn j metric e z (u 1) (D 1) (rankQKernelGraph C₀ z.1 σ) s (Set.Ioi (quadraticSurd q + η))}
+  have prior : O ∈ 𝓝 (C₀,d₀) := hL.and hR
+  obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp prior
   exact ⟨ε,hε,fun _ hz => hball hz⟩
 
 end CriticalEmbedding.SignedPencils.P04

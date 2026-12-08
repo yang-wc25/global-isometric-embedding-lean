@@ -81,7 +81,7 @@ theorem koszulDirac_blockUnit_apply {m : ℕ} (γ : Fin m → ℕ) (s t : Koszul
   change (∑ j, (koszulBlockWeight γ j : ℂ) • koszulClifford j) (EuclideanSpace.single s 1) t = _
   rw [LinearMap.sum_apply]
   change (∑ j, (koszulBlockWeight γ j : ℂ) • koszulClifford j (EuclideanSpace.single s 1)) t = _
-  change (PiLp.proj 2 (fun _ : KoszulFaces (KoszulSupport γ) => ℂ) t)
+  change (PiLp.proj (𝕜 := ℂ) 2 (fun _ : KoszulFaces (KoszulSupport γ) => ℂ) t)
     (∑ j, (koszulBlockWeight γ j : ℂ) • koszulClifford j (EuclideanSpace.single s 1)) = _
   rw [map_sum]
   apply Finset.sum_congr rfl
@@ -94,6 +94,12 @@ theorem koszulDirac_blockUnit_other {m : ℕ} (γ η : Fin m → ℕ) (h : η �
     (s : KoszulFaces (KoszulSupport γ)) : hardyKoszulDirac m (koszulBlockUnit ⟨γ,s⟩) η = 0 := by
   change hardyKoszulBlock η (lp.single 2 γ (EuclideanSpace.single s 1) η) = 0
   rw [lp.single_apply_ne _ _ _ h,map_zero]
+
+private theorem blockUnit_entry_other {m : ℕ} (k l : KoszulMultidegreeIndex m) (different : l.1 ≠ k.1) :
+    hardyKoszulDirac m (koszulBlockUnit k) l.1 l.2 = 0 := by
+  obtain ⟨γ,s⟩ := k
+  obtain ⟨η,t⟩ := l
+  exact congrArg (fun u : KoszulBlock η => u t) (koszulDirac_blockUnit_other γ η different s)
 
 theorem koszulDirac_blockUnit_flip {m : ℕ} (γ : Fin m → ℕ) (s : KoszulFaces (KoszulSupport γ))
     (j : KoszulSupport γ) : hardyKoszulDirac m (koszulBlockUnit ⟨γ,s⟩) γ (koszulFlip j s) =
@@ -273,18 +279,20 @@ theorem hardyPhysicalKoszulEntry_down {m : ℕ} (hm : 0 < m) (s : KoszulFaces (F
       apply he
       funext i
       exact Nat.add_right_cancel (congrFun hγ i)
-    change hardyKoszulDirac m (koszulBlockUnit (hardyKoszulIndexEquiv m (s,a)))
-      (hardyExteriorMultidegree (koszulFlip j s,b)) _ = 0
-    rw [koszulDirac_blockUnit_other _ _ hγ]
-    rfl
+    exact blockUnit_entry_other (hardyKoszulIndexEquiv m (s,a)) (hardyKoszulIndexEquiv m (koszulFlip j s,b)) hγ
+
+private theorem koszul_face_inner_sum {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (faces : Fintype (KoszulFaces ι)) (x y : KoszulFaceSpace ι) :
+    (∑ s ∈ @Finset.univ _ faces,inner ℂ (x s) (y s))=inner ℂ x y := by
+  have hf : faces = Pi.instFintype (α := ι) (β := fun _ : ι => Bool) := Subsingleton.elim _ _
+  rw [hf] <;> rfl
 
 private theorem block_symmetric_with_faces {m : ℕ} (γ : Fin m → ℕ)
     (faces : Fintype (KoszulFaces (KoszulSupport γ))) (x y : KoszulBlock γ) :
     (∑ s ∈ @Finset.univ _ faces, inner ℂ ((hardyKoszulBlock γ x) s) (y s)) =
       ∑ s ∈ @Finset.univ _ faces, inner ℂ (x s) ((hardyKoszulBlock γ y) s) := by
-  have enum : faces = Pi.instFintype (α := KoszulSupport γ) (β := fun _ => Bool) := Subsingleton.elim _ _
-  rw [enum]
-  exact hardyKoszulBlock_symmetric γ x y
+  exact (koszul_face_inner_sum faces (hardyKoszulBlock γ x) y).trans
+    ((hardyKoszulBlock_symmetric γ x y).trans (koszul_face_inner_sum faces x (hardyKoszulBlock γ y)).symm)
 
 private theorem blockDirac_symmetric {m : ℕ} (x y : HardyKoszulHilbert m) :
     inner ℂ (hardyKoszulDirac m x) y = inner ℂ x (hardyKoszulDirac m y) := by

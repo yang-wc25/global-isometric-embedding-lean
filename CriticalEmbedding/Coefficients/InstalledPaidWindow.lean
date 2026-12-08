@@ -75,10 +75,12 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
 /-- The site colors embed in the paid code coordinates; the four
 additional coordinates carry no new sites. -/
 def paidSiteColor (s : RetainedSite n q) : Fin (colors n) :=
-  (upperSiteColor s).castLE (by dsimp [colors,codeDimension]; omega)
+  (upperSiteColor s).castLE (by dsimp [colors,codeDimension,oldDegree]; omega)
 
 theorem paidSiteColor_injective_on_colors (s t : RetainedSite n q) (h : paidSiteColor s = paidSiteColor t) :
-    upperSiteColor s = upperSiteColor t := Fin.ext (congrArg Fin.val h)
+    upperSiteColor s = upperSiteColor t := by
+  apply Fin.ext
+  exact congrArg (fun i : Fin (colors n) => i.val) h
 
 private theorem selected_supports_disjoint {J : Type*} [Fintype J] (K : J → Set M) (d : J → M → ℝ)
     (h : ∀ t : Finset J, (⋂ j ∈ t, tsupport (d j)) = ∅ ↔ (⋂ j ∈ t, K j) = ∅)

@@ -29,11 +29,16 @@ local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, X)
 local notation "IY" => 𝓘(ℝ, Y)
 
-variable (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {r : ℝ // 0 < r})
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2100) referenceJetFormSeminorm
+    {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] : SeminormedAddCommGroup (ChartForm D) :=
+  inferInstanceAs (SeminormedAddCommGroup (D →L[ℝ] (D →L[ℝ] ℝ)))
 
 /-- A raw physical stage has multiplier sσ. Its native contribution at
 every point of the same chart has multiplier σ. -/
-theorem nativeReferenceMap_installed_step (P Q V : M → Y) (σ : ℝ)
+theorem nativeReferenceMap_installed_step (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (P Q V : M → Y) (σ : ℝ)
     (step : Q = P + ((s : ℝ)*σ) • V) (a : ι) :
     nativeReferenceMap A c s Q a = nativeReferenceMap A c s P a +
       σ • (V ∘ ((A.nativeCharts c s a).symm : X → M)) := by
@@ -45,7 +50,8 @@ theorem nativeReferenceMap_installed_step (P Q V : M → Y) (σ : ℝ)
 
 /-- Exact signed position identity for the actually performed finite
 prefix. The scale and chart stay fixed even when stage slopes change. -/
-theorem nativeReferenceMap_installed_sum (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m : ℕ)
+theorem nativeReferenceMap_installed_sum (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m : ℕ)
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • V i) (a : ι) :
     nativeReferenceMap A c s (F m) a = nativeReferenceMap A c s (F 0) a +
       ∑ i ∈ Finset.range m, slope i • (V i ∘ ((A.nativeCharts c s a).symm : X → M)) := by
@@ -58,7 +64,8 @@ theorem nativeReferenceMap_installed_sum (F V : ℕ → M → Y) (slope : ℕ �
 
 /-- The uncentered reference array and the centered native graph differ
 by a constant target vector. Every positive derivative is identical. -/
-theorem nativeReferenceMap_eq_centered_jet (F : M → Y) (smooth : ContMDiff IM IY ∞ F)
+theorem nativeReferenceMap_eq_centered_jet (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (F : M → Y) (smooth : ContMDiff IM IY ∞ F)
     (a : ι) (z : X) (hz : z ∈ A.observationSet c s a) (j : ℕ) (hj : j ≠ 0) :
     iteratedFDeriv ℝ j (nativeReferenceMap A c s F a) z =
       iteratedFDeriv ℝ j (nativePosition (F ∘ ((A.chart a).symm : X → M)) (c a) s) z := by
@@ -76,7 +83,8 @@ theorem nativeReferenceMap_eq_centered_jet (F : M → Y) (smooth : ContMDiff IM 
 the finite sum is differentiated, only derivatives of the supplied actual
 displacements appear. Smoothness is used just for the raw graph and the
 stages before m. -/
-theorem nativeReferenceMap_installed_jet (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m : ℕ)
+theorem nativeReferenceMap_installed_jet (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m : ℕ)
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • V i)
     (raw : ContMDiff IM IY ∞ (F 0)) (smooth : ∀ i < m, ContMDiff IM IY ∞ (V i))
     (a : ι) (z : X) (hz : z ∈ A.observationSet c s a) (j : ℕ) :
@@ -104,7 +112,8 @@ theorem nativeReferenceMap_installed_jet (F V : ℕ → M → Y) (slope : ℕ �
 /-- A general weighted bound at the fixed installed chart, with order j
 of the first array charged at order j+1 of each displaced position. Prices
 may vary with the chart, the point and the derivative order. -/
-theorem installed_firstArray_jet_budget (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m : ℕ)
+theorem installed_firstArray_jet_budget (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m : ℕ)
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • V i)
     (raw : ContMDiff IM IY ∞ (F 0)) (smooth : ∀ i < m, ContMDiff IM IY ∞ (V i))
     (a : ι) (z : X) (hz : z ∈ A.observationSet c s a) (j : ℕ)
@@ -125,7 +134,8 @@ theorem installed_firstArray_jet_budget (F V : ℕ → M → Y) (slope : ℕ →
 /-- An absolute native raw chart bound drawn from the preselected graph.
 At width at most one its contribution to a positive first-array row is at
 most μh₀/2. This uses the original common scale and the actual raw table. -/
-theorem raw_firstArray_jet_share (F : M → Y) (raw : ContMDiff IM IY ∞ F)
+theorem raw_firstArray_jet_share (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (F : M → Y) (raw : ContMDiff IM IY ∞ F)
     (μ h : ℝ) (hμ : 0 < μ) (J : ℕ) (graph : NativeSourcePositiveJets A F μ h J s)
     (a : ι) (z : X) (hz : z ∈ A.observationSet c s a) (j : ℕ) (hj : 1 ≤ j) (hJ : j+1 ≤ J)
     (width : ℝ) (hw : 0 ≤ width) (hw1 : width ≤ 1) :
@@ -140,7 +150,8 @@ theorem raw_firstArray_jet_share (F : M → Y) (raw : ContMDiff IM IY ∞ F)
 /-- Prepay the first array of the attained terminal reference at the
 already selected largest block-zero width. Every subsequent repetition
 in the same block uses a smaller actual width and inherits the same budget. -/
-theorem installed_initial_firstArray_table_le (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m J : ℕ)
+theorem installed_initial_firstArray_table_le (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m J : ℕ)
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • V i)
     (raw : ContMDiff IM IY ∞ (F 0)) (smooth : ∀ i < m, ContMDiff IM IY ∞ (V i))
     (μ h₀ ε : ℝ) (hμ : 0 < μ) (hp : 0 < h₀) (hh1 : h₀ ≤ 1) (hε : 0 < ε)
@@ -168,7 +179,8 @@ theorem installed_initial_firstArray_table_le (F V : ℕ → M → Y) (slope : �
 
 /-- The unit bound when the whole first-array budget is assigned to the
 installed reference alone. -/
-theorem installed_initial_firstArray_table (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m J : ℕ)
+theorem installed_initial_firstArray_table (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m J : ℕ)
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • V i)
     (raw : ContMDiff IM IY ∞ (F 0)) (smooth : ∀ i < m, ContMDiff IM IY ∞ (V i))
     (μ h₀ ε : ℝ) (hμ : 0 < μ) (hp : 0 < h₀) (hh1 : h₀ ≤ 1) (hε : 0 < ε)
@@ -226,7 +238,8 @@ theorem referenceJetStageQuarter_sum (m : ℕ) (slope : ℕ → ℝ) :
 /-- The raw graph costs at most one quarter, since h₀ ≤ 1/2 and μ ≤ 1.
 An independent nonnegative budget funds the true installed stage terms.
 The target only has to dominate their combined shares. -/
-theorem installed_reference_firstBlock_allocated (blocks : ℕ → TransferBlock)
+theorem installed_reference_firstBlock_allocated (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (blocks : ℕ → TransferBlock)
     (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ r, 0 < analytic r)
     (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m : ℕ)
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • V i)
@@ -255,7 +268,8 @@ theorem installed_reference_firstBlock_allocated (blocks : ℕ → TransferBlock
 jet table and the stated finite primitive displacement prices pay the
 entire high first-array class of Fₘ. The same s and h₀ were chosen before
 these stages; no later high-norm threshold occurs at block zero. -/
-theorem installed_reference_firstBlock_coefficients (blocks : ℕ → TransferBlock)
+theorem installed_reference_firstBlock_coefficients (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (blocks : ℕ → TransferBlock)
     (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ r, 0 < analytic r)
     (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m : ℕ)
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • V i)
@@ -276,7 +290,8 @@ theorem installed_reference_firstBlock_coefficients (blocks : ℕ → TransferBl
 /-- Reserve one half for the smoothed displacement on block zero, including
 all repetitions. One quarter was paid by the raw graph and one quarter by
 the actual finite stage jets at the preselected scale and amplitude. -/
-theorem installed_reference_firstBlock_half (blocks : ℕ → TransferBlock)
+theorem installed_reference_firstBlock_half (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (blocks : ℕ → TransferBlock)
     (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ r, 0 < analytic r)
     (F V : ℕ → M → Y) (slope : ℕ → ℝ) (m : ℕ)
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • V i)
@@ -298,7 +313,8 @@ theorem installed_reference_firstBlock_half (blocks : ℕ → TransferBlock)
 the initial normalized metric/position state and all high first-array rows
 of its terminal reference. The actual Vᵢ pay the position coefficient price;
 their complete Gram errors pay the metric price. -/
-theorem RealizedSprayNativeClass.blockEntrance_and_referenceJets (hn : 7 ≤ n)
+theorem RealizedSprayNativeClass.blockEntrance_and_referenceJets (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (hn : 7 ≤ n)
     (blocks : ℕ → TransferBlock) (g g' : Reference.Draft.Metric n M) (analytic : ℕ → ℝ)
     (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ r, 0 < analytic r)
     (b : M → E (2*n+1)) (δ : ℝ) (f fRef uRef : M → E (2*n-1))
@@ -348,7 +364,8 @@ theorem RealizedSprayNativeClass.blockEntrance_and_referenceJets (hn : 7 ≤ n)
 /-- The same entrance with the half-budget needed for a later block-zero
 operation at nonzero accumulated displacement. The metric and placement
 estimates still refer to the identical finite history. -/
-theorem RealizedSprayNativeClass.blockEntrance_and_referenceJets_half (hn : 7 ≤ n)
+theorem RealizedSprayNativeClass.blockEntrance_and_referenceJets_half (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {r : ℝ // 0 < r}) (hn : 7 ≤ n)
     (blocks : ℕ → TransferBlock) (g g' : Reference.Draft.Metric n M) (analytic : ℕ → ℝ)
     (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ r, 0 < analytic r)
     (b : M → E (2*n+1)) (δ : ℝ) (f fRef uRef : M → E (2*n-1))

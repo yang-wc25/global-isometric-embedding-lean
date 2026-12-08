@@ -47,10 +47,13 @@ variable {V S N : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimen
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
 
+private abbrev normedAngularHom (U Z : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] := U →L[ℝ] Z
+
 /-- The linear map in the *entire* angular variable, on the reference
 stress fiber of the shape graph. -/
 def pulledAngularFamily (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ C : S →L[ℝ] N) :
-    StrongDual ℝ V →L[ℝ] StrongDual ℝ V →L[ℝ] C₀.ker :=
+    normedAngularHom (StrongDual ℝ V) (normedAngularHom (StrongDual ℝ V) C₀.ker) :=
   let pull := (ContinuousLinearMap.compL ℝ C₀.ker S ℝ).flip (rankQKernelGraph C₀ C)
   let sharp := (InnerProductSpace.toDual ℝ C₀.ker).symm.toContinuousLinearEquiv.toContinuousLinearMap
   ((ContinuousLinearMap.compL ℝ (StrongDual ℝ V) (StrongDual ℝ S) C₀.ker)
@@ -61,14 +64,22 @@ theorem pulledAngularFamily_apply (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ C 
   ext β
   rfl
 
+private theorem smooth_angular_operator {A U Z : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [FiniteDimensional ℝ U] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (f : A → U →L[ℝ] Z) (a : A) (eval : ∀ v, ContDiffAt ℝ ∞ (fun x => f x v) a) :
+    ContDiffAt ℝ ∞ f a := by
+  rw [← contDiffWithinAt_univ,contDiffWithinAt_clm_apply]
+  exact fun v => (eval v).contDiffWithinAt
+
 theorem pulledAngularFamily_smooth (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ C : S →L[ℝ] N)
     (hp : (rankQBlockA C₀ C).IsInvertible) : ContDiffAt ℝ ∞ (pulledAngularFamily j C₀) C := by
-  let sharp := (InnerProductSpace.toDual ℝ C₀.ker).symm.toContinuousLinearEquiv.toContinuousLinearMap
-  let M := (ContinuousLinearMap.compL ℝ C₀.ker S ℝ).flip
-  let T := ContinuousLinearMap.compL ℝ (StrongDual ℝ V) (StrongDual ℝ S) C₀.ker
-  have hg := (schur_graphs_smooth_at_pivot C₀ C hp).1
-  have h := (contDiffAt_const (c := sharp)).clm_comp (M.contDiff.contDiffAt.comp C hg)
-  exact (T.contDiff.contDiffAt.comp C h).clm_comp contDiffAt_const
+  apply smooth_angular_operator (U := StrongDual ℝ V) (Z := StrongDual ℝ V →L[ℝ] C₀.ker)
+  intro ξ
+  simp only [pulledAngularFamily_apply]
+  exact ContDiffAt.comp (f := fun B : S →L[ℝ] N => (B,ξ))
+    (g := fun p => shapeTrivializedPencil j C₀ p.1 p.2) C
+    (shapeTrivializedPencil_smooth j C₀ C hp ξ) (contDiffAt_id.prodMk contDiffAt_const)
 
 /-- Each true pencil is related to the pulled pencil by the same
 invertible Riesz pullback for *every* angle at this shape. -/
@@ -111,7 +122,8 @@ theorem exists_actual_stress_pullback (j : S ≃ₗ[ℝ] SymmetricSquare V) (C�
   ext k
   change ⟪pulledAngularFamily j C₀ C ξ β,k⟫_ℝ = ⟪pull (mixedStressRieszPencil j C ξ β),k⟫_ℝ
   rw [pulledAngularFamily_apply,shapeTrivializedPencil_read,hread]
-  exact InnerProductSpace.toDual_symm_apply.symm
+  exact (show ⟪mixedStressRieszPencil j C ξ β,G k⟫_ℝ = mixedStressCovector j ξ β (G k : S) from
+    InnerProductSpace.toDual_symm_apply).symm
 
 /-- The *actual* Schur normal on the nearby kernel/cokernel is onto both
 on the nominated slice and in the full angular variable. The shape and
@@ -133,8 +145,9 @@ theorem eventually_actual_shape_angular_transverse (j : S ≃ₗ[ℝ] SymmetricS
     intro ξ
     exact (pulledAngularFamily_apply j C₀ C₀ ξ).trans (shapeTrivializedPencil_self j C₀ ξ)
   let F := fun z : (S →L[ℝ] N) × StrongDual ℝ V => (A z.1 z.2,(A z.1).comp D)
-  have hs := (pulledAngularFamily_smooth j C₀ C₀ hi).continuousAt.comp
-    (continuous_fst.continuousAt (x := (C₀,u)))
+  have hs : ContinuousAt (fun z : (S →L[ℝ] N) × StrongDual ℝ V => A z.1) (C₀,u) :=
+    (ContDiffAt.comp (f := (Prod.fst : (S →L[ℝ] N) × StrongDual ℝ V → (S →L[ℝ] N)))
+      (g := A) (C₀,u) (pulledAngularFamily_smooth j C₀ C₀ hi) contDiffAt_fst).continuousAt
   have hc : ContinuousAt F (C₀,u) := (hs.clm_apply continuousAt_snd).prodMk (hs.clm_comp continuousAt_const)
   have hu := hc.eventually (isOpen_surjective_angular_normal_pair.mem_nhds (by simpa only [F,hbase] using hn))
   filter_upwards [hp,hu] with z hz hn'
