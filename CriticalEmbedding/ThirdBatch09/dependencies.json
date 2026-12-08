@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Fixed436 actually Built Homogeneity40s, Windows28s, FullRank23s and ShapeRows116s; its independent16 queries did not run. Next true failure is Unit645291e3 with a lexical error, two standard ChartForm instances and two extra intro binders. MeanSampling fixed41d native pending. Nineteen lexical sites handed to original owners (Unit46 now native, remaining source review). External Stress46 PASS7526578718 does not accept MTJ. Accepted22/30, exact Theorem1 and full closure unchanged OPEN.",
+  "proof_status": "MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED;22/30 unchanged. MeanSampling actual Built66s fixed2f4; new actual ancestors UniformSpectralSampling7 diagnostics and PhysicalSourceRowGeometry34 diagnostics. Unitb86 fixed2dd still205 type mismatch,13 queries not run. Source-only existing-file candidates under original owners, no duplicate gate. Finite inverse coherence/same Cartesian/shell candidates UNCOMPILED; exactTheorem1/unconditionalPrescribedMetricTarget/full lake/axioms OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2924,7 +2924,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Fixed436 actually Built Homogeneity40s, Windows28s, FullRank23s and ShapeRows116s; its independent16 queries did not run. Next true failure is Unit645291e3 with a lexical error, two standard ChartForm instances and two extra intro binders. MeanSampling fixed41d native pending. Nineteen lexical sites handed to original owners (Unit46 now native, remaining source review). External Stress46 PASS7526578718 does not accept MTJ. Accepted22/30, exact Theorem1 and full closure unchanged OPEN.",
+      "status": "44 canonical-source public names native UNVERIFIED;22/30 unchanged. MeanSampling Built66s. Unitb86 and new Uniform/Geometry actual failures are next; original source and mathematical premises unchanged by this documentation.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -7857,7 +7857,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Same original owned MaterialTargetJets file and three direct agents. Owner7514819876 explicitly requested the same-witness unit-floor extension, with old public heads projected unchanged; one new public declaration, no new Lean file. All44 await native acceptance; no unrelated expansion.",
         "current_public_exports": 44,
-        "native_status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Fixed436 actually Built Homogeneity40s, Windows28s, FullRank23s and ShapeRows116s; its independent16 queries did not run. Next true failure is Unit645291e3 with a lexical error, two standard ChartForm instances and two extra intro binders. MeanSampling fixed41d native pending. Nineteen lexical sites handed to original owners (Unit46 now native, remaining source review). External Stress46 PASS7526578718 does not accept MTJ. Accepted22/30, exact Theorem1 and full closure unchanged OPEN.",
+        "native_status": "MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED;22/30 unchanged. MeanSampling actual Built66s fixed2f4; new actual ancestors UniformSpectralSampling7 diagnostics and PhysicalSourceRowGeometry34 diagnostics. Unitb86 fixed2dd still205 type mismatch,13 queries not run. Source-only existing-file candidates under original owners, no duplicate gate. Finite inverse coherence/same Cartesian/shell candidates UNCOMPILED; exactTheorem1/unconditionalPrescribedMetricTarget/full lake/axioms OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -13564,6 +13564,556 @@
           },
           "previous_fields_are_historical": true,
           "latest_verified_update": {
+            "snapshot_ref": "2ef157e0bd236b93ac9d9a989dd0a5aab0dbf381",
+            "prior_owned_publication": "f0c3026d4b7a812ee392cf486ef3d431383ac7bc",
+            "ledger": {
+              "issue": 4,
+              "comment": 7525585518,
+              "max_lines": 6,
+              "archived_issues_not_read": [
+                1,
+                3
+              ],
+              "read_filter": "since"
+            },
+            "own": {
+              "blob": "08a9397477dda69379c085ce348055efaf26f198",
+              "imports": 15,
+              "exports": 44,
+              "accepted": 22,
+              "nodes": 30,
+              "status": "UNVERIFIED",
+              "native_gate": "No duplicate MTJ gate while actual ancestors still have pending repairs."
+            },
+            "verified_receipts": [
+              {
+                "request": 7526628131,
+                "result": 7526814769,
+                "ref": "41d46dc93c69d8e75119ccb0465a160950c36e55",
+                "archive": "11d1183de6995e45f6bd139fa8a6412fba8698c9",
+                "run": "runs/20261208-181942-c7526628131",
+                "status": "FAIL",
+                "lake_seconds": 359.18,
+                "lake_exit": 1,
+                "total_seconds": 418.34,
+                "queries_requested": 16,
+                "queries_executed": 0,
+                "actual_built": [
+                  "PhysicalFeedbackReferenceJets46s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7526829822,
+                "result": 7526900722,
+                "ref": "39f5469ca45cdb0fde2b23d0c1aec2d8f99df7d5",
+                "archive": "2c676264a8e816d0b119655a11e6ef949cbd4b3a",
+                "run": "runs/20261208-182731-c7526829822",
+                "status": "FAIL",
+                "lake_seconds": 101.63,
+                "lake_exit": 1,
+                "total_seconds": 141.13,
+                "queries_requested": 10,
+                "queries_executed": 0,
+                "actual_built": [
+                  "CoupledFundedInertia36s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7526878531,
+                "result": 7527116721,
+                "ref": "6085d5031f2c7db82c46f8e56462dcf240b4b6df",
+                "archive": "6e67535d03aaacd3defe61b885e4d771941cd0d4",
+                "run": "runs/20261208-182933-c7526878531",
+                "status": "FAIL",
+                "lake_seconds": 32.9,
+                "lake_exit": 1,
+                "total_seconds": 450.03,
+                "queries_requested": 14,
+                "queries_executed": 0,
+                "actual_built": [
+                  "PhysicalSamplingParameterChoice8.2s",
+                  "PhysicalShapeRowInverse27s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7526980070,
+                "result": 7527031342,
+                "ref": "78f7281331b15693cb6aee441d0506b1eece3c41",
+                "archive": "fd99ad7f8813e8434e57c126c9d8f83556006a84",
+                "run": "runs/20261208-183254-c7526980070",
+                "status": "FAIL",
+                "lake_seconds": 39.54,
+                "lake_exit": 1,
+                "total_seconds": 78.15,
+                "queries_requested": 21,
+                "queries_executed": 0,
+                "actual_built": [
+                  "CoupledFundedInertia20s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7527230383,
+                "result": 7527426233,
+                "ref": "2dd6989163e1a5398fb4acf986390962c1197a46",
+                "archive": "ca35ad54b2f220287085df676053e97208759aea",
+                "run": "runs/20261208-184423-c7527230383",
+                "status": "FAIL",
+                "lake_seconds": 27.36,
+                "lake_exit": 1,
+                "total_seconds": 192.5,
+                "queries_requested": 13,
+                "queries_executed": 0,
+                "actual_built": [],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7527148212,
+                "result": 7527540439,
+                "ref": "2f4dd470bfda355adb547d81560439d8cafaf74a",
+                "archive": "9306d2f6f9039bfda4b84eb03c0057743953264c",
+                "run": "runs/20261208-184423-c7527148212",
+                "status": "FAIL",
+                "lake_seconds": 377.73,
+                "lake_exit": 1,
+                "total_seconds": 429.16,
+                "queries_requested": 23,
+                "queries_executed": 0,
+                "actual_built": [
+                  "TerminalReferenceJets37s",
+                  "PhysicalDefinitePlanes40s",
+                  "PhysicalFeedbackReferenceJets53s",
+                  "MeanSamplingAssembly66s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7527273706,
+                "result": 7527520404,
+                "ref": "1279a9f9cf98d9d0e284a5b0f73aded0bbd8ff41",
+                "archive": "bdefe4fd254cdc77d985567db31cec151f8d4cc0",
+                "run": "runs/20261208-184423-c7527273706",
+                "status": "FAIL; M/E Ran only",
+                "lake_seconds": 343.32,
+                "lake_exit": 1,
+                "total_seconds": 387.9,
+                "queries_requested": 13,
+                "queries_executed": 0,
+                "actual_built": [
+                  "NativeNormalEnergySeed43s",
+                  "AmbientOrdinaryPhase25s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7527447562,
+                "result": 7527640180,
+                "ref": "2ef157e0bd236b93ac9d9a989dd0a5aab0dbf381",
+                "archive": "12361ae32a98fcfcccf206b9c914f511d80478d4",
+                "run": "runs/20261208-184838-c7527447562",
+                "status": "FAIL; M/E Ran only",
+                "lake_seconds": 241.21,
+                "lake_exit": 1,
+                "total_seconds": 376.85,
+                "queries_requested": 9,
+                "queries_executed": 0,
+                "actual_built": [],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              }
+            ],
+            "pending": [],
+            "current_source": {
+              "Unit": {
+                "blob": "b86ba01dda7ad3a688e55251242be217851c5b75",
+                "ref": "2dd6989163e1a5398fb4acf986390962c1197a46",
+                "previous_blob": "4853bff10c03f9ea158e0ce079c86eb0debdccd1",
+                "previous_native": "6085 actual sole error205 type mismatch",
+                "repair": "Expand the same packet's carrier,C,mixed,xi,G,original principal and packet LC; neg_smul/one_smul normalize the same real component. Same public heads, prices, positions and witnesses.",
+                "status": "2dd native FAIL sole205 type mismatch; original fixed packet principal/LC/normal-envelope conversion under review; not pending and no duplicate gate.",
+                "current_candidate": "UNCOMPILED local eR/eI using original Riesz inverse and explicit +/-1 scalar, posEq, principal/LC equations, then exact original reprice packet. README only; no foreign write.",
+                "candidate_replaces": "Only b86 lines205-208 after original refine204; all public heads and three prices untouched.",
+                "independent_source_review": true,
+                "retired_candidate": "b86 explicit-envelope candidate is archived only; source dc94 now9054c99b79a26cac68daa614f774e7e6e6103846 already contains original-owner explicit realRead/imagRead/positions proof, current native pending."
+              },
+              "MeanSampling": {
+                "blob": "bc8bd9c4fd20e4465de8a36dbf8e6da479dae2a3",
+                "ref": "2f4dd470bfda355adb547d81560439d8cafaf74a",
+                "previous_blob": "3167cfaff2baa5dc633192f016b7687913a10950",
+                "previous_native": "78f sole201 simp made no progress; four41d diagnoses cleared",
+                "repair": "Use actual finite order < infinity via WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top k), then differentiableAt_iteratedFDeriv.hasFDerivAt on the same regular field/domain.",
+                "status": "actual Built66s in fixed2f4; no independent23-query run because ancestors failed; old201 candidate retired."
+              },
+              "lexical": {
+                "reviewed_sites": 19,
+                "adopted_sites": 19,
+                "Unit": {
+                  "count": 5,
+                  "ref": "6085d5031f2c7db82c46f8e56462dcf240b4b6df"
+                },
+                "Mixed": {
+                  "count": 4,
+                  "blob": "afe0d61ebc487751ebc30765853d23fe0f5611d7"
+                },
+                "Forcing": {
+                  "count": 8,
+                  "blob": "b724c2c1d0bd6c0a2de14981063d29438873a4c9"
+                },
+                "Spatial": {
+                  "count": 2,
+                  "blob": "3c3a00e14e9cecd019a2cc321762694da5cf79eb"
+                },
+                "change": "|* -> | * only for these sites; old candidates retired; source adoption does not imply native PASS"
+              },
+              "additional_seed_lexical": {
+                "blob": "e9c694f377d091bba1316a5a95dbf3085c30eb97",
+                "count": 9,
+                "independent_review": "all nine sites retain the same public heads, actual label/wavelength/seed/determinant and full_velocity_jets fees",
+                "status": "source adopted, UNVERIFIED"
+              },
+              "Sampling": {
+                "blob": "1428705052a83306c36761e4550ed015dd4e2f01",
+                "native": "actual Built8.2s6085; known complete MTJ import chain"
+              },
+              "ShapeInverse": {
+                "blob": "239a7d036f0313bf9d286e2a78be4f71ff54163a",
+                "native": "actual Built27s6085; necessity for MTJ not inferred from this multi-target log"
+              }
+            },
+            "actual_import_chains": [
+              [
+                "Endpoint.MaterialTargetJets",
+                "Convergence.PhysicalForcingSourceJets",
+                "Convergence.PhysicalMixedWeightAssembly",
+                "Convergence.PhysicalFeedbackWindows"
+              ],
+              [
+                "Endpoint.MaterialTargetJets",
+                "Convergence.PhysicalForcingSourceJets",
+                "Convergence.PhysicalMixedWeightAssembly",
+                "Convergence.PhysicalIntegerUnitPrices",
+                "Convergence.PhysicalIntegerHomogeneity"
+              ],
+              [
+                "Endpoint.MaterialTargetJets",
+                "Endpoint.SpatialMaterialRows",
+                "Endpoint.AngularGaussianSourceRows",
+                "Endpoint.UniformSpectralSampling",
+                "Endpoint.MeanSamplingAssembly"
+              ],
+              [
+                "Endpoint.MaterialTargetJets",
+                "Convergence.PhysicalNormalMeanSourcePrices",
+                "Convergence.PhysicalSpatialQuarticAssembly",
+                "Convergence.PhysicalNormalMeanJets",
+                "Convergence.PhysicalPricedQuarticChain",
+                "Convergence.PhysicalPricedGridInputs",
+                "Convergence.PhysicalReturnedVelocityTables",
+                "Convergence.PhysicalPrepaidGridStages",
+                "Convergence.PhysicalSamplingParameterChoice"
+              ]
+            ],
+            "finite_curl_coherence": {
+              "status": "UNCOMPILED exact candidate in existing README; no new file or public accepted node",
+              "candidate": "originalCurlInverse_cutoff_eq",
+              "source": "PhysicalHermiteTransport blob0048ff7f9a2b3e59489094899483acbd820775cf",
+              "dependencies": [
+                "originalCurlInverse_spec",
+                "physicalRowCurl_cut",
+                "Mathlib LinearMap.injOn_iff_surjOn",
+                "MvPolynomial.mem_restrictTotalDegree",
+                "existing finite-dimensional restrictTotalDegree instance"
+              ],
+              "same_original_operator": true,
+              "no_extra_nonempty_or_finite_dimensional_hypothesis": true
+            },
+            "same_cartesian_reuse": {
+              "source": "1279a9f9cf98d9d0e284a5b0f73aded0bbd8ff41",
+              "blob": "e46996b4f4a4f6ccb52b718235b688e0d5102afa",
+              "unchanged_original_curl_gap_and_pure_draw_block": true,
+              "new": "physical_schwartz_hermite_weighted_squares",
+              "meaning": "One original physical Cartesian Hilbert basis B; for every Schwartz f and J, oscillator iterate g has exactly weighted coefficients and HasSum equal to its physical L2 squared norm.",
+              "onMode": "MeasureTheory.Lp.ext ((sOriginal _).trans (bOriginal alpha).symm)",
+              "finite_truncation": "tensorHermiteMode_span_totalDegree and map_sum/map_smul feed the same original curl and same physical point",
+              "not_closed": [
+                "same physical forcing Schwartz identity",
+                "total-order shell preservation and uniform cutoff estimates",
+                "Schwartz synthesis/parameter seminorm prices",
+                "negative integer-word conjugation",
+                "physical scale/chirp/Jacobian transport",
+                "same frozen negative-branch magnitude fee"
+              ],
+              "shell_candidate": "UNCOMPILED same-S lower-test orthogonality using original low-cut inverse and existing shiftedNumber symmetry; exact original inverse remains unchanged; vacuum handled by all k<d."
+            },
+            "same_negative_branch": {
+              "existing_reuse": [
+                "NewBatch06.exists_uniform_physical_signed_spectral_bounds",
+                "Installation.UniformMargins.finiteWindowReserve"
+              ],
+              "boundary": "Only the bound for the same actually supplied physical pair/H may be used. Public Gaussian and ratio equalities alone do not fix the negative magnitude.",
+              "minimal_source_handoff": "Preserve the negative-branch reading beside NativeMeasuredSmoothedShape39f:11596 ratios for the same shader; carry it through the same paid j .choose at15840. No re-election.",
+              "radial": "NativeShapeStressCoordinates39f:2974-2982 already proves same Gram scales by alpha; original radial alpha>=1 is already paid, but the reading equality still must be exposed."
+            },
+            "no_false_transfer": [
+              "Actual module Built inside a failed request is not an independent query PASS.",
+              "Ran and Replayed are not new compilation results.",
+              "Fixed3858 Stress46 standard-three-axiom PASS is retained only for its two targets.",
+              "No claim that FourPoint or new Stress physical election is an MTJ ancestor without a full import path.",
+              "Exact theorem signature, unconditional producer and final full build remain OPEN.",
+              "Fixed1279 has true NormalEnergy43s/Ambient25s Built, even though fixed2dd recorded them only Replayed; each claim is attached to its actual receipt."
+            ],
+            "accepted_counts_changed": false,
+            "exact_mainline": "OPEN",
+            "new_actual_mtj_failures": {
+              "UniformSpectralSampling": {
+                "blob": "254aac166084cbdfb93daa6d5a999f153c1bc60e",
+                "diagnostics": 7,
+                "actual_first": "57:22 unexpected token infinity inside scoped ENNReal type notation",
+                "candidate": "line18 open scoped BigOperators Topology ENNReal ContDiff NNReal",
+                "status": "UNCOMPILED; original owner only",
+                "retired_candidate": "dc94 source5a0bb2487a651b7bbe665c42dfc78cc020adf8ee opens ENNReal; old one-line patch retired, awaiting native."
+              },
+              "PhysicalSourceRowGeometry": {
+                "blob": "eb55d9136368baf9a8b3cc4655966094e6dc7774",
+                "diagnostics": 34,
+                "groups": {
+                  "parser": 1,
+                  "ChartedSpace": 28,
+                  "symm": 2,
+                  "whnf115": 1,
+                  "choose294": 1,
+                  "universe353": 1
+                },
+                "candidate": [
+                  "Quote same lambda-zero identifier at five sites",
+                  "Explicit E n model in existing two section instances",
+                  "Restrict private local weighted helper to Type0, matching actual four targets"
+                ],
+                "status": "UNCOMPILED;115 timeout remains untested",
+                "chain": [
+                  "Endpoint.MaterialTargetJets",
+                  "Convergence.PhysicalForcingSourceJets",
+                  "Convergence.PhysicalQuarticFeedbackOrders",
+                  "Convergence.PhysicalSourceRowGeometry"
+                ],
+                "independent_source_review": true,
+                "retired_candidate": "dc94 sourcebfab18fca47e11caf011fcba697b39547747516d quotes the five original lambda names, moves explicit En/Manifold declarations before shorthand, Type0 helper, and types original scale scalar; old three-part patch retired, awaiting native."
+              }
+            },
+            "radial_later_source": {
+              "ref": "2ef157e0bd236b93ac9d9a989dd0a5aab0dbf381",
+              "status": "Original direct reuse agent has reviewed the new row-price propagation; same radial R/E row/inverse prices now present, final two spatial-budget SitewisePrimaryReturn caller remains. Static only; M/E native Ran due ancestor failures."
+            },
+            "cross_team_primitive_boundary": {
+              "comment": 7527619931,
+              "owner": "TB01 / original Correction8/D",
+              "status": "Reported and archived by original team; root has not independently verified the full counterexample.",
+              "scope": "Finite slice primitive transportPair A is not yet a continuous Schwartz supplier. This update's cutoff-coherence/shell candidates concern originalCurlInverse Y only and do not promote A to an infinite inverse.",
+              "reported_repair": "same original Y; next-layer physical orthogonal minimal compatible primitive, pending proof",
+              "fatal_main_theorem_counterexample": false
+            },
+            "publication_guard_ref": "dc94ee98a6cac677a65dea3c91e9b8c9cf10b7a1"
+          },
+          "verified_update_4aa": {
+            "snapshot_ref": "4aa3b6e2644bc5228ef8319d9e6adbf73e1f0df6",
+            "ledger": {
+              "issue": 4,
+              "comment": 7525585518,
+              "max_lines": 6,
+              "archived_issues_not_read": [
+                1,
+                3
+              ],
+              "read_filter": "since",
+              "owner_blob": "2eebb5dbacdec4cde36a57e765a02bd1113db40d",
+              "coordination_blob": "31c945f9c34917668185f2ce603f9100878131c0"
+            },
+            "own": {
+              "blob": "08a9397477dda69379c085ce348055efaf26f198",
+              "imports": 15,
+              "exports": 44,
+              "accepted": 22,
+              "nodes": 30,
+              "status": "UNVERIFIED",
+              "native_gate": "none pending; two known failed ancestors must change"
+            },
+            "new_native": [
+              {
+                "request": 7525240399,
+                "result": 7525766618,
+                "ref": "28f8f594e8620ee981f98a4d23332f7a840ad371",
+                "archive": "02573bb24f28cb4f59444a200b04f45d86b543c3",
+                "run": "runs/20261208-173858-c7525240399",
+                "status": "PASS fixed Stress only",
+                "lake_seconds": 429.57,
+                "lake_exit": 0,
+                "query_seconds": 7.51,
+                "query_exit": 0,
+                "total_seconds": 478.41,
+                "names": 45,
+                "types_unabridged": 29,
+                "types_abbreviated": 16,
+                "ellipsis_marks": 80
+              },
+              {
+                "request": 7524872924,
+                "result": 7525204100,
+                "ref": "1c626cbf034b5479b62ba095f44046a0e7391ef3",
+                "archive": "c80a0e3a935632337ed6f311d4314cf9bb3d6e71",
+                "run": "runs/20261208-171711-c7524872924",
+                "status": "FAIL",
+                "lake_seconds": 557.5,
+                "lake_exit": 1,
+                "total_seconds": 587.44,
+                "failed_modules": 17,
+                "queries_requested": 21,
+                "queries_executed": 0
+              },
+              {
+                "request": 7525472308,
+                "result": 7525743047,
+                "ref": "c24e286fb7a644739a65e4e4f9814c9ebae2528f",
+                "archive": "3fe6eaf807e4f4c9eac193aab833c9eb10ffa708",
+                "run": "runs/20261208-173739-c7525472308",
+                "status": "FAIL; MTJ Ran",
+                "lake_seconds": 451.22,
+                "lake_exit": 1,
+                "total_seconds": 505.74,
+                "failed_modules": 15,
+                "queries_requested": 25,
+                "queries_executed": 0
+              },
+              {
+                "request": 7525284713,
+                "result": 7525828314,
+                "ref": "1d83324622a311f3dcac43dac6019a26dfb16c60",
+                "archive": "48376f164df108912bdbfcc47dac70014fef9dbf",
+                "run": "runs/20261208-174559-c7525284713",
+                "status": "FAIL",
+                "lake_seconds": 141.92,
+                "lake_exit": 1,
+                "total_seconds": 197.48,
+                "queries_requested": 16,
+                "queries_executed": 0,
+                "actual_built": [
+                  "PhysicalIntegerFeedback49s",
+                  "PhysicalShapeSpectralTime58s"
+                ]
+              },
+              {
+                "request": 7525284114,
+                "result": 7525548383,
+                "ref": "1d83324622a311f3dcac43dac6019a26dfb16c60",
+                "archive": "be0033da979d4eead29957f53a8301ad3a21437b",
+                "run": "runs/20261208-173739-c7525284114",
+                "status": "FAIL",
+                "lake_seconds": 41.34,
+                "lake_exit": 1,
+                "total_seconds": 66.11,
+                "queries_requested": 14,
+                "queries_executed": 0,
+                "actual_built": [
+                  "MovingHostCoverage",
+                  "PencilDimensionAssembly"
+                ]
+              },
+              {
+                "request": 7525726335,
+                "result": 7525800986,
+                "ref": "ab15a7d7e8cbfc24459efe7bf46d40c901266df6",
+                "archive": "14f49c9938843ec1c881d76e6d2a67abd64f669c",
+                "run": "runs/20261208-174708-c7525726335",
+                "status": "FAIL",
+                "lake_seconds": 37.09,
+                "lake_exit": 1,
+                "total_seconds": 64.91,
+                "queries_requested": 14,
+                "queries_executed": 0,
+                "actual_built": [
+                  "SignedHighNode30s"
+                ],
+                "failed": [
+                  "CubicGoodSheetOpen",
+                  "FiniteStageBudgetAssembly"
+                ]
+              },
+              {
+                "request": 7525358106,
+                "result": 7525651498,
+                "ref": "4b49532c6846aaa924b8dd63c35bbeb5ee8a9e32",
+                "archive": "74ade084ac05185a19afddb731917486b9eedd09",
+                "run": "runs/20261208-173739-c7525358106",
+                "status": "FAIL old ShapeRows",
+                "lake_seconds": 213.12,
+                "lake_exit": 1,
+                "total_seconds": 300.66,
+                "queries_requested": 2,
+                "queries_executed": 0
+              }
+            ],
+            "actual_mtj_blockers": [
+              {
+                "module": "PhysicalFeedbackWindows",
+                "blob": "b49eb3ce51ceb8848e4da4a273200f16ec066459",
+                "chain": [
+                  "PhysicalForcingSourceJets",
+                  "PhysicalMixedWeightAssembly",
+                  "PhysicalFeedbackWindows"
+                ],
+                "candidate_chars": 18872,
+                "candidate_split_lines": 354,
+                "status": "UNCOMPILED existing README generator; foreign path not edited"
+              },
+              {
+                "module": "PhysicalIntegerHomogeneity",
+                "blob": "fef2e758dcfe03f3435db3558c38aad5eab7d6a2",
+                "chain": [
+                  "PhysicalForcingSourceJets",
+                  "PhysicalMixedWeightAssembly",
+                  "PhysicalIntegerUnitPrices",
+                  "PhysicalIntegerHomogeneity"
+                ],
+                "candidate_chars": 25973,
+                "candidate_split_lines": 484,
+                "status": "UNCOMPILED existing README generator; foreign path not edited"
+              }
+            ],
+            "source_adopted_4aa": {
+              "M": "482a429d6de9043ac0033148acf606b0afa4f1c5",
+              "E": "9c55464a032ce053ad469d4f59499d0e357124ab",
+              "shape_rows": "290bce4684db6e44bfb674a27b745416e9d4ef52",
+              "retired": [
+                "radial slot and four masks",
+                "radial 160-line observer proposal",
+                "separate radial mass transport",
+                "old ShapeRows concrete-instance patch"
+              ],
+              "native_status": "UNVERIFIED source; do not equate presence with final physical consumer"
+            },
+            "independent_audit": true,
+            "full_raw_read_by_root": true,
+            "accepted_counts_changed": false,
+            "exact_mainline": "OPEN"
+          },
+          "verified_update_f0": {
             "snapshot_ref": "41d46dc93c69d8e75119ccb0465a160950c36e55",
             "ledger": {
               "issue": 4,
@@ -13878,187 +14428,6 @@
               "norm_source": "PhysicalIntegerFeedback canonical standard dual/form instances; no new mathematical assumptions",
               "third_direct_N_binder_untouched": true
             }
-          },
-          "verified_update_4aa": {
-            "snapshot_ref": "4aa3b6e2644bc5228ef8319d9e6adbf73e1f0df6",
-            "ledger": {
-              "issue": 4,
-              "comment": 7525585518,
-              "max_lines": 6,
-              "archived_issues_not_read": [
-                1,
-                3
-              ],
-              "read_filter": "since",
-              "owner_blob": "2eebb5dbacdec4cde36a57e765a02bd1113db40d",
-              "coordination_blob": "31c945f9c34917668185f2ce603f9100878131c0"
-            },
-            "own": {
-              "blob": "08a9397477dda69379c085ce348055efaf26f198",
-              "imports": 15,
-              "exports": 44,
-              "accepted": 22,
-              "nodes": 30,
-              "status": "UNVERIFIED",
-              "native_gate": "none pending; two known failed ancestors must change"
-            },
-            "new_native": [
-              {
-                "request": 7525240399,
-                "result": 7525766618,
-                "ref": "28f8f594e8620ee981f98a4d23332f7a840ad371",
-                "archive": "02573bb24f28cb4f59444a200b04f45d86b543c3",
-                "run": "runs/20261208-173858-c7525240399",
-                "status": "PASS fixed Stress only",
-                "lake_seconds": 429.57,
-                "lake_exit": 0,
-                "query_seconds": 7.51,
-                "query_exit": 0,
-                "total_seconds": 478.41,
-                "names": 45,
-                "types_unabridged": 29,
-                "types_abbreviated": 16,
-                "ellipsis_marks": 80
-              },
-              {
-                "request": 7524872924,
-                "result": 7525204100,
-                "ref": "1c626cbf034b5479b62ba095f44046a0e7391ef3",
-                "archive": "c80a0e3a935632337ed6f311d4314cf9bb3d6e71",
-                "run": "runs/20261208-171711-c7524872924",
-                "status": "FAIL",
-                "lake_seconds": 557.5,
-                "lake_exit": 1,
-                "total_seconds": 587.44,
-                "failed_modules": 17,
-                "queries_requested": 21,
-                "queries_executed": 0
-              },
-              {
-                "request": 7525472308,
-                "result": 7525743047,
-                "ref": "c24e286fb7a644739a65e4e4f9814c9ebae2528f",
-                "archive": "3fe6eaf807e4f4c9eac193aab833c9eb10ffa708",
-                "run": "runs/20261208-173739-c7525472308",
-                "status": "FAIL; MTJ Ran",
-                "lake_seconds": 451.22,
-                "lake_exit": 1,
-                "total_seconds": 505.74,
-                "failed_modules": 15,
-                "queries_requested": 25,
-                "queries_executed": 0
-              },
-              {
-                "request": 7525284713,
-                "result": 7525828314,
-                "ref": "1d83324622a311f3dcac43dac6019a26dfb16c60",
-                "archive": "48376f164df108912bdbfcc47dac70014fef9dbf",
-                "run": "runs/20261208-174559-c7525284713",
-                "status": "FAIL",
-                "lake_seconds": 141.92,
-                "lake_exit": 1,
-                "total_seconds": 197.48,
-                "queries_requested": 16,
-                "queries_executed": 0,
-                "actual_built": [
-                  "PhysicalIntegerFeedback49s",
-                  "PhysicalShapeSpectralTime58s"
-                ]
-              },
-              {
-                "request": 7525284114,
-                "result": 7525548383,
-                "ref": "1d83324622a311f3dcac43dac6019a26dfb16c60",
-                "archive": "be0033da979d4eead29957f53a8301ad3a21437b",
-                "run": "runs/20261208-173739-c7525284114",
-                "status": "FAIL",
-                "lake_seconds": 41.34,
-                "lake_exit": 1,
-                "total_seconds": 66.11,
-                "queries_requested": 14,
-                "queries_executed": 0,
-                "actual_built": [
-                  "MovingHostCoverage",
-                  "PencilDimensionAssembly"
-                ]
-              },
-              {
-                "request": 7525726335,
-                "result": 7525800986,
-                "ref": "ab15a7d7e8cbfc24459efe7bf46d40c901266df6",
-                "archive": "14f49c9938843ec1c881d76e6d2a67abd64f669c",
-                "run": "runs/20261208-174708-c7525726335",
-                "status": "FAIL",
-                "lake_seconds": 37.09,
-                "lake_exit": 1,
-                "total_seconds": 64.91,
-                "queries_requested": 14,
-                "queries_executed": 0,
-                "actual_built": [
-                  "SignedHighNode30s"
-                ],
-                "failed": [
-                  "CubicGoodSheetOpen",
-                  "FiniteStageBudgetAssembly"
-                ]
-              },
-              {
-                "request": 7525358106,
-                "result": 7525651498,
-                "ref": "4b49532c6846aaa924b8dd63c35bbeb5ee8a9e32",
-                "archive": "74ade084ac05185a19afddb731917486b9eedd09",
-                "run": "runs/20261208-173739-c7525358106",
-                "status": "FAIL old ShapeRows",
-                "lake_seconds": 213.12,
-                "lake_exit": 1,
-                "total_seconds": 300.66,
-                "queries_requested": 2,
-                "queries_executed": 0
-              }
-            ],
-            "actual_mtj_blockers": [
-              {
-                "module": "PhysicalFeedbackWindows",
-                "blob": "b49eb3ce51ceb8848e4da4a273200f16ec066459",
-                "chain": [
-                  "PhysicalForcingSourceJets",
-                  "PhysicalMixedWeightAssembly",
-                  "PhysicalFeedbackWindows"
-                ],
-                "candidate_chars": 18872,
-                "candidate_split_lines": 354,
-                "status": "UNCOMPILED existing README generator; foreign path not edited"
-              },
-              {
-                "module": "PhysicalIntegerHomogeneity",
-                "blob": "fef2e758dcfe03f3435db3558c38aad5eab7d6a2",
-                "chain": [
-                  "PhysicalForcingSourceJets",
-                  "PhysicalMixedWeightAssembly",
-                  "PhysicalIntegerUnitPrices",
-                  "PhysicalIntegerHomogeneity"
-                ],
-                "candidate_chars": 25973,
-                "candidate_split_lines": 484,
-                "status": "UNCOMPILED existing README generator; foreign path not edited"
-              }
-            ],
-            "source_adopted_4aa": {
-              "M": "482a429d6de9043ac0033148acf606b0afa4f1c5",
-              "E": "9c55464a032ce053ad469d4f59499d0e357124ab",
-              "shape_rows": "290bce4684db6e44bfb674a27b745416e9d4ef52",
-              "retired": [
-                "radial slot and four masks",
-                "radial 160-line observer proposal",
-                "separate radial mass transport",
-                "old ShapeRows concrete-instance patch"
-              ],
-              "native_status": "UNVERIFIED source; do not equate presence with final physical consumer"
-            },
-            "independent_audit": true,
-            "full_raw_read_by_root": true,
-            "accepted_counts_changed": false,
-            "exact_mainline": "OPEN"
           }
         }
       }

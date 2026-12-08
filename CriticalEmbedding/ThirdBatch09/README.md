@@ -14479,3 +14479,449 @@ to prove E₀.width x≤16*w. The conditional angular payment still requires
 
 This caller work is UNCOMPILED. The exact Theorem1, unconditional PrescribedMetricTarget,
 whole-repository lake build and final standard-axiom verification remain OPEN.
+
+## Phase 2.7 — retired diagnostics, original inverse coherence, and same Cartesian forcing
+
+This is a source and native-evidence snapshot at main
+`2ef157e0bd236b93ac9d9a989dd0a5aab0dbf381`. The preceding Phase 2.6 pending statuses are historical.
+MTJ remains the unchanged blob `08a9397477dda69379c085ce348055efaf26f198`,
+with 15 imports and 44 public names; its native acceptance is **UNVERIFIED**.
+The accepted count remains **22/30**. No foreign file, new file, runtime,
+query stub, branch or additional team is introduced by this update.
+
+### Actual native results and the next fixed source
+
+The root fetched each complete receipt and raw log below. The entries headed
+“Built” are actual module compilation rows. None of these failed requests ran
+its independent type/axiom query stage.
+
+| Fixed ref / request → result | lake seconds / exit | Total seconds | Queries executed / requested | Actual useful result |
+|---|---:|---:|---:|---|
+| 41d46dc9 / [7526628131](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526628131) → [7526814769](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526814769) | 359.18 / 1 | 418.34 | 0 / 16 | PhysicalFeedbackReferenceJets Built 46s |
+| 39f5469c / [7526829822](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526829822) → [7526900722](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526900722) | 101.63 / 1 | 141.13 | 0 / 10 | CoupledFundedInertia Built 36s; Election only Ran |
+| 6085d503 / [7526878531](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526878531) → [7527116721](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527116721) | 32.90 / 1 | 450.03 | 0 / 14 | SamplingParameterChoice Built 8.2s; ShapeRowInverse Built 27s |
+| 78f72813 / [7526980070](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526980070) → [7527031342](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527031342) | 39.54 / 1 | 78.15 | 0 / 21 | CoupledFundedInertia Built 20s; Mean has only line201 simp-no-progress |
+
+The already verified 436 result retains the four genuine Built ancestors:
+FullRank 23s, Windows 28s, Homogeneity 40s, ShapeRows 116s. MTJ only Ran there.
+The fixed 3858 Stress46 PASS retains its independent standard-three-axiom
+scope; it does not accept MTJ or later Election declarations.
+
+The Unit five-diagnostic candidate is retired. Source 6085 adopted those repairs;
+its blob `4853bff10c03f9ea158e0ce079c86eb0debdccd1` then had only line205's
+type mismatch. The 2dd blob `b86ba01dda7ad3a688e55251242be217851c5b75`
+changes only that proof: it unfolds the same carrier, C, mixed, ξ, G,
+integerReturnPrincipal and integerPacketLC and normalizes the negative real
+component with neg_smul/one_smul. The reprice call, actual packet, three prices
+and every public signature are unchanged. Its own request
+[7527230383](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527230383)
+has four targets and **13** queries. It returned FAIL7527426233: lake27.36s/1,
+total192.5s, zero queries executed and no Built row. Unitb86 still reports
+line205's type mismatch; the same packet's target normalization remains open.
+NormalEnergy/Ambient only Replayed; CoupledMasterRank also failed and remains
+with its original D/B05 repair owners.
+
+Mean's four fixed-41d diagnoses were source-repaired in 78f. Its
+`3167cfaff2baa5dc633192f016b7687913a10950` compiled far enough to report only
+line201 `simp made no progress`. The 2f4 blob
+`bc8bd9c4fd20e4465de8a36dbf8e6da479dae2a3` replaces that branch by the
+actual finite-order proof
+`WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top k)`, followed by
+`differentiableAt_iteratedFDeriv.hasFDerivAt` for the original regular field.
+Request [7527148212](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527148212)
+has seven targets and 23 queries. It returned FAIL7527540439: lake377.73s/1,
+total429.16s, zero independent queries. **MeanSampling actually Built66s**;
+TerminalReferenceJets Built37s, PhysicalDefinitePlanes Built40s and
+PhysicalFeedbackReferenceJets Built53s. SpatialMaterialRows only Ran.
+The other four requested names appear only in the command, without their own
+compilation result. This fixed ref still has old Unit4853; its failure does not
+invalidate the actual Mean Built row. The old Mean201 candidate is retired.
+
+All nineteen previously reviewed `|*` lexer sites are now source-adopted:
+five Unit sites at6085 and fourteen at2f4 (Mixed four, Forcing eight, Spatial two).
+The latter three full files were independently compared: exactly insertion of
+the separating space, no other change. Their current blobs are respectively
+`afe0d61ebc487751ebc30765853d23fe0f5611d7`,
+`b724c2c1d0bd6c0a2de14981063d29438873a4c9`,
+`3c3a00e14e9cecd019a2cc321762694da5cf79eb`.
+The old nineteen-site candidates are retired. Another nine same-kind sites in
+PhysicalForcingSeedBudget `e9c694f377d091bba1316a5a95dbf3085c30eb97` were
+separately reviewed; their actual label, wavelength, seed, determinant and
+full_velocity_jets prices remain the original ones. Source adoption is not PASS.
+
+SamplingParameterChoice is a verified MTJ ancestor through:
+MTJ → PhysicalNormalMeanSourcePrices → PhysicalSpatialQuarticAssembly →
+PhysicalNormalMeanJets → PhysicalPricedQuarticChain → PhysicalPricedGridInputs →
+PhysicalReturnedVelocityTables → PhysicalPrepaidGridStages → SamplingParameterChoice.
+The source repair `1428705052a83306c36761e4550ed015dd4e2f01` now has
+the actual Built8.2s row. ShapeRowInverse also Built27s, but this log alone
+does not establish its necessity for MTJ. FourPoint and new Stress physical
+election necessity are likewise not inferred from multi-target failures.
+
+
+### New real ancestor diagnostics: exact existing-file candidates
+
+The complete 2f4 raw log exposes two further true MTJ ancestors. The root
+and the assigned original direct agents inspected the actual diagnostics
+and fixed blobs; latest2ef still contains those same blobs.
+
+UniformSpectralSampling `254aac166084cbdfb93daa6d5a999f153c1bc60e` has seven
+diagnostics. Four are the `ℝ≥0∞` type notation at57/88/132/287; the other
+three are the resulting Top-on-NNReal and error-recovery goals at132/129/126.
+The existing ENNReal.toReal_pos and ofReal_lt_iff_lt_toReal calls have the
+correct pinned argument order. At18 the one-line candidate is:
+
+```lean
+open scoped BigOperators Topology ENNReal ContDiff NNReal
+```
+
+PhysicalSourceRowGeometry `eb55d9136368baf9a8b3cc4655966094e6dc7774` is
+reached by MTJ:11 → PhysicalForcingSourceJets:3 →
+PhysicalQuarticFeedbackOrders:1. Its34 diagnostics comprise one lambda
+parser error, 28 missing ChartedSpace instances, two e.symm failures,
+one whnf timeout at115, one choose failure at294, and an independent
+local-universe mismatch at353. The narrow candidates are:
+
+- Quote the same `λ₀` identifier at72/73/81/93/96. No wavelength is changed.
+- At101 spell the existing chart and manifold model explicitly as E n.
+  This matches the actual BufferedScalarAtlas and direct supplier
+  PhysicalFeedbackReferenceJets24–25 / PhysicalCarrierGeometry27–32.
+  The old shorthand did not elaborate; no compiled old implicit signature
+  is asserted to be identical.
+- At346 restrict the *local* weighted helper's T from Type* to Type. Its
+  actual frame, strength, column and bilinear-form targets all lie in Type0.
+  No public theorem's codomain is restricted by this local helper edit.
+
+The error at115 is still recorded as an unresolved native timeout; it is
+not declared fixed merely because surrounding instance failures are addressed.
+The actual choose supplier at294 already returns the same positive cap
+and later universal width/state estimate; no extra compactness or width
+assumption is required.
+
+The following in-memory transformation is provided for the original owners.
+It creates no staging file, preserves all other characters, and is guarded
+against stale source. It is **UNCOMPILED** and has not been written to either
+foreign Lean path.
+
+```javascript
+function fixUniform(source) {
+  const before = "open scoped BigOperators Topology ContDiff NNReal";
+  if (source.split(before).length !== 2) throw new Error("Uniform source changed");
+  return source.replace(before, "open scoped BigOperators Topology ENNReal ContDiff NNReal");
+}
+function fixSourceGeometry(source) {
+  const chart = "[ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]";
+  const helper = "have weighted {T : Type*}";
+  if (source.split("λ₀").length !== 6 || source.includes("«λ₀»") ||
+      source.split(chart).length !== 2 || source.split(helper).length !== 2)
+    throw new Error("Geometry source changed");
+  return source.replaceAll("λ₀", "«λ₀»")
+    .replace(chart, "[ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]")
+    .replace(helper, "have weighted {T : Type}");
+}
+```
+
+
+### Unit205: normalize the two actual envelopes before repricing
+
+Fixed2dd's b86 source still fails at205. The root read the entire281-line
+type comparison. The original three price expressions and the carrier
+coincide. The real envelope's normal coefficient is `(-1 : real) • q` on
+the target side and `-q` on the producer side; that same envelope occurs in
+both final modulated real/imaginary positions. Principal and LC are the
+same functions, but still displayed opaquely in the expected type.
+
+**UNCOMPILED original-owner candidate:** retain204 `refine ⟨?_⟩` and replace
+only205–208 by the following local proof. It proves equality before modulation
+using the original duals, original inverse, original H/B/frame/strength,
+then explicitly aligns principal/LC and returns the original packet with the
+same three paid projections. It introduces no alternate state or price.
+
+```lean
+  let cR (y : Eu n) : StrongDual ℝ (Eu n) :=
+    (1 / 2 : ℝ) • Function.invFun (mixed y) ((T.2 y).comp (B y).ker.subtypeL)
+  let cI (y : Eu n) : StrongDual ℝ (Eu n) :=
+    (-1 / 2 : ℝ) • Function.invFun (mixed y) ((T.1 y).comp (B y).ker.subtypeL)
+  let blend (y : Eu n) (v : Eu n) (q : StrongDual ℝ S) :=
+    freeGramRightInverse (fderiv ℝ G y) ((μ*w) • v) +
+      frame y (strength y ((InnerProductSpace.toDual ℝ (Eu k)).symm
+        (metricRowCoefficient (H y) (B y) q)))
+  let rawR (y : Eu n) := blend y (C.1 y)
+    (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • T.1 y)
+  let rawI (y : Eu n) := blend y (C.2 y)
+    (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • T.2 y)
+  have eR (y : Eu n) : env.1 y = rawR y := by
+    have ci : (InnerProductSpace.toDual ℝ (Eu n)) (C.2 y) = cI y :=
+      (InnerProductSpace.toDual ℝ (Eu n)).apply_symm_apply (cI y)
+    exact congrArg (fun q : StrongDual ℝ S ↦ blend y (C.1 y) (q - (1 / 2 : ℝ) • T.1 y))
+      ((congrArg (fun t : StrongDual ℝ (Eu n) ↦ (-1 : ℝ) • mixedStressCovector j (ξ y) t) ci).trans
+        (neg_one_smul ℝ (mixedStressCovector j (ξ y) (cI y))))
+  have eI (y : Eu n) : env.2 y = rawI y := by
+    have cr : (InnerProductSpace.toDual ℝ (Eu n)) (C.1 y) = cR y :=
+      (InnerProductSpace.toDual ℝ (Eu n)).apply_symm_apply (cR y)
+    exact congrArg (fun q : StrongDual ℝ S ↦ blend y (C.2 y) (q - (1 / 2 : ℝ) • T.2 y))
+      ((congrArg (fun t : StrongDual ℝ (Eu n) ↦ (1 : ℝ) • mixedStressCovector j (ξ y) t) cr).trans
+        (one_smul ℝ (mixedStressCovector j (ξ y) (cR y))))
+  have posEq : pos = integerModulatedPositions carrier rawR rawI := by
+    change integerModulatedPositions carrier env.1 env.2 = _
+    rw [funext eR, funext eI]
+  have pEq : integerReturnPrincipal j T = fun a b y : Eu n ↦
+      let q := j.symm (symmetricSquareProduct (Eu n) a b)
+      ((T.1 y q : ℝ) : ℂ) + Complex.I * ((T.2 y q : ℝ) : ℂ) := rfl
+  have lcEq : integerPacketLC Fstar e C.1 C.2 = fun a b y : Eu n ↦
+      let jac := fderiv ℝ G y
+      let christ := (jac.adjoint.comp jac).inverse (jac.adjoint (fderiv ℝ (fderiv ℝ G) y a b))
+      let read := fun V : Eu n → Eu n ↦
+        inner ℝ (fderiv ℝ V y a) b + inner ℝ (fderiv ℝ V y b) a - 2 * inner ℝ christ (V y)
+      ((read C.1 : ℝ) : ℂ) + Complex.I * ((read C.2 : ℝ) : ℂ) := by
+    funext a b y
+    exact integerPacketLC_apply Fstar e C.1 C.2 a b y
+  rw [posEq, pEq, lcEq]
+  exact repricePlacedIntegerMode packet paid.1 paid.2.1 paid.2.2
+```
+
+The Riesz identities are existing apply_symm_apply; the LC equality uses
+the existing integerPacketLC_apply whose proof is rfl. Its supplier is the
+original IntegerModeAssembly258–266. The original independent auditor also checked both envelopes and the principal/LC
+against their actual producers; final let normalization still needs Lean.
+This candidate does not count as a
+successful build and does not justify re-running the unchanged b86 failure.
+The actual owner must adopt a changed source before a further gate.
+
+### Same original curl inverse under a larger cutoff — exact candidate
+
+**UNCOMPILED; for the original PhysicalHermiteTransport owner to adopt in
+that existing module.** This adds no accepted node and does not write its file.
+In namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport, the following
+candidate consumes the existing degree-preserving original operator, its exact
+right-inverse theorem, and Mathlib's finite-dimensional injective/surjective
+equivalence. The original inverse depends on the cutoff's pole list, so the
+equality is proved, not asserted by definitional reduction.
+
+```lean
+theorem originalCurlInverse_cutoff_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {d D : ℕ} (hd : d ≤ D) (m : ℝ) (hm : 0 < m) (U : Matrix ι (Fin 2) ℂ)
+    (gram : (twoColumnGram U).PosDef)
+    (avoid : ∀ a ≤ D + Fintype.card ι, ∀ b ≤ D + Fintype.card ι,
+      ((a : ℝ) + 1) * spectralPlus (gramCross U) (gramDet U) +
+        ((b : ℝ) + 1) * spectralMinus (gramCross U) (gramDet U) ≠ 0)
+    (f : MvPolynomial ι ℂ) (hf : f ∈ MvPolynomial.restrictTotalDegree ι ℂ d) :
+    originalCurlInverse D m U f = originalCurlInverse d m U f := by
+  let cutD := MvPolynomial.restrictTotalDegree ι ℂ D
+  let T := physicalRowCurl m U
+  have specD := originalCurlInverse_spec D m hm U gram avoid
+  have small := originalCurlInverse_spec d m hm U gram
+    (fun a ha b hb ↦ avoid a (ha.trans (Nat.add_le_add_right hd _))
+      b (hb.trans (Nat.add_le_add_right hd _))) f hf
+  have hfD : f ∈ cutD :=
+    (MvPolynomial.mem_restrictTotalDegree ι D f).2
+      (((MvPolynomial.mem_restrictTotalDegree ι d f).1 hf).trans hd)
+  have hsD : originalCurlInverse d m U f ∈ cutD :=
+    (MvPolynomial.mem_restrictTotalDegree ι D _).2
+      (((MvPolynomial.mem_restrictTotalDegree ι d _).1 small.1).trans hd)
+  have onto : Set.SurjOn T cutD cutD := by
+    intro y hy
+    exact ⟨originalCurlInverse D m U y, (specD y hy).1, (specD y hy).2⟩
+  have unique : Set.InjOn T cutD :=
+    (LinearMap.injOn_iff_surjOn (p := cutD) (f := T) (physicalRowCurl_cut m hm.le U D)).2 onto
+  exact unique (specD f hfD).1 hsD ((specD f hfD).2.trans small.2.symm)
+```
+
+The pinned Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` supplies
+LinearMap.injOn_iff_surjOn in LinearAlgebra/FiniteDimensional/Basic and the
+finite-dimensional restrictTotalDegree instance in RingTheory/MvPolynomial/Basic.
+The same d-cut solution belongs to the D-cut, and both original inverses have
+the same image under physicalRowCurl. Finite-dimensional surjectivity of that
+same restricted map makes it injective. No additional Nonempty assumption,
+new inverse, finite-dimensional hypothesis or degree weakening is introduced.
+
+### Original Cartesian coefficients feed the same finite inverse
+
+Fixed1279 adds physical_schwartz_hermite_weighted_squares in
+NativeSmoothedShapeElection (blob
+`e46996b4f4a4f6ccb52b718235b688e0d5102afa`, source33026–33245).
+The original finite curl gap and pure_draw_curl_l2 block is unchanged from39f.
+The new public statement chooses one physical Cartesian Hilbert basis B and,
+for every actual Schwartz f and natural J, a Schwartz g whose original
+coefficients equal `(1+sum alpha)^J` times f's coefficients. Its HasSum is
+the actual `norm (g.toLp 2 volume)^2`; internally g is the J-fold shifted
+oscillator applied to f.
+
+The basis B and the polynomial synthesis S separately expose the same
+`Z = sqrt ((sqrt (2*pi))^n)`, Lebesgue measure, Cartesian point x,
+tensorHermiteMode and `exp(-norm x^2/4)`. Therefore the local bridge is
+`MeasureTheory.Lp.ext ((sOriginal _).trans (bOriginal alpha).symm)`.
+It does not require a new supplier asserting that independently chosen
+objects coincide. In the same actual marked-point scope, with Acut a finite
+set of original multiindices and inA its total-degree bound, the consumer is:
+
+```lean
+  obtain ⟨B,bOriginal,weighted⟩ := physical_schwartz_hermite_weighted_squares (n:=n)
+  obtain ⟨S,sOriginal,solve⟩ := P.pure_draw_curl_l2 j z hz t positive selected
+  have onMode (α : Fin n → ℕ) : S (tensorHermiteMode α) = B α :=
+    MeasureTheory.Lp.ext ((sOriginal _).trans (bOriginal α).symm)
+  let c := fun α : Fin n → ℕ ↦ B.repr (f.toLp 2 volume) α
+  let poly : MvPolynomial (Fin n) ℂ := ∑ α ∈ Acut, c α • tensorHermiteMode α
+  have hdeg : poly ∈ MvPolynomial.restrictTotalDegree (Fin n) ℂ D₀ := by
+    rw [←tensorHermiteMode_span_totalDegree]
+    exact Submodule.sum_mem _ fun α hα ↦ Submodule.smul_mem _ _
+      (Submodule.subset_span ⟨α,inA α hα,rfl⟩)
+  have synth : S poly = ∑ α ∈ Acut, c α • B α := by
+    simp only [poly,map_sum,map_smul,onMode]
+  have paid := solve D₀ m₀ hm poly ((MvPolynomial.mem_restrictTotalDegree _ _ _).mp hdeg)
+  obtain ⟨g,coeff,energy⟩ := weighted f J
+```
+
+This is a finite consumer candidate, **UNCOMPILED**, retaining the original
+P/j/z/t, actual U, positive m and selected spectral gap. It does not prove
+that an arbitrary external source is already this Schwartz f. For bounds
+independent of a truncation, use each total-order shell d and
+`d+n+1 <= (n+1)*(d+1)`; the whole-ball D-squared estimate alone is not
+uniform. The Cartesian shell invariance, infinite synthesis, parameter
+seminorm prices, actual physical scale/chirp/Jacobian and negative-word
+conjugation remain separate obligations. The two spectral occupation
+numbers cannot be identified with Cartesian alpha's components without proof.
+
+The new two-target/13-query request
+[7527273706](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527273706)
+returned [FAIL7527520404](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527520404):
+lake343.32s/1, total387.9s, no independent query executed. Its complete raw
+contains genuine NativeNormalEnergySeed Built43s and AmbientOrdinaryPhase
+Built25s, whereas M/E only Ran. The later2ef two-target/9-query request
+[7527447562](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527447562)
+returned [FAIL7527640180](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527640180):
+lake241.21s/1, total376.85s, no Built rows and zero independent queries;
+M/E again only Ran. Both complete raw logs and receipts were fetched and
+checked by the root. These are confirmed failures, not pending requests,
+and they do not verify the new weighted-Schwartz or radial statements.
+
+
+### Same Cartesian total-order shell: finite orthogonality candidate
+
+A single total-order shell can be handled without identifying the rotated
+spectral occupations with Cartesian coordinates. Retain the same B/S,
+sOriginal, onMode and synth from the finite consumer above. Here fD is
+that same finite sum with `degA : forall alpha in Acut, sum alpha = d`;
+hF is its already-proved membership in restrictTotalDegree d. U/m₀/hm/gram/avoid
+are the original marked inverse inputs and its d-cut nonresonance, not new
+mathematical suppliers.
+
+The first local proof derives low-order orthogonality from the actual
+Cartesian basis. The second uses the original lower-cut inverse and the
+existing symmetric number operator to preserve it. Both are
+**UNCOMPILED**; the result of the fragment is full.1 and keepLow.
+
+```lean
+  have lowInput (k : ℕ) (hk : k < d) (q : MvPolynomial (Fin n) ℂ)
+      (hq : q ∈ restrictTotalDegree (Fin n) ℂ k) : inner ℂ (S q) (S fD) = 0 := by
+    rw [← tensorHermiteMode_span_totalDegree] at hq
+    induction hq using Submodule.span_induction with
+    | mem p hp =>
+      obtain ⟨α,ha,rfl⟩ := hp
+      change (∑ i, α i) ≤ k at ha
+      rw [onMode, synth, inner_sum]
+      apply Finset.sum_eq_zero
+      intro β hβ
+      have ne : α ≠ β := by
+        intro he
+        subst β
+        exact (Nat.ne_of_lt (lt_of_le_of_lt ha hk)) (degA α hβ)
+      rw [inner_smul_right, (orthonormal_iff_ite.mp B.orthonormal) α β, if_neg ne, mul_zero]
+    | zero => rw [map_zero, inner_zero_left]
+    | add p q _ _ hp hq => rw [map_add, inner_add_left, hp, hq, add_zero]
+    | smul a p _ hp => rw [map_smul, inner_smul_left, hp, mul_zero]
+  obtain ⟨S₀,_,rep₀,symmetric⟩ := physical_hermite_number_symmetric (n:=n)
+  have sameS : S₀ = S := LinearMap.ext (fun p ↦
+    MeasureTheory.Lp.ext ((rep₀ p).trans (sOriginal p).symm))
+  rw [sameS] at symmetric
+  let out := originalCurlInverse d m₀ U fD
+  have full := originalCurlInverse_spec d m₀ hm U gram avoid fD hF
+  have solved : physicalRowCurl m₀ U out = fD := full.2
+  have nonzero : Complex.I * (m₀ : ℂ) ≠ 0 :=
+    mul_ne_zero Complex.I_ne_zero (Complex.ofReal_ne_zero.mpr hm.ne')
+  have keepLow (k : ℕ) (hk : k < d) (q : MvPolynomial (Fin n) ℂ)
+      (hq : q ∈ restrictTotalDegree (Fin n) ℂ k) : inner ℂ (S q) (S out) = 0 := by
+    let lo := originalCurlInverse k m₀ U q
+    have cap := Nat.add_le_add_right hk.le (Fintype.card (Fin n))
+    have low := originalCurlInverse_spec k m₀ hm U gram
+      (fun i hi j hj ↦ avoid i (hi.trans cap) j (hj.trans cap)) q hq
+    have qEq : physicalRowCurl m₀ U lo = q := low.2
+    have u0 : inner ℂ (S lo) (S (physicalRowCurl m₀ U out)) = 0 := by
+      rw [solved]
+      exact lowInput k hk lo low.1
+    rw [physicalRowCurl_shiftedNumber _ hm.le, map_smul, inner_smul_right] at u0
+    have z0 := (mul_eq_zero.mp u0).resolve_left nonzero
+    rw [← qEq, physicalRowCurl_shiftedNumber _ hm.le, map_smul, inner_smul_left,
+      symmetric _ (twoColumnOperator_isHermitian U) lo out, z0, mul_zero]
+```
+
+For every k<d, the original lower-cut solution lo is still in that lower
+cut and its curl equals q. Original forcing orthogonality, number symmetry,
+and the nonzero scalar i*m₀ therefore force the output to be orthogonal to
+the same lower test. The original upper cutoff bound full.1 excludes
+higher Cartesian levels. Testing all k<d preserves the d=0 vacuum case;
+no subtraction d-1 is silently used at zero. This finite statement still
+does not provide the infinite Schwartz sum, its parameter estimates or
+the actual physical right-hand-side identification.
+
+### Keep the negative spectral magnitude attached to the same field
+
+Existing NewBatch06.exists_uniform_physical_signed_spectral_bounds accepts
+the actual U,V,H and returns a common positive magnitude floor on their same
+parameter ball and compact mark interval. For more general compact mark
+fibers, Installation.UniformMargins.finiteWindowReserve already supports
+finite menus and empty guards/fibers. Neither API permits substituting a
+bound from a different existentially chosen physical chart.
+
+At fixed39f NativeMeasuredSmoothedShape11596–11600, the original
+haar_gaussian_field_and_ratio_at_scale proves the same shader's ratio identity
+by unfolding and rewriting the original metric equality. Its same negative
+branch reading can be preserved beside that identity and carried through
+the same paid j choose at15840 into P.original. The public Gaussian/ratio
+identities currently exposed do not by themselves determine the negative
+magnitude; no such equality is assumed here.
+
+The original radial construction already proves
+`twoColumnGram Z' = alpha • twoColumnGram Z`
+(NativeShapeStressCoordinates2974–2982) and already pays `1 <= alpha`.
+Exposing the same reading's scaling would retain the original positive
+floor without buying a new inverse-alpha cost. This is a narrow handoff
+to the original constructor owner, not a new choice or a claim that its
+caller has been connected.
+
+Strict Theorem1, unconditional PrescribedMetricTarget, complete lake build
+and final standard-axiom-only verification remain **OPEN**. The original
+three direct agents continue on actual unresolved dependencies.
+
+A later original-team report [TB01/7527619931](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/4#issuecomment-7527619931)
+identifies growth of the existing finite slice primitive under complex projection
+and proposes a physical orthogonal minimal primitive. The full counterexample
+has not been independently rechecked by this root. It is not recorded as a fatal
+counterexample to Theorem1. This update's cutoff coherence and shell fragments
+refer to the original curl component Y only; they do not assert a continuous
+Schwartz extension of the separate transportPair primitive A. Its original
+Correction8/D owners retain the repair.
+
+### Publication-time source guard: dc94 repairs already adopted
+
+The final main guard advanced to `dc94ee98a6cac677a65dea3c91e9b8c9cf10b7a1`.
+No owned path or coordination rule changed. The original owner has now
+adopted fixes for all three true ancestors above. **Their candidate code is
+retained as a historical reviewed alternative, not an active patch to apply.**
+
+- UniformSpectralSampling is now `5a0bb2487a651b7bbe665c42dfc78cc020adf8ee`:
+  the existing scope line opens ENNReal; an end-of-file blank line also changed.
+- PhysicalSourceRowGeometry is now `bfab18fca47e11caf011fcba697b39547747516d`:
+  all five lambda identifiers are quoted; the same explicit E n chart/manifold
+  declarations precede the local X shorthand; the local weighted helper uses
+  Type0; the original inverse scale is explicitly typed as real.
+- Unit is now `9054c99b79a26cac68daa614f774e7e6e6103846`: the original owner
+  proves realRead and imagRead before changing the two positions. The proof
+  keeps the same original packet and three paid prices. The old b86 candidate
+  above is retired; do not apply it over this new source.
+
+The root read the complete commit patches. These are **source-adopted**,
+not native PASS. The same commit also changes the three other endpoint
+failures and adds a positive-frequency Schwartz curl construction in Election;
+the original three direct agents are now inspecting those new implementations.
+Their untested status is not replaced by the earlier unrelated Built rows.
