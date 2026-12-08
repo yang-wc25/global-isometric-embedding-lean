@@ -1,0 +1,34 @@
+$ lake build CriticalEmbedding.Reference.C1Approximation
+[exit=0 duration=6.76s]
+⚠ [2839/2839] Built CriticalEmbedding.Reference.C1Approximation (4.1s)
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Const` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Topology.ContinuousMap.CompactlySupported` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean:42:12: `ext` did not consume the patterns `v`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+Build completed successfully (2839 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.45s]
+@CriticalEmbedding.Reference.exists_smooth_c1_approximation_supported_in_open : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace ℝ F] [CompleteSpace F] (f : E → F),
+  ContDiff ℝ 1 f →
+    HasCompactSupport f →
+      ∀ {U : Set E},
+        IsOpen U →
+          tsupport f ⊆ U →
+            ∀ {ε : ℝ},
+              0 < ε →
+                ∃ u,
+                  ContDiff ℝ (↑⊤) u ∧
+                    HasCompactSupport u ∧
+                      tsupport u ⊆ U ∧ (∀ (x : E), ‖u x - f x‖ < ε) ∧ ∀ (x : E), ‖fderiv ℝ u x - fderiv ℝ f x‖ < ε
+'CriticalEmbedding.Reference.exists_smooth_c1_approximation_supported_in_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
