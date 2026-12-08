@@ -7466,3 +7466,91 @@ theorem stabilized_relative_zero_index_of_residual_coordinates (n : ℕ) :
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper CriticalEmbedding.NewBatch10
+open scoped ContDiff
+
+/-- At a transverse zero in a residual coordinate chart, the coordinate derivative
+calibrates the full column index relative to a frame fixed before the section. -/
+theorem exists_local_stabilized_residual_zero_index_coordinates {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hunit : ∀ x, ‖N x‖ = 1)
+    (horiz : ∀ x, (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x) (m₀ : M) :
+    let X := PreEu n
+    let E := PreEu (2*n)
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let Z := PreEu (2*(n+1))
+    let I := 𝓘(ℝ,X)
+    let hor := fun v : E ↦ WithLp.toLp 2 (v,(0:ℝ))
+    let W := fun x ↦ (normalSpace (I := I) i x).comap
+      (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+    ∃ U : Set M, IsOpen U ∧ m₀ ∈ U ∧
+      ∃ (J : M → X →L[ℝ] G) (Q : M → G →L[ℝ] X),
+        ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ J U ∧ ContMDiffOn I 𝓘(ℝ,G →L[ℝ] X) ∞ Q U ∧
+        (∀ x ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W x, (∀ v, J x v = (e v : G)) ∧
+          ∀ w : W x, Q x (w : G) = e.symm w) ∧
+        ∀ (b : Module.Basis (Fin (n+1)) ℝ (X × ℝ)) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+          (A C : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] Z),
+          (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) →
+          (∀ H h t, C H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) →
+          ∀ x ∈ U,
+            let κ := extChartAt I x
+            let di := fderiv ℝ (i ∘ κ.symm) (κ x)
+            ∃ E₀ : Y ≃ₗ[ℝ] G,
+              (∀ (v h : X) (t : ℝ), E₀ (v,WithLp.toLp 2 (h,t)) =
+                hor (di v) + J x h + t • N x) ∧
+              ∀ S : M → G, ContMDiffOn I 𝓘(ℝ,G) ∞ S U → (∀ y ∈ U, S y ∈ W y) →
+                let q := fun y ↦ Q y (S y)
+                ContMDiffOn I 𝓘(ℝ,X) ∞ q U ∧ (∀ y ∈ U, q y = 0 ↔ S y = 0) ∧
+                (S x = 0 →
+                  let DS := fderiv ℝ (S ∘ κ.symm) (κ x)
+                  let dq := fderiv ℝ (q ∘ κ.symm) (κ x)
+                  DS.toLinearMap.range = W x →
+                    ∃ B : X ≃L[ℝ] X, B.toContinuousLinearMap = (Q x).comp DS ∧
+                      HasFDerivAt (q ∘ κ.symm) B.toContinuousLinearMap (κ x) ∧
+                      ∀ F : Y ≃ₗ[ℝ] G,
+                        (∀ (v h : X) (t : ℝ), F (v,WithLp.toLp 2 (h,t)) =
+                          hor (di v) + DS h + t • N x) →
+                        (E₀.symm.toLinearMap.comp F.toLinearMap).det = dq.toLinearMap.det ∧
+                        relativeZeroIndex b (A F) (C F) = relativeZeroIndex b (A E₀) (C E₀) *
+                          (SignType.sign dq.toLinearMap.det : ℤ)) := by
+  intro X E Y G Z I hor W
+  obtain ⟨U,hU,hm₀,J,Q,hJ,hQ,hIso,hspec⟩ :=
+    exists_local_stabilized_residual_section_coordinates i hi hinj N hN hunit horiz m₀
+  refine ⟨U,hU,hm₀,J,Q,hJ,hQ,hIso,?_⟩
+  intro b c A C hA hC x hx κ di
+  obtain ⟨e,heJ,heQ⟩ := hIso x hx
+  have hself : κ.symm (κ x) = x := κ.left_inv (mem_extChartAt_source x)
+  have htrue : normalSpace (I := I) i x = di.toLinearMap.rangeᗮ := by
+    have h := normalSpace_eq_fixed_chart_range_orthogonal i x (κ x)
+      (mem_extChartAt_target x) (hi.mdifferentiable (by simp) (κ.symm (κ x)))
+    change normalSpace (I := I) i (κ.symm (κ x)) = di.toLinearMap.rangeᗮ at h
+    simpa only [hself] using h
+  have hNs : (N x).fst ∈ di.toLinearMap.rangeᗮ := by
+    rw [← htrue]
+    exact horiz x
+  have hpoint := stabilized_relative_zero_index_of_residual_coordinates n b c A C hA hC di (N x) hNs
+  dsimp only at hpoint
+  rw [← htrue] at hpoint
+  obtain ⟨E₀,hE₀,hcmp⟩ := hpoint (J x) (Q x) e heJ heQ
+  refine ⟨E₀,hE₀,?_⟩
+  intro S hS hmem q
+  obtain ⟨hqs,hqz,hdq⟩ := hspec S hS hmem
+  refine ⟨hqs,hqz,?_⟩
+  intro hz DS dq hr
+  obtain ⟨B,hBL,hFD⟩ := hdq x hx hz hr
+  refine ⟨B,hBL,hFD,?_⟩
+  intro F hF
+  have heq : dq = (Q x).comp DS := hFD.fderiv.trans hBL
+  rw [heq]
+  exact hcmp DS hr.le F hF
+
+end CriticalEmbedding.Stress
+end
