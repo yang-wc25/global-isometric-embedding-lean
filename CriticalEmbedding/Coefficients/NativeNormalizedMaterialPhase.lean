@@ -98,7 +98,8 @@ theorem original_material_phase_graph (P F : X → Cols) (s : X → ℂ) (x₀ :
   let b : Fin 2 → Fin 2 → ℝ := fun i => Pi.single i 1
   have smP (i : Fin 2) := smooth.mono fun x h => smooth_recentered_table P s h.1 h.2.2 i
   have smF (i : Fin 2) := smooth.mono fun x h => smooth_recentered_table F s h.2.1 h.2.2 i
-  have zero : phaseCompatibilityMatrix (A x₀) (B x₀) 0 1=0 := by simpa only [center.1] using (rfl : (0 : Matrix (Fin 2) (Fin 2) ℂ) 0 1=0)
+  have zero : phaseCompatibilityMatrix (A x₀) (B x₀) 0 1=0 :=
+    congrArg (fun T : Matrix (Fin 2) (Fin 2) ℂ => T 0 1) center.1
   obtain ⟨a,H,ha,regular,graph⟩ := exists_nearby_physical_root_spectrum
     (fun x => realImaginaryTable (A x)) (fun x => realImaginaryTable (B x)) b x₀ smP smF
     (by simpa only [b,realImaginaryTable_columns] using zero)
@@ -119,10 +120,13 @@ theorem original_material_phase_graph (P F : X → Cols) (s : X → ℂ) (x₀ :
     smoothC.self_of_nhds.continuousAt.eventually (isOpen_ne.mem_nhds centerC)
   have smoothRows : ∀ᶠ x in 𝓝 x₀,ContDiffAt ℝ ∞ θ x ∧ ContDiffAt ℝ ∞ U x ∧ ContDiffAt ℝ ∞ V x := by
     filter_upwards [regular,smooth,smoothC,nonzero] with x hw hs hC hne
-    have st : ContDiffAt ℝ ∞ θ x := (hs.2.2.add hw.1).div hC hne
+    have st : ContDiffAt ℝ ∞ θ x := by
+      change ContDiffAt ℝ ∞ (fun y => (s y+a y)/c y) x
+      simpa only [div_eq_mul_inv] using (hs.2.2.add hw.1).mul (hC.inv hne)
     exact ⟨st,smooth_right_chart P θ hs.1 st,smooth_right_chart F θ hs.2.1 st⟩
+  have centerNorm : ‖θ x₀‖<1 := by rwa [θ₀]
   have radius : ∀ᶠ x in 𝓝 x₀,‖θ x‖<1 :=
-    smoothRows.self_of_nhds.1.continuousAt.norm.eventually (Iio_mem_nhds (θ₀.symm ▸ small))
+    smoothRows.self_of_nhds.1.continuousAt.norm.eventually (Iio_mem_nhds centerNorm)
   have interpolates : ∀ᶠ x in 𝓝 x₀,(H x).transpose=H x ∧ H x*U x=V x ∧
       (phaseImaginaryWeight (H x)).PosDef := by
     filter_upwards [regular,nonzero] with x hw hne

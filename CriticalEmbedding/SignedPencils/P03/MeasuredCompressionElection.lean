@@ -26,7 +26,8 @@ variable {ι P W E : Type*} [Fintype ι]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def measuredTableReading (i : ι) (j : Fin 2) : (ι → Fin 2 → E) →L[ℝ] E :=
-  (ContinuousLinearMap.proj j).comp (ContinuousLinearMap.proj i)
+  (ContinuousLinearMap.proj j : (Fin 2 → E) →L[ℝ] E).comp
+    (ContinuousLinearMap.proj i : (ι → Fin 2 → E) →L[ℝ] (Fin 2 → E))
 
 def measuredFirstRows (row : ι → W →L[ℝ] ℝ) :
     (ι → Fin 2 → E) →L[ℝ] (W →L[ℝ] E) :=
@@ -51,13 +52,25 @@ theorem measuredCompressionAndVelocity_surjective (row : ι → W →L[ℝ] ℝ)
     Function.Surjective (measuredCompressionAndVelocity (E := E) row) := by
   classical
   rintro ⟨A,v⟩
-  obtain ⟨a,ha⟩ := exists_tensor_sum_of_detects (fun i => (row i).toLinearMap) hdetect A.toLinearMap
-  refine ⟨fun i => ![a i,v i],Prod.ext ?_ rfl⟩
-  change measuredFirstRows row (fun i => ![a i,v i]) = A
+  let b := Module.finBasis ℝ W
+  have coordinates (k : Fin (finrank ℝ W)) :
+      ∃ s : ι → ℝ,∀ w : W,∑ i,row i w * s i = b.repr w k := by
+    exact exists_tensor_sum_of_detects (fun i => (row i).toLinearMap) hdetect (b.coord k)
+  choose s hs using coordinates
+  let a (i : ι) := ∑ k,s k i • A (b k)
+  have reconstruct (w : W) : ∑ i,row i w • a i = A w := calc
+    _ = ∑ k,(∑ i,row i w * s k i) • A (b k) := by
+      simp only [a,Finset.smul_sum,smul_smul,Finset.sum_smul]
+      rw [Finset.sum_comm]
+    _ = ∑ k,b.repr w k • A (b k) := by simp only [hs]
+    _ = A w := by simpa only [map_sum,map_smul] using congrArg A (b.sum_repr w)
+  let table (i : ι) : Fin 2 → E := ![a i,v i]
+  refine ⟨table,Prod.ext ?_ rfl⟩
+  change measuredFirstRows row table = A
   rw [measuredFirstRows_apply]
   ext w
-  simpa only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,Matrix.cons_val_zero]
-    using ha w
+  simpa only [table,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,Matrix.cons_val_zero]
+    using reconstruct w
 
 theorem measuredFirstRows_surjective (row : ι → W →L[ℝ] ℝ)
     (hdetect : ∀ w : W, (∀ i, row i w = 0) → w = 0) :

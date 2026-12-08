@@ -81,7 +81,10 @@ theorem exists_cubicWitnessPivot (z : H) (hz : z ≠ 0) :
   obtain ⟨i,hi⟩ := h
   let f := (finBasis K H).coord i
   refine ⟨⟨f,(f z)⁻¹ • z,?_⟩,hi,rfl⟩
-  simp [hi,f]
+  have hne : f z ≠ 0 := hi
+  change f ((f z)⁻¹ • z) = 1
+  rw [map_smul,smul_eq_mul]
+  exact inv_mul_cancel₀ hne
 
 end Projective
 
@@ -102,7 +105,9 @@ theorem exists_affine_row_pivot_chart
       (∀ a ∈ U, ∀ k, D a (lift (a,k)) + c a = 0) ∧
       (∀ a ∈ U, ∀ v, D a v + c a = 0 → ∃ k, lift (a,k) = v) ∧
       finrank 𝕂 (D a₀).ker + finrank 𝕂 F = finrank 𝕂 E := by
-  obtain ⟨S,hS⟩ := (D a₀).exists_rightInverse_of_surjective hr
+  letI : CompleteSpace F := FiniteDimensional.complete 𝕂 F
+  have htop : (D a₀).toLinearMap.range = ⊤ := LinearMap.range_eq_top.mpr hr
+  obtain ⟨S,hS⟩ := (D a₀).exists_rightInverse_of_surjective htop
   let T := fun a => (D a).comp S
   have hT : ContDiff 𝕂 ∞ T := hD.clm_comp contDiff_const
   let U := {a | (T a).IsInvertible}
@@ -133,12 +138,7 @@ theorem exists_affine_row_pivot_chart
   · intro a ha k
     change D a ((k : E) + S ((T a).inverse (-c a-D a k))) + c a = 0
     have hu : (T a).IsInvertible := ha
-    have hsur : Function.Surjective (T a) := by
-      obtain ⟨e,he⟩ := hu
-      simpa only [← he] using e.surjective
-    have hinv (y : F) : T a ((T a).inverse y) = y := by
-      obtain ⟨v,rfl⟩ := hsur y
-      rw [hu.inverse_apply_self]
+    have hinv (y : F) : T a ((T a).inverse y) = y := hu.self_apply_inverse y
     rw [map_add,show D a (S ((T a).inverse (-c a-D a k))) = -c a-D a k from hinv _]
     abel
   · intro a ha v hv
@@ -150,7 +150,8 @@ theorem exists_affine_row_pivot_chart
       abel
     refine ⟨k,?_⟩
     change (k : E) + S ((T a).inverse (-c a-D a k)) = v
-    rw [hsub,ha.inverse_apply_self]
+    have hu : (T a).IsInvertible := ha
+    rw [hsub,hu.inverse_apply_self]
     exact sub_add_cancel v _
 
 end RowPivots
@@ -174,7 +175,9 @@ theorem exists_affine_row_pivot_chart_on
       (∀ a ∈ U, ∀ k, D a (lift (a,k)) + c a = 0) ∧
       (∀ a ∈ U, ∀ v, D a v + c a = 0 → ∃ k, lift (a,k) = v) ∧
       finrank 𝕂 (D a₀).ker + finrank 𝕂 F = finrank 𝕂 E := by
-  obtain ⟨S,hS⟩ := (D a₀).exists_rightInverse_of_surjective hr
+  letI : CompleteSpace F := FiniteDimensional.complete 𝕂 F
+  have htop : (D a₀).toLinearMap.range = ⊤ := LinearMap.range_eq_top.mpr hr
+  obtain ⟨S,hS⟩ := (D a₀).exists_rightInverse_of_surjective htop
   let T := fun a => (D a).comp S
   have hT : ContDiffOn 𝕂 ∞ T O := hD.clm_comp contDiffOn_const
   let U := O ∩ {a | (T a).IsInvertible}
@@ -210,12 +213,7 @@ theorem exists_affine_row_pivot_chart_on
   refine ⟨U,lift,hU,h₀,fun _ h => h.1,hlift,?_,?_,hdim⟩
   · intro a ha k
     have hu : (T a).IsInvertible := ha.2
-    have hsur : Function.Surjective (T a) := by
-      obtain ⟨e,he⟩ := hu
-      simpa only [← he] using e.surjective
-    have hinv (y : F) : T a ((T a).inverse y) = y := by
-      obtain ⟨v,rfl⟩ := hsur y
-      rw [hu.inverse_apply_self]
+    have hinv (y : F) : T a ((T a).inverse y) = y := hu.self_apply_inverse y
     change D a ((k : E)+S ((T a).inverse (-c a-D a k)))+c a = 0
     rw [map_add,show D a (S ((T a).inverse (-c a-D a k))) = -c a-D a k from hinv _]
     abel
@@ -228,7 +226,8 @@ theorem exists_affine_row_pivot_chart_on
       abel
     refine ⟨k,?_⟩
     change (k : E)+S ((T a).inverse (-c a-D a k)) = v
-    rw [hsub,ha.2.inverse_apply_self]
+    have hu : (T a).IsInvertible := ha.2
+    rw [hsub,hu.inverse_apply_self]
     exact sub_add_cancel v _
 
 /-- The actual derivative image supplies the independent equations.
@@ -254,9 +253,8 @@ theorem exists_smooth_row_rank_chart_on
     intro y
     obtain ⟨v,hv⟩ := y.property
     refine ⟨v,?_⟩
-    change π (D a₀ v) = y
-    rw [hv]
-    exact R.projectionOnto_apply_left hN y
+    have hy : D a₀ v = (y : F) := hv
+    exact (congrArg π hy).trans (R.projectionOnto_apply_left hN y)
   obtain ⟨U,ψ,hU,ha,hsub,hψ,_,hcover,hdim⟩ :=
     exists_affine_row_pivot_chart_on O hO D' hD' c' hc' a₀ ha₀ hr
   let K := (D' a₀).ker
@@ -287,6 +285,7 @@ theorem smooth_row_zero_set_countable_charts
         m i+d ≤ finrank 𝕂 A+finrank 𝕂 E) ∧
       ∀ a ∈ B, ∀ v, D a v+c a = 0 → ∃ i, (a,v) ∈ f i '' U i := by
   classical
+  letI : ProperSpace A := FiniteDimensional.proper_rclike 𝕂 A
   choose V k lift hV hcenter hsub hlift hdim hcover using fun a : B =>
     exists_smooth_row_rank_chart_on O hO D hD c hc a.val (hB a.property)
   obtain ⟨T,hT,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable V hV
@@ -356,9 +355,8 @@ theorem exists_actual_rank_zero_chart
     intro y
     obtain ⟨v,hv⟩ := y.property
     refine ⟨v,?_⟩
-    change π (L v) = y
-    rw [hv]
-    exact R.projectionOnto_apply_left hN y
+    have hy : L v = (y : F) := hv
+    exact (congrArg π hy).trans (R.projectionOnto_apply_left hN y)
   have hq : ContDiffOn ℝ ∞ q O := π.contDiff.comp_contDiffOn hf
   have hqzero : q x = 0 := by simp [q,hz]
   obtain ⟨hdim,V,W,φ,hV,hxV,hVO,hW,_,hφ,himage⟩ :=
@@ -407,9 +405,9 @@ theorem smooth_zero_set_rank_countable_charts
   obtain ⟨T,hT,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable V hV
   refine ⟨T,fun i => m i.val,fun i => U i.val,fun i => g i.val,hT,?_,?_⟩
   · intro i
-    have h₁ := hdim i.val
-    have h₂ := hrank i.val.val i.val.property
-    exact ⟨hU i.val,hg i.val,by omega,hmaps i.val⟩
+    refine ⟨hU i.val,hg i.val,?_,hmaps i.val⟩
+    change m i.val+d ≤ finrank ℝ A
+    exact (Nat.add_le_add_left (hrank i.val.val i.val.property) (m i.val)).trans_eq (hdim i.val)
   · intro x hx
     have hxV : x ∈ ⋃ i ∈ T,V i := by
       rw [hunion]
@@ -498,7 +496,7 @@ theorem exists_projective_row_incidence_chart
       k+d ≤ finrank 𝕂 V ∧ ∀ z, p.read z ≠ 0 → ∀ t ∈ U, p.chartFromCoordinates t = p.normalize z →
         ∀ v, A z v + c z = 0 → ∃ s : Fin k → 𝕂, lift (t,s) = scalarRowCoordinates V 𝕂 v := by
   classical
-  obtain ⟨p,hpz,hp⟩ := exists_cubicWitnessPivot z₀ hz₀
+  obtain ⟨p,hpz,hp⟩ := exists_cubicWitnessPivot (K := 𝕂) (H := Θ) z₀ hz₀
   let A₀ := A p.center
   have hne : p.center ≠ 0 := hp.symm ▸ p.normalize_ne_zero z₀ hpz
   obtain ⟨S,hS⟩ := A₀.range.subtype.exists_leftInverse_of_injective
@@ -642,6 +640,16 @@ private def cubicVariationLinear (b : Fin 2 → X) (Q : Fin r → W) (V : Submod
     ext v j
     simp [cubicWitnessVariation_apply,Finset.mul_sum,mul_assoc]
 
+/-- Use the additive group induced by the existing complex module on
+the frozen rows. Its additive monoid is the one in the cubic variation. -/
+private local instance frozenRowAddGroup (V : Submodule ℂ W) : AddCommGroup V :=
+  Module.addCommMonoidToAddCommGroup ℂ
+
+private theorem range_rank_of_kernel_bound {E F : Type*} [AddCommGroup E] [Module ℂ E]
+    [FiniteDimensional ℂ E] [AddCommGroup F] [Module ℂ F] (L : E →ₗ[ℂ] F) (d : ℕ)
+    (cost : d + finrank ℂ L.ker ≤ finrank ℂ E) : d ≤ finrank ℂ L.range :=
+  Nat.le_of_add_le_add_right (cost.trans_eq L.finrank_range_add_finrank_ker.symm)
+
 /-- A neighborhood of an actual nonzero projective witness has a smooth
 row-parametrization of the frozen cubic failure. The source has at most
 2 r² - 1 witness dimensions and r dim V₀ - dim V₀ row dimensions. -/
@@ -671,11 +679,9 @@ theorem exists_frozen_cubic_witness_chart {η : Type*}
   let c := cubicReadoutLinear W P β mask b Q
   have hrank (Λ : CubicWitnessSpace r) (hΛ : Λ ≠ 0) :
       finrank ℂ V ≤ finrank ℂ (A Λ).range := by
-    have h := (fixed_cubic_witness_codimension W P β mask X₀ u R pick Q hschur Λ hΛ
+    apply range_rank_of_kernel_bound (A Λ) (finrank ℂ V)
+    exact (fixed_cubic_witness_codimension W P β mask X₀ u R pick Q hschur Λ hΛ
       p e hgeneral hbudget herase).1
-    have hnull := (A Λ).finrank_range_add_finrank_ker
-    change finrank ℂ V + finrank ℂ (A Λ).ker ≤ finrank ℂ (Fin r → V) at h
-    omega
   obtain ⟨a,U,k,lift,ha,hcenter,hU,hU₀,hsmooth,hw,hk,hcover⟩ :=
     exists_projective_row_incidence_chart A c (finrank ℂ V) hrank z₀ hz₀
   refine ⟨a,U,k,lift,ha,hcenter,hU,hU₀,hsmooth,hw.trans (cubicWitnessSpace_finrank r),?_,?_⟩

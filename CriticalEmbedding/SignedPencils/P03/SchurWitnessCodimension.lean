@@ -125,7 +125,11 @@ theorem schurWitnessVariation_single (H : Submodule K W) (z : ι → X) (i : ι)
     schurWitnessVariation W P H z (Pi.single i q) = restrictedSchurWitnessRow W P H (z i) q := by
   classical
   ext p
-  simp [schurWitnessVariation,LinearMap.sum_apply,Pi.single_apply]
+  rw [schurWitnessVariation_apply,Finset.sum_eq_single i]
+  · simp only [Pi.single_eq_same,restrictedSchurWitnessRow_apply]
+  · intro j _ hji
+    simp [Pi.single_apply,hji]
+  · simp
 
 theorem schurWitnessVariation_row_range_le (H : Submodule K W) (z : ι → X) (i : ι) :
     (restrictedSchurWitnessRow W P H (z i)).range ≤ (schurWitnessVariation W P H z).range := by
@@ -180,8 +184,12 @@ theorem exists_nonzero_schurWitnessRightRow {r : ℕ} (R : Submodule K X)
   apply hΛ
   ext a t
   have hz : b.equivFun.symm (fun j => Λ a j) = 0 := Subtype.ext (h a)
-  have he := congrArg b.equivFun hz
-  simpa using congrFun he t
+  have he : (fun j => Λ a j) = (0 : Fin r → K) := by
+    calc
+      _ = b.equivFun (b.equivFun.symm (fun j => Λ a j)) := (b.equivFun.apply_symm_apply _).symm
+      _ = b.equivFun 0 := congrArg b.equivFun hz
+      _ = 0 := b.equivFun.map_zero
+  exact congrFun he t
 
 /-- This is the fixed-witness rank inequality with its actual right
 frame and the original two-direction stress bound. -/
@@ -205,26 +213,35 @@ section FailureEquation
 variable {K X : Type*} [Field K] [AddCommGroup X] [Module K X] [FiniteDimensional K X]
     (W : Submodule K (LinearMap.BilinForm K X)) (P : Submodule K X) {r : ℕ}
 
-private def matrixWitnessCoefficients (l : Module.Dual K (Matrix (Fin r) (Fin r) K)) :
-    Matrix (Fin r) (Fin r) K := fun a t => l (Pi.single a (Pi.single t 1))
+private def matrixWitnessCoefficients (l : Module.Dual K (Fin r → Fin r → K)) :
+    Fin r → Fin r → K := fun a t => l (Pi.single a (Pi.single t 1))
 
 private theorem matrixWitnessCoefficients_evaluate
-    (l : Module.Dual K (Matrix (Fin r) (Fin r) K)) (A : Matrix (Fin r) (Fin r) K) :
+    (l : Module.Dual K (Fin r → Fin r → K)) (A : Fin r → Fin r → K) :
     l A = ∑ a, ∑ t, matrixWitnessCoefficients l a t * A a t := by
-  have he : A = ∑ a, ∑ t, A a t • Pi.single a (Pi.single t 1) := by
-    ext i j
-    simp [Finset.sum_apply,Pi.single_apply]
-  conv_lhs => rw [he]
-  rw [map_sum]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [map_sum]
-  apply Finset.sum_congr rfl
-  intro t _
-  simp [matrixWitnessCoefficients,map_smul,smul_eq_mul,mul_comm]
+  classical
+  let e (a t : Fin r) : Fin r → Fin r → K := Pi.single a (Pi.single t 1)
+  have expand : A = ∑ a, ∑ t, A a t • e a t := by
+    funext i j
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+    rw [Finset.sum_eq_single i]
+    · rw [Finset.sum_eq_single j]
+      · simp [e]
+      · intro t _ ht
+        simp [e,Pi.single_apply,ht,Ne.symm ht]
+      · simp
+    · intro a _ ha
+      apply Finset.sum_eq_zero
+      intro t _
+      simp [e,Pi.single_apply,ha,Ne.symm ha]
+    · simp
+  calc
+    l A = l (∑ a, ∑ t, A a t • e a t) := congrArg l expand
+    _ = _ := by
+      simp only [map_sum,map_smul,smul_eq_mul,matrixWitnessCoefficients,e,mul_comm]
 
 private theorem matrixWitnessCoefficients_ne_zero
-    (l : Module.Dual K (Matrix (Fin r) (Fin r) K)) (hl : l ≠ 0) :
+    (l : Module.Dual K (Fin r → Fin r → K)) (hl : l ≠ 0) :
     matrixWitnessCoefficients l ≠ 0 := by
   intro hz
   apply hl
@@ -264,19 +281,25 @@ theorem exists_nonzero_witness_of_schur_failure (Q : Fin r → W) (R : Submodule
       (Q a : LinearMap.BilinForm K X) w v)
     (hfail : ¬ Function.Surjective (restrictedCubicSchur W P Q (fun t => (b t:X)))) :
     ∃ Λ : Matrix (Fin r) (Fin r) K, Λ ≠ 0 ∧ schurWitnessEquation W P Q R b Λ = 0 := by
-  let S := restrictedCubicSchur W P Q (fun t => (b t:X))
+  let S : P →ₗ[K] (Fin r → Fin r → K) := restrictedCubicSchur W P Q (fun t => (b t:X))
   have hproper : S.range ≠ ⊤ := fun h => hfail (LinearMap.range_eq_top.mp h)
-  let e := finBasis K (Matrix (Fin r) (Fin r) K)
+  let e := finBasis K (Fin r → Fin r → K)
   obtain ⟨i,hi⟩ : ∃ i, e i ∉ S.range := by
     by_contra! h
     exact hproper ((Submodule.eq_top_iff_forall_basis_mem e).mpr h)
   obtain ⟨l,hl,hkill⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hi inferInstance
-  have hl₀ : l ≠ 0 := fun h => hl (by rw [h]; rfl)
+  have hl₀ : l ≠ 0 := fun h => hl ((DFunLike.congr_fun h (e i)).trans (LinearMap.zero_apply _))
   refine ⟨matrixWitnessCoefficients l,matrixWitnessCoefficients_ne_zero l hl₀,?_⟩
-  ext p
-  rw [schurWitnessEquation_apply W P Q R b _ hsymm,
-    ← matrixWitnessCoefficients_evaluate]
-  exact LinearMap.mem_ker.mp ((LinearMap.le_ker_iff_map.mpr hkill) (LinearMap.mem_range_self S p))
+  apply LinearMap.ext
+  intro p
+  have vanishes : l (S p)=0 := LinearMap.mem_ker.mp
+    ((LinearMap.le_ker_iff_map.mpr hkill) (LinearMap.mem_range_self S p))
+  calc
+    schurWitnessEquation W P Q R b (matrixWitnessCoefficients l) p =
+        ∑ a,∑ t,matrixWitnessCoefficients l a t * S p a t :=
+      schurWitnessEquation_apply W P Q R b _ hsymm p
+    _ = l (S p) := (matrixWitnessCoefficients_evaluate l (S p)).symm
+    _ = 0 := vanishes
 
 /-- The frozen row equation is affine with precisely the linear part
 whose rank was estimated above. -/
@@ -298,26 +321,38 @@ theorem schurWitness_affine_fiber (H : Submodule K W) (Q : Fin r → W)
     let F := schurWitnessVariation W P H (schurWitnessRightRows R b Λ)
     {v : Fin r → H | schurWitnessEquation W P (fun a => Q a + (v a:W)) R b Λ = 0} =
       (fun v : F.ker => v₀ + (v:Fin r → H)) '' univ := by
-  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup K
-  letI : AddCommGroup H := Module.addCommMonoidToAddCommGroup K
   let F := schurWitnessVariation W P H (schurWitnessRightRows R b Λ)
   have hc : schurWitnessEquation W P Q R b Λ + F v₀ = 0 := by
     rwa [schurWitnessEquation_add_rows] at hv₀
   ext v
   constructor
   · intro hv
-    have hv' : schurWitnessEquation W P Q R b Λ + F v = 0 := by
-      rwa [schurWitnessEquation_add_rows] at hv
-    have he : F v = F v₀ := add_left_cancel (hv'.trans hc.symm)
-    let k : F.ker := ⟨v-v₀,by change F (v-v₀) = 0; rw [map_sub,he,sub_self]⟩
+    change schurWitnessEquation W P (fun a => Q a + (v a:W)) R b Λ = 0 at hv
+    have hv' : schurWitnessEquation W P Q R b Λ + F v = 0 :=
+      (schurWitnessEquation_add_rows W P H Q R b Λ v).symm.trans hv
+    have equal : F v=F v₀ := add_left_cancel (hv'.trans hc.symm)
+    have cancel {A : Type*} [AddCommMonoid A] [Module K A] (a : A) :
+        a + (-1:K) • a=0 := by
+      calc
+        _ = (1:K) • a + (-1:K) • a := by rw [one_smul]
+        _ = (1+(-1:K)) • a := (add_smul _ _ a).symm
+        _ = 0 := by simp
+    let k : F.ker := ⟨v + (-1:K) • v₀,by
+      change F (v + (-1:K) • v₀) = 0
+      rw [F.map_add,F.map_smul,equal]
+      exact cancel (F v₀)⟩
     refine ⟨k,mem_univ _,?_⟩
-    change v₀ + (v-v₀) = v
-    abel
+    change v₀ + (v+(-1:K) • v₀)=v
+    calc
+      _ = (v₀+(-1:K) • v₀)+v := by ac_rfl
+      _ = v := by rw [cancel,zero_add]
   · rintro ⟨k,_,rfl⟩
-    rw [schurWitnessEquation_add_rows]
-    change schurWitnessEquation W P Q R b Λ + F (v₀ + (k:Fin r → H)) = 0
-    rw [map_add,show F (k:Fin r → H) = 0 from k.property,add_zero]
-    exact hc
+    change schurWitnessEquation W P (fun a => Q a + ((v₀ + (k:Fin r → H)) a : W)) R b Λ = 0
+    calc
+      _ = schurWitnessEquation W P Q R b Λ + F (v₀ + (k:Fin r → H)) :=
+        schurWitnessEquation_add_rows W P H Q R b Λ _
+      _ = schurWitnessEquation W P Q R b Λ + F v₀ := by rw [F.map_add,k.property,add_zero]
+      _ = 0 := hc
 
 end FailureEquation
 
@@ -344,7 +379,7 @@ theorem schurWitnessRowSpace_finrank (other : W →ₗ[K] Y) (u : X) :
     simpa only [Subspace.dual_finrank_eq] using L.range.finrank_le
   have hsum := (other.ker ⊔ L.ker).finrank_le
   have hi := Submodule.finrank_sup_add_finrank_inf_eq other.ker L.ker
-  change finrank K W ≤ finrank K (other.ker ⊓ L.ker) + _ + _
+  change finrank K W ≤ finrank K ↥(other.ker ⊓ L.ker : Submodule K W) + finrank K X + finrank K Y
   omega
 
 /-- The manuscript's fixed-direction Schur cost, without natural-number
@@ -379,9 +414,11 @@ theorem actual_schurWitness_kernel_dimension_budget {r : ℕ} (other : W →ₗ[
   let H := schurWitnessRowSpace W other u
   letI : AddCommGroup H := Module.addCommMonoidToAddCommGroup K
   let F := schurWitnessVariation W P H (schurWitnessRightRows R b Λ)
-  have h := actual_schurWitness_dimension_budget W P other u hW hn R huR b Λ hΛ J hdouble
+  have h : finrank K P ≤ finrank K F.range + J + finrank K Y + 1 :=
+    actual_schurWitness_dimension_budget W P other u hW hn R huR b Λ hΛ J hdouble
   have hf := F.finrank_range_add_finrank_ker
-  have hp : finrank K (Fin r → H) = r * finrank K H := by simp [Module.finrank_pi]
+  have hp : finrank K (Fin r → H) = r * finrank K H := by
+    simpa using (Module.finrank_pi_fintype (R := K) (M := fun _ : Fin r => H))
   rw [hp] at hf
   change finrank K F.ker + finrank K P ≤ r * finrank K H + J + finrank K Y + 1
   omega
