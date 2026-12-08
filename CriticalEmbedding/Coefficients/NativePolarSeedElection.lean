@@ -33,7 +33,7 @@ def referencePolarPatch (f : M→Amb) (a : M) : Set M :=
 
 theorem exists_reference_polar_chart_cover {f : M→Amb}
     (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    {ι : Type*} [Fintype ι] (atlas : BufferedScalarAtlas ι n M) {m : ℕ} (U : PrefixChartCollars atlas m) :
+    {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M) {m : ℕ} (U : PrefixChartCollars atlas m) :
     Nonempty (FundedPolarChartCover atlas U (referencePolarPatch f)) := by
   apply exists_funded_polar_chart_cover
   · intro a
@@ -42,29 +42,29 @@ theorem exists_reference_polar_chart_cover {f : M→Amb}
   · intro x
     exact ⟨x,by simp [referencePolarPatch]⟩
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+variable («D» : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
   (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ : OldLine n→M→ℝ)
-  (θ : Fin 2→M→ℝ) (ds σ : RetainedSite n (D.beforePulse+1)→M→ℝ) (ε strength : ℝ)
+  (θ : Fin 2→M→ℝ) (ds σ : RetainedSite n («D».beforePulse+1)→M→ℝ) (ε strength : ℝ)
   (weight : Fin 4→M→ℝ) {f : M→Amb} (weak : Fin 4→M→Amb)
   (fields : ReferencePulseFields (f:=f) weight weak)
   (u : M→Amb) (height : M→CriticalEmbedding.E H) (s : ℝ) (h₇ : 7≤n)
   (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E H) ∞ height)
   (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u)
 
-local notation "data₁" => innerPulseRecipe D raw z m ρ θ ds σ ε strength weight
-local notation "hh₁" => inventoryHeight_smooth D hh
-local notation "hgt" => inventoryHeight D height
+local notation "data₁" => innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+local notation "hh₁" => inventoryHeight_smooth «D» hh
+local notation "hgt" => inventoryHeight «D» height
 local notation "old" => referenceGraph u hgt s
 local notation "physical" => criticalGraphCoordinates n h₇ ∘ referenceGraph u height s
 local notation "weakMem" => fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x
 local notation "oldCols" => actualGraphColumns data₁ f u hgt s hi door weak weakMem
-local notation "crit" => criticalHistoryColumns D h₇ oldCols
+local notation "crit" => criticalHistoryColumns «D» h₇ oldCols
 local notation "refRead" => graphRegisteredResidual data₁ f u hgt s hu hh₁ hi door weak weakMem
 local notation "Nrm" => normalSpace (I:=IM) f
 
-variable {ι : Type*} [Fintype ι] {atlas : BufferedScalarAtlas ι n M} {U : PrefixChartCollars atlas D.beforePulse}
+variable {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} {U : PrefixChartCollars atlas «D».beforePulse}
   (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
-  {q : ℕ} (names : Fin q≃Fin D.beforePulse⊕(Unit⊕Rest))
+  {q : ℕ} (names : Fin q≃Fin «D».beforePulse⊕(Unit⊕Rest))
 
 /-- Retain both realizations of the same normal basis. The comparison
 with the original reference basis is later used to identify payer rows. -/
@@ -77,25 +77,126 @@ structure OriginalPolarSeeds where
     (original a x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr i))))).val =
       (refRead x (basis a x ((EuclideanSpace.basisFun Rest ℝ) i))).val
   critical_columns : ∀ a,recipeInitialColumns names physical (critical a) crit.weak=crit
-  critical_read : ∀ a x y,(critical a x y).val=inventoryGraphCoordinates D h₇ (original a x y).val
+  critical_read : ∀ a x y,(critical a x y).val=inventoryGraphCoordinates «D» h₇ (original a x y).val
   regular : ∀ a i,ContMDiffOn IM 𝓘(ℝ,Tgt) ∞
     (fun x => (critical a x ((EuclideanSpace.basisFun (Fin q) ℝ) i)).val)
     (referencePolarPatch f (rooms.frame a))
 
 theorem exists_original_polar_seeds (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (hiRef : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) :
-    Nonempty (OriginalPolarSeeds D raw z m ρ θ ds σ ε strength weight weak fields
+    Nonempty (OriginalPolarSeeds «D» raw z m ρ θ ds σ ε strength weight weak fields
       u height s h₇ hu hh hi door rooms names) := by
   classical
-  have oldAt (a : M) := (elected_smooth_graph_seed (D:=D) (raw:=raw) (z:=z) (m:=m) (ρ:=ρ)
+  have oldAt (a : M) := (elected_smooth_graph_seed («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ)
     (θ:=θ) (ds:=ds) (σ:=σ) (ε:=ε) (strength:=strength) (weight:=weight) (weak:=weak)
     (u:=u) (height:=hgt) (h₀:=s) (hu:=hu) (hh:=hh₁) (hi:=hi) (door:=door)
     (hw:=weakMem) (hw₁:=fun i x => (fields.2.1 i x).2) (hunit:=fields.2.2.2.2.1)
     names hf hiRef (rooms.frame a)).2.2
   choose B S bank horizontal smooth using oldAt
-  have transport (a : M) := critical_complete_seed D h₇ names u height s oldCols
+  have transport (a : M) := critical_complete_seed «D» h₇ names u height s oldCols
     (referencePolarPatch f (rooms.frame a)) (S a) (bank a) (smooth a)
   choose T finalBank value regular using transport
   exact ⟨⟨B,S,T,bank,horizontal,finalBank,value,regular⟩⟩
+
+/-- Recover the embedded reference basis from the elected critical columns
+through the adjoint of the polar transport restricted to the original normal
+space. This applies to every existing realization of the original seed. -/
+theorem OriginalPolarSeeds.basis_regular
+    (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds σ ε strength weight weak fields
+      u height s h₇ hu hh hi door rooms names)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (hiRef : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (a : M) :
+    ContMDiffOn IM 𝓘(ℝ,CriticalEmbedding.E ((2*n-1)-n) →L[ℝ] Amb) ∞
+      (fun x => (Nrm x).subtypeL.comp (seeds.basis a x).toContinuousLinearEquiv.toContinuousLinearMap)
+      (referencePolarPatch f (rooms.frame a)) := by
+  classical
+  let patch := referencePolarPatch f (rooms.frame a)
+  let newN (x : M) := normalSpace (I:=IM) u x
+  let incl := (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp (graphLeft (2*n-1) («D».beforePulse+1))
+  let pol (x : M) := actualPolarOperator (newN x).starProjection (Nrm x).starProjection
+  let P (x : M) := incl.toContinuousLinearMap.comp ((pol x).comp (Nrm x).starProjection)
+  let E (x : M) : Nrm x →ₗᵢ[ℝ] Tgt := incl.comp ((newN x).subtypeₗᵢ.comp
+    (actualNormalPolarEquiv (newN x) (Nrm x) (door x)).toLinearIsometry)
+  have hp : ContMDiffOn IM 𝓘(ℝ,Amb →L[ℝ] Amb) ∞ pol patch :=
+    contMDiffOn_actualPolarOperator IM _ _ patch
+      (smooth_immersion_normal_projection (I:=IM) u hu hi).contMDiffOn
+      (smooth_immersion_normal_projection (I:=IM) f href hiRef).contMDiffOn (fun x _ => door x)
+  have hP : ContMDiffOn IM 𝓘(ℝ,Amb →L[ℝ] Tgt) ∞ P patch :=
+    contMDiffOn_const.clm_comp (hp.clm_comp
+      (smooth_immersion_normal_projection (I:=IM) f href hiRef).contMDiffOn)
+  have factor (x : M) : P x=(E x).toContinuousLinearMap.comp (Nrm x).orthogonalProjectionOnto := by
+    apply ContinuousLinearMap.ext
+    intro v
+    change incl (actualPolarOperator (newN x).starProjection (Nrm x).starProjection
+      (((Nrm x).orthogonalProjectionOnto v : Nrm x) : Amb)) =
+      incl ((actualNormalPolarEquiv (newN x) (Nrm x) (door x) ((Nrm x).orthogonalProjectionOnto v)).val)
+    rw [←actualNormalPolarEquiv_operator (newN x) (Nrm x) (door x)] <;> simp [ContinuousLinearMap.comp_apply]
+  let b := EuclideanSpace.basisFun Rest ℝ
+  let i (k : Rest) := names.symm (.inr (.inr k))
+  let col (x : M) (k : Rest) := (seeds.critical a x (EuclideanSpace.basisFun (Fin q) ℝ (i k))).val
+  have placed (x : M) (k : Rest) : col x k=E x (seeds.basis a x (b k)) := by
+    dsimp only [col,i]
+    rw [seeds.critical_read,seeds.horizontal_read,graphRegisteredResidual_apply] <;> rfl
+  have recover (x : M) (k : Rest) : ContinuousLinearMap.adjoint (P x) (col x k)=
+      (seeds.basis a x (b k)).val := by
+    rw [placed,factor,ContinuousLinearMap.adjoint_comp,Submodule.adjoint_orthogonalProjectionOnto]
+    exact congrArg (Nrm x).subtypeL (DFunLike.congr_fun (E x).adjoint_comp_self (seeds.basis a x (b k)))
+  let adj : (Amb →L[ℝ] Tgt) →ₗ[ℝ] (Tgt →L[ℝ] Amb) :=
+    { toFun := ContinuousLinearMap.adjoint
+      map_add' := fun v w => map_add _ v w
+      map_smul' := fun t v => by simp }
+  have hAdj := adj.toContinuousLinearMap.contMDiff.comp_contMDiffOn hP
+  let cols (x : M) (k : Rest) := (seeds.basis a x (b k)).val
+  have hcols : ContMDiffOn IM 𝓘(ℝ,Rest → Amb) ∞ cols patch := by
+    apply contMDiffOn_pi_module_iff.mpr
+    intro k
+    exact (hAdj.clm_apply (seeds.regular a (i k))).congr (fun x _ => (recover x k).symm)
+  let assemble : (Rest → Amb) →L[ℝ] (CriticalEmbedding.E ((2*n-1)-n) →L[ℝ] Amb) :=
+    ((b.toBasis.constr ℝ).trans LinearMap.toContinuousLinearMap).toLinearMap.toContinuousLinearMap
+  apply (assemble.contMDiff.comp_contMDiffOn hcols).congr
+  intro x _
+  let B := (Nrm x).subtypeL.comp (seeds.basis a x).toContinuousLinearEquiv.toContinuousLinearMap
+  have eqn : B.toLinearMap = b.toBasis.constr ℝ (cols x) := by
+    apply b.toBasis.ext
+    intro k
+    simp [B,cols]
+  exact ContinuousLinearMap.ext (fun v => DFunLike.congr_fun eqn v)
+
+/-- Smooth material coordinates of the very basis used by the elected
+polar seed on the original undilated chart. -/
+theorem OriginalPolarSeeds.basis_chart_smoothAt
+    (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds σ ε strength weight weak fields
+      u height s h₇ hu hh hi door rooms names)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (hiRef : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (a c : M) (v : X) (hv : v∈(extChartAt IM c).target)
+    (hp : (extChartAt IM c).symm v∈referencePolarPatch f (rooms.frame a)) :
+    ContDiffAt ℝ ∞ (fun z : X =>
+      let x := (extChartAt IM c).symm z
+      (Nrm x).subtypeL.comp (seeds.basis a x).toContinuousLinearEquiv.toContinuousLinearMap) v := by
+  have opened : IsOpen (referencePolarPatch f (rooms.frame a)) :=
+    isOpen_lt (((smooth_immersion_normal_projection (I:=IM) f href hiRef).continuous.sub
+      continuous_const).norm) continuous_const
+  have hB := (seeds.basis_regular href hiRef a).contMDiffAt (opened.mem_nhds hp)
+  have hc := (contMDiffOn_extChartAt_symm (I:=IM) (n:=∞) c).contMDiffAt
+    ((isOpen_extChartAt_target (I:=IM) c).mem_nhds hv)
+  exact (hB.comp v hc).contDiffAt
+
+/-- The embedded basis of the elected material seed is differentiable in the
+actual translated and rescaled chart throughout its polar room. -/
+theorem OriginalPolarSeeds.scaled_basis_differentiableAt
+    (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds σ ε strength weight weak fields
+      u height s h₇ hu hh hi door rooms names)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (hiRef : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (a c : M) (center : X) (scale : ℝ) (y : X)
+    (hy : center+scale • y ∈ (extChartAt IM c).target)
+    (hp : (extChartAt IM c).symm (center+scale • y) ∈ referencePolarPatch f (rooms.frame a)) :
+    DifferentiableAt ℝ (fun v : X =>
+      let x := (extChartAt IM c).symm (center+scale • v)
+      (Nrm x).subtypeL.comp (seeds.basis a x).toContinuousLinearEquiv.toContinuousLinearMap) y := by
+  have hB := seeds.basis_chart_smoothAt href hiRef a c (center+scale • y) hy hp
+  have affine : DifferentiableAt ℝ (fun v : X => center+scale • v) y := by fun_prop
+  exact (hB.differentiableAt (by simp)).comp y affine
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

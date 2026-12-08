@@ -1,3 +1,4 @@
+import CriticalEmbedding.Convergence.BufferedPairMoments
 import CriticalEmbedding.Coefficients.NativeFundedShapeDomains
 import CriticalEmbedding.Coefficients.NativeFundedSeedStarts
 
@@ -13,19 +14,78 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Installation Installation.FiniteInstallationFamily Convergence Convergence.Smoothing
 
-variable {n m : ℕ} {M ι A : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+variable {n m : ℕ} {M «ι» A : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [Fintype ι]
+  [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [Fintype «ι»]
 local notation "X" => CriticalEmbedding.E n
+
+/-- Select the actual preferred charts before the polar rooms and terminal
+scales. Clipping the original outer buffers preserves those charts and
+gives the unit cutoff bound used by the physical coefficient prices. -/
+theorem exists_preferred_unit_bufferedScalarAtlas :
+    ∃ (indices : Finset M) (atlas : BufferedScalarAtlas indices n M),
+      (∀ i w, |atlas.cutoff i w| ≤ 1) ∧
+      ∀ i : indices, (atlas.chart i).toPartialEquiv =
+        extChartAt 𝓘(ℝ,X) (i : M) := by
+  classical
+  let U (x : M) := (chartAt X x).source
+  have cover : univ ⊆ ⋃ x, U x :=
+    fun x _ => mem_iUnion.mpr ⟨x,mem_chart_source X x⟩
+  obtain ⟨indices,covered⟩ :=
+    isCompact_univ.elim_finite_subcover U (fun x => (chartAt X x).open_source) cover
+  let e (i : indices) := chartAt X (i : M)
+  have cover' : univ ⊆ ⋃ i : indices, (e i).source := by
+    intro x hx
+    obtain ⟨i,hi⟩ := mem_iUnion.mp (covered hx)
+    obtain ⟨member,inside⟩ := mem_iUnion.mp hi
+    exact mem_iUnion.mpr ⟨⟨i,member⟩,inside⟩
+  obtain ⟨part,cutoff,r,subordinate,positive,buffers⟩ :=
+    exists_finite_chart_buffers e (fun i => (e i).source)
+      (fun i => (e i).open_source) cover' (fun _ => Subset.rfl)
+  let original : BufferedScalarAtlas indices n M := {
+    chart := e
+    smoothChart := fun i => chart_mem_maximalAtlas (I := 𝓘(ℝ,X)) (i : M)
+    part := part
+    subordinate := subordinate
+    cutoff := cutoff
+    smoothCutoff := fun i => (buffers i).1
+    compactCutoff := fun i => (buffers i).2.1
+    supportCutoff := fun i => (buffers i).2.2.1
+    radius := r
+    radius_pos := positive
+    plateau := fun i => (buffers i).2.2.2.2
+  }
+  let clipped (i : indices) := Real.smoothTransition ∘ original.cutoff i
+  have support (i : indices) : tsupport (clipped i) ⊆ tsupport (original.cutoff i) :=
+    tsupport_comp_subset Real.smoothTransition.zero (original.cutoff i)
+  let atlas : BufferedScalarAtlas indices n M := {
+    original with
+    cutoff := clipped
+    smoothCutoff := fun i => Real.smoothTransition.contDiff.comp (original.smoothCutoff i)
+    compactCutoff := fun i =>
+      (original.compactCutoff i).of_isClosed_subset (isClosed_tsupport _) (support i)
+    supportCutoff := fun i => (support i).trans (original.supportCutoff i)
+    plateau := fun i x hx y hy => by
+      change Real.smoothTransition (original.cutoff i y) = 1
+      rw [original.plateau i x hx hy,Real.smoothTransition.one]
+  }
+  refine ⟨indices,atlas,?_,?_⟩
+  · intro i w
+    change |Real.smoothTransition (original.cutoff i w)| ≤ 1
+    rw [abs_of_nonneg (Real.smoothTransition.nonneg _)]
+    exact Real.smoothTransition.le_one _
+  · intro i
+    change (chartAt X (i : M)).toPartialEquiv = extChartAt 𝓘(ℝ,X) (i : M)
+    simp [extChartAt,OpenPartialHomeomorph.extend]
 
 /-- Material balls with fixed centers and normal-frame labels. Each
 entire closed ball stays in one original normal patch and in the
 plateau of the original chart cutoff. Eighth-radius balls cover the
 manifold and leave room for all earlier collars. -/
-structure FundedPolarChartCover (atlas : BufferedScalarAtlas ι n M) (U : PrefixChartCollars atlas m)
+structure FundedPolarChartCover (atlas : BufferedScalarAtlas «ι» n M) (U : PrefixChartCollars atlas m)
     (P : A→Set M) where
   centers : Finset M
-  chart : M → ι
+  chart : M → «ι»
   frame : M → A
   radius : M → ℝ
   positive : ∀ a, 0<radius a
@@ -35,11 +95,11 @@ structure FundedPolarChartCover (atlas : BufferedScalarAtlas ι n M) (U : Prefix
   covers : ∀ x, ∃ a∈centers, x∈(atlas.chart (chart a)).source ∧
     atlas.chart (chart a) x ∈Metric.ball (atlas.chart (chart a) a) (radius a/8)
 
-theorem exists_funded_polar_chart_cover (atlas : BufferedScalarAtlas ι n M) (U : PrefixChartCollars atlas m)
+theorem exists_funded_polar_chart_cover (atlas : BufferedScalarAtlas «ι» n M) (U : PrefixChartCollars atlas m)
     (P : A→Set M) (opened : ∀ a,IsOpen (P a)) (cover : ∀ x,∃ a,x∈P a) :
     Nonempty (FundedPolarChartCover atlas U P) := by
   classical
-  have localCover (x : M) : ∃ i : ι,∃ a : A,∃ r> (0:ℝ),∃ W : Set M,
+  have localCover (x : M) : ∃ i : «ι»,∃ a : A,∃ r> (0:ℝ),∃ W : Set M,
       IsOpen W ∧ x∈W ∧
       (∀ z∈W,z∈(atlas.chart i).source ∧ atlas.chart i z∈Metric.ball (atlas.chart i x) (r/8)) ∧
       ∀ y∈Metric.closedBall (atlas.chart i x) r, y∈U.patch i ∧ atlas.cutoff i y=1 ∧
@@ -92,7 +152,7 @@ private theorem collar_strict {r : ℝ} (hr : 0<r) (j : ℕ) :
 
 /-- Explicit nested domains for every ordinary stage, a compact
 pulse buffer, and room for a compact initial seed price. -/
-theorem stage_collars {atlas : BufferedScalarAtlas ι n M} {U : PrefixChartCollars atlas m}
+theorem stage_collars {atlas : BufferedScalarAtlas «ι» n M} {U : PrefixChartCollars atlas m}
     {P : A→Set M} (C : FundedPolarChartCover atlas U P) (a : M) :
     let c := atlas.chart (C.chart a) a
     let r := C.radius a
@@ -130,8 +190,8 @@ theorem stage_collars {atlas : BufferedScalarAtlas ι n M} {U : PrefixChartColla
 /-- Each late native center and scale reads the same preselected
 material ball. Its open domain and compact material core are contained
 in the already funded old observations. -/
-theorem native_observation_rooms {atlas : BufferedScalarAtlas ι n M} {U : PrefixChartCollars atlas m}
-    {P : A→Set M} (C : FundedPolarChartCover atlas U P) (center : ι→X) (s : Scale) (x : M) :
+theorem native_observation_rooms {atlas : BufferedScalarAtlas «ι» n M} {U : PrefixChartCollars atlas m}
+    {P : A→Set M} (C : FundedPolarChartCover atlas U P) (center : «ι»→X) (s : Scale) (x : M) :
     ∃ a∈C.centers, ∃ y : X,
       let i := C.chart a
       let c := atlas.chart i a
@@ -167,4 +227,6 @@ theorem native_observation_rooms {atlas : BufferedScalarAtlas ι n M} {U : Prefi
     exact subset_tsupport _ ((publicRows _ (room (Metric.ball_subset_closedBall hz))).2.1.trans_ne one_ne_zero)
 
 end FundedPolarChartCover
+#print axioms exists_preferred_unit_bufferedScalarAtlas
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
