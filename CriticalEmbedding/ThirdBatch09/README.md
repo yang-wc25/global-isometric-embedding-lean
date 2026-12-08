@@ -12729,7 +12729,149 @@ Root and the original three roles checked the arithmetic, binder order, every ol
 
 The owner-requested floor is actually present in main commit b714054b6aade11a9081d52cacad0700d8a5a68a, MTJ blob86d87585f78d4ef1b072c6485a999608f9d9d8bc. The three owned files were completely read back. The original43 public heads remain unchanged and the44th is the one selected-unit floor interface. It was submitted once as [7516317510](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7516317510), with the original canonical target and all44 names. [7516625419](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7516625419) is its terminal SERVICE ERROR: worker lean-builder-2, outer command exit1, configured timeout720, Python TimeoutExpired. It reports no normal lake exit, receipt, raw Lean log, complete type query or axiom query. Query execution is UNKNOWN; the number of accepted query outputs is0. The colab-builds ref remained b29542a7156e7f984408b3ab8ae646361d831cae; the completely read475-entry runs tree87984660aba2e3b9da2ea5ab66b09279d6657015 contained no7516317510 run. No unchanged-source request was repeated. Last actual own Lean remains7508189717→FAIL7508816366, fixed5deb4744add66c5fb1da3a1ed9b35744cec778c7, lake91.88s/1,total124s,0/43 executed queries. All44 current MTJ exports remain UNVERIFIED; the earlier22 accepted nodes and total30 nodes are unchanged.
 
-### Current actual reuse, not another history implementation
+### 4b81 receiver adoption: strong floor and original width
+
+Root completely read the three current D mathematical sources at [4b81bc2211ab704a8e025b970d2e7c75a02cae69](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/4b81bc2211ab704a8e025b970d2e7c75a02cae69). This is D's mathematical candidate, not main or a native PASS. The original main at this review is db8f7de236076b3c2cce25f5cdc1329614b905c0. The MTJ source and its44-name service result above are unchanged.
+
+The strong floor is now actually consumed. Measured15415 destructures one MTJ44 purchase into the same scalar and stage prices;15428–15441 preserve the original slots.symm enumeration and return1≤ for keepFloor=true. Election13056 requests that strong path. Election13141–13148 uses the same original divided-material receipt, original report, allocated equation and sharedTargets_zero to obtain floorOne for the actual named intensities. Election13153–13155 combines it with the same computed density jets to prove total intensity≥1/2 in both original bands, for every0≤d≤sqrt(h^x). The b70 paragraph below records the historical missing propagation; it is not the current status.
+
+The original estimate width w=t/128 is sufficient at this actual stage. Election11410–11451 defines physicalObserverEntry by two fixedSourceThreshold values, using only the stage exponent, flight multiplier and fixed atlas radius. PhysicalFeedbackParameters.fine_width and determinant_loss, together with the same PhysicalIterationStandard.feedback_margin, give incoming+epsilon+e/1024≤e/2-beta-eta. The first threshold pays (1+b)h^(e/1024)≤1, so w≤h^incoming*h^epsilon. The second pays2h^(e/2048)≤atlas.radius; the original width≤1 gives the full smoothing buffer. Election13115–13120 passes these very two arms to MTJ. The separate bandBound in13078–13083 pays128*h^(beta+eta)*allTails≤1/2. Both thresholds are selected before the actual state through the same entry. They are different obligations; one is not substituted for the other.
+
+Election13070–13071 also adopts the exact block-grade seed purchase, and13119 supplies that identical block with rfl. The optional fragments below have been adjusted to this simpler grade argument. Their ell construction, scalar separation and local tail calculation are retained as source-reviewed alternatives, not another requested implementation. At the current first stage, consume existing physicalObserverEntry_spec, initial_from_physical_demand, paid_shared_source_jets and fixed_positive_density_from_paid_jets. Within the same Election file, the optional scalar comparison now uses its existing private materialFeedbackPrice_zero/succ rather than duplicating the strong recursion unfold.
+
+Root and the original proof agent independently identified six current API mismatches on this true source path. These are fixed-source/API diagnoses, not native error output. All six exact replacements were handed back in the original [7506983954](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7506983954). No D-owned source was modified by this window.
+
+| 4b81 source | Lines | Original call | Replacement |
+|---|---:|---|---|
+| NativeSmoothedShapeElection.lean |9799|`.same i z hz`|`.same i hz`|
+| NativeSmoothedShapeElection.lean |10410|`pow_le_one₀ (norm_nonneg proj) normP k`|`pow_le_one₀ (n:=k) (norm_nonneg proj) normP`|
+| NativeSmoothedShapeElection.lean |11036,11047|`ContDiffOn.sum (t:=Finset.univ)`|`ContDiffOn.sum (s:=Finset.univ)`|
+| NativePurchasedShapeHistory.lean |9426,10774|`ContDiffOn.sum (t:=Finset.univ)`|`ContDiffOn.sum (s:=Finset.univ)`|
+
+At pinned Mathlib56a005855ea17e0b0958f73ec801ae140b0a1679, Set.EqOn's tested point is implicit; Algebra/Order/GroupWithZero/Basic437 declares the exponent as {n:Nat}; ContDiff/Operations382 uses s:Finset I and t:Set E. The observation sets in the four sum calls remain their original O or Omega.
+
+### 911ad actual early weak book, same scalar and same first amplitude
+
+Root subsequently read all four D mathematical sources at [911ad0657cdc0c3bc1a36574b49fdeac5148e619](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/911ad0657cdc0c3bc1a36574b49fdeac5148e619): Measured1350343 characters/20599 split lines, Election806599/13734, Purchased663403/11421 and PolarAxisInstallation73731/1068. This is a non-main mathematical candidate and none of its new declarations is accepted by this record. Its first four Election API calls in the table above have been corrected at source. The two Purchased sum calls remain at9462 and10810 and still require (t:=Finset.univ)→(s:=Finset.univ). No foreign source is modified here.
+
+The actual book construction now reuses the intended suppliers. Measured1583–1662 calls nominal_weak_unit_sampling_fields, selects the finite reference rooms, then chooses each radius/template/WeakFloor together. Its book.template is that same selected template.smaller r. The corresponding weakFloor_smaller proof follows that identical witness; no old arbitrary book is retrofitted. This covers the empty finite index as well.
+
+Measured15844–15920 obtains one actual Hit per menu label, and uses its same live action for both registered-row identity and weak read. The source, cell and section point remain those of the frozen anchor. The original template's WeakFloor is explicitly called with scale=r and the original Haar body, and yields ground energy at least r^2 through the actual physical frame. This is the required distinction between the two radii: anchors.family is an AnchoredFamily of T.smaller δ₁ with δ₁≤r; calling that narrowed family's weak_floor_at_observer at r would require the opposite inequality. The actual911ad proof correctly invokes the original T.WeakFloor, paying row/stem/jet distances with δ₁≤r. The physical angle is still r•theta. Source/cell/window identities come from the existing smaller definition; no Haar normalization, independent re-election or assumption that a Pi sup norm is rotation-invariant is used.
+
+Measured16393–16453 now purchases the physical margin, coordinate gamma, η=min(tol,(gamma/4)/(1+change)), original complete first price, and one scalar before held. Its strong WeakMaterialQuoteFamily retains both one Mraw and AllStageMaterialLaw plus a grade quote with that exact Mraw. The existing Gaussian mass and finite original Haar mass are reused; the early physical lower bound is the tested two-ground bound, rather than WholeHaarFloor over arbitrary C-inverse frames. The broad old interface remains available but is not the new supplier.
+
+Election13630–13727 actually buys quote.initial_entries, combines the geometric and density entries before the request and held choice, and pays both from the same installedQuarticAmplitude. Equality of slot zero preserves that same h0 for each allowed tail budget. Purchased2300–2325 provides original_measured_reference_curvature_purchase_before_request: its early constant is before blocks/analytic/guard/held, while the later H and ratio/amplitude/base ceilings refer to the same history and physical graph. This closes the previously recorded need to find a held-independent first-entry supplier. It does not by itself construct the later physical rooms.
+
+### Remaining concrete consumers at 911ad
+
+The public conclusion of initial_quartic_history still ends in OriginalTightFeedbackHistory, not the actual W, R or E0. Measured18971–19172 has the real first_weak_material_window_at_initial_entry consumer: it takes the same quote, actual curvature, slope cap, original high-order state and actual center-nearness receipts and returns the original P/W with its material and joint prices. The same installation must actually provide those receipts and pass this returned P into ofFirstBall and the existing once-selected partition. The old first_spatial_partition path still asks for WholeHaarFloor and chooses its scalar independently; TestedHaarFloor cannot be converted to that broader arbitrary-frame premise.
+
+Keep the strong all-stage receipt at the existing first purchase. Election13698 currently calls initial_weak_material_quotes, the weaker projection, and13711 keeps only a quote. This is a source-level data loss, not a mathematical impossibility. The minimal replacement at that same purchase is:
+
+```lean
+  obtain ⟨scalar,scalarPos,Mraw,hMraw,allLaw,grades⟩ :=
+    A.initial_weak_material_quotes_all_stages (rawSmooth:=rawSmooth) charts fields.1
+      hd hsf hds solved.2.1 compact cash weak physical γ tol hγ tolPos fit floor coord
+  obtain ⟨quote,sameMraw⟩ := grades (chosen.block 1).grade
+```
+
+The strengthened result must carry allLaw and sameMraw from this one destructuring. Existing weaker callers may project it. Calling the strong theorem again would not establish equality of its scalar, book or selected quote. AllStageMaterialLaw alone also does not construct a physical window at each later stage; each actual stage still needs its real frame, row and joint-price consumers.
+
+The early solvedSourceFees uses the fixed physicalDemandJetFee atlas 0 J, whereas the old positive-stage theorem independently obtains a tensorPrice at13214. Do not identify these existential prices. Use physicalDemandJetFee_at_entry11502 and shared_density_at_prepaid_entry11656 on the actual R/E0 from the new quote path. The original ObservedQuarticBlockPrices supplies the needed grade and smoothing exponent on this exact chosen family:
+
+```lean
+  have grade₀ : (chosen.block 0).grade = Checks.outputGrade (blockExponent 0) :=
+    (observed.prices 0).1
+  have exp₀ : (chosen.block 0).ε = blockExponent 0/2048 :=
+    (observed.prices 0).2.1
+```
+
+Thus the early source price is reused with its original MTJ choose and the actual grade equality. The same slot enumeration, bank size, unnormalized productMassFee, Gaussian rate and joint/slow fees must be carried from the one physical report. If a later numeric fee differs, physicalSharedDensityEntry_prefix_of_majorant accepts a real proved majorant; an independent witness equality is not such a proof.
+
+Here is the fixed-fee consumer on that already returned one R/E0. Use mN/slots from the same original menu, v for the native square-root band width, and w=t/128 for the actual estimate width. Each of cut/damping/lawMass/sheetMass/mtj/rawCost/rawMargin/rawJet/jointPaid is the corresponding original per-label report, restricted only to the actual equation domain. The consumer receives gamma itself and internally uses gamma/2.
+
+```lean
+  let f := quote.solvedSourceFees geometry
+  let count := ∑ o, Fintype.card (anchors.Label o true)
+  let bound := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
+  let H := max 1 (tol+quote.Kfast+quote.η)
+  let host := max (max anchors.stemBudget (max H H)) 2
+  let slow := max ((J.factorial:ℝ)*quote.pJ*(1+((J:ℝ)+1)*host)^J)
+    (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*quote.K*(1+((J:ℝ)+1)*H)^J)) 1)
+  let joint := (J.factorial:ℝ)*quote.jointFee*(1+((J:ℝ)+1)*
+    max (r*max quote.angularCap 1) (max (max anchors.stemBudget (max H H)) 2))^J
+  have src := physicalDemandJetFee_at_entry atlas geometry centers terminalWidth small chosen.block
+    g Fout smoothFout αt μpos μone 0 J par 32 (by norm_num) f state phase wavelength standard
+    (observed.prices 0).1 (observed.prices 0).2.1 hpde w length
+  have result := E₀.shared_density_at_prepaid_entry R order 0 J par 32 (by norm_num)
+    w bumps wOne small state.amplitude state.positive length count quote.λ quote.gaussianValue
+    anchors.productMassFee joint bound γ slow scalar hλ anchors.productMassFee_one quote.margin_pos oneSlow
+    mN slots nBound cut damping lawMass sheetMass v (quote.unit:ℝ) mtj obsHit rawCost rawMargin
+    rawJet jointPaid src hpde
+```
+
+PhysicalMixedBlockPrices' physicalMixedSite definition assigns atlas/window/closed/inside from the original atlas and geometry. Consequently the explicit fee in shared_density_at_prepaid_entry is this f after those original projections are unfolded; no second MTJ witness or unrelated existential price is equated. This snippet does not supply R/E0 or the physical report: those remain the actual earlier factory's output to be wired.
+
+The curvature's public receipt currently asks for a MeasuredQuarticTerminalRun. OriginalTightFeedbackHistory alone does not contain its actual normal/shape receipts. Use the same-election rooms/column prices and one spend_terminal, with the existing early, ratio, amplitude and base caps all paid before their corresponding choices. The original elect_full_quartic_measured_terminal helper would re-elect chosen; it cannot be used to identify two histories. A smaller curvature consumer may reuse the same prefix and funded-window facts actually used in Purchased2300's body, but cannot thereby manufacture the missing physical shape and node receipts.
+
+### Optional higher-order same-tail extension
+
+The actual first quartic stage has sufficient purchased order via physical_first_curvature_grade and native_quartic_moment_orders. No additional arbitrary top is needed for that specific use. The retained plan below addresses a later mixed observation/width consumer only if its required k+q exceeds the original purchased J. Merely increasing shapeOrder, or obtaining quotes for all m1, does not increase the actual correction class or the raw/joint prices of an already chosen state.
+
+At the existing NativeInstalledAnalyticTail proof, a requested top with covers:orders r≤top r can be paid in the same original purchase: highObs is the actual CorrectionSourceObservation at top r; firstCap is purchased at top0 and the later cap at top(k+1). The first installed map must have its genuine unweighted positive rows through top0, bought before h0. A source-reviewed stronger final field on the same tail is:
+
+```lean
+      ∀ r (p : State), PhysicalIterationStandard atlas c e small B.block g F ((e:ℝ)*μ) r p →
+        p.amplitude ≤ h → p.amplitude ≤ finiteExitCap atlas B tail room pos r →
+        ‖p.low atlas c e‖ ≤ room → ∀ N : ℕ, orders r ≤ N → N ≤ top r →
+        PhysicalCorrectionOrderAt atlas c e B.block g F μ L α room r N p
+```
+
+The corresponding replacement for the last proof branch is the following. It lowers only the original observation to the requested N and invokes nativeComparisonDemand_high_jets at that N, thereby obtaining its own exitGainPrice. It does not assume monotonicity of PhysicalCorrectionOrderAt or of its prices.
+
+```lean
+  · intro r p st smallAmp atSlot lowPaid N orderLe leTop
+    let w := p.width * p.amplitude^(B.block r).ε
+    let σ := (e:ℝ) * μ
+    let demand := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+    have slot : p.amplitude ≤ tail r :=
+      (atSlot.trans (finiteExitCap_le_uniform atlas B tail room pos r)).trans (min_le_left _ _)
+    have atExit : p.amplitude ≤ exit r := by
+      cases r with
+      | zero => exact smallAmp.trans hspec.2.2
+      | succ k => exact slot.trans ((min_le_right _ _).trans (min_le_right _ _))
+    have nativeCap := atExit.trans (physicalUniformThreshold_native atlas B.block original room pos c e small r).2
+    refine ⟨oldClass r p st smallAmp (atSlot.trans (finiteExitCap_mono atlas B tail old room pos below r)) lowPaid, ?_⟩
+    intro i y hy
+    refine ⟨?_, ?_⟩
+    · intro j hj hJ
+      have paidJ : j ≤ top r := hJ.trans leTop
+      cases r with
+      | zero =>
+        obtain ⟨_,_,_,test⟩ := perturb p.amplitude p.width p.positive
+          ((smallAmp.trans hFirst).trans (entry.trans (min_le_right _ _))) p.width_pos p.width_le_one
+        have ref := first i j hj paidJ y hy
+        have w1 : p.width*p.amplitude^(B.block 0).ε ≤ 1 :=
+          mul_le_one₀ p.width_le_one (Real.rpow_nonneg p.positive.le _)
+            (Real.rpow_le_one p.positive.le p.small.le (B.block 0).ε_pos.le)
+        have factor : (p.width*p.amplitude^(B.block 0).ε)^(j-1) ≤ 1 :=
+          pow_le_one₀ (mul_nonneg p.width_pos.le (Real.rpow_nonneg p.positive.le _)) w1
+        have scaled := (mul_le_of_le_one_left (norm_nonneg _) factor).trans ref
+        exact (test c e small μ hμ.le hμ1 p.position p.smooth lowPaid).2 F smooth demand i j hj paidJ y hy scaled
+      | succ k =>
+        exact laterRows k p.amplitude p.width p.positive (slot.trans ((min_le_right _ _).trans (min_le_left _ _)))
+          p.width_pos p.width_le_one μ hμ.le hμ1 p.position p.smooth lowPaid demand j hj paidJ i y hy
+    · exact nativeComparisonDemand_high_jets atlas unit c e small (B.block r) N
+        (((increasing r).trans (enough r)).trans orderLe) g F p.position smooth p.smooth μ p.amplitude p.width room
+        p.positive p.width_pos p.width_le_one pos.le nativeCap st.1 lowPaid i y hy
+        ((highObs r c e small i y hy).lower_grade leTop)
+```
+
+All surrounding tail/zero/reference-table proofs are the original ones. The old result is projected at N=orders r with le_rfl and covers r from this same strengthened tuple. The same min-budget construction in Measured preserves its original zeroth slot and installed amplitude. This remains a source candidate, not a new declaration, acceptance or request.
+
+These findings supersede the b70 missing-floor and4b81 missing-weak-book inventories below only at the stated mathematical pins. MTJ44 stays unchanged and UNVERIFIED; the earlier22 accepted nodes remain frozen, with total30. The remaining same-run actual-room/partition application, higher mixed-order budget when needed, unconditional PrescribedMetricTarget and whole native build remain OPEN. Original three direct agents continue on those concrete consumers.
+
+### Earlier b70 source inventory and optional receiver fragments
 
 Root completely read D's mathematical commits fe445f201ba2b11cbdc0e648de05320d8548ec55 and b70c9be24334e8bfa0d6352a18f2c07442f76c92. These mathematical drafts are not this window's main publication or native acceptance. At b70 the source blobs are Election d04cd98ad7b24e19fc9899786d9816b2e98bc5ee, Measured f30f209481a211cdc67b630a03d94151156b6e3c, Purchased47c778c13fc13f691af8c749b92f8c9e44cf1d8d. The current first partition uses the original on-flight quantitative construction once for the same R/E0, including PhysicalBumps, original amplitudes, early derivative prices and pointwise physicalMaterialOverlap. The old arbitrary finite-subcover construction survives as another export; it is no longer the actual first construction. The former lack of an early price for that first partition is therefore not a current missing supplier.
 
@@ -12852,19 +12994,19 @@ These lines belong before the actual state. The public MTJ demand supplier is un
 
 ```lean
   obtain ⟨E_D,hED,demandSupply⟩ := CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_forcingJet_bound
-    (κ:=ℕ⊕ℕ) atlas (Checks.outputGrade (blockExponent stage)) depth
+    (κ:=ℕ⊕ℕ) atlas (blocks.block stage).grade depth
   let initial := ‖integerFeedbackStressRead j₀‖*E_D
 ```
 
 ### Actual demand and existing shared-history consumer
 
-These lines follow the same report and ell. grade is the actual block.grade equality, not a new hypothesis about another block. finiteExitCap pays the complete smoothing buffer; ellSmooth supplies the distinct smoothing-width condition. The seed chart is the actual allocated equation E0.equation; MTJ's seed theorem permits its original F. This must not be confused with the divided family used in the later floor transfer.
+These optional slow-width lines follow the same report and ell. The demand constant is purchased at the already fixed (blocks.block stage).grade and actual depth; demandSupply receives that identical block with rfl. It therefore precedes the state without waiting for the output-grade callback, while depending on this fixed block grade. The later positive floor still uses the original output-grade callback. finiteExitCap pays the complete smoothing buffer; ellSmooth supplies the distinct smoothing-width condition. The seed chart is the actual allocated equation E0.equation; MTJ's seed theorem permits its original F. This must not be confused with the divided family used in the later floor transfer.
 
 ```lean
   have buffer := (physicalUniformThreshold_buffer atlas blocks.block caps guard hg stage state.positive
     (withinBudget.trans (finiteExitCap_le_uniform atlas blocks caps guard hg stage))
     state.width_pos state.width_le_one).2.2
-  have highAt (i : ↥E₀.labels) := demandSupply geometry centers terminalWidth small (blocks.block stage) grade
+  have highAt (i : ↥E₀.labels) := demandSupply geometry centers terminalWidth small (blocks.block stage) rfl
     g Fout smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wavelength
     standard.1 buffer ell ellSmooth (own i.val)
   have first (C₀ : ℝ) (i : ↥E₀.labels) : WeightedJetBound depth ell (O i)
@@ -12928,13 +13070,11 @@ The sheet/slot/reader terms are exactly those in the actual b70 declaration. Thi
   have u1 : 1 ≤ uC := le_max_left _ _
   have u0 : 0 ≤ uC := zero_le_one.trans u1
   have p0 (c₀ : ℝ) : budgetOf c₀ 0 = initial := by
-    change materialFeedbackPrice initial anchors.productMassFee reader sheet slotFee c₀ depth 0 = initial
-    rw [materialFeedbackPrice,Nat.strongRecOn_eq]
+    exact materialFeedbackPrice_zero initial anchors.productMassFee reader sheet slotFee c₀ depth
   have pS (c₀ : ℝ) (j : ℕ) : budgetOf c₀ (j+1) = reader*∑ b : Fin(j+1),
       let l := (j+1)-(b.val+1)
       slotFee (depth-(j+1)) (b.val+1)*(1+anchors.productMassFee*(sheet (depth-l)*max ‖c₀‖ (budgetOf c₀ l))) := by
-    change materialFeedbackPrice initial anchors.productMassFee reader sheet slotFee c₀ depth (j+1) = _
-    rw [materialFeedbackPrice,Nat.strongRecOn_eq]
+    exact materialFeedbackPrice_succ initial anchors.productMassFee reader sheet slotFee c₀ depth j
   have priced (k : ℕ) : budgetOf C k ≤ uC*budgetOf 1 k := by
     induction k using Nat.strong_induction_on with
     | h k ih =>
@@ -13047,7 +13187,7 @@ Set st=sharedTargets R order C, f=(st k).densityRead R E0 order k C i a, df to i
         exact ⟨p₀.1,fun p hp ↦ p₀.2 p (hp.trans (hle.trans (Nat.sub_le _ _)))⟩)
 ```
 
-### Floor propagation still required in the actual receiver
+### Historical b70 floor boundary, superseded in 4b81
 
 The b70 draft includes MTJ's strong interface because its parent includes b714. The actual Measured public chain still calls the old weak name at14161; its PhysicalMeanPrice predicate at10252 and the final Election selected result at12622 remain strict0<. The owner's latest progress comment is not used as proof that a stronger result exists at this fixed source pin. Root verified that the full71-line Anchors.exists_physical_template_prices block is unchanged from fe445. Its strong variant needs exactly the theorem name, selected0<→1≤, and the first MTJ call changed; all other binders and the slots.symm reindexing are retained. An old weak head can project the strong tuple with zero_lt_one.trans_le, without choosing another scalar or unit.
 
@@ -13061,6 +13201,6 @@ The four masked orders0,3,3,4 require a common observation-plus-width budget m+q
 
 The paper at pin60a95780, lines3195–3249, chooses the late Taylor/cubature orders after the small exponents and then buys the maximum finite input order before h. It does not impose Q≤feedbackDepth. A usable caller adjustment is to keep the physical output m and the same par/forced depth, but ask the Gaussian first source for auxiliary mBuy=m+Q+2. Then quarticFeedbackBase mBuy returns 0+3 = quarticFeedbackBase m returns 0+(Q+5). The existing native_quartic_moment_orders applies to every mBuy and pays the nominal-reader514 overhead. The real row/frame suppliers change finite fees and entry only; their physical h-gain exponent is independent of that requested J. Merely increasing shapeOrder, or keeping a late all-order nominal receipt, does not upgrade an already installed low-order correction state.
 
-The remaining supply is the actual initial installation: its firstMeasuredFeedbackOrder currently caps the first state at the former quartic order. The existing exists_correctionOrder_block, exists_correctionOrder_blockFamily_with_first and exists_prepaid_physicalCorrectionOrderClass can choose the new orders before firstCap/initial/h0 while preserving physical block.grade, epsilon, comparison and velocity fields. OriginalInstalledPositiveRows supplies actual high jets of the same installed F at the same terminal width; choose the shape purchase large enough before that installation. The whole original high-order receipt and first entry must be carried into the same run. Later positive block caps can preserve the original h0 only after this first purchase is complete.
+At the earlier b70 pin, the remaining supply was the initial installation: firstMeasuredFeedbackOrder capped its first state at the former quartic order. The911ad actual first-quartic use is now paid as described above; an additional higher mixed-order request still needs its real extra purchase. The existing exists_correctionOrder_block, exists_correctionOrder_blockFamily_with_first and exists_prepaid_physicalCorrectionOrderClass can choose the new orders before firstCap/initial/h0 while preserving physical block.grade, epsilon, comparison and velocity fields. OriginalInstalledPositiveRows supplies actual high jets of the same installed F at the same terminal width; choose the shape purchase large enough before that installation. The whole original high-order receipt and first entry must be carried into the same run. Later positive block caps can preserve the original h0 only after this first purchase is complete.
 
-These receiver fragments do not settle the owner's separate current issue that gamma may be selected after held and hence cannot be retroactively inserted into the first PDE budget. Our numerical tables are early relative to a fixed legitimate early book; they do not move a held-dependent margin before held. The same weak-E, original-ground lower-bound supplier remains an actual first-entrance obligation. ExactTheorem1, the unconditional PrescribedMetricTarget and the whole-repository native build remain OPEN. Original three direct agents continue; no new files, branches, runtimes, automation, descendants or accepted nodes are introduced by this handoff.
+At the earlier b70 pin, these receiver fragments did not move a held-dependent gamma before held. The911ad first weak-book, tested-ground and early-entry suppliers above now provide that source-level route. The remaining obligation is their application to the same actually installed run and returned R/E0, together with preserving the strong all-stage receipt; it is not a need to re-prove the old generic numerical history. ExactTheorem1, the unconditional PrescribedMetricTarget and the whole-repository native build remain OPEN. Original three direct agents continue; no new files, branches, runtimes, automation, descendants or accepted nodes are introduced by this handoff.
