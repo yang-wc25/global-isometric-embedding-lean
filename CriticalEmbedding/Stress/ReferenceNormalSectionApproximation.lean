@@ -7052,3 +7052,89 @@ theorem exists_local_stabilized_residual_normal_isometry_coordinates {n : ℕ} {
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff Topology
+
+/-- In residual normal coordinates, a transverse zero has an invertible derivative
+in its own chart, obtained by applying the inverse fiber coordinates to the section derivative. -/
+theorem exists_local_stabilized_residual_section_coordinates {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hunit : ∀ x, ‖N x‖ = 1)
+    (horiz : ∀ x, (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (m₀ : M) :
+    let X := PreEu n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let W := fun x ↦ (normalSpace (I := I) i x).comap
+      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+    ∃ U : Set M, IsOpen U ∧ m₀ ∈ U ∧
+      ∃ (J : M → X →L[ℝ] G) (Q : M → G →L[ℝ] X),
+        ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ J U ∧ ContMDiffOn I 𝓘(ℝ,G →L[ℝ] X) ∞ Q U ∧
+        (∀ x ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W x, (∀ v, J x v = (e v : G)) ∧
+          ∀ w : W x, Q x (w : G) = e.symm w) ∧
+        ∀ S : M → G, ContMDiffOn I 𝓘(ℝ,G) ∞ S U → (∀ x ∈ U, S x ∈ W x) →
+          let q := fun x ↦ Q x (S x)
+          ContMDiffOn I 𝓘(ℝ,X) ∞ q U ∧ (∀ x ∈ U, q x = 0 ↔ S x = 0) ∧
+          ∀ x ∈ U, S x = 0 →
+            let κ := extChartAt I x
+            let DS := fderiv ℝ (S ∘ κ.symm) (κ x)
+            DS.toLinearMap.range = W x →
+              ∃ B : X ≃L[ℝ] X, B.toContinuousLinearMap = (Q x).comp DS ∧
+                HasFDerivAt (q ∘ κ.symm) B.toContinuousLinearMap (κ x) := by
+  intro X G I W
+  obtain ⟨U,hU,hm₀,J,Q,hJ,hQ,hIso⟩ :=
+    exists_local_stabilized_residual_normal_isometry_coordinates i hi hinj N hN hunit horiz m₀
+  refine ⟨U,hU,hm₀,J,Q,hJ,hQ,hIso,?_⟩
+  intro S hS hmem q
+  refine ⟨hQ.clm_apply hS,?_,?_⟩
+  · intro x hx
+    obtain ⟨e,_,heQ⟩ := hIso x hx
+    let w : W x := ⟨S x,hmem x hx⟩
+    have hv : q x = e.symm w := heQ w
+    constructor
+    · intro h
+      have hw : w = 0 := e.symm.injective (by rw [← hv,h,map_zero])
+      exact congrArg Subtype.val hw
+    · intro h
+      change Q x (S x) = 0
+      rw [h,map_zero]
+  · intro x hx hzero κ DS hrange
+    obtain ⟨e,_,heQ⟩ := hIso x hx
+    let L := (Q x).comp DS
+    have hsur : Function.Surjective L := by
+      intro v
+      have hev : (e v : G) ∈ DS.toLinearMap.range := hrange.ge (e v).property
+      obtain ⟨h,hh⟩ := hev
+      change DS h = (e v : G) at hh
+      refine ⟨h,?_⟩
+      change Q x (DS h) = v
+      rw [hh, heQ (e v), e.symm_apply_apply]
+    have hinjL : Function.Injective L.toLinearMap :=
+      (LinearMap.injective_iff_surjective (f := L.toLinearMap)).mpr hsur
+    let B : X ≃L[ℝ] X := (LinearEquiv.ofBijective L.toLinearMap ⟨hinjL,hsur⟩).toContinuousLinearEquiv
+    have hBL : B.toContinuousLinearMap = L := by ext v; rfl
+    have hback : κ.symm (κ x) = x := κ.left_inv (mem_extChartAt_source x)
+    have hκ : ContMDiffAt I I ∞ κ.symm (κ x) :=
+      (contMDiffOn_extChartAt_symm (I := I) (n := ∞) x).contMDiffAt
+        ((isOpen_extChartAt_target (I := I) x).mem_nhds (mem_extChartAt_target x))
+    have hdQ : DifferentiableAt ℝ (Q ∘ κ.symm) (κ x) :=
+      ((hQ.contMDiffAt (hU.mem_nhds hx)).comp_of_eq (x := κ x) hκ hback).contDiffAt.differentiableAt (by simp)
+    have hdS : DifferentiableAt ℝ (S ∘ κ.symm) (κ x) :=
+      ((hS.contMDiffAt (hU.mem_nhds hx)).comp_of_eq (x := κ x) hκ hback).contDiffAt.differentiableAt (by simp)
+    have he := hdQ.hasFDerivAt.clm_apply hdS.hasFDerivAt
+    change HasFDerivAt (q ∘ κ.symm)
+      ((Q (κ.symm (κ x))).comp DS + (fderiv ℝ (Q ∘ κ.symm) (κ x)).flip (S (κ.symm (κ x)))) (κ x) at he
+    rw [hback,hzero,map_zero,add_zero] at he
+    refine ⟨B,hBL,?_⟩
+    rw [hBL]
+    exact he
+
+end CriticalEmbedding.Stress
+end
