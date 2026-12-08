@@ -8592,3 +8592,84 @@ theorem joined_one_real_specialLinearGroup
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+/-- Every real invertible matrix of positive determinant is joined to the
+identity through invertible matrices of positive determinant. -/
+theorem joined_one_real_generalLinearGroup_pos
+    {K : Type*} [Fintype K] [DecidableEq K]
+    (A : Matrix.GLPos K ℝ) : Joined 1 A := by
+  classical
+  rcases isEmpty_or_nonempty K with hK | hK
+  · letI := hK
+    have hA : A = 1 := by
+      apply Subtype.ext
+      apply Units.ext
+      exact Matrix.ext (fun i _ ↦ (IsEmpty.false i).elim)
+    simpa only [hA] using Joined.refl (1 : Matrix.GLPos K ℝ)
+  obtain ⟨i⟩ := hK
+  let d : ℝ := Matrix.GeneralLinearGroup.det A.val
+  have hd : 0 < d := (Matrix.mem_glpos A.val).mp A.property
+  let s := fun t : unitInterval ↦ (1 - (t : ℝ)) + (t : ℝ) * d
+  have hs : Continuous s :=
+    (continuous_const.sub continuous_subtype_val).add (continuous_subtype_val.mul continuous_const)
+  have hpos (t : unitInterval) : 0 < s t := by
+    by_cases ht : (t : ℝ) = 0
+    · simp [s, ht]
+    · exact add_pos_of_nonneg_of_pos (sub_nonneg.mpr t.property.2)
+        (mul_pos (lt_of_le_of_ne t.property.1 (Ne.symm ht)) hd)
+  let mat := fun v : ℝ ↦ Matrix.diagonal (fun j : K ↦ if j = i then v else 1)
+  have hprod (v w : ℝ) (hvw : v * w = 1) : mat v * mat w = 1 := by
+    change Matrix.diagonal _ * Matrix.diagonal _ = (1 : Matrix K K ℝ)
+    rw [Matrix.diagonal_mul_diagonal, Matrix.diagonal_eq_one]
+    funext j
+    by_cases hji : j = i <;> simp [hji, hvw]
+  have hdet (v : ℝ) : (mat v).det = v := by simp [mat, Matrix.det_diagonal]
+  let u (t : unitInterval) : Matrix.GeneralLinearGroup K ℝ :=
+    ⟨mat (s t), mat ((s t)⁻¹), hprod _ _ (mul_inv_cancel₀ (hpos t).ne'),
+      hprod _ _ (inv_mul_cancel₀ (hpos t).ne')⟩
+  have hdu (t : unitInterval) : (Matrix.GeneralLinearGroup.det (u t) : ℝ) = s t := hdet _
+  let pathPt (t : unitInterval) : Matrix.GLPos K ℝ :=
+    ⟨u t, (Matrix.mem_glpos _).mpr (lt_of_lt_of_eq (hpos t) (hdu t).symm)⟩
+  have hmatCont (f : unitInterval → ℝ) (hf : Continuous f) :
+      Continuous (fun t ↦ mat (f t)) := by
+    have hvec : Continuous (fun (t : unitInterval) (j : K) ↦ if j = i then f t else 1) :=
+      continuous_pi (fun j ↦ hf.if_const (j = i) continuous_const)
+    exact hvec.matrix_diagonal
+  have hu : Continuous u := Units.continuous_iff.mpr
+    ⟨hmatCont s hs, hmatCont _ (hs.inv₀ (fun t ↦ (hpos t).ne'))⟩
+  have hp : Joined (1 : Matrix.GLPos K ℝ) (pathPt 1) := by
+    refine ⟨{ toFun := pathPt
+              continuous_toFun := hu.subtype_mk (fun t ↦ (pathPt t).property)
+              source' := ?_
+              target' := rfl }⟩
+    apply Subtype.ext
+    apply Units.ext
+    change mat (s 0) = 1
+    simp [mat, s]
+  have hend : Matrix.GeneralLinearGroup.det (pathPt 1).val =
+      Matrix.GeneralLinearGroup.det A.val := by
+    apply Units.ext
+    exact (hdu 1).trans (by simp [s, d])
+  let g := A * (pathPt 1)⁻¹
+  have hg : Matrix.GeneralLinearGroup.det g.val = 1 := by
+    change Matrix.GeneralLinearGroup.det (A.val * (pathPt 1).val⁻¹) = 1
+    rw [map_mul, map_inv, hend, mul_inv_cancel]
+  let k : (Matrix.GeneralLinearGroup.det : Matrix.GeneralLinearGroup K ℝ →* ℝˣ).ker := ⟨g.val, hg⟩
+  let L := (Matrix.SpecialLinearGroup.toGLKerEquiv (n := K) (R := ℝ)).symm k
+  have hL : Matrix.SpecialLinearGroup.toGLPos L = g := by
+    apply Subtype.ext
+    exact congrArg (fun w : (Matrix.GeneralLinearGroup.det : Matrix.GeneralLinearGroup K ℝ →* ℝˣ).ker ↦ w.val)
+      (Matrix.SpecialLinearGroup.toGLKerEquiv.apply_symm_apply k)
+  have hinc : Continuous (Matrix.SpecialLinearGroup.toGLPos :
+      Matrix.SpecialLinearGroup K ℝ → Matrix.GLPos K ℝ) :=
+    (Matrix.SpecialLinearGroup.continuous_toGL (n := K) (R := ℝ)).subtype_mk
+      (fun L ↦ (Matrix.SpecialLinearGroup.toGLPos L).property)
+  have hpath : Joined 1 g := by
+    simpa only [map_one, hL] using (joined_one_real_specialLinearGroup L).map hinc
+  simpa only [one_mul, g, mul_assoc, inv_mul_cancel, mul_one] using hpath.mul hp
+
+end CriticalEmbedding.Stress
+end
