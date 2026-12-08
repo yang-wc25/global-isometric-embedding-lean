@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import CriticalEmbedding.Coefficients.NativeGaussianGroupRegularity
 import CriticalEmbedding.Coefficients.NativeMovingGaussianPrices
@@ -594,6 +595,55 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_coefficient_jets
     (fun _ => K) (fun _ => prog.region) (fun _ => compact) (fun _ => prog.opened) (fun _ => sub)
     (fun i => (prog.ambientReaders_smooth names basis href width spray hf hflag hsite hinner hsol gonto i).of_le (by simp))
 
+
+/-- One bound is chosen on the original marked core before choosing a terminal normal
+frame or a terminal scale. The paid observation at the terminal point carries the
+Euclidean norm, so its fixed coordinate change is included in the price. -/
+theorem MaterialKernelPatch.RawSignedProgram.compact_original_polar_reader_price
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (K : Set Z) (compact : IsCompact K) (sub : K⊆prog.region) :
+    let J := ((EuclideanSpace.equiv (Fin («D».beforePulse+1)) ℝ).toContinuousLinearMap).prodMap
+      (ContinuousLinearMap.id ℝ Amb)
+    ∃ M₀ : ℝ,0<M₀ ∧ ∀ w∈K,∀ i : Index,∃ hp : w.1∈P.rawSource,
+      ∀ {t k : ℕ} (later : Fin t ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin k))
+        (frame : CriticalEmbedding.E k ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1),
+        let e := P.gaussianNormalRead w.1.1 w.1.2 hp later frame (prog.u i.1 w) (prog.right i.1 w i.2)
+        ∀ R : (CriticalEmbedding.E («D».beforePulse+1) × Amb) →L[ℝ] ℝ,
+          (∀ z, R z = paidNormalCovector later e ((EuclideanSpace.equiv (Fin («D».beforePulse+1)) ℝ) z.1) +
+            weakNormalCovector later frame e ((Nrm (μ w.1.2).1.1).orthogonalProjectionOnto z.2)) →
+          R=(prog.ambientReaders names basis w i).comp J ∧ ‖R‖≤M₀ := by
+  intro J
+  obtain ⟨B₀,posB,price⟩ := prog.compact_ambient_coefficient_jets names basis href width spray hf hflag hsite
+    hinner hsol gonto 0 K compact sub
+  refine ⟨B₀*(‖J‖+1),mul_pos posB (by positivity),?_⟩
+  intro w hw i
+  obtain ⟨hp,_,_,_,_,onto',right,_⟩ := prog.physical w (sub hw)
+  refine ⟨hp,?_⟩
+  intro t k later frame e R onPacket
+  let actual := P.gaussianAmbientReader w.1 hp later frame (prog.u i.1 w) (prog.right i.1 w i.2)
+  have exactRow : R=actual.comp J := by
+    apply ContinuousLinearMap.ext
+    intro z
+    exact onPacket z
+  have same : actual=prog.ambientReaders names basis w i := by
+    unfold MaterialKernelPatch.RawSignedProgram.ambientReaders
+    rw [dif_pos hp]
+    exact P.gaussianAmbientReader_independent b width spray w.1 hp imm onto' (gonto _) later frame
+      names (basis w.1.2) (prog.u i.1 w) (prog.right i.1 w i.2) (right i.1 i.2)
+  have eq := exactRow.trans (congrArg (fun a : Obs →L[ℝ] ℝ => a.comp J) same)
+  have bound : ‖prog.ambientReaders names basis w i‖≤B₀ := by
+    simpa only [norm_iteratedFDeriv_zero] using price i 0 (le_refl 0) w hw
+  refine ⟨eq,?_⟩
+  rw [eq]
+  calc
+    _ ≤ ‖prog.ambientReaders names basis w i‖*‖J‖ := ContinuousLinearMap.opNorm_comp_le _ _
+    _ ≤ B₀*‖J‖ := mul_le_mul_of_nonneg_right bound (norm_nonneg _)
+    _ ≤ B₀*(‖J‖+1) := mul_le_mul_of_nonneg_left (by linarith) posB.le
+
 /-- Arbitrary smooth changes of material, raw and stress coordinates
 are applied to the actual ambient covector before taking derivatives. -/
 theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_pullback_jets
@@ -664,10 +714,229 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_gaussian_prices
       fun j hj w hw => (products.2 j hj w hw).trans (le_max_left _ _)⟩
   · exact fun i j hj w hw => (coefficients i j hj w hw).trans (le_max_right _ _)
 
+/-- Bound on both original covectors of a selected group at one lifted mark,
+uniform over later orthonormal normal coordinates and funded-row orders. -/
+def MaterialKernelPatch.RawSignedProgram.originalReaderBoundAt
+    (w : Z) (j : Gamma) (cap : ℝ) : Prop :=
+  ∃ hp : w.1∈P.rawSource,∀ i : Fin 2,
+    ∀ {t k : ℕ} (later : Fin t ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin k))
+      (frame : CriticalEmbedding.E k ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1),
+      let e := P.gaussianNormalRead w.1.1 w.1.2 hp later frame (prog.u j w) (prog.right j w i)
+      let J := ((EuclideanSpace.equiv (Fin («D».beforePulse+1)) ℝ).toContinuousLinearMap).prodMap
+        (ContinuousLinearMap.id ℝ Amb)
+      let actual := (P.gaussianAmbientReader w.1 hp later frame (prog.u j w) (prog.right j w i)).comp J
+      ‖actual‖≤cap ∧ ∀ R : (CriticalEmbedding.E («D».beforePulse+1) × Amb) →L[ℝ] ℝ,
+        (∀ z, R z = paidNormalCovector later e ((EuclideanSpace.equiv (Fin («D».beforePulse+1)) ℝ) z.1) +
+          weakNormalCovector later frame e ((Nrm (μ w.1.2).1.1).orthogonalProjectionOnto z.2)) →
+        R=actual ∧ ‖R‖≤cap
 
 end Program
 end Patch
 
+
+section BufferedPrice
+
+open scoped Matrix.Norms.Elementwise
+
+local notation "Moving" radius B => MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+  (lo := lo) (hi := hi) radius B
+local notation "UnitAt" radius B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+  (lo := lo) (hi := hi) g radius B
+local notation "S" P p a => (a,((P).rawRead (p,a)).2)
+local notation "Cmp" P p a ha imm => (P).cubicCompression b p (S P p a) ((P).within_support (materialRawDecode p,a) ha) imm
+local notation "Register" P s => Submodule.span ℝ (Set.range ((P).cubicBeta s))
+local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
+private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
+local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)
+
+def PaidGaussianReaderRoom (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (sign : ℝ)
+    (order : ℕ) (O : Set (Moving radius B)) (κ price bound : ℝ) : Prop :=
+  ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (q,a)∈P.rawSource),
+    let s := S P q a
+    let cmp := Cmp P q a ha imm
+    ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
+      finrank ℝ plane=n/9 ∧
+      ∃ (F : RegularSignedGroupFamily (Forms P s) cmp onto τ sign plane (Register P s) (originalMaterialPivot pivot)
+        (P.cubicBeta s) (P.cubicMask s) n) (prog : P.RawSignedProgram b q a ha imm F) (j : Fin (n/(17*96)))
+        (v : Fin 96 → ℝ) (K : Set ((Parameter×ChartSpace)×CubicKernelCoordinates cmp.ker)),
+        IsCompact K ∧ K⊆prog.region ∧ prog.gaussianCoreReadings g j v K κ ∧
+          prog.gaussianJetBounds Names (NB imm μ) (TC μ) order K price ∧
+          (∀ w∈K,prog.originalReaderBoundAt w j bound) ∧
+          ∀ y∈O,∃ w : P.rawSource × CubicKernelCoordinates cmp.ker,(w.1.val,w.2)∈K ∧
+            P.movingStressMarkMap b q a ha imm w=y
+
+def FiniteGaussianReaderRooms (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q p : Parameter) (sign : ℝ)
+    (order : ℕ) (r κ price bound : ℝ) : Prop :=
+  ∃ count : ℕ,∃ O : Fin count → Set (Moving radius B),
+    (∀ i,IsOpen (O i) ∧ ∃ low cap cost : ℝ,κ≤low ∧ cap≤price ∧ cost≤bound ∧
+      PaidGaussianReaderRoom b «D» raw z m ρ sf θ d ds ε δ C code g ord radius B imm q sign order (O i) low cap cost) ∧
+    ∀ y∈UnitAt radius B,y.val.1∈Metric.closedBall p r → ∃ i,y∈O i
+
+local notation "Room" ord radius B imm q sign order O κ price => PaidGaussianRoom b «D» raw z m ρ sf θ d ds ε δ C code
+  g ord radius B imm q sign order O κ price
+local notation "Priced" ord radius B imm q sign order O κ price bound => PaidGaussianReaderRoom b «D» raw z m
+  ρ sf θ d ds ε δ C code g ord radius B imm q sign order O κ price bound
+local notation "Atlas" ord radius B imm q p sign order r κ price => FiniteGaussianRooms b «D» raw z m
+  ρ sf θ d ds ε δ C code g ord radius B imm q p sign order r κ price
+local notation "ReaderAtlas" ord radius B imm q p sign order r κ price bound => FiniteGaussianReaderRooms b «D» raw z m
+  ρ sf θ d ds ε δ C code g ord radius B imm q p sign order r κ price bound
+
+variable {«D» raw z m ρ sf θ d ds ε δ C code b g}
+  {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
+  {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {q p : Parameter} {order : ℕ} {sign r κ price : ℝ}
+
+/-- The core and winning index are those of the given funded room. -/
+theorem PaidGaussianRoom.with_original_reader_bound
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    {O : Set (Moving radius B)} (room : Room ord radius B imm q sign order O κ price) :
+    ∃ bound>0,Priced ord radius B imm q sign order O κ price bound := by
+  obtain ⟨μ,P,a,ha,onto,τ,plane,pivot,dim,F,L,j,v,K,compact,sub,core,jets,hit⟩ := room
+  obtain ⟨bound,positive,pay⟩ := L.compact_original_polar_reader_price Names (NB imm μ) href
+    width spray hf hflag hsite hinner hsol gonto K compact sub
+  refine ⟨bound,positive,μ,P,a,ha,onto,τ,plane,pivot,dim,F,L,j,v,K,compact,sub,core,jets,?_,hit⟩
+  intro w hw
+  obtain ⟨hp,_⟩ := pay w hw (j,0)
+  refine ⟨hp,?_⟩
+  intro i t k later frame e J actual
+  obtain ⟨hp',bound'⟩ := pay w hw (j,i)
+  have original := bound' later frame actual (fun _ => rfl)
+  refine ⟨original.2,?_⟩
+  intro R hR
+  have other := bound' later frame R hR
+  exact ⟨other.1.trans original.1.symm,other.2⟩
+
+/-- The sum runs over the elected finite cover. Its members and their
+stress lifts are the ones furnishing the spectral tests and jet prices. -/
+theorem FiniteGaussianRooms.with_original_reader_bound
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (atlas : Atlas ord radius B imm q p sign order r κ price) :
+    ∃ total>0,∀ bound≥total,ReaderAtlas ord radius B imm q p sign order r κ price bound := by
+  classical
+  obtain ⟨count,O,paid,cover⟩ := atlas
+  have localPrice (i : Fin count) : ∃ low high cost : ℝ,
+      κ≤low ∧ high≤price ∧ 0<cost ∧ Priced ord radius B imm q sign order (O i) low high cost := by
+    obtain ⟨_,low,high,hl,hh,room⟩ := paid i
+    obtain ⟨cost,hc,data⟩ := room.with_original_reader_bound href width spray hf hflag hsite hinner hsol gonto
+    exact ⟨low,high,cost,hl,hh,hc,data⟩
+  choose low high cost hl hh hc data using localPrice
+  let total := 1+∑ i,cost i
+  have nonneg : 0≤∑ i,cost i := Finset.sum_nonneg fun i _ => (hc i).le
+  refine ⟨total,by dsimp [total]; linarith,?_⟩
+  intro bound hbound
+  refine ⟨count,O,?_,cover⟩
+  intro i
+  have le : cost i ≤ ∑ j,cost j :=
+    Finset.single_le_sum (f := cost) (fun j _ => (hc j).le) (Finset.mem_univ i)
+  have le' : cost i≤total := by dsimp [total]; linarith
+  exact ⟨(paid i).1,low i,high i,cost i,hl i,hh i,le'.trans hbound,data i⟩
+
+end BufferedPrice
+
+
+section OriginalHistory
+
+open NativeStress
+local notation "lowerₚ" => materialPulseLower 4
+local notation "upperₚ" => materialPulseUpper 4
+local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
+local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
+local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+
+
+open Endpoint CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+variable (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+  (fields : ReferencePulseFields (f := f) weight weak)
+
+local notation "Regular" B:arg q:arg imm:arg => OriginalRegularSignedGroupRotation b «D» raw z m
+  ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q
+local notation "Rotation" B:arg q:arg imm:arg => OriginalFourRotation b «D» raw z m
+  ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q
+local notation "Units" B => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
+  (f := f) (lo := lowerₚ) (hi := upperₚ) g radius₁ B
+local notation "Reads" spray q => OriginalGaussianReads («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+  (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (seed := seed) (χ := χ)
+  (weight := weight) (weak := weak) (fields := fields) spray q
+
+
+local notation "Stable" B imm q sign y => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
+  orderₚ radius₁ B imm q sign y
+local notation "Signed" B imm q sign y => SignedGaussianDirection (b := b) (imm := imm) (radius := radius₁)
+  (B := B) (q := q) (sign := sign) (ord := orderₚ) y
+/-- The same buffered rotation buys one original polar-reader bound for both
+signs. The bound precedes every pulse, row order and polar frame in its uses. -/
+def BufferedGaussianReaderProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+  ∃ E : UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε (lo := lowerₚ) (hi := upperₚ),
+    ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ⊆V ∧
+      ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
+      (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+        (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+      ∃ spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
+        ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ U : Set Parameter,IsOpen U → 0∈U →
+          ∃ q∈U,∃ p∈U,extra p ∧ Regular B p imm ∧ Rotation B p imm ∧
+            (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B p y i)=1) ∧ Reads spray p ∧
+            MaterialPairRegular z (f := f) orderₚ radius₁ B p ∧
+            (∀ y∈Units B,y.val.1=p → ∀ sign : ℝ,sign=1 ∨ sign= -1 → Stable B imm q sign y) ∧
+            (∀ y : MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+              (lo := lowerₚ) (hi := upperₚ) radius₁ B,y.val.1=p → y.val.2.1.snd≠0 →
+              ∀ sign : ℝ,sign=1 ∨ sign= -1 → Signed B imm q sign y) ∧
+            ∀ order : ℕ,∃ r κ cap bound : ℝ,0<r ∧ 0<κ ∧ 0<cap ∧ 0<bound ∧
+              ∀ sign : ℝ,sign=1 ∨ sign= -1 →
+                FiniteGaussianReaderRooms b «D» raw z m ρ sf θ d ds ε δ C code g orderₚ radius₁ B imm q p sign
+                  order r κ cap bound
+
+theorem BufferedGaussianProgram.with_original_reader_bound
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    {base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n)} {sw : Fin 2 → M → ℝ}
+    {cores supports : Site → Set M} {margin : ℝ}
+    (sites : InstalledRewrittenSites (I := IM) pos «D».name raw base ρ sf θ sw cores supports d ds margin)
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    {rad : ℝ} (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
+    (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
+    BufferedGaussianReaderProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm := by
+  obtain ⟨E,V,B,opened,slab,smooth,norm,compare,spray,pick⟩ := program
+  refine ⟨E,V,B,opened,slab,smooth,norm,compare,spray,?_⟩
+  intro extra ae U openU origin
+  obtain ⟨q,hq,p,hp,test,regular,rotation,energy,reads,pair,stable,signs,menus⟩ :=
+    pick extra ae U openU origin
+  refine ⟨q,hq,p,hp,test,regular,rotation,energy,reads,pair,stable,signs,?_⟩
+  intro order
+  obtain ⟨r,κ,cap,hr,hκ,hcap,menu⟩ := menus order
+  have onto (k : PaidMark n M lowerₚ upperₚ) :
+      Surjective (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε k) :=
+    ((geom.choose_spec.2.2.1 k).1).1.1
+  have pay (sg : ℝ) (hs : sg=1 ∨ sg= -1) :=
+    (menu sg hs).with_original_reader_bound href (materialPulseInterval 4).2.1 spray hf hflag
+      sites.layout.selector_smooth sites.layout.donor_smooth solved.2.1 onto
+  obtain ⟨plus,hplus,payPlus⟩ := pay 1 (Or.inl rfl)
+  obtain ⟨minus,hminus,payMinus⟩ := pay (-1) (Or.inr rfl)
+  refine ⟨r,κ,cap,max plus minus,hr,hκ,hcap,hplus.trans_le (le_max_left _ _),?_⟩
+  intro sg hs
+  rcases hs with rfl | rfl
+  · exact payPlus _ (le_max_left _ _)
+  · exact payMinus _ (le_max_right _ _)
+
+end OriginalHistory
+
+#print axioms PaidGaussianRoom.with_original_reader_bound
+#print axioms FiniteGaussianRooms.with_original_reader_bound
+#print axioms BufferedGaussianProgram.with_original_reader_bound
 #print axioms MaterialKernelPatch.gaussianAmbientReader_original_stress
 #print axioms MaterialKernelPatch.gaussianAmbientReader_unique_original
 #print axioms MaterialKernelPatch.gaussianAmbientReader_independent
@@ -677,6 +946,7 @@ end Patch
 #print axioms MaterialKernelPatch.gaussianAmbientFamily_smoothOn
 #print axioms MaterialKernelPatch.compact_ambient_family_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.ambientReaders_smooth
+#print axioms MaterialKernelPatch.RawSignedProgram.compact_original_polar_reader_price
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_coefficient_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_pullback_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_fixed_parameter_jets
