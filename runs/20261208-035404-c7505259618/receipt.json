@@ -1,0 +1,136 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T03:57:49Z",
+  "commit_sha": "a1333f91cf7638419b558a45dc65e782e0492f88",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 18,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Incidence.Mainline",
+    "CriticalEmbedding.Coefficients.Mainline",
+    "CriticalEmbedding.SignedPencils.P02.HardyKoszulEdgeMatrix",
+    "CriticalEmbedding.SignedPencils.P04.MovingAngularTransversality",
+    "CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow",
+    "CriticalEmbedding.Convergence.PhysicalComparisonLowJets",
+    "CriticalEmbedding.Convergence.PhysicalQuarticContinuation",
+    "CriticalEmbedding.Convergence.PhysicalReferenceJetBudget",
+    "CriticalEmbedding.Coefficients.InstalledPaidWindow",
+    "CriticalEmbedding.Coefficients.RewrittenDetectorElection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P02.hardyPhysicalKoszulEntry_down",
+    "CriticalEmbedding.SignedPencils.P02.hardyPhysicalKoszul_symmetric",
+    "CriticalEmbedding.SignedPencils.P02.hardyPhysicalKoszulEntry_compactCommutes",
+    "CriticalEmbedding.SignedPencils.P04.pulledAngularFamily_smooth",
+    "CriticalEmbedding.SignedPencils.P04.exists_actual_stress_pullback",
+    "CriticalEmbedding.SignedPencils.P04.eventually_actual_shape_angular_transverse",
+    "CriticalEmbedding.SignedPencils.P04.metricRowRightInverse_smooth",
+    "CriticalEmbedding.SignedPencils.P04.fullShapeJetTableFor_smooth",
+    "CriticalEmbedding.SignedPencils.P04.eventually_ordinary_shape_phase_in",
+    "CriticalEmbedding.SignedPencils.P04.eventually_full_shape_spectral_endpoints",
+    "CriticalEmbedding.Coefficients.FlagStarRows.paidSiteColor_injective_on_colors",
+    "CriticalEmbedding.Coefficients.FlagStarRows.installed_paid_physical_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_detector_branch",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_program_detector",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_installed_detector",
+    "CriticalEmbedding.Convergence.UniformPhysicalImmersionGuard.comparisonLowJets",
+    "CriticalEmbedding.Convergence.exists_prepaid_physicalComparison_low_jets",
+    "CriticalEmbedding.Convergence.UniformPhysicalComparisonLowJets.at_state",
+    "CriticalEmbedding.Convergence.PhysicalQuarticPacketSolve",
+    "CriticalEmbedding.Convergence.QuarticPacketFamily.native_bound",
+    "CriticalEmbedding.Convergence.physicalCorrection_of_quarticPackets",
+    "CriticalEmbedding.Convergence.physicalFiniteContinuation_of_quarticPackets",
+    "CriticalEmbedding.Convergence.nativeReferenceMap_installed_step",
+    "CriticalEmbedding.Convergence.nativeReferenceMap_installed_sum",
+    "CriticalEmbedding.Convergence.nativeReferenceMap_eq_centered_jet",
+    "CriticalEmbedding.Convergence.nativeReferenceMap_installed_jet",
+    "CriticalEmbedding.Convergence.installed_firstArray_jet_budget",
+    "CriticalEmbedding.Convergence.raw_firstArray_jet_share",
+    "CriticalEmbedding.Convergence.installed_initial_firstArray_table_le",
+    "CriticalEmbedding.Convergence.installed_initial_firstArray_table",
+    "CriticalEmbedding.Convergence.installed_reference_firstBlock_allocated",
+    "CriticalEmbedding.Convergence.installed_reference_firstBlock_coefficients",
+    "CriticalEmbedding.Convergence.installed_reference_firstBlock_half",
+    "CriticalEmbedding.Convergence.RealizedSprayNativeClass.blockEntrance_and_referenceJets",
+    "CriticalEmbedding.Convergence.RealizedSprayNativeClass.blockEntrance_and_referenceJets_half"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Incidence/Mainline.lean": {
+      "bytes": 3117,
+      "git_blob_sha": "786aa082676d2a159a2ccc3b8e86de3fc4178cdb"
+    },
+    "CriticalEmbedding/Coefficients/Mainline.lean": {
+      "bytes": 47768,
+      "git_blob_sha": "a77e39d732e281a140e867d381cc8bfc78c8c62f"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyKoszulEdgeMatrix.lean": {
+      "bytes": 22186,
+      "git_blob_sha": "059f52df4a1dffe87b77a22fd5e2a4fa17e2f4e0"
+    },
+    "CriticalEmbedding/SignedPencils/P04/MovingAngularTransversality.lean": {
+      "bytes": 9926,
+      "git_blob_sha": "25e2750ed40ad533acb78ae06cadf0f7f291f68a"
+    },
+    "CriticalEmbedding/SignedPencils/P04/PhysicalShapePhaseWindow.lean": {
+      "bytes": 17689,
+      "git_blob_sha": "42bc6ab82c26cb2c0db0cb632e8c24a3d1699ec4"
+    },
+    "CriticalEmbedding/Convergence/PhysicalComparisonLowJets.lean": {
+      "bytes": 10281,
+      "git_blob_sha": "04f692af1978d160aef7c2d95591c4276959e590"
+    },
+    "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean": {
+      "bytes": 31261,
+      "git_blob_sha": "6a3a9233878c988a101bc4a8dc14db2d01c4e5c4"
+    },
+    "CriticalEmbedding/Convergence/PhysicalReferenceJetBudget.lean": {
+      "bytes": 28561,
+      "git_blob_sha": "5e4f841bef712cce5bce5da2451999db5efe48fc"
+    },
+    "CriticalEmbedding/Coefficients/InstalledPaidWindow.lean": {
+      "bytes": 13384,
+      "git_blob_sha": "d662f3be95ef828640a3cf4bd3eb2fd69cbc814c"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenDetectorElection.lean": {
+      "bytes": 24905,
+      "git_blob_sha": "328af627b66b66b5a754d847fb64ee3d2e66112d"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Incidence.Mainline CriticalEmbedding.Coefficients.Mainline CriticalEmbedding.SignedPencils.P02.HardyKoszulEdgeMatrix CriticalEmbedding.SignedPencils.P04.MovingAngularTransversality CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow CriticalEmbedding.Convergence.PhysicalComparisonLowJets CriticalEmbedding.Convergence.PhysicalQuarticContinuation CriticalEmbedding.Convergence.PhysicalReferenceJetBudget CriticalEmbedding.Coefficients.InstalledPaidWindow CriticalEmbedding.Coefficients.RewrittenDetectorElection",
+      "exit_code": 1,
+      "duration_sec": 201.89,
+      "output_bytes": 1843948
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 229.07
+}
