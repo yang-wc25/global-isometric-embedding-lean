@@ -141,6 +141,59 @@ private theorem ambient_master_support_menu {W : Type*} [Fintype W] {sAll : ℕ}
     by_contra hne
     exact hn (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hne⟩)
 
+/-- The support cost is proved with an abstract ambient enumeration.
+The canonical finite enumeration is substituted only after this proof. -/
+private theorem rewritten_ambient_active_card {sAll : ℕ} (pos : 0<n)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) (w : Fin q → ℝ)
+    (hw : unrelatedCount (ordinarySlots name) w ≤ 3*n)
+    (allName : Fin sAll ≃ FullPositions n pos (I₀ ⊕ Edge (oldIncidence pos))) :
+    (activeOrdinary allName
+      (ambientCoefficient (nameInclusion o (name.trans (fullEquiv o)) allName) w)).card≤39*n := by
+  have hA : Fintype.card (RetainedPlanePoint n)≤36*n := by
+    have hp := oldVertexCount_le pos
+    rw [Nat.card_sum,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at hp
+    omega
+  have counts := padded_active_bound o (name.trans (fullEquiv o)) allName w
+  rw [genuineActive_original] at counts
+  have original : (activeOrdinary name w).card≤3*n :=
+    (activeOrdinary_card name w).le.trans hw
+  exact counts.trans ((Nat.add_le_add original hA).trans (by omega))
+
+/-- The sparse padded equation is independent of the choice of ambient
+enumeration. Keeping that enumeration abstract isolates all matrix transport
+from the reduction of the canonical finite-type equivalence. -/
+private theorem rewritten_master_graph_named {sAll : ℕ} (hn : 9≤n) (pos : 0<n)
+    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
+    (en : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) (w : Fin q → ℝ)
+    (hw : unrelatedCount (ordinarySlots name) w ≤ 3*n)
+    (allName : Fin sAll ≃ FullPositions n pos (I₀ ⊕ Edge (oldIncidence pos))) :
+    let Δ := extendedDegree (oldDegree n)
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+    ∃ g : SparseStarMenu n v 6000000000 Δ, ∀ h u v' : Fin 2 → Fin (count n) → ℝ,
+      let Z := masterEquation layout en (keptScale c o) (name.trans (fullEquiv o)) w h u v'
+      ∀ i j, j ∉ g.val i → paddedSquare f Z (e i) (e j) = 0 := by
+  intro Δ layout f
+  let W := I₀ ⊕ Edge (oldIncidence pos)
+  let reduced := name.trans (fullEquiv (inc := oldIncidence pos) o)
+  let z := ambientCoefficient (nameInclusion o reduced allName) w
+  have hkeep : (activeOrdinary allName z).card≤39*n :=
+    rewritten_ambient_active_card pos name o w hw allName
+  obtain ⟨g,support⟩:=ambient_master_support_menu (W:=W) hn pos e l r hl hr en c hc allName z hkeep
+  refine ⟨g,?_⟩
+  intro h u v' Z i j hj
+  let L₀ : Fin 2 → Layout (Fin (colors n+12)) (Quints n) (Triples n) := layout
+  let h₀ : Fin 2 → Fin (colors n+12) → ℝ := h
+  let u₀ : Fin 2 → Fin (colors n+12) → ℝ := u
+  let v₀ : Fin 2 → Fin (colors n+12) → ℝ := v'
+  have matrixEq := padded_master_equation (inc:=oldIncidence pos) (I₀:=I₀)
+    (Q:=Quints n) (T:=Triples n) (m:=colors n) L₀ en c o reduced allName w h₀ u₀ v₀
+  have entry : paddedSquare f Z (e i) (e j)=masterEquation L₀ en c allName z h₀ u₀ v₀ (e i) (e j) :=
+    congrArg (fun B : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => B (e i) (e j)) matrixEq
+  exact entry.trans (support h u v' i j hj)
+
 /-- One menu element works for all two-bank coefficients and all angles
 when the ordinary support is fixed. Moved edges consume at most the
 points of one line in addition to the genuine three-n allowance. -/
@@ -156,33 +209,9 @@ theorem rewritten_master_graph (hn : 9≤n) (pos : 0<n)
     ∃ g : SparseStarMenu n v 6000000000 Δ, ∀ h u v' : Fin 2 → Fin (count n) → ℝ,
       let Z := masterEquation layout en (keptScale c o) (name.trans (fullEquiv o)) w h u v'
       ∀ i j, j ∉ g.val i → paddedSquare f Z (e i) (e j) = 0 := by
-  intro Δ layout f
-  let W := I₀ ⊕ Edge (oldIncidence pos)
-  let allName := (Fintype.equivFin (FullPositions n pos W)).symm
-  let reduced := name.trans (fullEquiv (inc := oldIncidence pos) o)
-  let z := ambientCoefficient (nameInclusion o reduced allName) w
-  let K := activeOrdinary allName z
-  have hA : Fintype.card (RetainedPlanePoint n)≤36*n := by
-    have hp := oldVertexCount_le pos
-    rw [Nat.card_sum,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at hp
-    omega
-  have hkeep : K.card≤39*n := by
-    have counts := padded_active_bound o (name.trans (fullEquiv o)) allName w
-    rw [genuineActive_original] at counts
-    have original : (activeOrdinary name w).card≤3*n := (activeOrdinary_card name w).le.trans hw
-    exact counts.trans ((Nat.add_le_add original hA).trans (by omega))
-  obtain ⟨g,support⟩:=ambient_master_support_menu (W:=W) hn pos e l r hl hr en c hc allName z hkeep
-  refine ⟨g,?_⟩
-  intro h u v' Z i j hj
-  let L₀ : Fin 2 → Layout (Fin (colors n+12)) (Quints n) (Triples n) := layout
-  let h₀ : Fin 2 → Fin (colors n+12) → ℝ := h
-  let u₀ : Fin 2 → Fin (colors n+12) → ℝ := u
-  let v₀ : Fin 2 → Fin (colors n+12) → ℝ := v'
-  have matrixEq := padded_master_equation (inc:=oldIncidence pos) (I₀:=I₀)
-    (Q:=Quints n) (T:=Triples n) (m:=colors n) L₀ en c o reduced allName w h₀ u₀ v₀
-  have entry : paddedSquare f Z (e i) (e j)=masterEquation L₀ en c allName z h₀ u₀ v₀ (e i) (e j) :=
-    congrArg (fun B : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => B (e i) (e j)) matrixEq
-  exact entry.trans (support h u v' i j hj)
+  let allName : Fin (Fintype.card (FullPositions n pos (I₀ ⊕ Edge (oldIncidence pos)))) ≃
+      FullPositions n pos (I₀ ⊕ Edge (oldIncidence pos)) := (Fintype.equivFin _).symm
+  exact rewritten_master_graph_named hn pos e l r hl hr en c hc name o w hw allName
 
 /-- Every nonzero column of the signed master equation is physical on
 the current rewrite pattern. In particular the two public blocks need
