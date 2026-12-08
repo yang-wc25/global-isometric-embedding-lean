@@ -244,7 +244,7 @@ section Native
 
 variable {pos : 0<n} (D : NativeInventory I M n pos)
 
-local instance : CompactSpace Real.Angle := by
+private local instance nativeGammaKernelCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance

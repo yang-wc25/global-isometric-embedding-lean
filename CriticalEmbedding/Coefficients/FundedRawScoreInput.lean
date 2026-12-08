@@ -47,10 +47,10 @@ private def scoreInputPartition (pos : 0 < n) :
     | .inl (.inl (.inr (.inr j))) => .inl (.inr (.inr (.inl j)))
     | .inl (.inr (.inl a)) => .inl (.inr (.inr (.inr (.inl a))))
     | .inl (.inr (.inr s)) => .inr s
-    | .inr i => .inl (ordinaryRawInput i)
+    | .inr i => .inl (.inr (.inr (.inr (.inr (.inl i)))))
   inj' := by
     rintro (((v | (v | u)) | (a | s)) | i) (((v' | (v' | u')) | (a' | s')) | i') h <;>
-      simp_all [ordinaryRawInput]
+      simp_all
 
 private def ordinaryScoreIso {pos : 0 < n} (name : Fin q ≃ FullPositions n pos I₀) :
     OrdinaryScoreName (ordinarySlots name)ᶜ ≃ I₀ :=
@@ -75,7 +75,7 @@ theorem fundedScoreNames_special_ne_ordinary (pos : 0<n) (name : Fin q ≃ FullP
     change Sum.inl (ordinaryRawInput ((ordinaryScoreIso name) j)) = _
     rw [show ordinaryScoreIso name j = i from (ordinaryScoreIso name).apply_symm_apply i]
   intro h
-  exact Sum.noConfusion ((fundedScoreNames pos name).injective (h.trans hj.symm))
+  exact Sum.inl_ne_inr ((fundedScoreNames pos name).injective (h.trans hj.symm))
 
 private theorem ordinaryScoreIso_named {pos : 0 < n} (name : Fin q ≃ FullPositions n pos I₀)
     (i : OrdinaryScoreName (ordinarySlots name)ᶜ) : name i.val = ordinaryName (ordinaryScoreIso name i) := by
@@ -118,21 +118,22 @@ theorem fundedProtectedRecipe_smooth (pos : 0 < n) (axis : ScoreAxes V U ≃ Fin
   let obs (j : ScoreSpecialInputs pos V U) := fun x : M × (ScoreSpecialInputs pos V U → ℝ) => x.2 j
   have hs j : ContMDiff (I.prod 𝓘(ℝ,ScoreSpecialInputs pos V U → ℝ)) 𝓘(ℝ,ℝ) ∞ (obs j) :=
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ScoreSpecialInputs pos V U => ℝ) j).contMDiff.comp contMDiff_snd
-  cases h : name i with
-  | inl o =>
-    rcases o with a | (j | s)
-    · simpa only [fundedProtectedRecipe,h] using hs (.inr (.inl a))
-    · simp only [fundedProtectedRecipe,h,lineValue]
-      exact ((contMDiff_finsetSum (fun k _ => contMDiff_const.mul (hs (.inl k)))).sub
-        (contMDiff_const.mul (hs (.inr (.inl j.val.2))))).add
-        (((hρ j.val.1).comp contMDiff_fst).mul (contMDiff_const.mul (hs (.inr (.inr (.inl j))))))
-    · simpa only [fundedProtectedRecipe,h] using (contMDiff_const (c := (0:ℝ)))
-  | inr aj =>
-    obtain ⟨a,j⟩ := aj
-    simp only [fundedProtectedRecipe,h,bankValue]
-    exact (contMDiff_finsetSum (fun v _ => contMDiff_const.mul (contMDiff_finsetSum
-      (fun k _ => contMDiff_const.mul (hs (.inl (if a=0 then .inl k else .inr (.inl k)))))))).add
-      (((hθ a).comp contMDiff_fst).mul (contMDiff_const.mul (hs (.inr (.inr (.inr (a,j)))))))
+  unfold fundedProtectedRecipe
+  rcases name i with (a | (j | s)) | ⟨a,j⟩
+  · exact hs (.inr (.inl a))
+  · apply ContMDiff.add
+    · apply ContMDiff.sub
+      · exact contMDiff_finsetSum fun k _ => contMDiff_const.mul (hs (.inl k))
+      · exact contMDiff_const.mul (hs (.inr (.inl j.val.2)))
+    · exact ((hρ j.val.1).comp contMDiff_fst).mul (contMDiff_const.mul (hs (.inr (.inr (.inl j)))))
+  · exact contMDiff_const
+  · apply ContMDiff.add
+    · apply contMDiff_finsetSum
+      intro v _
+      apply ContMDiff.mul contMDiff_const
+      exact contMDiff_finsetSum fun k _ =>
+        contMDiff_const.mul (hs (.inl (if a=0 then .inl k else .inr (.inl k))))
+    · exact ((hθ a).comp contMDiff_fst).mul (contMDiff_const.mul (hs (.inr (.inr (.inr (a,j))))))
 
 private theorem lineValue_eq (pos : 0 < n) (axis : ScoreAxes V U ≃ Fin (n/20))
     {T : Fin 2 → Matrix Mark (Bank n) ℚ} {Nmin : Fin 2 → ℕ}
@@ -142,7 +143,7 @@ private theorem lineValue_eq (pos : 0 < n) (axis : ScoreAxes V U ≃ Fin (n/20))
       characterPhysicalFields (z.integerRead axis) (fun j => raw (.inl j)) (.inl (.inl l)) x := by
   simp [lineValue,scoreCharges,fundedScoreNames,scoreInputPartition,characterPhysicalFields,numericalScalar,
     linearMaterialPotential,characterReadingMatrix,registerCoefficientMatrix,channel,SparseIntegerCharacters.integerRead,
-    packCharacterNumbers,Function.Embedding.sumMap,Fintype.sum_sum_type]
+    packCharacterNumbers,Function.Embedding.sumMap,Fintype.sum_sum_type] <;> rfl
 
 private theorem bankValue_eq (pos : 0 < n) (axis : ScoreAxes V U ≃ Fin (n/20))
     {T : Fin 2 → Matrix Mark (Bank n) ℚ} {Nmin : Fin 2 → ℕ}
@@ -153,7 +154,7 @@ private theorem bankValue_eq (pos : 0 < n) (axis : ScoreAxes V U ≃ Fin (n/20))
   fin_cases a <;>
     simp [bankValue,fundedScoreNames,scoreInputPartition,characterPhysicalFields,numericalScalar,linearMaterialPotential,
       characterReadingMatrix,registerCoefficientMatrix,channel,SparseIntegerCharacters.integerRead,packCharacterNumbers,
-      Function.Embedding.sumMap,Fintype.sum_sum_type]
+      Function.Embedding.sumMap,Fintype.sum_sum_type] <;> rfl
 
 /-- The optional character from the deletion projection is the original
 integer old-line scalar at every point, with its own restoring scale. -/
@@ -184,15 +185,21 @@ theorem fundedNamedPotential_eq (pos : 0 < n) (axis : ScoreAxes V U ≃ Fin (n/2
   by_cases hi : i ∈ (ordinarySlots name)ᶜ
   · rw [namedPotential,dif_pos hi]
     rcases h : name i with (a | (edge | iso)) | ⟨a,j⟩
-    · simpa only [fundedProtectedRecipe,restoredScalarList,h,scalar,rewrittenFundedScalar,fundedOldPotential] using (hpoint a).symm
+    · simp only [fundedProtectedRecipe,restoredScalarList,h,scalar,rewrittenFundedScalar,fundedOldPotential]
+      rw [physical_free_scalar] <;> rfl
     · simp only [fundedProtectedRecipe,restoredScalarList,h,scalar,edgeScalar,fundedOldPotential,Pi.add_apply,
         Pi.sub_apply,Pi.smul_apply,smul_eq_mul,Pi.mul_apply,lineValue_eq,← hpoint]
       rfl
     · have hz : i = ordinarySlot name iso := name.injective (h.trans (name.apply_symm_apply _).symm)
       exact ((Finset.mem_compl.mp hi) (hz ▸ (ordinaryPhysicalSlots name iso).property)).elim
     · simp only [fundedProtectedRecipe,restoredScalarList,h,scalar,rewrittenFundedScalar,fundedPaidPotential,
-        linearMaterialPotential,Pi.add_apply,Pi.mul_apply,bankValue_eq]
-      rfl
+        linearMaterialPotential,Pi.add_apply,Pi.mul_apply]
+      apply congrArg₂ (· + ·)
+      · apply Finset.sum_congr rfl
+        intro v _
+        exact congrArg (fun r : ℝ => paidFirst (DenseRewrittenFunding.layout m a) j v*r)
+          (bankValue_eq pos axis z name raw a v x)
+      · rfl
   · let j : OrdinaryScoreName (ordinarySlots name)ᶜ := ⟨i,hi⟩
     have h := ordinaryScoreIso_named name j
     change name i = ordinaryName (ordinaryScoreIso name j) at h
@@ -244,8 +251,8 @@ theorem affineChartRelation_of_physical (A : FiniteJetAtlas I M)
   have hc (f : M → ℝ) (hf' : ContMDiff I 𝓘(ℝ,ℝ) ∞ f) :
       (fun k => fderiv ℝ (f ∘ ext.symm) y.val (b k)) = fun k => intrinsicScalarFirst (I := I) f x (β k) := by
     funext k
-    rw [← hxy]
-    exact (materialChartBasis_first b hx f hf' k).symm
+    exact (congrArg (fun y' : E => fderiv ℝ (f ∘ ext.symm) y' (b k)) hxy.symm).trans
+      (materialChartBasis_first b hx f hf' k).symm
   have ho (j : Fin q) (hj : j ∈ protectedNames) : protectedChartRows (I := I) b c recipe (y.val,jets) j = score (old j) := by
     change materialSquareRow (protectedChartFirst (I := I) b c (recipe j) (y.val,jets)) = _
     rw [protectedChartFirst_affine A coords f₀ hf b c protectedNames names recipe hr t y.val y.property j hj]
@@ -254,11 +261,13 @@ theorem affineChartRelation_of_physical (A : FiniteJetAtlas I M)
     funext k
     have h' := affine_optionalCharacterRows_eq_square A coords f₀ hf b c protectedNames names chars reg t
       y.val y.property l (Pi.single k 1)
-    rw [dotProduct_single_one] at h'
-    change optionalCharacterRows chars reg jets l k = materialStress n (Pi.single k 1)
-      (fun j => fderiv ℝ (opt l ∘ ext.symm) y.val (b j)) (fun j => fderiv ℝ (opt l ∘ ext.symm) y.val (b j)) at h'
-    rw [hc _ (namedCharacter_smooth names chars reg raw hraw l)] at h'
-    exact h'
+    let first := fun j => fderiv ℝ (opt l ∘ ext.symm) y.val (b j)
+    change dotProduct (optionalCharacterRows chars reg jets l) (Pi.single k 1) =
+      materialStress n (Pi.single k 1) first first at h'
+    have sq : optionalCharacterRows chars reg jets l k = materialSquareRow first k :=
+      (dotProduct_single_one (optionalCharacterRows chars reg jets l) k).symm.trans h'
+    exact sq.trans (congrArg (fun u => materialSquareRow u k)
+      (hc _ (namedCharacter_smooth names chars reg raw hraw l)))
   have heq : Matrix.of (retainedSpecialScoreTable protectedNames erased s
       (protectedChartRows (I := I) b c recipe (y.val,jets)) (optionalCharacterRows chars reg jets)) =
       Matrix.of (retainedSpecialScoreTable protectedNames erased s (fun j => score (old j)) (fun l => score (opt l))) := by

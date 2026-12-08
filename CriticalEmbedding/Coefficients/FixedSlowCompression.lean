@@ -122,7 +122,7 @@ theorem fixedSlowEquation_submersive (R : OldLine n → Ang → Frm →L[ℝ] �
     simp only [smul_zero,add_zero,map_add,map_smul,coord.apply_symm_apply] <;> rfl
   exact (eval.unique (obs.congr_of_eventuallyEq (Filter.Eventually.of_forall eq))).trans (target w)
 
-local instance : CompactSpace Real.Angle := by
+private local instance fixedSlowCompressionCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance

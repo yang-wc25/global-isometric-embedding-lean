@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeGaussianGroupRegularity
 import CriticalEmbedding.Coefficients.NativeMovingSignedFloors
+import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
 
 /-! Finite-order prices for the actual Gaussian products and structured target on the same moving signed-group cores. Arbitrary appointed tangent and normal frames are not assumed smooth. -/
@@ -380,6 +381,39 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_fixed_parameter_pr
     hflag hsite hinner hsol gonto order A K compactA compactK within
   exact ⟨κ,price,hκ,hp,fun p hpA x hx => low ((p,x.1),x.2) ⟨(p,x),⟨hpA,hx⟩,rfl⟩,entries,target⟩
 
+/-- The complete physical price book keeps the prescribed-metric stress
+norm, the original normal-dual norm, all four numerical floors, and the
+full Gaussian derivative bounds on exactly the same continued program. -/
+theorem MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds
+    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (order : ℕ) (K : Set Z) (compact : IsCompact K) (within : K⊆prog.region) :
+    ∃ κ price : ℝ,0<κ ∧ 0<price ∧ prog.gaussianJetBounds names basis coords order K price ∧
+      ∀ w∈K,∃ hx : w.1∈P.rawSource,
+        let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+        let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
+        let frame := fun i : Gamma×Fin 96 =>
+          (nat (e ((cubicKernelCoordinatesEquiv _).symm (prog.left i.1 w i.2)))).val
+        let hs := P.within_support (materialRawDecode w.1.1,w.1.2) hx
+        let k := sprayMark ord (μ w.1.2)
+        let s := MarkAt w.1.1 w.1.2
+        let W := Forms b P s
+        let C' := AtCompression w.1.1 w.1.2 hx imm
+        prog.floorAt w hx κ ∧
+          (∀ t : Gamma×Fin 96 → ℝ,‖t‖=1 →
+            κ≤stressMetricForm g k.1 (∑ i,t i • frame i) (∑ i,t i • frame i)) ∧
+          ∃ (onto' : Surjective C') (right : ∀ j i,prog.right j w i∈rightAt W C' (prog.u j w)),
+            let weak := fun i : Gamma×Fin 2 => P.physicalWeakReading b w.1.1 s hs imm onto'
+              (prog.u i.1 w) ⟨_,right i.1 i.2⟩
+            ∀ t : Gamma×Fin 2 → ℝ,‖t‖=1 → κ≤‖(∑ i,t i • weak i).toContinuousLinearMap‖ := by
+  obtain ⟨κ,hκ,low⟩ := prog.compact_original_group_norms g width spray hf hflag hsite hinner hsol K compact within
+  obtain ⟨price,hp,high⟩ := prog.compact_gaussian_jets names basis coords width spray hf hflag hsite hinner
+    hsol gonto order K compact within
+  exact ⟨κ,price,hκ,hp,high,low⟩
+
+#print axioms MaterialKernelPatch.RawSignedProgram.compact_original_gaussian_bounds
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_prices_and_floors
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_jets

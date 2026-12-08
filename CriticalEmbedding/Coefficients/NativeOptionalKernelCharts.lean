@@ -101,7 +101,7 @@ private local instance originalSpace (x : M) : NormedSpace ℝ (Old x) :=
 private local instance originalFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E))
 
-local instance : CompactSpace Real.Angle := by
+private local instance nativeOptionalKernelChartsCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance

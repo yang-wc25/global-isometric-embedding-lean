@@ -133,14 +133,6 @@ local notation "Forms" P s => materialCubicHeld ((P).cubicOperator b s)
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-def originalGaussianBasis (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (x : M) :
-    CriticalEmbedding.E (n-1) ≃ₗᵢ[ℝ] Nrm x :=
-  ((stdOrthonormalBasis ℝ (Nrm x)).reindex (finCongr
-    (referenceHorizontalNormal_finrank (I := IM) f (by simp [CriticalEmbedding.E]) x (imm x)))).repr.symm
-
-def originalGaussianTangent (x : M) : Basis (Fin n) ℝ (TangentSpace IM x) :=
-  b.map (chart_tangent_equiv (mem_extChartAt_source (I := IM) x)).choose.symm.toLinearEquiv
-
 local notation "Names" => completeOutputOrder D.beforePulse (n-1)
 local notation "NB" imm μ => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
 local notation "TC" μ => (fun x => originalGaussianTangent b (μ x).1.1)

@@ -155,7 +155,7 @@ theorem varying_four_harmonic_variations (A : Matrix (OldLine n) (Fin (n/20)) �
 
 end Joint
 
-local instance : CompactSpace Real.Angle := by
+private local instance nativeAngularReadingsCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance

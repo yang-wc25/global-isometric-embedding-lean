@@ -60,7 +60,7 @@ theorem mixedOnFrame_of_span (seed : UnitReferenceSeed (E := E) f)
     funext (kernelFrameAngleLine_coe y ω t)
   simpa only [J₁,r,rt,kernelFrameAngleLine_zero,hline,angle] using h
 
-local instance : CompactSpace Real.Angle := by
+private local instance installedMixedAngularRankCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance

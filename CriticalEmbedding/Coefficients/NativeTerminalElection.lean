@@ -24,7 +24,7 @@ local notation "Host" => HeldChartMark (CriticalEmbedding.E n) (n/20)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "Param" => NormalCoefficientParameters n
 
-local instance : CompactSpace Real.Angle := by
+private local instance nativeTerminalElectionCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance

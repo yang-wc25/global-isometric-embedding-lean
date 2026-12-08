@@ -37,8 +37,8 @@ private def diagonal (t : ℕ) : Gen t ↪ Slot t where
   toFun i := ((order t i).1,Sym2.diag (order t i).2)
   inj' := by
     intro i j h
-    exact (order t).injective (Prod.ext (congrArg Prod.fst h)
-      (Sym2.diag_injective (congrArg Prod.snd h)))
+    exact (order t).injective (Prod.ext (congrArg (fun s : Slot t => s.1) h)
+      (Sym2.diag_injective (congrArg (fun s : Slot t => s.2) h)))
 
 private def batchPair {t : ℕ} (i j : Gen t) : Slot t :=
   ((order t i).1,Sym2.mk (order t i).2 (order t j).2)
@@ -241,7 +241,13 @@ def ordinaryInertia (hn : 0 < n) (name : Fin q ≃ FullPositions n hn I₀)
     k ≤ sigPos Q ∧ k ≤ sigNeg Q
 
 def fundedInertiaThreshold (C : ℕ) : ℕ :=
-  max (reservationThreshold C) (electAbsoluteMaterialInertia C).choose
+  max (reservationThreshold C) (max 1000 (inertiaSquareRootReserve C).choose)
+
+private theorem indices_from_reserve {n j r m p k : ℕ}
+    (span : 2*(n/2) ≤ j + Nat.sqrt n) (rank : 7*n/25 < r)
+    (budget : 80*(1+(Nat.sqrt n+1)+2*m) ≤ n)
+    (pos : r+j ≤ n+2*m+2*p) (neg : r+j ≤ n+2*m+2*k) :
+    n/8 ≤ p ∧ n/8 ≤ k := by omega
 
 /-- In the homogeneous part of the given full atlas spray, choose genuine
 ordinary coordinates for the two batches and assign their off-diagonal
@@ -273,9 +279,9 @@ theorem elect_funded_homogeneous (hn : 0 < n) (htail : fundedInertiaThreshold C 
   have hsize (d : D) (s) (hs : s ∈ erased d) : s.card ≤ 2 :=
     erasedGenerators_size slots pos d.val s hs
   let zeroField : N → M → ℝ := fun _ _ => 0
-  obtain ⟨v,_,good⟩ := (electAbsoluteMaterialInertia C).choose_spec n
-    ((le_max_right _ _).trans htail) A zeroField (fun _ => contMDiff_const) b hdim joint
-    color cnt live erased hcnt herased hsize Set.univ isOpen_univ ⟨0,Set.mem_univ _⟩
+  have bound : max 1000 (inertiaSquareRootReserve C).choose ≤ n := (le_max_right _ _).trans htail
+  obtain ⟨v,_,good⟩ := electMaterialInertiaReserve A zeroField (fun _ => contMDiff_const) b hdim joint
+    cnt live ((le_max_left _ _).trans bound) hcnt Set.univ isOpen_univ ⟨0,Set.mem_univ _⟩
   have hz (i : N) : affineGlobalField A zeroField v i = finiteJetField A v i := by
     funext x
     exact zero_add _
@@ -285,9 +291,21 @@ theorem elect_funded_homogeneous (hn : 0 < n) (htail : fundedInertiaThreshold C 
   let d : D := ⟨del,hdel⟩
   have usingField (i : I₀) (hi : pos i ∉ del) :
       Q (mvfderiv I (finiteJetField A w (ord i)) x) = 0 := hkill i hi
-  have hraw := good.2 x d Q hQ
-  dsimp only at hraw
-  apply hraw
+  let first := fun i => mvfderiv I (affineGlobalField A zeroField v (joint i)) x
+  obtain ⟨span,exclude⟩ := good x
+  have budget := (inertiaSquareRootReserve C).choose_spec n ((le_max_right _ _).trans bound)
+    (erased d).card (herased d)
+  have dim : Module.finrank ℝ (TangentSpace I x →L[ℝ] ℝ)=n := by
+    obtain ⟨c,hc,_⟩ := A.covers x
+    exact (cotangentFrameCoordinates (chart_tangent_equiv hc).choose b).finrank_eq.trans (by simp)
+  have finish (ordKill : ∀ i,Q (mvfderiv I (affineGlobalField A zeroField v (live d i)) x)=0)
+      (single : ∀ i,({i} : Finset _) ∉ erased d → Q (first i)=0)
+      (pair : ∀ i j,i≠j → color i=color j → ({i,j} : Finset _) ∉ erased d → Q (first i+first j)=0) :
+      n/8 ≤ sigPos Q ∧ n/8 ≤ sigNeg Q := by
+    obtain ⟨posBound,negBound⟩ := erasedBatches_rank_and_inertia Q color first (erased d) (hsize d) single pair
+    rw [dim] at posBound negBound
+    exact indices_from_reserve span (exclude d Q hQ ordKill) budget posBound negBound
+  apply finish
   · intro i
     let j := unindex d i
     have hj := remaining_outside slots pos del j
@@ -325,8 +343,11 @@ private theorem finiteForms (n : ℕ) : FiniteDimensional ℝ (QuadraticForm ℝ
     { toFun := QuadraticMap.polarBilin
       map_add' := by intro P Q; ext u v; exact QuadraticMap.polar_add _ _ _ _
       map_smul' := by intro r Q; ext u v; exact QuadraticMap.polar_smul _ _ _ _ }
-  exact FiniteDimensional.of_injective L
-    (QuadraticMap.polarBilin_injective (isUnit_iff_ne_zero.mpr (by norm_num : (2 : ℝ) ≠ 0)))
+  have inj : Function.Injective L := by
+    intro Q R eq
+    exact QuadraticMap.polarBilin_injective (isUnit_iff_ne_zero.mpr (by norm_num : (2 : ℝ) ≠ 0))
+      (show Q.polarBilin=R.polarBilin from eq)
+  exact FiniteDimensional.of_injective L inj
 
 private def formCoordinates (n : ℕ) : QuadraticForm ℝ (Fin n → ℝ) ≃ₗ[ℝ]
     (Fin (Module.finrank ℝ (QuadraticForm ℝ (Fin n → ℝ))) → ℝ) := by
@@ -355,7 +376,12 @@ private theorem continuous_model_evaluation (n : ℕ) :
     apply (formCoordinates n).injective
     simp only [LinearEquiv.apply_symm_apply,map_sum,map_smul,atom]
     funext j
-    simp [Finset.sum_apply,Pi.single_apply]
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Pi.single_apply]
+    rw [Finset.sum_eq_single j]
+    · simp
+    · intro i _ h
+      simp [h,Ne.symm h]
+    · simp
   have h : Continuous (fun (z : (idx → ℝ) × (Fin n → ℝ)) => ∑ j, z.1 j*atom j z.2) :=
     continuous_finsetSum _ fun j _ => ((continuous_apply j).comp continuous_fst).mul
       ((continuous_model_form (atom j)).comp continuous_snd)
@@ -382,7 +408,12 @@ private theorem sign_positive_multiple {V : Type*} [AddCommGroup V] [Module ℝ 
       intro v hv
       exact mul_pos ha (hpos v hv)
   refine ⟨hp Q,?_⟩
-  rw [← sigPos_neg,← sigPos_neg,← smul_neg]
+  rw [← sigPos_neg,← sigPos_neg]
+  have eq : -(a • Q) = a • (-Q) := by
+    ext v
+    change -(a * Q v)=a * -(Q v)
+    ring
+  rw [eq]
   exact hp (-Q)
 
 end UnitForms
@@ -407,7 +438,8 @@ private theorem plateau_coordinates (A : FiniteJetAtlas I M) (b : Module.Basis (
   refine ⟨hx,?_⟩
   funext j
   rw [atlasScalarFirst_intrinsic A b f hf]
-  simp [cotangentFrameCoordinates,atlasDirectionVector,hx,hc]
+  simp only [atlasDirectionVector,dif_pos hx,hc,one_smul]
+  rfl
 
 /-- A genuine release neighborhood in a family of actual smooth ordinary
 fields. The compact sets are the unit forms of low inertia and the plateau
@@ -587,7 +619,9 @@ theorem funded_affine_inertia_open [CompactSpace M] (hn : 0 < n) (htail : funded
     rw [Metric.mem_ball,Prod.dist_eq,dist_self,Real.dist_eq,sub_zero,abs_of_pos hη,max_eq_left hη.le]
     exact half_lt_self hδ
   let slice (w : P) : ℝ × P := (η,η • w)
-  have hs : Continuous slice := continuous_const.prodMk (continuous_const.smul continuous_id)
+  have scale : Continuous (fun w : P => η • w) :=
+    (η • (ContinuousLinearMap.id ℝ P)).continuous
+  have hs : Continuous slice := (continuous_const (y := η)).prodMk scale
   have base : slice (η⁻¹ • v) = (η,v) := by simp [slice,smul_smul,hη.ne']
   refine ⟨slice ⁻¹' U,hU.preimage hs,⟨η⁻¹ • v,by change slice (η⁻¹ • v) ∈ U; rwa [base]⟩,?_⟩
   intro w hw
@@ -683,6 +717,7 @@ theorem funded_integer_inertia_region (pos : 0 < n) (htail : fundedInertiaThresh
   change Q (s (ordinarySlot name i) • mvfderiv I
     (restoredScalarList pos axis z m name ρ θ (affineGlobalField A f₀ (coords t)) (ordinarySlot name i)) x) = 0 at hh
   rw [restored_ordinary,QuadraticMap.map_smul] at hh
+  change Q (mvfderiv I (affineGlobalField A f₀ (coords t) (.inl (ordinaryRawInput i))) x)=0
   simpa only [smul_eq_mul,mul_eq_zero,hscale,false_or] using hh
 
 end Restored

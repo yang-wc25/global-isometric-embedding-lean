@@ -19,7 +19,7 @@ variable {M E H Site P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- Some fixed donor has full strength on an open neighborhood and
 detects the actual normalized relation with this common margin. -/
 def physicalDonorCover (F : Fin q → M → ℝ) (target : Site → Fin q) (d : Site → M → ℝ) (η : ℝ) : Prop :=
-  ∀ x w, (∀ i, |w i| ≤ 1) → (∃ j, |w j| = 1) →
+  ∀ (x : M) (w : Fin q → ℝ), (∀ i : Fin q, |w i| ≤ 1) → (∃ j : Fin q, |w j| = 1) →
     (∑ i, w i • intrinsicScalarSquare (I := I) (F i) x) = 0 →
     ∃ s, x ∈ interior {y | d s y = 1} ∧ η ≤ |w (target s)|
 
@@ -176,7 +176,7 @@ theorem integer_donor_window [CompactSpace M] (pos : 0 < n)
   refine ⟨J,hJ,hbase,?_⟩
   intro z m hz
   let v : W := ((z.normalized axis,z.normalizedShift),m)
-  let s := oldBatchScale z.oldScale₁ z.oldScale₂
+  let s : OldLine n → ℝ := oldBatchScale (n := n) z.oldScale₁ z.oldScale₂
   let a (j : Fin 2) := (z.masterScale j : ℝ)
   let sc (i : Fin q) := heldScalarScale s a (name i)
   have hn (i : Fin q) : sc i ≠ 0 := by
@@ -190,12 +190,14 @@ theorem integer_donor_window [CompactSpace M] (pos : 0 < n)
       vertexScalarScale s a i * characterPhysicalFields v.1.1 atoms i x :=
     funext (characterPhysicalFields_integer z axis atoms)
   have restore : restoredScalarList pos axis z m name ρ θ raw = fun i x => sc i * F v i x := by
-    change (fun i => scalar (layout m) z.actualShift (characterPhysicalFields (z.integerRead axis) atoms) ρ
-      (fun j x => s j.val.1 * raw (.inr (.inl j)) x) θ (fun a₀ j x => a a₀ * raw (.inr (.inr (a₀,j))) x) (name i)) = _
-    rw [he,hshift]
     funext i
-    exact rewrittenScalar_scaled (layout m) z.normalizedShift (characterPhysicalFields v.1.1 atoms) ρ
-      (fun j => raw (.inr (.inl j))) θ (fun a₀ j => raw (.inr (.inr (a₀,j)))) s a (name i)
+    let assemble (shift : PhysicalShift n pos) (fields : PhysicalVertices n I₀ → M → ℝ) : M → ℝ :=
+      scalar (m := codeDimension (oldDegree n)) (layout m) shift fields ρ
+        (fun e x => s e.val.1 * raw (.inr (.inl e)) x) θ
+        (fun a₀ j x => a a₀ * raw (.inr (.inr (a₀,j))) x) (name i)
+    have transfer := congrArg₂ assemble hshift he
+    exact transfer.trans (rewrittenScalar_scaled (layout m) z.normalizedShift (characterPhysicalFields v.1.1 atoms) ρ
+      (fun j => raw (.inr (.inl j))) θ (fun a₀ j => raw (.inr (.inr (a₀,j)))) s a (name i))
   rw [restore]
   exact physicalDonorCover_scale (F v) (fun i => (fam (name i)).1 v) target d (η/2) (half_pos hη) (good v hz) sc hn
 

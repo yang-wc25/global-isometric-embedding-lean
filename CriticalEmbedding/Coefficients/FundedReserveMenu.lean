@@ -301,9 +301,8 @@ variable {W L R U N Z E H M : Type*} [Fintype W] [Fintype L] [Fintype R] [Fintyp
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M] {p : ℕ}
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 theorem held_one_two_of_original_pass (hn : 9 ≤ n) (hq : q=(n-1).choose 2) (pos : 0<n)
     (name : Fin q ≃ FullPositions n pos W) (e : Fin v ≃ PhysicalVertices n W)

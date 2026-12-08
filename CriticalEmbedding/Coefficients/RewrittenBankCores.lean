@@ -53,7 +53,9 @@ theorem banks_are_compact [CompactSpace M] (pos : 0 < n) (atlas : FiniteJetAtlas
   have hb : intrinsicBankLoss (I := I) pos raw a = {x : M | ((A x).transpose).rank = Fintype.card V}ᶜ := by
     ext x
     change (¬ LinearIndependent ℝ (fun i => intrinsicScalarFirst (I := I) (G i) x)) ↔ ¬ _
-    rw [← eq,linearIndependent_iff_card_eq_finrank_span,Set.finrank,← Matrix.rank_eq_finrank_span_cols,Matrix.rank_transpose]
+    rw [← eq,linearIndependent_iff_card_eq_finrank_span,Set.finrank,← Matrix.rank_eq_finrank_span_cols]
+    change (¬ Fintype.card V=(A x).rank) ↔ ¬ (A x).transpose.rank=Fintype.card V
+    rw [Matrix.rank_transpose]
     exact not_congr eq_comm
   rw [hb]
   exact hopen.isClosed_compl.isCompact
@@ -131,6 +133,7 @@ theorem ae_disjoint_bank_loss (pos : 0 < n) (hwidth : 2*Fintype.card V ≤ n+1)
     have hslice : DifferentiableAt ℝ (fun t => jet c (t,z.2)) z.1 :=
       DifferentiableAt.comp (f := fun t : Fin p → ℝ => (t,z.2)) (g := jet c) z.1 hd
         (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
+    change Surjective (fderiv ℝ (banks ∘ fun t : Fin p → ℝ => jet c (t,z.2)) z.1)
     rw [(banks.hasFDerivAt.comp z.1 hslice.hasFDerivAt).fderiv]
     exact (readBothBasics_surjective pos ord).comp (reg.2 z hz)
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp (measure_iUnion_null hbad)] with t ht
