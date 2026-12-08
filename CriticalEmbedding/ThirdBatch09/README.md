@@ -14035,3 +14035,154 @@ The exact f77 Rows proof-body handoff, sent through the original comment75069839
 This is still a foreign, UNCOMPILED proof candidate; only its original owner may apply it.
 
 The final fresh-main guard at086ff6e4876e9c3c7b7a04b35d929a8f4f3d8429 shows the original Rows owner has adopted the two-explicit-sums repair, including an explicit left-hand groupTensor sum. The same declaration and default budget remain. Root and audit checked the four scalar terms, including distinct H01 and H10; no symmetry is assumed. This source adoption supersedes the preceding unapplied status for that one Rows proof. No successful native result for086 is claimed here. All three owned files and governing documents again read exactly equal before this two-document publication.
+
+
+## Native repairs and the actual radial packet boundary after d036
+
+This continuation keeps the original three direct seats and the same three owned paths. The native acceptance boundary remains **22 accepted nodes out of 30**. MaterialTargetJets remains the unchanged 44-export source, blob 08a9397477dda69379c085ce348055efaf26f198, with 274833 characters and 4780 split lines. Its repaired source has no successful native gate. The last own 44-name request7519697041 ended in service error7520030299 with Lean/query execution UNKNOWN; the older normal failure7508816366 remains an older-source failure. No external success below promotes MTJ or the exact main theorem.
+
+The root reread all three owned files at [d0363a41](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/d0363a41ac7bd6516ef9e0e2b79b58f9390a6b43), and they are byte-for-byte the published063 texts. OWNER_DIRECTIVE, COORDINATION and DEPENDENCY_GRAPH retain their previous Git blobs. The root listing contains no AGENTS.md or claims directory. The intervening foreign mathematics and proof repairs are preserved. The latest handoff assigns native failures to their existing owners; this window supplies the following exact read-only repairs and reuse edges without silently taking their paths.
+
+### Normal receipts, rather than declaration presence
+
+Each receipt and complete raw build log in this table was actually read. All normal failures have zero independent query outputs, even where source-level print commands ran during elaboration.
+
+| Fixed source and request | Actual native result | Exact boundary |
+| --- | --- | --- |
+| 22203a0b,7523805796→7523913204 | lake91.87s/1; total133.85s; eight queries not run | ReferenceWeightEndpoint,PhysicalTerminalEntry,PhysicalCarrierGeometry Built; PhysicalIntegerPriceBudget and MeanModeAssembly failed. [Archive](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/a0bab00c5f0951c5b9b1d4c6dd5cbfd5ccb18376/runs/20261208-164028-c7523805796). |
+| 33dd23,7523392594→7523846283 | lake39.44s/1; total102.69s; two queries not run | HardyDivisibility finite diagonal sum and default-budget failures. Source recovery axiom names are not acceptance. [Archive](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/c45825f9c9d604c19eef7bb944115b9591cc7354/runs/20261208-163834-c7523392594). |
+| 5e6d4e09,7524145429→7524249273 | lake159.98s/1; total208.56s; nineteen queries not run | RewrittenMasterRows22s,ReferenceWeightEndpoint28s,PhysicalIntegerPriceBudget28s,MeanModeAssembly43s,PhysicalTerminalEntry65s,HardyDivisibility96s,PhysicalCarrierGeometry155s actually Built. Only IntegerMasterRows failed. [Archive](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/0aeaab25bfdb54b770f4888d809d97ae807ba3bd/runs/20261208-165117-c7524145429). |
+| 75310fb2,7524440829→7524500627 | lake56.85s/1; total106.52s; nineteen queries not run | IntegerMasterRows actually Built in12s. Previously built requested leaves replayed. The only failed modules are NativeFourierElection and RewrittenInitialKernelWindow. [Archive](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/1935ffd0a213362d52d8f0b6ae746ddd1113a645/runs/20261208-170154-c7524440829). |
+| d0363a41,7524486551→7524536183 | lake54.49s/1; total91.23s; four queries not run | P04 PhysicalShapeSpectralTime alone failed:246 simp/isDefEq and the whole crossing_in declaration at76 exceeded200000;329/353 are unknown-constant consequences. [Archive](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/f79b5d3bb93a532a96996fcd3578fa8e0a223572/runs/20261208-170326-c7524486551). |
+| 8050bc20,7524177834→7524373798 | lake350.41s/1; total407.83s; fifteen queries not run | Four new mathematical targets were blocked by fourteen failed imports. Their declarations and Ran messages do not verify them. [Archive](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/8983f0eb8c49a8e26c5bddd1abe0ff4d98570f4b/runs/20261208-165227-c7524177834). |
+| bf02fecc,7524215388→7524424997 | lake354.38s/0; independent query6.7s/0; total423.62s | Both requested Stress targets actually Built. Root and audit independently matched all43 requested names to one type output and one same-name axiom output, each exactly propext,Classical.choice,Quot.sound. [Archive](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/850eef820c3755dea070a4486723a8dddd84a86d/runs/20261208-165358-c7524215388). |
+
+All these normal receipts record empty overlays and empty sorry_or_axiom_scan. This does not turn a failed module's recovery output into a theorem. In the Stress PASS,28 displayed types contain no printer ellipsis and15 do; the latter are query completion evidence, not unabridged signature displays. The actual source blobs are c4caa956333170c1f4fb93d84ed7cb42c967ac8d for ReferenceNormalSectionApproximation and e31bc1b153e2485890a0240a0ee9aa07736e330b for ReferenceNormalSprayPhysicalElection.
+
+The old Budget115/512, Mean216, Hardy, and IntegerMaster17-diagnostic candidates are retired as unapplied work: their original owner incorporated actual equivalent repairs, and the specified modules subsequently Built. In particular75310fb preserves the actual finite two-angle data and isolates the matrix rank and square-rescaling proofs at the original budget. Do not reinsert the old candidates on its changed source. The earlier P04 private same-witness preparation candidate was reviewed against9d; d036 instead changed three large existential eliminations to explicit choices. It still failed natively and must be repaired against its actual9084d13c source, not by blindly applying the old line-based generator.
+
+### Newly exposed native errors keep their actual sources
+
+The8050 mathematics log has these fourteen failed imports: IntegerMasterRows,MeanFourierAssembly,MeanKernelCompatibility,FiniteStageBudgetAssembly,MovingHostCoverage,PhysicalTerminalReferenceJets,ImmersedWeightEndpoint,PhysicalIntegerFeedback,CubicGoodSheetOpen,PencilDimensionAssembly,PhysicalShapeSpectralTime,SignedHighNode,PhysicalTerminalShapeRows,and ReferenceNormalSectionApproximation. The later753 andbf02 receipts clear only the corresponding IntegerMaster and Stress revisions.
+
+MeanFourierAssembly's bare lambda-prefixed identifier caused nine parser failures. The independent audit subsequently read d6e7f6c0cdba714e5e3101ca700c76629185fdee and found that its original owner had already installed the quoted identifier, explicit real scalar for placed.fderiv_eq, typed derivative-addition equality, constant-zero derivative and finite-sum interchange repairs. Those earlier proposals are therefore superseded by actual source adoption, still awaiting native verification. MeanKernelCompatibility was still blob570f7a0a4b634a5eefc594dcf296dc91a0b2d1d1 in that same read; the existing owner retains it.
+
+PhysicalTerminalReferenceJets was unchanged from8050 throughd036, blob c22fd9a6161a54990a865275bc4a7b3f028193bc. Root and the original reuse seat checked its first two failures against the complete raw goals. At46 the positive receiving scale already proves the nonzero denominator; the original show can be discharged directly:
+
+~~~lean
+      show (t : ℝ)*((s : ℝ)/(t : ℝ)) = (s : ℝ) from
+        (mul_comm (t : ℝ) ((s : ℝ)/(t : ℝ))).trans
+          (div_mul_cancel₀ (s : ℝ) t.property.ne')
+~~~
+
+At92 the two derivative norms have the same evaluation point, but one retains obs and the other unfolds terminalObservation. Unfold only obs,terminalObservation,r before ring. At104 separate the existing compact and domain fields onto two Set(E n) declarations; at122 separate openSet and observed onto two Set X declarations. Grouping their names in a structure field had instead parsed the later name as an argument to the first field. These are source-reviewed, UNCOMPILED repairs. Independent diagnostics at266,305,403,645,728 and their consequences remain to be checked; the first repairs do not prove that they disappear.
+
+Root and proof also independently found four literal non-Lean lines in the fixed8050 NativeSmoothedShapeElection source:25498–25499 and25555–25556 contain a truncation warning and an output-line count outside any Lean comment. The previous independent owner handoff already identifies the same four lines. Only those exact lines should be deleted by that file's writer. This is a static source defect, not a failure proved by a run that never reached that file, and not a mathematical flaw in Theorem1.
+
+### Reuse the actual stratum transport now present in8050
+
+The common conditional-probability bridge is no longer missing. NativeSmoothedShapeElection now provides:
+
+| Existing declaration | Actual content to reuse |
+| --- | --- |
+| raw_stratum_product_measure,25160 | Multiplying the subtype normalized product law by the product of the original window masses gives the restriction of the original product measure. |
+| raw_stratum_rectangle_bound,25194 | A measurable ambient bad set costs at most the original product-law mass divided by reserve to the number of distinguished coordinates. |
+| joint_sampled_section_bound,25224 | Fubini over the untouched original strata transports the frozen section estimate to the full sampled event. |
+| actual_raw_strata_sections,25255 | These two steps combined on a finite set S of actual raw keys give price/reserve^S.card. |
+| radialMomentSheet_law and radialMomentSheet_pair_law,25909/25920 | The radial read and a pair of genuinely distinct raw draws preserve their specified original laws. A pair of readings of one draw is not asserted independent. |
+
+Root read the entire first four declarations and their proofs. They require measurable original windows and positive reserve, and the final section bound is for **every** frozen untouched subtype configuration. The selected S consists of actual draw keys, with duplicates removed. Two leaves reading one key pay one window mass; two different keys pay two. Neither leaf count nor two output sheets by itself proves two independent raw draws.
+
+For the joint radial entry, win supplies the same actual windows and their non-strict lower mass bound. The following consumption pattern uses those objects, a measurable ambient bad set B, and a proved cover of the actual event Ev e. It is a local UNCOMPILED handoff, not an additional theorem or oracle:
+
+~~~lean
+  let reserve : ℝ≥0 := ⟨rejection,positive.le⟩
+  have rp : 0 < reserve := positive
+  have floor' (a : Key) : (reserve : ℝ≥0∞) ≤ μ a (windows a) := by
+    have hw : ENNReal.ofReal (reserve:ℝ) ≤ μ a (windows a) := (win a).2.2
+    simpa only [ENNReal.ofReal_coe_nnreal] using hw
+  have rawBound := actual_raw_strata_sections Θ μ windows
+    (fun a => (win a).1.measurableSet) reserve rp floor' S B hB price sections
+  exact ((measureReal_mono (μ := Measure.pi law) cover).trans rawBound).trans budget
+~~~
+
+The ordinary entry's corresponding strict lower bound uses its .le. It does not assert positive rejection in every existing public signature; positivity must be an actual earlier choice before applying a positive denominator estimate. The actual Haar joint section bound and the same event's numerical budget remain mathematical inputs to be proved. The earlier131-line normalized-subtype/AE-envelope candidate is not to be added as a duplicate of these exports. Its weaker almost-everywhere, variable-envelope formulation is only a possible separate refinement if the actual geometric argument needs that weaker hypothesis. No independence after conditioning on a global good event is used.
+
+The joint fixed and radial entry blocks at8050:24748–25157 are byte-for-byte the previous222:23949–24358 blocks. They retain the same Key,Sites,Bank,law,bad,marginal signatures and the same final draw. A new generic Fubini theorem is not evidence that the old marginal hypothesis has already been discharged at those actual call sites.
+
+### Ordinary same-run means and the radial error still to supply
+
+The ordinary producer already has the right same-run bridge. At8050:31003 onward, the entire continuation equals the old222:29406-to-EOF source. It fixes the original volume law and unit-ball body, chooses the room once, and at31082–31094 accepts any actual sitewise NativeFixedMomentPacket family on that same room. Its two bounds are physical minus sampled at2*tolerance and leading minus physical at tolerance. At31161–31170 it calls the existing fixed_site_moment_primary_return on those same packets.
+
+For its consumer, the full parAt stage is definitionally the producer's fixed parameter, not merely equal in one exponent. The actual physicalMixedSite retains atlas,window,closed body,inside proof,geometry,step and the remaining parameters. The fine exponent is blockExponent stage+2*fixed.β; the same actual step is d*h^β. Thus the once-chosen byBand proof specializes at Or.inr fine and supplies the exact observer,point,order and two vector slots to the charged mean receiver. No new room selector or new grid is needed.
+
+The changed first cap already takes min(originalChargedMeshCap at stage0,old angular entry cap). Its left inequality buys the mesh; its right inequality preserves the old angular estimate. Later stage exits use their own finite exit caps while keeping this same first amplitude. This resolves the previous missing-first-mesh source issue. It does not itself pay the earlier mean ledger: raw.mean0.loss=0, the coefficient-to-movement bound,3*tolerance≤meanError0, the overlap-weighted sum of normal mean fees, and the same room's rows,frames,inverses,target and primary derivative fees still need their actual early purchases. An NNReal meanError0 may be zero, so a positive tolerance cannot be inferred from its type.
+
+The radial entry at25003–25006 returns the same selected raw nodes as RadialFixedMomentPacket. The calibrated receivers at24028/24112 accept arbitrary same-law OriginalAngularAtoms and preserve actual counts,phase and observed velocity. Their first mean theorem takes the two error bounds as hypotheses. It does not prove those bounds for the radial packets. The only RadialFixedMomentPacket use in this fixed Election source is its type and its same-draw solve; it is not passed into the ordinary two-error producer.
+
+A correct next reuse edge is PhysicalAngularSpatialQuadrature.fixedSite_rule_error at295, which accepts an arbitrary positive polynomial-moment rule. Instantiate it with the existing radial packet's Q.rule and radialMomentCoordinate, not a new cubature construction. Its derivative assumption is the full joint derivative of order degree+1+k along every actual interpolation point
+((0+t • (radius • angularVector coords θ),siteCenter),siteOffset), for0≤t≤1.
+The conclusion is the angular error
+(2*M*size^(degree+1)/degree!)*radius^(degree+1)*exp(-c*norm(siteOffset)^2).
+It contains no spatial-grid charge.
+
+The radial packet's atoms keep the selected rule nodes and weights multiplied by the original measure's total mass. Restore that mass exactly once using samplingProbability_integral, and then use the actual measure-preserving reader to compare with the common room law. The coordinate map is a finite basis equivalence; its inverse continuous-linear-map norm must be paid when using a Euclidean coordinate radius. It is not automatically an isometry. Likewise, the spatial jacobian (step/d)^n belongs to the existing actual grid sum and is paid once.
+
+8050 added actual suppliers that supersede the older missing-ground observation: radialGroundGain,exists_balanced_radial_field_with_ground,MaterialHaarField.radial_parameters,MaterialHaarRoom.radial_purchase_with_parameters,and RadialGaussianReadings.polynomial_bounds. The first supplier relates the two real ground columns to the original columns with the same radial gain; the tuple identity holds on the whole positive radial half-space and hence gives a genuine neighborhood identity for derivatives. The polynomial bound controls damping and the zero-order tuple size on the actual augmented interval. It is not, by itself, a bound on every required joint derivative of the full material response. The same-room full-germ Gaussian derivative bound, its interpolation tube, and its early price are the remaining analytic bridge to supply. An arbitrary measurable reader extracted by choice supplies no differentiability; retain the canonical same-arity read used in the actual proof or prove the full germ for that read.
+
+All new mathematical suppliers cited in this subsection remain source-reviewed pending the blocked native targets. The missing radial error is an explicit integration obligation, not an extra assumption hidden in an asserted unconditional theorem.
+
+### The actual pure-return right inverse remains a separate obligation
+
+The finite existing implementation is useful but has a precise scope. PhysicalHermiteTransport.transportPair at689 gives a deterministic pair(Y,A) for the actual finite polynomial right-hand sides. It uses the same positive Gaussian parameter, the same positive Gram matrix and its originalCurlInverse; it has degree bounds for Y and A and proves the two right-hand-side equations. The smooth finite-degree version and compact_original_transport preserve the same finite degree and poles. NativeRecursionJetBudget instead supplies a homogeneous CoefficientsVanish history; its damped_primaryColumn_observation consumes an externally supplied PrimaryColumnJets object. NativeOrdinaryRecursionFamily's irrational_two_rows also solves a finite polynomial problem. None of these statements constructs the general inhomogeneous physical Schwartz correction automatically.
+
+The paper's pure branch at2643–2660 applies to the actual signed child-tree forcing, which need not remain a finite polynomial after products such as the squared amplitude of a canceled leaf. Its infinitely many Diophantine divisors at2693 require a bound uniform over all occupations. The proposed reuse route keeps the same carrier,Gram matrix,two spectral values and cut. For the pole (p+1)*lambdaPlus+(q+1)*lambdaMinus, the actual Diophantine estimate gives inverse growth bounded by the original nonzero lambdaMinus fee times h^(-eta)*(p+1)^2. These factors must be purchased; a fixed-degree finite lemma supplies no uniform infinite-degree fee.
+
+Use a canonical occupation primitive for the second unknown, with its joint-kernel convention fixed from the beginning. Different choices can differ by a joint-kernel term, so it cannot be identified with the old cartesianPrimitive merely because both solve an equation. The proposed weighted Hermite estimates lose5/2 orders for the curl/inverse step and3 orders for the final pair. Those analytic estimates and the completion still need Lean proofs.
+
+The finite residual algebra can then telescope without changing the actual tree. If e0 is the original signed child-tree forcing and e(j+1)=e(j)-P(Uj), sum the actual Uj to obtain P(sum Uj)-forcing=-eL. With the same anchor cutoff chi, the error is the commutator minus chi*eL plus(chi-1)*forcing. The last term vanishes using the actual forcing support in the original cutoff plateau. This algebra is not a substitute for the analytic right inverse or the cutoff-tail estimate.
+
+For Q02.05, retain the original surviving anchor,all child-tree leaves,reference and the actual correction before primitive construction,cutting and withFoldedSource. Net-frequency support cannot reconstruct canceled leaves. The earlier fixed-draw injection and4*card(T)*Nloc^12 bound remain conditional on this actual finite-template binding and the same early geometric counts. Owner8 retains Q02.05; no new claimed node or owned public export is introduced.
+
+The original team continues with the new native first errors and these exact same-witness interfaces. ExactTheorem1,unconditional PrescribedMetricTarget,and the full repository lake build remain OPEN.
+
+
+### Exact terminal-reference repair handoff against c22fd9a6
+
+The original reuse seat completed the remaining concrete first-error repairs, and root executed the same guarded string transformation in memory. It changes the existing46392-character/751-split-line source to47871 characters/782 split lines; all eight anchors occur exactly once and reversing them reproduces the entire source. Public declaration starts, imports and existing options remain unchanged. The two structure-field splits correct the actual unintended parsed field types. This is **UNCOMPILED** and is only a foreign-owner handoff.
+
+In addition to46/92/104/122,266 uses the original Fin2 harmonicOrder equality already present in TerminalMetricBudget;305 proves the actual singleton packet function equality before transferring its same JetBudget;403 evaluates the original four Funding schemes using cases and simp rather than decide on section variables. The two ChartForm instance failures at645/728 reuse the standard locally selected continuous-linear-map seminorm instances, as in PhysicalTerminalEntry. No norm, price, window, mathematical hypothesis or heartbeat allowance is changed.553/737/745–747 and any residual recovery messages still require actual compilation.
+
+The following function applies only to the exact old anchors and checks its own inverse. It is not a new file or a new validation channel; it is a precise way for the original writer to apply the body changes to the existing canonical file.
+
+~~~javascript
+function repairTerminalReferenceJets(S) {
+  const edits = [
+["      show (t : ℝ)*((s : ℝ)/(t : ℝ)) = (s : ℝ) by field_simp]","      show (t : ℝ)*((s : ℝ)/(t : ℝ)) = (s : ℝ) from\n        (mul_comm (t : ℝ) ((s : ℝ)/(t : ℝ))).trans (div_mul_cancel₀ (s : ℝ) t.property.ne')]"],
+["    _ = ((t : ℝ)/(s : ℝ)*r) * (r^k * ‖iteratedFDeriv ℝ (k+1) packet (obs y)‖) := by ring","    _ = ((t : ℝ)/(s : ℝ)*r) * (r^k * ‖iteratedFDeriv ℝ (k+1) packet (obs y)‖) := by\n      dsimp only [obs,terminalObservation,r]\n      ring"],
+["  compact domain : Set (E n)\n","  compact : Set (E n)\n  domain : Set (E n)\n"],
+["  openSet observed : Set X\n","  openSet : Set X\n  observed : Set X\n"],
+["      simpa only [field,point,phase,TerminalFourierData.harmonicOrder,zero_add] using u","      have orderEq : TerminalFourierData.harmonicOrder =\n          (fun h : Fin 2 ↦ (h.val : ℤ) + 1) := rfl\n      dsimp only [field]\n      simpa only [point,phase,orderEq,zero_add] using u"],
+["  cases tag <;> simpa [nativeStrongFramePacket,nativeStrongCoefficient,angle,add_comm (-(Real.pi/2)),\n    ← sub_eq_add_neg,Real.cos_sub_pi_div_two] using got","  have trig (θ : ℝ) : Real.cos (angle + θ) = (if tag then Real.sin θ else Real.cos θ) := by\n    cases tag with\n    | false => simp [angle]\n    | true =>\n      change Real.cos (-(Real.pi/2) + θ) = Real.sin θ\n      rw [add_comm, ← sub_eq_add_neg, Real.cos_sub_pi_div_two]\n  have same : Endpoint.nativeStrongFramePacket (Finset.univ : Finset Unit) (Finset.univ : Finset Unit)\n      (fun _ ↦ φ) (fun _ _ ↦ q) (fun _ _ ↦ angle) (fun _ ↦ f) d s =\n      fun y ↦ (q (d + (s : ℝ) • y) * (if tag then Real.sin (nativePhase φ d s y)\n        else Real.cos (nativePhase φ d s y))) • f y := by\n    funext y\n    simp [Endpoint.nativeStrongFramePacket,Endpoint.nativeStrongCoefficient,trig]\n  exact (congrArg (fun field : X → Y ↦ JetBudget (J+1) nativeScale O S field B) same).mp got"],
+["    have count : (w.plan.scheme o g).count ≤ 5 := by cases w.plan.scheme o g <;> decide","    have count : (w.plan.scheme o g).count ≤ 5 := by cases w.plan.scheme o g <;> simp [Funding.count]"],
+["/-- Fix the correction-source order before choosing the metric and waveform","attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup\n\nprivate abbrev terminalReferenceJetDualSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →L[ℝ] ℝ) :=\n  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := ℝ)\n\nattribute [local instance 2300] terminalReferenceJetDualSeminorm\n\nprivate abbrev terminalReferenceJetFormSeminorm (n : ℕ) : SeminormedAddCommGroup (ChartForm (E n)) :=\n  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)\n\nattribute [local instance 2300] terminalReferenceJetFormSeminorm\n\n/-- Fix the correction-source order before choosing the metric and waveform"]
+];
+  const once = (s, a, b) => {
+    const i = s.indexOf(a);
+    if (i < 0 || s.indexOf(a, i + a.length) >= 0) throw Error("anchor count: " + a.slice(0,80));
+    return s.slice(0, i) + b + s.slice(i + a.length);
+  };
+  let t=S;
+  for (const [a,b] of edits) t=once(t,a,b);
+  let rev=t;
+  for (const [a,b] of edits.slice().reverse()) rev=once(rev,b,a);
+  if (rev!==S) throw Error("inverse mismatch");
+  return t;
+}
+~~~
+
+### Final concurrent-source guard
+
+The fresh guard at beff78e601c816ceb60c0f58d8bd5da931ffb3d3 again found all three owned files exactly equal to063. The intervening18dc,4ab,d6e7 andbeff commits are foreign changes and are preserved. In particular4ab has now adopted MeanKernelCompatibility repairs, so its former570f7a0a status above is a historical snapshot; its new blob is610e5bb5648c95edd6a8d1fcfc8c2c6406f4b8ef and still requires its own native result. The same commit changes NativeFourierElection,RewrittenInitialKernelWindow andImmersedWeightEndpoint. The newbeff Reference source is408fd42d60e3813faa4723712574ca2b9d112894; thebf02 PASS remains a pinned earlier source, not validation of that addition.
+
+The radial review also found a closer existing high-price supplier: groundFixedWidthSlot_prices supplies all required derivatives of the full cut response on the same ground-parameter menu, and fixed_center_observer_jet_eq returns its actual observer derivatives. cutTranslatedPacketSlot_regular gives the actual globally smooth field. The remaining radial angular-tuple derivative fee can be built from the same early GaussianJets, the smooth radial lift on the compact positive tube, and the existing composition estimate. For a fixed run compactness gives a finite fee; the mainline needs the common fee purchased before the later room/draw. Retain the original CommonPair, row/frame prices and same radial purchase when making that composition. No additional all-orders oracle or fresh choice of room is licensed.

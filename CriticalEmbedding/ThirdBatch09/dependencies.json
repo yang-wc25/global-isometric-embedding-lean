@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Canonical MTJ44 remains UNVERIFIED. This commit repairs only two existing proof bodies: explicit Filter.inter_mem for the same three neighborhoods and Filter.mem_of_superset for the same inverse-chart germ. All44 public declarations, imports, options and witnesses remain unchanged; no new native request has been made for the repaired source. Last own request7519697041 at1fbd/old86d87585 ended in SERVICE ERROR7520030299, outer timeout720 with Lean/query execution UNKNOWN and no archived run at d3d7f6ff. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,0/43queries. Separate late external FAIL7520434090/7520437713 are normal old-source runs, not MTJ results. Earlier22 acceptances and30nodes frozen. Source-level807 adoption and foreign repair candidates remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+  "proof_status": "Canonical MTJ44 source08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Last own request7519697041->SERVICE ERROR7520030299 has Lean/query execution UNKNOWN; repaired current source has no successful native receipt. Older own normal FAIL7508816366 is not a test of08a. External bf02 Stress43 PASS clears only those imports. Twenty-two accepted nodes and thirty nodes remain frozen; exact main theorem and full lake build OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2924,7 +2924,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "Canonical MTJ44 at b714054b6aade11a9081d52cacad0700d8a5a68a is UNVERIFIED. Request7516317510->SERVICE ERROR7516625419: lean-builder-2 outer exit1/TimeoutExpired, timeout720, no normal lake/query receipt; execution UNKNOWN,0 accepted query outputs. Archive b29542/runs475 has no request run; no unchanged-source retry. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. Earlier22 accepted and30 nodes unchanged. D b70 actual shared-history core reused; ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+      "status": "Canonical MTJ44 source08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Last own request7519697041->SERVICE ERROR7520030299 has Lean/query execution UNKNOWN; repaired current source has no successful native receipt. Older own normal FAIL7508816366 is not a test of08a. External bf02 Stress43 PASS clears only those imports. Twenty-two accepted nodes and thirty nodes remain frozen; exact main theorem and full lake build OPEN.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -13377,6 +13377,191 @@
           "weights": "Same tuple restored after joint election; positive weights do not preserve an unweighted absolute gap or the literal r^2 bound.",
           "new_exports": 0,
           "native_verified": false
+        },
+        "current_native_and_radial_followup": {
+          "snapshot_ref": "d0363a41ac7bd6516ef9e0e2b79b58f9390a6b43",
+          "own": {
+            "blob": "08a9397477dda69379c085ce348055efaf26f198",
+            "public_exports": 44,
+            "status": "UNVERIFIED; last own request7519697041 ended SERVICE ERROR7520030299; repaired source not yet natively accepted",
+            "accepted_nodes": 22,
+            "total_nodes": 30
+          },
+          "native": [
+            {
+              "request": 7524145429,
+              "result": 7524249273,
+              "ref": "5e6d4e0965192cef34d2f0e6557c443c0c634283",
+              "archive": "0aeaab25bfdb54b770f4888d809d97ae807ba3bd/runs/20261208-165117-c7524145429",
+              "lake_exit": 1,
+              "lake_seconds": 159.98,
+              "total_seconds": 208.56,
+              "queries_run": 0,
+              "queries_requested": 19,
+              "built": [
+                "RewrittenMasterRows",
+                "ReferenceWeightEndpoint",
+                "PhysicalIntegerPriceBudget",
+                "MeanModeAssembly",
+                "PhysicalTerminalEntry",
+                "HardyDivisibility",
+                "PhysicalCarrierGeometry"
+              ],
+              "failed": [
+                "IntegerMasterRows"
+              ]
+            },
+            {
+              "request": 7524440829,
+              "result": 7524500627,
+              "ref": "75310fb2384a1d6887d38def598490975c83b6ee",
+              "archive": "1935ffd0a213362d52d8f0b6ae746ddd1113a645/runs/20261208-170154-c7524440829",
+              "lake_exit": 1,
+              "lake_seconds": 56.85,
+              "total_seconds": 106.52,
+              "queries_run": 0,
+              "queries_requested": 19,
+              "built": [
+                "IntegerMasterRows"
+              ],
+              "failed": [
+                "NativeFourierElection",
+                "RewrittenInitialKernelWindow"
+              ]
+            },
+            {
+              "request": 7524486551,
+              "result": 7524536183,
+              "ref": "d0363a41ac7bd6516ef9e0e2b79b58f9390a6b43",
+              "archive": "f79b5d3bb93a532a96996fcd3578fa8e0a223572/runs/20261208-170326-c7524486551",
+              "lake_exit": 1,
+              "lake_seconds": 54.49,
+              "total_seconds": 91.23,
+              "queries_run": 0,
+              "queries_requested": 4,
+              "failed": [
+                "PhysicalShapeSpectralTime"
+              ],
+              "first_error": "246 simp/isDefEq200000; whole crossing_in declaration76 whnf200000;329/353 unknown cascades"
+            },
+            {
+              "request": 7524177834,
+              "result": 7524373798,
+              "ref": "8050bc20543705f254efaa3b0331576a67cf1e10",
+              "archive": "8983f0eb8c49a8e26c5bddd1abe0ff4d98570f4b/runs/20261208-165227-c7524177834",
+              "lake_exit": 1,
+              "lake_seconds": 350.41,
+              "total_seconds": 407.83,
+              "queries_run": 0,
+              "queries_requested": 15,
+              "failed_imports": 14,
+              "mathematical_targets": "UNVERIFIED; declaration presence/Ran is not Built"
+            },
+            {
+              "request": 7524215388,
+              "result": 7524424997,
+              "ref": "bf02fecc9a3f468c5c50926ba0d0860ab1be7c32",
+              "archive": "850eef820c3755dea070a4486723a8dddd84a86d/runs/20261208-165358-c7524215388",
+              "lake_exit": 0,
+              "lake_seconds": 354.38,
+              "query_exit": 0,
+              "query_seconds": 6.7,
+              "total_seconds": 423.62,
+              "queries_requested": 43,
+              "matching_named_types": 43,
+              "matching_named_standard_axioms": 43,
+              "unabbreviated_type_displays": 28,
+              "ellipsis_type_displays": 15,
+              "standard_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "source_blobs": [
+                "c4caa956333170c1f4fb93d84ed7cb42c967ac8d",
+                "e31bc1b153e2485890a0240a0ee9aa07736e330b"
+              ],
+              "acceptance_scope": "Only these pinned Stress targets; no own node acceptance"
+            }
+          ],
+          "all_normal_receipts": {
+            "overlays": [],
+            "sorry_or_axiom_scan": [],
+            "full_raw_and_receipt_read": true
+          },
+          "retired_candidates": [
+            "Rows two explicit finite sums adopted086 and subsequently Built",
+            "Budget115/512,Mean216,Hardy repairs adopted5e6d and Built",
+            "IntegerMaster17 diagnostics then Fin2/rank/rescaling fixes adopted753 and Built12s"
+          ],
+          "terminal_reference": {
+            "blob": "c22fd9a6161a54990a865275bc4a7b3f028193bc",
+            "candidate_status": "UNCOMPILED foreign handoff only",
+            "first_repairs": [
+              "46 use t.property.ne' and div_mul_cancel₀",
+              "92 dsimp only obs/terminalObservation/r then ring",
+              "104 and122 split the two existing structure field names"
+            ],
+            "remaining_independent_errors": [
+              266,
+              305,
+              403,
+              645,
+              728
+            ],
+            "exact_candidate": {
+              "oldChars": 46392,
+              "newChars": 47871,
+              "oldSplit": 751,
+              "newSplit": 782,
+              "publicStartCount": 19,
+              "samePublicStarts": true,
+              "sameImportsAndOptions": true,
+              "roundtrip": true,
+              "status": "UNCOMPILED",
+              "readme_section": "exact-terminal-reference-repair-handoff-against-c22fd9a6",
+              "original_blob": "c22fd9a6161a54990a865275bc4a7b3f028193bc",
+              "remaining": "553/737/745–747 and any independent residual errors require native re-evaluation"
+            }
+          },
+          "radial_reuse": {
+            "source_ref": "8050bc20543705f254efaa3b0331576a67cf1e10",
+            "existing_transport": [
+              "raw_stratum_product_measure",
+              "raw_stratum_rectangle_bound",
+              "joint_sampled_section_bound",
+              "actual_raw_strata_sections"
+            ],
+            "cost": "reserve^S.card for the actual distinct raw keys; same raw draw charged once",
+            "section_requirement": "measurable ambient event and forall frozen untouched original subtype configurations; joint Haar bound still to prove",
+            "old_ae_candidate": "Do not duplicate new existing uniform-section suppliers; retained only as an uncompiled optional weaker AE-envelope variant",
+            "same_run": "8050 joint entries unchanged from222; same selected room/draw/packet nodes",
+            "ordinary_mean": "actual NativeFixedMomentPacket byBand supplies both errors on same par/step; first cap already pays original mesh and angular entry",
+            "radial_gap": "RadialFixedMomentPacket not yet consumed by the two-error mean producer; calibrated receivers require those errors",
+            "angular_supplier": "PhysicalAngularSpatialQuadrature.fixedSite_rule_error on Q.rule; same original nodes/weights, mass once, actual coordinate inverse norm and interpolation tube",
+            "new_ground_supplier": "radialGroundGain, exists_balanced_radial_field_with_ground, radial_purchase_with_parameters and RadialGaussianReadings.polynomial_bounds exist; whole positive-half-space tuple equality is useful, zero-order tuple bound does not supply all derivative bounds",
+            "status": "source-reviewed UNCOMPILED"
+          },
+          "pure_return": {
+            "existing_supplier": "PhysicalHermiteTransport.transportPair and compact_original_transport solve finite polynomial RHS at actual positive Gaussian/Gram/divisors",
+            "gap": "same actual signed child-tree forcing can be nonpolynomial; uniform infinite Hermite divisors, continuous right inverse/completion and cutoff commutator remain unproved",
+            "identity": "retain actual surviving anchor/raw canceled leaves/reference before primitive/cut/withFoldedSource",
+            "owner": "original Q02.05 owner8; no new claim"
+          },
+          "forbidden_shortcuts": [
+            "No changed public premise",
+            "No additional axiom/sorry/admit",
+            "No new file/query/runtime/branch/agent",
+            "No native acceptance inferred from source print recovery"
+          ],
+          "exact_mainline": "ExactTheorem1/unconditional PrescribedMetricTarget/full lake build OPEN",
+          "final_source_guard": {
+            "ref": "beff78e601c816ceb60c0f58d8bd5da931ffb3d3",
+            "all_three_owned_equal": true,
+            "new_kernel_blob": "610e5bb5648c95edd6a8d1fcfc8c2c6406f4b8ef",
+            "new_stress_blob": "408fd42d60e3813faa4723712574ca2b9d112894",
+            "new_foreign_source_status": "UNVERIFIED; not covered by old receipts"
+          }
         }
       }
     }
