@@ -18729,8 +18729,8 @@ private theorem gaussian_grid_register_injective {Room : Type*}
   rfl
 
 private theorem ReachedGaussianPartition.grid_cover_of_register [DecidableEq L]
-    (order:ℕ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt site.δ*site.amplitude^par.β)
+    (order:ℕ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x:ℝ}
+    (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
     (w:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w) (sheets angles:ℕ)
     (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
     (U:MixedPhysicalWeight (ℕ⊕ℕ) n M) (room:Fin U.weight.count→↥E₀.labels)
@@ -18738,10 +18738,10 @@ private theorem ReachedGaussianPartition.grid_cover_of_register [DecidableEq L]
     (angle:Fin U.weight.count→ℕ) (angleBound:∀a,angle a<angles)
     (inj:Injective (fun a:Fin U.weight.count=>(room a,(pick a).1.val,angle a,-(pick a).2.val)))
     (label:∀a,U.label a=Finsupp.single (Sum.inl a.val) 1) :
-    let d:=Real.sqrt site.δ
+    let d:=Real.sqrt (site.amplitude^x)
     let source:=fun a=>owner (room a).val
     let center:=fun a=>physicalLatticeSite (step:ℝ) (pick a).2.val
-    let B:=fun a=>E₀.chargedGridBody R order par (x:=site.exponent) site.positive
+    let B:=fun a=>E₀.chargedGridBody R order par (x:=x) site.positive
       (room a) (pick a).1 (center a)
     let rate:=primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*angles) 2 2
     (∀a,let e:=site.chart (source a)
@@ -18820,16 +18820,16 @@ private theorem ReachedGaussianPartition.grid_cover_of_register [DecidableEq L]
 cover. Only rooms meeting the observation contribute to its count coefficient. -/
 theorem ReachedGaussianPartition.charged_grid_primary_cover [DecidableEq L] (order p:ℕ) (C:ℝ)
     {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (band:site.exponent=blockExponent stage ∨ site.exponent=blockExponent stage+2*par.β)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (small:site.amplitude≤1) (step:{s:ℝ//0<s})
-    (spacing:(step:ℝ)=Real.sqrt site.δ*site.amplitude^par.β)
+    (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
     (w:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w)
     (sheets angles:ℕ) (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
-    (admitted:∀i a,E₀.admitsBand R order par site.exponent site.amplitude i a)
+    (admitted:∀i a,E₀.admitsBand R order par x site.amplitude i a)
     (atoms:∀i:↥E₀.labels,OriginalAngularAtoms (E₀.gaussian R order i).law₀)
     (angleBound:∀i,(atoms i).count≤angles)
     (waves:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step)) × Fin (atoms i).count)→ℝ) :
-    let d:=Real.sqrt site.δ
+    let d:=Real.sqrt (site.amplitude^x)
     let prim:=fun i=>E₀.chargedGridPrimary R order p C par band i d step
     let U:MixedPhysicalWeight (ℕ⊕ℕ) n M:=⟨originalLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
     let rate:=primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L * sheets * angles) 2 2
@@ -18859,7 +18859,7 @@ theorem ReachedGaussianPartition.charged_grid_primary_cover [DecidableEq L] (ord
       (room a,(pick a).1.val,(angle a).val,idx a)) :=
     (gaussian_grid_register_injective (fun i:↥E₀.labels=>(R i.val).packet.count)
       (fun i=>(atoms i).count) sites).comp enum.injective
-  exact E₀.grid_cover_of_register R order par small step spacing w bumps sheets angles sheetBound
+  exact E₀.grid_cover_of_register R order par (x:=x) small step spacing w bumps sheets angles sheetBound
     U room pick (fun a=>(angle a).val) (fun a=>(angle a).isLt.trans_le (angleBound _)) inj
     (fun _=>rfl) body
 
@@ -18890,16 +18890,16 @@ private theorem gaussian_site_register_injective {Room : Type*}
 /-- The counted support cover when each sheet and spatial site uses its own original positive rule. -/
 theorem ReachedGaussianPartition.charged_grid_sitewise_primary_cover [DecidableEq L] (order p:ℕ) (C:ℝ)
     {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (band:site.exponent=blockExponent stage ∨ site.exponent=blockExponent stage+2*par.β)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (small:site.amplitude≤1) (step:{s:ℝ//0<s})
-    (spacing:(step:ℝ)=Real.sqrt site.δ*site.amplitude^par.β)
+    (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
     (w:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w)
     (sheets angles:ℕ) (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
-    (admitted:∀i a,E₀.admitsBand R order par site.exponent site.amplitude i a)
+    (admitted:∀i a,E₀.admitsBand R order par x site.amplitude i a)
     (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
     (angleBound:∀i l,(atoms i l).count≤angles)
     (waves:(Σj:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin (atoms j.1 j.2).count)→ℝ) :
-    let d:=Real.sqrt site.δ
+    let d:=Real.sqrt (site.amplitude^x)
     let prim:=fun i=>E₀.chargedGridPrimary R order p C par band i d step
     let U:MixedPhysicalWeight (ℕ⊕ℕ) n M:=⟨originalSiteLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
     let rate:=primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L * sheets * angles) 2 2
@@ -18929,7 +18929,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_primary_cover [DecidableE
       (room a,(pick a).1.val,(angle a).val,idx a)) :=
     (gaussian_site_register_injective (fun i:↥E₀.labels=>(R i.val).packet.count)
       sites (fun i l=>(atoms i l).count)).comp enum.injective
-  exact E₀.grid_cover_of_register R order par small step spacing w bumps sheets angles sheetBound
+  exact E₀.grid_cover_of_register R order par (x:=x) small step spacing w bumps sheets angles sheetBound
     U room pick (fun a=>(angle a).val) (fun a=>(angle a).isLt.trans_le (angleBound _ _)) inj
     (fun _=>rfl) body
 
@@ -18950,12 +18950,12 @@ set at each actual center, sheet and node. The node count and mass budget were f
 before the finite register. The resulting physical cover uses these same positions. -/
 theorem ReachedGaussianPartition.charged_grid_fixed_moment_cover [DecidableEq L]
     (order p degree slots sheets:ℕ) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (band:site.exponent=blockExponent stage ∨ site.exponent=blockExponent stage+2*par.β)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (small:site.amplitude≤1) (step:{s:ℝ//0<s})
-    (spacing:(step:ℝ)=Real.sqrt site.δ*site.amplitude^par.β)
+    (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
     (w:{s:ℝ//0<s}) (bumps:E₁.PhysicalBumps R₀ w)
     (sheetBound:∀i:↥E₁.labels,(R₀ i.val).packet.count≤sheets)
-    (admitted:∀i a,E₁.admitsBand R₀ order par site.exponent site.amplitude i a)
+    (admitted:∀i a,E₁.admitsBand R₀ order par x site.amplitude i a)
     (rejection:ℝ)
     (strata:∀i:↥E₁.labels,NativeMomentStrataAt (R₀ i.val).packet.arity degree slots rejection) :
     let sites:=fun i=>Fin (Fintype.card (E₁.chargedGridIndex R₀ i step))
@@ -18966,7 +18966,7 @@ theorem ReachedGaussianPartition.charged_grid_fixed_moment_cover [DecidableEq L]
         (∀i l j,(packet i l).rule.node j∉bad i l j) ∧
         ∀waves:(Σj:(Σi:↥E₁.labels,sites i),Fin slots)→ℝ,
           let atoms:=fun i l=>E₁.fixedSiteMomentAtoms R₀ order degree slots i (packet i l)
-          let prim:=fun i=>E₁.chargedGridPrimary R₀ order p C par band i (Real.sqrt site.δ) step
+          let prim:=fun i=>E₁.chargedGridPrimary R₀ order p C par band i (Real.sqrt (site.amplitude^x)) step
           let U:MixedPhysicalWeight (ℕ⊕ℕ) n M:=⟨originalSiteLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
           let rate:=primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*slots) 2 2
           ∃cover:MixedPrimaryCover site U,cover.countRate=rate.coefficient ∧
@@ -18987,6 +18987,80 @@ theorem ReachedGaussianPartition.charged_grid_fixed_moment_cover [DecidableEq L]
   intro waves atoms prim U rate
   exact E₁.charged_grid_sitewise_primary_cover R₀ order p C par band small step spacing w bumps
     sheets slots sheetBound admitted atoms (fun _ _=>le_rfl) waves
+
+/-- Choose in the real order of a finite register. At a new slot only the
+preceding, already accepted nodes enter the exceptional set. -/
+private theorem ordered_window_selection {A : Type*} (rank : A → ℕ) (Θ : A → Type*)
+    (window : ∀a, Set (Θ a)) (fallback : ∀a, Θ a)
+    (bad : ∀a, ((b:A) → rank b < rank a → Θ b) → Set (Θ a))
+    (buy : ∀a (prev : (b:A) → rank b < rank a → Θ b),
+      (∀b (hb:rank b < rank a), prev b hb ∈ window b ∧
+        prev b hb ∉ bad b (fun c hc => prev c (hc.trans hb))) →
+      ∃ t ∈ window a, t ∉ bad a prev) :
+    ∃node:∀a, Θ a, ∀a, node a ∈ window a ∧ node a ∉ bad a (fun b _ => node b) := by
+  classical
+  let rel:=measure rank
+  let step (a:A) (prev:(b:A)→rel.rel b a→Θ b) : Θ a :=
+    if valid : ∀b (hb:rank b<rank a), prev b hb∈window b ∧
+        prev b hb∉bad b (fun c hc=>prev c (hc.trans hb))
+    then (buy a prev valid).choose else fallback a
+  let node:=rel.wf.fix (C:=Θ) step
+  refine ⟨node,?_⟩
+  intro a
+  induction a using rel.wf.induction with
+  | h a ih =>
+    have valid : ∀b (hb:rank b<rank a), node b∈window b ∧ node b∉bad b (fun c _=>node c) :=
+      fun b hb=>ih b hb
+    have same : node a = step a (fun b _=>node b) := WellFounded.fix_eq _ _ _
+    have bought := (buy a (fun b _=>node b) valid).choose_spec
+    rwa [same,show step a (fun b _=>node b)=(buy a (fun b _=>node b) valid).choose from
+      dif_pos valid]
+
+/-- The strata are chosen before the exclusions. Each exceptional set may see the
+actual nodes in earlier rooms, sheets or sites. Moment correction at each site keeps
+all these nodes, so the final packet still avoids each exceptional set at its own prefix. -/
+theorem ReachedGaussianPartition.ordered_fixed_moment_sites (step:{s:ℝ//0<s})
+    (degree slots:ℕ) {rejection:ℝ}
+    (strata:∀i:↥E₁.labels,NativeMomentStrataAt (R₀ i.val).packet.arity degree slots rejection) :
+    let SiteIx:=fun i=>Fin (Fintype.card (E₁.chargedGridIndex R₀ i step))
+    let Slot:=Σq:(Σi:↥E₁.labels,SiteIx i),Fin slots
+    let rank:=fun a:Slot=>((Fintype.equivFin Slot) a).val
+    let Θ:=fun a:Slot=> ↥(nativeMomentBody (R₀ a.1.1.val).packet.arity)
+    let μ:=fun a:Slot=> nativeMomentHaar (R₀ a.1.1.val).packet.arity
+    ∃window:∀a,Set (Θ a), (∀a,IsOpen (window a) ∧ 0<μ a (window a)) ∧
+      ∀bad:∀a,((b:Slot)→rank b<rank a→Θ b)→Set (Θ a),
+        (∀a prev,(∀b (hb:rank b<rank a),prev b hb∈window b ∧
+          prev b hb∉bad b (fun c hc=>prev c (hc.trans hb)))→μ a (bad a prev)≤ENNReal.ofReal rejection) →
+        ∃P:∀i:↥E₁.labels,SiteIx i→NativeFixedMomentPacket (R₀ i.val).packet.arity degree slots,
+          let node:=fun a:Slot=>(P a.1.1 a.1.2).rule.node a.2
+          ∀a,node a∈window a ∧ node a∉bad a (fun b _=>node b) := by
+  classical
+  intro SiteIx Slot rank Θ μ
+  choose U opened chooseOne correct using strata
+  let window (a:Slot):Set (Θ a):=U a.1.1 a.2
+  refine ⟨window,fun a=>opened a.1.1 a.2,?_⟩
+  intro bad budget
+  have empty (a:Slot):μ a ∅≤ENNReal.ofReal rejection:=by simp
+  let fallback (a:Slot):Θ a:=(chooseOne a.1.1 a.2 ∅ (empty a)).choose
+  have buy (a:Slot) (prev:(b:Slot)→rank b<rank a→Θ b)
+      (prior:∀b (hb:rank b<rank a),prev b hb∈window b ∧
+        prev b hb∉bad b (fun c hc=>prev c (hc.trans hb))) :
+      ∃t∈window a,t∉bad a prev :=
+    chooseOne a.1.1 a.2 (bad a prev) (budget a prev prior)
+  obtain ⟨node,picked⟩:=ordered_window_selection rank Θ window fallback bad buy
+  have rows (i:↥E₁.labels) (l:SiteIx i) :
+      ∃P:NativeFixedMomentPacket (R₀ i.val).packet.arity degree slots,
+        P.rule.node=(fun j=>node ⟨⟨i,l⟩,j⟩) :=
+    correct i (fun j=>node ⟨⟨i,l⟩,j⟩) (fun j=>(picked ⟨⟨i,l⟩,j⟩).1)
+  choose P same using rows
+  refine ⟨P,?_⟩
+  intro realized
+  have equal : realized=node := by
+    funext a
+    rcases a with ⟨⟨i,l⟩,j⟩
+    exact congrFun (same i l) j
+  rw [equal]
+  exact picked
 
 end FixedSiteMomentPacket
 
