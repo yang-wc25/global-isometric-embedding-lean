@@ -89,6 +89,8 @@ theorem exists_signed_group_on_election_chart [Countable ι]
     ∃ v : SignedGroupMark W C τ s sheet β mask r,
       Disjoint H (leftAt W C v.u) ∧ LinearIndependent ℝ (fun i => S.mkQ (v.reading hC i)) := by
   classical
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
   let F := Fin (finrank ℝ C.ker) → ℝ
   let e : C.ker ≃ₗ[ℝ] F := (finBasis ℝ C.ker).equivFun
   letI : NormedAddCommGroup C.ker := NormedAddCommGroup.induced C.ker F e e.injective

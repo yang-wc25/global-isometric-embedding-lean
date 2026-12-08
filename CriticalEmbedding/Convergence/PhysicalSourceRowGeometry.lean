@@ -121,7 +121,8 @@ private theorem divided_comparison_eq (A : BufferedScalarAtlas ι n M) (c : ι �
     (s : ℝ)⁻¹ • (F (e.symm (c i+(s : ℝ) • z))-F (e.symm (c i)))) =
       U (e.symm (c i+(s : ℝ) • z))-U (e.symm (c i+(s : ℝ) • (0 : X)))
   rw [smul_zero,add_zero,add_sub_add_comm,smul_add,add_sub_cancel_left,← smul_sub,smul_smul,
-    ← mul_assoc,inv_mul_cancel₀ s.property.ne',one_mul,smul_smul,inv_mul_cancel₀ hμ.ne',one_smul]
+    smul_smul,show (μ⁻¹ * (s : ℝ)⁻¹) * ((s : ℝ)*μ) = 1 by field_simp [s.property.ne',hμ.ne'] <;> ring,
+    one_smul]
 
 /-- These are the old materials used to propagate the terminal chart. The
 terminal residual plus its model pays the scalar rows; the reader pays
@@ -203,7 +204,7 @@ theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas ι n M) (m N : 
   let sw := A.smoothMap c s (blocks r).grade b p.position
   let swc := sw ∘ ((A.nativeCharts c s i).symm : X → M)
   have posEq : Qphys.1 = sw := (A.smoothMap_eq_physical c s _ hb p.position).symm
-  have hsmooth := A.smoothMap_contMDiff c s _ b p.smooth
+  have hsmooth := A.smoothMap_contMDiff c s (blocks r).grade b p.smooth
   have small := (smLow c s hs (blocks r).grade b hb buffer p.position p.smooth low).2
   have result : u = swc - fun _ ↦ swc 0 := by
     have id := divided_comparison_eq A c s hμ F Qphys.1 i
@@ -436,7 +437,7 @@ theorem exists_terminal_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : 
     dsimp only [oldG]
     rw [center]
     exact {base with columns := fun l k hk x hx ↦
-      ⟨(base.columns l k hk x hx).1,((base.columns l k hk x hx).2).trans (add_le_add_right budget _)⟩}
+      ⟨(base.columns l k hk x hx).1,((base.columns l k hk x hx).2).trans (add_le_add budget (le_refl Smodel))⟩}
   exact build c w.scale hs blocks g F hF w.μ ρ hμ hμ1 r p hm source (low.trans (min_le_left ..)) hbuf
     ell Δ eb ed i Ω Z hopen observed sampled (terminalCarrierFrame w f) (terminalHeldStrength f w.C) inputs
     (α/4) sh.2.2 j

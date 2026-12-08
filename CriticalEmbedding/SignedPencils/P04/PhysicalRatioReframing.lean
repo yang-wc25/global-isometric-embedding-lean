@@ -168,7 +168,7 @@ theorem simple_physical_root_determines_line (X F : Matrix ι (Fin 2) ℂ)
     unfold physicalRightColumns
     simp only [E,v,Fintype.linearCombination_apply_single,one_smul] <;> rfl
   have hroot := (physicalCompatibility_simple_root (E X) (E F) v
-    (by simpa only [hE] using congrFun (congrFun hΩ 0) 1) (by simpa only [hE] using him)).2.2
+    (by simpa only [hE, phaseCompatibilityMatrix, Matrix.zero_apply] using congrFun (congrFun hΩ 0) 1) (by simpa only [hE] using him)).2.2
   have hquot : b/a = 0 := (hroot _).mp (by simpa only [hE] using hz')
   exact (div_eq_zero_iff.mp hquot).resolve_right ha
 

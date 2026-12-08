@@ -89,7 +89,7 @@ theorem grassmannReadImage_smooth :
   intro s hs
   have hinv := (show (blockK baseK A₁ s).IsInvertible from hs).contDiffAt_map_inverse.comp s
     (blockK_smooth baseK A₁).contDiffAt
-  exact (out.contDiffAt.comp s ((blockH_smooth baseH A₂).contDiffAt.clm_comp hinv)).contDiffWithinAt
+  exact (out.contDiff.contDiffAt.comp s ((blockH_smooth baseH A₂).contDiffAt.clm_comp hinv)).contDiffWithinAt
 
 /-- A point of the ambient frame parameter is read back as its *own*
 Grassmann map whenever the two blocks parametrize that graph. -/
@@ -110,7 +110,8 @@ theorem grassmannReadImage_recovers (a : A) (g : K →ₗ[ℝ] H)
     rw [e.symm_apply_apply]
   have hinv := grassmannCoordinateMap_bijective K K
     (f := M) ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := M) rfl).mpr hsur,hsur⟩
-  refine ⟨hb.symm ▸ hinv,?_⟩
+  have pivot : (blockK baseK A₁ (e a)).IsInvertible := hb.symm ▸ hinv
+  refine ⟨pivot,?_⟩
   apply congrArg (realRowCoordinates (K →ₗ[ℝ] H))
   apply (grassmannCoordinateMap K H).injective
   change grassmannCoordinateMap K H ((grassmannCoordinateMap K H).symm
@@ -126,6 +127,12 @@ theorem grassmannReadImage_recovers (a : A) (g : K →ₗ[ℝ] H)
   exact congrArg (realRowCoordinates H) (hgraph k)
 
 end GraphOfColumns
+
+/-- Use the additive group extending the actual submodule monoid, including
+for submodules of the marked annihilator. -/
+private local instance (priority := low) imageSubspaceGroup {A : Type*}
+    [AddCommMonoid A] [Module ℝ A] (S : Submodule ℝ A) : AddCommGroup S :=
+  Module.addCommMonoidToAddCommGroup ℝ
 
 section CommonKernelImage
 
@@ -161,7 +168,7 @@ private theorem block_initial_kernel (k : C.ker) :
 private theorem block_initial_complement (k : C.ker) :
     complementBlock W C u R (initialColumn W C u R k) = 0 := by
   let e := kernelInsideFourAnnihilator W C u R
-  exact Submodule.projectionOnto_apply_right _ (e k)
+  exact Submodule.projectionOnto_apply_right (fourFreeDirections_isCompl W C u R).symm (e k)
 
 private theorem block_free_kernel (k : fourFreeDirections W C u R) :
     kernelBlock W C u R (k : fourRightAnnihilator W C u R) = 0 := by
@@ -172,7 +179,7 @@ private theorem block_free_kernel (k : fourFreeDirections W C u R) :
 
 private theorem block_free_complement (k : fourFreeDirections W C u R) :
     complementBlock W C u R (k : fourRightAnnihilator W C u R) = k :=
-  (fourFreeDirections W C u R).projectionOnto_apply_left _ k
+  Submodule.projectionOnto_apply_left (fourFreeDirections_isCompl W C u R).symm k
 
 /-- All marked rows and the completion are synthesized once in X₀. -/
 private def fullDisplacement : FullFourKernelParameter W C u R L a →ₗ[ℝ]
@@ -387,7 +394,7 @@ theorem four_full_bad_grassmann_images (p e : ℕ)
           ((fourComplementInclusion W C u R).comp t.2)).range = (fourGrassmannLift W C u R g).range →
         ∃ k, realRowCoordinates _ g ∈ f k '' O k := by
   classical
-  let V := fourUnfrozenRows W C u R
+  let V (i : Fin 4) : Type _ := ↥(fourUnfrozenRows W C u R i)
   let G := a.read.ker →ₗ[ℝ] fourFreeDirections W C u R
   let I (i : Fin 4) := RealFrozenPivot W P β mask (fourFrozenRows W C u R P pick i) r
   let A := fourUnfrozenBad W C u R L P pick β mask

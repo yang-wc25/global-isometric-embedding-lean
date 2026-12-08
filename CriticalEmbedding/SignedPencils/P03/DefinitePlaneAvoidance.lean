@@ -92,7 +92,9 @@ theorem testPlaneGraph_bad_image_null (D W : Submodule ℝ X) (h : IsCompl D W)
   have hf : ContDiffOn ℝ ∞ f U :=
     (θ.contDiff.comp_contDiffOn hγ').sub
       (contDiff_fst.contDiffOn.clm_apply (π.contDiff.comp_contDiffOn hγ'))
-  have hα : ContDiff ℝ ∞ α := e.contDiff.comp contDiff_fst
+  have hα : ContDiff ℝ ∞ α := by
+    change ContDiff ℝ ∞ (e ∘ Prod.fst)
+    exact e.contDiff.comp contDiff_fst
   have hnull : volume (α '' bad) = 0 := by
     apply avoidance_image_null_of_locally_null volume bad α
     intro p hp

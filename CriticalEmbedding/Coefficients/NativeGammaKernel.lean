@@ -27,38 +27,62 @@ section Algebra
 
 variable {X V : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup V] [Module ℝ V] {n q : ℕ}
 
+/-- Coordinate expansion in the finite target of the actual reading map. -/
+private theorem dual_value_on_fin (f : (Fin q → ℝ) →ₗ[ℝ] ℝ) (y : Fin q → ℝ) :
+    f y = ∑ i, f (Pi.single i (1 : ℝ)) * y i := by
+  classical
+  have hy : ∑ i, y i • Pi.single i (1 : ℝ) = y := by
+    funext j
+    simp [Finset.sum_apply,Pi.smul_apply,Pi.single_apply,smul_eq_mul,mul_ite]
+  calc
+    f y = f (∑ i, y i • Pi.single i (1 : ℝ)) := congrArg f hy.symm
+    _ = _ := by simp only [map_sum,map_smul,smul_eq_mul]; exact Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
+
+private theorem independent_bilinear_tests (row : Fin q → X →ₗ[ℝ] X →ₗ[ℝ] ℝ)
+    (li : LinearIndependent ℝ row) (c : Fin q → ℝ)
+    (tests : ∀ u v, ∑ i, c i * row i u v = 0) : ∀ i, c i = 0 := by
+  have h : ∑ i, c i • row i = 0 := by
+    apply LinearMap.ext
+    intro u
+    apply LinearMap.ext
+    intro v
+    simpa only [LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.zero_apply,smul_eq_mul] using tests u v
+  have eq : c = 0 := li.fintypeLinearCombination_injective (by
+    rw [map_zero,Fintype.linearCombination_apply]
+    exact h)
+  intro i
+  exact congrFun eq i
+
+private theorem surjective_fin_of_annihilators (L : V →ₗ[ℝ] (Fin q → ℝ))
+    (ann : ∀ f : (Fin q → ℝ) →ₗ[ℝ] ℝ, (∀ v, f (L v) = 0) → ∀ i, f (Pi.single i 1) = 0) :
+    Surjective L := by
+  have inj : Injective L.dualMap := by
+    intro f g same
+    let a := f-g
+    have zero (v : V) : a (L v) = 0 := by
+      apply sub_eq_zero.mpr
+      exact DFunLike.congr_fun same v
+    have single := ann a zero
+    apply LinearMap.ext
+    intro y
+    apply sub_eq_zero.mp
+    change a y = 0
+    rw [dual_value_on_fin a y]
+    simp only [single,zero_mul,Finset.sum_const_zero]
+  exact (LinearMap.dualMap_injective_iff (f := L)).mp inj
+
 /-- Pure tangent products distinguish the complete finite row stack.
 Only their individual readings are needed. -/
 theorem surjective_of_product_readings (L : V →ₗ[ℝ] (Fin q → ℝ))
     (row : Fin q → X →ₗ[ℝ] X →ₗ[ℝ] ℝ) (probe : X → X → V)
     (read : ∀ u v i, L (probe u v) i = row i u v) (li : LinearIndependent ℝ row) :
     Surjective L := by
-  apply LinearMap.dualMap_injective_iff.mp
-  intro f g h
-  let c (i : Fin q) := (f-g) (Pi.single i (1 : ℝ))
-  have decompose (y : Fin q → ℝ) : (f-g) y = ∑ i, c i * y i := by
-    have hy : ∑ i, y i • Pi.single i (1 : ℝ) = y := by
-      funext j
-      simp [Finset.sum_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite]
-    calc (f-g) y = (f-g) (∑ i, y i • Pi.single i (1 : ℝ)) := congrArg _ hy.symm
-         _ = _ := by simp [c,smul_eq_mul,mul_comm]
-  have zero : ∑ i, c i • row i = 0 := by
-    apply LinearMap.ext
-    intro u
-    apply LinearMap.ext
-    intro v
-    have eq := congrArg (fun H : V →ₗ[ℝ] ℝ => H (probe u v)) h
-    change f (L (probe u v)) = g (L (probe u v)) at eq
-    have hz : (f-g) (L (probe u v)) = 0 := sub_eq_zero.mpr eq
-    rw [decompose] at hz
-    simpa only [LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul,LinearMap.zero_apply,read] using hz
-  have hc := Fintype.linearIndependent_iff.mp li c zero
-  apply LinearMap.ext
-  intro y
-  apply sub_eq_zero.mp
-  change (f-g) y = 0
-  rw [decompose]
-  simp [hc]
+  apply surjective_fin_of_annihilators L
+  intro f killed
+  apply independent_bilinear_tests row li (fun i => f (Pi.single i 1))
+  intro u v
+  have eq := (dual_value_on_fin f (L (probe u v))).symm.trans (killed (probe u v))
+  simpa only [read] using eq
 
 /-- The right inverse and the dimension of the actual linear kernel
 are retained together for later perturbations. -/
@@ -84,7 +108,7 @@ theorem groupTensor_on_product (ξ : Fin 2 → X →ₗ[ℝ] ℝ) (t s : Real.An
   have h : Real.cos (t.toReal+s.toReal) = (t+s).cos := by
     rw [← Real.Angle.cos_coe,Real.Angle.coe_add,Real.Angle.coe_toReal,Real.Angle.coe_toReal]
   simp only [groupTensor,Fin.sum_univ_two,primaryHessian,h,Real.Angle.cos_toReal,
-    if_true,if_false,Fin.zero_ne_one,Fin.one_ne_zero,sub_zero,LinearMap.add_apply,
+    if_true,if_false,Fin.zero_ne_one,(by decide : (1 : Fin 2) ≠ 0),sub_zero,LinearMap.add_apply,
     LinearMap.smul_apply,LinearMap.smulRight_apply,smul_eq_mul]
   ring
 
@@ -181,28 +205,32 @@ variable (b : Module.Basis (Fin n) ℝ E) (hfoot : Continuous foot)
 
 local notation "New" => VectorBundleCore.Fiber (NativeStress.core (I := I) b foot hfoot)
 
-private local instance newMetric : RiemannianBundle New :=
+private abbrev newMetric : RiemannianBundle New :=
   ⟨(NativeStress.continuousMetric g b foot hfoot).toRiemannianMetric⟩
 
 private local instance newFinite (z : ℝ × Mark) : FiniteDimensional ℝ (New z) :=
   VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) New z
 
 theorem publicHarmonic_is_pullback (z : ℝ × Mark) (a : Fin 2) (l : Fin (count n)) :
-    publicHarmonic (n := n) foot (NativeStress.reading (I := I) b foot hfoot) angles fields z a l =
+    letI : RiemannianBundle New := newMetric (foot:=foot) (b:=b) (hfoot:=hfoot) (g:=g)
+    publicHarmonic (I := I) (n := n) (V := New) foot (NativeStress.reading (I := I) b foot hfoot) angles fields z a l =
       NativeStress.pullbackHarmonics b foot hfoot (originalPublicHarmonic (I := I) foot angles fields) z a l := by
+  letI : RiemannianBundle New := newMetric (foot:=foot) (b:=b) (hfoot:=hfoot) (g:=g)
   ext Q
   rfl
 
 /-- Conjugacy for the specific three-character harmonic in the paid
 stack, including the mixed term associated with its sum character. -/
 theorem actualHeld_is_pullback (z : ℝ × Mark) :
-    coupledPhysicalHeld (n := n) foot (NativeStress.reading (I := I) b foot hfoot)
+    letI : RiemannianBundle New := newMetric (foot:=foot) (b:=b) (hfoot:=hfoot) (g:=g)
+    coupledPhysicalHeld (I := I) (n := n) (V := New) foot (NativeStress.reading (I := I) b foot hfoot)
       A sw donor base recv diag δ C code
-      (publicHarmonic (n := n) foot (NativeStress.reading (I := I) b foot hfoot) angles fields) z =
+      (publicHarmonic (I := I) (n := n) (V := New) foot (NativeStress.reading (I := I) b foot hfoot) angles fields) z =
     (NativeStress.originalHeld foot A sw donor base recv diag δ C code
       (originalPublicHarmonic (I := I) foot angles fields) z).comp
       (NativeStress.fiberEquiv (I := I) b foot hfoot z).toContinuousLinearMap := by
-  have hH : publicHarmonic (n := n) foot (NativeStress.reading (I := I) b foot hfoot) angles fields =
+  letI : RiemannianBundle New := newMetric (foot:=foot) (b:=b) (hfoot:=hfoot) (g:=g)
+  have hH : publicHarmonic (I := I) (n := n) (V := New) foot (NativeStress.reading (I := I) b foot hfoot) angles fields =
       NativeStress.pullbackHarmonics b foot hfoot (originalPublicHarmonic (I := I) foot angles fields) :=
     funext fun y => funext fun a => funext fun l => publicHarmonic_is_pullback foot angles fields b hfoot g y a l
   rw [hH]
@@ -214,13 +242,20 @@ theorem exactHeld_of_independent (z : ℝ × Mark) (hn : 0<n) (hq : q=(n-1).choo
       (fun i y => solvedScalarFamily A sw base z.1 y i) fields recv (diag z)
       (fun i => siteAmplitude A.target donor i (foot z.2)) δ C code
       (fun a l => (angles a l 0 z.2).toReal) (fun a l => (angles a l 1 z.2).toReal) (foot z.2))) :
+    letI : RiemannianBundle New := newMetric (foot:=foot) (b:=b) (hfoot:=hfoot) (g:=g)
     let H := originalPublicHarmonic (I := I) foot angles fields
     let old := NativeStress.originalHeld foot A sw donor base recv diag δ C code H z
     let σ := NativeStress.reading (I := I) b foot hfoot
-    let new := coupledPhysicalHeld (n := n) foot σ A sw donor base recv diag δ C code
-      (publicHarmonic (n := n) foot σ angles fields) z
+    let new := coupledPhysicalHeld (I := I) (n := n) (V := New) foot σ A sw donor base recv diag δ C code
+      (publicHarmonic (I := I) (n := n) (V := New) foot σ angles fields) z
     ExactHeldMap n old.toLinearMap ∧ ExactHeldMap n new.toLinearMap := by
-  intro H old σ new
+  letI : RiemannianBundle New := newMetric (foot:=foot) (b:=b) (hfoot:=hfoot) (g:=g)
+  let H := originalPublicHarmonic (I := I) foot angles fields
+  let old := NativeStress.originalHeld foot A sw donor base recv diag δ C code H z
+  let σ := NativeStress.reading (I := I) b foot hfoot
+  let new := coupledPhysicalHeld (I := I) (n := n) (V := New) foot σ A sw donor base recv diag δ C code
+    (publicHarmonic (I := I) (n := n) (V := New) foot σ angles fields) z
+  change ExactHeldMap n old.toLinearMap ∧ ExactHeldMap n new.toLinearMap
   have hs : Surjective old.toLinearMap := surjective_of_product_readings _ _
     (stressProductProbe (I := I) (foot z.2))
     (originalHeld_product foot angles fields A sw donor base recv diag δ C code z hf) li

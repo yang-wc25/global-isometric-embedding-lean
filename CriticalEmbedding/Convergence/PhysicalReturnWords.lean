@@ -75,8 +75,8 @@ theorem integerReturnPlace_physical_germ (e : OpenPartialHomeomorph M X) (Ω : S
       =ᶠ[𝓝 z] (fun y ↦ a y*integerComplexEnvelope P Q c y) := by
   intro modes
   filter_upwards [openΩ.mem_nhds hz,e.open_target.mem_nhds target] with y hy hit
-  have place : e.symm y ∈ e.source ∧ e (e.symm y) ∈ Ω := ⟨e.map_target hit,(e.right_inv hit).symm ▸ hy⟩
-  simp only [integerReturnPlace_apply,if_pos place,e.right_inv hit]
+  have place : e.symm y ∈ e.source ∧ y ∈ Ω := ⟨e.map_target hit,hy⟩
+  simp only [integerReturnPlace_apply,e.right_inv hit,if_pos place]
   exact integerModulatedPositions_complex a P Q c y
 
 /-- Finite summation is performed before reading either quadrature. -/
@@ -160,6 +160,7 @@ theorem integerReturnPrincipal_zero_at (j : S ≃ₗ[ℝ] SymmetricSquare X) (T 
     ext s
     have val := DFunLike.congr_fun all (j s)
     change U (j.symm (j s)) = 0 at val
+    change U s = 0
     simpa only [j.symm_apply_apply] using val
   constructor
   · apply kill
@@ -207,7 +208,8 @@ structure IntegerWordGeometry (S : Type*) [NormedAddCommGroup S] [NormedSpace �
   frame : E n → E q →L[ℝ] E (criticalDim n)
   strength : E n → E q →L[ℝ] E q
   reference : E n → E (criticalDim n)
-  slope width : ℝ
+  slope : ℝ
+  width : ℝ
 
 namespace IntegerWordGeometry
 variable (D : IntegerWordGeometry S n q)
@@ -266,8 +268,9 @@ theorem foldedIntegerSource_ne_zero_iff (f : (Label →₀ ℝ) × (Label →₀
     rcases h with re | im
     · exact re (by simpa [foldedIntegerSource,Complex.mul_re] using congrArg Complex.re vanish)
     · apply im
-      have v := congrArg Complex.im vanish
-      simpa [foldedIntegerSource,Complex.mul_im] using v
+      have reverse : f.2 (-m) - f.2 m = 0 := by
+        simpa [foldedIntegerSource,Complex.mul_im] using congrArg Complex.im vanish
+      exact sub_eq_zero.mpr (sub_eq_zero.mp reverse).symm
 
 private theorem actual_integer_word_source_support_of_zero
     (D : IntegerWordGeometry S n q) (T : Rows) (depth : ℕ) (m : Label) (a : X → ℂ)
@@ -423,17 +426,22 @@ local notation "Forcing" => X → X → X → (Label →₀ ℝ) × (Label →�
 exists_combinedIntegerWord_of_geometry. Its local sums, first principal
 and surviving LC error are specified by the original physical inverse. -/
 structure PhysicalReturnWordPiece (S : Type*) [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-    (q : ℕ) (F : M → Y) (e : OpenPartialHomeomorph M X) (m : Label) (φ : κ → X → ℝ) (λ₀ : κ → ℝ) where
+    (q : ℕ) (F : M → Y) (e : OpenPartialHomeomorph M X) (m : Label) (φ : κ → X → ℝ) («λ₀» : κ → ℝ) where
   geometry : IntegerWordGeometry S n q
   sameReference : geometry.reference = F ∘ (e.symm : X → M)
   firstSource : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)
-  domain observed body : Set X
+  domain : Set X
+  observed : Set X
+  body : Set X
   openDomain : IsOpen domain
   inChart : domain ⊆ e.target
-  depth grade : ℕ
-  value velocity error : ℝ
+  depth : ℕ
+  grade : ℕ
+  value : ℝ
+  velocity : ℝ
+  error : ℝ
   paid :
-    let carrier := materialIntegerPhase m φ λ₀
+    let carrier := materialIntegerPhase m φ «λ₀»
     let solved := geometry.rows firstSource
     let last := integerReturnCovectors geometry.shape geometry.mixed (solved depth)
     PlacedIntegerMode F e domain observed body geometry.slope geometry.width grade value velocity error
@@ -442,19 +450,19 @@ structure PhysicalReturnWordPiece (S : Type*) [NormedAddCommGroup S] [NormedSpac
       (∑ d : Fin (depth+1), (geometry.positions firstSource carrier d.val).2)
 
 namespace PhysicalReturnWordPiece
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {m : Label} {φ : κ → X → ℝ} {λ₀ : κ → ℝ}
-variable (p : PhysicalReturnWordPiece S q F e m φ λ₀)
+variable {F : M → Y} {e : OpenPartialHomeomorph M X} {m : Label} {φ : κ → X → ℝ} {«λ₀» : κ → ℝ}
+variable (p : PhysicalReturnWordPiece S q F e m φ «λ₀»)
 
 /-- The actual complex position is the parent formal character times the
 sum of this inverse's unmodulated envelopes on its native buffer. -/
 theorem position_germ (z : X) (hz : z ∈ p.domain) (c : Fin (criticalDim n)) :
     let C := p.geometry.envelopes p.firstSource
     (fun y ↦ (p.paid.mode.realField (e.symm y) c : ℂ)+Complex.I*(p.paid.mode.imagField (e.symm y) c : ℂ))
-      =ᶠ[𝓝 z] (fun y ↦ materialIntegerPhase m φ λ₀ y * integerComplexEnvelope
+      =ᶠ[𝓝 z] (fun y ↦ materialIntegerPhase m φ «λ₀» y * integerComplexEnvelope
         (∑ j : Fin (p.depth+1), (C j.val).1) (∑ j : Fin (p.depth+1), (C j.val).2) c y) := by
   intro C
   rw [p.paid.realPlacement,p.paid.imagPlacement]
-  let a := materialIntegerPhase m φ λ₀
+  let a := materialIntegerPhase m φ «λ₀»
   let P := fun d : Fin (p.depth+1) ↦ (C d.val).1
   let Q := fun d : Fin (p.depth+1) ↦ (C d.val).2
   have sum := integerModulatedPositions_sum Finset.univ a P Q
@@ -467,19 +475,19 @@ theorem position_germ (z : X) (hz : z ∈ p.domain) (c : Fin (criticalDim n)) :
 emerging weight. Its carrier is evaluated at the unchanged integer word. -/
 theorem full_velocity (he : e ∈ maximalAtlas IM ∞ M) (W : QuarticWeight n M) (phase : Fin W.count → X → ℂ)
     (i : Fin W.count) (hr : W.realField i = p.paid.mode.realField) (hi : W.imagField i = p.paid.mode.imagField)
-    (same : phase i = materialIntegerPhase m φ λ₀) (z u : X) (hz : z ∈ p.domain) (c : Fin (criticalDim n))
-    (phaseReg : DifferentiableAt ℝ (materialIntegerPhase m φ λ₀) z)
+    (same : phase i = materialIntegerPhase m φ «λ₀») (z u : X) (hz : z ∈ p.domain) (c : Fin (criticalDim n))
+    (phaseReg : DifferentiableAt ℝ (materialIntegerPhase m φ «λ₀») z)
     (reg : DifferentiableAt ℝ (integerComplexEnvelope
       (∑ d : Fin (p.depth+1), (p.geometry.envelopes p.firstSource d.val).1)
       (∑ d : Fin (p.depth+1), (p.geometry.envelopes p.firstSource d.val).2) c) z) :
-    let a := materialIntegerPhase m φ λ₀
+    let a := materialIntegerPhase m φ «λ₀»
     let C := integerComplexEnvelope (∑ d : Fin (p.depth+1), (p.geometry.envelopes p.firstSource d.val).1)
       (∑ d : Fin (p.depth+1), (p.geometry.envelopes p.firstSource d.val).2) c
     weightFourierVelocity W phase e (some i) z u c =
       fderiv ℝ C z u + ((a z)⁻¹*fderiv ℝ a z u)*C z := by
   intro a C
   have nz : a z ≠ 0 := fun h ↦ by
-    have norm := materialIntegerPhase_unit m φ λ₀ z
+    have norm := materialIntegerPhase_unit m φ «λ₀» z
     change ‖a z‖ = 1 at norm
     rw [h,norm_zero] at norm
     exact zero_ne_one norm
@@ -497,7 +505,7 @@ propagates through every feedback and the zero extension. No support
 hypothesis on the completed modes is required. -/
 theorem actualWordWeight_uses_source {N : ℕ} (F : M → Y) (e : Fin N → OpenPartialHomeomorph M X)
     (he : ∀ i, e i ∈ maximalAtlas IM ∞ M) (m : Fin N → Label) (φ : Fin N → κ → X → ℝ)
-    (λ₀ : Fin N → κ → ℝ) (p : ∀ i, PhysicalReturnWordPiece S q F (e i) (m i) (φ i) (λ₀ i))
+    («λ₀» : Fin N → κ → ℝ) (p : ∀ i, PhysicalReturnWordPiece S q F (e i) (m i) (φ i) («λ₀» i))
     (mean : QuarticMeanField n M) (ob : OpenPartialHomeomorph M X) (hob : ob ∈ maximalAtlas IM ∞ M)
     (obφ : κ → X → ℝ) (obλ : κ → ℝ) (O : Set X) (openO : IsOpen O) (inside : O ⊆ ob.target)
     (source : Forcing) (mask : Fin N → X → ℂ)
@@ -511,7 +519,7 @@ theorem actualWordWeight_uses_source {N : ℕ} (F : M → Y) (e : Fin N → Open
   intro W z hz i active
   right
   obtain ⟨y,hy,u,v,present⟩ := actual_integer_word_source_support (p i).geometry (p i).firstSource (p i).depth
-    (m i) (materialIntegerPhase (m i) (φ i) (λ₀ i)) F (e i) ob (he i) hob
+    (m i) (materialIntegerPhase (m i) (φ i) («λ₀» i)) F (e i) ob (he i) hob
     (p i).domain (p i).observed (p i).body (p i).openDomain (p i).inChart (inverse i)
     (p i).grade (p i).value (p i).velocity (p i).error _ _ (p i).paid source (mask i) O openO inside (first i) z hz active
   exact ⟨y,hy,u,v,(foldedIntegerSource_ne_zero_iff _ _).1 present⟩
@@ -519,6 +527,19 @@ theorem actualWordWeight_uses_source {N : ℕ} (F : M → Y) (e : Fin N → Open
 end Packets
 
 section BinarySource
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev integerWordDualSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := ℝ)
+
+attribute [local instance 2300] integerWordDualSeminorm
+
+private abbrev integerWordFormSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)
+
+attribute [local instance 2300] integerWordFormSeminorm
+
+
 local notation "Form" => ChartForm X
 local notation "Forcing" => X → X → X → (Label →₀ ℝ) × (Label →₀ ℝ)
 
@@ -591,7 +612,9 @@ theorem integerGramBinary_apply {A B : QuarticWeight n M} {pa : WeightCarrierTab
     rw [← left i,← right j] <;>
     by_cases hd : jointVelocityLabels ka kb i-jointVelocityLabels ka kb j = m <;>
     by_cases hs : jointVelocityLabels ka kb i+jointVelocityLabels ka kb j = m <;>
-    simp [hd,hs,L,R,pairVelocityForm,ContinuousLinearMap.bilinearComp_apply,smul_eq_mul] <;> ring
+    simp only [hd,hs,if_true,if_false,L,R,ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.zero_apply,ContinuousLinearMap.smul_apply,pairVelocityForm,
+      ContinuousLinearMap.bilinearComp_apply,innerSL_apply_apply,smul_eq_mul] <;> ring
 
 /-- Tensor form of the selected nonlinear forcing. Mean and sampling are
 not involved in forming its coefficient at a given nonzero word. -/
@@ -614,8 +637,12 @@ theorem quarticIntegerBinary_apply {A B C : QuarticWeight n M} {pa : WeightCarri
   have ac := integerGramBinary_apply ka kc ob z u v m
   have ca := integerGramBinary_apply kc ka ob z u v m
   have bb := integerGramBinary_apply kb kb ob z u v m
-  fin_cases i <;> simp [quarticIntegerBinary,integerQuarticForcingTable,aa.1,aa.2,ab.1,ab.2,ba.1,ba.2,
-    ac.1,ac.2,ca.1,ca.2,bb.1,bb.2]
+  have neg {x y : ℝ} (h : x = y) : -x = -y := congrArg (fun v : ℝ ↦ -v) h
+  have add {x y x' y' : ℝ} (a : x = x') (b : y = y') : x+y = x'+y' := by rw [a,b]
+  fin_cases i
+  · exact ⟨neg aa.1,neg aa.2⟩
+  · exact ⟨neg (add ab.1 ba.1),neg (add ab.2 ba.2)⟩
+  · exact ⟨neg (add (add ac.1 ca.1) bb.1),neg (add (add ac.2 ca.2) bb.2)⟩
 
 /-- Select the actual signed pair on the observer's chart, pull back both
 slots to the solving chart, and hand its symmetric quotient to the same
@@ -674,13 +701,13 @@ theorem quartic_actual_feedback_uses_source
     (O : Set X) (openO : IsOpen O) (inside : O ⊆ ob.target)
     {N : ℕ} (F : M → Y) (e : Fin N → OpenPartialHomeomorph M X) (he : ∀ i, e i ∈ maximalAtlas IM ∞ M)
     (D : Fin N → IntegerWordGeometry S n q) (sameReference : ∀ i, (D i).reference = F ∘ ((e i).symm : X → M))
-    (m : Fin N → Label) (φ : Fin N → κ → X → ℝ) (λ₀ : Fin N → κ → ℝ)
+    (m : Fin N → Label) (φ : Fin N → κ → X → ℝ) («λ₀» : Fin N → κ → ℝ)
     (obφ : κ → X → ℝ) (obλ : κ → ℝ) (mask : Fin N → X → ℝ) (Ω Z K : Fin N → Set X)
     (openΩ : ∀ i, IsOpen (Ω i)) (target : ∀ i, Ω i ⊆ (e i).target)
     (guard : ∀ i y, y ∈ Ω i → Injective ((D i).mixed y)) (depth grade : Fin N → ℕ)
     (value velocity error : Fin N → ℝ) (mean : QuarticMeanField n M) :
     let T := fun i ↦ quarticFoldedSourceRows (D i).quotient ka kb kc (e i) ob (m i) stage (mask i)
-    let carrier := fun i ↦ materialIntegerPhase (m i) (φ i) (λ₀ i)
+    let carrier := fun i ↦ materialIntegerPhase (m i) (φ i) («λ₀» i)
     let last := fun i ↦ integerReturnCovectors (D i).shape (D i).mixed ((D i).rows (T i) (depth i))
     ∀ packet : ∀ i, PlacedIntegerMode F (e i) (Ω i) (Z i) (K i) (D i).slope (D i).width
       (grade i) (value i) (velocity i) (error i) (carrier i) (integerReturnPrincipal (D i).quotient (T i))
@@ -690,7 +717,7 @@ theorem quartic_actual_feedback_uses_source
     let W := QuarticWeight.fromComponents (fun i ↦ (D i).width) mean (fun i ↦ (packet i).mode)
     let source := fun u v y ↦ integerQuarticForcingTable ka kb kc ob u v y stage
     PhysicalReturnUsesSource (LiftedWeightCarriers.integer W m obφ obλ) ob O source ∧
-      ∀ i, ∃ piece : PhysicalReturnWordPiece S q F (e i) (m i) (φ i) (λ₀ i),
+      ∀ i, ∃ piece : PhysicalReturnWordPiece S q F (e i) (m i) (φ i) («λ₀» i),
         piece.geometry = D i ∧ piece.firstSource = T i ∧ piece.paid.mode = (packet i).mode := by
   intro T carrier last packet W source
   constructor
@@ -716,7 +743,7 @@ theorem quartic_actual_feedback_uses_source
       firstZero z hz active
     exact ⟨y,hy,u,v,(foldedIntegerSource_ne_zero_iff _ _).1 present⟩
   · intro i
-    let piece : PhysicalReturnWordPiece S q F (e i) (m i) (φ i) (λ₀ i) :=
+    let piece : PhysicalReturnWordPiece S q F (e i) (m i) (φ i) («λ₀» i) :=
       { geometry := D i, sameReference := sameReference i, firstSource := T i,
         domain := Ω i, observed := Z i, body := K i, openDomain := openΩ i, inChart := target i,
         depth := depth i, grade := grade i, value := value i, velocity := velocity i, error := error i,

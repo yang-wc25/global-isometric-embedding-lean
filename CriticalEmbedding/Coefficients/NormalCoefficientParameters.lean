@@ -8,15 +8,22 @@ this same family contains each list of normal sphere-tangent operators. -/
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-attribute [local instance 1001] NormedAddCommGroup.toAddCommGroup AddCommGroup.toAddCommMonoid
-
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
 open Set Bundle Function Manifold Matrix GlobalEmbedding.Paper Stress Continuation Incidence Incidence.OldClassification Incidence.OldRows Incidence.FundedBaseline
   Incidence.MasterGroup Incidence.FundedGraph Incidence.FundedInventory Incidence.PhysicalRegister Incidence.BaselineBlocks
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding
-open scoped BigOperators ContDiff Topology Classical AtlasParameterInstances
+open scoped BigOperators ContDiff Topology Classical
+
+private theorem normal_parameter_line {A B : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B]
+    {P : A → B} {L : A →L[ℝ] B} (h : HasFDerivAt P L 0) (a : A) :
+    HasDerivAt (fun t : ℝ => P (t • a)) (L a) 0 := by
+  have hp : HasDerivAt (fun t : ℝ => t • a) a 0 := by
+    simpa only [one_smul] using (hasDerivAt_id (0 : ℝ)).smul_const a
+  have h' : HasFDerivAt P L ((0 : ℝ) • a) := by simpa only [zero_smul] using h
+  exact h'.comp_hasDerivAt 0 hp
 
 section Moving
 
@@ -37,16 +44,26 @@ theorem UnitReferenceSeed.deformed_smooth (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,R
     ContMDiff ((𝓘(ℝ,NormalCoefficientParameters n)).prod 𝓘(ℝ,E))
       𝓘(ℝ,FourEnergy →L[ℝ] ReferenceAmbient n) ∞
       (fun z : NormalCoefficientParameters n × M => seed.deformed z.1 i z.2) := by
-  have hs := referenceNormalSphereSpray_contMDiff_operator (I := 𝓘(ℝ,E)) (IY := 𝓘(ℝ,E))
-    f id (fun _ => 1) (fun _ => 1) seed.columns hf hi contMDiff_id (fun _ => zero_lt_one)
-    contMDiff_const contMDiff_const seed.smooth
+  let Cols := FourEnergy →L[ℝ] ReferenceAmbient n
+  let ev : NormalCoefficientParameters n →L[ℝ] Cols :=
+    ContinuousLinearMap.proj (R := ℝ) i
+  have hev : ContMDiff 𝓘(ℝ,NormalCoefficientParameters n) 𝓘(ℝ,Cols) ∞ ev :=
+    ev.contDiff.contMDiff
   have he : ContMDiff ((𝓘(ℝ,NormalCoefficientParameters n)).prod 𝓘(ℝ,E))
-      𝓘(ℝ,FourEnergy →L[ℝ] ReferenceAmbient n) ∞
-      (fun z : NormalCoefficientParameters n × M => z.1 i) := by
-    let ev : NormalCoefficientParameters n →L[ℝ] (FourEnergy →L[ℝ] ReferenceAmbient n) :=
-      ContinuousLinearMap.proj (R := ℝ) i
-    exact ev.contDiff.contMDiff.comp contMDiff_fst
-  exact hs.comp ((contMDiff_const.prodMk he).prodMk contMDiff_snd)
+      𝓘(ℝ,Cols) ∞ (fun z : NormalCoefficientParameters n × M => z.1 i) :=
+    hev.comp contMDiff_fst
+  have hs : ContMDiff ((𝓘(ℝ).prod 𝓘(ℝ,Cols)).prod 𝓘(ℝ,E))
+      𝓘(ℝ,Cols) ∞ (fun z : (ℝ × Cols) × M =>
+        (referenceNormalSphereSpray (I := 𝓘(ℝ,E)) f id
+          (fun _ => 1) (fun _ => 1) seed.columns z.1.2 z.1.1 z.2).toContinuousLinearMap) :=
+    referenceNormalSphereSpray_contMDiff_operator (I := 𝓘(ℝ,E)) (IY := 𝓘(ℝ,E))
+      f id (fun _ => 1) (fun _ => 1) seed.columns hf hi contMDiff_id
+      (fun _ => zero_lt_one) contMDiff_const contMDiff_const seed.smooth
+  have hp : ContMDiff ((𝓘(ℝ,NormalCoefficientParameters n)).prod 𝓘(ℝ,E))
+      ((𝓘(ℝ).prod 𝓘(ℝ,Cols)).prod 𝓘(ℝ,E)) ∞
+      (fun z : NormalCoefficientParameters n × M => ((1,ev z.1),z.2)) :=
+    (contMDiff_const.prodMk he).prodMk contMDiff_snd
+  exact hs.comp hp
 
 theorem UnitReferenceSeed.deformed_zero (i : OldLine n) (x : M) :
     seed.deformed 0 i x = seed.columns x := by
@@ -56,8 +73,9 @@ theorem UnitReferenceSeed.deformed_zero (i : OldLine n) (x : M) :
     f id (fun _ => 1) (fun _ => 1) seed.columns x rfl (seed.normal x)
     (0 : FourEnergy →L[ℝ] normalSpace (I := 𝓘(ℝ,E)) f x)
     (by change coefficientRadial _ _ 0 = 0; exact map_zero _) 0 u
-  simpa only [UnitReferenceSeed.deformed, Pi.zero_apply, zero_smul,
-    coefficientSpherePath_zero zero_lt_one] using h
+  with_unfolding_all
+    simpa only [UnitReferenceSeed.deformed, Pi.zero_apply, zero_smul,
+      coefficientSpherePath_zero zero_lt_one, LinearMap.coe_toContinuousLinearMap'] using h
 
 theorem UnitReferenceSeed.deformed_normal (a : NormalCoefficientParameters n) (i : OldLine n) (x : M) (u : FourEnergy) :
     seed.deformed a i x u ∈ normalSpace (I := 𝓘(ℝ,E)) f x :=
@@ -69,7 +87,8 @@ theorem UnitReferenceSeed.deformed_energy (a : NormalCoefficientParameters n) (i
   rw [acceleration_energy_identity]
   have h := referenceNormalSphereSpray_energy (I := 𝓘(ℝ,E)) f id (fun _ => 1) (fun _ => 1) seed.columns
     (a i) 1 x zero_lt_one (by simpa only [seedColumnEnergy, columnEnergy, one_pow] using seed.energy x)
-  simpa only [UnitReferenceSeed.deformed, one_pow] using h
+  with_unfolding_all
+    simpa only [UnitReferenceSeed.deformed, one_pow, LinearMap.coe_toContinuousLinearMap'] using h
 
 /-- Every list of tangents is realized by one parameter direction,
 independent of the angular mark during evaluation and differentiation. -/
@@ -95,7 +114,7 @@ theorem UnitReferenceSeed.rank_neighborhood (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ
     LinearMap.toMatrix b c (seed.deformed z.1 i z.2).toLinearMap
   have rank (i z) : (L i z).rank = Module.finrank ℝ (seed.deformed z.1 i z.2).toLinearMap.range := by
     dsimp only [L]
-    rw [Matrix.rank_eq_finrank_range_toLin _ b c,Matrix.toLin_toMatrix]
+    rw [Matrix.rank_eq_finrank_range_toLin _ c b,Matrix.toLin_toMatrix]
   have hcont (i : OldLine n) : Continuous (L i) := by
     apply continuous_pi
     intro j
@@ -105,8 +124,9 @@ theorem UnitReferenceSeed.rank_neighborhood (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ
       ContinuousLinearMap.apply ℝ (ReferenceAmbient n) (b k)
     have hval := eval.continuous.comp (seed.deformed_smooth hf hi i).continuous
     have hcoord := ((c.coord j).toContinuousLinearMap.continuous).comp hval
-    simpa only [L, LinearMap.toMatrix_apply, Function.comp_def, eval,
-      ContinuousLinearMap.apply_apply] using hcoord
+    with_unfolding_all
+      simpa only [L, LinearMap.toMatrix_apply, Function.comp_def, eval,
+        ContinuousLinearMap.apply_apply, LinearMap.coe_toContinuousLinearMap'] using hcoord
   let O (i) := {z | 3 ≤ (L i z).rank}
   obtain ⟨r,hr,works⟩ := compactChartParameterNeighborhood (univ : Set M) isCompact_univ O
     (fun i => openRealLowerRank (L i) (hcont i) _) 0 (fun i x _ => by
@@ -141,12 +161,7 @@ theorem UnitReferenceSeed.variationAt_hasDerivAt (x : M) (a : NormalCoefficientP
   obtain ⟨L,h,_⟩ := referenceNormalSphereSpray_hasFDerivAt_parameter (I := 𝓘(ℝ,E)) f id
     (fun _ => 1) (fun _ => 1) seed.columns x zero_lt_one
   change HasFDerivAt (seed.parameterOperator x) L 0 at h
-  let path := (ContinuousLinearMap.id ℝ ℝ).smulRight (a i)
-  have hp : HasDerivAt (fun s : ℝ => s • a i) (a i) 0 := by
-    simpa only [path,ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.id_apply,one_smul]
-      using path.hasDerivAt (x := (0:ℝ))
-  have h' : HasFDerivAt (seed.parameterOperator x) L ((0:ℝ) • a i) := by simpa only [zero_smul] using h
-  have hL := h'.comp_hasDerivAt 0 hp
+  have hL := normal_parameter_line h (a i)
   let ev := ContinuousLinearMap.apply ℝ (ReferenceAmbient n) u
   have hv := ev.hasFDerivAt.comp_hasDerivAt 0 hL
   change HasDerivAt _ ((fderiv ℝ (seed.parameterOperator x) 0) (a i) u) 0
@@ -268,7 +283,7 @@ theorem normalMarkedTests_parameter (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
     have eq : (0 : normalSpace (I := 𝓘(ℝ,E)) f x) = (inner ℝ w w) • l := by
       have he := hD w
       change (∑ i, R t i w • _) = _ at he
-      simpa only [hz,zero_smul,Finset.sum_const_zero] using he
+      simpa only [hz,zero_smul,Finset.sum_const_zero,D,LinearMap.smulRight_apply] using he
     by_contra hne
     exact (smul_ne_zero (real_inner_self_pos.mpr hne).ne' hl) eq.symm
   constructor
@@ -291,6 +306,8 @@ private local instance normalCoefficientParametersCompactAngle : CompactSpace Re
   infer_instance
 
 section Selected
+
+open scoped AtlasParameterInstances
 
 variable {E M I₀ R U Flag : Type*} [Fintype I₀] [Fintype R] [Fintype U] [Fintype Flag]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

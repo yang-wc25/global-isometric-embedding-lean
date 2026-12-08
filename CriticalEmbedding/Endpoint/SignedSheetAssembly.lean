@@ -47,6 +47,15 @@ private abbrev sheetTangentNormedSpace {F H M : Type*}
 
 attribute [local instance 2200] sheetTangentNorm sheetTangentNormedSpace
 
+private abbrev sheetTangentFiniteDimensional {F H M : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [TopologicalSpace H]
+    (I : ModelWithCorners ℝ F H) [TopologicalSpace M] [ChartedSpace H M] (x : M) :
+    FiniteDimensional ℝ (TangentSpace I x) := by
+  change FiniteDimensional ℝ F
+  infer_instance
+
+attribute [local instance 2200] sheetTangentFiniteDimensional
+
 /-- Rank of the material tangent model directly from the supplied true
 cotangent basis. -/
 theorem sheetModelDimension {n : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -410,11 +419,25 @@ theorem InstalledPencilRows.signedSheetOnTest (a : InstalledPencilRows j C b B R
   change ξ + (0 : materialChartTangent D l) ∈ D ∧ _ at hx
   simp only [Submodule.coe_zero, add_zero] at hx
   have hrank' : finrank ℝ (mixedStressPencil j C ξ).ker = r := hrank
+  have normalAt (v : StrongDual ℝ X)
+      (hv : ξ + ((0 : materialChartTangent D l) : StrongDual ℝ X) = v) :
+      Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C v)).comp
+        ((mixedStressRieszPencil j C).comp (materialChartTangent D l).subtypeL)) := by
+    subst v
+    exact (guard 0 hO₀).2.2.2.2
   have hpt : PhysicalSheetPoint j C q s r D l ξ :=
-    ⟨hD,hcoord,hx.2.2.1,hx.2.2.2.1,hrank',(hpair ξ).symm.trans hrank',hx.2.2.2.2⟩
+    ⟨hD,hcoord,hx.2.2.1,hx.2.2.2.1,hrank',(hpair ξ).symm.trans hrank',
+      normalAt ξ (by rw [Submodule.coe_zero,add_zero])⟩
   refine ⟨hpt, (congrArg (fun L : Submodule ℝ (StrongDual ℝ X) => finrank ℝ L) (a.right ξ)).symm.trans hrank',
     (a.left ξ).finrank_eq.symm.trans hpt.left, d,hd,φ,read,U,O,hU,hU₀,hO,hO₀,hφ,hφan,hbij,?_,hread,?_⟩
-  · simpa only [a.right] using hbij
+  · have locus : {p : materialChartTangent D l |
+          finrank ℝ (measuredRightKernel b B (R.domRestrict B.ker) (ξ+p)) = r} =
+        {p : materialChartTangent D l | finrank ℝ (mixedStressPencil j C (ξ+p)).ker = r} := by
+        ext p
+        change (finrank ℝ (measuredRightKernel b B (R.domRestrict B.ker) (ξ+p)) = r) ↔ _
+        rw [← a.right (ξ+p)]
+    rw [locus]
+    exact hbij
   · intro y hy
     let v := ξ + (φ y : StrongDual ℝ X)
     obtain ⟨hp,hr'⟩ := hbij.mapsTo hy
@@ -467,7 +490,11 @@ theorem InstalledPencilRows.signedSheetFamily (a : InstalledPencilRows j C b B R
   intro L hL
   let P := testPlaneGraph D W L
   obtain ⟨hP,hdef,_,hall⟩ := hgraphs L hL
-  obtain ⟨u,hu,hsg,hk,hleft⟩ := hall P le_rfl (by simpa only [hX,hP] using htest)
+  have dimP : finrank ℝ P = n/9 := hP
+  have testP : pencilTestDim 96 (finrank ℝ X) + 1 ≤ finrank ℝ P := by
+    rw [hX,dimP]
+    exact htest
+  obtain ⟨u,hu,hsg,hk,hleft⟩ := hall P le_rfl testP
   refine ⟨hP,hdef,⟨u,hu,hsg,?_,?_⟩,?_,?_⟩
   · rwa [← a.right]
   · rwa [← (a.left u).finrank_eq]

@@ -208,14 +208,16 @@ section Materials
 
 variable {Ord Res Ax Mode Site Reg Donor Copy Labels Harm Channel Leaves : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype Labels] [Fintype Leaves]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
 
 /-- The geometry, history and strength checks belong to the same terminal
 window as the anchor. The anchor can be taken at any point of its domain.
 -/
-def AnchoredTerminalObservation (T : Labels → TerminalFourierData Reg Res Mode X W)
-    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+def AnchoredTerminalObservation (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
     (hist : Labels → HistoryPrices) (anchorFee : Labels → ℝ≥0)
     (g J : ℕ) (C δ a : ℝ) (F : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ)
     (i : ℕ) (e : OpenPartialHomeomorph M X) (c : X) (s : Scale) (z : X) : Prop :=
@@ -227,13 +229,13 @@ def AnchoredTerminalObservation (T : Labels → TerminalFourierData Reg Res Mode
     TerminalWaveformAnchor w F slope i e (anchorFee l)
 
 theorem AnchoredTerminalObservation.joint
-    {T : Labels → TerminalFourierData Reg Res Mode X W} {data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X}
-    {S : ∀ l, FourPartEntryMaterial (T l) (data l)} {hist : Labels → HistoryPrices} {anchorFee : Labels → ℝ≥0}
+    {T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»} {data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X}
+    {S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l)} {hist : Labels → HistoryPrices} {anchorFee : Labels → ℝ≥0}
     {g J : ℕ} {C δ a : ℝ} {F : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ}
     {i : ℕ} {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale}
-    (obs : AnchoredTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist anchorFee
+    (obs : AnchoredTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist anchorFee
       g J C δ a F D slope i e c s z) :
-    JointTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist g J C δ a F D slope i e c s z := by
+    JointTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist g J C δ a F D slope i e c s z := by
   obtain ⟨l,w,geo,high,old,width,applied,size,seen,_⟩ := obs
   exact ⟨l,w,geo,high,old,width,applied,size,seen⟩
 
@@ -242,15 +244,15 @@ The strong price comes from its finite harmonic frame table. The terminal
 price is B's sum of the main, donor and tangential positions at this
 history class, with one absolute translation allowance. -/
 theorem exists_waveform_height_stage_price (A : BufferedScalarAtlas ι n M)
-    (T : Labels → TerminalFourierData Reg Res Mode X W)
-    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
     (hist : Labels → HistoryPrices) (anchorFee : Labels → ℝ≥0)
     (strong : Leaves → StrongPositionMaterial n Harm Channel) (J : ℕ) :
     ∃ price : ℝ, 0 < price ∧ ∀ (g : ℕ) (C δ a : ℝ) (m : ℕ) (c : ι → X) (s : Scale)
       (F : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ),
       (∀ i < m, slope i ≠ 0) → (∀ i < m, ContMDiff IM IV ∞ (F (i+1)-F i)) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-        AnchoredTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist anchorFee g J C δ a F D slope
+        AnchoredTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist anchorFee g J C δ a F D slope
           i (A.chart j) (c j) s z ∨
         StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z) →
       FiniteInstallationNativeSteps A F m (fun _ ↦ ⟨1,zero_lt_one⟩) slope (fun _ ↦ price) := by
@@ -394,8 +396,8 @@ theorem exists_anchored_waveform_height_endpoint_at_order (g auxiliary : MetricD
     (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (capped : ∀ r, initial r ≤ metricCap) (ρ : ℝ) (hρ : 0 < ρ) (within : ρ ≤ radius)
     (R : V →L[ℝ] E a) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
-    (T : Labels → TerminalFourierData Reg Res Mode X W)
-    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
     (m : ℕ) {rFinal : ℝ} (hf : 0 < rFinal) (ht : ∀ l, 0 < (data l).terminalRatio)
     (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
@@ -416,7 +418,7 @@ theorem exists_anchored_waveform_height_endpoint_at_order (g auxiliary : MetricD
         (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
         (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
         (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-          AnchoredTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist anchorFee (B.block 0).grade
+          AnchoredTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist anchorFee (B.block 0).grade
             J C δ a' F D slope i (A.chart j) (c j) s z ∨
           StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
           let Z := ((s : ℝ)*slope i) • P i
@@ -436,7 +438,7 @@ theorem exists_anchored_waveform_height_endpoint_at_order (g auxiliary : MetricD
   intro dist h
   obtain ⟨allowance,hallow,height⟩ := exists_waveform_height_allowance auxiliary A R cb db hcb hdb
   have purchased := _root_.CriticalEmbedding.Endpoint.exists_waveform_installed_weight_entrance_at_order
-    (n := n) (M := M) (W := W) (Donor := Donor) (Copy := Copy)
+    (n := n) (M := M) (W := «W») (Donor := Donor) (Copy := Copy)
     (Leaves := Leaves) (Harm := Harm) (Channel := Channel) metric guard B J hgrade hJ initial positive capped ρ hρ within
     T data S m hf ht ratio hr
   dsimp only at purchased
@@ -447,7 +449,7 @@ theorem exists_anchored_waveform_height_endpoint_at_order (g auxiliary : MetricD
   refine ⟨δ,hδ,hδ1,?_⟩
   intro strong anchorFee
   obtain ⟨aMetric,apos,serve⟩ := materials strong
-  obtain ⟨price,hprice,measure⟩ := exists_waveform_height_stage_price (Donor := Donor) (Copy := Copy)
+  obtain ⟨price,hprice,measure⟩ := exists_waveform_height_stage_price (W := «W») (Donor := Donor) (Copy := Copy)
     A T data S hist anchorFee strong J
   obtain ⟨aHeight,bpos,pay⟩ := exists_waveform_height_amplitude m ratio hr price allowance hprice.le hallow
   refine ⟨price,min aMetric aHeight,hprice,lt_min apos bpos,?_⟩
@@ -474,8 +476,8 @@ theorem exists_anchored_waveform_height_endpoint (g auxiliary : MetricData) (A :
     (B : PhysicalTransferBlocks A) (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (capped : ∀ r, initial r ≤ metricCap) (ρ : ℝ) (hρ : 0 < ρ) (within : ρ ≤ radius)
     (R : V →L[ℝ] E a) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
-    (T : Labels → TerminalFourierData Reg Res Mode X W)
-    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
     (m : ℕ) {rFinal : ℝ} (hf : 0 < rFinal) (ht : ∀ l, 0 < (data l).terminalRatio)
     (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
@@ -497,7 +499,7 @@ theorem exists_anchored_waveform_height_endpoint (g auxiliary : MetricData) (A :
         (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
         (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
         (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-          AnchoredTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist anchorFee (B.block 0).grade
+          AnchoredTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist anchorFee (B.block 0).grade
             J C δ a' F D slope i (A.chart j) (c j) s z ∨
           StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
           let Z := ((s : ℝ)*slope i) • P i

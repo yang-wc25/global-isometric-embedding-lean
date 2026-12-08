@@ -411,7 +411,6 @@ theorem exists_source_fixed_scale_quartic_endpoint [CompactSpace M] [T2Space M]
   intro ρ hρ within analytic β positive hβ₀ hβ Fstar hF c s hs μ hμ hμ1 h hp hsmall
     σ cap start standard entry produce
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-  dsimp only
   intro height
   let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
   let allowance := physicalUniformThreshold A B.block analytic ρ hρ

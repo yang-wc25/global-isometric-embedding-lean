@@ -94,10 +94,12 @@ theorem weightedHaar_compact_source
     simpa using (measure_mono within).trans_lt compact.measure_lt_top⟩
   have dominated : Q ≤ (D : ℝ≥0∞) • m.restrict K := by
     simpa only [Q,withDensity_const] using withDensity_mono bounded
+  letI : IsFiniteMeasure ((D : ℝ≥0∞) • m.restrict K) :=
+    (m.restrict K).smul_finite ENNReal.coe_ne_top
   letI : IsFiniteMeasure Q := isFiniteMeasure_of_le ((D : ℝ≥0∞) • m.restrict K) dominated
-  have hQ : ∀ᵐ x ∂Q, x ∈ K₀ :=
-    ((withDensity_absolutelyContinuous (m.restrict K) w).ae_le (ae_restrict_mem measurable)).mono
-      (fun _ h ↦ within h)
+  have hK : ∀ᵐ x ∂Q, x ∈ K :=
+    (withDensity_absolutelyContinuous (m.restrict K) w).ae_le (ae_restrict_mem measurable)
+  have hQ : ∀ᵐ x ∂Q, x ∈ K₀ := hK.mono (fun _ h ↦ within h)
   refine ⟨inferInstance,inferInstance,?_⟩
   let emb := MeasurableEmbedding.subtype_coe compact.measurableSet
   ext A hA
@@ -105,7 +107,7 @@ theorem weightedHaar_compact_source
     (fun _ h ↦ emb.measurableSet_image.mpr h) _ (emb.measurable hA)]
   have image : ((↑) : K₀ → E) '' (((↑) : K₀ → E) ⁻¹' A) = A ∩ K₀ := by
     ext x
-    simp
+    simp [and_comm]
   rw [image]
   apply measure_congr
   filter_upwards [hQ] with x hx
