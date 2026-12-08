@@ -394,7 +394,7 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
   have sm : ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),ContDiffAt ℝ ∞ ξ y ∧
       (∀ i,ContDiffAt ℝ ∞ (fun z => r z i) y) ∧ ∀ i,ContDiffAt ℝ ∞ (fun z => l z i) y := by
     filter_upwards [opened] with y hy
-    exact ⟨contDiffAt_const.add (Tang.subtypeL.contDiffAt.comp y hy.1),hy.2.1,hy.2.2.1⟩
+    exact ⟨contDiffAt_const.add (Tang.subtypeL.contDiff.contDiffAt.comp y hy.1),hy.2.1,hy.2.2.1⟩
   obtain ⟨pSmooth,vSmooth,matched⟩ := opening_gaussian_germs X V ξ r l u v₀ ref a₀ c₀ c₁ cent sm oriented
   have peq : T=fun y => (rawTables y).1 := funext fun y => (matrices y).1
   have veq : Vel=fun y => (rawTables y).2 := funext fun y => (matrices y).2

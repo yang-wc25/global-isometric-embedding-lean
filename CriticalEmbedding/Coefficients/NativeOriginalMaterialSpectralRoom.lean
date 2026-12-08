@@ -200,8 +200,8 @@ private theorem material_complex_columns_smoothAt {V : Type*} [NormedAddCommGrou
       fun v => (tab v (β 0) i k : ℂ)+(tab v (β 1) i k : ℂ)*Complex.I :=
     funext fun v => (Complex.re_add_im (physicalRightColumns (tab v) β i k)).symm
   rw [e]
-  exact (Complex.ofRealCLM.contDiffAt.comp y (read 0 i k)).add
-    ((Complex.ofRealCLM.contDiffAt.comp y (read 1 i k)).mul contDiffAt_const)
+  exact (Complex.ofRealCLM.contDiff.contDiffAt.comp y (read 0 i k)).add
+    ((Complex.ofRealCLM.contDiff.contDiffAt.comp y (read 1 i k)).mul contDiffAt_const)
 
 /-- A room in the actual raw, material and stress chart. A single positive
 opening is kept fixed. The exact original reference angles, right vectors,

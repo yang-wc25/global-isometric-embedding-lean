@@ -40,11 +40,11 @@ theorem original_moving_schur_chart
   let op (z : E × K) := A z.1 (ξ+(z.2:X))
   let S (z : E × K) := rankQSchur B (op z)
   have atBase : op o=B := by simp [op,o,B]
-  have domain : ∀ᶠ z : E×K in 𝓝 o,z.1∈U :=
+  have domain : ∀ᶠ z : (E×K) in 𝓝 o,z.1∈U :=
     (continuous_fst.tendsto o).eventually (opened.mem_nhds mem)
   have so : ∀ᶠ z in 𝓝 o,ContDiffAt ℝ ∞ op z := domain.mono fun z hz =>
     ((smooth.contDiffAt (opened.mem_nhds hz)).comp z contDiffAt_fst).clm_apply
-      (contDiffAt_const.add (K.subtypeL.contDiffAt.comp z contDiffAt_snd))
+      (contDiffAt_const.add (K.subtypeL.contDiff.contDiffAt.comp z contDiffAt_snd))
   have bInv : (rankQBlockA B B).IsInvertible := by
     rw [rankQBlockA_self]
     exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
@@ -233,7 +233,7 @@ def MaterialKernelPatch.originalMovingOrdinaryAt
   let E₀ := CubicKernelCoordinates (MarkCompression c hc imm).ker
   let σ₀ := cubicKernelCoordinatesEquiv _ σ
   ∃ θ : ChartParam × K → K,(fun a => θ (c,a)) =ᶠ[𝓝 0] id ∧
-    ∀ᶠ y : (ChartParam × K) × E₀ in 𝓝 ((c,(0:K)),σ₀),
+    ∀ᶠ y : ((ChartParam × K) × E₀) in 𝓝 ((c,(0:K)),σ₀),
       ∃ h : y.1.1∈P.rawSource,
         let v := ξ+(θ y.1:Cov)
         let ref := ξ+(y.1.2:Cov)

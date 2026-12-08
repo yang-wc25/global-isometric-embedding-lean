@@ -244,7 +244,7 @@ theorem MaterialKernelPatch.ordinaryReadCoefficients_smoothAt
     (fun _ => ordinaryBasisSquare b basis i) A (fun _ => η) y hp hπ contDiffAt_const hA contDiffAt_const
   have voltage := P.gaussianAmbientFamily_smoothAt b π names normal u v href width spray imm hf hflag
     hsite hinner hsol gonto y hπ hu hv physical
-  exact ((((materialPencilRead b).contDiffAt.comp y hA).clm_apply contDiffAt_const).clm_apply hv).prodMk
+  exact ((((materialPencilRead b).contDiff.contDiffAt.comp y hA).clm_apply contDiffAt_const).clm_apply hv).prodMk
     (voltage.clm_apply speed)
 
 theorem MaterialKernelPatch.ordinaryReadCoefficients_original
@@ -366,7 +366,7 @@ theorem MaterialKernelPatch.ordinaryMaterialTables_smoothAt
   let A (t : T) := P.ordinaryLeftPrimitive b c hc imm (π t) (l t k)
   let enc := (MarkRiesz c hc imm).symm.trans (Enc c hc imm)
   have sA : ContDiffAt ℝ ∞ A y := P.gaussianLeftPrimitive_smoothAt b c.1 c.2 hc imm π
-    (fun t => enc (l t k)) y hp hπ (enc.toContinuousLinearEquiv.contDiffAt.comp y (hl k))
+    (fun t => enc (l t k)) y hp hπ (enc.toContinuousLinearEquiv.contDiff.contDiffAt.comp y (hl k))
   let entry (ν : Fin 2) (t : T) := P.ordinaryReadCoefficients b basis π names normal u
     (fun s => v s ν) A t i
   have se (ν : Fin 2) : ContDiffAt ℝ ∞ (entry ν) y := by
@@ -437,7 +437,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
     have eq := identity (c,t) hc
     simpa only [tab,model,P.ordinaryMaterialBasis_center,P.varyingStressEquiv_self,
       LinearEquiv.apply_symm_apply,ht.1,ht.2.1,ht.2.2] using eq
-  · have bought : ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) :=
+  · have bought : ∀ᶠ y : (ChartParam×T) in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) :=
       continuousAt_fst.tendsto.eventually onto
     have membership : ∀ᶠ y in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) ∧
         ∀ i,v y i∈rightAt (MarkForms y.1) (MarkCmp y.1 h imm) (u y) := by

@@ -102,7 +102,7 @@ theorem transport_original_ordinary_rows (A : E → X →L[ℝ] X →L[ℝ] H)
         (continuousAt_snd : ContinuousAt Prod.snd (z₀,time)))).tendsto
   have hlocal := src.eventually near
   have hcurve := (continuous_snd.tendsto (z₀,time)).eventually curve
-  have hdata : ∀ᶠ z : E×T in 𝓝 (z₀,time),
+  have hdata : ∀ᶠ z : (E×T) in 𝓝 (z₀,time),
       ∀ i,rankQKernelGraph B (C₀ z.2) (rankQKernelProjection B (r z.2 i))=r z.2 i ∧
         schurCokernelGraph B (C₀ z.2) (B.rangeᗮ.orthogonalProjectionOnto (l z.2 i))=l z.2 i ∧
         C z (right z i)=0 ∧ ∀ v,⟪left z i,C z v⟫_ℝ=0 := by
@@ -129,12 +129,12 @@ theorem transport_original_ordinary_rows (A : E → X →L[ℝ] X →L[ℝ] H)
     have sd : ContDiffAt ℝ ∞ δ z := hz.2.1.comp z
       (contDiffAt_fst.prodMk (hc.1.comp z contDiffAt_snd))
     have sc : ContDiffAt ℝ ∞ C z := ((smooth.contDiffAt (opened.mem_nhds hz.1)).comp z contDiffAt_fst).clm_apply
-      (contDiffAt_const.add (K.subtypeL.contDiffAt.comp z sd))
+      (contDiffAt_const.add (K.subtypeL.contDiff.contDiffAt.comp z sd))
     have lifts (i : Fin 2) := schur_lifted_pair_smooth B C
       (fun z : E×T => B.rangeᗮ.orthogonalProjectionOnto (l z.2 i))
       (fun z : E×T => rankQKernelProjection B (r z.2 i)) z sc
-      (B.rangeᗮ.orthogonalProjectionOnto.contDiffAt.comp z ((hc.2.2.1 i).comp z contDiffAt_snd))
-      ((rankQKernelProjection B).contDiffAt.comp z ((hc.2.1 i).comp z contDiffAt_snd)) hz.2.2.2.1
+      (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z ((hc.2.2.1 i).comp z contDiffAt_snd))
+      ((rankQKernelProjection B).contDiff.contDiffAt.comp z ((hc.2.1 i).comp z contDiffAt_snd)) hz.2.2.2.1
     exact ⟨hz.1,sd,fun i => (lifts i).1,fun i => (lifts i).2,fun i => (rows i).2.2.1,
       fun i => (rows i).2.2.2,hz.2.2.2.2.2.2⟩
 
@@ -380,7 +380,7 @@ theorem MaterialKernelPatch.original_moving_rows_of_reference
     have member (i : Fin 2) : rights y i∈rightAt (MarkForms y.1) (MarkCmp y.1 hy imm) (dir y) := by
       rw [←(read y.1.1 y.1.2 hy (dir y)).1]
       exact rz i
-    refine ⟨hy,contDiffAt_const.add (K.subtypeL.contDiffAt.comp y hχ),hr,hl,?_,member,
+    refine ⟨hy,contDiffAt_const.add (K.subtypeL.contDiff.contDiffAt.comp y hχ),hr,hl,?_,member,
       fun i => ⟨_,member i,rfl⟩,?_⟩
     · rw [←(read y.1.1 y.1.2 hy (dir y)).1,←(read c.1 c.2 hc (ξ y.2)).1]
       simpa only [eq] using dim

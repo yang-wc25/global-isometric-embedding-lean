@@ -104,7 +104,7 @@ theorem original_full_angular_zero_chart
     have gt : g ((c,t),(0:V))=0 := hr.mp eq
     simp only [angle,gt,map_zero,Submodule.coe_zero,add_zero]
   · filter_upwards [sgNear,zero] with z h hz
-    exact ⟨(N.ker.subtypeL.contDiffAt.comp z contDiffAt_snd).add (R.contDiffAt.comp z h),hz⟩
+    exact ⟨(N.ker.subtypeL.contDiff.contDiffAt.comp z contDiffAt_snd).add (R.contDiff.contDiffAt.comp z h),hz⟩
   · filter_upwards [nearby] with z h
     have split := originalAngularFreePart_split N R inverse z.2
     have form : F (decompose z)=S z := by
@@ -185,7 +185,7 @@ theorem original_ordinary_free_angle_rows
           (∀ i,ContDiffAt ℝ ∞ (fun w => left w i) z) ∧
           finrank ℝ (A z.1.1 dir).ker=2 ∧ (∀ i,A z.1.1 dir (right z i)=0) ∧
           ∀ i x,⟪left z i,A z.1.1 dir x⟫_ℝ=0) ∧
-      ∀ᶠ z : (P×ℝ)×K in 𝓝 ((c,t₀),0),
+      ∀ᶠ z : ((P×ℝ)×K) in 𝓝 ((c,t₀),0),
         finrank ℝ (A z.1.1 (ξ z.1.2+(z.2:X))).ker=2 ↔
           z.2=angle (z.1,originalAngularFreePart N R hR z.2) := by
   intro B N V base
@@ -201,7 +201,7 @@ theorem original_ordinary_free_angle_rows
     have c₂ : ContinuousAt (fun z : (P×ℝ)×K => z.1.2) center := continuousAt_snd.comp continuousAt_fst
     filter_upwards [c₁.tendsto.eventually (openU.mem_nhds hc),c₂.tendsto.eventually reference] with z hz ht
     exact ⟨hz,((sA.contDiffAt (openU.mem_nhds hz)).comp z (contDiffAt_fst.comp z contDiffAt_fst)).clm_apply
-      ((ht.1.comp z (contDiffAt_snd.comp z contDiffAt_fst)).add (K.subtypeL.contDiffAt.comp z contDiffAt_snd))⟩
+      ((ht.1.comp z (contDiffAt_snd.comp z contDiffAt_fst)).add (K.subtypeL.contDiff.contDiffAt.comp z contDiffAt_snd))⟩
   have piv : ∀ᶠ z in 𝓝 center,(rankQBlockA B (operator z)).IsInvertible := by
     have cont := (rankQBlockA_contDiff B).continuous.continuousAt.comp field.self_of_nhds.2.continuousAt
     exact cont.eventually ((zeroBase.symm ▸ pi₀ : (rankQBlockA B (operator center)).IsInvertible).eventually_nhds)
@@ -247,8 +247,8 @@ theorem original_ordinary_free_angle_rows
     have lifts (i : Fin 2) := schur_lifted_pair_smooth B C
       (fun w : (P×ℝ)×V => B.rangeᗮ.orthogonalProjectionOnto (l w.1.2 i))
       (fun w : (P×ℝ)×V => rankQKernelProjection B (r w.1.2 i)) z sr
-      (B.rangeᗮ.orthogonalProjectionOnto.contDiffAt.comp z ((ref.1.1.2.2.1 i).comp z st))
-      ((rankQKernelProjection B).contDiffAt.comp z ((ref.1.1.2.1 i).comp z st)) h.2
+      (B.rangeᗮ.orthogonalProjectionOnto.contDiff.contDiffAt.comp z ((ref.1.1.2.2.1 i).comp z st))
+      ((rankQKernelProjection B).contDiff.contDiffAt.comp z ((ref.1.1.2.1 i).comp z st)) h.2
     exact ⟨fun i => (lifts i).1,fun i => (lifts i).2,(schur_zero_iff_ordinary B (C z) h.2 two).mp data.2,
       fun i => (transports i).2.2.1,fun i => (transports i).2.2.2⟩
   refine ⟨R,hR,angle,right,left,original_angular_free_dimension B K N onto sq two,recover,?_,?_,?_⟩

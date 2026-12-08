@@ -95,7 +95,7 @@ theorem original_material_phase_graph (P F : X → Cols) (s : X → ℂ) (x₀ :
         (rightChartColumns (F w.1) (s w.1)) w.2=0 ↔ a w.1=w.2 := by
   let A (x : X) := rightChartColumns (P x) (s x)
   let B (x : X) := rightChartColumns (F x) (s x)
-  let b := fun i : Fin 2 => Pi.single i (1:ℝ)
+  let b : Fin 2 → Fin 2 → ℝ := fun i => Pi.single i 1
   have smP (i : Fin 2) := smooth.mono fun x h => smooth_recentered_table P s h.1 h.2.2 i
   have smF (i : Fin 2) := smooth.mono fun x h => smooth_recentered_table F s h.2.1 h.2.2 i
   have zero : phaseCompatibilityMatrix (A x₀) (B x₀) 0 1=0 := by simpa only [center.1] using (rfl : (0 : Matrix (Fin 2) (Fin 2) ℂ) 0 1=0)
