@@ -83,7 +83,9 @@ theorem publicRead_chart (pos : 0<n) (b : Module.Basis (Fin n) ℝ E) (center : 
   let coef := publicWeight w a g h
   have hs (i) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i) := (hf i).add (finiteJetField_contMDiff atlas (coords t) i)
   have ident : G (.inr (a,.inr (g,h))) = linearMaterialPotential coef atoms := public_scalar w _ a g h
-  rw [publicRead_companion,ident,materialChartBasis_first b hx _ (linearMaterialPotential_smooth coef atoms (fun j => hs _))]
+  rw [publicRead_companion,ident]
+  change _ = (mvfderiv I (linearMaterialPotential coef atoms) x) (materialChartBasis b hx k)
+  rw [materialChartBasis_first b hx _ (linearMaterialPotential_smooth coef atoms (fun j => hs _)) k]
   have he := DFunLike.congr_fun (chart_first_sum coef atoms (fun j => hs _) center (e.map_source hx)) (b k)
   simpa only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul] using he.symm
 
@@ -195,8 +197,12 @@ theorem ae_long_public_products (pos : 0<n) (hq : f+1 = (n-1).choose 2)
   have hv := congrArg (fun Z : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ => Z (β s) (β t')) hz
   simp only [publicProducts,intrinsicScalarSquare,LinearMap.add_apply,LinearMap.sum_apply,LinearMap.smul_apply,
     LinearMap.smulRight_apply,smul_eq_mul,LinearMap.zero_apply,mul_assoc] at hv
-  simpa only [materialM1,combination,one_mul,Matrix.one_mulVec,Matrix.add_apply,Matrix.sum_apply,Matrix.smul_apply,
-    Funded.covectorSquare,Matrix.of_apply,Matrix.zero_apply,smul_eq_mul,first,pub,mul_assoc] using hv
+  have entry (a : Fin 2) (j : Fin (4*count n)) :
+      (v a j • (Fm z).H (y,companionRead (Fm z).names jet) a j) s t' =
+        v a j * (Fm z).H (y,companionRead (Fm z).names jet) a j s t' := rfl
+  simpa only [materialM1,combination,one_mul,Matrix.one_mulVec,Matrix.add_apply,Matrix.sum_apply,entry,
+    Matrix.smul_apply,Funded.covectorSquare,Matrix.of_apply,Matrix.zero_apply,Pi.smul_apply,
+    smul_eq_mul,first,pub,mul_assoc] using hv
 
 /-- Evaluate a masked physical group Hessian directly on the two true
 public covectors of that group. Its coefficient may vary with every

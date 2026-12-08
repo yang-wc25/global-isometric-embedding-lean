@@ -120,13 +120,14 @@ theorem four_real_row_images_with_cost
     have hs : ContDiffOn ℝ ∞ (fun z : D a => fun i => f i (a i) (z.1 i)) (T a) := by
       apply contDiffOn_pi.mpr
       intro i
-      have ev : ContDiff ℝ ∞ (fun z : D a => z.1 i) := by fun_prop
+      have ev : ContDiff ℝ ∞ (fun z : JointDomain (fun i => m i (a i)) (finrank ℝ G) => z.1 i) :=
+        (contDiff_apply ℝ (fun i : Fin 4 => Fin (m i (a i)) → ℝ) i).comp contDiff_fst
       exact (hU i (a i)).2.1.comp ev.contDiffOn (fun _ hz => hz i)
     have hQ : ContDiffOn ℝ ∞ (Q a) (T a) :=
       write.contDiff.comp_contDiffOn (hs.prodMk contDiff_snd.contDiffOn)
     refine ⟨hT.preimage (H a).continuous,hQ.comp (H a).contDiff.contDiffOn (fun _ h => h),?_⟩
-    have hd := Finset.sum_congr (s := (Finset.univ : Finset (Fin 4))) rfl
-      (fun i _ => (hU i (a i)).2.2)
+    have hd : (∑ i, (m i (a i) + cost i + 1)) = ∑ i, (2*r*r + r*finrank ℝ (V i)) :=
+      Finset.sum_congr rfl (fun i _ => (hU i (a i)).2.2)
     simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
       nsmul_eq_mul,mul_one] at hd
     rw [rowTuples_finrank,jointDomain_finrank]
@@ -149,6 +150,10 @@ theorem four_real_row_images_with_cost
 end Product
 
 section ActualKernel
+
+private local instance (priority := low) realChartSubspaceGroup {A : Type*}
+    [AddCommMonoid A] [Module ℝ A] (H : Submodule ℝ A) : AddCommGroup H :=
+  Module.addCommMonoidToAddCommGroup ℝ
 
 variable {X E J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
     [AddCommGroup E] [Module ℝ E] [Fintype J] {r : ℕ}
@@ -199,7 +204,7 @@ private theorem fourRealFrozenRowCharts (p e : ℕ)
       (restrictedCubicSchur_onto_of_intrinsic W P C (u i) (L i) (R i) (hschur i))
       p e hgeneral hbudget herase
   choose m O f hU hc using covers
-  exact four_real_row_images_with_cost (V := V) (G := G) (fun i => finrank ℝ (V i)) I A m O f hU hc
+  exact four_real_row_images_with_cost (V := fun i => ↥(V i)) (G := G) (fun i => finrank ℝ (V i)) I A m O f hU hc
 
 /-- Finite real smooth images for simultaneous intrinsic all-pairs
 failure on the single moving kernel. The new measurement, its left

@@ -63,6 +63,27 @@ variable {V S N P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDim
   [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
+private abbrev schurNormHom (E F : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] := E →L[ℝ] F
+
+private theorem self_block_invertible {E F : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (A : E →L[ℝ] F) :
+    (rankQBlockA A A).IsInvertible := by
+  rw [rankQBlockA_self]
+  exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
+
+private theorem near_self_shape_pivot {E F T : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace T] (A : E →L[ℝ] F) {H : T → E →L[ℝ] F} {o : T}
+    (hH : ContinuousAt H o) (base : H o=A) :
+    ∀ᶠ t in 𝓝 o,(rankQBlockA A (H t)).IsInvertible := by
+  have c := (rankQBlockA_contDiff A).continuous.continuousAt.comp hH
+  apply c.eventually (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds ?_)
+  change (rankQBlockA A (H o)).IsInvertible
+  rw [base]
+  exact self_block_invertible A
+
 /-- Solve the very Schur equations of the pulled moving shape for arbitrary
 nearby normal targets. The actual angular variable remains in range D. -/
 theorem exists_shape_schur_target_section (j : S ≃ₗ[ℝ] SymmetricSquare V)
@@ -70,7 +91,7 @@ theorem exists_shape_schur_target_section (j : S ≃ₗ[ℝ] SymmetricSquare V)
     (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ u)).comp
       ((mixedStressRieszPencil j C₀).comp D))) :
     let B := mixedStressRieszPencil j C₀ u
-    ∃ φ : (S →L[ℝ] N) × (B.ker →L[ℝ] B.rangeᗮ) → P, φ (C₀,0) = 0 ∧
+    ∃ φ : schurNormHom S N × schurNormHom B.ker B.rangeᗮ → P, φ (C₀,0) = 0 ∧
       ∀ᶠ z in 𝓝 (C₀,0), ContDiffAt ℝ ∞ φ z ∧
         rankQSchur B (shapeTrivializedPencil j C₀ z.1 (u + D (φ z))) = z.2 := by
   let B := mixedStressRieszPencil j C₀ u
@@ -80,27 +101,34 @@ theorem exists_shape_schur_target_section (j : S ≃ₗ[ℝ] SymmetricSquare V)
   have h₀ (p : P) : F (C₀,p) = B + L p := by
     rw [show F (C₀,p) = mixedStressRieszPencil j C₀ (u + D p) from shapeTrivializedPencil_self _ _ _]
     exact map_add _ _ _
-  have hi {E W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-      [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] (A : E →L[ℝ] W) :
-      (rankQBlockA A A).IsInvertible := by
-    rw [rankQBlockA_self]
-    exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
-  have hshape := (((rankQBlockA_contDiff C₀).continuous.comp continuous_fst).continuousAt
-    (x := (C₀,(0:P)))).eventually (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds (hi C₀))
+  have hshape := near_self_shape_pivot C₀ (H:=Prod.fst) (o:=(C₀,(0:P))) continuousAt_fst rfl
   have hF : ∀ᶠ z in 𝓝 (C₀,(0:P)), ContDiffAt ℝ ∞ F z := by
     filter_upwards [hshape] with z hz
     exact (shapeTrivializedPencil_smooth j C₀ z.1 hz _).comp z
       (contDiffAt_fst.prodMk (contDiffAt_const.add (D.contDiff.contDiffAt.comp z contDiffAt_snd)))
   have hFB : F (C₀,0) = B := by simp [h₀]
-  have hv := (hF.self_of_nhds.continuousAt).eventually
-    (((rankQBlockA_contDiff B).continuous.continuousAt (x := F (C₀,0))).eventually
-      (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds (by simpa only [hFB] using hi B)))
+  have hv := near_self_shape_pivot B (H:=F) (o:=(C₀,(0:P))) hF.self_of_nhds.continuousAt hFB
   have hK : ∀ᶠ z in 𝓝 (C₀,(0:P)), ContDiffAt ℝ ∞ K z := by
     filter_upwards [hF,hv] with z h hz
     exact (rankQSchur_contDiffAt B _ hz).comp z h
   have hd : HasFDerivAt (fun p => K (C₀,p)) ((rankQNormalBlock B).comp L) 0 := by
     simpa only [K,h₀] using rankQSchur_hasFDerivAt_add_packet B L
   exact exists_joint_target_section K C₀ _ hn (by simp [K,hFB]) hK hd
+
+private theorem opening_kernel_dimensions (C₀ : S →L[ℝ] N) (hC : Function.Surjective C₀)
+    (hdim : finrank ℝ S=finrank ℝ N + finrank ℝ V)
+    (B : StrongDual ℝ V →L[ℝ] C₀.ker) : finrank ℝ B.ker=finrank ℝ B.rangeᗮ := by
+  have hdual : finrank ℝ (StrongDual ℝ V)=finrank ℝ V := by
+    let f : Module.Dual ℝ V ≃ₗ[ℝ] StrongDual ℝ V := LinearMap.toContinuousLinearMap
+    exact f.symm.finrank_eq.trans Subspace.dual_finrank_eq
+  have hN : finrank ℝ C₀.range=finrank ℝ N := by
+    rw [show C₀.range=⊤ from LinearMap.range_eq_top.mpr hC,finrank_top]
+  have hs := C₀.toLinearMap.finrank_range_add_finrank_ker
+  have hb := B.toLinearMap.finrank_range_add_finrank_ker
+  have ho := B.range.finrank_add_finrank_orthogonal
+  change finrank ℝ C₀.range + finrank ℝ C₀.ker = finrank ℝ S at hs
+  change finrank ℝ B.range + finrank ℝ B.ker = finrank ℝ (StrongDual ℝ V) at hb
+  omega
 
 /-- All shapes and times use one angular section. The ambient stress vectors
 land in the actual shape kernel along the entire graph. At zero opening and
@@ -142,18 +170,7 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
   let o : J := ((C₀,0),0)
   let B := mixedStressRieszPencil j C₀ u
   let e := materialStressCoordinates target
-  have hdual : finrank ℝ (StrongDual ℝ V) = finrank ℝ V := by
-    let f : Module.Dual ℝ V ≃ₗ[ℝ] StrongDual ℝ V := LinearMap.toContinuousLinearMap
-    exact f.symm.finrank_eq.trans Subspace.dual_finrank_eq
-  have him : finrank ℝ C₀.range = finrank ℝ N := by
-    rw [show C₀.range = ⊤ from LinearMap.range_eq_top.mpr hC,finrank_top]
-  have hnul := C₀.toLinearMap.finrank_range_add_finrank_ker
-  have hbnull := B.toLinearMap.finrank_range_add_finrank_ker
-  have hbo := B.range.finrank_add_finrank_orthogonal
-  have heq : finrank ℝ B.ker = finrank ℝ B.rangeᗮ := by
-    change finrank ℝ C₀.range + finrank ℝ C₀.ker = finrank ℝ S at hnul
-    change finrank ℝ B.range + finrank ℝ B.ker = finrank ℝ (StrongDual ℝ V) at hbnull
-    omega
+  have heq := opening_kernel_dimensions C₀ hC hdim B
   have hlin : LinearIndependent ℝ ![e a,e c₀] := by
     have h := hc.map' e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
     have hvec : e ∘ ![a,c₀] = ![e a,e c₀] := by funext i; fin_cases i <;> rfl
@@ -179,13 +196,7 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
   have hwlim : Tendsto w (𝓝 o) (𝓝 (C₀,0)) := by
     simpa only [o,hw₀] using (hw.continuous.continuousAt (x := o)).tendsto
   have hp := hwlim.eventually hφ
-  have hi {E W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-      [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] (T : E →L[ℝ] W) :
-      (rankQBlockA T T).IsInvertible := by
-    rw [rankQBlockA_self]
-    exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
-  have hshape := (((rankQBlockA_contDiff C₀).continuous.comp hCs.continuous).continuousAt (x := o)).eventually
-    (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds (hi C₀))
+  have hshape := near_self_shape_pivot C₀ (H:=C) (o:=o) hCs.continuous.continuousAt rfl
   have hsurj := (hCs.continuous.continuousAt (x := o)).eventually
     (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds hC)
   have hs : ∀ᶠ z in 𝓝 o, ContDiffAt ℝ ∞ ξ z ∧ ContDiffAt ℝ ∞ A z ∧
@@ -199,8 +210,7 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
   have hang := hanglim.eventually (eventually_actual_shape_angular_transverse j C₀ hC u D hn)
   have hAlim : Tendsto A (𝓝 o) (𝓝 B) := by
     simpa only [o,hA₀] using hs.self_of_nhds.2.1.continuousAt.tendsto
-  have hpiv := (((rankQBlockA_contDiff B).continuous.continuousAt (x := B)).tendsto.comp hAlim).eventually
-    (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds (hi B))
+  have hpiv := near_self_shape_pivot B (H:=A) (o:=o) hs.self_of_nhds.2.1.continuousAt (hA₀ 0)
   have htime := (continuous_snd.continuousAt (x := o)).tendsto.eventually hkerZ
   have hpos : ContinuousAt (fun z => sign * mixedStressCovector j (ξ z) (ξ z) (τ z)) o :=
     continuousAt_const.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp

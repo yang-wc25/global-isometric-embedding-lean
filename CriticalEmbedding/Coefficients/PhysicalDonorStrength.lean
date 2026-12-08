@@ -48,7 +48,7 @@ theorem donorFraction_range (ds : S → M → ℝ) (hd : ∀ s, range (ds s) ⊆
     (target : S → Fin q) (i : Fin q) (x : M) : donorFraction ds target i x ∈ Icc 0 1 := by
   have h (s : S) := hd s (mem_range_self x)
   exact ⟨Finset.prod_nonneg (fun s _ => sub_nonneg.mpr (h s).2),
-    Finset.prod_le_one (fun s _ => sub_nonneg.mpr (h s).2) (fun s _ => sub_le_self _ (h s).1)⟩
+    Finset.prod_le_one₀ (fun s _ => sub_nonneg.mpr (h s).2) (fun s _ => sub_le_self _ (h s).1)⟩
 
 theorem donorFraction_smooth (ds : S → M → ℝ) (hd : ∀ s, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ds s))
     (target : S → Fin q) (i : Fin q) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (donorFraction ds target i) := by
@@ -56,7 +56,9 @@ theorem donorFraction_smooth (ds : S → M → ℝ) (hd : ∀ s, ContMDiff I �
   change ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun x => ∏ s ∈ t, (1-ds s x))
   induction t using Finset.induction_on with
   | empty => simpa using (contMDiff_const : ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun _ : M => (1 : ℝ)))
-  | @insert j t hj ih => simpa only [Finset.prod_insert hj] using (contMDiff_const.sub (hd j)).mul ih
+  | @insert j t hj ih =>
+    have term : ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun x : M => 1-ds j x) := contMDiff_const.sub (hd j)
+    simpa only [Finset.prod_insert hj,Pi.mul_def] using term.mul ih
 
 theorem physicalLeftMultiplier_pos (ds : S → M → ℝ) (hd : ∀ s, range (ds s) ⊆ Icc 0 1)
     (target : S → Fin q) {C : ℝ} (hC : 0<C) (i : Fin q) (x : M) : 0<physicalLeftMultiplier ds target C i x := by
@@ -94,9 +96,15 @@ theorem physicalDonorWeight_on_good {N Q T : Type*} (ds : S → M → ℝ) (targ
     (name : Fin q ≃ DuplicateName N Q T) (C : ℝ) (g : DuplicateGroup Q T) (b : Fin 2) (i : Fin q)
     (hslot : copyOf (name i)=some (g,b)) (x : M) (hx : x∈goodCopy (fun s => tsupport (ds s)) target name g b) :
     physicalDonorWeight ds target C i x=C := by
-  have h := donorStrength_on_good ds target name 2 g b i hslot x hx
-  change 1+(2-1)*donorFraction ds target i x=2 at h
-  have hfull : donorFraction ds target i x=1 := by linarith
+  have hfull : donorFraction ds target i x=1 := by
+    unfold donorFraction
+    apply Finset.prod_eq_one
+    intro s hs
+    have target_eq := (Finset.mem_filter.mp hs).2
+    have zero : ds s x = 0 := by
+      by_contra h
+      exact hx ⟨s,subset_tsupport _ h,by simpa only [target_eq] using hslot⟩
+    simp [zero]
   simp [physicalDonorWeight,physicalLeftMultiplier,hfull,one_div]
 
 section Installed
@@ -146,7 +154,7 @@ theorem InstalledRewrittenSites.physical_weights (name : Fin q ≃ FullPositions
     (∀ i x, |(physicalDonorWeight ds upperSiteLabel C i x)⁻¹-(1-donorFraction ds upperSiteLabel i x)|≤1/C) ∧
     ∀ i x, physicalLeftMultiplier ds upperSiteLabel C i x * physicalDonorWeight ds upperSiteLabel C i x = 1 :=
   ⟨physicalDonorWeight_smooth ds sites.layout.selector_smooth sites.layout.selector_range upperSiteLabel hC,
-    fun s x hx => physicalDonorWeight_on_mark ds upperSiteLabel C s x (interior_subset (sites.layout.selector_plateau s hx)),
+    fun s x hx => physicalDonorWeight_on_mark ds upperSiteLabel C s x ((interior_subset : interior {y : M | ds s y = 1} ⊆ {y : M | ds s y = 1}) (sites.layout.selector_plateau s hx)),
     inverse_physicalDonorWeight_uniform ds sites.layout.selector_range upperSiteLabel hC,
     multiplier_times_weight ds sites.layout.selector_range upperSiteLabel hC⟩
 

@@ -109,7 +109,11 @@ def movingGerm_of_physicalFiniteStep
   · intro k hk
     have paid := (op.correction i (e x) hz).2 k (by simpa only [grades] using hk)
     rw [op.outgoing] at paid
-    simpa only [norm_iteratedFDeriv_fderiv] using paid
+    have chart : (TransferAtlas.ofBufferedScalarAtlas A c s hs).chart i = e := rfl
+    rw [chart] at paid
+    change (p.amplitude ^ (blockExponent r + 2 * β r)) ^ k *
+      ‖iteratedFDeriv ℝ k (fderiv ℝ f) (e x)‖ ≤ (b r).velocityPrice * p.amplitude ^ (2/5 : ℝ)
+    simpa only [norm_iteratedFDeriv_fderiv,f] using paid
 
 /-- The endpoint views the exact relation produced by the finite physical
 theorem. The low coordinate and both scalar tests still concern the
@@ -250,7 +254,7 @@ def physicalPairEdge_of_finite_return
     have decay := operation_decay_powers p.positive p.small.le hβ₀ hβ op.input.2
     rw [op.outgoing, heps]
     apply (show p.amplitude ^ (blockExponent r + 2 * β r) / p.width ≤
-      p.amplitude ^ (blockExponent r / 2) by simpa only [pow_one] using decay.1 1 (by omega)).trans
+      p.amplitude ^ (blockExponent r / 2) by simpa only [PhysicalIterationState.width,pow_one] using decay.1 1 (by omega)).trans
     apply Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le
     linarith only [blockExponent_pos r]
   refine ⟨(congrArg (fun W : M → V ↦ (s : ℝ) • W) (p.install q)).trans (smul_add _ _ _),

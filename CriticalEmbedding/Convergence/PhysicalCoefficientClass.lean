@@ -131,7 +131,7 @@ theorem exists_prepaid_physical_coefficient_class (A : BufferedScalarAtlas ι n 
     have ref := reference p.amplitude p.width p.positive hp p.width_pos p.width_le_one a j hj hJ z hz
     have bound := (rows c s hs μ hμ.le hμ1 p.position p.smooth low).2 Fstar hstar D a j hj
       (by simpa only [next] using hJ) z hz (by simpa only [same] using ref)
-    simpa only [same] using bound
+    simpa only [width,same] using bound
   | succ r =>
     have cap : p.amplitude ≤ tail r := entry.trans (min_le_right _ _)
     exact laterRows r p.amplitude p.width p.positive cap p.width_pos p.width_le_one μ hμ.le hμ1

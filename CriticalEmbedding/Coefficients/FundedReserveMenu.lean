@@ -75,7 +75,7 @@ theorem special_menu_with_empty_ordinary (hn : 9 ≤ n) (e : Fin v ≃ PhysicalV
     have hh := congrArg split ha
     change split (split.symm (Sum.inr a)) = split (e.symm (ordinaryVertex o)) at hh
     rw [split.apply_symm_apply,hout] at hh
-    exact Sum.noConfusion hh
+    cases hh
   · intro enabled c hc name j hj
     let B := fundedSquares layout enabled c name
     have hsym : (B j).IsSymm := by
@@ -321,13 +321,11 @@ theorem held_one_two_of_original_pass (hn : 9 ≤ n) (hq : q=(n-1).choose 2) (po
     (erased : Finset (Fin q)) (hdrop : erased.card ≤ 35*(Nat.sqrt n+1)) (enabled : Fin 2 → Bool)
     (A : Fin k → Ambient n) (place : Fin q → Fin k) (scale : Fin q → ℂ)
     (hscale : ∀ j ∉ erased, scale j ≠ 0)
-    (hwin : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers
-        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
+    (hwin : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
       ∀ g : SparseStarMenu n v 6000000000 (extendedDegree (oldDegree n)),
         ∀ a ≥ n-2, ∀ T : Matrix (Fin a) (Fin n) ℂ, T.rank=a →
           sampledGraphNullity g.val (T*P) ≤ 16*(extendedDegree (oldDegree n)+1))
-    (hkept : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers
-        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
+    (hkept : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
       let layout := fun i => namedLayout (count n) (colors n) (l i) (r i) (hl i) (hr i);
       ∀ j ∉ erased, A (place j) = scale j •
         namedAmbient e P (fundedSquares layout (fun i => enabled i = true) shift name) j) :

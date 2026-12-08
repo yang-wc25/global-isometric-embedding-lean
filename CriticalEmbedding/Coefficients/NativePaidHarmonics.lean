@@ -3,6 +3,7 @@ import CriticalEmbedding.Coefficients.NativeStressCoordinates
 import CriticalEmbedding.Coefficients.RewrittenDetectorElection
 import CriticalEmbedding.Coefficients.Continuation.PhysicalCharacterReadings
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
+import Mathlib.Topology.Algebra.Group.ZPow
 
 /-! The compact marks are the material point, the original period-two-pi
 torus and the closed pulse interval. Each paid Hessian is evaluated at
@@ -81,7 +82,10 @@ theorem publicAngle_physical {pos : 0<n} (axis : R ⊕ (R ⊕ U) ≃ Fin (n/20))
   have he (j : R) : masterSlowMap axis raw x (axis (masterAxis a j)) = Ψ x j := by
     fin_cases a <;> simp [masterSlowMap,masterAxis,Ψ,basicInput]
   have h := physicalIntegerCharacter (fun j => z.elementary a (.inr (l,i),j)) Ψ s x
-  simpa only [publicAngle,physicalTorusPhase,integerRowCharacter_apply,he,publicScalar_eq,dotProduct,Ψ] using h
+  change (∑ j, z.elementary a (.inr (l,i),j) •
+      ((masterSlowMap axis raw x (axis (masterAxis a j)) / s : ℝ) : AddCircle (2*Real.pi))) =
+    ((publicScalar axis z raw a l i x/s : ℝ) : AddCircle (2*Real.pi))
+  simpa only [physicalTorusPhase,integerRowCharacter_apply,he,publicScalar_eq,dotProduct,Ψ] using h
 
 theorem primaryHessian_torus_contraction {D : Type*} [AddCommGroup D] [Module ℝ D]
     (Q : QuadraticForm ℝ D) (u v : Real.Angle) (ξ : Fin 2 → D) :
@@ -95,7 +99,7 @@ theorem primaryHessian_torus_contraction {D : Type*} [AddCommGroup D] [Module �
   have hsym : Q.polarBilin (ξ 1) (ξ 0) = Q.polarBilin (ξ 0) (ξ 1) :=
     QuadraticMap.polar_comm Q _ _
   simp only [Fin.sum_univ_two,primaryHessian,hs,Real.Angle.cos_toReal,
-    if_true,if_false,Fin.zero_ne_one,Fin.one_ne_zero,sub_zero,hdiag,hsym,hmix]
+    if_true,if_false,Fin.zero_ne_one,(show (1 : Fin 2) ≠ 0 by decide),sub_zero,hdiag,hsym,hmix]
   ring
 
 section Material

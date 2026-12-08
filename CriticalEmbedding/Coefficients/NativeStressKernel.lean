@@ -295,7 +295,15 @@ theorem physicalWindow_original_floors
     rw [hb]
     exact hQ
   have hbound := hz hv
-  simpa only [nativeOptional_eq_original g b foot hfoot,ContinuousLinearMap.comp_apply] using hbound
+  have read (i : RetainedOldLineName n) :
+      physicalOptionalReading (I := I) (n := n) (V := New) foot (reading (I := I) b foot hfoot)
+        opt (ε,mark) i Q =
+      originalOptional foot opt (ε,mark) i (fiberEquiv (I := I) b foot hfoot (ε,mark) Q) := rfl
+  calc
+    _ ≤ ∑ i ∈ s, (mask (ε,mark) i * physicalOptionalReading (I := I) (n := n) (V := New)
+        foot (reading (I := I) b foot hfoot) opt (ε,mark) i Q)^2 := hbound
+    _ = _ := Finset.sum_congr rfl fun i _ =>
+      congrArg (fun a : ℝ => (mask (ε,mark) i * a)^2) (read i)
 
 end ActualRows
 

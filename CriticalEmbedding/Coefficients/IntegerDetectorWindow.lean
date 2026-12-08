@@ -50,18 +50,17 @@ theorem compact_detector_window [CompactSpace M] [PseudoMetricSpace P]
     (code : Fin q → Fin m → ℝ) (lo hi : ℝ) (hl : 0<lo) (t₀ : P)
     (seed : DetectsOnPulse I (F t₀) recv pulse amp code lo hi) :
     ∃ J : Set P, IsOpen J ∧ t₀ ∈ J ∧ ∀ t ∈ J, DetectsOnPulse I (F t) recv pulse amp code lo hi := by
-  let X := (M × ℝ) × (Fin q → ℝ)
-  let K : Set X := ((univ : Set M) ×ˢ Icc lo hi) ×ˢ Metric.sphere (0 : Fin q → ℝ) 1
+  let K : Set ((M × ℝ) × (Fin q → ℝ)) := ((univ : Set M) ×ˢ Icc lo hi) ×ˢ Metric.sphere (0 : Fin q → ℝ) 1
   have hK : IsCompact K := (isCompact_univ.prod isCompact_Icc).prod (isCompact_sphere _ _)
-  let raw (z : P × X) := (scalarAtlasTable A b (F z.1) z.2.1.1).mulVec z.2.2
-  let out (a : Fin 2) (z : P × X) := aggregate recv (pulseDiagonal pulse (max lo z.2.1.2))
+  let raw (z : P × ((M × ℝ) × (Fin q → ℝ))) := (scalarAtlasTable A b (F z.1) z.2.1.1).mulVec z.2.2
+  let out (a : Fin 2) (z : P × ((M × ℝ) × (Fin q → ℝ))) := aggregate recv (pulseDiagonal pulse (max lo z.2.1.2))
     (fun i => amp i z.2.1.1) code z.2.2 a
   have hraw : Continuous raw := by
-    let π (z : P × X) := (z.1,z.2.1.1)
+    let π (z : P × ((M × ℝ) × (Fin q → ℝ))) := (z.1,z.2.1.1)
     have hπ : Continuous π := by dsimp [π]; fun_prop
     apply continuous_pi
     intro ab
-    change Continuous (fun z : P × X => ∑ i, (atlasScalarFirst A b (F z.1 i) z.2.1.1 ab.1 *
+    change Continuous (fun z : P × ((M × ℝ) × (Fin q → ℝ)) => ∑ i, (atlasScalarFirst A b (F z.1 i) z.2.1.1 ab.1 *
       atlasScalarFirst A b (F z.1 i) z.2.1.1 ab.2) * z.2.2 i)
     exact continuous_finsetSum _ (fun i _ => ((((hF i).2 ab.1).comp hπ).mul (((hF i).2 ab.2).comp hπ)).mul (by fun_prop))
   have hout (a : Fin 2) : Continuous (out a) := by
@@ -72,12 +71,13 @@ theorem compact_detector_window [CompactSpace M] [PseudoMetricSpace P]
     intro i _
     by_cases hh : recv i = a
     · simp only [if_pos hh]
-      have hD : Continuous (fun z : P × X => pulseDiagonal pulse (max lo z.2.1.2) i) := by
+      have hD : Continuous (fun z : P × ((M × ℝ) × (Fin q → ℝ)) => pulseDiagonal pulse (max lo z.2.1.2) i) := by
         by_cases hp : i = pulse <;> simp only [pulseDiagonal,hp,if_true,if_false] <;> fun_prop
-      exact ((((show Continuous (fun z : P × X => z.2.2 i) by fun_prop).mul ((hamp i).comp (by fun_prop))).div hD
+      exact ((((show Continuous (fun z : P × ((M × ℝ) × (Fin q → ℝ)) => z.2.2 i) by fun_prop).mul ((hamp i).comp (by fun_prop))).div hD
         (fun z => (pulseDiagonal_pos pulse (hl.trans_le (le_max_left _ _)) i).ne')).mul continuous_const)
-    · simp [hh]
-  let O : Set (P × X) := {z | raw z ≠ 0} ∪ ⋃ a, {z | out a z ≠ 0}
+    · simp only [if_neg hh,Pi.zero_apply]
+      exact continuous_const
+  let O : Set (P × ((M × ℝ) × (Fin q → ℝ))) := {z | raw z ≠ 0} ∪ ⋃ a, {z | out a z ≠ 0}
   have hO : IsOpen O := (isOpen_ne_fun hraw continuous_const).union (isOpen_iUnion fun a => isOpen_ne_fun (hout a) continuous_const)
   have zero (t : P) (x : M) (s : ℝ) (w : Fin q → ℝ) : raw (t,((x,s),w)) = 0 ↔
       (∑ i, w i • intrinsicScalarSquare (I := I) (F t i) x) = 0 := by
@@ -92,7 +92,10 @@ theorem compact_detector_window [CompactSpace M] [PseudoMetricSpace P]
         rw [h,norm_zero] at hu
         exact zero_ne_one hu
       obtain ⟨a,ha⟩ := seed x s hs w hne ((zero t₀ x s w).mp he)
-      exact Or.inr (mem_iUnion.mpr ⟨a,by simpa only [out,max_eq_right hs.1] using ha⟩)
+      apply Or.inr
+      refine mem_iUnion.mpr ⟨a,?_⟩
+      change aggregate recv (pulseDiagonal pulse (max lo s)) (fun i => amp i x) code w a ≠ 0
+      simpa only [max_eq_right hs.1] using ha
     · exact Or.inl he)
   refine ⟨Metric.ball t₀ δ,Metric.isOpen_ball,Metric.mem_ball_self hδ,?_⟩
   intro t ht x s hs w hn hz
@@ -182,7 +185,7 @@ theorem integer_detector_window [CompactSpace M] (pos : 0<n)
   refine ⟨J,hJ,hbase,?_⟩
   intro z shift hz
   let v : W := ((z.normalized axis,z.normalizedShift),shift)
-  let s := oldBatchScale z.oldScale₁ z.oldScale₂
+  let s : OldLine n → ℝ := oldBatchScale (n := n) z.oldScale₁ z.oldScale₂
   let a (j : Fin 2) := (z.masterScale j : ℝ)
   let sc (i : Fin q) := heldScalarScale s a (name i)
   have hn (i : Fin q) : sc i ≠ 0 := by
@@ -195,12 +198,14 @@ theorem integer_detector_window [CompactSpace M] (pos : 0<n)
   have he : characterPhysicalFields (Iso := I₀) (z.integerRead axis) atoms = fun i x =>
       vertexScalarScale s a i * characterPhysicalFields v.1.1 atoms i x := funext (characterPhysicalFields_integer z axis atoms)
   have restore : restoredScalarList pos axis z shift name ρ θ raw = fun i x => sc i * F v i x := by
-    change (fun i => scalar (layout shift) z.actualShift (characterPhysicalFields (z.integerRead axis) atoms) ρ
-      (fun j x => s j.val.1 * raw (.inr (.inl j))) θ (fun a₀ j x => a a₀ * raw (.inr (.inr (a₀,j))) x) (name i)) = _
-    rw [he,hshift]
     funext i
-    exact rewrittenScalar_scaled (layout shift) z.normalizedShift (characterPhysicalFields v.1.1 atoms) ρ
-      (fun j => raw (.inr (.inl j))) θ (fun a₀ j => raw (.inr (.inr (a₀,j)))) s a (name i)
+    let assemble (shift' : PhysicalShift n pos) (fields : PhysicalVertices n I₀ → M → ℝ) : M → ℝ :=
+      scalar (m := codeDimension (oldDegree n)) (layout shift) shift' fields ρ
+        (fun e x => s e.val.1 * raw (.inr (.inl e)) x) θ
+        (fun a₀ j x => a a₀ * raw (.inr (.inr (a₀,j))) x) (name i)
+    have transfer := congrArg₂ assemble hshift he
+    exact transfer.trans (rewrittenScalar_scaled (layout shift) z.normalizedShift (characterPhysicalFields v.1.1 atoms) ρ
+      (fun j => raw (.inr (.inl j))) θ (fun a₀ j => raw (.inr (.inr (a₀,j)))) s a (name i))
   rw [restore]
   exact (good v hz).restore (fun i => (fam (name i)).1 v) sc hn
 

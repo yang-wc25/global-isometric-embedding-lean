@@ -222,7 +222,10 @@ theorem normalizedStressGraph_uniform_near_self (C₀ : S →L[ℝ] N)
     norm_difference_at (rankQKernelGraph C₀) C₀ hG
   have hnear : ∀ᶠ C in 𝓝 C₀,
       ‖rankQKernelGraph C₀ C - rankQKernelGraph C₀ C₀‖ < ε / 2 :=
-    hn.eventually (isOpen_Iio.mem_nhds (by simpa using half_pos hε))
+    hn.eventually (isOpen_Iio.mem_nhds (by
+      change ‖rankQKernelGraph C₀ C₀-rankQKernelGraph C₀ C₀‖ < ε/2
+      rw [sub_self,ContinuousLinearMap.opNorm_zero]
+      exact half_pos hε))
   filter_upwards [hnear] with C hC
   intro σ hσ
   have hσ₀ : σ ≠ 0 := by intro h; rw [h,norm_zero] at hσ; exact zero_ne_one hσ

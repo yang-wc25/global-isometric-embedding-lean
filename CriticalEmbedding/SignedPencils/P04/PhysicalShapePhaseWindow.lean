@@ -220,6 +220,31 @@ private theorem product_guard_ball {A B : Type*} [PseudoMetricSpace A] [PseudoMe
     ∃ ε > 0, Metric.ball (a,b) ε ⊆ O :=
   Metric.mem_nhds_iff.mp hO
 
+private def endpointRatioRegion (i : Fin 2) (q : ℚ) (η : ℝ) : Set ℝ :=
+  if i=0 then Iio (quadraticSurd q-η) else Ioi (quadraticSurd q+η)
+
+private theorem endpointRatioRegion_open (i : Fin 2) (q : ℚ) (η : ℝ) :
+    IsOpen (endpointRatioRegion i q η) := by
+  unfold endpointRatioRegion
+  split
+  · exact isOpen_Iio
+  · exact isOpen_Ioi
+
+private theorem mem_endpointRatioRegion (i : Fin 2) (q : ℚ) (η R : ℝ)
+    (h : if i=0 then R+η<quadraticSurd q else quadraticSurd q+η<R) :
+    R∈endpointRatioRegion i q η := by
+  by_cases hi : i=0
+  · rw [if_pos hi] at h
+    simpa only [endpointRatioRegion,if_pos hi,mem_Iio] using lt_sub_iff_add_lt.mpr h
+  · rw [if_neg hi] at h
+    simpa only [endpointRatioRegion,if_neg hi,mem_Ioi] using h
+
+private theorem pair_guard_ball {A B : Type*} [PseudoMetricSpace A] [PseudoMetricSpace B]
+    (a : A) (b : B) (P : Fin 2 → A × B → Prop) (h : ∀ i, ∀ᶠ z in 𝓝 (a,b), P i z) :
+    ∃ ε>0,∀ z∈Metric.ball (a,b) ε,P 0 z ∧ P 1 z := by
+  obtain ⟨ε,pos,inside⟩ := product_guard_ball a b {z | P 0 z ∧ P 1 z} ((h 0).and (h 1))
+  exact ⟨ε,pos,fun _ hz => inside hz⟩
+
 /-- Intersect the two actual endpoint germs in the *same full jet space*.
 The nominated target and its two strict margins stay fixed. Each endpoint
 is an actual signed ordinary mark with its continued phase and spectrum. -/
@@ -246,20 +271,18 @@ theorem eventually_full_shape_spectral_endpoints (j : S ≃ₗ[ℝ] SymmetricSqu
       let τ := rankQKernelGraph C₀ z.1 σ
       OrdinaryShapePhaseIn j metric e z (u 0) (D 0) τ s (Set.Iio (quadraticSurd q - η)) ∧
       OrdinaryShapePhaseIn j metric e z (u 1) (D 1) τ s (Set.Ioi (quadraticSurd q + η)) := by
-  obtain ⟨hl₀,hl₁,hl₂,hl⟩ := hphase 0
-  obtain ⟨hr₀,hr₁,hr₂,hr⟩ := hphase 1
-  have hL := eventually_ordinary_shape_phase_in j metric hm e C₀ d₀ hC (u 0) (D 0) (hn 0) (h₂ 0)
-    (b 0) (a 0) σ s (hs 0) (Set.Iio (quadraticSurd q - η)) isOpen_Iio
-    ⟨hl₀,hl₁,hl₂,lt_sub_iff_add_lt.mpr (by simpa using hl)⟩
-  have hR := eventually_ordinary_shape_phase_in j metric hm e C₀ d₀ hC (u 1) (D 1) (hn 1) (h₂ 1)
-    (b 1) (a 1) σ s (hs 1) (Set.Ioi (quadraticSurd q + η)) isOpen_Ioi
-    ⟨hr₀,hr₁,hr₂,by simpa using hr⟩
-  let O := {z : (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N) |
-    OrdinaryShapePhaseIn j metric e z (u 0) (D 0) (rankQKernelGraph C₀ z.1 σ) s (Set.Iio (quadraticSurd q - η)) ∧
-    OrdinaryShapePhaseIn j metric e z (u 1) (D 1) (rankQKernelGraph C₀ z.1 σ) s (Set.Ioi (quadraticSurd q + η))}
-  have prior : O ∈ 𝓝 (C₀,d₀) := hL.and hR
-  obtain ⟨ε,hε,hball⟩ := product_guard_ball C₀ d₀ O prior
-  exact ⟨ε,hε,fun _ hz => hball hz⟩
+  let pred (i : Fin 2) (z : (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)) : Prop :=
+    OrdinaryShapePhaseIn j metric e z (u i) (D i) (rankQKernelGraph C₀ z.1 σ) s (endpointRatioRegion i q η)
+  have holds (i : Fin 2) : ∀ᶠ z in 𝓝 (C₀,d₀),pred i z := by
+    apply eventually_ordinary_shape_phase_in j metric hm e C₀ d₀ hC (u i) (D i) (hn i) (h₂ i)
+      (b i) (a i) σ s (hs i) (endpointRatioRegion i q η) (endpointRatioRegion_open i q η)
+    obtain ⟨base,im,pos,margin⟩ := hphase i
+    exact ⟨base,im,pos,mem_endpointRatioRegion i q η _ margin⟩
+  obtain ⟨ε,pos,inside⟩ := pair_guard_ball C₀ d₀ pred holds
+  refine ⟨ε,pos,?_⟩
+  intro z hz
+  have h := inside z hz
+  simpa only [pred,endpointRatioRegion,if_pos rfl,if_neg (show (1:Fin 2)≠0 by decide)] using h
 
 end CriticalEmbedding.SignedPencils.P04
 

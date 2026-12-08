@@ -37,6 +37,12 @@ local notation "IV" => 𝓘(ℝ, V)
 local notation "MetricData" => Reference.Draft.Metric n M
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance (priority := 2100) sprayWitnessChartFormNorm
+    {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] : SeminormedAddCommGroup (ChartForm Z) :=
+  inferInstanceAs (SeminormedAddCommGroup (Z →L[ℝ] (Z →L[ℝ] ℝ)))
+
 /-- The smooth immersion used to compare the later normal spaces.
 Its two bounds are relative to the original C¹ isometry f of g'. -/
 structure SmoothSprayComparison (g' : MetricData) (f fRef : M → U) : Prop where

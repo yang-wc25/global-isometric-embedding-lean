@@ -71,7 +71,8 @@ structure QuarticModeGerm (V : QuarticModeField n M) (F : M → Y)
   demodulated : ∀ y ∈ jet.window,
     let γ := fun (P : M → Y) (t : ℝ) ↦ quarticPacketComponent e a d
       (inducedMetric (I := IM) (fun x ↦ F x + t • P x)) y
-    (carrier y)⁻¹ * ((deriv (γ V.realField) 0 : ℂ) + Complex.I * (deriv (γ V.imagField) 0 : ℂ)) =
+    (carrier y)⁻¹ * (Complex.ofReal (deriv (γ V.realField : ℝ → ℝ) (0 : ℝ)) +
+      Complex.I * Complex.ofReal (deriv (γ V.imagField : ℝ → ℝ) (0 : ℝ))) =
       (σ : ℂ) * (principal y + (wavelength : ℂ) * transport y)
 
 /-- The error of the continuous mean and principal-symbol sum uses the
@@ -157,27 +158,30 @@ theorem QuarticComponentSolve.exists_weight {chart : ι → OpenPartialHomeomorp
   exact ⟨quarticWeightSlot_of_componentGerms D b H F (chart b) σ v a d z k P V
     ((mean b z hz).2 k hk a d).some (fun j ↦ ((modal j b z hz).2 k hk a d).some)⟩
 
-variable [Fintype ι] (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {v : ℝ // 0 < v})
-  (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock) (g : MetricData) (Fstar : M → Y) (σ : ℝ)
-local notation "G" => TransferAtlas.ofBufferedScalarAtlas A c s hs
+variable [Fintype ι]
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
 /-- At each weight the analytic source produces the mean and each
 nonzero mode separately. The lower weights' installed fields and bounds
 are available before choosing the next count, forcing symbols and fees. -/
-def PhysicalQuarticComponentSolves (r : ℕ) (β : ℝ) (p : State)
+def PhysicalQuarticComponentSolves
+    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (K L : Fin 4 → ℝ≥0) (selected : QuarticWeightSelections (QuarticWeight n M)) : Prop :=
   let v := p.amplitude ^ (blockExponent r + 2 * β)
-  let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+  let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let d : SymmetricTensorSection (I := IM) (M := M) := originalTransferDemand (n := n) (M := M) g
+    (installedPosition (n := n) (M := M) Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    (G).part (G).chart (G).cutoff p.position d
+    atlas.part atlas.chart atlas.cutoff p.position d
   let m := (b (r+1)).grade
   let t := Real.sqrt p.amplitude
   let F := installedPosition Fstar pair.1 σ
   let solve := fun (i : Fin 4) (H : Tensor) (out : Set (QuarticWeight n M)) ↦
-    QuarticComponentSolve (G).chart (A.observationSet c s) i H F m t σ p.amplitude v (K i) (L i) out
+    QuarticComponentSolve atlas.chart (A.observationSet c s) i H F m t σ p.amplitude v (K i) (L i) out
   let good := fun (i : Fin 4) (H : Tensor) (W : QuarticWeight n M) ↦
-    ∀ a, ∀ z ∈ A.observationSet c s a, Nonempty (QuarticWeightPrices i H W F ((G).chart a) z m t σ
+    ∀ a, ∀ z ∈ A.observationSet c s a, Nonempty (QuarticWeightPrices i H W F (atlas.chart a) z m t σ
       p.amplitude v (K i) (L i))
   solve 0 0 selected.primary ∧
     (∀ P ∈ selected.primary, good 0 0 P → solve 1 (quarticSecondForcing pair.2 P) (selected.second P)) ∧
@@ -188,7 +192,10 @@ def PhysicalQuarticComponentSolves (r : ℕ) (β : ℝ) (p : State)
       good 0 0 P → good 1 (quarticSecondForcing pair.2 P) Q → good 2 (quarticThirdForcing P Q) R →
         solve 3 (quarticFourthForcing P Q R) univ)
 
-theorem physicalIndividualQuarticSolves_of_components (r : ℕ) (β : ℝ) (p : State)
+theorem physicalIndividualQuarticSolves_of_components
+    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (K L : Fin 4 → ℝ≥0) {selected : QuarticWeightSelections (QuarticWeight n M)}
     (raw : PhysicalQuarticComponentSolves A c s hs b g Fstar σ r β p K L selected) :
     PhysicalIndividualQuarticSolves A c s hs b g Fstar σ r β p K L selected := by
@@ -200,7 +207,10 @@ theorem physicalIndividualQuarticSolves_of_components (r : ℕ) (β : ℝ) (p : 
   obtain ⟨W, _, hW⟩ := QuarticComponentSolve.exists_weight (fourth P p' Q q' R r' hp hq hr)
   exact ⟨W, hW⟩
 
-theorem physicalQuarticPacketSolve_of_components (r : ℕ) (β : ℝ) (p : State)
+theorem physicalQuarticPacketSolve_of_components
+    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (K L : Fin 4 → ℝ≥0) (hv : quarticBlockVelocityPrice K ≤ (b r).velocityPrice)
     (hc : quarticBlockComparisonPrice (b (r+1)).grade K L ≤ (b r).comparisonPrice)
     {selected : QuarticWeightSelections (QuarticWeight n M)}

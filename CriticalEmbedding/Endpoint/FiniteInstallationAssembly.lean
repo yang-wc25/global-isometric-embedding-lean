@@ -57,8 +57,10 @@ theorem InstallationDisplacementGerm.contMDiffAt
   have hs : ContDiff ℝ ∞ scale := by
     have shifted : ContDiff ℝ ∞ (fun y : X ↦ y - G.center) := contDiff_id.sub contDiff_const
     exact ContDiff.const_smul ((s : ℝ)⁻¹) shifted
+  have native : ContDiffAt ℝ ∞ (G.native ∘ scale) (A.chart G.chart p) :=
+    ContDiffAt.comp (g := G.native) (f := scale) (A.chart G.chart p) G.smooth hs.contDiffAt
   have hrep : ContDiffAt ℝ ∞ (fun y : X ↦ ((s : ℝ) * «λ₀») • G.native (scale y))
-      (A.chart G.chart p) := (G.smooth.comp _ hs.contDiffAt).const_smul _
+      (A.chart G.chart p) := ContDiffAt.const_smul ((s : ℝ) * «λ₀») native
   exact (hrep.contMDiffAt.comp p (contMDiffAt_of_mem_maximalAtlas (A.smoothChart G.chart)
     (A.observationBody_subset_source G.chart G.member))).congr_of_eventuallyEq G.represents
 
@@ -101,8 +103,8 @@ theorem exists_installation_displacement_price [CompactSpace M] [T2Space M]
     have hback : ContinuousAt (extChartAt IM x).symm z :=
       (chartAt X x).symm.continuousOn.continuousAt ((chartAt X x).open_target.mem_nhds hz)
     exact ⟨G.chart, G.native, G.center, G.member, G.represents.comp_tendsto hback.tendsto,
-      G.smooth.differentiableAt (by simp), by simpa only [one_mul] using G.value,
-      by simpa only [one_mul] using G.derivative⟩)
+      G.smooth.differentiableAt (by simp), by simpa only [one_mul,Function.comp_apply] using G.value,
+      by simpa only [one_mul,Function.comp_apply] using G.derivative⟩)
   exact fun p ↦ ⟨(priced p).1, (priced p).2.1⟩
 
 /-- The finite table only measures increments of the supplied physical path.
@@ -235,7 +237,9 @@ def installationDisplacementGerm_of_coordinates (A : BufferedScalarAtlas ι n M)
       (hf.contMDiffAt.comp _ (contMDiffAt_symm_of_mem_maximalAtlas (A.smoothChart i) htarget)).contDiffAt
     have affine : ContDiff ℝ ∞ (fun y : X ↦ c + (s : ℝ) • y) :=
       contDiff_const.add (ContDiff.const_smul (s : ℝ) (contDiff_id : ContDiff ℝ ∞ (fun y : X ↦ y)))
-    exact (chart.comp w affine.contDiffAt).const_smul _
+    exact ContDiffAt.const_smul (((s : ℝ) * «λ₀»)⁻¹ : ℝ)
+      (ContDiffAt.comp (g := f ∘ (e.symm : X → M))
+        (f := fun y : X ↦ c + (s : ℝ) • y) w chart affine.contDiffAt)
 
 /-- A finite native table read directly from the physical maps. At each
 stage the two numbers measured are the value and derivative of the same

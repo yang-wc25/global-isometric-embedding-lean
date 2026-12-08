@@ -291,9 +291,13 @@ private theorem clifford_symmetric_with_faces {ι : Type*} [Fintype ι] [LinearO
     (faces : Fintype (KoszulFaces ι)) (v : ι → ℝ) (x y : KoszulFaceSpace ι) :
     (∑ s ∈ @Finset.univ _ faces, inner ℂ ((koszulCliffordVector v x) s) (y s)) =
       ∑ s ∈ @Finset.univ _ faces, inner ℂ (x s) ((koszulCliffordVector v y) s) := by
-  exact (koszul_face_inner_sum faces (koszulCliffordVector v x) y).trans
+  have hf : faces = Pi.instFintype (α := ι) (β := fun _ : ι => Bool) := Subsingleton.elim _ _
+  subst faces
+  exact (koszul_face_inner_sum (Pi.instFintype (α := ι) (β := fun _ : ι => Bool))
+      (koszulCliffordVector v x) y).trans
     ((koszulCliffordVector_symmetric v x y).trans
-      (koszul_face_inner_sum faces x (koszulCliffordVector v y)).symm)
+      (koszul_face_inner_sum (Pi.instFintype (α := ι) (β := fun _ : ι => Bool))
+        x (koszulCliffordVector v y)).symm)
 
 private theorem block_symmetric_with_faces {m : ℕ} (γ : Fin m → ℕ)
     (faces : Fintype (KoszulFaces (KoszulSupport γ))) (x y : KoszulBlock γ) :
