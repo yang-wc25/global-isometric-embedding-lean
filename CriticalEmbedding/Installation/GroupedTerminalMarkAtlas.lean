@@ -1,3 +1,5 @@
+import CriticalEmbedding.SignedPencils.P03.NativeBufferedRotatedEpimorphism
+import CriticalEmbedding.Coefficients.OriginalPacketRankWindows
 import CriticalEmbedding.SignedPencils.P03.NativeExactRotationAtlas
 import CriticalEmbedding.SignedPencils.P04.RegisteredPhysicalPaidMark
 import CriticalEmbedding.SignedPencils.P04.RegisteredCarriedGraphSeed
@@ -342,6 +344,52 @@ theorem exists_grouped_registered_window
     (fun i a _ => plateau (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
     (fun i a _ => rank (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
     (fun i a _ => seed (T.decode i a))
+
+/-- The elected first harmonic fills the entire original weak fiber on the
+held kernel at this mark, and the measured ordinary and pulse rows are onto. -/
+private theorem native_original_packet_onto_of_selected_core
+    {M₀ : Type*} [TopologicalSpace M₀] [ChartedSpace (Eu n) M₀]
+    [IsManifold (IM n) ∞ M₀] [T2Space M₀] [CompactSpace M₀] [BoundarylessManifold (IM n) M₀]
+    (D₀ : NativeInventory (IM n) M₀ n pos) (raw₀ : D₀.Inputs → M₀ → ℝ)
+    (b₀ : Basis (Fin n) ℝ (Eu n)) (ρ₀ sf₀ : OldLine n → M₀ → ℝ)
+    (θ₀ : Fin 2 → M₀ → ℝ) (d₀ ds₀ : RetainedSite n (D₀.beforePulse+1) → M₀ → ℝ)
+    (code₀ : Fin ((D₀.beforePulse+1)*colors n) → ℝ)
+    (hr₀ : ∀ j, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw₀ j))
+    (f₀ : M₀ → Eu N) (T : NativeCompactMarkAtlas D₀.atlas n lo hi) (i : T.ids)
+    (a : HeldChartMark (Eu n) (n/20)) (ha : a∈T.K i) (primal : Basis (Fin n) ℝ (Eu n))
+    (R χ : OldLine n → M₀ × ℝ → ℝ) (A : OldLine n → M₀ × ℝ → Col)
+    (hΩ : ∀ q y l v, referenceNormalSprayGlobalFamily (I:=IM n) f₀ Prod.fst R χ A q y l v
+      ∈ normalSpace (I:=IM n) f₀ y.1)
+    (frame : ∀ x : M₀, Eu L ≃ₗᵢ[ℝ] normalSpace (I:=IM n) f₀ x)
+    (q : Raw) {h : ℕ} (names : Fin h ≃ Fin D₀.beforePulse ⊕ (Unit ⊕ Fin L))
+    (term : nativeFiniteTerminalInputsAt D₀ raw₀ z m ρ₀ sf₀ θ₀ d₀ ds₀ b₀ δ C code₀ ε T i a ha primal)
+    (accepted : nativeExactRegisteredAt (Reg:=Reg) (Lab:=Lab) (Donor:=Donor) (Copy:=Copy)
+      (S:=S) (F:=F) (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+      D₀ raw₀ z b₀ m ρ₀ θ₀ d₀ ds₀ δ C code₀ lo hi ε sf₀ T i primal
+      (nativeFrameFourierRead z f₀ R χ A hΩ (T.center i:M₀) frame 0 (0,q,a)) a) :
+    let p := T.decode i a
+    let s := ((p.1,(p.2.2:ℝ)) : M₀ × ℝ)
+    let col (l : OldLine n) :=
+      ((referenceNormalSprayGlobalFamily (I:=IM n) f₀ Prod.fst R χ A
+        (originalSprayRawDecode (OldLine n) N q) s l).codRestrict _ (hΩ _ _ _)).toLinearMap
+    Function.Surjective (NativeStress.completePacketOperator names (frame p.1)
+      (NativeStress.nativeOriginalHeldOperator D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε p)
+      (NativeStress.originalFourierResidual D₀ raw₀ z sf₀ ds₀ p.1 col p.2.1)) := by
+  intro p s col
+  let s₀ := nativeOpenSlowPoint (I:=IM n) (T.center i:M₀) a
+  let colAt (w : M₀ × ℝ) (l : OldLine n) :=
+    ((referenceNormalSprayGlobalFamily (I:=IM n) f₀ Prod.fst R χ A
+      (originalSprayRawDecode (OldLine n) N q) w l).codRestrict _ (hΩ _ _ _)).toLinearMap
+  let G := nativeFrameFourierRead z f₀ R χ A hΩ (T.center i:M₀) frame 0 (0,q,a)
+  have hs : s₀=s := nativeOpenSlowPoint_on_core D₀ T i a ha
+  have measured := native_exact_columns_onto_of_measured_patch D₀ raw₀ z m ρ₀ sf₀ θ₀ d₀ ds₀
+    b₀ lo hi ε δ C code₀ T i a ha primal term G accepted.1
+  have physical := (native_exact_columns_original_surjective_iff D₀ raw₀ z m ρ₀ sf₀ θ₀ d₀ ds₀
+    b₀ lo hi ε δ C code₀ hr₀ T i a ha primal (colAt s₀) (frame s₀.1).symm.toLinearEquiv).mp measured
+  obtain ⟨_,_,_,hNative,_,_,_,_,_,_⟩ := term
+  exact NativeStress.completePacketOperator_onto names (frame p.1) _ _ hNative.1.2.1 (hs ▸ physical)
+
+#print axioms native_original_packet_onto_of_selected_core
 end Election
 
 section PhysicalReaders

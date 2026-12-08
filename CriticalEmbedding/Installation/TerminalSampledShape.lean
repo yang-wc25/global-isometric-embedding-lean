@@ -2028,10 +2028,57 @@ private theorem funded_room_old_frame_strength_smooth
 
 #print axioms funded_room_old_frame_strength_smooth
 
+include rawSmooth in
+private theorem funded_original_room_material (a : M) (hn : 100 ≤ n)
+    (hz : z.normalized (fundedTorusAxis n) ∈ separatedPublicNumbers hn)
+    (posCharge : 0 < charge) :
+    let i := rooms.chart a
+    let Ω := roomAt a
+    let K := coreAt a
+    let zeroTime := fun _ : M => (⟨0, by simp⟩ : Time)
+    let T0 := terminalFourierChartData (Th zeroTime) (pull i)
+    let base := terminalDebitChartData (Hdebit ε (fun _ => 1) 1 1 1) (pull i)
+    ∃ S0 : FourPartEntryMaterial T0 base,
+      S0.compact = K ∧ S0.openSet = Ω ∧ S0.initial = (fun _ => charge) := by
+  classical
+  intro i Ω K zeroTime T0 base
+  have target : Ω ⊆ (atlas.chart i).target := by
+    intro x hx
+    have hr := rooms.positive a
+    have hx' := rooms.supported a x (Metric.ball_subset_closedBall
+      (Metric.ball_subset_ball (show rooms.radius a / 4 ≤ rooms.radius a by linarith) hx))
+    exact U.patch_target i hx'.1
+  have sep := (electedInnerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code
+    seed χ weight weak fields (fun _ _ => 1) (fun _ => 1) 1 1 1
+    orderₚ B spray (materialRawDecode q) zeroTime hn hz).1
+  have row (k : Register n → ℤ) :
+      ContDiffOn ℝ ∞ (fun y => T0.physicalReading 1 y k) Ω :=
+    chart_reading_smooth («D» := «D») (seed := seed) (spray := spray)
+      (q := materialRawDecode q) (atlas := atlas) rawSmooth i k Ω target
+  let S0 : FourPartEntryMaterial T0 base := {
+    compact := K
+    openSet := Ω
+    initial := fun _ => charge
+    separated := ⟨sep.master, sep.masterOpp, sep.residual, sep.residualOpp⟩
+    isCompact := isCompact_closedBall _ _
+    isOpen := Metric.isOpen_ball
+    included := Metric.closedBall_subset_ball (by
+      change rooms.radius a / 8 < rooms.radius a / 4
+      linarith [rooms.positive a])
+    phases := fun j => row (baseRow T0 base j)
+    eventPhases := by
+      intro o
+      unfold materialEventPhase
+      exact row _
+    ceiling := fun _ => posCharge.le }
+  exact ⟨S0, rfl, rfl, rfl⟩
+
+#print axioms funded_original_room_material
+
 include hh in
-/-- The actual funded terminal waveform on one room, with one shape witness chosen
-before the material and every observation point. The material fields are transported
-along their given equalities, and the performed history keeps its actual final debit. -/
+/-- The actual funded terminal waveform on one room, with one shape witness and one
+original material chosen before every observation point. The material fields are
+transported along their equalities, and the history keeps its actual final debit. -/
 private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : Local) (j : ℕ)
     (order : j+1≤J) (L B₀ low : ℝ) (hL : 0<L) (hlow : 0<low)
     (column divided axes : ℝ≥0) (hist : HistoryPrices) (fees : FundedShapeCaps)
@@ -2044,7 +2091,7 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     (smoothEnd : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout)
     (rateO : α=(fun j => L*(width j:ℝ))) (rateP : αp=L*(pulseWidth:ℝ))
     (rateT : αt=L*(terminalWidth:ℝ)) (ratio : τ=(terminalWidth:ℝ)/(pulseWidth:ℝ))
-    (oneP : (pulseWidth:ℝ)≤1) :
+    (oneP : (pulseWidth:ℝ)≤1) (posCharge : 0 < charge) :
     let i := rooms.chart a
     let e := atlas.chart i
     let cd := innerData.inChart e
@@ -2079,8 +2126,8 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     let cost := fundedShapePrices fees hist j bCount qFrame B₀ low hlow column divided axes 2
     αt*(cost.firsts:ℝ) ≤ cost.elliptic/6 →
     ∃ H : ShapeInputs j K Ω (fun _=>charge) cost w (actualFrame a i w),
-      ∀ S0 : FourPartEntryMaterial T0 base,
-        S0.compact=K → S0.openSet=Ω → S0.initial=(fun _=>charge) →
+      ∃ S0 : FourPartEntryMaterial T0 base,
+        S0.compact=K ∧ S0.openSet=Ω ∧ S0.initial=(fun _=>charge) ∧
         let S := Endpoint.terminalMaterialWithBackground S0 bg rt
         ∀ y ∈ V, ∃ app : Endpoint.AppliedLastWaveform (Donor:=Fin bCount) (Copy:=Fin 2)
           T0 (bg.install base rt) S hist cost j qFrame (bCount+1) strength A 0 cap (pulseWidth:ℝ)
@@ -2113,8 +2160,12 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     a center start j cost regular H (cut_prefix_chart reads.after sub) (fun k => (axisPrice k).1)
   have carrierReg := CriticalEmbedding.Installation.TerminalSampledShape.native_terminal_carrier_frame_smooth
     H oldReg polar
-  refine ⟨H,?_⟩
-  intro S0 hK hO hI S
+  obtain ⟨S0,hK,hO,hI⟩ := funded_original_room_material
+    (seed:=seed) (χ:=χ) (fields:=fields) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (U:=U) (rooms:=rooms) (charge:=charge)
+    a hn hz posCharge
+  refine ⟨H,S0,hK,hO,hI,?_⟩
+  intro S
   have align {K' Ω' : Set Model} {init' : Ev → ℝ}
       (hk : K'=K) (ho : Ω'=Ω) (hc : init'=(fun _=>charge)) :
       ∃ h : ShapeInputs j K' Ω' init' cost w (actualFrame a i w), HEq h H := by
