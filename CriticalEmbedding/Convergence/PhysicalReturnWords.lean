@@ -306,8 +306,9 @@ private theorem actual_integer_word_source_support_of_zero
     change integerReturnPlace e Ω _ x = 0 ∧ integerReturnPlace e Ω _ x = 0
     rw [integerReturnPlace_apply,integerReturnPlace_apply]
     by_cases hit : x ∈ e.source ∧ e x ∈ Ω
-    · have atX : e x ∈ U := ⟨⟨⟨target hit.2,by simpa only [e.left_inv hit.1] using hx⟩,
-          by simpa only [R,Function.comp_apply,e.left_inv hit.1] using inside⟩,hit.2⟩
+    · have src : e.symm (e x) ∈ ob.source := (e.left_inv hit.1).symm ▸ hx
+      have live : ob (e.symm (e x)) ∈ O := by rw [e.left_inv hit.1]; exact inside
+      have atX : e x ∈ U := ⟨⟨⟨target hit.2,src⟩,live⟩,hit.2⟩
       simp only [if_pos hit,Finset.sum_apply]
       exact ⟨Finset.sum_eq_zero (fun d _ ↦ (localZero d (e x) atX).1),
         Finset.sum_eq_zero (fun d _ ↦ (localZero d (e x) atX).2)⟩
@@ -456,7 +457,7 @@ variable (p : PhysicalReturnWordPiece S q F e m φ «λ₀»)
 /-- The actual complex position is the parent formal character times the
 sum of this inverse's unmodulated envelopes on its native buffer. -/
 theorem position_germ (z : X) (hz : z ∈ p.domain) (c : Fin (criticalDim n)) :
-    let C := p.geometry.envelopes p.firstSource
+    let C : ℕ → (X → Y) × (X → Y) := fun d ↦ p.geometry.envelopes p.firstSource d
     (fun y ↦ (p.paid.mode.realField (e.symm y) c : ℂ)+Complex.I*(p.paid.mode.imagField (e.symm y) c : ℂ))
       =ᶠ[𝓝 z] (fun y ↦ materialIntegerPhase m φ «λ₀» y * integerComplexEnvelope
         (∑ j : Fin (p.depth+1), (C j.val).1) (∑ j : Fin (p.depth+1), (C j.val).2) c y) := by
@@ -507,7 +508,7 @@ theorem actualWordWeight_uses_source {N : ℕ} (F : M → Y) (e : Fin N → Open
     (he : ∀ i, e i ∈ maximalAtlas IM ∞ M) (m : Fin N → Label) (φ : Fin N → κ → X → ℝ)
     («λ₀» : Fin N → κ → ℝ) (p : ∀ i, PhysicalReturnWordPiece S q F (e i) (m i) (φ i) («λ₀» i))
     (mean : QuarticMeanField n M) (ob : OpenPartialHomeomorph M X) (hob : ob ∈ maximalAtlas IM ∞ M)
-    (obφ : κ → X → ℝ) (obλ : κ → ℝ) (O : Set X) (openO : IsOpen O) (inside : O ⊆ ob.target)
+    (obφ : κ → X → ℝ) («obλ» : κ → ℝ) (O : Set X) (openO : IsOpen O) (inside : O ⊆ ob.target)
     (source : Forcing) (mask : Fin N → X → ℂ)
     (inverse : ∀ i y, y ∈ (p i).domain → Injective ((p i).geometry.mixed y))
     (first : ∀ i y, y ∈ (p i).domain → (e i).symm y ∈ ob.source → ob ((e i).symm y) ∈ O → ∀ u v,
@@ -515,7 +516,7 @@ theorem actualWordWeight_uses_source {N : ℕ} (F : M → Y) (e : Fin N → Open
       integerReturnPrincipal (p i).geometry.quotient (p i).firstSource u v y = mask i y *
         foldedIntegerSource (source (fderiv ℝ R y u) (fderiv ℝ R y v) (R y)) (m i)) :
     let W := QuarticWeight.fromComponents (fun i ↦ (p i).geometry.width) mean (fun i ↦ (p i).paid.mode)
-    PhysicalReturnUsesSource (LiftedWeightCarriers.integer W m obφ obλ) ob O source := by
+    PhysicalReturnUsesSource (LiftedWeightCarriers.integer W m obφ «obλ») ob O source := by
   intro W z hz i active
   right
   obtain ⟨y,hy,u,v,present⟩ := actual_integer_word_source_support (p i).geometry (p i).firstSource (p i).depth
@@ -702,7 +703,7 @@ theorem quartic_actual_feedback_uses_source
     {N : ℕ} (F : M → Y) (e : Fin N → OpenPartialHomeomorph M X) (he : ∀ i, e i ∈ maximalAtlas IM ∞ M)
     (D : Fin N → IntegerWordGeometry S n q) (sameReference : ∀ i, (D i).reference = F ∘ ((e i).symm : X → M))
     (m : Fin N → Label) (φ : Fin N → κ → X → ℝ) («λ₀» : Fin N → κ → ℝ)
-    (obφ : κ → X → ℝ) (obλ : κ → ℝ) (mask : Fin N → X → ℝ) (Ω Z K : Fin N → Set X)
+    (obφ : κ → X → ℝ) («obλ» : κ → ℝ) (mask : Fin N → X → ℝ) (Ω Z K : Fin N → Set X)
     (openΩ : ∀ i, IsOpen (Ω i)) (target : ∀ i, Ω i ⊆ (e i).target)
     (guard : ∀ i y, y ∈ Ω i → Injective ((D i).mixed y)) (depth grade : Fin N → ℕ)
     (value velocity error : Fin N → ℝ) (mean : QuarticMeanField n M) :
@@ -716,7 +717,7 @@ theorem quartic_actual_feedback_uses_source
       (∑ d : Fin (depth i+1), ((D i).positions (T i) (carrier i) d.val).2),
     let W := QuarticWeight.fromComponents (fun i ↦ (D i).width) mean (fun i ↦ (packet i).mode)
     let source := fun u v y ↦ integerQuarticForcingTable ka kb kc ob u v y stage
-    PhysicalReturnUsesSource (LiftedWeightCarriers.integer W m obφ obλ) ob O source ∧
+    PhysicalReturnUsesSource (LiftedWeightCarriers.integer W m obφ «obλ») ob O source ∧
       ∀ i, ∃ piece : PhysicalReturnWordPiece S q F (e i) (m i) (φ i) («λ₀» i),
         piece.geometry = D i ∧ piece.firstSource = T i ∧ piece.paid.mode = (packet i).mode := by
   intro T carrier last packet W source

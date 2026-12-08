@@ -3739,6 +3739,52 @@ def OriginalSpatialSiteRoom.dividedGaussian (order:ℕ) :
     offsets:=G.offsets,radius:=G.radius,plan:=G.plan,shrink:=G.shrink,order:=G.order }
 
 
+/-- The two frequencies are evaluated on the same mark of the same divided
+Gaussian family. Both transition derivatives appear because the chart can
+move between the physical lattice site and the registered reference. -/
+theorem OriginalSpatialSiteRoom.divided_draw_frequency_difference
+    (order:ℕ) (j:Fin R.packet.count) (θ:R.packet.commonBody)
+    (v:{s:ℝ//0<s}) (J:ℕ) (first:1≤J) (rate value fee:ℝ)
+    (values:R.packet.PolynomialGaussianBounds r rate value)
+    (K:Set Model) (compact:IsCompact K) (conv:Convex ℝ K) (insideK:K⊆R.active)
+    (paid:R.packet.JointCoefficientPrice J v K fee) (d:ℝ)
+    {c z:Model} (hc:c∈K) (hz:z∈K) (C Z:Model→L[ℝ]Model) :
+    let G:=R.dividedGaussian part₀ regular cc inside order
+    let atSite:=((G.menu j).mark θ (d,c)).frequency
+    let atRef:=((G.menu j).mark θ (d,z)).frequency
+    ‖atSite.comp C-atRef.comp Z‖≤
+      ((fee/(v:ℝ))*_root_.dist c z)*‖C‖+value*‖C-Z‖ := by
+  intro G atSite atRef
+  let P:=R.packet
+  let bare:=fun x:Model=>(P.original j).frequency
+    (x,(P.original j).offset x+P.samplingRadius • (P.key j θ).val)
+  have eqn(x:Model)(hx:x∈K):((G.menu j).mark θ (d,x)).frequency=bare x:=by
+    change R.ground.gate x • bare x=bare x
+    rw [(R.ground.plateau x (subset_closure (insideK hx))).eq_of_nhds,one_smul]
+  have variation:=P.fixed_sheet_frequency_variation j R.compact v J first fee K compact conv
+    (insideK.trans R.subset) paid (P.key j θ) z c hz hc
+  have diff:‖atSite-atRef‖≤(fee/(v:ℝ))*_root_.dist c z:=by
+    dsimp only [atSite,atRef]
+    rw [eqn c hc,eqn z hz,dist_eq_norm]
+    exact variation
+  have full:=(R.gaussian_mark_bounds part₀ regular cc inside order rate value values j θ
+    ⟨z,insideK hz⟩ d).2
+  have bound:‖atRef‖≤value:=(le_max_left _ _).trans full
+  have algebra:atSite.comp C-atRef.comp Z=(atSite-atRef).comp C+atRef.comp (C-Z):=by
+    ext x
+    simp only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.add_apply,
+      ContinuousLinearMap.comp_apply,map_sub]
+    abel
+  rw [algebra]
+  exact (norm_add_le _ _).trans (add_le_add
+    ((ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_right diff (norm_nonneg _)))
+    ((ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul_of_nonneg_right bound (norm_nonneg _))))
+
+#print axioms OriginalSpatialSiteRoom.divided_draw_frequency_difference
+
+
 /-- The divided-normal equation uses the same source columns as the
 purchased joint Haar template. In particular a repeated numerical
 column retains its own original label and product-law projection. -/
@@ -26325,6 +26371,59 @@ def ReachedGaussianPartition.radialSiteMomentAtoms
   change ((radialMomentHaar arity) univ).toReal=(((Eᵣ.gaussian Rᵣ order i).law₀) univ).toReal
   rw [←same.map_eq,Measure.map_apply same.measurable MeasurableSet.univ,Set.preimage_univ]
 
+/-- The finite register of a chosen band embeds into the very product on
+which the two-mesh tests were made. The Gaussian menu and the physical
+letter read exactly the corrected node in that product. -/
+theorem ReachedGaussianPartition.radial_grid_register_keys
+    (order:ℕ) (step:Fin 2→{u:ℝ//0<u}) (band:Fin 2)
+    (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count→ℕ)
+    (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1)
+    {degree slots:ℕ} (d:ℝ)
+    (packets:∀t:Fin 2,∀p:Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t),
+      RadialFixedMomentPacket (arity p.1) degree slots) :
+    let index:=fun (i:↥Eᵣ.labels)=>(Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i (step band))).symm
+    let atoms:=fun i l=>Eᵣ.radialSiteMomentAtoms Rᵣ order i (arity i) (selected i)
+      (packets band ⟨i,index i l⟩)
+    let layout:=Σp:(Σi:↥Eᵣ.labels,Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step band)))),
+      Fin 1×Fin slots
+    let key:=fun ℓ:Fin (Fintype.card layout)=>
+      let e:layout:=(Fintype.equivFin layout).symm ℓ
+      (⟨band,e.1.1,(index e.1.1 e.1.2,e.2.2)⟩:
+        Σt:Fin 2,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots)
+    Function.Injective key ∧ ∀ℓ:Fin (Fintype.card layout),
+      let e:layout:=(Fintype.equivFin layout).symm ℓ
+      let i:=e.1.1
+      let k:=key ℓ
+      let node:radialMomentBody (arity i):=(packets band ⟨i,index i e.1.2⟩).rule.node k.2.2.2
+      let P:=(Rᵣ i.val).packet
+      let θ:=radialMomentCommonRead P.sheet P.arity (arity i) (selected i) node
+      let c:=physicalLatticeSite (step band:ℝ) (index i e.1.2).2.val
+      Eᵣ.chargedGridPhaseData Rᵣ order (step band) d atoms ℓ=
+        (owner i.val,c,(((Eᵣ.gaussian Rᵣ order i).menu (index i e.1.2).1).mark θ (d,c)).frequency) ∧
+      (atoms i e.1.2).weight k.2.2.2=
+        (radialMomentHaar (arity i)).real univ*(packets band ⟨i,index i e.1.2⟩).rule.weight k.2.2.2 := by
+  classical
+  intro index atoms layout key
+  constructor
+  · let decode: (Σt:Fin 2,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots) →
+        Option (Fin (Fintype.card layout)) := fun ⟨t,i,p,j⟩=>by
+      by_cases eq:t=band
+      · subst t
+        exact some (Fintype.equivFin layout ⟨⟨i,Fintype.equivFin _ p⟩,0,j⟩)
+      · exact none
+    have recover (l:Fin (Fintype.card layout)):decode (key l)=some l:=by
+      obtain ⟨⟨⟨i,k⟩,z,a⟩,rfl⟩:=(Fintype.equivFin layout).surjective l
+      have hz:z=0:=Subsingleton.elim _ _
+      subst z
+      simp [decode,key,index]
+    intro l m same
+    exact Option.some.inj ((recover l).symm.trans ((congrArg decode same).trans (recover m)))
+  · intro ℓ e i k node P θ c
+    exact ⟨rfl,rfl⟩
+
+#print axioms ReachedGaussianPartition.radial_grid_register_keys
+
+
 /-- Every observation chart reads the same corrected radial rule at each site.
 The original overlap and Gaussian lattice mass pay for the finite spatial sums. -/
 theorem ReachedGaussianPartition.radial_site_moment_observer_error
@@ -29340,6 +29439,189 @@ theorem material_grid_det_from_registered_reference
   exact (not_lt_of_ge (gap.trans compare)) wrong
 
 #print axioms material_grid_det_from_registered_reference
+
+/-- Move a determinant inside the purchased material chart and then read it at
+the grid center in the actual transported frame. The middle frame is constructed
+from the two surjective rows of the same normal chart. -/
+theorem purchased_grid_det_from_owner_reference
+    {H : Type} {F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    (tensor : H ≃ₗ[ℝ] SymmetricSquare Model) (dual : Module.Basis Idx ℝ (StrongDual ℝ Model))
+    (basis : Module.Basis Idx ℝ F) (atlasBound cap : ℝ) :
+    ∃ chartFee : ℝ, 1 ≤ chartFee ∧ ∃ rowFee : ℝ, 1 ≤ rowFee ∧
+    ∀ (map₀ : M → Target), ContMDiff IM 𝓘(ℝ,Target) ∞ map₀ →
+      ∀ (ob own : OpenPartialHomeomorph M Model), ob ∈ IsManifold.maximalAtlas IM ∞ M →
+        own ∈ IsManifold.maximalAtlas IM ∞ M → ∀ (h : ℕ) (σ : ℝ) (N : NormalMeanChart H h map₀ own σ),
+        N.stress = tensor → ∀ (met : H ≃L[ℝ] StrongDual ℝ H) (J : ℕ) (room : Set Model)
+          (t R K : ℝ), 0 < t → PurchasedNormalRowBounds N met J room t R K →
+        ∀ (v : Model) (rad : ℝ), Metric.closedBall v rad ⊆ room → Metric.closedBall v rad ⊆ N.domain →
+        ∀ y ∈ Metric.closedBall v rad, ∀ z ∈ ob.target, ob.symm z ∈ own.source →
+        let back : Model → Model := (own : M → Model) ∘ (ob.symm : Model → M)
+        let inv : Model → Model := (ob : M → Model) ∘ (own.symm : Model → M)
+        let row := physicalMaterialShapeRow tensor σ (map₀ ∘ (ob.symm : Model → M)) (N.frame ∘ back)
+          (fun _ : Model ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) z
+        back z ∈ Metric.closedBall v rad → ‖fderiv ℝ back z‖ ≤ atlasBound →
+          ‖fderiv ℝ inv (back z)‖ ≤ atlasBound →
+        let motion := K*(R*‖back z-y‖)
+        motion ≤ 1 → ∀ (oldBasis : (N.row y).ker ≃ₗᵢ[ℝ] F) (gridBasis : row.ker ≃ₗᵢ[ℝ] F)
+          (ξ η : StrongDual ℝ Model), ‖ξ‖ ≤ cap → ‖η‖ ≤ cap → ∀ Δ : ℝ,
+        rowFee*(chartFee*(2*Δ) + motion + ‖ξ-η‖) ≤
+          |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis ξ).det| →
+        2*Δ ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis (η.comp (fderiv ℝ back z))).det| := by
+  obtain ⟨A,hA,chart⟩ := material_registered_kernel_det_price tensor tensor dual basis atlasBound
+  obtain ⟨B,hB,lip⟩ := material_pencil_det_lipschitz tensor dual basis cap
+  obtain ⟨V,_,coord⟩ := material_registered_basis_det_price basis 2
+  obtain ⟨_,_,same⟩ := measured_row_in_observer_chart (M:=M) tensor atlasBound
+  let fee := max B V
+  have feePositive : 0 < fee := zero_lt_one.trans_le (hB.trans (le_max_left _ _))
+  refine ⟨A,hA,fee,hB.trans (le_max_left _ _),?_⟩
+  intro map₀ sm ob own hOb hOwn h σ N ht met J room t R K positive prices v rad within inside
+    y hy z hz source back inv row hz' forward backward motion small oldBasis gridBasis ξ η hξ hη Δ gap
+  let atY := N.row y
+  let atZ := N.row (back z)
+  let middle : atZ.ker ≃ₗᵢ[ℝ] F := (physicalKernelEuclideanRead atZ (N.onto _ (inside hz'))).trans
+    ((physicalKernelEuclideanRead atY (N.onto _ (inside hy))).symm.trans oldBasis)
+  have rows := prices.unweighted_first positive within
+  have derivative (b : Model) (hb : b ∈ Metric.closedBall v rad) : ‖fderiv ℝ N.row b‖ ≤ R := by
+    simpa only [one_pow,one_mul,norm_iteratedFDeriv_one] using rows.2 1 le_rfl b hb
+  have drift := (convex_closedBall v rad).norm_image_sub_le_of_norm_fderiv_le
+    (fun b hb ↦ (N.rowSmooth.contDiffAt (N.openDomain.mem_nhds (inside hb))).differentiableAt (by simp))
+    derivative hy hz'
+  let sec := metricRowRightInverse met atZ
+  obtain ⟨right,sectionBound⟩ := prices.section_at (within hz')
+  have hK : 0 ≤ K := (norm_nonneg sec).trans sectionBound
+  have move : ‖sec‖*‖atZ-atY‖ ≤ motion := mul_le_mul sectionBound drift (norm_nonneg _) hK
+  have owner := material_pencil_det_at_two_rows tensor dual basis cap B V hB lip coord
+    atY atZ sec right oldBasis middle ξ η hξ hη (move.trans small)
+  have common := (same map₀ sm ob own hOb hOwn σ N ht z hz source (inside hz')).1
+  have cancel := material_chart_jacobian_right_inverse ob own hOb hOwn z hz source
+  have stress := measured_stress_chart_right_inverse tensor tensor _ _ cancel
+  have transfer (Q : H) (hQ : Q ∈ atZ.ker) :
+      meanObserverStressMap tensor tensor (fderiv ℝ inv (back z)) Q ∈ row.ker := by
+    change row _ = 0
+    rw [common,ContinuousLinearMap.comp_apply,stress]
+    exact hQ
+  have measured := chart (fderiv ℝ back z) (fderiv ℝ inv (back z)) cancel forward backward
+    atZ.ker row.ker middle gridBasis transfer η
+  have identified : |(materialGridCenterMatrix tensor dual basis atZ middle η).det| ≤
+      A*|(materialGridCenterMatrix tensor dual basis row gridBasis (η.comp (fderiv ℝ back z))).det| := by
+    simpa only [materialGridCenterMatrix_registered] using measured
+  by_contra! fails
+  have first := lt_of_le_of_lt identified (mul_lt_mul_of_pos_left fails (zero_lt_one.trans_le hA))
+  have strict : |(materialGridCenterMatrix tensor dual basis atZ middle η).det| +
+      ‖sec‖*‖atZ-atY‖ + ‖ξ-η‖ < A*(2*Δ) + motion + ‖ξ-η‖ := by
+    linarith only [first,move]
+  exact (not_lt_of_ge (gap.trans owner)) (mul_lt_mul_of_pos_left strict feePositive)
+
+#print axioms purchased_grid_det_from_owner_reference
+
+/-- The center recorded by this source register is the original lattice point
+in its selected compact room, independently of the angle at that site. -/
+theorem ReachedGaussianPartition.charged_grid_phase_center_mem (order : ℕ) (step : {s:ℝ//0<s}) (d : ℝ)
+    (atoms : ∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀) :
+    let Layout := Σq:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),
+      Fin 1 × Fin (atoms q.1 q.2).count
+    ∀ a:Fin (Fintype.card Layout),
+      let i:=E₀.chargedGridRoom R order step atoms a
+      (E₀.chargedGridPhaseData R order step d atoms a).2.1 ∈
+        Metric.closedBall (R i.val).center (E₀.width i.val) := by
+  classical
+  intro Layout a i
+  let key := (Fintype.equivFin Layout).symm a
+  let label := key.1.2
+  let pick := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm label
+  exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp pick.2.property
+
+#print axioms ReachedGaussianPartition.charged_grid_phase_center_mem
+
+/-- At an occupied cell, use the original lattice center of a selected
+letter as its fixed material reference. Its compact cutoff and the palette
+diameter pay the full movement to the actual physical cell center. -/
+theorem ReachedGaussianPartition.charged_grid_det_from_first_center [DecidableEq L]
+    {F₁ Idx:Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] [FiniteDimensional ℝ F₁]
+    [Fintype Idx] [DecidableEq Idx]
+    (dual:Module.Basis Idx ℝ (StrongDual ℝ Model)) (basis:Module.Basis Idx ℝ F₁) (cap:ℝ) :
+    ∃ chartFee:ℝ, 1≤chartFee ∧ ∃ rowFee:ℝ, 1≤rowFee ∧
+    ∀ {U:MixedPhysicalWeight (ℕ⊕ℕ) n M} (ph:(ℕ⊕ℕ)→M→ℝ) (wv:(ℕ⊕ℕ)→ℝ)
+      (cover:MixedPrimaryCover (site.withMaterialPhases ph wv) U) (src:Fin U.weight.count→FixedGaussianMaterial site)
+      (geometry:Fin U.weight.count→L×Model×StrongDual ℝ Model) (room:Fin U.weight.count→↥E₀.labels),
+      E₀.ChargedBufferedLayout R cover src geometry room →
+    ∀ (w:{s:ℝ//0<s}), E₀.PhysicalBumps R w → (∀i:↥E₀.labels,8*(w:ℝ)≤E₀.width i.val) →
+    ∀ (δ A:ℝ), 1≤A → ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A →
+      (∀o:L,tsupport (site.atlas.part o)⊆site.window o) →
+    ∀ (origins:L→Model) (b:{s:ℝ//0<s}) (o:L) (idx:Fin n→ℤ),
+      let diameter:=(2*(n+1:ℝ))*(b:ℝ)
+      (site.scale:ℝ)*diameter≤δ → A*diameter≤4*(w:ℝ) →
+    ∀ (a:Fin U.weight.count), (∃z∈nativeGridPaletteWindow site origins b o idx,
+      (site.chart o).symm z∈(site.chart (cover.source a)).symm '' cover.body a) →
+      (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
+      2*materialGridRadius n b≤site.atlas.radius →
+      let i:=room a
+      let own:=site.chart (owner i.val)
+      let obs:=site.chart o
+      let back:Model→Model:=(own:M→Model) ∘ (obs.symm:Model→M)
+      let N:=(R i.val).normal
+      let y:=(src a).center
+      let z:=nativeGridCenter (origins o) b idx
+      let row:=physicalMaterialShapeRow tensor site.slope (site.G ∘ (obs.symm:Model→M)) (N.frame ∘ back)
+        (fun _ : Model ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)) z
+      y∈Metric.closedBall (R i.val).center (E₀.width i.val) →
+    ∀ (cut t R₀ K:ℝ) (J:ℕ), cover.body a⊆Metric.closedBall y cut → 0<t →
+      PurchasedNormalRowBounds N metric J (R i.val).packet.window t R₀ K →
+      let motion:=K*(R₀*(A*diameter+cut))
+      motion≤1 → ∀ (oldBasis:(N.row y).ker ≃ₗᵢ[ℝ] F₁) (gridBasis:row.ker ≃ₗᵢ[ℝ] F₁)
+        (ξ η:StrongDual ℝ Model), ‖ξ‖≤cap → ‖η‖≤cap → ∀ Δ:ℝ,
+      rowFee*(chartFee*(2*Δ)+motion+‖ξ-η‖) ≤
+        |(materialGridCenterMatrix tensor dual basis (N.row y) oldBasis ξ).det| →
+      2*Δ ≤ |(materialGridCenterMatrix tensor dual basis row gridBasis (η.comp (fderiv ℝ back z))).det| := by
+  let windows:MixedPriceGeometry site.atlas:=⟨site.window,site.closed,site.inside⟩
+  obtain ⟨A₀,_,transitions⟩:=measured_grid_transition_jets site.atlas windows 0
+  obtain ⟨U₀,hU,V₀,hV,transfer⟩:=purchased_grid_det_from_owner_reference (M:=M) tensor dual basis A₀ cap
+  refine ⟨U₀,hU,V₀,hV,?_⟩
+  intro U ph wv cover src geometry room layout w bumps wide δ A hA compare carried origins b o idx diameter
+    collar mesh a hit occupied seen i own obs back N y z row start cut t R₀ K J body ht prices motion small
+    oldBasis gridBasis ξ η cap₁ cap₂ Δ gap
+  have resident:z∈Metric.closedBall z (materialGridRadius n b):=Metric.mem_closedBall_self (materialGridRadius_pos n b).le
+  obtain ⟨source,srcBody,_⟩:=E₀.charged_buffered_closed_ball_letter R ph wv cover src geometry room layout
+    w bumps wide δ A hA compare carried origins b o idx collar mesh a hit occupied seen z resident
+  obtain ⟨sourceEq,bodyEq,_⟩:=layout.2 a
+  have inChart:obs.symm z∈own.source:=by simpa only [FixedGaussianMaterial.chart,sourceEq,own,i] using source
+  have finish:back z∈Metric.closedBall (R i.val).center (E₀.width i.val):=by
+    simpa only [bodyEq,FixedGaussianMaterial.chart,sourceEq,back,own,i,Function.comp_apply] using srcBody
+  let interior:=(R i.val).packet.window
+  have roomIn:Metric.closedBall (R i.val).center (E₀.width i.val)⊆interior:=fun q hq ↦
+    (R i.val).subset (((E₀.buffer i.val).2 hq).1)
+  have domain:interior⊆N.domain:=(R i.val).packet.inDomain
+  have distance:=E₀.charged_buffered_closed_ball_lattice_distance R ph wv cover src geometry room layout
+    w bumps wide δ A hA compare carried origins b o idx collar mesh a hit occupied seen z resident cut body
+  have bounded:‖back z-y‖≤A*diameter+cut:=by
+    simpa only [FixedGaussianMaterial.chart,sourceEq,back,own,i,y,dist_eq_norm,Function.comp_apply] using distance
+  have visit:obs.symm z∈site.window (owner i.val):=by
+    have temp:= (interior_subset ((R i.val).source (subset_closure (((E₀.buffer i.val).2 finish).1)))).2
+    simpa only [back,own,Function.comp_apply,own.left_inv inChart] using temp
+  have visible:z∈site.obs o:=physicalGrid_closedBall_observed site origins b o idx occupied seen resident
+  have target:z∈obs.target:=nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ visible
+  have trans:=transitions site.center site.scale site.smallScale o (owner i.val) z visible target visit
+  have forward:‖fderiv ℝ back z‖≤A₀:=by
+    simpa only [norm_iteratedFDeriv_one,pow_one] using trans.1 1 le_rfl (by decide)
+  have smooth:ContMDiff IM 𝓘(ℝ,Target) ∞ site.G:=
+    (show ContDiff ℝ ∞ (fun u:Target=>(site.scale:ℝ)⁻¹ • u) from contDiff_id.const_smul _).contMDiff.comp site.smooth
+  let Nd:=E₀.collarEquation R i
+  have lower:0≤R₀:=(prices.unweighted_first ht roomIn).1
+  have kNN:0≤K:=(norm_nonneg _).trans (prices.section_at (roomIn finish)).2
+  have move:K*(R₀*‖back z-y‖)≤motion:=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left bounded lower) kNN
+  have read:=transfer site.G smooth obs own (original_mixed_chart_maximal (site:=site) o)
+    (original_mixed_chart_maximal (site:=site) (owner i.val)) h site.slope Nd (R i.val).tensor_eq metric
+    J _ t R₀ K ht prices (R i.val).center (E₀.width i.val) roomIn (roomIn.trans domain)
+    y start z target inChart finish forward trans.2 (move.trans small) oldBasis gridBasis ξ η cap₁ cap₂ Δ
+  apply read
+  exact (mul_le_mul_of_nonneg_left (add_le_add_right (add_le_add_left move _) _) (zero_le_one.trans hV)).trans gap
+
+#print axioms ReachedGaussianPartition.charged_grid_det_from_first_center
+
 
 #print axioms native_registered_mixed_sheet_price
 #print axioms mixed_radial_sublevel_power
@@ -32508,6 +32790,46 @@ def OriginalTerminalTemplates.Address.directionAt {i:«ι»} {side:Bool} (a:book
   let cell:=T.cell a.center
   (T.source a.center.val).chart (1,cell.angle (rawAt,cell.sectionPoint rawAt+radius • u))
 
+/-- Reindex the actual radial sheet into the live cell that controls the
+complete material row on the entire selected window. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
+    {i:«ι»} {x:M} (hx:x∈(extChartAt IM (chart i)).source) (stamp:HeldChartMark Model (n/20))
+    (kernel:Set (Old x)) (frames:(a:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm a)
+    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ} {N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁}
+    {y:Model} {radius:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N₁ y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P radius)
+    (registered:menu.RegisteredRawWindow anchors hx stamp kernel frames) (j:Fin P.count) :
+    let l:anchors.Label i true:=(menu.index j).val
+    let fz:=anchors.frozen l
+    ∃ observer:l.1.val.core ×ˢ orthogonalOutputActions RegisteredOutput,
+      ∃ member:observer∈(anchors.family i true l.1).window l.2,
+      let live:=anchors.matched l observer member
+      let K:=bodies i (live.haarSheet (registry:=book)) (live.haarArity (registry:=book))
+      let μ:=laws i (live.haarSheet (registry:=book)) (live.haarArity (registry:=book))
+      ∃ read:nativeRadialBody (bodies i (P.sheet j) (P.arity j))≃ᵐnativeRadialBody K,
+        MeasurePreserving read
+          (compactMaterialHaar (nativeRadialBody (bodies i (P.sheet j) (P.arity j)))
+            (nativeRadialLaw (laws i (P.sheet j) (P.arity j))))
+          (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)) ∧
+        ∀z∈P.window,let rawAt:=frozen_mean_jet N₁ (fz.mark,fz.action) z
+          Surjective rawAt.2.1 ∧ _root_.dist rawAt ((live.mark,live.action),live.nominalJetPair book)<r ∧
+          ∀t,let draw:=nativeRadialSourceSplit _ (read t).val
+            draw.2=(nativeRadialSourceSplit _ t.val).2 ∧
+            live.directionAt (book:=book) rawAt P.samplingRadius draw.1=
+              fz.directionAt (book:=book) rawAt P.samplingRadius
+                (menu.sourceAngle anchors hx stamp kernel frames j (nativeRadialAngularKey _ t).val) := by
+  intro l fz
+  obtain ⟨observer,member,close⟩:=registered j
+  obtain ⟨read,law,split⟩:=menu.radial_source_angle anchors hx stamp kernel frames j
+  refine ⟨observer,member,read,law,?_⟩
+  intro z hz rawAt
+  refine ⟨N₁.onto z (P.inDomain hz),close z hz,?_⟩
+  intro t draw
+  exact ⟨congrArg Prod.snd (split t),congrArg (fz.directionAt (book:=book) rawAt P.samplingRadius)
+    (congrArg Prod.fst (split t))⟩
+
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
+
 private theorem registered_address_membership {i:«ι»} {side:Bool} (a:book.Address i side)
     (rawAt:RegisteredJet) (close:_root_.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r) :
     let T:=book.template i side a.room
@@ -35264,12 +35586,14 @@ belong to this elected radial room, including after the spatial partition. -/
 def OriginalRadialRoomTrace
     {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
     (R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
-      (nativeRadialBodies (bodies i)) a xm) : Prop :=
+      (nativeRadialBodies (bodies i)) a xm) (keepRegistration : Bool := false) : Prop :=
   ∃y:Model,∃N:NormalMeanChart Vg qFrame site.reference (site.chart i) site.σ,
   ∃P:MaterialHaarRoom (laws i) (bodies i) N y,∃hx:xm∈(extChartAt IM (chart i)).source,
   ∃stamp kernel frame,∃menu:anchors.HaarMenu hx stamp kernel frame P a,
-    Nonempty (menu.WindowReceipt anchors hx stamp kernel frame
-      ((integerFeedbackStressRead j₀) ∘ chartTensorField (site.chart i) site.demand.val)) ∧
+    MaterialEstimateWithRows keepRegistration
+      (Nonempty (menu.WindowReceipt anchors hx stamp kernel frame
+        ((integerFeedbackStressRead j₀) ∘ chartTensorField (site.chart i) site.demand.val)))
+      (menu.RegisteredRawWindow anchors hx stamp kernel frame) ∧
     ∃labels:Fin P.count≃Fin R.packet.count,
       R.center=y ∧ R.normal=N ∧ P.RadialGaussianReadings R.packet labels ∧ R.packet.window=P.window ∧
       (∀j,R.packet.arity (labels j)=P.arity j+1 ∧ R.packet.sheet (labels j)=P.sheet j) ∧
@@ -35305,6 +35629,81 @@ def OriginalRadialRoomTrace
               let target := α • old.frequency (zref,old.offset zref+P.samplingRadius • key.val)
               ‖mark.frequency.comp transition-target.comp transition‖≤
                 (1+P.samplingRadius)*((fee/(v:ℝ))*_root_.dist z.val zref)*‖transition‖
+
+theorem OriginalRadialRoomTrace.to_unregistered
+    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
+    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
+      (nativeRadialBodies (bodies i)) a xm} {keepRegistration:Bool}
+    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRegistration) :
+    OriginalRadialRoomTrace (δ₁:=δ₁) anchors R := by
+  obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,fields⟩:=trace
+  refine ⟨y,N,P,hx,stamp,kernel,frame,menu,?_,fields⟩
+  cases keepRegistration
+  · exact receipt
+  · exact receipt.1
+
+/-- The frequency tested at the reference is the chart frequency of the
+original elected cell. The radial scalar, angular coordinate and original
+sheet measure all come from the same draw used by the Gaussian position. -/
+theorem OriginalRadialRoomTrace.address_frequency_at_reference
+    {keepRegistration : Bool := false}
+    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
+    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
+      (nativeRadialBodies (bodies i)) a xm}
+    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRegistration) :
+    ∃y:Model,∃N:NormalMeanChart Vg qFrame site.reference (site.chart i) site.σ,
+    ∃P:MaterialHaarRoom (laws i) (bodies i) N y,∃hx:xm∈(extChartAt IM (chart i)).source,
+    ∃stamp kernel frame,∃menu:anchors.HaarMenu hx stamp kernel frame P a,
+      ∃labels:Fin P.count≃Fin R.packet.count,
+      MaterialEstimateWithRows keepRegistration (R.normal=N)
+        (menu.RegisteredRawWindow anchors hx stamp kernel frame) ∧ R.packet.window=P.window ∧
+      ∀j:Fin P.count,∃read:nativeRadialBody (bodies i (P.sheet j) (P.arity j))≃ᵐ
+            nativeRadialBodies (bodies i) (R.packet.sheet (labels j)) (R.packet.arity (labels j)),
+        MeasurePreserving read
+          (compactMaterialHaar (nativeRadialBody (bodies i (P.sheet j) (P.arity j)))
+            (nativeRadialLaw (laws i (P.sheet j) (P.arity j)))) (R.packet.sheetLaw (labels j)) ∧
+        ∀part reg cc supplied order (θ:R.packet.commonBody) (d:ℝ),
+          let G:=R.dividedGaussian part reg cc supplied order
+          let fz:=anchors.frozen (menu.index j).val
+          let raw:=fun z=>frozen_mean_jet N (fz.mark,fz.action) z
+          let draw:=read.symm (R.packet.key (labels j) θ)
+          let u:=menu.sourceAngle anchors hx stamp kernel frame j (nativeRadialAngularKey _ draw).val
+          let α:=1+P.samplingRadius*((nativeRadialSourceSplit _ draw.val).2+1/2)
+          let target:=fun z:Model=>α • fz.directionAt (book:=book) (raw z) P.samplingRadius u
+          (∀z∈R.active,((G.menu (labels j)).mark θ (d,z)).frequency=target z) ∧
+          ∀(K:Set Model),IsCompact K→Convex ℝ K→K⊆R.active→
+          ∀(v:{s:ℝ//0<s}) (J:ℕ),1≤J→∀rate value fee:ℝ,
+            R.packet.PolynomialGaussianBounds a rate value→R.packet.JointCoefficientPrice J v K fee→
+          ∀c∈K,∀z∈K,∀C Z:Model→L[ℝ]Model,
+            ‖((G.menu (labels j)).mark θ (d,c)).frequency.comp C-(target z).comp Z‖≤
+              (fee/(v:ℝ)*_root_.dist c z)*‖C‖+value*‖C-Z‖ := by
+  obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,labels,_,normal,_,window,_,_,fields⟩:=trace
+  refine ⟨y,N,P,hx,stamp,kernel,frame,menu,labels,?_,window,?_⟩
+  · cases keepRegistration
+    · exact normal
+    · exact ⟨normal,receipt.2⟩
+  intro j
+  obtain ⟨read,law,_,_,appears⟩:=fields j
+  refine ⟨read,law,?_⟩
+  intro part reg cc supplied order θ d G fz raw draw u α target
+  have mark(z:Model)(hz:z∈R.active):((G.menu (labels j)).mark θ (d,z)).frequency=target z:=by
+    have hzMet:N.metric z=met:=by rw [←normal,R.metric_eq]
+    have physical:=(appears part reg cc supplied order ⟨z,hz⟩ θ d).1
+    have tuple:=menu.sheet_gaussian_at_shift anchors hx stamp kernel frame j z hzMet P.samplingRadius
+      (nativeRadialAngularKey _ draw).val d
+    have frequency:(P.original j).frequency
+        (z,(P.original j).offset z+P.samplingRadius • (nativeRadialAngularKey _ draw).val)=
+        fz.directionAt (book:=book) (raw z) P.samplingRadius u:=by
+      simpa only [MaterialHaarRoom.sheetPolynomial,one_smul] using congrArg Prod.fst tuple
+    exact physical.trans (congrArg (fun ξ:StrongDual ℝ Model=>α • ξ) frequency)
+  refine ⟨mark,?_⟩
+  intro K compact convex subset v J first rate value fee values prices c hc z hz C Z
+  rw [←mark z (subset hz)]
+  exact R.divided_draw_frequency_difference part reg cc supplied order (labels j) θ
+    v J first rate value fee values K compact convex subset prices d hc hz C Z
+
+#print axioms OriginalRadialRoomTrace.address_frequency_at_reference
+
 
 /-- Read the angular dimensions of this elected radial room and use its original layout
 to produce moment strata on the augmented coordinates. -/
@@ -35385,7 +35784,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
         (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
           ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
         (∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
-        (∀xm:M,MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors (R xm))
+        (∀xm:M,MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors (R xm) keepRows)
           (PurchasedNormalRowBounds (R xm).normal met J (R xm).packet.window t (rowCost stage) (inverseCost stage))) ∧
         ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
         (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
@@ -36412,7 +36811,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
         ((compactMaterialHaar R.packet.commonBody R.packet.commonHaar).real univ≤anchors.productMassFee ∧
           ∀j,(R.packet.density j:ℝ)≤anchors.productMassFee) ∧
         R.packet.PhysicalMeanPrice f site (own xm) J nativeWidth scalar (unit stage:ℝ) true ∧
-        MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors R)
+        MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRows)
           (PurchasedNormalRowBounds R.normal met J R.packet.window t (rowCost stage) (inverseCost stage)) := by
     let a:=slot xm
     let i:=own xm
@@ -36486,14 +36885,16 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
       exact (massEq.2 a).le.trans (originalMass.2 a)
     · exact meanAt _ f _ _ _ _ true (plan geometry slopePos slopeOne par.β par.beta_pos.le par.fine_width phase wave)
     · refine radial_estimate_keep_rows keepRows ?_ ?_
-      · refine ⟨y xm,N,P,hx xm,_,_,_,menu,receipt,labels,center,sameN,same,win,layout,?_,fieldsAt⟩
+      · have registered : MaterialEstimateWithRows keepRows _ (menu.RegisteredRawWindow anchors (hx xm) _ _ _) :=
+          radial_estimate_keep_rows keepRows receipt (fun kept=>(radial_rows_at_purchase rawPrices kept).2)
+        refine ⟨y xm,N,P,hx xm,_,_,_,menu,registered,labels,center,sameN,same,win,layout,?_,fieldsAt⟩
         intro degree m₀ price coord pos paid coordOne cf cb insideBody
         exact same.frozen_angular_jets win sameRadius _ cap pos
           ((responses degree m₀ price coord paid coordOne cf cb insideBody).2)
           (radial_gaussian_joint_price_before_rooms n (degree+1+m₀) r price).choose_spec.2
       · intro kept
         rw [sameN,win,←equals]
-        exact radial_rows_at_purchase rawPrices kept
+        exact (radial_rows_at_purchase rawPrices kept).1
   let R:=fun x:M=>(individual x).choose
   have facts (x:M):=(individual x).choose_spec
   have radii (x:M):=(facts x).1

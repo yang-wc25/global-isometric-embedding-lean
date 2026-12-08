@@ -68,13 +68,16 @@ theorem exists_compact_oldOperatorMaterials {H : Type*} [Fintype H] (J : ℕ)
       (∀ i, EqOn (fun x ↦ f.frame x (EuclideanSpace.single i (1 : ℝ))) (fun x ↦ basis (src i) i (c+(s : ℝ) • x)) O) →
       (∀ i, f.kind i = .ordinary → EqOn (f.cutoff i) (fun x ↦ cutoff (src i) i (c+(s : ℝ) • x)) O) →
       TerminalOldOperatorMaterials J O Z f (fun _ ↦ B) (fun _ ↦ C) := by
-  have price {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (g : H → Fin q → X → V)
+  have price {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (g : H → Fin q → X → V)
       (smooth : ∀ a i, ContDiffOn ℝ ∞ (g a i) (U a)) :
       ∃ P : ℝ≥0, ∀ a i j, j ≤ J → ∀ x ∈ K a, ‖iteratedFDeriv ℝ j (g a i) x‖ ≤ P := by
     obtain ⟨P,hP,cost⟩ := exists_compact_coefficient_jet_price (fun t : H × Fin q ↦ K t.1)
       (fun t ↦ compact t.1) (fun t ↦ g t.1 t.2) (fun t x hx ↦
         (smooth t.1 t.2).contDiffAt ((openU t.1).mem_nhds (body t.1 hx))) 0 J
-    exact ⟨⟨P,hP⟩,fun a i j hj x hx ↦ by simpa only [Nat.add_zero] using cost (a,i) j hj x hx⟩
+    refine ⟨⟨P,hP⟩,?_⟩
+    intro a i j hj x hx
+    change ‖iteratedFDeriv ℝ j (g a i) x‖ ≤ P
+    simpa only [Nat.add_zero] using cost (a,i) j hj x hx
   obtain ⟨B,basisPrice⟩ := price basis smoothB
   obtain ⟨C,cutoffPrice⟩ := price cutoff smoothC
   refine ⟨B,C,?_⟩
@@ -116,6 +119,8 @@ private theorem operator_jet_sum {U I : Type*} [NormedAddCommGroup U] [NormedSpa
   induction t using Finset.induction_on with
   | empty =>
     simp only [Finset.sum_empty]
+    have z : (0 : X → U) = fun _ ↦ (0 : U) := funext fun _ ↦ rfl
+    rw [z]
     exact ⟨contDiffOn_const,by simpa only [norm_zero] using operator_const_jet J O Z (0 : U)⟩
   | insert a t h ih =>
     simp only [Finset.sum_insert h]
@@ -184,8 +189,9 @@ private theorem gain_jet {J : ℕ} {O Z : Set X} {f : OldFrame n k q}
     rw [same]
     refine ⟨contDiffOn_const.add ((raw.cutoffSmooth i ord).const_smul d),?_⟩
     exact (JetBudget.add ho hz one (JetBudget.const_smul ho hz d (raw.cutoffJet i ord))).le
-      (add_le_add_left (mul_le_of_le_one_left (cutoffCost i).property bound) 1)
+      (add_le_add (le_refl 1) (mul_le_of_le_one_left (cutoffCost i).property bound))
   · have same : f.gain C i = fun _ ↦ (1 : ℝ) := by
+      funext x
       cases h : f.kind i <;> simp_all [OldFrame.gain]
     rw [same]
     exact ⟨contDiffOn_const,one.le (by linarith only [(cutoffCost i).property])⟩
@@ -195,8 +201,7 @@ theorem TerminalOldOperatorMaterials.held {J : ℕ} {O Z : Set X} {f : OldFrame 
     (ho : IsOpen O) (hz : Z ⊆ O) {C : ℝ} (hC : 1 ≤ C) :
     ContDiffOn ℝ ∞ (terminalHeldStrength f C) O ∧
       JetBudget J nativeScale O Z (terminalHeldStrength f C) (terminalDiagonalPrice cutoffCost) := by
-  let e := EuclideanSpace.basisFun (Fin q) ℝ
-  let L := fun i : Fin q ↦ (ContinuousLinearMap.id ℝ ℝ).smulRight (e i)
+  let L := fun i : Fin q ↦ (ContinuousLinearMap.id ℝ ℝ).smulRight (EuclideanSpace.single i (1 : ℝ) : Q)
   have col (i : Fin q) : (fun x ↦ terminalHeldStrength f C x (EuclideanSpace.single i (1 : ℝ))) =
       L i ∘ f.gain C i := by
     funext x
@@ -291,10 +296,12 @@ theorem exists_terminal_frame_strength_budget (J : ℕ) (p : ShapePrices)
       TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
       TerminalFrameStrengthBudget w f J F₀ E₀ R := by
   let A := terminalBasisOperatorPrice k basisCost
-  have hA : 0 ≤ A := Finset.sum_nonneg (fun i _ ↦ mul_nonneg (norm_nonneg _) (basisCost i).property)
-  have hE : 0 ≤ terminalDiagonalPrice cutoffCost := Finset.sum_nonneg (fun i _ ↦ by
-    dsimp only
-    positivity)
+  have hA : 0 ≤ A := Finset.sum_nonneg (fun i _ ↦
+    mul_nonneg (terminalColumnInsertion k i).opNorm_nonneg (basisCost i).property)
+  have hE : 0 ≤ terminalDiagonalPrice cutoffCost := Finset.sum_nonneg (fun i _ ↦
+    mul_nonneg (terminalColumnInsertion q i).opNorm_nonneg
+      (mul_nonneg ((ContinuousLinearMap.id ℝ ℝ).smulRight (EuclideanSpace.single i (1 : ℝ) : Q)).opNorm_nonneg
+        (add_nonneg zero_le_one (cutoffCost i).property)))
   obtain ⟨ηf,hηf,Df,hDf,readFrame⟩ := TerminalShapeBudget.exists_reader_price (n := n) (N := k) (q := q)
     J p.elliptic p.firsts A p.elliptic_pos p.firsts.property hA
   obtain ⟨ηr,hηr,Dr,hDr,readWeighted⟩ := TerminalShapeBudget.exists_reader_price (n := n) (N := k) (q := q)
@@ -350,7 +357,7 @@ theorem exists_terminal_frame_strength_budget (J : ℕ) (p : ShapePrices)
 
 section Source
 
-variable {ι M : Type*} [Fintype ι] [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {ι M : Type*} [Fintype ι] [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "Target" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Target)

@@ -62,7 +62,11 @@ theorem quarticFeedback_successive_orders (m L : ℕ) (i : Fin 2) :
 
 theorem quarticFeedback_earlier_order (m L : ℕ) (i k : Fin 3) (before : i < k) :
     quarticFeedbackSourceOrder m L k ≤ quarticFeedbackBase m L i+2 := by
-  fin_cases i <;> fin_cases k <;> norm_num at before ⊢ <;>
+  rcases i with ⟨i,hi⟩
+  rcases k with ⟨k,hk⟩
+  change i < k at before
+  have cases' : (i=0 ∧ k=1) ∨ (i=0 ∧ k=2) ∨ (i=1 ∧ k=2) := by omega
+  rcases cases' with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
     simp [quarticFeedbackSourceOrder,quarticFeedbackBase] <;> omega
 
 /-- Every pass of every mixed weight uses no more than the common source
@@ -113,6 +117,19 @@ local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 local notation "State" => PhysicalIterationState (n := n) (M := M)
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev quarticOrderDualSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := ℝ)
+
+attribute [local instance 2300] quarticOrderDualSeminorm
+
+private abbrev quarticOrderFormSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)
+
+attribute [local instance 2300] quarticOrderFormSeminorm
+
 
 /-- The common order is expressed using the next block's output grade.
 The kernel moment order remains the present block's original grade. -/

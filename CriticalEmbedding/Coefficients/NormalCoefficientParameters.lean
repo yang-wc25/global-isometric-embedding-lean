@@ -21,7 +21,7 @@ private theorem normal_parameter_line {A B : Type*}
     {P : A → B} {L : A →L[ℝ] B} (h : HasFDerivAt P L 0) (a : A) :
     HasDerivAt (fun t : ℝ => P (t • a)) (L a) 0 := by
   have hp : HasDerivAt (fun t : ℝ => t • a) a 0 := by
-    simpa only [one_smul] using (hasDerivAt_id (0 : ℝ)).smul_const a
+    simpa only [one_smul, id_eq] using (hasDerivAt_id (0 : ℝ)).smul_const a
   have h' : HasFDerivAt P L ((0 : ℝ) • a) := by simpa only [zero_smul] using h
   exact h'.comp_hasDerivAt 0 hp
 
@@ -61,7 +61,7 @@ theorem UnitReferenceSeed.deformed_smooth (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,R
       (fun _ => zero_lt_one) contMDiff_const contMDiff_const seed.smooth
   have hp : ContMDiff ((𝓘(ℝ,NormalCoefficientParameters n)).prod 𝓘(ℝ,E))
       ((𝓘(ℝ).prod 𝓘(ℝ,Cols)).prod 𝓘(ℝ,E)) ∞
-      (fun z : NormalCoefficientParameters n × M => ((1,ev z.1),z.2)) :=
+      (fun z : NormalCoefficientParameters n × M => (((1 : ℝ),ev z.1),z.2)) :=
     (contMDiff_const.prodMk he).prodMk contMDiff_snd
   exact hs.comp hp
 
@@ -74,8 +74,7 @@ theorem UnitReferenceSeed.deformed_zero (i : OldLine n) (x : M) :
     (0 : FourEnergy →L[ℝ] normalSpace (I := 𝓘(ℝ,E)) f x)
     (by change coefficientRadial _ _ 0 = 0; exact map_zero _) 0 u
   with_unfolding_all
-    simpa only [UnitReferenceSeed.deformed, Pi.zero_apply, zero_smul,
-      coefficientSpherePath_zero zero_lt_one, LinearMap.coe_toContinuousLinearMap'] using h
+    simpa [UnitReferenceSeed.deformed, coefficientSpherePath_zero zero_lt_one] using h
 
 theorem UnitReferenceSeed.deformed_normal (a : NormalCoefficientParameters n) (i : OldLine n) (x : M) (u : FourEnergy) :
     seed.deformed a i x u ∈ normalSpace (I := 𝓘(ℝ,E)) f x :=
@@ -88,7 +87,8 @@ theorem UnitReferenceSeed.deformed_energy (a : NormalCoefficientParameters n) (i
   have h := referenceNormalSphereSpray_energy (I := 𝓘(ℝ,E)) f id (fun _ => 1) (fun _ => 1) seed.columns
     (a i) 1 x zero_lt_one (by simpa only [seedColumnEnergy, columnEnergy, one_pow] using seed.energy x)
   with_unfolding_all
-    simpa only [UnitReferenceSeed.deformed, one_pow, LinearMap.coe_toContinuousLinearMap'] using h
+    simpa only [UnitReferenceSeed.deformed, one_pow,
+      LinearMap.coe_toContinuousLinearMap, LinearMap.coe_toContinuousLinearMap'] using h
 
 /-- Every list of tangents is realized by one parameter direction,
 independent of the angular mark during evaluation and differentiation. -/
@@ -126,7 +126,8 @@ theorem UnitReferenceSeed.rank_neighborhood (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ
     have hcoord := ((c.coord j).toContinuousLinearMap.continuous).comp hval
     with_unfolding_all
       simpa only [L, LinearMap.toMatrix_apply, Function.comp_def, eval,
-        ContinuousLinearMap.apply_apply, LinearMap.coe_toContinuousLinearMap'] using hcoord
+        ContinuousLinearMap.apply_apply, LinearMap.coe_toContinuousLinearMap',
+        Module.Basis.coord_apply, ContinuousLinearMap.coe_coe] using hcoord
   let O (i) := {z | 3 ≤ (L i z).rank}
   obtain ⟨r,hr,works⟩ := compactChartParameterNeighborhood (univ : Set M) isCompact_univ O
     (fun i => openRealLowerRank (L i) (hcont i) _) 0 (fun i x _ => by
@@ -283,7 +284,8 @@ theorem normalMarkedTests_parameter (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
     have eq : (0 : normalSpace (I := 𝓘(ℝ,E)) f x) = (inner ℝ w w) • l := by
       have he := hD w
       change (∑ i, R t i w • _) = _ at he
-      simpa only [hz,zero_smul,Finset.sum_const_zero,D,LinearMap.smulRight_apply] using he
+      simpa only [hz,zero_smul,Finset.sum_const_zero,D,LinearMap.smulRight_apply,
+        ContinuousLinearMap.coe_coe,innerSL_apply] using he
     by_contra hne
     exact (smul_ne_zero (real_inner_self_pos.mpr hne).ne' hl) eq.symm
   constructor

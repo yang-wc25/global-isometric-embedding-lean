@@ -67,11 +67,16 @@ def equiv (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (hσ : Injective σ) (L : V �
 @[simp] theorem equiv_val (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (hσ : Injective σ) (L : V →ₗ[ℝ] Y)
     (v : L.ker) : (equiv σ hσ L v : LinearMap.BilinForm ℝ X) = bilinear σ v := rfl
 
+theorem equiv_diagonal (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (hσ : Injective σ) (L : V →ₗ[ℝ] Y)
+    (v : L.ker) (x : X) : (equiv σ hσ L v).val x x = σ v.val x :=
+  (congrArg (fun B : LinearMap.BilinForm ℝ X => B x x) (equiv_val σ hσ L v)).trans
+    (bilinear_diagonal σ v.val x)
+
 theorem space_finrank (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (hσ : Injective σ) (L : V →ₗ[ℝ] Y) :
     Module.finrank ℝ (space σ L) = Module.finrank ℝ L.ker := (equiv σ hσ L).finrank_eq.symm
 
 theorem space_symm (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (L : V →ₗ[ℝ] Y)
-    (Q : space σ L) (x y : X) : (Q : LinearMap.BilinForm ℝ X) x y = Q y x := by
+    (Q : space σ L) (x y : X) : Q.val x y = Q.val y x := by
   obtain ⟨v,hv⟩ := Q.property
   rw [← hv]
   exact bilinear_symm σ v x y
@@ -107,9 +112,27 @@ theorem residual_surjective (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (hσ : Inje
   obtain ⟨v,hv⟩ := hC z
   exact ⟨equiv σ hσ L v,(residual_equiv σ hσ L C v).trans hv⟩
 
+/-- Transport between the kernels of two specified row maps. Both maps
+remain explicit when their domains are themselves subspaces. -/
+private def kernelOfIntertwiner {A B T : Type*}
+    [AddCommMonoid A] [Module ℝ A] [AddCommMonoid B] [Module ℝ B]
+    [AddCommMonoid T] [Module ℝ T]
+    (e : A ≃ₗ[ℝ] B) (f : A →ₗ[ℝ] T) (g : B →ₗ[ℝ] T)
+    (agree : ∀ v, g (e v) = f v) : f.ker ≃ₗ[ℝ] g.ker where
+  toFun v := ⟨e v.val, (agree v.val).trans v.property⟩
+  invFun v := ⟨e.symm v.val, by
+    change f (e.symm v.val) = 0
+    rw [←agree,e.apply_symm_apply]
+    exact v.property⟩
+  left_inv v := Subtype.ext (e.symm_apply_apply v.val)
+  right_inv v := Subtype.ext (e.apply_symm_apply v.val)
+  map_add' v w := Subtype.ext (e.map_add v.val w.val)
+  map_smul' c v := Subtype.ext (e.map_smul c v.val)
+
 def residualKernelEquiv (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (hσ : Injective σ) (L : V →ₗ[ℝ] Y)
     (C : L.ker →ₗ[ℝ] Z) : C.ker ≃ₗ[ℝ] (residual σ hσ L C).ker :=
-  (NativeStress.kernelEquiv (equiv σ hσ L).symm C).symm
+  kernelOfIntertwiner (A := ↥L.ker) (B := ↥(space σ L)) (T := Z)
+    (equiv σ hσ L) C (residual σ hσ L C) (residual_equiv σ hσ L C)
 
 theorem residualKernel_form (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (hσ : Injective σ) (L : V →ₗ[ℝ] Y)
     (C : L.ker →ₗ[ℝ] Z) (v : C.ker) :
@@ -161,7 +184,8 @@ theorem tensorDirections_eq (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (hσ : Inje
 def directionsEquiv (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (hσ : Injective σ)
     (L : V →ₗ[ℝ] Y) (U : Set X) :
     (tensorDirections σ L U).ker ≃ₗ[ℝ] (directions (space σ L) U).ker :=
-  NativeStress.kernelEquiv (equiv σ hσ L) (directions (space σ L) U)
+  kernelOfIntertwiner (A := ↥L.ker) (B := ↥(space σ L)) (T := ↥U → X → ℝ)
+    (equiv σ hσ L) (tensorDirections σ L U) (directions (space σ L) U) (fun _ => rfl)
 
 theorem directionsEquiv_form (σ : V →ₗ[ℝ] QuadraticForm ℝ X) (hσ : Injective σ)
     (L : V →ₗ[ℝ] Y) (U : Set X) (v : (tensorDirections σ L U).ker) :
@@ -262,7 +286,8 @@ def originalHeldFormsEquiv (x : M) (L : Old x →ₗ[ℝ] (Fin q → ℝ)) :
 
 theorem originalHeldForms_diagonal (x : M) (L : Old x →ₗ[ℝ] (Fin q → ℝ)) (v : L.ker) (ξ : Cot x) :
     (originalHeldFormsEquiv x L v : LinearMap.BilinForm ℝ (Cot x)) ξ ξ = originalSquare (I := I) x ξ v :=
-  HeldPencil.bilinear_diagonal _ _ _
+  HeldPencil.equiv_diagonal (Stress.referenceNormalSprayStressQuadratic I M x)
+    (Stress.referenceNormalSprayStressQuadratic_spec (I := I) (M := M) x).1 L v ξ
 
 theorem originalHeldForms_symm (x : M) (L : Old x →ₗ[ℝ] (Fin q → ℝ))
     (Q : originalHeldForms x L) (ξ η : Cot x) : Q.val ξ η = Q.val η ξ :=

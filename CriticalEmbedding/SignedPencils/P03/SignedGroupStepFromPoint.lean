@@ -95,8 +95,12 @@ theorem exists_signed_group_on_election_chart [Countable ι]
   let e : C.ker ≃ₗ[ℝ] F := (finBasis ℝ C.ker).equivFun
   letI : NormedAddCommGroup C.ker := NormedAddCommGroup.induced C.ker F e e.injective
   letI : NormedSpace ℝ C.ker := NormedSpace.induced ℝ C.ker F e
+  let q : C.ker →ₗ[ℝ] (X →L[ℝ] StrongDual ℝ X) :=
+    continuousFormRows.comp (kernelForm W C)
   let Q : C.ker →L[ℝ] X →L[ℝ] StrongDual ℝ X :=
-    (continuousFormRows.comp (kernelForm W C)).toContinuousLinearMap
+    { toLinearMap := q
+      cont := by
+        with_unfolding_all exact q.continuous_of_finiteDimensional }
   have hR (q : H) (hq : q ≠ 0) : R ≤ finrank ℝ (Q (q : C.ker)).range := by
     change R ≤ finrank ℝ (continuousFormRows (kernelForm W C (q : C.ker))).range
     rw [continuousFormRows_rank]

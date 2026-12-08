@@ -125,10 +125,10 @@ theorem NativeInventory.elect_full_rank_rewritten (Cdrop : ℕ) (hn : nativeCoef
     c old ho bank hb lib
   have prefixTests := RewrittenPrefix.ae_candidate_rewritten_prefix Cdrop hpref hres pos axis
     (primaryTemplate n) Nmin D.name D.reserve old ho bank hb D.atlas D.jetCoordinates f₀ hf b
-  have cap {A : Type*} [Fintype A] (i : Fin (selectedRegisterWidth n) ↪ A) : K ≤ Fintype.card A :=
+  have cap {A : Type} [Fintype A] (i : Fin (selectedRegisterWidth n) ↪ A) : K ≤ Fintype.card A :=
     hK.trans (by simpa using Fintype.card_le_of_injective i i.injective)
   have h100 : 100 ≤ n := by omega
-  let S (j : Type*) [Fintype j] := {w : CharacterNumbers n U V (Bank n) | smallNumericalRegisters (J := j) K w}
+  let S (j : Type) [Fintype j] := {w : CharacterNumbers n U V (Bank n) | smallNumericalRegisters (J := j) K w}
   let W₀ := W ∩ separatedPublicNumbers h100
   let W₁ := W₀ ∩ S (Free n I₀)
   let W₂ := W₁ ∩ S (Free n (I₀ ⊕ E₀))

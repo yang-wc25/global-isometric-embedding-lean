@@ -17656,6 +17656,41 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle_maps
       (bodies i (fz.haarSheet (registry:=book)) (fz.haarArity (registry:=book))) :=
   fun _ member=>matchingAngularSpace_mem (bodies i) (menu.sheet_eq j) (menu.arity_eq j) member
 
+open MeasureTheory Endpoint in
+private theorem matchingRadialSheet {H:Type*}
+    (body:H→∀k,Set (NativeMarkSource 96 k)) (law:H→∀k,Measure (NativeMarkSource 96 k))
+    {i₁ i₂:H} {k₁ k₂:ℕ} (sheet:i₁=i₂) (arity:k₁=k₂) :
+    ∃ read:nativeRadialBody (body i₁ k₁)≃ᵐnativeRadialBody (body i₂ k₂),
+      MeasurePreserving read
+        (compactMaterialHaar (nativeRadialBody (body i₁ k₁)) (nativeRadialLaw (law i₁ k₁)))
+        (compactMaterialHaar (nativeRadialBody (body i₂ k₂)) (nativeRadialLaw (law i₂ k₂))) ∧
+      ∀ t,(nativeRadialSourceSplit k₂ (read t).val)=
+        (matchingAngularSpace arity (nativeRadialAngularKey _ t).val,(nativeRadialSourceSplit k₁ t.val).2) := by
+  cases sheet
+  cases arity
+  exact ⟨MeasurableEquiv.refl _,MeasurePreserving.id _,fun _=>rfl⟩
+
+open MeasureTheory Endpoint in
+/-- Both components of the original radial draw are preserved by the
+coordinate identification between the material label and the early sheet. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.radial_source_angle
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) (j:Fin P.count) :
+    let fz:=anchors.frozen (menu.index j).val
+    let K:=bodies i (fz.haarSheet (registry:=book)) (fz.haarArity (registry:=book))
+    let μ:=laws i (fz.haarSheet (registry:=book)) (fz.haarArity (registry:=book))
+    ∃ read:nativeRadialBody (bodies i (P.sheet j) (P.arity j))≃ᵐnativeRadialBody K,
+      MeasurePreserving read
+        (compactMaterialHaar (nativeRadialBody (bodies i (P.sheet j) (P.arity j)))
+          (nativeRadialLaw (laws i (P.sheet j) (P.arity j))))
+        (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)) ∧
+      ∀ t,(nativeRadialSourceSplit _ (read t).val)=
+        (menu.sourceAngle anchors hx stamp kernel frames j (nativeRadialAngularKey _ t).val,
+          (nativeRadialSourceSplit _ t.val).2) :=
+  matchingRadialSheet (bodies i) (laws i) (menu.sheet_eq j) (menu.arity_eq j)
+
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.radial_source_angle
+
 /-- The angular map of one label in the actual product source is a
 coordinate projection followed by an isometry. Its norm is at most one
 for every size of the active menu. -/
@@ -18183,6 +18218,39 @@ structure OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow
     ‖N.frame z‖<upper → ‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖<rawCost →
     (∀ j,‖P.vector z j-P.vector y j‖<γ) → z∈domain
 
+
+/-- Each frozen sheet has a fixed live address whose full nominal
+pair controls the material row on the entire purchased window. -/
+def OriginalTerminalTemplates.Anchors.HaarMenu.RegisteredRawWindow
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) : Prop :=
+  ∀ j:Fin P.count,let l:anchors.Label i true:=(menu.index j).val
+    let frozen:=anchors.frozen l
+    ∃ observer:l.1.val.core ×ˢ orthogonalOutputActions ObsOut,
+      ∃ member:observer∈(anchors.family i true l.1).window l.2,
+        let live:=anchors.matched l observer member
+        ∀ z∈P.window,_root_.dist (frozen_mean_jet N (frozen.mark,frozen.action) z)
+            ((live.mark,live.action),live.nominalJetPair book)<r
+
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw_window
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}
+    {nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)} {upper rawCost margin:ℝ}
+    (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost margin)
+    (whole:W.domain=P.window) (common:menu.CommonPair anchors hx stamp kernel frames nominal) :
+    menu.RegisteredRawWindow anchors hx stamp kernel frames := by
+  intro j l frozen
+  obtain ⟨observer,member,pair⟩:=common j
+  refine ⟨observer,member,?_⟩
+  intro live z hz
+  have move:_root_.dist (frozen.mark,frozen.action) (live.mark,live.action)<δ₁:=
+    ((anchors.family i true l.1).stem_near l.2 observer member).trans_le
+      (by linarith only [δpos])
+  have price:=W.row_near z (whole.symm ▸ hz)
+  rw [←pair] at price
+  exact (max_lt_iff.mpr ⟨move,price⟩).trans_le δsmall
+
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw_window
 
 /-- At each fixed material center the full Gaussian parameter tuple is
 smooth on one neighborhood of all booked angular segments. The derivative
@@ -26318,7 +26386,8 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
                   W.domain=P.window ∧ (∀ z,∀ hz:z∈W.domain,(P.menu z (W.subset hz)).Signed) ∧
                   MaterialEstimateWithRows keepRows (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
                     WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) (slow stage))
-                    (PurchasedNormalRowBounds N met J W.domain t (rowCost stage) (inverseCost stage)) ∧
+                    (PurchasedNormalRowBounds N met J W.domain t (rowCost stage) (inverseCost stage) ∧
+                      menu.RegisteredRawWindow anchors hx _ _ _) ∧
                   P.PolynomialGaussianBounds P.samplingRadius quote.λ quote.gaussianValue ∧
                   (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
                     P.JointCoefficientPrice J bslow Z (jointCost stage)) ∧
@@ -26712,17 +26781,18 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
       rcases bandOK with h | h <;> dsimp only [exponent] <;> rw [h] <;> linarith only [lossPos,par.beta_pos]
     obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
       domain,sign,⟨rawFee,rowBounds⟩,polynomial,coefficient,mean⟩:=supply par exponent fitBand coarse
+    have common:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+      (rawSmooth:=rawSmooth) (U:=U) (terminalWidth:=terminalWidth)
+      anchors hx a charts (centers i) target inverse solve hs rangeχ marked imm rad geom rot hd hsf hds hw
     refine ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
       domain,sign,?_,polynomial,?_,?_,?_⟩
     · apply MaterialEstimateWithRows.of_pair
       · simpa only [scales,if_pos rfl] using rawFee
-      · simpa only [rowCost,inverseCost,if_pos rfl] using rowBounds
+      · refine ⟨?_,W.registered_raw_window anchors hx _ _ _ domain common⟩
+        simpa only [rowCost,inverseCost,if_pos rfl] using rowBounds
     · simpa only [joints,if_pos rfl] using coefficient
     · intro degree m price coord cost hcoord forward backward body
-      have common:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
-        (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
-        (rawSmooth:=rawSmooth) (U:=U) (terminalWidth:=terminalWidth)
-        anchors hx a charts (centers i) target inverse solve hs rangeχ marked imm rad geom rot hd hsf hds hw
       exact ⟨W.frozen_moment_responses anchors hx _ _ _ domain common positive metric body
         degree m price cost coord hcoord forward backward,
         W.frozen_angular_jets anchors hx _ _ _ domain common positive metric (degree+1+m) price cost⟩
@@ -26737,17 +26807,18 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     intro angularScale fitsAngle fixed
     obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
       domain,sign,⟨rawFee,rowBounds⟩,polynomial,coefficient,mean⟩:=MaterialAngularScales.take (supply par band loss bandOK lossPos lossBound) angularScale fitsAngle fixed
+    have common:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+      (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+      (rawSmooth:=rawSmooth) (U:=U) (terminalWidth:=terminalWidth)
+      anchors hx a charts (centers i) target inverse solve hs rangeχ marked imm rad geom rot hd hsf hds hw
     refine ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
       domain,sign,?_,polynomial,?_,?_,?_⟩
     · apply MaterialEstimateWithRows.of_pair
       · simpa only [scales,if_neg initial] using rawFee
-      · simpa only [rowCost,inverseCost,if_neg initial] using rowBounds
+      · refine ⟨?_,W.registered_raw_window anchors hx _ _ _ domain common⟩
+        simpa only [rowCost,inverseCost,if_neg initial] using rowBounds
     · simpa only [joints,if_neg initial] using coefficient
     · intro degree m price coord cost hcoord forward backward body
-      have common:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
-        (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
-        (rawSmooth:=rawSmooth) (U:=U) (terminalWidth:=terminalWidth)
-        anchors hx a charts (centers i) target inverse solve hs rangeχ marked imm rad geom rot hd hsf hds hw
       exact ⟨W.frozen_moment_responses anchors hx _ _ _ domain common positive metric body
         degree m price cost coord hcoord forward backward,
         W.frozen_angular_jets anchors hx _ _ _ domain common positive metric (degree+1+m) price cost⟩

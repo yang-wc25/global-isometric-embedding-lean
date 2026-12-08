@@ -23,7 +23,7 @@ open Function Set Filter Manifold IsManifold Bundle GlobalEmbedding.Paper Global
 open scoped ContDiff Topology BigOperators
 
 namespace CriticalEmbedding.Convergence
-open Installation Correction.Phase1 Correction.IntegerCarriers Endpoint Smoothing
+open Installation CriticalEmbedding.Phase1 Correction.Phase1 Correction.IntegerCarriers Endpoint Smoothing NewBatch09
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -51,21 +51,12 @@ def PlacedIntegerMode.reference_rescale {G : M → Y} (hG : ContMDiff IM IY ∞ 
   refine ⟨(packet.metric z hz v u).1,?_⟩
   intro γ
   have original := (packet.metric z hz v u).2
-  change (carrier z)⁻¹ *
-    ((deriv (fun t : ℝ ↦ quarticPacketComponent e v u
-      (inducedMetric (I := IM) (fun x ↦ (a • G) x+t • packet.mode.realField x)) z) 0 : ℂ) +
-      Complex.I*(deriv (fun t : ℝ ↦ quarticPacketComponent e v u
-        (inducedMetric (I := IM) (fun x ↦ (a • G) x+t • packet.mode.imagField x)) z) 0 : ℂ)) = _
+  dsimp only [γ] at ⊢
+  dsimp only at original
   rw [quartic_path_deriv_reference_smul G packet.mode.realField hG packet.mode.realSmooth a e v u z,
     quartic_path_deriv_reference_smul G packet.mode.imagField hG packet.imagSmooth a e v u z]
   push_cast
-  calc
-    _ = (a : ℂ)*((carrier z)⁻¹ *
-        ((deriv (fun t : ℝ ↦ quarticPacketComponent e v u
-          (inducedMetric (I := IM) (fun x ↦ G x+t • packet.mode.realField x)) z) 0 : ℂ) +
-            Complex.I*(deriv (fun t : ℝ ↦ quarticPacketComponent e v u
-              (inducedMetric (I := IM) (fun x ↦ G x+t • packet.mode.imagField x)) z) 0 : ℂ))) := by ring
-    _ = _ := by rw [original]; ring
+  linear_combination (a : ℂ) * original
 
 /-- Restore physical units in a placed packet over the globally normalized
 reference. Its transport remains the same actual final LC term, whose
@@ -79,7 +70,7 @@ def PlacedIntegerMode.of_normalized_reference {F : M → Y} (hF : ContMDiff IM I
     PlacedIntegerMode F e Ω Z K ((s : ℝ)*μ) w grade value velocity errorFee
       carrier principal transport UR UI := by
   have nativeSmooth := contMDiff_const_rescale F hF (s : ℝ)⁻¹
-  let restored := packet.reference_rescale nativeSmooth (s : ℝ)
+  let restored := PlacedIntegerMode.reference_rescale nativeSmooth packet (s : ℝ)
   refine ⟨packet.mode,packet.realPlacement,packet.imagPlacement,packet.imagSmooth,
     packet.realSupport,packet.imagSupport,packet.sampled,packet.transportRegular,
     packet.transportBound,?_⟩
@@ -95,7 +86,7 @@ theorem PlacedIntegerMode.reference_rescale_mode {G : M → Y} (hG : ContMDiff I
     {principal transport : X → X → X → ℂ} {UR UI : X → Y}
     (packet : PlacedIntegerMode G e Ω Z K μ w grade value velocity errorFee
       carrier principal transport UR UI) (a : ℝ) :
-    (packet.reference_rescale hG a).mode = packet.mode := rfl
+    (PlacedIntegerMode.reference_rescale hG packet a).mode = packet.mode := rfl
 
 theorem PlacedIntegerMode.of_normalized_reference_mode {F : M → Y}
     (hF : ContMDiff IM IY ∞ F) (s : {r : ℝ // 0 < r})
@@ -104,7 +95,7 @@ theorem PlacedIntegerMode.of_normalized_reference_mode {F : M → Y}
     {principal transport : X → X → X → ℂ} {UR UI : X → Y}
     (packet : PlacedIntegerMode ((s : ℝ)⁻¹ • F) e Ω Z K μ w grade value velocity errorFee
       carrier principal transport UR UI) :
-    (packet.of_normalized_reference hF s).mode = packet.mode := rfl
+    (PlacedIntegerMode.of_normalized_reference hF s packet).mode = packet.mode := rfl
 
 /-- Existence choices for the price certificates do not change the actual
 global fields. The placement identity fixes both fields even when the two
@@ -296,7 +287,7 @@ theorem exists_physicalSource_integerPacket (A : BufferedScalarAtlas ι n M)
   obtain ⟨packet⟩ := buy ell Δ he hd h1 Ω Z hopen sample m φ wavelength w hw hw1 hwe fast weight phase
     first high normalized e smoothNative chartMaximal inside μ frame strength hμ geometry o chart domain
     determinant inclusion K compact support T t positive input
-  exact ⟨packet.of_normalized_reference smoothBar s⟩
+  exact ⟨PlacedIntegerMode.of_normalized_reference smoothBar s packet⟩
 
 end PhysicalComparison
 

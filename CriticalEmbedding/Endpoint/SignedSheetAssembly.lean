@@ -309,14 +309,18 @@ theorem MaterialRankInertia.physicalStressIndices
     (x : M) (d : D) (j : S ≃ₗ[ℝ] SymmetricSquare (TangentSpace I x)) (C : S →L[ℝ] F)
     (b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x)))
     (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
-    (R : PencilStressCoordinates n →ₗ[ℝ] Y) (a : InstalledPencilRows j C b B R)
+    (R : PencilStressCoordinates n →ₗ[ℝ] Y)
+    (a : letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
+         InstalledPencilRows j C b B R)
     (q : C.ker) (hq : q ≠ 0)
     (hord : ∀ i, IsMeasuredSquare b B (mvfderiv I (g (live d i)) x))
     (hsingle : ∀ i, ({i} : Finset _) ∉ (active d).image name → IsMeasuredSquare b B (mvfderiv I (g (joint i)) x))
     (hpair : ∀ i k, i ≠ k → color i = color k → ({i,k} : Finset _) ∉ (active d).image name →
       IsMeasuredSquare b B (mvfderiv I (g (joint i)) x + mvfderiv I (g (joint k)) x)) :
+    letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
     n/8 ≤ signedInertiaIndex (physicalStressQuadratic j C q) 1 ∧
     n/8 ≤ signedInertiaIndex (physicalStressQuadratic j C q) (-1) := by
+  letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
   let t := (a.kernelEquiv q).val
   have ht : a.source q.val ≠ 0 := fun hz => hq (Subtype.ext (a.source.injective (hz.trans a.source.map_zero.symm)))
   have hsig := hreal.indices x d _ (pencilStressQuadratic_ne_zero b ht)
@@ -434,7 +438,8 @@ theorem InstalledPencilRows.signedSheetOnTest (a : InstalledPencilRows j C b B R
           finrank ℝ (measuredRightKernel b B (R.domRestrict B.ker) (ξ+p)) = r} =
         {p : materialChartTangent D l | finrank ℝ (mixedStressPencil j C (ξ+p)).ker = r} := by
         ext p
-        change (finrank ℝ (measuredRightKernel b B (R.domRestrict B.ker) (ξ+p)) = r) ↔ _
+        change (finrank ℝ (measuredRightKernel b B (R.domRestrict B.ker) (ξ+p)) = r) ↔
+          finrank ℝ (mixedStressPencil j C (ξ+p)).ker = r
         rw [← a.right (ξ+p)]
     rw [locus]
     exact hbij
@@ -570,13 +575,16 @@ theorem MaterialRankInertia.signedSheetFamilies
     (b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x)))
     (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (R : PencilStressCoordinates n →ₗ[ℝ] (normalSpace (I := I) ref x))
-    (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C) (q : C.ker) (hq : q ≠ 0)
+    (a : letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
+         InstalledPencilRows j C b B R) (hC : Function.Surjective C) (q : C.ker) (hq : q ≠ 0)
     (hord : ∀ i, IsMeasuredSquare b B (mvfderiv I (g (live d i)) x))
     (hsingle : ∀ i, ({i} : Finset _) ∉ (active d).image name → IsMeasuredSquare b B (mvfderiv I (g (joint i)) x))
     (hpair : ∀ i k, i ≠ k → color i = color k → ({i,k} : Finset _) ∉ (active d).image name →
       IsMeasuredSquare b B (mvfderiv I (g (joint i)) x + mvfderiv I (g (joint k)) x)) :
+    letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
     ∀ r : ℕ, 1 ≤ r → r ≤ 96 →
       InstalledSignedSheetFamily a q 1 r ∧ InstalledSignedSheetFamily a q (-1) r := by
+  letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
   have hs := hreal.physicalStressIndices x d j C b B R a q hq hord hsingle hpair
   have hy := pencil_referenceNormal_finrank hn hdim ref x href
   obtain ⟨hB,hR⟩ := a.surjective_iff.mp hC

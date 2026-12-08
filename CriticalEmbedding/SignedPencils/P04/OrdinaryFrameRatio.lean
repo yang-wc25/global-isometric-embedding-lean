@@ -11,7 +11,7 @@ the ratio of any two smooth physical choices on the ordinary angular curve.
 noncomputable section
 open Filter Topology Set Module GlobalEmbedding.Paper
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.Phase1
-open scoped ContDiff Matrix ComplexConjugate InnerProductSpace Matrix.Norms.Elementwise
+open scoped ContDiff Matrix ComplexConjugate InnerProductSpace Matrix.Norms.Elementwise ComplexOrder
 
 namespace CriticalEmbedding.SignedPencils.P04
 
@@ -21,8 +21,16 @@ private def solveRealPair (M : Matrix (Fin 2) (Fin 2) ℝ) (a : Fin 2 → ℝ) :
 private theorem solveRealPair_mulVec (M : Matrix (Fin 2) (Fin 2) ℝ) (hM : M.det ≠ 0) (a : Fin 2 → ℝ) :
     solveRealPair M (M *ᵥ a) = a := by
   funext i
-  fin_cases i <;> simp only [solveRealPair,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.mulVec,dotProduct,
-    Fin.sum_univ_two] <;> apply (div_eq_iff hM).mpr <;> rw [Matrix.det_fin_two] <;> ring
+  fin_cases i <;> simp only [solveRealPair,Matrix.cons_val_zero,Matrix.cons_val_one,
+    Matrix.mulVec,dotProduct,Fin.sum_univ_two]
+  · change (M 1 1*(M 0 0*a 0+M 0 1*a 1)-M 0 1*(M 1 0*a 0+M 1 1*a 1))/M.det = a 0
+    apply (div_eq_iff hM).mpr
+    rw [Matrix.det_fin_two]
+    ring
+  · change (M 0 0*(M 1 0*a 0+M 1 1*a 1)-M 1 0*(M 0 0*a 0+M 0 1*a 1))/M.det = a 1
+    apply (div_eq_iff hM).mpr
+    rw [Matrix.det_fin_two]
+    ring
 
 /-- Compute rather than assume the transition matrix of two real frames in
 the same true two-plane. All coordinates are continuous at the reference
@@ -38,16 +46,20 @@ theorem exists_real_transition_on_two_planes {E D : Type*}
   let V := fun t => Fintype.linearCombination ℝ (v t)
   have hinj : Function.Injective (V t₀) := linearIndependent_iff_injective_fintypeLinearCombination.mp hind
   obtain ⟨read,hread⟩ := (V t₀).exists_leftInverse_of_injective (LinearMap.ker_eq_bot.mpr hinj)
-  let M := fun t : D => (fun i k => read (v t k) i : Matrix (Fin 2) (Fin 2) ℝ)
-  let N := fun t : D => (fun i k => read (w t k) i : Matrix (Fin 2) (Fin 2) ℝ)
-  let L := fun t : D => (fun i k => solveRealPair (M t) ((N t).col k) i : Matrix (Fin 2) (Fin 2) ℝ)
+  let M : D → Matrix (Fin 2) (Fin 2) ℝ := fun t i k => read (v t k) i
+  let N : D → Matrix (Fin 2) (Fin 2) ℝ := fun t i k => read (w t k) i
+  let L : D → Matrix (Fin 2) (Fin 2) ℝ := fun t i k => solveRealPair (M t) ((N t).col k) i
   have hVM (t : D) (z : Fin 2 → ℝ) : read (V t z) = (M t) *ᵥ z := by
     ext i
     simp [V,M,Fintype.linearCombination_apply,Matrix.mulVec,dotProduct,Fin.sum_univ_two,add_comm,mul_comm]
   have hM₀ : M t₀ = 1 := by
     ext i k
     have he := congrArg (fun A : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) => A (Pi.single k 1) i) hread
-    simpa [M,V,Fintype.linearCombination_apply_single,Matrix.one_apply,Pi.single_apply,eq_comm] using he
+    by_cases hik : i = k
+    · subst k
+      simpa [M,V,Fintype.linearCombination_apply_single,Matrix.one_apply,Pi.single_apply] using he
+    · simpa [M,V,Fintype.linearCombination_apply_single,Matrix.one_apply,Pi.single_apply,
+        hik,Ne.symm hik] using he
   have hN₀ : N t₀ = 1 := by simpa [N,href,M] using hM₀
   have hL₀ : L t₀ = 1 := by
     ext i k
@@ -175,9 +187,19 @@ theorem physical_frame_ratio_germ_of_two_planes
   obtain ⟨M,hM₀,hM,hru⟩ := exists_real_transition_on_two_planes u v t₀ hvu hu₀ hu hv hker
   obtain ⟨L,_,_,hl⟩ := exists_real_transition_on_two_planes p q t₀ hqp hp₀ hp hq hcoker
   have ha : Continuous (fun T : Matrix (Fin 2) (Fin 2) ℝ => (complexFrameCoefficients T).1) := by
-    unfold complexFrameCoefficients
+    have form : (fun T : Matrix (Fin 2) (Fin 2) ℝ => (complexFrameCoefficients T).1) =
+        (fun T => (((T 0 0+T 1 1)/2 : ℝ) : ℂ) +
+          (((T 0 1-T 1 0)/2 : ℝ) : ℂ)*Complex.I) := by
+      funext T
+      apply Complex.ext <;> simp [complexFrameCoefficients]
+    rw [form]
     fun_prop
-  have ha₀ : (complexFrameCoefficients (M t₀)).1 ≠ 0 := by norm_num [hM₀,complexFrameCoefficients,Matrix.one_apply]
+  have ha₀ : (complexFrameCoefficients (M t₀)).1 ≠ 0 := by
+    have one : (complexFrameCoefficients (M t₀)).1 = (1 : ℂ) := by
+      rw [hM₀]
+      apply Complex.ext <;> norm_num [complexFrameCoefficients,Matrix.one_apply]
+    rw [one]
+    exact one_ne_zero
   have han := (ha.continuousAt.comp hM).eventually_ne ha₀
   apply physical_ratio_deriv_under_compatible_frames _ _ _ _ H G (fun t => (complexFrameCoefficients (M t)).1)
     (fun t => (complexFrameCoefficients (M t)).2) L t₀
@@ -309,7 +331,10 @@ theorem exists_ordinary_left_stress_plane (j : S ≃ₗ[ℝ] SymmetricSquare V) 
   have hr : finrank ℝ C.range = finrank ℝ N := by rw [show C.range = ⊤ from LinearMap.range_eq_top.mpr hC,finrank_top]
   have hn := C.toLinearMap.finrank_range_add_finrank_ker
   have hb := B.toLinearMap.finrank_range_add_finrank_ker
-  have hK : finrank ℝ B.ker = 2 := by simpa only [B,mixedStressRieszPencil_ker] using h₂
+  have hK : finrank ℝ B.ker = 2 := by
+    change finrank ℝ (mixedStressRieszPencil j C ξ).ker = 2
+    rw [mixedStressRieszPencil_ker]
+    exact h₂
   have hdual : finrank ℝ (StrongDual ℝ V) = finrank ℝ V := by
     let e : Module.Dual ℝ V ≃ₗ[ℝ] StrongDual ℝ V := LinearMap.toContinuousLinearMap
     exact e.symm.finrank_eq.trans Subspace.dual_finrank_eq

@@ -40,27 +40,28 @@ local notation "IV" => 𝓘(ℝ, V)
 local notation "Scale" => {r : ℝ // 0 < r}
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 
-namespace FinitePulseChart
+section PulseChartPosition
 
-variable {mat : FinitePulseMaterial n} {J i : ℕ} {F : ℕ → M → V} {D : ℕ → Debit}
-  {slope : ℕ → ℝ} {e : OpenPartialHomeomorph M X} {c z : X} {s r oldWidth : Scale} {L err : ℝ}
+variable {mat : FinitePulseMaterial n} {J i : ℕ} {F : ℕ → M → CriticalEmbedding.E (criticalDim n)}
+  {D : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
+  {slope : ℕ → ℝ} {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {c z : CriticalEmbedding.E n} {s r oldWidth : Scale} {L err : ℝ}
   (w : FinitePulseChart mat J F D slope i e c s r oldWidth z L err)
 
-def physicalMaterials (x : X) : Materials V mat.modes :=
+def FinitePulseChart.physicalMaterials (x : X) : Materials V mat.modes :=
   ((w.reserveVector x,(fun j ↦ w.weights j x),(fun j ↦ w.weights j x • w.directions j x),w.amplitude x),
     TangentPrimitive.coefficient w.old (fderiv ℝ mat.phase) x)
 
-def jointField (y : X) : V × V :=
+def FinitePulseChart.jointField (y : X) : V × V :=
   jointPosition (w.physicalMaterials (w.center+(r : ℝ) • y),nativePhase mat.phase w.center r y)
 
 /-- Full divided displacement. The tangent component has exactly one
 remaining power of the slope after division by the physical width and slope. -/
-def dividedPosition (y : X) : V := (w.jointField y).1 + slope i • (w.jointField y).2
+def FinitePulseChart.dividedPosition (y : X) : V := (w.jointField y).1 + slope i • (w.jointField y).2
 
 /-- The absolute physical increment is known throughout the applied
 chart. No translation is selected at a single observation or inferred
 from the positive derivatives. -/
-theorem dividedPosition_eqOn (positive : slope i ≠ 0) :
+theorem FinitePulseChart.dividedPosition_eqOn (positive : slope i ≠ 0) :
     EqOn (nativeInstallationDisplacement (F (i+1)-F i) e w.center r (slope i))
       w.dividedPosition w.domain := by
   intro y hy
@@ -75,7 +76,7 @@ theorem dividedPosition_eqOn (positive : slope i ≠ 0) :
   have fields : w.jointField y = (Z,Y) := by
     change ((PulseProfileBudget.fields ((w.physicalMaterials x).1,θ)).1,
       (PulseProfileBudget.fields ((w.physicalMaterials x).1,θ)).2 • (w.physicalMaterials x).2) = _
-    simp only [physicalMaterials,Prod.fst,Prod.snd,PulseProfileBudget.fields_actual] <;> rfl
+    simp only [FinitePulseChart.physicalMaterials,Prod.fst,Prod.snd,PulseProfileBudget.fields_actual] <;> rfl
   have hx : x ∈ w.coordinates := w.onChart hy
   have old : F i (e.symm x) = w.old x := w.representsOld hx
   have next : F (i+1) (e.symm x) = w.old x + ((r : ℝ)*μ) • Z + ((r : ℝ)*μ^2) • Y :=
@@ -89,7 +90,7 @@ theorem dividedPosition_eqOn (positive : slope i ≠ 0) :
     ((r : ℝ)*μ) • Z + ((r : ℝ)*μ^2) • Y by abel]
   simp only [smul_add,smul_smul,inv_mul_cancel₀ (mul_ne_zero r.property.ne' positive),one_smul,cancel]
 
-end FinitePulseChart
+end PulseChartPosition
 
 /-- A budget for the position and for its full first derivative yields
 a budget of order one higher without any extra old-width material row. -/
@@ -173,7 +174,8 @@ structure WaveformPositionSample (J : ℕ) (F G : M → V) (μ : ℝ) (e : OpenP
     (c : X) (s : Scale) (z : X) (price : ℝ) where
   center : X
   width : Scale
-  domain observed : Set X
+  domain : Set X
+  observed : Set X
   field : X → V
   openDomain : IsOpen domain
   inside : observed ⊆ domain
@@ -252,8 +254,10 @@ section Mixed
 
 variable {Ord Res Ax Mode Site Reg Donor Copy Labels Harm Channel Leaves Pulses : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype Labels] [Fintype Leaves] [Fintype Pulses]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
 
 /-- A pulse reading refers to the same chart as the metric stage and
 carries its own previous radius. It is independent of the combinatorial
@@ -290,16 +294,16 @@ the pulse, the terminal four-mode expression with its measured anchor,
 or the transported strong frame. The sum is over finite material lists;
 the number of installation stages is not used in this price. -/
 theorem exists_mixed_waveform_position_price
-    (T : Labels → TerminalFourierData Reg Res Mode X W)
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (data l)) (hist : Labels → HistoryPrices)
+    (S : ∀ l, FourPartEntryMaterial (W:=«W») (T l) (data l)) (hist : Labels → HistoryPrices)
     (anchorFee : Labels → ℝ≥0) (strong : Leaves → StrongPositionMaterial n Harm Channel)
     (pulse : Pulses → FinitePulseMaterial n) (J : ℕ) :
     ∃ B : ℝ, 0 < B ∧ ∀ (g : ℕ) (C δ a : ℝ) (F : ℕ → M → V) (D : ℕ → Debit)
       (slope : ℕ → ℝ) (i : ℕ) (e : OpenPartialHomeomorph M X) (c : X) (s : Scale) (z : X),
       0 < slope i → slope i ≤ 1 →
       (AppliedPulseObservation pulse J F D slope i e c s z ∨
-        AnchoredTerminalObservation (Donor:=Donor) (Copy:=Copy) T data S hist anchorFee
+        AnchoredTerminalObservation (W:=«W») (Donor:=Donor) (Copy:=Copy) T data S hist anchorFee
           g J C δ a F D slope i e c s z ∨
         StrongPositionObservation strong J (F i) (F (i+1)) (slope i) e c s z) →
       Nonempty (WaveformPositionSample J (F i) (F (i+1)) (slope i) e c s z B) := by
@@ -429,8 +433,10 @@ section History
 variable [CompactSpace M] [T2Space M]
 variable {a : ℕ} {Ord Res Ax Mode Site Reg Donor Copy Labels Harm Channel Leaves Pulses : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype Labels] [Fintype Leaves] [Fintype Pulses]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
 
 /-- Choose a common positive amplitude for the actual mixed installation
 after the material history and the previously selected terminal cutoff.
@@ -440,9 +446,9 @@ at the terminal width. The raw source and physical windows are supplied
 on the attained path. -/
 theorem exists_mixed_pulse_waveform_height_source (auxiliary : Reference.Draft.Metric n M)
     (A : BufferedScalarAtlas ι n M) (R : V →L[ℝ] E a) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
-    (T : Labels → TerminalFourierData Reg Res Mode X W)
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (data l)) (pulse : Pulses → FinitePulseMaterial n)
+    (S : ∀ l, FourPartEntryMaterial (W:=«W») (T l) (data l)) (pulse : Pulses → FinitePulseMaterial n)
     (J : ℕ) (hJ : 2 ≤ J) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
     let dist := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -460,7 +466,7 @@ theorem exists_mixed_pulse_waveform_height_source (auxiliary : Reference.Draft.M
           Reference.Draft.heightMargins (R ∘ F 0) dist cb db →
           (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
             AppliedPulseObservation pulse J F D slope i (A.chart j) (c j) s z ∨
-            AnchoredTerminalObservation (Donor:=Donor) (Copy:=Copy) T data S hist anchorFee
+            AnchoredTerminalObservation (W:=«W») (Donor:=Donor) (Copy:=Copy) T data S hist anchorFee
               g J C δ amplitude F D slope i (A.chart j) (c j) s z ∨
             StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z) →
           FiniteInstallationNativeSteps A F m (fun _ ↦ ⟨1,zero_lt_one⟩) slope (fun _ ↦ B) ∧
@@ -472,7 +478,7 @@ theorem exists_mixed_pulse_waveform_height_source (auxiliary : Reference.Draft.M
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   intro dist g C hist δ anchorFee strong
   obtain ⟨allowance,hallow,finish⟩ := exists_waveform_height_allowance auxiliary A R cb db hcb hdb
-  obtain ⟨B,hB,buy⟩ := exists_mixed_waveform_position_price (M:=M) (Donor:=Donor) (Copy:=Copy)
+  obtain ⟨B,hB,buy⟩ := exists_mixed_waveform_position_price (M:=M) (W:=«W») (Donor:=Donor) (Copy:=Copy)
     T data S hist anchorFee strong pulse J
   refine ⟨B,hB,?_⟩
   intro m ratio ratios metricCap hcap

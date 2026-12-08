@@ -86,7 +86,7 @@ def originalStressFrame (x : M) (hx : x ∈ (extChartAt I c).source) : Y ≃L[�
   (NativeStress.coordinateEquiv b).symm.trans (e.continuousLinearEquivAt ℝ x hmem).symm
 
 theorem originalStressFrame_apply (x : M) (hx : x ∈ (extChartAt I c).source) (v : Y) :
-    originalStressFrame b c x hx v =
+    originalStressFrame (I := I) b c x hx v =
       (trivializationAt S (stressBundleCore I M).Fiber c).symmL ℝ x ((NativeStress.coordinateEquiv b).symm v) := by
   let e := trivializationAt S (stressBundleCore I M).Fiber c
   have hmem : x ∈ e.baseSet := by
@@ -104,7 +104,7 @@ def heldChartSquare (f : M → ℝ) (y : E) : Y →L[ℝ] ℝ :=
       (NativeStress.coordinateEquiv b).symm.toContinuousLinearMap
 
 theorem heldChartSquare_smooth (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ,ℝ) ∞ f) :
-    ContDiffOn ℝ ∞ (heldChartSquare b c f) (extChartAt I c).target := by
+    ContDiffOn ℝ ∞ (heldChartSquare (I := I) b c f) (extChartAt I c).target := by
   let a (y : E) (i : Fin n) := fderiv ℝ (f ∘ (extChartAt I c).symm) y (b i)
   have hfun : ContDiffOn ℝ ∞ (f ∘ (extChartAt I c).symm) (extChartAt I c).target :=
     (hf.comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn
@@ -115,9 +115,9 @@ theorem heldChartSquare_smooth (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ,ℝ) �
 
 theorem heldChartSquare_original (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ,ℝ) ∞ f) (x : M)
     (hx : x ∈ (extChartAt I c).source) (v : Y) :
-    heldChartSquare b c f (extChartAt I c x) v =
-      NativeStress.originalSquare (I := I) x (mvfderiv I f x) (originalStressFrame b c x hx v) := by
-  let Q := Stress.referenceNormalSprayStressQuadratic I M x (originalStressFrame b c x hx v)
+    heldChartSquare (I := I) b c f (extChartAt I c x) v =
+      NativeStress.originalSquare (I := I) x (mvfderiv I f x) (originalStressFrame (I := I) b c x hx v) := by
+  let Q := Stress.referenceNormalSprayStressQuadratic I M x (originalStressFrame (I := I) b c x hx v)
   have h := chart_quadratic_square b c x hx Q f (hf.mdifferentiableAt (by simp))
   have hpol (i j : Fin n) : Q.polarBilin (chartCotangent (I := I) b c x i) (chartCotangent (I := I) b c x j) =
       NativeStress.modelPolarRow (b.coord i).toContinuousLinearMap (b.coord j).toContinuousLinearMap
@@ -142,7 +142,7 @@ theorem publicRealAngle_smooth {R U : Type*} [Fintype R] (axis : R ⊕ (R ⊕ U)
     (elem : Fin 2 → Bank n × R → ℤ) (a : Fin 2) (l : Fin (count n)) (i : Fin 2) :
     ContDiff ℝ ∞ (publicRealAngle axis elem a l i) := by
   unfold publicRealAngle
-  exact ContDiff.sum fun _ _ => contDiff_const.mul (contDiff_apply _)
+  exact ContDiff.sum fun _ _ => contDiff_const.mul (contDiff_apply ℝ (fun _ : Fin p => ℝ) _)
 
 theorem publicRealAngle_coe {R U : Type*} [Fintype R] [Fintype U] (axis : R ⊕ (R ⊕ U) ≃ Fin (n/20))
     (elem : Fin 2 → Bank n × R → ℤ) (a : Fin 2) (l : Fin (count n)) (i : Fin 2) (v : Fin (n/20) → ℝ) :
@@ -165,28 +165,28 @@ variable (F : Fin q → M → ℝ) (pub : Fin 2 → Fin (count n) → Fin 2 → 
 private def chartHarmonic (j : Fin q) (l : Fin (count n)) (y : HeldChartMark E p) : Y →L[ℝ] ℝ :=
   let u := angle (recv j) l 0 y.2.1
   let v := angle (recv j) l 1 y.2.1
-  (-Real.cos u) • heldChartSquare b c (pub (recv j) l 0) y.1 +
-    (-Real.cos v) • heldChartSquare b c (pub (recv j) l 1) y.1 +
-    (-Real.cos (u+v)) • heldChartSquare b c (pub (recv j) l 0 + pub (recv j) l 1) y.1
+  (-Real.cos u) • heldChartSquare (I := I) b c (pub (recv j) l 0) y.1 +
+    (-Real.cos v) • heldChartSquare (I := I) b c (pub (recv j) l 1) y.1 +
+    (-Real.cos (u+v)) • heldChartSquare (I := I) b c (pub (recv j) l 0 + pub (recv j) l 1) y.1
 
 /-- Smooth coordinate operator on unrestricted real angle and pulse
 parameters and on the chart target. -/
 def physicalHeldChart (y : HeldChartMark E p) : Y →L[ℝ] EuclideanSpace ℝ (Fin q) :=
-  stackEuclidean fun j => pulseDiagonal pulse y.2.2 j • heldChartSquare b c (F j) y.1 +
+  stackEuclidean fun j => pulseDiagonal pulse y.2.2 j • heldChartSquare (I := I) b c (F j) y.1 +
     (δ*amp j ((extChartAt I c).symm y.1)) •
-      ∑ l, C.mulVec (code j) l • chartHarmonic b c pub recv angle j l y
+      ∑ l, C.mulVec (code j) l • chartHarmonic (I := I) b c pub recv angle j l y
 
 theorem physicalHeldChart_smooth
     (hf : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (F j)) (hp : ∀ a l i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (pub a l i))
     (hm : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (amp j)) (ha : ∀ a l i, ContDiff ℝ ∞ (angle a l i)) :
-    ContDiffOn ℝ ∞ (physicalHeldChart b c F pub recv pulse amp δ C code angle) ((extChartAt I c).target ×ˢ univ) := by
+    ContDiffOn ℝ ∞ (physicalHeldChart (I := I) b c F pub recv pulse amp δ C code angle) ((extChartAt I c).target ×ˢ univ) := by
   let U : Set (HeldChartMark E p) := (extChartAt I c).target ×ˢ univ
   have sq (f : M → ℝ) (h : ContMDiff I 𝓘(ℝ,ℝ) ∞ f) :
-      ContDiffOn ℝ ∞ (fun y : HeldChartMark E p => heldChartSquare b c f y.1) U :=
-    (heldChartSquare_smooth b c f h).comp contDiff_fst.contDiffOn (fun _ hy => hy.1)
+      ContDiffOn ℝ ∞ (fun y : HeldChartMark E p => heldChartSquare (I := I) b c f y.1) U :=
+    (heldChartSquare_smooth (I := I) b c f h).comp contDiff_fst.contDiffOn (fun _ hy => hy.1)
   have angles (a l i) : ContDiff ℝ ∞ (fun y : HeldChartMark E p => angle a l i y.2.1) :=
     (ha a l i).comp (contDiff_fst.comp contDiff_snd)
-  have harmon (j l) : ContDiffOn ℝ ∞ (chartHarmonic b c pub recv angle j l) U :=
+  have harmon (j l) : ContDiffOn ℝ ∞ (chartHarmonic (I := I) b c pub recv angle j l) U :=
     (((angles _ l 0).cos.neg.contDiffOn.smul (sq _ (hp _ l 0))).add
       ((angles _ l 1).cos.neg.contDiffOn.smul (sq _ (hp _ l 1)))).add
       (((angles _ l 0).add (angles _ l 1)).cos.neg.contDiffOn.smul (sq _ ((hp _ l 0).add (hp _ l 1))))
@@ -322,7 +322,7 @@ def nativeIntegerHeldChart {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
   let A := CoupledQuint.measuring pos D.name (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
     (paidSiteColor (n := n))
   let base := fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
-  physicalHeldChart b c (fun i x => solvedScalarFamily A ds base ε x i) (publicScalar axis z raw)
+  physicalHeldChart (I := I) b c (fun i x => solvedScalarFamily A ds base ε x i) (publicScalar axis z raw)
     recv (Fin.last D.beforePulse) (siteAmplitude upperSiteLabel d) δ C (restoredMasterCode z D.name recv (rowCode code))
     (publicRealAngle axis z.elementary)
 
@@ -338,13 +338,13 @@ local notation "layout" => CoupledQuint.measuring pos D.name
   (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
-local notation "Hchart" => nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
+local notation "Hchart" => nativeIntegerHeldChart (I := I) b c D raw z m ρ θ d ds δ C code ε
 local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
 
 theorem nativeIntegerHeldChart_smooth (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (hd : ∀ s, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d s)) (hsol : ContMDiff I 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     ContDiffOn ℝ ∞ Hchart ((extChartAt I c).target ×ˢ univ) := by
-  apply physicalHeldChart_smooth
+  apply physicalHeldChart_smooth (I := I)
   · exact fun i => (ContinuousLinearMap.proj i : (Fin (D.beforePulse+1) → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp hsol
   · exact fun _ _ _ => linearMaterialPotential_smooth _ _ (fun _ => hraw _)
   · exact siteAmplitude_contMDiff upperSiteLabel d hd
@@ -355,15 +355,15 @@ theorem nativeIntegerHeldChart_original (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ)
     (x : M) (hx : x ∈ (extChartAt I c).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi)
     (Q : Y) (j : Fin (D.beforePulse+1)) :
     Hchart (extChartAt I c x,v,s.val) Q j =
-      Hold (x,(fun i => (v i : Real.Angle)),s) (originalStressFrame b c x hx Q) j := by
+      Hold (x,(fun i => (v i : Real.Angle)),s) (originalStressFrame (I := I) b c x hx Q) j := by
   let pub := publicScalar axis z raw
   have hF (i) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun y => Sols y i) :=
     (ContinuousLinearMap.proj i : (Fin (D.beforePulse+1) → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp hsol
   have hpub (a l i) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (pub a l i) :=
     linearMaterialPotential_smooth _ _ (fun _ => hraw _)
-  have eF (i) := heldChartSquare_original b c _ (hF i) x hx Q
-  have eP (a l i) := heldChartSquare_original b c _ (hpub a l i) x hx Q
-  have eS (a l) := heldChartSquare_original b c _ ((hpub a l 0).add (hpub a l 1)) x hx Q
+  have eF (i) := heldChartSquare_original (I := I) b c _ (hF i) x hx Q
+  have eP (a l i) := heldChartSquare_original (I := I) b c _ (hpub a l i) x hx Q
+  have eS (a l) := heldChartSquare_original (I := I) b c _ ((hpub a l 0).add (hpub a l 1)) x hx Q
   have eA (a l i) : (publicAngle axis z.elementary a l i (fun j => (v j : Real.Angle))).cos =
       Real.cos (publicRealAngle axis z.elementary a l i v) := by rw [← publicRealAngle_coe,Real.Angle.cos_coe]
   have eAS (a l) : (publicAngle axis z.elementary a l 0 (fun j => (v j : Real.Angle)) +
@@ -389,11 +389,11 @@ theorem nativeIntegerHeld_kernel_chart (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) 
         ContDiffOn ℝ ∞ R Ω ∧ (∀ t ∈ Ω, (Hchart t).comp (R t) = ContinuousLinearMap.id ℝ _) ∧
         ContDiffOn ℝ ∞ (fun t => (Hchart t).ker.starProjection) Ω ∧
         (∀ t ∈ Ω, (Hchart t).ker.starProjection.range = (Hchart t).ker) ∧
-        ((Hchart y).ker.map (originalStressFrame b c x hx).toLinearEquiv.toLinearMap =
+        ((Hchart y).ker.map (originalStressFrame (I := I) b c x hx).toLinearEquiv.toLinearMap =
           (Hold (x,(fun i => (v i : Real.Angle)),s)).ker) := by
   intro y
   let mark : PaidMark n M lo hi := (x,(fun i => (v i : Real.Angle)),s)
-  let e := originalStressFrame b c x hx
+  let e := originalStressFrame (I := I) b c x hx
   have ident (w j) := nativeIntegerHeldChart_original b c D raw z m ρ θ d ds δ C code ε hraw hsol x hx v s w j
   have onto : Surjective (Hchart y) := by
     intro target
@@ -428,13 +428,13 @@ on the same pulse slab, at one selected positive coupling. -/
 def NativeHeldChartsOn (lo hi : ℝ) : Prop :=
   ∀ (center x : M) (hx : x ∈ (extChartAt I center).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi),
     let y : HeldChartMark E (n/20) := (extChartAt I center x,v,s.val)
-    let H₀ := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε
+    let H₀ := nativeIntegerHeldChart (I := I) b center D raw z m ρ θ d ds δ C code ε
     ∃ Ω : Set (HeldChartMark E (n/20)), IsOpen Ω ∧ y ∈ Ω ∧ Ω ⊆ (extChartAt I center).target ×ˢ univ ∧
       ∃ R : HeldChartMark E (n/20) → EuclideanSpace ℝ (Fin (D.beforePulse+1)) →L[ℝ] Y,
         ContDiffOn ℝ ∞ R Ω ∧ (∀ t ∈ Ω, (H₀ t).comp (R t) = ContinuousLinearMap.id ℝ _) ∧
         ContDiffOn ℝ ∞ (fun t => (H₀ t).ker.starProjection) Ω ∧
         (∀ t ∈ Ω, (H₀ t).ker.starProjection.range = (H₀ t).ker) ∧
-        ((H₀ y).ker.map (originalStressFrame b center x hx).toLinearEquiv.toLinearMap =
+        ((H₀ y).ker.map (originalStressFrame (I := I) b center x hx).toLinearEquiv.toLinearMap =
           (Hold (x,(fun i => (v i : Real.Angle)),s)).ker)
 
 /-- Local frames consisting of exactly the paid number of independent
@@ -442,7 +442,7 @@ smooth stresses, on every actual material chart and every lift. -/
 def NativeHeldFramesOn (lo hi : ℝ) : Prop :=
   ∀ (center x : M) (hx : x ∈ (extChartAt I center).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi),
     let y : HeldChartMark E (n/20) := (extChartAt I center x,v,s.val)
-    let H₀ := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε
+    let H₀ := nativeIntegerHeldChart (I := I) b center D raw z m ρ θ d ds δ C code ε
     ∃ A : Set (HeldChartMark E (n/20)), IsOpen A ∧ y∈A ∧ A ⊆ (extChartAt I center).target ×ˢ univ ∧
       ∃ frame : Fin (2*n-1) → HeldChartMark E (n/20) → Y,
         (∀ i, ContDiffOn ℝ ∞ (frame i) A) ∧ ∀ t ∈ A, LinearIndependent ℝ (fun i => frame i t) ∧
@@ -452,7 +452,7 @@ theorem NativeHeldChartsOn.frames (lo hi : ℝ) (charts : NativeHeldChartsOn b D
     NativeHeldFramesOn b D raw z m ρ θ d ds δ C code ε lo hi := by
   intro center x hx v s
   obtain ⟨Ω,hΩ,hxΩ,sub,R,_,hr,hP,_,_⟩ := charts center x hx v s
-  let H₀ := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε
+  let H₀ := nativeIntegerHeldChart (I := I) b center D raw z m ρ θ d ds δ C code ε
   let y : HeldChartMark E (n/20) := (extChartAt I center x,v,s.val)
   have sur (t) (ht : t∈Ω) : Surjective (H₀ t) := fun w => ⟨R t w,DFunLike.congr_fun (hr t ht) w⟩
   have dim : Module.finrank ℝ (H₀ y).ker = 2*n-1 := by

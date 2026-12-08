@@ -80,7 +80,8 @@ theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A
   refine ⟨reserve,hr,chord,value,?_⟩
   intro K fee B shape observations
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-  intro distance ρ hρ within analytic β positive hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall
+  let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+  intro ρ hρ within analytic β positive hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall
     start cap entrance height supply
   let σ := (s : ℝ)*μ
   let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
@@ -279,7 +280,8 @@ theorem waveform_source_preparation_of_installation {A : BufferedScalarAtlas ι 
         ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤ referenceJetStageQuarter m (slope i)) :
     WaveformSourcePreparation A B g (F m) μ c s hs K fee initial β positive ρ hρ L α := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-  intro h seed
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  have seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
   have original := (entered.2 initial rfl (fun _ ↦ le_rfl)).2.1
   have endSmooth := installed_maps_smooth F P m s slope raw smooth step m le_rfl
   obtain ⟨analytic,priceTail,sameStart,sameAmplitude,reference,reader⟩ :=
@@ -294,8 +296,8 @@ theorem waveform_source_preparation_of_installation {A : BufferedScalarAtlas ι 
   let start := PhysicalIterationState.first (n := n) (M := M) h seed.1 seed.2.1
   have supply : ReachableQuarticComponentSupply A c s hs B.block g (F m) σ K fee β cap ρ start := by
     apply reachable_weight_supply_of_correction_source reader K fee
-    intro r p reached standard entry near source
-    exact component r p reached standard entry near source (reference.before_step rows reached entry)
+    intro r p reached standard entry «near» source
+    exact component r p reached standard entry «near» source (reference.before_step rows reached entry)
   have entrance := (entered.2 analytic sameStart (fun r ↦ (priceTail r).2)).2.1
   obtain ⟨_,_,_,_,_,projected⟩ := height
   have paidHeight : Reference.Draft.heightMargins (R ∘ F m) (fun x y ↦ (riemannianEDist IM x y).toReal)
@@ -310,18 +312,21 @@ section Waveforms
 
 variable {Ord Res Ax Mode Site Reg Donor Copy Labels Harm Channel Leaves : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype Labels] [Fintype Leaves]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
 
 /-- A real waveform installation and its correction sequence at a fixed
 first-amplitude policy. The input is the spray, individual physical
 directions, exact debit decomposition and compatible material windows.
 Both derivative tables and the installed height are generated here. -/
-def WaveformSourceInstallationPlan (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+def WaveformSourceInstallationPlan {Donor Copy Leaves Harm Channel : Type*}
+    [Fintype Donor] [Fintype Copy] [Fintype Leaves] (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (B : PhysicalTransferBlocks A) (R : V →L[ℝ] E a) (cb db L α : ℝ)
     (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r) (ρ : ℝ) (hρ : 0 < ρ)
-    (T : Labels → TerminalFourierData Reg Res Mode X W)
-    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
     (m : ℕ) (rFinal : ℝ) (ratio : ℕ → ℝ) : Prop :=
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -341,7 +346,7 @@ def WaveformSourceInstallationPlan (g auxiliary : MetricData) (A : BufferedScala
       (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
       (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-        AnchoredTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist anchorFee (B.block 0).grade
+        AnchoredTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist anchorFee (B.block 0).grade
           J C δ a' F D slope i (A.chart j) (c j) s z ∨
         StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
         let Z := ((s : ℝ)*slope i) • P i
@@ -371,8 +376,8 @@ theorem exists_anchored_waveform_source_endpoint (g auxiliary : MetricData) (A :
         ∀ (request β : ℕ → ℝ) (requestPos : ∀ r, 0 < request r), (∀ r, 0 ≤ β r) →
           (∀ r, 2*β r ≤ blockExponent r/4096) →
         let initial := weightInitialAllowance request firstCap
-        ∀ (T : Labels → TerminalFourierData Reg Res Mode X W)
-          (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+        ∀ (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+          (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
           (m : ℕ) (rFinal : ℝ), 0 < rFinal → (∀ l, 0 < (data l).terminalRatio) →
           ∀ ratio : ℕ → ℝ, (∀ i < m, 0 < ratio i) →
             ∃ positive : ∀ r, 0 < initial r, WaveformSourceInstallationPlan
@@ -411,9 +416,10 @@ theorem exists_anchored_waveform_source_endpoint (g auxiliary : MetricData) (A :
   have paidFirst : initial 0 ≤ sourceCap := (min_le_right _ firstCap).trans (min_le_right _ _)
   refine ⟨positive,?_⟩
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-  intro distance h J
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  let J := (B.block 1).grade+3
   obtain ⟨C,hC,windows⟩ := exists_anchored_waveform_height_endpoint
-    (Donor := Donor) (Copy := Copy) (Harm := Harm) (Channel := Channel) (Leaves := Leaves)
+    (W := «W») (Donor := Donor) (Copy := Copy) (Harm := Harm) (Channel := Channel) (Leaves := Leaves)
     g auxiliary A metric guard B initial positive capped ρ hρ lowWeight R cb db hcb hdb T data S m hf ht ratio hr
   refine ⟨C,hC,?_⟩
   intro hist

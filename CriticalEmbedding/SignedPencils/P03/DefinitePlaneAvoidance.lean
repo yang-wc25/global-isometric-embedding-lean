@@ -26,6 +26,8 @@ open Set Module Filter Topology MeasureTheory
 open GlobalEmbedding.Paper
 open scoped ContDiff
 
+attribute [local instance 1001] NormedAddCommGroup.toAddCommGroup AddCommGroup.toAddCommMonoid
+
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
 private def planeProjection (D W : Submodule ℝ X) (h : IsCompl D W) : X →L[ℝ] D :=
@@ -93,8 +95,10 @@ theorem testPlaneGraph_bad_image_null (D W : Submodule ℝ X) (h : IsCompl D W)
     (θ.contDiff.comp_contDiffOn hγ').sub
       (contDiff_fst.contDiffOn.clm_apply (π.contDiff.comp_contDiffOn hγ'))
   have hα : ContDiff ℝ ∞ α := by
-    change ContDiff ℝ ∞ (e ∘ Prod.fst)
-    exact e.contDiff.comp contDiff_fst
+    let read : (T × (Fin a → ℝ)) →L[ℝ] (Fin (finrank ℝ T) → ℝ) :=
+      e.toContinuousLinearMap.comp (ContinuousLinearMap.fst ℝ T (Fin a → ℝ))
+    change ContDiff ℝ ∞ read
+    with_unfolding_all exact read.contDiff
   have hnull : volume (α '' bad) = 0 := by
     apply avoidance_image_null_of_locally_null volume bad α
     intro p hp
@@ -105,8 +109,9 @@ theorem testPlaneGraph_bad_image_null (D W : Submodule ℝ X) (h : IsCompl D W)
     let inc : T →L[ℝ] T × (Fin a → ℝ) := ContinuousLinearMap.inl ℝ T (Fin a → ℝ)
     let eval : T →L[ℝ] W := -(ContinuousLinearMap.apply ℝ W (π (γ p.2)))
     have hcomp : (fderiv ℝ f p).comp inc = eval := by
-      have hi : HasFDerivAt (fun L : T => (L,p.2)) inc p.1 :=
-        (hasFDerivAt_id p.1).prodMk (hasFDerivAt_const p.2 p.1)
+      have hi : HasFDerivAt (fun L : T => (L,p.2)) inc p.1 := by
+        simpa only [inc,ContinuousLinearMap.inl_apply,Prod.mk_add_mk,add_zero,zero_add]
+          using (inc.hasFDerivAt (x := p.1)).add_const ((0 : T),p.2)
       have hd := ((hf.contDiffAt (hU.mem_nhds hpU)).differentiableAt (by simp)).hasFDerivAt.comp p.1 hi
       have heval : HasFDerivAt (fun L : T => θ (γ p.2)-L (π (γ p.2))) eval p.1 := by
         simpa only [zero_sub] using (hasFDerivAt_const (θ (γ p.2)) p.1).sub
