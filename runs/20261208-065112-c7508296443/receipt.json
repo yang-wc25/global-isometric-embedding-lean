@@ -1,0 +1,358 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T06:57:13Z",
+  "commit_sha": "f3468871bb5400ae5f906e99fc509fe4e52f4556",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 12,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Incidence.Mainline",
+    "CriticalEmbedding.Coefficients.Mainline",
+    "CriticalEmbedding.Coefficients.NativeStressKernel",
+    "CriticalEmbedding.Convergence.PhysicalCoefficientClass",
+    "CriticalEmbedding.Convergence.PhysicalQuarticComponents",
+    "CriticalEmbedding.Convergence.PhysicalSprayWitness",
+    "CriticalEmbedding.Endpoint.FiniteExitAssembly",
+    "CriticalEmbedding.SignedPencils.P03.FourPointRealCubicCharts",
+    "CriticalEmbedding.SignedPencils.P04.JointShapeSchurOpening",
+    "CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport",
+    "CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow",
+    "CriticalEmbedding.Coefficients.FundedReserveMenu",
+    "CriticalEmbedding.Coefficients.IntegerDetectorWindow",
+    "CriticalEmbedding.Coefficients.PhysicalDonorStrength",
+    "CriticalEmbedding.Coefficients.RewrittenMasterLong",
+    "CriticalEmbedding.SignedPencils.P02.HardyKoszulEdgeMatrix",
+    "CriticalEmbedding.Endpoint.FiniteInstallationAssembly",
+    "CriticalEmbedding.Coefficients.NativePaidHarmonics",
+    "CriticalEmbedding.Coefficients.IntegerDetectedGeometry",
+    "CriticalEmbedding.Coefficients.RelativeCoverNaturality",
+    "CriticalEmbedding.Coefficients.SignedFiniteNaturality",
+    "CriticalEmbedding.Coefficients.SignedRelativeNaturality",
+    "CriticalEmbedding.Convergence.PhysicalNativeDemand",
+    "CriticalEmbedding.Convergence.PhysicalTerminalEntry",
+    "CriticalEmbedding.Endpoint.InstalledQuarticEndpoint",
+    "CriticalEmbedding.SignedPencils.P02.HardyKoszulMatrixSquare",
+    "CriticalEmbedding.Convergence.PhysicalPacketUnits",
+    "CriticalEmbedding.Convergence.PhysicalPacketTransitions",
+    "CriticalEmbedding.Convergence.PhysicalAnalyticClass",
+    "CriticalEmbedding.SignedPencils.P02.HardyKoszulParityTransport",
+    "CriticalEmbedding.Endpoint.IntegerModeAssembly",
+    "CriticalEmbedding.Convergence.PhysicalCorrectionSource",
+    "CriticalEmbedding.Endpoint.ReferencePriceEndpoint",
+    "CriticalEmbedding.Endpoint.QuarticWeightEndpoint",
+    "CriticalEmbedding.Coefficients.ProtectedIntegerGeometry",
+    "CriticalEmbedding.Coefficients.RewrittenMasterSparse"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.NativeStress.nativeHeld_eq_original",
+    "CriticalEmbedding.Coefficients.NativeStress.originalHeld_kernel_finrank",
+    "CriticalEmbedding.Coefficients.NativeStress.physicalWindow_original_floors",
+    "CriticalEmbedding.Convergence.physicalInitialAmplitude_at_initial_height",
+    "CriticalEmbedding.Convergence.exists_prepaid_physical_coefficient_class",
+    "CriticalEmbedding.Convergence.physical_first_entrance_at_coefficient_cap",
+    "CriticalEmbedding.Convergence.PhysicalComparisonCoefficientClass.actual_tables",
+    "CriticalEmbedding.Convergence.QuarticComponentSolve.exists_weight",
+    "CriticalEmbedding.Convergence.physicalIndividualQuarticSolves_of_components",
+    "CriticalEmbedding.Convergence.physicalQuarticPacketSolve_of_components",
+    "CriticalEmbedding.Convergence.quarticMetricPath_off_support",
+    "CriticalEmbedding.Convergence.nativePacketBound_off_support",
+    "CriticalEmbedding.Convergence.QuarticComponentData.modeReady_of_closed_body",
+    "CriticalEmbedding.Convergence.PhysicalSpraySource.install_at_scale",
+    "CriticalEmbedding.Convergence.exists_physicalSprayWitness",
+    "CriticalEmbedding.Endpoint.physicalTransferBlocksOfExitFamily",
+    "CriticalEmbedding.Endpoint.movingGerm_of_physicalFiniteStep",
+    "CriticalEmbedding.Endpoint.physicalPairBounds_of_finite_step",
+    "CriticalEmbedding.Endpoint.finiteExitCap_native",
+    "CriticalEmbedding.Endpoint.finiteExitContinuation_of_quartic",
+    "CriticalEmbedding.Endpoint.exists_finite_quartic_endpoint",
+    "CriticalEmbedding.Endpoint.exists_atlas_finite_quartic_endpoint",
+    "CriticalEmbedding.SignedPencils.P04.exists_shape_schur_target_section",
+    "CriticalEmbedding.SignedPencils.P04.exists_full_shape_opening_geometry",
+    "CriticalEmbedding.SignedPencils.P04.metricRowRightInverse_smooth",
+    "CriticalEmbedding.SignedPencils.P04.eventually_ordinary_shape_phase_in",
+    "CriticalEmbedding.SignedPencils.P04.eventually_full_shape_spectral_endpoints",
+    "CriticalEmbedding.Coefficients.FundedDirection.reserve_in_original_menu",
+    "CriticalEmbedding.Coefficients.FundedDirection.held_one_two_of_original_pass",
+    "CriticalEmbedding.Coefficients.FlagStarRows.compact_detector_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.integer_detector_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.affineDonorStrength_fails_inverse_estimate",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ClosedCopyPrograms.physical_weights",
+    "CriticalEmbedding.Coefficients.FlagStarRows.InstalledRewrittenSites.physical_weights",
+    "CriticalEmbedding.Coefficients.FlagStarRows.publicRead_chart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_rewritten_master_M1",
+    "CriticalEmbedding.Coefficients.FlagStarRows.publicAngle_physical",
+    "CriticalEmbedding.Coefficients.FlagStarRows.publicHarmonic_eq_primaryHessian",
+    "CriticalEmbedding.Coefficients.FlagStarRows.installed_native_paid_window",
+    "CriticalEmbedding.SignedPencils.P02.hardyPhysicalKoszul_symmetric",
+    "CriticalEmbedding.SignedPencils.P02.hardyPhysicalKoszulEntry_compactCommutes",
+    "CriticalEmbedding.SignedPencils.P03.four_real_row_images_with_cost",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_real_cubic_bad_charts",
+    "CriticalEmbedding.SignedPencils.P04.normalizedStressGraph_uniform_near_self",
+    "CriticalEmbedding.SignedPencils.P04.normalizedStressGraph_uniform_signed_floor",
+    "CriticalEmbedding.Coefficients.FlagStarRows.continuous_publicAngle",
+    "CriticalEmbedding.Coefficients.FlagStarRows.primaryHessian_torus_contraction",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_long_public_products",
+    "CriticalEmbedding.Endpoint.InstallationDisplacementGerm.contMDiffAt",
+    "CriticalEmbedding.Endpoint.InstallationDisplacementGerm.project",
+    "CriticalEmbedding.Endpoint.exists_installation_displacement_price",
+    "CriticalEmbedding.Endpoint.FiniteInstallationNativeSteps.smooth_prefix",
+    "CriticalEmbedding.Endpoint.installationValueCost_le_derivativeCost",
+    "CriticalEmbedding.Endpoint.exists_finite_installation_to_of_native_steps",
+    "CriticalEmbedding.Endpoint.installationDisplacementGerm_of_coordinates",
+    "CriticalEmbedding.Endpoint.finiteInstallationNativeSteps_of_coordinates",
+    "CriticalEmbedding.Endpoint.FiniteInstallationTo.zeroCorrectionHeight",
+    "CriticalEmbedding.Endpoint.exists_finite_installation_height_and_entry",
+    "CriticalEmbedding.Endpoint.exists_finite_installation_height_and_entry_at_scale",
+    "CriticalEmbedding.Coefficients.RelativeCoverNaturality.sequenceMap",
+    "CriticalEmbedding.Coefficients.RelativeCoverNaturality.connecting_natural",
+    "CriticalEmbedding.Coefficients.RelativeCoverNaturality.original_cover_comparison",
+    "CriticalEmbedding.Coefficients.SignedFiniteNaturality.descend_natural",
+    "CriticalEmbedding.Coefficients.SignedFiniteNaturality.original_pair_comparison_of_finite_generators",
+    "CriticalEmbedding.Coefficients.SignedRelativeNaturality.originalClass_natural",
+    "CriticalEmbedding.Coefficients.SignedRelativeNaturality.base_cover_excision",
+    "CriticalEmbedding.Coefficients.FlagStarRows.elect_detected_integer_geometry",
+    "CriticalEmbedding.Convergence.chartComparisonDemand_native_original_eq",
+    "CriticalEmbedding.Convergence.physicalNativeDemand_pair_units",
+    "CriticalEmbedding.Convergence.nativeComparisonDemand_high_jets",
+    "CriticalEmbedding.Convergence.quarticWeightSlot_of_componentGerms",
+    "CriticalEmbedding.Convergence.TerminalStageReading.jet",
+    "CriticalEmbedding.Convergence.FourPartEntryMaterial.prices",
+    "CriticalEmbedding.Convergence.exists_fourPart_terminal_entry_plan",
+    "CriticalEmbedding.Convergence.exists_paid_terminal_observations",
+    "CriticalEmbedding.Convergence.exists_physicalTerminalEntry",
+    "CriticalEmbedding.Endpoint.exists_fixed_scale_quartic_endpoint",
+    "CriticalEmbedding.Endpoint.finiteQuarticEndpoint_of_fixed_scale",
+    "CriticalEmbedding.Endpoint.installedQuarticAmplitude_spec",
+    "CriticalEmbedding.Endpoint.exists_installed_quartic_endpoint",
+    "CriticalEmbedding.Endpoint.installedQuarticSeries_of_run",
+    "CriticalEmbedding.Endpoint.InstalledQuarticResult.realizes",
+    "CriticalEmbedding.Endpoint.exists_critical_reference_installed_quartic_endpoint",
+    "CriticalEmbedding.SignedPencils.P02.rectangularHilbertMap_compact",
+    "CriticalEmbedding.SignedPencils.P02.hardyKoszulVectorFaceMap_transpose",
+    "CriticalEmbedding.SignedPencils.P02.hardyKoszulMatrix_compactSquare",
+    "CriticalEmbedding.Convergence.linearStrain_reference_smul",
+    "CriticalEmbedding.Convergence.QuarticModeGerm.reference_rescale",
+    "CriticalEmbedding.Convergence.QuarticComponentData.ModeReady.of_normalized_reference",
+    "CriticalEmbedding.Convergence.QuarticComponentData.MeanReady.of_normalized_reference",
+    "CriticalEmbedding.Convergence.quarticPacketComponent_chart_transition",
+    "CriticalEmbedding.Convergence.packet_demodulation_chart_transition",
+    "CriticalEmbedding.Convergence.packetTransport_chart_jet",
+    "CriticalEmbedding.Convergence.QuarticSourceMode.observed_germ",
+    "CriticalEmbedding.Convergence.QuarticComponentData.modeReady_of_source_packet",
+    "CriticalEmbedding.Convergence.exists_prepaid_physicalAnalyticClass",
+    "CriticalEmbedding.Convergence.PhysicalAnalyticState.native_tables",
+    "CriticalEmbedding.SignedPencils.P02.hardyKoszulCoordinates_parity",
+    "CriticalEmbedding.SignedPencils.P02.hardyKoszulCoordinates_antipodal",
+    "CriticalEmbedding.Endpoint.exists_priced_placed_integer_mode",
+    "CriticalEmbedding.Endpoint.IntegerModeObservation.active",
+    "CriticalEmbedding.Endpoint.modeReady_of_integer_observations",
+    "CriticalEmbedding.Endpoint.quarticComponentSolve_of_integer_modes",
+    "CriticalEmbedding.Convergence.exists_prepaid_physicalCorrectionSource",
+    "CriticalEmbedding.Endpoint.finiteExitCap_congr_at",
+    "CriticalEmbedding.Endpoint.installedQuarticAmplitude_initial_congr",
+    "CriticalEmbedding.Endpoint.exists_refined_endpoint_reference_tail",
+    "CriticalEmbedding.Endpoint.EndpointReferenceTable.on_run",
+    "CriticalEmbedding.Endpoint.FixedScaleQuarticEndpoint.installed_reference_prices",
+    "CriticalEmbedding.Endpoint.exists_reference_priced_installed_endpoint",
+    "CriticalEmbedding.Endpoint.ReferencePricedInstalledResult.realizes",
+    "CriticalEmbedding.Endpoint.PricedQuarticWeights.packet",
+    "CriticalEmbedding.Endpoint.exists_step_of_successive_weight_solves",
+    "CriticalEmbedding.Endpoint.weightContinuation_of_reachable_solves",
+    "CriticalEmbedding.Endpoint.RecordedWeightResult.fixedScale",
+    "CriticalEmbedding.Endpoint.RecordedWeightResult.packetSeries",
+    "CriticalEmbedding.Endpoint.InstalledWeightResult.installedQuartic",
+    "CriticalEmbedding.Endpoint.exists_fixed_weight_endpoint",
+    "CriticalEmbedding.Endpoint.exists_installed_weight_endpoint",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_protected_integer_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.elect_protected_integer_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.padded_master_equation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.rewritten_master_graph",
+    "CriticalEmbedding.Coefficients.FlagStarRows.reduced_master_rank",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_short_master_rank"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Incidence/Mainline.lean": {
+      "bytes": 3117,
+      "git_blob_sha": "786aa082676d2a159a2ccc3b8e86de3fc4178cdb"
+    },
+    "CriticalEmbedding/Coefficients/Mainline.lean": {
+      "bytes": 47768,
+      "git_blob_sha": "a77e39d732e281a140e867d381cc8bfc78c8c62f"
+    },
+    "CriticalEmbedding/Coefficients/NativeStressKernel.lean": {
+      "bytes": 17075,
+      "git_blob_sha": "1f7fe2b32f75e47cd641b380b17eebddb379dd3c"
+    },
+    "CriticalEmbedding/Convergence/PhysicalCoefficientClass.lean": {
+      "bytes": 12117,
+      "git_blob_sha": "067b402f8a04c53117845d843b4d29e23ca80c31"
+    },
+    "CriticalEmbedding/Convergence/PhysicalQuarticComponents.lean": {
+      "bytes": 19943,
+      "git_blob_sha": "87a5b4e202f7fb2149696c11c42bab40f9660330"
+    },
+    "CriticalEmbedding/Convergence/PhysicalSprayWitness.lean": {
+      "bytes": 9276,
+      "git_blob_sha": "da81db32d7dca38757dba210d68dc24d98ade3d0"
+    },
+    "CriticalEmbedding/Endpoint/FiniteExitAssembly.lean": {
+      "bytes": 27593,
+      "git_blob_sha": "6edf29c04c15da3c7b206bc9cb3ad46ca568e150"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointRealCubicCharts.lean": {
+      "bytes": 19508,
+      "git_blob_sha": "e7ea04301331f20da585a036a98d5e9fb053dea0"
+    },
+    "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean": {
+      "bytes": 27275,
+      "git_blob_sha": "e6efc34882f83cf7f1db4a1ca84566644ae71a41"
+    },
+    "CriticalEmbedding/SignedPencils/P04/NormalizedStressTransport.lean": {
+      "bytes": 13488,
+      "git_blob_sha": "b3ad2a9d4a552b59df08173805de8f367a682f35"
+    },
+    "CriticalEmbedding/SignedPencils/P04/PhysicalShapePhaseWindow.lean": {
+      "bytes": 21863,
+      "git_blob_sha": "4dc1d2d8caf41e29dcf37ae472658ad2d2b2b276"
+    },
+    "CriticalEmbedding/Coefficients/FundedReserveMenu.lean": {
+      "bytes": 23001,
+      "git_blob_sha": "ec4992a217504033502f4eedf74a098443bf9b37"
+    },
+    "CriticalEmbedding/Coefficients/IntegerDetectorWindow.lean": {
+      "bytes": 13611,
+      "git_blob_sha": "f001865b9844c448fba09d272a2736e33653b370"
+    },
+    "CriticalEmbedding/Coefficients/PhysicalDonorStrength.lean": {
+      "bytes": 10295,
+      "git_blob_sha": "a42d8b90d4561dc79acc4d7033550414f579cf2f"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenMasterLong.lean": {
+      "bytes": 18552,
+      "git_blob_sha": "ae1024240d1e6753694cf6cf5791052077ee1c2b"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyKoszulEdgeMatrix.lean": {
+      "bytes": 22849,
+      "git_blob_sha": "a1c7388f9ca68fb308fe0c78d020134fc9e14c1c"
+    },
+    "CriticalEmbedding/Endpoint/FiniteInstallationAssembly.lean": {
+      "bytes": 26013,
+      "git_blob_sha": "aa35b41d1b528b8150b9aa266cf1a807ad1a5a2d"
+    },
+    "CriticalEmbedding/Coefficients/NativePaidHarmonics.lean": {
+      "bytes": 16740,
+      "git_blob_sha": "38daf9704342f16fbd5cf6a42a1dedd12067640c"
+    },
+    "CriticalEmbedding/Coefficients/IntegerDetectedGeometry.lean": {
+      "bytes": 12733,
+      "git_blob_sha": "921aa55d35f7380f984ca6b973bfcc0c83547d0d"
+    },
+    "CriticalEmbedding/Coefficients/RelativeCoverNaturality.lean": {
+      "bytes": 7755,
+      "git_blob_sha": "7a49f851879889aed42016ad87a68993d57313e7"
+    },
+    "CriticalEmbedding/Coefficients/SignedFiniteNaturality.lean": {
+      "bytes": 10323,
+      "git_blob_sha": "c3364cbf66eca271fd43eb87e9e453da5a17f4ec"
+    },
+    "CriticalEmbedding/Coefficients/SignedRelativeNaturality.lean": {
+      "bytes": 9437,
+      "git_blob_sha": "d2e9ef0bab7be788b58e70fa46727f11a2d32bba"
+    },
+    "CriticalEmbedding/Convergence/PhysicalNativeDemand.lean": {
+      "bytes": 10832,
+      "git_blob_sha": "cae345fdc7cbbef43c6fc48c590132692c8e1d49"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean": {
+      "bytes": 35183,
+      "git_blob_sha": "edb6360d65dd3aa0a9cc1c9ad69ed37a21509299"
+    },
+    "CriticalEmbedding/Endpoint/InstalledQuarticEndpoint.lean": {
+      "bytes": 27974,
+      "git_blob_sha": "9d45e5aa0327c50fa93d8e6ce11b28ae976baa0d"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyKoszulMatrixSquare.lean": {
+      "bytes": 8108,
+      "git_blob_sha": "0d5000b80798603afc8a118c89c7773b75d28394"
+    },
+    "CriticalEmbedding/Convergence/PhysicalPacketUnits.lean": {
+      "bytes": 9308,
+      "git_blob_sha": "872ebe04ad1d7dc23387b7c323902870ff1eb07e"
+    },
+    "CriticalEmbedding/Convergence/PhysicalPacketTransitions.lean": {
+      "bytes": 30473,
+      "git_blob_sha": "51c2516cc009b26e27183aa9844350d2fec2be04"
+    },
+    "CriticalEmbedding/Convergence/PhysicalAnalyticClass.lean": {
+      "bytes": 12082,
+      "git_blob_sha": "515b3a7a35e97bee7a62d9fd5c5c79b01fc29838"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyKoszulParityTransport.lean": {
+      "bytes": 7269,
+      "git_blob_sha": "596372b053dac47603888242f109c0d03aa89a49"
+    },
+    "CriticalEmbedding/Endpoint/IntegerModeAssembly.lean": {
+      "bytes": 34630,
+      "git_blob_sha": "66dc94fafc127e39e66a29f16fd2aea0a3c6c4e2"
+    },
+    "CriticalEmbedding/Convergence/PhysicalCorrectionSource.lean": {
+      "bytes": 24988,
+      "git_blob_sha": "181cb0efcb0ccb8ffb60c6ea7ed707ac687b7126"
+    },
+    "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean": {
+      "bytes": 20637,
+      "git_blob_sha": "9174c54b7708958b2bab74c53f6d6cef109390db"
+    },
+    "CriticalEmbedding/Endpoint/QuarticWeightEndpoint.lean": {
+      "bytes": 30995,
+      "git_blob_sha": "76ae922dcd3eb0239abb795769085646ab3c22df"
+    },
+    "CriticalEmbedding/Coefficients/ProtectedIntegerGeometry.lean": {
+      "bytes": 11743,
+      "git_blob_sha": "e0cc5b224e9aab5ef077853cebd54ecaa46baa67"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenMasterSparse.lean": {
+      "bytes": 18824,
+      "git_blob_sha": "ad76d8d52b51425f169d8c5842a1d4ec3a06465b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/Endpoint/QuarticWeightEndpoint.lean:362: caps that still admit its first state. The atlas price, reserve and the blocks"
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Incidence.Mainline CriticalEmbedding.Coefficients.Mainline CriticalEmbedding.Coefficients.NativeStressKernel CriticalEmbedding.Convergence.PhysicalCoefficientClass CriticalEmbedding.Convergence.PhysicalQuarticComponents CriticalEmbedding.Convergence.PhysicalSprayWitness CriticalEmbedding.Endpoint.FiniteExitAssembly CriticalEmbedding.SignedPencils.P03.FourPointRealCubicCharts CriticalEmbedding.SignedPencils.P04.JointShapeSchurOpening CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow CriticalEmbedding.Coefficients.FundedReserveMenu CriticalEmbedding.Coefficients.IntegerDetectorWindow CriticalEmbedding.Coefficients.PhysicalDonorStrength CriticalEmbedding.Coefficients.RewrittenMasterLong CriticalEmbedding.SignedPencils.P02.HardyKoszulEdgeMatrix CriticalEmbedding.Endpoint.FiniteInstallationAssembly CriticalEmbedding.Coefficients.NativePaidHarmonics CriticalEmbedding.Coefficients.IntegerDetectedGeometry CriticalEmbedding.Coefficients.RelativeCoverNaturality CriticalEmbedding.Coefficients.SignedFiniteNaturality CriticalEmbedding.Coefficients.SignedRelativeNaturality CriticalEmbedding.Convergence.PhysicalNativeDemand CriticalEmbedding.Convergence.PhysicalTerminalEntry CriticalEmbedding.Endpoint.InstalledQuarticEndpoint CriticalEmbedding.SignedPencils.P02.HardyKoszulMatrixSquare CriticalEmbedding.Convergence.PhysicalPacketUnits CriticalEmbedding.Convergence.PhysicalPacketTransitions CriticalEmbedding.Convergence.PhysicalAnalyticClass CriticalEmbedding.SignedPencils.P02.HardyKoszulParityTransport CriticalEmbedding.Endpoint.IntegerModeAssembly CriticalEmbedding.Convergence.PhysicalCorrectionSource CriticalEmbedding.Endpoint.ReferencePriceEndpoint CriticalEmbedding.Endpoint.QuarticWeightEndpoint CriticalEmbedding.Coefficients.ProtectedIntegerGeometry CriticalEmbedding.Coefficients.RewrittenMasterSparse",
+      "exit_code": 1,
+      "duration_sec": 323.91,
+      "output_bytes": 2003558
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 365.28
+}
