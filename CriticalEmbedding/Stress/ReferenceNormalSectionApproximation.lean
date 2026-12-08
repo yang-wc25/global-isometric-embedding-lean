@@ -3419,3 +3419,187 @@ theorem exists_local_stabilized_normal_bubble_sections_precomp {n : ℕ} {M : Ty
     · rw [hdet, hdetm, finrank_euclideanSpace_fin]
 
 end CriticalEmbedding.Stress
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Filter
+open scoped ContDiff Topology
+
+/-- The full tangent, pole-derivative, and normal columns of one reparameterized
+bubble are compared in its actual tangent-normal frame at the positive pole. -/
+theorem exists_fixed_chart_stabilized_normal_bubble_precomp_with_pole_determinants
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (PreEu n) M]
+    [IsManifold 𝓘(ℝ, PreEu n) ∞ M] (i : M → PreEu (2*n))
+    (hi : ContMDiff 𝓘(ℝ, PreEu n) 𝓘(ℝ, PreEu (2*n)) ∞ i)
+    (hinj : ∀ m, Function.Injective (mfderiv 𝓘(ℝ, PreEu n) 𝓘(ℝ, PreEu (2*n)) i m))
+    (s : M → PreEu (2*n)) (hs : ContMDiff 𝓘(ℝ, PreEu n) 𝓘(ℝ, PreEu (2*n)) ∞ s)
+    (hn : ∀ m, s m ∈ normalSpace (I := 𝓘(ℝ, PreEu n)) i m) (m₀ : M)
+    (hs₀ : s m₀ ≠ 0) (R : PreEu n ≃ₗᵢ[ℝ] PreEu n) :
+    let κ := extChartAt 𝓘(ℝ, PreEu n) m₀
+    let x₀ := κ m₀
+    let A := s ∘ κ.symm
+    let D := fderiv ℝ (i ∘ κ.symm)
+    let ν := fun x ↦ normalSpace (I := 𝓘(ℝ, PreEu n)) i (κ.symm x)
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v, (0 : ℝ))
+    let last := WithLp.toLp 2 ((0 : PreEu (2*n)), (1 : ℝ))
+    ∃ (r : ℝ) (α : PreEu n) (N' S' : PreEu n → PreStab (2*n)),
+      let d := r / 12
+      let pos := x₀ + d • R.symm α
+      let neg := x₀ - d • R.symm α
+      0 < r ∧ ‖α‖ = 1 ∧ Metric.closedBall x₀ r ⊆ κ.target ∧
+      (∀ x ∈ Metric.closedBall x₀ r, A x ≠ 0) ∧
+      ContDiffOn ℝ ∞ N' κ.target ∧ ContDiffOn ℝ ∞ S' κ.target ∧ (∀ x, ‖N' x‖ = 1) ∧
+      (∀ x ∈ κ.target, (N' x).fst ∈ ν x ∧ (S' x).fst ∈ ν x) ∧
+      (∀ x, inner ℝ (S' x) (N' x) = 0) ∧
+      (∀ x, x ∉ Metric.closedBall x₀ r → N' x = last ∧ S' x = hor (A x)) ∧
+      pos ∈ Metric.ball x₀ (r / 4) ∧ neg ∈ Metric.ball x₀ (r / 4) ∧ pos ≠ neg ∧
+      κ.symm pos ≠ κ.symm neg ∧ A pos ≠ 0 ∧ A neg ≠ 0 ∧
+      (∀ x, S' x = 0 ↔ A x = 0 ∨ x = pos ∨ x = neg) ∧
+      (∀ y, A y = 0 → ∀ᶠ x in 𝓝 y, N' x = last ∧ S' x = hor (A x)) ∧
+      (∀ σ : ℝ, σ = 1 ∨ σ = -1 →
+        let p := x₀ + d • R.symm (σ • α)
+        HasFDerivAt S' (fderiv ℝ S' p) p ∧
+        (∀ h, ‖fderiv ℝ S' p h‖ = d⁻¹ * ‖h‖) ∧
+        Function.Injective (fderiv ℝ S' p) ∧ (fderiv ℝ S' p).toLinearMap.range =
+          (ν p).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N' p)ᗮ) ∧
+      ∃ (ℓpos : PreEu n ≃ₗᵢ[ℝ] ν pos)
+        (E : (PreEu n × PreStab n) ≃L[ℝ] PreStab (2*n))
+        (Fp Fm : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n)) (ρ : ℝ),
+        let detAt := fun F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n) ↦
+          (E.symm.toLinearEquiv.toLinearMap.comp F.toLinearMap).det
+        (∀ (v : PreEu n) (w : PreStab n),
+          E (v, w) = WithLp.toLp 2 (D pos v + (ℓpos w.fst : PreEu (2*n)), w.snd)) ∧
+        N' pos = hor (ℓpos α : PreEu (2*n)) ∧
+        (∀ h, fderiv ℝ S' pos h = WithLp.toLp 2
+          ((ℓpos ((-d⁻¹) • (R h - inner ℝ α (R h) • α)) : PreEu (2*n)),
+            -d⁻¹ * inner ℝ α (R h))) ∧
+        (∀ (v h : PreEu n) (t : ℝ), Fp (v, WithLp.toLp 2 (h, t)) =
+          hor (D pos v) + fderiv ℝ S' pos h + t • N' pos) ∧
+        (∀ (v h : PreEu n) (t : ℝ), Fm (v, WithLp.toLp 2 (h, t)) =
+          hor (D neg v) + fderiv ℝ S' neg h + t • N' neg) ∧
+        0 < ρ ∧ detAt Fp = -((-d⁻¹)^n) * R.toLinearEquiv.toLinearMap.det ∧
+        detAt Fm = ρ * (-((d⁻¹)^n) * R.toLinearEquiv.toLinearMap.det) ∧
+        detAt Fp ≠ 0 ∧ detAt Fm ≠ 0 ∧ detAt Fm = ρ * ((-1 : ℝ)^n * detAt Fp) := by
+  classical
+  intro κ x₀ A D ν hor last
+  have hO : IsOpen κ.target := isOpen_extChartAt_target (I := 𝓘(ℝ, PreEu n)) m₀
+  have ha : ContMDiffOn 𝓘(ℝ, PreEu n) 𝓘(ℝ, PreEu n) ∞ κ.symm κ.target :=
+    contMDiffOn_extChartAt_symm m₀
+  have hA : ContDiffOn ℝ ∞ A κ.target := (hs.comp_contMDiffOn ha).contDiffOn
+  have h₀ : A x₀ ≠ 0 := by
+    change s ((extChartAt 𝓘(ℝ, PreEu n) m₀).symm
+      (extChartAt 𝓘(ℝ, PreEu n) m₀ m₀)) ≠ 0
+    rwa [extChartAt_to_inv]
+  obtain ⟨U, L, r, α, Fflat, N', S', hfields⟩ :=
+    exists_local_stabilized_normal_bubble_sections_precomp i hi hinj κ.symm κ.target hO
+      ha A hA (fun x _ ↦ hn (κ.symm x)) x₀ (mem_extChartAt_target m₀) h₀ R
+  obtain ⟨hU, _, hUO, hL, hIL, hr, hRU, hknz, hα, _, hN, hS, hunit,
+    hnormal, horth, _, hout, hpb, hmb, hne, hzero, hgerm, hjets,
+    Bp, Bm, hCp, hCm, hdetp, hdetm⟩ := hfields
+  refine ⟨r, α, N', S', ?_⟩
+  intro d pos neg
+  let T := fun x (w : PreStab n) ↦ WithLp.toLp 2 (L x w.fst, w.snd)
+  let K := Metric.closedBall x₀ (r / 2)
+  have hsmall : Metric.ball x₀ (r / 4) ⊆ K :=
+    (Metric.ball_subset_ball (by linarith : r / 4 ≤ r / 2)).trans Metric.ball_subset_closedBall
+  have hKR : K ⊆ Metric.closedBall x₀ r := Metric.closedBall_subset_closedBall (half_le_self hr.le)
+  have hKU : K ⊆ U := hKR.trans hRU
+  have hpk : pos ∈ K := hsmall hpb
+  have hmk : neg ∈ K := hsmall hmb
+  have hmaterial : κ.symm pos ≠ κ.symm neg := by
+    intro he
+    exact hne ((κ.right_inv (hUO (hKU hpk))).symm.trans
+      ((congrArg (fun m ↦ κ m) he).trans (κ.right_inv (hUO (hKU hmk)))))
+  refine ⟨hr, hα, hRU.trans hUO, hknz, hN, hS, hunit, hnormal, horth, hout,
+    hpb, hmb, hne, hmaterial, hknz pos (hKR hpk), hknz neg (hKR hmk),
+    hzero, hgerm, ?_, ?_⟩
+  · intro σ hσ p
+    have hj := hjets σ hσ
+    exact ⟨hj.2.1, fun h ↦ (hj.2.2.1 h).2, hj.2.2.2.1, hj.2.2.2.2⟩
+  · obtain ⟨ℓpos, hℓpos⟩ := hIL pos (hKU hpk)
+    let J := fun x ↦ (L x).comp ℓpos.symm.toContinuousLinearEquiv.toContinuousLinearMap
+    have hJ : ContDiffOn ℝ ∞ J U := hL.clm_comp contDiffOn_const
+    have hk (x : PreEu n) (hx : x ∈ U) : ∃ k : ν pos ≃ₗᵢ[ℝ] ν x,
+        ∀ v : ν pos, J x v = (k v : PreEu (2*n)) := by
+      obtain ⟨l, hl⟩ := hIL x hx
+      exact ⟨ℓpos.symm.trans l, fun v ↦ hl (ℓpos.symm v)⟩
+    obtain ⟨Φ, hΦ, hΦraw, hΦbij⟩ := exists_fixed_chart_stabilized_tangent_normal_frame
+      i hi hinj m₀ U hU hUO (ν pos) ℓpos J hJ hk
+    have hΦval (x v : PreEu n) (w : PreStab n) :
+        Φ x (v,w) = WithLp.toLp 2 (D x v + L x w.fst, w.snd) := by
+      rw [hΦraw]
+      change WithLp.toLp 2 (D x v + L x (ℓpos.symm (ℓpos w.fst)), w.snd) = _
+      rw [ℓpos.symm_apply_apply]
+    have hsplit (x v : PreEu n) (w : PreStab n) : Φ x (v,w) = hor (D x v) + T x w := by
+      rw [hΦval]
+      change WithLp.toLp 2 (D x v + L x w.fst, w.snd) =
+        WithLp.toLp 2 (D x v + L x w.fst, (0 : ℝ) + w.snd)
+      rw [zero_add]
+    let detR := R.toLinearEquiv.toLinearMap.det
+    have hcancel : (-1 : ℝ)^n * (-d⁻¹)^n = (d⁻¹)^n := by
+      rw [← mul_pow, neg_one_mul, neg_neg]
+    have hcoef : (-1 : ℝ)^n * (-((-d⁻¹)^n) * detR) = -((d⁻¹)^n) * detR := by
+      calc
+        _ = -(((-1 : ℝ)^n) * (-d⁻¹)^n) * detR := by ring
+        _ = _ := by rw [hcancel]
+    have hpar : Bm.toLinearMap.det = (-1 : ℝ)^n * Bp.toLinearMap.det := by
+      rw [hdetm, hdetp, hcoef]
+    obtain ⟨E, Fp, Fm, ρ, hE, hFp, hFm, hρ, hfactor, hnzp, hnzm⟩ :=
+      exists_connected_stabilized_pole_blocks K (convex_closedBall x₀ (r / 2)).isPreconnected
+        Φ (hΦ.mono hKU) (fun x hx ↦ (hΦbij x (hKU hx)).2.2) pos neg hpk hmk Bp Bm hpar
+    refine ⟨ℓpos, E, Fp, Fm, ρ, ?_⟩
+    intro detAt
+    have hanchor (v : PreEu n) (w : PreStab n) :
+        E (v,w) = WithLp.toLp 2 (D pos v + (ℓpos w.fst : PreEu (2*n)), w.snd) := by
+      calc
+        E (v,w) = Φ pos (v,w) := DFunLike.congr_fun hE (v,w)
+        _ = WithLp.toLp 2 (D pos v + L pos w.fst, w.snd) := hΦval pos v w
+        _ = _ := by rw [hℓpos w.fst]
+    have hTpos (w : PreStab n) : T pos w =
+        WithLp.toLp 2 ((ℓpos w.fst : PreEu (2*n)), w.snd) :=
+      congrArg (fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v, w.snd)) (hℓpos w.fst)
+    have hNpos : N' pos = hor (ℓpos α : PreEu (2*n)) := by
+      have he : N' pos = T pos (WithLp.toLp 2 (α, (0 : ℝ))) := by
+        simpa only [one_smul] using (hjets 1 (Or.inl rfl)).1
+      exact he.trans (hTpos _)
+    have hDpos (h : PreEu n) : fderiv ℝ S' pos h = WithLp.toLp 2
+        ((ℓpos ((-d⁻¹) • (R h - inner ℝ α (R h) • α)) : PreEu (2*n)),
+          -d⁻¹ * inner ℝ α (R h)) := by
+      have he : fderiv ℝ S' pos h = T pos (WithLp.toLp 2
+          ((-d⁻¹) • (R h - inner ℝ α (R h) • α), -d⁻¹ * inner ℝ α (R h))) := by
+        simpa only [one_smul, neg_one_mul] using ((hjets 1 (Or.inl rfl)).2.2.1 h).1
+      exact he.trans (hTpos _)
+    have hcolp (h : PreEu n) (t : ℝ) :
+        T pos (Bp (WithLp.toLp 2 (h, t))) = fderiv ℝ S' pos h + t • N' pos := hCp h t
+    have hcolm (h : PreEu n) (t : ℝ) :
+        T neg (Bm (WithLp.toLp 2 (h, t))) = fderiv ℝ S' neg h + t • N' neg := hCm h t
+    have hfullp (v h : PreEu n) (t : ℝ) : Fp (v, WithLp.toLp 2 (h, t)) =
+        hor (D pos v) + fderiv ℝ S' pos h + t • N' pos := by
+      rw [hFp, hsplit, hcolp, add_assoc]
+    have hfullm (v h : PreEu n) (t : ℝ) : Fm (v, WithLp.toLp 2 (h, t)) =
+        hor (D neg v) + fderiv ℝ S' neg h + t • N' neg := by
+      rw [hFm, hsplit, hcolm, add_assoc]
+    have hcenter : E.symm.toLinearEquiv.toLinearMap.comp Fp.toLinearMap =
+        (LinearMap.id : PreEu n →ₗ[ℝ] PreEu n).prodMap Bp.toLinearMap := by
+      apply LinearMap.ext
+      rintro ⟨v, w⟩
+      change E.symm (Fp (v, w)) = (v, Bp w)
+      calc
+        E.symm (Fp (v, w)) = E.symm (Φ pos (v, Bp w)) :=
+          congrArg (fun z ↦ E.symm z) (hFp v w)
+        _ = E.symm (E (v, Bp w)) := congrArg (fun z ↦ E.symm z)
+          (DFunLike.congr_fun hE (v, Bp w)).symm
+        _ = (v, Bp w) := E.symm_apply_apply _
+    have hphysicalModel : detAt Fp = Bp.toLinearMap.det := by
+      change (E.symm.toLinearEquiv.toLinearMap.comp Fp.toLinearMap).det = _
+      rw [hcenter, LinearMap.det_prodMap, LinearMap.det_id, one_mul]
+    have hphysicalPos : detAt Fp = -((-d⁻¹)^n) * detR := hphysicalModel.trans hdetp
+    have hphysicalNeg : detAt Fm = ρ * (-((d⁻¹)^n) * detR) := by
+      calc
+        _ = ρ * ((-1 : ℝ)^n * detAt Fp) := hfactor
+        _ = _ := by rw [hphysicalPos, hcoef]
+    exact ⟨hanchor, hNpos, hDpos, hfullp, hfullm, hρ, hphysicalPos, hphysicalNeg,
+      hnzp, hnzm, hfactor⟩
+
+end CriticalEmbedding.Stress
