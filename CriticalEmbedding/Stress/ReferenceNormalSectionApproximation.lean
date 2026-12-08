@@ -7597,3 +7597,54 @@ theorem stabilized_relative_zero_index_eq_of_preconnected_frame (n : ℕ)
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold CriticalEmbedding.NewBatch10
+open scoped ContDiff
+
+/-- At a point in a fixed chart, its own chart and the fixed chart give the same
+relative zero index for the two derivative columns and the same last axis. -/
+theorem stabilized_relative_zero_index_eq_in_fixed_chart {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (S : M → PreStab (2*n))
+    (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hS : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ S)
+    (m₀ p : M) (hp : p ∈ (extChartAt 𝓘(ℝ,PreEu n) m₀).source) (N : PreStab (2*n)) :
+    let X := PreEu n
+    let V := X × ℝ
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let Z := PreEu (2*(n+1))
+    let I := 𝓘(ℝ,PreEu n)
+    let κ := extChartAt I m₀
+    let χ := extChartAt I p
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    ∀ (b : Module.Basis (Fin (n+1)) ℝ V) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+      (A C : (Y ≃ₗ[ℝ] G) → V →ₗ[ℝ] Z),
+      (∀ H v s, A H (v,s) = c (H (v, WithLp.toLp 2 ((0:X),s)),0)) →
+      (∀ H h t, C H (h,t) = c (H (0, WithLp.toLp 2 (h,(0:ℝ))),t)) →
+      ∀ Fown Fchart : Y ≃ₗ[ℝ] G,
+        (∀ (v h : X) (t : ℝ), Fown (v,WithLp.toLp 2 (h,t)) =
+          hor (fderiv ℝ (i ∘ χ.symm) (χ p) v) + fderiv ℝ (S ∘ χ.symm) (χ p) h + t • N) →
+        (∀ (v h : X) (t : ℝ), Fchart (v,WithLp.toLp 2 (h,t)) =
+          hor (fderiv ℝ (i ∘ κ.symm) (κ p) v) + fderiv ℝ (S ∘ κ.symm) (κ p) h + t • N) →
+        relativeZeroIndex b (A Fown) (C Fown) = relativeZeroIndex b (A Fchart) (C Fchart) := by
+  classical
+  intro X V Y G Z I κ χ hor b c A C hA hC Fown Fchart hown hchart
+  obtain ⟨P,_,hDi,hDS⟩ := bubble_pole_chart_change_columns i S hi hS m₀ p hp
+  obtain ⟨R,hR,_,_,hri⟩ :=
+    stabilized_relative_zero_index_reparametrize_of_columns n b c A C hA hC P
+  have hframes : Fown = R.trans Fchart := by
+    apply LinearEquiv.ext
+    intro w
+    change Fown (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd)) =
+      Fchart (R (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd)))
+    rw [hR w.1 w.2.fst w.2.snd,hchart (P w.1) (P w.2.fst) w.2.snd,
+      hown w.1 w.2.fst w.2.snd,hDi w.1,hDS w.2.fst]
+  rw [hframes]
+  exact hri Fchart
+
+end CriticalEmbedding.Stress
+end
