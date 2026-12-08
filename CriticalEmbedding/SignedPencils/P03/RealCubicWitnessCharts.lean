@@ -322,7 +322,9 @@ private theorem coveredRow_fixed_image (v : Fin r → V)
   refine ⟨k,(N k).symm t,?_,?_⟩
   · change N k ((N k).symm t) ∈ pivotDomain W P β mask V b Q k
     rwa [(N k).apply_symm_apply]
-  · simpa only [Function.comp_apply,(N k).apply_symm_apply] using ht
+  · change pivotLift W P β mask V b Q k (N k ((N k).symm t)) = _
+    rw [(N k).apply_symm_apply]
+    exact ht
 
 end FiniteCharts
 
@@ -642,7 +644,10 @@ private theorem coveredRow_moving_image (s : Fin n → ℝ) (v : Fin r → V)
   · change N k ((N k).symm z) ∈ movingRealDomain W P β mask V b Q D k
     rw [(N k).apply_symm_apply]
     exact hU
-  · simp only [Function.comp_apply,(N k).apply_symm_apply]
+  · let lift (w : MovingRealPivot W P β mask V k n) :=
+      (w.1,pivotLift W P β mask V b (Q+D w.1) k w.2)
+    change lift (N k ((N k).symm z)) = _
+    rw [(N k).apply_symm_apply]
     exact Prod.ext rfl ht
 
 end MovingReadings
