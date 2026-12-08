@@ -372,4 +372,117 @@ theorem exists_normal_pairs_for_fixed_primitive_family
   exact ⟨hpos.trans_le hητ, fun w hw ↦ (hder w hw).trans (add_le_add le_rfl hητ),
     fun u w hu hw ↦ (hmetric u w hu hw).trans_le hητ⟩
 
+/-- Perform the fixed list of primitive metric additions on successive actual
+immersions. The same final map has the position, first-order, and mixed Gram
+estimates. The tolerance does not alter the previously chosen charts or phases. -/
+theorem exists_fixed_family_metric_correction
+    {n m k N : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (g : Draft.Metric n M) (hdim : n + 2 ≤ m)
+    (e : Fin k → OpenPartialHomeomorph M (E n))
+    (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (c : Fin k → E n) (s r : Fin k → ℝ)
+    (hball : ∀ i, 0 < s i ∧ s i < r i ∧ Metric.ball (c i) (r i) ⊆ (e i).target)
+    (slot : Fin N → Fin k) (φ : Fin N → M → ℝ)
+    (hφ : ∀ j, ContMDiffOn 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (φ j)
+      ((e (slot j)).source ∩ (e (slot j)) ⁻¹' Metric.ball (c (slot j)) (s (slot j))))
+    (a : Fin N → M → ℝ)
+    (ha : ∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (a j))
+    (hsupp : ∀ j, tsupport (a j) ⊆
+      (e (slot j)).source ∩ (e (slot j)) ⁻¹' Metric.ball (c (slot j)) (s (slot j)))
+    (P : M → E m) (hP : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ P)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E m) P x))
+    {ε : ℝ} (hε : 0 < ε) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    ∃ Q : M → E m, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ Q ∧
+      (∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E m) Q x)) ∧
+      (∀ x, ‖Q x - P x‖ ≤ ε) ∧
+      (∀ x (v : TangentSpace 𝓘(ℝ, E n) x), ‖v‖ ≤ 1 →
+        ‖mvfderiv 𝓘(ℝ, E n) (Q-P) x v‖ ≤
+          (∑ j, |a j x * mvfderiv 𝓘(ℝ, E n) (φ j) x v|) + ε) ∧
+      ∀ x (v w : TangentSpace 𝓘(ℝ, E n) x), ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+        |inducedMetric (I := 𝓘(ℝ, E n)) Q x v w -
+          inducedMetric (I := 𝓘(ℝ, E n)) P x v w -
+          ∑ j, (a j x)^2 * mvfderiv 𝓘(ℝ, E n) (φ j) x v *
+            mvfderiv 𝓘(ℝ, E n) (φ j) x w| ≤ ε := by
+  classical
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  have build (T : Finset (Fin N)) : ∀ ε : ℝ, 0 < ε →
+      ∃ Q : M → E m, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ Q ∧
+        (∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E m) Q x)) ∧
+        (∀ x, ‖Q x - P x‖ ≤ ε) ∧
+        (∀ x (v : TangentSpace 𝓘(ℝ, E n) x), ‖v‖ ≤ 1 →
+          ‖mvfderiv 𝓘(ℝ, E n) (Q-P) x v‖ ≤
+            (∑ j ∈ T, |a j x * mvfderiv 𝓘(ℝ, E n) (φ j) x v|) + ε) ∧
+        ∀ x (v w : TangentSpace 𝓘(ℝ, E n) x), ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+          |inducedMetric (I := 𝓘(ℝ, E n)) Q x v w -
+            inducedMetric (I := 𝓘(ℝ, E n)) P x v w -
+            ∑ j ∈ T, (a j x)^2 * mvfderiv 𝓘(ℝ, E n) (φ j) x v *
+              mvfderiv 𝓘(ℝ, E n) (φ j) x w| ≤ ε := by
+    induction T using Finset.induction_on with
+    | empty =>
+      intro ε hε
+      refine ⟨P, hP, hi, ?_, ?_, ?_⟩
+      · intro x
+        simpa using hε.le
+      · intro x v hv
+        have hz : P-P = fun _ : M => (0 : E m) := by funext y; simp
+        rw [hz, mvfderiv_const]
+        simpa using hε.le
+      · intro x v w hv hw
+        simpa using hε.le
+    | @insert j T hj ih =>
+      intro ε hε
+      obtain ⟨Q, hQ, hQi, hposQ, hdQ, hmQ⟩ := ih (ε/2) (half_pos hε)
+      obtain ⟨normal, κ, hκ, hnormal, hgeo, hstep⟩ :=
+        exists_normal_pairs_for_fixed_primitive_family g hdim e he c s r hball slot φ hφ Q hQ hQi
+      obtain ⟨freq, hf⟩ := (hstep a ha hsupp (ε/2) (half_pos hε)).exists
+      let Z := primitiveCorrection freq (a j) (φ j) (normal (slot j) 0) (normal (slot j) 1)
+      let R := Q + Z
+      obtain ⟨hR, hRi, hfloor, hcost⟩ := hf j
+      have hZ : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ Z := by
+        have hz : R-Q = Z := by funext x; change Q x + Z x - Q x = Z x; abel
+        rw [← hz]
+        exact hR.sub hQ
+      have hsplit : R-P = Z + (Q-P) := by
+        funext x
+        change Q x + Z x - P x = Z x + (Q x-P x)
+        abel
+      refine ⟨R, hR, hRi, ?_, ?_, ?_⟩
+      · intro x
+        calc
+          ‖R x-P x‖ = ‖Z x + (Q x-P x)‖ := congrArg norm (congrFun hsplit x)
+          _ ≤ ‖Z x‖ + ‖Q x-P x‖ := norm_add_le _ _
+          _ ≤ ε/2 + ε/2 := add_le_add (hcost x).1.le (hposQ x)
+          _ = ε := by ring
+      · intro x v hv
+        rw [hsplit, mvfderiv_add (hZ.mdifferentiableAt (by simp))
+          ((hQ.sub hP).mdifferentiableAt (by simp)), ContinuousLinearMap.add_apply]
+        calc
+          _ ≤ ‖mvfderiv 𝓘(ℝ, E n) Z x v‖ + ‖mvfderiv 𝓘(ℝ, E n) (Q-P) x v‖ :=
+            norm_add_le _ _
+          _ ≤ (|a j x * mvfderiv 𝓘(ℝ, E n) (φ j) x v| + ε/2) +
+              ((∑ l ∈ T, |a l x * mvfderiv 𝓘(ℝ, E n) (φ l) x v|) + ε/2) :=
+            add_le_add ((hcost x).2.1 v hv) (hdQ x v hv)
+          _ = _ := by rw [Finset.sum_insert hj]; ring
+      · intro x v w hv hw
+        rw [Finset.sum_insert hj]
+        have heq :
+            inducedMetric (I := 𝓘(ℝ, E n)) R x v w -
+              inducedMetric (I := 𝓘(ℝ, E n)) P x v w -
+              ((a j x)^2 * mvfderiv 𝓘(ℝ, E n) (φ j) x v * mvfderiv 𝓘(ℝ, E n) (φ j) x w +
+                ∑ l ∈ T, (a l x)^2 * mvfderiv 𝓘(ℝ, E n) (φ l) x v *
+                  mvfderiv 𝓘(ℝ, E n) (φ l) x w) =
+            (inducedMetric (I := 𝓘(ℝ, E n)) R x v w -
+              inducedMetric (I := 𝓘(ℝ, E n)) Q x v w -
+              (a j x)^2 * mvfderiv 𝓘(ℝ, E n) (φ j) x v * mvfderiv 𝓘(ℝ, E n) (φ j) x w) +
+            (inducedMetric (I := 𝓘(ℝ, E n)) Q x v w -
+              inducedMetric (I := 𝓘(ℝ, E n)) P x v w -
+              ∑ l ∈ T, (a l x)^2 * mvfderiv 𝓘(ℝ, E n) (φ l) x v *
+                mvfderiv 𝓘(ℝ, E n) (φ l) x w) := by ring
+        rw [heq]
+        exact (abs_add_le _ _).trans
+          ((add_le_add ((hcost x).2.2 v w hv hw).le (hmQ x v w hv hw)).trans_eq (by ring))
+  exact build Finset.univ ε hε
+
 end CriticalEmbedding.Reference

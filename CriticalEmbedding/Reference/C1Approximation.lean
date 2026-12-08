@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Const
 import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.Topology.MetricSpace.Thickening
 import CriticalEmbedding.Reference.InterfaceDraft
+import CriticalEmbedding.Reference.MetricReserve
 import CriticalEmbedding.Reference.PrimitiveMetricIdentity
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
@@ -313,5 +314,130 @@ theorem exists_smooth_metric_c1_approximation {n N : ℕ} {M : Type*}
       _ ≤ ε * ‖v‖ := by
         simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_assoc] using
           mul_le_mul_of_nonneg_right hlt.le (norm_nonneg v)
+
+/-- Contract a single smooth approximation at scale `σ²`.  Its normalized metric
+defect has prescribed relative accuracy with respect to the realized metric. -/
+theorem exists_normalized_reference_contraction {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [CompactSpace M] [T2Space M] (g : Draft.Metric n M) {f : M → E (2*n-1)}
+    (hf : Draft.c1Realizes g f) {θ : ℝ} (hθ : 0 < θ) :
+    ∃ σ₀ C : ℝ, 0 < σ₀ ∧ 0 < C ∧ ∀ σ : ℝ, 0 < σ → σ < σ₀ →
+      ∃ P : M → E (2*n-1), ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n-1)) ∞ P ∧
+        (∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n-1)) P x)) ∧
+        (∀ x v, |g.inner x v v - GlobalEmbedding.Paper.inducedMetric (I := 𝓘(ℝ, E n)) P x v v -
+          σ^2 * g.inner x v v| ≤ θ * σ^2 * g.inner x v v) ∧
+        (∀ x, ‖P x - f x‖ ≤ C * σ^2) ∧ ∀ x v,
+          GlobalEmbedding.Paper.inducedMetric (I := 𝓘(ℝ, E n)) (P-f) x v v ≤
+            (C * σ^2)^2 * g.inner x v v := by
+  classical
+  let I := 𝓘(ℝ, E n)
+  let V := E (2*n-1)
+  obtain ⟨B, hB⟩ := isCompact_univ.exists_bound_of_continuousOn hf.1.continuous.continuousOn
+  let C := |B| + 2
+  have hC : 0 < C := by dsimp [C]; positivity
+  refine ⟨1/2, C, by norm_num, hC, ?_⟩
+  intro σ hσ hσsmall
+  let κ := min (θ / 4) (1 / 8)
+  let η := κ * σ^2
+  let t := Real.sqrt (1 - σ^2)
+  have hκ : 0 < κ := lt_min (by positivity) (by norm_num)
+  have hκ₁ : κ ≤ 1/8 := min_le_right _ _
+  have hκθ : κ ≤ θ/4 := min_le_left _ _
+  have hs : 0 < σ^2 := sq_pos_of_pos hσ
+  have hs1 : σ^2 < 1 := by nlinarith [mul_pos hσ (show 0 < 1/2 - σ by linarith)]
+  have hη : 0 < η := mul_pos hκ hs
+  have hηs : η ≤ σ^2 := (mul_le_mul_of_nonneg_right (show κ ≤ 1 by linarith) hs.le).trans_eq (one_mul _)
+  have hη₁ : η < 1 := hηs.trans_lt hs1
+  have hηθ : 3 * η ≤ θ * σ^2 := by
+    have h := mul_le_mul_of_nonneg_right (show 3*κ ≤ θ by linarith) hs.le
+    simpa only [η, mul_assoc] using h
+  have htpos : 0 < t := Real.sqrt_pos.2 (sub_pos.2 hs1)
+  have ht2 : t^2 = 1 - σ^2 := Real.sq_sqrt (sub_nonneg.2 hs1.le)
+  have ht1 : t ≤ 1 := by nlinarith [sq_nonneg (t-1)]
+  have htshort : 1 - t ≤ σ^2 := by nlinarith [mul_nonneg htpos.le (sub_nonneg.mpr ht1)]
+  obtain ⟨w, hw, hwpos, hwder⟩ := exists_smooth_metric_c1_approximation g f hf.1 hη
+  let P : M → V := fun x ↦ t • w x
+  have hP : ContMDiff I 𝓘(ℝ, V) ∞ P := contMDiff_const.smul hw
+  have hscale (x : M) (v : TangentSpace I x) :
+      mvfderiv I P x v = t • mvfderiv I w x v :=
+    congrArg (fun L : TangentSpace I x →L[ℝ] V ↦ L v) (mvfderiv_const_scale w t hw x)
+  have hfn (x : M) (v : TangentSpace I x) : ‖mvfderiv I f x v‖^2 = g.inner x v v := by
+    have h := congrArg (fun b : Draft.Form n M ↦ b x v v) hf.2.2
+    change inner ℝ (mvfderiv I f x v) (mvfderiv I f x v) = g.inner x v v at h
+    simpa only [real_inner_self_eq_norm_sq] using h
+  have hclose (x : M) (v : TangentSpace I x) :
+      ‖mvfderiv I w x v - mvfderiv I f x v‖ ≤ η * ‖mvfderiv I f x v‖ := by
+    have h := hwder x v
+    change ‖mvfderiv I (w-f) x v‖ ≤ η * Real.sqrt (g.inner x v v) at h
+    rw [mvfderiv_sub (hw.mdifferentiableAt (by simp)) (hf.1.mdifferentiableAt one_ne_zero),
+      ContinuousLinearMap.sub_apply, ← hfn x v, Real.sqrt_sq (norm_nonneg _)] at h
+    exact h
+  have hshift (W F : V) : ‖t • W - F‖ ≤ ‖W - F‖ + σ^2 * ‖F‖ := by
+    have he : t • W - F = t • (W - F) + (t - 1) • F := by module
+    rw [he]
+    calc
+      _ ≤ ‖t • (W-F)‖ + ‖(t-1) • F‖ := norm_add_le _ _
+      _ ≤ _ := by
+        rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos htpos,
+          abs_of_nonpos (sub_nonpos.2 ht1), neg_sub]
+        exact add_le_add ((mul_le_mul_of_nonneg_right ht1 (norm_nonneg _)).trans_eq (one_mul _))
+          (mul_le_mul_of_nonneg_right htshort (norm_nonneg _))
+  have hgram (W F : V) (h : ‖W-F‖ ≤ η * ‖F‖) :
+      |‖F‖^2 - ‖W‖^2| ≤ θ * σ^2 * ‖F‖^2 := by
+    have hdif : |‖F‖-‖W‖| ≤ η * ‖F‖ := (abs_norm_sub_norm_le F W).trans
+      (by simpa only [norm_sub_rev F W] using h)
+    have hsum : ‖F‖ + ‖W‖ ≤ 3*‖F‖ := by
+      have h' := (norm_sub_norm_le W F).trans h
+      linarith [mul_le_mul_of_nonneg_right hη₁.le (norm_nonneg F)]
+    rw [show ‖F‖^2 - ‖W‖^2 = (‖F‖-‖W‖)*(‖F‖+‖W‖) by ring, abs_mul,
+      abs_of_nonneg (add_nonneg (norm_nonneg _) (norm_nonneg _))]
+    calc
+      _ ≤ (η * ‖F‖) * (3 * ‖F‖) :=
+        mul_le_mul hdif hsum (add_nonneg (norm_nonneg _) (norm_nonneg _)) (mul_nonneg hη.le (norm_nonneg _))
+      _ = (3 * η) * ‖F‖^2 := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right hηθ (sq_nonneg _)
+  refine ⟨P, hP, ?_, ?_, ?_, ?_⟩
+  · intro x
+    have hwker (v : TangentSpace I x) (hv : mvfderiv I w x v = 0) : v = 0 := by
+      have h := hclose x v
+      rw [hv, zero_sub, norm_neg] at h
+      have hz : mvfderiv I f x v = 0 := by
+        by_contra hn
+        have hlt := mul_lt_mul_of_pos_right hη₁ (norm_pos_iff.mpr hn)
+        linarith
+      have hi : Function.Injective (mvfderiv I f x) := hf.2.1 x
+      exact hi (hz.trans (map_zero _).symm)
+    intro v z hvz
+    change mvfderiv I P x v = mvfderiv I P x z at hvz
+    rw [hscale, hscale] at hvz
+    exact sub_eq_zero.mp (hwker (v-z) (by rw [map_sub, (smul_right_inj htpos.ne').mp hvz, sub_self]))
+  · intro x v
+    change |g.inner x v v - inner ℝ (mvfderiv I P x v) (mvfderiv I P x v) -
+      σ^2 * g.inner x v v| ≤ θ * σ^2 * g.inner x v v
+    rw [real_inner_self_eq_norm_sq, hscale, norm_smul, Real.norm_eq_abs, abs_of_pos htpos, ← hfn]
+    let F := mvfderiv I f x v
+    let W := mvfderiv I w x v
+    change |‖F‖^2 - (t * ‖W‖)^2 - σ^2 * ‖F‖^2| ≤ θ*σ^2*‖F‖^2
+    rw [show ‖F‖^2 - (t*‖W‖)^2 - σ^2*‖F‖^2 = t^2*(‖F‖^2-‖W‖^2) by
+      rw [mul_pow, ht2]; ring, abs_mul, abs_of_nonneg (sq_nonneg t)]
+    exact ((mul_le_mul_of_nonneg_right (show t^2 ≤ 1 by linarith) (abs_nonneg _)).trans_eq
+      (one_mul _)).trans (hgram W F (hclose x v))
+  · intro x
+    calc
+      _ ≤ ‖w x-f x‖ + σ^2*‖f x‖ := hshift _ _
+      _ ≤ η + σ^2*|B| := add_le_add (hwpos x).le
+        (mul_le_mul_of_nonneg_left ((hB x (mem_univ x)).trans (le_abs_self B)) hs.le)
+      _ ≤ C * σ^2 := by dsimp [C]; nlinarith
+  · intro x v
+    change inner ℝ (mvfderiv I (P-f) x v) (mvfderiv I (P-f) x v) ≤ _
+    rw [real_inner_self_eq_norm_sq, mvfderiv_sub (hP.mdifferentiableAt (by simp))
+      (hf.1.mdifferentiableAt one_ne_zero), ContinuousLinearMap.sub_apply, hscale, ← hfn, ← mul_pow]
+    apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (mul_nonneg hC.le hs.le) (norm_nonneg _))).2
+    calc
+      _ ≤ ‖mvfderiv I w x v - mvfderiv I f x v‖ + σ^2 * ‖mvfderiv I f x v‖ := hshift _ _
+      _ ≤ η * ‖mvfderiv I f x v‖ + σ^2 * ‖mvfderiv I f x v‖ := add_le_add_right (hclose x v) _
+      _ ≤ (C * σ^2) * ‖mvfderiv I f x v‖ := by
+        rw [← add_mul]
+        exact mul_le_mul_of_nonneg_right (by dsimp [C]; nlinarith [mul_nonneg (abs_nonneg B) hs.le]) (norm_nonneg _)
 
 end CriticalEmbedding.Reference
