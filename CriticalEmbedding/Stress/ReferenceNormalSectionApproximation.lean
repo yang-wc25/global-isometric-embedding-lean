@@ -14,6 +14,8 @@ import CriticalEmbedding.NewBatch02.NormalImmersionAdapter
 import CriticalEmbedding.NewBatch10.StabilizedNormalColumns
 import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
 import Mathlib.Topology.Homotopy.Basic
+import Mathlib.Topology.Algebra.Group.Matrix
+import Mathlib.Topology.Connected.PathConnected
 
 /-! # Relative smoothing of actual prescribed-energy normal coefficient sections
 
@@ -8510,6 +8512,83 @@ theorem exists_small_sphere_normalized_map_homotopic_linearization
     change NormedSpace.normalize (H (1,w u)) = NormedSpace.normalize (B (u : X))
     rw [hend (w u) (hwr u),show w u - z = ρ • (u : X) by dsimp only [w]; abel,
       map_smul,NormedSpace.normalize_smul_of_pos hρ]
+
+end CriticalEmbedding.Stress
+end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+/-- Every real special linear matrix is joined to the identity by a path in the
+special linear group, including when the index type has at most one element. -/
+theorem joined_one_real_specialLinearGroup
+    {K : Type*} [Fintype K] [DecidableEq K]
+    (A : Matrix.SpecialLinearGroup K ℝ) : Joined 1 A := by
+  classical
+  rcases subsingleton_or_nontrivial K with hK | hK
+  · letI := hK
+    simpa only [Subsingleton.elim A (1 : Matrix.SpecialLinearGroup K ℝ)] using
+      Joined.refl (1 : Matrix.SpecialLinearGroup K ℝ)
+  letI := hK
+  have htrans (i j : K) (hij : i ≠ j) (a : ℝ) :
+      Joined (1 : Matrix.SpecialLinearGroup K ℝ) (Matrix.SpecialLinearGroup.transvection hij a) := by
+    refine ⟨{ toFun := fun t ↦ Matrix.SpecialLinearGroup.transvection hij ((t : ℝ) * a)
+              continuous_toFun := ?_
+              source' := ?_
+              target' := ?_ }⟩
+    · have hline : Continuous (fun t : unitInterval ↦
+          (1 : Matrix K K ℝ) + (t : ℝ) • Matrix.single i j a) :=
+        continuous_const.add (continuous_subtype_val.smul continuous_const)
+      have hmat : Continuous (fun t : unitInterval ↦ Matrix.transvection i j ((t : ℝ) * a)) := by
+        simpa only [Matrix.transvection, Matrix.smul_single, smul_eq_mul] using hline
+      exact hmat.subtype_mk (fun t ↦ Matrix.det_transvection_of_ne i j hij ((t : ℝ) * a))
+    · change Matrix.SpecialLinearGroup.transvection hij ((0 : ℝ) * a) = 1
+      rw [zero_mul, Matrix.SpecialLinearGroup.transvection_coeff_zero]
+    · change Matrix.SpecialLinearGroup.transvection hij ((1 : ℝ) * a) = _
+      rw [one_mul]
+  have hmul (L R : Matrix.SpecialLinearGroup K ℝ) (hL : Joined 1 L) (hR : Joined 1 R) :
+      Joined 1 (L * R) := by
+    simpa only [one_mul] using hL.mul hR
+  refine Matrix.SpecialLinearGroup.diagonal_transvection_induction' (fun M ↦ Joined 1 M) A
+    ?_ htrans hmul
+  intro i j hij a ha
+  let mat : Matrix K K ℝ := 1 * Matrix.transvection i j (a - 1) * Matrix.transvection j i 1 *
+    Matrix.transvection i j (a⁻¹ - 1) * Matrix.transvection j i (-a)
+  have hcol (x y : K) : mat x y = (1 : Matrix K K ℝ) x y *
+      (if y = i then a else if y = j then a⁻¹ else 1) := by
+    by_cases hyi : y = i
+    · subst y
+      rw [if_pos rfl]
+      simp only [mat, Matrix.mul_transvection_apply_same,
+        Matrix.mul_transvection_apply_of_ne i j x i hij,
+        Matrix.mul_transvection_apply_of_ne j i x j hij.symm] <;> field_simp [ha] <;> ring
+    · by_cases hyj : y = j
+      · subst y
+        rw [if_neg (Ne.symm hij), if_pos rfl]
+        simp only [mat, Matrix.mul_transvection_apply_same,
+          Matrix.mul_transvection_apply_of_ne i j x i hij,
+          Matrix.mul_transvection_apply_of_ne j i x j hij.symm] <;> field_simp [ha] <;> ring
+      · rw [if_neg hyi, if_neg hyj, mul_one]
+        simp only [mat, Matrix.mul_transvection_apply_of_ne i j x y hyj,
+          Matrix.mul_transvection_apply_of_ne j i x y hyi]
+  have hmat : Matrix.diagonal (fun k : K ↦ if k = i then a else if k = j then a⁻¹ else 1) = mat := by
+    apply Matrix.ext
+    intro x y
+    rw [hcol]
+    by_cases hxy : x = y
+    · subst y
+      simp [Matrix.diagonal_apply, Matrix.one_apply]
+    · simp [Matrix.diagonal_apply, Matrix.one_apply, hxy, Ne.symm hxy]
+  have hdiag : Matrix.SpecialLinearGroup.diag2n hij a ha =
+      Matrix.SpecialLinearGroup.transvection hij (a - 1) * Matrix.SpecialLinearGroup.transvection hij.symm 1 *
+        Matrix.SpecialLinearGroup.transvection hij (a⁻¹ - 1) * Matrix.SpecialLinearGroup.transvection hij.symm (-a) := by
+    apply Subtype.ext
+    change Matrix.diagonal _ = Matrix.transvection i j (a - 1) * Matrix.transvection j i 1 *
+      Matrix.transvection i j (a⁻¹ - 1) * Matrix.transvection j i (-a)
+    simpa only [mat, one_mul] using hmat
+  rw [hdiag]
+  exact hmul _ _ (hmul _ _ (hmul _ _ (htrans i j hij _) (htrans j i hij.symm _))
+    (htrans i j hij _)) (htrans j i hij.symm _)
 
 end CriticalEmbedding.Stress
 end
