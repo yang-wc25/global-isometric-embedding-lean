@@ -1,3 +1,319 @@
+# B05 current repair: stage loss reserve and the actual fourth source
+
+This section supersedes the status statements below. Every new Lean fragment here is **UNCOMPILED**. This commit changes only this owned README. The exact unconditional paper Theorem 1, `CriticalEmbedding.PrescribedMetricTarget`, the complete native build, and the final independent axiom audit remain **OPEN**.
+
+## Current native dependency: four remaining StableHeld diagnostics
+
+The shared request [7529932627](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7529932627) at `2bbd23b215708e4581865efdb826f9d6b0f2d7e0` returned [FAIL 7530033661](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7530033661): lake exit 1 after 170.57 seconds, total 213.41 seconds. The complete [raw log](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/247e8b4d86c364cdc1444d08ed000467c912a9f1/runs/20261208-201722-c7529932627/build.log) was read: Git blob `97f40e9eecdff223520cf82d3b7d870545ddf37e`, 2322604 characters. NativeStableHeld is now source blob `d06480b6469ad863ff93417031a86ad61abb3c16`; its old eight-part repair has been superseded by the owner's source. Four diagnostics remain at lines 53, 62, 160 and 280. The last completed own two-target gate remains the 86 FAIL recorded below; no duplicate own gate is submitted against this known failed ancestor.
+
+The following replacements apply uniquely to that new source. They preserve the public statements and use the canonical continuous-linear-map norms. The in-memory reconstruction has 539 lines and has not been compiled. The actual observed typeclass timeouts are addressed by naming the canonical outer instances, not by changing mathematical structures.
+
+### prod helper proof
+
+```lean
+  by
+    let pack : ((A →L[ℝ] B) × (A →L[ℝ] C)) →L[ℝ] (A →L[ℝ] B × C) :=
+      (ContinuousLinearMap.prodₗᵢ (𝕜 := ℝ) (E := A) (F := B) (G := C) ℝ).toContinuousLinearEquiv.toContinuousLinearMap
+    exact ContDiffAt.continuousLinearMap_comp pack (hf.prodMk hg)
+```
+
+### precomposition with canonical norm
+
+```lean
+  letI : NormedAddCommGroup (DF →L[ℝ] DV) :=
+    ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := DF) (F := DV)
+  have dual : ContDiffAt ℝ ∞ (pre ∘ H) x :=
+    ContDiffAt.continuousLinearMap_comp (𝕜 := ℝ) (f := H) (G := DF →L[ℝ] DV) pre hh
+```
+
+### inverse with canonical norm
+
+```lean
+  letI : NormedAddCommGroup ((DV × F) →L[ℝ] (V × DF)) :=
+    ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := DV × F) (F := V × DF)
+  have sinv : ContDiffAt ℝ ∞
+      (fun T : (V × DF) →L[ℝ] (DV × F) => T.inverse) (system (G x) (H x)) :=
+    ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse
+      (𝕜 := ℝ) (E := V × DF) (F := DV × F) (n := ∞)
+      (system_invertible (G x) (H x) pos onto)
+  have inv : ContDiffAt ℝ ∞ (fun y => (system (G y) (H y)).inverse) x :=
+    ContDiffAt.fun_comp (g := fun T : (V × DF) →L[ℝ] (DV × F) => T.inverse)
+      (f := fun y => system (G y) (H y)) x sinv hsys
+```
+
+### scalar final reduction
+
+```lean
+  have scalar (r : ℝ) : (trivializationAt ℝ (fun _ : M => ℝ) c).linearMapAt ℝ x r = r := by
+    rw [Trivialization.linearMapAt_apply, if_pos (show x ∈ (trivializationAt ℝ (fun _ : M => ℝ) c).baseSet from mem_univ x)]
+    rfl
+```
+
+## A second, repairable failure in the recorded loss budget
+
+Root and the two original proof/audit agents independently checked the actual source definitions and the following algebra. This is a failure of the current **exponent reserve paid by the formal cost table**. It is not a lower bound on the actual fourth tensor, a counterexample to the paper, or a reason to stop formalization.
+
+All five definitions below were read at fixed source `86b6114ec45a3d2c79c619d7f0c5cde3f0f9051c`; the parameter file is still unchanged at reviewed main 2bb.
+
+| Actual source | Git blob | Role |
+|---|---|---|
+| Convergence/PhysicalSamplingParameterChoice.lean | `1428705052a83306c36761e4550ed015dd4e2f01` | The actual minimum defining eta and beta |
+| Convergence/PhysicalPricedGridInputs.lean | `bbec387ba2ffd8b007e7cdc93ca9d72a3b4ce278` | Physical mask losses are zero |
+| Convergence/PhysicalPrepaidGridStages.lean | `0f7ff5bd4ff6584077b7038feb37d0b28fe43f02` | Same return book, depth and three-stage inventory |
+| Convergence/PhysicalForcingSeedBudget.lean | `e9c694f377d091bba1316a5a95dbf3085c30eb97` | True quadratic, product and return losses |
+| Convergence/PhysicalFeedbackWindows.lean | `0c8969e7721e7355a654a8a71cb9d1b277e3c6f9` | Margin and required depth |
+
+Write `a = blockExponent r`, `C = primaryCount.loss`, `A = primary.loss`, and let `Y,Z` be the losses of the same book's second and third velocity lists. With the actual physical masks, the three source losses are `2*A`, `A+Y`, and `F = max(A+Z, 2*Y)`. Thus the total inventory is `K = 9*C + 3*A + Y + F`. The first real return has loss `W0 = m + 2*(L+1) + 2`, and `Y ≥ 2*C + 2*A + W0`. Consequently `4*(L+1) ≤ F`, `2*K ≤ 9*F`, and the actual depth inequality gives `F*margin > 16`, with `margin = (32/10000)*a`.
+
+For the legal parameter-selector instance `n = 100`, the old definition is exactly `eta = min(a/8192, min(margin/804, 1/(320*(1+K))))`. Multiplying each of its three arms by F gives respectively a quantity greater than `5000/8192`, greater than `16/804`, and at least `1/1760`. Hence `F*eta > 1/2000 > a/32`, since `a ≤ 1/32768`. This disproves the required reserve inequality for that old public selector. It does not assert that the true tensor attains its advertised upper cost. With a positive prefactor, reducing h cannot fix a nonpositive exponent in this particular estimate; one must strengthen the earlier parameter choice or improve the actual estimate.
+
+These complete diagnostic candidates unfold the actual book and prove the final real-arithmetic comparison. Their role is historical diagnosis of the old numerator `1`, not a claim about the repaired choice.
+
+```lean
+private theorem original_fourth_loss_ratios (r m : ℕ) (R : Fin 3 → MixedInverseRates)
+    (cost : NativeGridSeedCosts) (count : ℝ≥0) (mask : ∀ i, (cost.mask i).loss = 0) :
+    let L := nativeGridFeedbackDepth n r
+    let bk := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m L R cost count
+    let F := ((quarticGramSeedRate 0 (bk.2 0) (bk.2 1) (bk.2 2) 2).loss:ℝ)
+    let K := feedbackLossTotal Finset.univ
+      (nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R cost count)
+    4*((L:ℝ)+1)≤F ∧ 2*K≤9*F := by
+  intro L bk F K
+  let A := (cost.primary.loss:ℝ)
+  let C := (cost.primaryCount.loss:ℝ)
+  let Y := ((bk.2 1).loss:ℝ)
+  let Z := ((bk.2 2).loss:ℝ)
+  let w := (prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R 0)
+    (quarticFeedbackBase m L 0) L (cost.det 0)).2
+  have fold (i : Fin 3) : (bk.1 i).loss =
+      (quarticGramSeedRate (quarticFeedbackSourceOrder m L i) (bk.2 0) (bk.2 1) (bk.2 2) i).loss := by
+    rw [prepaidGridBook_stage (κ := κ) (ι := ι) (q := q) (M := M) j β basis m L R cost count i]
+    change (0+(cost.mask i).loss)+max _ _ = _
+    simp only [mask,zero_add,max_self]
+  have f0 : ((bk.1 0).loss:ℝ)=A+A := by
+    rw [fold 0]
+    change (((0:ℝ≥0)+cost.primary.loss+cost.primary.loss : ℝ≥0):ℝ) = _
+    push_cast
+    ring
+  have f1 : ((bk.1 1).loss:ℝ)=A+Y := by
+    rw [fold 1]
+    change ((max (0+cost.primary.loss+(bk.2 1).loss) (0+(bk.2 1).loss+cost.primary.loss) : ℝ≥0):ℝ)=_
+    simp only [zero_add,add_comm (bk.2 1).loss cost.primary.loss,max_self] <;> rfl
+  have f2 : ((bk.1 2).loss:ℝ)=F := by rw [fold 2] <;> rfl
+  have yy : 2*C+(A+A+(w.loss:ℝ)) ≤ Y := by
+    have hn : 2*cost.primaryCount.loss+((bk.1 0).loss+w.loss) ≤ (bk.2 1).loss := by
+      change _ ≤ max (cost.mean 0).loss
+        (0+2*cost.primaryCount.loss+(0+((bk.1 0).loss+w.loss)))
+      simpa only [zero_add] using (le_max_right (cost.mean 0).loss
+        (2*cost.primaryCount.loss+((bk.1 0).loss+w.loss)))
+    have ht : 2*C+(((bk.1 0).loss:ℝ)+(w.loss:ℝ)) ≤ Y := by exact_mod_cast hn
+    rwa [f0] at ht
+  have FF : Y+Y ≤ F := by
+    have hn := (le_max_right
+      (max (0+cost.primary.loss+(bk.2 2).loss) (0+(bk.2 2).loss+cost.primary.loss))
+      (0+(bk.2 1).loss+(bk.2 1).loss))
+    change (((bk.2 1).loss+(bk.2 1).loss:ℝ≥0):ℝ) ≤ _
+    exact_mod_cast (by simpa only [zero_add] using hn :
+      (bk.2 1).loss+(bk.2 1).loss ≤ (quarticGramSeedRate 0 (bk.2 0) (bk.2 1) (bk.2 2) 2).loss)
+  have ww : (w.loss:ℝ) = (m:ℝ)+2*((L:ℝ)+1)+2 := by
+    have hh := (prepaidGridReturn_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R 0)
+      (quarticFeedbackBase m L 0) L (cost.det 0)).2
+    rw [(quarticFeedbackBase_values m L).1] at hh
+    exact_mod_cast hh
+  let inv := nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R cost count
+  have eqK : K=9*C+3*A+Y+F := by
+    have nn (i : Fin 3) : 0≤inv i := by
+      change 0≤((i.val+2:ℕ):ℝ)*C+((bk.1 i).loss:ℝ)
+      dsimp only [C]; positivity
+    change (∑ i:Fin 3,max 0 (inv i))=_
+    rw [Fin.sum_univ_three,max_eq_right (nn 0),max_eq_right (nn 1),max_eq_right (nn 2)]
+    change 2*C+((bk.1 0).loss:ℝ) + (3*C+((bk.1 1).loss:ℝ)) + (4*C+((bk.1 2).loss:ℝ))=_
+    rw [f0,f1,f2]
+    ring
+  have An : 0≤A := cost.primary.loss.property
+  have Cn : 0≤C := cost.primaryCount.loss.property
+  have wn := w.loss.property
+  have mm : 0 ≤ (m:ℝ) := by positivity
+  constructor
+  · linarith only [yy,FF,ww,An,Cn,mm]
+  · linarith only [eqK,yy,FF,wn,An,Cn]
+```
+
+```lean
+private theorem original_fourth_inventory_at_100 (r : ℕ) {L F K : ℝ} (F1 : 1≤F) (K0 : 0≤K)
+    (size : 4*(L+1)≤F) (depth : 4<(L+1)*physicalFeedbackMargin r) (book : 2*K≤9*F) :
+    (1/2000:ℝ)<F*min (blockExponent r/8192)
+      (min (physicalFeedbackMargin r/804) (1/(320*(1+K)))) := by
+  let a := blockExponent r
+  have margin : (16:ℝ)<F*physicalFeedbackMargin r := by
+    nlinarith only [depth,mul_le_mul_of_nonneg_right size (physicalFeedbackMargin_pos r).le]
+  have one : (1/2000:ℝ)<F*(a/8192) := by
+    dsimp only [physicalFeedbackMargin] at margin
+    dsimp only [a]
+    linarith only [margin]
+  have two : (1/2000:ℝ)<F*(physicalFeedbackMargin r/804) := by linarith only [margin]
+  have three : (1/2000:ℝ)<F*(1/(320*(1+K))) := by
+    rw [←mul_div_assoc,mul_one]
+    apply (lt_div_iff₀ (by positivity : 0<320*(1+K))).2
+    linarith only [F1,book]
+  rcases le_total (a/8192) (min (physicalFeedbackMargin r/804) (1/(320*(1+K)))) with h|h
+  · rw [show blockExponent r/8192 = a/8192 from rfl,min_eq_left h]; exact one
+  · rw [show blockExponent r/8192 = a/8192 from rfl,min_eq_right h]
+    rcases le_total (physicalFeedbackMargin r/804) (1/(320*(1+K))) with h'|h'
+    · rw [min_eq_left h']; exact two
+    · rw [min_eq_right h']; exact three
+```
+
+## Minimal first-choice repair, preserving existing parameter interfaces
+
+Change only the last eta arm's numerator from `1` to `blockExponent r`. Keep `feedbackSamplingDenominator = 128*(1+n)*(1+K)`, beta equal to eta divided by that same denominator, the physical depth and the actual inventory unchanged. Existing public specifications retain their statements: the new eta bound implies the old one because `a ≤ 1`. The initial parameter is elected once using this stronger rule; only afterwards is Q elected, and that parameter remains fixed. This supersedes any reading of the historical text that the old, underfunded numerical implementation must remain unchanged.
+
+For the owner of PhysicalSamplingParameterChoice.lean, replace the original eta definition and add its direct projection:
+
+```lean
+def feedbackSamplingEta (n r : ℕ) (K : ℝ) : ℝ :=
+  min (blockExponent r / 8192)
+    (min (physicalFeedbackMargin r / (4 * (1 + 2 * (n : ℝ)))) (blockExponent r / (320 * (1 + K))))
+
+theorem feedbackSamplingEta_block (n r : ℕ) (K : ℝ) :
+    feedbackSamplingEta n r K ≤ blockExponent r / (320*(1+K)) :=
+  (min_le_right _ _).trans (min_le_right _ _)
+```
+
+Retain the complete public `feedbackSamplingEta_spec` signature, replacing only its proof by:
+
+```lean
+  refine ⟨lt_min (div_pos (blockExponent_pos r) (by norm_num))
+    (lt_min (div_pos (physicalFeedbackMargin_pos r) (by positivity))
+      (div_pos (blockExponent_pos r) (by positivity))), min_le_left _ _, ?_, ?_⟩
+  · exact (min_le_right _ _).trans (min_le_left _ _)
+  · exact (feedbackSamplingEta_block n r K).trans (div_le_div_of_nonneg_right
+      (show blockExponent r ≤ 1 by linarith only [blockExponent_le r])
+      (by positivity : 0 ≤ 320*(1+K)))
+```
+
+After the original `physicalSamplingParameters_total_fee`, add the stronger stage bound:
+
+```lean
+theorem physicalSamplingParameters_stage_total_fee (n r : ℕ) (K : ℝ) (hK : 0 ≤ K) :
+    let P := physicalSamplingParameters n r K hK
+    K * (P.β + P.η) ≤ blockExponent r / 160 := by
+  intro P
+  have small : P.β ≤ P.η := (physicalSamplingParameters_separated n r K hK).le
+  have paid := (le_div_iff₀ (by positivity : 0 < 320*(1+K))).mp (feedbackSamplingEta_block n r K)
+  change P.η*(320*(1+K)) ≤ blockExponent r at paid
+  have reduce := mul_le_mul_of_nonneg_left (add_le_add_right small P.η) hK
+  nlinarith only [reduce,paid,P.eta_pos]
+```
+
+The audit read all 125 Convergence source files at the fixed source. Direct uses of `feedbackSamplingEta` and its eta/beta projection lemmas occur only in PhysicalSamplingParameterChoice within that group. This is not a claim of an exhaustive whole-repository search. The old fee and separation lemmas still use the preserved specifications and ratio; source compatibility elsewhere remains subject to native compilation.
+
+The actual-book consumer below can then be added after the existing reserve theorem in PhysicalPrepaidGridStages. It includes the extra `6*beta` needed when the physical delta is `h^(a+2*beta)`. Its observation order N changes the quadratic coefficient but not this quadratic loss. The claim only concerns the supplied actual book; it does not invent high-derivative receipts for the fields.
+
+```lean
+theorem nativeGridFeedbackParameters_fourth_reserve (r m : ℕ) (R : Fin 3 → MixedInverseRates)
+    (cost : NativeGridSeedCosts) (count : ℝ≥0) (N : ℕ) :
+    let L := nativeGridFeedbackDepth n r
+    let bk := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m L R cost count
+    let rate := quarticGramSeedRate N (bk.2 0) (bk.2 1) (bk.2 2) 2
+    let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R cost count
+    (rate.loss:ℝ)*(P.β+P.η)+6*P.β < blockExponent r/64 := by
+  intro L bk rate P
+  let inv := nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R cost count
+  let K := feedbackLossTotal Finset.univ inv
+  have K0 : 0 ≤ K := feedbackLossTotal_nonneg _ _
+  have fold : rate.loss ≤ (bk.1 2).loss := by
+    rw [prepaidGridBook_stage (κ := κ) (ι := ι) (q := q) (M := M) j β basis m L R cost count 2]
+    change rate.loss ≤ (0+(cost.mask 2).loss)+max rate.loss rate.loss
+    rw [zero_add,max_self]
+    exact le_add_of_nonneg_left bot_le
+  have b : (rate.loss:ℝ) ≤ K := by
+    apply le_trans _ (feedbackLossTotal_term Finset.univ inv (Finset.mem_univ (2:Fin 3)))
+    change (rate.loss:ℝ) ≤ (4:ℝ)*(cost.primaryCount.loss:ℝ)+((bk.1 2).loss:ℝ)
+    have q : (rate.loss:ℝ) ≤ ((bk.1 2).loss:ℝ) := by exact_mod_cast fold
+    linarith only [q,cost.primaryCount.loss.property]
+  have f := (mul_le_mul_of_nonneg_right b (add_nonneg P.beta_pos.le P.eta_pos.le)).trans
+    (show K*(P.β+P.η) ≤ blockExponent r/160 from physicalSamplingParameters_stage_total_fee n r K K0)
+  have width := P.fine_width
+  linarith only [f,width,blockExponent_pos r]
+```
+
+## The true normalized zero-label source
+
+The paper's old fourth coefficient is built from the same actual X,Y,Z and includes the complete old mean normal. Its neutral coefficient is a phase-label average, not an evaluation at phase zero. The normalization starts at `ell = d1`; the fine fitting scale is `d2`. This was rechecked in [the paper](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex), the order-four subsection, especially its displayed E40 and A0 bounds.
+
+The next complete candidate belongs immediately after `quarticSourcePrice_pays` in the existing PhysicalForcingSeedBudget scope. It uses the original three full velocity tables and their actual rates. The zero-label table's real component already contains the negative sum of the XZ, ZX and YY terms. No extra minus sign, replacement source, theta-evenness assumption, or altered metric is introduced.
+
+```lean
+theorem normalized_fourth_seed_fee
+    {A B C : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
+    {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
+    (kc : LiftedWeightCarriers pc Label) (ob : OpenPartialHomeomorph M X)
+    (N : ℕ) (ell : {s : ℝ // 0 < s}) (U Z : Set X) (ho : IsOpen U) (hz : Z ⊆ U)
+    (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Option (Fin C.count) → ℝ)
+    (P₁ P₂ P₃ : ForcingSeedRate) {h e x τ : ℝ} (hh : 0 < h) (h1 : h ≤ 1) (hτ : 0 ≤ τ)
+    (ja : FullVelocityJetTable pa ob N ell U Z a) (jb : FullVelocityJetTable pb ob N ell U Z b)
+    (jc : FullVelocityJetTable pc ob N ell U Z c)
+    (ma : P₁.Pays h (h^x) τ 0 (∑ l,a l)) (mb : P₂.Pays h (h^x) τ 1 (∑ l,b l))
+    (mc : P₃.Pays h (h^x) τ 2 (∑ l,c l)) :
+    let fee := quarticGramSeedRate N P₁ P₂ P₃ 2
+    let A₀ := (h^e)^(-3:ℝ)*h^(-(e/32))
+    ForcingJet N ell U Z (A₀⁻¹ • fun z => (quarticIntegerBinary ka kb kc ob z 0 2).1)
+      ((fee.coefficient:ℝ)*h^(e/32-(fee.loss:ℝ)*τ-3*(x-e))) := by
+  intro fee A₀
+  let price := quarticSourcePrice ka kb kc N a b c 0 2
+  have jet := (quarticIntegerBinary_jet ka kb kc ob N ell U Z ho hz a b c 0 2
+    ja (fun _ => jb) (fun _ => jc)).1
+  have paid := quarticSourcePrice_pays ka kb kc N 2 0 a b c hh h1 (Real.rpow_pos_of_pos hh _) hτ
+    ⟨fun l => (ja l).1.budget.2.1,ma⟩ (fun _ => ⟨fun l => (jb l).1.budget.2.1,mb⟩)
+    (fun _ => ⟨fun l => (jc l).1.budget.2.1,mc⟩)
+  have pos : 0 < A₀ := mul_pos (Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hh _) _) (Real.rpow_pos_of_pos hh _)
+  have eq : A₀ = h^(e*(-3:ℝ)-(e/32)) := by
+    dsimp only [A₀]
+    rw [← Real.rpow_mul hh.le,← Real.rpow_add hh] <;> rfl
+  apply (ForcingJet.scale ho hz A₀⁻¹ jet).increase
+  rw [abs_of_pos (inv_pos.mpr pos)]
+  apply (mul_le_mul_of_nonneg_left (show price ≤ fee.value h (h^x) τ 2 from paid.bound)
+    (inv_nonneg.mpr pos.le)).trans_eq
+  change A₀⁻¹*((fee.coefficient:ℝ)*h^(-(fee.loss:ℝ)*τ)*(h^x)^(-3*(2:ℝ)/2)) = _
+  rw [show (-3*(2:ℝ)/2) = -3 by norm_num,eq,←Real.rpow_neg hh.le,←Real.rpow_mul hh.le]
+  calc
+    _ = (fee.coefficient:ℝ)*(h^(-(e*(-3:ℝ)-e/32))*h^(-(fee.loss:ℝ)*τ)*h^(x*(-3:ℝ))) := by ring
+    _ = _ := by rw [←Real.rpow_add hh,←Real.rpow_add hh]; congr 2 <;> ring
+```
+
+At `e=a`, `x=a+2*beta` and `tau=beta+eta`, its exponent is exactly `a/32 - F*tau - 6*beta`. The new book reserve makes that exponent greater than `a/64`. For `0<h≤1`, this gives a positive smallness power for the same normalized tensor and hence an amplitude entry into the earlier fixed target ball, once its actual coefficient and chart reader are paid.
+
+This exact zero-label/formal-mean identification belongs after `mixedChartLift` in PhysicalMixedFourierRemainder; it uses the same site, carriers, wavelength and chart:
+
+```lean
+theorem mixed_fourth_zero_read (L : Site) (A B C : Weight) (o : ι) (z u v : X) :
+    let k := fun T : Weight => T.carriers (L.phase o) (L.wavelength o)
+    (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) z 0 2).1 u v =
+      (mixedChartLift L A B C 2).formalMean o (L.chart o) u v z := by
+  intro k
+  let gram (P Q : Weight) := physicalGramCoefficients (k P) (k Q) (L.chart o) z u v
+  calc
+    _ = (L.forcing A B C 2 o u v z).1 0 :=
+      (quarticIntegerBinary_apply (k A) (k B) (k C) (L.chart o) z u v 0 2).1
+    _ = _ := by
+      change (-(gram A C + gram C A + gram B B)).1 0 =
+        -(formalTrigMean (gram A C) + formalTrigMean (gram C A) + formalTrigMean (gram B B))
+      simp only [formalTrigMean,Prod.fst_neg,Prod.fst_add,Finsupp.neg_apply,Finsupp.add_apply]
+```
+
+## The remaining same-object high-order obligation
+
+The generic two-band return tariff is insufficient for the late-Q repair: `mixedVelocitySeedRate N depth` has loss N, and `exists_purchasedWord_seed_rate` returns loss `m+2`. Replacing its physical grade by a quantity containing Q would put Q back into K and beta, recreating a circular purchase. This must not be presented as a completed high-order estimate.
+
+The useful existing route is narrower. `PhysicalReturnWordPiece.full_velocity_jets` reads any observation order on an already installed piece. In the genuine old-to-old case the input and output weighted widths coincide, so the factor `(max 1 (v/ell))^N` is 1 and the higher order increases only a finite coefficient. A high accounting record may increase the source seed while keeping every field, phase, wavelength and installed piece fixed. The corresponding same-width proof and actual input construction remain to be connected.
+
+The exact scalar exponent is currently discarded in the common material installation: one purchase produces `W.exponent = D.exponent`, while the public receipt retains only the two-band disjunction. A stronger sibling can return the equality from that same witness and let the existing wrapper forget it. This must be done at the real construction of X,Y,Z; setting an unrelated later `fine` parameter to false is not a proof about the already selected fields. In particular, the existing first-mean construction inspected in Election uses the fine exponent, and its receipt cannot stand in for the old-only pipeline. The actual mean components and all cross terms still require their own high jet bounds.
+
+The existing material-agreement and forcing-chart-transition theorems provide the overlap identity for the same zero-label form. The atlas's existing native-window cover supplies a chart at every point, including the vacuous empty-manifold case. Reconstructing the global tensor with those identities and proving its smoothness from the actual open-set velocity tables remains part of this node. No global smooth frame, orientability, connectedness, nonemptiness, or new geometric oracle is added.
+
+---
+
 # B05 active repair: native stable splitting and fine fourth-order entry
 
 This current section supersedes status statements in the preserved historical text below. All new Lean candidates in this section are **UNCOMPILED**. No foreign module is changed by this README update. The unconditional `CriticalEmbedding.PrescribedMetricTarget`, exact paper Theorem 1, full `lake build`, and final independent axiom audit remain **OPEN**.
