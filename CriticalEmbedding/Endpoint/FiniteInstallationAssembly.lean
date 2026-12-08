@@ -36,34 +36,34 @@ local notation "IV" => 𝓘(ℝ, V)
 /-- The two measurements on the same local representative of an installation
 increment. Both the material chart and the centre may depend on the point. -/
 structure InstallationDisplacementGerm (A : BufferedScalarAtlas ι n M)
-    (f : M → E N) (s : {r : ℝ // 0 < r}) (λ₀ t : ℝ) (p : M) where
+    (f : M → E N) (s : {r : ℝ // 0 < r}) («λ₀» t : ℝ) (p : M) where
   chart : ι
   member : p ∈ A.observationBody chart
   center : X
   native : X → E N
-  represents : f =ᶠ[𝓝 p] fun y ↦ ((s : ℝ) * λ₀) •
+  represents : f =ᶠ[𝓝 p] fun y ↦ ((s : ℝ) * «λ₀») •
     native ((s : ℝ)⁻¹ • (A.chart chart y - center))
   smooth : ContDiffAt ℝ ∞ native ((s : ℝ)⁻¹ • (A.chart chart p - center))
   value : ‖native ((s : ℝ)⁻¹ • (A.chart chart p - center))‖ ≤ t
   derivative : ‖fderiv ℝ native ((s : ℝ)⁻¹ • (A.chart chart p - center))‖ ≤ t
 
 variable {A : BufferedScalarAtlas ι n M} {f : M → E N} {s : {r : ℝ // 0 < r}}
-  {λ₀ t : ℝ} {p : M}
+  {«λ₀» t : ℝ} {p : M}
 
 /-- In particular the germ provides regularity of the actual increment. -/
 theorem InstallationDisplacementGerm.contMDiffAt
-    (G : InstallationDisplacementGerm A f s λ₀ t p) : ContMDiffAt IM 𝓘(ℝ, E N) ∞ f p := by
+    (G : InstallationDisplacementGerm A f s «λ₀» t p) : ContMDiffAt IM 𝓘(ℝ, E N) ∞ f p := by
   let scale := fun y : X ↦ (s : ℝ)⁻¹ • (y - G.center)
   have hs : ContDiff ℝ ∞ scale := contDiff_const.smul (contDiff_id.sub contDiff_const)
-  have hrep : ContDiffAt ℝ ∞ (fun y : X ↦ ((s : ℝ) * λ₀) • G.native (scale y))
+  have hrep : ContDiffAt ℝ ∞ (fun y : X ↦ ((s : ℝ) * «λ₀») • G.native (scale y))
       (A.chart G.chart p) := (G.smooth.comp _ hs.contDiffAt).const_smul _
   exact (hrep.contMDiffAt.comp p (contMDiffAt_of_mem_maximalAtlas (A.smoothChart G.chart)
     (A.observationBody_subset_source G.chart G.member))).congr_of_eventuallyEq G.represents
 
 /-- Project the representative before passing to the manifold operator norm.
 This incurs exactly the operator norm of the chosen readout on both costs. -/
-def InstallationDisplacementGerm.project (G : InstallationDisplacementGerm A f s λ₀ t p)
-    (P : E N →L[ℝ] E a) : InstallationDisplacementGerm A (P ∘ f) s λ₀ (‖P‖ * t) p where
+def InstallationDisplacementGerm.project (G : InstallationDisplacementGerm A f s «λ₀» t p)
+    (P : E N →L[ℝ] E a) : InstallationDisplacementGerm A (P ∘ f) s «λ₀» (‖P‖ * t) p where
   chart := G.chart
   member := G.member
   center := G.center
@@ -83,17 +83,17 @@ before any map, slope or width, including widths varying between stages. -/
 theorem exists_installation_displacement_price [CompactSpace M] [T2Space M]
     (auxiliary : Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M) (N : ℕ) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-    ∃ C : ℝ, 0 < C ∧ ∀ (f : M → E N) (s : {r : ℝ // 0 < r}) (λ₀ t : ℝ),
-      0 ≤ λ₀ → 0 ≤ t → (∀ p, Nonempty (InstallationDisplacementGerm A f s λ₀ t p)) →
-        ∀ p, ‖f p‖ ≤ C * (((s : ℝ) * λ₀) * t) ∧ ‖mfderiv IM 𝓘(ℝ, E N) f p‖ ≤ C * (λ₀ * t) := by
+    ∃ C : ℝ, 0 < C ∧ ∀ (f : M → E N) (s : {r : ℝ // 0 < r}) («λ₀» t : ℝ),
+      0 ≤ «λ₀» → 0 ≤ t → (∀ p, Nonempty (InstallationDisplacementGerm A f s «λ₀» t p)) →
+        ∀ p, ‖f p‖ ≤ C * (((s : ℝ) * «λ₀») * t) ∧ ‖mfderiv IM 𝓘(ℝ, E N) f p‖ ≤ C * («λ₀» * t) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   obtain ⟨C, hC, use⟩ := exists_finite_atlas_native_price auxiliary N A.chart A.smoothChart
     A.observationBody (fun i ↦ (A.compact_observationBody i).isClosed) A.observationBody_subset_source
     (fun x ↦ (chartAt X x).target) (fun x ↦ (chartAt X x).open_target)
     (fun x ↦ (chartAt X x).map_source (mem_chart_source _ _)) (fun _ ↦ 1) (fun _ ↦ 1)
   refine ⟨C, hC, ?_⟩
-  intro f s λ₀ t hλ ht germs
-  have priced := use f s λ₀ t s.property hλ ht (by
+  intro f s «λ₀» t hλ ht germs
+  have priced := use f s «λ₀» t s.property hλ ht (by
     intro x z hz
     obtain ⟨G⟩ := germs ((extChartAt IM x).symm z)
     have hback : ContinuousAt (extChartAt IM x).symm z :=
@@ -199,8 +199,8 @@ theorem exists_finite_installation_to_of_native_steps [CompactSpace M] [T2Space 
 value at zero need not vanish. This permits a table obtained from two
 actual physical maps to be used without supplying a separate germ model. -/
 def nativeInstallationDisplacement (f : M → E N) (e : OpenPartialHomeomorph M X)
-    (c : X) (s : {r : ℝ // 0 < r}) (λ₀ : ℝ) (w : X) : E N :=
-  ((s : ℝ) * λ₀)⁻¹ • f (e.symm (c + (s : ℝ) • w))
+    (c : X) (s : {r : ℝ // 0 < r}) («λ₀» : ℝ) (w : X) : E N :=
+  ((s : ℝ) * «λ₀»)⁻¹ • f (e.symm (c + (s : ℝ) • w))
 
 private theorem installation_recenter (c z : X) (s : {r : ℝ // 0 < r}) :
     c + (s : ℝ) • ((s : ℝ)⁻¹ • (z - c)) = z := by
@@ -212,21 +212,21 @@ map difference in its centered coordinates. Smoothness is only used on
 the genuine chart target. -/
 def installationDisplacementGerm_of_coordinates (A : BufferedScalarAtlas ι n M)
     (f : M → E N) (hf : ContMDiff IM 𝓘(ℝ, E N) ∞ f) (s : {r : ℝ // 0 < r})
-    (λ₀ t : ℝ) (hλ : λ₀ ≠ 0) (p : M) (i : ι) (hp : p ∈ A.observationBody i) (c : X)
-    (val : ‖nativeInstallationDisplacement f (A.chart i) c s λ₀
+    («λ₀» t : ℝ) (hλ : «λ₀» ≠ 0) (p : M) (i : ι) (hp : p ∈ A.observationBody i) (c : X)
+    (val : ‖nativeInstallationDisplacement f (A.chart i) c s «λ₀»
       ((s : ℝ)⁻¹ • (A.chart i p - c))‖ ≤ t)
-    (der : ‖fderiv ℝ (nativeInstallationDisplacement f (A.chart i) c s λ₀)
+    (der : ‖fderiv ℝ (nativeInstallationDisplacement f (A.chart i) c s «λ₀»)
       ((s : ℝ)⁻¹ • (A.chart i p - c))‖ ≤ t) :
-    InstallationDisplacementGerm A f s λ₀ t p := by
+    InstallationDisplacementGerm A f s «λ₀» t p := by
   let e := A.chart i
   let w := (s : ℝ)⁻¹ • (e p - c)
   have hsource : p ∈ e.source := A.observationBody_subset_source i hp
   have htarget : c + (s : ℝ) • w ∈ e.target := by
     rw [show c + (s : ℝ) • w = e p from installation_recenter c (e p) s]
     exact e.map_source hsource
-  refine ⟨i, hp, c, nativeInstallationDisplacement f e c s λ₀, ?_, ?_, val, der⟩
+  refine ⟨i, hp, c, nativeInstallationDisplacement f e c s «λ₀», ?_, ?_, val, der⟩
   · filter_upwards [e.open_source.mem_nhds hsource] with y hy
-    change f y = ((s : ℝ) * λ₀) • (((s : ℝ) * λ₀)⁻¹ •
+    change f y = ((s : ℝ) * «λ₀») • (((s : ℝ) * «λ₀»)⁻¹ •
       f (e.symm (c + (s : ℝ) • ((s : ℝ)⁻¹ • (e y - c)))))
     rw [installation_recenter, e.left_inv hy, smul_smul, mul_inv_cancel₀ (mul_ne_zero s.property.ne' hλ), one_smul]
   · have chart : ContDiffAt ℝ ∞ (f ∘ (e.symm : X → M)) (c + (s : ℝ) • w) :=
