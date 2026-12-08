@@ -276,7 +276,7 @@ theorem selected_initial_pos (C : ℝ) (target : (StrongDual ℝ S)) (i : Fin A.
     (reserve : |A.mask i^2 * (A.menu i).gramCoefficient
       ((A.menu i).coordinates (D.projectMean z hz target)) j| < C * (A.menu i).positiveWeight j) :
     0 < A.selected 0 C target i j := by
-  simp only [selected, if_pos rfl, plateau, one_pow, mul_one, PhysicalMeanMenu.intensity]
+  simp only [selected, if_pos rfl, ite_true, plateau, one_pow, mul_one, PhysicalMeanMenu.intensity]
   linarith [neg_abs_le (A.mask i^2 * (A.menu i).gramCoefficient
     ((A.menu i).coordinates (D.projectMean z hz target)) j)]
 
@@ -339,6 +339,7 @@ theorem constructedMeanGrade_intensity (a : ℕ) :
     (constructedMeanGrade A T C higher a).2 =
       fitMeanField A a C (constructedMeanGrade A T C higher a).1 := by
   rw [constructedMeanGrade_eq A T C higher a]
+  rfl
 
 def meanGradeDifference (a : ℕ) (z : D.domain) : (StrongDual ℝ S) :=
   let stage := constructedMeanGrade A T C higher a

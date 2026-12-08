@@ -72,24 +72,29 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "MetricData" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
-local notation "State" => PhysicalIterationState (n := n) (M := M)
 
-variable {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : {v : ℝ // 0 < v}} {hs : (s : ℝ) ≤ 1}
-  {B : ℕ → TransferBlock} {metric : MetricData} {Fstar : M → Y} {σ : ℝ} {r : ℕ} {p : State}
+variable {A : BufferedScalarAtlas ι n M} {s : {v : ℝ // 0 < v}} {hs : (s : ℝ) ≤ 1}
+  {B : ℕ → TransferBlock} {σ : ℝ} {r : ℕ}
 
 /-- Margin left after paying the actual incoming and smoothing exponents. -/
 theorem PhysicalIterationStandard.feedback_margin
+    {c : ι → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
+    {p : PhysicalIterationState (n := n) (M := M)}
     (std : PhysicalIterationStandard A c s hs B metric Fstar σ r p)
     (exp : (B r).ε = blockExponent r/2048) :
     physicalFeedbackMargin r < blockExponent r/2-p.incomingExponent-(B r).ε := by
   rw [exp]
   unfold physicalFeedbackMargin
-  linarith only [std.2,blockExponent_pos r]
+  have incoming : p.incomingExponent ≤
+      blockExponent r * ((64 / 129 : ℝ) * (1 + 1 / 4096)) := std.2
+  linarith only [incoming,blockExponent_pos r]
 
 /-- The determinant reserve is a measured input of the operation. The two
 width ratios, the exit velocity reserve and the smoothing band are consequences
 for the very same block, independently of the label's derivative order. -/
 theorem PhysicalIterationStandard.feedback_windows
+    {c : ι → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
+    {p : PhysicalIterationState (n := n) (M := M)}
     (std : PhysicalIterationStandard A c s hs B metric Fstar σ r p)
     (exp : (B r).ε = blockExponent r/2048) (P : PhysicalFeedbackParameters n r)
     {C Δ x : ℝ} (hC : 0 < C) (reserve : p.amplitude^P.detLoss ≤ C*Δ)
@@ -202,6 +207,8 @@ theorem physicalFeedbackEntryCap_spec {r : ℕ} {C Ct : ℝ} (hC : 0 < C) (hCt :
 /-- At the same entry threshold the source cutoff also fits inside the
 sampled determinant reserve, as required by the transported shape rows. -/
 theorem PhysicalIterationStandard.feedback_cutoff_le_det
+    {c : ι → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
+    {p : PhysicalIterationState (n := n) (M := M)}
     (std : PhysicalIterationStandard A c s hs B metric Fstar σ r p)
     (exp : (B r).ε = blockExponent r/2048) (P : PhysicalFeedbackParameters n r)
     {C Ct Δ x : ℝ} (hC : 0 < C) (hCt : 1 ≤ Ct)
@@ -213,6 +220,38 @@ theorem PhysicalIterationStandard.feedback_cutoff_le_det
   have den := mul_pos (mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive ((B r).ε))) hd
   exact ((div_le_one den).mp (ratio.trans small)).trans (mul_le_of_le_one_left hd.le b1)
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev windowDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2300] windowDualSeminorm
+
+private abbrev windowFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] windowFormSeminorm
+
+private abbrev windowFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] windowFormNorm
+
+private abbrev windowFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] windowFormSpace
+
+private abbrev windowReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2300] windowReaderNorm
+
 variable {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 local notation "Rows" => (X → StrongDual ℝ S) × (X → StrongDual ℝ S)
 
@@ -220,6 +259,8 @@ local notation "Rows" => (X → StrongDual ℝ S) × (X → StrongDual ℝ S)
 unit-source solver. The scalar sequence appearing here is the one summed
 in the component fees below. -/
 theorem PhysicalIterationStandard.feedback_rows
+    {c : ι → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
+    {p : PhysicalIterationState (n := n) (M := M)}
     (std : PhysicalIterationStandard A c s hs B metric Fstar σ r p)
     (exp : (B r).ε = blockExponent r/2048) (P : PhysicalFeedbackParameters n r)
     {C Δ x Cslow : ℝ} (hC : 0 < C) (reserve : p.amplitude^P.detLoss ≤ C*Δ)
@@ -248,6 +289,8 @@ theorem PhysicalIterationStandard.feedback_rows
 one of the fixed source readings and its transport price for this finite
 order. The amplitude threshold does not use the number of active labels. -/
 theorem PhysicalIterationStandard.integerReturn_fees {D J : Type*} [Fintype D]
+    {c : ι → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
+    {p : PhysicalIterationState (n := n) (M := M)}
     (std : PhysicalIterationStandard A c s hs B metric Fstar σ r p)
     (exp : (B r).ε = blockExponent r/2048) (P : PhysicalFeedbackParameters n r)
     (ident : D → S ≃ₗ[ℝ] SymmetricSquare X) (transport : D → ℝ)
@@ -274,7 +317,7 @@ theorem PhysicalIterationStandard.integerReturn_fees {D J : Type*} [Fintype D]
     let tail := fun j ↦ integerModeWidthCost (w j) v (grade j L) *
       integerReturnRawError (w j) (ell j) (Δ j) modulated Ct (u j L)
     (∑ j ∈ I, pos * ∑ l ∈ Finset.range (L+1), movement j l) ≤
-      (pos*((L+1 : ℕ) : ℝ)*(fast*(|μ|*CT+Cnor)*C))*v^(-3/2 : ℝ)*(∑ j ∈ I, seed j) ∧
+      (pos*((L+1 : ℕ) : ℝ)*(fast*(|μ| * CT+Cnor)*C))*v^(-3/2 : ℝ)*(∑ j ∈ I, seed j) ∧
     (∑ j ∈ I, tensorCost*tail j) ≤
       (tensorCost*(modulated*(Ct*C)^(L+1)))*h^(physicalFeedbackGain r*((L+1 : ℕ) : ℝ))*(∑ j ∈ I, seed j) := by
   classical

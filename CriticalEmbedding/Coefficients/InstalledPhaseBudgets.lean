@@ -202,7 +202,9 @@ theorem fitted_master_jet_budget {pos : 0<n} {Nmin : Fin 2 → ℕ} (z : NativeI
     (chartModel b).symm.continuous
   have inside (k : Index) : obs k.1 ⊆ Ω k.1 := by
     rintro _ ⟨_,⟨x,hx,rfl⟩,rfl⟩
-    exact ((chartModel b).symm_apply_apply _).symm ▸ (e k.1).map_source (hc k.1 hx)
+    change (chartModel b).symm ((chartModel b) ((e k.1) x)) ∈ (e k.1).target
+    rw [(chartModel b).symm_apply_apply]
+    exact (e k.1).map_source (hc k.1 hx)
   have henv (k : Index) : ContDiffOn ℝ ∞ (env k) (Ω k.1) := modelPhase_smooth b (k.1 : M) _ (sm _ _)
   obtain ⟨A,hA,der⟩ := compactChartFiniteOrders (J+1) env (fun k => obs k.1) (fun k => Ω k.1)
     hcpt hop inside (fun k => (henv k).of_le (by simp))

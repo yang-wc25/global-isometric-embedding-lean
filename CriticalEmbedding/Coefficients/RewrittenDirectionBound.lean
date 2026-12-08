@@ -159,7 +159,13 @@ theorem plateau_prefix_counts (pos : 0<n) (name : Fin q ≃ FullPositions n pos 
   have hcodim : n-a ≤ 2 := by simp only [Finset.mem_insert,Finset.mem_singleton] at ha; omega
   have hp := pass c erased hdrop a (n-a) hdim hcodim (completeFirstPivot j).choose
     (extChartAt I (c : M) x) ((extChartAt I (c : M)).map_source hx) G
-  simpa only [actualChartStalls,actualChartTable,firstsInitial,firstsRemaining,α,atlasScalarFirst,hplateau,one_mul] using hp
+  let jet (i : Fin q) (l : Fin n) :=
+    fderiv ℝ (F i ∘ (extChartAt I (c : M)).symm) (extChartAt I (c : M) x) (b l)
+  have hα : α = jet := by
+    funext i l
+    simp only [α, jet, atlasScalarFirst, hplateau, one_mul]
+  rw [hα]
+  exact hp
 
 /-- An actual installed tensor stack on a plateau chart inherits C04
 from the elected initial relation window and chronological counts. -/
@@ -167,7 +173,7 @@ theorem plateau_held_one_two (hn : 9 ≤ n) (hq : q=(n-1).choose 2) (pos : 0<n)
     (name : Fin q ≃ FullPositions n pos I₀) (reserve : Fin (2*n*(Nat.sqrt n+1)) ↪ I₀)
     (A : FiniteJetAtlas I M) (b : Module.Basis (Fin n) ℝ E) (F : Fin q → M → ℝ)
     (initialBound : plateauInitialBound pos name reserve A b F)
-    (prefix : RestoredPrefixPass 35 pos name reserve A b F)
+    («prefix» : RestoredPrefixPass 35 pos name reserve A b F)
     (c : A.centers) (x : M) (hx : x ∈ (extChartAt I (c : M)).source) (hplateau : A.bump c x=1)
     (erased : Finset (Fin q)) (hdrop : erased.card ≤ 35*(Nat.sqrt n+1))
     (rows : Fin k → Ambient n) (place : Fin q → Fin k) (scale : Fin q → ℂ)
@@ -181,7 +187,7 @@ theorem plateau_held_one_two (hn : 9 ≤ n) (hq : q=(n-1).choose 2) (pos : 0<n)
   let α := fun i j => atlasScalarFirst A b (F i) x (c,j)
   exact firsts_held_one_two hn hq (ordinarySlot name) reserve erased hdrop α
     (fun a ha T hT => initialBound c x hplateau erased a ha T hT)
-    (plateau_prefix_counts pos name reserve A b F prefix c x hx hplateau erased hdrop)
+    (plateau_prefix_counts pos name reserve A b F «prefix» c x hx hplateau erased hdrop)
     rows place scale hscale hkept
 
 end Plateau

@@ -175,8 +175,11 @@ theorem exists_finite_stage_metric_rows (A : BufferedScalarAtlas ι n M) (J m : 
       openO inside toOpen toSample (fun i ↦ (stage i).metric)
     constructor
     · intro i k hk
-      simpa only [nativeScale,one_pow,one_mul,
-        _root_.CriticalEmbedding.Convergence.nativeInstallationStage,initialStageTolerance] using
+      change ‖iteratedFDeriv ℝ k (fun y : X ↦
+        chartTensorField (A.chart a) (ActualMetricHistory.stageError F H slope i.val)
+          (c a + (s : ℝ) • y)) z‖ ≤
+            ((amplitude*totalRatio τ t)/slope i.val)^2*(η/((m : ℝ)+1))
+      simpa only [nativeScale,one_pow,one_mul] using
         (each i).2.2 k hk z (Set.mem_singleton z)
     · intro k hk
       simpa only [nativeScale,one_pow,one_mul,

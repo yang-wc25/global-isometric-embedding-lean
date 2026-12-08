@@ -210,7 +210,7 @@ theorem quarticPhaseAverage_character {k : PhaseExponent O J} (bound : PhaseDegr
   classical
   by_cases hz : k = 0
   · subst k
-    simpa only [quarticRootCharacter_zero, one_mul, if_pos rfl] using
+    simpa only [quarticRootCharacter_zero, one_mul, if_pos rfl, ite_true] using
       (quarticPhaseAverage_const (O := O) (J := J) c.re)
   change (∑ d, (quarticRootCharacter k d * c).re) / _ = _
   have parts := map_sum Complex.reCLM (fun d : QuarticPhaseGrid O J ↦ quarticRootCharacter k d * c) Finset.univ
@@ -422,8 +422,6 @@ theorem rephased_slot_average (P : PhysicalPhaseLabels O J A a) (Q : PhysicalPha
     apply Finset.sum_congr rfl
     intro h _
     rw [P.rephase_velocity_coord (T := T),Q.rephase_velocity_coord (T := U)]
-    dsimp [x,y,V,W]
-    ring
   rw [actual,map_sum]
   simp_rw [coord]
   unfold neutralPhaseSlot
@@ -469,7 +467,6 @@ theorem physicalGramCoefficients_mean_slots {T : WeightCarrierTable A} {U : Weig
       rw [physicalGramCoefficients_mean]
       refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
       dsimp only [label, left, right, neutralPhaseSlot]
-      split_ifs <;> rfl
     _ = _ := by
       simp [Fintype.sum_sum_type, label, left, right, jointVelocityLabels, jointLeftVelocity,
         jointRightVelocity, zeroLeft, zeroRight]

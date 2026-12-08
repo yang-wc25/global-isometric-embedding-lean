@@ -78,7 +78,12 @@ theorem distinguishing_four_columns (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (h
       markedIntegerAngle (A i) θ ≠ markedIntegerAngle (A i) φ ∧ LinearIndependent ℝ (electedReadings A T θ φ i) := by
   let live := Finset.univ.filter fun i => markedIntegerAngle (A i) θ ≠ markedIntegerAngle (A i) φ
   have hc : 7*n/5 ≤ live.card := by
-    simpa only [live,markedIntegerAngle,integerRowCharacter_apply] using hA.angleCount θ φ hne
+    apply (hA.angleCount θ φ hne).trans
+    apply Finset.card_le_card
+    intro i hi
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    have detects := (Finset.mem_filter.mp hi).2
+    exact fun heq => detects (show integerRowCharacter (A i) θ = integerRowCharacter (A i) φ from heq)
   obtain ⟨s,hs,hcount⟩ := Finset.exists_subset_card_eq hc
   refine ⟨s,hcount,?_⟩
   intro i hi
@@ -90,11 +95,21 @@ def varyingTorusRows (A : Matrix (OldLine n) (Fin (n/20)) ℤ) («ω» : Fin (n/
 
 theorem varying_torus_count (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (hA : ElectedOldRowTests n A)
     («ω» : Fin (n/20) → ℝ) (hω : «ω» ≠ 0) : (31*n+9)/10 ≤ (varyingTorusRows A «ω»).card := by
-  have h := (hA.tangentCounts «ω» hω).1
-  have total := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (OldLine n)))
-    (fun i => dotProduct (fun j => (A i j : ℝ)) «ω» = 0)
-  simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin] at total
-  change _ ≤ (Finset.univ.filter fun i => dotProduct (fun j => (A i j:ℝ)) «ω» ≠ 0).card
+  let dead (i : OldLine n) : Prop := dotProduct (fun j => (A i j : ℝ)) «ω» = 0
+  have lost : (Finset.univ.filter dead).card < n / 20 := by
+    apply lt_of_le_of_lt _ (hA.tangentCounts «ω» hω).1
+    apply Finset.card_le_card
+    intro i hi
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hi).2⟩
+  have kept : (Finset.univ.filter (fun i => ¬ dead i)).card ≤ (varyingTorusRows A «ω»).card := by
+    apply Finset.card_le_card
+    intro i hi
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hi).2⟩
+  have total := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (OldLine n))) dead
+  have card : (Finset.univ : Finset (OldLine n)).card = 4*n := by
+    simp only [Finset.card_univ, OldLine, RetainedOldLineName, Fintype.card_sum, Fintype.card_fin]
+    omega
+  rw [card] at total
   omega
 
 section Joint
@@ -103,9 +118,8 @@ variable {W₀ W₁ F : Type*} [NormedAddCommGroup W₀] [NormedSpace ℝ W₀] 
   [NormedAddCommGroup W₁] [NormedSpace ℝ W₁] [FiniteDimensional ℝ W₁]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- Joint incidence rank on the actual two held fibers. The first
-coefficient variation is held fixed when paying the second-mark excess. -/
-theorem actual_two_mark_joint_rank (hn : 100 ≤ n) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+omit [FiniteDimensional ℝ F] in
+private theorem actual_joint_rank_core (hn : 100 ≤ n) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
     (hA : ElectedOldRowTests n A) (row₀ : OldLine n → Module.Dual ℝ W₀) (row₁ : OldLine n → Module.Dual ℝ W₁)
     (κ : ℝ) (hκ : 0<κ)
     (hf₀ : ∀ s : Finset (OldLine n), s.card=(31*n+9)/10 → ∀ w, κ*‖w‖^2 ≤ ∑ i ∈ s,(row₀ i w)^2)
@@ -127,6 +141,22 @@ theorem actual_two_mark_joint_rank (hn : 100 ≤ n) (A : Matrix (OldLine n) (Fin
   have bill := distinguishingScoreDimension hn
   omega
 
+/-- Joint incidence rank on the actual two held fibers. The first
+coefficient variation is held fixed when paying the second-mark excess. -/
+theorem actual_two_mark_joint_rank (hn : 100 ≤ n) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+    (hA : ElectedOldRowTests n A) (row₀ : OldLine n → Module.Dual ℝ W₀) (row₁ : OldLine n → Module.Dual ℝ W₁)
+    (κ : ℝ) (hκ : 0<κ)
+    (hf₀ : ∀ s : Finset (OldLine n), s.card=(31*n+9)/10 → ∀ w, κ*‖w‖^2 ≤ ∑ i ∈ s,(row₀ i w)^2)
+    (hf₁ : ∀ s : Finset (OldLine n), s.card=(31*n+9)/10 → ∀ w, κ*‖w‖^2 ≤ ∑ i ∈ s,(row₁ i w)^2)
+    (hsecond : 2*n-1 ≤ Module.finrank ℝ W₁)
+    (T : OldLine n → FourEnergy ≃ₗ[ℝ] FourEnergy) (θ φ : Fin (n/20) → Real.Angle) (hne : θ ≠ φ)
+    (C : OldLine n → FourEnergy →ₗ[ℝ] F) (hc : ∀ i, 3 ≤ Module.finrank ℝ (C i).range) (l : F) (hl : l ≠ 0) :
+    let r := electedReadings A T θ φ
+    Module.finrank ℝ W₀ + 2*(n/20)+8 < Module.finrank ℝ
+      (((scalarIncidenceVariation row₀ l (fun i => r i 0)).domRestrict (sphereCoefficientTangents C)).prod
+       ((scalarIncidenceVariation row₁ l (fun i => r i 1)).domRestrict (sphereCoefficientTangents C))).range := by
+  exact actual_joint_rank_core hn A hA row₀ row₁ κ hκ hf₀ hf₁ hsecond T θ φ hne C hc l hl
+
 /-- One coefficient tangent per actual varying label can prescribe every
 angular velocity while preserving every first reading. -/
 theorem varying_four_harmonic_variations (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
@@ -145,14 +175,18 @@ theorem varying_four_harmonic_variations (A : Matrix (OldLine n) (Fin (n/20)) �
   refine ⟨H,?_,?_,?_⟩
   · intro i _
     by_cases h : i ∈ live
-    · simpa only [H,dif_pos h] using hrad ⟨i,h⟩
+    · change coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (C i) (H i) = 0
+      rw [show H i = G ⟨i,h⟩ from dif_pos h]
+      exact hrad ⟨i,h⟩
     · simp [H,h,coefficientRadial]
   · intro i
     by_cases h : i ∈ live
     · simpa only [H,dif_pos h] using hzero ⟨i,h⟩
     · simp [H,h]
   · intro i hi
-    simpa only [H,dif_pos hi] using hder ⟨i,hi⟩
+    have h : i ∈ live := hi
+    rw [show H i = G ⟨i,h⟩ from dif_pos h]
+    exact hder ⟨i,h⟩
 
 end Joint
 
@@ -227,7 +261,8 @@ theorem actual_angular_fibers (hn : 100 ≤ n) (hq : q=(n-1).choose 2)
       simpa only [Module.finrank_fin_fun] using Submodule.finrank_le (B z).toLinearMap.range
     have hker := (B z).toLinearMap.finrank_range_add_finrank_ker
     have hcount := stressHeldCount (by omega : 0<n)
-    exact actual_two_mark_joint_rank hn A hA _ _ κ hκ (floor θ) (floor φ) (by omega)
+    have hsecond : 2*n-1 ≤ Module.finrank ℝ (B z).toLinearMap.ker := by omega
+    exact actual_joint_rank_core hn A hA _ _ κ hκ (floor θ) (floor φ) hsecond
       T θ φ hne C hc l hl
 
 end Fibers

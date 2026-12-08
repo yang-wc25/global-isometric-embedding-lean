@@ -17,21 +17,21 @@ namespace CriticalEmbedding.Convergence
 open CriticalEmbedding.Phase1 Correction.Phase1 Correction.IntegerCarriers Endpoint Smoothing
 
 private theorem integerSource_norm_smul {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (r : ℝ) (v : V) : ‖r • v‖ = |r|*‖v‖ := by
+    (r : ℝ) (v : V) : ‖r • v‖ = |r| * ‖v‖ := by
   rw [norm_smul,Real.norm_eq_abs]
 
 theorem integerModeNativePrice_source_smul (w δ : ℝ) (grade : ℕ) (value velocity r : ℝ) :
-    integerModeNativePrice w δ grade (|r|*value) (|r|*velocity) =
-      |r|*integerModeNativePrice w δ grade value velocity := by
+    integerModeNativePrice w δ grade (|r| * value) (|r| * velocity) =
+      |r| * integerModeNativePrice w δ grade value velocity := by
   unfold integerModeNativePrice
   by_cases h : value ≤ integerModeWidthCost w δ grade * velocity
-  · have hr : |r|*value ≤ integerModeWidthCost w δ grade * (|r|*velocity) :=
+  · have hr : |r| * value ≤ integerModeWidthCost w δ grade * (|r| * velocity) :=
       (mul_le_mul_of_nonneg_left h (abs_nonneg r)).trans_eq (by ring)
     rw [max_eq_right h,max_eq_right hr]
     ring
-  · have hr : integerModeWidthCost w δ grade * (|r|*velocity) ≤ |r|*value := by
+  · have hr : integerModeWidthCost w δ grade * (|r| * velocity) ≤ |r| * value := by
       calc
-        _ = |r|*(integerModeWidthCost w δ grade * velocity) := by ring
+        _ = |r| * (integerModeWidthCost w δ grade * velocity) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left (le_of_not_ge h) (abs_nonneg r)
     rw [max_eq_left (le_of_not_ge h),max_eq_left hr]
 
@@ -48,7 +48,7 @@ theorem nativePacketBound_source_smul {e : OpenPartialHomeomorph M X}
     (he : e ∈ maximalAtlas IM ∞ M) {z : X} (hz : z ∈ e.target)
     {F : M → Y} (smooth : ContMDiff IM IY ∞ F) {grade : ℕ} {δ P : ℝ}
     (bound : NativePacketBound e z grade δ F P) (r : ℝ) :
-    NativePacketBound e z grade δ (r • F) (|r|*P) := by
+    NativePacketBound e z grade δ (r • F) (|r| * P) := by
   constructor
   · change ‖r • F (e.symm z)‖ ≤ _
     rw [integerSource_norm_smul]
@@ -64,7 +64,7 @@ theorem nativePacketBound_source_smul {e : OpenPartialHomeomorph M X}
     have row := bound.2 k hk
     rw [iteratedFDerivWithin_of_isOpen (k+1) e.open_target hz] at row
     calc
-      _ = |r|*(δ^k*‖iteratedFDeriv ℝ (k+1) (F ∘ (e.symm : X → M)) z‖) := by ring
+      _ = |r| * (δ^k*‖iteratedFDeriv ℝ (k+1) (F ∘ (e.symm : X → M)) z‖) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left row (abs_nonneg r)
 
 /-- The derivative of the metric path is linear in the actual
@@ -76,7 +76,7 @@ theorem quartic_path_deriv_source_smul (G F : M → Y)
       (inducedMetric (I := IM) (fun x ↦ G x+t • (r • F) x)) z) 0 =
       r*deriv (fun t : ℝ ↦ quarticPacketComponent e a b
         (inducedMetric (I := IM) (fun x ↦ G x+t • F x)) z) 0 := by
-  dsimp only [quarticPacketComponent,chartBilinCoefficient]
+  dsimp only [quarticPacketComponent,chartBilinCoefficient,materialTensorComponent]
   rw [deriv_actual_metric_path G (r • F) hG (contMDiff_const_rescale F hF r),
     deriv_actual_metric_path G F hG hF]
   let x := e.symm z
@@ -84,7 +84,9 @@ theorem quartic_path_deriv_source_smul (G F : M → Y)
   let w := inverseChartTangent e z b
   change inner ℝ (actualVelocity (I := IM) G x v) (actualVelocity (I := IM) (r • F) x w) +
       inner ℝ (actualVelocity (I := IM) (r • F) x v) (actualVelocity (I := IM) G x w) = _
-  rw [ambientDerivative_const_rescale F hF r x]
+  have vel : actualVelocity (I := IM) (r • F) x = r • actualVelocity (I := IM) F x :=
+    ambientDerivative_const_rescale F hF r x
+  rw [vel]
   simp only [ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right]
   ring
 
@@ -107,7 +109,7 @@ def scaledPlacedIntegerMode {G : M → Y} (hG : ContMDiff IM IY ∞ G)
     {carrier : X → ℂ} {principal transport : X → X → X → ℂ} {UR UI : X → Y}
     (packet : PlacedIntegerMode G e Ω Z K σ w grade value velocity errorFee carrier principal transport UR UI)
     (r : ℝ) :
-    PlacedIntegerMode G e Ω Z K σ w grade (|r|*value) (|r|*velocity) (|r|*errorFee)
+    PlacedIntegerMode G e Ω Z K σ w grade (|r| * value) (|r| * velocity) (|r| * errorFee)
       carrier (fun a b y ↦ (r : ℂ)*principal a b y) (fun a b y ↦ (r : ℂ)*transport a b y)
       (r • UR) (r • UI) := by
   classical
@@ -145,8 +147,8 @@ def scaledPlacedIntegerMode {G : M → Y} (hG : ContMDiff IM IY ∞ G)
       ((packet.transportRegular a b).contDiffAt (openΩ.mem_nhds (hZ hz))).of_le (by simp)
     rw [integerSource_transport_smul,iteratedFDeriv_const_smul_apply reg,integerSource_norm_smul]
     calc
-      _ = |r|*(δ^k*‖iteratedFDeriv ℝ k (fun y ↦ w*(carrier y*transport a b y).re) z‖) := by ring
-      _ ≤ |r|*((integerModeWidthCost w δ grade*errorFee)*(‖a‖*‖b‖)) :=
+      _ = |r| * (δ^k*‖iteratedFDeriv ℝ k (fun y ↦ w*(carrier y*transport a b y).re) z‖) := by ring
+      _ ≤ |r| * ((integerModeWidthCost w δ grade*errorFee)*(‖a‖*‖b‖)) :=
         mul_le_mul_of_nonneg_left (packet.transportBound δ hδ a b k hk z hz) (abs_nonneg r)
       _ = _ := by ring
   · intro z hz a b
@@ -200,10 +202,17 @@ theorem integerCarrierEnvelopeAt_source_smul (j : S ≃ₗ[ℝ] SymmetricSquare 
     integerCarrierEnvelopeAt j ξ H B frame strength D μ w sign
       (r • tangent) (r • normal) (r • source) =
       r • integerCarrierEnvelopeAt j ξ H B frame strength D μ w sign tangent normal source := by
+  have forcing (T : StrongDual ℝ S) :
+      sign • (r • T) - (1/2 : ℝ) • (r • source) =
+        r • (sign • T - (1/2 : ℝ) • source) := by
+    ext v
+    change sign * (r * T v) - (1/2 : ℝ) * (r * source v) =
+      r * (sign * T v - (1/2 : ℝ) * source v)
+    ring
   unfold integerCarrierEnvelopeAt
   rw [smul_comm (μ*w) r]
   simp only [map_smul,integerMixedStress_source_smul]
-  rw [smul_comm sign r,smul_comm (1/2 : ℝ) r,← smul_sub,integerMetricCoefficient_source_smul]
+  rw [forcing,integerMetricCoefficient_source_smul]
   simp only [map_smul,smul_add]
 
 /-- The two envelopes use the very covectors selected by Function.invFun
@@ -344,7 +353,7 @@ def reexpressPlacedIntegerMode {G : M → Y} {e : OpenPartialHomeomorph M X}
   have errorEq (a b : X) : EqOn (fun y ↦ w*(carrier y*transport' a b y).re)
       (fun y ↦ w*(carrier y*transport a b y).re) Ω := by
     intro y hy
-    rw [transportEq a b hy]
+    exact congrArg (fun t : ℂ ↦ w*(carrier y*t).re) (transportEq a b hy)
   refine ⟨packet.mode,packet.realPlacement.trans (placed _ _ realEq).symm,
     packet.imagPlacement.trans (placed _ _ imagEq).symm,packet.imagSmooth,
     packet.realSupport,packet.imagSupport,packet.sampled,?_,?_,?_⟩

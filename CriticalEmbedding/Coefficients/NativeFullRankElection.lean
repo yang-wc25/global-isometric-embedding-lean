@@ -134,19 +134,27 @@ theorem NativeInventory.elect_full_rank (Cdrop : ℕ) (hn : nativeCoefficientThr
     (fun a j => (m₀.property a j).2) c (fun _ => one_ne_zero) D.name
     (fun j => j.1.val) (fun j => j.2.val) (fun j => j.1.property.2) (fun j a => (lib.1 _ j.2.property a).1)
     (fun j a x => ((lib.1 _ j.2.property a).2 (mem_range_self x)).1)
-  have cap {A : Type*} [Fintype A] (i : Fin (selectedRegisterWidth n) ↪ A) : K ≤ Fintype.card A :=
-    hK.trans (by simpa using Fintype.card_le_of_injective i i.injective)
+  have hu : K ≤ Fintype.card U :=
+    hK.trans (by simpa only [Fintype.card_fin] using Fintype.card_le_of_injective u₀ u₀.injective)
+  have hv : K ≤ Fintype.card V :=
+    hK.trans (by simpa only [Fintype.card_fin] using Fintype.card_le_of_injective v₀ v₀.injective)
   have h100 : 100 ≤ n := by omega
-  let S (j : Type*) [Fintype j] := {w : CharacterNumbers n U V (Bank n) | smallNumericalRegisters (J := j) K w}
-  let W₀ := W ∩ separatedPublicNumbers h100
-  let W₁ := W₀ ∩ S (Free n I₀)
-  let W₂ := W₁ ∩ S (Free n (I₀ ⊕ E₀))
+  let W₀ : Set (CharacterNumbers n U V (Bank n)) := W ∩ separatedPublicNumbers h100
+  let W₁ : Set (CharacterNumbers n U V (Bank n)) :=
+    W₀ ∩ {w | smallNumericalRegisters (J := Free n I₀) K w}
+  let W₂ : Set (CharacterNumbers n U V (Bank n)) :=
+    W₁ ∩ {w | smallNumericalRegisters (J := Free n (I₀ ⊕ E₀)) K w}
   have h₀ : IsOpen W₀ := hW.inter (separatedPublicNumbers_open h100)
-  have h₁ : IsOpen W₁ := h₀.inter (smallNumericalRegisters_open _)
-  have h₂ : IsOpen W₂ := h₁.inter (smallNumericalRegisters_open _)
-  have m₀open := separatedPublicNumbers_meets h100 W hW hw
-  have m₁ := smallNumericalRegisters_in_open (J := Free n I₀) K (cap u₀) (cap v₀) (cap v₀) W₀ h₀ m₀open
-  obtain ⟨w,hw⟩ := smallNumericalRegisters_in_open (J := Free n (I₀ ⊕ E₀)) K (cap u₀) (cap v₀) (cap v₀) W₁ h₁ m₁
+  have h₁ : IsOpen W₁ := h₀.inter (smallNumericalRegisters_open (J := Free n I₀) K)
+  have h₂ : IsOpen W₂ := h₁.inter (smallNumericalRegisters_open (J := Free n (I₀ ⊕ E₀)) K)
+  have m₀open : W₀.Nonempty := separatedPublicNumbers_meets h100 W hW hw
+  have m₁ : W₁.Nonempty := smallNumericalRegisters_in_open
+    (O := OldLine n) (U := U) (A := Bank n) (L := V) (B := Bank n) (R := V)
+    (J := Free n I₀) K hu hv hv W₀ h₀ m₀open
+  have m₂ : W₂.Nonempty := smallNumericalRegisters_in_open
+    (O := OldLine n) (U := U) (A := Bank n) (L := V) (B := Bank n) (R := V)
+    (J := Free n (I₀ ⊕ E₀)) K hu hv hv W₁ h₁ m₁
+  obtain ⟨w,hw⟩ := m₂
   have freq := frequently_ae_mem_iff.mpr (((h₂.preimage num.continuous).measure_pos volume
     (show (num ⁻¹' W₂).Nonempty from ⟨num.symm w,by simpa using hw⟩)).ne')
   obtain ⟨u,hu,helm,hrows⟩ := (freq.and_eventually (main.and rows)).exists
