@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Canonical MTJ44 source08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Last own request7519697041->SERVICE ERROR7520030299 has Lean/query execution UNKNOWN; repaired current source has no successful native receipt. Older own normal FAIL7508816366 is not a test of08a. External bf02 Stress43 PASS clears only those imports. Twenty-two accepted nodes and thirty nodes remain frozen; exact main theorem and full lake build OPEN.",
+  "proof_status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Shared Feedback2e125296 actually Built49s/69s, but fixedc24 exposes genuine ancestors PhysicalFeedbackWindows and PhysicalIntegerHomogeneity through PhysicalForcingSourceJets/PhysicalMixedWeightAssembly. No redundant MTJ request before these known failures change. Own last service error execution UNKNOWN. External Stress45 PASS7525766618 and other Built imports do not accept MTJ. Accepted22/30 frozen; exact Theorem1, unconditional PrescribedMetricTarget and whole lake build OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2924,7 +2924,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "Canonical MTJ44 source08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Last own request7519697041->SERVICE ERROR7520030299 has Lean/query execution UNKNOWN; repaired current source has no successful native receipt. Older own normal FAIL7508816366 is not a test of08a. External bf02 Stress43 PASS clears only those imports. Twenty-two accepted nodes and thirty nodes remain frozen; exact main theorem and full lake build OPEN.",
+      "status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Shared Feedback2e125296 actually Built49s/69s, but fixedc24 exposes genuine ancestors PhysicalFeedbackWindows and PhysicalIntegerHomogeneity through PhysicalForcingSourceJets/PhysicalMixedWeightAssembly. No redundant MTJ request before these known failures change. Own last service error execution UNKNOWN. External Stress45 PASS7525766618 and other Built imports do not accept MTJ. Accepted22/30 frozen; exact Theorem1, unconditional PrescribedMetricTarget and whole lake build OPEN.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -7857,7 +7857,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Same original owned MaterialTargetJets file and three direct agents. Owner7514819876 explicitly requested the same-witness unit-floor extension, with old public heads projected unchanged; one new public declaration, no new Lean file. All44 await native acceptance; no unrelated expansion.",
         "current_public_exports": 44,
-        "native_status": "Canonical MTJ44 remains UNVERIFIED. This commit repairs only two existing proof bodies: explicit Filter.inter_mem for the same three neighborhoods and Filter.mem_of_superset for the same inverse-chart germ. All44 public declarations, imports, options and witnesses remain unchanged; no new native request has been made for the repaired source. Last own request7519697041 at1fbd/old86d87585 ended in SERVICE ERROR7520030299, outer timeout720 with Lean/query execution UNKNOWN and no archived run at d3d7f6ff. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,0/43queries. Separate late external FAIL7520434090/7520437713 are normal old-source runs, not MTJ results. Earlier22 acceptances and30nodes frozen. Source-level807 adoption and foreign repair candidates remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+        "native_status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Shared Feedback2e125296 actually Built49s/69s, but fixedc24 exposes genuine ancestors PhysicalFeedbackWindows and PhysicalIntegerHomogeneity through PhysicalForcingSourceJets/PhysicalMixedWeightAssembly. No redundant MTJ request before these known failures change. Own last service error execution UNKNOWN. External Stress45 PASS7525766618 and other Built imports do not accept MTJ. Accepted22/30 frozen; exact Theorem1, unconditional PrescribedMetricTarget and whole lake build OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -13561,6 +13561,188 @@
             "new_kernel_blob": "610e5bb5648c95edd6a8d1fcfc8c2c6406f4b8ef",
             "new_stress_blob": "408fd42d60e3813faa4723712574ca2b9d112894",
             "new_foreign_source_status": "UNVERIFIED; not covered by old receipts"
+          },
+          "previous_fields_are_historical": true,
+          "latest_verified_update": {
+            "snapshot_ref": "4aa3b6e2644bc5228ef8319d9e6adbf73e1f0df6",
+            "ledger": {
+              "issue": 4,
+              "comment": 7525585518,
+              "max_lines": 6,
+              "archived_issues_not_read": [
+                1,
+                3
+              ],
+              "read_filter": "since",
+              "owner_blob": "2eebb5dbacdec4cde36a57e765a02bd1113db40d",
+              "coordination_blob": "31c945f9c34917668185f2ce603f9100878131c0"
+            },
+            "own": {
+              "blob": "08a9397477dda69379c085ce348055efaf26f198",
+              "imports": 15,
+              "exports": 44,
+              "accepted": 22,
+              "nodes": 30,
+              "status": "UNVERIFIED",
+              "native_gate": "none pending; two known failed ancestors must change"
+            },
+            "new_native": [
+              {
+                "request": 7525240399,
+                "result": 7525766618,
+                "ref": "28f8f594e8620ee981f98a4d23332f7a840ad371",
+                "archive": "02573bb24f28cb4f59444a200b04f45d86b543c3",
+                "run": "runs/20261208-173858-c7525240399",
+                "status": "PASS fixed Stress only",
+                "lake_seconds": 429.57,
+                "lake_exit": 0,
+                "query_seconds": 7.51,
+                "query_exit": 0,
+                "total_seconds": 478.41,
+                "names": 45,
+                "types_unabridged": 29,
+                "types_abbreviated": 16,
+                "ellipsis_marks": 80
+              },
+              {
+                "request": 7524872924,
+                "result": 7525204100,
+                "ref": "1c626cbf034b5479b62ba095f44046a0e7391ef3",
+                "archive": "c80a0e3a935632337ed6f311d4314cf9bb3d6e71",
+                "run": "runs/20261208-171711-c7524872924",
+                "status": "FAIL",
+                "lake_seconds": 557.5,
+                "lake_exit": 1,
+                "total_seconds": 587.44,
+                "failed_modules": 17,
+                "queries_requested": 21,
+                "queries_executed": 0
+              },
+              {
+                "request": 7525472308,
+                "result": 7525743047,
+                "ref": "c24e286fb7a644739a65e4e4f9814c9ebae2528f",
+                "archive": "3fe6eaf807e4f4c9eac193aab833c9eb10ffa708",
+                "run": "runs/20261208-173739-c7525472308",
+                "status": "FAIL; MTJ Ran",
+                "lake_seconds": 451.22,
+                "lake_exit": 1,
+                "total_seconds": 505.74,
+                "failed_modules": 15,
+                "queries_requested": 25,
+                "queries_executed": 0
+              },
+              {
+                "request": 7525284713,
+                "result": 7525828314,
+                "ref": "1d83324622a311f3dcac43dac6019a26dfb16c60",
+                "archive": "48376f164df108912bdbfcc47dac70014fef9dbf",
+                "run": "runs/20261208-174559-c7525284713",
+                "status": "FAIL",
+                "lake_seconds": 141.92,
+                "lake_exit": 1,
+                "total_seconds": 197.48,
+                "queries_requested": 16,
+                "queries_executed": 0,
+                "actual_built": [
+                  "PhysicalIntegerFeedback49s",
+                  "PhysicalShapeSpectralTime58s"
+                ]
+              },
+              {
+                "request": 7525284114,
+                "result": 7525548383,
+                "ref": "1d83324622a311f3dcac43dac6019a26dfb16c60",
+                "archive": "be0033da979d4eead29957f53a8301ad3a21437b",
+                "run": "runs/20261208-173739-c7525284114",
+                "status": "FAIL",
+                "lake_seconds": 41.34,
+                "lake_exit": 1,
+                "total_seconds": 66.11,
+                "queries_requested": 14,
+                "queries_executed": 0,
+                "actual_built": [
+                  "MovingHostCoverage",
+                  "PencilDimensionAssembly"
+                ]
+              },
+              {
+                "request": 7525726335,
+                "result": 7525800986,
+                "ref": "ab15a7d7e8cbfc24459efe7bf46d40c901266df6",
+                "archive": "14f49c9938843ec1c881d76e6d2a67abd64f669c",
+                "run": "runs/20261208-174708-c7525726335",
+                "status": "FAIL",
+                "lake_seconds": 37.09,
+                "lake_exit": 1,
+                "total_seconds": 64.91,
+                "queries_requested": 14,
+                "queries_executed": 0,
+                "actual_built": [
+                  "SignedHighNode30s"
+                ],
+                "failed": [
+                  "CubicGoodSheetOpen",
+                  "FiniteStageBudgetAssembly"
+                ]
+              },
+              {
+                "request": 7525358106,
+                "result": 7525651498,
+                "ref": "4b49532c6846aaa924b8dd63c35bbeb5ee8a9e32",
+                "archive": "74ade084ac05185a19afddb731917486b9eedd09",
+                "run": "runs/20261208-173739-c7525358106",
+                "status": "FAIL old ShapeRows",
+                "lake_seconds": 213.12,
+                "lake_exit": 1,
+                "total_seconds": 300.66,
+                "queries_requested": 2,
+                "queries_executed": 0
+              }
+            ],
+            "actual_mtj_blockers": [
+              {
+                "module": "PhysicalFeedbackWindows",
+                "blob": "b49eb3ce51ceb8848e4da4a273200f16ec066459",
+                "chain": [
+                  "PhysicalForcingSourceJets",
+                  "PhysicalMixedWeightAssembly",
+                  "PhysicalFeedbackWindows"
+                ],
+                "candidate_chars": 18872,
+                "candidate_split_lines": 354,
+                "status": "UNCOMPILED existing README generator; foreign path not edited"
+              },
+              {
+                "module": "PhysicalIntegerHomogeneity",
+                "blob": "fef2e758dcfe03f3435db3558c38aad5eab7d6a2",
+                "chain": [
+                  "PhysicalForcingSourceJets",
+                  "PhysicalMixedWeightAssembly",
+                  "PhysicalIntegerUnitPrices",
+                  "PhysicalIntegerHomogeneity"
+                ],
+                "candidate_chars": 25973,
+                "candidate_split_lines": 484,
+                "status": "UNCOMPILED existing README generator; foreign path not edited"
+              }
+            ],
+            "source_adopted_4aa": {
+              "M": "482a429d6de9043ac0033148acf606b0afa4f1c5",
+              "E": "9c55464a032ce053ad469d4f59499d0e357124ab",
+              "shape_rows": "290bce4684db6e44bfb674a27b745416e9d4ef52",
+              "retired": [
+                "radial slot and four masks",
+                "radial 160-line observer proposal",
+                "separate radial mass transport",
+                "old ShapeRows concrete-instance patch"
+              ],
+              "native_status": "UNVERIFIED source; do not equate presence with final physical consumer"
+            },
+            "independent_audit": true,
+            "full_raw_read_by_root": true,
+            "accepted_counts_changed": false,
+            "exact_mainline": "OPEN"
           }
         }
       }

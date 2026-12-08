@@ -14186,3 +14186,143 @@ function repairTerminalReferenceJets(S) {
 The fresh guard at beff78e601c816ceb60c0f58d8bd5da931ffb3d3 again found all three owned files exactly equal to063. The intervening18dc,4ab,d6e7 andbeff commits are foreign changes and are preserved. In particular4ab has now adopted MeanKernelCompatibility repairs, so its former570f7a0a status above is a historical snapshot; its new blob is610e5bb5648c95edd6a8d1fcfc8c2c6406f4b8ef and still requires its own native result. The same commit changes NativeFourierElection,RewrittenInitialKernelWindow andImmersedWeightEndpoint. The newbeff Reference source is408fd42d60e3813faa4723712574ca2b9d112894; thebf02 PASS remains a pinned earlier source, not validation of that addition.
 
 The radial review also found a closer existing high-price supplier: groundFixedWidthSlot_prices supplies all required derivatives of the full cut response on the same ground-parameter menu, and fixed_center_observer_jet_eq returns its actual observer derivatives. cutTranslatedPacketSlot_regular gives the actual globally smooth field. The remaining radial angular-tuple derivative fee can be built from the same early GaussianJets, the smooth radial lift on the compact positive tube, and the existing composition estimate. For a fixed run compactness gives a finite fee; the mainline needs the common fee purchased before the later room/draw. Retain the original CommonPair, row/frame prices and same radial purchase when making that composition. No additional all-orders oracle or fresh choice of room is licensed.
+
+
+## Phase 2.5 — Issue 4, verified native boundaries, and two actual MTJ ancestors
+
+Latest source review: `4aa3b6e2644bc5228ef8319d9e6adbf73e1f0df6`. The owner moved the single active ledger to Issue 4 and closed Issues 1 and 3; neither closed history is read again. OWNER blob `2eebb5dbacdec4cde36a57e765a02bd1113db40d`, COORDINATION `31c945f9c34917668185f2ce603f9100878131c0`, and unchanged DAG `8c5fde763d56c64c73da8037e3c01cedf086f70a` were read. The existing TB09 active comment is [7525585518](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/4#issuecomment-7525585518). Issue 2/4 reads use `since`; ledger updates have at most six lines. The same three direct agents and same three owned paths remain; no new file, branch, runtime, descendant, concurrent team, or timer.
+
+### Current acceptance boundary
+
+MTJ remains exactly blob `08a9397477dda69379c085ce348055efaf26f198`, 44 public declarations and 15 unchanged imports. Root and independent audit compared its full source and original 44-name list; no name was added or removed. Its repaired source has no successful independent native receipt. The last own service error 7519697041→7520030299 has UNKNOWN Lean/query execution. The accepted tally remains **22/30**. Exact Theorem 1, unconditional `PrescribedMetricTarget`, and whole `lake build` remain OPEN.
+
+### Complete native receipts read by root
+
+| Request → result | Fixed commit | Actual outcome |
+|---|---|---|
+| 7524773700 → PASS7524983882 | beff78e6 | Stress lake295.92s/0, query5.46s/0, total337.45s; 44 matching types/axiom names |
+| 7525240399 → PASS7525766618 | 28f8f594 | Stress lake429.57s/0, query7.51s/0, total478.41s; 45 matching types/axiom names |
+| 7524872924 → FAIL7525204100 | 1c626cbf | lake557.50s/1, total587.44s; 17 failed upstreams, mathematical targets only Ran, 0/**21** queries |
+| 7525472308 → FAIL7525743047 | c24e286f | lake451.22s/1, total505.74s; 15 failed modules, mathematical targets only Ran, 0/25 queries |
+| 7525284713 → FAIL7525828314 | 1d833246 | lake141.92s/1, total197.48s; Feedback and P04 SpectralTime actually Built, three other targets failed, 0/16 queries |
+| 7525284114 → FAIL7525548383 | 1d833246 | lake41.34s/1, total66.11s; MovingHostCoverage and PencilDimensionAssembly actually Built; three failures; 0/14 queries |
+| 7525726335 → FAIL7525800986 | ab15a7d7 | lake37.09s/1, total64.91s; SignedHighNode actually Built; CubicGoodSheetOpen and FiniteStageBudgetAssembly failed; 0/14 queries |
+| 7525358106 → FAIL7525651498 | 4b49532c | lake213.12s/1, total300.66s; ShapeRows failed, 0/2 queries |
+
+The full receipts and full raw logs were read at [beff Stress44](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/178d979bfb7cfe94fb36b119bc31076d5710e566/runs/20261208-171451-c7524773700), [28f8 Stress45](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/02573bb24f28cb4f59444a200b04f45d86b543c3/runs/20261208-173858-c7525240399), [1c mathematics](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/c80a0e3a935632337ed6f311d4314cf9bb3d6e71/runs/20261208-171711-c7524872924), [c24 mathematics](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/3fe6eaf807e4f4c9eac193aab833c9eb10ffa708/runs/20261208-173739-c7525472308), [1d terminal](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/48376f164df108912bdbfcc47dac70014fef9dbf/runs/20261208-174559-c7525284713), [1d six targets](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/be0033da979d4eead29957f53a8301ad3a21437b/runs/20261208-173739-c7525284114), [ab15 six targets](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/14f49c9938843ec1c881d76e6d2a67abd64f669c/runs/20261208-174708-c7525726335), and [4b ShapeRows](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/74ade084ac05185a19afddb731917486b9eedd09/runs/20261208-173739-c7525358106). Their scan/overlay lists are empty. Recovery sorryAx prints in failed modules do not count as independent queries.
+
+Both Stress PASS receipts were checked against the exact requested name order, with one type and one same-name axiom output for every name, all using only propext, Classical.choice and Quot.sound. Stress44 has 29 unabridged/15 abbreviated type prints; Stress45 has 29 unabridged/16 abbreviated type prints, with 80 ellipsis marks. These are acceptance of those fixed Stress targets only.
+
+PhysicalIntegerFeedback blob `2e1252968edd7786e9d3331223584b1e3ae38bdf` actually Built in both the 1d terminal log (49s) and c24 mathematical log (69s), without its own Lean errors. PhysicalShapeSpectralTime actually Built at 58s/63s respectively. The c24 log additionally shows successful builds of PhysicalIntegerActiveCounts (35s), PhysicalCarrierGeometry (179s), FourPointRealCubicCharts (132s), RewrittenInitialKernelWindow (12s), and NativeFourierTransfer (13s). None converts its failed enclosing multi-target request into PASS.
+
+### Two newly exposed, genuine MTJ import blockers
+
+The c24 log records MTJ as Ran. The actual import paths were checked, rather than inferred from the unrelated M/E targets:
+
+- `MaterialTargetJets → PhysicalForcingSourceJets → PhysicalMixedWeightAssembly → PhysicalFeedbackWindows`.
+- `MaterialTargetJets → PhysicalForcingSourceJets → PhysicalMixedWeightAssembly → PhysicalIntegerUnitPrices → PhysicalIntegerHomogeneity`.
+
+There is also a direct PhysicalQuarticFeedbackOrders → PhysicalFeedbackWindows edge. A new MTJ44 gate is deferred until these known failed ancestors change; no redundant gate or status-only build request is posted.
+
+At the reviewed source, Homogeneity is blob `fef2e758dcfe03f3435db3558c38aad5eab7d6a2` (462 split lines), Windows is `b49eb3ce51ceb8848e4da4a273200f16ec066459` (312 split lines). Their complete source and native errors were read. The following guarded generators are a complete reproducible **UNCOMPILED handoff to the original owner**, not a foreign-path edit, a new formalization node, or a claim that compilation passed.
+
+### Homogeneity: actual source scaling and lexical repairs
+
+Four parser failures arise from adjacent closing absolute-value bars and multiplication, `|r|*`; there are 16 such tokens on 11 lines. The later unknown scaledPlacedIntegerMode is a consequence of its earlier failed declaration. Three other proof repairs keep the same manifold point, inverse-chart tangent slots, physical metric derivative, Gram inverse, frame, strength and original scalar source. The same actual transport equality is used on its original domain. No derivative budget or public mathematical hypothesis is changed.
+
+Call this function on the exact fixed Homogeneity text; it replaces only three existing proof fragments and the 16 lexical spacings. Root generated and reviewed the resulting 484 split lines/25973 characters; public declaration lines and imports are unchanged.
+
+```javascript
+function repairHomogeneity(source){
+ const l=source.split("\n"), r=(a,b)=>l.slice(a-1,b).join("\n");
+ if(l.length!==462||!r(72,72).startsWith("theorem quartic_path_deriv_source_smul")||!r(196,196).startsWith("theorem integerCarrierEnvelopeAt_source_smul"))throw Error("Wrong Homogeneity source");
+ const replace=(s,a,b)=>{if(s.split(a).length!==2)throw Error("Nonunique replacement");return s.replace(a,b)};
+ let out=replace(source,r(79,89),`  let x := e.symm z
+  let v := inverseChartTangent e z a
+  let w := inverseChartTangent e z b
+  have scaled : actualVelocity (I := IM) (r • F) x = r • actualVelocity (I := IM) F x := by
+    unfold actualVelocity
+    rw [ambientDerivative_const_rescale F hF r x]
+  calc
+    _ = metricCrossTerm (I := IM) G (r • F) x v w :=
+      deriv_actual_metric_path G (r • F) hG (contMDiff_const_rescale F hF r) x v w
+    _ = r * metricCrossTerm (I := IM) G F x v w := by
+      change inner ℝ (actualVelocity (I := IM) G x v) (actualVelocity (I := IM) (r • F) x w) +
+        inner ℝ (actualVelocity (I := IM) (r • F) x v) (actualVelocity (I := IM) G x w) =
+        r * (inner ℝ (actualVelocity (I := IM) G x v) (actualVelocity (I := IM) F x w) +
+          inner ℝ (actualVelocity (I := IM) F x v) (actualVelocity (I := IM) G x w))
+      rw [scaled]
+      simp only [ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right]
+      ring
+    _ = _ := congrArg (fun t : ℝ => r * t) (deriv_actual_metric_path G F hG hF x v w).symm`);
+ out=replace(out,r(206,207),`  rw [smul_comm sign r, smul_comm (1 / 2 : ℝ) r]
+  let m : StrongDual ℝ S := mixedStressCovector j ξ ((InnerProductSpace.toDual ℝ X) normal)
+  let A : Y := (μ*w) • (freeGramRightInverse D) tangent
+  let read (t : StrongDual ℝ S) : Y := frame (strength
+    ((InnerProductSpace.toDual ℝ (E q)).symm (metricRowCoefficient H B t)))
+  have hom (t : StrongDual ℝ S) : read (r • t) = r • read t := by
+    dsimp only [read]
+    rw [integerMetricCoefficient_source_smul]
+    simp only [map_smul]
+  let s : StrongDual ℝ S := sign • m
+  let t : StrongDual ℝ S := (1 / 2 : ℝ) • source
+  change r • A + read (r • s - r • t) = r • (A + read (s-t))
+  calc
+    _ = r • A + read (r • (s-t)) :=
+      congrArg (fun u : StrongDual ℝ S => r • A + read u) (smul_sub r s t).symm
+    _ = r • A + r • read (s-t) := congrArg (fun v : Y => r • A + v) (hom (s-t))
+    _ = _ := (smul_add r A (read (s-t))).symm`);
+ out=replace(out,r(347,347),`    exact congrArg (fun t : ℂ => w * (carrier y * t).re) (transportEq a b hy)`);
+ if((out.match(/\|r\|\*/g)||[]).length!==16)throw Error("Unexpected absolute-value token count");
+ out=out.replaceAll("|r|*","|r| * ");
+ return out;
+}
+```
+
+### FeedbackWindows: preserve the actual state parameters and standard norms
+
+The old native proof contexts contain `PhysicalIterationStandard A sorry s hs B sorry sorry σ r sorry`, omitting c/metric/Fstar/p. The replacement explicitly binds their original n/M-dependent types. This is supported by PhysicalFiniteContinuation's actual state at 141–159 and its standard at 208–213; it adds no mathematical premise. The original std.2 bound gives the strict remaining coefficient `10991/165120000 > 0`, so the margin inequality requires no stronger estimate.
+
+The needed dual/form/reader instances are the same standard constructors already compiled in PhysicalIntegerFeedback. Its declarations are private/local and do not become active merely through import, so the target registers them locally under distinct private names. An explicit reader seminorm also serves the actual transport-price norm. The one `|μ|*` token is separated. Call the following on the exact fixed Windows text and the compiled Feedback blob2e125296; root generated and reviewed 354 split lines/18872 characters, retaining the same public declaration lines and imports.
+
+```javascript
+function repairFeedbackWindows(source, compiledFeedback){
+ const l=source.split("\n"),r=(a,b)=>l.slice(a-1,b).join("\n");
+ if(l.length!==312||!r(77,77).startsWith("variable {A : BufferedScalarAtlas"))throw Error("Wrong Windows source");
+ const f=compiledFeedback.split("\n");
+ if(!f[19].includes("private abbrev feedbackDualSeminorm")||!f[45].includes("attribute [local instance 2300] feedbackReaderNorm"))throw Error("Wrong compiled Feedback supplier");
+ const prelude=f.slice(17,46).join("\n").replaceAll("feedback","window")+
+`\n\nprivate abbrev windowReaderSeminorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    SeminormedAddCommGroup (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
+    (E := ChartForm V) (F := StrongDual ℝ S)
+attribute [local instance 2300] windowReaderSeminorm`;
+ const replace=(s,a,b)=>{if(s.split(a).length!==2)throw Error("Nonunique replacement");return s.replace(a,b)};
+ let out=replace(source,r(77,78),`variable {A : BufferedScalarAtlas ι n M} {c : ι → CriticalEmbedding.E n}
+  {s : {v : ℝ // 0 < v}} {hs : (s : ℝ) ≤ 1} {B : ℕ → TransferBlock}
+  {metric : ContMDiffRiemannianMetric 𝓘(ℝ, CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _)}
+  {Fstar : M → CriticalEmbedding.E (criticalDim n)} {σ : ℝ} {r : ℕ}
+  {p : PhysicalIterationState (n := n) (M := M)}`);
+ out=replace(out,r(87,87),`  have inherited : p.incomingExponent ≤ blockExponent r*((64/129 : ℝ)*(1+1/4096)) := std.2
+  linarith only [inherited,blockExponent_pos r]`);
+ out=replace(out,r(13,13),r(13,13)+"\n\n"+prelude);
+ if((out.match(/\|μ\|\*/g)||[]).length!==1)throw Error("Unexpected mu absolute-value token count");
+ return out.replaceAll("|μ|*","|μ| * ");
+}
+```
+
+### Other native boundaries and retired patches
+
+The ab15 SignedHighNode repair is genuinely built; the former subtype NormSMulClass candidate is retired. MovingHostCoverage and PencilDimensionAssembly are likewise built. CubicGoodSheetOpen's earlier missing first reading and additive group are fixed in source; its remaining ab15 errors are the actual pair-evaluation equality at 251 and the inlined q/hq and v/hv inverse-coordinate equalities at 277–278. FiniteStageBudgetAssembly's affine continuity now passes, while 178 still requires an explicit equality of the partial nativeInstallationStage function with its actual chartTensorField lambda; merely fully qualifying the name did not resolve that error.
+
+ReferenceJets blob12c0b469 still fails at 316 for the two entire cos/sin functions and at the missing actual W family in the entrance. The previously supplied whole-function funext proof and explicit `{W : CriticalEmbedding.E n → Type*}` remain candidates. The current `PhysicalIntegerFeedback` instance repair is no longer a candidate: its successful Built evidence is above.
+
+ShapeRows' 4b failure is historical after `4aa3b6e2`: current blob `290bce4684db6e44bfb674a27b745416e9d4ef52` splits the bounded-pair norm/continuity/jet proofs into explicit normed-space arguments, uses both real tensor slots for cancellation, uses basisFun_apply for the actual basis vector, and fixes the discarded ReadsTrueShape universe to 0. The same installed acceleration is already represented by its finite continuous-bilinear sums. This latest source has no native acceptance at this snapshot; do not reapply the superseded direct-instance candidate over it.
+
+### Reuse advanced while native ancestors were repaired
+
+`4aa3b6e2` changes M to blob `482a429d6de9043ac0033148acf606b0afa4f1c5` and E to `9c55464a032ce053ad469d4f59499d0e357124ab`. The radial projection naming collision was already fixed. E now contains actual `radial_product_masses`, `radialSiteMomentAtoms`, `radial_site_moment_observer_error`, `radial_site_moment_primary_return`, radial value/joint fee definitions, and `all_reached_radial_densities`. The earlier c24 slot/mask, 160-line local observer, and separate mass-transport proposals are therefore retired in favor of these actual implementations. Old c24 source line numbers must not be used as insertion anchors into 4aa.
+
+The new source also adds true chart-second-derivative/normal-row transport and Gaussian/tensor-Hermite moment uniqueness declarations. These are source additions with unverified native status. Their presence does not establish the physical Schwartz inverse, same-run first-request threshold, full returned-word price or exact top-level theorem. Next work continues through the actual consumers and native failures, with no enlargement of the accepted node or export counts.
