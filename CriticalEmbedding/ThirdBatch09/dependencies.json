@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. D107 actually Built LowJets/Quartic with no remaining Quartic recovery sorry; D108 exposed finite-installation57 and fourhλ names. D109 now changed those and all four other mandatory failed sources. Root/source review complete; new own single-target43-name gate7505603493 at90a98504 is PENDING. Earlier22accepted frozen. ExactTheorem1, unconditional PrescribedMetricTarget and full build remain OPEN.",
+  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Own7505603493 actually FAIL7505647013 at90a98504, lake100.97s/1 and0/43 independent queries. All8 actual failed ancestors now changed at2e14419d and fully source-reviewed by root and the same original three agents. New original single-target43-name gate7505938231 at2e14419d is PENDING. Earlier22accepted stay frozen. ExactTheorem1, unconditional PrescribedMetricTarget and full build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. D107 actually Built LowJets/Quartic with no remaining Quartic recovery sorry; D108 exposed finite-installation57 and fourhλ names. D109 now changed those and all four other mandatory failed sources. Root/source review complete; new own single-target43-name gate7505603493 at90a98504 is PENDING. Earlier22accepted frozen.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Own7505603493 actually FAIL7505647013 at90a98504, lake100.97s/1 and0/43 independent queries. All8 actual failed ancestors now changed at2e14419d and fully source-reviewed by root and the same original three agents. New original single-target43-name gate7505938231 at2e14419d is PENDING. Earlier22accepted stay frozen.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2937,7 +2937,7 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "Read the actual terminal receipt/raw log for new original MTJ gate 7504796424. Fix concrete new ancestor diagnostics with current owners and any eventual own-source errors. All43 still require actual lake exit0 plus all43 executed named type/axiom queries; source comparison, Built ancestors and pending request metadata do not accept MTJ.",
+        "Read the actual complete receipt/raw for original MTJ43 gate7505938231 at2e14419d. The previous7505603493 is a real ancestor failure with0/43 queries, not MTJ acceptance. Continue repairing concrete ancestors with current owners and any eventual own diagnostics in existing sources. All43 require lake exit0 plus their43 executed named type/standard-axiom queries.",
         "The original physical material producer must supply one genuinely early finite template book/open cover and its actual trace-support match for every reached comparison field, along with complete full-column/read/mask/guard bounds, positive margins and true same-bslow weighted raw tables. Compactness at a single late state does not supply this.",
         "Exports37/39 share the real occupied-cell assignment. The original physical-cover consumer now chooses a positive s-cap before centers/scale, so the actual first h0 need not be changed. The material cover must precede this s; actual shape floors, trace-support and any competing fixed-width/lower-bound conditions still need real compatibility at the same chosen s. The original grid enough/stencil proof remains an input.",
         "Export40 now makes the early unit family and the one all-history physical-cover scale explicit, derives the actual selected grid/body/cutoff data internally and returns the same original source/means/target. Actual common U, every late D trace, full material geometry, positive margins, raw/normal prices and original pre-H many are retained inputs.",
@@ -3094,14 +3094,108 @@
         },
         {
           "request_comment": 7505603493,
+          "response_comment": 7505647013,
           "source_commit": "90a9850448ed20c864421265ca2d0b654cbc8d7e",
+          "receipt_commit": "ab00f7962f01a8661dfb25614cece5e990586c64",
+          "receipt_directory": "runs/20261208-041118-c7505603493",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "FAIL",
+          "exit_code": 1,
+          "build_duration_seconds": 100.97,
+          "total_wall_seconds": 118.45,
+          "raw_characters": 1027774,
+          "raw_split_lines": 12039,
+          "full_receipt_and_raw_read_by_root": true,
+          "axiom_query_executed": false,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
+          "placeholder_scan": [],
+          "overlays": [],
+          "compiled_inputs": {
+            "CriticalEmbedding/Endpoint/MaterialTargetJets.lean": {
+              "bytes": 282902,
+              "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7"
+            }
+          },
+          "actual_failed_sources": {
+            "CriticalEmbedding/Endpoint/FiniteInstallationAssembly.lean": [
+              "61:46",
+              "104:46",
+              "105:9",
+              "238:10"
+            ],
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulEdgeMatrix.lean": [
+              "296:6"
+            ],
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean": [
+              "74:24",
+              "74:14",
+              "89:94",
+              "89:98",
+              "162:23",
+              "105:0",
+              "258:14"
+            ],
+            "CriticalEmbedding/SignedPencils/P04/PhysicalShapePhaseWindow.lean": [
+              "223:0"
+            ],
+            "CriticalEmbedding/Endpoint/FiniteExitAssembly.lean": [
+              "112:4",
+              "253:45"
+            ],
+            "CriticalEmbedding/Convergence/PhysicalQuarticComponents.lean": [
+              "74:22",
+              "74:66",
+              "74:72",
+              "91:30",
+              "103:18",
+              "155:30",
+              "157:9",
+              "171:6",
+              "209:52",
+              "209:61",
+              "209:63",
+              "210:53",
+              "210:62",
+              "210:64",
+              "269:4",
+              "277:8",
+              "298:32",
+              "301:8",
+              "316:14"
+            ],
+            "CriticalEmbedding/Convergence/PhysicalCoefficientClass.lean": [
+              "134:4"
+            ],
+            "CriticalEmbedding/Convergence/PhysicalSprayWitness.lean": [
+              "84:6"
+            ]
+          },
+          "actual_built": {
+            "MovingAngularTransversality": 45,
+            "PhysicalReferenceJetBudget": 18,
+            "PhysicalQuarticWeights": 20,
+            "PhysicalComparisonLowJets": 30,
+            "PhysicalConstructedEndpoint": 34,
+            "PhysicalQuarticContinuation": 56
+          },
+          "own_module_result": "Ran only; no actual own-source error and no independent query.",
+          "handoff_comment": 7505811136,
+          "exact_request_readback": true
+        },
+        {
+          "request_comment": 7505938231,
+          "source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
           "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
           "requested_public_exports": 43,
           "status": "PENDING",
           "exit_code": null,
           "axiom_query_executed": false,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
           "exact_request_readback": true,
-          "reason": "D109 changed every remaining actual mandatory failure from D107/D108; all five complete sources were checked by root and the original three direct agents. LowJets/Quartic are unchanged from their actually Built D107 source. Own canonical43-export source remains unchanged."
+          "reason": "All8 actual failing ancestors of7505603493 changed. Root read all8 complete sources; original reuse/proof/audit independently checked their assigned2/4/2 files. Same43 original names and order; canonical MTJ source unchanged. No duplicate pending request or unchanged-known-failure retry."
         }
       ],
       "consumer_handoffs": [
@@ -3229,43 +3323,22 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "source_commit": "1e9c6c74aa1683b9938dda290095ea38f6c87e72",
-        "compared_to": "d35cc544c9e653cfebe2595676e60a95bb9ba59e",
-        "method": "Every complete source string fetched and directly compared; no digest calculation.",
+        "source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
+        "compared_to": "90a9850448ed20c864421265ca2d0b654cbc8d7e",
+        "method": "Complete source reads by root and the original three direct agents; current changes tied to actual7505647013 diagnostics.",
         "files": [
-          {
-            "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
-            "chars": 19295,
-            "unchanged": true
-          },
-          {
-            "path": "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
-            "chars": 27930,
-            "unchanged": true
-          },
-          {
-            "path": "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
-            "chars": 16440,
-            "unchanged": true
-          },
-          {
-            "path": "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean",
-            "chars": 19345,
-            "unchanged": true
-          },
-          {
-            "path": "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean",
-            "chars": 11945,
-            "unchanged": true
-          },
-          {
-            "path": "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean",
-            "chars": 9171,
-            "unchanged": true
-          }
+          "CriticalEmbedding/Endpoint/FiniteInstallationAssembly.lean",
+          "CriticalEmbedding/SignedPencils/P02/HardyKoszulEdgeMatrix.lean",
+          "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean",
+          "CriticalEmbedding/SignedPencils/P04/PhysicalShapePhaseWindow.lean",
+          "CriticalEmbedding/Endpoint/FiniteExitAssembly.lean",
+          "CriticalEmbedding/Convergence/PhysicalQuarticComponents.lean",
+          "CriticalEmbedding/Convergence/PhysicalCoefficientClass.lean",
+          "CriticalEmbedding/Convergence/PhysicalSprayWitness.lean"
         ],
-        "all_unchanged": true,
-        "native_action": "Keep the unique upstream failure; no unchanged-failure request and no other owner's source changes."
+        "all_unchanged": false,
+        "all_eight_actual_failed_sources_changed": true,
+        "native_action": "Original single-target43-name request7505938231, exact4-line readback, PENDING."
       },
       "coordinate_readout_extension": {
         "status": "canonical body implemented after exact interface freeze; moment and Gram parts independently cross-reviewed, native compile pending",
@@ -5980,7 +6053,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. D107 actually Built LowJets/Quartic with no remaining Quartic recovery sorry; D108 exposed finite-installation57 and fourhλ names. D109 now changed those and all four other mandatory failed sources. Root/source review complete; new own single-target43-name gate7505603493 at90a98504 is PENDING. Earlier22accepted frozen.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Own7505603493 actually FAIL7505647013 at90a98504, lake100.97s/1 and0/43 independent queries. All8 actual failed ancestors now changed at2e14419d and fully source-reviewed by root and the same original three agents. New original single-target43-name gate7505938231 at2e14419d is PENDING. Earlier22accepted stay frozen.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -6014,7 +6087,7 @@
           }
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
-        "next_work": "Read the next native receipt in full, distinguish actual own-source diagnostics from new upstream roots, and fix in existing canonical paths. No44th export/newLean file/budget/runtime. Continue until exactTheorem1 and all dependencies genuinely close.",
+        "next_work": "Follow original7505938231 to full native evidence. Repair only concrete next existing-source diagnostics; no44th export, newLean file, raised budget, alternate runtime or unchanged-input duplicate. ExactTheorem1 and all dependencies remain OPEN.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
         "latest_existing_repair": "The two bottom P02 modules retain the independently verified PASS7503845376. D100 preserves the five repaired modules' public declarations; D99's Quartic source makes six intended real-to-complex derivative casts explicit, so its mathematical interface is unchanged but its header text is not asserted byte-identical.",
         "p02_bottom_pair_verified": {
@@ -6595,7 +6668,7 @@
           "source_commit": "90a9850448ed20c864421265ca2d0b654cbc8d7e",
           "owner_handoff": 7505547299,
           "request": 7505547058,
-          "status": "PENDING",
+          "status": "Separate original joint18-target84-name request7505547058 ended with service timeout comment7505806963: worker exec exceeded780seconds. No Lean receipt exists for that service event; do not label it Lean FAIL/PASS or reuse own7505647013 as its outcome.",
           "target_count": 18,
           "named_query_count": 84,
           "all_five_mandatory_failed_inputs_changed": true,
@@ -6607,14 +6680,168 @@
         },
         "mtj43_d109_gate": {
           "request_comment": 7505603493,
+          "response_comment": 7505647013,
           "source_commit": "90a9850448ed20c864421265ca2d0b654cbc8d7e",
+          "receipt_commit": "ab00f7962f01a8661dfb25614cece5e990586c64",
+          "receipt_directory": "runs/20261208-041118-c7505603493",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "FAIL",
+          "exit_code": 1,
+          "build_duration_seconds": 100.97,
+          "total_wall_seconds": 118.45,
+          "raw_characters": 1027774,
+          "raw_split_lines": 12039,
+          "full_receipt_and_raw_read_by_root": true,
+          "axiom_query_executed": false,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
+          "placeholder_scan": [],
+          "overlays": [],
+          "compiled_inputs": {
+            "CriticalEmbedding/Endpoint/MaterialTargetJets.lean": {
+              "bytes": 282902,
+              "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7"
+            }
+          },
+          "actual_failed_sources": {
+            "CriticalEmbedding/Endpoint/FiniteInstallationAssembly.lean": [
+              "61:46",
+              "104:46",
+              "105:9",
+              "238:10"
+            ],
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulEdgeMatrix.lean": [
+              "296:6"
+            ],
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean": [
+              "74:24",
+              "74:14",
+              "89:94",
+              "89:98",
+              "162:23",
+              "105:0",
+              "258:14"
+            ],
+            "CriticalEmbedding/SignedPencils/P04/PhysicalShapePhaseWindow.lean": [
+              "223:0"
+            ],
+            "CriticalEmbedding/Endpoint/FiniteExitAssembly.lean": [
+              "112:4",
+              "253:45"
+            ],
+            "CriticalEmbedding/Convergence/PhysicalQuarticComponents.lean": [
+              "74:22",
+              "74:66",
+              "74:72",
+              "91:30",
+              "103:18",
+              "155:30",
+              "157:9",
+              "171:6",
+              "209:52",
+              "209:61",
+              "209:63",
+              "210:53",
+              "210:62",
+              "210:64",
+              "269:4",
+              "277:8",
+              "298:32",
+              "301:8",
+              "316:14"
+            ],
+            "CriticalEmbedding/Convergence/PhysicalCoefficientClass.lean": [
+              "134:4"
+            ],
+            "CriticalEmbedding/Convergence/PhysicalSprayWitness.lean": [
+              "84:6"
+            ]
+          },
+          "actual_built": {
+            "MovingAngularTransversality": 45,
+            "PhysicalReferenceJetBudget": 18,
+            "PhysicalQuarticWeights": 20,
+            "PhysicalComparisonLowJets": 30,
+            "PhysicalConstructedEndpoint": 34,
+            "PhysicalQuarticContinuation": 56
+          },
+          "own_module_result": "Ran only; no actual own-source error and no independent query.",
+          "handoff_comment": 7505811136,
+          "exact_request_readback": true
+        },
+        "mtj43_2e144_gate": {
+          "request_comment": 7505938231,
+          "source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
           "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
           "requested_public_exports": 43,
           "status": "PENDING",
           "exit_code": null,
           "axiom_query_executed": false,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
           "exact_request_readback": true,
-          "reason": "D109 changed every remaining actual mandatory failure from D107/D108; all five complete sources were checked by root and the original three direct agents. LowJets/Quartic are unchanged from their actually Built D107 source. Own canonical43-export source remains unchanged."
+          "reason": "All8 actual failing ancestors of7505603493 changed. Root read all8 complete sources; original reuse/proof/audit independently checked their assigned2/4/2 files. Same43 original names and order; canonical MTJ source unchanged. No duplicate pending request or unchanged-known-failure retry."
+        },
+        "d109_service_timeout": {
+          "request_comment": 7505547058,
+          "response_comment": 7505806963,
+          "status": "SERVICE_TIMEOUT_NO_LEAN_RECEIPT",
+          "reported_worker": "lean-builder-2",
+          "reported_exec_timeout_seconds": 780,
+          "not_lean_build_failure": true,
+          "no_unchanged_retry": true
+        },
+        "current_eight_root_repair": {
+          "source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
+          "compared_to": "90a9850448ed20c864421265ca2d0b654cbc8d7e",
+          "actual_failure": 7505647013,
+          "owner": "D/original canonical source owners; TB09 read-only",
+          "all8_failed_inputs_changed": true,
+          "root_full_sources": [
+            "CriticalEmbedding/Endpoint/FiniteInstallationAssembly.lean",
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulEdgeMatrix.lean",
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean",
+            "CriticalEmbedding/SignedPencils/P04/PhysicalShapePhaseWindow.lean",
+            "CriticalEmbedding/Endpoint/FiniteExitAssembly.lean",
+            "CriticalEmbedding/Convergence/PhysicalQuarticComponents.lean",
+            "CriticalEmbedding/Convergence/PhysicalCoefficientClass.lean",
+            "CriticalEmbedding/Convergence/PhysicalSprayWitness.lean"
+          ],
+          "independent_reviews": {
+            "reuse_bridge": [
+              "FiniteInstallationAssembly",
+              "FiniteExitAssembly"
+            ],
+            "proof": [
+              "HardyKoszulEdgeMatrix",
+              "PhysicalQuarticComponents",
+              "PhysicalCoefficientClass",
+              "PhysicalSprayWitness"
+            ],
+            "audit": [
+              "JointShapeSchurOpening",
+              "PhysicalShapePhaseWindow"
+            ]
+          },
+          "verified_handoffs": [
+            7505826934,
+            7505837520,
+            7505896197,
+            7505896425,
+            7505896710
+          ],
+          "finite_exit_independent_same_fix_comment": 7505741227,
+          "public_name_lists_unchanged": true,
+          "joint_public_type_note": "Only original Schur CLM domain is written through private schurNormHom; mathematical spaces, norms, premises and conclusion are unchanged. Actual elaboration still pending.",
+          "convergence_binding_note": "Components explicitly binds the same8 geometric parameters in original caller order; real derivatives are formed before Complex.ofReal.",
+          "source_placeholders": [],
+          "new_budget_options": [],
+          "imports_unchanged": true,
+          "own_source_unchanged": true,
+          "own_git_blob": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7",
+          "not_native_acceptance": true,
+          "late_alternative_not_applied": "GE rankQBlockA_eventually_isInvertible and TB09 two_spectral_balls notes were delivered after D's equivalent current implementation; do not overwrite current owner source simply to match those candidates."
         }
       }
     }
@@ -6783,12 +7010,15 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "Forty-three canonical exports remain UNVERIFIED. Prior complete gate 7504355721 -> FAIL7504427472 remains archived; new gate 7504796424 at bb49641797090d3f7717698e5fccf750069784ac is PENDING after D102/D104 repaired all then-known mandatory failing inputs.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Own7505603493 actually FAIL7505647013 at90a98504, lake100.97s/1 and0/43 independent queries. All8 actual failed ancestors now changed at2e14419d and fully source-reviewed by root and the same original three agents. New original single-target43-name gate7505938231 at2e14419d is PENDING. Earlier22accepted stay frozen.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
-      "latest_native_request": 7504796424,
-      "latest_native_response": 7504427472
+      "latest_native_request": 7505938231,
+      "latest_native_response": 7505647013,
+      "latest_source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
+      "latest_terminal_request": 7505603493,
+      "latest_terminal_receipt": "ab00f7962f01a8661dfb25614cece5e990586c64"
     }
   }
 }

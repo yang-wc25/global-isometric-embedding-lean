@@ -6489,3 +6489,101 @@ Continue from the next real diagnostic and fix existing canonical
 sources; no44th export or new Lean file before this core is green.
 ExactTheorem1, unconditional PrescribedMetricTarget and full lake build
 remain OPEN.
+
+## Phase 2.5: actual D109 MTJ failure and eight repaired ancestors
+
+The original single-target gate
+[7505603493](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7505603493)
+has now actually returned
+[FAIL7505647013](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7505647013).
+Root read the complete receipt and all1027774characters/12039split lines:
+[ab00f796/runs/20261208-041118-c7505603493](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/ab00f7962f01a8661dfb25614cece5e990586c64/runs/20261208-041118-c7505603493).
+The fixed input was90a9850448ed20c864421265ca2d0b654cbc8d7e.
+Lake exited1 in100.97s; total118.45s. The receipt has one build step,
+scan[] and overlays[]. There are **zero executed MTJ types and zero
+executed MTJ axiom lists out of43**. The request metadata listing43
+names is not evidence those queries executed. MTJ itself was only Ran.
+
+Three earlier failed ancestors actually Built in this same run:
+MovingAngularTransversality45s, PhysicalReferenceJetBudget18s and
+PhysicalQuarticWeights20s. PhysicalComparisonLowJets30s,
+PhysicalConstructedEndpoint34s and PhysicalQuarticContinuation56s also Built. This does not accept MTJ or add
+nodes to TB09's frozen22 accepted total.
+
+The complete actual failed-source set is eight modules:
+
+| Actual source at90a98504 | Actual diagnostic locations | Existing-source repair at2e14419d |
+| --- | --- | --- |
+| Endpoint/FiniteInstallationAssembly | 61:46,104:46,105:9,238:10 | Explicit original composition maps/points and scalar actions; unfold Function.comp_apply for the same two t-bounds. |
+| SignedPencils/P02/HardyKoszulEdgeMatrix | 296:6 | Substitute the local face enumeration with the canonical Pi Fintype before composing the public inner-product symmetry with the finite sums. |
+| SignedPencils/P04/JointShapeSchurOpening | 74 twice,89 twice,105 declaration timeout;162/258 lost-producer references | Type the original CLM spaces through a private abbreviation; use file-level universe-polymorphic pivot helpers; extract the original rank-nullity arithmetic. |
+| SignedPencils/P04/PhysicalShapePhaseWindow | 223 whole declaration whnf timeout only | Parameterize the original endpoint theorem by Fin2 once, preserve both strict spectral regions, and intersect the two original neighborhoods in the same product ball. |
+| Endpoint/FiniteExitAssembly | 112:4,253:45 | Identify the same TransferAtlas chart and actual point; unfold the original physical width in the paid decay. |
+| Convergence/PhysicalQuarticComponents | 74 real-derivative inference;171 demand type;209/210 captured parameters, with downstream missing declarations | Differentiate real functions at real0 before Complex.ofReal; bind the same eight geometric parameters in their original order, with the same typed demand and atlas. |
+| Convergence/PhysicalCoefficientClass | 134:4 | Unfold only local width and the original B0=first equality. |
+| Convergence/PhysicalSprayWitness | 84:6 ChartForm seminorm instance timeout20000 | Reuse the already Built provider's local standard nested-CLM operator-norm instances. |
+
+The whole-declaration P04 timeouts identify no particular tactic.
+The Components missing declarations after QuarticModeGerm failed are
+retained pending the next actual log, rather than individually replaced
+with speculative assumptions.
+
+Root's exact, read-back-verified source handoffs are
+[Edge/FIA7505826934](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7505826934),
+[Convergence7505837520](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7505837520),
+[Joint7505896197](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7505896197),
+and the two Phase pieces
+[7505896425](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7505896425) /
+[7505896710](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7505896710).
+The original proof agent read the final posted Phase code itself and
+found no additional source-level issue. FiniteExit independently agreed
+with TB07's existing7505741227; TB09 did not write or reclaim that path.
+
+### Current actual source and original MTJ43 rerun
+
+D has now published
+[2e14419d9eaf2171a33a2a527d73530f2b3d9d25](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/2e14419d9eaf2171a33a2a527d73530f2b3d9d25)
+across16 existing canonical files, including all eight actual failed
+MTJ ancestors. Root read all eight complete files. The same original
+three agents independently compared2/4/2 assigned files with the actual
+failed90a98504 sources. Their conclusions are source reviews only.
+
+The original public names, imports, physical objects, prices and
+default budgets remain. Joint's domain uses a private abbreviation
+which unfolds to the original two CLM spaces. Components now explicitly
+binds the same8 geometric parameters in the order already used by its
+callers and by the actually Built Weights provider. Source inspection
+found no sorry, admit, custom axiom, unsafe proof or added budget option.
+The own MTJ source remains exactly268415characters/4687split lines,
+compiled-input blob63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7,
+282902bytes in the preceding actual receipt.
+
+D's current Joint proof uses its own file-level pivot helpers.
+The later TB09 handoff also identifies the already imported upstream
+rankQBlockA_eventually_isInvertible at GlobalEmbedding3f5c2a6b,
+src/Upgrade/Upgrade/RankQSchurDifferential.lean67–73.
+That alternative is a reuse option, not permission to overwrite D's
+new equivalent implementation before its native result. The same
+boundary applies to the late alternative two_spectral_balls body:
+the actual D source uses endpointRatioRegion and pair_guard_ball.
+
+After these real changes and complete reviews, root submitted
+[7505938231](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7505938231)
+at the fixed2e14419d commit. It requests only
+CriticalEmbedding.Endpoint.MaterialTargetJets and the exact same43
+original named type/axiom queries in their original order. The entire
+four-line request was read back and matched. The gate is **PENDING**;
+all43 remain UNVERIFIED in one node. This is neither an unchanged-input
+retry nor a duplicate of another pending MTJ request.
+
+Separately, D109's18-target84-name request7505547058 ended in service
+message7505806963: worker exec exceeded780seconds. It has no Lean receipt.
+Do not call that service event a Lean FAIL/PASS and do not substitute
+the actual single-target MTJ failure for that separate request.
+
+The earlier22 accepted canonical nodes remain frozen. Continue from
+the new real receipt, repairing existing canonical sources under their
+current ownership. No44th MTJ export, new Lean file, increased budget,
+alternate runtime, team, branch or force push is introduced.
+ExactTheorem1, unconditional PrescribedMetricTarget and the whole
+repository build remain OPEN.
