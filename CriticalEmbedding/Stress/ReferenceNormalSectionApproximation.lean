@@ -7225,7 +7225,10 @@ private theorem exists_local_fiber_isometry_of_smooth_starProjection
     (motive := fun _ : Fin 2 ↦ M → Submodule ℝ G) (fun _ ↦ W m₀) (fun _ ↦ W) j
   have hP₂ (j : Fin 2) : ContMDiffOn I 𝓘(ℝ,G →L[ℝ] G) ∞ (fun x ↦ (W₂ j x).starProjection) U := by
     cases j using Fin.cases with
-    | zero => exact contMDiffOn_const
+    | zero =>
+      change ContMDiffOn I 𝓘(ℝ,G →L[ℝ] G) ∞ (fun _ : M ↦ (W m₀).starProjection) U
+      exact contMDiffOn_const (M := M) (I := I) (I' := 𝓘(ℝ,G →L[ℝ] G))
+        (c := (W m₀).starProjection) (s := U) (n := ∞)
     | succ j => exact hP.contMDiffOn
   have hgap (j : Fin 1) (x : M) (hx : x ∈ U) :
       ‖(W₂ j.succ x).starProjection - (W₂ j.castSucc x).starProjection‖ < 1 := by
