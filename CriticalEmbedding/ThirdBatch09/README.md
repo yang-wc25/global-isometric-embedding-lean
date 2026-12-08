@@ -6872,7 +6872,119 @@ Root therefore resumed the original single-target43-name scope once as
 [7507474143](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7507474143),
 fixed at2c00ca24e26c8ff931d8de088376ab4020a036d3. The four-line request
 and all original names in their original order were read back exactly.
-It is PENDING. The prior service-timeout message and last actual seven-
-cause Lean failure remain independent records. Wait for this real gate
-before updating acceptance or modifying concrete diagnostics; no second
-pending request or unrelated receipt is substituted for it.
+It subsequently returned actual FAIL7507513735, detailed below. The prior
+service-timeout and previous seven-cause failure remain independent
+historical records. No43-name query was executed and no unrelated receipt
+is substituted for the original request.
+
+## Restored MTJ gate: real nine-source failure and original-owner repairs
+
+[7507474143](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7507474143)
+returned [FAIL7507513735](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7507513735).
+At fixed2c00ca24e26c8ff931d8de088376ab4020a036d3, the original worker2
+ran lake build CriticalEmbedding.Endpoint.MaterialTargetJets for65.93s
+and exited1; total wall time99.81s. Root and the original three agents
+obtained the complete receipt and1115089characters/13499split lines at
+[012f08a1/runs/20261208-055025-c7507474143](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/012f08a144e48113f1a348a0002004617079703c/runs/20261208-055025-c7507474143).
+The receipt contains one build step. None of the43 named type/axiom
+queries ran. The requested-name list in metadata is not query execution.
+Scan and overlays are empty. The actual unchanged MTJ input remains
+282902bytes, blob63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7.
+
+PhysicalQuarticComponents actually Built in19s, PhysicalNativeDemand
+in22s and HardyKoszulMatrixSquare in43s. The three Components source
+axiom prints (exists_weight and both components consumers) now contain
+only propext, Classical.choice and Quot.sound. The previous Components119
+recovery sorryAx is therefore actually removed. This does not accept
+MTJ, which was only Ran and produced no independent query.
+
+| Actual failed source | Native locations / remaining cause |
+| --- | --- |
+| PhysicalShapePhaseWindow |254:4; unresolved if-True endpoint region. |
+| PhysicalPacketUnits |108:85,109:20; real derivative versus complex-valued derivative. |
+| InstalledQuarticEndpoint |144:4,302:4; whole projected functions;359:29 explicit telescoping function. |
+| PhysicalTerminalEntry |432/491 Donor mismatch and later missing declarations; earlier259/274 structure recovery is retained as the likely root. |
+| JointShapeSchurOpening |185:14 composition,196:25 stress evaluation,239:0 whole-declaration whnf200000. |
+| PhysicalPacketTransitions |182 dependent transport;200–203/304/342 derivative typing;235/254/267 norms;266 explicit coefficient and upper bound; later cascades remain unverified. |
+| PhysicalAnalyticClass |139:33; extra names after all five actual binders were introduced. |
+| HardyKoszulParityTransport |23 finite diagonal sum;54/55/71/72 typed original atoms;129 sum binder. |
+| IntegerModeAssembly |128 derivative;202 norm;417–424 record fields;491 unnecessary Fintype supplier; later recovery diagnostics retained. |
+
+[Handoff7507657599](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7507657599)
+records the concrete candidates under D's original ownership, coordinated
+with TB07's7507542324. TB09's complementary main work is AnalyticClass
+and IntegerModeAssembly. All candidates remain UNCOMPILED. No foreign
+source or new declaration is published by this window.
+
+Analytic139 needs only intro r p standard entry low. Its later four-part
+state proof uses the original ellipticity, low-jet theorem and actual
+coefficient tables. The five removed local names occur nowhere later.
+
+Integer128/472 have four actual real derivatives. Each should explicitly
+form deriv of the real-valued function and only then Complex.ofReal.
+This matches the already Built Components and the original IntegerCarriers
+supplier. The original standard CLM and ChartForm local instances fix
+the norm elaboration without changing either norm or a mathematical input.
+IntegerModeObservation's same8 fields must be declared separately, in
+their original order; combined field lines had elaborated as dependent
+functions. The actual germ equalities can use Filter.eventuallyEq_of_mem.
+
+The Integer491 supplier unnecessarily asks for Fintype of the observation
+index. Its already Built proof works pointwise. The following exact
+same-body/off-body candidate retains arbitrary index type and original
+fees, carriers, fields, closed support and geometric parameters:
+
+```lean
+  intro b z hz
+  by_cases member : (chart b).symm z ∈ body
+  · obtain ⟨fit⟩ := paid b z hz member
+    exact fit.active (target b hz) hδ
+  have zero := nativePacketBound_off_support V.realField (chart b) z (target b hz)
+    (fun h ↦ member (realSupport h)) (m+2) δ
+  have nonneg := nonnegative b z hz
+  refine ⟨⟨zero.1.trans nonneg.1, fun k hk ↦ (zero.2 k hk).trans nonneg.1⟩, ?_⟩
+  intro k hk u w
+  exact ⟨QuarticModeGerm.off_body V G (chart b) u w z k σ δ (D.wavelength j) _
+    (mul_nonneg (nonneg.2 k hk) (mul_nonneg (norm_nonneg u) (norm_nonneg w)))
+    (D.carrier b j) (D.principal b j u w) body closed realSupport imagSupport
+    (target b hz) member
+    (fun y hy hbody ↦ ⟨(outside b y hy hbody).1, (outside b y hy hbody).2 u w⟩)⟩
+```
+
+This is a proof replacement candidate, not an added finiteness premise.
+Integer324's sampled-field branch and its subsequent three fields are
+retained: the native no-goals report occurs after the source structure
+failed. The unknown packet at379 and recovery sort at520 likewise do
+not justify deleting clauses or claiming the residual errors resolved.
+
+TerminalEntry255/400 should explicitly bind the existing fiber over
+EuclideanSpace R (Fin n), as its current TerminalMetricBudget supplier
+and the earlier actual TerminalShapeBudget67f636cb repair do. Its
+Donor, Copy and full ReadsDebit remain required and are not deleted
+to satisfy a recovered malformed declaration. The next native run must
+confirm that the two early structures and their proofs actually elaborate.
+
+The P04 phase interval and two Joint local type mismatches have precise
+same-object fixes agreed independently with TB07. The Joint239 report
+only locates the whole declaration. Its2096-character public head is
+unchanged across90a98504,2e14419d and2c00ca24; an older actual gate reached
+its body before reporting the whole-declaration timeout. No exact hot
+spot is therefore claimed. A same-point private lift decomposition has
+been reviewed in memory as a backup to the original owner's smaller
+center/Fin2 decomposition. Keep the same Z and phi, original center line
+for every real t and default200000 heartbeat budget.
+
+D's separate26-target86-name request7507507703 returned service error
+7507515790: the original lean-builder session was not found during
+upload. Root read that complete service message. There is no Lean
+receipt for that request, and neither this own nine-source FAIL nor the
+unrelated Reference result is substituted for its unexecuted queries.
+
+Fresh7463a5f4 differs from the last owned e535d5f4 publication only in
+Reference; all3 TB09 owned files were fully read and equal before this
+update. Original claim7488359831 now records the actual nine-source
+failure and the complementary repair scope. Continue with the original
+three agents and original owners. Only after the actual failed inputs
+change and full source checks complete may the original43-name gate
+resume. Earlier22accepted remain frozen; MTJ43 are all UNVERIFIED.
+ExactTheorem1, unconditional PrescribedMetricTarget and full build OPEN.

@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Prior7505938231→FAIL7506153987 had lake103.87s/1 and0/43 queries. D111 f7875b14 now changed all7 diagnosed causes. New original single-target43-name gate7506522005 is PENDING, exact readback. Earlier22accepted frozen. ExactTheorem1, unconditional PrescribedMetricTarget and full build remain OPEN.",
+  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Original7507474143 returned actual FAIL7507513735 at2c00ca24: lake65.93s/1,0/43 queries. Components,NativeDemand andMatrixSquare actually Built; three Components source axiom prints contain only standard axioms. Nine failed modules remain with original owners, concrete source-only repairs handed over7507657599. Earlier22accepted frozen; exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. After original worker3 returned a real Lean receipt, request7507474143 restored the original single target/43 queries at freshmain2c00ca24 and is PENDING. Prior7506522005 service timeout7506782595 and last actual Lean FAIL7506153987 remain separate. Earlier22accepted frozen.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Original7507474143 returned actual FAIL7507513735 at2c00ca24: lake65.93s/1,0/43 queries. Components,NativeDemand andMatrixSquare actually Built; three Components source axiom prints contain only standard axioms. Nine failed modules remain with original owners, concrete source-only repairs handed over7507657599. Earlier22accepted frozen; exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -3290,14 +3290,370 @@
           "source_commit": "2c00ca24e26c8ff931d8de088376ab4020a036d3",
           "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
           "requested_public_exports": 43,
-          "status": "PENDING",
-          "exit_code": null,
-          "axiom_query_executed": null,
+          "status": "FAIL",
+          "exit_code": 1,
+          "axiom_query_executed": false,
           "actual_named_types": 0,
           "actual_named_axiom_lists": 0,
           "exact_request_readback": true,
           "coordination_comment": 7507489630,
-          "reason": "Original43-name scope resumed once after a real Lean receipt from original worker3. Previous7506522005 ended in service timeout, not an actual Lean failure. Full f7875b14..2c00 compare changed only the unrelated Reference source and TB09 documents; MTJ and all D111 seven-cause repairs remain unchanged. The last own full actual raw contains no ReferenceNormalSectionApproximation module."
+          "reason": "Original43-name scope resumed once after a real Lean receipt from original worker3. Previous7506522005 ended in service timeout, not an actual Lean failure. Full f7875b14..2c00 compare changed only the unrelated Reference source and TB09 documents; MTJ and all D111 seven-cause repairs remain unchanged. The last own full actual raw contains no ReferenceNormalSectionApproximation module.",
+          "response_comment": 7507513735,
+          "receipt_commit": "012f08a144e48113f1a348a0002004617079703c",
+          "receipt_directory": "runs/20261208-055025-c7507474143",
+          "build_duration_seconds": 65.93,
+          "total_wall_seconds": 99.81,
+          "raw_characters": 1115089,
+          "raw_split_lines": 13499,
+          "full_receipt_and_raw_read_by_root": true,
+          "original_agents_full_raw_read": true,
+          "placeholder_scan": [],
+          "overlays": [],
+          "compiled_inputs": {
+            "CriticalEmbedding/Endpoint/MaterialTargetJets.lean": {
+              "bytes": 282902,
+              "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7"
+            }
+          },
+          "actual_failed_sources": {
+            "CriticalEmbedding/SignedPencils/P04/PhysicalShapePhaseWindow.lean": [
+              {
+                "location": "254:4",
+                "message": "Type mismatch: After simplification, term"
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalPacketUnits.lean": [
+              {
+                "location": "108:85",
+                "message": "unsolved goals"
+              },
+              {
+                "location": "109:20",
+                "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+              }
+            ],
+            "CriticalEmbedding/Endpoint/InstalledQuarticEndpoint.lean": [
+              {
+                "location": "144:4",
+                "message": "Type mismatch: After simplification, term"
+              },
+              {
+                "location": "302:4",
+                "message": "Type mismatch: After simplification, term"
+              },
+              {
+                "location": "359:29",
+                "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean": [
+              {
+                "location": "432:37",
+                "message": "Invalid argument name `Donor` for function `FourPartObservationCovered`"
+              },
+              {
+                "location": "439:26",
+                "message": "Unknown identifier `exists_fourPart_terminal_entry_plan`"
+              },
+              {
+                "location": "439:9",
+                "message": "Tactic `rcases` failed: `x✝ : ?m.183` is not an inductive datatype"
+              },
+              {
+                "location": "491:35",
+                "message": "Invalid argument name `Donor` for function `FourPartObservationCovered`"
+              },
+              {
+                "location": "506:24",
+                "message": "Unknown identifier `exists_fourPart_terminal_entry_plan`"
+              },
+              {
+                "location": "506:9",
+                "message": "Tactic `rcases` failed: `x✝ : Prop` is not an inductive datatype"
+              },
+              {
+                "location": "571:14",
+                "message": "Unknown constant `FourPartEntryMaterial.prices`"
+              },
+              {
+                "location": "572:14",
+                "message": "Unknown constant `exists_fourPart_terminal_entry_plan`"
+              }
+            ],
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean": [
+              {
+                "location": "185:14",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "196:25",
+                "message": "Type mismatch: After simplification, term"
+              },
+              {
+                "location": "239:0",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalPacketTransitions.lean": [
+              {
+                "location": "182:35",
+                "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+              },
+              {
+                "location": "200:34",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "201:19",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "203:26",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "203:69",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "203:75",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "235:36",
+                "message": "failed to synthesize"
+              },
+              {
+                "location": "254:52",
+                "message": "failed to synthesize"
+              },
+              {
+                "location": "266:53",
+                "message": "unsolved goals"
+              },
+              {
+                "location": "267:14",
+                "message": "failed to synthesize"
+              },
+              {
+                "location": "304:22",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "304:66",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "304:72",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "342:24",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "342:68",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "344:4",
+                "message": "Function expected at"
+              },
+              {
+                "location": "342:74",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "383:9",
+                "message": "Function expected at"
+              },
+              {
+                "location": "393:90",
+                "message": "unsolved goals"
+              },
+              {
+                "location": "439:9",
+                "message": "Function expected at"
+              },
+              {
+                "location": "480:8",
+                "message": "No goals to be solved"
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalAnalyticClass.lean": [
+              {
+                "location": "139:33",
+                "message": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+              }
+            ],
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulParityTransport.lean": [
+              {
+                "location": "23:68",
+                "message": "unsolved goals"
+              },
+              {
+                "location": "54:43",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "55:46",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "55:31",
+                "message": "Type mismatch"
+              },
+              {
+                "location": "71:48",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "72:43",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "72:42",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "129:43",
+                "message": "Unknown identifier `i`"
+              }
+            ],
+            "CriticalEmbedding/Endpoint/IntegerModeAssembly.lean": [
+              {
+                "location": "128:22",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "128:69",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "128:75",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "202:28",
+                "message": "failed to synthesize"
+              },
+              {
+                "location": "250:14",
+                "message": "Function expected at"
+              },
+              {
+                "location": "324:2",
+                "message": "No goals to be solved"
+              },
+              {
+                "location": "353:19",
+                "message": "Function expected at"
+              },
+              {
+                "location": "358:50",
+                "message": "unknown free variable `_fvar.504437`"
+              },
+              {
+                "location": "359:11",
+                "message": "unknown free variable `_fvar.504437`"
+              },
+              {
+                "location": "359:11",
+                "message": "unknown free variable `_fvar.504437`"
+              },
+              {
+                "location": "373:56",
+                "message": "unknown free variable `_fvar.509579`"
+              },
+              {
+                "location": "380:18",
+                "message": "Unknown identifier `packet.sampled`"
+              },
+              {
+                "location": "379:55",
+                "message": "unsolved goals"
+              },
+              {
+                "location": "418:22",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "419:11",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "419:2",
+                "message": "stuck at solving universe constraint"
+              },
+              {
+                "location": "442:11",
+                "message": "Function expected at"
+              },
+              {
+                "location": "450:4",
+                "message": "Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression"
+              },
+              {
+                "location": "451:9",
+                "message": "Tactic `rcases` failed: `x✝ : ?m.148` is not an inductive datatype"
+              },
+              {
+                "location": "489:16",
+                "message": "Function expected at"
+              },
+              {
+                "location": "491:8",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "492:8",
+                "message": "No goals to be solved"
+              },
+              {
+                "location": "519:20",
+                "message": "Function expected at"
+              },
+              {
+                "location": "520:67",
+                "message": "unsolved goals"
+              }
+            ]
+          },
+          "actual_built": {
+            "PhysicalQuarticComponents": 19,
+            "PhysicalNativeDemand": 22,
+            "HardyKoszulMatrixSquare": 43,
+            "PhysicalCoefficientClass": 18
+          },
+          "components_recovery_sorryAx_removed": true,
+          "components_actual_source_axiom_prints": [
+            {
+              "name": "CriticalEmbedding.Convergence.QuarticComponentSolve.exists_weight",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.Convergence.physicalIndividualQuarticSolves_of_components",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.Convergence.physicalQuarticPacketSolve_of_components",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "own_module_result": "Ran only; no own declaration diagnostic. None of the43 requested independent queries was executed.",
+          "handoff": 7507657599
         }
       ],
       "consumer_handoffs": [
@@ -6189,7 +6545,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. After original worker3 returned a real Lean receipt, request7507474143 restored the original single target/43 queries at freshmain2c00ca24 and is PENDING. Prior7506522005 service timeout7506782595 and last actual Lean FAIL7506153987 remain separate. Earlier22accepted frozen.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Original7507474143 returned actual FAIL7507513735 at2c00ca24: lake65.93s/1,0/43 queries. Components,NativeDemand andMatrixSquare actually Built; three Components source axiom prints contain only standard axioms. Nine failed modules remain with original owners, concrete source-only repairs handed over7507657599. Earlier22accepted frozen; exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -6223,7 +6579,7 @@
           }
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
-        "next_work": "Read7506522005 actual receipt/raw. Fix concrete next canonical diagnostics with original owners. No44th export/newLean file/budget increase/alternate runtime/duplicate pending or unchanged-failure retry. Continue to exactTheorem1.",
+        "next_work": "Original D/owners repair the nine actual failed sources. TB09's original proof/reuse/audit remain on complementary IntegerModeAssembly/PhysicalAnalyticClass and independent P04/Terminal review. Compare all changed failure causes and full unchanged MTJ before the next original43-name gate. No unchanged-input retry,duplicate pending,newLean file,44th export,budget increase or alternate runtime.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
         "latest_existing_repair": "The two bottom P02 modules retain the independently verified PASS7503845376. D100 preserves the five repaired modules' public declarations; D99's Quartic source makes six intended real-to-complex derivative casts explicit, so its mathematical interface is unchanged but its header text is not asserted byte-identical.",
         "p02_bottom_pair_verified": {
@@ -7109,7 +7465,10 @@
           "owner_resumed_request": 7506689869,
           "owner_resumed_source": "73cad3129316ad33b2ea49a471b27ec40a4af413",
           "owner_resumed_status": "SERVICE_TIMEOUT7506947686:lean-builder-2 exec780s; no published Lean result.",
-          "owner_resumed_response": 7506947686
+          "owner_resumed_response": 7506947686,
+          "latest_separate_request": 7507507703,
+          "latest_separate_response": 7507515790,
+          "latest_separate_status": "SERVICE_ERROR: original lean-builder session not found during upload of /content/job_src.tar.gz; no Lean receipt or executed86-query result."
         },
         "d110_joint_owner_report": {
           "request": 7505832223,
@@ -7143,7 +7502,7 @@
           "public_exports": 43,
           "additional_source_declarations": 0,
           "current_work": "Complete local finite-polynomial uniqueness and effective-window tensor-glue candidates remain in memory. They were independently source-reviewed and handed to the original C/B in7507339408, following the direct fit/aggregate consumer handoff7506983954. Actual same-physical-family expansions and early paid observation-jet prices remain original producer obligations.",
-          "retry_policy": "Observable execution recovery was obtained from7507329529 with real exit1 and raw/receipt. Resume the original gate once as7507474143; while it is pending submit no duplicate request.",
+          "retry_policy": "Original service recovered sufficiently to produce genuine7507513735. That gate is terminal FAIL, not pending. Resolve and inspect changed actual nine-source causes before another original43-name run.",
           "native_acceptance_added": 0,
           "mathematical_handoff": 7506983954,
           "coefficient_glue_handoff": 7507339408
@@ -7153,14 +7512,370 @@
           "source_commit": "2c00ca24e26c8ff931d8de088376ab4020a036d3",
           "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
           "requested_public_exports": 43,
-          "status": "PENDING",
-          "exit_code": null,
-          "axiom_query_executed": null,
+          "status": "FAIL",
+          "exit_code": 1,
+          "axiom_query_executed": false,
           "actual_named_types": 0,
           "actual_named_axiom_lists": 0,
           "exact_request_readback": true,
           "coordination_comment": 7507489630,
-          "reason": "Original43-name scope resumed once after a real Lean receipt from original worker3. Previous7506522005 ended in service timeout, not an actual Lean failure. Full f7875b14..2c00 compare changed only the unrelated Reference source and TB09 documents; MTJ and all D111 seven-cause repairs remain unchanged. The last own full actual raw contains no ReferenceNormalSectionApproximation module."
+          "reason": "Original43-name scope resumed once after a real Lean receipt from original worker3. Previous7506522005 ended in service timeout, not an actual Lean failure. Full f7875b14..2c00 compare changed only the unrelated Reference source and TB09 documents; MTJ and all D111 seven-cause repairs remain unchanged. The last own full actual raw contains no ReferenceNormalSectionApproximation module.",
+          "response_comment": 7507513735,
+          "receipt_commit": "012f08a144e48113f1a348a0002004617079703c",
+          "receipt_directory": "runs/20261208-055025-c7507474143",
+          "build_duration_seconds": 65.93,
+          "total_wall_seconds": 99.81,
+          "raw_characters": 1115089,
+          "raw_split_lines": 13499,
+          "full_receipt_and_raw_read_by_root": true,
+          "original_agents_full_raw_read": true,
+          "placeholder_scan": [],
+          "overlays": [],
+          "compiled_inputs": {
+            "CriticalEmbedding/Endpoint/MaterialTargetJets.lean": {
+              "bytes": 282902,
+              "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7"
+            }
+          },
+          "actual_failed_sources": {
+            "CriticalEmbedding/SignedPencils/P04/PhysicalShapePhaseWindow.lean": [
+              {
+                "location": "254:4",
+                "message": "Type mismatch: After simplification, term"
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalPacketUnits.lean": [
+              {
+                "location": "108:85",
+                "message": "unsolved goals"
+              },
+              {
+                "location": "109:20",
+                "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+              }
+            ],
+            "CriticalEmbedding/Endpoint/InstalledQuarticEndpoint.lean": [
+              {
+                "location": "144:4",
+                "message": "Type mismatch: After simplification, term"
+              },
+              {
+                "location": "302:4",
+                "message": "Type mismatch: After simplification, term"
+              },
+              {
+                "location": "359:29",
+                "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean": [
+              {
+                "location": "432:37",
+                "message": "Invalid argument name `Donor` for function `FourPartObservationCovered`"
+              },
+              {
+                "location": "439:26",
+                "message": "Unknown identifier `exists_fourPart_terminal_entry_plan`"
+              },
+              {
+                "location": "439:9",
+                "message": "Tactic `rcases` failed: `x✝ : ?m.183` is not an inductive datatype"
+              },
+              {
+                "location": "491:35",
+                "message": "Invalid argument name `Donor` for function `FourPartObservationCovered`"
+              },
+              {
+                "location": "506:24",
+                "message": "Unknown identifier `exists_fourPart_terminal_entry_plan`"
+              },
+              {
+                "location": "506:9",
+                "message": "Tactic `rcases` failed: `x✝ : Prop` is not an inductive datatype"
+              },
+              {
+                "location": "571:14",
+                "message": "Unknown constant `FourPartEntryMaterial.prices`"
+              },
+              {
+                "location": "572:14",
+                "message": "Unknown constant `exists_fourPart_terminal_entry_plan`"
+              }
+            ],
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean": [
+              {
+                "location": "185:14",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "196:25",
+                "message": "Type mismatch: After simplification, term"
+              },
+              {
+                "location": "239:0",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalPacketTransitions.lean": [
+              {
+                "location": "182:35",
+                "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+              },
+              {
+                "location": "200:34",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "201:19",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "203:26",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "203:69",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "203:75",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "235:36",
+                "message": "failed to synthesize"
+              },
+              {
+                "location": "254:52",
+                "message": "failed to synthesize"
+              },
+              {
+                "location": "266:53",
+                "message": "unsolved goals"
+              },
+              {
+                "location": "267:14",
+                "message": "failed to synthesize"
+              },
+              {
+                "location": "304:22",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "304:66",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "304:72",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "342:24",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "342:68",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "344:4",
+                "message": "Function expected at"
+              },
+              {
+                "location": "342:74",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "383:9",
+                "message": "Function expected at"
+              },
+              {
+                "location": "393:90",
+                "message": "unsolved goals"
+              },
+              {
+                "location": "439:9",
+                "message": "Function expected at"
+              },
+              {
+                "location": "480:8",
+                "message": "No goals to be solved"
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalAnalyticClass.lean": [
+              {
+                "location": "139:33",
+                "message": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+              }
+            ],
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulParityTransport.lean": [
+              {
+                "location": "23:68",
+                "message": "unsolved goals"
+              },
+              {
+                "location": "54:43",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "55:46",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "55:31",
+                "message": "Type mismatch"
+              },
+              {
+                "location": "71:48",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "72:43",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "72:42",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "129:43",
+                "message": "Unknown identifier `i`"
+              }
+            ],
+            "CriticalEmbedding/Endpoint/IntegerModeAssembly.lean": [
+              {
+                "location": "128:22",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "128:69",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "128:75",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "202:28",
+                "message": "failed to synthesize"
+              },
+              {
+                "location": "250:14",
+                "message": "Function expected at"
+              },
+              {
+                "location": "324:2",
+                "message": "No goals to be solved"
+              },
+              {
+                "location": "353:19",
+                "message": "Function expected at"
+              },
+              {
+                "location": "358:50",
+                "message": "unknown free variable `_fvar.504437`"
+              },
+              {
+                "location": "359:11",
+                "message": "unknown free variable `_fvar.504437`"
+              },
+              {
+                "location": "359:11",
+                "message": "unknown free variable `_fvar.504437`"
+              },
+              {
+                "location": "373:56",
+                "message": "unknown free variable `_fvar.509579`"
+              },
+              {
+                "location": "380:18",
+                "message": "Unknown identifier `packet.sampled`"
+              },
+              {
+                "location": "379:55",
+                "message": "unsolved goals"
+              },
+              {
+                "location": "418:22",
+                "message": "Application type mismatch: The argument"
+              },
+              {
+                "location": "419:11",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "419:2",
+                "message": "stuck at solving universe constraint"
+              },
+              {
+                "location": "442:11",
+                "message": "Function expected at"
+              },
+              {
+                "location": "450:4",
+                "message": "Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression"
+              },
+              {
+                "location": "451:9",
+                "message": "Tactic `rcases` failed: `x✝ : ?m.148` is not an inductive datatype"
+              },
+              {
+                "location": "489:16",
+                "message": "Function expected at"
+              },
+              {
+                "location": "491:8",
+                "message": "failed to synthesize instance of type class"
+              },
+              {
+                "location": "492:8",
+                "message": "No goals to be solved"
+              },
+              {
+                "location": "519:20",
+                "message": "Function expected at"
+              },
+              {
+                "location": "520:67",
+                "message": "unsolved goals"
+              }
+            ]
+          },
+          "actual_built": {
+            "PhysicalQuarticComponents": 19,
+            "PhysicalNativeDemand": 22,
+            "HardyKoszulMatrixSquare": 43,
+            "PhysicalCoefficientClass": 18
+          },
+          "components_recovery_sorryAx_removed": true,
+          "components_actual_source_axiom_prints": [
+            {
+              "name": "CriticalEmbedding.Convergence.QuarticComponentSolve.exists_weight",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.Convergence.physicalIndividualQuarticSolves_of_components",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.Convergence.physicalQuarticPacketSolve_of_components",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "own_module_result": "Ran only; no own declaration diagnostic. None of the43 requested independent queries was executed.",
+          "handoff": 7507657599
         },
         "native_service_recovery": {
           "observed_request": 7507274161,
@@ -7190,6 +7905,39 @@
           ],
           "last_own_raw_reference_module_mentions": 0,
           "new_mtJ_declarations_accepted": 0
+        },
+        "current_nine_root_repair": {
+          "tested_source": "2c00ca24e26c8ff931d8de088376ab4020a036d3",
+          "request": 7507474143,
+          "response": 7507513735,
+          "coordination_comment": 7507657599,
+          "tb07_coordination": 7507542324,
+          "owner": "D/original canonical source owners; TB09 source-read-only",
+          "native_status": "Candidates UNCOMPILED; no changed-source gate yet.",
+          "current_readonly_ref": "7463a5f4607443320e53692645c093130bf4b3cf",
+          "all_nine_inputs_still_unchanged": true,
+          "original_direct_agent_scope": {
+            "proof": "IntegerModeAssembly four independent roots; Transitions remaining typed fee/instance checks, reuse TB07 transport and parity work.",
+            "reuse_bridge": "Analytic139 plus independent actual-fiber-domain/derivative review of TerminalEntry and Units.",
+            "audit": "P04 exact phase interval and explicit smooth composition/stress simplifications; original same-Z/phi private decomposition under the default budget."
+          },
+          "repairs": {
+            "PhysicalAnalyticClass": "At139 intro only r,p,standard,entry,low. Original four conjunction components and actual_tables parameters remain unchanged.",
+            "IntegerModeAssembly": "Four derivative expressions explicitly take real deriv before Complex.ofReal; reuse original CLM and ChartForm norm instances. Split the same8 record fields. Keep actual eventual equalities. Replace the overly strong Fintype supplier call at491 with its own pointwise on-body/off-body proof, retaining arbitrary index type.",
+            "PhysicalTerminalEntry": "At255/400 explicitly bind W over EuclideanSpace R (Fin n), as the existing supplier and actual earlier TerminalShapeBudget repair67f636cb. Do not delete Donor/Copy or change ReadsDebit. Early259/274 structures recovered before later missing-argument/declaration errors.",
+            "PhysicalPacketUnits": "Form actual real derivatives before the complex embedding, or reuse original source identity by explicit complex scalar combination; same a and fields.",
+            "InstalledQuarticEndpoint": "Prove exact projected function equalities before transporting heightMargins; give the actual state-position function to Finset.sum_range_sub.",
+            "PhysicalShapePhaseWindow": "Prove endpointRatioRegion(0)=Iio explicitly and rewrite holds0; keep original full-shape parameters and intervals.",
+            "JointShapeSchurOpening": "Explicit inner and outer functions for hA; use original two stress-readout lemmas. Whole-declaration whnf200000 at239 remains an actual independent obstruction. Same public2096-character header reached a body diagnostic in an older real gate; this does not isolate the new hot spot.",
+            "PhysicalPacketTransitions": "TB07 supplies actual dependent two-slot chart transport. Real derivatives and original norm instances explicit; choose coefficients and intermediate upper bounds explicitly fixed at the original price.",
+            "HardyKoszulParityTransport": "Reuse TB07 original diagonal finite-sum proof, typed original lp/Euclidean single atoms and one binder for both degree terms."
+          },
+          "own_source_unchanged": true,
+          "own_git_blob": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7",
+          "new_mathematical_premises": [],
+          "new_budget_options": [],
+          "source_write_by_tb09": false,
+          "accepted_nodes_added": 0
         }
       }
     }
@@ -7358,19 +8106,19 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. After original worker3 returned a real Lean receipt, request7507474143 restored the original single target/43 queries at freshmain2c00ca24 and is PENDING. Prior7506522005 service timeout7506782595 and last actual Lean FAIL7506153987 remain separate. Earlier22accepted frozen.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Original7507474143 returned actual FAIL7507513735 at2c00ca24: lake65.93s/1,0/43 queries. Components,NativeDemand andMatrixSquare actually Built; three Components source axiom prints contain only standard axioms. Nine failed modules remain with original owners, concrete source-only repairs handed over7507657599. Earlier22accepted frozen; exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
       "latest_native_request": 7507474143,
-      "latest_native_response": null,
+      "latest_native_response": 7507513735,
       "latest_source_commit": "2c00ca24e26c8ff931d8de088376ab4020a036d3",
-      "latest_terminal_request": 7505938231,
-      "latest_terminal_receipt": "28d272d1218440bca55023f2867a6895ca77da39",
+      "latest_terminal_request": 7507474143,
+      "latest_terminal_receipt": "012f08a144e48113f1a348a0002004617079703c",
       "latest_service_terminal_request": 7506522005,
       "latest_service_terminal_response": 7506782595,
-      "latest_lean_terminal_request": 7505938231,
-      "latest_lean_terminal_response": 7506153987
+      "latest_lean_terminal_request": 7507474143,
+      "latest_lean_terminal_response": 7507513735
     }
   }
 }
