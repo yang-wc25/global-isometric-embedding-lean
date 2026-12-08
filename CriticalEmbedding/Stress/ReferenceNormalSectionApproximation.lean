@@ -5890,6 +5890,75 @@ namespace CriticalEmbedding.Stress
 open Manifold GlobalEmbedding.Paper Filter Set CriticalEmbedding.NewBatch10
 open scoped Topology ContDiff BigOperators
 
+private theorem maximal_chart_change_columns {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (S : M → PreStab (2*n))
+    (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hS : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ S)
+    (κ : OpenPartialHomeomorph M (PreEu n))
+    (hκ : κ ∈ IsManifold.maximalAtlas 𝓘(ℝ,PreEu n) ∞ M) (p : M) (hp : p ∈ κ.source) :
+    let I := 𝓘(ℝ,PreEu n)
+    let χ := extChartAt I p
+    ∃ P : PreEu n ≃ₗ[ℝ] PreEu n,
+      (∀ v, P v = fderiv ℝ (κ ∘ χ.symm) (χ p) v) ∧
+      (∀ v, fderiv ℝ (i ∘ χ.symm) (χ p) v = fderiv ℝ (i ∘ κ.symm) (κ p) (P v)) ∧
+      (∀ h, fderiv ℝ (S ∘ χ.symm) (χ p) h = fderiv ℝ (S ∘ κ.symm) (κ p) (P h)) := by
+  classical
+  intro I χ
+  let a := chartAt (PreEu n) p
+  let φ := I.extendCoordChange a κ
+  have ha : p ∈ a.source := mem_chart_source (PreEu n) p
+  have hatlas : a ∈ IsManifold.maximalAtlas I ∞ M := IsManifold.chart_mem_maximalAtlas p
+  have hsrc : χ p ∈ φ.source := by
+    change a.extend I p ∈ (I.extendCoordChange a κ).source
+    rw [← OpenPartialHomeomorph.extend_image_source_inter]
+    exact ⟨p,⟨ha,hp⟩,rfl⟩
+  have hn : φ.source ∈ 𝓝 (χ p) := by
+    simpa only [I.range_eq_univ,nhdsWithin_univ] using
+      (ModelWithCorners.extendCoordChange_source_mem_nhdsWithin' (I := I) ha hp)
+  have hd : ContDiffAt ℝ ∞ φ (χ p) :=
+    (ModelWithCorners.contDiffOn_extendCoordChange (I := I) hatlas hκ).contDiffAt hn
+  have hinv : (fderivWithin ℝ φ φ.source (χ p)).IsInvertible :=
+    ModelWithCorners.isInvertible_fderivWithin_extendCoordChange (I := I) (n := ∞)
+      (by simp) hatlas hκ hsrc
+  rw [fderivWithin_of_mem_nhds hn] at hinv
+  obtain ⟨P,hP⟩ := hinv
+  have ht : HasFDerivAt (κ ∘ χ.symm) P.toContinuousLinearMap (χ p) := by
+    change HasFDerivAt (φ : PreEu n → PreEu n) P.toContinuousLinearMap (χ p)
+    rw [hP]
+    exact (hd.differentiableAt (by simp)).hasFDerivAt
+  have hself : p ∈ χ.source := mem_extChartAt_source p
+  have hχ : χ.symm (χ p) = p := χ.left_inv hself
+  have hχcont : ContinuousAt χ.symm (χ p) :=
+    (continuousOn_extChartAt_symm (I := I) p).continuousAt
+      ((isOpen_extChartAt_target (I := I) p).mem_nhds (χ.map_source hself))
+  have hnear : ∀ᶠ x in 𝓝 (χ p), χ.symm x ∈ κ.source := by
+    apply hχcont.preimage_mem_nhds
+    rw [hχ]
+    exact κ.open_source.mem_nhds hp
+  have transport {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+      (g : M → W) (hg : ContMDiff I 𝓘(ℝ,W) ∞ g) :
+      fderiv ℝ (g ∘ χ.symm) (χ p) = (fderiv ℝ (g ∘ κ.symm) (κ p)).comp P.toContinuousLinearMap := by
+    have hloc : ContDiffOn ℝ ∞ (g ∘ κ.symm) κ.target :=
+      (hg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hκ)).contDiffOn
+    have hgD := (hloc.contDiffAt (κ.open_target.mem_nhds (κ.map_source hp))).differentiableAt (by simp)
+    have hat : HasFDerivAt (g ∘ κ.symm) (fderiv ℝ (g ∘ κ.symm) (κ p))
+        ((κ ∘ χ.symm) (χ p)) := by
+      change HasFDerivAt (g ∘ κ.symm) _ (κ (χ.symm (χ p)))
+      rw [hχ]
+      exact hgD.hasFDerivAt
+    have he : g ∘ χ.symm =ᶠ[𝓝 (χ p)] (g ∘ κ.symm) ∘ (κ ∘ χ.symm) := by
+      filter_upwards [hnear] with x hx
+      exact (congrArg g (κ.left_inv hx)).symm
+    exact ((hat.comp (χ p) ht).congr_of_eventuallyEq he).fderiv
+  refine ⟨P.toLinearEquiv,?_,?_,?_⟩
+  · intro v
+    exact congrArg (fun L : PreEu n →L[ℝ] PreEu n ↦ L v) ht.fderiv.symm
+  · intro v
+    rw [transport i hi] <;> rfl
+  · intro h
+    rw [transport S hS] <;> rfl
+
 private theorem bubble_pole_chart_change_columns {n : ℕ} {M : Type*}
     [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
     (i : M → PreEu (2*n)) (S : M → PreStab (2*n))
@@ -5903,54 +5972,8 @@ private theorem bubble_pole_chart_change_columns {n : ℕ} {M : Type*}
       (∀ v, P v = fderiv ℝ (κ ∘ χ.symm) (χ p) v) ∧
       (∀ v, fderiv ℝ (i ∘ χ.symm) (χ p) v = fderiv ℝ (i ∘ κ.symm) (κ p) (P v)) ∧
       (∀ h, fderiv ℝ (S ∘ χ.symm) (χ p) h = fderiv ℝ (S ∘ κ.symm) (κ p) (P h)) := by
-  classical
-  intro I κ χ
-  have hself : p ∈ (extChartAt I p).source := mem_extChartAt_source p
-  let T := tangentCoordChange I p m₀ p
-  let P : PreEu n ≃ₗ[ℝ] PreEu n :=
-    { T.toLinearMap with
-      invFun := tangentCoordChange I m₀ p p
-      left_inv := fun v ↦
-        (tangentCoordChange_comp (I := I) (w := p) (x := m₀) (y := p) (z := p) (v := v)
-          ⟨⟨hself,hp⟩,hself⟩).trans (tangentCoordChange_self hself)
-      right_inv := fun v ↦
-        (tangentCoordChange_comp (I := I) (w := m₀) (x := p) (y := m₀) (z := p) (v := v)
-          ⟨⟨hp,hself⟩,hp⟩).trans (tangentCoordChange_self hp) }
-  have ht : HasFDerivAt (κ ∘ χ.symm) T (χ p) := by
-    simpa only [I.range_eq_univ,hasFDerivWithinAt_univ] using
-      (hasFDerivWithinAt_tangentCoordChange (I := I) (x := p) (y := m₀) (z := p)
-        ⟨hself,hp⟩)
-  have hχ : χ.symm (χ p) = p := χ.left_inv hself
-  have hχcont : ContinuousAt χ.symm (χ p) :=
-    (continuousOn_extChartAt_symm (I := I) p).continuousAt
-      ((isOpen_extChartAt_target (I := I) p).mem_nhds (χ.map_source hself))
-  have hnear : ∀ᶠ x in 𝓝 (χ p), χ.symm x ∈ κ.source := by
-    apply hχcont.preimage_mem_nhds
-    rw [hχ]
-    exact (isOpen_extChartAt_source (I := I) m₀).mem_nhds hp
-  have transport {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
-      (g : M → W) (hg : ContMDiff I 𝓘(ℝ,W) ∞ g) :
-      fderiv ℝ (g ∘ χ.symm) (χ p) = (fderiv ℝ (g ∘ κ.symm) (κ p)).comp T := by
-    have hloc : ContDiffOn ℝ ∞ (g ∘ κ.symm) κ.target :=
-      (hg.comp_contMDiffOn (contMDiffOn_extChartAt_symm m₀)).contDiffOn
-    have hgD := (hloc.contDiffAt ((isOpen_extChartAt_target (I := I) m₀).mem_nhds
-      (κ.map_source hp))).differentiableAt (by simp)
-    have hat : HasFDerivAt (g ∘ κ.symm) (fderiv ℝ (g ∘ κ.symm) (κ p))
-        ((κ ∘ χ.symm) (χ p)) := by
-      change HasFDerivAt (g ∘ κ.symm) _ (κ (χ.symm (χ p)))
-      rw [hχ]
-      exact hgD.hasFDerivAt
-    have he : g ∘ χ.symm =ᶠ[𝓝 (χ p)] (g ∘ κ.symm) ∘ (κ ∘ χ.symm) := by
-      filter_upwards [hnear] with x hx
-      exact (congrArg g (κ.left_inv hx)).symm
-    exact ((hat.comp (χ p) ht).congr_of_eventuallyEq he).fderiv
-  refine ⟨P,?_,?_,?_⟩
-  · intro v
-    exact congrArg (fun L : PreEu n →L[ℝ] PreEu n ↦ L v) ht.fderiv.symm
-  · intro v
-    rw [transport i hi] <;> rfl
-  · intro h
-    rw [transport S hS] <;> rfl
+  exact maximal_chart_change_columns i S hi hS (chartAt (PreEu n) m₀)
+    (IsManifold.chart_mem_maximalAtlas m₀) p (by simpa only [extChartAt_source] using hp)
 
 private theorem choose_bubble_pair_branches {n : ℕ} {«ι» : Type*}
     (ri : ((PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n)) → ℤ)
@@ -7715,6 +7738,48 @@ namespace CriticalEmbedding.Stress
 open Manifold CriticalEmbedding.NewBatch10
 open scoped ContDiff
 
+/-- Changing from the point's own chart to any chart in the smooth maximal atlas
+preserves the relative zero index of the two derivative columns and the fixed last axis. -/
+theorem stabilized_relative_zero_index_eq_in_maximal_chart {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (S : M → PreStab (2*n))
+    (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hS : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ S)
+    (κ : OpenPartialHomeomorph M (PreEu n))
+    (hκ : κ ∈ IsManifold.maximalAtlas 𝓘(ℝ,PreEu n) ∞ M) (p : M) (hp : p ∈ κ.source) (N : PreStab (2*n)) :
+    let X := PreEu n
+    let V := X × ℝ
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let Z := PreEu (2*(n+1))
+    let I := 𝓘(ℝ,PreEu n)
+    let χ := extChartAt I p
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    ∀ (b : Module.Basis (Fin (n+1)) ℝ V) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+      (A C : (Y ≃ₗ[ℝ] G) → V →ₗ[ℝ] Z),
+      (∀ H v s, A H (v,s) = c (H (v, WithLp.toLp 2 ((0:X),s)),0)) →
+      (∀ H h t, C H (h,t) = c (H (0, WithLp.toLp 2 (h,(0:ℝ))),t)) →
+      ∀ Fown Fchart : Y ≃ₗ[ℝ] G,
+        (∀ (v h : X) (t : ℝ), Fown (v,WithLp.toLp 2 (h,t)) =
+          hor (fderiv ℝ (i ∘ χ.symm) (χ p) v) + fderiv ℝ (S ∘ χ.symm) (χ p) h + t • N) →
+        (∀ (v h : X) (t : ℝ), Fchart (v,WithLp.toLp 2 (h,t)) =
+          hor (fderiv ℝ (i ∘ κ.symm) (κ p) v) + fderiv ℝ (S ∘ κ.symm) (κ p) h + t • N) →
+        relativeZeroIndex b (A Fown) (C Fown) = relativeZeroIndex b (A Fchart) (C Fchart) := by
+  classical
+  intro X V Y G Z I χ hor b c A C hA hC Fown Fchart hown hchart
+  obtain ⟨P,_,hDi,hDS⟩ := maximal_chart_change_columns i S hi hS κ hκ p hp
+  obtain ⟨R,hR,_,_,hri⟩ :=
+    stabilized_relative_zero_index_reparametrize_of_columns n b c A C hA hC P
+  have hframes : Fown = R.trans Fchart := by
+    apply LinearEquiv.ext
+    intro w
+    change Fown (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd)) =
+      Fchart (R (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd)))
+    rw [hR w.1 w.2.fst w.2.snd,hchart (P w.1) (P w.2.fst) w.2.snd,
+      hown w.1 w.2.fst w.2.snd,hDi w.1,hDS w.2.fst]
+  rw [hframes]
+  exact hri Fchart
+
 /-- At a point in a fixed chart, its own chart and the fixed chart give the same
 relative zero index for the two derivative columns and the same last axis. -/
 theorem stabilized_relative_zero_index_eq_in_fixed_chart {n : ℕ} {M : Type*}
@@ -7742,20 +7807,8 @@ theorem stabilized_relative_zero_index_eq_in_fixed_chart {n : ℕ} {M : Type*}
         (∀ (v h : X) (t : ℝ), Fchart (v,WithLp.toLp 2 (h,t)) =
           hor (fderiv ℝ (i ∘ κ.symm) (κ p) v) + fderiv ℝ (S ∘ κ.symm) (κ p) h + t • N) →
         relativeZeroIndex b (A Fown) (C Fown) = relativeZeroIndex b (A Fchart) (C Fchart) := by
-  classical
-  intro X V Y G Z I κ χ hor b c A C hA hC Fown Fchart hown hchart
-  obtain ⟨P,_,hDi,hDS⟩ := bubble_pole_chart_change_columns i S hi hS m₀ p hp
-  obtain ⟨R,hR,_,_,hri⟩ :=
-    stabilized_relative_zero_index_reparametrize_of_columns n b c A C hA hC P
-  have hframes : Fown = R.trans Fchart := by
-    apply LinearEquiv.ext
-    intro w
-    change Fown (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd)) =
-      Fchart (R (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd)))
-    rw [hR w.1 w.2.fst w.2.snd,hchart (P w.1) (P w.2.fst) w.2.snd,
-      hown w.1 w.2.fst w.2.snd,hDi w.1,hDS w.2.fst]
-  rw [hframes]
-  exact hri Fchart
+  exact stabilized_relative_zero_index_eq_in_maximal_chart i S hi hS (chartAt (PreEu n) m₀)
+    (IsManifold.chart_mem_maximalAtlas m₀) p (by simpa only [extChartAt_source] using hp) N
 
 end CriticalEmbedding.Stress
 end
