@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
+import CriticalEmbedding.Coefficients.NativeMeasuredShapeInputs
 import CriticalEmbedding.Convergence.PhysicalTerminalSourceBuffers
 import CriticalEmbedding.Endpoint.MeanModeAssembly
 import CriticalEmbedding.Endpoint.TerminalShapeCoordinates
@@ -1564,4 +1565,414 @@ theorem exists_performed_normal_mean_charts_of_nominal_cores
 end AppliedMeanChart
 
 end CriticalEmbedding.Installation.TerminalSampledShape
+end
+
+noncomputable section
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Arr" => FourColumnFamily n Amb
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
+  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+local notation "G" => (Probe «D».atlas → ℝ)
+local notation "Slo" => M × Icc lo hi
+local notation "Marks" => PaidMark n M lo hi
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "UnitSlow" => M × Pulse
+local notation "UnitMark" => UnitSlow × Angles
+local notation "Label" => Fin (4*n)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+local notation "ℓ" => sprayLabel n
+
+open MeasureTheory
+open scoped MeasureTheory
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+
+
+open NativeStress
+local notation "lowerₚ" => materialPulseLower 4
+local notation "upperₚ" => materialPulseUpper 4
+local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
+local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
+local notation "accel" B q y i => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+
+
+open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Time" => Icc (0:ℝ) 1
+local notation "Q" => ((n-2)*(n-1)/2)
+
+variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
+  (height : M → CriticalEmbedding.E Q) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
+  (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+  (fields : ReferencePulseFields (f := f) weight weak)
+
+local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+  χ weight weak fields (fun _ _ => 1) ratios p t cost
+local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B spray (materialRawDecode q) pulse
+
+
+variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
+  (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
+  (B : M×ℝ → Arr)
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B)
+  (q : Parameter) (u : M → Amb)
+
+local notation "H₁" => Hdebit ε ratios rp rt strength
+local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
+local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
+local notation "Th" t => Tread B spray q t
+local notation "priceRead" => (∀ τ : M → Time,
+  (Th τ).RowSeparation H₁ ∧ (Th τ).install H₁=H₁ ∧
+    ∀ a x (v w : TangentSpace IM x),(Th τ).meanValue H₁ a x v w=H₁.family a x v w)
+
+variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
+variable {hh ratios rp rt strength A price η μ B spray q u}
+variable (place : Placed)
+
+local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
+local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
+local notation "physicalHeight" => inventoryHeight «D» height
+local notation "initial" => referenceGraph u physicalHeight s
+local notation "columns" => actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄
+local notation "valid" => actualGraphColumns_valid innerData f u physicalHeight s place.smooth
+  (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
+  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+
+
+local notation "α" => (fun i : Fin «D».beforePulse => A*ratios i)
+local notation "αp" => (A*rp)
+local notation "αt" => (A*rt)
+local notation "bCount" => «D».beforePulse
+variable (width : Fin «D».beforePulse → Scale) (pulseWidth : Scale)
+local notation "st" => realize (n := n) innerData columns initial width α pulseWidth αp
+variable (doors : ∀ j≤bCount,ProjectionDoor (n := n) (st j).F (st (j+1)).F)
+local notation "rows" => historyDebit (n := n) innerData columns initial width α pulseWidth αp
+local notation "slope" => historySlope α αp
+local notation "carry" => realize_carries innerData columns initial width α pulseWidth αp valid doors bCount
+local notation "prior" => st bCount
+local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
+local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
+local notation "table" => Th time
+local notation "zeroValue" x v w => (formalTrigMean ((table).residualGram H₁ A x v w) +
+  ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
+local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (st j).F)
+local notation "errs" => ActualMetricHistory.stageError moves rows slope
+
+local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+  (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+    place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+    width α pulseWidth αp doors x))
+local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
+variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+  (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Scale)
+
+local notation "ψ" => originalPaidCopyWeight core copies
+local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
+local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (speed x).val)
+local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
+  table lastLift paidPhase paidStrength
+
+open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
+  Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
+local notation "paid" => criticalHistoryColumns «D» h₇ columns
+local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
+local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakReader (lastLift x))
+  (fun i x => terminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+
+variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
+local notation "Cells" => physicalTerminalLabels H₁
+local notation "Ev" => MainPacket.Event Cells (criticalDim n)
+local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
+local notation "pull" i => ((atlas.chart i).symm : Model → M)
+local notation "chartBill" i => nativeInvoicePlan (N := criticalDim n) «D» z m raw (pull i) ε ψ
+  (terminalDebitChartData H₁ (pull i))
+local notation "startAt" i win fund rad => withRegisteredNativeInvoice (N := criticalDim n) «D» H₁ z m raw ε ψ
+  (pull i) win fund rad
+local notation "workAt" i win fund rad => withNativeTangentLift
+  (carriedTerminalWindow (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
+    (fun y => lastLift ((pull i) y)) id id (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
+    (pre ∘ (pull i)) (startAt i win fund rad))
+
+
+variable {atlas}
+variable (U : PrefixChartCollars atlas bCount)
+local notation "Pheight" => criticalHeightReadout n h₇
+local notation "path" => nativeInstalledHistory innerData paid physical width α pulseWidth αp Fout
+
+local notation "Receipt" i J U₀ init history lead tail =>
+  ElectedTerminalReceiptAt («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=χ)
+    (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=materialRawDecode q)
+    (atlas:=atlas) i J U₀ (fun _ => init) history lead tail strength
+
+variable (J : ℕ) (charge fund cap τ : ℝ)
+local notation "prepared" i y start => alignNativeWindow ({start with t := τ, eOld := cap} : Local)
+  y terminalWidth αt strength (U.patch i) (tsupport (atlas.cutoff i))
+local notation "funded" i y start => workAt i (prepared i y start) (fun _ => fund) (fun _ => pulseWidth)
+
+
+open SignedPencils.P04 Installation.TerminalShapeBudget
+private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
+
+local notation "Rnormal" => Fin ((2*n-1)-n)
+variable {qFrame : ℕ} (names : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+  (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
+  (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+    place.smooth hh place.immersive place.door rooms names)
+local notation "roomAt" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/4)
+local notation "coreAt" a => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
+local notation "roomBase" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
+local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
+local notation "actualFrame" a i w => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
+
+include hh in
+/-- The actual funded terminal waveform on one room, with one shape witness chosen
+before the material and every observation point. The material fields are transported
+along their given equalities, and the performed history keeps its actual final debit. -/
+private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : Local) (j : ℕ)
+    (order : j+1≤J) (L B₀ low : ℝ) (hL : 0<L) (hlow : 0<low)
+    (column divided axes : ℝ≥0) (hist : HistoryPrices) (fees : FundedShapeCaps)
+    (regular : ∀ s,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ s)) (ranged : ∀ s,range (χ s)⊆Icc 0 1)
+    (outer : ∀ s,tsupport (d s)⊆interior {x | ds s x=1})
+    (layer : ∀ s,tsupport (d s)⊆interior {x | χ s x=1} ∧ tsupport (χ s)⊆interior {x | ds s x=1})
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (smoothPre : ContMDiff IM 𝓘(ℝ,Target) ∞ pre)
+    (smoothEnd : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout)
+    (rateO : α=(fun j => L*(width j:ℝ))) (rateP : αp=L*(pulseWidth:ℝ))
+    (rateT : αt=L*(terminalWidth:ℝ)) (ratio : τ=(terminalWidth:ℝ)/(pulseWidth:ℝ))
+    (oneP : (pulseWidth:ℝ)≤1) :
+    let i := rooms.chart a
+    let e := atlas.chart i
+    let cd := innerData.inChart e
+    let cb := paid.inChart e
+    let Ω := roomAt a
+    let K := coreAt a
+    let w₀ := funded i center start
+    let V := w₀.point ⁻¹' roomBase a
+    let w := workingShapeWindow w₀ V V
+    let axis := fun (r : Fin qFrame) x =>
+      (seeds.critical a (e.symm x) ((EuclideanSpace.basisFun (Fin qFrame) ℝ) r)).val
+    let past := ordinaryPrefix (n:=n) cd cb (physical ∘ (e.symm : Model→M)) width α bCount
+    let post := pulseStep (n:=n) cd cb past pulseWidth αp
+    FundedReferenceWindowAt (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (J:=J)
+      (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ) i center start j hist fees divided →
+    PrefixChartReadings innerData paid physical e (U.patch i) J width pulseWidth α αp L B₀ low column cap →
+    (∀ r,ContDiffOn ℝ ∞ (post.read (axis r)) Ω ∧ WeightedJetBound J pulseWidth Ω (post.read (axis r)) axes) →
+    (∀ r (S : Set Model),S⊆Ω → JetBudget J pulseWidth Ω S (fraction r ∘ (e.symm : Model→M)) 2) →
+    let zeroTime := fun _ : M => (⟨0,by simp⟩ : Time)
+    let T0 := terminalFourierChartData (Th zeroTime) (pull i)
+    let base := terminalDebitChartData (Hdebit ε (fun _ => 1) 1 1 1) (pull i)
+    let Hc := terminalDebitChartData H₁ (pull i)
+    let bg : Endpoint.TerminalBackground (Fin bCount) Model :=
+      ⟨Hc.ordinaryWeight,Hc.pulseAmplitude,Hc.pulseEnergy,ratios,rp⟩
+    let pref := historyDebit (n:=n) innerData paid physical width α pulseWidth αp
+    let lastD : Phase1.CovariantTwoTensorField n M := fun x =>
+      ((table).install H₁).family A x - ∑ l ∈ Finset.range (bCount+1), pref l x
+    let fullD := fun l : ℕ => if l=bCount+1 then lastD else pref l
+    let fullSl := fun l : ℕ => if l=bCount+1 then αt else historySlope α αp l
+    let cost := fundedShapePrices fees hist j bCount qFrame B₀ low hlow column divided axes 2
+    ∃ H : ShapeInputs j K Ω (fun _=>charge) cost w (actualFrame a i w),
+      ∀ S0 : FourPartEntryMaterial T0 base,
+        S0.compact=K → S0.openSet=Ω → S0.initial=(fun _=>charge) →
+        let S := Endpoint.terminalMaterialWithBackground S0 bg rt
+        ∀ y ∈ V, ∃ app : Endpoint.AppliedLastWaveform (Donor:=Fin bCount) (Copy:=Fin 2)
+          T0 (bg.install base rt) S hist cost j qFrame (bCount+1) strength A 0 cap (pulseWidth:ℝ)
+          path fullD fullSl e center y terminalWidth,
+          app.window=w ∧ app.frame=actualFrame a i w ∧ HEq app.shape H := by
+  classical
+  intro i e cd cb Ω K w₀ V w axis past post rec reads axisPrice cutPrice
+  intro zeroTime T0 base Hc bg pref lastD fullD fullSl cost
+  obtain ⟨H⟩ := funded_measured_shape_in_room
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
+    (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (J:=J)
+    (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
+    a center start j order L B₀ low hL hlow column divided axes hist fees
+    regular ranged outer layer solve smoothEnd rateO rateP rateT ratio oneP rec reads axisPrice cutPrice
+  refine ⟨H,?_⟩
+  intro S0 hK hO hI S
+  have align {K' Ω' : Set Model} {init' : Ev → ℝ}
+      (hk : K'=K) (ho : Ω'=Ω) (hc : init'=(fun _=>charge)) :
+      ∃ h : ShapeInputs j K' Ω' init' cost w (actualFrame a i w), HEq h H := by
+    subst K'
+    subst Ω'
+    subst init'
+    exact ⟨H,HEq.rfl⟩
+  obtain ⟨HS,hSame⟩ := align (K':=S.compact) (Ω':=S.openSet) (init':=S.initial) hK hO hI
+  have sub : Ω ⊆ U.patch i := by
+    intro x hx
+    exact (rooms.supported a x (Metric.ball_subset_closedBall
+      (Metric.ball_subset_ball (show rooms.radius a/4 ≤ rooms.radius a by
+        linarith [rooms.positive a]) hx))).1
+  have domain : V ⊆ w₀.domain := fun _ hy => sub (H.valid.material hy)
+  have toTarget : MapsTo w.point w.domain e.target :=
+    fun y hy => U.patch_target i (sub (H.valid.material hy))
+  have before : path (bCount+1)=pre := if_pos le_rfl
+  have after : path (bCount+1+1)=Fout := if_neg (by omega)
+  have slopeAt : fullSl (bCount+1)=w.μ := if_pos rfl
+  have previous : (HS.previousWidth:ℝ)=(pulseWidth:ℝ) := by
+    have sameRatio : (terminalWidth:ℝ)/(HS.previousWidth:ℝ) =
+        (terminalWidth:ℝ)/(pulseWidth:ℝ) := HS.ratio.symm.trans ratio
+    exact (mul_left_cancel₀ terminalWidth.property.ne'
+      ((div_eq_div_iff HS.previousWidth.property.ne' pulseWidth.property.ne').mp sameRatio)).symm
+  let TT := terminalFourierChartData (table) (pull i)
+  let Qread := fun x : Model => terminalWeakReader (lastLift ((pull i) x))
+  let axesRead := fun (r : Fin (bCount+1)) (x : Model) =>
+    terminalNamedAxis (lastLift ((pull i) x)) r
+  have geo : FourPartEntryWindow S j strength hist w A := {
+    cosine := TT.cosAccel
+    sine := TT.sinAccel
+    frame := Qread
+    axis := axesRead
+    size := fun r => paidStrength r ∘ (pull i)
+    receivingPhase := fun r => paidPhase r ∘ (pull i)
+    energy := elected_chart_preserves_energy («D»:=«D») (seed:=seed) (spray:=spray)
+      (q:=materialRawDecode q) (atlas:=atlas) i zeroTime time
+    actual := rfl
+    receivingSize := rfl
+    receivingFirsts := rfl
+    strength := rfl
+    amplitude := rfl
+    orthonormal := fun x _ => terminalNamedAxes_orthonormal (lastLift ((pull i) x))
+      (fun r : ↥Hc.axes => r.val) Subtype.val_injective
+    perpendicular := fun x _ r v => terminalWeak_named (lastLift ((pull i) x)) v r.val
+    valid := original_window_lower_order HS.valid (Nat.le_succ j)
+    covered := rec.2.1 }
+  have posInputs : TerminalPositionInputs w j S.compact S.openSet S.initial :=
+    TerminalPositionInputs.of_valid geo.valid
+  have lastAt (x : M) (v v' : TangentSpace IM x) :
+      lastD x v v' = ((table).install H₁).family A x v v' -
+        ∑ k ∈ Finset.range (bCount+1), pref k x v v' := by
+    simp only [lastD,ContinuousLinearMap.sub_apply,ContinuousLinearMap.sum_apply]
+  have hprice := electedInnerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code
+    seed χ weight weak fields (fun _ _ => 1) ratios rp rt strength
+    orderₚ B spray (materialRawDecode q) time hn hz
+  have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (table).slow :=
+    masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
+  have stageRead : TerminalStageReading w (terminalDebit T0 (bg.install base rt) A)
+      path fullD fullSl (bCount+1) e := {
+    strength := slopeAt
+    smoothOld := by rw [before]; exact smoothPre
+    smoothNew := by rw [after]; exact smoothEnd
+    maximal := atlas.smoothChart i
+    inside := toTarget
+    old := by
+      intro y hy
+      rw [before]
+      exact (congrFun rec.2.2.2.2.1 y).symm
+    newPosition := by
+      refine ⟨(terminalWidth:ℝ)⁻¹ • (Fout-pre) ((pull i) center),?_⟩
+      rw [after]
+      exact rec.2.2.2.2.2.2.1.mono domain
+    purchased := by
+      intro y hy v v'
+      let z₁ := w.point y
+      let E₁ := inverseChartTangent e z₁
+      have hb := original_critical_prefix_book (hh:=hh) (seed:=seed) (spray:=spray)
+        (q:=q) (place:=place) width pulseWidth doors hn hz ((pull i) z₁) (E₁ v) (E₁ v')
+      have ht := native_terminal_debit_pullback (table) H₁ hprice.1 slow e
+        (atlas.smoothChart i) A z₁ (toTarget hy) v v'
+      change fullD (bCount+1) ((pull i) z₁) (E₁ v) (E₁ v') = terminalDebit T0 Hc A z₁ v v'
+      rw [show fullD (bCount+1)=lastD from if_pos rfl,lastAt]
+      exact (hb.trans ht.symm).trans
+        (elected_chart_terminal_debit («D»:=«D») (seed:=seed) (spray:=spray)
+          (q:=materialRawDecode q) (σ:=χ) (fields:=fields) (atlas:=atlas)
+          i zeroTime time ratios rp rt strength hn hz A z₁ v v') }
+  intro y hy
+  have sample : terminalObservation w.center w.scale center terminalWidth y ∈ w.observations := by
+    change terminalObservation center terminalWidth center terminalWidth y ∈ V
+    simpa only [terminalObservation,sub_self,smul_zero,div_self terminalWidth.property.ne',
+      one_smul,zero_add] using hy
+  have anchored : Endpoint.TerminalWaveformAnchor w path fullSl (bCount+1) e 0 := by
+    apply Endpoint.terminalWaveformAnchor_of_applied_position slopeAt y hy
+    rw [before,after]
+    have moved : Fout (e.symm (w.point y))-pre (e.symm (w.point y)) = (w.scale:ℝ) • w.Z y :=
+      rec.2.2.2.2.2.1 y (domain hy)
+    rw [← moved]
+    abel
+  let app : Endpoint.AppliedLastWaveform (Donor:=Fin bCount) (Copy:=Fin 2)
+      T0 (bg.install base rt) S hist cost j qFrame (bCount+1) strength A 0 cap (pulseWidth:ℝ)
+      path fullD fullSl e center y terminalWidth := {
+    window := w
+    frame := actualFrame a i w
+    geometry := geo
+    position := posInputs
+    shape := HS
+    previousError := le_rfl
+    previousWidth := previous
+    finalWidth := rfl
+    applied := stageRead
+    sample := sample
+    anchor := anchored }
+  exact ⟨app,rfl,rfl,hSame⟩
+
+#print axioms funded_applied_last_waveform_at_room
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
