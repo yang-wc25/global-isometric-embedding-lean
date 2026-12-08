@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Prior7505938231→FAIL7506153987 had lake103.87s/1 and0/43 queries. D111 f7875b14 now changed all7 diagnosed causes. New original single-target43-name gate7506522005 is PENDING, exact readback. Earlier22accepted frozen.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Request7506522005 atf7875b14 returned service exec timeout7506782595 after780s, with no published Lean receipt/raw or queried types/axioms. Last actual Lean failure remains7506153987 at2e14419d; all7 causes have D111 source repairs. Earlier22accepted frozen.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2937,7 +2937,7 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "Follow the actual7506522005 native result atf7875b14, including removal of Components119 recovery sorryAx and all43 executed types/axioms. Previous seven causes have source repairs but no native acceptance yet. Continue on concrete new ancestor/own-source diagnostics.",
+        "MTJ43 request7506522005 returned service exec timeout7506782595 without a published Lean receipt/raw. Follow recovery evidence in the original service before resuming the original single-target43-name gate; do not loop unchanged submissions. Last actual seven-cause Lean FAIL7506153987 remains unclosed natively, including Components119 recovery sorryAx. D111 source repairs and complete source reviews do not establish acceptance.",
         "The original physical material producer must supply one genuinely early finite template book/open cover and its actual trace-support match for every reached comparison field, along with complete full-column/read/mask/guard bounds, positive margins and true same-bslow weighted raw tables. Compactness at a single late state does not supply this.",
         "Exports37/39 share the real occupied-cell assignment. The original physical-cover consumer now chooses a positive s-cap before centers/scale, so the actual first h0 need not be changed. The material cover must precede this s; actual shape floors, trace-support and any competing fixed-width/lower-bound conditions still need real compatibility at the same chosen s. The original grid enough/stencil proof remains an input.",
         "Export40 now makes the early unit family and the one all-history physical-cover scale explicit, derives the actual selected grid/body/cutoff data internally and returns the same original source/means/target. Actual common U, every late D trace, full material geometry, positive margins, raw/normal prices and original pre-H many are retained inputs.",
@@ -3269,13 +3269,21 @@
           "source_commit": "f7875b1424df6c7248a0d654591034e54f5eb8ba",
           "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
           "requested_public_exports": 43,
-          "status": "PENDING",
+          "status": "SERVICE_TIMEOUT",
           "exit_code": null,
-          "axiom_query_executed": false,
+          "axiom_query_executed": null,
           "actual_named_types": 0,
           "actual_named_axiom_lists": 0,
           "exact_request_readback": true,
-          "reason": "D111 changed all7 actual causes of the previous failure:6 directly failed sources and NativeDemand supplying the unchanged AnalyticClass consumer. Root read8 complete relevant sources; original agents checked3/2/2 changed sources plus the unchanged import-side files. Same43 names and unchanged MTJ source. No duplicate pending or unchanged-input retry."
+          "reason": "D111 changed all7 actual causes of the previous failure:6 directly failed sources and NativeDemand supplying the unchanged AnalyticClass consumer. Root read8 complete relevant sources; original agents checked3/2/2 changed sources plus the unchanged import-side files. Same43 names and unchanged MTJ source. No duplicate pending or unchanged-input retry.",
+          "response_comment": 7506782595,
+          "service_timeout_seconds": 780,
+          "worker": "lean-builder-3",
+          "query_execution_evidence": "No queried type or axiom list published; remote Lean execution state is unavailable.",
+          "receipt_published": false,
+          "raw_log_published": false,
+          "service_comment_full_read_by_root": true,
+          "service_handoff": 7506829559
         }
       ],
       "consumer_handoffs": [
@@ -6126,14 +6134,28 @@
         "mask_limit": "A center mask inside the source is differentiated by higher moment operators. Replacing it by an exterior observation mask loses product-derivative terms; the existing degree-zero partition/observer identities do not license that replacement.",
         "same_position_and_prices": "Positive-grade forcing can be combined in the same old D using the existing weighted_meanGradeDifference_kills_kernel, ForcingJet sum/scale APIs and one actual placement. Its genuine aggregate fee and total-intensity nonnegativity still need payment. One field per occupied cell is retained; neither the old zero-grade field nor its unit reserve automatically represents the full polynomial.",
         "no_counterexample_claim": "This is a remaining formalization interface obligation, not a counterexample to the original paper or to the proved local cancellation lemmas.",
-        "ownership": "Reuse original C positive-grade and full-price producers; no duplicate local recurrence or fake global closure."
+        "ownership": "Reuse original C positive-grade and full-price producers; no duplicate local recurrence or fake global closure.",
+        "consumer_reuse_handoff": {
+          "comment": 7506983954,
+          "source_commit": "c6ac5914030f48e4df011f44e495b64fcf6af6c5",
+          "native_status": "UNCOMPILED candidates only;0 new declarations accepted.",
+          "positive_grade_reuse": "selected k C H=selected0 0 H for k>0; same-global-H_k materialMeanDifference with C=0 and grade0 retains the actual D/table and row-kernel identity.",
+          "aggregate": "For each unchanged original slot,sum_j d^j fitMeanField A j C H_j=selected0 C(sum_j d^j H_j); base occurs once and response is linear.",
+          "placement": "Place the aggregate difference once, retaining the same original count, labels, columns, laws, supports and germs. The old W0 placement is not asserted to equal it.",
+          "normal_fee": "fee_t+K_t*tailPrice<=unit*delta^(-1), K_t=2^N*C_u,t*norm(stressRead). Preserve the original book and zero-unit/zero-response cases.",
+          "positivity": "Original scalarR*(1+cap),R=1+sum reserve_t supports tail value<=1/R on paid obs/guard=1. Full signed product including J and mark.weight remains required on actual centers; no arbitrary J positivity or obs=centerInterior assumption.",
+          "transition_reuse": "Existing integerPacketTransitionCost and packetTransport_chart_jet pay both derivative slots. The actual source closed-window complement gives a common zero germ only for that original source.",
+          "integrability": "Older t_(k-j),j>=1, have separate existing native L1 rows; the whole diagonal including current t_k is later. Positive-width sourceInt is not discharged by totalized single-integral linearity.",
+          "source_mask_check": "Positive local square partition sin(pi/6+x),cos(pi/6+x),normalized Gaussian variances1/2,1: summed actual second coefficient=-1/4 at0, wrongly pulled-out masks give0. The paper already retains center masks; this is not a paper counterexample.",
+          "owner_boundary": "C70/C71 and existing NativeOriginalMaterialSource claim unchanged. Actual common global H, source Taylor compatibility and genuinely early tail prices remain unpaid."
+        }
       },
       "phase25_build_first": {
         "directive_comment": 7502859946,
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Prior7505938231→FAIL7506153987 had lake103.87s/1 and0/43 queries. D111 f7875b14 now changed all7 diagnosed causes. New original single-target43-name gate7506522005 is PENDING, exact readback. Earlier22accepted frozen.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Request7506522005 atf7875b14 returned service exec timeout7506782595 after780s, with no published Lean receipt/raw or queried types/axioms. Last actual Lean failure remains7506153987 at2e14419d; all7 causes have D111 source repairs. Earlier22accepted frozen.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -6981,13 +7003,21 @@
           "source_commit": "f7875b1424df6c7248a0d654591034e54f5eb8ba",
           "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
           "requested_public_exports": 43,
-          "status": "PENDING",
+          "status": "SERVICE_TIMEOUT",
           "exit_code": null,
-          "axiom_query_executed": false,
+          "axiom_query_executed": null,
           "actual_named_types": 0,
           "actual_named_axiom_lists": 0,
           "exact_request_readback": true,
-          "reason": "D111 changed all7 actual causes of the previous failure:6 directly failed sources and NativeDemand supplying the unchanged AnalyticClass consumer. Root read8 complete relevant sources; original agents checked3/2/2 changed sources plus the unchanged import-side files. Same43 names and unchanged MTJ source. No duplicate pending or unchanged-input retry."
+          "reason": "D111 changed all7 actual causes of the previous failure:6 directly failed sources and NativeDemand supplying the unchanged AnalyticClass consumer. Root read8 complete relevant sources; original agents checked3/2/2 changed sources plus the unchanged import-side files. Same43 names and unchanged MTJ source. No duplicate pending or unchanged-input retry.",
+          "response_comment": 7506782595,
+          "service_timeout_seconds": 780,
+          "worker": "lean-builder-3",
+          "query_execution_evidence": "No queried type or axiom list published; remote Lean execution state is unavailable.",
+          "receipt_published": false,
+          "raw_log_published": false,
+          "service_comment_full_read_by_root": true,
+          "service_handoff": 7506829559
         },
         "d111_adopted": {
           "source_commit": "f7875b1424df6c7248a0d654591034e54f5eb8ba",
@@ -7044,7 +7074,8 @@
           "joint_service_comment_root_read": true,
           "owner_resumed_request": 7506689869,
           "owner_resumed_source": "73cad3129316ad33b2ea49a471b27ec40a4af413",
-          "owner_resumed_status": "Separate owner request after upload failure; not the MTJ43 gate7506522005."
+          "owner_resumed_status": "SERVICE_TIMEOUT7506947686:lean-builder-2 exec780s; no published Lean result.",
+          "owner_resumed_response": 7506947686
         },
         "d110_joint_owner_report": {
           "request": 7505832223,
@@ -7070,6 +7101,17 @@
             "Export41 still requires both full observation-jet errors A-sampled and leading-A on the same original global family, at the original combined h^(9/8) budget."
           ],
           "final_integral": "Export43 retains the same actual scalar, radius and exactly one center-volume factor; the already imported prime integral API also covers its nonintegrable branch."
+        },
+        "service_blocked_continuation": {
+          "service_response": 7506782595,
+          "coordination_comment": 7506829559,
+          "source_frozen": true,
+          "public_exports": 43,
+          "additional_source_declarations": 0,
+          "current_work": "Original three agents completed the complementary consumer reductions and exact unpaid-source boundaries; root independently checked the named canonical definitions and handed them to the original C/B owners in7506983954. No new producer claim, source declaration or foreign write.",
+          "retry_policy": "Resume the original validation scope after a verifiable successful result from the original service; no duplicate pending or repeated service-error loop, no alternate runtime.",
+          "native_acceptance_added": 0,
+          "mathematical_handoff": 7506983954
         }
       }
     }
@@ -7238,15 +7280,19 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Prior7505938231→FAIL7506153987 had lake103.87s/1 and0/43 queries. D111 f7875b14 now changed all7 diagnosed causes. New original single-target43-name gate7506522005 is PENDING, exact readback. Earlier22accepted frozen.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Request7506522005 atf7875b14 returned service exec timeout7506782595 after780s, with no published Lean receipt/raw or queried types/axioms. Last actual Lean failure remains7506153987 at2e14419d; all7 causes have D111 source repairs. Earlier22accepted frozen.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
       "latest_native_request": 7506522005,
-      "latest_native_response": 7506153987,
+      "latest_native_response": 7506782595,
       "latest_source_commit": "f7875b1424df6c7248a0d654591034e54f5eb8ba",
       "latest_terminal_request": 7505938231,
-      "latest_terminal_receipt": "28d272d1218440bca55023f2867a6895ca77da39"
+      "latest_terminal_receipt": "28d272d1218440bca55023f2867a6895ca77da39",
+      "latest_service_terminal_request": 7506522005,
+      "latest_service_terminal_response": 7506782595,
+      "latest_lean_terminal_request": 7505938231,
+      "latest_lean_terminal_response": 7506153987
     }
   }
 }

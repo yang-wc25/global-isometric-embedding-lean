@@ -6684,8 +6684,9 @@ service error7506473684: upload of /content/job_src.tar.gz failed before
 Lean execution. Root read the exact service comment. It is neither a
 Lean FAIL nor an executed86-query result and does not target MTJ.
 D resumed that separate gate as7506689869 at73cad312, whose only changes
-fromf7875b14 were TB09's two documents. That request is separate from
-the original pending MTJ request7506522005.
+fromf7875b14 were TB09's two documents. It then returned service
+exec-timeout7506947686 on lean-builder-2 after780seconds, with no
+published Lean result. Both D requests remain separate from MTJ43.
 The separate D110 joint failure7506289818 is owner-reported; TB09's full
 raw verification in this section is for its own7506153987 receipt.
 
@@ -6732,10 +6733,83 @@ The complementary review retains the precise boundaries:
   leading-A jets on that same original family remain actual inputs;
   export40 does not produce those high-order error estimates.
 
-The new gate is PENDING. MTJ remains one UNVERIFIED node with43 exports;
-the previous22 accepted canonical nodes remain frozen. Continue from
-its actual receipt and repair concrete existing-source diagnostics.
+The new request7506522005 returned
+[service error7506782595](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7506782595)
+at05:13:44 UTC. Root read the complete message: the original
+lean-builder-3 remote_pool_runner exec timed out after780seconds.
+No receipt, build.log, Lean exit code, queried type or axiom list was
+published for this request. The remote Lean execution state is unknown.
+This is neither a Lean FAIL nor PASS. The last actual Lean failure is
+still7506153987; no error is declared fixed by a missing native result.
+
+The receipt branch was inspected read-only after the service response.
+Its latest published receipt was65580683, the unrelated Reference PASS
+at04:59:30. This observation does not turn a service failure into a Lean
+diagnostic. Root recorded the distinction in
+[7506829559](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7506829559).
+
+MTJ remains one UNVERIFIED node with43 exports; the previous22 accepted
+canonical nodes remain frozen. Continue the already registered same
+global H_a reading, same-cell aggregate/one-placement positivity and
+positive-grade center-mask bridges in memory under the original owners.
+The original three agents first check the current C handoffs, with no
+new claim or foreign source write. Resume the original43-name validation
+scope after observable recovery of the existing service; do not loop
+unchanged submissions or raise the default proof budget.
 No44th export, new Lean file, increased budget, alternate runtime,
 team, scheduled wake, branch or force push is introduced.
 ExactTheorem1, unconditional PrescribedMetricTarget and the complete
 repository build remain OPEN.
+
+## Existing positive-grade consumers and the remaining global producer
+
+[Handoff7506983954](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7506983954)
+uses only the already registered consumers. The original C70/C71 and
+NativeOriginalMaterialSource ownership remain unchanged. No Lean source
+or44th export was added. All following candidates are uncompiled.
+
+For k>0, MeanKernelCompatibility.selected k C H equals selected0 0 H:
+the sole broad positive base occurs at grade0. Consequently the real
+same-global-H_k consumer can use materialMeanDifference A table H_k 0 0,
+operator_zero and selected_kills_kernel. It does not need to identify
+each independent D recursion with the entire global source history.
+
+For each original slot, the finite sum of d^j*fitMeanField A j C H_j
+is selected0 C applied to the sum of d^j*H_j. The single base and linear
+response give C*zeroMeanOffset+zeroMeanResponse of the aggregate target.
+Use one actual placement of that aggregate, then pass the same means,
+supports and germs to of_physicalGrid. The existing zero-target placement
+is not automatically that aggregate placement.
+
+Retain the actual book inequality
+fee_t+K_t*tailPrice <= unit*delta^(-1),
+where K_t=2^N*C_u,t*norm(stressRead). No positive-unit assumption is
+needed; when unit=0 the nonnegative charged left side must vanish.
+The already chosen scalar R*(1+cap), R=1+sum reserve_t, retains enough
+reserve on the paid observation/guard plateau for value tail <=1/R.
+It does not establish positivity on every centerInterior. The original
+full multiplier, including the Jacobian and packet weight, must meet
+the actual signed-product requirement of exports42/43.
+
+The original integerPacketTransitionCost supplies all transition jets
+needed by packetTransport_chart_jet, including both differentiated
+Jacobian slots. Outside a source's closed physical window its entire
+placed family has a common zero germ; this does not annihilate arbitrary
+leading-minus-continuum error. Within the window the true owner jets
+and their transport fees are still required.
+
+Only older t_(k-j), j>=1, may fund the triangular kth source before t_k
+is selected. NativeTermsIntegrable plus existing spatial rows justifies
+the finite zero-width integral sum. Positive-width sourceInt remains
+an actual condition; the totalized single-integral reader in export43
+does not justify an unintegrable finite-sum interchange.
+
+The center mask remains inside each original moment derivative. A local
+positive square partition sin(pi/6+x),cos(pi/6+x), with normalized even
+Gaussian variances1/2 and1, has summed second coefficient -1/4 at0;
+incorrectly moving both masks outside gives0. Root independently checked
+the derivatives. This rejects that proposed simplification, not the
+paper, whose original formula retains the masks. Constructing the same
+global H_j, its true positive-width Taylor identity and uniform early
+tail prices remains the original producer's task, not a new assumption
+hidden by these consumer reductions.
