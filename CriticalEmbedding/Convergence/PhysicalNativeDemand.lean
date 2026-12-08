@@ -36,9 +36,9 @@ variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
 
 local notation "X" => E n
-local instance : NormedAddCommGroup (ChartForm X) :=
+local instance nativeDemandChartFormNormedAddCommGroup : NormedAddCommGroup (ChartForm X) :=
   inferInstanceAs (NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ))
-local instance : NormedSpace ℝ (ChartForm X) :=
+local instance nativeDemandChartFormNormedSpace : NormedSpace ℝ (ChartForm X) :=
   inferInstanceAs (NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ))
 
 local notation "Y" => E (criticalDim n)

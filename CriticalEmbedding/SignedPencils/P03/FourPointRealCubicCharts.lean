@@ -130,7 +130,10 @@ theorem four_real_row_images_with_cost
       Finset.sum_congr rfl (fun i _ => (hU i (a i)).2.2)
     simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
       nsmul_eq_mul,mul_one] at hd
-    rw [rowTuples_finrank,jointDomain_finrank]
+    have hdim : finrank ℝ (D a) = (∑ i,m i (a i)) + finrank ℝ G :=
+      jointDomain_finrank (fun i => m i (a i)) (finrank ℝ G)
+    change finrank ℝ (D a) + (∑ i, cost i) + 4 = 4*(2*r*r) + finrank ℝ (RowTuples V G r)
+    rw [hdim,rowTuples_finrank (V:=V) (G:=G) (r:=r)]
     omega
   · intro t ht
     choose a z hz he using fun i => hcover i (fun j => t.1 (i,j)) (ht i)
@@ -206,6 +209,50 @@ private theorem fourRealFrozenRowCharts (p e : ℕ)
   choose m O f hU hc using covers
   exact four_real_row_images_with_cost (V := fun i => ↥(V i)) (G := G) (fun i => finrank ℝ (V i)) I A m O f hU hc
 
+private def FourMovedConclusion (t : FourKernelParameter W C u R L P pick a) (H : Prop) : Prop :=
+  ∃ C' : W →ₗ[ℝ] E, Function.Surjective C' ∧ finrank ℝ C'.ker = finrank ℝ C.ker ∧
+    (∀ w, w ∈ C'.ker ↔ ∃ k : C.ker, (k : W) + fourDisplacement W C u R L P pick a t k = w) ∧
+    (∀ i, rightAt W C' (u i) = rightAt W C (u i)) ∧
+    ((∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) → H)
+
+private theorem fourMovedChartWindow (hC : Function.Surjective C) :
+    let Θ := FourKernelParameter W C u R L P pick a
+    ∃ U : Set (RealRowCoordinates Θ),IsOpen U ∧ 0 ∈ U ∧
+      ∀ hit : Θ → Prop,
+        (∀ t : Θ,(∀ i, FourRowFailure W C u R L P pick β mask i (fun j => t.1 (i,j))) → hit t) →
+        ∀ t : Θ,realRowCoordinates Θ t ∈ U → FourMovedConclusion W C u R L P pick a β mask t (hit t) := by
+  classical
+  obtain ⟨U,hU,h₀,hmove⟩ := fourPoint_common_kernel_neighborhood W C u R L P pick a hC
+  refine ⟨U,hU,h₀,?_⟩
+  intro hit covers t ht
+  obtain ⟨C',hC',hd,hgraph,_,hr,hL,_,_⟩ := hmove t ht
+  refine ⟨C',hC',hd,hgraph,fun i => (hr i).1,?_⟩
+  intro hall
+  apply covers t
+  intro i
+  obtain ⟨B,hB⟩ := hL i
+  let b (ν : Fin 2) : rightAt W C' (u i) := ⟨(R i (pick ν) : X),by
+    rw [(hr i).1]
+    exact (R i (pick ν)).property⟩
+  have hbad := intrinsic_failure_implies_real_stressCubicColumn_bad W C' (u i) P β mask B b (hall i)
+  have he : (fun j => ((B j : C'.ker) : W)) =
+      fun j => ((L i j : C.ker) : W) + (t.1 (i,j) : W) := funext hB
+  rw [he] at hbad
+  exact hbad
+
+private theorem assemble_four_chart_window {I T Y : Type*} [TopologicalSpace Y] [Zero Y]
+    (coord : T → Y) (bad : T → Prop) (moved : T → Prop → Prop)
+    (price : (d : I → ℕ) → ((s : I) → Set (Fin (d s) → ℝ)) →
+      ((s : I) → (Fin (d s) → ℝ) → Y) → Prop)
+    (charts : ∃ d O f,price d O f ∧ ∀ t,bad t → ∃ s,coord t ∈ f s '' O s)
+    (window : ∃ U : Set Y,IsOpen U ∧ 0 ∈ U ∧ ∀ hit : T → Prop,
+      (∀ t,bad t → hit t) → ∀ t,coord t ∈ U → moved t (hit t)) :
+    ∃ U d O f,IsOpen U ∧ 0 ∈ U ∧ price d O f ∧
+      ∀ t,coord t ∈ U → moved t (∃ s,coord t ∈ f s '' O s) := by
+  obtain ⟨d,O,f,cost,cover⟩ := charts
+  obtain ⟨U,opened,zero,move⟩ := window
+  exact ⟨U,d,O,f,opened,zero,cost,move _ cover⟩
+
 /-- Finite real smooth images for simultaneous intrinsic all-pairs
 failure on the single moving kernel. The new measurement, its left
 frames, and its four unchanged right spaces all come from this same
@@ -230,26 +277,15 @@ theorem fourPoint_real_cubic_bad_charts (hC : Function.Surjective C) (p e : ℕ)
           (∀ i, rightAt W C' (u i) = rightAt W C (u i)) ∧
           ((∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) →
             ∃ s, realRowCoordinates Θ t ∈ f s '' O s) := by
-  classical
-  obtain ⟨d,O,f,hO,hc⟩ := fourRealFrozenRowCharts W C u R L P pick a β mask p e
-    hschur hgeneral hbudget herase
-  obtain ⟨U,hU,h₀,hmove⟩ := fourPoint_common_kernel_neighborhood W C u R L P pick a hC
-  refine ⟨U,d,O,f,hU,h₀,hO,?_⟩
-  intro t ht
-  obtain ⟨C',hC',hd,hgraph,_,hr,hL,_,_⟩ := hmove t ht
-  refine ⟨C',hC',hd,hgraph,fun i => (hr i).1,?_⟩
-  intro hall
-  apply hc t
-  intro i
-  obtain ⟨B,hB⟩ := hL i
-  let b (ν : Fin 2) : rightAt W C' (u i) := ⟨(R i (pick ν) : X),by
-    rw [(hr i).1]
-    exact (R i (pick ν)).property⟩
-  have hbad := intrinsic_failure_implies_real_stressCubicColumn_bad W C' (u i) P β mask B b (hall i)
-  have he : (fun j => ((B j : C'.ker) : W)) =
-      fun j => ((L i j : C.ker) : W) + (t.1 (i,j) : W) := funext hB
-  rw [he] at hbad
-  exact hbad
+  exact assemble_four_chart_window (I := FourRealCubicPivots W C u R P pick β mask)
+    (realRowCoordinates (FourKernelParameter W C u R L P pick a))
+    (fun t => ∀ i,FourRowFailure W C u R L P pick β mask i (fun j => t.1 (i,j)))
+    (FourMovedConclusion W C u R L P pick a β mask)
+    (fun d O f => ∀ s,IsOpen (O s) ∧ ContDiffOn ℝ ∞ (f s) (O s) ∧
+      d s + (∑ i, finrank ℝ (fourFrozenRows W C u R P pick i)) + 4 =
+        4*(2*r*r) + finrank ℝ (FourKernelParameter W C u R L P pick a))
+    (fourRealFrozenRowCharts W C u R L P pick a β mask p e hschur hgeneral hbudget herase)
+    (fourMovedChartWindow W C u R L P pick a β mask hC)
 
 /-- The exact row-source dimension equation implies the four-point cost
 against the full joint parameter. This inequality uses natural addition,

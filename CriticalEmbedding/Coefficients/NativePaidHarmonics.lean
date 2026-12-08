@@ -44,7 +44,10 @@ theorem continuous_publicAngle (axis : R ⊕ (R ⊕ U) ≃ Fin (n/20)) (elem : F
     (a : Fin 2) (l : Fin (count n)) (i : Fin 2) : Continuous (publicAngle axis elem a l i) := by
   unfold publicAngle
   simp only [integerRowCharacter_apply]
-  exact continuous_finsetSum _ fun j _ => (continuous_apply (axis (masterAxis a j))).const_smul _
+  change Continuous (fun θ : Fin (n/20) → AddCircle (2*Real.pi) =>
+    ∑ j, elem a (.inr (l,i),j) • θ (axis (masterAxis a j)))
+  exact continuous_finsetSum _ fun j _ =>
+    (continuous_zsmul (elem a (.inr (l,i),j))).comp (continuous_apply (axis (masterAxis a j)))
 
 def masterSlowMap {pos : 0<n} (axis : R ⊕ (R ⊕ U) ≃ Fin (n/20))
     (raw : Original n I₀ R U ⊕ Supplies pos → M → ℝ) (x : M) (j : Fin (n/20)) : ℝ :=

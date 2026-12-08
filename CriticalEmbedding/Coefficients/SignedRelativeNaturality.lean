@@ -95,7 +95,9 @@ theorem original_natural (a : V⊆U) (b : V'⊆U') (u : U⊆U') (v : V⊆V')
         quotientProjection τ U' V' := by rw [original_projection]
     _ = (supportedIso τ U iU).hom ≫ quotientProjection τ U V ≫ quotientArrow τ u v := by
       rw [← Category.assoc,supportedIso_natural,Category.assoc,quotient_natural]
-    _ = _ := by rw [← Category.assoc,original_projection]; rfl
+    _ = _ := by
+      simpa only [Category.assoc] using
+        congrArg (fun h => h ≫ quotientArrow τ u v) (original_projection τ a iV iU).symm
 
 def originalHomologyIso (a : V⊆U) (iV : Invariant τ V) (iU : Invariant τ U) (k : ℕ) :
     (originalRelative τ a iV iU).homology k ≅ (quotientComplex τ U V).homology k :=
@@ -116,10 +118,13 @@ theorem originalClass_natural (a : V⊆U) (b : V'⊆U') (u : U⊆U') (v : V⊆V'
     homologyMap (originalArrow τ a b u v iV iU iV' iU') k ≫
       (originalClassIso τ b iV' iU' k).hom=
     (originalClassIso τ a iV iU k).hom ≫ ModuleCat.ofHom (classMove τ u v k) := by
-  change homologyMap _ k ≫ (originalHomologyIso τ b iV' iU' k).hom ≫
-      (nativeClassIso τ U' V' k).hom=
-    (originalHomologyIso τ a iV iU k).hom ≫ (nativeClassIso τ U V k).hom ≫ _
-  rw [← Category.assoc,originalHomology_natural,Category.assoc,nativeClass_natural]
+  have expand {D E : Set X} (h : E⊆D) (hE : Invariant τ E) (hD : Invariant τ D) :
+      (originalClassIso τ h hE hD k).hom =
+        (originalHomologyIso τ h hE hD k).hom ≫ (nativeClassIso τ D E k).hom := rfl
+  simp only [expand,Category.assoc]
+  rw [← Category.assoc (homologyMap (originalArrow τ a b u v iV iU iV' iU') k)
+      (originalHomologyIso τ b iV' iU' k).hom _,originalHomology_natural,
+    Category.assoc,nativeClass_natural]
 
 theorem invariant_inter (iU : Invariant τ U) (iV : Invariant τ V) : Invariant τ (U∩V) :=
   fun x => and_congr (iU x) (iV x)

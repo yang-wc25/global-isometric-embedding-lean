@@ -245,6 +245,50 @@ private theorem pair_guard_ball {A B : Type*} [PseudoMetricSpace A] [PseudoMetri
   obtain ⟨ε,pos,inside⟩ := product_guard_ball a b {z | P 0 z ∧ P 1 z} ((h 0).and (h 1))
   exact ⟨ε,pos,fun _ hz => inside hz⟩
 
+private theorem two_endpoint_phase_ball {J : Type*} [PseudoMetricSpace J]
+    (o : J) (q : ℚ) (η : ℝ) (F : Fin 2 → Set ℝ → J → Prop)
+    (holds : ∀ i, ∀ᶠ z in 𝓝 o,F i (endpointRatioRegion i q η) z) :
+    ∃ ε>0,∀ z∈Metric.ball o ε,
+      F 0 (Iio (quadraticSurd q-η)) z ∧ F 1 (Ioi (quadraticSurd q+η)) z := by
+  have h₀ : ∀ᶠ z in 𝓝 o,F 0 (Iio (quadraticSurd q-η)) z := by
+    simpa only [endpointRatioRegion,if_pos rfl] using holds 0
+  have h₁ : ∀ᶠ z in 𝓝 o,F 1 (Ioi (quadraticSurd q+η)) z := by
+    simpa only [endpointRatioRegion,if_neg (show (1:Fin 2) ≠ 0 by decide)] using holds 1
+  obtain ⟨ε,pos,sub⟩ := Metric.mem_nhds_iff.mp (h₀.and h₁)
+  exact ⟨ε,pos,fun _ hz => sub hz⟩
+
+private theorem single_endpoint_phase_germ
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S,q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
+    (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (onto : Function.Surjective C)
+    (u : StrongDual ℝ V) (D : P →L[ℝ] StrongDual ℝ V)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C u)).comp
+      ((mixedStressRieszPencil j C).comp D)))
+    (h₂ : finrank ℝ (mixedStressPencil j C u).ker = 2)
+    (b : Fin 2 → (mixedStressRieszPencil j C u).ker)
+    (a : Fin 2 → (mixedStressRieszPencil j C u).rangeᗮ) (σ : C.ker) (s : ℝ)
+    (hs : 0 < s * mixedStressPencil j C u u σ) (i : Fin 2) (q : ℚ) (η : ℝ)
+    (initial :
+      let tab := fun ν => fullShapeJetTable j metric e (C,dC) u (b ν) (fun h => ((a h : C.ker) : S))
+      let U := openedRightTable fun ν => (tab ν).1
+      let F := openedRightTable fun ν => (tab ν).2
+      let T := phaseRowGram U F
+      let R := spectralRatio (T 0 1).im T.det.re
+      phaseCompatibilityMatrix U F 0 1 = 0 ∧ (T 0 1).im ≠ 0 ∧ T.PosDef ∧
+        (if i=0 then R+η<quadraticSurd q else quadraticSurd q+η<R)) :
+    ∀ᶠ z in 𝓝 (C,dC),OrdinaryShapePhaseIn j metric e z u D
+      (rankQKernelGraph C z.1 σ) s (endpointRatioRegion i q η) := by
+  let tab := fun ν => fullShapeJetTable j metric e (C,dC) u (b ν) (fun h => ((a h : C.ker) : S))
+  let U := openedRightTable fun ν => (tab ν).1
+  let F := openedRightTable fun ν => (tab ν).2
+  let T := phaseRowGram U F
+  let R := spectralRatio (T 0 1).im T.det.re
+  have hR : R ∈ endpointRatioRegion i q η :=
+    mem_endpointRatioRegion i q η R initial.2.2.2
+  exact eventually_ordinary_shape_phase_in j metric hm e C dC onto u D hn h₂ b a σ s hs
+    (endpointRatioRegion i q η) (endpointRatioRegion_open i q η)
+    ⟨initial.1,initial.2.1,initial.2.2.1,hR⟩
+
 /-- Intersect the two actual endpoint germs in the *same full jet space*.
 The nominated target and its two strict margins stay fixed. Each endpoint
 is an actual signed ordinary mark with its continued phase and spectrum. -/
@@ -271,18 +315,11 @@ theorem eventually_full_shape_spectral_endpoints (j : S ≃ₗ[ℝ] SymmetricSqu
       let τ := rankQKernelGraph C₀ z.1 σ
       OrdinaryShapePhaseIn j metric e z (u 0) (D 0) τ s (Set.Iio (quadraticSurd q - η)) ∧
       OrdinaryShapePhaseIn j metric e z (u 1) (D 1) τ s (Set.Ioi (quadraticSurd q + η)) := by
-  let pred (i : Fin 2) (z : (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)) : Prop :=
-    OrdinaryShapePhaseIn j metric e z (u i) (D i) (rankQKernelGraph C₀ z.1 σ) s (endpointRatioRegion i q η)
-  have holds (i : Fin 2) : ∀ᶠ z in 𝓝 (C₀,d₀),pred i z := by
-    apply eventually_ordinary_shape_phase_in j metric hm e C₀ d₀ hC (u i) (D i) (hn i) (h₂ i)
-      (b i) (a i) σ s (hs i) (endpointRatioRegion i q η) (endpointRatioRegion_open i q η)
-    obtain ⟨base,im,pos,margin⟩ := hphase i
-    exact ⟨base,im,pos,mem_endpointRatioRegion i q η _ margin⟩
-  obtain ⟨ε,pos,inside⟩ := pair_guard_ball C₀ d₀ pred holds
-  refine ⟨ε,pos,?_⟩
-  intro z hz
-  have h := inside z hz
-  simpa only [pred,endpointRatioRegion,if_pos rfl,if_neg (show (1:Fin 2)≠0 by decide)] using h
+  exact two_endpoint_phase_ball (C₀,d₀) q η
+    (fun i G z => OrdinaryShapePhaseIn j metric e z (u i) (D i)
+      (rankQKernelGraph C₀ z.1 σ) s G)
+    (fun i => single_endpoint_phase_germ j metric hm e C₀ d₀ hC (u i) (D i)
+      (hn i) (h₂ i) (b i) (a i) σ s (hs i) i q η (hphase i))
 
 end CriticalEmbedding.SignedPencils.P04
 

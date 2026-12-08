@@ -33,7 +33,9 @@ local instance (priority := 2100) terminalEntryFormSeminorm {X : Type*} [NormedA
     [NormedSpace ℝ X] : SeminormedAddCommGroup (ChartForm X) :=
   inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
 
-variable {n d : ℕ} {M ι L : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+universe uTerminalM
+
+variable {n d : ℕ} {M : Type uTerminalM} {ι L : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ, E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -71,7 +73,7 @@ theorem installationRatioShare_physical {a rFinal rStage η : ℝ} (hr : rStage 
 /-- With an empty family, the strength and cutoff are still positive. -/
 theorem exists_common_terminal_strength [Fintype L] (K τ : L → ℝ)
     (hK : ∀ i, 0 ≤ K i) (hτ : ∀ i, 0 < τ i) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ i, K i / C^2 ≤ τ i/2 := by
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ i, K i / C ^ 2 ≤ τ i/2 := by
   classical
   let p := fun i ↦ 2*K i/τ i
   have hp : ∀ i, 0 ≤ p i := fun i ↦ div_nonneg (mul_nonneg (by norm_num) (hK i)) (hτ i).le
@@ -81,12 +83,12 @@ theorem exists_common_terminal_strength [Fintype L] (K τ : L → ℝ)
   refine ⟨C,hC,?_⟩
   intro i
   have hi : p i ≤ ∑ j, p j := Finset.single_le_sum (fun j _ ↦ hp j) (Finset.mem_univ i)
-  have hC2 : C ≤ C^2 := by nlinarith [mul_nonneg hpos.le (sub_nonneg.mpr hC)]
+  have hC2 : C ≤ C ^ 2 := by nlinarith [mul_nonneg hpos.le (sub_nonneg.mpr hC)]
   have sumC : (∑ j, p j) ≤ C := by dsimp [C]; linarith
-  have bound : 2*K i / τ i ≤ C^2 := hi.trans (sumC.trans hC2)
+  have bound : 2*K i / τ i ≤ C ^ 2 := hi.trans (sumC.trans hC2)
   have prod := (div_le_iff₀ (hτ i)).mp bound
   apply (div_le_iff₀ (sq_pos_of_pos hpos)).mpr
-  linarith [show C^2 * τ i = τ i * C^2 by ring]
+  linarith [show C ^ 2 * τ i = τ i * C ^ 2 by ring]
 
 /-- After pricing each actual history class, one smallness scale pays its
 three elementary errors at every leaf and every receiving chart. -/
@@ -147,7 +149,7 @@ structure TerminalStageReading (w : Window Reg Label Donor Copy n d (criticalDim
 theorem TerminalStageReading.tensor {w : Window Reg Label Donor Copy n d (criticalDim n)}
     {debit : X → X → X → ℝ} {F : ℕ → M → Y} {H : ℕ → Debit} {slope : ℕ → ℝ}
     {i : ℕ} {e : OpenPartialHomeomorph M X}
-    (realized : TerminalStageReading w debit F H slope i e) (reads : w.ReadsDebit debit) :
+    (realized : TerminalStageReading w debit F H slope i e) (reads : Window.ReadsDebit.{_,_,_,_,uTerminalM} w debit) :
     EqOn (nativeInstallationStage F H slope i e w.center w.scale) w.residual w.domain := by
   obtain ⟨off,hoff⟩ := realized.newPosition
   have same := reads M F H slope i realized.strength realized.smoothOld realized.smoothNew e
@@ -169,7 +171,7 @@ theorem nativeInstallationStage_recenter (F : ℕ → M → Y) (H : ℕ → Debi
   unfold nativeInstallationStage
   simp only [Function.comp_apply, terminalObservation, smul_add, smul_smul,
     mul_inv_cancel₀ scale.property.ne',one_smul,
-    show (scale : ℝ)*((s : ℝ)/(scale : ℝ)) = (s : ℝ) by field_simp]
+    show (scale : ℝ)*((s : ℝ)/(scale : ℝ)) = (s : ℝ) by field_simp [scale.property.ne'] <;> ring]
   congr 1
   abel
 
@@ -178,7 +180,7 @@ receiving radius contracts, the exact factor is (s/scale)^k. -/
 theorem TerminalStageReading.jet {w : Window Reg Label Donor Copy n d (criticalDim n)}
     {debit : X → X → X → ℝ} {F : ℕ → M → Y} {H : ℕ → Debit} {slope : ℕ → ℝ}
     {i J : ℕ} {e : OpenPartialHomeomorph M X} {B : ℝ}
-    (realized : TerminalStageReading w debit F H slope i e) (reads : w.ReadsDebit debit)
+    (realized : TerminalStageReading w debit F H slope i e) (reads : Window.ReadsDebit.{_,_,_,_,uTerminalM} w debit)
     (hO : IsOpen w.domain) (hS : w.observations ⊆ w.domain)
     (row : JetBudget J nativeScale w.domain w.observations w.residual B)
     (c : X) (s : {r : ℝ // 0 < r}) (y : X) (seen : terminalObservation w.center w.scale c s y ∈ w.observations)
@@ -199,8 +201,16 @@ theorem TerminalStageReading.jet {w : Window Reg Label Donor Copy n d (criticalD
   rw [nativeInstallationStage_recenter F H slope i e w.center c w.scale s]
   change ‖iteratedFDeriv ℝ k (fun p ↦ nativeInstallationStage F H slope i e w.center w.scale
     ((w.scale : ℝ)⁻¹ • (c-w.center)+r • p)) y‖ ≤ r^k*B
-  rw [pull,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hr.le _)]
-  exact mul_le_mul_of_nonneg_left atZ (pow_nonneg hr.le _)
+  letI : IsBoundedSMul ℝ (X →L[ℝ] ℝ) :=
+    .of_norm_smul_le (fun c f ↦ ContinuousLinearMap.opNorm_smul_le c f)
+  letI : IsBoundedSMul ℝ (ChartForm X) :=
+    .of_norm_smul_le (fun c (f : X →L[ℝ] X →L[ℝ] ℝ) ↦
+      ContinuousLinearMap.opNorm_smul_le c f)
+  rw [pull]
+  have bound := ContinuousMultilinearMap.opNorm_smul_le (r ^ k)
+    (iteratedFDeriv ℝ k (nativeInstallationStage F H slope i e w.center w.scale) z)
+  rw [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg hr.le k)] at bound
+  exact bound.trans (mul_le_mul_of_nonneg_left atZ (pow_nonneg hr.le k))
 
 /-- The general masked terminal estimator also yields prices in this order.
 Its reading uses the actual squared stage slope multiplying its material
@@ -214,7 +224,7 @@ theorem exists_masked_terminal_entry_prices (J : ℕ) (φ : Label → X → ℝ)
     ∃ K₀ : ℝ, 0 < K₀ ∧ ∀ C ≥ (1 : ℝ), ∀ h : HistoryPrices, ∃ KC : ℝ, 0 < KC ∧
       ∀ w : Window Reg Label Donor Copy n d (criticalDim n), w.C = C →
         w.main.phase = φ → w.main.eventPhase = ψ → w.Valid J K Ω initial → h.Covers w →
-        JetBudget J nativeScale w.domain w.observations w.residual (K₀/C^2 + KC*(w.eOld+w.t+w.μ)) ∧
+        JetBudget J nativeScale w.domain w.observations w.residual (K₀/C ^ 2 + KC*(w.eOld+w.t+w.μ)) ∧
           w.ReadsStage := by
   classical
   obtain ⟨Λ,hΛ,Hτ,hτ,Hpos,hpos,price,hprice,estimate⟩ := exists_terminal_metric_budget
@@ -230,7 +240,7 @@ theorem exists_masked_terminal_entry_prices (J : ℕ) (φ : Label → X → ℝ)
   obtain ⟨_,_,_,_,byHistory,read⟩ := estimate w phase events valid
   have prev := byHistory h covered
   change JetBudget J nativeScale w.domain w.observations w.residual
-    (lead/w.C^2 + h.constant J d Λ Hτ Hpos cap w.C*(w.eOld+w.t+w.μ)) at prev
+    (lead/w.C ^ 2 + h.constant J d Λ Hτ Hpos cap w.C*(w.eOld+w.t+w.μ)) at prev
   rw [fixed] at prev
   refine ⟨JetBudget.le prev (add_le_add ?_ ?_),read⟩
   · exact div_le_div_of_nonneg_right (by linarith) (sq_nonneg C)
@@ -248,7 +258,8 @@ variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
 /-- Material phase data used before choosing any held strength. -/
 structure FourPartEntryMaterial (T : TerminalFourierData Reg Res Mode X W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site X) where
-  compact openSet : Set X
+  compact : Set X
+  openSet : Set X
   initial : MainPacket.Event (Label data) (criticalDim n) → ℝ
   separated : T.RowSeparation data
   isCompact : IsCompact compact
@@ -264,10 +275,12 @@ structure FourPartEntryWindow {T : TerminalFourierData Reg Res Mode X W}
     {data : SlowDebit.FourPartData Ord Res Ax Mode Site X} (S : FourPartEntryMaterial T data)
     (J : ℕ) (C : ℝ) (history : HistoryPrices)
     (w : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n)) (a : ℝ) where
-  cosine sine : Res → (x : X) → Fin 2 → W x
+  cosine : Res → (x : X) → Fin 2 → W x
+  sine : Res → (x : X) → Fin 2 → W x
   frame : (x : X) → W x →ₗᵢ[ℝ] Y
   axis : Ax → X → Y
-  size receivingPhase : Ax → X → ℝ
+  size : Ax → X → ℝ
+  receivingPhase : Ax → X → ℝ
   energy : T.PreservesEnergy cosine sine
   actual : w.main = packet {T with cosAccel := cosine, sinAccel := sine} data frame axis
   receivingSize : w.receiverSize = receivingScale data axis size
@@ -287,7 +300,7 @@ theorem FourPartEntryMaterial.prices {T : TerminalFourierData Reg Res Mode X W}
     ∃ K₀ : ℝ, 0 < K₀ ∧ ∀ C ≥ (1 : ℝ), ∀ history : HistoryPrices, ∃ K_C : ℝ, 0 < K_C ∧
       ∀ (w : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n)) (a : ℝ),
       FourPartEntryWindow S J C history w a →
-      JetBudget J nativeScale w.domain w.observations w.residual (K₀/C^2 + K_C*(w.eOld+w.t+w.μ)) ∧
+      JetBudget J nativeScale w.domain w.observations w.residual (K₀/C ^ 2 + K_C*(w.eOld+w.t+w.μ)) ∧
       w.ReadsDebit (terminalDebit T data a) := by
   obtain ⟨K₀,hK,price⟩ := exists_four_part_terminal_metric_budget (κ := Donor) (G := Copy)
     J T data S.separated S.initial S.compact S.openSet S.isCompact S.isOpen S.included
@@ -337,7 +350,7 @@ theorem exists_fourPart_terminal_entry_plan [Fintype L]
   intro a ha hcap l w geo he ht F H slope i e actual c s hs y hy k hk
   have hμ : w.μ ≤ δ := by rw [geo.amplitude]; exact slopeCap a ha.le hcap l
   have rest := small l w.eOld w.t w.μ he ht hμ
-  have cost : K₀ l/C^2 + KC l*(w.eOld+w.t+w.μ) ≤ τ l := by linarith [held l]
+  have cost : K₀ l/C ^ 2 + KC l*(w.eOld+w.t+w.μ) ≤ τ l := by linarith [held l]
   obtain ⟨row,reads⟩ := read l w a geo
   have priced := actual.jet reads geo.valid.openDomain geo.valid.observed (JetBudget.le row cost) c s y hy k hk
   have ratio : (s : ℝ)/(w.scale : ℝ) ≤ 1 := (div_le_iff₀ w.scale.property).mpr (by simpa using hs)
@@ -537,11 +550,18 @@ theorem exists_physicalTerminalEntry (A : BufferedScalarAtlas ι n M) (blocks : 
     have hy : ContDiffAt ℝ k ((1/2 : ℝ) • self - B) z := ((reg Z Z hZ hZ).const_smul _).sub hB
     rw [nativeInstallationStage_pairing g F D slope i Z (step i hi) (smoothF i hi.le) hZ (A.chart j) (c j) s]
     change ‖iteratedFDeriv ℝ k (((slope i)^2)⁻¹ • (cross + ((1/2 : ℝ) • self - B))) z‖ ≤ _
-    rw [iteratedFDeriv_const_smul_apply (hx.add hy),iteratedFDeriv_add_apply hx hy,norm_smul,
-      Real.norm_eq_abs,abs_of_nonneg (inv_nonneg.mpr (sq_nonneg _))]
+    letI : IsBoundedSMul ℝ (X →L[ℝ] ℝ) :=
+      .of_norm_smul_le (fun c f ↦ ContinuousLinearMap.opNorm_smul_le c f)
+    letI : IsBoundedSMul ℝ (ChartForm X) :=
+      .of_norm_smul_le (fun c (f : X →L[ℝ] X →L[ℝ] ℝ) ↦
+        ContinuousLinearMap.opNorm_smul_le c f)
+    rw [iteratedFDeriv_const_smul_apply (hx.add hy),iteratedFDeriv_add_apply hx hy]
+    have bound := ContinuousMultilinearMap.opNorm_smul_le (((slope i)^2)⁻¹)
+      (iteratedFDeriv ℝ k cross z + iteratedFDeriv ℝ k ((1/2 : ℝ) • self - B) z)
+    rw [Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (sq_nonneg (slope i)))] at bound
     obtain ⟨gram,debit⟩ := earlier k hk
-    apply (mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add gram debit))
-      (inv_nonneg.mpr (sq_nonneg _))).trans_eq
+    apply bound.trans ((mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add gram debit))
+      (inv_nonneg.mpr (sq_nonneg _))).trans_eq ?_)
     unfold initialStageTolerance
     field_simp [(slopes i hi).ne',show (m : ℝ)+1 ≠ 0 by positivity] <;> ring
 

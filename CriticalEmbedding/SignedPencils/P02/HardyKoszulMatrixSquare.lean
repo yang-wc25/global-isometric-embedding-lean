@@ -35,7 +35,8 @@ theorem rectangularHilbertMap_compact (A : J → I → (H →L[ℂ] H))
   intro j _
   apply Submodule.sum_mem
   intro i _
-  exact ((h j i).comp_clm _).clm_comp _
+  exact ((h j i).comp_clm (PiLp.proj (𝕜 := ℂ) 2 (fun _ : I => H) i)).clm_comp
+    (hilbertCopyInsert (H := H) j)
 
 def finiteCopiesTranspose : HilbertCopies (HilbertCopies H J) I →L[ℂ] HilbertCopies (HilbertCopies H I) J :=
   (PiLp.continuousLinearEquiv 2 ℂ (fun _ : J => HilbertCopies H I)).symm.toContinuousLinearMap.comp
@@ -71,34 +72,55 @@ def hardyKoszulVectorFaceMap (hm : 0 < m) (t : J → KoszulFaces (Fin m)) (s : I
 
 theorem hardyKoszulVectorFaceMap_transpose (hm : 0 < m) (t : J → KoszulFaces (Fin m))
     (s : I → KoszulFaces (Fin m)) (x : HilbertCopies (HardyVectorSpace m V) I) :
-    finiteCopiesTranspose (hardyKoszulVectorFaceMap hm t s x) =
+    finiteCopiesTranspose (hardyKoszulVectorFaceMap (V := V) hm t s x) =
       copiesOperator (hardyKoszulFaceMap hm t s) (finiteCopiesTranspose x) := by
+  let K : J → I → (sphereHardySpace m →L[ℂ] sphereHardySpace m) :=
+    fun j i => hardyPhysicalKoszulEntry hm (t j) (s i)
+  let B : J → I → (HardyVectorSpace m V →L[ℂ] HardyVectorSpace m V) :=
+    fun j i => copiesOperator (ι := V) (K j i)
   apply (WithLp.ext_iff 2).mpr
   funext v
   apply (WithLp.ext_iff 2).mpr
   funext j
-  change (PiLp.proj 2 _ v) (rectangularHilbertMap _ x j) = rectangularHilbertMap _ (finiteCopiesTranspose x v) j
-  simp only [rectangularHilbertMap_apply,map_sum] <;> rfl
+  let ev := PiLp.proj (𝕜 := ℂ) 2 (fun _ : V => sphereHardySpace m) v
+  change ev (rectangularHilbertMap B x j) =
+    rectangularHilbertMap K (finiteCopiesTranspose x v) j
+  calc
+    _ = ev (∑ i, B j i (x i)) :=
+      congrArg ev (rectangularHilbertMap_apply B x j)
+    _ = ∑ i, K j i (finiteCopiesTranspose x v i) := by
+      rw [map_sum]
+      rfl
+    _ = _ := (rectangularHilbertMap_apply K (finiteCopiesTranspose x v) j).symm
 
 private theorem toeplitz_compactCommutes_copiedEntry (hm : 0 < m)
     (t s : KoszulFaces (Fin m)) (A : Matrix V V C(HardySphere m,ℂ)) :
-    CompactCommutes (sphereMatrixToeplitz A) (copiesOperator (hardyPhysicalKoszulEntry hm t s)) := by
+    CompactCommutes (sphereMatrixToeplitz A) (copiesOperator (ι := V) (hardyPhysicalKoszulEntry hm t s)) := by
   let E := hardyPhysicalKoszulEntry hm t s
   let T := sphereToeplitz m
+  let B : Matrix V V (sphereHardySpace m →L[ℂ] sphereHardySpace m) :=
+    fun v w => sphereToeplitzMap m (A v w)
   let C : Matrix V V (sphereHardySpace m →L[ℂ] sphereHardySpace m) :=
     fun v w => T (A v w) * E - E * T (A v w)
   have hc := matrixAmplification_compact C (fun v w => hardyPhysicalKoszulEntry_compactCommutes hm t s (A v w))
-  have he : sphereMatrixToeplitz A * copiesOperator E - copiesOperator E * sphereMatrixToeplitz A =
-      matrixAmplification C := by
+  have he : sphereMatrixToeplitz A * copiesOperator (ι := V) E -
+      copiesOperator (ι := V) E * sphereMatrixToeplitz A = matrixAmplification C := by
     ext x : 1
     apply (WithLp.ext_iff 2).mpr
     funext v
-    change matrixAmplification _ (copiesOperator E x) v - E (matrixAmplification _ x v) =
-      matrixAmplification C x v
-    simp only [matrixAmplification_apply,copiesOperator_apply,map_sum,C,ContinuousLinearMap.sub_apply,
-      ContinuousLinearMap.mul_apply,Finset.sum_sub_distrib] <;> rfl
-  change IsCompactOperator (sphereMatrixToeplitz A * copiesOperator E - copiesOperator E * sphereMatrixToeplitz A)
-  rw [he]
+    change matrixAmplification B (copiesOperator (ι := V) E x) v -
+      E (matrixAmplification B x v) = matrixAmplification C x v
+    calc
+      _ = (∑ w, B v w ((copiesOperator (ι := V) E x) w)) -
+          E (∑ w, B v w (x w)) :=
+        congrArg₂ (fun p q : sphereHardySpace m => p - E q)
+          (matrixAmplification_apply B (copiesOperator (ι := V) E x) v)
+          (matrixAmplification_apply B x v)
+      _ = ∑ w, C v w (x w) := by
+        rw [map_sum, ← Finset.sum_sub_distrib]
+        rfl
+      _ = _ := (matrixAmplification_apply C x v).symm
+  rw [CompactCommutes, he]
   exact hc
 
 /-- The compact difference of the two actual compositions, for an arbitrary
@@ -106,22 +128,37 @@ continuous matrix symbol, with independent even and odd face indices. -/
 theorem hardyKoszulMatrix_compactSquare (hm : 0 < m) (t : J → KoszulFaces (Fin m))
     (s : I → KoszulFaces (Fin m)) (A : Matrix V V C(HardySphere m,ℂ)) :
     IsCompactOperator
-      ((copiesOperator (ι := J) (sphereMatrixToeplitz A)).comp (hardyKoszulVectorFaceMap hm t s) -
-       (hardyKoszulVectorFaceMap hm t s).comp (copiesOperator (ι := I) (sphereMatrixToeplitz A))) := by
-  let T := sphereMatrixToeplitz A
-  let E (j : J) (i : I) := copiesOperator (ι := V) (hardyPhysicalKoszulEntry hm (t j) (s i))
-  let C (j : J) (i : I) := T * E j i - E j i * T
+      (((copiesOperator (E := HardyVectorSpace m V) (F := HardyVectorSpace m V)
+          (ι := J) (sphereMatrixToeplitz (m := m) (ι := V) A)).comp
+            (hardyKoszulVectorFaceMap (V := V) hm t s) -
+        (hardyKoszulVectorFaceMap (V := V) hm t s).comp
+          (copiesOperator (E := HardyVectorSpace m V) (F := HardyVectorSpace m V)
+            (ι := I) (sphereMatrixToeplitz (m := m) (ι := V) A))) :
+        HilbertCopies (HardyVectorSpace m V) I →L[ℂ] HilbertCopies (HardyVectorSpace m V) J) := by
+  let T : HardyVectorSpace m V →L[ℂ] HardyVectorSpace m V := sphereMatrixToeplitz A
+  let E (j : J) (i : I) : HardyVectorSpace m V →L[ℂ] HardyVectorSpace m V :=
+    copiesOperator (ι := V) (hardyPhysicalKoszulEntry hm (t j) (s i))
+  let C (j : J) (i : I) : HardyVectorSpace m V →L[ℂ] HardyVectorSpace m V :=
+    T * E j i - E j i * T
   have hc := rectangularHilbertMap_compact C
     (fun j i => toeplitz_compactCommutes_copiedEntry hm (t j) (s i) A)
-  have he : (copiesOperator (ι := J) T).comp (hardyKoszulVectorFaceMap hm t s) -
-      (hardyKoszulVectorFaceMap hm t s).comp (copiesOperator (ι := I) T) = rectangularHilbertMap C := by
+  have he : (copiesOperator (ι := J) T).comp (hardyKoszulVectorFaceMap (V := V) hm t s) -
+      (hardyKoszulVectorFaceMap (V := V) hm t s).comp (copiesOperator (ι := I) T) =
+      rectangularHilbertMap C := by
     ext x : 1
     apply (WithLp.ext_iff 2).mpr
     funext j
-    change T (rectangularHilbertMap E x j) - rectangularHilbertMap E (copiesOperator T x) j =
-      rectangularHilbertMap C x j
-    simp only [rectangularHilbertMap_apply,map_sum,C,ContinuousLinearMap.sub_apply,
-      ContinuousLinearMap.mul_apply,Finset.sum_sub_distrib,copiesOperator_apply]
+    change T (rectangularHilbertMap E x j) -
+      rectangularHilbertMap E (copiesOperator (ι := I) T x) j = rectangularHilbertMap C x j
+    calc
+      _ = T (∑ i, E j i (x i)) - ∑ i, E j i (T (x i)) :=
+        congrArg₂ (fun p q : HardyVectorSpace m V => T p - q)
+          (rectangularHilbertMap_apply E x j)
+          (rectangularHilbertMap_apply E (copiesOperator (ι := I) T x) j)
+      _ = ∑ i, C j i (x i) := by
+        rw [map_sum, ← Finset.sum_sub_distrib]
+        rfl
+      _ = _ := (rectangularHilbertMap_apply C x j).symm
   exact he.symm ▸ hc
 
 end Square

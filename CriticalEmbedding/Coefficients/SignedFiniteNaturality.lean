@@ -109,7 +109,7 @@ theorem descend_actual (k : ℕ) :
   exact (finite_original_square τ υ f equiv U V r sends F k).symm
 
 include oU coverU in
-theorem hom_ext (k : ℕ) {Z : IntMod} (g h : (SignedChainComplex.complex τ).homology k ⟶ Z)
+theorem hom_ext (k : ℕ) {Z : SignedSubspaceChains.IntMod} (g h : (SignedChainComplex.complex τ).homology k ⟶ Z)
     (same : ∀ F : Finset J,includeClass τ U F k ≫ g=includeClass τ U F k ≫ h) : g=h := by
   apply ModuleCat.hom_ext
   apply LinearMap.ext
@@ -118,7 +118,7 @@ theorem hom_ext (k : ℕ) {Z : IntMod} (g h : (SignedChainComplex.complex τ).ho
   exact congrArg (fun q : FiniteGroup τ U F k ⟶ Z => q a) (same F)
 
 variable (oV : ∀ i,IsOpen (V i)) (coverV : ∀ y : Y,∃ i,y∈V i)
-  (k : ℕ) (Z W : IntMod)
+  (k : ℕ) (Z W : SignedSubspaceChains.IntMod)
   (a : (F : Finset J) → FiniteGroup τ U F k ⟶ Z)
   (b : (G : Finset I) → FiniteGroup υ V G k ⟶ W)
   (aCompatible : ∀ (F G : Finset J) (h : F⊆G),transition τ U h k ≫ a G=a F)

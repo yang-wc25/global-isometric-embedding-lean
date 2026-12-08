@@ -91,7 +91,8 @@ def sequenceMap : sequence U V A ⟶ sequence P Q B where
     obtain ⟨c,rfl⟩ := (dropped (U∩V) A k).mkQ_surjective q
     apply Prod.ext
     · rfl
-    · change patchMap f V Q hV A B hA k (-((dropped V A k).mkQ (subIncl inter_subset_right k c)))=
+    · symm
+      change patchMap f V Q hV A B hA k (-((dropped V A k).mkQ (subIncl inter_subset_right k c)))=
         -((dropped Q B k).mkQ (subIncl inter_subset_right k
           (supportMap f (U∩V) (P∩Q) (fun _ hx => ⟨hU hx.1,hV hx.2⟩) k c)))
       rw [map_neg]
@@ -105,6 +106,7 @@ def sequenceMap : sequence U V A ⟶ sequence P Q B where
     rintro ⟨qa,qb⟩
     obtain ⟨a,rfl⟩ := (dropped U A k).mkQ_surjective qa
     obtain ⟨b,rfl⟩ := (dropped V A k).mkQ_surjective qb
+    symm
     change RelativeMapNaturality.smallMap f A B hA (pairCover U V) (pairCover P Q)
         (pair_preserved f U P hU V Q hV) k
         (additionMap U V A k ((dropped U A k).mkQ a,(dropped V A k).mkQ b))=
@@ -118,9 +120,9 @@ def sequenceMap : sequence U V A ⟶ sequence P Q B where
 theorem connecting_natural (k : ℕ) :
     homologyMap (sequenceMap f U P hU A B hA V Q hV).τ₃ (k+1) ≫ connecting P Q B k=
       connecting U V A k ≫ homologyMap (sequenceMap f U P hU A B hA V Q hV).τ₁ k :=
-  HomologicalComplex.HomologySequence.δ_naturality
+  (HomologicalComplex.HomologySequence.δ_naturality
     (sequenceMap f U P hU A B hA V Q hV)
-    (sequence_shortExact U V A) (sequence_shortExact P Q B) (k+1) k rfl
+    (sequence_shortExact U V A) (sequence_shortExact P Q B) (k+1) k rfl).symm
 
 /-- The assumptions are the actual four comparison arrows of the
 relative long exact diagram in the adjacent degrees. -/

@@ -87,7 +87,15 @@ theorem publicRead_chart (pos : 0<n) (b : Module.Basis (Fin n) ℝ E) (center : 
   change _ = (mvfderiv I (linearMaterialPotential coef atoms) x) (materialChartBasis b hx k)
   rw [materialChartBasis_first b hx _ (linearMaterialPotential_smooth coef atoms (fun j => hs _)) k]
   have he := DFunLike.congr_fun (chart_first_sum coef atoms (fun j => hs _) center (e.map_source hx)) (b k)
-  simpa only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul] using he.symm
+  have hjet (j : V) : (jet (.inl (basicInput n I₀ U a j))).2 (b k) =
+      fderiv ℝ (atoms j ∘ (extChartAt I center).symm) (e x) (b k) := rfl
+  calc
+    _ = ∑ j : V, coef j * fderiv ℝ (atoms j ∘ (extChartAt I center).symm) (e x) (b k) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      exact congrArg (fun z : ℝ => coef j * z) (hjet j)
+    _ = _ := by
+      simpa only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul] using he.symm
 
 /-- Four coefficients per group yield every public bilinear block, with
 no relation assumed between masks, angles or the two true outputs. -/
@@ -197,12 +205,17 @@ theorem ae_long_public_products (pos : 0<n) (hq : f+1 = (n-1).choose 2)
   have hv := congrArg (fun Z : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ => Z (β s) (β t')) hz
   simp only [publicProducts,intrinsicScalarSquare,LinearMap.add_apply,LinearMap.sum_apply,LinearMap.smul_apply,
     LinearMap.smulRight_apply,smul_eq_mul,LinearMap.zero_apply,mul_assoc] at hv
-  have entry (a : Fin 2) (j : Fin (4*count n)) :
-      (v a j • (Fm z).H (y,companionRead (Fm z).names jet) a j) s t' =
-        v a j * (Fm z).H (y,companionRead (Fm z).names jet) a j s t' := rfl
-  simpa only [materialM1,combination,one_mul,Matrix.one_mulVec,Matrix.add_apply,Matrix.sum_apply,entry,
+  simp only [materialM1,combination,one_mul,Matrix.one_mulVec,Matrix.add_apply,Matrix.sum_apply,
     Matrix.smul_apply,Funded.covectorSquare,Matrix.of_apply,Matrix.zero_apply,Pi.smul_apply,
-    smul_eq_mul,first,pub,mul_assoc] using hv
+    smul_eq_mul,first,mul_assoc]
+  refine Eq.trans ?_ hv
+  apply congrArg₂ (fun x y : ℝ => x+y) rfl
+  apply Finset.sum_congr rfl
+  intro a _
+  apply Finset.sum_congr rfl
+  intro j _
+  change v a j * (Fm z).H (y,companionRead (Fm z).names jet) a j s t' = _
+  exact congrArg (fun z : ℝ => v a j * z) (pub a j s t')
 
 /-- Evaluate a masked physical group Hessian directly on the two true
 public covectors of that group. Its coefficient may vary with every

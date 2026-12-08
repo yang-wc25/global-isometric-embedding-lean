@@ -116,6 +116,9 @@ def quarticWeightSlot_of_componentGerms (D : QuarticComponentData n ι N) (b : �
     D.meanError b z k * (‖a‖*‖d‖), fun j ↦ D.packetError b z k j * (‖a‖*‖d‖),
     mean.reg.mono left, fun j ↦ (modes j).jet.reg.mono (right j), mean.restrict_bound ho hz,
     fun j ↦ (modes j).jet.restrict_bound ho hz, ?_⟩
+  change D.meanError b z k * (‖a‖ * ‖d‖) +
+      (∑ j : Fin N, D.packetError b z k j * (‖a‖ * ‖d‖)) ≤
+    (D.meanError b z k + ∑ j : Fin N, D.packetError b z k j) * (‖a‖ * ‖d‖)
   exact le_of_eq (by rw [add_mul, Finset.sum_mul])
 
 /-- The output set retains the chosen mean and modes by their original
