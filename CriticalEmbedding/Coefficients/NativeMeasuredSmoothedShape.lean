@@ -18290,17 +18290,17 @@ theorem MaterialHaarRoom.RadialGaussianReadings.frozen_angular_jets
 
 /-- The actual angular vector read by one successor sheet, with only the
 equality of its arities used to identify the two coordinate spaces. -/
-def radialMomentSheet {k:ℕ} {arity:Fin k→ℕ} (j:Fin k) {actual:ℕ}
+def radialMomentSheetProjection {k:ℕ} {arity:Fin k→ℕ} (j:Fin k) {actual:ℕ}
     (same:actual=arity j+1) : radialMomentAmbient arity→L[ℝ]NativeMarkSource 96 actual :=
   (matchingAngularSpace same.symm).toContinuousLinearEquiv.toContinuousLinearMap.comp
     (ContinuousLinearMap.proj j)
 
 theorem radialMomentSheet_apply {k:ℕ} {arity:Fin k→ℕ} (j:Fin k) (θ:radialMomentAmbient arity) :
-    radialMomentSheet j (rfl:arity j+1=arity j+1) θ=θ j := rfl
+    radialMomentSheetProjection j (rfl:arity j+1=arity j+1) θ=θ j := rfl
 
 theorem radialMomentSheet_cast {k:ℕ} {arity:Fin k→ℕ} (j:Fin k) {actual:ℕ}
     (same:actual=arity j+1) (θ:radialMomentAmbient arity) :
-    radialMomentSheet j same θ=cast (congrArg (NativeMarkSource 96) same.symm) (θ j) := by
+    radialMomentSheetProjection j same θ=cast (congrArg (NativeMarkSource 96) same.symm) (θ j) := by
   subst actual
   rfl
 
@@ -18308,7 +18308,7 @@ private theorem radialMomentSheet_body {k:ℕ} {arity:Fin k→ℕ} (j:Fin k)
     {actual:ℕ} (same:actual=arity j+1) {H₀:Type*}
     (body:H₀→∀t,Set (NativeMarkSource 96 t)) (i₀:H₀)
     (fits:nativeSamplingUnitBall (arity j)⊆body i₀ (arity j)) (θ:radialMomentBody arity) :
-    radialMomentSheet j same θ.val∈nativeRadialBodies body i₀ actual := by
+    radialMomentSheetProjection j same θ.val∈nativeRadialBodies body i₀ actual := by
   subst actual
   have h:=θ.property j (mem_univ _)
   exact ⟨fits h.1,h.2⟩
@@ -18333,23 +18333,23 @@ theorem MaterialHaarRoom.FrozenAngularJets.radial_moment_response
     (response:RadialGaussianTuple n×Model→Out) (smooth:ContDiff ℝ ∞ response)
     (Y:Model) (fee:ℝ) (nonneg:0≤fee)
     (profile:∀θ:radialMomentBody arity,∀a∈Icc (0:ℝ) P.samplingRadius,∀j₀≤degree+1+m,
-      let g:=P.sheetPolynomial j 1 (c,(P.original j).offset c+a • radialMomentSheet j same θ.val) width
+      let g:=P.sheetPolynomial j 1 (c,(P.original j).offset c+a • radialMomentSheetProjection j same θ.val) width
       ‖iteratedFDeriv ℝ j₀ response ((g.frequency,(g.damping,(g.chirp,(g.realCoeff 0,g.imagCoeff 0)))),Y)‖≤fee) :
     let J:=degree+1+m
     let jets:=fun θ:radialMomentBody arity=>
-      let g:=P.sheetPolynomial j 1 (c,(P.original j).offset c+P.samplingRadius • radialMomentSheet j same θ.val) width
+      let g:=P.sheetPolynomial j 1 (c,(P.original j).offset c+P.samplingRadius • radialMomentSheetProjection j same θ.val) width
       iteratedFDeriv ℝ m (fun u:Model=>response ((g.frequency,(g.damping,(g.chirp,(g.realCoeff 0,g.imagCoeff 0)))),u)) Y
     ‖rule.atoms.read jets-∫θ,jets θ ∂(radialMomentHaar arity)‖≤
       (radialMomentHaar arity).real univ*
         (2*(m.factorial:ℝ)*((J.factorial:ℝ)*fee*(max 1 cost)^J*coord^J)*
           coord^(degree+1)/(degree.factorial:ℝ))*P.samplingRadius^(degree+1) := by
   intro J jets
-  let read:=radialMomentSheet j same
+  let read:=radialMomentSheetProjection j same
   let X:=NativeMarkSource 96 (P.arity j)
   let raw:=(P.original j).gaussianParameters c
   let proj:=ContinuousLinearMap.fst ℝ X ℝ
   have rc:‖read‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun t=>by
-    simpa only [read,radialMomentSheet,ContinuousLinearMap.comp_apply,LinearIsometryEquiv.norm_map,one_mul]
+    simpa only [read,radialMomentSheetProjection,ContinuousLinearMap.comp_apply,LinearIsometryEquiv.norm_map,one_mul]
       using norm_le_pi_norm t j)
   have projBound:‖proj‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
     simpa only [one_mul] using (le_max_left ‖p.1‖ ‖p.2‖))
