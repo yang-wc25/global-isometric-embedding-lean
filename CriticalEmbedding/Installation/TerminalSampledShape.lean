@@ -1083,6 +1083,59 @@ private theorem terminal_tensor_floor_from_full_stress
     κ * ‖v‖ = (α * ‖v‖) / (1 + ‖R‖) := by dsimp only [κ, R]; ring
     _ ≤ ‖normalHessianPair v T‖ := (div_le_iff₀ positive).mpr (by simpa only [mul_comm (1 + ‖R‖)] using h')
 
+/-- The same complete packet in two named normal coordinates differs by
+one Euclidean output isometry. This isometry is fixed before the two
+component operators and every stress on which they are evaluated. -/
+open CriticalEmbedding.Coefficients.NativeStress in
+private theorem native_complete_packet_output_isometry {N m h r : ℕ}
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (oldNames newNames : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (Eu N)) (oldB newB : Eu r ≃ₗᵢ[ℝ] W) :
+    ∃ U : Eu h ≃ₗᵢ[ℝ] Eu h, ∀ (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V →ₗ[ℝ] W) (t : V),
+      U ((EuclideanSpace.equiv (Fin h) ℝ).symm (completePacketOperator oldNames oldB G R t)) =
+        (EuclideanSpace.equiv (Fin h) ℝ).symm (completePacketOperator newNames newB G R t) := by
+  classical
+  let read (labels : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) :
+      Eu h ≃ₗᵢ[ℝ] WithLp 2 (EuclideanSpace ℝ (Fin m ⊕ Unit) × Eu r) :=
+    (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
+      (labels.trans (Equiv.sumAssoc (Fin m) Unit (Fin r)).symm)).trans
+      (PiLp.sumPiLpEquivProdLpPiLp (p := 2) (𝕜 := ℝ)
+        (α := fun _ : (Fin m ⊕ Unit) ⊕ Fin r => ℝ))
+  let middle := LinearIsometryEquiv.withLpProdCongr 2
+    (LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin m ⊕ Unit))) (oldB.trans newB.symm)
+  refine ⟨((read oldNames).trans middle).trans (read newNames).symm, ?_⟩
+  intro G R t
+  let out (labels : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : Eu r ≃ₗᵢ[ℝ] W) :=
+    (EuclideanSpace.equiv (Fin h) ℝ).symm (completePacketOperator labels b G R t)
+  let u := read oldNames (out oldNames oldB)
+  let v := read newNames (out newNames newB)
+  have normal (labels : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) (b : Eu r ≃ₗᵢ[ℝ] W) :
+      (read labels (out labels b)).snd = b.symm (R t) := by
+    apply (EuclideanSpace.equiv (Fin r) ℝ).injective
+    funext k
+    change out labels b (labels.symm (.inr (.inr k))) = _
+    simpa [out, completePacketOperator, labels.apply_symm_apply, EuclideanSpace.basisFun_inner] using
+      (b.symm.inner_map_map (b ((EuclideanSpace.basisFun (Fin r) ℝ) k)) (R t)).symm
+  apply (read newNames).injective
+  change read newNames ((read newNames).symm (middle u)) = v
+  rw [LinearIsometryEquiv.apply_symm_apply]
+  apply (WithLp.equiv 2 _).injective
+  apply Prod.ext
+  · apply (EuclideanSpace.equiv (Fin m ⊕ Unit) ℝ).injective
+    funext k
+    rcases k with k | ⟨⟩
+    · change out oldNames oldB (oldNames.symm (.inl k)) =
+        out newNames newB (newNames.symm (.inl k))
+      simp [out, completePacketOperator]
+    · change out oldNames oldB (oldNames.symm (.inr (.inl ()))) =
+        out newNames newB (newNames.symm (.inr (.inl ())))
+      simp [out, completePacketOperator]
+  · change newB.symm (oldB u.snd) = v.snd
+    dsimp only [u, v]
+    rw [normal oldNames oldB, normal newNames newB, oldB.apply_symm_apply]
+
+#print axioms native_complete_packet_output_isometry
+
 private theorem terminal_dual_floor_of_output_isometry
     {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
     (α : ℝ) (nominal actual : S →L[ℝ] Eu q)
