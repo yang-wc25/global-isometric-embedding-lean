@@ -17,7 +17,7 @@ same final radius.
 noncomputable section
 
 open Set Filter Manifold Bundle Topology GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped BigOperators ContDiff InnerProductSpace
+open scoped BigOperators ContDiff InnerProductSpace NNReal
 
 namespace CriticalEmbedding.Endpoint
 
@@ -94,7 +94,8 @@ terminal sample. Each stage can use its own centre and open buffer. -/
 structure NativeStageMetricWindow (J : ℕ) (F : ℕ → M → V) (H : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ)
     (chart : OpenPartialHomeomorph M X) (c : X) (s r : Scale) (z : X) (price : ℝ) where
   origin : X
-  domain observed : Set X
+  domain : Set X
+  observed : Set X
   openDomain : IsOpen domain
   included : observed ⊆ domain
   sample : terminalObservation origin r c s z ∈ observed
@@ -186,12 +187,16 @@ of the stage, the backward ratios and the amplitude. -/
 structure FinitePulseMaterial (n : ℕ) where
   modes : ℕ
   phase : E n → ℝ
-  body region : Set (E n)
+  body : Set (E n)
+  region : Set (E n)
   compactBody : IsCompact body
   openRegion : IsOpen region
   enclosed : body ⊆ region
   smoothPhase : ContDiffOn ℝ ∞ phase region
-  firstBound floor sourcePrice shapePrice : ℝ
+  firstBound : ℝ
+  floor : ℝ
+  sourcePrice : ℝ
+  shapePrice : ℝ
   positiveFloor : 0 < floor
   sourceNonnegative : 0 ≤ sourcePrice
   shapeNonnegative : 0 ≤ shapePrice
@@ -205,8 +210,11 @@ structure FinitePulseChart (mat : FinitePulseMaterial n) (J : ℕ) (F : ℕ → 
     (H : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ) (chart : OpenPartialHomeomorph M X)
     (terminalCenter : X) (terminalWidth r oldWidth : Scale) (z : X) (L err : ℝ) where
   center : X
-  domain observed coordinates : Set X
-  old reserveVector : X → V
+  domain : Set X
+  observed : Set X
+  coordinates : Set X
+  old : X → V
+  reserveVector : X → V
   weights : Fin mat.modes → X → ℝ
   directions : Fin mat.modes → X → V
   amplitude : X → ℝ
@@ -275,7 +283,8 @@ theorem exists_finite_pulse_metric_price {Labels : Type*} [Fintype Labels]
     w.coordinates w.coordsOpen w.coordsTarget w.onChart w.representsOld w.representsNew w.bought
   have weight : 0 ≤ err+(r : ℝ)/(oldWidth : ℝ)+slope i := by
     rw [strength]
-    positivity
+    exact _root_.add_nonneg (_root_.add_nonneg errPos
+      (div_nonneg r.property.le oldWidth.property.le)) (mul_nonneg hL.le r.property.le)
   have below : fee l ≤ K :=
     (Finset.single_le_sum (fun l _ ↦ (positive l).le) (Finset.mem_univ l)).trans (le_add_of_nonneg_left zero_le_one)
   exact ⟨⟨w.center,w.domain,w.observed,w.openDomain,w.observedDomain,w.sample,
@@ -298,7 +307,8 @@ theorem InstalledStageMetricRows.originalResidual_jet {A : BufferedScalarAtlas �
   have bound := nativeInstallation_jet_le g F H slope m hμ hslope hF hH (A.chart a) (A.smoothChart a) (c a) s
     (nativeOuterCutoff_support_in_chart (A.supportCutoff a) (c a) s seen) k rawPrice
     (initialStageTolerance μ slope m η) slow (fun i hi ↦ rows.stage i hi a z seen k hk)
-  exact bound.trans (add_le_add_left (initialStageTolerance_charge slope m nonnegative hμ hslope) rawPrice)
+  exact bound.trans (_root_.add_le_add (le_refl rawPrice)
+    (initialStageTolerance_charge slope m nonnegative hμ hslope))
 
 /-- If the debit is the actual sum of this finite installation, its slow
 remainder is the observed raw horizontal defect on the same chart. The
@@ -444,3 +454,4 @@ theorem exists_mixed_installation_metric_entrance {Labels : Type*} [Fintype Labe
   exact mul_div_mul_left _ _ (div_ne_zero hA.ne' r₀.property.ne')
 
 end CriticalEmbedding.Endpoint
+

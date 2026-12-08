@@ -113,7 +113,7 @@ theorem measuredHeldForms_finrank (hn : fixedDimensionThreshold ≤ n) (hB : Fun
   have h := B.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hB] at h
   simp only [finrank_top, PencilStressCoordinates, Module.finrank_fin_fun] at h
-  rw [stressCoordinateCount] at h
+  have count := stressCoordinateCount n
   have hs := (fixedDimensionNumerics hn).exactTarget
   rw [← (measuredHeldEquiv b B).finrank_eq]
   omega
@@ -254,7 +254,8 @@ theorem exists_positive_measured_plane (Q : QuadraticForm ℝ X) (k : ℕ) (hk :
     exact (f y).property
   apply hpos (⟨(x : X), hm⟩ : L)
   intro hz
-  exact hx (Subtype.ext (congrArg Subtype.val hz))
+  have zeroVal : (x : X) = 0 := congrArg (fun q : L => (q : X)) hz
+  exact hx (Subtype.ext zeroVal)
 
 /-- A positive node retains the chosen sign plane and the actual original
 left and right kernel spaces. For a negative node use the same assertion
@@ -414,3 +415,4 @@ theorem MaterialRankInertia.signedCompressionNodes
 end InstalledCompression
 
 end CriticalEmbedding.Endpoint
+

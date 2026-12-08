@@ -104,42 +104,42 @@ end RealPackets
 
 /-- The phase of the selected product of spatial carrier functions. Integer
 powers encode both signs, including net cancellations across sources. -/
-def materialIntegerPhase {ι : Type*} (m : ι →₀ ℤ) (φ : ι → X → ℝ) (λ₀ : ι → ℝ) (z : X) : ℂ :=
-  m.prod fun l q ↦ Complex.exp (Complex.I * ((φ l z / λ₀ l : ℝ) : ℂ)) ^ q
+def materialIntegerPhase {ι : Type*} (m : ι →₀ ℤ) (φ : ι → X → ℝ) («λ₀» : ι → ℝ) (z : X) : ℂ :=
+  m.prod fun l q ↦ Complex.exp (Complex.I * ((φ l z / «λ₀» l : ℝ) : ℂ)) ^ q
 
-theorem materialIntegerPhase_unit {ι : Type*} (m : ι →₀ ℤ) (φ : ι → X → ℝ) (λ₀ : ι → ℝ) (z : X) :
-    ‖materialIntegerPhase m φ λ₀ z‖ = 1 := by
-  change ‖∏ l ∈ m.support, Complex.exp (Complex.I * ((φ l z / λ₀ l : ℝ) : ℂ)) ^ (m l)‖ = 1
-  rw [congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp m φ λ₀) z]
+theorem materialIntegerPhase_unit {ι : Type*} (m : ι →₀ ℤ) (φ : ι → X → ℝ) («λ₀» : ι → ℝ) (z : X) :
+    ‖materialIntegerPhase m φ «λ₀» z‖ = 1 := by
+  change ‖∏ l ∈ m.support, Complex.exp (Complex.I * ((φ l z / «λ₀» l : ℝ) : ℂ)) ^ (m l)‖ = 1
+  rw [congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp m φ «λ₀») z]
   simp [Complex.norm_exp, Complex.mul_re]
 
-theorem materialIntegerPhase_add {ι : Type*} (m k : ι →₀ ℤ) (φ : ι → X → ℝ) (λ₀ : ι → ℝ) (z : X) :
-    materialIntegerPhase (m+k) φ λ₀ z = materialIntegerPhase m φ λ₀ z * materialIntegerPhase k φ λ₀ z := by
+theorem materialIntegerPhase_add {ι : Type*} (m k : ι →₀ ℤ) (φ : ι → X → ℝ) («λ₀» : ι → ℝ) (z : X) :
+    materialIntegerPhase (m+k) φ «λ₀» z = materialIntegerPhase m φ «λ₀» z * materialIntegerPhase k φ «λ₀» z := by
   exact Finsupp.prod_add_index' (fun _ ↦ zpow_zero _) (fun _ i j ↦ zpow_add₀ (Complex.exp_ne_zero _) i j)
 
-theorem materialIntegerPhase_zero {ι : Type*} (φ : ι → X → ℝ) (λ₀ : ι → ℝ) (z : X) :
-    materialIntegerPhase 0 φ λ₀ z = 1 := by simp [materialIntegerPhase]
+theorem materialIntegerPhase_zero {ι : Type*} (φ : ι → X → ℝ) («λ₀» : ι → ℝ) (z : X) :
+    materialIntegerPhase 0 φ «λ₀» z = 1 := by simp [materialIntegerPhase]
 
-theorem materialIntegerPhase_sub {ι : Type*} (m k : ι →₀ ℤ) (φ : ι → X → ℝ) (λ₀ : ι → ℝ) (z : X) :
-    materialIntegerPhase (k-m) φ λ₀ z = conj (materialIntegerPhase m φ λ₀ z) * materialIntegerPhase k φ λ₀ z := by
-  let a := materialIntegerPhase m φ λ₀ z
+theorem materialIntegerPhase_sub {ι : Type*} (m k : ι →₀ ℤ) (φ : ι → X → ℝ) («λ₀» : ι → ℝ) (z : X) :
+    materialIntegerPhase (k-m) φ «λ₀» z = conj (materialIntegerPhase m φ «λ₀» z) * materialIntegerPhase k φ «λ₀» z := by
+  let a := materialIntegerPhase m φ «λ₀» z
   have unit : conj a * a = 1 := by simp [a, Complex.conj_mul', materialIntegerPhase_unit]
-  have same := materialIntegerPhase_add (k-m) m φ λ₀ z
+  have same := materialIntegerPhase_add (k-m) m φ «λ₀» z
   rw [sub_add_cancel] at same
   calc
-    _ = 1 * materialIntegerPhase (k-m) φ λ₀ z := (one_mul _).symm
-    _ = (conj a*a) * materialIntegerPhase (k-m) φ λ₀ z := by rw [unit]
-    _ = conj a * materialIntegerPhase k φ λ₀ z := by rw [same]; ring
+    _ = 1 * materialIntegerPhase (k-m) φ «λ₀» z := (one_mul _).symm
+    _ = (conj a*a) * materialIntegerPhase (k-m) φ «λ₀» z := by rw [unit]
+    _ = conj a * materialIntegerPhase k φ «λ₀» z := by rw [same]; ring
 
 /-- A genuine sum and difference of two integer carriers. In particular
 the two self-pair labels are `m+m` and the zero element of the net
 integer-label group. -/
-theorem materialIntegerPhase_pair_labels {ι : Type*} (m k : ι →₀ ℤ) (φ : ι → X → ℝ) (λ₀ : ι → ℝ)
+theorem materialIntegerPhase_pair_labels {ι : Type*} (m k : ι →₀ ℤ) (φ : ι → X → ℝ) («λ₀» : ι → ℝ)
     (z : X) (L R : Fin (criticalDim n) → ℂ) :
-    fourierSumPair (materialIntegerPhase m φ λ₀ z) (materialIntegerPhase k φ λ₀ z) L R =
-      ∑ c, (materialIntegerPhase (m+k) φ λ₀ z * (L c * R c)).re/2 ∧
-    fourierDifferencePair (materialIntegerPhase m φ λ₀ z) (materialIntegerPhase k φ λ₀ z) L R =
-      ∑ c, (materialIntegerPhase (k-m) φ λ₀ z * (conj (L c) * R c)).re/2 := by
+    fourierSumPair (materialIntegerPhase m φ «λ₀» z) (materialIntegerPhase k φ «λ₀» z) L R =
+      ∑ c, (materialIntegerPhase (m+k) φ «λ₀» z * (L c * R c)).re/2 ∧
+    fourierDifferencePair (materialIntegerPhase m φ «λ₀» z) (materialIntegerPhase k φ «λ₀» z) L R =
+      ∑ c, (materialIntegerPhase (k-m) φ «λ₀» z * (conj (L c) * R c)).re/2 := by
   rw [materialIntegerPhase_add, materialIntegerPhase_sub]
   exact ⟨rfl, rfl⟩
 
@@ -191,7 +191,8 @@ theorem full_carrier_velocity_of_placement {a C : X → ℂ} {p q : X → ℝ} {
   have hpos : HasFDerivAt (fun y ↦ (p y : ℂ) + Complex.I * (q y : ℂ))
       (re.comp (fderiv ℝ p z) + im.comp (fderiv ℝ q z)) z :=
     (re.hasFDerivAt.comp z hp.hasFDerivAt).add (im.hasFDerivAt.comp z hq.hasFDerivAt)
-  have eq := placed.fderiv_eq
+  have eq : fderiv ℝ (fun y ↦ (p y : ℂ) + Complex.I * (q y : ℂ)) z =
+      fderiv ℝ (fun y ↦ a y * C y) z := placed.fderiv_eq
   rw [hpos.fderiv, fderiv_fun_mul ha hc] at eq
   have slot := DFunLike.congr_fun eq u
   change (fderiv ℝ p z u : ℂ) + Complex.I * (fderiv ℝ q z u : ℂ) =
@@ -233,12 +234,14 @@ private theorem physical_velocity_sum {α : Type*} (s : Finset α) (P : α → M
     simp only [Finset.sum_empty]
     refine ⟨contMDiff_const, ?_⟩
     unfold actualVelocity
-    simp
+    simp [Pi.zero_def, mfderiv_const]
   | @insert j s hj ih =>
     simp only [Finset.sum_insert hj]
     refine ⟨(smooth j).add ih.1, ?_⟩
-    rw [show actualVelocity (I := IM) (P j + ∑ l ∈ s, P l) x = _ from ambientDerivative_add _ _ (smooth j) ih.1 x,
-      ih.2]
+    have added : actualVelocity (I := IM) (P j + ∑ l ∈ s, P l) x =
+        actualVelocity (I := IM) (P j) x + actualVelocity (I := IM) (∑ l ∈ s, P l) x :=
+      ambientDerivative_add _ _ (smooth j) ih.1 x
+    exact added.trans (congrArg (actualVelocity (I := IM) (P j) x + ·) ih.2)
 
 theorem weightChartVelocity_slot_sum (W : QuarticWeight n M) (e : OpenPartialHomeomorph M X) (z u : X) :
     weightChartVelocity e W.field z u =
@@ -262,8 +265,8 @@ structure WeightCarrierTable (W : QuarticWeight n M) where
   unit : ∀ j z, ‖phase j z‖ = 1
 
 def WeightCarrierTable.integer {ι : Type*} (W : QuarticWeight n M) (label : Fin W.count → ι →₀ ℤ)
-    (φ : ι → X → ℝ) (λ₀ : ι → ℝ) : WeightCarrierTable W :=
-  ⟨fun j ↦ materialIntegerPhase (label j) φ λ₀, fun j ↦ materialIntegerPhase_unit (label j) φ λ₀⟩
+    (φ : ι → X → ℝ) («λ₀» : ι → ℝ) : WeightCarrierTable W :=
+  ⟨fun j ↦ materialIntegerPhase (label j) φ «λ₀», fun j ↦ materialIntegerPhase_unit (label j) φ «λ₀»⟩
 
 theorem WeightCarrierTable.slot_unit {W : QuarticWeight n M} (T : WeightCarrierTable W)
     (j : Option (Fin W.count)) (z : X) : ‖weightPhaseSlot T.phase j z‖ = 1 := by
@@ -319,6 +322,7 @@ theorem weightFourierPairing_eq {A B : QuarticWeight n M} (pa : WeightCarrierTab
       inner ℝ (weightChartVelocity e A.field z u) (weightChartVelocity e B.field z v) := by
   rw [weightChartVelocity_slot_sum A, weightChartVelocity_slot_sum B]
   simp only [weightFourierPairing, orderedFourierPair_eq_inner, sum_inner, inner_sum]
+  exact Finset.sum_comm
 
 section LiftedAngles
 
@@ -336,19 +340,19 @@ structure LiftedWeightCarriers {W : QuarticWeight n M} (T : WeightCarrierTable W
 
 /-- The lifted angle of an actual TB10 material product. Zero wavelengths
 use the same real division as the underlying carrier formula. -/
-def materialIntegerAngle {κ : Type*} (φ : κ → X → ℝ) (λ₀ : κ → ℝ) (z : X) : (κ →₀ ℤ) →+ ℝ where
-  toFun m := m.sum (fun j q ↦ (q : ℝ) * φ j z / λ₀ j)
+def materialIntegerAngle {κ : Type*} (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (z : X) : (κ →₀ ℤ) →+ ℝ where
+  toFun m := m.sum (fun j q ↦ (q : ℝ) * φ j z / «λ₀» j)
   map_zero' := by simp
   map_add' m k := Finsupp.sum_add_index' (fun j ↦ by simp) (fun j q r ↦ by simp [add_mul, add_div])
 
 def LiftedWeightCarriers.integer {κ : Type*} (W : QuarticWeight n M) (label : Fin W.count → κ →₀ ℤ)
-    (φ : κ → X → ℝ) (λ₀ : κ → ℝ) : LiftedWeightCarriers (WeightCarrierTable.integer W label φ λ₀) (κ →₀ ℤ) where
+    (φ : κ → X → ℝ) («λ₀» : κ → ℝ) : LiftedWeightCarriers (WeightCarrierTable.integer W label φ «λ₀») (κ →₀ ℤ) where
   label := label
-  angle := materialIntegerAngle φ λ₀
+  angle := materialIntegerAngle φ «λ₀»
   reads j z := by
-    change (∏ l ∈ (label j).support, Complex.exp (Complex.I * ((φ l z / λ₀ l : ℝ) : ℂ)) ^ (label j l)) =
-      Complex.exp (((∑ l ∈ (label j).support, (label j l : ℝ) * φ l z / λ₀ l : ℝ) : ℂ) * Complex.I)
-    rw [congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp (label j) φ λ₀) z, mul_comm Complex.I]
+    change (∏ l ∈ (label j).support, Complex.exp (Complex.I * ((φ l z / «λ₀» l : ℝ) : ℂ)) ^ (label j l)) =
+      Complex.exp (((∑ l ∈ (label j).support, (label j l : ℝ) * φ l z / «λ₀» l : ℝ) : ℂ) * Complex.I)
+    rw [congrFun (Correction.IntegerCarriers.integer_carrier_product_eq_exp (label j) φ «λ₀») z, mul_comm Complex.I]
 
 def LiftedWeightCarriers.slotLabel {W : QuarticWeight n M} {T : WeightCarrierTable W}
     (K : LiftedWeightCarriers T G) : Option (Fin W.count) → G
@@ -729,3 +733,4 @@ theorem meanReady_of_actual_fourier_sampling (Q : SelectedMeanForcing n M ι)
 
 end CriticalEmbedding.Endpoint
 end
+

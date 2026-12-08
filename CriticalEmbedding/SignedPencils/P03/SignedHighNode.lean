@@ -116,7 +116,10 @@ theorem exists_unit_mixedStress_highNode (hC : Function.Surjective C)
   let b := finBasisOfFinrankEq ℝ (StrongDual ℝ X) hd
   let e := finBasisOfFinrankEq ℝ C.ker he
   let A := mixedRieszMatrixPencil j C b e
-  obtain ⟨v,hv,hdrop⟩ := P02.exists_highCorank_of_parameter_dimension hr hrn (A.comp T.subtype) hT
+  let restricted : T →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ :=
+    A.comp (T.subtype : T →ₗ[ℝ] StrongDual ℝ X)
+  obtain ⟨v,hv,hdrop⟩ := P02.exists_highCorank_of_parameter_dimension
+    (V := ↥T) (c := r) (n := n) hr hrn restricted hT
   have hnull := mixedRieszMatrixPencil_rank_add_nullity j C b e (v : StrongDual ℝ X)
   change (A (v : StrongDual ℝ X)).rank + r ≤ n at hdrop
   change (A (v : StrongDual ℝ X)).rank + _ = _ at hnull
@@ -214,8 +217,12 @@ theorem materialChart_normal_surjective
     simp [p,hu]
   refine ⟨⟨p,hp⟩,?_⟩
   change F ((v : A) - l v • (u : A)) = y
-  rw [map_sub,map_smul,hrad,smul_zero,sub_zero]
-  exact hv
+  have vanish : l v • F (u : A) = 0 :=
+    (congrArg (fun t : B.ker →L[ℝ] B.rangeᗮ => l v • t) hrad).trans (smul_zero (l v))
+  calc
+    F ((v : A) - l v • (u : A)) = F (v : A) - l v • F (u : A) := by rw [map_sub,map_smul]
+    _ = F (v : A) := (congrArg (fun t : B.ker →L[ℝ] B.rangeᗮ => F (v : A) - t) vanish).trans (sub_zero _)
+    _ = y := hv
 
 end AffineSlice
 
@@ -308,9 +315,15 @@ theorem signed_exact_corank_sheet_from_definite_plane :
   have hkernel : finrank ℝ (mixedStressPencil j C ξ).ker = r := by
     have h := hbase.2
     change finrank ℝ (mixedStressPencil j C (ξ + (φ 0 : StrongDual ℝ X))).ker = r at h
-    simpa only [hφ,Submodule.coe_zero,add_zero] using h
+    have hz : (φ 0 : StrongDual ℝ X) = 0 :=
+      congrArg (fun p : P => (p : StrongDual ℝ X)) hφ
+    have base : ξ + (φ 0 : StrongDual ℝ X) = ξ :=
+      (congrArg (fun v : StrongDual ℝ X => ξ + v) hz).trans (add_zero ξ)
+    exact (congrArg (fun v : StrongDual ℝ X => finrank ℝ (mixedStressPencil j C v).ker) base).symm.trans h
   have hξ := materialChart_add D l huD hlu (γ t)
-  refine ⟨hξ.1,hξ.2.1,hkernel,d,by omega,φ,read,U,O,hU,hU₀,hO,hO₀,hφ,hφan,hbij,hread,hback,?_⟩
+  have dim : d + r*r + 1 = finrank ℝ D :=
+    (congrArg (fun a : ℕ => a + 1) hd).trans hdimP
+  refine ⟨hξ.1,hξ.2.1,hkernel,d,dim,φ,read,U,O,hU,hU₀,hO,hO₀,hφ,hφan,hbij,hread,hback,?_⟩
   intro p hp
   obtain ⟨hD,hlv,hnz⟩ := materialChart_add D l hξ.1 hξ.2.1 p
   exact ⟨hD,hlv,hnz,(hguard p hp).1,(hguard p hp).2⟩

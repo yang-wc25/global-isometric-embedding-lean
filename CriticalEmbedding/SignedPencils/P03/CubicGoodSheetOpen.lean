@@ -1,6 +1,7 @@
 import CriticalEmbedding.SignedPencils.P03.IntrinsicCubicRank
 import CriticalEmbedding.SignedPencils.P03.WeakKernelContinuation
-import CriticalEmbedding.SignedPencils.P02.RealPencilCorank
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.Topology.Instances.Matrix
 
 /-!
@@ -310,6 +311,31 @@ theorem isOpen_cubic_good_on_exact_sheet (β : J → X) (mask : J → ℝ)
   exact ⟨hy,hg ((hleft y hy).trans (hleft x hx.1).symm)
     ((hright y hy).trans (hright x hx.1).symm)⟩
 
+private theorem cubic_square_kernel_finrank {u : X} (hK : finrank ℝ C.ker = finrank ℝ X) :
+    finrank ℝ (leftAt W C u) = finrank ℝ (rightAt W C u) := by
+  classical
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+  let b := finBasis ℝ X
+  let e := finBasis ℝ C.ker
+  let left : C.ker →ₗ[ℝ] Module.Dual ℝ X := (kernelForm W C).flip u
+  let right : X →ₗ[ℝ] Module.Dual ℝ C.ker := pencilAt W C u
+  let A := LinearMap.toMatrix e b.dualBasis left
+  let B := LinearMap.toMatrix b e.dualBasis right
+  have transpose : A = B.transpose := by
+    ext i k
+    simp only [A,B,Matrix.transpose_apply,LinearMap.toMatrix_apply,Basis.dualBasis_repr] <;> rfl
+  have leftRank : A.rank = finrank ℝ left.range := by
+    rw [Matrix.rank_eq_finrank_range_toLin _ b.dualBasis e,Matrix.toLin_toMatrix]
+  have rightRank : B.rank = finrank ℝ right.range := by
+    rw [Matrix.rank_eq_finrank_range_toLin _ e.dualBasis b,Matrix.toLin_toMatrix]
+  have rankEq : finrank ℝ left.range = finrank ℝ right.range := by
+    rw [← leftRank,← rightRank,transpose,Matrix.rank_transpose]
+  change finrank ℝ left.ker = finrank ℝ right.ker
+  exact Nat.add_left_cancel (show finrank ℝ left.range + finrank ℝ left.ker =
+      finrank ℝ left.range + finrank ℝ right.ker from
+    (left.finrank_range_add_finrank_ker.trans hK).trans (by rw [rankEq,right.finrank_range_add_finrank_ker]))
+
 /-- On the square pencil the right corank is the only dimension needed
 as data. In particular this applies directly to the projective sign
 sheet with its prescribed exact right corank. -/
@@ -320,8 +346,7 @@ theorem isOpen_cubic_good_on_square_sheet (β : J → X) (mask : J → ℝ)
     IsOpen {x | x ∈ U ∧ ¬ allPairsCubicFailure W C (φ x) β mask} := by
   apply isOpen_cubic_good_on_exact_sheet W C β mask φ U hU hφ (l := r) _ hr
   intro x hx
-  exact (CriticalEmbedding.SignedPencils.P02.held_left_right_finrank_eq W C rfl hK (φ x)).trans
-    (hr x hx)
+  exact (cubic_square_kernel_finrank W C (u := φ x) hK).trans (hr x hx)
 
 /-- The actual intrinsic failure is a closed subset of each exact-corank
 stratum, including at points whose omitted minor or frame changes. -/

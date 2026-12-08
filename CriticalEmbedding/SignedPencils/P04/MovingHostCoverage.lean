@@ -62,18 +62,23 @@ theorem moving_host_continuous_coordinates (θ : Y × P → P) (O : Y → Set P)
     apply tendsto_def.mpr
     intro A hA
     filter_upwards [hp.eventually hA] with a ha
+    change (src a : P) ∈ A
     by_cases h : inv a ∈ O y₀
     · simpa only [src,dif_pos h] using ha
     · simpa only [src,dif_neg h] using (mem_of_mem_nhds hA)
   have hs₀ : src (y₀,p₀) = H z := by
     apply Subtype.ext
     have hmem : p₀ ∈ O y₀ := (H z).property
-    simp only [src,h₀,dif_pos hmem]
+    simpa only [src,h₀,dif_pos hmem] using (rfl : p₀ = (H z).val)
   let coord := H.symm ∘ src
   have hcoord : coord (y₀,p₀) = z := by rw [show coord (y₀,p₀) = H.symm (src (y₀,p₀)) from rfl,hs₀,H.left_inv hz]
   have hc : Tendsto coord (𝓝 (y₀,p₀)) (𝓝 z) := by
     simpa only [H.left_inv hz] using (H.symm.continuousAt (H.map_source hz)).tendsto.comp hsrc
-  refine ⟨coord,hcoord,by simpa only [ContinuousAt,hcoord] using hc,?_⟩
+  have regular : ContinuousAt coord (y₀,p₀) := by
+    change Tendsto coord (𝓝 (y₀,p₀)) (𝓝 (coord (y₀,p₀)))
+    rw [hcoord]
+    exact hc
+  refine ⟨coord,hcoord,regular,?_⟩
   filter_upwards [hsrc.eventually (H.open_target.mem_nhds (H.map_source hz)),hmap.eventually hrank,hθ] with v ht he hright
   intro ho
   have hm : inv v ∈ O y₀ := he.mp (hright.symm ▸ ho)
