@@ -5506,6 +5506,75 @@
         ],
         "action": "Reuse the actual original placement and same-witness pack where available. No unneeded generic uniqueness theorem, duplicated integral transport or second long assembly is added by this inventory.",
         "ownership": "C's actual positive-width primary family, angle law and joint election retain their existing ownership. No equality between positive-width primary waves and the separate slow normal mean is asserted."
+      },
+      "registered_primary_error_extension": {
+        "status": "Complete 49-line public head and dependency graph frozen before implementation. Canonical source retains 40 unverified exports.",
+        "public_name": "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets",
+        "public_header": "/-- The registered spatial primary and the placed broad mean use the same observed\nHermitian integral in both quadrature errors. -/\nopen scoped NNReal in\ndef _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets\n    {n q cnt N : ℕ} {ι M BIdx F C Ξ Θ V₀ : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx] [Fintype C]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [MeasurableSpace Ξ] [MeasurableSpace Θ]\n    [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]\n    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))\n    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)\n    (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (phase : (ℕ ⊕ ℕ) → M → ℝ)\n    (wave : (ℕ ⊕ ℕ) → ℝ) (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)\n    (means : Fin cnt → QuarticMeanField n M)\n    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw\n      (0 : Fin 2).castSucc cnt means 0)\n    (ν : Measure Ξ) (law : Ξ → Measure Θ) (nodeX : C → Ξ)\n    [∀ c : C, IsFiniteMeasure (law (nodeX c))] (moments : C → Θ → V₀)\n    (rule : ∀ c, PositiveMomentRule (samplingProbability (law (nodeX c))) (moments c) N)\n    (spatialMass : C → ℝ) (nonneg : ∀ c, 0 ≤ spatialMass c)\n    (family : Ξ → GlobalSamplingPrimary Θ n M) (carrierWave : C → Fin N → ℝ)\n    (leading : ι → E n → ChartForm (E n)) :\n    let L := site.withMaterialPhases phase wave\n    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩\n    let params := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) stress βbasis basis site.atlas win r m rates raw\n    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc\n    let movement : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient\n    let error := (raw.meanError 0 : ℝ) * site.amplitude ^ (1 + 1 / 8 : ℝ)\n    let space := fun c : C ↦ spatialMass c * (law (nodeX c)).real Set.univ\n    let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=\n      ⟨spatialPrimaryWeight rule space (fun c ↦ family (nodeX c)) carrierWave, sampledPrimaryLabel⟩\n    let A := fun (i : ι) (y : E n) ↦ ∫ p, ∫ θ,\n      (family p).chartMean (L.chart i) θ y ∂(law p) ∂ν\n    let sampled := fun (i : ι) (y : E n) ↦ ∑ c, space c •\n      (∑ h, (rule c).weight h • (family (nodeX c)).chartMean (L.chart i) ((rule c).node h) y)\n    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →\n    movement ≤ raw.meanMovement 0 →\n    (∀ i, EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -\n      chartTensorField (L.chart i) (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G\n        (finiteNormalMean Finset.univ means).field) y) (leading i) (L.chart i).target) →\n    (∀ i z, z ∈ L.obs i → ∀ k ≤ grade, ∀ u t : E n,\n      ∃ left right : ℝ, left + right ≤ error * (‖u‖ * ‖t‖) ∧\n        Nonempty (QuarticComponentJet (fun y ↦ A i y u t - sampled i y u t) z k L.δ left) ∧\n        Nonempty (QuarticComponentJet (fun y ↦ leading i y u t - A i y u t) z k L.δ right)) →\n    MaterialGridMeanData (q := q) stress βbasis basis site phase wave r m rates raw U U U\n      (0 : Fin 2).castSucc",
+        "new_imports": [],
+        "new_private_headers": [],
+        "dag": [
+          {
+            "id": "registered_primary.actual_original_mass",
+            "needs": [
+              "The same actual full positive-width primary family at original spatial nodes",
+              "Original finite angular law at each actual node, original nonnegative spatial mass, and the already selected PositiveMomentRule on samplingProbability"
+            ],
+            "gives": "Define the actual spatial primary weight once from spatialMass times original angular mass; retain each same node, positive rule weight, real/imaginary position, carrier wave and sampledPrimaryLabel. C may be its existing active-site subtype, including empty C."
+          },
+          {
+            "id": "registered_primary.registered_zero",
+            "needs": [
+              "PhysicalSpatialPrimaryFamilies.spatialPrimary_registered_zero",
+              "The original mixedChartLift stage-zero definition and this actual U"
+            ],
+            "gives": "The actual U/U/U stage-zero formal mean equals original chart target T minus the same full Hermitian sampled diagonal S. There is no new phase matching, replacement rule or coefficient-only approximation."
+          },
+          {
+            "id": "registered_primary.same_observer_target",
+            "needs": [
+              "Source40's full chart-target EqOn, or the original same-field target36",
+              "The identical actual means and SpatialNormalMeanSources supplied to source35"
+            ],
+            "gives": "The original target T minus the true finite-normal-field strain equals the actual weighted leading tensor W on the whole observer chart target. Keep both coordinate derivative slots and every true grid mask."
+          },
+          {
+            "id": "registered_primary.same_continuum_error",
+            "needs": [
+              "One original double integral A using raw law and raw spatial measure nu",
+              "Actual supplied component jets for A-S and W-A with their existing summed fee"
+            ],
+            "gives": "Take continuum=T-A. The left difference is globally A-S; the right is W-A on the chart target. Intersect only the latter jet window with the actual open chart target and transfer its exact same order, width and bound."
+          },
+          {
+            "id": "registered_primary.material_record",
+            "needs": [
+              "Source35 MaterialGridMeanData.of_broad_physical_error_jets",
+              "The original exponent equality, zero loss and already paid movement reserve",
+              "Those two actual errors with total fee bounded by raw.meanError 0 * amplitude^(1+1/8) times the original two norms"
+            ],
+            "gives": "Return the same original MaterialGridMeanData at U/U/U stage zero. Count, fields, source, value and error are inherited unchanged; no extra target-derivative price or additional movement constant."
+          }
+        ],
+        "source_reuse_commit": "5eddee89addb8ac9d12ae6bbe31c9e442f4633dc",
+        "measure_identity": "Rules are chosen for samplingProbability(law(nodeX c)); continuum integrals use the original law and original nu. The input spatialMass has NOT already restored angular mass; the let space restores it once. The nodewise IsFiniteMeasure assumptions make real univ faithful. No IsFiniteMeasure nu or common probability/positive-mass/nonempty hypotheses are added.",
+        "same_primary_boundary": "Caller must supply its actual family at the same physical center/angle nodes. An arbitrary family of finitely selected positions is not silently extended to a common continuous mother; C's existing GlobalSamplingPrimary.ofMaterialSource is the source route. Actual positions retain the square root of restored space times rule.weight exactly once.",
+        "error_boundary": "This is a conditional exact error transfer. It does not prove integrability of the displayed Bochner integral, joint mother-field regularity, positive-width Taylor remainders, the two comparison budgets, or the actual source target. Every claimed quantitative jet is still an explicit input for the same functions.",
+        "quadrature_inventory": {
+          "full_rule": "PhysicalAngularSpatialQuadrature.exists_joint_angular_spatial_price accepts an existing same rule with actual whole-function mixed Gaussian bounds. This is a possible full positive-width route, not a proved bound here.",
+          "coefficient_route": "exists_material_angular_spatial_strata and exists_original_hermitian_sampling price materialWidthCoefficient j at zero width. The full physical primary requires the same actual reading identity, both finite-sample and integral Taylor remainders, original masses/Jacobian and all observer derivative slots.",
+          "bilinear_price": "MeanSamplingAssembly.quadrature_bilinear_jet turns an already paid whole ChartForm observer jet into the exact two-direction product price, without a dimension factor, including zero directions.",
+          "selected_weight": "The actual SampledPrimaryCosts.components.selected uses spatialPrimaryWeight and sampledPrimaryLabel. Keep the same rules and weights, not merely identical node values."
+        },
+        "zero_boundary": "Finite C may be empty; zero angular mass yields space zero and contributes nothing. Existence of a positive moment rule at a zero-mass node is not asserted; use the actual active subtype when necessary. No new [Nonempty M] or positive dimension assumption.",
+        "ownership": "Only the C-delegated MaterialTargetJets path and original TB09 ledgers; actual C quadrature producers and B physical iteration paths remain unchanged.",
+        "roles": {
+          "proof": "Implement the exact frozen head through the original stage-zero identity and source35, retaining same local jets.",
+          "reuse_bridge": "Check actual U carrier/weight definitions, original mass restoration, whole-function price route and exact APIs.",
+          "audit": "Independently check signs, original-mass counting, both direction slots, local chart-target transport and remaining real prices."
+        },
+        "native_status": "No new body or native run in this freeze. The original upstream failure never reached MTJ or named queries; 40 exports remain UNVERIFIED, one pending node, and 22 earlier accepted nodes are frozen.",
+        "specific_B_boundary": "PhysicalSpatialQuarticAssembly's specialized space1=amplitude^(n*delta) constructor does not automatically equal the original-angular-mass-restored U. Match actual mass=1 or prove the precise intensity reweighting; the general spatialPrimaryWeight constructor accepts this same restored space directly."
       }
     }
   ],

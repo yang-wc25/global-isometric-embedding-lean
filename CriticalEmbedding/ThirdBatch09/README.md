@@ -5244,3 +5244,128 @@ wrapper or duplicate angle-integral proof. It also does not identify
 the positive-width Gaussian primary waves with the separate slow
 normal mean. The original C/D material and actual comparison-error
 producers remain required.
+
+## Registered primary and actual normal mean: complete error interface freeze
+
+This next edge consumes the same fields returned by export40 and
+the original material record constructor35. The complete public head
+below precedes any implementation. It is one further export of the
+existing pending T3.09.MTJ1 node, not a new accepted node.
+
+The actual positive angular rule is on samplingProbability of each
+original law. The input spatialMass is the original spatial coefficient,
+before restoring angular mass. The one let space restores this mass
+once; the physical constructor then multiplies the same rule.weight
+and takes its existing square root. C may be its already selected
+active-site subtype. Empty C remains valid and no inactive node or
+rule is invented. Only the selected angular measures are required
+finite; the original outer spatial measure may be infinite.
+
+The actual continuous Hermitian mean A retains the original outer
+measure and each original angular law. The actual family and every
+physical node are inputs; a finite family of selected positions is
+not silently extended to a common continuous mother. C's original
+GlobalSamplingPrimary.ofMaterialSource gives the relevant family
+when its genuine placement conditions hold.
+
+The five dependencies are:
+
+1. Original law, original spatial mass and already selected positive
+   rule define the same registered U, both real and imaginary positions,
+   their full positive-width Hermitian diagonal S and their original waves.
+2. spatialPrimary_registered_zero and the true stage-zero definition
+   give formalMean = T - S for the same demand T and U/U/U.
+3. Export40's chart-target identity on the same means gives
+   T - actualNormalStrain = W, including the actual masks and both
+   coordinate derivative slots.
+4. The one continuum T - A turns the actual two errors into A - S
+   and W - A. The first equality is global; the second transports its
+   already paid local jet after intersecting its window with the
+   actual open chart target.
+5. Export35 consumes those exact two fees, the existing movement
+   reserve, original exponent and zero loss. It returns the original
+   MaterialGridMeanData with identical count, fields, value and error.
+
+```lean
+/-- The registered spatial primary and the placed broad mean use the same observed
+Hermitian integral in both quadrature errors. -/
+open scoped NNReal in
+def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets
+    {n q cnt N : ℕ} {ι M BIdx F C Ξ Θ V₀ : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx] [Fintype C]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [MeasurableSpace Ξ] [MeasurableSpace Θ]
+    [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (phase : (ℕ ⊕ ℕ) → M → ℝ)
+    (wave : (ℕ ⊕ ℕ) → ℝ) (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (means : Fin cnt → QuarticMeanField n M)
+    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw
+      (0 : Fin 2).castSucc cnt means 0)
+    (ν : Measure Ξ) (law : Ξ → Measure Θ) (nodeX : C → Ξ)
+    [∀ c : C, IsFiniteMeasure (law (nodeX c))] (moments : C → Θ → V₀)
+    (rule : ∀ c, PositiveMomentRule (samplingProbability (law (nodeX c))) (moments c) N)
+    (spatialMass : C → ℝ) (nonneg : ∀ c, 0 ≤ spatialMass c)
+    (family : Ξ → GlobalSamplingPrimary Θ n M) (carrierWave : C → Fin N → ℝ)
+    (leading : ι → E n → ChartForm (E n)) :
+    let L := site.withMaterialPhases phase wave
+    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+    let params := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) stress βbasis basis site.atlas win r m rates raw
+    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc
+    let movement : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient
+    let error := (raw.meanError 0 : ℝ) * site.amplitude ^ (1 + 1 / 8 : ℝ)
+    let space := fun c : C ↦ spatialMass c * (law (nodeX c)).real Set.univ
+    let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=
+      ⟨spatialPrimaryWeight rule space (fun c ↦ family (nodeX c)) carrierWave, sampledPrimaryLabel⟩
+    let A := fun (i : ι) (y : E n) ↦ ∫ p, ∫ θ,
+      (family p).chartMean (L.chart i) θ y ∂(law p) ∂ν
+    let sampled := fun (i : ι) (y : E n) ↦ ∑ c, space c •
+      (∑ h, (rule c).weight h • (family (nodeX c)).chartMean (L.chart i) ((rule c).node h) y)
+    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →
+    movement ≤ raw.meanMovement 0 →
+    (∀ i, EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -
+      chartTensorField (L.chart i) (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G
+        (finiteNormalMean Finset.univ means).field) y) (leading i) (L.chart i).target) →
+    (∀ i z, z ∈ L.obs i → ∀ k ≤ grade, ∀ u t : E n,
+      ∃ left right : ℝ, left + right ≤ error * (‖u‖ * ‖t‖) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ A i y u t - sampled i y u t) z k L.δ left) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ leading i y u t - A i y u t) z k L.δ right)) →
+    MaterialGridMeanData (q := q) stress βbasis basis site phase wave r m rates raw U U U
+      (0 : Fin 2).castSucc
+```
+
+No new import, private declaration, source placeholder, or option
+is proposed. The original complete 40-export source is unchanged in
+this freeze. The two actual component-jet prices remain inputs. This
+step does not prove integrability merely by writing a Bochner integral,
+exchange integrals and derivatives, or pay a full positive-width field
+by quoting a zero-width Taylor coefficient estimate.
+
+The exact existing whole-function route is
+exists_joint_angular_spatial_price with the same already selected
+rule and real mixed Gaussian bounds. The coefficient-only
+exists_material_angular_spatial_strata and
+exists_original_hermitian_sampling require the actual positive-width
+reading identity, both Taylor remainders, original masses/Jacobian
+and whole observer-chain prices before they can supply this head.
+quadrature_bilinear_jet can convert an already paid whole observed
+ChartForm jet to the same two-direction price without a dimension
+factor, including zero directions.
+
+The more specialized B constructor with space1 = amplitude^(n*delta)
+requires a real identity with the restored mass, for example a true
+unit original mass or the exact already installed intensity reweighting.
+Matching only nodes does not match weights or primary fields.
+The general spatialPrimaryWeight constructor accepts the original
+restored space directly. This freeze changes no B/C producer path.
+
+The same original three agents checked the complete 49-line head,
+normalization, stage-zero identity and original local-jet APIs.
+There is no new native result. All 40 canonical MTJ exports remain
+UNVERIFIED: the only MTJ attempt failed upstream before its module
+or queries. The old 22 accepted nodes are frozen, one MTJ node is
+pending, and Theorem1 / PrescribedMetricTarget / full build remain OPEN.
