@@ -13710,6 +13710,136 @@ theorem finite_native_moment_layouts (countCap arityCap degree : ℕ) :
   have hc := Finset.single_le_sum (fun j _ => nn j) (Finset.mem_univ t)
   exact ⟨works t N hn,show cost t≤_ by linarith⟩
 
+/-- An admissible choice in the early strata carries both the raw Haar masses
+and its normalized polynomial moment rule on exactly the same slots. -/
+structure NativeFixedMomentPacket {k:ℕ} (arity:Fin k→ℕ) (degree slots:ℕ) where
+  rule : PositiveMomentRule (samplingProbability (nativeMomentHaar arity))
+    (nativeMomentRows arity degree) slots
+  full : Function.Surjective (fun a:Fin slots→ℝ =>
+    (∑ i,a i,∑ i,a i • nativeMomentRows arity degree (rule.node i)))
+  positive : ∀ i,0<(nativeMomentHaar arity).real univ*rule.weight i
+  mass : (∑ i,(nativeMomentHaar arity).real univ*rule.weight i)=(nativeMomentHaar arity).real univ
+  exact_polynomial : ∀ p:MvPolynomial
+    (Fin (Module.finrank ℝ ((j:Fin k)→NativeMarkSource 96 (arity j)))) ℝ,p.totalDegree≤degree →
+    (∑ i,((nativeMomentHaar arity).real univ*rule.weight i)*
+      MvPolynomial.eval (nativeMomentCoordinate arity (rule.node i)) p)=
+      ∫ θ,MvPolynomial.eval (nativeMomentCoordinate arity θ) p ∂(nativeMomentHaar arity)
+  sqrt_charge : ∀ (cost:Fin slots→ℝ) (bound:ℝ),0≤bound → (∀ i,cost i≤bound) →
+    (∑ i,Real.sqrt ((nativeMomentHaar arity).real univ*rule.weight i)*cost i)≤
+      Real.sqrt ((nativeMomentHaar arity).real univ)*Real.sqrt slots*bound
+
+/-- The rejected set and its mass are measured on the original angular body;
+the number of positions is the one already fixed by the early layout. -/
+theorem NativeMomentStrata.select {k degree slots:ℕ} {arity:Fin k→ℕ}
+    (paid:NativeMomentStrata arity degree slots) :
+    ∃ U:Fin slots→Set (nativeMomentBody arity),
+      (∀ i,IsOpen (U i) ∧ 0<nativeMomentHaar arity (U i)) ∧
+      ∃ rejection>0,∀ bad:Set (nativeMomentBody arity),
+        nativeMomentHaar arity bad≤ENNReal.ofReal rejection →
+        ∃ packet:NativeFixedMomentPacket arity degree slots,
+          ∀ i,packet.rule.node i∈U i ∧ packet.rule.node i∉bad := by
+  obtain ⟨U,opened,rejection,positive,select⟩:=paid
+  refine ⟨U,opened,rejection,positive,?_⟩
+  intro bad limit
+  obtain ⟨available,correct⟩:=select bad limit
+  obtain ⟨node,hits⟩:=available
+  obtain ⟨rule,same,rank,positive,mass,exactness,sqrtFee⟩:=correct node (fun i=>(hits i).1)
+  subst node
+  exact ⟨⟨rule,rank,positive,mass,exactness,sqrtFee⟩,hits⟩
+
+/-- A sampler may reject a different small set when choosing each slot.
+The correction applies to every resulting tuple in these same strata. -/
+def NativeMomentStrataAt {k:ℕ} (arity:Fin k→ℕ) (degree slots:ℕ) (rejection:ℝ) : Prop :=
+  ∃ U:Fin slots→Set (nativeMomentBody arity),
+    (∀ i,IsOpen (U i) ∧ 0<nativeMomentHaar arity (U i)) ∧
+    (∀ i (bad:Set (nativeMomentBody arity)),nativeMomentHaar arity bad≤ENNReal.ofReal rejection →
+      ∃ t∈U i,t∉bad) ∧
+    ∀ node:Fin slots→nativeMomentBody arity,(∀ i,node i∈U i) →
+      ∃ packet:NativeFixedMomentPacket arity degree slots,packet.rule.node=node
+
+theorem NativeMomentStrata.rejection_window {k degree slots:ℕ} {arity:Fin k→ℕ}
+    (paid:NativeMomentStrata arity degree slots) :
+    ∃ rejection>0,NativeMomentStrataAt arity degree slots rejection := by
+  obtain ⟨U,openU,size,hsize,select⟩:=paid
+  refine ⟨size,hsize,U,openU,?_,?_⟩
+  · intro j bad limit
+    obtain ⟨node,pick⟩:=(select bad limit).1
+    exact ⟨node j,pick j⟩
+  · intro node inside
+    have small:nativeMomentHaar arity (∅:Set (nativeMomentBody arity))≤ENNReal.ofReal size:=by simp
+    obtain ⟨rule,same,rank,positive,mass,exactness,sqrtFee⟩:=(select ∅ small).2 node inside
+    subst node
+    exact ⟨⟨rule,rank,positive,mass,exactness,sqrtFee⟩,rfl⟩
+
+theorem finite_native_moment_rejection (countCap arityCap degree slots:ℕ)
+    (layouts:∀ k≤countCap,∀ arity:Fin k→ℕ,(∀ j,arity j≤arityCap) → NativeMomentStrata arity degree slots) :
+    ∃ rejection>0,∀ k≤countCap,∀ arity:Fin k→ℕ,(∀ j,arity j≤arityCap) →
+      NativeMomentStrataAt arity degree slots rejection := by
+  classical
+  let Layout:=Σ k:Fin (countCap+1),Fin k.val→Fin (arityCap+1)
+  let arities:=fun t:Layout=>(fun j:Fin t.1.val=>(t.2 j).val)
+  have selected (t:Layout) := (layouts t.1.val (Nat.le_of_lt_succ t.1.isLt) (arities t)
+    (fun j=>Nat.le_of_lt_succ (t.2 j).isLt)).rejection_window
+  choose size positive fits using selected
+  let total:=1+∑ t:Layout,(size t)⁻¹
+  have inverse (t:Layout):0≤(size t)⁻¹:=inv_nonneg.mpr (positive t).le
+  have htotal:0<total:=lt_of_lt_of_le zero_lt_one (le_add_of_nonneg_right (Finset.sum_nonneg (fun t _=>inverse t)))
+  refine ⟨1/total,div_pos one_pos htotal,?_⟩
+  intro k hk arity ha
+  let t:Layout:=⟨⟨k,Nat.lt_succ_of_le hk⟩,fun j=>⟨arity j,Nat.lt_succ_of_le (ha j)⟩⟩
+  have le:(size t)⁻¹≤total:=by
+    have single:=Finset.single_le_sum (fun j (_:j∈(Finset.univ:Finset Layout))=>inverse j) (Finset.mem_univ t)
+    dsimp only [total]
+    linarith
+  have small:1/total≤size t:=(div_le_iff₀ htotal).mpr (calc
+    1=size t*(size t)⁻¹:=(mul_inv_cancel₀ (positive t).ne').symm
+    _≤size t*total:=mul_le_mul_of_nonneg_left le (positive t).le)
+  obtain ⟨U,hU,pick,correct⟩:=fits t
+  exact ⟨U,hU,fun j bad b=>pick j bad (b.trans (ENNReal.ofReal_le_ofReal small)),correct⟩
+
+def NativeFixedMomentPacket.atoms {k degree slots:ℕ} {arity:Fin k→ℕ}
+    (P:NativeFixedMomentPacket arity degree slots) : OriginalAngularAtoms (nativeMomentHaar arity) where
+  count:=slots
+  point:=P.rule.node
+  weight:=fun i=>(nativeMomentHaar arity).real univ*P.rule.weight i
+  positive:=P.positive
+  mass:=P.mass
+
+open Convergence Convergence.Smoothing Correction.Phase1 in
+/-- The true physical velocity, including the derivative of a spatial mask
+already present in either position, is charged at the same positive masses
+as the selected polynomial rule. -/
+theorem NativeFixedMomentPacket.physical_velocity {k degree slots:ℕ} {arity:Fin k→ℕ}
+    (P:NativeFixedMomentPacket arity degree slots)
+    (G:GlobalSamplingPrimary (nativeMomentBody arity) n M)
+    (x:M) (v:TangentSpace IM x) (cap:ℝ) (hcap:0≤cap)
+    (raw:∀ i,‖actualVelocity (I:=IM) (G.realPosition (P.rule.node i)) x v‖+
+      ‖actualVelocity (I:=IM) (G.imagPosition (P.rule.node i)) x v‖≤cap) :
+    (∑ i:Fin slots,‖actualVelocity (I:=IM) ((P.atoms.positions G).realPosition i) x v‖+
+      ‖actualVelocity (I:=IM) ((P.atoms.positions G).imagPosition i) x v‖)≤
+      Real.sqrt ((nativeMomentHaar arity).real univ)*Real.sqrt slots*cap := by
+  let cost:=fun i:Fin slots=>‖actualVelocity (I:=IM) (G.realPosition (P.rule.node i)) x v‖+
+    ‖actualVelocity (I:=IM) (G.imagPosition (P.rule.node i)) x v‖
+  have equal (i:Fin slots) (V:M→CriticalEmbedding.E (criticalDim n))
+      (smooth:ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ V) :
+      ‖actualVelocity (I:=IM) (Real.sqrt (P.atoms.weight i) • V) x v‖=
+        Real.sqrt (P.atoms.weight i)*‖actualVelocity (I:=IM) V x v‖ := by
+    rw [show actualVelocity (I:=IM) (Real.sqrt (P.atoms.weight i) • V) x =
+      Real.sqrt (P.atoms.weight i) • actualVelocity (I:=IM) V x from
+        ambientDerivative_const_rescale V smooth (Real.sqrt (P.atoms.weight i)) x]
+    simp only [ContinuousLinearMap.smul_apply,norm_smul,Real.norm_eq_abs,
+      abs_of_nonneg (Real.sqrt_nonneg _)]
+  calc
+    _=∑ i:Fin slots,Real.sqrt (P.atoms.weight i)*cost i:=by
+      apply Finset.sum_congr rfl
+      intro i _
+      change ‖actualVelocity (I:=IM) (Real.sqrt (P.atoms.weight i) • G.realPosition (P.rule.node i)) x v‖+
+        ‖actualVelocity (I:=IM) (Real.sqrt (P.atoms.weight i) • G.imagPosition (P.rule.node i)) x v‖=_
+      dsimp only [cost]
+      rw [equal i _ (G.realSmooth _),equal i _ (G.imagSmooth _),mul_add]
+    _≤_:=P.sqrt_charge cost cap hcap raw
+
+
 end NativeAngularMomentLayouts
 
 section FirstAnchoredMenu
@@ -15471,6 +15601,20 @@ theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_layouts (degree:�
         NativeMomentStrata arity degree slots ∧
         Real.sqrt ((nativeMomentHaar arity).real univ)*Real.sqrt slots≤amplitude :=
   finite_native_moment_layouts _ _ degree
+
+/-- The correction size, the allowable rejected Haar mass and the physical
+square-root amplitude sum are fixed over the complete early set of layouts. -/
+theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_packets (degree:ℕ) :
+    ∃ slots>0,∃ amplitude>0,∃ rejection>0,
+      ∀ k:ℕ,k≤∑ u:«ι»,Fintype.card (anchors.Label u true) →
+      ∀ arity:Fin k→ℕ,(∀ j,arity j≤anchors.momentArityBound) →
+        NativeMomentStrataAt arity degree slots rejection ∧
+        Real.sqrt ((nativeMomentHaar arity).real univ)*Real.sqrt slots≤amplitude := by
+  obtain ⟨slots,count,amplitude,positive,buy⟩:=anchors.initial_fixed_moment_layouts degree
+  obtain ⟨rejection,hr,correct⟩:=finite_native_moment_rejection _ _ degree slots
+    (fun k hk arity ha=>(buy k hk arity ha).1)
+  exact ⟨slots,count,amplitude,positive,rejection,hr,fun k hk arity ha=>
+    ⟨correct k hk arity ha,(buy k hk arity ha).2⟩⟩
 
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_strata
     {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
@@ -25218,6 +25362,10 @@ end OriginalReferenceSampling
 #print axioms FiniteGaussianChartRooms.original_fixed_moment_quote_entrance
 #print axioms finite_native_moment_layouts
 #print axioms OriginalTerminalTemplates.Anchors.initial_fixed_moment_layouts
+#print axioms OriginalTerminalTemplates.Anchors.initial_fixed_moment_packets
+#print axioms finite_native_moment_rejection
+#print axioms NativeMomentStrata.select
+#print axioms NativeFixedMomentPacket.physical_velocity
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_strata
 #print axioms OriginalTerminalTemplates.Anchors.first_fixed_moment_material_at_sampled_exponent
 #print axioms OriginalTerminalTemplates.Anchors.first_weak_window_at_initial_entry_at_scale
