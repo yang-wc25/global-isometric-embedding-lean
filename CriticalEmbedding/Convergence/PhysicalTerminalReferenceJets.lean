@@ -32,6 +32,12 @@ local notation "IM" => 𝓘(ℝ, X)
 local notation "IY" => 𝓘(ℝ, Y)
 local notation "Scale" => {r : ℝ // 0 < r}
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+local instance (priority := 2100) terminalReferenceChartNorm {Z : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] : SeminormedAddCommGroup (ChartForm Z) :=
+  inferInstanceAs (SeminormedAddCommGroup (Z →L[ℝ] (Z →L[ℝ] ℝ)))
+
 /-- Express the actual displacement at the receiving scale in the waveform
 coordinates. The target prefactor t/s comes from the physical increment,
 whereas the source dilation has the reciprocal factor. -/
@@ -43,7 +49,7 @@ theorem installationDisplacement_recenter (F G P : M → Y) (e : OpenPartialHome
   have point : d + (t : ℝ) • terminalObservation d t c s y = c + (s : ℝ) • y := by
     unfold terminalObservation
     rw [smul_add,smul_smul,smul_smul,mul_inv_cancel₀ t.property.ne',one_smul,
-      show (t : ℝ)*((s : ℝ)/(t : ℝ)) = (s : ℝ) by field_simp]
+      show (t : ℝ)*((s : ℝ)/(t : ℝ)) = (s : ℝ) by field_simp [t.property.ne']]
     abel
   rw [step]
   change P (e.symm (c + (s : ℝ) • y)) =
@@ -89,7 +95,9 @@ theorem installationDisplacement_jet_at_receiving_scale (F G P : M → Y) (e : O
   rw [pow_succ]
   have cancel : (t : ℝ)/(s : ℝ)*r = 1 := by dsimp [r]; field_simp [s.property.ne',t.property.ne']
   calc
-    _ = ((t : ℝ)/(s : ℝ)*r) * (r^k * ‖iteratedFDeriv ℝ (k+1) packet (obs y)‖) := by ring
+    _ = ((t : ℝ)/(s : ℝ)*r) * (r^k * ‖iteratedFDeriv ℝ (k+1) packet (obs y)‖) := by
+      dsimp only [obs,terminalObservation,r]
+      ring
     _ = _ := by rw [cancel,one_mul]
 
 section Strong
@@ -101,7 +109,8 @@ structure StrongPositionMaterial (n : ℕ) (Harm Channel : Type*) where
   terms : Finset Harm
   channels : Finset Channel
   phase : Harm → E n → ℝ
-  compact domain : Set (E n)
+  compact : Set (E n)
+  domain : Set (E n)
   compactBody : IsCompact compact
   openDomain : IsOpen domain
   inside : compact ⊆ domain
@@ -119,7 +128,8 @@ structure StrongPositionWindow (S : StrongPositionMaterial n Harm Channel) (J : 
   radius : (t : ℝ) ≤ 1
   ratio : ∀ h ∈ S.terms, (t : ℝ)/(oldWidth h : ℝ) ≤
     (1 + ∑ h ∈ S.terms, ∑ q ∈ S.channels, oldCost q h)⁻¹
-  openSet observed : Set X
+  openSet : Set X
+  observed : Set X
   openBuffer : IsOpen openSet
   inside : observed ⊆ openSet
   material : MapsTo (fun y ↦ d + (t : ℝ) • y) openSet S.domain
@@ -137,7 +147,7 @@ structure StrongPositionWindow (S : StrongPositionMaterial n Harm Channel) (J : 
 
 def StrongPositionWindow.field {S : StrongPositionMaterial n Harm Channel} {J : ℕ}
     {Q : Channel → Harm → ℝ} {d : X} {t : Scale} (w : StrongPositionWindow S J Q d t) : X → Y :=
-  nativeStrongFramePacket S.channels S.terms S.phase w.coeff w.angle w.frame d t
+  Endpoint.nativeStrongFramePacket S.channels S.terms S.phase w.coeff w.angle w.frame d t
 
 theorem StrongPositionMaterial.exists_price (S : StrongPositionMaterial n Harm Channel) (J : ℕ) :
     ∃ B : ℝ, 0 < B ∧ ∀ Q : Channel → Harm → ℝ, (∀ q ∈ S.channels, ∀ h ∈ S.terms, 0 ≤ Q q h) →
@@ -255,6 +265,7 @@ private theorem exists_masked_position_price (J : ℕ) (φ : Label → X → ℝ
     (harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
       (p.accel l (point y)).1 (p.accel l (point y)).2 (nativePhase (p.phase l) c s y))
   let budget := fun l ↦ pr.mask l * pr.transport l * pr.accel l
+  have order_eq : TerminalFourierData.harmonicOrder = (fun i : Fin 2 => (i.val : ℤ) + 1) := rfl
   have width (r : Scale) (h : (s : ℝ)/(r : ℝ) ≤ t) : (s : ℝ) ≤ r := by
     simpa only [one_mul] using (div_le_iff₀ r.property).mp (h.trans ht)
   have rows (l : Label) : JetBudget (J+1) nativeScale O S (field l) (B*budget l) := by
@@ -263,7 +274,7 @@ private theorem exists_masked_position_price (J : ℕ) (φ : Label → X → ℝ
       (width _ (valid.widths l).2.2) O S (p.mask l) (p.transport l) (p.accel l)
       openO obs mat comp (valid.masks l) (valid.transports l) (valid.accelerations l) 0
     have paid : JetBudget (J+1) nativeScale O S (field l) (cost l*pr.mask l*pr.transport l*pr.accel l) := by
-      simpa only [field,point,phase,TerminalFourierData.harmonicOrder,zero_add] using u
+      simpa only [field,point,phase,order_eq,zero_add] using u
     apply JetBudget.le paid
     calc
       _ ≤ B*pr.mask l*pr.transport l*pr.accel l :=
@@ -302,7 +313,7 @@ private theorem exists_signed_column_price (J : ℕ) (φ : X → ℝ) (K Ω : Se
   have got := use d s (fun _ ↦ r) hs (fun _ _ ↦ by rw [hδ]; exact ratio) O S (fun _ _ ↦ q) (fun _ _ ↦ angle)
     (fun _ ↦ f) hO hS mat comp (fun _ _ _ _ ↦ reg) (fun _ _ _ _ ↦ val)
     (fun _ _ _ _ ↦ deriv) (fun _ _ ↦ frame)
-  cases tag <;> simpa [nativeStrongFramePacket,nativeStrongCoefficient,angle,add_comm (-(Real.pi/2)),
+  cases tag <;> simpa [Endpoint.nativeStrongFramePacket,Endpoint.nativeStrongCoefficient,angle,add_comm (-(Real.pi/2)),
     ← sub_eq_add_neg,Real.cos_sub_pi_div_two] using got
 
 /-- The high-order inputs used for the position calculation. The order for
@@ -400,7 +411,7 @@ theorem exists_terminal_divided_position_price (J : ℕ) (φ : Label → X → �
     apply Finset.sum_le_sum
     intro g _
     simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
-    have count : (w.plan.scheme o g).count ≤ 5 := by cases w.plan.scheme o g <;> decide
+    have count : (w.plan.scheme o g).count ≤ 5 := by cases w.plan.scheme o g <;> simp [Funding.count]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast count) (hprice o).le
   have same : packetPosition Finset.univ w.b w.donorColumn = fun y ↦ ∑ e, field e y := by
     funext y
@@ -748,3 +759,4 @@ end Final
 
 end CriticalEmbedding.Convergence
 end
+

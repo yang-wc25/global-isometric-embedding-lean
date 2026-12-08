@@ -15,6 +15,24 @@ open scoped ContDiff Topology TensorProduct BigOperators
 namespace CriticalEmbedding.Convergence
 open Smoothing Installation Correction.Phase1 Endpoint
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev feedbackDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2300] feedbackDualSeminorm
+
+private abbrev feedbackFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev feedbackFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] feedbackFormNorm feedbackFormSeminorm
+
 section Stress
 variable {V S : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -39,7 +57,8 @@ private def feedbackStressDual (j : S ≃ₗ[ℝ] SymmetricSquare V) (B : ChartF
 private theorem feedbackStressDual_product (j : S ≃ₗ[ℝ] SymmetricSquare V)
     (B : ChartForm V) (a b : V) :
     feedbackStressDual j B (j.symm (symmetricSquareProduct V a b)) = (B a b + B b a)/2 := by
-  change symmetricBilinearDescend _ _ (j (j.symm _)) = _
+  change symmetricBilinearDescend (feedbackSymmetricForm B) (feedbackSymmetricForm_symm B)
+    (j (j.symm (symmetricSquareProduct V a b))) = _
   rw [j.apply_symm_apply, symmetricBilinearDescend_product] <;> rfl
 
 private theorem feedbackDual_ext (j : S ≃ₗ[ℝ] SymmetricSquare V) (P Q : StrongDual ℝ S)
@@ -113,7 +132,8 @@ theorem integerFeedbackRow_product (j : S ≃ₗ[ℝ] SymmetricSquare X) (w : �
     {G : X → Y} {z : X} (smooth : ContDiffAt ℝ ∞ G z) (C : X → X) (a b : X) :
     integerFeedbackRow j w G C z (j.symm (symmetricSquareProduct X a b)) =
       -w * packetLeviCivitaForm G C z a b := by
-  change -w * (integerFeedbackStressRead j (packetLeviCivitaForm G C z) _) = _
+  change -w * (integerFeedbackStressRead j (packetLeviCivitaForm G C z)
+    (j.symm (symmetricSquareProduct X a b))) = _
   rw [integerFeedbackStressRead_product, ← integerFeedback_lc_symmetric smooth C a b]
   ring
 
@@ -291,7 +311,13 @@ theorem IntegerReturnInput.normalize {Ω Z K : Set X} {ell u : ℝ} {N : ℕ} {T
     (input : IntegerReturnInput Ω Z K ell N u T) (openΩ : IsOpen Ω) (sample : Z ⊆ Ω) (hu : 0 < u) :
     IntegerReturnInput Ω Z K ell N 1 (u⁻¹ • T) := by
   obtain ⟨sr,si,out,table⟩ := input
-  refine ⟨sr.const_smul _,si.const_smul _,?_,?_⟩
+  have realSmooth : ContDiffOn ℝ ∞ (u⁻¹ • T).1 Ω := by
+    change ContDiffOn ℝ ∞ (fun y : X => (u⁻¹ : ℝ) • T.1 y) Ω
+    exact sr.const_smul (u⁻¹ : ℝ)
+  have imagSmooth : ContDiffOn ℝ ∞ (u⁻¹ • T).2 Ω := by
+    change ContDiffOn ℝ ∞ (fun y : X => (u⁻¹ : ℝ) • T.2 y) Ω
+    exact si.const_smul (u⁻¹ : ℝ)
+  refine ⟨realSmooth,imagSmooth,?_,?_⟩
   · intro z hz off
     obtain ⟨hr,hi⟩ := out z hz off
     change u⁻¹ • T.1 z = 0 ∧ u⁻¹ • T.2 z = 0
@@ -632,4 +658,5 @@ theorem exists_integerReturn_geometry_budget
 
 end CriticalEmbedding.Convergence
 end
+
 
