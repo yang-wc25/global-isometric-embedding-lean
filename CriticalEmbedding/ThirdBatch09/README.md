@@ -5369,3 +5369,70 @@ There is no new native result. All 40 canonical MTJ exports remain
 UNVERIFIED: the only MTJ attempt failed upstream before its module
 or queries. The old 22 accepted nodes are frozen, one MTJ node is
 pending, and Theorem1 / PrescribedMetricTarget / full build remain OPEN.
+
+## Original-mass registered-primary errors implemented
+
+The complete 49-line head and five-step dependency graph were frozen
+before proof at
+[d35cc544](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/d35cc544c9e653cfebe2595676e60a95bb9ba59e),
+registered in
+[7501774562](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7501774562).
+The canonical module now contains its exact head and a 46-line body
+(47 lines when counting the head's := by delimiter).
+
+The original registered-zero theorem sees the same selected angular
+rules, original spatial masses times original angular masses, actual
+full family at the same nodes, carrier waves and integer labels.
+Applying target-minus to that equality gives the true stage-zero
+formalMean = T - S. The selected continuum is T - A, with A retaining
+the original double integral. The left jet is transferred by a global
+function equality. For the right jet, the true observer point lies in
+the chart target. Its original window is intersected with that target,
+and the same full tensor target identity gives
+(T - A) - normalStrain = W - A. The old ContDiffWithinAt, exact same
+derivative order, width and fee transfer through the existing EqOn
+and restrict_bound APIs.
+
+The body calls export35 exactly once with the original source,
+means, raw book, r/m and U/U/U. It keeps the original movement reserve,
+exponent equality, zero loss and fee sum. It introduces no separate
+target-derivative estimate, new integration claim, replacement source,
+field, rule, node, wave or price. The nodewise original angular mass
+is restored once. A caller must not pass an already restored space
+as spatialMass.
+
+The module now has 255257 characters and 4454 split lines,
+with 41 public exports. This 96-line append changes no prior source;
+deleting it restores the full prior 40-export module exactly.
+No private declaration, import, option, placeholder or custom axiom
+was added. Root and the same original three agents independently
+checked the original API arguments, both error signs, same-field
+identity and local-window directions. This is source review only.
+
+At the frozen d35cc544 source the six known import blockers were
+again fetched in full and compared with the previous d040b986
+baseline. All six were identical. The only actual MTJ attempt remains
+[FAIL7488626906](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7488626906),
+which never reached MTJ or the named type/axiom queries. No unchanged
+failure is resubmitted and no alternate runtime is used.
+All 41 exports remain UNVERIFIED in the same one pending node;
+the 22 earlier accepted nodes remain frozen.
+
+### The actual next price edge
+
+The original quadrature_bilinear_jet already converts a paid
+observation ChartForm jet to the exact two-direction price.
+It can be called twice, on A - S and W - A; each may keep its own
+open window. Within-derivative bounds can be converted on those
+windows by iteratedFDerivWithin_of_isOpen. Adding the two fees and
+multiplying by the nonnegative product of the two direction norms
+fills the present input directly. No duplicate wrapper is needed.
+
+What remains is an actual whole positive-width observation tensor
+estimate for the same primary and the same original laws and nodes.
+The existing coefficient-only estimates are insufficient on their
+own: the same physical Hermitian reading, both Taylor remainder
+terms, masses/Jacobian and whole observer derivative chain must be
+retained. These actual price producers remain with their original
+C/B owners. Theorem1, PrescribedMetricTarget and the complete
+repository build remain OPEN.

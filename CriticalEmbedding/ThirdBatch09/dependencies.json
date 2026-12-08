@@ -2907,7 +2907,8 @@
         "CriticalEmbedding.Endpoint.exists_early_grid_material_support_assignment",
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sources",
         "CriticalEmbedding.Endpoint.exists_physical_cover_grid_material_support_assignment",
-        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_covered_placed_physical_grid_zeroMean_sources"
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_covered_placed_physical_grid_zeroMean_sources",
+        "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2920,7 +2921,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "forty canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
+      "status": "forty-one canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2941,12 +2942,13 @@
         "Export35 supplies the true old-typed observer readings and paid movement from the same original source. Reserve C=(grade+3)*broad coefficient in meanMovement0 before the final book and h. The actual formal-to-continuum and continuum-to-same-finite-normal comparison jets at h^(9/8) are still owed by the original C/B construction.",
         "The C-owned transported NormalMeanReading proposal remains unauthorized and unapplied; exports33–35 instead reuse the original active/inactive constructors and do not depend on that change.",
         "The actual second/fine target, higher positive Taylor grades, actual angular/spatial quadrature and unconditional producer remain distinct original-owner work.",
+        "Export41 now identifies source35's actual errors with the same original-integral A minus registered full sampled diagonal S and actual weighted leading W minus A, using normalized angular rules with original masses restored once. The complete positive-width observation ChartForm jet prices and the true same-family/node/weight identities are still original C/B obligations; no coefficient-only bound closes them.",
         "PrescribedMetricTarget, Theorem1 and the whole repository build remain OPEN."
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 249361,
-        "lines": 4358,
+        "chars": 255257,
+        "lines": 4454,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
@@ -2966,7 +2968,7 @@
         "original_public_interfaces_preserved": true,
         "refactored_body_scope": "Historical source24 shared numerical proof and source37 shared occupied-cell assignment only. This batch changes no existing declaration.",
         "latest_append_preserves_previous_source": true,
-        "latest_change_scope": "Append only the frozen public40. Removing its exact 205-line insertion restores the full prior 39-export source. Historical public24/public37 body refactors are unchanged."
+        "latest_change_scope": "Append only frozen public41. Removing the exact 96-line insertion restores the full prior 40-export source; historical public24/public37 refactors remain unchanged."
       },
       "native_attempts": [
         {
@@ -3118,52 +3120,43 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "ref": "d040b986678e81b3046ac93bcf0616fa79dc65b1",
-        "comparison": "All six complete files compared directly with 3ce42dcf; each remains exactly unchanged from that earlier actual read and its fa9b1f32/d1c90180 baseline. No hashes computed.",
-        "checks": [
+        "source_commit": "d35cc544c9e653cfebe2595676e60a95bb9ba59e",
+        "compared_to": "d040b986678e81b3046ac93bcf0616fa79dc65b1",
+        "method": "Full source strings read and compared; no digest calculation.",
+        "files": [
           {
-            "kind": "blocker",
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
-            "chars": 19295,
-            "baselinePresent": true,
+            "length": 19295,
             "unchanged": true
           },
           {
-            "kind": "blocker",
             "path": "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
-            "chars": 27930,
-            "baselinePresent": true,
+            "length": 27930,
             "unchanged": true
           },
           {
-            "kind": "blocker",
             "path": "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
-            "chars": 16440,
-            "baselinePresent": true,
+            "length": 16440,
             "unchanged": true
           },
           {
-            "kind": "blocker",
             "path": "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean",
-            "chars": 19345,
-            "baselinePresent": true,
+            "length": 19345,
             "unchanged": true
           },
           {
-            "kind": "blocker",
             "path": "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean",
-            "chars": 11945,
-            "baselinePresent": true,
+            "length": 11945,
             "unchanged": true
           },
           {
-            "kind": "blocker",
             "path": "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean",
-            "chars": 9171,
-            "baselinePresent": true,
+            "length": 9171,
             "unchanged": true
           }
-        ]
+        ],
+        "all_unchanged": true,
+        "native_action": "Do not rerun the unchanged known import failure; do not modify other owners' paths."
       },
       "coordinate_readout_extension": {
         "status": "canonical body implemented after exact interface freeze; moment and Gram parts independently cross-reviewed, native compile pending",
@@ -5508,7 +5501,7 @@
         "ownership": "C's actual positive-width primary family, angle law and joint election retain their existing ownership. No equality between positive-width primary waves and the separate slow normal mean is asserted."
       },
       "registered_primary_error_extension": {
-        "status": "Complete 49-line public head and dependency graph frozen before implementation. Canonical source retains 40 unverified exports.",
+        "status": "Frozen 49-line public head now implemented by 46 body lines (47 including the := by delimiter); all 41 canonical exports remain unverified.",
         "public_name": "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets",
         "public_header": "/-- The registered spatial primary and the placed broad mean use the same observed\nHermitian integral in both quadrature errors. -/\nopen scoped NNReal in\ndef _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets\n    {n q cnt N : ℕ} {ι M BIdx F C Ξ Θ V₀ : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx] [Fintype C]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [MeasurableSpace Ξ] [MeasurableSpace Θ]\n    [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]\n    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))\n    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)\n    (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (phase : (ℕ ⊕ ℕ) → M → ℝ)\n    (wave : (ℕ ⊕ ℕ) → ℝ) (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)\n    (means : Fin cnt → QuarticMeanField n M)\n    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw\n      (0 : Fin 2).castSucc cnt means 0)\n    (ν : Measure Ξ) (law : Ξ → Measure Θ) (nodeX : C → Ξ)\n    [∀ c : C, IsFiniteMeasure (law (nodeX c))] (moments : C → Θ → V₀)\n    (rule : ∀ c, PositiveMomentRule (samplingProbability (law (nodeX c))) (moments c) N)\n    (spatialMass : C → ℝ) (nonneg : ∀ c, 0 ≤ spatialMass c)\n    (family : Ξ → GlobalSamplingPrimary Θ n M) (carrierWave : C → Fin N → ℝ)\n    (leading : ι → E n → ChartForm (E n)) :\n    let L := site.withMaterialPhases phase wave\n    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩\n    let params := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) stress βbasis basis site.atlas win r m rates raw\n    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc\n    let movement : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient\n    let error := (raw.meanError 0 : ℝ) * site.amplitude ^ (1 + 1 / 8 : ℝ)\n    let space := fun c : C ↦ spatialMass c * (law (nodeX c)).real Set.univ\n    let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=\n      ⟨spatialPrimaryWeight rule space (fun c ↦ family (nodeX c)) carrierWave, sampledPrimaryLabel⟩\n    let A := fun (i : ι) (y : E n) ↦ ∫ p, ∫ θ,\n      (family p).chartMean (L.chart i) θ y ∂(law p) ∂ν\n    let sampled := fun (i : ι) (y : E n) ↦ ∑ c, space c •\n      (∑ h, (rule c).weight h • (family (nodeX c)).chartMean (L.chart i) ((rule c).node h) y)\n    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →\n    movement ≤ raw.meanMovement 0 →\n    (∀ i, EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -\n      chartTensorField (L.chart i) (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G\n        (finiteNormalMean Finset.univ means).field) y) (leading i) (L.chart i).target) →\n    (∀ i z, z ∈ L.obs i → ∀ k ≤ grade, ∀ u t : E n,\n      ∃ left right : ℝ, left + right ≤ error * (‖u‖ * ‖t‖) ∧\n        Nonempty (QuarticComponentJet (fun y ↦ A i y u t - sampled i y u t) z k L.δ left) ∧\n        Nonempty (QuarticComponentJet (fun y ↦ leading i y u t - A i y u t) z k L.δ right)) →\n    MaterialGridMeanData (q := q) stress βbasis basis site phase wave r m rates raw U U U\n      (0 : Fin 2).castSucc",
         "new_imports": [],
@@ -5573,8 +5566,24 @@
           "reuse_bridge": "Check actual U carrier/weight definitions, original mass restoration, whole-function price route and exact APIs.",
           "audit": "Independently check signs, original-mass counting, both direction slots, local chart-target transport and remaining real prices."
         },
-        "native_status": "No new body or native run in this freeze. The original upstream failure never reached MTJ or named queries; 40 exports remain UNVERIFIED, one pending node, and 22 earlier accepted nodes are frozen.",
-        "specific_B_boundary": "PhysicalSpatialQuarticAssembly's specialized space1=amplitude^(n*delta) constructor does not automatically equal the original-angular-mass-restored U. Match actual mass=1 or prove the precise intensity reweighting; the general spatialPrimaryWeight constructor accepts this same restored space directly."
+        "native_status": "All 41 canonical MTJ exports are UNVERIFIED. The only native attempt failed upstream before MTJ or any named query. Six known blocker files were completely read and unchanged at d35cc544; no identical-failure resubmission.",
+        "specific_B_boundary": "PhysicalSpatialQuarticAssembly's specialized space1=amplitude^(n*delta) constructor does not automatically equal the original-angular-mass-restored U. Match actual mass=1 or prove the precise intensity reweighting; the general spatialPrimaryWeight constructor accepts this same restored space directly.",
+        "interface_freeze_commit": "d35cc544c9e653cfebe2595676e60a95bb9ba59e",
+        "interface_claim": 7501774562,
+        "implementation": {
+          "proof_body": "  classical\n  intro L win params grade movement error space U A sampled width loss0 reserve read costs\n  refine MaterialGridMeanData.of_broad_physical_error_jets (q := q) stress βbasis basis site\n    phase wave r m rates raw U U U means source width loss0 reserve ?_\n  intro i z hz k hk u t\n  obtain ⟨left, right, paid, leftJet, ⟨rightJet⟩⟩ := costs i z hz k hk u t\n  let target (y : E n) := quarticPacketComponent (L.chart i) u t L.demand.val y\n  let strain (y : E n) := quarticPacketComponent (L.chart i) u t\n    (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y\n  let continuum (y : E n) := target y - A i y u t\n  have nonnegSpace (c : C) : 0 ≤ space c := mul_nonneg (nonneg c) ENNReal.toReal_nonneg\n  have formal (y : E n) :\n      (mixedChartLift L U U U (0 : Fin 2).castSucc).formalMean i (L.chart i) u t y =\n        target y - sampled i y u t := by\n    exact congrArg (fun x : ℝ ↦ target y - x)\n      (spatialPrimary_registered_zero rule space nonnegSpace (fun c ↦ family (nodeX c))\n        carrierWave (L.phase i) (L.wavelength i) (L.chart i) y u t)\n  refine ⟨continuum, left, right, paid, ?_, ?_⟩\n  · have same : (fun y ↦\n        (mixedChartLift L U U U (0 : Fin 2).castSucc).formalMean i (L.chart i) u t y -\n          continuum y) = (fun y ↦ A i y u t - sampled i y u t) := by\n      funext y\n      rw [formal y]\n      change (target y - sampled i y u t) - (target y - A i y u t) = _\n      ring\n    rw [same]\n    exact leftJet\n  · change Nonempty (QuarticComponentJet (fun y ↦ continuum y - strain y) z k L.δ right)\n    let W := rightJet.window ∩ (L.chart i).target\n    have openW : IsOpen W := rightJet.isOpen.inter (L.chart i).open_target\n    have memW : z ∈ W := ⟨rightJet.mem,\n      nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff i) (L.center i) L.scale hz⟩\n    have same : EqOn (fun y ↦ continuum y - strain y)\n        (fun y ↦ leading i y u t - A i y u t) W := by\n      intro y hy\n      have point := congrArg (fun Q : ChartForm (E n) ↦ Q u t) (read i hy.2)\n      change target y - strain y = leading i y u t at point\n      change (target y - A i y u t) - strain y = _\n      calc\n        _ = (target y - strain y) - A i y u t := by ring\n        _ = _ := congrArg (fun q : ℝ ↦ q - A i y u t) point\n    refine ⟨⟨W, openW, memW, ?_, ?_⟩⟩\n    · exact (rightJet.reg.mono (show W ⊆ rightJet.window from Set.inter_subset_left)).congr_of_mem\n        (fun _ hy ↦ same hy) memW\n    · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k memW]\n      exact rightJet.restrict_bound openW memW\n",
+          "body_lines": 46,
+          "head_lines": 49,
+          "net_added_lines": 96,
+          "source_chars": 255257,
+          "source_lines": 4454,
+          "existing_source_preserved": true,
+          "new_imports": [],
+          "new_private": [],
+          "new_options": [],
+          "source_placeholders": [],
+          "review": "Root and the same original three agents checked the frozen head, same original registered rule/space/family/waves, the true stage-zero difference and same-price local-window transport. Source review only; no native acceptance."
+        }
       }
     }
   ],
@@ -5742,7 +5751,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "forty canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
+      "status": "forty-one canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906

@@ -4354,4 +4354,100 @@ theorem SpatialGaussianFamily.exists_uniform_covered_placed_physical_grid_zeroMe
     upper lower frame row (fun a ↦ (geom a).2.2) lowerPos frameJets shape classBound
     rowJets floors rowTotals frames stressCap many
 
+/-- The registered spatial primary and the placed broad mean use the same observed
+Hermitian integral in both quadrature errors. -/
+open scoped NNReal in
+def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets
+    {n q cnt N : ℕ} {ι M BIdx F C Ξ Θ V₀ : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx] [Fintype C]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [MeasurableSpace Ξ] [MeasurableSpace Θ]
+    [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (phase : (ℕ ⊕ ℕ) → M → ℝ)
+    (wave : (ℕ ⊕ ℕ) → ℝ) (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (means : Fin cnt → QuarticMeanField n M)
+    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw
+      (0 : Fin 2).castSucc cnt means 0)
+    (ν : Measure Ξ) (law : Ξ → Measure Θ) (nodeX : C → Ξ)
+    [∀ c : C, IsFiniteMeasure (law (nodeX c))] (moments : C → Θ → V₀)
+    (rule : ∀ c, PositiveMomentRule (samplingProbability (law (nodeX c))) (moments c) N)
+    (spatialMass : C → ℝ) (nonneg : ∀ c, 0 ≤ spatialMass c)
+    (family : Ξ → GlobalSamplingPrimary Θ n M) (carrierWave : C → Fin N → ℝ)
+    (leading : ι → E n → ChartForm (E n)) :
+    let L := site.withMaterialPhases phase wave
+    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+    let params := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) stress βbasis basis site.atlas win r m rates raw
+    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc
+    let movement : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient
+    let error := (raw.meanError 0 : ℝ) * site.amplitude ^ (1 + 1 / 8 : ℝ)
+    let space := fun c : C ↦ spatialMass c * (law (nodeX c)).real Set.univ
+    let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=
+      ⟨spatialPrimaryWeight rule space (fun c ↦ family (nodeX c)) carrierWave, sampledPrimaryLabel⟩
+    let A := fun (i : ι) (y : E n) ↦ ∫ p, ∫ θ,
+      (family p).chartMean (L.chart i) θ y ∂(law p) ∂ν
+    let sampled := fun (i : ι) (y : E n) ↦ ∑ c, space c •
+      (∑ h, (rule c).weight h • (family (nodeX c)).chartMean (L.chart i) ((rule c).node h) y)
+    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →
+    movement ≤ raw.meanMovement 0 →
+    (∀ i, EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -
+      chartTensorField (L.chart i) (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G
+        (finiteNormalMean Finset.univ means).field) y) (leading i) (L.chart i).target) →
+    (∀ i z, z ∈ L.obs i → ∀ k ≤ grade, ∀ u t : E n,
+      ∃ left right : ℝ, left + right ≤ error * (‖u‖ * ‖t‖) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ A i y u t - sampled i y u t) z k L.δ left) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ leading i y u t - A i y u t) z k L.δ right)) →
+    MaterialGridMeanData (q := q) stress βbasis basis site phase wave r m rates raw U U U
+      (0 : Fin 2).castSucc := by
+  classical
+  intro L win params grade movement error space U A sampled width loss0 reserve read costs
+  refine MaterialGridMeanData.of_broad_physical_error_jets (q := q) stress βbasis basis site
+    phase wave r m rates raw U U U means source width loss0 reserve ?_
+  intro i z hz k hk u t
+  obtain ⟨left, right, paid, leftJet, ⟨rightJet⟩⟩ := costs i z hz k hk u t
+  let target (y : E n) := quarticPacketComponent (L.chart i) u t L.demand.val y
+  let strain (y : E n) := quarticPacketComponent (L.chart i) u t
+    (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y
+  let continuum (y : E n) := target y - A i y u t
+  have nonnegSpace (c : C) : 0 ≤ space c := mul_nonneg (nonneg c) ENNReal.toReal_nonneg
+  have formal (y : E n) :
+      (mixedChartLift L U U U (0 : Fin 2).castSucc).formalMean i (L.chart i) u t y =
+        target y - sampled i y u t := by
+    exact congrArg (fun x : ℝ ↦ target y - x)
+      (spatialPrimary_registered_zero rule space nonnegSpace (fun c ↦ family (nodeX c))
+        carrierWave (L.phase i) (L.wavelength i) (L.chart i) y u t)
+  refine ⟨continuum, left, right, paid, ?_, ?_⟩
+  · have same : (fun y ↦
+        (mixedChartLift L U U U (0 : Fin 2).castSucc).formalMean i (L.chart i) u t y -
+          continuum y) = (fun y ↦ A i y u t - sampled i y u t) := by
+      funext y
+      rw [formal y]
+      change (target y - sampled i y u t) - (target y - A i y u t) = _
+      ring
+    rw [same]
+    exact leftJet
+  · change Nonempty (QuarticComponentJet (fun y ↦ continuum y - strain y) z k L.δ right)
+    let W := rightJet.window ∩ (L.chart i).target
+    have openW : IsOpen W := rightJet.isOpen.inter (L.chart i).open_target
+    have memW : z ∈ W := ⟨rightJet.mem,
+      nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff i) (L.center i) L.scale hz⟩
+    have same : EqOn (fun y ↦ continuum y - strain y)
+        (fun y ↦ leading i y u t - A i y u t) W := by
+      intro y hy
+      have point := congrArg (fun Q : ChartForm (E n) ↦ Q u t) (read i hy.2)
+      change target y - strain y = leading i y u t at point
+      change (target y - A i y u t) - strain y = _
+      calc
+        _ = (target y - strain y) - A i y u t := by ring
+        _ = _ := congrArg (fun q : ℝ ↦ q - A i y u t) point
+    refine ⟨⟨W, openW, memW, ?_, ?_⟩⟩
+    · exact (rightJet.reg.mono (show W ⊆ rightJet.window from Set.inter_subset_left)).congr_of_mem
+        (fun _ hy ↦ same hy) memW
+    · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k memW]
+      exact rightJet.restrict_bound openW memW
+
 end CriticalEmbedding.Endpoint
