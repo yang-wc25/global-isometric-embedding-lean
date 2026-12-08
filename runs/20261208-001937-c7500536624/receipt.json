@@ -1,0 +1,90 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T00:28:40Z",
+  "commit_sha": "7d8e925d683ec35b9372130fa24eecbf6746e5bc",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 74,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeGlobalThom",
+    "CriticalEmbedding.Coefficients.RewrittenComplementElection",
+    "CriticalEmbedding.Coefficients.NativeOriginalMetricBlocks",
+    "CriticalEmbedding.Coefficients.NativeGaussianCrossingRows",
+    "CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.GlobalThom.small_total_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.GlobalThom.large_total_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_retained_shifted_thom",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_native_good_pair_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_good_path_spheres",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_funded_complements_on_bankLoss",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_full_rewritten_corank",
+    "CriticalEmbedding.Coefficients.FlagStarRows.integer_donor_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_fundedIntegerRawDeletion",
+    "CriticalEmbedding.Coefficients.FundedInertia.elect_funded_homogeneous",
+    "CriticalEmbedding.Coefficients.FundedInertia.funded_integer_inertia_region",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_metric_gaussian_installation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.buy_original_opened_spectrum",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elected_buffered_gaussian_graphs_for_original_metric"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeGlobalThom.lean": {
+      "bytes": 20611,
+      "git_blob_sha": "ce2b5386d39da78fec250fa75ad60d6a2e5f372b"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenComplementElection.lean": {
+      "bytes": 27000,
+      "git_blob_sha": "109f20bfb2ca95b3fc0618b4274596a0c68d6600"
+    },
+    "CriticalEmbedding/Coefficients/NativeOriginalMetricBlocks.lean": {
+      "bytes": 5826,
+      "git_blob_sha": "aaf6963e0d664d0bd8fe64a0968313fa236801b1"
+    },
+    "CriticalEmbedding/Coefficients/NativeGaussianCrossingRows.lean": {
+      "bytes": 12155,
+      "git_blob_sha": "3561deac8255e2115f6b821a03d47f50a5c245e2"
+    },
+    "CriticalEmbedding/Coefficients/NativeBufferedGaussianHistory.lean": {
+      "bytes": 23634,
+      "git_blob_sha": "93947ed6f0303a520fcfbb003b5082dbc4eecb02"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeGlobalThom CriticalEmbedding.Coefficients.RewrittenComplementElection CriticalEmbedding.Coefficients.NativeOriginalMetricBlocks CriticalEmbedding.Coefficients.NativeGaussianCrossingRows CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory",
+      "exit_code": 1,
+      "duration_sec": 527.44,
+      "output_bytes": 1763259
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 594.7
+}
