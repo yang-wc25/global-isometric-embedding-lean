@@ -7648,3 +7648,54 @@ theorem stabilized_relative_zero_index_eq_in_fixed_chart {n : ℕ} {M : Type*}
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+/-- Assemble the material and residual normal columns and a varying last axis
+into a continuous family of complete linear frames on the given set. -/
+theorem exists_continuous_stabilized_residual_frame (n : ℕ) {P : Type*}
+    [TopologicalSpace P] (U : Set P) (di : P → PreEu n →L[ℝ] PreEu (2*n))
+    (J : P → PreEu n →L[ℝ] PreStab (2*n)) (N : P → PreStab (2*n))
+    (hdi : ContinuousOn di U) (hJ : ContinuousOn J U) (hN : ContinuousOn N U)
+    (horiz : ∀ x ∈ U, (N x).fst ∈ (di x).toLinearMap.rangeᗮ)
+    (hrange : ∀ x ∈ U, (J x).toLinearMap.range =
+      ((di x).toLinearMap.rangeᗮ).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓
+        (ℝ ∙ N x)ᗮ) :
+    ∃ Φ : P → (PreEu n × PreStab n) →L[ℝ] PreStab (2*n),
+      ContinuousOn Φ U ∧
+      (∀ (x : P) (v h : PreEu n) (t : ℝ), Φ x (v,WithLp.toLp 2 (h,t)) =
+        WithLp.toLp 2 (di x v,(0:ℝ)) + J x h + t • N x) ∧
+      ∀ x ∈ U, Function.Bijective (Φ x) := by
+  let H₀ : PreEu (2*n) →L[ℝ] PreStab (2*n) :=
+    (WithLp.prodContinuousLinearEquiv 2 ℝ (PreEu (2*n)) ℝ).symm.toContinuousLinearMap.comp
+      ((ContinuousLinearMap.id ℝ (PreEu (2*n))).prod (0 : PreEu (2*n) →L[ℝ] ℝ))
+  let Φ (x : P) : (PreEu n × PreStab n) →L[ℝ] PreStab (2*n) :=
+    (H₀.comp (di x)).coprod ((J x).comp (WithLp.fstL 2 ℝ (PreEu n) ℝ) +
+      (WithLp.sndL 2 ℝ (PreEu n) ℝ).smulRight (N x))
+  have hcols (x : P) (v h : PreEu n) (t : ℝ) :
+      Φ x (v,WithLp.toLp 2 (h,t)) = WithLp.toLp 2 (di x v,(0:ℝ)) + J x h + t • N x := by
+    change H₀ (di x v) + (J x h + t • N x) = (H₀ (di x v) + J x h) + t • N x
+    exact (add_assoc _ _ _).symm
+  refine ⟨Φ,?_,hcols,?_⟩
+  · apply continuousOn_clm_apply.mpr
+    intro w
+    have hleft : ContinuousOn (fun x ↦ H₀ (di x w.1)) U :=
+      H₀.continuous.comp_continuousOn ((continuousOn_clm_apply.mp hdi) w.1)
+    have hmid := (continuousOn_clm_apply.mp hJ) w.2.fst
+    have haxis : ContinuousOn (fun x ↦ w.2.snd • N x) U := continuousOn_const.smul hN
+    exact ((hleft.add hmid).add haxis).congr (fun x _ ↦ hcols x w.1 w.2.fst w.2.snd)
+  · intro x hx
+    obtain ⟨F,hF⟩ := exists_stabilized_normal_derivative_column_frame
+      (di x) (N x) (horiz x hx) (J x) (hrange x hx)
+    have heq : (fun w ↦ Φ x w) = (fun w ↦ F w) := by
+      funext w
+      change Φ x (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd)) =
+        F (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd))
+      rw [hcols,hF]
+    change Function.Bijective (fun w ↦ Φ x w)
+    rw [heq]
+    exact F.bijective
+
+end CriticalEmbedding.Stress
+end
