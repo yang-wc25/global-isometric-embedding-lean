@@ -1,0 +1,560 @@
+import CriticalEmbedding.SignedPencils.P03.NativeExactRotationAtlas
+import CriticalEmbedding.SignedPencils.P04.RegisteredPhysicalPaidMark
+import CriticalEmbedding.SignedPencils.P04.RegisteredCarriedGraphSeed
+import CriticalEmbedding.Convergence.ManifoldScalarSmoothing
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Topology.Compactness.LocallyCompact
+
+/-! # Mark sectors on a common physical chart
+Angle and pulse windows over one base point use a common physical chart and normal frame.
+A compact fibre selects the sectors before the finite physical atlas is chosen.
+-/
+noncomputable section
+namespace CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
+open Set Filter Topology Function IsManifold Metric Manifold
+open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation.FiniteInstallationFamily
+open Module Set Submodule Bundle Manifold MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1 CriticalEmbedding.Endpoint
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation
+open CriticalEmbedding.Coefficients.FlagStarRows CriticalEmbedding.Incidence
+open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.OldClassification
+open CriticalEmbedding.Incidence.FundedBaseline CriticalEmbedding.Incidence.MasterGroup
+open CriticalEmbedding.Incidence.BaselineBlocks CriticalEmbedding.Incidence.SharpBaseline
+open CriticalEmbedding.Incidence.FundedGraph CriticalEmbedding.Incidence.FundedInventory
+open CriticalEmbedding.Incidence.PhysicalRegister CriticalEmbedding.Incidence.DetectorElection
+open CriticalEmbedding.Coefficients.DenseFundedCharacters CriticalEmbedding.Coefficients.DenseRewrittenFunding
+open CriticalEmbedding.Coefficients.RewrittenPrefix CriticalEmbedding.Coefficients.MaterialDirection
+open CriticalEmbedding.Coefficients.FundedInertia
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmonics
+open CriticalEmbedding.Installation.MasterSeparationWindow
+open GlobalEmbedding.Offline GlobalEmbedding.NormalPolar CriticalEmbedding.Reference
+open SignedPencilScratch
+open Filter CriticalEmbedding.NewBatch01 CriticalEmbedding.Stress CriticalEmbedding.SignedPencils.P04
+open scoped BigOperators Classical ContDiff Topology TensorProduct AtlasParameterInstances MeasureTheory InnerProductSpace
+local notation "Eu" k:arg => EuclideanSpace ℝ (Fin k)
+local notation "IM" k:arg => 𝓘(ℝ, Eu k)
+
+private theorem finite_angle_patches_over_one_center
+    {X V : Type*} [TopologicalSpace X] [TopologicalSpace V] [CompactSpace V]
+    (x₀ : X) (core : V → Set (X × V)) (anchor : ∀ v, (x₀,v) ∈ interior (core v)) :
+    ∃ f : Finset V, ∃ U : Set X, IsOpen U ∧ x₀ ∈ U ∧
+      ∀ x ∈ U, ∀ v : V, ∃ j ∈ f, (x,v) ∈ interior (core j) := by
+  classical
+  let W : V → Set V := fun j => (fun v : V => (x₀,v)) ⁻¹' interior (core j)
+  have oW (j : V) : IsOpen (W j) := isOpen_interior.preimage (continuous_const.prodMk continuous_id)
+  have cov : (Set.univ : Set V) ⊆ ⋃ j, W j := fun j _ => Set.mem_iUnion.mpr ⟨j,anchor j⟩
+  obtain ⟨f,hf⟩ := isCompact_univ.elim_finite_subcover W oW cov
+  let N : Set (X × V) := ⋃ j ∈ f, interior (core j)
+  have oN : IsOpen N := isOpen_iUnion fun j => isOpen_iUnion fun _ => isOpen_interior
+  have fiber : ({x₀} : Set X) ×ˢ (Set.univ : Set V) ⊆ N := by
+    rintro ⟨x,v⟩ ⟨hx,_⟩
+    have h : x = x₀ := hx
+    subst x
+    obtain ⟨j,hj,hit⟩ : ∃ j ∈ f, v ∈ W j := by
+      simpa only [Set.mem_iUnion] using hf (Set.mem_univ v)
+    exact Set.mem_iUnion.mpr ⟨j,Set.mem_iUnion.mpr ⟨hj,hit⟩⟩
+  obtain ⟨U,V',hU,_,hx,hV,hUV⟩ := generalized_tube_lemma isCompact_singleton
+    (isCompact_univ : IsCompact (Set.univ : Set V)) oN fiber
+  refine ⟨f,U,hU,hx (Set.mem_singleton _),?_⟩
+  intro x hxu v
+  have h : (x,v) ∈ N := hUV ⟨hxu,hV (Set.mem_univ v)⟩
+  simpa only [N,Set.mem_iUnion] using h
+
+private theorem native_grouped_mark_atlas_of_local
+    {n : ℕ} {E H M : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
+    (A : FiniteJetAtlas I M) (lo hi : ℝ)
+    (regular : M → A.centers → Set (HeldChartMark E (n/20)) → Prop)
+    (localData : ∀ (x₀ : M) (v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi)
+      (c : A.centers), x₀ ∈ (extChartAt I (c:M)).source → (A.bump c : M → ℝ) =ᶠ[𝓝 x₀] 1 →
+      ∃ U : Set (HeldChartMark E (n/20)), IsOpen U ∧ nativeLiftCoordinates (I:=I) (c:M)
+        ((x₀,v) : NativeClosedAngleMark n M lo hi) ∈ U ∧ regular x₀ c U) :
+    ∃ (base : Finset M) (center : M → A.centers) (groups : M → Set M)
+      (T : NativeCompactMarkAtlas A n lo hi),
+      (∀ x₀, IsOpen (groups x₀) ∧ x₀ ∈ groups x₀) ∧ (∀ x, ∃ x₀ ∈ base, x ∈ groups x₀) ∧
+      (∀ i : T.ids, i.val.1 ∈ base ∧ T.center i = center i.val.1 ∧ regular i.val.1 (T.center i) (T.U i)) ∧
+      ∀ x₀ ∈ base, ∀ x ∈ groups x₀, ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ i : T.ids, i.val.1 = x₀ ∧ (x,v) ∈ interior (T.core i) := by
+  classical
+  let V := (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi
+  choose center hsource hflat using fun x : M => A.covers x
+  choose U oU inU data using fun (x : M) (v : V) => localData x v (center x) (hsource x) (hflat x)
+  choose K anch closedK sourceK flatK rangeK using fun (x : M) (v : V) =>
+    native_lift_closed_core A ((x,v) : NativeClosedAngleMark n M lo hi) (center x)
+      (hsource x) (hflat x) (U x v) (oU x v) (inU x v)
+  choose tags groups oGroups centerIn hit using fun x : M =>
+    finite_angle_patches_over_one_center (V:=V) x (K x) (anch x)
+  obtain ⟨base,cover⟩ := isCompact_univ.elim_finite_subcover groups oGroups
+    (show (univ : Set M) ⊆ ⋃ x, groups x from fun x _ => mem_iUnion.mpr ⟨x,centerIn x⟩)
+  have baseHit (x : M) : ∃ x₀ ∈ base, x ∈ groups x₀ := by
+    simpa only [mem_iUnion] using cover (mem_univ x)
+  let ids : Finset (NativeClosedAngleMark n M lo hi) := base.biUnion fun x => (tags x).image (fun v => (x,v))
+  have add {x : M} {v : V} (hx : x ∈ base) (hv : v ∈ tags x) : (x,v) ∈ ids :=
+    Finset.mem_biUnion.mpr ⟨x,hx,Finset.mem_image.mpr ⟨v,hv,rfl⟩⟩
+  have fromBase (i : ↥ids) : i.val.1 ∈ base := by
+    obtain ⟨x,hx,hp⟩ := Finset.mem_biUnion.mp i.property
+    obtain ⟨v,_,h⟩ := Finset.mem_image.mp hp
+    have eqx : x = i.val.1 := congrArg Prod.fst h
+    exact eqx ▸ hx
+  let T : NativeCompactMarkAtlas A n lo hi :=
+    { ids := ids
+      center := fun i => center i.val.1
+      U := fun i => U i.val.1 i.val.2
+      openU := fun i => oU i.val.1 i.val.2
+      core := fun i => K i.val.1 i.val.2
+      closedCore := fun i => closedK i.val.1 i.val.2
+      anchor := fun i => anch i.val.1 i.val.2
+      source := fun i => sourceK i.val.1 i.val.2
+      plateau := fun i => flatK i.val.1 i.val.2
+      contained := fun i => rangeK i.val.1 i.val.2
+      covering := by
+        rintro ⟨x,v⟩
+        obtain ⟨x₀,hx₀,hx⟩ := baseHit x
+        obtain ⟨j,hj,h⟩ := hit x₀ x hx v
+        exact ⟨⟨(x₀,j),add hx₀ hj⟩,h⟩ }
+  refine ⟨base,center,groups,T,fun x => ⟨oGroups x,centerIn x⟩,baseHit,
+    fun i => ⟨fromBase i,rfl,data i.val.1 i.val.2⟩,?_⟩
+  intro x₀ hx₀ x hx v
+  obtain ⟨j,hj,h⟩ := hit x₀ x hx v
+  exact ⟨⟨(x₀,j),add hx₀ hj⟩,rfl,h⟩
+
+private theorem native_grouped_reader_buffers
+    {ι : Type*} [Fintype ι] {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (Eu n) M] [T2Space M] [CompactSpace M] [IsManifold (IM n) ∞ M]
+    (e : ι → OpenPartialHomeomorph M (Eu n)) (he : ∀ i, e i ∈ maximalAtlas (IM n) ∞ M)
+    (patch : ι → Set M) (hop : ∀ i, IsOpen (patch i))
+    (cover : ∀ x : M, ∃ i, x ∈ (e i).source ∩ patch i) :
+    ∃ atlas : BufferedScalarAtlas ι n M, atlas.chart = e ∧ ∀ i : ι, atlas.observationBody i ⊆ patch i := by
+  classical
+  let small (i : ι) := (e i).restr (patch i)
+  have src (i : ι) : (small i).source = (e i).source ∩ patch i := (e i).restr_source' _ (hop i)
+  have cov : (univ : Set M) ⊆ ⋃ i : ι, (small i).source := by
+    intro x _
+    obtain ⟨i,hi⟩ := cover x
+    exact mem_iUnion.mpr ⟨i,(src i).symm ▸ hi⟩
+  obtain ⟨part,cut,r,hpart,hr,hcut⟩ := exists_finite_chart_buffers small
+    (fun i => (small i).source) (fun i => (small i).open_source) cov (fun _ => Subset.rfl)
+  have back (i : ι) {v : Eu n} (hv : v ∈ (small i).target) : (e i).symm v ∈ (e i).source ∩ patch i := by
+    have h := (small i).map_target hv
+    rw [src i] at h
+    exact h
+  have inTarget (i : ι) : tsupport (cut i) ⊆ (e i).target := by
+    intro v hv
+    have inner := (hcut i).2.2.1 hv
+    have mapped := (e i).map_source (back i inner).1
+    have same : e i ((e i).symm v) = v := (small i).right_inv inner
+    simpa only [same] using mapped
+  let atlas : BufferedScalarAtlas ι n M :=
+    { chart := e
+      smoothChart := he
+      part := part
+      subordinate := by
+        intro i x hx
+        have hin : x ∈ (small i).source := hpart i hx
+        rw [src i] at hin
+        exact hin.1
+      cutoff := cut
+      smoothCutoff := fun i => (hcut i).1
+      compactCutoff := fun i => (hcut i).2.1
+      supportCutoff := inTarget
+      radius := r
+      radius_pos := hr
+      plateau := fun i => (hcut i).2.2.2.2 }
+  refine ⟨atlas,rfl,?_⟩
+  intro i v hv
+  rcases hv with ⟨y,hy,rfl⟩
+  exact (back i ((hcut i).2.2.1 hy)).2
+
+section Election
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+    IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
+private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+    NormedAddCommGroup (SymmetricSquare E) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
+variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
+local notation "Vold" => (stressBundleCore I M).Fiber
+private local instance (x : M) : NormedAddCommGroup (Vold x) :=
+  inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
+private local instance (x : M) : NormedSpace ℝ (Vold x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E))
+private local instance (x : M) : FiniteDimensional ℝ (Vold x) := Module.Finite.equiv (stressFiberEquiv I M x).symm
+local instance : CompactSpace Real.Angle := by
+  letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+local instance (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
+local instance (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) := Fintype.ofFinite _
+variable (D : NativeInventory I M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Basis (Fin n) ℝ E) (m : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+local notation "Marks" => HeldChartMark E (n/20)
+local notation "RawStress" => PencilStressCoordinates n
+local notation "Slots" => EuclideanSpace ℝ (Fin (2*n-1))
+variable (lo hi ε : ℝ)
+local notation "Atlas" => NativeCompactMarkAtlas D.atlas n lo hi
+variable {N : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+variable (f : M → Eu N)
+
+private theorem native_window_grouped_held_normal_atlas
+    (sf : OldLine n → M → ℝ) (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
+    (hr : ∀ j, ContMDiff I 𝓘(ℝ) ∞ (raw j)) (hd : ∀ j, ContMDiff I 𝓘(ℝ) ∞ (d j))
+    (hw : NativeExactHeldWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
+    (hV : finrank ℝ V=N-finrank ℝ E) :
+    ∃ η>0, ∀ ε∈Ioc 0 η,
+    ∃ (base : Finset M) (center : M → D.atlas.centers) (groups : M → Set M)
+      (T : Atlas) (A : NativeHeldNormalAtlas (V:=V) D raw z b m ρ θ d ds δ C code lo hi ε f T),
+      (∀ x₀, IsOpen (groups x₀) ∧ x₀ ∈ groups x₀) ∧ (∀ x, ∃ x₀ ∈ base, x ∈ groups x₀) ∧
+      (∀ i : T.ids, i.val.1 ∈ base ∧ T.center i = center i.val.1 ∧ A.anchor i = i.val.1) ∧
+      ∀ x₀ ∈ base, ∀ x ∈ groups x₀, ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ i : T.ids, i.val.1 = x₀ ∧ (x,v) ∈ interior (T.core i) := by
+  classical
+  obtain ⟨η,hη,frame⟩ := native_window_same_measured_held_frame D raw z b m ρ θ d ds δ C code
+    sf metric lo hi hr hd hw
+  refine ⟨η,hη,?_⟩
+  intro ε hε
+  let regular (x₀ : M) (c : D.atlas.centers) (U : Set Marks) :=
+    U ⊆ nativeOpenMarkDomain (I:=I) (c:M) ∧
+    (∀ a∈U, (nativeOpenSlowPoint (I:=I) (c:M) a).1 ∈ nativePhysicalFrameWindow (I:=I) f x₀) ∧
+    ∃ ν : Eu N →L[ℝ] V,
+    ∃ coord : ∀ a : Marks, normalSpace (I:=I) f (nativeOpenSlowPoint (I:=I) (c:M) a).1 ≃L[ℝ] V,
+    (∀ a∈U, ∀ w, coord a w=ν w.val) ∧
+    ∃ J : Marks → Slots →L[ℝ] RawStress, ContDiffOn ℝ ∞ J U ∧
+    ∀ (x : M) (hx : x∈(extChartAt I (c:M)).source) (v : Fin (n/20) → ℝ) (p : Icc lo hi),
+      let y : Marks := (extChartAt I (c:M) x,v,p.val)
+      let mark : PaidMark n M lo hi := (x,(fun j => (v j : Real.Angle)),p)
+      let a := nativeHeldTangentChart (c:M) x hx
+      let B := nativeMeasuredTable D raw z m ρ θ d ds δ C code ε mark
+        (b.map a.symm.toLinearEquiv) (nativeMeasuredSlotOrder D)
+      y ∈ U → (J y).range=B.ker ∧ Function.Injective (J y) ∧ Function.Surjective B
+  obtain ⟨base,center,groups,T,hgroups,hcover,hdata,withAngle⟩ :=
+    native_grouped_mark_atlas_of_local D.atlas lo hi regular (by
+      intro x₀ v c hx _
+      let y := nativeLiftCoordinates (I:=I) (c:M) ((x₀,v):NativeClosedAngleMark n M lo hi)
+      have hy : y∈nativeOpenMarkDomain (I:=I) (c:M) := (extChartAt I (c:M)).map_source hx
+      obtain ⟨U,hU,hyU,J,hJ,hrows⟩ := frame ε hε (c:M) x₀ hx (fun j => (v.1 j : ℝ)) v.2
+      obtain ⟨W,hW,hyW,subW,ν,coord,hcoord⟩ := native_local_normal_reader (V:=V) f hf hinj hV (c:M) y hy
+      let ft := fun a : Marks => (nativeOpenSlowPoint (I:=I) (c:M) a).1
+      have atBase : ft y=x₀ := (extChartAt I (c:M)).left_inv hx
+      let U₀ := nativeOpenMarkDomain (I:=I) (c:M) ∩ ft ⁻¹' nativePhysicalFrameWindow (I:=I) f x₀
+      obtain ⟨hU₀,hy₀,_⟩ := native_physical_frame_mark_patch f hf hinj (c:M) y hy
+      change IsOpen (nativeOpenMarkDomain (I:=I) (c:M) ∩ ft ⁻¹' nativePhysicalFrameWindow (I:=I) f (ft y)) at hU₀
+      rw [atBase] at hU₀
+      change y ∈ nativeOpenMarkDomain (I:=I) (c:M) ∩ ft ⁻¹' nativePhysicalFrameWindow (I:=I) f (ft y) at hy₀
+      rw [atBase] at hy₀
+      refine ⟨(U∩W)∩U₀,(hU.inter hW).inter hU₀,⟨⟨hyU,hyW⟩,hy₀⟩,?_,?_,ν,coord,?_,J,hJ.mono (fun _ h => h.1.1),?_⟩
+      · exact fun _ h => subW h.1.2
+      · exact fun _ h => h.2.2
+      · exact fun a ha w => hcoord a ha.1.2 w
+      · intro x hx' v' p y' mark a B hy'
+        exact hrows x hx' v' p hy'.1.1)
+  have hstruct (i : T.ids) := (hdata i).2.2
+  choose ν coord hcoord J hJ hrows using fun i : T.ids => (hstruct i).2.2
+  let A : NativeHeldNormalAtlas (V:=V) D raw z b m ρ θ d ds δ C code lo hi ε f T :=
+    { frame := J
+      frame_smooth := hJ
+      full_kernel := by
+        intro i a ha
+        have ha' := native_finite_frame_on_core D raw z m ρ θ d ds b δ C code ε T J hrows i a ha
+        simpa only [nativeAtlasHeld_on_core D raw z b m ρ θ d ds δ C code lo hi ε T i a ha,
+          nativeAtlasMeasuredTable] using ha'
+      contained := fun i => (hstruct i).1
+      anchor := fun i => i.val.1
+      foot_polar := fun i => (hstruct i).2.1
+      reader := ν
+      coord := coord
+      coord_eq := hcoord }
+  exact ⟨base,center,groups,T,A,hgroups,hcover,fun i => ⟨(hdata i).1,(hdata i).2.1,rfl⟩,withAngle⟩
+
+variable (sf : OldLine n → M → ℝ) (hr : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw j))
+variable {L : ℕ}
+local notation "Col" => (Eu 4 →L[ℝ] Eu N)
+local notation "Raw" => RealChartSpace (finrank ℝ (OldLine n → Col))
+local notation "ISlow" => I.prod 𝓘(ℝ,ℝ)
+variable {Reg Lab Donor Copy S F : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    {q₁ m₁ s₁ v₁ d₁ p₁ : ℕ}
+local notation "Accepted" eps:arg T:arg i:arg => nativeExactRegisteredAt (Reg := Reg) (Lab := Lab) (Donor := Donor)
+  (Copy := Copy) (S := S) (F := F) (q₁ := q₁) (m₁ := m₁) (s₁ := s₁) (v₁ := v₁)
+  (d₁ := d₁) (p₁ := p₁) D raw z b m ρ θ d ds δ C code lo hi eps sf T i
+
+include hr in
+/-- The reference rotation acts on each sector of the grouped atlas, including all
+representatives of physical marks in the prescribed-energy field. -/
+theorem exists_grouped_registered_window
+    (hlarge : exactNativeGroupThreshold≤n) (hL : L=n-1) (hN : N=n+(n-1))
+    (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K₀ O₀ : RetainedSite n (D.beforePulse+1) → Set M) (dw : ℝ)
+    (sites : InstalledRewrittenSites (I := I) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
+    (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
+    (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x)) :
+    ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
+      ∃ (base : Finset M) (center : M → D.atlas.centers) (groups : M → Set M) (T : Atlas)
+        (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
+      (∀ x₀, IsOpen (groups x₀) ∧ x₀∈groups x₀) ∧ (∀ x, ∃ x₀∈base, x∈groups x₀) ∧
+      (∀ i : T.ids, i.val.1∈base ∧ T.center i=center i.val.1 ∧ H.anchor i=i.val.1) ∧
+      (∀ x₀∈base, ∀ x∈groups x₀, ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ i : T.ids, i.val.1=x₀ ∧ (x,v)∈interior (T.core i)) ∧
+      ∀ (R χ : OldLine n → M × ℝ → ℝ) (A : OldLine n → M × ℝ → Col)
+        (hnA : ∀ y j v, A j y v ∈ normalSpace (I := I) f y.1)
+        (hΩ : ∀ q y j v, referenceNormalSprayGlobalFamily (I := I) f Prod.fst R χ A q y j v ∈ normalSpace (I := I) f y.1)
+        (hR : ∀ i y, 0 < R i y) (hRs : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (R i))
+        (hχ : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A i))
+        (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2) = R i y^2),
+      ∀ (primal : T.ids → Basis (Fin n) ℝ (Eu n)) (frame : T.ids → ∀ x : M, Eu L ≃ₗᵢ[ℝ] normalSpace (I := I) f x),
+      (∀ i j, ContMDiffOn I 𝓘(ℝ,Eu N) ∞ (fun x => (frame i x (EuclideanSpace.basisFun _ ℝ j)).val)
+        (nativePhysicalFrameWindow (I := I) f (H.anchor i))) →
+      (∀ y : M × ℝ, y.2∈Icc lo hi → ∀ j, χ j y=1) →
+      (∀ y : M × ℝ, y.2∈Icc lo hi → ∀ j,3≤finrank ℝ (((A j y).codRestrict (normalSpace (I := I) f y.1) (hnA y j)).toLinearMap.range)) →
+      (∀ p : PaidMark n M lo hi, let B := NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε p
+        let y : M × ℝ := (p.1,p.2.2.val)
+        let cols := fun j => ((A j y).codRestrict (normalSpace (I := I) f y.1) (hnA y j)).toLinearMap
+        Function.Surjective ((NativeStress.originalFourierResidual D raw z sf ds p.1 cols p.2.1).domRestrict B.ker)) →
+      let G := fun (q : Raw) (i : T.ids) (a : Marks) => nativeFrameFourierRead z f R χ A hΩ (T.center i:M) (frame i) 0 (0,q,a)
+      ∃ r>0, ∀ᵐ q : Raw, q∈Metric.closedBall 0 r →
+        (∀ i a, a∈T.K i → Accepted ε T i (primal i) (G q i a) a) ∧
+          ∀ p : PaidMark n M lo hi, ∃ i a, a∈T.K i ∧ T.decode i a=p ∧ Accepted ε T i (primal i) (G q i a) a := by
+  have hd : 6400*(2048+1)≤n := (le_max_left _ _).trans hlarge
+  have hn : measuredSignedGroupThreshold 27206 (by norm_num)≤n := (le_max_right _ _).trans hlarge
+  have hp : 1≤n/20 := by omega
+  have hdim : finrank ℝ E=n := by simpa using finrank_eq_card_basis b
+  have hnormal : finrank ℝ (Eu L)=N-finrank ℝ E := by rw [finrank_euclideanSpace_fin]; omega
+  obtain ⟨r,κ,hr',hκ,hterm⟩ := native_every_finite_terminal_atlas D raw z m ρ sf θ sw d ds b metric δ C code hd hr choices K₀ O₀ dw sites hw
+  have hex := nativeExact_of_basic_window D raw z m ρ sf θ d ds b metric δ C code hw
+  obtain ⟨s,hs,hfull⟩ := native_window_grouped_held_normal_atlas D raw z b m ρ θ d ds δ C code lo hi f sf metric hr sites.layout.donor_smooth hex hf hi hnormal
+  refine ⟨min r s,κ,lt_min hr' hs,hκ,?_⟩
+  intro ε hε
+  obtain ⟨floor,terms⟩ := hterm ε ⟨hε.1,hε.2.trans (min_le_left _ _)⟩
+  obtain ⟨base,center,groups,T,H,op,covers,anchors,sectors⟩ := hfull ε ⟨hε.1,hε.2.trans (min_le_right _ _)⟩
+  refine ⟨floor,base,center,groups,T,H,op,covers,anchors,sectors,?_⟩
+  intro R χ A hnA hΩ hR hRs hχ hA henergy primal frame hframe plateau rank seed
+  exact native_finite_exact_registered_rotation D raw z b m ρ θ d ds δ C code lo hi ε sf hr f R χ A hnA hΩ
+    27206 (by norm_num) hn (funded_direction_fee_bound pos) hp hL sw choices K₀ O₀ dw sites T H primal
+    (fun i a ha => terms T i a ha (primal i)) hf hi hR hRs hχ hA henergy frame hframe
+    (fun i a _ => plateau (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
+    (fun i a _ => rank (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
+    (fun i a _ => seed (T.decode i a))
+end Election
+
+section PhysicalReaders
+variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [CompactSpace M] [T2Space M] [IsManifold (IM n) ∞ M] [BoundarylessManifold (IM n) M]
+
+/-- Each funded cutoff can read every angle and pulse in its own physical chart and
+normal frame. The outer compact set is chosen once per base point. -/
+theorem grouped_reader_geometry (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ}
+    (bandOrdered : lo≤hi) (P : M → Eu N) (hP : ContMDiff (IM n) (IM N) ∞ P)
+    (hiP : ∀ x, Function.Injective (mfderiv (IM n) (IM N) P x))
+    (base : Finset M) (cent : M → A.centers) (groups : M → Set M) (T : NativeCompactMarkAtlas A n lo hi)
+    (groupOpen : ∀ x₀, IsOpen (groups x₀)) (baseCover : ∀ x, ∃ x₀∈base, x∈groups x₀)
+    (anchors : ∀ i:T.ids, i.val.1∈base ∧ T.center i=cent i.val.1)
+    (withAngle : ∀ x₀∈base, ∀ x∈groups x₀, ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+      ∃ i:T.ids, i.val.1=x₀ ∧ (x,v)∈interior (T.core i))
+    (physical : ∀ (i:T.ids) a, a∈T.U i → (nativeOpenSlowPoint (I:=IM n) (T.center i:M) a).1∈
+      nativePhysicalFrameWindow (I:=IM n) P i.val.1) :
+    ∃ (atlas : BufferedScalarAtlas T.ids n M) (pad : M → Set (Eu n))
+      (frameAt : M → ∀ x, Eu (N-n) ≃ₗᵢ[ℝ] normalSpace (I:=IM n) P x),
+      (∀ x₀ j, ContMDiffOn (IM n) (IM N) ∞
+        (fun x => (frameAt x₀ x (EuclideanSpace.basisFun (Fin (N-n)) ℝ j)).val)
+        (nativePhysicalFrameWindow (I:=IM n) P x₀)) ∧
+      (∀ i:T.ids, atlas.chart i=(chartAt (Eu n) (T.center i:M)).restr (nativePhysicalFrameWindow (I:=IM n) P i.val.1) ∧
+        IsCompact (pad i.val.1) ∧ tsupport (atlas.cutoff i) ∪ (Prod.fst '' T.K i) ⊆ interior (pad i.val.1) ∧
+        pad i.val.1 ⊆ (atlas.chart i).target ∧ atlas.observationBody i ⊆ groups i.val.1) ∧
+      ∀ (i:T.ids) x, x∈atlas.observationBody i → ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ j:T.ids, j.val.1=i.val.1 ∧ atlas.chart j=atlas.chart i ∧ frameAt j.val.1=frameAt i.val.1 ∧
+          pad j.val.1=pad i.val.1 ∧ (x,v)∈interior (T.core j) := by
+  classical
+  let win (x₀ : M) := nativePhysicalFrameWindow (I:=IM n) P x₀
+  choose op at₀ frameAt Aop hA hAt using fun x₀ : M => exists_registered_local_weak_frame P hP hiP x₀
+  let e := fun i : T.ids => (chartAt (Eu n) (T.center i:M)).restr (win i.val.1)
+  have he (i : T.ids) : e i ∈ maximalAtlas (IM n) ∞ M :=
+    (contDiffGroupoid ∞ (IM n)).restr_mem_maximalAtlas (chart_mem_maximalAtlas (I:=IM n) (T.center i:M)) (op i.val.1)
+  have inSource (i : T.ids) (a : NativeClosedAngleMark n M lo hi) (ha : a∈T.core i) : a.1 ∈ (e i).source := by
+    have hraw := T.source i a ha
+    have coord := T.contained i a ha
+    have phys := physical i _ coord
+    change (extChartAt (IM n) (T.center i:M)).symm (extChartAt (IM n) (T.center i:M) a.1) ∈ win i.val.1 at phys
+    rw [(extChartAt (IM n) (T.center i:M)).left_inv hraw] at phys
+    rw [show (e i).source = (chartAt (Eu n) (T.center i:M)).source ∩ win i.val.1 from
+      (chartAt (Eu n) (T.center i:M)).restr_source' _ (op i.val.1)]
+    exact ⟨by simpa only [extChartAt_source] using hraw,phys⟩
+  let v₀ : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi :=
+    ((fun _ => ⟨0,neg_nonpos.mpr Real.pi_pos.le,Real.pi_pos.le⟩),⟨lo,le_rfl,bandOrdered⟩)
+  have readersCover (x : M) : ∃ i : T.ids, x∈(e i).source ∩ groups i.val.1 := by
+    obtain ⟨x₀,hx₀,hx⟩ := baseCover x
+    obtain ⟨i,hi,inside⟩ := withAngle x₀ hx₀ x hx v₀
+    exact ⟨i,inSource i (x,v₀) (interior_subset inside),hi.symm ▸ hx⟩
+  obtain ⟨atlas,readChart,supported⟩ := native_grouped_reader_buffers e he
+    (fun i => groups i.val.1) (fun i => groupOpen i.val.1) readersCover
+  have projectionTarget (i : T.ids) : Prod.fst '' T.K i ⊆ (atlas.chart i).target := by
+    rintro _ ⟨a,⟨u,hu,rfl⟩,rfl⟩
+    rw [readChart]
+    exact (e i).map_source (inSource i u hu)
+  let chartAtBase (x₀:M) := (chartAt (Eu n) (cent x₀:M)).restr (win x₀)
+  have reduced (i:T.ids) : atlas.chart i=chartAtBase i.val.1 := by
+    rw [readChart]
+    change (chartAt (Eu n) (T.center i:M)).restr (win i.val.1)=_
+    rw [(anchors i).2]
+  let seen (i:T.ids) := tsupport (atlas.cutoff i) ∪ (Prod.fst '' T.K i)
+  have compactSeen (i:T.ids) : IsCompact (seen i) := (atlas.compactCutoff i).union ((T.compactK i).image continuous_fst)
+  let shared (x₀:M) := ⋃ j : {i : T.ids // i.val.1=x₀}, seen j.val
+  have comp (x₀:M) : IsCompact (shared x₀) := isCompact_iUnion fun j => compactSeen j.val
+  have inside (x₀:M) : shared x₀ ⊆ (chartAtBase x₀).target := by
+    intro y hy
+    obtain ⟨j,hj⟩ := mem_iUnion.mp hy
+    have inc := union_subset (atlas.supportCutoff j.val) (projectionTarget j.val)
+    have h' := inc hj
+    rwa [reduced j.val,j.property] at h'
+  choose pad compactPad padInside padTarget using fun x₀ : M =>
+    exists_compact_between (comp x₀) (chartAtBase x₀).open_target (inside x₀)
+  refine ⟨atlas,pad,frameAt,?_,?_,?_⟩
+  · intro x₀ j
+    let v := EuclideanSpace.basisFun (Fin (N-n)) ℝ j
+    apply ((hA x₀).clm_apply (contMDiffOn_const (c:=v))).congr
+    intro x hx
+    rw [hAt x₀ x hx]
+    rfl
+  · intro i
+    refine ⟨congrFun readChart i,compactPad _,?_,?_,supported i⟩
+    · exact fun y hy => padInside _ (mem_iUnion.mpr ⟨⟨i,rfl⟩,hy⟩)
+    · rw [reduced i]
+      exact padTarget _
+  · intro i x hx v
+    obtain ⟨j,hj,hin⟩ := withAngle i.val.1 (anchors i).1 x (supported i hx) v
+    exact ⟨j,hj,(reduced j).trans ((congrArg chartAtBase hj).trans (reduced i).symm),
+      congrArg frameAt hj,congrArg pad hj,hin⟩
+end PhysicalReaders
+
+section GraphSeeds
+variable {n d m k q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [T2Space M] [IsManifold (IM n) ∞ M]
+
+/-- Sectors in the same group use one completed normal seed, built from their common
+physical frame and the actual graph columns. -/
+theorem grouped_graph_seeds (data : Recipe M m k) (P u : M → Eu d)
+    (b : M → Eu (m+1)) (δ : ℝ) (hu : ContMDiff (IM n) (IM d) ∞ u)
+    (hb : ContMDiff (IM n) (IM (m+1)) ∞ b) (hi : ∀ x, Function.Injective (mfderiv (IM n) (IM d) u x))
+    (door : ProjectionDoor (n:=n) P u) (v : Fin k → M → Eu d)
+    (hv : ∀ i x, data.weight i x ≠ 0 → v i x ∈ normalSpace (I:=IM n) P x)
+    (weight : ∀ i x, |data.weight i x| ≤ 1) (unit : ∀ i x, data.weight i x ≠ 0 → inner ℝ (v i x) (v i x)=1)
+    (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Fin (d-n)))
+    (frame : M → ∀ x, Eu (d-n) ≃ₗᵢ[ℝ] normalSpace (I:=IM n) P x) :
+    let F := referenceGraph u b δ
+    let cols := actualGraphColumns data P u b δ hi door v hv
+    ∃ seedAt : M → ∀ x, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x,
+      ∀ x₀, recipeInitialColumns names F (seedAt x₀) cols.weak = cols ∧
+        (∀ x j, (seedAt x₀ x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr j))))).val =
+          (graphRegisteredResidual data P u b δ hu hb hi door v hv x
+            (frame x₀ x (EuclideanSpace.basisFun (Fin (d-n)) ℝ j))).val) ∧
+        ∀ (st : State M (d+(m+1))) (carries : Carries (n:=n) F st) x j,
+          recipeCarriedAxes F (seedAt x₀) st carries x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr j)))) =
+          st.G x (graphRegisteredResidual data P u b δ hu hb hi door v hv x
+            (frame x₀ x (EuclideanSpace.basisFun (Fin (d-n)) ℝ j))).val := by
+  classical
+  intro F cols
+  let incl := graphRegisteredResidual data P u b δ hu hb hi door v hv
+  have valid := actualGraphColumns_valid data P u b δ hu hb hi door v hv weight unit
+  have norm (x) : Orthonormal ℝ (fun h => initialRegisteredAxis cols h x) := by
+    apply orthonormal_iff_ite.mpr
+    intro i j
+    cases i with
+    | none =>
+      cases j with
+      | none => simpa using valid.spare_inner x
+      | some j => simpa [initialRegisteredAxis,real_inner_comm (cols.spare x) (cols.measured j x)] using valid.measured_spare j x
+    | some i =>
+      cases j with
+      | none => simpa using valid.measured_spare i x
+      | some j => simpa using valid.measured_inner i j x
+  have mem (x h) : initialRegisteredAxis cols h x ∈ normalSpace (I:=IM n) F x := by
+    cases h with
+    | none => exact valid.spare_mem x
+    | some i => exact valid.measured_mem i x
+  choose seedAt meas pulse rest using fun x₀ : M => exists_registered_split_seed names F cols norm mem
+    (fun x => (incl x).comp (frame x₀ x).toLinearIsometry)
+  refine ⟨seedAt,?_⟩
+  intro x₀
+  refine ⟨congrArg₂ (fun f g => InitialColumns.mk f g cols.weak)
+    (funext fun i => funext fun x => meas x₀ x i) (funext (pulse x₀)),rest x₀,?_⟩
+  intro st carries x j
+  change st.G x (seedAt x₀ x _).val = _
+  rw [rest]
+  rfl
+end GraphSeeds
+
+section PhysicalMarkLift
+
+private theorem native_real_phase_anchor {Z ι : Type*} [TopologicalSpace Z]
+    (θ : ι → ℝ) (φ : Z → ι → ℝ) (x₀ : Z) (cts : ∀ j, ContinuousAt (fun x => φ x j) x₀)
+    (realized : ∀ j, (θ j : Real.Angle) = (φ x₀ j : Real.Angle)) :
+    let t := fun (x : Z) (j : ι) => θ j + (φ x j - φ x₀ j)
+    t x₀=θ ∧ ContinuousAt t x₀ ∧ ∀ x j, (t x j : Real.Angle) = (φ x j : Real.Angle) := by
+  intro t
+  refine ⟨funext (fun j => by simp [t]),?_,?_⟩
+  · apply continuousAt_pi.mpr
+    intro j
+    exact continuousAt_const.add ((cts j).sub continuousAt_const)
+  · intro x j
+    simp only [t,Real.Angle.coe_add,Real.Angle.coe_sub,realized j]
+    abel
+
+/-- A continuous real lift of the original physical angle and pulse mark,
+anchored at the already selected representative. The decoder is unchanged. -/
+theorem native_physical_mark_local_lift
+    {n : ℕ} {pos : 0 < n} {E H M X : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
+    [TopologicalSpace X] (D : NativeInventory I M n pos) (raw : D.Inputs → M → ℝ)
+    (center : M) (term : ℝ) (x₀ : X) (point : X → M) {lo hi : ℝ}
+    (pulse : X → Icc lo hi) (seed : NativeClosedAngleMark n M lo hi)
+    (hseed : nativeClosedAngleMark_toPaid seed =
+      registeredPhysicalPaidMark D raw (point x₀) term (pulse x₀))
+    (inChart : point x₀ ∈ (extChartAt I center).source)
+    (hm : ContinuousAt point x₀) (hp : ContinuousAt pulse x₀)
+    (ha : ∀ i, ContinuousAt
+      (fun x => masterSlowMap (fundedTorusAxis n) raw (point x) i / term) x₀) :
+    ∃ t : X → HeldChartMark E (n/20), ContinuousAt t x₀ ∧
+      t x₀ = nativeLiftCoordinates (I := I) center seed ∧
+      ∀ᶠ x in 𝓝 x₀, nativeLiftDecode (I := I) center seed.2.2 (t x) =
+        registeredPhysicalPaidMark D raw (point x) term (pulse x) := by
+  let φ := fun x i => masterSlowMap (fundedTorusAxis n) raw (point x) i / term
+  let θ := fun x i => (seed.2.1 i : ℝ) + (φ x i - φ x₀ i)
+  have hpt : seed.1 = point x₀ := congrArg (fun p : PaidMark n M lo hi => p.1) hseed
+  have hp₀ : seed.2.2 = pulse x₀ :=
+    congrArg (fun p : PaidMark n M lo hi => p.2.2) hseed
+  have hθ : ∀ i, ((seed.2.1 i : ℝ) : Real.Angle) = (φ x₀ i : Real.Angle) :=
+    fun i => congrArg (fun p : PaidMark n M lo hi => p.2.1 i) hseed
+  obtain ⟨θ₀,tc,tr⟩ := native_real_phase_anchor (fun i => (seed.2.1 i : ℝ)) φ x₀ ha hθ
+  let t : X → HeldChartMark E (n/20) :=
+    fun x => (extChartAt I center (point x), θ x, (pulse x : ℝ))
+  refine ⟨t, ?_, ?_, ?_⟩
+  · have hc := ((continuousOn_extChartAt (I := I) center).continuousAt
+      ((isOpen_extChartAt_source (I := I) center).mem_nhds inChart)).comp x₀ hm
+    exact hc.prodMk (tc.prodMk (continuous_subtype_val.continuousAt.comp x₀ hp))
+  · change (extChartAt I center (point x₀), θ x₀, (pulse x₀ : ℝ)) =
+      (extChartAt I center seed.1, (fun i => (seed.2.1 i : ℝ)), (seed.2.2 : ℝ))
+    rw [show θ x₀ = _ from θ₀, hpt, hp₀]
+  · have inside : ∀ᶠ x in 𝓝 x₀, point x ∈ (extChartAt I center).source :=
+      hm ((isOpen_extChartAt_source (I := I) center).mem_nhds inChart)
+    filter_upwards [inside] with x hx
+    change ((extChartAt I center).symm ((extChartAt I center) (point x)),
+        (fun i => (θ x i : Real.Angle)), projIcc lo hi _ (pulse x : ℝ)) =
+      (point x, physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) term
+        (point x), pulse x)
+    rw [(extChartAt I center).left_inv hx, projIcc_val]
+    exact congrArg (fun a : Fin (n/20) → Real.Angle => (point x,a,pulse x))
+      (funext (tr x))
+
+end PhysicalMarkLift
+
+end CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
+end
