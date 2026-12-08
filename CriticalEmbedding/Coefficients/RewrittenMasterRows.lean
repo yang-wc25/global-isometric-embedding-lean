@@ -14,6 +14,7 @@ open Matrix Set Function Manifold Filter MeasureTheory Incidence Incidence.OldRo
   Incidence.FundedBaseline Incidence.MasterGroup Incidence.BaselineBlocks Incidence.FundedInventory
   Incidence.SharpBaseline Incidence.FundedGraph Incidence.PhysicalRegister Incidence.LargeSupport
   Incidence.DetectorElection Continuation
+open DenseRewrittenFunding
 open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
 
 variable {I₀ U V M E H O G Q T X : Type*} {n m k f h p v q : ℕ}
@@ -35,6 +36,26 @@ theorem bilinearCoordinates_injective (b : Module.Basis (Fin n) ℝ X) : Functio
   apply b.ext
   intro j
   exact congrFun (congrFun he i) j
+
+private theorem square_in_basis {J : Type*} [Fintype J] (b : Module.Basis (Fin n) ℝ X)
+    (α : J → X →ₗ[ℝ] ℝ) (r : J → ℝ) (ξ : X →ₗ[ℝ] ℝ)
+    (read : ξ = linearMaterialFirst r α) :
+    bilinearCoordinates b (ξ.smulRight ξ) = evaluate (basisFirstMatrix b α) (Funded.covectorSquare r) := by
+  have rows : bilinearCoordinates b (ξ.smulRight ξ) =
+      Funded.covectorSquare ((basisFirstMatrix b α).mulVec r) := by
+    apply Matrix.ext
+    intro i j
+    change ξ (b i) * ξ (b j) = (basisFirstMatrix b α).mulVec r i * (basisFirstMatrix b α).mulVec r j
+    rw [read,basisFirstMatrix_mulVec,basisFirstMatrix_mulVec]
+  exact rows.trans (FundedMaterial.evaluate_square (basisFirstMatrix b α) r).symm
+
+private theorem zero_of_coordinate_relation (b : Module.Basis (Fin n) ℝ X)
+    (A : Fin q → X →ₗ[ℝ] X →ₗ[ℝ] ℝ) (rows : Fin q → Matrix (Fin n) (Fin n) ℝ)
+    (reads : ∀ i, bilinearCoordinates b (A i) = rows i) (w : Fin q → ℝ)
+    (zero : combination rows w = 0) : (∑ i, w i • A i) = 0 := by
+  apply bilinearCoordinates_injective b
+  simpa only [map_sum,map_smul,reads,map_zero,combination] using
+    (show combination rows w = 0 from zero)
 
 end Coordinates
 
@@ -58,14 +79,16 @@ theorem hessian_off_group (θ φ : Fin 2 → G → ℝ) (a : Fin 2) (g : G) (i j
 theorem hessian_eq_padded_group (θ φ : Fin 2 → G → ℝ) (a : Fin 2) (g : G) :
     tableHessian (O := O) (Q := Q) (T := T) θ φ a g =
       paddedSquare (groupEmbedding a g) (primaryHessian (θ a g) (φ a g)) := by
-  let f := groupEmbedding (O := O) (Q := Q) (T := T) a g
+  let f : Fin 2 ↪ FullVertex O G Q T := groupEmbedding a g
+  let block : Matrix (Fin 2) (Fin 2) ℝ := primaryHessian (θ a g) (φ a g)
   ext i j
   by_cases hi : i ∈ range f
   · obtain ⟨i,rfl⟩ := hi
     by_cases hj : j ∈ range f
     · obtain ⟨j,rfl⟩ := hj
-      rw [paddedSquare_inside]
-      simp [f,groupEmbedding,tableHessian]
+      have read : tableHessian θ φ a g (f i) (f j) = block i j := by
+        simp [f,block,groupEmbedding,tableHessian]
+      exact read.trans (paddedSquare_inside f block i j).symm
     · exact (hessian_off_group θ φ a g _ _ (Or.inr hj)).trans (paddedSquare_outside _ _ _ _ (Or.inr hj)).symm
   · exact (hessian_off_group θ φ a g _ _ (Or.inl hi)).trans (paddedSquare_outside _ _ _ _ (Or.inl hi)).symm
 
@@ -75,19 +98,22 @@ theorem hessian_in_basis [AddCommGroup X] [Module ℝ X] (b : Module.Basis (Fin 
     (α : FullVertex O G Q T → X →ₗ[ℝ] ℝ) (θ φ : Fin 2 → G → ℝ) (a : Fin 2) (g : G) :
     bilinearCoordinates b (groupTensor (fun j => α (groupEmbedding a g j)) (θ a g) (φ a g)) =
       evaluate (basisFirstMatrix b α) (tableHessian θ φ a g) := by
-  rw [hessian_eq_padded_group]
-  change _ = basisFirstMatrix b α * paddedSquare _ _ * (basisFirstMatrix b α).transpose
-  rw [evaluate_paddedSquare]
-  ext i j
-  change groupTensor _ _ _ (b i) (b j) = _
-  simp only [groupTensor,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.smulRight_apply,smul_eq_mul,
-    Matrix.mul_apply,Matrix.transpose_apply,Matrix.submatrix_apply,basisFirstMatrix,id_eq,Finset.sum_mul]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro s _
-  apply Finset.sum_congr rfl
-  intro t _
-  ring
+  let f : Fin 2 ↪ FullVertex O G Q T := groupEmbedding a g
+  let block : Matrix (Fin 2) (Fin 2) ℝ := primaryHessian (θ a g) (φ a g)
+  let P := basisFirstMatrix b α
+  let restricted := P.submatrix id f
+  have read : bilinearCoordinates b (groupTensor (fun j => α (f j)) (θ a g) (φ a g)) =
+      restricted * block * restricted.transpose := by
+    apply Matrix.ext
+    intro i j
+    change groupTensor _ _ _ (b i) (b j) = _
+    simp only [groupTensor,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.smulRight_apply,
+      smul_eq_mul,Matrix.mul_apply,Matrix.transpose_apply,restricted,Matrix.submatrix_apply,
+      block,P,basisFirstMatrix,id_eq,Fin.sum_univ_two]
+    ring
+  have padded := evaluate_paddedSquare f P block
+  have table := congrArg (evaluate P) (hessian_eq_padded_group (O:=O) (Q:=Q) (T:=T) θ φ a g)
+  exact (read.trans padded.symm).trans table.symm
 
 end Group
 
@@ -140,12 +166,7 @@ theorem master_material_coordinates (pos : 0<n)
       (scalar_first_on_graph layout c G ρ sf supply θ bank prog smooth (fun _ => hr _) x (name i)).trans
         (rewrittenFundedScalar_first layout (keptScale c o) S θ bank
           (starFields_smooth o c G ρ supply smooth prog.smooth (fun _ => hr _)) hθ (fun _ _ => hr _) hnn x _)
-    change _ = evaluate (basisFirstMatrix β α) (Funded.covectorSquare r)
-    rw [FundedMaterial.evaluate_square]
-    ext s t
-    change intrinsicScalarFirst (I := I) (F (name i)) x (β s) * intrinsicScalarFirst (I := I) (F (name i)) x (β t) =
-      (basisFirstMatrix β α).mulVec r s * (basisFirstMatrix β α).mulVec r t
-    rw [hfirst,basisFirstMatrix_mulVec,basisFirstMatrix_mulVec]
+    exact square_in_basis β α r (intrinsicScalarFirst (I:=I) (F (name i)) x) hfirst
   · intro u v a g
     exact hessian_in_basis β α u v a g
 
@@ -239,9 +260,7 @@ theorem ae_program_master_independent {J : Type*} [Countable J]
     refine ⟨pulseDiagonal_pos pulse hs,?_⟩
     intro w hne hz
     apply det x s hs w hne
-    exact (scalar_square_relation layout c G (ρ j) sf (fun z => raw (.inr (.inl z))) (θ j)
-      (fun a z => raw (.inr (.inr (a,z)))) prog (fun i => linearMaterialPotential_smooth _ _ (fun _ => hr _))
-      (fun _ => hr _) (hθ j) (fun _ _ => hr _) (hnn j) name x β w).mpr hz
+    exact zero_of_coordinate_relation β A (actualRows P B) base w hz
   have beta (w : Fin (f+1) → ℝ) (coeff : Fin 2 → Fin (count n) → ℝ) :=
     signed_master_zero_iff β A K P B τ φ base master w coeff
   have rank (w : Fin (f+1) → ℝ) :
@@ -290,8 +309,9 @@ theorem installed_amplitude_off [CompactSpace M] (pos : 0<n) (name : Fin q ≃ F
   by_cases hs : upperSiteLabel s = i
   · rw [if_pos hs]
     by_contra hd
-    exact ha (by simpa only [hs,hi] using installed_receiver_zero pos name raw base ρ sf θ sw K O d ds η ins tubes s x
-      (subset_tsupport _ hd))
+    have receiver := installed_receiver_zero pos name raw base ρ sf θ sw K O d ds η ins tubes s x
+      (subset_tsupport _ hd)
+    exact ha (by simpa only [hs,hi] using receiver)
   · exact if_neg hs
 
 #print axioms master_material_coordinates
