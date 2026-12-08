@@ -30,7 +30,7 @@ local instance (H : Submodule ℝ W) : AddCommGroup H :=
 
 theorem schurMatrixWitness_finrank (r : ℕ) :
     finrank ℝ (Matrix (Fin r) (Fin r) ℝ) = r*r := by
-  simp [Module.finrank_pi_fintype]
+  simpa using (Module.finrank_matrix (R := ℝ) (M := ℝ) (Fin r) (Fin r))
 
 /-- Linear dependence on the one matrix witness, using its actual right
 basis and all the original stress rows. -/
@@ -40,10 +40,10 @@ def schurWitnessEquationLinear (Q : Fin r → W) (R : Submodule ℝ X)
   toFun Λ := schurWitnessEquation W P Q R b Λ
   map_add' Λ Γ := by
     ext p
-    simp [schurWitnessEquation,schurWitnessRightRows,map_add,Finset.sum_add_distrib]
+    simp [schurWitnessEquation,schurWitnessRightRows,add_mul,Finset.sum_add_distrib]
   map_smul' t Λ := by
     ext p
-    simp [schurWitnessEquation,schurWitnessRightRows,map_smul,Finset.mul_sum,smul_eq_mul]
+    simp [schurWitnessEquation,schurWitnessRightRows,map_smul,Finset.mul_sum,smul_eq_mul,mul_assoc]
 
 /-- For a fixed witness the original row equation is linear in the
 actual held rows themselves. -/
@@ -79,13 +79,13 @@ def schurWitnessWithFreeBaseLinear (H : Submodule ℝ W) (D : S →ₗ[ℝ] (Fin
       (S × (Fin r → H)) →ₗ[ℝ] Module.Dual ℝ P where
   toFun Λ := schurWitnessWithFreeBase W P H D R b Λ
   map_add' Λ Γ := by
-    ext z p
-    exact DFunLike.congr_fun (map_add (schurWitnessEquationLinear W P
-      (schurWitnessFreeRows W H D z) R b) Λ Γ) p
+    apply LinearMap.ext
+    intro z
+    exact map_add (schurWitnessEquationLinear W P (schurWitnessFreeRows W H D z) R b) Λ Γ
   map_smul' t Λ := by
-    ext z p
-    exact DFunLike.congr_fun (map_smul (schurWitnessEquationLinear W P
-      (schurWitnessFreeRows W H D z) R b) t Λ) p
+    apply LinearMap.ext
+    intro z
+    exact map_smul (schurWitnessEquationLinear W P (schurWitnessFreeRows W H D z) R b) t Λ
 
 theorem schurWitnessWithFreeBase_zero_base (H : Submodule ℝ W)
     (D : S →ₗ[ℝ] (Fin r → W)) (R : Submodule ℝ X) (b : Basis (Fin r) ℝ R)
@@ -290,7 +290,11 @@ theorem actual_schur_failure_real_charts {r : ℕ}
   obtain ⟨hU,hsm,hd⟩ := hcharts i
   refine ⟨hU,hsm,?_⟩
   have hp : finrank ℝ P ≤ d + J + finrank ℝ Y + 1 := by dsimp [d]; omega
-  omega
+  change m i + finrank ℝ P ≤ finrank ℝ S + r * finrank ℝ H + r * r + J + finrank ℝ Y
+  calc
+    m i + finrank ℝ P ≤ m i + (d + J + finrank ℝ Y + 1) := Nat.add_le_add_left hp _
+    _ = (m i + d + 1) + J + finrank ℝ Y := by ac_rfl
+    _ ≤ _ := Nat.add_le_add_right (Nat.add_le_add_right hd J) (finrank ℝ Y)
 
 end ActualDirections
 
