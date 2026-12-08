@@ -80,11 +80,16 @@ variable [CompactSpace M] [T2Space M]
 variable {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {g : MetricData}
   {raw : M → V} {initial : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ} {allowance : ℝ}
 
+private theorem installed_prefix_smooth {grade : ℕ} {h : ℝ}
+    (T : QuarticInstallationPath A g raw grade h allowance) (hraw : ContMDiff IM IV ∞ raw) :
+    ∀ j ≤ T.m, ContMDiff IM IV ∞ (T.F j) :=
+  FiniteInstallationNativeSteps.smooth_prefix T.steps
+    ((congrArg (fun f : M → V ↦ ContMDiff IM IV ∞ f) T.first).mpr hraw)
+
 theorem QuarticInstallationPath.smooth_terminal {grade : ℕ} {h : ℝ}
     (T : QuarticInstallationPath A g raw grade h allowance) (hraw : ContMDiff IM IV ∞ raw) :
-    ContMDiff IM IV ∞ (T.F T.m) := by
-  have first : ContMDiff IM IV ∞ (T.F 0) := by rw [T.first]; exact hraw
-  exact T.steps.smooth_prefix first T.m le_rfl
+    ContMDiff IM IV ∞ (T.F T.m) :=
+  installed_prefix_smooth T hraw T.m le_rfl
 
 /-- Reconstruct the first class directly from the paid path and the true
 initial amplitude. The finite balance uses only the original metric and
@@ -103,9 +108,8 @@ theorem QuarticInstallationPath.standard_entrance_of_jets
   let cap := finiteExitCap A B initial ρ hρ
   have capPos (r : ℕ) : 0 < cap r :=
     (finiteExitCap_spec A B T.c T.s T.scale_le_one initial positive ρ hρ r).1
-  have first : ContMDiff IM IV ∞ (T.F 0) := by rw [T.first]; exact hraw
-  have measured := uniform_physicalBlockEntrance_of_installed_jets A B.block _ cap ρ hρ capPos
-    T.F T.debit T.slope T.m T.μ T.μ_pos T.slope_pos (T.steps.smooth_prefix first) T.debit_smooth
+  have measured := uniform_physicalBlockEntrance_of_installed_jets A B.block g cap ρ hρ capPos
+    T.F T.debit T.slope T.m T.μ T.μ_pos T.slope_pos (installed_prefix_smooth T hraw) T.debit_smooth
     T.c T.s T.scale_le_one T.remainder T.stage
   exact ⟨measured.1,seed.1,seed.2.1,seed.2.2,measured.2.2.2.2⟩
 
@@ -244,7 +248,9 @@ theorem InstalledWeightJetReader.on_run {c : ι → X} {s : {r : ℝ // 0 < r}} 
       (finiteExitCap A B analytic ρ hρ) ρ) (finiteExitCap A B analytic ρ hρ) ρ start) :
     ∀ j, IncomingImmersedWeightJets A B c s Fstar g μ L α (stageIndex H.entry j) (H.state j) := by
   intro j
-  have op := H.edge j
+  have op : PhysicalFiniteStep A c s hs B.block g Fstar ((s : ℝ)*μ) β
+      (finiteExitCap A B analytic ρ hρ) ρ (stageIndex H.entry j) (H.state j) (H.state (j+1)) :=
+    H.edge j
   exact reader _ _ op.input op.entry op.low.le
 
 /-- The finite mode solver gets the immersed current and comparison maps
@@ -262,6 +268,16 @@ def ImmersedWeightComponentSupply (A : BufferedScalarAtlas ι n M) (B : Physical
     IncomingReferenceRows A B.block c s Fstar low first r p →
     IncomingImmersedWeightJets A B c s Fstar g μ L α r p →
     ∃ selected, PhysicalQuarticComponentSolves A c s hs B.block g Fstar σ r (β r) p (K r) (Vfee r) selected
+
+private theorem immersed_supply_of_reader {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {Fstar : M → V} {μ L α : ℝ} {analytic : ℕ → ℝ} {start : State} {low first : ι → ℕ → ℝ}
+    (reader : InstalledWeightJetReader A B c s hs g Fstar μ L α analytic ρ hρ)
+    (solve : ImmersedWeightComponentSupply A B c s hs g Fstar μ L α K Vfee β analytic ρ hρ
+      start low first) :
+    ReferenceWeightComponentSupply A B c s hs g Fstar ((s : ℝ)*μ) K Vfee β analytic ρ hρ
+      start low first :=
+  fun r p chain standard entry lowNorm incoming ↦
+    solve r p chain standard entry lowNorm incoming (reader r p standard entry lowNorm.le)
 
 /-- Use the reference preparation's own analytical tail and executed
 install, passing the geometric guard to the finite solver before it
@@ -304,14 +320,15 @@ theorem _root_.CriticalEmbedding.Endpoint.ReferenceWeightPreparation.immersed_ru
             (QuarticPacketFamily.ofWeights (W j)).displacement (Real.sqrt (H.state j).amplitude) x) := by
   intro h seed σ
   obtain ⟨analytic,pos,atZero,small,same,table,⟨C,hC,measured⟩,I,stages,maps,moves,use⟩ := prepared
-  have reader := T.weight_jet_reader metric guard within capped positive hraw source analytic small
+  have reader : InstalledWeightJetReader A B T.c T.s T.scale_le_one g (T.F T.m)
+      T.μ L α analytic ρ hρ :=
+    QuarticInstallationPath.weight_jet_reader metric guard within capped T positive hraw source analytic small
   obtain ⟨low,first,rows,solve⟩ := produce analytic pos atZero small table C hC measured
-  have supply : ReferenceWeightComponentSupply A B T.c T.s T.scale_le_one g (T.F T.m) σ K Vfee β
-      analytic ρ hρ (PhysicalIterationState.first h seed.1 seed.2.1) low first := by
-    intro r p chain standard entry near incoming
-    exact solve r p chain standard entry near incoming (reader r p standard entry near.le)
+  have result : RecordedWeightResult A T.c T.s T.scale_le_one B.block g (T.F T.m)
+      K Vfee β (finiteExitCap A B analytic ρ hρ) ρ T.μ h seed.1 seed.2.1 :=
+    use low first rows (immersed_supply_of_reader reader solve)
   obtain ⟨H,W,fees,move,witness⟩ := RecordedWeightResult.packetSeries A T.c T.s T.scale_le_one B.block g
-    (T.F T.m) (use low first rows supply)
+    (T.F T.m) result
   exact ⟨T.elliptic_terminal_of_jets metric positive (capped 0) hraw,analytic,pos,atZero,small,same,
     I,stages,maps,moves,low,first,H,W,fun j ↦ ⟨reader.on_run H j,table.full_on_weight_run rows H j,fees j⟩,
     move,witness⟩
