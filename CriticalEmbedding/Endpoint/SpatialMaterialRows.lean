@@ -266,7 +266,7 @@ private theorem offsetEval_norm (T : B →L[ℝ] B) (r : ℕ) (y : X) :
   simp only [Prod.norm_def,norm_neg,norm_zero,max_eq_left (norm_nonneg _),Finset.prod_const,Finset.card_univ,
     Fintype.card_fin] at eval
   calc
-    _ ≤ ‖T‖*(|(r.factorial:ℝ)⁻¹|*(‖g‖*‖y‖^r)) :=
+    _ ≤ ‖T‖*(|(r.factorial:ℝ)⁻¹| *(‖g‖*‖y‖^r)) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left eval (abs_nonneg _)) (norm_nonneg _)
     _ = _ := by ring
 
@@ -319,7 +319,7 @@ def signedSpatialMoment_rows (T : B →L[ℝ] B) (N r : ℕ) (H : X × X → B) 
     (v : Pos) (hv : (v:ℝ) ≤ 1) (f : X → X → B)
     (actual : ∀ x ∈ O, ∀ y, f y x = signedSpatialMoment T r H (x,y)) :
     MaterialIntegralRows N v O volume f := by
-  let rfee := ‖T‖*|(r.factorial:ℝ)⁻¹|*C
+  let rfee := ‖T‖*|(r.factorial:ℝ)⁻¹| *C
   let b := (r.factorial:ℝ)*Real.exp (1+1/(2*a))
   let E := fun y : X ↦ (rfee*b)*Real.exp (-(a/2)*‖y‖^2)
   have cost : 0 ≤ rfee := mul_nonneg (mul_nonneg (norm_nonneg _) (abs_nonneg _)) nonneg

@@ -241,9 +241,9 @@ one-word logarithmic derivative, including repeated primary indices.
 All wavelength ratios are retained until their individual fast bound. -/
 theorem forcingSeed_phase_sum (m : Label) (λ₀ : κ → ℝ) {w P : ℝ} (hw : 0 < w) (hP : 0 ≤ P)
     (fast : ∀ l ∈ m.support, w ≤ λ₀ l) (mass : (∑ l ∈ m.support, |(m l:ℝ)|) ≤ 4) :
-    ∑ l ∈ m.support, |(m l:ℝ)*(w/λ₀ l)|*P ≤ 4*P := by
+    ∑ l ∈ m.support, |(m l:ℝ)*(w/λ₀ l)| *P ≤ 4*P := by
   calc
-    _ ≤ ∑ l ∈ m.support, |(m l:ℝ)|*P := by
+    _ ≤ ∑ l ∈ m.support, |(m l:ℝ)| *P := by
       apply Finset.sum_le_sum
       intro l hl
       have hp := hw.trans_le (fast l hl)
@@ -259,7 +259,7 @@ theorem forcingSeed_return_velocity_sum
     (hδ : 0 < δ) (dw : δ ≤ w) (w1 : w ≤ 1) (hΔ : 0 < Δ) (hC : 0 ≤ C)
     (floor : δ^(1/2:ℝ) ≤ C*Δ) (hCt : 0 ≤ Ct) (hCn : 0 ≤ Cn) (hμ : |μ| ≤ 1)
     (hphase : 0 ≤ phase) (hs : 0 ≤ seed) (gain : ℝ) (hg : 0 ≤ gain) (small : gain ≤ 1) :
-    let p := fun d : Fin (L+1) ↦ gain^d.val*seed*((|μ|*w*Ct+Cn)/Δ)
+    let p := fun d : Fin (L+1) ↦ gain^d.val*seed*((|μ| *w*Ct+Cn)/Δ)
     let amp := ∑ d, w⁻¹*p d
     let der := ∑ d, (Real.sqrt w)⁻¹*p d
     der+(2:ℝ)^N*phase*amp ≤
@@ -277,12 +277,12 @@ theorem forcingSeed_return_velocity_sum
     have hu : 0 ≤ u := mul_nonneg (pow_nonneg hg _) hs
     have size : u ≤ seed := by simpa using mul_le_mul_of_nonneg_right (pow_le_one₀ hg small _) hs
     have b := integerReturn_raw_velocity_bound (μ := μ) (fast := 1) hδ dw w1 hΔ hC floor zero_le_one hCt hCn hu
-    have bound : (|μ|*Ct+Cn)*C ≤ (Ct+Cn)*C := mul_le_mul_of_nonneg_right
+    have bound : (|μ| *Ct+Cn)*C ≤ (Ct+Cn)*C := mul_le_mul_of_nonneg_right
       (add_le_add_right (mul_le_of_le_one_left hCt hμ) _) hC
     calc
       _ = integerReturnRawVelocity μ w Δ 1 Ct Cn u := by
           dsimp [integerReturnRawVelocity,p,u]; field_simp [hw.ne',hΔ.ne'] <;> ring
-      _ ≤ (1*(|μ|*Ct+Cn)*C)*δ^(-3/2:ℝ)*u := b
+      _ ≤ (1*(|μ| *Ct+Cn)*C)*δ^(-3/2:ℝ)*u := b
       _ ≤ _ := by
         rw [one_mul]
         exact mul_le_mul (mul_le_mul_of_nonneg_right bound (Real.rpow_nonneg hδ.le _)) size hu
@@ -325,7 +325,7 @@ private theorem returned_fee_seed_rate (N depth : ℕ) (phase Ct Cn det : ℝ≥
     (gain0 : 0 ≤ gain) (gain1 : gain ≤ 1) {R : ForcingSeedRate} {r : ℕ}
     (oldSeed : R.Pays h δ (β+η) r seed) :
     let w := h^x
-    let p := fun d : Fin (depth+1) ↦ gain^d.val*seed*((|μ|*w*(Ct:ℝ)+(Cn:ℝ))/Δ)
+    let p := fun d : Fin (depth+1) ↦ gain^d.val*seed*((|μ| *w*(Ct:ℝ)+(Cn:ℝ))/Δ)
     let fee := (∑ d, (Real.sqrt w)⁻¹*p d)+(2:ℝ)^N*phaseSum*(∑ d, w⁻¹*p d)
     let moved := (max 1 (Real.sqrt (h^y)/Real.sqrt w))^N*fee
     (R.times (mixedVelocitySeedRate N depth phase Ct Cn det)).Pays h δ (β+η) (r+1) moved := by
@@ -339,7 +339,7 @@ private theorem returned_fee_seed_rate (N depth : ℕ) (phase Ct Cn det : ℝ≥
     gcongr <;> first | exact phasePaid | positivity
   have fee0 : 0 ≤ fee := by
     have hw := Real.rpow_nonneg hh.le x
-    have ep : 0 ≤ (|μ|*w*(Ct:ℝ)+(Cn:ℝ))/Δ := div_nonneg
+    have ep : 0 ≤ (|μ| *w*(Ct:ℝ)+(Cn:ℝ))/Δ := div_nonneg
       (add_nonneg (mul_nonneg (mul_nonneg (abs_nonneg _) hw) Ct.2) Cn.2) hΔ.le
     have p0 (d : Fin (depth+1)) : 0 ≤ p d := mul_nonneg (mul_nonneg (pow_nonneg gain0 _) oldSeed.nonneg) ep
     exact add_nonneg (Finset.sum_nonneg fun d _ ↦ mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)) (p0 d))
@@ -404,7 +404,7 @@ theorem exists_purchasedWord_seed_rate
   let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
   let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
   let ratio := gain*(w/((ell:ℝ)*D.determinant))
-  let ep := (|μ|*w*Ct+Cn)/D.determinant
+  let ep := (|μ| *w*Ct+Cn)/D.determinant
   let p (d : Fin (L+1)) := ratio^d.val*D.seed*ep
   let amp (d : Fin (L+1)) := w⁻¹*p d
   let der (d : Fin (L+1)) := (ell:ℝ)⁻¹*p d
@@ -423,7 +423,7 @@ theorem exists_purchasedWord_seed_rate
   have env := select D e he G smooth μ h hh hΔ w1 raw
   have both := piece.full_velocity_jets he tab i hr hi same hw raw.fastest N ell
     D.domain D.samples raw.openDomain raw.sample Subset.rfl (fun _ ↦ (P:ℝ)) raw.phaseSmooth phase amp der env
-  let phaseSum := ∑ l ∈ D.label.support, |(D.label l:ℝ)*(w/D.wavelength l)|*(P:ℝ)
+  let phaseSum := ∑ l ∈ D.label.support, |(D.label l:ℝ)*(w/D.wavelength l)| *(P:ℝ)
   let fee := (∑ d,der d)+(2:ℝ)^N*phaseSum*(∑ d,amp d)
   have re : ForcingJet N ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee := both.1
   have im : ForcingJet N ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee := both.2

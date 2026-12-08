@@ -61,7 +61,7 @@ theorem add (ho : IsOpen U) (hz : Z ⊆ U) (a : ForcingJet N ell U Z f C)
   ⟨a.smooth.add b.smooth,JetBudget.add ho hz a.budget b.budget⟩
 
 theorem scale (ho : IsOpen U) (hz : Z ⊆ U) (r : ℝ) (a : ForcingJet N ell U Z f C) :
-    ForcingJet N ell U Z (r • f) (|r|*C) :=
+    ForcingJet N ell U Z (r • f) (|r| *C) :=
   ⟨a.smooth.const_smul r,JetBudget.const_smul ho hz r a.budget⟩
 
 theorem neg (ho : IsOpen U) (hz : Z ⊆ U) (a : ForcingJet N ell U Z f C) :
@@ -164,7 +164,7 @@ private theorem halfResonance {N : ℕ} {ell : Pos} {U Z : Set X} (ho : IsOpen U
   by_cases h : test
   · simp only [if_pos h]
     have result := ForcingJet.scale ho hz (1/2) raw
-    have fee : |(1/2:ℝ)|*(C+C) = C := by rw [abs_of_pos (by norm_num : (0:ℝ)<1/2)]; ring
+    have fee : |(1/2:ℝ)| *(C+C) = C := by rw [abs_of_pos (by norm_num : (0:ℝ)<1/2)]; ring
     rw [fee] at result
     exact result
   · simp only [if_neg h]
@@ -379,7 +379,7 @@ theorem forcingWordFrequency_jet (m : Label) (φ : κ → X → ℝ) (λ₀ : κ
     (N : ℕ) (ell : Pos) (U Z : Set X) (openU : IsOpen U) (inside : Z ⊆ U)
     (p : κ → ℝ) (raw : ∀ l ∈ m.support, ForcingJet N ell U Z (fderiv ℝ (φ l)) (p l)) :
     ForcingJet N ell U Z (forcingWordFrequency m φ λ₀ w)
-      (∑ l ∈ m.support, |(m l : ℝ)*(w/λ₀ l)|*p l) := by
+      (∑ l ∈ m.support, |(m l : ℝ)*(w/λ₀ l)| *p l) := by
   exact ForcingJet.sum openU inside m.support
     (fun l ↦ ((m l : ℝ)*(w/λ₀ l)) • fderiv ℝ (φ l)) _ (fun l hl ↦ ForcingJet.scale openU inside _ (raw l hl))
 
@@ -470,7 +470,7 @@ theorem fullIntegerVelocityOperators_of_envelope
     (placed : ∀ y ∈ U, ∀ c : Fin (criticalDim n),
       (fun z ↦ (W.realField i (ob.symm z) c:ℂ)+Complex.I*(W.imagField i (ob.symm z) c:ℂ))
         =ᶠ[𝓝 y] fun z ↦ T.phase i z*integerComplexEnvelope P Q c z) :
-    let fee := D+(2:ℝ)^N*(∑ l ∈ m.support, |(m l : ℝ)*(w/λ₀ l)|*p l)*A
+    let fee := D+(2:ℝ)^N*(∑ l ∈ m.support, |(m l : ℝ)*(w/λ₀ l)| *p l)*A
     ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators T ob y (some i)).1) fee ∧
     ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators T ob y (some i)).2) fee := by
   intro fee
@@ -597,7 +597,7 @@ theorem full_velocity_jets (p : PhysicalReturnWordPiece S q F e m φ λ₀) (he 
     (raw : ∀ d : Fin (p.depth+1), ForcingEnvelopePrices N ell U Z p.geometry.width
       (p.geometry.envelopes p.firstSource d.val).1 (p.geometry.envelopes p.firstSource d.val).2 (amp d) (derivCost d)) :
     let fee := (∑ d, derivCost d)+(2:ℝ)^N*
-      (∑ l ∈ m.support, |(m l : ℝ)*(p.geometry.width/λ₀ l)|*phaseCost l)*(∑ d, amp d)
+      (∑ l ∈ m.support, |(m l : ℝ)*(p.geometry.width/λ₀ l)| *phaseCost l)*(∑ d, amp d)
     ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators tab e y (some i)).1) fee ∧
       ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators tab e y (some i)).2) fee := by
   let P := fun d : Fin (p.depth+1) ↦ (p.geometry.envelopes p.firstSource d.val).1
@@ -684,7 +684,7 @@ theorem exists_mixedWord_forcingEnvelope_prices
       let ell : Pos := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh D.exponent)⟩
       let geo := D.geometry j e G μ h
       let pq := integerCarrierEnvelopes j (D.xi w) D.H D.B D.frame D.strength geo.reference μ w T
-      let Epacket := |μ|*w*Ct+Cn
+      let Epacket := |μ| *w*Ct+Cn
       let price := s*(Epacket/D.determinant)
       IntegerReturnInput D.domain D.samples D.outerBody ell (g+1) s T →
       ForcingEnvelopePrices g ell D.domain D.samples w pq.1 pq.2 (w⁻¹*price) ((ell:ℝ)⁻¹*price) := by
@@ -724,7 +724,7 @@ theorem exists_mixedWord_forcingEnvelope_prices
     raw.det raw.kernelValue raw.inverseValue
     (fun k hk z hz ↦ ⟨(normalized.2.2.2 k hk z hz).1,(normalized.2.2.2 k hk z hz).2,raw.frameJet k hk z hz⟩)
   have env (P : X → Y) (smooth : ContDiffOn ℝ ∞ P D.domain)
-      (hjet : ∀ k ≤ g+1, ∀ z ∈ D.samples, (ell:ℝ)^k*‖iteratedFDeriv ℝ k P z‖ ≤ (|μ|*w*ct+nor)/D.determinant) :
+      (hjet : ∀ k ≤ g+1, ∀ z ∈ D.samples, (ell:ℝ)^k*‖iteratedFDeriv ℝ k P z‖ ≤ (|μ| *w*ct+nor)/D.determinant) :
       ForcingJet (g+1) ell D.domain D.samples P (Epacket/D.determinant) := by
     have fee0 : 0 ≤ Epacket := add_nonneg (mul_nonneg (mul_nonneg (abs_nonneg _) hw.le) (abs_nonneg _)) (abs_nonneg _)
     refine ⟨smooth,smooth.of_le (by simp),div_nonneg fee0 hΔ.le,?_⟩
@@ -801,7 +801,7 @@ theorem exists_mixedWord_feedback_forcing_envelopes
       let w := h^D.exponent
       let ell : Pos := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh D.exponent)⟩
       let geo := D.geometry j e G μ h
-      let ep := (|μ|*w*Ct+Cn)/D.determinant
+      let ep := (|μ| *w*Ct+Cn)/D.determinant
       ∀ d : Fin (L+1), let p := (gain*(w/((ell:ℝ)*D.determinant)))^d.val*D.seed*ep
       ForcingEnvelopePrices (m+2) ell D.domain D.samples w
         (geo.envelopes D.forcing d.val).1 (geo.envelopes D.forcing d.val).2 (w⁻¹*p) ((ell:ℝ)⁻¹*p) := by

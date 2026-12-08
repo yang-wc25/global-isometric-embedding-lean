@@ -196,9 +196,11 @@ private theorem jetIntegral_derivative (μ : Measure Θ) [IsFiniteMeasure μ] (k
         curry.norm_map (iteratedFDeriv ℝ (k+1) (A.field θ) y)
       _ ≤ C := by simpa only [Real.norm_eq_abs,abs_of_nonneg (norm_nonneg _)] using hC (y,θ) ⟨hy,trivial⟩
   · exact integrable_const C
-  · exact .of_forall (fun θ y hy ↦
-      (((A.regular θ).contDiffAt (A.openDomain.mem_nhds (inside hy))).differentiableAt_iteratedFDeriv
-        (by simp)).hasFDerivAt)
+  · apply Filter.Eventually.of_forall
+    intro θ y hy
+    have smooth := (A.regular θ).contDiffAt (A.openDomain.mem_nhds (inside hy))
+    have order : (k : ℕ∞ω) < ∞ := WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top k)
+    exact (smooth.differentiableAt_iteratedFDeriv (m := k) order).hasFDerivAt
 
 theorem mean_jet (μ : Measure Θ) [IsFiniteMeasure μ] (k : ℕ) (hk : k ≤ m+1) {z : X} (hz : z ∈ A.domain) :
     iteratedFDeriv ℝ k (A.mean μ) z = ∫ θ, A.jet k z θ ∂μ := by

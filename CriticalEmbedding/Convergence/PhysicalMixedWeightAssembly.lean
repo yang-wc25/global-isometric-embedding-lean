@@ -330,7 +330,7 @@ theorem MixedIntegerWord.charges (D : Word) (L : ℕ) {μ h v C K c g : ℝ}
     (det : v^(1/2:ℝ) ≤ c*D.determinant)
     (slow : h^D.exponent/(Real.sqrt (h^D.exponent)*D.determinant) ≤ c*h^g)
     (small : C*(c*h^g) ≤ 1) :
-    D.velocity L μ h C K ≤ ((L+1:ℕ):ℝ)*((|μ|*K+K)*c)*v^(-3/2:ℝ)*D.seed ∧
+    D.velocity L μ h C K ≤ ((L+1:ℕ):ℝ)*((|μ| *K+K)*c)*v^(-3/2:ℝ)*D.seed ∧
     D.error L h C K ≤ (K*(C*c)^(L+1))*h^(g*((L+1:ℕ):ℝ))*D.seed := by
   let w := h^D.exponent
   let ell := Real.sqrt w
@@ -345,7 +345,7 @@ theorem MixedIntegerWord.charges (D : Word) (L : ℕ) {μ h v C K c g : ℝ}
     (modulated := K) (Ct := C) hh hv vw w1 he hd zero_le_one hK hK hK (zero_le_one.trans hC)
     hc det hc slow small hsz (fun l _ ↦ le_of_eq (by dsimp [sz,gain,w,ell]; rw [pow_succ]; ring))
   constructor
-  · let a := (|μ|*K+K)*c*v^(-3/2:ℝ)
+  · let a := (|μ| *K+K)*c*v^(-3/2:ℝ)
     have one (l : Fin (L+1)) : integerReturnRawVelocity μ w D.determinant 1 K K (sz l.val) ≤ a*D.seed := by
       have bound := integerReturn_raw_velocity_bound (μ := μ) hv vw w1 hd hc det zero_le_one hK hK (hsz l.val)
       apply (by simpa only [one_mul] using bound : _ ≤ a*sz l.val).trans
@@ -412,7 +412,7 @@ theorem mixedComponentData_charges (W : Fin N → Word) (j : S ≃ₗ[ℝ] Symme
   have charges (a : Fin N) := (W a).charges L hh hv hC hK hc (seed a) (band a).1
     (band a).2.1 (band a).2.2.1 (band a).2.2.2.1 (band a).2.2.2.2 small (μ := μ)
   have width (a : Fin N) := integerModeWidthCost_of_le (hv.trans_le (band a).1) (band a).1 (m+2)
-  have unit : |μ|*K+K ≤ 2*K := by nlinarith [mul_le_mul_of_nonneg_right hμ hK]
+  have unit : |μ| *K+K ≤ 2*K := by nlinarith [mul_le_mul_of_nonneg_right hμ hK]
   constructor
   · rw [book.1,Finset.mul_sum]
     apply Finset.sum_le_sum
@@ -421,7 +421,7 @@ theorem mixedComponentData_charges (W : Fin N → Word) (j : S ≃ₗ[ℝ] Symme
     apply (mul_le_mul_of_nonneg_left (charges a).1 pos).trans
     unfold mixedMovementPrice
     calc
-      _ = |μ|*K*((W a).seed*(packetTransitionPrice T (m+2)*((L+1:ℕ):ℝ)*c*v^(-3/2:ℝ))) +
+      _ = |μ| *K*((W a).seed*(packetTransitionPrice T (m+2)*((L+1:ℕ):ℝ)*c*v^(-3/2:ℝ))) +
           K*((W a).seed*(packetTransitionPrice T (m+2)*((L+1:ℕ):ℝ)*c*v^(-3/2:ℝ))) := by ring
       _ ≤ (2*K)*((W a).seed*(packetTransitionPrice T (m+2)*((L+1:ℕ):ℝ)*c*v^(-3/2:ℝ))) := by
         rw [← add_mul]

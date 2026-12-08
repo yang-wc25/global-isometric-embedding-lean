@@ -261,11 +261,11 @@ private theorem markedGraph_bases_near {r : ℕ} (B : Fin 4 → Z →ₗ[ℝ] Mo
   have lift (i : Fin 4) : ∃ frame : Basis (Fin r) ℝ ((B i).comp (base + inc.comp g)).ker,
       ∀ j, (frame j : K) = Y.symm (x i (S g) j) := by
     have h := hn i
-    change (let g' := S.symm (S g)
-      let F := (B i).comp (base + inc.comp g')
-      finrank ℝ F.ker = finrank ℝ ((B i).comp base).ker →
-        ∃ L' : Basis (Fin r) ℝ F.ker, ∀ j, (L' j : K) = Y.symm (x i (S g) j)) at h
-    simp only [LinearEquiv.symm_apply_apply] at h
+    change (finrank ℝ ((B i).comp (base + inc.comp (S.symm (S g)))).ker =
+      finrank ℝ ((B i).comp base).ker →
+        ∃ L' : Basis (Fin r) ℝ ((B i).comp (base + inc.comp (S.symm (S g)))).ker,
+          ∀ j, (L' j : K) = Y.symm (x i (S g) j)) at h
+    rw [show S.symm (S g) = g from S.symm_apply_apply g] at h
     exact h (hdim i)
   choose frame hit using lift
   refine ⟨frame,hbasis _ ?_⟩
@@ -321,18 +321,22 @@ private theorem four_recovered_differences (g : FourGrassmannMap W C u R)
   let q := fourMarkedLeft W C u L
   let inc := fourComplementInclusion W C u R
   let z (k : FourCubicIndex r) := (frame k.1 k.2 : C.ker)
-  let v (k : FourCubicIndex r) := fourGrassmannLift W C u R g (z k) - (q k : W)
+  let v (k : FourCubicIndex r) := fourGrassmannLift W C u R g (z k) + (-1 : ℝ) • (q k : W)
   have hmem (k : FourCubicIndex r) : v k ∈ fourUnfrozenRows W C u R k.1 := by
     constructor
-    · exact X₀.sub_mem (fourGrassmannLift_mem W C u R g (z k))
-        (fourRightAnnihilator_contains_kernel W C u R (q k).property)
-    · change W.subtype.flip (u k.1) (fourGrassmannLift W C u R g (z k) - (q k : W)) = 0
-      rw [map_sub,show W.subtype.flip (u k.1) (fourGrassmannLift W C u R g (z k)) = 0
+    · exact X₀.add_mem (fourGrassmannLift_mem W C u R g (z k))
+        (X₀.smul_mem (-1 : ℝ) (fourRightAnnihilator_contains_kernel W C u R (q k).property))
+    · change W.subtype.flip (u k.1) (fourGrassmannLift W C u R g (z k) + (-1 : ℝ) • (q k : W)) = 0
+      rw [map_add,map_smul,show W.subtype.flip (u k.1) (fourGrassmannLift W C u R g (z k)) = 0
         from (frame k.1 k.2).property,show W.subtype.flip (u k.1) (q k : W) = 0
-        from (L k.1 k.2).property,sub_self]
+        from (L k.1 k.2).property,smul_zero,add_zero]
   have hmark (k) : (q k : W) + v k = fourGrassmannLift W C u R g (z k) := by
-    change (q k : W) + (fourGrassmannLift W C u R g (z k) - (q k : W)) = _
-    abel
+    let w := fourGrassmannLift W C u R g (z k)
+    change (q k : W) + (w + (-1 : ℝ) • (q k : W)) = w
+    calc
+      _ = w + ((1 : ℝ) • (q k : W) + (-1 : ℝ) • (q k : W)) := by
+        rw [one_smul,add_left_comm (q k : W)]
+      _ = w := by rw [← add_smul,add_neg_cancel,zero_smul,add_zero]
   exact ⟨fun k => ⟨v k,hmem k⟩,fun k => (hmark k).symm,
     recoveredMark_range a C.ker.subtype inc g z v hz.2 hmark⟩
 
@@ -353,8 +357,13 @@ theorem fourPoint_recover_nearby_grassmann (a : MarkedKernelCoordinates (fourMar
               (fourGrassmannLift W C u R g).range := by
   classical
   let inc := fourComplementInclusion W C u R
-  obtain ⟨U,ho,hu,hU⟩ := markedGraph_bases_near (fun i => W.subtype.flip (u i))
-    C.ker.subtype inc L a
+  let eval : Fin 4 → W →ₗ[ℝ] Module.Dual ℝ X := fun i => W.subtype.flip (u i)
+  let base : C.ker →ₗ[ℝ] W := C.ker.subtype
+  let frames : (i : Fin 4) → Basis (Fin r) ℝ ((eval i).comp base).ker := fun i => L i
+  let coord : MarkedKernelCoordinates (fun k : Fin 4 × Fin r => (frames k.1 k.2 : C.ker)) ℝ := a
+  obtain ⟨U,ho,hu,hU⟩ := markedGraph_bases_near (K := ↥C.ker)
+    (H := ↥(fourFreeDirections W C u R)) (Z := ↥W) (X := X) (r := r)
+    eval base inc frames coord
   refine ⟨U,ho,hu,?_⟩
   intro g hg hdim
   obtain ⟨frame,hz⟩ := hU g hg hdim

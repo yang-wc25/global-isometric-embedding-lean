@@ -634,7 +634,7 @@ theorem exists_mixed_feedback_envelope_table (R : MixedInverseRates) (m d : ℕ)
       let gain := C*(w/((ell:ℝ)*D.determinant))
       ∀ a : Fin (d+1),
         let pq := geo.envelopes D.forcing a.val
-        let E₀ := (gain^a.val*D.seed)*((|μ|*w*Ct+Cn)/D.determinant)
+        let E₀ := (gain^a.val*D.seed)*((|μ| *w*Ct+Cn)/D.determinant)
         ForcingEnvelopePrices (m+2) ell D.domain D.samples w pq.1 pq.2 (w⁻¹*E₀) ((ell:ℝ)⁻¹*E₀) := by
   obtain ⟨C,hC,rows⟩ := exists_integerReturn_geometry_budget (ι := κ) (k := q) j β basis m d
     R.phase R.phaseJet R.shapeJet R.kernel R.rightInverse R.frame R.strength R.immersion R.position
