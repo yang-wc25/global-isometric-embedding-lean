@@ -111,7 +111,7 @@ theorem original_finite_grade_window {X : Type*} [NormedAddCommGroup X] [NormedS
   have horder : (j:ℝ)^2≤(K:ℝ)^2 := pow_le_pow_left₀ hjpos.le hle 2
   have diff : |ratio y-ratio center| ≤ bound*dist y center := by
     calc
-      _ ≤ (D:ℝ)*dist y center := by simpa only [ratio,Real.dist_eq] using lip.dist_le_mul ymem.1 cmem.1
+      _ ≤ (D:ℝ)*dist y center := by simpa only [ratio,Real.dist_eq] using lip.dist_le_mul y ymem.1 center cmem.1
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) dist_nonneg
   have budget : bound*width≤η/2 := by
     simpa only [mul_comm width bound] using
@@ -125,7 +125,7 @@ theorem original_finite_grade_window {X : Type*} [NormedAddCommGroup X] [NormedS
   have arithmetic : η/(j:ℝ)≤|(j:ℝ)*ratio center-(i:ℝ)| := by
     simpa only [ratio,exactCenter] using dioph j hj i
   have safeRatio := perturb_real_ratio hj i arithmetic shifted
-  have hnabs : 0<|neg y| := abs_pos.mpr negy.ne
+  have hnabs : 0 < |neg y| := abs_pos.mpr negy.ne
   have factor : pos y = ratio y*|neg y| := (div_mul_cancel₀ _ hnabs.ne').symm
   have signEq : neg y = -|neg y| := by rw [abs_of_neg negy,neg_neg]
   calc
@@ -152,7 +152,7 @@ theorem OriginalFiniteGradeWindow.moving_centers {X Y : Type*}
       ∀ y∈O,∀ K : ℕ,0<K → ∀ z∈Metric.closedBall (center y) (width/(K:ℝ)^2),
         neg z<0 ∧ ∀ u v : ℕ,u+1≤K →
           price/((u:ℝ)+1)≤|((u:ℝ)+1)*pos z+((v:ℝ)+1)*neg z| ∧
-            0<|((u:ℝ)+1)*pos z+((v:ℝ)+1)*neg z| := by
+            0 < |((u:ℝ)+1)*pos z+((v:ℝ)+1)*neg z| := by
   obtain ⟨r,width,price,hr,hw,hp,ball⟩ := bought
   have hx : center y₀∈Metric.ball x r := by rw [base]; exact Metric.mem_ball_self hr
   have data := (cont.eventually (Metric.isOpen_ball.mem_nhds hx)).and hit

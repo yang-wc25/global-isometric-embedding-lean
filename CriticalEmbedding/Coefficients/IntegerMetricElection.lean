@@ -79,7 +79,7 @@ private theorem assemble_integer_metric (pos : 0 < n) (Cdrop : ℕ)
         (∀ a, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a) ∧ range (θ a) ⊆ Icc 0 1) →
         ∀ x, intrinsicPrescribedSeparation g (restoredScalarList pos axis (candidate pos axis T Nmin i) (masterCandidate j) name ρ θ raw) x) :
     IntegerMetricFiber pos Cdrop axis T Nmin orig reserve atlas coords f₀ b c m₀ name old lib g w t := by
-  intro raw atoms supply bank
+  dsimp only [IntegerMetricFiber]
   obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,hreg,hreg',tubes,realSeed,chooseInt⟩ := seed
   refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,hreg,hreg',tubes,realSeed,?_⟩
   intro region hr hmem

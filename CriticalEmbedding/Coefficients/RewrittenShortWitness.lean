@@ -87,11 +87,11 @@ private theorem evaluate_combination {J : Type*} [Fintype J]
   simp only [evaluate,actualRows,combination,Matrix.mul_sum,Matrix.sum_mul,
     Matrix.mul_smul,Matrix.smul_mul]
 
+set_option maxHeartbeats 4000000 in
 /-- Every nonzero dependence of the actual rewritten held squares
 produces a dependent list in the very same smooth chart reader.
 The public/private and moved-edge components use the enabled basic
 rank and the ordinary nonzero coefficients of that relation. -/
-set_option maxHeartbeats 800000 in
 theorem short_on_rewritten_loss (pos : 0 < n) (hn : 9 ≤ n)
     (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
     (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0) (name : Fin q ≃ FullPositions n pos I₀)
@@ -181,6 +181,7 @@ theorem short_on_rewritten_loss (pos : 0 < n) (hn : 9 ≤ n)
   rw [same]
   exact bigger
 
+set_option maxHeartbeats 2000000 in
 /-- The original numerical minors control the partial derivatives of
 every short vertex sublist, on each old and bank activation branch.
 The lift varies the original raw affine scalar parameter. -/

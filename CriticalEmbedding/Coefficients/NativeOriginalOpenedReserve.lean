@@ -68,12 +68,12 @@ def OriginalOpeningReserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 2) ℝ) 
           phaseCompatibilityMatrix (U y) (A y)=0 ∧ ContDiffAt ℝ ∞ H y ∧ (H y).transpose=H y ∧
           H y*U y=A y ∧ (phaseImaginaryWeight (H y)).PosDef ∧ LinearIndependent ℂ (U y).col ∧
           (phaseRowGram (U y) (A y)).PosDef ∧ twoColumnGram (Z y)=phaseRowGram (U y) (A y) ∧
-          c<pos y ∧ pos y<upper ∧ c<|neg y| ∧ |neg y|<upper ∧
+          c<pos y ∧ pos y<upper ∧ c< |neg y| ∧ |neg y|<upper ∧
           (pos y : ℂ)∈spectrum ℂ (twoColumnOperator (Z y)) ∧ (neg y : ℂ)∈spectrum ℂ (twoColumnOperator (Z y))) ∧
       (∃ w : ℂ,HasDerivAt (physicalCompatibilityCurve (U (p,t)) (A (p,t))) w 0 ∧ w≠0 ∧
         ∀ z : ℂ,physicalCompatibilityCurve (U (p,t)) (A (p,t)) z=0 ↔ z=0) ∧
       (∀ u v : ℕ,price/((u:ℝ)+1)^2 ≤ |((u:ℝ)+1)*pos (p,t)+((v:ℝ)+1)*neg (p,t)| ∧
-        0<|((u:ℝ)+1)*pos (p,t)+((v:ℝ)+1)*neg (p,t)|) ∧
+        0< |((u:ℝ)+1)*pos (p,t)+((v:ℝ)+1)*neg (p,t)|) ∧
       OriginalFiniteGradeWindow pos neg (p,t) d ∧
       ∃ τ : ℝ → ℝ,τ p=t ∧ ContDiffAt ℝ ∞ τ p ∧
         (∀ᶠ p' in 𝓝 p,τ p'∈Ioo L R ∧ ratio (p',τ p')=quadraticSurd d) ∧
@@ -81,7 +81,7 @@ def OriginalOpeningReserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 2) ℝ) 
           ∀ p'∈O,∀ K : ℕ,0<K → ∀ y∈Metric.closedBall (p',τ p') (width/(K:ℝ)^2),
             neg y<0 ∧ ∀ u v : ℕ,u+1≤K →
               price'/((u:ℝ)+1)≤|((u:ℝ)+1)*pos y+((v:ℝ)+1)*neg y| ∧
-              0<|((u:ℝ)+1)*pos y+((v:ℝ)+1)*neg y|
+              0< |((u:ℝ)+1)*pos y+((v:ℝ)+1)*neg y|
 
 theorem OriginalOpeningReserve.to_spectrum {P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 2) ℝ}
     {b : Fin 2 → D₂} {whereGood : T → Prop} {δ : ℝ} (reserve : OriginalOpeningReserve P V b whereGood δ) :
@@ -138,7 +138,7 @@ theorem buy_original_opening_reserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
       obtain ⟨physical,_,_,lower,_⟩ := paid y.2 ⟨ys.1.le,ys.2.le⟩
       obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,negative,_⟩ := physical
       have hn : minus y<0 := negative
-      change c<|minus y| at lower
+      change c< |minus y| at lower
       rw [abs_of_neg hn] at lower
       change minus y< -c
       linarith only [lower]
