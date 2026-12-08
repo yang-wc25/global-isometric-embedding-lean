@@ -202,8 +202,9 @@ theorem exists_integerUnitPlacement_price {ι J S F Nₘ : Type*} {n k : ℕ}
     linarith [abs_nonneg (fast*CT),abs_nonneg (fast*normal)])
   have paid := integerUnit_raw_prices (μ := μ) hw hell hΔ tanPaid normPaid errPaid
   refine ⟨?_⟩
-  simpa only [pos,env,integerCarrierEnvelopes,integerCarrierEnvelopeAt,integerReturnCovectors,
-    LinearIsometryEquiv.apply_symm_apply,neg_one_smul,one_smul,integerModulatedPositions] using
+  simpa only [pos,env,carrier,C,mixed,ξ,G,integerModulatedPositions,integerCarrierEnvelopes,
+    integerCarrierEnvelopeAt,integerReturnPrincipal,integerPacketLC,integerReturnCovectors,
+    LinearIsometryEquiv.apply_symm_apply,neg_smul,one_smul] using
     repricePlacedIntegerMode packet paid.1 paid.2.1 paid.2.2
 
 

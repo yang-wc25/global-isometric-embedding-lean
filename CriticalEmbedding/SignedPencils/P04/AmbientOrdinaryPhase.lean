@@ -16,6 +16,9 @@ open scoped ContDiff InnerProductSpace Matrix.Norms.Elementwise ComplexOrder Mat
 
 namespace CriticalEmbedding.SignedPencils.P04
 
+attribute [local instance 1001]
+  NormedAddCommGroup.toAddCommGroup AddCommGroup.toAddCommMonoid
+
 variable {V S N P ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
@@ -54,7 +57,7 @@ theorem exists_ambient_ordinary_frames (j : S ≃ₗ[ℝ] SymmetricSquare V) (C 
   have hA : ContDiff ℝ ∞ A := by
     have hP : ContDiff ℝ ∞ (fun u : StrongDual ℝ V => mixedStressRieszPencil j C u) :=
       ContinuousLinearMap.contDiff
-        (E := StrongDual ℝ V) (F := StrongDual ℝ V →L[ℝ] C.ker)
+        (𝕜 := ℝ) (n := ∞) (E := StrongDual ℝ V) (F := StrongDual ℝ V →L[ℝ] C.ker)
         (mixedStressRieszPencil j C)
     exact hP.comp hξ
   have hi : (rankQBlockA B B).IsInvertible := by rw [rankQBlockA_self]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩

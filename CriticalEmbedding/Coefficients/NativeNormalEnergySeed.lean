@@ -235,7 +235,10 @@ theorem normal_marked_tests_of_paid_window (hn : 100 ≤ n) (hq : q=(n-1).choose
     refine ⟨H,?_,hD,hv⟩
     intro i _
     change coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (C i) (H i) = 0
-    simpa only [coefficientRadial,EuclideanSpace.basisFun_apply] using hrad i
+    change (∑ j : Fin 4, inner ℝ (C i (EuclideanSpace.basisFun (Fin 4) ℝ j))
+      (H i (EuclideanSpace.basisFun (Fin 4) ℝ j))) = 0
+    simp_rw [EuclideanSpace.basisFun_apply]
+    exact hrad i
   · intro φ hne l hl
     let z := mark φ
     have hV : Module.finrank ℝ (V z) = (n+1).choose 2 := by

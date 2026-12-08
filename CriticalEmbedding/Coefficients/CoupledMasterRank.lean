@@ -20,6 +20,30 @@ variable {Site Color E H M Mark : Type*} [Fintype Site] [NormedAddCommGroup E] [
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [CompactSpace M] [IsManifold I ∞ M] [TopologicalSpace Mark] [CompactSpace Mark] {n m k q : ℕ}
 
+private theorem independent_read_matrix_rank {B V : Type*} [Fintype B]
+    [AddCommMonoid V] [Module ℝ V] (row : Fin q → V) (read : V →ₗ[ℝ] (B → ℝ))
+    (injective : Function.Injective read) (A : Matrix B (Fin q) ℝ)
+    (columns : ∀ i, read (row i) = A.col i) : LinearIndependent ℝ row ↔ q ≤ A.rank := by
+  have preserves (w : Fin q → ℝ) :
+      (∑ i, w i • row i) = 0 ↔ (∑ i, w i • A.col i) = 0 := by
+    calc
+      _ ↔ read (∑ i, w i • row i) = read 0 := injective.eq_iff.symm
+      _ ↔ _ := by simp only [map_sum,map_smul,map_zero,columns]
+  have co : LinearIndependent ℝ row ↔ LinearIndependent ℝ A.col := by
+    constructor
+    · intro independent
+      apply Fintype.linearIndependent_iff.mpr
+      intro w hw
+      exact Fintype.linearIndependent_iff.mp independent w ((preserves w).mpr hw)
+    · intro independent
+      apply Fintype.linearIndependent_iff.mpr
+      intro w hw
+      exact Fintype.linearIndependent_iff.mp independent w ((preserves w).mp hw)
+  rw [co,linearIndependent_iff_card_eq_finrank_span,Fintype.card_fin]
+  change q = Module.finrank ℝ (Submodule.span ℝ (range A.col)) ↔ q ≤ A.rank
+  rw [← Matrix.rank_eq_finrank_span_cols]
+  exact ⟨fun h => h.le,fun h => le_antisymm h (by simpa only [Fintype.card_fin] using A.rank_le_card_width)⟩
+
 private theorem chart_rows_rank {X : Type*} [AddCommGroup X] [Module ℝ X] (β : Module.Basis (Fin n) ℝ X)
     (Γ : Fin q → X →ₗ[ℝ] X →ₗ[ℝ] ℝ) (A : Matrix (Fin n × Fin n) (Fin q) ℝ)
     (ident : ∀ i s t, A (s,t) i = Γ i (β s) (β t)) :
@@ -36,20 +60,7 @@ private theorem chart_rows_rank {X : Type*} [AddCommGroup X] [Module ℝ X] (β 
     intro j
     exact congrFun h (i,j)
   have same (i) : read (Γ i) = A.col i := funext fun z => (ident i z.1 z.2).symm
-  have co : LinearIndependent ℝ Γ ↔ LinearIndependent ℝ A.col := by
-    have columns : (fun i => read (Γ i)) = A.col := funext same
-    constructor
-    · intro independent
-      rw [← columns]
-      exact independent.map' read (LinearMap.ker_eq_bot.mpr hinj)
-    · intro independent
-      apply LinearIndependent.of_comp read
-      change LinearIndependent ℝ (fun i => read (Γ i))
-      rwa [columns]
-  rw [co,linearIndependent_iff_card_eq_finrank_span,Fintype.card_fin]
-  change q = Module.finrank ℝ (Submodule.span ℝ (range A.col)) ↔ q ≤ A.rank
-  rw [← Matrix.rank_eq_finrank_span_cols]
-  exact ⟨fun h => h.le,fun h => le_antisymm h (by simpa only [Fintype.card_fin] using A.rank_le_card_width)⟩
+  exact independent_read_matrix_rank Γ read hinj A same
 
 theorem primaryHessian_circle_continuous {Z : Type*} [TopologicalSpace Z] (u v : Z → Real.Angle)
     (hu : Continuous u) (hv : Continuous v) (i j : Fin 2) :
@@ -113,6 +124,25 @@ private theorem masterReadMatrix_independent (x : M) (β : Module.Basis (Fin n) 
     smul_eq_mul,oldRead,pubRead]
   all_goals rfl
 
+private theorem compact_mark_rank_interval {Z : Type*} [TopologicalSpace Z] [CompactSpace Z]
+    (good : ℝ × Z → Prop) (n₁ q₁ : ℕ) (seed : ∀ y : Z, good ((0 : ℝ),y))
+    (charts : ∀ y : Z, ∃ A : ℝ × Z → Matrix (Fin n₁ × Fin n₁) (Fin q₁) ℝ,
+      ContinuousAt A ((0 : ℝ),y) ∧ ∀ᶠ z in 𝓝 ((0 : ℝ),y), good z ↔ q₁ ≤ (A z).rank) :
+    ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ ε : ℝ, |ε| ≤ r₀ → ∀ y : Z, good (ε,y) := by
+  let openSet := interior {z : ℝ × Z | good z}
+  have inside (y : Z) : ((0 : ℝ),y) ∈ openSet := by
+    obtain ⟨A,cont,chartsAt⟩ := charts y
+    have rank := chartsAt.self_of_nhds.mp (seed y)
+    have openRank := openRealLowerRank (id : Matrix (Fin n₁ × Fin n₁) (Fin q₁) ℝ → _) continuous_id q₁
+    have localRank := cont.preimage_mem_nhds (openRank.mem_nhds rank)
+    apply mem_interior_iff_mem_nhds.mpr
+    filter_upwards [chartsAt,localRank] with z chart above
+    exact chart.mpr above
+  obtain ⟨r₀,hr₀,ball⟩ := compactChartParameterNeighborhood (univ : Set Z) isCompact_univ
+    (fun _ : Unit => openSet) (fun _ => isOpen_interior) (0 : ℝ) (fun _ y _ => inside y)
+  exact ⟨r₀,hr₀,fun ε hε y => interior_subset (ball ()
+    ⟨by simpa [Metric.mem_closedBall,Real.dist_eq] using hε,mem_univ y⟩)⟩
+
 /-- A single positive interval preserves genuine full rank for every
 material mark with its own torus phases. The jointly smooth local
 inverse supplies the partial derivatives used in the argument. -/
@@ -138,60 +168,55 @@ theorem coupled_master_rank_interval (A : MeasuringLayout Site Color (Fin q))
   obtain ⟨r,hr,Ω,hΩ,hsl,_,_,hΦ,_⟩ := manifoldSmallCouplingOn L base univ univ isOpen_univ isCompact_univ
     (subset_refl _) hL.contMDiffOn hb.contMDiffOn
   obtain ⟨r',hr',hsol⟩ := A.exists_solved_material sw base hsw hb
-  let good : Set (ℝ × Mark) := {z | LinearIndependent ℝ (Γ z.1 z.2)}
-  have interiorGood (y : Mark) : (0,y) ∈ interior good := by
-    let c := foot y
-    let e := extChartAt I c
-    have hy : foot y ∈ e.source := mem_extChartAt_source (I := I) c
-    let rd (f : ℝ × M → ℝ) (z : ℝ × Mark) (s : Fin n) :=
-      fderiv ℝ (fun v => f (z.1,e.symm v)) (e (foot z.2)) (b s)
-    let F (i : Fin q) (z : ℝ × M) := solvedScalarFamily A sw base z.1 z.2 i
-    let G (a : Fin 2) (g : Fin k) (j : Fin 2) (z : ℝ × M) := pub a g j z.2
-    let B (z : ℝ × Mark) := masterReadMatrix recv (diag z.2) (fun i => amp i (foot z.2)) δ C code
-      (fun a g => primaryHessian (τ z.2 a g) (φ z.2 a g))
-      (fun i => rd (F i) z) (fun a g j => rd (G a g j) z)
-    have hΩ₀ : (0,foot y) ∈ Ω := hsl ⟨⟨neg_nonpos.mpr hr.le,hr.le⟩,mem_univ _⟩
-    have hF i s : ContinuousAt (fun z => rd (F i) z s) (0,y) :=
-      continuous_chart_partial b c foot hfoot y hy (F i) Ω hΩ hΩ₀
-        ((ContinuousLinearMap.proj i : (Fin q → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp_contMDiffOn hΦ) s
-    have hG a g j s : ContinuousAt (fun z => rd (G a g j) z s) (0,y) :=
-      continuous_chart_partial b c foot hfoot y hy (G a g j) univ isOpen_univ (mem_univ _)
-        ((hpub a g j).comp contMDiff_snd).contMDiffOn s
-    have hB : ContinuousAt B ((0 : ℝ),y) :=
-      masterReadMatrix_continuousAt ((0 : ℝ),y) recv (fun z => diag z.2)
-        (fun z i => amp i (foot z.2)) δ C code
-        (fun z a g => primaryHessian (τ z.2 a g) (φ z.2 a g))
-        (fun z i => rd (F i) z) (fun z a g j => rd (G a g j) z)
-        (fun i => ((hd i).comp continuous_snd).continuousAt)
-        (fun i => ((hamp i).comp (hfoot.comp continuous_snd)).continuousAt)
-        (fun a g p l => ((primaryHessian_circle_continuous _ _ (ha a g 0) (ha a g 1) p l).comp
-          continuous_snd).continuousAt) hF hG
-    have rank (z : ℝ × Mark) (hc : foot z.2 ∈ e.source) (he : z.1 ∈ Icc (-r') r') :
-        LinearIndependent ℝ (Γ z.1 z.2) ↔ q ≤ (B z).rank := by
-      let β := materialChartBasis b hc
-      have hpot i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun x => F i (z.1,x)) :=
-        (ContinuousLinearMap.proj i : (Fin q → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp (hsol _ he).1
-      have oldRead (i s) : rd (F i) z s =
-          intrinsicScalarFirst (I := I) (fun x => F i (z.1,x)) (foot z.2) (β s) :=
-        (materialChartBasis_first b hc _ (hpot i) s).symm
-      have pubRead a g j s : rd (G a g j) z s = intrinsicScalarFirst (I := I) (pub a g j) (foot z.2) (β s) :=
-        (materialChartBasis_first b hc _ (hpub a g j) s).symm
-      exact masterReadMatrix_independent (foot z.2) β (fun i x => F i (z.1,x)) pub recv (diag z.2)
-        (fun i => amp i (foot z.2)) δ C code (τ z.2) (φ z.2) (fun i => rd (F i) z)
-        (fun a g j => rd (G a g j) z) oldRead pubRead
-    have seedRank := (rank (0,y) hy ⟨neg_nonpos.mpr hr'.le,hr'.le⟩).mp (seed y)
-    have around := hB.preimage_mem_nhds ((openRealLowerRank (id : Matrix (Fin n × Fin n) (Fin q) ℝ → _) continuous_id q).mem_nhds seedRank)
-    have chart := ((hfoot.comp continuous_snd).continuousAt (x := ((0 : ℝ),y))).preimage_mem_nhds
-      ((isOpen_extChartAt_source c).mem_nhds hy)
-    have slab := (continuous_fst : Continuous (@Prod.fst ℝ Mark)).continuousAt (x := (0,y))
-    have he : ∀ᶠ z : ℝ × Mark in 𝓝 (0,y), z.1 ∈ Ioo (-r') r' :=
-      slab.preimage_mem_nhds (Ioo_mem_nhds (neg_lt_zero.mpr hr') hr')
-    apply mem_interior_iff_mem_nhds.mpr
-    filter_upwards [around,chart,he] with z h h₁ h₂
-    exact (rank z h₁ ⟨h₂.1.le,h₂.2.le⟩).mpr h
-  obtain ⟨r₀,hr₀,ball⟩ := compactChartParameterNeighborhood (univ : Set Mark) isCompact_univ
-    (fun _ : Unit => interior good) (fun _ => isOpen_interior) (0 : ℝ) (fun _ y _ => interiorGood y)
-  exact ⟨r₀,hr₀,fun ε hε y => interior_subset (ball () ⟨by simpa [Metric.mem_closedBall,Real.dist_eq] using hε,mem_univ y⟩)⟩
+  apply compact_mark_rank_interval (fun z : ℝ × Mark => LinearIndependent ℝ (Γ z.1 z.2)) n q seed
+  intro y
+  let c := foot y
+  let e := extChartAt I c
+  have hy : foot y ∈ e.source := mem_extChartAt_source (I := I) c
+  let rd (f : ℝ × M → ℝ) (z : ℝ × Mark) (s : Fin n) :=
+    fderiv ℝ (fun v => f (z.1,e.symm v)) (e (foot z.2)) (b s)
+  let F (i : Fin q) (z : ℝ × M) := solvedScalarFamily A sw base z.1 z.2 i
+  let G (a : Fin 2) (g : Fin k) (j : Fin 2) (z : ℝ × M) := pub a g j z.2
+  let B (z : ℝ × Mark) := masterReadMatrix recv (diag z.2) (fun i => amp i (foot z.2)) δ C code
+    (fun a g => primaryHessian (τ z.2 a g) (φ z.2 a g))
+    (fun i => rd (F i) z) (fun a g j => rd (G a g j) z)
+  have hΩ₀ : (0,foot y) ∈ Ω := hsl ⟨⟨neg_nonpos.mpr hr.le,hr.le⟩,mem_univ _⟩
+  have hF i s : ContinuousAt (fun z => rd (F i) z s) (0,y) :=
+    continuous_chart_partial b c foot hfoot y hy (F i) Ω hΩ hΩ₀
+      ((ContinuousLinearMap.proj i : (Fin q → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp_contMDiffOn hΦ) s
+  have hG a g j s : ContinuousAt (fun z => rd (G a g j) z s) (0,y) :=
+    continuous_chart_partial b c foot hfoot y hy (G a g j) univ isOpen_univ (mem_univ _)
+      ((hpub a g j).comp contMDiff_snd).contMDiffOn s
+  have hB : ContinuousAt B ((0 : ℝ),y) :=
+    masterReadMatrix_continuousAt ((0 : ℝ),y) recv (fun z => diag z.2)
+      (fun z i => amp i (foot z.2)) δ C code
+      (fun z a g => primaryHessian (τ z.2 a g) (φ z.2 a g))
+      (fun z i => rd (F i) z) (fun z a g j => rd (G a g j) z)
+      (fun i => ((hd i).comp continuous_snd).continuousAt)
+      (fun i => ((hamp i).comp (hfoot.comp continuous_snd)).continuousAt)
+      (fun a g p l => ((primaryHessian_circle_continuous _ _ (ha a g 0) (ha a g 1) p l).comp
+        continuous_snd).continuousAt) hF hG
+  have rank (z : ℝ × Mark) (hc : foot z.2 ∈ e.source) (he : z.1 ∈ Icc (-r') r') :
+      LinearIndependent ℝ (Γ z.1 z.2) ↔ q ≤ (B z).rank := by
+    let β := materialChartBasis b hc
+    have hpot i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun x => F i (z.1,x)) :=
+      (ContinuousLinearMap.proj i : (Fin q → ℝ) →L[ℝ] ℝ).contDiff.contMDiff.comp (hsol _ he).1
+    have oldRead (i s) : rd (F i) z s =
+        intrinsicScalarFirst (I := I) (fun x => F i (z.1,x)) (foot z.2) (β s) :=
+      (materialChartBasis_first b hc _ (hpot i) s).symm
+    have pubRead a g j s : rd (G a g j) z s = intrinsicScalarFirst (I := I) (pub a g j) (foot z.2) (β s) :=
+      (materialChartBasis_first b hc _ (hpub a g j) s).symm
+    exact masterReadMatrix_independent (foot z.2) β (fun i x => F i (z.1,x)) pub recv (diag z.2)
+      (fun i => amp i (foot z.2)) δ C code (τ z.2) (φ z.2) (fun i => rd (F i) z)
+      (fun a g j => rd (G a g j) z) oldRead pubRead
+  have chart := ((hfoot.comp continuous_snd).continuousAt (x := ((0 : ℝ),y))).preimage_mem_nhds
+    ((isOpen_extChartAt_source c).mem_nhds hy)
+  have slab := (continuous_fst : Continuous (@Prod.fst ℝ Mark)).continuousAt (x := (0,y))
+  have he : ∀ᶠ z : ℝ × Mark in 𝓝 (0,y), z.1 ∈ Ioo (-r') r' :=
+    slab.preimage_mem_nhds (Ioo_mem_nhds (neg_lt_zero.mpr hr') hr')
+  refine ⟨B,hB,?_⟩
+  filter_upwards [chart,he] with z h₁ h₂
+  exact rank z h₁ ⟨h₂.1.le,h₂.2.le⟩
 
 section Strengthen
 
