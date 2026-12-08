@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Latest original7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Units,AnalyticClass,PhaseWindow,Installed actually Built. Eight failed ancestor modules remain; D accepted repairs7507936029. Concrete candidates7507976326/7508039389 retain original geometric data and expose the existing installed-interface class dependency. Earlier22accepted frozen; exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Original7508189717 at5deb4744 is PENDING at the last verified read; it uses D113451938c2 and does not include f346's later generality restoration. Latest actual original result remains7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Earlier22accepted frozen. Original owner restored general InstalledWeightResult atf3468871; source review is not native acceptance. ExactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Latest original7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Units,AnalyticClass,PhaseWindow,Installed actually Built. Eight failed ancestor modules remain; D accepted repairs7507936029. Concrete candidates7507976326/7508039389 retain original geometric data and expose the existing installed-interface class dependency. Earlier22accepted frozen; exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Original7508189717 at5deb4744 is PENDING at the last verified read; it uses D113451938c2 and does not include f346's later generality restoration. Latest actual original result remains7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Earlier22accepted frozen. Original owner restored general InstalledWeightResult atf3468871; source review is not native acceptance. ExactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -4113,6 +4113,29 @@
           ],
           "analytic_source_axioms": "No source #print in this file; actual Built marker only.",
           "joint_source_warning": "exists_full_shape_opening_geometry source dump says no axioms after a whole-declaration failure; not accepted."
+        },
+        {
+          "request_comment": 7508189717,
+          "source_commit": "5deb4744add66c5fb1da3a1ed9b35744cec778c7",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "PENDING",
+          "exit_code": null,
+          "axiom_query_executed": false,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
+          "exact_request_readback": true,
+          "coordination_comment": 7508210692,
+          "reason": "All8 D112 failed inputs changed at451938c2. Root fully read the eight repaired sources and diff; original3 reviewed3/3/1 plus root Quartic. Fresh5deb eight sources exactly equal4519 and MTJ retains its original blob. Original750782 is terminal FAIL, not a duplicate pending request.",
+          "tested_ancestor_commit": "451938c261e5e62d2b835fa1b3c5457de8e2d16b",
+          "source_generalization_after_request": "f3468871bb5400ae5f906e99fc509fe4e52f4556 is not in this build pin.",
+          "compiled_input_expected": {
+            "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
+            "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7",
+            "characters": 268415,
+            "split_lines": 4687,
+            "bytes": 282902
+          }
         }
       ],
       "consumer_handoffs": [
@@ -7004,7 +7027,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Latest original7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Units,AnalyticClass,PhaseWindow,Installed actually Built. Eight failed ancestor modules remain; D accepted repairs7507936029. Concrete candidates7507976326/7508039389 retain original geometric data and expose the existing installed-interface class dependency. Earlier22accepted frozen; exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Original7508189717 at5deb4744 is PENDING at the last verified read; it uses D113451938c2 and does not include f346's later generality restoration. Latest actual original result remains7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Earlier22accepted frozen. Original owner restored general InstalledWeightResult atf3468871; source review is not native acceptance. ExactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -7038,7 +7061,7 @@
           }
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
-        "next_work": "Original D repairs the eight concrete f080 diagnostics. Root reviews QuarticWeightEndpoint and exact class scope; original proof/reuse/audit continue3/3/1 split. Inspect actual changed sources and all3 owned files before another original43-name gate. No unchanged-input retry,duplicate pending,newpublic declaration,newLean file,budget increase or alternate runtime.",
+        "next_work": "Keep only original7508189717 pending. Inspect its actual receipt/raw before accepting any MTJ43 name; original D owns any remaining ancestor repair. Continue the registered C/B source-integrability and common-positive-family handoffs in memory and the existing two owned documents, without a new Lean file or44th export. Do not replace the requested source pin with a later canonical change.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
         "latest_existing_repair": "The two bottom P02 modules retain the independently verified PASS7503845376. D100 preserves the five repaired modules' public declarations; D99's Quartic source makes six intended real-to-complex derivative casts explicit, so its mathematical interface is unchanged but its header text is not asserted byte-identical.",
         "p02_bottom_pair_verified": {
@@ -8981,6 +9004,127 @@
           },
           "accepted_nodes_added": 0,
           "source_write_by_tb09": false
+        },
+        "mtj43_d113_gate": {
+          "request_comment": 7508189717,
+          "source_commit": "5deb4744add66c5fb1da3a1ed9b35744cec778c7",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "PENDING",
+          "exit_code": null,
+          "axiom_query_executed": false,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
+          "exact_request_readback": true,
+          "coordination_comment": 7508210692,
+          "reason": "All8 D112 failed inputs changed at451938c2. Root fully read the eight repaired sources and diff; original3 reviewed3/3/1 plus root Quartic. Fresh5deb eight sources exactly equal4519 and MTJ retains its original blob. Original750782 is terminal FAIL, not a duplicate pending request.",
+          "tested_ancestor_commit": "451938c261e5e62d2b835fa1b3c5457de8e2d16b",
+          "source_generalization_after_request": "f3468871bb5400ae5f906e99fc509fe4e52f4556 is not in this build pin.",
+          "compiled_input_expected": {
+            "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
+            "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7",
+            "characters": 268415,
+            "split_lines": 4687,
+            "bytes": 282902
+          }
+        },
+        "d113_source_review": {
+          "source_commit": "451938c261e5e62d2b835fa1b3c5457de8e2d16b",
+          "prior_actual_failure": 7507871608,
+          "owner_comment": 7507936029,
+          "root_full_sources_and_diff": true,
+          "original_three_agents_independent": true,
+          "foreign_source_writes_by_tb09": 0,
+          "new_public_declarations_by_tb09": 0,
+          "changes": {
+            "IntegerModeAssembly": "Same concrete standard CLM norm instances;2300 is local instance priority,not heartbeat. Original fee exactly once;explicit same packet self for germ/active.",
+            "PhysicalPacketTransitions": "Beta-normalize actual transportEqOn;let actual jet;recover same O membership.",
+            "HardyKoszulParityTransport": "Use typed original single-off-index equality before simp unfolds Pi.single.",
+            "PhysicalTerminalEntry": "Type original real identity/scalar in affine smoothness.",
+            "PhysicalCorrectionSource": "Keep actual5 binders;explicit originalN,w,sigma,D,Q;preserve four-state/two-table conclusion.",
+            "ReferencePriceEndpoint": "Same whole-projected-function identity already actually Built in Installed.",
+            "QuarticWeightEndpoint": "Parenthesized G fields,original explicit geometric section types,nonnegative NNReal sum,same height function.4519 temporarily brought Compact/T2 before InstalledWeightResult;laterf346 restores its generality.",
+            "JointShapeSchurOpening": "SameZ/phi chosen once,same full centerline and graph reads;split private coordinate/graph/material proofs.Original2 public heads byte-identical;default200000 unchanged."
+          },
+          "not_native_acceptance": true
+        },
+        "quartic_generality_restored": {
+          "source_commit": "f3468871bb5400ae5f906e99fc509fe4e52f4556",
+          "parent": "6e0d95b9074f9a0c60124cffc612db5eea200f39",
+          "owner_comment": 7507936029,
+          "handoff": 7508039389,
+          "path": "CriticalEmbedding/Endpoint/QuarticWeightEndpoint.lean",
+          "characters": 29481,
+          "split_lines": 479,
+          "definition_line": 310,
+          "classes_line": 325,
+          "projection_line": 327,
+          "definition_general_again": true,
+          "projection_requires_original_CompactSpace_and_T2Space": true,
+          "supplier_chain": [
+            "finiteExitCap_spec",
+            "physicalInitialAmplitude_spec"
+          ],
+          "same_objects": [
+            "installedQuarticAmplitude",
+            "finiteExitCap",
+            "original seed and h",
+            "original I.F=T.F and I.U differences",
+            "same RecordedWeightResult parameters",
+            "original closed-manifold entry"
+          ],
+          "proof_arguments_agree_by_proof_irrelevance": true,
+          "root_full_read_and_diff": true,
+          "original_reuse_independent_review": true,
+          "natively_verified": false,
+          "pending_own_gate_does_not_contain_this_change": true,
+          "owner_separate_request": 7508296443,
+          "later_parent_preserved": "23bd4372d32e1ce4243c10ebe6408915ace2132b only adds Reference component-index balancing;all3 TB09 owned files fully compared equal."
+        },
+        "existing_source_integrability_bridge": {
+          "source_commit": "f3468871bb5400ae5f906e99fc509fe4e52f4556",
+          "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "ownership": "Original C/B producers;TB09 original3+root provide source review and in-memory local consumers only. No new node or public declaration.",
+          "status": "Source-level derivation and local Lean candidates,UNVERIFIED.",
+          "exact_scope": "L=(G.mother pol a).atNativeCenter z.1,z:D.domain,original E:G.Coefficients a t and actual angular derivative tables. Not arbitrary uncentered mother(center0) or general BufferedGaussianMaterial.",
+          "norm_edge": "centerInt gives finite P integrable. Original angles.remainder+density gives norm(actual physicalAmplitude-P)<=scale*envelope. AEStronglyMeasurable actual amplitude then mono' and add recover sourceInt. No extra nonnegative-envelope premise.",
+          "source_int_candidate": "  have sourceInt : ∀ d, 0 < d → d ≤ cap →\n      Integrable (fun y ↦ L.physicalAmplitude t y d) L.nativeMeasure := by\n    intro d hd small\n    let scale : ℝ := d^(q+1) / (q.factorial : ℝ)\n    let s := Finset.range (q+1)\n    let term := fun j y ↦ L.toTaylor.centerAmplitude t j y (L.shiftedCenter y d)\n    let P := fun y ↦ ∑ j ∈ s, d^j • term j y\n    let R := fun y ↦ L.physicalAmplitude t y d - P y\n    have ci (j : ℕ) (hj : j ∈ s) : Integrable (fun y ↦ d^j • term j y) L.nativeMeasure :=\n      (centerInt j (by have hj' := Finset.mem_range.mp hj; omega) d ⟨hd.le, small⟩).smul _\n    have hP : Integrable P L.nativeMeasure := integrable_finsetSum s ci\n    have point : ∀ᵐ y ∂L.nativeMeasure, ‖R y‖ ≤ scale * envelope y := by\n      filter_upwards [density d hd small] with y dom\n      let x := L.shiftedCenter y d\n      let w := L.siteIntensity t x * L.centerJacobian x\n      let kernels := fun j ↦ ∫ θ, L.kernelCoefficient j x y θ ∂L.siteLaw x\n      let phys := ∫ θ, L.physicalKernel x y θ d ∂L.siteLaw x\n      have priced : ‖phys - ∑ j ∈ s, d^j • kernels j‖ ≤\n          scale * ∫ θ, (angles d hd small y).majorant θ ∂L.siteLaw x :=\n        (angles d hd small y).remainder hc hd small\n      have combine : (∑ j ∈ s, d^j • term j y) = w • (∑ j ∈ s, d^j • kernels j) := by\n        rw [Finset.smul_sum]\n        apply Finset.sum_congr rfl\n        intro j _\n        exact smul_comm _ _ _\n      change ‖w • phys - ∑ j ∈ s, d^j • term j y‖ ≤ _\n      rw [combine, ← smul_sub, norm_smul, Real.norm_eq_abs]\n      calc\n        _ ≤ |w| * (scale * ∫ θ, (angles d hd small y).majorant θ ∂L.siteLaw x) :=\n          mul_le_mul_of_nonneg_left priced (abs_nonneg _)\n        _ = scale * (|w| * ∫ θ, (angles d hd small y).majorant θ ∂L.siteLaw x) := by ring\n        _ ≤ _ := mul_le_mul_of_nonneg_left dom (by dsimp [scale]; positivity)\n    have hR : Integrable R L.nativeMeasure :=\n      (envelopeInt.const_mul scale).mono' ((hm d hd small).sub hP.aestronglyMeasurable) point\n    have restore : (fun y ↦ R y + P y) = (fun y ↦ L.physicalAmplitude t y d) := by\n      funext y\n      exact sub_add_cancel _ _\n    rw [← restore]\n    exact hR.add hP",
+          "actual_kernel_identity": "At x=L.shiftedCenter y d in D.domain and0<d<=plan.cap,actual_slot identifies nativeSlotMap of mark.weight•actual whole read with true cutSlot(radius d). Apply ofNativeSlots_read only to that actual Cov,then the original inverse transport once. Actual observation is z,not a new map.",
+          "scalar_identity": "E.certified at(0,x),mother_intensity: E.density(theta.val,(0,x))=(original intensity*Jacobian)*(G.weights a x theta:R). Mark.weight is already inside actual cutSlot once.",
+          "original_measure": "mother_law and integrable_withDensity_iff_integrable_coe_smul recover weighted angular L1 under G.law0; multiply by original signed intensity*Jacobian. Never divide by weight or assume positivity. law0_finite supplies finite measure.",
+          "continuity": "For every fixed theta,true mark_smooth+cutSlot_joint at constant radius d+smoothDensity at(0,x) give continuity on open U={y|shiftedCenter y d∈D.domain}. E.buffer need not contain positive d; rho need not be smooth in d.",
+          "measurability_routes": {
+            "bounded_truncation": "clip_m(v)=min(1,((m:R)+1)/max(1,norm v))•v. Norm<=m+1 and<=norm v,eventually equalsv. continuousOn_of_dominated makes each original-law clipped integral continuous on U; measurable_piecewise extends by0. Fiberwise dominated convergence and aestronglyMeasurable_of_tendsto_ae yield actual outer AESM.",
+            "completed_inner_measure": "NullMeasurableSpace for only the fixed inner law makes each original angular AESM slice measurable. measurable_uncurry_of_continuous_of_measurable+StronglyMeasurable.integral_prod_right give inner integral measurable on U. Identity pushforward and integral_map restore exactly original law;no common conull set or outer measure change.",
+            "completion_local_candidate": "  let Θc := NullMeasurableSpace (↥Kθ) ν\n  let back : Θc → ↥Kθ := fun θ ↦ θ\n  have mb : Measurable back := fun _ hs ↦ hs.nullMeasurableSet\n  have pushed : ν.completion.map back = ν := by\n    ext s hs\n    rw [Measure.map_apply mb hs] <;> rfl\n  letI : IsFiniteMeasure ν.completion := ⟨by\n    simpa only [Measure.completion_apply] using (measure_lt_top ν (Set.univ : Set (↥Kθ)))⟩\n  let Ψ : U → Θc → Cov := fun y θ ↦ Φ y (back θ)\n  have joint : Measurable (Function.uncurry Ψ) :=\n    measurable_uncurry_of_continuous_of_measurable (fun θ ↦ cy (back θ))\n      (fun y ↦ (fy y).aestronglyMeasurable.aemeasurable.nullMeasurable.measurable')\n  have equal (y : U) : (∫ θ : ↥Kθ, Φ y θ ∂ν) = ∫ θ : Θc, Ψ y θ ∂ν.completion := by\n    have hm : AEStronglyMeasurable (Φ y) (ν.completion.map back) := by\n      rw [pushed]\n      exact (fy y).aestronglyMeasurable\n    calc\n      _ = ∫ θ : ↥Kθ, Φ y θ ∂(ν.completion.map back) := by rw [pushed]\n      _ = _ := integral_map mb.aemeasurable hm\n  have onU : Measurable (fun y : U ↦ ∫ θ : ↥Kθ, Φ y θ ∂ν) := by\n    rw [show (fun y : U ↦ ∫ θ : ↥Kθ, Φ y θ ∂ν) =\n      (fun y : U ↦ ∫ θ : Θc, Ψ y θ ∂ν.completion) from funext equal]\n    exact joint.stronglyMeasurable.integral_prod_right.measurable"
+          },
+          "outside": "Outside U original siteIntensity=0. If d>plan.cap actual two global fields are zero;handle separately or their fixed zero-field read to prove continuity without an added cap premise.",
+          "retained_obligations": [
+            "actual E and angles producers",
+            "same global positive-width family across observers",
+            "two-slot chart compatibility",
+            "right Taylor remainder on each effective window",
+            "original observer jet prices and full-signed-product positivity"
+          ],
+          "root_primary_sources_read": [
+            "MaterialTaylorTube",
+            "SpatialMaterialRows",
+            "GaussianSourcePlacement",
+            "MeanSamplingAssembly",
+            "fixed Mathlib Integral/Prod",
+            "fixed Mathlib StronglyMeasurable/Basic",
+            "fixed Mathlib Bochner/Basic",
+            "fixed Mathlib NullMeasurable"
+          ],
+          "accepted_nodes_added": 0
+        },
+        "common_positive_family_supplier_review": {
+          "source_commit": "f3468871bb5400ae5f906e99fc509fe4e52f4556",
+          "original_proof_full_read": true,
+          "insufficient_sources": "PhysicalPrimaryMetricSum supplies fixed finite linear metricVariation and spatial jets;MaterialProviderAssembly supplies incidence/masks. Neither alone supplies a common positive-width double-integral tensor or a width Taylor remainder.",
+          "actual_source": "MeanSamplingAssembly.GlobalSamplingPrimary.ofMaterialSource and chartMean use the same global real/imag positions for all charts. PhysicalSpatialPrimaryFamilies supplies the same finite registered diagonal. Original MTJ42/43 and MaterialTaylorTube617 can bridge the actual family only with their real inputs.",
+          "coefficient_read": "For Lz,toTaylor.coefficient already contains L.transport. Read each coefficient using normalMeanStressReader D.stress once,not a second transport.",
+          "glue": "Only after same full positive-width global tensor sum is identified on each effective window can existing right-polynomial uniqueness and tensor reconstruction form common H_j. Keep original center masks,Jacobian,conditional angular law,history and derivative prices."
         }
       }
     }
@@ -9149,19 +9293,21 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Latest original7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Units,AnalyticClass,PhaseWindow,Installed actually Built. Eight failed ancestor modules remain; D accepted repairs7507936029. Concrete candidates7507976326/7508039389 retain original geometric data and expose the existing installed-interface class dependency. Earlier22accepted frozen; exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Original7508189717 at5deb4744 is PENDING at the last verified read; it uses D113451938c2 and does not include f346's later generality restoration. Latest actual original result remains7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Earlier22accepted frozen. Original owner restored general InstalledWeightResult atf3468871; source review is not native acceptance. ExactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
-      "latest_native_request": 7507826216,
-      "latest_native_response": 7507871608,
-      "latest_source_commit": "581357eabcf8ca8db8672a4f3c6fb49f66bb4f5a",
+      "latest_native_request": 7508189717,
+      "latest_native_response": null,
+      "latest_source_commit": "5deb4744add66c5fb1da3a1ed9b35744cec778c7",
       "latest_terminal_request": 7507826216,
       "latest_terminal_receipt": "f080c3d98f51c6a0b187a12cb3848d661d90ebe7",
       "latest_service_terminal_request": 7506522005,
       "latest_service_terminal_response": 7506782595,
       "latest_lean_terminal_request": 7507826216,
-      "latest_lean_terminal_response": 7507871608
+      "latest_lean_terminal_response": 7507871608,
+      "latest_pending_request": 7508189717,
+      "latest_canonical_source_review": "f3468871bb5400ae5f906e99fc509fe4e52f4556"
     }
   }
 }

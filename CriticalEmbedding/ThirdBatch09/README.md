@@ -1,5 +1,9 @@
 # Third batch 09: actual operations into the existing convergence chain
 
+## Current verified boundary
+
+The only current MTJ43 request is[7508189717](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7508189717),fixed5deb4744,and remains PENDING at the last verified read. It contains D113451938c2; it does not contain the laterf346 generality restoration. The last actual own result remains FAIL7507871608,88.3s/exit1,with0/43 queries executed. Earlier22accepted remain frozen. All43 MTJ exports are UNVERIFIED;Theorem1,unconditional PrescribedMetricTarget andfull build remain OPEN. The dated sections below preserve the original evidence history;the latest appendices update the pending gate and canonical interface range.
+
 This new complementary window works only in CriticalEmbedding/ThirdBatch09. BLUEPRINT.md, INTERFACES.md, dependencies.json, REUSE.md and AUDIT.md refine the existing shared DAG and preserve the original owners. The common graph has not been declared globally frozen.
 
 V1 removes the native velocity weights through the attained observed grade, with the separate same-increment position bound needed at order zero. V2 converts the same scheduled increments, fixed material representation and buffer into the existing physical-chart series consumer. The varying block cost stays block-dependent. V1 has one actual strict native exit0 at 17:00:39–42 UTC on 2026-12-06; full type/axiom and independent package acceptance remain pending. V2 and its anonymous endpoint consumer are not yet accepted. These local source candidates are not included in this phase-one documentation commit.
@@ -7131,3 +7135,178 @@ local norm-instance priorities from heartbeat budgets; the standard norms
 are retained and no proof budget is increased. The next native result
 must decide the changed sources. Earlier22accepted remain frozen.
 Theorem1, unconditional PrescribedMetricTarget and full build remain OPEN.
+
+## D113 gate and restored general InstalledWeightResult
+
+The original43-name gate7508189717 was submitted at5deb4744 after the
+eight repaired sources were fully read and matched451938c2. Its entire
+four-line request was read back exactly. It remains the sole pending
+MTJ request at the last verified read. No query result is inferred from
+source review or another window's gate. In particular,D's separate
+7508027641 and7508296443 do not count as these43 executed queries.
+
+D subsequently adopted the same-amplitude generality repair offered in
+7508039389. Atf3468871bb5400ae5f906e99fc509fe4e52f4556,
+QuarticWeightEndpoint310 defines InstalledWeightResult before the
+CompactSpace/T2Space line325. It derives the original seed directly from
+finiteExitCap_spec andphysicalInitialAmplitude_spec. The projection327
+retains the original two class instances. The chosen h,cap,I.F=T.F,
+I.U differences andRecordedWeightResult are unchanged;initial proof
+arguments agree by proof irrelevance. Root read the entire479-line source
+and diff,and the original reuse agent independently checked the suppliers.
+This restores the definition's generality narrowed at4519. It is a
+canonical source change,not a native acceptance,and is absent from the
+pending own gate's5deb pin.
+
+The otherf346 changes repair the original TB07 Protected/Sparse/FourPoint
+diagnoses under D's ownership. TB09 does not claim those sources or count
+their separate build as its own. Later23bd4372 changes only Reference's
+component-index consumer. All3 owned files were read in full there and
+remain exactly equal to5deb before this documentation update.
+
+## Existing C/B handoff: derive original positive-width sourceInt
+
+This refines the registered handoffs7506983954 and7507339408.
+No new node,Lean file or44th public declaration is created. Root and the
+original three agents examined the actualf346 sources and fixed Mathlib
+56a00585. The following local proof candidates are UNCOMPILED.
+
+The concrete scope matters. Take the same actual spatial familyG,
+E:G.Coefficients a t,and the original table source
+L=(G.mother pol a).atNativeCenter z.1 forz:D.domain.
+The table already uses exactly this recentering. Its native measure is
+the original volume. A bare mother has center0,which is not asserted
+to belong to the chart target. No claim for arbitrary uncentered mothers
+or for every BufferedGaussianMaterial follows from this argument.
+
+First,MaterialTaylorTube643–668 already gives the required norm estimate
+without using sourceInt. Its finite shifted-center Taylor sumP is
+integrable bycenterInt. The differenceR=physicalAmplitude-P is bounded
+by scale*envelope almost everywhere,withscale=d^(q+1)/q!.
+Once the actual amplitude's AEStronglyMeasurable proofhm is supplied,
+the following existing-context local block gives precisely sourceInt.
+It adds no envelope-nonnegativity assumption and changes neither measure.
+
+```lean
+  have sourceInt : ∀ d, 0 < d → d ≤ cap →
+      Integrable (fun y ↦ L.physicalAmplitude t y d) L.nativeMeasure := by
+    intro d hd small
+    let scale : ℝ := d^(q+1) / (q.factorial : ℝ)
+    let s := Finset.range (q+1)
+    let term := fun j y ↦ L.toTaylor.centerAmplitude t j y (L.shiftedCenter y d)
+    let P := fun y ↦ ∑ j ∈ s, d^j • term j y
+    let R := fun y ↦ L.physicalAmplitude t y d - P y
+    have ci (j : ℕ) (hj : j ∈ s) : Integrable (fun y ↦ d^j • term j y) L.nativeMeasure :=
+      (centerInt j (by have hj' := Finset.mem_range.mp hj; omega) d ⟨hd.le, small⟩).smul _
+    have hP : Integrable P L.nativeMeasure := integrable_finsetSum s ci
+    have point : ∀ᵐ y ∂L.nativeMeasure, ‖R y‖ ≤ scale * envelope y := by
+      filter_upwards [density d hd small] with y dom
+      let x := L.shiftedCenter y d
+      let w := L.siteIntensity t x * L.centerJacobian x
+      let kernels := fun j ↦ ∫ θ, L.kernelCoefficient j x y θ ∂L.siteLaw x
+      let phys := ∫ θ, L.physicalKernel x y θ d ∂L.siteLaw x
+      have priced : ‖phys - ∑ j ∈ s, d^j • kernels j‖ ≤
+          scale * ∫ θ, (angles d hd small y).majorant θ ∂L.siteLaw x :=
+        (angles d hd small y).remainder hc hd small
+      have combine : (∑ j ∈ s, d^j • term j y) = w • (∑ j ∈ s, d^j • kernels j) := by
+        rw [Finset.smul_sum]
+        apply Finset.sum_congr rfl
+        intro j _
+        exact smul_comm _ _ _
+      change ‖w • phys - ∑ j ∈ s, d^j • term j y‖ ≤ _
+      rw [combine, ← smul_sub, norm_smul, Real.norm_eq_abs]
+      calc
+        _ ≤ |w| * (scale * ∫ θ, (angles d hd small y).majorant θ ∂L.siteLaw x) :=
+          mul_le_mul_of_nonneg_left priced (abs_nonneg _)
+        _ = scale * (|w| * ∫ θ, (angles d hd small y).majorant θ ∂L.siteLaw x) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left dom (by dsimp [scale]; positivity)
+    have hR : Integrable R L.nativeMeasure :=
+      (envelopeInt.const_mul scale).mono' ((hm d hd small).sub hP.aestronglyMeasurable) point
+    have restore : (fun y ↦ R y + P y) = (fun y ↦ L.physicalAmplitude t y d) := by
+      funext y
+      exact sub_add_cancel _ _
+    rw [← restore]
+    exact hR.add hP
+```
+
+The remaininghm is available from the sameG,E andangular tables at the
+level of the inspected source interfaces. Putx(y)=L.shiftedCenter y d and
+U={y|x(y)∈D.domain};U is open. The exact relation is
+x(y)+d•y=z.1. It is proved using smul_neg and additive cancellation,
+not assumed definitionally equal to a different subtraction expression.
+
+For0<d<=plan.cap,actual_slot identifies the native slots of the actual
+Cov element mark.weight•readGlobalMeanTensor with the full positive-width
+cutSlot at radiusG.radius a d. ApplyofNativeSlots_read to that actual
+Cov element,and the original inverse transport once. No inverse is
+claimed on arbitrary slot matrices,and no second mark.weight appears.
+E.certified is used only at(0,x(y)),whereE.centers supplies its buffer.
+Its density equals the original intensity timesJacobian times angular
+G.weights. The positive-width mark comes fromG.menu.mark_smooth;
+it is not substituted byE.raw at positive width. Thus each fixed-angle
+weighted kernel is continuous iny onU bycutSlot_joint at constant radius.
+No smoothness of the radius as a function ofd is required.
+
+At everyy∈U,angles.actual andmother_law give angular integrability under
+the original withDensity law.integrable_withDensity_iff_integrable_coe_smul
+converts it to the same weighted kernel underG.law0. Multiplication by the
+possibly signed intensity*Jacobian preserves it. We never divide by an
+angular weight,so zero weights remain valid. UseIntegrable.smul for this
+fixed scalar;the earlier in-memory spellingconst_smul was corrected.
+The integral identity isintegral_withDensity_eq_integral_smul followed
+byintegral_smul. It does not use outer sourceInt.
+
+Two independently checked measurability routes preserve these same data:
+
+* Bounded radial truncationsclip_m(v)=min(1,(m+1)/max(1,norm v))•v
+  have norm bounded bym+1 and bynorm v,and eventually equal eachv.
+  SinceG.law0 is finite,continuousOn_of_dominated makes the clipped
+  angular integral continuous onU.measurable_piecewise extends it by0.
+  Fiberwise dominated convergence and
+  aestronglyMeasurable_of_tendsto_ae recover the actual outer amplitude.
+  This route requires no joint-measurability hypothesis or measure completion.
+* Completing only the fixed inner angular measure makes every original
+  angular AESM slice measurable onNullMeasurableSpace. The fixed
+  measurable_uncurry_of_continuous_of_measurable and
+  StronglyMeasurable.integral_prod_right make its integral measurable onU.
+  The identity pushforward andintegral_map recover the original angular
+  integral exactly. This does not choose a common conull set acrossy
+  or change the outer native measure.
+
+OutsideU,the original site assignment isnone,so the actual siteIntensity
+and amplitude are zero. If the caller'sTaylor cap exceedsplan.cap,the
+actual family defines both global positions as zero beyondplan.cap.
+That branch is handled separately;no extra restriction of the caller's
+cap is inserted. E.buffer need not contain any positive-width point.
+
+Both routes and the local norm proof remain source-level candidates.
+The original producer must still supply its actualE,angular table and
+the existing density/center/coefficient bounds. None of those producers,
+the full continuum endpoint,or the43 export types is accepted by this note.
+
+## Same positive-width family before right-Taylor coefficient gluing
+
+The fixedf346 review distinguishes useful existing suppliers.
+PhysicalPrimaryMetricSum149/193/482 supplies fixed finite linear metric
+variation and spatial jets;MaterialProviderAssembly398/515 supplies
+incidence geometry and masks. Neither alone supplies a common
+positive-width double-integral tensor or a width Taylor remainder.
+
+The actual same global positions are in
+MeanSamplingAssembly.GlobalSamplingPrimary.ofMaterialSource andchartMean.
+PhysicalSpatialPrimaryFamilies aligns the same finite registered diagonal.
+MTJ42 reads the full observer cut slots,and43 reads the original center
+integral. MaterialTaylorTube617 supplies the width remainder with its
+real inputs. Its coefficient already contains the originalL.transport;
+the coefficient read is therefore normalMeanStressReader D.stress once.
+
+Only after each effective chart expands the same full positive-width
+global tensor sum can the already recorded right-polynomial uniqueness
+and tensor reconstruction create commonH_j. Keep the original labels,
+center masks,Jacobian,conditional angular law,older history and observer
+jet prices. This note does not turn a spatialForcingJet into a width
+Taylor estimate or identify independently constructed local recursions.
+
+The original three agents continue the native gate and these existing
+handoffs. Earlier22accepted remain frozen;MTJ43,Theorem1,unconditional
+PrescribedMetricTarget andfull build remain OPEN.
