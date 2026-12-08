@@ -65,8 +65,8 @@ structure NormalMeanChart (S : Type*) [NormedAddCommGroup S] [NormedSpace ℝ S]
 
 namespace NormalMeanChart
 
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
-variable (D : NormalMeanChart S k F e σ)
+variable {F : M → EuclideanSpace ℝ (Fin (criticalDim n))} {e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} {σ : ℝ}
+variable (D : NormalMeanChart (n := n) S k F e σ)
 
 /-- The divided linear strain has factor `-2` on a genuine normal field. -/
 def coefficient (z : X) : StrongDual ℝ (E k) :=
@@ -82,7 +82,9 @@ def kernelPart (z : X) (q : S) : S :=
 
 theorem kernelPart_mem {z : X} (hz : z ∈ D.domain) (q : S) : D.kernelPart z q ∈ (D.row z).ker := by
   change D.row z (q - metricRowRightInverse (D.metric z) (D.row z) (D.row z q)) = 0
-  rw [map_sub, metricRowRightInverse_rightInverse (D.metric z) (D.positive z hz) (D.row z) (D.onto z hz), sub_self]
+  have right := metricRowRightInverse_rightInverse (D.metric z) (D.positive z hz)
+    (D.row z) (D.onto z hz) (D.row z q)
+  exact (map_sub (D.row z) _ _).trans (sub_eq_zero.mpr right.symm)
 
 theorem recovered (z : X) (q : S) :
     metricRowCoefficient (D.metric z) (D.row z) (D.forcing z) (D.row z q) =
@@ -226,8 +228,9 @@ theorem nativePacketBound_meanObservation (P : QuarticMeanField n M) (e : OpenPa
 
 /-- The measured velocity prices of one chart lift extend to its entire
 compact set of samples. -/
-theorem NormalMeanChart.exists_observation_price {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
-    (D : NormalMeanChart S k F e σ) {K : Set X} (compact : IsCompact K) (inside : K ⊆ D.domain)
+theorem NormalMeanChart.exists_observation_price {F : M → EuclideanSpace ℝ (Fin (criticalDim n))}
+    {e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} {σ : ℝ}
+    (D : NormalMeanChart (n := n) S k F e σ) {K : Set X} (compact : IsCompact K) (inside : K ⊆ D.domain)
     (m : ℕ) (δ : ℝ) (hδ : 0 ≤ δ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ z ∈ K, meanObservationPrice D.position z m δ ≤ C := by
   obtain ⟨T, hT, paid⟩ := D.exists_position_price compact inside m δ hδ
@@ -248,12 +251,14 @@ theorem finite_normal_mean_strain {α : Type*} (I : Finset α) (P : α → Quart
   classical
   induction I using Finset.induction_on with
   | empty =>
-    refine ⟨by simpa using (contMDiff_const : ContMDiff IM IY ∞ (fun _ : M ↦ (0 : Y))), ?_⟩
+    simp only [Finset.sum_empty]
+    refine ⟨?_, ?_⟩
+    · change ContMDiff IM IY ∞ (fun _ : M ↦ (0 : Y))
+      exact contMDiff_const
     intro x v w
     have zero : actualVelocity (I := IM) (0 : M → Y) x = 0 := by
       unfold actualVelocity
-      simp
-    simp only [Finset.sum_empty]
+      simp [Pi.zero_def, mfderiv_const]
     change σ⁻¹ * (inner ℝ _ (actualVelocity (I := IM) (0 : M → Y) x w) +
       inner ℝ (actualVelocity (I := IM) (0 : M → Y) x v) _) = 0
     simp [zero]
@@ -284,7 +289,7 @@ inactive there. The latter case is measured from its actual support. -/
 inductive NormalMeanReading (F : M → Y) (e : OpenPartialHomeomorph M X) (σ : ℝ)
     (P : QuarticMeanField n M) (O : Set X) : (X → X → X → ℝ) → Prop where
   | active {S₀ : Type} [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]
-      {d : ℕ} (D : NormalMeanChart S₀ d F e σ) (inside : O ⊆ D.domain)
+      {d : ℕ} (D : NormalMeanChart (n:=n) S₀ d F e σ) (inside : O ⊆ D.domain)
       (same : EqOn (P.field ∘ (e.symm : X → M)) D.position O)
       (ann : ∀ z ∈ O, ∀ q ∈ (D.row z).ker, D.forcing z q = 0) :
       NormalMeanReading F e σ P O (fun a b z ↦ D.forcing z (D.stress.symm (symmetricSquareProduct X a b)))
@@ -299,7 +304,9 @@ theorem NormalMeanReading.eq_strain {F : M → Y} {e : OpenPartialHomeomorph M X
   intro z hz a b
   cases reading with
   | active D inside same ann =>
-    have placed := (openO.mem_nhds hz).mono (fun _ hy ↦ same hy)
+    have placed : P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] D.position := by
+      filter_upwards [openO.mem_nhds hz] with y hy
+      exact same hy
     have strain := D.strain chart smooth hσ (inside hz) placed a b
     rw [strain, ann z hz _ (D.kernelPart_mem (inside hz) _), sub_zero]
   | inactive outside =>
@@ -372,7 +379,7 @@ theorem exists_placed_finite_normal_mean [T2Space M] {α : Type*} {S₀ : Type}
     [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀] (I : Finset α)
     (F : M → Y) (smooth : ContMDiff IM IY ∞ F) {σ : ℝ} (hσ : σ ≠ 0)
     (owner : α → OpenPartialHomeomorph M X) (maximal : ∀ i, owner i ∈ IsManifold.maximalAtlas IM ∞ M)
-    (d : α → ℕ) (D : (i : α) → NormalMeanChart S₀ (d i) F (owner i) σ) :
+    (d : α → ℕ) (D : (i : α) → NormalMeanChart (n:=n) S₀ (d i) F (owner i) σ) :
     ∃ P : α → QuarticMeanField n M,
       (∀ i, tsupport (P i).field ⊆ (owner i).symm '' (D i).support ∧
         ∀ z ∈ (D i).domain, (P i).field ∘ ((owner i).symm : X → M) =ᶠ[𝓝 z] (D i).position) ∧

@@ -228,29 +228,29 @@ private def CommonRealMotion (t : FourKernelParameter W C u R L P pick a) : Prop
     ∀ i,∃ B : Basis (Fin r) ℝ (leftAt W G (u i)),∀ j,
       ((B j:G.ker):W)=((L i j:C.ker):W)+(t.1 (i,j):W)
 
-private def commonRealMotionWindow (hC : Function.Surjective C) :
-    Set (RealRowCoordinates (FourKernelParameter W C u R L P pick a)) :=
-  (fourPoint_common_kernel_neighborhood (𝕂:=ℝ) (X:=X) (E:=E) (r:=r) W C u R L P pick a hC).choose
+private theorem project_real_motion_window (T : Type*) [AddCommGroup T] [Module ℝ T]
+    [FiniteDimensional ℝ T] {Y : Type*} {P : T → Y → Prop} (Q : T → Prop)
+    (witness : ∃ U : Set (FourPointCoordinates ℝ T), IsOpen U ∧ 0 ∈ U ∧
+      ∀ t : T, fourPointCoordinates ℝ T t ∈ U → ∃ y : Y, P t y)
+    (project : ∀ t y, P t y → Q t) :
+    ∃ U : Set (RealRowCoordinates T), IsOpen U ∧ 0 ∈ U ∧
+      ∀ t : T, realRowCoordinates T t ∈ U → Q t := by
+  obtain ⟨U,openU,zero,read⟩ := witness
+  refine ⟨U,openU,zero,?_⟩
+  intro t ht
+  have mem : fourPointCoordinates ℝ T t ∈ U := (real_common_coordinates T t).symm ▸ ht
+  obtain ⟨y,hy⟩ := read t mem
+  exact project t y hy
 
-private theorem commonRealMotionWindow_open (hC : Function.Surjective C) :
-    IsOpen (commonRealMotionWindow W C u R L P pick a hC) ∧
-    0∈commonRealMotionWindow W C u R L P pick a hC := by
-  classical
-  let witness := fourPoint_common_kernel_neighborhood (𝕂:=ℝ) (X:=X) (E:=E) (r:=r) W C u R L P pick a hC
-  exact ⟨witness.choose_spec.1,witness.choose_spec.2.1⟩
-
-private theorem commonRealMotion_at (hC : Function.Surjective C)
-    (t : FourKernelParameter W C u R L P pick a)
-    (ht : realRowCoordinates _ t∈commonRealMotionWindow W C u R L P pick a hC) :
-    CommonRealMotion W C u R L P pick a t := by
-  classical
-  let witness := fourPoint_common_kernel_neighborhood (𝕂:=ℝ) (X:=X) (E:=E) (r:=r) W C u R L P pick a hC
-  have mt : fourPointCoordinates ℝ (FourKernelParameter W C u R L P pick a) t∈witness.choose := by
-    rw [real_common_coordinates]
-    exact ht
-  have moved := witness.choose_spec.2.2 t mt
-  exact ⟨moved.choose,moved.choose_spec.1,moved.choose_spec.2.1,moved.choose_spec.2.2.1,
-    fun i => (moved.choose_spec.2.2.2.2.1 i).1,moved.choose_spec.2.2.2.2.2.1⟩
+private theorem commonRealMotion_neighborhood (hC : Function.Surjective C) :
+    let T := FourKernelParameter W C u R L P pick a
+    ∃ U : Set (RealRowCoordinates T), IsOpen U ∧ 0 ∈ U ∧
+      ∀ t : T, realRowCoordinates T t ∈ U → CommonRealMotion W C u R L P pick a t := by
+  intro T
+  refine project_real_motion_window T (CommonRealMotion W C u R L P pick a)
+    (fourPoint_common_kernel_neighborhood (𝕂:=ℝ) (X:=X) (E:=E) (r:=r) W C u R L P pick a hC) ?_
+  intro t G h
+  exact ⟨G,h.1,h.2.1,h.2.2.1,fun i => (h.2.2.2.2.1 i).1,h.2.2.2.2.2.1⟩
 
 private theorem real_row_failure_of_moved (t : FourKernelParameter W C u R L P pick a)
     (G : W→ₗ[ℝ] E) (i : Fin 4) (same : rightAt W G (u i)=rightAt W C (u i))
@@ -273,10 +273,10 @@ private theorem fourMovedChartWindow (hC : Function.Surjective C) :
         (∀ t : Θ,(∀ i, FourRowFailure W C u R L P pick β mask i (fun j => t.1 (i,j))) → hit t) →
         ∀ t : Θ,realRowCoordinates Θ t ∈ U → FourMovedConclusion W C u R L P pick a β mask t (hit t) := by
   intro Θ
-  have opened := commonRealMotionWindow_open W C u R L P pick a hC
-  refine ⟨commonRealMotionWindow W C u R L P pick a hC,opened.1,opened.2,?_⟩
+  obtain ⟨U,openU,zero,atParam⟩ := commonRealMotion_neighborhood W C u R L P pick a hC
+  refine ⟨U,openU,zero,?_⟩
   intro hit covers t ht
-  obtain ⟨G,onto,dim,graph,rights,lefts⟩ := commonRealMotion_at W C u R L P pick a hC t ht
+  obtain ⟨G,onto,dim,graph,rights,lefts⟩ := atParam t ht
   refine ⟨G,onto,dim,graph,rights,?_⟩
   intro fails
   apply covers t

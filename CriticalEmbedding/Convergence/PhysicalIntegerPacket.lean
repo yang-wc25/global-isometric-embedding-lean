@@ -66,7 +66,7 @@ theorem observedIntegerSymbols_off_body (e d : OpenPartialHomeomorph M X) {Ω K 
   by_cases h : z ∈ integerModeSolveOverlap e d Ω
   · have empty : e (d.symm z) ∉ K := fun hk ↦ outside ⟨_,hk,e.left_inv h.1.2⟩
     refine ⟨?_,?_⟩
-    · simpa only [observedIntegerCarrier,if_pos h] using nonzero _ h.2
+    · simpa only [observedIntegerCarrier,if_pos h,Function.comp_apply] using nonzero _ h.2
     · intro a b
       simp only [observedIntegerPrincipal,if_pos h,comp_apply]
       exact vanishes _ h.2 empty _ _
@@ -105,16 +105,17 @@ theorem integerPacketLC_apply (G : M → Y) (e : OpenPartialHomeomorph M X) (CR 
       ((L CR : ℝ) : ℂ) + Complex.I * ((L CI : ℝ) : ℂ) := rfl
 
 section Source
-variable {G : M → Y} {e : OpenPartialHomeomorph M X} {Ω Z K : Set X} {μ w : ℝ}
-  {grade : ℕ} {value velocity errorFee : ℝ} {carrier : X → ℂ} {principal : X → X → X → ℂ}
-  {CR CI : X → X} {UR UI : X → Y}
-
-local notation "Placed" => PlacedIntegerMode G e Ω Z K μ w grade value velocity errorFee carrier principal
-  (integerPacketLC G e CR CI) UR UI
+variable {G : M → CriticalEmbedding.E (criticalDim n)} {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)}
+  {Ω Z K : Set (CriticalEmbedding.E n)} {μ w : ℝ} {grade : ℕ} {value velocity errorFee : ℝ}
+  {carrier : CriticalEmbedding.E n → ℂ}
+  {principal : CriticalEmbedding.E n → CriticalEmbedding.E n → CriticalEmbedding.E n → ℂ}
+  {CR CI : CriticalEmbedding.E n → CriticalEmbedding.E n}
+  {UR UI : CriticalEmbedding.E n → CriticalEmbedding.E (criticalDim n)}
 
 /-- Read the actual LC, the two fixed-slot regularity statements and the
 true metric equation from the same global real/imaginary placement. -/
-def sourceMode_of_placedIntegerMode (packet : Placed) :
+def sourceMode_of_placedIntegerMode (packet : PlacedIntegerMode (n:=n) G e Ω Z K μ w grade value velocity errorFee
+      carrier principal (integerPacketLC (n:=n) G e CR CI) UR UI) :
     QuarticSourceMode e Ω G packet.mode μ w :=
   QuarticSourceMode.of_leviCivita e Ω G packet.mode μ w CR CI carrier (fun y a b ↦ principal a b y)
     packet.transportRegular (fun y hy ↦ (packet.metric y hy 0 0).1) (fun y hy a b ↦ (packet.metric y hy a b).2)
@@ -122,11 +123,13 @@ def sourceMode_of_placedIntegerMode (packet : Placed) :
 /-- The actual source-operator jet is the ER already paid by the integer
 solver at this observation width. Both its regularity and this equality
 come from that one packet. -/
-theorem placedIntegerMode_source_error (packet : Placed) (openΩ : IsOpen Ω) (sample : Z ⊆ Ω)
+theorem placedIntegerMode_source_error (packet : PlacedIntegerMode (n:=n) G e Ω Z K μ w grade value velocity errorFee
+      carrier principal (integerPacketLC (n:=n) G e CR CI) UR UI) (openΩ : IsOpen Ω) (sample : Z ⊆ Ω)
     {z : X} (hz : z ∈ Z) {δ : ℝ} (hδ : 0 ≤ δ) (a b : X) (k : ℕ) (hk : k ≤ grade) :
-    δ^k * ‖iteratedFDeriv ℝ k (fun y ↦ (sourceMode_of_placedIntegerMode packet).error y a b) z‖ ≤
+    δ^k * ‖iteratedFDeriv ℝ k (fun y : CriticalEmbedding.E n ↦
+      (sourceMode_of_placedIntegerMode (n:=n) packet).error y a b) z‖ ≤
       (integerModeWidthCost w δ grade * errorFee) * ‖a‖ * ‖b‖ := by
-  let Q := sourceMode_of_placedIntegerMode packet
+  let Q := sourceMode_of_placedIntegerMode (n:=n) packet
   have same : (fun y ↦ Q.error y a b) =ᶠ[𝓝 z] fun y ↦ w * (carrier y * integerPacketLC G e CR CI a b y).re :=
     Filter.eventuallyEq_of_mem (openΩ.mem_nhds (sample hz)) (fun y hy ↦ Q.error_apply y hy a b)
   change δ^k * ‖iteratedFDeriv ℝ k (fun y ↦ Q.error y a b) z‖ ≤ _
@@ -135,11 +138,13 @@ theorem placedIntegerMode_source_error (packet : Placed) (openΩ : IsOpen Ω) (s
 
 /-- A single sample pays for both true fields through the physical exit
 order. The velocity estimate includes the first unweighted derivative. -/
-theorem placedIntegerMode_observed_positions (packet : Placed)
+theorem placedIntegerMode_observed_positions (packet : PlacedIntegerMode (n:=n) G e Ω Z K μ w grade value velocity errorFee
+      carrier principal (integerPacketLC (n:=n) G e CR CI) UR UI)
     (d : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) (hd : d ∈ maximalAtlas IM ∞ M)
     {m : ℕ} (order : m+2 ≤ grade) {δ T : ℝ} (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1) (hT : 1 ≤ T)
     (z : X) (hz : z ∈ d.target) (inside : d.symm z ∈ e.source) (sample : e (d.symm z) ∈ Z)
-    (transitions : ∀ p, 1 ≤ p → p ≤ m+3 → ‖iteratedFDeriv ℝ p ((e : M → X) ∘ d.symm) z‖ ≤ T^p) :
+    (transitions : ∀ p : ℕ, 1 ≤ p → p ≤ m+3 → ‖iteratedFDeriv ℝ p
+      (fun y : CriticalEmbedding.E n => e (d.symm y)) z‖ ≤ T^p) :
     let price := packetTransitionPrice T (m+2) * integerModeNativePrice w δ grade value velocity
     NativePacketBound d z (m+2) δ packet.mode.realField price ∧
     NativePacketBound d z (m+2) δ packet.mode.imagField price := by
@@ -154,17 +159,19 @@ theorem placedIntegerMode_observed_positions (packet : Placed)
 
 /-- Both slot transformations and their scalar error estimate in an arbitrary
 active observation are obtained from the placed packet. -/
-theorem placedIntegerMode_observed_metric (packet : Placed)
+theorem placedIntegerMode_observed_metric (packet : PlacedIntegerMode (n:=n) G e Ω Z K μ w grade value velocity errorFee
+      carrier principal (integerPacketLC (n:=n) G e CR CI) UR UI)
     (d : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) (hd : d ∈ maximalAtlas IM ∞ M)
     (openΩ : IsOpen Ω) (sample : Z ⊆ Ω) {m : ℕ} (order : m+2 ≤ grade)
     {δ T : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hT : 1 ≤ T) (hE : 0 ≤ errorFee)
     (z : X) (hz : z ∈ d.target) (inside : d.symm z ∈ e.source) (sampled : e (d.symm z) ∈ Z)
-    (transitions : ∀ p, 1 ≤ p → p ≤ m+3 → ‖iteratedFDeriv ℝ p ((e : M → X) ∘ d.symm) z‖ ≤ T^p)
+    (transitions : ∀ p : ℕ, 1 ≤ p → p ≤ m+3 → ‖iteratedFDeriv ℝ p
+      (fun y : CriticalEmbedding.E n => e (d.symm y)) z‖ ≤ T^p)
     (a b : X) (k : ℕ) (hk : k ≤ m) {fee : ℝ}
     (paid : packetTransportPrice T k * (integerModeWidthCost w δ grade * errorFee) ≤ fee) :
     Nonempty (QuarticModeGerm packet.mode G d a b z k μ δ w (fee*(‖a‖*‖b‖))
       (observedIntegerCarrier e d Ω carrier) (observedIntegerPrincipal e d Ω principal a b)) := by
-  let Q := sourceMode_of_placedIntegerMode packet
+  let Q := sourceMode_of_placedIntegerMode (n:=n) packet
   have width : 0 ≤ integerModeWidthCost w δ grade :=
     pow_nonneg (zero_le_one.trans (le_max_left _ _)) _
   refine Q.observed_germ he hd openΩ hδ hδ1 (zero_le_one.trans hT) (mul_nonneg width hE) z a b k
@@ -272,15 +279,18 @@ theorem physicalIntegerMode_ready [Fintype ι] [T2Space M] {N : ℕ}
     exact mul_nonneg ht (mul_nonneg (pow_nonneg (zero_le_one.trans (le_max_left _ _)) _) herr)
   have charged (b : ι) (z : X) : 0 ≤ D.packetValue b z j ∧ ∀ k, 0 ≤ D.packetError b z k j := by
     by_cases hb : (A.nativeCharts c s b).symm z ∈ body
-    · simpa only [D,integerPacketComponentData,if_pos hb] using And.intro fieldFee scalarFee
-    · simp only [D,integerPacketComponentData,if_neg hb,le_refl,implies_true,true_and]
+    · change (A.nativeCharts c s b).symm z ∈ (A.nativeCharts c s (source j)).symm '' K j at hb
+      simpa only [D,integerPacketComponentData,if_pos hb] using And.intro fieldFee scalarFee
+    · change (A.nativeCharts c s b).symm z ∉ (A.nativeCharts c s (source j)).symm '' K j at hb
+      simp only [D,integerPacketComponentData,if_neg hb,le_refl,implies_true,true_and]
   have both (b : ι) (z : X) (hz : z ∈ A.observationSet c s b)
       (hb : (A.nativeCharts c s b).symm z ∈ body) :
       NativePacketBound (A.nativeCharts c s b) z (m+2) δ packet.mode.realField (D.packetValue b z j) ∧
       NativePacketBound (A.nativeCharts c s b) z (m+2) δ packet.mode.imagField (D.packetValue b z j) := by
     obtain ⟨src,sampled⟩ := bodySample _ hb
+    change (A.nativeCharts c s b).symm z ∈ (A.nativeCharts c s (source j)).symm '' K j at hb
     simpa only [D,integerPacketComponentData,if_pos hb] using
-      placedIntegerMode_observed_positions packet (A.nativeCharts c s b) (atlas (source j)) (atlas b)
+      placedIntegerMode_observed_positions (n:=n) packet (A.nativeCharts c s b) (atlas (source j)) (atlas b)
         order hδ.le hδ1 hT z (read b hz) src sampled (transitions b z hz hb)
   have ready : D.ModeReady (A.nativeCharts c s) (A.observationSet c s) G μ δ m j packet.mode := by
     apply D.modeReady_of_closed_body (A.nativeCharts c s) (A.observationSet c s) read G μ δ m j
@@ -294,7 +304,8 @@ theorem physicalIntegerMode_ready [Fintype ι] [T2Space M] {N : ℕ}
       refine ⟨(both b z hz hb).1,?_⟩
       intro k hk a d
       obtain ⟨src,sampled⟩ := bodySample _ hb
-      exact placedIntegerMode_observed_metric packet (A.nativeCharts c s b) (atlas (source j)) (atlas b)
+      change (A.nativeCharts c s b).symm z ∈ (A.nativeCharts c s (source j)).symm '' K j at hb
+      exact placedIntegerMode_observed_metric (n:=n) packet (A.nativeCharts c s b) (atlas (source j)) (atlas b)
         openΩ sample order hδ hδ1 hT herr z (read b hz) src sampled (transitions b z hz hb)
         a d k hk (by simp only [D,integerPacketComponentData,if_pos hb,le_refl])
   refine ⟨QuarticComponentData.ModeReady.of_normalized_reference D (A.nativeCharts c s)

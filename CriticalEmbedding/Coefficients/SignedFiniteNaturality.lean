@@ -178,6 +178,7 @@ variable {P Q : TopPair.{0}} (pair : P ⟶ Q) (c : ℕ)
   (sourceCompatible : ∀ (F G : Finset J) (h : F⊆G),transition τ U h k ≫ source G=source F)
   (targetCompatible : ∀ (F G : Finset I) (h : F⊆G),transition υ V h k ≫ target G=target F)
 
+include oU coverU oV coverV sourceCompatible targetCompatible in
 /-- The finite generators and finite fillings prove a comparison for
 the original relative pair map. There is no separate global Thom map
 or global naturality hypothesis in this criterion. -/

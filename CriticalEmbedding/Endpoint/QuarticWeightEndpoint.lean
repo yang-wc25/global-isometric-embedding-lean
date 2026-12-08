@@ -111,7 +111,7 @@ theorem exists_step_of_successive_weight_solves
   have regular : ContMDiff IM IV ∞ (installedPosition Fstar p.position σ) :=
     hstar.add (contMDiff_const_rescale p.position p.smooth σ)
   have hd := incoming_tensor_total_contMDiff g (installedPosition Fstar p.position σ) regular
-    p.positive.ne' d (originalTransferDemand_spec g (installedPosition Fstar p.position σ) σ p.amplitude)
+    p.positive.ne' d (originalTransferDemand_spec g (installedPosition Fstar p.position σ) σ p.amplitude p.positive)
   have hp := smoothedCorrectionPair_spec (b r).grade (p.width * p.amplitude ^ (b r).ε)
     (G).part (G).chart (G).maximal (G).subordinate (G).cutoff (fun i ↦ ((G).regular i).1)
     (fun i ↦ ((G).regular i).2.1) (fun i ↦ ((G).regular i).2.2) p.position p.smooth d hd
@@ -199,6 +199,41 @@ def ReachableQuarticComponentSupply (K L : ℕ → Fin 4 → ℝ≥0) (β cap : 
   ∀ r p, D.Reached record start r p → D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
     ∃ selected, PhysicalQuarticComponentSolves A c s hs b g Fstar σ r (β r) p (K r) (L r) selected
 
+
+private theorem reachable_weight_priced_steps
+    (hstar : ContMDiff IM IV ∞ Fstar) (hσ : σ ≠ 0)
+    (K L : ℕ → Fin 4 → ℝ≥0) (β cap : ℕ → ℝ) (ρ : ℝ) (start : State)
+    (grades : ∀ r, (b r).grade = Convergence.Checks.outputGrade (blockExponent r))
+    (heps : ∀ r, (b r).ε = blockExponent r / 2048)
+    (hv : ∀ r, quarticBlockVelocityPrice (K r) ≤ (b r).velocityPrice)
+    (hc : ∀ r, quarticBlockComparisonPrice (b (r + 1)).grade (K r) (L r) ≤ (b r).comparisonPrice)
+    (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2 * β r ≤ blockExponent r / 4096)
+    (cls : ∀ r, cap r ≤ classPropagationThreshold G (b r))
+    (observe : ∀ r i z, z ∈ A.observationSet c s i →
+      ExitObservation G (b r) (b (r + 1)).grade ((G).chart i) z)
+    (supply : ReachableQuarticComponentSupply A c s hs b g Fstar σ K L β cap ρ start) :
+    let D := finiteExitSystem A c s hs b g Fstar σ β cap ρ
+    let record := ExecutedQuarticWeights A c s hs b g Fstar σ K L β
+    let W := D.withRecordedSteps record start
+    ∀ r p, W.standard r p → 0 < W.amplitude p → W.amplitude p < 1 →
+      W.amplitude p ≤ cap r → dist W.reference (W.position p) < ρ →
+      ∃ q, PricedBlockStep W.raw W.standard W.amplitude W.position W.cost r p q := by
+  intro D record W r p standard _ _ entry near
+  change dist 0 (p.low A c s) < ρ at near
+  have low : ‖p.low A c s‖ < ρ := (dist_zero_left (p.low A c s)) ▸ near
+  obtain ⟨selected, components⟩ := supply r p standard.2 standard.1 entry low
+  have solvers := physicalIndividualQuarticSolves_of_components A c s hs b g Fstar σ r (β r) p
+    (K r) (L r) components
+  have hm : (b r).grade ≤ (b (r + 1)).grade := by
+    rw [grades r, grades (r+1)]
+    exact physicalOutputGrade_mono r
+  obtain ⟨q, raw, actual⟩ := exists_step_of_successive_weight_solves A c s hs b g Fstar σ hstar hσ
+    β cap ρ K L r p (hβ₀ r) (hβ r) hm (hv r) (hc r) standard.1 entry low solvers
+  obtain ⟨_, _, next, amp, cost⟩ :=
+    raw.priced hstar hσ grades (heps r) (hβ₀ r) (hβ r) (cls r) (observe r)
+  exact ⟨q, ⟨raw, actual⟩, standard,
+    ⟨next, LocalCorrectionSystem.Reached.step standard.2 raw actual⟩, amp, cost⟩
+
 /-- Continue on finite reachable paths. The low displacement estimate is
 for the actual returned packet. Finite high estimates are uniform over
 prolongations of the protected start by these same recorded edges. -/
@@ -223,16 +258,8 @@ theorem weightContinuation_of_reachable_solves
     rw [grades, grades]
     exact physicalOutputGrade_mono r
   refine ⟨?_, ?_, ?_⟩
-  · intro r p std _ _ entry near
-    change dist 0 (p.low A c s) < ρ at near
-    have low : ‖p.low A c s‖ < ρ := by simpa only [dist_zero_left] using near
-    obtain ⟨selected, components⟩ := supply r p std.2 std.1 entry low
-    have solvers := physicalIndividualQuarticSolves_of_components A c s hs b g Fstar σ r (β r) p
-      (K r) (L r) components
-    obtain ⟨q, raw, actual⟩ := exists_step_of_successive_weight_solves A c s hs b g Fstar σ hstar hσ
-      β cap ρ K L r p (hβ₀ r) (hβ r) (hm r) (hv r) (hc r) std.1 entry low solvers
-    obtain ⟨_, _, next, amp, cost⟩ := raw.priced hstar hσ grades (heps r) (hβ₀ r) (hβ r) (cls r) (observe r)
-    exact ⟨q, ⟨raw, actual⟩, std, ⟨next, LocalCorrectionSystem.Reached.step std.2 raw actual⟩, amp, cost⟩
+  · exact reachable_weight_priced_steps A c s hs b g Fstar σ hstar hσ K L β cap ρ start
+      grades heps hv hc hβ₀ hβ cls observe supply
   · intro r p entrance
     let test := passesNextGrade (D.residual r) (D.placement r) D.amplitude (cap (r + 1))
     have high : 10000 ≤ blockExponent r * ((b r).grade : ℝ) := by
@@ -359,7 +386,7 @@ def InstalledWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas 
           InstalledWeightResult g auxiliary A B P raw cb db K L analytic β hα ρ hρ allowance T
 
 /-- A fixed installation can be evaluated with any subsequently chosen analytic
-caps that still admit its first state. The atlas price, reserve and the blocks
+caps that still contain its first state. The atlas price, reserve and the blocks
 are fixed before the starting map, its scale, or its individual weight solves. -/
 def FixedWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M) (price : ℝ) : Prop :=
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
@@ -418,8 +445,13 @@ theorem exists_fixed_weight_endpoint (g auxiliary : MetricData) (A : BufferedSca
   have firstHeight : Reference.Draft.heightMargins
       (fun x ↦ P (installedPosition Fstar ((s : ℝ) • start.position) μ x))
       (fun x y ↦ (riemannianEDist IM x y).toReal) cb db := by
-    simpa only [start, PhysicalIterationState.first, installedPosition, smul_zero, add_zero,
-      Function.comp_apply] using height
+    have projected : (fun x : M ↦ P (installedPosition Fstar ((s : ℝ) • start.position) μ x)) =
+        (P : V → CriticalEmbedding.E a) ∘ Fstar := by
+      funext x
+      simp only [start, PhysicalIterationState.first, Pi.smul_apply, Pi.zero_apply,
+        smul_zero, installedPosition, add_zero, Function.comp_apply]
+    rw [projected]
+    exact height
   have edges (r : ℕ) (p q : State) (hop : E.raw r p q) :
       Nonempty (LocalPhysicalPairEdge A (b r) g Fstar ((s : ℝ) • p.position) ((s : ℝ) • q.position)
         ((s : ℝ) • p.move q) r c s hs μ p.amplitude (b r).velocityPrice (β r)) :=

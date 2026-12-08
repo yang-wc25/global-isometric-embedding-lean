@@ -29,9 +29,15 @@ open CriticalEmbedding.NewBatch09
 open Installation.DonorGramJets (nativeScale)
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-local instance (priority := 2100) terminalEntryFormSeminorm {X : Type*} [NormedAddCommGroup X]
-    [NormedSpace ℝ X] : SeminormedAddCommGroup (ChartForm X) :=
-  inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
+private abbrev terminalEntryDualSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := ℝ)
+
+attribute [local instance 2300] terminalEntryDualSeminorm
+
+private abbrev terminalEntryFormSeminorm (n : ℕ) : SeminormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)
+
+attribute [local instance 2300] terminalEntryFormSeminorm
 
 universe uTerminalM
 
@@ -460,6 +466,57 @@ def TerminalInstallationEntrance (A : BufferedScalarAtlas ι n M) (blocks : ℕ 
     ∀ j k, 2 ≤ k → k ≤ (blocks 1).grade → ∀ z ∈ A.observationSet c s j,
     (width*h^(blocks 0).ε)^(k-1) * ‖iteratedFDeriv ℝ k (fderiv ℝ (nativeReferenceMap A c s Fstar j)) z‖ ≤ 1/2
 
+/-- Add the two error prices before restoring the squared-slope units. -/
+private theorem terminal_pair_jet_price {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (cross self debit : X → V) (k : ℕ) (z : X) (slope fee : ℝ)
+    (hc : ContDiffAt ℝ k cross z) (hs : ContDiffAt ℝ k self z) (hb : ContDiffAt ℝ k debit z)
+    (crossPrice : ‖iteratedFDeriv ℝ k cross z‖ ≤ fee)
+    (debitPrice : ‖iteratedFDeriv ℝ k ((1/2 : ℝ) • self - debit) z‖ ≤ fee) :
+    ‖iteratedFDeriv ℝ k ((slope^2)⁻¹ • (cross + ((1/2 : ℝ) • self - debit))) z‖ ≤
+      (slope^2)⁻¹ * (fee+fee) := by
+  have halfSelf : ContDiffAt ℝ k ((1/2 : ℝ) • self) z := hs.const_smul (1/2 : ℝ)
+  have difference : ContDiffAt ℝ k ((1/2 : ℝ) • self - debit) z := halfSelf.sub hb
+  rw [iteratedFDeriv_const_smul_apply (hc.add difference),iteratedFDeriv_add_apply hc difference]
+  have bound := ContinuousMultilinearMap.opNorm_smul_le (slope^2)⁻¹
+    (iteratedFDeriv ℝ k cross z + iteratedFDeriv ℝ k ((1/2 : ℝ) • self - debit) z)
+  rw [Real.norm_eq_abs,abs_of_nonneg (inv_nonneg.mpr (sq_nonneg slope))] at bound
+  exact bound.trans (mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add crossPrice debitPrice))
+    (inv_nonneg.mpr (sq_nonneg slope)))
+
+/-- Convert the old-map cross estimate and the self-Gram debit estimate
+at this chart point into its stage allowance, at the original scale. -/
+private theorem terminal_prior_stage_price (g : Reference.Draft.Metric n M)
+    (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (m i k : ℕ) (Z : M → Y)
+    (step : F (i+1) = F i + Z) (smoothF : ContMDiff IM IY ∞ (F i)) (smoothZ : ContMDiff IM IY ∞ Z)
+    (smoothD : CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) (pos : 0 < slope i)
+    (e : OpenPartialHomeomorph M X) (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
+    (c : X) (s : {r : ℝ // 0 < r}) (z : X) (inside : c + (s : ℝ) • z ∈ e.target)
+    (μ h₀ : ℝ)
+    (crossPrice : ‖iteratedFDeriv ℝ k (nativeStagePairing (F i) Z e c s) z‖ ≤
+        μ^2 * ((h₀/4)/((m : ℝ)+1)))
+    (debitPrice : ‖iteratedFDeriv ℝ k
+        ((1/2 : ℝ) • nativeStagePairing Z Z e c s - nativeInstallationDebit (D i) e c s) z‖ ≤
+        μ^2 * ((h₀/4)/((m : ℝ)+1))) :
+    ‖iteratedFDeriv ℝ k (nativeInstallationStage F D slope i e c s) z‖ ≤
+      initialStageTolerance μ slope m (h₀/2) i := by
+  let cross := nativeStagePairing (F i) Z e c s
+  let self := nativeStagePairing Z Z e c s
+  let debit := nativeInstallationDebit (D i) e c s
+  have affine : ContDiffAt ℝ ∞ (fun y : X ↦ c + (s : ℝ) • y) z :=
+    (contDiff_const.add (contDiff_id.const_smul (s : ℝ))).contDiffAt
+  have regular (U V : M → Y) (hu : ContMDiff IM IY ∞ U) (hv : ContMDiff IM IY ∞ V) :
+      ContDiffAt ℝ k (nativeStagePairing U V e c s) z :=
+    (((chartTensorField_metricCrossTerm_contDiffOn e he U V hu hv).contDiffAt
+      (e.open_target.mem_nhds inside)).comp z affine).of_le (by simp)
+  have hb : ContDiffAt ℝ k debit z :=
+    (((maximalTensorCoordinates_contDiffOn he smoothD.2).contDiffAt
+      (e.open_target.mem_nhds inside)).comp z affine).of_le (by simp)
+  rw [nativeInstallationStage_pairing g F D slope i Z step smoothF smoothZ e c s]
+  apply (terminal_pair_jet_price cross self debit k z (slope i) _
+    (regular (F i) Z smoothF smoothZ) (regular Z Z smoothZ smoothZ) hb crossPrice debitPrice).trans_eq
+  unfold initialStageTolerance
+  field_simp [pos.ne',show (m : ℝ)+1 ≠ 0 by positivity] <;> ring
+
 /-- Jointly choose the terminal strengths and cutoffs before the installation.
 Every observation represented by terminal packets uses the physical estimator.
 A preceding elementary operation may instead supply the separate estimates
@@ -529,41 +586,14 @@ theorem exists_physicalTerminalEntry (A : BufferedScalarAtlas ι n M) (blocks : 
     exact price a apos (acap.trans (min_le_left _ _)) l w geo he ht F D slope i (A.chart j) actual
       (c j) s size z seen k hk
   · let Z := ((s : ℝ)*slope i) • P i
-    let cross := nativeStagePairing (F i) Z (A.chart j) (c j) s
-    let self := nativeStagePairing Z Z (A.chart j) (c j) s
-    let B := nativeInstallationDebit (D i) (A.chart j) (c j) s
     have hZ : ContMDiff IM IY ∞ Z :=
       (show ContDiff ℝ ∞ (fun v : Y ↦ ((s : ℝ)*slope i) • v) from
         contDiff_id.const_smul _).contMDiff.comp (smooth i hi)
-    have inChart : c j + (s : ℝ) • z ∈ (A.chart j).target :=
-      nativeOuterCutoff_support_in_chart (A.supportCutoff j) (c j) s hz
-    have aff : ContDiffAt ℝ ∞ (fun p : X ↦ c j + (s : ℝ) • p) z :=
-      (contDiff_const.add (contDiff_id.const_smul (s : ℝ))).contDiffAt
-    have reg (U V : M → Y) (hU : ContMDiff IM IY ∞ U) (hV : ContMDiff IM IY ∞ V) :
-        ContDiffAt ℝ k (nativeStagePairing U V (A.chart j) (c j) s) z :=
-      (((chartTensorField_metricCrossTerm_contDiffOn (A.chart j) (A.smoothChart j) U V hU hV).contDiffAt
-        ((A.chart j).open_target.mem_nhds inChart)).comp z aff).of_le (by simp)
-    have hB : ContDiffAt ℝ k B z :=
-      (((maximalTensorCoordinates_contDiffOn (A.smoothChart j) (smoothDebit i hi).2).contDiffAt
-        ((A.chart j).open_target.mem_nhds inChart)).comp z aff).of_le (by simp)
-    have hx : ContDiffAt ℝ k cross z := reg (F i) Z (smoothF i hi.le) hZ
-    have hy : ContDiffAt ℝ k ((1/2 : ℝ) • self - B) z := ((reg Z Z hZ hZ).const_smul _).sub hB
-    rw [nativeInstallationStage_pairing g F D slope i Z (step i hi) (smoothF i hi.le) hZ (A.chart j) (c j) s]
-    change ‖iteratedFDeriv ℝ k (((slope i)^2)⁻¹ • (cross + ((1/2 : ℝ) • self - B))) z‖ ≤ _
-    letI : IsBoundedSMul ℝ (X →L[ℝ] ℝ) :=
-      .of_norm_smul_le (fun c f ↦ ContinuousLinearMap.opNorm_smul_le c f)
-    letI : IsBoundedSMul ℝ (ChartForm X) :=
-      .of_norm_smul_le (fun c (f : X →L[ℝ] X →L[ℝ] ℝ) ↦
-        ContinuousLinearMap.opNorm_smul_le c f)
-    rw [iteratedFDeriv_const_smul_apply (hx.add hy),iteratedFDeriv_add_apply hx hy]
-    have bound := ContinuousMultilinearMap.opNorm_smul_le (((slope i)^2)⁻¹)
-      (iteratedFDeriv ℝ k cross z + iteratedFDeriv ℝ k ((1/2 : ℝ) • self - B) z)
-    rw [Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (sq_nonneg (slope i)))] at bound
-    obtain ⟨gram,debit⟩ := earlier k hk
-    apply bound.trans ((mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add gram debit))
-      (inv_nonneg.mpr (sq_nonneg _))).trans_eq ?_)
-    unfold initialStageTolerance
-    field_simp [(slopes i hi).ne',show (m : ℝ)+1 ≠ 0 by positivity] <;> ring
+    have inside := nativeOuterCutoff_support_in_chart (A.supportCutoff j) (c j) s hz
+    obtain ⟨cross,debit⟩ := earlier k hk
+    exact terminal_prior_stage_price g F D slope m i k Z (step i hi) (smoothF i hi.le) hZ
+      (smoothDebit i hi) (slopes i hi) (A.chart j) (A.smoothChart j) (c j) s z inside
+      (a*rFinal) h₀ cross debit
 
 #print axioms initialStageTolerance_commonAmplitude
 #print axioms TerminalStageReading.jet

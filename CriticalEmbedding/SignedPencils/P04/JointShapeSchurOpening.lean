@@ -369,9 +369,91 @@ private theorem opening_material_graph_reads (j : S ≃ₗ[ℝ] SymmetricSquare 
   obtain ⟨hsr,hsq,hr,hl,hk⟩ := graph
   have proj : ContDiffAt ℝ ∞ (fun w : OpeningDomain S N => w.1.1) z :=
     (contDiff_fst.comp contDiff_fst).contDiffAt
-  have hgraph := (schur_graphs_smooth_at_pivot C₀ z.1.1 hp).1
-  have physical := opening_physical_nulls j C₀ z.1.1 hC hp (ξ z) (r z) (q z) z.1.2 hr hl hk
-  exact ⟨hsr,fun i => (hgraph.comp z proj).clm_apply (hsq i),physical⟩
+  have graphMap : ContDiffAt ℝ ∞ (fun w : OpeningDomain S N => rankQKernelGraph C₀ w.1.1) z :=
+    ContDiffAt.comp (f:=fun w : OpeningDomain S N => w.1.1)
+      (g:=fun F : S→L[ℝ] N => rankQKernelGraph C₀ F) z
+      (schur_graphs_smooth_at_pivot C₀ z.1.1 hp).1 proj
+  have smoothQ (i : Fin 2) : ContDiffAt ℝ ∞ (fun w => Q w i) z := by
+    change ContDiffAt ℝ ∞ (fun w : OpeningDomain S N => (rankQKernelGraph C₀ w.1.1) (q w i)) z
+    exact graphMap.clm_apply (hsq i)
+  exact ⟨hsr,smoothQ,opening_physical_nulls j C₀ z.1.1 hC hp (ξ z) (r z) (q z) z.1.2 hr hl hk⟩
+
+private def PhysicalOpeningGeometry (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (C₀ : S →L[ℝ] N) (u : StrongDual ℝ V) (D : P →L[ℝ] StrongDual ℝ V)
+    (σ : C₀.ker) (sign : ℝ) (r₀ : Fin 2 → StrongDual ℝ V) (Q₀ : ℝ → Fin 2 → S) : Prop :=
+  let J := OpeningDomain S N
+  ∃ p : J → P, ∃ r : J → Fin 2 → StrongDual ℝ V, ∃ Q : J → Fin 2 → S,
+      let ξ := fun z => u + D (p z)
+      (∀ t, ξ ((C₀,0),t) = u ∧ r ((C₀,0),t) = r₀) ∧
+      (∀ t i, Q ((C₀,0),t) i =
+        Q₀ t i) ∧
+      ∀ᶠ z : J in 𝓝 ((C₀,0),0),
+        Function.Surjective z.1.1 ∧ ContDiffAt ℝ ∞ ξ z ∧
+        (∀ i, ContDiffAt ℝ ∞ (fun y => r y i) z) ∧ (∀ i, ContDiffAt ℝ ∞ (fun y => Q y i) z) ∧
+        (rankQKernelGraph C₀ z.1.1).range = z.1.1.ker ∧
+        rankQKernelGraph C₀ z.1.1 σ ∈ z.1.1.ker ∧
+        0 < sign * mixedStressCovector j (ξ z) (ξ z) (rankQKernelGraph C₀ z.1.1 σ) ∧
+        (∀ i, mixedStressPencil j z.1.1 (ξ z) (r z i) = 0) ∧
+        (∀ i, Q z i ∈ z.1.1.ker ∧ ∀ β, mixedStressCovector j (ξ z) β (Q z i) = 0) ∧
+        (z.1.2 ≠ 0 → finrank ℝ (mixedStressPencil j z.1.1 (ξ z)).ker = 2) ∧
+        Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j z.1.1 (ξ z))).comp
+          ((mixedStressRieszPencil j z.1.1).comp D)) ∧
+        Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j z.1.1 (ξ z))).comp
+          (mixedStressRieszPencil j z.1.1))
+
+private theorem assemble_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N) (hC : Function.Surjective C₀)
+    (u : StrongDual ℝ V) (D : P →L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ)
+    (hsign : 0 < sign * mixedStressPencil j C₀ u u σ)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ u)).comp
+      ((mixedStressRieszPencil j C₀).comp D)))
+    (b : Fin 2 → (mixedStressRieszPencil j C₀ u).ker) (hb : LinearIndependent ℝ b)
+    (target : Basis κ ℝ (mixedStressRieszPencil j C₀ u).rangeᗮ)
+    (a c₀ c₁ : κ → ℝ)
+    (Z : ℝ → schurNormHom (mixedStressRieszPencil j C₀ u).ker (mixedStressRieszPencil j C₀ u).rangeᗮ)
+    (hsZ : ContDiff ℝ ∞ Z) (hrZ : ∀ t i, Z t (b i)=0)
+    (hlZ : ∀ t k, ⟪materialStressCoordinates target a,Z t k⟫_ℝ=0 ∧
+      ⟪materialStressCoordinates target c₀+t • materialStressCoordinates target c₁,Z t k⟫_ℝ=0)
+    (hkerZ : ∀ᶠ t in 𝓝 (0:ℝ), (Z t).ker=Submodule.span ℝ (Set.range b))
+    (φ : schurNormHom S N × schurNormHom (mixedStressRieszPencil j C₀ u).ker
+      (mixedStressRieszPencil j C₀ u).rangeᗮ → P)
+    (hφ₀ : φ (C₀,0)=0)
+    (hφ : ∀ᶠ w in 𝓝 (C₀,0), ContDiffAt ℝ ∞ φ w ∧
+      rankQSchur (mixedStressRieszPencil j C₀ u)
+        (shapeTrivializedPencil j C₀ w.1 (u + D (φ w))) = w.2) :
+    let B := mixedStressRieszPencil j C₀ u
+    let row := fun x : κ → ℝ => (target.dualBasis.equivFun.symm x).toContinuousLinearMap.comp
+      B.rangeᗮ.orthogonalProjectionOnto
+    PhysicalOpeningGeometry j C₀ u D σ sign (fun i => (b i : StrongDual ℝ V))
+      (fun t i => (((InnerProductSpace.toDual ℝ C₀.ker).symm (![row a,row (c₀+t • c₁)] i)) : S)) := by
+  classical
+  intro B row
+  let J := OpeningDomain S N
+  let e := materialStressCoordinates target
+  let o : J := ((C₀,0),0)
+  let line (t : ℝ) : J := ((C₀,0),t)
+  let p (z : J) : P := φ (z.1.1,z.1.2 • Z z.2)
+  let ξ (z : J) : StrongDual ℝ V := u + D (p z)
+  let A (z : J) : StrongDual ℝ V →L[ℝ] C₀.ker := shapeTrivializedPencil j C₀ z.1.1 (ξ z)
+  obtain ⟨center,germ⟩ := opening_section_germs j C₀ hC u D σ sign hsign hn Z hsZ φ hφ₀ hφ
+  have hA₀ (t : ℝ) : A (line t) = B := (center t).2
+  have openGraph : ∀ᶠ z : J in 𝓝 o, ContDiffAt ℝ ∞ A z ∧
+      (rankQBlockA B (A z)).IsInvertible ∧ rankQSchur B (A z) = z.1.2 • Z z.2 :=
+    germ.mono fun _ g => ⟨g.2.2.1,g.2.2.2.2.1,g.2.2.2.2.2.1⟩
+  obtain ⟨r,q,rc,qc,graphs⟩ := opening_graph_sections B A o line (fun z : J => z.1.2)
+    (fun z : J => z.2) contDiff_snd rfl hA₀ (fun _ => rfl) b hb (e a) (e c₀) (e c₁)
+    Z hrZ hlZ hkerZ openGraph
+  let Q (z : J) (i : Fin 2) : S := rankQKernelGraph C₀ z.1.1 (q z i)
+  refine ⟨p,r,Q,fun t => ⟨(center t).1,funext (rc t)⟩,?_,?_⟩
+  · intro t i
+    change rankQKernelGraph C₀ C₀ (q (line t) i) = _
+    rw [openedKernelGraph_self,qc]
+    exact congrArg (fun k : C₀.ker => (k:S)) (opening_center_stress_pair B.rangeᗮ target a c₀ c₁ t i)
+  · filter_upwards [germ,graphs] with z localData graph
+    obtain ⟨surj,smooth,_,pivot,_,_,pos,angular⟩ := localData
+    obtain ⟨rs,qs,right,left,rank⟩ := opening_material_graph_reads j C₀ hC ξ r q z pivot graph
+    have image := shape_kernel_graph_range C₀ z.1.1 hC pivot
+    exact ⟨surj,smooth,rs,qs,image,image ▸ ⟨σ,rfl⟩,pos,right,left,rank,angular⟩
 
 /-- All shapes and times use one angular section. The ambient stress vectors
 land in the actual shape kernel along the entire graph. At zero opening and
@@ -410,34 +492,11 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
           (mixedStressRieszPencil j z.1.1)) := by
   classical
   intro J B row
-  let e := materialStressCoordinates target
   have heq := opening_kernel_dimensions C₀ hC hdim B
   obtain ⟨Z,hsZ,hrZ,hlZ,hkerZ⟩ := opening_coordinate_blocks B heq b hb target a c₀ c₁ hc
   obtain ⟨φ,hφ₀,hφ⟩ := exists_shape_schur_target_section j C₀ u D hn
-  let o : J := ((C₀,0),0)
-  let line (t : ℝ) : J := ((C₀,0),t)
-  let p (z : J) : P := φ (z.1.1,z.1.2 • Z z.2)
-  let ξ (z : J) : StrongDual ℝ V := u + D (p z)
-  let A (z : J) : StrongDual ℝ V →L[ℝ] C₀.ker := shapeTrivializedPencil j C₀ z.1.1 (ξ z)
-  obtain ⟨center,germ⟩ := opening_section_germs j C₀ hC u D σ sign hsign hn Z hsZ φ hφ₀ hφ
-  have hA₀ (t : ℝ) : A (line t) = B := (center t).2
-  have openGraph : ∀ᶠ z : J in 𝓝 o, ContDiffAt ℝ ∞ A z ∧
-      (rankQBlockA B (A z)).IsInvertible ∧ rankQSchur B (A z) = z.1.2 • Z z.2 :=
-    germ.mono fun _ g => ⟨g.2.2.1,g.2.2.2.2.1,g.2.2.2.2.2.1⟩
-  obtain ⟨r,q,rc,qc,graphs⟩ := opening_graph_sections B A o line (fun z : J => z.1.2)
-    (fun z : J => z.2) contDiff_snd rfl hA₀ (fun _ => rfl) b hb (e a) (e c₀) (e c₁)
-    Z hrZ hlZ hkerZ openGraph
-  let Q (z : J) (i : Fin 2) : S := rankQKernelGraph C₀ z.1.1 (q z i)
-  refine ⟨p,r,Q,fun t => ⟨(center t).1,funext (rc t)⟩,?_,?_⟩
-  · intro t i
-    change rankQKernelGraph C₀ C₀ (q (line t) i) = _
-    rw [openedKernelGraph_self,qc]
-    exact congrArg (fun k : C₀.ker => (k:S)) (opening_center_stress_pair B.rangeᗮ target a c₀ c₁ t i)
-  · filter_upwards [germ,graphs] with z localData graph
-    obtain ⟨surj,smooth,_,pivot,_,_,pos,angular⟩ := localData
-    obtain ⟨rs,qs,right,left,rank⟩ := opening_material_graph_reads j C₀ hC ξ r q z pivot graph
-    have image := shape_kernel_graph_range C₀ z.1.1 hC pivot
-    exact ⟨surj,smooth,rs,qs,image,image ▸ ⟨σ,rfl⟩,pos,right,left,rank,angular⟩
+  exact assemble_full_shape_opening_geometry j C₀ hC u D σ sign hsign hn b hb target a c₀ c₁
+    Z hsZ hrZ hlZ hkerZ φ hφ₀ hφ
 
 end CriticalEmbedding.SignedPencils.P04
 

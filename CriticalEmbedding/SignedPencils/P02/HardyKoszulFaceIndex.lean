@@ -33,7 +33,7 @@ theorem hardyFaceInsert_expand (m : ℕ) (c : ℂ) (x : HardyVectorSpace m (Hard
 @[simp] theorem hardyFaceInsert_mem (m : ℕ) (c : ℂ) (x : HardyVectorSpace m (HardyParityFace m c))
     (s : HardyParityFace m c) : hardyFaceInsert m c x s.val = x s := by
   rw [hardyFaceInsert_expand]
-  change (PiLp.proj 2 _ s.val) (∑ i : HardyParityFace m c, hilbertCopyInsert i.val (x i)) = x s
+  change (PiLp.proj (𝕜:=ℂ) 2 (fun _ : KoszulFaces (Fin m) => sphereHardySpace m) s.val) (∑ i : HardyParityFace m c, hilbertCopyInsert i.val (x i)) = x s
   rw [map_sum,Finset.sum_eq_single s]
   · simp
   · intro i _ hi
@@ -44,7 +44,7 @@ theorem hardyFaceInsert_expand (m : ℕ) (c : ℂ) (x : HardyVectorSpace m (Hard
 @[simp] theorem hardyFaceInsert_off (m : ℕ) (c : ℂ) (x : HardyVectorSpace m (HardyParityFace m c))
     (s : KoszulFaces (Fin m)) (hs : (koszulFaceParity s : ℂ) ≠ c) : hardyFaceInsert m c x s = 0 := by
   rw [hardyFaceInsert_expand]
-  change (PiLp.proj 2 _ s) (∑ i : HardyParityFace m c, hilbertCopyInsert i.val (x i)) = 0
+  change (PiLp.proj (𝕜:=ℂ) 2 (fun _ : KoszulFaces (Fin m) => sphereHardySpace m) s) (∑ i : HardyParityFace m c, hilbertCopyInsert i.val (x i)) = 0
   rw [map_sum]
   apply Finset.sum_eq_zero
   intro i _
@@ -75,7 +75,8 @@ private theorem faceInsert_read {m : ℕ} {c : ℂ} (x : HardyExteriorHilbert m)
     have he := congrArg (fun z : HardyExteriorHilbert m => z s) h
     change hardyFaceDiagonal 1 x s = c • x s at he
     rw [hardyFaceDiagonal_apply,ContinuousLinearMap.one_apply] at he
-    have hz : ((koszulFaceParity s : ℂ) - c) • x s = 0 := by rw [sub_smul,he,sub_self]
+    have hz : ((koszulFaceParity s : ℂ) - c) • x s = 0 :=
+      (sub_smul (koszulFaceParity s : ℂ) c (x.ofLp s : sphereHardySpace m)).trans (sub_eq_zero.mpr he)
     exact ((smul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr hs)).symm
 
 private theorem blockSector_insert {m : ℕ} (hm : 0 < m) (c : ℂ)
@@ -95,7 +96,12 @@ def hardyFaceSectorEquiv {m : ℕ} (hm : 0 < m) (c : ℂ) :
   toFun x := ⟨hardyKoszulCoordinates hm (hardyFaceInsert m c x),blockSector_insert hm c x⟩
   invFun x := hardyFaceRead m c ((hardyKoszulCoordinates hm).symm x.val)
   left_inv x := by simp only [LinearIsometryEquiv.symm_apply_apply,faceRead_insert]
-  right_inv x := Subtype.ext (by rw [faceInsert_read _ (sector_geometric hm c x),LinearIsometryEquiv.apply_symm_apply])
+  right_inv x := by
+    apply Subtype.ext
+    change hardyKoszulCoordinates hm (hardyFaceInsert m c (hardyFaceRead m c
+      ((hardyKoszulCoordinates hm).symm x.val)))=x.val
+    exact (congrArg (hardyKoszulCoordinates hm) (faceInsert_read _ (sector_geometric hm c x))).trans
+      ((hardyKoszulCoordinates hm).apply_symm_apply x.val)
   map_add' x y := Subtype.ext (by simp)
   map_smul' a x := Subtype.ext (by simp)
   continuous_toFun := ((hardyKoszulCoordinates hm).continuous.comp (hardyFaceInsert m c).continuous).subtype_mk _
@@ -108,6 +114,29 @@ abbrev hardyPhysicalPlus {m : ℕ} (hm : 0 < m) :=
 abbrev hardyPhysicalSectorAction (m : ℕ) (c : ℂ) :=
   c • copiesOperator (ι := HardyParityFace m c) (hardyAntipodal m)
 
+private theorem physicalSector_coordinate (m : ℕ) (c : ℂ)
+    (x : HardyVectorSpace m (HardyParityFace m c)) (i : HardyParityFace m c) :
+    hardyPhysicalSectorAction m c x i = c • hardyAntipodal m (x i) := rfl
+
+private theorem diagonal_insert_coordinate (m : ℕ) (c : ℂ)
+    (x : HardyVectorSpace m (HardyParityFace m c)) (s : KoszulFaces (Fin m)) :
+    hardyFaceDiagonal (hardyAntipodal m) (hardyFaceInsert m c x) s =
+      hardyFaceInsert m c (hardyPhysicalSectorAction m c x) s := by
+  rw [hardyFaceDiagonal_apply]
+  by_cases hs : (koszulFaceParity s : ℂ) = c
+  · let j : HardyParityFace m c := ⟨s,hs⟩
+    have input : hardyFaceInsert m c x s=x j := hardyFaceInsert_mem m c x j
+    have output : hardyFaceInsert m c (hardyPhysicalSectorAction m c x) s=c • hardyAntipodal m (x j) :=
+      (hardyFaceInsert_mem m c (hardyPhysicalSectorAction m c x) j).trans
+        (physicalSector_coordinate m c x j)
+    exact (congrArg₂ (fun (a : ℂ) (v : sphereHardySpace m) => a • hardyAntipodal m v) hs input).trans output.symm
+  · have input := hardyFaceInsert_off m c x s hs
+    have output := hardyFaceInsert_off m c (hardyPhysicalSectorAction m c x) s hs
+    have zero : (koszulFaceParity s : ℂ) • hardyAntipodal m (0 : sphereHardySpace m)=0 := by
+      rw [map_zero,smul_zero]
+    exact ((congrArg (fun z : sphereHardySpace m => (koszulFaceParity s : ℂ) • hardyAntipodal m z) input).trans
+      zero).trans output.symm
+
 theorem hardyFaceSectorEquiv_action {m : ℕ} (hm : 0 < m) (c : ℂ)
     (x : HardyVectorSpace m (HardyParityFace m c)) :
     hardyKoszulSectorAction m c (hardyFaceSectorEquiv hm c x) =
@@ -117,22 +146,13 @@ theorem hardyFaceSectorEquiv_action {m : ℕ} (hm : 0 < m) (c : ℂ)
     hardyKoszulCoordinates hm (hardyFaceInsert m c (hardyPhysicalSectorAction m c x))
   rw [hardyKoszulCoordinates_antipodal]
   apply congrArg (hardyKoszulCoordinates hm)
-  apply (WithLp.ext_iff 2).mpr
-  funext s
-  change hardyFaceDiagonal (hardyAntipodal m) (hardyFaceInsert m c x) s =
-    hardyFaceInsert m c (hardyPhysicalSectorAction m c x) s
-  rw [hardyFaceDiagonal_apply]
-  by_cases hs : (koszulFaceParity s : ℂ) = c
-  · let j : HardyParityFace m c := ⟨s,hs⟩
-    rw [hs,hardyFaceInsert_mem m c x j,hardyFaceInsert_mem m c _ j]
-    rfl
-  · rw [hardyFaceInsert_off m c x s hs,hardyFaceInsert_off m c _ s hs,map_zero,smul_zero]
+  exact (WithLp.ext_iff 2).mpr (funext (diagonal_insert_coordinate m c x))
 
 private theorem physicalPlus_read {m : ℕ} (hm : 0 < m) (x : HardyVectorSpace m (HardyParityFace m 1)) :
     hardyPhysicalPlus hm x = hardyFaceRead m (-1) (hardyPhysicalKoszul hm (hardyFaceInsert m 1 x)) := by
   apply (WithLp.ext_iff 2).mpr
   funext t
-  change rectangularHilbertMap _ x t = (PiLp.proj 2 _ t.val) (hardyPhysicalKoszul hm (hardyFaceInsert m 1 x))
+  change rectangularHilbertMap _ x t = (PiLp.proj (𝕜:=ℂ) 2 (fun _ : KoszulFaces (Fin m) => sphereHardySpace m) t.val) (hardyPhysicalKoszul hm (hardyFaceInsert m 1 x))
   rw [rectangularHilbertMap_apply,hardyFaceInsert_expand,map_sum,map_sum]
   rfl
 

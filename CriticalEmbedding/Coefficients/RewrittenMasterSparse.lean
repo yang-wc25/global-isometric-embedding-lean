@@ -132,7 +132,8 @@ theorem rewritten_master_graph (hn : 9≤n) (pos : 0<n)
   have hrows : rows.card ≤ 7000039*n := by
     have h := retainedRows_card split K
     have hs := special_card_le pos
-    change rows.card ≤ _ at h
+    change rows.card ≤ K.card+_ at h
+    simp only [← Nat.card_eq_fintype_card] at h hs
     omega
   have bill : (∑ i, (g i).card) ≤ 6000000000*n*(Nat.sqrt n+1) := by
     calc
@@ -142,8 +143,15 @@ theorem rewritten_master_graph (hn : 9≤n) (pos : 0<n)
       _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
   refine ⟨⟨g,fun i => (trim_card star rows i).trans (degree i),bill⟩,?_⟩
   intro h u v' Z i j hj
-  change paddedSquare f (masterEquation layout en (keptScale c o) reduced w h u v') (e i) (e j) = 0
-  rw [padded_master_equation layout en c o reduced allName]
+  let L₀ : Fin 2 → Layout (Fin (colors n+12)) (Quints n) (Triples n) := layout
+  let h₀ : Fin 2 → Fin (colors n+12) → ℝ := h
+  let u₀ : Fin 2 → Fin (colors n+12) → ℝ := u
+  let v₀ : Fin 2 → Fin (colors n+12) → ℝ := v'
+  have matrixEq := padded_master_equation (inc:=oldIncidence pos) (I₀:=I₀)
+    (Q:=Quints n) (T:=Triples n) (m:=colors n) L₀ en c o reduced allName w h₀ u₀ v₀
+  have entry : paddedSquare f Z (e i) (e j)=masterEquation L₀ en c allName z h₀ u₀ v₀ (e i) (e j) :=
+    congrArg (fun B : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => B (e i) (e j)) matrixEq
+  apply entry.trans
   by_cases hi : i ∈ rows
   · apply M1_supported layout en c hc allName z h u v' (e i) (e j)
     intro hh
