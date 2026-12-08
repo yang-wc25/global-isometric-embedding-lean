@@ -32,8 +32,14 @@ theorem moving_cubic_fderiv_surjective_of_fixed_values
     Function.Surjective (fderiv ℝ (fun b => read (value b,b)) a) := by
   let D := fderiv ℝ value a
   let H := fderiv ℝ read (value a,a)
-  have hfix := hr.hasFDerivAt.comp a ((hasFDerivAt_const (𝕜 := ℝ) (value a) a).prodMk (hasFDerivAt_id a))
-  have hmove := hr.hasFDerivAt.comp a (hv.hasFDerivAt.prodMk (hasFDerivAt_id a))
+  have hfix : HasFDerivAt (fun b : A => read (value a,b))
+      (H.comp ((0 : A →L[ℝ] V).prod (ContinuousLinearMap.id ℝ A))) a :=
+    HasFDerivAt.comp (f := fun b : A => (value a,b)) (g := read) a hr.hasFDerivAt
+      ((hasFDerivAt_const (𝕜 := ℝ) (value a) a).prodMk (hasFDerivAt_id a))
+  have hmove : HasFDerivAt (fun b : A => read (value b,b))
+      (H.comp (D.prod (ContinuousLinearMap.id ℝ A))) a :=
+    HasFDerivAt.comp (f := fun b : A => (value b,b)) (g := read) a hr.hasFDerivAt
+      (hv.hasFDerivAt.prodMk (hasFDerivAt_id a))
   intro z
   obtain ⟨v,hv'⟩ := hon (0,z)
   rw [(hv.hasFDerivAt.prodMk hfix).fderiv] at hv'
@@ -75,8 +81,11 @@ theorem CubeCenterRealization.submersive {F : Param × X → G → CubicStructur
   have hm := moving_cubic_fderiv_surjective_of_fixed_values value read 0 hs.fst hr hobs
   have hIns := hin.hasFDerivAt.prodMk (hasFDerivAt_const (𝕜 := ℝ) x (0 : A))
   have hF' : DifferentiableAt ℝ F (insert 0,x) := by simpa only [hi] using hF
-  have hcomp := (hF'.hasFDerivAt.comp 0 hIns).fderiv
-  rw [hmove.fderiv_eq] at hcomp
+  have sameRead : (fun b : A => F (insert b,x)) =ᶠ[𝓝 0] (fun b => read (value b,b)) := hmove
+  have hcomp : fderiv ℝ (fun b : A => F (insert b,x)) 0 =
+      (fderiv ℝ F (insert 0,x)).comp ((fderiv ℝ insert 0).prod 0) :=
+    (HasFDerivAt.comp (f := fun b : A => (insert b,x)) (g := F) 0 hF'.hasFDerivAt hIns).fderiv
+  rw [sameRead.fderiv_eq] at hcomp
   intro z
   obtain ⟨v,hv⟩ := hm z
   refine ⟨(fderiv ℝ insert 0 v,0),?_⟩
@@ -110,7 +119,7 @@ theorem elect_common_compact_material_cubic {ι J : Type*} [Fintype ι] [Countab
     refine mem_iUnion.mpr ⟨j,mem_interior_iff_mem_nhds.mpr ?_⟩
     have hdiff := (hs j).contDiffAt ((hO j).mem_nhds hj)
     have hc := hdiff.continuousAt_fderiv (by simp)
-    exact ((hO j).mem_nhds hj).and (hc.eventually (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds ht))
+    exact Filter.inter_mem ((hO j).mem_nhds hj) (hc.eventually (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds ht))
   obtain ⟨U,T,hU,_,h₀,hT,hcover⟩ := generalized_tube_lemma isCompact_singleton hK (isOpen_iUnion fun _ => isOpen_interior) hcov
   let B := fun j => Prod.fst '' {z ∈ W j | ∀ g : G,
     ¬ (9 ≤ ((phaseRowGram (pos j z g) (cov j z g)).map Complex.re).rank ∧
@@ -119,10 +128,10 @@ theorem elect_common_compact_material_cubic {ι J : Type*} [Fintype ι] [Countab
     physical_all_groups_failure_projection_null (O j) (W j) (hO j) (hw j) (pos j) (cov j) (hs j)
       (fun z hz => (interior_subset hz).2) hdim
   have hull : volume (prior ∪ ⋃ j, B j) = 0 := measure_union_null hprior (measure_iUnion_null hb)
-  have hregion : Metric.ball (0:Param) ε ∩ U ∈ 𝓝 0 := (Metric.ball_mem_nhds 0 hε).and (hU.mem_nhds (h₀ (mem_singleton _)))
+  have hregion : Metric.ball (0:Param) ε ∩ U ∈ 𝓝 0 := Filter.inter_mem (Metric.ball_mem_nhds 0 hε) (hU.mem_nhds (h₀ (mem_singleton _)))
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hregion
   obtain ⟨p',hp,havoid⟩ := existsAvoidingCountableNull (Metric.ball (0:Param) δ)
-    (measure_ball_pos volume 0 hδ) (fun _ : Unit => prior ∪ ⋃ j, B j) (fun _ => hull)
+    (Metric.measure_ball_pos volume (0:Param) hδ) (fun _ : Unit => prior ∪ ⋃ j, B j) (fun _ => hull)
   have ha := havoid ()
   refine ⟨p',(hball hp).1,fun h => ha (Or.inl h),?_⟩
   intro x hx
