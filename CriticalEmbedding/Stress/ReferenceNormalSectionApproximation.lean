@@ -4716,7 +4716,13 @@ theorem exists_global_even_dim_opposite_bubble_pair_in {n : ℕ} {M : Type*}
       · have hpx : m≠κ.symm qp := by rintro rfl; exact hm (κ.map_target hpt)
         have hmx : m≠κ.symm qm := by rintro rfl; exact hm (κ.map_target hmt)
         rw [(haway m (fun h ↦ hm (hKs h)) b).2,hor_zero]
-        simp only [hpx,hmx,or_false]
+        change s m=0 ↔ s m=0 ∨ m=κ.symm qp ∨ m=κ.symm qm
+        constructor
+        · exact Or.inl
+        · rintro (h | hp | hm')
+          · exact h
+          · exact (hpx hp).elim
+          · exact (hmx hm').elim
     · intro x hx
       have hxt : x∈κ.target := hx.elim (fun h ↦ h.symm ▸ hpt) (fun h ↦ h.symm ▸ hmt)
       obtain ⟨hd,hnorm,hin,hrange⟩ := hjet x hx
