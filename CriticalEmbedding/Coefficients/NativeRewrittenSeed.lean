@@ -139,12 +139,13 @@ theorem NativeInventory.elect_full_rank_rewritten (Cdrop : ℕ) (hn : nativeCoef
   have m₁ := smallNumericalRegisters_in_open (J := Free n I₀) K (cap u₀) (cap v₀) (cap v₀) W₀ h₀ m₀open
   obtain ⟨w,hw⟩ := smallNumericalRegisters_in_open (J := Free n (I₀ ⊕ E₀)) K (cap u₀) (cap v₀) (cap v₀) W₁ h₁ m₁
   have freq := frequently_ae_mem_iff.mpr (((h₂.preimage num.continuous).measure_pos volume
-    (show (num ⁻¹' W₂).Nonempty from ⟨num.symm w,by simpa using hw⟩)).ne')
+    (show (num ⁻¹' W₂).Nonempty from ⟨num.symm w,by simpa only [Set.mem_preimage,num.apply_symm_apply,W₂,S,Set.mem_inter_iff,Set.mem_setOf_eq] using hw⟩)).ne')
   obtain ⟨u,hu,helm,hrows,hgraph⟩ := (freq.and_eventually (main.and (rows.and graphTests))).exists
   obtain ⟨t,ht,hcandidate,hmat,hgraphAt,hprefix⟩ := ((frequently_ae_mem_iff.mpr hP.ne').and_eventually
     ((helm hu.1.2 hu.2).and ((hrows hu.2).and ((hgraph hu.2).and prefixTests)))).exists
   have seed : NativeRewrittenSeed D Cdrop Nmin f₀ t b old bank (num u) := by
-    intro raw' m' c' e' ρ hρ hr θ hθ
+    dsimp only [NativeRewrittenSeed]
+    intro ρ hρ hr θ hθ
     refine ⟨?_,?_⟩
     · intro center x hx
       exact hgraphAt ρ hρ hr θ hθ center x hx

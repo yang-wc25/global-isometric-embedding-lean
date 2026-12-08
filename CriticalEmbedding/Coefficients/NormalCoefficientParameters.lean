@@ -39,42 +39,45 @@ def UnitReferenceSeed.deformed (a : NormalCoefficientParameters n) (i : OldLine 
     FourEnergy →L[ℝ] ReferenceAmbient n :=
   (referenceNormalSphereSpray (I := 𝓘(ℝ,E)) f id (fun _ => 1) (fun _ => 1) seed.columns (a i) 1 x).toContinuousLinearMap
 
+private theorem UnitReferenceSeed.deformed_family_smooth
+    (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hi : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x)) :
+    ContMDiff ((𝓘(ℝ,NormalCoefficientParameters n)).prod 𝓘(ℝ,E))
+      𝓘(ℝ,NormalCoefficientParameters n) ∞
+      (fun z : NormalCoefficientParameters n × M => fun i => seed.deformed z.1 i z.2) := by
+  have family := referenceNormalSprayGlobalFamily_spec
+    (I := 𝓘(ℝ,E)) (IY := 𝓘(ℝ,E)) (ι := OldLine n)
+    f id (fun _ _ => (1 : ℝ)) (fun _ _ => (1 : ℝ)) (fun _ => seed.columns)
+    hf hi contMDiff_id (fun _ _ => zero_lt_one)
+    (fun _ => contMDiff_const) (fun _ => contMDiff_const) (fun _ => seed.smooth)
+    (fun x _ u => seed.normal x u)
+    (fun x _ => by simpa only [seedColumnEnergy,columnEnergy,one_pow] using seed.energy x)
+    (Z := Empty) (fun z => z.elim) (fun z => z.elim)
+    (by intro z; exact z.elim) (by intro z; exact z.elim) (by intro z; exact z.elim)
+  exact family.1
+
 theorem UnitReferenceSeed.deformed_smooth (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (hi : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x)) (i : OldLine n) :
     ContMDiff ((𝓘(ℝ,NormalCoefficientParameters n)).prod 𝓘(ℝ,E))
       𝓘(ℝ,FourEnergy →L[ℝ] ReferenceAmbient n) ∞
-      (fun z : NormalCoefficientParameters n × M => seed.deformed z.1 i z.2) := by
-  let Cols := FourEnergy →L[ℝ] ReferenceAmbient n
-  let ev : NormalCoefficientParameters n →L[ℝ] Cols :=
-    ContinuousLinearMap.proj (R := ℝ) i
-  have hev : ContMDiff 𝓘(ℝ,NormalCoefficientParameters n) 𝓘(ℝ,Cols) ∞ ev :=
-    ev.contDiff.contMDiff
-  have he : ContMDiff ((𝓘(ℝ,NormalCoefficientParameters n)).prod 𝓘(ℝ,E))
-      𝓘(ℝ,Cols) ∞ (fun z : NormalCoefficientParameters n × M => z.1 i) :=
-    hev.comp contMDiff_fst
-  have hs : ContMDiff ((𝓘(ℝ).prod 𝓘(ℝ,Cols)).prod 𝓘(ℝ,E))
-      𝓘(ℝ,Cols) ∞ (fun z : (ℝ × Cols) × M =>
-        (referenceNormalSphereSpray (I := 𝓘(ℝ,E)) f id
-          (fun _ => 1) (fun _ => 1) seed.columns z.1.2 z.1.1 z.2).toContinuousLinearMap) :=
-    referenceNormalSphereSpray_contMDiff_operator (I := 𝓘(ℝ,E)) (IY := 𝓘(ℝ,E))
-      f id (fun _ => 1) (fun _ => 1) seed.columns hf hi contMDiff_id
-      (fun _ => zero_lt_one) contMDiff_const contMDiff_const seed.smooth
-  have hp : ContMDiff ((𝓘(ℝ,NormalCoefficientParameters n)).prod 𝓘(ℝ,E))
-      ((𝓘(ℝ).prod 𝓘(ℝ,Cols)).prod 𝓘(ℝ,E)) ∞
-      (fun z : NormalCoefficientParameters n × M => (((1 : ℝ),ev z.1),z.2)) :=
-    (contMDiff_const.prodMk he).prodMk contMDiff_snd
-  exact hs.comp hp
+      (fun z : NormalCoefficientParameters n × M => seed.deformed z.1 i z.2) :=
+  contMDiff_pi_module_iff.mp (seed.deformed_family_smooth hf hi) i
 
 theorem UnitReferenceSeed.deformed_zero (i : OldLine n) (x : M) :
     seed.deformed 0 i x = seed.columns x := by
+  have ht : referenceNormalSphereTangent (I := 𝓘(ℝ,E)) f id
+      (fun _ => 1) (fun _ => 1) seed.columns
+      (0 : FourEnergy →L[ℝ] ReferenceAmbient n) x = 0 := by
+    simp [referenceNormalSphereTangent,supportedCoefficientTangent]
+  have hz : referenceNormalSphereSpray (I := 𝓘(ℝ,E)) f id
+      (fun _ => 1) (fun _ => 1) seed.columns
+      (0 : FourEnergy →L[ℝ] ReferenceAmbient n) 1 x = (seed.columns x).toLinearMap := by
+    rw [referenceNormalSphereSpray,ht]
+    simp [coefficientSpherePath,columnEnergy,energyRadiusFactor]
   apply ContinuousLinearMap.ext
   intro u
-  have h := referenceNormalSphereSpray_eq_coefficientSpherePath (I := 𝓘(ℝ,E))
-    f id (fun _ => 1) (fun _ => 1) seed.columns x rfl (seed.normal x)
-    (0 : FourEnergy →L[ℝ] normalSpace (I := 𝓘(ℝ,E)) f x)
-    (by change coefficientRadial _ _ 0 = 0; exact map_zero _) 0 u
-  with_unfolding_all
-    simpa [UnitReferenceSeed.deformed, coefficientSpherePath_zero zero_lt_one] using h
+  simpa only [UnitReferenceSeed.deformed,Pi.zero_apply,LinearMap.coe_toContinuousLinearMap']
+    using congrArg (fun L : FourEnergy →ₗ[ℝ] ReferenceAmbient n => L u) hz
 
 theorem UnitReferenceSeed.deformed_normal (a : NormalCoefficientParameters n) (i : OldLine n) (x : M) (u : FourEnergy) :
     seed.deformed a i x u ∈ normalSpace (I := 𝓘(ℝ,E)) f x :=
@@ -285,7 +288,7 @@ theorem normalMarkedTests_parameter (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
       have he := hD w
       change (∑ i, R t i w • _) = _ at he
       simpa only [hz,zero_smul,Finset.sum_const_zero,D,LinearMap.smulRight_apply,
-        ContinuousLinearMap.coe_coe,innerSL_apply] using he
+        ContinuousLinearMap.coe_coe,innerSL_apply_apply] using he
     by_contra hne
     exact (smul_ne_zero (real_inner_self_pos.mpr hne).ne' hl) eq.symm
   constructor

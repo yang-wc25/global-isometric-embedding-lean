@@ -327,6 +327,30 @@ def fourUnfrozenBad (i : Fin 4) (v : Fin r → fourUnfrozenRows W C u R i) : Pro
   let Q := fun j => ((L i j : C.ker) : W) + (v j : W)
   Function.Surjective (mixedCubicScores W P Q b) ∧ span ℝ (range (stressCubicColumn W P β mask b Q)) ≠ ⊤
 
+private def decodeSplitRows {ι U K V H N : Type*}
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup K] [Module ℝ K]
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup H] [Module ℝ H]
+    [AddCommGroup N] [Module ℝ N]
+    (split : U ≃ₗ[ℝ] K × V) (main : (ι → K) ≃ₗ[ℝ] H) (rest : (ι → V) ≃ₗ[ℝ] N) :
+    H × N →ₗ[ℝ] (ι → U) :=
+  LinearMap.pi fun j =>
+    let y := ((LinearMap.proj j).comp main.symm.toLinearMap).comp (LinearMap.fst ℝ H N)
+    let z := ((LinearMap.proj j).comp rest.symm.toLinearMap).comp (LinearMap.snd ℝ H N)
+    split.symm.toLinearMap.comp (y.prod z)
+
+private theorem decodeSplitRows_encode {ι U K V H N : Type*}
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup K] [Module ℝ K]
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup H] [Module ℝ H]
+    [AddCommGroup N] [Module ℝ N]
+    (split : U ≃ₗ[ℝ] K × V) (main : (ι → K) ≃ₗ[ℝ] H) (rest : (ι → V) ≃ₗ[ℝ] N)
+    (v : ι → U) :
+    decodeSplitRows split main rest (main (fun j => (split (v j)).1),
+      rest (fun j => (split (v j)).2)) = v := by
+  funext j
+  change split.symm ((main.symm (main _)) j, (rest.symm (rest _)) j) = v j
+  rw [main.symm_apply_apply, rest.symm_apply_apply]
+  exact split.symm_apply_apply (v j)
+
 private theorem one_unfrozen_bad_charts (i : Fin 4) (p e : ℕ)
     (hgeneral : ∀ T : Finset J, T.card = p → span ℝ (β '' (T : Set J)) = ⊤)
     (hbudget : e+p ≤ (Finset.univ.filter (fun j => mask j ≠ 0)).card+1)
@@ -356,13 +380,7 @@ private theorem one_unfrozen_bad_charts (i : Fin 4) (p e : ℕ)
   let Q := fun j => ((L i j : C.ker) : W)
   obtain ⟨m,O,f,ho,hf⟩ := real_moving_reading_bad_finite_charts W P β mask
     (fourRightAnnihilator W C u R) (u i) b Q D p e hgeneral hbudget herase
-  let decode : (RealRowCoordinates (Fin r → F.range) × RealRowCoordinates (Fin r → V)) →ₗ[ℝ] (Fin r → U) :=
-    LinearMap.pi fun j =>
-      let y := ((LinearMap.proj j).comp H.symm.toLinearMap).comp
-        (LinearMap.fst ℝ (RealRowCoordinates (Fin r → F.range)) (RealRowCoordinates (Fin r → V)))
-      let z := ((LinearMap.proj j).comp N.symm.toLinearMap).comp
-        (LinearMap.snd ℝ (RealRowCoordinates (Fin r → F.range)) (RealRowCoordinates (Fin r → V)))
-      E.symm.toLinearMap.comp (y.prod z)
+  let decode := decodeSplitRows E H N
   let out := (A.toLinearMap.comp decode).toContinuousLinearMap
   refine ⟨m,O,fun k => out ∘ f k,?_,?_⟩
   · intro k
@@ -402,12 +420,8 @@ private theorem one_unfrozen_bad_charts (i : Fin 4) (p e : ℕ)
     obtain ⟨j,t,ht,he⟩ := hf s z (hmix.symm ▸ hb.1) (hq.symm ▸ hb.2)
     refine ⟨j,t,ht,?_⟩
     change out (f j t) = A v
-    refine (congrArg (fun v : RealRowCoordinates (Fin r → F.range) × RealRowCoordinates (Fin r → V) => out v) he).trans ?_
-    apply congrArg A
-    funext l
-    change E.symm (H.symm (H y) l,N.symm (N z) l) = v l
-    rw [H.symm_apply_apply,N.symm_apply_apply]
-    exact E.symm_apply_apply _
+    have pair : out (s, N z) = A v := congrArg A (decodeSplitRows_encode E H N v)
+    exact (congrArg out he).trans pair
 
 private theorem compose_open_image_family
     {Choices Param Plane X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -423,7 +437,7 @@ private theorem compose_open_image_family
     ∃(m:Choices→ℕ) (O:(i:Choices)→Set (Fin (m i)→ℝ))
       (f:(i:Choices)→(Fin (m i)→ℝ)→Y),
       (∀i,IsOpen (O i) ∧ ContDiffOn ℝ ∞ (f i) (O i) ∧ cost (m i)) ∧
-      ∀g t,bad t→rep g t→∃i,coord g∈f i '' O i := by
+      ∀ g t, bad t → rep g t → ∃ i, coord g ∈ f i '' O i := by
   obtain ⟨m,O,f,hO,covered⟩:=cover
   refine ⟨m,fun i=>O i∩f i ⁻¹' domain,fun i=>read ∘ f i,?_,?_⟩
   · intro i
@@ -554,6 +568,29 @@ private theorem actual_reconstructed_rows_bad (C' : W →ₗ[ℝ] E) (g : FourGr
   rw [hQ] at hm hb
   exact ⟨hm,hb⟩
 
+private theorem cover_over_open_window {I X A G T : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] (encode : G → X) (cost : ℕ → Prop)
+    (flag : T → Prop) (graph : G → T → Prop) (compatible : A → G → Prop)
+    (rights dims mixed bad : A → Prop)
+    (cover : ∃ (m : I → ℕ) (O : (i : I) → Set (Fin (m i) → ℝ))
+      (f : (i : I) → (Fin (m i) → ℝ) → X),
+      (∀ i, IsOpen (O i) ∧ ContDiffOn ℝ ∞ (f i) (O i) ∧ cost (m i)) ∧
+      ∀ g t, flag t → graph g t → ∃ i, encode g ∈ f i '' O i)
+    (window : ∃ U : Set X, IsOpen U ∧ 0 ∈ U ∧ ∀ c g, compatible c g →
+      encode g ∈ U → rights c → dims c → mixed c → bad c → ∃ t, flag t ∧ graph g t) :
+    ∃ (U : Set X) (m : I → ℕ) (O : (i : I) → Set (Fin (m i) → ℝ))
+      (f : (i : I) → (Fin (m i) → ℝ) → X),
+      IsOpen U ∧ 0 ∈ U ∧
+      (∀ i, IsOpen (O i) ∧ ContDiffOn ℝ ∞ (f i) (O i) ∧ cost (m i)) ∧
+      ∀ c g, compatible c g → encode g ∈ U → rights c → dims c → mixed c → bad c →
+        ∃ i, encode g ∈ f i '' O i := by
+  obtain ⟨m, O, f, regular, covers⟩ := cover
+  obtain ⟨U, opened, origin, represents⟩ := window
+  refine ⟨U, m, O, f, opened, origin, regular, ?_⟩
+  intro c g hc hg hr hd hs hb
+  obtain ⟨t, ht, eq⟩ := represents c g hc hg hr hd hs hb
+  exact covers g t ht eq
+
 /-- Every nearby actual bad held kernel, of the indicated constant
 corank and with the nominated right spaces, is covered in its own
 Grassmann coordinate. The auxiliary row array, mixed parameters,
@@ -579,17 +616,31 @@ theorem actual_four_cubic_bad_grassmann_charts (p e : ℕ)
         (∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) →
         ∃ k, realRowCoordinates G g ∈ f k '' O k := by
   classical
-  obtain ⟨m,O,f,hO,hcover⟩ := four_full_bad_grassmann_images W C u R L P pick a β mask p e
-    hgeneral hbudget herase
+  let Θ := FullFourKernelParameter W C u R L a
+  let G := FourGrassmannMap W C u R
+  let cost (d : ℕ) := d + (∑ i, finrank ℝ (fourFrozenRows W C u R P pick i)) + 4 =
+    4*(2*r*r) + finrank ℝ Θ
+  let flag (t : Θ) := ∀ i, fourUnfrozenBad W C u R L P pick β mask i (fun j => t.1 (i,j))
+  let graph (g : G) (t : Θ) :=
+    (C.ker.subtype + a.displacement (fun k => (t.1 k : W))
+      ((fourComplementInclusion W C u R).comp t.2)).range = (fourGrassmannLift W C u R g).range
+  refine cover_over_open_window (I := FourRealCubicPivots W C u R P pick β mask)
+    (realRowCoordinates G) cost flag graph
+    (fun (C' : W →ₗ[ℝ] E) g => (fourGrassmannLift W C u R g).range = C'.ker)
+    (fun C' => ∀ i, rightAt W C' (u i) = rightAt W C (u i))
+    (fun C' => ∀ i, finrank ℝ (leftAt W C' (u i)) = r)
+    (fun C' => ∀ i, Function.Surjective (intrinsicTerminalSchur W P C' (u i)))
+    (fun C' => ∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask)
+    (four_full_bad_grassmann_images W C u R L P pick a β mask p e hgeneral hbudget herase) ?_
   obtain ⟨U,hU,h₀,hr⟩ := fourPoint_recover_nearby_grassmann W C u R L a
-  refine ⟨U,m,O,f,hU,h₀,hO,?_⟩
+  refine ⟨U,hU,h₀,?_⟩
   intro C' g he hg hR hdim hschur hbad
   let F (i) := fourGraphLeftEquiv W C u R C' g he i
   have hd (i) : finrank ℝ (fourGrassmannLeft W C u R g i) = finrank ℝ (leftAt W C (u i)) :=
     (F i).finrank_eq.trans ((hdim i).trans (by simpa using (Module.finrank_eq_card_basis (L i)).symm))
   obtain ⟨L',v,hL,heq⟩ := hr g hg hd
   let t : FullFourKernelParameter W C u R L a := (v,g.comp a.read.ker.subtype)
-  exact hcover g t (actual_reconstructed_rows_bad W C u R L P pick β mask C' g he hR hschur hbad L' v hL) heq
+  exact ⟨t,actual_reconstructed_rows_bad W C u R L P pick β mask C' g he hR hschur hbad L' v hL,heq⟩
 
 end ActualGrassmannFailure
 

@@ -47,15 +47,6 @@ private abbrev sheetTangentNormedSpace {F H M : Type*}
 
 attribute [local instance 2200] sheetTangentNorm sheetTangentNormedSpace
 
-private abbrev sheetTangentFiniteDimensional {F H M : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [TopologicalSpace H]
-    (I : ModelWithCorners ℝ F H) [TopologicalSpace M] [ChartedSpace H M] (x : M) :
-    FiniteDimensional ℝ (TangentSpace I x) := by
-  change FiniteDimensional ℝ F
-  infer_instance
-
-attribute [local instance 2200] sheetTangentFiniteDimensional
-
 /-- Rank of the material tangent model directly from the supplied true
 cotangent basis. -/
 theorem sheetModelDimension {n : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -306,21 +297,18 @@ theorem MaterialRankInertia.physicalStressIndices
     {color : Fin (2*(n/2)) → Bool} {count : D → ℕ} {live : ∀ d, Fin (count d) ↪ N}
     {active : D → Finset Site} {name : Site → Finset (Fin (2*(n/2)))}
     (hreal : MaterialRankInertia I g joint basic color count live active name)
-    (x : M) (d : D) (j : S ≃ₗ[ℝ] SymmetricSquare (TangentSpace I x)) (C : S →L[ℝ] F)
-    (b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x)))
+    (x : M) (d : D) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] F)
+    (b : Basis (Fin n) ℝ (StrongDual ℝ V))
     (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (R : PencilStressCoordinates n →ₗ[ℝ] Y)
-    (a : letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
-         InstalledPencilRows j C b B R)
+    (a : InstalledPencilRows (X:=V) j C b B R)
     (q : C.ker) (hq : q ≠ 0)
     (hord : ∀ i, IsMeasuredSquare b B (mvfderiv I (g (live d i)) x))
     (hsingle : ∀ i, ({i} : Finset _) ∉ (active d).image name → IsMeasuredSquare b B (mvfderiv I (g (joint i)) x))
     (hpair : ∀ i k, i ≠ k → color i = color k → ({i,k} : Finset _) ∉ (active d).image name →
       IsMeasuredSquare b B (mvfderiv I (g (joint i)) x + mvfderiv I (g (joint k)) x)) :
-    letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
     n/8 ≤ signedInertiaIndex (physicalStressQuadratic j C q) 1 ∧
     n/8 ≤ signedInertiaIndex (physicalStressQuadratic j C q) (-1) := by
-  letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
   let t := (a.kernelEquiv q).val
   have ht : a.source q.val ≠ 0 := fun hz => hq (Subtype.ext (a.source.injective (hz.trans a.source.map_zero.symm)))
   have hsig := hreal.indices x d _ (pencilStressQuadratic_ne_zero b ht)
@@ -571,20 +559,17 @@ theorem MaterialRankInertia.signedSheetFamilies
     (hn : fixedDimensionThreshold ≤ n) (hdim : finrank ℝ V = n)
     (x : M) (d : D) (ref : M → EuclideanSpace ℝ (Fin (2*n-1)))
     (href : Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin (2*n-1))) ref x))
-    (j : S ≃ₗ[ℝ] SymmetricSquare (TangentSpace I x)) (C : S →L[ℝ] F)
-    (b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x)))
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] F)
+    (b : Basis (Fin n) ℝ (StrongDual ℝ V))
     (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (R : PencilStressCoordinates n →ₗ[ℝ] (normalSpace (I := I) ref x))
-    (a : letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
-         InstalledPencilRows j C b B R) (hC : Function.Surjective C) (q : C.ker) (hq : q ≠ 0)
+    (a : InstalledPencilRows (X:=V) j C b B R) (hC : Function.Surjective C) (q : C.ker) (hq : q ≠ 0)
     (hord : ∀ i, IsMeasuredSquare b B (mvfderiv I (g (live d i)) x))
     (hsingle : ∀ i, ({i} : Finset _) ∉ (active d).image name → IsMeasuredSquare b B (mvfderiv I (g (joint i)) x))
     (hpair : ∀ i k, i ≠ k → color i = color k → ({i,k} : Finset _) ∉ (active d).image name →
       IsMeasuredSquare b B (mvfderiv I (g (joint i)) x + mvfderiv I (g (joint k)) x)) :
-    letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
     ∀ r : ℕ, 1 ≤ r → r ≤ 96 →
       InstalledSignedSheetFamily a q 1 r ∧ InstalledSignedSheetFamily a q (-1) r := by
-  letI : FiniteDimensional ℝ (TangentSpace I x) := sheetTangentFiniteDimensional I x
   have hs := hreal.physicalStressIndices x d j C b B R a q hq hord hsingle hpair
   have hy := pencil_referenceNormal_finrank hn hdim ref x href
   obtain ⟨hB,hR⟩ := a.surjective_iff.mp hC

@@ -322,6 +322,7 @@ theorem exists_terminal_frame_strength_budget (J : ℕ) (p : ShapePrices)
       apply ContinuousLinearMap.ext
       intro v
       apply Submodule.starProjection_eq_self_iff.mpr
+      change L y v ∈ firstJetNormal (fderiv ℝ w.old y)
       rw [← raw.frameImage y hy]
       exact ⟨v,rfl⟩
     have self : D.starProjection.adjoint = D.starProjection :=
@@ -341,11 +342,15 @@ theorem exists_terminal_frame_strength_budget (J : ℕ) (p : ShapePrices)
   have update : w.old+w.μ • u = w.old+w.Z := by
     dsimp only [u]
     rw [smul_smul,mul_inv_cancel₀ raw.valid.μ_pos.ne',one_smul]
+  have project (y : X) :
+      (firstJetNormal (fderiv ℝ (w.old+w.μ • u) y)).starProjection =
+        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection :=
+    congrArg (fun G : X → Y ↦ (firstJetNormal (fderiv ℝ G y)).starProjection) update
   have same : (fun y ↦ (terminalReader w.old u w.μ (fun z ↦ (L z).adjoint) y).adjoint) =
       terminalCarrierFrame w f := by
     funext y
     unfold terminalReader
-    rw [ContinuousLinearMap.adjoint_comp,ContinuousLinearMap.adjoint_adjoint,ContinuousLinearMap.adjoint_adjoint,update] <;> rfl
+    rw [ContinuousLinearMap.adjoint_comp,ContinuousLinearMap.adjoint_adjoint,ContinuousLinearMap.adjoint_adjoint,project y] <;> rfl
   have paid := adjoint_jet hFrame.2.1
   rw [same] at paid
   obtain ⟨sr,st⟩ := mat.held raw.valid.openDomain raw.valid.observed raw.valid.C_ge
@@ -353,7 +358,7 @@ theorem exists_terminal_frame_strength_budget (J : ℕ) (p : ShapePrices)
   intro y hy
   have hor := hReader.2.2 y hy
   change (terminalCarrierReader w f y).comp (firstJetNormal (fderiv ℝ (w.old+w.μ • u) y)).starProjection = _ at hor
-  rwa [update] at hor
+  simpa only [project y] using hor
 
 section Source
 

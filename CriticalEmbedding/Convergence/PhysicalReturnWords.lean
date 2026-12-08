@@ -497,6 +497,9 @@ theorem full_velocity (he : e ∈ maximalAtlas IM ∞ M) (W : QuarticWeight n M)
     (by rw [hr,hi,same]; exact p.position_germ z hz c)
   simpa only [same] using actual
 
+
+#print axioms full_velocity
+
 end PhysicalReturnWordPiece
 
 /-- From actual combined returns on a family of solving charts to the
@@ -769,7 +772,6 @@ theorem quartic_return_preserves_prefix (weights : Fin 4 → QuarticWeight n M)
 end QuarticReturn
 
 #print axioms integerFiniteReturn_formal_character
-#print axioms PhysicalReturnWordPiece.full_velocity
 #print axioms integerReturnRows_zero_on
 #print axioms actual_integer_word_source_support
 #print axioms selectedPhysicalWeight_uses_source

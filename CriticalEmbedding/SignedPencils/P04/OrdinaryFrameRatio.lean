@@ -32,6 +32,13 @@ private theorem solveRealPair_mulVec (M : Matrix (Fin 2) (Fin 2) ℝ) (hM : M.de
     rw [Matrix.det_fin_two]
     ring
 
+private theorem two_matrix_det_continuousAt {D : Type*} [TopologicalSpace D]
+    {F : D → Matrix (Fin 2) (Fin 2) ℝ} {t : D} (hF : ContinuousAt F t) :
+    ContinuousAt (fun x => (F x).det) t := by
+  have h (i j : Fin 2) := continuousAt_pi.mp (continuousAt_pi.mp hF i) j
+  simpa only [Matrix.det_fin_two] using
+    ((h 0 0).mul (h 1 1)).sub ((h 0 1).mul (h 1 0))
+
 /-- Compute rather than assume the transition matrix of two real frames in
 the same true two-plane. All coordinates are continuous at the reference
 mark and its orientation therefore persists near that mark. -/
@@ -78,11 +85,11 @@ theorem exists_real_transition_on_two_planes {E D : Type*}
     apply continuousAt_pi.mpr
     intro k
     fin_cases i
-    · exact (((hnum 1 1).mul (hden 0 k)).sub ((hnum 0 1).mul (hden 1 k))).div hM.matrix_det hd
-    · exact (((hnum 0 0).mul (hden 1 k)).sub ((hnum 1 0).mul (hden 0 k))).div hM.matrix_det hd
-  have horient := hl.matrix_det.eventually (Ioi_mem_nhds (show 0 < (L t₀).det by simp [hL₀]))
+    · exact (((hnum 1 1).mul (hden 0 k)).sub ((hnum 0 1).mul (hden 1 k))).div (two_matrix_det_continuousAt hM) hd
+    · exact (((hnum 0 0).mul (hden 1 k)).sub ((hnum 1 0).mul (hden 0 k))).div (two_matrix_det_continuousAt hM) hd
+  have horient := (two_matrix_det_continuousAt hl).eventually (Ioi_mem_nhds (show 0 < (L t₀).det by simp [hL₀]))
   refine ⟨L,hL₀,hl,?_⟩
-  filter_upwards [horient,hM.matrix_det.eventually_ne hd,hplane] with t ht hMt hK
+  filter_upwards [horient,(two_matrix_det_continuousAt hM).eventually_ne hd,hplane] with t ht hMt hK
   obtain ⟨K,hkdim,hvin,hwin⟩ := hK
   have hVi : Function.Injective (V t) := by
     intro a b h

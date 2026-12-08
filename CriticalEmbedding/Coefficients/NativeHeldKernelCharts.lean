@@ -110,8 +110,16 @@ theorem heldChartSquare_smooth (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ,ℝ) �
     (hf.comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn
   have ha (i : Fin n) : ContDiffOn ℝ ∞ (fun y => a y i) (extChartAt I c).target :=
     (hfun.fderiv_of_isOpen (isOpen_extChartAt_target (I := I) c) (by simp)).clm_apply contDiffOn_const
-  exact contDiffOn_const.smul (ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ =>
-    ((ha i).mul (ha j)).smul contDiffOn_const)
+  let row (i j : Fin n) : Y →L[ℝ] ℝ :=
+    (NativeStress.modelPolarRow (b.coord i).toContinuousLinearMap
+      (b.coord j).toContinuousLinearMap).comp (NativeStress.coordinateEquiv b).symm.toContinuousLinearMap
+  have piece (i j : Fin n) :
+      ContDiffOn ℝ ∞ (fun y => (a y i * a y j) • row i j) (extChartAt I c).target :=
+    ((ha i).mul (ha j)).smul (contDiffOn_const (c := row i j))
+  have total : ContDiffOn ℝ ∞ (fun y => ∑ i, ∑ j, (a y i * a y j) • row i j)
+      (extChartAt I c).target :=
+    ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => piece i j
+  exact (contDiffOn_const (c := (1/2 : ℝ))).smul total
 
 theorem heldChartSquare_original (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ,ℝ) ∞ f) (x : M)
     (hx : x ∈ (extChartAt I c).source) (v : Y) :
@@ -129,7 +137,10 @@ theorem heldChartSquare_original (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ,ℝ)
   simp only [heldChartSquare,ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,
     ContinuousLinearMap.comp_apply,smul_eq_mul]
   change _ = Q (mvfderiv I f x)
-  linarith only [h]
+  calc
+    _ = (1 / 2 : ℝ) * (2 * Q (mvfderiv I f x)) :=
+      congrArg (fun t : ℝ => (1 / 2 : ℝ) * t) h.symm
+    _ = _ := by ring
 
 /-- A real lift of the original integer torus character in its assigned
 bank. Its reduction is the actual public angle. -/
@@ -200,7 +211,8 @@ theorem physicalHeldChart_smooth
     (((hm j).comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn).comp
       contDiff_fst.contDiffOn (fun _ hy => hy.1)
   exact (hdiag.contDiffOn.smul (sq _ (hf j))).add
-    ((contDiffOn_const.mul hamp).smul (ContDiffOn.sum fun l _ => contDiffOn_const.smul (harmon j l)))
+    (((contDiffOn_const (c := δ)).mul hamp).smul (ContDiffOn.sum fun l _ =>
+      (contDiffOn_const (c := C.mulVec (code j) l)).smul (harmon j l)))
 
 section AlgebraicCharts
 
@@ -208,7 +220,7 @@ variable {X V W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
 
-/-- The original row equations admit one smooth family of exact solves
+/-- The original row equations have one smooth family of exact solves
 for arbitrary right-hand sides near a surjective point. The companion
 orthogonal projections give the actual moving kernels on that open set. -/
 theorem local_smooth_kernel_chart (H : X → V →L[ℝ] W) (U : Set X) (hU : IsOpen U)
@@ -373,7 +385,8 @@ theorem nativeIntegerHeldChart_original (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ)
   simp only [nativeIntegerHeldChart,physicalHeldChart,chartHarmonic,stackEuclidean_apply,originalIntegerHeld,
     NativeStress.originalHeld,originalPublicHarmonic,paidPulse,ContinuousLinearMap.pi_apply,
     ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.add_apply,
-    smul_eq_mul,(extChartAt I c).left_inv hx,eF,eP,eS,eA,eAS,pub]
+    smul_eq_mul,(extChartAt I c).left_inv hx,eF,eP,eS,eA,eAS,pub,
+    (show (layout).target = upperSiteLabel by rfl)]
 
 /-- Each paid mark has a smooth kernel projection in a fixed stress
 chart and a smooth right inverse in a full open neighborhood of its
@@ -394,29 +407,36 @@ theorem nativeIntegerHeld_kernel_chart (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) 
   intro y
   let mark : PaidMark n M lo hi := (x,(fun i => (v i : Real.Angle)),s)
   let e := originalStressFrame (I := I) b c x hx
-  have ident (w j) := nativeIntegerHeldChart_original b c D raw z m ρ θ d ds δ C code ε hraw hsol x hx v s w j
+  have ident (w : Y) (j : Fin (D.beforePulse+1)) :
+      Hchart y w j = Hold mark (e w) j :=
+    nativeIntegerHeldChart_original b c D raw z m ρ θ d ds δ C code ε hraw hsol x hx v s w j
+  have hsur : Surjective (Hold mark) := hpaid.1.1
   have onto : Surjective (Hchart y) := by
     intro target
-    obtain ⟨Q,hQ⟩ := hpaid.1.1 (fun i => target i)
+    obtain ⟨Q,hQ⟩ := hsur (fun i => target i)
     refine ⟨e.symm Q,?_⟩
     ext j
     change Hchart y (e.symm Q) j = target j
-    rw [ident]
-    simpa [e] using congrFun hQ j
+    exact (ident (e.symm Q) j).trans
+      ((congrArg (fun u : Old x => Hold mark u j) (e.apply_symm_apply Q)).trans (congrFun hQ j))
   have isKer : (Hchart y).ker.map e.toLinearEquiv.toLinearMap = (Hold mark).ker := by
     ext Q
     constructor
     · rintro ⟨w,hw,rfl⟩
       apply funext
       intro j
-      simpa only [← ident] using congrArg (fun t : EuclideanSpace ℝ (Fin (D.beforePulse+1)) => t j)
-        (show Hchart y w = 0 from hw)
+      change Hold mark (e w) j = 0
+      exact (ident w j).symm.trans
+        (congrArg (fun t : EuclideanSpace ℝ (Fin (D.beforePulse+1)) => t j)
+          (show Hchart y w = 0 from hw))
     · intro hQ
       refine ⟨e.symm Q,?_,e.apply_symm_apply Q⟩
       change Hchart y (e.symm Q) = 0
       ext j
-      rw [ident]
-      simpa [e] using congrFun (show Hold mark Q = 0 from hQ) j
+      change Hchart y (e.symm Q) j = 0
+      exact (ident (e.symm Q) j).trans
+        ((congrArg (fun u : Old x => Hold mark u j) (e.apply_symm_apply Q)).trans
+          (congrFun (show Hold mark Q = 0 from hQ) j))
   obtain ⟨Ω,hΩ,hy,hsub,R,hR,hr,hP,hrange⟩ := local_smooth_kernel_chart Hchart _
     ((isOpen_extChartAt_target (I := I) c).prod isOpen_univ)
     (nativeIntegerHeldChart_smooth b c D raw z m ρ θ d ds δ C code ε hraw hd hsol) y

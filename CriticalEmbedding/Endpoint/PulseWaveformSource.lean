@@ -88,7 +88,9 @@ theorem FinitePulseChart.dividedPosition_eqOn (positive : slope i ≠ 0) :
     field_simp [r.property.ne',positive,μ] <;> ring
   rw [show w.old x + ((r : ℝ)*μ) • Z + ((r : ℝ)*μ^2) • Y - w.old x =
     ((r : ℝ)*μ) • Z + ((r : ℝ)*μ^2) • Y by abel]
-  simp only [smul_add,smul_smul,inv_mul_cancel₀ (mul_ne_zero r.property.ne' positive),one_smul,cancel]
+  have invert : ((r:ℝ)*μ)⁻¹*((r:ℝ)*μ)=1 :=
+    inv_mul_cancel₀ (mul_ne_zero r.property.ne' (show μ≠0 from positive))
+  simp only [smul_add,smul_smul,invert,cancel,one_smul]
 
 end PulseChartPosition
 

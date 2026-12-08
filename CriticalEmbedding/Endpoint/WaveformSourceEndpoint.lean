@@ -104,7 +104,7 @@ theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A
     exact contMDiff_const
   have zeroHeight : Reference.Draft.heightMargins
       (fun x ↦ R (installedPosition Fstar ((s : ℝ) • start.position) μ x)) distance cb db := by
-    simpa only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero,Function.comp_apply] using height
+    simpa only [start,PhysicalIterationState.first,installedPosition,smul_zero,add_zero,Function.comp_def,distance] using height
   have edges (r : ℕ) (p q : State) (op : system.raw r p q) :
       Nonempty (LocalPhysicalPairEdge A (B.block r) g Fstar ((s : ℝ) • p.position) ((s : ℝ) • q.position)
         ((s : ℝ) • p.move q) r c s hs μ p.amplitude (B.block r).velocityPrice (β r)) :=
@@ -296,13 +296,13 @@ theorem waveform_source_preparation_of_installation {A : BufferedScalarAtlas ι 
   let start := PhysicalIterationState.first (n := n) (M := M) h seed.1 seed.2.1
   have supply : ReachableQuarticComponentSupply A c s hs B.block g (F m) σ K fee β cap ρ start := by
     apply reachable_weight_supply_of_correction_source reader K fee
-    intro r p reached standard entry «near» source
+    intro cap' D' record' r p reached standard entry «near» source
     exact component r p reached standard entry «near» source (reference.before_step rows reached entry)
   have entrance := (entered.2 analytic sameStart (fun r ↦ (priceTail r).2)).2.1
   obtain ⟨_,_,_,_,_,projected⟩ := height
   have paidHeight : Reference.Draft.heightMargins (R ∘ F m) (fun x y ↦ (riemannianEDist IM x y).toReal)
       (cb/2) (db/2) := by
-    simpa only [installedPosition,Pi.zero_apply,Pi.smul_apply,smul_zero,Pi.add_apply,add_zero,Function.comp_apply] using projected
+    simpa only [installedPosition,Pi.zero_apply,Pi.smul_apply,smul_zero,Pi.add_apply,add_zero,Function.comp_def] using projected
   have recorded := useSeries ρ hρ within analytic β (fun r ↦ (priceTail r).1) hβ₀ hβ (F m) endSmooth
     c s hs μ hμ hμ1 h seed.1 seed.2.1 entrance paidHeight supply
   obtain ⟨H,W,weights,displacement,witness⟩ := RecordedWeightResult.packetSeries A c s hs B.block g (F m) recorded
@@ -430,7 +430,9 @@ theorem exists_anchored_waveform_source_endpoint (g auxiliary : MetricData) (A :
   refine ⟨stagePrice,min a₀ (1/rFinal),hsPrice,lt_min ha₀ (one_div_pos.mpr hf),?_⟩
   intro a' ha bound hn g' b δgraph f fRef u H Cgraph aGraph η src c s hs graph F P D slope
     start rawHeight prices step split regular debits operations
-  have stageGrade : (B.block 0).grade ≤ (B.block 1).grade+1 := (grow 0).trans (by omega)
+  have stageGrade : (B.block 0).grade ≤ (B.block 1).grade+1 := by
+    have first : (B.block 0).grade ≤ (B.block 1).grade := by simpa only [Nat.zero_add] using grow 0
+    exact first.trans (Nat.le_succ _)
   obtain ⟨steps,height,entered,low,quarters⟩ := perform a' ha (bound.trans (min_le_left _ _)) hn g' b δgraph
     f fRef u H Cgraph aGraph η src stageGrade c s hs graph F P D slope start rawHeight prices step split regular debits operations
   have μsmall : a'*rFinal ≤ 1 := (le_div_iff₀ hf).mp (bound.trans (min_le_right _ _))

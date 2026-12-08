@@ -100,7 +100,8 @@ theorem exists_signed_group_on_election_chart [Countable ι]
   let Q : C.ker →L[ℝ] X →L[ℝ] StrongDual ℝ X :=
     { toLinearMap := q
       cont := by
-        with_unfolding_all exact q.continuous_of_finiteDimensional }
+        with_unfolding_all exact LinearMap.continuous_of_finiteDimensional
+          (𝕜 := ℝ) (E := C.ker) (F' := X →L[ℝ] StrongDual ℝ X) q }
   have hR (q : H) (hq : q ≠ 0) : R ≤ finrank ℝ (Q (q : C.ker)).range := by
     change R ≤ finrank ℝ (continuousFormRows (kernelForm W C (q : C.ker))).range
     rw [continuousFormRows_rank]
@@ -118,7 +119,9 @@ theorem exists_signed_group_on_election_chart [Countable ι]
     exact congrArg Subtype.val (hleft ⟨q,hq⟩ hzero)
   have hsmall : finrank ℝ (earlierRight W C S u) ≤ 1 := by
     by_contra! h
-    obtain ⟨i,hi⟩ := D.coverWeak y hy (by omega)
+    obtain ⟨i,hi⟩ := D.coverWeak y hy (by
+      change 2 ≤ finrank ℝ (earlierRight W C S u)
+      omega)
     exact havoid i hi
   have hweak : 2 ≤ finrank ℝ (S.mkQ.comp (weakReading W C hC u)).range := by
     have hdim := quotientWeakReading_finrank W C hC S u

@@ -68,15 +68,17 @@ def PlacedIntegerMode.of_normalized_reference {F : M → Y} (hF : ContMDiff IM I
     (packet : PlacedIntegerMode ((s : ℝ)⁻¹ • F) e Ω Z K μ w grade value velocity errorFee
       carrier principal transport UR UI) :
     PlacedIntegerMode F e Ω Z K ((s : ℝ)*μ) w grade value velocity errorFee
-      carrier principal transport UR UI := by
-  have nativeSmooth := contMDiff_const_rescale F hF (s : ℝ)⁻¹
-  let restored := PlacedIntegerMode.reference_rescale nativeSmooth packet (s : ℝ)
-  refine ⟨packet.mode,packet.realPlacement,packet.imagPlacement,packet.imagSmooth,
-    packet.realSupport,packet.imagSupport,packet.sampled,packet.transportRegular,
-    packet.transportBound,?_⟩
-  intro z hz v u
-  have metric := restored.metric z hz v u
-  simpa only [physical_reference_restore s F] using metric
+      carrier principal transport UR UI :=
+  ⟨packet.mode,packet.realPlacement,packet.imagPlacement,packet.imagSmooth,
+   packet.realSupport,packet.imagSupport,packet.sampled,packet.transportRegular,
+   packet.transportBound,by
+    intro z hz v u
+    have nativeSmooth := contMDiff_const_rescale F hF (s : ℝ)⁻¹
+    let restored := PlacedIntegerMode.reference_rescale nativeSmooth packet (s : ℝ)
+    have sameMode : restored.mode = packet.mode := rfl
+    have metric := restored.metric z hz v u
+    dsimp only at metric ⊢
+    simpa only [sameMode,physical_reference_restore s F] using metric⟩
 
 /-- The field itself does not change while the physical reference is
 restored. This identity is used when the same field enters a later forcing. -/
