@@ -297,10 +297,58 @@ def OriginalMeasuredPolarHistory (L₀ α₀ axisPrice initialPrice : ℝ) (shap
               (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
               i center (starts i center) shapeOrder (hist i) (fees i) bill
 
+/-- Preserve the numerical bound for the very old error carried into
+the physical shape window and the analytic entrance. -/
+def OriginalTightPolarHistory (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
+    (hist : ι → HistoryPrices) (fees : ι → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u) : Prop :=
+  ∃ seeds : seedBank held u pl,∀ bound>(0:ℝ),∃ base : Scale,(base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
+    RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
+    ∃ (width : Fin bCount → Scale) (p e : Scale),
+      let paid := criticalHistoryColumns D h₇ (col held u pl)
+      let run := realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s) width
+        (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
+      NativePrefixPayment U (recipe held) paid (criticalF u) grade t τ (entry/4) A base width p e ∧
+      ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
+        OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+          (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) ∧
+        OriginalInstalledHeight (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) ∧
+        OriginalInstalledFirstTable (atlas:=atlas) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+            (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+            (blocks.block 1).grade (blocks.block 0).ε entry ∧
+        OriginalMeasuredAnalyticAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+          (analytic:=analytic) (guard:=guard) (hg:=hg) L₀ α₀ ∧
+        OriginalPolarAxisRows (hh:=hh) (fields:=fields) (rooms:=rooms) (names:=names)
+          G held τ t A fee η u pl seeds base width p axisPrice ∧
+        ∃ err : ℝ,PrefixInitialData U (recipe held) paid (criticalF u) G A base upper lower initialPrice err ∧
+          FixedPrefixChartPrices U (recipe held) paid (criticalF u) G t τ (entry/4) A
+            base width p upper lower stages column err ∧ ∃ cap : ℝ,cap≤τ^2*(entry/4)/((bCount:ℝ)+2) ∧
+          (∀ i,PrefixChartReadings (recipe held) paid (criticalF u) (atlas.chart i) (U.patch i) G width p
+            (fun i => A*prefixRatio t i.castSucc) (A*(pulseR t)) (A/(base:ℝ)) upper lower column cap) ∧
+          ∃ starts : ι → Model → Window (Register n) (physicalTerminalLabels (debit held τ t))
+            (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),∀ i center,
+            FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+              (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+              (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
+              i center (starts i center) shapeOrder (hist i) (fees i) bill
+
 /-- Select the original graph inside the preassigned frame ceiling.
 The measured analytic and shape estimates, the weighted weak start
 and the complete local bases belong to a single funded family. -/
-theorem elect_original_measured_polar_history (shapeOrder : ℕ)
+theorem elect_original_tight_polar_history (shapeOrder : ℕ)
     (unitCutoff : ∀ i y,|atlas.cutoff i y|≤1)
     (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
@@ -326,7 +374,7 @@ theorem elect_original_measured_polar_history (shapeOrder : ℕ)
           ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
-            OriginalMeasuredPolarHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+            OriginalTightPolarHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) (analytic:=initial)
               (hα:=hp) (guard:=room) (hg:=positive) (U:=collar) (names:=names) (rooms:=rooms)
               L α axisPrice initialPrice shapeOrder G charge fund upper lower stages
@@ -344,7 +392,7 @@ theorem elect_original_measured_polar_history (shapeOrder : ℕ)
   refine ⟨chosen,priced,mc,mcPos,metric,?_⟩
   intro request req initial hp G
   obtain ⟨collar,charge,hcharge,minimum,hmin,buyHeld⟩ :=
-    elect_original_seed_component_history (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    elect_original_tight_seed_history (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen)
       (analytic:=initial) (hα:=hp) (guard:=room) (hg:=positive) shapeOrder
       refSmooth refImm regular ranged hsf hds hd outer layer firsts hn hz solved prices
@@ -390,7 +438,7 @@ theorem elect_original_measured_polar_history (shapeOrder : ℕ)
   refine ⟨η,hη,u,pl,seeds,?_⟩
   intro bound hb
   obtain ⟨base,boundBase,unitBase,tables,width,p,e,paid,doors,entrance,geometry,firstTable,err,
-    initialRows,fixed,cap,reads,starts,components⟩ :=
+    initialRows,fixed,cap,capBound,reads,starts,components⟩ :=
     atWidth (min bound (min cutMax basisMax)) (lt_min hb (lt_min hcutMax hbasis))
   have innerWidth := boundBase.trans (min_le_right _ _)
   have preCut := innerWidth.trans (min_le_left _ _)
@@ -418,7 +466,7 @@ theorem elect_original_measured_polar_history (shapeOrder : ℕ)
   have post := buyAxes d₁ bank F rfl rfl valid seeds.critical base width p A err stages cap unitBase
     hA.1 pulseA paid.ordinary_nesting paid.pulse_nesting initialRows (fun i => fixed.1 i bCount le_rfl) readSlope
   refine ⟨base,boundBase.trans (min_le_left _ _),unitBase,tables,width,p,e,paid,doors,entrance,
-    geometry,firstTable,?_,?_,err,initialRows,fixed,cap,reads,starts,components⟩
+    geometry,firstTable,?_,?_,err,initialRows,fixed,cap,capBound,reads,starts,components⟩
   · exact original_measured_analytic_at (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
       (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) (analytic:=initial)
@@ -439,5 +487,63 @@ theorem elect_original_measured_polar_history (shapeOrder : ℕ)
     constructor
     · simpa only [prior,postRun,ordinaryRates,pulseRate] using done
     · exact paidCut a
+
+/-- Projection of the tight old-error result to the measured history. -/
+theorem elect_original_measured_polar_history (shapeOrder : ℕ)
+    (unitCutoff : ∀ i y,|atlas.cutoff i y|≤1)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts D z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : SignedSolvedAt D raw z m ρ θ d ds δ C code ε)
+    (prices : GraphDebitPrices D raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    : ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
+      ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
+      ∃ chosen : PhysicalTransferBlocks atlas,QuarticBlockPrices chosen comparison velocity ∧
+      ∃ mc : ℝ,∃ mcPos : 0<mc,WeightMetricAllowance g atlas mc ∧ ∀ request : ℕ → ℝ,∀ req : ∀ j,0<request j,
+        let initial := weightInitialAllowance request mc
+        let hp := weightInitialAllowance_pos req mcPos
+        let G := max (shapeOrder+1) (max 2 (max (chosen.block 0).grade (chosen.block 1).grade))
+        ∃ collar : PrefixChartCollars atlas bCount,
+        ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),∃ minimum≥(1:ℝ),∀ held≥minimum,
+          ∃ axisPrice>(0:ℝ),∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : ι → HistoryPrices,
+          ∃ fees : ι → FundedShapeCaps,∃ bill≥(0:ℝ),
+          ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+            ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+            OriginalMeasuredPolarHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) (analytic:=initial)
+              (hα:=hp) (guard:=room) (hg:=positive) (U:=collar) (names:=names) (rooms:=rooms)
+              L α axisPrice initialPrice shapeOrder G charge fund upper lower stages
+              column bill hist fees held τ t A fee η u pl := by
+  obtain ⟨L,α,r,hL,hα,hr,one,atRoom⟩ := elect_original_tight_polar_history
+    (hh:=hh) (seed:=seed) (q:=q) (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (atlas:=atlas) (names:=names) shapeOrder unitCutoff refSmooth refImm regular ranged
+    hsf hds hd outer layer firsts hn hz solved prices
+  refine ⟨L,α,r,hL,hα,hr,one,?_⟩
+  intro δ hδ small compare velocity
+  obtain ⟨chosen,quartic,metricFee,mpos,metric,atRequest⟩ := atRoom δ hδ small compare velocity
+  refine ⟨chosen,quartic,metricFee,mpos,metric,?_⟩
+  intro requested positive initial hp G
+  obtain ⟨U,rooms,charge,hhit,minimum,hmin,select⟩ := atRequest requested positive
+  refine ⟨U,rooms,charge,hhit,minimum,hmin,?_⟩
+  intro held large
+  obtain ⟨axis,xa,R,hR,B,a,ha,P,hP,col,hc,fund,hf,hist,fees,bill,hb,pick⟩ := select held large
+  refine ⟨axis,xa,R,hR,B,a,ha,P,hP,col,hc,fund,hf,hist,fees,bill,hb,?_⟩
+  intro ratioCap hcap amplitudeCap htop
+  obtain ⟨τ,hτ,tr,t,ht,maximum,hmax,atop,fee,hfee,graph⟩ := pick ratioCap hcap amplitudeCap htop
+  refine ⟨τ,hτ,tr,t,ht,maximum,hmax,atop,fee,hfee,?_⟩
+  intro A hA
+  obtain ⟨η,hη,u,pl,seeds,atBound⟩ := graph A hA
+  refine ⟨η,hη,u,pl,seeds,?_⟩
+  intro bound hbound
+  obtain ⟨base,small,one,table,width,p,e,pay,doors,entrance,height,first,analytic,axisRows,
+    err,start,fixed,cap,_,rest⟩ := atBound bound hbound
+  exact ⟨base,small,one,table,width,p,e,pay,doors,entrance,height,first,analytic,axisRows,
+    err,start,fixed,cap,rest⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

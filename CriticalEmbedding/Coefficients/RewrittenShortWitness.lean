@@ -38,6 +38,16 @@ theorem shortWitness_embedding {C B : Type*} [Fintype C] [Fintype B] {K v' : ℕ
   rw [he]
   exact hs
 
+
+/-- Enumerate the retained vertex type only inside this abstract
+finite-dimensional proof, before inserting its physical realization. -/
+private theorem shortWitness_whole_of_embedded {C B : Type*} [Fintype C] [Fintype B]
+    {a v K : ℕ} (e : Fin v ≃ B) (f : C ↪ B) (P : Matrix (Fin a) B ℝ)
+    (h : ∀ (v₀ : ℕ) (e₀ : Fin v₀ ≃ C),ShortWitness K (fun k j => P k (f (e₀ j)))) :
+    ShortWitness K (fun k j => P k (e j)) := by
+  let e₀ : Fin (Fintype.card C) ≃ C := (Fintype.equivFin C).symm
+  exact shortWitness_embedding e₀ e f P (h _ e₀)
+
 /-- The old graph of the selected branch keeps its actual original
 degrees. Each deleted incidence becomes an independent isolate. -/
 theorem reduced_old_degrees (pos : 0<n) (o : Option (OldLine n)) :
@@ -88,6 +98,41 @@ private theorem evaluate_combination {J : Type*} [Fintype J]
     Matrix.mul_smul,Matrix.smul_mul]
 
 
+private theorem actual_zero_enumeration {A : Type*} {i₁ i₂ : Fintype A} {a q : ℕ}
+    {P Q : Matrix (Fin a) A ℝ} {B D : Fin q → Matrix A A ℝ}
+    (firsts : P=Q) (rows : B=D) (u : Fin q → ℝ) :
+    combination (@actualRows A i₁ a q P B) u=0 ↔
+      combination (@actualRows A i₂ a q Q D) u=0 := by
+  cases Subsingleton.elim i₁ i₂
+  cases firsts
+  cases rows
+  rfl
+
+private theorem supported_kernel_enumeration {A : Type*} {i₁ i₂ : Fintype A} {a : ℕ}
+    {P Q : Matrix (Fin a) A ℝ} {S T : Set A} (firsts : P=Q) (columns : S=T) :
+    (letI : Fintype A := i₁; Module.finrank ℝ (Funded.supportedFirstKernel P S))=
+      (letI : Fintype A := i₂; Module.finrank ℝ (Funded.supportedFirstKernel Q T)) := by
+  cases Subsingleton.elim i₁ i₂
+  cases firsts
+  cases columns
+  rfl
+
+private theorem evaluate_zero_enumeration {A : Type*} {i₁ i₂ : Fintype A} {a : ℕ}
+    {P Q : Matrix (Fin a) A ℝ} {S T : Matrix A A ℝ} (firsts : P=Q) (matrix : S=T) :
+    (letI : Fintype A := i₁; evaluate P S=0) ↔
+      (letI : Fintype A := i₂; evaluate Q T=0) := by
+  cases Subsingleton.elim i₁ i₂
+  cases firsts
+  cases matrix
+  rfl
+
+private theorem square_rank_enumeration {A : Type*} {i₁ i₂ : Fintype A}
+    {S T : Matrix A A ℝ} (matrix : S=T) :
+    (letI : Fintype A := i₁; S.rank)=(letI : Fintype A := i₂; T.rank) := by
+  cases Subsingleton.elim i₁ i₂
+  cases matrix
+  rfl
+
 /-- A fixed linear reader preserves the short-list submersion tests
 when each selected linear read is onto. This proof is independent of
 the material jet formula subsequently supplied as its argument. -/
@@ -106,7 +151,10 @@ private theorem short_regular_of_submersion {A : Type*}
   have slice : DifferentiableAt ℝ (fun t => F (t,z.2)) z.1 :=
     differentiable.comp z.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
   change Surjective (fderiv ℝ (fun t => L (F (t,z.2))) z.1)
-  rw [(L.hasFDerivAt.comp z.1 slice.hasFDerivAt).fderiv]
+  have derivative : fderiv ℝ (fun t => L (F (t,z.2))) z.1=
+      L.comp (fderiv ℝ (fun t => F (t,z.2)) z.1) :=
+    (L.hasFDerivAt.comp z.1 slice.hasFDerivAt).fderiv
+  rw [derivative]
   exact (onto s hs i).comp (sub z.1 z.2 hz.2)
 
 set_option diagnostics true in
@@ -157,35 +205,50 @@ private theorem rewritten_relation_short
   let D := combination B u
   have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hsraw (.inl j))
   have sym : D.IsSymm := squareCombination_isSymm _ u
+  run_tac Lean.logInfo "rewritten_relation_short: symmetric combination"
   have col (i) (hi : i∈columnSet D) : (P₁.submatrix id f).col i=P.col i := by
     have live := funded_columns_live layout en (keptScale c o) (name.trans (fullEquiv o)) u hi
     exact congrArg (fun φ => fun j => intrinsicScalarFirst (I := I) φ x (β j))
       (live_material_potentials pos w layout c ρ θ o en raw i live)
-  have actual := (scalar_square_relation layout c G ρ sf supply θ bank prog hG
-    (fun i => hsraw _) hθ (fun _ _ => hsraw _) hpos name x β u).mp hsum
+  run_tac Lean.logInfo "rewritten_relation_short: live columns"
+  have physical := scalar_square_relation layout c G ρ sf supply θ bank prog hG
+    (fun i => hsraw _) hθ (fun _ _ => hsraw _) hpos name x β u
+  run_tac Lean.logInfo "rewritten_relation_short: original square relation"
+  have actual : combination (actualRows P B) u=0 :=
+    (actual_zero_enumeration rfl rfl u).mp (physical.mp hsum)
   have h0 : evaluate P D=0 := (evaluate_combination P B u).trans actual
-  have hv := (evaluate_on_columns _ _ D sym col).trans h0
+  have hv : evaluate (P₁.submatrix id f) D=0 :=
+    (evaluate_on_columns (P₁.submatrix id f) P D sym col).trans h0
   run_tac Lean.logInfo "rewritten_relation_short: physical relation"
   have hshort : unrelatedCount (ordinarySlots name) u≤3*n := by
     by_contra! h
     exact hlong u h hsum
-  have hrank := tests.1 u hshort hv
-  have hkernel := tests.2 u u hrank hrank
+  have tested := tests.1 u hshort ((evaluate_zero_enumeration rfl rfl).mp hv)
+  have hrank : D.rank≤2 := (square_rank_enumeration rfl).trans_le tested
+  have hkernel : Module.finrank ℝ
+      (Funded.supportedFirstKernel (P₁.submatrix id f) (columnSet D∪columnSet D))≤1 :=
+    (supported_kernel_enumeration rfl rfl).trans_le
+      (tests.2 u u ((square_rank_enumeration rfl).trans_le hrank)
+        ((square_rank_enumeration rfl).trans_le hrank))
   have hz : combination (actualRows (P₁.submatrix id f) B) u=0 :=
     (evaluate_combination (P₁.submatrix id f) B u).symm.trans hv
-  have banks := enabled_reduced pos hn l r hl hr en c hc name o w hw read left right u hrank
-  let e₀ := (Fintype.equivFin (FundingVertex (Kept o) (RetainedPlanePoint n) (I₀ ⊕ Moved (oldIncidence pos) o)
-    (Quints n) (Triples n) (colors n))).symm
+  have banks := enabled_reduced pos hn l r hl hr en c hc name o w hw read left right u
+    ((square_rank_enumeration rfl).trans_le hrank)
   obtain ⟨hL,hA⟩ := reduced_old_degrees pos o
-  have short := funded_short_witness layout en (keptScale c o) (fun j => hc (wholeEdge o j)) (name.trans (fullEquiv o))
-    e₀ (P₁.submatrix id f) hL hA u hne hz hrank (by simpa only [Set.union_self] using hkernel) (by
-      intro a ha
-      have hh := banks a ha
-      change LinearIndependent ℝ (fun j : columnSet D ∩ {i | tag i=some a} =>
-        (frame (fun i => w (.inr (.inr i))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) read).col (f j.val)) at hh
-      rw [hnative] at hh
-      exact hh)
-  exact shortWitness_embedding e₀ e f P₁ short
+  apply shortWitness_whole_of_embedded e f P₁
+  intro v₀ e₀
+  apply funded_short_witness layout en (keptScale c o) (fun j => hc (wholeEdge o j)) (name.trans (fullEquiv o))
+    e₀ (P₁.submatrix id f) hL hA u hne
+    ((actual_zero_enumeration rfl rfl u).mp hz)
+    ((square_rank_enumeration rfl).trans_le hrank)
+    ((supported_kernel_enumeration rfl (Set.union_self (columnSet D))).symm.trans_le hkernel)
+  intro a ha
+  have hh := banks a ha
+  change LinearIndependent ℝ (fun j : columnSet D ∩ {i | tag i=some a} =>
+    (frame (fun i => w (.inr (.inr i))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) read).col (f j.val)) at hh
+  rw [hnative] at hh
+  exact hh
+
 
 set_option diagnostics true in
 set_option maxHeartbeats 800000 in
@@ -231,17 +294,20 @@ theorem short_on_rewritten_loss (pos : 0 < n) (hn : 9 ≤ n)
     physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hθ act center t x hx b e
   have hnative : frame (fun i => w (.inr (.inr i))) (fun i j => w (.inl (i,j)))
       (fun i j => w (.inr (.inl (i,j)))) read=P₁ := by
-    have columns := same
-    rw [realSparseColumns_physicalFrame] at columns
+    have hframe := realSparseColumns_physicalFrame e w read
+    have columns := hframe.symm.trans same
     ext k j
-    simpa only [Matrix.submatrix_apply,Equiv.apply_symm_apply] using congrFun (congrFun columns k) (e.symm j)
+    simpa only [Matrix.submatrix_apply,id_eq,Equiv.apply_symm_apply] using
+      congrFun (congrFun columns k) (e.symm j)
   let α := rawAt atlas coords f₀ b (Function.Embedding.inl : Original n I₀ V U ↪ _) center (t,y)
   have basic (a : Fin 2) (ha : en a) : (Matrix.of fun k (j : V) => α (basicInput n I₀ U a j) k).rank=Fintype.card V := by
     have h := (bankLoss_chart_iff pos atlas coords f₀ hf b center x hx t a).not.mp (hbasic a ha)
     exact le_antisymm (Matrix.rank_le_card_width _) (le_of_not_gt h)
   have left (ha : en 0) : (Matrix.of fun k (j : V) => read (.inl j) k).rank=Fintype.card V := by
-    simpa only [basicInput,if_pos rfl] using basic 0 ha
+    change (Matrix.of fun k (j : V) => α (.inl j) k).rank=Fintype.card V
+    simpa [basicInput] using basic 0 ha
   have right (ha : en 1) : (Matrix.of fun k (j : V) => read (.inr (.inl j)) k).rank=Fintype.card V := by
+    change (Matrix.of fun k (j : V) => α (.inr (.inl j)) k).rank=Fintype.card V
     simpa [basicInput] using basic 1 ha
   have short := rewritten_relation_short pos hn l r hl hr c hc name e w hw ρ sf θ hθ hpos
     raw hsraw x β read prog tests hlong hnative left right u hne hsum
