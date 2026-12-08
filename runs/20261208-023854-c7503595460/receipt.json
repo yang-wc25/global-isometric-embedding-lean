@@ -1,0 +1,289 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T02:39:44Z",
+  "commit_sha": "34dd5f79e17decc465ea5ec608e115e18e17ec4e",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 30,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Stress.ReferenceNormalSphereFamily",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayChartDimensions",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayCompressionPersistence",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayCurrentKernelGraph",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayElection",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayFourierEnergy",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayGlobalFamily",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayH2Graph",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayHeldCoordinates",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayIncidence",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayInitialGraph",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayKernelGraph",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayLeadingRows",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayLocalKernelChart",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayNormalCoordinates",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayPacketColumns",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayPhysicalCompression",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayPhysicalElection",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayPulseCharts",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayRankNeighborhood",
+    "CriticalEmbedding.Stress.ReferenceNormalSpraySubmersion",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayTerminalAcceleration",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayUniformSubmersion",
+    "CriticalEmbedding.Stress.ReferenceNormalSectionApproximation",
+    "CriticalEmbedding.Installation.CoefficientSphereRotation"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Stress.referenceNormalSpray_exists_smooth_normal_section_approximation",
+    "CriticalEmbedding.Stress.referenceNormalSpray_exists_smooth_finite_normal_section_approximation",
+    "CriticalEmbedding.Stress.referenceNormalSpray_exists_smooth_ranked_finite_normal_section_approximation",
+    "CriticalEmbedding.Stress.referenceNormalSection_exists_bare_compression_radius",
+    "CriticalEmbedding.Stress.referenceNormalSpray_exists_smooth_admissible_normal_section_approximation",
+    "CriticalEmbedding.Stress.exists_smooth_unit_normal_of_immersion",
+    "CriticalEmbedding.Stress.unit_sphere_pole_section_values",
+    "CriticalEmbedding.Stress.hasFDerivAt_unit_pole_projection",
+    "CriticalEmbedding.Stress.exists_local_unit_section_homotopy",
+    "CriticalEmbedding.Stress.exists_local_unit_normal_section_homotopy",
+    "CriticalEmbedding.Stress.exists_smooth_spherical_bubble",
+    "CriticalEmbedding.Stress.exists_smooth_spherical_bubble_pole_section",
+    "CriticalEmbedding.Stress.exists_local_stabilized_normal_bubble_sections",
+    "CriticalEmbedding.Stress.hasFDerivAt_stabilized_normal_bubble_section_at_pole",
+    "CriticalEmbedding.Stress.exists_local_stabilized_normal_bubble_sections_with_pole_derivatives",
+    "CriticalEmbedding.Stress.exists_stabilized_bubble_pole_blocks",
+    "CriticalEmbedding.Stress.exists_local_stabilized_normal_bubble_sections_with_pole_blocks",
+    "CriticalEmbedding.Stress.exists_fixed_chart_stabilized_tangent_normal_frame",
+    "CriticalEmbedding.Stress.exists_fixed_chart_stabilized_normal_bubble_with_pole_determinants",
+    "CriticalEmbedding.Stress.stabilized_bubble_positive_pole_block_det",
+    "CriticalEmbedding.Stress.exists_stabilized_bubble_pole_blocks_with_determinants",
+    "CriticalEmbedding.Stress.range_stabilized_normal_derivative_of_isometric_model",
+    "CriticalEmbedding.Stress.exists_local_stabilized_normal_bubble_sections_with_pole_ranges",
+    "CriticalEmbedding.Stress.exists_smooth_spherical_bubble_precomp",
+    "CriticalEmbedding.Stress.exists_smooth_spherical_bubble_precomp_pole_section",
+    "CriticalEmbedding.Stress.exists_local_stabilized_normal_bubble_sections_precomp",
+    "CriticalEmbedding.Stress.exists_fixed_chart_stabilized_normal_bubble_precomp_with_pole_determinants",
+    "CriticalEmbedding.Stress.exists_local_stabilized_normal_bubble_family",
+    "CriticalEmbedding.Stress.exists_fixed_chart_stabilized_normal_bubble_family_with_pole_determinants_in",
+    "CriticalEmbedding.Stress.exists_fixed_chart_stabilized_normal_bubble_family_with_pole_determinants",
+    "CriticalEmbedding.Stress.exists_fixed_chart_even_dim_opposite_bubble_pair_in",
+    "CriticalEmbedding.Stress.exists_fixed_chart_even_dim_opposite_bubble_pair",
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_parameter_hasDerivAt",
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_eq_coefficientSpherePath",
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_hasFDerivAt_parameter",
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_contMDiff_operator",
+    "CriticalEmbedding.Stress.referenceNormalSpray_physical_signedKernel_chart_finranks",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_ball_surjective_heldCompression",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_admissible_kernelGraph_ball",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_hasSurjectiveFDerivAt_currentKernelGraph_readings",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_hasSurjectiveFDerivAt_fixedKernelGraph_readings",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_hasSurjectiveFDerivAt_fixedKernelGraph_readings_inCoordinates",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_avoiding_countable_kernelGraph_incidence",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_geometric_bad_projection_null_and_election",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_allMarks_bad_projection_null_and_election",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_preserves_fourier_install",
+    "CriticalEmbedding.Stress.fourHarmonicAccelerationCoordinates",
+    "CriticalEmbedding.Stress.fourHarmonicAccelerationCoordinates_apply",
+    "CriticalEmbedding.Stress.fourHarmonicAccelerationColumn",
+    "CriticalEmbedding.Stress.fourHarmonicAccelerationVelocity",
+    "CriticalEmbedding.Stress.fourHarmonicAcceleration_readings",
+    "CriticalEmbedding.Stress.trigWave_decoded_fourHarmonicAcceleration",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_decoded_acceleration_readings",
+    "CriticalEmbedding.Stress.trigWave_decoded_fourHarmonicAcceleration_native_fderiv",
+    "CriticalEmbedding.Stress.decodedFourHarmonicAcceleration",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_decoded_acceleration_transport",
+    "CriticalEmbedding.Stress.decodedFourHarmonicAcceleration_weighted_reader_native_fderiv",
+    "CriticalEmbedding.Stress.decodedFourHarmonicAcceleration_weighted_reader_sum_native_fderiv",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_terminalSlice_preservesEnergy",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_spec",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_fderiv_fixes_normal_tangents",
+    "CriticalEmbedding.Stress.exists_referenceHorizontal_and_initialCriticalGraph_with_normal_gap",
+    "CriticalEmbedding.Stress.referenceNormalSpray_exists_smooth_heldKernel_row_coordinates",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_kernelGraph_incidence_projection_null",
+    "CriticalEmbedding.Stress.referenceNormalSpray_kernelGraph_frame_sheet",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_initialCriticalGraph_residual",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_initialCriticalGraph_transport_contMDiff",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_initialCriticalGraph_signedKernel",
+    "CriticalEmbedding.Stress.referenceNormalSpray_initialCriticalGraph_residualProjection",
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_realizes_kernelGraphVelocity",
+    "CriticalEmbedding.Stress.referenceNormalSpray_exists_smooth_leading_held_masked_rows",
+    "CriticalEmbedding.Stress.referenceNormalSpray_exists_contMDiff_leading_held_masked_rows",
+    "CriticalEmbedding.Stress.referenceNormalSprayStressQuadratic",
+    "CriticalEmbedding.Stress.referenceNormalSprayStressQuadratic_spec",
+    "CriticalEmbedding.Stress.referenceNormalSprayStressQuadratic_polarBilin",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_smooth_signedKernel_chart",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_submersive_signedKernel_chart",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_geometric_submersive_signedKernel_chart",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_countable_geometric_submersive_signedKernel_charts",
+    "CriticalEmbedding.Stress.exists_local_referenceNormal_projection_coordinates",
+    "CriticalEmbedding.Stress.exists_local_referenceNormal_isometry_coordinates",
+    "CriticalEmbedding.Stress.mainPacket_mode_of_velocity_atoms",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_weak_velocity_atoms",
+    "CriticalEmbedding.Stress.installedPacket_master_phase_and_columns",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_weak_velocity_atoms_native_fderiv",
+    "CriticalEmbedding.Stress.installedPacket_master_velocity_atoms_native_hasFDerivAt",
+    "CriticalEmbedding.Stress.mainPacket_mode_native_fderiv_of_velocity_atoms",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_physical_compression_ball",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_physical_compression_ball_of_continuous_section",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_natural_stress_physical_ball",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_physical_bad_projection_null_and_election",
+    "CriticalEmbedding.Stress.referenceNormalSpray_exists_finite_open_pulse_mark_charts",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_rank_ball",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_admissible_ball",
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_hasSurjectiveFDerivAt_kernelGraph_readings",
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_hasSurjectiveFDerivAt_doubleReadings",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_installedAcceleration",
+    "CriticalEmbedding.Stress.masterCosine_weighted_reader_native_fderiv",
+    "CriticalEmbedding.Stress.installedAcceleration_master_reader_native_fderiv",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_installedAcceleration_weak_native_fderiv",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_installedAcceleration_native_fderiv",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_packet_tensor_native_fderiv",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_ball_surjective_doubleReadings",
+    "CriticalEmbedding.Installation.PulseRotation.rotation_fourEnergyColumns_coefficientSpherePath",
+    "CriticalEmbedding.Installation.PulseRotation.fourEnergyColumns_coefficientSpherePath_mem_hemisphere",
+    "CriticalEmbedding.Installation.PulseRotation.rotation_referenceNormalSphereSpray"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Stress/ReferenceNormalSphereFamily.lean": {
+      "bytes": 11415,
+      "git_blob_sha": "9e3bd08c7b4c295bb5e699fab4d15cdb7d3e4144"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayChartDimensions.lean": {
+      "bytes": 4809,
+      "git_blob_sha": "f50b85c9184f7c778439a531fa297d88ebbf864c"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayCompressionPersistence.lean": {
+      "bytes": 10427,
+      "git_blob_sha": "be2fccdcb68afab16343c57f8ffa270424474996"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayCurrentKernelGraph.lean": {
+      "bytes": 13729,
+      "git_blob_sha": "496bacb9133d9ac5cfbdb7744db83b86e958c30c"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayElection.lean": {
+      "bytes": 32594,
+      "git_blob_sha": "b102da65eb158685034344eb6bad9cf64b0a9256"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayFourierEnergy.lean": {
+      "bytes": 29015,
+      "git_blob_sha": "68d4c9114f58169193ed68b5f07d574193a90679"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayGlobalFamily.lean": {
+      "bytes": 9421,
+      "git_blob_sha": "3ce140b978337caa9215dad5dcacbb619ebaaa28"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayH2Graph.lean": {
+      "bytes": 9321,
+      "git_blob_sha": "6070849641b0dccb914167c5429de13388b4a301"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayHeldCoordinates.lean": {
+      "bytes": 3335,
+      "git_blob_sha": "ed28be3580c6e55e4fc7b810aebb4eeab82ae137"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayIncidence.lean": {
+      "bytes": 10930,
+      "git_blob_sha": "692def7068ed5762cbe2ff9861ff4a75760331b2"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayInitialGraph.lean": {
+      "bytes": 27288,
+      "git_blob_sha": "7425657728f1ac368f93148f80f6cb7f95a732a8"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayKernelGraph.lean": {
+      "bytes": 6002,
+      "git_blob_sha": "26f67b3b2408d7e4d336a25b525359524f0e7db9"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayLeadingRows.lean": {
+      "bytes": 24056,
+      "git_blob_sha": "9b09594521e41e3047a46621329e6811ab6493b8"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayLocalKernelChart.lean": {
+      "bytes": 28540,
+      "git_blob_sha": "4e6444f0ca1df201326c7542aec36166748ab8f3"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayNormalCoordinates.lean": {
+      "bytes": 7273,
+      "git_blob_sha": "b40c5a690db7f4a53c884b0ede22aa545dc04acc"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayPacketColumns.lean": {
+      "bytes": 20719,
+      "git_blob_sha": "caa37168a3a780034695cf7458a70e837196da56"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayPhysicalCompression.lean": {
+      "bytes": 24981,
+      "git_blob_sha": "696c60a4f9614890caceb518507bb854867a4d37"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayPhysicalElection.lean": {
+      "bytes": 22704,
+      "git_blob_sha": "e31bc1b153e2485890a0240a0ee9aa07736e330b"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayPulseCharts.lean": {
+      "bytes": 5217,
+      "git_blob_sha": "927f590b5c28359b976ce44189406960810fb514"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayRankNeighborhood.lean": {
+      "bytes": 7423,
+      "git_blob_sha": "5bbca560b9db0eaae54e0b4f0f434277dd8f579c"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSpraySubmersion.lean": {
+      "bytes": 11442,
+      "git_blob_sha": "faf386590233288893d19fc401a84a8742a9b37b"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayTerminalAcceleration.lean": {
+      "bytes": 28322,
+      "git_blob_sha": "0f53ac132cb1e87f979fd55c61246b1f16e2360b"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayUniformSubmersion.lean": {
+      "bytes": 11465,
+      "git_blob_sha": "0b63df74984256dada0d199c30ea53ad1fa0e409"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSectionApproximation.lean": {
+      "bytes": 243136,
+      "git_blob_sha": "6d2acdeaf97aeafe407648c3621ec0d13a1d9fef"
+    },
+    "CriticalEmbedding/Installation/CoefficientSphereRotation.lean": {
+      "bytes": 8892,
+      "git_blob_sha": "5096be3a29cdb4629d614e28c72fe7d544949c11"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Stress.ReferenceNormalSphereFamily CriticalEmbedding.Stress.ReferenceNormalSprayChartDimensions CriticalEmbedding.Stress.ReferenceNormalSprayCompressionPersistence CriticalEmbedding.Stress.ReferenceNormalSprayCurrentKernelGraph CriticalEmbedding.Stress.ReferenceNormalSprayElection CriticalEmbedding.Stress.ReferenceNormalSprayFourierEnergy CriticalEmbedding.Stress.ReferenceNormalSprayGlobalFamily CriticalEmbedding.Stress.ReferenceNormalSprayH2Graph CriticalEmbedding.Stress.ReferenceNormalSprayHeldCoordinates CriticalEmbedding.Stress.ReferenceNormalSprayIncidence CriticalEmbedding.Stress.ReferenceNormalSprayInitialGraph CriticalEmbedding.Stress.ReferenceNormalSprayKernelGraph CriticalEmbedding.Stress.ReferenceNormalSprayLeadingRows CriticalEmbedding.Stress.ReferenceNormalSprayLocalKernelChart CriticalEmbedding.Stress.ReferenceNormalSprayNormalCoordinates CriticalEmbedding.Stress.ReferenceNormalSprayPacketColumns CriticalEmbedding.Stress.ReferenceNormalSprayPhysicalCompression CriticalEmbedding.Stress.ReferenceNormalSprayPhysicalElection CriticalEmbedding.Stress.ReferenceNormalSprayPulseCharts CriticalEmbedding.Stress.ReferenceNormalSprayRankNeighborhood CriticalEmbedding.Stress.ReferenceNormalSpraySubmersion CriticalEmbedding.Stress.ReferenceNormalSprayTerminalAcceleration CriticalEmbedding.Stress.ReferenceNormalSprayUniformSubmersion CriticalEmbedding.Stress.ReferenceNormalSectionApproximation CriticalEmbedding.Installation.CoefficientSphereRotation",
+      "exit_code": 0,
+      "duration_sec": 22.94,
+      "output_bytes": 302083
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 10.1,
+      "output_bytes": 265827
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 53.8
+}
