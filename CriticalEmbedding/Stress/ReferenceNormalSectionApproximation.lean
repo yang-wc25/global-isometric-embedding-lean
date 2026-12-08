@@ -5591,7 +5591,7 @@ namespace CriticalEmbedding.Stress
 open Manifold GlobalEmbedding.Paper Filter
 open scoped ContDiff Topology BigOperators
 
-private theorem bubble_fixed_chart_derivative_range {n : ℕ} {M F : Type*}
+theorem fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range {n : ℕ} {M F : Type*}
     [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (g : M → F)
     (hg : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,F) ∞ g) (c : M) (z : PreEu n)
@@ -5744,7 +5744,7 @@ private theorem exists_transverse_bubble_pairs_at_sites {n : ℕ} {M «ι» : Ty
       have hsrc : (fderiv ℝ (s ∘ κy.symm) (κy y)).toLinearMap.range = ν y := by
         have hself : (fderiv ℝ (s ∘ κy.symm) (κy y)).toLinearMap.range =
             (mvfderiv I s y).toLinearMap.range := by
-          have h := bubble_fixed_chart_derivative_range s hs y (κy y) (mem_extChartAt_target y)
+          have h := fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range s hs y (κy y) (mem_extChartAt_target y)
           change (fderiv ℝ (s ∘ κy.symm) (κy y)).toLinearMap.range =
             (mvfderiv I s (κy.symm (κy y))).toLinearMap.range at h
           rwa [hfix] at h
@@ -5771,10 +5771,10 @@ private theorem exists_transverse_bubble_pairs_at_sites {n : ℕ} {M «ι» : Ty
         linarith
       have hqt : q u ∈ (κ u.1).target := (hgeo u.1).2.2.1
         ((Metric.ball_subset_ball hrad).trans Metric.ball_subset_closedBall (hp u).2.1)
-      have hch := bubble_fixed_chart_derivative_range (S b) hS (m u.1) (q u) hqt
+      have hch := fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range (S b) hS (m u.1) (q u) hqt
       have hsame : (κ u.1).symm (q u) = y := (hp u).1.symm.trans hyu
       have hown : DS.toLinearMap.range = (mvfderiv I (S b) y).toLinearMap.range := by
-        have h := bubble_fixed_chart_derivative_range (S b) hS y (κy y) (mem_extChartAt_target y)
+        have h := fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range (S b) hS y (κy y) (mem_extChartAt_target y)
         change DS.toLinearMap.range = (mvfderiv I (S b) (κy.symm (κy y))).toLinearMap.range at h
         rwa [hfix] at h
       have hdisk : (fderiv ℝ (S b ∘ (κ u.1).symm) (q u)).toLinearMap.range =
@@ -7244,7 +7244,7 @@ theorem exists_stabilized_normal_sections_with_original_zero_indices {n : ℕ} {
       H₀.hasFDerivAt.comp (κ y y) hd.hasFDerivAt
     have heq : dS y = H₀.comp (ds y) := hchain.fderiv
     have hsrc : (ds y).toLinearMap.range = ν y := by
-      have h := bubble_fixed_chart_derivative_range s hs y (κ y y) (mem_extChartAt_target y)
+      have h := fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range s hs y (κ y y) (mem_extChartAt_target y)
       change (ds y).toLinearMap.range = (mvfderiv I s ((κ y).symm (κ y y))).toLinearMap.range at h
       rw [hfix] at h
       exact h.trans (htrans y ((hz0 y).mp hy))
@@ -7907,7 +7907,7 @@ theorem exists_fixed_chart_stabilized_residual_zero_index_calibration {n : ℕ} 
   refine ⟨hfd,?_⟩
   intro Fown hFo
   have hrκ : DS.toLinearMap.range = Wd z :=
-    ((bubble_fixed_chart_derivative_range S hS m₀ z (hKt hz)).trans hr).trans (hW z hz)
+    ((fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range S hS m₀ z (hKt hz)).trans hr).trans (hW z hz)
   obtain ⟨Fκ,hFκ⟩ := exists_stabilized_normal_derivative_column_frame
     (di z) (N z) (hNd z hz) DS hrκ
   have hfixed := hcal z hz DS hrκ.le Fκ hFκ
