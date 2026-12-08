@@ -10919,14 +10919,28 @@ def radialAngularField (G : NativeAngularField N eb₀ dRow ξ₀ o₀)
       physical := fun p hp => (native_sample_radial N.stress (N.metric p.1) eb₀ (N.row p.1)
         (dRow p.1) _ _ _ _ (G.physical _ hp.1) (a p) (coeff p) hp.2 (nz p hp)).1 }
 
+/-- Common real and imaginary ground-amplitude change under a positive
+radial dilation. The fourth root comes from the determinant of the
+actual imaginary Hessian in the Gaussian mass. -/
+def radialGroundGain (n:ℕ) (α:ℝ) : ℝ := Real.sqrt (Real.sqrt (α^n))/α
+
+theorem radialGroundGain_pos (n:ℕ) {α:ℝ} (pos:0<α) : 0<radialGroundGain n α :=
+  div_pos (Real.sqrt_pos.mpr (Real.sqrt_pos.mpr (pow_pos pos n))) pos
+
+theorem radialGroundGain_smooth (n:ℕ) : ContDiffOn ℝ ∞ (radialGroundGain n) (Ioi 0) := by
+  exact (((contDiffOn_id.pow n).sqrt (fun x hx=>(pow_pos hx n).ne')).sqrt
+    (fun x hx=>(Real.sqrt_pos.mpr (pow_pos hx n)).ne')).div contDiffOn_id (fun _ hx=>hx.ne')
+
 /-- Joint angular-radial source with the original full covector as its
 pointwise unit mean. The rescaling uses the two actual Gaussian masses,
 so the radial law may be any fixed probability on the admitted interval. -/
-theorem exists_balanced_radial_field (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
+theorem exists_balanced_radial_field_with_ground (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
     ∃ R : NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
         (o₀.1,(o₀.2,0)),
       R.guard = radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p} ∧
       (∀ p, R.hessian p = radialFactor p • G.hessian (radialBasePoint p)) ∧
+      (∀ p,0<radialFactor p → ∀l:Fin 2,R.realGround l p =
+        radialGroundGain n (radialFactor p) • G.realGround l (radialBasePoint p)) ∧
       ∀ p ∈ R.guard, R.unitColumn p = G.unitColumn (radialBasePoint p) ∧
         nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
           (radialFactor p • ξ₀ (radialBasePoint p)) (R.right p) (R.left p) (R.hessian p) =
@@ -10948,17 +10962,19 @@ theorem exists_balanced_radial_field (G : NativeAngularField N eb₀ dRow ξ₀ 
     nativeGaussianMass_pos _ (G.damping_definite _ hp.1)
   have hmass' (p) (hp : p ∈ O) : 0 < m' p :=
     nativeGaussianMass_pos _ (plain.damping_definite _ (op.symm ▸ hp))
-  let c := fun p => Real.sqrt (m p / m' p) / (a p)^2
-  have cpos (p) (hp : p ∈ O) : 0 < c p :=
-    div_pos (Real.sqrt_pos.mpr (div_pos (hmass p hp) (hmass' p hp))) (pow_pos hp.2 2)
-  have reg : ContDiffOn ℝ ∞ c O := by
-    have sm : ContDiffOn ℝ ∞ m O := G.gaussianMass_smooth.comp bs.contDiffOn maps
-    have sm' : ContDiffOn ℝ ∞ m' O := op ▸ plain.gaussianMass_smooth
-    exact ((sm.div sm' (fun p hp => (hmass' p hp).ne')).sqrt
-      (fun p hp => (div_pos (hmass p hp) (hmass' p hp)).ne')).div
-      (asmo.contDiffOn.pow 2) (fun p hp => (pow_pos hp.2 2).ne')
+  let c := fun p => radialGroundGain n (a p)/(a p)
+  have cpos (p) (hp:p∈O) : 0<c p := div_pos (radialGroundGain_pos n hp.2) hp.2
+  have reg : ContDiffOn ℝ ∞ c O :=
+    ((radialGroundGain_smooth n).comp asmo.contDiffOn (fun p hp=>hp.2)).div
+      asmo.contDiffOn (fun p hp=>hp.2.ne')
   let R := radialAngularField N G c reg (fun p hp => (cpos p hp).ne')
-  refine ⟨R,rfl,fun _ => rfl,?_⟩
+  refine ⟨R,rfl,fun _ => rfl,?_,?_⟩
+  · intro p pos l
+    change N.groundVector p.1 (a p • ξ₀ (base p)) (c p • G.right (base p) l)=_
+    have gain : a p*c p=radialGroundGain n (a p) := by dsimp only [c]; field_simp [pos.ne']
+    rw [←gain]
+    simp [NativeAngularField.realGround,NormalMeanChart.groundVector,NormalMeanChart.primaryVector,
+      metricRowCoefficient,mixedStressCovector,ContinuousLinearMap.smul_comp,smul_smul,mul_comm]
   intro p hp
   have hpO : p ∈ O := hp
   have ht := hpO.2
@@ -10979,11 +10995,26 @@ theorem exists_balanced_radial_field (G : NativeAngularField N eb₀ dRow ξ₀ 
       abs_of_pos (mul_pos ht hc)]
     ring
   have balance : m' p * ((a p)^2 * c p)^2 = m p := by
-    have sq := Real.sq_sqrt (div_pos (hmass p hpO) (hmass' p hpO)).le
-    change m' p * ((a p)^2 * (Real.sqrt (m p / m' p) / (a p)^2))^2 = m p
-    rw [show (a p)^2 * (Real.sqrt (m p / m' p) / (a p)^2) = Real.sqrt (m p / m' p) by
-      field_simp [(pow_pos ht 2).ne'],sq]
-    field_simp [(hmass' p hpO).ne']
+    let H₀:=G.hessian (base p)
+    have mass := nativeHessian_standard_mass H₀ (G.physical _ hpO.1).2.2.1
+      (G.physical _ hpO.1).2.2.2.2.1
+    have mass' := nativeHessian_standard_mass (plain.hessian p) (plain.physical p hp).2.2.1
+      (plain.physical p hp).2.2.2.2.1
+    change m p = _ at mass
+    change m' p = _ at mass'
+    have matrix : realDampingMatrix (plain.hessian p) = a p • realDampingMatrix H₀ := by
+      ext i j
+      change ((a p) • H₀ i j).im=a p*(H₀ i j).im
+      simp [Complex.real_smul]
+    have scaled : m' p * Real.sqrt ((a p)^n)=m p := by
+      rw [mass,mass',matrix,Matrix.det_smul,Fintype.card_fin,Real.sqrt_mul (pow_nonneg ht.le n)]
+      have hdet := (realDampingMatrix_pos H₀ (G.physical _ hpO.1).2.2.1
+        (G.physical _ hpO.1).2.2.2.2.1).det_pos
+      field_simp [(Real.sqrt_pos.mpr (pow_pos ht n)).ne',(Real.sqrt_pos.mpr hdet).ne']
+    have gain : (a p)^2*c p=Real.sqrt (Real.sqrt ((a p)^n)) := by
+      dsimp [c,radialGroundGain]
+      field_simp [ht.ne']
+    rw [gain,Real.sq_sqrt (Real.sqrt_nonneg _),scaled]
   constructor
   · change (m' p*(1/2:ℝ)*N.groundEnergy p.1 (a p • orig) (c p • b 0) (c p • b 1)) •
         mixedStressCovector N.stress (a p • orig) (a p • orig) =
@@ -10993,6 +11024,21 @@ theorem exists_balanced_radial_field (G : NativeAngularField N eb₀ dRow ξ₀ 
     ring
   · exact (native_sample_radial N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
       _ _ _ _ (G.physical _ hpO.1) (a p) (c p) ht hc.ne').2
+
+/-- Forget only the explicit formula for the two ground polarizations. -/
+theorem exists_balanced_radial_field (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
+    ∃ R : NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
+        (o₀.1,(o₀.2,0)),
+      R.guard = radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p} ∧
+      (∀ p, R.hessian p = radialFactor p • G.hessian (radialBasePoint p)) ∧
+      ∀ p ∈ R.guard, R.unitColumn p = G.unitColumn (radialBasePoint p) ∧
+        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
+          (radialFactor p • ξ₀ (radialBasePoint p)) (R.right p) (R.left p) (R.hessian p) =
+        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
+          (ξ₀ (radialBasePoint p)) (G.right (radialBasePoint p))
+          (G.left (radialBasePoint p)) (G.hessian (radialBasePoint p)) := by
+  obtain ⟨R,guard,hessian,_,law⟩:=exists_balanced_radial_field_with_ground N G
+  exact ⟨R,guard,hessian,law⟩
 
 end RadialField
 
@@ -11021,6 +11067,33 @@ def MaterialHaarField.gaussianParameters {eb : Basis (Fin n) ℝ Model} {k:ℕ}
     (markHessianForm (shader.angular.hessian p) coord Complex.reCLM,
       (shader.angular.realGround 0 p,shader.angular.realGround 1 p))))
 
+
+abbrev RadialGaussianTuple (m:ℕ) :=
+  StrongDual ℝ (CriticalEmbedding.E m) ×
+    (ChartForm (CriticalEmbedding.E m) × (ChartForm (CriticalEmbedding.E m) ×
+      (CriticalEmbedding.E (criticalDim m) × CriticalEmbedding.E (criticalDim m))))
+
+def radialGaussianParameters (n:ℕ) (α:ℝ) (v:RadialGaussianTuple n) : RadialGaussianTuple n :=
+  (α • v.1,(α • v.2.1,(α • v.2.2.1,
+    (radialGroundGain n α • v.2.2.2.1,radialGroundGain n α • v.2.2.2.2))))
+
+theorem radialGaussianParameters_smooth (n:ℕ) :
+    ContDiffOn ℝ ∞ (fun p:ℝ×RadialGaussianTuple n=>radialGaussianParameters n p.1 p.2)
+      ((Ioi 0)×ˢuniv) := by
+  have smooth := (radialGroundGain_smooth n).comp contDiff_fst.contDiffOn (fun _ h=>h.1)
+  exact (contDiffOn_fst.smul (contDiff_fst.comp contDiff_snd).contDiffOn).prodMk
+    ((contDiffOn_fst.smul (contDiff_fst.comp (contDiff_snd.comp contDiff_snd)).contDiffOn).prodMk
+      ((contDiffOn_fst.smul (contDiff_fst.comp (contDiff_snd.comp (contDiff_snd.comp contDiff_snd))).contDiffOn).prodMk
+        ((smooth.smul (contDiff_fst.comp (contDiff_snd.comp (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)))).contDiffOn).prodMk
+          (smooth.smul (contDiff_snd.comp (contDiff_snd.comp (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)))).contDiffOn))))
+
+private theorem radialHessianForm_smul (α:ℝ) (H:Matrix (Fin n) (Fin n) ℂ)
+    (part:ℂ→L[ℝ]ℝ) :
+    markHessianForm (α • H) (EuclideanSpace.equiv (Fin n) ℝ) part =
+      α • markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part := by
+  ext u v
+  simp [markHessianForm,materialPhaseBilinear,Matrix.smul_apply,map_smul,Finset.mul_sum,
+    smul_eq_mul,mul_left_comm,mul_assoc,mul_comm]
 
 /-- Reserve the last ordinary free coordinate for an independent radial
 draw. The rectangular pivot coordinates stay in the original sheet. -/
@@ -11104,12 +11177,17 @@ theorem nativeRadialLaw_angular {k : ℕ} (μ : Measure (NativeMarkSource 96 k))
 /-- Elect the joint sheet before the spatial Gaussian plans are selected.
 Its column descends pointwise to the old angular mark, while its phase
 runs over an actual interval of length `r` on every directional fiber. -/
-theorem MaterialHaarField.radial {eb : Basis (Fin n) ℝ Model} {k : ℕ}
+theorem MaterialHaarField.radial_parameters {eb : Basis (Fin n) ℝ Model} {k : ℕ}
     {K : Set (NativeMarkSource 96 k)} {O : Set Model} {r : ℝ} (hr : 0<r)
     {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {mark : Model→K→MeanAngularMark n}
     (shader : MaterialHaarField N eb k K O r mark) :
     ∃ mark' : Model→nativeRadialBody K→MeanAngularMark n,
       ∃ shader' : MaterialHaarField N eb (k+1) (nativeRadialBody K) O r mark',
+        (∀z:Model,∀shift:NativeMarkSource 96 (k+1),
+          let read:=nativeRadialSourceSplit k shift
+          let α:=1+r/2+read.2
+          0<α → shader'.gaussianParameters z shift =
+            radialGaussianParameters n α (shader.gaussianParameters z read.1)) ∧
         ∀z∈O,∀t:nativeRadialBody K,
           let key := nativeRadialAngularKey K t
           let old := (z,shader.offset z+r • key.val)
@@ -11128,7 +11206,7 @@ theorem MaterialHaarField.radial {eb : Basis (Fin n) ℝ Model} {k : ℕ}
   let L := nativeRadialSourceSplit k
   let point := fun p : Model × NativeMarkSource 96 (k+1) => (p.1,L p.2)
   have sPoint : ContDiff ℝ ∞ point := contDiff_fst.prodMk (L.contDiff.comp contDiff_snd)
-  obtain ⟨R,guard,hessian,column⟩ := exists_balanced_radial_field N shader.angular
+  obtain ⟨R,guard,hessian,ground,column⟩ := exists_balanced_radial_field_with_ground N shader.angular
   let anchor := (shader.anchor.1,L.symm (shader.anchor.2,0))
   let frequency := fun p => radialFactor (point p) • shader.frequency (radialBasePoint (point p))
   have atAnchor : point anchor = (shader.anchor.1,(shader.anchor.2,0)) := by simp [point,anchor]
@@ -11167,7 +11245,22 @@ theorem MaterialHaarField.radial {eb : Basis (Fin n) ℝ Model} {k : ℕ}
     { anchor := anchor,frequency := frequency,angular := field,offset := off
       offsetSmooth := L.symm.contDiff.comp_contDiffOn (shader.offsetSmooth.prodMk contDiffOn_const)
       inside := inside,realizes := fun _ _ _ => rfl }
-  refine ⟨mark',shader',?_⟩
+  refine ⟨mark',shader',?_,?_⟩
+  · intro z shift read α pos
+    let p := (z,off z+shift)
+    have old : radialBasePoint (point p)=(z,shader.offset z+read.1) := by
+      simp [p,radialBasePoint,point,off,read,L]
+    have radial : radialFactor (point p)=α := by
+      dsimp only [radialFactor,point,p,off,α,read]
+      rw [map_add,L.apply_symm_apply]
+      simp; ring
+    have hess := hessian (point p)
+    have gvec (l:Fin 2) := ground (point p) (radial.symm ▸ pos) l
+    change (frequency p,(markHessianForm (R.hessian (point p)) _ Complex.imCLM,
+      (markHessianForm (R.hessian (point p)) _ Complex.reCLM,
+      (R.realGround 0 (point p),R.realGround 1 (point p)))))=_
+    simp only [frequency,hess,gvec,radial,old,radialHessianForm_smul]
+    rfl
   intro z hz t
   have hit := column (point (eval z t)) (inside z hz t)
   refine ⟨?_,?_,?_,?_⟩
@@ -11182,6 +11275,31 @@ theorem MaterialHaarField.radial {eb : Basis (Fin n) ℝ Model} {k : ℕ}
     change R.unitColumn (point (eval z t))=shader.angular.unitColumn (val z t)
     rw [hit.1,base]
   · simpa only [base] using hit.2
+
+/-- The same elected radial shader, retaining just the physical source,
+its mass-balanced column, spectrum and Hessian. -/
+theorem MaterialHaarField.radial {eb : Basis (Fin n) ℝ Model} {k : ℕ}
+    {K : Set (NativeMarkSource 96 k)} {O : Set Model} {r : ℝ} (hr : 0<r)
+    {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {mark : Model→K→MeanAngularMark n}
+    (shader : MaterialHaarField N eb k K O r mark) :
+    ∃ mark' : Model→nativeRadialBody K→MeanAngularMark n,
+      ∃ shader' : MaterialHaarField N eb (k+1) (nativeRadialBody K) O r mark',
+        ∀z∈O,∀t:nativeRadialBody K,
+          let key := nativeRadialAngularKey K t
+          let old := (z,shader.offset z+r • key.val)
+          let node := (z,shader'.offset z+r • t.val)
+          let α := 1+r*((nativeRadialSourceSplit k t.val).2+1/2)
+          shader'.frequency node=α • shader.frequency old ∧
+          shader'.angular.hessian node=α • shader.angular.hessian old ∧
+          N.primaryIntegrand z (mark' z t)=N.primaryIntegrand z (mark z key) ∧
+          nativePhysicalRatio N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+            (shader'.frequency node) (shader'.angular.right node) (shader'.angular.left node)
+            (shader'.angular.hessian node) =
+          nativePhysicalRatio N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+            (shader.frequency old) (shader.angular.right old) (shader.angular.left old)
+            (shader.angular.hessian old) := by
+  obtain ⟨mark',shader',_,read⟩:=shader.radial_parameters hr
+  exact ⟨mark',shader',read⟩
 
 /-- One selected normal box yields the same Haar law and full physical
 column throughout its material ball. A sign bound for a stress changes
@@ -11673,16 +11791,42 @@ def MaterialHaarRoom.PhysicalMeanPrice {m₀:ℕ} (slots:Fin m₀≃Fin P.count)
         (family.labels z j).1 (family.labels z j).2
       if keepFloor then 1≤coefficient else 0<coefficient) ∧ price≤price*site.δ^(-1:ℝ)
 
+/-- The spectral ratio evaluated from the actual shader on its
+own sheet of the physical Haar menu. -/
+def MaterialHaarRoom.fieldRatio (j:Fin P.count) (z:Model) (t:body (P.sheet j) (P.arity j)) : ℝ :=
+  let field:=P.original j
+  let atMark:=(z,field.offset z+P.samplingRadius • t.val)
+  nativePhysicalRatio N.stress (N.metric z) P.basis (N.row z) (fderiv ℝ N.row z)
+    (field.frequency atMark) (field.angular.right atMark) (field.angular.left atMark)
+    (field.angular.hessian atMark)
+
+/-- The normalized first-election coordinates for a radial room. All
+frequencies, both real Hessian forms, and both actual ground vectors
+are recovered jointly on every positive-radius coordinate, before
+choosing a position or taking its derivatives. -/
+def MaterialHaarRoom.RadialGaussianReadings
+    {y':Model} {N':NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ}
+    (P':MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N' y')
+    (labels:Fin P.count≃Fin P'.count) : Prop :=
+  ∀j:Fin P.count,∃change:NativeMarkSource 96 (P.arity j+1)≃ₗᵢ[ℝ]NativeMarkSource 96 (P'.arity (labels j)),
+    (∀θ:nativeRadialBodies body (P'.sheet (labels j)) (P'.arity (labels j)),
+      change.symm θ.val∈nativeRadialBody (body (P.sheet j) (P.arity j))) ∧
+    ∀z:Model,∀shift:NativeMarkSource 96 (P'.arity (labels j)),
+      let plane:=nativeRadialSourceSplit (P.arity j) (change.symm shift)
+      let α:=1+P.samplingRadius/2+plane.2
+      0<α→(P'.original (labels j)).gaussianParameters z shift=
+        radialGaussianParameters n α ((P.original j).gaussianParameters z plane.1)
+
 /-- The radial variable is added at the menu election, before choosing a
 plan, energy certificate or spatial family. The same material domain,
 coordinate graph, label list and full projected columns therefore feed
 the original spatial-family constructor. Each new actual frequency has
 its own affine radial coordinate in that constructor's sheet. -/
-theorem MaterialHaarRoom.radial_purchase
+theorem MaterialHaarRoom.radial_purchase_with_parameters
     (haar : ∀ h k,(μ h k).IsAddHaarMeasure) (compact : ∀h k,IsCompact (body h k)) :
     ∃ P' : MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N y,
       ∃ labels : Fin P.count ≃ Fin P'.count,
-        P'.window=P.window ∧ P'.samplingRadius=P.samplingRadius ∧ P'.basis=P.basis ∧
+        P.RadialGaussianReadings P' labels ∧ P'.window=P.window ∧ P'.samplingRadius=P.samplingRadius ∧ P'.basis=P.basis ∧
         P'.coordinates=P.coordinates ∧ P'.graph=P.graph ∧
         (∀ j,P'.arity (labels j)=P.arity j+1 ∧ P'.sheet (labels j)=P.sheet j) ∧
         (∀ z∈P.window,∀ j,
@@ -11717,7 +11861,7 @@ theorem MaterialHaarRoom.radial_purchase
   let K := fun j : Fin P.count => body (P.sheet j) (P.arity j)
   let μ₀ := fun j : Fin P.count => μ (P.sheet j) (P.arity j)
   let law := fun j : Fin P.count => compactMaterialHaar (nativeRadialBody (K j)) (nativeRadialLaw (μ₀ j))
-  choose marks shaders reading using fun j : Fin P.count => (P.original j).radial P.radius_pos
+  choose marks shaders parameters reading using fun j : Fin P.count => (P.original j).radial_parameters P.radius_pos
   have proj (j : Fin P.count) : (law j).map (nativeRadialAngularKey (K j))=P.sheetLaw j :=
     nativeRadialLaw_angular (μ₀ j) (K j) (compact _ _)
   have int (z : Model) (hz : z∈P.window) (j : Fin P.count) :
@@ -11754,7 +11898,9 @@ theorem MaterialHaarRoom.radial_purchase
     funext a
     apply Prod.ext _ rfl
     exact funext (fun j => column z hz (slots j))
-  refine ⟨P',Equiv.refl _,rfl,rfl,rfl,rfl,rfl,fun _ => ⟨rfl,rfl⟩,?_,fun _ slots => rawEq slots,?_,?_⟩
+  refine ⟨P',Equiv.refl _,?_,rfl,rfl,rfl,rfl,rfl,fun _ => ⟨rfl,rfl⟩,?_,fun _ slots => rawEq slots,?_,?_⟩
+  · intro j
+    exact ⟨LinearIsometryEquiv.refl ℝ _,fun θ=>θ.property,parameters j⟩
   · intro z hz j
     refine ⟨column z hz j,?_⟩
     change nativeMeanGraphRead N P.graph P.coordinates z (N.primaryColumn z (law j) (marks j z))=_
@@ -11779,6 +11925,45 @@ theorem MaterialHaarRoom.radial_purchase
       exact (congrArg (fun u => u.2.2.2) rec).symm.trans (reads.guard z a)
   · intro j
     exact ⟨MeasurableEquiv.refl _,MeasurePreserving.id _,reading j⟩
+
+/-- Forget the extension of the uncut Gaussian formulas off the measured
+angular support while retaining the same chosen room and law. -/
+theorem MaterialHaarRoom.radial_purchase
+    (haar : ∀ h k,(μ h k).IsAddHaarMeasure) (compact : ∀h k,IsCompact (body h k)) :
+    ∃ P' : MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N y,
+      ∃ labels : Fin P.count ≃ Fin P'.count,
+        P'.window=P.window ∧ P'.samplingRadius=P.samplingRadius ∧ P'.basis=P.basis ∧
+        P'.coordinates=P.coordinates ∧ P'.graph=P.graph ∧
+        (∀ j,P'.arity (labels j)=P.arity j+1 ∧ P'.sheet (labels j)=P.sheet j) ∧
+        (∀ z∈P.window,∀ j,
+          N.primaryColumn z (P'.sheetLaw (labels j)) (P'.mark (labels j) z)=
+            N.primaryColumn z (P.sheetLaw j) (P.mark j z) ∧ P'.vector z (labels j)=P.vector z j) ∧
+        (∀ m₀ (slots : Fin m₀ ≃ Fin P.count),EqOn (P'.templateRaw (slots.trans labels)) (P.templateRaw slots) P.window) ∧
+        (∀ m₀ (slots : Fin m₀ ≃ Fin P.count) (I₀ : Type*) [Fintype I₀]
+            (site : MixedPhysicalSite (ℕ⊕ℕ) I₀ n M) (idx : I₀) J v scalar price keep,
+          P.PhysicalMeanPrice slots site idx J v scalar price keep →
+          P'.PhysicalMeanPrice (slots.trans labels) site idx J v scalar price keep) ∧
+        ∀ j,
+          let old := P.original j
+          let fresh := P'.original (labels j)
+          ∃ read : nativeRadialBody (body (P.sheet j) (P.arity j)) ≃ᵐ
+                    nativeRadialBodies body (P'.sheet (labels j)) (P'.arity (labels j)),
+            MeasurePreserving read
+              (compactMaterialHaar (nativeRadialBody (body (P.sheet j) (P.arity j)))
+                (nativeRadialLaw (μ (P.sheet j) (P.arity j)))) (P'.sheetLaw (labels j)) ∧
+            ∀ z∈P.window,∀ t,let key := nativeRadialAngularKey _ t
+              let p := (z,old.offset z+P.samplingRadius • key.val)
+              let q := (z,fresh.offset z+P'.samplingRadius • (read t).val)
+              let α := 1+P.samplingRadius*((nativeRadialSourceSplit _ t.val).2+1/2)
+              fresh.frequency q=α • old.frequency p ∧
+              fresh.angular.hessian q=α • old.angular.hessian p ∧
+              N.primaryIntegrand z (P'.mark (labels j) z (read t))=N.primaryIntegrand z (P.mark j z key) ∧
+              nativePhysicalRatio N.stress (N.metric z) P'.basis (N.row z) (fderiv ℝ N.row z)
+                (fresh.frequency q) (fresh.angular.right q) (fresh.angular.left q) (fresh.angular.hessian q) =
+              nativePhysicalRatio N.stress (N.metric z) P.basis (N.row z) (fderiv ℝ N.row z)
+                (old.frequency p) (old.angular.right p) (old.angular.left p) (old.angular.hessian p) := by
+  obtain ⟨P',labels,_,fields⟩:=P.radial_purchase_with_parameters haar compact
+  exact ⟨P',labels,fields⟩
 
 theorem MaterialHaarRoom.templateRaw_columns {m:ℕ} (slots:Fin m≃Fin P.count)
     (z:Model) (hz:z∈P.window) (a j:Fin m) :
@@ -12292,6 +12477,94 @@ def MaterialHaarRoom.PolynomialGaussianBounds (radius λ value:ℝ) : Prop :=
     let mark:=P.sheetPolynomial j 1 (z,(P.original j).offset z+scale • θ.val) d
     (∀ u:Model,λ*‖u‖^2≤mark.damping u u) ∧
       ‖(mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff 0,mark.imagCoeff 0))))‖≤value
+
+/-- A single bound applies to the Gaussian tuple at every actual
+positive label radius through the original book radius. -/
+theorem radialGaussianParameters_norm_le {r α value:ℝ} (rpos:0≤r)
+    (scale:α∈Icc 1 (1+r)) (v:RadialGaussianTuple n) (upper:‖v‖≤value) :
+    ‖radialGaussianParameters n α v‖≤((1+r)+(1+r)^n)*value := by
+  let a:=1+r
+  have ha : 1≤a := by dsimp [a]; linarith
+  have hα : 0<α := zero_lt_one.trans_le scale.1
+  have one : 1≤α^n := one_le_pow₀ scale.1 n
+  have sqrtOne : 1≤Real.sqrt (α^n) := by simpa using Real.sqrt_le_sqrt one
+  have sqle {c:ℝ} (hc:1≤c) : Real.sqrt c≤c := by
+    have sq:=Real.sq_sqrt (zero_le_one.trans hc)
+    have root:=Real.sqrt_nonneg c
+    nlinarith only [sq,root,hc,sq_nonneg (Real.sqrt c-1)]
+  have valueNonneg := (norm_nonneg v).trans upper
+  have maxGround : radialGroundGain n α≤a^n := by
+    unfold radialGroundGain
+    apply (div_le_iff₀ hα).mpr
+    calc
+      _ ≤ α^n := (sqle sqrtOne).trans (sqle one)
+      _ ≤ a^n := pow_le_pow_left₀ hα.le scale.2 _
+      _ ≤ a^n*α := le_mul_of_one_le_right (pow_nonneg (zero_le_one.trans ha) _) scale.1
+  have gain : ‖radialGroundGain n α‖≤a+a^n := by
+    rw [Real.norm_eq_abs,abs_of_pos (radialGroundGain_pos n hα)]
+    exact maxGround.trans (le_add_of_nonneg_left (zero_le_one.trans ha))
+  have unit : ‖α‖≤a+a^n := by
+    rw [Real.norm_eq_abs,abs_of_pos hα]
+    exact scale.2.trans (le_add_of_nonneg_right (pow_nonneg (zero_le_one.trans ha) _))
+  have first : ‖v.1‖≤value := (le_max_left _ _).trans upper
+  have rest : ‖v.2‖≤value := (le_max_right _ _).trans upper
+  have second : ‖v.2.1‖≤value := (le_max_left _ _).trans rest
+  have tail : ‖v.2.2‖≤value := (le_max_right _ _).trans rest
+  have third : ‖v.2.2.1‖≤value := (le_max_left _ _).trans tail
+  have ground : ‖v.2.2.2‖≤value := (le_max_right _ _).trans tail
+  have upper₁ {s b:ℝ} (xs:s≤a+a^n) (ys:b≤value) (pos:0≤b) :=
+    mul_le_mul xs ys pos (add_nonneg (zero_le_one.trans ha) (pow_nonneg (zero_le_one.trans ha) _))
+  simp only [radialGaussianParameters,Prod.norm_def,norm_smul,max_le_iff]
+  exact ⟨upper₁ unit first (norm_nonneg _),upper₁ unit second (norm_nonneg _),
+    upper₁ unit third (norm_nonneg _),upper₁ gain ((le_max_left _ _).trans ground) (norm_nonneg _),
+    upper₁ gain ((le_max_right _ _).trans ground) (norm_nonneg _)⟩
+
+/-- The selected radial Gaussian room retains the old positive damping
+at every sampled offset. The zeroth parameter bound is paid before any
+later amplitude or grade is specified. -/
+theorem MaterialHaarRoom.RadialGaussianReadings.polynomial_bounds
+    {y':Model} {N':NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ}
+    {P':MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N' y'}
+    {labels:Fin P.count≃Fin P'.count} (same:P.RadialGaussianReadings P' labels)
+    (window:P'.window=P.window) {radius damp value:ℝ} (cap:0<P.samplingRadius)
+    (below:P.samplingRadius≤radius) (dpos:0≤damp)
+    (paid:P.PolynomialGaussianBounds P.samplingRadius damp value) :
+    P'.PolynomialGaussianBounds P.samplingRadius damp (((1+radius)+(1+radius)^n)*value) := by
+  intro z hz label s hs θ d
+  let j:=labels.symm label
+  obtain ⟨l,rfl⟩:=labels.surjective label
+  obtain ⟨change,bodyMap,formula⟩:=same l
+  let read:=nativeRadialSourceSplit (P.arity l) (change.symm θ.val)
+  let old:(body (P.sheet l) (P.arity l)):=⟨read.1,(bodyMap θ).1⟩
+  let α:=1+P.samplingRadius/2+s*read.2
+  have rad : -(1/2:ℝ)≤read.2 ∧ read.2≤1/2 := (bodyMap θ).2
+  have lo:=mul_le_mul_of_nonneg_left rad.1 hs.1
+  have hi:=mul_le_mul_of_nonneg_left rad.2 hs.1
+  have range:α∈Icc 1 (1+radius) := by
+    refine ⟨?_,?_⟩ <;> dsimp only [α] <;> linarith [hs.2]
+  have positive:0<α:=zero_lt_one.trans_le range.1
+  let tuple := (P.original l).gaussianParameters z (s • old.val)
+  have eq : (P'.original (labels l)).gaussianParameters z (s • θ.val)=
+      radialGaussianParameters n α tuple := by
+    have gate : 0<1+P.samplingRadius/2+
+        (nativeRadialSourceSplit (P.arity l) (change.symm (s • θ.val))).2 := by
+      simpa [α,read,map_smul,smul_eq_mul] using positive
+    simpa only [map_smul,Prod.smul_fst,Prod.smul_snd,smul_eq_mul] using formula z (s • θ.val) gate
+  have oldPaid:=paid z (window ▸ hz) l s hs old d
+  have tupleEq:=P.sheetPolynomial_parameters l z (s • old.val) d
+  have paid₀ : ‖tuple‖≤value := tupleEq ▸ oldPaid.2
+  have freshEq:=(P'.sheetPolynomial_parameters (labels l) z (s • θ.val) d).trans eq
+  constructor
+  · intro u
+    have damping:=congrArg (fun v:RadialGaussianTuple n=>v.2.1 u u) freshEq
+    rw [damping]
+    have oldDamp:=congrArg (fun v:RadialGaussianTuple n=>v.2.1 u u) tupleEq
+    have hpaid:=oldPaid.1 u
+    rw [oldDamp] at hpaid
+    change damp*‖u‖^2≤α*(tuple.2.1 u u)
+    exact hpaid.trans (le_mul_of_one_le_left (le_trans (mul_nonneg dpos (sq_nonneg _)) hpaid) range.1)
+  · rw [freshEq]
+    exact radialGaussianParameters_norm_le (cap.le.trans below) range tuple paid₀
 
 /-- All material parameters and the observation move together.
 The first compact buffer extends the offset. The second is chosen in the
@@ -12953,6 +13226,51 @@ theorem OriginalTerminalTemplates.quadratic_sublevel_inventory
     ((min_le_left δ 1).trans (below u (Finset.mem_univ u))) (min_le_right δ 1)
   dsimp [m]
   omega
+
+/-- All pairs of the original finite directional charts share a single
+positive determinant coefficient floor. An empty index set requires no
+choice of a particular sheet. Each first sheet keeps its kernel basis
+as the second chart varies. -/
+theorem OriginalTerminalTemplates.registered_hessian_inventory
+    (windows:∀i side room,(book.template i side room).QuadraticWindows) :
+    let Idx:=Σ i:«ι»,Σ side:Bool,Σ room:book.rooms i side,(book.template i side room).centers
+    let templ:=fun u:Idx=>book.template u.1 u.2.1 u.2.2.1
+    ∃β:Idx→Basis (Fin n) ℝ (StrongDual ℝ Model),
+      ∃rows:(u:Idx)→Basis (Fin n) ℝ ((templ u).nominatedShape u.2.2.2).ker,
+        ∃κ>0,∀u v:Idx,(templ u).RegisteredHessianPrice u.2.2.2 (β u) (rows u)
+          ((templ v).source v.2.2.2.val).chart κ := by
+  classical
+  intro Idx templ
+  have buy (u:Idx) := (templ u).registered_hessian_prices (windows _ _ _) u.2.2.2
+  choose β rows price using buy
+  have pair (uv:Idx×Idx) := price uv.1 ((templ uv.2).source uv.2.2.2.2.val).chart
+  choose fee positive paid using pair
+  obtain ⟨κ,hκ,sub⟩:=positive_floor_on_finset fee positive Finset.univ
+  exact ⟨β,rows,κ,hκ,fun u v=>(paid (u,v)).weaken (sub (u,v) (Finset.mem_univ _))⟩
+
+/-- Fix the original row and covector bases once, before taking the
+bounds on the changes of material chart. Only the actual inverse norm
+of the second covector change enters the common floor. -/
+theorem OriginalTerminalTemplates.registered_hessian_transport_inventory
+    (windows:∀i side room,(book.template i side room).QuadraticWindows) :
+    let Idx:=Σ i:«ι»,Σ side:Bool,Σ room:book.rooms i side,(book.template i side room).centers
+    let templ:=fun u:Idx=>book.template u.1 u.2.1 u.2.2.1
+    ∃β:Idx→Basis (Fin n) ℝ (StrongDual ℝ Model),
+      ∃rows:(u:Idx)→Basis (Fin n) ℝ ((templ u).nominatedShape u.2.2.2).ker,
+        ∀A:ℝ,0≤A→∃κ>0,∀u v:Idx,∀L:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model,
+          ‖L.symm.toContinuousLinearMap‖≤A →
+          (templ u).RegisteredHessianPrice u.2.2.2 (β u) (rows u)
+            (((templ v).source v.2.2.2.val).chart.trans L) κ := by
+  classical
+  intro Idx templ
+  have buy (u:Idx) := (templ u).registered_hessian_prices_transport (windows _ _ _) u.2.2.2
+  choose β rows price using buy
+  refine ⟨β,rows,?_⟩
+  intro A nonneg
+  have pair (uv:Idx×Idx) := price uv.1 ((templ uv.2).source uv.2.2.2.2.val).chart A nonneg
+  choose fee positive paid using pair
+  obtain ⟨κ,hκ,sub⟩:=positive_floor_on_finset fee positive Finset.univ
+  exact ⟨κ,hκ,fun u v L hL=>(paid (u,v) L hL).weaken (sub (u,v) (Finset.mem_univ _))⟩
 
 /-- This price concerns derivatives in all joint parameters. It holds for
 every allowed late stem even when several stems have the same early index. -/
