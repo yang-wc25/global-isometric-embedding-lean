@@ -8827,3 +8827,97 @@ theorem joined_one_real_specialOrthogonalGroup
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Filter
+open scoped Topology
+
+/-- Glue a prescribed residual coordinate field to the original section. The
+replacement removes precisely the old zeros in the closed set. -/
+theorem exists_continuous_stabilized_residual_section_of_coordinate_replacement
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (PreEu n) M]
+    (i : M → PreEu (2*n)) (N S : M → PreStab (2*n))
+    {U K : Set M} (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
+    (J : M → PreEu n →L[ℝ] PreStab (2*n)) (Q : M → PreStab (2*n) →L[ℝ] PreEu n)
+    (q : M → PreEu n) :
+    let X := PreEu n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let W := fun m ↦ (normalSpace (I := I) i m).comap
+      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N m)ᗮ
+    Continuous S → (∀ m, S m ∈ W m) → ContinuousOn J U →
+    (∀ m ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W m, (∀ h, J m h = (e h : G)) ∧
+      ∀ w : W m, Q m (w : G) = e.symm w) →
+    ContinuousOn q U → Set.EqOn q (fun m ↦ Q m (S m)) (U \ K) →
+    (∀ m ∈ K, q m ≠ 0) → ∃ T : M → G, Continuous T ∧ (∀ m, T m ∈ W m) ∧
+      (∀ m ∈ U, T m = J m (q m) ∧ Q m (T m) = q m) ∧ Set.EqOn T S Kᶜ ∧
+      (∀ m ∉ K, T =ᶠ[𝓝 m] S) ∧ ∀ m, T m = 0 ↔ S m = 0 ∧ m ∉ K := by
+  classical
+  intro X G I W hS hSW hJ hIso hq hmatch hnz
+  have hc (m : M) (hm : m ∈ U) :
+      (∀ v, J m v ∈ W m ∧ Q m (J m v) = v) ∧ J m (Q m (S m)) = S m := by
+    obtain ⟨e,heJ,heQ⟩ := hIso m hm
+    constructor
+    · intro v
+      rw [heJ v]
+      exact ⟨(e v).property,(heQ (e v)).trans (e.symm_apply_apply v)⟩
+    · let w : W m := ⟨S m,hSW m⟩
+      change J m (Q m (w : G)) = (w : G)
+      rw [heQ w,heJ,e.apply_symm_apply]
+  have overlap (m : M) (hu : m ∈ U) (hk : m ∉ K) : J m (q m) = S m := by
+    rw [hmatch ⟨hu,hk⟩]
+    exact (hc m hu).2
+  let pieces (b : Bool) : Set M := if b then Kᶜ else U
+  let inside : C(pieces false,G) :=
+    ⟨fun m ↦ J m.1 (q m.1), (hJ.clm_apply hq).domRestrict⟩
+  let outside : C(pieces true,G) := ⟨fun m ↦ S m.1,hS.comp continuous_subtype_val⟩
+  let patch : (b : Bool) → C(pieces b,G) :=
+    Bool.rec (motive := fun b ↦ C(pieces b,G)) inside outside
+  have agree : ∀ a b (m : M) (ha : m ∈ pieces a) (hb : m ∈ pieces b),
+      patch a ⟨m,ha⟩ = patch b ⟨m,hb⟩ := by
+    intro a b
+    cases a <;> cases b <;> intro m ha hb
+    · rfl
+    · exact overlap m ha hb
+    · exact (overlap m hb ha).symm
+    · rfl
+  have cover (m : M) : ∃ b, pieces b ∈ 𝓝 m := by
+    by_cases hm : m ∈ U
+    · exact ⟨false,hU.mem_nhds hm⟩
+    · exact ⟨true,hK.isOpen_compl.mem_nhds (show m ∉ K from fun hk ↦ hm (hKU hk))⟩
+  let T := ContinuousMap.liftCover pieces patch agree cover
+  have hTon (m : M) (hm : m ∈ U) : T m = J m (q m) :=
+    ContinuousMap.liftCover_coe (S := pieces) (φ := patch) (hφ := agree) (hS := cover)
+      (i := false) ⟨m,hm⟩
+  have hToff (m : M) (hm : m ∉ K) : T m = S m :=
+    ContinuousMap.liftCover_coe (S := pieces) (φ := patch) (hφ := agree) (hS := cover)
+      (i := true) ⟨m,hm⟩
+  have hread (m : M) (hm : m ∈ U) : Q m (T m) = q m := by
+    rw [hTon m hm]
+    exact ((hc m hm).1 (q m)).2
+  refine ⟨T,T.continuous,?_,fun m hm ↦ ⟨hTon m hm,hread m hm⟩,?_,?_,?_⟩
+  · intro m
+    by_cases hm : m ∈ U
+    · rw [hTon m hm]
+      exact ((hc m hm).1 (q m)).1
+    · rw [hToff m (fun hk ↦ hm (hKU hk))]
+      exact hSW m
+  · intro m hm
+    exact hToff m hm
+  · intro m hm
+    filter_upwards [hK.isOpen_compl.mem_nhds hm] with y hy
+    exact hToff y hy
+  · intro m
+    by_cases hm : m ∈ K
+    · have hne : T m ≠ 0 := by
+        intro ht
+        apply hnz m hm
+        rw [← hread m (hKU hm),ht,map_zero]
+      exact ⟨fun ht ↦ (hne ht).elim,fun hs ↦ (hs.2 hm).elim⟩
+    · rw [hToff m hm]
+      exact ⟨fun hs ↦ ⟨hs,hm⟩,fun hs ↦ hs.1⟩
+
+end CriticalEmbedding.Stress
+end
