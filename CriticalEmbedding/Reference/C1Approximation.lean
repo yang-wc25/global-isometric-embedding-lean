@@ -357,7 +357,8 @@ theorem exists_normalized_reference_contraction {n : ℕ} {M : Type*}
   have htshort : 1 - t ≤ σ^2 := by nlinarith [mul_nonneg htpos.le (sub_nonneg.mpr ht1)]
   obtain ⟨w, hw, hwpos, hwder⟩ := exists_smooth_metric_c1_approximation g f hf.1 hη
   let P : M → V := fun x ↦ t • w x
-  have hP : ContMDiff I 𝓘(ℝ, V) ∞ P := (contMDiff_const (c := t)).smul hw
+  have htmap : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M ↦ t) := contMDiff_const
+  have hP : ContMDiff I 𝓘(ℝ, V) ∞ P := htmap.smul hw
   have hscale (x : M) (v : TangentSpace I x) :
       mvfderiv I P x v = t • mvfderiv I w x v :=
     congrArg (fun L : TangentSpace I x →L[ℝ] V ↦ L v) (mvfderiv_const_scale w t hw x)
