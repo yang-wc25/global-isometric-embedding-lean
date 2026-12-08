@@ -35,32 +35,36 @@ local notation "IM" => 𝓘(ℝ, X)
 local notation "IY" => 𝓘(ℝ, Y)
 local notation "Cov" => StrongDual ℝ S
 
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+variable {F : M → EuclideanSpace ℝ (Fin (criticalDim n))}
+  {e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} {σ : ℝ}
 variable {Ω : Type*} [MeasurableSpace Ω]
 
 /-- Read the input global symmetric tensor in the material stress
 coordinates. Both directions are pulled forward by this actual chart,
 and symmetry permits descent to the same symmetric-square quotient
 used by the shape row. -/
-def NormalMeanChart.readGlobalMeanTensor (D : NormalMeanChart S k F e σ)
+def NormalMeanChart.readGlobalMeanTensor (D : NormalMeanChart (n := n) S k F e σ)
     (T : SymmetricTensorSection (I := IM) (M := M)) (z : X) : Cov :=
   let β := (T.val (e.symm z)).compl₁₂ (inverseChartTangent e z).toLinearMap (inverseChartTangent e z).toLinearMap
   let hβ : ∀ u v, β u v = β v u := fun u v ↦
     (T.property (e.symm z)).eq (inverseChartTangent e z u) (inverseChartTangent e z v)
   ((symmetricBilinearDescend β hβ).comp D.stress.toLinearMap).toContinuousLinearMap
 
-theorem NormalMeanChart.readGlobalMeanTensor_slot (D : NormalMeanChart S k F e σ)
+theorem NormalMeanChart.readGlobalMeanTensor_slot (D : NormalMeanChart (n := n) S k F e σ)
     (T : SymmetricTensorSection (I := IM) (M := M)) (z u v : X) :
     D.readGlobalMeanTensor T z (D.stress.symm (symmetricSquareProduct X u v)) =
       quarticPacketComponent e u v T.val z := by
-  unfold NormalMeanChart.readGlobalMeanTensor
-  change symmetricBilinearDescend _ _ (D.stress (D.stress.symm (symmetricSquareProduct X u v))) = _
+  let β := (T.val (e.symm z)).compl₁₂ (inverseChartTangent e z).toLinearMap
+    (inverseChartTangent e z).toLinearMap
+  have hβ (p q : E n) : β p q = β q p :=
+    (T.property (e.symm z)).eq (inverseChartTangent e z p) (inverseChartTangent e z q)
+  change symmetricBilinearDescend β hβ (D.stress (D.stress.symm (symmetricSquareProduct (E n) u v))) = _
   rw [D.stress.apply_symm_apply, symmetricBilinearDescend_product] <;> rfl
 
 /-- Test a full physical covector against the actual shape kernel, after
 raising its index with the chosen stress metric. The codomain is the
 kernel itself, before choosing any coordinates on it. -/
-def NormalMeanChart.projectMean (D : NormalMeanChart S k F e σ) (z : X) (hz : z ∈ D.domain) :
+def NormalMeanChart.projectMean (D : NormalMeanChart (n := n) S k F e σ) (z : X) (hz : z ∈ D.domain) :
     Cov →ₗ[ℝ] (D.row z).ker :=
   ((metricKernelProjection (D.metric z) (D.row z)).toLinearMap.comp
     (D.metric z).symm.toContinuousLinearMap.toLinearMap).codRestrict (D.row z).ker
@@ -70,7 +74,7 @@ def NormalMeanChart.projectMean (D : NormalMeanChart S k F e σ) (z : X) (hz : z
 /-- Projecting a difference to zero is exactly the missing covector
 annihilation needed by the row solver. This direction only uses
 orthogonality in the chosen stress metric. -/
-theorem NormalMeanChart.annihilates_of_projectMean_zero (D : NormalMeanChart S k F e σ)
+theorem NormalMeanChart.annihilates_of_projectMean_zero (D : NormalMeanChart (n := n) S k F e σ)
     (z : X) (hz : z ∈ D.domain) (H : Cov) (zero : D.projectMean z hz H = 0)
     (q : S) (hq : q ∈ (D.row z).ker) : H q = 0 := by
   have p := congrArg (fun t : (D.row z).ker ↦ (t : S)) zero
@@ -88,18 +92,18 @@ structure MeanAngularMark (n : ℕ) where
 
 /-- The physical leading amplitude is the original normal frame applied
 to the metric-row coefficient of the same symmetric mixed covector. -/
-def NormalMeanChart.primaryVector (D : NormalMeanChart S k F e σ) (z : X)
+def NormalMeanChart.primaryVector (D : NormalMeanChart (n := n) S k F e σ) (z : X)
     (m : MeanAngularMark n) : Y :=
   D.frame z ((InnerProductSpace.toDual ℝ (E k)).symm
     (metricRowCoefficient (D.metric z) (D.row z) (mixedStressCovector D.stress m.direction m.polarization)))
 
-def NormalMeanChart.primaryIntegrand (D : NormalMeanChart S k F e σ) (z : X) (m : MeanAngularMark n) : Cov :=
+def NormalMeanChart.primaryIntegrand (D : NormalMeanChart (n := n) S k F e σ) (z : X) (m : MeanAngularMark n) : Cov :=
   (m.mass * (1/2 : ℝ) * ‖D.primaryVector z m‖^2) • mixedStressCovector D.stress m.direction m.direction
 
 /-- The leading rank-one tensor is evaluated in two independent chart
 directions. In particular its scalar factor is the squared norm after
 the actual frame, including the strength of that frame. -/
-theorem NormalMeanChart.primaryIntegrand_slot (D : NormalMeanChart S k F e σ) (z : X)
+theorem NormalMeanChart.primaryIntegrand_slot (D : NormalMeanChart (n := n) S k F e σ) (z : X)
     (m : MeanAngularMark n) (u v : X) :
     D.primaryIntegrand z m (D.stress.symm (symmetricSquareProduct X u v)) =
       m.mass * (1/2 : ℝ) * ‖D.primaryVector z m‖^2 * (m.direction u * m.direction v) := by
@@ -113,11 +117,11 @@ theorem NormalMeanChart.primaryIntegrand_slot (D : NormalMeanChart S k F e σ) (
   change _ * mixedStressCovector D.stress m.direction m.direction _ = _
   rw [mixed]
 
-def NormalMeanChart.primaryColumn (D : NormalMeanChart S k F e σ) (z : X)
+def NormalMeanChart.primaryColumn (D : NormalMeanChart (n := n) S k F e σ) (z : X)
     (law : Measure Ω) (mark : Ω → MeanAngularMark n) : Cov :=
   ∫ θ, D.primaryIntegrand z (mark θ) ∂law
 
-theorem NormalMeanChart.primaryColumn_slot (D : NormalMeanChart S k F e σ) (z : X)
+theorem NormalMeanChart.primaryColumn_slot (D : NormalMeanChart (n := n) S k F e σ) (z : X)
     (law : Measure Ω) (mark : Ω → MeanAngularMark n)
     (hi : Integrable (fun θ ↦ D.primaryIntegrand z (mark θ)) law) (u v : X) :
     D.primaryColumn z law mark (D.stress.symm (symmetricSquareProduct X u v)) =
@@ -129,7 +133,7 @@ theorem NormalMeanChart.primaryColumn_slot (D : NormalMeanChart S k F e σ) (z :
 /-- A finite selected menu at an observation. Its coordinates refer to
 the true kernel of this chart's actual shape row. Integrability is
 required for each actual leading tensor of the selected angular law. -/
-structure PhysicalMeanMenu (D : NormalMeanChart S k F e σ) (z : X) (hz : z ∈ D.domain)
+structure PhysicalMeanMenu (D : NormalMeanChart (n := n) S k F e σ) (z : X) (hz : z ∈ D.domain)
     (Ω : Type*) [MeasurableSpace Ω] where
   count : ℕ
   count_pos : 0 < count
@@ -141,7 +145,7 @@ structure PhysicalMeanMenu (D : NormalMeanChart S k F e σ) (z : X) (hz : z ∈ 
 
 namespace PhysicalMeanMenu
 
-variable {D : NormalMeanChart S k F e σ} {z : X} {hz : z ∈ D.domain}
+variable {D : NormalMeanChart (n := n) S k F e σ} {z : X} {hz : z ∈ D.domain}
 variable (P : PhysicalMeanMenu D z hz Ω)
 
 /-- Full, unprojected averaged column in the observation fiber. -/
@@ -171,12 +175,12 @@ def gramCoefficient (y : E P.dim) (j : Fin P.count) : ℝ :=
 
 theorem gramCoefficient_moment (sign : P.Signed) (y : E P.dim) :
     ∑ j, P.gramCoefficient y j • P.vector j = y := by
-  have gram (u : E P.dim) :
-      matrixExponentialHessian P.vector 0 u = ∑ j, inner ℝ (P.vector j) u • P.vector j := by
-    simp [matrixExponentialHessian, ContinuousLinearMap.sum_apply, InnerProductSpace.rankOne_apply]
-  rw [show (∑ j, P.gramCoefficient y j • P.vector j) =
-    matrixExponentialHessian P.vector 0 ((matrixExponentialHessian P.vector 0).inverse y) from (gram _).symm]
-  exact (matrixExponentialHessian_isInvertible P.vector sign 0).self_apply_inverse y
+  let H := matrixExponentialHessian P.vector (0 : E P.dim)
+  have gram (u : E P.dim) : H u = ∑ j, inner ℝ (P.vector j) u • P.vector j := by
+    simp [H, matrixExponentialHessian, ContinuousLinearMap.sum_apply, InnerProductSpace.rankOne_apply]
+  calc
+    ∑ j, P.gramCoefficient y j • P.vector j = H (H.inverse y) := (gram (H.inverse y)).symm
+    _ = y := (matrixExponentialHessian_isInvertible P.vector sign 0).self_apply_inverse y
 
 /-- On the leading grade the broad positive kernel is added to the
 signed solve. Higher grades use only the mask-weighted right inverse. -/
@@ -198,8 +202,8 @@ theorem fullMean_slot (t : Fin P.count → ℝ) (u v : X) :
   rw [fullMean, ContinuousLinearMap.sum_apply]
   apply Finset.sum_congr rfl
   intro j _
-  change t j * D.primaryColumn z (P.law j) (P.mark j) _ = _
-  rw [D.primaryColumn_slot z _ _ (P.integrable j)]
+  exact congrArg (fun a : ℝ ↦ t j * a)
+    (D.primaryColumn_slot z (P.law j) (P.mark j) (P.integrable j) u v)
 
 theorem project_fullMean (t : Fin P.count → ℝ) :
     P.coordinates (D.projectMean z hz (P.fullMean t)) = ∑ j, t j • P.vector j := by
@@ -229,18 +233,18 @@ theorem positive_mean_weights_smooth_on {d l : ℕ} [Nonempty (Fin l)]
 comparison row and the same target tensor. The list only contains
 active broad patches, so their coordinates are never requested outside
 their domains. -/
-structure PhysicalMeanCover (D : NormalMeanChart S k F e σ) (z : X) (hz : z ∈ D.domain)
+structure «PhysicalMeanCover» (D : NormalMeanChart (n := n) S k F e σ) (z : X) (hz : z ∈ D.domain)
     (Ω : Type*) [MeasurableSpace Ω] where
   count : ℕ
   menu : Fin count → PhysicalMeanMenu D z hz Ω
   signed : ∀ i, (menu i).Signed
   mask : Fin count → ℝ
-  guard : Fin count → ℝ
+  «guard» : Fin count → ℝ
   partition : ∑ i, mask i ^ 2 = 1
 
 namespace PhysicalMeanCover
 
-variable {D : NormalMeanChart S k F e σ} {z : X} {hz : z ∈ D.domain}
+variable {D : NormalMeanChart (n := n) S k F e σ} {z : X} {hz : z ∈ D.domain}
 variable (A : PhysicalMeanCover D z hz Ω)
 
 abbrev Intensities := (i : Fin A.count) → Fin (A.menu i).count → ℝ
@@ -285,12 +289,12 @@ end PhysicalMeanCover
 
 section GlobalCoefficients
 
+variable {D : NormalMeanChart (n := n) S k F e σ}
+variable (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω)
+
 /-- The intensity field may have different active menus at different
 points. A higher mean reads the whole field, and may consequently
 differentiate or integrate coefficients coming from a different patch. -/
-variable {D : NormalMeanChart S k F e σ}
-variable (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω)
-
 abbrev MeanIntensityField := (z : D.domain) → (A z).Intensities
 
 /-- The global coefficient on the observation domain, signed in every
@@ -362,7 +366,7 @@ theorem meanGradeDifference_kills_kernel (a : ℕ) (z : D.domain) (q : S) (hq : 
 coefficient of the mean. Consequently the paper's positive half
 coefficient gives exactly minus the difference in divided strain. -/
 theorem meanGradeDifference_coefficient (a : ℕ) (z : D.domain) (q : S) :
-    let w := meanGradeDifference A T C higher a z
+    let w := meanGradeDifference A T C higher a z;
     -2 * (((1/2 : ℝ) • metricRowCoefficient (D.metric z.1) (D.row z.1) w) (D.row z.1 q)) =
       -w q := by
   intro w
@@ -392,14 +396,14 @@ coordinates. The transport of tensors into the observation reading
 takes place after the center derivatives. The angular law may depend
 on the center. -/
 structure PrimaryTaylorSource (Θ Ω : Type*) [MeasurableSpace Ω]
-    (S X : Type*) [NormedAddCommGroup S] [NormedSpace ℝ S]
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [MeasurableSpace X] where
-  native : X
-  intensity : Θ → X → ℝ
-  jacobian : X → ℝ
-  measure : Measure X
-  angularLaw : X → Measure Ω
-  kernel : ℕ → X → X → Ω → StrongDual ℝ S
+    (S «X» : Type*) [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup «X»] [NormedSpace ℝ «X»] [MeasurableSpace «X»] where
+  native : «X»
+  intensity : Θ → «X» → ℝ
+  jacobian : «X» → ℝ
+  measure : Measure «X»
+  angularLaw : «X» → Measure Ω
+  kernel : ℕ → «X» → «X» → Ω → StrongDual ℝ S
   observe : StrongDual ℝ S →L[ℝ] StrongDual ℝ S
 
 namespace PrimaryTaylorSource
@@ -451,7 +455,7 @@ def physicalHermitianMeanTensor (Pr Pi : M → Y) : SymmetricTensorSection (I :=
 the same active menu and label at a center. At inactive centers the
 input vanishes. The higher kernels are derivatives of a single smooth
 width germ of the actual normalized physical Hermitian Gram. -/
-structure MaterialPrimarySource {D : NormalMeanChart S k F e σ}
+structure MaterialPrimarySource {D : NormalMeanChart (n := n) S k F e σ}
     (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) where
   center : X
   site : X → Option ((z : D.domain) × (i : Fin (A z).count) × Fin ((A z).menu i).count)
@@ -486,7 +490,7 @@ structure MaterialPrimarySource {D : NormalMeanChart S k F e σ}
 
 namespace MaterialPrimarySource
 
-variable {D : NormalMeanChart S k F e σ}
+variable {D : NormalMeanChart (n := n) S k F e σ}
 variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω} (L : MaterialPrimarySource A)
 
 def siteIntensity (t : MeanIntensityField A) (x : X) : ℝ :=
@@ -572,19 +576,19 @@ end MaterialPrimarySource
 /-- One actual material source for each active menu entry at the
 observation. The index is dependent so the size of the active list
 can vary across observations without extending menus outside a patch. -/
-structure MaterialPrimaryTable {D : NormalMeanChart S k F e σ}
+structure MaterialPrimaryTable {D : NormalMeanChart (n := n) S k F e σ}
     (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) where
   source : (z : D.domain) → (i : Fin (A z).count) → Fin ((A z).menu i).count → MaterialPrimarySource A
   elected : ∀ z i j, (source z i j).site (source z i j).center = some ⟨z, i, j⟩
 
-def MaterialPrimaryTable.operator {D : NormalMeanChart S k F e σ}
+def MaterialPrimaryTable.operator {D : NormalMeanChart (n := n) S k F e σ}
     {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω} (P : MaterialPrimaryTable A)
     (a : ℕ) (t : MeanIntensityField A) (z : D.domain) : Cov :=
   ∑ i, ∑ j, (P.source z i j).toTaylor.coefficient t a
 
 /-- The grade-zero Taylor operator of this very source family is the
 full signed leading mean used by every projection and normal solve. -/
-theorem MaterialPrimaryTable.operator_zero {D : NormalMeanChart S k F e σ}
+theorem MaterialPrimaryTable.operator_zero {D : NormalMeanChart (n := n) S k F e σ}
     {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω} (P : MaterialPrimaryTable A)
     (t : MeanIntensityField A) (z : D.domain) : P.operator 0 t z = leadingMeanField A t z := by
   unfold MaterialPrimaryTable.operator leadingMeanField PhysicalMeanCover.leading
@@ -594,7 +598,7 @@ theorem MaterialPrimaryTable.operator_zero {D : NormalMeanChart S k F e σ}
   intro j _
   exact (P.source z i j).zero_coefficient t z i j (P.elected z i j)
 
-theorem MaterialPrimaryTable.grade_projection {D : NormalMeanChart S k F e σ}
+theorem MaterialPrimaryTable.grade_projection {D : NormalMeanChart (n := n) S k F e σ}
     {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω} (P : MaterialPrimaryTable A)
     (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (a : ℕ) (z : D.domain) :
     let stage := constructedMeanGrade A (fun y ↦ D.readGlobalMeanTensor T y.1) C P.operator a
@@ -607,7 +611,7 @@ end TaylorMoments
 
 namespace NormalMeanChart
 
-variable (D : NormalMeanChart S k F e σ)
+variable (D : NormalMeanChart (n := n) S k F e σ)
 
 /-- Insert one computed, localized global difference in the existing
 normal geometry. The sign makes the displacement coefficient positive
@@ -615,7 +619,7 @@ one half of the coefficient of `w = H₀(tₐ)-Hₐ`. The physical row,
 stress metric, frame, comparison map and support remain the same. -/
 def withPrimaryDifference (w : X → Cov) (cut : X → ℝ)
     (hw : ContDiffOn ℝ ∞ w D.domain) (hc : ContDiffOn ℝ ∞ cut D.domain)
-    (outside : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0) : NormalMeanChart S k F e σ :=
+    (outside : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0) : NormalMeanChart (n := n) S k F e σ :=
   { D with
     forcing := fun z ↦ -(cut z • w z)
     forcingSmooth := (hc.smul hw).neg
@@ -704,3 +708,4 @@ end NormalMeanChart
 end CriticalEmbedding.Endpoint
 
 end
+

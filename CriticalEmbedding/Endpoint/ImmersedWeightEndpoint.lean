@@ -104,7 +104,7 @@ theorem QuarticInstallationPath.standard_entrance_of_jets
   have capPos (r : ℕ) : 0 < cap r :=
     (finiteExitCap_spec A B T.c T.s T.scale_le_one initial positive ρ hρ r).1
   have first : ContMDiff IM IV ∞ (T.F 0) := by rw [T.first]; exact hraw
-  have measured := uniform_physicalBlockEntrance_of_installed_jets A B.block g cap ρ hρ capPos
+  have measured := uniform_physicalBlockEntrance_of_installed_jets A B.block _ cap ρ hρ capPos
     T.F T.debit T.slope T.m T.μ T.μ_pos T.slope_pos (T.steps.smooth_prefix first) T.debit_smooth
     T.c T.s T.scale_le_one T.remainder T.stage
   exact ⟨measured.1,seed.1,seed.2.1,seed.2.2,measured.2.2.2.2⟩
@@ -244,8 +244,7 @@ theorem InstalledWeightJetReader.on_run {c : ι → X} {s : {r : ℝ // 0 < r}} 
       (finiteExitCap A B analytic ρ hρ) ρ) (finiteExitCap A B analytic ρ hρ) ρ start) :
     ∀ j, IncomingImmersedWeightJets A B c s Fstar g μ L α (stageIndex H.entry j) (H.state j) := by
   intro j
-  have op : PhysicalFiniteStep A c s hs B.block g Fstar ((s : ℝ)*μ) β (finiteExitCap A B analytic ρ hρ)
-      ρ (stageIndex H.entry j) (H.state j) (H.state (j+1)) := H.edge j
+  have op := H.edge j
   exact reader _ _ op.input op.entry op.low.le
 
 /-- The finite mode solver gets the immersed current and comparison maps
@@ -346,18 +345,11 @@ def ImmersedWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas �
             (∀ r, analytic r ≤ initial r) →
             InstalledWeightJetReader A B T.c T.s T.scale_le_one g (T.F T.m) T.μ L α analytic ρ hρ)
 
-theorem exists_immersed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
-    (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
-    ∃ metricCap : ℝ, ∃ metricPos : 0 < metricCap, metricCap ≤ 1/2 ∧ WeightMetricAllowance g A metricCap ∧
-      ∀ R : ℝ, ∃ L α guardRadius price : ℝ, 0 < L ∧ 0 < α ∧ 0 < guardRadius ∧ guardRadius ≤ 1 ∧
-        0 < price ∧ UniformPhysicalComparisonLowJets g A R L α guardRadius ∧
-        ImmersedWeightEndpoint g auxiliary A metricCap R L α guardRadius price metricPos := by
-  obtain ⟨cap,hcap,half,metric,quote⟩ := exists_prepaid_weight_geometry g A
-  refine ⟨cap,hcap,half,metric,?_⟩
-  intro R
-  obtain ⟨L,α,radius,hL,hα,hrad,h1,guard⟩ := quote R
-  obtain ⟨price,hprice,endpoint⟩ := exists_reference_weight_endpoint g auxiliary A hA
-  refine ⟨L,α,radius,price,hL,hα,hrad,h1,hprice,guard,?_⟩
+private theorem immersed_weight_from_paid_geometry (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (cap R L α radius price : ℝ) (hcap : 0 < cap) (hrad : 0 < radius) (hprice : 0 < price)
+    (metric : WeightMetricAllowance g A cap) (guard : UniformPhysicalComparisonLowJets g A R L α radius)
+    (endpoint : ReferenceWeightEndpoint g auxiliary A price) :
+    ImmersedWeightEndpoint g auxiliary A cap R L α radius price hcap := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   intro a P raw hs cb db height
   obtain ⟨reserve,hr,chord,value,family⟩ := endpoint P raw hs cb db height
@@ -377,6 +369,20 @@ theorem exists_immersed_weight_endpoint (g auxiliary : MetricData) (A : Buffered
   exact ⟨path T,T.elliptic_terminal_of_jets metric positive (capped 0) hs,
     fun source analytic smaller ↦ T.weight_jet_reader metric guard (hreserve.trans (min_le_right _ _))
       capped positive hs source analytic smaller⟩
+
+theorem exists_immersed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    ∃ metricCap : ℝ, ∃ metricPos : 0 < metricCap, metricCap ≤ 1/2 ∧ WeightMetricAllowance g A metricCap ∧
+      ∀ R : ℝ, ∃ L α guardRadius price : ℝ, 0 < L ∧ 0 < α ∧ 0 < guardRadius ∧ guardRadius ≤ 1 ∧
+        0 < price ∧ UniformPhysicalComparisonLowJets g A R L α guardRadius ∧
+        ImmersedWeightEndpoint g auxiliary A metricCap R L α guardRadius price metricPos := by
+  obtain ⟨cap,hcap,half,metric,quote⟩ := exists_prepaid_weight_geometry g A
+  refine ⟨cap,hcap,half,metric,?_⟩
+  intro R
+  obtain ⟨L,α,radius,hL,hα,hrad,h1,guard⟩ := quote R
+  obtain ⟨price,hprice,endpoint⟩ := exists_reference_weight_endpoint g auxiliary A hA
+  exact ⟨L,α,radius,price,hL,hα,hrad,h1,hprice,guard,
+    immersed_weight_from_paid_geometry g auxiliary A cap R L α radius price hcap hrad hprice metric guard endpoint⟩
 
 end Endpoint
 
@@ -543,9 +549,10 @@ end AnalyticTail
 
 #print axioms QuarticInstallationPath.standard_entrance_of_jets
 #print axioms exists_immersed_weight_endpoint
-#print axioms ReferenceWeightPreparation.immersed_run
+#print axioms CriticalEmbedding.Endpoint.ReferenceWeightPreparation.immersed_run
 #print axioms exists_analytic_tail_for_installed_weights
 #print axioms attained_weight_physical_analytic_state
 #print axioms reachable_weight_native_tables
 
 end CriticalEmbedding.Endpoint
+

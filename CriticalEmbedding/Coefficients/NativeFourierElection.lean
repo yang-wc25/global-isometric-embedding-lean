@@ -130,10 +130,10 @@ theorem NativeInventory.elect_fourier (Cdrop : ℕ) (hn : nativeCoefficientThres
   intro raw base
   refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,hgood,K,O,d,ds,η,sites,copies,code,hcode,hdet,?_⟩
   intro J hJ hj
-  let π (v : AllCoordinates n pos (RemainingRegister n) (MasterRegister n)) := v.1.1
-  have hπ : Continuous π := continuous_fst.comp continuous_fst
-  obtain ⟨z,m,hmem,table,det,deleted,_⟩ := ints (J ∩ π ⁻¹' separatedPublicNumbers h100)
-    (hJ.inter (hopen.preimage hπ)) ⟨hj,hw'.2⟩
+  let numbers (v : AllCoordinates n pos (RemainingRegister n) (MasterRegister n)) := v.1.1
+  have hnum : Continuous numbers := continuous_fst.comp continuous_fst
+  obtain ⟨z,m,hmem,table,det,deleted,_⟩ := ints (J ∩ numbers ⁻¹' separatedPublicNumbers h100)
+    (hJ.inter (hopen.preimage hnum)) ⟨hj,hw'.2⟩
   let det' := restoredMasterCode z D.name (fundedReceiver D.name) (rowCode code)
   have detect := restoredMasterCode_detects z D.name _ _ (Fin.last D.beforePulse) _ (rowCode code) lo hi det
   have hraw (i) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i) := (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i)

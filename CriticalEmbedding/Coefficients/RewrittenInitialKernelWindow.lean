@@ -67,13 +67,19 @@ theorem compactFirstTable {P X : Type*} [PseudoMetricSpace P] [TopologicalSpace 
     apply continuous_pi
     intro k
     exact (Complex.continuous_ofReal.comp (hα j i)).mul (Complex.continuous_ofReal.comp (hα j k))
+  have dim (y : P × X) (H₀ : Matrix (Fin a) (Fin n) ℂ) :
+      Module.finrank ℂ (firstTable H₀ (α y)).transpose.mulVecLin.ker =
+      Module.finrank ℂ (materialCoefficientTable (H₀ * A y) (F y)).mulVecLin.ker := by
+    let size (V : Submodule ℂ (Fin h → ℂ)) := Module.finrank ℂ V
+    let tableSize (B : Matrix (Fin a) (Fin n) ℂ) := size (materialCoefficientTable B (F y)).mulVecLin.ker
+    have right : H₀ * A y = H₀ := Matrix.mul_one H₀
+    exact (congrArg size (firstTable_kernel H₀ (α y))).trans (congrArg tableSize right.symm)
   obtain ⟨δ,hδ,good⟩ := compactAllPlanes_relationDimensionWindow (a := a) K hK base A continuous_const F hF loss (by
     intro x hx T hT
-    simpa only [A,F,Matrix.mul_one,firstTable_kernel] using seed x hx T hT)
+    exact (dim (base,x) T).ge.trans (seed x hx T hT))
   refine ⟨Metric.ball base δ,Metric.isOpen_ball,Metric.mem_ball_self hδ,?_⟩
   intro w hw x hx T hT
-  rw [firstTable_kernel]
-  simpa only [A,F,Matrix.mul_one] using good w (Metric.ball_subset_closedBall hw) x hx T hT
+  exact (dim (w,x) T).le.trans (good w (Metric.ball_subset_closedBall hw) x hx T hT)
 
 /-- Scaling each row by its own nonzero real factor preserves the actual
 complex relation dimension after restriction to an arbitrary plane. -/
@@ -95,7 +101,7 @@ theorem firstTable_scale (T : Matrix (Fin a) (Fin n) ℂ) (α : Fin h → Fin n 
     ext i j
     simp only [firstTable,Matrix.diagonal_mul,Matrix.of_apply,restrictedInitial,row]
     let Q := liftStress T (Pi.single j 1)
-    rw [pair_comm _ Q,map_smul,pair_comm Q]
+    rw [FundedRestricted.pair_comm _ Q,map_smul,FundedRestricted.pair_comm Q]
     rfl
   have hr := Matrix.rank_mul_eq_left_of_det_ne_zero (Matrix.diagonal d) (firstTable T α).transpose hd
   have hrank : (firstTable T (fun i k => s i*α i k)).transpose.rank = (firstTable T α).transpose.rank := by
@@ -170,7 +176,8 @@ theorem rewritten_reserve_menu (hn : 9 ≤ n) (pos : 0<n)
   refine ⟨⟨stars,degree,area⟩,?_⟩
   rintro en c hc j (hj | ⟨u,rfl⟩)
   · exact previous_mem _ _ (hsp en c hc allName j hj)
-  · rw [ordinary_row_matrix L en c allName e]
+  · have matrixEq := ordinary_row_matrix (b := colors n) L en c allName e (R u)
+    apply (congrArg (fun A : Ambient v => A ∈ graphStressSpace stars) matrixEq).mpr
     apply single_isolate_mem g.val Z
     exact Finset.mem_map.mpr ⟨idx.symm u,Finset.mem_univ _,congrArg (fun i => e.symm (ordinaryVertex (R i))) (idx.apply_symm_apply u)⟩
 
@@ -238,8 +245,11 @@ theorem initial_bound_of_program (hn : 9 ≤ n) (pos : 0<n)
   have first (j) : P.mulVec (read (src j)) = α j := by
     have h := effective_issued_first pos e w m.val.1 m.val.2 (fun a j => (m.property a j).1)
       (fun a j => (m.property a j).2) c name ρ θ hρ hnρ hd hθ hnθ raw hraw x β (1 : Matrix (Fin n) (Fin n) ℝ)
-    dsimp only at h
-    simpa only [Matrix.one_mul,Matrix.one_mulVec] using h (src j)
+    have prescribed : ((1 : Matrix (Fin n) (Fin n) ℝ) * P).mulVec (read (src j)) =
+        (1 : Matrix (Fin n) (Fin n) ℝ).mulVec (α j) := by
+      dsimp only [P,fields,atoms,names,read,α,F,G,L,o,en,DenseRewrittenFunding.layout]
+      exact h (src j)
+    simpa only [Matrix.one_mul,Matrix.one_mulVec] using prescribed
   have rows : materialRows (P.map φ) B = fun j => ordinaryRow (realCoefficientSlice n (α j)) := by
     funext j
     let r₀ := read (src j)
@@ -248,11 +258,17 @@ theorem initial_bound_of_program (hn : 9 ≤ n) (pos : 0<n)
       simp only [row,live,src,incl,nameInclusion,Function.Embedding.trans_apply,Equiv.coe_toEmbedding,
         fundedSquares,Equiv.apply_symm_apply,Funded.covectorSquare,Matrix.submatrix_apply,Matrix.of_apply]
       rfl
-    simp only [materialRows,B,namedDecode,Fintype.linearCombination_apply_single,one_smul,hr,push_apply]
     have hgram : P*Funded.covectorSquare r₀*P.transpose = Funded.covectorSquare (P.mulVec r₀) :=
       FundedMaterial.evaluate_square P r₀
-    rw [← Matrix.map_mul,show (P.map φ).transpose = P.transpose.map φ from rfl,← Matrix.map_mul,hgram,first]
-    rfl
+    let readGram (Q : Matrix (Fin v) (Fin v) ℝ) := (P * Q * P.transpose).map φ
+    have expand (Q : Matrix (Fin v) (Fin v) ℝ) :
+        P.map φ * Q.map φ * (P.map φ).transpose = readGram Q := by
+      simp only [readGram,Matrix.map_mul] <;> rfl
+    have readSquare := (congrArg readGram hr).trans (congrArg (fun D₁ : Matrix (Fin n) (Fin n) ℝ =>
+      D₁.map φ) hgram)
+    have value := congrArg (fun q₁ : Fin n → ℝ => (Funded.covectorSquare q₁).map φ) (first j)
+    simp only [materialRows,B,namedDecode,Fintype.linearCombination_apply_single,one_smul,push_apply]
+    exact ((expand _).trans readSquare).trans value
   obtain ⟨g,hg⟩ := rewritten_reserve_menu hn pos e m.val.1 m.val.2
     (fun a j => (m.property a j).1) (fun a j => (m.property a j).2) reserve
   have mem (u) : B u ∈ graphStressSpace g.val := by
@@ -325,9 +341,12 @@ theorem plateauInitialBound.scale (pos : 0<n) (name : Fin q ≃ FullPositions n 
     rfl
   dsimp only
   change Module.finrank ℂ (firstTable T (fun i j => atlasScalarFirst A b (fun y => s (src i)*F (src i) y) x (c,j))).transpose.mulVecLin.ker ≤ _
-  simp_rw [rows]
-  rw [firstTable_scale T α (fun i => s (src i)) (fun i => hs _)]
-  exact pass c x hx del a ha T hT
+  let size := fun α₀ : Fin ((specials (ordinarySlot name) del).card+
+    (isolates (ordinarySlot name) reserve del).card) → Fin n → ℝ =>
+    Module.finrank ℂ (firstTable T α₀).transpose.mulVecLin.ker
+  have scaled := congrArg size (funext fun i => funext (rows i))
+  exact scaled.le.trans ((firstTable_scale T α (fun i => s (src i)) (fun i => hs _)).le.trans
+    (pass c x hx del a ha T hT))
 
 /-- One numerical neighborhood for the restored scalar list, obtained
 from the actual rewritten complex section at the real numerical seed.
@@ -374,14 +393,17 @@ theorem integer_initial_window [CompactSpace M] (hn : 9 ≤ n) (pos : 0<n)
       simp only [atlasDirectionVector,dif_pos hx,hplateau,one_smul,materialChartBasis,Module.Basis.map_apply]
       rfl
     dsimp only
-    simp_rw [equality]
-    exact initial_bound_of_program hn pos e base.1.1 base.2 base.1.2 hc name reserve erased ρ θ hρ hnρ hd hθ hnθ
-      raw hraw x (materialChartBasis b hx) (test c x hx) H₀ ha hH
+    let size := fun α₀ : Fin ((specials (ordinarySlot name) erased).card+
+      (isolates (ordinarySlot name) reserve erased).card) → Fin n → ℝ =>
+      Module.finrank ℂ (firstTable H₀ α₀).transpose.mulVecLin.ker
+    have points := congrArg size (funext fun i => funext (equality (src i)))
+    exact points.le.trans (initial_bound_of_program hn pos e base.1.1 base.2 base.1.2 hc name reserve erased
+      ρ θ hρ hnρ hd hθ hnθ raw hraw x (materialChartBasis b hx) (test c x hx) H₀ ha hH)
   obtain ⟨J,hJ,hbase,good⟩ := compactPlateauInitialBound pos name reserve A b F (fun i => fam (name i)) base seed
   refine ⟨J,hJ,hbase,?_⟩
   intro z m hz
   let v : W := ((z.normalized axis,z.normalizedShift),m)
-  let s := oldBatchScale z.oldScale₁ z.oldScale₂
+  let s : OldLine n → ℝ := oldBatchScale (n := n) z.oldScale₁ z.oldScale₂
   let scale (a : Fin 2) := (z.masterScale a : ℝ)
   let sc (i : Fin q) := heldScalarScale s scale (name i)
   have hsc (i : Fin q) : sc i ≠ 0 := by
@@ -389,17 +411,22 @@ theorem integer_initial_window [CompactSpace M] (hn : 9 ≤ n) (pos : 0<n)
     · simp [sc,hi,heldScalarScale]
     · simpa [sc,hi,heldScalarScale,s] using (oldBatchScale_pos z.oldPositive.1 z.oldPositive.2 j.val.1).ne'
     · simp [sc,hi,heldScalarScale]
-    · simpa [sc,hi,heldScalarScale,scale] using (z.masterPositive a).1.ne'
+    · simpa only [sc,hi,heldScalarScale,scale] using
+        (Nat.cast_ne_zero.mpr (z.masterPositive a).1.ne' : (z.masterScale a : ℝ) ≠ 0)
   have hshift : z.actualShift = fun j => s j.val.1*z.normalizedShift j := funext z.restored
   have he : characterPhysicalFields (Iso := I₀) (z.integerRead axis) atoms =
-      fun i x => vertexScalarScale s scale i * G v i x := funext (characterPhysicalFields_integer z axis atoms)
+      fun i x => vertexScalarScale s scale i * G v i x := by
+    funext i x
+    let singlePoint (k : Original n I₀ V U) (_ : Unit) := atoms k x
+    exact congrFun (characterPhysicalFields_integer z axis singlePoint i) ()
   have restore : restoredScalarList pos axis z m name ρ θ raw = fun i x => sc i*F v i x := by
-    change (fun i => scalar (layout m) z.actualShift (characterPhysicalFields (z.integerRead axis) atoms) ρ
-      (fun j x => s j.val.1 * raw (.inr (.inl j)) x) θ (fun a j x => scale a * raw (.inr (.inr (a,j))) x) (name i)) = _
-    rw [hshift,he]
     funext i
-    exact rewrittenScalar_scaled (layout m) z.normalizedShift (G v) ρ (fun j => raw (.inr (.inl j))) θ
-      (fun a j => raw (.inr (.inr (a,j)))) s scale (name i)
+    let assemble (c : PhysicalShift n pos) (fields : PhysicalVertices n I₀ → M → ℝ) : M → ℝ :=
+      scalar (m := codeDimension (oldDegree n)) (layout m) c fields ρ
+        (fun j x => s j.val.1 * raw (.inr (.inl j)) x) θ
+        (fun a j x => scale a * raw (.inr (.inr (a,j))) x) (name i)
+    exact (congrArg₂ assemble hshift he).trans (rewrittenScalar_scaled (layout m) z.normalizedShift (G v) ρ
+      (fun j => raw (.inr (.inl j))) θ (fun a j => raw (.inr (.inr (a,j)))) s scale (name i))
   rw [restore]
   exact plateauInitialBound.scale pos name reserve A b (F v) (fun i => (fam (name i)).1 v) sc hsc (good v hz)
 
