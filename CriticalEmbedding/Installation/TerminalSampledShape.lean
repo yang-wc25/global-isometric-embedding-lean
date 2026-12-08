@@ -2011,6 +2011,80 @@ local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLab
 local notation "actualFrame" a i w => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
 
+/-- A finite partition is supported in the actual open funded rooms for every
+native rescaling of their charts. -/
+private theorem native_funded_room_partition_support :
+    let patch := fun a : ↥rooms.centers =>
+      (atlas.chart (rooms.chart a.val)).source ∩
+        (atlas.chart (rooms.chart a.val)) ⁻¹' (roomBase a.val)
+    ∃ part : SmoothPartitionOfUnity (↥rooms.centers) IM M (univ : Set M),
+      part.IsSubordinate patch ∧ (∀ x : M, ∑ a, part a x = 1) ∧
+      ∀ (c : «ι» → Model) (s₀ : Scale) (a : ↥rooms.centers),
+        let i := rooms.chart a.val
+        let e := atlas.nativeCharts c s₀ i
+        let K := e '' tsupport (part a)
+        let V := (fun y : Model => c i + (s₀:ℝ) • y) ⁻¹' (roomBase a.val)
+        IsCompact K ∧ K ⊆ V ∧
+          ∀ y ∈ e.target, y ∉ K → part a (e.symm y) = 0 := by
+  classical
+  intro patch
+  have opened (a : ↥rooms.centers) : IsOpen (patch a) :=
+    (atlas.chart (rooms.chart a.val)).continuousOn.isOpen_inter_preimage
+      (atlas.chart (rooms.chart a.val)).open_source Metric.isOpen_ball
+  have covered : (univ : Set M) ⊆ ⋃ a : ↥rooms.centers, patch a := by
+    intro x _
+    obtain ⟨a,ha,inSource,inBall⟩ := rooms.covers x
+    exact mem_iUnion.mpr ⟨⟨a,ha⟩,inSource,inBall⟩
+  obtain ⟨part,sub⟩ := SmoothPartitionOfUnity.exists_isSubordinate IM isClosed_univ patch opened covered
+  refine ⟨part,sub,fun x => by simpa only [finsum_fintype] using part.sum_eq_one (mem_univ x),?_⟩
+  intro c s₀ a i e K V
+  have ins : tsupport (part a) ⊆ e.source := fun x hx => (sub a hx).1
+  refine ⟨(isClosed_tsupport (part a)).isCompact.image_of_continuousOn (e.continuousOn.mono ins),?_,?_⟩
+  · rintro _ ⟨x,hx,rfl⟩
+    have read : c i + (s₀:ℝ) • e x = atlas.chart i x :=
+      (nativeCoordinateHomeomorph (c i) s₀).symm_apply_apply (atlas.chart i x)
+    change c i + (s₀:ℝ) • e x ∈ roomBase a.val
+    rw [read]
+    exact (sub a hx).2
+  · intro y hy off
+    by_contra nonzero
+    exact off ⟨e.symm y,subset_tsupport _ nonzero,e.right_inv hy⟩
+
+#print axioms native_funded_room_partition_support
+
+/-- Splitting the complete old forcing preserves its value, including every
+component, and sends each active summand to its own funded room. -/
+private theorem native_funded_room_split_forcing
+    {E₁ : Type*} [AddCommGroup E₁] [Module ℝ E₁]
+    (part : SmoothPartitionOfUnity (↥rooms.centers) IM M (univ : Set M))
+    (sub : part.IsSubordinate (fun a =>
+      (atlas.chart (rooms.chart a.val)).source ∩
+        (atlas.chart (rooms.chart a.val)) ⁻¹' (roomBase a.val)))
+    (c : «ι» → Model) (s₀ : Scale) (i : «ι») (mask : M → ℝ) (w : Model → E₁) :
+    let old := atlas.nativeCharts c s₀ i
+    let F := fun y : Model => -(mask (old.symm y) • w y)
+    (fun y : Model => ∑ a : ↥rooms.centers, part a (old.symm y) • F y) = F ∧
+      ∀ (a : ↥rooms.centers) (y : Model), part a (old.symm y) • F y ≠ 0 →
+        let p := old.symm y
+        let e := atlas.nativeCharts c s₀ (rooms.chart a.val)
+        e p ∈ e '' tsupport (part a) ∧ e.symm (e p) = p := by
+  classical
+  intro old F
+  constructor
+  · funext y
+    have total : (∑ a : ↥rooms.centers, part a (old.symm y)) = 1 := by
+      simpa only [finsum_fintype] using part.sum_eq_one (mem_univ (old.symm y))
+    change (∑ a : ↥rooms.centers, part a (old.symm y) • F y) = F y
+    rw [← Finset.sum_smul, total, one_smul]
+  · intro a y active p e
+    have hn : part a p ≠ 0 := fun h => active (by
+      change part a p • F y = 0
+      rw [h,zero_smul])
+    have hit : p ∈ tsupport (part a) := subset_tsupport _ hn
+    exact ⟨⟨p,hit,rfl⟩,e.left_inv (sub a hit).1⟩
+
+#print axioms native_funded_room_split_forcing
+
 open Installation.PulseStageMetricBudget
 
 private theorem old_frame_strength_smooth_of_columns
@@ -2972,6 +3046,119 @@ private theorem native_room_nominal_packet_family
 #print axioms native_room_nominal_packet_family
 
 end GroupedPacketCoreFamily
+
+/-- Name the existing funded window and its actual measured frame. -/
+private abbrev native_funded_window_frame (a : M) (center : Model) (start : Local) :=
+  let i := rooms.chart a
+  let w₀ := funded i center start
+  let V := w₀.point ⁻¹' roomBase a
+  let w := workingShapeWindow w₀ V V
+  (w, actualFrame a i w)
+
+section FundedGroupedPoint
+
+open CriticalEmbedding.SignedPencils.P03
+
+variable (Tg : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ)
+  {ag : BufferedScalarAtlas Tg.ids n M} (ug : PrefixChartCollars ag bCount)
+  (rg : FundedPolarChartCover ag ug (referencePolarPatch f))
+  (sg : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+    place.smooth hh place.immersive place.door rg names)
+
+local notation "groupedWF" a:arg center:arg start:arg =>
+  native_funded_window_frame («ι»:=Tg.ids) (atlas:=ag) (U:=ug) (rooms:=rg) (seeds:=sg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ) a center start
+
+include b rawSmooth in
+/-- Every observation of the actual funded room has an equal full packet core,
+with the output isometry supplied by that same performed model. -/
+private theorem native_funded_grouped_point_fit
+    (chartDesc : ∀ j : Tg.ids, ag.chart j = (chartAt Model (Tg.center j:M)).restr
+      (nativePhysicalFrameWindow (I:=IM) f j.val.1))
+    (sectors : ∀ (i : Tg.ids) x, x∈ag.observationBody i →
+      ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lowerₚ upperₚ,
+        ∃ j : Tg.ids, j.val.1=i.val.1 ∧ ag.chart j=ag.chart i ∧ (x,v)∈interior (Tg.core j))
+    (ord : Tg.ids → Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+    (frame : Tg.ids → ∀ x : M, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
+    (nominal : Tg.ids → HeldChartMark Model (n/20) → Shape)
+    (full : ∀ j key (hk : key∈Tg.K j), nominal j key =
+      fullMarkRead (Tg.decode j key) (ord j) (frame j (Tg.decode j key).1) (Tg.K_point j key hk).1)
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) (strong : 1≤strength)
+    (ranged : ∀ h, Set.range (χ h) ⊆ Icc 0 1)
+    (marked : ∀ h, tsupport (d h) ⊆ interior {x | χ h x=1})
+    (a : M) (center : Model) (start : Local) (bound : ℝ) (hbound : 0≤bound) :
+    let i := rg.chart a
+    let pair := groupedWF a center start
+    let w := pair.1
+    let fr := pair.2
+    ∀ y ∈ w.observations,
+      let x := (ag.chart i).symm (w.point y)
+      let actual := terminalModelShape material w fr y
+      ∃ (j : Tg.ids) (key : HeldChartMark Model (n/20))
+        (Uout : CriticalEmbedding.E qFrame ≃ₗᵢ[ℝ] CriticalEmbedding.E qFrame),
+        j.val.1=i.val.1 ∧ key∈Tg.K j ∧
+        Tg.decode j key=registeredPhysicalPaidMark «D» raw x (terminalWidth:ℝ) (speed x) ∧
+        Uout.toContinuousLinearEquiv.toContinuousLinearMap.comp actual=nominal j key ∧
+        ‖Uout.toContinuousLinearEquiv.toContinuousLinearMap.comp actual-nominal j key‖≤bound := by
+  classical
+  intro i pair w fr y hy x actual
+  let z₀ := w.point y
+  let markAt := fun b₀ : M => registeredPhysicalPaidMark «D» raw b₀ (terminalWidth:ℝ) (speed b₀)
+  have small : z₀∈Metric.ball (ag.chart i a) (rg.radius a/8) := hy
+  have inRoom : z₀∈Metric.closedBall (ag.chart i a) (rg.radius a) :=
+    Metric.ball_subset_closedBall (Metric.ball_subset_ball
+      (show rg.radius a/8≤rg.radius a by linarith [rg.positive a]) small)
+  have hc := rg.supported a z₀ inRoom
+  have observed : x∈ag.observationBody i := ⟨z₀,subset_tsupport _ (hc.2.1.trans_ne one_ne_zero),rfl⟩
+  obtain ⟨seedMark,rep⟩ := nativeClosedAngleMark_onto (markAt x)
+  have foot : seedMark.1=x := congrArg (fun p : PaidMark n M lowerₚ upperₚ => p.1) rep
+  obtain ⟨j,sameBase,hchart,sector⟩ := sectors i x observed seedMark.2
+  have inCore : seedMark∈Tg.core j := by
+    change (seedMark.1,seedMark.2)∈Tg.core j
+    rw [foot]
+    exact interior_subset sector
+  let c := (Tg.center j:M)
+  let key := nativeLiftCoordinates (I:=IM) c seedMark
+  have inK : key∈Tg.K j := ⟨seedMark,inCore,rfl⟩
+  have paid : Tg.decode j key=markAt x :=
+    (nativeLiftDecode_coordinates (I:=IM) c j.val.2.2 seedMark (Tg.source j seedMark inCore)).trans rep
+  have invEq : ((ag.chart i).symm : Model→M) = ((extChartAt IM c).symm : Model→M) := by
+    rw [←hchart,chartDesc j] <;> rfl
+  have fw : (ag.chart i : M→Model) = (extChartAt IM c : M→Model) := by
+    rw [←hchart,chartDesc j] <;> rfl
+  have zRead : extChartAt IM c x=z₀ := by
+    rw [←fw]
+    exact (ag.chart i).right_inv (ug.patch_target i hc.1)
+  have coordKey : key.1=z₀ := ((Tg.K_point j key inK).2.1.symm).trans
+    ((congrArg (fun v : PaidMark n M lowerₚ upperₚ => extChartAt IM c v.1) paid).trans zRead)
+  have hyC : z₀∈(extChartAt IM c).target := coordKey ▸ Tg.K_target j key inK
+  let x' := (extChartAt IM c).symm z₀
+  have paid' : Tg.decode j key=markAt x' := paid.trans (congrArg markAt (congrFun invEq z₀))
+  have transport {v₀ v₁ : PaidMark n M lowerₚ upperₚ} (eq : v₀=v₁)
+      (h₀ : v₀.1∈(extChartAt IM c).source) (h₁ : v₁.1∈(extChartAt IM c).source) :
+      fullMarkRead v₀ (ord j) (frame j v₀.1) h₀ = fullMarkRead v₁ (ord j) (frame j v₁.1) h₁ := by
+    subst v₁
+    rfl
+  obtain ⟨_,allOutputs⟩ := native_funded_model_on_material_mark
+    («ι»:=Tg.ids) (atlas:=ag) (U:=ug) (rooms:=rg) (seeds:=sg)
+    (b:=b) (hh:=hh) (rawSmooth:=rawSmooth) (place:=place) (seed:=seed)
+    (spray:=spray) (q:=q) (width:=width) (pulseWidth:=pulseWidth)
+    (terminalWidth:=terminalWidth) (names:=names) (doors:=doors) (core:=core)
+    (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    material a c center start invEq solved strong ranged marked y hyC
+  obtain ⟨Uout,actualRead⟩ := allOutputs (ord j) (frame j x')
+  have same := transport paid' (Tg.K_point j key inK).1 ((extChartAt IM c).map_target hyC)
+  have hit : Uout.toContinuousLinearEquiv.toContinuousLinearMap.comp actual=nominal j key :=
+    actualRead.trans (same.symm.trans (full j key inK).symm)
+  refine ⟨j,key,Uout,sameBase,inK,paid,hit,?_⟩
+  rw [hit,sub_self,norm_zero]
+  exact hbound
+
+#print axioms native_funded_window_frame
+#print axioms native_funded_grouped_point_fit
+end FundedGroupedPoint
 
 end ActualFullPolarModel
 

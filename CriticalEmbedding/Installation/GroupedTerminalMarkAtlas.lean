@@ -129,7 +129,9 @@ private theorem native_grouped_reader_buffers
     (e : ι → OpenPartialHomeomorph M (Eu n)) (he : ∀ i, e i ∈ maximalAtlas (IM n) ∞ M)
     (patch : ι → Set M) (hop : ∀ i, IsOpen (patch i))
     (cover : ∀ x : M, ∃ i, x ∈ (e i).source ∩ patch i) :
-    ∃ atlas : BufferedScalarAtlas ι n M, atlas.chart = e ∧ ∀ i : ι, atlas.observationBody i ⊆ patch i := by
+    ∃ atlas : BufferedScalarAtlas ι n M, atlas.chart = e ∧
+      (∀ i y, |atlas.cutoff i y| ≤ 1) ∧
+      ∀ i : ι, atlas.observationBody i ⊆ patch i := by
   classical
   let small (i : ι) := (e i).restr (patch i)
   have src (i : ι) : (small i).source = (e i).source ∩ patch i := (e i).restr_source' _ (hop i)
@@ -165,10 +167,14 @@ private theorem native_grouped_reader_buffers
       radius := r
       radius_pos := hr
       plateau := fun i => (hcut i).2.2.2.2 }
-  refine ⟨atlas,rfl,?_⟩
-  intro i v hv
-  rcases hv with ⟨y,hy,rfl⟩
-  exact (back i ((hcut i).2.2.1 hy)).2
+  refine ⟨atlas,rfl,?_,?_⟩
+  · intro i y
+    have h : cut i y ∈ Icc (0 : ℝ) 1 := (hcut i).2.2.2.1 y
+    change |cut i y| ≤ 1
+    simpa only [abs_of_nonneg h.1] using h.2
+  · intro i v hv
+    rcases hv with ⟨y,hy,rfl⟩
+    exact (back i ((hcut i).2.2.1 hy)).2
 
 section Election
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -643,7 +649,7 @@ variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
 
 /-- Each funded cutoff can read every angle and pulse in its own physical chart and
 normal frame. The outer compact set is chosen once per base point. -/
-theorem grouped_reader_geometry (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ}
+theorem grouped_reader_geometry_unit_cutoff (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ}
     (bandOrdered : lo≤hi) (P : M → Eu N) (hP : ContMDiff (IM n) (IM N) ∞ P)
     (hiP : ∀ x, Function.Injective (mfderiv (IM n) (IM N) P x))
     (base : Finset M) (cent : M → A.centers) (groups : M → Set M) (T : NativeCompactMarkAtlas A n lo hi)
@@ -655,6 +661,7 @@ theorem grouped_reader_geometry (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ}
       nativePhysicalFrameWindow (I:=IM n) P i.val.1) :
     ∃ (atlas : BufferedScalarAtlas T.ids n M) (pad : M → Set (Eu n))
       (frameAt : M → ∀ x, Eu (N-n) ≃ₗᵢ[ℝ] normalSpace (I:=IM n) P x),
+      (∀ i y, |atlas.cutoff i y| ≤ 1) ∧
       (∀ x₀ j, ContMDiffOn (IM n) (IM N) ∞
         (fun x => (frameAt x₀ x (EuclideanSpace.basisFun (Fin (N-n)) ℝ j)).val)
         (nativePhysicalFrameWindow (I:=IM n) P x₀)) ∧
@@ -685,7 +692,7 @@ theorem grouped_reader_geometry (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ}
     obtain ⟨x₀,hx₀,hx⟩ := baseCover x
     obtain ⟨i,hi,inside⟩ := withAngle x₀ hx₀ x hx v₀
     exact ⟨i,inSource i (x,v₀) (interior_subset inside),hi.symm ▸ hx⟩
-  obtain ⟨atlas,readChart,supported⟩ := native_grouped_reader_buffers e he
+  obtain ⟨atlas,readChart,unitCut,supported⟩ := native_grouped_reader_buffers e he
     (fun i => groups i.val.1) (fun i => groupOpen i.val.1) readersCover
   have projectionTarget (i : T.ids) : Prod.fst '' T.K i ⊆ (atlas.chart i).target := by
     rintro _ ⟨a,⟨u,hu,rfl⟩,rfl⟩
@@ -708,7 +715,7 @@ theorem grouped_reader_geometry (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ}
     rwa [reduced j.val,j.property] at h'
   choose pad compactPad padInside padTarget using fun x₀ : M =>
     exists_compact_between (comp x₀) (chartAtBase x₀).open_target (inside x₀)
-  refine ⟨atlas,pad,frameAt,?_,?_,?_⟩
+  refine ⟨atlas,pad,frameAt,unitCut,?_,?_,?_⟩
   · intro x₀ j
     let v := EuclideanSpace.basisFun (Fin (N-n)) ℝ j
     apply ((hA x₀).clm_apply (contMDiffOn_const (c:=v))).congr
@@ -724,6 +731,34 @@ theorem grouped_reader_geometry (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ}
     obtain ⟨j,hj,hin⟩ := withAngle i.val.1 (anchors i).1 x (supported i hx) v
     exact ⟨j,hj,(reduced j).trans ((congrArg chartAtBase hj).trans (reduced i).symm),
       congrArg frameAt hj,congrArg pad hj,hin⟩
+/-- The physical reader geometry supplied by the same unit cutoff construction. -/
+theorem grouped_reader_geometry (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ}
+    (bandOrdered : lo≤hi) (P : M → Eu N) (hP : ContMDiff (IM n) (IM N) ∞ P)
+    (hiP : ∀ x, Function.Injective (mfderiv (IM n) (IM N) P x))
+    (base : Finset M) (cent : M → A.centers) (groups : M → Set M) (T : NativeCompactMarkAtlas A n lo hi)
+    (groupOpen : ∀ x₀, IsOpen (groups x₀)) (baseCover : ∀ x, ∃ x₀∈base, x∈groups x₀)
+    (anchors : ∀ i:T.ids, i.val.1∈base ∧ T.center i=cent i.val.1)
+    (withAngle : ∀ x₀∈base, ∀ x∈groups x₀, ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+      ∃ i:T.ids, i.val.1=x₀ ∧ (x,v)∈interior (T.core i))
+    (physical : ∀ (i:T.ids) a, a∈T.U i → (nativeOpenSlowPoint (I:=IM n) (T.center i:M) a).1∈
+      nativePhysicalFrameWindow (I:=IM n) P i.val.1) :
+    ∃ (atlas : BufferedScalarAtlas T.ids n M) (pad : M → Set (Eu n))
+      (frameAt : M → ∀ x, Eu (N-n) ≃ₗᵢ[ℝ] normalSpace (I:=IM n) P x),
+      (∀ x₀ j, ContMDiffOn (IM n) (IM N) ∞
+        (fun x => (frameAt x₀ x (EuclideanSpace.basisFun (Fin (N-n)) ℝ j)).val)
+        (nativePhysicalFrameWindow (I:=IM n) P x₀)) ∧
+      (∀ i:T.ids, atlas.chart i=(chartAt (Eu n) (T.center i:M)).restr (nativePhysicalFrameWindow (I:=IM n) P i.val.1) ∧
+        IsCompact (pad i.val.1) ∧ tsupport (atlas.cutoff i) ∪ (Prod.fst '' T.K i) ⊆ interior (pad i.val.1) ∧
+        pad i.val.1 ⊆ (atlas.chart i).target ∧ atlas.observationBody i ⊆ groups i.val.1) ∧
+      ∀ (i:T.ids) x, x∈atlas.observationBody i → ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ j:T.ids, j.val.1=i.val.1 ∧ atlas.chart j=atlas.chart i ∧ frameAt j.val.1=frameAt i.val.1 ∧
+          pad j.val.1=pad i.val.1 ∧ (x,v)∈interior (T.core j) := by
+  obtain ⟨atlas,pad,frameAt,_,smooth,geometry,sectors⟩ :=
+    grouped_reader_geometry_unit_cutoff A bandOrdered P hP hiP base cent groups T
+      groupOpen baseCover anchors withAngle physical
+  exact ⟨atlas,pad,frameAt,smooth,geometry,sectors⟩
+
+#print axioms grouped_reader_geometry_unit_cutoff
 end PhysicalReaders
 
 section GraphSeeds
