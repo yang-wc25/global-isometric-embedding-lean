@@ -99,9 +99,11 @@ private theorem two_covector_coordinates [AddCommGroup X] [Module ℝ X]
       evaluate (basisFirstMatrix b ξ) (primaryHessian θ φ) := by
   apply Matrix.ext
   intro i j
-  change groupTensor ξ θ φ (b i) (b j) = _
-  simp only [evaluate,groupTensor,LinearMap.sum_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.smulRight_apply,
-    smul_eq_mul,Matrix.mul_apply,Matrix.transpose_apply,basisFirstMatrix,Fin.sum_univ_two]
+  change (∑ a : Fin 2, ∑ c : Fin 2,
+      primaryHessian θ φ a c • (ξ a).smulRight (ξ c)) (b i) (b j) =
+    ∑ c : Fin 2, (∑ a : Fin 2, ξ a (b i) * primaryHessian θ φ a c) * ξ c (b j)
+  simp only [Fin.sum_univ_two,LinearMap.add_apply,LinearMap.smul_apply,
+    LinearMap.smulRight_apply,smul_eq_mul]
   ring
 
 private theorem coordinates_on_embedding [AddCommGroup X] [Module ℝ X] {J : Type*} [Fintype J]
