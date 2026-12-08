@@ -8673,3 +8673,79 @@ theorem joined_one_real_generalLinearGroup_pos
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open scoped Topology
+
+/-- Linear isomorphisms with positive relative determinant induce homotopic
+normalized maps between the unit spheres of their domain and codomain. -/
+theorem exists_normalized_linear_equiv_sphere_homotopy
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (B₀ B₁ : X ≃L[ℝ] Y)
+    (hdet : 0 < LinearMap.det (B₁.trans B₀.symm).toLinearEquiv.toLinearMap) :
+    let SX := Metric.sphere (0 : X) 1
+    let SY := Metric.sphere (0 : Y) 1
+    ∃ f g : C(SX,SY),
+      (∀ u : SX, (f u : Y) = NormedSpace.normalize (B₀ (u : X))) ∧
+      (∀ u : SX, (g u : Y) = NormedSpace.normalize (B₁ (u : X))) ∧ f.Homotopic g := by
+  classical
+  intro SX SY
+  let K := Fin (Module.finrank ℝ X)
+  let b : Module.Basis K ℝ X := Module.finBasis ℝ X
+  let e : X ≃L[ℝ] (K → ℝ) := b.equivFun.toContinuousLinearEquiv
+  let L := (B₁.trans B₀.symm).toLinearEquiv.toLinearMap
+  let M := LinearMap.toMatrix b b L
+  have hM : 0 < M.det := by simpa only [M, LinearMap.det_toMatrix] using hdet
+  let U := Matrix.GeneralLinearGroup.mkOfDetNeZero M hM.ne'
+  let P : Matrix.GLPos K ℝ := ⟨U, (Matrix.mem_glpos U).mpr hM⟩
+  obtain ⟨γ⟩ := joined_one_real_generalLinearGroup_pos P
+  let matAt (t : unitInterval) : Matrix K K ℝ := (γ t).val.val
+  have hmat : Continuous matAt :=
+    Units.continuous_val.comp (continuous_subtype_val.comp γ.continuous)
+  let v := fun a : unitInterval × SX ↦ B₀ (e.symm ((matAt a.1).mulVec (e (a.2 : X))))
+  have hv : Continuous v :=
+    B₀.continuous.comp (e.symm.continuous.comp ((hmat.comp continuous_fst).matrix_mulVec
+      (e.continuous.comp (continuous_subtype_val.comp continuous_snd))))
+  have hvn (a : unitInterval × SX) : v a ≠ 0 := by
+    intro hz
+    have hzero : e (a.2 : X) = 0 := by
+      apply Matrix.mulVec_injective_of_isUnit (γ a.1).val.isUnit
+      rw [Matrix.mulVec_zero]
+      apply e.symm.injective
+      rw [map_zero]
+      exact B₀.injective (hz.trans B₀.map_zero.symm)
+    exact Metric.ne_of_mem_sphere a.2.property one_ne_zero
+      (e.injective (hzero.trans e.map_zero.symm))
+  have hstart (u : SX) : v (0,u) = B₀ (u : X) := by
+    change B₀ (e.symm ((γ 0).val.val.mulVec (e (u : X)))) = _
+    rw [γ.source]
+    change B₀ (e.symm ((1 : Matrix K K ℝ).mulVec (e (u : X)))) = _
+    rw [Matrix.one_mulVec, e.symm_apply_apply]
+  have hend (u : SX) : v (1,u) = B₁ (u : X) := by
+    have hcoords : M.mulVec (e (u : X)) = e (L (u : X)) := by
+      change (LinearMap.toMatrix b b L).mulVec (b.equivFun (u : X)) = b.equivFun (L (u : X))
+      simpa only [Module.Basis.equivFun_apply] using (LinearMap.toMatrix_mulVec_repr b b L (u : X))
+    change B₀ (e.symm ((γ 1).val.val.mulVec (e (u : X)))) = _
+    rw [γ.target]
+    change B₀ (e.symm (M.mulVec (e (u : X)))) = _
+    rw [hcoords, e.symm_apply_apply]
+    exact B₀.apply_symm_apply (B₁ (u : X))
+  have hmem (a : unitInterval × SX) : NormedSpace.normalize (v a) ∈ SY :=
+    Metric.mem_sphere.mpr ((dist_zero_right _).trans (NormedSpace.norm_normalize (hvn a)))
+  let H : C(unitInterval × SX,SY) :=
+    ⟨fun a ↦ ⟨NormedSpace.normalize (v a),hmem a⟩,
+      ((hv.norm.inv₀ (fun a ↦ norm_ne_zero_iff.mpr (hvn a))).smul hv).subtype_mk hmem⟩
+  let face (t : unitInterval) : C(SX,SY) :=
+    ⟨fun u ↦ H (t,u), H.continuous.comp (continuous_const.prodMk continuous_id)⟩
+  refine ⟨face 0,face 1,?_,?_,⟨?_⟩⟩
+  · intro u
+    exact congrArg NormedSpace.normalize (hstart u)
+  · intro u
+    exact congrArg NormedSpace.normalize (hend u)
+  · exact { toContinuousMap := H, map_zero_left := fun _ ↦ rfl, map_one_left := fun _ ↦ rfl }
+
+end CriticalEmbedding.Stress
+end
