@@ -5922,8 +5922,12 @@ private theorem maximal_chart_change_columns {n : ℕ} {M : Type*}
     rw [← OpenPartialHomeomorph.extend_image_source_inter]
     exact ⟨p,⟨ha,hp⟩,rfl⟩
   have hn : φ.source ∈ 𝓝 (χ p) := by
-    simpa only [I.range_eq_univ,nhdsWithin_univ] using
-      (ModelWithCorners.extendCoordChange_source_mem_nhdsWithin' (I := I) ha hp)
+    change (I.extendCoordChange a κ).source ∈ 𝓝 (a.extend I p)
+    have hh : (I.extendCoordChange a κ).source ∈ 𝓝[Set.range I] (a.extend I p) :=
+      ModelWithCorners.extendCoordChange_source_mem_nhdsWithin'
+        (I := I) (e := a) (e' := κ) (x := p) ha hp
+    rw [I.range_eq_univ,nhdsWithin_univ] at hh
+    exact hh
   have hd : ContDiffAt ℝ ∞ φ (χ p) :=
     (ModelWithCorners.contDiffOn_extendCoordChange (I := I) hatlas hκ).contDiffAt hn
   have hinv : (fderivWithin ℝ φ φ.source (χ p)).IsInvertible :=
