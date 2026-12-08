@@ -311,7 +311,7 @@ local notation "Native" w:arg hx:arg => P.nativeStressAtMark b (w).1.1 (w).1.2 h
 local notation "RieszAt" w:arg hx:arg => originalOpeningRiesz (W_at w) (C_at w hx)
 local notation "Cot" w:arg hx:arg => P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (w).1.1,(w).1.2) hx)
 
-private theorem MaterialKernelPatch.RawSignedProgram.rightPair_independent
+theorem MaterialKernelPatch.RawSignedProgram.rightPair_independent
     (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (j : G) :
     LinearIndependent ℝ (L.right j w) := by
   let A : Cov →ₗ[ℝ] (Fin (finrank ℝ P.domain) → ℝ) :=

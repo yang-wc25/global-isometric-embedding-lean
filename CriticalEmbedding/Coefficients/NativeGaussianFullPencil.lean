@@ -1,0 +1,279 @@
+import CriticalEmbedding.Coefficients.NativeFullShapePencilReadings
+import CriticalEmbedding.Coefficients.NativeGaussianAmbientCoefficients
+
+/-! The elected original Gaussian compression and the full terminal P04
+pencil use the same mixed tensor on its whole stress kernel. Terminal
+and Gaussian material charts may have different centers. -/
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance fullChartCompactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Freq" => Frequency (n/20)
+local notation "Arr" => FourColumnFamily n Amb
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
+  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+local notation "G" => (Probe D.atlas → ℝ)
+local notation "EC" => EnergyColumnSpace Amb
+local notation "Slo" => M × Icc lo hi
+local notation "Marks" => PaidMark n M lo hi
+local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
+local notation "Read" => ambientRead D raw z sf ds
+
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "UnitSlow" => M × Pulse
+local notation "UnitMark" => UnitSlow × Angles
+local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
+local notation "Label" => Fin (4*n)
+local notation "axis" => fundedTorusAxis n
+local notation "recv" => fundedReceiver D.name
+local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow D raw z sf ds
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+local notation "ℓ" => sprayLabel n
+local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+
+local notation "SF" => SymmetricSquare Model
+local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
+
+local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
+local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
+local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
+local notation "Cov" => (Model →L[ℝ] ℝ)
+local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
+local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+
+
+local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
+local notation "Site" => RetainedSite n (D.beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε
+
+
+open CriticalEmbedding.SignedPencils
+open CriticalEmbedding.SignedPencils.P03
+open SignedPencilScratch MeasureTheory
+open scoped MeasureTheory
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
+
+
+
+open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
+
+section Patch
+variable {D raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
+variable (P : Patch ord radius B μ)
+
+local notation "Paid" => Fin (D.beforePulse+1) → ℝ
+local notation "Obs" => (Paid × Amb)
+local notation "MarkAt" p:arg x:arg => (x,(P.rawRead (p,x)).2)
+local notation "AtCompression" p:arg x:arg hx:arg imm:arg =>
+  P.cubicCompression b p (MarkAt p x) (P.within_support (materialRawDecode p,x) hx) imm
+local notation "Forms" s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
+
+variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+
+/-- Covectors at an actual material point in any terminal chart. -/
+def originalChartCotangentEquiv {c x : M} (hx : x∈(extChartAt IM c).source) :
+    StrongDual ℝ (TangentSpace IM x) ≃ₗ[ℝ] Cov :=
+  let E := (chart_tangent_equiv hx).choose
+  { toFun := fun u => u.comp E.symm.toContinuousLinearMap
+    invFun := fun u => u.comp E.toContinuousLinearMap
+    left_inv := fun u => ContinuousLinearMap.ext fun a => congrArg u (E.symm_apply_apply a)
+    right_inv := fun u => ContinuousLinearMap.ext fun a => congrArg u (E.apply_symm_apply a)
+    map_add' := fun _ _ => rfl
+    map_smul' := fun _ _ => rfl }
+
+theorem original_polar_ext (j : S ≃ₗ[ℝ] SymmetricSquare Model) {c x : M}
+    (hx : x∈(extChartAt IM c).source) {Q R : Old x}
+    (same : ∀ u : StrongDual ℝ (TangentSpace IM x),originalPolarRow x u u Q=originalPolarRow x u u R) :
+    Q=R := by
+  let E := originalChartTensorEquiv j hx
+  let A : S →L[ℝ] ℝ := 0
+  let t : A.ker := ⟨E (Q-R),by simp [A]⟩
+  by_contra different
+  have nonzero : t≠0 := by
+    intro h
+    have hz : E (Q-R)=0 := congrArg Subtype.val h
+    exact different (sub_eq_zero.mp (E.injective (hz.trans E.map_zero.symm)))
+  apply physicalStressQuadratic_ne_zero j A nonzero
+  apply DFunLike.ext
+  intro u
+  change mixedStressCovector j u u (E (Q-R))=0
+  rw [originalChartTensorEquiv_mixed j hx,map_sub,sub_eq_zero]
+  apply same
+
+/-- Cross-chart comparison for the very same elected full operator.
+The stress equivalence sends the actual Schur left vectors to the
+registered original material tensors, including their normalization. -/
+theorem MaterialKernelPatch.gaussian_full_shape_pencil
+    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (p : Parameter) (a : ChartSpace) (hp : (p,a)∈P.rawSource)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (onto : Surjective (AtCompression p a hp imm)) (gonto : Surjective (Hold (sprayMark ord (μ a))))
+    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ a).1.1)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) {c : M} (hx : (μ a).1.1∈(extChartAt IM c).source) :
+    let mark := μ a
+    let s := MarkAt p a
+    let hs := P.within_support (materialRawDecode p,a) hp
+    let C₀ := AtCompression p a hp imm
+    let W := Forms s
+    let V := gaussianValuePacket D raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B mark names basis p
+    let shape := chartNamedShape j hx V.toLinearMap
+    let L := (P.cotangentReindex s hs).trans (originalChartCotangentEquiv hx)
+    Surjective shape ∧ ∃ e : C₀.ker ≃ₗ[ℝ] shape.ker,
+      (∀ Q : C₀.ker,(e Q).val=originalChartTensorEquiv j hx (P.heldTensor b s hs Q.val)) ∧
+      ∀ (Q : C₀.ker) (u v : Cov),pencilAt W C₀ u v Q=mixedStressCovector j (L u) (L v) (e Q).val := by
+  intro mark s hs C₀ W V shape L
+  let k := sprayMark ord mark
+  let G := (Hold k).toLinearMap
+  let col := materialMarkColumn (f := f) ord radius B mark p
+  let R := originalFourierResidual D raw z sf ds k.1 (fun i => (col i).toLinearMap) mark.2
+  let K := materialAmbientKernel D raw z m ρ sf θ d ds ε δ C code radius B (materialRawDecode p) k
+  have exactKer : V.ker=K := by
+    change (completePacketOperator names basis G R).ker=K
+    rw [completePacketOperator_ker]
+    simpa only [R,col,materialMarkColumn_elected D raw z m ρ sf θ d ds ε δ C code width radius B spray] using
+      (electedSlice_ambient_kernel D raw z m ρ sf θ d ds ε δ C code radius B width spray
+        (materialRawDecode p) (fun _ => k.2.2) k.1 k.2.1)
+  obtain ⟨e,reads,_,_⟩ := P.compression_pencil_reads b p s hp imm
+  let lift : C₀.ker ≃ₗ[ℝ] shape.ker :=
+    (e.trans (LinearEquiv.ofEq K V.ker exactKer.symm)).trans
+      (chartNamedKernelEquiv j hx V.toLinearMap)
+  have lifted (Q : C₀.ker) : (lift Q).val=originalChartTensorEquiv j hx (e Q).val := rfl
+  have equal (Q : C₀.ker) : (e Q).val=P.heldTensor b s hs Q.val := by
+    apply original_polar_ext j hx
+    intro u
+    obtain ⟨v,rfl⟩ := (P.cotangentReindex s hs).surjective u
+    exact (reads Q v v).symm.trans (P.heldTensor_read b s hs Q.val v v)
+  refine ⟨chartNamedShape_onto j hx V.toLinearMap
+    (P.gaussianValuePacket_onto b width spray p a hp imm onto gonto names basis),
+    lift,fun Q => (lifted Q).trans (congrArg (originalChartTensorEquiv j hx) (equal Q)),?_⟩
+  intro Q u v
+  rw [lifted]
+  exact (reads Q u v).trans
+    (originalChartTensorEquiv_covectors j hx (e Q).val (P.cotangentReindex s hs u) (P.cotangentReindex s hs v)).symm
+
+/-- The canonical Gaussian reader is exactly P04's positive metric
+row on the complete terminal output. Its value and position use the
+same right covector and the nominated original left stresses. -/
+theorem MaterialKernelPatch.gaussian_full_shape_tables
+    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (p : Parameter) (a : ChartSpace) (hp : (p,a)∈P.rawSource)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (onto : Surjective (AtCompression p a hp imm)) (gonto : Surjective (Hold (sprayMark ord (μ a))))
+    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ a).1.1)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ t : S,t≠0 → 0<metric t t) {c : M} (hx : (μ a).1.1∈(extChartAt IM c).source)
+    (u v : Cov) (right : v∈rightAt (Forms (MarkAt p a)) (AtCompression p a hp imm) u)
+    (left : Fin 96 → Old (μ a).1.1) (coords : Module.Basis (Fin n) ℝ Model)
+    (jet : Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E h) :
+    let mark := μ a
+    let s := MarkAt p a
+    let hs := P.within_support (materialRawDecode p,a) hp
+    let V := gaussianValuePacket D raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B mark names basis p
+    let shape := chartNamedShape j hx V.toLinearMap
+    let cot := P.cotangentReindex s hs
+    let L := cot.trans (originalChartCotangentEquiv hx)
+    let coeff := P.gaussianNormalRead p a hp names basis u v
+    let T := originalChartTensorEquiv j hx
+    let table := fullShapeJetTableFor j metric coords (shape,jet) (L u) (L v) (fun k => T (left k))
+    L v∈(mixedStressPencil j shape (L u)).ker ∧
+      metricRowCoefficient metric shape (mixedStressCovector j (L u) (L v))=chartOutputCovector coeff ∧
+      (∀ i k,table.1 i k=coords.coord i ((chart_tangent_equiv hx).choose
+        (originalStressTangent mark.1.1 (left k) (cot v)))) ∧
+      ∀ i k,table.2 i k=∑ l,coeff l*(jet (coords i) (T (left k))) l := by
+  intro mark s hs V shape cot L coeff T table
+  let k := sprayMark ord mark
+  obtain ⟨e',⟨rep,_⟩,_⟩ := P.signed_weak_vector b width p s hs imm onto gonto spray names basis u ⟨v,right⟩
+  have exactRow (t : Old mark.1.1) :
+      ∑ i,e' i*V t i=originalPolarRow mark.1.1 (cot u) (cot v) t := by
+    simpa only [V,gaussianValuePacket,
+      materialMarkColumn_elected D raw z m ρ sf θ d ds ε δ C code width radius B spray] using rep t
+  have name : coeff=e' := P.gaussianNormalRead_unique b width spray p a hp imm onto gonto names basis u v e' exactRow
+  let E := (chart_tangent_equiv hx).choose
+  have pull (w : Cov) : (L w).comp E.toContinuousLinearMap=cot w := by
+    ext y
+    change cot w (E.symm (E y))=cot w y
+    rw [E.symm_apply_apply]
+  have eq (t : Old mark.1.1) : ∑ i,coeff i*V t i=
+      originalPolarRow mark.1.1 ((L u).comp E.toContinuousLinearMap) ((L v).comp E.toContinuousLinearMap) t := by
+    rw [name,pull,pull]
+    exact exactRow t
+  have full := P.gaussianValuePacket_onto b width spray p a hp imm onto gonto names basis
+  obtain ⟨right',row⟩ := chartNamedShape_coefficient j hx V.toLinearMap full metric hm (L u) (L v) coeff eq
+  obtain ⟨position,covector⟩ := chartShape_full_table j hx V.toLinearMap full metric hm coords (L u) (L v) coeff eq jet left
+  refine ⟨right',row,?_,covector⟩
+  intro i k
+  simpa only [pull] using position i k
+
+end Patch
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

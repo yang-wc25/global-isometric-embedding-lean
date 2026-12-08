@@ -31,7 +31,7 @@ private theorem smooth_right_chart (M : X → Cols) (g : X → ℂ) {x : X}
   apply contDiffAt_pi.mpr
   intro j
   have v := contDiffAt_pi.mp (contDiffAt_pi.mp sm i) j
-  exact v.add (sg.mul (Complex.conjCLE.contDiffAt.comp x v))
+  exact v.add (sg.mul (Complex.conjCLE.contDiff.contDiffAt.comp x v))
 
 private def realImaginaryTable (U : Cols) : (Fin 2 → ℝ) →ₗ[ℝ] Matrix ι (Fin 2) ℝ :=
   Fintype.linearCombination ℝ ![U.map Complex.re,U.map Complex.im]
@@ -48,14 +48,20 @@ private theorem smooth_recentered_table (M : X → Cols) (s : X → ℂ) {x : X}
   have hu := smooth_right_chart M s sm ss
   have hr : ContDiffAt ℝ ∞ (fun y => (U y).map Complex.re) x :=
     contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun j =>
-      Complex.reCLM.contDiffAt.comp x (contDiffAt_pi.mp (contDiffAt_pi.mp hu i) j)
+      Complex.reCLM.contDiff.contDiffAt.comp x (contDiffAt_pi.mp (contDiffAt_pi.mp hu i) j)
   have hi : ContDiffAt ℝ ∞ (fun y => (U y).map Complex.im) x :=
     contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun j =>
-      Complex.imCLM.contDiffAt.comp x (contDiffAt_pi.mp (contDiffAt_pi.mp hu i) j)
+      Complex.imCLM.contDiff.contDiffAt.comp x (contDiffAt_pi.mp (contDiffAt_pi.mp hu i) j)
   change ContDiffAt ℝ ∞ (fun y => realImaginaryTable (U y) (Pi.single v 1)) x
+  have re (y : X) : realImaginaryTable (U y) (Pi.single (0:Fin 2) 1)=(U y).map Complex.re := by
+    simp only [realImaginaryTable,Fintype.linearCombination_apply_single,one_smul] <;> rfl
+  have im (y : X) : realImaginaryTable (U y) (Pi.single (1:Fin 2) 1)=(U y).map Complex.im := by
+    simp only [realImaginaryTable,Fintype.linearCombination_apply_single,one_smul] <;> rfl
   fin_cases v
-  · simpa only [realImaginaryTable,Fintype.linearCombination_apply_single,one_smul] using hr
-  · simpa only [realImaginaryTable,Fintype.linearCombination_apply_single,one_smul] using hi
+  · change ContDiffAt ℝ ∞ (fun y => realImaginaryTable (U y) (Pi.single (0:Fin 2) 1)) x
+    simpa only [re] using hr
+  · change ContDiffAt ℝ ∞ (fun y => realImaginaryTable (U y) (Pi.single (1:Fin 2) 1)) x
+    simpa only [im] using hi
 
 /-- The new physical phase interpolates the unscaled columns in the original
 right chart. Its spectral values refer to those normalized columns. -/
@@ -85,7 +91,7 @@ theorem original_material_phase_graph (P F : X → Cols) (s : X → ℂ) (x₀ :
     ∃ (a θ : X → ℂ) (H : X → Matrix ι ι ℂ),a x₀=0 ∧ θ x₀=s x₀ ∧
       (∀ᶠ y in 𝓝 x₀,1+a y*conj (s y)≠0 ∧ θ y=originalRightParameter (s y) (a y) ∧
         OriginalMaterialPhaseAt P F θ H y) ∧
-      ∀ᶠ w : X×ℂ in 𝓝 (x₀,0),physicalCompatibilityCurve (rightChartColumns (P w.1) (s w.1))
+      ∀ᶠ w in 𝓝 (x₀,(0:ℂ)),physicalCompatibilityCurve (rightChartColumns (P w.1) (s w.1))
         (rightChartColumns (F w.1) (s w.1)) w.2=0 ↔ a w.1=w.2 := by
   let A (x : X) := rightChartColumns (P x) (s x)
   let B (x : X) := rightChartColumns (F x) (s x)
@@ -107,7 +113,7 @@ theorem original_material_phase_graph (P F : X → Cols) (s : X → ℂ) (x₀ :
   have θ₀ : θ x₀=s x₀ := by simp [θ,originalRightParameter,ha]
   have smoothC : ∀ᶠ x in 𝓝 x₀,ContDiffAt ℝ ∞ c x := by
     filter_upwards [regular,smooth] with x hw hs
-    exact contDiffAt_const.add (hw.1.mul (Complex.conjCLE.contDiffAt.comp x hs.2.2))
+    exact contDiffAt_const.add (hw.1.mul (Complex.conjCLE.contDiff.contDiffAt.comp x hs.2.2))
   have centerC : c x₀≠0 := by rw [c₀]; exact one_ne_zero
   have nonzero : ∀ᶠ x in 𝓝 x₀,c x≠0 :=
     smoothC.self_of_nhds.continuousAt.eventually (isOpen_ne.mem_nhds centerC)
@@ -204,10 +210,13 @@ theorem original_material_spectral_germ
   refine ⟨θ,H,near.mono fun y h => h.2.2,?_⟩
   filter_upwards [old,cg.continuousAt.tendsto.eventually graph,ct.continuousAt.tendsto.eventually near] with t reference root here
   have zero : physicalCompatibilityCurve (U (c,t)) (V (c,t)) 0=0 := by
-    simpa only [physicalCompatibilityCurve,rightChartColumns,zero_smul,add_zero,phaseCompatibilityMatrix] using
-      congrArg (fun T : Matrix (Fin 2) (Fin 2) ℂ => T 0 1) reference.1
+    have compat : phaseCompatibilityMatrix (U (c,t)) (V (c,t))=0 := reference.1
+    have value := congrArg (fun T : Matrix (Fin 2) (Fin 2) ℂ => T 0 1) compat
+    change phaseCompatibilityMatrix (U (c,t)) (V (c,t)) 0 1=0 at value
+    simpa only [physicalCompatibilityCurve,rightChartColumns,zero_smul,add_zero,phaseCompatibilityMatrix] using value
   have a₀ : a (c,t)=0 := root.mp zero
-  have same : θ (c,t)=s t := by simpa only [originalRightParameter,a₀,add_zero,zero_mul,div_one,S] using here.2.1
+  have coord : θ (c,t)=originalRightParameter (s t) (a (c,t)) := here.2.1
+  have same : θ (c,t)=s t := by simpa only [originalRightParameter,a₀,add_zero,zero_mul,div_one] using coord
   have newGram := here.2.2
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,hG,_⟩ := newGram
   let current := sqrtWeightedColumns (phaseImaginaryWeight (H (c,t))) (rightChartColumns (P (c,t)) (θ (c,t)))
