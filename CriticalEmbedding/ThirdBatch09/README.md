@@ -8494,3 +8494,636 @@ A verified original center weight or full weighted source supported on a compact
 Every contributing source must have a valid expression or a zero germ on the common observer window. Finite-label windows may be intersected. Pointwise integral identities may use an a.e. set depending on that point; differentiating inside the integral or using a common derivative envelope needs its own legitimate quantifier order. The same whole positive-width family,original global history,actual effective cover and uniform early prices over any later-changing state remain open assembly obligations.
 
 All new work remains source-only. Earlier22 accepted nodes are unchanged; all43 MTJ exports,the exact Theorem1,unconditional PrescribedMetricTarget andfull build remain OPEN.
+
+
+## Source-only checkpoint: original mixed observer jets, weighted history support and radius accounting
+
+This checkpoint continues the existing T3.09.MTJ1 and the original three direct agents. It adds no DAG node, Lean file, public export or accepted result. The 22 earlier accepted nodes remain frozen; all 43 MTJ exports remain UNVERIFIED. These are local proof candidates in this existing archive, independently checked against the fixed source APIs but not executed by Lean.
+### Native evidence boundary
+
+The latest own actual Lean result remains 7508189717 -> FAIL7508816366 at 5deb4744add66c5fb1da3a1ed9b35744cec778c7: lake exit 1, 91.88 s, 124 s total, no query step and 0/43 executed named queries. The subsequent own fixed7bf request 7509277062 ended in service error 7509819295 (SSLError), without receipt.json, build.log, a Lean exit code or named query output. There is no own pending request and no own retry.
+
+The independent D request 7510675630 at fixed54c86f9b7af460ed26bbcb3153b640bc2a13c375 returned service error 7511453806 on 2026-12-08T08:50:44Z. Root read the complete returned comment. It reports outer worker lean-builder exit1 and TimeoutExpired on the attempted lake build command; the response itself stops in the target list. The displayed --timeout 720 is a command argument. No elapsed lake time, normal lake exit code, immutable receipt/build.log or executed queries are supplied. This is distinct from the earlier SSL error, and is not a successful service-recovery receipt or MTJ acceptance. No new native ticket, runtime, team or timer was created.
+### Real smooth directional words
+
+The pinned Mathlib Analytic/IteratedFDeriv permutation theorems require analytic regularity omega and cannot be applied to the actual smooth compact cutoff. The following local construction instead uses real second-derivative symmetry, fixed-direction differentiation and the four constructors of List.Perm. The function parameters of swapD, smoothWord and unpack are explicit: a fixed-f version would not apply to an already differentiated tail. The swap constructor runs from b::a::l to a::b::l. Empty direction blocks, order zero and zero-dimensional spaces need no separate nonempty hypotheses.
+
+Sources: Mathlib@56a005855ea17e0b0958f73ec801ae140b0a1679, Analysis/Calculus/FDeriv/Symmetric534; ContDiff/Defs907,962,966,1001; ContDiff/FTaylorSeries815,835,886; core List.Perm constructors. The root read the fixed public heads, and the original independent auditor checked the induction directions and parameters.
+
+```lean
+-- Context: real normed spaces Z,B; O:Set Z; op:IsOpen O; f:Z→B; sf:ContDiffOn ℝ ∞ f O.
+-- Local proof blocks only; no declaration or export added. Not executed in Lean.
+  let Dv (v : Z) (g : Z → B) (p : Z) : B := fderiv ℝ g p v
+  have swapD {g : Z → B} (sg : ContDiffOn ℝ ∞ g O) (v w : Z) :
+      Set.EqOn (Dv v (Dv w g)) (Dv w (Dv v g)) O := by
+    intro p hp
+    have hg : ContDiffAt ℝ ∞ g p := sg.contDiffAt (op.mem_nhds hp)
+    have dg : DifferentiableAt ℝ (fderiv ℝ g) p :=
+      (hg.fderiv_right (m := 1) (by simp)).differentiableAt one_ne_zero
+    have read (a b : Z) : Dv a (Dv b g) p = fderiv ℝ (fderiv ℝ g) p a b := by
+      let ev := ContinuousLinearMap.apply ℝ B b
+      change fderiv ℝ (ev ∘ fderiv ℝ g) p a = _
+      rw [fderiv_comp p ev.differentiableAt dg, ev.fderiv] <;> rfl
+    rw [read v w, read w v]
+    exact (hg.isSymmSndFDerivAt (by simp)) v w
+  have sD {g : Z → B} (sg : ContDiffOn ℝ ∞ g O) (v : Z) :
+      ContDiffOn ℝ ∞ (Dv v g) O :=
+    (sg.fderiv_of_isOpen op (m := ∞) (by simp)).clm_apply contDiffOn_const
+  have sameD {g h : Z → B} (eq : Set.EqOn g h O) (v : Z) :
+      Set.EqOn (Dv v g) (Dv v h) O := by
+    intro p hp
+    have near : g =ᶠ[𝓝 p] h := (op.mem_nhds hp).mono fun _ hu ↦ eq hu
+    exact congrArg (fun A : Z →L[ℝ] B ↦ A v) (near.fderiv_eq (𝕜 := ℝ))
+  have smoothWord (g : Z → B) (sg : ContDiffOn ℝ ∞ g O) (l : List Z) :
+      ContDiffOn ℝ ∞ (l.foldr Dv g) O := by
+    induction l with
+    | nil => exact sg
+    | cons v l ih => exact sD ih v
+  have reorder {l m : List Z} (h : l.Perm m) :
+      Set.EqOn (l.foldr Dv f) (m.foldr Dv f) O := by
+    induction h with
+    | nil => intro p hp; rfl
+    | cons v _ ih => exact sameD ih v
+    | swap a b l => exact swapD (smoothWord f sf l) b a
+    | trans _ _ ih₁ ih₂ => intro p hp; exact (ih₁ hp).trans (ih₂ hp)
+  have swapBlocks (ws vs : List Z) : Set.EqOn
+      (ws.foldr Dv (vs.foldr Dv f)) (vs.foldr Dv (ws.foldr Dv f)) O := by
+    simpa only [List.foldr_append] using
+      (reorder (List.perm_append_comm : (ws ++ vs).Perm (vs ++ ws)))
+  have unpack (g : Z → B) (sg : ContDiffOn ℝ ∞ g O) :
+      ∀ (l : ℕ) (w : Fin l → Z), Set.EqOn
+      (fun p ↦ iteratedFDeriv ℝ l g p w) ((List.ofFn w).foldr Dv g) O := by
+    intro l
+    induction l with
+    | zero => intro w p hp; simp only [List.ofFn_zero, List.foldr_nil, iteratedFDeriv_zero_apply]
+    | succ l ih =>
+      intro w p hp
+      have h : DifferentiableAt ℝ (iteratedFDeriv ℝ l g) p :=
+        (sg.contDiffAt (op.mem_nhds hp)).differentiableAt_iteratedFDeriv (by simp)
+      simpa only [List.ofFn_succ, List.foldr_cons] using
+        (h.iteratedFDeriv_succ_apply_left' (m := w)).trans (sameD (ih (Fin.tail w)) (w 0) hp)
+```
+### Local affine slices
+
+The two sets are the actual open inverse images. The linear map need not be injective or onto. The within-derivative rule uses both genuine UniqueDiffOn facts, followed by the open-set identity and translation rule. These are the pinned ContDiff/Basic421 and ContDiff/FTaylorSeries908,959 APIs.
+
+```lean
+  have readSlice {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      (L : V →L[ℝ] Z) (b : Z) (g : Z → B) (sg : ContDiffOn ℝ ∞ g O)
+      (x : V) (hx : b + L x ∈ O) (l : ℕ) (w : Fin l → V) :
+      iteratedFDeriv ℝ l (fun y ↦ g (b + L y)) x w =
+        iteratedFDeriv ℝ l g (b + L x) (fun a ↦ L (w a)) := by
+    let shift : Z → Z := fun z ↦ b + z
+    let S₁ := shift ⁻¹' O
+    let S₂ := L ⁻¹' S₁
+    have reg : ContDiff ℝ ∞ shift := contDiff_const.add contDiff_id
+    have h₁ : IsOpen S₁ := op.preimage reg.continuous
+    have h₂ : IsOpen S₂ := h₁.preimage L.continuous
+    have in₁ : L x ∈ S₁ := hx
+    have in₂ : x ∈ S₂ := hx
+    have gs : ContDiffOn ℝ ∞ (g ∘ shift) S₁ := sg.comp reg.contDiffOn (fun _ hy ↦ hy)
+    have jet := L.iteratedFDerivWithin_comp_right gs h₁.uniqueDiffOn h₂.uniqueDiffOn in₁ (i := l) (by simp)
+    rw [iteratedFDerivWithin_of_isOpen l h₂ in₂, iteratedFDerivWithin_of_isOpen l h₁ in₁] at jet
+    calc
+      _ = iteratedFDeriv ℝ l (fun z ↦ g (b + z)) (L x) (fun a ↦ L (w a)) :=
+        congrArg (fun T : V [×l]→L[ℝ] B ↦ T w) jet
+      _ = _ := congrArg (fun T : Z [×l]→L[ℝ] B ↦ T (fun a ↦ L (w a)))
+        (iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := g) l b (L x))
+  have wordSlice {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      (L : V →L[ℝ] Z) (b : Z) (g : Z → B) (sg : ContDiffOn ℝ ∞ g O)
+      (x : V) (hx : b + L x ∈ O) (l : ℕ) (w : Fin l → V) :
+      iteratedFDeriv ℝ l (fun y ↦ g (b + L y)) x w =
+        (List.ofFn (fun a ↦ L (w a))).foldr Dv g (b + L x) :=
+    (readSlice L b g sg x hx l w).trans (unpack g sg l (fun a ↦ L (w a)) hx)
+```
+### Full mixed continuous multilinear maps
+
+The first equality reads all fixed directions. The final block recovers the complete continuous multilinear map by its real evaluation map and extensionality. It preserves the same base point and the actual order of affine insertions. The required smoothness belongs to the displayed function on O. The norm-tower identity alone would not prove this equality.
+
+```lean
+-- Additional context: p:Z, hp:p∈O. Uses the preceding local blocks.
+  have nested {A V : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+      [NormedAddCommGroup V] [NormedSpace ℝ V] (I : A →L[ℝ] Z) (J : V →L[ℝ] Z)
+      (h k : ℕ) (w : Fin h → A) (v : Fin k → V) :
+      iteratedFDeriv ℝ h (fun a : A ↦ iteratedFDeriv ℝ k
+        (fun b : V ↦ f (p + I a + J b)) 0 v) 0 w =
+        (List.ofFn (fun j ↦ I (w j))).foldr Dv
+          ((List.ofFn (fun j ↦ J (v j))).foldr Dv f) p := by
+    let tail := (List.ofFn (fun j ↦ J (v j))).foldr Dv f
+    have st : ContDiffOn ℝ ∞ tail O := smoothWord f sf _
+    have cp : Continuous (fun a : A ↦ p + I a) := continuous_const.add I.continuous
+    have good : ∀ᶠ a : A in 𝓝 0, p + I a ∈ O :=
+      cp.continuousAt.preimage_mem_nhds (op.mem_nhds (by simpa only [map_zero, add_zero] using hp))
+    have near : (fun a : A ↦ iteratedFDeriv ℝ k (fun b : V ↦ f (p + I a + J b)) 0 v) =ᶠ[𝓝 0]
+        (fun a : A ↦ tail (p + I a)) := by
+      filter_upwards [good] with a ha
+      simpa only [map_zero, add_zero] using
+        wordSlice J (p + I a) f sf 0 (by simpa only [map_zero, add_zero] using ha) k v
+    calc
+      _ = iteratedFDeriv ℝ h (fun a : A ↦ tail (p + I a)) 0 w :=
+        congrArg (fun T : A [×h]→L[ℝ] B ↦ T w) ((near.iteratedFDeriv ℝ h).eq_of_nhds)
+      _ = _ := by simpa only [map_zero, add_zero] using
+                    wordSlice I p tail st 0 (by simpa only [map_zero, add_zero] using hp) h w
+  have mixedRead {A V : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+      [NormedAddCommGroup V] [NormedSpace ℝ V] (I : A →L[ℝ] Z) (J : V →L[ℝ] Z)
+      (h k : ℕ) (w : Fin h → A) (v : Fin k → V) :
+      iteratedFDeriv ℝ h (fun a : A ↦ iteratedFDeriv ℝ k (fun b : V ↦ f (p + I a + J b)) 0 v) 0 w =
+      iteratedFDeriv ℝ k (fun b : V ↦ iteratedFDeriv ℝ h (fun a : A ↦ f (p + J b + I a)) 0 w) 0 v :=
+    (nested I J h k w v).trans ((swapBlocks _ _ hp).trans (nested J I k h v w).symm)
+  have mixedJet {A V : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+      [NormedAddCommGroup V] [NormedSpace ℝ V] (I : A →L[ℝ] Z) (J : V →L[ℝ] Z)
+      (h k : ℕ) (w : Fin h → A) :
+      iteratedFDeriv ℝ h (fun a : A ↦ iteratedFDeriv ℝ k
+        (fun b : V ↦ f (p + I a + J b)) 0) 0 w =
+      iteratedFDeriv ℝ k (fun b : V ↦ iteratedFDeriv ℝ h
+        (fun a : A ↦ f (p + J b + I a)) 0 w) 0 := by
+    let M := fun a : A ↦ iteratedFDeriv ℝ k (fun b : V ↦ f (p + I a + J b)) 0
+    let P := fun a : A ↦ p + I a
+    let cut : (Z [×k]→L[ℝ] B) →L[ℝ] (V [×k]→L[ℝ] B) :=
+      ContinuousMultilinearMap.compContinuousLinearMapL (F := B) (fun _ : Fin k ↦ J)
+    have sP : ContDiff ℝ ∞ P := contDiff_const.add I.contDiff
+    have hp₀ : P 0 ∈ O := by simpa only [P, map_zero, add_zero] using hp
+    have good : ∀ᶠ a in 𝓝 (0 : A), P a ∈ O :=
+      sP.continuous.continuousAt.preimage_mem_nhds (op.mem_nhds hp₀)
+    have germ : M =ᶠ[𝓝 (0 : A)] cut ∘ iteratedFDeriv ℝ k f ∘ P := by
+      filter_upwards [good] with a ha
+      apply ContinuousMultilinearMap.ext
+      intro v
+      simpa only [map_zero, add_zero] using
+        readSlice J (P a) f sf 0 (by simpa only [map_zero, add_zero] using ha) k v
+    have reg : ContDiffAt ℝ ∞ M 0 :=
+      (cut.contDiff.contDiffAt.comp 0 (((sf.contDiffAt (op.mem_nhds hp₀)).iteratedFDeriv_right
+        (m := ∞) (i := k) (by simp)).comp 0 sP.contDiffAt)).congr_of_eventuallyEq germ
+    apply ContinuousMultilinearMap.ext
+    intro v
+    let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin k ↦ V) B v
+    have read := ev.iteratedFDeriv_comp_left reg (i := h) (by simp)
+    exact (congrArg (fun Q : A [×h]→L[ℝ] B ↦ Q w) read).symm.trans
+      (mixedRead I J h k w v)
+```
+### Actual width coefficient and its observer jet
+
+AngularGaussianSourceRows554--571 defines the original widthCoefficientMap with exactly one inverse factorial, while materialWidthCoefficient_apply holds the angle, center and offset fixed during width differentiation. This local specialization retains that field. The factorial is nonzero even for j=0; it is used to recover regularity of the unnormalized derivative, not charged again in the price. The full globally smooth model F is the genuine auxiliary raw Gaussian model; equality with the physical source is used only on its previously purchased valid window.
+
+```lean
+-- Actual F=gaussianTensorRead T menuEta, sF:ContDiff ℝ ∞ F, theta and y fixed.
+-- J0 x=materialWidthCoefficient j F ((theta,x),y); Q s x=F ((theta,(s,x)),y).
+-- H x=iteratedDeriv j (fun a ↦ Q a x) 0; g(s,x)=Q s x; p0=(0,z).
+-- I=inl, J=inr. hMx is the preceding mixedJet on g at p0, with width directions all 1.
+  have inWX (a : ℝ) (b : X) : p₀ + I a + J b = (a,z+b) := by
+    apply Prod.ext <;> simp [p₀,I,J]
+  have inXW (b : X) (a : ℝ) : p₀ + J b + I a = (a,z+b) := by
+    apply Prod.ext <;> simp [p₀,I,J]
+  have lf : (fun a : ℝ ↦ iteratedFDeriv ℝ k (fun b : X ↦ g (p₀+I a+J b)) 0) =
+      (fun a ↦ iteratedFDeriv ℝ k (Q a) z) := by
+    funext a
+    simp only [inWX]
+    exact (iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := Q a) k z 0).trans
+      (congrArg (iteratedFDeriv ℝ k (Q a)) (add_zero z))
+  have rf : (fun b : X ↦ iteratedFDeriv ℝ j (fun a : ℝ ↦ g (p₀+J b+I a)) 0 (fun _ ↦ 1)) =
+      (fun b : X ↦ H (z+b)) := by
+    funext b
+    simp only [inXW] <;> rfl
+  rw [lf,rf,iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := H) k z 0,add_zero] at hMx
+  have mx : iteratedDeriv j (fun a ↦ iteratedFDeriv ℝ k (Q a) z) 0 =
+      iteratedFDeriv ℝ k H z := hMx
+  have hJ (x : X) : J₀ x = ((j.factorial : ℝ)⁻¹) • H x :=
+    materialWidthCoefficient_apply j F sF θ x y
+  have hfac : (j.factorial : ℝ) ≠ 0 := by positivity
+  have smoothJ : ContDiff ℝ ∞ J₀ :=
+    (materialWidthCoefficient_smooth j F sF).comp
+      ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)
+  have rawH : H = fun x ↦ (j.factorial : ℝ) • J₀ x := by
+    funext x
+    rw [hJ x, smul_smul, mul_inv_cancel₀ hfac, one_smul]
+  have smoothH : ContDiff ℝ ∞ H := by
+    rw [rawH]
+    exact ContDiff.const_smul _ smoothJ
+  have widthJet : iteratedFDeriv ℝ k J₀ z =
+      ((j.factorial:ℝ)⁻¹) • iteratedDeriv j (fun a ↦ iteratedFDeriv ℝ k (Q a) z) 0 := by
+    rw [funext hJ,
+      iteratedFDeriv_const_smul_apply' (smoothH.contDiffAt.of_le (by simp)), mx]
+```
+### Actual observer projection and width directions
+
+Let H be the original angle integral of the eta-localized uncut tensor model. Its inner ordered-slot reader includes the original inverse transport and D.ofNativeSlots. Put the original outer transport Qtransport inside once, defining A=Qtransport composed with H. The bound C1 below is norm(Qtransport)*C*law0.real univ when C is the per-angle bound. If the input price has already integrated the angle law, do not multiply that mass again.
+
+On the fixed compact angle times closed width slab times tsupport eta, the actual gaussianTensorRead_price supplies all joint derivatives through N=q+1+grade. At a center outside tsupport eta, eta vanishes as a germ, so weightedGaussianMark_slot kills the whole tensor as a germ, including every derivative. Vanishing only at a point is insufficient. The projection argument gives a bound at every center and every offset without swapping a.e. quantifiers.
+
+A pure width direction is ((1,-Y),0) and has norm max(1,norm Y); an observer direction has norm at most one. The joint map in both width and center only has the larger bound 1+norm Y. The following proof uses the separate directions, so k does not introduce k extra powers of norm Y. It still purchases joint derivative order q+1+k. material_jet_tower_norm is used here only for norms, where it is legitimate.
+
+```lean
+-- W=(Real×X)×X; A=Qtransport∘H is the same angle-integrated, eta-localized uncut model.
+-- smoothA:ContDiff Real infinity A; C1=norm Qtransport*(C*law0.real univ)>=0.
+-- raw controls the actual joint derivatives through N=q+1+grade at every center, on the paid width window S.
+  let I : X →L[ℝ] W := (ContinuousLinearMap.inl ℝ (ℝ × X) X).comp (ContinuousLinearMap.inr ℝ ℝ X)
+  have oneI : ‖I‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    change ‖(((0:ℝ),v),(0:X))‖ ≤ 1 * ‖v‖
+    simp [Prod.norm_def]
+  let pull : (W [×k]→L[ℝ] B) →L[ℝ] (X [×k]→L[ℝ] B) :=
+    ContinuousMultilinearMap.compContinuousLinearMapL (F := B) (fun _ : Fin k ↦ I)
+  have onePull : ‖pull‖ ≤ 1 :=
+    (ContinuousMultilinearMap.norm_compContinuousLinearMapL_le B (fun _ : Fin k ↦ I)).trans (by
+      simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
+        (pow_le_one₀ (n:=k) (norm_nonneg I) oneI))
+  let Bfield : W → (X [×k]→L[ℝ] B) := pull ∘ iteratedFDeriv ℝ k A
+  have jets := smoothA.iteratedFDeriv_right (m := ∞) (i := k) (by simp)
+  have smoothB : ContDiff ℝ ∞ Bfield := pull.contDiff.comp jets
+  have sharp (Y : X) (s : ℝ) (hs : s ∈ S) (z : X) (m : ℕ) (hm : m ≤ q+1) :
+      ‖iteratedFDeriv ℝ m (fun a : ℝ ↦ Bfield ((a,z-a•Y),Y)) s‖ ≤
+        (C₁*Real.exp (-b*‖Y‖^2)) * (max 1 ‖Y‖)^m := by
+    let v : W := ((1,-Y),0)
+    let ℓ := (ContinuousLinearMap.id ℝ ℝ).smulRight v
+    let base : W := ((0,z),Y)
+    have onLine (a : ℝ) : base + ℓ a = ((a,z-a•Y),Y) := by
+      simp [base,ℓ,v,sub_eq_add_neg]
+    have hℓ : ‖ℓ‖ ≤ max 1 ‖Y‖ := by
+      apply ContinuousLinearMap.opNorm_le_bound _ (zero_le_one.trans (le_max_left _ _))
+      intro a
+      change ‖a • v‖ ≤ _
+      simp only [norm_smul]
+      have hv : ‖v‖ = max 1 ‖Y‖ := by simp [v,Prod.norm_def]
+      rw [hv,mul_comm]
+    have line := material_affine_slice_jet Bfield smoothB base ℓ s m
+    simp only [onLine] at line
+    rw [line]
+    apply ((iteratedFDeriv ℝ m Bfield ((s,z-s•Y),Y)).norm_compContinuousLinearMap_le _).trans
+    simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+    apply mul_le_mul _ (pow_le_pow_left₀ (norm_nonneg ℓ) hℓ m) (pow_nonneg (norm_nonneg ℓ) m)
+      (mul_nonneg hC₁ (Real.exp_pos _).le)
+    change ‖iteratedFDeriv ℝ m (pull ∘ iteratedFDeriv ℝ k A) _‖ ≤ _
+    rw [pull.iteratedFDeriv_comp_left jets.contDiffAt (by simp)]
+    apply (pull.norm_compContinuousMultilinearMap_le _).trans
+    apply (mul_le_of_le_one_left (norm_nonneg _) onePull).trans
+    rw [material_jet_tower_norm]
+    exact raw Y s hs (z-s•Y) (m+k) (by omega)
+```
+### The two genuine integral tables
+
+The common measure is the original native offset measure (volume for the actual G). In the first table, fix s and integrate f_s(z,Y)=A((s,z-s*Y),Y), paying observer orders through grade. The affine insertion in z has norm at most one. Its integral_jet identifies the full observer derivative with the integral of Bfield. In the second table, fix k,z and integrate Bfield((s,z-s*Y),Y) as a function of s with values in the actual k-linear map space, paying only q+1 width orders. Both use the same fields and measure.
+
+The measurable variable in this record is Y in the actual E n, which is Borel and second countable. No Borel or separability assumption is added to the arbitrary parameter space V. SpatialMaterialRows717--720 really defines MaterialIntegralRows.value_integrable; with its original hz it can move Qtransport across the original integral. ContinuousLinearMap.integral_comp_comm has direction integral(Q f)=Q(integral f), so the reverse rewrite is required if U is initially written with the transport outside. Starting with A inside avoids another movement.
+
+```lean
+-- Offset X is the original E n, with its actual Borel/second-countable structure and native measure mu.
+-- Generic parameter V needs no additional measurable structure. Complete B' is the actual CML-valued target.
+  have pack {V B' : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      [NormedAddCommGroup B'] [NormedSpace ℝ B'] [CompleteSpace B']
+      (f : V × X → B') (sf : ContDiff ℝ ∞ f) (l : ℕ) (O : Set V) (op : IsOpen O)
+      (env : X → ℝ) (pos : ∀ y, 0 ≤ env y) (integral : Integrable env μ)
+      (bd : ∀ y v, v ∈ O → ∀ h ≤ l, ‖iteratedFDeriv ℝ h (fun t ↦ f (t,y)) v‖ ≤ env y) :
+      MaterialIntegralRows l ⟨1,one_pos⟩ O μ (fun y v ↦ f (v,y)) := by
+    refine { openDomain := op,
+             regular := ae_of_all _ (fun y ↦ (sf.comp (contDiff_id.prodMk contDiff_const)).contDiffOn),
+             measurable := ?_, envelope := fun _ ↦ env,
+             nonnegative := fun _ _ ↦ ae_of_all _ pos, integrable := fun _ _ ↦ integral,
+             bound := ?_ }
+    · intro h _ v _
+      let L := ContinuousLinearMap.inl ℝ V X
+      let R : ((V × X) [×h]→L[ℝ] B') →L[ℝ] (V [×h]→L[ℝ] B') :=
+        ContinuousMultilinearMap.compContinuousLinearMapL (F := B') (fun _ : Fin h ↦ L)
+      have same : (fun y ↦ iteratedFDeriv ℝ h (fun t : V ↦ f (t,y)) v) =
+          (fun y : X ↦ R (iteratedFDeriv ℝ h f (v,y))) := by
+        funext y
+        have pair (t : V) : ((0:V),y) + L t = (t,y) := by simp [L]
+        simpa only [pair] using material_affine_slice_jet f sf ((0:V),y) L v h
+      rw [same]
+      exact (R.continuous.comp ((sf.iteratedFDeriv_right (m := ∞) (i := h) (by simp)).continuous.comp
+        (continuous_const.prodMk continuous_id))).aestronglyMeasurable
+    · intro h hh
+      apply ae_of_all
+      intro y v hv
+      simpa only [one_pow,one_mul] using bd y v hv h hh
+```
+### One integrable envelope for the width table
+
+This envelope dominates every width order m<=q+1 because max(1,norm Y)>=1. The same b>0 is the actual post-angular Gaussian exponent. Absorption spends half of b. The native measure domination is the original one; for volume, integrable_floor_gaussian supplies the specialization including n=0. The outer price is the single integral of E, not (q+2) copies of that integral merely because the convenient rows.price sums all orders.
+
+```lean
+-- h=q+1, C1>=0, 0<b. Native mu and its real domination data mass/dom are the original ones.
+  let E := fun Y : X ↦ (C₁*Real.exp (-b*‖Y‖^2))*(max 1 ‖Y‖)^h
+  let Aₕ := (h.factorial:ℝ)*Real.exp (1+1/(2*b))
+  have Epos (Y : X) : 0 ≤ E Y := mul_nonneg (mul_nonneg hC₁ (Real.exp_pos _).le)
+    (pow_nonneg (zero_le_one.trans (le_max_left _ _)) _)
+  have Eint : Integrable E μ := by
+    have gauss : Integrable (fun Y : X ↦ Real.exp (-(b/2)*‖Y‖^2)) μ :=
+      GaussianSourcePlan.native_gaussian_integrable μ mass dom (half_pos hb)
+    have continuousE : Continuous E := by dsimp [E]; fun_prop
+    apply (gauss.const_mul (C₁*Aₕ)).mono' continuousE.aestronglyMeasurable
+    apply ae_of_all
+    intro Y
+    rw [Real.norm_eq_abs,abs_of_nonneg (Epos Y)]
+    have m : max 1 ‖Y‖ ≤ 1+‖Y‖ := max_le (by linarith [norm_nonneg Y]) (by linarith)
+    calc
+      _ = C₁*((max 1 ‖Y‖)^h * Real.exp (-b*‖Y‖^2)) := by dsimp [E]; ring
+      _ ≤ C₁*(Aₕ*Real.exp (-(b/2)*‖Y‖^2)) :=
+        mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_right (pow_le_pow_left₀
+          (zero_le_one.trans (le_max_left _ _)) m h) (Real.exp_pos _).le).trans
+            (absorb_gaussian_power h hb ‖Y‖ (norm_nonneg _))) hC₁
+      _ = _ := (mul_assoc _ _ _).symm
+```
+### Finite regularity without a further derivative purchase
+
+A table through l only proves the needed finite regularity. It does not by itself prove smoothness to every order. The highest derivative is continuous by its own integrable envelope and dominated convergence; only j<l uses the j+1 row. Thus the q+1+k joint purchase is not silently increased to q+2+k. This is the pinned ContDiff/Defs816 criterion and the DominatedConvergence68 call, with the same common a.e. bound and actual strongly measurable fields.
+
+```lean
+-- R:MaterialIntegralRows l <1,one_pos> O mu f; op=R.openDomain.
+-- g j x=integral_y iteratedFDeriv j (f y) x; mean x=integral_y f y x.
+-- Actual finite-dimensional offset X, complete actual output B'. Only rows through l are used.
+  have germ (j : ℕ) (hj : j ≤ l) (x : V) (hx : x ∈ O) :
+      iteratedFDerivWithin ℝ j mean O =ᶠ[𝓝 x] g j :=
+    (op.mem_nhds hx).mono fun w hw ↦ ((iteratedFDerivWithin_of_isOpen j op) hw).trans (R.integral_jet hj hw)
+  have finiteReg : ContDiffOn ℝ l mean O := by
+    apply (contDiffOn_nat_iff_continuousOn_differentiableOn op.uniqueDiffOn).2
+    constructor
+    · intro j hj x hx
+      have cont : ContinuousAt (g j) x :=
+        tendsto_integral_filter_of_dominated_convergence (R.envelope j)
+          ((op.mem_nhds hx).mono fun w hw ↦ R.measurable j hj w hw)
+          ((op.mem_nhds hx).mono fun w hw ↦ (R.bound j hj).mono fun y hy ↦ by
+            simpa only [one_pow,one_mul] using hy w hw)
+          (R.integrable j hj) (R.regular.mono fun y hy ↦
+            ((hy.contDiffAt (op.mem_nhds hx)).continuousAt_iteratedFDeriv (k:=j) (by simp)))
+      exact (cont.congr_of_eventuallyEq (germ j hj x hx)).continuousWithinAt
+    · intro j hj x hx
+      have next : j+1 ≤ l := hj
+      let c := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j+1) ↦ V) B'
+      have diff : HasFDerivAt (g j) (∫ y, fderiv ℝ (iteratedFDeriv ℝ j (f y)) x ∂μ) x := by
+        apply hasFDerivAt_integral_of_dominated_of_fderiv_le (μ:=μ) (s:=O) (bound:=R.envelope (j+1)) (op.mem_nhds hx)
+        · exact (op.mem_nhds hx).mono fun w hw ↦ R.measurable j hj.le w hw
+        · exact R.jet_integrable hj.le hx
+        · exact c.continuous.comp_aestronglyMeasurable (R.measurable (j+1) next x hx)
+        · filter_upwards [R.bound (j+1) next] with y hy
+          intro w hw
+          simpa only [norm_fderiv_iteratedFDeriv,one_pow,one_mul] using hy w hw
+        · exact R.integrable _ next
+        · filter_upwards [R.regular] with y hy
+          intro w hw
+          exact ((hy.contDiffAt (op.mem_nhds hw)).differentiableAt_iteratedFDeriv (by simp)).hasFDerivAt
+      exact (diff.congr_of_eventuallyEq (germ j hj.le x hx)).differentiableAt.differentiableWithinAt
+```
+### The original weighted observer remainder
+
+To avoid feeding a merely finite-smooth U into an infinity-smooth permutation lemma, perform mixedJet on the genuinely globally smooth per-offset model A first. For h<=q define the actual coefficient integrand J_h(z,Y)=(h!)^(-1)*partial_s^h A((s,z-s*Y),Y)|s=0. Its joint smoothness follows from the original raw model and evaluation on the variable width direction. The same sharp bound buys its observer rows through grade. First the original value expansion and right-polynomial uniqueness identify C_h with the integral of J_h on the common open observer window O. Then integral_jet on those rows, the per-offset mixed identity, and the width table give the full identity
+
+D_z^k C_h(z) = (h!)^(-1) * partial_s^h(D_z^k U(s,z))|s=0.
+
+This route uses only the same finite joint order N for the paid integrals. It neither declares the physical cut family smooth at width zero nor infers derivative prices from pointwise O estimates. The local variables regC,coef,uReg,regular,highest in the following final algebra are supplied by that construction and its genuine integrable envelope; they are not a proposed new public finished-error premise.
+
+```lean
+-- Same original U,C on common open V; z∈V; k≤actual grade; Phi s=D_z^k(U s) z.
+-- regC,coef,uReg,regular,highest are supplied from the same smooth localized kernel,
+-- its genuine integral rows and the preceding mixedJet; they are not new finished-error assumptions.
+-- hr:0<cap, hd:d∈Icc 0 cap, hdelta:0≤delta; highest bounds width order q+1 by M_k.
+  let cut := Finset.range (q+1)
+  let P : X → B := fun x ↦ ∑ j ∈ cut, d^j • C j x
+  have termReg (j : ℕ) (hj : j ∈ cut) : ContDiffAt ℝ k (fun x ↦ d^j • C j x) z :=
+    ContDiffAt.const_smul _ (regC j (Nat.le_of_lt_succ (Finset.mem_range.mp hj)))
+  have pReg : ContDiffAt ℝ k P z := ContDiffAt.sum termReg
+  have pJet : iteratedFDeriv ℝ k P z = materialTaylorPolynomial q Φ d := by
+    change iteratedFDeriv ℝ k (fun x ↦ ∑ j ∈ cut, d^j • C j x) z = _
+    rw [iteratedFDeriv_fun_sum_apply termReg]
+    unfold materialTaylorPolynomial
+    apply Finset.sum_congr rfl
+    intro j hj
+    have le : j ≤ q := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
+    rw [iteratedFDeriv_const_smul_apply' (regC j le), coef j le, smul_smul]
+  have difference : iteratedFDeriv ℝ k (fun x ↦ U d x - P x) z =
+      Φ d - materialTaylorPolynomial q Φ d := by
+    change iteratedFDeriv ℝ k (U d - P) z = _
+    rw [iteratedFDeriv_sub_apply uReg pReg, pJet]
+  have rem := materialTaylor_remainder (q := q) Φ (C := M_k) hr regular highest hd
+  have paid : δ^k * ‖iteratedFDeriv ℝ k (fun x ↦ U d x - P x) z‖ ≤
+      (δ^k * M_k / (q.factorial:ℝ)) * d^(q+1) := by
+    rw [difference]
+    calc
+      _ ≤ δ^k * (M_k * d^(q+1) / (q.factorial:ℝ)) :=
+        mul_le_mul_of_nonneg_left rem (pow_nonneg hδ _)
+      _ = _ := by ring
+```
+
+For the original G.exists_nativeReading_rows, the actual outer integral method is rows.integral_jet, with rows.jet_integrable and rows.weighted. It is not the different angular table's mean_jet method. Taking the real delta argument to ready gives the same delta^k of MTJ#41; alternatively the stronger unweighted bound can be multiplied by the actual delta<=1. The true grade is quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0:Fin2).castSucc; grade+3 belongs to a different movement budget.
+
+The final #41 inequality still combines the original left quadrature error A-sampled with the right continuum error leading-A for the same nodes, rules, width, placement and means. Apply the original quadrature_bilinear_jet only after the common-window identities and the complete multilinear estimate. Operator transport between actual observer charts uses the same R and its previously purchased derivatives through the required k+1. A strict power gain can absorb a fixed fee only into a genuinely positive remaining wallet at an already valid amplitude cap; if raw.meanError 0 is zero, the error must actually vanish. This does not select a later threshold for an already-fixed initial amplitude.
+### Finite original widths and named scalar support
+
+For a fixed G,pol,label and history, siteIntensity is pointwise linear in the named scalar field; its site selection is independent of d. Q+1 distinct legal widths suffice for exact scalar polynomial recovery. Their genuine compact supports may differ; their finite union remains compact inside the same D.domain. No topological support conclusion follows merely from a total Cov integral cancelling, or from summing different labels before recovery. The code below uses the pinned Roots737 theorem, not a new Vandermonde implementation. The paid supports are obligations on the real original source, not facts supplied by D.vanishes, an observation partition or positivity alone.
+
+```lean
+-- Fixed same G,pol,a,L=G.mother pol a and history t; Q:Nat.
+-- d:Fin(Q+1)→Real injective; K:Fin(Q+1)→Set X compact with K k⊆D.domain.
+-- Each original width is legal; paid k:tsupport(L.siteIntensity(tot(d k)))⊆K k.
+  let tot (d : ℝ) : MeanIntensityField A := fun z b l ↦
+    ∑ j ∈ Finset.range (Q+1), d^j • (t j z b l)
+  have readTot (d : ℝ) (x : E n) : L.siteIntensity (tot d) x =
+      ∑ j ∈ Finset.range (Q+1), d^j • L.siteIntensity (t j) x := by
+    cases h : L.site x with
+    | none => simp [MaterialPrimarySource.siteIntensity, h]
+    | some p =>
+      rcases p with ⟨z, b, l⟩
+      simp only [MaterialPrimarySource.siteIntensity, h, tot]
+  let U : Set (E n) := ⋃ k : Fin (Q+1), K k
+  have cu : IsCompact U := isCompact_iUnion ck
+  have iu : U ⊆ D.domain := Set.iUnion_subset inside
+  have off (x : E n) (hx : x ∉ U) (m : ℕ) (hm : m ≤ Q) :
+      L.siteIntensity (t m) x = 0 := by
+    let c : ℕ → ℝ := fun j ↦ L.siteIntensity (t j) x
+    let p : Polynomial ℝ := ∑ j ∈ Finset.range (Q+1), Polynomial.monomial j (c j)
+    have deg : p.natDegree ≤ Q :=
+      Polynomial.natDegree_sum_le_of_forall_le (Finset.range (Q+1))
+        (fun j ↦ Polynomial.monomial j (c j)) (fun j hj ↦
+          (Polynomial.natDegree_monomial_le (c j)).trans (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)))
+    have ev (k : Fin (Q+1)) : p.eval (d k) = 0 := by
+      have outside : x ∉ K k := fun h ↦ hx (Set.mem_iUnion.mpr ⟨k,h⟩)
+      have zero : L.siteIntensity (tot (d k)) x = 0 :=
+        image_eq_zero_of_notMem_tsupport (fun h ↦ outside (paid k h))
+      calc
+        _ = ∑ j ∈ Finset.range (Q+1), c j * (d k)^j := by
+          simp only [p, Polynomial.eval_finsetSum, Polynomial.eval_monomial]
+        _ = ∑ j ∈ Finset.range (Q+1), (d k)^j • c j := by
+          apply Finset.sum_congr rfl
+          intro j _
+          exact mul_comm _ _
+        _ = 0 := (readTot (d k) x).symm.trans zero
+    have hp : p = 0 := Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero p inj ev (by
+      rw [Fintype.card_fin]; omega)
+    have coeff : p.coeff m = c m := calc
+      _ = ∑ j ∈ Finset.range (Q+1), (Polynomial.monomial j (c j)).coeff m :=
+        Polynomial.finsetSum_coeff _ _ _
+      _ = (Polynomial.monomial m (c m)).coeff m :=
+        Finset.sum_eq_single_of_mem m (Finset.mem_range.mpr (Nat.lt_succ_iff.mpr hm))
+          (fun j _ h ↦ Polynomial.coeff_monomial_of_ne (c j) h.symm)
+      _ = c m := Polynomial.coeff_monomial_same _ _
+    exact coeff.symm.trans ((congrArg (fun P : Polynomial ℝ ↦ P.coeff m) hp).trans
+      (Polynomial.coeff_zero m))
+  have support (m : ℕ) (hm : m ≤ Q) : tsupport (L.siteIntensity (t m)) ⊆ U := by
+    apply closure_minimal _ cu.isClosed
+    intro x nonzero
+    by_contra hx
+    exact nonzero (off x hx m hm)
+```
+### A continuous weight may vanish
+
+The bare named intensity need not have internal compact support. One may instead use the actual weighted scalar: keep the original Jacobian, G.weights and mark.weight together in B(d), and never divide a possibly zero factor. If the same polynomial times this continuous weight is zero on the whole positive interval outside a closed center set, every history coefficient times the same weight vanishes on that interval. If B is nonzero at one width, it is nonzero on an open subinterval, so the polynomial has infinitely many roots. If B is zero there, the desired product is zero directly.
+
+For the actual G, continuity in width comes from CenteredGaussianMenu.mark_smooth.weight composed with d->(d,x); the angle density and Jacobian are fixed in d. Pointwise J can be removed only on the real D.domain using its actual nonzeroJacobian, but no removal is needed here. If only Q+1 discrete products are known, a varying B could vanish at all those samples; the earlier finite scalar argument cannot then be reused. If the actual menu has a width-independent B0, use p*Polynomial.C B0 and coeff_mul_C, preserving the B0=0 case.
+
+```lean
+-- Scalar polynomial is from the same fixed history and named label at fixed center and angle.
+-- B may contain the original Jacobian and angle/mark weight; it is never divided out.
+  have weightedCoeffs (p : Polynomial ℝ) (B : ℝ → ℝ) (s : ℝ)
+      (hB : Continuous B)
+      (off : ∀ d ∈ Set.Ioo 0 s, p.eval d * B d = 0) :
+      ∀ j : ℕ, ∀ d ∈ Set.Ioo 0 s, p.coeff j * B d = 0 := by
+    intro j d hd
+    by_cases hb : B d = 0
+    · rw [hb, mul_zero]
+    let U : Set ℝ := Set.Ioo 0 s ∩ {y : ℝ | B y = 0}ᶜ
+    have op : IsOpen U := isOpen_Ioo.inter (isClosed_eq hB continuous_const).isOpen_compl
+    obtain ⟨l, r, hlr, incl⟩ := op.exists_Ioo_subset ⟨d, hd, hb⟩
+    have hp : p = 0 := p.eq_zero_of_infinite_isRoot ((Set.Ioo_infinite hlr).mono (by
+      intro y hy
+      have hyU := incl hy
+      change p.eval y = 0
+      exact (mul_eq_zero.mp (off y hyU.1)).resolve_right hyU.2))
+    simp [hp]
+```
+### Zero width jets and genuine center zero germs
+
+Use the same smooth resolved representative to pass from positive-width vanishing to its zero-width derivatives. Never differentiate a nonsmooth growing cutoff schedule at zero. After each original width coefficient is zero at every center outside the closed C, the open complement gives a center zero germ and hence all center derivatives. If the field agrees with the model only inside D, the original outside-D siteIntensity=0 branch must also be supplied.
+
+```lean
+-- The same smooth resolved representative; positive-width vanishing does not differentiate rho at zero.
+  have zeroJet (f : ℝ → B) (j : ℕ) {s : ℝ} (hs : 0 < s)
+      (off : Set.EqOn f (0 : ℝ → B) (Set.Ioo 0 s))
+      (cj : ContinuousAt (iteratedDeriv j f) 0) : iteratedDeriv j f 0 = 0 := by
+    have right : iteratedDeriv j f =ᶠ[𝓝[>] (0:ℝ)] (0 : ℝ → B) := by
+      filter_upwards [Ioo_mem_nhdsGT hs] with d hd
+      have eq : f =ᶠ[𝓝 d] (0 : ℝ → B) :=
+        (isOpen_Ioo.mem_nhds hd).mono fun _ hy ↦ off hy
+      exact (eq.iteratedDeriv j).eq_of_nhds.trans iteratedDeriv_const_zero
+    exact tendsto_nhds_unique_of_eventuallyEq
+      (cj.tendsto.mono_left nhdsWithin_le_nhds)
+      (tendsto_const_nhds : Tendsto (0 : ℝ → B) (𝓝[>] (0:ℝ)) (𝓝 0)) right
+```
+
+For angle-a.e. data, keep the quantifiers and law. At a fixed center the original law0.withDensity(weight x) is independent of d; countably many rational widths plus actual continuity can give one conull set for that center. This does not give a common conull set over centers. To obtain a center germ of an integrated coefficient, first prove its value is zero separately at every neighboring center using that center's legitimate integral identity, then use the open complement. A zero total covariance or an isolated zero physical evaluation does not imply the named scalar premise.
+### Retain the original orders and raise only the tail order
+
+The actual exists_paper_sampling_orders can first select Q and all the original angle/space orders. Raising just the free tail order afterwards preserves every earlier inequality and avoids using its future output Q as an input to its own call. The same beta and original two width bands are retained.
+
+```lean
+-- Original P,g0,hg0,eStar,oldTailGoal. Retain Q/angle/space from the same original purchase.
+  obtain ⟨Q, angle, space, oldTail, hOld, hFine, hAngle, hSpace, hTail⟩ :=
+    exists_paper_sampling_orders P g₀ hg₀ eStar oldTailGoal
+  let worst : ℝ := ((Q+1 : ℕ) : ℝ) * (blockExponent r + 2*P.β) / 2
+  obtain ⟨extra, hExtra⟩ := exists_nat_gt (worst / P.β)
+  let N : ℕ := max oldTail extra
+  have hleft : (oldTail : ℝ) ≤ (N : ℝ) := Nat.cast_le.mpr (le_max_left _ _)
+  have hright : (extra : ℝ) ≤ (N : ℝ) := Nat.cast_le.mpr (le_max_right _ _)
+  have originalTail : oldTailGoal < (N : ℝ)*P.β :=
+    hTail.trans_le (mul_le_mul_of_nonneg_right hleft P.beta_pos.le)
+  have worstTail : worst < (N : ℝ)*P.β :=
+    ((div_lt_iff₀ P.beta_pos).mp hExtra).trans_le
+      (mul_le_mul_of_nonneg_right hright P.beta_pos.le)
+  have bothBands {x : ℝ} (band : x = blockExponent r ∨ x = blockExponent r+2*P.β) :
+      ((Q+1 : ℕ) : ℝ)*x/2 < (N : ℝ)*P.β := by
+    have hx : x ≤ blockExponent r+2*P.β := by
+      rcases band with rfl | rfl <;> linarith only [P.beta_pos]
+    have hq : (0 : ℝ) ≤ ((Q+1 : ℕ) : ℝ) := Nat.cast_nonneg _
+    exact (show ((Q+1 : ℕ) : ℝ)*x/2 ≤ worst from
+      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hx hq) (by norm_num)).trans_lt worstTail
+```
+### One finite cap including empty label sets
+
+Reuse the already archived actual_history.triangle and total_price blocks from the preceding checkpoint: they already reindex the same history with sum_range_diag_flip and pay the finite fee sum. No second Ico proof or new public triangle lemma is needed. For history i use q_i=Q-i; d^i*d^(q_i+1)=d^(Q+1). For all actual labels and k<=grade take one finite cap as follows. It is chosen from the actual returned positive caps, with 1 inserted so an empty label set is included. This is a fixed-G construction, not a cross-state early estimate.
+
+```lean
+-- Ix is the actual finite history/label/observer-order index; no Nonempty Ix is assumed.
+  let smalls : Finset ℝ := insert 1 (Finset.univ.image small)
+  have cells : smalls.Nonempty := ⟨1, Finset.mem_insert_self _ _⟩
+  let cap := smalls.min' cells
+  have capPos : 0 < cap := by
+    have hm : cap ∈ smalls := Finset.min'_mem _ _
+    rcases Finset.mem_insert.mp hm with h | h
+    · exact h.symm ▸ zero_lt_one
+    · obtain ⟨p, _, hp⟩ := Finset.mem_image.mp h
+      exact hp ▸ hs p
+  have capOne : cap ≤ 1 := Finset.min'_le _ _ (Finset.mem_insert_self _ _)
+  have capTerm (p : Ix) : cap ≤ small p := Finset.min'_le _ _
+    (Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨p, Finset.mem_univ _, rfl⟩))
+```
+### Actual same-family reuse inventory and its immutable source boundary
+
+B05 comment7510820918 supplies a complete 105-line, uncompiled materialUnitCoefficients candidate for the actual MaterialHaarRoom G0 at d450f46b28b695d3e99102a32206fa68f9b782c1. It constructs the raw fields from the original phase sheet/Hessian/realGround0,1 and the original Haar density; it does not assume a finished raw certificate. At that fixed source, spatial_table chooses plan once at1597, G0 at1598, then the same pol/table. The correct consumption point is that witness, retaining all unit certificates together with G,pol,table. An existential table that forgets these identities cannot recover them by selecting another G.
+
+The particular candidate has buffer=univ times V, compactCenters=closure V, raw.weight=1, J=1 and density=P.density j. The scalar P.density j is independent of width/center/angle and positive under the actual Haar-mass input. It consequently supplies no internal compact support for the unit intensity; the part cutoff only controls Nr.forcing. The auxiliary material gate extends coefficients and is one on closure V. Its support and the offset cutoff must not be reinterpreted as a center intensity factor.
+
+Root independently read f40c1426fd8b49b3e3dd889a48f22a3a19fa5ae8 and d450f46b28b695d3e99102a32206fa68f9b782c1 at the same NativeSmoothedShapeElection.lean path: respectively 377/24156 and1819/112968 split-lines/characters. The REST comparison is diverged, common ancestor7bf6b2da29f835d82db3679e06af40eeb2f6ea38, main side11 commits and d450 side4. These larger proof extensions were retained as detached candidate sources while D merged repairs. The current main file is not the d450 caller, and no overwrite or deletion is inferred. The original auditor also distinguished the unit_spatial_coefficients_buffered supplier at9a766005 from its caller at87b03d48: their own immutable trees do not contain both halves. These are reuse inventories, not current-main imports or native certificates.
+
+B05 comment7511095269 keeps the early-template production with the original owner. Its four remaining inputs are the same finite room/stem/column identity, a common whole-fiber window, a real coordinate cone margin and zero-order bound, and order-dependent slow prices before state. Current MTJ#40 takes an actual state before receiving D,A,G, while SpatialMaterialRows exists_diagonal_rows buys fees after fixed G/history. A pointwise positive tube or finite fixed-state maximum therefore cannot be substituted into the already elected early threshold. Directly changing raw.meanError/meanMovement leaves some named P/cap definitions unchanged but changes downstream stage totals; it cannot retroactively fund an existing book.
+### What the actual square root radius does pay
+
+The d450 family actually hardcodes Real.sqrt in both plans1537--1538 and radius1557. Its angular P.samplingRadius is a different radius and stays untouched. For this same positive-width family, rho(d)=sqrt d tends to zero and d/rho(d) tends to zero. N>=2(q+1) suffices for the requested tail order. The genuine GrowingTail508 call can take h=d,nu=1/2. This proves the tail statement only; plan.cutoffScale, every actual d<=plan.cap and the physical support/count budget remain separate.
+
+```lean
+-- Only for an actual original radius identified with Real.sqrt; it is not a field of arbitrary G.
+  have shrink : Tendsto Real.sqrt (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+    simpa using (Real.continuous_sqrt.tendsto (0 : ℝ)).mono_left nhdsWithin_le_nhds
+  have flight : Tendsto (fun d : ℝ ↦ d / Real.sqrt d) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+    simpa only [Real.div_sqrt] using shrink
+  have gain (q N : ℕ) (hN : 2*(q+1) ≤ N) (d : ℝ) (hd : 0 ≤ d) (hd1 : d ≤ 1) :
+      (Real.sqrt d)^N ≤ d^(q+1) := by
+    conv_lhs => rw [show N = 2*(q+1) + (N-2*(q+1)) by omega, pow_add, pow_mul, Real.sq_sqrt hd]
+    exact mul_le_of_le_one_right (pow_nonneg hd _)
+      (pow_le_one₀ (Real.sqrt_nonneg d) (Real.sqrt_le_one.mpr hd1))
+  have bandRadius (h x : ℝ) (hh : 0 ≤ h) :
+      Real.sqrt (Real.sqrt (h^x)) = h^(x/4) := by
+    rw [show x/4 = (x*(1/2))*(1/2) by ring, Real.rpow_mul hh (x*(1/2)) (1/2),
+      Real.rpow_mul hh x (1/2)]
+    simp only [Real.sqrt_eq_rpow]
+```
+### The direct count budget limitation
+
+The root and original independent auditor read the actual main Scales13,19 and PhysicalSpatialPrimaryBudgets252,500--519,619--631. If the particular square-root radius is used through the direct whole-cutoff support bound, broad r=0 gives rho=h^(e0/4), e0=1/32768. That direct argument uses nu>=e0/4. With n=3277 and delta>=0 its charge is at least3277/131072=1/40+1/655360, greater than the actual reserve1/40. This is a verified numerical obstruction to that payment route, not a counterexample to the main theorem or to all estimates for the same physical source. The near field only asks for a bound on actual occupied cells; a better same-field occupancy/decay proof remains possible. The following local algebra has not been executed by Lean.
+
+```lean
+-- Counterexample to this direct support-count payment only, not to the paper or every possible near bound.
+  have countLimit (δ ν : ℝ) (hδ : 0 ≤ δ) (hν : blockExponent 0 / 4 ≤ ν) :
+      ¬ spatialPrimaryLoss 3277 δ ν ≤ 1/40 := by
+    intro paid
+    change (3277:ℝ) * (δ/2+ν) ≤ 1/40 at paid
+    rw [blockExponent_zero] at hν
+    linarith
+```
+
+The material-tube flight d/rho(d) and the physical wave width divided by the iteration buffer are also different quantities. Paying the former does not establish the latter. Nor does a tail estimate pay the actual profile/frequency, reconstruction germs and row jets in spatialPrimaryCosts_of_reconstruction.
+### The original band compatible power radius
+
+A minimal repair interface belongs to the original C/D producer. exists_gaussianSourcePlan already accepts a radius nonzero on the positive germ with d/rho(d)->0. Choose alpha for the actual band before choosing plan and G0. Then the original constructor can use rho(d)=d^alpha in plans, radius and shrink, preserving the original phase-sheet sampling radius, keys, Haar laws, density and material columns. It must construct one fresh, matching plan/G/pol/table witness from the outset; the old square-root positive-width fields cannot be asserted equal to it.
+
+```lean
+-- P is the same PhysicalFeedbackParameters, and name identifies the actual chosen width band x.
+  have xe : blockExponent r ≤ x := by
+    rcases name with h | h <;> rw [h] <;> linarith only [P.beta_pos]
+  have hx : 0 < x := (blockExponent_pos r).trans_le xe
+  have bx : 2*P.β < x :=
+    (P.fine_width.trans_lt (by linarith only [blockExponent_pos r] :
+      blockExponent r/4096 < blockExponent r)).trans_le xe
+  let α : ℝ := 2*P.β/x
+  have hα0 : 0 < α := div_pos (mul_pos (by norm_num) P.beta_pos) hx
+  have hα1 : α < 1 := (div_lt_iff₀ hx).2 (by simpa only [one_mul] using bx)
+  have schedule (h : ℝ) (hh : 0 ≤ h) : (Real.sqrt (h^x))^α = h^P.β := by
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hh x (1/2), ← Real.rpow_mul hh (x*(1/2)) α]
+    congr 1
+    dsimp [α]
+    field_simp [hx.ne'] <;> ring
+```
+
+The existing gaussian_inverseRadius_tendsto and gaussian_power_effective_radius supply the two limits for 0<alpha<1. On the same actual width sqrt(h^x), the displayed schedule gives rho=h^beta, and the original scaled_primary_cutoff_radius can pay the beta halo. The unit certificate's body uses the same plan.tube.centers and original all-width mark identity, so its construction is reusable when parameterized consistently. The existential scope must retain the chosen radius, centers and unit witness instead of erasing them at spatial_table/elected_spatial_tables/HasSpatialTables.
+
+Two different bands generally need their respective exponents chosen before their placements. A single already chosen radius function cannot be changed when switching bands. The current original_spatial_tables still takes state/reached before choosing the room. Quantifying over alpha in that fixed room buys caps after that room, and does not prove the given state's width is below them. The actual cap comparison or the original uniform early tube is still required.
+
+All source candidates above remain UNVERIFIED. No source outside the three original TB09 paths was changed, and MaterialTargetJets.lean itself remains its original 43-export blob. Positive full-history reweighting, true common global coefficient/history construction, all-source center localization, the actual early fees, native validation and the exact unconditional Theorem1 remain open.

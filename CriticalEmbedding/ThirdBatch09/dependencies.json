@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Latest original7508189717→FAIL7508816366 at5deb4744:lake91.88s/1,total124s,0/43 actual queries. D114ba738841 changed all7 actual failed inputs;root fully read all11 changed sources/diff at7dd45bce and original3 independently reviewed3/2/Joint,rootQuartic. No own pending request before this publication. Source review is not acceptance. Earlier22accepted frozen;exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED; earlier22 accepted unchanged. Last actual own Lean7508189717→FAIL7508816366 at5deb4744:lake91.88s/1,total124s,0/43 actual queries. Own7509277062→service error7509819295 has no receipt/log/query. External D7510675630→7511453806 reports truncated TimeoutExpired on lake build, no receipt/full raw/query, not own acceptance or successful service recovery. No own pending/retry. Same original MTJ1 source-only work continues; exactTheorem1, unconditional PrescribedMetricTarget/full build OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -10883,6 +10883,257 @@
             "Native execution of all43 MTJ exports and the complete exact main theorem"
           ],
           "independent_review": "Original proof supplied real fixed-law/Taylor/history/model fragments;original reuse checked radius,weighted mark,support and transition suppliers;original audit independently checked same-object/quantifier/price boundaries. Root read actual41 header,transition signatures,growing-tail and Taylor interfaces. No native proof is claimed. Root also read actual NormalMeanChart fields40-59 and nativeReading_rows596-645. These confirm forcing-support versus center-source-support distinction and the true original observer-jet supplier."
+        },
+        "mixed_observer_and_weighted_support": {
+          "source_commit": "65a3e02ebf4bdc71b8bdda12b8d88fd5c9500d4c",
+          "current_main_inventory_ref": "f40c1426fd8b49b3e3dd889a48f22a3a19fa5ae8",
+          "status": "UNVERIFIED local source candidates; no Lean source/export/node added",
+          "accepted_added": 0,
+          "public_exports": 43,
+          "readme_section": "Source-only checkpoint: original mixed observer jets, weighted history support and radius accounting",
+          "original_handoffs": [
+            7506983954,
+            7507339408
+          ],
+          "local_candidate_blocks": [
+            {
+              "name": "cinfty_words",
+              "readme_heading": "Real smooth directional words",
+              "characters": 2666,
+              "split_lines": 51,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "cinfty_affine",
+              "readme_heading": "Local affine slices",
+              "characters": 1586,
+              "split_lines": 27,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "cinfty_mixed",
+              "readme_heading": "Full mixed continuous multilinear maps",
+              "characters": 3630,
+              "split_lines": 59,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "original_width_coefficient",
+              "readme_heading": "Actual width coefficient and its observer jet",
+              "characters": 1917,
+              "split_lines": 37,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "sharp_projection",
+              "readme_heading": "Actual observer projection and width directions",
+              "characters": 2565,
+              "split_lines": 46,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "integral_rows",
+              "readme_heading": "The two genuine integral tables",
+              "characters": 1786,
+              "split_lines": 29,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "gaussian_envelope",
+              "readme_heading": "One integrable envelope for the width table",
+              "characters": 1219,
+              "split_lines": 21,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "finite_regularity",
+              "readme_heading": "Finite regularity without a further derivative purchase",
+              "characters": 2171,
+              "split_lines": 34,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "observer_taylor",
+              "readme_heading": "The original weighted observer remainder",
+              "characters": 1644,
+              "split_lines": 29,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "finite_support",
+              "readme_heading": "Finite original widths and named scalar support",
+              "characters": 2728,
+              "split_lines": 51,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "weighted_support",
+              "readme_heading": "A continuous weight may vanish",
+              "characters": 891,
+              "split_lines": 18,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "zero_width_support",
+              "readme_heading": "Zero width jets and genuine center zero germs",
+              "characters": 754,
+              "split_lines": 12,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "noncircular_orders",
+              "readme_heading": "Retain the original orders and raise only the tail order",
+              "characters": 1254,
+              "split_lines": 20,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "common_cap",
+              "readme_heading": "One finite cap including empty label sets",
+              "characters": 697,
+              "split_lines": 13,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "sqrt_radius",
+              "readme_heading": "What the actual square root radius does pay",
+              "characters": 940,
+              "split_lines": 15,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "count_boundary",
+              "readme_heading": "The direct count budget limitation",
+              "characters": 337,
+              "split_lines": 7,
+              "status": "UNCOMPILED"
+            },
+            {
+              "name": "band_radius",
+              "readme_heading": "The original band compatible power radius",
+              "characters": 797,
+              "split_lines": 15,
+              "status": "UNCOMPILED"
+            }
+          ],
+          "actual_source_audit": {
+            "root": "Fixed Mathlib heads; actual original Gaussian/row/Taylor definitions; d450 same-G witness; f40 actual count/reserve source; original worker terminal full comment read.",
+            "proof": "Finite real smooth permutation, true CML mixed equality, finite-order two-table Gaussian differentiation, actual same-history and #41 price boundary.",
+            "reuse_bridge": "Original named/weighted support; unit provenance and detached/current sources; actual sqrt radius and matching power-radius constructor interface.",
+            "audit": "Independent source/type/quantifier review; highest-order DCT needs no N+1; direct count limitation only; actual service-status boundary."
+          },
+          "derivative_chain": {
+            "regularity": "Real C-infinity per-offset model only; no analytic omega; finite integral regularity is not promoted to infinity.",
+            "common_open_germ": true,
+            "raw_order": "q+1+grade, or q_i+1+k per original history i and observer k",
+            "observer_order": "Actual MTJ#41 quarticFeedbackBase; grade+3 belongs to movement",
+            "highest_price": "norm Q * C * law0.real univ * integral max(1,norm Y)^(q+1) exp(-b*norm Y^2); no duplicate angle mass, transport, or all-row price sum",
+            "finite_integral_rows": [
+              "actual observer slice",
+              "actual width slice valued in complete observer CML"
+            ],
+            "same_source_L1": [
+              "jet_integrable",
+              "integral_jet",
+              "value_integrable"
+            ],
+            "finite_history": "Reuse preceding actual_history.triangle and total_price; one base, same original labels/history and finite cap including empty labels"
+          },
+          "support_chain": {
+            "bare_named": "Q+1 distinct legal widths with actual named support => individual named supports in finite compact union; no density division.",
+            "weighted": "Same polynomial times original continuous width-dependent weight vanishing on whole positive interval => each weighted coefficient vanishes there; retain Jacobian/weights/mark.",
+            "zero_width": "Derivative continuity at zero of the same smooth resolved representative; then open complement gives true center zero germs.",
+            "not_implied_by": [
+              "total Cov/integral cancellation",
+              "one width",
+              "Q+1 products with varying weights that vanish at those samples",
+              "D.vanishes forcing",
+              "observation masks",
+              "unit positivity"
+            ],
+            "remaining": "Actual producer must supply the original named/weighted support identity inside D; no such fact was added as an axiom."
+          },
+          "same_G_unit_inventory": {
+            "owner_comment": 7510820918,
+            "early_price_comment": 7511095269,
+            "candidate_lines": 105,
+            "status": "UNCOMPILED comment candidate for actual d450 G0, not implemented/current-main import",
+            "source_ref": "d450f46b28b695d3e99102a32206fa68f9b782c1",
+            "path": "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean",
+            "same_witness_point": 1598,
+            "buffer": "univ x V",
+            "compact_centers": "closure V",
+            "density": "original P.density j",
+            "mark_weight": 1,
+            "jacobian": 1,
+            "missing_return": "unit and radius/center identities must be retained through the same spatial_table witness",
+            "current_main": {
+              "ref": "f40c1426fd8b49b3e3dd889a48f22a3a19fa5ae8",
+              "split_lines": 377,
+              "characters": 24156
+            },
+            "detached_source": {
+              "split_lines": 1819,
+              "characters": 112968
+            },
+            "comparison": {
+              "status": "diverged",
+              "merge_base": "7bf6b2da29f835d82db3679e06af40eeb2f6ea38",
+              "main_ahead": 11,
+              "main_behind": 4
+            },
+            "interpretation": "Larger original proof extensions retained separately while current main merges repairs; no overwrite/loss inference."
+          },
+          "radius_chain": {
+            "actual_detached_G": "rho(d)=sqrt d; different from original angular P.samplingRadius",
+            "valid_tail": "N>=2(q+1), same actual plan and d<=plan.cap",
+            "direct_count_boundary": {
+              "r": 0,
+              "n": 3277,
+              "e0": "1/32768",
+              "hypotheses": [
+                "delta>=0",
+                "nu>=e0/4 from this direct whole-cutoff support route"
+              ],
+              "loss_lower": "3277/131072 = 1/40 + 1/655360",
+              "reserve": "1/40",
+              "classification": "Failure of this direct payment, not an irreparable paper flaw or exclusion of better actual-occupancy bounds"
+            },
+            "owner_repair_interface": "Before selecting plan/G/pol/table for the actual band x, use alpha=2*beta/x in (0,1); reuse existing radius constructor/limits and preserve the original sheet radius/law/columns. Then rho(sqrt(h^x))=h^beta.",
+            "not_free": "Do not change radius of an already chosen physical family; fixed-room cap is not an early state-independent cap."
+          },
+          "early_order_boundary": "MTJ#40 accepts actual state before D,A,G. Fixed-G fee/cap/support do not precede state unless an original early family budget is supplied. Raise free tail N after the original Q rather than circularly inputting future Q.",
+          "external_service_observation": {
+            "request": 7510675630,
+            "response": 7511453806,
+            "request_ref": "54c86f9b7af460ed26bbcb3153b640bc2a13c375",
+            "created_at": "2026-12-08T08:50:44Z",
+            "worker": "lean-builder",
+            "outer_exit_code": 1,
+            "reported_error": "TimeoutExpired on attempted lake build; response truncated inside target command",
+            "receipt": null,
+            "build_log": null,
+            "normal_lake_exit": null,
+            "actual_named_queries": 0,
+            "scope": "Independent D ticket, not own MTJ verification; not successful service-recovery evidence."
+          },
+          "own_native_boundary": {
+            "last_actual_request": 7508189717,
+            "last_actual_response": 7508816366,
+            "actual_queries": 0,
+            "latest_service_request": 7509277062,
+            "latest_service_response": 7509819295,
+            "own_pending": null,
+            "own_retry": false
+          },
+          "remaining": [
+            "All43 native validation",
+            "Actual full-history pointwise product nonnegativity",
+            "All-source original center localization",
+            "Same global coefficient/history construction",
+            "Original state-independent early prices and amplitude/cap comparison",
+            "ExactTheorem1 and unconditional PrescribedMetricTarget/full build"
+          ]
         }
       }
     }
