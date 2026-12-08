@@ -1,6 +1,12 @@
+import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import Mathlib.Analysis.Normed.Operator.Prod
+import CriticalEmbedding.Coefficients.NativeSchurCompressionTransfer
+import Mathlib.Analysis.Normed.Module.HahnBanach
 import CriticalEmbedding.Coefficients.NativeGaussianFullPencil
 import CriticalEmbedding.Coefficients.OriginalPrimitiveFrames
 import CriticalEmbedding.Coefficients.NativeFullPacketSlowPrice
+import CriticalEmbedding.SignedPencils.P04.RegisteredLocalWeakFrame
 
 /-! Fixed stress coordinates for the complete shape and the smooth
 paid-plus-ambient packet throughout the same material chart. -/
@@ -8,7 +14,7 @@ paid-plus-ambient packet throughout the same material chart. -/
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open NativeStress Bundle Manifold Set Function Module GlobalEmbedding.Paper
+open NativeStress Bundle Manifold Set Function Module Filter Topology GlobalEmbedding.Paper
 open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
 open SignedPencils.P04 Endpoint
 open scoped Classical BigOperators TensorProduct InnerProductSpace
@@ -140,5 +146,2795 @@ theorem completeObservationMap_row (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)
   rw [chartOutputCovector_apply]
   exact completeNormalCoefficient_split names b pay weak e z
 
+/-- Fixed ordering of the paid coordinates and the coordinates in the
+reference normal plane. The coefficient space stays fixed as the plane varies. -/
+private def observationAssembly (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) :
+    (CriticalEmbedding.E (m+1) × CriticalEmbedding.E r) →L[ℝ] CriticalEmbedding.E h :=
+  let pay := (EuclideanSpace.equiv (Fin (m+1)) ℝ).toLinearEquiv.toLinearMap.comp
+    (LinearMap.fst ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E r))
+  (EuclideanSpace.equiv (Fin h) ℝ).symm.toContinuousLinearMap.comp
+    (completePacketOperator names (LinearIsometryEquiv.refl ℝ (CriticalEmbedding.E r)) pay
+      (LinearMap.snd ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E r))).toContinuousLinearMap
+
+/-- Extend an actual inverse chart from a closed material ball to a smooth
+base map on the full parameter space. The extension evaluates the same chart
+at every point and agrees on the entire smaller ball. -/
+theorem exists_smooth_inverse_chart_on_ball {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (center : M) (point : A → Model) (hpoint : ContDiff ℝ ∞ point)
+    (z : Model) (r R : ℝ) (positive : 0<r) (margin : r<R)
+    (inside : Metric.ball z R ⊆ (extChartAt IM center).target) :
+    ∃ base : A → M, ContMDiff 𝓘(ℝ,A) IM ∞ base ∧
+      ∀ a,point a ∈ Metric.closedBall z r → base a = (extChartAt IM center).symm (point a) := by
+  let cut : ContDiffBump z := ⟨r,R,positive,margin⟩
+  let retract := fun w : Model => z + (cut w) • (w-z)
+  have smooth : ContDiff ℝ ∞ retract := contDiff_const.add (cut.contDiff.smul (contDiff_id.sub contDiff_const))
+  have safe (w : Model) : retract w ∈ Metric.ball z R := by
+    by_cases hw : dist w z<R
+    · apply Metric.mem_ball.mpr
+      have positiveCut : 0≤cut w := cut.nonneg
+      rw [dist_eq_norm]
+      change ‖z + cut w • (w-z) - z‖ < R
+      rw [add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_nonneg positiveCut]
+      have small : cut w * ‖w-z‖ ≤ 1 * ‖w-z‖ :=
+        mul_le_mul_of_nonneg_right cut.le_one (norm_nonneg _)
+      rw [one_mul] at small
+      exact small.trans_lt (by simpa only [dist_eq_norm] using hw)
+    · have zero := cut.zero_of_le_dist (show cut.rOut≤dist w z from le_of_not_gt hw)
+      change z + cut w • (w-z) ∈ Metric.ball z R
+      rw [zero,zero_smul,add_zero]
+      exact Metric.mem_ball_self (positive.trans margin)
+  let F := retract ∘ point
+  refine ⟨(extChartAt IM center).symm ∘ F,?_,?_⟩
+  · exact (contMDiffOn_extChartAt_symm (I:=IM) (n:=∞) center).comp_contMDiff
+      (smooth.comp hpoint).contMDiff (fun a => inside (safe (point a)))
+  · intro a ha
+    have eq : cut (point a) = 1 := cut.one_of_mem_closedBall ha
+    have fixed : F a = point a := by
+      change z + cut (point a) • (point a-z) = point a
+      rw [eq,one_smul]
+      abel
+    exact congrArg (extChartAt IM center).symm fixed
+
+/-- A compact set of marked model points selects finitely many true inverse
+chart extensions. Every mark is in a compact core, and each extension agrees
+with the actual material point on an open neighborhood of its core. -/
+theorem finite_inverse_chart_core_extensions {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (center : M) (point : A → Model) (smooth : ContDiff ℝ ∞ point)
+    (B : Set A) (compact : IsCompact B) (inside : MapsTo point B (extChartAt IM center).target) :
+    ∃ J : Finset B, ∃ K : J → Set A, ∃ domain : J → Set A, ∃ base : J → A → M,
+      (∀ a∈B,∃ i,a∈K i) ∧ ∀ i,IsCompact (K i) ∧ K i ⊆ B ∧ K i ⊆ domain i ∧
+        IsOpen (domain i) ∧ ContMDiff 𝓘(ℝ,A) IM ∞ (base i) ∧
+        ∀ a∈domain i,base i a = (extChartAt IM center).symm (point a) := by
+  classical
+  letI : CompactSpace B := isCompact_iff_compactSpace.mp compact
+  have neighborhoods (x : B) := (isOpen_extChartAt_target (I:=IM) center).mem_nhds (inside x.property)
+  choose R hR ball using fun x : B => Metric.mem_nhds_iff.mp (neighborhoods x)
+  let U (x : B) := {a : B | dist (point (a:A)) (point (x:A)) < R x/4}
+  have opened (x : B) : IsOpen (U x) :=
+    isOpen_lt ((smooth.continuous.comp continuous_subtype_val).dist continuous_const) continuous_const
+  have cover : (univ : Set B) ⊆ ⋃ x,U x := by
+    intro x _
+    exact mem_iUnion.mpr ⟨x,by simpa [U] using (by linarith only [hR x] : 0 < R x/4)⟩
+  obtain ⟨J,spans⟩ := isCompact_univ.elim_finite_subcover U opened cover
+  let K := fun i : J => B ∩ {a : A | dist (point a) (point (i.val:A)) ≤ R i.val/4}
+  let domain := fun i : J => {a : A | dist (point a) (point (i.val:A)) < R i.val/2}
+  choose base hbase agrees using fun i : J =>
+    exists_smooth_inverse_chart_on_ball center point smooth (point (i.val:A))
+      (R i.val/2) (R i.val) (half_pos (hR i.val)) (half_lt_self (hR i.val)) (ball i.val)
+  refine ⟨J,K,domain,base,?_,?_⟩
+  · intro a ha
+    obtain ⟨x,hx⟩ := mem_iUnion.mp (spans (mem_univ (⟨a,ha⟩ : B)))
+    obtain ⟨mem,hit⟩ := mem_iUnion.mp hx
+    exact ⟨⟨x,mem⟩,ha,le_of_lt hit⟩
+  · intro i
+    have cont : Continuous (fun a : A => dist (point a) (point (i.val:A))) :=
+      smooth.continuous.dist continuous_const
+    refine ⟨compact.inter_right (isClosed_le cont continuous_const),inter_subset_left,?_,
+      isOpen_lt cont continuous_const,hbase i,?_⟩
+    · intro a ha
+      change dist (point a) (point (i.val:A)) < R i.val/2
+      exact lt_of_le_of_lt ha.2 (by linarith only [hR i.val])
+    · intro a ha
+      exact agrees i a (Metric.mem_closedBall.mpr (le_of_lt ha))
+
+/-- The varying normal projection and inverse normal frame occur together as
+the adjoint of the embedded orthonormal frame. -/
+theorem completeObservationMap_adjoint (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W) :
+    completeObservationMap names W b =
+      (observationAssembly names).comp ((ContinuousLinearMap.fst ℝ _ _).prod
+        ((ContinuousLinearMap.adjoint (W.subtypeL.comp (b : CriticalEmbedding.E r →L[ℝ] W))).comp
+          (ContinuousLinearMap.snd ℝ _ _))) := by
+  rw [ContinuousLinearMap.adjoint_comp,Submodule.adjoint_subtypeL,LinearIsometryEquiv.adjoint_eq_symm]
+  apply ContinuousLinearMap.ext
+  intro z
+  apply (EuclideanSpace.equiv (Fin h) ℝ).injective
+  funext i
+  obtain ⟨k,rfl⟩ := names.symm.surjective i
+  rcases k with k | (⟨⟩ | k)
+  · simp [completeObservationMap,observationAssembly,completePacketOperator,names.apply_symm_apply]
+  · simp [completeObservationMap,observationAssembly,completePacketOperator,names.apply_symm_apply]
+  · simpa [completeObservationMap,observationAssembly,completePacketOperator,names.apply_symm_apply]
+      using (b.symm.inner_map_map (b ((EuclideanSpace.basisFun (Fin r) ℝ) k))
+        (W.orthogonalProjectionOnto z.2)).symm
+
+private abbrev paidNormalPair (m r : ℕ) :=
+  WithLp 2 (EuclideanSpace ℝ (Fin m ⊕ Unit) × CriticalEmbedding.E r)
+
+private def readNamedOutput (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) :
+    CriticalEmbedding.E h ≃ₗᵢ[ℝ] paidNormalPair m r :=
+  let indices := names.trans (Equiv.sumAssoc (Fin m) Unit (Fin r)).symm
+  (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ indices).trans
+    (PiLp.sumPiLpEquivProdLpPiLp (p:=2) (𝕜:=ℝ) (α:=fun _ : (Fin m ⊕ Unit) ⊕ Fin r => ℝ))
+
+/-- Changing the normal coordinates and the order of the same complete list
+acts by a Euclidean isometry on the entire physical output. -/
+def completeObservationOutputEquiv
+    (oldNames newNames : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (oldB newB : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W) :
+    CriticalEmbedding.E h ≃ₗᵢ[ℝ] CriticalEmbedding.E h :=
+  ((readNamedOutput oldNames).trans
+    (LinearIsometryEquiv.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ _)
+      (oldB.trans newB.symm))).trans (readNamedOutput newNames).symm
+
+/-- The Hilbert vector of the named weak entries of a full output. -/
+def namedWeakHilbert (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (v : CriticalEmbedding.E h) : CriticalEmbedding.E r :=
+  (readNamedOutput names v).snd
+
+theorem namedWeakHilbert_apply (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (v : CriticalEmbedding.E h) (i : Fin r) :
+    namedWeakHilbert names v i = v (names.symm (.inr (.inr i))) := rfl
+
+theorem namedWeakHilbert_norm_le (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (v : CriticalEmbedding.E h) : ‖namedWeakHilbert names v‖ ≤ ‖v‖ := by
+  calc
+    _ ≤ ‖readNamedOutput names v‖ := WithLp.norm_snd_le (α:=EuclideanSpace ℝ (Fin m ⊕ Unit)) _
+    _ = _ := (readNamedOutput names).norm_map v
+
+/-- The change of the complete observation sends the weak Hilbert vector
+through exactly the orthogonal change between the two bases of the same
+reference normal space. -/
+theorem completeObservationOutputEquiv_weak (oldNames newNames : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (oldB newB : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (v : CriticalEmbedding.E h) :
+    namedWeakHilbert newNames (completeObservationOutputEquiv oldNames newNames W oldB newB v) =
+      newB.symm (oldB (namedWeakHilbert oldNames v)) := by
+  let change := LinearIsometryEquiv.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin m ⊕ Unit)))
+    (oldB.trans newB.symm)
+  change (readNamedOutput newNames ((readNamedOutput newNames).symm (change (readNamedOutput oldNames v)))).snd = _
+  rw [LinearIsometryEquiv.apply_symm_apply] <;> rfl
+
+private theorem observation_riesz_pullback
+    (T : CriticalEmbedding.E h ≃ₗᵢ[ℝ] CriticalEmbedding.E h) (cov : StrongDual ℝ (CriticalEmbedding.E h)) :
+    (InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).symm
+        (cov.comp T.toContinuousLinearEquiv.toContinuousLinearMap) =
+      T.symm ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).symm cov) := by
+  let riesz := InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)
+  let vec := riesz.symm cov
+  apply riesz.injective
+  apply ContinuousLinearMap.ext
+  intro v
+  change inner ℝ (riesz.symm (cov.comp T.toContinuousLinearEquiv.toContinuousLinearMap)) v =
+    inner ℝ (T.symm vec) v
+  calc
+    _ = cov (T v) := InnerProductSpace.toDual_symm_apply
+    _ = inner ℝ vec (T v) := (InnerProductSpace.toDual_symm_apply).symm
+    _ = _ := by simpa only [T.apply_symm_apply] using (T.inner_map_map (T.symm vec) v)
+
+/-- The dual action of the actual output equivalence preserves the full
+Euclidean norm of the weak coefficients, including rectangular zero blocks. -/
+theorem completeObservationOutputEquiv_weak_dual_norm (oldNames newNames : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (oldB newB : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (cov : StrongDual ℝ (CriticalEmbedding.E h)) :
+    let T := completeObservationOutputEquiv oldNames newNames W oldB newB
+    let riesz := InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)
+    ‖namedWeakHilbert oldNames (riesz.symm (cov.comp T.toContinuousLinearEquiv.toContinuousLinearMap))‖ =
+      ‖namedWeakHilbert newNames (riesz.symm cov)‖ := by
+  intro T riesz
+  have transport : riesz.symm (cov.comp T.toContinuousLinearEquiv.toContinuousLinearMap) =
+      T.symm (riesz.symm cov) := observation_riesz_pullback T cov
+  rw [transport]
+  have coords := completeObservationOutputEquiv_weak oldNames newNames W oldB newB (T.symm (riesz.symm cov))
+  change namedWeakHilbert newNames (T (T.symm (riesz.symm cov))) =
+    newB.symm (oldB (namedWeakHilbert oldNames (T.symm (riesz.symm cov)))) at coords
+  rw [T.apply_symm_apply] at coords
+  rw [coords,newB.symm.norm_map,oldB.norm_map]
+
+theorem namedWeakHilbert_dual_coordinate (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (cov : StrongDual ℝ (CriticalEmbedding.E h)) (i : Fin r) :
+    cov ((EuclideanSpace.basisFun (Fin h) ℝ) (names.symm (.inr (.inr i)))) =
+      namedWeakHilbert names ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).symm cov) i := by
+  rw [namedWeakHilbert_apply]
+  let vec := (InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).symm cov
+  let slot := names.symm (.inr (.inr i))
+  change cov ((EuclideanSpace.basisFun (Fin h) ℝ) slot) = vec slot
+  calc
+    _ = inner ℝ vec ((EuclideanSpace.basisFun (Fin h) ℝ) slot) := (InnerProductSpace.toDual_symm_apply).symm
+    _ = _ := EuclideanSpace.inner_basisFun_real (ι:=Fin h) vec slot
+
+/-- A weak covector read in the original output frame is bounded by any
+late vector with the same entries on the named late weak slots as its Riesz
+representative. In particular the late vector may be its projection onto
+the unattenuated terminal coordinates. -/
+theorem completeObservationOutputEquiv_weak_read_bound (oldNames newNames : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (oldB newB : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (cov : StrongDual ℝ (CriticalEmbedding.E h)) (z : CriticalEmbedding.E h)
+    (agrees : ∀ i : Fin r,z (newNames.symm (.inr (.inr i))) =
+      ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).symm cov) (newNames.symm (.inr (.inr i)))) :
+    let T := (completeObservationOutputEquiv oldNames newNames W oldB newB).toContinuousLinearEquiv.toContinuousLinearMap
+    ‖fun i : Fin r => (cov.comp T) ((EuclideanSpace.basisFun (Fin h) ℝ) (oldNames.symm (.inr (.inr i))))‖ ≤ ‖z‖ := by
+  intro T
+  let riesz := InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)
+  have same : namedWeakHilbert newNames z = namedWeakHilbert newNames (riesz.symm cov) := by
+    apply (EuclideanSpace.equiv (Fin r) ℝ).injective
+    funext i
+    exact agrees i
+  apply (pi_norm_le_iff_of_nonneg (norm_nonneg z)).mpr
+  intro i
+  change ‖(cov.comp T) ((EuclideanSpace.basisFun (Fin h) ℝ) (oldNames.symm (.inr (.inr i))))‖ ≤ ‖z‖
+  rw [namedWeakHilbert_dual_coordinate oldNames (cov.comp T) i]
+  calc
+    _ ≤ ‖namedWeakHilbert oldNames (riesz.symm (cov.comp T))‖ := PiLp.norm_apply_le _ i
+    _ = ‖namedWeakHilbert newNames (riesz.symm cov)‖ :=
+      completeObservationOutputEquiv_weak_dual_norm oldNames newNames W oldB newB cov
+    _ ≤ ‖z‖ := by rw [← same]; exact namedWeakHilbert_norm_le newNames z
+
+private theorem completeObservation_normal_coordinates
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) (W : Submodule ℝ (CriticalEmbedding.E N))
+    (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W) (z : Obs) :
+    ((readNamedOutput names) (completeObservationMap names W b z)).snd =
+      b.symm (W.orthogonalProjectionOnto z.2) := by
+  apply (EuclideanSpace.equiv (Fin r) ℝ).injective
+  funext i
+  change completeObservationMap names W b z (names.symm (.inr (.inr i))) = _
+  simpa [completeObservationMap,completePacketOperator,names.apply_symm_apply,EuclideanSpace.basisFun_inner] using
+    (b.symm.inner_map_map (b ((EuclideanSpace.basisFun (Fin r) ℝ) i)) (W.orthogonalProjectionOnto z.2)).symm
+
+private theorem completeObservation_paid_coordinates
+    (oldNames newNames : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (oldB newB : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (z : Obs) : ((readNamedOutput oldNames) (completeObservationMap oldNames W oldB z)).fst =
+      ((readNamedOutput newNames) (completeObservationMap newNames W newB z)).fst := by
+  apply (EuclideanSpace.equiv (Fin m ⊕ Unit) ℝ).injective
+  funext i
+  rcases i with i | ⟨⟩
+  · change completeObservationMap oldNames W oldB z (oldNames.symm (.inl i)) =
+      completeObservationMap newNames W newB z (newNames.symm (.inl i))
+    simp [completeObservationMap,completePacketOperator]
+  · change completeObservationMap oldNames W oldB z (oldNames.symm (.inr (.inl ()))) =
+      completeObservationMap newNames W newB z (newNames.symm (.inr (.inl ())))
+    simp [completeObservationMap,completePacketOperator]
+
+theorem completeObservationMap_output_change
+    (oldNames newNames : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (oldB newB : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W) :
+    (completeObservationOutputEquiv oldNames newNames W oldB newB).toContinuousLinearEquiv.toContinuousLinearMap.comp
+      (completeObservationMap oldNames W oldB) = completeObservationMap newNames W newB := by
+  apply ContinuousLinearMap.ext
+  intro z
+  let x := readNamedOutput oldNames (completeObservationMap oldNames W oldB z)
+  let y := readNamedOutput newNames (completeObservationMap newNames W newB z)
+  apply (readNamedOutput newNames).injective
+  change readNamedOutput newNames ((readNamedOutput newNames).symm
+    (LinearIsometryEquiv.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ _)
+      (oldB.trans newB.symm) x)) = y
+  rw [LinearIsometryEquiv.apply_symm_apply]
+  apply (WithLp.equiv 2 _).injective
+  apply Prod.ext
+  · exact completeObservation_paid_coordinates oldNames newNames W oldB newB z
+  · change newB.symm (oldB x.snd) = y.snd
+    dsimp only [x,y]
+    rw [completeObservation_normal_coordinates,completeObservation_normal_coordinates,oldB.apply_symm_apply]
+
+/-- The same isometry acts on the full shape and on the complete frozen-angle
+jet of the same packet. No derivative of a normal frame is taken here. -/
+theorem completeObservation_output_pair {K V : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (oldNames newNames : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (oldB newB : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (A : K →L[ℝ] Obs) («D» : V →L[ℝ] K →L[ℝ] Obs) :
+    let T := (completeObservationOutputEquiv oldNames newNames W oldB newB).toContinuousLinearEquiv.toContinuousLinearMap
+    let old := completeObservationMap oldNames W oldB
+    let current := completeObservationMap newNames W newB
+    T.comp (old.comp A) = current.comp A ∧
+      ((ContinuousLinearMap.compL ℝ K _ _) T).comp (((ContinuousLinearMap.compL ℝ K _ _) old).comp «D») =
+        ((ContinuousLinearMap.compL ℝ K _ _) current).comp «D» := by
+  have same := completeObservationMap_output_change oldNames newNames W oldB newB
+  exact ⟨ContinuousLinearMap.ext fun q => DFunLike.congr_fun same (A q),
+    ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun q => DFunLike.congr_fun same («D» v q)⟩
+
+/-- One dimension-only bound for every complete row ordering and every
+orthonormal frame on a reference-normal subspace. -/
+def completeObservationBound (m r h : ℕ) : ℝ :=
+  1+∑ names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r),‖observationAssembly names‖
+
+theorem completeObservationBound_pos (m r h : ℕ) : 0<completeObservationBound m r h := by
+  unfold completeObservationBound
+  positivity
+
+/-- This version of the price uses only the funded paid and normal
+counts. The output cardinal can be supplied with its row order later. -/
+def completePacketOutputBound (m r : ℕ) : ℝ := completeObservationBound m r (m+(1+r))
+
+theorem completeObservationBound_eq_output (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) :
+    completeObservationBound m r h=completePacketOutputBound m r := by
+  have eq : h=m+(1+r) := by simpa using Fintype.card_congr names
+  exact congrArg (completeObservationBound m r) eq
+
+theorem completePacketOutputBound_pos (m r : ℕ) : 0<completePacketOutputBound m r :=
+  completeObservationBound_pos _ _ _
+
+theorem completeObservationMap_norm_le (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W) :
+    ‖completeObservationMap names W b‖≤completeObservationBound m r h := by
+  have assm : ‖observationAssembly names‖≤completeObservationBound m r h := by
+    have le := Finset.single_le_sum (f:=fun k : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r) => ‖observationAssembly k‖)
+      (fun k _ => norm_nonneg _) (Finset.mem_univ names)
+    unfold completeObservationBound
+    linarith only [le]
+  refine (completeObservationMap names W b).opNorm_le_bound (completeObservationBound_pos _ _ _).le ?_
+  intro z
+  rw [completeObservationMap_adjoint,ContinuousLinearMap.adjoint_comp,Submodule.adjoint_subtypeL,
+    LinearIsometryEquiv.adjoint_eq_symm]
+  change ‖observationAssembly names (z.1,b.symm (W.orthogonalProjectionOnto z.2))‖≤_
+  have short : ‖(z.1,b.symm (W.orthogonalProjectionOnto z.2))‖≤‖z‖ := by
+    rw [Prod.norm_def,max_le_iff,b.symm.norm_map]
+    exact ⟨norm_fst_le z,(W.norm_orthogonalProjectionOnto_apply_le z.2).trans (norm_snd_le z)⟩
+  exact ((observationAssembly names).le_opNorm _).trans
+    (mul_le_mul assm short (norm_nonneg _) (completeObservationBound_pos _ _ _).le)
+
+/-- Every continuous functional on the actual output is represented by
+its readings on the named real coordinate vectors. -/
+theorem chartOutputCovector_surjective (h : ℕ) :
+    Surjective (chartOutputCovector : (Fin h→ℝ)→StrongDual ℝ (CriticalEmbedding.E h)) := by
+  classical
+  intro g
+  let b := EuclideanSpace.basisFun (Fin h) ℝ
+  let a := fun i => g (b i)
+  refine ⟨a,?_⟩
+  have same : (chartOutputCovector a).toLinearMap=g.toLinearMap := by
+    apply b.toBasis.ext
+    intro k
+    change chartOutputCovector a (b k)=g (b k)
+    rw [chartOutputCovector_apply]
+    simp [a,b,EuclideanSpace.basisFun_apply,PiLp.single_apply]
+  exact ContinuousLinearMap.ext (fun x => DFunLike.congr_fun same x)
+
+/-- Turn the estimates for all central output rows into a norm estimate on
+the original Euclidean output. -/
+theorem completeObservation_vector_bound (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N)) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W)
+    (p q : CriticalEmbedding.E h) (price : ℝ) (nonneg : 0≤price)
+    (rows : ∀ a : Fin h→ℝ,‖chartOutputCovector a p-chartOutputCovector a q‖≤
+      ‖(chartOutputCovector a).comp (completeObservationMap names W b)‖*price) :
+    ‖p-q‖≤completeObservationBound m r h*price := by
+  obtain ⟨g,hg,select⟩ := exists_dual_vector'' ℝ (p-q)
+  obtain ⟨a,eq⟩ := chartOutputCovector_surjective h g
+  have row := rows a
+  rw [eq,←g.map_sub,select,Real.norm_of_nonneg (norm_nonneg _)] at row
+  have bound : ‖g.comp (completeObservationMap names W b)‖≤completeObservationBound m r h := by
+    calc
+      _ ≤ ‖g‖*‖completeObservationMap names W b‖ := g.opNorm_comp_le _
+      _ ≤ 1*completeObservationBound m r h :=
+        mul_le_mul hg (completeObservationMap_norm_le names W b) (norm_nonneg _) zero_le_one
+      _ = _ := one_mul _
+  exact row.trans (mul_le_mul_of_nonneg_right bound nonneg)
+
+/-- Smoothness of the actual carrier in a fixed source chart follows from
+smoothness of the embedded normal frame on that chart. -/
+theorem completeObservationMap_differentiableAt {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) (W : X → Submodule ℝ (CriticalEmbedding.E N))
+    (b : ∀ x,CriticalEmbedding.E r ≃ₗᵢ[ℝ] W x) (x : X)
+    (hb : DifferentiableAt ℝ (fun z => (W z).subtypeL.comp
+      ((b z) : CriticalEmbedding.E r →L[ℝ] W z)) x) :
+    DifferentiableAt ℝ (fun z => completeObservationMap names (W z) (b z)) x := by
+  let adj : (CriticalEmbedding.E r →L[ℝ] CriticalEmbedding.E N) →ₗ[ℝ]
+      (CriticalEmbedding.E N →L[ℝ] CriticalEmbedding.E r) :=
+    { toFun := ContinuousLinearMap.adjoint
+      map_add' := fun a d => map_add _ a d
+      map_smul' := fun t a => by simp }
+  have hd := adj.toContinuousLinearMap.differentiableAt.comp x hb
+  let first := ContinuousLinearMap.fst ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E N)
+  let second := ContinuousLinearMap.snd ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E N)
+  let assemble := ContinuousLinearMap.prodₗᵢ (𝕜:=ℝ) (E:=Obs)
+    (F:=CriticalEmbedding.E (m+1)) (G:=CriticalEmbedding.E r) ℝ
+  have right := hd.clm_comp (differentiableAt_const second)
+  have both := assemble.toContinuousLinearEquiv.toContinuousLinearMap.differentiableAt.comp x
+    ((differentiableAt_const first).prodMk right)
+  simp_rw [completeObservationMap_adjoint]
+  exact (differentiableAt_const (observationAssembly names)).clm_comp both
+
+/-- On a reference patch where the embedded orthonormal frame is continuous,
+the complete **operator** is continuous in operator norm. -/
+theorem completeObservationMap_continuousOn {A : Type*} [TopologicalSpace A]
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r)) (W : A → Submodule ℝ (CriticalEmbedding.E N))
+    (b : ∀ z,CriticalEmbedding.E r ≃ₗᵢ[ℝ] W z) (K : Set A)
+    (hb : ContinuousOn (fun z => (W z).subtypeL.comp
+      ((b z) : CriticalEmbedding.E r →L[ℝ] W z)) K) :
+    ContinuousOn (fun z => completeObservationMap names (W z) (b z)) K := by
+  let adj : (CriticalEmbedding.E r →L[ℝ] CriticalEmbedding.E N) →ₗ[ℝ]
+      (CriticalEmbedding.E N →L[ℝ] CriticalEmbedding.E r) :=
+    { toFun := ContinuousLinearMap.adjoint
+      map_add' := fun a d => map_add _ a d
+      map_smul' := fun t a => by simp }
+  let first := ContinuousLinearMap.fst ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E N)
+  let second := ContinuousLinearMap.snd ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E N)
+  let assemble := ContinuousLinearMap.prodₗᵢ (𝕜:=ℝ) (E:=Obs)
+    (F:=CriticalEmbedding.E (m+1)) (G:=CriticalEmbedding.E r) ℝ
+  let adjoints := fun z => adj ((W z).subtypeL.comp (b z : CriticalEmbedding.E r →L[ℝ] W z))
+  have continuousAdj : ContinuousOn adjoints K := adj.toContinuousLinearMap.continuous.comp_continuousOn hb
+  have secondRead : ContinuousOn (fun z => (adjoints z).comp second) K :=
+    continuousAdj.clm_comp continuousOn_const
+  have pair := assemble.toContinuousLinearEquiv.toContinuousLinearMap.continuous.comp_continuousOn
+    ((continuousOn_const (s:=K) (c:=first)).prodMk secondRead)
+  simp_rw [completeObservationMap_adjoint]
+  exact (continuousOn_const (s:=K) (c:=observationAssembly names)).clm_comp pair
+
+/-- Select the finite normal-coordinate cores from the original immersion alone.
+Each compact core supports the complete operator on every marked parameter in its
+preimage. The immersion's normal planes may vary over the material space. -/
+theorem exists_finite_reference_output_cores {A : Type*} [TopologicalSpace A]
+    (f : M → CriticalEmbedding.E N) (hf : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E N) ∞ f)
+    (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E N) f x))
+    (B : Set A) (compact : IsCompact B) (base : A → M) (continuousBase : Continuous base)
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n))) :
+    let W := fun x => normalSpace (I:=IM) f x
+    ∃ I : Finset M, ∃ K : I → Set A,
+      ∃ frame : ∀ (_ : I) (x : M),CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] W x,
+        (∀ i,IsCompact (K i) ∧ K i ⊆ B) ∧ (∀ z∈B,∃ i,z∈K i) ∧
+        ∀ i,ContinuousOn (fun z => completeObservationMap names (W (base z)) (frame i (base z))) (K i) := by
+  classical
+  let W := fun x => normalSpace (I:=IM) f x
+  let gap := fun a x : M => ‖(W x).starProjection-(W a).starProjection‖
+  have cont (a : M) : Continuous (gap a) :=
+    ((smooth_immersion_normal_projection (I:=IM) f hf hi).continuous.sub continuous_const).norm
+  let U := fun a : M => {x : M | gap a x < (1/2 : ℝ)}
+  have cover : (univ : Set M) ⊆ ⋃ a,U a := by
+    intro x _
+    exact mem_iUnion.mpr ⟨x,by simp [U,gap]⟩
+  obtain ⟨I,full⟩ := isCompact_univ.elim_finite_subcover U (fun a => isOpen_lt (cont a) continuous_const) cover
+  let K := fun i : I => B ∩ {z | gap i.val (base z) ≤ 1/2}
+  choose frame emb hsm identify using fun i : I =>
+    (exists_registered_local_weak_frame f hf hi i.val).2.2
+  refine ⟨I,K,frame,?_,?_,?_⟩
+  · intro i
+    exact ⟨compact.inter_right (isClosed_le ((cont i.val).comp continuousBase) continuous_const),inter_subset_left⟩
+  · intro z hz
+    obtain ⟨a,ha⟩ := mem_iUnion.mp (full (mem_univ (base z)))
+    obtain ⟨mem,hit⟩ := mem_iUnion.mp ha
+    exact ⟨⟨a,mem⟩,hz,le_of_lt hit⟩
+  · intro i
+    apply completeObservationMap_continuousOn names (fun z => W (base z)) (fun z => frame i (base z))
+    have into : MapsTo base (K i) {x | gap i.val x < 1} :=
+      fun z hz => lt_of_le_of_lt hz.2 (by norm_num : (1/2:ℝ)<1)
+    have hcomp := (hsm i).continuousOn.comp continuousBase.continuousOn into
+    exact hcomp.congr (fun z hz => (identify i (base z) (into hz)).symm)
+
+/-- Express a nearby frame in the ambient observation space of the fixed
+central frame. The paid coordinates are carried identically. -/
+def observationReframe (B : CriticalEmbedding.E r →L[ℝ] CriticalEmbedding.E N)
+    (A : CriticalEmbedding.E r →L[ℝ] CriticalEmbedding.E N) : Obs →L[ℝ] Obs :=
+  (ContinuousLinearMap.fst ℝ _ _).prod
+    (B.comp ((ContinuousLinearMap.adjoint A).comp (ContinuousLinearMap.snd ℝ _ _)))
+
+/-- A marked output reader can be kept on the central frame even off its
+stress kernel. The identity holds on the entire paid-plus-ambient space. -/
+theorem completeObservationMap_reframe (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W₀ W : Submodule ℝ (CriticalEmbedding.E N))
+    (b₀ : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W₀) (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W) :
+    completeObservationMap names W b =
+      (completeObservationMap names W₀ b₀).comp (observationReframe
+        (W₀.subtypeL.comp (b₀ : CriticalEmbedding.E r →L[ℝ] W₀))
+        (W.subtypeL.comp (b : CriticalEmbedding.E r →L[ℝ] W))) := by
+  rw [completeObservationMap_adjoint names W b,completeObservationMap_adjoint names W₀ b₀]
+  have left (v : CriticalEmbedding.E r) :
+      ContinuousLinearMap.adjoint (W₀.subtypeL.comp (b₀ : CriticalEmbedding.E r →L[ℝ] W₀))
+        ((b₀ v : W₀) : CriticalEmbedding.E N) = v := by
+    rw [ContinuousLinearMap.adjoint_comp,Submodule.adjoint_subtypeL,LinearIsometryEquiv.adjoint_eq_symm]
+    change b₀.symm (W₀.orthogonalProjectionOnto ((b₀ v : W₀) : CriticalEmbedding.E N))=v
+    rw [W₀.orthogonalProjectionOnto_mem_subspace_eq_self (b₀ v),b₀.symm_apply_apply]
+  apply ContinuousLinearMap.ext
+  intro z
+  apply congrArg (observationAssembly names)
+  apply Prod.ext
+  · rfl
+  · exact (left (ContinuousLinearMap.adjoint
+      (W.subtypeL.comp (b : CriticalEmbedding.E r →L[ℝ] W)) z.2)).symm
+
+/-- The material reframe depends smoothly on both embedded bases. -/
+theorem observationReframe_contDiffAt {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {B A : X → CriticalEmbedding.E r →L[ℝ] CriticalEmbedding.E N} {x : X}
+    (hB : ContDiffAt ℝ ∞ B x) (hA : ContDiffAt ℝ ∞ A x) :
+    ContDiffAt ℝ ∞ (fun z => observationReframe (m:=m) (B z) (A z)) x := by
+  let adj : (CriticalEmbedding.E r →L[ℝ] CriticalEmbedding.E N) →ₗ[ℝ]
+      (CriticalEmbedding.E N →L[ℝ] CriticalEmbedding.E r) :=
+    { toFun := ContinuousLinearMap.adjoint
+      map_add' := fun v w => map_add _ v w
+      map_smul' := fun t v => by simp }
+  let fst := ContinuousLinearMap.fst ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E N)
+  let snd := ContinuousLinearMap.snd ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E N)
+  let pack := ContinuousLinearMap.prodₗᵢ (𝕜:=ℝ) (E:=Obs)
+    (F:=CriticalEmbedding.E (m+1)) (G:=CriticalEmbedding.E N) ℝ
+  have dr := hB.clm_comp ((adj.toContinuousLinearMap.contDiff.contDiffAt.comp x hA).clm_comp
+    (contDiffAt_const : ContDiffAt ℝ ∞ (fun _ : X => snd) x))
+  exact pack.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contDiffAt.comp x
+    ((contDiffAt_const : ContDiffAt ℝ ∞ (fun _ : X => fst) x).prodMk dr)
+
+/-- One material price bounds the derivative in the moving argument of
+every reframe with anchor in the same compact chart. -/
+theorem compact_observationReframe_first {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (B : X → CriticalEmbedding.E r →L[ℝ] CriticalEmbedding.E N) (K : Set X) (compact : IsCompact K)
+    (smooth : ∀ x∈K,ContDiffAt ℝ ∞ B x) :
+    ∃ L>0,∀ x∈K,DifferentiableAt ℝ (fun z => observationReframe (m:=m) (B x) (B z)) x ∧
+      ∀ v : X,‖fderiv ℝ (fun z => observationReframe (m:=m) (B x) (B z)) x v‖≤L*‖v‖ := by
+  let joint := fun p : X × X => observationReframe (m:=m) (B p.1) (B p.2)
+  have sm (x : X) (hx : x∈K) : ContDiffAt ℝ ∞ joint (x,x) :=
+    observationReframe_contDiffAt ((smooth x hx).comp (x,x) contDiffAt_fst)
+      ((smooth x hx).comp (x,x) contDiffAt_snd)
+  let diag := fun x : X => (x,x)
+  have hnorm : ContinuousOn (fun x => ‖fderiv ℝ joint (diag x)‖) K := by
+    intro x hx
+    have h := (sm x hx).continuousAt_fderiv (by simp)
+    exact ((h.comp (continuousAt_id.prodMk continuousAt_id)).norm).continuousWithinAt
+  obtain ⟨b,hb⟩ := compact.bddAbove_image hnorm
+  let L := max 1 b
+  refine ⟨L,zero_lt_one.trans_le (le_max_left _ _),?_⟩
+  intro x hx
+  let insert := (0 : X →L[ℝ] X).prod (ContinuousLinearMap.id ℝ X)
+  have hi : HasFDerivAt (fun z : X => (x,z)) insert x :=
+    (hasFDerivAt_const x x).prodMk (hasFDerivAt_id x)
+  have hh := ((sm x hx).differentiableAt (by simp)).hasFDerivAt.comp x hi
+  refine ⟨hh.differentiableAt,?_⟩
+  intro v
+  have f : fderiv ℝ (fun z => observationReframe (m:=m) (B x) (B z)) x =
+      (fderiv ℝ joint (diag x)).comp insert := hh.fderiv
+  rw [f,ContinuousLinearMap.comp_apply]
+  have hv : ‖insert v‖=‖v‖ := by simp [insert,Prod.norm_def,norm_nonneg]
+  have atx : ‖fderiv ℝ joint (diag x)‖≤L := (hb ⟨x,hx,rfl⟩).trans (le_max_right _ _)
+  calc
+    _ ≤ ‖fderiv ℝ joint (diag x)‖*‖insert v‖ := (fderiv ℝ joint (diag x)).le_opNorm _
+    _ ≤ L*‖v‖ := by rw [hv]; exact mul_le_mul_of_nonneg_right atx (norm_nonneg _)
+
 end Output
+
+section ScaledReader
+variable {X₀ S₀ O Y₀ : Type*} [NormedAddCommGroup X₀] [NormedSpace ℝ X₀]
+    [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [NormedAddCommGroup O] [NormedSpace ℝ O]
+    [NormedAddCommGroup Y₀] [NormedSpace ℝ Y₀]
+
+/-- Moving the output frame contributes the absolute terminal width times
+its undilated material derivative. The coefficient norm in both terms is the
+same marked paid-plus-ambient reader. -/
+theorem scaled_reframe_reading (C : O →L[ℝ] Y₀) (H : X₀ → O →L[ℝ] O)
+    (F : X₀ → S₀ →L[ℝ] Y₀) (G : X₀ → S₀ →L[ℝ] O)
+    (center y : X₀) (e : ℝ) (nonneg : 0≤e)
+    (central : C.comp (H (center+e • y))=C)
+    (same : ∀ᶠ z in 𝓝 y,F z=C.comp ((H (center+e • z)).comp (G z)))
+    (hd : DifferentiableAt ℝ H (center+e • y)) (hg : DifferentiableAt ℝ G y) :
+    ∀ (v : X₀) (Q : S₀) (read : Y₀ →L[ℝ] ℝ) (fast : S₀ →L[ℝ] O),
+    ‖read (fderiv ℝ F y v Q)-read (C (fast Q))‖ ≤
+      ‖read.comp C‖ * (‖fderiv ℝ G y v-fast‖*‖Q‖ +
+        e*‖fderiv ℝ H (center+e • y) v‖*(‖G y‖*‖Q‖)) := by
+  let point := fun z : X₀ => center+e • z
+  have aff : HasFDerivAt point (e • ContinuousLinearMap.id ℝ X₀) y :=
+    ((hasFDerivAt_id y).const_smul e).const_add center
+  have h := (hd.hasFDerivAt.comp y aff).clm_comp hg.hasFDerivAt
+  let post := ContinuousLinearMap.compL ℝ S₀ O Y₀ C
+  have moved := (post.hasFDerivAt.comp y h).congr_of_eventuallyEq same
+  have atCenter (w : O) : C (H (point y) w)=C w := DFunLike.congr_fun central w
+  intro v Q read fast
+  have derivative := congrArg (fun A : X₀ →L[ℝ] S₀ →L[ℝ] Y₀ => A v Q) moved.fderiv
+  change fderiv ℝ F y v Q =
+    C (H (point y) (fderiv ℝ G y v Q) +
+      (fderiv ℝ H (point y) (e • v)) (G y Q)) at derivative
+  let err := fderiv ℝ G y v-fast
+  let turn := fderiv ℝ H (point y) v
+  have scalar : read (fderiv ℝ F y v Q)-read (C (fast Q))=
+      (read.comp C) (err Q+e • turn (G y Q)) := by
+    rw [derivative]
+    simp only [map_add,map_smul,ContinuousLinearMap.smul_apply,atCenter,ContinuousLinearMap.comp_apply,
+      err,turn,ContinuousLinearMap.sub_apply,map_sub]
+    abel
+  rw [scalar]
+  apply ((read.comp C).le_opNorm _).trans
+  apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+  apply (norm_add_le _ _).trans
+  apply add_le_add (err.le_opNorm Q)
+  rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg nonneg,mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ nonneg
+  exact (turn.le_opNorm (G y Q)).trans
+    (mul_le_mul_of_nonneg_left ((G y).le_opNorm Q) (norm_nonneg _))
+
+end ScaledReader
+
+section ReferenceSampling
+open MeasureTheory Measure CriticalEmbedding.NewBatch06
+open scoped ContDiff Topology NNReal ENNReal Matrix.Norms.Elementwise
+
+variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+variable {N m h : ℕ} (f : M → CriticalEmbedding.E N)
+local notation "RefNormal" x => normalSpace (I:=IM) f x
+local notation "Yout" => CriticalEmbedding.E h
+local notation "RawOut" => (CriticalEmbedding.E (m+1) × CriticalEmbedding.E N)
+
+structure ReferenceOutputRoom (B : Set A) (mat : A → M)
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n))) where
+  core : Set A
+  compact : IsCompact core
+  subset : core ⊆ B
+  base : A → M
+  smooth : ContMDiff 𝓘(ℝ,A) IM ∞ base
+  margin : ℝ
+  positive : 0<margin
+  same : ∀ x∈core,∀ p,dist p x≤margin → base p=mat p
+  frame : ∀ x : M,CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal x
+  continuousCarrier : ContinuousOn
+    (fun z => completeObservationMap names (RefNormal (base z)) (frame (base z))) core
+
+variable {f}
+
+theorem finite_actual_reference_rooms
+    (hf : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E N) ∞ f)
+    (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E N) f x))
+    (center : M) (point : A → Model) (smooth : ContDiff ℝ ∞ point)
+    (B : Set A) (compact : IsCompact B) (inside : MapsTo point B (extChartAt IM center).target)
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n))) :
+    ∃ J : Finset (ReferenceOutputRoom f B ((extChartAt IM center).symm ∘ point) names),
+      ∀ x∈B,∃ i∈J,x∈i.core := by
+  classical
+  obtain ⟨J,K,O,b,cover,chart⟩ := finite_inverse_chart_core_extensions center point smooth B compact inside
+  choose H Hcore frames data using fun i : J =>
+    exists_finite_reference_output_cores f hf hi (K i) (chart i).1 (b i) (chart i).2.2.2.2.1.continuous names
+  choose δ positive close using fun i : J =>
+    (chart i).1.exists_cthickening_subset_open (chart i).2.2.2.1 (chart i).2.2.1
+  let mk (ij : (i : J) × H i) :
+      ReferenceOutputRoom f B ((extChartAt IM center).symm ∘ point) names :=
+    { core := Hcore ij.1 ij.2
+      compact := ((data ij.1).1 ij.2).1
+      subset := ((data ij.1).1 ij.2).2.trans (chart ij.1).2.1
+      base := b ij.1
+      smooth := (chart ij.1).2.2.2.2.1
+      margin := δ ij.1
+      positive := positive ij.1
+      same := fun x hx p hp => (chart ij.1).2.2.2.2.2 p (close ij.1
+        (Metric.mem_cthickening_of_dist_le p x _ _ (((data ij.1).1 ij.2).2 hx) hp))
+      frame := frames ij.1 ij.2
+      continuousCarrier := (data ij.1).2.2 ij.2 }
+  refine ⟨Finset.univ.image mk,?_⟩
+  intro x hx
+  obtain ⟨i,hx'⟩ := cover x hx
+  obtain ⟨j,hx''⟩ := (data i).2.1 x hx'
+  exact ⟨mk ⟨i,j⟩,Finset.mem_image.mpr ⟨⟨i,j⟩,Finset.mem_univ _,rfl⟩,hx''⟩
+
+variable {B : Set A} {mat : A → M} {names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n))}
+
+def ReferenceOutputRoom.carrier (i : ReferenceOutputRoom f B mat names) (z : A) : RawOut →L[ℝ] Yout :=
+  completeObservationMap names (RefNormal (i.base z)) (i.frame (i.base z))
+
+def ReferenceOutputRoom.shape (i : ReferenceOutputRoom f B mat names) (packet : A → S →L[ℝ] RawOut)
+    (z : A) : S →L[ℝ] Yout := (i.carrier z).comp (packet z)
+
+def ReferenceOutputRoom.jet (i : ReferenceOutputRoom f B mat names)
+    (angular : A → Model →L[ℝ] S →L[ℝ] RawOut) (z : A) : Model →L[ℝ] S →L[ℝ] Yout :=
+  ((ContinuousLinearMap.compL ℝ S RawOut Yout) (i.carrier z)).comp (angular z)
+
+def ReferenceOutputRoom.stress (i : ReferenceOutputRoom f B mat names) (packet : A → S →L[ℝ] RawOut)
+    (σ : A → S) (null : ∀ z∈i.core,i.shape packet z (σ z)=0) (z : A) : (i.shape packet z).ker := by
+  classical
+  by_cases hz : z∈i.core
+  · exact ⟨σ z,null z hz⟩
+  · exact 0
+
+theorem ReferenceOutputRoom.stress_eq (i : ReferenceOutputRoom f B mat names)
+    (packet : A → S →L[ℝ] RawOut) (σ : A → S) (null : ∀ z∈i.core,i.shape packet z (σ z)=0) (z : A)
+    (hz : z∈i.core) : (i.stress packet σ null z : S)=σ z := by
+  classical
+  simp only [ReferenceOutputRoom.stress,dif_pos hz]
+
+theorem ReferenceOutputRoom.nominal_data
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ q : S,q≠0 → 0<metric q q) (e : Basis (Fin n) ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ)
+    (win : ∀ z∈B,∃ b : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal (mat z),
+      let T := completeObservationMap names (RefNormal (mat z)) b
+      T (packet z (σ z))=0 ∧ InstalledCubicSuccess j metric e (T.comp (packet z))
+        (((ContinuousLinearMap.compL ℝ S RawOut Yout) T).comp (angular z)) (σ z) (sg z))
+    (i : ReferenceOutputRoom f B mat names) (z : A) (hz : z∈i.core) :
+    i.shape packet z (σ z)=0 ∧ InstalledCubicSuccess j metric e (i.shape packet z) (i.jet angular z) (σ z) (sg z) := by
+  obtain ⟨b,won⟩ := win z (i.subset hz)
+  have atBase : i.base z=mat z := i.same z hz z (by simpa only [dist_self] using i.positive.le)
+  have place (x : M) (eq : x=mat z) (b' : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal x) :
+      let T := completeObservationMap names (RefNormal x) b'
+      T (packet z (σ z))=0 ∧ InstalledCubicSuccess j metric e (T.comp (packet z))
+        (((ContinuousLinearMap.compL ℝ S RawOut Yout) T).comp (angular z)) (σ z) (sg z) := by
+    subst x
+    let U := completeObservationOutputEquiv names names (RefNormal (mat z)) b b'
+    have transfer := (installedCubicSuccess_output_change j metric positive e _ _
+      U.toContinuousLinearEquiv (σ z) (sg z)).mpr won.2
+    obtain ⟨shapeEq,jetEq⟩ := completeObservation_output_pair names names
+      (RefNormal (mat z)) b b' (packet z) (angular z)
+    unfold outputChangedJet at transfer
+    rw [shapeEq,jetEq] at transfer
+    refine ⟨?_,transfer⟩
+    have nullRead := congrArg (fun R : S →L[ℝ] Yout => R (σ z)) shapeEq
+    change U ((completeObservationMap names (RefNormal (mat z)) b) (packet z (σ z))) =
+      (completeObservationMap names (RefNormal (mat z)) b') (packet z (σ z)) at nullRead
+    rw [won.1,map_zero] at nullRead
+    exact nullRead.symm
+  exact place (i.base z) atBase (i.frame (i.base z))
+
+
+/-- The original ordering and a late choice of orthonormal normal coordinates
+give exactly one member of the compact output orbit at the material mark. -/
+theorem ReferenceOutputRoom.late_pair (i : ReferenceOutputRoom f B mat names)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (z : A) (hz : z∈i.core) (late : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n)))
+    (basis : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal (mat z)) :
+    ∃ T∈orthogonalOutputActions Yout,
+      let fr := completeObservationMap late (RefNormal (mat z)) basis
+      outputOrbitShape (i.shape packet) (z,T)=fr.comp (packet z) ∧
+        outputOrbitJet (i.jet angular) (z,T)=
+          ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z) := by
+  have atBase := i.same z hz z (by simpa only [dist_self] using i.positive.le)
+  have place (x : M) (eq : x=mat z) (ref : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal x) :
+      let old := completeObservationMap names (RefNormal x) ref
+      let fr := completeObservationMap late (RefNormal (mat z)) basis
+      ∃ T∈orthogonalOutputActions Yout,T.comp (old.comp (packet z))=fr.comp (packet z) ∧
+        outputChangedJet T (((ContinuousLinearMap.compL ℝ S RawOut Yout) old).comp (angular z))=
+          ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z) := by
+    subst x
+    let U := completeObservationOutputEquiv names late (RefNormal (mat z)) ref basis
+    exact ⟨U.toContinuousLinearEquiv.toContinuousLinearMap,U.norm_map,
+      completeObservation_output_pair names late (RefNormal (mat z)) ref basis (packet z) (angular z)⟩
+  exact place (i.base z) atBase (i.frame (i.base z))
+
+def ReferenceOutputRoom.sampled (i : ReferenceOutputRoom f B mat names)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis (Fin n) ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ) (μ : B → ∀ d,Measure (NativeMarkSource 96 d))
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (ρ : ℝ) : Prop :=
+    ∃ null : ∀ z∈i.core,i.shape packet z (σ z)=0,
+    actualSmoothSamplingAt j metric e (i.core ×ˢ orthogonalOutputActions Yout)
+      (outputOrbitShape (i.shape packet)) (outputOrbitJet (i.jet angular))
+      (outputOrbitStress (i.shape packet) (i.stress packet σ null)) (fun p => sg p.1)
+      (fun p => μ ⟨p.val.1,i.subset p.property.1⟩)
+      (fun p => L ⟨p.val.1,i.subset p.property.1⟩) ρ
+
+/-- From the true ambient packet, its angular derivative and the nominated
+stress on one compact material chart, buy all original cells before the
+terminal row order and normal coordinates are chosen.  The same tolerance
+also stays inside the collar where every cell uses the original material
+base, including when its guard is evaluated away from its center. -/
+theorem compact_original_reference_sampling
+    (hf : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E N) ∞ f)
+    (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E N) f x))
+    (center : M) (point : A → Model) (smooth : ContDiff ℝ ∞ point)
+    (B : Set A) (compact : IsCompact B) (inside : MapsTo point B (extChartAt IM center).target)
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n)))
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ q : S,q≠0 → 0<metric q q) (e : Basis (Fin n) ℝ Model)
+    (dim : finrank ℝ S=finrank ℝ Yout+finrank ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ)
+    (hC : ContinuousOn packet B) (hD : ContinuousOn angular B)
+    (hσ : ContinuousOn σ B) (hs : ContinuousOn sg B)
+    (win : ∀ z∈B,∃ b : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal ((extChartAt IM center).symm (point z)),
+      let T := completeObservationMap names (RefNormal ((extChartAt IM center).symm (point z))) b
+      T (packet z (σ z))=0 ∧ InstalledCubicSuccess j metric e (T.comp (packet z))
+        (((ContinuousLinearMap.compL ℝ S RawOut Yout) T).comp (angular z)) (σ z) (sg z))
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+    (μ : B → ∀ d,Measure (NativeMarkSource 96 d)) (haar : ∀ z d,(μ z d).IsAddHaarMeasure)
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (supports : ∀ z d,IsCompact (L z d)) :
+    ∃ J : Finset (ReferenceOutputRoom f B ((extChartAt IM center).symm ∘ point) names),
+      (∀ z∈B,∃ i∈J,z∈i.core) ∧ ∃ R>0,∀ r,0<r → r≤R → ∀ i∈J,
+        r≤i.margin ∧ i.sampled j metric e packet angular σ sg μ L r := by
+  classical
+  obtain ⟨J,cover⟩ := finite_actual_reference_rooms hf hi center point smooth B compact inside names
+  refine ⟨J,cover,?_⟩
+  have reserve (k : J) : ∃ R>0,∀ r,0<r → r≤R →
+      r≤k.val.margin ∧ k.val.sampled j metric e packet angular σ sg μ L r := by
+    let i := k.val
+    have both (x : A) (hx : x∈i.core) :=
+      ReferenceOutputRoom.nominal_data j metric positive e packet angular σ sg win i x hx
+    let null := fun x hx => (both x hx).1
+    let τ := i.stress packet σ null
+    have hc : ContinuousOn (i.shape packet) i.core :=
+      i.continuousCarrier.clm_comp (hC.mono i.subset)
+    have hpost : ContinuousOn (fun x => (ContinuousLinearMap.compL ℝ S RawOut Yout) (i.carrier x)) i.core :=
+      (ContinuousLinearMap.compL ℝ S RawOut Yout).continuous.comp_continuousOn i.continuousCarrier
+    have hd : ContinuousOn (i.jet angular) i.core := hpost.clm_comp (hD.mono i.subset)
+    have ht : ContinuousOn (fun x => (τ x : S)) i.core :=
+      (hσ.mono i.subset).congr (fun x hx => i.stress_eq packet σ null x hx)
+    have yes (x : A) (hx : x∈i.core) :
+        InstalledCubicSuccess j metric e (i.shape packet x) (i.jet angular x) (τ x) (sg x) := by
+      rw [show (τ x : S)=σ x from i.stress_eq packet σ null x hx]
+      exact (both x hx).2
+    have all := compact_orthogonal_output_sampling j metric positive e dim i.core i.compact
+      (i.shape packet) (i.jet angular) hc hd τ sg ht (hs.mono i.subset) yes g i.base i.smooth
+      (fun x => μ ⟨x.val,i.subset x.property⟩) (fun x d => haar ⟨x.val,i.subset x.property⟩ d)
+      (fun x => L ⟨x.val,i.subset x.property⟩) (fun x d => supports ⟨x.val,i.subset x.property⟩ d)
+    obtain ⟨R,hR,small⟩ := smoothNativeSamplingAt_smaller _ _ _ _ _ _ _ _ _ _ all
+    exact ⟨min R i.margin,lt_min hR i.positive,fun r hr le =>
+      ⟨le.trans (min_le_right _ _),null,small r hr (le.trans (min_le_left _ _))⟩⟩
+  choose R positiveR small using reserve
+  obtain ⟨r,hr,le⟩ := positive_floor_on_finset R positiveR Finset.univ
+  exact ⟨r,hr,fun r' hr' within i hmem =>
+    small ⟨i,hmem⟩ r' hr' (within.trans (le ⟨i,hmem⟩ (Finset.mem_univ _)))⟩
+
+
+/-- All preferred material charts and both physical signs use one radius.
+The two signs may nominate different groups, programs, local normal frames,
+and sampling cells. Their compact source sets and Haar measures are retained. -/
+theorem finite_original_signed_reference_sampling {I : Type*} [Fintype I]
+    (hf : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E N) ∞ f)
+    (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E N) f x))
+    (center : I → M) (point : I → A → Model) (smooth : ∀ i,ContDiff ℝ ∞ (point i))
+    (B : I → Set A) (compact : ∀ i,IsCompact (B i))
+    (inside : ∀ i,MapsTo (point i) (B i) (extChartAt IM (center i)).target)
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n)))
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ q : S,q≠0 → 0<metric q q) (e : Basis (Fin n) ℝ Model)
+    (dim : finrank ℝ S=finrank ℝ Yout+finrank ℝ Model)
+    (packet : I → A → S →L[ℝ] RawOut) (angular : I → A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : I → A → S) (hC : ∀ i,ContinuousOn (packet i) (B i))
+    (hD : ∀ i,ContinuousOn (angular i) (B i)) (hσ : ∀ i,ContinuousOn (σ i) (B i))
+    (win : ∀ i,∀ z∈B i, ∀ sg : ℝ,sg=1 ∨ sg= -1 →
+      ∃ b : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal ((extChartAt IM (center i)).symm (point i z)),
+        let T := completeObservationMap names (RefNormal ((extChartAt IM (center i)).symm (point i z))) b
+        T (packet i z (σ i z))=0 ∧ InstalledCubicSuccess j metric e (T.comp (packet i z))
+          (((ContinuousLinearMap.compL ℝ S RawOut Yout) T).comp (angular i z)) (σ i z) sg)
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+    (μ : (i : I) → B i → ∀ d,Measure (NativeMarkSource 96 d))
+    (haar : ∀ i z d,(μ i z d).IsAddHaarMeasure)
+    (L : (i : I) → B i → ∀ d,Set (NativeMarkSource 96 d))
+    (supports : ∀ i z d,IsCompact (L i z d)) :
+    ∃ R>0,∀ i (sg : ℝ),sg=1 ∨ sg= -1 →
+      ∃ J : Finset (ReferenceOutputRoom f (B i) ((extChartAt IM (center i)).symm ∘ point i) names),
+        (∀ z∈B i,∃ room∈J,z∈room.core) ∧
+        ∀ r,0<r → r≤R → ∀ room∈J,r≤room.margin ∧
+          room.sampled j metric e (packet i) (angular i) (σ i) (fun _ => sg) (μ i) (L i) r := by
+  classical
+  let sign := fun s : Bool => if s then (1:ℝ) else -1
+  have both (s : Bool) : sign s=1 ∨ sign s= -1 := by cases s <;> simp [sign]
+  have pick (t : I × Bool) := compact_original_reference_sampling (f:=f) hf hi (center t.1)
+    (point t.1) (smooth t.1) (B t.1) (compact t.1) (inside t.1) names j metric positive e dim
+    (packet t.1) (angular t.1) (σ t.1) (fun _ => sign t.2) (hC t.1) (hD t.1) (hσ t.1)
+    continuousOn_const (fun z hz => win t.1 z hz (sign t.2) (both t.2))
+    g (μ t.1) (haar t.1) (L t.1) (supports t.1)
+  choose J cover R pos room using pick
+  obtain ⟨radius,positiveRadius,bound⟩ := positive_floor_on_finset R pos Finset.univ
+  refine ⟨radius,positiveRadius,?_⟩
+  intro i sg hsg
+  obtain ⟨s,hs⟩ : ∃ s : Bool,sign s=sg := by
+    rcases hsg with eq|eq
+    · exact ⟨true,eq.symm⟩
+    · exact ⟨false,eq.symm⟩
+  subst sg
+  exact ⟨J (i,s),cover (i,s),fun r hr le =>
+    room (i,s) r hr (le.trans (bound (i,s) (Finset.mem_univ _)))⟩
+
+/-- At a late physical mark the previously purchased cells apply to the two
+complete output operators in the actual row order. The primitive source,
+Haar law, compact support and normal Hessian all come from the one cell
+selected for the fixed orbit point. -/
+theorem ReferenceOutputRoom.sampled_at_late_pair (i : ReferenceOutputRoom f B mat names)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis (Fin n) ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ) (μ : B → ∀ d,Measure (NativeMarkSource 96 d))
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (ρ : ℝ)
+    (bought : i.sampled j metric e packet angular σ sg μ L ρ)
+    (z : A) (hz : z∈i.core) (late : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n)))
+    (basis : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal (mat z)) :
+    let fr := completeObservationMap late (RefNormal (mat z)) basis
+    let C := fr.comp (packet z)
+    let «D» := ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z)
+    let mark := i.core ×ˢ orthogonalOutputActions Yout
+    ∃ T∈orthogonalOutputActions Yout,∃ x : mark,∃ l : StrongDual ℝ (StrongDual ℝ Model),
+      ∃ s : NativeCubicCenter 96 j metric e (outputOrbitShape (i.shape packet) x)
+          (outputOrbitJet (i.jet angular) x) l.ker l.ker (Fin 96),
+      ∃ cell : NativeMarkedCell 96 (A × (Yout →L[ℝ] Yout)) l.ker Model S Yout (Fin n),
+        (s.stress : S)=σ x.val.1 ∧ s.sign=sg x.val.1 ∧ 0<ρ ∧ ρ≤cell.scale ∧ 0<cell.constant ∧
+        IsOpen cell.guard ∧ cell.smoothOnGuard ∧
+        ∀ p : A,dist p z≤ρ → ∀ C' : S →L[ℝ] Yout, ‖C'-C‖≤ρ →
+          ∀ D' : Model →L[ℝ] S →L[ℝ] Yout,‖D'-«D»‖≤ρ → ∀ q : S,‖q-σ z‖≤ρ →
+          ∀ a : ℝ,|a-sg z|≤ρ →
+          cell.works j metric e s (μ ⟨x.val.1,i.subset x.property.1⟩ cell.d)
+            (L ⟨x.val.1,i.subset x.property.1⟩ cell.d) ((p,T),(C',D')) ∧
+            ∀ scale : ℝ,0≤scale → scale≤ρ → ∀ t∈L ⟨x.val.1,i.subset x.property.1⟩ cell.d,
+              ρ < cell.sampledStress j s.chart ((p,T),(C',D')) q a scale t := by
+  intro fr C «D» mark
+  obtain ⟨T,orth,Ceq,Deq⟩ := i.late_pair packet angular z hz late basis
+  let m : mark := ⟨(z,T),hz,orth⟩
+  obtain ⟨null,l,s,specified,centers,cell,U,positive,cover,props⟩ := bought
+  obtain ⟨k,hk⟩ := cover m
+  obtain ⟨_,_,scale,pos,opened,smooth,test⟩ := props k
+  have atCenter : ((s k.val).stress : S)=σ k.val.val.1 := by
+    have eq := congrArg (fun q : (outputOrbitShape (i.shape packet) k.val).ker => (q:S))
+      (specified k.val).1
+    exact eq.trans (i.stress_eq packet σ null _ k.val.property.1)
+  refine ⟨T,orth,k.val,l k.val,s k.val,cell k,atCenter,(specified k.val).2,
+    positive,scale,pos,opened,smooth,?_⟩
+  intro p hp C' hC D' hD q hq a ha
+  have dp : dist (p,T) (m.val) ≤ ρ := by
+    change max (dist p z) (dist T T) ≤ ρ
+    rw [dist_self]
+    exact max_le hp positive.le
+  apply test m hk (p,T) dp C' _ D' _ q _ a ha
+  · change ‖C'-outputOrbitShape (i.shape packet) (z,T)‖≤ρ
+    rwa [Ceq]
+  · change ‖D'-outputOrbitJet (i.jet angular) (z,T)‖≤ρ
+    rwa [Deq]
+  · change ‖q-(i.stress packet σ null z:S)‖≤ρ
+    rwa [i.stress_eq packet σ null z hz]
+
+
+/-- The chosen indexed cell is held fixed while the measured shape, its
+entire derivative, the tested stress and the signed Haar samples vary. -/
+def ReferenceOutputRoom.serves (i : ReferenceOutputRoom f B mat names)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis (Fin n) ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ) (μ : B → ∀ d,Measure (NativeMarkSource 96 d))
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (ρ : ℝ) (z : A)
+    (C : S →L[ℝ] Yout) («D» : Model →L[ℝ] S →L[ℝ] Yout) : Prop :=
+    let marks := i.core ×ˢ orthogonalOutputActions Yout
+    ∃ T∈orthogonalOutputActions Yout,∃ x : marks,∃ l : StrongDual ℝ (StrongDual ℝ Model),
+      ∃ s : NativeCubicCenter 96 j metric e (outputOrbitShape (i.shape packet) x)
+          (outputOrbitJet (i.jet angular) x) l.ker l.ker (Fin 96),
+      ∃ cell : NativeMarkedCell 96 (A × (Yout →L[ℝ] Yout)) l.ker Model S Yout (Fin n),
+        (s.stress:S)=σ x.val.1 ∧ s.sign=sg x.val.1 ∧ 0<ρ ∧ ρ≤cell.scale ∧ 0<cell.constant ∧
+        IsOpen cell.guard ∧ cell.smoothOnGuard ∧
+        ∀ p : A,dist p z≤ρ → ∀ q : S,‖q-σ z‖≤ρ → ∀ a : ℝ,|a-sg z|≤ρ →
+          cell.works j metric e s (μ ⟨x.val.1,i.subset x.property.1⟩ cell.d)
+            (L ⟨x.val.1,i.subset x.property.1⟩ cell.d) ((p,T),(C,«D»)) ∧
+            ∀ scale : ℝ,0≤scale → scale≤ρ → ∀ t∈L ⟨x.val.1,i.subset x.property.1⟩ cell.d,
+              ρ<cell.sampledStress j s.chart ((p,T),(C,«D»)) q a scale t
+
+theorem ReferenceOutputRoom.serves_late_jet (i : ReferenceOutputRoom f B mat names)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis (Fin n) ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ) (μ : B → ∀ d,Measure (NativeMarkSource 96 d))
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (ρ : ℝ)
+    (bought : i.sampled j metric e packet angular σ sg μ L ρ)
+    (z : A) (hz : z∈i.core) (late : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n)))
+    (basis : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal (mat z))
+    (C : S →L[ℝ] Yout) («D» : Model →L[ℝ] S →L[ℝ] Yout)
+    (close : let fr := completeObservationMap late (RefNormal (mat z)) basis
+             dist (C,«D») (fr.comp (packet z),((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z))≤ρ) :
+    i.serves j metric e packet angular σ sg μ L ρ z C «D» := by
+  let fr := completeObservationMap late (RefNormal (mat z)) basis
+  let C₀ := fr.comp (packet z)
+  let D₀ := ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z)
+  have bound : max ‖C-C₀‖ ‖«D»-D₀‖≤ρ := by
+    simpa only [Prod.dist_eq,dist_eq_norm] using close
+  obtain ⟨T,orth,x,l,s,c,hσ,hs,pos,scale,hc,opened,smooth,test⟩ :=
+    i.sampled_at_late_pair j metric e packet angular σ sg μ L ρ bought z hz late basis
+  exact ⟨T,orth,x,l,s,c,hσ,hs,pos,scale,hc,opened,smooth,fun p hp q hq a ha =>
+    test p hp C ((le_max_left _ _).trans bound) «D» ((le_max_right _ _).trans bound) q hq a ha⟩
+
+
+/-- At every allowed full jet, the same positive physical spectra and the
+same signed stress lower bound hold throughout the original compact Haar
+support. Almost every sampled node has the Gaussian correction, with the
+small-divisor estimate for its original measure and density. -/
+theorem ReferenceOutputRoom.serves.spectral_haar {i : ReferenceOutputRoom f B mat names}
+    {j : S ≃ₗ[ℝ] SymmetricSquare Model} {metric : S ≃L[ℝ] StrongDual ℝ S} {e : Basis (Fin n) ℝ Model}
+    {packet : A → S →L[ℝ] RawOut} {angular : A → Model →L[ℝ] S →L[ℝ] RawOut}
+    {σ : A → S} {sg : A → ℝ} {μ : B → ∀ d,Measure (NativeMarkSource 96 d)}
+    {L : B → ∀ d,Set (NativeMarkSource 96 d)} {ρ : ℝ} {z : A}
+    {C : S →L[ℝ] Yout} {«D» : Model →L[ℝ] S →L[ℝ] Yout}
+    (good : i.serves j metric e packet angular σ sg μ L ρ z C «D»)
+    (p : A) (hp : dist p z≤ρ) (q : S) (hq : ‖q-σ z‖≤ρ) (sign : ℝ) (hsign : |sign-sg z|≤ρ) :
+    let marks := i.core ×ˢ orthogonalOutputActions Yout
+    ∃ T∈orthogonalOutputActions Yout,∃ x : marks,∃ l : StrongDual ℝ (StrongDual ℝ Model),
+      ∃ s : NativeCubicCenter 96 j metric e (outputOrbitShape (i.shape packet) x) (outputOrbitJet (i.jet angular) x)
+          l.ker l.ker (Fin 96),
+      ∃ c : NativeMarkedCell 96 (A × (Yout →L[ℝ] Yout)) l.ker Model S Yout (Fin n),
+        let raw₀ := ((p,T),(C,«D»))
+        let here : B := ⟨x.val.1,i.subset x.property.1⟩
+        let law := μ here c.d
+        let support := L here c.d
+        0<ρ ∧ ρ≤c.scale ∧ IsOpen c.guard ∧ c.smoothOnGuard ∧ c.works j metric e s law support raw₀ ∧
+        ∀ a : ℝ,0<a → a≤ρ →
+          let take := fun t : NativeMarkSource 96 c.d => (raw₀,c.sectionPoint raw₀+a • t)
+          let angle := fun t => s.chart (1,c.angle (take t))
+          let rate := fun t => nativePhysicalRatio j metric e C «D» (angle t) (c.right (take t))
+            (c.left (take t)) (c.hessian (take t))
+          let pair := fun t => nativePhysicalPair j metric e C «D» (angle t) (c.right (take t)) (c.left (take t))
+          (∀ t∈support,ρ<sign*mixedStressCovector j (angle t) (angle t) q ∧
+            finrank ℝ (mixedStressPencil j C (angle t)).ker=2 ∧ c.inverse (c.angle (take t))=(take t).2 ∧
+            NativePhysicalSampleAt j metric e C «D» (angle t) (c.right (take t)) (c.left (take t)) (c.hessian (take t)) ∧
+            (phaseImaginaryWeight (c.hessian (take t))).PosDef ∧ (phaseRowGram (pair t).1 (pair t).2).PosDef) ∧
+          ∀ K : Set (NativeMarkSource 96 c.d),MeasurableSet K → K⊆support →
+            ∀ (w : NativeMarkSource 96 c.d → ℝ≥0∞) (Dens : ℝ≥0),(w≤ᵐ[law.restrict K] fun _ => (Dens:ℝ≥0∞)) →
+            let ν := (law.restrict K).withDensity w
+            AEMeasurable rate ν ∧ ν.map rate≤((Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)) • volume ∧
+            (∀ᵐ t ∂ν,Irrational (rate t) ∧ OpenedScalarCorrection e (angle t) (c.hessian (take t)) (pair t).1 (pair t).2) ∧
+            ∀ δ : ℝ,0≤δ → δ≤1 → ν {t | ∃ k : ℕ,0<k ∧ ∃ b : ℤ,|(k:ℝ)*rate t-(b:ℝ)|<δ/(k:ℝ)^2}≤
+              (Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)*ENNReal.ofReal (4*(2*(c.cutoff:ℝ)+3)*δ) := by
+  intro marks
+  obtain ⟨T,orth,x,l,s,c,_,_,positive,scale,_,opened,smooth,serve⟩ := good
+  obtain ⟨works,floor⟩ := serve p hp q hq sign hsign
+  refine ⟨T,orth,x,l,s,c,positive,scale,opened,smooth,works,?_⟩
+  intro a ha le take angle rate pair
+  obtain ⟨physical,haar⟩ := c.haar_samples_have_gaussian_correction j metric e s _ _ _ works a ha (le.trans scale)
+  refine ⟨?_,haar⟩
+  intro t ht
+  obtain ⟨rank,inv,atNode⟩ := physical t ht
+  obtain ⟨_,_,_,_,imag,_,gram,_⟩ := atNode
+  exact ⟨floor a ha.le le t ht,rank,inv,(physical t ht).2.2,imag,gram⟩
+
+
+def nativeSamplingUnitBall (d : ℕ) : Set (NativeMarkSource 96 d) := Metric.closedBall 0 1
+
+theorem nativeSamplingUnitBall_compact (d : ℕ) : IsCompact (nativeSamplingUnitBall d) :=
+  isCompact_closedBall _ _
+
+theorem nativeSamplingUnitBall_pos (d : ℕ) (μ : Measure (NativeMarkSource 96 d)) [μ.IsAddHaarMeasure] :
+    0<μ (nativeSamplingUnitBall d) :=
+  (Metric.measure_ball_pos μ 0 zero_lt_one).trans_le (measure_mono Metric.ball_subset_closedBall)
+
+/-- A positive compact part of the original source contains a true
+irrational, signed physical node.  Its Gram, Hessian and Gaussian
+correction are evaluated at precisely the same full shape and derivative. -/
+theorem ReferenceOutputRoom.serves.exists_signed_irrational_node {i : ReferenceOutputRoom f B mat names}
+    {j : S ≃ₗ[ℝ] SymmetricSquare Model} {metric : S ≃L[ℝ] StrongDual ℝ S} {e : Basis (Fin n) ℝ Model}
+    {packet : A → S →L[ℝ] RawOut} {angular : A → Model →L[ℝ] S →L[ℝ] RawOut}
+    {σ : A → S} {sg : A → ℝ} {μ : B → ∀ d,Measure (NativeMarkSource 96 d)}
+    {L : B → ∀ d,Set (NativeMarkSource 96 d)} {ρ : ℝ} {z : A}
+    {C : S →L[ℝ] Yout} {«D» : Model →L[ℝ] S →L[ℝ] Yout}
+    (good : i.serves j metric e packet angular σ sg μ L ρ z C «D»)
+    (compact : ∀ x d,IsCompact (L x d)) (positiveL : ∀ x d,0<μ x d (L x d))
+    (q : S) (hq : ‖q-σ z‖≤ρ) :
+    ∃ angle : StrongDual ℝ Model,∃ right : Fin 2→StrongDual ℝ Model,∃ left : Fin 2→S,
+      ∃ H : Matrix (Fin n) (Fin n) ℂ,
+      let table := nativePhysicalPair j metric e C «D» angle right left
+      let rate := nativePhysicalRatio j metric e C «D» angle right left H
+      ρ<sg z*mixedStressCovector j angle angle q ∧ finrank ℝ (mixedStressPencil j C angle).ker=2 ∧
+      NativePhysicalSampleAt j metric e C «D» angle right left H ∧ (phaseImaginaryWeight H).PosDef ∧
+        (phaseRowGram table.1 table.2).PosDef ∧ Irrational rate ∧ OpenedScalarCorrection e angle H table.1 table.2 := by
+  have posρ : 0<ρ := by
+    obtain ⟨_,_,_,_,_,_,_,_,pos,_⟩ := good
+    exact pos
+  obtain ⟨T,orth,x,l,s,c,_,cap,_,_,works,tests⟩ :=
+    good.spectral_haar z (by simpa using posρ.le) q hq (sg z) (by simpa using posρ.le)
+  let center : B := ⟨x.val.1,i.subset x.property.1⟩
+  let law := μ center c.d
+  let support := L center c.d
+  let r := ρ/2
+  have hr : 0<r := half_pos posρ
+  obtain ⟨rows,source⟩ := tests r hr (half_le_self posρ.le)
+  have meas : MeasurableSet support := (compact center c.d).measurableSet
+  have pos : law support≠0 := (positiveL center c.d).ne'
+  letI : (ae (law.restrict support)).NeBot := ae_neBot.mpr (mt Measure.restrict_eq_zero.mp pos)
+  let oneLaw := (law.restrict support).withDensity (fun _ => (1:ℝ≥0∞))
+  have same : oneLaw=law.restrict support := by simp [oneLaw,withDensity_const]
+  have allowed : (fun _ : NativeMarkSource 96 c.d => (1:ℝ≥0∞)) ≤ᵐ[law.restrict support]
+      fun _ => ((1:ℝ≥0):ℝ≥0∞) := Filter.Eventually.of_forall (fun _ => by simp)
+  have corrected := (source support meas Subset.rfl (fun _ => 1) 1 allowed).2.2.1
+  rw [show (law.restrict support).withDensity (fun _ => (1:ℝ≥0∞))=law.restrict support from same] at corrected
+  obtain ⟨t,ht,hc⟩ := ((ae_restrict_mem meas).and corrected).exists
+  obtain ⟨signed,rank,_,original,imag,gram⟩ := rows t ht
+  let raw₀ := ((z,T),(C,«D»))
+  let node := (raw₀,c.sectionPoint raw₀+r • t)
+  exact ⟨s.chart (1,c.angle node),c.right node,c.left node,c.hessian node,signed,rank,original,imag,gram,hc.1,hc.2⟩
+
+def ReferenceOutputRoom.servesNear (i : ReferenceOutputRoom f B mat names)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis (Fin n) ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ) (μ : B → ∀ d,Measure (NativeMarkSource 96 d))
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (ρ : ℝ) (z : A)
+    (C : S →L[ℝ] Yout) («D» : Model →L[ℝ] S →L[ℝ] Yout) (v : S) : Prop :=
+  let marks := i.core ×ˢ orthogonalOutputActions Yout
+  ∃ T∈orthogonalOutputActions Yout,∃ x : marks,∃ l : StrongDual ℝ (StrongDual ℝ Model),
+    ∃ s : NativeCubicCenter 96 j metric e (outputOrbitShape (i.shape packet) x)
+          (outputOrbitJet (i.jet angular) x) l.ker l.ker (Fin 96),
+    ∃ c : NativeMarkedCell 96 (A × (Yout →L[ℝ] Yout)) l.ker Model S Yout (Fin n),
+      let here : B := ⟨x.val.1,i.subset x.property.1⟩
+      (s.stress:S)=σ x.val.1 ∧ s.sign=sg x.val.1 ∧ 0<ρ ∧ ρ≤c.scale ∧ 0<c.constant ∧
+      IsOpen c.guard ∧ c.smoothOnGuard ∧
+      ∃ U : Set ((A × ((S→L[ℝ] Yout) × (Model→L[ℝ] S→L[ℝ] Yout))) × (S × ℝ)),
+        IsOpen U ∧ ((z,(C,«D»)),(v,sg z))∈U ∧
+        ∀ u∈U,let raw₀ := ((u.1.1,T),u.1.2)
+          c.works j metric e s (μ here c.d) (L here c.d) raw₀ ∧
+          ∀ a : ℝ,0≤a → a≤ρ → ∀ t∈L here c.d,ρ<c.sampledStress j s.chart raw₀ u.2.1 u.2.2 a t
+
+theorem ReferenceOutputRoom.servesNear_late_jet (i : ReferenceOutputRoom f B mat names)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis (Fin n) ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ) (μ : B → ∀ d,Measure (NativeMarkSource 96 d))
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (ρ : ℝ)
+    (bought : i.sampled j metric e packet angular σ sg μ L ρ)
+    (z : A) (hz : z∈i.core) (late : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n)))
+    (basis : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal (mat z))
+    (C : S →L[ℝ] Yout) («D» : Model →L[ℝ] S →L[ℝ] Yout)
+    (v : S) (hv : ‖v-σ z‖<ρ)
+    (close : let fr := completeObservationMap late (RefNormal (mat z)) basis
+             dist (C,«D») (fr.comp (packet z),((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z))<ρ) :
+    i.servesNear j metric e packet angular σ sg μ L ρ z C «D» v := by
+  let fr := completeObservationMap late (RefNormal (mat z)) basis
+  let C₀ := fr.comp (packet z)
+  let D₀ := ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z)
+  have close' : max (dist C C₀) (dist «D» D₀)<ρ := close
+  obtain ⟨T,orth,x,l,s,c,stress,sign,pos,scale,amount,opened,smooth,test⟩ :=
+    i.sampled_at_late_pair j metric e packet angular σ sg μ L ρ bought z hz late basis
+  let U := (Metric.ball z ρ ×ˢ (Metric.ball C₀ ρ ×ˢ Metric.ball D₀ ρ)) ×ˢ
+           (Metric.ball (σ z) ρ ×ˢ Metric.ball (sg z) ρ)
+  have openU : IsOpen U := (Metric.isOpen_ball.prod (Metric.isOpen_ball.prod Metric.isOpen_ball)).prod
+    (Metric.isOpen_ball.prod Metric.isOpen_ball)
+  have atPoint : ((z,(C,«D»)),(v,sg z))∈U :=
+    ⟨⟨Metric.mem_ball_self pos,(max_lt_iff.mp close').1,(max_lt_iff.mp close').2⟩,
+     (show dist v (σ z)<ρ by simpa only [dist_eq_norm] using hv),Metric.mem_ball_self pos⟩
+  refine ⟨T,orth,x,l,s,c,stress,sign,pos,scale,amount,opened,smooth,U,openU,atPoint,?_⟩
+  intro u hu
+  obtain ⟨⟨hp,hC,hD⟩,hq,ha⟩ := hu
+  apply test u.1.1 (Metric.mem_ball.mp hp).le u.1.2.1 _ u.1.2.2 _ u.2.1 _ u.2.2 _
+  · simpa only [dist_eq_norm] using (Metric.mem_ball.mp hC).le
+  · simpa only [dist_eq_norm] using (Metric.mem_ball.mp hD).le
+  · simpa only [dist_eq_norm] using (Metric.mem_ball.mp hq).le
+  · simpa only [Real.dist_eq] using (Metric.mem_ball.mp ha).le
+
+/-- The center and its section work on an open patch of a continuous field of full jets. -/
+theorem ReferenceOutputRoom.servesNear.open_patch {i : ReferenceOutputRoom f B mat names}
+    {j : S ≃ₗ[ℝ] SymmetricSquare Model} {metric : S ≃L[ℝ] StrongDual ℝ S} {e : Basis (Fin n) ℝ Model}
+    {packet : A → S →L[ℝ] RawOut} {angular : A → Model →L[ℝ] S →L[ℝ] RawOut}
+    {σ : A → S} {sg : A → ℝ} {μ : B → ∀ d,Measure (NativeMarkSource 96 d)}
+    {L : B → ∀ d,Set (NativeMarkSource 96 d)} {ρ : ℝ}
+    {X : Type*} [TopologicalSpace X] (x₀ : X) (O : Set X) (openO : IsOpen O) (inside : x₀∈O)
+    (p : X→A) (field : X→S→L[ℝ] Yout) (first : X→Model→L[ℝ] S→L[ℝ] Yout) (tested : X→S) (polarity : X→ℝ)
+    (sign : polarity x₀=sg (p x₀))
+    (cont : ContinuousAt (fun w : X => ((p w,(field w,first w)),(tested w,polarity w))) x₀)
+    (cell : i.servesNear j metric e packet angular σ sg μ L ρ (p x₀) (field x₀) (first x₀) (tested x₀)) :
+    let marks := i.core ×ˢ orthogonalOutputActions Yout
+    ∃ T∈orthogonalOutputActions Yout,∃ x : marks,∃ l : StrongDual ℝ (StrongDual ℝ Model),
+    ∃ s : NativeCubicCenter 96 j metric e (outputOrbitShape (i.shape packet) x)
+          (outputOrbitJet (i.jet angular) x) l.ker l.ker (Fin 96),
+    ∃ c : NativeMarkedCell 96 (A × (Yout →L[ℝ] Yout)) l.ker Model S Yout (Fin n),
+      let here : B := ⟨x.val.1,i.subset x.property.1⟩
+      (s.stress:S)=σ x.val.1 ∧ s.sign=sg x.val.1 ∧ 0<ρ ∧ ρ≤c.scale ∧ 0<c.constant ∧
+      IsOpen c.guard ∧ c.smoothOnGuard ∧
+      ∃ V : Set X,IsOpen V ∧ x₀∈V ∧ V⊆O ∧
+        ∀ w∈V,let raw₀ := ((p w,T),(field w,first w))
+          c.works j metric e s (μ here c.d) (L here c.d) raw₀ ∧
+          ∀ a : ℝ,0≤a → a≤ρ → ∀ t∈L here c.d,ρ<c.sampledStress j s.chart raw₀ (tested w) (polarity w) a t := by
+  intro marks
+  obtain ⟨T,orth,x,l,s,c,stress,sgn,pos,scale,amount,opened,smooth,U,openU,member,same⟩ := cell
+  have image : ((p x₀,(field x₀,first x₀)),(tested x₀,polarity x₀))∈U := by rwa [sign]
+  have patch := (openO.mem_nhds inside).inter (cont (openU.mem_nhds image))
+  obtain ⟨V,sub,hV,h₀⟩ := mem_nhds_iff.mp patch
+  refine ⟨T,orth,x,l,s,c,stress,sgn,pos,scale,amount,opened,smooth,V,hV,h₀,fun w hw => (sub hw).1,?_⟩
+  exact fun w hw => same _ (sub hw).2
+
+
+/-- The finite angular source templates are chosen before any terminal
+row order, actual normal basis or perturbed material jet. Every later
+selection retains the index in this one original finite collection. -/
+structure ReferenceOutputRoom.SamplingTemplate
+    (i : ReferenceOutputRoom f B mat names)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis (Fin n) ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ) (μ : B → ∀ d, Measure (NativeMarkSource 96 d))
+    (L : B → ∀ d, Set (NativeMarkSource 96 d)) (ρ : ℝ) where
+  null : ∀ z ∈ i.core, i.shape packet z (σ z) = 0
+  covector : (i.core ×ˢ orthogonalOutputActions Yout) → StrongDual ℝ (StrongDual ℝ Model)
+  source : ∀ x : (i.core ×ˢ orthogonalOutputActions Yout),
+    NativeCubicCenter 96 j metric e
+      (outputOrbitShape (i.shape packet) x) (outputOrbitJet (i.jet angular) x)
+      (covector x).ker (covector x).ker (Fin 96)
+  specified : ∀ x,
+    (source x).stress = outputOrbitStress (i.shape packet) (i.stress packet σ null) x ∧
+      (source x).sign = sg x.val.1
+  centers : Finset (i.core ×ˢ orthogonalOutputActions Yout)
+  cell : (k : centers) →
+    NativeMarkedCell 96 (A × (Yout →L[ℝ] Yout)) (covector k.val).ker Model S Yout (Fin n)
+  window : centers → Set (i.core ×ˢ orthogonalOutputActions Yout)
+  positive : 0 < ρ
+  cover : ∀ z : (i.core ×ˢ orthogonalOutputActions Yout), ∃ k, z ∈ window k
+  paid : ∀ k, IsOpen (window k) ∧ k.val ∈ window k ∧
+    ρ ≤ (cell k).scale ∧ 0 < (cell k).constant ∧ IsOpen (cell k).guard ∧
+    (cell k).smoothOnGuard ∧
+    ∀ z ∈ window k, ∀ p : A × (Yout →L[ℝ] Yout), dist p (z : A × (Yout →L[ℝ] Yout)) ≤ ρ →
+      ∀ C : S →L[ℝ] Yout, ‖C - outputOrbitShape (i.shape packet) z‖ ≤ ρ →
+      ∀ D₁ : Model →L[ℝ] S →L[ℝ] Yout, ‖D₁ - outputOrbitJet (i.jet angular) z‖ ≤ ρ →
+      ∀ q : S, ‖q - (outputOrbitStress (i.shape packet) (i.stress packet σ null) z : S)‖ ≤ ρ →
+      ∀ a : ℝ, |a - sg z.val.1| ≤ ρ →
+        (cell k).works j metric e (source k.val)
+          (μ ⟨k.val.val.1, i.subset k.val.property.1⟩ (cell k).d)
+          (L ⟨k.val.val.1, i.subset k.val.property.1⟩ (cell k).d) (p,(C,D₁)) ∧
+        ∀ scale : ℝ, 0 ≤ scale → scale ≤ ρ →
+          ∀ t ∈ L ⟨k.val.val.1, i.subset k.val.property.1⟩ (cell k).d,
+            ρ < (cell k).sampledStress j (source k.val).chart (p,(C,D₁)) q a scale t
+
+theorem ReferenceOutputRoom.sampling_template (i : ReferenceOutputRoom f B mat names)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis (Fin n) ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ) (μ : B → ∀ d, Measure (NativeMarkSource 96 d))
+    (L : B → ∀ d, Set (NativeMarkSource 96 d)) (ρ : ℝ)
+    (bought : i.sampled j metric e packet angular σ sg μ L ρ) :
+    Nonempty (ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ L ρ) := by
+  obtain ⟨null,l,source,specified,centers,cell,U,positive,cover,paid⟩ := bought
+  exact ⟨⟨null,l,source,specified,centers,cell,U,positive,cover,paid⟩⟩
+
+namespace ReferenceOutputRoom.SamplingTemplate
+
+variable {i : ReferenceOutputRoom f B mat names}
+  {j : S ≃ₗ[ℝ] SymmetricSquare Model} {metric : S ≃L[ℝ] StrongDual ℝ S}
+  {e : Basis (Fin n) ℝ Model}
+  {packet : A → S →L[ℝ] RawOut} {angular : A → Model →L[ℝ] S →L[ℝ] RawOut}
+  {σ : A → S} {sg : A → ℝ} {μ : B → ∀ d, Measure (NativeMarkSource 96 d)}
+  {L : B → ∀ d, Set (NativeMarkSource 96 d)} {ρ : ℝ}
+  (T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ L ρ)
+
+theorem source_stress (x : i.core ×ˢ orthogonalOutputActions Yout) :
+    ((T.source x).stress : S) = σ x.val.1 := by
+  have eq := congrArg
+    (fun q : (outputOrbitShape (i.shape packet) x).ker => (q : S)) (T.specified x).1
+  exact eq.trans (i.stress_eq packet σ T.null _ x.property.1)
+
+theorem source_sign (x : i.core ×ˢ orthogonalOutputActions Yout) :
+    (T.source x).sign = sg x.val.1 := (T.specified x).2
+
+/-- The finite index and the actual output action are both returned.
+They identify the original source, angular arity, law and support in
+every later call to the template's paid perturbation box. -/
+theorem select_late_pair (z : A) (hz : z ∈ i.core)
+    (late : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n)))
+    (basis : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal (mat z)) :
+    ∃ O : Yout →L[ℝ] Yout, ∃ orth : O ∈ orthogonalOutputActions Yout,
+      ∃ k : T.centers,
+        (⟨(z,O),hz,orth⟩ : i.core ×ˢ orthogonalOutputActions Yout) ∈ T.window k ∧
+        let fr := completeObservationMap late (RefNormal (mat z)) basis
+        outputOrbitShape (i.shape packet) (z,O) = fr.comp (packet z) ∧
+          outputOrbitJet (i.jet angular) (z,O) =
+            ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z) := by
+  obtain ⟨O,orth,Ceq,Deq⟩ := i.late_pair packet angular z hz late basis
+  obtain ⟨k,hk⟩ := T.cover ⟨(z,O),hz,orth⟩
+  exact ⟨O,orth,k,hk,Ceq,Deq⟩
+
+/-- At a late actual pair, the original finite cell remains fixed for
+the complete spatial, row, derivative, stress and sign perturbation
+box. In particular the frozen source is indexed by k, not by a new
+late stress or a newly chosen angular chart. -/
+theorem selected_late_box (z : A) (hz : z ∈ i.core)
+    (late : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n)))
+    (basis : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal (mat z)) :
+    let fr := completeObservationMap late (RefNormal (mat z)) basis
+    let C₀ := fr.comp (packet z)
+    let D₀ := ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z)
+    ∃ O : Yout →L[ℝ] Yout, ∃ orth : O ∈ orthogonalOutputActions Yout,
+      ∃ k : T.centers,
+        (⟨(z,O),hz,orth⟩ : i.core ×ˢ orthogonalOutputActions Yout) ∈ T.window k ∧
+        ((T.source k.val).stress : S) = σ k.val.val.1 ∧
+        (T.source k.val).sign = sg k.val.val.1 ∧
+        ∀ p : A, dist p z ≤ ρ →
+          ∀ C : S →L[ℝ] Yout, ‖C-C₀‖ ≤ ρ →
+          ∀ D₁ : Model →L[ℝ] S →L[ℝ] Yout, ‖D₁-D₀‖ ≤ ρ →
+          ∀ q : S, ‖q-σ z‖ ≤ ρ → ∀ a : ℝ, |a-sg z| ≤ ρ →
+            (T.cell k).works j metric e (T.source k.val)
+              (μ ⟨k.val.val.1,i.subset k.val.property.1⟩ (T.cell k).d)
+              (L ⟨k.val.val.1,i.subset k.val.property.1⟩ (T.cell k).d) ((p,O),(C,D₁)) ∧
+            ∀ scale : ℝ, 0 ≤ scale → scale ≤ ρ →
+              ∀ t ∈ L ⟨k.val.val.1,i.subset k.val.property.1⟩ (T.cell k).d,
+                ρ < (T.cell k).sampledStress j (T.source k.val).chart
+                  ((p,O),(C,D₁)) q a scale t := by
+  intro fr C₀ D₀
+  obtain ⟨O,orth,k,hk,Ceq,Deq⟩ := T.select_late_pair z hz late basis
+  let mark : i.core ×ˢ orthogonalOutputActions Yout := ⟨(z,O),hz,orth⟩
+  obtain ⟨_,_,_,_,_,_,test⟩ := T.paid k
+  refine ⟨O,orth,k,hk,T.source_stress k.val,T.source_sign k.val,?_⟩
+  intro p hp C hC D₁ hD q hq a ha
+  have dp : dist (p,O) (mark : A × (Yout →L[ℝ] Yout)) ≤ ρ := by
+    change max (dist p z) (dist O O) ≤ ρ
+    rw [dist_self]
+    exact max_le hp T.positive.le
+  apply test mark hk (p,O) dp C _ D₁ _ q _ a ha
+  · change ‖C-outputOrbitShape (i.shape packet) (z,O)‖ ≤ ρ
+    rwa [Ceq]
+  · change ‖D₁-outputOrbitJet (i.jet angular) (z,O)‖ ≤ ρ
+    rwa [Deq]
+  · change ‖q-(i.stress packet σ T.null z:S)‖ ≤ ρ
+    rwa [i.stress_eq packet σ T.null z hz]
+
+/-- Shrinking the common tolerance retains the same finite centers,
+sources, angular arities, original measures and all sampling windows. -/
+def smaller (τ : ℝ) (positive : 0 < τ) (below : τ ≤ ρ) :
+    ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ L τ where
+  null := T.null
+  covector := T.covector
+  source := T.source
+  specified := T.specified
+  centers := T.centers
+  cell := T.cell
+  window := T.window
+  positive := positive
+  cover := T.cover
+  paid k := by
+    obtain ⟨opened,center,scale,amount,guard,smooth,test⟩ := T.paid k
+    refine ⟨opened,center,below.trans scale,amount,guard,smooth,?_⟩
+    intro z hz p hp C hC D₁ hD q hq a ha
+    obtain ⟨works,margin⟩ := test z hz p (hp.trans below) C (hC.trans below)
+      D₁ (hD.trans below) q (hq.trans below) a (ha.trans below)
+    exact ⟨works,fun r hr hrt t ht => below.trans_lt (margin r hr (hrt.trans below) t ht)⟩
+
+@[simp] theorem smaller_centers (τ : ℝ) (positive : 0 < τ) (below : τ ≤ ρ) :
+    (T.smaller τ positive below).centers = T.centers := rfl
+
+@[simp] theorem smaller_source (τ : ℝ) (positive : 0 < τ) (below : τ ≤ ρ)
+    (x : i.core ×ˢ orthogonalOutputActions Yout) :
+    (T.smaller τ positive below).source x = T.source x := rfl
+
+@[simp] theorem smaller_cell (τ : ℝ) (positive : 0 < τ) (below : τ ≤ ρ) (k : T.centers) :
+    (T.smaller τ positive below).cell k = T.cell k := rfl
+
+
+/-- The Gaussian node and Haar conclusions are evaluated on the indexed
+original cell, source, angular arity and measure. The physical packet is
+allowed to vary throughout its original paid joint perturbation box. -/
+theorem haar_box (k : T.centers) (z : i.core ×ˢ orthogonalOutputActions Yout)
+    (hz : z ∈ T.window k) (p : A × (Yout →L[ℝ] Yout)) (hp : dist p z.val ≤ ρ)
+    (C : S →L[ℝ] Yout) (hC : ‖C-outputOrbitShape (i.shape packet) z‖ ≤ ρ)
+    (D₁ : Model →L[ℝ] S →L[ℝ] Yout) (hD : ‖D₁-outputOrbitJet (i.jet angular) z‖ ≤ ρ)
+    (q : S) (hq : ‖q-σ z.val.1‖ ≤ ρ) (sign : ℝ) (hsign : |sign-sg z.val.1| ≤ ρ) :
+    let c := T.cell k
+    let s := T.source k.val
+    let raw₀ := (p,(C,D₁))
+    let here : B := ⟨k.val.val.1,i.subset k.val.property.1⟩
+    let law := μ here c.d
+    let support := L here c.d
+    c.works j metric e s law support raw₀ ∧
+      ∀ a : ℝ, 0 < a → a ≤ ρ →
+        let take := fun t : NativeMarkSource 96 c.d => (raw₀,c.sectionPoint raw₀+a • t)
+        let angle := fun t => s.chart (1,c.angle (take t))
+        let rate := fun t => nativePhysicalRatio j metric e C D₁ (angle t) (c.right (take t))
+          (c.left (take t)) (c.hessian (take t))
+        let pair := fun t => nativePhysicalPair j metric e C D₁ (angle t) (c.right (take t)) (c.left (take t))
+        (∀ t ∈ support, ρ < sign*mixedStressCovector j (angle t) (angle t) q ∧
+          finrank ℝ (mixedStressPencil j C (angle t)).ker = 2 ∧
+          c.inverse (c.angle (take t)) = (take t).2 ∧
+          NativePhysicalSampleAt j metric e C D₁ (angle t) (c.right (take t))
+            (c.left (take t)) (c.hessian (take t)) ∧
+          (phaseImaginaryWeight (c.hessian (take t))).PosDef ∧
+          (phaseRowGram (pair t).1 (pair t).2).PosDef) ∧
+        ∀ K : Set (NativeMarkSource 96 c.d), MeasurableSet K → K ⊆ support →
+          ∀ (w : NativeMarkSource 96 c.d → ℝ≥0∞) (Dens : ℝ≥0),
+            (w ≤ᵐ[law.restrict K] fun _ => (Dens:ℝ≥0∞)) →
+            let ν := (law.restrict K).withDensity w
+            AEMeasurable rate ν ∧ ν.map rate ≤
+              ((Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)) • volume ∧
+            (∀ᵐ t ∂ν, Irrational (rate t) ∧
+              OpenedScalarCorrection e (angle t) (c.hessian (take t)) (pair t).1 (pair t).2) ∧
+            ∀ δ : ℝ, 0 ≤ δ → δ ≤ 1 →
+              ν {t | ∃ v : ℕ, 0 < v ∧ ∃ b : ℤ,
+                |(v:ℝ)*rate t-(b:ℝ)| < δ/(v:ℝ)^2} ≤
+                (Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)*
+                  ENNReal.ofReal (4*(2*(c.cutoff:ℝ)+3)*δ) := by
+  intro c s raw₀ here law support
+  obtain ⟨_,_,scale,_,_,_,test⟩ := T.paid k
+  have hq' : ‖q-(outputOrbitStress (i.shape packet) (i.stress packet σ T.null) z:S)‖ ≤ ρ := by
+    change ‖q-(i.stress packet σ T.null z.val.1:S)‖ ≤ ρ
+    rwa [i.stress_eq packet σ T.null z.val.1 z.property.1]
+  obtain ⟨works,floor⟩ := test z hz p hp C hC D₁ hD q hq' sign hsign
+  refine ⟨works,?_⟩
+  intro a ha le take angle rate pair
+  obtain ⟨physical,haar⟩ := c.haar_samples_have_gaussian_correction j metric e s law support raw₀
+    works a ha (le.trans scale)
+  refine ⟨?_,haar⟩
+  intro t ht
+  obtain ⟨rank,inv,atNode⟩ := physical t ht
+  obtain ⟨_,_,_,_,imag,_,gram,_⟩ := atNode
+  exact ⟨floor a ha.le le t ht,rank,inv,(physical t ht).2.2,imag,gram⟩
+
+
+/-- A second finite refinement keeps the original cell index and also
+fixes a material stem before any later row or frame is selected.
+Distinct anchors are retained even when their original cell agrees. -/
+structure AnchoredFamily where
+  count : ℕ
+  anchor : Fin count → (i.core ×ˢ orthogonalOutputActions Yout)
+  index : Fin count → T.centers
+  window : Fin count → Set (i.core ×ˢ orthogonalOutputActions Yout)
+  open_window : ∀ l, IsOpen (window l)
+  at_anchor : ∀ l, anchor l ∈ window l
+  inside : ∀ l, window l ⊆ T.window (index l)
+  near : ∀ l, ∀ z ∈ window l, dist z (anchor l) < ρ/3
+  radius : ℝ
+  positive : 0 < radius
+  small : radius ≤ ρ/3
+  cover : ∀ z, ∃ l, Metric.closedBall z radius ⊆ window l
+
+/-- Both the finite list and its positive common neighborhood size are
+chosen solely from the original compact template. The empty original
+parameter space is allowed and requires no nonempty index type. -/
+theorem anchored_family : Nonempty (T.AnchoredFamily) := by
+  classical
+  let Z := i.core ×ˢ orthogonalOutputActions Yout
+  letI : CompactSpace Z :=
+    isCompact_iff_compactSpace.mp (i.compact.prod (isCompact_orthogonalOutputActions (N:=Yout)))
+  have hρ : 0 < ρ := T.positive
+  choose pick hit using T.cover
+  let V (z : Z) := T.window (pick z) ∩ Metric.ball z (ρ/3)
+  have openV (z : Z) : IsOpen (V z) := (T.paid (pick z)).1.inter Metric.isOpen_ball
+  have center (z : Z) : z ∈ V z := ⟨hit z,Metric.mem_ball_self (by positivity)⟩
+  have total : (Set.univ : Set Z) ⊆ ⋃ z : Z,V z :=
+    fun z _ => mem_iUnion.mpr ⟨z,center z⟩
+  obtain ⟨anchors,covered⟩ := isCompact_univ.elim_finite_subcover V openV total
+  let code : Fin (Fintype.card anchors) ≃ anchors := (Fintype.equivFin anchors).symm
+  let W (l : Fin (Fintype.card anchors)) := V (code l).val
+  have openW (l : Fin (Fintype.card anchors)) : IsOpen (W l) := openV _
+  have coverW : (Set.univ : Set Z) ⊆ ⋃ l,W l := by
+    intro z _
+    obtain ⟨a,ha,hz⟩ := mem_iUnion₂.mp (covered (mem_univ z))
+    refine mem_iUnion.mpr ⟨code.symm ⟨a,ha⟩,?_⟩
+    change z ∈ V (code (code.symm ⟨a,ha⟩)).val
+    simpa only [Equiv.apply_symm_apply] using hz
+  obtain ⟨δ,hδ,lebesgue⟩ := lebesgue_number_lemma_of_metric isCompact_univ openW coverW
+  let radius := min (δ/2) (ρ/3)
+  have radPos : 0 < radius := lt_min (half_pos hδ) (by positivity)
+  have radSmall : radius < δ := (min_le_left _ _).trans_lt (by linarith)
+  refine ⟨
+    { count := Fintype.card anchors
+      anchor := fun l => (code l).val
+      index := fun l => pick (code l).val
+      window := W
+      open_window := openW
+      at_anchor := fun l => center _
+      inside := fun l z hz => hz.1
+      near := fun l z hz => Metric.mem_ball.mp hz.2
+      radius := radius
+      positive := radPos
+      small := min_le_right _ _
+      cover := ?_ }⟩
+  intro z
+  obtain ⟨l,hl⟩ := lebesgue z (mem_univ z)
+  refine ⟨l,fun w hw => hl (Metric.mem_ball.mpr ?_)⟩
+  exact (Metric.mem_closedBall.mp hw).trans_lt radSmall
+
+namespace AnchoredFamily
+
+variable {T} (R : T.AnchoredFamily)
+
+/-- The law and angular support are still nominated by the original
+cell center. The separately frozen material anchor does not rename
+that center or its Haar measure. -/
+def nomination (l : Fin R.count) : B :=
+  ⟨(R.index l).val.val.1,i.subset (R.index l).val.property.1⟩
+
+def stem (l : Fin R.count) : A × (Yout →L[ℝ] Yout) := (R.anchor l).val
+
+def raw (l : Fin R.count) (C : S →L[ℝ] Yout)
+    (D₁ : Model →L[ℝ] S →L[ℝ] Yout) :=
+  (R.stem l,(C,D₁))
+
+theorem stem_near (l : Fin R.count)
+    (z : i.core ×ˢ orthogonalOutputActions Yout) (hz : z ∈ R.window l) :
+    dist (R.stem l) z.val < ρ/3 := by
+  change dist (R.anchor l) z < ρ/3
+  rw [dist_comm]
+  exact R.near l z hz
+
+theorem window_in_original (l : Fin R.count)
+    (z : i.core ×ˢ orthogonalOutputActions Yout) (hz : z ∈ R.window l) :
+    z ∈ T.window (R.index l) := R.inside l hz
+
+theorem source_stress (l : Fin R.count) :
+    ((T.source (R.index l).val).stress : S) = σ (R.nomination l).val :=
+  T.source_stress (R.index l).val
+
+theorem source_sign (l : Fin R.count) :
+    (T.source (R.index l).val).sign = sg (R.nomination l).val :=
+  T.source_sign (R.index l).val
+
+/-- The frozen stem is inserted into the original full perturbation
+box. The entire row, its entire derivative, the tested stress, and the
+sign remain free throughout that same paid box. -/
+theorem frozen_box (l : Fin R.count)
+    (z : i.core ×ˢ orthogonalOutputActions Yout) (hz : z ∈ R.window l)
+    (C : S →L[ℝ] Yout) (hC : ‖C-outputOrbitShape (i.shape packet) z‖ ≤ ρ)
+    (D₁ : Model →L[ℝ] S →L[ℝ] Yout)
+    (hD : ‖D₁-outputOrbitJet (i.jet angular) z‖ ≤ ρ)
+    (q : S) (hq : ‖q-σ z.val.1‖ ≤ ρ)
+    (sign : ℝ) (hsign : |sign-sg z.val.1| ≤ ρ) :
+    let c := T.cell (R.index l)
+    let s := T.source (R.index l).val
+    c.works j metric e s (μ (R.nomination l) c.d) (L (R.nomination l) c.d)
+      (R.raw l C D₁) ∧
+      ∀ scale : ℝ,0 ≤ scale → scale ≤ ρ →
+        ∀ t ∈ L (R.nomination l) c.d,
+          ρ < c.sampledStress j s.chart (R.raw l C D₁) q sign scale t := by
+  intro c s
+  obtain ⟨_,_,_,_,_,_,test⟩ := T.paid (R.index l)
+  have pNear : dist (R.stem l) z.val ≤ ρ :=
+    (R.stem_near l z hz).le.trans (by linarith [T.positive])
+  have qNear :
+      ‖q-(outputOrbitStress (i.shape packet) (i.stress packet σ T.null) z:S)‖ ≤ ρ := by
+    change ‖q-(i.stress packet σ T.null z.val.1:S)‖ ≤ ρ
+    rwa [i.stress_eq packet σ T.null z.val.1 z.property.1]
+  exact test z (R.inside l hz) (R.stem l) pNear C hC D₁ hD q qNear sign hsign
+
+/-- One index works for every mark in a positive common closed ball.
+Its material stem, original source, angular dimension, law and support
+are the same for every member of that ball. -/
+theorem frozen_on_common_ball (z : i.core ×ˢ orthogonalOutputActions Yout) :
+    ∃ l : Fin R.count, ∀ w : i.core ×ˢ orthogonalOutputActions Yout,
+      dist w z ≤ R.radius →
+      w ∈ T.window (R.index l) ∧
+      ∀ C : S →L[ℝ] Yout, ‖C-outputOrbitShape (i.shape packet) w‖ ≤ ρ →
+        ∀ D₁ : Model →L[ℝ] S →L[ℝ] Yout,
+          ‖D₁-outputOrbitJet (i.jet angular) w‖ ≤ ρ →
+        ∀ q : S, ‖q-σ w.val.1‖ ≤ ρ →
+        ∀ sign : ℝ, |sign-sg w.val.1| ≤ ρ →
+          let c := T.cell (R.index l)
+          let s := T.source (R.index l).val
+          c.works j metric e s (μ (R.nomination l) c.d) (L (R.nomination l) c.d)
+            (R.raw l C D₁) ∧
+          ∀ scale : ℝ,0 ≤ scale → scale ≤ ρ →
+            ∀ t ∈ L (R.nomination l) c.d,
+              ρ < c.sampledStress j s.chart (R.raw l C D₁) q sign scale t := by
+  obtain ⟨l,covered⟩ := R.cover z
+  refine ⟨l,?_⟩
+  intro w hw
+  have inside := covered (Metric.mem_closedBall.mpr hw)
+  exact ⟨R.inside l inside,fun C hC D₁ hD q hq sign hsign =>
+    R.frozen_box l w inside C hC D₁ hD q hq sign hsign⟩
+
+/-- A late actual output basis selects only a member of the already
+finite anchored family. No additional material anchor is chosen. -/
+theorem select_late_pair (z : A) (hz : z ∈ i.core)
+    (late : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n)))
+    (basis : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal (mat z)) :
+    ∃ O : Yout →L[ℝ] Yout, ∃ orth : O ∈ orthogonalOutputActions Yout,
+      ∃ l : Fin R.count,
+        Metric.closedBall (⟨(z,O),hz,orth⟩ : i.core ×ˢ orthogonalOutputActions Yout)
+          R.radius ⊆ R.window l ∧
+        let fr := completeObservationMap late (RefNormal (mat z)) basis
+        outputOrbitShape (i.shape packet) (z,O) = fr.comp (packet z) ∧
+          outputOrbitJet (i.jet angular) (z,O) =
+            ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z) := by
+  obtain ⟨O,orth,Ceq,Deq⟩ := i.late_pair packet angular z hz late basis
+  obtain ⟨l,covered⟩ := R.cover ⟨(z,O),hz,orth⟩
+  exact ⟨O,orth,l,covered,Ceq,Deq⟩
+
+/-- The physically named complete pair is sampled with an early
+anchor. This is a producer for a new family elected from this finite
+list; it is not an identity replacing a previously selected stem. -/
+theorem selected_late_box (z : A) (hz : z ∈ i.core)
+    (late : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n)))
+    (basis : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] RefNormal (mat z)) :
+    let fr := completeObservationMap late (RefNormal (mat z)) basis
+    let C₀ := fr.comp (packet z)
+    let D₀ := ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z)
+    ∃ O : Yout →L[ℝ] Yout, ∃ orth : O ∈ orthogonalOutputActions Yout,
+      ∃ l : Fin R.count,
+        (⟨(z,O),hz,orth⟩ : i.core ×ˢ orthogonalOutputActions Yout) ∈ R.window l ∧
+        ((T.source (R.index l).val).stress : S)=σ (R.nomination l).val ∧
+        (T.source (R.index l).val).sign=sg (R.nomination l).val ∧
+        ∀ C : S →L[ℝ] Yout,‖C-C₀‖≤ρ →
+          ∀ D₁ : Model →L[ℝ] S →L[ℝ] Yout,‖D₁-D₀‖≤ρ →
+          ∀ q : S,‖q-σ z‖≤ρ → ∀ sign : ℝ,|sign-sg z|≤ρ →
+            let c := T.cell (R.index l)
+            let s := T.source (R.index l).val
+            c.works j metric e s (μ (R.nomination l) c.d) (L (R.nomination l) c.d)
+              (R.raw l C D₁) ∧
+            ∀ scale : ℝ,0≤scale → scale≤ρ → ∀ t∈L (R.nomination l) c.d,
+              ρ<c.sampledStress j s.chart (R.raw l C D₁) q sign scale t := by
+  intro fr C₀ D₀
+  obtain ⟨O,orth,l,covered,Ceq,Deq⟩ := R.select_late_pair z hz late basis
+  let mark : i.core ×ˢ orthogonalOutputActions Yout := ⟨(z,O),hz,orth⟩
+  have member : mark∈R.window l :=
+    covered (Metric.mem_closedBall_self R.positive.le)
+  refine ⟨O,orth,l,member,R.source_stress l,R.source_sign l,?_⟩
+  intro C hC D₁ hD q hq sign hsign
+  apply R.frozen_box l mark member C _ D₁ _ q hq sign hsign
+  · change ‖C-outputOrbitShape (i.shape packet) (z,O)‖≤ρ
+    rwa [Ceq]
+  · change ‖D₁-outputOrbitJet (i.jet angular) (z,O)‖≤ρ
+    rwa [Deq]
+
+/-- The original Haar spectral estimate and the actual Gaussian node
+use the same frozen stem and the original cell-nominated measure.
+No angular resampling is performed in this conclusion. -/
+theorem frozen_haar_box (l : Fin R.count)
+    (z : i.core ×ˢ orthogonalOutputActions Yout) (hz : z ∈ R.window l)
+    (C : S →L[ℝ] Yout) (hC : ‖C-outputOrbitShape (i.shape packet) z‖ ≤ ρ)
+    (D₁ : Model →L[ℝ] S →L[ℝ] Yout)
+    (hD : ‖D₁-outputOrbitJet (i.jet angular) z‖ ≤ ρ)
+    (q : S) (hq : ‖q-σ z.val.1‖ ≤ ρ)
+    (sign : ℝ) (hsign : |sign-sg z.val.1| ≤ ρ) :
+    let c := T.cell (R.index l)
+    let s := T.source (R.index l).val
+    let raw₀ := R.raw l C D₁
+    let law := μ (R.nomination l) c.d
+    let support := L (R.nomination l) c.d
+    c.works j metric e s law support raw₀ ∧
+      ∀ a : ℝ,0<a → a≤ρ →
+        let take := fun t : NativeMarkSource 96 c.d => (raw₀,c.sectionPoint raw₀+a • t)
+        let angle := fun t => s.chart (1,c.angle (take t))
+        let rate := fun t => nativePhysicalRatio j metric e C D₁ (angle t) (c.right (take t))
+          (c.left (take t)) (c.hessian (take t))
+        let pair := fun t => nativePhysicalPair j metric e C D₁ (angle t) (c.right (take t)) (c.left (take t))
+        (∀ t∈support,ρ<sign*mixedStressCovector j (angle t) (angle t) q ∧
+          finrank ℝ (mixedStressPencil j C (angle t)).ker=2 ∧
+          c.inverse (c.angle (take t))=(take t).2 ∧
+          NativePhysicalSampleAt j metric e C D₁ (angle t) (c.right (take t))
+            (c.left (take t)) (c.hessian (take t)) ∧
+          (phaseImaginaryWeight (c.hessian (take t))).PosDef ∧
+          (phaseRowGram (pair t).1 (pair t).2).PosDef) ∧
+        ∀ K : Set (NativeMarkSource 96 c.d),MeasurableSet K → K⊆support →
+          ∀ (w : NativeMarkSource 96 c.d→ℝ≥0∞) (Dens : ℝ≥0),
+            (w≤ᵐ[law.restrict K] fun _ => (Dens:ℝ≥0∞)) →
+            let ν := (law.restrict K).withDensity w
+            AEMeasurable rate ν ∧ ν.map rate≤
+              ((Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)) • volume ∧
+            (∀ᵐ t ∂ν,Irrational (rate t) ∧
+              OpenedScalarCorrection e (angle t) (c.hessian (take t)) (pair t).1 (pair t).2) ∧
+            ∀ δ : ℝ,0≤δ → δ≤1 →
+              ν {t | ∃ v : ℕ,0<v ∧ ∃ b : ℤ,
+                |(v:ℝ)*rate t-(b:ℝ)|<δ/(v:ℝ)^2} ≤
+                (Dens:ℝ≥0∞)*ENNReal.ofReal (c.constant/a)*
+                  ENNReal.ofReal (4*(2*(c.cutoff:ℝ)+3)*δ) := by
+  have close : dist (R.stem l) z.val≤ρ :=
+    (R.stem_near l z hz).le.trans (by linarith [T.positive])
+  exact T.haar_box (R.index l) z (R.inside l hz) (R.stem l) close
+    C hC D₁ hD q hq sign hsign
+
+end AnchoredFamily
+
+end ReferenceOutputRoom.SamplingTemplate
+
+#print axioms ReferenceOutputRoom.sampling_template
+#print axioms ReferenceOutputRoom.SamplingTemplate.selected_late_box
+#print axioms ReferenceOutputRoom.SamplingTemplate.haar_box
+#print axioms ReferenceOutputRoom.SamplingTemplate.anchored_family
+#print axioms ReferenceOutputRoom.SamplingTemplate.AnchoredFamily.frozen_on_common_ball
+#print axioms ReferenceOutputRoom.SamplingTemplate.AnchoredFamily.selected_late_box
+#print axioms ReferenceOutputRoom.SamplingTemplate.AnchoredFamily.frozen_haar_box
+
+end ReferenceSampling
+
+#print axioms finite_actual_reference_rooms
+#print axioms ReferenceOutputRoom.late_pair
+#print axioms compact_original_reference_sampling
+#print axioms finite_original_signed_reference_sampling
+#print axioms ReferenceOutputRoom.sampled_at_late_pair
+#print axioms ReferenceOutputRoom.serves_late_jet
+#print axioms ReferenceOutputRoom.servesNear_late_jet
+#print axioms ReferenceOutputRoom.servesNear.open_patch
+#print axioms ReferenceOutputRoom.serves.spectral_haar
+#print axioms ReferenceOutputRoom.serves.exists_signed_irrational_node
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Filter Module Topology MeasureTheory Measure Manifold Bundle
+open GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.Phase1
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.Coefficients.Continuation
+open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P04
+open scoped ContDiff InnerProductSpace Matrix.Norms.Elementwise ComplexOrder ENNReal
+
+section FirstWeakSources
+
+variable {V S N A P K M «ι» κ : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [TopologicalSpace M] [ChartedSpace V M] [IsManifold 𝓘(ℝ,V) ∞ M]
+    [Fintype «ι»] [DecidableEq «ι»] [Fintype κ] [DecidableEq κ]
+
+private def weakSpectralWindow (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis «ι» ℝ V) (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (u : StrongDual ℝ V)
+    («D» : P →L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (b : Fin 2 → StrongDual ℝ V) (δ : ℝ)
+    (guard : Set (StrongDual ℝ V)) (keep : Set (StrongDual ℝ V × StrongDual ℝ V)) : Prop :=
+  let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
+  let Y := (J × ℝ) × ℝ
+  ∃ p : Y → P, ∃ r : Y → Fin 2 → StrongDual ℝ V, ∃ Q : Y → Fin 2 → S,
+    ∃ g : Y → ℂ, ∃ H : Y → Matrix «ι» «ι» ℂ, ∃ τ : J × ℝ → ℝ, ∃ q : ℚ,
+    ∃ L R η ρ μ k : ℝ,
+    let ξ := fun z => u + «D» (p z)
+    let tab := fun z : Y => fun ν => fullShapeJetTable j metric e z.1.1 (ξ z) (r z ν) (Q z)
+    let U := fun z => rightChartColumns (openedRightTable (fun ν => (tab z ν).1)) (g z)
+    let T := fun z => rightChartColumns (openedRightTable (fun ν => (tab z ν).2)) (g z)
+    let Z := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (U z)
+    let ratio := fun z => spectralRatio (gramCross (Z z)) (gramDet (Z z))
+    (∀ t, ξ (((C₀,d₀),0),t) = u ∧ r (((C₀,d₀),0),t) = b) ∧
+    0 < L ∧ L < R ∧ R < δ ∧ 0 < η ∧ 0 < ρ ∧ 0 < μ ∧ 0 < k ∧
+    ∀ jet : J, dist jet (C₀,d₀) ≤ ρ → ∀ s : ℝ, 0 < s → s ≤ ρ →
+      let y := (jet,s)
+      let stress := rankQKernelGraph C₀ jet.1 σ
+      Function.Surjective jet.1 ∧ (rankQKernelGraph C₀ jet.1).range = jet.1.ker ∧ stress ∈ jet.1.ker ∧
+      ContDiffAt ℝ ∞ τ y ∧ ratio (y,L) + η < quadraticSurd q ∧ quadraticSurd q + η < ratio (y,R) ∧
+      (∀ t ∈ Icc L R,
+        let z := (y,t)
+        let d : ℂ := ((-4 * (phaseRowGram (U z) (T z) 0 1).im : ℝ) : ℂ)
+        ContDiffAt ℝ ∞ ξ z ∧ (∀ i, ContDiffAt ℝ ∞ (fun w => r w i) z) ∧
+        (∀ i, ContDiffAt ℝ ∞ (fun w => Q w i) z) ∧
+        finrank ℝ (mixedStressPencil j jet.1 (ξ z)).ker = 2 ∧
+        0 < sign * mixedStressCovector j (ξ z) (ξ z) stress ∧
+        (∀ i, mixedStressPencil j jet.1 (ξ z) (r z i) = 0) ∧
+        (∀ i, Q z i ∈ jet.1.ker ∧ ∀ β, mixedStressCovector j (ξ z) β (Q z i) = 0) ∧
+        ContDiffAt ℝ ∞ g z ∧ ‖g z‖ < 1 ∧ phaseCompatibilityMatrix (U z) (T z) = 0 ∧
+        HasDerivAt (physicalCompatibilityCurve (U z) (T z)) d 0 ∧ d ≠ 0 ∧
+        ContDiffAt ℝ ∞ H z ∧ (H z).transpose = H z ∧ H z * U z = T z ∧
+        (phaseImaginaryWeight (H z)).PosDef ∧ (phaseRowGram (U z) (T z)).PosDef ∧
+        ContDiffAt ℝ ∞ ratio z ∧ μ < deriv (fun t => ratio (y,t)) t ∧
+        Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j jet.1 (ξ z))).comp
+          ((mixedStressRieszPencil j jet.1).comp «D»)) ∧
+        Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j jet.1 (ξ z))).comp
+          (mixedStressRieszPencil j jet.1)) ∧ ξ z ∈ guard ∧ (ξ z,realRowsOfChart (r z) (g z) 0) ∈ keep) ∧
+      τ y ∈ Ioo L R ∧ ratio (y,τ y) = quadraticSurd q ∧
+      (∀ t ∈ Icc L R, ratio (y,t) = quadraticSurd q ↔ t = τ y) ∧
+      (∀ t ∈ Icc L R, |t-τ y| ≤ |ratio (y,t)-quadraticSurd q| / μ) ∧
+      (∀ n m : ℕ, k / ((n : ℝ)+1)^2 ≤ |((n : ℝ)+1) * spectralPlus (gramCross (Z (y,τ y))) (gramDet (Z (y,τ y))) +
+        ((m : ℝ)+1) * spectralMinus (gramCross (Z (y,τ y))) (gramDet (Z (y,τ y)))|) ∧
+      OpenedScalarCorrection e (ξ (y,τ y)) (H (y,τ y)) (U (y,τ y)) (T (y,τ y))
+
+private theorem weak_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V)
+    (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C₀)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V) (u : StrongDual ℝ V) («D» : P →L[ℝ] StrongDual ℝ V)
+    (σ : C₀.ker) (sign : ℝ) (hsign : 0 < sign * mixedStressPencil j C₀ u u σ)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ u)).comp
+      ((mixedStressRieszPencil j C₀).comp «D»)))
+    (b : Fin 2 → (mixedStressRieszPencil j C₀ u).ker) (hb : LinearIndependent ℝ b)
+    (target : Basis κ ℝ (mixedStressRieszPencil j C₀ u).rangeᗮ) (a c₀ c₁ : κ → ℝ)
+    (hcross :
+      let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
+      let ref := fun ν => materialShapeTables j metric C₀ d₀ e u (b ν) (fun k => (target.coord k).toContinuousLinearMap.comp red)
+      let X := columnsOfRealImag (ref 0).1 (ref 1).1
+      let F := columnsOfRealImag (ref 0).2 (ref 1).2
+      0 < physicalRealForm X F a a ∧ 0 < physicalRealForm X F c₀ c₀ ∧ physicalRealForm X F a c₀ = 0 ∧
+        ∀ t : ℝ, physicalCompatibilityRealForm X F a (c₀ + t • c₁) = 0 ∧
+          physicalCompatibilityImagForm X F a (c₀ + t • c₁) = 0 ∧ physicalImagForm X F a (c₀ + t • c₁) = t)
+    {δ : ℝ} (hδ : 0 < δ) (guard : Set (StrongDual ℝ V)) (hguard : guard ∈ 𝓝 u) (keep : Set (StrongDual ℝ V × StrongDual ℝ V))
+    (hkeep : keep ∈ 𝓝 (u,(b 0 : StrongDual ℝ V))) :
+    weakSpectralWindow j metric e C₀ d₀ u «D» σ sign (fun i => (b i : StrongDual ℝ V)) δ guard keep := by
+  classical
+  let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
+  let Y := (J × ℝ) × ℝ
+  let o : J × ℝ := ((C₀,d₀),0)
+  let G := ((S →L[ℝ] N) × ℝ) × ℝ
+  let cut : Y → G := fun z => ((z.1.1.1,z.1.2),z.2)
+  have hcut : ContDiff ℝ ∞ cut := (((contDiff_fst.comp contDiff_fst).comp contDiff_fst).prodMk
+    (contDiff_snd.comp contDiff_fst)).prodMk contDiff_snd
+  let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
+  let row := fun v : κ → ℝ => (target.dualBasis.equivFun.symm v).toContinuousLinearMap.comp red
+  let ref := fun ν => materialShapeTables j metric C₀ d₀ e u (b ν) (fun k => (target.coord k).toContinuousLinearMap.comp red)
+  let X₀ := columnsOfRealImag (ref 0).1 (ref 1).1
+  let F₀ := columnsOfRealImag (ref 0).2 (ref 1).2
+  let S₀ := physicalRealForm X₀ F₀
+  obtain ⟨ha,hc,hac,hread⟩ := hcross
+  have hlin : LinearIndependent ℝ ![a,c₀] := by
+    apply linearIndependent_fin2.mpr
+    change c₀ ≠ 0 ∧ ∀ k : ℝ, k • c₀ ≠ a
+    constructor
+    · intro hz
+      have h' : 0 < S₀ c₀ c₀ := hc
+      simp [hz] at h'
+    · intro k hk
+      have he : S₀ (k • c₀) c₀ = 0 := by rw [hk]; exact hac
+      have hk' : k = 0 := (mul_eq_zero.mp (by simpa using he : k * S₀ c₀ c₀ = 0)).resolve_right hc.ne'
+      have h₀ : a = 0 := by simpa [hk'] using hk.symm
+      have h' : 0 < S₀ a a := ha
+      simp [h₀] at h'
+  obtain ⟨p,r,Q,hcenter,hQcenter,hgeom⟩ := exists_full_shape_opening_geometry j C₀ hC hdim u «D» σ sign hsign hn
+    b hb target a c₀ c₁ hlin
+  let ξ := fun z : Y => u + «D» (p (cut z))
+  let tab := fun z : Y => fun ν => fullShapeJetTable j metric e z.1.1 (ξ z) (r (cut z) ν) (Q (cut z))
+  let X := fun z : Y => Fintype.linearCombination ℝ (fun ν => (tab z ν).1)
+  let F := fun z : Y => Fintype.linearCombination ℝ (fun ν => (tab z ν).2)
+  let b' (ν : Fin 2) : Fin 2 → ℝ := Pi.single ν 1
+  have hx (z : Y) (ν : Fin 2) : X z (b' ν) = (tab z ν).1 :=
+    (Fintype.linearCombination_apply_single ℝ _ ν 1).trans (one_smul ℝ _)
+  have hf (z : Y) (ν : Fin 2) : F z (b' ν) = (tab z ν).2 :=
+    (Fintype.linearCombination_apply_single ℝ _ ν 1).trans (one_smul ℝ _)
+  have hg := (hcut.continuous.continuousAt (x := (o,0))).tendsto.eventually hgeom
+  have hguard' : ∀ᶠ z in 𝓝 (o,0), ξ z ∈ guard := by
+    have hcont := (hg.self_of_nhds.2.1.comp (o,0) hcut.contDiffAt).continuousAt
+    have hbase : ξ (o,0) = u := (hcenter 0).1
+    exact hcont.eventually (hbase.symm ▸ hguard)
+  obtain ⟨E,hE,hball⟩ := Metric.mem_nhds_iff.mp (hg.and hguard')
+  have htab (ν : Fin 2) := hg.mono fun z hz => fullShapeJetTable_smooth j metric hm e
+    (fun z : Y => z.1.1.1) (fun z : Y => z.1.1.2) ξ (fun z => r (cut z) ν) (Q ∘ cut) z hz.1
+    ((contDiff_fst.comp contDiff_fst).comp contDiff_fst).contDiffAt
+    ((contDiff_snd.comp contDiff_fst).comp contDiff_fst).contDiffAt
+    (hz.2.1.comp z hcut.contDiffAt) ((hz.2.2.1 ν).comp z hcut.contDiffAt)
+    (fun i => (hz.2.2.2.1 i).comp z hcut.contDiffAt)
+  have hX (ν : Fin 2) : ∀ᶠ z in 𝓝 (o,0), ContDiffAt ℝ ∞ (fun y => X y (b' ν)) z := by
+    rw [show (fun y => X y (b' ν)) = (fun y => (tab y ν).1) from funext fun y => hx y ν]
+    exact (htab ν).mono fun _ hz => hz.1
+  have hF (ν : Fin 2) : ∀ᶠ z in 𝓝 (o,0), ContDiffAt ℝ ∞ (fun y => F y (b' ν)) z := by
+    rw [show (fun y => F y (b' ν)) = (fun y => (tab y ν).2) from funext fun y => hf y ν]
+    exact (htab ν).mono fun _ hz => hz.2
+  let left := fun t : ℝ => ![row a,row (c₀+t • c₁)]
+  have hcentral := fixedMaterial_central_readings_eq_reference_pair j metric C₀ d₀ e target red u
+    (fun ν => (b ν : StrongDual ℝ V)) a c₀ c₁ 0 (fun t => ξ (o,t)) (fun t => r (cut (o,t))) left
+    (.of_forall fun t => ⟨(hcenter t).1,(hcenter t).2,rfl⟩)
+  have hmatch : ∀ᶠ t : ℝ in 𝓝 0, physicalRightColumns (X (o,t)) b' = X₀ * realPairColumns a (c₀+t • c₁) ∧
+      physicalRightColumns (F (o,t)) b' = F₀ * realPairColumns a (c₀+t • c₁) := by
+    filter_upwards [hcentral] with t ht
+    unfold physicalRightColumns
+    rw [hx,hx,hf,hf]
+    have hq : Q (cut (o,t)) = fun i => ((InnerProductSpace.toDual ℝ C₀.ker).symm (left t i) : S) :=
+      funext (hQcenter t)
+    simpa only [tab,fullShapeJetTable,hq,o] using ht
+  obtain ⟨q,l,t₀,r₀,μ,hl,hlt,htr,hr,hμ,hXt,hFt,hmt,hzero,hT₀,him₀,hfloor,hctr⟩ :=
+    exists_spectral_inputs_of_physical_crossing X F b' o X₀ F₀ a c₀ c₁ (min δ E) (lt_min hδ hE)
+      ha hc hac hread hX hF hmatch
+  obtain ⟨g,H,hg₀,_,hline,hvalue,L₀,R₀,η₀,c,M,ρ₀,ε,τ,hlL,hLt,htR,hRr,_,hcpos,_,hρ₀,hε,_,hτ₀,hwin⟩ :=
+    exists_uniform_physical_shifted_divisor_reserve X F b' o X₀ F₀ a c₀ c₁ q hlt htr hμ
+      hXt hFt hmt hzero hT₀ him₀ hfloor hctr
+  let U := fun z => rightChartColumns (physicalRightColumns (X z) b') (g z)
+  let T := fun z => rightChartColumns (physicalRightColumns (F z) b') (g z)
+  let Z := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (U z)
+  let ratio := fun z => spectralRatio (gramCross (Z z)) (gramDet (Z z))
+  have hbase := hwin o (by simpa using hρ₀.le)
+  obtain ⟨hτs,_,_,hpoint₀,_,_,_,_,_⟩ := hbase
+  have hw₀ := (hpoint₀ t₀ ⟨hLt.le,htR.le⟩).1
+  have hIm₀ : (phaseRowGram (U (o,t₀)) (T (o,t₀)) 0 1).im ≠ 0 := by
+    simpa only [U,T,hg₀,rightChartColumns,zero_smul,add_zero,hmt.self_of_nhds.1,hmt.self_of_nhds.2] using him₀
+  have hpair : Continuous (fun v : Matrix «ι» (Fin 2) ℂ × Matrix «ι» (Fin 2) ℂ =>
+      (phaseRowGram v.1 v.2 0 1).im) := by
+    simp only [phaseRowGram,Matrix.smul_apply,Matrix.sub_apply,Matrix.mul_apply,Matrix.conjTranspose_apply]
+    fun_prop
+  have hops : ∀ᶠ z in 𝓝 (o,t₀), (phaseRowGram (U z) (T z) 0 1).im ≠ 0 :=
+    (hpair.continuousAt.comp (hw₀.2.2.2.2.1.continuousAt.prodMk hw₀.2.2.2.2.2.1.continuousAt)).eventually_ne hIm₀
+  have hdist : (o,t₀) ∈ Metric.ball (o,(0:ℝ)) E := by
+    have hpos := hl.trans hlt
+    have hbound := (htr.trans hr).trans_le (min_le_right δ E)
+    simpa only [Metric.mem_ball,Prod.dist_eq,dist_self,Real.dist_eq,sub_zero,
+      abs_of_pos hpos,max_eq_right hpos.le] using hbound
+  obtain ⟨_,hξ,hright,_,_,_,_,_,_,_,_,_⟩ := (hball hdist).1
+  have htξ := (hξ.comp (o,t₀) hcut.contDiffAt).continuousAt
+  have htrows := realRowsOfChart_continuousAt
+    (fun y : Y => r (cut y)) g (o,t₀)
+    (fun i => ((hright i).comp (o,t₀) hcut.contDiffAt).continuousAt)
+    hw₀.2.2.1.continuousAt 0
+  have hcenterRead : (ξ (o,t₀),realRowsOfChart (r (cut (o,t₀))) (g (o,t₀)) 0)
+      = (u,(b 0 : StrongDual ℝ V)) := by
+    rw [hg₀,realRowsOfChart_zero,(hcenter t₀).2]
+    exact Prod.ext (hcenter t₀).1 rfl
+  have keepNear : ∀ᶠ z : Y in 𝓝 (o,t₀), (ξ z,realRowsOfChart (r (cut z)) (g z) 0) ∈ keep :=
+    (htξ.prodMk htrows).eventually (hcenterRead.symm ▸ hkeep)
+  have together := hops.and keepNear
+  rw [nhds_prod_eq] at together
+  obtain ⟨W,hW,I,hI,hrect⟩ := Filter.eventually_prod_iff.mp together
+  have hds : ∀ t ∈ Icc L₀ R₀, μ/2 ≤ deriv (fun t => ratio (o,t)) t :=
+    fun t ht => (hpoint₀ t ht).1.1.le
+  obtain ⟨L,R,η,hL₀,hLt',htR',hR₀,hη,hlo,hhi,hinside⟩ :=
+    exists_inner_closed_bracket_at_same_center hLt htR (half_pos hμ) hds hI
+  have hLR := hLt'.trans htR'
+  have hsub {t : ℝ} (ht : t ∈ Icc L R) : t ∈ Icc L₀ R₀ :=
+    ⟨hL₀.le.trans ht.1,ht.2.trans hR₀.le⟩
+  have hLs := (hpoint₀ L (hsub (left_mem_Icc.mpr hLR.le))).1.2.1.continuousAt.comp
+    (f := fun y : J × ℝ => (y,L)) (continuousAt_id.prodMk continuousAt_const)
+  have hRs := (hpoint₀ R (hsub (right_mem_Icc.mpr hLR.le))).1.2.1.continuousAt.comp
+    (f := fun y : J × ℝ => (y,R)) (continuousAt_id.prodMk continuousAt_const)
+  have hleft : ∀ᶠ y in 𝓝 o, ratio (y,L)+η < quadraticSurd q :=
+    (hLs.add continuousAt_const).eventually (Iio_mem_nhds (hlo.trans_eq hvalue))
+  have hright : ∀ᶠ y in 𝓝 o, quadraticSurd q+η < ratio (y,R) :=
+    hRs.eventually (Ioi_mem_nhds (by simpa only [← hvalue] using hhi))
+  have hτnear : ∀ᶠ y in 𝓝 o, τ y ∈ Ioo L R :=
+    hτs.continuousAt.eventually (Ioo_mem_nhds (hτ₀.symm ▸ hLt') (hτ₀.symm ▸ htR'))
+  obtain ⟨E',hE',hsmall⟩ := Metric.mem_nhds_iff.mp (hW.and (hleft.and (hright.and hτnear)))
+  let ρ := min E (min ρ₀ E') / 2
+  have hmin : 0 < min E (min ρ₀ E') := lt_min hE (lt_min hρ₀ hE')
+  have hρ : 0 < ρ := half_pos hmin
+  have hrE : ρ < E := (half_lt_self hmin).trans_le (min_le_left _ _)
+  have hr' : ρ < min ρ₀ E' := (half_lt_self hmin).trans_le (min_le_right _ _)
+  refine ⟨p ∘ cut,r ∘ cut,Q ∘ cut,g,H,τ,q,L,R,η,ρ,μ/2,c*ε,hcenter,hl.trans (hlL.trans hL₀),
+    hLR,(hR₀.trans (hRr.trans hr)).trans_le (min_le_left _ _),hη,hρ,half_pos hμ,mul_pos hcpos hε,?_⟩
+  intro jet hjet s hs hsr
+  let y := (jet,s)
+  have hyd : dist y o ≤ ρ := by
+    simpa only [y,o,Prod.dist_eq,Real.dist_eq,sub_zero,abs_of_pos hs] using max_le hjet hsr
+  have hYo := hsmall (Metric.mem_ball.mpr (hyd.trans_lt (hr'.trans_le (min_le_right _ _))))
+  obtain ⟨hyW,hyl,hyr,hyτ⟩ := hYo
+  obtain ⟨htsmooth,_,_,hpoint,_,hhit,huniq,hinv,hdiv⟩ := hwin y
+    (hyd.trans (hr'.le.trans (min_le_left _ _)))
+  have hgeo (t : ℝ) (ht : t ∈ Icc L R) := by
+    have htpos : 0 < t := (hl.trans (hlL.trans hL₀)).trans_le ht.1
+    have htE : t < E := (ht.2.trans_lt (hR₀.trans (hRr.trans hr))).trans_le (min_le_right _ _)
+    have hz : (y,t) ∈ Metric.ball (o,0) E := by
+      simpa only [Metric.mem_ball,Prod.dist_eq,Real.dist_eq,sub_zero,abs_of_pos htpos] using
+        max_lt (hyd.trans_lt hrE) htE
+    exact hball hz
+  obtain ⟨hsur,_,_,_,hgraph,hstress,_,_,_,_⟩ := (hgeo L (left_mem_Icc.mpr hLR.le)).1
+  refine ⟨hsur,hgraph,hstress,htsmooth,hyl,hyr,?_,hyτ,hhit,fun t ht => huniq t (hsub ht),
+    fun t ht => hinv t (hsub ht),fun n m => (hdiv n m).1,?_⟩
+  · intro t ht
+    obtain ⟨_,hξ,hr,hQ,_,_,hsign,hrightK,hleftK,hcor,hrestricted,hfull⟩ := (hgeo t ht).1
+    obtain ⟨hd,hsr,hg,hgsize,_,_,hΩ,hH,hHt,hX,hpos,_,hG,_⟩ := (hpoint t (hsub ht)).1
+    obtain ⟨hroot,hrootne⟩ := simple_root_at_recentered_columns (U (y,t)) (T (y,t)) hΩ
+      (hrect hyW (hinside t ht)).1
+    exact ⟨hξ.comp (y,t) hcut.contDiffAt,fun i => (hr i).comp (y,t) hcut.contDiffAt,
+      fun i => (hQ i).comp (y,t) hcut.contDiffAt,hcor hs.ne',hsign,hrightK,hleftK,
+      hg,hgsize,hΩ,hroot,hrootne,hH,hHt,hX,hpos,hG,hsr,hd,hrestricted,hfull,(hgeo t ht).2,(hrect hyW (hinside t ht)).2⟩
+  · let z := (y,τ y)
+    obtain ⟨_,_,_,_,_,_,_,_,hsym,hXF,hpos,_,hT,hG,_⟩ := (hpoint (τ y) (hsub ⟨hyτ.1.le,hyτ.2.le⟩)).1
+    have hzG : (twoColumnGram (Z z)).PosDef := hG.symm ▸ hT
+    have hirr : Irrational (spectralPlus (gramCross (Z z)) (gramDet (Z z)) /
+        |spectralMinus (gramCross (Z z)) (gramDet (Z z))|) := hhit.symm ▸ quadraticSurd_irrational q
+    let grad := (ξ z).comp e.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap
+    obtain ⟨hsm,hgrad,hess,hdec,_⟩ := materialScalarPhase_jet_and_decay grad (H z) hsym hpos
+    refine ⟨hsym,hXF,hpos,hsm,hgrad,hess,hdec,?_⟩
+    intro n m hm g₁ g₂ hd
+    exact (whitened_gaussian_curl_solution (Z z) hzG hirr n m hm g₁ g₂ hd).2
+
+private theorem weak_spectral_time_of_readings (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V)
+    (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C₀)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V) (u : StrongDual ℝ V) («D» : P →L[ℝ] StrongDual ℝ V)
+    (σ : C₀.ker) (sign : ℝ) (hsign : 0 < sign * mixedStressPencil j C₀ u u σ)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ u)).comp
+      ((mixedStressRieszPencil j C₀).comp «D»)))
+    (b₁ b₂ : (mixedStressRieszPencil j C₀ u).ker) (target : Basis κ ℝ (mixedStressRieszPencil j C₀ u).rangeᗮ)
+    (hgood :
+      let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
+      let row := fun k => (target.coord k).toContinuousLinearMap.comp red
+      let A := materialShapeTables j metric C₀ d₀ e u b₁ row
+      let B := materialShapeTables j metric C₀ d₀ e u b₂ row
+      let X := columnsOfRealImag A.1 B.1
+      let F := columnsOfRealImag A.2 B.2
+      9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧
+        ∃ h : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i h))
+    {δ : ℝ} (hδ : 0 < δ) (guard : Set (StrongDual ℝ V)) (hguard : guard ∈ 𝓝 u) (keep : Set (StrongDual ℝ V × StrongDual ℝ V))
+    (hkeep : keep ∈ 𝓝 (u,(b₁ : StrongDual ℝ V))) :
+    ∃ d : (mixedStressRieszPencil j C₀ u).ker, (d = b₂ ∨ d = -b₂) ∧
+      weakSpectralWindow j metric e C₀ d₀ u «D» σ sign ![(b₁ : StrongDual ℝ V),(d : StrongDual ℝ V)] δ guard keep := by
+  let K := (mixedStressRieszPencil j C₀ u).ker
+  let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
+  let row := fun k => (target.coord k).toContinuousLinearMap.comp red
+  let A := (materialShapeTableMap j metric C₀ d₀ e u row).comp K.subtype
+  let read := fun b : K => materialShapeTables j metric C₀ d₀ e u b row
+  obtain ⟨d,hd,hpair,a,c₀,c₁,hcross⟩ := materialShapeTables_crossing_certificate A read (fun _ => rfl) b₁ b₂ hgood
+  have hp : (fun ν => (![b₁,d] ν : StrongDual ℝ V)) = ![(b₁ : StrongDual ℝ V),(d : StrongDual ℝ V)] := by
+    funext ν
+    fin_cases ν <;> rfl
+  refine ⟨d,hd,?_⟩
+  rw [← hp]
+  exact weak_spectral_time_of_crossing j metric hm e C₀ d₀ hC hdim u «D» σ sign hsign hn
+    ![b₁,d] hpair target a c₀ c₁ hcross hδ guard hguard keep hkeep
+
+private theorem weak_physical_crossing_trace (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis «ι» ℝ V) (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (slice : K →L[ℝ] P) (σ : C₀.ker) (sg : ℝ)
+    (b₀ : Fin 2 → StrongDual ℝ V) (δ : ℝ) (U : Set P)
+    (keep : Set (StrongDual ℝ V × StrongDual ℝ V))
+    (win : weakSpectralWindow j metric e C₀ d₀ (chart (1,0)) (affineAngularSlice chart slice) σ sg b₀ δ
+      ((fun v => (chart.symm v).2) ⁻¹' U) keep) :
+    let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
+    ∃ ρ k : ℝ, ∃ q : ℚ, ∃ τ : J → ℝ, ∃ angle : J × ℝ → P,
+    ∃ b : J × ℝ → Fin 2 → StrongDual ℝ V, ∃ Q : J × ℝ → Fin 2 → S, ∃ H : J × ℝ → Matrix «ι» «ι» ℂ,
+      0 < ρ ∧ 0 < k ∧ ∀ jet : J, dist jet (C₀,d₀) ≤ ρ →
+        let t₀ := τ jet
+        let y := fun t => (jet,t)
+        let x := fun t => angle (y t)
+        let ξ := fun t => chart (1,x t)
+        let cols := nativePhysicalPair j metric e jet.1 jet.2 (ξ t₀) (b (y t₀)) (Q (y t₀))
+        let Z := sqrtWeightedColumns (phaseImaginaryWeight (H (y t₀))) cols.1
+        Function.Surjective jet.1 ∧ ContDiffAt ℝ ∞ τ jet ∧ ContDiffAt ℝ ∞ x t₀ ∧ x t₀ ∈ U ∧ (ξ t₀,b (y t₀) 0) ∈ keep ∧
+        0 < sg * mixedStressCovector j (ξ t₀) (ξ t₀) (rankQKernelGraph C₀ jet.1 σ) ∧
+        NativePhysicalCrossingTrace j metric e jet.1 jet.2 ξ (b ∘ y) (Q ∘ y) (H ∘ y) t₀ ∧
+        nativePhysicalRatio j metric e jet.1 jet.2 (ξ t₀) (b (y t₀)) (Q (y t₀)) (H (y t₀)) = quadraticSurd q ∧
+        OpenedScalarCorrection e (ξ t₀) (H (y t₀)) cols.1 cols.2 ∧
+        ∀ n m : ℕ, k / ((n:ℝ)+1)^2 ≤ |((n:ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z) +
+          ((m:ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z)| := by
+  intro J
+  obtain ⟨p,r,Q,g,H,τ,q,L,R,η,ρ,μ,k,_,_,_,_,_,hρ,hμ,hk,window⟩ := win
+  let s := ρ/2
+  let w := fun z : J × ℝ => ((z.1,s),z.2)
+  let θ := fun z : J × ℝ => slice (p (w z))
+  let ξ := fun z => chart (1,θ z)
+  let b := fun z => realRowsOfChart (r (w z)) (g (w z))
+  let T := fun z => nativePhysicalPair j metric e z.1.1 z.1.2 (ξ z) (b z) (Q (w z))
+  have hang (z : J × ℝ) : chart (1,0) + affineAngularSlice chart slice (p (w z)) = ξ z :=
+    affineAngularSlice_add chart slice _
+  have col (z : J × ℝ) :=
+    opened_fullShapeJetTable_chart j metric z.1.1 z.1.2 e (ξ z) (r (w z)) (Q (w z)) (g (w z))
+  have hU (z : J × ℝ) : (T z).1 = rightChartColumns (openedRightTable
+      (fun i => (fullShapeJetTable j metric e z.1 (ξ z) (r (w z) i) (Q (w z))).1)) (g (w z)) := (col z).1
+  have hF (z : J × ℝ) : (T z).2 = rightChartColumns (openedRightTable
+      (fun i => (fullShapeJetTable j metric e z.1 (ξ z) (r (w z) i) (Q (w z))).2)) (g (w z)) := (col z).2
+  refine ⟨ρ,k,q,fun jet => τ (jet,s),θ,b,Q ∘ w,H ∘ w,hρ,hk,?_⟩
+  intro jet hj
+  let y := fun t : ℝ => (jet,t)
+  let wj := w ∘ y
+  let t₀ := τ (jet,s)
+  have hangj (t : ℝ) : chart (1,0) + affineAngularSlice chart slice (p ((jet,s),t)) = ξ (y t) := hang (y t)
+  have hws : ContDiff ℝ ∞ wj := contDiff_const.prodMk contDiff_id
+  obtain ⟨hon,_,_,hτ,_,_,point,ht,hhit,_,_,hdiv,gauss⟩ :=
+    window jet hj s (half_pos hρ) (half_le_self hρ.le)
+  have he : ∀ᶠ t in 𝓝 t₀, t ∈ Icc L R := (isOpen_Ioo.mem_nhds ht).mono (fun _ h => ⟨h.1.le,h.2.le⟩)
+  have h₀ := point t₀ ⟨ht.1.le,ht.2.le⟩
+  obtain ⟨hangle,hrs,hQs,_,hsg,_,_,hgs,_,_,_,_,_,_,_,_,_,_,hslope,_,_,hguard,hkept⟩ := h₀
+  have hangle' : ContDiffAt ℝ ∞ (ξ ∘ y) t₀ := by
+    simpa only [Function.comp_def,hangj] using hangle.comp t₀ hws.contDiffAt
+  have hθ : ContDiffAt ℝ ∞ (θ ∘ y) t₀ := by
+    have h := contDiff_snd.contDiffAt.comp t₀ (chart.symm.contDiff.contDiffAt.comp t₀ hangle')
+    simpa only [Function.comp_def,ξ,ContinuousLinearEquiv.symm_apply_apply] using h
+  have hmem : θ (y t₀) ∈ U := by
+    change (chart.symm (chart (1,0) + affineAngularSlice chart slice (p (w (y t₀))))).2 ∈ U at hguard
+    simpa only [hang,ξ,ContinuousLinearEquiv.symm_apply_apply] using hguard
+  let rate := fun t => nativePhysicalRatio j metric e jet.1 jet.2 (ξ (y t)) (b (y t)) (Q (wj t)) (H (wj t))
+  let cols := fun t => rightChartColumns (openedRightTable (fun i =>
+    (fullShapeJetTable j metric e jet (ξ (y t)) (r (wj t) i) (Q (wj t))).1)) (g (wj t))
+  have hrate : rate = fun t => let z := sqrtWeightedColumns (phaseImaginaryWeight (H (wj t))) (cols t)
+      spectralRatio (gramCross z) (gramDet z) := by
+    funext t
+    change spectralRatio (gramCross (sqrtWeightedColumns _ (T (y t)).1)) (gramDet (sqrtWeightedColumns _ (T (y t)).1)) = _
+    rw [hU]
+  have hslope' : 0 < deriv rate t₀ := by
+    rw [hrate]
+    exact hμ.trans (by simpa only [hangj] using hslope)
+  refine ⟨hon,hτ.comp jet (contDiffAt_id.prodMk contDiffAt_const),hθ,hmem,by simpa only [hang] using hkept,?_,?_,?_,?_,?_⟩
+  · simpa only [hangj] using hsg
+  · refine ⟨fun i => ⟨realRowsOfChart_continuousAt (r ∘ wj) (g ∘ wj) t₀
+      (fun k => (hrs k).continuousAt.comp hws.continuous.continuousAt) (hgs.continuousAt.comp hws.continuous.continuousAt) i,
+      (hQs i).continuousAt.comp hws.continuous.continuousAt⟩,hslope',?_⟩
+    filter_upwards [he] with t ht
+    obtain ⟨_,_,_,hd,_,hr,hQ,_,_,hΩ,_,hdne,_,hH,hHU,hp,hG,_⟩ := point t ht
+    have hb (i) : b (y t) i ∈ (mixedStressPencil j jet.1 (ξ (y t))).ker :=
+      realRowsOfChart_mem _ _ _ (fun i => by simpa only [hangj] using hr i) i
+    change _ ∧ _ ∧ _ ∧ phaseCompatibilityMatrix (T (y t)).1 (T (y t)).2 = 0 ∧ _
+    refine ⟨by simpa only [hangj] using hd,hb,by simpa only [hangj] using hQ,?_,?_,?_,hH,?_,hp⟩
+    · simpa only [hU,hF,hangj] using hΩ
+    · change (phaseRowGram (T (y t)).1 (T (y t)).2 0 1).im ≠ 0
+      rw [hU,hF]
+      intro hz
+      apply hdne
+      simpa only [hangj,hz,mul_zero,Complex.ofReal_zero]
+    · change (phaseRowGram (T (y t)).1 (T (y t)).2).PosDef
+      simpa only [hU,hF,hangj] using hG
+    · change H (wj t) * (T (y t)).1 = (T (y t)).2
+      simpa only [hU,hF,hangj] using hHU
+  · change rate t₀ = quadraticSurd q
+    rw [hrate]
+    simpa only [hangj] using hhit
+  · change OpenedScalarCorrection e (ξ (y t₀)) (H (wj t₀)) (T (y t₀)).1 (T (y t₀)).2
+    simpa only [hU,hF,hangj] using gauss
+  · change ∀ n m : ℕ, _ ≤ |((n:ℝ)+1)*spectralPlus (gramCross (sqrtWeightedColumns _ (T (y t₀)).1)) _ +
+        ((m:ℝ)+1)*spectralMinus (gramCross (sqrtWeightedColumns _ (T (y t₀)).1)) _|
+    rw [hU]
+    simpa only [hangj] using hdiv
+
+variable {Z E : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+private theorem native_sampling_preserve_right [FiniteDimensional ℝ Z]
+    [MeasurableSpace Z] [BorelSpace Z] (m : Measure Z) [m.IsAddHaarMeasure]
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V)
+    (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hon : Function.Surjective C₀)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (p₀ : A) (Ψ : E → Z) (x : ℝ → E) (t₀ : ℝ) (hx : DifferentiableAt ℝ x t₀)
+    (hΨ : DifferentiableAt ℝ Ψ (x t₀)) (q : ℚ) :
+    let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
+    let P := A × J
+    let pstar : P := (p₀,(C₀,d₀))
+    let z₀ := Ψ (x t₀)
+    ∀ ξ : P × Z → StrongDual ℝ V,
+    ∀ G : Set (P × Z), IsOpen G → (pstar,z₀) ∈ G →
+    (∀ w ∈ G, ContDiffAt ℝ ∞ ξ w ∧ finrank ℝ (mixedStressPencil j w.1.2.1 (ξ w)).ker = 2) →
+    ∀ (b : ℝ → Fin 2 → StrongDual ℝ V) (Q : ℝ → Fin 2 → S) (H : ℝ → Matrix «ι» «ι» ℂ),
+    NativePhysicalCrossingTrace j metric e C₀ d₀ (fun t => ξ (pstar,Ψ (x t))) b Q H t₀ →
+    nativePhysicalRatio j metric e C₀ d₀ (ξ (pstar,z₀)) (b t₀) (Q t₀) (H t₀) = quadraticSurd q →
+    ∃ b' : P × Z → Fin 2 → StrongDual ℝ V, ∃ Q' : P × Z → Fin 2 → S, ∃ H' : P × Z → Matrix «ι» «ι» ℂ,
+    ∃ z : P → Z, ∃ U : Set (P × Z), ∃ ρ : ℝ,
+      let rate := fun w : P × Z => nativePhysicalRatio j metric e w.1.2.1 w.1.2.2 (ξ w) (b' w) (Q' w) (H' w)
+      0 < ρ ∧ IsOpen U ∧ (pstar,z₀) ∈ U ∧ U ⊆ G ∧ z pstar = z₀ ∧ b' (pstar,z₀) = b t₀ ∧ H' (pstar,z₀) = H t₀ ∧
+      (∀ w ∈ U, NativePhysicalSampleAt j metric e w.1.2.1 w.1.2.2 (ξ w) (b' w) (Q' w) (H' w) ∧ ContDiffAt ℝ ∞ rate w) ∧
+      (∀ i, ContDiffOn ℝ ∞ (fun w => b' w i) U) ∧
+      (∀ i, ContDiffOn ℝ ∞ (fun w => Q' w i) U) ∧ ContDiffOn ℝ ∞ H' U ∧
+      (∀ K : Set Z, IsCompact K → NativeHaarSampling m rate pstar z₀ U K) ∧
+      ∀ p : A, dist p p₀ ≤ ρ → ∀ C : S →L[ℝ] N, ‖C - C₀‖ ≤ ρ →
+      ∀ «D» : V →L[ℝ] S →L[ℝ] N, ‖«D» - d₀‖ ≤ ρ →
+        let w : P × Z := ((p,(C,«D»)),z (p,(C,«D»)))
+        let T := nativePhysicalPair j metric e C «D» (ξ w) (b' w) (Q' w)
+        w ∈ U ∧ ContDiffAt ℝ ∞ z (p,(C,«D»)) ∧ rate w = quadraticSurd q ∧
+          (∀ i, mixedStressPencil j C (ξ w) (b' w i) = 0) ∧
+          (∀ i, Q' w i ∈ C.ker ∧ ∀ v, mixedStressCovector j (ξ w) v (Q' w i) = 0) ∧
+          OpenedScalarCorrection e (ξ w) (H' w) T.1 T.2 := by
+  intro J P pstar z₀ ξ G hG ho hgeom b Q H trace hit
+  letI : CompleteSpace J := FiniteDimensional.complete ℝ J
+  let C := fun p : P => p.2.1
+  let «D» := fun p : P => p.2.2
+  have hc : ContDiff ℝ ∞ (fun w : P × Z => C w.1) := (contDiff_fst.comp contDiff_snd).comp contDiff_fst
+  have hd : ContDiff ℝ ∞ (fun w : P × Z => «D» w.1) := (contDiff_snd.comp contDiff_snd).comp contDiff_fst
+  obtain ⟨b',Q',H',W,hW,hw,hb,hQ,hH,hws,hslope,_,hbSmooth,hQSmooth,hHSmooth⟩ :=
+    smooth_joint_native_haar_of_physical_crossing j metric hm e C «D» pstar hon hdim m ξ Ψ x t₀ hx hΨ
+      ((hG.mem_nhds ho).mono fun w h => ⟨hc.contDiffAt,hd.contDiffAt,(hgeom w h).1,(hgeom w h).2⟩) b Q H trace
+  let rate := fun w : P × Z => nativePhysicalRatio j metric e (C w.1) («D» w.1) (ξ w) (b' w) (Q' w) (H' w)
+  let U := W ∩ G
+  have hu : IsOpen U := hW.inter hG
+  have hcenter : (pstar,z₀) ∈ U := ⟨hw,ho⟩
+  have hs (w) (h : w ∈ U) : ContDiffAt ℝ ∞ rate w := (hws w h.1).2.2.2.2.2.2.2
+  have h₀ : rate (pstar,z₀) = quadraticSurd q := by
+    change nativePhysicalRatio j metric e C₀ d₀ (ξ (pstar,z₀)) (b' (pstar,z₀)) (Q' (pstar,z₀)) (H' (pstar,z₀)) = _
+    rw [hb,hQ,hH]
+    exact hit
+  obtain ⟨z,hz,he⟩ := native_spectral_section rate pstar z₀ (fderiv ℝ Ψ (x t₀) (deriv x t₀))
+    ((hu.mem_nhds hcenter).mono fun w hw => hs w hw) hslope
+  have hpath : Tendsto (fun p : P => (p,z p)) (𝓝 pstar) (𝓝 (pstar,z₀)) := by
+    rw [← hz]
+    exact (continuousAt_id.prodMk he.self_of_nhds.1.continuousAt).tendsto
+  obtain ⟨η,hη,hball⟩ := Metric.mem_nhds_iff.mp (he.and (hpath.eventually (hu.mem_nhds hcenter)))
+  refine ⟨b',Q',H',z,U,η/2,half_pos hη,hu,hcenter,inter_subset_right,hz,hb,hH,?_,?_,?_,?_,?_,?_⟩
+  · intro w hw
+    obtain ⟨hb',hQ',hsym,hf,hp,hcomp,hgram,hsm⟩ := hws w hw.1
+    exact ⟨⟨hb',hQ',hsym,hf,hp,hcomp,hgram,
+      fun hi => native_gaussian_correction_at_irrational e (ξ w) _ _ (H' w) hsym hf hp hgram hi⟩,hsm⟩
+  · intro i
+    exact (hbSmooth i).mono inter_subset_left
+  · intro i
+    exact (hQSmooth i).mono inter_subset_left
+  · exact hHSmooth.mono inter_subset_left
+  · intro K hK
+    exact CriticalEmbedding.Correction.SpectralSampling.exists_local_haar_sampling_window m rate pstar z₀
+      (fderiv ℝ Ψ (x t₀) (deriv x t₀)) hu hcenter ((hs _ hcenter).of_le (by simp)) hslope hK
+  · intro p hp C' hC' d' hd'
+    let v : P := (p,(C',d'))
+    have hv : v ∈ Metric.ball pstar η := by
+      apply Metric.mem_ball.mpr
+      change max (dist p p₀) (max (dist C' C₀) (dist d' d₀)) < η
+      have hCdist : dist C' C₀ ≤ η / 2 := by simpa only [dist_eq_norm] using hC'
+      have hDdist : dist d' d₀ ≤ η / 2 := by simpa only [dist_eq_norm] using hd'
+      exact (max_le hp (max_le hCdist hDdist)).trans_lt (half_lt_self hη)
+    obtain ⟨⟨hreg,hh⟩,hbelongs⟩ := hball hv
+    obtain ⟨hr,hq,hsym,hmul,hpos,_,hgram,_⟩ := hws (v,z v) hbelongs.1
+    have hsurd := hh.trans h₀
+    exact ⟨hbelongs,hreg,hsurd,hr,hq,native_gaussian_correction_at_surd e (ξ (v,z v)) _ _ (H' (v,z v))
+      hsym hmul hpos hgram q hsurd⟩
+
+private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V)
+    (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hon : Function.Surjective C₀)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (slice : K →L[ℝ] P) (σ : C₀.ker) (sign : ℝ)
+    (hsign : 0 < sign * mixedStressPencil j C₀ (chart (1,0)) (chart (1,0)) σ)
+    (hcor : finrank ℝ (mixedStressPencil j C₀ (chart (1,0))).ker = r)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ (chart (1,0)))).comp
+      ((mixedStressRieszPencil j C₀).comp (affineAngularSlice chart slice))))
+    (b₁ b₂ : (mixedStressRieszPencil j C₀ (chart (1,0))).ker)
+    (target : Basis κ ℝ (mixedStressRieszPencil j C₀ (chart (1,0))).rangeᗮ)
+    (hgood :
+      let u := chart (1,0)
+      let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
+      let row := fun k => (target.coord k).toContinuousLinearMap.comp red
+      let A := materialShapeTables j metric C₀ d₀ e u b₁ row
+      let B := materialShapeTables j metric C₀ d₀ e u b₂ row
+      let X := columnsOfRealImag A.1 B.1
+      let F := columnsOfRealImag A.2 B.2
+      9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧ ∃ a : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i a))
+    (keep : Set (StrongDual ℝ V × StrongDual ℝ V))
+    (hkeep : keep ∈ 𝓝 (chart (1,0),(b₁ : StrongDual ℝ V)))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (p₀ : A) (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base) :
+    let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
+    let Raw := A × J
+    let v₀ : Raw := (p₀,(C₀,d₀))
+    let rank := fun v : Raw => fun y : P => finrank ℝ (mixedStressPencil j v.2.1 (chart (1,y))).ker
+    ∃ d : ℕ,
+      let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+      ∃ Φ : OpenPartialHomeomorph Z {v : P // rank v₀ v = 2}, ∃ Ψ : P → Z, ∃ z₀ : Z,
+      ∃ U : Set Raw, ∃ W : Set Z, ∃ X : Set P, ∃ ψ : Raw × Z → P, ∃ q : ℚ,
+        finrank ℝ Z + 5 = finrank ℝ V ∧ z₀ ∈ Φ.source ∧ IsOpen U ∧ v₀ ∈ U ∧ IsOpen W ∧
+        z₀ ∈ W ∧ W ⊆ Φ.source ∧ IsOpen X ∧ (Φ z₀).val ∈ X ∧ ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧
+        (∀ z ∈ W, ψ (v₀,z) = (Φ z).val) ∧
+        (∀ v ∈ U, ∀ z ∈ W, ψ (v,z) ∈ X ∧ Ψ (ψ (v,z)) = z ∧ ∀ y ∈ X, (rank v y = 2 ∧ Ψ y = z) ↔ ψ (v,z) = y) ∧
+        ∀ μ : Measure Z, IsAddHaarMeasure μ →
+        ∃ b : Raw × Z → Fin 2 → StrongDual ℝ V, ∃ Q : Raw × Z → Fin 2 → S,
+        ∃ H : Raw × Z → Matrix «ι» «ι» ℂ, ∃ z : Raw → Z, ∃ G : Set (Raw × Z), ∃ ρ : ℝ,
+          let ξ := fun w => chart (1,ψ w)
+          let rate := fun w : Raw × Z => nativePhysicalRatio j metric e w.1.2.1 w.1.2.2 (ξ w) (b w) (Q w) (H w)
+          0 < ρ ∧ IsOpen G ∧ (v₀,z₀) ∈ G ∧ G ⊆ U ×ˢ W ∧ z v₀ = z₀ ∧ (ξ (v₀,z₀),b (v₀,z₀) 0) ∈ keep ∧
+          (∀ w ∈ G, NativePhysicalSampleAt j metric e w.1.2.1 w.1.2.2 (ξ w) (b w) (Q w) (H w) ∧ ContDiffAt ℝ ∞ rate w) ∧
+          (∀ i, ContDiffOn ℝ ∞ (fun w => b w i) G) ∧
+          (∀ i, ContDiffOn ℝ ∞ (fun w => Q w i) G) ∧ ContDiffOn ℝ ∞ H G ∧
+          (∀ support : Set Z, IsCompact support → NativeHaarSampling μ rate v₀ z₀ G support) ∧
+          ∀ p : A, dist p p₀ ≤ ρ → ∀ C : S →L[ℝ] N, ‖C-C₀‖ ≤ ρ → ∀ «D» : V →L[ℝ] S →L[ℝ] N,
+          ‖«D»-d₀‖ ≤ ρ →
+            let v : Raw := (p,(C,«D»))
+            let w := (v,z v)
+            let T := nativePhysicalPair j metric e C «D» (ξ w) (b w) (Q w)
+            w ∈ G ∧ ContDiffAt ℝ ∞ z v ∧ Ψ (ψ w) = z v ∧ rank v (ψ w) = 2 ∧
+            rankQKernelGraph C₀ C σ ∈ C.ker ∧
+            0 < sign * mixedStressCovector j (ξ w) (ξ w) (rankQKernelGraph C₀ C σ) ∧
+            rate w = quadraticSurd q ∧ (∀ i, mixedStressPencil j C (ξ w) (b w i) = 0) ∧
+            (∀ i, Q w i ∈ C.ker ∧ ∀ y, mixedStressCovector j (ξ w) y (Q w i) = 0) ∧
+            OpenedScalarCorrection e (ξ w) (H w) T.1 T.2 := by
+  intro J Raw v₀ rank
+  letI : CompleteSpace J := FiniteDimensional.complete ℝ J
+  let B := fun v : Raw => v.2.1
+  let u := chart (1,0)
+  let cut := affineAngularSlice chart slice
+  have hfull : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ u)).comp (mixedStressRieszPencil j C₀)) := by
+    intro L
+    obtain ⟨x,hx⟩ := hn L
+    exact ⟨cut x,hx⟩
+  have hB : ContDiff ℝ ∞ B := contDiff_fst.comp contDiff_snd
+  obtain ⟨d,U₀,hOp,h₀,_,hsiz,hosts⟩ := exists_native_ordinary_family_at_elected_mixedStress_angle
+    (M := M) hr j B v₀ isOpen_univ (mem_univ _) hB.contDiffOn hon hdim chart hcor hfull
+  let guard := (fun v : StrongDual ℝ V => (chart.symm v).2) ⁻¹' U₀
+  have hguard : guard ∈ 𝓝 u := (hOp.preimage (continuous_snd.comp chart.symm.continuous)).mem_nhds
+    (by simpa only [guard,u,mem_preimage,ContinuousLinearEquiv.symm_apply_apply] using h₀)
+  obtain ⟨b₀,_,win⟩ := weak_spectral_time_of_readings j metric hm e C₀ d₀ hon hdim u cut
+    σ sign hsign hn b₁ b₂ target hgood zero_lt_one guard hguard keep hkeep
+  obtain ⟨ρ,k,q,τ,X,b,Q,H,hρ,_,witness⟩ := weak_physical_crossing_trace
+    j metric e C₀ d₀ chart slice σ sign _ 1 U₀ keep win
+  let o : J := (C₀,d₀)
+  let t₀ := τ o
+  let y := fun t : ℝ => (o,t)
+  let x := X ∘ y
+  obtain ⟨_,_,hx,hxU,keepHit,hsg,trace,hit,_,_⟩ := witness o (by simp [o,hρ.le])
+  have hnode := trace.2.2.mono fun t ht => ht.1
+  obtain ⟨Φ,Ψ,z₀,hzΦ,hΦ,hΨ,host⟩ := hosts (x t₀) hxU hnode.self_of_nhds
+  let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+  let material := fun v : Raw => base v.1
+  have hbases : ContMDiff 𝓘(ℝ,Raw) 𝓘(ℝ,V) ∞ material := hbase.comp contMDiff_fst
+  obtain ⟨U,W,E,ψ,_,hU,hvU,_,hW,hzW,hWΦ,hE,hxE,_,_,_,hψ,href,hpts,_,hunit,_⟩ :=
+    host g material univ isOpen_univ (mem_univ _) hbases.contMDiffOn
+  have hexact (v) (hv : v ∈ U) (z) (hz : z ∈ W) : rank v (ψ (v,z)) = 2 := by
+    have h := hunit (v,z) ⟨hv,hz⟩
+    have hh := h.2.2
+    rw [h.2.1] at hh
+    exact hh
+  let ξ := fun w : Raw × Z => chart (1,ψ w)
+  have hbaseΨ : Ψ (x t₀) = z₀ := ((href z₀ hzW).trans hΦ) ▸ (hpts v₀ hvU z₀ hzW).2.1
+  have hcΨ := hΨ.continuousAt.comp hx.continuousAt
+  have hsame : (fun t => ξ (v₀,Ψ (x t))) =ᶠ[𝓝 t₀] (fun t => chart (1,x t)) := by
+    filter_upwards [hnode,hx.continuousAt.eventually (hE.mem_nhds hxE),
+      hcΨ.eventually (hbaseΨ.symm ▸ hW.mem_nhds hzW)] with t ht he hw
+    have hh := ((hpts v₀ hvU _ hw).2.2 _ he).mp ⟨ht,rfl⟩
+    exact congrArg (fun v : P => chart (1,v)) hh
+  have ho : (v₀,Ψ (x t₀)) ∈ U ×ˢ W := ⟨hvU,hbaseΨ.symm ▸ hzW⟩
+  have hξ (w : Raw × Z) (hw : w ∈ U ×ˢ W) : ContDiffAt ℝ ∞ ξ w ∧ rank w.1 (ψ w) = 2 := by
+    exact ⟨chart.contDiff.contDiffAt.comp w (contDiffAt_const.prodMk
+      (hψ.contDiffAt ((hU.prod hW).mem_nhds hw))),hexact w.1 hw.1 w.2 hw.2⟩
+  let center := (v₀,Ψ (x t₀))
+  let shape := fun w : Raw × Z => w.1.2.1
+  let stress := fun w : Raw × Z => rankQKernelGraph C₀ (shape w) σ
+  have hCs : ContDiff ℝ ∞ shape := ((contDiff_fst.comp contDiff_snd).comp contDiff_fst)
+  have hpivot : (rankQBlockA C₀ C₀).IsInvertible := by rw [rankQBlockA_self]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
+  have hσ : ContinuousAt stress center :=
+    (((schur_graphs_smooth_at_pivot C₀ C₀ hpivot).1.comp center hCs.contDiffAt).clm_apply contDiffAt_const).continuousAt
+  have hσK : ∀ᶠ w in 𝓝 center, stress w ∈ (shape w).ker := by
+    have hpi := ((rankQBlockA_contDiff C₀).continuous.continuousAt.comp (hCs.continuous.continuousAt (x:=center))).eventually
+      (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hpivot)
+    filter_upwards [hpi] with w hw
+    rw [← shape_kernel_graph_range C₀ (shape w) hon hw]
+    exact ⟨σ,rfl⟩
+  have hξc := (hξ center ho).1.continuousAt
+  have hsigned : ContinuousAt (fun w => sign * mixedStressCovector j (ξ w) (ξ w) (stress w)) center :=
+    continuousAt_const.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hξc).clm_apply hξc).clm_apply hσ)
+  have hp₀ : 0 < sign * mixedStressCovector j (ξ center) (ξ center) (stress center) := by
+    change 0 < sign * mixedStressCovector j (ξ (v₀,Ψ (x t₀))) (ξ (v₀,Ψ (x t₀))) (rankQKernelGraph C₀ C₀ σ)
+    rw [hsame.self_of_nhds]
+    exact hsg
+  obtain ⟨V',hV',hoV,hcenter⟩ := mem_nhds_iff.mp
+    (((hU.prod hW).mem_nhds ho).and (hσK.and (hsigned.eventually (isOpen_Ioi.mem_nhds hp₀))))
+  refine ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,hsiz,hzΦ,hU,hvU,hW,hzW,hWΦ,hE,hΦ.symm ▸ hxE,hψ,href,hpts,?_⟩
+  intro μ hμ
+  letI := hμ
+  obtain ⟨b',Q',H',z,G,ρ',hr,hG,hoG,hsub,hz₀,hb₀,_,hphase,hbSmooth,hQSmooth,hHSmooth,hHaar,hmarks⟩ :=
+    native_sampling_preserve_right μ j metric hm e C₀ d₀ hon hdim p₀ Ψ x t₀
+      (hx.differentiableAt (by simp)) hΨ.differentiableAt q ξ V' hoV hcenter (fun w hw => hξ w (hV' hw).1)
+      (b ∘ y) (Q ∘ y) (H ∘ y) (trace.congr_angle hsame)
+      (by rw [hsame.self_of_nhds]; exact hit)
+  refine ⟨b',Q',H',z,G,ρ',hr,hG,hbaseΨ ▸ hoG,(fun w hw => (hV' (hsub hw)).1),hz₀.trans hbaseΨ,?_,hphase,hbSmooth,hQSmooth,hHSmooth,hbaseΨ ▸ hHaar,?_⟩
+  · rw [← hbaseΨ,hb₀,hsame.self_of_nhds]
+    exact keepHit
+  intro p hp C hC «D» hD
+  obtain ⟨hg,hreg,hq,hb,hQ,hcorrection⟩ := hmarks p hp C hC «D» hD
+  obtain ⟨hdom,hσ',hpos⟩ := hV' (hsub hg)
+  exact ⟨hg,hreg,(hpts _ hdom.1 _ hdom.2).2.1,hexact _ hdom.1 _ hdom.2,hσ',hpos,hq,hb,hQ,hcorrection⟩
+
+local notation "Shape" => S →L[ℝ] N
+local notation "Jet" => V →L[ℝ] S →L[ℝ] N
+local notation "Raw" => A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
+local notation "Cov" => StrongDual ℝ V
+
+private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (C₀ : Shape) (D₀ : Jet) (s : NativeCubicCenter r j metric e C₀ D₀ P K κ)
+    (keep : Set (Cov × Cov)) (hkeep : keep ∈ 𝓝 (s.chart (1,0),(s.right 0 : Cov)))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (x : A) (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ d, (μ d).IsAddHaarMeasure)
+    (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
+    ∃ c : NativeMarkedCell r A P V S N «ι», 0 < c.scale ∧ 0 < c.constant ∧ IsOpen c.guard ∧ c.smoothOnGuard ∧
+      (let o : Raw := (x,(C₀,D₀))
+       let w := (o,c.sectionPoint o)
+       (s.chart (1,c.angle w),c.right w 0) ∈ keep) ∧
+      ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Metric.ball (x,(C₀,D₀)) δ, c.works j metric e s (μ c.d) (L c.d) v := by
+  obtain ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,_,_,hU,_,hW,_,_,_,_,hψ,_,hpts,h⟩ :=
+    weak_full_jet_sampling hr j metric hm e C₀ D₀ s.onto hdim s.chart s.slice s.stress s.sign
+      s.positive s.corank s.normal (s.right 0) (s.right 1) s.target s.readings keep hkeep g x base hbase
+  let o : Raw := (x,(C₀,D₀))
+  obtain ⟨b,Q,H,z,G,ρ,hρ,hG,_,hsub,hz,keepAt,hsample,hbSmooth,hQSmooth,hHSmooth,hH,hmarks⟩ := h (μ d) (haar d)
+  obtain ⟨Op,Wb,a₀,C,n,ho,hp,hw,hb,ha,hC,hs⟩ := hH (L d) (hL d)
+  let c : NativeMarkedCell r A P V S N «ι» := ⟨d,Ψ,ψ,z,G,E,b,Q,H,q,a₀,C,n⟩
+  have marks (v : Raw) (hv : v ∈ Metric.ball o ρ) :=
+    hmarks v.1 (le_of_lt ((lt_of_le_of_lt (le_max_left _ _) (Metric.mem_ball.mp hv)) :
+      dist v.1 x < ρ)) v.2.1 (by
+        have hh := lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
+        simpa only [dist_eq_norm] using hh.le) v.2.2 (by
+        have hh := lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
+        simpa only [dist_eq_norm] using hh.le)
+  have hreg := (marks o (Metric.mem_ball_self hρ)).2.1
+  have hnb : ∀ᶠ v : Raw in 𝓝 o, v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb :=
+    (Metric.ball_mem_nhds o hρ).and ((ho.mem_nhds hp).and (hreg.continuousAt.eventually (hw.mem_nhds (hz.symm ▸ hb))))
+  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hnb
+  have hsmooth : c.smoothOnGuard := ⟨hbSmooth,hQSmooth,hHSmooth,hψ.mono hsub⟩
+  refine ⟨c,ha,hC,hG,hsmooth,?_,δ,hδ,?_⟩
+  · change (s.chart (1,ψ (o,z o)),b (o,z o) 0) ∈ keep
+    simpa only [hz] using keepAt
+  intro v hv
+  obtain ⟨hρv,hop,hzv⟩ := hball hv
+  obtain ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss⟩ := marks v hρv
+  exact ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss,hψ.contDiffAt ((hU.prod hW).mem_nhds (hsub hGv)),hsample,fun t ht => hpts t.1 (hsub ht).1 t.2 (hsub ht).2,hs v hop (z v) hzv⟩
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- The actual coefficient of the first right vector, read in the fixed
+weak output coordinates. The projection can move with the material point. -/
+def nativeWeakRightRead (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (weak : StrongDual ℝ N →L[ℝ] F)
+    (C : Shape) (ξ β : Cov) : F :=
+  weak (metricRowCoefficient metric C (mixedStressCovector j ξ β))
+
+private theorem weakRightRead_continuousAt {X : Type*} [TopologicalSpace X]
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S,q≠0 → 0<metric q q) {x : X}
+    {weak : X → StrongDual ℝ N →L[ℝ] F} {C : X → Shape} {ξ β : X → Cov}
+    (sur : Function.Surjective (C x)) (hw : ContinuousAt weak x)
+    (hC : ContinuousAt C x) (hξ : ContinuousAt ξ x) (hβ : ContinuousAt β x) :
+    ContinuousAt (fun z => nativeWeakRightRead j metric (weak z) (C z) (ξ z) (β z)) x := by
+  have read := ((ambientMixedAngularPencil j).continuous.continuousAt.comp hξ).clm_apply hβ
+  exact hw.clm_apply (read.clm_comp ((metricRowRightInverse_smooth metric hm _ sur).continuousAt.comp hC))
+
+def nativeSampledWeakRight {r : ℕ} (c : NativeMarkedCell r A P V S N «ι»)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (weak : A → StrongDual ℝ N →L[ℝ] F) (chart : (ℝ × P) ≃L[ℝ] Cov)
+    (v : Raw) (a : ℝ) (t : NativeMarkSource r c.d) : F :=
+  let w := (v,c.sectionPoint v+a • t)
+  nativeWeakRightRead j metric (weak v.1) v.2.1 (chart (1,c.angle w)) (c.right w 0)
+
+/-- Both strict inequalities hold for the same native source, including
+its zero angular scale. The measure and support are chosen as in the
+ordinary Gaussian correction. -/
+theorem weak_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S,q≠0 → 0<metric q q) (e : Basis «ι» ℝ V)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (C : Shape) («D» : Jet) (s : NativeCubicCenter r j metric e C «D» P K κ)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (x : A) (weak : A → StrongDual ℝ N →L[ℝ] F) (hw : ContinuousAt weak x)
+    (visible : nativeWeakRightRead j metric (weak x) C (s.chart (1,0)) (s.right 0) ≠ 0)
+    (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ d, (μ d).IsAddHaarMeasure)
+    (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
+    ∃ c : NativeMarkedCell r A P V S N «ι», 0<c.constant ∧ IsOpen c.guard ∧ c.smoothOnGuard ∧
+      ∃ η : ℝ, 0<η ∧ η≤c.scale ∧
+      ∀ y ∈ Metric.ball (((x,(C,«D»)) : Raw),((s.stress : S),s.sign)) η,
+        c.works j metric e s (μ c.d) (L c.d) y.1 ∧
+        ∀ a : ℝ, 0≤a → a≤η → ∀ t∈L c.d,
+          η<c.sampledStress j s.chart y.1 y.2.1 y.2.2 a t ∧
+          ∀ p' : A,dist p' x≤η →
+            η<‖nativeSampledWeakRight c j metric (fun _ => weak p') s.chart y.1 a t‖ := by
+  let keep := {q : Cov × Cov | nativeWeakRightRead j metric (weak x) C q.1 q.2 ≠ 0}
+  have allowed : keep ∈ 𝓝 (s.chart (1,0),(s.right 0 : Cov)) :=
+    (weakRightRead_continuousAt j metric hm s.onto continuousAt_const continuousAt_const
+      continuous_fst.continuousAt continuous_snd.continuousAt).eventually_ne visible
+  obtain ⟨c,hscale,hc,hG,hsmooth,centerWeak,δ,hδ,works⟩ :=
+    marked_cell_in_right_neighborhood hr j metric hm e hdim C «D» s keep allowed g x base hbase μ haar L hL
+  let o : Raw := (x,(C,«D»))
+  let y₀ := (o,((s.stress : S),s.sign))
+  let Y := Raw × (S × ℝ)
+  let Z := NativeMarkSource r c.d
+  let Dom := ((Y × ℝ) × A) × Z
+  let v := fun z : Dom => z.1.1.1.1
+  let a := fun z : Dom => z.1.1.2
+  let take := fun z : Dom => (v z,c.sectionPoint (v z)+a z • z.2)
+  let ξ := fun z : Dom => s.chart (1,c.angle (take z))
+  let signed := fun z : Dom => c.sampledStress j s.chart (v z) z.1.1.1.2.1 z.1.1.1.2.2 (a z) z.2
+  let energy := fun z : Dom => ‖nativeSampledWeakRight c j metric (fun _ => weak z.1.2) s.chart (v z) (a z) z.2‖
+  let w₀ := (o,c.sectionPoint o)
+  let m := min (c.stressValue j s.chart o (s.stress:S) s.sign)
+    ‖nativeWeakRightRead j metric (weak x) C (s.chart (1,c.angle w₀)) (c.right w₀ 0)‖ / 2
+  have actual := works o (Metric.mem_ball_self hδ)
+  obtain ⟨on,hz,_,_,_,sg,_,_,_,_,hang,_,_,_⟩ := actual
+  have centerSign : 0<c.stressValue j s.chart o (s.stress:S) s.sign := by
+    simpa only [NativeMarkedCell.stressValue,openedKernelGraph_self] using sg
+  have centerNorm := norm_pos_iff.mpr (show
+    nativeWeakRightRead j metric (weak x) C (s.chart (1,c.angle w₀)) (c.right w₀ 0) ≠ 0 from centerWeak)
+  have hm' : 0<m := half_pos (lt_min centerSign centerNorm)
+  have ms : m<c.stressValue j s.chart o (s.stress:S) s.sign :=
+    (half_lt_self (lt_min centerSign centerNorm)).trans_le (min_le_left _ _)
+  have mw : m<‖nativeWeakRightRead j metric (weak x) C (s.chart (1,c.angle w₀)) (c.right w₀ 0)‖ :=
+    (half_lt_self (lt_min centerSign centerNorm)).trans_le (min_le_right _ _)
+  let good := {z : Dom | m<signed z ∧ m<energy z}
+  have good₀ (t : L c.d) : good ∈ 𝓝 (((y₀,(0:ℝ)),x),(t:Z)) := by
+    let k : Dom := (((y₀,0),x),(t:Z))
+    have hcst := (show Continuous (fun z : Dom => z.1.1) from continuous_fst.comp continuous_fst)
+    have hv : Continuous v := continuous_fst.comp (continuous_fst.comp hcst)
+    have he : take k=w₀ := by simp only [take,v,a,k,y₀,w₀,zero_smul,add_zero]
+    have ht : ContinuousAt take k := hv.continuousAt.prodMk
+      ((hz.continuousAt.comp hv.continuousAt).add
+        (((continuous_snd.comp hcst).continuousAt).smul continuous_snd.continuousAt))
+    have hξ : ContinuousAt ξ k := s.chart.continuous.continuousAt.comp
+      (continuousAt_const.prodMk ((he.symm ▸ hang.continuousAt).comp ht))
+    have hb : ContinuousAt (fun z => c.right (take z) 0) k :=
+      (((hsmooth.1 0).contDiffAt (hG.mem_nhds (he.symm ▸ on))).continuousAt).comp ht
+    have hsg : ContinuousAt (fun z : Dom => z.1.1.1.2.2) k :=
+      (continuous_snd.comp (continuous_snd.comp (continuous_fst.comp hcst))).continuousAt
+    have hσ : ContinuousAt (fun z : Dom => z.1.1.1.2.1) k :=
+      (continuous_fst.comp (continuous_snd.comp (continuous_fst.comp hcst))).continuousAt
+    have hs' : ContinuousAt signed k :=
+      hsg.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hξ).clm_apply hξ).clm_apply hσ)
+    have hw' : ContinuousAt energy k :=
+      (weakRightRead_continuousAt j metric hm s.onto
+        (hw.comp (continuous_snd.comp continuous_fst).continuousAt)
+        (continuous_fst.comp (continuous_snd.comp hv)).continuousAt hξ hb).norm
+    apply (hs'.eventually (Ioi_mem_nhds ?_)).and (hw'.eventually (Ioi_mem_nhds ?_))
+    · simpa only [signed,v,a,k,y₀,NativeMarkedCell.sampledStress,NativeMarkedCell.stressValue,
+        zero_smul,add_zero] using ms
+    · simpa only [energy,v,a,k,y₀,nativeSampledWeakRight,zero_smul,add_zero] using mw
+  obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp
+    (uniform_state_on_compact_marks ((y₀,(0:ℝ)),x) (L c.d) (hL c.d) good good₀)
+  let η := min δ (min (ε/2) (min m c.scale))
+  have hη : 0<η := lt_min hδ (lt_min (half_pos hε) (lt_min hm' hscale))
+  have hd' : η≤δ := min_le_left _ _
+  have he' : η≤ε/2 := (min_le_right _ _).trans (min_le_left _ _)
+  have hm'' : η≤min m c.scale := (min_le_right _ _).trans (min_le_right _ _)
+  refine ⟨c,hc,hG,hsmooth,η,hη,hm''.trans (min_le_right _ _),?_⟩
+  intro y hy
+  have hraw : y.1 ∈ Metric.ball o δ :=
+    Metric.mem_ball.mpr ((le_max_left _ _).trans_lt ((Metric.mem_ball.mp hy).trans_le hd'))
+  refine ⟨works _ hraw,?_⟩
+  intro b hb hbη t ht
+  have dist₁ : dist (y,b) (y₀,(0:ℝ)) ≤η := by
+    change max (dist y y₀) (dist b 0)≤η
+    have hb' : dist b 0≤η := by simpa only [Real.dist_eq,sub_zero,abs_of_nonneg hb] using hbη
+    exact max_le (Metric.mem_ball.mp hy).le hb'
+  have price (q : A) (hq : dist q x≤η) := hball
+    (show ((y,b),q) ∈ Metric.ball ((y₀,(0:ℝ)),x) ε from
+      Metric.mem_ball.mpr ((max_le dist₁ hq).trans_lt (he'.trans_lt (half_lt_self hε)))) ⟨t,ht⟩
+  have atCenter := price x (by simpa only [dist_self] using hη.le)
+  exact ⟨(hm''.trans (min_le_left _ _)).trans_lt atCenter.1,
+    fun q hq => (hm''.trans (min_le_left _ _)).trans_lt (price q hq).2⟩
+
+def WeakNativeSignedSamplingCover (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis «ι» ℝ V) (B : Set A) (C₀ : A → Shape) (D₀ : A → Jet) (τ : ∀ x, (C₀ x).ker) (sg : A → ℝ)
+    (weak : A → StrongDual ℝ N →L[ℝ] F)
+    (μ : B → ∀ d, Measure (NativeMarkSource 96 d)) (L : B → ∀ d, Set (NativeMarkSource 96 d)) : Prop :=
+    ∃ l : B → StrongDual ℝ Cov, ∃ s : ∀ x : B, NativeCubicCenter 96 j metric e (C₀ x) (D₀ x) (l x).ker (l x).ker (Fin 96),
+      (∀ x : B, (s x).stress = τ x ∧ (s x).sign = sg x ∧
+        nativeWeakRightRead j metric (weak x) (C₀ x) ((s x).chart (1,0)) ((s x).right 0) ≠ 0) ∧
+      ∃ centers : Finset B, ∃ c : (i : centers) → NativeMarkedCell 96 A (l i.val).ker V S N «ι»,
+      ∃ U : centers → Set B, ∃ ρ : ℝ, 0 < ρ ∧ (∀ z : B, ∃ i, z ∈ U i) ∧
+        ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
+        (c i).smoothOnGuard ∧ ∀ z ∈ U i, ∀ p : A, dist p (z:A) ≤ ρ → ∀ C : Shape, ‖C-C₀ z‖ ≤ ρ → ∀ «D» : Jet, ‖«D»-D₀ z‖ ≤ ρ →
+        ∀ σ : S, ‖σ-(τ z:S)‖ ≤ ρ → ∀ a : ℝ, |a-sg z| ≤ ρ →
+          (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,«D»)) ∧
+            ∀ scale : ℝ, 0 ≤ scale → scale ≤ ρ → ∀ t ∈ L i.val (c i).d,
+              ρ < (c i).sampledStress j (s i.val).chart (p,(C,«D»)) σ a scale t ∧
+              ∀ p' : A, dist p' (z:A)≤ρ →
+                ρ < ‖nativeSampledWeakRight (c i) j metric (fun _ => weak p') (s i.val).chart (p,(C,«D»)) scale t‖
+
+
+/-- First choose the native source retaining its original weak right, then take the finite uniform material subcover. -/
+theorem compact_weak_native_sampled_stress_cover
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (B : Set A) (hB : IsCompact B) (C₀ : A → Shape) (D₀ : A → Jet)
+    (hc : ContinuousOn C₀ B) (hd : ContinuousOn D₀ B)
+    (τ : ∀ x, (C₀ x).ker) (sg : A → ℝ) (ht : ContinuousOn (fun x => ((τ x : (C₀ x).ker) : S)) B) (hs : ContinuousOn sg B)
+    (weak : A → StrongDual ℝ N →L[ℝ] F) (hweak : ∀ x∈B,ContinuousAt weak x)
+    (elect : ∀ x∈B, ∃ l : StrongDual ℝ Cov,
+      ∃ s : NativeCubicCenter 96 j metric e (C₀ x) (D₀ x) l.ker l.ker (Fin 96),
+        s.stress=τ x ∧ s.sign=sg x ∧
+          nativeWeakRightRead j metric (weak x) (C₀ x) (s.chart (1,0)) (s.right 0) ≠ 0)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : B → ∀ d, Measure (NativeMarkSource 96 d)) (haar : ∀ x d, (μ x d).IsAddHaarMeasure)
+    (L : B → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
+    WeakNativeSignedSamplingCover j metric e B C₀ D₀ τ sg weak μ L := by
+  classical
+  letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
+  choose l s hτ hsg kept using fun x : B => elect x.val x.property
+  choose c hconst hguard hsmooth δ hδ hscale hwork using fun x : B =>
+    weak_native_sampled_stress_window (by decide) j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val weak (hweak _ x.property) (kept x) base hbase (μ x) (haar x) (L x) (hL x)
+  let T := Raw × (S × ℝ)
+  let nom := fun x : B => (((x:A),(C₀ x,D₀ x)),((τ x:S),sg x))
+  have hnom : Continuous nom := (continuous_subtype_val.prodMk
+    ((continuousOn_iff_continuous_restrict.mp hc).prodMk (continuousOn_iff_continuous_restrict.mp hd))).prodMk
+    ((continuousOn_iff_continuous_restrict.mp ht).prodMk (continuousOn_iff_continuous_restrict.mp hs))
+  let W := fun x : B => nom ⁻¹' Metric.ball (nom x) (δ x/2)
+  have hopen (x : B) : IsOpen (W x) := Metric.isOpen_ball.preimage hnom
+  have hx (x : B) : x ∈ W x := Metric.mem_ball_self (half_pos (hδ x))
+  obtain ⟨t,ht'⟩ := isCompact_univ.elim_finite_subcover W hopen
+    (show (univ : Set B) ⊆ ⋃ x, W x from fun x _ => mem_iUnion.mpr ⟨x,hx x⟩)
+  obtain ⟨ρ,hρ,hfloor⟩ := positive_floor_on_finset (fun x => δ x/2) (fun x => half_pos (hδ x)) t
+  refine ⟨l,s,(fun x => ⟨hτ x,hsg x,kept x⟩),t,(fun i => c i.val),(fun i => W i.val),ρ,hρ,?_,?_⟩
+  · intro z
+    obtain ⟨x,h⟩ := mem_iUnion.mp (ht' (mem_univ z))
+    obtain ⟨hxt,hw⟩ := mem_iUnion.mp h
+    exact ⟨⟨x,hxt⟩,hw⟩
+  · intro i
+    let x := i.val
+    have hsmall : ρ ≤ δ x/2 := hfloor x i.property
+    have hδx : ρ ≤ δ x := hsmall.trans (half_le_self (hδ x).le)
+    refine ⟨hopen _,hx _,hδx.trans (hscale x),hconst _,hguard _,hsmooth _,?_⟩
+    intro z hz p hp C hC «D» hD σ hσ a ha
+    let y : T := ((p,(C,«D»)),(σ,a))
+    have hdist : dist y (nom z) ≤ ρ := by
+      change max (max (dist p (z:A)) (max (dist C (C₀ z)) (dist «D» (D₀ z)))) (max (dist σ (τ z:S)) (dist a (sg z))) ≤ ρ
+      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) (by simpa only [dist_eq_norm] using hD)))
+        (max_le (by simpa only [dist_eq_norm] using hσ) (by simpa only [Real.dist_eq] using ha))
+    have hz' : dist (nom z) (nom x) < δ x/2 := Metric.mem_ball.mp hz
+    have hy : y ∈ Metric.ball (nom x) (δ x) := Metric.mem_ball.mpr
+      ((dist_triangle y (nom z) (nom x)).trans_lt (by linarith))
+    have hcenter : nom x = (((x:A),(C₀ x,D₀ x)),(((s x).stress:S),(s x).sign)) := by
+      simp only [nom,hτ,hsg]
+    obtain ⟨hphys,hfloor'⟩ := hwork x y (hcenter ▸ hy)
+    refine ⟨hphys,?_⟩
+    intro scale nonneg small t ht
+    obtain ⟨sign,weakFloor⟩ := hfloor' scale nonneg (small.trans hδx) t ht
+    refine ⟨hδx.trans_lt sign,?_⟩
+    intro p' near
+    have dzx : dist (z:A) (x:A) ≤ dist (nom z) (nom x) :=
+      (le_max_left _ _).trans (le_max_left _ _)
+    have small' : dist p' (x:A) ≤ δ x :=
+      (dist_triangle p' (z:A) (x:A)).trans (by linarith)
+    exact hδx.trans_lt (weakFloor p' small')
+
+theorem WeakNativeSignedSamplingCover.toSmooth
+    {j : S ≃ₗ[ℝ] SymmetricSquare V} {metric : S ≃L[ℝ] StrongDual ℝ S}
+    {e : Basis «ι» ℝ V} {B : Set A} {C₀ : A → Shape} {D₀ : A → Jet}
+    {τ : ∀ x,(C₀ x).ker} {sg : A → ℝ} {weak : A → StrongDual ℝ N →L[ℝ] F}
+    {μ : B → ∀ d,Measure (NativeMarkSource 96 d)} {L : B → ∀ d,Set (NativeMarkSource 96 d)}
+    (cover : WeakNativeSignedSamplingCover j metric e B C₀ D₀ τ sg weak μ L) :
+    SmoothNativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L := by
+  obtain ⟨l,s,centers,t,c,U,ρ,pos,spans,boxes⟩ := cover
+  refine ⟨l,s,fun x => ⟨(centers x).1,(centers x).2.1⟩,t,c,U,ρ,pos,spans,?_⟩
+  intro i
+  obtain ⟨opened,here,scale,constant,guard,smooth,paid⟩ := boxes i
+  refine ⟨opened,here,scale,constant,guard,smooth,?_⟩
+  intro z hz p hp C hC «D» hD σ hσ a ha
+  obtain ⟨works,sample⟩ := paid z hz p hp C hC «D» hD σ hσ a ha
+  exact ⟨works,fun b hb small t ht => (sample b hb small t ht).1⟩
+
+/-- A covector in a changed output frame reads the original weak coordinates
+after precomposition by that frame. This is continuous on all ambient
+operators, including perturbations of a nominated orthogonal action. -/
+def weakOutputOrbitRead (weak : StrongDual ℝ N →L[ℝ] F) :
+    (N →L[ℝ] N) →L[ℝ] (StrongDual ℝ N →L[ℝ] F) :=
+  ((ContinuousLinearMap.compL ℝ (StrongDual ℝ N) (StrongDual ℝ N) F) weak).comp
+    (ContinuousLinearMap.compL ℝ N N ℝ).flip
+
+@[simp] theorem weakOutputOrbitRead_apply (weak : StrongDual ℝ N →L[ℝ] F)
+    (O : N →L[ℝ] N) (l : StrongDual ℝ N) :
+    weakOutputOrbitRead weak O l = weak (l.comp O) := rfl
+
+theorem compact_weak_orthogonal_output_sampling
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ q : S,q≠0 → 0<metric q q) (e : Basis «ι» ℝ V)
+    (dim : finrank ℝ S=finrank ℝ N+finrank ℝ V) (B : Set A) (compact : IsCompact B)
+    (C : A → Shape) (D₁ : A → Jet) (hc : ContinuousOn C B) (hd : ContinuousOn D₁ B)
+    (τ : ∀ x,(C x).ker) (sg : A → ℝ)
+    (ht : ContinuousOn (fun x => (τ x:S)) B) (hs : ContinuousOn sg B)
+    (weak : StrongDual ℝ N →L[ℝ] F)
+    (elect : ∀ x∈B,∀ T : N ≃L[ℝ] N, ∃ l : StrongDual ℝ Cov,
+      ∃ s : NativeCubicCenter 96 j metric e (T.toContinuousLinearMap.comp (C x))
+        (outputChangedJet T.toContinuousLinearMap (D₁ x)) l.ker l.ker (Fin 96),
+        (s.stress:S)=(τ x:S) ∧ s.sign=sg x ∧
+          weak ((metricRowCoefficient metric (T.toContinuousLinearMap.comp (C x))
+            (mixedStressCovector j (s.chart (1,0)) (s.right 0))).comp T.toContinuousLinearMap)≠0)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : B → ∀ d,Measure (NativeMarkSource 96 d)) (haar : ∀ x d,(μ x d).IsAddHaarMeasure)
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (hL : ∀ x d,IsCompact (L x d)) :
+    WeakNativeSignedSamplingCover j metric e (B ×ˢ orthogonalOutputActions N)
+      (outputOrbitShape C) (outputOrbitJet D₁) (outputOrbitStress C τ) (fun z => sg z.1)
+      (fun z => weakOutputOrbitRead weak z.2)
+      (fun z => μ ⟨z.val.1,z.property.1⟩) (fun z => L ⟨z.val.1,z.property.1⟩) := by
+  let marks := B ×ˢ orthogonalOutputActions N
+  have proj : MapsTo (Prod.fst : A × (N →L[ℝ] N) → A) marks B := fun _ hz => hz.1
+  have hc' : ContinuousOn (outputOrbitShape C) marks :=
+    continuous_snd.continuousOn.clm_comp (hc.comp continuous_fst.continuousOn proj)
+  have hd' : ContinuousOn (outputOrbitJet D₁) marks := by
+    have post : Continuous (fun z : A × (N →L[ℝ] N) => (ContinuousLinearMap.compL ℝ S N N) z.2) :=
+      (ContinuousLinearMap.compL ℝ S N N).continuous.comp continuous_snd
+    exact post.continuousOn.clm_comp (hd.comp continuous_fst.continuousOn proj)
+  apply compact_weak_native_sampled_stress_cover j metric positive e dim marks
+    (compact.prod isCompact_orthogonalOutputActions) (outputOrbitShape C) (outputOrbitJet D₁)
+    hc' hd' (outputOrbitStress C τ) (fun z => sg z.1) (ht.comp continuous_fst.continuousOn proj)
+    (hs.comp continuous_fst.continuousOn proj) (fun z => weakOutputOrbitRead weak z.2)
+    (fun _ _ => ((weakOutputOrbitRead weak).continuous.comp continuous_snd).continuousAt) _ g
+    (fun z => base z.1) (hbase.comp contMDiff_fst) _ (fun z d => haar ⟨z.val.1,z.property.1⟩ d)
+    _ (fun z d => hL ⟨z.val.1,z.property.1⟩ d)
+  intro z hz
+  let U : N →ₗᵢ[ℝ] N := ⟨z.2.toLinearMap,hz.2⟩
+  let T := (LinearIsometryEquiv.ofSurjective U
+    ((LinearMap.injective_iff_surjective (f:=z.2.toLinearMap)).mp U.injective)).toContinuousLinearEquiv
+  have same : T.toContinuousLinearMap=z.2 := by
+    apply ContinuousLinearMap.ext
+    intro v
+    rfl
+  have picked := elect z.1 hz.1 T
+  rw [same] at picked
+  obtain ⟨l,s,stress,sign,seen⟩ := picked
+  exact ⟨l,s,Subtype.ext stress,sign,seen⟩
+
+end FirstWeakSources
+
+section FirstWeakReferenceTemplate
+
+open NativeStress GlobalEmbedding.Paper.SymmetricSquareNorms
+variable {n h m N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+variable {A S F : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Yout" => CriticalEmbedding.E h
+local notation "RawOut" => (CriticalEmbedding.E (m+1) × CriticalEmbedding.E N)
+variable {f : M → CriticalEmbedding.E N} {B : Set A} {mat : A → M}
+    {names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N-n))}
+
+namespace ReferenceOutputRoom.SamplingTemplate
+
+variable {i : ReferenceOutputRoom f B mat names}
+    {j : S ≃ₗ[ℝ] SymmetricSquare Model} {metric : S ≃L[ℝ] StrongDual ℝ S}
+    {e : Basis (Fin n) ℝ Model} {packet : A → S →L[ℝ] RawOut}
+    {angular : A → Model →L[ℝ] S →L[ℝ] RawOut}
+    {σ : A → S} {sg : A → ℝ} {μ : B → ∀ d,Measure (NativeMarkSource 96 d)}
+    {L : B → ∀ d,Set (NativeMarkSource 96 d)} {ρ : ℝ}
+    (T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ L ρ)
+
+/-- The coefficient is evaluated at the actual native mark of the frozen
+stem. Its output coordinates may independently be any other action in
+the same material box, in particular the late observed action. -/
+def WeakFloor (weak : StrongDual ℝ Yout →L[ℝ] F) : Prop :=
+  ∀ k : T.centers, ∀ z∈T.window k,
+    ∀ p : A × (Yout →L[ℝ] Yout), dist p (z:A×(Yout→L[ℝ]Yout))≤ρ →
+    ∀ C : S →L[ℝ] Yout, ‖C-outputOrbitShape (i.shape packet) z‖≤ρ →
+    ∀ D₁ : Model →L[ℝ] S →L[ℝ] Yout, ‖D₁-outputOrbitJet (i.jet angular) z‖≤ρ →
+    ∀ scale : ℝ,0≤scale → scale≤ρ →
+    ∀ t∈L ⟨k.val.val.1,i.subset k.val.property.1⟩ (T.cell k).d,
+    ∀ w : A × (Yout →L[ℝ] Yout), dist w (z:A×(Yout→L[ℝ]Yout))≤ρ →
+      ρ<‖nativeSampledWeakRight (T.cell k) j metric (fun _ => weakOutputOrbitRead weak w.2)
+        (T.source k.val).chart (p,(C,D₁)) scale t‖
+
+theorem weakFloor_smaller (weak : StrongDual ℝ Yout →L[ℝ] F) (floor : T.WeakFloor weak)
+    (r : ℝ) (positive : 0<r) (le : r≤ρ) :
+    (T.smaller r positive le).WeakFloor weak := by
+  intro k z hz p near C hc D₁ hd a ha small t ht w close
+  exact le.trans_lt (floor k z hz p (near.trans le) C (hc.trans le) D₁ (hd.trans le)
+    a ha (small.trans le) t ht w (close.trans le))
+
+theorem AnchoredFamily.weak_floor_at_observer {T : ReferenceOutputRoom.SamplingTemplate i j metric e
+    packet angular σ sg μ L ρ} (R : T.AnchoredFamily) (weak : StrongDual ℝ Yout →L[ℝ] F)
+    (floor : T.WeakFloor weak) (l : Fin R.count)
+    (z : i.core ×ˢ orthogonalOutputActions Yout) (hz : z∈R.window l)
+    (C : S →L[ℝ] Yout) (hc : ‖C-outputOrbitShape (i.shape packet) z‖≤ρ)
+    (D₁ : Model →L[ℝ] S →L[ℝ] Yout) (hd : ‖D₁-outputOrbitJet (i.jet angular) z‖≤ρ)
+    (a : ℝ) (ha : 0≤a) (small : a≤ρ)
+    (t : NativeMarkSource 96 (T.cell (R.index l)).d) (ht : t∈L (R.nomination l) (T.cell (R.index l)).d) :
+    ρ<‖nativeSampledWeakRight (T.cell (R.index l)) j metric
+      (fun _ => weakOutputOrbitRead weak z.val.2) (T.source (R.index l).val).chart
+      (R.raw l C D₁) a t‖ := by
+  have near : dist (R.stem l) z.val≤ρ :=
+    (R.stem_near l z hz).le.trans (by linarith [T.positive])
+  exact floor (R.index l) z (R.inside l hz) (R.stem l) near C hc D₁ hd a ha small t ht
+    z.val (by simpa only [dist_self] using T.positive.le)
+
+end ReferenceOutputRoom.SamplingTemplate
+
+/-- Buy a genuine native template on the entire output orbit of this
+reference room. Both the witness and its lower bound survive decreasing
+the common radius and freezing the material anchors. -/
+theorem ReferenceOutputRoom.weak_sampling_template (i : ReferenceOutputRoom f B mat names)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ q : S,q≠0 → 0<metric q q) (e : Basis (Fin n) ℝ Model)
+    (dim : finrank ℝ S=finrank ℝ Yout+finrank ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ) (hc : ContinuousOn packet B) (hd : ContinuousOn angular B)
+    (hσ : ContinuousOn σ B) (hs : ContinuousOn sg B)
+    (weak : StrongDual ℝ Yout →L[ℝ] F)
+    (elect : ∀ z∈B,∀ b : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] normalSpace (I:=IM) f (mat z),
+      let fr := completeObservationMap names (normalSpace (I:=IM) f (mat z)) b
+      let C := fr.comp (packet z)
+      let D₁ := ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z)
+      C (σ z)=0 ∧ ∀ O : Yout ≃L[ℝ] Yout,∃ l : StrongDual ℝ (StrongDual ℝ Model),
+      ∃ s : NativeCubicCenter 96 j metric e (O.toContinuousLinearMap.comp C)
+        (outputChangedJet O.toContinuousLinearMap D₁) l.ker l.ker (Fin 96),
+        (s.stress:S)=σ z ∧ s.sign=sg z ∧
+          weak ((metricRowCoefficient metric (O.toContinuousLinearMap.comp C)
+            (mixedStressCovector j (s.chart (1,0)) (s.right 0))).comp O.toContinuousLinearMap)≠0)
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+    (μ : B → ∀ d,Measure (NativeMarkSource 96 d)) (haar : ∀ z d,(μ z d).IsAddHaarMeasure)
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (supports : ∀ z d,IsCompact (L z d)) :
+    ∃ R>0, ∃ T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ L R,
+      T.WeakFloor weak := by
+  have atRoom (z : A) (hz : z∈i.core) :
+      i.shape packet z (σ z)=0 ∧ ∀ O : Yout ≃L[ℝ] Yout,∃ l : StrongDual ℝ (StrongDual ℝ Model),
+      ∃ s : NativeCubicCenter 96 j metric e (O.toContinuousLinearMap.comp (i.shape packet z))
+        (outputChangedJet O.toContinuousLinearMap (i.jet angular z)) l.ker l.ker (Fin 96),
+        (s.stress:S)=σ z ∧ s.sign=sg z ∧
+          weak ((metricRowCoefficient metric (O.toContinuousLinearMap.comp (i.shape packet z))
+            (mixedStressCovector j (s.chart (1,0)) (s.right 0))).comp O.toContinuousLinearMap)≠0 := by
+    have same := i.same z hz z (by simpa only [dist_self] using i.positive.le)
+    let test (fr : RawOut →L[ℝ] Yout) : Prop :=
+      let C := fr.comp (packet z)
+      let D₁ := ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z)
+      C (σ z)=0 ∧ ∀ O : Yout ≃L[ℝ] Yout,∃ l : StrongDual ℝ (StrongDual ℝ Model),
+        ∃ s : NativeCubicCenter 96 j metric e (O.toContinuousLinearMap.comp C)
+          (outputChangedJet O.toContinuousLinearMap D₁) l.ker l.ker (Fin 96),
+          (s.stress:S)=σ z ∧ s.sign=sg z ∧
+            weak ((metricRowCoefficient metric (O.toContinuousLinearMap.comp C)
+              (mixedStressCovector j (s.chart (1,0)) (s.right 0))).comp O.toContinuousLinearMap)≠0
+    have place (x : M) (eq : x=mat z) (b : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] normalSpace (I:=IM) f x) :
+        test (completeObservationMap names (normalSpace (I:=IM) f x) b) := by
+      subst x
+      exact elect z (i.subset hz) b
+    exact place (i.base z) same (i.frame (i.base z))
+  let null := fun z hz => (atRoom z hz).1
+  let τ := i.stress packet σ null
+  have shapeSmooth : ContinuousOn (i.shape packet) i.core :=
+    i.continuousCarrier.clm_comp (hc.mono i.subset)
+  have post : ContinuousOn (fun x => (ContinuousLinearMap.compL ℝ S RawOut Yout) (i.carrier x)) i.core :=
+    (ContinuousLinearMap.compL ℝ S RawOut Yout).continuous.comp_continuousOn i.continuousCarrier
+  have jetSmooth : ContinuousOn (i.jet angular) i.core := post.clm_comp (hd.mono i.subset)
+  have stressSmooth : ContinuousOn (fun z => (τ z:S)) i.core :=
+    (hσ.mono i.subset).congr (fun z hz => i.stress_eq packet σ null z hz)
+  have purchase := compact_weak_orthogonal_output_sampling j metric positive e dim i.core i.compact
+    (i.shape packet) (i.jet angular) shapeSmooth jetSmooth τ sg stressSmooth (hs.mono i.subset) weak
+    (fun z hz => by rw [show (τ z:S)=σ z from i.stress_eq packet σ null z hz]; exact (atRoom z hz).2)
+    g i.base i.smooth (fun z => μ ⟨z.val,i.subset z.property⟩)
+    (fun z d => haar ⟨z.val,i.subset z.property⟩ d) (fun z => L ⟨z.val,i.subset z.property⟩)
+    (fun z d => supports ⟨z.val,i.subset z.property⟩ d)
+  obtain ⟨l,s,spec,t,c,U,R,pos,span,boxes⟩ := purchase
+  let T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ L R :=
+    { null := null
+      covector := l
+      source := s
+      specified := fun z => ⟨(spec z).1,(spec z).2.1⟩
+      centers := t
+      cell := c
+      window := U
+      positive := pos
+      cover := span
+      paid k := by
+        obtain ⟨op,mem,scale,amount,guard,smooth,test⟩ := boxes k
+        refine ⟨op,mem,scale,amount,guard,smooth,?_⟩
+        intro z hz p hp C hC D₁ hD' q hq a ha
+        obtain ⟨works,margin⟩ := test z hz p hp C hC D₁ hD' q hq a ha
+        exact ⟨works,fun v hv small t ht => (margin v hv small t ht).1⟩ }
+  refine ⟨R,pos,T,?_⟩
+  intro k z hz p hp C hC D₁ hD' a ha small t ht w hw
+  obtain ⟨_,_,_,_,_,_,test⟩ := boxes k
+  have kept := (test z hz p hp C hC D₁ hD' (outputOrbitStress (i.shape packet) τ z)
+    (by simpa only [sub_self,norm_zero] using pos.le) (sg z.val.1)
+    (by simpa only [sub_self,abs_zero] using pos.le)).2
+  exact (kept a ha small t ht).2 w hw
+
+end FirstWeakReferenceTemplate
+
+#print axioms weak_native_sampled_stress_window
+#print axioms compact_weak_native_sampled_stress_cover
+#print axioms compact_weak_orthogonal_output_sampling
+#print axioms ReferenceOutputRoom.weak_sampling_template
+#print axioms ReferenceOutputRoom.SamplingTemplate.AnchoredFamily.weak_floor_at_observer
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

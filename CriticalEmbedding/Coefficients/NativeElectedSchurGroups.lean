@@ -53,25 +53,25 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -84,9 +84,9 @@ local notation "UnitModel" => IM.prod (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
@@ -94,11 +94,11 @@ private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → Eucli
 
 local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
 local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
 local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
@@ -108,13 +108,13 @@ local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 
 open CriticalEmbedding.SignedPencils
@@ -125,7 +125,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
 local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
@@ -142,7 +142,7 @@ private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
 
 
 local notation "Kmark" s:arg => sprayMark ord (μ s.1)
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 local notation "Dim" => (n-(pencilTestDim 96 n+1))
@@ -185,8 +185,8 @@ section Elected
 local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
 local notation "D₄" => (n-1-96*96)
 local notation "RawDim" => finrank ℝ Raw
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
-local notation "OriginalSigns" => originalMaterialSigns D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "OriginalSigns" => originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε
 
 /-- One finite material atlas and its countably many chart patches
 cover every original mark for this rotation. On every admitted patch
@@ -218,8 +218,8 @@ def OriginalRegularSignedGroupRotation (ord : lo≤hi) (radius : OldLine n → M
 theorem OriginalRegularSignedGroupRotation.to_signed (ord : lo≤hi)
     (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter)
-    (groups : OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q) :
-    OriginalSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
+    (groups : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q) :
+    OriginalSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
   obtain ⟨centers,U,μ,L,count,P,charts,cover,atMark⟩ := groups
   refine ⟨centers,U,μ,L,count,P,charts,cover,?_⟩
   intro j i x hx
@@ -229,15 +229,15 @@ theorem OriginalRegularSignedGroupRotation.to_signed (ord : lo≤hi)
 of conull events. Any actual selector may subsequently require this
 event on its own raw parameter, using the displayed neighborhood. -/
 theorem ae_original_regular_group_rotation_near (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
-    (B : M×ℝ → Arr) (atlas : NativeMovingKernelAtlas D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (B : M×ℝ → Arr) (atlas : NativeMovingKernelAtlas «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (large : physicalSchurThreshold≤n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) {κ κframe : ℝ} (hκ : 0<κ)
     (geom : Runtime κframe) (floor : C05 κ) (signs : OriginalSigns)
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
-    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η) :
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η) :
     ∃ V : Set Parameter,IsOpen V ∧ 0∈V ∧
-      ∀ᵐ q : Parameter,q∈V → OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
+      ∀ᵐ q : Parameter,q∈V → OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
   obtain ⟨a,ha,physical,centers,U,μ,chartSm,_,rep,charts⟩ := atlas
   choose L count P cover using charts
   letI (j : ↥centers) : Countable (L j) := count j
@@ -283,21 +283,21 @@ theorem ae_original_regular_group_rotation_near (ord : lo≤hi) (radius : OldLin
       exact ⟨y,hy,fun l => allOut (⟨j,i⟩,l)⟩
 
 theorem ae_original_signed_group_rotation_near (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
-    (B : M×ℝ → Arr) (atlas : NativeMovingKernelAtlas D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (B : M×ℝ → Arr) (atlas : NativeMovingKernelAtlas «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (large : physicalSchurThreshold≤n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) {κ κframe : ℝ} (hκ : 0<κ)
     (geom : Runtime κframe) (floor : C05 κ) (signs : OriginalSigns)
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
-    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η) :
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η) :
     ∃ V : Set Parameter,IsOpen V ∧ 0∈V ∧
-      ∀ᵐ q : Parameter,q∈V → OriginalSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
-  obtain ⟨V,op,zero,ae⟩ := ae_original_regular_group_rotation_near b D raw z m ρ sf θ d ds ε δ C code g
+      ∀ᵐ q : Parameter,q∈V → OriginalSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
+  obtain ⟨V,op,zero,ae⟩ := ae_original_regular_group_rotation_near b «D» raw z m ρ sf θ d ds ε δ C code g
     ord radius B atlas large imm hf hflag hsite hκ geom floor signs numeric sw K O η installed
   refine ⟨V,op,zero,?_⟩
   filter_upwards [ae] with q hq
   intro hV
-  exact OriginalRegularSignedGroupRotation.to_signed b D raw z m ρ sf θ d ds ε δ C code
+  exact OriginalRegularSignedGroupRotation.to_signed b «D» raw z m ρ sf θ d ds ε δ C code
     ord radius B imm q (hq hV)
 
 local notation "Rads" radius ord => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (y.1,(sprayPulse lo hi ord y.2).val))
@@ -308,7 +308,7 @@ local notation "At" B radius ord => referenceNormalSprayGlobalFamily (I := IM) f
 /-- The zero member of an already elected sphere spray recovers the
 rank and weak compression of its own base field at every closed mark. -/
 theorem original_spray_base_rank_onto (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B) :
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B) :
     (∀ y : M×Icc lo hi,allFourRankThree (B (y.1,y.2.val))) ∧
       ∀ k : PaidMark n M lo hi,Surjective (wk (B (k.1,k.2.2.val)) k) := by
   obtain ⟨normal,_,zero,_,a,ha,physical⟩ := spray
@@ -345,28 +345,28 @@ theorem elect_original_regular_groups_on_same_spray
     (slab : (univ:Set M) ×ˢ Icc lo hi ⊆ V) (smooth : ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V)
     (normal : ∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y)
     (rad : ∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) (posR : ∀ i (y : M×Icc lo hi),0<radius i (y.1,y.2.val))
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (large : physicalSchurThreshold≤n) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol)
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol)
     {κ κframe : ℝ} (hκ : 0<κ) (geom : Runtime κframe) (floor : C05 κ) (signs : OriginalSigns)
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
-    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η)
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η)
     (retain : Parameter → Prop)
     (pick : ∀ extra : Parameter → Prop,(∀ᵐ q : Parameter,extra q) → ∀ U : Set Parameter,IsOpen U →
       0∈U → ∃ q∈U,extra q ∧ retain q) (extra : Parameter → Prop) (ae : ∀ᵐ q : Parameter,extra q)
     (U : Set Parameter) (oU : IsOpen U) (zU : 0∈U) :
-    ∃ q∈U,extra q ∧ retain q ∧ OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
+    ∃ q∈U,extra q ∧ retain q ∧ OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
   have tail := (physicalSchurThreshold_spec large).1
-  obtain ⟨rank,onto⟩ := original_spray_base_rank_onto D raw z m ρ sf θ d ds ε δ C code ord radius B spray
-  have atlas := moving_atlas_of_elected_field D raw z m ρ sf θ d ds ε δ C code g ord (by omega) radius B V
+  obtain ⟨rank,onto⟩ := original_spray_base_rank_onto «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray
+  have atlas := moving_atlas_of_elected_field «D» raw z m ρ sf θ d ds ε δ C code g ord (by omega) radius B V
     slab smooth normal rank onto posR rad href imm hf hflag hsite hinner hsol geom.1.1 hκ floor
-  obtain ⟨N,hN,origin,high⟩ := ae_original_regular_group_rotation_near b D raw z m ρ sf θ d ds ε δ C code g
+  obtain ⟨N,hN,origin,high⟩ := ae_original_regular_group_rotation_near b «D» raw z m ρ sf θ d ds ε δ C code g
     ord radius B atlas large imm hf hflag hsite hκ geom floor signs numeric sw K O η installed
   let event := fun q : Parameter => extra q ∧ (q∈N →
-    OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q)
+    OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q)
   obtain ⟨q,hq,both,selected⟩ := pick event (ae.and high) (U∩N) (oU.inter hN) ⟨zU,origin⟩
   exact ⟨q,hq.1,both.1,selected,both.2 hq.2⟩
 
@@ -375,25 +375,191 @@ theorem elect_original_signed_groups_on_same_spray
     (slab : (univ:Set M) ×ˢ Icc lo hi ⊆ V) (smooth : ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V)
     (normal : ∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y)
     (rad : ∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) (posR : ∀ i (y : M×Icc lo hi),0<radius i (y.1,y.2.val))
-    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (large : physicalSchurThreshold≤n) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol)
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol)
     {κ κframe : ℝ} (hκ : 0<κ) (geom : Runtime κframe) (floor : C05 κ) (signs : OriginalSigns)
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
-    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η)
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η)
     (retain : Parameter → Prop)
     (pick : ∀ extra : Parameter → Prop,(∀ᵐ q : Parameter,extra q) → ∀ U : Set Parameter,IsOpen U →
       0∈U → ∃ q∈U,extra q ∧ retain q) (extra : Parameter → Prop) (ae : ∀ᵐ q : Parameter,extra q)
     (U : Set Parameter) (oU : IsOpen U) (zU : 0∈U) :
-    ∃ q∈U,extra q ∧ retain q ∧ OriginalSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
-  obtain ⟨q,hq,hx,keep,groups⟩ := elect_original_regular_groups_on_same_spray b D raw z m ρ sf θ d ds ε δ C code g
+    ∃ q∈U,extra q ∧ retain q ∧ OriginalSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
+  obtain ⟨q,hq,hx,keep,groups⟩ := elect_original_regular_groups_on_same_spray b «D» raw z m ρ sf θ d ds ε δ C code g
     ord radius B V slab smooth normal rad posR spray large href imm hf hflag hsite hinner hsol hκ geom floor
     signs numeric sw K O η installed retain pick extra ae U oU zU
-  exact ⟨q,hq,hx,keep,OriginalRegularSignedGroupRotation.to_signed b D raw z m ρ sf θ d ds ε δ C code
+  exact ⟨q,hq,hx,keep,OriginalRegularSignedGroupRotation.to_signed b «D» raw z m ρ sf θ d ds ε δ C code
     ord radius B imm q groups⟩
+
+
+private local instance electedGroupFormAdd {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
+/-- At the elected rotation, each original mark has a physical chart with
+the compressed complex rank bounds and a signed regular group for every
+nonzero compressed stress. -/
+def OriginalSignedComplexCharts (e : ℝ) (ord : lo ≤ hi) (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → Arr) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) : Prop :=
+  ∀ mark : Marks, ∃ (μ : ChartSpace → UnitMark) (v : ChartSpace) (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds e δ C code (f := f) ord radius B μ),
+    sprayMark ord (μ v)=mark ∧ ∃ hq : (q,v)∈P.rawSource,
+      let s := (v,(P.rawRead (q,v)).2)
+      let hs := P.within_support (materialRawDecode q,v) hq
+      let W := materialCubicHeld (P.cubicOperator b s)
+      let C₀ := P.cubicCompression b q s hs imm
+      let A := Submodule.span ℝ (range (P.cubicBeta s))
+      ∃ (c : «D».atlas.centers) (hx : (μ v).1.1 ∈ (extChartAt IM (c : M)).source),
+        «D».atlas.bump c (μ v).1.1=1 ∧
+        let basis := (materialCoframe b hx).map (P.cotangentReindex s hs).symm
+        let residual := cubicComplexResidual basis W C₀
+        finrank ℝ C₀.ker=n ∧
+        (∀ reg : RetainedBasicRegister,
+          let columns := (nativeBasicFirstMatrix «D» raw (μ v).1.1
+            (materialChartBasis b hx) reg).map (algebraMap ℝ ℂ)
+          let basic := Submodule.span ℂ (range columns.col)
+          ∀ Q ∈ residual, Q ≠ 0 →
+            97*n/100 ≤ Q.rank ∧ 9*finrank ℂ basic <
+              10*finrank ℂ ((Matrix.toBilin (Pi.basisFun ℂ (Fin n)) Q).restrict basic).range) ∧
+        (∀ a : Fin n → ℂ, a≠0 → finrank ℂ
+          (complexPencilRadical residual (Submodule.span ℂ ({a} : Set _))) ≤
+            n-1+13603*(Nat.sqrt n+1)) ∧
+        (∀ a : Fin 2 → Fin n → ℂ, LinearIndependent ℂ a → finrank ℂ
+          (complexPencilRadical residual (Submodule.span ℂ (range a))) ≤
+            13603*(Nat.sqrt n+1)) ∧
+        ∃ sur : Surjective C₀, ∀ τ : C₀.ker, τ≠0 → ∀ sign : ℝ, sign=1 ∨ sign= -1 →
+          ∃ (plane : Submodule ℝ Cov) (i : Fin (finrank ℝ Cov)), finrank ℝ plane=n/9 ∧
+          ∃ family : RegularSignedGroupFamily W C₀ sur τ sign plane A (originalMaterialPivot i)
+            (P.cubicBeta s) (P.cubicMask s) n, ∃ j : Fin (n/(17*96)),
+            let u := (family.mark j).u
+            (originalMaterialPivot i).read u=1 ∧ 0 < sign * kernelForm W C₀ τ u u ∧
+            finrank ℝ (rightAt W C₀ u)=96 ∧
+            Surjective (intrinsicTerminalSchur W (plane⊓(originalMaterialPivot i).read.ker) C₀ u) ∧
+            Surjective (intrinsicTerminalSchur W A C₀ u)
+
+/-- Read the complex and signed pencil data on an already elected physical
+rotation. The basis and full signed family come from that rotation's atlas. -/
+theorem OriginalRegularSignedGroupRotation.complex_charts_at_rotation
+    (ord : lo ≤ hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter)
+    (large : 17*96 ≤ n) {κ : ℝ} (geom : Runtime κ)
+    (directions : ∀ mark : Marks, NativeStress.OriginalComplexDirections «D» b mark.1
+      (NativeStress.nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark))
+    (groups : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code
+      ord radius B imm q) :
+    OriginalSignedComplexCharts b «D» raw z m ρ sf θ d ds δ C code ε ord radius B imm q := by
+  obtain ⟨centers,U,μ,L,count,chart,_,represented,groupAt⟩ := groups
+  intro mark
+  obtain ⟨j,v,_,l,hmark,src⟩ := represented mark
+  let P := chart j l
+  let k := sprayMark ord (μ j v)
+  refine ⟨μ j,v,P,hmark,src,?_⟩
+  intro s hs W C₀ A
+  have onto := P.compression_onto_on_rawSource b g imm geom q s src
+  have dim : finrank ℝ C₀.ker=n :=
+    (P.original_direction_geometry b g (by omega) imm geom q s src onto).2.2.1
+  obtain ⟨c,hx,hp,same,subspace,bounds⟩ := P.complex_direction_geometry b imm q s src (directions k)
+  obtain ⟨one,two⟩ := bounds _ subspace
+  have inOriginal := subspace.trans same.le
+  refine ⟨c,hx,hp,dim,?_,one,two,?_⟩
+  · intro reg cols basicSpace Q hQ nz
+    exact ((geom.2.2 k).2.2.2.1 c hx reg) Q (inOriginal hQ) nz
+  obtain ⟨sur,all⟩ := groupAt j l v src
+  refine ⟨sur,?_⟩
+  intro τ nz sign hsign
+  obtain ⟨plane,i,hplane,⟨family⟩⟩ := all τ nz sign hsign
+  have many : 0 < n/(17*96) := Nat.div_pos (by omega) (by decide)
+  let a : Fin (n/(17*96)) := ⟨0,many⟩
+  have normalized : (originalMaterialPivot i).read (family.mark a).u=1 :=
+    (family.mark a).onSheet.1.2
+  exact ⟨plane,i,hplane,family,a,normalized,(family.mark a).signed,family.at_mark a⟩
+
+/-- Choose the physical coupling and then the single rotation satisfying both
+the four-direction and high-Schur incidence tests. Every compression at every
+original mark has an actual selected direction on each signed sheet for every
+nonzero compressed stress. The full and basic complex ranks and the radical
+fees are read in this same compression chart. -/
+theorem elect_original_signed_regular_directions
+    (hn : max nativeComplexDirectionThreshold physicalSchurThreshold ≤ n)
+    (ord : lo ≤ hi) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (full : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code)
+    (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η)
+    (upper : ℝ) (hu : 0 < upper) :
+    100*(13603*(Nat.sqrt n+1)) < n ∧
+    ∃ e ∈ Ioo 0 upper, ∃ (κ : ℝ) (E : Endp e), 0 < κ ∧
+      NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code e κ ∧
+      ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds e) ∧
+      (∀ k : Marks,Surjective (originalIntegerHeld «D» raw z m ρ θ d ds δ C code e k)) ∧
+      ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
+        (∀ i (y : Slo),0 < radius i (y.1,y.2.val)) →
+        ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr), IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
+          ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
+          (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+          (∀ (y : Slo) k, 2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+            (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
+              (fun i => radius i (y.1,y.2.val))))) ∧
+          NativePhysicalSprayAt «D» raw z m ρ sf θ d ds e δ C code (f := f) ord radius B ∧
+          ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter, extra q) →
+            ∀ R : Set Parameter, IsOpen R → 0∈R → ∃ q∈R, extra q ∧
+              OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code e ord radius B imm q ∧
+              OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds e δ C code ord radius B imm q ∧
+              OriginalSignedComplexCharts b «D» raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
+  have hc04 : nativeComplexDirectionThreshold ≤ n := (le_max_left _ _).trans hn
+  have hSchur : physicalSchurThreshold ≤ n := (le_max_right _ _).trans hn
+  have tail := (physicalSchurThreshold_spec hSchur).1
+  have basic := NativeMainlineWindow.basic «D» raw z m ρ sf θ d ds b g lo hi δ C code full
+  have exactHeld := NativeBasicRankWindow.exact_held «D» raw z m ρ sf θ d ds b g lo hi δ C code basic
+  obtain ⟨t₀,κ₀,ht₀,hκ₀,optional⟩ :=
+    NativeExactHeldWindow.original_optional_floor «D» raw z sf ds b m ρ θ d g lo hi δ C code exactHeld
+  obtain ⟨t₁,_,ht₁,_,signed⟩ :=
+    original_material_signature_window b «D» raw z m ρ sf θ d ds δ C code g full
+  obtain ⟨_,_,pay⟩ := full
+  obtain ⟨_,_,t₂,_,ht₂,_,_,_,_,_,solve,works⟩ := pay
+  let limit := min upper (min t₀ (min t₁ t₂))
+  have hlim : 0 < limit := lt_min hu (lt_min ht₀ (lt_min ht₁ ht₂))
+  obtain ⟨slack,e,he,κ,E,hκ,geom,fields⟩ :=
+    elect_original_regular_cubic_sheets («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+      (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (b := b) (g := g) (seed := seed) hc04 ord href imm hf
+      hflag hsite hinner full numeric sw K O η installed limit hlim
+  have hcommon := he.2.le.trans (min_le_right upper (min t₀ (min t₁ t₂)))
+  have h₀ := hcommon.trans (min_le_left _ _)
+  have htail := hcommon.trans (min_le_right _ _)
+  have h₁ := htail.trans (min_le_left _ _)
+  have h₂ := htail.trans (min_le_right _ _)
+  have floor := optional e (by rw [abs_of_pos he.1]; exact h₀)
+  have solSmooth := (solve e (by rw [abs_of_pos he.1]; exact h₂)).1
+  have signs := (signed e ⟨he.1,h₁⟩).2
+  have paid := works e ⟨he.1,h₂⟩
+  have heldOnto (k : Marks) : Surjective (originalIntegerHeld «D» raw z m ρ θ d ds δ C code e k) :=
+    ((paid.1.1.1.2.2.2 k).1).1
+  refine ⟨slack,e,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,κ,E,hκ,geom,solSmooth,heldOnto,?_⟩
+  intro radius rad hr
+  obtain ⟨V,B,op,slab,sm,norm,compare,spray,draw⟩ := fields radius rad hr
+  refine ⟨V,B,op,slab,sm,norm,compare,spray,?_⟩
+  intro extra good R hR zero
+  let keep := fun q : Parameter => OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code e ord radius B imm q
+  have selector : ∀ test : Parameter → Prop, (∀ᵐ q : Parameter, test q) →
+      ∀ S : Set Parameter, IsOpen S → 0∈S → ∃ q∈S, test q ∧ keep q := by
+    intro test ht S hopen base
+    obtain ⟨q,hq,pass,rot,_⟩ := draw test ht S hopen base
+    exact ⟨q,hq,pass,rot⟩
+  obtain ⟨q,hq,pass,rotation,groups⟩ := elect_original_regular_groups_on_same_spray
+    b «D» raw z m ρ sf θ d ds e δ C code g ord radius B V slab sm norm rad hr spray hSchur
+    href imm hf hflag hsite hinner solSmooth hκ₀ geom floor signs numeric sw K O η installed
+    keep selector extra good R hR zero
+  refine ⟨q,hq,pass,rotation,groups,?_⟩
+  refine OriginalRegularSignedGroupRotation.complex_charts_at_rotation b «D» raw z m ρ sf θ d ds
+    e δ C code g ord radius B imm q (by omega) geom ?_ groups
+  intro k
+  exact NativeStress.original_complex_direction_bounds «D» b _ _
+    (NativeStress.native_original_products «D» raw hf z m ρ θ d ds δ C code e k) (paid.1.1.2 k)
 
 end Elected
 
