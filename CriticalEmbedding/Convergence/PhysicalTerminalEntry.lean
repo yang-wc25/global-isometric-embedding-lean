@@ -476,7 +476,9 @@ private theorem terminal_pair_jet_price {V : Type*} [NormedAddCommGroup V] [Norm
       (slope^2)⁻¹ * (fee+fee) := by
   have halfSelf : ContDiffAt ℝ k ((1/2 : ℝ) • self) z := hs.const_smul (1/2 : ℝ)
   have difference : ContDiffAt ℝ k ((1/2 : ℝ) • self - debit) z := halfSelf.sub hb
-  rw [iteratedFDeriv_const_smul_apply (hc.add difference),iteratedFDeriv_add_apply hc difference]
+  have full : ContDiffAt ℝ k (cross + ((1/2 : ℝ) • self - debit)) z := hc.add difference
+  rw [iteratedFDeriv_const_smul_apply (a := (slope^2)⁻¹) full,
+    iteratedFDeriv_add_apply hc difference]
   have bound := ContinuousMultilinearMap.opNorm_smul_le (slope^2)⁻¹
     (iteratedFDeriv ℝ k cross z + iteratedFDeriv ℝ k ((1/2 : ℝ) • self - debit) z)
   rw [Real.norm_eq_abs,abs_of_nonneg (inv_nonneg.mpr (sq_nonneg slope))] at bound
@@ -606,3 +608,4 @@ theorem exists_physicalTerminalEntry (A : BufferedScalarAtlas ι n M) (blocks : 
 end Entrance
 end CriticalEmbedding.Convergence
 end
+

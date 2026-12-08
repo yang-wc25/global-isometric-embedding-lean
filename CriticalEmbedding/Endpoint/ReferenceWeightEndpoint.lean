@@ -123,7 +123,7 @@ theorem EndpointReferenceTable.at_amplitude {A : BufferedScalarAtlas ι n M} {B 
       (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
         (Real.rpow_le_rpow p.positive.le ampLe (B.block 0).ε_pos.le)
     have coeff := pow_le_pow_left₀ (mul_nonneg p.width_pos.le (Real.rpow_nonneg p.positive.le _)) fromFirst (j - 1)
-    simpa only [installedReferenceRowPrice, if_neg small, if_pos rfl] using
+    simpa only [installedReferenceRowPrice, if_neg small, if_pos rfl, ite_true] using
       (mul_le_mul_of_nonneg_right coeff (norm_nonneg _)).trans (original.firstHigh i j large grade z hz)
   | succ r =>
     simpa only [installedReferenceRowPrice, if_neg small, if_neg (Nat.succ_ne_zero r)] using
@@ -215,7 +215,13 @@ def ReferenceWeightPreparation (g auxiliary : MetricData) (A : BufferedScalarAtl
     (T : QuarticInstallationPath A g raw (B.block 0).grade (installedQuarticAmplitude A B initial ρ hρ)
       allowance) : Prop :=
   let h := installedQuarticAmplitude A B initial ρ hρ
-  let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+  let seed : 0 < h ∧ h < 1 ∧ h ≤ finiteExitCap A B initial ρ hρ 0 := by
+    have caps := fun r ↦ (finiteExitCap_spec A B (fun _ ↦ 0) ⟨1, zero_lt_one⟩
+      le_rfl initial positive ρ hρ r).1
+    have original := physicalInitialAmplitude_spec A B.block
+      (finiteExitCap A B initial ρ hρ) ρ hρ caps
+    exact ⟨original.1, original.2.1.trans_lt (by norm_num),
+      original.2.2.trans (min_le_left _ _)⟩
   ∃ analytic : ℕ → ℝ, (∀ r, 0 < analytic r) ∧ analytic 0 = initial 0 ∧ (∀ r, analytic r ≤ initial r) ∧
     installedQuarticAmplitude A B analytic ρ hρ = h ∧ EndpointReferenceTable A B T.c T.s (T.F T.m) analytic ρ hρ ∧
     (∃ C : ℝ, 0 ≤ C ∧ InstalledReferenceRows A B.block T.c T.s (T.F T.m) h (fun _ _ ↦ C) (fun _ _ ↦ C)) ∧
@@ -289,7 +295,7 @@ theorem exists_reference_weight_endpoint (g auxiliary : MetricData) (A : Buffere
     have same : installedPosition (T.F T.m) (fun _ ↦ 0) ((T.s : ℝ) * T.μ) = T.F T.m := by
       funext x
       simp [installedPosition]
-    simpa only [same, Function.comp_apply] using installedHeight
+    simpa only [same, Function.comp_def] using installedHeight
   exact use ρ hρ within analytic β pos hβ₀ hβ (T.F T.m) smooth T.c T.s T.scale_le_one T.μ T.μ_pos
     T.μ_le_one h seed.1 seed.2.1 entrance.1 paid (table.reachable_components original solve) terminal
 
@@ -371,7 +377,10 @@ theorem ReferenceWeightPreparation.realizes {g auxiliary : MetricData} {A : Buff
     T.μ T.μ_pos.le analytic β pos ρ hρ h seed.1 seed.2.1 H x
   refine ⟨?_, ?_, ?_⟩
   · exact sameTerms ▸ summable
-  · exact sameSum ▸ limit
-  · exact sameSum ▸ bound
+  · rw [sameSum] at limit
+    exact limit
+  · rw [sameSum] at bound
+    exact bound
 
 end CriticalEmbedding.Endpoint
+

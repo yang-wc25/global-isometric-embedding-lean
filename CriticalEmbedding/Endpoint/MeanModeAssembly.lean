@@ -125,7 +125,9 @@ theorem exists_position_price {K : Set X} (compact : IsCompact K) (inside : K �
   refine ⟨A, hP.trans hA, ?_⟩
   intro z hz
   have value : ‖D.position z‖ ≤ P := by
-    simpa only [Nat.zero_add, norm_iteratedFDeriv_zero] using paid () 0 (Nat.zero_le _) z hz
+    have atZero := paid () 0 (Nat.zero_le _) z hz
+    change ‖iteratedFDeriv ℝ 0 D.position z‖ ≤ P at atZero
+    simpa only [norm_iteratedFDeriv_zero] using atZero
   refine ⟨value.trans hA, ?_⟩
   intro j hj
   rw [norm_iteratedFDeriv_fderiv]
@@ -145,16 +147,19 @@ theorem exists_placed [T2Space M] (chart : e ∈ IsManifold.maximalAtlas IM ∞ 
     by_cases inside : z ∈ D.domain
     · exact (indicator_of_mem inside D.position).trans (D.position_zero inside h)
     · exact indicator_of_notMem inside _
-  have germ {z : X} (h : z ∈ D.domain) : f =ᶠ[𝓝 z] D.position :=
-    (D.openDomain.mem_nhds h).mono (fun _ hy ↦ indicator_of_mem hy _)
+  have germ {z : X} (h : z ∈ D.domain) : f =ᶠ[𝓝 z] D.position := by
+    filter_upwards [D.openDomain.mem_nhds h] with y hy
+    exact indicator_of_mem hy _
   have regular : ContDiff ℝ ∞ f := by
     apply contDiff_iff_contDiffAt.mpr
     intro z
     by_cases h : z ∈ D.domain
     · exact (D.smooth_position.contDiffAt (D.openDomain.mem_nhds h)).congr_of_eventuallyEq (germ h)
     · have off : z ∉ D.support := fun hz ↦ h (D.buffered hz)
-      exact (contDiffAt_const (c := (0 : Y))).congr_of_eventuallyEq
-        ((D.compact.isClosed.compl_mem_nhds off).mono (fun _ hx ↦ outside hx))
+      have zeroGerm : f =ᶠ[𝓝 z] (fun _ ↦ (0 : Y)) := by
+        filter_upwards [D.compact.isClosed.compl_mem_nhds off] with y hy
+        exact outside hy
+      exact (contDiffAt_const (c := (0 : Y))).congr_of_eventuallyEq zeroGerm
   have supp : tsupport f ⊆ D.support := closure_minimal (fun _ hy ↦ by
     by_contra off
     exact hy (outside off)) D.compact.isClosed
@@ -183,8 +188,9 @@ theorem strain {P : QuarticMeanField n M} (chart : e ∈ IsManifold.maximalAtlas
   let II := (LinearMap.range (fderiv ℝ Fc z).toLinearMap)ᗮ.starProjection B2
   have FcSmooth : ContDiffOn ℝ ∞ Fc e.target :=
     (smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas chart)).contDiffOn
-  have normal : ∀ᶠ y in 𝓝 z, D.position y ∈ (LinearMap.range (fderiv ℝ Fc y).toLinearMap)ᗮ :=
-    (D.openDomain.mem_nhds hz).mono (fun y hy ↦ D.normal y hy _)
+  have normal : ∀ᶠ y in 𝓝 z, D.position y ∈ (LinearMap.range (fderiv ℝ Fc y).toLinearMap)ᗮ := by
+    filter_upwards [D.openDomain.mem_nhds hz] with y hy
+    exact D.normal y hy _
   have cross := metricCrossTerm_chart_eqOn e chart F P.field smooth P.smooth u v (D.inside hz)
   have swap : inner ℝ B2 (D.position z) = inner ℝ II (D.position z) := by
     have repr := Submodule.starProjection_inner_eq_zero B2 (D.position z) normal.self_of_nhds
@@ -192,6 +198,9 @@ theorem strain {P : QuarticMeanField n M} (chart : e ∈ IsManifold.maximalAtlas
   have exactNormal := Installation.NormalStrain.mixed_terms_hessian Fc D.position z u v
     ((FcSmooth.contDiffAt (e.open_target.mem_nhds (D.inside hz))).of_le (by simp))
     ((D.smooth_position.contDiffAt (D.openDomain.mem_nhds hz)).differentiableAt (by simp)) normal
+  change chartBilinCoefficient e (metricCrossTerm (I := IM) F P.field) u v z =
+    inner ℝ (fderiv ℝ Fc z u) (fderiv ℝ (P.field ∘ (e.symm : X → M)) z v) +
+      inner ℝ (fderiv ℝ (P.field ∘ (e.symm : X → M)) z u) (fderiv ℝ Fc z v) at cross
   rw [placed.fderiv_eq] at cross
   have shape : D.row z q = σ⁻¹ • (D.frame z).adjoint II := D.shape z hz u v
   have pair : inner ℝ II (D.position z) = σ * D.coefficient z (D.row z q) := by
@@ -459,3 +468,4 @@ theorem quarticComponentSolve_of_normal_mean_and_integer_modes {ι α : Type*} {
 
 end CriticalEmbedding.Endpoint
 end
+

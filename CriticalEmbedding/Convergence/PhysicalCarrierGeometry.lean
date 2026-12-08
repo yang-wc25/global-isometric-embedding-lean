@@ -373,8 +373,14 @@ theorem exists_carrier_transported_row_price (N : ℕ) (B a Hf Hu : ℝ) (ha : 0
   obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : d ≠ 0)
   have actual (i : Fin q) : row i =
       NewBatch09.normalizedNormalShapeRow μ (f+μ • u) (ShapeResponse.transportedColumn f u μ (ν i)) := by
-    unfold ShapeResponse.transportedColumn
-    rw [update] <;> rfl
+    calc
+      row i = NewBatch09.normalizedNormalShapeRow μ (f+μ • u)
+          (fun y ↦ carrierTransportedFrame f (f+μ • u) frame y
+            (strength y (EuclideanSpace.single i (1 : ℝ)))) :=
+        congrArg (fun G : X → Y ↦ NewBatch09.normalizedNormalShapeRow μ G
+          (fun y ↦ carrierTransportedFrame f G frame y
+            (strength y (EuclideanSpace.single i (1 : ℝ))))) update.symm
+      _ = _ := rfl
   have item (i : Fin q) : ell^(k+1)*‖iteratedFDeriv ℝ (k+1) (row i) x‖ ≤ cost k i*Δ := by
     rw [actual i]
     have applied := transport k (V i) (Rold i) b μ hb hb1 hμ hμ1 Ω hΩ f u (ν i)
@@ -488,13 +494,13 @@ theorem exists_carrier_transported_frame_price (N : ℕ) (B a Hf Hu : ℝ) (ha :
     have value := congrFun (ShapeResponse.transportedColumn_eq f u hμ.ne' ν) x
     change ShapeResponse.transportedColumn f u μ ν x = ν x + μ • NormalColumns.actualColumnResponse f u μ ν x at value
     rw [column] at value
-    unfold ShapeResponse.transportedColumn at value
-    rw [update] at value
-    exact value
+    have actual : updated x v = ShapeResponse.transportedColumn f u μ ν x :=
+      congrArg (fun G : X → Y ↦ carrierTransportedFrame f G frame x v) update.symm
+    exact actual.trans value
   have total : JetBudget N ell Ω Ω (frame+μ • response) (F₀+2^N*K*F₀) := by
     apply (JetBudget.add hΩ Subset.rfl bframe (JetBudget.const_smul hΩ Subset.rfl μ bresponse)).le
     rw [abs_of_pos hμ]
-    exact add_le_add_left (mul_le_of_le_one_left bresponse.2.1 hμ1) F₀
+    exact add_le_add (le_refl F₀) (mul_le_of_le_one_left bresponse.2.1 hμ1)
   refine ⟨(hframe.add (smoothResponse.const_smul μ)).congr same,hstrength,?_⟩
   intro j hj x hx
   rw [((same.eventuallyEq_of_mem (hΩ.mem_nhds hx)).iteratedFDeriv ℝ j).eq_of_nhds]
@@ -503,3 +509,4 @@ theorem exists_carrier_transported_frame_price (N : ℕ) (B a Hf Hu : ℝ) (ha :
 
 end CriticalEmbedding.Convergence
 end
+

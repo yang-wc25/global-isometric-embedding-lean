@@ -60,10 +60,10 @@ theorem integerReturnGrade_source_orders (m L : ℕ) :
 /-- All coefficients below are the precomputed factors of the actual
 integer-solver constants. Only its incoming forcing size u varies. -/
 def integerReturnRawValue (μ w Δ fast CT Cnor u : ℝ) : ℝ :=
-  fast * (|μ|*w*(CT*u)+Cnor*u)/Δ
+  fast * (|μ| * w*(CT*u)+Cnor*u)/Δ
 
 def integerReturnRawVelocity (μ w Δ fast CT Cnor u : ℝ) : ℝ :=
-  fast * (|μ|*w*(CT*u)+Cnor*u)/(w*Δ)
+  fast * (|μ| * w*(CT*u)+Cnor*u)/(w*Δ)
 
 def integerReturnRawError (w ell Δ modulated Ct u : ℝ) : ℝ :=
   modulated*w*(Ct*u)/(ell*Δ)
@@ -79,8 +79,8 @@ theorem integerReturn_raw_factorization
     let Ct := transport*u
     let U := powN*gram*inverse
     let V := powN*frame*(powN*strength*inverse)
-    fast*(|μ|*w*CT+Cnor)/Δ = integerReturnRawValue μ w Δ fast U V u ∧
-    fast*(|μ|*w*CT+Cnor)/(w*Δ) = integerReturnRawVelocity μ w Δ fast U V u ∧
+    fast*(|μ| * w*CT+Cnor)/Δ = integerReturnRawValue μ w Δ fast U V u ∧
+    fast*(|μ| * w*CT+Cnor)/(w*Δ) = integerReturnRawVelocity μ w Δ fast U V u ∧
     modulated*w*Ct/(ell*Δ) = integerReturnRawError w ell Δ modulated transport u := by
   dsimp only [integerReturnRawValue,integerReturnRawVelocity,integerReturnRawError]
   constructor
@@ -106,12 +106,12 @@ theorem integerReturn_raw_velocity_bound {μ w v Δ fast CT Cnor u c : ℝ}
     (hc : 0 ≤ c) (reserve : v^(1/2 : ℝ) ≤ c*Δ)
     (hfast : 0 ≤ fast) (hCT : 0 ≤ CT) (hCnor : 0 ≤ Cnor) (hu : 0 ≤ u) :
     integerReturnRawVelocity μ w Δ fast CT Cnor u ≤
-      (fast*(|μ|*CT+Cnor)*c) * v^(-3/2 : ℝ) * u := by
+      (fast*(|μ| * CT+Cnor)*c) * v^(-3/2 : ℝ) * u := by
   have hw := hv.trans_le hvw
-  have num : fast*(|μ|*w*(CT*u)+Cnor*u) ≤ fast*(|μ|*CT+Cnor)*u := by
-    have unit : |μ|*w ≤ |μ| := by simpa using mul_le_mul_of_nonneg_left hw1 (abs_nonneg μ)
+  have num : fast*(|μ| * w*(CT*u)+Cnor*u) ≤ fast*(|μ| * CT+Cnor)*u := by
+    have unit : |μ| * w ≤ |μ| := by simpa using mul_le_mul_of_nonneg_left hw1 (abs_nonneg μ)
     calc
-      _ ≤ fast*(|μ|*(CT*u)+Cnor*u) := mul_le_mul_of_nonneg_left
+      _ ≤ fast*(|μ| * (CT*u)+Cnor*u) := mul_le_mul_of_nonneg_left
         (add_le_add_right (mul_le_mul_of_nonneg_right unit (mul_nonneg hCT hu)) _) hfast
       _ = _ := by ring
   have inv : 1/(w*Δ) ≤ c*v^(-3/2 : ℝ) := by
@@ -122,8 +122,8 @@ theorem integerReturn_raw_velocity_bound {μ w v Δ fast CT Cnor u c : ℝ}
     exact (div_le_div_iff₀ (mul_pos hw hΔ) (Real.rpow_pos_of_pos hv _)).2 (by simpa using land)
   unfold integerReturnRawVelocity
   calc
-    _ = (fast*(|μ|*w*(CT*u)+Cnor*u)) * (1/(w*Δ)) := by ring
-    _ ≤ (fast*(|μ|*CT+Cnor)*u) * (c*v^(-3/2 : ℝ)) :=
+    _ = (fast*(|μ| * w*(CT*u)+Cnor*u)) * (1/(w*Δ)) := by ring
+    _ ≤ (fast*(|μ| * CT+Cnor)*u) * (c*v^(-3/2 : ℝ)) :=
       mul_le_mul num inv (by positivity) (by positivity)
     _ = _ := by ring
 
@@ -136,7 +136,7 @@ theorem integerReturn_slow_gain {h p d g c Δ : ℝ} (hh : 0 < h) (h1 : h ≤ 1)
   have gain := Real.rpow_le_rpow_of_exponent_ge hh h1 gap
   have hdiv : h^(p/2)/Δ ≤ c*h^(p/2-d) := by
     rw [Real.rpow_sub hh]
-    apply (le_div_iff₀ hΔ).2
+    apply (div_le_iff₀ hΔ).2
     calc
       _ = (h^(p/2)/h^d)*h^d := by field_simp [ne_of_gt (Real.rpow_pos_of_pos hh d)]
       _ ≤ (h^(p/2)/h^d)*(c*Δ) := mul_le_mul_of_nonneg_left reserve (by positivity)
@@ -180,7 +180,7 @@ private theorem integerReturn_metric_sum {J : Type*} (I : Finset J) (G : M → Y
   intro γ
   have add (U V : M → Y) (hu : ContMDiff IM IY ∞ U) (hv : ContMDiff IM IY ∞ V) :
       deriv (γ (U+V)) 0 = deriv (γ U) 0 + deriv (γ V) 0 := by
-    dsimp only [γ,quarticPacketComponent,chartBilinCoefficient]
+    dsimp only [γ,quarticPacketComponent,chartBilinCoefficient,materialTensorComponent]
     rw [deriv_actual_metric_path G (U+V) hG (hu.add hv),deriv_actual_metric_path G U hG hu,
       deriv_actual_metric_path G V hG hv]
     let x := e.symm z
@@ -251,7 +251,10 @@ def combinedIntegerReturnSource {L m : ℕ} (G : M → Y) (hG : ContMDiff IM IY 
   have smoothSum (I : Finset (Fin (L+1))) (U : Fin (L+1) → M → Y) (hU : ∀ j, ContMDiff IM IY ∞ (U j)) :
       ContMDiff IM IY ∞ (∑ j ∈ I, U j) := by
     induction I using Finset.induction_on with
-    | empty => simpa only [Finset.sum_empty] using (contMDiff_const : ContMDiff IM IY ∞ (fun _ : M ↦ (0 : Y)))
+    | empty =>
+      simp only [Finset.sum_empty]
+      change ContMDiff IM IY ∞ (fun _ : M ↦ (0 : Y))
+      exact contMDiff_const
     | @insert j S hj ih => simpa only [Finset.sum_insert hj] using (hU j).add ih
   have hR : ContMDiff IM IY ∞ WR := smoothSum Finset.univ _ (fun j ↦ (packets j).mode.realSmooth)
   let last := Fin.last L
@@ -265,7 +268,8 @@ def combinedIntegerReturnSource {L m : ℕ} (G : M → Y) (hG : ContMDiff IM IY 
     (fun j ↦ (packets j).imagSmooth) e y a b).2
   change deriv (γ WR) 0 = ∑ j, deriv (γ (packets j).mode.realField) 0 at r
   change deriv (γ WI) 0 = ∑ j, deriv (γ (packets j).mode.imagField) 0 at im
-  change (carrier y)⁻¹ * ((deriv (γ WR) 0 : ℂ) + Complex.I * (deriv (γ WI) 0 : ℂ)) =
+  change (carrier y)⁻¹ * (Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ)) +
+      Complex.I * Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ))) =
     (μ : ℂ) * (principal 0 a b y + (w : ℂ)*integerPacketLC G e (CR last) (CI last) a b y)
   rw [r,im]
   push_cast
@@ -363,7 +367,7 @@ theorem integerFeedback_slow_row {Ω : Set X} (openΩ : IsOpen Ω) {z : X} (hz :
     ell^p * ‖iteratedFDeriv ℝ p next z‖ ≤ Ct*(w/(ell*Δ))*u := by
   have same := Filter.eventuallyEq_of_mem (openΩ.mem_nhds hz) eq
   have regular : ContDiffAt ℝ p slow z := (smooth.contDiffAt (openΩ.mem_nhds hz)).of_le (by simp)
-  rw [(same.iteratedFDeriv ℝ p).eq_of_nhds,iteratedFDeriv_const_smul_apply regular,norm_smul,
+  rw [(same.iteratedFDeriv ℝ p).eq_of_nhds,iteratedFDeriv_const_smul_apply' (a := -w) regular,norm_smul,
     Real.norm_eq_abs,abs_neg,abs_of_nonneg hw]
   calc
     _ = w * (ell^p * ‖iteratedFDeriv ℝ p slow z‖) := by ring
@@ -398,7 +402,7 @@ theorem integerReturn_finite_price {L : ℕ} (u : ℕ → ℝ)
     (slow : w/(ell*Δ) ≤ cG*h^g) (small : Ct*(cG*h^g) ≤ 1)
     (hu : ∀ j, 0 ≤ u j) (step : ∀ j < L, u (j+1) ≤ (Ct*(w/(ell*Δ)))*u j) :
     (∑ j ∈ Finset.range (L+1), integerReturnRawVelocity μ w Δ fast CT Cnor (u j)) ≤
-      ((L+1 : ℕ) : ℝ) * (fast*(|μ|*CT+Cnor)*cD) * v^(-3/2 : ℝ) * u 0 ∧
+      ((L+1 : ℕ) : ℝ) * (fast*(|μ| * CT+Cnor)*cD) * v^(-3/2 : ℝ) * u 0 ∧
     integerReturnRawError w ell Δ modulated Ct (u L) ≤
       (modulated*(Ct*cG)^(L+1)) * h^(g*((L+1 : ℕ) : ℝ)) * u 0 := by
   let gain := Ct*(w/(ell*Δ))
@@ -408,7 +412,7 @@ theorem integerReturn_finite_price {L : ℕ} (u : ℕ → ℝ)
   have charge := integerReturn_recursive_charge u nonneg step
   constructor
   · calc
-      _ ≤ ∑ _j ∈ Finset.range (L+1), (fast*(|μ|*CT+Cnor)*cD)*v^(-3/2 : ℝ)*u 0 := by
+      _ ≤ ∑ _j ∈ Finset.range (L+1), (fast*(|μ| * CT+Cnor)*cD)*v^(-3/2 : ℝ)*u 0 := by
         apply Finset.sum_le_sum
         intro j hj
         have uj := (charge j (Nat.le_of_lt_succ (Finset.mem_range.mp hj))).trans
@@ -492,7 +496,7 @@ theorem integerReturn_component_fees {J : Type*} (I : Finset J) (L m k : ℕ)
       (integerReturnRawVelocity μ (w j) (Δ j) fast CT Cnor (u j l))
     let tail := fun j ↦ integerModeWidthCost (w j) v (grade j L) *
       integerReturnRawError (w j) (ell j) (Δ j) modulated Ct (u j L)
-    let K := pos * ((L+1 : ℕ) : ℝ) * (fast*(|μ|*CT+Cnor)*cD)
+    let K := pos * ((L+1 : ℕ) : ℝ) * (fast*(|μ| * CT+Cnor)*cD)
     let E₀ := tensorCost * (modulated*(Ct*cG)^(L+1))
     (∑ j ∈ I, pos * ∑ l ∈ Finset.range (L+1), movement j l) ≤
       K * v^(-3/2 : ℝ) * (∑ j ∈ I, u j 0) ∧
@@ -566,7 +570,7 @@ theorem integerReturn_quartic_purchase {h A g B K E₀ S velocity error loss : �
       have rr : (r : ℝ) ≤ 2 := by exact_mod_cast hr
       have ar : A*(r : ℝ) ≤ (1/100 : ℝ)*2 := mul_le_mul smallA rr (Nat.cast_nonneg _) (by norm_num)
       rw [hi]
-      nlinarith [Nat.cast_nonneg (R := ℝ) r]
+      nlinarith [Nat.cast_nonneg (α := ℝ) r]
     change _ ≤ (E₀*B)*h^(2+1/8 : ℝ)
     calc
       _ = (E₀*B) * h^(((i : ℝ)+1)/2+g*((L+1 : ℕ) : ℝ)-loss+A*(-3*(r : ℝ)/2)) := by
@@ -589,7 +593,7 @@ theorem exists_integerReturn_depth {g₀ : ℝ} (positive : 0 < g₀) :
   have reserve : 4 < (L : ℝ)*g₀ := (div_lt_iff₀ positive).mp hL
   refine ⟨L,by push_cast; linarith,?_⟩
   intro g hg
-  have step := mul_le_mul_of_nonneg_right hg (Nat.cast_nonneg (R := ℝ) (L+1))
+  have step := mul_le_mul_of_nonneg_right hg (Nat.cast_nonneg (α := ℝ) (L+1))
   push_cast at step ⊢
   nlinarith
 
@@ -598,9 +602,10 @@ threshold once for this grade. -/
 theorem integerReturn_gain_near_zero (C : ℝ) {g : ℝ} (positive : 0 < g) :
     ∀ᶠ h : ℝ in 𝓝 0, C*h^g ≤ 1 := by
   have conv : Tendsto (fun h : ℝ ↦ C*h^g) (𝓝 0) (𝓝 0) := by
-    simpa only [mul_zero] using
+    simpa only [mul_zero,id_eq] using
       ((tendsto_id (x := 𝓝 (0 : ℝ))).rpow_const_nhds_zero positive).const_mul C
   exact (conv.eventually_lt_const (zero_lt_one : (0 : ℝ) < 1)).mono (fun _ h ↦ h.le)
 
 end CriticalEmbedding.Convergence
 end
+
