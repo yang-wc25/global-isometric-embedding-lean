@@ -290,6 +290,11 @@ private theorem h1_step_target (g G : Draft.Metric n M)
       (∀ x v, |H x v v - G.inner x v v| ≤ ρ * G.inner x v v) ∧
       ∀ x v, (3*d/4) * H x v v =
         g.inner x v v - inducedMetric (I := HOneI n) P x v v - d/4 * G.inner x v v := by
+  letI dualMod : (x : M) → Module ℝ (TangentSpace (HOneI n) x →L[ℝ] ℝ) :=
+    fun _ ↦ ContinuousLinearMap.module
+  letI bilMod : (x : M) → Module ℝ
+      (TangentSpace (HOneI n) x →L[ℝ] TangentSpace (HOneI n) x →L[ℝ] ℝ) :=
+    fun _ ↦ ContinuousLinearMap.module
   obtain ⟨T, hT, hval⟩ := exists_smooth_height_gram P hP
   let k : ℝ := 3*d/4
   have hk : 0 < k := by dsimp [k]; positivity

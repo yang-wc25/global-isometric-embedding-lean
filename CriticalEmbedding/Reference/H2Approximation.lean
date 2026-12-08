@@ -662,20 +662,21 @@ theorem approximationContract_of_c1Realizes {n : ℕ} {M : Type*}
   have hkr : r * (k^2-1) = 4*L₀ := by
     rw [hk2]
     field_simp [hr.ne'] <;> ring
-  have hL : L₀ ≤ (r/4)*k^2 := by nlinarith
+  have hL : L₀ ≤ (r/4)*k^2 := by nlinarith only [hkr, hr.le]
   let S := C₀*k^2
   let R := K*k+1
   let C := 2*(S+R)
   have hS : 0 ≤ S := mul_nonneg hC₀.le (sq_nonneg k)
-  have hR : 1 ≤ R := by dsimp [R]; linarith [mul_nonneg hK.le hk.le]
-  have hC : 0 < C := by dsimp [C]; linarith
+  have hR : 1 ≤ R := by dsimp [R]; linarith only [mul_nonneg hK.le hk.le]
+  have hC : 0 < C := by dsimp [C]; linarith only [hS, hR]
   let A₀ := min 1 (σ₀/k)
   have hA₀ : 0 < A₀ := lt_min zero_lt_one (div_pos hσ₀ hk)
   refine ⟨A₀, C, hA₀, hC, ?_⟩
   intro A hA hAA₀ t ht η hη
   have hA1 : A < 1 := lt_of_lt_of_le hAA₀ (min_le_left _ _)
   have hAs : A < σ₀/k := lt_of_lt_of_le hAA₀ (min_le_right _ _)
-  have hA2 : A^2 ≤ A := sq_le_self hA.le hA1.le
+  have hA2 : A^2 ≤ A := by
+    nlinarith only [mul_nonneg hA.le (sub_nonneg.mpr hA1.le)]
   let σ := k*A
   have hσ : 0 < σ := mul_pos hk hA
   have hσsmall : σ < σ₀ := by
@@ -691,6 +692,11 @@ theorem approximationContract_of_c1Realizes {n : ℕ} {M : Type*}
   have hε : 0 < ε := lt_min (sq_pos_of_pos hA) (half_pos hb)
   have hεA : ε ≤ A^2 := min_le_left _ _
   have hεb : ε ≤ b/2 := min_le_right _ _
+  letI dualMod : (x : M) → Module ℝ (TangentSpace 𝓘(ℝ, E n) x →L[ℝ] ℝ) :=
+    fun _ ↦ ContinuousLinearMap.module
+  letI bilMod : (x : M) → Module ℝ
+      (TangentSpace 𝓘(ℝ, E n) x →L[ℝ] TangentSpace 𝓘(ℝ, E n) x →L[ℝ] ℝ) :=
+    fun _ ↦ ContinuousLinearMap.module
   let H : CovariantTwoTensorField n M := (σ^2)⁻¹ • (t.inner - B - b • g.inner)
   have hbg : IsSmoothSymmetricTensor (b • g.inner) :=
     ⟨fun x => ⟨fun v w => by
@@ -753,17 +759,17 @@ theorem approximationContract_of_c1Realizes {n : ℕ} {M : Type*}
     have hηg := mul_pos hη hgv
     have hlo := (abs_le.mp herr).1
     have hhi := (abs_le.mp herr).2
-    constructor <;> dsimp only
-    · nlinarith
-    · nlinarith
+    constructor
+    · nlinarith only [hlo, heps, hbp]
+    · nlinarith only [hhi, heps, hsmall, hηg]
   · intro x
-    have hSC : 1+S ≤ C := by dsimp [C]; linarith
+    have hSC : 1+S ≤ C := by dsimp [C]; linarith only [hS, hR]
     calc
       ‖Q x-f x‖ = ‖(Q x-P x)+(P x-f x)‖ := congrArg norm (by abel)
       _ ≤ ‖Q x-P x‖+‖P x-f x‖ := norm_add_le _ _
       _ ≤ ε+C₀*σ^2 := add_le_add (hQpos x) (hPpos x)
-      _ ≤ (1+S)*A^2 := by dsimp [S, σ]; nlinarith
-      _ ≤ (1+S)*A := mul_le_mul_of_nonneg_left hA2 (by linarith)
+      _ ≤ (1+S)*A^2 := by dsimp [S, σ]; nlinarith only [hεA]
+      _ ≤ (1+S)*A := mul_le_mul_of_nonneg_left hA2 (by linarith only [hS])
       _ ≤ C*A := mul_le_mul_of_nonneg_right hSC hA.le
   · intro x v
     have hSd : C₀*σ^2 ≤ S*A := calc
@@ -771,8 +777,9 @@ theorem approximationContract_of_c1Realizes {n : ℕ} {M : Type*}
       _ ≤ _ := mul_le_mul_of_nonneg_left hA2 hS
     have hRd : K*σ+ε ≤ R*A := by
       have heA : ε ≤ A := hεA.trans hA2
-      dsimp [R, σ]
-      nlinarith
+      calc
+        _ ≤ K*σ+A := add_le_add le_rfl heA
+        _ = _ := by dsimp [R, σ]; ring
     have hRn : 0 ≤ K*σ+ε := add_nonneg (mul_nonneg hK.le hσ.le) hε.le
     have hSn : 0 ≤ C₀*σ^2 := mul_nonneg hC₀.le hs.le
     have hfirst := hQdiff x v
@@ -786,7 +793,10 @@ theorem approximationContract_of_c1Realizes {n : ℕ} {M : Type*}
       (pow_le_pow_left₀ hRn hRd 2) (hg x v))
     have hsecond' := hsecond.trans (mul_le_mul_of_nonneg_right
       (pow_le_pow_left₀ hSn hSd 2) (hg x v))
-    have hsplit : Q-f = (Q-P)+(P-f) := by funext y; change _-_=(_-_)+(_-_); abel
+    have hsplit : Q-f = (Q-P)+(P-f) := by
+      funext y
+      change Q y-f y = (Q y-P y)+(P y-f y)
+      abel
     have hdQP : MDifferentiableAt 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n-1)) (Q-P) x :=
       (hQ.sub hP).mdifferentiableAt (by simp)
     have hdPf : MDifferentiableAt 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n-1)) (P-f) x :=
@@ -798,17 +808,20 @@ theorem approximationContract_of_c1Realizes {n : ℕ} {M : Type*}
     let Y := mvfderiv 𝓘(ℝ, E n) (P-f) x v
     have hn : ‖X+Y‖^2 ≤ 2*‖X‖^2+2*‖Y‖^2 := by
       have ht := pow_le_pow_left₀ (norm_nonneg (X+Y)) (norm_add_le X Y) 2
-      nlinarith [sq_nonneg (‖X‖-‖Y‖)]
-    have hcoef : 2*R^2+2*S^2 ≤ C^2 := by
-      have hrs : 0 ≤ R*S := mul_nonneg (by linarith) hS
+      nlinarith only [ht, sq_nonneg (‖X‖-‖Y‖)]
+    have hcoef : 2*R^2+2*S^2 ≤ C ^ 2 := by
+      have hrs : 0 ≤ R*S := mul_nonneg (le_trans zero_le_one hR) hS
       dsimp [C]
-      nlinarith [sq_nonneg R, sq_nonneg S]
+      nlinarith only [hrs, sq_nonneg R, sq_nonneg S]
+    have hX : ‖X‖^2 ≤ (R*A)^2*g.inner x v v := hfirst'
+    have hY : ‖Y‖^2 ≤ (S*A)^2*g.inner x v v := hsecond'
     calc
       ‖X+Y‖^2 ≤ 2*‖X‖^2+2*‖Y‖^2 := hn
-      _ ≤ 2*((R*A)^2*g.inner x v v)+2*((S*A)^2*g.inner x v v) := by
-        nlinarith [hfirst', hsecond']
+      _ ≤ 2*((R*A)^2*g.inner x v v)+2*((S*A)^2*g.inner x v v) :=
+        add_le_add (mul_le_mul_of_nonneg_left hX (by norm_num))
+          (mul_le_mul_of_nonneg_left hY (by norm_num))
       _ = (2*R^2+2*S^2)*(A^2*g.inner x v v) := by ring
-      _ ≤ C^2*(A^2*g.inner x v v) :=
+      _ ≤ C ^ 2*(A^2*g.inner x v v) :=
         mul_le_mul_of_nonneg_right hcoef (mul_nonneg (sq_nonneg A) (hg x v))
       _ = (C*A)^2*g.inner x v v := by ring
 
