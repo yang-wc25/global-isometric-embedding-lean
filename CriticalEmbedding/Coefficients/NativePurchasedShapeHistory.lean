@@ -1,3 +1,4 @@
+import CriticalEmbedding.Convergence.PhysicalPrimaryGridCounts
 import Mathlib.Analysis.Calculus.TaylorIntegral
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import CriticalEmbedding.Endpoint.AngularTaylorCubature
@@ -12642,6 +12643,82 @@ theorem original_fixed_moment_degree_before_count
   · intro nodes cut shape frequency
     exact original_fixed_moment_grid_parameters (Key₁:=Key₁) (codim₁:=codim₁)
       stress₁ dual₁ normal₁ atlas windows r m rates costs nodes 1 cut shape frequency 1 1 1
+
+
+/-- The full spatial primary inventory includes the real lattice loss.
+Only its finite coefficient depends on the number of angular nodes. -/
+def spatialMomentGaussianSeedCosts
+    (costs : NativeGridSeedCosts) (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m multiplicity nodes : ℕ)
+    (mass intensity shape frequency : ℝ≥0) : NativeGridSeedCosts :=
+  let actual := {costs with
+    primaryCount := primaryGridCountRate dim₁ (multiplicity*nodes) 2 2}
+  actual.withSampledPrimary atlas windows.window windows.closed windows.inside
+    r m mass intensity shape frequency
+
+theorem spatialMomentGaussianSeedCosts_losses
+    (costs : NativeGridSeedCosts) (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m multiplicity nodes : ℕ)
+    (mass intensity shape frequency : ℝ≥0) :
+    let actual := spatialMomentGaussianSeedCosts costs atlas windows r m multiplicity nodes
+      mass intensity shape frequency
+    actual.primaryCount.loss = (dim₁:ℝ≥0)*2 ∧
+      actual.primary.loss = (dim₁:ℝ≥0)*2+
+        quarticFeedbackOrder m (nativeGridFeedbackDepth dim₁ r) := by
+  constructor <;> rfl
+
+/-- The real spatial count and primary velocity losses are fixed before
+the angular cardinality or any numerical profile price is chosen.
+The equality includes the original atlas and all returned word prices. -/
+theorem original_spatial_moment_grid_parameters
+    (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m : ℕ)
+    (rates : Fin 3 → MixedInverseRates) (costs : NativeGridSeedCosts)
+    (multiplicity nodes multiplicity' nodes' : ℕ)
+    (mass intensity shape frequency mass' intensity' shape' frequency' : ℝ≥0) :
+    pricedGridParameters (κ:=Key₁) (q:=codim₁) stress₁ dual₁ normal₁ atlas windows r m rates
+      (spatialMomentGaussianSeedCosts costs atlas windows r m multiplicity nodes mass intensity shape frequency) =
+    pricedGridParameters (κ:=Key₁) (q:=codim₁) stress₁ dual₁ normal₁ atlas windows r m rates
+      (spatialMomentGaussianSeedCosts costs atlas windows r m multiplicity' nodes' mass' intensity' shape' frequency') := by
+  unfold pricedGridParameters
+  apply original_native_grid_parameters_of_losses
+    (Key₁:=Key₁) (Atlas₁:=Atlas₁) (codim₁:=codim₁) (Manifold₁:=Manifold₁)
+      stress₁ dual₁ normal₁ r m
+  · intro i
+    rfl
+  · rfl
+  · rfl
+  · intro i
+    rfl
+
+/-- Buy the angular degree from the parameters containing the true
+spatial count loss. All later finite moment layouts and profile prices
+retain these exact parameters, before the first amplitude is chosen. -/
+theorem original_spatial_moment_degree_before_count
+    (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m : ℕ)
+    (rates : Fin 3 → MixedInverseRates) (costs : NativeGridSeedCosts) (required : ℝ) :
+    let early := pricedGridParameters (κ:=Key₁) (q:=codim₁)
+      stress₁ dual₁ normal₁ atlas windows r m rates
+      (spatialMomentGaussianSeedCosts costs atlas windows r m 1 1 1 1 1 1)
+    ∃ degree : ℕ, 0 < degree ∧ required < ((degree+1:ℕ):ℝ)*early.β ∧
+      ∀ (multiplicity nodes : ℕ) (mass intensity shape frequency : ℝ≥0),
+        pricedGridParameters (κ:=Key₁) (q:=codim₁)
+          stress₁ dual₁ normal₁ atlas windows r m rates
+          (spatialMomentGaussianSeedCosts costs atlas windows r m multiplicity nodes mass intensity shape frequency) =
+            early := by
+  intro early
+  obtain ⟨degree,large⟩ := exists_nat_gt (max 0 (required/early.β))
+  have positive : (0:ℝ) < degree := (le_max_left _ _).trans_lt large
+  have divided : required/early.β < degree := (le_max_right _ _).trans_lt large
+  have paid : required < (degree:ℝ)*early.β := (div_lt_iff₀ early.beta_pos).mp divided
+  refine ⟨degree,by exact_mod_cast positive,?_,?_⟩
+  · push_cast
+    nlinarith only [paid,early.beta_pos]
+  · intro multiplicity nodes mass intensity shape frequency
+    exact original_spatial_moment_grid_parameters (Key₁:=Key₁) (codim₁:=codim₁)
+      stress₁ dual₁ normal₁ atlas windows r m rates costs multiplicity nodes 1 1
+        mass intensity shape frequency 1 1 1 1
 
 end OriginalFixedMomentParameterOrder
 

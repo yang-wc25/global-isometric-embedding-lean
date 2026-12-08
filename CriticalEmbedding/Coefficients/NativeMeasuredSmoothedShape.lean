@@ -13840,6 +13840,316 @@ theorem NativeFixedMomentPacket.physical_velocity {k degree slots:ℕ} {arity:Fi
     _≤_:=P.sqrt_charge cost cap hcap raw
 
 
+abbrev NativeMomentSpace {k:ℕ} (arity:Fin k→ℕ) :=
+  (j:Fin k)→NativeMarkSource 96 (arity j)
+
+def nativeMomentEuclidean {k:ℕ} (arity:Fin k→ℕ) :
+    NativeMomentSpace arity ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ (NativeMomentSpace arity))) :=
+  (Module.finBasis ℝ (NativeMomentSpace arity)).equivFun.toContinuousLinearEquiv.trans
+    (EuclideanSpace.equiv _ ℝ).symm
+
+theorem nativeMomentEuclidean_vector {k:ℕ} (arity:Fin k→ℕ) (θ:nativeMomentBody arity) :
+    nativeMomentEuclidean arity θ.val=angularVector (nativeMomentCoordinate arity) θ := rfl
+
+/-- A cutoff is only used to apply a whole-space calculus identity. All
+charged derivatives are evaluated where the extended field has its original germ. -/
+private theorem native_compact_smooth_germs {X Y:Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (f:X→Y) {Ω K:Set X} (opened:IsOpen Ω) (smooth:ContDiffOn ℝ ∞ f Ω)
+    (compact:IsCompact K) (inside:K⊆Ω) :
+    ∃ g:X→Y,ContDiff ℝ ∞ g ∧ ∀ x∈K,g=ᶠ[𝓝 x] f := by
+  obtain ⟨cut,off,on,_⟩:=exists_contMDiffMap_zero_one_nhds_of_isClosed
+    𝓘(ℝ,X) (n:=∞) opened.isClosed_compl compact.isClosed
+      (Set.disjoint_left.mpr (fun _ hx hk=>hx (inside hk)))
+  let g:=fun x=>cut x • f x
+  have sc:ContDiff ℝ ∞ (fun x:X=>cut x):=contMDiff_iff_contDiff.mp cut.contMDiff
+  refine ⟨g,contDiff_iff_contDiffAt.mpr (fun x=>?_),?_⟩
+  · by_cases hx:x∈Ω
+    · exact sc.contDiffAt.smul (smooth.contDiffAt (opened.mem_nhds hx))
+    · have zero:∀ᶠ z in 𝓝 x,cut z=0:=off.filter_mono (nhds_le_nhdsSet hx)
+      apply (contDiffAt_const (c:=(0:Y))).congr_of_eventuallyEq
+      filter_upwards [zero] with z hz
+      simp [g,hz]
+  · intro x hx
+    have one:∀ᶠ z in 𝓝 x,cut z=1:=on.filter_mono (nhds_le_nhdsSet hx)
+    filter_upwards [one] with z hz
+    simp [g,hz]
+
+private theorem native_linear_pullback_jet_bound {X Y V:Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (L:X→L[ℝ]Y) (f:Y→V)
+    (reg:ContDiff ℝ ∞ f) (x:X) (order:ℕ) :
+    ‖iteratedFDeriv ℝ order (f ∘ L) x‖≤‖iteratedFDeriv ℝ order f (L x)‖*‖L‖^order := by
+  rw [L.iteratedFDeriv_comp_right reg x (by simp : (order:ℕ∞ω)≤∞)]
+  simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
+    (iteratedFDeriv ℝ order f (L x)).norm_compContinuousLinearMap_le (fun _:Fin order=>L)
+
+private theorem native_moment_transform_bound {k:ℕ} {arity:Fin k→ℕ} (Host:Type*)
+    [NormedAddCommGroup Host] [NormedSpace ℝ Host]
+    {Angle:Type*} [NormedAddCommGroup Angle] [NormedSpace ℝ Angle]
+    (read:NativeMomentSpace arity→L[ℝ]Angle) (contract:‖read‖≤1) {B:ℝ}
+    (one:1≤B) (coordinate:‖(nativeMomentEuclidean arity).symm.toContinuousLinearMap‖≤B) :
+    let e:=nativeMomentEuclidean arity
+    let op:=((read.comp e.symm.toContinuousLinearMap).comp (ContinuousLinearMap.snd ℝ Host _)).prod
+      (ContinuousLinearMap.fst ℝ Host _)
+    max 1 ‖op‖≤B := by
+  intro e op
+  apply max_le one
+  apply ContinuousLinearMap.opNorm_le_bound _ (zero_le_one.trans one)
+  intro u
+  change max ‖read (e.symm u.2)‖ ‖u.1‖≤B*‖u‖
+  apply max_le
+  · calc
+      _≤‖read‖*‖e.symm u.2‖:=read.le_opNorm _
+      _≤‖e.symm u.2‖:=by simpa using mul_le_mul_of_nonneg_right contract (norm_nonneg _)
+      _≤‖e.symm.toContinuousLinearMap‖*‖u.2‖:=e.symm.toContinuousLinearMap.le_opNorm _
+      _≤B*‖u‖:=mul_le_mul coordinate (le_max_right _ _) (norm_nonneg _) (zero_le_one.trans one)
+  · exact (le_max_left _ _).trans (by simpa using mul_le_mul_of_nonneg_right one (norm_nonneg u))
+
+theorem finite_native_moment_coordinate_price (countCap arityCap:ℕ) :
+    ∃ B:ℝ,1≤B ∧ ∀ k≤countCap,∀ arity:Fin k→ℕ,(∀ j,arity j≤arityCap) →
+      ‖(nativeMomentEuclidean arity).toContinuousLinearMap‖≤B ∧
+      ‖(nativeMomentEuclidean arity).symm.toContinuousLinearMap‖≤B := by
+  classical
+  let Layout:=Σ k:Fin (countCap+1),Fin k.val→Fin (arityCap+1)
+  let amount:=fun t:Layout=>
+    let e:=nativeMomentEuclidean (fun j:Fin t.1.val=>(t.2 j).val)
+    max ‖e.toContinuousLinearMap‖ ‖e.symm.toContinuousLinearMap‖
+  have nn (t:Layout):0≤amount t:=(norm_nonneg _).trans (le_max_left _ _)
+  refine ⟨1+∑t:Layout,amount t,le_add_of_nonneg_right (Finset.sum_nonneg (fun t _=>nn t)),?_⟩
+  intro k hk arity ha
+  let t:Layout:=⟨⟨k,Nat.lt_succ_of_le hk⟩,fun j=>⟨arity j,Nat.lt_succ_of_le (ha j)⟩⟩
+  have sum:amount t≤∑u:Layout,amount u:=Finset.single_le_sum (fun u _=>nn u) (Finset.mem_univ t)
+  have all:amount t≤1+∑u:Layout,amount u:=by linarith
+  exact ⟨(le_max_left _ _).trans all,(le_max_right _ _).trans all⟩
+
+/-- Only the outer field is differentiated in the high angular slots.
+The assigned raw original Haar measure and the actual corrected nodes
+occur on the two sides of the material jet comparison. -/
+theorem NativeFixedMomentPacket.material_remainder
+    {k degree slots:ℕ} {arity:Fin k→ℕ} (P:NativeFixedMomentPacket arity degree slots)
+    {Space:Type} {Host Angle Out:Type*}
+    [NormedAddCommGroup Space] [NormedSpace ℝ Space] [FiniteDimensional ℝ Space]
+    [NormedAddCommGroup Host] [NormedSpace ℝ Host] [FiniteDimensional ℝ Host]
+    [NormedAddCommGroup Angle] [NormedSpace ℝ Angle] [FiniteDimensional ℝ Angle]
+    [NormedAddCommGroup Out] [NormedSpace ℝ Out] [CompleteSpace Out]
+    (raw:Angle×Host→Out) (read:NativeMomentSpace arity→L[ℝ]Angle)
+    (host:Space→Host) (z:Space) (m:ℕ) (scale radius fee hostFee:ℝ)
+    (positive:0<scale) (small:0≤radius) (nonneg:0≤fee) (one:1≤hostFee)
+    {U:Set (Angle×Host)} (openU:IsOpen U) (rawSmooth:ContDiffOn ℝ ∞ raw U)
+    (path:∀ θ:nativeMomentBody arity,∀t∈Icc (0:ℝ) 1,(t • (radius • read θ.val),host z)∈U)
+    {V:Set Space} (openV:IsOpen V) (hz:z∈V) (hostSmooth:ContDiffOn ℝ ∞ host V)
+    (outer:∀ θ:nativeMomentBody arity,∀t∈Icc (0:ℝ) 1,∀ l≤m,
+      ‖iteratedFDeriv ℝ (degree+1+l) raw (t • (radius • read θ.val),host z)‖≤fee)
+    (inner:∀ l,1≤l→l≤m→scale^l*‖iteratedFDeriv ℝ l host z‖≤hostFee) :
+    let e:=nativeMomentEuclidean arity
+    let transform:=((read.comp e.symm.toContinuousLinearMap).comp
+      (ContinuousLinearMap.snd ℝ Host _)).prod (ContinuousLinearMap.fst ℝ Host _)
+    let price:=fee*(max 1 ‖transform‖)^(degree+1+m)
+    let jets:=fun θ:nativeMomentBody arity=>iteratedFDeriv ℝ m
+      (fun u=>raw (radius • read θ.val,host u)) z
+    scale^m*‖P.atoms.read jets-∫ θ,jets θ ∂(nativeMomentHaar arity)‖≤
+      (nativeMomentHaar arity).real univ*
+      ((2*(m.factorial:ℝ)*price*hostFee^m*‖e.toContinuousLinearMap‖^(degree+1)/
+        (degree.factorial:ℝ))*radius^(degree+1)) := by
+  classical
+  intro e transform price jets
+  let K:=nativeMomentBody arity
+  let μ:=nativeMomentHaar arity
+  let ν:=samplingProbability μ
+  have ck:IsCompact K:=isCompact_univ_pi (fun j=>nativeSamplingUnitBall_compact (arity j))
+  letI : CompactSpace K:=isCompact_iff_compactSpace.mp ck
+  letI : Nonempty K:=⟨⟨0,by rw [show K=nativeMomentBody arity from rfl,native_moment_body_eq_ball]; simp⟩⟩
+  letI : IsFiniteMeasure μ:=(compactMaterialHaar_spec K _ ck).1
+  letI : μ.IsOpenPosMeasure:=native_unit_haar_open_pos _ K (native_moment_body_eq_ball arity)
+  letI : IsProbabilityMeasure ν:=samplingProbability_univ μ (isOpen_univ.measure_ne_zero μ univ_nonempty)
+  let xy:=fun p:ℝ×K=>(p.1 • (radius • read p.2.val),host z)
+  let body:=xy '' (Icc (0:ℝ) 1 ×ˢ (univ:Set K))
+  have cb:IsCompact body:=(isCompact_Icc.prod isCompact_univ).image
+    ((continuous_fst.smul ((read.continuous.comp (continuous_subtype_val.comp continuous_snd)).const_smul radius)).prodMk continuous_const)
+  obtain ⟨R,sR,germR⟩:=native_compact_smooth_germs raw openU rawSmooth cb
+    (fun _ ⟨p,mem,equal⟩=>equal ▸ path p.2 p.1 mem.1)
+  obtain ⟨H,sH,germH⟩:=native_compact_smooth_germs host openV hostSmooth
+    (isCompact_singleton (x:=z)) (singleton_subset_iff.mpr hz)
+  have atH:=germH z (mem_singleton _)
+  have atR (θ:K) (t:ℝ) (ht:t∈Icc (0:ℝ) 1):R=ᶠ[𝓝 (t • (radius • read θ.val),host z)] raw:=
+    germR _ ⟨(t,θ),⟨ht,mem_univ _⟩,rfl⟩
+  have coord (θ:K):e.symm (angularVector (nativeMomentCoordinate arity) θ)=θ.val:=e.symm_apply_apply θ.val
+  have size (θ:K):‖angularVector (nativeMomentCoordinate arity) θ‖≤‖e.toContinuousLinearMap‖:=by
+    have hbody:=θ.property
+    rw [show K=nativeMomentBody arity from rfl,native_moment_body_eq_ball,mem_closedBall_zero_iff] at hbody
+    exact (e.toContinuousLinearMap.le_opNorm θ.val).trans (mul_le_of_le_one_right (norm_nonneg _) hbody)
+  have decode (θ:K) (t:ℝ):transform (H z,0+t • (radius • angularVector (nativeMomentCoordinate arity) θ))=
+      (t • (radius • read θ.val),host z):=by
+    simp [transform,coord,atH.eq_of_nhds]
+  have priced (θ:K) (t:ℝ) (ht:t∈Icc (0:ℝ) 1) (l:ℕ) (hl:l≤m):
+      ‖iteratedFDeriv ℝ (degree+1+l) (R ∘ transform)
+        (H z,0+t • (radius • angularVector (nativeMomentCoordinate arity) θ))‖≤price:=by
+    apply (native_linear_pullback_jet_bound transform R sR _ _).trans
+    rw [decode,((atR θ t ht).iteratedFDeriv (𝕜:=ℝ) _).self_of_nhds]
+    exact mul_le_mul (outer θ t ht l hl)
+      ((pow_le_pow_left₀ (norm_nonneg _) (le_max_right 1 _) _).trans
+        (pow_le_pow_right₀ (le_max_left 1 _) (by omega)))
+      (pow_nonneg (norm_nonneg _) _) nonneg
+  have hInner (l:ℕ) (hp:1≤l) (hl:l≤m):scale^l*‖iteratedFDeriv ℝ l H z‖≤hostFee:=by
+    rw [(atH.iteratedFDeriv (𝕜:=ℝ) l).self_of_nhds]
+    exact inner l hp hl
+  have cc:Continuous (nativeMomentCoordinate arity):=
+    (Module.finBasis ℝ (NativeMomentSpace arity)).equivFun.toLinearMap.continuous_of_finiteDimensional.comp continuous_subtype_val
+  have bound:=original_fixed_moment_angular_remainder P.rule cc (R ∘ transform)
+    (sR.comp transform.contDiff) H sH z 0 m positive one (mul_nonneg nonneg (pow_nonneg (zero_le_one.trans (le_max_left 1 _)) _))
+    small size priced hInner
+  have ident (θ:K):originalMaterialAngularJet (R ∘ transform) H z m
+      (0+radius • angularVector (nativeMomentCoordinate arity) θ)=jets θ:=by
+    suffices eq:(fun u:Space=>(R ∘ transform) (H u,0+radius • angularVector (nativeMomentCoordinate arity) θ))=ᶠ[𝓝 z]
+        (fun u:Space=>raw (radius • read θ.val,host u)) from
+      (eq.iteratedFDeriv (𝕜:=ℝ) m).self_of_nhds
+    have go:Tendsto (fun u:Space=>(radius • read θ.val,H u)) (𝓝 z) (𝓝 (radius • read θ.val,host z)):=by
+      rw [←atH.eq_of_nhds]
+      exact continuousAt_const.prodMk sH.continuous.continuousAt
+    have nearby:=((by simpa only [one_smul] using atR θ 1 (right_mem_Icc.mpr zero_le_one))
+      : R=ᶠ[𝓝 (radius • read θ.val,host z)] raw).comp_tendsto go
+    filter_upwards [nearby,atH] with u h g
+    simpa [Function.comp_apply,transform,coord,g] using h
+  change scale^m*‖(∑ i,P.rule.weight i • originalMaterialAngularJet (R ∘ transform) H z m
+    (0+radius • angularVector (nativeMomentCoordinate arity) (P.rule.node i)))-
+    ∫ θ,originalMaterialAngularJet (R ∘ transform) H z m
+      (0+radius • angularVector (nativeMomentCoordinate arity) θ) ∂ν‖≤_ at bound
+  simp only [ident] at bound
+  have identity:P.atoms.read jets-∫ θ,jets θ ∂μ=
+      μ.real univ • ((∑ i,P.rule.weight i • jets (P.rule.node i))-∫ θ,jets θ ∂ν):=by
+    rw [smul_sub,Finset.smul_sum,samplingProbability_integral]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i _
+    exact (smul_smul (μ.real univ) (P.rule.weight i) (jets (P.rule.node i))).symm
+  rw [identity,norm_smul,Real.norm_eq_abs,abs_of_nonneg ENNReal.toReal_nonneg,←mul_assoc,
+    mul_comm (scale^m) (μ.real univ),mul_assoc]
+  exact mul_le_mul_of_nonneg_left bound ENNReal.toReal_nonneg
+
+
+private theorem native_contract_higher_jet {X Y:Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (L:X→L[ℝ]Y) (contract:‖L‖≤1) (x:X) (j:ℕ) (positive:1≤j) :
+    ‖iteratedFDeriv ℝ j (L:X→Y) x‖≤1 := by
+  cases j with
+  | zero=>omega
+  | succ j=>cases j with
+    | zero=>simpa only [norm_iteratedFDeriv_one,L.fderiv] using contract
+    | succ j=>
+      have fixed:fderiv ℝ (L:X→Y)=fun _=>L:=funext fun _=>L.fderiv
+      rw [←norm_iteratedFDeriv_fderiv,fixed,iteratedFDeriv_succ_const,norm_zero]
+      exact zero_le_one
+
+/-- Evaluate the response at the selected coefficient and at the observation
+offset before taking either angular average. The coefficient is frozen in
+the material center. Only positive derivatives of the map that inserts the
+offset are charged, so the bound preserves any decay in the response. -/
+theorem NativeFixedMomentPacket.frozen_response
+    {k degree slots:ℕ} {arity:Fin k→ℕ} (P:NativeFixedMomentPacket arity degree slots)
+    {Space:Type} {Angle Host Param Out:Type*}
+    [NormedAddCommGroup Space] [NormedSpace ℝ Space] [FiniteDimensional ℝ Space]
+    [NormedAddCommGroup Angle] [NormedSpace ℝ Angle] [FiniteDimensional ℝ Angle]
+    [NormedAddCommGroup Host] [NormedSpace ℝ Host] [FiniteDimensional ℝ Host]
+    [NormedAddCommGroup Param] [NormedSpace ℝ Param]
+    [NormedAddCommGroup Out] [NormedSpace ℝ Out] [CompleteSpace Out]
+    (raw:Angle×Host→Param) (fixed:Host) (read:NativeMomentSpace arity→L[ℝ]Angle)
+    (contract:‖read‖≤1) (response:Param×Space→Out) (reg:ContDiff ℝ ∞ response)
+    (z:Space) (m:ℕ) (radius cost profileFee coord:ℝ) (small:0≤radius)
+    (priceNonneg:0≤profileFee) (one:1≤coord)
+    (forward:‖(nativeMomentEuclidean arity).toContinuousLinearMap‖≤coord)
+    (backward:‖(nativeMomentEuclidean arity).symm.toContinuousLinearMap‖≤coord)
+    {U:Set (Angle×Host)} (openU:IsOpen U) (smooth:ContDiffOn ℝ ∞ raw U)
+    (path:∀θ:nativeMomentBody arity,∀t∈Icc (0:ℝ) 1,(t • (radius • read θ.val),fixed)∈U)
+    (rawPrice:∀θ:nativeMomentBody arity,∀t∈Icc (0:ℝ) 1,∀j≤degree+1+m,
+      ‖iteratedFDeriv ℝ j raw (t • (radius • read θ.val),fixed)‖≤cost)
+    (responsePrice:∀θ:nativeMomentBody arity,∀t∈Icc (0:ℝ) 1,∀j≤degree+1+m,
+      ‖iteratedFDeriv ℝ j response (raw (t • (radius • read θ.val),fixed),z)‖≤profileFee) :
+    let J:=degree+1+m
+    let jets:=fun θ:nativeMomentBody arity=>iteratedFDeriv ℝ m
+      (fun u:Space=>response (raw (radius • read θ.val,fixed),u)) z
+    ‖P.atoms.read jets-∫ θ,jets θ ∂(nativeMomentHaar arity)‖≤
+      (nativeMomentHaar arity).real univ*
+        (2*(m.factorial:ℝ)*((J.factorial:ℝ)*profileFee*(max 1 cost)^J*coord^J)*
+          coord^(degree+1)/(degree.factorial:ℝ))*radius^(degree+1) := by
+  classical
+  intro J jets
+  let K:=nativeMomentBody arity
+  have ck:IsCompact K:=isCompact_univ_pi (fun j=>nativeSamplingUnitBall_compact (arity j))
+  letI : CompactSpace K:=isCompact_iff_compactSpace.mp ck
+  let xy:=fun p:ℝ×K=>(p.1 • (radius • read p.2.val),fixed)
+  let C:=xy '' (Icc (0:ℝ) 1 ×ˢ (univ:Set K))
+  have compact:IsCompact C:=(isCompact_Icc.prod isCompact_univ).image
+    ((continuous_fst.smul ((read.continuous.comp (continuous_subtype_val.comp continuous_snd)).const_smul radius)).prodMk continuous_const)
+  obtain ⟨raw₀,regular,agree⟩:=native_compact_smooth_germs raw openU smooth compact
+    (fun _ ⟨p,h,eq⟩=>eq ▸ path p.2 p.1 h.1)
+  have germ (θ:K) (t:ℝ) (h:t∈Icc (0:ℝ) 1):raw₀=ᶠ[𝓝 (t • (radius • read θ.val),fixed)] raw:=
+    agree _ ⟨(t,θ),⟨h,mem_univ _⟩,rfl⟩
+  let L:(Angle×Space)→L[ℝ](Angle×Host):=(ContinuousLinearMap.fst ℝ Angle Space).prod 0
+  let snd:=ContinuousLinearMap.snd ℝ Angle Space
+  let g:=fun p:Angle×Space=>(raw₀ (p.1,fixed),p.2)
+  have sleft:ContDiff ℝ ∞ (fun p:Angle×Space=>raw₀ (p.1,fixed)):=
+    regular.comp (contDiff_fst.prodMk contDiff_const)
+  have sg:ContDiff ℝ ∞ g:=sleft.prodMk contDiff_snd
+  have nl:‖L‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
+    change max ‖p.1‖ ‖(0:Host)‖≤1*max ‖p.1‖ ‖p.2‖
+    simpa using (le_max_left ‖p.1‖ ‖p.2‖))
+  have ns:‖snd‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
+    simpa only [one_mul] using (le_max_right ‖p.1‖ ‖p.2‖))
+  have left (p:Angle×Space) (j:ℕ):
+      ‖iteratedFDeriv ℝ j (fun q:Angle×Space=>raw₀ (q.1,fixed)) p‖≤
+        ‖iteratedFDeriv ℝ j raw₀ (p.1,fixed)‖:=by
+    have eqn:(fun q:Angle×Space=>raw₀ (q.1,fixed))=(fun u=>raw₀ (((0:Angle),fixed)+u))∘L:=by
+      funext q; simp [L]
+    rw [eqn]
+    apply (native_linear_pullback_jet_bound L _ (regular.comp (contDiff_const.add contDiff_id)) p j).trans
+    rw [iteratedFDeriv_comp_add_left]
+    simpa [L] using mul_le_of_le_one_right (norm_nonneg (iteratedFDeriv ℝ j raw₀ (p.1,fixed)))
+      (show ‖L‖^j≤1 from pow_le_one₀ (norm_nonneg L) nl)
+  let fee:=(J.factorial:ℝ)*profileFee*(max 1 cost)^J
+  have feeNN:0≤fee:=mul_nonneg (mul_nonneg (Nat.cast_nonneg _) priceNonneg)
+    (pow_nonneg (zero_le_one.trans (le_max_left 1 cost)) _)
+  have pay (θ:K) (t:ℝ) (ht:t∈Icc (0:ℝ) 1) (l:ℕ) (hl:l≤m):
+      ‖iteratedFDeriv ℝ (degree+1+l) (response∘g) (t • (radius • read θ.val),z)‖≤fee:=by
+    let p:Angle×Space:=(t • (radius • read θ.val),z)
+    have eq:=germ θ t ht
+    have hk:degree+1+l≤J:=by dsimp [J];omega
+    have outer(j:ℕ)(hj:j≤degree+1+l):‖iteratedFDeriv ℝ j response (g p)‖≤profileFee:=by
+      change ‖iteratedFDeriv ℝ j response (raw₀ (t • (radius • read θ.val),fixed),z)‖≤_
+      rw [eq.eq_of_nhds]
+      exact responsePrice θ t ht j (hj.trans hk)
+    have inner(j:ℕ)(hp:1≤j)(hj:j≤degree+1+l): (1:ℝ)^j*‖iteratedFDeriv ℝ j g p‖≤max 1 cost:=by
+      change (1:ℝ)^j*‖iteratedFDeriv ℝ j (fun q:Angle×Space=>(raw₀ (q.1,fixed),snd q)) p‖≤_
+      rw [one_pow,one_mul,iteratedFDeriv_prodMk sleft.contDiffAt snd.contDiff.contDiffAt
+        (by simp : (j:ℕ∞ω)≤∞),ContinuousMultilinearMap.opNorm_prod]
+      apply max_le
+      · apply (left p j).trans
+        change ‖iteratedFDeriv ℝ j raw₀ (t • (radius • read θ.val),fixed)‖≤_
+        rw [(eq.iteratedFDeriv (𝕜:=ℝ) j).self_of_nhds]
+        exact (rawPrice θ t ht j (hj.trans hk)).trans (le_max_right _ _)
+      · exact (native_contract_higher_jet snd ns p j hp).trans (le_max_left _ _)
+    simpa only [one_pow,one_mul] using ground_composite_jet response g p J _ hk reg sg
+      (v:=1) one_pos (le_max_left 1 cost) outer inner
+  let ident:=ContinuousLinearMap.id ℝ Space
+  have ni:‖ident‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by simp [ident])
+  have result:=P.material_remainder (response∘g) read id z m 1 radius fee 1 one_pos small feeNN le_rfl
+    isOpen_univ (reg.comp sg).contDiffOn (fun _ _ _=>mem_univ _) isOpen_univ (mem_univ z)
+    contDiff_id.contDiffOn pay (fun j hp _=>by simpa only [one_pow,one_mul] using
+      native_contract_higher_jet ident ni z j hp)
+  have same (θ:K):(fun u:Space=>(response∘g) (radius • read θ.val,id u))=
+      (fun u:Space=>response (raw (radius • read θ.val,fixed),u)):=by
+    have eq:= (germ θ 1 (right_mem_Icc.mpr zero_le_one)).eq_of_nhds
+    simp only [one_smul] at eq
+    funext u; change response (raw₀ (radius • read θ.val,fixed),u)=_;rw [eq]
+  dsimp only at result
+  simp only [one_pow,one_mul,mul_one,same] at result
+  rw [mul_assoc ((nativeMomentHaar arity).real univ) _ (radius^(degree+1))]
+  apply result.trans
+  gcongr
+  · exact native_moment_transform_bound _ read contract one backward
+  · exact forward
+
 end NativeAngularMomentLayouts
 
 section FirstAnchoredMenu
@@ -15971,17 +16281,17 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_jet_at
 /-- The complete addressed raw map is smooth at the actual translated
 angle, using the open guard of the original cell and the norm tube of
 the original live stress. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_smooth_at
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_smooth_window
     {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (positive:∀ v:Vg,v≠0→0<met v v) (z:Model) (hz:z∈N.domain)
     (close:_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
-    (j:Fin P.count) (scale:ℝ) (hs:scale∈Icc 0 r) (θ:NativeMarkSource 96 (P.arity j))
-    (member:θ∈bodies i (P.sheet j) (P.arity j)) :
+    (j:Fin P.count) :
     let a:=anchors.frozen (menu.index j).val
-    ContDiffAt ℝ ∞ (a.gaussianRaw book)
-      (scale • menu.sourceAngle anchors hx stamp kernel frames j θ,frozen_mean_host N (a.mark,a.action) z) := by
+    ∃ U,IsOpen U ∧ ContDiffOn ℝ ∞ (a.gaussianRaw book) U ∧
+      ∀ scale∈Icc (0:ℝ) r,∀ θ:NativeMarkSource 96 (P.arity j),θ∈bodies i (P.sheet j) (P.arity j) →
+        (scale • menu.sourceAngle anchors hx stamp kernel frames j θ,frozen_mean_host N (a.mark,a.action) z)∈U := by
   intro a
   let l:anchors.Label i true:=(menu.index j).val
   obtain ⟨t,ht,pair⟩:=registered j
@@ -16006,8 +16316,241 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_smooth_at
     ⟨N.onto z hz,(max_lt_iff.mpr ⟨move,fits⟩).trans_le δsmall⟩
   obtain ⟨openU,smoothU⟩:=jointPhysicalGaussianRaw_smooth_domain j₀ met eb src cell
     positive L μ og rg O opened (fun w hw=>(works w hw).1) (fun w hw=>(works w hw).2)
-  exact smoothU.contDiffAt (openU.mem_nhds
-    ⟨inO,marked _ inO scale hs _ (menu.sourceAngle_maps anchors hx stamp kernel frames j member)⟩)
+  exact ⟨_,openU,smoothU,fun scale hs θ member=>
+    ⟨inO,marked _ inO scale hs _ (menu.sourceAngle_maps anchors hx stamp kernel frames j member)⟩⟩
+
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_smooth_at
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
+    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (positive:∀ v:Vg,v≠0→0<met v v) (z:Model) (hz:z∈N.domain)
+    (close:_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    (j:Fin P.count) (scale:ℝ) (hs:scale∈Icc 0 r) (θ:NativeMarkSource 96 (P.arity j))
+    (member:θ∈bodies i (P.sheet j) (P.arity j)) :
+    let a:=anchors.frozen (menu.index j).val
+    ContDiffAt ℝ ∞ (a.gaussianRaw book)
+      (scale • menu.sourceAngle anchors hx stamp kernel frames j θ,frozen_mean_host N (a.mark,a.action) z) := by
+  intro a
+  obtain ⟨U,openU,regular,admitted⟩:=menu.gaussian_smooth_window anchors hx stamp kernel frames
+    nominal registered positive z hz close j
+  exact regular.contDiffAt (openU.mem_nhds (admitted scale hs θ member))
+
+
+
+open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
+/-- Fixed moments compare the actual coefficient germ and its original angular
+integral. The material table is needed through order m; the additional
+moment degree is paid entirely by the early Gaussian parameter table. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_remainder
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (nominal:(Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut))
+    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (positive:∀ v:Vg,v≠0→0<met v v) (metric:N.metric=fun _=>met)
+    (j:Fin P.count) (source:nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j))
+    (z:Model) (hz:z∈N.domain) (close:_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    (upper:ℝ) (frame:‖N.frame z‖≤upper) (degree slots m:ℕ)
+    (rule:NativeFixedMomentPacket P.arity degree slots)
+    (price:ℝ) (nonneg:0≤price) (paid:book.GaussianJets δ₁ upper (degree+1+m) price)
+    (coord:ℝ) (one:1≤coord) (forward:‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖≤coord)
+    (backward:‖(nativeMomentEuclidean P.arity).symm.toContinuousLinearMap‖≤coord)
+    (v:{c:ℝ // 0<c}) (R R₁ S:ℝ)
+    (row:WeightedJetBound m v {z} N.row R) (drow:WeightedJetBound m v {z} (fderiv ℝ N.row) R₁)
+    (framesPaid:WeightedJetBound m v {z} N.frame S)
+    (width:ℝ) {count:ℕ} (coefficient:NativeMomentSpace P.arity×(ℝ×Model)→PolynomialMark (Fin count) n (criticalDim n))
+    (germ:∀ θ:nativeMomentBody P.arity,coefficient=ᶠ[𝓝 (θ.val,(width,z))] fun p=>
+      repeatGroundCoefficient count (P.sheetPolynomial j 1 (p.2.2,(P.original j).offset p.2.2+
+        P.samplingRadius • p.1 j) p.2.1)) (l:Fin count) :
+    let a:=anchors.frozen (menu.index j).val
+    let hostFee:=max 1 (max (max ‖(a.mark,a.action)‖ (max R R₁)) S)
+    let jets:=fun θ:nativeMomentBody P.arity=>iteratedFDeriv ℝ m (fun u:Model=>
+      let mark:=coefficient (θ.val,(width,u))
+      (mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff l,mark.imagCoeff l))))) z
+    (v:ℝ)^m*‖rule.atoms.read jets-∫ θ,jets θ ∂(nativeMomentHaar P.arity)‖≤
+      (nativeMomentHaar P.arity).real univ*
+      ((2*(m.factorial:ℝ)*(price*coord^(degree+1+m))*hostFee^m*coord^(degree+1)/(degree.factorial:ℝ))*
+        P.samplingRadius^(degree+1)) := by
+  intro a hostFee jets
+  let stem:=(a.mark,a.action)
+  let host:=frozen_mean_host N stem
+  let project:NativeMomentSpace P.arity→L[ℝ]NativeMarkSource 96 (P.arity j):=ContinuousLinearMap.proj j
+  let change:=(menu.sourceAngle anchors hx stamp kernel frames j).toContinuousLinearEquiv.toContinuousLinearMap
+  let read:=change.comp project
+  have member (θ:nativeMomentBody P.arity):θ.val j∈bodies i (P.sheet j) (P.arity j):=
+    source (θ.property j (mem_univ j))
+  have contract:‖read‖≤1:=by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro θ
+    change ‖menu.sourceAngle anchors hx stamp kernel frames j (θ j)‖≤1*‖θ‖
+    rw [LinearIsometryEquiv.norm_map,one_mul]
+    exact norm_le_pi_norm θ j
+  have radiusPay:P.samplingRadius≤r:=menu.radius.le.trans menu.scale_le
+  have scalePay {t:ℝ} (ht:t∈Icc (0:ℝ) 1):t*P.samplingRadius∈Icc (0:ℝ) r:=
+    ⟨mul_nonneg ht.1 P.radius_pos.le,(mul_le_of_le_one_left P.radius_pos.le ht.2).trans radiusPay⟩
+  obtain ⟨U,openU,smoothU,admit⟩:=menu.gaussian_smooth_window anchors hx stamp kernel frames
+    nominal registered positive z hz close j
+  have path (θ:nativeMomentBody P.arity) (t:ℝ) (ht:t∈Icc (0:ℝ) 1):
+      (t • (P.samplingRadius • read θ.val),host z)∈U:=by
+    rw [smul_smul]
+    exact admit _ (scalePay ht) _ (member θ)
+  have all (θ:nativeMomentBody P.arity) (t:ℝ) (ht:t∈Icc (0:ℝ) 1) (b:ℕ) (hb:b≤m):
+      ‖iteratedFDeriv ℝ (degree+1+b) (a.gaussianRaw book) (t • (P.samplingRadius • read θ.val),host z)‖≤price:=by
+    rw [smul_smul]
+    exact menu.gaussian_jet_at anchors hx stamp kernel frames nominal registered upper _ price paid
+      z close.le frame j _ (scalePay ht) _ (member θ) _ (by omega)
+  have inside:({z}:Set Model)⊆N.domain:=singleton_subset_iff.mpr hz
+  have hf:=frozen_mean_host_weighted_of_jet N stem inside v m row drow framesPaid
+  have hi (b:ℕ) (_:1≤b) (hb:b≤m):(v:ℝ)^b*‖iteratedFDeriv ℝ b host z‖≤hostFee:=
+    (hf.2 b hb z (mem_singleton _)).trans (le_max_right 1 _)
+  have actual (θ:nativeMomentBody P.arity):iteratedFDeriv ℝ m
+      (fun u=>a.gaussianRaw book (P.samplingRadius • read θ.val,host u)) z=jets θ:=by
+    have point:=menu.coefficient_gaussian_germ anchors hx stamp kernel frames metric j
+      project coefficient θ.val width z (germ θ) l
+    have toPoint:Tendsto (fun u:Model=>(θ.val,(width,u))) (𝓝 z) (𝓝 (θ.val,(width,z))):=
+      continuousAt_const.prodMk (continuousAt_const.prodMk continuousAt_id)
+    exact ((point.comp_tendsto toPoint).iteratedFDeriv (𝕜:=ℝ) m).self_of_nhds.symm
+  have result:=rule.material_remainder (a.gaussianRaw book) read host z m (v:ℝ) P.samplingRadius price hostFee
+    v.property P.radius_pos.le nonneg (le_max_left 1 _) openU smoothU path N.openDomain hz
+    (frozen_mean_host_smooth N stem) all hi
+  dsimp only at result
+  simp only [actual] at result
+  apply result.trans
+  gcongr
+  · exact native_moment_transform_bound _ read contract one backward
+  · exact forward
+
+open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
+/-- At a fixed grid center the width, density, tuple and angular nodes stay
+fixed while the observation offset varies. The integrated field is the
+response of the actual marked coefficient on each original Haar sheet. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_frozen_response
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (nominal:(Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut))
+    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (positive:∀v:Vg,v≠0→0<met v v) (metric:N.metric=fun _=>met)
+    (j:Fin P.count) (source:nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j))
+    (c:Model) (hc:c∈N.domain) (close:_root_.dist (N.row c,fderiv ℝ N.row c) nominal<δ₁)
+    (upper:ℝ) (frame:‖N.frame c‖≤upper) (degree slots m:ℕ)
+    (rule:NativeFixedMomentPacket P.arity degree slots)
+    (price:ℝ) (paid:book.GaussianJets δ₁ upper (degree+1+m) price)
+    (coord:ℝ) (one:1≤coord) (forward:‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖≤coord)
+    (backward:‖(nativeMomentEuclidean P.arity).symm.toContinuousLinearMap‖≤coord)
+    (width:ℝ) {count:ℕ} (coefficient:NativeMomentSpace P.arity×(ℝ×Model)→PolynomialMark (Fin count) n (criticalDim n))
+    (germ:∀θ:nativeMomentBody P.arity,coefficient=ᶠ[𝓝 (θ.val,(width,c))] fun p=>
+      repeatGroundCoefficient count (P.sheetPolynomial j 1 (p.2.2,(P.original j).offset p.2.2+
+        P.samplingRadius • p.1 j) p.2.1)) (l:Fin count)
+    {Out:Type*} [NormedAddCommGroup Out] [NormedSpace ℝ Out] [CompleteSpace Out]
+    (response:((StrongDual ℝ Model × ((Model→L[ℝ]Model→L[ℝ]ℝ) ×
+      ((Model→L[ℝ]Model→L[ℝ]ℝ) × (Target × Target))))×Model)→Out)
+    (smoothResponse:ContDiff ℝ ∞ response) (Y:Model) (profileFee:ℝ) (posFee:0≤profileFee)
+    (responsePrice:∀θ:nativeMomentBody P.arity,∀a∈Icc (0:ℝ) P.samplingRadius,∀b≤degree+1+m,
+      let mark:=P.sheetPolynomial j 1 (c,(P.original j).offset c+a • θ.val j) width
+      ‖iteratedFDeriv ℝ b response ((mark.frequency,(mark.damping,(mark.chirp,
+        (mark.realCoeff 0,mark.imagCoeff 0)))),Y)‖≤profileFee) :
+    let J:=degree+1+m
+    let jets:=fun θ:nativeMomentBody P.arity=>
+      let mark:=coefficient (θ.val,(width,c))
+      iteratedFDeriv ℝ m (fun u:Model=>response ((mark.frequency,(mark.damping,
+        (mark.chirp,(mark.realCoeff l,mark.imagCoeff l)))),u)) Y
+    ‖rule.atoms.read jets-∫θ,jets θ ∂(nativeMomentHaar P.arity)‖≤
+      (nativeMomentHaar P.arity).real univ*
+        (2*(m.factorial:ℝ)*((J.factorial:ℝ)*profileFee*(max 1 price)^J*coord^J)*
+          coord^(degree+1)/(degree.factorial:ℝ))*P.samplingRadius^(degree+1) := by
+  intro J jets
+  let a:=anchors.frozen (menu.index j).val
+  let H:=frozen_mean_host N (a.mark,a.action) c
+  let project:NativeMomentSpace P.arity→L[ℝ]NativeMarkSource 96 (P.arity j):=ContinuousLinearMap.proj j
+  let change:=(menu.sourceAngle anchors hx stamp kernel frames j).toContinuousLinearEquiv.toContinuousLinearMap
+  let read:=change.comp project
+  have member(θ:nativeMomentBody P.arity):θ.val j∈bodies i (P.sheet j) (P.arity j):=
+    source (θ.property j (mem_univ j))
+  have contract:‖read‖≤1:=by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro θ
+    change ‖menu.sourceAngle anchors hx stamp kernel frames j (θ j)‖≤1*‖θ‖
+    rw [LinearIsometryEquiv.norm_map,one_mul]
+    exact norm_le_pi_norm θ j
+  have mulIn {t:ℝ} (ht:t∈Icc (0:ℝ) 1):t*P.samplingRadius∈Icc (0:ℝ) P.samplingRadius:=
+    ⟨mul_nonneg ht.1 P.radius_pos.le,mul_le_of_le_one_left P.radius_pos.le ht.2⟩
+  have small {t:ℝ} (ht:t∈Icc (0:ℝ) 1):t*P.samplingRadius∈Icc (0:ℝ) r:=
+    ⟨(mulIn ht).1,(mulIn ht).2.trans (menu.radius.le.trans menu.scale_le)⟩
+  obtain ⟨U,op,sU,valid⟩:=menu.gaussian_smooth_window anchors hx stamp kernel frames
+    nominal registered positive c hc close j
+  have path(θ:nativeMomentBody P.arity)(t:ℝ)(ht:t∈Icc (0:ℝ) 1):
+      (t • (P.samplingRadius • read θ.val),H)∈U:=by
+    rw [smul_smul]
+    exact valid _ (small ht) _ (member θ)
+  have paidRaw(θ:nativeMomentBody P.arity)(t:ℝ)(ht:t∈Icc (0:ℝ) 1)(b:ℕ)(hb:b≤J):
+      ‖iteratedFDeriv ℝ b (a.gaussianRaw book) (t • (P.samplingRadius • read θ.val),H)‖≤price:=by
+    rw [smul_smul]
+    exact menu.gaussian_jet_at anchors hx stamp kernel frames nominal registered upper J price paid
+      c close.le frame j _ (small ht) _ (member θ) b hb
+  have paidProfile(θ:nativeMomentBody P.arity)(t:ℝ)(ht:t∈Icc (0:ℝ) 1)(b:ℕ)(hb:b≤J):
+      ‖iteratedFDeriv ℝ b response (a.gaussianRaw book (t • (P.samplingRadius • read θ.val),H),Y)‖≤profileFee:=by
+    have original:=menu.sheet_gaussian_at_shift anchors hx stamp kernel frames j c (congrFun metric c)
+      (t*P.samplingRadius) (θ.val j) width
+    rw [smul_smul,←original]
+    exact responsePrice θ _ (mulIn ht) b hb
+  have same(θ:nativeMomentBody P.arity):iteratedFDeriv ℝ m
+      (fun u:Model=>response (a.gaussianRaw book (P.samplingRadius • read θ.val,H),u)) Y=jets θ:=by
+    have original:=(menu.coefficient_gaussian_germ anchors hx stamp kernel frames metric j project
+      coefficient θ.val width c (germ θ) l).eq_of_nhds
+    dsimp only [jets]
+    rw [original]
+  have result:=rule.frozen_response (a.gaussianRaw book) H read contract response smoothResponse
+    Y m P.samplingRadius price profileFee coord P.radius_pos.le posFee one forward backward
+    op sU path paidRaw paidProfile
+  dsimp only at result
+  simpa only [same] using result
+
+open MeasureTheory Endpoint in
+/-- The nonlinear angular comparison on this same room and on the full
+original Haar body, for arbitrary fixed-cardinality exact moment nodes. -/
+def MaterialHaarRoom.FrozenMomentResponses {P₀:Type*}
+    {law:P₀→∀k,Measure (NativeMarkSource 96 k)} {body:P₀→∀k,Set (NativeMarkSource 96 k)}
+    {N₀:NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} (P:MaterialHaarRoom law body N₀ y)
+    (degree m:ℕ) (price coord:ℝ) : Prop :=
+  ∀ (j:Fin P.count) (c:Model),c∈P.window→∀(d:ℝ)(slots:ℕ)
+    (rule:NativeFixedMomentPacket P.arity degree slots)
+    (response:((StrongDual ℝ Model × ((Model→L[ℝ]Model→L[ℝ]ℝ) ×
+      ((Model→L[ℝ]Model→L[ℝ]ℝ) × (Target × Target))))×Model)→ℝ),
+    ContDiff ℝ ∞ response→∀ (Y:Model)(profileFee:ℝ),0≤profileFee→
+    (∀θ:nativeMomentBody P.arity,∀t∈Icc (0:ℝ) P.samplingRadius,∀k≤degree+1+m,
+      let mark:=P.sheetPolynomial j 1 (c,(P.original j).offset c+t • θ.val j) d
+      ‖iteratedFDeriv ℝ k response ((mark.frequency,(mark.damping,(mark.chirp,
+        (mark.realCoeff 0,mark.imagCoeff 0)))),Y)‖≤profileFee) →
+    let J:=degree+1+m
+    let jets:=fun θ:nativeMomentBody P.arity=>
+      let mark:=P.sheetPolynomial j 1 (c,(P.original j).offset c+P.samplingRadius • θ.val j) d
+      iteratedFDeriv ℝ m (fun u:Model=>response ((mark.frequency,(mark.damping,
+        (mark.chirp,(mark.realCoeff 0,mark.imagCoeff 0)))),u)) Y
+    ‖rule.atoms.read jets-∫θ,jets θ ∂(nativeMomentHaar P.arity)‖≤
+      (nativeMomentHaar P.arity).real univ*
+        (2*(m.factorial:ℝ)*((J.factorial:ℝ)*profileFee*(max 1 price)^J*coord^J)*
+          coord^(degree+1)/(degree.factorial:ℝ))*P.samplingRadius^(degree+1)
+
+open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.frozen_moment_responses
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}
+    {nominal:(Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut)}
+    {upper rawCost margin:ℝ} (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost margin)
+    (whole:W.domain=P.window) (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (positive:∀v:Vg,v≠0→0<met v v) (metric:N.metric=fun _=>met)
+    (source:∀ j:Fin P.count,nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j))
+    (degree m:ℕ) (price:ℝ) (paid:book.GaussianJets δ₁ upper (degree+1+m) price)
+    (coord:ℝ) (one:1≤coord) (forward:‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖≤coord)
+    (backward:‖(nativeMomentEuclidean P.arity).symm.toContinuousLinearMap‖≤coord) :
+    P.FrozenMomentResponses degree m price coord := by
+  intro j c hc d slots rule response reg Y fee hfee read
+  let coefficient:=fun p:NativeMomentSpace P.arity×(ℝ×Model)=>repeatGroundCoefficient 1
+    (P.sheetPolynomial j 1 (p.2.2,(P.original j).offset p.2.2+P.samplingRadius • p.1 j) p.2.1)
+  have member:c∈W.domain:=whole.symm ▸ hc
+  exact menu.fixed_moment_frozen_response anchors hx stamp kernel frames nominal registered
+    positive metric j (source j) c (P.inDomain hc) (W.row_near c member) upper (W.frame_bound c member)
+    degree slots m rule price paid coord one forward backward d coefficient (fun _=>Filter.EventuallyEq.rfl)
+    0 response reg Y fee hfee read
 
 /-- The complete Taylor coefficients of the polynomial chosen on the
 compact-center collar have one joint angular, width and center price.
@@ -23241,6 +23784,11 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
                   P.PolynomialGaussianBounds P.samplingRadius quote.λ quote.gaussianValue ∧
                   (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
                     P.JointCoefficientPrice J bslow Z (jointCost stage)) ∧
+                  (∀ (degree m:ℕ) (price coord:ℝ),book.GaussianJets δ₁ 3 (degree+1+m) price →
+                    1≤coord → ‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖≤coord →
+                    ‖(nativeMomentEuclidean P.arity).symm.toContinuousLinearMap‖≤coord →
+                    (∀ j:Fin P.count,nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j)) →
+                    P.FrozenMomentResponses degree m price coord) ∧
                   ∀ (win:MixedPriceGeometry atlas) (slopePos:0<αt) (slopeOne:αt≤1)
                     (fine:ℝ) (finePos:0≤fine) (smallFine:2*fine≤blockExponent stage/4096)
                     (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
@@ -23569,9 +24117,16 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
       domain,sign,rawFee,polynomial,coefficient,mean⟩:=supply par exponent fitBand coarse
     refine ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
-      domain,sign,?_,polynomial,?_,?_⟩
+      domain,sign,?_,polynomial,?_,?_,?_⟩
     · simpa only [scales,if_pos rfl] using rawFee
     · simpa only [joints,if_pos rfl] using coefficient
+    · intro degree m price coord cost hcoord forward backward body
+      have common:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+        (rawSmooth:=rawSmooth) (U:=U) (terminalWidth:=terminalWidth)
+        anchors hx a charts (centers i) target inverse solve hs rangeχ marked imm rad geom rot hd hsf hds hw
+      exact W.frozen_moment_responses anchors hx _ _ _ domain common positive metric body
+        degree m price cost coord hcoord forward backward
     intro win slopePos slopeOne fine finePos fineBound phase wave
     simpa only [units,if_pos rfl] using mean win slopePos slopeOne fine finePos fineBound phase wave (ordinary.prices 0).1
   · have below:state.amplitude≤entry stage:=by simpa only [if_neg initial] using capped
@@ -23584,9 +24139,16 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
       domain,sign,rawFee,polynomial,coefficient,mean⟩:=MaterialAngularScales.take (supply par band loss bandOK lossPos lossBound) angularScale fitsAngle fixed
     refine ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
-      domain,sign,?_,polynomial,?_,?_⟩
+      domain,sign,?_,polynomial,?_,?_,?_⟩
     · simpa only [scales,if_neg initial] using rawFee
     · simpa only [joints,if_neg initial] using coefficient
+    · intro degree m price coord cost hcoord forward backward body
+      have common:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+        (rawSmooth:=rawSmooth) (U:=U) (terminalWidth:=terminalWidth)
+        anchors hx a charts (centers i) target inverse solve hs rangeχ marked imm rad geom rot hd hsf hds hw
+      exact W.frozen_moment_responses anchors hx _ _ _ domain common positive metric body
+        degree m price cost coord hcoord forward backward
     intro win slopePos slopeOne fine finePos fineBound phase wave
     simpa only [units,if_neg initial] using mean win slopePos slopeOne fine finePos fineBound phase wave (ordinary.prices stage).1
 
@@ -25364,6 +25926,11 @@ end OriginalReferenceSampling
 #print axioms OriginalTerminalTemplates.Anchors.initial_fixed_moment_layouts
 #print axioms OriginalTerminalTemplates.Anchors.initial_fixed_moment_packets
 #print axioms finite_native_moment_rejection
+#print axioms NativeFixedMomentPacket.material_remainder
+#print axioms NativeFixedMomentPacket.frozen_response
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_frozen_response
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.frozen_moment_responses
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_remainder
 #print axioms NativeMomentStrata.select
 #print axioms NativeFixedMomentPacket.physical_velocity
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_strata
