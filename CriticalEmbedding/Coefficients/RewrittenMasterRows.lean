@@ -96,12 +96,11 @@ theorem hessian_eq_padded_group (θ φ : Fin 2 → G → ℝ) (a : Fin 2) (g : G
 private theorem two_covector_coordinates [AddCommGroup X] [Module ℝ X]
     (b : Module.Basis (Fin n) ℝ X) (ξ : Fin 2 → X →ₗ[ℝ] ℝ) (θ φ : ℝ) :
     bilinearCoordinates b (groupTensor ξ θ φ) =
-      Matrix.mul (Matrix.mul (basisFirstMatrix b ξ) (primaryHessian θ φ))
-        (basisFirstMatrix b ξ).transpose := by
+      evaluate (basisFirstMatrix b ξ) (primaryHessian θ φ) := by
   apply Matrix.ext
   intro i j
   change groupTensor ξ θ φ (b i) (b j) = _
-  simp only [groupTensor,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.smulRight_apply,
+  simp only [evaluate,groupTensor,LinearMap.sum_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.smulRight_apply,
     smul_eq_mul,Matrix.mul_apply,Matrix.transpose_apply,basisFirstMatrix,Fin.sum_univ_two]
   ring
 
