@@ -146,6 +146,10 @@ theorem NativePaidWindow.withInertia (pos : 0<n) (axis : R ⊕ (R ⊕ U) ≃ Fin
     (hord : ordinaryInertia (I := I) pos name (fun i => raw (.inl (ordinaryRawInput i))) (n/8) (35*(Nat.sqrt n+1)))
     (hw : NativePaidWindow axis z m raw name ρ sf θ d ds b g pulse lo hi δ C detector) :
     NativePaidInertiaWindow axis z m raw name ρ sf θ d ds b g pulse lo hi δ C detector := by
+  letI : CompactSpace Real.Angle := by
+    letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+    change CompactSpace (AddCircle (2*Real.pi))
+    infer_instance
   let foot : PaidMark n M lo hi → M := Prod.fst
   letI : RiemannianBundle (NativeStress.core (I := I) b foot continuous_fst).Fiber :=
     ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
@@ -164,14 +168,21 @@ theorem NativePaidWindow.withInertia (pos : 0<n) (axis : R ⊕ (R ⊕ U) ≃ Fin
     have h := order_le_sqrt pos
     unfold siteColorBound oldDegree
     omega
+  let G := characterPhysicalFields (Iso := I₀) (z.integerRead axis) (fun j => raw (.inl j))
+  let returns (ε : ℝ) := CoupledQuint.Returns (I := I) pos name (layout m) G θ upperSiteLabel
+    (paidSiteColor (n := n)) d ε (solvedScalarFamily A ds base ε)
+  let B := coupledPhysicalHeld (I := I) (n := n) (V := (NativeStress.core (I := I) b foot continuous_fst).Fiber)
+    foot σ A ds d base (fundedReceiver name) (paidPulse pulse) δ C detector harm
+  unfold NativePaidWindow at hw
   unfold NativePaidInertiaWindow
-  apply PaidPhysicalWindow.add_of_solve _ _ _ _ _ _ _ _ hw
-  intro ε hε hsolve
-  apply coupled_ordinary_inertia pos name foot σ (NativeStress.reading_injective b foot continuous_fst)
-    A hu ds d base (fundedReceiver name) (paidPulse pulse) δ C detector harm (35*(Nat.sqrt n+1))
+  refine PaidPhysicalWindow.add_of_solve (I := I) (V := (NativeStress.core (I := I) b foot continuous_fst).Fiber)
+    returns (fun ε => HeldStressInertia foot σ B (n/8) ε) A ds base B _ _ hw ?_
+  intro ε _ hsolve
+  exact coupled_ordinary_inertia (I := I) (V := (NativeStress.core (I := I) b foot continuous_fst).Fiber)
+    pos name foot σ (NativeStress.reading_injective b foot continuous_fst) A hu ds d base
+    (fundedReceiver name) (paidPulse pulse) δ C detector harm (35*(Nat.sqrt n+1))
     (fun x => (sites x).trans hc) (by rwa [hid]) ε hsolve
-  intro mark i
-  exact (pulseDiagonal_pos pulse (hlo.trans_le mark.2.2.property.1) i).ne'
+    (fun mark i => (pulseDiagonal_pos pulse (hlo.trans_le mark.2.2.property.1) i).ne')
 
 end Paid
 
@@ -293,7 +304,7 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
 variable (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
   (b : Module.Basis (Fin n) ℝ E) (foot : Mark → M) (hfoot : Continuous foot)
 
-private local instance signBundle : RiemannianBundle (NativeStress.core (I := I) b foot hfoot).Fiber :=
+private abbrev signBundle : RiemannianBundle (NativeStress.core (I := I) b foot hfoot).Fiber :=
   ⟨(NativeStress.continuousMetric g b foot hfoot).toRiemannianMetric⟩
 
 /-- The same two indices on the original prescribed stress tensor, for
@@ -304,22 +315,28 @@ theorem originalHeld_signature
     (recv : Fin q → Fin 2) (diag : ℝ × Mark → Fin q → ℝ) (δ : ℝ)
     (C : Matrix (Fin k) (Fin m) ℝ) (det : Fin q → Fin m → ℝ)
     (H : (z : ℝ × Mark) → Fin 2 → Fin k → Old (foot z.2) →L[ℝ] ℝ) (ε : ℝ)
-    (h : HeldStressInertia foot (NativeStress.reading (I := I) b foot hfoot)
-      (coupledPhysicalHeld (n := n) foot (NativeStress.reading (I := I) b foot hfoot) A ds d base recv diag
-        δ C det (NativeStress.pullbackHarmonics b foot hfoot H)) (n/8) ε) :
+    (h :
+      letI : RiemannianBundle (NativeStress.core (I := I) b foot hfoot).Fiber := signBundle g b foot hfoot
+      HeldStressInertia (I := I) (V := (NativeStress.core (I := I) b foot hfoot).Fiber)
+        foot (NativeStress.reading (I := I) b foot hfoot)
+        (coupledPhysicalHeld (I := I) (n := n) (V := (NativeStress.core (I := I) b foot hfoot).Fiber)
+          foot (NativeStress.reading (I := I) b foot hfoot) A ds d base recv diag δ C det
+          (NativeStress.pullbackHarmonics b foot hfoot H)) (n/8) ε) :
     ∀ mark : Mark, ∀ v : Old (foot mark), v ≠ 0 →
       NativeStress.originalHeld foot A ds d base recv diag δ C det H (ε,mark) v = 0 →
       n/8 ≤ sigPos (Stress.referenceNormalSprayStressQuadratic I M (foot mark) v) ∧
       n/8 ≤ sigNeg (Stress.referenceNormalSprayStressQuadratic I M (foot mark) v) := by
+  letI : RiemannianBundle (NativeStress.core (I := I) b foot hfoot).Fiber := signBundle g b foot hfoot
   intro mark v hv hker
   let e := NativeStress.fiberEquiv (I := I) b foot hfoot (ε,mark)
-  have he : e.symm v ≠ 0 := fun h => hv (e.symm.map_eq_zero_iff.mp h)
+  have he : e.symm v ≠ 0 := fun eq => hv (e.symm.injective (eq.trans (map_zero e.symm).symm))
   have hh := NativeStress.nativeHeld_eq_original g b foot hfoot A ds d base recv diag δ C det H (ε,mark)
-  have hk : coupledPhysicalHeld (n := n) foot (NativeStress.reading (I := I) b foot hfoot) A ds d base recv diag
+  have hk : coupledPhysicalHeld (I := I) (n := n) (V := (NativeStress.core (I := I) b foot hfoot).Fiber) foot (NativeStress.reading (I := I) b foot hfoot) A ds d base recv diag
       δ C det (NativeStress.pullbackHarmonics b foot hfoot H) (ε,mark) (e.symm v) = 0 := by
-    rw [hh]
-    change NativeStress.originalHeld foot A ds d base recv diag δ C det H (ε,mark) (e (e.symm v)) = 0
-    rwa [e.apply_symm_apply]
+    calc
+      _ = NativeStress.originalHeld foot A ds d base recv diag δ C det H (ε,mark) (e (e.symm v)) :=
+        DFunLike.congr_fun hh (e.symm v)
+      _ = 0 := by rw [e.apply_symm_apply]; exact hker
   have hsign := h mark (e.symm v) he hk
   change n/8 ≤ sigPos (Stress.referenceNormalSprayStressQuadratic I M (foot mark) (e (e.symm v))) ∧
     n/8 ≤ sigNeg (Stress.referenceNormalSprayStressQuadratic I M (foot mark) (e (e.symm v))) at hsign

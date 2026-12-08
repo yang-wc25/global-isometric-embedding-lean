@@ -9,6 +9,7 @@ spectral mark. The Hessian interpolation fixes the given central Hessian.
 -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 open Set Filter Topology Module GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.Phase1 CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P03
 open scoped ContDiff InnerProductSpace Matrix.Norms.Elementwise ComplexOrder Matrix
@@ -51,8 +52,10 @@ theorem exists_ambient_ordinary_frames (j : S ≃ₗ[ℝ] SymmetricSquare V) (C 
   let v := fun x i => schurCokernelGraph B (A x) (Q₀ i)
   let L := fun x i => (v x i : S)
   have hA : ContDiff ℝ ∞ A := by
+    letI : AddCommGroup (StrongDual ℝ V) := Module.addCommMonoidToAddCommGroup ℝ
+    letI : AddCommGroup (StrongDual ℝ V →L[ℝ] C.ker) := Module.addCommMonoidToAddCommGroup ℝ
     let L : StrongDual ℝ V →L[ℝ] (StrongDual ℝ V →L[ℝ] C.ker) :=
-      (mixedStressRieszPencil j C).toLinearMap.toContinuousLinearMap
+      LinearMap.toContinuousLinearMap (mixedStressRieszPencil j C).toLinearMap
     change ContDiff ℝ ∞ (L ∘ ξ)
     exact L.contDiff.comp hξ
   have hi : (rankQBlockA B B).IsInvertible := by rw [rankQBlockA_self]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
@@ -183,8 +186,8 @@ private theorem smooth_recenteredPhysicalTable (A : P → Fin 2 → Matrix ι (F
     have h1 := contDiffAt_pi.mp (contDiffAt_pi.mp (h 1) i) j
     have he : (fun y => Z y i j) = fun y => ((A y 0 i j : ℝ) : ℂ) + ((A y 1 i j : ℝ) : ℂ)*Complex.I := by
       funext y
-      simp [Z,openedRightTable,physicalRightColumns,
-        Fintype.linearCombination_apply_single,columnsOfRealImag,mul_comm]
+      apply Complex.ext <;> simp [Z,openedRightTable,physicalRightColumns,
+        Fintype.linearCombination_apply_single,columnsOfRealImag]
     rw [he]
     exact (Complex.ofRealCLM.contDiff.contDiffAt.comp x h0).add ((Complex.ofRealCLM.contDiff.contDiffAt.comp x h1).mul contDiffAt_const)
   have hG (i j) : ContDiffAt ℝ ∞ (fun y => rightChartColumns (Z y) g i j) x :=
@@ -262,7 +265,10 @@ theorem exists_ambient_phase_at_elected_rows [FiniteDimensional ℝ P] (r : ℕ)
     rw [hx0,hf0]
     intro hz
     apply hdene
-    simp only [hz,mul_zero,Complex.ofReal_zero]
+    change ((-4 * (phaseRowGram
+      (rightChartColumns (openedRightTable (fun ν => (tab₀ ν).1)) g₀)
+      (rightChartColumns (openedRightTable (fun ν => (tab₀ ν).2)) g₀) 0 1).im : ℝ) : ℂ) = 0
+    rw [hz,mul_zero,Complex.ofReal_zero]
   have hseed : phaseCompatibilityMatrix X₀ F₀ = 0 ∧ (phaseRowGram X₀ F₀ 0 1).im ≠ 0 ∧
       (phaseRowGram X₀ F₀).PosDef ∧ H₀.transpose = H₀ ∧ H₀ * X₀ = F₀ ∧ (phaseImaginaryWeight H₀).PosDef := by
     refine ⟨?_,hi,?_,hgauss.1,?_,hgauss.2.2.1⟩ <;> rw [hx0,hf0]
@@ -285,9 +291,9 @@ theorem exists_ambient_phase_at_elected_rows [FiniteDimensional ℝ P] (r : ℕ)
   have hpair : Continuous (fun v : Matrix ι (Fin 2) ℂ × Matrix ι (Fin 2) ℂ =>
       (phaseRowGram v.1 v.2 0 1).im) := by
     let T := fun v : Matrix ι (Fin 2) ℂ × Matrix ι (Fin 2) ℂ => phaseRowGram v.1 v.2
-    have hT : Continuous T := continuous_const.smul
-      ((continuous_fst.matrix_conjTranspose.matrix_mul continuous_snd).sub
-        (continuous_snd.matrix_conjTranspose.matrix_mul continuous_fst))
+    have hT : Continuous T := by
+      dsimp only [T,phaseRowGram]
+      fun_prop
     exact Complex.continuous_im.comp (hT.matrix_elem 0 1)
   have hi' := (hpair.continuousAt.comp (hcols.1.prodMk hcols.2)).eventually_ne
     (show (phaseRowGram (U x₀) (T x₀) 0 1).im ≠ 0 by simpa only [hU₀,hT₀] using hi)

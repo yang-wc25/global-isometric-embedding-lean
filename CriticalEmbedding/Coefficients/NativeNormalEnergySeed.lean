@@ -234,7 +234,9 @@ theorem normal_marked_tests_of_paid_window (hn : 100 ≤ n) (hq : q=(n-1).choose
       (hf θ) C r hl hc D v
     refine ⟨H,?_,hD,hv⟩
     intro i _
-    simpa only [coefficientRadial,EuclideanSpace.basisFun_apply] using hrad i
+    change (∑ j : Fin 4, inner ℝ (C i (EuclideanSpace.single j 1))
+      (H i (EuclideanSpace.single j 1))) = 0
+    exact hrad i
   · intro φ hne l hl
     let z := mark φ
     have hV : Module.finrank ℝ (V z) = (n+1).choose 2 := by
@@ -245,7 +247,8 @@ theorem normal_marked_tests_of_paid_window (hn : 100 ≤ n) (hq : q=(n-1).choose
       simpa only [Module.finrank_fin_fun] using Submodule.finrank_le (B z).toLinearMap.range
     have hk := (B z).toLinearMap.finrank_range_add_finrank_ker
     have hd := stressHeldCount (by omega : 0<n)
-    exact actual_two_mark_joint_rank hn A hA (R θ) (R φ) κ hκ (hf θ) (hf φ) (by omega)
+    have hker : 2*n-1 ≤ Module.finrank ℝ (B z).toLinearMap.ker := by omega
+    exact actual_two_mark_joint_rank hn A hA (R θ) (R φ) κ hκ (hf θ) (hf φ) hker
       (fun _ => accelerationEnergyCoordinates) θ φ hne C hc l hl
 
 end Marked
