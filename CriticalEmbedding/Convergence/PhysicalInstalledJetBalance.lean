@@ -158,6 +158,7 @@ theorem nativeInstallation_balance_jet (g : MetricData) (F : ℕ → M → Y) (H
   let S := nativeInstallationRemainder g (F 0) H m μ e c s
   let E := fun i ↦ nativeInstallationStage F H slope i e c s
   let weight := fun i ↦ (slope i / μ)^2
+  let part : ℕ → X → ChartForm X := fun i z ↦ weight i • E i z
   have aff : ContDiffAt ℝ ∞ (fun z : X ↦ c + (s : ℝ) • z) y :=
     (contDiff_const.add (((s : ℝ) • ContinuousLinearMap.id ℝ X).contDiff)).contDiffAt
   have hz : c + (s : ℝ) • y ∈ e.target := hy
@@ -167,26 +168,39 @@ theorem nativeInstallation_balance_jet (g : MetricData) (F : ℕ → M → Y) (H
   have Hreg (i : ℕ) (hi : i ∈ Finset.range m) : ContDiffAt ℝ k (nativeInstallationDebit (H i) e c s) y :=
     (((maximalTensorCoordinates_contDiffOn he (hH i (Finset.mem_range.mp hi)).2).contDiffAt
       (e.open_target.mem_nhds hz)).comp y aff).of_le (by simp)
-  have hS : ContDiffAt ℝ k S y :=
-    ((Rreg 0 (Nat.zero_le m)).sub (ContDiffAt.sum Hreg)).const_smul _
+  have hS : ContDiffAt ℝ k S y := by
+    change ContDiffAt ℝ k (fun z : X ↦ (μ^2)⁻¹ •
+      (nativeInstallationMetric g (F 0) e c s z -
+        ∑ i ∈ Finset.range m, nativeInstallationDebit (H i) e c s z)) y
+    exact ((Rreg 0 (Nat.zero_le m)).sub
+      (ContDiffAt.sum (f := fun i ↦ nativeInstallationDebit (H i) e c s) Hreg)).const_smul ((μ^2)⁻¹)
   have hE (i : ℕ) (hi : i ∈ Finset.range m) : ContDiffAt ℝ k (E i) y := by
     change ContDiffAt ℝ k (nativeInstallationStage F H slope i e c s) y
     rw [nativeInstallationStage_eq g F H slope i e c s]
+    change ContDiffAt ℝ k (fun z : X ↦ ((slope i)^2)⁻¹ •
+      (nativeInstallationMetric g (F i) e c s z -
+       nativeInstallationMetric g (F (i+1)) e c s z - nativeInstallationDebit (H i) e c s z)) y
     have him := Finset.mem_range.mp hi
-    exact (((Rreg i him.le).sub (Rreg (i+1) (by omega))).sub (Hreg i hi)).const_smul _
-  have mix (i : ℕ) (hi : i ∈ Finset.range m) : ContDiffAt ℝ k (weight i • E i) y :=
-    (hE i hi).const_smul _
+    exact (((Rreg i him.le).sub (Rreg (i+1) (by omega))).sub (Hreg i hi)).const_smul (((slope i)^2)⁻¹)
+  have mix (i : ℕ) (hi : i ∈ Finset.range m) : ContDiffAt ℝ k (part i) y := by
+    change ContDiffAt ℝ k (fun z : X ↦ weight i • E i z) y
+    exact (hE i hi).const_smul (weight i)
   have germ : chartHistoryTensor g ((s : ℝ)*μ) (F m) (nativeChart e c s) =ᶠ[𝓝 y]
-      S - (fun z ↦ ∑ i ∈ Finset.range m, weight i • E i z) :=
+      S - (fun z : X ↦ ∑ i ∈ Finset.range m, part i z) :=
     Filter.eventuallyEq_of_mem ((nativeChart e c s).open_target.mem_nhds hy)
       (fun _ hz' ↦ nativeInstallation_balance g F H slope m hμ hslope e he c s hz')
   change iteratedFDeriv ℝ k _ y = iteratedFDeriv ℝ k S y -
     ∑ i ∈ Finset.range m, weight i • iteratedFDeriv ℝ k (E i) y
-  rw [(germ.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_sub_apply hS
-    (ContDiffAt.sum (f := fun i ↦ weight i • E i) mix),
-    iteratedFDeriv_fun_sum_apply (f := fun i ↦ weight i • E i) mix]
-  congr 1
-  exact Finset.sum_congr rfl (fun i hi ↦ iteratedFDeriv_const_smul_apply (hE i hi))
+  rw [(germ.iteratedFDeriv ℝ k).eq_of_nhds,
+    iteratedFDeriv_sub_apply (f := S) (g := fun z : X ↦ ∑ i ∈ Finset.range m, part i z)
+      hS (ContDiffAt.sum (f := part) mix),
+    iteratedFDeriv_fun_sum_apply (f := part) mix]
+  apply congrArg (fun Z : ContinuousMultilinearMap ℝ (fun _ : Fin k ↦ X) (ChartForm X) ↦
+    iteratedFDeriv ℝ k S y - Z)
+  apply Finset.sum_congr rfl
+  intro i hi
+  change iteratedFDeriv ℝ k (fun z : X ↦ weight i • E i z) y = _
+  exact iteratedFDeriv_const_smul_apply' (a := weight i) (hE i hi)
 
 /-- Charge the slow remainder and each realized error in their own chart
 operator norms. No value or derivative of the final residual is required
@@ -206,8 +220,11 @@ theorem nativeInstallation_jet_le (g : MetricData) (F : ℕ → M → Y) (H : �
   refine (norm_sub_le _ _).trans (add_le_add slow ((norm_sum_le _ _).trans ?_))
   apply Finset.sum_le_sum
   intro i hi
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (slope i / μ))]
-  exact mul_le_mul_of_nonneg_left (stages i (Finset.mem_range.mp hi)) (sq_nonneg _)
+  have bound := ContinuousMultilinearMap.opNorm_smul_le ((slope i / μ)^2)
+    (iteratedFDeriv ℝ k (nativeInstallationStage F H slope i e c s) y)
+  rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (slope i / μ))] at bound
+  exact bound.trans (mul_le_mul_of_nonneg_left
+    (stages i (Finset.mem_range.mp hi)) (sq_nonneg (slope i / μ)))
 
 /-- The fixed installed chart may already have been selected to satisfy
 geometric shape margins. Its actual finite debit and error jets at orders

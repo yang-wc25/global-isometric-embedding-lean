@@ -79,7 +79,7 @@ def ConstructedPhysicalEndpoint (A : BufferedScalarAtlas ι n M) (B : ℕ → Tr
     (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
     let F := fun x => installedPosition Fstar start.position ((s : ℝ)*μ) x +
       ∑' j, ((s : ℝ)*μ) • PhysicalIterationState.move (state j) (state (j+1)) x
-    ContMDiff IM IY ∞ F ∧ IsEmbedding F ∧ (∀ x : M, Function.Injective (mfderiv IM IY F x)) ∧
+    ContMDiff IM IY ∞ F ∧ Topology.IsEmbedding F ∧ (∀ x : M, Function.Injective (mfderiv IM IY F x)) ∧
       inducedMetric (I := IM) F = fun x => (g.inner x).toLinearMap₁₂
 
 /-- All operational data remaining after fixing a first entrance: a
@@ -194,7 +194,8 @@ theorem exists_fixedBlock_constructed_endpoint [CompactSpace M] [T2Space M]
     (mul_le_mul_of_nonneg_left fees.valueBudget (norm_nonneg project)) fees.valueStep
     (by simpa only [hF0] using height) chord separation fees.derivativeStep
   refine ⟨entry,state,hzero,hstrict,hstart,legal,fun j => ?_,?_⟩
-  · simpa only [dist_zero_left] using near j
+  · have hj : dist (0 : A.JetSpace c s 0 3 Y) ((state j).low A c s) < ρ / 4 := near j
+    exact (dist_zero_left ((state j).low A c s)) ▸ hj
   · have ueq (j : ℕ) (x : M) : U j x = σ • PhysicalIterationState.move (state j) (state (j+1)) x := by
       change μ • ((s : ℝ) • _) = ((s : ℝ)*μ) • _
       rw [smul_smul,mul_comm μ]

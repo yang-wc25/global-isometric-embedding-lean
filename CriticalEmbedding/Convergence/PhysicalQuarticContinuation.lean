@@ -42,14 +42,10 @@ def field (i : Fin 4) : M → Y := Q.mean i + ∑ j, Q.realField i j
 
 theorem field_smooth (i : Fin 4) : ContMDiff IM IY ∞ (Q.field i) := by
   classical
-  have reg (S : Finset (Fin (Q.count i))) : ContMDiff IM IY ∞ (∑ j ∈ S, Q.realField i j) := by
-    induction S using Finset.induction_on with
-    | empty => simpa only [Finset.sum_empty] using
-        (contMDiff_const : ContMDiff IM IY ∞ (fun _ : M ↦ (0 : Y)))
-    | @insert j S hj ih =>
-      rw [Finset.sum_insert hj]
-      exact (Q.realSmooth i j).add ih
-  exact (Q.meanSmooth i).add (reg Finset.univ)
+  change ContMDiff IM IY ∞ (Q.mean i + ∑ j : Fin (Q.count i), Q.realField i j)
+  exact (Q.meanSmooth i).add
+    (contMDiff_finsetSum' (t := Finset.univ) (f := Q.realField i)
+      (fun j _ ↦ Q.realSmooth i j))
 
 def displacement (t : ℝ) : M → Y :=
   quarticPosition t (Q.field 0) (Q.field 1) (Q.field 2) (Q.field 3)
@@ -71,11 +67,24 @@ theorem coefficient_apply (T : SymTensor) (F : M → Y) (μ : ℝ) (i : Fin 4)
     (x : M) (a d : TangentSpace IM x) :
     quarticDefectCoefficient μ T F (Q.field 0) (Q.field 1) (Q.field 2) (Q.field 3) i x a d =
       Q.forcing T i x a d - linearStrain (I := IM) μ F (Q.field i) x a d := by
-  fin_cases i
-  · change -_ = 0 - _; ring
-  · change _ - (_ + _) = (_ - _) - _; ring
-  · change -(_ + _) = -_ - _; ring
-  · change -(_ + _ + _) = -(_ + _) - _; ring
+  let L (h : Fin 4) : Tensor := linearStrain (I := IM) μ F (Q.field h)
+  let G₀ : Tensor := inducedMetric (I := IM) (Q.field 0)
+  let G₁ : Tensor := inducedMetric (I := IM) (Q.field 1)
+  let C₀₁ : Tensor := metricCrossTerm (I := IM) (Q.field 0) (Q.field 1)
+  let C₀₂ : Tensor := metricCrossTerm (I := IM) (Q.field 0) (Q.field 2)
+  have eqn : quarticDefectCoefficient μ T F (Q.field 0) (Q.field 1)
+      (Q.field 2) (Q.field 3) i = Q.forcing T i - L i := by
+    fin_cases i
+    · change -(L 0) = (0 : Tensor) - L 0
+      exact (zero_sub (L 0)).symm
+    · change T.val - (L 1 + G₀) = (T.val - G₀) - L 1
+      abel
+    · change -(L 2 + C₀₁) = -C₀₁ - L 2
+      abel
+    · change -(L 3 + C₀₂ + G₁) = -(C₀₂ + G₁) - L 3
+      abel
+  simpa only [Pi.sub_apply, LinearMap.sub_apply, L] using
+    congrArg (fun H : Tensor ↦ H x a d) eqn
 
 end QuarticPacketFamily
 
@@ -98,8 +107,8 @@ structure QuarticPacketSlot (Q : QuarticPacketFamily n M) (T : SymTensor)
   demodulated : ∀ y ∈ window, ∀ j,
     let γ := fun (P : M → Y) (t : ℝ) ↦ quarticPacketComponent e a d
       (inducedMetric (I := IM) (fun x ↦ F x + t • P x)) y
-    (carrier j y)⁻¹ * ((deriv (γ (Q.realField i j)) 0 : ℂ) +
-      Complex.I * (deriv (γ (Q.imagField i j)) 0 : ℂ)) =
+    (carrier j y)⁻¹ * (Complex.ofReal (deriv (γ (Q.realField i j) : ℝ → ℝ) (0 : ℝ)) +
+      Complex.I * Complex.ofReal (deriv (γ (Q.imagField i j) : ℝ → ℝ) (0 : ℝ))) =
       (μ : ℂ) * (principal j y + (Q.wavelength i j : ℂ) * transport j y)
   meanFee : ℝ
   transportFee : Fin (Q.count i) → ℝ
@@ -331,7 +340,7 @@ theorem exists_guarded_quartic_packet
         let γ := fun (W : N → Eu (criticalDim n)) (t : ℝ) =>
           quarticPacketComponent d v z (inducedMetric (I := 𝓘(ℝ,Eu n)) (fun y ↦ G y + t • W y)) x
         a x ≠ 0 ∧
-        (a x)⁻¹ * ((deriv (γ WR) 0 : ℂ) + Complex.I * (deriv (γ WI) 0 : ℂ)) =
+        (a x)⁻¹ * (Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ))) =
           (μ : ℂ) * (principal + (w : ℂ) * transport) ∧
         quarticPacketComponent d v z (linearStrain (I := 𝓘(ℝ,Eu n)) μ G WR) x =
           (a x * principal).re + w * (a x * transport).re := by
@@ -364,7 +373,7 @@ theorem exists_guarded_quartic_packet
   intro x hx v z D Γ L q principal transport γ
   have unit : a x ≠ 0 := Finset.prod_ne_zero_iff.mpr fun l _ ↦ zpow_ne_zero _ (Complex.exp_ne_zero _)
   obtain ⟨_, _, hdem⟩ := observed x hx v z
-  have dem : (a x)⁻¹ * ((deriv (γ WR) 0 : ℂ) + Complex.I * (deriv (γ WI) 0 : ℂ)) =
+  have dem : (a x)⁻¹ * (Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ))) =
       (μ : ℂ) * (principal + (w : ℂ) * transport) := by
     refine hdem.trans ?_
     dsimp only [principal, transport]

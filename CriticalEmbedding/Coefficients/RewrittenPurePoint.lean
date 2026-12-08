@@ -32,13 +32,14 @@ private theorem pointRead_first (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en
         (fallback (I := O ⊕ Moved inc o) (keptScale c o)) (.inl (.inl a))
         (pointReadIndex (inc := inc) (m := m) o j) := by
   rcases j with z | (b | y)
-  · change (if (.inr (.inl a) : OldVertices L A O Q T) = .inl z then (1:ℝ) else 0) = 0
-    simp
-  · change (if (.inr (.inl a) : OldVertices L A O Q T) = .inr (.inl b) then (1:ℝ) else 0) =
-      (if (.inr (.inl a) : OldVertices (Kept o) A (O ⊕ Moved inc o) Q T) = .inr (.inl b) then (1:ℝ) else 0)
-    simp
-  · change (if (.inr (.inl a) : OldVertices L A O Q T) = .inr (.inr y) then (1:ℝ) else 0) = 0
-    simp
+  · change elementaryCoordinate (.inr (.inl a) : OldVertices L A O Q T) (.inl z) = 0
+    simp [elementaryCoordinate]
+  · change elementaryCoordinate (.inr (.inl a) : OldVertices L A O Q T) (.inr (.inl b)) =
+      elementaryCoordinate (.inr (.inl a) : OldVertices (Kept o) A (O ⊕ Moved inc o) Q T)
+        (.inr (.inl b))
+    simp [elementaryCoordinate]
+  · change elementaryCoordinate (.inr (.inl a) : OldVertices L A O Q T) (.inr (.inr y)) = 0
+    simp [elementaryCoordinate]
 
 /-- No active line or disabled bank can change a pure point formal
 rank. The original old matrix is pulled back from the tested funded
@@ -278,8 +279,16 @@ theorem ae_raw_purePoint_rank [CompactSpace M] (pos : 0<n) (hn : 12 ≤ n)
     hK.trans (by simpa using Fintype.card_le_of_injective j j.injective)
   let W := {w : CharacterNumbers n U V (Bank n) | smallNumericalRegisters (J := Free n (I₀ ⊕ Edge (oldIncidence pos))) K w}
   have hopen : IsOpen (num ⁻¹' W) := (smallNumericalRegisters_open K).preimage num.continuous
-  obtain ⟨w,_,hw⟩ := smallNumericalRegisters_in_open (J := Free n (I₀ ⊕ Edge (oldIncidence pos)))
-    K (cap u₀) (cap v₀) (cap v₀) (Set.univ : Set (CharacterNumbers n U V (Bank n))) isOpen_univ ⟨0,Set.mem_univ _⟩
+  let whole : Set (CharacterNumbers n U V (Bank n)) := Set.univ
+  have wholeOpen : IsOpen whole := isOpen_univ
+  have wholeNonempty : whole.Nonempty := ⟨0,Set.mem_univ _⟩
+  have enoughU : K ≤ Fintype.card U := cap u₀
+  have enoughV : K ≤ Fintype.card V := cap v₀
+  have chosen : (whole ∩ W).Nonempty := smallNumericalRegisters_in_open
+    (O := OldLine n) (U := U) (A := Bank n) (L := V) (B := Bank n) (R := V)
+    (J := Free n (I₀ ⊕ Edge (oldIncidence pos))) K enoughU enoughV enoughV
+    whole wholeOpen wholeNonempty
+  obtain ⟨w,_,hw⟩ := chosen
   have hne : (num ⁻¹' W).Nonempty := ⟨num.symm w,by simpa [W] using hw⟩
   obtain ⟨u,hu,he⟩ := ((frequently_ae_mem_iff.mpr (hopen.measure_pos volume hne).ne').and_eventually hall).exists
   exact he hu

@@ -77,9 +77,13 @@ theorem original_material_time_window (pos neg : D → ℝ) (good : D → Prop) 
     (half_pos slope) (by
       intro x hx
       have endpoints := sub hx
-      obtain ⟨t,ht,target,_,inv⟩ := exists_unique_interior_center_of_deriv_floor (lt.trans tr) (half_pos slope)
-        (fun s hs => (point x hx s hs).2.le) ((lt_add_of_pos_right _ hη).trans endpoints.1.2)
-        ((lt_add_of_pos_right _ hη).trans endpoints.2)
+      have below : ratio (x,l)<quadraticSurd q :=
+        (lt_add_of_pos_right (ratio (x,l)) hη).trans endpoints.1.2
+      have above : quadraticSurd q<ratio (x,r) :=
+        (lt_add_of_pos_right (quadraticSurd q) hη).trans endpoints.2
+      obtain ⟨t,ht,target,_,inv⟩ := exists_unique_interior_center_of_deriv_floor
+        (f := fun s => ratio (x,s)) (α := quadraticSurd q) (lt.trans tr) (half_pos slope)
+        (fun s hs => (point x hx s hs).2.le) below above
       have ht' := Ioo_subset_Icc_self ht
       exact ⟨t,ht,target,inv,(point x hx t ht').1.2.2.2,((half_pos slope).trans (point x hx t ht').2).ne'⟩)
   have base : τ c=t₀ := (((cert c cO).2.2.1 t₀ ⟨lt.le,tr.le⟩).mp (germ.eq_of_nhds.trans hit)).symm
@@ -91,7 +95,7 @@ theorem original_material_time_window (pos neg : D → ℝ) (good : D → Prop) 
   have grade := original_finite_grade_window pos neg center q bg ng at₀.2.2.2
   have τbase : (c,τ c)=center := Prod.ext rfl base
   have exacts : ∀ᶠ x in 𝓝 c,pos (x,τ x)/|neg (x,τ x)|=quadraticSurd q :=
-    (openO.mem_nhds cO).mono fun x hx => (cert x hx).2.1
+    Filter.eventually_of_mem (openO.mem_nhds cO) fun x hx => (cert x hx).2.1
   obtain ⟨O',openO',memO',width,price,hw,hp,bands⟩ := grade.moving_centers (fun x => (x,τ x)) c
     τbase (continuousAt_id.prodMk (sτ.contDiffAt (openO.mem_nhds cO)).continuousAt) exacts
   refine ⟨l,r,σ/2,η,width,price,O∩O',τ,oldL,lt,tr,oldR,half_pos slope,hη,hw,hp,openO.inter openO',

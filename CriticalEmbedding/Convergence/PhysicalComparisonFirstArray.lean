@@ -55,7 +55,17 @@ private theorem comparison_native_position (A : BufferedScalarAtlas ι n M) (c :
 
 private theorem comparison_jet_norm_smul {U Z : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] {k : ℕ} (c : ℝ) (L : U [×k]→L[ℝ] Z) :
-    ‖c • L‖ = |c|*‖L‖ := by rw [norm_smul,Real.norm_eq_abs]
+    ‖c • L‖ = |c| * ‖L‖ := by
+  by_cases h : c = 0
+  · simp [h]
+  have upper := ContinuousMultilinearMap.opNorm_smul_le c L
+  have lower := ContinuousMultilinearMap.opNorm_smul_le c⁻¹ (c • L)
+  rw [Real.norm_eq_abs] at upper
+  rw [smul_smul, inv_mul_cancel₀ h, one_smul, Real.norm_eq_abs, abs_inv] at lower
+  refine le_antisymm upper ?_
+  calc
+    |c| * ‖L‖ ≤ |c| * (|c|⁻¹ * ‖c • L‖) := mul_le_mul_of_nonneg_left lower (abs_nonneg _)
+    _ = ‖c • L‖ := by rw [← mul_assoc, mul_inv_cancel₀ (abs_pos.mpr h).ne', one_mul]
 
 /-- Estimate on the full ordered multilinear jet before multiplying by
 a width. The term from the constant target translation vanishes. -/
@@ -88,10 +98,13 @@ private theorem comparison_first_array_jet (A : BufferedScalarAtlas ι n M) (c :
   rw [array,norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
   change ‖iteratedFDeriv ℝ (j+1) (ref + μ • w - fun _ => k) z‖ ≤
     ‖iteratedFDeriv ℝ (j+1) ref z‖ + μ*‖iteratedFDeriv ℝ (j+1) w z‖
-  rw [iteratedFDeriv_sub_apply (hr.add (hw.const_smul μ)) contDiffAt_const,
-    iteratedFDeriv_const_of_ne (by omega : j+1 ≠ 0) k,Pi.zero_apply,sub_zero,
-    iteratedFDeriv_add_apply hr (hw.const_smul μ),iteratedFDeriv_const_smul_apply hw]
-  exact (norm_add_le _ _).trans_eq (by rw [comparison_jet_norm_smul,abs_of_nonneg hμ])
+  have hs : ContDiffAt ℝ (j+1 : ℕ) (μ • w) z := hw.const_smul μ
+  have hsum : ContDiffAt ℝ (j+1 : ℕ) (ref + μ • w) z := hr.add hs
+  rw [iteratedFDeriv_sub_apply (f := ref + μ • w) (g := fun _ : X => k) hsum contDiffAt_const,
+    iteratedFDeriv_const_of_ne (by omega : j+1 ≠ 0) k, Pi.zero_apply, sub_zero,
+    iteratedFDeriv_add_apply (f := ref) (g := μ • w) hr hs,
+    iteratedFDeriv_const_smul_apply (a := μ) (f := w) hw]
+  exact (norm_add_le _ _).trans_eq (by rw [comparison_jet_norm_smul μ (iteratedFDeriv ℝ (j+1) w z), abs_of_nonneg hμ])
 
 private theorem comparison_fee_le_sum (f : ℕ → ℝ) {j J : ℕ} (hj : j ≤ J) :
     f j ≤ ∑ i : Fin (J+1), max 0 (f i.val) := by

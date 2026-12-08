@@ -17,6 +17,19 @@ open scoped ContDiff TensorProduct Topology BigOperators
 
 namespace CriticalEmbedding.SignedPencils.P04
 
+private theorem reference_residual_evaluation {V₀ S₀ E₀ N₀ J : Type*}
+    [NormedAddCommGroup V₀] [NormedSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
+    [NormedAddCommGroup E₀] [InnerProductSpace ℝ E₀]
+    [NormedAddCommGroup N₀] [InnerProductSpace ℝ N₀] [FiniteDimensional ℝ N₀]
+    [Fintype J] (j : S₀ ≃ₗ[ℝ] SymmetricSquare V₀)
+    (β : J → StrongDual ℝ V₀) (mask : J → ℝ)
+    (inj : E₀ →L[ℝ] N₀) (vel : J → E₀) (v : V₀) (Q : S₀) :
+    residualShapeDerivative j β mask inj vel v Q =
+      ∑ l,β l v • (mixedStressCovector j (β l) (β l) Q • (mask l • inj (vel l))) := by
+  simp only [residualShapeDerivative,ContinuousLinearMap.sum_apply,
+    ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.smul_apply]
+
 /-- The supported square of the physical covector is precisely its diagonal
 mixed-stress reading on the whole symmetric square. -/
 theorem supported_square_eq_mixed_diagonal {T S : Type*}
@@ -111,7 +124,7 @@ theorem reference_spray_rows_compute_cubic_shape_derivative
   intro x j inj vel β A v Q
   let j' : U ≃ₗ[ℝ] SymmetricSquare E := j.trans (stressFiberEquiv I M (foot x))
   change (residualShapeDerivative j' β (fun l => mask l x) inj vel) (v : E) Q = _
-  simp only [residualShapeDerivative,_root_.sum_apply]
+  rw [reference_residual_evaluation]
   apply Finset.sum_congr rfl
   intro l _
   rw [hρ]
