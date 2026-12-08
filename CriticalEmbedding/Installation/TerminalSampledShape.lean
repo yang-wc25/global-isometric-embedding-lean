@@ -461,6 +461,45 @@ local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 
 
+/-- A single finite-order price for the actual placed mean, purchased after
+that mean and before the observing width. -/
+private theorem native_placed_mean_observation_prices
+    (A : BufferedScalarAtlas ι n M) (center : ι → X) (scale : {r : ℝ // 0 < r})
+    (Pglobal : Convergence.QuarticMeanField n M) (m : ℕ) :
+    ∃ p : ℝ, 0 ≤ p ∧ ∀ δ : ℝ, 0 ≤ δ →
+      let cap := max p (∑ j : Fin (m+3), δ^j.val * p)
+      ∀ i z, z ∈ A.observationSet center scale i →
+        let obs := A.nativeCharts center scale i
+        Endpoint.meanObservationPrice (Pglobal.field ∘ (obs.symm : X → M)) z m δ ≤ cap ∧
+        Convergence.NativePacketBound obs z (m+2) δ Pglobal.field cap := by
+  classical
+  let obs := A.nativeCharts center scale
+  let body := A.observationSet center scale
+  let fieldAt := fun i => Pglobal.field ∘ ((obs i).symm : X → M)
+  have compact (i : ι) : IsCompact (body i) :=
+    nativeOuterCutoff_hasCompactSupport (A.compactCutoff i) (center i) scale
+  have inside (i : ι) : body i ⊆ (obs i).target :=
+    nativeOuterCutoff_support_in_chart (A.supportCutoff i) (center i) scale
+  have smoothAt (i : ι) (z : X) (hz : z ∈ body i) : ContDiffAt ℝ ∞ (fieldAt i) z :=
+    (Pglobal.smooth.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas
+      (nativeChart_mem_maximalAtlas (A.smoothChart i) (center i) scale) (inside i hz))).contDiffAt
+  obtain ⟨p,hp,jet⟩ := Convergence.exists_compact_coefficient_jet_price body compact fieldAt smoothAt 0 (m+3)
+  refine ⟨p,hp,?_⟩
+  intro δ hδ cap i z hz
+  have point : ‖fieldAt i z‖ ≤ p := by
+    simpa only [Nat.add_zero,norm_iteratedFDeriv_zero] using jet i 0 (Nat.zero_le _) z hz
+  have fee : Endpoint.meanObservationPrice (fieldAt i) z m δ ≤ cap := by
+    apply max_le_max point
+    apply Finset.sum_le_sum
+    intro l _
+    apply mul_le_mul_of_nonneg_left _ (pow_nonneg hδ _)
+    rw [norm_iteratedFDeriv_fderiv]
+    simpa only [Nat.add_zero] using jet i (l.val+1) (by have hl := l.isLt; omega) z hz
+  have measured := Endpoint.nativePacketBound_meanObservation Pglobal (obs i) z (inside i hz) m δ hδ
+  exact ⟨fee,measured.1.trans fee,fun k hk => (measured.2 k hk).trans fee⟩
+
+#print axioms native_placed_mean_observation_prices
+
 private theorem sampled_displacement_all_orders (A : BufferedScalarAtlas ι n M)
     (t : ℝ) (ht : 0 < t) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧ ∀ m N : ℕ, ∃ Hu : ℝ, 0 ≤ Hu ∧ ∀ (c : ι → X) (s : {r : ℝ // 0 < r}), (s : ℝ) ≤ 1 →
@@ -7071,6 +7110,120 @@ local notation "RoomResult" => native_funded_room_history_result
   (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
   (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
   ord frame nom starts j ηRow r tol Kname qRad high
+
+/-- Physical amplitudes from the saved funded partition and a specified
+local partition on each of its original compact chart supports. -/
+private theorem native_funded_history_room_amplitudes
+    (history : RoomResult) (centers : Tg.ids → Model) :
+    let part := history.choose
+    let owner := fun l : ↥rg.centers => ag.nativeCharts centers terminalWidth (rg.chart l.val)
+    let K := fun l : ↥rg.centers => owner l '' tsupport (part l)
+    ∀ {tags : ↥rg.centers → Type*} [∀ l, Fintype (tags l)]
+      (θ : ∀ l, SmoothPartitionOfUnity (tags l) 𝓘(ℝ,Model) Model (K l)),
+    let den := fun (l : ↥rg.centers) (z : Model) =>
+      (1-∑ a : tags l, θ l a z)^2 + ∑ a : tags l,(θ l a z)^2
+    let mask := fun (l : ↥rg.centers) (a : tags l) (z : Model) => θ l a z / Real.sqrt (den l z)
+    let amp := fun (l : ↥rg.centers) (a : tags l) (p : M) => Real.sqrt (part l p)*mask l a (owner l p)
+    (∀ l a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (amp l a) ∧
+      tsupport (amp l a) ⊆ tsupport (part l) ∩ (owner l) ⁻¹' tsupport (θ l a)) ∧
+    (∀ l a z, (amp l a ((owner l).symm z))^2 =
+      part l ((owner l).symm z)*(mask l a (owner l ((owner l).symm z)))^2) ∧
+    (∀ l a p, (amp l a p)^2 = part l p *
+      (mask l a (owner l ((owner l).symm (owner l p))))^2) ∧
+    (∀ l p, ∑ a : tags l,(amp l a p)^2 = part l p) ∧
+    ∀ p : M, ∑ l, ∑ a : tags l,(amp l a p)^2 = 1 := by
+  classical
+  intro part owner K tags instTags θ den mask amp
+  have denPos (l : ↥rg.centers) (z : Model) : 0 < den l z := by
+    by_cases ex : ∃ a : tags l, θ l a z ≠ 0
+    · obtain ⟨a,ha⟩ := ex
+      have pos := sq_pos_of_pos (lt_of_le_of_ne ((θ l).nonneg a z) ha.symm)
+      have term := Finset.single_le_sum (s:=Finset.univ) (f:=fun b : tags l => (θ l b z)^2)
+        (fun b _ => sq_nonneg _) (Finset.mem_univ a)
+      exact add_pos_of_nonneg_of_pos (sq_nonneg _) (pos.trans_le term)
+    · push_neg at ex
+      simp only [den,ex,Finset.sum_const_zero,sub_zero,one_pow,
+        zero_pow (by decide : 2≠0),add_zero,zero_lt_one]
+  have maskReg (l : ↥rg.centers) (a : tags l) : ContDiff ℝ ∞ (mask l a) := by
+    have smooth (b : tags l) : ContDiff ℝ ∞ (fun z : Model => θ l b z) :=
+      (θ l b).contMDiff.contDiff
+    have dr : ContDiff ℝ ∞ (den l) :=
+      ((contDiff_const.sub (ContDiff.sum (s:=Finset.univ) (fun b _ => smooth b))).pow 2).add
+        (ContDiff.sum (s:=Finset.univ) (fun b _ => (smooth b).pow 2))
+    exact (smooth a).div (dr.sqrt (fun z => (denPos l z).ne'))
+      (fun z => (Real.sqrt_pos.mpr (denPos l z)).ne')
+  have maskSum (l : ↥rg.centers) (z : Model) (hz : z ∈ K l) :
+      ∑ a : tags l,(mask l a z)^2 = 1 := by
+    have one : (∑ a : tags l,θ l a z) = 1 := by
+      simpa only [finsum_fintype] using (θ l).sum_eq_one hz
+    have de : den l z = ∑ a : tags l,(θ l a z)^2 := by
+      simp only [den,one,sub_self,zero_pow (by decide : 2≠0),zero_add]
+    calc
+      (∑ a : tags l,(mask l a z)^2) = (∑ a : tags l,(θ l a z)^2)/den l z := by
+        simp only [mask,div_pow,Real.sq_sqrt (denPos l z).le,←Finset.sum_div]
+      _ = den l z/den l z := congrArg (fun s:ℝ=>s/den l z) de.symm
+      _ = 1 := div_self (denPos l z).ne'
+  have sqAt (l : ↥rg.centers) (a : tags l) (p : M) :
+      (amp l a p)^2 = part l p*(mask l a (owner l p))^2 := by
+    change (Real.sqrt (part l p)*mask l a (owner l p))^2 = _
+    rw [mul_pow,Real.sq_sqrt (part.nonneg l p)]
+  have regular (l : ↥rg.centers) (a : tags l) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (amp l a) := by
+    intro p
+    by_cases hp : p ∈ tsupport (part l)
+    · have hchart := nativeChart_mem_maximalAtlas (ag.smoothChart (rg.chart l.val))
+          (centers (rg.chart l.val)) terminalWidth
+      have he := contMDiffAt_of_mem_maximalAtlas hchart
+        (show p ∈ (owner l).source from (history.choose_spec.1.1 l hp).1)
+      exact ((history.choose_spec.1.2 l) p).mul
+        ((maskReg l a).contDiffAt.contMDiffAt.comp p he)
+    · have off := notMem_tsupport_iff_eventuallyEq.mp hp
+      have zreg : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun _ : M => (0:ℝ)) p := contMDiffAt_const
+      apply zreg.congr_of_eventuallyEq
+      filter_upwards [off] with p' hp'
+      change part l p' = 0 at hp'
+      change Real.sqrt (part l p') * mask l a (owner l p') = 0
+      rw [hp',Real.sqrt_zero,zero_mul]
+  have supp (l : ↥rg.centers) (a : tags l) : tsupport (amp l a) ⊆ tsupport (part l) := by
+    apply closure_mono
+    intro p hp nz
+    apply hp
+    change Real.sqrt (part l p)*mask l a (owner l p)=0
+    rw [show part l p=0 from nz,Real.sqrt_zero,zero_mul]
+  have innerSupp (l : ↥rg.centers) (a : tags l) (p : M) (hp : p∈tsupport (amp l a)) :
+      owner l p∈tsupport (θ l a) := by
+    have src : p ∈ (owner l).source := (history.choose_spec.1.1 l (supp l a hp)).1
+    have he := (owner l).continuousOn.continuousAt ((owner l).open_source.mem_nhds src)
+    by_contra hn
+    have off := (notMem_tsupport_iff_eventuallyEq.mp hn).comp_tendsto he
+    have vanish : amp l a =ᶠ[𝓝 p] (0 : M→ℝ) := by
+      filter_upwards [off] with p' hzero
+      change θ l a (owner l p') = 0 at hzero
+      change Real.sqrt (part l p')*(θ l a (owner l p')/Real.sqrt (den l (owner l p'))) = 0
+      rw [hzero,zero_div,mul_zero]
+    exact (notMem_tsupport_iff_eventuallyEq.mpr vanish) hp
+  have sqReread (l : ↥rg.centers) (a : tags l) (p : M) :
+      (amp l a p)^2 = part l p*(mask l a (owner l ((owner l).symm (owner l p))))^2 := by
+    rw [sqAt]
+    by_cases hp : part l p=0
+    · simp only [hp,zero_mul]
+    · have src : p∈(owner l).source := (history.choose_spec.1.1 l (subset_tsupport _ hp)).1
+      rw [(owner l).left_inv src]
+  have total (l : ↥rg.centers) (p : M) : ∑ a : tags l,(amp l a p)^2 = part l p := by
+    simp_rw [sqAt]
+    rw [← Finset.mul_sum]
+    by_cases hp : part l p=0
+    · rw [hp,zero_mul]
+    · have active : owner l p ∈ K l := ⟨p,subset_tsupport _ hp,rfl⟩
+      rw [maskSum l _ active,mul_one]
+  refine ⟨fun l a => ⟨regular l a,fun p hp => ⟨supp l a hp,innerSupp l a p hp⟩⟩,
+    fun l a z => sqAt l a ((owner l).symm z),sqReread,total,?_⟩
+  intro p
+  calc
+    (∑ l, ∑ a : tags l,(amp l a p)^2) = ∑ l,part l p :=
+      Finset.sum_congr rfl (fun l _ => total l p)
+    _ = 1 := history.choose_spec.2.1 p
+
+#print axioms native_funded_history_room_amplitudes
 
 private abbrev native_funded_room_history_spent (bought : RoomBook) : Prop :=
   let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
