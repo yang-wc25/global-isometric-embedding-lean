@@ -6988,3 +6988,146 @@ three agents and original owners. Only after the actual failed inputs
 change and full source checks complete may the original43-name gate
 resume. Earlier22accepted remain frozen; MTJ43 are all UNVERIFIED.
 ExactTheorem1, unconditional PrescribedMetricTarget and full build OPEN.
+
+## D112: all nine actual failed inputs repaired by their original owner
+
+D published581357eabcf8ca8db8672a4f3c6fb49f66bb4f5a over the current
+d0d8f350 main. The commit changes exactly the nine diagnosed sources.
+Root obtained each complete source and the complete diff; the same three
+agents independently reviewed3/4/2 files. Their actual source comparisons
+retain the original geometric objects, fees, index quantifiers and budgets.
+
+Integer uses D's narrower explicit original row codomain and standard CLM
+priority. It does not add the alternative local instance from the earlier
+candidate. The eight observation fields are separate, actual germs remain
+the same and off-body readiness is proved pointwise without Fintype of the
+observation index. Transitions explicitly fixes the same two binomial
+coefficients; whether its remaining ring goal elaborates needs native Lean.
+Units directly combines the existing packet equality and covers scale0.
+Terminal only makes both actual fiber domains explicit, retaining the
+original donors, copies, debit and observation universe.
+
+Installed now uses the exact projected-function equalities with the proper
+opposite rewrite directions, and the original telescoping sequence.
+P04 adopts the smaller center-pair and physical-null private proofs.
+The same Z and phi are chosen once and the full center-line statement
+remains for every real t. No proof budget was increased. Parity retains
+the same finite matrix, Hilbert atoms and total degree.
+
+The public mathematical statements retain their original inputs and
+outputs. The previously ill-typed real-to-complex derivative expressions
+and Integer row codomain now have explicit type annotations; not every
+public header is asserted byte-identical. No new imports, manual sorry,
+admit or custom axioms were added. This is source review, not acceptance.
+
+D's separate31-target103-name request7507771609 returned
+service error7507779708: the original lean-builder session was not found
+during upload. Root read the entire response. There is no Lean result for
+that request, and it is not substituted for any MTJ query.
+
+After comparing all3 owned files in full at fresh581357ea, root submitted
+[7507826216](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7507826216):
+only CriticalEmbedding.Endpoint.MaterialTargetJets and the same43 original
+names in their original order. The entire four-line request was read back
+exactly, then registered in
+[7507837857](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7507837857).
+This gate returned actual FAIL7507871608, detailed next. The prior7507474143
+remains a separate terminal FAIL; no duplicate pending or unchanged-input
+retry was introduced. The unchanged MTJ source still has268415characters/
+4687split lines.
+
+Earlier22accepted remain frozen; all43 MTJ exports remain UNVERIFIED.
+Continue the original native receipt and actual-diagnostic repair cycle.
+ExactTheorem1, unconditional PrescribedMetricTarget and full build OPEN.
+
+### Actual D112 MTJ result: four newly Built modules, eight remaining failures
+
+[FAIL7507871608](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7507871608)
+answers the same original43-name request7507826216 at581357ea.
+Root and the original three agents read the entire receipt and1117866
+characters/13508split lines at
+[f080c3d9/runs/20261208-060804-c7507826216](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/f080c3d98f51c6a0b187a12cb3848d661d90ebe7/runs/20261208-060804-c7507826216).
+The original worker2 ran the single lake command for88.3s and exited1;
+total105.1s. The independent query command is absent. All43 requested
+names remain unqueried and UNVERIFIED. Scan and overlays are empty.
+The same282902byte MTJ blob63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7
+was only Ran and had no own declaration diagnostic.
+
+| Newly actual Built module | Seconds | Actual source axiom evidence |
+| --- | ---: | --- |
+| PhysicalPacketUnits |12| All four existing source prints use only the standard3. |
+| PhysicalAnalyticClass |20| No source axiom print in this file; no individual query is claimed. |
+| PhysicalShapePhaseWindow |21| All three source prints use only the standard3. |
+| InstalledQuarticEndpoint |37| All seven source prints use only the standard3. |
+
+TerminalEntry's earlier malformed structures and missing Donor/Copy/plan
+are gone. Its prices, four-part plan and paid-observation source prints
+now use only the standard3. The final physical-terminal-entry declaration
+still contains recovery sorryAx because its affine-chart smoothness proof
+fails at541. ReferencePriceEndpoint's failed consumer also prints sorryAx.
+Integer,Transitions andParity have no source #print axioms at all.
+Integer's native germ declaration still reports compiler recovery. An
+empty manual-placeholder scan does not discharge any of these failures.
+
+| Actual failed source | Remaining native diagnosis |
+| --- | --- |
+| HardyKoszulParityTransport |78:2; apply original single-at-other-index identity before simp unfolds Pi.single. |
+| PhysicalPacketTransitions |423 rewrite under lambdas;434/437 recovered jet-window projections. |
+| PhysicalTerminalEntry |541:27; type the same real identity/scalar smooth map. |
+| PhysicalCorrectionSource |224:31; keep actual5 binders and explicitly recover original N,w,sigma,D,Q. |
+| ReferencePriceEndpoint |254:4; same whole-projected-function identity already Built in Installed. |
+| IntegerModeAssembly |205 original double-CLM norm instance;341 exact original fee association;382/383 missing packet after germ recovery;461 invalid recovered self. |
+| QuarticWeightEndpoint |Early G.field notation and recovery of original geometric parameters;NNReal sum;class scope;same terminal-height function. Later recovery/timeouts remain actual open diagnostics. |
+| JointShapeSchurOpening |282:0 only whole-declaration whnf200000. The two new small helpers have no diagnostic; no precise body hot spot is asserted. |
+
+[7507976326](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7507976326)
+contains concrete original-owner handoffs. D explicitly accepted the
+eight-source repair in7507936029. The original three agents continue the
+Integer/Transitions/Parity, Terminal/Correction/Reference, and Joint
+subsets; root handles QuarticWeightEndpoint. None writes foreign source.
+The formerly repaired four modules are retained.
+
+### QuarticWeightEndpoint: actual dependency and class-scope accounting
+
+[7508039389](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7508039389)
+records the exact distinction. The local zero-argument G notation must
+be parenthesized when used as a field receiver. The first three priced/
+executed/reachable definitions really depend on A,c,s,hs,b,g,Fstar,sigma.
+RecordedWeightResult depends only on the first seven; its multiplier
+continues to be(s:R)*mu. No independent new sigma is introduced.
+Early recovery explains many subsequent missing parameters, so not every
+later error is claimed as an independent missing-binder cause.
+
+The actual Built installedQuarticAmplitude_spec includes both T2SpaceM
+andCompactSpaceM. The native unused-section-variable warning confirms
+both effective instance slots; supplying only T2 would not suffice.
+The original Quartic file placed these classes at332, after their first
+use. Moving that line earlier changes the effective interfaces even
+when their printed header text stays unchanged.
+
+At owner commit451938c261e5e62d2b835fa1b3c5457de8e2d16b, D chose the
+shorter scope move: the original CompactSpace/T2Space line is at308,
+before InstalledWeightResult and its projection. Root and the original
+reuse agent verified both full sources and this exact diff. Thus these
+two intermediate interfaces now require both classes. The general range
+of the earlier InstalledWeightResult definition is narrowed. This is
+explicitly recorded and is not described as an unchanged effective type.
+The later closed-manifold endpoints already had both classes; their
+connectedness/orientation/emptiness scope has not changed.
+
+A more general local definition has been offered to D: use the existing
+finiteExitCap_spec andphysicalInitialAmplitude_spec directly for the same
+chosen h, obtain h<1 from its h<=1/2 bound, and move the original class
+line only before the projection into InstalledQuarticResult. That target
+already requires the two instances. This preserves the first definition's
+general range without changing the actual amplitude, state, fees or map.
+The proof arguments of the initial state agree by proof irrelevance.
+The alternative remains an uncompiled handoff and has not overwritten
+D's source. No full-theorem acceptance is inferred from either option.
+
+All8 owner repair sources at451938c2 and all3 TB09 owned files were
+fully read. Own MTJ remains unchanged. Root's source checks distinguish
+local norm-instance priorities from heartbeat budgets; the standard norms
+are retained and no proof budget is increased. The next native result
+must decide the changed sources. Earlier22accepted remain frozen.
+Theorem1, unconditional PrescribedMetricTarget and full build remain OPEN.
