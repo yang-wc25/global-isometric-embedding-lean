@@ -1,0 +1,122 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T03:21:53Z",
+  "commit_sha": "bb0d842aae6f89ae663923dab4c8659628e03d65",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 10,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P02.HardyKoszulCoordinates",
+    "CriticalEmbedding.SignedPencils.P02.HardySignSymbolEquivariance",
+    "CriticalEmbedding.SignedPencils.P03.FourPointCommonKernel",
+    "CriticalEmbedding.SignedPencils.P03.RealCubicWitnessCharts",
+    "CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation",
+    "CriticalEmbedding.Coefficients.NativeSchurCompressionTransfer",
+    "CriticalEmbedding.Coefficients.NativeMaterialSpectralTime",
+    "CriticalEmbedding.Coefficients.RewrittenPurePoint",
+    "CriticalEmbedding.SignedPencils.P04.ReferenceLeadingCubic",
+    "CriticalEmbedding.Coefficients.KernelJetTransport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P02.hardyKoszulCoordinates_monomial",
+    "CriticalEmbedding.SignedPencils.P02.sphereMatrixToeplitz_intertwines_sign",
+    "CriticalEmbedding.SignedPencils.P02.stableSourceSignEnd_trace",
+    "CriticalEmbedding.SignedPencils.P02.exists_stableSignToeplitz_equivariant",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_common_kernel_neighborhood",
+    "CriticalEmbedding.SignedPencils.P03.four_completion_dimension",
+    "CriticalEmbedding.SignedPencils.P03.real_frozen_cubic_bad_finite_charts",
+    "CriticalEmbedding.SignedPencils.P03.intrinsic_failure_implies_real_stressCubicColumn_bad",
+    "CriticalEmbedding.SignedPencils.P03.real_moving_reading_bad_finite_charts",
+    "CriticalEmbedding.SignedPencils.P04.exists_ordinary_angular_pivot",
+    "CriticalEmbedding.SignedPencils.P04.exists_ordinary_mark_for_nearby_shapes",
+    "CriticalEmbedding.SignedPencils.P04.reference_spray_rows_compute_cubic_shape_derivative",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_schur_mixed_normal",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_mixed_group_geometry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_material_time_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_phase_material_time_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.surjective_kernel_section",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_fderiv_transport",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_fderiv_operator_transport",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_fderiv_reader_transport",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_raw_purePoint_rank"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P02/HardyKoszulCoordinates.lean": {
+      "bytes": 7770,
+      "git_blob_sha": "76a0900bf9736ed031460dea29b41e70be3fe209"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardySignSymbolEquivariance.lean": {
+      "bytes": 10101,
+      "git_blob_sha": "24e56f0824326ec61c4ac82edbf79bc23b43ca63"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointCommonKernel.lean": {
+      "bytes": 29229,
+      "git_blob_sha": "6ca2807f63ba8b3078c0a4a8f0a4eba3c762e490"
+    },
+    "CriticalEmbedding/SignedPencils/P03/RealCubicWitnessCharts.lean": {
+      "bytes": 35665,
+      "git_blob_sha": "db7253e0b629a04bcd179ae351bf08a7903f6a12"
+    },
+    "CriticalEmbedding/SignedPencils/P04/PhysicalShapeContinuation.lean": {
+      "bytes": 21466,
+      "git_blob_sha": "6316732a51a5d094043fb47cda9ddc5dc32dcc31"
+    },
+    "CriticalEmbedding/Coefficients/NativeSchurCompressionTransfer.lean": {
+      "bytes": 11521,
+      "git_blob_sha": "ca1dee050d4f5d6ac28cd86b028f6a94d7b4d741"
+    },
+    "CriticalEmbedding/Coefficients/NativeMaterialSpectralTime.lean": {
+      "bytes": 9586,
+      "git_blob_sha": "1058c14cff7a7648b5263f35a9a1f1f09b43191a"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenPurePoint.lean": {
+      "bytes": 18826,
+      "git_blob_sha": "2fcc5cbf16f3ccda3867f3a313553704b06a4497"
+    },
+    "CriticalEmbedding/SignedPencils/P04/ReferenceLeadingCubic.lean": {
+      "bytes": 8963,
+      "git_blob_sha": "1d721c5fec7fc09951430699be9c58518c728ab6"
+    },
+    "CriticalEmbedding/Coefficients/KernelJetTransport.lean": {
+      "bytes": 7225,
+      "git_blob_sha": "eb96addb82fa76d0205c70ab1006772a25cd4669"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P02.HardyKoszulCoordinates CriticalEmbedding.SignedPencils.P02.HardySignSymbolEquivariance CriticalEmbedding.SignedPencils.P03.FourPointCommonKernel CriticalEmbedding.SignedPencils.P03.RealCubicWitnessCharts CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation CriticalEmbedding.Coefficients.NativeSchurCompressionTransfer CriticalEmbedding.Coefficients.NativeMaterialSpectralTime CriticalEmbedding.Coefficients.RewrittenPurePoint CriticalEmbedding.SignedPencils.P04.ReferenceLeadingCubic CriticalEmbedding.Coefficients.KernelJetTransport",
+      "exit_code": 1,
+      "duration_sec": 292.82,
+      "output_bytes": 1096783
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 323.39
+}
