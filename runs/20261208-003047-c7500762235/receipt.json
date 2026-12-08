@@ -1,0 +1,88 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T00:36:51Z",
+  "commit_sha": "e6bb4a9e94fa536e1a16a80b1de9ee02a0268c82",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 12,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.RewrittenComplementElection",
+    "CriticalEmbedding.Coefficients.FundedRawDeletionWindow",
+    "CriticalEmbedding.Coefficients.NativeGaussianAmbientCoefficients",
+    "CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum",
+    "CriticalEmbedding.Coefficients.NativeSmoothedShapeJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.GlobalThom.small_total_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.GlobalThom.large_total_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_retained_shifted_thom",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_native_good_pair_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_good_path_spheres",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_funded_complements_on_bankLoss",
+    "CriticalEmbedding.Coefficients.FlagStarRows.compact_funded_integer_relation_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.RawSignedProgram.ambientReaders_smooth",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.RawSignedProgram.compact_ambient_gaussian_prices",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalGaussianUnitAt.ordinary_spectrum",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.funded_terminal_shape_jet",
+    "CriticalEmbedding.Coefficients.ReachedShape.smoothed_native_shape_jet_window"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/RewrittenComplementElection.lean": {
+      "bytes": 27358,
+      "git_blob_sha": "835a3ac348fecb46887a788b8c3fbadb8deeea63"
+    },
+    "CriticalEmbedding/Coefficients/FundedRawDeletionWindow.lean": {
+      "bytes": 23195,
+      "git_blob_sha": "0601d6c3a410409b1ffd695075929bbba4be16bd"
+    },
+    "CriticalEmbedding/Coefficients/NativeGaussianAmbientCoefficients.lean": {
+      "bytes": 26551,
+      "git_blob_sha": "9be5872bae866518a902eb7e5849f24ff094d0db"
+    },
+    "CriticalEmbedding/Coefficients/NativeOriginalOrdinarySpectrum.lean": {
+      "bytes": 23397,
+      "git_blob_sha": "159ad1449dc07a0e5bba99a27c53f5d289cfed9d"
+    },
+    "CriticalEmbedding/Coefficients/NativeSmoothedShapeJets.lean": {
+      "bytes": 12546,
+      "git_blob_sha": "db546534f95d192d7438489c9dce75420796a394"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.RewrittenComplementElection CriticalEmbedding.Coefficients.FundedRawDeletionWindow CriticalEmbedding.Coefficients.NativeGaussianAmbientCoefficients CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum CriticalEmbedding.Coefficients.NativeSmoothedShapeJets",
+      "exit_code": 1,
+      "duration_sec": 349.01,
+      "output_bytes": 1760993
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 368.19
+}
