@@ -10877,6 +10877,125 @@ variable (law : pencilShell → ∀ k,Measure (NativeMarkSource 96 k))
   {Fₙ : M → Target} {eₙ : OpenPartialHomeomorph M Model} {scaleₙ : ℝ}
   (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
 
+section RadialField
+
+variable {Z₀ : Type*} [NormedAddCommGroup Z₀] [NormedSpace ℝ Z₀] [FiniteDimensional ℝ Z₀]
+  [MeasurableSpace Z₀] [BorelSpace Z₀]
+  {eb₀ : Basis (Fin n) ℝ Model} {dRow : Model → Model →L[ℝ] Vg →L[ℝ] ObsOut}
+  {ξ₀ : Model × Z₀ → StrongDual ℝ Model} {o₀ : Model × Z₀}
+
+private abbrev radialBasePoint (p : Model × (Z₀ × ℝ)) : Model × Z₀ := (p.1,p.2.1)
+
+private abbrev radialFactor (p : Model × (Z₀ × ℝ)) : ℝ := 1+p.2.2
+
+/-- The native physical pencil on the product of its angular chart and
+one independent positive radial coordinate. The Hessian dilates with
+the phase. A reciprocal change of the two real kernel frames keeps the
+position matrix fixed. -/
+def radialAngularField (G : NativeAngularField N eb₀ dRow ξ₀ o₀)
+    (coeff : Model × (Z₀ × ℝ) → ℝ)
+    (reg : ContDiffOn ℝ ∞ coeff (radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p}))
+    (nz : ∀ p ∈ radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p},coeff p ≠ 0) :
+    NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
+      (o₀.1,(o₀.2,0)) := by
+  let base := fun p : Model × (Z₀ × ℝ) => radialBasePoint p
+  let a := fun p : Model × (Z₀ × ℝ) => radialFactor p
+  let O := base ⁻¹' G.guard ∩ {p | 0 < a p}
+  have bs : ContDiff ℝ ∞ base := by dsimp [base,radialBasePoint]; fun_prop
+  have asmo : ContDiff ℝ ∞ a := by dsimp [a,radialFactor]; fun_prop
+  have maps : MapsTo base O G.guard := fun _ hp => hp.1
+  refine
+    { guard := O
+      isOpen_guard := (G.isOpen_guard.preimage bs.continuous).inter (isOpen_lt continuous_const asmo.continuous)
+      anchor := ⟨G.anchor,by simp [a,radialFactor]⟩
+      inDomain := fun _ hp => G.inDomain _ hp.1
+      right := fun p l => coeff p • G.right (base p) l
+      left := fun p l => (coeff p)⁻¹ • G.left (base p) l
+      hessian := fun p => a p • G.hessian (base p)
+      face := asmo.contDiffOn.smul (G.face.comp bs.contDiffOn maps)
+      smoothRight := fun l => reg.smul ((G.smoothRight l).comp bs.contDiffOn maps)
+      smoothLeft := fun l => (reg.inv nz).smul ((G.smoothLeft l).comp bs.contDiffOn maps)
+      smoothHessian := asmo.contDiffOn.smul (G.smoothHessian.comp bs.contDiffOn maps)
+      physical := fun p hp => (native_sample_radial N.stress (N.metric p.1) eb₀ (N.row p.1)
+        (dRow p.1) _ _ _ _ (G.physical _ hp.1) (a p) (coeff p) hp.2 (nz p hp)).1 }
+
+/-- Joint angular-radial source with the original full covector as its
+pointwise unit mean. The rescaling uses the two actual Gaussian masses,
+so the radial law may be any fixed probability on the admitted interval. -/
+theorem exists_balanced_radial_field (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
+    ∃ R : NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
+        (o₀.1,(o₀.2,0)),
+      R.guard = radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p} ∧
+      (∀ p, R.hessian p = radialFactor p • G.hessian (radialBasePoint p)) ∧
+      ∀ p ∈ R.guard, R.unitColumn p = G.unitColumn (radialBasePoint p) ∧
+        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
+          (radialFactor p • ξ₀ (radialBasePoint p)) (R.right p) (R.left p) (R.hessian p) =
+        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
+          (ξ₀ (radialBasePoint p)) (G.right (radialBasePoint p))
+          (G.left (radialBasePoint p)) (G.hessian (radialBasePoint p)) := by
+  classical
+  let base := fun p : Model × (Z₀ × ℝ) => radialBasePoint p
+  let a := fun p : Model × (Z₀ × ℝ) => radialFactor p
+  let O := base ⁻¹' G.guard ∩ {p | 0 < a p}
+  have bs : ContDiff ℝ ∞ base := by dsimp [base,radialBasePoint]; fun_prop
+  have asmo : ContDiff ℝ ∞ a := by dsimp [a,radialFactor]; fun_prop
+  have maps : MapsTo base O G.guard := fun _ hp => hp.1
+  let plain := radialAngularField N G (fun _ => 1) contDiffOn_const (fun _ _ => one_ne_zero)
+  have op : plain.guard = O := rfl
+  let m := fun p => G.gaussianMass (base p)
+  let m' := plain.gaussianMass
+  have hmass (p) (hp : p ∈ O) : 0 < m p :=
+    nativeGaussianMass_pos _ (G.damping_definite _ hp.1)
+  have hmass' (p) (hp : p ∈ O) : 0 < m' p :=
+    nativeGaussianMass_pos _ (plain.damping_definite _ (op.symm ▸ hp))
+  let c := fun p => Real.sqrt (m p / m' p) / (a p)^2
+  have cpos (p) (hp : p ∈ O) : 0 < c p :=
+    div_pos (Real.sqrt_pos.mpr (div_pos (hmass p hp) (hmass' p hp))) (pow_pos hp.2 2)
+  have reg : ContDiffOn ℝ ∞ c O := by
+    have sm : ContDiffOn ℝ ∞ m O := G.gaussianMass_smooth.comp bs.contDiffOn maps
+    have sm' : ContDiffOn ℝ ∞ m' O := op ▸ plain.gaussianMass_smooth
+    exact ((sm.div sm' (fun p hp => (hmass' p hp).ne')).sqrt
+      (fun p hp => (div_pos (hmass p hp) (hmass' p hp)).ne')).div
+      (asmo.contDiffOn.pow 2) (fun p hp => (pow_pos hp.2 2).ne')
+  let R := radialAngularField N G c reg (fun p hp => (cpos p hp).ne')
+  refine ⟨R,rfl,fun _ => rfl,?_⟩
+  intro p hp
+  have hpO : p ∈ O := hp
+  have ht := hpO.2
+  have hc := cpos p hpO
+  let orig := ξ₀ (base p)
+  let b := G.right (base p)
+  have mixed (t s : ℝ) (ξ β : StrongDual ℝ Model) :
+      mixedStressCovector N.stress (t • ξ) (s • β) = (t*s) • mixedStressCovector N.stress ξ β := by
+    ext q
+    simp [mixedStressCovector,ContinuousLinearMap.comp_apply,mul_assoc]
+  have ground (l : Fin 2) : N.groundVector p.1 (a p • orig) (c p • b l) =
+      (a p*c p) • N.groundVector p.1 orig (b l) := by
+    simp only [NormalMeanChart.groundVector,NormalMeanChart.primaryVector,mixed,metricRowCoefficient,
+      ContinuousLinearMap.smul_comp,map_smul]
+  have energy : N.groundEnergy p.1 (a p • orig) (c p • b 0) (c p • b 1) =
+      (a p*c p)^2 * N.groundEnergy p.1 orig (b 0) (b 1) := by
+    simp only [NormalMeanChart.groundEnergy,ground,norm_smul,Real.norm_eq_abs,
+      abs_of_pos (mul_pos ht hc)]
+    ring
+  have balance : m' p * ((a p)^2 * c p)^2 = m p := by
+    have sq := Real.sq_sqrt (div_pos (hmass p hpO) (hmass' p hpO)).le
+    change m' p * ((a p)^2 * (Real.sqrt (m p / m' p) / (a p)^2))^2 = m p
+    rw [show (a p)^2 * (Real.sqrt (m p / m' p) / (a p)^2) = Real.sqrt (m p / m' p) by
+      field_simp [(pow_pos ht 2).ne'],sq]
+    field_simp [(hmass' p hpO).ne']
+  constructor
+  · change (m' p*(1/2:ℝ)*N.groundEnergy p.1 (a p • orig) (c p • b 0) (c p • b 1)) •
+        mixedStressCovector N.stress (a p • orig) (a p • orig) =
+      (m p*(1/2:ℝ)*N.groundEnergy p.1 orig (b 0) (b 1)) • mixedStressCovector N.stress orig orig
+    rw [energy,mixed,smul_smul,← balance]
+    congr 1
+    ring
+  · exact (native_sample_radial N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
+      _ _ _ _ (G.physical _ hpO.1) (a p) (c p) ht hc.ne').2
+
+end RadialField
+
 /-- Retain the original phase chart, complex Hessian, both ground polarizations
 and the translated angular support which produced one physical Haar column. -/
 structure MaterialHaarField (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
@@ -10901,6 +11020,168 @@ def MaterialHaarField.gaussianParameters {eb : Basis (Fin n) ℝ Model} {k:ℕ}
   (shader.frequency p,(markHessianForm (shader.angular.hessian p) coord Complex.imCLM,
     (markHessianForm (shader.angular.hessian p) coord Complex.reCLM,
       (shader.angular.realGround 0 p,shader.angular.realGround 1 p))))
+
+
+/-- Reserve the last ordinary free coordinate for an independent radial
+draw. The rectangular pivot coordinates stay in the original sheet. -/
+def nativeRadialSourceSplit (k : ℕ) :
+    NativeMarkSource 96 (k+1) ≃L[ℝ] NativeMarkSource 96 k × ℝ :=
+  LinearEquiv.toContinuousLinearEquiv
+    { toFun := fun p => ((p.1,fun i => p.2 i.succ),p.2 0)
+      invFun := fun p => (p.1.1,Fin.cons p.2 p.1.2)
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl
+      left_inv := fun p => by
+        apply Prod.ext rfl
+        funext i
+        refine Fin.cases ?_ (fun j => ?_) i <;> rfl
+      right_inv := fun p => by
+        rcases p with ⟨⟨w,t⟩,s⟩
+        rfl }
+
+def nativeRadialInterval : Set ℝ := Icc (-(1/2:ℝ)) (1/2:ℝ)
+
+theorem nativeRadialInterval_mass : (volume : Measure ℝ) nativeRadialInterval = 1 := by
+  norm_num [nativeRadialInterval,Real.volume_Icc]
+
+def nativeRadialBody {k : ℕ} (K : Set (NativeMarkSource 96 k)) : Set (NativeMarkSource 96 (k+1)) :=
+  nativeRadialSourceSplit k ⁻¹' (K ×ˢ nativeRadialInterval)
+
+def nativeRadialLaw {k : ℕ} (μ : Measure (NativeMarkSource 96 k)) : Measure (NativeMarkSource 96 (k+1)) :=
+  (μ.prod (volume : Measure ℝ)).map (nativeRadialSourceSplit k).symm
+
+theorem nativeRadialLaw_haar {k : ℕ} (μ : Measure (NativeMarkSource 96 k)) [μ.IsAddHaarMeasure] :
+    (nativeRadialLaw μ).IsAddHaarMeasure := by unfold nativeRadialLaw; infer_instance
+
+theorem nativeRadialBody_compact {k : ℕ} {K : Set (NativeMarkSource 96 k)} (hK : IsCompact K) :
+    IsCompact (nativeRadialBody K) := by
+  exact (nativeRadialSourceSplit k).toHomeomorph.isCompact_preimage.mpr (hK.prod isCompact_Icc)
+
+def nativeRadialAngularKey {k : ℕ} (K : Set (NativeMarkSource 96 k)) (t : nativeRadialBody K) : K :=
+  ⟨(nativeRadialSourceSplit k t.val).1,t.property.1⟩
+
+theorem nativeRadialAngularKey_continuous {k : ℕ} (K : Set (NativeMarkSource 96 k)) :
+    Continuous (nativeRadialAngularKey K) :=
+  (continuous_fst.comp ((nativeRadialSourceSplit k).continuous.comp continuous_subtype_val)).subtype_mk _
+
+/-- The newly elected sheet has precisely the product of the original
+angular Haar measure and Lebesgue measure on the fixed radial interval.
+In particular its angular marginal has the original unnormalised mass. -/
+theorem nativeRadialLaw_joint {k : ℕ} (μ : Measure (NativeMarkSource 96 k)) [μ.IsAddHaarMeasure]
+    (K : Set (NativeMarkSource 96 k)) (hK : IsCompact K) :
+    (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)).map
+      (fun t : nativeRadialBody K => nativeRadialSourceSplit k t.val) =
+      (μ.restrict K).prod ((volume : Measure ℝ).restrict nativeRadialInterval) := by
+  letI := nativeRadialLaw_haar μ
+  let L := nativeRadialSourceSplit k
+  have whole := (compactMaterialHaar_spec (nativeRadialBody K) (nativeRadialLaw μ)
+    (nativeRadialBody_compact hK)).2
+  have pre : L.symm ⁻¹' nativeRadialBody K = K ×ˢ nativeRadialInterval := by
+    ext p
+    simp [nativeRadialBody,L]
+  rw [show (fun t : nativeRadialBody K => nativeRadialSourceSplit k t.val) =
+      (L : _ → _) ∘ Subtype.val from rfl,
+    ←Measure.map_map L.continuous.measurable measurable_subtype_coe,whole]
+  change ((Measure.map L.symm (μ.prod volume)).restrict (nativeRadialBody K)).map L = _
+  rw [Measure.restrict_map L.symm.continuous.measurable (nativeRadialBody_compact hK).measurableSet,
+    pre,Measure.map_map L.continuous.measurable L.symm.continuous.measurable,
+    show (L : _ → _) ∘ L.symm = id from funext L.apply_symm_apply,Measure.map_id,
+    Measure.prod_restrict]
+
+theorem nativeRadialLaw_angular {k : ℕ} (μ : Measure (NativeMarkSource 96 k)) [μ.IsAddHaarMeasure]
+    (K : Set (NativeMarkSource 96 k)) (hK : IsCompact K) :
+    (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)).map (nativeRadialAngularKey K) =
+      compactMaterialHaar K μ := by
+  have embed := MeasurableEmbedding.subtypeVal hK.measurableSet
+  apply embed.map_injective
+  rw [Measure.map_map embed.measurable (nativeRadialAngularKey_continuous K).measurable,
+    (compactMaterialHaar_spec K μ hK).2]
+  change Measure.map (Prod.fst ∘ (fun t : nativeRadialBody K => nativeRadialSourceSplit k t.val)) _ = _
+  rw [←Measure.map_map measurable_fst ((nativeRadialSourceSplit k).continuous.measurable.comp measurable_subtype_coe),
+    nativeRadialLaw_joint μ K hK,Measure.map_fst_prod,Measure.restrict_apply_univ,
+    nativeRadialInterval_mass,one_smul]
+
+/-- Elect the joint sheet before the spatial Gaussian plans are selected.
+Its column descends pointwise to the old angular mark, while its phase
+runs over an actual interval of length `r` on every directional fiber. -/
+theorem MaterialHaarField.radial {eb : Basis (Fin n) ℝ Model} {k : ℕ}
+    {K : Set (NativeMarkSource 96 k)} {O : Set Model} {r : ℝ} (hr : 0<r)
+    {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {mark : Model→K→MeanAngularMark n}
+    (shader : MaterialHaarField N eb k K O r mark) :
+    ∃ mark' : Model→nativeRadialBody K→MeanAngularMark n,
+      ∃ shader' : MaterialHaarField N eb (k+1) (nativeRadialBody K) O r mark',
+        ∀z∈O,∀t:nativeRadialBody K,
+          let key := nativeRadialAngularKey K t
+          let old := (z,shader.offset z+r • key.val)
+          let node := (z,shader'.offset z+r • t.val)
+          let α := 1+r*((nativeRadialSourceSplit k t.val).2+1/2)
+          shader'.frequency node=α • shader.frequency old ∧
+          shader'.angular.hessian node=α • shader.angular.hessian old ∧
+          N.primaryIntegrand z (mark' z t)=N.primaryIntegrand z (mark z key) ∧
+          nativePhysicalRatio N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+            (shader'.frequency node) (shader'.angular.right node) (shader'.angular.left node)
+            (shader'.angular.hessian node) =
+          nativePhysicalRatio N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+            (shader.frequency old) (shader.angular.right old) (shader.angular.left old)
+            (shader.angular.hessian old) := by
+  classical
+  let L := nativeRadialSourceSplit k
+  let point := fun p : Model × NativeMarkSource 96 (k+1) => (p.1,L p.2)
+  have sPoint : ContDiff ℝ ∞ point := contDiff_fst.prodMk (L.contDiff.comp contDiff_snd)
+  obtain ⟨R,guard,hessian,column⟩ := exists_balanced_radial_field N shader.angular
+  let anchor := (shader.anchor.1,L.symm (shader.anchor.2,0))
+  let frequency := fun p => radialFactor (point p) • shader.frequency (radialBasePoint (point p))
+  have atAnchor : point anchor = (shader.anchor.1,(shader.anchor.2,0)) := by simp [point,anchor]
+  let field : NativeAngularField N eb (fderiv ℝ N.row) frequency anchor :=
+    { guard := point ⁻¹' R.guard
+      isOpen_guard := R.isOpen_guard.preimage sPoint.continuous
+      anchor := atAnchor.symm ▸ R.anchor
+      inDomain := fun _ hp => R.inDomain _ hp
+      right := fun p => R.right (point p)
+      left := fun p => R.left (point p)
+      hessian := fun p => R.hessian (point p)
+      face := R.face.comp sPoint.contDiffOn (fun _ hp => hp)
+      smoothRight := fun j => (R.smoothRight j).comp sPoint.contDiffOn (fun _ hp => hp)
+      smoothLeft := fun j => (R.smoothLeft j).comp sPoint.contDiffOn (fun _ hp => hp)
+      smoothHessian := R.smoothHessian.comp sPoint.contDiffOn (fun _ hp => hp)
+      physical := fun _ hp => R.physical _ hp }
+  let off := fun z => L.symm (shader.offset z,r/2)
+  let eval := fun z (t:nativeRadialBody K) => (z,off z+r • t.val)
+  let val := fun z (t:nativeRadialBody K) => (z,shader.offset z+r • (nativeRadialAngularKey K t).val)
+  let α := fun (t:nativeRadialBody K) => 1+r*((L t.val).2+1/2)
+  have base (z : Model) (t:nativeRadialBody K) : radialBasePoint (point (eval z t))=val z t := by
+    simp [radialBasePoint,point,eval,val,off,nativeRadialAngularKey,L]
+  have factor (z : Model) (t:nativeRadialBody K) : radialFactor (point (eval z t))=α t := by
+    simp [radialFactor,point,eval,off,α]
+    ring
+  have inside z (hz:z∈O) (t:nativeRadialBody K) : point (eval z t)∈R.guard := by
+    rw [guard]
+    refine ⟨base z t ▸ shader.inside z hz _,?_⟩
+    change 0<radialFactor (point (eval z t))
+    rw [factor]
+    have low : -(1/2:ℝ)≤(L t.val).2 := t.property.2.1
+    exact add_pos_of_pos_of_nonneg one_pos (mul_nonneg hr.le (by linarith))
+  let mark' := fun z t => N.complexColumnMark z (frequency (eval z t)) (field.right (eval z t) 0)
+    (field.right (eval z t) 1) (field.gaussianMass (eval z t))
+  let shader' : MaterialHaarField N eb (k+1) (nativeRadialBody K) O r mark' :=
+    { anchor := anchor,frequency := frequency,angular := field,offset := off
+      offsetSmooth := L.symm.contDiff.comp_contDiffOn (shader.offsetSmooth.prodMk contDiffOn_const)
+      inside := inside,realizes := fun _ _ _ => rfl }
+  refine ⟨mark',shader',?_⟩
+  intro z hz t
+  have hit := column (point (eval z t)) (inside z hz t)
+  refine ⟨?_,?_,?_,?_⟩
+  · change radialFactor (point (eval z t)) • shader.frequency (radialBasePoint (point (eval z t))) = _
+    rw [factor,base]
+  · change R.hessian (point (eval z t))=_
+    rw [hessian,factor,base]
+  · rw [shader.realizes z hz (nativeRadialAngularKey K t)]
+    change N.primaryIntegrand z (N.complexColumnMark _ _ _ _ _) =
+      N.primaryIntegrand z (N.complexColumnMark _ _ _ _ _)
+    rw [N.complexColumnMark_value,N.complexColumnMark_value]
+    change R.unitColumn (point (eval z t))=shader.angular.unitColumn (val z t)
+    rw [hit.1,base]
+  · simpa only [base] using hit.2
 
 /-- One selected normal box yields the same Haar law and full physical
 column throughout its material ball. A sign bound for a stress changes
@@ -11280,6 +11561,21 @@ theorem MaterialHaarRoom.vector_eq (z : Model) (hz : z∈P.window) (j : Fin P.co
   exact nativeMeanGraphRead_menu N P.graph z (P.inDomain hz) (P.inGraph hz) (P.menu z hz)
     P.coordinates rfl j
 
+
+/-- Laws and supports for the first radial election. Only successor
+arities occur in the new room. The old zero index is retained so that
+the family of laws is total. -/
+def nativeRadialLaws {H : Type*} (μ : H→∀k,Measure (NativeMarkSource 96 k))
+    (h : H) : (k : ℕ) → Measure (NativeMarkSource 96 k)
+  | 0 => μ h 0
+  | k+1 => nativeRadialLaw (μ h k)
+
+def nativeRadialBodies {H : Type*} (body : H→∀k,Set (NativeMarkSource 96 k))
+    (h : H) : (k : ℕ) → Set (NativeMarkSource 96 k)
+  | 0 => body h 0
+  | k+1 => nativeRadialBody (body h k)
+
+
 theorem MaterialHaarRoom.vector_smooth (j : Fin P.count) :
     ContDiffOn ℝ ∞ (fun z => P.vector z j) P.window :=
   nativeMeanGraphColumn_smooth N P.graph P.coordinates P.window id contDiffOn_id
@@ -11376,6 +11672,113 @@ def MaterialHaarRoom.PhysicalMeanPrice {m₀:ℕ} (slots:Fin m₀≃Fin P.count)
       let coefficient:=(cover z).selected 0 scalar (equation.readGlobalMeanTensor site.demand z.val)
         (family.labels z j).1 (family.labels z j).2
       if keepFloor then 1≤coefficient else 0<coefficient) ∧ price≤price*site.δ^(-1:ℝ)
+
+/-- The radial variable is added at the menu election, before choosing a
+plan, energy certificate or spatial family. The same material domain,
+coordinate graph, label list and full projected columns therefore feed
+the original spatial-family constructor. Each new actual frequency has
+its own affine radial coordinate in that constructor's sheet. -/
+theorem MaterialHaarRoom.radial_purchase
+    (haar : ∀ h k,(μ h k).IsAddHaarMeasure) (compact : ∀h k,IsCompact (body h k)) :
+    ∃ P' : MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N y,
+      ∃ labels : Fin P.count ≃ Fin P'.count,
+        P'.window=P.window ∧ P'.samplingRadius=P.samplingRadius ∧ P'.basis=P.basis ∧
+        P'.coordinates=P.coordinates ∧ P'.graph=P.graph ∧
+        (∀ j,P'.arity (labels j)=P.arity j+1 ∧ P'.sheet (labels j)=P.sheet j) ∧
+        (∀ z∈P.window,∀ j,
+          N.primaryColumn z (P'.sheetLaw (labels j)) (P'.mark (labels j) z)=
+            N.primaryColumn z (P.sheetLaw j) (P.mark j z) ∧ P'.vector z (labels j)=P.vector z j) ∧
+        (∀ m₀ (slots : Fin m₀ ≃ Fin P.count),EqOn (P'.templateRaw (slots.trans labels)) (P.templateRaw slots) P.window) ∧
+        (∀ m₀ (slots : Fin m₀ ≃ Fin P.count) (I₀ : Type*) [Fintype I₀]
+            (site : MixedPhysicalSite (ℕ⊕ℕ) I₀ n M) (idx : I₀) J v scalar price keep,
+          P.PhysicalMeanPrice slots site idx J v scalar price keep →
+          P'.PhysicalMeanPrice (slots.trans labels) site idx J v scalar price keep) ∧
+        ∀ j,
+          let old := P.original j
+          let fresh := P'.original (labels j)
+          ∃ read : nativeRadialBody (body (P.sheet j) (P.arity j)) ≃ᵐ
+                    nativeRadialBodies body (P'.sheet (labels j)) (P'.arity (labels j)),
+            MeasurePreserving read
+              (compactMaterialHaar (nativeRadialBody (body (P.sheet j) (P.arity j)))
+                (nativeRadialLaw (μ (P.sheet j) (P.arity j)))) (P'.sheetLaw (labels j)) ∧
+            ∀ z∈P.window,∀ t,let key := nativeRadialAngularKey _ t
+              let p := (z,old.offset z+P.samplingRadius • key.val)
+              let q := (z,fresh.offset z+P'.samplingRadius • (read t).val)
+              let α := 1+P.samplingRadius*((nativeRadialSourceSplit _ t.val).2+1/2)
+              fresh.frequency q=α • old.frequency p ∧
+              fresh.angular.hessian q=α • old.angular.hessian p ∧
+              N.primaryIntegrand z (P'.mark (labels j) z (read t))=N.primaryIntegrand z (P.mark j z key) ∧
+              nativePhysicalRatio N.stress (N.metric z) P'.basis (N.row z) (fderiv ℝ N.row z)
+                (fresh.frequency q) (fresh.angular.right q) (fresh.angular.left q) (fresh.angular.hessian q) =
+              nativePhysicalRatio N.stress (N.metric z) P.basis (N.row z) (fderiv ℝ N.row z)
+                (old.frequency p) (old.angular.right p) (old.angular.left p) (old.angular.hessian p) := by
+  classical
+  letI (h : H) (k : ℕ) : (μ h k).IsAddHaarMeasure := haar h k
+  let K := fun j : Fin P.count => body (P.sheet j) (P.arity j)
+  let μ₀ := fun j : Fin P.count => μ (P.sheet j) (P.arity j)
+  let law := fun j : Fin P.count => compactMaterialHaar (nativeRadialBody (K j)) (nativeRadialLaw (μ₀ j))
+  choose marks shaders reading using fun j : Fin P.count => (P.original j).radial P.radius_pos
+  have proj (j : Fin P.count) : (law j).map (nativeRadialAngularKey (K j))=P.sheetLaw j :=
+    nativeRadialLaw_angular (μ₀ j) (K j) (compact _ _)
+  have int (z : Model) (hz : z∈P.window) (j : Fin P.count) :
+      Integrable (fun t => N.primaryIntegrand z (marks j z t)) (law j) := by
+    have h := P.integrable z hz j
+    change Integrable (fun t => N.primaryIntegrand z (P.mark j z t)) (P.sheetLaw j) at h
+    rw [←proj j] at h
+    apply (h.comp_measurable (nativeRadialAngularKey_continuous (K j)).measurable).congr
+    exact ae_of_all _ fun t => (reading j z hz t).2.2.1.symm
+  have column (z : Model) (hz : z∈P.window) (j : Fin P.count) :
+      N.primaryColumn z (law j) (marks j z)=N.primaryColumn z (P.sheetLaw j) (P.mark j z) := by
+    change (∫t,N.primaryIntegrand z (marks j z t) ∂law j)=
+      ∫t,N.primaryIntegrand z (P.mark j z t) ∂P.sheetLaw j
+    have h := P.integrable z hz j
+    change Integrable (fun t => N.primaryIntegrand z (P.mark j z t)) (P.sheetLaw j) at h
+    rw [←proj j] at h ⊢
+    rw [integral_map (nativeRadialAngularKey_continuous (K j)).measurable.aemeasurable h.aestronglyMeasurable]
+    exact integral_congr_ae (ae_of_all _ fun t => (reading j z hz t).2.2.1)
+  let P' : MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N y :=
+    { count:=P.count,positiveCount:=P.positiveCount,sheet:=P.sheet,arity:=fun j => P.arity j+1
+      mark:=marks,graph:=P.graph,coordinates:=P.coordinates,window:=P.window,openWindow:=P.openWindow
+      atCenter:=P.atCenter,basis:=P.basis,samplingRadius:=P.samplingRadius,radius_pos:=P.radius_pos
+      original:=shaders,inGraph:=P.inGraph,inDomain:=P.inDomain
+      mass:=fun j => by
+        have h := congrArg (fun ν : Measure (K j) => ν univ) (proj j)
+        rw [Measure.map_apply (nativeRadialAngularKey_continuous (K j)).measurable MeasurableSet.univ,
+          preimage_univ] at h
+        exact h.symm ▸ P.mass j
+      integrable:=int
+      regular:=fun j => (P.regular j).congr (fun z hz => column z hz j) }
+  have rawEq {m₀ : ℕ} (slots : Fin m₀ ≃ Fin P.count) :
+      EqOn (P'.templateRaw slots) (P.templateRaw slots) P.window := by
+    intro z hz
+    funext a
+    apply Prod.ext _ rfl
+    exact funext (fun j => column z hz (slots j))
+  refine ⟨P',Equiv.refl _,rfl,rfl,rfl,rfl,rfl,fun _ => ⟨rfl,rfl⟩,?_,fun _ slots => rawEq slots,?_,?_⟩
+  · intro z hz j
+    refine ⟨column z hz j,?_⟩
+    change nativeMeanGraphRead N P.graph P.coordinates z (N.primaryColumn z (law j) (marks j z))=_
+    rw [column z hz j]
+    rfl
+  · intro m₀ slots I₀ _ site idx J v scalar price keep lawOld
+    intro k equation stress sub angle _ _ _ _ _ K₁ covers family energy reads
+    apply lawOld k equation stress sub angle K₁ covers family energy
+    refine {coordinate:=reads.coordinate,enumeration:=reads.enumeration,label:=reads.label,
+      column:=?_,read:=?_,mask:=?_,guard:=?_}
+    · intro z a j
+      have rec := congrFun (rawEq slots (sub z.property)) a
+      exact (congrArg (fun u => u.1 j) rec).symm.trans (reads.column z a j)
+    · intro z a H₀
+      have rec := congrFun (rawEq slots (sub z.property)) a
+      exact (congrArg (fun u => u.2.1 H₀) rec).symm.trans (reads.read z a H₀)
+    · intro z a
+      have rec := congrFun (rawEq slots (sub z.property)) a
+      exact (congrArg (fun u => u.2.2.1) rec).symm.trans (reads.mask z a)
+    · intro z a
+      have rec := congrFun (rawEq slots (sub z.property)) a
+      exact (congrArg (fun u => u.2.2.2) rec).symm.trans (reads.guard z a)
+  · intro j
+    exact ⟨MeasurableEquiv.refl _,MeasurePreserving.id _,reading j⟩
 
 theorem MaterialHaarRoom.templateRaw_columns {m:ℕ} (slots:Fin m≃Fin P.count)
     (z:Model) (hz:z∈P.window) (a j:Fin m) :
@@ -12513,6 +12916,43 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price {side:Bool} (a:bo
     ⟨row.1,fun k hk=>row.2 k (hk.trans (Nat.le_succ _))⟩
   exact a.spatial_column_price_of_jet book N₁ positive haar compact stem inside within v J
     R (R/(v:ℝ)) S price hp first (weighted_jet_fderiv N₁.row Z v J row) frame column
+
+/-- All charts, signs, and original ordinary cells use one exponent and
+one material sublevel bound before any cubature degree is chosen. The
+dimension allowance counts the independent radial coordinate on each
+sheet as well as the coordinates of its original angular host. -/
+theorem OriginalTerminalTemplates.quadratic_sublevel_inventory
+    (haar : ∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (windows : ∀ i side room,(book.template i side room).QuadraticWindows) :
+    ∃ C ε : ℝ, ∃ m dᵥ : ℕ, 0<C ∧ 0<ε ∧ ε≤1 ∧ 0<m ∧ 0<dᵥ ∧
+      ∀ i side room,∀ k : (book.template i side room).centers,
+        finrank ℝ (NativeMarkSource 96 ((book.template i side room).cell k).d)+1 ≤ dᵥ ∧
+        (book.template i side room).QuadraticCellPrice k C ε m := by
+  classical
+  let Idx := Σ i : «ι»,Σ side : Bool,Σ room : book.rooms i side,(book.template i side room).centers
+  let dim (u : Idx) := finrank ℝ (NativeMarkSource 96
+    ((book.template u.1 u.2.1 u.2.2.1).cell u.2.2.2).d)+1
+  have buy (u : Idx) := (book.template u.1 u.2.1 u.2.2.1).quadratic_cell_price
+    (windows u.1 u.2.1 u.2.2.1) (haar u.1) u.2.2.2
+  choose cost threshold order hC hε hm paid using buy
+  obtain ⟨δ,hδ,below⟩ := positive_floor_on_finset threshold hε Finset.univ
+  let cap := min δ 1
+  let price := 1+∑ u : Idx,cost u
+  let m := 1+∑ u : Idx,order u
+  let dᵥ := 1+∑ u : Idx,dim u
+  have total : 0≤∑ u : Idx,cost u := Finset.sum_nonneg fun u _ => (hC u).le
+  refine ⟨price,cap,m,dᵥ,by dsimp [price]; linarith,lt_min hδ one_pos,min_le_right _ _,
+    by dsimp [m]; omega,by dsimp [dᵥ]; omega,?_⟩
+  intro i side room k
+  let u : Idx := ⟨i,side,room,k⟩
+  have boundDim : dim u≤∑ v : Idx,dim v := Finset.single_le_sum (fun v _ => Nat.zero_le _) (Finset.mem_univ u)
+  have boundOrd : order u≤∑ v : Idx,order v := Finset.single_le_sum (fun v _ => Nat.zero_le _) (Finset.mem_univ u)
+  have boundCost : cost u≤∑ v : Idx,cost v := Finset.single_le_sum (fun v _ => (hC v).le) (Finset.mem_univ u)
+  refine ⟨(show dim u≤dᵥ by dsimp [dᵥ]; omega),?_⟩
+  apply (paid u).weaken (hm u) (hC u).le (by dsimp [price]; linarith)
+    ((min_le_left δ 1).trans (below u (Finset.mem_univ u))) (min_le_right δ 1)
+  dsimp [m]
+  omega
 
 /-- This price concerns derivatives in all joint parameters. It holds for
 every allowed late stem even when several stems have the same early index. -/
@@ -13855,6 +14295,186 @@ private theorem native_moment_strata_at_large_count {k : ℕ} (arity : Fin k →
       _ ≤ Real.sqrt (μ.real univ)*(Real.sqrt N*cap) :=
         mul_le_mul_of_nonneg_left (R.sqrt_weight_budget hcap prices) (Real.sqrt_nonneg _)
       _ = _ := (mul_assoc _ _ _).symm
+
+
+section RadialMomentLayouts
+
+/-- This is the actual angular-radial support of the first purchased
+sheets, in their augmented native coordinates. -/
+abbrev radialMomentBody {k : ℕ} (arity : Fin k → ℕ) :=
+  Set.univ.pi (fun j => nativeRadialBody (nativeSamplingUnitBall (arity j)))
+
+abbrev radialMomentAmbient {k : ℕ} (arity : Fin k → ℕ) :=
+  (j : Fin k) → NativeMarkSource 96 (arity j+1)
+
+def radialMomentHaar {k : ℕ} (arity : Fin k → ℕ) : Measure (radialMomentBody arity) :=
+  compactMaterialHaar (radialMomentBody arity)
+    (Measure.pi (fun j => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))))
+
+abbrev radialMomentCoordinate {k : ℕ} (arity : Fin k → ℕ) (t : radialMomentBody arity) :=
+  (Module.finBasis ℝ (radialMomentAmbient arity)).equivFun t.val
+
+abbrev radialMomentRows {k : ℕ} (arity : Fin k → ℕ) (degree : ℕ) :=
+  polynomialMoments (polynomialMomentExponent (σ:=Fin (finrank ℝ (radialMomentAmbient arity))) degree)
+    (radialMomentCoordinate arity)
+
+private theorem radial_moment_body_geometry {k : ℕ} (arity : Fin k → ℕ) :
+    IsCompact (radialMomentBody arity) ∧ Convex ℝ (radialMomentBody arity) ∧
+    (0 : radialMomentAmbient arity)∈interior (radialMomentBody arity) := by
+  refine ⟨isCompact_univ_pi (fun j => nativeRadialBody_compact (nativeSamplingUnitBall_compact _)),
+    convex_pi (fun j _ => ((convex_closedBall (0 : NativeMarkSource 96 (arity j)) 1).prod
+      (convex_Icc (-(1/2:ℝ)) (1/2:ℝ))).linear_preimage (nativeRadialSourceSplit (arity j)).toLinearMap),?_⟩
+  apply mem_interior_iff_mem_nhds.mpr
+  have sheet (j : Fin k) : ∀ᶠ t : radialMomentAmbient arity in 𝓝 0,
+      t j∈nativeRadialBody (nativeSamplingUnitBall (arity j)) := by
+    let f := fun t : radialMomentAmbient arity => nativeRadialSourceSplit (arity j) (t j)
+    have cont : Continuous f := (nativeRadialSourceSplit _).continuous.comp (continuous_apply j)
+    have op := (isOpen_ball (x:=(0:NativeMarkSource 96 (arity j))) (ε:=1)).prod
+      (isOpen_Ioo (a:=(-(1/2:ℝ))) (b:=(1/2:ℝ)))
+    have zero : f 0∈ball (0:NativeMarkSource 96 (arity j)) 1 ×ˢ Ioo (-(1/2:ℝ)) (1/2:ℝ) := by
+      simp [f]; norm_num
+    filter_upwards [cont.continuousAt.eventually (op.mem_nhds zero)] with t h
+    exact ⟨ball_subset_closedBall h.1,le_of_lt h.2.1,le_of_lt h.2.2⟩
+  exact (Filter.eventually_all.mpr sheet).mono fun t h j _ => h j
+
+private theorem radial_moment_open_pos {k : ℕ} (arity : Fin k → ℕ) :
+    (radialMomentHaar arity).IsOpenPosMeasure := by
+  let K := radialMomentBody arity
+  let V := radialMomentAmbient arity
+  let law := fun j : Fin k => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
+  letI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
+  obtain ⟨compact,convex,atZero⟩ := radial_moment_body_geometry arity
+  have dense : closure (interior K)=K :=
+    (convex.closure_interior_eq_closure_of_nonempty_interior ⟨0,atZero⟩).trans compact.isClosed.closure_eq
+  refine ⟨?_⟩
+  intro U opened occupied
+  obtain ⟨W,op,rfl⟩ := isOpen_induced_iff.mp opened
+  obtain ⟨x,hx⟩ := occupied
+  have limit : x.val∈closure (interior K) := dense.symm ▸ x.property
+  have intersects := (_root_.mem_closure_iff.mp limit) W op hx
+  have mass := (op.inter isOpen_interior).measure_pos (Measure.pi law) intersects
+  have push := congrArg (fun ν : Measure V => ν W) (compactMaterialHaar_spec K (Measure.pi law) compact).2
+  rw [Measure.map_apply measurable_subtype_coe op.measurableSet,Measure.restrict_apply op.measurableSet] at push
+  rw [push]
+  exact (mass.trans_le (measure_mono (fun _ h => ⟨h.1,interior_subset h.2⟩))).ne'
+
+private theorem radial_moment_coordinate_box {k : ℕ} (arity : Fin k → ℕ) :
+    ∃ ε>0,Set.univ.pi (fun _ => Ioo (-ε) ε)⊆Set.range (radialMomentCoordinate arity) := by
+  let V := radialMomentAmbient arity
+  let K := radialMomentBody arity
+  let L := (Module.finBasis ℝ V).equivFun.toContinuousLinearEquiv
+  have nb : L.symm ⁻¹' K∈𝓝 0 := by
+    have atZero := mem_interior_iff_mem_nhds.mp (radial_moment_body_geometry arity).2.2
+    exact L.symm.continuous.continuousAt.preimage_mem_nhds (by simpa using atZero)
+  obtain ⟨ε,hε,fit⟩ := Metric.mem_nhds_iff.mp nb
+  refine ⟨ε/2,half_pos hε,?_⟩
+  intro x hx
+  have norm : ‖x‖≤ε/2 := (pi_norm_le_iff_of_nonneg (half_pos hε).le).mpr fun i => by
+    rw [Real.norm_eq_abs,abs_le]
+    exact ⟨(hx i (mem_univ _)).1.le,(hx i (mem_univ _)).2.le⟩
+  have mem : L.symm x∈K := fit (Metric.mem_ball.mpr (by simpa using norm.trans_lt (half_lt_self hε)))
+  exact ⟨⟨L.symm x,mem⟩,L.apply_symm_apply _⟩
+
+/-- A fixed exact rule for the true enlarged measure. Each selected point
+is the joint direction and radial coordinate that entered its own plan. -/
+structure RadialFixedMomentPacket {k : ℕ} (arity : Fin k→ℕ) (degree slots : ℕ) where
+  rule : PositiveMomentRule (samplingProbability (radialMomentHaar arity)) (radialMomentRows arity degree) slots
+  full : Surjective (fun a : Fin slots→ℝ => (∑i,a i,∑i,a i • radialMomentRows arity degree (rule.node i)))
+  exact_polynomial : ∀p : MvPolynomial (Fin (finrank ℝ (radialMomentAmbient arity))) ℝ,p.totalDegree≤degree →
+    (∑i,((radialMomentHaar arity).real univ*rule.weight i)*MvPolynomial.eval (radialMomentCoordinate arity (rule.node i)) p)=
+      ∫ θ,MvPolynomial.eval (radialMomentCoordinate arity θ) p ∂(radialMomentHaar arity)
+  positive : 0<(radialMomentHaar arity).real univ
+
+def RadialFixedMomentPacket.atoms {k degree slots : ℕ} {arity : Fin k→ℕ}
+    (packet : RadialFixedMomentPacket arity degree slots) : OriginalAngularAtoms (radialMomentHaar arity) where
+  count := slots
+  point := packet.rule.node
+  weight := fun j => (radialMomentHaar arity).real univ*packet.rule.weight j
+  positive := fun j => mul_pos packet.positive (packet.rule.positive j)
+  mass := by rw [←Finset.mul_sum,packet.rule.total,mul_one]
+
+def RadialMomentStrata {k : ℕ} (arity : Fin k→ℕ) (degree slots : ℕ) (reserve : ℝ) : Prop :=
+  ∃ U : Fin slots→Set (radialMomentBody arity),
+    (∀j,IsOpen (U j) ∧ ENNReal.ofReal reserve ≤ radialMomentHaar arity (U j)) ∧
+    ∀node : Fin slots→radialMomentBody arity,(∀j,node j∈U j) →
+      ∃ packet : RadialFixedMomentPacket arity degree slots,packet.rule.node=node
+
+private theorem radial_moment_strata_eventually {k : ℕ} (arity : Fin k→ℕ) (degree : ℕ) :
+    ∃ n₀>0,∀slots:ℕ,n₀≤slots→∃reserve>0,RadialMomentStrata arity degree slots reserve := by
+  classical
+  let K := radialMomentBody arity
+  let μ := radialMomentHaar arity
+  let ν := samplingProbability μ
+  let laws := fun j : Fin k => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
+  letI (j : Fin k) : (laws j).IsAddHaarMeasure := nativeRadialLaw_haar _
+  obtain ⟨compact,_,zero⟩ := radial_moment_body_geometry arity
+  letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
+  letI : Nonempty K := ⟨⟨0,interior_subset zero⟩⟩
+  letI : IsFiniteMeasure μ := (compactMaterialHaar_spec K (Measure.pi laws) compact).1
+  letI : μ.IsOpenPosMeasure := radial_moment_open_pos arity
+  have nz := isOpen_univ.measure_ne_zero μ univ_nonempty
+  letI : IsProbabilityMeasure ν := samplingProbability_univ μ nz
+  letI : ν.IsOpenPosMeasure := samplingProbability_openPos μ
+  let V := radialMomentAmbient arity
+  let coords := radialMomentCoordinate arity
+  let powers := polynomialMomentExponent (σ:=Fin (finrank ℝ V)) degree
+  have smooth : Continuous coords :=
+    (Module.finBasis ℝ V).equivFun.toLinearMap.continuous_of_finiteDimensional.comp continuous_subtype_val
+  obtain ⟨ε,hε,box⟩ := radial_moment_coordinate_box arity
+  have full := polynomialMoments_faithful_openBox powers
+    (polynomialMomentExponent_injective degree) (polynomialMomentExponent_ne_zero degree) coords
+    (fun _ => -ε) (fun _ => ε) (fun _ => neg_lt_self hε) box
+  have reg := polynomialMoments_continuous powers coords smooth
+  have hi := polynomialMoments_integrable ν powers coords smooth
+  obtain ⟨n₀,hn,large⟩ := material_moment_strata_eventually ν _ reg hi full
+  refine ⟨n₀,hn,?_⟩
+  intro slots enough
+  obtain ⟨U,op,read⟩ := large slots enough
+  have posU (j) : 0<μ.real (U j) := ENNReal.toReal_pos ((op j).1.measure_ne_zero μ (op j).2) (measure_ne_top _ _)
+  obtain ⟨reserve,positive,small⟩ := positive_floor_on_finset (fun j => μ.real (U j)) posU Finset.univ
+  refine ⟨reserve,positive,U,fun j => ⟨(op j).1,?_⟩,?_⟩
+  · exact (ENNReal.ofReal_le_ofReal (small j (Finset.mem_univ _))).trans_eq (ENNReal.ofReal_toReal (measure_ne_top _ _))
+  · intro node member
+    obtain ⟨R,eqn,rank⟩ := read node member
+    refine ⟨⟨R,rank,?_,ENNReal.toReal_pos nz (measure_ne_top μ _)⟩,eqn⟩
+    intro p deg
+    calc
+      (∑i,(μ.real univ*R.weight i)*MvPolynomial.eval (coords (R.node i)) p) =
+          μ.real univ*(∑i,R.weight i*MvPolynomial.eval (coords (R.node i)) p) := by
+            rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro i _; ring
+      _ = μ.real univ*(∫ θ,MvPolynomial.eval (coords θ) p ∂ν) :=
+        congrArg (μ.real univ * ·) (R.totalDegree_exact hi p deg)
+      _ = _ := samplingProbability_integral μ _
+
+/-- The slot count, stratum mass and square-root mass allowance precede
+all material grids and labels. The layout index here is the old angular
+arity. Its radial extension is included in the ambient moment dimension. -/
+theorem finite_radial_moment_layouts (countCap arityCap degree : ℕ) :
+    ∃ slots>0,∃ reserve>0,∃ velocity>0,∀ k≤countCap,∀arity : Fin k→ℕ,(∀j,arity j≤arityCap) →
+      RadialMomentStrata arity degree slots reserve ∧
+      Real.sqrt ((radialMomentHaar arity).real univ)*Real.sqrt slots≤velocity := by
+  classical
+  let Layout := Σ k:Fin (countCap+1),Fin k.val→Fin (arityCap+1)
+  let dims (t:Layout) : Fin t.1.val→ℕ := fun j => (t.2 j).val
+  choose need pos works using fun t:Layout => radial_moment_strata_eventually (dims t) degree
+  let slots := 1+∑t:Layout,need t
+  have enough (t:Layout) : need t≤slots := by
+    have one := Finset.single_le_sum (fun j (_:j∈(Finset.univ:Finset Layout))=>Nat.zero_le (need j)) (Finset.mem_univ t)
+    dsimp [slots]; omega
+  choose lim positive paid using fun t:Layout => works t slots (enough t)
+  obtain ⟨reserve,rpos,small⟩ := positive_floor_on_finset lim positive Finset.univ
+  let cost (t:Layout) := Real.sqrt ((radialMomentHaar (dims t)).real univ)*Real.sqrt slots
+  have nc (t:Layout) : 0≤cost t := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  refine ⟨slots,by dsimp [slots]; omega,reserve,rpos,1+∑t:Layout,cost t,
+    by have := Finset.sum_nonneg (s:=Finset.univ) (fun t _ => nc t); linarith,?_⟩
+  intro k hk arity ha
+  let t : Layout := ⟨⟨k,Nat.lt_succ_of_le hk⟩,fun j => ⟨arity j,Nat.lt_succ_of_le (ha j)⟩⟩
+  obtain ⟨U,opened,correct⟩ := paid t
+  have bd := Finset.single_le_sum (fun j (_:j∈(Finset.univ:Finset Layout))=>nc j) (Finset.mem_univ t)
+  exact ⟨⟨U,fun j => ⟨(opened j).1,(ENNReal.ofReal_le_ofReal (small t (Finset.mem_univ _))).trans (opened j).2⟩,
+    correct⟩,show cost t≤1+∑u:Layout,cost u by linarith⟩
+
+end RadialMomentLayouts
 
 /-- A single count works for every finite layout allowed by the early label
 and arity bounds. No room, amplitude, mesh, or family of spectral failures

@@ -1,4 +1,5 @@
 import CriticalEmbedding.Convergence.PhysicalPrimaryGridCounts
+import CriticalEmbedding.Convergence.PhysicalSpatialParameterElection
 import Mathlib.Analysis.Calculus.TaylorIntegral
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import CriticalEmbedding.Endpoint.AngularTaylorCubature
@@ -12720,6 +12721,246 @@ theorem original_spatial_moment_degree_before_count
       stress₁ dual₁ normal₁ atlas windows r m rates costs multiplicity nodes 1 1
         mass intensity shape frequency 1 1 1 1
 
+/-- Buy the three finite prices of the original first mean before its
+amplitude is selected. The exponent of every primitive rate is retained.
+In particular this purchase cannot silently replace a nonzero mean loss
+by the fixed-price exponent. -/
+def originalFirstMeanSeedCosts (costs : NativeGridSeedCosts) (grade : ℕ)
+    (source position velocity : ℝ≥0) : NativeGridSeedCosts :=
+  let amount := max (costs.mean 0).coefficient (max source (max position velocity))
+  {costs with
+    mean := fun i => {costs.mean i with
+      coefficient := if i = 0 then amount else (costs.mean i).coefficient}
+    meanMovement := fun i => if i = 0 then
+      max (costs.meanMovement i) (((grade+3:ℕ):ℝ≥0)*amount) else costs.meanMovement i}
+
+theorem originalFirstMeanSeedCosts_paid (costs : NativeGridSeedCosts) (grade : ℕ)
+    (source position velocity : ℝ≥0) :
+    let paid := originalFirstMeanSeedCosts costs grade source position velocity
+    source ≤ (paid.mean 0).coefficient ∧ position ≤ (paid.mean 0).coefficient ∧
+      velocity ≤ (paid.mean 0).coefficient ∧
+      (((grade+3:ℕ):ℝ≥0)*(paid.mean 0).coefficient ≤ paid.meanMovement 0) ∧
+      (∀ i, (costs.mean i).coefficient ≤ (paid.mean i).coefficient) ∧
+      (∀ i, costs.meanMovement i ≤ paid.meanMovement i) ∧
+      (∀ i, (paid.mean i).loss = (costs.mean i).loss) ∧ paid.meanError = costs.meanError := by
+  classical
+  intro paid
+  have s : source ≤ max (costs.mean 0).coefficient (max source (max position velocity)) :=
+    (le_max_left _ _).trans (le_max_right _ _)
+  have p : position ≤ max (costs.mean 0).coefficient (max source (max position velocity)) :=
+    (le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
+  have v : velocity ≤ max (costs.mean 0).coefficient (max source (max position velocity)) :=
+    (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
+  refine ⟨?_,?_,?_,?_,?_,?_,fun _ => rfl,rfl⟩
+  · simpa only [paid,originalFirstMeanSeedCosts,if_pos rfl] using s
+  · simpa only [paid,originalFirstMeanSeedCosts,if_pos rfl] using p
+  · simpa only [paid,originalFirstMeanSeedCosts,if_pos rfl] using v
+  · simp only [paid,originalFirstMeanSeedCosts,if_pos rfl]
+    exact le_max_right _ _
+  · intro i
+    by_cases zero : i = 0
+    · subst i
+      simp only [paid,originalFirstMeanSeedCosts,if_pos rfl]
+      exact le_max_left _ _
+    · simp only [paid,originalFirstMeanSeedCosts,if_neg zero,le_refl]
+  · intro i
+    by_cases zero : i = 0
+    · subst i
+      simp only [paid,originalFirstMeanSeedCosts,if_pos rfl]
+      exact le_max_left _ _
+    · simp only [paid,originalFirstMeanSeedCosts,if_neg zero,le_refl]
+
+/-- Paying the actual first mean does not move either selected exponent.
+The changed movement coefficient is read later by the same amplitude cap. -/
+theorem original_first_mean_grid_parameters
+    (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m : ℕ)
+    (rates : Fin 3 → MixedInverseRates) (costs : NativeGridSeedCosts)
+    (grade : ℕ) (source position velocity : ℝ≥0) :
+    pricedGridParameters (κ:=Key₁) (q:=codim₁) stress₁ dual₁ normal₁ atlas windows r m rates
+      (originalFirstMeanSeedCosts costs grade source position velocity) =
+    pricedGridParameters (κ:=Key₁) (q:=codim₁) stress₁ dual₁ normal₁ atlas windows r m rates costs := by
+  unfold pricedGridParameters
+  apply original_native_grid_parameters_of_losses
+    (Key₁:=Key₁) (Atlas₁:=Atlas₁) (codim₁:=codim₁) (Manifold₁:=Manifold₁)
+      stress₁ dual₁ normal₁ r m
+  · intro i
+    rfl
+  · rfl
+  · rfl
+  · intro i
+    rfl
+
+/-- The original sampled-primary constructor, with both the physical
+lattice loss and the finite spectral calibration bought before beta
+and eta. The mass roots, actual profile, and material frequency are
+still those used by `withSampledPrimary`. -/
+def calibratedSpatialMomentGaussianSeedCosts {Test : Type*} [Fintype Test]
+    (costs : NativeGridSeedCosts) (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m multiplicity nodes : ℕ)
+    (dimension : Test → ℕ) (exponent : Test → {s : ℝ // 0 < s})
+    (mass intensity shape frequency : ℝ≥0) : NativeGridSeedCosts :=
+  let actual := {costs with primaryCount :=
+    samplingGridCountRate dim₁ (multiplicity*nodes) 2 dimension exponent}
+  actual.withSampledPrimary atlas windows.window windows.closed windows.inside
+    r m mass intensity shape frequency
+
+theorem calibratedSpatialMomentGaussianSeedCosts_losses {Test : Type*} [Fintype Test]
+    (costs : NativeGridSeedCosts) (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m multiplicity nodes : ℕ)
+    (dimension : Test → ℕ) (exponent : Test → {s : ℝ // 0 < s})
+    (mass intensity shape frequency : ℝ≥0) :
+    let actual := calibratedSpatialMomentGaussianSeedCosts costs atlas windows r m multiplicity nodes
+      dimension exponent mass intensity shape frequency
+    actual.primaryCount.loss = (dim₁:ℝ≥0)*2 + finiteSpectralCalibration dim₁ dimension exponent ∧
+      actual.primary.loss = ((dim₁:ℝ≥0)*2 + finiteSpectralCalibration dim₁ dimension exponent) +
+        quarticFeedbackOrder m (nativeGridFeedbackDepth dim₁ r) ∧
+      (∀ i, (actual.mean i).loss = (costs.mean i).loss) := by
+  exact ⟨rfl,rfl,fun _ => rfl⟩
+
+/-- Once the genuine sublevel dimensions and exponents have been fixed,
+the actual parameter selector is independent of all finite node counts,
+Gaussian prices and first-mean coefficients. Only the preselected mean
+losses are required to agree. -/
+theorem original_calibrated_spatial_moment_grid_parameters {Test : Type*} [Fintype Test]
+    (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m : ℕ)
+    (rates : Fin 3 → MixedInverseRates) (costs costs' : NativeGridSeedCosts)
+    (dimension : Test → ℕ) (exponent : Test → {s : ℝ // 0 < s})
+    (means : ∀ i, (costs.mean i).loss = (costs'.mean i).loss)
+    (multiplicity nodes multiplicity' nodes' : ℕ)
+    (mass intensity shape frequency mass' intensity' shape' frequency' : ℝ≥0) :
+    pricedGridParameters (κ:=Key₁) (q:=codim₁) stress₁ dual₁ normal₁ atlas windows r m rates
+      (calibratedSpatialMomentGaussianSeedCosts costs atlas windows r m multiplicity nodes
+        dimension exponent mass intensity shape frequency) =
+    pricedGridParameters (κ:=Key₁) (q:=codim₁) stress₁ dual₁ normal₁ atlas windows r m rates
+      (calibratedSpatialMomentGaussianSeedCosts costs' atlas windows r m multiplicity' nodes'
+        dimension exponent mass' intensity' shape' frequency') := by
+  unfold pricedGridParameters
+  apply original_native_grid_parameters_of_losses
+    (Key₁:=Key₁) (Atlas₁:=Atlas₁) (codim₁:=codim₁) (Manifold₁:=Manifold₁)
+      stress₁ dual₁ normal₁ r m
+  · intro i
+    rfl
+  · rfl
+  · rfl
+  · intro i
+    exact means i
+
+/-- The same P pays the spatial count, both Gaussian radii, and the
+strict spectral gap needed by the actual joint dependency graph. -/
+theorem original_calibrated_spatial_moment_window {Test : Type*} [Fintype Test]
+    (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m : ℕ)
+    (rates : Fin 3 → MixedInverseRates) (costs : NativeGridSeedCosts)
+    (multiplicity nodes : ℕ) (dimension : Test → ℕ) (exponent : Test → {s : ℝ // 0 < s})
+    (mass intensity shape frequency : ℝ≥0) :
+    let actual := calibratedSpatialMomentGaussianSeedCosts costs atlas windows r m multiplicity nodes
+      dimension exponent mass intensity shape frequency
+    let P := pricedGridParameters (κ:=Key₁) (q:=codim₁)
+      stress₁ dual₁ normal₁ atlas windows r m rates actual
+    P.β < P.η ∧ spatialPrimaryLoss dim₁ P.β P.β ≤ 1/40 ∧
+      P.β+P.β ≤ 2*(P.β+P.η) ∧
+      P.detLoss < physicalFeedbackMargin r-P.β-P.β ∧
+      ∀ i, 12*(dim₁:ℝ)*(P.β+P.β+P.β) <
+        min (P.η-P.β) ((exponent i:ℝ)*P.η-2*(dimension i:ℝ)*P.β) := by
+  intro actual P
+  apply nativeGridFeedbackParameters_sampling_window
+    (κ:=Key₁) (ι:=Atlas₁) (q:=codim₁) (M:=Manifold₁)
+    stress₁ dual₁ normal₁ r m (fun i => (rates i).buffered)
+    (actual.physicalAtlasPrices atlas windows.window windows.closed windows.inside r m)
+    (nativeGridCountRate Atlas₁ dim₁) dimension exponent
+  · exact samplingGridCountRate_spatial dim₁ (multiplicity*nodes) 2 dimension exponent
+  · exact samplingGridCountRate_spectral dim₁ (multiplicity*nodes) 2 dimension exponent
+
+/-- The first amplitude cap includes the actual enlarged source book,
+all returned unit inverses, and the simultaneous original bad-event
+prices. It is chosen before the physical grid and its random labels. -/
+theorem original_calibrated_spatial_moment_cap {Test : Type*} [Fintype Test]
+    (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m : ℕ)
+    (rates : Fin 3 → MixedInverseRates) (costs : NativeGridSeedCosts)
+    (multiplicity nodes : ℕ) (dimension : Test → ℕ) (exponent : Test → {s : ℝ // 0 < s})
+    (mass intensity shape frequency : ℝ≥0)
+    (fraction : {s : ℝ // 0 < s}) (ordinary angular dependence : Test → ℝ≥0) :
+    let actual := calibratedSpatialMomentGaussianSeedCosts costs atlas windows r m multiplicity nodes
+      dimension exponent mass intensity shape frequency
+    let P := pricedGridParameters (κ:=Key₁) (q:=codim₁)
+      stress₁ dual₁ normal₁ atlas windows r m rates actual
+    ∃ cap : ℝ, 0 < cap ∧ cap < 1 ∧
+      cap ≤ pricedGridAmplitudeCap (κ:=Key₁) (q:=codim₁)
+        stress₁ dual₁ normal₁ atlas windows r m rates actual fraction ∧
+      ∀ h : ℝ, 0 < h → h ≤ cap → ∀ i,
+        ((ordinary i:ℝ)*h^(P.η-P.β) +
+          (angular i:ℝ)*h^((exponent i:ℝ)*P.η-2*(dimension i:ℝ)*P.β)) *
+            (1+(dependence i:ℝ)*h^(-(12*(dim₁:ℝ)*(P.β+P.β+P.β)))) ≤ 1/4 := by
+  intro actual P
+  have elected := original_calibrated_spatial_moment_window (Key₁:=Key₁) (codim₁:=codim₁)
+    stress₁ dual₁ normal₁ atlas windows r m rates costs multiplicity nodes
+      dimension exponent mass intensity shape frequency
+  obtain ⟨cap,positive,small,paid⟩ := exists_finite_sampling_power_cap P
+    (fun i => (exponent i:ℝ)) dimension elected.2.2.2.2 ordinary angular dependence
+  let entry := pricedGridAmplitudeCap (κ:=Key₁) (q:=codim₁)
+    stress₁ dual₁ normal₁ atlas windows r m rates actual fraction
+  have early := pricedGridAmplitudeCap_spec (κ:=Key₁) (q:=codim₁)
+    stress₁ dual₁ normal₁ atlas windows r m rates actual fraction
+  refine ⟨min entry cap,lt_min early.1 positive,
+    (min_le_right _ _).trans_lt small,min_le_left _ _,?_⟩
+  intro h hh hc i
+  exact paid h hh (hc.trans (min_le_right _ _)) i
+
+/-- Choose the moment degree from the truly calibrated P, then buy the
+finite rule, profiles and first mean without changing that P. This is
+the order required before the first physical amplitude can be chosen. -/
+theorem original_calibrated_moment_degree_before_count {Test : Type*} [Fintype Test]
+    (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m : ℕ)
+    (rates : Fin 3 → MixedInverseRates) (costs : NativeGridSeedCosts)
+    (dimension : Test → ℕ) (exponent : Test → {s : ℝ // 0 < s}) (required : ℝ) :
+    let early := pricedGridParameters (κ:=Key₁) (q:=codim₁)
+      stress₁ dual₁ normal₁ atlas windows r m rates
+      (calibratedSpatialMomentGaussianSeedCosts costs atlas windows r m 1 1
+        dimension exponent 1 1 1 1)
+    ∃ degree : ℕ, 0 < degree ∧ required < ((degree+1:ℕ):ℝ)*early.β ∧
+      ∀ (grade multiplicity nodes : ℕ) (source position velocity mass intensity shape frequency : ℝ≥0),
+        pricedGridParameters (κ:=Key₁) (q:=codim₁)
+          stress₁ dual₁ normal₁ atlas windows r m rates
+          (calibratedSpatialMomentGaussianSeedCosts
+            (originalFirstMeanSeedCosts costs grade source position velocity)
+            atlas windows r m multiplicity nodes dimension exponent mass intensity shape frequency) = early := by
+  intro early
+  obtain ⟨degree,large⟩ := exists_nat_gt (max 0 (required/early.β))
+  have positive : (0:ℝ) < degree := (le_max_left _ _).trans_lt large
+  have divided : required/early.β < degree := (le_max_right _ _).trans_lt large
+  have paid : required < (degree:ℝ)*early.β := (div_lt_iff₀ early.beta_pos).mp divided
+  refine ⟨degree,by exact_mod_cast positive,?_,?_⟩
+  · push_cast
+    nlinarith only [paid,early.beta_pos]
+  · intro grade multiplicity nodes source position velocity mass intensity shape frequency
+    exact original_calibrated_spatial_moment_grid_parameters (Key₁:=Key₁) (codim₁:=codim₁)
+      stress₁ dual₁ normal₁ atlas windows r m rates
+      (originalFirstMeanSeedCosts costs grade source position velocity) costs dimension exponent
+      (fun _ => rfl) multiplicity nodes 1 1 mass intensity shape frequency 1 1 1 1
+
+/-- The calibrated count pays the original finite physical cells. Its
+spectral reserve is an early enlargement of the same valid count bound. -/
+theorem original_calibrated_spatial_count {Test Cell : Type*} [Fintype Test]
+    (atlas : BufferedScalarAtlas Atlas₁ dim₁ Manifold₁)
+    (windows : MixedPriceGeometry atlas) (r m : ℕ)
+    (rates : Fin 3 → MixedInverseRates) (costs : NativeGridSeedCosts)
+    (multiplicity nodes : ℕ) (dimension : Test → ℕ) (exponent : Test → {s : ℝ // 0 < s})
+    (mass intensity shape frequency : ℝ≥0) (cells : Finset Cell) :
+    let actual := calibratedSpatialMomentGaussianSeedCosts costs atlas windows r m multiplicity nodes
+      dimension exponent mass intensity shape frequency
+    let P := pricedGridParameters (κ:=Key₁) (q:=codim₁)
+      stress₁ dual₁ normal₁ atlas windows r m rates actual
+    ∀ h δ : ℝ, 0 < h → h ≤ 1 → 0 ≤ δ →
+      (cells.card:ℝ) ≤ (multiplicity*nodes:ℕ)*(2*(2*h^(-(P.β+P.β)))+5)^dim₁ →
+      actual.primaryCount.Pays h δ (P.β+P.η) 0 (cells.card:ℝ) := by
+  intro actual P h δ hh small hδ count
+  exact samplingGridCountRate_original_count P (multiplicity*nodes) 2 dimension exponent cells
+    hh small hδ count
+
 end OriginalFixedMomentParameterOrder
 
 
@@ -13203,3 +13444,4 @@ end OriginalFixedMomentAngularRemainder
 
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+

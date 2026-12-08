@@ -2291,6 +2291,115 @@ private theorem native_sampling_preserve_right [FiniteDimensional ℝ Z]
     exact ⟨hbelongs,hreg,hsurd,hr,hq,native_gaussian_correction_at_surd e (ξ (v,z v)) _ _ (H' (v,z v))
       hsym hmul hpos hgram q hsurd⟩
 
+/-- Scalar multiplication on both physical rows commutes with their assembly
+into the two complex columns. -/
+private theorem openedRightTable_real_smul (a : ℝ) (f : Fin 2 → Matrix «ι» (Fin 2) ℝ) :
+    openedRightTable (fun i => a • f i) = a • openedRightTable f := by
+  classical
+  ext i k
+  apply Complex.ext <;>
+    simp [openedRightTable,physicalRightColumns,columnsOfRealImag,
+      Fintype.linearCombination_apply,Fin.sum_univ_two,Complex.smul_re,Complex.smul_im]
+
+/-- Independent radial dilation of the phase and reciprocal rescaling of
+the two kernel frames preserve the position table and dilate the forcing
+table by the actual radial coordinate. -/
+theorem native_pair_radial (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis «ι» ℝ V) (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N)
+    (u : StrongDual ℝ V) (b : Fin 2 → StrongDual ℝ V) (Q : Fin 2 → S)
+    (a c : ℝ) (hc : c ≠ 0) :
+    nativePhysicalPair j metric e C dC (a • u) (fun i => c • b i) (fun i => c⁻¹ • Q i) =
+      ((nativePhysicalPair j metric e C dC u b Q).1,a • (nativePhysicalPair j metric e C dC u b Q).2) := by
+  let f := fun i => fullShapeJetTable j metric e (C,dC) u (b i) Q
+  have tab (i : Fin 2) : fullShapeJetTable j metric e (C,dC) (a • u) (c • b i)
+      (fun k => c⁻¹ • Q k) = ((f i).1,a • (f i).2) := by
+    apply Prod.ext
+    · ext t k
+      simp [f,fullShapeJetTable,fullShapeJetTableFor,smul_smul,hc]
+    · ext t k
+      simp [f,fullShapeJetTable,fullShapeJetTableFor,metricRowCoefficient,mixedStressCovector,
+        ContinuousLinearMap.comp_apply,smul_smul,hc,mul_assoc,mul_left_comm,mul_comm]
+  unfold nativePhysicalPair
+  simp only [tab,openedRightTable_real_smul,f]
+
+private theorem phaseImaginaryWeight_radial (a : ℝ) (H : Matrix «ι» «ι» ℂ) :
+    phaseImaginaryWeight (a • H) = a • phaseImaginaryWeight H := by
+  ext i k
+  apply Complex.ext <;> simp [phaseImaginaryWeight,Complex.smul_re,Complex.smul_im]
+
+private theorem native_spectral_ratio_radial (a x d : ℝ) (ha : 0 < a) :
+    spectralRatio (a*x) (a^2*d) = spectralRatio x d := by
+  have root : Real.sqrt ((a*x)^2+a^2*d) = a*Real.sqrt (x^2+d) := by
+    rw [show (a*x)^2+a^2*d = a^2*(x^2+d) by ring,
+      Real.sqrt_mul (sq_nonneg a),Real.sqrt_sq ha.le]
+  unfold spectralRatio spectralPlus spectralMinus
+  rw [root,show 2*(a*x+a*Real.sqrt (x^2+d))=a*(2*(x+Real.sqrt (x^2+d))) by ring,
+    show 2*(a*x-a*Real.sqrt (x^2+d))=a*(2*(x-Real.sqrt (x^2+d))) by ring,
+    abs_mul,abs_of_pos ha]
+  exact mul_div_mul_left _ _ ha.ne'
+
+/-- The native corrected phase, including its signed spectral ratio, is
+defined at every positive radial frequency on the same ordinary line.
+The two real kernel frames may be rescaled reciprocally at each mark. -/
+theorem native_sample_radial (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis «ι» ℝ V) (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N)
+    (u : StrongDual ℝ V) (b : Fin 2 → StrongDual ℝ V) (Q : Fin 2 → S) (H : Matrix «ι» «ι» ℂ)
+    (sample : NativePhysicalSampleAt j metric e C dC u b Q H) (a c : ℝ) (ha : 0 < a) (hc : c ≠ 0) :
+    NativePhysicalSampleAt j metric e C dC (a • u) (fun i => c • b i) (fun i => c⁻¹ • Q i) (a • H) ∧
+    nativePhysicalRatio j metric e C dC (a • u) (fun i => c • b i) (fun i => c⁻¹ • Q i) (a • H) =
+      nativePhysicalRatio j metric e C dC u b Q H := by
+  classical
+  let X := (nativePhysicalPair j metric e C dC u b Q).1
+  let F := (nativePhysicalPair j metric e C dC u b Q).2
+  obtain ⟨right,left,sym,prod,pos,_,gram,_⟩ := sample
+  change H * X = F at prod
+  change (phaseRowGram X F).PosDef at gram
+  have pair := native_pair_radial j metric e C dC u b Q a c hc
+  have sym' : (a • H).transpose = a • H := by simp [Matrix.transpose_smul,sym]
+  have prod' : (a • H) * X = a • F := by rw [Matrix.smul_mul,prod]
+  have pos' : (phaseImaginaryWeight (a • H)).PosDef := by
+    rw [phaseImaginaryWeight_radial]
+    exact pos.smul ha
+  have gramEq : phaseRowGram X (a • F) = a • phaseRowGram X F := by
+    rw [phaseRowGram_eq_weighted (a • H) X (a • F) sym' prod',
+      phaseRowGram_eq_weighted H X F sym prod,phaseImaginaryWeight_radial,
+      Matrix.mul_smul,Matrix.smul_mul]
+  constructor
+  · unfold NativePhysicalSampleAt
+    rw [pair]
+    refine ⟨?_,?_,sym',prod',pos',isotropic_of_symmetric_phase _ _ _ sym' prod',
+      gramEq.symm ▸ gram.smul ha,?_⟩
+    · intro i
+      apply (mem_mixedStressPencil_ker_iff _ _ _ _).mpr
+      intro q hq
+      have hz := (mem_mixedStressPencil_ker_iff j C u (b i)).mp (right i) q hq
+      simpa [mixedStressCovector,ContinuousLinearMap.comp_apply] using
+        congrArg (fun x : ℝ => a * (c * x)) hz
+    · intro i
+      refine ⟨C.ker.smul_mem _ (left i).1,fun v => ?_⟩
+      have hz := (left i).2 v
+      simpa [mixedStressCovector,ContinuousLinearMap.comp_apply] using
+        congrArg (fun x : ℝ => a * (c⁻¹ * x)) hz
+    · intro hirr
+      apply native_gaussian_correction_at_irrational e (a • u) X (a • F) (a • H) sym' prod' pos'
+        (gramEq.symm ▸ gram.smul ha)
+      simpa only [nativePhysicalRatio,pair] using hirr
+  · unfold nativePhysicalRatio
+    rw [pair]
+    let Z := sqrtWeightedColumns (phaseImaginaryWeight H) X
+    let Z' := sqrtWeightedColumns (phaseImaginaryWeight (a • H)) X
+    have gscale : twoColumnGram Z' = a • twoColumnGram Z := by
+      rw [show twoColumnGram Z' = phaseRowGram X (a • F) from
+        sqrtWeightedColumns_gram_eq_phaseRowGram _ _ _ sym' prod' pos'.posSemidef,
+        show twoColumnGram Z = phaseRowGram X F from
+        sqrtWeightedColumns_gram_eq_phaseRowGram _ _ _ sym prod pos.posSemidef,gramEq]
+    have cross : gramCross Z' = a * gramCross Z := by
+      simp [gramCross,gscale,Complex.smul_im]
+    have det : gramDet Z' = a^2 * gramDet Z := by
+      simp [gramDet,gscale,Matrix.det_fin_two,Complex.real_smul,Complex.mul_re,Complex.sub_re] <;> ring
+    change spectralRatio (gramCross Z') (gramDet Z') = spectralRatio (gramCross Z) (gramDet Z)
+    rw [cross,det,native_spectral_ratio_radial a _ _ ha]
+
 /-- The Haar estimate for homogeneous quadratics of the actual affine
 frequency on the chosen angular source. The same constant and exponent
 work for all raw parameters in each requested compact set. -/
@@ -3094,6 +3203,43 @@ def QuadraticWindows : Prop :=
     (L ⟨k.val.val.1,i.subset k.val.property.1⟩ (T.cell k).d)
     (nativeRawCoverBody (outputOrbitShape (i.shape packet)) (outputOrbitJet (i.jet angular))
       (T.window k) ρ) ρ
+
+/-- The measured directional event on one frozen cell. Its Jacobian is
+charged in the angular dimension. The radial variable will be integrated
+independently on its own interval. -/
+def QuadraticCellPrice (k : T.centers) (C ε : ℝ) (order : ℕ) : Prop :=
+  let cell := T.cell k
+  let chart := (T.source k.val).chart
+  let key : B := ⟨k.val.val.1,i.subset k.val.property.1⟩
+  let domain := nativeRawCoverBody (outputOrbitShape (i.shape packet))
+    (outputOrbitJet (i.jet angular)) (T.window k) ρ
+  ∀ v∈domain, ∀ a : ℝ, 0<a → a≤ρ →
+    ∀ Q : QuadraticForm ℝ (StrongDual ℝ Model), homogeneousCoefficientNorm (Q.comp chart.toLinearMap)=1 →
+    ∀ t : ℝ, 0<t → t<ε →
+      μ key cell.d {u∈L key cell.d | |Q (chart (1,cell.angle (v,cell.sectionPoint v+a • u)))|≤t} ≤
+        ENNReal.ofReal ((a ^ finrank ℝ (NativeMarkSource 96 cell.d))⁻¹) *
+        ENNReal.ofReal (C*t^((order:ℝ)⁻¹))
+
+theorem quadratic_cell_price [FiniteDimensional ℝ A] (paid : T.QuadraticWindows)
+    (haar : ∀ w k,(μ w k).IsAddHaarMeasure) (k : T.centers) :
+    ∃ C ε : ℝ, ∃ m : ℕ, 0<C ∧ 0<ε ∧ 0<m ∧ T.QuadraticCellPrice k C ε m := by
+  letI (w : B) (k : ℕ) : (μ w k).IsAddHaarMeasure := haar w k
+  exact (paid k).scaled_prices
+
+theorem QuadraticCellPrice.weaken {T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ L ρ}
+    {k : T.centers} {C ε C' ε' : ℝ} {m m' : ℕ} (paid : T.QuadraticCellPrice k C ε m)
+    (positive : 0<m) (nonneg : 0≤C) (cost : C≤C') (cap : ε'≤ε) (unit : ε'≤1) (order : m≤m') :
+    T.QuadraticCellPrice k C' ε' m' := by
+  intro v hv a ha small Q hQ t ht lt
+  apply (paid v hv a ha small Q hQ t ht (lt.trans_le cap)).trans
+  apply mul_le_mul_left'
+  apply ENNReal.ofReal_le_ofReal
+  calc
+    C * t^((m:ℝ)⁻¹) ≤ C * t^((m':ℝ)⁻¹) := by
+      apply mul_le_mul_of_nonneg_left _ nonneg
+      apply Real.rpow_le_rpow_of_exponent_ge ht (lt.le.trans unit)
+      exact inv_anti₀ (by exact_mod_cast positive) (by exact_mod_cast order)
+    _ ≤ C' * t^((m':ℝ)⁻¹) := mul_le_mul_of_nonneg_right cost (Real.rpow_nonneg ht.le _)
 
 theorem quadraticWindows_smaller (paid : T.QuadraticWindows)
     (r : ℝ) (positive : 0<r) (small : r≤ρ) :
