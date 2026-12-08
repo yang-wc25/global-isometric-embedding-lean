@@ -5615,14 +5615,17 @@ theorem exists_global_even_dim_k_bubble_pairs_with_transverse_zero_set_in {n : �
     have hdiff := (hst.contDiffAt ((isOpen_extChartAt_target (I := I) y).mem_nhds
       (mem_extChartAt_target y))).differentiableAt (by simp)
     refine ⟨hdiff.hasFDerivAt,?_⟩
+    have hfix : κy.symm (κy y) = y := κy.left_inv (mem_extChartAt_source y)
     have hmem : y ∈ {z | s z = 0} ∪ Set.range p := by rw [← hz]; exact hy
     rcases hmem with hyold | hynew
     · obtain ⟨ho,hNy⟩ := old y hyold
       have hsrc : (fderiv ℝ (s ∘ κy.symm) (κy y)).toLinearMap.range = ν y := by
         have hself : (fderiv ℝ (s ∘ κy.symm) (κy y)).toLinearMap.range =
             (mvfderiv I s y).toLinearMap.range := by
-          simpa only [extChartAt_to_inv] using bubble_fixed_chart_derivative_range s hs y
-            (extChartAt I y y) (mem_extChartAt_target y)
+          have h := bubble_fixed_chart_derivative_range s hs y (κy y) (mem_extChartAt_target y)
+          change (fderiv ℝ (s ∘ κy.symm) (κy y)).toLinearMap.range =
+            (mvfderiv I s (κy.symm (κy y))).toLinearMap.range at h
+          rwa [hfix] at h
         exact hself.trans (htrans y hyold)
       change (fderiv ℝ (S b ∘ κy.symm) (κy y)).toLinearMap.range = _
       rw [ho,hNy]
@@ -5649,8 +5652,9 @@ theorem exists_global_even_dim_k_bubble_pairs_with_transverse_zero_set_in {n : �
       have hch := bubble_fixed_chart_derivative_range (S b) hS (m u.1) (q u) hqt
       have hsame : (κ u.1).symm (q u) = y := (hp u).1.symm.trans hyu
       have hown : DS.toLinearMap.range = (mvfderiv I (S b) y).toLinearMap.range := by
-        simpa only [extChartAt_to_inv] using
-          bubble_fixed_chart_derivative_range (S b) hS y (extChartAt I y y) (mem_extChartAt_target y)
+        have h := bubble_fixed_chart_derivative_range (S b) hS y (κy y) (mem_extChartAt_target y)
+        change DS.toLinearMap.range = (mvfderiv I (S b) (κy.symm (κy y))).toLinearMap.range at h
+        rwa [hfix] at h
       have hdisk : (fderiv ℝ (S b ∘ (κ u.1).symm) (q u)).toLinearMap.range =
           (mvfderiv I (S b) y).toLinearMap.range := by
         change _ = (mvfderiv I (S b) ((κ u.1).symm (q u))).toLinearMap.range at hch
@@ -5690,10 +5694,10 @@ private theorem bubble_pole_chart_change_columns {n : ℕ} {M : Type*}
       invFun := tangentCoordChange I m₀ p p
       left_inv := fun v ↦
         (tangentCoordChange_comp (I := I) (w := p) (x := m₀) (y := p) (z := p) (v := v)
-          (by simp only [Set.mem_inter_iff,hself,hp,and_self])).trans (tangentCoordChange_self hself)
+          ⟨⟨hself,hp⟩,hself⟩).trans (tangentCoordChange_self hself)
       right_inv := fun v ↦
         (tangentCoordChange_comp (I := I) (w := m₀) (x := p) (y := m₀) (z := p) (v := v)
-          (by simp only [Set.mem_inter_iff,hself,hp,and_self])).trans (tangentCoordChange_self hp) }
+          ⟨⟨hp,hself⟩,hp⟩).trans (tangentCoordChange_self hp) }
   have ht : HasFDerivAt (κ ∘ χ.symm) T (χ p) := by
     simpa only [I.range_eq_univ,hasFDerivWithinAt_univ] using
       (hasFDerivWithinAt_tangentCoordChange (I := I) (x := p) (y := m₀) (z := p)
@@ -5988,6 +5992,155 @@ theorem exists_global_even_dim_prescribed_bubble_zero_index_sum_in {n : ℕ} {M 
     simp_rw [Fintype.sum_bool]
     rw [Finset.sum_add_distrib,two_mul]
   simpa only [one_mul,htwice] using weighted (fun _ ↦ 1)
+
+end CriticalEmbedding.Stress
+end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Filter CriticalEmbedding.NewBatch10
+open scoped Classical ContDiff Topology BigOperators
+
+private theorem exists_nonzero_in_open_of_finite_zero_set {n : ℕ} {M F : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [Zero F]
+    (hn : 0 < n) (s : M → F) (hz : {y | s y = 0}.Finite) {B : Set M}
+    (hB : IsOpen B) (hne : B.Nonempty) : ∃ m ∈ B, s m ≠ 0 := by
+  classical
+  obtain ⟨y,hy⟩ := hne
+  let κ := chartAt (PreEu n) y
+  let V : Set (PreEu n) := κ.target ∩ κ.symm ⁻¹' B
+  have hV : IsOpen V := κ.isOpen_inter_preimage_symm hB
+  have hs : y ∈ κ.source := mem_chart_source (PreEu n) y
+  have hv : κ y ∈ V := by
+    refine ⟨κ.map_source hs,?_⟩
+    change κ.symm (κ y) ∈ B
+    rwa [κ.left_inv hs]
+  letI : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  letI := Module.punctured_nhds_neBot ℝ (PreEu n) (κ y)
+  have hvInf : V.Infinite := infinite_of_mem_nhds (κ y) (hV.mem_nhds hv)
+  have hj : Set.InjOn κ.symm V := κ.symm.injOn.mono (fun x hx ↦ hx.1)
+  have hInf : (κ.symm '' V).Infinite := (Set.infinite_image_iff hj).mpr hvInf
+  by_contra hno
+  apply hInf
+  apply hz.subset
+  rintro _ ⟨x,hx,rfl⟩
+  by_contra hne
+  exact hno ⟨κ.symm x,hx.2,hne⟩
+
+/-- Change the signed zero sum on one connected component by an even increment.
+The same global fields and the same index coordinates determine every component sum. -/
+theorem exists_global_even_dim_component_bubble_zero_index_adjustment_in {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (PreEu n) M]
+    [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (s : M → PreEu (2*n)) (hs : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ s)
+    (hn : ∀ x, s x ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (hpos : 0 < n) (heven : Even n) (a : M) (V : Set M) (hV : IsOpen V)
+    (hne : (V ∩ connectedComponent a).Nonempty) (z : ℤ)
+    (hfinite : {y | s y = 0}.Finite)
+    (htrans : ∀ y, s y = 0 → (mvfderiv 𝓘(ℝ,PreEu n) s y).toLinearMap.range =
+      normalSpace (I := 𝓘(ℝ,PreEu n)) i y) :
+    let X := PreEu n
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let κ := fun y : M ↦ extChartAt I y
+    let D := fun y ↦ fderiv ℝ (i ∘ (κ y).symm) (κ y y)
+    let ds := fun y ↦ fderiv ℝ (s ∘ (κ y).symm) (κ y y)
+    let ν := fun y ↦ normalSpace (I := I) i y
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    let last := WithLp.toLp 2 ((0:PreEu (2*n)),(1:ℝ))
+    let β := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    let oi := fun y ↦ relativeZeroIndex β (D y).toLinearMap (ds y).toLinearMap
+    let wt := fun (b y : M) ↦ if y ∈ connectedComponent b then (1:ℤ) else 0
+    ∃ (b₀ : Module.Basis (Fin (n+1)) ℝ (X × ℝ))
+      (c : (G × ℝ) ≃ₗ[ℝ] PreEu (2*(n+1)))
+      (A B : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] PreEu (2*(n+1)))
+      (ε : ℤ) (p : (Fin z.natAbs × Bool) ↪ M) (N S : M → G)
+      (hZ : {y | S y = 0}.Finite) (idx : M → ℤ),
+      let ri := fun F ↦ relativeZeroIndex b₀ (A F) (B F)
+      (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) ∧
+      (∀ H h t, B H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) ∧
+      (ε = 1 ∨ ε = -1) ∧ (∀ u, p u ∈ V ∩ connectedComponent a ∧ s (p u) ≠ 0) ∧
+      (∀ y, s y = 0 → ∀ᶠ x in 𝓝 y, N x = last ∧ S x = hor (s x)) ∧
+      ContMDiff I 𝓘(ℝ,G) ∞ N ∧ ContMDiff I 𝓘(ℝ,G) ∞ S ∧
+      (∀ y, ‖N y‖ = 1 ∧ (N y).fst ∈ ν y ∧ (S y).fst ∈ ν y ∧ inner ℝ (S y) (N y) = 0) ∧
+      (∀ y, y ∉ V ∩ connectedComponent a → N y = last ∧ S y = hor (s y)) ∧
+      {y | S y = 0} = {y | s y = 0} ∪ Set.range p ∧
+      {y | S y = 0}.ncard = {y | s y = 0}.ncard + 2*z.natAbs ∧
+      (∀ y, S y = 0 →
+        ∃ F : Y ≃ₗ[ℝ] G, (∀ (v h : X) (t : ℝ), F (v,WithLp.toLp 2 (h,t)) =
+          hor (D y v) + fderiv ℝ (S ∘ (κ y).symm) (κ y y) h + t • N y) ∧ idx y = ri F) ∧
+      (∀ y, S y = 0 →
+        let DS := fderiv ℝ (S ∘ (κ y).symm) (κ y y)
+        HasFDerivAt (S ∘ (κ y).symm) DS (κ y y) ∧ DS.toLinearMap.range =
+          (ν y).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N y)ᗮ) ∧
+      (∀ y, S y = 0 → idx y = 1 ∨ idx y = -1) ∧
+      (∀ y, s y = 0 → idx y = ε * oi y) ∧
+      (∀ b : M, ∑ y ∈ hZ.toFinset, wt b y * idx y =
+        ε * ((∑ y ∈ hfinite.toFinset, wt b y * oi y) +
+          (if connectedComponent b = connectedComponent a then 2*z else 0))) := by
+  classical
+  intro X Y G I κ D ds ν hor last β oi wt
+  letI : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace (PreEu n) M
+  let U := V ∩ connectedComponent a
+  have hU : IsOpen U := hV.inter (isOpen_connectedComponent (x := a))
+  obtain ⟨m₀,hm₀,hs₀⟩ := exists_nonzero_in_open_of_finite_zero_set hpos s hfinite hU hne
+  obtain ⟨b₀,c,A,B,ε,m,E,p,N,S,hfields⟩ :=
+    exists_global_even_dim_prescribed_bubble_zero_index_sum_in i hi hinj s hs hn
+      hpos heven m₀ hs₀ U hU hm₀ z.natAbs hfinite htrans
+  obtain ⟨hA,hB,hε,_,hpin,hgerm,hchoose⟩ := hfields
+  let tag := fun bit : Bool ↦ if bit then (1:ℤ) else -1
+  let wanted : Fin z.natAbs → Bool := fun _ ↦ decide (0 ≤ ε*z)
+  have hmag : (z.natAbs : ℤ) = |ε*z| := by
+    rcases hε with h | h <;> rw [h] <;> simp [Int.natCast_natAbs]
+  have hsum : (∑ j : Fin z.natAbs, tag (wanted j)) = ε*z := by
+    by_cases hp : 0 ≤ ε*z
+    · have hval : (z.natAbs : ℤ) = ε*z := hmag.trans (abs_of_nonneg hp)
+      simpa [tag,wanted,hp,nsmul_eq_mul] using hval
+    · have hval : -(z.natAbs : ℤ) = ε*z := by
+        rw [hmag,abs_of_neg (lt_of_not_ge hp),neg_neg]
+      simpa [tag,wanted,hp,nsmul_eq_mul] using hval
+  have htwice : (∑ u : Fin z.natAbs × Bool, tag (wanted u.1)) = ε*(2*z) := by
+    rw [Fintype.sum_prod_type]
+    simp_rw [Fintype.sum_bool]
+    rw [Finset.sum_add_distrib,hsum]
+    ring
+  obtain ⟨bits,_,hN,hS,hfiber,hout,hz,hZ,idx,hreal,hown,hsign,hold,_,hw,_⟩ := hchoose wanted
+  refine ⟨b₀,c,A,B,ε,p,N bits,S bits,hZ,idx,?_⟩
+  intro ri
+  refine ⟨hA,hB,hε,hpin,?_,hN,hS,hfiber,hout,hz,?_,hreal,hown,hsign,hold,?_⟩
+  · intro y hy
+    filter_upwards [hgerm y hy] with x hx
+    exact hx bits
+  · have hdis : Disjoint {y | s y = 0} (Set.range p) := by
+      apply Set.disjoint_left.mpr
+      rintro _ hy ⟨u,rfl⟩
+      exact (hpin u).2 hy
+    rw [hz,Set.ncard_union_eq hdis hfinite (Set.finite_range p),
+      Set.ncard_range_of_injective p.injective, Nat.card_eq_fintype_card,
+      Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,Nat.mul_comm z.natAbs 2]
+  · intro b
+    have hsumW := hw (wt b)
+    have hmembership (u : Fin z.natAbs × Bool) :
+        p u ∈ connectedComponent b ↔ connectedComponent b = connectedComponent a := by
+      constructor
+      · intro hb
+        exact (connectedComponent_eq hb).trans (connectedComponent_eq (hpin u).1.2).symm
+      · intro hb
+        rw [hb]
+        exact (hpin u).1.2
+    by_cases hb : connectedComponent b = connectedComponent a
+    · have hone (u : Fin z.natAbs × Bool) : wt b (p u) = 1 :=
+        if_pos ((hmembership u).mpr hb)
+      rw [hsumW]
+      simp only [hone,one_mul,htwice,if_pos hb,mul_add]
+    · have hzero (u : Fin z.natAbs × Bool) : wt b (p u) = 0 :=
+        if_neg (fun h ↦ hb ((hmembership u).mp h))
+      rw [hsumW]
+      simp only [hzero,zero_mul,Finset.sum_const_zero,if_neg hb,add_zero]
 
 end CriticalEmbedding.Stress
 end
