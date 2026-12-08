@@ -7102,33 +7102,20 @@ theorem finrank_stabilized_residual_normal_space {n : ℕ} {M : Type*}
   rw [inf_comm]
   exact Submodule.finrank_add_inf_finrank_orthogonal' hline hd
 
-/-- On an open neighborhood, the residual normal spaces have smooth ambient
-representatives of a fiberwise isometry from Euclidean space and of its inverse. -/
-theorem exists_local_stabilized_residual_normal_isometry_coordinates {n : ℕ} {M : Type*}
-    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
-    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
-    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
-    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
-    (hunit : ∀ x, ‖N x‖ = 1)
-    (horiz : ∀ x, (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x) (m₀ : M) :
-    let X := PreEu n
-    let G := PreStab (2*n)
-    let I := 𝓘(ℝ,X)
-    let W := fun x ↦ (normalSpace (I := I) i x).comap
-      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+private theorem exists_local_fiber_isometry_of_smooth_starProjection
+    {X : Type*} {G : Type*} {M : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    [TopologicalSpace M] [ChartedSpace X M] (W : M → Submodule ℝ G) (m₀ : M)
+    (e₀ : X ≃ₗᵢ[ℝ] W m₀)
+    (hP : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,G →L[ℝ] G) ∞ (fun x : M ↦ (W x).starProjection)) :
     ∃ U : Set M, IsOpen U ∧ m₀ ∈ U ∧
       ∃ (J : M → X →L[ℝ] G) (Q : M → G →L[ℝ] X),
-        ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ J U ∧ ContMDiffOn I 𝓘(ℝ,G →L[ℝ] X) ∞ Q U ∧
+        ContMDiffOn 𝓘(ℝ,X) 𝓘(ℝ,X →L[ℝ] G) ∞ J U ∧ ContMDiffOn 𝓘(ℝ,X) 𝓘(ℝ,G →L[ℝ] X) ∞ Q U ∧
         ∀ x ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W x, (∀ v, J x v = (e v : G)) ∧
           ∀ w : W x, Q x (w : G) = e.symm w := by
-  intro X G I W
-  have hdim : Module.finrank ℝ (W m₀) = n :=
-    finrank_stabilized_residual_normal_space i m₀ (hinj m₀) (N m₀) (hunit m₀) (horiz m₀)
-  obtain ⟨e₀⟩ : Nonempty (X ≃ₗᵢ[ℝ] W m₀) :=
-    ⟨((stdOrthonormalBasis ℝ (W m₀)).reindex (finCongr hdim)).repr.symm⟩
+  let I := 𝓘(ℝ,X)
   let P := fun x : M ↦ (W x).starProjection
-  have hP : ContMDiff I 𝓘(ℝ,G →L[ℝ] G) ∞ P :=
-    contMDiff_stabilized_residual_normal_projection i hi hinj N hN hunit horiz
+  change ContMDiff I 𝓘(ℝ,G →L[ℝ] G) ∞ P at hP
   let O := {L : G →L[ℝ] G | ‖L - P m₀‖ < 1}
   have hO : IsOpen O := isOpen_lt (continuous_id.sub continuous_const).norm continuous_const
   let U := P ⁻¹' O
@@ -7156,7 +7143,8 @@ theorem exists_local_stabilized_residual_normal_isometry_coordinates {n : ℕ} {
   have heJ (v : X) : J x v = (e v : G) := by
     change actualPolarOperator (W x).starProjection (W m₀).starProjection (e₀ v : G) = (k (e₀ v) : G)
     rw [← actualNormalPolarEquiv_operator (W x) (W m₀) (hclose x hx)]
-    simp [k, ContinuousLinearMap.comp_apply]
+    change (k ((W m₀).orthogonalProjectionOnto (e₀ v : G)) : G) = (k (e₀ v) : G)
+    rw [Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
   refine ⟨e,heJ,?_⟩
   intro w
   change (J x).adjoint (w : G) = e.symm w
@@ -7165,6 +7153,35 @@ theorem exists_local_stabilized_residual_normal_isometry_coordinates {n : ℕ} {
   rw [ContinuousLinearMap.adjoint_inner_right, heJ v]
   change inner ℝ (e v) w = inner ℝ v (e.symm w)
   exact LinearIsometryEquiv.inner_map_eq_flip (𝕜 := ℝ) (E := X) (E' := ↥(W x)) e v w
+
+/-- On an open neighborhood, the residual normal spaces have smooth ambient
+representatives of a fiberwise isometry from Euclidean space and of its inverse. -/
+theorem exists_local_stabilized_residual_normal_isometry_coordinates {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hunit : ∀ x, ‖N x‖ = 1)
+    (horiz : ∀ x, (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x) (m₀ : M) :
+    let X := PreEu n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let W := fun x ↦ (normalSpace (I := I) i x).comap
+      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+    ∃ U : Set M, IsOpen U ∧ m₀ ∈ U ∧
+      ∃ (J : M → X →L[ℝ] G) (Q : M → G →L[ℝ] X),
+        ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ J U ∧ ContMDiffOn I 𝓘(ℝ,G →L[ℝ] X) ∞ Q U ∧
+        ∀ x ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W x, (∀ v, J x v = (e v : G)) ∧
+          ∀ w : W x, Q x (w : G) = e.symm w := by
+  intro X G I W
+  have hdim : Module.finrank ℝ (W m₀) = n :=
+    finrank_stabilized_residual_normal_space i m₀ (hinj m₀) (N m₀) (hunit m₀) (horiz m₀)
+  obtain ⟨e₀⟩ : Nonempty (X ≃ₗᵢ[ℝ] W m₀) :=
+    ⟨((stdOrthonormalBasis ℝ (W m₀)).reindex (finCongr hdim)).repr.symm⟩
+  let P := fun x : M ↦ (W x).starProjection
+  have hP : ContMDiff I 𝓘(ℝ,G →L[ℝ] G) ∞ P :=
+    contMDiff_stabilized_residual_normal_projection i hi hinj N hN hunit horiz
+  exact exists_local_fiber_isometry_of_smooth_starProjection (X := X) (G := G) W m₀ e₀ hP
 
 end CriticalEmbedding.Stress
 end
