@@ -43,9 +43,13 @@ theorem chartTable_restricted (e : (Fin a ⊕ Fin d) ≃ Fin n) (graph : X → C
     (chartTable e graph special saved w).1 = restrictedInitial (Matrix.of (graphPlane e graph w.1))
       (withReserve (fun i => ordinaryRow (realCoefficientSlice n (special w i))) (reserveFirst saved w)) := by
   rw [restrictedInitial_withReserve]
-  congr 1
-  funext i l
-  exact (restricted_square _ _ l).symm
+  let T := Matrix.of (graphPlane e graph w.1)
+  let C := fun i => ordinaryRow (realCoefficientSlice n (special w i))
+  have block : specialBlock e graph special w=restrictedInitial T C := by
+    funext i l
+    exact (restricted_square T (realCoefficientSlice n (special w i)) l).symm
+  exact congrArg (fun block => appendOrdinary block T
+    (fun j => realCoefficientSlice n (reserveFirst saved w j))) block
 
 private theorem chartTable_smooth (e : (Fin a ⊕ Fin d) ≃ Fin n) (graph : X → ComplexRectBlock a d)
     (hg : ContDiff ℝ ∞ graph) (special : X × Raw K n → Fin h → Fin n → ℝ) (U : Set (X × Raw K n))
@@ -237,11 +241,15 @@ theorem ae_named_chart_stalls (Cdrop : ℕ) (hn : (absoluteComplexStallRealFee 0
       cases k with
       | inl i =>
         rw [initial_left]
-        simp only [withReserve,Equiv.symm_apply_apply,Sum.elim_inl,hsrow]
+        simp only [withReserve,Equiv.symm_apply_apply,Sum.elim_inl]
+        change ordinaryRow (realCoefficientSlice n (special input i)) =
+          ordinaryRow (realCoefficientSlice n (jet (ordered (specials slot del) i)))
+        exact congrArg (fun v => ordinaryRow (realCoefficientSlice n v)) (hsrow i)
       | inr i =>
-        rw [initial_right,← reserveNames_slot]
+        rw [initial_right]
         simp only [withReserve,Equiv.symm_apply_apply,Sum.elim_inr]
-        exact congrArg (fun v => ordinaryRow (realCoefficientSlice n v)) ((hordinary _).symm)
+        exact congrArg (fun v => ordinaryRow (realCoefficientSlice n v))
+          (hordinary (reserveNames slot reserve del i)).symm
     change largePrefixStalls ((Nat.sqrt n+1)/4) (Matrix.of B.1).mulVecLin.ker
       (List.ofFn fun i => reading (materialGraphPlane e (Matrix.of G)) (realCoefficientSlice n (ordinaryJet i))) < _ at use
     rw [hB] at use

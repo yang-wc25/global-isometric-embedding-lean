@@ -677,6 +677,7 @@ variable {n q p : ℕ} {I₀ E H M U V Mark : Type*}
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
+omit [CompactSpace M] in
 /-- The restored funded table retains each of its original ordinary
 functions at the very same ordinary slot, for all choices of cutoffs. -/
 theorem restored_ordinary (pos : 0 < n) (axis : V ⊕ (V ⊕ U) ≃ Fin (n/20))

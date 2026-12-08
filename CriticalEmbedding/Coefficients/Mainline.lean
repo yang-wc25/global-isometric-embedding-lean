@@ -667,6 +667,9 @@ import CriticalEmbedding.Coefficients.NativeHistoryTerminalDisplacement
 import CriticalEmbedding.Coefficients.NativeElectedTerminalDisplacement
 import CriticalEmbedding.Coefficients.NativeReachedShapeJets
 import CriticalEmbedding.Coefficients.NativeSmoothedShapeJets
+import CriticalEmbedding.Coefficients.NativePrefixHeightBudget
+import CriticalEmbedding.Coefficients.NativeLastMapInstallation
+import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
 
 /-!
 # Incidence and coefficient mainline

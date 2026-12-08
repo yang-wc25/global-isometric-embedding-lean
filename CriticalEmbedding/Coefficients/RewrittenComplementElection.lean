@@ -443,7 +443,8 @@ theorem ae_funded_complements_on_bankLoss (pos : 0 < n) (hn : 9 ≤ n)
   have col i (hi : live en i) : (P₁.submatrix id f).col i = P.col i := by
     have he := live_material_potentials pos w layout c ρ θ o en raw i hi
     exact congrArg (fun φ => fun j => intrinsicScalarFirst (I := I) φ x (β j)) he
-  apply independence_by_zero_extension
+  refine independence_by_zero_extension (fundedPositions name a)
+    (fun i => intrinsicScalarSquare (I := I) (F (name i)) x) ?_
   intro u huv hsum
   let D := combination B u
   have sym : D.IsSymm := by
