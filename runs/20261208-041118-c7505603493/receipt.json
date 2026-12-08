@@ -1,0 +1,99 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T04:13:13Z",
+  "commit_sha": "90a9850448ed20c864421265ca2d0b654cbc8d7e",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 16,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.MaterialTargetJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.NormalMeanChart.readGlobalMeanTensor_eq_fixedStressRead",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_forcingJet_of_chartTensor",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_originalTransferDemand",
+    "CriticalEmbedding.Endpoint.MaterialPrimaryTable.difference_zero_budget_of_chartTensor",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zero_difference_price_of_chartTensor",
+    "CriticalEmbedding.Endpoint.materialNormalSourcePrices_of_chartTensor",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanOffset",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanResponse",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference_zero_eq_affine",
+    "CriticalEmbedding.Endpoint.MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests",
+    "CriticalEmbedding.Endpoint.physicalMixedSite_demand_forcingJet_on_normalGrid",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.nativeColumn_contDiffOn_of_unitIntensity",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity",
+    "CriticalEmbedding.Endpoint.PhysicalMeanMenu.intensity_eq_in_coordinates",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.originalAngularProduct_columns",
+    "CriticalEmbedding.Endpoint.PhysicalMeanMenu.signed_iff_kernel_column",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.groundEnergy_pos_of_native_gram",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.primaryColumn_pos_of_native_gram",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.exists_sliced_markedCellAngularField",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.exists_growing_primary_of_sliced_marked_cell",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data",
+    "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_norm_bound",
+    "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_forcingJet_bound",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_grid_zeroMean_sources",
+    "CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound",
+    "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn",
+    "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.exists_observer_active_reading",
+    "CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed",
+    "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets",
+    "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_active_grid",
+    "CriticalEmbedding.Endpoint.exists_early_grid_material_support_assignment",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sources",
+    "CriticalEmbedding.Endpoint.exists_physical_cover_grid_material_support_assignment",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_covered_placed_physical_grid_zeroMean_sources",
+    "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/MaterialTargetJets.lean": {
+      "bytes": 282902,
+      "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+      "exit_code": 1,
+      "duration_sec": 100.97,
+      "output_bytes": 1036639
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 118.45
+}
