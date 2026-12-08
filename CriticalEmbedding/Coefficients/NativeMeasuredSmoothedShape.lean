@@ -1582,6 +1582,92 @@ theorem FiniteGaussianChartRooms.original_preferred_orbit_book
 /-- Carry the nominated nonzero weak right through the first finite choice
 of material charts, both signs, reference rooms and angular sources. All
 subsequent radii use the same selected sources and measures. -/
+theorem FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
+    (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Parameter)
+    (regular : OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code orderₚ
+      radius₁ B imm q)
+    (order : ℕ) (rawRadius κ jets total geometry : ℝ) (hr : 0≤rawRadius) (hk : 0≤κ)
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (menus : ∀ sg : ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g tensor chart (originalCutoffBody atlas chart)
+        (fun i => originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad : ℝ} (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ tested : Fibre,tested≠0→0<metric tested tested)
+    (coords : Basis (Fin n) ℝ Model)
+    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
+    (haar : ∀ i x d,(law i x d).IsAddHaarMeasure)
+    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
+    (supports : ∀ i x d,IsCompact (support i x d)) :
+    ∃ R>0,∀ r,0<r → r≤R →
+      ∃ book:OriginalTerminalTemplates (names:=names) (spray:=spray) (g:=g)
+        (atlas:=atlas) (fields:=fields) tensor basis₀ chart metric coords law support r,
+        (∀ i side entry,(book.template i side entry).WeakFloor (nativeWeakOutputRead names)) ∧
+        ∀ i side entry,(book.template i side entry).QuadraticWindows := by
+  classical
+  let shell:=fun i=>roomShell basis₀ chart i
+  let sg (s:Bool):ℝ:=if s then 1 else -1
+  have sign (s:Bool):sg s=1 ∨ sg s= -1:=by cases s <;> simp [sg]
+  let cut (i:«ι»):tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target:=by
+    simpa only [←charts i] using atlas.supportCutoff i
+  have data (i:«ι») := FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
+    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
+    (bounded:=fun h x=>(fields.2.1 h x).2) (j:=tensor) g imm old regular order rawRadius κ
+    jets total geometry hr hk chart (originalCutoffBody atlas chart)
+    (fun i=>originalCutoffBody_compact atlas chart i (cut i))
+    (fun i=>originalCutoffBody_source atlas chart i (cut i)) menus i geom smooth hf hd hsf hds solved
+    names metric positive coords
+  have choices (i:«ι»):∃ J:Finset (outputRoom basis₀ chart i),
+      ∀ w∈shell i,∃ room∈J,w∈room.core :=
+    finite_actual_reference_rooms href imm (chart i) (fun w:ObsHost=>w.1.1)
+      (contDiff_fst.comp contDiff_fst) (shell i) (data i).1 (data i).2.1 names
+  choose J cover using choices
+  let I:=Σ i:«ι»,Bool×J i
+  let packet (i:«ι»):=fun w:ObsHost=>nominalShape basis₀ (chart i) w.1
+  let angular (i:«ι»):=fun w:ObsHost=>nominalJet basis₀ (chart i) w.1
+  let Template (u:I) (r:ℝ):=ReferenceOutputRoom.SamplingTemplate u.2.2.val tensor metric coords
+    (packet u.1) (angular u.1) Prod.snd (fun _=>sg u.2.1) (law u.1) (support u.1) r
+  have pick (u:I):∃ R>0,∃ T:Template u R,T.WeakFloor (nativeWeakOutputRead names) ∧ T.QuadraticWindows :=by
+    let i:=u.1
+    let room:=u.2.2.val
+    let dim:=original_output_dimension («D»:=«D») tensor (chart i) basis₀ names
+    apply room.weak_sampling_template_with_quadratics tensor metric positive coords dim (packet i) (angular i)
+      Prod.snd (fun _=>sg u.2.1) (data i).2.2.1 (data i).2.2.2.1
+      continuous_snd.continuousOn continuousOn_const (nativeWeakOutputRead names) _ g
+      (law i) (haar i) (support i) (supports i)
+    intro w hw frame
+    obtain ⟨ker,won⟩:=(data i).2.2.2.2 (sg u.2.1) (sign u.2.1) w hw frame
+    refine ⟨ker,fun T=>?_⟩
+    obtain ⟨l,s,stress,signEq,_,_,ind⟩:=won.output_center positive ker dim T
+    exact ⟨l,s,stress,signEq,ind.ne_zero 0⟩
+  choose radius positiveRadius template keep quadratics using pick
+  let fee (u:I):=min (radius u) u.2.2.val.margin
+  obtain ⟨R,posR,lower⟩:=positive_floor_on_finset fee
+    (fun u=>lt_min (positiveRadius u) u.2.2.val.positive) Finset.univ
+  refine ⟨R,posR,?_⟩
+  intro r pos fit
+  have below (u:I):r≤fee u:=fit.trans (lower u (Finset.mem_univ _))
+  have cell (u:I):r≤radius u:=(below u).trans (min_le_left _ _)
+  let book:OriginalTerminalTemplates (names:=names) (spray:=spray) (g:=g)
+      (atlas:=atlas) (fields:=fields) tensor basis₀ chart metric coords law support r:=
+    {rooms:=fun i _=>J i,cover:=fun i _=>cover i,
+     margin:=fun i side entry=>(below ⟨i,side,entry⟩).trans (min_le_right _ _),
+     template:=fun i side entry=>(template ⟨i,side,entry⟩).smaller r pos (cell _)}
+  refine ⟨book,?_,?_⟩
+  · intro i side entry
+    let u:I:=⟨i,side,entry⟩
+    exact (template u).weakFloor_smaller (nativeWeakOutputRead names) (keep u) r pos (cell u)
+  · intro i side entry
+    let u:I:=⟨i,side,entry⟩
+    exact (template u).quadraticWindows_smaller (quadratics u) r pos (cell u)
+
 theorem FiniteGaussianChartRooms.original_preferred_weak_templates
     (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Parameter)
@@ -1608,60 +1694,14 @@ theorem FiniteGaussianChartRooms.original_preferred_weak_templates
       ∃ book:OriginalTerminalTemplates (names:=names) (spray:=spray) (g:=g)
         (atlas:=atlas) (fields:=fields) tensor basis₀ chart metric coords law support r,
         ∀ i side entry,(book.template i side entry).WeakFloor (nativeWeakOutputRead names) := by
-  classical
-  let shell:=fun i=>roomShell basis₀ chart i
-  let sg (s:Bool):ℝ:=if s then 1 else -1
-  have sign (s:Bool):sg s=1 ∨ sg s= -1:=by cases s <;> simp [sg]
-  let cut (i:«ι»):tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target:=by
-    simpa only [←charts i] using atlas.supportCutoff i
-  have data (i:«ι») := FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
-    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
-    (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
-    (bounded:=fun h x=>(fields.2.1 h x).2) (j:=tensor) g imm old regular order rawRadius κ
-    jets total geometry hr hk chart (originalCutoffBody atlas chart)
-    (fun i=>originalCutoffBody_compact atlas chart i (cut i))
-    (fun i=>originalCutoffBody_source atlas chart i (cut i)) menus i geom smooth hf hd hsf hds solved
-    names metric positive coords
-  have choices (i:«ι»):∃ J:Finset (outputRoom basis₀ chart i),
-      ∀ w∈shell i,∃ room∈J,w∈room.core :=
-    finite_actual_reference_rooms href imm (chart i) (fun w:ObsHost=>w.1.1)
-      (contDiff_fst.comp contDiff_fst) (shell i) (data i).1 (data i).2.1 names
-  choose J cover using choices
-  let I:=Σ i:«ι»,Bool×J i
-  let packet (i:«ι»):=fun w:ObsHost=>nominalShape basis₀ (chart i) w.1
-  let angular (i:«ι»):=fun w:ObsHost=>nominalJet basis₀ (chart i) w.1
-  let Template (u:I) (r:ℝ):=ReferenceOutputRoom.SamplingTemplate u.2.2.val tensor metric coords
-    (packet u.1) (angular u.1) Prod.snd (fun _=>sg u.2.1) (law u.1) (support u.1) r
-  have pick (u:I):∃ R>0,∃ T:Template u R,T.WeakFloor (nativeWeakOutputRead names):=by
-    let i:=u.1
-    let room:=u.2.2.val
-    let dim:=original_output_dimension («D»:=«D») tensor (chart i) basis₀ names
-    apply room.weak_sampling_template tensor metric positive coords dim (packet i) (angular i)
-      Prod.snd (fun _=>sg u.2.1) (data i).2.2.1 (data i).2.2.2.1
-      continuous_snd.continuousOn continuousOn_const (nativeWeakOutputRead names) _ g
-      (law i) (haar i) (support i) (supports i)
-    intro w hw frame
-    obtain ⟨ker,won⟩:=(data i).2.2.2.2 (sg u.2.1) (sign u.2.1) w hw frame
-    refine ⟨ker,fun T=>?_⟩
-    obtain ⟨l,s,stress,signEq,_,_,ind⟩:=won.output_center positive ker dim T
-    exact ⟨l,s,stress,signEq,ind.ne_zero 0⟩
-  choose radius positiveRadius template keep using pick
-  let fee (u:I):=min (radius u) u.2.2.val.margin
-  obtain ⟨R,posR,lower⟩:=positive_floor_on_finset fee
-    (fun u=>lt_min (positiveRadius u) u.2.2.val.positive) Finset.univ
-  refine ⟨R,posR,?_⟩
-  intro r pos fit
-  have below (u:I):r≤fee u:=fit.trans (lower u (Finset.mem_univ _))
-  have cell (u:I):r≤radius u:=(below u).trans (min_le_left _ _)
-  let book:OriginalTerminalTemplates (names:=names) (spray:=spray) (g:=g)
-      (atlas:=atlas) (fields:=fields) tensor basis₀ chart metric coords law support r:=
-    {rooms:=fun i _=>J i,cover:=fun i _=>cover i,
-     margin:=fun i side entry=>(below ⟨i,side,entry⟩).trans (min_le_right _ _),
-     template:=fun i side entry=>(template ⟨i,side,entry⟩).smaller r pos (cell _)}
-  refine ⟨book,fun i side entry=>?_⟩
-  let u:I:=⟨i,side,entry⟩
-  exact (template u).weakFloor_smaller (nativeWeakOutputRead names) (keep u) r pos (cell u)
+  obtain ⟨R,pos,paid⟩ := FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
+    (tensor:=tensor) (names:=names) (spray:=spray) (q:=q) (seed:=seed) (fields:=fields)
+      basis₀ href imm old regular order rawRadius κ jets total geometry hr hk chart charts
+      menus geom smooth hf hd hsf hds solved metric positive coords law haar support supports
+  refine ⟨R,pos,?_⟩
+  intro r hr₁ small
+  obtain ⟨book,floor,_⟩ := paid r hr₁ small
+  exact ⟨book,floor⟩
 
 
 /-- The same early tolerance works for the future, normalized kernel of
@@ -1732,6 +1772,60 @@ theorem FiniteGaussianChartRooms.original_rank_recovery_and_sampling
   · intro i w hwin late basis F «near»
     exact (keep i).1 w hwin late basis F («near».trans (min_le_right _ _))
 
+theorem FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling
+    (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Parameter)
+    (regular : OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code orderₚ
+      radius₁ B imm q)
+    (order : ℕ) (rawRadius κ jets total geometry : ℝ) (hr : 0≤rawRadius) (hk : 0≤κ)
+    (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (menus : ∀ sg : ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g tensor chart (originalCutoffBody atlas chart)
+        (fun i => originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad : ℝ} (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds : ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (positive : ∀ tested : Fibre,tested≠0→0<metric tested tested)
+    (coords : Basis (Fin n) ℝ Model)
+    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
+    (haar : ∀ i x d,(law i x d).IsAddHaarMeasure)
+    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
+    (supports : ∀ i x d,IsCompact (support i x d)) :
+    ∃ r>0,∃ book:OriginalTerminalTemplates (names:=names) (spray:=spray) (g:=g)
+      (atlas:=atlas) (fields:=fields) tensor basis₀ chart metric coords law support r,
+      (∀ i side R,(book.template i side R).WeakFloor (nativeWeakOutputRead names)) ∧
+      (∀ i side R,(book.template i side R).QuadraticWindows) ∧
+      ∃ tol>0,tol≤r ∧
+      originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+        (fields:=fields) tensor basis₀ chart r tol ∧
+      originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+        (fields:=fields) tensor basis₀ chart tol := by
+  classical
+  obtain ⟨r,positiveR,book⟩ := FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
+    (tensor:=tensor) (names:=names) (spray:=spray) (q:=q) (seed:=seed) (fields:=fields)
+    basis₀ href imm old regular order rawRadius κ jets total geometry hr hk chart charts
+    menus geom smooth hf hd hsf hds solved metric positive coords law haar support supports
+  let cut (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
+    simpa only [←charts i] using atlas.supportCutoff i
+  obtain ⟨δ₁,hδ,keep⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
+    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
+    (bounded:=fun h x => (fields.2.1 h x).2) (j:=tensor) g imm old href regular order rawRadius κ
+    jets total geometry hr hk chart (originalCutoffBody atlas chart)
+    (fun i => originalCutoffBody_compact atlas chart i (cut i))
+    (fun i => originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
+    names metric positive coords r positiveR
+  obtain ⟨chosen,weak,quadratics⟩:=book r positiveR le_rfl
+  refine ⟨r,positiveR,chosen,weak,quadratics,min r δ₁,lt_min positiveR hδ,min_le_left _ _,?_,?_⟩
+  · intro i w hwin late basis F «near» v null unit
+    exact (keep i).2 w hwin late basis F («near».trans (min_le_right _ _)) v null unit
+  · intro i w hwin late basis F «near»
+    exact (keep i).1 w hwin late basis F («near».trans (min_le_right _ _))
+
 theorem FiniteGaussianChartRooms.original_weak_rank_recovery_and_sampling
     (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old : Parameter)
@@ -1762,28 +1856,12 @@ theorem FiniteGaussianChartRooms.original_weak_rank_recovery_and_sampling
         (fields:=fields) tensor basis₀ chart r tol ∧
       originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
         (fields:=fields) tensor basis₀ chart tol := by
-  classical
-  obtain ⟨r,positiveR,book⟩ := FiniteGaussianChartRooms.original_preferred_weak_templates
-    (tensor:=tensor) (names:=names) (spray:=spray) (q:=q) (seed:=seed) (fields:=fields)
-    basis₀ href imm old regular order rawRadius κ jets total geometry hr hk chart charts
-    menus geom smooth hf hd hsf hds solved metric positive coords law haar support supports
-  let cut (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
-    simpa only [←charts i] using atlas.supportCutoff i
-  obtain ⟨δ₁,hδ,keep⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
-    (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
-    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
-    (bounded:=fun h x => (fields.2.1 h x).2) (j:=tensor) g imm old href regular order rawRadius κ
-    jets total geometry hr hk chart (originalCutoffBody atlas chart)
-    (fun i => originalCutoffBody_compact atlas chart i (cut i))
-    (fun i => originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
-    names metric positive coords r positiveR
-  obtain ⟨chosen,weak⟩:=book r positiveR le_rfl
-  refine ⟨r,positiveR,chosen,weak,min r δ₁,lt_min positiveR hδ,min_le_left _ _,?_,?_⟩
-  · intro i w hwin late basis F «near» v null unit
-    exact (keep i).2 w hwin late basis F («near».trans (min_le_right _ _)) v null unit
-  · intro i w hwin late basis F «near»
-    exact (keep i).1 w hwin late basis F («near».trans (min_le_right _ _))
+  obtain ⟨r,hr₁,book,weak,_,rest⟩ :=
+    FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling
+      (tensor:=tensor) (names:=names) (spray:=spray) (q:=q) (seed:=seed) (fields:=fields)
+      basis₀ href imm old regular order rawRadius κ jets total geometry hr hk chart charts
+      menus geom smooth hf hd hsf hds solved metric positive coords law haar support supports
+  exact ⟨r,hr₁,book,weak,rest⟩
 
 theorem FiniteGaussianChartRooms.original_recovery_and_sampling
     (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
@@ -12260,6 +12338,97 @@ theorem OriginalTerminalTemplates.Address.gaussian_guard_domain {side:Bool} (a:b
   · obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩:=data
     exact (fiber scale (lt_of_le_of_ne hs.1 (Ne.symm zero)) (hs.2.trans small)).1 hθ
 
+/-- The ordinary ratio of the addressed physical pencil. The Hessian and both
+kernel frames are evaluated at the same translated mark as the Gaussian. -/
+def OriginalTerminalTemplates.Address.ordinaryRatio {side:Bool} (a:book.Address i side)
+    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
+    (N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁)
+    (stem:(HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut)) (z:Model)
+    (radius:ℝ) (t:NativeMarkSource 96 (a.haarArity (registry:=book))) : ℝ :=
+  let T:=book.template i side a.room
+  let cell:=T.cell a.center
+  let w:=frozen_mean_jet N₁ stem z
+  let pt:=(w,cell.sectionPoint w+radius • t)
+  nativePhysicalRatio j₀ met eb (N₁.row z) (fderiv ℝ N₁.row z)
+    ((T.source a.center.val).chart (1,cell.angle pt)) (cell.right pt) (cell.left pt) (cell.hessian pt)
+
+def OriginalTerminalTemplates.Address.ordinaryRatioFee {side:Bool} (a:book.Address i side) : ℝ :=
+  let cell:=(book.template i side a.room).cell a.center
+  cell.constant * (4*(2*(cell.cutoff:ℝ)+3))
+
+open MeasureTheory Endpoint in
+/-- The same native source used by the physical Gaussian controls the excluded
+integer ratios for every positive angular radius in the purchased interval. -/
+theorem OriginalTerminalTemplates.Address.ordinary_ratio_failure_of_works {side:Bool} (a:book.Address i side)
+    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
+    (N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁)
+    (stem:(HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))
+    (z:Model)
+    (works:let T:=book.template i side a.room
+           let c:=T.cell a.center
+           let key:=a.haarSheet (registry:=book)
+           c.works j₀ met eb (T.source a.center.val) (laws i key c.d) (bodies i key c.d)
+             (frozen_mean_jet N₁ stem z))
+    (radius:ℝ) (positive:0<radius) (small:radius≤r)
+    (isHaar:∀l k,(laws i l k).IsAddHaarMeasure) (compact:∀l k,IsCompact (bodies i l k))
+    (ε₀:ℝ) (nonneg:0≤ε₀) (unit:ε₀≤1) :
+    let T:=book.template i side a.room
+    let cell:=T.cell a.center
+    let key:=a.haarSheet (registry:=book)
+    let K:=bodies i key cell.d
+    let law:=laws i key cell.d
+    let ratio:=a.ordinaryRatio book N₁ stem z radius
+    0<a.ordinaryRatioFee book ∧
+      (compactMaterialHaar K law) (spectralFailure (fun t:K=>ratio t.val) ε₀)≤
+        ENNReal.ofReal (a.ordinaryRatioFee book*ε₀/radius) := by
+  intro T cell key K law ratio
+  letI : law.IsAddHaarMeasure:=isHaar key cell.d
+  let w:=frozen_mean_jet N₁ stem z
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩:=works
+  obtain ⟨_,_,fits,constant,_,_,_⟩:=T.paid a.center
+  have cpos:0<cell.constant:=constant
+  have feePos:0<a.ordinaryRatioFee book:=by
+    change 0<cell.constant*(4*(2*(cell.cutoff:ℝ)+3));positivity
+  have bound:=((fiber radius positive (small.trans fits)).2 K (compact key cell.d).measurableSet
+    Subset.rfl (fun _=>1) 1 (Filter.Eventually.of_forall (fun _=>le_rfl))).2.2 ε₀ nonneg unit
+  have estimate: law.restrict K (spectralFailure ratio ε₀)≤
+      ENNReal.ofReal (cell.constant/radius)*ENNReal.ofReal (4*(2*(cell.cutoff:ℝ)+3)*ε₀):=by
+    simpa only [MeasureTheory.withDensity_const,ENNReal.coe_one,one_smul,one_mul] using bound
+  have prod:ENNReal.ofReal (cell.constant/radius)*ENNReal.ofReal (4*(2*(cell.cutoff:ℝ)+3)*ε₀)=
+      ENNReal.ofReal (a.ordinaryRatioFee book*ε₀/radius):=by
+    rw [←ENNReal.ofReal_mul (div_nonneg cpos.le positive.le)]
+    congr 1
+    change cell.constant/radius*(4*(2*(cell.cutoff:ℝ)+3)*ε₀)=
+      cell.constant*(4*(2*(cell.cutoff:ℝ)+3))*ε₀/radius
+    ring
+  refine ⟨feePos,?_⟩
+  exact (spectral_failure_bound_of_source_law (compactMaterialHaar K law) (law.restrict K)
+    Subtype.val measurable_subtype_coe (compactMaterialHaar_spec K law (compact key cell.d)).2
+    ratio ε₀ _ estimate).trans_eq prod
+
+theorem OriginalTerminalTemplates.Address.ordinary_ratio_failure {side:Bool} (a:book.Address i side)
+    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
+    (N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁)
+    (stem:(HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))
+    (z:Model) (hz:z∈N₁.domain)
+    (inside:_root_.dist (frozen_mean_jet N₁ stem z) ((a.mark,a.action),a.nominalJetPair book)<r)
+    (radius:ℝ) (positive:0<radius) (small:radius≤r)
+    (isHaar:∀l k,(laws i l k).IsAddHaarMeasure) (compact:∀l k,IsCompact (bodies i l k))
+    (ε₀:ℝ) (nonneg:0≤ε₀) (unit:ε₀≤1) :
+    let T:=book.template i side a.room
+    let cell:=T.cell a.center
+    let key:=a.haarSheet (registry:=book)
+    let K:=bodies i key cell.d
+    let law:=laws i key cell.d
+    let ratio:=a.ordinaryRatio book N₁ stem z radius
+    0<a.ordinaryRatioFee book ∧
+      (compactMaterialHaar K law) (spectralFailure (fun t:K=>ratio t.val) ε₀)≤
+        ENNReal.ofReal (a.ordinaryRatioFee book*ε₀/radius) := by
+  obtain ⟨_,_,_,raw,_⟩:=a.gaussian_guard_domain book
+  exact a.ordinary_ratio_failure_of_works book N₁ stem z
+    (raw (frozen_mean_jet N₁ stem z) ⟨N₁.onto z hz,inside⟩).2
+    radius positive small isHaar compact ε₀ nonneg unit
+
 /-- The entire joint ball is licensed by the original cell at the live
 address. Only surjective rows are used. The stem of a frozen column
 may differ from this address inside that ball. -/
@@ -14242,6 +14411,33 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt.contains_iff
     exact ⟨fun z hz=>(fit hz).1.1,fun z hz=>(fit hz).1.2,fun j z hz=>mem_iInter.mp (fit hz).2 j⟩
   · rintro ⟨force,graph,cells⟩ z hz
     exact ⟨⟨force hz,graph hz⟩,mem_iInter.mpr fun j=>cells j hz⟩
+
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt.ordinary_ratio_sheet_failure
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    {demand:Model→StrongDual ℝ Vg}
+    (receipt:menu.WindowReceipt anchors hx stamp kernel frames demand)
+    (isHaar:∀l k,(laws i l k).IsAddHaarMeasure) (compact:∀l k,IsCompact (bodies i l k))
+    (z:Model) (hz:z∈P.window)
+    (j:Fin P.count) (ε₀:ℝ) (nonneg:0≤ε₀) (unit:ε₀≤1) :
+    P.sheetLaw j (spectralFailure (menu.ordinaryRatio anchors hx stamp kernel frames j z) ε₀)≤
+      ENNReal.ofReal (anchors.ordinaryRatioBudget*ε₀/P.samplingRadius) := by
+  let l:anchors.Label i true:=(menu.index j).val
+  let a:=anchors.frozen l
+  let stem:=(a.mark,a.action)
+  have fit:=((receipt.contains_iff anchors hx stamp kernel frames P.window).mp Subset.rfl).2.2 j hz
+  have works:=((receipt.box j).2.2 z fit).1
+  have measured:=a.ordinary_ratio_failure_of_works book N stem z works P.samplingRadius
+    P.radius_pos (menu.radius.le.trans menu.scale_le) isHaar compact ε₀ nonneg unit
+  let fz:=a.ordinaryRatio book N stem z P.samplingRadius
+  rw [show P.sheetLaw j (spectralFailure (menu.ordinaryRatio anchors hx stamp kernel frames j z) ε₀)=
+      compactMaterialHaar (bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)))
+        (laws i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)))
+        (spectralFailure (fun t=>fz t.val) ε₀) from
+    matchingAngularSpace_failure (bodies i) (laws i) (menu.sheet_eq j) (menu.arity_eq j) fz ε₀]
+  apply measured.2.trans (ENNReal.ofReal_le_ofReal _)
+  exact div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (anchors.ordinaryRatioBudget_spec.2 i l) nonneg) P.radius_pos.le
 
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt.closedBall
     {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}
@@ -16251,6 +16447,86 @@ def OriginalTerminalTemplates.Anchors.HaarMenu.CommonPair
     ∃ z:l.1.val.core ×ˢ orthogonalOutputActions ObsOut,∃ member:z∈(anchors.family i true l.1).window l.2,
       (anchors.matched l z member).nominalJetPair book=nominal
 
+open MeasureTheory Endpoint in
+private theorem matchingAngularSpace_failure {H:Type*}
+    (body:H→∀ k,Set (NativeMarkSource 96 k)) (law:H→∀k,Measure (NativeMarkSource 96 k))
+    {i₁ i₂:H} {k₁ k₂:ℕ} (sheet:i₁=i₂) (arity:k₁=k₂)
+    (f:NativeMarkSource 96 k₂→ℝ) (τ₀:ℝ) :
+    compactMaterialHaar (body i₁ k₁) (law i₁ k₁)
+      (spectralFailure (fun t:body i₁ k₁=>f (matchingAngularSpace arity t.val)) τ₀)=
+    compactMaterialHaar (body i₂ k₂) (law i₂ k₂)
+      (spectralFailure (fun t:body i₂ k₂=>f t.val) τ₀) := by
+  cases sheet
+  cases arity
+  rfl
+
+/-- All candidate sheets are finite before any spatial site or angular mark is selected. -/
+def OriginalTerminalTemplates.Anchors.ordinaryRatioBudget : ℝ :=
+  1+∑i:«ι»,∑l:anchors.Label i true,|((anchors.frozen l).ordinaryRatioFee book)|
+
+theorem OriginalTerminalTemplates.Anchors.ordinaryRatioBudget_spec :
+    1≤anchors.ordinaryRatioBudget ∧ ∀i,∀l:anchors.Label i true,
+      (anchors.frozen l).ordinaryRatioFee book≤anchors.ordinaryRatioBudget := by
+  classical
+  let fee:=fun (i:«ι»)(l:anchors.Label i true)=>(anchors.frozen l).ordinaryRatioFee book
+  have nonneg(i:«ι»):0≤∑l:anchors.Label i true,|fee i l|:=Finset.sum_nonneg fun _ _=>abs_nonneg _
+  have total:0≤∑i:«ι»,∑l:anchors.Label i true,|fee i l|:=Finset.sum_nonneg fun i _=>nonneg i
+  change 1≤1+_ ∧ _
+  constructor
+  · linarith
+  intro i l
+  have first:=Finset.single_le_sum (f:=fun l:anchors.Label i true=>|fee i l|)
+    (fun _ _=>abs_nonneg _) (Finset.mem_univ l)
+  have second:=Finset.single_le_sum (f:=fun i:«ι»=>∑l:anchors.Label i true,|fee i l|)
+    (fun i _=>nonneg i) (Finset.mem_univ i)
+  change fee i l≤1+∑i:«ι»,∑l:anchors.Label i true,|fee i l|
+  linarith [le_abs_self (fee i l)]
+
+/-- The rate on the actual sheet is calculated before cubature. Its source coordinate
+is exactly the one used to evaluate the Gaussian at this site. -/
+def OriginalTerminalTemplates.Anchors.HaarMenu.ordinaryRatio
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (j:Fin P.count) (z:Model) (θ:bodies i (P.sheet j) (P.arity j)) : ℝ :=
+  let a:=anchors.frozen (menu.index j).val
+  a.ordinaryRatio book N (a.mark,a.action) z P.samplingRadius
+    (menu.sourceAngle anchors hx stamp kernel frames j θ.val)
+
+open MeasureTheory Endpoint in
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.ordinary_ratio_sheet_failure
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (nominal:(Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut))
+    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (isHaar:∀l k,(laws i l k).IsAddHaarMeasure) (compact:∀l k,IsCompact (bodies i l k))
+    (z:Model) (hz:z∈N.domain) (close:_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    (j:Fin P.count) (ε₀:ℝ) (nonneg:0≤ε₀) (unit:ε₀≤1) :
+    P.sheetLaw j (spectralFailure (menu.ordinaryRatio anchors hx stamp kernel frames j z) ε₀)≤
+      ENNReal.ofReal (anchors.ordinaryRatioBudget*ε₀/P.samplingRadius) := by
+  let l:anchors.Label i true:=(menu.index j).val
+  let a:=anchors.frozen l
+  obtain ⟨obs,member,pair⟩:=registered j
+  let live:=anchors.matched l obs member
+  let stem:=(a.mark,a.action)
+  have move:_root_.dist stem (live.mark,live.action)<δ₁:=
+    ((anchors.family i true l.1).stem_near l.2 obs member).trans_le (by linarith only [δpos])
+  have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)<δ₁:=by
+    rw [show live.nominalJetPair book=nominal from pair]
+    exact close
+  have whole:_root_.dist (frozen_mean_jet N stem z) ((live.mark,live.action),live.nominalJetPair book)<r:=
+    (max_lt_iff.mpr ⟨move,fits⟩).trans_le δsmall
+  have measured:=live.ordinary_ratio_failure book N stem z hz whole P.samplingRadius
+    P.radius_pos (menu.radius.le.trans menu.scale_le) isHaar compact ε₀ nonneg unit
+  let fz:=a.ordinaryRatio book N stem z P.samplingRadius
+  rw [show P.sheetLaw j (spectralFailure (menu.ordinaryRatio anchors hx stamp kernel frames j z) ε₀)=
+      compactMaterialHaar (bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)))
+        (laws i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)))
+        (spectralFailure (fun t=>fz t.val) ε₀) from
+    matchingAngularSpace_failure (bodies i) (laws i) (menu.sheet_eq j) (menu.arity_eq j) fz ε₀]
+  apply measured.2.trans (ENNReal.ofReal_le_ofReal _)
+  exact div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (anchors.ordinaryRatioBudget_spec.2 i l) nonneg) P.radius_pos.le
+
 /-- The live stress and its output action select the guard. The source
 and the angular coordinate are those of the matching fixed label. -/
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_jet_at
@@ -16387,12 +16663,12 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_rema
   have radiusPay:P.samplingRadius≤r:=menu.radius.le.trans menu.scale_le
   have scalePay {t:ℝ} (ht:t∈Icc (0:ℝ) 1):t*P.samplingRadius∈Icc (0:ℝ) r:=
     ⟨mul_nonneg ht.1 P.radius_pos.le,(mul_le_of_le_one_left P.radius_pos.le ht.2).trans radiusPay⟩
-  obtain ⟨U,openU,smoothU,admit⟩:=menu.gaussian_smooth_window anchors hx stamp kernel frames
+  obtain ⟨U,openU,smoothU,allowedAngle⟩:=menu.gaussian_smooth_window anchors hx stamp kernel frames
     nominal registered positive z hz close j
   have path (θ:nativeMomentBody P.arity) (t:ℝ) (ht:t∈Icc (0:ℝ) 1):
       (t • (P.samplingRadius • read θ.val),host z)∈U:=by
     rw [smul_smul]
-    exact admit _ (scalePay ht) _ (member θ)
+    exact allowedAngle _ (scalePay ht) _ (member θ)
   have all (θ:nativeMomentBody P.arity) (t:ℝ) (ht:t∈Icc (0:ℝ) 1) (b:ℕ) (hb:b≤m):
       ‖iteratedFDeriv ℝ (degree+1+b) (a.gaussianRaw book) (t • (P.samplingRadius • read θ.val),host z)‖≤price:=by
     rw [smul_smul]
@@ -18927,6 +19203,67 @@ def OriginalFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
       (∀ J:ℕ,∃ p>0,∀ a∈Icc 0 radius,book.AngularHaarJets δ₁ 3 a J p) ∧
       ∃ physical>0,∃ γ>0,∃ scalar>0,A.FixedMomentQuoteFamily tolerance physical γ scalar
 
+def OriginalQuadraticFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
+  originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart radius tolerance ∧
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart tolerance ∧
+  ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+    (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
+    ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤radius,∃ A:book.Anchors δ₁ hδ small,
+      tolerance≤δ₁/8 ∧ A.PrepaidGaussianBounds 3 ∧
+      (∀ J:ℕ,∃ p>0,∀ a∈Icc 0 radius,book.AngularHaarJets δ₁ 3 a J p) ∧
+      ∃ physical>0,∃ γ>0,∃ scalar>0,A.FixedMomentQuoteFamily tolerance physical γ scalar ∧
+        ∀ i side room,(book.template i side room).QuadraticWindows
+
+theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    : ∃ radius>0,∃ tolerance>0,tolerance≤radius ∧
+      OriginalQuadraticFixedMomentSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+      (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) radius tolerance := by
+  obtain ⟨r,hr,book,weak,quadratics,initial,hi,ir,recover,rank⟩:=
+    FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling (tensor:=j₀) (names:=names)
+      (spray:=spray) (q:=q) (seed:=seed) (fields:=fields) basis₀ href imm old regular order
+      rawRadius κ jets total geometry rawPos hk chart charts menus geom smooth hf hd hsf hds solved
+      met positive eb laws haar bodies compact
+  obtain ⟨δ₁,hδ,small,A,paid,uniform⟩:=
+    book.original_prepaid_gaussian_bounds_uniform hr charts href imm old regular order rawRadius κ jets
+      total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
+  obtain ⟨M₀,hM₀,_,_,_,λ,hλ,amplitude,_,gaussian,_⟩:=paid.2
+  obtain ⟨physical,hphys,first⟩:=book.tested_angular_haar_floor_of_gaussian positive haar compact mass
+    small hr hλ (show 0<r^2 by positivity) gaussian
+  obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
+  let tolerance:=min initial (δ₁/8)
+  have early:tolerance≤initial:=min_le_left _ _
+  have ht:0<tolerance:=lt_min hi (div_pos hδ (by norm_num))
+  obtain ⟨scalar,hs,quotes⟩:=A.initial_fixed_moment_quotes (rawSmooth:=hf)
+    charts smooth hd hsf hds solved compact hr paid uniform weak physical γ tolerance hγ ht
+    (min_le_right _ _) first coord
+  refine ⟨r,hr,tolerance,ht,early.trans ir,book.orbitBook (tensor:=j₀),?_,?_,
+    book,δ₁,hδ,small,A,min_le_right _ _,paid,uniform,physical,hphys,γ,hγ,scalar,hs,quotes,quadratics⟩
+  · intro i w hw x late frame nominal F close
+    exact recover i w hw late frame F (close.trans early)
+  · intro i w hw x late frame nominal F close
+    exact rank i w hw late frame F (close.trans early)
+
 theorem FiniteGaussianChartRooms.original_fixed_moment_quote_entrance
     (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
@@ -18948,30 +19285,14 @@ theorem FiniteGaussianChartRooms.original_fixed_moment_quote_entrance
     : ∃ radius>0,∃ tolerance>0,tolerance≤radius ∧
       OriginalFixedMomentSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
       (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) radius tolerance := by
-  obtain ⟨r,hr,book,weak,initial,hi,ir,recover,rank⟩:=
-    FiniteGaussianChartRooms.original_weak_rank_recovery_and_sampling (tensor:=j₀) (names:=names)
-      (spray:=spray) (q:=q) (seed:=seed) (fields:=fields) basis₀ href imm old regular order
-      rawRadius κ jets total geometry rawPos hk chart charts menus geom smooth hf hd hsf hds solved
-      met positive eb laws haar bodies compact
-  obtain ⟨δ₁,hδ,small,A,paid,uniform⟩:=
-    book.original_prepaid_gaussian_bounds_uniform hr charts href imm old regular order rawRadius κ jets
-      total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
-  obtain ⟨M₀,hM₀,_,_,_,λ,hλ,amplitude,_,gaussian,_⟩:=paid.2
-  obtain ⟨physical,hphys,first⟩:=book.tested_angular_haar_floor_of_gaussian positive haar compact mass
-    small hr hλ (show 0<r^2 by positivity) gaussian
-  obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
-  let tolerance:=min initial (δ₁/8)
-  have early:tolerance≤initial:=min_le_left _ _
-  have ht:0<tolerance:=lt_min hi (div_pos hδ (by norm_num))
-  obtain ⟨scalar,hs,quotes⟩:=A.initial_fixed_moment_quotes (rawSmooth:=hf)
-    charts smooth hd hsf hds solved compact hr paid uniform weak physical γ tolerance hγ ht
-    (min_le_right _ _) first coord
-  refine ⟨r,hr,tolerance,ht,early.trans ir,book.orbitBook (tensor:=j₀),?_,?_,
-    book,δ₁,hδ,small,A,min_le_right _ _,paid,uniform,physical,hphys,γ,hγ,scalar,hs,quotes⟩
-  · intro i w hw x late frame nominal F close
-    exact recover i w hw late frame F (close.trans early)
-  · intro i w hw x late frame nominal F close
-    exact rank i w hw late frame F (close.trans early)
+  obtain ⟨r,hr,tol,ht,fit,orbit,recover,rank,book,δ₁,pos,small,A,cap,paid,uniform,phys,hphys,γ,hγ,scalar,hscalar,quotes,_⟩ :=
+    FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance
+      (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (names:=names)
+      (laws:=laws) (bodies:=bodies) (atlas:=atlas) (g:=g) (fields:=fields)
+      charts href imm old regular order rawRadius κ jets total geometry rawPos hk menus geom
+      smooth hf hd hsf hds solved positive haar compact mass
+  exact ⟨r,hr,tol,ht,fit,orbit,recover,rank,book,δ₁,pos,small,A,cap,paid,uniform,
+    phys,hphys,γ,hγ,scalar,hscalar,quotes⟩
 
 /-- Fix the common recovery and sampling tolerance, then use that same
 tolerance to purchase the original quartic terminal history. -/
@@ -25708,6 +26029,10 @@ end OriginalReferenceSampling
 #print axioms FundedPolarChartCover.initial_gaussian_flight_threshold
 #print axioms FundedPolarChartCover.initial_affine_flight_purchase
 #print axioms OriginalTerminalTemplates.tested_haar_floor_of_gaussian
+#print axioms OriginalTerminalTemplates.Address.ordinary_ratio_failure
+#print axioms FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt.ordinary_ratio_sheet_failure
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.ordinary_ratio_sheet_failure
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_prices
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_template_window
 #print axioms first_flight_spatial_fields

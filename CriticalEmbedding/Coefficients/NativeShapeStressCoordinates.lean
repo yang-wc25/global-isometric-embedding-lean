@@ -2291,6 +2291,68 @@ private theorem native_sampling_preserve_right [FiniteDimensional ℝ Z]
     exact ⟨hbelongs,hreg,hsurd,hr,hq,native_gaussian_correction_at_surd e (ξ (v,z v)) _ _ (H' (v,z v))
       hsym hmul hpos hgram q hsurd⟩
 
+/-- The Haar estimate for homogeneous quadratics of the actual affine
+frequency on the chosen angular source. The same constant and exponent
+work for all raw parameters in each requested compact set. -/
+def NativeRawQuadraticSublevels {X Z : Type*} [TopologicalSpace X] [MeasurableSpace Z]
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (angle : X × Z → P)
+    (U : Set X) (Kz : Set Z) (μ : Measure Z) : Prop :=
+  ∀ T : Set X, IsCompact T → T ⊆ U →
+    ∃ C ε : ℝ, ∃ m : ℕ, 0 < C ∧ 0 < ε ∧ 0 < m ∧
+      ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+        homogeneousCoefficientNorm (Q.comp chart.toLinearMap) = 1 →
+        ∀ t : ℝ, 0 < t → t < ε →
+          μ {z ∈ Kz | |Q (chart (1,angle (p,z)))| ≤ t} ≤
+            ENNReal.ofReal (C * t ^ ((m : ℝ)⁻¹))
+
+/-- The first coordinate of the normalized covector in the original
+affine chart is its radial multiplier. Its square is bounded on the
+very compact set used for the angular sublevel estimate. -/
+private theorem native_raw_sublevels_of_radial
+    {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z] [MeasurableSpace Z]
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (angle : X × Z → P)
+    (U : Set X) (Kz : Set Z) (compact : IsCompact Kz) (μ : Measure Z)
+    (rad : X × Z → ℝ)
+    (smooth : ContinuousOn (fun w => rad w • chart (1,angle w)) (U ×ˢ Kz))
+    (normalized : ∀ T : Set X, IsCompact T → T ⊆ U →
+      ∃ C ε : ℝ, ∃ m : ℕ, 0 < C ∧ 0 < ε ∧ 0 < m ∧
+        ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+          homogeneousCoefficientNorm (Q.comp chart.toLinearMap)=1 →
+          ∀ t : ℝ, 0<t → t<ε →
+            μ {z ∈ Kz | |Q (rad (p,z) • chart (1,angle (p,z)))| ≤ t} ≤
+              ENNReal.ofReal (C * t ^ ((m:ℝ)⁻¹))) :
+    NativeRawQuadraticSublevels chart angle U Kz μ := by
+  intro T hT hTU
+  let square := fun w : X × Z =>
+    ((chart.symm (rad w • chart (1,angle w))).1)^2
+  have regular : ContinuousOn square (T ×ˢ Kz) :=
+    ((continuous_fst.comp chart.symm.continuous).comp_continuousOn
+      (smooth.mono (Set.prod_mono hTU Subset.rfl))).pow 2
+  obtain ⟨b,hb⟩ := (hT.prod compact).bddAbove_image regular
+  let B₁ := max 1 b
+  have hB : 0 < B₁ := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  have bound (p : X) (hp : p∈T) (z : Z) (hz : z∈Kz) : (rad (p,z))^2 ≤ B₁ := by
+    have cutoff : square (p,z) ≤ b := hb ⟨(p,z),⟨hp,hz⟩,rfl⟩
+    simpa [square,B₁] using cutoff.trans (le_max_right 1 b)
+  obtain ⟨C,ε,m,hC,hε,hm,measureBound⟩ := normalized T hT hTU
+  let exponent := ((m:ℝ)⁻¹)
+  refine ⟨C * B₁ ^ exponent, ε / B₁, m,
+    mul_pos hC (Real.rpow_pos_of_pos hB _), div_pos hε hB, hm, ?_⟩
+  intro p hp Q unitQ t ht small
+  have sSmall : B₁*t < ε := by simpa only [mul_comm t B₁] using (lt_div_iff₀ hB).mp small
+  calc
+    _ ≤ μ {z ∈ Kz | |Q (rad (p,z) • chart (1,angle (p,z)))| ≤ B₁*t} := by
+      apply measure_mono
+      rintro z ⟨hz,test⟩
+      refine ⟨hz,?_⟩
+      calc
+        _ = (rad (p,z))^2 * |Q (chart (1,angle (p,z)))| := by
+          rw [Q.map_smul,smul_eq_mul,← sq,abs_mul,abs_of_nonneg (sq_nonneg _)]
+        _ ≤ B₁*t := mul_le_mul (bound p hp z hz) test (abs_nonneg _) hB.le
+    _ ≤ ENNReal.ofReal (C * (B₁*t)^exponent) :=
+      measureBound p hp Q unitQ _ (mul_pos hB ht) sSmall
+    _ = _ := by rw [Real.mul_rpow hB.le ht.le,mul_assoc]
+
 private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V)
@@ -2328,6 +2390,9 @@ private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
         z₀ ∈ W ∧ W ⊆ Φ.source ∧ IsOpen X ∧ (Φ z₀).val ∈ X ∧ ContDiffOn ℝ ∞ ψ (U ×ˢ W) ∧
         (∀ z ∈ W, ψ (v₀,z) = (Φ z).val) ∧
         (∀ v ∈ U, ∀ z ∈ W, ψ (v,z) ∈ X ∧ Ψ (ψ (v,z)) = z ∧ ∀ y ∈ X, (rank v y = 2 ∧ Ψ y = z) ↔ ψ (v,z) = y) ∧
+        (∃ δ>0, IsCompact (Metric.closedBall z₀ δ) ∧ Metric.closedBall z₀ δ ⊆ W ∧
+          ∀ μ : Measure Z, IsAddHaarMeasure μ →
+            NativeRawQuadraticSublevels chart ψ U (Metric.closedBall z₀ δ) μ) ∧
         ∀ μ : Measure Z, IsAddHaarMeasure μ →
         ∃ b : Raw × Z → Fin 2 → StrongDual ℝ V, ∃ Q : Raw × Z → Fin 2 → S,
         ∃ H : Raw × Z → Matrix «ι» «ι» ℂ, ∃ z : Raw → Z, ∃ G : Set (Raw × Z), ∃ ρ : ℝ,
@@ -2378,7 +2443,7 @@ private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
   let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
   let material := fun v : Raw => base v.1
   have hbases : ContMDiff 𝓘(ℝ,Raw) 𝓘(ℝ,V) ∞ material := hbase.comp contMDiff_fst
-  obtain ⟨U,W,E,ψ,_,hU,hvU,_,hW,hzW,hWΦ,hE,hxE,_,_,_,hψ,href,hpts,_,hunit,_⟩ :=
+  obtain ⟨U,W,E,ψ,δsrc,hU,hvU,_,hW,hzW,hWΦ,hE,hxE,hδsrc,hKsrc,hKsub,hψ,href,hpts,hnormal,hunit,hmeasure⟩ :=
     host g material univ isOpen_univ (mem_univ _) hbases.contMDiffOn
   have hexact (v) (hv : v ∈ U) (z) (hz : z ∈ W) : rank v (ψ (v,z)) = 2 := by
     have h := hunit (v,z) ⟨hv,hz⟩
@@ -2419,7 +2484,12 @@ private theorem weak_full_jet_sampling {r : ℕ} (hr : 4 ≤ r)
     exact hsg
   obtain ⟨V',hV',hoV,hcenter⟩ := mem_nhds_iff.mp
     (((hU.prod hW).mem_nhds ho).and (hσK.and (hsigned.eventually (isOpen_Ioi.mem_nhds hp₀))))
-  refine ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,hsiz,hzΦ,hU,hvU,hW,hzW,hWΦ,hE,hΦ.symm ▸ hxE,hψ,href,hpts,?_⟩
+  refine ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,hsiz,hzΦ,hU,hvU,hW,hzW,hWΦ,hE,hΦ.symm ▸ hxE,hψ,href,hpts,?_,?_⟩
+  · refine ⟨δsrc,hδsrc,hKsrc,hKsub,?_⟩
+    intro μ hμ
+    apply native_raw_sublevels_of_radial chart ψ U (Metric.closedBall z₀ δsrc) hKsrc μ _
+    · exact hnormal.continuousOn.mono (Set.prod_mono Subset.rfl hKsub)
+    · exact fun T hT hTU => hmeasure T hT hTU μ hμ
   intro μ hμ
   letI := hμ
   obtain ⟨b',Q',H',z,G,ρ',hr,hG,hoG,hsub,hz₀,hb₀,_,hphase,hbSmooth,hQSmooth,hHSmooth,hHaar,hmarks⟩ :=
@@ -2440,6 +2510,61 @@ local notation "Jet" => V →L[ℝ] S →L[ℝ] N
 local notation "Raw" => A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
 local notation "Cov" => StrongDual ℝ V
 
+/-- The closed ball from the original ordinary host, including every
+translated and dilated mark of this particular cell on the named raw domain. -/
+def NativeCellQuadraticWindow {r : ℕ} (c : NativeMarkedCell r A P V S N «ι»)
+    (chart : (ℝ × P) ≃L[ℝ] Cov) (μ : Measure (NativeMarkSource r c.d))
+    (L : Set (NativeMarkSource r c.d)) (domain : Set Raw) (scale : ℝ) : Prop :=
+  ∃ center : NativeMarkSource r c.d, ∃ δ>0,
+    IsCompact (Metric.closedBall center δ) ∧
+    (∀ v ∈ domain, ∀ a : ℝ, 0≤a → a≤scale → ∀ t∈L,
+      c.sectionPoint v + a • t ∈ Metric.closedBall center δ) ∧
+    (∃ p₀ : Raw, ∃ b : ℝ, domain ⊆ Metric.closedBall p₀ b ∧
+      NativeRawQuadraticSublevels chart c.angle (Metric.closedBall p₀ b) (Metric.closedBall center δ) μ)
+
+theorem NativeCellQuadraticWindow.mono {r : ℕ} {c : NativeMarkedCell r A P V S N «ι»}
+    {chart : (ℝ × P) ≃L[ℝ] Cov} {μ : Measure (NativeMarkSource r c.d)}
+    {L : Set (NativeMarkSource r c.d)} {U U' : Set Raw} {radius radius' : ℝ}
+    (paid : NativeCellQuadraticWindow c chart μ L U radius)
+    (domain : U' ⊆ U) (small : radius'≤radius) :
+    NativeCellQuadraticWindow c chart μ L U' radius' := by
+  obtain ⟨center,δ,hδ,compact,inside,p₀,b,inRaw,prices⟩ := paid
+  exact ⟨center,δ,hδ,compact,
+    fun v hv a ha hs t ht => inside v (domain hv) a ha (hs.trans small) t ht,
+    p₀,b,domain.trans inRaw,prices⟩
+
+/-- Price the same scaled sheet. Haar translation removes the moving
+section point. Dilation contributes the reciprocal of the determinant
+in the full dimension of this native source. -/
+theorem NativeCellQuadraticWindow.scaled_prices {r : ℕ}
+    {c : NativeMarkedCell r A P V S N «ι»}
+    {chart : (ℝ × P) ≃L[ℝ] Cov} {μ : Measure (NativeMarkSource r c.d)}
+    [IsAddHaarMeasure μ] [FiniteDimensional ℝ A]
+    {L : Set (NativeMarkSource r c.d)} {domain : Set Raw} {scale : ℝ}
+    (paid : NativeCellQuadraticWindow c chart μ L domain scale) :
+    ∃ C ε : ℝ, ∃ m : ℕ, 0<C ∧ 0<ε ∧ 0<m ∧
+      ∀ v∈domain, ∀ a : ℝ, 0<a → a≤scale →
+      ∀ Q : QuadraticForm ℝ Cov, homogeneousCoefficientNorm (Q.comp chart.toLinearMap)=1 →
+      ∀ t : ℝ, 0<t → t<ε →
+        μ {u∈L | |Q (chart (1,c.angle (v,c.sectionPoint v+a • u)))|≤t} ≤
+          ENNReal.ofReal ((a ^ finrank ℝ (NativeMarkSource r c.d))⁻¹) *
+          ENNReal.ofReal (C*t^((m:ℝ)⁻¹)) := by
+  obtain ⟨center,δ,_,_,inside,p₀,b,inRaw,prices⟩ := paid
+  obtain ⟨C,ε,m,hC,hε,hm,price⟩ := prices _ (isCompact_closedBall p₀ b) Subset.rfl
+  refine ⟨C,ε,m,hC,hε,hm,?_⟩
+  intro v hv a ha small Q unitQ t ht hεt
+  let bad := {z ∈ Metric.closedBall center δ | |Q (chart (1,c.angle (v,z)))|≤t}
+  calc
+    _ ≤ μ ((fun u : NativeMarkSource r c.d => a • u) ⁻¹'
+        ((fun z => c.sectionPoint v+z) ⁻¹' bad)) := by
+      apply measure_mono
+      rintro u ⟨hul,hq⟩
+      exact ⟨inside v hv a ha.le small u hul,hq⟩
+    _ = ENNReal.ofReal ((a ^ finrank ℝ (NativeMarkSource r c.d))⁻¹) * μ bad := by
+      rw [Measure.addHaar_preimage_smul μ ha.ne',measure_preimage_add,
+        abs_of_nonneg (inv_nonneg.mpr (pow_nonneg ha.le _))]
+    _ ≤ _ := mul_le_mul_left' (price v (inRaw hv) Q unitQ t ht hεt) _
+
 private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
@@ -2453,8 +2578,9 @@ private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
       (let o : Raw := (x,(C₀,D₀))
        let w := (o,c.sectionPoint o)
        (s.chart (1,c.angle w),c.right w 0) ∈ keep) ∧
-      ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Metric.ball (x,(C₀,D₀)) δ, c.works j metric e s (μ c.d) (L c.d) v := by
-  obtain ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,_,_,hU,_,hW,_,_,_,_,hψ,_,hpts,h⟩ :=
+      ∃ δ : ℝ, 0 < δ ∧ NativeCellQuadraticWindow c s.chart (μ c.d) (L c.d) (Metric.ball (x,(C₀,D₀)) δ) δ ∧
+        ∀ v ∈ Metric.ball (x,(C₀,D₀)) δ, c.works j metric e s (μ c.d) (L c.d) v := by
+  obtain ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,_,_,hU,hoU,hW,_,_,_,_,hψ,_,hpts,rawHost,h⟩ :=
     weak_full_jet_sampling hr j metric hm e C₀ D₀ s.onto hdim s.chart s.slice s.stress s.sign
       s.positive s.corank s.normal (s.right 0) (s.right 1) s.target s.readings keep hkeep g x base hbase
   let o : Raw := (x,(C₀,D₀))
@@ -2473,11 +2599,44 @@ private theorem marked_cell_in_right_neighborhood {r : ℕ} (hr : 4 ≤ r)
     (Metric.ball_mem_nhds o hρ).and ((ho.mem_nhds hp).and (hreg.continuousAt.eventually (hw.mem_nhds (hz.symm ▸ hb))))
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hnb
   have hsmooth : c.smoothOnGuard := ⟨hbSmooth,hQSmooth,hHSmooth,hψ.mono hsub⟩
-  refine ⟨c,ha,hC,hG,hsmooth,?_,δ,hδ,?_⟩
+  obtain ⟨δsrc,hδsrc,hcompact,hinside,sublevel⟩ := rawHost
+  obtain ⟨M,hM⟩ := (hL d).bddAbove_image continuous_norm.continuousOn
+  let scaleCap := max 1 M
+  have hcap : 0 < scaleCap := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  have inside : ∀ᶠ v in 𝓝 o, v∈U ∧ z v ∈ Metric.ball z₀ (δsrc/2) :=
+    (hU.mem_nhds hoU).and (hreg.continuousAt.eventually
+      (hz.symm ▸ Metric.ball_mem_nhds z₀ (half_pos hδsrc)))
+  obtain ⟨d₂,h₂,belongs⟩ := Metric.mem_nhds_iff.mp inside
+  let shrunk := min δ (min (d₂/2) ((δsrc/2)/scaleCap))
+  have hshrunk : 0<shrunk := lt_min hδ (lt_min (half_pos h₂) (div_pos (half_pos hδsrc) hcap))
+  have into₁ : shrunk≤δ := min_le_left _ _
+  have intoHalf : shrunk≤d₂/2 := (min_le_right _ _).trans (min_le_left _ _)
+  have into₂ : shrunk≤d₂ := intoHalf.trans (half_le_self h₂.le)
+  have into₃ : shrunk≤(δsrc/2)/scaleCap := (min_le_right _ _).trans (min_le_right _ _)
+  have sourcePrice : NativeCellQuadraticWindow c s.chart (μ c.d) (L c.d) (Metric.ball o shrunk) shrunk := by
+    refine ⟨z₀,δsrc,hδsrc,hcompact,?_,?_⟩
+    · intro v hv a ha hs t ht
+      have hzv := (belongs (Metric.ball_subset_ball into₂ hv)).2
+      have size : ‖t‖≤scaleCap := (hM ⟨t,ht,rfl⟩).trans (le_max_right _ _)
+      have move : ‖a • t‖≤δsrc/2 := by
+        rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg ha]
+        exact (mul_le_mul_of_nonneg_left size ha).trans
+          ((le_div_iff₀ hcap).mp (hs.trans into₃))
+      change dist (z v+a • t) z₀ ≤ δsrc
+      calc
+        _ ≤ dist (z v+a • t) (z v) + dist (z v) z₀ := dist_triangle _ _ _
+        _ ≤ δsrc/2+δsrc/2 := add_le_add (by simpa [dist_eq_norm] using move) (Metric.mem_ball.mp hzv).le
+        _ = δsrc := by ring
+    · refine ⟨o,d₂/2,(Metric.ball_subset_ball intoHalf).trans Metric.ball_subset_closedBall,?_⟩
+      intro T hT subset
+      apply sublevel (μ d) (haar d) T hT
+      exact fun v hv => (belongs (Metric.mem_ball.mpr
+        ((Metric.mem_closedBall.mp (subset hv)).trans_lt (half_lt_self h₂)))).1
+  refine ⟨c,ha,hC,hG,hsmooth,?_,shrunk,hshrunk,sourcePrice,?_⟩
   · change (s.chart (1,ψ (o,z o)),b (o,z o) 0) ∈ keep
     simpa only [hz] using keepAt
   intro v hv
-  obtain ⟨hρv,hop,hzv⟩ := hball hv
+  obtain ⟨hρv,hop,hzv⟩ := hball (Metric.ball_subset_ball into₁ hv)
   obtain ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss⟩ := marks v hρv
   exact ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss,hψ.contDiffAt ((hU.prod hW).mem_nhds (hsub hGv)),hsample,fun t ht => hpts t.1 (hsub ht).1 t.2 (hsub ht).2,hs v hop (z v) hzv⟩
 
@@ -2510,7 +2669,7 @@ def nativeSampledWeakRight {r : ℕ} (c : NativeMarkedCell r A P V S N «ι»)
 /-- Both strict inequalities hold for the same native source, including
 its zero angular scale. The measure and support are chosen as in the
 ordinary Gaussian correction. -/
-theorem weak_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
+theorem weak_native_sampled_stress_window_with_quadratics {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S,q≠0 → 0<metric q q) (e : Basis «ι» ℝ V)
     (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
@@ -2523,6 +2682,7 @@ theorem weak_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
     (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
     ∃ c : NativeMarkedCell r A P V S N «ι», 0<c.constant ∧ IsOpen c.guard ∧ c.smoothOnGuard ∧
       ∃ η : ℝ, 0<η ∧ η≤c.scale ∧
+      NativeCellQuadraticWindow c s.chart (μ c.d) (L c.d) (Metric.ball (x,(C,«D»)) η) η ∧
       ∀ y ∈ Metric.ball (((x,(C,«D»)) : Raw),((s.stress : S),s.sign)) η,
         c.works j metric e s (μ c.d) (L c.d) y.1 ∧
         ∀ a : ℝ, 0≤a → a≤η → ∀ t∈L c.d,
@@ -2533,7 +2693,7 @@ theorem weak_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
   have allowed : keep ∈ 𝓝 (s.chart (1,0),(s.right 0 : Cov)) :=
     (weakRightRead_continuousAt j metric hm s.onto continuousAt_const continuousAt_const
       continuous_fst.continuousAt continuous_snd.continuousAt).eventually_ne visible
-  obtain ⟨c,hscale,hc,hG,hsmooth,centerWeak,δ,hδ,works⟩ :=
+  obtain ⟨c,hscale,hc,hG,hsmooth,centerWeak,δ,hδ,sublevel,works⟩ :=
     marked_cell_in_right_neighborhood hr j metric hm e hdim C «D» s keep allowed g x base hbase μ haar L hL
   let o : Raw := (x,(C,«D»))
   let y₀ := (o,((s.stress : S),s.sign))
@@ -2594,7 +2754,7 @@ theorem weak_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
   have hd' : η≤δ := min_le_left _ _
   have he' : η≤ε/2 := (min_le_right _ _).trans (min_le_left _ _)
   have hm'' : η≤min m c.scale := (min_le_right _ _).trans (min_le_right _ _)
-  refine ⟨c,hc,hG,hsmooth,η,hη,hm''.trans (min_le_right _ _),?_⟩
+  refine ⟨c,hc,hG,hsmooth,η,hη,hm''.trans (min_le_right _ _),sublevel.mono (Metric.ball_subset_ball hd') hd',?_⟩
   intro y hy
   have hraw : y.1 ∈ Metric.ball o δ :=
     Metric.mem_ball.mpr ((le_max_left _ _).trans_lt ((Metric.mem_ball.mp hy).trans_le hd'))
@@ -2610,6 +2770,29 @@ theorem weak_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
   have atCenter := price x (by simpa only [dist_self] using hη.le)
   exact ⟨(hm''.trans (min_le_left _ _)).trans_lt atCenter.1,
     fun q hq => (hm''.trans (min_le_left _ _)).trans_lt (price q hq).2⟩
+
+theorem weak_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S,q≠0 → 0<metric q q) (e : Basis «ι» ℝ V)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (C : Shape) («D» : Jet) (s : NativeCubicCenter r j metric e C «D» P K κ)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (x : A) (weak : A → StrongDual ℝ N →L[ℝ] F) (hw : ContinuousAt weak x)
+    (visible : nativeWeakRightRead j metric (weak x) C (s.chart (1,0)) (s.right 0) ≠ 0)
+    (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ d, (μ d).IsAddHaarMeasure)
+    (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
+    ∃ c : NativeMarkedCell r A P V S N «ι», 0<c.constant ∧ IsOpen c.guard ∧ c.smoothOnGuard ∧
+      ∃ η : ℝ, 0<η ∧ η≤c.scale ∧
+      ∀ y ∈ Metric.ball (((x,(C,«D»)) : Raw),((s.stress : S),s.sign)) η,
+        c.works j metric e s (μ c.d) (L c.d) y.1 ∧
+        ∀ a : ℝ, 0≤a → a≤η → ∀ t∈L c.d,
+          η<c.sampledStress j s.chart y.1 y.2.1 y.2.2 a t ∧
+          ∀ p' : A,dist p' x≤η →
+            η<‖nativeSampledWeakRight c j metric (fun _ => weak p') s.chart y.1 a t‖ := by
+  obtain ⟨c,hc,op,smooth,η,positive,scale,_,works⟩ :=
+    weak_native_sampled_stress_window_with_quadratics hr j metric hm e hdim C «D» s g x weak hw visible base hbase μ haar L hL
+  exact ⟨c,hc,op,smooth,η,positive,scale,works⟩
 
 def WeakNativeSignedSamplingCover (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (e : Basis «ι» ℝ V) (B : Set A) (C₀ : A → Shape) (D₀ : A → Jet) (τ : ∀ x, (C₀ x).ker) (sg : A → ℝ)
@@ -2629,9 +2812,34 @@ def WeakNativeSignedSamplingCover (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric 
               ∀ p' : A, dist p' (z:A)≤ρ →
                 ρ < ‖nativeSampledWeakRight (c i) j metric (fun _ => weak p') (s i.val).chart (p,(C,«D»)) scale t‖
 
+/-- The raw triples admitted by one sheet of the compact source cover. -/
+def nativeRawCoverBody {B : Set A} (C : A → Shape) (D₁ : A → Jet)
+    (W : Set B) (r : ℝ) : Set Raw :=
+  {v | ∃ z∈W, dist v.1 (z:A)≤r ∧ ‖v.2.1-C z‖≤r ∧ ‖v.2.2-D₁ z‖≤r}
+
+def WeakNativeSignedQuadraticCover (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis «ι» ℝ V) (B : Set A) (C₀ : A → Shape) (D₀ : A → Jet) (τ : ∀ x, (C₀ x).ker) (sg : A → ℝ)
+    (weak : A → StrongDual ℝ N →L[ℝ] F)
+    (μ : B → ∀ d, Measure (NativeMarkSource 96 d)) (L : B → ∀ d, Set (NativeMarkSource 96 d)) : Prop :=
+    ∃ l : B → StrongDual ℝ Cov, ∃ s : ∀ x : B, NativeCubicCenter 96 j metric e (C₀ x) (D₀ x) (l x).ker (l x).ker (Fin 96),
+      (∀ x : B, (s x).stress = τ x ∧ (s x).sign = sg x ∧
+        nativeWeakRightRead j metric (weak x) (C₀ x) ((s x).chart (1,0)) ((s x).right 0) ≠ 0) ∧
+      ∃ centers : Finset B, ∃ c : (i : centers) → NativeMarkedCell 96 A (l i.val).ker V S N «ι»,
+      ∃ U : centers → Set B, ∃ ρ : ℝ, 0 < ρ ∧ (∀ z : B, ∃ i, z ∈ U i) ∧
+        ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
+        (c i).smoothOnGuard ∧
+        NativeCellQuadraticWindow (c i) (s i.val).chart (μ i.val (c i).d) (L i.val (c i).d)
+          (nativeRawCoverBody C₀ D₀ (U i) ρ) ρ ∧ ∀ z ∈ U i, ∀ p : A, dist p (z:A) ≤ ρ → ∀ C : Shape, ‖C-C₀ z‖ ≤ ρ → ∀ «D» : Jet, ‖«D»-D₀ z‖ ≤ ρ →
+        ∀ σ : S, ‖σ-(τ z:S)‖ ≤ ρ → ∀ a : ℝ, |a-sg z| ≤ ρ →
+          (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,«D»)) ∧
+            ∀ scale : ℝ, 0 ≤ scale → scale ≤ ρ → ∀ t ∈ L i.val (c i).d,
+              ρ < (c i).sampledStress j (s i.val).chart (p,(C,«D»)) σ a scale t ∧
+              ∀ p' : A, dist p' (z:A)≤ρ →
+                ρ < ‖nativeSampledWeakRight (c i) j metric (fun _ => weak p') (s i.val).chart (p,(C,«D»)) scale t‖
+
 
 /-- First choose the native source retaining its original weak right, then take the finite uniform material subcover. -/
-theorem compact_weak_native_sampled_stress_cover
+theorem compact_weak_native_quadratic_cover
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
     (B : Set A) (hB : IsCompact B) (C₀ : A → Shape) (D₀ : A → Jet)
@@ -2646,12 +2854,12 @@ theorem compact_weak_native_sampled_stress_cover
     (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
     (μ : B → ∀ d, Measure (NativeMarkSource 96 d)) (haar : ∀ x d, (μ x d).IsAddHaarMeasure)
     (L : B → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
-    WeakNativeSignedSamplingCover j metric e B C₀ D₀ τ sg weak μ L := by
+    WeakNativeSignedQuadraticCover j metric e B C₀ D₀ τ sg weak μ L := by
   classical
   letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
   choose l s hτ hsg kept using fun x : B => elect x.val x.property
-  choose c hconst hguard hsmooth δ hδ hscale hwork using fun x : B =>
-    weak_native_sampled_stress_window (by decide) j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val weak (hweak _ x.property) (kept x) base hbase (μ x) (haar x) (L x) (hL x)
+  choose c hconst hguard hsmooth δ hδ hscale sublevels hwork using fun x : B =>
+    weak_native_sampled_stress_window_with_quadratics (by decide) j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val weak (hweak _ x.property) (kept x) base hbase (μ x) (haar x) (L x) (hL x)
   let T := Raw × (S × ℝ)
   let nom := fun x : B => (((x:A),(C₀ x,D₀ x)),((τ x:S),sg x))
   have hnom : Continuous nom := (continuous_subtype_val.prodMk
@@ -2672,7 +2880,17 @@ theorem compact_weak_native_sampled_stress_cover
     let x := i.val
     have hsmall : ρ ≤ δ x/2 := hfloor x i.property
     have hδx : ρ ≤ δ x := hsmall.trans (half_le_self (hδ x).le)
-    refine ⟨hopen _,hx _,hδx.trans (hscale x),hconst _,hguard _,hsmooth _,?_⟩
+    have den : nativeRawCoverBody C₀ D₀ (W x) ρ ⊆ Metric.ball ((x:A),(C₀ x,D₀ x)) (δ x) := by
+      rintro ⟨p,C,D₁⟩ ⟨z,hz,hp,hC,hD⟩
+      have d₁ : dist (p,(C,D₁)) ((z:A),(C₀ z,D₀ z))≤ρ := by
+        change max (dist p (z:A)) (max (dist C (C₀ z)) (dist D₁ (D₀ z))) ≤ρ
+        exact max_le hp (max_le (by simpa only [dist_eq_norm] using hC)
+          (by simpa only [dist_eq_norm] using hD))
+      have d₂ : dist ((z:A),(C₀ z,D₀ z)) ((x:A),(C₀ x,D₀ x)) < δ x/2 :=
+        (le_max_left _ _).trans_lt (Metric.mem_ball.mp hz)
+      exact Metric.mem_ball.mpr ((dist_triangle _ _ _).trans_lt
+        ((add_lt_add_of_le_of_lt (d₁.trans hsmall) d₂).trans_eq (by ring)))
+    refine ⟨hopen _,hx _,hδx.trans (hscale x),hconst _,hguard _,hsmooth _,(sublevels x).mono den hδx,?_⟩
     intro z hz p hp C hC «D» hD σ hσ a ha
     let y : T := ((p,(C,«D»)),(σ,a))
     have hdist : dist y (nom z) ≤ ρ := by
@@ -2695,6 +2913,29 @@ theorem compact_weak_native_sampled_stress_cover
     have small' : dist p' (x:A) ≤ δ x :=
       (dist_triangle p' (z:A) (x:A)).trans (by linarith)
     exact hδx.trans_lt (weakFloor p' small')
+
+theorem compact_weak_native_sampled_stress_cover
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis «ι» ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (B : Set A) (hB : IsCompact B) (C₀ : A → Shape) (D₀ : A → Jet)
+    (hc : ContinuousOn C₀ B) (hd : ContinuousOn D₀ B)
+    (τ : ∀ x, (C₀ x).ker) (sg : A → ℝ) (ht : ContinuousOn (fun x => ((τ x : (C₀ x).ker) : S)) B) (hs : ContinuousOn sg B)
+    (weak : A → StrongDual ℝ N →L[ℝ] F) (hweak : ∀ x∈B,ContinuousAt weak x)
+    (elect : ∀ x∈B, ∃ l : StrongDual ℝ Cov,
+      ∃ s : NativeCubicCenter 96 j metric e (C₀ x) (D₀ x) l.ker l.ker (Fin 96),
+        s.stress=τ x ∧ s.sign=sg x ∧
+          nativeWeakRightRead j metric (weak x) (C₀ x) (s.chart (1,0)) (s.right 0) ≠ 0)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : B → ∀ d, Measure (NativeMarkSource 96 d)) (haar : ∀ x d, (μ x d).IsAddHaarMeasure)
+    (L : B → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
+    WeakNativeSignedSamplingCover j metric e B C₀ D₀ τ sg weak μ L := by
+  obtain ⟨l,s,spec,centers,c,U,ρ,pos,cover,work⟩ :=
+    compact_weak_native_quadratic_cover j metric hm e hdim B hB C₀ D₀ hc hd τ sg ht hs weak hweak elect g base hbase μ haar L hL
+  refine ⟨l,s,spec,centers,c,U,ρ,pos,cover,?_⟩
+  intro i
+  obtain ⟨op,mem,scale,fee,guard,smooth,_,rest⟩ := work i
+  exact ⟨op,mem,scale,fee,guard,smooth,rest⟩
 
 theorem WeakNativeSignedSamplingCover.toSmooth
     {j : S ≃ₗ[ℝ] SymmetricSquare V} {metric : S ≃L[ℝ] StrongDual ℝ S}
@@ -2724,6 +2965,56 @@ def weakOutputOrbitRead (weak : StrongDual ℝ N →L[ℝ] F) :
     (O : N →L[ℝ] N) (l : StrongDual ℝ N) :
     weakOutputOrbitRead weak O l = weak (l.comp O) := rfl
 
+theorem compact_weak_quadratic_output_sampling
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ q : S,q≠0 → 0<metric q q) (e : Basis «ι» ℝ V)
+    (dim : finrank ℝ S=finrank ℝ N+finrank ℝ V) (B : Set A) (compact : IsCompact B)
+    (C : A → Shape) (D₁ : A → Jet) (hc : ContinuousOn C B) (hd : ContinuousOn D₁ B)
+    (τ : ∀ x,(C x).ker) (sg : A → ℝ)
+    (ht : ContinuousOn (fun x => (τ x:S)) B) (hs : ContinuousOn sg B)
+    (weak : StrongDual ℝ N →L[ℝ] F)
+    (elect : ∀ x∈B,∀ T : N ≃L[ℝ] N, ∃ l : StrongDual ℝ Cov,
+      ∃ s : NativeCubicCenter 96 j metric e (T.toContinuousLinearMap.comp (C x))
+        (outputChangedJet T.toContinuousLinearMap (D₁ x)) l.ker l.ker (Fin 96),
+        (s.stress:S)=(τ x:S) ∧ s.sign=sg x ∧
+          weak ((metricRowCoefficient metric (T.toContinuousLinearMap.comp (C x))
+            (mixedStressCovector j (s.chart (1,0)) (s.right 0))).comp T.toContinuousLinearMap)≠0)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : B → ∀ d,Measure (NativeMarkSource 96 d)) (haar : ∀ x d,(μ x d).IsAddHaarMeasure)
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (hL : ∀ x d,IsCompact (L x d)) :
+    WeakNativeSignedQuadraticCover j metric e (B ×ˢ orthogonalOutputActions N)
+      (outputOrbitShape C) (outputOrbitJet D₁) (outputOrbitStress C τ) (fun z => sg z.1)
+      (fun z => weakOutputOrbitRead weak z.2)
+      (fun z => μ ⟨z.val.1,z.property.1⟩) (fun z => L ⟨z.val.1,z.property.1⟩) := by
+  let marks := B ×ˢ orthogonalOutputActions N
+  have proj : MapsTo (Prod.fst : A × (N →L[ℝ] N) → A) marks B := fun _ hz => hz.1
+  have hc' : ContinuousOn (outputOrbitShape C) marks :=
+    continuous_snd.continuousOn.clm_comp (hc.comp continuous_fst.continuousOn proj)
+  have hd' : ContinuousOn (outputOrbitJet D₁) marks := by
+    have post : Continuous (fun z : A × (N →L[ℝ] N) => (ContinuousLinearMap.compL ℝ S N N) z.2) :=
+      (ContinuousLinearMap.compL ℝ S N N).continuous.comp continuous_snd
+    exact post.continuousOn.clm_comp (hd.comp continuous_fst.continuousOn proj)
+  apply compact_weak_native_quadratic_cover j metric positive e dim marks
+    (compact.prod isCompact_orthogonalOutputActions) (outputOrbitShape C) (outputOrbitJet D₁)
+    hc' hd' (outputOrbitStress C τ) (fun z => sg z.1) (ht.comp continuous_fst.continuousOn proj)
+    (hs.comp continuous_fst.continuousOn proj) (fun z => weakOutputOrbitRead weak z.2)
+    (fun _ _ => ((weakOutputOrbitRead weak).continuous.comp continuous_snd).continuousAt) _ g
+    (fun z => base z.1) (hbase.comp contMDiff_fst) _ (fun z d => haar ⟨z.val.1,z.property.1⟩ d)
+    _ (fun z d => hL ⟨z.val.1,z.property.1⟩ d)
+  intro z hz
+  let U : N →ₗᵢ[ℝ] N := ⟨z.2.toLinearMap,hz.2⟩
+  let T := (LinearIsometryEquiv.ofSurjective U
+    ((LinearMap.injective_iff_surjective (f:=z.2.toLinearMap)).mp U.injective)).toContinuousLinearEquiv
+  have same : T.toContinuousLinearMap=z.2 := by
+    apply ContinuousLinearMap.ext
+    intro v
+    rfl
+  have picked := elect z.1 hz.1 T
+  rw [same] at picked
+  obtain ⟨l,s,stress,sign,seen⟩ := picked
+  exact ⟨l,s,Subtype.ext stress,sign,seen⟩
+
 theorem compact_weak_orthogonal_output_sampling
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (positive : ∀ q : S,q≠0 → 0<metric q q) (e : Basis «ι» ℝ V)
@@ -2746,33 +3037,12 @@ theorem compact_weak_orthogonal_output_sampling
       (outputOrbitShape C) (outputOrbitJet D₁) (outputOrbitStress C τ) (fun z => sg z.1)
       (fun z => weakOutputOrbitRead weak z.2)
       (fun z => μ ⟨z.val.1,z.property.1⟩) (fun z => L ⟨z.val.1,z.property.1⟩) := by
-  let marks := B ×ˢ orthogonalOutputActions N
-  have proj : MapsTo (Prod.fst : A × (N →L[ℝ] N) → A) marks B := fun _ hz => hz.1
-  have hc' : ContinuousOn (outputOrbitShape C) marks :=
-    continuous_snd.continuousOn.clm_comp (hc.comp continuous_fst.continuousOn proj)
-  have hd' : ContinuousOn (outputOrbitJet D₁) marks := by
-    have post : Continuous (fun z : A × (N →L[ℝ] N) => (ContinuousLinearMap.compL ℝ S N N) z.2) :=
-      (ContinuousLinearMap.compL ℝ S N N).continuous.comp continuous_snd
-    exact post.continuousOn.clm_comp (hd.comp continuous_fst.continuousOn proj)
-  apply compact_weak_native_sampled_stress_cover j metric positive e dim marks
-    (compact.prod isCompact_orthogonalOutputActions) (outputOrbitShape C) (outputOrbitJet D₁)
-    hc' hd' (outputOrbitStress C τ) (fun z => sg z.1) (ht.comp continuous_fst.continuousOn proj)
-    (hs.comp continuous_fst.continuousOn proj) (fun z => weakOutputOrbitRead weak z.2)
-    (fun _ _ => ((weakOutputOrbitRead weak).continuous.comp continuous_snd).continuousAt) _ g
-    (fun z => base z.1) (hbase.comp contMDiff_fst) _ (fun z d => haar ⟨z.val.1,z.property.1⟩ d)
-    _ (fun z d => hL ⟨z.val.1,z.property.1⟩ d)
-  intro z hz
-  let U : N →ₗᵢ[ℝ] N := ⟨z.2.toLinearMap,hz.2⟩
-  let T := (LinearIsometryEquiv.ofSurjective U
-    ((LinearMap.injective_iff_surjective (f:=z.2.toLinearMap)).mp U.injective)).toContinuousLinearEquiv
-  have same : T.toContinuousLinearMap=z.2 := by
-    apply ContinuousLinearMap.ext
-    intro v
-    rfl
-  have picked := elect z.1 hz.1 T
-  rw [same] at picked
-  obtain ⟨l,s,stress,sign,seen⟩ := picked
-  exact ⟨l,s,Subtype.ext stress,sign,seen⟩
+  obtain ⟨l,s,spec,centers,c,U,ρ,pos,cover,work⟩ :=
+    compact_weak_quadratic_output_sampling j metric positive e dim B compact C D₁ hc hd τ sg ht hs weak elect g base hbase μ haar L hL
+  refine ⟨l,s,spec,centers,c,U,ρ,pos,cover,?_⟩
+  intro i
+  obtain ⟨op,mem,scale,fee,guard,smooth,_,rest⟩ := work i
+  exact ⟨op,mem,scale,fee,guard,smooth,rest⟩
 
 end FirstWeakSources
 
@@ -2816,6 +3086,23 @@ def WeakFloor (weak : StrongDual ℝ Yout →L[ℝ] F) : Prop :=
       ρ<‖nativeSampledWeakRight (T.cell k) j metric (fun _ => weakOutputOrbitRead weak w.2)
         (T.source k.val).chart (p,(C,D₁)) scale t‖
 
+/-- Each original marked cell carries a quadratic sublevel bound on
+the whole box of named shapes and their first derivatives. -/
+def QuadraticWindows : Prop :=
+  ∀ k : T.centers, NativeCellQuadraticWindow (T.cell k) (T.source k.val).chart
+    (μ ⟨k.val.val.1,i.subset k.val.property.1⟩ (T.cell k).d)
+    (L ⟨k.val.val.1,i.subset k.val.property.1⟩ (T.cell k).d)
+    (nativeRawCoverBody (outputOrbitShape (i.shape packet)) (outputOrbitJet (i.jet angular))
+      (T.window k) ρ) ρ
+
+theorem quadraticWindows_smaller (paid : T.QuadraticWindows)
+    (r : ℝ) (positive : 0<r) (small : r≤ρ) :
+    (T.smaller r positive small).QuadraticWindows := by
+  intro k
+  apply (paid k).mono _ small
+  rintro v ⟨z,hz,hp,hC,hD⟩
+  exact ⟨z,hz,hp.trans small,hC.trans small,hD.trans small⟩
+
 theorem weakFloor_smaller (weak : StrongDual ℝ Yout →L[ℝ] F) (floor : T.WeakFloor weak)
     (r : ℝ) (positive : 0<r) (le : r≤ρ) :
     (T.smaller r positive le).WeakFloor weak := by
@@ -2844,7 +3131,7 @@ end ReferenceOutputRoom.SamplingTemplate
 /-- Buy a genuine native template on the entire output orbit of this
 reference room. Both the witness and its lower bound survive decreasing
 the common radius and freezing the material anchors. -/
-theorem ReferenceOutputRoom.weak_sampling_template (i : ReferenceOutputRoom f B mat names)
+theorem ReferenceOutputRoom.weak_sampling_template_with_quadratics (i : ReferenceOutputRoom f B mat names)
     (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (positive : ∀ q : S,q≠0 → 0<metric q q) (e : Basis (Fin n) ℝ Model)
     (dim : finrank ℝ S=finrank ℝ Yout+finrank ℝ Model)
@@ -2866,7 +3153,7 @@ theorem ReferenceOutputRoom.weak_sampling_template (i : ReferenceOutputRoom f B 
     (μ : B → ∀ d,Measure (NativeMarkSource 96 d)) (haar : ∀ z d,(μ z d).IsAddHaarMeasure)
     (L : B → ∀ d,Set (NativeMarkSource 96 d)) (supports : ∀ z d,IsCompact (L z d)) :
     ∃ R>0, ∃ T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ L R,
-      T.WeakFloor weak := by
+      T.WeakFloor weak ∧ T.QuadraticWindows := by
   have atRoom (z : A) (hz : z∈i.core) :
       i.shape packet z (σ z)=0 ∧ ∀ O : Yout ≃L[ℝ] Yout,∃ l : StrongDual ℝ (StrongDual ℝ Model),
       ∃ s : NativeCubicCenter 96 j metric e (O.toContinuousLinearMap.comp (i.shape packet z))
@@ -2898,7 +3185,7 @@ theorem ReferenceOutputRoom.weak_sampling_template (i : ReferenceOutputRoom f B 
   have jetSmooth : ContinuousOn (i.jet angular) i.core := post.clm_comp (hd.mono i.subset)
   have stressSmooth : ContinuousOn (fun z => (τ z:S)) i.core :=
     (hσ.mono i.subset).congr (fun z hz => i.stress_eq packet σ null z hz)
-  have purchase := compact_weak_orthogonal_output_sampling j metric positive e dim i.core i.compact
+  have purchase := compact_weak_quadratic_output_sampling j metric positive e dim i.core i.compact
     (i.shape packet) (i.jet angular) shapeSmooth jetSmooth τ sg stressSmooth (hs.mono i.subset) weak
     (fun z hz => by rw [show (τ z:S)=σ z from i.stress_eq packet σ null z hz]; exact (atRoom z hz).2)
     g i.base i.smooth (fun z => μ ⟨z.val,i.subset z.property⟩)
@@ -2916,18 +3203,45 @@ theorem ReferenceOutputRoom.weak_sampling_template (i : ReferenceOutputRoom f B 
       positive := pos
       cover := span
       paid k := by
-        obtain ⟨op,mem,scale,amount,guard,smooth,test⟩ := boxes k
+        obtain ⟨op,mem,scale,amount,guard,smooth,_,test⟩ := boxes k
         refine ⟨op,mem,scale,amount,guard,smooth,?_⟩
         intro z hz p hp C hC D₁ hD' q hq a ha
         obtain ⟨works,margin⟩ := test z hz p hp C hC D₁ hD' q hq a ha
         exact ⟨works,fun v hv small t ht => (margin v hv small t ht).1⟩ }
-  refine ⟨R,pos,T,?_⟩
+  refine ⟨R,pos,T,?_,fun k => (boxes k).2.2.2.2.2.2.1⟩
   intro k z hz p hp C hC D₁ hD' a ha small t ht w hw
-  obtain ⟨_,_,_,_,_,_,test⟩ := boxes k
+  obtain ⟨_,_,_,_,_,_,_,test⟩ := boxes k
   have kept := (test z hz p hp C hC D₁ hD' (outputOrbitStress (i.shape packet) τ z)
     (by simpa only [sub_self,norm_zero] using pos.le) (sg z.val.1)
     (by simpa only [sub_self,abs_zero] using pos.le)).2
   exact (kept a ha small t ht).2 w hw
+
+theorem ReferenceOutputRoom.weak_sampling_template (i : ReferenceOutputRoom f B mat names)
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ q : S,q≠0 → 0<metric q q) (e : Basis (Fin n) ℝ Model)
+    (dim : finrank ℝ S=finrank ℝ Yout+finrank ℝ Model)
+    (packet : A → S →L[ℝ] RawOut) (angular : A → Model →L[ℝ] S →L[ℝ] RawOut)
+    (σ : A → S) (sg : A → ℝ) (hc : ContinuousOn packet B) (hd : ContinuousOn angular B)
+    (hσ : ContinuousOn σ B) (hs : ContinuousOn sg B)
+    (weak : StrongDual ℝ Yout →L[ℝ] F)
+    (elect : ∀ z∈B,∀ b : CriticalEmbedding.E (N-n) ≃ₗᵢ[ℝ] normalSpace (I:=IM) f (mat z),
+      let fr := completeObservationMap names (normalSpace (I:=IM) f (mat z)) b
+      let C := fr.comp (packet z)
+      let D₁ := ((ContinuousLinearMap.compL ℝ S RawOut Yout) fr).comp (angular z)
+      C (σ z)=0 ∧ ∀ O : Yout ≃L[ℝ] Yout,∃ l : StrongDual ℝ (StrongDual ℝ Model),
+      ∃ s : NativeCubicCenter 96 j metric e (O.toContinuousLinearMap.comp C)
+        (outputChangedJet O.toContinuousLinearMap D₁) l.ker l.ker (Fin 96),
+        (s.stress:S)=σ z ∧ s.sign=sg z ∧
+          weak ((metricRowCoefficient metric (O.toContinuousLinearMap.comp C)
+            (mixedStressCovector j (s.chart (1,0)) (s.right 0))).comp O.toContinuousLinearMap)≠0)
+    (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+    (μ : B → ∀ d,Measure (NativeMarkSource 96 d)) (haar : ∀ z d,(μ z d).IsAddHaarMeasure)
+    (L : B → ∀ d,Set (NativeMarkSource 96 d)) (supports : ∀ z d,IsCompact (L z d)) :
+    ∃ R>0, ∃ T : ReferenceOutputRoom.SamplingTemplate i j metric e packet angular σ sg μ L R,
+      T.WeakFloor weak := by
+  obtain ⟨R,positive,T,weakFloor,_⟩ := i.weak_sampling_template_with_quadratics
+    j metric positive e dim packet angular σ sg hc hd hσ hs weak elect g μ haar L supports
+  exact ⟨R,positive,T,weakFloor⟩
 
 end FirstWeakReferenceTemplate
 
@@ -2938,3 +3252,5 @@ end FirstWeakReferenceTemplate
 #print axioms ReferenceOutputRoom.SamplingTemplate.AnchoredFamily.weak_floor_at_observer
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+#print axioms CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.weak_sampling_template_with_quadratics
