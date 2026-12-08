@@ -4671,3 +4671,84 @@ The original producer still owes the genuinely early material cover,
 its actual trace-support matching, complete physical material data
 and the two physical error jets retained by export35. The source and
 target identities do not replace those Taylor or quadrature estimates.
+
+## Canonical batch: early support assignment and one actual placed mean family
+
+The complete heads were frozen before implementation in
+[3ce42dcf](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/3ce42dcf484c0268eb66cabcf639bc4320010dff)
+and
+[541ca0f6](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/541ca0f682d90c25cd3cdcff64e3b2177f66485b).
+Their original Issue3 registrations are
+[7500090251](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7500090251)
+and
+[7500443931](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7500443931).
+The actual bodies are now added together in the original owned MTJ module.
+
+- Export37 has a 65-line body and 99 net added lines. Compact original
+  chart images supply one positive Lebesgue radius before the grid and
+  every late physical state. Only genuinely nonempty original bodies
+  are enumerated; each actual anchor chooses its template. After the
+  caller supplies the real L, the original body-ball theorem and the
+  real trace-support match give full support/domain containment and
+  the original cutoff-zero condition.
+- Export38 has a 52-line body and 199 net added lines. It calls the
+  original source29 once, keeps its early scalar/unit and full price
+  order, and obtains H before choosing any global means. The original
+  many input is paid before H. Each exists_placed is used once; the
+  same fields/support/germs then feed the original source continuation
+  and export36, with the original Kθ subtype and G.table(pol).
+- Thus the very same finiteNormalMean occurs in the original
+  SpatialNormalMeanSources, the actual physical-mask support and the
+  full target-minus-strain identity in every observer, at every within
+  derivative order and with both actual chart-derivative slots.
+  No second raw-book update or separate mean family is substituted.
+- The combined source has 227343 characters, 4026 split lines and
+  38 public exports. Removing both exact insertions restores the
+  complete previous 36-export source. The batch adds no import,
+  private declaration, option, source placeholder or custom axiom.
+
+The single large Exists.elim/refine term in export38 retains the
+original late BIdx/F/J/P types and their instances in the same
+elaboration expression. This avoids prematurely generalizing a
+universe before the real later material arguments appear. No public
+universe, geometric assumption or original price condition is changed.
+Empty cnt and zero components remain possible; no count positivity is
+invented. The old placed chart and the source's smaller support chart
+are not asserted to be equal as whole records.
+
+The same root and three original direct agents checked both bodies
+against their frozen heads and actual source dependencies. That is
+source review, not Lean acceptance. The latest complete six-blocker
+read at 3ce42dcf still matched the prior fa9b1f32/d1c90180 source
+baseline. The only MTJ native run remains the earlier
+[FAIL7488626906](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7488626906);
+it never reached MTJ or the named queries. All 38 exports therefore
+remain UNVERIFIED in one pending node; the old 22 accepted canonical
+nodes remain unchanged. There is no repeated unchanged-failure ticket.
+
+The actual producer still owes the genuinely early material cover,
+its trace-support match for each reached field, full-column prices
+and margins, and the two physical error jets used by export35.
+The original mesh must meet the early radius through its real purchase
+or an entrance cap chosen before h. These target identities do not
+supply positive Taylor or angular/spatial quadrature estimates.
+PrescribedMetricTarget, Theorem1 and the whole build remain OPEN.
+
+### Latest actual coefficient reuse boundary
+
+The three complete D73 source files at
+[458cbe29](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/458cbe29d3775d3fa3fae5e3e4f030323b7b87db)
+were read directly. compact_original_group_norms gives the original
+left-combination metric energy floor, actual normal weak-functional
+norm and four original floors. compact_gaussian_jets controls the
+complete raw/mark/stress input; the actual smooth pullback version
+requires that real map into the success region, while the
+fixed-parameter version differentiates in x with p fixed.
+gaussianSuccessWindow_ball keeps one actual v on a genuine closed
+success ball. These sources should be reused by their material owners.
+
+A selected left-group norm is not a norm equivalence on the entire
+actual D.row kernel. Constants chosen after one smooth pullback do
+not become a uniform early bound for every later reached state, and
+holding p fixed does not price a varying p(x) chain. No such missing
+physical identification or native acceptance is claimed here.
