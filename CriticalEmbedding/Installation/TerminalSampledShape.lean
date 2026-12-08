@@ -6886,7 +6886,7 @@ private theorem native_funded_rooms_from_tight_history
     ∃ oldCap : ℝ,oldCap≤τ^2*(entryD/4)/((bCount:ℝ)+2) ∧
     ∃ starts : Tg.ids→Model→Window (Register n) (physicalTerminalLabels H)
       (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),
-    4*ηRow+Kname*((e:ℝ)+τ*qRad)≤min ρCell δCell ∧
+    4*ηRow+Kname*((e:ℝ)+τ*qRad)≤(min ρCell δCell)/2 ∧
     native_funded_room_history_result
       (Tg:=Tg) (ag:=ag) (ug:=UG) (rg:=RG) (sg:=sg₀) (material:=material)
       (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q) (ratios:=rat) (rp:=rp₀) (rt:=rt₀)
@@ -7008,7 +7008,7 @@ private theorem native_funded_rooms_from_tight_history
         ((le_div_iff₀ dq).mp τSmall)
     have scale : (e:ℝ)+τ*qRad≤2*limitE := by linarith only [eLimit,radialUnder]
     have exactE : limitE*(8*(Kname+1))=min ρCell δCell := div_mul_cancel₀ _ dk.ne'
-    change 4*(min ρCell δCell/16)+Kname*((e:ℝ)+τ*qRad)≤min ρCell δCell
+    change 4*(min ρCell δCell/16)+Kname*((e:ℝ)+τ*qRad)≤(min ρCell δCell)/2
     nlinarith only [exactE,limitEPos.le,(lt_min hρ hδ).le,
       mul_le_mul_of_nonneg_left scale nomTicket.choose_spec.1]
   · have rates := paid_chart_rate_identities ug data₀ bank₀ initial₀
@@ -7227,7 +7227,7 @@ private theorem native_funded_history_room_amplitudes
 
 private abbrev native_funded_room_history_spent (bought : RoomBook) : Prop :=
   let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
-  ∃ joint : 4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤min prices.choose prices.choose_spec.2.choose,
+  ∃ joint : 4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤(min prices.choose prices.choose_spec.2.choose)/2,
   ∃ history : RoomResult,
   ∀ (mOrd NOrd:ℕ) (centers:Tg.ids→Model) (l:↥rg.centers),
     let i := rg.chart l.val
@@ -7295,7 +7295,7 @@ private theorem native_funded_room_history_spent_iff
     (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
     (strict : Module.finrank ℝ (CriticalEmbedding.E qFrame)<Module.finrank ℝ Fibre) (bought : RoomBook) :
     let prices:=bought.choose_spec.choose_spec.choose_spec.choose_spec
-    SpentRoom bought ↔ (4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤min prices.choose prices.choose_spec.2.choose
+    SpentRoom bought ↔ (4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤(min prices.choose prices.choose_spec.2.choose)/2
       ∧ RoomResult) := by
   classical
   intro prices
@@ -7339,7 +7339,7 @@ private theorem native_funded_room_history_spent_iff
         apply (named x).symm.injective
         exact (((whole x hx).2.1 σ).symm.trans (show upd.row x σ=0 from hKernel)).trans
           (map_zero (named x).symm).symm
-      have small := fit prices.choose prices.choose_spec.2.choose joint
+      have small := fit prices.choose prices.choose_spec.2.choose (joint.trans (half_le_self (le_min prices.choose_spec.1.le prices.choose_spec.2.choose_spec.1.le)))
       exact native_signed_unit_cell_physical_sampling jg gm gmPos coords HistK
         (fun a:HistIndex=>nom a.1) (fun a:HistIndex=>HistFast a.1) HistEnergy HistSign HistMu HistSupport
         bought idx V openV x hx liftY key inTile hLift test upd.row named rawOn
