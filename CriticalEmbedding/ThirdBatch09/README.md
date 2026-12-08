@@ -12956,6 +12956,122 @@ If the later consumer also needs admitsBand, its separate condition is 32*h^eta�
 
 Remaining implementation/gate boundary: carry the existing strong package into the actual mainline factory; apply these same-run consumers there; retain the global successor cap; and pay the actual preselected block comparison/movement/velocity bounds required by PhysicalMixedBlockPrices and PhysicalPricedQuarticChain. A unit chosen after the installation is early enough for the density-floor consumer, but this does not prove those separate block-price majorants. All candidate applications here remain UNCOMPILED. MTJ44 and ExactTheorem1 retain their previously recorded status.
 
+### 9b4824 source adoption and remaining physical prices
+
+Root has now fetched the complete fixed mathematical draft 9b482404eb0eec8656ecc2488a32bab12abd9142 for NativePurchasedShapeHistory, NativeMeasuredSmoothedShape, NativeSmoothedShapeElection and NativeOriginalMaterialSpectralRoom. The draft's MaterialTargetJets is identical to the current canonical 44-name source. This is a non-main mathematical draft and has no new native acceptance. The preceding911ad handoff is historical: the following items are now implemented in the new source, rather than still missing consumers.
+
+- Election13998–14016 and14051–14073 retain the same anchors/cash/all-stage law, buy cap₂ before room, and use the one chosen family. The strengthened order entry permits extra before buying the first amplitude.
+- Election14365–14388 buys the same-room curvature fee before the first request, and combines the original held lower bound with the same-room price. The actual measured/full-rank run supplies the same doors.
+- Election14823–14855 explicitly refines the original budget, preserves its zero value and proves the positive-stage PDE cap before introducing any point of M. This resolves the empty-manifold issue in the required consumer without adding a new export or a Nonempty assumption.
+- Election14871–14987 selects the actual per-point material room, obtains one R/E₀ and gives the original two-band admissibility, shared-target jets and density at least1/2.
+- PreferredMeasuredGaussianProgram.installed_two_band_density15253–15309 returns this installation on the same preferred live spray and selected parameter. It is the current reuse boundary; the earlier first-window candidate is not a new task to reimplement.
+
+Native recovery and current own gate: Sparse request7519308175 produced actual PASS7519336536 at main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5. Root and the original proof agent independently read the complete f50062548a22b88a780cb638ec5c8f777adf2626/runs/20261208-140017-c7519308175 log and receipt: lake11.63s/0, three named queries5.19s/0, only propext/Classical.choice/Quot.sound, empty placeholder scan and no overlay. After that demonstrated service recovery and mainline repair, root submitted the single own MTJ44 request7519697041 at the same fixed main1fbd (full request readback at14:14:15Z). It is PENDING; no own lake/query result or acceptance is inferred. This gate checks canonical MTJ, not the non-main9b mathematical files.
+
+#### Four precise API repairs still present in this fixed draft
+
+These are pinned-source signature mismatches, not build-log diagnoses. Mathlib is56a005855ea17e0b0958f73ec801ae140b0a1679.
+
+| File and line in9b | Existing use | Minimal same-statement repair |
+|---|---|---|
+| Purchased9947, energySmooth | ContDiffOn.sum (t:=Finset.univ) | Use (s:=Finset.univ); keep the original observation Set. |
+| Purchased11295, scaledMaterialSlotSum_smooth | ContDiffOn.sum (t:=Finset.univ) | Use (s:=Finset.univ). |
+| Election6019, escaping_power_gaussian | one_le_pow₀ hs m | Type p as1≤(d^ν*‖y‖)^m and use one_le_pow₀ hs, or specify (n:=m). |
+| Election12962, productMassFee_one | one_le_pow₀ anchors.productMassBase_spec.1 _ | Unfold productMassFee and use one_le_pow₀ anchors.productMassBase_spec.1 with the exponent inferred. |
+
+Mathlib ContDiff/Operations382 has s:Finset and t:Set. Algebra/Order/GroupWithZero/Basic483 has an implicit exponent {n:ℕ} in one_le_pow₀. Root read both actual declarations. No changes to another owner's source have been made by this window.
+
+#### Early prices on the same actual normal chart
+
+The positive-stage consumer currently buys Kfast on the installed run and then slow/unit. That is sufficient for its density-floor result. To prescribe actual comparison/velocity prices before choosing the physical blocks, a source-level candidate can instead use the already purchased quote.Kfast and quote.fast without equating two existential Kfast values.
+
+Use reached_affine_row_on_sampled_band on the same actual N: its public result universally quantifies N after buying the entry. Set B=max1(tol+Kaux+η), buy its derivative estimate on the wider ball of radius T=B*(2*t), and intersect this auxiliary entry only with the positive-stage entry. For every positive derivative order, the wider estimate gives the required narrow weighted derivative bound at most1. For order zero, original_complete_first_pair_price_at with quote.Kfast/quote.fast bounds the two original center values; the existing motion estimate adds η. The resulting narrow price is R₀=max1(tol+quote.Kfast+η). No new normal chart, Gaussian room or amplitude is selected.
+
+Here is the core local reduction, with the actual original fields and domains passed as arguments. It remains a source-reviewed, uncompiled candidate:
+
+```lean
+  let big := max 1 (tol+Kaux+η)
+  let R₀ := max 1 (tol+quote.Kfast+η)
+  have big1 : (1:ℝ)≤big := le_max_left _ _
+  have bigPos : 0<big := zero_lt_one.trans_le big1
+  have twoPos : 0<2*t := by positivity
+  have wideEq : T=big*(2*t) := by dsimp only [T,t,bwide]; ring
+  have incl : Metric.closedBall y (2*t)⊆Metric.closedBall y T := by
+    apply Metric.closedBall_subset_closedBall
+    rw [wideEq]
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right big1 twoPos.le
+  have reduce {Y:Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (f:Model→Y)
+      (zval:∀z∈Metric.closedBall y (2*t),‖f z‖≤R₀)
+      (wide:WeightedJetBound J ⟨T,hT⟩ (Metric.closedBall y T) f (tol+Kaux+η)) :
+      WeightedJetBound J ⟨2*t,twoPos⟩ (Metric.closedBall y (2*t)) f R₀ := by
+    refine ⟨zero_le_one.trans (le_max_left _ _),?_⟩
+    intro k hk z hz
+    cases k with
+    | zero =>
+        simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using zval z hz
+    | succ k =>
+        let g := ‖iteratedFDeriv ℝ (k+1) f z‖
+        have lift : big≤big^(k+1) := by
+          have p : (1:ℝ)≤big^k := one_le_pow₀ big1
+          rw [pow_succ']
+          simpa only [mul_one] using mul_le_mul_of_nonneg_left p bigPos.le
+        have paid : big^(k+1)*((2*t)^(k+1)*g)≤big^(k+1)*1 := calc
+          _ = T^(k+1)*g := by rw [wideEq,mul_pow]; ring
+          _ ≤ tol+Kaux+η := wide.2 _ hk z (incl hz)
+          _ ≤ big := le_max_right _ _
+          _ ≤ big^(k+1) := lift
+          _ = _ := (mul_one _).symm
+        exact ((mul_le_mul_iff_right₀ (pow_pos bigPos (k+1))).mp paid).trans
+          (le_max_left _ _)
+```
+
+Here bwide is (2*bFlight)*big and bFlight is the actual multiplier1+flight, so T=big*(2*t). Do not replace it with flight alone. The actual order checks are proofs, not another chosen integer:
+
+```lean
+  have hJ : 1≤J := (native_quartic_moment_orders n stage m₁).1
+  have hOrder : J+514≤quarticFeedbackOrder m₁ returns :=
+    (native_quartic_moment_orders n stage m₁).2
+```
+
+Pass J/hJ to buyRows, and the explicit quarticFeedbackOrder plus hOrder to wideGo. The actual N/affine/row/derivative identities come from the same room. The positive-stage auxiliary entry can depend on the installed run while the final numerical slow price uses the early quote. To choose literal comparison/velocity functions before chosen, index early quotes and units by the predetermined grade Checks.outputGrade(blockExponent(stage+1)), then retain that same quote through the observed grade equality. Merely having ∀grade∃price does not give one uniform numerical price, and the current public factory's later existential quote cannot be identified with a second earlier quote.
+
+#### Reuse the existing cubic mean, not another scalar purchase
+
+Endpoint/CubicPrimaryMean already supplies the second smooth-mean record. For the actual registered sampled primary U, U.weight.mean=0 is definitional: PhysicalSpatialPrimaryFamilies203–207 uses MeanSamplingCells.weightField, whose mean field is0. With the same first returned stage s, the direct consumer is:
+
+```lean
+  have cubic : MaterialGridMeanData (q:=q) j β basis site phase wave r m
+      rawRates rawCost U (s.output j β basis) U 1 :=
+    CriticalEmbedding.Endpoint.cubicMaterialGridMeanData (q:=q) j β basis
+      site phase wave r m rawRates rawCost U (s.output j β basis) U
+      cover (by rfl) (s.uses_source j β basis)
+```
+
+CubicPrimaryMean297–341 has count0 and proves both remaining jets zero on the full original chart target; it only needs nonnegative costs. A general unrelated U would require its actual zero-mean identity. This does not erase the cubic nonzero Fourier words or the fourth-weight neutral terms. The latter are the negative sum of Gram(B,B)₀, Gram(U,C)₀ and Gram(C,U)₀ for the actual first and second returned fields B and C. The earlier suggestion to procure another scalar for the cubic mean is superseded by this existing supplier.
+
+#### Original contracted angle and the remaining uniform-price order
+
+The pinned paper60a957, lines2801–2830 and3081–3099, samples normalized angular/radial variables at the actual location center+rS*h^sigma*u. It fixes the finite moment precision and strata before h, then corrects positive weights for the selected tuple. The angular error acquires h^((P+1)*sigma); the spatial mesh d*h^delta supplies h^(N*delta). Lines3239–3250 choose these finite orders after the small exponents and before shrinking h. The continuous columns and the selected primary both use that contracted angular law.
+
+In9b the actual HaarMenu still sets P.samplingRadius=r and fixedMark/column_eq at r. Its existing haarMarkAtScale10874 and jointColumnAtScale_at10885 already give the exact same-object formula at a_h=rS*h^sigma. The first menu construction must pass this a_h consistently through mark, physical columns, continuous history and discrete primary. Keep a_h fixed during that state's internal Taylor expansion in width; it is not a fractional power of the Taylor dummy variable. Replacing only the sampled side or substituting the spatial cutoff h^beta changes the actual model.
+
+The original weak reserve does not need to shrink. NativeShapeStressCoordinates2808–2817 has a scale universally quantified over[0,r], while the strict weak-read lower bound is the original r. In Measured15916–15928 change both actual sample positions and the WeakFloor scale argument to a_h≤r; the resulting ground bound stays r². In tested_haar_floor_of_gaussian12517–12544 the same raw Gaussian, actual column and Haar integral at a_h then give the same physical lower bound. Keep the original measure and mass. The signed and small-divisor branches require a_h>0; the original bad-set estimate contains cell.constant/a_h and must pay its h^(−sigma) factor.
+
+The current fixed-r quote does not prove its old numeric upper prices uniformly in a_h. The required first purchase is forall J, exists C_J, forall a in[0,r]; the older AngularHaarJets supplier instead exposes forall a, forall J, exists C. A source-level repair is available on the original compact host and Haar body: include a in the smooth integration parameter, use the same guarded compact tube, buy whole-column derivatives on Icc0r times that host, then restrict to each fixed-a host slice. GaussianBounds/GaussianJets already give the complete raw derivative supply uniformly in a. Use this strengthened upper-price purchase and the same tested lower bound before selecting the one scalar. No equality of independently chosen old/new scalars is implied.
+
+For an already registered rule, PositiveMomentRule.diagonal_error_jet supplies the genuine angular jet difference from an affine-in-moments approximation of that same field. PhysicalAngularSpatialQuadrature387 and angular_spatial_rate_at_mesh568 then consume the same positive-width field, contracted angle, original grid and unnormalized masses. Fixed precision/count alone does not supply the h-decay; the actual contraction and its uniform mixed derivative price are necessary. The D owner reports a newer mathematical branch bd877c0e78921ef98bf63166dd51a8fafd431ae8 working on this angle/fixed-rule interface; this paragraph records independently checked9b and paper inputs, not verification of that newer branch.
+
+#### Exact remaining physical price interface
+
+PhysicalPricedQuarticChain300–312 still needs the real primary QuarticWeightPrices, the actual cover-count bound, three actual stage returns, and the two numerical inequalities
+4*T.1≤block.velocityPrice and 4*T.2+2^m*(10*T.1^2)≤block.comparisonPrice for the same earlyMixedTotals T. Its inputs are not consequences of the two-band density conclusion. PhysicalMixedBlockPrices206–219 gives the relevant numerical formulas; use them in the original comparison/velocity choice, rather than electing another block.
+
+MTJ2936's broad_movement_bound pays the first mean movement once ((grade+3):ℝ≥0)*(raw.mean0).coefficient≤raw.meanMovement0. withGridNormalMeans only changes raw.mean; it does not prove the actual mean-error estimates. The cubic mean can use its existing zero record. The registered quadratic consumer MTJ4452–4497 still requires, on the same actual observation window, two QuarticComponentJet certificates for A−sampled and leading−A with their summed fee bounded by raw.meanError0*h^(1+1/8)*‖u‖*‖t‖. A is the positive-width continuum chartMean of the same global family and sampled uses the original registered positive rules and spatial masses.
+
+For the right difference, the existing sharedTargets_placed fields give the real target-minus-strain identities. Take the jth Taylor remainder with q_j=p−j for j≤p: multiplying by d^j gives total order p+5, and the recursion cancels terms through total order p. The remaining polynomial layers are p+1 through p+4. The actual normal fields and their placements/germs must be retained from the same construction, and the supplied history must have enough spatial order for all j, not merely the current J−j at J=grade+3. Purchased2768/2790 and the same first extra-order entry are relevant existing suppliers. The current outer installed_two_band_density still takes extra0; its positive density result is not yet this enhanced-order remainder result.
+
+For the left difference, FixedMomentPrimary and PhysicalAngularSpatialQuadrature have estimates for a specified positive rule and original spatial grid. Their real positive-width family, physical cutoff, angular coordinates, spatial masses and counted carriers must match this A/sample. An arbitrary late ∃rule for ε>0 does not identify an already registered rule or supply an early carrier-count bound. These same-object interfaces, real error prices and native verification remain open. All earlier22 accepted nodes,30 registered nodes and44 unverified MTJ exports are unchanged.
+
 ### Optional higher-order same-tail extension
 
 The actual first quartic stage has sufficient purchased order via physical_first_curvature_grade and native_quartic_moment_orders. No additional arbitrary top is needed for that specific use. The retained plan below addresses a later mixed observation/width consumer only if its required k+q exceeds the original purchased J. Merely increasing shapeOrder, or obtaining quotes for all m1, does not increase the actual correction class or the raw/joint prices of an already chosen state.
