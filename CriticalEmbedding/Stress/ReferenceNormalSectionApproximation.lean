@@ -13,6 +13,7 @@ import CriticalEmbedding.NewBatch10.SectionZeroDerivative
 import CriticalEmbedding.NewBatch02.NormalImmersionAdapter
 import CriticalEmbedding.NewBatch10.StabilizedNormalColumns
 import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
+import Mathlib.Topology.Homotopy.Basic
 
 /-! # Relative smoothing of actual prescribed-energy normal coefficient sections
 
@@ -8429,6 +8430,86 @@ theorem exists_stabilized_residual_section_linearization_homotopy {n : ℕ} {M :
     have hxO := hbO hxr
     rw [hTon _ (hsO x hxO),κ.right_inv hxO.1,hend x hx]
     exact ((hc _ hxO.2.1).1 _).2
+
+end CriticalEmbedding.Stress
+end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Filter Set
+open scoped ContDiff Topology
+
+/-- On each sufficiently small sphere around a transverse zero, the normalized
+map is homotopic to the normalized derivative on the unit sphere. -/
+theorem exists_small_sphere_normalized_map_homotopic_linearization
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    (q : X → Y) {O : Set X} (hO : IsOpen O) (z : X) (hz : z ∈ O)
+    (hq : ContDiffOn ℝ ∞ q O) (hzero : q z = 0) (B : X ≃L[ℝ] Y)
+    (hB : HasFDerivAt q B.toContinuousLinearMap z) {V : Set X} (hV : V ∈ 𝓝 z) :
+    let SX := Metric.sphere (0:X) 1
+    let SY := Metric.sphere (0:Y) 1
+    ∃ (R : ℝ) (g : C(SX,SY)), 0 < R ∧ Metric.closedBall z R ⊆ O ∩ V ∧
+      (∀ u : SX, (g u : Y) = NormedSpace.normalize (B (u : X))) ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ ≤ R → ∃ f : C(SX,SY),
+        (∀ u : SX, (f u : Y) = NormedSpace.normalize (q (z + ρ • (u : X)))) ∧ f.Homotopic g := by
+  intro SX SY
+  let punct := {y : Y // y ≠ 0}
+  let normMap : C(punct,SY) :=
+    { toFun := fun a ↦ ⟨NormedSpace.normalize (a : Y),
+        Metric.mem_sphere.mpr ((dist_zero_right _).trans (NormedSpace.norm_normalize a.property))⟩
+      continuous_toFun := by
+        have ha : Continuous (fun a : punct ↦ (a : Y)) := continuous_subtype_val
+        apply Continuous.subtype_mk
+        exact (ha.norm.inv₀ (fun a ↦ norm_ne_zero_iff.mpr a.property)).smul ha }
+  have hBcont : Continuous (fun u : SX ↦ B (u : X)) := B.continuous.comp continuous_subtype_val
+  have hBn (u : SX) : B (u : X) ≠ 0 := fun he ↦
+    Metric.ne_of_mem_sphere u.property one_ne_zero (B.injective (he.trans B.map_zero.symm))
+  let bmap : C(SX,punct) := ⟨fun u ↦ ⟨B (u : X),hBn u⟩,hBcont.subtype_mk hBn⟩
+  let g := normMap.comp bmap
+  obtain ⟨r,χ,hr,_,_,hball,hH,hstart,hend,_,_,hiso,_⟩ :=
+    exists_local_transverse_zero_linearization_homotopy q hO z hz hq hzero B hB hV
+  let H := fun a : ℝ × X ↦ q a.2 + (a.1 * χ a.2) • (B (a.2-z) - q a.2)
+  have hsmall : Metric.closedBall z (r/2) ⊆ Metric.closedBall z r :=
+    Metric.closedBall_subset_closedBall (half_le_self hr.le)
+  refine ⟨r/2,g,half_pos hr,hsmall.trans hball,fun _ ↦ rfl,?_⟩
+  intro ρ hρ hρr
+  let w := fun u : SX ↦ z + ρ • (u : X)
+  have hw : Continuous w := continuous_const.add (continuous_subtype_val.const_smul ρ)
+  have hdist (u : SX) : dist (w u) z = ρ := by
+    have hu : ‖(u : X)‖ = 1 := (dist_zero_right _).symm.trans (Metric.mem_sphere.mp u.property)
+    change dist (z + ρ • (u : X)) z = ρ
+    rw [dist_eq_norm,show z + ρ • (u : X) - z = ρ • (u : X) by abel,
+      norm_smul,Real.norm_eq_abs,abs_of_pos hρ,hu,mul_one]
+  have hwr (u : SX) : w u ∈ Metric.closedBall z (r/2) :=
+    Metric.mem_closedBall.mpr ((hdist u).trans_le hρr)
+  have hne (u : SX) : w u ≠ z := by
+    intro he
+    have hd := hdist u
+    rw [he,dist_self] at hd
+    exact hρ.ne' hd.symm
+  let d := fun a : unitInterval × SX ↦ ((a.1 : ℝ),w a.2)
+  have hd : Continuous d :=
+    (continuous_subtype_val.comp continuous_fst).prodMk (hw.comp continuous_snd)
+  let v := H ∘ d
+  have hv : Continuous v := hH.continuousOn.comp_continuous hd
+    (fun a ↦ ⟨Set.mem_univ _,(hball (hsmall (hwr a.2))).1⟩)
+  have hvn (a : unitInterval × SX) : v a ≠ 0 := fun he ↦
+    hne a.2 ((hiso (a.1 : ℝ) a.1.property (w a.2) (hsmall (hwr a.2))).mp he)
+  let vmap : C(unitInterval × SX,punct) := ⟨fun a ↦ ⟨v a,hvn a⟩,hv.subtype_mk hvn⟩
+  let K := normMap.comp vmap
+  let f : C(SX,SY) := ⟨fun u ↦ K (0,u),K.continuous.comp (continuous_const.prodMk continuous_id)⟩
+  refine ⟨f,?_,⟨?_⟩⟩
+  · intro u
+    change NormedSpace.normalize (H (0,w u)) = NormedSpace.normalize (q (w u))
+    rw [hstart (w u)]
+  · refine { toContinuousMap := K, map_zero_left := fun _ ↦ rfl, map_one_left := ?_ }
+    intro u
+    apply Subtype.ext
+    change NormedSpace.normalize (H (1,w u)) = NormedSpace.normalize (B (u : X))
+    rw [hend (w u) (hwr u),show w u - z = ρ • (u : X) by dsimp only [w]; abel,
+      map_smul,NormedSpace.normalize_smul_of_pos hρ]
 
 end CriticalEmbedding.Stress
 end
