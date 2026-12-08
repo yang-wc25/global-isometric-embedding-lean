@@ -1,0 +1,153 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796759759954",
+  "timestamp_utc": "2026-12-08T20:05:24Z",
+  "commit_sha": "86b6114ec45a3d2c79c619d7f0c5cde3f0f9051c",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 25,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NormalCoefficientParameters",
+    "CriticalEmbedding.Coefficients.NativeRewrittenSeed",
+    "CriticalEmbedding.SignedPencils.P04.OrdinaryFrameRatio",
+    "CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance",
+    "CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint",
+    "CriticalEmbedding.Convergence.PhysicalReturnWords",
+    "CriticalEmbedding.Convergence.PhysicalSourcePacket",
+    "CriticalEmbedding.Convergence.PhysicalTerminalFrameStrength",
+    "CriticalEmbedding.Endpoint.SignedSheetAssembly",
+    "CriticalEmbedding.Endpoint.PulseWaveformSource",
+    "CriticalEmbedding.Endpoint.WaveformSourceEndpoint",
+    "CriticalEmbedding.Coefficients.NativeHeldKernelCharts",
+    "CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages",
+    "CriticalEmbedding.Coefficients.NativeSmoothedShapeElection",
+    "CriticalEmbedding.Endpoint.PhysicalHermiteTransport",
+    "CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeFourierCandidate.exists_normal_parameter_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_full_rank_rewritten",
+    "CriticalEmbedding.SignedPencils.P04.actual_ordinary_curve_ratio_deriv_eq",
+    "CriticalEmbedding.SignedPencils.P03.testPlaneGraph_bad_image_null",
+    "CriticalEmbedding.SignedPencils.P03.exists_signed_group_on_election_chart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.nativeIntegerHeldChart_original",
+    "CriticalEmbedding.Coefficients.NativeStress.originalHeldForms_diagonal",
+    "CriticalEmbedding.SignedPencils.P03.actual_four_cubic_bad_grassmann_charts",
+    "CriticalEmbedding.Convergence.quarticFoldedSourceRows_principal",
+    "CriticalEmbedding.Convergence.exists_prepaid_quarticCorrectionOrderClass",
+    "CriticalEmbedding.Convergence.exists_physicalSource_integerPacket",
+    "CriticalEmbedding.Convergence.exists_terminal_material_sourceRowGeometry",
+    "CriticalEmbedding.Endpoint.MaterialRankInertia.signedSheetFamilies",
+    "CriticalEmbedding.Endpoint.exists_performed_pulse_height_and_metric_windows",
+    "CriticalEmbedding.Endpoint.exists_anchored_waveform_source_endpoint",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.charged_grid_det_from_first_center",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartz_signed_seminorm_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartzTransport_uniform_prices",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartzTransport_uniform_scaled_prices"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NormalCoefficientParameters.lean": {
+      "bytes": 23283,
+      "git_blob_sha": "1ab019580cddbbb2d0fecd4b990a8d63bea18886"
+    },
+    "CriticalEmbedding/Coefficients/NativeRewrittenSeed.lean": {
+      "bytes": 14702,
+      "git_blob_sha": "4f670288b6ab834930e147b2dcd5711023b187b3"
+    },
+    "CriticalEmbedding/SignedPencils/P04/OrdinaryFrameRatio.lean": {
+      "bytes": 26512,
+      "git_blob_sha": "2316e83a26a8ce7ec58a858990413c6514bd2e88"
+    },
+    "CriticalEmbedding/SignedPencils/P03/DefinitePlaneAvoidance.lean": {
+      "bytes": 14780,
+      "git_blob_sha": "26f7984e7e479de92eaf61eeca54943ad252051d"
+    },
+    "CriticalEmbedding/SignedPencils/P03/SignedGroupStepFromPoint.lean": {
+      "bytes": 9408,
+      "git_blob_sha": "6e7d0888abd2e280506ee2f4905f0ca586662d24"
+    },
+    "CriticalEmbedding/Convergence/PhysicalReturnWords.lean": {
+      "bytes": 46887,
+      "git_blob_sha": "e20809073e2c65f9b1279c72decc26a9ce694277"
+    },
+    "CriticalEmbedding/Convergence/PhysicalSourcePacket.lean": {
+      "bytes": 18795,
+      "git_blob_sha": "07d69c669fcc5cbe3af3359eb41f5af88b9c7549"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalFrameStrength.lean": {
+      "bytes": 27926,
+      "git_blob_sha": "9e55d918192d4fbe10716475fe17d3c4c2747c91"
+    },
+    "CriticalEmbedding/Endpoint/SignedSheetAssembly.lean": {
+      "bytes": 31379,
+      "git_blob_sha": "3bb1e037035c423baf78c6258614cea322df82eb"
+    },
+    "CriticalEmbedding/Endpoint/PulseWaveformSource.lean": {
+      "bytes": 35578,
+      "git_blob_sha": "e49dbf0694da8e8aad0bc6edcb506b80a1517bbb"
+    },
+    "CriticalEmbedding/Endpoint/WaveformSourceEndpoint.lean": {
+      "bytes": 31515,
+      "git_blob_sha": "ca7d88e542961ddb2fe715b2e31b5bd22a9e8bba"
+    },
+    "CriticalEmbedding/Coefficients/NativeHeldKernelCharts.lean": {
+      "bytes": 31237,
+      "git_blob_sha": "4dfeafe445907f72013dc9b1f9368a3616300569"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointGrassmannImages.lean": {
+      "bytes": 34894,
+      "git_blob_sha": "3f22c8f337f8dab79e71b6c4104387e4ce24c84b"
+    },
+    "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean": {
+      "bytes": 2710739,
+      "git_blob_sha": "c229ad5348693b846d850937650a042fbe3a5b90"
+    },
+    "CriticalEmbedding/Endpoint/PhysicalHermiteTransport.lean": {
+      "bytes": 81414,
+      "git_blob_sha": "fcc1ce2016f5f3dc9e8d71897f5d87898a71c8ad"
+    },
+    "CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean": {
+      "bytes": 2039235,
+      "git_blob_sha": "7149e54e608050ac0ce23eacddc5890a655a2d9b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NormalCoefficientParameters CriticalEmbedding.Coefficients.NativeRewrittenSeed CriticalEmbedding.SignedPencils.P04.OrdinaryFrameRatio CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint CriticalEmbedding.Convergence.PhysicalReturnWords CriticalEmbedding.Convergence.PhysicalSourcePacket CriticalEmbedding.Convergence.PhysicalTerminalFrameStrength CriticalEmbedding.Endpoint.SignedSheetAssembly CriticalEmbedding.Endpoint.PulseWaveformSource CriticalEmbedding.Endpoint.WaveformSourceEndpoint CriticalEmbedding.Coefficients.NativeHeldKernelCharts CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages CriticalEmbedding.Coefficients.NativeSmoothedShapeElection CriticalEmbedding.Endpoint.PhysicalHermiteTransport CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape",
+      "exit_code": 1,
+      "duration_sec": 536.26,
+      "output_bytes": 2335588
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 606.48
+}
