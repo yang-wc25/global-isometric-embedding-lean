@@ -6038,3 +6038,36 @@ original complete files. Root and the same original three agents
 checked the actual diagnostics and fixed APIs. Neither source is written
 by TB09, and neither candidate is natively accepted. They are handed
 to the current D repair owner for the next original canonical gate.
+
+## Phase 2.5: repaired ancestors and the complete MTJ gate
+
+D99's four Convergence repairs at 12fa0ecc are present unchanged at
+main ddc4790e6f97f7394977503fb7f32eab16e78af9. D100 has now repaired
+HardyKoszulCoordinates, HardySignSymbolEquivariance and
+PhysicalShapeContinuation there, together with two original P03 files.
+The original D99/D100 gates are 7504121796 and 7504334697; they were
+still pending when the MTJ request below was issued. No native acceptance
+is inferred from these source changes. The two lower P02 modules retain
+the separately verified PASS7503845376 recorded above.
+
+Root and the same three agents checked the complete changed sources.
+D100 preserves all public declaration heads. The Quartic repair spells
+six original real-to-complex derivative coercions with Complex.ofReal;
+its intended mathematical interface is preserved, while its header text
+is not claimed identical. No other owner's source is written by TB09.
+
+The original MTJ source is still exactly 673d7f1f: 268415 characters,
+4687 split lines, 37 public theorems and 6 public definitions. Independent
+namespace reconstruction yields the same 43 unique full names, including
+the three original Convergence names. The exact four-line request
+[7504355721](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7504355721)
+was issued at ddc4790e and read back in full: the one canonical
+MaterialTargetJets target plus all 43 actual named queries. It is
+**PENDING**, and it is a new changed-dependency input rather than a
+repetition of the earlier failed six-export build.
+
+All 43 exports remain UNVERIFIED in one node; the original 22 accepted
+nodes remain frozen. No 44th declaration or new Lean file is added.
+Continue from actual receipt diagnostics and exact executed axiom output;
+Theorem1, unconditional PrescribedMetricTarget and the whole build remain
+OPEN.
