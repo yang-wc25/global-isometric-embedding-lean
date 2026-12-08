@@ -71,6 +71,45 @@ theorem double_direction_transport (W : Submodule ℝ (LinearMap.BilinForm ℝ X
   · exact (same Q u x).symm.trans (DFunLike.congr_fun (congrArg Prod.fst zero) x)
   · exact (same Q v x).symm.trans (DFunLike.congr_fun (congrArg Prod.snd zero) x)
 
+/-- The complex matrices of the actual moving forms in a specified real
+coframe. Complex coefficients multiply the real generators freely. -/
+def cubicComplexForms {n : ℕ} (B : Basis (Fin n) ℝ X) (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) :
+    Submodule ℂ (MaterialDirection.Ambient n) :=
+  Submodule.span ℂ (range fun Q : W => (LinearMap.BilinForm.toMatrix B Q.val).map Complex.ofReal)
+
+/-- The complex span of the forms of the actual compression kernel. -/
+def cubicComplexResidual {n : ℕ} {T : Type*} [AddCommGroup T] [Module ℝ T]
+    (B : Basis (Fin n) ℝ X) (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C₀ : W →ₗ[ℝ] T) :
+    Submodule ℂ (MaterialDirection.Ambient n) :=
+  Submodule.span ℂ (range fun Q : C₀.ker =>
+    (LinearMap.BilinForm.toMatrix B (kernelForm W C₀ Q)).map Complex.ofReal)
+
+theorem cubicComplexResidual_le {n : ℕ} {T : Type*} [AddCommGroup T] [Module ℝ T]
+    (B : Basis (Fin n) ℝ X) (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C₀ : W →ₗ[ℝ] T) :
+    cubicComplexResidual B W C₀ ≤ cubicComplexForms B W := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨Q,rfl⟩
+  exact Submodule.subset_span ⟨Q.val,rfl⟩
+
+private theorem cubicComplexForms_reindex {n : ℕ} (B : Basis (Fin n) ℝ Y)
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (Z : Submodule ℝ (LinearMap.BilinForm ℝ Y))
+    (e : X ≃ₗ[ℝ] Y) (t : W ≃ₗ[ℝ] Z)
+    (same : ∀ (Q : W) u v,Q.val u v=(t Q).val (e u) (e v)) :
+    cubicComplexForms (B.map e.symm) W = cubicComplexForms B Z := by
+  have mat (Q : W) : LinearMap.BilinForm.toMatrix (B.map e.symm) Q.val =
+      LinearMap.BilinForm.toMatrix B (t Q).val := by
+    ext i j
+    change Q.val (e.symm (B i)) (e.symm (B j)) = (t Q).val (B i) (B j)
+    simpa only [e.apply_symm_apply] using same Q (e.symm (B i)) (e.symm (B j))
+  unfold cubicComplexForms
+  apply congrArg (Submodule.span ℂ)
+  apply Set.Subset.antisymm
+  · rintro _ ⟨Q,rfl⟩
+    exact ⟨t Q,congrArg (fun A : Matrix (Fin n) (Fin n) ℝ => A.map Complex.ofReal) (mat Q).symm⟩
+  · rintro _ ⟨Q,rfl⟩
+    obtain ⟨w,rfl⟩ := t.surjective Q
+    exact ⟨w,congrArg (fun A : Matrix (Fin n) (Fin n) ℝ => A.map Complex.ofReal) (mat w)⟩
+
 end Congruence
 
 open Bundle Manifold Matrix CriticalEmbedding.Phase1 GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -109,25 +148,25 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -140,9 +179,9 @@ local notation "UnitModel" => IM.prod (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
@@ -150,11 +189,11 @@ private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → Eucli
 
 local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
 local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
 local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
@@ -164,13 +203,13 @@ local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 
 open CriticalEmbedding.SignedPencils
@@ -181,7 +220,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
 local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
@@ -200,8 +239,8 @@ private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
 local notation "Kmark" s:arg => sprayMark ord (μ s.1)
 local notation "CotAt" s:arg => (TangentSpace IM (μ s.1).1.1 →L[ℝ] ℝ)
 local notation "Original" s:arg => originalHeldForms (μ s.1).1.1
-  (nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε (Kmark s))
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+  (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (Kmark s))
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 local notation "Charge" => (13603*(Nat.sqrt n+1))
 
 /-- The material tangent chart acts by precomposition on the actual
@@ -229,6 +268,82 @@ theorem MaterialKernelPatch.toOriginalForm_apply (s : Point P) (hx : s.1∈P.sup
   obtain ⟨w,rfl⟩ := (P.formEquiv b s hx).surjective Q
   have eq := P.materialForm_original b s hx w u v
   simpa only [MaterialKernelPatch.toOriginalForm,LinearEquiv.trans_apply,LinearEquiv.symm_apply_apply] using eq
+
+/-- The full measured compression is onto at every raw-source point.
+Its actual kernel is the mapped image of the center-kernel graph, so
+it has dimension at most n. The ambient domain and the target normal
+fiber supply the opposite bound by rank-nullity. -/
+theorem MaterialKernelPatch.compression_onto_on_rawSource
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) {κ : ℝ} (geom : Runtime κ)
+    (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) :
+    Surjective (MC radius B (materialRawDecode q) (Kmark s)) := by
+  let p := (materialRawDecode q,s.1)
+  have hp : p ∈ P.source := hq
+  let hs := P.within_support p hp
+  let F := MC radius B p.1 (Kmark s)
+  let graph := supportedKernelParametrization (P.compression P.center) P.center_onto (P.compression p)
+  obtain ⟨_,domain,_,centerKer,_,_⟩ := P.cubic_dimensions b g geom s hs (imm _)
+  have hdom : finrank ℝ (Pressed ord (μ s.1)) = n+(n-1) :=
+    (P.heldCoord p.2 hs).symm.finrank_eq.trans domain
+  have htar : finrank ℝ (Nrm (μ s.1).1.1) = n-1 :=
+    referenceHorizontalNormal_finrank (I := IM) f (by simp [CriticalEmbedding.E]) _ (imm _)
+  have hgraph : finrank ℝ graph.range ≤ n := by
+    have rg := graph.toLinearMap.finrank_range_add_finrank_ker
+    change finrank ℝ graph.range + finrank ℝ graph.ker = finrank ℝ (P.compression P.center).ker at rg
+    omega
+  have small : finrank ℝ F.ker ≤ n := by
+    have image : graph.range.map (P.heldCoord p.2 hs).toLinearMap = F.ker := P.kernel_eq p hp
+    rw [←image]
+    exact (Submodule.finrank_map_le _ _).trans hgraph
+  have rank := F.toLinearMap.finrank_range_add_finrank_ker
+  change finrank ℝ F.range + finrank ℝ F.ker = finrank ℝ (Pressed ord (μ s.1)) at rank
+  have upper : finrank ℝ F.range ≤ finrank ℝ (Nrm (μ s.1).1.1) := F.range.finrank_le
+  have top : F.toLinearMap.range = ⊤ := Submodule.eq_top_of_finrank_eq (by
+    change finrank ℝ F.range = finrank ℝ (Nrm (μ s.1).1.1)
+    omega)
+  exact LinearMap.range_eq_top.mp top
+
+/-- In the transported coframe the moving pencil has exactly the
+matrices of the prescribed-metric stress pencil. Its cubic compression
+kernel is a subspace of this very complex pencil. Every complex
+direction and every independent complex pair therefore retain the
+strictly sublinear error bought on the original coupled table. -/
+theorem MaterialKernelPatch.complex_direction_geometry
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource)
+    (direction : NativeStress.OriginalComplexDirections «D» b (Kmark s).1
+      (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (Kmark s))) :
+    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let W := Forms b P s
+    let C₀ := P.cubicCompression b q s hs imm
+    let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (Kmark s)
+    ∃ (c : «D».atlas.centers) (hx : (Kmark s).1 ∈ (extChartAt IM (c : M)).source),
+      «D».atlas.bump c (Kmark s).1 = 1 ∧
+      let basis := (materialCoframe b hx).map (P.cotangentReindex s hs).symm
+      let full := cubicComplexForms basis W
+      let residual := cubicComplexResidual basis W C₀
+      full = originalComplexPencil b hx L ∧ residual ≤ full ∧
+      ∀ V ≤ full,
+        (∀ u : Fin n → ℂ, u ≠ 0 →
+          finrank ℂ (complexPencilRadical V (Submodule.span ℂ ({u} : Set _))) ≤ n-1+Charge) ∧
+        ∀ u : Fin 2 → Fin n → ℂ, LinearIndependent ℂ u →
+          finrank ℂ (complexPencilRadical V (Submodule.span ℂ (range u))) ≤ Charge := by
+  intro hs W C₀ L
+  obtain ⟨c,hx,hp⟩ := «D».atlas.covers (Kmark s).1
+  refine ⟨c,hx,hp,?_⟩
+  let e := P.cotangentReindex s hs
+  let B₀ := materialCoframe b hx
+  have eqn : cubicComplexForms (B₀.map e.symm) W = originalComplexPencil b hx L :=
+    cubicComplexForms_reindex B₀ W (Original s) e (P.toOriginalForm b s hs) (P.toOriginalForm_apply b s hs)
+  refine ⟨eqn,cubicComplexResidual_le _ _ _,?_⟩
+  intro V hV
+  have leOriginal : V ≤ originalComplexPencil b hx L := hV.trans eqn.le
+  have mono (U : Submodule ℂ (Fin n → ℂ)) :
+      complexPencilRadical V U ≤ complexPencilRadical (originalComplexPencil b hx L) U :=
+    fun _ h => ⟨leOriginal h.1,h.2⟩
+  obtain ⟨one,two⟩ := direction c hp hx
+  exact ⟨fun u hu => (Submodule.finrank_mono (mono _)).trans (one u hu),
+    fun u hu => (Submodule.finrank_mono (mono _)).trans (two u hu)⟩
 
 /-- The single- and double-direction charges, symmetry, residual rank,
 and squareness required by the four-point dimension argument, for the
