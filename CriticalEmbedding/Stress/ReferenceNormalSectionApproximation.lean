@@ -7138,3 +7138,157 @@ theorem exists_local_stabilized_residual_section_coordinates {n : ℕ} {M : Type
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper CriticalEmbedding.NewBatch10
+open scoped ContDiff Topology BigOperators
+
+/-- Horizontal stabilization preserves the transverse zero set in every dimension.
+A single choice of coordinates calibrates every weighted sum of its actual zero indices. -/
+theorem exists_stabilized_normal_sections_with_original_zero_indices {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (s : M → PreEu (2*n)) (hs : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ s)
+    (hn : ∀ x, s x ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (hfinite : {y | s y = 0}.Finite)
+    (htrans : ∀ y, s y = 0 → (mvfderiv 𝓘(ℝ,PreEu n) s y).toLinearMap.range =
+      normalSpace (I := 𝓘(ℝ,PreEu n)) i y) :
+    let X := PreEu n
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let κ := fun y : M ↦ extChartAt I y
+    let di := fun y ↦ fderiv ℝ (i ∘ (κ y).symm) (κ y y)
+    let ds := fun y ↦ fderiv ℝ (s ∘ (κ y).symm) (κ y y)
+    let β := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    let oi := fun y ↦ relativeZeroIndex β (di y).toLinearMap (ds y).toLinearMap
+    let ν := fun y ↦ normalSpace (I := I) i y
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    let N : M → G := fun _ ↦ WithLp.toLp 2 ((0:PreEu (2*n)),(1:ℝ))
+    let S : M → G := hor ∘ s
+    let dS := fun y ↦ fderiv ℝ (S ∘ (κ y).symm) (κ y y)
+    ∃ (b₀ : Module.Basis (Fin (n+1)) ℝ (X × ℝ))
+      (c : (G × ℝ) ≃ₗ[ℝ] PreEu (2*(n+1)))
+      (A B : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] PreEu (2*(n+1))) (ε : ℤ),
+      let idx : M → ℤ := fun y ↦ ε * oi y
+      (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) ∧
+      (∀ H h t, B H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) ∧
+      (ε = 1 ∨ ε = -1) ∧ ContMDiff I 𝓘(ℝ,G) ∞ N ∧ ContMDiff I 𝓘(ℝ,G) ∞ S ∧
+      (∀ y, ‖N y‖ = 1 ∧ (N y).fst ∈ ν y ∧ (S y).fst ∈ ν y ∧ inner ℝ (S y) (N y) = 0) ∧
+      {y | S y = 0} = {y | s y = 0} ∧ ∃ hZ : {y | S y = 0}.Finite,
+        (∀ y, S y = 0 → HasFDerivAt (S ∘ (κ y).symm) (dS y) (κ y y) ∧
+          (dS y).toLinearMap.range = (ν y).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N y)ᗮ ∧
+          (idx y = 1 ∨ idx y = -1) ∧ ∃ F : Y ≃ₗ[ℝ] G,
+            (∀ (v h : X) (t : ℝ), F (v,WithLp.toLp 2 (h,t)) =
+              hor (di y v) + dS y h + t • N y) ∧ idx y = relativeZeroIndex b₀ (A F) (B F)) ∧
+        ∀ w : M → ℤ, ∑ y ∈ hZ.toFinset, w y * idx y = ε * ∑ y ∈ hfinite.toFinset, w y * oi y := by
+  classical
+  intro X Y G I κ di ds β oi ν hor N S dS
+  obtain ⟨b₀,c,A,B,ε,hA,hB,hfactor,hε,hbase,_⟩ :=
+    exists_stabilized_relative_zero_index_coordinates_with_baseline n
+  refine ⟨b₀,c,A,B,ε,?_⟩
+  intro idx
+  let H₀ : PreEu (2*n) →L[ℝ] G :=
+    (WithLp.prodContinuousLinearEquiv 2 ℝ (PreEu (2*n)) ℝ).symm.toContinuousLinearMap.comp
+      ((ContinuousLinearMap.id ℝ (PreEu (2*n))).prod (0 : PreEu (2*n) →L[ℝ] ℝ))
+  have hS : ContMDiff I 𝓘(ℝ,G) ∞ S := (ContinuousLinearMap.contMDiff H₀).comp hs
+  have hN : ContMDiff I 𝓘(ℝ,G) ∞ N := contMDiff_const
+  have hfiber (y : M) : ‖N y‖ = 1 ∧ (N y).fst ∈ ν y ∧ (S y).fst ∈ ν y ∧
+      inner ℝ (S y) (N y) = 0 := by
+    refine ⟨?_, (ν y).zero_mem, hn y, ?_⟩
+    · change ‖WithLp.toLp 2 ((0 : PreEu (2*n)), (1 : ℝ))‖ = 1
+      rw [WithLp.norm_toLp_snd,norm_one]
+    · change inner ℝ (s y) 0 + inner ℝ (0:ℝ) 1 = 0
+      simp
+  have hz0 (y : M) : S y = 0 ↔ s y = 0 := by
+    constructor
+    · exact fun h ↦ congrArg (fun w : G ↦ w.fst) h
+    · intro h
+      change hor (s y) = 0
+      rw [h] <;> rfl
+  have hz : {y | S y = 0} = {y | s y = 0} := Set.ext hz0
+  have hZ : {y | S y = 0}.Finite := by rwa [hz]
+  refine ⟨hA,hB,hε,hN,hS,hfiber,hz,hZ,?_,?_⟩
+  · intro y hy
+    have hfix : (κ y).symm (κ y y) = y := (κ y).left_inv (mem_extChartAt_source y)
+    have hc : ContDiffOn ℝ ∞ (s ∘ (κ y).symm) (κ y).target :=
+      (hs.comp_contMDiffOn (contMDiffOn_extChartAt_symm (I := I) y)).contDiffOn
+    have hd := (hc.contDiffAt ((isOpen_extChartAt_target (I := I) y).mem_nhds
+      (mem_extChartAt_target y))).differentiableAt (by simp)
+    have hchain : HasFDerivAt (S ∘ (κ y).symm) (H₀.comp (ds y)) (κ y y) :=
+      H₀.hasFDerivAt.comp (κ y y) hd.hasFDerivAt
+    have heq : dS y = H₀.comp (ds y) := hchain.fderiv
+    have hsrc : (ds y).toLinearMap.range = ν y := by
+      have h := bubble_fixed_chart_derivative_range s hs y (κ y y) (mem_extChartAt_target y)
+      change (ds y).toLinearMap.range = (mvfderiv I s ((κ y).symm (κ y y))).toLinearMap.range at h
+      rw [hfix] at h
+      exact h.trans (htrans y ((hz0 y).mp hy))
+    have hperp (w : G) : w ∈ (ℝ ∙ N y)ᗮ ↔ w.snd = 0 := by
+      rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
+      change inner ℝ (0 : PreEu (2*n)) w.fst + inner ℝ (1 : ℝ) w.snd = 0 ↔ w.snd = 0
+      simp [Real.inner_apply]
+    have hr : (dS y).toLinearMap.range =
+        (ν y).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N y)ᗮ := by
+      rw [heq]
+      ext w
+      constructor
+      · rintro ⟨v,rfl⟩
+        refine ⟨?_,(hperp _).mpr rfl⟩
+        change ds y v ∈ ν y
+        rw [← hsrc]
+        exact ⟨v,rfl⟩
+      · rintro ⟨hw,hh⟩
+        change w.fst ∈ ν y at hw
+        rw [← hsrc] at hw
+        obtain ⟨v,hv⟩ := hw
+        refine ⟨v,?_⟩
+        apply (WithLp.equiv 2 (PreEu (2*n) × ℝ)).injective
+        exact Prod.ext hv ((hperp w).mp hh).symm
+    have htrue : ν y = (di y).toLinearMap.rangeᗮ := by
+      have h := normalSpace_eq_fixed_chart_range_orthogonal i y (κ y y)
+        (mem_extChartAt_target y) (hi.mdifferentiable (by simp) ((κ y).symm (κ y y)))
+      change normalSpace (I := I) i ((κ y).symm (κ y y)) = (di y).toLinearMap.rangeᗮ at h
+      simpa only [hfix] using h
+    have hNs : (N y).fst ∈ (di y).toLinearMap.rangeᗮ := by
+      rw [← htrue]
+      exact (hfiber y).2.1
+    have hrc := hr
+    rw [htrue] at hrc
+    obtain ⟨F,hF⟩ := exists_stabilized_normal_derivative_column_frame (di y) (N y) hNs (dS y) hrc
+    have hri : idx y = relativeZeroIndex b₀ (A F) (B F) := by
+      symm
+      apply hbase (di y).toLinearMap (ds y).toLinearMap F
+      intro v h t
+      rw [hF v h t,heq]
+      apply (WithLp.equiv 2 (PreEu (2*n) × ℝ)).injective
+      apply Prod.ext
+      · change di y v + ds y h + t • (0 : PreEu (2*n)) = di y v + ds y h
+        simp
+      · change (0:ℝ) + 0 + t • (1:ℝ) = t
+        simp [smul_eq_mul]
+    have hid : F.symm.toLinearMap.comp F.toLinearMap = LinearMap.id := by
+      apply LinearMap.ext
+      intro v
+      exact F.symm_apply_apply v
+    have hsign := (hfactor F F).2
+    rw [hid,LinearMap.det_id,sign_one,SignType.coe_one] at hsign
+    refine ⟨?_,hr,?_,F,hF,hri⟩
+    · rw [heq]
+      exact hchain
+    · rw [hri]
+      exact sq_eq_one_iff.mp (by simpa only [pow_two] using hsign)
+  · intro w
+    have he : hZ.toFinset = hfinite.toFinset := by
+      ext y
+      rw [hZ.mem_toFinset,hfinite.mem_toFinset]
+      exact hz0 y
+    rw [he,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro y _
+    change w y * (ε * oi y) = ε * (w y * oi y)
+    ring
+
+end CriticalEmbedding.Stress
+end
