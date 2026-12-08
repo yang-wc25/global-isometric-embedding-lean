@@ -2801,9 +2801,9 @@ private theorem native_funded_room_split_placed
 normal mean on the same two transported tangent arguments. -/
 private theorem native_placed_observer_kernel_balance
     {S₀ : Type*} [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]
-    {k₀ : ℕ} {F₀ : M → Target} {σ₀ : ℝ}
-    (owner observer : OpenPartialHomeomorph M Model)
-    (chartData : Endpoint.NormalMeanChart S₀ k₀ F₀ owner σ₀)
+    {k₀ : ℕ} {F₀ : M → CriticalEmbedding.E (criticalDim n)} {σ₀ : ℝ}
+    (owner observer : OpenPartialHomeomorph M (CriticalEmbedding.E n))
+    (chartData : Endpoint.NormalMeanChart (n:=n) S₀ k₀ F₀ owner σ₀)
     (P : Convergence.QuarticMeanField n M)
     (hOwner : owner ∈ IsManifold.maximalAtlas IM ∞ M)
     (hObserver : observer ∈ IsManifold.maximalAtlas IM ∞ M)
@@ -3340,14 +3340,14 @@ private theorem native_room_prescribed_stress_metric
 include b in
 private theorem native_updated_room_core_metric
     (T : CriticalEmbedding.SignedPencils.P03.NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ)
-    (i : T.ids) (ep : OpenPartialHomeomorph M Model) (V : Set Model)
+    (i : T.ids) (ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)) (V : Set Model)
     (openV : IsOpen V) (he : ep ∈ maximalAtlas IM ∞ M) (inTarget : V ⊆ ep.target)
     (src : MapsTo (ep.symm : Model → M) V (extChartAt IM (T.center i:M)).source) :
     ∃ met : Model → Str ≃L[ℝ] StrongDual ℝ Str,
       ContDiffOn ℝ ∞ (fun y => (met y).toContinuousLinearMap) V ∧
       (∀ y∈V,∀ σ : Str,σ≠0 → 0<met y σ σ) ∧
-      ∀ {k : ℕ} {F₀ F₁ : M → Target} {amp : ℝ},
-      ∀ (old : NormalMeanChart Str k F₀ ep amp) (upd : NormalMeanChart Str k F₁ ep amp),
+      ∀ {k : ℕ} {F₀ F₁ : M → CriticalEmbedding.E (criticalDim n)} {amp : ℝ},
+      ∀ (old : NormalMeanChart (n:=n) Str k F₀ ep amp) (upd : NormalMeanChart (n:=n) Str k F₁ ep amp),
         old.stress=material → upd.stress=old.stress → old.metric=met → upd.metric=old.metric →
       ∀ (y : Model) (_ : y∈V) (j : T.ids) (key : HeldChartMark Model (n/20))
         (hk : key∈T.K j) (_ : (T.center j:M)=(T.center i:M)) (_ : (T.decode j key).1=ep.symm y)
@@ -3944,8 +3944,9 @@ private theorem native_common_menu_window_of_compact_tests
 
 private theorem native_finite_paired_owner_windows
     {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-    {k : ℕ} {F₀ : M→Target} {ep : OpenPartialHomeomorph M Model} {amp : ℝ}
-    (N : NormalMeanChart S k F₀ ep amp) (V : Set Model) (openV : IsOpen V)
+    {k : ℕ} {F₀ : M→CriticalEmbedding.E (criticalDim n)}
+    {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {amp : ℝ}
+    (N : NormalMeanChart (n:=n) S k F₀ ep amp) (V : Set Model) (openV : IsOpen V)
     (inside : V⊆N.domain) (x:Model) (hx:x∈V)
     (strict : Module.finrank ℝ (CriticalEmbedding.E k) < Module.finrank ℝ S) :
     let At := {v:S // v∈(N.row x).ker ∧ N.metric x v v=1}
