@@ -310,6 +310,143 @@ theorem MaterialKernelPatch.gaussianAmbientReader_independent
     _=P.gaussianAmbientReader p hp names' basis' u v value :=
       P.gaussianAmbientReader_projected p hp names' basis' u v value
 
+section SmoothFamily
+variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+
+/-- The original full-transpose reader along an arbitrary parameter
+family. Normal coordinates may be chosen independently at every point. -/
+def MaterialKernelPatch.gaussianAmbientFamily
+    (π : X → Parameter×ChartSpace)
+    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (u v : X → Cov) (w : X) : Obs →L[ℝ] ℝ :=
+  if hp : π w∈P.rawSource then
+    P.gaussianAmbientReader (π w) hp names (basis w) (u w) (v w)
+  else 0
+
+/-- Joint smoothness follows from the true joint image and its constant
+rank. Only the parameter and the two actual covectors are differentiated;
+no regularity of the normal bases is required. -/
+theorem MaterialKernelPatch.gaussianAmbientFamily_smoothAt
+    (π : X → Parameter×ChartSpace)
+    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (u v : X → Cov)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (y : X) (hπ : ContDiffAt ℝ ∞ π y) (hu : ContDiffAt ℝ ∞ u y) (hv : ContDiffAt ℝ ∞ v y)
+    (physical : ∀ᶠ w in 𝓝 y,∃ hp : π w∈P.rawSource,
+      Surjective (AtCompression (π w).1 (π w).2 hp imm) ∧
+        v w∈rightAt (Forms (MarkAt (π w).1 (π w).2))
+          (AtCompression (π w).1 (π w).2 hp imm) (u w)) :
+    ContDiffAt ℝ ∞ (P.gaussianAmbientFamily π names basis u v) y := by
+  let joint (w : X) := P.gaussianJointPacket b (π w)
+  let polar (w : X) := ((materialPencilRead b).flip (u w)).flip (v w)
+  let read (w : X) := P.gaussianAmbientFamily π names basis u v w
+  obtain ⟨hy,ontoY,_⟩ := physical.self_of_nhds
+  have smoothF := P.gaussianJointPacket_smooth b spray hf hflag hsite hinner hsol
+  have base : ContMDiffOn 𝓘(ℝ,ChartSpace) IM ∞ (fun x => (μ x).1.1) P.support :=
+    contMDiff_fst.comp_contMDiffOn (contMDiff_fst.comp_contMDiffOn P.mark_smooth)
+  have normal : ContDiffOn ℝ ∞ (fun p : Parameter×ChartSpace =>
+      (Nrm (μ p.2).1.1).starProjection) P.rawSource :=
+    ((smooth_immersion_normal_projection (I := IM) f href imm).comp_contMDiffOn base).contDiffOn.comp
+      contDiffOn_snd (fun p hp => P.within_support (materialRawDecode p.1,p.2) hp)
+  have sj : ContDiffAt ℝ ∞ joint y :=
+    (smoothF.contDiffAt (P.raw_submersion.1.mem_nhds hy)).comp y hπ
+  have sl : ContDiffAt ℝ ∞ polar y := by
+    apply smoothAt_of_basis_evaluation
+    intro Q
+    exact (contDiffAt_const.clm_apply hu).clm_apply hv
+  apply smoothAt_of_basis_evaluation
+  intro value
+  let target (w : X) : Obs := (value.1,(Nrm (μ (π w).2).1.1).starProjection value.2)
+  have st : ContDiffAt ℝ ∞ target y := contDiffAt_const.prodMk
+    (((normal.contDiffAt (P.raw_submersion.1.mem_nhds hy)).comp y hπ).clm_apply contDiffAt_const)
+  apply smooth_image_polar_reading joint polar target (fun w => read w value) y sj sl st
+  · filter_upwards [physical] with w hw
+    obtain ⟨hp,ontoW,_⟩ := hw
+    have dim (t : X) : finrank ℝ (Nrm (μ (π t).2).1.1)=finrank ℝ (CriticalEmbedding.E r) :=
+      (basis t).toLinearEquiv.finrank_eq.symm
+    simp only [joint,P.gaussianJointPacket_rank b width spray (π w) hp imm ontoW (gonto _),
+      P.gaussianJointPacket_rank b width spray (π y) hy imm ontoY (gonto _),dim,le_refl]
+  · filter_upwards [physical] with w hw
+    obtain ⟨hp,ontoW,_⟩ := hw
+    exact (P.gaussianJointPacket_image b width spray (π w) hp imm ontoW (gonto _) (target w)).mpr
+      ((Nrm (μ (π w).2).1.1).orthogonalProjectionOnto value.2).property
+  · filter_upwards [physical] with w hw
+    intro Q eq
+    obtain ⟨hp,ontoW,right⟩ := hw
+    let reader := P.gaussianAmbientReader (π w) hp names (basis w) (u w) (v w)
+    calc
+      read w value=reader value := by
+        simp only [read,MaterialKernelPatch.gaussianAmbientFamily,dif_pos hp]
+      _=reader (target w) :=
+        (P.gaussianAmbientReader_projected (π w) hp names (basis w) (u w) (v w) value).symm
+      _=reader (joint w Q) := congrArg reader eq.symm
+      _=polar w Q :=
+        P.gaussianAmbientReader_lift b width spray (π w) hp imm ontoW (gonto _) names (basis w) (u w) (v w) right Q
+
+/-- The local image argument applies on any open parameter region,
+including a Schur chart whose raw and material coordinates both move. -/
+theorem MaterialKernelPatch.gaussianAmbientFamily_smoothOn
+    (π : X → Parameter×ChartSpace)
+    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (u v : X → Cov)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (U : Set X) (opened : IsOpen U)
+    (hπ : ContDiffOn ℝ ∞ π U) (hu : ContDiffOn ℝ ∞ u U) (hv : ContDiffOn ℝ ∞ v U)
+    (physical : ∀ w∈U,∃ hp : π w∈P.rawSource,
+      Surjective (AtCompression (π w).1 (π w).2 hp imm) ∧
+        v w∈rightAt (Forms (MarkAt (π w).1 (π w).2))
+          (AtCompression (π w).1 (π w).2 hp imm) (u w)) :
+    ContDiffOn ℝ ∞ (P.gaussianAmbientFamily π names basis u v) U := by
+  intro y hy
+  have near := opened.mem_nhds hy
+  apply ContDiffAt.contDiffWithinAt
+  apply P.gaussianAmbientFamily_smoothAt b π names basis u v href width spray imm hf hflag hsite hinner hsol gonto
+    y (hπ.contDiffAt near) (hu.contDiffAt near) (hv.contDiffAt near)
+  filter_upwards [near] with w hw
+  exact physical w hw
+
+/-- A finite collection of transported original covector pairs has one
+finite-order price on a compact joint raw and material parameter set. -/
+theorem MaterialKernelPatch.compact_ambient_family_jets
+    {J : Type*} [Fintype J]
+    (π : X → Parameter×ChartSpace)
+    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (u v : J → X → Cov)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (order : ℕ) (K U : Set X) (compact : IsCompact K) (opened : IsOpen U) (sub : K⊆U)
+    (hπ : ContDiffOn ℝ ∞ π U) (hu : ∀ i,ContDiffOn ℝ ∞ (u i) U) (hv : ∀ i,ContDiffOn ℝ ∞ (v i) U)
+    (physical : ∀ i w,w∈U → ∃ hp : π w∈P.rawSource,
+      Surjective (AtCompression (π w).1 (π w).2 hp imm) ∧
+        v i w∈rightAt (Forms (MarkAt (π w).1 (π w).2))
+          (AtCompression (π w).1 (π w).2 hp imm) (u i w)) :
+    ∃ price : ℝ,0<price ∧ ∀ i j,j≤order → ∀ w∈K,
+      ‖iteratedFDeriv ℝ j (P.gaussianAmbientFamily π names basis (u i) (v i)) w‖≤price :=
+  compactChartFiniteOrders order (fun i => P.gaussianAmbientFamily π names basis (u i) (v i))
+    (fun _ => K) (fun _ => U) (fun _ => compact) (fun _ => opened) (fun _ => sub)
+    (fun i => (P.gaussianAmbientFamily_smoothOn b π names basis (u i) (v i) href width spray imm
+      hf hflag hsite hinner hsol gonto U opened hπ (hu i) (hv i) (physical i)).of_le (by simp))
+
+end SmoothFamily
+
 section Program
 variable {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
   {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {onto : Surjective (AtCompression q a ha imm)}
@@ -342,60 +479,15 @@ theorem MaterialKernelPatch.RawSignedProgram.ambientReaders_smooth
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (i : Index) : ContDiffOn ℝ ∞ (fun w => prog.ambientReaders names basis w i) prog.region := by
-  let joint (w : Z) := P.gaussianJointPacket b w.1
-  let polar (w : Z) := ((materialPencilRead b).flip (prog.u i.1 w)).flip (prog.right i.1 w i.2)
-  let read (w : Z) := prog.ambientReaders names basis w i
-  have physical (w : Z) (hw : w∈prog.region) :
-      ∃ hx : w.1∈P.rawSource,Surjective (AtCompression w.1.1 w.1.2 hx imm) ∧
-        prog.right i.1 w i.2∈rightAt (Forms (MarkAt w.1.1 w.1.2))
-          (AtCompression w.1.1 w.1.2 hx imm) (prog.u i.1 w) := by
-    obtain ⟨hx,_,_,_,_,onto',right,_⟩ := prog.physical w hw
-    exact ⟨hx,onto',right i.1 i.2⟩
-  have smoothF := P.gaussianJointPacket_smooth b spray hf hflag hsite hinner hsol
-  have base : ContMDiffOn 𝓘(ℝ,ChartSpace) IM ∞ (fun x => (μ x).1.1) P.support :=
-    contMDiff_fst.comp_contMDiffOn (contMDiff_fst.comp_contMDiffOn P.mark_smooth)
-  have normal : ContDiffOn ℝ ∞ (fun p : Parameter×ChartSpace =>
-      (Nrm (μ p.2).1.1).starProjection) P.rawSource :=
-    ((smooth_immersion_normal_projection (I := IM) f href imm).comp_contMDiffOn base).contDiffOn.comp
-      contDiffOn_snd (fun p hp => P.within_support (materialRawDecode p.1,p.2) hp)
-  intro y hy
-  apply ContDiffAt.contDiffWithinAt
-  apply smoothAt_of_basis_evaluation
-  intro value
-  let target (w : Z) : Obs := (value.1,(Nrm (μ w.1.2).1.1).starProjection value.2)
-  have near := prog.opened.mem_nhds hy
-  obtain ⟨hx,e0,_⟩ := physical y hy
-  have sj : ContDiffAt ℝ ∞ joint y :=
-    (smoothF.contDiffAt (P.raw_submersion.1.mem_nhds hx)).comp y contDiffAt_fst
-  have sl : ContDiffAt ℝ ∞ polar y := by
-    apply smoothAt_of_basis_evaluation
-    intro Q
-    exact (contDiffAt_const.clm_apply ((prog.smooth i.1).1.contDiffAt near)).clm_apply
-      (((prog.smooth i.1).2.1 i.2).contDiffAt near)
-  have st : ContDiffAt ℝ ∞ target y := contDiffAt_const.prodMk
-    (((normal.contDiffAt (P.raw_submersion.1.mem_nhds hx)).comp y contDiffAt_fst).clm_apply contDiffAt_const)
-  apply smooth_image_polar_reading joint polar target (fun w => read w value) y sj sl st
-  · filter_upwards [near] with w hw
-    obtain ⟨hp,ep,_⟩ := physical w hw
-    have dim (x : ChartSpace) : finrank ℝ (Nrm (μ x).1.1)=finrank ℝ (CriticalEmbedding.E r) :=
-      (basis x).toLinearEquiv.finrank_eq.symm
-    simp only [joint,P.gaussianJointPacket_rank b width spray w.1 hp imm ep (gonto _),
-      P.gaussianJointPacket_rank b width spray y.1 hx imm e0 (gonto _),dim,le_refl]
-  · filter_upwards [near] with w hw
-    obtain ⟨hp,ep,_⟩ := physical w hw
-    exact (P.gaussianJointPacket_image b width spray w.1 hp imm ep (gonto _) (target w)).mpr
-      ((Nrm (μ w.1.2).1.1).orthogonalProjectionOnto value.2).property
-  · filter_upwards [near] with w hw
-    intro Q eq
-    obtain ⟨hp,ep,right⟩ := physical w hw
-    let reader := P.gaussianAmbientReader w.1 hp names (basis w.1.2) (prog.u i.1 w) (prog.right i.1 w i.2)
-    calc
-      read w value=reader value := by simp only [read,MaterialKernelPatch.RawSignedProgram.ambientReaders,dif_pos hp]
-      _=reader (target w) := (P.gaussianAmbientReader_projected w.1 hp names (basis w.1.2)
-        (prog.u i.1 w) (prog.right i.1 w i.2) value).symm
-      _=reader (joint w Q) := congrArg reader eq.symm
-      _=polar w Q := P.gaussianAmbientReader_lift b width spray w.1 hp imm ep (gonto _)
-        names (basis w.1.2) (prog.u i.1 w) (prog.right i.1 w i.2) right Q
+  change ContDiffOn ℝ ∞
+    (P.gaussianAmbientFamily (fun w : Z => w.1) names (fun w => basis w.1.2)
+      (prog.u i.1) (fun w => prog.right i.1 w i.2)) prog.region
+  apply P.gaussianAmbientFamily_smoothOn b (fun w : Z => w.1) names (fun w => basis w.1.2)
+    (prog.u i.1) (fun w => prog.right i.1 w i.2) href width spray imm hf hflag hsite hinner hsol gonto
+    prog.region prog.opened contDiffOn_fst (prog.smooth i.1).1 ((prog.smooth i.1).2.1 i.2)
+  intro w hw
+  obtain ⟨hx,_,_,_,_,onto',right,_⟩ := prog.physical w hw
+  exact ⟨hx,onto',right i.1 i.2⟩
 
 /-- One compact bound controls every paid and ambient-normal coefficient
 operator and every joint derivative through the requested order. -/
@@ -489,6 +581,9 @@ end Patch
 #print axioms MaterialKernelPatch.gaussianAmbientReader_original_stress
 #print axioms MaterialKernelPatch.gaussianAmbientReader_unique_original
 #print axioms MaterialKernelPatch.gaussianAmbientReader_independent
+#print axioms MaterialKernelPatch.gaussianAmbientFamily_smoothAt
+#print axioms MaterialKernelPatch.gaussianAmbientFamily_smoothOn
+#print axioms MaterialKernelPatch.compact_ambient_family_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.ambientReaders_smooth
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_coefficient_jets
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_pullback_jets
