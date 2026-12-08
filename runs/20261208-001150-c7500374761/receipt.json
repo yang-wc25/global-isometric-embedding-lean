@@ -1,0 +1,86 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T00:13:03Z",
+  "commit_sha": "b598ebc29e29441b3fabacbee9a84c816216d080",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 66,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeGlobalThom",
+    "CriticalEmbedding.Coefficients.RewrittenBankCores",
+    "CriticalEmbedding.Coefficients.RewrittenDonorWindow",
+    "CriticalEmbedding.Coefficients.FundedRawScoreInput",
+    "CriticalEmbedding.Coefficients.FundedInertiaReservation"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.GlobalThom.small_total_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.GlobalThom.large_total_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_retained_shifted_thom",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_native_good_pair_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_good_path_spheres",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_disjoint_bank_loss",
+    "CriticalEmbedding.Coefficients.FlagStarRows.integer_donor_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_fundedIntegerRawDeletion",
+    "CriticalEmbedding.Coefficients.FundedInertia.elect_funded_homogeneous",
+    "CriticalEmbedding.Coefficients.FundedInertia.funded_integer_inertia_region"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeGlobalThom.lean": {
+      "bytes": 20611,
+      "git_blob_sha": "ce2b5386d39da78fec250fa75ad60d6a2e5f372b"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenBankCores.lean": {
+      "bytes": 10096,
+      "git_blob_sha": "0b95dc8f7226407f292ae0c0807007bcf935309e"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenDonorWindow.lean": {
+      "bytes": 13246,
+      "git_blob_sha": "a6947962734f42a6608d920a5e1c90e877c3d344"
+    },
+    "CriticalEmbedding/Coefficients/FundedRawScoreInput.lean": {
+      "bytes": 22010,
+      "git_blob_sha": "fd550a735ddea4101a22c28663a45ec1d6a1ab3a"
+    },
+    "CriticalEmbedding/Coefficients/FundedInertiaReservation.lean": {
+      "bytes": 38097,
+      "git_blob_sha": "b9573f3bd787299199c3ab80bf656f6734dc2397"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeGlobalThom CriticalEmbedding.Coefficients.RewrittenBankCores CriticalEmbedding.Coefficients.RewrittenDonorWindow CriticalEmbedding.Coefficients.FundedRawScoreInput CriticalEmbedding.Coefficients.FundedInertiaReservation",
+      "exit_code": 1,
+      "duration_sec": 42.05,
+      "output_bytes": 786929
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 77.95
+}
