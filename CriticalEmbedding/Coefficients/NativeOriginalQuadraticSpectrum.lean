@@ -251,7 +251,37 @@ def MaterialKernelPatch.RawSignedProgram.ordinaryQuadraticSpectrumAt
         let x := includeOrdinaryAngle plane pivot v
         (x∈U∩ordinary ∧ OriginalOrdinaryJetAt 96 chart ordinary U x) ∧ g)
 
-theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group
+/-- The entire ordinary interval and every oscillator divisor use the
+same covector, left injection and genuine projective chart. -/
+def MaterialKernelPatch.RawSignedProgram.ordinaryQuadraticReserveAt
+    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hx : w.1∈P.rawSource) (j : G)
+    {h e : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
+    (basis : Basis (Fin n) ℝ (TangentSpace IM (μ w.1.2).1.1)) : Prop :=
+  let u := L.u j w
+  let cot := (Cot w hx).toContinuousLinearEquiv
+  let W' := W_at w
+  let C' := C_at w hx
+  let k := k₀ w
+  let native := Native w hx
+  let τ' := native ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))
+  let ordinary := {x : pivot.read.ker | finrank ℝ (rightAt W' C' (u+(x:Cov)))=2}
+  ∃ (gauge : pivot.read u=1) (U : Set pivot.read.ker),
+    let chart := (originalAngularChart pivot u gauge).trans cot
+    let ang (x : pivot.read.ker) := chart (1,x)
+    IsOpen U ∧ 0∈U ∧ (0:pivot.read.ker)∈closure (U∩ordinary) ∧ finrank ℝ (TrueCov w)=n ∧
+      (∀ x∈U,0<sign*originalSquare (I := IM) k.1 (ang x) τ'.val) ∧
+      (∀ O : Set pivot.read.ker,IsOpen O → (O∩(U∩ordinary)).Nonempty →
+        ∀ Q : QuadraticForm ℝ (TrueCov w),Q≠0 → ∃ x∈O∩(U∩ordinary),Q (ang x)≠0) ∧
+      (∀ O O' : Set pivot.read.ker,IsOpen O → IsOpen O' →
+        (O∩(U∩ordinary)).Nonempty → (O'∩(U∩ordinary)).Nonempty →
+        ∀ B : QuadraticMap ℝ (TrueCov w) (QuadraticForm ℝ (TrueCov w)),B≠0 →
+          ∃ x∈O∩(U∩ordinary),∃ x'∈O'∩(U∩ordinary),B (ang x) (ang x')≠0) ∧
+      L.ordinaryReserveWhere w hx j names normal basis (fun v g =>
+        let x := includeOrdinaryAngle plane pivot v
+        (x∈U∩ordinary ∧ OriginalOrdinaryJetAt 96 chart ordinary U x) ∧ g)
+
+theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winning_group
     (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
     (j : G) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     {h e : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
@@ -263,7 +293,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winn
       let V := columnsOfRealImag (pair.2 0) (pair.2 1)
       9≤((phaseRowGram X V).map Complex.re).rank ∧
         ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
-    L.ordinaryQuadraticSpectrumAt w hx j names (normal w.1.2) (basis w.1.2) := by
+    L.ordinaryQuadraticReserveAt w hx j names (normal w.1.2) (basis w.1.2) := by
   classical
   let W' := W_at w
   let C' := C_at w hx
@@ -277,8 +307,8 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winn
     change into 0∈U
     simpa only [map_zero] using origin
   have small : O∈𝓝 (0:Tang) := (openU.preimage into.continuous).mem_nhds atZero
-  obtain ⟨ψ,r,l,d₂,hd₂,center,bought⟩ := L.ordinary_spectrum_inside w hw hx j hf names normal basis schur O small good
-  refine ⟨gauge,U,openU,origin,acc,dim,signs,single,mixed,ψ,r,l,d₂,hd₂,center,?_⟩
+  obtain ⟨ψ,r,l,d₂,hd₂,center,a₀,c₀,c₁,radius',gain,ind,pr,pg,low,rows,bought⟩ := L.ordinary_reserve_inside w hw hx j hf names normal basis schur O small good
+  refine ⟨gauge,U,openU,origin,acc,dim,signs,single,mixed,ψ,r,l,d₂,hd₂,center,a₀,c₀,c₁,radius',gain,ind,pr,pg,low,rows,?_⟩
   intro α hα
   apply (bought α hα).map
   intro y inside
@@ -290,6 +320,24 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winn
   have ord : x∈ordinary :=
     (right.equivMapOfInjective cot.toLinearMap cot.injective).finrank_eq.trans rank
   exact ⟨⟨⟨on,ord⟩,(hosts x ⟨on,ord⟩).2.2⟩,physical⟩
+
+theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group
+    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
+    (j : G) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    {h e : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (basis : (x : ChartSpace) → Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
+    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
+    (good : let pair := L.gaussianMatrices b P names normal basis w j
+      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
+      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
+      9≤((phaseRowGram X V).map Complex.re).rank ∧
+        ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    L.ordinaryQuadraticSpectrumAt w hx j names (normal w.1.2) (basis w.1.2) := by
+  obtain ⟨gauge,U,opened,origin,closure,dim,signs,single,mixed,branch⟩ :=
+    L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good
+  exact ⟨gauge,U,opened,origin,closure,dim,signs,single,mixed,
+    L.reserve_to_spectrum w hx j names (normal w.1.2) (basis w.1.2) _ branch⟩
 
 end Program
 end Patch
@@ -329,9 +377,30 @@ theorem OriginalGaussianUnitAt.ordinary_quadratic_spectrum (y : At)
   exact ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w,j,mem,hit,
     L.ordinary_quadratic_spectrum_of_winning_group (w.1.val,w.2) mem w.1.property j hf Names normal coords schur ⟨rank,ind⟩⟩
 
+theorem OriginalGaussianUnitAt.ordinary_quadratic_reserve (y : At)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (success : OriginalGaussianUnitAt b D raw z m ρ sf θ d ds ε δ C code ord radius B imm base sign y) :
+    ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (base,a)∈P.rawSource),
+      let s := Pick P base a
+      let cmp := OpAt P base a ha
+      ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (piv : Fin (finrank ℝ Cov)),
+        finrank ℝ plane=n/9 ∧
+        ∃ (F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b s)) cmp onto τ sign plane
+            (Submodule.span ℝ (range (P.cubicBeta s))) (originalMaterialPivot piv) (P.cubicBeta s) (P.cubicMask s) n)
+          (L : P.RawSignedProgram b base a ha imm F) (w : P.rawSource × CubicKernelCoordinates cmp.ker) (j : Fin (n/(17*96))),
+          (w.1.val,w.2)∈L.region ∧ P.movingStressMarkMap b base a ha imm w=y ∧
+          L.ordinaryQuadraticReserveAt (w.1.val,w.2) w.1.property j Names
+            (originalGaussianBasis (f := f) imm (μ w.1.val.2).1.1) (originalGaussianTangent b (μ w.1.val.2).1.1) := by
+  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w,mem,hit,j,schur,_,rank,ind,_⟩ := success
+  let normal := fun x => originalGaussianBasis (f := f) imm (μ x).1.1
+  let coords := fun x => originalGaussianTangent b (μ x).1.1
+  exact ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w,j,mem,hit,
+    L.ordinary_quadratic_reserve_of_winning_group (w.1.val,w.2) mem w.1.property j hf Names normal coords schur ⟨rank,ind⟩⟩
+
 end PhysicalMarks
 
 #print axioms MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group
 #print axioms OriginalGaussianUnitAt.ordinary_quadratic_spectrum
+#print axioms OriginalGaussianUnitAt.ordinary_quadratic_reserve
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

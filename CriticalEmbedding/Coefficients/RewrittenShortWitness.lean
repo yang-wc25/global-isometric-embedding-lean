@@ -12,7 +12,7 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows
 open Matrix Set Function Manifold Filter MeasureTheory Incidence Incidence.OldRows Incidence.OldClassification
   Incidence.FundedBaseline Incidence.MasterGroup Incidence.BaselineBlocks Incidence.FundedInventory
   Incidence.SharpBaseline Incidence.FundedGraph Incidence.PhysicalRegister Incidence.RegisteredShort
-  Incidence.JointDetector Continuation
+  Incidence.JointDetector Incidence.LargeSupport Continuation
 open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
 
 variable {I₀ V U M E H : Type*} [Fintype I₀] [Fintype V] [Fintype U] {n p q v h k f : ℕ}
@@ -47,8 +47,12 @@ theorem reduced_old_degrees (pos : 0<n) (o : Option (OldLine n)) :
   intro a
   let embed : {l : Kept o // KeptInc (oldIncidence pos) o l a} →
       {l : OldLine n // oldIncidence pos l a} := fun l => ⟨l.val.val,l.property⟩
-  exact (Nat.card_le_card_of_injective embed (fun l t h =>
-    Subtype.ext (Subtype.ext (congrArg Subtype.val h)))).trans (oldPointDegree_le pos a)
+  have injective : Function.Injective embed := by
+    intro l t h
+    have values : l.val.val=t.val.val :=
+      congrArg (fun r : {l : OldLine n // oldIncidence pos l a} => r.val) h
+    exact Subtype.ext (Subtype.ext values)
+  exact (Nat.card_le_card_of_injective embed injective).trans (oldPointDegree_le pos a)
 
 /-- The material sample to which dependent lists, color offsets and code
 election are applied. `o` and `d` specify one smooth branch, not a new
@@ -65,10 +69,29 @@ def patternPlane (pos : 0<n)
   sparseFrame (e.trans channel) w (fixedFirsts atlas coords f₀ center act (slotBase layout c physicalWeights w)
     (slotCutoff ρ θ) b names t)
 
+private theorem squareCombination_isSymm {J : Type*}
+    (F : Fin q → J → ℝ) (u : Fin q → ℝ) :
+    (combination (fun i => Funded.covectorSquare (F i)) u).IsSymm := by
+  ext i j
+  change combination (fun k => Funded.covectorSquare (F k)) u j i =
+    combination (fun k => Funded.covectorSquare (F k)) u i j
+  simp only [combination,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,
+    Funded.covectorSquare,Matrix.of_apply]
+  apply Finset.sum_congr rfl
+  intro k hk
+  ring
+
+private theorem evaluate_combination {J : Type*} [Fintype J]
+    (P : Matrix (Fin n) J ℝ) (B : Fin q → Matrix J J ℝ) (u : Fin q → ℝ) :
+    evaluate P (combination B u)=combination (actualRows P B) u := by
+  simp only [evaluate,actualRows,combination,Matrix.mul_sum,Matrix.sum_mul,
+    Matrix.mul_smul,Matrix.smul_mul]
+
 /-- Every nonzero dependence of the actual rewritten held squares
 produces a dependent list in the very same smooth chart reader.
 The public/private and moved-edge components use the enabled basic
 rank and the ordinary nonzero coefficients of that relation. -/
+set_option maxHeartbeats 800000 in
 theorem short_on_rewritten_loss (pos : 0 < n) (hn : 9 ≤ n)
     (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
     (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0) (name : Fin q ≃ FullPositions n pos I₀)
@@ -110,26 +133,23 @@ theorem short_on_rewritten_loss (pos : 0 < n) (hn : 9 ≤ n)
   let D := combination B u
   have hsraw i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i) := (hf i).add (finiteJetField_contMDiff atlas (coords t) i)
   have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hsraw (.inl j))
-  have sym : D.IsSymm := by
-    ext i j
-    simp only [D,B,combination,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
-    exact Finset.sum_congr rfl fun s _ => congrArg (fun z => u s*z) (mul_comm _ _)
+  have sym : D.IsSymm := squareCombination_isSymm _ u
   have col (i) (hi : i ∈ columnSet D) : (P₁.submatrix id f).col i = P.col i := by
     have hv := funded_columns_live layout en (keptScale c o) (name.trans (fullEquiv o)) u hi
     exact congrArg (fun φ => fun j => intrinsicScalarFirst (I := I) φ x (β j))
       (live_material_potentials pos w layout c ρ θ o en raw i hv)
   have actual := (scalar_square_relation layout c G ρ sf supply θ bank prog hG
     (fun i => hsraw _) hθ (fun _ _ => hsraw _) hpos name x β u).mp hsum
-  have h0 : evaluate P D = 0 := by
-    simpa only [D,B,evaluate,actualRows,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using actual
+  have h0 : evaluate P D = 0 :=
+    (evaluate_combination P B u).trans actual
   have hv := (evaluate_on_columns _ _ D sym col).trans h0
   have hshort : unrelatedCount (ordinarySlots name) u ≤ 3*n := by
     by_contra! h
     exact hlong u h hsum
   have hrank := tests.1 u hshort hv
   have hkernel := tests.2 u u hrank hrank
-  have hz : combination (actualRows (P₁.submatrix id f) B) u = 0 := by
-    simpa only [D,evaluate,actualRows,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using hv
+  have hz : combination (actualRows (P₁.submatrix id f) B) u = 0 :=
+    (evaluate_combination (P₁.submatrix id f) B u).symm.trans hv
   have hreader := physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hθ act center t x hx b e
   have same : realSparseMaterialColumns (e.trans channel) w read = P₁.submatrix id e := hreader
   let native := frame (fun i => w (.inr (.inr i))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) read
@@ -399,7 +419,9 @@ theorem ae_colored_rewritten_seed [CompactSpace M]
     obtain ⟨z,hxz,_⟩ := atlas.covers x
     refine ⟨j,z,hxz,short j sf prog z x hxz ?_ hx⟩
     intro a haz hk
-    exact zero_ne_one (haz.symm.trans (interior_subset (tubes.core a hk)))
+    have one : x∈{y : M | θ₀ a y=1} := interior_subset (tubes.core a hk)
+    have zero : θ₀ a x=0 := haz
+    exact zero_ne_one (zero.symm.trans one)
 
 #print axioms short_on_rewritten_loss
 #print axioms ae_colored_rewritten_seed
