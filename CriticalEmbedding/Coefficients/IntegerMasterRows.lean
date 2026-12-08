@@ -53,8 +53,11 @@ theorem restoredMasterCode_detects {pos : 0<n} {T : Fin 2 → Matrix Mark (Bank 
   intro x s hs w hw hz
   obtain ⟨a,ha⟩ := det x s hs w hw hz
   refine ⟨a,?_⟩
-  unfold restoredMasterCode
-  rw [aggregate_bank_scale]
+  let factor (b : Fin 2) : ℝ := ((z.masterScale b : ℝ)^2)⁻¹
+  change aggregate recv (pulseDiagonal pulse s) (fun i => amp i x)
+    (fun i => factor (recv i) • restoredDetector z name code i) w a ≠ 0
+  rw [aggregate_bank_scale recv (pulseDiagonal pulse s) (fun i => amp i x)
+    (restoredDetector z name code) factor w a]
   exact smul_ne_zero (inv_ne_zero (pow_ne_zero 2 (Nat.cast_ne_zero.mpr (z.masterPositive a).1.ne'))) ha
 
 theorem groupTensor_const_mul {X : Type*} [AddCommGroup X] [Module ℝ X]
@@ -70,7 +73,11 @@ theorem groupTensor_const_mul {X : Type*} [AddCommGroup X] [Module ℝ X]
 
 theorem intrinsicFirst_const_mul (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ,ℝ) ∞ f) (s : ℝ) (x : M) :
     intrinsicScalarFirst (I := I) (fun y => s*f y) x = s • intrinsicScalarFirst (I := I) f x := by
-  simpa [linearMaterialFirst,linearMaterialPotential] using
+  have potential : linearMaterialPotential (fun _ : Unit => s) (fun _ => f) = fun y => s * f y := by
+    funext y
+    simp [linearMaterialPotential,smul_eq_mul]
+  rw [←potential]
+  simpa only [linearMaterialFirst,Fintype.sum_unique] using
     linearMaterialPotential_first (I := I) (fun _ : Unit => s) (fun _ => f) (fun _ => hf) x
 
 /-- Restore every individual tensor, not only its rank. The final code
@@ -99,25 +106,30 @@ theorem restore_master_row (pos : 0<n) (axis : V ⊕ (V ⊕ U) ≃ Fin (n/20))
   let F := rewrittenList pos name raw ρ θ v
   let H (g : Fin (count n)) := groupTensor (fun j => intrinsicScalarFirst (I := I) (G (.inr (b,.inr (g,j)))) x) (τ b g) (φ b g)
   have cast (j : Fin 2) : h j ≠ 0 := Nat.cast_ne_zero.mpr (z.masterPositive j).1.ne'
-  have hp (i) : G' i = fun y => vertexScalarScale s h i * G i y := characterPhysicalFields_integer z axis _ _
+  have hp (j : PhysicalVertices n I₀) : G' j = fun y => vertexScalarScale s h j * G j y := by
+    funext y
+    let atPoint (k : Original n I₀ V U) (_ : Unit) := raw (.inl k) y
+    exact congrFun (characterPhysicalFields_integer z axis atPoint j) ()
   have hs : z.actualShift = fun j => s j.val.1*z.normalizedShift j := funext z.restored
   have F' : restoredScalarList pos axis z shift name ρ θ raw i = fun y => d*F i y := by
-    unfold restoredScalarList
-    rw [hs,show characterPhysicalFields (Iso := I₀) (z.integerRead axis) (fun j => raw (.inl j)) = _ from funext hp]
-    exact rewrittenScalar_scaled (layout shift) z.normalizedShift G ρ (fun e => raw (.inr (.inl e)))
-      θ (fun a j => raw (.inr (.inr (a,j)))) s h (name i)
+    let assemble (c : PhysicalShift n pos) (fields : PhysicalVertices n I₀ → M → ℝ) : M → ℝ :=
+      scalar (m := codeDimension (oldDegree n)) (layout shift) c fields ρ
+        (fun e y => s e.val.1 * raw (.inr (.inl e)) y) θ
+        (fun a j y => h a * raw (.inr (.inr (a,j))) y) (name i)
+    have transfer := congrArg₂ assemble hs (funext hp)
+    exact transfer.trans (rewrittenScalar_scaled (layout shift) z.normalizedShift G ρ
+      (fun e => raw (.inr (.inl e))) θ (fun a j => raw (.inr (.inr (a,j)))) s h (name i))
   have hG j : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G j) := linearMaterialPotential_smooth _ _ (fun _ => hraw _)
-  have hFi : ContMDiff I 𝓘(ℝ,ℝ) ∞ (F i) := by
-    rcases hi : name i with (a | (e | j)) | ⟨a,j⟩
-    · simpa only [F,rewrittenList,hi,scalar] using hG (.inl (.inr (.inl a)))
-    · change ContMDiff I 𝓘(ℝ,ℝ) ∞ (scalar (layout shift) z.normalizedShift G ρ _ θ _ (name i))
-      rw [hi]
-      exact ((hG _).sub ((contMDiff_const : ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun _ : M => z.normalizedShift e)).mul
-        (hG _))).add ((hρ _).mul (hraw _))
-    · simpa only [F,rewrittenList,hi,scalar] using hG (.inl (.inr (.inr (.inl j))))
-    · change ContMDiff I 𝓘(ℝ,ℝ) ∞ (scalar (layout shift) z.normalizedShift G ρ _ θ _ (name i))
-      rw [hi]
-      exact (linearMaterialPotential_smooth _ _ (fun t => hG (.inr (a,t)))).add ((hθ _).mul (hraw _))
+  have hScalar (j : FullPositions n pos I₀) : ContMDiff I 𝓘(ℝ,ℝ) ∞
+      (scalar (layout shift) z.normalizedShift G ρ (fun e => raw (.inr (.inl e)))
+        θ (fun a k => raw (.inr (.inr (a,k)))) j) := by
+    rcases j with (l | (e | t)) | ⟨a,k⟩
+    · exact hG _
+    · have hc : ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun _ : M => z.normalizedShift e) := contMDiff_const
+      exact ((hG _).sub (hc.mul (hG _))).add ((hρ _).mul (hraw _))
+    · exact hG _
+    · exact (linearMaterialPotential_smooth _ _ (fun t => hG (.inr (a,t)))).add ((hθ _).mul (hraw _))
+  have hFi : ContMDiff I 𝓘(ℝ,ℝ) ∞ (F i) := hScalar (name i)
   have block (g : Fin (count n)) : groupTensor
       (fun j => intrinsicScalarFirst (I := I) (G' (.inr (b,.inr (g,j)))) x) (τ b g) (φ b g) = (h b)^2 • H g := by
     have each (j : Fin 2) : intrinsicScalarFirst (I := I) (G' (.inr (b,.inr (g,j)))) x =
@@ -189,7 +201,7 @@ theorem compact_master_window [CompactSpace M] [PseudoMetricSpace W]
         (F w) (G w) recv (pulseDiagonal pulse s) (fun i => amp i x) δ C code (phaseValue τ) (phaseValue φ) x) := by
   let Marks := M × (↥(Icc lo hi) × (GroupPhase k × GroupPhase k))
   let pi (z : W × Marks) : W × M := (z.1,z.2.1)
-  have hpi : Continuous pi := by dsimp [pi]; fun_prop
+  have hpi : Continuous pi := by dsimp only [pi,Marks]; fun_prop
   let mat (z : W × Marks) : Matrix (AtlasDirection atlas n × AtlasDirection atlas n) (Fin q) ℝ :=
     fun ab i => atlasMasterEntry atlas b (F z.1) (G z.1) recv (pulseDiagonal pulse z.2.2.1.val)
       (fun j => amp j z.2.1) δ C code (phaseValue z.2.2.2.1) (phaseValue z.2.2.2.2) z.2.1 i ab.1 ab.2
@@ -199,17 +211,19 @@ theorem compact_master_window [CompactSpace M] [PseudoMetricSpace W]
     apply continuous_pi
     intro i
     have hD : Continuous (fun z : W × Marks => pulseDiagonal pulse z.2.2.1.val i) := by
-      by_cases hp : i = pulse <;> simp only [pulseDiagonal,hp,if_true,if_false] <;> fun_prop
+      dsimp only [Marks]
+      by_cases hp : i = pulse <;> simp only [pulseDiagonal,hp,ite_true,ite_false] <;> fun_prop
     have hA (j) (s) : Continuous (fun z : W × Marks => atlasScalarFirst atlas b (F z.1 j) z.2.1 s) :=
       ((hf j).2 s).comp hpi
     have hP (a g j s) : Continuous (fun z : W × Marks => atlasScalarFirst atlas b (G z.1 a g j) z.2.1 s) :=
       ((hg a g j).2 s).comp hpi
     have hangle (g) (j l : Fin 2) : Continuous (fun z : W × Marks => primaryHessian
         (phaseValue z.2.2.2.1 (recv i) g) (phaseValue z.2.2.2.2 (recv i) g) j l) := by
-      by_cases he : j = l <;> by_cases h0 : j = 0 <;> simp only [primaryHessian,he,h0,if_true,if_false,phaseValue] <;> fun_prop
+      dsimp only [Marks]
+      by_cases he : j = l <;> by_cases h0 : j = 0 <;> simp only [primaryHessian,he,h0,ite_true,ite_false,phaseValue] <;> fun_prop
     change Continuous (fun z : W × Marks => _ + _)
     apply Continuous.add (hD.mul ((hA i ab.1).mul (hA i ab.2)))
-    apply Continuous.mul (continuous_const.mul ((hamp i).comp (by fun_prop)))
+    apply Continuous.mul (continuous_const.mul ((hamp i).comp (continuous_snd.comp hpi)))
     apply continuous_finsetSum
     intro g _
     apply Continuous.const_mul
@@ -235,13 +249,22 @@ theorem compact_master_window [CompactSpace M] [PseudoMetricSpace W]
       exact (entry a.1 a.2).trans (by rw [h]; rfl)
   have faithful (z : W × Marks) : LinearIndependent ℝ (Γ z) ↔ q ≤ (mat z).rank := by
     have co : LinearIndependent ℝ (Γ z) ↔ LinearIndependent ℝ (mat z).col := by
-      rw [Fintype.linearIndependent_iff,Fintype.linearIndependent_iff]
       have cols (w : Fin q → ℝ) : ∑ i, w i • (mat z).col i = (mat z).mulVec w := by
         funext ab
         simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Matrix.mulVec,dotProduct,Matrix.col_apply]
         exact Finset.sum_congr rfl fun i _ => mul_comm _ _
-      simp_rw [cols,eq]
-    rw [co,linearIndependent_iff_card_eq_finrank_span,← Matrix.rank_eq_finrank_span_cols,Fintype.card_fin]
+      constructor
+      · intro independent
+        apply Fintype.linearIndependent_iff.mpr
+        intro w hw
+        exact Fintype.linearIndependent_iff.mp independent w ((eq z w).mp ((cols w).symm.trans hw))
+      · intro independent
+        apply Fintype.linearIndependent_iff.mpr
+        intro w hw
+        exact Fintype.linearIndependent_iff.mp independent w ((cols w).trans ((eq z w).mpr hw))
+    rw [co,linearIndependent_iff_card_eq_finrank_span,Fintype.card_fin]
+    change q = Module.finrank ℝ (Submodule.span ℝ (range (mat z).col)) ↔ q ≤ (mat z).rank
+    rw [← Matrix.rank_eq_finrank_span_cols]
     exact ⟨fun e => e.le,fun h => le_antisymm h (by simpa only [Fintype.card_fin] using (mat z).rank_le_card_width)⟩
   let O := {z : W × Marks | q ≤ (mat z).rank}
   obtain ⟨ε,hε,stable⟩ := compactChartParameterNeighborhood (univ : Set Marks) isCompact_univ (fun _ : Unit => O)
@@ -294,7 +317,7 @@ theorem integer_master_window [CompactSpace M] (pos : 0<n) (axis : V ⊕ (V ⊕ 
   intro z shift hz G' x s hs τ φ
   let v : W := ((z.normalized axis,z.normalizedShift),shift)
   let h a := (z.masterScale a : ℝ)
-  let old := oldBatchScale z.oldScale₁ z.oldScale₂
+  let old : OldLine n → ℝ := oldBatchScale (n := n) z.oldScale₁ z.oldScale₂
   let d (i : Fin q) := heldScalarScale old h (name i)
   let Γ := intrinsicMasterRows (I := I) (rewrittenList pos name raw ρ θ v) (pub v) recv (pulseDiagonal pulse s)
     (fun i => amp i x) δ C code (phaseValue (circlePhase τ)) (phaseValue (circlePhase φ)) x

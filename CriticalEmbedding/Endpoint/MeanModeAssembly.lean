@@ -212,8 +212,11 @@ theorem strain {P : QuarticMeanField n M} (chart : e ∈ IsManifold.maximalAtlas
   change σ⁻¹ * chartBilinCoefficient e (metricCrossTerm (I := IM) F P.field) u v z = _
   rw [cross, exactNormal, show inner ℝ (fderiv ℝ (fderiv ℝ Fc) z u v) (D.position z) = _ from swap, pair,
     ← D.recovered z q]
-  change σ⁻¹ * -(2 * (σ * ((-1/2 : ℝ) * _))) = _
-  field_simp [hσ] <;> ring
+  let reading : ℝ := metricRowCoefficient (D.metric z) (D.row z) (D.forcing z) (D.row z q)
+  change σ⁻¹ * -(2 * (σ * ((-1/2 : ℝ) * reading))) = reading
+  calc
+    _ = (σ⁻¹ * σ) * reading := by ring
+    _ = reading := by rw [inv_mul_cancel₀ hσ, one_mul]
 
 end NormalMeanChart
 

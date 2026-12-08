@@ -22,6 +22,68 @@ universe v w
 private def faceCharacter (ι : Type*) (c : ℂ) : Module.End ℂ (ι → ℂ) :=
   c • LinearMap.id
 
+section AmplifiedScalar
+
+universe uH uI uV
+
+variable {H : Type uH} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    {I : Type uI} {V : Type uV} [Fintype I] [DecidableEq I] [Fintype V] [DecidableEq V]
+
+private theorem scalarCharacter_entry (c : ℂ) (i j : I) :
+    faceCharacter I c (Pi.single j 1) i = if i = j then c else 0 := by
+  by_cases h : i = j
+  · subst j
+    simp [faceCharacter]
+  · simp [faceCharacter,Pi.single_apply,h,Ne.symm h]
+
+private theorem scalarCharacter_action (c : ℂ) (T : H →L[ℂ] H)
+    (x : HilbertCopies H I) (i : I) :
+    finiteAmplificationAction (faceCharacter I c) T x i = c • T (x i) := by
+  classical
+  let A : Matrix I I (H →L[ℂ] H) := fun a b => faceCharacter I c (Pi.single b 1) a • T
+  calc
+    _ = ∑ j, A i j (x j) := matrixAmplification_apply A x i
+    _ = A i i (x i) := by
+      apply Finset.sum_eq_single
+      · intro j _ hj
+        change faceCharacter I c (Pi.single j 1) i • T (x j) = 0
+        rw [scalarCharacter_entry,if_neg (Ne.symm hj),zero_smul]
+      · simp
+    _ = _ := by
+      change faceCharacter I c (Pi.single i 1) i • T (x i) = _
+      rw [scalarCharacter_entry,if_pos rfl]
+
+private theorem transpose_scalar_matrix (c : ℂ) (S : Matrix V V ℂ) (T : H →L[ℂ] H)
+    (x : HilbertCopies (HilbertCopies H V) I) :
+    finiteCopiesTranspose
+      (finiteAmplificationAction (faceCharacter I c) (matrixAmplification (fun v w => S v w • T)) x) =
+    finiteAmplificationAction S.mulVecLin (c • copiesOperator (ι := I) T) (finiteCopiesTranspose x) := by
+  let A : Matrix V V (H →L[ℂ] H) := fun v w => S v w • T
+  let J : HilbertCopies H I →L[ℂ] HilbertCopies H I := c • copiesOperator T
+  let B : Matrix V V (HilbertCopies H I →L[ℂ] HilbertCopies H I) :=
+    fun a b => S.mulVecLin (Pi.single b 1) a • J
+  have entry (v w : V) : S.mulVecLin (Pi.single w 1) v = S v w := by
+    simp only [Matrix.mulVecLin_apply,Matrix.mulVec_single_one,Matrix.col_apply]
+  apply (WithLp.ext_iff 2).mpr
+  funext v
+  apply (WithLp.ext_iff 2).mpr
+  funext i
+  change (finiteAmplificationAction (faceCharacter I c) (matrixAmplification A) x i) v =
+    (matrixAmplification B (finiteCopiesTranspose x) v) i
+  rw [scalarCharacter_action]
+  change c • (matrixAmplification A (x i) v) = _
+  rw [matrixAmplification_apply,Finset.smul_sum]
+  let read := PiLp.proj (𝕜 := ℂ) 2 (fun _ : I => H) i
+  change _ = read (matrixAmplification B (finiteCopiesTranspose x) v)
+  rw [matrixAmplification_apply,map_sum]
+  apply Finset.sum_congr rfl
+  intro w _
+  change c • (S v w • T (x i w)) = S.mulVecLin (Pi.single w 1) v • (c • T (x i w))
+  rw [entry]
+  exact smul_comm _ _ _
+
+end AmplifiedScalar
+
 section FaceAction
 
 variable {m : ℕ} {V : Type v} [Fintype V] [DecidableEq V]
@@ -31,15 +93,8 @@ private abbrev faceAction (c : ℂ) (S : Matrix V V ℂ) :=
 
 private theorem faceAction_apply (c : ℂ) (S : Matrix V V ℂ)
     (x : HilbertCopies (HardyVectorSpace m V) (HardyParityFace m c)) (i : HardyParityFace m c) :
-    faceAction c S x i = c • hardyMatrixSignAction m S (x i) := by
-  classical
-  let B : Matrix (HardyParityFace m c) (HardyParityFace m c)
-      (HardyVectorSpace m V →L[ℂ] HardyVectorSpace m V) :=
-    fun a b => (faceCharacter (HardyParityFace m c) c) (Pi.single b 1) a • hardyMatrixSignAction m S
-  calc
-    _ = ∑ j, (faceCharacter (HardyParityFace m c) c) (Pi.single j 1) i •
-        hardyMatrixSignAction m S (x j) := matrixAmplification_apply B x i
-    _ = _ := by simp [faceCharacter,Pi.single_apply,eq_comm]
+    faceAction c S x i = c • hardyMatrixSignAction m S (x i) :=
+  scalarCharacter_action c (hardyMatrixSignAction m S) x i
 
 private theorem faceAction_involution (c : ℂ) (hc : c*c = 1)
     (S : Matrix V V ℂ) (hS : S*S = 1)
@@ -53,32 +108,8 @@ private theorem faceAction_involution (c : ℂ) (hc : c*c = 1)
 private theorem transpose_faceAction (c : ℂ) (S : Matrix V V ℂ)
     (x : HilbertCopies (HardyVectorSpace m V) (HardyParityFace m c)) :
     finiteCopiesTranspose (faceAction c S x) =
-      finiteAmplificationAction S.mulVecLin (hardyPhysicalSectorAction m c) (finiteCopiesTranspose x) := by
-  let B : Matrix V V
-      (HardyVectorSpace m (HardyParityFace m c) →L[ℂ] HardyVectorSpace m (HardyParityFace m c)) :=
-    fun a b => S.mulVecLin (Pi.single b 1) a • hardyPhysicalSectorAction m c
-  apply (WithLp.ext_iff 2).mpr
-  funext v
-  apply (WithLp.ext_iff 2).mpr
-  funext i
-  change faceAction c S x i v =
-    (finiteAmplificationAction S.mulVecLin (hardyPhysicalSectorAction m c) (finiteCopiesTranspose x) v) i
-  calc
-    _ = ∑ w : V, S v w • (c • hardyAntipodal m (x i w)) := by
-      rw [faceAction_apply]
-      simp only [PiLp.smul_apply,hardyMatrixSignAction_apply,Finset.smul_sum]
-      exact Finset.sum_congr rfl (fun w _ => smul_comm _ _ _)
-    _ = (∑ w : V, B v w (finiteCopiesTranspose x w)) i := by
-      change _ = (PiLp.proj (𝕜:=ℂ) 2 (fun _ : HardyParityFace m c => sphereHardySpace m) i)
-        (∑ w : V, B v w (finiteCopiesTranspose x w))
-      rw [map_sum]
-      apply Finset.sum_congr rfl
-      intro w _
-      simp only [B,Matrix.mulVecLin_apply,Matrix.mulVec_single_one,Matrix.col_apply,
-        ContinuousLinearMap.smul_apply,PiLp.smul_apply,hardyPhysicalSectorAction,
-        copiesOperator_apply,finiteCopiesTranspose_apply] <;> rfl
-    _ = _ := (congrArg (fun y : HardyVectorSpace m (HardyParityFace m c) => y i)
-      (matrixAmplification_apply B (finiteCopiesTranspose x) v)).symm
+      finiteAmplificationAction S.mulVecLin (hardyPhysicalSectorAction m c) (finiteCopiesTranspose x) :=
+  transpose_scalar_matrix c S (hardyAntipodal m) x
 
 private abbrev vectorKoszul (hm : 0 < m) :
     HilbertCopies (HardyVectorSpace m V) (HardyParityFace m 1) →L[ℂ]
@@ -95,12 +126,23 @@ private theorem vectorKoszul_transpose (hm : 0 < m)
 private theorem vectorKoszul_intertwines (hm : 0 < m) (S : Matrix V V ℂ)
     (x : HilbertCopies (HardyVectorSpace m V) (HardyParityFace m 1)) :
     vectorKoszul hm (faceAction 1 S x) = faceAction (-1) S (vectorKoszul hm x) := by
-  apply (finiteCopiesTransposeEquiv :
-    HilbertCopies (HardyVectorSpace m V) (HardyParityFace m (-1)) ≃L[ℂ]
-      HilbertCopies (HardyVectorSpace m (HardyParityFace m (-1))) V).injective
-  change finiteCopiesTranspose _ = finiteCopiesTranspose _
-  rw [vectorKoszul_transpose,transpose_faceAction,transpose_faceAction,vectorKoszul_transpose]
-  exact finiteAmplificationAction_intertwines _ _ _ (hardyPhysicalPlus_intertwines hm) S.mulVecLin _
+  let K := copiesOperator (ι := V) (hardyPhysicalPlus hm)
+  let A := finiteAmplificationAction S.mulVecLin (hardyPhysicalSectorAction m 1)
+  let B := finiteAmplificationAction S.mulVecLin (hardyPhysicalSectorAction m (-1))
+  let f : HilbertCopies (HardyVectorSpace m V) (HardyParityFace m (-1)) ≃L[ℂ]
+      HilbertCopies (HardyVectorSpace m (HardyParityFace m (-1))) V := finiteCopiesTransposeEquiv
+  apply f.injective
+  change finiteCopiesTranspose (vectorKoszul hm (faceAction 1 S x)) =
+    finiteCopiesTranspose (faceAction (-1) S (vectorKoszul hm x))
+  calc
+    _ = K (finiteCopiesTranspose (faceAction 1 S x)) := vectorKoszul_transpose hm _
+    _ = K (A (finiteCopiesTranspose x)) := congrArg (fun y => K y) (transpose_faceAction 1 S x)
+    _ = B (K (finiteCopiesTranspose x)) := finiteAmplificationAction_intertwines
+      (hardyPhysicalPlus hm) (hardyPhysicalSectorAction m 1) (hardyPhysicalSectorAction m (-1))
+      (hardyPhysicalPlus_intertwines hm) S.mulVecLin (finiteCopiesTranspose x)
+    _ = B (finiteCopiesTranspose (vectorKoszul hm x)) :=
+      congrArg (fun y => B y) (vectorKoszul_transpose hm x).symm
+    _ = _ := (transpose_faceAction (-1) S (vectorKoszul hm x)).symm
 
 private theorem vectorKoszul_fredholm (hm : 0 < m) :
     (vectorKoszul (V := V) hm).IsFredholm := by

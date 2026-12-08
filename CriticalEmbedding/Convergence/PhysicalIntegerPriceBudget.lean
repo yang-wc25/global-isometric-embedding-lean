@@ -112,7 +112,7 @@ theorem integerReturn_raw_velocity_bound {μ w v Δ fast CT Cnor u c : ℝ}
     have unit : |μ| * w ≤ |μ| := by simpa using mul_le_mul_of_nonneg_left hw1 (abs_nonneg μ)
     calc
       _ ≤ fast*(|μ| * (CT*u)+Cnor*u) := mul_le_mul_of_nonneg_left
-        (add_le_add_right (mul_le_mul_of_nonneg_right unit (mul_nonneg hCT hu)) _) hfast
+        (add_le_add (mul_le_mul_of_nonneg_right unit (mul_nonneg hCT hu)) (le_refl (Cnor*u))) hfast
       _ = _ := by ring
   have inv : 1/(w*Δ) ≤ c*v^(-3/2 : ℝ) := by
     have land : v^(3/2 : ℝ) ≤ c*(w*Δ) := by
@@ -509,7 +509,7 @@ theorem integerReturn_component_fees {J : Type*} (I : Finset J) (L m k : ℕ)
       pos*(∑ l ∈ Finset.range (L+1), movement j l) ≤ K*v^(-3/2 : ℝ)*u j 0 ∧
       tensorCost*tail j ≤ E₀*h^(g*((L+1 : ℕ) : ℝ))*u j 0 := by
     obtain ⟨hvw,hw1,he,hd,det,slow⟩ := band j hj
-    have bound := integerReturn_finite_price (u j) hh hv hvw hw1 he hd hfast hCT hCnor hmod hCt hcD
+    have bound := integerReturn_finite_price (μ := μ) (u j) hh hv hvw hw1 he hd hfast hCT hCnor hmod hCt hcD
       det hcG slow small (hu j hj) (next j hj)
     have eq (l : ℕ) : movement j l = integerReturnRawVelocity μ (w j) (Δ j) fast CT Cnor (u j l) :=
       integerReturn_native_price (grade j l) (hv.trans_le hvw) hw1 hvw hd hfast hCT hCnor (hu j hj l)
