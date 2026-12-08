@@ -4181,3 +4181,197 @@ theorem exists_fixed_chart_stabilized_normal_bubble_family_with_pole_determinant
   · exact ((full neg hmk Bm).trans E.symm.toLinearEquiv).isUnit_det'.ne_zero
 
 end CriticalEmbedding.Stress
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+open Manifold GlobalEmbedding.Paper Filter
+open scoped ContDiff Topology
+
+/-- In even dimension, two modifications on the same chart disk have the same two new
+zeros and opposite complete tangent--normal determinant signs at each physical point.
+The center frame and the positive magnitudes are shared by both choices. -/
+theorem exists_fixed_chart_even_dim_opposite_bubble_pair {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀m, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i m))
+    (s : M → PreEu (2*n)) (hs : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ s)
+    (hn : ∀m, s m∈normalSpace (I := 𝓘(ℝ,PreEu n)) i m) (m₀ : M)
+    (hs₀ : s m₀≠0) (heven : Even n) :
+    let κ := extChartAt 𝓘(ℝ,PreEu n) m₀
+    let x₀ := κ m₀
+    let A := s ∘ κ.symm
+    let D := fderiv ℝ (i ∘ κ.symm)
+    let ν := fun x ↦ normalSpace (I := 𝓘(ℝ,PreEu n)) i (κ.symm x)
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    let last := WithLp.toLp 2 ((0:PreEu (2*n)),(1:ℝ))
+    ∃ (r : ℝ) (α : PreEu n) (ℓ₀ : PreEu n ≃ₗᵢ[ℝ] ν x₀)
+      (E : (PreEu n × PreStab n) ≃L[ℝ] PreStab (2*n)) (μp μm : ℝ)
+      (N S : Bool → PreEu n → PreStab (2*n)),
+      let d := r/12
+      let qp := x₀+d • α
+      let qm := x₀-d • α
+      let detAt := fun F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n) ↦
+        (E.symm.toLinearEquiv.toLinearMap.comp F.toLinearMap).det
+      0<r ∧ ‖α‖=1 ∧ Metric.closedBall x₀ r⊆κ.target ∧ (∀x∈Metric.closedBall x₀ r,A x≠0) ∧
+      qp∈Metric.ball x₀ (r/4) ∧ qm∈Metric.ball x₀ (r/4) ∧ qp≠qm ∧ κ.symm qp≠κ.symm qm ∧
+      (∀ (v : PreEu n) (w : PreStab n), E (v,w)=WithLp.toLp 2 (D x₀ v+(ℓ₀ w.fst : PreEu (2*n)),w.snd)) ∧
+      0<μp ∧ 0<μm ∧
+      (∀y,A y=0 → ∀ᶠ x in 𝓝 y, ∀b, N b x=last ∧ S b x=hor (A x)) ∧
+      ∀b : Bool, ContDiffOn ℝ ∞ (N b) κ.target ∧ ContDiffOn ℝ ∞ (S b) κ.target ∧
+        (∀x,‖N b x‖=1) ∧ (∀x∈κ.target,(N b x).fst∈ν x ∧ (S b x).fst∈ν x) ∧
+        (∀x,inner ℝ (S b x) (N b x)=0) ∧
+        (∀x,x∉Metric.closedBall x₀ r → N b x=last ∧ S b x=hor (A x)) ∧
+        (∀x,S b x=0 ↔ A x=0 ∨ x=qp ∨ x=qm) ∧
+        (∀x, x=qp ∨ x=qm → HasFDerivAt (S b) (fderiv ℝ (S b) x) x ∧
+          (∀h,‖fderiv ℝ (S b) x h‖=d⁻¹*‖h‖) ∧ Function.Injective (fderiv ℝ (S b) x) ∧
+          (fderiv ℝ (S b) x).toLinearMap.range =
+            (ν x).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N b x)ᗮ) ∧
+        ∃ Fp Fm : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n),
+          (∀(v h : PreEu n)(t:ℝ), Fp (v,WithLp.toLp 2 (h,t))=
+            hor (D qp v)+fderiv ℝ (S b) qp h+t • N b qp) ∧
+          (∀(v h : PreEu n)(t:ℝ), Fm (v,WithLp.toLp 2 (h,t))=
+            hor (D qm v)+fderiv ℝ (S b) qm h+t • N b qm) ∧
+          detAt Fp = (if b then μp else -μp) ∧ detAt Fm = (if b then μm else -μm) := by
+  classical
+  intro κ x₀ A D ν hor last
+  obtain ⟨r,α,L,Fflat,N',S',Φ,ℓ₀,E,hfields⟩ :=
+    exists_fixed_chart_stabilized_normal_bubble_family_with_pole_determinants
+      i hi hinj s hs hn m₀ hs₀
+  obtain ⟨hr,hα,hKt,hknz,_,_,hℓ₀,hΦval,_,_,hE,hρ,hgerm,hfamily⟩ := hfields
+  let H : PreEu n ≃ₗᵢ[ℝ] PreEu n := ((ℝ ∙ α)ᗮ).reflection
+  let I₀ := LinearIsometryEquiv.refl ℝ (PreEu n)
+  have hα0 : α≠0 := by
+    intro he
+    have hx : (0:ℝ)=1 := by simpa only [he,norm_zero] using hα
+    exact zero_ne_one hx
+  have hHα : H.symm α = -α := by
+    change ((ℝ ∙ α)ᗮ).reflection.symm α = -α
+    rw [Submodule.reflection_symm]
+    exact Submodule.reflection_orthogonalComplement_singleton_eq_neg α
+  have hdetH : H.toLinearEquiv.toLinearMap.det = -1 := by
+    change LinearMap.det ((ℝ ∙ α)ᗮ).reflection.toLinearMap = -1
+    rw [Submodule.det_reflection,Submodule.orthogonal_orthogonal,finrank_span_singleton hα0,pow_one]
+  have hdetI : I₀.toLinearEquiv.toLinearMap.det=1 := by
+    change LinearMap.det (LinearMap.id : PreEu n →ₗ[ℝ] PreEu n)=1
+    simp
+  let rot (b : Bool) := if b then H else I₀
+  let N := fun b ↦ N' (rot b)
+  let S := fun b ↦ S' (rot b)
+  let ρ := fun x ↦ (E.symm.toLinearEquiv.toLinearMap.comp (Φ x).toLinearMap).det
+  let δ := r/12
+  let xp := x₀+δ • α
+  let xm := x₀-δ • α
+  let μp := ρ xp*(δ⁻¹)^n
+  let μm := ρ xm*(δ⁻¹)^n
+  refine ⟨r,α,ℓ₀,E,μp,μm,N,S,?_⟩
+  intro d qp qm detAt
+  obtain ⟨_,_,_,_,_,_,_,hpb,hmb,hne,hmat,_⟩ := hfamily I₀
+  have hp : qp∈Metric.ball x₀ (r/4) := hpb
+  have hm : qm∈Metric.ball x₀ (r/4) := hmb
+  have hsub : Metric.ball x₀ (r/4) ⊆ Metric.closedBall x₀ (r/2) :=
+    (Metric.ball_subset_ball (by linarith : r/4≤r/2)).trans Metric.ball_subset_closedBall
+  have hd : 0<d := div_pos hr (by norm_num)
+  have hdPow : 0<(d⁻¹)^n := pow_pos (inv_pos.mpr hd) _
+  have hpow : (-d⁻¹)^n=(d⁻¹)^n := heven.neg_pow (d⁻¹)
+  have hanchor (v : PreEu n) (w : PreStab n) :
+      E (v,w)=WithLp.toLp 2 (D x₀ v+(ℓ₀ w.fst:PreEu (2*n)),w.snd) := by
+    calc
+      E (v,w)=Φ x₀ (v,w) := DFunLike.congr_fun hE (v,w)
+      _ = WithLp.toLp 2 (D x₀ v+L x₀ w.fst,w.snd) := hΦval x₀ v w
+      _ = _ := by rw [hℓ₀ w.fst]
+  refine ⟨hr,hα,hKt,hknz,hp,hm,hne,hmat,hanchor,mul_pos (hρ qp (hsub hp)) hdPow,
+    mul_pos (hρ qm (hsub hm)) hdPow,?_,?_⟩
+  · intro y hy
+    filter_upwards [hgerm y hy] with x hx
+    exact fun b ↦ hx (rot b)
+  · intro b
+    let pp := x₀+d • (rot b).symm α
+    let pm := x₀-d • (rot b).symm α
+    have hpp : pp=(if b then qm else qp) := by
+      cases b with
+      | false => rfl
+      | true =>
+        change x₀+d • H.symm α = x₀-d • α
+        rw [hHα,smul_neg,sub_eq_add_neg]
+    have hpm : pm=(if b then qp else qm) := by
+      cases b with
+      | false => rfl
+      | true =>
+        change x₀-d • H.symm α = x₀+d • α
+        rw [hHα,smul_neg,sub_neg_eq_add]
+    have hsides (x : PreEu n) : (x=pp ∨ x=pm) ↔ (x=qp ∨ x=qm) := by
+      rw [hpp,hpm]
+      cases b
+      · exact Iff.rfl
+      · exact or_comm
+    obtain ⟨hN,hS,hunit,hnormal,horth,_,hout,_,_,_,_,_,_,hz,hjets,
+      Fp,Fm,hcp,hcm,hdp,hdm,_,_⟩ := hfamily (rot b)
+    let Jet := fun x ↦ HasFDerivAt (S b) (fderiv ℝ (S b) x) x ∧
+      (∀h, ‖fderiv ℝ (S b) x h‖=d⁻¹*‖h‖) ∧ Function.Injective (fderiv ℝ (S b) x) ∧
+      (fderiv ℝ (S b) x).toLinearMap.range =
+        (ν x).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N b x)ᗮ
+    have jet (σ : ℝ) (hσ : σ=1 ∨ σ= -1) : Jet (x₀+d • (rot b).symm (σ • α)) :=
+      ⟨(hjets σ hσ).2.1, fun h ↦ ((hjets σ hσ).2.2.1 h).2,
+        (hjets σ hσ).2.2.2.1,(hjets σ hσ).2.2.2.2⟩
+    have jp : Jet pp := by simpa only [one_smul] using jet 1 (Or.inl rfl)
+    have jm : Jet pm := by
+      change Jet (x₀-d • (rot b).symm α)
+      simpa only [neg_one_smul,map_neg,smul_neg,← sub_eq_add_neg] using jet (-1) (Or.inr rfl)
+    refine ⟨hN,hS,hunit,hnormal,horth,hout,fun x ↦ (hz x).trans (or_congr Iff.rfl (hsides x)),?_,?_⟩
+    · intro x hx
+      rcases (hsides x).mpr hx with rfl | rfl
+      · exact jp
+      · exact jm
+    · have cp (v h : PreEu n) (t : ℝ) : Fp (v,WithLp.toLp 2 (h,t)) =
+          hor (D pp v)+fderiv ℝ (S b) pp h+t • N b pp := hcp v h t
+      have cm (v h : PreEu n) (t : ℝ) : Fm (v,WithLp.toLp 2 (h,t)) =
+          hor (D pm v)+fderiv ℝ (S b) pm h+t • N b pm := hcm v h t
+      have dp : detAt Fp=ρ pp*(-((d⁻¹)^n)*(rot b).toLinearEquiv.toLinearMap.det) := by
+        have he : detAt Fp=ρ pp*(-((-d⁻¹)^n)*(rot b).toLinearEquiv.toLinearMap.det) := hdp
+        rwa [hpow] at he
+      have dm : detAt Fm=ρ pm*(-((d⁻¹)^n)*(rot b).toLinearEquiv.toLinearMap.det) := hdm
+      have flipDet (F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n)) (x : PreEu n)
+          (hF : detAt F=ρ x*(-((d⁻¹)^n)*(rot b).toLinearEquiv.toLinearMap.det))
+          (hh : rot b=H) : detAt F=ρ x*(d⁻¹)^n := by
+        rw [hF,hh,hdetH]
+        ring
+      have idDet (F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n)) (x : PreEu n)
+          (hF : detAt F=ρ x*(-((d⁻¹)^n)*(rot b).toLinearEquiv.toLinearMap.det))
+          (hh : rot b=I₀) : detAt F= -(ρ x*(d⁻¹)^n) := by
+        rw [hF,hh,hdetI]
+        ring
+      by_cases hb : b=true
+      · have ep : pp=qm := hpp.trans (if_pos hb)
+        have em : pm=qp := hpm.trans (if_pos hb)
+        have hh : rot b=H := if_pos hb
+        refine ⟨Fm,Fp,?_,?_,?_,?_⟩
+        · intro v h t
+          simpa only [em] using cm v h t
+        · intro v h t
+          simpa only [ep] using cp v h t
+        · rw [if_pos hb]
+          change detAt Fm=ρ qp*(d⁻¹)^n
+          rw [← em]
+          exact flipDet Fm pm dm hh
+        · rw [if_pos hb]
+          change detAt Fp=ρ qm*(d⁻¹)^n
+          rw [← ep]
+          exact flipDet Fp pp dp hh
+      · have ep : pp=qp := hpp.trans (if_neg hb)
+        have em : pm=qm := hpm.trans (if_neg hb)
+        have hh : rot b=I₀ := if_neg hb
+        refine ⟨Fp,Fm,?_,?_,?_,?_⟩
+        · intro v h t
+          simpa only [ep] using cp v h t
+        · intro v h t
+          simpa only [em] using cm v h t
+        · rw [if_neg hb]
+          change detAt Fp= -(ρ qp*(d⁻¹)^n)
+          rw [← ep]
+          exact idDet Fp pp dp hh
+        · rw [if_neg hb]
+          change detAt Fm= -(ρ qm*(d⁻¹)^n)
+          rw [← em]
+          exact idDet Fm pm dm hh
+
+end CriticalEmbedding.Stress
