@@ -6915,6 +6915,47 @@ theorem contMDiff_stabilized_residual_normal_projection {n : ℕ} {M : Type*}
   rw [hfun]
   exact ((contMDiff_unitNormalProjection N hN).clm_apply (hQ w)) x
 
+private theorem exists_stabilized_residual_section_approx_eqOn {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    [SigmaCompactSpace M] [T2Space M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hunit : ∀ x, ‖N x‖ = 1)
+    (horiz : ∀ x, (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (s : M → PreStab (2*n)) (hs : Continuous s)
+    (ε : M → ℝ) (hε : Continuous ε) (hpos : ∀ x, 0 < ε x)
+    {K U : Set M} (hK : IsClosed K) (hU : U ∈ 𝓝ˢ K)
+    (hsU : ContMDiffOn 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ s U) :
+    let W := fun x ↦ (normalSpace (I := 𝓘(ℝ,PreEu n)) i x).comap
+      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+    (∀ x, s x ∈ W x) → ∃ g : M → PreStab (2*n),
+      ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ g ∧ Set.EqOn g s K ∧
+      (∀ x, g x ∈ W x) ∧ ∀ x, dist (g x) (s x) < ε x := by
+  classical
+  intro W hmem
+  let I := 𝓘(ℝ,PreEu n)
+  let P := fun x : M ↦ (W x).starProjection
+  have hP : ContMDiff I 𝓘(ℝ,PreStab (2*n) →L[ℝ] PreStab (2*n)) ∞ P :=
+    contMDiff_stabilized_residual_normal_projection i hi hinj N hN hunit horiz
+  obtain ⟨u, hu, hKval, _⟩ :=
+    Continuous.exists_contMDiff_approx_and_eqOn I (⊤ : ℕ∞) hs hε hpos hK hU hsU
+  let g := fun x : M ↦ P x (u x)
+  have hfix (x : M) : P x (s x) = s x :=
+    Submodule.starProjection_eq_self_iff.mpr (hmem x)
+  have hclose (x : M) : dist (g x) (s x) < ε x := by
+    refine lt_of_le_of_lt ?_ (hu x)
+    calc
+      dist (g x) (s x) = ‖P x (u x - s x)‖ := by
+        change dist (P x (u x)) (s x) = ‖P x (u x - s x)‖
+        rw [dist_eq_norm, map_sub, hfix x]
+      _ ≤ ‖u x - s x‖ := (W x).norm_starProjection_apply_le _
+      _ = dist (u x) (s x) := (dist_eq_norm _ _).symm
+  refine ⟨g, hP.clm_apply u.contMDiff, ?_, fun x ↦ (W x).starProjection_apply_mem _, hclose⟩
+  intro x hx
+  change P x (u x) = s x
+  rw [hKval hx, hfix x]
+
 /-- Smooth a continuous nonvanishing residual normal section while preserving its
 values on a closed set where it is already smooth on a neighborhood. -/
 theorem exists_smooth_nonvanishing_stabilized_residual_section_eqOn {n : ℕ} {M : Type*}
@@ -6935,32 +6976,78 @@ theorem exists_smooth_nonvanishing_stabilized_residual_section_eqOn {n : ℕ} {M
       (∀ x, g x ∈ W x) ∧ (∀ x, g x ≠ 0) ∧ ∀ x, dist (g x) (s x) < ‖s x‖ / 2 := by
   classical
   intro W hmem
-  let I := 𝓘(ℝ,PreEu n)
-  let P := fun x : M ↦ (W x).starProjection
-  have hP : ContMDiff I 𝓘(ℝ,PreStab (2*n) →L[ℝ] PreStab (2*n)) ∞ P :=
-    contMDiff_stabilized_residual_normal_projection i hi hinj N hN hunit horiz
-  obtain ⟨u, hu, hKval, _⟩ :=
-    Continuous.exists_contMDiff_approx_and_eqOn I (⊤ : ℕ∞) hs (hs.norm.div_const (2 : ℝ))
-      (fun x ↦ half_pos (norm_pos_iff.mpr (hs0 x))) hK hU hsU
-  let g := fun x : M ↦ P x (u x)
-  have hfix (x : M) : P x (s x) = s x :=
-    Submodule.starProjection_eq_self_iff.mpr (hmem x)
-  have hclose (x : M) : dist (g x) (s x) < ‖s x‖ / 2 := by
-    refine lt_of_le_of_lt ?_ (hu x)
-    calc
-      dist (g x) (s x) = ‖P x (u x - s x)‖ := by
-        change dist (P x (u x)) (s x) = ‖P x (u x - s x)‖
-        rw [dist_eq_norm, map_sub, hfix x]
-      _ ≤ ‖u x - s x‖ := (W x).norm_starProjection_apply_le _
-      _ = dist (u x) (s x) := (dist_eq_norm _ _).symm
-  refine ⟨g, hP.clm_apply u.contMDiff, ?_, fun x ↦ (W x).starProjection_apply_mem _, ?_, hclose⟩
+  obtain ⟨g,hg,hEq,hW,hclose⟩ :=
+    exists_stabilized_residual_section_approx_eqOn i hi hinj N hN hunit horiz s hs
+      (fun x ↦ ‖s x‖ / 2) (hs.norm.div_const (2 : ℝ))
+      (fun x ↦ half_pos (norm_pos_iff.mpr (hs0 x))) hK hU hsU hmem
+  refine ⟨g,hg,hEq,hW,?_,hclose⟩
+  intro x hzero
+  have h := hclose x
+  rw [hzero, dist_zero_left] at h
+  linarith [norm_nonneg (s x)]
+
+/-- Smooth a residual normal section while preserving its zeros and their germs
+inside a closed set on whose neighborhood the section is already smooth. -/
+theorem exists_smooth_stabilized_residual_section_preserving_zero_germs {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    [SigmaCompactSpace M] [T2Space M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hunit : ∀ x, ‖N x‖ = 1)
+    (horiz : ∀ x, (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (s : M → PreStab (2*n)) (hs : Continuous s)
+    {K U : Set M} (hK : IsClosed K) (hU : U ∈ 𝓝ˢ K)
+    (hprotect : {x | s x = 0} ⊆ interior K)
+    (hsU : ContMDiffOn 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ s U) :
+    let W := fun x ↦ (normalSpace (I := 𝓘(ℝ,PreEu n)) i x).comap
+      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+    (∀ x, s x ∈ W x) → ∃ g : M → PreStab (2*n),
+      ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ g ∧ Set.EqOn g s K ∧
+      (∀ x, g x ∈ W x) ∧ (∀ x, g x = 0 ↔ s x = 0) ∧
+      (∀ x, s x = 0 → g =ᶠ[𝓝 x] s) ∧
+      ∀ x, x ∉ K → dist (g x) (s x) < ‖s x‖ / 2 := by
+  classical
+  intro W hmem
+  have hZ : IsClosed {x | s x = 0} := isClosed_eq hs continuous_const
+  have hdis : Disjoint (interior K)ᶜ {x | s x = 0} := by
+    rw [Set.disjoint_left]
+    intro x hx hz
+    exact hx (hprotect hz)
+  obtain ⟨χ,hχ0,hχ1,hχ⟩ :=
+    exists_contMDiffMap_zero_one_of_isClosed 𝓘(ℝ,PreEu n) (n := 0)
+      isOpen_interior.isClosed_compl hZ hdis
+  let ε := fun x : M ↦ (‖s x‖ + χ x) / 2
+  have hε : Continuous ε := (hs.norm.add χ.contMDiff.continuous).div_const (2 : ℝ)
+  have hpos (x : M) : 0 < ε x := by
+    change 0 < (‖s x‖ + χ x) / 2
+    apply half_pos
+    by_cases hx : s x = 0
+    · have hχx : χ x = 1 := hχ1 hx
+      rw [hx,norm_zero,hχx,zero_add]
+      exact zero_lt_one
+    · exact add_pos_of_pos_of_nonneg (norm_pos_iff.mpr hx) (hχ x).1
+  obtain ⟨g,hg,hEq,hW,hclose⟩ :=
+    exists_stabilized_residual_section_approx_eqOn i hi hinj N hN hunit horiz s hs
+      ε hε hpos hK hU hsU hmem
+  have hout (x : M) (hx : x ∉ K) : dist (g x) (s x) < ‖s x‖ / 2 := by
+    have hnot : x ∈ (interior K)ᶜ := fun h ↦ hx (interior_subset h)
+    have hχx : χ x = 0 := hχ0 hnot
+    simpa only [ε,hχx,add_zero] using hclose x
+  refine ⟨g,hg,hEq,hW,?_,?_,hout⟩
+  · intro x
+    by_cases hxK : x ∈ K
+    · rw [hEq hxK]
+    · have hsx : s x ≠ 0 := fun hx ↦ hxK (interior_subset (hprotect hx))
+      have hgx : g x ≠ 0 := by
+        intro hgz
+        have h := hout x hxK
+        rw [hgz,dist_zero_left] at h
+        linarith [norm_nonneg (s x)]
+      exact ⟨fun h ↦ (hgx h).elim,fun h ↦ (hsx h).elim⟩
   · intro x hx
-    change P x (u x) = s x
-    rw [hKval hx, hfix x]
-  · intro x hzero
-    have h := hclose x
-    rw [hzero, dist_zero_left] at h
-    linarith [norm_nonneg (s x)]
+    filter_upwards [isOpen_interior.mem_nhds (hprotect hx)] with y hy
+    exact hEq (interior_subset hy)
 
 end CriticalEmbedding.Stress
 end
