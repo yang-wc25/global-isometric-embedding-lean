@@ -20986,7 +20986,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_moment_density
     change 0<r*h^(σangle stage) ∧ r*h^(σangle stage)≤r
     exact ⟨mul_pos radiusPos (Real.rpow_pos_of_pos hp _),mul_le_of_le_one_right radiusPos.le
       (Real.rpow_le_one hp.le (capH.trans amplitudeOne.le) (nonnegative stage))⟩
-  have selected:=run.at_angular_radius (angularAt:=angularAt) allowed
+  have selected:=
+    OriginalTerminalTemplates.Anchors.WeakMaterialQuote.FixedMomentQuarticStagesWithOrders.at_angular_radius
+      (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
+      (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
+      (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+      (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+      quote smoothFout request guard hg starts L α₀ (fun _=>32) run angularAt allowed
   exact quote.all_reached_densities_at_angular_radius (grades:=grades) (interpolation:=interpolation)
     (angularAt:=angularAt) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
