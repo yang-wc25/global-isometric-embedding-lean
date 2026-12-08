@@ -4967,7 +4967,7 @@ theorem exists_global_finite_even_dim_opposite_bubble_pairs_in {n : ℕ} {M «ι
       fun m ↦ (facts m).2.2.2,?_⟩
     intro j
     obtain ⟨_,_,_,_,_,_,_,hjet,Fp,Fm,hFp,hFm,hpdet,hmdet⟩ := loc j (b j)
-    have near (x : PreEu n) (hx : x = qp j ∨ x = qm j) :
+    have «near» (x : PreEu n) (hx : x = qp j ∨ x = qm j) :
         (S b ∘ (κ j).symm =ᶠ[𝓝 x] Sg j (b j) ∘ (κ j).symm) ∧
         N b ((κ j).symm x) = Ng j (b j) ((κ j).symm x) := by
       have hm : x ∈ (κ j).target ∧ (κ j).symm x ∈ K j := by
@@ -4984,15 +4984,15 @@ theorem exists_global_finite_even_dim_opposite_bubble_pairs_in {n : ℕ} {M «ι
       exact (inB j ((κ j).symm y) hy b).2
     have df (x : PreEu n) (hx : x = qp j ∨ x = qm j) :
         fderiv ℝ (S b ∘ (κ j).symm) x = fderiv ℝ (Sg j (b j) ∘ (κ j).symm) x :=
-      (near x hx).1.fderiv_eq
+      («near» x hx).1.fderiv_eq
     constructor
     · intro x hx
-      obtain ⟨hg,hnval⟩ := near x hx
+      obtain ⟨hg,hnval⟩ := «near» x hx
       obtain ⟨hd,hnorm,hin,hrange⟩ := hjet x hx
       rw [df x hx,hnval]
       exact ⟨hd.congr_of_eventuallyEq hg,hnorm,hin,hrange⟩
-    · obtain ⟨_,enp⟩ := near (qp j) (Or.inl rfl)
-      obtain ⟨_,enm⟩ := near (qm j) (Or.inr rfl)
+    · obtain ⟨_,enp⟩ := «near» (qp j) (Or.inl rfl)
+      obtain ⟨_,enm⟩ := «near» (qm j) (Or.inr rfl)
       refine ⟨Fp,Fm,?_,?_,hpdet,hmdet⟩
       · intro v h t
         rw [df (qp j) (Or.inl rfl),enp]
@@ -7164,7 +7164,7 @@ theorem exists_local_stabilized_residual_normal_isometry_coordinates {n : ℕ} {
   intro v
   rw [ContinuousLinearMap.adjoint_inner_right, heJ v]
   change inner ℝ (e v) w = inner ℝ v (e.symm w)
-  simpa only [e.apply_symm_apply] using e.inner_map_map v (e.symm w)
+  exact LinearIsometryEquiv.inner_map_eq_flip (𝕜 := ℝ) (E := X) (E' := ↥(W x)) e v w
 
 end CriticalEmbedding.Stress
 end
@@ -7457,8 +7457,9 @@ theorem exists_component_preserving_equiv_of_balanced_zero_indices
           (if inFiber (-1) x then (1 : ℤ) else 0) = weight x.1 := by
       have hcc : ConnectedComponents.mk x.1 = ConnectedComponents.mk b ↔
           x.1 ∈ connectedComponent b := ConnectedComponents.coe_eq_coe'
+      simp only [inFiber,weight,hcc]
       by_cases hx : x.1 ∈ connectedComponent b <;>
-        rcases hsgn x.1 x.2 with hi | hi <;> simp [inFiber,weight,hcc,hx,hi] <;> norm_num
+        rcases hsgn x.1 x.2 with hi | hi <;> simp [hx,hi] <;> norm_num
     have equalCount :
         (Fintype.card {y : Points 1 // label 1 y = ConnectedComponents.mk b} : ℤ) -
           (Fintype.card {y : Points (-1) // label (-1) y = ConnectedComponents.mk b} : ℤ) = 0 := by
@@ -7776,7 +7777,8 @@ theorem exists_continuous_stabilized_residual_frame (n : ℕ) {P : Type*}
     have hleft : ContinuousOn (fun x ↦ H₀ (di x w.1)) U :=
       H₀.continuous.comp_continuousOn ((continuousOn_clm_apply.mp hdi) w.1)
     have hmid := (continuousOn_clm_apply.mp hJ) w.2.fst
-    have haxis : ContinuousOn (fun x ↦ w.2.snd • N x) U := continuousOn_const.smul hN
+    have haxis : ContinuousOn (fun x ↦ w.2.snd • N x) U :=
+      (hN.const_smul (w.2.snd : ℝ)).congr (fun _ _ ↦ rfl)
     exact ((hleft.add hmid).add haxis).congr (fun x _ ↦ hcols x w.1 w.2.fst w.2.snd)
   · intro x hx
     obtain ⟨F,hF⟩ := exists_stabilized_normal_derivative_column_frame
@@ -8197,10 +8199,13 @@ theorem exists_local_transverse_zero_linearization_homotopy
       HasFDerivAt (fun x ↦ H (t,x)) B.toContinuousLinearMap z := by
     refine ⟨by simp [H,hzero],?_⟩
     have hdlin : HasFDerivAt (fun x : X ↦ B (x-z)) B.toContinuousLinearMap z := by
-      simpa only [map_sub] using
+      simpa only [map_sub,ContinuousLinearEquiv.coe_coe] using
         (B.toContinuousLinearMap.hasFDerivAt (x := z)).sub_const (B z)
     have hd : HasFDerivAt (fun x : X ↦ q x + t • (B (x-z) - q x)) B.toContinuousLinearMap z := by
-      simpa only [sub_self,smul_zero,add_zero] using hB.add ((hdlin.sub hB).const_smul t)
+      have hh := hB.add ((hdlin.sub hB).const_smul t)
+      change HasFDerivAt (fun x : X ↦ q x + t • (B (x-z) - q x))
+        (B.toContinuousLinearMap + t • (B.toContinuousLinearMap - B.toContinuousLinearMap)) z at hh
+      simpa only [sub_self,smul_zero,add_zero] using hh
     apply hd.congr_of_eventuallyEq
     filter_upwards [χ.eventuallyEq_one] with x hx
     change χ x = 1 at hx
@@ -8317,6 +8322,10 @@ theorem exists_stabilized_residual_section_linearization_homotopy {n : ℕ} {M :
       (V := Set.univ) Filter.univ_mem
   let H := fun a : ℝ × X ↦ (q ∘ κ.symm) a.2 +
     (a.1 * χ a.2) • (B (a.2-z) - (q ∘ κ.symm) a.2)
+  change ∀ x ∈ Metric.closedBall z (r/2), H (1,x) = B (x-z) at hend
+  change ∀ (t : ℝ) (x : X), x ∉ Metric.closedBall z r → H (t,x) = (q ∘ κ.symm) x at hout
+  change ∀ t : ℝ, H (t,z) = 0 ∧
+    HasFDerivAt (fun x ↦ H (t,x)) B.toContinuousLinearMap z at hcenter
   let K := κ.symm '' Metric.closedBall z r
   have hbO : Metric.closedBall z r ⊆ O := fun x hx ↦ (hb hx).1
   have hbt : Metric.closedBall z r ⊆ κ.target := fun x hx ↦ (hbO hx).1
@@ -8395,8 +8404,11 @@ theorem exists_stabilized_residual_section_linearization_homotopy {n : ℕ} {M :
   let deriv := (J (κ.symm z)).comp B.toContinuousLinearMap
   have hjet (t : ℝ) : HasFDerivAt (fun x ↦ F (t,κ.symm x)) deriv z := by
     have hmod : HasFDerivAt (fun x ↦ J (κ.symm x) (H (t,x))) deriv z := by
-      simpa only [Function.comp_apply,(hcenter t).1,map_zero,add_zero] using
-        hJd.hasFDerivAt.clm_apply (hcenter t).2
+      have hh := hJd.hasFDerivAt.clm_apply (hcenter t).2
+      change HasFDerivAt (fun x : X ↦ J (κ.symm x) (H (t,x)))
+        (deriv + (fderiv ℝ (J ∘ κ.symm) z).flip (H (t,z))) z at hh
+      rw [(hcenter t).1,map_zero,add_zero] at hh
+      exact hh
     apply hmod.congr_of_eventuallyEq
     filter_upwards [hO.mem_nhds hzO] with x hx
     change F (t,κ.symm x) = J (κ.symm x) (H (t,x))
@@ -8407,6 +8419,7 @@ theorem exists_stabilized_residual_section_linearization_homotopy {n : ℕ} {M :
     exact hsjet.fderiv
   refine ⟨r,T,hr,hbt,hKc,fun m hm ↦ (hKL hm).2,hT,hsm,hends,?_,haway,hzeroall,?_,?_,?_⟩
   · intro t m
+    change F (t,m) ∈ W m
     by_cases hm : m ∈ L
     · rw [hFon t m hm]
       exact ((hc m hm.2.1).1 _).1
@@ -8475,6 +8488,8 @@ theorem exists_small_sphere_normalized_map_homotopic_linearization
   obtain ⟨r,χ,hr,_,_,hball,hH,hstart,hend,_,_,hiso,_⟩ :=
     exists_local_transverse_zero_linearization_homotopy q hO z hz hq hzero B hB hV
   let H := fun a : ℝ × X ↦ q a.2 + (a.1 * χ a.2) • (B (a.2-z) - q a.2)
+  change ∀ x : X, H (0,x) = q x at hstart
+  change ∀ x ∈ Metric.closedBall z (r/2), H (1,x) = B (x-z) at hend
   have hsmall : Metric.closedBall z (r/2) ⊆ Metric.closedBall z r :=
     Metric.closedBall_subset_closedBall (half_le_self hr.le)
   refine ⟨r/2,g,half_pos hr,hsmall.trans hball,fun _ ↦ rfl,?_⟩
