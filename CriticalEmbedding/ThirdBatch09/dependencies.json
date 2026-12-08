@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Original7509277062 at fixed7bf6b2da ended in service error7509819295 (07:39:50 UTC): Colab exec exit1,SSLError/Max retries; no Lean receipt/raw or actual43-query output. The720s field is a command argument,not an observed timeout. No own request is pending or retried. Last actual Lean result remains7508189717→FAIL7508816366:lake91.88s/exit1,total124s,0/43 executed queries. Earlier22 accepted frozen;exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Renewed single own request7513865646 at fixed707afe199dbc1cda49e74f5723f4dd21e5396f36 is PENDING, same43 names/order and unchanged source, full body read back. Earlier own7509277062->SERVICE ERROR7509819295 remains historical; last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/exit1,total124s,0/43 executed post-build queries. Existing service resumed actual Lean:external7513311774->FAIL7513442474,fullb29542a7 receipt/raw,one lake277.51s/exit1,total310.32s,0/4 requested query runs. Earlier22 accepted frozen;ExactTheorem1/unconditional target/full build OPEN.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -7728,7 +7728,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Own7509277062 ended in service ERROR7509819295; no own pending request/retry. Last actual own result7508189717 -> FAIL7508816366:lake91.88s/exit1,total124s,0/43 executed queries. External D7511644294 -> TimeoutExpired7511936515 (09:10:52Z), no immutable receipt/full log/normal lake exit/query. External D7512109861 fixedf9b95f42 requests2 targets/6names and remains pending at last root read; not service recovery or MTJ acceptance. Earlier22 accepted frozen; ExactTheorem1/unconditional target/full build OPEN.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Renewed single own request7513865646 at fixed707afe199dbc1cda49e74f5723f4dd21e5396f36 is PENDING, same43 names/order and unchanged source, full body read back. Earlier own7509277062->SERVICE ERROR7509819295 remains historical; last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/exit1,total124s,0/43 executed post-build queries. Existing service resumed actual Lean:external7513311774->FAIL7513442474,fullb29542a7 receipt/raw,one lake277.51s/exit1,total310.32s,0/4 requested query runs. Earlier22 accepted frozen;ExactTheorem1/unconditional target/full build OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -7762,7 +7762,7 @@
           }
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
-        "next_work": "Continue within the original MTJ node and three agents: reuse the actual a732 global sharedTargets and alpha/dalpha family; complete the fixed-radius k-center cutoff error, actual mixed receiver rows and the original uniform pre-h constants/caps. No new Lean file,44th export,carrier,foreign write or alternative ledger. Resume unchanged43-name native gate only on actual existing-service recovery evidence.",
+        "next_work": "Consume the one pending own43-name native gate and fix concrete current-core failures through the existing path owner. Reuse9757 implemented fixed-run full observer integral and same-history contributions; do not duplicate B05's recurrence. Within original MTJ node continue actual first-choice full Gaussian raw and canonical cutoff identities, common early damping/parameter prices, true weighted row/derivative/frame/reader/density budgets, same observation set and first-h gates. No new file/export/team/runtime,foreign write or replacement history.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
         "latest_existing_repair": "The two bottom P02 modules retain the independently verified PASS7503845376. D100 preserves the five repaired modules' public declarations; D99's Quartic source makes six intended real-to-complex derivative casts explicit, so its mathematical interface is unchanged but its header text is not asserted byte-identical.",
         "p02_bottom_pair_verified": {
@@ -11273,7 +11273,219 @@
             "unconditional original Theorem1"
           ],
           "publication_preflight_main": "2815afc74f502ec08fbf360685d04d5ce35bfca8",
-          "latest_seen_external_integration": "73ddc40349f5539b1254bf1364203d37c52f1821 (coordinator report; this checkpoint's exact mathematical source review is the fixed a732 tree)"
+          "latest_seen_external_integration": "73ddc40349f5539b1254bf1364203d37c52f1821 (coordinator report; this checkpoint's exact mathematical source review is the fixed a732 tree)",
+          "latest_source_status_update": {
+            "source_commit": "9757fd53889f12f666513ea2805f303b037a1d26",
+            "note": "Fixed-radius mixed tail,power plan/full table identity,finite-CML outer integral and fixed-run same-global-history remainder now implemented source assets. Original a732 candidates and 73dd observations retained as historical; current early-family provenance and uniform-price obligations are separate.",
+            "native_verified": false
+          }
+        },
+        "mtj43_after_service_recovery": {
+          "request_comment": 7513865646,
+          "request_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7513865646",
+          "created_at": "2026-12-08T10:22:22Z",
+          "ref": "707afe199dbc1cda49e74f5723f4dd21e5396f36",
+          "target": "CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "names": [
+            "CriticalEmbedding.Endpoint.NormalMeanChart.readGlobalMeanTensor_eq_fixedStressRead",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_forcingJet_of_chartTensor",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_originalTransferDemand",
+            "CriticalEmbedding.Endpoint.MaterialPrimaryTable.difference_zero_budget_of_chartTensor",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zero_difference_price_of_chartTensor",
+            "CriticalEmbedding.Endpoint.materialNormalSourcePrices_of_chartTensor",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanOffset",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanResponse",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference_zero_eq_affine",
+            "CriticalEmbedding.Endpoint.MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests",
+            "CriticalEmbedding.Endpoint.physicalMixedSite_demand_forcingJet_on_normalGrid",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.nativeColumn_contDiffOn_of_unitIntensity",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity",
+            "CriticalEmbedding.Endpoint.PhysicalMeanMenu.intensity_eq_in_coordinates",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.originalAngularProduct_columns",
+            "CriticalEmbedding.Endpoint.PhysicalMeanMenu.signed_iff_kernel_column",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.groundEnergy_pos_of_native_gram",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.primaryColumn_pos_of_native_gram",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_sliced_markedCellAngularField",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_growing_primary_of_sliced_marked_cell",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data",
+            "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_norm_bound",
+            "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_forcingJet_bound",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_grid_zeroMean_sources",
+            "CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound",
+            "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn",
+            "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_observer_active_reading",
+            "CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed",
+            "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets",
+            "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_active_grid",
+            "CriticalEmbedding.Endpoint.exists_early_grid_material_support_assignment",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sources",
+            "CriticalEmbedding.Endpoint.exists_physical_cover_grid_material_support_assignment",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_covered_placed_physical_grid_zeroMean_sources",
+            "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude"
+          ],
+          "ordered_names_unchanged": true,
+          "canonical_source_unchanged": true,
+          "request_body_readback_exact": true,
+          "status": "PENDING",
+          "own_pending_count": 1,
+          "recovery_evidence": {
+            "request": 7513311774,
+            "response": 7513442474,
+            "ref": "951d801f30c666b15a5406a13bcf9acdcc537a0d",
+            "receipt_ref": "b29542a7156e7f984408b3ab8ae646361d831cae",
+            "run": "runs/20261208-095959-c7513311774",
+            "full_raw_chars": 516237,
+            "full_raw_split_lines": 7417,
+            "lake_seconds": 277.51,
+            "lake_exit": 1,
+            "total_seconds": 310.32,
+            "executed_requested_queries": 0,
+            "status": "ACTUAL LEAN FAIL,not a native PASS"
+          },
+          "prior_external_terminal": {
+            "request": 7512109861,
+            "response": 7513114646,
+            "status": "worker3 remote_pool_runner TimeoutExpired;no normal lake exit/full raw/query"
+          },
+          "duplicate_request_issued": false,
+          "acceptance_changed": false
+        },
+        "early_zero_tail_and_original_raw": {
+          "status": "SOURCE_REVIEWED_UNCOMPILED;fixed9757 inventory and original-node candidate sources",
+          "source_commit": "9757fd53889f12f666513ea2805f303b037a1d26",
+          "source_parent": "980135e090bf60e8a50dfc281aab4674e1fd7f47",
+          "source_tree": "0d564f67e03fcb0477a3b314f9c98daeab01fe0c",
+          "source_is_main_at_inspection": false,
+          "previous_source_commit": "73ddc40349f5539b1254bf1364203d37c52f1821",
+          "publication_preflight_main": "2ae14b6b3766f0f95c5fbaf5c3c78bbf11489517",
+          "root_complete_source_reads": [
+            {
+              "file": "CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean",
+              "characters": 687097,
+              "split_lines": 10712
+            },
+            {
+              "file": "CriticalEmbedding/Coefficients/NativePurchasedShapeHistory.lean",
+              "characters": 441949,
+              "split_lines": 7398
+            },
+            {
+              "file": "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean",
+              "characters": 471800,
+              "split_lines": 8223
+            }
+          ],
+          "actual_implemented_assets": {
+            "observer": "Election6848 finite regularity,6888/6986 actual integrated full-CML residual,6978 rows.integral_jet;both original L1 certificates and min caps;highestJ usesJ envelope",
+            "actual_history": "Election7340/7421 originalband fullalpha and positional corrections;7805 sharedTargets_plan_remainder sameglobalhistory,ownerbasis/allfinite rows,fixedrun B*h^(x*(q+5)/2)",
+            "solver_raw": "Purchased3778/3803 integrated columns/reader/mask/guard;Measured9638/9806/9835 actualTemplateWindow price;does not identify unintegrated Gaussian Hessian",
+            "host": "Purchased4956 independent same derivative-row price replaces R/v by R1;4977 conservative row(m+1)/frame(m) retains R/v;5057 consumes actual fullcolumns",
+            "ownership": "OuterY producer and B05 recurrence already owned;do not duplicate"
+          },
+          "late_order": {
+            "input": "Same actual joint windowDifference,allj<=m,early B0*h^(-ell)*exp(-lambda*normY^2),h>0,rho>0,B0>=0,lambda>0",
+            "output": "rho^N*(B0*h^(-ell))*(N.factorial*exp(1+1/(2*lambda)))*exp(-(lambda/2)*normY^2)",
+            "mixed_order_unchanged": true,
+            "full_joint_zero_germ": true,
+            "no_K_interior_assumption": true,
+            "boundary_cases": [
+              "N=0",
+              "B0=0",
+              "Y=0",
+              "rho*normY=1",
+              "n=0"
+            ],
+            "source": "section EarlyZeroTail\nvariable {P J : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [Fintype J] {n a : ℕ}\nlocal notation \"X\" => CriticalEmbedding.E n\n\nprivate theorem windowDifference_N0_to_late_tail\n    (G : P → PolynomialMark J n a) (χ : X → ℝ)\n    (flat : ∀ y, ‖y‖ < 1 → χ y = 1)\n    (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)\n    (u v : X) (m : ℕ) {h ρ ℓ B₀ λ : ℝ}\n    (hh : 0 < h) (hρ : 0 < ρ) (hB : 0 ≤ B₀) (hλ : 0 < λ)\n    (p : P) (Y : X)\n    (base : ∀ j ≤ m,\n      ‖iteratedFDeriv ℝ j\n        (fun t : (ℝ × P) × X ↦\n          (G t.1.2).windowDifference χ coordinate grade multi u v t.1.1 t.2)\n        ((ρ,p),Y)‖ ≤ B₀ * h^(-ℓ) * Real.exp (-λ*‖Y‖^2))\n    (N j : ℕ) (hj : j ≤ m) :\n    ‖iteratedFDeriv ℝ j\n      (fun t : (ℝ × P) × X ↦\n        (G t.1.2).windowDifference χ coordinate grade multi u v t.1.1 t.2)\n      ((ρ,p),Y)‖ ≤\n      ρ^N * (B₀ * h^(-ℓ)) *\n        ((N.factorial : ℝ) * Real.exp (1+1/(2*λ))) *\n        Real.exp (-(λ/2)*‖Y‖^2) := by\n  let jetE := fun t : (ℝ × P) × X ↦\n    (G t.1.2).windowDifference χ coordinate grade multi u v t.1.1 t.2\n  have onPlateau (t : (ℝ × P) × X)\n      (inside : ‖t.1.1 • t.2‖ < 1) : jetE t = 0 := by\n    let a := fun s : Bool ↦ (G t.1.2).chirped coordinate grade multi s\n    let g := relativeFactor (fun z : X ↦ (G t.1.2).damping z z)\n    let raw := fun (s : Bool) (z : X) ↦ g z • a s z\n    let cut := fun (s : Bool) (z : X) ↦ g z • (χ (t.1.1 • z) • a s z)\n    have ball : ∀ᶠ z : X in 𝓝 t.2, ‖t.1.1 • z‖ < 1 :=\n      (show Continuous (fun z : X ↦ ‖t.1.1 • z‖) by fun_prop)\n        .continuousAt.eventually_lt continuousAt_const inside\n    have eq (s : Bool) : cut s =ᶠ[𝓝 t.2] raw s :=\n      ball.mono (fun z hz ↦ by simp only [cut,raw,flat _ hz,one_smul])\n    change (G t.1.2).weight *\n      (kernel (G t.1.2).frequency (cut false) (cut true)\n        (G t.1.2).width t.2 u v -\n       kernel (G t.1.2).frequency (raw false) (raw true)\n        (G t.1.2).width t.2 u v) = 0\n    simp only [kernel,realRow,imagRow,envelopeRow,\n      (eq false).fderiv_eq (𝕜:=ℝ),(eq true).fderiv_eq (𝕜:=ℝ),\n      (eq false).self_of_nhds,(eq true).self_of_nhds,sub_self,mul_zero]\n  have flatGerm (t : (ℝ × P) × X)\n      (inside : ‖t.1.1 • t.2‖ < 1) :\n      jetE =ᶠ[𝓝 t] fun _ ↦ (0:ℝ) := by\n    have near : ∀ᶠ q : (ℝ × P) × X in 𝓝 t, ‖q.1.1 • q.2‖ < 1 :=\n      (show Continuous (fun q : (ℝ × P) × X ↦ ‖q.1.1 • q.2‖) by fun_prop)\n        .continuousAt.eventually_lt continuousAt_const inside\n    exact near.mono (fun q hq ↦ onPlateau q hq)\n  let R : ℝ := ‖Y‖\n  let b : ℝ := B₀ * h^(-ℓ)\n  have hR : 0 ≤ R := norm_nonneg _\n  have hb : 0 ≤ b := mul_nonneg hB (Real.rpow_nonneg hh.le _)\n  have powρ : 0 ≤ ρ^N := pow_nonneg hρ.le _\n  change ‖iteratedFDeriv ℝ j jetE ((ρ,p),Y)‖ ≤ _\n  by_cases inside : ρ*R < 1\n  · have inner : ‖ρ • Y‖ < 1 := by\n      simpa only [R,norm_smul,Real.norm_eq_abs,abs_of_pos hρ] using inside\n    have van := ((flatGerm ((ρ,p),Y) inner).iteratedFDeriv ℝ j).self_of_nhds\n    rw [van,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]\n    exact mul_nonneg (mul_nonneg (mul_nonneg powρ hb)\n      (mul_nonneg (Nat.cast_nonneg _) (Real.exp_pos _).le))\n      (Real.exp_pos _).le\n  · have thick : 1 ≤ ρ*R := le_of_not_gt inside\n    have gain : 1 ≤ ρ^N * (1+R)^N := calc\n      1 ≤ (ρ*R)^N := one_le_pow₀ thick\n      _ = ρ^N * R^N := mul_pow _ _ _\n      _ ≤ _ := mul_le_mul_of_nonneg_left\n        (pow_le_pow_left₀ hR (by linarith : R ≤ 1+R) N) powρ\n    let a := ‖iteratedFDeriv ℝ j jetE ((ρ,p),Y)‖\n    have ha : 0 ≤ a := norm_nonneg _\n    have original : a ≤ b*Real.exp (-λ*R^2) := base j hj\n    change a ≤ ρ^N*b*((N.factorial:ℝ)*Real.exp (1+1/(2*λ)))*\n      Real.exp (-(λ/2)*R^2)\n    calc\n      a ≤ (ρ^N*(1+R)^N)*a := le_mul_of_one_le_left ha gain\n      _ ≤ (ρ^N*(1+R)^N)*(b*Real.exp (-λ*R^2)) :=\n        mul_le_mul_of_nonneg_left original\n          (mul_nonneg powρ (pow_nonneg (add_nonneg zero_le_one hR) _))\n      _ = (ρ^N*b)*((1+R)^N*Real.exp (-λ*R^2)) := by ring\n      _ ≤ (ρ^N*b)*(((N.factorial:ℝ)*Real.exp (1+1/(2*λ)))*\n          Real.exp (-(λ/2)*R^2)) :=\n        mul_le_mul_of_nonneg_left\n          (absorb_gaussian_power N hλ R hR) (mul_nonneg powρ hb)\n      _ = _ := (mul_assoc _ _ _).symm\n\nend EarlyZeroTail\n",
+            "limits": "Does not manufacture uniformB0/lambda/loss or change alreadychosenh;lateN differs from preselected geometric tail loss"
+          },
+          "early_damping": {
+            "source": "  have dampingFloor : ∃ λ₀ > 0, ∀ a ∈ Icc (0:ℝ) ρ, ∀ θ ∈ L, ∀ w ∈ H,\n      ∀ y : Model, λ₀ * ‖y‖^2 ≤ markHessianForm\n        (cell.hessian (w,cell.sectionPoint w + a • θ))\n        (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM y y := by\n    let Θ := NativeMarkSource r cell.d\n    let Form := Model →L[ℝ] Model →L[ℝ] ℝ\n    let co := EuclideanSpace.equiv (Fin n) ℝ\n    let offsets : Set Θ := (fun p : ℝ × Θ ↦ p.1 • p.2) '' (Icc 0 ρ ×ˢ L)\n    have ko : IsCompact offsets :=\n      (isCompact_Icc.prod compact).image (continuous_fst.smul continuous_snd)\n    let W := offsets ×ˢ H\n    let node (p : Θ × JRaw) : JRaw × Θ := (p.2,cell.sectionPoint p.2+p.1)\n    let Q (p : JRaw × Θ) : Form := markHessianForm (cell.hessian p) co Complex.imCLM\n    let form (p : Θ × JRaw) : Form := Q (node p)\n    have hit (p : Θ × JRaw) (hp : p ∈ W) : node p ∈ cell.guard := by\n      obtain ⟨⟨a,θ⟩,⟨ha,ht⟩,off⟩ := hp.1\n      have work := works p.2 hp.2\n      change (p.2,cell.sectionPoint p.2+p.1) ∈ cell.guard\n      rw [←off]\n      change (p.2,cell.sectionPoint p.2+a•θ) ∈ cell.guard\n      by_cases az : a=0\n      · simpa only [az,zero_smul,add_zero] using work.1\n      · obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := work\n        exact (fiber a (lt_of_le_of_ne ha.1 (Ne.symm az)) (ha.2.trans small)).1 ht\n    have hQ : ContDiffOn ℝ ∞ Q cell.guard := by\n      have entries (i j : Fin n) :\n          ContDiffOn ℝ ∞ (fun p ↦ cell.hessian p i j) cell.guard :=\n        contDiffOn_pi.mp (contDiffOn_pi.mp rg.2.2.1 i) j\n      unfold Q markHessianForm materialPhaseBilinear\n      fun_prop\n    have cf : ContinuousOn form W := by\n      intro p hp\n      have sec := ((works p.2 hp.2).2.1).continuousAt.comp p continuous_snd.continuousAt\n      have cn : ContinuousAt node p := continuous_snd.continuousAt.prodMk\n        (sec.add continuous_fst.continuousAt)\n      exact ((hQ.contDiffAt (og.mem_nhds (hit p hp))).continuousAt.comp p cn).continuousWithinAt\n    let wrap (u : Form) : PolynomialMark (Fin 0) n (criticalDim n) :=\n      ⟨0,1,0,u,0,fun _ ↦ 0,fun _ ↦ 0⟩\n    have sw : PolynomialMarkSmooth wrap :=\n      ⟨contDiff_const,contDiff_const,contDiff_const,contDiff_id,contDiff_const,\n        fun _ ↦ contDiff_const,fun _ ↦ contDiff_const⟩\n    have posForm : ∀ u ∈ form '' W, ∀ y : Model, y ≠ 0 → 0 < (wrap u).damping y y := by\n      rintro _ ⟨p,hp,rfl⟩ y hy\n      have work := works p.2 hp.2\n      have sample := work.2.2.2.2.2.2.2.2.2.2.2.1\n      have test := (sample (node p) (hit p hp)).1\n      exact markHessianForm_definite (cell.hessian (node p)) co\n        test.2.2.1 test.2.2.2.2.1 y hy\n    obtain ⟨λ₀,hλ,low⟩ := exists_spatialGaussian_floor wrap sw (form '' W)\n      ((ko.prod kH).image_of_continuousOn cf) posForm\n    refine ⟨λ₀,hλ,?_⟩\n    intro a ha θ hθ w hw y\n    have mem : (a•θ,w) ∈ W := ⟨⟨(a,θ),⟨ha,hθ⟩,rfl⟩,hw⟩\n    exact low _ ⟨(a•θ,w),mem,rfl⟩ y\n",
+            "original_scope_73dd": "NativePurchasedShapeHistory4574-4577",
+            "same_scope_verbatim_in_9757": true,
+            "consumer_9757": "NativePurchasedShapeHistory.jointPhysicalHaarColumn_signed_tube:4703",
+            "reuse": "Endpoint.exists_spatialGaussian_floor:31,already imported viaNativeAngularGround",
+            "actual_domain": "compact angular offsets a*theta (0<=a<=rho,theta inL) times same early raw hostH;guard at a0 viawork.1,positivea viafiber",
+            "empty_and_zero_dimensional": true,
+            "limits": "Old public signed_tube returns a different integrated signed floor;retain this sameH/lambda. Need actualgate=1 germ for extendedraw;cannot inferlambda<=arbitraryE.floor.choose"
+          },
+          "first_choice_raw": {
+            "address_9757": "haar_field7105 stillNonempty;shader7179-7187;ordinary8696 andanchored9126 .some",
+            "strong_provider_source": "private theorem OriginalTerminalTemplates.Address.haar_field_components\n    (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)\n    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)\n    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))\n    (y:Model) (v:Vg) (rad:ℝ) (box:addr.Box registry N y v rad) :\n    let ν := compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d)\n    let mark := OriginalTerminalTemplates.Address.haarMark (registry:=registry) (addr:=addr) (N:=N)\n    0<ν univ ∧ (∃ f : MaterialHaarField N eb tile.d (bodies i baseₗ tile.d) (Metric.ball y rad) rr mark,\n      f.offset = (fun z ↦ tile.sectionPoint (frozen_mean_jet N rawStem z)) ∧\n      f.frequency = (fun p ↦ birth.chart (1,tile.angle (frozen_mean_point (N:=N) tile rawStem p))) ∧\n      f.angular.hessian = (fun p ↦ tile.hessian (frozen_mean_point (N:=N) tile rawStem p)) ∧\n      f.angular.right = (fun p ↦ tile.right (frozen_mean_point (N:=N) tile rawStem p))) ∧\n    ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧\n    ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧\n      ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧\n        0<(if side then (1:ℝ) else -1)*N.primaryColumn z ν (mark z) w := by\n  classical\n  subst j₀\n  intro ν₀ mark₀\n  let source := issued.source addr.center.val\n  let cell := issued.cell addr.center\n  let l : pencilShellAt i := baseₗ\n  let r := rr\n  let sg : ℝ := if side then 1 else -1\n  let w := addr.mark\n  let T := addr.action\n  let law := laws i\n  let support := bodies i\n  have hr := issued.positive\n  obtain ⟨_,_,hscale,_,op,sm,_⟩ := issued.paid addr.center\n  obtain ⟨hrad,dom,price⟩ := box\n  let Bdy := support l cell.d\n  let ν := compactMaterialHaar Bdy (law l cell.d)\n  letI : (law l cell.d).IsAddHaarMeasure := isHaar l cell.d\n  letI : CompactSpace Bdy := isCompact_iff_compactSpace.mp (compact l cell.d)\n  letI : IsFiniteMeasure ν := (compactMaterialHaar_spec Bdy (law l cell.d) (compact l cell.d)).1\n  let stem := (w,T)\n  let jet := frozen_mean_jet N stem\n  let offset := fun z => cell.sectionPoint (jet z)\n  let markPoint := fun (z : Model) (t : Bdy) => (jet z,offset z+r • t.val)\n  let ξ := fun z (t : Bdy) => source.chart (1,cell.angle (markPoint z t))\n  let geom := EuclideanSpace.equiv (Fin n) ℝ\n  let damp := fun z (t : Bdy) => markHessianForm (cell.hessian (markPoint z t)) geom Complex.imCLM\n  let mark := fun z (t : Bdy) => N.complexColumnMark z (ξ z t) (cell.right (markPoint z t) 0)\n    (cell.right (markPoint z t) 1) (1*nativeGaussianMass (damp z t)*1)\n  have one (z : Model) (hz : z∈Metric.ball y rad) :\n      Integrable (fun t : Bdy => N.primaryIntegrand z (mark z t)) ν ∧ 0<ν univ ∧\n      ∀ w'∈Metric.ball v rad,(∀ t : Bdy,0<sg*N.primaryIntegrand z (mark z t) w') ∧\n        0<sg*N.primaryColumn z ν (mark z) w' := by\n    obtain ⟨works,read⟩ := price z hz\n    let co := (stdOrthonormalBasis ℝ (N.row z).ker).repr.toContinuousLinearEquiv\n    obtain ⟨int,mass',col⟩ := purchased_angular_column (N:=N) (hy:=dom hz)\n      (metric:=met) (basis:=eb) (source:=source) (cell:=cell) (stem:=stem)\n      (opened:=op) (smooth:=sm) (works:=works) metricPos (compact l cell.d)\n      (mass l cell.d) geom co r hr hscale 1 zero_lt_one (fun _ => 1) continuous_const (fun _ => zero_lt_one)\n    refine ⟨int,mass',?_⟩\n    intro w' hw'\n    exact col sg w' (fun t => hr.trans (read w' hw' r hr.le le_rfl t.val t.property))\n  have yc : y∈Metric.ball y rad := Metric.mem_ball_self hrad\n  let O := Metric.ball y rad\n  let G := frozen_purchased_angular_field (N:=N) (hy:=dom yc) (metric:=met) (basis:=eb)\n    (source:=source) (cell:=cell) (stem:=stem) (opened:=op) (smooth:=sm) (works:=(price y yc).1) metricPos\n  let Z := NativeMarkSource 96 cell.d\n  let site : Z × Model → Model × Z := fun p => (p.2,offset p.2+r • p.1)\n  let W := Prod.snd ⁻¹' O ∩ site ⁻¹' G.guard\n  have offsetSmooth : ContDiffOn ℝ ∞ offset O := by\n    intro z hz\n    exact ((price z hz).1.2.1.comp z\n      ((frozen_mean_jet_smooth N stem).contDiffAt (N.openDomain.mem_nhds (dom hz)))).contDiffWithinAt\n  have reg : ContDiffOn ℝ ∞ site (Prod.snd ⁻¹' O) :=\n    contDiffOn_snd.prodMk ((offsetSmooth.comp contDiffOn_snd (fun _ h => h)).add (contDiffOn_fst.const_smul r))\n  have openD : IsOpen (Prod.snd ⁻¹' O : Set (Z×Model)) := Metric.isOpen_ball.preimage continuous_snd\n  have openW : IsOpen W := reg.continuousOn.isOpen_inter_preimage openD G.isOpen_guard\n  have mj := G.unitColumn_smooth.comp (reg.mono (show W⊆Prod.snd ⁻¹' O from inter_subset_left))\n    (show MapsTo site W G.guard from fun _ h => h.2)\n  have joint (z : Model) (hz : z∈O) (t : Bdy) : (t.val,z)∈W := by\n    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := (price z hz).1\n    exact ⟨hz,dom hz,(fiber r hr hscale).1 t.property⟩\n  let shader : MaterialHaarField N eb cell.d Bdy O r mark :=\n    { anchor:=(y,offset y), frequency:=fun p => source.chart (1,cell.angle (frozen_mean_point (N:=N) cell stem p)),\n      angular:=G, offset:=offset, offsetSmooth:=offsetSmooth, inside:=fun z hz t => (joint z hz t).2,\n      realizes:=by\n        intro z hz t\n        change N.complexColumnMark z (ξ z t) _ _ (1*nativeGaussianMass (damp z t)*1)=\n          N.complexColumnMark z (ξ z t) _ _ (nativeGaussianMass (damp z t))\n        simp only [one_mul,mul_one] }\n  refine ⟨(one y yc).2.1,⟨shader,rfl,rfl,rfl,rfl⟩,?_,fun z hz => ⟨(one z hz).1,(one z hz).2.2⟩⟩\n  apply (compact_parameter_integral_smoothOn ν W openW O Metric.isOpen_ball\n    (fun p => G.unitColumn (site p)) mj ((↑) : Bdy→Z) continuous_subtype_val joint).congr\n  intro z hz\n  apply integral_congr_ae\n  exact ae_of_all _ fun t => by\n    have same := G.unitColumn_same (site (t.val,z)) 1 1\n    simpa only [one_mul,one_smul] using same",
+            "old_public_wrapper_source": "theorem OriginalTerminalTemplates.Address.haar_field\n    (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)\n    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)\n    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))\n    (y:Model) (v:Vg) (rad:ℝ) (box:addr.Box registry N y v rad) :\n    let ν := compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d)\n    let mark := OriginalTerminalTemplates.Address.haarMark (registry:=registry) (addr:=addr) (N:=N)\n    0<ν univ ∧ Nonempty (MaterialHaarField N eb tile.d (bodies i baseₗ tile.d) (Metric.ball y rad) rr mark) ∧\n    ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧\n    ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧\n      ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧\n        0<(if side then (1:ℝ) else -1)*N.primaryColumn z ν (mark z) w := by\n  have h := addr.haar_field_components (registry:=registry) (N:=N)\n    metricPos stressEq isHaar compact mass y v rad box\n  exact ⟨h.1,⟨h.2.1.choose⟩,h.2.2⟩",
+            "component_selection_source": "have paid (j:Fin count) := (anchors.frozen (idx j).val).haar_field_components (registry:=book) (N:=N) metricPos stressEq isHaar compact mass y (direction j) (rad j) (box j)\nlet field (j:Fin count) := (paid j).2.1.choose\nhave components (j:Fin count) := (paid j).2.1.choose_spec",
+            "whole_raw_predicate": "          ∀ j : Fin P.count,\n            let adr := trace.address j\n            let tpl := book.template i true adr.room\n            let cell := tpl.cell adr.center\n            let src := tpl.source adr.center.val\n            HEq (fun (z : Model) (θ : NativeMarkSource 96 (P.arity j)) (d : ℝ) ↦\n              P.sheetPolynomial j 1 (z,(P.original j).offset z + P.samplingRadius • θ) d)\n              (fun (z : Model) (θ : NativeMarkSource 96 cell.d) (d : ℝ) ↦\n                let jet := frozen_mean_jet N (adr.mark,adr.action) z\n                let hit := (jet,cell.sectionPoint jet + r • θ)\n                let ξ := src.chart (1,cell.angle hit)\n                let H := cell.hessian hit\n                let co := EuclideanSpace.equiv (Fin n) ℝ\n                (⟨d,1,ξ,markHessianForm H co Complex.imCLM,\n                  markHessianForm H co Complex.reCLM,\n                  (fun _ ↦ N.groundVector z ξ (cell.right hit 0)),\n                  (fun _ ↦ N.groundVector z ξ (cell.right hit 1))⟩ :\n                  PolynomialMark (Fin 1) n (criticalDim n)))",
+            "whole_raw_local_proof": "    intro j\n    apply heq_of_eq\n    funext z θ d\n    let u := (z, (field j).offset z + r • θ)\n    let co := EuclideanSpace.equiv (Fin n) ℝ\n    obtain ⟨hO,hξ,hH,hR⟩ := (paid j).2.1.choose_spec\n    change (⟨d, 1, (1 : ℝ) • (field j).frequency u,\n      (1 : ℝ) • markHessianForm ((field j).angular.hessian u) co Complex.imCLM,\n      (1 : ℝ) • markHessianForm ((field j).angular.hessian u) co Complex.reCLM,\n      (fun _ ↦ (1 : ℝ) • N.groundVector z ((field j).frequency u) ((field j).angular.right u 0)),\n      (fun _ ↦ (1 : ℝ) • N.groundVector z ((field j).frequency u) ((field j).angular.right u 1))⟩ :\n      PolynomialMark (Fin 1) n (criticalDim n)) = _\n    change (field j).offset = _ at hO\n    change (field j).frequency = _ at hξ\n    change (field j).angular.hessian = _ at hH\n    change (field j).angular.right = _ at hR\n    simp only [u, hO, hH, hR, hξ, one_smul] <;> rfl",
+            "anchored": "Adapt through9757material_haar_room_covering9090/with_window/on_ball,append identities to sameP/menu/WindowReceipt;preserve graph,body,forcing domain,exactball. Do not use obsolete73dd room bodies.",
+            "actual_running_alternate": "Election2010->FullNormalMeanLocalPayment10565->FullNormalMeanPaymentAt10469->ActualNormalBox.haar_column_with_field10506->(col j).2.1.some10511->P.original10524. Address-only strengthening is insufficient;retain this first actualsource/cell/shader too.",
+            "known_readback": "Mean mark identifies composed frequency and mass at actual shiftedpoint,not fullcomplexHessian/separateoffset/twoground functions",
+            "status": "OPEN allactualfirstchoices;proposed fieldrefinement source-only"
+          },
+          "canonical_cutoff": {
+            "source_factory": "Election1744-1783 actualContDiffBump0 inner1outer2;firstNonemptyGroundWindow hidesW.cut=chi0",
+            "proposed": "Retain sameW plusrfl at firstprepare,strongroomchoose/choose_spec;oldpublicwrappers forget onlyproof",
+            "retained_definitions": [
+              "groundPacket",
+              "spatialFamily",
+              "dividedGaussian",
+              "powerGaussianFamily",
+              "originalPositionMenu/angularMenu"
+            ],
+            "early_price": "Fixed chi0 viafinite_polynomial_growing_tail directly orcompact_coefficient_jet_price onits tsupport pluszero germ",
+            "status": "OPEN firstchoiceprovenance;no newlyassumedcutoffprice"
+          },
+          "universal_parameters": {
+            "projection_source": "  let Form := Model →L[ℝ] Model →L[ℝ] ℝ\n  let Γ := StrongDual ℝ Model × (Form × (Form × (Amb × Amb)))\n  let Param := ℝ × (ℝ × Γ)\n  let rd (p : Param) : PolynomialMark (Fin 1) n (criticalDim n) :=\n    ⟨p.1,p.2.1,p.2.2.1,p.2.2.2.1,p.2.2.2.2.1,\n      fun _ => p.2.2.2.2.2.1,fun _ => p.2.2.2.2.2.2⟩\n  have smoothRD : PolynomialMarkSmooth rd := by\n    refine ⟨?_,?_,?_,?_,?_,?_,?_⟩ <;> dsimp [rd] <;> first | fun_prop | intro _; fun_prop\n  let Kp : Set Param := Icc (-cap) cap ×ˢ (Icc (-1:ℝ) 1 ×ˢ geom '' Kh)\n  have kKp : IsCompact Kp := isCompact_Icc.prod (isCompact_Icc.prod\n    (kh.image_of_continuousOn (smoothGeom.mono khW).continuousOn))\n  obtain ⟨B₀,hB₀,hInt,hGerm,hAt,bnd⟩ := finite_polynomial_growing_tail\n    rd smoothRD χ hcompact hs plateau coordinate grades multi u t Kp kKp hλ floor M 0\n  have base {ρ₀:ℝ} (hr : ρ₀ ∈ Ioc (0:ℝ) 1) (p:Param) (hp:p∈Kp) (y:Model)\n      (k:ℕ) (hk:k≤M) := bnd (h:=ρ₀) (ν:=1) hr zero_le_one p hp y k hk\n",
+            "geometry_price_source": "  obtain ⟨gCost,hgCost,gJets⟩ :=\n    CriticalEmbedding.Convergence.exists_compact_coefficient_jet_price\n      (fun _ : Unit => Kh) (fun _ => kh) (fun _ => geom)\n      (fun _ x hx => smoothGeom.contDiffAt (openW.mem_nhds (khW hx))) 0 M\n  have geoPrice (j : ℕ) (hj : j ≤ M) (x) (hx : x ∈ Kh) :\n      ‖iteratedFDeriv ℝ j geom x‖ ≤ gCost := by\n    simpa only [Nat.add_zero] using gJets () j hj x hx\n",
+            "cost": "m!*outerPrice*(1+(m+1)*hostPrice)^m;host=max(max normstem(maxR(R/v)))S ormaxR R1 withindependentderivativerow",
+            "density": "One Dh>=1 fixedoverentire(s,z,theta)window paysallrequiredjointjets,normalizeweight in[-1,1],restoreDh once;zero-orderboundaloneinsufficient",
+            "width": "Fixedobserverdifferentidoesnotdifferentiate rho;movingwidth direction(1,-Y) needsmax(1,normY)^(q+1),plusv^(-l) ifonlyweightedjets. Gaussian absorption nevererasesv loss",
+            "additional_limits": [
+              "samefundedframe requiredfornorm<=1",
+              "allpositiveframe/rowinverse/readerjetsactuallypaid",
+              "samefullconstantmetric/orgerm",
+              "someoffsetslot extra rawderivative",
+              "truehostincompactandactivegate",
+              "originalangularmassonce",
+              "testFinnnotinventedinzerodimension"
+            ]
+          },
+          "default_budget_sparse_alternative": {
+            "actual_failure": "7513311774->7513442474,RewrittenMasterSparse93 whnf200000 then189 unknownconstant;wholedeclarationhotspotonly",
+            "existing_D_commit": "707afe199dbc1cda49e74f5723f4dd21e5396f36",
+            "only_existing_D_change": "set_option maxHeartbeats800000 in;rootreadold/new,removalexactlyrestorestestedsource",
+            "helper": "private theorem master_common_support {Z F : Type*} [Fintype Z] [Fintype F]\n    (hn : 9 ≤ n) (split : Fin v ≃ Z ⊕ F) (K : Finset Z)\n    (whole : Fin v → Finset (Fin v))\n    (degree : ∀ i, (whole i).card ≤ extendedDegree (oldDegree n) + 1)\n    (size : Fintype.card F ≤ 7000000*n) (active : K.card ≤ 39*n) :\n    ∃ g : SparseStarMenu n v 6000000000 (extendedDegree (oldDegree n)),\n      ∀ i j, j ∉ g.val i → j ∉ whole i ∨ ∃ z : Z, split i = Sum.inl z ∧ z ∉ K := by\n  let rows := retainedRows split K\n  let g := trim whole rows\n  have rowSize : rows.card ≤ 7000039*n := by\n    have h := retainedRows_card split K\n    change rows.card ≤ _ at h\n    omega\n  have area : (∑ i, (g i).card) ≤ 6000000000*n*(Nat.sqrt n+1) := by\n    calc\n      _ ≤ rows.card*(846*(Nat.sqrt n+1)) := trim_sum whole rows _\n        (fun i => (degree i).trans (closed_star_846 hn))\n      _ ≤ (7000039*n)*(846*(Nat.sqrt n+1)) := Nat.mul_le_mul_right _ rowSize\n      _ = (7000039*846)*n*(Nat.sqrt n+1) := by ring\n      _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))\n  refine ⟨⟨g, fun i => (trim_card whole rows i).trans (degree i), area⟩, ?_⟩\n  intro i j hj\n  by_cases hi : i ∈ rows\n  · exact Or.inl fun h => hj (by simpa only [g, trim, if_pos hi] using h)\n  · obtain ⟨z, eq, hz⟩ := missing_row split K i hi\n    exact Or.inr ⟨z, eq, hz⟩\n",
+            "public_header": "theorem rewritten_master_graph (hn : 9≤n) (pos : 0<n)\n    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))\n    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)\n    (en : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0)\n    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) (w : Fin q → ℝ)\n    (hw : unrelatedCount (ordinarySlots name) w ≤ 3*n) :\n    let Δ := extendedDegree (oldDegree n)\n    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)\n    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o\n    ∃ g : SparseStarMenu n v 6000000000 Δ, ∀ h u v' : Fin 2 → Fin (count n) → ℝ,\n      let Z := masterEquation layout en (keptScale c o) (name.trans (fullEquiv o)) w h u v'\n      ∀ i j, j ∉ g.val i → paddedSquare f Z (e i) (e j) = 0 := by\n",
+            "public_body": "  intro Δ layout f\n  let W := I₀ ⊕ Edge (oldIncidence pos)\n  let allName := (Fintype.equivFin (FullPositions n pos W)).symm\n  let reduced := name.trans (fullEquiv (inc := oldIncidence pos) o)\n  let z := ambientCoefficient (nameInclusion o reduced allName) w\n  let K := activeOrdinary allName z\n  let split : Fin v ≃ W ⊕ PhysicalVertices n Empty := e.trans splitOrdinary\n  let S : PhysicalVertices n W → Finset (PhysicalVertices n W) :=\n    fullStar (oldStar (oldIncidence pos)) layout\n  let star (i : Fin v) := (S (e i)).map e.symm.toEmbedding\n  have degree (i : Fin v) : (star i).card ≤ Δ+1 := by\n    rw [show (star i).card = (S (e i)).card from Finset.card_map _]\n    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (Nat.le_succ _)\n  have hA : Fintype.card (RetainedPlanePoint n) ≤ 36*n := by\n    have hp := oldVertexCount_le pos\n    rw [Nat.card_sum,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at hp\n    omega\n  have hkeep : K.card ≤ 39*n := by\n    have counts := padded_active_bound o (name.trans (fullEquiv o)) allName w\n    rw [genuineActive_original] at counts\n    have original : (activeOrdinary name w).card ≤ 3*n := (activeOrdinary_card name w).le.trans hw\n    exact counts.trans ((Nat.add_le_add original hA).trans (by omega))\n  obtain ⟨g, outside⟩ := master_common_support hn split K star degree\n    (special_card_le pos) hkeep\n  refine ⟨g, ?_⟩\n  intro h u v' Z i j hj\n  let L₀ : Fin 2 → Layout (Fin (colors n+12)) (Quints n) (Triples n) := layout\n  let h₀ : Fin 2 → Fin (colors n+12) → ℝ := h\n  let u₀ : Fin 2 → Fin (colors n+12) → ℝ := u\n  let v₀ : Fin 2 → Fin (colors n+12) → ℝ := v'\n  have matrixEq := padded_master_equation (inc:=oldIncidence pos) (I₀:=I₀)\n    (Q:=Quints n) (T:=Triples n) (m:=colors n) L₀ en c o reduced allName w h₀ u₀ v₀\n  have entry : paddedSquare f Z (e i) (e j)=masterEquation L₀ en c allName z h₀ u₀ v₀ (e i) (e j) :=\n    congrArg (fun B : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => B (e i) (e j)) matrixEq\n  apply entry.trans\n  rcases outside i j hj with hstar | ⟨s, hs, hoff⟩\n  · apply M1_supported layout en c hc allName z h u v' (e i) (e j)\n    intro hh\n    exact hstar (Finset.mem_map.mpr ⟨e j, hh, e.symm_apply_apply j⟩)\n  · rw [show e i = ordinaryVertex s from splitOrdinary.injective hs]\n    apply M1_ordinary_zero layout en c allName z h u v' s _ (e j)\n    by_contra hne\n    exact hoff (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne⟩)\n",
+            "quantifiers": "Chooseone g fromsplit/K/star beforeall h,u,v' twoHessianbanks",
+            "constants_unchanged": true,
+            "imports_unchanged": true,
+            "source_owner": "D",
+            "foreign_source_mutated": false,
+            "native_verified": false,
+            "timeout_fix_proved": false,
+            "application": "If D testsalternative,removeexistinglocal800000line beforeprivatehelperinsertion,sooptiondoesnotmerelyretarget"
+          },
+          "remaining": [
+            "actual native43 gate andtruecurrent-core errors",
+            "actualfirst-choice allrawcomponents on bothaddress andFullNormalMeanPayment paths",
+            "samefirstchosenfixedcutoff beforefuturestates",
+            "earlycommongeometry/ImHessian/slots and actualrawhost/law/metric identities",
+            "realrow,drow,frame,reader,density andB05samehistoryprices withallinversewidthlosses",
+            "sameobservationset/site.obs andoriginalfirsth satisfyingallpurchasedcaps"
+          ],
+          "source_mutated": false,
+          "native_verified": false,
+          "new_export_count": 0,
+          "new_node_count": 0,
+          "acceptance_changed": false
         }
       }
     }

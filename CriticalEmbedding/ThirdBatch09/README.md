@@ -9458,3 +9458,583 @@ B*h^(-ell)*rho^N <= target*(sqrt(h^x))^(Q+1)
 for both x = blockExponent r and x = blockExponent r+2*P.beta. The resulting entrance is the minimum of the old positive entrance, the same-family geometric cap and this threshold; P, the history Q and the actual book are retained. The existing exists_spatial_cutoff_cap already supplies the true two-band physical-flight comparison for rho=h^P.beta.
 
 The remaining restriction is substantive: positive_original_slot_price and finite_polynomial_growing_tail at a late selected G/E/K give a fixed-state constant. A supplied bound uniform over the allowed future states is still necessary before this threshold may govern their h. A new cap cannot retroactively certify an already chosen h. If the original wallet is zero, this positive-target threshold is unavailable and actual zero error is required; no division by a zero wallet is used. PhysicalPrepaidGridStages also separates the nonnegative meanError/meanMovement amounts from the exponent losses read by P, but no previously chosen amount is changed here.
+
+
+## Same original raw data: an early zeroth-tail price, late tail order, and updated integration boundary
+
+**Current scope and validation.** This update stays in T3.09.MTJ1 and the original three direct agents. The 22 earlier accepted declarations stay frozen. MaterialTargetJets remains byte-for-byte the same source with the same 43 exports, all UNVERIFIED. No new canonical file, export, node, branch, runtime or timer is introduced. The formulas and local Lean blocks below are source-reviewed candidates, not executed proofs. ExactTheorem1, the unconditional PrescribedMetricTarget and the whole-repository build remain OPEN.
+
+### 1. Current source inventory supersedes the older fixed-state integration gaps
+
+The root fully read D's independent integration 9757fd53889f12f666513ea2805f303b037a1d26, parent 980135e090bf60e8a50dfc281aab4674e1fd7f47, tree 0d564f67e03fcb0477a3b314f9c98daeab01fe0c. It is a detached integration at this inspection, not main and not native-accepted. Full reads: NativeMeasuredSmoothedShape 687097 characters / 10712 split lines; NativePurchasedShapeHistory 441949 / 7398; NativeSmoothedShapeElection 471800 / 8223. The earlier 73ddc40349f5539b1254bf1364203d37c52f1821 reads remain fixed historical evidence.
+
+| Existing actual source | Current conclusion and limit |
+|---|---|
+| [Election power_integrated_observation_regular, line 6888](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/9757fd53889f12f666513ea2805f303b037a1d26/CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean#L6888) | The actual cut outer-volume integral minus the original moving-center Taylor integrals is C^J on the open half-ball and has a bound for every complete spatial k-jet, k <= J. |
+| [Election rows.integral_jet consumption, line 6978](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/9757fd53889f12f666513ea2805f303b037a1d26/CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean#L6978) | The true residual's complete CML derivative is moved through volume. The same proof pays the separate cut/Taylor L1 certificates, takes the two width caps' minimum, and proves the top J-th derivative's continuity using the J-th envelope. |
+| [Election sharedTargets_plan_remainder, line 7805](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/9757fd53889f12f666513ea2805f303b037a1d26/CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean#L7805) | The actual amplitude-weighted, two-band positions are compared with contributions of the same global history, uniformly over the fixed run's owners, finite history rows and native basis pairs. The target is the stated rectangular finite sum. This is not yet a bound in every observing chart or before the reached run. |
+| [Purchased nativeMaterialRaw_weighted_jets, line 3803](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/9757fd53889f12f666513ea2805f303b037a1d26/CriticalEmbedding/Coefficients/NativePurchasedShapeHistory.lean#L3803) and [Measured raw_spatial_price, line 9806](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/9757fd53889f12f666513ea2805f303b037a1d26/CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean#L9806) | The original solver input, consisting of complete integrated columns, reader, mask and guard, already has its actual weighted price chain. This input is different from the unintegrated Gaussian Hessian and ground parameters in E.raw. |
+| [Purchased frozen_mean_host_weighted_of_jet, line 4956](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/9757fd53889f12f666513ea2805f303b037a1d26/CriticalEmbedding/Coefficients/NativePurchasedShapeHistory.lean#L4956) | Separate same-scale prices R for row, R1 for its actual derivative and S for frame give host price max(max norm(stem) (max R R1)) S. This retains an independently paid derivative-row price. |
+| [Purchased frozen_mean_host_weighted_jets, line 4977](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/9757fd53889f12f666513ea2805f303b037a1d26/CriticalEmbedding/Coefficients/NativePurchasedShapeHistory.lean#L4977) | If only row through J+1 is paid, the original price still contains R/v. That inverse-width factor is explicit; it is not an early constant. |
+| [Measured anchored covering, line 9090](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/9757fd53889f12f666513ea2805f303b037a1d26/CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean#L9090) | The actual selected graph, prescribed body, forcing domain and cell windows are now retained. The on_ball wrapper preserves the exact requested ball. Older 73dd room bodies must not replace this newer construction. |
+
+Accordingly the prior fixed-radius tail, power-radius plan, fixed-run full observer integration and same-history contribution assembly are **implemented source assets**. The present window does not open a competing outer-integral node or duplicate B05's recurrence work. The three new mixed-CML blocks developed during this round are now independent review material for that existing implementation. Their cross-file menu expression must expand the original private originalPositionMenu definition through the public GaussianSourcePlan.angularMenu with the very same raw, density, compact body and floor witness.
+
+The fixed-run order is precise: choose G, E, R, the cover, stage parameters and band first; then choose the common positive width cap; then, after J and q, choose the numerical B. The new source does not move B before all future states or certify an already fixed h against a newly purchased cap.
+
+### 2. A zero-tail estimate pays every late tail order without increasing the mixed order
+
+Let jetE be the actual full-joint windowDifference on ((rho,p),Y), retaining the original mark weight, frequency, damping, chirp and both polynomial ground parts. Suppose the SAME actual function already has, for every j <= m, the bound
+
+
+```text
+‖D^j jetE((ρ,p),Y)‖ ≤ B₀ h^(−ℓ) exp(−λ‖Y‖²),
+h > 0, ρ > 0, B₀ ≥ 0, λ > 0.
+```
+
+The genuine cutoff plateau gives a zero germ in the full ambient joint space when norm(rho • Y) < 1. Outside it, 1 <= rho*norm(Y), and the existing absorb_gaussian_power theorem pays the polynomial factor with one half of the damping. For every natural tail order N, the mixed derivative order remains m and the explicit extra factor is
+
+
+```text
+M_N(λ) = N! exp(1 + 1/(2λ)),
+‖D^j jetE((ρ,p),Y)‖
+  ≤ ρ^N · (B₀ h^(−ℓ)) · M_N(λ) · exp(−(λ/2)‖Y‖²).
+```
+
+This argument does not ask for interior points of the compact parameter set. It does not replace a chosen raw extension. At rho*norm(Y)=1 it uses the outer branch. N=0, B0=0, Y=0 and zero-dimensional spatial models are included. The numerical late N is distinct from the preselected geometric tail-loss parameter in the feedback election.
+
+If the original N=0 estimate used exp(-(lambda0/2)*norm(Y)^2), this step has M_N=N!*exp(1+1/lambda0) and final rate lambda0/4. The lemma does not produce B0 or lambda from smoothness alone, and it does not raise a stage-dependent floor.choose to a common lower bound.
+
+The following complete local candidate is for the existing GaussianPrimary namespace and its original imports. No declaration from it has been added to a canonical file.
+
+
+```lean
+section EarlyZeroTail
+variable {P J : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [Fintype J] {n a : ℕ}
+local notation "X" => CriticalEmbedding.E n
+
+private theorem windowDifference_N0_to_late_tail
+    (G : P → PolynomialMark J n a) (χ : X → ℝ)
+    (flat : ∀ y, ‖y‖ < 1 → χ y = 1)
+    (coordinate : Fin n → X →L[ℝ] ℝ) (grade : J → ℕ) (multi : J → Fin n → ℕ)
+    (u v : X) (m : ℕ) {h ρ ℓ B₀ λ : ℝ}
+    (hh : 0 < h) (hρ : 0 < ρ) (hB : 0 ≤ B₀) (hλ : 0 < λ)
+    (p : P) (Y : X)
+    (base : ∀ j ≤ m,
+      ‖iteratedFDeriv ℝ j
+        (fun t : (ℝ × P) × X ↦
+          (G t.1.2).windowDifference χ coordinate grade multi u v t.1.1 t.2)
+        ((ρ,p),Y)‖ ≤ B₀ * h^(-ℓ) * Real.exp (-λ*‖Y‖^2))
+    (N j : ℕ) (hj : j ≤ m) :
+    ‖iteratedFDeriv ℝ j
+      (fun t : (ℝ × P) × X ↦
+        (G t.1.2).windowDifference χ coordinate grade multi u v t.1.1 t.2)
+      ((ρ,p),Y)‖ ≤
+      ρ^N * (B₀ * h^(-ℓ)) *
+        ((N.factorial : ℝ) * Real.exp (1+1/(2*λ))) *
+        Real.exp (-(λ/2)*‖Y‖^2) := by
+  let jetE := fun t : (ℝ × P) × X ↦
+    (G t.1.2).windowDifference χ coordinate grade multi u v t.1.1 t.2
+  have onPlateau (t : (ℝ × P) × X)
+      (inside : ‖t.1.1 • t.2‖ < 1) : jetE t = 0 := by
+    let a := fun s : Bool ↦ (G t.1.2).chirped coordinate grade multi s
+    let g := relativeFactor (fun z : X ↦ (G t.1.2).damping z z)
+    let raw := fun (s : Bool) (z : X) ↦ g z • a s z
+    let cut := fun (s : Bool) (z : X) ↦ g z • (χ (t.1.1 • z) • a s z)
+    have ball : ∀ᶠ z : X in 𝓝 t.2, ‖t.1.1 • z‖ < 1 :=
+      (show Continuous (fun z : X ↦ ‖t.1.1 • z‖) by fun_prop)
+        .continuousAt.eventually_lt continuousAt_const inside
+    have eq (s : Bool) : cut s =ᶠ[𝓝 t.2] raw s :=
+      ball.mono (fun z hz ↦ by simp only [cut,raw,flat _ hz,one_smul])
+    change (G t.1.2).weight *
+      (kernel (G t.1.2).frequency (cut false) (cut true)
+        (G t.1.2).width t.2 u v -
+       kernel (G t.1.2).frequency (raw false) (raw true)
+        (G t.1.2).width t.2 u v) = 0
+    simp only [kernel,realRow,imagRow,envelopeRow,
+      (eq false).fderiv_eq (𝕜:=ℝ),(eq true).fderiv_eq (𝕜:=ℝ),
+      (eq false).self_of_nhds,(eq true).self_of_nhds,sub_self,mul_zero]
+  have flatGerm (t : (ℝ × P) × X)
+      (inside : ‖t.1.1 • t.2‖ < 1) :
+      jetE =ᶠ[𝓝 t] fun _ ↦ (0:ℝ) := by
+    have near : ∀ᶠ q : (ℝ × P) × X in 𝓝 t, ‖q.1.1 • q.2‖ < 1 :=
+      (show Continuous (fun q : (ℝ × P) × X ↦ ‖q.1.1 • q.2‖) by fun_prop)
+        .continuousAt.eventually_lt continuousAt_const inside
+    exact near.mono (fun q hq ↦ onPlateau q hq)
+  let R : ℝ := ‖Y‖
+  let b : ℝ := B₀ * h^(-ℓ)
+  have hR : 0 ≤ R := norm_nonneg _
+  have hb : 0 ≤ b := mul_nonneg hB (Real.rpow_nonneg hh.le _)
+  have powρ : 0 ≤ ρ^N := pow_nonneg hρ.le _
+  change ‖iteratedFDeriv ℝ j jetE ((ρ,p),Y)‖ ≤ _
+  by_cases inside : ρ*R < 1
+  · have inner : ‖ρ • Y‖ < 1 := by
+      simpa only [R,norm_smul,Real.norm_eq_abs,abs_of_pos hρ] using inside
+    have van := ((flatGerm ((ρ,p),Y) inner).iteratedFDeriv ℝ j).self_of_nhds
+    rw [van,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
+    exact mul_nonneg (mul_nonneg (mul_nonneg powρ hb)
+      (mul_nonneg (Nat.cast_nonneg _) (Real.exp_pos _).le))
+      (Real.exp_pos _).le
+  · have thick : 1 ≤ ρ*R := le_of_not_gt inside
+    have gain : 1 ≤ ρ^N * (1+R)^N := calc
+      1 ≤ (ρ*R)^N := one_le_pow₀ thick
+      _ = ρ^N * R^N := mul_pow _ _ _
+      _ ≤ _ := mul_le_mul_of_nonneg_left
+        (pow_le_pow_left₀ hR (by linarith : R ≤ 1+R) N) powρ
+    let a := ‖iteratedFDeriv ℝ j jetE ((ρ,p),Y)‖
+    have ha : 0 ≤ a := norm_nonneg _
+    have original : a ≤ b*Real.exp (-λ*R^2) := base j hj
+    change a ≤ ρ^N*b*((N.factorial:ℝ)*Real.exp (1+1/(2*λ)))*
+      Real.exp (-(λ/2)*R^2)
+    calc
+      a ≤ (ρ^N*(1+R)^N)*a := le_mul_of_one_le_left ha gain
+      _ ≤ (ρ^N*(1+R)^N)*(b*Real.exp (-λ*R^2)) :=
+        mul_le_mul_of_nonneg_left original
+          (mul_nonneg powρ (pow_nonneg (add_nonneg zero_le_one hR) _))
+      _ = (ρ^N*b)*((1+R)^N*Real.exp (-λ*R^2)) := by ring
+      _ ≤ (ρ^N*b)*(((N.factorial:ℝ)*Real.exp (1+1/(2*λ)))*
+          Real.exp (-(λ/2)*R^2)) :=
+        mul_le_mul_of_nonneg_left
+          (absorb_gaussian_power N hλ R hR) (mul_nonneg powρ hb)
+      _ = _ := (mul_assoc _ _ _).symm
+
+end EarlyZeroTail
+```
+
+The preceding late-order/first-h argument in this document applies to B0*M_N only after B0, lambda and the original derivative loss are genuinely uniform over the allowed future states. The actual h must then satisfy the original entrance threshold. An already chosen h is not changed retroactively; a zero error wallet still requires zero error.
+
+### 3. Buy the common damping from the actual early cell tube
+
+The existing compact_signed_raw_tube supplies the same compact H and its inclusion of all sufficiently close late raw hosts. In the proof of jointPhysicalHaarColumn_signed_tube, the existing works proof puts every host in H in the original cell's domain. Combine H with all original angular offsets a*theta, 0 <= a <= rho, theta in L. This is a compact set, and its map to the true imaginary Hessian is continuous there. At a=0 use work.1; at a>0 use the same cell fiber and a <= rho <= cell.scale.
+
+The actual [exists_spatialGaussian_floor](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/9757fd53889f12f666513ea2805f303b037a1d26/CriticalEmbedding/Endpoint/SpatialMaterialRows.lean#L31) then buys one lambda > 0 for the compact image of these true bilinear forms. Its proof covers empty compact sets and the zero-dimensional model. It is already imported through NativeAngularGround, so this use adds no import cycle. The auxiliary Fin 0 PolynomialMark below merely packages the form for the existing floor theorem; it does not change the physical mark.
+
+This block is inserted in the existing proof immediately after works. Its original 73dd context at lines 4559–4577 remains verbatim in 9757's jointPhysicalHaarColumn_signed_tube beginning at line 4703. Both original proof and audit agents checked the block.
+
+
+```lean
+  have dampingFloor : ∃ λ₀ > 0, ∀ a ∈ Icc (0:ℝ) ρ, ∀ θ ∈ L, ∀ w ∈ H,
+      ∀ y : Model, λ₀ * ‖y‖^2 ≤ markHessianForm
+        (cell.hessian (w,cell.sectionPoint w + a • θ))
+        (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM y y := by
+    let Θ := NativeMarkSource r cell.d
+    let Form := Model →L[ℝ] Model →L[ℝ] ℝ
+    let co := EuclideanSpace.equiv (Fin n) ℝ
+    let offsets : Set Θ := (fun p : ℝ × Θ ↦ p.1 • p.2) '' (Icc 0 ρ ×ˢ L)
+    have ko : IsCompact offsets :=
+      (isCompact_Icc.prod compact).image (continuous_fst.smul continuous_snd)
+    let W := offsets ×ˢ H
+    let node (p : Θ × JRaw) : JRaw × Θ := (p.2,cell.sectionPoint p.2+p.1)
+    let Q (p : JRaw × Θ) : Form := markHessianForm (cell.hessian p) co Complex.imCLM
+    let form (p : Θ × JRaw) : Form := Q (node p)
+    have hit (p : Θ × JRaw) (hp : p ∈ W) : node p ∈ cell.guard := by
+      obtain ⟨⟨a,θ⟩,⟨ha,ht⟩,off⟩ := hp.1
+      have work := works p.2 hp.2
+      change (p.2,cell.sectionPoint p.2+p.1) ∈ cell.guard
+      rw [←off]
+      change (p.2,cell.sectionPoint p.2+a•θ) ∈ cell.guard
+      by_cases az : a=0
+      · simpa only [az,zero_smul,add_zero] using work.1
+      · obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := work
+        exact (fiber a (lt_of_le_of_ne ha.1 (Ne.symm az)) (ha.2.trans small)).1 ht
+    have hQ : ContDiffOn ℝ ∞ Q cell.guard := by
+      have entries (i j : Fin n) :
+          ContDiffOn ℝ ∞ (fun p ↦ cell.hessian p i j) cell.guard :=
+        contDiffOn_pi.mp (contDiffOn_pi.mp rg.2.2.1 i) j
+      unfold Q markHessianForm materialPhaseBilinear
+      fun_prop
+    have cf : ContinuousOn form W := by
+      intro p hp
+      have sec := ((works p.2 hp.2).2.1).continuousAt.comp p continuous_snd.continuousAt
+      have cn : ContinuousAt node p := continuous_snd.continuousAt.prodMk
+        (sec.add continuous_fst.continuousAt)
+      exact ((hQ.contDiffAt (og.mem_nhds (hit p hp))).continuousAt.comp p cn).continuousWithinAt
+    let wrap (u : Form) : PolynomialMark (Fin 0) n (criticalDim n) :=
+      ⟨0,1,0,u,0,fun _ ↦ 0,fun _ ↦ 0⟩
+    have sw : PolynomialMarkSmooth wrap :=
+      ⟨contDiff_const,contDiff_const,contDiff_const,contDiff_id,contDiff_const,
+        fun _ ↦ contDiff_const,fun _ ↦ contDiff_const⟩
+    have posForm : ∀ u ∈ form '' W, ∀ y : Model, y ≠ 0 → 0 < (wrap u).damping y y := by
+      rintro _ ⟨p,hp,rfl⟩ y hy
+      have work := works p.2 hp.2
+      have sample := work.2.2.2.2.2.2.2.2.2.2.2.1
+      have test := (sample (node p) (hit p hp)).1
+      exact markHessianForm_definite (cell.hessian (node p)) co
+        test.2.2.1 test.2.2.2.2.1 y hy
+    obtain ⟨λ₀,hλ,low⟩ := exists_spatialGaussian_floor wrap sw (form '' W)
+      ((ko.prod kH).image_of_continuousOn cf) posForm
+    refine ⟨λ₀,hλ,?_⟩
+    intro a ha θ hθ w hw y
+    have mem : (a•θ,w) ∈ W := ⟨⟨(a,θ),⟨ha,hθ⟩,rfl⟩,hw⟩
+    exact low _ ⟨(a•θ,w),mem,rfl⟩ y
+```
+
+The public signed_tube theorem currently returns a signed integrated-column floor. That returned scalar is a different quantity. A subsequent purchaser must carry dampingFloor in the same scope, or return this same witness together with its same H data. The integrated Haar weight floor and the coordinate margin gamma cannot substitute for the Hessian bound. Across the finite EARLY cells, use the already existing positive_floor_on_finset. A later finite cover's cardinality does not replace the early template inventory.
+
+When reading this floor on a global raw extension, use the original core or an actual neighborhood where its gate equals one. A smooth extension can have damping zero outside its guard. Even if a common lambda is known, it does not imply lambda <= E.floor.choose for an arbitrary independently chosen existential witness. Pass the explicit lambda and its coercivity proof to the original angular-menu supplier when uniformity is required.
+
+### 4. Preserve the full raw witness at its first selection
+
+The 9757 Address.haar_field proof still constructs the original shader but returns only Nonempty MaterialHaarField at lines 7105–7116; the constructor at lines 7179–7187 still returns only shader. Ordinary and anchored consumers take .some at lines 8696 and 9126. The mean mark's direction and mass can be recovered from realizes/mark_eq at the actual shifted angle point, but its combined polarization and scalar Gaussian mass do not identify the complete complex Hessian, the separate offset or both ground functions.
+
+A minimal private stronger provider returns the same shader with these four whole-function identities. The old public header remains available through a forgetful wrapper. The strengthened header below uses the original FixedHaarColumns variables; its body is the existing haar_field body with only the final shader witness changed to shader,rfl,rfl,rfl,rfl.
+
+
+```lean
+private theorem OriginalTerminalTemplates.Address.haar_field_components
+    (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)
+    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
+    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
+    (y:Model) (v:Vg) (rad:ℝ) (box:addr.Box registry N y v rad) :
+    let ν := compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d)
+    let mark := OriginalTerminalTemplates.Address.haarMark (registry:=registry) (addr:=addr) (N:=N)
+    0<ν univ ∧ (∃ f : MaterialHaarField N eb tile.d (bodies i baseₗ tile.d) (Metric.ball y rad) rr mark,
+      f.offset = (fun z ↦ tile.sectionPoint (frozen_mean_jet N rawStem z)) ∧
+      f.frequency = (fun p ↦ birth.chart (1,tile.angle (frozen_mean_point (N:=N) tile rawStem p))) ∧
+      f.angular.hessian = (fun p ↦ tile.hessian (frozen_mean_point (N:=N) tile rawStem p)) ∧
+      f.angular.right = (fun p ↦ tile.right (frozen_mean_point (N:=N) tile rawStem p))) ∧
+    ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
+    ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
+      ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧
+        0<(if side then (1:ℝ) else -1)*N.primaryColumn z ν (mark z) w := by
+  classical
+  subst j₀
+  intro ν₀ mark₀
+  let source := issued.source addr.center.val
+  let cell := issued.cell addr.center
+  let l : pencilShellAt i := baseₗ
+  let r := rr
+  let sg : ℝ := if side then 1 else -1
+  let w := addr.mark
+  let T := addr.action
+  let law := laws i
+  let support := bodies i
+  have hr := issued.positive
+  obtain ⟨_,_,hscale,_,op,sm,_⟩ := issued.paid addr.center
+  obtain ⟨hrad,dom,price⟩ := box
+  let Bdy := support l cell.d
+  let ν := compactMaterialHaar Bdy (law l cell.d)
+  letI : (law l cell.d).IsAddHaarMeasure := isHaar l cell.d
+  letI : CompactSpace Bdy := isCompact_iff_compactSpace.mp (compact l cell.d)
+  letI : IsFiniteMeasure ν := (compactMaterialHaar_spec Bdy (law l cell.d) (compact l cell.d)).1
+  let stem := (w,T)
+  let jet := frozen_mean_jet N stem
+  let offset := fun z => cell.sectionPoint (jet z)
+  let markPoint := fun (z : Model) (t : Bdy) => (jet z,offset z+r • t.val)
+  let ξ := fun z (t : Bdy) => source.chart (1,cell.angle (markPoint z t))
+  let geom := EuclideanSpace.equiv (Fin n) ℝ
+  let damp := fun z (t : Bdy) => markHessianForm (cell.hessian (markPoint z t)) geom Complex.imCLM
+  let mark := fun z (t : Bdy) => N.complexColumnMark z (ξ z t) (cell.right (markPoint z t) 0)
+    (cell.right (markPoint z t) 1) (1*nativeGaussianMass (damp z t)*1)
+  have one (z : Model) (hz : z∈Metric.ball y rad) :
+      Integrable (fun t : Bdy => N.primaryIntegrand z (mark z t)) ν ∧ 0<ν univ ∧
+      ∀ w'∈Metric.ball v rad,(∀ t : Bdy,0<sg*N.primaryIntegrand z (mark z t) w') ∧
+        0<sg*N.primaryColumn z ν (mark z) w' := by
+    obtain ⟨works,read⟩ := price z hz
+    let co := (stdOrthonormalBasis ℝ (N.row z).ker).repr.toContinuousLinearEquiv
+    obtain ⟨int,mass',col⟩ := purchased_angular_column (N:=N) (hy:=dom hz)
+      (metric:=met) (basis:=eb) (source:=source) (cell:=cell) (stem:=stem)
+      (opened:=op) (smooth:=sm) (works:=works) metricPos (compact l cell.d)
+      (mass l cell.d) geom co r hr hscale 1 zero_lt_one (fun _ => 1) continuous_const (fun _ => zero_lt_one)
+    refine ⟨int,mass',?_⟩
+    intro w' hw'
+    exact col sg w' (fun t => hr.trans (read w' hw' r hr.le le_rfl t.val t.property))
+  have yc : y∈Metric.ball y rad := Metric.mem_ball_self hrad
+  let O := Metric.ball y rad
+  let G := frozen_purchased_angular_field (N:=N) (hy:=dom yc) (metric:=met) (basis:=eb)
+    (source:=source) (cell:=cell) (stem:=stem) (opened:=op) (smooth:=sm) (works:=(price y yc).1) metricPos
+  let Z := NativeMarkSource 96 cell.d
+  let site : Z × Model → Model × Z := fun p => (p.2,offset p.2+r • p.1)
+  let W := Prod.snd ⁻¹' O ∩ site ⁻¹' G.guard
+  have offsetSmooth : ContDiffOn ℝ ∞ offset O := by
+    intro z hz
+    exact ((price z hz).1.2.1.comp z
+      ((frozen_mean_jet_smooth N stem).contDiffAt (N.openDomain.mem_nhds (dom hz)))).contDiffWithinAt
+  have reg : ContDiffOn ℝ ∞ site (Prod.snd ⁻¹' O) :=
+    contDiffOn_snd.prodMk ((offsetSmooth.comp contDiffOn_snd (fun _ h => h)).add (contDiffOn_fst.const_smul r))
+  have openD : IsOpen (Prod.snd ⁻¹' O : Set (Z×Model)) := Metric.isOpen_ball.preimage continuous_snd
+  have openW : IsOpen W := reg.continuousOn.isOpen_inter_preimage openD G.isOpen_guard
+  have mj := G.unitColumn_smooth.comp (reg.mono (show W⊆Prod.snd ⁻¹' O from inter_subset_left))
+    (show MapsTo site W G.guard from fun _ h => h.2)
+  have joint (z : Model) (hz : z∈O) (t : Bdy) : (t.val,z)∈W := by
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := (price z hz).1
+    exact ⟨hz,dom hz,(fiber r hr hscale).1 t.property⟩
+  let shader : MaterialHaarField N eb cell.d Bdy O r mark :=
+    { anchor:=(y,offset y), frequency:=fun p => source.chart (1,cell.angle (frozen_mean_point (N:=N) cell stem p)),
+      angular:=G, offset:=offset, offsetSmooth:=offsetSmooth, inside:=fun z hz t => (joint z hz t).2,
+      realizes:=by
+        intro z hz t
+        change N.complexColumnMark z (ξ z t) _ _ (1*nativeGaussianMass (damp z t)*1)=
+          N.complexColumnMark z (ξ z t) _ _ (nativeGaussianMass (damp z t))
+        simp only [one_mul,mul_one] }
+  refine ⟨(one y yc).2.1,⟨shader,rfl,rfl,rfl,rfl⟩,?_,fun z hz => ⟨(one z hz).1,(one z hz).2.2⟩⟩
+  apply (compact_parameter_integral_smoothOn ν W openW O Metric.isOpen_ball
+    (fun p => G.unitColumn (site p)) mj ((↑) : Bdy→Z) continuous_subtype_val joint).congr
+  intro z hz
+  apply integral_congr_ae
+  exact ae_of_all _ fun t => by
+    have same := G.unitColumn_same (site (t.val,z)) 1 1
+    simpa only [one_mul,one_smul] using same
+```
+
+```lean
+theorem OriginalTerminalTemplates.Address.haar_field
+    (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)
+    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
+    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
+    (y:Model) (v:Vg) (rad:ℝ) (box:addr.Box registry N y v rad) :
+    let ν := compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d)
+    let mark := OriginalTerminalTemplates.Address.haarMark (registry:=registry) (addr:=addr) (N:=N)
+    0<ν univ ∧ Nonempty (MaterialHaarField N eb tile.d (bodies i baseₗ tile.d) (Metric.ball y rad) rr mark) ∧
+    ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
+    ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
+      ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧
+        0<(if side then (1:ℝ) else -1)*N.primaryColumn z ν (mark z) w := by
+  have h := addr.haar_field_components (registry:=registry) (N:=N)
+    metricPos stressEq isHaar compact mass y v rad box
+  exact ⟨h.1,⟨h.2.1.choose⟩,h.2.2⟩
+```
+
+The exact original provider body plus the old public wrapper was reconstructed from the fixed 73dd source as an in-memory replacement, with no remote source mutation. Its four rfl identities remain the same in 9757. At first selection the consumer uses
+
+
+```lean
+  have paid (j : Fin count) := (anchors.frozen (idx j).val).haar_field_components
+    (registry:=book) (N:=N) metricPos stressEq isHaar compact mass
+    y (direction j) (rad j) (box j)
+  let field (j : Fin count) := (paid j).2.1.choose
+  have components (j : Fin count) := (paid j).2.1.choose_spec
+```
+
+and constructs P.original from this same field. For the new 9757 anchored path, preserve material_haar_room_covering's exact graph/body/forcing conclusions and its WindowReceipt. Append the four identities, and, where needed, the full sheetPolynomial HEq, to that same result. The with_window and on_ball strong consumers forward the same P/menu/receipt/raw tuple; old public wrappers discard only the additional raw proof. In particular on_ball must keep P.window equal to the supplied ball. It must not substitute an empty body or a newly shrunken room.
+
+The full ambient raw identity is obtained while P's arity and sampling radius are still definitionally those of the original cell. The original sampling radius r is not the observation radius rad j. Unfold sheetPolynomial and NativeAngularField.realGround, rewrite the four field equalities, and use one_smul. The complete original-address target and local proof were source-reviewed:
+
+
+```lean
+          ∀ j : Fin P.count,
+            let adr := trace.address j
+            let tpl := book.template i true adr.room
+            let cell := tpl.cell adr.center
+            let src := tpl.source adr.center.val
+            HEq (fun (z : Model) (θ : NativeMarkSource 96 (P.arity j)) (d : ℝ) ↦
+              P.sheetPolynomial j 1 (z,(P.original j).offset z + P.samplingRadius • θ) d)
+              (fun (z : Model) (θ : NativeMarkSource 96 cell.d) (d : ℝ) ↦
+                let jet := frozen_mean_jet N (adr.mark,adr.action) z
+                let hit := (jet,cell.sectionPoint jet + r • θ)
+                let ξ := src.chart (1,cell.angle hit)
+                let H := cell.hessian hit
+                let co := EuclideanSpace.equiv (Fin n) ℝ
+                (⟨d,1,ξ,markHessianForm H co Complex.imCLM,
+                  markHessianForm H co Complex.reCLM,
+                  (fun _ ↦ N.groundVector z ξ (cell.right hit 0)),
+                  (fun _ ↦ N.groundVector z ξ (cell.right hit 1))⟩ :
+                  PolynomialMark (Fin 1) n (criticalDim n)))
+```
+
+```lean
+    intro j
+    apply heq_of_eq
+    funext z θ d
+    let u := (z, (field j).offset z + r • θ)
+    let co := EuclideanSpace.equiv (Fin n) ℝ
+    obtain ⟨hO,hξ,hH,hR⟩ := (paid j).2.1.choose_spec
+    change (⟨d, 1, (1 : ℝ) • (field j).frequency u,
+      (1 : ℝ) • markHessianForm ((field j).angular.hessian u) co Complex.imCLM,
+      (1 : ℝ) • markHessianForm ((field j).angular.hessian u) co Complex.reCLM,
+      (fun _ ↦ (1 : ℝ) • N.groundVector z ((field j).frequency u) ((field j).angular.right u 0)),
+      (fun _ ↦ (1 : ℝ) • N.groundVector z ((field j).frequency u) ((field j).angular.right u 1))⟩ :
+      PolynomialMark (Fin 1) n (criticalDim n)) = _
+    change (field j).offset = _ at hO
+    change (field j).frequency = _ at hξ
+    change (field j).angular.hessian = _ at hH
+    change (field j).angular.right = _ at hR
+    simp only [u, hO, hH, hR, hξ, one_smul] <;> rfl
+```
+
+**The currently running construction also has a separate choice path.** Election.original_prepared_spatial_tables calls FullNormalMeanLocalPayment.material_haar_room_at_radius. In 9757 Measured lines 10469–10535, FullNormalMeanPaymentAt calls ActualNormalBox.haar_column_with_field at line 10506, takes another field via (col j).2.1.some at line 10511, and installs it in the actual P.original at lines 10524–10532. Strengthening only the Address path does not repair this path. Its original ActualNormalBox decomposition and shader must carry the same component witness through that first construction, or the program must consume its original early anchored witness at the first purchase. Two separately obtained existential rooms cannot be identified afterwards. This edge remains OPEN; no arbitrary already-selected P or R is claimed to have the extra identities.
+
+The actual OriginalSpatialSiteRoom has whole-function stress and constant-metric identities. Those can be used for the actual R. Generic reached-room interfaces that only identify metric at the center cannot supply all nearby raw derivatives from that single equality.
+
+### 5. Preserve the original fixed cutoff before selecting states
+
+The actual factory at 9757 Election lines 1774–1783 uses the fixed bump with inner radius 1 and outer radius 2:
+
+
+```lean
+  let χb : ContDiffBump (0:Model) := ⟨1,2,one_pos,by norm_num⟩
+  let χ₀ : Model → ℝ := fun z => χb z
+```
+
+PreparedSpatialTables currently returns only Nonempty GroundWindow, which hides the equality W.cut=chi0. The narrow candidate strengthens the FIRST construction to return the same W together with this rfl equality; its old public wrapper drops the equality. Pass this same W into each OriginalSpatialSiteRoom, and choose the room with choose/choose_spec from the stronger existential. The original source, signed window, forcing and P remain the same witnesses.
+
+All later groundPacket, spatialFamily, dividedGaussian, powerGaussianFamily and angularMenu definitions retain that same cutoff. The full chain needs no new angular law or second Gaussian family. It does not identify distinct floor.choose values. For a fixed dimension and finite grade, either pass chi0 directly to finite_polynomial_growing_tail or pay its jets on its compact tsupport with the existing compact coefficient price theorem, using the zero germ off support. No new assumed early cutoff-jet budget is introduced.
+
+### 6. Original compact parameters and the real price ledger
+
+For the actual Fin 1 sheet, the complete nontrivial raw parameters are frequency, both Hessian parts and the two actual ground vectors; width and signed weight occupy distinct coordinates. A universal projection into PolynomialMark is smooth. On the original compact geometric image, bounded width and a normalized signed-weight interval, the existing finite_polynomial_growing_tail with tail order zero buys a single price for every 0 < rho <= 1. A local projection candidate is
+
+
+```lean
+  let Form := Model →L[ℝ] Model →L[ℝ] ℝ
+  let Γ := StrongDual ℝ Model × (Form × (Form × (Amb × Amb)))
+  let Param := ℝ × (ℝ × Γ)
+  let rd (p : Param) : PolynomialMark (Fin 1) n (criticalDim n) :=
+    ⟨p.1,p.2.1,p.2.2.1,p.2.2.2.1,p.2.2.2.2.1,
+      fun _ => p.2.2.2.2.2.1,fun _ => p.2.2.2.2.2.2⟩
+  have smoothRD : PolynomialMarkSmooth rd := by
+    refine ⟨?_,?_,?_,?_,?_,?_,?_⟩ <;> dsimp [rd] <;> first | fun_prop | intro _; fun_prop
+  let Kp : Set Param := Icc (-cap) cap ×ˢ (Icc (-1:ℝ) 1 ×ˢ geom '' Kh)
+  have kKp : IsCompact Kp := isCompact_Icc.prod (isCompact_Icc.prod
+    (kh.image_of_continuousOn (smoothGeom.mono khW).continuousOn))
+  obtain ⟨B₀,hB₀,hInt,hGerm,hAt,bnd⟩ := finite_polynomial_growing_tail
+    rd smoothRD χ hcompact hs plateau coordinate grades multi u t Kp kKp hλ floor M 0
+  have base {ρ₀:ℝ} (hr : ρ₀ ∈ Ioc (0:ℝ) 1) (p:Param) (hp:p∈Kp) (y:Model)
+      (k:ℕ) (hk:k≤M) := bnd (h:=ρ₀) (ν:=1) hr zero_le_one p hp y k hk
+```
+
+Here Kh, its compactness, its inclusion in the original open guard, and the actual smooth geom map are paid data, not newly assumed facts about an arbitrary late state. The floor on Kp is read from the actual preimage in geom '' Kh. For true geometric component jets the existing generic compact price theorem can be used directly:
+
+
+```lean
+  obtain ⟨gCost,hgCost,gJets⟩ :=
+    CriticalEmbedding.Convergence.exists_compact_coefficient_jet_price
+      (fun _ : Unit => Kh) (fun _ => kh) (fun _ => geom)
+      (fun _ x hx => smoothGeom.contDiffAt (openW.mem_nhds (khW hx))) 0 M
+  have geoPrice (j : ℕ) (hj : j ≤ M) (x) (hx : x ∈ Kh) :
+      ‖iteratedFDeriv ℝ j geom x‖ ≤ gCost := by
+    simpa only [Nat.add_zero] using gJets () j hj x hx
+```
+
+The complete Haar integral's norm bound is not a bound for each unintegrated Hessian or ground parameter. Likewise the N=0 cutoff-difference estimate does not by itself bound the uncut slot; the original fullSlot_mixed_price and positionMassDensity_price supply the latter.
+
+For a genuine same-window, all-required-derivative signed-density price D_h >= 1, one may normalize that density by the SAME constant D_h throughout the entire (s,z,theta) window, put it in [-1,1], and restore D_h once using linearity in the mark weight. A pointwise absolute value bound pays only order zero. This step uses no square root and retains negative coefficients.
+
+The weighted spatial host charge is already implemented. Using only a row price through m+1 and a frame price through m gives
+R_H=max(max norm(stem) (max R (R/v))) S.
+If the actual derivative row has its own price R1, the newer frozen_mean_host_weighted_of_jet uses max R R1 instead. The generic chain charge is m!*outerPrice*(1+(m+1)*R_H)^m. The full reader multiplication pays its own original 2^m factor once. Original density, raw mark weight and original angular mass are restored once each; quantities already absorbed in a C from the angular integral are not multiplied again.
+
+The actual funded-normal construction has a source-level frame norm <=1 bound under its original funding, normalization and same-frame identities. This can place that frame in a fixed early ball only after those real hypotheses are matched. Smoothness/normality of an arbitrary NormalMeanChart.frame does not imply it. Positive-order frame bounds, metric-row inverse bounds and actual nominal closeness still come from the same run.
+
+For fixed d and rho, observer differentiation introduces no derivative of rho. For the moving-width Taylor path s -> (s,z-s*Y), the direction is (1,-Y). Recentering Y only removes an unbounded zeroth coordinate from a chain estimate; it does not erase the factor max(1,norm(Y))^(q+1). Gaussian damping can absorb that offset factor at a paid rate. If only a v-weighted spatial/mixed estimate is available, conversion to ordinary width derivatives ALSO costs v^(-l), l <= q+1, or equivalently uses the anisotropic direction (1,-Y/v). This scale factor cannot be absorbed into a state-uniform Gaussian constant. Some-offset slots already differentiate the original mass once, so the corresponding extra raw derivative order remains charged.
+
+The nominal reader window in original_anchored_prices was explicitly purchased at order zero. Higher reader order can use finite_nominal_mean_reader_jet_window and original_mean_reader_at_reached_row, but the actual state must lie in that same smaller purchased window. The actual observation set must also lie in the required site.obs if a price from the original MTJ demand theorems is used; the current partition buffer alone only states the normal-domain/chart inclusion. Positive sharedTargets rows require the real recurrence prices being pursued on B05's existing node.
+
+The new 511-moment interpolation is a separate curvature estimate. Its actual source-table read is 512+k+2 and it requires J+514 <= the next block's grade, together with the original amplitude cap. It does not add 511 derivatives to the outer-integral DCT and does not automatically buy both Gaussian plan caps.
+
+### 7. Native evidence and the one resumed original gate
+
+Own previous request 7509277062 remains the terminal service error 7509819295 at fixed 7bf6b2da. The last actual own Lean failure is still 7508189717 -> 7508816366, fixed 5deb4744: lake 91.88s/exit1, total124s, and no executed 43-name query batch. The earlier seven import failures and their minimal source repairs remain in the record.
+
+External D7512109861 ended in worker error 7513114646 with only a remote-pool TimeoutExpired stack. It has no normal lake exit or query evidence. The next D7513311774 at fixed951d801f produced an actual FAIL receipt 7513442474. Root read the entire immutable b29542a7156e7f984408b3ab8ae646361d831cae/runs/20261208-095959-c7513311774 receipt and build.log: 516237 characters / 7417 split lines, one lake step, 277.51s/exit1, total310.32s, and zero executed requested post-build queries. The errors are RewrittenMasterSparse:93 whnf/200000 and the subsequent :189 unknown rewritten_master_graph. The requested four names in receipt metadata do not mean their query ran. In-source recovery output for ae_short_master_rank containing reduced_master_rank is not a clean acceptance result.
+
+The root also read both Sparse versions: main707afe199dbc1cda49e74f5723f4dd21e5396f36 only adds a local maxHeartbeats800000 option; removing that line reproduces the tested source exactly. This is D's existing change, not a change by this window. Its mathematical signature and source proof are unchanged. The original proof agent is preparing a same-signature default-budget abstract-support alternative for D; neither source version is treated as a native PASS.
+
+The actual complete Lean log confirms that the existing service can execute again. After fresh main, all-three-owned-file equality, the old request's full body, and the current queue were checked, the root submitted exactly one renewed own request:
+[7513865646](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7513865646),
+fixed707afe199dbc1cda49e74f5723f4dd21e5396f36,
+target CriticalEmbedding.Endpoint.MaterialTargetJets,
+the same 43 names in the same order.
+Its full body was read back exactly. It is PENDING at this checkpoint; it is not an unchanged-failure duplicate of D's different target and is not acceptance of MTJ. No second own request is issued while it is pending.
+
+Continue on the existing node: consume the native result and repair the current core through its path owner; preserve full raw/cutoff provenance on the actual first-choice path; purchase the actual early uniform geometric and derivative budgets. No status-only Issue2 post, new process, new public export, or alternative global history is introduced.
+
+
+### 8. A same-signature abstract-support alternative for D's actual timeout
+
+This is a source-only handoff to the existing RewrittenMasterSparse owner. It is not installed in MTJ or a new companion file. The actual default-200000 failure identifies the whole rewritten_master_graph declaration, not a proved tactic-level hotspot. The alternative separates its existing finite-set geometry from the later physical matrix instantiation; no claim is made that this refactoring has already cured the runtime limit.
+
+The helper uses the public retainedRows, retainedRows_card, missing_row, trim, trim_card and trim_sum declarations from FundedSparseInventory, already in the original import/open scope. It never calls RewrittenRowBudget's private helper. Its retained row count is 7000039*n, and 7000039*846=5922032994 stays below the original 6000000000 constant.
+
+
+```lean
+private theorem master_common_support {Z F : Type*} [Fintype Z] [Fintype F]
+    (hn : 9 ≤ n) (split : Fin v ≃ Z ⊕ F) (K : Finset Z)
+    (whole : Fin v → Finset (Fin v))
+    (degree : ∀ i, (whole i).card ≤ extendedDegree (oldDegree n) + 1)
+    (size : Fintype.card F ≤ 7000000*n) (active : K.card ≤ 39*n) :
+    ∃ g : SparseStarMenu n v 6000000000 (extendedDegree (oldDegree n)),
+      ∀ i j, j ∉ g.val i → j ∉ whole i ∨ ∃ z : Z, split i = Sum.inl z ∧ z ∉ K := by
+  let rows := retainedRows split K
+  let g := trim whole rows
+  have rowSize : rows.card ≤ 7000039*n := by
+    have h := retainedRows_card split K
+    change rows.card ≤ _ at h
+    omega
+  have area : (∑ i, (g i).card) ≤ 6000000000*n*(Nat.sqrt n+1) := by
+    calc
+      _ ≤ rows.card*(846*(Nat.sqrt n+1)) := trim_sum whole rows _
+        (fun i => (degree i).trans (closed_star_846 hn))
+      _ ≤ (7000039*n)*(846*(Nat.sqrt n+1)) := Nat.mul_le_mul_right _ rowSize
+      _ = (7000039*846)*n*(Nat.sqrt n+1) := by ring
+      _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
+  refine ⟨⟨g, fun i => (trim_card whole rows i).trans (degree i), area⟩, ?_⟩
+  intro i j hj
+  by_cases hi : i ∈ rows
+  · exact Or.inl fun h => hj (by simpa only [g, trim, if_pos hi] using h)
+  · obtain ⟨z, eq, hz⟩ := missing_row split K i hi
+    exact Or.inr ⟨z, eq, hz⟩
+```
+
+Keep the tested public header EXACTLY. Its complete replacement body below obtains one g before introducing h,u,v'. Retained rows use the original M1_supported; deleted rows use M1_ordinary_zero and the same original vanishing coefficients. The two Hessian banks therefore use one shared graph and keep every original support bound.
+
+
+```lean
+theorem rewritten_master_graph (hn : 9≤n) (pos : 0<n)
+    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
+    (en : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) (w : Fin q → ℝ)
+    (hw : unrelatedCount (ordinarySlots name) w ≤ 3*n) :
+    let Δ := extendedDegree (oldDegree n)
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+    ∃ g : SparseStarMenu n v 6000000000 Δ, ∀ h u v' : Fin 2 → Fin (count n) → ℝ,
+      let Z := masterEquation layout en (keptScale c o) (name.trans (fullEquiv o)) w h u v'
+      ∀ i j, j ∉ g.val i → paddedSquare f Z (e i) (e j) = 0 := by
+  intro Δ layout f
+  let W := I₀ ⊕ Edge (oldIncidence pos)
+  let allName := (Fintype.equivFin (FullPositions n pos W)).symm
+  let reduced := name.trans (fullEquiv (inc := oldIncidence pos) o)
+  let z := ambientCoefficient (nameInclusion o reduced allName) w
+  let K := activeOrdinary allName z
+  let split : Fin v ≃ W ⊕ PhysicalVertices n Empty := e.trans splitOrdinary
+  let S : PhysicalVertices n W → Finset (PhysicalVertices n W) :=
+    fullStar (oldStar (oldIncidence pos)) layout
+  let star (i : Fin v) := (S (e i)).map e.symm.toEmbedding
+  have degree (i : Fin v) : (star i).card ≤ Δ+1 := by
+    rw [show (star i).card = (S (e i)).card from Finset.card_map _]
+    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (Nat.le_succ _)
+  have hA : Fintype.card (RetainedPlanePoint n) ≤ 36*n := by
+    have hp := oldVertexCount_le pos
+    rw [Nat.card_sum,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at hp
+    omega
+  have hkeep : K.card ≤ 39*n := by
+    have counts := padded_active_bound o (name.trans (fullEquiv o)) allName w
+    rw [genuineActive_original] at counts
+    have original : (activeOrdinary name w).card ≤ 3*n := (activeOrdinary_card name w).le.trans hw
+    exact counts.trans ((Nat.add_le_add original hA).trans (by omega))
+  obtain ⟨g, outside⟩ := master_common_support hn split K star degree
+    (special_card_le pos) hkeep
+  refine ⟨g, ?_⟩
+  intro h u v' Z i j hj
+  let L₀ : Fin 2 → Layout (Fin (colors n+12)) (Quints n) (Triples n) := layout
+  let h₀ : Fin 2 → Fin (colors n+12) → ℝ := h
+  let u₀ : Fin 2 → Fin (colors n+12) → ℝ := u
+  let v₀ : Fin 2 → Fin (colors n+12) → ℝ := v'
+  have matrixEq := padded_master_equation (inc:=oldIncidence pos) (I₀:=I₀)
+    (Q:=Quints n) (T:=Triples n) (m:=colors n) L₀ en c o reduced allName w h₀ u₀ v₀
+  have entry : paddedSquare f Z (e i) (e j)=masterEquation L₀ en c allName z h₀ u₀ v₀ (e i) (e j) :=
+    congrArg (fun B : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => B (e i) (e j)) matrixEq
+  apply entry.trans
+  rcases outside i j hj with hstar | ⟨s, hs, hoff⟩
+  · apply M1_supported layout en c hc allName z h u v' (e i) (e j)
+    intro hh
+    exact hstar (Finset.mem_map.mpr ⟨e j, hh, e.symm_apply_apply j⟩)
+  · rw [show e i = ordinaryVertex s from splitOrdinary.injective hs]
+    apply M1_ordinary_zero layout en c allName z h u v' s _ (e j)
+    by_contra hne
+    exact hoff (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne⟩)
+```
+
+Both original proof and audit agents checked the public helper visibility, actual splitOrdinary/special_card_le instantiation, matrix entry equality and the existential/universal order. No native run has tested this candidate. If D chooses to test the default-budget alternative against 707afe, remove that commit's local maxHeartbeats800000 line before inserting the private helper; otherwise the option would merely attach to the new helper. The existing D commit is preserved, and this window issues no duplicate D build request.
