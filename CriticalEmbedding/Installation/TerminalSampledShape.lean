@@ -2614,7 +2614,9 @@ private theorem native_funded_room_partition_support :
       (atlas.chart (rooms.chart a.val)).source ∩
         (atlas.chart (rooms.chart a.val)) ⁻¹' (roomBase a.val)
     ∃ part : SmoothPartitionOfUnity (↥rooms.centers) IM M (univ : Set M),
-      part.IsSubordinate patch ∧ (∀ x : M, ∑ a, part a x = 1) ∧
+      (part.IsSubordinate patch ∧
+        ∀ a,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x : M => Real.sqrt (part a x))) ∧
+      (∀ x : M, ∑ a, part a x = 1) ∧
       ∀ (c : «ι» → Model) (s₀ : Scale) (a : ↥rooms.centers),
         let i := rooms.chart a.val
         let e := atlas.nativeCharts c s₀ i
@@ -2631,8 +2633,51 @@ private theorem native_funded_room_partition_support :
     intro x _
     obtain ⟨a,ha,inSource,inBall⟩ := rooms.covers x
     exact mem_iUnion.mpr ⟨⟨a,ha⟩,inSource,inBall⟩
-  obtain ⟨part,sub⟩ := SmoothPartitionOfUnity.exists_isSubordinate IM isClosed_univ patch opened covered
-  refine ⟨part,sub,fun x => by simpa only [finsum_fintype] using part.sum_eq_one (mem_univ x),?_⟩
+  obtain ⟨θ₀,sub₀⟩ := SmoothPartitionOfUnity.exists_isSubordinate IM isClosed_univ patch opened covered
+  let den := fun x : M => ∑ a : ↥rooms.centers,(θ₀ a x)^2
+  have hden (x : M) : 0 < den x := by
+    obtain ⟨a,ha⟩ := θ₀.exists_pos_of_mem (mem_univ x)
+    exact (sq_pos_of_pos ha).trans_le (Finset.single_le_sum
+      (s:=Finset.univ) (f:=fun b : ↥rooms.centers=>(θ₀ b x)^2)
+      (fun b _=>sq_nonneg _) (Finset.mem_univ a))
+  have denReg : ContMDiff IM 𝓘(ℝ,ℝ) ∞ den :=
+    contMDiff_finsetSum (t := Finset.univ) (fun a _=>(θ₀ a).contMDiff.pow 2)
+  let amp₀ := fun (a : ↥rooms.centers) (x : M) => θ₀ a x / Real.sqrt (den x)
+  have ampNonneg (a) (x) : 0 ≤ amp₀ a x := div_nonneg (θ₀.nonneg a x) (Real.sqrt_nonneg _)
+  have ampReg (a) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (amp₀ a) := by
+    intro x
+    have sr : ContDiffAt ℝ ∞ (fun t : ℝ => (Real.sqrt t)⁻¹) (den x) :=
+      (Real.contDiffAt_sqrt (hden x).ne').inv (Real.sqrt_pos.mpr (hden x)).ne'
+    simpa only [amp₀,div_eq_mul_inv] using
+      ((θ₀ a).contMDiff x).mul (sr.contMDiffAt.comp x (denReg x))
+  have squaredSum (x : M) : ∑ a : ↥rooms.centers,(amp₀ a x)^2 = 1 := by
+    calc
+      (∑ a : ↥rooms.centers,(amp₀ a x)^2) = den x / den x := by
+        simp only [amp₀,div_pow,←Finset.sum_div,Real.sq_sqrt (hden x).le,den]
+      _ = 1 := div_self (hden x).ne'
+  let part : SmoothPartitionOfUnity (↥rooms.centers) IM M (univ : Set M) := {
+    toFun := fun a => ⟨fun x => (amp₀ a x)^2,(ampReg a).pow 2⟩
+    locallyFinite' := locallyFinite_of_finite _
+    nonneg' := fun _ _ => sq_nonneg _
+    sum_eq_one' := fun x _ => by simpa only [finsum_fintype] using squaredSum x
+    sum_le_one' := fun x => by simpa only [finsum_fintype] using (squaredSum x).le }
+  have sameSupp (a : ↥rooms.centers) : tsupport (part a)=tsupport (θ₀ a) := by
+    apply congrArg closure
+    ext x
+    change (amp₀ a x)^2≠0 ↔ θ₀ a x≠0
+    constructor
+    · intro h nz
+      exact h (by simp only [amp₀,nz,zero_div,zero_pow (by decide : 2≠0)])
+    · intro h
+      exact pow_ne_zero 2 (div_ne_zero h (Real.sqrt_pos.mpr (hden x)).ne')
+  have sub : part.IsSubordinate patch := fun a => (sameSupp a).subset.trans (sub₀ a)
+  have rootReg (a : ↥rooms.centers) :
+      ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x : M => Real.sqrt (part a x)) := by
+    have same : (fun x : M => Real.sqrt (part a x))=amp₀ a :=
+      funext (fun x => Real.sqrt_sq (ampNonneg a x))
+    rw [same]
+    exact ampReg a
+  refine ⟨part,⟨sub,rootReg⟩,fun x => by simpa only [finsum_fintype] using part.sum_eq_one (mem_univ x),?_⟩
   intro c s₀ a i e K V
   have ins : tsupport (part a) ⊆ e.source := fun x hx => (sub a hx).1
   refine ⟨(isClosed_tsupport (part a)).isCompact.image_of_continuousOn (e.continuousOn.mono ins),?_,?_⟩
@@ -2654,7 +2699,9 @@ private theorem native_funded_room_sampling_domains :
     let patch := fun l : ↥rooms.centers => (atlas.chart (rooms.chart l.val)).source ∩
       (atlas.chart (rooms.chart l.val)) ⁻¹' roomBase l.val
     ∃ part : SmoothPartitionOfUnity (↥rooms.centers) IM M (univ : Set M),
-      part.IsSubordinate patch ∧ (∀ x : M, ∑ l, part l x=1) ∧
+      (part.IsSubordinate patch ∧
+        ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x : M => Real.sqrt (part l x))) ∧
+      (∀ x : M, ∑ l, part l x=1) ∧
       ∀ (c : «ι» → Model) (scale : Scale) (l : ↥rooms.centers)
         {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] (rawForce : Model → E₁),
     let i := rooms.chart l.val
@@ -6255,8 +6302,9 @@ private abbrev native_funded_room_history_result
     (starts : Tg.ids → Model → Local) (j : ℕ) (ηRow r tol Kname qRad : ℝ)
     (high : ℕ → ℕ → ℝ) : Prop :=
     ∃ part : SmoothPartitionOfUnity (↥rg.centers) IM M (univ : Set M),
-      part.IsSubordinate (fun l => (ag.chart (rg.chart l.val)).source ∩
+      (part.IsSubordinate (fun l => (ag.chart (rg.chart l.val)).source ∩
         (ag.chart (rg.chart l.val)) ⁻¹' Metric.ball (ag.chart (rg.chart l.val) l.val) (rg.radius l.val/8)) ∧
+        ∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x : M => Real.sqrt (part l x))) ∧
       (∀ x : M, ∑ l,part l x=1) ∧
       ∀ mOrd NOrd : ℕ,
       let Hu := high mOrd NOrd
