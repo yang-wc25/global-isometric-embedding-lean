@@ -198,6 +198,88 @@ theorem MaterialKernelPatch.gaussianAmbientReader_lift
   rw [packet,physicalWeakReader_on_normal,←completeNormalCoefficient_split,same,exactRow]
   exact (P.gaussianPrimitivePolar b p.2 hs Q u v).symm
 
+
+/-- The same coefficient reads the original stress tensor itself.
+The paid coordinates and weak normal component come from the full
+original packet, before any coordinate basis is used to test it. -/
+theorem MaterialKernelPatch.gaussianAmbientReader_original_stress
+    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (p : Parameter×ChartSpace) (hp : p∈P.rawSource)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (onto : Surjective (AtCompression p.1 p.2 hp imm)) (gonto : Surjective (Hold (sprayMark ord (μ p.2))))
+    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1) (u v : Cov)
+    (right : v∈rightAt (Forms (MarkAt p.1 p.2)) (AtCompression p.1 p.2 hp imm) u)
+    (T : Old (μ p.2).1.1) :
+    let hs := P.within_support (materialRawDecode p.1,p.2) hp
+    let e := (chart_tangent_equiv (P.material_source p.2 hs)).choose
+    let col := materialMarkColumn (f := f) ord radius B (μ p.2) p.1
+    let R := originalFourierResidual D raw z sf ds (μ p.2).1.1
+      (fun j => (col j).toLinearMap) (μ p.2).2
+    P.gaussianAmbientReader p hp names basis u v (Hold (sprayMark ord (μ p.2)) T,(R T).val)=
+      originalPolarRow (μ p.2).1.1 (u.comp e.toContinuousLinearMap) (v.comp e.toContinuousLinearMap) T := by
+  intro hs e col R
+  let co := originalStressCoordinates b (P.material_source p.2 hs)
+  have packet : P.gaussianJointPacket b p (co T)=
+      (Hold (sprayMark ord (μ p.2)) T,(R T).val) := by
+    unfold MaterialKernelPatch.gaussianJointPacket
+    rw [dif_pos hs]
+    change (Hold (sprayMark ord (μ p.2)) (co.symm (co T)),(R (co.symm (co T))).val)=_
+    rw [co.symm_apply_apply]
+  have read := P.gaussianAmbientReader_lift b width spray p hp imm onto gonto names basis u v right (co T)
+  rw [packet,P.gaussianPrimitivePolar] at read
+  simpa only [co,LinearEquiv.symm_apply_apply] using read
+
+/-- A physical full-transpose coefficient with the canonical normal
+extension is unique.  This identifies a later stress construction
+directly with the already priced ambient covector. -/
+theorem MaterialKernelPatch.gaussianAmbientReader_unique_original
+    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (p : Parameter×ChartSpace) (hp : p∈P.rawSource)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (onto : Surjective (AtCompression p.1 p.2 hp imm)) (gonto : Surjective (Hold (sprayMark ord (μ p.2))))
+    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1) (u v : Cov)
+    (right : v∈rightAt (Forms (MarkAt p.1 p.2)) (AtCompression p.1 p.2 hp imm) u)
+    (candidate : Obs →L[ℝ] ℝ)
+    (normal : ∀ value : Obs, candidate (value.1,(Nrm (μ p.2).1.1).starProjection value.2)=candidate value)
+    (read :
+      let hs := P.within_support (materialRawDecode p.1,p.2) hp
+      let e := (chart_tangent_equiv (P.material_source p.2 hs)).choose
+      let col := materialMarkColumn (f := f) ord radius B (μ p.2) p.1
+      let R := originalFourierResidual D raw z sf ds (μ p.2).1.1
+        (fun j => (col j).toLinearMap) (μ p.2).2
+      ∀ T : Old (μ p.2).1.1,
+        candidate (Hold (sprayMark ord (μ p.2)) T,(R T).val)=
+          originalPolarRow (μ p.2).1.1 (u.comp e.toContinuousLinearMap) (v.comp e.toContinuousLinearMap) T) :
+    candidate=P.gaussianAmbientReader p hp names basis u v := by
+  ext value
+  let projected : Obs := (value.1,(Nrm (μ p.2).1.1).starProjection value.2)
+  obtain ⟨Q,hQ⟩ := (P.gaussianJointPacket_image b width spray p hp imm onto gonto projected).mpr
+    ((Nrm (μ p.2).1.1).orthogonalProjectionOnto value.2).property
+  let hs := P.within_support (materialRawDecode p.1,p.2) hp
+  let co := originalStressCoordinates b (P.material_source p.2 hs)
+  let T := co.symm Q
+  let col := materialMarkColumn (f := f) ord radius B (μ p.2) p.1
+  let R := originalFourierResidual D raw z sf ds (μ p.2).1.1
+    (fun j => (col j).toLinearMap) (μ p.2).2
+  have packet : P.gaussianJointPacket b p Q=
+      (Hold (sprayMark ord (μ p.2)) T,(R T).val) := by
+    unfold MaterialKernelPatch.gaussianJointPacket
+    rw [dif_pos hs]
+    rfl
+  calc
+    candidate value=candidate projected := (normal value).symm
+    _=candidate (P.gaussianJointPacket b p Q) := congrArg candidate hQ.symm
+    _=P.gaussianAmbientReader p hp names basis u v (P.gaussianJointPacket b p Q) := by
+      rw [packet]
+      exact (read T).trans
+        (P.gaussianAmbientReader_original_stress b width spray p hp imm onto gonto names basis u v right T).symm
+    _=P.gaussianAmbientReader p hp names basis u v projected :=
+      congrArg (P.gaussianAmbientReader p hp names basis u v) hQ
+    _=P.gaussianAmbientReader p hp names basis u v value :=
+      P.gaussianAmbientReader_projected p hp names basis u v value
+
 /-- Changing the entire normal coordinate frame and output enumeration
 does not change the physical ambient covector. -/
 theorem MaterialKernelPatch.gaussianAmbientReader_independent
@@ -404,6 +486,8 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_gaussian_prices
 end Program
 end Patch
 
+#print axioms MaterialKernelPatch.gaussianAmbientReader_original_stress
+#print axioms MaterialKernelPatch.gaussianAmbientReader_unique_original
 #print axioms MaterialKernelPatch.gaussianAmbientReader_independent
 #print axioms MaterialKernelPatch.RawSignedProgram.ambientReaders_smooth
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_ambient_coefficient_jets

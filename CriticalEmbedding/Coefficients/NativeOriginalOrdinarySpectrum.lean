@@ -216,11 +216,11 @@ def MaterialKernelPatch.openedReadTables (P : Patch ord radius B μ) (b : Basis 
 
 /-- The sign and all the kinetic quantities refer to the original
 covectors and the actual material stress at the nominated mark. -/
-def MaterialKernelPatch.RawSignedProgram.ordinarySpectrumAt (L : P.RawSignedProgram b q a ha imm F)
+def MaterialKernelPatch.RawSignedProgram.ordinarySpectrumWhere (L : P.RawSignedProgram b q a ha imm F)
     (w : Z) (hx : w.1∈P.rawSource) (j : G) {h e : ℕ}
     (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
     (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
-    (basis : Basis (Fin n) ℝ (TangentSpace IM (μ w.1.2).1.1)) : Prop :=
+    (basis : Basis (Fin n) ℝ (TangentSpace IM (μ w.1.2).1.1)) (test : Tang → Prop → Prop) : Prop :=
   let u := L.u j w
   let τ' := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
   let nat := Native w hx
@@ -235,24 +235,32 @@ def MaterialKernelPatch.RawSignedProgram.ordinarySpectrumAt (L : P.RawSignedProg
       let tab (v : ℝ×ℝ) := P.openedReadTables b w.1.1 w.1.2 hx imm names normal basis (ξ v) (r v) (l v)
       (∀ t,ξ (0,t)=u ∧ r (0,t)=L.right j w) ∧
       ∀ α : ℝ,0<α → OriginalOpeningSpectrum (fun y => (tab y).1) (fun y => (tab y).2)
-        ![Pi.single 0 (1:ℝ),d₂] (fun y => ξ y∈plane ∧ pivot.read (ξ y)=1 ∧
+        ![Pi.single 0 (1:ℝ),d₂] (fun y => test (ψ y) (ξ y∈plane ∧ pivot.read (ξ y)=1 ∧
         0<sign*originalSquare (I := IM) k.1 (cot (ξ y)) (nat τ').val ∧ finrank ℝ (right y)=2 ∧
         (∀ i,cot (r y i)∈right y) ∧ (∀ η,η∈right y ↔ ∀ Q : K,originalPolarRow k.1 (cot (ξ y)) η Q.val=0) ∧
         (∀ i η,originalPolarRow k.1 (cot (ξ y)) η (left y i).val=0) ∧
-        Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (ξ y))) α
+        Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (ξ y)))) α
 
-theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_of_winning_group
+def MaterialKernelPatch.RawSignedProgram.ordinarySpectrumAt (L : P.RawSignedProgram b q a ha imm F)
+    (w : Z) (hx : w.1∈P.rawSource) (j : G) {h e : ℕ}
+    (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
+    (basis : Basis (Fin n) ℝ (TangentSpace IM (μ w.1.2).1.1)) : Prop :=
+  L.ordinarySpectrumWhere w hx j names normal basis (fun _ good => good)
+
+private theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_from_germ
     (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
     (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
     (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (basis : (x : ChartSpace) → Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
+    (test : Tang → Prop → Prop) (keep : ∀ᶠ v in 𝓝 (0:Tang),∀ g : Prop,g → test v g)
     (good : let pair := L.gaussianMatrices b P names normal basis w j
       let X := columnsOfRealImag (pair.1 0) (pair.1 1)
       let V := columnsOfRealImag (pair.2 0) (pair.2 1)
       9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
-    L.ordinarySpectrumAt w hx j names (normal w.1.2) (basis w.1.2) := by
+    L.ordinarySpectrumWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
   classical
   let nat := Native w hx
   let cot := Cot w hx
@@ -346,10 +354,52 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_of_winning_group
   rw [←peq,←veq]
   refine buy_original_opened_spectrum T Vel oriented (physicalRightColumns T₀ oriented) (physicalRightColumns V₀ oriented)
     a₀ c₀ c₁ α hα _ ?_ cross pSmooth vSmooth (.of_forall matched)
-  filter_upwards [opened] with y hy
+  have zero : ψ ((0,0):ℝ×ℝ)=0 := by
+    apply Subtype.ext
+    have h : u+((ψ ((0,0):ℝ×ℝ)):Cov)=u+(0:Cov) := by
+      simpa only [add_zero] using (center 0).1
+    exact add_left_cancel h
+  have remain : ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),∀ g : Prop,g → test (ψ y) g := by
+    have continuous : ContinuousAt ψ ((0,0):ℝ×ℝ) := opened.self_of_nhds.1.continuousAt
+    have near : ∀ᶠ v in 𝓝 (ψ ((0,0):ℝ×ℝ)),∀ g : Prop,g → test v g := by rwa [zero]
+    exact continuous.tendsto.eventually near
+  filter_upwards [opened,remain] with y hy hyTest
   intro nz
   obtain ⟨_,_,_,plane,gauge,positive,rights,rightAll,leftAll,sur,rank⟩ := hy
-  exact ⟨plane,gauge,positive,rank nz,rights,rightAll,leftAll,sur⟩
+  exact hyTest _ ⟨plane,gauge,positive,rank nz,rights,rightAll,leftAll,sur⟩
+
+theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_of_winning_group
+    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
+    (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (basis : (x : ChartSpace) → Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
+    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
+    (good : let pair := L.gaussianMatrices b P names normal basis w j
+      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
+      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
+      9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    L.ordinarySpectrumAt w hx j names (normal w.1.2) (basis w.1.2) := by
+  exact L.ordinary_spectrum_from_germ w hw hx j hf names normal basis schur (fun _ g => g)
+    (.of_forall fun _ _ h => h) good
+
+/-- The same physical branch can be opened inside any specified neighborhood
+of zero in its true angular slice. -/
+theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_inside
+    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
+    (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (basis : (x : ChartSpace) → Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
+    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
+    (U : Set Tang) (hU : U ∈ 𝓝 (0:Tang))
+    (good : let pair := L.gaussianMatrices b P names normal basis w j
+      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
+      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
+      9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    L.ordinarySpectrumWhere w hx j names (normal w.1.2) (basis w.1.2) (fun v g => v∈U ∧ g) := by
+  exact L.ordinary_spectrum_from_germ w hw hx j hf names normal basis schur (fun v g => v∈U ∧ g)
+    (by filter_upwards [hU] with v hv; exact fun _ hg => ⟨hv,hg⟩) good
 
 end Program
 end Patch

@@ -21,6 +21,23 @@ variable {I₀ V U M E H : Type*} [Fintype I₀] [Fintype V] [Fintype U] {n p q 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
+private theorem finiteFamily_rank_iff {J Y : Type*} [Fintype J] [AddCommGroup Y] [Module ℝ Y]
+    (row : J → Y) (r : ℕ)
+    (dimension : r+Module.finrank ℝ (Fintype.linearCombination ℝ row).ker=Fintype.card J) :
+    LinearIndependent ℝ row ↔ r=Fintype.card J := by
+  let L : (J → ℝ) →ₗ[ℝ] Y := Fintype.linearCombination ℝ row
+  have hk : L.ker=⊥ ↔ Function.Injective L := LinearMap.ker_eq_bot
+  have hzero : Module.finrank ℝ L.ker=0 ↔ L.ker=⊥ := Submodule.finrank_eq_zero
+  have hinj : LinearIndependent ℝ row ↔ Function.Injective L :=
+    linearIndependent_iff_injective_fintypeLinearCombination
+  change r+Module.finrank ℝ L.ker=Fintype.card J at dimension
+  constructor
+  · intro h
+    have hz := hzero.mpr (hk.mpr (hinj.mp h))
+    omega
+  · intro h
+    exact hinj.mpr (hk.mp (hzero.mp (by omega)))
+
 /-- Independence of a finite family of actual square tensors is open
 in the material point, since the fixed atlas table has the same kernel. -/
 theorem isOpen_intrinsicSquareIndependent {J : Type*} [Fintype J] (atlas : FiniteJetAtlas I M)
@@ -39,21 +56,10 @@ theorem isOpen_intrinsicSquareIndependent {J : Type*} [Fintype J] (atlas : Finit
   have eq : {x : M | LinearIndependent ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x)} =
       {x : M | ((A x).transpose).rank = Fintype.card J} := by
     ext x
-    let row := fun i : J => intrinsicScalarSquare (I := I) (F i) x
-    let L := Fintype.linearCombination ℝ row
-    have dimension : (A x).rank+Module.finrank ℝ L.ker=Fintype.card J := he x
-    have injective : LinearIndependent ℝ row ↔ Function.Injective L :=
-      linearIndependent_iff_injective_fintypeLinearCombination
-    change LinearIndependent ℝ row ↔ ((A x).transpose).rank=Fintype.card J
+    change LinearIndependent ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x) ↔
+      ((A x).transpose).rank=Fintype.card J
     rw [Matrix.rank_transpose]
-    constructor
-    · intro independent
-      have kernel : L.ker=⊥ := LinearMap.ker_eq_bot.mpr (injective.mp independent)
-      have zero : Module.finrank ℝ L.ker=0 := Submodule.finrank_eq_zero.mpr kernel
-      omega
-    · intro full
-      have zero : Module.finrank ℝ L.ker=0 := by omega
-      exact injective.mpr (LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp zero))
+    exact finiteFamily_rank_iff (fun i => intrinsicScalarSquare (I := I) (F i) x) (A x).rank (he x)
   rw [eq]
   exact isOpen_fullRowRank _ hA
 
