@@ -178,8 +178,9 @@ private theorem jetIntegral_derivative (μ : Measure Θ) [IsFiniteMeasure μ] (k
   let K := Metric.closedBall z (s/2)
   have inside : K ⊆ A.domain := fun y hy ↦ sub (lt_of_le_of_lt (Metric.mem_closedBall.mp hy) (by linarith))
   have compact : IsCompact (K ×ˢ (univ : Set Θ)) := (isCompact_closedBall z (s/2)).prod isCompact_univ
-  have normCont : ContinuousOn (fun w : X × Θ ↦ ‖der w‖) (K ×ˢ univ) :=
-    hd.norm.mono (Set.prod_mono inside Set.Subset.rfl)
+  have normCont : ContinuousOn (fun w : X × Θ ↦
+      ‖iteratedFDeriv ℝ (k+1) (A.field w.2) w.1‖) (K ×ˢ univ) :=
+    (A.joint (k+1) (by omega)).norm.mono (Set.prod_mono inside Set.Subset.rfl)
   obtain ⟨C,hC⟩ := compact.exists_bound_of_continuousOn normCont
   apply hasFDerivAt_integral_of_dominated_of_fderiv_le (μ := μ) (s := K)
     (F := fun y θ ↦ A.jet k y θ) (F' := fun y θ ↦ der (y,θ))
@@ -190,7 +191,10 @@ private theorem jetIntegral_derivative (μ : Measure Θ) [IsFiniteMeasure μ] (k
   · exact (int_of_cont μ (A.slice hd hz)).aestronglyMeasurable
   · apply Filter.Eventually.of_forall
     intro θ y hy
-    simpa only [Real.norm_eq_abs,abs_of_nonneg (norm_nonneg _)] using hC (y,θ) ⟨hy,trivial⟩
+    calc
+      ‖der (y,θ)‖ = ‖iteratedFDeriv ℝ (k+1) (A.field θ) y‖ :=
+        curry.norm_map (iteratedFDeriv ℝ (k+1) (A.field θ) y)
+      _ ≤ C := by simpa only [Real.norm_eq_abs,abs_of_nonneg (norm_nonneg _)] using hC (y,θ) ⟨hy,trivial⟩
   · exact integrable_const C
   · exact .of_forall (fun θ y hy ↦
       (((A.regular θ).contDiffAt (A.openDomain.mem_nhds (inside hy))).differentiableAt_iteratedFDeriv
@@ -203,6 +207,10 @@ theorem mean_jet (μ : Measure Θ) [IsFiniteMeasure μ] (k : ℕ) (hk : k ≤ m+
     let L := (continuousMultilinearCurryFin0 ℝ X B).symm
     exact (L.toContinuousLinearEquiv.integral_comp_comm (fun θ ↦ A.field θ z)).symm
   | succ k ih =>
+    letI : NormedAddCommGroup (X →L[ℝ] X [×k]→L[ℝ] B) :=
+      ContinuousLinearMap.toNormedAddCommGroup
+    letI : NormedSpace ℝ (X →L[ℝ] X [×k]→L[ℝ] B) :=
+      ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ)
     let L := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k+1) ↦ X) B).symm
     have germ : iteratedFDeriv ℝ k (A.mean μ) =ᶠ[𝓝 z] (fun y ↦ ∫ θ, A.jet k y θ ∂μ) := by
       filter_upwards [A.openDomain.mem_nhds hz] with y hy
@@ -210,7 +218,8 @@ theorem mean_jet (μ : Measure Θ) [IsFiniteMeasure μ] (k : ℕ) (hk : k ≤ m+
     have d := (A.jetIntegral_derivative μ k (by omega) hz).congr_of_eventuallyEq germ
     change L (fderiv ℝ (iteratedFDeriv ℝ k (A.mean μ)) z) = _
     rw [d.fderiv]
-    exact (L.toLinearIsometry.integral_comp_comm (μ := μ)
+    exact (ContinuousLinearEquiv.integral_comp_comm (𝕜 := ℝ) (μ := μ)
+      (E := X →L[ℝ] X [×k]→L[ℝ] B) (F := X [×(k+1)]→L[ℝ] B) L.toContinuousLinearEquiv
       (fun θ ↦ fderiv ℝ (iteratedFDeriv ℝ k (A.field θ)) z)).symm
 
 theorem mean_regular (μ : Measure Θ) [IsFiniteMeasure μ] : ContDiffOn ℝ m (A.mean μ) A.domain := by
@@ -300,7 +309,7 @@ theorem exists_simultaneous_mean_sample (A : MaterialObservationFamily Γ «ι»
     refine ⟨s,hs,?_⟩
     intro p z hz θ θ' h
     have closeEnough : dist ((p,z),θ) ((p,z),θ') < s := by simpa [Prod.dist_eq] using h
-    simpa only [dist_eq_norm] using (osc ((p,z),θ) ⟨⟨trivial,hz⟩,trivial⟩
+    simpa only [dist_eq_norm,NativeMeanObservation.jet] using (osc ((p,z),θ) ⟨⟨trivial,hz⟩,trivial⟩
       ((p,z),θ') ⟨⟨trivial,hz⟩,trivial⟩ closeEnough).le
   choose R hR bound using rad
   obtain ⟨d,hd,small⟩ := common_sampling_radius Finset.univ R hR
@@ -756,18 +765,18 @@ theorem exists_sampled_secondMeanReady (μ : Measure Θ) [IsFiniteMeasure μ] (�
 section MaterialRow
 
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-  {l : ℕ} {e : OpenPartialHomeomorph M X₀} {F : M → Y} {σ : ℝ} {Ω : Type*} [MeasurableSpace Ω]
-  («D» : NormalMeanChart S l F e σ) (cover : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω)
-  (table : MaterialPrimaryTable cover) (T : Demand) (C : ℝ)
+  {l : ℕ} {e : OpenPartialHomeomorph M (E n)} {F : M → E (criticalDim n)} {σ : ℝ} {Ω : Type*} [MeasurableSpace Ω]
 
 /-- The zeroth coefficient of the assembled material operator, extended
 outside the material domain only to provide an ambient function for jets. -/
 def NormalMeanChart.primaryMeanLeadingOnChart
-    («D» : NormalMeanChart S l F e σ) (cover : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω)
-    (table : MaterialPrimaryTable cover) (T : Demand) (C : ℝ) (y : X₀) : StrongDual ℝ S := by
+    («D» : NormalMeanChart S l F e σ) (cover : (z : «D».domain) → PhysicalMeanCover (n := n) «D» z.1 z.2 Ω)
+    (table : MaterialPrimaryTable cover) («T» : SymmetricTensorSection (I := 𝓘(ℝ,E n)) (M := M)) (C : ℝ) (y : (E n)) : StrongDual ℝ S := by
   classical
-  let stages := constructedMeanGrade cover (fun z ↦ «D».readGlobalMeanTensor T z.1) C table.operator
-  exact if h : y ∈ «D».domain then table.operator 0 (stages 0).2 ⟨y,h⟩ else 0
+  exact if h : y ∈ «D».domain then
+    let stage := constructedMeanGrade cover (fun z ↦ «D».readGlobalMeanTensor «T» z.1) C table.operator 0
+    table.operator 0 stage.2 ⟨y,h⟩
+    else 0
 
 /-- On a plateau of the placed normal field, the original target minus
 the physical finite-width angular integral and the actual normal strain
@@ -776,43 +785,45 @@ This equality holds on the full plateau and can therefore be used at
 every derivative order. The leading coefficient is computed by the
 actual material table that produced the normal displacement. -/
 theorem NormalMeanChart.exists_sampling_continuousPrimary_row [T2Space M]
-    (chart : e ∈ IsManifold.maximalAtlas IM ∞ M) (smooth : ContMDiff IM IY ∞ F) (hσ : σ ≠ 0)
-    (cut : X₀ → ℝ) (hw : ContDiffOn ℝ ∞ («D».materialMeanDifference cover table T C 0) «D».domain)
+    («D» : NormalMeanChart S l F e σ) (cover : (z : «D».domain) → PhysicalMeanCover (n := n) «D» z.1 z.2 Ω)
+    (table : MaterialPrimaryTable cover) («T» : SymmetricTensorSection (I := 𝓘(ℝ,E n)) (M := M)) (C : ℝ)
+    (chart : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) (smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F) (hσ : σ ≠ 0)
+    (cut : (E n) → ℝ) (hw : ContDiffOn ℝ ∞ («D».materialMeanDifference cover table «T» C 0) «D».domain)
     (hc : ContDiffOn ℝ ∞ cut «D».domain) (outside : ∀ z ∈ «D».domain, z ∉ «D».support → cut z = 0)
     (G : GlobalSamplingPrimary Θ n M) (μ : Measure Θ) :
-    let w := «D».materialMeanDifference cover table T C 0
-    let row := fun u v y ↦ -(cut y * w y («D».stress.symm (symmetricSquareProduct X₀ u v)))
+    let w := «D».materialMeanDifference cover table «T» C 0
+    let row := fun u v y ↦ -(cut y * w y («D».stress.symm (symmetricSquareProduct (E n) u v)))
     let avg := fun u v y ↦ (∫ θ, G.chartMean e θ y ∂μ) u v
-    let lhs := fun (V : QuarticMeanField n M) u v y ↦ quarticPacketComponent e u v T.val y -
-      avg u v y - quarticPacketComponent e u v (linearStrain (I := IM) σ F V.field) y
-    let rhs := fun u v y ↦ «D».primaryMeanLeadingOnChart cover table T C y
-      («D».stress.symm (symmetricSquareProduct X₀ u v)) - avg u v y
+    let lhs := fun (V : QuarticMeanField n M) u v y ↦ quarticPacketComponent e u v «T».val y -
+      avg u v y - quarticPacketComponent e u v (linearStrain (I := 𝓘(ℝ,E n)) σ F V.field) y
+    let rhs := fun u v y ↦ «D».primaryMeanLeadingOnChart cover table «T» C y
+      («D».stress.symm (symmetricSquareProduct (E n) u v)) - avg u v y
     ∃ V : QuarticMeanField n M, tsupport V.field ⊆ e.symm '' «D».support ∧
       NormalMeanReading F e σ V «D».domain row ∧
-      ∀ O ⊆ «D».domain, (∀ y ∈ O, cut y = 1) → ∀ u v : X₀,
+      ∀ O ⊆ «D».domain, (∀ y ∈ O, cut y = 1) → ∀ u v : (E n),
         EqOn (lhs V u v) (rhs u v) O ∧ ∀ j,
           EqOn (iteratedFDerivWithin ℝ j (lhs V u v) O) (iteratedFDerivWithin ℝ j (rhs u v) O) O := by
   classical
   intro w row avg lhs rhs
-  obtain ⟨V,hs,_,reading,strain⟩ := «D».exists_placed_continuousPrimaryMean chart smooth hσ cover table T C 0
+  obtain ⟨V,hs,_,reading,strain⟩ := «D».exists_placed_continuousPrimaryMean chart smooth hσ cover table «T» C 0
     cut hw hc outside
   refine ⟨V,hs,reading,?_⟩
   intro O included plateau u v
-  let q := «D».stress.symm (symmetricSquareProduct X₀ u v)
+  let q := «D».stress.symm (symmetricSquareProduct (E n) u v)
   have eq : EqOn (lhs V u v) (rhs u v) O := by
     intro y hy
     have hyd := included hy
-    have coeff := («D».materialMeanDifference_coefficients cover table T C ⟨y,hyd⟩).1
+    have coeff := («D».materialMeanDifference_coefficients cover table «T» C ⟨y,hyd⟩).1
     have atq := congrArg (fun H : StrongDual ℝ S ↦ H q) coeff
-    have scalar : «D».primaryMeanLeadingOnChart cover table T C y q - w y q =
-        quarticPacketComponent e u v T.val y := by
+    have scalar : «D».primaryMeanLeadingOnChart cover table «T» C y q - w y q =
+        quarticPacketComponent e u v «T».val y := by
       rw [← «D».readGlobalMeanTensor_slot]
       simpa only [NormalMeanChart.primaryMeanLeadingOnChart, dif_pos hyd, ContinuousLinearMap.sub_apply, w] using atq
-    change quarticPacketComponent e u v T.val y - avg u v y -
-      quarticPacketComponent e u v (linearStrain (I := IM) σ F V.field) y =
-      «D».primaryMeanLeadingOnChart cover table T C y q - avg u v y
+    change quarticPacketComponent e u v «T».val y - avg u v y -
+      quarticPacketComponent e u v (linearStrain (I := 𝓘(ℝ,E n)) σ F V.field) y =
+      «D».primaryMeanLeadingOnChart cover table «T» C y q - avg u v y
     rw [strain y hyd u v]
-    change quarticPacketComponent e u v T.val y - avg u v y - -(cut y * w y q) = _
+    change quarticPacketComponent e u v «T».val y - avg u v y - -(cut y * w y q) = _
     rw [plateau y hy, one_mul]
     linarith
   exact ⟨eq, fun j ↦ eq.iteratedFDerivWithin j⟩

@@ -234,8 +234,7 @@ theorem normal_marked_tests_of_paid_window (hn : 100 ≤ n) (hq : q=(n-1).choose
       (hf θ) C r hl hc D v
     refine ⟨H,?_,hD,hv⟩
     intro i _
-    change (∑ j : Fin 4, inner ℝ (C i (EuclideanSpace.single j 1))
-      (H i (EuclideanSpace.single j 1))) = 0
+    change coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (C i) (H i) = 0
     exact hrad i
   · intro φ hne l hl
     let z := mark φ

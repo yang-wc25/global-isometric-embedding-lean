@@ -68,34 +68,29 @@ private theorem terminal_affine_jet (f : X → V) (d : X) (q b : ℝ) (hq : q �
 /-- The uncentred terminal position of one displacement, including its
 constant value. This equality holds globally for the defined chart maps. -/
 theorem terminalStageDisplacement_eq (f : M → V) (e : OpenPartialHomeomorph M X)
-    (c d : X) (s r : {x : ℝ // 0 < x}) («λ₀» : ℝ) (hλ : «λ₀» ≠ 0) :
+    (c d : X) (s r : {x : ℝ // 0 < x}) («λ₀» : ℝ) («hλ» : «λ₀» ≠ 0) :
     (fun z ↦ (s : ℝ)⁻¹ • f (e.symm (c + (s : ℝ) • z))) =
       fun z ↦ (((r : ℝ)*«λ₀»)/(s : ℝ)) • nativeInstallationDisplacement f e d r «λ₀»
         (terminalObservation d r c s z) := by
-  let P : M → V := ((s : ℝ)*«λ₀»)⁻¹ • f
-  have step : f = (0 : M → V) + ((s : ℝ)*«λ₀») • P := by
-    simp only [P,zero_add,smul_smul,mul_inv_cancel₀ (mul_ne_zero s.property.ne' hλ),one_smul]
-  have recenter := installationDisplacement_recenter (0 : M → V) f P e c d s r hλ step
-  rw [sub_zero] at recenter
-  have sourceWeight : «λ₀» * ((s : ℝ)*«λ₀»)⁻¹ = (s : ℝ)⁻¹ := by
-    field_simp [s.property.ne',hλ] <;> ring
-  have targetWeight : «λ₀» * ((r : ℝ)/(s : ℝ)) = ((r : ℝ)*«λ₀»)/(s : ℝ) := by ring
   funext z
-  have atPoint := congrFun recenter z
-  change ((s : ℝ)*«λ₀»)⁻¹ • f (e.symm (c + (s : ℝ) • z)) =
-    ((r : ℝ)/(s : ℝ)) • nativeInstallationDisplacement f e d r «λ₀» (terminalObservation d r c s z) at atPoint
-  simpa only [smul_smul,sourceWeight,targetWeight] using congrArg (fun v : V ↦ «λ₀» • v) atPoint
+  change (s : ℝ)⁻¹ • f (e.symm (c + (s : ℝ) • z)) =
+    (((r : ℝ)*«λ₀»)/(s : ℝ)) • (((r : ℝ)*«λ₀»)⁻¹ •
+      f (e.symm (d + (r : ℝ) • terminalObservation d r c s z)))
+  rw [terminalObservation_point,smul_smul]
+  have factor : (((r : ℝ)*«λ₀»)/(s : ℝ))*((r : ℝ)*«λ₀»)⁻¹ = (s : ℝ)⁻¹ := by
+    field_simp [r.property.ne',s.property.ne',«hλ»] <;> ring
+  rw [factor]
 
 /-- Signed multilinear tensor at every positive order. The range scaling
 cancels one inverse power of the terminal-to-stage width ratio. -/
 theorem terminalStageDisplacement_jet (f : M → V) (e : OpenPartialHomeomorph M X)
-    (c d : X) (s r : {x : ℝ // 0 < x}) («λ₀» : ℝ) (hλ : «λ₀» ≠ 0) (k : ℕ) (z : X)
+    (c d : X) (s r : {x : ℝ // 0 < x}) («λ₀» : ℝ) («hλ» : «λ₀» ≠ 0) (k : ℕ) (z : X)
     (regular : ContDiffAt ℝ (k+1 : ℕ) (nativeInstallationDisplacement f e d r «λ₀»)
       (terminalObservation d r c s z)) :
     iteratedFDeriv ℝ (k+1) (fun y ↦ (s : ℝ)⁻¹ • f (e.symm (c + (s : ℝ) • y))) z =
       («λ₀» * ((s : ℝ)/(r : ℝ))^k) • iteratedFDeriv ℝ (k+1) (nativeInstallationDisplacement f e d r «λ₀»)
         (terminalObservation d r c s z) := by
-  rw [terminalStageDisplacement_eq f e c d s r «λ₀» hλ]
+  rw [terminalStageDisplacement_eq f e c d s r «λ₀» «hλ»]
   let q := (s : ℝ)/(r : ℝ)
   let b := (r : ℝ)*«λ₀»/(s : ℝ)
   have cancel : b*q = «λ₀» := by dsimp [b,q]; field_simp [r.property.ne',s.property.ne'] <;> ring
@@ -129,7 +124,7 @@ private theorem stage_sample_regular (A : BufferedScalarAtlas ι n M) (f : M →
   have chart : ContDiffAt ℝ ∞ (f ∘ ((A.chart a).symm : X → M)) (d + (r : ℝ) • w) :=
     (smooth.contMDiffAt.comp _ (contMDiffAt_symm_of_mem_maximalAtlas (A.smoothChart a) target)).contDiffAt
   have affine : ContDiff ℝ ∞ (fun y : X ↦ d + (r : ℝ) • y) :=
-    contDiff_const.add (contDiff_const.smul contDiff_id)
+    contDiff_const.add (contDiff_id.const_smul (r : ℝ))
   exact (chart.comp w affine.contDiffAt).const_smul _
 
 /-- The displacement actually applied at stage `i`, in the physical
@@ -248,7 +243,7 @@ theorem QuarticInstallationPath.terminal_reference_of_ratio_budgets
   have rawBound := rawRows a z hz
   have bound₂ := T.terminal_position_jet_budget hraw a z hz 1 rawPrice cost rawBound.1 secondRow
   have bound₃ := T.terminal_position_jet_budget hraw a z hz 2 rawPrice cost rawBound.2 thirdRow
-  exact ⟨bound₂.trans (add_le_add_left second rawPrice),bound₃.trans (add_le_add_left third rawPrice)⟩
+  exact ⟨bound₂.trans (add_le_add le_rfl second),bound₃.trans (add_le_add le_rfl third)⟩
 
 /-- For widths no smaller than the terminal width, one absolutely
 weighted stage budget pays all positive powers of the width ratio. -/

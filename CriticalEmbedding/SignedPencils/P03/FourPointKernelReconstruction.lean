@@ -233,6 +233,46 @@ private theorem graphLeftFrame_continues (B : Z →ₗ[ℝ] Module.Dual ℝ X)
     ((cubicKernelCoordinatesEquiv K).symm (Z' (A s) j)))
   rw [LinearEquiv.symm_apply_apply,hL₁]
 
+/-- A common neighborhood works for all four continued bases and for the
+joint marked-frame pivot. Use abstract kernel and complement spaces here. -/
+private theorem markedGraph_bases_near {r : ℕ} (B : Fin 4 → Z →ₗ[ℝ] Module.Dual ℝ X)
+    (base : K →ₗ[ℝ] Z) (inc : H →ₗ[ℝ] Z)
+    (L : (i : Fin 4) → Basis (Fin r) ℝ ((B i).comp base).ker)
+    (a : MarkedKernelCoordinates (fun k : Fin 4 × Fin r => (L k.1 k.2 : K)) ℝ) :
+    ∃ U : Set (RealRowCoordinates (K →ₗ[ℝ] H)), IsOpen U ∧ 0 ∈ U ∧
+      ∀ g : K →ₗ[ℝ] H, realRowCoordinates _ g ∈ U →
+        (∀ i, finrank ℝ ((B i).comp (base + inc.comp g)).ker = finrank ℝ ((B i).comp base).ker) →
+        ∃ L' : (i : Fin 4) → Basis (Fin r) ℝ ((B i).comp (base + inc.comp g)).ker,
+          Function.Bijective (recoveredFrameMap a (fun k => (L' k.1 k.2 : K))) := by
+  classical
+  let S := realRowCoordinates (K →ₗ[ℝ] H)
+  let Y := realRowCoordinates K
+  choose x hx hsm hL using fun i : Fin 4 => graphLeftFrame_continues (B i) base inc (L i)
+  let y (s : RealRowCoordinates (K →ₗ[ℝ] H)) (k : Fin 4 × Fin r) := x k.1 s k.2
+  have hy (k : Fin 4 × Fin r) : y 0 k = Y (L k.1 k.2 : K) := hx k.1 k.2
+  have hcy : ContinuousAt y 0 := continuousAt_pi.mpr fun k => (hsm k.1 k.2).continuousAt
+  obtain ⟨O,hO,h₀,hbasis⟩ := recoveredFrameMap_pivot a
+  have hyO : ∀ᶠ s in 𝓝 0, y s ∈ O :=
+    hcy.eventually (hO.mem_nhds (show y 0 ∈ O from (funext hy).symm ▸ h₀))
+  obtain ⟨U,hU,ho,hu⟩ := mem_nhds_iff.mp (hyO.and (Filter.eventually_all.mpr hL))
+  refine ⟨U,ho,hu,?_⟩
+  intro g hg hdim
+  obtain ⟨hgood,hn⟩ := hU hg
+  have lift (i : Fin 4) : ∃ frame : Basis (Fin r) ℝ ((B i).comp (base + inc.comp g)).ker,
+      ∀ j, (frame j : K) = Y.symm (x i (S g) j) := by
+    have h := hn i
+    change (let g' := S.symm (S g)
+      let F := (B i).comp (base + inc.comp g')
+      finrank ℝ F.ker = finrank ℝ ((B i).comp base).ker →
+        ∃ L' : Basis (Fin r) ℝ F.ker, ∀ j, (L' j : K) = Y.symm (x i (S g) j)) at h
+    simp only [LinearEquiv.symm_apply_apply] at h
+    exact h (hdim i)
+  choose frame hit using lift
+  refine ⟨frame,hbasis _ ?_⟩
+  have coord : (fun k : Fin 4 × Fin r => Y (frame k.1 k.2 : K)) = y (S g) :=
+    funext fun k => (congrArg Y (hit k.1 k.2)).trans (Y.apply_symm_apply _)
+  rwa [coord]
+
 end LeftFrameContinuation
 
 section FourActualGraphs
@@ -268,6 +308,34 @@ private theorem fourGrassmannLift_mem (g : FourGrassmannMap W C u R) (k : C.ker)
     fourGrassmannLift W C u R g k ∈ fourRightAnnihilator W C u R :=
   add_mem (fourRightAnnihilator_contains_kernel W C u R k.property) (g k).val.property
 
+private theorem four_recovered_differences (g : FourGrassmannMap W C u R)
+    (frame : (i : Fin 4) → Basis (Fin r) ℝ (fourGrassmannLeft W C u R g i))
+    (hz : Function.Bijective (recoveredFrameMap a (fun k => (frame k.1 k.2 : C.ker)))) :
+    ∃ v : (k : FourCubicIndex r) → fourUnfrozenRows W C u R k.1,
+          (∀ k : FourCubicIndex r, fourGrassmannLift W C u R g (frame k.1 k.2 : C.ker) =
+            ((L k.1 k.2 : C.ker) : W) + (v k : W)) ∧
+          (C.ker.subtype + a.displacement (fun k => (v k : W))
+            ((fourComplementInclusion W C u R).comp (g.comp a.read.ker.subtype))).range =
+              (fourGrassmannLift W C u R g).range := by
+  let X₀ := fourRightAnnihilator W C u R
+  let q := fourMarkedLeft W C u L
+  let inc := fourComplementInclusion W C u R
+  let z (k : FourCubicIndex r) := (frame k.1 k.2 : C.ker)
+  let v (k : FourCubicIndex r) := fourGrassmannLift W C u R g (z k) - (q k : W)
+  have hmem (k : FourCubicIndex r) : v k ∈ fourUnfrozenRows W C u R k.1 := by
+    constructor
+    · exact X₀.sub_mem (fourGrassmannLift_mem W C u R g (z k))
+        (fourRightAnnihilator_contains_kernel W C u R (q k).property)
+    · change W.subtype.flip (u k.1) (fourGrassmannLift W C u R g (z k) - (q k : W)) = 0
+      rw [map_sub,show W.subtype.flip (u k.1) (fourGrassmannLift W C u R g (z k)) = 0
+        from (frame k.1 k.2).property,show W.subtype.flip (u k.1) (q k : W) = 0
+        from (L k.1 k.2).property,sub_self]
+  have hmark (k) : (q k : W) + v k = fourGrassmannLift W C u R g (z k) := by
+    change (q k : W) + (fourGrassmannLift W C u R g (z k) - (q k : W)) = _
+    abel
+  exact ⟨fun k => ⟨v k,hmem k⟩,fun k => (hmark k).symm,
+    recoveredMark_range a C.ker.subtype inc g z v hz.2 hmark⟩
+
 /-- Every nearby Grassmann graph of equal left nullities yields the
 actual full row list in the common annihilator. The completion is
 precisely the restriction of its own graph map. The new marked and free
@@ -284,55 +352,13 @@ theorem fourPoint_recover_nearby_grassmann (a : MarkedKernelCoordinates (fourMar
             ((fourComplementInclusion W C u R).comp (g.comp a.read.ker.subtype))).range =
               (fourGrassmannLift W C u R g).range := by
   classical
-  let X₀ := fourRightAnnihilator W C u R
-  let H := fourFreeDirections W C u R
-  let q := fourMarkedLeft W C u L
   let inc := fourComplementInclusion W C u R
-  let S := realRowCoordinates (FourGrassmannMap W C u R)
-  let Y := realRowCoordinates C.ker
-  choose x hx hsm hL using fun i : Fin 4 =>
-    graphLeftFrame_continues (W.subtype.flip (u i)) C.ker.subtype inc (L i)
-  let y (s : RealRowCoordinates (FourGrassmannMap W C u R)) (k : FourCubicIndex r) := x k.1 s k.2
-  have hy (k : FourCubicIndex r) : y 0 k = Y (q k) := hx k.1 k.2
-  have hcy : ContinuousAt y 0 := continuousAt_pi.mpr fun k => (hsm k.1 k.2).continuousAt
-  obtain ⟨O,hO,h₀,hbasis⟩ := recoveredFrameMap_pivot a
-  have hyO : ∀ᶠ s in 𝓝 0, y s ∈ O := hcy.eventually
-    (hO.mem_nhds (show y 0 ∈ O from (funext hy).symm ▸ h₀))
-  have heq := Filter.eventually_all.mpr hL
-  obtain ⟨U,hU,ho,hu⟩ := mem_nhds_iff.mp (hyO.and heq)
+  obtain ⟨U,ho,hu,hU⟩ := markedGraph_bases_near (fun i => W.subtype.flip (u i))
+    C.ker.subtype inc L a
   refine ⟨U,ho,hu,?_⟩
   intro g hg hdim
-  obtain ⟨hgood,hn⟩ := hU hg
-  have lift (i : Fin 4) : ∃ B : Basis (Fin r) ℝ (fourGrassmannLeft W C u R g i),
-      ∀ j, (B j : C.ker) = Y.symm (x i (S g) j) := by
-    have h := hn i
-    change (let g' := S.symm (S g)
-      let F := (W.subtype.flip (u i)).comp (C.ker.subtype + inc.comp g')
-      finrank ℝ F.ker = finrank ℝ ((W.subtype.flip (u i)).comp C.ker.subtype).ker →
-        ∃ L' : Basis (Fin r) ℝ F.ker, ∀ j, (L' j : C.ker) = Y.symm (x i (S g) j)) at h
-    simp only [LinearEquiv.symm_apply_apply] at h
-    exact h (hdim i)
-  choose B hB using lift
-  let z (k : FourCubicIndex r) := (B k.1 k.2 : C.ker)
-  let v (k : FourCubicIndex r) := fourGrassmannLift W C u R g (z k) - (q k : W)
-  have hmem (k : FourCubicIndex r) : v k ∈ fourUnfrozenRows W C u R k.1 := by
-    constructor
-    · exact X₀.sub_mem (fourGrassmannLift_mem W C u R g (z k))
-        (fourRightAnnihilator_contains_kernel W C u R (q k).property)
-    · change W.subtype.flip (u k.1) (fourGrassmannLift W C u R g (z k) - (q k : W)) = 0
-      rw [map_sub,show W.subtype.flip (u k.1) (fourGrassmannLift W C u R g (z k)) = 0
-        from (B k.1 k.2).property,show W.subtype.flip (u k.1) (q k : W) = 0
-        from (L k.1 k.2).property,sub_self]
-  have hz : Function.Bijective (recoveredFrameMap a z) := by
-    apply hbasis
-    have hz' : (fun k => Y (z k)) = y (S g) := funext fun k =>
-      (congrArg Y (hB k.1 k.2)).trans (Y.apply_symm_apply _)
-    rwa [hz']
-  have hmark (k) : (q k : W) + v k = fourGrassmannLift W C u R g (z k) := by
-    change (q k : W) + (fourGrassmannLift W C u R g (z k) - (q k : W)) = _
-    abel
-  exact ⟨B,fun k => ⟨v k,hmem k⟩,fun k => (hmark k).symm,
-    recoveredMark_range a C.ker.subtype inc g z v hz.2 hmark⟩
+  obtain ⟨frame,hz⟩ := hU g hg hdim
+  exact ⟨frame,four_recovered_differences W C u R L a g frame hz⟩
 
 
 /-- The graph variable ranges over every actual held plane in this
@@ -429,6 +455,7 @@ private def reconstructionSectionEquiv {V Y : Type*}
     · apply Subtype.ext
       change (((sectionMap y + incl z) - sectionMap (p (sectionMap y + incl z)) : U) : V) = (z:V)
       rw [recover,add_sub_cancel_left]
+      rfl
   · apply LinearMap.ext
     intro x
     change sectionMap (p x) + (x-sectionMap (p x)) = x
@@ -452,7 +479,9 @@ theorem fourUnfreeze_dimensions (i : Fin 4) :
   calc
     finrank ℝ (fourMixedReadingMap W C u R P pick i).range ≤ finrank ℝ (Fin 2 → Module.Dual ℝ P) :=
       (fourMixedReadingMap W C u R P pick i).range.finrank_le
-    _ = 2 * finrank ℝ P := by rw [Module.finrank_pi, Fintype.card_fin, Subspace.dual_finrank_eq]
+    _ = 2 * finrank ℝ P := by
+      rw [Module.finrank_pi_fintype]
+      simp [Subspace.dual_finrank_eq]
 
 end FourActualGraphs
 
