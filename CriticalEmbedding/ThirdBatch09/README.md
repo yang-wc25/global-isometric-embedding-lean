@@ -5436,3 +5436,133 @@ terms, masses/Jacobian and whole observer derivative chain must be
 retained. These actual price producers remain with their original
 C/B owners. Theorem1, PrescribedMetricTarget and the complete
 repository build remain OPEN.
+
+## Actual positive-width family and full recursive price boundary
+
+The actual Gaussian mother has scalar d x _ theta independent of
+the observation offset. Its real and imaginary fields are literally
+the original plan.family d x. This follows from materialFromEnergy,
+and is not a property of arbitrary MaterialPrimarySource inputs.
+The true positive-width actual_slot retains the full cutoff radius.
+The original resolved instead uses the uncut extension and agrees
+only as an offsetwise right germ. Existing physicalRepresentative
+reads the actual pair at every positive width while preserving all
+old width coefficients, moments, operators and material differences.
+It does not obtain joint regularity from the fiberwise germ.
+
+The physical PolynomialMark.weight is an independent real scalar.
+The NNReal density in the original angular law does not imply its
+sign. A physical square root needs the actual total coefficient to
+be nonnegative. Neither an angular mass, a Jacobian nor an intensity
+already included in a law can be inserted a second time.
+
+The fixed original paper source
+[60a95780](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex)
+uses the whole triangular intensity history and the same actual
+normal-position history: sum d^a*t_a and sum d^a*e_a. Only their
+simultaneous coefficient cancellation gives the high-order
+continuum remainder. Export40 explicitly supplies degree zero.
+Increasing a Taylor truncation order alone does not erase the
+positive-degree errors of t0/e0 or supply export41's h^(9/8) price.
+
+The existing GaussianMaterialTable.cancellation, difference_eq and
+exists_placed_normal, together with SpatialGaussianFamily's
+exists_diagonal_rows and exists_positive_difference_price, are the
+reuse path for the whole original history. They retain their actual
+coefficient inputs and normal positions. Their original C-owned
+proofs are not duplicated or modified here. The old-width order
+conditions exceed 9/8 with prefactor h. The fine target -E40/A0,
+prefactor h^2*A0 and threshold 1/8+3a+e* are separate original inputs.
+The actual measured full-cut receiver estimate is relative to a
+complete Taylor polynomial, not to degree zero alone.
+
+## Full cutoff tensor in every observer: complete interface freeze
+
+The next 42-line head, including its two documentation lines, is
+frozen before implementation. It supplies the true per-center
+integrand identity required by export41, on the entire observer
+target, before sampling or integrating the original angle law.
+
+Its five steps reuse the original center/label and active-plan
+witness; the complete actual_slot basis array and ofNativeSlots_read;
+the two-slot real chart transition with the actual global off-support
+germs; the same original whole ChartForm angular integral; and
+EqOn.iteratedFDerivWithin for every observation order. Reconstruction
+is applied only to the genuine actual covector, not an arbitrary
+array. The finite cutoff radius is retained, so no plateau or
+uncut-right-germ shortcut enters this head.
+
+```lean
+/-- The same positive-width primary gives its full cutoff tensor in every observer,
+including the zero germ outside its source chart and the original angular integral. -/
+open scoped Classical in
+theorem SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots
+    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}
+    {F : M → E (criticalDim n)} {σ : ℝ} {D : NormalMeanChart S k F (site.chart i) σ}
+    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (a : I) (z₀ : D.domain) {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).cap) (τ : ℝ)
+    (positive : ∀ θ : Kθ, 0 ≤ τ * ((G.menu a).mark θ (d, z₀.1)).weight)
+    (ob : OpenPartialHomeomorph M (E n))
+    (hob : ob ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M) :
+    let P₀ := G.plan a
+    let menu := G.menu a
+    let mother := G.mother pol a
+    let ν := mother.siteLaw z₀.1
+    let weight := fun θ : Kθ ↦ τ * (menu.mark θ (d, z₀.1)).weight
+    let H := (P₀.family d z₀.1).reweight weight
+    let R := ((site.chart i) : M → E n) ∘ (ob.symm : E n → M)
+    let cov := fun (θ : Kθ) (y : E n) ↦ D.ofNativeSlots (fun j : Fin n × Fin n ↦
+      (menu.mark θ (d, z₀.1)).cutSlot menu.cutoff menu.coordinate menu.grade menu.multi
+        (G.radius a d) (d⁻¹ • (R y - z₀.1))
+        (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))
+    let kernel := fun (θ : Kθ) (y : E n) ↦
+      if ob.symm y ∈ (site.chart i).source then
+        τ • ((normalMeanStressForm D.stress (cov θ y)).bilinearComp
+          (fderiv ℝ R y) (fderiv ℝ R y))
+      else 0
+    let physicalMean := fun y : E n ↦ ∫ θ, H.chartMean ob θ y ∂ν
+    let cutMean := fun y : E n ↦ ∫ θ, kernel θ y ∂ν
+    (∀ θ : Kθ, EqOn (H.chartMean ob θ) (kernel θ) ob.target ∧
+      ∀ j : ℕ, EqOn (iteratedFDerivWithin ℝ j (H.chartMean ob θ) ob.target)
+        (iteratedFDerivWithin ℝ j (kernel θ) ob.target) ob.target) ∧
+    EqOn physicalMean cutMean ob.target ∧
+      ∀ j : ℕ, EqOn (iteratedFDerivWithin ℝ j physicalMean ob.target)
+        (iteratedFDerivWithin ℝ j cutMean ob.target) ob.target
+```
+
+The input tau is an actual coefficient still to be multiplied into
+the field. The one reweight uses tau*mark.weight. The raw cutSlot
+already contains mark.weight, so the right tensor has only the
+additional tau factor. Positivity is required only for that actual
+product. The original mother law already contains its original
+angular density. No separate sign assumption on tau, the Jacobian
+or mark.weight is invented.
+
+The source-chart branch prevents a false requirement that every
+source overlap every observer. Outside the source chart, compactly
+supported original fields have a genuine zero neighborhood, including
+at its boundary. Inside, both slots use the same true derivative of
+the owner-to-observer transition.
+
+All angle integrals here are whole ChartForm integrals. The exact
+EqOn and within-jet identities do not prove their integrability or
+a numerical error price. The same original laws, actual samples,
+full triangular intensity/normal history and two paid positive-width
+errors are still required for the complete broad consumer. The next
+normalization edge will use the existing original-volume affine
+change of variables, paying d^(-n) once for the same fixed d.
+
+No new import, private head or option is proposed. The same original
+three agents reviewed the complete declaration and concrete reuse
+APIs. normalMeanStressForm requires only the stated normed-space
+instances. The source remains the exact 41-export module in this
+freeze, all UNVERIFIED, one pending node. The old 22 accepted nodes
+and the sole upstream-failed MTJ native run are unchanged. Theorem1,
+PrescribedMetricTarget and the complete build remain OPEN.

@@ -5584,6 +5584,106 @@
           "source_placeholders": [],
           "review": "Root and the same original three agents checked the frozen head, same original registered rule/space/family/waves, the true stage-zero difference and same-price local-window transport. Source review only; no native acceptance."
         }
+      },
+      "full_positive_width_reuse_inventory": {
+        "source_commit": "f8753e33c1b525a177702ca684bd25aa0e54f29e",
+        "paper_source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+        "actual_fixed_family": {
+          "source": "Endpoint/GaussianSourcePlacement.lean materialFromEnergy",
+          "fact": "For the actual Gaussian mother, scalar d x _ theta is the conditional mark.weight and is independent of the observation offset. Its real/imaginary positions are the same plan.family d x globally. This is not asserted for a general MaterialPrimarySource."
+        },
+        "positive_width_identity": {
+          "source": "GaussianSourcePlan.actual_slot",
+          "fact": "At one genuine positive d within the original cap, one actual center and every angle, every owner-target observation sees the true cutoff-radius G.radius a d slot. No plateau is needed for this full cutoff identity."
+        },
+        "analytic_representative": {
+          "source": "MaterialTaylorTube.lean physicalRepresentative_at/readings and physicalRepresentatives_difference",
+          "fact": "The original resolved uses the uncut extension and agrees only as an offsetwise right germ. The existing physicalRepresentative instead reads the same actual pair at every positive d and retains every old width coefficient, moment/operator and material difference. It asserts no joint regularity from the fiberwise germ."
+        },
+        "true_weight_boundary": {
+          "source": "GaussianGrowingTail.lean PolynomialMark.weight and GaussianSourcePlacement.mark",
+          "fact": "The physical mark weight is an independent real parameter. Neither the original NNReal angular density, width positivity, carrier norm nor Gaussian floor proves its sign. Any square-root reweighting needs the actual total coefficient to be nonnegative. If mass/intensity/Jacobian already enters the source law, it must not be paid twice."
+        },
+        "recurrence_boundary": {
+          "paper": "critical-dimension-prescribed-metric.tex, original broad recursion and late-order choices",
+          "fact": "The whole positive-width continuum is matched by the simultaneous intensity polynomial sum d^a*t_a and same actual normal polynomial sum d^a*e_a. Source40 explicitly constructs the degree-zero pair t0/e0. Increasing a Taylor truncation order alone does not erase the missing positive-degree terms or pay source41's h^(9/8) right-hand error.",
+          "reuse": [
+            "GaussianMaterialTable.cancellation",
+            "GaussianMaterialTable.difference_eq",
+            "GaussianMaterialTable.exists_placed_normal",
+            "SpatialGaussianFamily.exists_diagonal_rows",
+            "SpatialGaussianFamily.exists_positive_difference_price"
+          ],
+          "obligations": "Reuse the original full triangular history and corresponding normal positions and fees. Do not duplicate the C-owned positive-degree proof or identify a different picked field by total strain."
+        },
+        "true_price_boundary": {
+          "broad": "At old width the paper requires each of (Q0+1)g0, (P+1)sigma and Ndelta to exceed 9/8, with the original prefactor h.",
+          "fine": "At fine width the paper uses a different target -E40/A0 and prefactor h^2 A0, with exponent threshold 1/8+3a+e*. Those bounds do not automatically pay the broad degree-zero source.",
+          "receiver": "NativeCutReceiverTail.exists_measured_cut_receiver supplies the actual full-cut Taylor-plus-tail error relative to the full polynomial at one width, with original law mass and Gaussian integral. It is not a bound relative only to degree zero."
+        },
+        "subsequent_original_volume_edge": "The original shiftedBanachSource_original_volume changes native offset integral to the actual center integral with d^(-n). Pair it with the actual Gaussian scalar's offset independence, same physicalKernel and atNativeCenter. Full tensor linear readers, actual original measures and normalization must agree; no new moment or repeated mass."
+      },
+      "full_cut_observer_extension": {
+        "status": "Complete 42-line public head (40 declaration/scope lines plus two documentation lines) and five-step DAG frozen before body. Existing source retains 41 unverified exports.",
+        "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots",
+        "public_header": "/-- The same positive-width primary gives its full cutoff tensor in every observer,\nincluding the zero germ outside its source chart and the original angular integral. -/\nopen scoped Classical in\ntheorem SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots\n    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}\n    {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}\n    {F : M → E (criticalDim n)} {σ : ℝ} {D : NormalMeanChart S k F (site.chart i) σ}\n    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}\n    (G : SpatialGaussianFamily A I)\n    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))\n    (a : I) (z₀ : D.domain) {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).cap) (τ : ℝ)\n    (positive : ∀ θ : Kθ, 0 ≤ τ * ((G.menu a).mark θ (d, z₀.1)).weight)\n    (ob : OpenPartialHomeomorph M (E n))\n    (hob : ob ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M) :\n    let P₀ := G.plan a\n    let menu := G.menu a\n    let mother := G.mother pol a\n    let ν := mother.siteLaw z₀.1\n    let weight := fun θ : Kθ ↦ τ * (menu.mark θ (d, z₀.1)).weight\n    let H := (P₀.family d z₀.1).reweight weight\n    let R := ((site.chart i) : M → E n) ∘ (ob.symm : E n → M)\n    let cov := fun (θ : Kθ) (y : E n) ↦ D.ofNativeSlots (fun j : Fin n × Fin n ↦\n      (menu.mark θ (d, z₀.1)).cutSlot menu.cutoff menu.coordinate menu.grade menu.multi\n        (G.radius a d) (d⁻¹ • (R y - z₀.1))\n        (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))\n    let kernel := fun (θ : Kθ) (y : E n) ↦\n      if ob.symm y ∈ (site.chart i).source then\n        τ • ((normalMeanStressForm D.stress (cov θ y)).bilinearComp\n          (fderiv ℝ R y) (fderiv ℝ R y))\n      else 0\n    let physicalMean := fun y : E n ↦ ∫ θ, H.chartMean ob θ y ∂ν\n    let cutMean := fun y : E n ↦ ∫ θ, kernel θ y ∂ν\n    (∀ θ : Kθ, EqOn (H.chartMean ob θ) (kernel θ) ob.target ∧\n      ∀ j : ℕ, EqOn (iteratedFDerivWithin ℝ j (H.chartMean ob θ) ob.target)\n        (iteratedFDerivWithin ℝ j (kernel θ) ob.target) ob.target) ∧\n    EqOn physicalMean cutMean ob.target ∧\n      ∀ j : ℕ, EqOn (iteratedFDerivWithin ℝ j physicalMean ob.target)\n        (iteratedFDerivWithin ℝ j cutMean ob.target) ob.target",
+        "new_imports": [],
+        "new_private_headers": [],
+        "source_reuse_commit": "f8753e33c1b525a177702ca684bd25aa0e54f29e",
+        "dag": [
+          {
+            "id": "full_cut.original_center_and_pair",
+            "needs": [
+              "spatialMaterialName_center at the actual z0:D.domain and original label a",
+              "The same EnergyAgreement.active and plan.family_at/family_endpoint"
+            ],
+            "gives": "The original center lies in the one original plan centerWindow. Fix the same admissible d and the entire angle-indexed pair globally; no late per-observer placement, phase or width choice."
+          },
+          {
+            "id": "full_cut.actual_covector",
+            "needs": [
+              "GaussianSourcePlan.actual_slot at that same positive d for every original basis pair",
+              "The exact affine offset identity center+d*(d^-1*(R(y)-center))=R(y)",
+              "D.ofNativeSlots_read on the genuine nativeSlotMap of the actual weighted covector"
+            ],
+            "gives": "Reconstruct the actual complete owner covector of the positive-width Hermitian field using the full cutoff radius G.radius a d. Do not assume reconstruction is a right inverse on arbitrary nonsymmetric slot arrays."
+          },
+          {
+            "id": "full_cut.same_global_observer",
+            "needs": [
+              "The actual total coefficient tau*mark.weight is nonnegative and chartMean_reweight",
+              "quarticPacketComponent_chart_transition with the original owner and observer maximal charts",
+              "FixedGaussianSite.source_off_germ/transported_jets, body_in and the same family_endpoint"
+            ],
+            "gives": "On the full observer target the same reweighted actual tensor equals the two-DR-transformed full-cut tensor inside the source chart and zero outside. Genuine neighborhood vanishing handles the source boundary; mere point-value zero is not used."
+          },
+          {
+            "id": "full_cut.original_angular_integral",
+            "needs": [
+              "The all-angle full ChartForm pointwise equality",
+              "The exact original mother.siteLaw at the same center"
+            ],
+            "gives": "Use integral_congr_ae on the full ChartForm integrands for the same original law. No interchange of derivatives and integration and no normalization or repeated density factor."
+          },
+          {
+            "id": "full_cut.all_observer_jets",
+            "needs": [
+              "The per-angle tensor EqOn and the whole angular-integral EqOn on observer.target"
+            ],
+            "gives": "Transport every iteratedFDerivWithin of those same actual functions on the original observer target. This is exact identity, not a derivative bound, joint regularity proof or new budget."
+          }
+        ],
+        "weight_boundary": "tau is precisely a source scalar not already included elsewhere. The fixed pair is reweighted once by tau*mark.weight. Only that actual total nonnegativity is assumed; tau, Jacobian and mark.weight are not separately declared positive. The raw cutoff slot already contains mark.weight, so its reconstructed tensor is multiplied only by tau.",
+        "original_law_boundary": "mother.siteLaw retains the full original G.weights density. No additional G.weights factor or samplingProbability replaces it here. If a coefficient already enters the law, do not put it in tau again.",
+        "whole_target_boundary": "Inside the observer target the explicit source-chart branch is necessary. Requiring every differently owned source to overlap every observer would be a hidden strengthening. Actual off-support germs give the zero branch and permit all target points including boundary points.",
+        "no_price_claim": "The head proves equality of complete ChartForm functions and their within jets. It does not assert Bochner integrability, exchange derivatives with integrals, purchase a Gaussian majorant or provide source41's two fees. Those remain original C/B obligations.",
+        "declaration_instances": "PhysicalNormalMeanJets.lean defines normalMeanStressForm with NormedAddCommGroup S, NormedSpace R S and FiniteDimensional R S only. No S inner product, CompactSpace M or DecidableEq iota is added.",
+        "roles": {
+          "proof": "Implement the exact frozen all-angle, full-cut, all-observer head with source/off-source cases and whole integrals.",
+          "reuse_bridge": "Audit original kernels, measures, actual square-root weighting and subsequent native-volume-to-center normalization.",
+          "audit": "Check source-boundary germs, true covector reconstruction, both observer slots and the remaining full-recursion price obligations."
+        },
+        "native_status": "No body or new native request in this freeze; all 41 existing MTJ exports remain UNVERIFIED in one pending node. The six known upstream blockers were unchanged at d35cc544; 22 earlier acceptances remain frozen."
       }
     }
   ],
