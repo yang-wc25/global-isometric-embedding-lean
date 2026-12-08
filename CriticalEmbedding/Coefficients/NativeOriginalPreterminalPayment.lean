@@ -219,21 +219,42 @@ def OriginalHeightPricedPrefixAt (upper lower stages column movePrice error : �
         (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
       ∀ j≤D.beforePulse,ProjectionDoor (n := n) (run j).F (run (j+1)).F
 
+/-- The original weighted star bank and the initial ordinary shape
+error at the very radius used for every subsequent pulse reading. -/
+def OriginalSeedPricedPrefixAt (initialPrice upper lower stages column movePrice error : ℝ) (J : ℕ) (t : Fin (D.beforePulse+1) → ℝ) (τ target rawTol A fee η : ℝ)
+    (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((Hfixed τ t).family A) A fee η u) : Prop :=
+  PlacedHistoryReadings (hh := hh) (seed := seed) (spray := spray) (q := q) (μ := A*(termR τ t))
+    (ratios := ord t) (rp := pulseR t) (rt := termR τ t) (strength := strength) pl ∧
+  (∀ x (v : TangentSpace IM x), |originalResidual g (Fcrit u) x v v|≤(1/2:ℝ)*g.inner x v v) ∧
+  ∀ cap> (0:ℝ),∃ base : Scale,(base:ℝ)≤cap ∧ (base:ℝ)≤1 ∧
+    RawHorizontalNativeTables atlas g₀ ((Hfixed τ t).family A) u (A*(termR τ t)) rawTol J base ∧
+    ∃ (width : Fin D.beforePulse → Scale) (p e : Scale),
+      NativePrefixPayment U innerData (bankOf u pl) (Fcrit u) J t τ target A base width p e ∧
+      PrefixInitialData U innerData (bankOf u pl) (Fcrit u) J A base upper lower initialPrice error ∧
+      FixedPrefixChartPrices U innerData (bankOf u pl) (Fcrit u) J t τ target A base width p upper lower stages column error ∧
+      PrefixC1Displacement U innerData (bankOf u pl) (Fcrit u) t A base width p movePrice ∧
+      (∀ i y,y∈U.patch i → ∀ v : Model,
+        lower*‖v‖≤‖fderiv ℝ ((Fcrit u) ∘ ((atlas.chart i).symm : Model → M)) y v‖) ∧
+      let run := realize (n := n) innerData (origCols u pl) (origMap u) width
+        (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
+      ∀ j≤D.beforePulse,ProjectionDoor (n := n) (run j).F (run (j+1)).F
+
 /-- Fix the ordinary and pulse chart prices before choosing the
 target tolerances and the terminal ratio. Every material price is
 realized by the same responding graph as the raw horizontal tables. -/
-theorem original_preterminal_early_height (J : ℕ)
+theorem original_preterminal_seed_height (J : ℕ)
     (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
     (hs : 0<strength) (solved : SignedSolvedAt D raw z m ρ θ d ds δ C code ε)
     (prices : GraphDebitPrices D raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
-    ∃ upper> (0:ℝ),∃ lower>0,∃ stages>0,∃ column>0,∃ movePrice>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,∀ rawTol>0,
+    ∃ initialPrice≥(2:ℝ),∃ upper> (0:ℝ),∃ lower>0,∃ stages>0,∃ column>0,∃ movePrice>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,∀ rawTol>0,
       ∃ t : Fin (D.beforePulse+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ error>0,∃ amax> (0:ℝ),∃ fee> (0:ℝ),
       ∀ A∈Ioo 0 amax,0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧ ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
         ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((Hfixed τ t).family A) A fee η u,
-          OriginalHeightPricedPrefixAt (seed := seed) (q := q) (spray := spray) (hh := hh)
-            U upper lower stages column movePrice error J t τ target rawTol A fee η u pl := by
+          OriginalSeedPricedPrefixAt (seed := seed) (q := q) (spray := spray) (hh := hh)
+            U initialPrice upper lower stages column movePrice error J t τ target rawTol A fee η u pl := by
   classical
   obtain ⟨R,hR,upper,hU,lower,hL,starts⟩ := original_prefix_start_prices (g₀ := g₀) (g := g)
     (h₇ := h₇) (hh := hh) (s := s) (dist := dist) (cb := cb) (db := db) (lim := lim)
@@ -246,7 +267,7 @@ theorem original_preterminal_early_height (J : ℕ)
       upper lower (max upper R+1) hL (by linarith)
   obtain ⟨weightMax,hwm,_,weights⟩ := U.pulse_weight_prices weight fields.1
     (fun j x => (fields.2.1 j x).2) (J+3)
-  refine ⟨upper,hU,lower,hL,stage,hstage,column,hcolumn,Kpre,hKpre,?_⟩
+  refine ⟨max upper R+1,floor,upper,hU,lower,hL,stage,hstage,column,hcolumn,Kpre,hKpre,?_⟩
   intro target goal τ tau rawTol rawGoal
   obtain ⟨t,ht,err,herr,pay⟩ := earlyRatios target goal τ tau
   obtain ⟨_,L,a,fee,hpos,ha,hfee,bound,buy⟩ := prices (ord t) (pulseR t) (termR τ t) strength hs
@@ -289,11 +310,39 @@ theorem original_preterminal_early_height (J : ℕ)
       pl.immersive pl.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
     have validCritical := (critical_history_valid D h₇ innerData (origCols u pl) u height s).mpr validOriginal
     obtain ⟨width,p,e,payment,chartPrices,cost⟩ := pay A paidA (bankOf u pl) (Fcrit u) validCritical base unitBase initialBound
-    refine ⟨base,smallBase.trans (min_le_left _ _),unitBase,rawTable,width,p,e,payment,chartPrices,cost,?_,?_⟩
+    refine ⟨base,smallBase.trans (min_le_left _ _),unitBase,rawTable,width,p,e,payment,initialBound,chartPrices,cost,?_,?_⟩
     · intro i y hy v
       exact ((initialBound i).1.first y (U.patch_subset_domain i (Nat.zero_le _) hy)).2 v
     exact (critical_history_doors D h₇ innerData (origCols u pl) u height s width
       (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))).mp payment.doors
+
+/-- Project the initial array away when only the prefix and cumulative
+height estimates are read. -/
+theorem original_preterminal_early_height (J : ℕ)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hs : 0<strength) (solved : SignedSolvedAt D raw z m ρ θ d ds δ C code ε)
+    (prices : GraphDebitPrices D raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn) :
+    ∃ upper> (0:ℝ),∃ lower>0,∃ stages>0,∃ column>0,∃ movePrice>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,∀ rawTol>0,
+      ∃ t : Fin (D.beforePulse+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ error>0,∃ amax> (0:ℝ),∃ fee> (0:ℝ),
+      ∀ A∈Ioo 0 amax,0<A*(termR τ t) ∧ A*(termR τ t)≤1 ∧ ∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+        ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((Hfixed τ t).family A) A fee η u,
+          OriginalHeightPricedPrefixAt (seed := seed) (q := q) (spray := spray) (hh := hh)
+            U upper lower stages column movePrice error J t τ target rawTol A fee η u pl := by
+  obtain ⟨initialPrice,_,upper,hu,lower,hl,stages,hst,column,hcol,move,hm,buy⟩ :=
+    original_preterminal_seed_height (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      U J refSmooth refImm regular ranged hs solved prices hn hz
+  refine ⟨upper,hu,lower,hl,stages,hst,column,hcol,move,hm,?_⟩
+  intro target htarget τ hτ tol htol
+  obtain ⟨t,ratios,err,herr,maxA,hmax,fee,hfee,response⟩ := buy target htarget τ hτ tol htol
+  refine ⟨t,ratios,err,herr,maxA,hmax,fee,hfee,?_⟩
+  intro A hA
+  obtain ⟨positive,one,η,hη,u,pl,mean,elliptic,pay⟩ := response A hA
+  refine ⟨positive,one,η,hη,u,pl,mean,elliptic,?_⟩
+  intro cap hcap
+  obtain ⟨r,small,unit,tables,width,p,e,prefix,_,stage,height,floor,doors⟩ := pay cap hcap
+  exact ⟨r,small,unit,tables,width,p,e,prefix,stage,height,floor,doors⟩
 
 /-- Retain the chart and Gram prices of the same installation. -/
 theorem original_preterminal_early (J : ℕ)

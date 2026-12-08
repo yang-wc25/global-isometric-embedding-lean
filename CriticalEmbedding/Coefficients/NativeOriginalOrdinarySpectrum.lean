@@ -264,10 +264,15 @@ def MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere (L : P.RawSignedPr
       ∃ (a₀ c₀ c₁ : Fin 96 → ℝ) (gainRadius gain : ℝ),
         LinearIndependent ℝ ![a₀,c₀] ∧ 0<gainRadius ∧ 0<gain ∧
         (∀ t : ℝ,|t|≤gainRadius → ∀ v : Fin 2 → ℝ,‖v‖=1 → gain≤‖∑ i,v i • ![a₀,c₀+t • c₁] i‖) ∧
-        (∀ t : ℝ,
+        ((∀ t : ℝ,
           let ref := fun i : Fin 96 => (RieszAt w hx)
             ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
           l (0,t)=![∑ i,a₀ i • ref i,∑ i,(c₀+t • c₁) i • ref i]) ∧
+         (∀ y ∈ Metric.ball ((0,0):ℝ×ℝ) gainRadius,
+           ContDiffAt ℝ ∞ ψ y ∧ (∀ i,ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
+             (∀ i,ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
+             (∀ i,cot (r y i)∈right y) ∧
+             ∀ i η,originalPolarRow k.1 (cot (ξ y)) η (left y i).val=0)) ∧
         ∀ α : ℝ,0<α → OriginalOpeningReserve (fun y => (tab y).1) (fun y => (tab y).2)
         ![Pi.single 0 (1:ℝ),d₂] (fun y => test (ψ y) (ξ y∈plane ∧ pivot.read (ξ y)=1 ∧
         0<sign*originalSquare (I := IM) k.1 (cot (ξ y)) (nat τ').val ∧ finrank ℝ (right y)=2 ∧
@@ -394,14 +399,28 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
   have peq : T=fun y => (rawTables y).1 := funext fun y => (matrices y).1
   have veq : Vel=fun y => (rawTables y).2 := funext fun y => (matrices y).2
   obtain ⟨radius,gain,pr,pg,low⟩ := crossing_coefficient_gain a₀ c₀ c₁ ind
-  refine ⟨ψ,r,l,d₂,hd₂,center,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,?_,?_⟩
+  let right (y : ℝ×ℝ) := (rightAt W' C' (ξ y)).map cot.toLinearMap
+  let left (y : ℝ×ℝ) (i : Fin 2) := nat (riesz.symm (l y i))
+  have smoothFrames : ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),ContDiffAt ℝ ∞ ψ y ∧
+      (∀ i,ContDiffAt ℝ ∞ (fun v => r v i) y) ∧ (∀ i,ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
+        (∀ i,cot (r y i)∈right y) ∧
+          ∀ i η,originalPolarRow (sprayMark ord k).1 (cot (ξ y)) η (left y i).val=0 := by
+    filter_upwards [opened] with y hy
+    obtain ⟨sψ,sr,sl,_,_,_,hr,_,hl,_⟩ := hy
+    exact ⟨sψ,sr,sl,hr,hl⟩
+  obtain ⟨δ₁,hδ₁,frameBall⟩ := Metric.mem_nhds_iff.mp smoothFrames
+  let rr := min radius δ₁
+  have hrr : 0<rr := lt_min pr hδ₁
+  refine ⟨ψ,r,l,d₂,hd₂,center,a₀,c₀,c₁,rr,gain,ind,hrr,pg,
+    (fun t ht => low t (ht.trans (min_le_left _ _))),⟨?_,?_⟩,?_⟩
   · intro t
     simpa only [ref,identified] using (cent t).2.2
+  · exact fun y hy => frameBall (Metric.ball_subset_ball (min_le_right _ _) hy)
   intro α hα
-  change OriginalOpeningReserve (fun y => (rawTables y).1) (fun y => (rawTables y).2) oriented _ (min α radius)
+  change OriginalOpeningReserve (fun y => (rawTables y).1) (fun y => (rawTables y).2) oriented _ (min α rr)
   rw [←peq,←veq]
   refine buy_original_opening_reserve T Vel oriented (physicalRightColumns T₀ oriented) (physicalRightColumns V₀ oriented)
-    a₀ c₀ c₁ (min α radius) (lt_min hα pr) _ ?_ cross pSmooth vSmooth (.of_forall matched)
+    a₀ c₀ c₁ (min α rr) (lt_min hα hrr) _ ?_ cross pSmooth vSmooth (.of_forall matched)
   have zero : ψ ((0,0):ℝ×ℝ)=0 := by
     apply Subtype.ext
     have h : u+((ψ ((0,0):ℝ×ℝ)):Cov)=u+(0:Cov) := by

@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import CriticalEmbedding.Coefficients.NativeGaussianGroupRegularity
 import CriticalEmbedding.Coefficients.NativeMovingGaussianPrices
 import CriticalEmbedding.Coefficients.NativeElectedTransposeRead
@@ -324,6 +325,28 @@ def MaterialKernelPatch.gaussianAmbientFamily
     P.gaussianAmbientReader (π w) hp names (basis w) (u w) (v w)
   else 0
 
+
+/-- The transported reader solves the original full transpose equation
+as an equality of continuous linear maps on all primitive stresses. -/
+theorem MaterialKernelPatch.gaussianAmbientFamily_lift
+    (π : X → Parameter×ChartSpace)
+    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (u v : X → Cov)
+    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (w : X) (hp : π w∈P.rawSource) (onto : Surjective (AtCompression (π w).1 (π w).2 hp imm))
+    (gonto : Surjective (Hold (sprayMark ord (μ (π w).2))))
+    (right : v w∈rightAt (Forms (MarkAt (π w).1 (π w).2))
+      (AtCompression (π w).1 (π w).2 hp imm) (u w)) :
+    (P.gaussianAmbientFamily π names basis u v w).comp (P.gaussianJointPacket b (π w))=
+      ((materialPencilRead b).flip (u w)).flip (v w) := by
+  ext Q
+  change P.gaussianAmbientFamily π names basis u v w (P.gaussianJointPacket b (π w) Q)=
+    materialPencilRead b Q (u w) (v w)
+  simp only [MaterialKernelPatch.gaussianAmbientFamily,dif_pos hp]
+  exact P.gaussianAmbientReader_lift b width spray (π w) hp imm onto gonto names (basis w) (u w) (v w) right Q
+
 /-- Joint smoothness follows from the true joint image and its constant
 rank. Only the parameter and the two actual covectors are differentiated;
 no regularity of the normal bases is required. -/
@@ -389,6 +412,73 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_smoothAt
       _=reader (joint w Q) := congrArg reader eq.symm
       _=polar w Q :=
         P.gaussianAmbientReader_lift b width spray (π w) hp imm ontoW (gonto _) names (basis w) (u w) (v w) right Q
+
+
+/-- Differentiate the actual full-transpose identity. The derivative
+of the moving joint packet is retained, so this includes the paid,
+normal, raw and material changes on the same family. -/
+theorem MaterialKernelPatch.gaussianAmbientFamily_derivative
+    (π : X → Parameter×ChartSpace)
+    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
+    (u v : X → Cov)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (y : X) (hπ : ContDiffAt ℝ ∞ π y) (hu : ContDiffAt ℝ ∞ u y) (hv : ContDiffAt ℝ ∞ v y)
+    (physical : ∀ᶠ w in 𝓝 y,∃ hp : π w∈P.rawSource,
+      Surjective (AtCompression (π w).1 (π w).2 hp imm) ∧
+        v w∈rightAt (Forms (MarkAt (π w).1 (π w).2))
+          (AtCompression (π w).1 (π w).2 hp imm) (u w)) :
+    let read := P.gaussianAmbientFamily π names basis u v
+    let joint := fun w => P.gaussianJointPacket b (π w)
+    ∀ (ξ : X) (Q : Primitives),
+      (fderiv ℝ read y ξ) (joint y Q)+read y ((fderiv ℝ joint y ξ) Q)=
+        materialPencilRead b Q (fderiv ℝ u y ξ) (v y)+
+          materialPencilRead b Q (u y) (fderiv ℝ v y ξ) := by
+  intro read joint ξ Q
+  let polar (w : X) := ((materialPencilRead b).flip (u w)).flip (v w)
+  have sr : ContDiffAt ℝ ∞ read y :=
+    P.gaussianAmbientFamily_smoothAt b π names basis u v href width spray imm
+      hf hflag hsite hinner hsol gonto y hπ hu hv physical
+  obtain ⟨hy,_,_⟩ := physical.self_of_nhds
+  have sj : ContDiffAt ℝ ∞ joint y :=
+    ((P.gaussianJointPacket_smooth b spray hf hflag hsite hinner hsol).contDiffAt
+      (P.raw_submersion.1.mem_nhds hy)).comp y hπ
+  have sl : ContDiffAt ℝ ∞ polar y := by
+    apply smoothAt_of_basis_evaluation
+    intro R
+    exact (contDiffAt_const.clm_apply hu).clm_apply hv
+  have germ : (fun w => (read w).comp (joint w))=ᶠ[𝓝 y] polar := by
+    filter_upwards [physical] with w hw
+    obtain ⟨hp,onto,right⟩ := hw
+    exact P.gaussianAmbientFamily_lift b π names basis u v width spray imm w hp onto (gonto _) right
+  have derivative := congrArg (fun L : X →L[ℝ] (Primitives →L[ℝ] ℝ) => L ξ Q)
+    (((sr.differentiableAt (by simp)).hasFDerivAt.clm_comp
+      (sj.differentiableAt (by simp)).hasFDerivAt).fderiv)
+  rw [germ.fderiv_eq] at derivative
+  change (fderiv ℝ polar y ξ) Q=
+    read y ((fderiv ℝ joint y ξ) Q)+(fderiv ℝ read y ξ) (joint y Q) at derivative
+  have du := (hu.differentiableAt (by simp)).hasFDerivAt
+  have dv := (hv.differentiableAt (by simp)).hasFDerivAt
+  have first : HasFDerivAt (fun w => materialPencilRead b Q (u w))
+      ((materialPencilRead b Q).comp (fderiv ℝ u y)) y :=
+    (materialPencilRead b Q).hasFDerivAt.comp y du
+  have bilinear := first.clm_apply dv
+  have evaluated := (sl.differentiableAt (by simp)).hasFDerivAt.clm_apply (hasFDerivAt_const y Q)
+  have dpolar := congrArg (fun L : X →L[ℝ] ℝ => L ξ) (evaluated.unique bilinear)
+  change polar y 0+(fderiv ℝ polar y ξ) Q=
+    materialPencilRead b Q (u y) (fderiv ℝ v y ξ)+
+      materialPencilRead b Q (fderiv ℝ u y ξ) (v y) at dpolar
+  simp only [map_zero,zero_add] at dpolar
+  calc
+    (fderiv ℝ read y ξ) (joint y Q)+read y ((fderiv ℝ joint y ξ) Q)=
+        (fderiv ℝ polar y ξ) Q := by simpa only [add_comm] using derivative.symm
+    _=materialPencilRead b Q (fderiv ℝ u y ξ) (v y)+
+        materialPencilRead b Q (u y) (fderiv ℝ v y ξ) := by simpa only [add_comm] using dpolar
 
 /-- The local image argument applies on any open parameter region,
 including a Schur chart whose raw and material coordinates both move. -/
@@ -581,6 +671,8 @@ end Patch
 #print axioms MaterialKernelPatch.gaussianAmbientReader_original_stress
 #print axioms MaterialKernelPatch.gaussianAmbientReader_unique_original
 #print axioms MaterialKernelPatch.gaussianAmbientReader_independent
+#print axioms MaterialKernelPatch.gaussianAmbientFamily_lift
+#print axioms MaterialKernelPatch.gaussianAmbientFamily_derivative
 #print axioms MaterialKernelPatch.gaussianAmbientFamily_smoothAt
 #print axioms MaterialKernelPatch.gaussianAmbientFamily_smoothOn
 #print axioms MaterialKernelPatch.compact_ambient_family_jets

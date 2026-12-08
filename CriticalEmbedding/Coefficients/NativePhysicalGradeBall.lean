@@ -61,9 +61,9 @@ def OriginalFiniteGradeWindow {X : Type*} [PseudoMetricSpace X]
 
 private theorem perturb_real_ratio {t t₀ η : ℝ} {j : ℕ} (hj : 0<j) (i : ℤ)
     (center : η/(j:ℝ)≤|(j:ℝ)*t₀-(i:ℝ)|)
-    (shift : (j:ℝ)^2*|t-t₀|≤η/2) : (η/2)/(j:ℝ)≤|(j:ℝ)*t-(i:ℝ)| := by
+    (shift : (j:ℝ)^2* |t-t₀|≤η/2) : (η/2)/(j:ℝ)≤|(j:ℝ)*t-(i:ℝ)| := by
   have pos : 0<(j:ℝ) := by exact_mod_cast hj
-  have tri : |(j:ℝ)*t₀-(i:ℝ)|≤|(j:ℝ)*t-(i:ℝ)|+(j:ℝ)*|t-t₀| := by
+  have tri : |(j:ℝ)*t₀-(i:ℝ)|≤|(j:ℝ)*t-(i:ℝ)|+(j:ℝ)* |t-t₀| := by
     calc
       _ = |((j:ℝ)*t-(i:ℝ))-(j:ℝ)*(t-t₀)| := by congr 1 <;> ring
       _ ≤ |(j:ℝ)*t-(i:ℝ)|+|(j:ℝ)*(t-t₀)| := by
@@ -116,7 +116,7 @@ theorem original_finite_grade_window {X : Type*} [NormedAddCommGroup X] [NormedS
   have budget : bound*width≤η/2 := by
     simpa only [mul_comm width bound] using
       (le_div_iff₀ hB).mp (show width≤(η/2)/bound from min_le_right _ _)
-  have shifted : (j:ℝ)^2*|ratio y-ratio center|≤η/2 := calc
+  have shifted : (j:ℝ)^2* |ratio y-ratio center|≤η/2 := calc
     _ ≤ (K:ℝ)^2*(bound*(width/(K:ℝ)^2)) :=
       mul_le_mul horder (diff.trans (mul_le_mul_of_nonneg_left hdist hB.le))
         (abs_nonneg _) (sq_nonneg _)
@@ -126,18 +126,18 @@ theorem original_finite_grade_window {X : Type*} [NormedAddCommGroup X] [NormedS
     simpa only [ratio,exactCenter] using dioph j hj i
   have safeRatio := perturb_real_ratio hj i arithmetic shifted
   have hnabs : 0 < |neg y| := abs_pos.mpr negy.ne
-  have factor : pos y = ratio y*|neg y| := (div_mul_cancel₀ _ hnabs.ne').symm
+  have factor : pos y = ratio y* |neg y| := (div_mul_cancel₀ _ hnabs.ne').symm
   have signEq : neg y = -|neg y| := by rw [abs_of_neg negy,neg_neg]
   calc
     c*(η/2)/(j:ℝ) = c*((η/2)/(j:ℝ)) := by ring
-    _ ≤ |neg y|*|(j:ℝ)*ratio y-(i:ℝ)| :=
+    _ ≤ |neg y| * |(j:ℝ)*ratio y-(i:ℝ)| :=
       mul_le_mul (by rw [abs_of_neg negy]; linarith only [ymem.2]) safeRatio
         (div_nonneg (half_pos hη).le hjpos.le) (abs_nonneg _)
-    _ = abs (((j:ℝ)*ratio y-(i:ℝ))*|neg y|) := by rw [abs_mul,abs_abs,mul_comm]
+    _ = abs (((j:ℝ)*ratio y-(i:ℝ))* |neg y|) := by rw [abs_mul,abs_abs,mul_comm]
     _ = |(j:ℝ)*pos y+(i:ℝ)*neg y| := by
       congr 1
       calc
-        _ = (j:ℝ)*(ratio y*|neg y|)+(i:ℝ)*(-|neg y|) := by ring
+        _ = (j:ℝ)*(ratio y* |neg y|)+(i:ℝ)*(-|neg y|) := by ring
         _ = _ := by rw [←factor,←signEq]
 
 /-- A continuously moving exact center uses a single open parameter

@@ -190,11 +190,11 @@ theorem crossing_coefficient_gain (a c₀ c₁ : κ → ℝ) (ind : LinearIndepe
   have initial : k≤‖v 0 • a+v 1 • c₀‖ := by
     simpa [pair,Fin.sum_univ_two] using low 0 (by simp) v hv
   have scalar : ‖v 1‖≤1 := (pi_norm_le_iff_of_nonneg zero_le_one).mp hv.le 1
-  have budget : |t|*cap≤k/2 := (le_div_iff₀ pos).mp ht
+  have budget : |t| * cap≤k/2 := (le_div_iff₀ pos).mp ht
   have error : ‖v 1 • (t • c₁)‖≤k/2 := calc
-    ‖v 1 • (t • c₁)‖=‖v 1‖*(|t|*‖c₁‖) := by simp only [norm_smul,Real.norm_eq_abs]
-    _ ≤ 1*(|t|*‖c₁‖) := mul_le_mul_of_nonneg_right scalar (mul_nonneg (abs_nonneg _) (norm_nonneg _))
-    _ ≤ |t|*cap := by
+    ‖v 1 • (t • c₁)‖=‖v 1‖*(|t| * ‖c₁‖) := by simp only [norm_smul,Real.norm_eq_abs]
+    _ ≤ 1*(|t| * ‖c₁‖) := mul_le_mul_of_nonneg_right scalar (mul_nonneg (abs_nonneg _) (norm_nonneg _))
+    _ ≤ |t| * cap := by
       rw [one_mul]
       exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) (abs_nonneg _)
     _ ≤ k/2 := budget
