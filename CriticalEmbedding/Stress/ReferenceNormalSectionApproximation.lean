@@ -5252,3 +5252,208 @@ theorem exists_stabilized_relative_zero_index_coordinates (n : ℕ) :
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+open CriticalEmbedding.NewBatch10
+
+private theorem stabilized_relative_zero_index_baseline
+    (n : ℕ) (β : Module.Basis (Fin n) ℝ (PreEu n))
+    (ri : ((PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n)) → ℤ)
+    (hcmp : ∀ E F, ri E * ri F =
+      (SignType.sign (E.symm.toLinearMap.comp F.toLinearMap).det : ℤ)) :
+    ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
+      ∀ (D S : PreEu n →ₗ[ℝ] PreEu (2*n))
+        (F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n)),
+        (∀ v h t, F (v, WithLp.toLp 2 (h,t)) = WithLp.toLp 2 (D v + S h,t)) →
+        ri F = ε * relativeZeroIndex β D S := by
+  classical
+  let order : Fin n ⊕ Fin n ≃ Fin (2*n) :=
+    finSumFinEquiv.trans (finCongr (two_mul n).symm)
+  let amb := (EuclideanSpace.basisFun (Fin (2*n)) ℝ).toBasis.reindex order.symm
+  let U₀ := (β.prod β).equiv amb (Equiv.refl _)
+  let p : (PreEu n × PreStab n) ≃ₗ[ℝ] ((PreEu n × PreEu n) × ℝ) :=
+    { toFun := fun w ↦ ((w.1,w.2.fst),w.2.snd)
+      invFun := fun w ↦ (w.1.1,WithLp.toLp 2 (w.1.2,w.2))
+      left_inv := fun _ ↦ rfl
+      right_inv := fun _ ↦ rfl
+      map_add' := fun _ _ ↦ rfl
+      map_smul' := fun _ _ ↦ rfl }
+  let F₀ := p.trans ((U₀.prodCongr (LinearEquiv.refl ℝ ℝ)).trans
+    (WithLp.linearEquiv 2 ℝ (PreEu (2*n) × ℝ)).symm)
+  have hid : F₀.symm.toLinearMap.comp F₀.toLinearMap =
+      (LinearMap.id : (PreEu n × PreStab n) →ₗ[ℝ] (PreEu n × PreStab n)) := by
+    apply LinearMap.ext
+    intro w
+    exact F₀.symm_apply_apply w
+  have hself := hcmp F₀ F₀
+  rw [hid, LinearMap.det_id] at hself
+  have hs : ri F₀ * ri F₀ = 1 := by
+    simpa only [sign_one,SignType.coe_one] using hself
+  refine ⟨ri F₀, sq_eq_one_iff.mp (by simpa only [pow_two] using hs), ?_⟩
+  intro D S F hF
+  let U := D.coprod S
+  let R := U₀.symm.toLinearMap.comp U
+  let T := R.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)
+  have hu : U = U₀.toLinearMap.comp R := by
+    apply LinearMap.ext
+    intro w
+    exact (U₀.apply_symm_apply (U w)).symm
+  have hu₀ : LinearMap.toMatrix (β.prod β) amb U₀.toLinearMap = 1 :=
+    LinearMap.toMatrix_basis_equiv amb (β.prod β)
+  have hdold : relativeZeroDet β D S = R.det := by
+    change (LinearMap.toMatrix (β.prod β) amb U).det = R.det
+    rw [hu,LinearMap.toMatrix_comp (β.prod β) (β.prod β) amb,Matrix.det_mul,
+      hu₀,Matrix.det_one,one_mul,LinearMap.det_toMatrix]
+  have hc : F₀.symm.toLinearMap.comp F.toLinearMap =
+      p.symm.toLinearMap.comp (T.comp p.toLinearMap) := by
+    apply LinearMap.ext
+    intro w
+    change F₀.symm (F (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd))) =
+      p.symm (R (w.1,w.2.fst),w.2.snd)
+    rw [hF] <;> rfl
+  have hrel : (F₀.symm.toLinearMap.comp F.toLinearMap).det = R.det := by
+    rw [hc]
+    calc
+      _ = T.det := LinearMap.det_conj T p.symm
+      _ = R.det := by
+        change (R.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).det = R.det
+        rw [LinearMap.det_prodMap,LinearMap.det_id,mul_one]
+  have hr : ri F₀ * ri F = relativeZeroIndex β D S := by
+    change ri F₀ * ri F = (SignType.sign (relativeZeroDet β D S) : ℤ)
+    rw [hdold,← hrel]
+    exact hcmp F₀ F
+  calc
+    ri F = (ri F₀ * ri F₀) * ri F := by rw [hs,one_mul]
+    _ = ri F₀ * relativeZeroIndex β D S := by rw [mul_assoc,hr]
+
+/-- A fixed sign compares every horizontal old zero block with its ordinary index.
+The same coordinates also preserve the index under every material change of basis. -/
+theorem exists_stabilized_relative_zero_index_coordinates_with_baseline (n : ℕ) :
+    let X := PreEu n
+    let V := X × ℝ
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let Z := PreEu (2*(n+1))
+    let β := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    ∃ (b : Module.Basis (Fin (n+1)) ℝ V) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+      (A B : (Y ≃ₗ[ℝ] G) → V →ₗ[ℝ] Z) (ε : ℤ),
+      (∀ H v s, A H (v,s) = c (H (v, WithLp.toLp 2 ((0 : X),s)),0)) ∧
+      (∀ H h t, B H (h,t) = c (H (0, WithLp.toLp 2 (h,(0 : ℝ))),t)) ∧
+      (∀ E F : Y ≃ₗ[ℝ] G,
+        relativeZeroDet b (A F) (B F) =
+          relativeZeroDet b (A E) (B E) * (E.symm.toLinearMap.comp F.toLinearMap).det ∧
+        relativeZeroIndex b (A E) (B E) * relativeZeroIndex b (A F) (B F) =
+          (SignType.sign (E.symm.toLinearMap.comp F.toLinearMap).det : ℤ)) ∧
+      (ε = 1 ∨ ε = -1) ∧
+      (∀ (D S : X →ₗ[ℝ] PreEu (2*n)) (F : Y ≃ₗ[ℝ] G),
+        (∀ v h t, F (v,WithLp.toLp 2 (h,t)) = WithLp.toLp 2 (D v + S h,t)) →
+        relativeZeroIndex b (A F) (B F) = ε * relativeZeroIndex β D S) ∧
+      ∀ P : X ≃ₗ[ℝ] X, ∃ R : Y ≃ₗ[ℝ] Y,
+        (∀ (v h : X) (t : ℝ), R (v,WithLp.toLp 2 (h,t)) =
+          (P v,WithLp.toLp 2 (P h,t))) ∧
+        R.toLinearMap.det = P.toLinearMap.det ^ 2 ∧ 0 < R.toLinearMap.det ∧
+        ∀ F : Y ≃ₗ[ℝ] G,
+          relativeZeroIndex b (A (R.trans F)) (B (R.trans F)) = relativeZeroIndex b (A F) (B F) := by
+  classical
+  intro X V Y G Z β
+  obtain ⟨b,c,A,B,hA,hB,hfactor⟩ := exists_stabilized_relative_zero_index_coordinates n
+  obtain ⟨ε,hε,hold⟩ := stabilized_relative_zero_index_baseline n β
+    (fun H ↦ relativeZeroIndex b (A H) (B H)) (fun E F ↦ (hfactor E F).2)
+  refine ⟨b,c,A,B,ε,hA,hB,hfactor,hε,hold,?_⟩
+  intro P
+  let K := WithLp.linearEquiv 2 ℝ (X × ℝ)
+  let U := P.prodCongr (LinearEquiv.refl ℝ ℝ)
+  let T := K.trans (U.trans K.symm)
+  let R := P.prodCongr T
+  have ht : T.toLinearMap.det = P.toLinearMap.det := by
+    calc
+      T.toLinearMap.det = U.toLinearMap.det := LinearMap.det_conj U.toLinearMap K.symm
+      _ = P.toLinearMap.det := by
+        change (P.toLinearMap.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).det = _
+        rw [LinearMap.det_prodMap,LinearMap.det_id,mul_one]
+  have hr : R.toLinearMap.det = P.toLinearMap.det ^ 2 := by
+    change (P.toLinearMap.prodMap T.toLinearMap).det = _
+    rw [LinearMap.det_prodMap,ht,pow_two]
+  have hpos : 0 < R.toLinearMap.det := by
+    rw [hr]
+    exact sq_pos_of_ne_zero P.isUnit_det'.ne_zero
+  refine ⟨R,fun _ _ _ ↦ rfl,hr,hpos,?_⟩
+  intro F
+  have hcancel : F.symm.toLinearMap.comp (R.trans F).toLinearMap = R.toLinearMap := by
+    apply LinearMap.ext
+    intro v
+    exact F.symm_apply_apply (R v)
+  change (SignType.sign (relativeZeroDet b (A (R.trans F)) (B (R.trans F))) : ℤ) =
+    (SignType.sign (relativeZeroDet b (A F) (B F)) : ℤ)
+  rw [(hfactor F (R.trans F)).1,hcancel,sign_mul,sign_pos hpos,mul_one]
+
+/-- Material tangent columns, derivative columns in the residual normal plane,
+and the normal axis together give an ambient basis. -/
+theorem exists_stabilized_normal_derivative_column_frame {n : ℕ}
+    (D : PreEu n →L[ℝ] PreEu (2*n)) (N : PreStab (2*n))
+    (hN : N.fst ∈ D.toLinearMap.rangeᗮ)
+    (B : PreEu n →L[ℝ] PreStab (2*n))
+    (hB : B.toLinearMap.range =
+      (D.toLinearMap.rangeᗮ).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N)ᗮ) :
+    ∃ F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n),
+      ∀ (v h : PreEu n) (t : ℝ), F (v, WithLp.toLp 2 (h,t)) =
+        WithLp.toLp 2 (D v,(0:ℝ)) + B h + t • N := by
+  classical
+  let E := PreEu (2*n)
+  let G := PreStab (2*n)
+  let C := (D.toLinearMap.rangeᗮ).comap (WithLp.fstL 2 ℝ E ℝ).toLinearMap
+  let hor : E →ₗ[ℝ] G := (WithLp.linearEquiv 2 ℝ (E × ℝ)).symm.toLinearMap.comp
+    (LinearMap.inl ℝ E ℝ)
+  let J : PreStab n →ₗ[ℝ] G :=
+    B.toLinearMap.comp (WithLp.fstL 2 ℝ (PreEu n) ℝ).toLinearMap +
+      (LinearMap.toSpanSingleton ℝ G N).comp (WithLp.sndL 2 ℝ (PreEu n) ℝ).toLinearMap
+  let L := (hor.comp D.toLinearMap).coprod J
+  have hL (v h : PreEu n) (t : ℝ) :
+      L (v, WithLp.toLp 2 (h,t)) = hor (D v) + B h + t • N := by
+    change hor (D v) + (B h + t • N) = (hor (D v) + B h) + t • N
+    exact (add_assoc _ _ _).symm
+  have hsur : Function.Surjective L := by
+    intro g
+    obtain ⟨tv,ht,nv,hn,hg⟩ :=
+      Submodule.exists_add_mem_mem_orthogonal (K := D.toLinearMap.range) g.fst
+    obtain ⟨v,hv⟩ := ht
+    change D v = tv at hv
+    let w : G := WithLp.toLp 2 (nv,g.snd)
+    have hw : w ∈ C := hn
+    have hNC : N ∈ C := hN
+    obtain ⟨a,ha,b,hb,hwab⟩ :=
+      Submodule.exists_add_mem_mem_orthogonal (K := ℝ ∙ N) w
+    obtain ⟨t,ht⟩ := Submodule.mem_span_singleton.mp ha
+    have hbC : b ∈ C := by
+      have hba : b = w - a := by rw [hwab]; abel
+      rw [hba, ← ht]
+      exact C.sub_mem hw (C.smul_mem t hNC)
+    have hbr : b ∈ B.toLinearMap.range := by
+      rw [hB]
+      exact ⟨hbC,hb⟩
+    obtain ⟨h,hh⟩ := hbr
+    change B h = b at hh
+    refine ⟨(v, WithLp.toLp 2 (h,t)),?_⟩
+    calc
+      L (v, WithLp.toLp 2 (h,t)) = hor (D v) + B h + t • N := hL v h t
+      _ = hor tv + b + a := by rw [hv,hh,ht]
+      _ = hor tv + w := by rw [hwab]; abel
+      _ = g := by
+        apply (WithLp.equiv 2 (E × ℝ)).injective
+        apply Prod.ext
+        · change tv + nv = g.fst
+          exact hg.symm
+        · change 0 + g.snd = g.snd
+          exact zero_add _
+  have hdim : Module.finrank ℝ (PreEu n × PreStab n) = Module.finrank ℝ (PreStab (2*n)) := by
+    rw [Module.finrank_prod, (WithLp.linearEquiv 2 ℝ (PreEu n × ℝ)).finrank_eq,
+      (WithLp.linearEquiv 2 ℝ (PreEu (2*n) × ℝ)).finrank_eq]
+    simp only [Module.finrank_prod, finrank_euclideanSpace_fin]
+    omega
+  exact ⟨LinearEquiv.ofBijective L
+    ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := L) hdim).mpr hsur,hsur⟩,
+    fun v h t ↦ hL v h t⟩
+
+end CriticalEmbedding.Stress
+end
