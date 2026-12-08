@@ -6813,3 +6813,66 @@ paper, whose original formula retains the masks. Constructing the same
 global H_j, its true positive-width Taylor identity and uniform early
 tail prices remains the original producer's task, not a new assumption
 hidden by these consumer reductions.
+
+### Finite coefficient identity and effective-window tensor reconstruction
+
+[Handoff7507339408](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7507339408)
+records the next existing-consumer reduction. The original agents prepared
+complete local candidates for finite right-hand Taylor coefficient
+uniqueness and tensor reconstruction, and independently checked the
+fixed Mathlib and project interfaces. Root read the canonical suppliers.
+Both candidates remain UNCOMPILED in memory; no source was added.
+
+For a real normed-space finite polynomial, a bound
+norm(sum_(j<=N) d^j*c_j)<=C*d^(N+1) on0<d<epsilon forces all coefficients
+to vanish. Take the right limit to remove c0, then factor positive d and
+induct. This uses only the polynomial's continuity. It does not assume
+a C^N extension of the actual positive-width physical family at0.
+
+Freeze the original plan, geometry, conditional law and older signed
+history before this independent width limit. At each fixed physical
+point and two slots, the actual chart-transition identity gives two
+expansions of the same global tensor; intersect their right germs and
+identify coefficients. Swapping slots proves symmetry. The original
+maximalTensorReconstruct then assembles one SymmetricTensorSection,
+with chartTensorField_eq_maximalCoordinates giving its local readback.
+No differentiability of the chosen-chart function, global trivialization,
+orientation or Nonempty assumption is needed.
+
+The local readback holds on the actual effective windows only. In the
+physical-grid caller, retain the same #39 geometry witness while passing
+its slot/kind to #38, and use (geom a).2.1 with the nonzero partition
+mask to enter the same D_a.domain. #40's public result hides geom;
+repeating #39 would not identify its new slot with the old placement.
+This gives V_a=D_a.domain from the same original data.
+
+Pointwise coefficient identity is distinct from an observed-error price.
+The family d^(Q+1)*sin(x/d^2) has the indicated pointwise remainder but
+its first d-weighted observation derivative at0 is d^Q. Thus the original
+source majorants and packetTransport_chart_jet prices remain required.
+No new acceptance, source file, exported declaration or owner claim was
+introduced by these reductions.
+
+### Original43 gate restored after actual native execution
+
+The original worker3 returned a genuine Lean receipt for the unrelated
+Reference request7507274161, response7507329529. Root obtained the full
+receipt and74759characters/783split lines at
+[ee17f2ee/runs/20261208-053956-c7507274161](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/ee17f2ee9125a754f0ba33f1a74c4be7b18d9edd/runs/20261208-053956-c7507274161).
+That command exited1 in129.99s, with four Reference source errors and
+no executed query. It demonstrates restored native execution, not
+acceptance of either that source or any MTJ declaration.
+
+The complete comparison off7875b14 against freshmain2c00ca24 changed
+only the Reference source and the two TB09 documents. MTJ and the seven
+D111 repair causes are unchanged. The last complete actual MTJ build
+log contained no ReferenceNormalSectionApproximation module.
+
+Root therefore resumed the original single-target43-name scope once as
+[7507474143](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7507474143),
+fixed at2c00ca24e26c8ff931d8de088376ab4020a036d3. The four-line request
+and all original names in their original order were read back exactly.
+It is PENDING. The prior service-timeout message and last actual seven-
+cause Lean failure remain independent records. Wait for this real gate
+before updating acceptance or modifying concrete diagnostics; no second
+pending request or unrelated receipt is substituted for it.

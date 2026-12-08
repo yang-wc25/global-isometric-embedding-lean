@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Request7506522005 atf7875b14 returned service exec timeout7506782595 after780s, with no published Lean receipt/raw or queried types/axioms. Last actual Lean failure remains7506153987 at2e14419d; all7 causes have D111 source repairs. Earlier22accepted frozen.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. After original worker3 returned a real Lean receipt, request7507474143 restored the original single target/43 queries at freshmain2c00ca24 and is PENDING. Prior7506522005 service timeout7506782595 and last actual Lean FAIL7506153987 remain separate. Earlier22accepted frozen.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2937,7 +2937,7 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "MTJ43 request7506522005 returned service exec timeout7506782595 without a published Lean receipt/raw. Follow recovery evidence in the original service before resuming the original single-target43-name gate; do not loop unchanged submissions. Last actual seven-cause Lean FAIL7506153987 remains unclosed natively, including Components119 recovery sorryAx. D111 source repairs and complete source reviews do not establish acceptance.",
+        "Follow7507474143 at2c00ca24: require actual target exit0 and all43 executed named types and standard-axiom lists. Its predecessor7506522005 ended in service timeout7506782595; latest actual own Lean failure remains7506153987, including Components119 recovery sorryAx. D111 repair source review is not native acceptance.",
         "The original physical material producer must supply one genuinely early finite template book/open cover and its actual trace-support match for every reached comparison field, along with complete full-column/read/mask/guard bounds, positive margins and true same-bslow weighted raw tables. Compactness at a single late state does not supply this.",
         "Exports37/39 share the real occupied-cell assignment. The original physical-cover consumer now chooses a positive s-cap before centers/scale, so the actual first h0 need not be changed. The material cover must precede this s; actual shape floors, trace-support and any competing fixed-width/lower-bound conditions still need real compatibility at the same chosen s. The original grid enough/stencil proof remains an input.",
         "Export40 now makes the early unit family and the one all-history physical-cover scale explicit, derives the actual selected grid/body/cutoff data internally and returns the same original source/means/target. Actual common U, every late D trace, full material geometry, positive margins, raw/normal prices and original pre-H many are retained inputs.",
@@ -3284,6 +3284,20 @@
           "raw_log_published": false,
           "service_comment_full_read_by_root": true,
           "service_handoff": 7506829559
+        },
+        {
+          "request_comment": 7507474143,
+          "source_commit": "2c00ca24e26c8ff931d8de088376ab4020a036d3",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "PENDING",
+          "exit_code": null,
+          "axiom_query_executed": null,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
+          "exact_request_readback": true,
+          "coordination_comment": 7507489630,
+          "reason": "Original43-name scope resumed once after a real Lean receipt from original worker3. Previous7506522005 ended in service timeout, not an actual Lean failure. Full f7875b14..2c00 compare changed only the unrelated Reference source and TB09 documents; MTJ and all D111 seven-cause repairs remain unchanged. The last own full actual raw contains no ReferenceNormalSectionApproximation module."
         }
       ],
       "consumer_handoffs": [
@@ -6148,6 +6162,26 @@
           "integrability": "Older t_(k-j),j>=1, have separate existing native L1 rows; the whole diagonal including current t_k is later. Positive-width sourceInt is not discharged by totalized single-integral linearity.",
           "source_mask_check": "Positive local square partition sin(pi/6+x),cos(pi/6+x),normalized Gaussian variances1/2,1: summed actual second coefficient=-1/4 at0, wrongly pulled-out masks give0. The paper already retains center masks; this is not a paper counterexample.",
           "owner_boundary": "C70/C71 and existing NativeOriginalMaterialSource claim unchanged. Actual common global H, source Taylor compatibility and genuinely early tail prices remain unpaid."
+        },
+        "finite_coefficient_glue": {
+          "handoff": 7507339408,
+          "source_commit": "0889afd286e5bedff3f30585ff37cd579d5de4df",
+          "native_status": "UNCOMPILED local candidates;0 new accepted declarations and0 source edits.",
+          "finite_polynomial": "In a real normed space, norm(sum_{j<=N}d^j*c_j)<=C*d^(N+1) on0<d<epsilon implies every c_j=0. Peel the constant term by right-limit order, factor positive d, and induct; no C>=0, CompleteSpace or physical C^N extension assumption.",
+          "source_interfaces": [
+            "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean:Finset.sum_range_succ'",
+            "Mathlib/Topology/Order/OrderClosed.lean:le_of_tendsto_of_tendsto",
+            "CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:maximalTensorReconstruct/maximalTensorCoordinates_reconstruct",
+            "CriticalEmbedding/Convergence/Smoothing/TensorSectionCoordinates.lean:chartTensorField_eq_maximalCoordinates",
+            "CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:SymmetricTensorSection"
+          ],
+          "temporal_order": "Freeze the same plan, geometry, conditional laws and older signed intensity history before independent d tends to0. At gradea only t_s with s<a forms H_a, then t_a is fitted; do not borrow the yet-unselected grade or vary the family with d.",
+          "overlap": "At fixed physical point and two fixed observer slots, the true chart transition identity equates the same global positive-width tensor. Intersect two right germs and use coefficient uniqueness; symmetry follows by swapping slots.",
+          "glue": "Choose one effective chart per physical point; reconstruct the coefficient in that tangent fiber and forget continuity with toLinearMap12. Pointwise transition compatibility gives original chartTensorField equality without differentiating the chart choice or assuming orientation/parallelizability/Nonempty.",
+          "actual_scope": "For U_i actual effective physical windows,V_i=e_i.target inter e_i.symm^-1(U_i), local coefficient equality is only EqOn V_i. The supplied B_i outside V_i is unconstrained.",
+          "cover_reuse": "Keep the same #39 cnt/slot/kind/geometry continuation while passing it to #38. Original partition cozero plus (geom a).2.1 gives the true D_a-domain cover; #40's public black box hides geom, and a second #39 choice cannot be identified with its slot.",
+          "unpaid_prices": "Pointwise O constants and radii may depend on point/slots for coefficient identification, but do not provide observation-jet prices. Example d^(Q+1)*sin(x/d^2) has that value bound but weighted first observation derivative d^Q at0.",
+          "source_review": "Original proof/reuse/audit prepared and independently checked the finite-polynomial and fiber-conversion APIs at pinned mathlib56a; root read canonical definitions and same-grid cover suppliers. No native receipt for either candidate."
         }
       },
       "phase25_build_first": {
@@ -6155,7 +6189,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Request7506522005 atf7875b14 returned service exec timeout7506782595 after780s, with no published Lean receipt/raw or queried types/axioms. Last actual Lean failure remains7506153987 at2e14419d; all7 causes have D111 source repairs. Earlier22accepted frozen.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. After original worker3 returned a real Lean receipt, request7507474143 restored the original single target/43 queries at freshmain2c00ca24 and is PENDING. Prior7506522005 service timeout7506782595 and last actual Lean FAIL7506153987 remain separate. Earlier22accepted frozen.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -7108,10 +7142,54 @@
           "source_frozen": true,
           "public_exports": 43,
           "additional_source_declarations": 0,
-          "current_work": "Original three agents completed the complementary consumer reductions and exact unpaid-source boundaries; root independently checked the named canonical definitions and handed them to the original C/B owners in7506983954. No new producer claim, source declaration or foreign write.",
-          "retry_policy": "Resume the original validation scope after a verifiable successful result from the original service; no duplicate pending or repeated service-error loop, no alternate runtime.",
+          "current_work": "Complete local finite-polynomial uniqueness and effective-window tensor-glue candidates remain in memory. They were independently source-reviewed and handed to the original C/B in7507339408, following the direct fit/aggregate consumer handoff7506983954. Actual same-physical-family expansions and early paid observation-jet prices remain original producer obligations.",
+          "retry_policy": "Observable execution recovery was obtained from7507329529 with real exit1 and raw/receipt. Resume the original gate once as7507474143; while it is pending submit no duplicate request.",
           "native_acceptance_added": 0,
-          "mathematical_handoff": 7506983954
+          "mathematical_handoff": 7506983954,
+          "coefficient_glue_handoff": 7507339408
+        },
+        "mtj43_service_restored_gate": {
+          "request_comment": 7507474143,
+          "source_commit": "2c00ca24e26c8ff931d8de088376ab4020a036d3",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "PENDING",
+          "exit_code": null,
+          "axiom_query_executed": null,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
+          "exact_request_readback": true,
+          "coordination_comment": 7507489630,
+          "reason": "Original43-name scope resumed once after a real Lean receipt from original worker3. Previous7506522005 ended in service timeout, not an actual Lean failure. Full f7875b14..2c00 compare changed only the unrelated Reference source and TB09 documents; MTJ and all D111 seven-cause repairs remain unchanged. The last own full actual raw contains no ReferenceNormalSectionApproximation module."
+        },
+        "native_service_recovery": {
+          "observed_request": 7507274161,
+          "observed_response": 7507329529,
+          "source_commit": "2c00ca24e26c8ff931d8de088376ab4020a036d3",
+          "receipt_commit": "ee17f2ee9125a754f0ba33f1a74c4be7b18d9edd",
+          "receipt_directory": "runs/20261208-053956-c7507274161",
+          "scope": "ReferenceNormalSectionApproximation only; service execution evidence, no TB09 acceptance.",
+          "worker": "lean-builder-3",
+          "build_duration_seconds": 129.99,
+          "exit_code": 1,
+          "total_wall_seconds": 150.35,
+          "raw_characters": 74759,
+          "raw_split_lines": 783,
+          "source_error_locations": [
+            "5624:10",
+            "5652:8",
+            "5693:11",
+            "5696:11"
+          ],
+          "query_executed": false,
+          "receipt_and_full_raw_obtained_by_root": true,
+          "compared_files_since_d111": [
+            "CriticalEmbedding/Stress/ReferenceNormalSectionApproximation.lean",
+            "CriticalEmbedding/ThirdBatch09/README.md",
+            "CriticalEmbedding/ThirdBatch09/dependencies.json"
+          ],
+          "last_own_raw_reference_module_mentions": 0,
+          "new_mtJ_declarations_accepted": 0
         }
       }
     }
@@ -7280,13 +7358,13 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Request7506522005 atf7875b14 returned service exec timeout7506782595 after780s, with no published Lean receipt/raw or queried types/axioms. Last actual Lean failure remains7506153987 at2e14419d; all7 causes have D111 source repairs. Earlier22accepted frozen.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. After original worker3 returned a real Lean receipt, request7507474143 restored the original single target/43 queries at freshmain2c00ca24 and is PENDING. Prior7506522005 service timeout7506782595 and last actual Lean FAIL7506153987 remain separate. Earlier22accepted frozen.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
-      "latest_native_request": 7506522005,
-      "latest_native_response": 7506782595,
-      "latest_source_commit": "f7875b1424df6c7248a0d654591034e54f5eb8ba",
+      "latest_native_request": 7507474143,
+      "latest_native_response": null,
+      "latest_source_commit": "2c00ca24e26c8ff931d8de088376ab4020a036d3",
       "latest_terminal_request": 7505938231,
       "latest_terminal_receipt": "28d272d1218440bca55023f2867a6895ca77da39",
       "latest_service_terminal_request": 7506522005,
