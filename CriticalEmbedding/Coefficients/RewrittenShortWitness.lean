@@ -87,7 +87,108 @@ private theorem evaluate_combination {J : Type*} [Fintype J]
   simp only [evaluate,actualRows,combination,Matrix.mul_sum,Matrix.sum_mul,
     Matrix.mul_smul,Matrix.smul_mul]
 
-set_option maxHeartbeats 4000000 in
+
+/-- A fixed linear reader preserves the short-list submersion tests
+when each selected linear read is onto. This proof is independent of
+the material jet formula subsequently supplied as its argument. -/
+private theorem short_regular_of_submersion {A : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (T : A →L[ℝ] RectBlock n v) (K : ℕ)
+    (onto : ∀ s≤K,∀ i : Fin s ↪ Fin v,Surjective ((selectedComplementColumns i).comp T))
+    (V₀ : Set E) (opened : IsOpen V₀) (F : (Fin p → ℝ)×E → A)
+    (smooth : ContDiffOn ℝ ∞ F (univ×ˢV₀))
+    (sub : ∀ t x,x∈V₀ → Surjective (fderiv ℝ (fun u => F (u,x)) t)) :
+    ShortListRegular (univ×ˢV₀) (fun z => T (F z)) K := by
+  refine ⟨T.contDiff.comp_contDiffOn smooth,?_⟩
+  intro s hs i z hz
+  let L := (selectedComplementColumns i).comp T
+  have differentiable := (smooth.contDiffAt ((isOpen_univ.prod opened).mem_nhds hz)).differentiableAt (by simp)
+  have slice : DifferentiableAt ℝ (fun t => F (t,z.2)) z.1 :=
+    differentiable.comp z.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
+  change Surjective (fderiv ℝ (fun t => L (F (t,z.2))) z.1)
+  rw [(L.hasFDerivAt.comp z.1 slice.hasFDerivAt).fderiv]
+  exact (onto s hs i).comp (sub z.1 z.2 hz.2)
+
+set_option diagnostics true in
+set_option maxHeartbeats 800000 in
+/-- The deficient list depends on the effective first matrix at one
+material point. The affine parameterization is not expanded in the
+finite incidence and baseline argument. -/
+private theorem rewritten_relation_short
+    (pos : 0<n) (hn : 9≤n)
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j,l a j≠0) (hr : ∀ a j,r a j≠0)
+    (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j,c j≠0) (name : Fin q ≃ FullPositions n pos I₀)
+    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (w : CharacterNumbers n U V (Bank n))
+    (hw : smallNumericalRegisters (J := Free n (I₀ ⊕ Edge (oldIncidence pos))) (10000*(extendedDegree (oldDegree n)+1)) w)
+    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (hθ : ∀ a,ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a)) (hpos : ∀ a x,0≤θ a x)
+    (raw : Original n I₀ V U ⊕ Supplies pos → M → ℝ)
+    (hsraw : ∀ i,ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
+    (x : M) (β : Module.Basis (Fin n) ℝ (TangentSpace I x))
+    (read : Original n (I₀ ⊕ Edge (oldIncidence pos)) V U → Fin n → ℝ) :
+    let G := characterPhysicalFields w (fun i => raw (.inl i))
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let F := scalar layout c G ρ (fun j => raw (.inr (.inl j))) θ (fun a j => raw (.inr (.inr (a,j))))
+    let o := activeLine ρ x
+    let en := fun a => θ a x=0
+    let names := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U) (Q := Quints n) (T := Triples n)
+    let act := activeSupply (inc := oldIncidence pos) (Q := Quints n) (T := Triples n) o (fun a => ¬en a)
+    let atoms := effectiveAtoms layout c (physicalWeights w) ρ θ act raw
+    let eff := characterPhysicalFields w (fun j => atoms (names j))
+    let P₁ := basisFirstMatrix β (fun i => intrinsicScalarFirst (I := I) (eff i) x)
+    MaterialFlagProgram (I := I) (pointShift c) (originalFields G) ρ sf →
+    programRowTests (I := I) pos l r hl hr c name w ρ θ raw x β →
+    (∀ u,3*n<unrelatedCount (ordinarySlots name) u →
+      (∑ i,u i • intrinsicScalarSquare (I := I) (F (name i)) x)≠0) →
+    frame (fun i => w (.inr (.inr i))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) read=P₁ →
+    (en 0 → (Matrix.of fun k (j : V) => read (.inl j) k).rank=Fintype.card V) →
+    (en 1 → (Matrix.of fun k (j : V) => read (.inr (.inl j)) k).rank=Fintype.card V) →
+    ∀ u : Fin q → ℝ,u≠0 → (∑ i,u i • intrinsicScalarSquare (I := I) (F (name i)) x)=0 →
+      ShortWitness (siteColorBound (oldDegree n)) (P₁.submatrix id e) := by
+  intro G layout F o en names act atoms eff P₁ prog tests hlong hnative left right u hne hsum
+  run_tac Lean.logInfo "rewritten_relation_short: material firsts"
+  let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+  let supply (s : Edge (oldIncidence pos)) := raw (.inr (.inl s))
+  let bank (a : Fin 2) (j : PaidName (Quints n) (Triples n)) := raw (.inr (.inr (a,j)))
+  let fields := rewrittenFundedFields layout (starFields o c G ρ supply) θ bank
+  let P := basisFirstMatrix β (fun i => intrinsicScalarFirst (I := I) (fields i) x)
+  let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
+  let D := combination B u
+  have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hsraw (.inl j))
+  have sym : D.IsSymm := squareCombination_isSymm _ u
+  have col (i) (hi : i∈columnSet D) : (P₁.submatrix id f).col i=P.col i := by
+    have live := funded_columns_live layout en (keptScale c o) (name.trans (fullEquiv o)) u hi
+    exact congrArg (fun φ => fun j => intrinsicScalarFirst (I := I) φ x (β j))
+      (live_material_potentials pos w layout c ρ θ o en raw i live)
+  have actual := (scalar_square_relation layout c G ρ sf supply θ bank prog hG
+    (fun i => hsraw _) hθ (fun _ _ => hsraw _) hpos name x β u).mp hsum
+  have h0 : evaluate P D=0 := (evaluate_combination P B u).trans actual
+  have hv := (evaluate_on_columns _ _ D sym col).trans h0
+  run_tac Lean.logInfo "rewritten_relation_short: physical relation"
+  have hshort : unrelatedCount (ordinarySlots name) u≤3*n := by
+    by_contra! h
+    exact hlong u h hsum
+  have hrank := tests.1 u hshort hv
+  have hkernel := tests.2 u u hrank hrank
+  have hz : combination (actualRows (P₁.submatrix id f) B) u=0 :=
+    (evaluate_combination (P₁.submatrix id f) B u).symm.trans hv
+  have banks := enabled_reduced pos hn l r hl hr en c hc name o w hw read left right u hrank
+  let e₀ := (Fintype.equivFin (FundingVertex (Kept o) (RetainedPlanePoint n) (I₀ ⊕ Moved (oldIncidence pos) o)
+    (Quints n) (Triples n) (colors n))).symm
+  obtain ⟨hL,hA⟩ := reduced_old_degrees pos o
+  have short := funded_short_witness layout en (keptScale c o) (fun j => hc (wholeEdge o j)) (name.trans (fullEquiv o))
+    e₀ (P₁.submatrix id f) hL hA u hne hz hrank (by simpa only [Set.union_self] using hkernel) (by
+      intro a ha
+      have hh := banks a ha
+      change LinearIndependent ℝ (fun j : columnSet D ∩ {i | tag i=some a} =>
+        (frame (fun i => w (.inr (.inr i))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) read).col (f j.val)) at hh
+      rw [hnative] at hh
+      exact hh)
+  exact shortWitness_embedding e₀ e f P₁ short
+
+set_option diagnostics true in
+set_option maxHeartbeats 800000 in
 /-- Every nonzero dependence of the actual rewritten held squares
 produces a dependent list in the very same smooth chart reader.
 The public/private and moved-edge components use the enabled basic
@@ -114,74 +215,42 @@ theorem short_on_rewritten_loss (pos : 0 < n) (hn : 9 ≤ n)
       ShortWitness (siteColorBound (oldDegree n)) (patternPlane pos atlas coords f₀ b e layout c w ρ θ center
         (activeLine ρ x) (fun a => θ a x ≠ 0) (t,extChartAt I center x)) := by
   intro raw G layout F prog tests hlong hbasic u hne hsum
+  run_tac Lean.logInfo "short_on_rewritten_loss: affine identification"
   let o := activeLine ρ x
-  let en a := θ a x = 0
+  let en a := θ a x=0
   let y := extChartAt I center x
   let β := materialChartBasis b hx
-  let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
   let names := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U) (Q := Quints n) (T := Triples n)
-  let act := activeSupply (inc := oldIncidence pos) (Q := Quints n) (T := Triples n) o (fun a => ¬ en a)
-  let supply (s : Edge (oldIncidence pos)) := raw (.inr (.inl s))
-  let bank (a : Fin 2) (j : PaidName (Quints n) (Triples n)) := raw (.inr (.inr (a,j)))
-  let fields := rewrittenFundedFields layout (starFields o c G ρ supply) θ bank
-  let P := basisFirstMatrix β (fun i => intrinsicScalarFirst (I := I) (fields i) x)
+  let act := activeSupply (inc := oldIncidence pos) (Q := Quints n) (T := Triples n) o (fun a => ¬en a)
   let read := fixedFirsts atlas coords f₀ center act (slotBase layout c physicalWeights w) (slotCutoff ρ θ) b names (t,y)
-  let T := effectiveAtoms layout c (physicalWeights w) ρ θ act raw
-  let eff := characterPhysicalFields w (fun j => T (names j))
+  let atoms := effectiveAtoms layout c (physicalWeights w) ρ θ act raw
+  let eff := characterPhysicalFields w (fun j => atoms (names j))
   let P₁ := basisFirstMatrix β (fun i => intrinsicScalarFirst (I := I) (eff i) x)
-  let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
-  let D := combination B u
   have hsraw i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i) := (hf i).add (finiteJetField_contMDiff atlas (coords t) i)
-  have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hsraw (.inl j))
-  have sym : D.IsSymm := squareCombination_isSymm _ u
-  have col (i) (hi : i ∈ columnSet D) : (P₁.submatrix id f).col i = P.col i := by
-    have hv := funded_columns_live layout en (keptScale c o) (name.trans (fullEquiv o)) u hi
-    exact congrArg (fun φ => fun j => intrinsicScalarFirst (I := I) φ x (β j))
-      (live_material_potentials pos w layout c ρ θ o en raw i hv)
-  have actual := (scalar_square_relation layout c G ρ sf supply θ bank prog hG
-    (fun i => hsraw _) hθ (fun _ _ => hsraw _) hpos name x β u).mp hsum
-  have h0 : evaluate P D = 0 :=
-    (evaluate_combination P B u).trans actual
-  have hv := (evaluate_on_columns _ _ D sym col).trans h0
-  have hshort : unrelatedCount (ordinarySlots name) u ≤ 3*n := by
-    by_contra! h
-    exact hlong u h hsum
-  have hrank := tests.1 u hshort hv
-  have hkernel := tests.2 u u hrank hrank
-  have hz : combination (actualRows (P₁.submatrix id f) B) u = 0 :=
-    (evaluate_combination (P₁.submatrix id f) B u).symm.trans hv
-  have hreader := physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hθ act center t x hx b e
-  have same : realSparseMaterialColumns (e.trans channel) w read = P₁.submatrix id e := hreader
-  let native := frame (fun i => w (.inr (.inr i))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) read
-  have hnative : native = P₁ := by
-    rw [realSparseColumns_physicalFrame] at same
+  have same : realSparseMaterialColumns (e.trans channel) w read=P₁.submatrix id e :=
+    physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hθ act center t x hx b e
+  have hnative : frame (fun i => w (.inr (.inr i))) (fun i j => w (.inl (i,j)))
+      (fun i j => w (.inr (.inl (i,j)))) read=P₁ := by
+    have columns := same
+    rw [realSparseColumns_physicalFrame] at columns
     ext k j
-    simpa only [Matrix.submatrix_apply,Equiv.apply_symm_apply] using congrFun (congrFun same k) (e.symm j)
+    simpa only [Matrix.submatrix_apply,Equiv.apply_symm_apply] using congrFun (congrFun columns k) (e.symm j)
   let α := rawAt atlas coords f₀ b (Function.Embedding.inl : Original n I₀ V U ↪ _) center (t,y)
-  have basic (a : Fin 2) (ha : en a) : (Matrix.of fun k (j : V) => α (basicInput n I₀ U a j) k).rank = Fintype.card V := by
+  have basic (a : Fin 2) (ha : en a) : (Matrix.of fun k (j : V) => α (basicInput n I₀ U a j) k).rank=Fintype.card V := by
     have h := (bankLoss_chart_iff pos atlas coords f₀ hf b center x hx t a).not.mp (hbasic a ha)
     exact le_antisymm (Matrix.rank_le_card_width _) (le_of_not_gt h)
-  have left (ha : en 0) : (Matrix.of fun k (j : V) => read (.inl j) k).rank = Fintype.card V := by
+  have left (ha : en 0) : (Matrix.of fun k (j : V) => read (.inl j) k).rank=Fintype.card V := by
     simpa only [basicInput,if_pos rfl] using basic 0 ha
-  have right (ha : en 1) : (Matrix.of fun k (j : V) => read (.inr (.inl j)) k).rank = Fintype.card V := by
+  have right (ha : en 1) : (Matrix.of fun k (j : V) => read (.inr (.inl j)) k).rank=Fintype.card V := by
     simpa [basicInput] using basic 1 ha
-  have banks := enabled_reduced pos hn l r hl hr en c hc name o w hw read left right u hrank
-  let e₀ := (Fintype.equivFin (FundingVertex (Kept o) (RetainedPlanePoint n) (I₀ ⊕ Moved (oldIncidence pos) o)
-    (Quints n) (Triples n) (colors n))).symm
-  obtain ⟨hL,hA⟩ := reduced_old_degrees pos o
-  have short := funded_short_witness layout en (keptScale c o) (fun j => hc (wholeEdge o j)) (name.trans (fullEquiv o))
-    e₀ (P₁.submatrix id f) hL hA u hne hz hrank (by simpa only [Set.union_self] using hkernel) (by
-      intro a ha
-      have hh := banks a ha
-      change LinearIndependent ℝ (fun j : columnSet D ∩ {i | tag i = some a} => native.col (f j.val)) at hh
-      rw [hnative] at hh
-      exact hh)
-  have bigger := shortWitness_embedding e₀ e f P₁ short
+  have short := rewritten_relation_short pos hn l r hl hr c hc name e w hw ρ sf θ hθ hpos
+    raw hsraw x β read prog tests hlong hnative left right u hne hsum
   change ShortWitness (siteColorBound (oldDegree n)) (realSparseMaterialColumns (e.trans channel) w read)
   rw [same]
-  exact bigger
+  exact short
 
-set_option maxHeartbeats 2000000 in
+set_option diagnostics true in
+set_option maxHeartbeats 800000 in
 /-- The original numerical minors control the partial derivatives of
 every short vertex sublist, on each old and bank activation branch.
 The lift varies the original raw affine scalar parameter. -/
@@ -213,17 +282,12 @@ theorem patternPlane_regular (pos : 0<n)
   obtain ⟨hopen,hs,hsub⟩ := fixedFirsts_regular atlas coords f₀ hf center act (slotBase layout c g w)
     hbase cut hcut b names
   let ord := e.trans channel
-  refine ⟨hopen,(sparseFrame (n := n) ord w).contDiff.comp_contDiffOn hs,?_⟩
-  intro s hK i z hz
-  let L := RegisteredShort.selectedRead (n := n) (fun j => w (.inr (.inr j))) (fun k j => w (.inl (k,j)))
-    (fun k j => w (.inr (.inl (k,j)))) ord i
-  have onto : Surjective L := RegisteredShort.selectedRead_surjective _ hw _ _ ord i hK
-  have hdiff := (hs.contDiffAt ((isOpen_univ.prod hopen).mem_nhds hz)).differentiableAt (by simp)
-  have hslice : DifferentiableAt ℝ (fun t => F (t,z.2)) z.1 :=
-    hdiff.comp z.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
-  change Surjective (fderiv ℝ (fun t => L (F (t,z.2))) z.1)
-  rw [(L.hasFDerivAt.comp z.1 hslice.hasFDerivAt).fderiv]
-  exact onto.comp (hsub z.1 z.2 hz.2)
+  refine ⟨hopen,short_regular_of_submersion (sparseFrame (n := n) ord w)
+    (siteColorBound (oldDegree n)) ?_ dom hopen F hs hsub⟩
+  intro s hK i
+  exact RegisteredShort.selectedRead_surjective
+    (fun j => w (.inr (.inr j))) hw (fun k j => w (.inl (k,j)))
+    (fun k j => w (.inr (.inl (k,j)))) ord i hK
 
 /-- The countable domain menu can be furnished by the subsequent cutoff
 selection. On each of its charts the actual sparse and long exclusions
