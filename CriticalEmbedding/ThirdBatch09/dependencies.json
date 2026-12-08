@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Canonical MTJ44 remains UNVERIFIED. New single gate7519697041 is PENDING at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5, exact same MTJ86d87585/44. Submitted only after independently verified Sparse PASS7519336536 restored actual lake/query execution (f50062548, lake11.63s/0,3queries5.19s/0,standard3,scan[]). Previous own7516317510->SERVICE ERROR7516625419 remains executionUNKNOWN. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,0/43 executedqueries. Earlier22 accepted/30nodes unchanged. Non-main9b source adoption is uncompiled; ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+  "proof_status": "Canonical MTJ44 remains UNVERIFIED. The single request7519697041 at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5 ended in SERVICE ERROR7520030299: worker3 outer exit1/TimeoutExpired720; no normal Lake/query receipt, execution UNKNOWN, zero accepted declarations. Archive d3d7f6ff/runs481 contains no request run. No unchanged retry. Earlier Sparse PASS7519336536 accepts only its own3 names. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. MTJ source86d87585/44 is unchanged, old43 public heads preserved; earlier22 accepted/30nodes frozen. Non-main81ba source adoption and consumer fragments remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -7857,7 +7857,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Same original owned MaterialTargetJets file and three direct agents. Owner7514819876 explicitly requested the same-witness unit-floor extension, with old public heads projected unchanged; one new public declaration, no new Lean file. All44 await native acceptance; no unrelated expansion.",
         "current_public_exports": 44,
-        "native_status": "Canonical MTJ44 at b714054b6aade11a9081d52cacad0700d8a5a68a is UNVERIFIED. Request7516317510->SERVICE ERROR7516625419: lean-builder-2 outer exit1/TimeoutExpired, timeout720, no normal lake/query receipt; execution UNKNOWN,0 accepted query outputs. Archive b29542/runs475 has no request run; no unchanged-source retry. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. Earlier22 accepted and30 nodes unchanged. D b70 actual shared-history core reused; ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+        "native_status": "Canonical MTJ44 remains UNVERIFIED. The single request7519697041 at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5 ended in SERVICE ERROR7520030299: worker3 outer exit1/TimeoutExpired720; no normal Lake/query receipt, execution UNKNOWN, zero accepted declarations. Archive d3d7f6ff/runs481 contains no request run. No unchanged retry. Earlier Sparse PASS7519336536 accepts only its own3 names. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. MTJ source86d87585/44 is unchanged, old43 public heads preserved; earlier22 accepted/30nodes frozen. Non-main81ba source adoption and consumer fragments remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -12572,7 +12572,7 @@
         "same_source_slow_history": {
           "status": "CURRENT_D_SOURCE_REUSED; EARLY_WEAK_BOOK_AND_SAME_H0_ENTRIES_PRESENT; ACTUAL_ROOM_PARTITION_CONSUMPTION_OPEN; UNCOMPILED",
           "canonical_mtj_ref": "b714054b6aade11a9081d52cacad0700d8a5a68a",
-          "mathematical_ref": "911ad0657cdc0c3bc1a36574b49fdeac5148e619",
+          "mathematical_ref": "81ba5b030c0cff128874b4c46c4b6ca3fa144112",
           "mathematical_ref_is_main": false,
           "files": {
             "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean": {
@@ -12702,7 +12702,8 @@
           "no_acceptance_added": true,
           "previous_mathematical_refs": [
             "b70c9be24334e8bfa0d6352a18f2c07442f76c92",
-            "4b81bc2211ab704a8e025b970d2e7c75a02cae69"
+            "4b81bc2211ab704a8e025b970d2e7c75a02cae69",
+            "911ad0657cdc0c3bc1a36574b49fdeac5148e619"
           ],
           "definite_source_fixes": [
             {
@@ -12840,98 +12841,202 @@
             "adopted_at": "9b482404eb0eec8656ecc2488a32bab12abd9142"
           },
           "latest_source_adoption": {
-            "ref": "9b482404eb0eec8656ecc2488a32bab12abd9142",
+            "ref": "81ba5b030c0cff128874b4c46c4b6ca3fa144112",
             "ref_is_main": false,
-            "status": "SOURCE_ADOPTED_NATIVE_UNVERIFIED",
-            "archive": "CriticalEmbedding/ThirdBatch09/README.md#9b4824-source-adoption-and-remaining-physical-prices",
+            "status": "SOURCE_REVIEW_ONLY_UNCOMPILED",
+            "archive": "CriticalEmbedding/ThirdBatch09/README.md#81ba5b-source-adoption-original-means-and-final-book-prices",
             "files": [
               [
                 "NativePurchasedShapeHistory",
-                "3ba2cdc6a562afa1b69bd62ecabf8bab3237a46a",
-                693736
+                "ff3e2bf692b7c2ad2fde8b8fc6c679ee651b60e4",
+                734929
               ],
               [
                 "NativeMeasuredSmoothedShape",
-                "0975b588c570abc77f62d84b03ba46be803fd73e",
-                1462151
+                "66265faf97e40fa173e8f9a5b17fa5836acd2ff8",
+                1621462
               ],
               [
                 "NativeSmoothedShapeElection",
-                "2612045269314dd58954f12aece511287d6e5fbf",
-                915753
-              ],
-              [
-                "NativeOriginalMaterialSpectralRoom",
-                "8633a3b5e0d3115a1add16b04dcdd9c439d09756",
-                564683
+                "bb66c892f4983a011df9cca28f89a7d8cf84919d",
+                1267401
               ]
             ],
-            "mtj_matches_current": true,
-            "implemented": [
-              "Same book/anchors/cash/allStages and cap2 before room in13998-14073.",
-              "Same-room curvature/held gates and measured/fullRank/doors actual first consumer.",
-              "Global same-budget positive-stage PDE cap at14823-14855 before any M point.",
-              "Actual same N/P/menu/W,R/E0 with admitsBand/shared history/two-band density at14871-14987.",
-              "PreferredMeasuredGaussianProgram.installed_two_band_density15253-15309."
+            "root_full_read": true,
+            "independent_original_agents": 3,
+            "adopted": [
+              "Same physical triangular leading and four higher bands; actual extra=p+3 and Jhist=g+p+6.",
+              "FixedFlight width and both-band entry; same coarse source radius<=w and selected d<=w.",
+              "Uniform integrated Haar price forallJ existsprice foralla in[0,r]; same raw cash, gamma, scalar.",
+              "Fixed finite full-rank positive moment strata on the original product-ball Haar law.",
+              "Complete pricedGridParameters equality for different fixed-moment purchases.",
+              "All-slot global positive-primary observer price and same stage0 early two-band calibration."
             ],
-            "current_static_api_repairs": [
-              {
-                "file": "NativePurchasedShapeHistory",
-                "lines": [
-                  9947,
-                  11295
-                ],
-                "repair": "ContDiffOn.sum (t:=Finset.univ) -> (s:=Finset.univ)"
-              },
+            "static_api_fixes": [
               {
                 "file": "NativeSmoothedShapeElection",
                 "lines": [
-                  6019,
-                  12962
+                  6020,
+                  17855
                 ],
-                "repair": "one_le_pow0 exponent n is implicit; use a typed goal or (n:=...), never an extra positional exponent."
+                "repair": "Remove second positional argument to one_le_pow0; exponent implicit. First use explicit expected power goal."
               }
             ],
-            "api_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-            "early_price_candidate": "Use same actual N on a wider paid ball; positive derivatives shrink to<=1, zero values use original quote.Kfast/quote.fast. Only successor entries acquire auxiliary cap. Canonical grades and the same early quote must be retained before choosing numerical block prices.",
-            "cubic_mean_reuse": {
-              "source": "CriticalEmbedding/Endpoint/CubicPrimaryMean.lean",
-              "decl": "cubicMaterialGridMeanData",
-              "same_first_return": "s.uses_source",
-              "primary_zero": "Actual spatialPrimaryWeight uses MeanSamplingCells.weightField whose mean is definitionally0.",
-              "result": "count0, actual continuum and sampling/normal remaining jets0 on whole chart target; no second scalar/unit purchase.",
-              "limits": "Retain nonzero cubic words and fourth neutral Gram(B,B)+Gram(U,C)+Gram(C,U)."
+            "resolved_api_fixes": [
+              {
+                "file": "NativePurchasedShapeHistory",
+                "lines": [
+                  10172,
+                  11520
+                ],
+                "repair": "Both ContDiffOn.sum finite-set arguments now s:=."
+              }
+            ],
+            "same_fields": {
+              "canonical_choice": "Election17190 triangleFields and17212 balance must project one stronger same-P germ certificate; do not identify separate choose witnesses.",
+              "source_germs": "Measured9933-9936 retained through Election4237 and original triangular proof.",
+              "aggregation": "Within original owner sum d^j Pji; Finset.sum_comm proves exact global field equality.",
+              "normalization": "Original dividedEquation preserves metric,row,frame; mixed_divided_strain_observer identifies actual strain."
+            },
+            "direct_mean_route": {
+              "interface": "PhysicalPricedQuarticChain86-114 MaterialGridMeanJets/MaterialGridMeanData",
+              "reuse": [
+                "PhysicalNormalMeanJets283,297,353",
+                "MTJ3000-3055 same movement proof"
+              ],
+              "producer": "Measured21091-21230 already has same N row/frame/inverse tickets; preserve them through Election19748-19779.",
+              "price": "Explicit early Fcov and inverse B, actual Ppos; coefficient>=overlap*max1(chart tariff)*Ppos, loss0=0.",
+              "unverified": true
+            },
+            "right_error": {
+              "producer": "Election17321-17385 positive_primary_component_at_entry",
+              "domain": "Real obs subset sourceInterior; fine delta=h^x, coarse delta<=h^x.",
+              "same_integral": "Identify same physical integratedRoomTensor with actual A on open target, using same chargedBandPrimary weight1/law/center Jacobian; mass once.",
+              "stages": "Stage0 early quote calibration exists. Each successor needs its own same-stage prebudget price.",
+              "positive_error": "Actual original book reserve must be positive for half-reserve tolerance; NNReal alone insufficient."
+            },
+            "left_error": {
+              "room": "Issue same original P at actual a=rS*h^sigma; ofFirstBall r:=a with old cap r and a<=r. Current fixed-r outer exits still need this wiring.",
+              "rules": "Use actual joint good tuple inside original fixed moment strata; same nodes/count/weights. Single-node rejection does not imply correlated two-band event avoidance.",
+              "raw": "Same unit.raw reparametrized by inverse a gives global extension; same neighborhood identity cancels a before differentiating, no inverse-a norm estimate.",
+              "orders": "Cash GaussianJets at momentDegree+1+observerGrade, original full cut kernel, one a^(degree+1).",
+              "rate": "Use actual sigma in degree choice; beta inequality needs sigma identity/comparison.",
+              "unverified": true
+            },
+            "final_book": {
+              "parameter_transport": "Preserve installed loss profile; pointwise loss equality induces equality of complete physicalSamplingParameters. Determinant/rates/fraction unchanged gives same pricedGridAmplitudeCap.",
+              "installations": "withFixedMomentGaussian and withGridNormalMeans commute definitionally; latter overwrites bare mean edits.",
+              "reserves": "Choose real mean0 coefficient, meanMovement0>=(g+3)*coef, meanError0>=1 before first block when producer has that choice.",
+              "block": "Pay final earlyMixedTotals comparison and velocity inequalities; parameter equality does not preserve an already selected block/h0 by itself.",
+              "zero_reserve": "No inference for already fixed meanError0=0 except actual zero errors."
             },
             "remaining": [
-              "Actual primary QuarticWeightPrices and cover-count bound.",
-              "Same chosen block earlyMixedTotals comparison/velocity majorants, original three stage returns.",
-              "Quadratic mean A-sampled and leading-A actual registered jets with combined meanError0 price.",
-              "Retain same selected normal placements/germs and buy enough spatial derivatives for every historical j.",
-              "Same registered positive rules/nodes/spatial masses and early carrier prices for positive-width sampling.",
-              "Native full build/type/standard-axiom gate."
+              "Retain stronger same-P germs once and already purchased same-N row/frame/inverse projections.",
+              "Actual contracted-scale rooms and original joint fixed-stratum tuple producer.",
+              "Both same-field positive-width error identities/estimates and original registered carrier.",
+              "Final same-book actual block comparison/velocity/movement/count payments.",
+              "Canonical native44/full theorem validation."
             ],
-            "higher_order_boundary": "Purchased p=L-520/augmented reader orders and initial extra-order entry are present; outer installed_two_band_density still chooses extra0. Density alone does not pay the triangular p+1..p+4 physical remainder.",
-            "new_files": 0,
-            "new_nodes": 0,
-            "new_native_requests": 0,
-            "new_acceptances": 0,
-            "contracted_angle": {
-              "paper_ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
-              "paper_ranges": [
-                "2801-2830",
-                "3081-3099",
-                "3239-3250"
+            "no_new_files": true,
+            "no_new_nodes": true,
+            "no_new_exports": true,
+            "new_acceptances": 0
+          },
+          "source_adoption_history": [
+            {
+              "ref": "9b482404eb0eec8656ecc2488a32bab12abd9142",
+              "ref_is_main": false,
+              "status": "SOURCE_ADOPTED_NATIVE_UNVERIFIED",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md#9b4824-source-adoption-and-remaining-physical-prices",
+              "files": [
+                [
+                  "NativePurchasedShapeHistory",
+                  "3ba2cdc6a562afa1b69bd62ecabf8bab3237a46a",
+                  693736
+                ],
+                [
+                  "NativeMeasuredSmoothedShape",
+                  "0975b588c570abc77f62d84b03ba46be803fd73e",
+                  1462151
+                ],
+                [
+                  "NativeSmoothedShapeElection",
+                  "2612045269314dd58954f12aece511287d6e5fbf",
+                  915753
+                ],
+                [
+                  "NativeOriginalMaterialSpectralRoom",
+                  "8633a3b5e0d3115a1add16b04dcdd9c439d09756",
+                  564683
+                ]
               ],
-              "actual_scale": "a_h=rS*h^sigma in original broad angular/radial coordinates; fixed during that state's width Taylor expansion.",
-              "source_boundary": "9b HaarMenu fixes samplingRadius/mark/column to r; original atScale definitions already express the same physical column for a_h.",
-              "weak_floor": "WeakFloor quantifies scale in[0,r] with lower reserve r; same actual read at a_h preserves r^2 and Haar mass. Signed/small-divisor branches require a_h>0 and account for cell.constant/a_h.",
-              "upper_price": "Need forallJ existsC_J forall a in[0,r] on the same original law/host before selecting one scalar; the current fixed-r quote and forall-a-exists-price order do not establish this.",
-              "candidate": "Include scale in the compact smooth integral parameter; use original guarded tube, GaussianRaw uniform jets, and norm<=1 host slices.",
-              "registered_sampling": "Use same specified positive moment rule, contracted family and actual spatial masses. Existing fixed-rule diagonal_error_jet and angular_spatial_rate_at_mesh are consumers; do not replace registered nodes or use arbitrary late epsilon to infer early count.",
-              "owner_reported_next_ref": "bd877c0e78921ef98bf63166dd51a8fafd431ae8",
-              "next_ref_independently_verified": false
+              "mtj_matches_current": true,
+              "implemented": [
+                "Same book/anchors/cash/allStages and cap2 before room in13998-14073.",
+                "Same-room curvature/held gates and measured/fullRank/doors actual first consumer.",
+                "Global same-budget positive-stage PDE cap at14823-14855 before any M point.",
+                "Actual same N/P/menu/W,R/E0 with admitsBand/shared history/two-band density at14871-14987.",
+                "PreferredMeasuredGaussianProgram.installed_two_band_density15253-15309."
+              ],
+              "current_static_api_repairs": [
+                {
+                  "file": "NativePurchasedShapeHistory",
+                  "lines": [
+                    9947,
+                    11295
+                  ],
+                  "repair": "ContDiffOn.sum (t:=Finset.univ) -> (s:=Finset.univ)"
+                },
+                {
+                  "file": "NativeSmoothedShapeElection",
+                  "lines": [
+                    6019,
+                    12962
+                  ],
+                  "repair": "one_le_pow0 exponent n is implicit; use a typed goal or (n:=...), never an extra positional exponent."
+                }
+              ],
+              "api_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+              "early_price_candidate": "Use same actual N on a wider paid ball; positive derivatives shrink to<=1, zero values use original quote.Kfast/quote.fast. Only successor entries acquire auxiliary cap. Canonical grades and the same early quote must be retained before choosing numerical block prices.",
+              "cubic_mean_reuse": {
+                "source": "CriticalEmbedding/Endpoint/CubicPrimaryMean.lean",
+                "decl": "cubicMaterialGridMeanData",
+                "same_first_return": "s.uses_source",
+                "primary_zero": "Actual spatialPrimaryWeight uses MeanSamplingCells.weightField whose mean is definitionally0.",
+                "result": "count0, actual continuum and sampling/normal remaining jets0 on whole chart target; no second scalar/unit purchase.",
+                "limits": "Retain nonzero cubic words and fourth neutral Gram(B,B)+Gram(U,C)+Gram(C,U)."
+              },
+              "remaining": [
+                "Actual primary QuarticWeightPrices and cover-count bound.",
+                "Same chosen block earlyMixedTotals comparison/velocity majorants, original three stage returns.",
+                "Quadratic mean A-sampled and leading-A actual registered jets with combined meanError0 price.",
+                "Retain same selected normal placements/germs and buy enough spatial derivatives for every historical j.",
+                "Same registered positive rules/nodes/spatial masses and early carrier prices for positive-width sampling.",
+                "Native full build/type/standard-axiom gate."
+              ],
+              "higher_order_boundary": "Purchased p=L-520/augmented reader orders and initial extra-order entry are present; outer installed_two_band_density still chooses extra0. Density alone does not pay the triangular p+1..p+4 physical remainder.",
+              "new_files": 0,
+              "new_nodes": 0,
+              "new_native_requests": 0,
+              "new_acceptances": 0,
+              "contracted_angle": {
+                "paper_ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+                "paper_ranges": [
+                  "2801-2830",
+                  "3081-3099",
+                  "3239-3250"
+                ],
+                "actual_scale": "a_h=rS*h^sigma in original broad angular/radial coordinates; fixed during that state's width Taylor expansion.",
+                "source_boundary": "9b HaarMenu fixes samplingRadius/mark/column to r; original atScale definitions already express the same physical column for a_h.",
+                "weak_floor": "WeakFloor quantifies scale in[0,r] with lower reserve r; same actual read at a_h preserves r^2 and Haar mass. Signed/small-divisor branches require a_h>0 and account for cell.constant/a_h.",
+                "upper_price": "Need forallJ existsC_J forall a in[0,r] on the same original law/host before selecting one scalar; the current fixed-r quote and forall-a-exists-price order do not establish this.",
+                "candidate": "Include scale in the compact smooth integral parameter; use original guarded tube, GaussianRaw uniform jets, and norm<=1 host slices.",
+                "registered_sampling": "Use same specified positive moment rule, contracted family and actual spatial masses. Existing fixed-rule diagonal_error_jet and angular_spatial_rate_at_mesh are consumers; do not replace registered nodes or use arbitrary late epsilon to infer early count.",
+                "owner_reported_next_ref": "bd877c0e78921ef98bf63166dd51a8fafd431ae8",
+                "next_ref_independently_verified": false
+              }
             }
-          }
+          ]
         },
         "mtj44_after_verified_service_recovery": {
           "request": 7519697041,
@@ -12943,11 +13048,11 @@
           "query_names_unchanged": true,
           "canonical_source_blob": "86d87585f78d4ef1b072c6485a999608f9d9d8bc",
           "full_request_readback": true,
-          "status": "PENDING",
+          "status": "SERVICE_ERROR_EXECUTION_UNKNOWN",
           "normal_lake_exit": null,
-          "query_execution": "NO RESULT YET",
+          "query_execution": "UNKNOWN",
           "accepted_query_outputs": 0,
-          "own_pending_count": 1,
+          "own_pending_count": 0,
           "prior_request": 7516317510,
           "prior_service_error": 7516625419,
           "recovery": {
@@ -12971,7 +13076,55 @@
             "root_full_read": true,
             "independent_agent_full_read": true
           },
-          "does_not_accept_nonmain_mathematical_draft": true
+          "does_not_accept_nonmain_mathematical_draft": true,
+          "terminal_comment": 7520030299,
+          "terminal_time": "2026-12-08T14:26:18Z",
+          "worker": "lean-builder-3",
+          "outer_exit_code": 1,
+          "outer_timeout_seconds": 720,
+          "normal_lake_exit_code": null,
+          "normal_query_exit_code": null,
+          "actual_queries_executed": null,
+          "accepted_public_exports": 0,
+          "reason": "Only outer Colab TimeoutExpired service report; no normal lake/query/raw/receipt evidence in this report.",
+          "archive_check": {
+            "ref": "d3d7f6ff9726e6d8321047fd608d09ec01b31157",
+            "directories": 481,
+            "matched": []
+          },
+          "terminal_response": 7520030299,
+          "independent_terminal_read": true
+        },
+        "latest_current_mathematical_review": "81ba5b030c0cff128874b4c46c4b6ca3fa144112",
+        "upstream_b05_7519742255": {
+          "request": 7519742255,
+          "response": 7519889860,
+          "source_commit": "1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5",
+          "archive": "d3d7f6ff9726e6d8321047fd608d09ec01b31157",
+          "run": "runs/20261208-141556-c7519742255",
+          "raw_characters": 830047,
+          "raw_lines": 11556,
+          "lake_exit": 1,
+          "lake_seconds": 281.15,
+          "total_seconds": 299.9,
+          "targets": [
+            "CriticalEmbedding.NewBatch05.NativeMaterialHom"
+          ],
+          "failed_modules": [
+            "CriticalEmbedding.Coefficients.NativeCoefficientInventory",
+            "CriticalEmbedding.Coefficients.RewrittenMasterRows"
+          ],
+          "scan": [],
+          "overlays": [],
+          "root_full_read": true,
+          "inventory_repair": {
+            "ref": "c71a275aecc0d77c12ad6e1860ceeed5e95b7231",
+            "independently_source_reviewed": true,
+            "native_request": 7519875712,
+            "status_at_review": "PENDING"
+          },
+          "foreign_owned": true,
+          "no_duplicate_edit_or_request": true
         }
       }
     }
@@ -13140,22 +13293,22 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "Canonical MTJ44 remains UNVERIFIED. New single gate7519697041 is PENDING at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5, exact same MTJ86d87585/44. Submitted only after independently verified Sparse PASS7519336536 restored actual lake/query execution (f50062548, lake11.63s/0,3queries5.19s/0,standard3,scan[]). Previous own7516317510->SERVICE ERROR7516625419 remains executionUNKNOWN. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,0/43 executedqueries. Earlier22 accepted/30nodes unchanged. Non-main9b source adoption is uncompiled; ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+      "status": "Canonical MTJ44 remains UNVERIFIED. The single request7519697041 at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5 ended in SERVICE ERROR7520030299: worker3 outer exit1/TimeoutExpired720; no normal Lake/query receipt, execution UNKNOWN, zero accepted declarations. Archive d3d7f6ff/runs481 contains no request run. No unchanged retry. Earlier Sparse PASS7519336536 accepts only its own3 names. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. MTJ source86d87585/44 is unchanged, old43 public heads preserved; earlier22 accepted/30nodes frozen. Non-main81ba source adoption and consumer fragments remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
-      "latest_native_request": 7516317510,
-      "latest_native_response": 7516625419,
+      "latest_native_request": 7519697041,
+      "latest_native_response": 7520030299,
       "latest_source_commit": "b714054b6aade11a9081d52cacad0700d8a5a68a",
-      "latest_terminal_request": 7516317510,
+      "latest_terminal_request": 7519697041,
       "latest_terminal_receipt": null,
-      "latest_service_terminal_request": 7516317510,
-      "latest_service_terminal_response": 7516625419,
+      "latest_service_terminal_request": 7519697041,
+      "latest_service_terminal_response": 7520030299,
       "latest_lean_terminal_request": 7508189717,
       "latest_lean_terminal_response": 7508816366,
       "latest_pending_request": null,
       "latest_canonical_source_review": "b714054b6aade11a9081d52cacad0700d8a5a68a",
-      "latest_mathematical_draft_review": "9b482404eb0eec8656ecc2488a32bab12abd9142",
+      "latest_mathematical_draft_review": "81ba5b030c0cff128874b4c46c4b6ca3fa144112",
       "mathematical_draft_is_main": false,
       "current_public_exports": 44,
       "new_owner_requested_export": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor"

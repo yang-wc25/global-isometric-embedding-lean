@@ -2,7 +2,7 @@
 
 ## Current verified boundary
 
-The existing MaterialTargetJets module now contains the owner-requested `SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor`, which carries the original selected intensity bound as `1 ≤` using the same witness. The old43 public heads are byte-for-byte preserved and project to their former strict conclusions; there are now44 public exports, all still UNVERIFIED. The earlier22 accepted items remain frozen. This source change awaits its44-name native gate. The last MTJ43 request7513865646 ended in SERVICE ERROR7514587766, with no normal lake exit or actual named query output; its Lean/query execution is UNKNOWN. Last actual own Lean remains7508189717→FAIL7508816366 at5deb4744, lake91.88s/exit1,total124s,0/43 executed queries. The final owner-floor appendix records the exact request, same-witness construction and remaining verification. The preceding mathematical candidates distinguish da084/b790 detached drafts from main. ExactTheorem1, unconditional PrescribedMetricTarget and full build remain OPEN.
+Canonical MTJ44 remains UNVERIFIED. The single request7519697041 at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5 ended in SERVICE ERROR7520030299: worker3 outer exit1/TimeoutExpired720; no normal Lake/query receipt, execution UNKNOWN, zero accepted declarations. Archive d3d7f6ff/runs481 contains no request run. No unchanged retry. Earlier Sparse PASS7519336536 accepts only its own3 names. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. MTJ source86d87585/44 is unchanged, old43 public heads preserved; earlier22 accepted/30nodes frozen. Non-main81ba source adoption and consumer fragments remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.
 
 Current owned writes are exactly CriticalEmbedding/Endpoint/MaterialTargetJets.lean, CriticalEmbedding/ThirdBatch09/README.md and CriticalEmbedding/ThirdBatch09/dependencies.json. Older local blueprint/reuse/audit notes are historical; they are not extra current write claims. This window refines the existing shared DAG under the current Phase2.5 build-first directive and preserves all original owners.
 
@@ -13071,6 +13071,99 @@ MTJ2936's broad_movement_bound pays the first mean movement once ((grade+3):ℝ�
 For the right difference, the existing sharedTargets_placed fields give the real target-minus-strain identities. Take the jth Taylor remainder with q_j=p−j for j≤p: multiplying by d^j gives total order p+5, and the recursion cancels terms through total order p. The remaining polynomial layers are p+1 through p+4. The actual normal fields and their placements/germs must be retained from the same construction, and the supplied history must have enough spatial order for all j, not merely the current J−j at J=grade+3. Purchased2768/2790 and the same first extra-order entry are relevant existing suppliers. The current outer installed_two_band_density still takes extra0; its positive density result is not yet this enhanced-order remainder result.
 
 For the left difference, FixedMomentPrimary and PhysicalAngularSpatialQuadrature have estimates for a specified positive rule and original spatial grid. Their real positive-width family, physical cutoff, angular coordinates, spatial masses and counted carriers must match this A/sample. An arbitrary late ∃rule for ε>0 does not identify an already registered rule or supply an early carrier-count bound. These same-object interfaces, real error prices and native verification remain open. All earlier22 accepted nodes,30 registered nodes and44 unverified MTJ exports are unchanged.
+
+### 81ba5b source adoption, original means, and final-book prices
+
+This entry supersedes only the stated current gaps in the pinned 9b/bd inventories above. Root fully read Purchased, Measured and Election at non-main mathematical ref `81ba5b030c0cff128874b4c46c4b6ca3fa144112`; the original three direct agents independently reviewed the complementary source, error and price edges. All new mathematical code at this ref remains UNCOMPILED. No foreign path, new file, public MTJ head, node or acceptance is introduced here.
+
+| Fixed source | Blob | Full characters |
+| --- | --- | ---: |
+| NativePurchasedShapeHistory.lean | ff3e2bf692b7c2ad2fde8b8fc6c679ee651b60e4 | 734929 |
+| NativeMeasuredSmoothedShape.lean | 66265faf97e40fa173e8f9a5b17fa5836acd2ff8 | 1621462 |
+| NativeSmoothedShapeElection.lean | bb66c892f4983a011df9cca28f89a7d8cf84919d | 1267401 |
+
+**Native boundary.** The same canonical MTJ44 request7519697041 at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5 ended in SERVICE ERROR7520030299. Its full report names worker3, outer exit1 and TimeoutExpired with timeout720. It contains no normal Lake exit, actual named query outputs or normal receipt. Root and audit independently read the report. Lean execution and the44 queries are UNKNOWN; zero declarations are accepted from it. Root read archive head d3d7f6ff9726e6d8321047fd608d09ec01b31157 and its complete481 run directory entries: no run for7519697041. No unchanged-request retry is made. Sparse PASS7519336536 remains the separate, fully checked three-name result at f50062548; it does not accept MTJ. The earlier22 accepted items and30-node ledger stay frozen.
+
+**Adopted source edges, do not reimplement.** The bd/81ba same physical triangle now fixes one family of placed fields for every width and both bands. With Lret=nativeGridFeedbackDepth, p=Lret-520 and g=quarticFeedbackBase m Lret 0, the original first purchase selects extra=p+3 and buys Jhist=g+p+6. This covers g+p+5 required for the actual padded remainder, the four higher coefficient bands and g+3 normal-source derivatives at every j<=p. The purchased maximum satisfies max1(Jhist+513)+1<=the original quarticFeedbackOrder; Lret is not the history order. The fixedFlight width uses the actual e/640 formula, not the historical beta+eta width. The two-band entry supplies both the coarse source v0<=w and the selected-band d<=w.
+
+Purchased5590,6147-6160,7855 and Measured12913,17564-17600,17990-18030 now buy uniform finite-order prices for the original integrated Haar columns on every a in[0,r], retain the same raw cash, weak r-squared floor, physical gamma and one scalar before held/h0. Measured13567-13585,13648,15253-15272 now supplies the early fixed number of positive exact-moment atoms for each actual finite layout. The law is the original product of closed unit balls with restricted volume. Purchased12594-12641 proves equality of the complete pricedGridParameters for two withFixedMomentGaussian purchases, so the actual exponent can be fixed before counting atoms. These are adopted source interfaces, not extra hypotheses on Theorem1.
+
+**Two remaining static API corrections at this pin.** Purchased10172/11520 already use ContDiffOn.sum(s:=...), resolving the two old finite-set mistakes. Election6020 still has an extra explicit exponent argument, and Election17855 has an extra trailing placeholder. With pinned Mathlib56a, use respectively:
+
+```lean
+have p : 1 <= (d^ν * ‖y‖)^m := one_le_pow₀ hs
+-- productMassFee_one, after unfolding the same original definition:
+exact one_le_pow₀ anchors.productMassBase_spec.1
+```
+
+These are source diagnostics, not claims about an executed native failure.
+
+#### Preserve one canonical placed family
+
+Measured9933-9936 already returns support and the local position germ for the same P; Election4237 drops the germ. Preserve that witness through sharedTargets_placed, physical_diagonal_placement and the triangular proof. At81ba the sole canonical triangleFields choice is Election17190, and continuous_primary_balance at17212 reads its corresponding old certificate. The strong certificate must be chosen once there, and its support/germ/balance projections used everywhere. A second Classical.choose of a stronger existential cannot be identified with the old opaque choice merely because the weak conclusions agree. The weak public theorem can remain a projection wrapper.
+
+For the same resulting P(j,i), aggregate within each original owner i. Finite linearity proves the actual global field equality, so no separate uniqueness assertion or new normal placement is needed:
+
+```lean
+let roomMean (i : I) := finiteNormalMean Finset.univ
+  (fun j : Fin (p+1) => materialScaledMean (d^j.val) (P j i))
+have packed :
+    (finiteNormalMean Finset.univ roomMean).field =
+      (finiteNormalMean Finset.univ (fun j : Fin (p+1) =>
+        materialScaledMean (d^j.val) (finiteNormalMean Finset.univ (P j)))).field := by
+  change (∑ i, ∑ j : Fin (p+1), d^j.val • (P j i).field) =
+    ∑ j : Fin (p+1), d^j.val • ∑ i, (P j i).field
+  simp only [Finset.smul_sum]
+  exact Finset.sum_comm
+```
+
+This is an uncompiled consumer fragment in the existing Election scope, with I the same E0.labels. Applying linearStrain to packed gives the same triangleMean used by the actual continuous error proof. Use the original room.dividedEquation (Election3476-3510): it preserves metric,row,frame and stress while supplying the genuine live.G/live.slope normalization. The strain identity is mixed_divided_strain_observer, not a definitional equality between site.sigma/site.reference and live.slope/live.G.
+
+Let Croom change only the divided chart's forcing to the finite sum of d^j times the original per-j forcing. Its position is the same sum of original positions because metricRowRightInverse, Riesz and frame composition are linear in forcing. An eventually_all over the retained germs gives roomMean.field composed with the original chart inverse =eventually Croom.position on its original open domain. Smoothness, support and kernel-annihilation follow by the same finite sum. The chart support is the original materialChartPart support; its image is tsupport(E0.part i). Charge the existing PhysicalBumps overlap once per occupied owner. The physical-grid placement constructor would multiply by a new gridMask and is not interchangeable with this field.
+
+#### Direct mean velocities from already purchased prices
+
+The existing lower MaterialGridMeanData record (PhysicalPricedQuarticChain86-114) permits a shorter route than rebuilding NB09 shape lower bounds. It requires the same finite fields, their movement and error receipts, and MaterialGridMeanJets. PhysicalNormalMeanJets297 transports an actual ForcingJet for the first derivative of each placed position to every observation chart;283 gives its zero germ outside the same support;353 pays the occupied sum at the coarse radius. This route preserves the original price and remaining-error obligations.
+
+Measured21091-21230 already constructs, in one scope for the same N, the raw template, a row jet, a derivative-row jet, a frame jet with price2, and the metric-row inverse tickets. Its current public output21184-21185 retains only the raw projection. Election19748-19779 similarly discards these fields. Preserve these purchased projections along that same N/R/room; their numerical upper values are the early quote.K and R0=max1(tol+quote.Kfast+quote.eta). Do not obtain a second N or a late arbitrary constant.
+
+Put S=g+3. At degree0 the actual covector forcing is cut times Hj.chartRead minus integerFeedbackStressRead of Hj.localPrimary; the degree0 correction slots vanish. Existing normalized_native_tensor and the same history receipts price w^j times these two terms. A uniform finite Fcov is the sum over j<=p of the actual mask-Leibniz price times the original chartRead fee plus the norm of that fixed stress reader times the degree0 nativeMaterialCoefficientPrice. Since d<=w, each factor(d/w)^j<=1. Thus Fcov depends on the early quote, fixed atlas, chosen orders and finite sheet bound, not on h, R or E0. Keep the mask amplitude price at S and the native-coefficient amplitude price at S+1 as their original two numbers unless an explicit monotonicity bound is supplied.
+
+weighted_spatial_operator_comp_price applied to the original metricRowRightInverse gives the inverse jet price B=(S!)*quote.K*(1+(S+1)*R0)^S. Compose the same forcing, inverse, fixed sharp/Riesz map and frame with weighted_jet_clm_composition, weighted_jet_linear_image and weighted_jet_apply. The resulting actual position price is Ppos=2^S*2*(norm(sharp)*(2^S*Fcov*B)); fixed Riesz placement of the factor-1/2 is checked by linearity. At v0<=w, weighted_jet_fderiv gives the first-derivative ForcingJet with price Ppos/v0. All statements here are explicit source candidates, not a completed native derivation.
+
+Let Qobs=max1(normalMeanChartPrice live (g+2)) and D0=originalPhysicalOverlap*Qobs*Ppos. This chart tariff reads only the original buffered atlas and grade, so it is fixed before h0. Each occupied position contributes Qobs*Ppos, and off-support derivatives vanish. Take the final book coefficient at mean0 at least D0, retain loss0=0, and use delta<=1 and sqrt(delta)<=v0 in normalMean_source_prices_pay. The resulting per-summand fee is the occupied position tariff divided by v0, exactly the fee required by MaterialGridMeanJets. The zero-order position estimate comes from the same position jet and germ; together with the velocity bound it reuses the movement proof at MTJ3000-3055. Reserve at least(g+3)*mean0.coefficient in meanMovement0.
+
+#### Same continuous integral and the actual right error
+
+Election17321-17385 already returns arbitrary u,v and all k<=g for the physical leading-minus-continuous error. Its sourceInterior contains the real observation set by observed_inside_physical_source2067 and the originalCutoffBody inclusion20869. For the fine band the actual live.delta equals h^x; for the coarse band it is at most h^x. Restricting a QuarticComponentJet to the smaller scale keeps its original open window and derivative regularity and only decreases delta^k. Do not replace the actual sourceInterior by an unsupported global chart estimate.
+
+The physical term is the finite sum of chartTensorField(integratedRoomTensor). For MTJ41 it must be identified with its literal double integral A. Use chargedBandPrimary with spatial weight1 and the original center law d^(-n)*volume.restrict(K_i). Election16175-16191 gives its actual native row on K_i;16775-16820 gives integrability of the whole bilinear map and both real integrals. On active support transport both actual slots with the original chart derivative; off support the original cutoff and its derivative are zero on a common neighborhood. This gives equality on the open observation-chart target, hence the germ needed to transfer every derivative. The actual finite lattice centers belong to the same K_i (14772-14776,16359-16364). Restore Haar mass and the spatial Jacobian once each.
+
+The existing heterogeneous originalLatticeWeight_grid_mean14990 can instead take this physical continuum directly, avoiding a common tagged angle type; its left error must then use that very continuum. It still takes actual means/source, movement and the two paid error jets as inputs. The first fixedFlight quote at20889-20999 already calibrates its two-band positive-primary fee before h0. Later stages must pay their own same-stage fee before their budget; a stage0 receipt does not establish all-stage right errors.
+
+#### Actual contracted rooms and fixed-node left error
+
+Keep early cap r and the issued radius a=rS*h^sigma distinct. The existing OriginalSpatialSiteRoom uses its radius parameter only in sample_eq; ofFirstBall can therefore be instantiated at r:=a for the same actual P. Retain 0<a<=r separately and restrict the old PolynomialGaussianBounds r to a. The relevant current outer installed exits still return rooms at r. Several short Measured helpers15429/15443/15499/15579/15588/15616 also omit the optional angularScale parameter and specialize to r; generalize that implicit parameter in the original helper, rather than treating menu P a as definitionally menu P r.
+
+NativeMomentStrata recovers positive weights and exact moments for any actual node tuple lying in its predefined open strata. Feed that same tuple, then construct OriginalAngularAtoms with count N, the same nodes and weights mu(univ)*Q.weight. The generic chargedBandPrimary_atoms/registered identities accept specified atoms. Do not call the old forall-epsilon exists-atoms branch and identify its output with the registered tuple. A one-node bad-set bound is not the paper's correlated, two-band, up-to-four-variable avoidance statement; the original joint election must supply membership of the same selected tuple in the moment strata.
+
+For fixed center and sheet, the real cut Hermitian expression has four slots. Keep its density, positive strength, d-power and maskedMomentMultiplier outside the angular quadrature. The latter requires spatial derivatives only through k+1, not through the angular moment order. Decode the existing nativeMomentCoordinate using its actual basis equivalence. The unscaled angular function is the same sheetPolynomial at offset(c)+unpack(w). A globally smooth extension is already available from the same unit.raw by rawExt(w)=unit.raw(a^(-1)*unpack(w),(d,c)). At w=t*a*angularVector(theta), t in[0,1], coefficient_original_parameters gives a full neighborhood identity; the factors a and a^(-1) cancel before differentiation. No inverse-radius price is charged, and no second buffer or physical family is chosen.
+
+Apply fixedSite_rule_error to the actual unscaled full-cut slot. Buy the mixed raw order momentDegree+1+observerGrade from the same cash.gaussianOrders, not from the integrated uniformAngles field. ground_parameter_price_comp bounds the uncut part plus cut-minus-uncut at that mixed order; the actual positive width remains fixed. GaussianJets controls the unscaled derivative on every ray with actual scale t*a in[0,r]. The quadrature output supplies a^(momentDegree+1) exactly once. Multiplying an already contracted theta-derivative estimate by this factor again would be invalid. The existing spatial-grid error can be added separately; the stronger all-in-one angular-spatial theorem requires its stated common-center mixed orders.
+
+The decay exponent is (momentDegree+1)*sigma. Purchased.original_fixed_moment_degree_before_count currently proves the corresponding inequality using beta. Use it only with a proved sigma=beta or an explicit comparison; otherwise choose the moment order from the actual positive sigma before counting nodes. The fixed-parameter equality allows this order choice without a count/exponent cycle.
+
+#### Fill one final book, then pay the existing block
+
+In a producer that owns the first choice of book, first set the intended losses (in particular mean0.loss=0) and choose the actual complete parameters. Actual coefficients, meanMovement0 and a positive meanError0 can then be supplied before the block is chosen. withFixedMomentGaussian changes primaryCount/primary; withGridNormalMeans changes mean, so their two installation orders are definitionally equal. A bare mean coefficient edit made before withGridNormalMeans is overwritten; fill its real price input or use the direct-velocity route's final mean table.
+
+For a placeholder and paid book with the same installed loss profile, all three nativeGridParameterLoss values agree by funext and fin_cases. Congruence through the literal physicalSamplingParameters constructor gives equality of the entire pricedGridParameters structure. With unchanged determinant/rates/fraction the pricedGridAmplitudeCap is also definitionally equal. This does not turn an arbitrary nonzero loss into zero, or identify two already installed amplitudes whose block budgets differ.
+
+Set meanMovement0 at least(g+3)*the final mean0.coefficient and meanError0 at least1 when making that original choice. Then use half of this actual positive error reserve for each genuine error. An already specified book with zero error reserve still requires two zero errors. The final mean coefficient changes the next two stages' velocity/seed coefficients; meanMovement0/meanError0 enter the first stage total, and the fixed count changes the actual count factors. Recompute earlyMixedTotals from the final same book and prove 4*T.1<=block.velocityPrice and 4*T.2+2^m*(10*T.1^2)<=block.comparisonPrice. If the block is already selected, show its original price dominates these numbers; the parameter equality alone does not pay them.
+
+**Upstream native context.** The complete B05 raw at d3d7f6ff/runs/20261208-141556-c7519742255 reports a real lake failure at1fbd:281.15s/exit1,total299.9s, failures NativeCoefficientInventory and RewrittenMasterRows. D already repaired the three Inventory root diagnostics at mainc71a275a and submitted its own gate7519875712; audit checked that exact patch and unchanged public heads. D/inc owns the Rows repairs. Root does not duplicate these edits or requests. Compiler-generated sorryAx in the failed Rows diagnostic is not an accepted theorem, even though the source-placeholder scan is empty.
+
+The remaining active edges are the one strengthened placement certificate, retaining the already purchased same-N row/frame/inverse projections, actual fixed-stratum joint nodes and contracted room consumers, both original error identities and estimates, and the final-book/block price inequalities. The three original direct agents continue on these complementary edges. ExactTheorem1, unconditional PrescribedMetricTarget and the full canonical native build remain OPEN.
 
 ### Optional higher-order same-tail extension
 
