@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeElectedWindowCoordinates
+import CriticalEmbedding.Coefficients.NativeFundedShapePrices
 
 /-! The chart ledger for the elected integer and its four physical
 columns. Its six entries can be purchased before the graph, the
@@ -195,6 +196,18 @@ def ElectedChartInstallation (o : Fin D.beforePulse → ℝ) (pr tr : ℝ) (init
       (fun y => L (pull y)) id id (fun i => axisPhase i ∘ pull) (fun i => size i ∘ pull) (lastMap ∘ pull) register)
     w.Valid J K U (fun _ => initial) ∧ hist.Covers w
 
+/-- Retain the seven physical packet bounds on the same installed starting window. -/
+def ElectedShapeChartInstallation (fees : FundedShapeCaps) (o : Fin D.beforePulse → ℝ) (pr tr : ℝ) (initial : ℝ) (hist : HistoryPrices)
+    (center : Model) : Prop :=
+  ∃ start : Win,
+    let equipped := {start with t:=(e:ℝ)/(p:ℝ),eOld:=cap}
+    let aligned := alignNativeWindow equipped center e (slope*(e:ℝ)) held U K
+    let register := withRegisteredNativeInvoice (N:=N) D (Debit o pr tr held) z m raw ε ψ pull aligned
+      (fun _ => fund) (fun _ => p)
+    let w := withNativeTangentLift (carriedTerminalWindow T (terminalDebitChartData (Debit o pr tr held) pull)
+      (fun y => L (pull y)) id id (fun i => axisPhase i ∘ pull) (fun i => size i ∘ pull) (lastMap ∘ pull) register)
+    w.Valid J K U (fun _ => initial) ∧ hist.Covers w ∧ fees.Holds w
+
 local notation "Bills" o pr tr slot cov init =>
   ElectedChartBills (D:=D) (seed:=seed) (spray:=spray) (q:=q) (core:=core) (copies:=copies)
     (chart:=chart) (K:=K) (U:=U) (J:=J) (fund:=fund) (h₇:=h₇)
@@ -204,10 +217,15 @@ local notation "Installed" o pr tr init hist center =>
     (chart:=chart) (K:=K) (U:=U) (J:=J) (fund:=fund) (e:=e) (cap:=cap) (h₇:=h₇)
     (hu:=hu) (hv:=hv) (doors:=doors) o pr tr init hist center
 
+local notation "ShapeInstalled" fees o pr tr init hist center =>
+  ElectedShapeChartInstallation (D:=D) (seed:=seed) (spray:=spray) (q:=q) (core:=core) (copies:=copies)
+    (chart:=chart) (K:=K) (U:=U) (J:=J) (fund:=fund) (e:=e) (cap:=cap) (h₇:=h₇)
+    (hu:=hu) (hv:=hv) (doors:=doors) fees o pr tr init hist center
+
 /-- Purchase the six history prices before all three frequency ratios,
 the responding graph, any chart center and all widths. The supplied
 jet estimates are for the physical functions on the original chart. -/
-theorem elected_chart_installation_book (h₇ : 7≤n) (chart : OpenPartialHomeomorph M Model)
+theorem elected_chart_component_book (h₇ : 7≤n) (chart : OpenPartialHomeomorph M Model)
     (he : chart∈IsManifold.maximalAtlas IM ∞ M) (U K : Set Model) (compact : IsCompact K)
     (opened : IsOpen U) (obs : K⊆U) (into : U⊆chart.target) (J : ℕ)
     (hr : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
@@ -221,7 +239,7 @@ theorem elected_chart_installation_book (h₇ : 7≤n) (chart : OpenPartialHomeo
     (phase : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data).phase i)) (pulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data).pulsePhase)
     (upper lower price fund slot : ℝ) (positive : 0<lower) (priced : 0≤price) (pf : 0<fund)
     (cov : Ev → ℝ) :
-    ∃ hist : HistoryPrices,∀ (o : Fin D.beforePulse → ℝ) (pr tr initial : ℝ)
+    ∃ hist : HistoryPrices, ∃ fees : FundedShapeCaps, ∀ (o : Fin D.beforePulse → ℝ) (pr tr initial : ℝ)
       (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
       (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
       (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u)
@@ -229,7 +247,7 @@ theorem elected_chart_installation_book (h₇ : 7≤n) (chart : OpenPartialHomeo
       ∀ doors : ∀ j≤D.beforePulse,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
         PrefixChartReadings data paid physical chart U J width p α up slope upper lower price cap →
         Bills o pr tr slot cov initial → (e:ℝ)/(p:ℝ)≤(1+fund)⁻¹ →
-        (e:ℝ)≤p → (e:ℝ)≤1 → slope*(e:ℝ)≤1 → ∀ center : Model,Installed o pr tr initial hist center := by
+        (e:ℝ)≤p → (e:ℝ)≤1 → slope*(e:ℝ)≤1 → ∀ center : Model,ShapeInstalled fees o pr tr initial hist center := by
   classical
   let program := ClosedCopyPrograms.partitions (I:=IM) D.name core d ds copies
   have available := indexed_funded_chart_window D (inventory_target_size D h₇) z m raw hr ρ sf θ d ds σ
@@ -239,7 +257,8 @@ theorem elected_chart_installation_book (h₇ : 7≤n) (chart : OpenPartialHomeo
   obtain ⟨coef,_,proj,_,mask,act⟩ := available
   let slots := fun (_ : ↥(H₀).residual) (_ : Bool × Fin 2) => slot
   let hist := explicitWindowPrices H₀ J D.beforePulse N mask coef proj price invRate slots cov
-  refine ⟨hist,?_⟩
+  let fees := FundedShapeCaps.ofNative H₀ J D.beforePulse N mask proj price invRate slots cov
+  refine ⟨hist,fees,?_⟩
   intro o pr tr initial u height s hu hv hi door width p e slope cap hp hs doors chartPaid bill ratio below narrow heightSmall center
   let D' := terminalDebitChartData (Debit o pr tr held) pull
   let P' := nativeInvoicePlan (N:=N) D z m raw pull ε ψ H₀
@@ -272,17 +291,56 @@ theorem elected_chart_installation_book (h₇ : 7≤n) (chart : OpenPartialHomeo
     width p slope cap hp hs doors read
   rw [←pl,←hsize.2,←phi] at paid'
   have done := paid' bill.1 bill.2.1 center e (fun _ => ratio) below narrow heightSmall
-  refine ⟨base,?_⟩
-  change (withNativeTangentLift (carriedTerminalWindow T D' (fun y => L (pull y)) id id
-    (fun i => axisPhase i ∘ pull) (fun i => size i ∘ pull) (lastMap ∘ pull) base)).Valid J K U (fun _ => initial) ∧ _
-  rw [old]
-  have obsK : ∀ y∈base.point '' base.observations,y∈K := by rintro _ ⟨y,hy,rfl⟩; exact hy
-  apply done
-  · intro i tag
-    exact shrink_observations obsK (bill.2.2.1 i.val tag)
-  · intro i
-    have rr := shrink_observations obsK (bill.2.2.2 i)
-    simpa only [actualRecv,axial] using rr
+  have covered : fees.Holds base := FundedShapeCaps.ofNative_holds H₀ J D.beforePulse N mask proj price invRate
+    slots cov p base rfl rfl (fun _ => rfl)
+  let actual := withNativeTangentLift (carriedTerminalWindow T D' (fun y => L (pull y)) id id
+    (fun i => axisPhase i ∘ pull) (fun i => size i ∘ pull) (lastMap ∘ pull) base)
+  have pair : actual.Valid J K U (fun _ => initial) ∧ hist.Covers actual := by
+    dsimp only [actual]
+    rw [old]
+    have obsK : ∀ y∈base.point '' base.observations,y∈K := by rintro _ ⟨y,hy,rfl⟩; exact hy
+    apply done
+    · intro i tag
+      exact shrink_observations obsK (bill.2.2.1 i.val tag)
+    · intro i
+      have rr := shrink_observations obsK (bill.2.2.2 i)
+      simpa only [actualRecv,axial] using rr
+  exact ⟨base,pair.1,pair.2,covered⟩
+
+
+/-- The metric-only form of the same chart election. -/
+theorem elected_chart_installation_book (h₇ : 7≤n) (chart : OpenPartialHomeomorph M Model)
+    (he : chart∈IsManifold.maximalAtlas IM ∞ M) (U K : Set Model) (compact : IsCompact K)
+    (opened : IsOpen U) (obs : K⊆U) (into : U⊆chart.target) (J : ℕ)
+    (hr : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (inner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ i) ∧ range (σ i)⊆Icc 0 1)
+    (layer : ∀ i,tsupport (d i)⊆interior {x | σ i x=1} ∧ tsupport (σ i)⊆interior {x | ds i x=1})
+    (core : Site → Set M) (copies : ClosedCopyPrograms D.name core d ds)
+    (firsts : WholePaymentFirsts D z m raw sf d ds C code ψ ε Φ)
+    (held : ℝ) (hheld : 1≤held)
+    (phase : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data).phase i)) (pulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data).pulsePhase)
+    (upper lower price fund slot : ℝ) (positive : 0<lower) (priced : 0≤price) (pf : 0<fund)
+    (cov : Ev → ℝ) :
+    ∃ hist : HistoryPrices,∀ (o : Fin D.beforePulse → ℝ) (pr tr initial : ℝ)
+      (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
+      (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+      (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u)
+      (width : Fin D.beforePulse → Scale) (p e : Scale) (slope cap : ℝ), (p:ℝ)≤1 → 0<slope →
+      ∀ doors : ∀ j≤D.beforePulse,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
+        PrefixChartReadings data paid physical chart U J width p α up slope upper lower price cap →
+        Bills o pr tr slot cov initial → (e:ℝ)/(p:ℝ)≤(1+fund)⁻¹ →
+        (e:ℝ)≤p → (e:ℝ)≤1 → slope*(e:ℝ)≤1 → ∀ center : Model,Installed o pr tr initial hist center := by
+  obtain ⟨hist,fees,buy⟩ := elected_chart_component_book (D:=D) (seed:=seed) (spray:=spray) (q:=q)
+    (weight:=weight) (weak:=weak) (fields:=fields) h₇ chart he U K compact opened obs into J hr inj
+    hsf hds hd outer inner layer core copies firsts held hheld phase pulse upper lower price fund slot
+    positive priced pf cov
+  refine ⟨hist,?_⟩
+  intro o pr tr initial u height s hu hv hi door width p e slope cap hp hs doors chartPaid bill ratio below narrow small center
+  obtain ⟨start,valid,covered,_⟩ := buy o pr tr initial u height s hu hv hi door width p e slope cap hp hs
+    doors chartPaid bill ratio below narrow small center
+  exact ⟨start,valid,covered⟩
 
 #print axioms elected_chart_installation_book
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

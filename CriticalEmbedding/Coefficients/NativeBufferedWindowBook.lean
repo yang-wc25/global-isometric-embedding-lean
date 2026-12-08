@@ -187,10 +187,15 @@ local notation "Installed" l U o pr tr init hist center =>
     (chart:=atlas.chart l) (K:=K₀ l) (U:=(U : collar).patch l) (J:=J) (fund:=fund) (e:=e) (cap:=cap)
     (h₇:=h₇) (hu:=hu) (hv:=hv) (doors:=doors) o pr tr init hist center
 
+local notation "ShapeInstalled" fees l U o pr tr init hist center =>
+  ElectedShapeChartInstallation (D:=D) (seed:=seed) (spray:=spray) (q:=q) (core:=core) (copies:=copies)
+    (chart:=atlas.chart l) (K:=K₀ l) (U:=(U : collar).patch l) (J:=J) (fund:=fund) (e:=e) (cap:=cap)
+    (h₇:=h₇) (hu:=hu) (hv:=hv) (doors:=doors) fees o pr tr init hist center
+
 /-- For the actual closed copy program the whole atlas has a common
 early charge. All four kinds of estimates used to prove window
 validity are produced on the same responding graph and pulse. -/
-theorem elected_buffered_window_book (h₇ : 7≤n) (U : collar) (J : ℕ)
+theorem elected_buffered_component_book (h₇ : 7≤n) (U : collar) (J : ℕ)
     (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hr : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
@@ -201,7 +206,7 @@ theorem elected_buffered_window_book (h₇ : 7≤n) (U : collar) (J : ℕ)
     (firsts : WholePaymentFirsts D z m raw sf d ds C code ψ ε Φ)
     (smoothΦ : ∀ i : Ax,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => Φ x i)) :
     ∃ initial> (0:ℝ),∀ held≥(1:ℝ),∀ (upper lower stages price : ℝ),0<lower → 0≤stages → 0≤price →
-    ∃ fund> (0:ℝ),∃ hist : ι → HistoryPrices,
+    ∃ fund> (0:ℝ),∃ hist : ι → HistoryPrices, ∃ fees : ι → FundedShapeCaps,
     ∀ (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
       (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
       (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u),
@@ -215,7 +220,7 @@ theorem elected_buffered_window_book (h₇ : 7≤n) (U : collar) (J : ℕ)
           slope upper lower price cap) →
           (e:ℝ)/(p:ℝ)≤(1+fund)⁻¹ → slope*(e:ℝ)≤1 → 0<slope →
           ∀ (o : Fin D.beforePulse → ℝ) (pr tr : ℝ) (l : ι) (center : Model),
-            Installed l U o pr tr initial (hist l) center := by
+            ShapeInstalled (fees l) l U o pr tr initial (hist l) center := by
   classical
   let regularK (i : ι) : IsCompact (K₀ i) := (U.pulse_compact i).of_isClosed_subset
     (isClosed_tsupport _) ((U.observes i).trans (U.patch_pulse i))
@@ -236,11 +241,11 @@ theorem elected_buffered_window_book (h₇ : 7≤n) (U : collar) (J : ℕ)
   obtain ⟨slot,_,moving⟩ := elected_carried_harmonic_slots D raw z m ρ sf θ d ds ε δ C code seed
     ord₄ Radius B spray U data J h₇ q upper lower stages price refSmooth inj po pp fields.1 bounded
     low nonnegP nonnegC
-  choose hist charts using fun l => elected_chart_installation_book (D:=D) (seed:=seed) (spray:=spray) (q:=q)
+  choose hist fees charts using fun l => elected_chart_component_book (D:=D) (seed:=seed) (spray:=spray) (q:=q)
     (weight:=weight) (weak:=weak) (fields:=fields) h₇ (atlas.chart l) (atlas.smoothChart l) (U.patch l) (K₀ l)
     (regularK l) (U.patch_open l) (U.observes l) (U.patch_target l) J hr inj hsf hds hd outer inner layer
     core copies firsts held hheld po pp upper lower price fund (slot l) low nonnegC hfund (cov l)
-  refine ⟨fund,hfund,hist,?_⟩
+  refine ⟨fund,hfund,hist,fees,?_⟩
   intro u height s hu hv hi door smooth
   have same := critical_heightGraph_original D h₇ u height s
   have sm₀ : ContMDiff IM 𝓘(ℝ,Target) ∞ (initialHeightGraph room s u v) := by rw [same]; exact smooth
@@ -276,6 +281,50 @@ theorem elected_buffered_window_book (h₇ : 7≤n) (U : collar) (J : ℕ)
   have unc := (original_slot_budget_iff room data f u v s hi door weak memWeak (atlas.chart l) width α p up
     (J+1) (U.patch l) (K₀ l) (slot l) field).mp est
   exact indexed_jet_budget room unc
+
+
+/-- Recover the earlier metric budget by forgetting the seven component
+bounds on each of the very same physical windows. -/
+theorem elected_buffered_window_book (h₇ : 7≤n) (U : collar) (J : ℕ)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hr : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (inner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ i) ∧ range (σ i)⊆Icc 0 1)
+    (layer : ∀ i,tsupport (d i)⊆interior {x | σ i x=1} ∧ tsupport (σ i)⊆interior {x | ds i x=1})
+    (core : Site → Set M) (copies : ClosedCopyPrograms D.name core d ds)
+    (firsts : WholePaymentFirsts D z m raw sf d ds C code ψ ε Φ)
+    (smoothΦ : ∀ i : Ax,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => Φ x i)) :
+    ∃ initial> (0:ℝ),∀ held≥(1:ℝ),∀ (upper lower stages price : ℝ),0<lower → 0≤stages → 0≤price →
+    ∃ fund> (0:ℝ),∃ hist : ι → HistoryPrices,
+    ∀ (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
+      (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+      (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u),
+      ContMDiff IM 𝓘(ℝ,Target) ∞ physical → ∃ limit>(0:ℝ),∀ (base : Scale),(base:ℝ)≤limit →
+      ∀ (width : Fin D.beforePulse → Scale) (p e : Scale) (t : Fin (D.beforePulse+1) → ℝ)
+        (τ target A err : ℝ), NativePrefixPayment U data paid physical J t τ target A base width p e →
+        FixedPrefixChartPrices U data paid physical J t τ target A base width p upper lower stages price err →
+        let slope := A/(base:ℝ)
+        ∀ doors : ∀ j≤D.beforePulse,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
+        ∀ cap : ℝ,(∀ l,PrefixChartReadings data paid physical (atlas.chart l) (U.patch l) J width p α up
+          slope upper lower price cap) →
+          (e:ℝ)/(p:ℝ)≤(1+fund)⁻¹ → slope*(e:ℝ)≤1 → 0<slope →
+          ∀ (o : Fin D.beforePulse → ℝ) (pr tr : ℝ) (l : ι) (center : Model),
+            Installed l U o pr tr initial (hist l) center := by
+  obtain ⟨init,hinit,buy⟩ := elected_buffered_component_book (D:=D) (seed:=seed) (spray:=spray) (q:=q)
+    (weight:=weight) (weak:=weak) (fields:=fields) h₇ U J refSmooth inj hr hsf hds hd outer inner layer
+    core copies firsts smoothΦ
+  refine ⟨init,hinit,?_⟩
+  intro held hheld upper lower stages price pos nonneg hprice
+  obtain ⟨fund,hfund,hist,fees,later⟩ := buy held hheld upper lower stages price pos nonneg hprice
+  refine ⟨fund,hfund,hist,?_⟩
+  intro u height s hu hv hi door smooth
+  obtain ⟨limit,hlim,install⟩ := later u height s hu hv hi door smooth
+  refine ⟨limit,hlim,?_⟩
+  intro base hb width p e t τ target A err pay prices slope doors cap reads ratio amp hL o pr tr l center
+  obtain ⟨start,v,covered,_⟩ := install base hb width p e t τ target A err pay prices doors cap reads
+    ratio amp hL o pr tr l center
+  exact ⟨start,v,covered⟩
 
 #print axioms elected_buffered_window_book
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

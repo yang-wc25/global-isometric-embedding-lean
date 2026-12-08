@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeFundedReferenceJets
+import CriticalEmbedding.Coefficients.NativeFundedReferenceGrade
 
 /-! The responding graph, its original critical-dimensional installed
 map and the finite correction entrance. The actual cap, invoices,
@@ -299,6 +299,170 @@ def OriginalCorrectionReferenceHistory (held τ : ℝ) (t : Fin (bCount+1) → �
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies))
 
+/-- The succeeding block receives its full requested reference grade
+on the map and width already returned for the first metric block. -/
+def OriginalCorrectionFirstTableHistory (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
+    (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u) : Prop :=
+  ∀ bound>(0:ℝ),∃ base : Scale,(base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
+    RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
+    ∃ (width : Fin bCount → Scale) (p e : Scale),
+      let paid := criticalHistoryColumns D h₇ (col held u pl)
+      let run := realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s) width
+        (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
+      NativePrefixPayment U (recipe held) paid (criticalF u) grade t τ (entry/4) A base width p e ∧
+      ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
+        OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+          (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) ∧
+        OriginalInstalledHeight (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) ∧
+        OriginalInstalledFirstTable (atlas:=atlas) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+            (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+            (blocks.block 1).grade (blocks.block 0).ε entry
+
+/-- Election of the original installed correction state. The graph
+response uses the actual smooth integer-coupled scalar family and its
+fixed protected copies. The local bounds in the conclusion are
+evaluated on the resulting last map. -/
+theorem elect_original_installed_first_table
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts D z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : SignedSolvedAt D raw z m ρ θ d ds δ C code ε)
+    (prices : GraphDebitPrices D raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (metricCap : ℝ) (geom : WeightMetricAllowance g atlas metricCap) (first : analytic 0≤metricCap) :
+    ∃ U : PrefixChartCollars atlas bCount,∃ minimum≥(1:ℝ),∀ held≥minimum,
+      ∃ τ∈Ioc (0:ℝ) 1,∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧
+      ∃ maxA>(0:ℝ),∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+        ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+          OriginalCorrectionFirstTableHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
+            (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic) (hα:=hα)
+            (guard:=guard) (hg:=hg) U held τ t A fee η u pl := by
+  classical
+  let G := max 2 (max grade (blocks.block 1).grade)
+  have firstOrder : grade≤G := (le_max_left _ _).trans (le_max_right _ _)
+  have nextOrder : (blocks.block 1).grade≤G := (le_max_right _ _).trans (le_max_right _ _)
+  have two : 2≤G := le_max_left _ _
+  obtain ⟨U⟩ := exists_prefix_chart_collars atlas bCount
+  obtain ⟨charge,hcharge,invoices⟩ := elected_buffered_window_book (seed:=seed) (spray:=spray) (q:=materialRawDecode q)
+    (weight:=weight) (weak:=weak) (fields:=fields) h₇ U G refSmooth refImm rawSmooth hsf hds hd outer
+    (fun j => ⟨regular j,ranged j⟩) layer core copies firsts (contMDiff_pi_module_iff.mp solved.2.1)
+  obtain ⟨lead,hlead,reserved⟩ := elected_terminal_atlas_receipt (atlas:=atlas) (seed:=seed) (spray:=spray)
+    (q:=materialRawDecode q) (weight:=weight) (weak:=weak) (fields:=fields) rawSmooth hn hz grade U.patch
+    U.patch_open U.observes U.patch_target (fun _ _ => charge) (fun _ _ => hcharge.le)
+  obtain ⟨highLead,_,highReserved⟩ := elected_terminal_atlas_receipt (atlas:=atlas) (seed:=seed) (spray:=spray)
+    (q:=materialRawDecode q) (weight:=weight) (weak:=weak) (fields:=fields) rawSmooth hn hz G U.patch
+    U.patch_open U.observes U.patch_target (fun _ _ => charge) (fun _ _ => hcharge.le)
+  obtain ⟨minimum,one,limit⟩ := terminal_receipt_error_allowance lead entry entrySpec.1
+  refine ⟨U,minimum,one,?_⟩
+  intro held big
+  have ge := one.trans big
+  have posHeld := zero_lt_one.trans_le ge
+  obtain ⟨upper,_,lower,low,stages,hst,columnPrice,hcol,Kpre,Kpos,early⟩ := original_preterminal_early_height
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) U G refSmooth refImm regular ranged posHeld solved prices hn hz
+  obtain ⟨fund,hfund,hist,windows⟩ := invoices held ge upper lower stages columnPrice low hst.le hcol.le
+  obtain ⟨Kterm,Knn,move⟩ := elected_atlas_displacement_price (D:=D) (atlas:=atlas) (seed:=seed)
+    (spray:=spray) (q:=materialRawDecode q) (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+    rawSmooth U.patch U.patch_open U.observes U.patch_target (fun _ _ => charge) hist
+  obtain ⟨Bjet,hnnJet,positionJets⟩ := elected_atlas_position_jets (D:=D) (atlas:=atlas) (seed:=seed)
+    (spray:=spray) (q:=materialRawDecode q) (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+    rawSmooth G U.patch U.patch_open U.observes U.patch_target (fun _ _ => charge) (fun _ _ => hcharge.le) hist
+  obtain ⟨Ajet,AjetPos,jetQuarter⟩ := terminal_amplitude_reference_quarter Bjet hnnJet
+  let cb' := if 0<cb then cb else (1:ℝ)
+  let db' := if 0<db then db else (1:ℝ)
+  have cp : 0<cb' := by dsimp only [cb']; split_ifs with h <;> first | exact h | exact zero_lt_one
+  have dp : 0<db' := by dsimp only [db']; split_ifs with h <;> first | exact h | exact zero_lt_one
+  obtain ⟨αEmb,posEmb,oneEmb,buyEmb⟩ :=
+    native_installation_amplitude (bCount+2) lower (Kpre+Kterm) cb' db' low (add_nonneg Kpos.le Knn) cp dp
+  obtain ⟨tail,htail,rec⟩ := reserved held ge hist
+  obtain ⟨highTail,_,highReceipts⟩ := highReserved held ge hist
+  obtain ⟨budget,hbudget,allow⟩ := limit held big tail htail
+  have target : 0<entry/4 := div_pos entrySpec.1 (by norm_num)
+  obtain ⟨τ,ht,smallτ,pulseQuarter,err⟩ := terminal_ratio_and_reference_quarter bCount
+    (entry/4) budget fund columnPrice target hbudget hfund hcol.le
+  obtain ⟨t,ratios,err₀,_,amax,hmax,fee,hfee,response⟩ := early (entry/4) target τ ht entry entrySpec.1
+  refine ⟨τ,ht,t,ratios,min (min amax αEmb) Ajet,lt_min (lt_min hmax posEmb) AjetPos,fee,hfee,?_⟩
+  intro A hA
+  have anc : A<min amax αEmb := hA.2.trans_le (min_le_left _ _)
+  have jetA : A∈Ioo (0:ℝ) Ajet := ⟨hA.1,hA.2.trans_le (min_le_right _ _)⟩
+  have okA : A∈Ioo (0:ℝ) amax := ⟨hA.1,anc.trans_le (min_le_left _ _)⟩
+  have smallA : A∈Ioc (0:ℝ) 1 := ⟨hA.1,(anc.le.trans (min_le_right _ _)).trans oneEmb⟩
+  obtain ⟨posLast,unitLast,η,hη,u,pl,responseAt⟩ := response A okA
+  refine ⟨η,hη,u,pl,?_⟩
+  obtain ⟨cut,hcut,windowAt⟩ := windows u height s pl.smooth hh pl.immersive pl.door pl.graph_smooth
+  have paidEmb := buyEmb A hA.1 (anc.trans_le (min_le_right _ _))
+  rw [show cb'=cb from if_pos pl.height_margin.1,show db'=db from if_pos pl.height_margin.2.1] at paidEmb
+  intro bound positive
+  obtain ⟨base,hbase,small,table,width,p,e,pay,fixed,prefixMove,floor,doors⟩ := responseAt.2.2 (min bound cut) (lt_min positive hcut)
+  have metricPayment := pay.lower_order firstOrder
+  have metricTable := original_table_lower_order table firstOrder
+  refine ⟨base,hbase.trans (min_le_left _ _),small,metricTable,width,p,e,metricPayment,doors,?_⟩
+  let data' := recipe held
+  let L := A/(base:ℝ)
+  let bank := criticalHistoryColumns D h₇ (col held u pl)
+  let F' := criticalF u
+  have idents := paid_chart_rate_identities U data' bank F' G t τ (entry/4) A base width p e pay
+  have ordinaryRates := idents.1
+  have hp := idents.2.1
+  have he := idents.2.2.1
+  have hτ := idents.2.2.2
+  obtain ⟨old,chartData⟩ := fixed.2
+  let cap := min old (τ^2*(entry/4)/((bCount:ℝ)+2))
+  have readOld (i : ι) : PrefixChartReadings data' bank F' (atlas.chart i) (U.patch i) G width p
+      (fun i => A*prefixRatio t i.castSucc) (A*(pulseR t)) L upper lower columnPrice cap := by
+    rw [show cap=old from min_eq_left (chartData i).1]
+    exact (chartData i).2
+  have readNew (i : ι) : PrefixChartReadings data' bank F' (atlas.chart i) (U.patch i) G width p
+      (fun i => L*(width i:ℝ)) (L*(p:ℝ)) L upper lower columnPrice cap := by
+    rw [←ordinaryRates,←hp]; exact readOld i
+  have installed := windowAt base (hbase.trans (min_le_right _ _)) width p e t τ (entry/4) A err₀ pay fixed
+  have all := paid_prefix_registered_entrance (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray)
+    (q:=q) (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+    (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) (U:=U)
+    t τ cap budget charge lead tail base small hist metricPayment rfl rfl rfl metricTable refSmooth refImm regular ranged hsf hds hd
+    posHeld hn hz solved metricCap geom first posLast unitLast rec allow (err t ratios A smallA cap (min_le_right _ _))
+  have byChart (i : ι) (y : Model) := elected_chart_change_rates (D:=D) (seed:=seed) (spray:=spray) (q:=materialRawDecode q)
+    (held:=held) (core:=core) (copies:=copies) (h₇:=h₇) (chart:=atlas.chart i) (K:=tsupport (atlas.cutoff i))
+    (U:=U.patch i) (J:=G) (fund:=fund) (e:=e) (cap:=cap) (hu:=pl.smooth) (hv:=hh)
+    (fun i => A*prefixRatio t i.castSucc) (A*(pulseR t)) (A*(termR τ t)) τ doors
+    L (ord t) (pulseR t) (termR τ t) charge (hist i) y ordinaryRates hp he hτ
+    (fun ds => installed ds cap readNew (hτ ▸ smallτ) (he ▸ unitLast) (div_pos hA.1 base.property)
+      (ord t) (pulseR t) (termR τ t) i y)
+  constructor
+  · intro centers
+    choose start valid using fun i => byChart i (centers i)
+    exact all centers start (fun _ _ => fund) (fun _ _ => p) (fun i => original_window_lower_order (valid i).1 firstOrder) (fun i => (valid i).2)
+  · have slope : A*(termR τ t)≤A := mul_le_of_le_one_right hA.1.le
+      ((mul_le_of_le_one_right ht.1.le
+         (Finset.prod_le_one₀ (fun i _ => (ratios i).1.le) (fun i _ => (ratios i).2))).trans ht.2)
+    have geomFinal := funded_last_map_height (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+        (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors) (rawSmooth:=rawSmooth)
+        (core:=core) (copies:=copies) (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
+        t base Kpre Kterm lower highLead highTail hist Kpos.le Knn low hA.1 small pay.terminal_below_base
+        posLast.le unitLast slope rfl rfl paidEmb.1 paidEmb.2 refSmooth refImm regular ranged hsf hds hd
+        posHeld solved responseAt.2.1 floor prefixMove move highReceipts byChart
+    have allPositive := funded_all_positive_reference_rows (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+        (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors) (rawSmooth:=rawSmooth)
+        (core:=core) (copies:=copies) (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
+        L upper lower columnPrice Bjet highLead highTail hcol.le (hτ ▸ ht.2) (hτ ▸ pulseQuarter)
+        (jetQuarter A jetA _ slope) hist positionJets highReceipts readOld refSmooth refImm regular ranged posHeld solved byChart
+    refine ⟨geomFinal,?_⟩
+    exact positive_rows_to_first_table (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+      (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors) (rawSmooth:=rawSmooth)
+      (core:=core) (copies:=copies) (atlas:=atlas) (blocks.block 1).grade G (blocks.block 0).ε entry
+      entrySpec.1.le entrySpec.2.1.le (blocks.block 0).ε_pos.le two nextOrder geomFinal.1 allPositive
+
 /-- Election of the original installed correction state. The graph
 response uses the actual smooth integer-coupled scalar family and its
 fixed protected copies. The local bounds in the conclusion are
@@ -321,107 +485,21 @@ theorem elect_original_installed_correction_with_reference
           OriginalCorrectionReferenceHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
             (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic) (hα:=hα)
             (guard:=guard) (hg:=hg) U held τ t A fee η u pl := by
-  classical
-  obtain ⟨U⟩ := exists_prefix_chart_collars atlas bCount
-  obtain ⟨charge,hcharge,invoices⟩ := elected_buffered_window_book (seed:=seed) (spray:=spray) (q:=materialRawDecode q)
-    (weight:=weight) (weak:=weak) (fields:=fields) h₇ U grade refSmooth refImm rawSmooth hsf hds hd outer
-    (fun j => ⟨regular j,ranged j⟩) layer core copies firsts (contMDiff_pi_module_iff.mp solved.2.1)
-  obtain ⟨lead,hlead,reserved⟩ := elected_terminal_atlas_receipt (atlas:=atlas) (seed:=seed) (spray:=spray)
-    (q:=materialRawDecode q) (weight:=weight) (weak:=weak) (fields:=fields) rawSmooth hn hz grade U.patch
-    U.patch_open U.observes U.patch_target (fun _ _ => charge) (fun _ _ => hcharge.le)
-  obtain ⟨minimum,one,limit⟩ := terminal_receipt_error_allowance lead entry entrySpec.1
-  refine ⟨U,minimum,one,?_⟩
+  obtain ⟨U,minimum,ge,buy⟩ := elect_original_installed_first_table
+    (hh:=hh) (seed:=seed) (q:=q) (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (blocks:=blocks) (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg)
+    refSmooth refImm regular ranged hsf hds hd outer layer firsts hn hz solved prices metricCap geom first
+  refine ⟨U,minimum,ge,?_⟩
   intro held big
-  have ge := one.trans big
-  have posHeld := zero_lt_one.trans_le ge
-  obtain ⟨upper,_,lower,low,stages,hst,columnPrice,hcol,Kpre,Kpos,early⟩ := original_preterminal_early_height
-    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) U grade refSmooth refImm regular ranged posHeld solved prices hn hz
-  obtain ⟨fund,hfund,hist,windows⟩ := invoices held ge upper lower stages columnPrice low hst.le hcol.le
-  obtain ⟨Kterm,Knn,move⟩ := elected_atlas_displacement_price (D:=D) (atlas:=atlas) (seed:=seed)
-    (spray:=spray) (q:=materialRawDecode q) (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
-    rawSmooth U.patch U.patch_open U.observes U.patch_target (fun _ _ => charge) hist
-  obtain ⟨Bjet,hnnJet,positionJets⟩ := elected_atlas_position_jets (D:=D) (atlas:=atlas) (seed:=seed)
-    (spray:=spray) (q:=materialRawDecode q) (σ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
-    rawSmooth grade U.patch U.patch_open U.observes U.patch_target (fun _ _ => charge) (fun _ _ => hcharge.le) hist
-  obtain ⟨Ajet,AjetPos,jetQuarter⟩ := terminal_amplitude_reference_quarter Bjet hnnJet
-  let cb' := if 0<cb then cb else (1:ℝ)
-  let db' := if 0<db then db else (1:ℝ)
-  have cp : 0<cb' := by dsimp only [cb']; split_ifs with h <;> first | exact h | exact zero_lt_one
-  have dp : 0<db' := by dsimp only [db']; split_ifs with h <;> first | exact h | exact zero_lt_one
-  obtain ⟨αEmb,posEmb,oneEmb,buyEmb⟩ :=
-    native_installation_amplitude (bCount+2) lower (Kpre+Kterm) cb' db' low (add_nonneg Kpos.le Knn) cp dp
-  obtain ⟨tail,htail,rec⟩ := reserved held ge hist
-  obtain ⟨budget,hbudget,allow⟩ := limit held big tail htail
-  have target : 0<entry/4 := div_pos entrySpec.1 (by norm_num)
-  obtain ⟨τ,ht,smallτ,pulseQuarter,err⟩ := terminal_ratio_and_reference_quarter bCount
-    (entry/4) budget fund columnPrice target hbudget hfund hcol.le
-  obtain ⟨t,ratios,err₀,_,amax,hmax,fee,hfee,response⟩ := early (entry/4) target τ ht entry entrySpec.1
-  refine ⟨τ,ht,t,ratios,min (min amax αEmb) Ajet,lt_min (lt_min hmax posEmb) AjetPos,fee,hfee,?_⟩
+  obtain ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,run⟩ := buy held big
+  refine ⟨τ,hτ,t,ht,amax,hmax,fee,hfee,?_⟩
   intro A hA
-  have anc : A<min amax αEmb := hA.2.trans_le (min_le_left _ _)
-  have jetA : A∈Ioo (0:ℝ) Ajet := ⟨hA.1,hA.2.trans_le (min_le_right _ _)⟩
-  have okA : A∈Ioo (0:ℝ) amax := ⟨hA.1,anc.trans_le (min_le_left _ _)⟩
-  have smallA : A∈Ioc (0:ℝ) 1 := ⟨hA.1,(anc.le.trans (min_le_right _ _)).trans oneEmb⟩
-  obtain ⟨posLast,unitLast,η,hη,u,pl,responseAt⟩ := response A okA
+  obtain ⟨η,hη,u,pl,chosen⟩ := run A hA
   refine ⟨η,hη,u,pl,?_⟩
-  obtain ⟨cut,hcut,windowAt⟩ := windows u height s pl.smooth hh pl.immersive pl.door pl.graph_smooth
-  have paidEmb := buyEmb A hA.1 (anc.trans_le (min_le_right _ _))
-  rw [show cb'=cb from if_pos pl.height_margin.1,show db'=db from if_pos pl.height_margin.2.1] at paidEmb
-  intro bound positive
-  obtain ⟨base,hbase,small,table,width,p,e,pay,fixed,prefixMove,floor,doors⟩ := responseAt.2.2 (min bound cut) (lt_min positive hcut)
-  refine ⟨base,hbase.trans (min_le_left _ _),small,table,width,p,e,pay,doors,?_⟩
-  let data' := recipe held
-  let L := A/(base:ℝ)
-  let bank := criticalHistoryColumns D h₇ (col held u pl)
-  let F' := criticalF u
-  have idents := paid_chart_rate_identities U data' bank F' grade t τ (entry/4) A base width p e pay
-  have ordinaryRates := idents.1
-  have hp := idents.2.1
-  have he := idents.2.2.1
-  have hτ := idents.2.2.2
-  obtain ⟨old,chartData⟩ := fixed.2
-  let cap := min old (τ^2*(entry/4)/((bCount:ℝ)+2))
-  have readOld (i : ι) : PrefixChartReadings data' bank F' (atlas.chart i) (U.patch i) grade width p
-      (fun i => A*prefixRatio t i.castSucc) (A*(pulseR t)) L upper lower columnPrice cap := by
-    rw [show cap=old from min_eq_left (chartData i).1]
-    exact (chartData i).2
-  have readNew (i : ι) : PrefixChartReadings data' bank F' (atlas.chart i) (U.patch i) grade width p
-      (fun i => L*(width i:ℝ)) (L*(p:ℝ)) L upper lower columnPrice cap := by
-    rw [←ordinaryRates,←hp]; exact readOld i
-  have installed := windowAt base (hbase.trans (min_le_right _ _)) width p e t τ (entry/4) A err₀ pay fixed
-  have all := paid_prefix_registered_entrance (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray)
-    (q:=q) (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
-    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
-    (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) (U:=U)
-    t τ cap budget charge lead tail base small hist pay rfl rfl rfl table refSmooth refImm regular ranged hsf hds hd
-    posHeld hn hz solved metricCap geom first posLast unitLast rec allow (err t ratios A smallA cap (min_le_right _ _))
-  have byChart (i : ι) (y : Model) := elected_chart_change_rates (D:=D) (seed:=seed) (spray:=spray) (q:=materialRawDecode q)
-    (held:=held) (core:=core) (copies:=copies) (h₇:=h₇) (chart:=atlas.chart i) (K:=tsupport (atlas.cutoff i))
-    (U:=U.patch i) (J:=grade) (fund:=fund) (e:=e) (cap:=cap) (hu:=pl.smooth) (hv:=hh)
-    (fun i => A*prefixRatio t i.castSucc) (A*(pulseR t)) (A*(termR τ t)) τ doors
-    L (ord t) (pulseR t) (termR τ t) charge (hist i) y ordinaryRates hp he hτ
-    (fun ds => installed ds cap readNew (hτ ▸ smallτ) (he ▸ unitLast) (div_pos hA.1 base.property)
-      (ord t) (pulseR t) (termR τ t) i y)
-  constructor
-  · intro centers
-    choose start valid using fun i => byChart i (centers i)
-    exact all centers start (fun _ _ => fund) (fun _ _ => p) (fun i => (valid i).1) (fun i => (valid i).2)
-  · have slope : A*(termR τ t)≤A := mul_le_of_le_one_right hA.1.le
-      ((mul_le_of_le_one_right ht.1.le
-         (Finset.prod_le_one₀ (fun i _ => (ratios i).1.le) (fun i _ => (ratios i).2))).trans ht.2)
-    refine ⟨?_,?_⟩
-    · exact funded_last_map_height (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-        (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors) (rawSmooth:=rawSmooth)
-        (core:=core) (copies:=copies) (U:=U) (J:=grade) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
-        t base Kpre Kterm lower lead tail hist Kpos.le Knn low hA.1 small pay.terminal_below_base
-        posLast.le unitLast slope rfl rfl paidEmb.1 paidEmb.2 refSmooth refImm regular ranged hsf hds hd
-        posHeld solved responseAt.2.1 floor prefixMove move rec byChart
-    · intro order
-      exact funded_last_native_reference (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-        (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors) (rawSmooth:=rawSmooth)
-        (core:=core) (copies:=copies) (U:=U) (J:=grade) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
-        order L upper lower columnPrice Bjet lead tail hcol.le (hτ ▸ ht.2) (hτ ▸ pulseQuarter)
-        (jetQuarter A jetA _ slope) hist positionJets rec readOld refSmooth refImm regular ranged posHeld solved byChart
+  intro bound pos
+  obtain ⟨base,hbase,unit,rawTable,width,p,e,paid,doors,entrance,heightClaim,refTable⟩ := chosen bound pos
+  exact ⟨base,hbase,unit,rawTable,width,p,e,paid,doors,entrance,heightClaim,fun _ centers => (refTable centers).1⟩
+
 
 /-- Election of the original installed correction state. The graph
 response uses the actual smooth integer-coupled scalar family and its

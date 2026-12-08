@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeGaussianCrossingRows
+import CriticalEmbedding.Coefficients.NativePhysicalGradeBall
 
 /-! The positive ordinary opening retains a closed ratio window and its
 single hitting time. Both signed speeds at this exact hit enter the
@@ -71,8 +72,16 @@ def OriginalOpeningReserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 2) ℝ) 
           (pos y : ℂ)∈spectrum ℂ (twoColumnOperator (Z y)) ∧ (neg y : ℂ)∈spectrum ℂ (twoColumnOperator (Z y))) ∧
       (∃ w : ℂ,HasDerivAt (physicalCompatibilityCurve (U (p,t)) (A (p,t))) w 0 ∧ w≠0 ∧
         ∀ z : ℂ,physicalCompatibilityCurve (U (p,t)) (A (p,t)) z=0 ↔ z=0) ∧
-      ∀ u v : ℕ,price/((u:ℝ)+1)^2 ≤ |((u:ℝ)+1)*pos (p,t)+((v:ℝ)+1)*neg (p,t)| ∧
-        0<|((u:ℝ)+1)*pos (p,t)+((v:ℝ)+1)*neg (p,t)|
+      (∀ u v : ℕ,price/((u:ℝ)+1)^2 ≤ |((u:ℝ)+1)*pos (p,t)+((v:ℝ)+1)*neg (p,t)| ∧
+        0<|((u:ℝ)+1)*pos (p,t)+((v:ℝ)+1)*neg (p,t)|) ∧
+      OriginalFiniteGradeWindow pos neg (p,t) d ∧
+      ∃ τ : ℝ → ℝ,τ p=t ∧ ContDiffAt ℝ ∞ τ p ∧
+        (∀ᶠ p' in 𝓝 p,τ p'∈Ioo L R ∧ ratio (p',τ p')=quadraticSurd d) ∧
+        ∃ O : Set ℝ,IsOpen O ∧ p∈O ∧ ∃ width price' : ℝ,0<width ∧ 0<price' ∧
+          ∀ p'∈O,∀ K : ℕ,0<K → ∀ y∈Metric.closedBall (p',τ p') (width/(K:ℝ)^2),
+            neg y<0 ∧ ∀ u v : ℕ,u+1≤K →
+              price'/((u:ℝ)+1)≤|((u:ℝ)+1)*pos y+((v:ℝ)+1)*neg y| ∧
+              0<|((u:ℝ)+1)*pos y+((v:ℝ)+1)*neg y|
 
 theorem OriginalOpeningReserve.to_spectrum {P V : T → D₂ →ₗ[ℝ] Matrix ι (Fin 2) ℝ}
     {b : Fin 2 → D₂} {whereGood : T → Prop} {δ : ℝ} (reserve : OriginalOpeningReserve P V b whereGood δ) :
@@ -111,10 +120,40 @@ theorem buy_original_opening_reserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
   have pr : dist p (0:ℝ)≤ρ := by
     rw [Real.dist_eq,sub_zero,abs_of_pos hp]
     exact (half_le_self (lt_min hbound hρ).le).trans (min_le_right _ _)
-  obtain ⟨_,left,right,on,ht,hit,unique,inverse,divisors⟩ := all p pr
+  have strict : p∈Metric.ball (0:ℝ) ρ := by
+    rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_of_pos hp]
+    exact (half_lt_self (lt_min hbound hρ)).trans_le (min_le_right _ _)
+  obtain ⟨smTime,left,right,on,ht,hit,unique,inverse,divisors⟩ := all p pr
+
+  let UU := fun y : T => rightChartColumns (physicalRightColumns (P y) b) (root y)
+  let ZZ := fun y : T => sqrtWeightedColumns (phaseImaginaryWeight (H y)) (UU y)
+  let plus := fun y : T => spectralPlus (gramCross (ZZ y)) (gramDet (ZZ y))
+  let minus := fun y : T => spectralMinus (gramCross (ZZ y)) (gramDet (ZZ y))
+  have grade : OriginalFiniteGradeWindow plus minus (p,τ p) q := by
+    apply original_finite_grade_window _ _ _ _ hc
+    · have inside := (continuous_fst.tendsto ((p,τ p):T)).eventually (Metric.isOpen_ball.mem_nhds strict)
+      have time := (continuous_snd.tendsto ((p,τ p):T)).eventually (Ioo_mem_nhds ht.1 ht.2)
+      filter_upwards [inside,time] with y yp ys
+      obtain ⟨_,_,_,paid,_⟩ := all y.1 (Metric.mem_ball.mp yp).le
+      obtain ⟨physical,_,_,lower,_⟩ := paid y.2 ⟨ys.1.le,ys.2.le⟩
+      obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,negative,_⟩ := physical
+      have hn : minus y<0 := negative
+      change c<|minus y| at lower
+      rw [abs_of_neg hn] at lower
+      change minus y< -c
+      linarith only [lower]
+    · obtain ⟨physical,_,_,_,_⟩ := on (τ p) ⟨ht.1.le,ht.2.le⟩
+      exact physical.2.1
+  have moving : ∀ᶠ p' in 𝓝 p,τ p'∈Ioo L R ∧ plus (p',τ p')/|minus (p',τ p')|=quadraticSurd q := by
+    filter_upwards [Metric.isOpen_ball.mem_nhds strict] with p' hclose
+    obtain ⟨_,_,_,_,time,atTarget,_⟩ := all p' (Metric.mem_ball.mp hclose).le
+    exact ⟨time,atTarget⟩
+  have bands := grade.moving_centers (fun p' => (p',τ p')) p rfl
+    (continuousAt_id.prodMk smTime.continuousAt) (moving.mono fun _ h => h.2)
+
   refine ⟨p,L,τ p,R,μ/2,η,c,cap,c*ε',q,root,H,hp,pb.trans_le (min_le_right _ _),
     hl.trans hlL,ht.1,ht.2,(hRr.trans hr).trans_le (min_le_right _ _),half_pos hμ,hη,hc,hcap,
-    mul_pos hc hε',left,right,hit,?_,unique,inverse,?_,?_,divisors⟩
+    mul_pos hc hε',left,right,hit,?_,unique,inverse,?_,?_,divisors,grade,τ,rfl,smTime,moving,bands⟩
   · rw [hit]
     exact quadraticSurd_irrational q
   · intro s hs
@@ -130,6 +169,7 @@ theorem buy_original_opening_reserve (P V : T → D₂ →ₗ[ℝ] Matrix ι (Fi
   · obtain ⟨ph,_,_,_,_⟩ := on (τ p) ⟨ht.1.le,ht.2.le⟩
     obtain ⟨_,_,_,_,_,_,compat,_,_,_,_,_,gram,eq,_⟩ := ph
     exact simple_at_irrational_ratio _ _ _ compat gram eq (hit.symm ▸ quadraticSurd_irrational q)
+
 
 
 /-- The two left coordinates are the injected pair of combinations of
