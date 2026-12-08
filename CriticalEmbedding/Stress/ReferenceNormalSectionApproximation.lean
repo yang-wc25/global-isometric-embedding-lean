@@ -8979,9 +8979,7 @@ namespace CriticalEmbedding.Stress
 open Manifold GlobalEmbedding.Paper Filter
 open scoped Topology
 
-/-- Glue a prescribed residual coordinate field to the original section. The
-replacement removes precisely the old zeros in the closed set. -/
-theorem exists_continuous_stabilized_residual_section_of_coordinate_replacement
+private theorem continuous_stabilized_residual_replacement_of_linear_coordinates
     {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (PreEu n) M]
     (i : M → PreEu (2*n)) (N S : M → PreStab (2*n))
     {U K : Set M} (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
@@ -8993,7 +8991,7 @@ theorem exists_continuous_stabilized_residual_section_of_coordinate_replacement
     let W := fun m ↦ (normalSpace (I := I) i m).comap
       (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N m)ᗮ
     Continuous S → (∀ m, S m ∈ W m) → ContinuousOn J U →
-    (∀ m ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W m, (∀ h, J m h = (e h : G)) ∧
+    (∀ m ∈ U, ∃ e : X ≃ₗ[ℝ] W m, (∀ h, J m h = (e h : G)) ∧
       ∀ w : W m, Q m (w : G) = e.symm w) →
     ContinuousOn q U → Set.EqOn q (fun m ↦ Q m (S m)) (U \ K) →
     (∀ m ∈ K, q m ≠ 0) → ∃ T : M → G, Continuous T ∧ (∀ m, T m ∈ W m) ∧
@@ -9064,6 +9062,33 @@ theorem exists_continuous_stabilized_residual_section_of_coordinate_replacement
     · rw [hToff m hm]
       exact ⟨fun hs ↦ ⟨hs,hm⟩,fun hs ↦ hs.1⟩
 
+/-- Glue a prescribed residual coordinate field to the original section. The
+replacement removes precisely the old zeros in the closed set. -/
+theorem exists_continuous_stabilized_residual_section_of_coordinate_replacement
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (PreEu n) M]
+    (i : M → PreEu (2*n)) (N S : M → PreStab (2*n))
+    {U K : Set M} (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
+    (J : M → PreEu n →L[ℝ] PreStab (2*n)) (Q : M → PreStab (2*n) →L[ℝ] PreEu n)
+    (q : M → PreEu n) :
+    let X := PreEu n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let W := fun m ↦ (normalSpace (I := I) i m).comap
+      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N m)ᗮ
+    Continuous S → (∀ m, S m ∈ W m) → ContinuousOn J U →
+    (∀ m ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W m, (∀ h, J m h = (e h : G)) ∧
+      ∀ w : W m, Q m (w : G) = e.symm w) →
+    ContinuousOn q U → Set.EqOn q (fun m ↦ Q m (S m)) (U \ K) →
+    (∀ m ∈ K, q m ≠ 0) → ∃ T : M → G, Continuous T ∧ (∀ m, T m ∈ W m) ∧
+      (∀ m ∈ U, T m = J m (q m) ∧ Q m (T m) = q m) ∧ Set.EqOn T S Kᶜ ∧
+      (∀ m ∉ K, T =ᶠ[𝓝 m] S) ∧ ∀ m, T m = 0 ↔ S m = 0 ∧ m ∉ K := by
+  intro X G I W hS hSW hJ hIso hq hmatch hnz
+  refine continuous_stabilized_residual_replacement_of_linear_coordinates i N S
+    hU hK hKU J Q q hS hSW hJ ?_ hq hmatch hnz
+  intro m hm
+  obtain ⟨e,heJ,heQ⟩ := hIso m hm
+  exact ⟨e.toLinearEquiv,heJ,heQ⟩
+
 end CriticalEmbedding.Stress
 end
 
@@ -9072,6 +9097,61 @@ namespace CriticalEmbedding.Stress
 
 open Manifold GlobalEmbedding.Paper Set Filter
 open scoped ContDiff Topology
+
+/-- Smooth a residual coordinate replacement in a linear trivialization while
+preserving the original section near the remaining zeros and outside the patch. -/
+theorem exists_smooth_stabilized_residual_section_of_linear_coordinate_replacement
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (PreEu n) M]
+    [IsManifold 𝓘(ℝ,PreEu n) ∞ M] [SigmaCompactSpace M] [T2Space M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ m, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i m))
+    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hunit : ∀ m, ‖N m‖ = 1)
+    (horiz : ∀ m, (N m).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i m)
+    (S : M → PreStab (2*n)) (hS : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ S)
+    {U K : Set M} (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
+    (J : M → PreEu n →L[ℝ] PreStab (2*n)) (Q : M → PreStab (2*n) →L[ℝ] PreEu n)
+    (q : M → PreEu n) :
+    let X := PreEu n
+    let G := PreStab (2*n)
+    let W := fun m ↦ (normalSpace (I := 𝓘(ℝ,X)) i m).comap
+      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N m)ᗮ
+    (∀ m, S m ∈ W m) → ContinuousOn J U →
+    (∀ m ∈ U, ∃ e : X ≃ₗ[ℝ] W m, (∀ h, J m h = (e h : G)) ∧
+      ∀ w : W m, Q m (w : G) = e.symm w) →
+    ContinuousOn q U → Set.EqOn q (fun m ↦ Q m (S m)) (U \ K) →
+    (∀ m ∈ K, q m ≠ 0) → ∃ g : M → G,
+      ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,G) ∞ g ∧ (∀ m, g m ∈ W m) ∧
+      (∀ m, g m = 0 ↔ S m = 0 ∧ m ∉ K) ∧
+      (∀ m ∉ U, g =ᶠ[𝓝 m] S) ∧ ∀ m, g m = 0 → g =ᶠ[𝓝 m] S := by
+  classical
+  intro X G W hSW hJ hIso hq hmatch hnz
+  obtain ⟨T,hT,hTW,_,hOff,_,hzero⟩ :=
+    continuous_stabilized_residual_replacement_of_linear_coordinates i N S
+      hU hK hKU J Q q hS.continuous hSW hJ hIso hq hmatch hnz
+  letI : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace X M
+  let A : Set M := Uᶜ ∪ {m | T m = 0}
+  have hAc : IsClosed A := hU.isClosed_compl.union (isClosed_eq hT continuous_const)
+  have hAK : A ⊆ Kᶜ := by
+    intro m hm
+    rcases hm with hm | hm
+    · exact fun hk ↦ hm (hKU hk)
+    · exact ((hzero m).mp hm).2
+  obtain ⟨P,hPA,hPc,hPK⟩ := exists_mem_nhdsSet_isClosed_subset
+    (hK.isOpen_compl.mem_nhdsSet.mpr hAK) hAc
+  have hAI : A ⊆ interior P := subset_interior_iff_mem_nhdsSet.mpr hPA
+  have hprotect : {m | T m = 0} ⊆ interior P := fun _ hm ↦ hAI (Or.inr hm)
+  have hTS : ContMDiffOn 𝓘(ℝ,X) 𝓘(ℝ,G) ∞ T Kᶜ :=
+    hS.contMDiffOn.congr (fun _ hm ↦ hOff hm)
+  obtain ⟨g,hg,hEq,hgW,hgz,_,_⟩ :=
+    exists_smooth_stabilized_residual_section_preserving_zero_germs i hi hinj N hN hunit horiz
+      T hT hPc (hK.isOpen_compl.mem_nhdsSet.mpr hPK) hprotect hTS hTW
+  have hgerm (m : M) (hm : m ∈ A) : g =ᶠ[𝓝 m] S := by
+    filter_upwards [isOpen_interior.mem_nhds (hAI hm)] with y hy
+    have hp : y ∈ P := interior_subset hy
+    exact (hEq hp).trans (hOff (hPK hp))
+  exact ⟨g,hg,hgW,fun m ↦ (hgz m).trans (hzero m),
+    fun m hm ↦ hgerm m (Or.inl hm),fun m hm ↦ hgerm m (Or.inr ((hgz m).mp hm))⟩
 
 /-- Smooth a prescribed residual coordinate replacement, keeping the original
 section near every remaining zero and every point outside the patch. -/
@@ -9099,34 +9179,12 @@ theorem exists_smooth_stabilized_residual_section_of_coordinate_replacement
       ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,G) ∞ g ∧ (∀ m, g m ∈ W m) ∧
       (∀ m, g m = 0 ↔ S m = 0 ∧ m ∉ K) ∧
       (∀ m ∉ U, g =ᶠ[𝓝 m] S) ∧ ∀ m, g m = 0 → g =ᶠ[𝓝 m] S := by
-  classical
   intro X G W hSW hJ hIso hq hmatch hnz
-  obtain ⟨T,hT,hTW,_,hOff,_,hzero⟩ :=
-    exists_continuous_stabilized_residual_section_of_coordinate_replacement i N S
-      hU hK hKU J Q q hS.continuous hSW hJ hIso hq hmatch hnz
-  letI : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace X M
-  let A : Set M := Uᶜ ∪ {m | T m = 0}
-  have hAc : IsClosed A := hU.isClosed_compl.union (isClosed_eq hT continuous_const)
-  have hAK : A ⊆ Kᶜ := by
-    intro m hm
-    rcases hm with hm | hm
-    · exact fun hk ↦ hm (hKU hk)
-    · exact ((hzero m).mp hm).2
-  obtain ⟨P,hPA,hPc,hPK⟩ := exists_mem_nhdsSet_isClosed_subset
-    (hK.isOpen_compl.mem_nhdsSet.mpr hAK) hAc
-  have hAI : A ⊆ interior P := subset_interior_iff_mem_nhdsSet.mpr hPA
-  have hprotect : {m | T m = 0} ⊆ interior P := fun _ hm ↦ hAI (Or.inr hm)
-  have hTS : ContMDiffOn 𝓘(ℝ,X) 𝓘(ℝ,G) ∞ T Kᶜ :=
-    hS.contMDiffOn.congr (fun _ hm ↦ hOff hm)
-  obtain ⟨g,hg,hEq,hgW,hgz,_,_⟩ :=
-    exists_smooth_stabilized_residual_section_preserving_zero_germs i hi hinj N hN hunit horiz
-      T hT hPc (hK.isOpen_compl.mem_nhdsSet.mpr hPK) hprotect hTS hTW
-  have hgerm (m : M) (hm : m ∈ A) : g =ᶠ[𝓝 m] S := by
-    filter_upwards [isOpen_interior.mem_nhds (hAI hm)] with y hy
-    have hp : y ∈ P := interior_subset hy
-    exact (hEq hp).trans (hOff (hPK hp))
-  exact ⟨g,hg,hgW,fun m ↦ (hgz m).trans (hzero m),
-    fun m hm ↦ hgerm m (Or.inl hm),fun m hm ↦ hgerm m (Or.inr ((hgz m).mp hm))⟩
+  refine exists_smooth_stabilized_residual_section_of_linear_coordinate_replacement i hi hinj N hN hunit horiz S hS
+    hU hK hKU J Q q hSW hJ ?_ hq hmatch hnz
+  intro m hm
+  obtain ⟨e,heJ,heQ⟩ := hIso m hm
+  exact ⟨e.toLinearEquiv,heJ,heQ⟩
 
 end CriticalEmbedding.Stress
 end
