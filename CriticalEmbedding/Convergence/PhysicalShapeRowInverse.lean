@@ -19,6 +19,29 @@ open NewBatch09 Smoothing Correction.Phase1 CriticalEmbedding.Phase1 Correction.
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private abbrev inverseDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2300] inverseDualSeminorm
+
+private abbrev inverseFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev inverseFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] inverseFormNorm inverseFormSeminorm
+
+private abbrev inverseFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] inverseFormSpace
+
+
 variable {n p q : ℕ}
 local notation "X" => E n
 local notation "Y" => E p
@@ -72,8 +95,16 @@ theorem physicalMaterialShapeRow_read (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ 
   rw [integerFeedbackStressRead_product,swap,ContinuousLinearMap.adjoint_comp]
   have read : R a b = ((strength x).adjoint ((frame x).adjoint (nativeSecondFormArray G x a b))) i / μ :=
     normalizedNormalShapeRow_frame_apply μ G frame strength i x a b
-  rw [read]
+  rw [read, ContinuousLinearMap.comp_apply]
   ring
+
+private theorem smooth_shape_stress_read {V Z : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (F : Z → ChartForm V) {O : Set Z} (reg : ContDiffOn ℝ ∞ F O) (t : S) :
+    ContDiffOn ℝ ∞ (fun z ↦ integerFeedbackStressRead j (F z) t) O := by
+  let L := (ContinuousLinearMap.apply ℝ ℝ t).comp (integerFeedbackStressRead j)
+  exact L.contDiff.comp_contDiffOn reg
 
 theorem physicalMaterialShapeRow_smooth (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ : ℝ) (G : X → Y)
     (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q) {O : Set X}
@@ -84,9 +115,7 @@ theorem physicalMaterialShapeRow_smooth (j : S ≃ₗ[ℝ] SymmetricSquare X) (�
   apply (EuclideanSpace.equiv (Fin q) ℝ).symm.toContinuousLinearMap.contDiff.comp_contDiffOn
   apply contDiffOn_pi.mpr
   intro i
-  exact (((integerFeedbackStressRead j).contDiff.comp_contDiffOn (rows i)).clm_apply contDiffOn_const :
-    ContDiffOn ℝ ∞ (fun x ↦ (integerFeedbackStressRead j (normalizedNormalShapeRow μ G
-      (physicalShapeColumns frame strength i) x)) t) O)
+  exact smooth_shape_stress_read j _ (rows i) t
 
 /-- The original row used by a packet agrees with the assembled row on each
 point where its product identity holds. No complement or new frame is chosen. -/
@@ -130,6 +159,13 @@ private theorem physicalShape_synthesis_pair {j : S ≃ₗ[ℝ] SymmetricSquare 
   intro i _
   exact congrArg (fun t : ℝ ↦ z i*t) (coords i).symm
 
+private theorem eq_zero_of_norm_floor {A₀ B₀ : Type*}
+    [NormedAddCommGroup A₀] [NormedAddCommGroup B₀] {z : A₀} {T : B₀} {a : ℝ}
+    (positive : 0 < a) (lower : a * ‖z‖ ≤ ‖T‖) (zero : T = 0) : z = 0 := by
+  rw [zero,norm_zero] at lower
+  by_contra nonzero
+  exact (not_lt_of_ge lower) (mul_pos positive (norm_pos_iff.mpr nonzero))
+
 /-- The synthesis floor makes the whole range of the very same B surjective.
 The orthogonal complement used here lives in the Euclidean coordinate output. -/
 theorem PhysicalShapeRowSource.onto {j : S ≃ₗ[ℝ] SymmetricSquare X} {μ α : ℝ} {G : X → Y}
@@ -145,10 +181,7 @@ theorem PhysicalShapeRowSource.onto {j : S ≃ₗ[ℝ] SymmetricSquare X} {μ α
       ext a b
       rw [physicalShape_synthesis_pair reading]
       exact (L.mem_orthogonal' z).1 hz _ ⟨_,rfl⟩
-    have paid := source.floor x hx z
-    rw [vanish,norm_zero] at paid
-    by_contra hne
-    exact (not_lt_of_ge paid) (mul_pos source.positive (norm_pos_iff.mpr hne))
+    exact eq_zero_of_norm_floor source.positive (source.floor x hx z) vanish
   exact LinearMap.range_eq_top.mp (Submodule.orthogonal_eq_bot_iff.mp zero)
 
 theorem PhysicalShapeRowSource.material_onto {μ α : ℝ} {G : X → Y} {frame : X → Q →L[ℝ] Y}
@@ -230,14 +263,14 @@ theorem PhysicalShapeRowSource.normed_section {j : S ≃ₗ[ℝ] SymmetricSquare
 end NormedCoordinates
 
 section Terminal
-variable {Reg Label Donor Copy M ι : Type*} [Fintype Label] [Fintype Donor] [Fintype Copy] [Fintype ι]
-  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,X) ∞ M] {d : ℕ}
+variable {Reg Label Donor Copy M «ι» : Type*} [Fintype Label] [Fintype Donor] [Fintype Copy] [Fintype «ι»]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {d : ℕ}
 local notation "Amb" => E (criticalDim n)
-local notation "IM" => 𝓘(ℝ,X)
-local notation "IY" => 𝓘(ℝ,Amb)
+local notation "IM" => 𝓘(ℝ,E n)
+local notation "IY" => 𝓘(ℝ,E (criticalDim n))
 local notation "Win" => Window Reg Label Donor Copy n d (criticalDim n)
-local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
-local notation "Model" => X →L[ℝ] X →L[ℝ] Q
+local notation "Form" => E n →L[ℝ] E n →L[ℝ] ℝ
+local notation "Model" => E n →L[ℝ] E n →L[ℝ] E q
 
 /-- The comparison transports the old frame as an operator and leaves its
 prescribed held strength on the input side. -/
@@ -265,7 +298,7 @@ theorem comparisonNormalColumns_eq_frame (e : OpenPartialHomeomorph M X) (center
 /-- The true normalized global comparison can be supplied to the solver on the
 entire solving chart. A compact family of models with spanning product values
 pays its positive floor before the terminal graph and smoothing are chosen. -/
-theorem exists_terminal_material_row_source (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+theorem exists_terminal_material_row_source (A : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (R : ℝ) (models : Set Model) (compact : IsCompact models)
     (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun ab : X×X ↦ T ab.1 ab.2)) = ⊤) :
     ∃ α ρ : ℝ, 0 < α ∧ 0 < ρ ∧ ρ ≤ 1 ∧ ∀ (w : Win) (f : OldFrame n (criticalDim n) q)
@@ -276,7 +309,7 @@ theorem exists_terminal_material_row_source (A : BufferedScalarAtlas ι n M) (g 
       (∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
         (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) →
       (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ O : Set X, IsOpen O →
       O ⊆ w.observations → O ⊆ A.observationSet c w.scale i → ∀ oldChart : X → Amb,
       EqOn w.old (nativePosition oldChart w.center w.scale) O →
       ∀ (Fstar W : M → Amb) (hF : ContMDiff IM IY ∞ Fstar) (hW : ContMDiff IM IY ∞ W),
@@ -286,8 +319,8 @@ theorem exists_terminal_material_row_source (A : BufferedScalarAtlas ι n M) (g 
       ‖A.lowPosition c w.scale W hW‖ ≤ ρ →
       (∀ y ∈ O, let old := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
         ‖iteratedFDeriv ℝ 2 old y‖ ≤ R ∧ ‖iteratedFDeriv ℝ 3 old y‖ ≤ R) →
-      ∀ (m : ℕ) (b : ℝ), 0 < b → 2*b ≤ A.radius → ∀ D : SymmetricTensorSection (I := IM) (M := M),
-      let pair := smoothedCorrectionPair m ((w.scale : ℝ)*b) A.part A.chart A.cutoff W D
+      ∀ (m : ℕ) (b : ℝ), 0 < b → 2*b ≤ A.radius → ∀ «D» : SymmetricTensorSection (I := IM) (M := M),
+      let pair := smoothedCorrectionPair m ((w.scale : ℝ)*b) A.part A.chart A.cutoff W «D»
       let Fbar := installedPosition Fstar pair.1 ((w.scale : ℝ)*w.μ)
       let localG := nativeReferenceMap A c w.scale Fbar i
       let frame := carrierTransportedFrame (nativeReferenceMap A c w.scale Fstar i) localG (terminalCarrierFrame w f)
@@ -300,17 +333,17 @@ theorem exists_terminal_material_row_source (A : BufferedScalarAtlas ι n M) (g 
     (Reg := Reg) (Label := Label) (Donor := Donor) (Copy := Copy) A g R α ha
   refine ⟨α,ρ,ha,hρ,hρ1,?_⟩
   intro w f J order openDom observed scale hμ μ1 K₀ K_C paid residual reader absorbs member i c center
-    O hopen inside buffered oldChart old Fstar W hF hW installed half low jets m b hb radius D pair Fbar localG frame strength
+    O hopen inside buffered oldChart old Fstar W hF hW installed half low jets m b hb radius «D» pair Fbar localG frame strength
   let native := fun (H : M → Amb) ↦ nativePosition (H ∘ ((A.chart i).symm : X → M)) (c i) w.scale
   let columns := comparisonNormalColumns (A.chart i) (c i) w.scale w.μ Fstar Fbar (terminalCarrierColumn w f)
   have oldFloor := make w f J order openDom observed scale hμ μ1 K₀ K_C paid residual reader absorbs
     (fun y hy ↦ model _ (member y hy)) i c center O hopen inside buffered oldChart old Fstar W hF hW installed
-    half low jets m b hb radius D
+    half low jets m b hb radius «D»
   have transported : columns = physicalShapeColumns
       (carrierTransportedFrame (native Fstar) (native Fbar) (terminalCarrierFrame w f)) strength :=
     comparisonNormalColumns_eq_frame (A.chart i) (c i) w.scale hμ.ne' Fstar Fbar (terminalCarrierFrame w f) strength
   have rows := carrier_native_rows_eq_global A c w.scale Fstar Fbar i w.μ (terminalCarrierFrame w f) strength
-  have smooth : ContMDiff IM IY ∞ Fbar := physicalComparison_contMDiff A w.scale w.μ m b Fstar W hF hW D
+  have smooth : ContMDiff IM IY ∞ Fbar := physicalComparison_contMDiff A w.scale w.μ m b Fstar W hF hW «D»
   refine ⟨oldFloor.1,?_,⟨by linarith only [ha],fun x hx ↦ nativeReferenceMap_smooth A c w.scale Fbar
     smooth i x (buffered hx),?_⟩⟩
   · intro x t

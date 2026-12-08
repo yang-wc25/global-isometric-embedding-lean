@@ -51,13 +51,14 @@ theorem feedbackSamplingDenominator_bounds (n : ℕ) {K : ℝ} (hK : 0 ≤ K) :
     128 ≤ feedbackSamplingDenominator n K ∧
       36 * (n : ℝ) + 1 < feedbackSamplingDenominator n K ∧
       K < feedbackSamplingDenominator n K := by
+  have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg _
   have base : 128 * (1 + (n : ℝ)) ≤ feedbackSamplingDenominator n K := by
     exact le_mul_of_one_le_right (by positivity) (by linarith)
   have price : 128 * (1 + K) ≤ feedbackSamplingDenominator n K := by
     unfold feedbackSamplingDenominator
-    nlinarith [Nat.cast_nonneg n, mul_nonneg (Nat.cast_nonneg n) hK]
-  have first : (128 : ℝ) ≤ 128 * (1 + (n : ℝ)) := by nlinarith [Nat.cast_nonneg n]
-  have second : 36 * (n : ℝ) + 1 < 128 * (1 + (n : ℝ)) := by nlinarith [Nat.cast_nonneg n]
+    nlinarith only [hn, mul_nonneg hn hK]
+  have first : (128 : ℝ) ≤ 128 * (1 + (n : ℝ)) := by linarith only [hn]
+  have second : 36 * (n : ℝ) + 1 < 128 * (1 + (n : ℝ)) := by linarith only [hn]
   have third : K < 128 * (1 + K) := by linarith
   exact ⟨first.trans base, second.trans_le base, third.trans_le price⟩
 
@@ -183,7 +184,7 @@ theorem physicalSamplingParameters_spectral_gap (n r : ℕ) (K : ℝ) (hK : 0 �
 /-- A finite menu of sublevel prices enters the early loss budget. The
 same beta/eta then works for every menu member, including an empty menu. -/
 def spectralCalibration (n dv : ℕ) (c : Pos) : ℝ≥0 :=
-  ⟨(36 * (n : ℝ) + 2 * (dv : ℝ)) / (c : ℝ), by positivity⟩
+  ⟨(36 * (n : ℝ) + 2 * (dv : ℝ)) / (c : ℝ), div_nonneg (by positivity) c.property.le⟩
 
 theorem spectralCalibration_spec (n dv : ℕ) (c : Pos) :
     (spectralCalibration n dv c : ℝ) = (36 * (n : ℝ) + 2 * (dv : ℝ)) / (c : ℝ) := rfl
@@ -194,7 +195,8 @@ def finiteSpectralCalibration {I : Type*} [Fintype I] (n : ℕ) (dv : I → ℕ)
 theorem spectralCalibration_le_finite {I : Type*} [Fintype I]
     (n : ℕ) (dv : I → ℕ) (c : I → Pos) (i : I) :
     spectralCalibration n (dv i) (c i) ≤ finiteSpectralCalibration n dv c :=
-  Finset.single_le_sum (fun _ _ ↦ zero_le _) (Finset.mem_univ i)
+  Finset.single_le_sum (f := fun j ↦ spectralCalibration n (dv j) (c j))
+    (fun _ _ ↦ bot_le) (Finset.mem_univ i)
 
 theorem physicalSamplingParameters_finite_spectral_gap {I : Type*} [Fintype I]
     (n r : ℕ) (K : ℝ) (hK : 0 ≤ K) (dv : I → ℕ) (c : I → Pos)
@@ -223,7 +225,8 @@ theorem exists_sampling_power_cap {n r : ℕ} (P : PhysicalFeedbackParameters n 
   let e := min (P.η - P.β) (c * P.η - 2 * (dv : ℝ) * P.β)
   let d := 12 * (n : ℝ) * (P.β + P.β + P.β)
   let K := ((ordinary : ℝ) + (angular : ℝ)) * (1 + (dependence : ℝ))
-  have hd : 0 ≤ d := by dsimp only [d]; positivity
+  have hd : 0 ≤ d := mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg n))
+    (add_nonneg (add_nonneg P.beta_pos.le P.beta_pos.le) P.beta_pos.le)
   have slack : 0 < e - d := sub_pos.mpr gap
   have nonneg : 0 ≤ K := by dsimp only [K]; positivity
   obtain ⟨positive, small, pay⟩ := fixedSourceThreshold_spec nonneg slack (by norm_num : (0 : ℝ) < 1 / 4)
@@ -245,7 +248,7 @@ theorem exists_sampling_power_cap {n r : ℕ} (P : PhysicalFeedbackParameters n 
       (mul_le_mul_of_nonneg_left second angular.property)
   have debt : 1 + (dependence : ℝ) * h ^ (-d) ≤ (1 + (dependence : ℝ)) * h ^ (-d) := by
     rw [add_mul, one_mul]
-    exact add_le_add_right many _
+    exact add_le_add many le_rfl
   have paid := pay h 1 hh entry zero_lt_one le_rfl 1 le_rfl K nonneg le_rfl
   simp only [one_mul, pow_one] at paid
   calc

@@ -14,6 +14,8 @@ plane the analytic opening also supplies an individual real exact-r point.
 
 noncomputable section
 
+set_option backward.isDefEq.respectTransparency false
+
 open Module Set Filter Topology GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.Phase1
 open SignedPencilScratch (pencilTestDim)
@@ -249,20 +251,16 @@ section MaterialElection
 open Manifold CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Incidence
 open scoped ContDiff AtlasParameterInstances
 
-/-- The pointwise auxiliary norm is obtained from the existing tangent
-topology. It is used only to normalize a nonzero direction; it does not
-replace the stress, the contraction, or the material quadratic form. -/
+/-- The pointwise auxiliary norm is the model norm on the tangent fiber.
+Its topology is definitionally the existing tangent topology. It is used
+only to normalize a direction, with no assertion about variation in the
+base point and no change to the material stress or contraction. -/
 private abbrev materialTangentNorm {F H M : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
     (I : ModelWithCorners ℝ F H) [TopologicalSpace M] [ChartedSpace H M] (x : M) :
     NormedAddCommGroup (TangentSpace I x) := by
-  letI : SeminormedAddCommGroup (TangentSpace I x) :=
-    IsNormableSpace.toSeminormedAddCommGroup ℝ (TangentSpace I x)
-  refine NormedAddCommGroup.ofSeparation ?_
-  intro v hv
-  by_contra hne
-  obtain ⟨i,hi⟩ := (IsNormableSpace.withSeminorms_seminorm ℝ (TangentSpace I x)).separating_of_T1 v hne
-  exact hi hv
+  change NormedAddCommGroup F
+  infer_instance
 
 private abbrev materialTangentNormedSpace {F H M : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
@@ -270,7 +268,8 @@ private abbrev materialTangentNormedSpace {F H M : Type*}
     letI : NormedAddCommGroup (TangentSpace I x) := materialTangentNorm I x
     NormedSpace ℝ (TangentSpace I x) := by
   letI : NormedAddCommGroup (TangentSpace I x) := materialTangentNorm I x
-  exact IsNormableSpace.toNormedSpace ℝ (TangentSpace I x)
+  change NormedSpace ℝ F
+  infer_instance
 
 attribute [local instance 2200] materialTangentNorm materialTangentNormedSpace
 

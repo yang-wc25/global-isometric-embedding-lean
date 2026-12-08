@@ -12,6 +12,18 @@ namespace CriticalEmbedding.Convergence
 open CriticalEmbedding.Phase1 Correction.Phase1 Correction.IntegerCarriers Endpoint Smoothing Installation NewBatch09
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev integerUnitDualSeminorm (n : ℕ) : SeminormedAddCommGroup (Eu n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := Eu n) (F := ℝ)
+
+attribute [local instance 2300] integerUnitDualSeminorm
+
+private abbrev integerUnitFormSeminorm (n : ℕ) : SeminormedAddCommGroup (Eu n →L[ℝ] Eu n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := Eu n) (F := Eu n →L[ℝ] ℝ)
+
+attribute [local instance 2300] integerUnitFormSeminorm
+
 /-- Increase the three prices on the same placed pair. The original
 position maps, exterior support and exact metric equation are retained. -/
 def repricePlacedIntegerMode {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
@@ -43,11 +55,11 @@ a single positive price at every width and physical slope. -/
 theorem integerUnit_raw_prices {μ w ell Δ fast CT Cnor modulated Ct P : ℝ}
     (hw : 0 < w) (hell : 0 < ell) (hΔ : 0 < Δ)
     (tan : fast*CT ≤ P) (normal : fast*Cnor ≤ P) (error : modulated*Ct ≤ P) :
-    fast*(|μ|*w*CT+Cnor)/Δ ≤ integerReturnRawValue μ w Δ 1 P P 1 ∧
-    fast*(|μ|*w*CT+Cnor)/(w*Δ) ≤ integerReturnRawVelocity μ w Δ 1 P P 1 ∧
+    fast*(|μ| *w*CT+Cnor)/Δ ≤ integerReturnRawValue μ w Δ 1 P P 1 ∧
+    fast*(|μ| *w*CT+Cnor)/(w*Δ) ≤ integerReturnRawVelocity μ w Δ 1 P P 1 ∧
     modulated*w*Ct/(ell*Δ) ≤ integerReturnRawError w ell Δ 1 P 1 := by
-  have common : fast*(|μ|*w*CT+Cnor) ≤ |μ|*w*P+P := calc
-    _ = |μ|*w*(fast*CT)+fast*Cnor := by ring
+  have common : fast*(|μ| *w*CT+Cnor) ≤ |μ| *w*P+P := calc
+    _ = |μ| *w*(fast*CT)+fast*Cnor := by ring
     _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left tan (mul_nonneg (abs_nonneg _) hw.le)) normal
   refine ⟨?_,?_,?_⟩
   · simpa only [integerReturnRawValue,mul_one,one_mul] using div_le_div_of_nonneg_right common hΔ.le
@@ -170,7 +182,7 @@ theorem exists_integerUnitPlacement_price {ι J S F Nₘ : Type*} {n k : ℕ}
     GlobalEmbedding.Paper.incrementsFastMultiplierConstant N (4 * max P₀ P₁)
   let base := |fast*CT| + |fast*normal| + |modulated*Ct|
   refine ⟨base,by dsimp only [base]; positivity,?_⟩
-  intro price hprice N' ell Δ hell hΔ hΔ₁ Ω Z openΩ sample m φ wavelength w hw hwℓ hfast hm hφ hφ₀ hφ₁
+  intro price hprice ell Δ hell hΔ hΔ₁ Ω Z openΩ sample m φ wavelength w hw hwℓ hfast hm hφ hφ₀ hφ₁
     Fstar e smooth he hΩe G μ H B frame strength hμ himm reserve hGj hH hs hshape hn row hrow hrowj
     hframe hstrength i₀ c hchart ξ mixed pencil det hframeval hright frameTable K compact hKΩ T input C carrier env pos
   obtain ⟨sr,si,support,table⟩ := input
@@ -301,7 +313,7 @@ theorem integerUnitPlacement_restore {ι J S F Nₘ : Type*} {n k : ℕ}
     (positive : 0 < sz) :
     IntegerPricedPlacement (ι := ι) (Nₘ := Nₘ) (k := k) j β u g P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price sz := by
   classical
-  intro N ell Δ hell hΔ hΔ₁ Ω Z openΩ sample m φ wavelength w hw hwℓ hfast hm hφ hφ₀ hφ₁ Fstar e smooth
+  intro ell Δ hell hΔ hΔ₁ Ω Z openΩ sample m φ wavelength w hw hwℓ hfast hm hφ hφ₀ hφ₁ Fstar e smooth
     he hΩe G μ H B frame strength hμ himm reserve hGj hH hs hshape hn row hrow hrowj hframe hstrength
     i₀ c hchart ξ mixed pencil det hframeval hright frameTable K compact hKΩ T input C carrier env pos
   have normalized := input.normalize openΩ sample positive
@@ -468,4 +480,3 @@ theorem exists_combinedIntegerWord_of_geometry {ι J S F Nₘ : Type*} {n k : �
 
 end CriticalEmbedding.Convergence
 end
-
