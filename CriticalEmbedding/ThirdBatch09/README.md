@@ -6256,3 +6256,132 @@ All 43 exports remain UNVERIFIED in one pending node; 22 accepted nodes
 are unchanged. Continue from actual receipts and concrete diagnostics.
 Theorem1, unconditional PrescribedMetricTarget and the full build remain
 OPEN.
+
+## Phase 2.5: seven-root failure, D107 applied repairs and remaining owner boundary
+
+The complete MTJ request7504796424 returned FAIL7505010438.
+Root read the complete [receipt and raw log](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/6b1a01208b706c6e218e966b75105b957b3c74b6/runs/20261208-033853-c7504796424):
+1033230 characters /12309 split lines, lake88.22s/exit1, total108.86s.
+There is only a build step: zero executed type queries and zero executed
+axiom queries for the43 names. MTJ only has the label Ran. Constructed
+actually Built20s, Installed49s, ShapeContinuation32s and Coordinates12s.
+The seven actual failed modules are QuarticContinuation, ComparisonLowJets,
+ReferenceJetBudget, HardyKoszulEdgeMatrix, MovingAngularTransversality,
+PhysicalShapePhaseWindow and FiniteInstallationAssembly under their
+existing canonical prefixes.
+
+The separate D102 request7504648707 returned FAIL7505025536. Root read
+all778486 characters /9928 split lines at
+[cb87f94c/runs/20261208-034051-c7504648707](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/cb87f94c7215aa89478590d92a54cca01cb904cb/runs/20261208-034051-c7504648707):
+lake21.66s/exit1, total36.39s, no20-name query. Its two failed sources are
+LowJets and Quartic. Both real logs explicitly warn that original
+Quartic401 uses sorry, and failed consumers498/499 print sorryAx.
+Absence of an error heading on401 is not acceptance; that definition
+must be repaired with both consumers. The original source scan[] does
+not negate these actual failed elaboration results.
+
+### D107 is now the authoritative repair source
+
+Root's original three direct agents split the seven failures and sent
+exact source-only candidates through7505177457 and the existing
+coordination thread; TB07 independently supplied the same quoted-lambda
+repair and typed Riesz formula in7505133524. D then published
+[a1333f91](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/a1333f91cf7638419b558a45dc65e782e0492f88)
+under its own paths before the longer candidate archive was needed.
+Root re-read all seven complete mandatory sources at this commit.
+The original three agents independently compared their assigned complete
+files. The earlier internal candidate bodies are not to be applied over
+this newer D source. D's original request
+[7505259618](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7505259618)
+contains10targets/35names, including Incidence.Mainline and
+Coefficients.Mainline; it is PENDING at this source-review snapshot.
+
+- Quartic512lines: its original definition and two consumers explicitly
+  bind the same eight A,c,s,hs,b,g,Fstar,σ arguments in their original
+  call order. G becomes the very same TransferAtlas.ofBufferedScalarAtlas
+  A c s hs. Both definition and first proof bind that atlas locally.
+  Expanding these lets and the old notation preserves all three
+  mathematical statements and their proof objects. The original401
+  generated-sorry warning still requires the new native result.
+- LowJets180lines: original124 proves the norm of the same JetSpace zero
+  through dist_zero_left/dist_self. Original131 transports the entire
+  immersion proposition with congrArg along installedPosition F 0 (s*μ)=F.
+  Reversing just these two body edits recovers the tested source.
+- ReferenceJetBudget426lines: all13 geometric heads explicitly bind the
+  same A,c,s; the six purely numerical declarations, every original body
+  and all eight existing axiom-print commands are untouched. Its local
+  priority2100 canonical CLM norm and ChartForm seminorm match the
+  already-built PhysicalSprayGraphEntry. Reversing these binding/instance
+  edits recovers the tested source.
+- EdgeMatrix421lines: PiLp.proj has scalar ℂ; the two actual sigma indices
+  are destructured before coordinate evaluation; a generic finite-face
+  sum-to-inner identity surrounds the original symmetry equality.
+  All19 public heads and3imports are unchanged.
+- ShapePhaseWindow252lines: transpose smoothness uses the fixed-library
+  finite-dimensional pointwise criterion on the actual precomp map;
+  both Pi.single families receive their exact Fin2-to-Fin2 real type;
+  one explicit set O retains the same center, stress and two spectral
+  intervals before Metric.mem_nhds_iff. All9 public heads are unchanged.
+- MovingAngular163lines: the private normedAngularHom abbreviation
+  expands to the original continuous linear map space. Smoothness of
+  the whole angular operator follows by the fixed finite-dimensional
+  pointwise criterion from the existing two-variable
+  shapeTrivializedPencil_smooth. The Riesz formula names the actual C.ker;
+  the later fst map and base point are explicitly typed. The6 public
+  names and mathematical premises remain; only the first return type's
+  literal presentation uses the reducible private abbreviation.
+
+All six changed sources preserve their original imports and budgets,
+with no manual sorry, admit or custom axiom. This is source comparison,
+not proof acceptance. D107 also fixes two Coefficients files under D's
+ownership. TB09 did not write any foreign source.
+
+### FiniteInstallationAssembly remains C-owned and unchanged
+
+At a1333f91 this415-line file is still the exact23925-character source
+that failed. C's original7480146893 claim owns this path. Its prior
+7488264113 delegation to TB09 covers only MaterialTargetJets; D106 and
+D107 explicitly leave the finite-installation file to the original
+Endpoint owner/TB09 coordination. In7505177457 TB09 requested C's own
+application or an explicit single-path handoff. No response had arrived
+at this snapshot, and no ownership boundary is crossed.
+
+The exact source-only parse repair is24 complete code identifiers
+λ₀→«λ₀» in20 original lines:
+39/44/51/55/58/65/66/86/87/88/95/96/202/203/215/216/218/220/227/229.
+Keep hλ, the prose λ and all lambda expressions unchanged. The quotes
+preserve the underlying Lean name and named-argument identity. Full
+reverse replacement recovers the original source. This does not assume
+that proofs hidden behind the parser failure already succeed.
+
+After C's application or explicit handoff, the minimal independent gate
+is the single existing target CriticalEmbedding.Endpoint.FiniteInstallationAssembly.
+C's original7480139368 request provides its three public query names:
+exists_finite_installation_to_of_native_steps,
+finiteInstallationNativeSteps_of_coordinates,
+exists_finite_installation_height_and_entry_at_scale,
+all under CriticalEmbedding.Endpoint. The file itself contains no
+#print/#check commands. Its other two direct imports were Replayed and
+PhysicalInstalledJetBalance actually Built49s in the MTJ log; the six
+other failed modules did not prevent Lean from compiling this file.
+No independent gate has been submitted by TB09 before this actual
+source changes.
+
+### D106 actual upstream acceptance stays within its scope
+
+Root and the original audit agent also read the complete
+[D106 receipt and raw](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/d380797e5f4f928c9e63808c4c35c95d93475abf/runs/20261208-034410-c7505072962):
+request7505072962→PASS7505088176, sourceaa06cda1, 826094characters /
+11162split lines. Lake exited0 in10.58s; the independent query exited0
+in6.09s; total32.08s. The actual query section contains34types and34axiom
+lists in exact request order, all only propext, Classical.choice and
+Quot.sound; scan[] and overlays[]. This accepts those11upstream targets
+and34named declarations only, including the original nearby-kernel
+bounds with the full shape cost. It does not query MTJ and does not add
+to the22 earlier accepted TB09 nodes.
+
+All43 own MTJ exports remain UNVERIFIED in one pending node.
+D104's separate request7504771092 is not relabeled with another ticket.
+Do not rerun MTJ while the same known finite-installation failure remains.
+Continue existing source repairs and actual native results; Theorem1,
+unconditional PrescribedMetricTarget and the full build remain OPEN.
