@@ -7292,3 +7292,73 @@ theorem exists_stabilized_normal_sections_with_original_zero_indices {n : ℕ} {
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open scoped Classical BigOperators
+
+/-- Pair the positive and negative zeros in each connected component
+when their signed sum on that component is zero. -/
+theorem exists_component_preserving_equiv_of_balanced_zero_indices
+    {M : Type*} [TopologicalSpace M] (Z : Set M) (hZ : Z.Finite) (idx : M → ℤ)
+    (hsgn : ∀ y ∈ Z, idx y = 1 ∨ idx y = -1)
+    (hbal : ∀ b : M, (∑ y ∈ hZ.toFinset,
+      (if y ∈ connectedComponent b then (1 : ℤ) else 0) * idx y) = 0) :
+    ∃ e : {y : Z // idx y.1 = 1} ≃ {y : Z // idx y.1 = -1},
+      ∀ y, connectedComponent ((e y).1 : M) = connectedComponent (y.1 : M) := by
+  classical
+  letI : Fintype Z := hZ.fintype
+  let Points (d : ℤ) := {y : Z // idx y.1 = d}
+  let label (d : ℤ) (y : Points d) : ConnectedComponents M := ConnectedComponents.mk y.1.1
+  have cards (c : ConnectedComponents M) :
+      Fintype.card {y : Points 1 // label 1 y = c} =
+        Fintype.card {y : Points (-1) // label (-1) y = c} := by
+    obtain ⟨b,rfl⟩ := ConnectedComponents.surjective_coe c
+    let inFiber (d : ℤ) (x : Z) : Prop := idx x.1 = d ∧
+      ConnectedComponents.mk x.1 = ConnectedComponents.mk b
+    have count (d : ℤ) :
+        (Fintype.card {y : Points d // label d y = ConnectedComponents.mk b} : ℤ) =
+          ∑ x : Z, if inFiber d x then (1 : ℤ) else 0 := by
+      let flatten : {y : Points d // label d y = ConnectedComponents.mk b} ≃
+          {x : Z // inFiber d x} :=
+        Equiv.subtypeSubtypeEquivSubtypeInter (fun x : Z ↦ idx x.1 = d)
+          (fun x : Z ↦ ConnectedComponents.mk x.1 = ConnectedComponents.mk b)
+      have hc : Fintype.card {y : Points d // label d y = ConnectedComponents.mk b} =
+          (Finset.univ.filter (inFiber d)).card :=
+        (Fintype.card_congr flatten).trans (Fintype.card_subtype (inFiber d))
+      calc
+        _ = ∑ _x ∈ Finset.univ.filter (inFiber d), (1 : ℤ) := by simp [hc,nsmul_eq_mul]
+        _ = _ := Finset.sum_filter (inFiber d) (fun _ : Z ↦ (1 : ℤ))
+    let weight (x : M) := (if x ∈ connectedComponent b then (1 : ℤ) else 0) * idx x
+    have hzero : (∑ x : Z, weight x.1) = 0 := by
+      calc
+        _ = ∑ x ∈ hZ.toFinset, weight x :=
+          (Finset.sum_subtype hZ.toFinset (fun x ↦ hZ.mem_toFinset) weight).symm
+        _ = 0 := hbal b
+    have each (x : Z) :
+        (if inFiber 1 x then (1 : ℤ) else 0) -
+          (if inFiber (-1) x then (1 : ℤ) else 0) = weight x.1 := by
+      have hcc : ConnectedComponents.mk x.1 = ConnectedComponents.mk b ↔
+          x.1 ∈ connectedComponent b := ConnectedComponents.coe_eq_coe'
+      by_cases hx : x.1 ∈ connectedComponent b <;>
+        rcases hsgn x.1 x.2 with hi | hi <;> simp [inFiber,weight,hcc,hx,hi] <;> norm_num
+    have equalCount :
+        (Fintype.card {y : Points 1 // label 1 y = ConnectedComponents.mk b} : ℤ) -
+          (Fintype.card {y : Points (-1) // label (-1) y = ConnectedComponents.mk b} : ℤ) = 0 := by
+      calc
+        _ = ∑ x : Z, ((if inFiber 1 x then (1 : ℤ) else 0) -
+            (if inFiber (-1) x then (1 : ℤ) else 0)) := by
+          rw [count 1,count (-1),Finset.sum_sub_distrib]
+        _ = ∑ x : Z, weight x.1 := Finset.sum_congr rfl (fun x _ ↦ each x)
+        _ = 0 := hzero
+    exact_mod_cast (sub_eq_zero.mp equalCount)
+  let ev (c : ConnectedComponents M) :
+      {y : Points 1 // label 1 y = c} ≃ {y : Points (-1) // label (-1) y = c} :=
+    Fintype.equivOfCardEq (cards c)
+  refine ⟨Equiv.ofFiberEquiv ev,?_⟩
+  intro y
+  exact ConnectedComponents.coe_eq_coe.mp (Equiv.ofFiberEquiv_map ev y)
+
+end CriticalEmbedding.Stress
+end
