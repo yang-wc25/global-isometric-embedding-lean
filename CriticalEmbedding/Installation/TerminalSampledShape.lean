@@ -5838,8 +5838,8 @@ private theorem native_funded_grouped_paid_jet
     subst Ut
     exact ⟨ht.1,ht.2.1,ht.2.2.1,ContinuousLinearMap.ext (fun σ => readUt σ)⟩
   have whole : gathered =ᶠ[𝓝 y] fun t => (action t).comp (model t) := nearRead.mono (fun _ ht => ht.2.2.2)
-  obtain ⟨O,subO,openO,atO⟩ := mem_nhds_iff.mp nearRead
-  have sameOn : EqOn gathered (fun t => (action t).comp (model t)) O := fun t h => (subO h).2.2.2
+  obtain ⟨O,subO,openO,atO⟩ := eventually_nhds_iff.mp nearRead
+  have sameOn : EqOn gathered (fun t => (action t).comp (model t)) O := fun t h => (subO t h).2.2.2
   have unit : ‖action y‖≤1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro v
@@ -5881,7 +5881,7 @@ private theorem native_funded_grouped_paid_jet
     ?_,dfLift,radPrice,fastError,kerModel,?_⟩
   · refine ⟨O,openO,atO,sameOn,?_⟩
     intro t ht
-    exact ⟨(subO ht).1,(subO ht).2.1,(subO ht).2.2.1⟩
+    exact ⟨(subO t ht).1,(subO t ht).2.1,(subO t ht).2.2.1⟩
   · intro current ηRow dCurrent gap test
     obtain ⟨dtest,priced,ker⟩ := CriticalEmbedding.Installation.TerminalSampledShape.native_changed_row_test_jet
       model gathered current action y Dfast ηRow fee (modelDiff y hy) dCurrent
@@ -5893,6 +5893,98 @@ private theorem native_funded_grouped_paid_jet
 
 #print axioms native_funded_grouped_paid_jet
 
+
+/-- The actual funded-room conclusion, including one fixed selector before all updates. -/
+private abbrev native_funded_room_history_result
+    (ord : Tg.ids → Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+    (frame : Tg.ids → ∀ x : M,CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
+    (nom : Tg.ids → HeldChartMark Model (n/20) → Shape)
+    (starts : Tg.ids → Model → Local) (j : ℕ) (ηRow r tol Kname qRad : ℝ)
+    (high : ℕ → ℕ → ℝ) : Prop :=
+    ∃ part : SmoothPartitionOfUnity (↥rg.centers) IM M (univ : Set M),
+      part.IsSubordinate (fun l => (ag.chart (rg.chart l.val)).source ∩
+        (ag.chart (rg.chart l.val)) ⁻¹' Metric.ball (ag.chart (rg.chart l.val) l.val) (rg.radius l.val/8)) ∧
+      (∀ x : M, ∑ l,part l x=1) ∧
+      ∀ mOrd NOrd : ℕ,
+      let Hu := high mOrd NOrd
+      ∀ (centers : Tg.ids → Model) (l : ↥rg.centers),
+      let i := rg.chart l.val
+      let ctr := centers i
+      let ep := ag.nativeCharts centers terminalWidth i
+      let w := (groupedWF l.val ctr (starts i ctr)).1
+      let fr := (groupedWF l.val ctr (starts i ctr)).2
+      let V := w.observations
+      let K := ep '' tsupport (part l)
+      let f₀ := nativeReferenceMap ag centers terminalWidth Fout i
+      let ef := terminalCarrierFrame w fr
+      let gainF := terminalHeldStrength fr w.C
+      let readCore := fun (met : Model → Str ≃L[ℝ] StrongDual ℝ Str)
+          (Jg : Str ≃ₗ[ℝ] SymmetricSquare Model) =>
+        ∀ (y : Model) (_ : y∈V) (j' : Tg.ids) (key : HeldChartMark Model (n/20))
+          (hk : key∈Tg.K j') (_ : (Tg.center j':M)=(Tg.center i:M))
+          (_ : (Tg.decode j' key).1=ep.symm y) (u v : Str),
+          met y u v = stressMetricForm g (Tg.decode j' key).1
+            ((originalChartTensorEquiv Jg (Tg.K_point j' key hk).1).symm u)
+            ((originalChartTensorEquiv Jg (Tg.K_point j' key hk).1).symm v)
+      ∃ metric : Model → Str ≃L[ℝ] StrongDual ℝ Str,
+        ContDiffOn ℝ ∞ (fun y => (metric y).toContinuousLinearMap) V ∧
+        (∀ y∈V,∀ v : Str,v≠0 → 0<metric y v v) ∧
+        ∀ rawForce : Model → StrongDual ℝ Str,ContDiffOn ℝ ∞ rawForce V →
+        let force := fun y => part l (ep.symm y) • rawForce y
+        ∃ (old : NormalMeanChart Str qFrame Fout ep ((terminalWidth:ℝ)*αt)) (pad : ℝ),
+          0<pad ∧ thickening pad K⊆old.domain ∧ V⊆old.domain ∧ old.domain⊆V ∧
+          old.support=K ∧ old.stress=material ∧ old.metric=metric ∧ readCore old.metric old.stress ∧ old.forcing=force ∧
+          old.frame=(fun y => (ef y).comp (gainF y)) ∧ old.row=physicalMaterialShapeRow material αt f₀ ef gainF ∧
+          EqOn old.row (terminalPhysicalShape material w fr) V ∧
+          EqOn (fun y => old.row y-terminalModelShape material w fr y)
+            (fun y => terminalTensorStressRead material (shapeResidual w fr y)) V ∧
+          (∀ (_ : 1≤j) x∈V,
+            DifferentiableAt ℝ (terminalModelShape material w fr) x ∧
+            _root_.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt (terminalModelShape material w fr) x) ≤
+              ‖terminalTensorStressRead (q:=qFrame) material‖*tol) ∧
+        ∃ (sectorAt : (y:Model) → y∈V → Tg.ids)
+          (keyAt : (y:Model) → y∈V → HeldChartMark Model (n/20))
+          (liftAtChart : (y:Model) → y∈V → Model → HeldChartMark Model (n/20)),
+        (∀ (y:Model) (hy:y∈V),
+          (sectorAt y hy).val.1=i.val.1 ∧ ag.chart (sectorAt y hy)=ag.chart i ∧
+          keyAt y hy∈Tg.K (sectorAt y hy) ∧
+          Tg.decode (sectorAt y hy) (keyAt y hy)=registeredPhysicalPaidMark «D» raw
+            ((ag.chart i).symm (w.point y)) (terminalWidth:ℝ)
+            (speed ((ag.chart i).symm (w.point y))) ∧
+          liftAtChart y hy y=keyAt y hy) ∧
+        ∀ (state : PhysicalIterationState (n:=n) (M:=M)), ‖state.low ag centers terminalWidth‖≤r →
+        ∀ (b₀ : ℝ),0<b₀ → b₀≤1 → 2*b₀≤ag.radius → ∀ D₀ : SymmetricTensorSection (I:=IM) (M:=M),
+        let pair := smoothedCorrectionPair mOrd ((terminalWidth:ℝ)*b₀) ag.part ag.chart ag.cutoff state.position D₀
+        let Fbar := installedPosition Fout pair.1 ((terminalWidth:ℝ)*αt)
+        let fbar := nativeReferenceMap ag centers terminalWidth Fbar i
+        let moved := carrierTransportedFrame f₀ fbar ef
+        ∃ upd : NormalMeanChart Str qFrame Fbar ep ((terminalWidth:ℝ)*αt),
+          V⊆upd.domain ∧ upd.domain⊆old.domain ∧ upd.support=old.support ∧
+          upd.stress=old.stress ∧ upd.metric=old.metric ∧ readCore upd.metric upd.stress ∧ upd.forcing=old.forcing ∧
+          upd.frame=(fun y => (moved y).comp (gainF y)) ∧ upd.row=physicalMaterialShapeRow material αt fbar moved gainF ∧
+          ∀ (x:Model) (hx:x∈V), (‖upd.row x-old.row x‖<ηRow ∧ ‖fderiv ℝ upd.row x-fderiv ℝ old.row x‖<ηRow) ∧
+            (∀ d≤NOrd,b₀^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (αt⁻¹ • (fbar-f₀))) x‖≤Hu) ∧
+            (∀ _ : 1≤j, _root_.dist (physicalShapeJetAt upd.row x)
+              (physicalShapeJetAt (terminalModelShape material w fr) x)<2*ηRow ∧
+              ∃ (gidx:Tg.ids) (key:HeldChartMark Model (n/20)) (liftY:Model→HeldChartMark Model (n/20)),
+              let action := fun t : Model => let foot := (ag.chart i).symm (w.point t)
+                (CriticalEmbedding.Installation.TerminalSampledShape.native_named_packet_change
+                  names (ord gidx) (Nrm foot) (sg.basis l.val foot) (frame gidx foot)).toContinuousLinearEquiv.toContinuousLinearMap
+              let test := fun t : Model => (action t).comp (upd.row t)
+              let β := fderiv ℝ (fun z₀ : Model => masterSlowMap (fundedTorusAxis n) raw
+                ((extChartAt IM (Tg.center gidx:M)).symm z₀)) key.1
+              let fast := (fderiv ℝ (nom gidx) key).comp
+                ((0 : Model→L[ℝ]Model).prod (β.prod (0 : Model→L[ℝ]ℝ)))
+              gidx=sectorAt x hx ∧ key=keyAt x hx ∧ liftY=liftAtChart x hx ∧
+              gidx.val.1=i.val.1 ∧ ag.chart gidx=ag.chart i ∧ key∈Tg.K gidx ∧
+              Tg.decode gidx key=registeredPhysicalPaidMark «D» raw ((ag.chart i).symm (w.point x))
+                (terminalWidth:ℝ) (speed ((ag.chart i).symm (w.point x))) ∧
+              liftY x=key ∧ ContDiffOn ℝ ∞ liftY V ∧ ContDiffOn ℝ ∞ test V ∧
+              DifferentiableAt ℝ test x ∧
+              (∀ d₀ σ,σ∈(upd.row x).ker →
+                fderiv ℝ test x d₀ σ=action x (fderiv ℝ upd.row x d₀ σ)) ∧
+              ∀ ρCell δCell:ℝ,4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤min ρCell δCell →
+                ‖test x-nom gidx key‖<min ρCell δCell ∧ ‖fderiv ℝ test x-fast‖<ρCell)
 
 include b rawSmooth hh in
 /-- The same elected packet and prepaid shape readings supply every actual
@@ -5999,87 +6091,23 @@ private theorem native_funded_grouped_mean_rooms
     (∀ l : ↥rg.centers,αt≤(lowBuy l).choose) →
     (∀ l : ↥rg.centers,αt*(lowBuy l).choose_spec.2.choose≤1) →
     (baseSel:ℝ)≤rRad → (terminalWidth:ℝ)≤capU.choose →
-    ∃ part : SmoothPartitionOfUnity (↥rg.centers) IM M (univ : Set M),
-      part.IsSubordinate (fun l => (ag.chart (rg.chart l.val)).source ∩
-        (ag.chart (rg.chart l.val)) ⁻¹' Metric.ball (ag.chart (rg.chart l.val) l.val) (rg.radius l.val/8)) ∧
-      (∀ x : M, ∑ l,part l x=1) ∧
-      ∀ mOrd NOrd : ℕ,
-      let orders := atLow.choose_spec.2.2 mOrd NOrd
-      let Hu := orders.choose
-      ∀ (centers : Tg.ids → Model) (l : ↥rg.centers),
-      let i := rg.chart l.val
-      let ctr := centers i
-      let ep := ag.nativeCharts centers terminalWidth i
-      let w := (groupedWF l.val ctr (starts i ctr)).1
-      let fr := (groupedWF l.val ctr (starts i ctr)).2
-      let V := w.observations
-      let K := ep '' tsupport (part l)
-      let f₀ := nativeReferenceMap ag centers terminalWidth Fout i
-      let ef := terminalCarrierFrame w fr
-      let gainF := terminalHeldStrength fr w.C
-      let readCore := fun (met : Model → Str ≃L[ℝ] StrongDual ℝ Str)
-          (Jg : Str ≃ₗ[ℝ] SymmetricSquare Model) =>
-        ∀ (y : Model) (_ : y∈V) (j' : Tg.ids) (key : HeldChartMark Model (n/20))
-          (hk : key∈Tg.K j') (_ : (Tg.center j':M)=(Tg.center i:M))
-          (_ : (Tg.decode j' key).1=ep.symm y) (u v : Str),
-          met y u v = stressMetricForm g (Tg.decode j' key).1
-            ((originalChartTensorEquiv Jg (Tg.K_point j' key hk).1).symm u)
-            ((originalChartTensorEquiv Jg (Tg.K_point j' key hk).1).symm v)
-      ∃ metric : Model → Str ≃L[ℝ] StrongDual ℝ Str,
-        ContDiffOn ℝ ∞ (fun y => (metric y).toContinuousLinearMap) V ∧
-        (∀ y∈V,∀ v : Str,v≠0 → 0<metric y v v) ∧
-        ∀ rawForce : Model → StrongDual ℝ Str,ContDiffOn ℝ ∞ rawForce V →
-        let force := fun y => part l (ep.symm y) • rawForce y
-        ∃ (old : NormalMeanChart Str qFrame Fout ep ((terminalWidth:ℝ)*αt)) (pad : ℝ),
-          0<pad ∧ thickening pad K⊆old.domain ∧ V⊆old.domain ∧ old.domain⊆V ∧
-          old.support=K ∧ old.stress=material ∧ old.metric=metric ∧ readCore old.metric old.stress ∧ old.forcing=force ∧
-          old.frame=(fun y => (ef y).comp (gainF y)) ∧ old.row=physicalMaterialShapeRow material αt f₀ ef gainF ∧
-          EqOn old.row (terminalPhysicalShape material w fr) V ∧
-          EqOn (fun y => old.row y-terminalModelShape material w fr y)
-            (fun y => terminalTensorStressRead material (shapeResidual w fr y)) V ∧
-          (∀ (_ : 1≤j) x∈V,
-            DifferentiableAt ℝ (terminalModelShape material w fr) x ∧
-            _root_.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt (terminalModelShape material w fr) x) ≤
-              ‖terminalTensorStressRead (q:=qFrame) material‖*tol) ∧
-        ∀ (state : PhysicalIterationState (n:=n) (M:=M)), ‖state.low ag centers terminalWidth‖≤r →
-        ∀ (b₀ : ℝ),0<b₀ → b₀≤1 → 2*b₀≤ag.radius → ∀ D₀ : SymmetricTensorSection (I:=IM) (M:=M),
-        let pair := smoothedCorrectionPair mOrd ((terminalWidth:ℝ)*b₀) ag.part ag.chart ag.cutoff state.position D₀
-        let Fbar := installedPosition Fout pair.1 ((terminalWidth:ℝ)*αt)
-        let fbar := nativeReferenceMap ag centers terminalWidth Fbar i
-        let moved := carrierTransportedFrame f₀ fbar ef
-        ∃ upd : NormalMeanChart Str qFrame Fbar ep ((terminalWidth:ℝ)*αt),
-          V⊆upd.domain ∧ upd.domain⊆old.domain ∧ upd.support=old.support ∧
-          upd.stress=old.stress ∧ upd.metric=old.metric ∧ readCore upd.metric upd.stress ∧ upd.forcing=old.forcing ∧
-          upd.frame=(fun y => (moved y).comp (gainF y)) ∧ upd.row=physicalMaterialShapeRow material αt fbar moved gainF ∧
-          ∀ x∈V, (‖upd.row x-old.row x‖<ηRow ∧ ‖fderiv ℝ upd.row x-fderiv ℝ old.row x‖<ηRow) ∧
-            (∀ d≤NOrd,b₀^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (αt⁻¹ • (fbar-f₀))) x‖≤Hu) ∧
-            (∀ _ : 1≤j, _root_.dist (physicalShapeJetAt upd.row x)
-              (physicalShapeJetAt (terminalModelShape material w fr) x)<2*ηRow ∧
-              ∃ (gidx:Tg.ids) (key:HeldChartMark Model (n/20)) (liftY:Model→HeldChartMark Model (n/20)),
-              let action := fun t : Model => let foot := (ag.chart i).symm (w.point t)
-                (CriticalEmbedding.Installation.TerminalSampledShape.native_named_packet_change
-                  names (ord gidx) (Nrm foot) (sg.basis l.val foot) (frame gidx foot)).toContinuousLinearEquiv.toContinuousLinearMap
-              let test := fun t : Model => (action t).comp (upd.row t)
-              let β := fderiv ℝ (fun z₀ : Model => masterSlowMap (fundedTorusAxis n) raw
-                ((extChartAt IM (Tg.center gidx:M)).symm z₀)) key.1
-              let fast := (fderiv ℝ (nom gidx) key).comp
-                ((0 : Model→L[ℝ]Model).prod (β.prod (0 : Model→L[ℝ]ℝ)))
-              gidx.val.1=i.val.1 ∧ ag.chart gidx=ag.chart i ∧ key∈Tg.K gidx ∧
-              Tg.decode gidx key=registeredPhysicalPaidMark «D» raw ((ag.chart i).symm (w.point x))
-                (terminalWidth:ℝ) (speed ((ag.chart i).symm (w.point x))) ∧
-              liftY x=key ∧ ContDiffOn ℝ ∞ liftY V ∧ ContDiffOn ℝ ∞ test V ∧
-              DifferentiableAt ℝ test x ∧
-              (∀ d₀ σ,σ∈(upd.row x).ker →
-                fderiv ℝ test x d₀ σ=action x (fderiv ℝ upd.row x d₀ σ)) ∧
-              ∀ ρCell δCell:ℝ,4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤min ρCell δCell →
-                ‖test x-nom gidx key‖<min ρCell δCell ∧ ‖fderiv ℝ test x-fast‖<ρCell) := by
+    native_funded_room_history_result
+      (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (material:=material)
+      (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+      (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+      ord frame nom starts j ηRow r tol Kname qRad
+      (fun mOrd NOrd => (atLow.choose_spec.2.2 mOrd NOrd).choose) := by
   classical
   intro nomTicket Kname radialTicket qRad rRad capU purchased αCore kp κ atLow r tol
     zeroTime roomTable roomDebit roomMaterialAt shapePay prices lowBuy
     large late oldAtCut tauAtCut muAtCut polar lowRatio lowAmp lowReader bRad widthNamed
   obtain ⟨part,sub,total,domains⟩ := native_funded_room_sampling_domains (atlas:=ag) (U:=ug) rg
   refine ⟨part,sub,total,?_⟩
-  intro mOrd NOrd orders Hu centers l i ctr ep w fr V K f₀ ef gainF readCore
+  intro mOrd NOrd
+  let orders := atLow.choose_spec.2.2 mOrd NOrd
+  intro Hu centers l i ctr ep w fr V K f₀ ef gainF readCore
   have geometry := domains centers terminalWidth l (fun _ : Model => (0 : StrongDual ℝ Str)) contDiffOn_const
   obtain ⟨zObs,hzObs,openV,observed,inTarget,compactK,bodyK,_,_⟩ := geometry
   have parentSource : (ag.chart i).source ⊆ (extChartAt IM (Tg.center i:M)).source := by
@@ -6229,45 +6257,331 @@ private theorem native_funded_grouped_mean_rooms
   · intro x hx
     rw [exactRow hx]
     exact residualEq hx
-  · intro state hstate b₀ hb hOne hSize D₀ pair Fbar fbar moved
-    obtain ⟨upd,vUpd,subUpd,suppUpd,sUpd,metUpd,forceUpd,frUpd,rowUpd,est⟩ :=
-      applyState state hstate b₀ hb hOne hSize D₀
-    have updCore : readCore upd.metric upd.stress := coreAt old upd sOld sUpd metOld metUpd
-    refine ⟨upd,vUpd,subUpd,suppUpd,sUpd,metUpd,updCore,forceUpd,frUpd,rowUpd,?_⟩
-    intro x hx
-    obtain ⟨nearby,highPrices⟩ := est x hx
-    refine ⟨nearby,highPrices,?_⟩
-    intro one
-    have dNow : _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x)<ηRow := by
-      change max (_root_.dist (upd.row x) (old.row x)) (_root_.dist (fderiv ℝ upd.row x) (fderiv ℝ old.row x))<ηRow
-      exact max_lt (by simpa only [dist_eq_norm] using nearby.1) (by simpa only [dist_eq_norm] using nearby.2)
-    have currentClose : _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x)<2*ηRow := by
-      calc
-        _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x) ≤
-            _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x) +
-            _root_.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt model x) := _root_.dist_triangle _ _ _
-        _ < ηRow+ηRow := add_lt_add_of_lt_of_le dNow ((paidJet one x hx).2.trans hprice)
-        _ = 2*ηRow := (two_mul ηRow).symm
+  · refine ⟨sectorAt,keyAt,liftAtChart,?_,?_⟩
+    · intro y hy
+      have p := dataAt y hy
+      exact ⟨p.1,p.2.1,p.2.2.1,p.2.2.2.1,p.2.2.2.2.1⟩
+    · intro state hstate b₀ hb hOne hSize D₀ pair Fbar fbar moved
+      obtain ⟨upd,vUpd,subUpd,suppUpd,sUpd,metUpd,forceUpd,frUpd,rowUpd,est⟩ :=
+        applyState state hstate b₀ hb hOne hSize D₀
+      have updCore : readCore upd.metric upd.stress := coreAt old upd sOld sUpd metOld metUpd
+      refine ⟨upd,vUpd,subUpd,suppUpd,sUpd,metUpd,updCore,forceUpd,frUpd,rowUpd,?_⟩
+      intro x hx
+      obtain ⟨nearby,highPrices⟩ := est x hx
+      refine ⟨nearby,highPrices,?_⟩
+      intro one
+      have dNow : _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x)<ηRow := by
+        change max (_root_.dist (upd.row x) (old.row x)) (_root_.dist (fderiv ℝ upd.row x) (fderiv ℝ old.row x))<ηRow
+        exact max_lt (by simpa only [dist_eq_norm] using nearby.1) (by simpa only [dist_eq_norm] using nearby.2)
+      have currentClose : _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x)<2*ηRow := by
+        calc
+          _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt model x) ≤
+              _root_.dist (physicalShapeJetAt upd.row x) (physicalShapeJetAt old.row x) +
+              _root_.dist (physicalShapeJetAt old.row x) (physicalShapeJetAt model x) := _root_.dist_triangle _ _ _
+          _ < ηRow+ηRow := add_lt_add_of_lt_of_le dNow ((paidJet one x hx).2.trans hprice)
+          _ = 2*ηRow := (two_mul ηRow).symm
 
-    let gidx := sectorAt x hx
-    let key := keyAt x hx
-    let liftY := liftAtChart x hx
-    have pointCert := dataAt x hx
-    obtain ⟨sameBase,sameChart,hKey,hMark,liftAt,_smoothLift,liftOnV,_atNom,_smoothGather,
-      _smoothAction,actionOn,_actionFee,_localEq,_dLift,_radFee,_gatherFee,_modelKer,useCurrent⟩ := pointCert
-    have updDiff := (upd.rowSmooth.contDiffAt (upd.openDomain.mem_nhds (vUpd hx))).differentiableAt (by simp)
-    obtain ⟨testDiff,jetClose,kerJet⟩ := useCurrent upd.row ηRow updDiff currentClose
-    refine ⟨currentClose,gidx,key,liftY,?_⟩
-    intro action test β fast
-    have testOn : ContDiffOn ℝ ∞ test V := actionOn.clm_comp (upd.rowSmooth.mono vUpd)
-    refine ⟨sameBase,sameChart,hKey,hMark,liftAt,liftOnV,testOn,testDiff,kerJet,?_⟩
-    intro ρCell δCell budget
-    have both := jetClose.trans_le budget
-    change max (_root_.dist (test x) (nom gidx key)) (_root_.dist (fderiv ℝ test x) fast)<min ρCell δCell at both
-    exact ⟨by simpa only [dist_eq_norm] using (le_max_left _ _).trans_lt both,
-      by simpa only [dist_eq_norm] using ((le_max_right _ _).trans_lt both).trans_le (min_le_left ρCell δCell)⟩
+      let gidx := sectorAt x hx
+      let key := keyAt x hx
+      let liftY := liftAtChart x hx
+      have pointCert := dataAt x hx
+      obtain ⟨sameBase,sameChart,hKey,hMark,liftAt,_smoothLift,liftOnV,_atNom,_smoothGather,
+        _smoothAction,actionOn,_actionFee,_localEq,_dLift,_radFee,_gatherFee,_modelKer,useCurrent⟩ := pointCert
+      have updDiff := (upd.rowSmooth.contDiffAt (upd.openDomain.mem_nhds (vUpd hx))).differentiableAt (by simp)
+      obtain ⟨testDiff,jetClose,kerJet⟩ := useCurrent upd.row ηRow updDiff currentClose
+      refine ⟨currentClose,gidx,key,liftY,?_⟩
+      intro action test β fast
+      have testOn : ContDiffOn ℝ ∞ test V := actionOn.clm_comp (upd.rowSmooth.mono vUpd)
+      refine ⟨rfl,rfl,rfl,sameBase,sameChart,hKey,hMark,liftAt,liftOnV,testOn,testDiff,kerJet,?_⟩
+      intro ρCell δCell budget
+      have both := jetClose.trans_le budget
+      change max (_root_.dist (test x) (nom gidx key)) (_root_.dist (fderiv ℝ test x) fast)<min ρCell δCell at both
+      exact ⟨by simpa only [dist_eq_norm] using (le_max_left _ _).trans_lt both,
+        by simpa only [dist_eq_norm] using ((le_max_right _ _).trans_lt both).trans_le (min_le_left ρCell δCell)⟩
 
 #print axioms native_funded_grouped_mean_rooms
+
+include b rawSmooth hh in
+/-- Spend the original tight history once after all room and cell prices are fixed. -/
+private theorem native_funded_rooms_from_tight_history
+    (chartDesc : ∀ j : Tg.ids, ag.chart j = (chartAt Model (Tg.center j:M)).restr
+      (nativePhysicalFrameWindow (I:=IM) f j.val.1))
+    (sectors : ∀ (i : Tg.ids) x, x∈ag.observationBody i →
+      ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lowerₚ upperₚ,
+        ∃ j : Tg.ids, j.val.1=i.val.1 ∧ ag.chart j=ag.chart i ∧ (x,v)∈interior (Tg.core j))
+    (ord : Tg.ids → Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+    (frame : Tg.ids → ∀ x : M, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
+    (frameOn : ∀ j k,ContMDiffOn IM 𝓘(ℝ,Amb) ∞
+      (fun x => (frame j x (EuclideanSpace.basisFun Rnormal ℝ k)).val)
+      (nativePhysicalFrameWindow (I:=IM) f j.val.1))
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (nom : Tg.ids → HeldChartMark Model (n/20) → Shape)
+    (regNom : ∀ i, ContDiffOn ℝ ∞ (nom i) (Tg.K i))
+    (ontoNom : ∀ i x, x∈Tg.K i → Surjective (nom i x))
+    (fullNom : ∀ i key (hk : key∈Tg.K i), nom i key =
+      fullMarkRead (Tg.decode i key) (ord i) (frame i (Tg.decode i key).1) (Tg.K_point i key hk).1)
+    (regOpen : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (readOpen : ∀ i key (hk:key∈Tg.smoothDomain i) (_hpulse:key.2.2∈Icc lowerₚ upperₚ),
+      nom i key=fullMarkRead (Tg.decode i key) (ord i) (frame i (Tg.decode i key).1)
+        ((extChartAt IM (Tg.center i:M)).map_target hk.2))
+    (padM : M→Set Model) (compactPad : ∀ i:Tg.ids,IsCompact (padM i.val.1))
+    (inChartPad : ∀ i:Tg.ids,padM i.val.1⊆(ag.chart i).target)
+    (seenPad : ∀ i:Tg.ids,tsupport (ag.cutoff i)⊆padM i.val.1)
+    (Lbook aBook rBase : ℝ) (haBook : 0<aBook) (hrBase : 0<rBase) (hrOne : rBase≤1)
+    (book : UniformPhysicalComparisonLowJets g ag (1/2) Lbook aBook rBase)
+    (ρCell δCell : ℝ) (hρ : 0<ρCell) (hδ : 0<δCell) (requestedJ : ℕ)
+    (gain gainTol : ℝ) (hGain : 0<gainTol) (unitCut : ∀ i y,|ag.cutoff i y|≤1)
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε
+      (solvedScalarFamily (nativeMeasuring «D») ds
+        (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (debits : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
+      g g₀ h₇ height s dist cb db lim χ weight weak fields) :
+    let j := max 1 requestedJ
+    let nomTicket := native_grouped_nominal_derivative_price (Tg:=Tg) nom regOpen
+    let Kname := nomTicket.choose
+    let ζ := min ρCell δCell
+    let ηRow := ζ/16
+    let limitE := ζ/(8*(Kname+1))
+    let hηRow : 0<ηRow := div_pos (lt_min hρ hδ) (by norm_num)
+    let purchased := CriticalEmbedding.Installation.TerminalSampledShape.native_performed_normal_mean_charts_of_full_nominal
+      (M:=M) (ι:=Tg.ids) (q:=qFrame) material Tg.K Tg.compactK nom
+      (fun i => (regNom i).continuousOn) ontoNom
+    let αCore := purchased.choose
+    let kp := purchased.choose_spec.2
+    let κ := kp.choose
+    let atLow := kp.choose_spec.2 g ag Lbook aBook rBase 2 ηRow haBook hrBase hrOne book (by norm_num) hηRow
+    let r := atLow.choose
+    let tol := min (κ/2) (ηRow/(1+‖terminalTensorStressRead (q:=qFrame) material‖))
+    ∃ L₀ α₀ radius : ℝ,0<L₀ ∧ 0<α₀ ∧ 0<radius ∧ radius≤1 ∧ radius≤r ∧
+    ∀ guard : ℝ,∀ hg : 0<guard,guard≤radius → ∀ comparison velocity : ℕ→ℝ≥0,
+    ∃ blocks : PhysicalTransferBlocks ag,QuarticBlockPrices blocks comparison velocity ∧
+    ∃ mc : ℝ,∃ mcPos : 0<mc,WeightMetricAllowance g ag mc ∧
+    ∀ request : ℕ→ℝ,∀ req : ∀ k,0<request k,
+    let analytic := weightInitialAllowance request mc
+    let hα := weightInitialAllowance_pos req mcPos
+    let gradeHigh := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
+    ∃ UG : PrefixChartCollars ag bCount,
+    ∃ RG : FundedPolarChartCover ag UG (referencePolarPatch f),
+    ∃ charge : ℝ,∃ posCharge : 0<charge,
+    let zeroTime := fun _ : M => (⟨0,by simp⟩ : Time)
+    let roomTable := fun l : ↥RG.centers => terminalFourierChartData (Th zeroTime) ((ag.chart (RG.chart l.val)).symm : Model→M)
+    let roomDebit := fun l : ↥RG.centers => terminalDebitChartData (Hdebit ε (fun _ => 1) 1 1 1) ((ag.chart (RG.chart l.val)).symm : Model→M)
+    let roomMaterialAt := fun l : ↥RG.centers => funded_original_room_material
+      (seed:=seed) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B) (spray:=spray) (q:=q)
+      (atlas:=ag) (U:=UG) (rooms:=RG) (rawSmooth:=rawSmooth) (charge:=charge) l.val hn hz posCharge
+    let shapePay := CriticalEmbedding.Installation.TerminalSampledShape.funded_dependent_room_shape_readings
+      (Donor:=Fin bCount) (Copy:=Fin 2) roomTable roomDebit (fun l=>(roomMaterialAt l).choose)
+      j qFrame tol gain gainTol (lt_min (half_pos kp.choose_spec.1) (div_pos hηRow (by positivity))) hGain
+    ∃ minimum : ℝ,1≤minimum ∧ ∀ held : ℝ,minimum≤held →
+    let radialTicket := native_grouped_incoming_radial_price (Tg:=Tg) (ag:=ag)
+      padM compactPad inChartPad seenPad (innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight).pulsePhase
+      ((contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)) weight fields.1 (fun k x => (fields.2.1 k x).2)
+    let qRad := radialTicket.choose
+    let rRad := radialTicket.choose_spec.2.choose
+    let limitTau := limitE/(qRad+1)
+    ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
+    ∃ stages : ℝ,0<stages ∧ ∃ col : ℝ,0<col ∧ ∃ fund : ℝ,0<fund ∧
+    ∃ hist : Tg.ids→HistoryPrices,∃ fees : Tg.ids→FundedShapeCaps,∃ bill : ℝ,0≤bill ∧
+    ∃ τ : ℝ,τ∈Ioc 0 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+    ∃ maxA : ℝ,0<maxA ∧ ∃ price : ℝ,0<price ∧
+    ∀ A : ℝ,A∈Ioo 0 maxA → ∃ η : ℝ,η∈Ioc 0 (1/4) ∧ ∃ u : M→Amb,
+    let rat := fun k : Fin bCount => prefixRatio t k.castSucc
+    let rp₀ := prefixRatio t (Fin.last bCount)
+    let rt₀ := totalRatio τ t
+    let H := Hdebit ε rat rp₀ rt₀ held
+    ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H.family (n:=n) A) A price η u,
+    ∃ sg₀ : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε held weight weak fields u height s h₇
+      pl.smooth hh pl.immersive pl.door RG names,
+    let capU := native_named_room_output_radius (Tg:=Tg) (ag:=ag) (ug:=UG) (rg:=RG)
+      (sg:=sg₀) (names:=names) chartDesc ord frame frameOn refSmooth refImm
+    ∀ ceiling : ℝ,0<ceiling → ∃ base : Scale,(base:ℝ)≤ceiling ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤rRad ∧
+    ∃ (widths : Fin bCount→Scale) (pulse e : Scale),
+    (pulse:ℝ)≤base ∧ (e:ℝ)≤capU.choose ∧ (e:ℝ)≤limitE ∧
+    let data₀ := innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight
+    let cols₀ := actualGraphColumns data₀ f u physicalHeight s pl.immersive pl.door weak member₄
+    let bank₀ := criticalHistoryColumns «D» h₇ cols₀
+    let initial₀ := criticalGraphCoordinates n h₇ ∘ referenceGraph u height s
+    let entryD := installedQuarticAmplitude ag blocks analytic guard hg
+    let run₀ := realize (n:=n) data₀ cols₀ (referenceGraph u physicalHeight s) widths
+      (fun k => A*rat k) pulse (A*rp₀)
+    NativePrefixPayment UG data₀ bank₀ initial₀ (blocks.block 0).grade t τ (entryD/4) A base widths pulse e ∧
+    ∃ dsGap : ∀ k≤bCount,ProjectionDoor (n:=n) (run₀ k).F (run₀ (k+1)).F,
+    ∃ oldCap : ℝ,oldCap≤τ^2*(entryD/4)/((bCount:ℝ)+2) ∧
+    ∃ starts : Tg.ids→Model→Window (Register n) (physicalTerminalLabels H)
+      (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),
+    4*ηRow+Kname*((e:ℝ)+τ*qRad)≤min ρCell δCell ∧
+    native_funded_room_history_result
+      (Tg:=Tg) (ag:=ag) (ug:=UG) (rg:=RG) (sg:=sg₀) (material:=material)
+      (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q) (ratios:=rat) (rp:=rp₀) (rt:=rt₀)
+      (strength:=held) (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (names:=names) (doors:=dsGap)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=oldCap) (τ:=τ)
+      ord frame nom starts j ηRow r tol Kname qRad
+      (fun m₀ N₀ => (atLow.choose_spec.2.2 m₀ N₀).choose) := by
+  classical
+  intro j nomTicket Kname ζ ηRow limitE hηRow purchased αCore kp κ atLow r tol
+  have oneGrade : 1≤j := le_max_left 1 requestedJ
+  have limitEPos : 0<limitE :=
+    div_pos (lt_min hρ hδ) (by nlinarith only [nomTicket.choose_spec.1])
+  obtain ⟨L₀,α₀,rD,hL₀,hα₀,hrD,oneD,atGuard⟩ := elect_original_tight_polar_history
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (atlas:=ag) (names:=names) j unitCut refSmooth refImm regular ranged hsf hds hd outer layer
+    firsts hn hz solved debits
+  refine ⟨L₀,α₀,min rD r,hL₀,hα₀,lt_min hrD atLow.choose_spec.1,
+    (min_le_left _ _).trans oneD,min_le_right _ _,?_⟩
+  intro guard hg inside comparison velocity
+  obtain ⟨blocks,blockReceipts,mc,mcPos,metricAt,atRequest⟩ :=
+    atGuard guard hg (inside.trans (min_le_left _ _)) comparison velocity
+  refine ⟨blocks,blockReceipts,mc,mcPos,metricAt,?_⟩
+  intro request req analytic hα gradeHigh
+  obtain ⟨ug,rg,charge,posCharge,hldFloor,floorOne,atStrength⟩ := atRequest request req
+  refine ⟨ug,rg,charge,posCharge,?_⟩
+  intro zeroTime roomTable roomDebit roomMaterialAt shapePay
+  refine ⟨max hldFloor shapePay.choose,floorOne.trans (le_max_left _ _),?_⟩
+  intro held big radialTicket qRad rRad limitTau
+  have large : shapePay.choose≤held := (le_max_right _ _).trans big
+  have limitTauPos : 0<limitTau :=
+    div_pos limitEPos (by linarith only [radialTicket.choose_spec.1])
+  obtain ⟨ax,hx,initialPrice,hinit,B₀,low,hl,stages,hs,col,hc,fund,hf,hist,fees,bill,hb,pick⟩ :=
+    atStrength held ((le_max_left _ _).trans big)
+  refine ⟨ax,hx,initialPrice,hinit,B₀,low,hl,stages,hs,col,hc,fund,hf,hist,fees,bill,hb,?_⟩
+  let Idx := ↥rg.centers
+  let prices := fun l : Idx =>
+    fundedShapePrices (fees (rg.chart l.val)) (hist (rg.chart l.val))
+      j bCount qFrame B₀ low hl ⟨col,hc.le⟩ ⟨bill,hb⟩ ⟨ax,hx.le⟩ 2
+  let lowBuy := fun l : Idx => exists_funded_low_shape_columns
+    (n:=n) (d:=criticalDim n) (p:=criticalDim n) (q:=qFrame) (Reg:=Register n)
+    (Lab:=physicalTerminalLabels (Hdebit ε (fun _=>1) 1 1 1))
+    (Donor:=Fin bCount) (Copy:=Fin 2) (prices l)
+  let late := shapePay.choose_spec.2 held large prices
+  let amp (l : Idx) := min (lowBuy l).choose ((lowBuy l).choose_spec.2.choose)⁻¹
+  have ampPos (l : Idx) : 0<amp l :=
+    lt_min (lowBuy l).choose_spec.1 (inv_pos.mpr (lowBuy l).choose_spec.2.choose_spec.1)
+  obtain ⟨tCol,ptCol,aCol,paCol,_,_,payCol⟩ :=
+    finite_polar_terminal_caps (Finset.univ : Finset Idx) amp (fun _ => (1:ℝ))
+      (fun l _ => ampPos l) (fun _ _ => zero_lt_one)
+  obtain ⟨polarMax,ppolar,payPolar⟩ :=
+    CriticalEmbedding.Installation.TerminalSampledShape.native_common_polar_slope_cap prices
+  let axis := 2*(1+(2:ℝ))*ax
+  have axisNN : 0≤axis := mul_nonneg (by norm_num) hx.le
+  have da : 0<1+axis := by linarith
+  let tCeil := min tCol (min late.choose (min limitTau ((1+axis)⁻¹)))
+  let aCeil := min aCol (min late.choose polarMax)
+  have pt : 0<tCeil :=
+    lt_min ptCol (lt_min late.choose_spec.1 (lt_min limitTauPos (inv_pos.mpr da)))
+  have pa : 0<aCeil := lt_min paCol (lt_min late.choose_spec.1 ppolar)
+  obtain ⟨τ,hτ,τcap,t,ht,maxA,posA,Aunder,price,hprice,graph⟩ := pick tCeil pt aCeil pa
+  have τCol := τcap.trans (min_le_left _ _)
+  have τrest := τcap.trans (min_le_right _ _)
+  have τLate := τrest.trans (min_le_left _ _)
+  have τCaps := τrest.trans (min_le_right _ _)
+  have τSmall := τCaps.trans (min_le_left _ _)
+  have axisRoom : τ*axis≤1 :=
+    (mul_le_mul_of_nonneg_left (show axis≤1+axis by linarith) hτ.1.le).trans
+      ((le_div_iff₀ da).mp (by simpa only [one_div] using τCaps.trans (min_le_right _ _)))
+  refine ⟨τ,hτ,τSmall,t,ht,maxA,posA,price,hprice,?_⟩
+  intro A hA
+  have Aroom := hA.2.le.trans Aunder
+  have acol := Aroom.trans (min_le_left _ _)
+  have Arest := Aroom.trans (min_le_right _ _)
+  have prodPos : 0<∏ k,t k := Finset.prod_pos (fun k _ => (ht k).1)
+  have prodOne : ∏ k,t k≤1 :=
+    Finset.prod_le_one₀ (fun k _ => (ht k).1.le) (fun k _ => (ht k).2)
+  have μPos : 0<A*totalRatio τ t := mul_pos hA.1 (mul_pos hτ.1 prodPos)
+  have μA : A*totalRatio τ t≤A :=
+    mul_le_of_le_one_right hA.1.le ((mul_le_of_le_one_right hτ.1.le prodOne).trans hτ.2)
+  have μLate := μA.trans (Arest.trans (min_le_left _ _))
+  have polar l := payPolar l _ μPos (μA.trans (Arest.trans (min_le_right _ _)))
+  obtain ⟨η,hη,u,pl,strong⟩ := graph A hA
+  obtain ⟨sg₀,atWidth⟩ := strong
+  refine ⟨η,hη,u,?_⟩
+  intro rat rp₀ rt₀ H
+  refine ⟨pl,sg₀,?_⟩
+  intro capU ceiling hCeil
+  let joint := min ceiling (min capU.choose (min rRad limitE))
+  have hJoint : 0<joint :=
+    lt_min hCeil (lt_min capU.choose_spec.1
+      (lt_min radialTicket.choose_spec.2.choose_spec.1 limitEPos))
+  obtain ⟨base,hbase,baseOne,horiz,widths,pulse,e,payment,dsGap,entrance,heightOk,
+    first,analyticAt,axisAt,err₀,init₀,fixed,oldCap,oldBound,reads,starts,components⟩ :=
+    atWidth joint hJoint
+  have requestedBase := hbase.trans (min_le_left _ _)
+  have restB := hbase.trans (min_le_right _ _)
+  have baseU := restB.trans (min_le_left _ _)
+  have br := restB.trans (min_le_right _ _)
+  have baseRad := br.trans (min_le_left _ _)
+  have eNamed := payment.terminal_below_base.trans baseU
+  have eLimit := payment.terminal_below_base.trans (br.trans (min_le_right _ _))
+  have past (k : ℕ) (hk : k≤bCount) : (previousWidth base widths k:ℝ)≤base := by
+    induction k with
+    | zero => exact le_rfl
+    | succ k ih =>
+      let i : Fin bCount := ⟨k,by omega⟩
+      rw [show k+1=i.val+1 from rfl,previousWidth_succ]
+      exact (payment.ordinary_nesting i).trans (ih (by omega))
+  have pulseBelow := payment.pulse_nesting.trans (past bCount le_rfl)
+  have pulseOne := pulseBelow.trans baseOne
+  obtain ⟨eOne,_,_,elliptic,_,_⟩ := entrance (fun _ => 0)
+  refine ⟨base,requestedBase,baseOne,baseRad,widths,pulse,e,pulseBelow,eNamed,eLimit,?_⟩
+  intro data₀ cols₀ bank₀ initial₀ entryD run₀
+  refine ⟨payment,dsGap,oldCap,oldBound,starts,?_,?_⟩
+  · have dq : 0<qRad+1 := by linarith only [radialTicket.choose_spec.1]
+    have dk : 0<8*(Kname+1) := by linarith only [nomTicket.choose_spec.1]
+    have radialUnder : τ*qRad≤limitE :=
+      (mul_le_mul_of_nonneg_left (show qRad≤qRad+1 by linarith) hτ.1.le).trans
+        ((le_div_iff₀ dq).mp τSmall)
+    have scale : (e:ℝ)+τ*qRad≤2*limitE := by linarith only [eLimit,radialUnder]
+    have exactE : limitE*(8*(Kname+1))=min ρCell δCell := div_mul_cancel₀ _ dk.ne'
+    change 4*(min ρCell δCell/16)+Kname*((e:ℝ)+τ*qRad)≤min ρCell δCell
+    nlinarith only [exactE,limitEPos.le,(lt_min hρ hδ).le,
+      mul_le_mul_of_nonneg_left scale nomTicket.choose_spec.1]
+  · have rates := paid_chart_rate_identities ug data₀ bank₀ initial₀
+      (blocks.block 0).grade t τ (entryD/4) A base widths pulse e payment
+    have hpre := (payment.smooth_immersed (bCount+1)).1
+    have entryOne : entryD≤1 := (installedQuarticAmplitude_spec ag blocks analytic hα guard hg).2.1.le
+    have den : 1≤(bCount:ℝ)+2 := by linarith [Nat.cast_nonneg (α:=ℝ) bCount]
+    have τsq : τ^2≤τ := by
+      nlinarith only [mul_nonneg hτ.1.le (sub_nonneg.mpr hτ.2)]
+    have oldTau : oldCap≤τ :=
+      oldBound.trans ((div_le_iff₀ (zero_lt_one.trans_le den)).mpr
+        (((mul_le_of_le_one_right (sq_nonneg τ)
+          (show entryD/4≤1 by linarith only [entryOne])).trans τsq).trans
+            (le_mul_of_one_le_right hτ.1.le den)))
+    have smallRoom (l : Idx) :=
+      (payCol τ A entryD oldCap t ⟨hτ.1,τCol⟩ ⟨hA.1,acol⟩ ht
+        entryOne oldBound l (Finset.mem_univ l)).1
+    have lowAmp (l : Idx) : A*totalRatio τ t≤(lowBuy l).choose :=
+      (smallRoom l).trans (min_le_left _ _)
+    have lowDC (l : Idx) : (A*totalRatio τ t)*(lowBuy l).choose_spec.2.choose≤1 := by
+      apply (le_div_iff₀ (lowBuy l).choose_spec.2.choose_spec.1).mp
+      simpa only [one_div] using (smallRoom l).trans (min_le_right _ _)
+    exact native_funded_grouped_mean_rooms
+      (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg₀) (material:=material)
+      (b:=b) (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
+      (ratios:=fun k : Fin bCount => prefixRatio t k.castSucc)
+      (rp:=prefixRatio t (Fin.last bCount)) (rt:=totalRatio τ t) (strength:=held)
+      (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (names:=names) (doors:=dsGap)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (J:=gradeHigh)
+      (charge:=charge) (fund:=fund) (cap:=oldCap) (τ:=τ)
+      chartDesc sectors ord frame frameOn refSmooth refImm nom regNom ontoNom fullNom regOpen readOpen
+      padM compactPad inChartPad seenPad base pulseBelow
+      Lbook aBook rBase ηRow haBook hrBase hrOne book hηRow
+      j oneGrade (le_max_left _ _) (A/(base:ℝ)) B₀ low (div_pos hA.1 base.property) hl
+      ⟨col,hc.le⟩ ⟨bill,hb⟩ ⟨ax,hx.le⟩ hist fees regular ranged outer layer solved hn hz
+      hpre heightOk.1 elliptic.relative (fun centers => (first centers).1)
+      rates.1 rates.2.1 rates.2.2.1 rates.2.2.2 pulseOne eOne posCharge gain gainTol hGain
+      starts components reads (fun l => axisAt l.val l.property)
+      large (oldTau.trans τLate) τLate μLate polar axisRoom lowAmp lowDC baseRad eNamed
+
+#print axioms native_funded_room_history_result
+#print axioms native_funded_rooms_from_tight_history
+
 
 end FundedGroupedPoint
 
