@@ -8,6 +8,10 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Fourier.Inversion
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import CriticalEmbedding.Endpoint.PhysicalHermiteTransport
@@ -31647,6 +31651,71 @@ section PhysicalHermiteUniqueness
 open MeasureTheory
 open scoped FourierTransform RealInnerProductSpace
 
+private theorem physical_gaussian_moments_fourier_zero {V : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    (f : V → ℂ) (integrable : Integrable f)
+    (a : ℝ) (positive : 0 < a)
+    (moments : ∀ w : V, ∀ k : ℕ, (∫ x : V,
+      ((inner ℝ x w : ℝ) : ℂ)^k*((Real.exp (-a*‖x‖^2) : ℂ)*f x)) = 0) :
+    𝓕 (fun x : V ↦ (Real.exp (-a*‖x‖^2) : ℂ)*f x) = 0 := by
+  let g := fun x : V ↦ (Real.exp (-a*‖x‖^2) : ℂ)*f x
+  have sg : AEStronglyMeasurable g (volume : Measure V) :=
+    (show Continuous (fun x : V ↦ (Real.exp (-a*‖x‖^2) : ℂ)) by fun_prop).aestronglyMeasurable.mul integrable.aestronglyMeasurable
+  have ng (x : V) : ‖g x‖ = Real.exp (-a*‖x‖^2)*‖f x‖ := by
+    simp only [g,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos (Real.exp_pos _)]
+  change 𝓕 g = 0
+  funext w
+  let c : ℂ := ((-2*Real.pi : ℝ) : ℂ)*Complex.I
+  let Z := fun x : V ↦ c*((inner ℝ x w : ℝ):ℂ)
+  let D := ‖c‖*‖w‖
+  have zbound (x : V) : ‖Z x‖ ≤ D*‖x‖ := by
+    rw [show ‖Z x‖ = ‖c‖*|inner ℝ x w| by simp [Z,Complex.norm_real,Real.norm_eq_abs]]
+    exact (mul_le_mul_of_nonneg_left (abs_real_inner_le_norm x w) (norm_nonneg c)).trans_eq (by
+      dsimp only [D]; ring)
+  let term := fun (k : ℕ) (x : V) ↦ (Z x)^k/(k.factorial:ℂ)*g x
+  let bound := fun (k : ℕ) (x : V) ↦ ‖Z x‖^k/(k.factorial:ℝ)*‖g x‖
+  have sums (x : V) : HasSum (fun k ↦ bound k x) (Real.exp ‖Z x‖ * ‖g x‖) := by
+    simpa only [bound,Real.exp_eq_exp_ℝ] using (NormedSpace.expSeries_div_hasSum_exp ‖Z x‖).mul_right ‖g x‖
+  have payable : Integrable (fun x ↦ ∑' k, bound k x) := by
+    rw [show (fun x ↦ ∑' k, bound k x) = (fun x ↦ Real.exp ‖Z x‖*‖g x‖) from
+      funext (fun x ↦ (sums x).tsum_eq)]
+    have major := integrable.norm.const_mul (Real.exp (D^2/(4*a)))
+    apply major.mono' ((show Continuous (fun x : V ↦ Real.exp ‖Z x‖) by dsimp [Z]; fun_prop).aestronglyMeasurable.mul sg.norm)
+    filter_upwards [] with x
+    rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (Real.exp_pos _).le (norm_nonneg _)),ng,
+      ← mul_assoc,← Real.exp_add]
+    apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+    apply Real.exp_le_exp.mpr
+    have first := add_le_add_right (zbound x) (-a*‖x‖^2)
+    apply first.trans
+    apply (le_div_iff₀ (show 0<4*a by positivity)).mpr
+    nlinarith only [sq_nonneg (2*a*‖x‖-D)]
+  have interchange : HasSum (fun k ↦ ∫ x : V, term k x)
+      (∫ x : V, Complex.exp (Z x)*g x) :=
+    hasSum_integral_of_dominated_convergence bound
+      (fun k ↦ (show Continuous (fun x : V ↦ (Z x)^k/(k.factorial:ℂ)) by dsimp [Z]; fun_prop).aestronglyMeasurable.mul sg)
+      (fun k ↦ ae_of_all _ (fun x ↦ by simp [term,bound,norm_mul,norm_div,norm_pow]))
+      (ae_of_all _ (fun x ↦ (sums x).summable)) payable
+      (ae_of_all _ (fun x ↦ by simpa only [term,Complex.exp_eq_exp_ℂ] using
+        (NormedSpace.expSeries_div_hasSum_exp (Z x)).mul_right (g x)))
+  have coeff (k : ℕ) : (∫ x : V, term k x) = 0 := by
+    have formula (x : V) : term k x = (c^k/(k.factorial:ℂ))*
+        (((inner ℝ x w : ℝ):ℂ)^k*g x) := by
+      dsimp [term,Z]; rw [mul_pow]; ring
+    have hz : (∫ x : V, ((inner ℝ x w : ℝ):ℂ)^k*g x) = 0 := moments w k
+    simp_rw [formula]
+    rw [integral_const_mul,hz,mul_zero]
+  have zero := interchange.tsum_eq.symm
+  simp only [coeff,tsum_zero] at zero
+  rw [Real.fourier_eq']
+  change (∫ x : V, Complex.exp (((-2*Real.pi*inner ℝ x w : ℝ):ℂ)*Complex.I)*g x) = 0
+  have character (x : V) : Z x = ((-2*Real.pi*inner ℝ x w : ℝ):ℂ)*Complex.I := by
+    dsimp only [Z,c]
+    push_cast
+    ring
+  simpa only [character] using zero
+
 /-- Directional polynomial moments of a Gaussian-weighted physical field
 determine the whole field. The exponential series of each Fourier
 character is integrated against the same Gaussian and the original
@@ -31666,57 +31735,7 @@ theorem physical_gaussian_directional_moments_unique {V : Type*}
   have ig : Integrable g := integrable.mono sg.aestronglyMeasurable (ae_of_all _ fun x ↦ by
     rw [ng]
     exact mul_le_of_le_one_left (norm_nonneg _) (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr positive.le) (sq_nonneg _))))
-  have vanished : 𝓕 g = 0 := by
-    funext w
-    let c : ℂ := ((-2*Real.pi : ℝ) : ℂ)*Complex.I
-    let Z := fun x : V ↦ c*((inner ℝ x w : ℝ):ℂ)
-    let D := ‖c‖*‖w‖
-    have zbound (x : V) : ‖Z x‖ ≤ D*‖x‖ := by
-      rw [show ‖Z x‖ = ‖c‖*|inner ℝ x w| by simp [Z,Complex.norm_real,Real.norm_eq_abs]]
-      exact (mul_le_mul_of_nonneg_left (abs_real_inner_le_norm x w) (norm_nonneg c)).trans_eq (by
-        dsimp only [D]; ring)
-    let term := fun (k : ℕ) (x : V) ↦ (Z x)^k/(k.factorial:ℂ)*g x
-    let bound := fun (k : ℕ) (x : V) ↦ ‖Z x‖^k/(k.factorial:ℝ)*‖g x‖
-    have sums (x : V) : HasSum (fun k ↦ bound k x) (Real.exp ‖Z x‖ * ‖g x‖) := by
-      simpa only [bound,Real.exp_eq_exp_ℝ] using (NormedSpace.expSeries_div_hasSum_exp ‖Z x‖).mul_right ‖g x‖
-    have payable : Integrable (fun x ↦ ∑' k, bound k x) := by
-      rw [show (fun x ↦ ∑' k, bound k x) = (fun x ↦ Real.exp ‖Z x‖*‖g x‖) from
-        funext (fun x ↦ (sums x).tsum_eq)]
-      have major := integrable.norm.const_mul (Real.exp (D^2/(4*a)))
-      apply major.mono' (by dsimp [Z]; fun_prop)
-      filter_upwards [] with x
-      rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (Real.exp_pos _).le (norm_nonneg _)),ng,
-        ← mul_assoc,← Real.exp_add]
-      apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
-      apply Real.exp_le_exp.mpr
-      have first := add_le_add_right (zbound x) (-a*‖x‖^2)
-      apply first.trans
-      apply (le_div_iff₀ (show 0<4*a by positivity)).mpr
-      nlinarith only [sq_nonneg (2*a*‖x‖-D)]
-    have interchange : HasSum (fun k ↦ ∫ x : V, term k x)
-        (∫ x : V, Complex.exp (Z x)*g x) :=
-      hasSum_integral_of_dominated_convergence bound
-        (fun k ↦ by dsimp [term,Z]; fun_prop)
-        (fun k ↦ ae_of_all _ (fun x ↦ by simp [term,bound,norm_mul,norm_div,norm_pow]))
-        (ae_of_all _ (fun x ↦ (sums x).summable)) payable
-        (ae_of_all _ (fun x ↦ by simpa only [term,Complex.exp_eq_exp_ℂ] using
-          (NormedSpace.expSeries_div_hasSum_exp (Z x)).mul_right (g x)))
-    have coeff (k : ℕ) : (∫ x : V, term k x) = 0 := by
-      have formula (x : V) : term k x = (c^k/(k.factorial:ℂ))*
-          (((inner ℝ x w : ℝ):ℂ)^k*g x) := by
-        dsimp [term,Z]; rw [mul_pow]; ring
-      have hz : (∫ x : V, ((inner ℝ x w : ℝ):ℂ)^k*g x) = 0 := moments w k
-      simp_rw [formula]
-      rw [integral_const_mul,hz,mul_zero]
-    have zero := interchange.tsum_eq.symm
-    simp only [coeff,tsum_zero] at zero
-    rw [Real.fourier_eq']
-    change (∫ x : V, Complex.exp (((-2*Real.pi*inner ℝ x w : ℝ):ℂ)*Complex.I)*g x) = 0
-    have character (x : V) : Z x = ((-2*Real.pi*inner ℝ x w : ℝ):ℂ)*Complex.I := by
-      dsimp only [Z,c]
-      push_cast
-      ring
-    simpa only [character] using zero
+  have vanished : 𝓕 g = 0 := physical_gaussian_moments_fourier_zero f integrable a positive moments
   have fi : Integrable (𝓕 g) := by rw [vanished]; simp
   have inverse := sg.fourierInv_fourier_eq ig fi
   have zeroG : g = 0 := by simpa [vanished] using inverse.symm
@@ -31982,11 +32001,244 @@ theorem physical_finite_hermite_coefficient (s : Finset (Fin n→ℕ)) (c : (Fin
   simp_rw [one]
   simp
 
+open scoped FourierTransform RealInnerProductSpace
+
+/-- Both the mass and the normalization of the Cartesian evaluation are real. -/
+private theorem physical_hermite_real_eval (k : ℕ) (x : ℝ) :
+    ∃s : ℝ,(normalizedHermite k).eval (x:ℂ)=(s:ℂ) := by
+  let p : ℝ[X] := Polynomial.C (Real.sqrt (k.factorial:ℝ))⁻¹ *
+    (Polynomial.hermite k).map (Int.castRingHom ℝ)
+  have mapped : p.map Complex.ofRealHom=normalizedHermite k := by
+    have cmp : Complex.ofRealHom.comp (Int.castRingHom ℝ) = Int.castRingHom ℂ := Subsingleton.elim _ _
+    simp [p,normalizedHermite,hermiteFactorialNormalizer,hermiteMode,Polynomial.map_map,cmp]
+  refine ⟨p.eval x,?_⟩
+  rw [←mapped]
+  exact Polynomial.eval_map_apply (p:=p) (f:=Complex.ofRealHom) x
+
+private theorem physical_hermite_eval_product (α : Fin n→ℕ) (x : Model) :
+    MvPolynomial.eval (fun i ↦ (x i:ℂ)) (tensorHermiteMode α)=
+      ∏i,(normalizedHermite (α i)).eval (x i:ℂ) := by
+  let assign := MvPolynomial.aeval (R:=ℂ) (fun i : Fin n ↦ (x i:ℂ))
+  change assign (∏i,Polynomial.aeval (MvPolynomial.X i : MvPolynomial (Fin n) ℂ)
+    (normalizedHermite (α i))) = _
+  rw [map_prod]
+  apply Finset.prod_congr rfl
+  intro i _
+  simpa only [assign,MvPolynomial.aeval_X,Polynomial.coe_aeval_eq_eval] using
+    (Polynomial.aeval_algHom_apply assign (MvPolynomial.X i) (normalizedHermite (α i))).symm
+
+private theorem physical_hermite_eval_conj (α : Fin n→ℕ) (x : Model) :
+    (starRingEnd ℂ) (MvPolynomial.eval (fun i ↦ (x i:ℂ)) (tensorHermiteMode α))=
+      MvPolynomial.eval (fun i ↦ (x i:ℂ)) (tensorHermiteMode α) := by
+  rw [physical_hermite_eval_product,map_prod]
+  apply Finset.prod_congr rfl
+  intro i _
+  obtain ⟨s,read⟩:=physical_hermite_real_eval (α i) (x i)
+  rw [read,Complex.conj_ofReal]
+
+/-- Lebesgue-square-integrable physical fields synthesized from arbitrary
+square-summable Cartesian occupations. The factors in the displayed field
+are the original Hermite evaluations, the square root of the Gaussian
+density, and its exact volume normalization. -/
+theorem physical_hermite_l2_synthesis :
+    let Z := Real.sqrt ((Real.sqrt (2*Real.pi))^n)
+    let packet := fun (α : Fin n → ℕ) (x : Model) ↦
+      ((Z⁻¹:ℝ):ℂ)*MvPolynomial.eval (fun i ↦ (x i:ℂ)) (tensorHermiteMode α)*
+        (Real.exp (-‖x‖^2/4):ℂ)
+    ∃ B : (Fin n → ℕ) → Lp ℂ 2 (volume : Measure Model),
+      (∀ α, (B α : Model→ℂ) =ᵐ[volume] packet α) ∧ Orthonormal ℂ B ∧
+      ∃ synth : lp (fun _ : Fin n → ℕ ↦ ℂ) 2 →ₗᵢ[ℂ] Lp ℂ 2 (volume : Measure Model),
+        ∀ coeff, HasSum (fun α ↦ coeff α • B α) (synth coeff) := by
+  classical
+  intro Z packet
+  let H := fun (α : Fin n → ℕ) (x : Model) ↦ MvPolynomial.eval (fun i ↦ (x i:ℂ)) (tensorHermiteMode α)
+  let weight := fun (x : Model) ↦ (Real.exp (-(1/2:ℝ)*‖x‖^2):ℂ)
+  let scale : ℂ := ((Z⁻¹:ℝ):ℂ)^2
+  have zpos : 0<Z := Real.sqrt_pos.mpr (pow_pos (Real.sqrt_pos.mpr (mul_pos (by norm_num) Real.pi_pos)) _)
+  have tidy : scale*((Real.sqrt (2*Real.pi):ℝ):ℂ)^n=1 := by
+    have exactSq : Z^2=(Real.sqrt (2*Real.pi))^n := Real.sq_sqrt (by positivity)
+    have zcast : (↑Z:ℂ)^2=((Real.sqrt (2*Real.pi):ℝ):ℂ)^n := by exact_mod_cast exactSq
+    dsimp only [scale]
+    rw [←zcast,Complex.ofReal_inv,inv_pow,inv_mul_cancel₀ (pow_ne_zero 2 (Complex.ofReal_ne_zero.mpr zpos.ne'))]
+  have factor (α : Fin n→ℕ) (x : Model) : H α x=∏i,(normalizedHermite (α i)).eval (x i:ℂ) :=
+    physical_hermite_eval_product α x
+  have realH (α) (x : Model) : (starRingEnd ℂ) (H α x)=H α x := physical_hermite_eval_conj α x
+  have square (x : Model) :
+      (Real.exp (-‖x‖^2/4):ℂ)*(Real.exp (-‖x‖^2/4):ℂ)=weight x := by
+    rw [←Complex.ofReal_mul,←Real.exp_add]
+    dsimp only [weight]
+    congr 2
+    ring
+  have paired (α δ) (x : Model) : inner ℂ (packet α x) (packet δ x) =
+      scale*((H α x*H δ x)*weight x) := by
+    change inner ℂ (((Z⁻¹:ℝ):ℂ)*H α x*(Real.exp (-‖x‖^2/4):ℂ))
+      (((Z⁻¹:ℝ):ℂ)*H δ x*(Real.exp (-‖x‖^2/4):ℂ))=_
+    simp only [RCLike.inner_apply,map_mul,Complex.conj_ofReal,realH]
+    rw [←square]
+    dsimp only [scale]
+    ring
+  have regular (α) : Continuous (packet α) := by
+    change Continuous (fun x : Model ↦ ((Z⁻¹:ℝ):ℂ)*H α x*(Real.exp (-‖x‖^2/4):ℂ))
+    simp_rw [factor]
+    fun_prop
+  have integrable (α) : MemLp (packet α) 2 (volume : Measure Model) := by
+    apply (memLp_two_iff_integrable_sq_norm (regular α).aestronglyMeasurable).mpr
+    have diag : Integrable (fun x : Model ↦ (H α x*H α x)*weight x) := by
+      by_contra bad
+      have value := physical_tensor_hermite_gram α α
+      change (∫ x : Model,(H α x*H α x)*weight x)=_ at value
+      rw [integral_undef bad,if_pos rfl] at value
+      exact (pow_ne_zero n (Complex.ofReal_ne_zero.mpr
+        (Real.sqrt_pos.mpr (mul_pos (by norm_num) Real.pi_pos)).ne')) value.symm
+    have ii : Integrable (fun x : Model ↦ inner ℂ (packet α x) (packet α x)) := by
+      simp_rw [paired]
+      exact diag.const_mul scale
+    simpa [inner_self_eq_norm_sq_to_K,norm_pow] using ii.norm
+  let B := fun α ↦ (integrable α).toLp (packet α)
+  have exposed (α) : (B α:Model→ℂ) =ᵐ[volume] packet α := (integrable α).coeFn_toLp
+  have orth : Orthonormal ℂ B := by
+    rw [orthonormal_iff_ite]
+    intro α δ
+    rw [MeasureTheory.L2.inner_def]
+    calc
+      _ = ∫ x : Model, inner ℂ (packet α x) (packet δ x) := by
+        apply integral_congr_ae
+        filter_upwards [exposed α,exposed δ] with x a b
+        rw [a,b]
+      _ = scale*(if α=δ then ((Real.sqrt (2*Real.pi):ℝ):ℂ)^n else 0) := by
+        simp_rw [paired]
+        rw [integral_const_mul]
+        exact congrArg (scale*·) (physical_tensor_hermite_gram α δ)
+      _ = _ := by split_ifs <;> simp [tidy]
+  exact ⟨B,exposed,orth,orth.orthogonalFamily.linearIsometry,fun coeff ↦ by
+    simpa only [LinearIsometry.toSpanSingleton_apply] using orth.orthogonalFamily.hasSum_linearIsometry coeff⟩
+
+open FourierTransform in
+private theorem physical_integrable_fourier_unique (f : Model→ℂ) (hf : Integrable f)
+    (zero : 𝓕 f=0) : ∀ᵐ x ∂(volume : Measure Model), f x=0 := by
+  apply ae_eq_zero_of_integral_contDiff_smul_eq_zero hf.locallyIntegrable
+  intro g smooth support
+  have sc : HasCompactSupport (Complex.ofRealCLM ∘ g) := support.comp_left rfl
+  let q : SchwartzMap Model ℂ := sc.toSchwartzMap (show ContDiff ℝ ∞ (Complex.ofRealCLM ∘ g) by fun_prop)
+  let inv : SchwartzMap Model ℂ := 𝓕⁻ q
+  have recovers : 𝓕 (inv : Model→ℂ) = (q:Model→ℂ) := by
+    change ((𝓕 (𝓕⁻ q) : SchwartzMap Model ℂ) : Model→ℂ)=(q:Model→ℂ)
+    rw [FourierTransform.fourier_fourierInv_eq]
+  have pairing : (∫x:Model,𝓕 (inv:Model→ℂ) x * f x) =
+      ∫x:Model,inv x * 𝓕 f x := by
+    simpa using! VectorFourier.integral_bilin_fourierIntegral_eq_flip
+      (ContinuousLinearMap.mul ℂ ℂ) (L:=innerₗ Model) continuous_fourierChar continuous_inner inv.integrable hf
+  rw [recovers,zero] at pairing
+  have killed : (∫x:Model,q x*f x)=0 := by simpa using pairing
+  have point (x : Model) : g x • f x = q x*f x := by
+    change g x • f x = (g x:ℂ)*f x
+    rw [Complex.real_smul]
+  simpa only [point] using killed
+
+/-- The original Cartesian Hermite functions constitute a complete basis of physical
+Lebesgue L². In particular the coefficients of any Schwartz forcing reconstruct that
+same forcing in L². -/
+theorem physical_hermite_l2_basis :
+    let Z := Real.sqrt ((Real.sqrt (2*Real.pi))^n)
+    ∃ B : HilbertBasis (Fin n→ℕ) ℂ (Lp ℂ 2 (volume : Measure Model)),
+      (∀ α, (B α : Model→ℂ) =ᵐ[volume] fun x ↦
+        ((Z⁻¹:ℝ):ℂ)*MvPolynomial.eval (fun i ↦ (x i:ℂ)) (tensorHermiteMode α)*
+          (Real.exp (-‖x‖^2/4):ℂ)) ∧
+      ∀ f : SchwartzMap Model ℂ, HasSum (fun α ↦ (B.repr (f.toLp 2 volume) α) • B α) (f.toLp 2 volume) := by
+  classical
+  intro Z
+  obtain ⟨B,exposed,orth,_⟩:=physical_hermite_l2_synthesis (n:=n)
+  let val := fun (q : MvPolynomial (Fin n) ℂ) (x : Model) ↦ MvPolynomial.eval (fun i ↦ (x i:ℂ)) q
+  let fourth := fun x : Model ↦ (Real.exp (-‖x‖^2/4):ℂ)
+  let eighth := fun x : Model ↦ (Real.exp (-(1/8:ℝ)*‖x‖^2):ℂ)
+  have two (x:Model) : eighth x*eighth x=fourth x := by
+    dsimp only [eighth,fourth]
+    rw [←Complex.ofReal_mul,←Real.exp_add]
+    congr 2
+    ring
+  have zpos : 0<Z := Real.sqrt_pos.mpr (pow_pos (Real.sqrt_pos.mpr (mul_pos (by norm_num) Real.pi_pos)) _)
+  have spanTest : (Submodule.span ℂ (Set.range B))ᗮ=⊥ := by
+    apply le_antisymm _ bot_le
+    intro F hF
+    change F=0
+    let test := fun q (x : Model) ↦ val q x*(fourth x*F x)
+    let vanish : Submodule ℂ (MvPolynomial (Fin n) ℂ) :=
+      { carrier:= {q | Integrable (test q) ∧ (∫x:Model,test q x)=0}
+        zero_mem':=by simp [test,val]
+        add_mem':=by
+          rintro a b ⟨ia,ha⟩ ⟨ib,hb⟩
+          have adds : test (a+b)=test a+test b := by funext x; simp [test,val,add_mul]
+          change Integrable (test (a+b)) ∧ (∫x:Model,test (a+b) x)=0
+          rw [adds]
+          exact ⟨ia.add ib,by rw [integral_add ia ib,ha,hb,add_zero]⟩
+        smul_mem':=by
+          rintro c a ⟨ia,ha⟩
+          have scalar : test (c • a)=fun x ↦ c*test a x := by funext x; simp [test,val,MvPolynomial.smul_eq_C_mul,mul_assoc]
+          change Integrable (test (c • a)) ∧ (∫x:Model,test (c • a) x)=0
+          rw [scalar,integral_const_mul,ha,mul_zero]
+          exact ⟨ia.const_mul c,rfl⟩ }
+    have modes (α) : tensorHermiteMode α∈vanish := by
+      have zero : inner ℂ (B α) F=0 := hF (B α) (Submodule.subset_span ⟨α,rfl⟩)
+      have same : test (tensorHermiteMode α) =ᵐ[volume] fun x ↦ (Z:ℂ)*inner ℂ (B α x) (F x) := by
+        filter_upwards [exposed α] with x eq
+        rw [eq]
+        dsimp only [test,val,fourth]
+        simp only [RCLike.inner_apply,map_mul,Complex.conj_ofReal,physical_hermite_eval_conj,Complex.ofReal_inv]
+        field_simp [Complex.ofReal_ne_zero.mpr zpos.ne'] <;> ring
+      change Integrable _ ∧ _=0
+      refine ⟨((MeasureTheory.L2.integrable_inner (𝕜:=ℂ) (B α) F).const_mul (Z:ℂ)).congr same.symm,?_⟩
+      rw [integral_congr_ae same,integral_const_mul,←MeasureTheory.L2.inner_def,zero,mul_zero]
+    have allPolys (q : MvPolynomial (Fin n) ℂ) : q∈vanish := by
+      have sp : Submodule.span ℂ (tensorHermiteMode (ι:=Fin n) '' {a | ∑i,a i≤q.totalDegree}) ≤ vanish :=
+        Submodule.span_le.mpr (by rintro _ ⟨a,_,rfl⟩; exact modes a)
+      rw [tensorHermiteMode_span_totalDegree] at sp
+      exact sp ((MvPolynomial.mem_restrictTotalDegree _ _ _).mpr le_rfl)
+    have i8 : Integrable (fun x:Model ↦ eighth x*F x) := by
+      have gs := integrable_floor_gaussian n (by norm_num : 0<(1/4:ℝ))
+      have fs := (memLp_two_iff_integrable_sq_norm (Lp.memLp F).aestronglyMeasurable).mp (Lp.memLp F)
+      apply (gs.add fs).mono' ((show Continuous eighth by dsimp [eighth];fun_prop).aestronglyMeasurable.mul (Lp.memLp F).aestronglyMeasurable)
+      filter_upwards [] with x
+      have sq : ‖eighth x‖^2=Real.exp (-(1/4:ℝ)*‖x‖^2) := by
+        dsimp only [eighth]
+        rw [Complex.norm_real,Real.norm_eq_abs,abs_of_pos (Real.exp_pos _),sq,←Real.exp_add]
+        congr 1
+        ring
+      change ‖eighth x*F x‖≤Real.exp (-(1/4:ℝ)*‖x‖^2)+‖F x‖^2
+      rw [norm_mul,←sq]
+      nlinarith only [sq_nonneg (‖eighth x‖-‖F x‖),sq_nonneg ‖eighth x‖,sq_nonneg ‖F x‖]
+    have vanishFour := physical_gaussian_moments_fourier_zero (fun x:Model ↦ eighth x*F x) i8
+      (1/8) (by norm_num) (fun w k ↦ by
+        let q : MvPolynomial (Fin n) ℂ := ∑ i,MvPolynomial.C ((w i : ℝ):ℂ)*MvPolynomial.X i
+        have seen (x:Model) : val q x = ((inner ℝ x w:ℝ):ℂ) := by
+          simp [val,q,PiLp.inner_apply,RCLike.inner_apply,mul_comm]
+        have mom := (allPolys (q^k)).2
+        change (∫x:Model,val (q^k) x*(fourth x*F x))=0 at mom
+        change (∫x:Model,((inner ℝ x w:ℝ):ℂ)^k*(eighth x*(eighth x*F x)))=0
+        simpa only [←mul_assoc (eighth _) (eighth _),two,
+          show ∀x,val (q^k) x=val q x^k from fun x ↦ map_pow _ _ _,seen] using mom)
+    have fourthFour : 𝓕 (fun x:Model ↦ fourth x*F x)=0 := by
+      have eq : (fun x:Model ↦ (Real.exp (-(1/8:ℝ)*‖x‖^2):ℂ)*(eighth x*F x))=(fun x ↦ fourth x*F x) :=
+        funext fun x ↦ by change eighth x*(eighth x*F x)=_;rw [←mul_assoc,two]
+      rw [←eq]
+      exact vanishFour
+    have int4 := (allPolys 1).1
+    have killed := physical_integrable_fourier_unique (fun x:Model ↦ fourth x*F x)
+      (by simpa [test,val] using int4) fourthFour
+    rw [Lp.eq_zero_iff_ae_eq_zero]
+    filter_upwards [killed] with x hx
+    exact (mul_eq_zero.mp hx).resolve_left (Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne')
+  let basis := HilbertBasis.mkOfOrthogonalEqBot orth spanTest
+  refine ⟨basis,?_,fun f ↦ basis.hasSum_repr (f.toLp 2 volume)⟩
+  intro α
+  simpa only [basis,HilbertBasis.coe_mkOfOrthogonalEqBot] using exposed α
+
 end PhysicalHermiteGram
 
 #print axioms physical_normalized_hermite_gram
 #print axioms physical_tensor_hermite_gram
 #print axioms physical_finite_hermite_coefficient
+#print axioms physical_hermite_l2_synthesis
+#print axioms physical_hermite_l2_basis
 
 /-- All the determinants used by the two-sheet sublevel bound are
 charged to the original finite book. The kernel basis is chosen once per

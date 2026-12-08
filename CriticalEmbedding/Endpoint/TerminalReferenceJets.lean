@@ -33,6 +33,18 @@ local notation "IM" => 𝓘(ℝ, X)
 local notation "IV" => 𝓘(ℝ, V)
 local notation "MetricData" => Reference.Draft.Metric n M
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev referenceJetDualSeminorm (d : ℕ) : SeminormedAddCommGroup (E d →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E d) (F := ℝ)
+
+attribute [local instance 2300] referenceJetDualSeminorm
+
+private abbrev referenceJetFormSeminorm (d : ℕ) : SeminormedAddCommGroup (ChartForm (E d)) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E d) (F := E d →L[ℝ] ℝ)
+
+attribute [local instance 2300] referenceJetFormSeminorm
+
 section ChangeOfWidth
 
 private theorem terminalObservation_point (c d : X) (s r : {x : ℝ // 0 < x}) (z : X) :
@@ -48,7 +60,7 @@ private theorem terminal_affine_jet (f : X → V) (d : X) (q b : ℝ) (hq : q �
     iteratedFDeriv ℝ j (fun y ↦ b • f (d + q • y)) z =
       (b * q^j) • iteratedFDeriv ℝ j f (d + q • z) := by
   have affine : ContDiff ℝ j (fun y : X ↦ d + q • y) := contDiff_const.add (contDiff_id.const_smul q)
-  have regular := hf.comp z affine.contDiffAt
+  have regular : ContDiffAt ℝ j (fun y : X ↦ f (d + q • y)) z := hf.comp z affine.contDiffAt
   have tensor := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling f d (inv_ne_zero hq) j z
   simp only [inv_inv] at tensor
   rw [iteratedFDeriv_const_smul_apply' regular,tensor,smul_smul]
@@ -56,46 +68,47 @@ private theorem terminal_affine_jet (f : X → V) (d : X) (q b : ℝ) (hq : q �
 /-- The uncentred terminal position of one displacement, including its
 constant value. This equality holds globally for the defined chart maps. -/
 theorem terminalStageDisplacement_eq (f : M → V) (e : OpenPartialHomeomorph M X)
-    (c d : X) (s r : {x : ℝ // 0 < x}) (λ₀ : ℝ) (hλ : λ₀ ≠ 0) :
+    (c d : X) (s r : {x : ℝ // 0 < x}) («λ₀» : ℝ) (hλ : «λ₀» ≠ 0) :
     (fun z ↦ (s : ℝ)⁻¹ • f (e.symm (c + (s : ℝ) • z))) =
-      fun z ↦ (((r : ℝ)*λ₀)/(s : ℝ)) • nativeInstallationDisplacement f e d r λ₀
+      fun z ↦ (((r : ℝ)*«λ₀»)/(s : ℝ)) • nativeInstallationDisplacement f e d r «λ₀»
         (terminalObservation d r c s z) := by
-  let P : M → V := ((s : ℝ)*λ₀)⁻¹ • f
-  have step : f = (0 : M → V) + ((s : ℝ)*λ₀) • P := by
+  let P : M → V := ((s : ℝ)*«λ₀»)⁻¹ • f
+  have step : f = (0 : M → V) + ((s : ℝ)*«λ₀») • P := by
     simp only [P,zero_add,smul_smul,mul_inv_cancel₀ (mul_ne_zero s.property.ne' hλ),one_smul]
   have recenter := installationDisplacement_recenter (0 : M → V) f P e c d s r hλ step
   rw [sub_zero] at recenter
-  have sourceWeight : λ₀ * ((s : ℝ)*λ₀)⁻¹ = (s : ℝ)⁻¹ := by
+  have sourceWeight : «λ₀» * ((s : ℝ)*«λ₀»)⁻¹ = (s : ℝ)⁻¹ := by
     field_simp [s.property.ne',hλ] <;> ring
-  have targetWeight : λ₀ * ((r : ℝ)/(s : ℝ)) = ((r : ℝ)*λ₀)/(s : ℝ) := by ring
+  have targetWeight : «λ₀» * ((r : ℝ)/(s : ℝ)) = ((r : ℝ)*«λ₀»)/(s : ℝ) := by ring
   funext z
   have atPoint := congrFun recenter z
-  change ((s : ℝ)*λ₀)⁻¹ • f (e.symm (c + (s : ℝ) • z)) =
-    ((r : ℝ)/(s : ℝ)) • nativeInstallationDisplacement f e d r λ₀ (terminalObservation d r c s z) at atPoint
-  simpa only [smul_smul,sourceWeight,targetWeight] using congrArg (fun v : V ↦ λ₀ • v) atPoint
+  change ((s : ℝ)*«λ₀»)⁻¹ • f (e.symm (c + (s : ℝ) • z)) =
+    ((r : ℝ)/(s : ℝ)) • nativeInstallationDisplacement f e d r «λ₀» (terminalObservation d r c s z) at atPoint
+  simpa only [smul_smul,sourceWeight,targetWeight] using congrArg (fun v : V ↦ «λ₀» • v) atPoint
 
 /-- Signed multilinear tensor at every positive order. The range scaling
 cancels one inverse power of the terminal-to-stage width ratio. -/
 theorem terminalStageDisplacement_jet (f : M → V) (e : OpenPartialHomeomorph M X)
-    (c d : X) (s r : {x : ℝ // 0 < x}) (λ₀ : ℝ) (hλ : λ₀ ≠ 0) (k : ℕ) (z : X)
-    (regular : ContDiffAt ℝ (k+1 : ℕ) (nativeInstallationDisplacement f e d r λ₀)
+    (c d : X) (s r : {x : ℝ // 0 < x}) («λ₀» : ℝ) (hλ : «λ₀» ≠ 0) (k : ℕ) (z : X)
+    (regular : ContDiffAt ℝ (k+1 : ℕ) (nativeInstallationDisplacement f e d r «λ₀»)
       (terminalObservation d r c s z)) :
     iteratedFDeriv ℝ (k+1) (fun y ↦ (s : ℝ)⁻¹ • f (e.symm (c + (s : ℝ) • y))) z =
-      (λ₀ * ((s : ℝ)/(r : ℝ))^k) • iteratedFDeriv ℝ (k+1) (nativeInstallationDisplacement f e d r λ₀)
+      («λ₀» * ((s : ℝ)/(r : ℝ))^k) • iteratedFDeriv ℝ (k+1) (nativeInstallationDisplacement f e d r «λ₀»)
         (terminalObservation d r c s z) := by
-  rw [terminalStageDisplacement_eq f e c d s r λ₀ hλ]
+  rw [terminalStageDisplacement_eq f e c d s r «λ₀» hλ]
   let q := (s : ℝ)/(r : ℝ)
-  let b := (r : ℝ)*λ₀/(s : ℝ)
-  have cancel : b*q = λ₀ := by dsimp [b,q]; field_simp [r.property.ne',s.property.ne'] <;> ring
-  have power : b*q^(k+1) = λ₀*q^k := by rw [pow_succ,← cancel]; ring
-  change iteratedFDeriv ℝ (k+1) (fun y ↦ b • nativeInstallationDisplacement f e d r λ₀
+  let b := (r : ℝ)*«λ₀»/(s : ℝ)
+  have cancel : b*q = «λ₀» := by dsimp [b,q]; field_simp [r.property.ne',s.property.ne'] <;> ring
+  have power : b*q^(k+1) = «λ₀»*q^k := by rw [pow_succ,← cancel]; ring
+  change iteratedFDeriv ℝ (k+1) (fun y ↦ b • nativeInstallationDisplacement f e d r «λ₀»
     ((r : ℝ)⁻¹ • (c-d) + q • y)) z = _
   rw [terminal_affine_jet _ _ q b (div_ne_zero s.property.ne' r.property.ne') (k+1) z regular,power] <;> rfl
 
 end ChangeOfWidth
 
 variable [CompactSpace M] [T2Space M]
-variable {A : BufferedScalarAtlas ι n M} {g : MetricData} {raw : M → V}
+variable {A : BufferedScalarAtlas ι n M} {g : Reference.Draft.Metric n M}
+  {raw : M → CriticalEmbedding.E (criticalDim n)}
   {grade : ℕ} {h allowance : ℝ}
 
 /-- Every terminal sample belongs to the physical chart target. This is
@@ -103,8 +116,8 @@ enough to differentiate the full displacement at its own native sample,
 even when the centre depends on the observation point. -/
 private theorem stage_sample_regular (A : BufferedScalarAtlas ι n M) (f : M → V)
     (smooth : ContMDiff IM IV ∞ f) (c : ι → X) (s r : {x : ℝ // 0 < x})
-    (a : ι) (z d : X) (hz : z ∈ A.observationSet c s a) (λ₀ : ℝ) :
-    ContDiffAt ℝ ∞ (nativeInstallationDisplacement f (A.chart a) d r λ₀)
+    (a : ι) (z d : X) (hz : z ∈ A.observationSet c s a) («λ₀» : ℝ) :
+    ContDiffAt ℝ ∞ (nativeInstallationDisplacement f (A.chart a) d r «λ₀»)
       (terminalObservation d r (c a) s z) := by
   let w := terminalObservation d r (c a) s z
   have support : c a + (s : ℝ) • z ∈ tsupport (A.cutoff a) := by
@@ -127,7 +140,9 @@ def QuarticInstallationPath.terminalIncrement (T : QuarticInstallationPath A g r
 theorem QuarticInstallationPath.terminalIncrement_step
     (T : QuarticInstallationPath A g raw grade h allowance) (i : ℕ) :
     T.F (i+1) = T.F i + ((T.s : ℝ)*1) • T.terminalIncrement i := by
-  rw [QuarticInstallationPath.terminalIncrement,mul_one,smul_smul,mul_inv_cancel₀ T.s.property.ne',one_smul]
+  have cancel : (T.s : ℝ) * (T.s : ℝ)⁻¹ = 1 := mul_inv_cancel₀ T.s.property.ne'
+  change T.F (i+1) = T.F i + ((T.s : ℝ)*1) • ((T.s : ℝ)⁻¹ • (T.F (i+1)-T.F i))
+  rw [mul_one,smul_smul,cancel,one_smul]
   abel
 
 private theorem QuarticInstallationPath.stage_smooth (T : QuarticInstallationPath A g raw grade h allowance)
@@ -173,10 +188,10 @@ theorem QuarticInstallationPath.centered_terminal_jet
   have last := T.steps.smooth_prefix first T.m le_rfl
   have rawEquality : iteratedFDeriv ℝ (k+1) (nativeReferenceMap A T.c T.s (T.F 0) a) z =
       iteratedFDeriv ℝ (k+1) (nativePosition (raw ∘ ((A.chart a).symm : X → M)) (T.c a) T.s) z := by
-    rw [nativeReferenceMap_eq_centered_jet A T.c T.s _ first a z hz _ (by omega),T.first]
-  rw [← nativeReferenceMap_eq_centered_jet A T.c T.s _ last a z hz _ (by omega),
+    rw [nativeReferenceMap_eq_centered_jet A T.c T.s _ first a z hz (k+1) (by omega),T.first]
+  rw [← nativeReferenceMap_eq_centered_jet A T.c T.s _ last a z hz (k+1) (by omega),
     nativeReferenceMap_installed_jet A T.c T.s T.F T.terminalIncrement (fun _ ↦ 1) T.m
-      (fun i _ ↦ T.terminalIncrement_step i) first (T.terminalIncrement_smooth hraw) a z hz,rawEquality]
+      (fun i _ ↦ T.terminalIncrement_step i) first (T.terminalIncrement_smooth hraw) a z hz (k+1),rawEquality]
   congr 1
   refine Finset.sum_congr rfl (fun i hi ↦ ?_)
   rw [one_smul,T.terminalIncrement_jet hraw i (Finset.mem_range.mp hi) a z hz (d i) k]
@@ -193,24 +208,18 @@ theorem QuarticInstallationPath.terminal_position_jet_budget
     ‖iteratedFDeriv ℝ (k+1)
       (nativePosition (T.F T.m ∘ ((A.chart a).symm : X → M)) (T.c a) T.s) z‖ ≤
       rawPrice + ∑ i ∈ Finset.range T.m, |T.slope i| * ((T.s : ℝ)/(T.width i : ℝ))^k * cost i := by
-  let fee := fun i ↦ |T.slope i| * ((T.s : ℝ)/(T.width i : ℝ))^k * cost i
-  have first : ContMDiff IM IV ∞ (T.F 0) := by rw [T.first]; exact hraw
-  have last := T.steps.smooth_prefix first T.m le_rfl
-  have hfirst : 1 * ‖iteratedFDeriv ℝ (k+1) (nativeReferenceMap A T.c T.s (T.F 0) a) z‖ ≤ rawPrice := by
-    rw [one_mul,nativeReferenceMap_eq_centered_jet A T.c T.s _ first a z hz _ (by omega)]
-    simpa only [T.first] using initial
-  have hstage (i : ℕ) (hi : i < T.m) : 1 * ‖iteratedFDeriv ℝ (k+1)
-      (T.terminalIncrement i ∘ ((A.nativeCharts T.c T.s a).symm : X → M)) z‖ ≤ fee i := by
-    obtain ⟨d,measured⟩ := stages i hi
-    have ratio := (div_pos T.s.property (T.width i).property).le
-    rw [one_mul,T.terminalIncrement_jet hraw i hi a z hz d k,norm_smul,Real.norm_eq_abs,abs_mul,
-      abs_of_nonneg (pow_nonneg ratio k)]
-    exact mul_le_mul_of_nonneg_left measured (mul_nonneg (abs_nonneg _) (pow_nonneg ratio k))
-  have bound := installed_firstArray_jet_budget A T.c T.s T.F T.terminalIncrement (fun _ ↦ 1) T.m
-    (fun i _ ↦ T.terminalIncrement_step i) first (T.terminalIncrement_smooth hraw) a z hz k 1 rawPrice
-    zero_le_one fee hfirst hstage
-  rw [norm_iteratedFDeriv_fderiv,nativeReferenceMap_eq_centered_jet A T.c T.s _ last a z hz _ (by omega)] at bound
-  simpa only [abs_one,one_mul,fee] using bound
+  classical
+  let center (i : ℕ) : X := if hi : i < T.m then (stages i hi).choose else 0
+  have row (i : ℕ) (hi : i < T.m) : ‖T.stageJet i a (center i) z (k+1)‖ ≤ cost i := by
+    simpa only [center,dif_pos hi] using (stages i hi).choose_spec
+  rw [T.centered_terminal_jet hraw center a z hz k]
+  apply (norm_add_le _ _).trans (add_le_add initial _)
+  apply (norm_sum_le _ _).trans
+  apply Finset.sum_le_sum
+  intro i hi
+  have nonnegative := pow_nonneg (div_nonneg T.s.property.le (T.width i).property.le) k
+  rw [norm_smul,Real.norm_eq_abs,abs_mul,abs_of_nonneg nonnegative]
+  exact mul_le_mul_of_nonneg_left (row i (Finset.mem_range.mp hi)) (mul_nonneg (abs_nonneg _) nonnegative)
 
 /-- Only two rows of the true position are charged. The centre belongs to
 the measured stage, and the same centre and sample serve both rows. -/
@@ -230,18 +239,16 @@ theorem QuarticInstallationPath.terminal_reference_of_ratio_budgets
     (third : (∑ i ∈ Finset.range T.m, |T.slope i| * ((T.s : ℝ)/(T.width i : ℝ))^2 * cost i) ≤ total) :
     NativeReferenceSecondThird A T.c T.s (rawPrice+total) (T.F T.m) := by
   intro a z hz
-  have rawBound := rawRows a z hz
-  constructor
-  · apply (T.terminal_position_jet_budget hraw a z hz 1 rawPrice cost rawBound.1 ?_).trans
-      (add_le_add_left second rawPrice)
-    intro i hi
+  have secondRow (i : ℕ) (hi : i < T.m) : ∃ d : X, ‖T.stageJet i a d z 2‖ ≤ cost i := by
     obtain ⟨d,b,_⟩ := rows i hi a z hz
     exact ⟨d,b⟩
-  · apply (T.terminal_position_jet_budget hraw a z hz 2 rawPrice cost rawBound.2 ?_).trans
-      (add_le_add_left third rawPrice)
-    intro i hi
+  have thirdRow (i : ℕ) (hi : i < T.m) : ∃ d : X, ‖T.stageJet i a d z 3‖ ≤ cost i := by
     obtain ⟨d,_,b⟩ := rows i hi a z hz
     exact ⟨d,b⟩
+  have rawBound := rawRows a z hz
+  have bound₂ := T.terminal_position_jet_budget hraw a z hz 1 rawPrice cost rawBound.1 secondRow
+  have bound₃ := T.terminal_position_jet_budget hraw a z hz 2 rawPrice cost rawBound.2 thirdRow
+  exact ⟨bound₂.trans (add_le_add_left second rawPrice),bound₃.trans (add_le_add_left third rawPrice)⟩
 
 /-- For widths no smaller than the terminal width, one absolutely
 weighted stage budget pays all positive powers of the width ratio. -/
@@ -332,15 +339,15 @@ theorem native_raw_position_jet (A : BufferedScalarAtlas ι n M) (raw : M → V)
   have support : c a + (s : ℝ) • z ∈ tsupport (A.cutoff a) := by
     change z ∈ tsupport (nativeOuterCutoff (A.cutoff a) (c a) s) at hz
     rwa [nativeOuterCutoff_tsupport] at hz
-  have near : ContDiffAt ℝ ∞ (raw ∘ ((A.chart a).symm : X → M)) (c a + (s : ℝ) • z) :=
+  have chartSmooth : ContDiffAt ℝ ∞ (raw ∘ ((A.chart a).symm : X → M)) (c a + (s : ℝ) • z) :=
     (hraw.contMDiffAt.comp _ (contMDiffAt_symm_of_mem_maximalAtlas (A.smoothChart a)
       (A.supportCutoff a support))).contDiffAt
   have coef : (s : ℝ)⁻¹ * (s : ℝ)^(k+1) = (s : ℝ)^k := by
     rw [pow_succ,mul_comm ((s : ℝ)^k),← mul_assoc,inv_mul_cancel₀ s.property.ne',one_mul]
-  rw [← nativeReferenceMap_eq_centered_jet A c s raw hraw a z hz _ (by omega)]
+  rw [← nativeReferenceMap_eq_centered_jet A c s raw hraw a z hz (k+1) (by omega)]
   change iteratedFDeriv ℝ (k+1) (fun y ↦ (s : ℝ)⁻¹ • (raw ∘ ((A.chart a).symm : X → M))
     (c a + (s : ℝ) • y)) z = _
-  rw [terminal_affine_jet _ _ _ _ s.property.ne' (k+1) z (near.of_le (by simp)),coef]
+  rw [terminal_affine_jet _ _ _ _ s.property.ne' (k+1) z (chartSmooth.of_le (by simp)),coef]
 
 /-- The same raw physical budget works on every allowed terminal chart,
 including ones selected after the finite history is known. -/
@@ -440,8 +447,10 @@ theorem waveform_weight_entrance_of_terminal {metricCap L α radius : ℝ}
     (terminal : TerminalInstallationEntrance A B.block (finiteExitCap A B initial ρ hρ) ρ hρ capPos g Fstar μ c s hs)
     (low : NativeReferenceSecondThird A c s (1/2) Fstar) :
     WaveformWeightEntrance A B g Fstar μ c s hs initial positive ρ hρ L α := by
-  intro h seed
-  let p := PhysicalIterationState.first (n := n) (M := M) h seed.1 seed.2.1
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  have seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+  change CurrentPhysicalEllipticity g Fstar ∧ _
+  let p : PhysicalIterationState (n := n) (M := M) := PhysicalIterationState.first (n := n) (M := M) h seed.1 seed.2.1
   have priced (analytic : ℕ → ℝ) (r : ℕ) : finiteExitCap A B analytic ρ hρ r ≤ analytic r :=
     (finiteExitCap_le_uniform A B analytic ρ hρ r).trans (min_le_left _ _)
   have first : PhysicalIterationStandard A c s hs B.block g Fstar ((s : ℝ)*μ) 0 p := terminal.1.1
@@ -457,17 +466,19 @@ theorem waveform_weight_entrance_of_terminal {metricCap L α radius : ℝ}
     ⟨first,seed.1,seed.2.1,?_,terminal.1.2.2.2.2⟩,?_⟩
   · rw [finiteExitCap_congr_at A B analytic initial ρ hρ 0 atZero]
     exact seed.2.2
-  · intro r state standard entry near
+  · intro r state standard entry lowState
     exact incoming_immersed_weight_jets_of_state metric guard B c s hs Fstar smooth ref low μ hμ hμ1
-      analytic ρ hρ within r state standard entry ((priced analytic r).trans ((smaller r).trans (capped r))) near
+      analytic ρ hρ within r state standard entry ((priced analytic r).trans ((smaller r).trans (capped r))) lowState
 
 section Waveform
 
 open Installation.TerminalMetricBudget TerminalMetricBudget.InstalledPacket
 variable {Label Ord Res Ax Mode Site Reg Donor Copy Harm Channel Leaves : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype Label] [Fintype Leaves]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
 
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 
@@ -476,13 +487,14 @@ chosen history prices and issues a cutoff. Every later actual window is
 checked against this very cutoff. It supplies both the terminal reference
 rows for the weight reader and the stronger weighted rows of its own
 physical displacements. -/
-theorem exists_waveform_installed_weight_entrance_at_order {metricCap L α radius : ℝ}
+theorem exists_waveform_installed_weight_entrance_at_order {Donor Copy : Type*} [Fintype Donor] [Fintype Copy]
+    {metricCap L α radius : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) L α radius)
     (B : PhysicalTransferBlocks A) (J : ℕ) (hgrade : (B.block 1).grade ≤ J) (hJ : 2 ≤ J)
     (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (capped : ∀ r, initial r ≤ metricCap) (ρ : ℝ) (hρ : 0 < ρ) (within : ρ ≤ radius)
-    (T : Label → TerminalFourierData Reg Res Mode X W)
-    (data : Label → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (T : Label → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : Label → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
     (m : ℕ) {rFinal : ℝ} (hf : 0 < rFinal) (ht : ∀ l, 0 < (data l).terminalRatio)
     (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i) :
     let h := installedQuarticAmplitude A B initial ρ hρ
@@ -500,7 +512,7 @@ theorem exists_waveform_installed_weight_entrance_at_order {metricCap L α radiu
         (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
         (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
         (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-          JointTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist (B.block 0).grade J C δ a F D slope
+          JointTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (B.block 0).grade J C δ a F D slope
             i (A.chart j) (c j) s z ∨
           StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
           let Z := ((s : ℝ)*slope i) • P i
@@ -517,7 +529,7 @@ theorem exists_waveform_installed_weight_entrance_at_order {metricCap L α radiu
   intro h
   have capPos (r : ℕ) : 0 < finiteExitCap A B initial ρ hρ r :=
     (finiteExitCap_spec A B (fun _ ↦ 0) ⟨1,zero_lt_one⟩ le_rfl initial positive ρ hρ r).1
-  obtain ⟨C,hC,windows⟩ := exists_waveform_terminal_entrance_at_order (Donor := Donor) (Copy := Copy)
+  obtain ⟨C,hC,windows⟩ := exists_waveform_terminal_entrance_at_order (W := «W») (Donor := Donor) (Copy := Copy)
     (Harm := Harm) (Channel := Channel) (Leaves := Leaves) A B.block J hgrade hJ (finiteExitCap A B initial ρ hρ)
     ρ hρ capPos T data S m hf ht ratio hr
   refine ⟨C,hC,?_⟩
@@ -543,12 +555,13 @@ theorem exists_waveform_installed_weight_entrance_at_order {metricCap L α radiu
     (a*rFinal) (mul_pos ha hf) hμ1 c s hs capPos entry low,low,quarters⟩
 
 /-- The fixed source order used for a single correction is the next block grade plus three. -/
-theorem exists_waveform_installed_weight_entrance {metricCap L α radius : ℝ}
+theorem exists_waveform_installed_weight_entrance {Donor Copy : Type*} [Fintype Donor] [Fintype Copy]
+    {metricCap L α radius : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) L α radius)
     (B : PhysicalTransferBlocks A) (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
     (capped : ∀ r, initial r ≤ metricCap) (ρ : ℝ) (hρ : 0 < ρ) (within : ρ ≤ radius)
-    (T : Label → TerminalFourierData Reg Res Mode X W)
-    (data : Label → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (T : Label → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : Label → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
     (m : ℕ) {rFinal : ℝ} (hf : 0 < rFinal) (ht : ∀ l, 0 < (data l).terminalRatio)
     (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i) :
     let h := installedQuarticAmplitude A B initial ρ hρ
@@ -567,7 +580,7 @@ theorem exists_waveform_installed_weight_entrance {metricCap L α radius : ℝ}
         (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
         (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
         (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-          JointTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist (B.block 0).grade J C δ a F D slope
+          JointTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (B.block 0).grade J C δ a F D slope
             i (A.chart j) (c j) s z ∨
           StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
           let Z := ((s : ℝ)*slope i) • P i
@@ -581,7 +594,7 @@ theorem exists_waveform_installed_weight_entrance {metricCap L α radius : ℝ}
         ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 2 ≤ k → k ≤ J →
           (h^(B.block 0).ε)^(k-1) * ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤
             referenceJetStageQuarter m (slope i) :=
-  exists_waveform_installed_weight_entrance_at_order (Donor := Donor) (Copy := Copy)
+  exists_waveform_installed_weight_entrance_at_order (W := «W») (Donor := Donor) (Copy := Copy)
     (Harm := Harm) (Channel := Channel) (Leaves := Leaves) metric guard B ((B.block 1).grade+3)
     (by omega) (by omega) initial positive capped ρ hρ within T data S m hf ht ratio hr
 

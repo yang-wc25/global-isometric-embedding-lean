@@ -106,8 +106,9 @@ private theorem recoveredMark_range (base : K →ₗ[ℝ] Z) (inc : H →ₗ[ℝ
       M.comp (recoveredFrameMap a x) := by
     apply ext_on_marks_free a
     · intro j
-      simpa only [LinearMap.add_apply,LinearMap.comp_apply,recoveredFrameMap,
-        MarkedKernelCoordinates.displacement_mark] using hw j
+      change base (q j) + a.displacement w _ (q j) = M (a.displacement x _ (q j))
+      rw [a.displacement_mark,a.displacement_mark]
+      exact hw j
     · intro k
       change base (k : K) + a.displacement w _ (k : K) = M (a.displacement x _ (k : K))
       rw [a.displacement_free,a.displacement_free]
@@ -200,25 +201,31 @@ private theorem graphLeftFrame_continues (B : Z →ₗ[ℝ] Module.Dual ℝ X)
   have h₀ : A 0 = c := by simp [A]
   have he (s) : M (A s) = B.comp (base + inc.comp (S.symm s)) := by
     change E.symm (c + E ((B.comp inc).comp (S.symm s))) = _
-    rw [map_add,E.symm_apply_apply,show E.symm c = B.comp base from hc]
+    simp only [map_add,c,LinearEquiv.symm_apply_apply]
     ext k y
     simp
   let out := ((cubicKernelCoordinatesEquiv K).symm.trans (realRowCoordinates K)).toContinuousLinearEquiv
   refine ⟨fun s j => out (Z' (A s) j),?_,?_,?_⟩
   · intro j
+    change out (Z' (A 0) j) = realRowCoordinates K (L j : K)
     rw [h₀,hZ]
     change realRowCoordinates K ((cubicKernelCoordinatesEquiv K).symm
       (cubicKernelCoordinatesEquiv K (L₀ j : K))) = _
     rw [LinearEquiv.symm_apply_apply]
     rfl
   · intro j
-    exact out.contDiffAt.comp 0 ((h₀.symm ▸ hsm j).comp 0 hA.contDiffAt)
+    have reg : ContDiffAt ℝ ∞ (fun v => Z' v j) (A 0) := by rw [h₀]; exact hsm j
+    exact out.contDiff.contDiffAt.comp 0 (reg.comp 0 hA.contDiffAt)
   have hAc : Tendsto A (𝓝 0) (𝓝 c) := by
     rw [← h₀]
     exact hA.continuous.continuousAt.tendsto
   have hev := hAc.eventually hnear
-  filter_upwards [hev] with s hs hr
-  have hdim : finrank ℝ (M (A s)).ker = finrank ℝ (M c).ker := by rwa [he,hc]
+  filter_upwards [hev] with s hs
+  dsimp only
+  intro hr
+  have hdim : finrank ℝ (M (A s)).ker = finrank ℝ (M c).ker := by
+    rw [he s,hc]
+    exact hr
   obtain ⟨L₁,hL₁⟩ := hs hdim
   let L' := L₁.map (LinearEquiv.ofEq _ _ (congrArg LinearMap.ker (he s)))
   refine ⟨L',fun j => ?_⟩
@@ -229,6 +236,10 @@ private theorem graphLeftFrame_continues (B : Z →ₗ[ℝ] Module.Dual ℝ X)
 end LeftFrameContinuation
 
 section FourActualGraphs
+
+private local instance (priority := low) reconstructionSubspaceGroup {A : Type*}
+    [AddCommMonoid A] [Module ℝ A] (H : Submodule ℝ A) : AddCommGroup H :=
+  Module.addCommMonoidToAddCommGroup ℝ
 
 variable {X E : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
     [AddCommGroup E] [Module ℝ E] {r : ℕ}
@@ -273,11 +284,8 @@ theorem fourPoint_recover_nearby_grassmann (a : MarkedKernelCoordinates (fourMar
             ((fourComplementInclusion W C u R).comp (g.comp a.read.ker.subtype))).range =
               (fourGrassmannLift W C u R g).range := by
   classical
-  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
   let X₀ := fourRightAnnihilator W C u R
   let H := fourFreeDirections W C u R
-  letI : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
   let q := fourMarkedLeft W C u L
   let inc := fourComplementInclusion W C u R
   let S := realRowCoordinates (FourGrassmannMap W C u R)
@@ -338,8 +346,10 @@ theorem fourPoint_grassmann_chart_surjective (K' : Submodule ℝ W)
   let K₀ := C.ker.comap X₀.subtype
   let H := fourFreeDirections W C u R
   let A := kernelInsideFourAnnihilator W C u R
-  obtain ⟨f,hf,_⟩ := existsUnique_algebraicGraph K₀ H (fourFreeDirections_isCompl W C u R)
-    (K'.comap X₀.subtype) hcomp
+  let plane : Submodule ℝ X₀ := K'.comap X₀.subtype
+  have first : IsCompl K₀ H := fourFreeDirections_isCompl W C u R
+  have second : IsCompl plane H := hcomp
+  obtain ⟨f,hf,_⟩ := existsUnique_algebraicGraph (V := ↥X₀) K₀ H first plane second
   let g : FourGrassmannMap W C u R := f.comp A.toLinearMap
   have eval (k : C.ker) : fourGrassmannLift W C u R g k =
       X₀.subtype (algebraicGraphLift K₀ H f (A k)) := rfl
@@ -369,55 +379,69 @@ def fourMixedReadingMap (i : Fin 4) :
     fourUnfrozenRows W C u R i →ₗ[ℝ] (Fin 2 → Module.Dual ℝ P) :=
   (freezeCubicRows W P (fun ν => (R i (pick ν) : X))).comp (fourUnfrozenRows W C u R i).subtype
 
+private def reconstructionRangeSection {A Y : Type*}
+    [AddCommGroup A] [Module ℝ A] [AddCommGroup Y] [Module ℝ Y] (F : A →ₗ[ℝ] Y) :
+    F.range →ₗ[ℝ] A :=
+  Classical.choose (F.rangeRestrict.exists_rightInverse_of_surjective
+    (LinearMap.range_eq_top.mpr F.surjective_rangeRestrict))
+
+private theorem reconstructionRangeSection_read {A Y : Type*}
+    [AddCommGroup A] [Module ℝ A] [AddCommGroup Y] [Module ℝ Y] (F : A →ₗ[ℝ] Y)
+    (y : F.range) : F.rangeRestrict (reconstructionRangeSection F y) = y :=
+  DFunLike.congr_fun (Classical.choose_spec
+    (F.rangeRestrict.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr F.surjective_rangeRestrict))) y
+
 def fourMixedReadingSection (i : Fin 4) :
     (fourMixedReadingMap W C u R P pick i).range →ₗ[ℝ] fourUnfrozenRows W C u R i :=
-  Classical.choose ((fourMixedReadingMap W C u R P pick i).rangeRestrict.exists_rightInverse_of_surjective
-    (LinearMap.range_eq_top.mpr (fourMixedReadingMap W C u R P pick i).surjective_rangeRestrict))
+  reconstructionRangeSection (fourMixedReadingMap W C u R P pick i)
 
 private theorem fourMixedReadingSection_spec (i : Fin 4) (y : (fourMixedReadingMap W C u R P pick i).range) :
     (fourMixedReadingMap W C u R P pick i).rangeRestrict (fourMixedReadingSection W C u R P pick i y) = y :=
-  DFunLike.congr_fun (Classical.choose_spec
-    ((fourMixedReadingMap W C u R P pick i).rangeRestrict.exists_rightInverse_of_surjective
-      (LinearMap.range_eq_top.mpr (fourMixedReadingMap W C u R P pick i).surjective_rangeRestrict))) y
+  reconstructionRangeSection_read (fourMixedReadingMap W C u R P pick i) y
+
+private def reconstructionSectionEquiv {V Y : Type*}
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup Y] [Module ℝ Y]
+    (U : Submodule ℝ V) (read : V →ₗ[ℝ] Y)
+    (sectionMap : (read.comp U.subtype).range →ₗ[ℝ] U)
+    (sectionRead : ∀ y, (read.comp U.subtype).rangeRestrict (sectionMap y) = y) :
+    U ≃ₗ[ℝ] (read.comp U.subtype).range × (U ⊓ read.ker : Submodule ℝ V) := by
+  let p := (read.comp U.subtype).rangeRestrict
+  let diff : U →ₗ[ℝ] U := LinearMap.id - sectionMap.comp p
+  let K : Submodule ℝ V := U ⊓ read.ker
+  have read_section (t : (read.comp U.subtype).range) : read ((sectionMap t : U) : V) = (t : Y) :=
+    congrArg Subtype.val (sectionRead t)
+  let remainder : U →ₗ[ℝ] K := (U.subtype.comp diff).codRestrict K (fun x => by
+    refine ⟨(diff x).property,?_⟩
+    change read ((x:V) - ((sectionMap (p x) : U):V)) = 0
+    rw [map_sub,read_section]
+    exact sub_self _)
+  let incl : K →ₗ[ℝ] U := Submodule.inclusion inf_le_left
+  have killed (z : K) : p (incl z) = 0 := by
+    apply Subtype.ext
+    exact z.property.2
+  refine LinearEquiv.ofLinearMap (p.prod remainder) (sectionMap.coprod incl) ?_ ?_
+  · apply LinearMap.ext
+    rintro ⟨y,z⟩
+    have recover : p (sectionMap y + incl z) = y := by
+      rw [map_add,show p (sectionMap y)=y from sectionRead y,killed,add_zero]
+    apply Prod.ext
+    · exact recover
+    · apply Subtype.ext
+      change (((sectionMap y + incl z) - sectionMap (p (sectionMap y + incl z)) : U) : V) = (z:V)
+      rw [recover,add_sub_cancel_left]
+  · apply LinearMap.ext
+    intro x
+    change sectionMap (p x) + (x-sectionMap (p x)) = x
+    abel
 
 /-- Each row is the sum of its mixed readings lifted once and a unique
 frozen difference. This pays the moving readings in the inverse chart. -/
 def fourUnfreezeEquiv (i : Fin 4) :
     fourUnfrozenRows W C u R i ≃ₗ[ℝ]
-      ((fourMixedReadingMap W C u R P pick i).range × fourFrozenRows W C u R P pick i) := by
-  let A := fourUnfrozenRows W C u R i
-  let F := fourMixedReadingMap W C u R P pick i
-  let S := fourMixedReadingSection W C u R P pick i
-  let V := fourFrozenRows W C u R P pick i
-  have hs (z : F.range) : F (S z) = (z : Fin 2 → Module.Dual ℝ P) :=
-    congrArg Subtype.val (fourMixedReadingSection_spec W C u R P pick i z)
-  let rem : A →ₗ[ℝ] V := (A.subtype.comp (LinearMap.id - S.comp F.rangeRestrict)).codRestrict V
-    (fun x => by
-      refine ⟨(x-S (F.rangeRestrict x)).property,?_⟩
-      change F (x - S (F.rangeRestrict x)) = 0
-      rw [map_sub,hs,sub_self])
-  let incl : V →ₗ[ℝ] A := Submodule.inclusion (show V ≤ A from inf_le_left)
-  let fw := F.rangeRestrict.prod rem
-  let bw := S.coprod incl
-  refine LinearEquiv.ofLinearMap fw bw ?_ ?_
-  · apply LinearMap.ext
-    rintro ⟨y,z⟩
-    apply Prod.ext
-    · apply Subtype.ext
-      change F (S y + incl z) = y
-      rw [map_add,hs,show F (incl z) = 0 from z.property.2,add_zero]
-    · apply Subtype.ext
-      have hy : F.rangeRestrict (S y+incl z) = y := by
-        apply Subtype.ext
-        change F (S y + incl z) = y
-        rw [map_add,hs,show F (incl z) = 0 from z.property.2,add_zero]
-      change (((S y+incl z)-S (F.rangeRestrict (S y+incl z)) : A) : W) = (z : W)
-      rw [hy,add_sub_cancel_left]
-      rfl
-  · apply LinearMap.ext
-    intro x
-    change S (F.rangeRestrict x) + (x - S (F.rangeRestrict x)) = x
-    abel
+      ((fourMixedReadingMap W C u R P pick i).range × fourFrozenRows W C u R P pick i) :=
+  reconstructionSectionEquiv (fourUnfrozenRows W C u R i)
+    (freezeCubicRows W P (fun ν => (R i (pick ν) : X)))
+    (fourMixedReadingSection W C u R P pick i) (fourMixedReadingSection_spec W C u R P pick i)
 
 theorem fourUnfreeze_dimensions (i : Fin 4) :
     finrank ℝ (fourUnfrozenRows W C u R i) =
@@ -425,8 +449,10 @@ theorem fourUnfreeze_dimensions (i : Fin 4) :
         finrank ℝ (fourFrozenRows W C u R P pick i) ∧
       finrank ℝ (fourMixedReadingMap W C u R P pick i).range ≤ 2 * finrank ℝ P := by
   refine ⟨(fourUnfreezeEquiv W C u R P pick i).finrank_eq.trans (by rw [Module.finrank_prod]),?_⟩
-  simpa only [Module.finrank_pi_fintype,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
-    Subspace.dual_finrank_eq,nsmul_eq_mul] using (fourMixedReadingMap W C u R P pick i).range.finrank_le
+  calc
+    finrank ℝ (fourMixedReadingMap W C u R P pick i).range ≤ finrank ℝ (Fin 2 → Module.Dual ℝ P) :=
+      (fourMixedReadingMap W C u R P pick i).range.finrank_le
+    _ = 2 * finrank ℝ P := by rw [Module.finrank_pi, Fintype.card_fin, Subspace.dual_finrank_eq]
 
 end FourActualGraphs
 

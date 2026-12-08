@@ -133,15 +133,19 @@ section Waves
 open Installation.TerminalMetricBudget TerminalMetricBudget.InstalledPacket
 variable {Ord Res Ax Mode Site Reg Donor Copy Harm Channel Leaves : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype L] [Fintype Leaves]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 
 /-- The cap precedes the amplitude and all stage observations. The strong
 harmonics and the integrated four-slot terminal waveform are tested at
 order N+1, so their actual displacement is priced through N+2. -/
-theorem exists_terminal_feedback_stage_quarters (A : BufferedScalarAtlas ι n M)
-    (T : L → TerminalFourierData Reg Res Mode X W) (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (data l)) (hist : L → HistoryPrices)
+theorem exists_terminal_feedback_stage_quarters {Donor Copy : Type*} [Fintype Donor] [Fintype Copy]
+    (A : BufferedScalarAtlas ι n M)
+    (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W») (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l)) (hist : L → HistoryPrices)
     (strong : Leaves → StrongPositionMaterial n Harm Channel) (g N m : ℕ) (hN : 1 ≤ N)
     (C rFinal : ℝ) (hf : 0 < rFinal) (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i)
     {metricCap : ℝ} (cap : 0 < metricCap) :
@@ -150,13 +154,13 @@ theorem exists_terminal_feedback_stage_quarters (A : BufferedScalarAtlas ι n M)
       (∀ i < m, slope i = a*ratio i) → (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
         StrongPositionObservation strong (N+1) (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∨
-        TerminalPositionObservation (Donor := Donor) (Copy := Copy) T data S hist g (N+1) C a F D slope
+        TerminalPositionObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist g (N+1) C a F D slope
           i (A.chart j) (c j) s z) →
       ∀ h ε : ℝ, 0 < h → h ≤ 1/2 → 0 < ε → ContMDiff IM IY ∞ (F 0) →
         (∀ i < m, ContMDiff IM IY ∞ (P i)) → NativeSourcePositiveJets A (F 0) (a*rFinal) h (N+2) s →
         FeedbackStageJetQuarters A c s P slope m N (h^ε) ∧ NativeReferenceSecondThird A c s (1/2) (F m) := by
   obtain ⟨a₀,positive,below,read⟩ := exists_terminal_reference_quarters_and_low
-    (Donor := Donor) (Copy := Copy) A T data S hist strong g (N+1) m (by omega) C rFinal hf ratio hr
+    (W := «W») (Donor := Donor) (Copy := Copy) A T data S hist strong g (N+1) m (by omega) C rFinal hf ratio hr
     (lt_min cap (one_div_pos.mpr hf))
   refine ⟨a₀,positive,below.trans (min_le_left _ _),?_⟩
   intro a ha hbound
@@ -176,11 +180,12 @@ terminal installation entrance are obtained from the same observations.
 The metric grade is independent of the higher selected feedback grade.
 The held C and the history determine δ; the cap for a is chosen after
 the material packet price and before the actual receiving radius. -/
-theorem exists_waveform_feedback_reference_entrance (A : BufferedScalarAtlas ι n M)
+theorem exists_waveform_feedback_reference_entrance {Donor Copy : Type*} [Fintype Donor] [Fintype Copy]
+    (A : BufferedScalarAtlas ι n M)
     (B : ℕ → TransferBlock) (N : ℕ) (enough : (B 1).grade ≤ N) (hN : 1 ≤ N)
     (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (hi : ∀ r, 0 < initial r)
-    (T : L → TerminalFourierData Reg Res Mode X W) (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (data l)) (m : ℕ) {rFinal : ℝ} (hf : 0 < rFinal)
+    (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W») (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l)) (m : ℕ) {rFinal : ℝ} (hf : 0 < rFinal)
     (ht : ∀ l, 0 < (data l).terminalRatio) (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i) :
     let h₀ := physicalInitialAmplitude A B initial ρ hρ
     ∃ C : ℝ, 1 ≤ C ∧ ∀ hist : L → HistoryPrices, ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧
@@ -195,7 +200,7 @@ theorem exists_waveform_feedback_reference_entrance (A : BufferedScalarAtlas ι 
       (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
       (∀ i < m, ContMDiff IM IY ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-        JointTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist (B 0).grade (N+1) C δ a F D slope
+        JointTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (B 0).grade (N+1) C δ a F D slope
           i (A.chart j) (c j) s z ∨
         StrongPositionObservation strong (N+1) (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
         let Z := ((s : ℝ)*slope i) • P i
@@ -208,14 +213,14 @@ theorem exists_waveform_feedback_reference_entrance (A : BufferedScalarAtlas ι 
       NativeReferenceSecondThird A c s (1/2) (F m) ∧ FeedbackStageJetQuarters A c s P slope m N (h₀^(B 0).ε) ∧
       FeedbackReferenceTables A c s (F m) h₀ (B 0).ε N := by
   intro h₀
-  obtain ⟨C,hC,metric⟩ := exists_physicalTerminalEntry (Donor := Donor) (Copy := Copy)
+  obtain ⟨C,hC,metric⟩ := exists_physicalTerminalEntry (W := «W») (Donor := Donor) (Copy := Copy)
     A B initial ρ hρ hi T data S m hf ht
   refine ⟨C,hC,?_⟩
   intro hist
   obtain ⟨δ,hδ,hδ1,cap,hcap,entrance⟩ := metric hist
   refine ⟨δ,hδ,hδ1,?_⟩
   intro strong
-  obtain ⟨a₀,ha₀,below,price⟩ := exists_terminal_feedback_stage_quarters (Donor := Donor) (Copy := Copy)
+  obtain ⟨a₀,ha₀,below,price⟩ := exists_terminal_feedback_stage_quarters (W := «W») (Donor := Donor) (Copy := Copy)
     A T data S hist strong (B 0).grade N m hN C rFinal hf ratio hr hcap
   refine ⟨a₀,ha₀,?_⟩
   intro a ha hbound hn g g' b δgraph f fRef u H Cgraph aGraph η source grade c s hs native F P D slope
@@ -226,7 +231,7 @@ theorem exists_waveform_feedback_reference_entrance (A : BufferedScalarAtlas ι 
   obtain ⟨hμ1,read⟩ := price a ha hbound
   have position (i : ℕ) (hit : i < m) (j : ι) (z : X) (hz : z ∈ A.observationSet c s j) :
       StrongPositionObservation strong (N+1) (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∨
-      TerminalPositionObservation (Donor := Donor) (Copy := Copy) T data S hist (B 0).grade (N+1) C a F D slope
+      TerminalPositionObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (B 0).grade (N+1) C a F D slope
         i (A.chart j) (c j) s z := by
     rcases observations i hit j z hz with terminal | prior
     · obtain ⟨l,w,geo,high,_,_,actual,size,covered⟩ := terminal

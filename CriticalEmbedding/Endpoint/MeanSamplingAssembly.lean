@@ -100,7 +100,8 @@ private theorem step_integrable (value : Fin P.count → B) : Integrable (P.step
 
 private theorem integral_step (value : Fin P.count → B) :
     (∫ x, P.step value x ∂μ) = ∑ i, P.weight μ i • value i := by
-  rw [step, integral_finsetSum Finset.univ (fun i _ ↦ (integrable_const _).indicator (P.measurable i))]
+  change (∫ x, ∑ i, (P.cell i).indicator (fun _ ↦ value i) x ∂μ) = _
+  rw [integral_finsetSum Finset.univ (fun i _ ↦ (integrable_const _).indicator (P.measurable i))]
   simp only [integral_indicator_const _ (P.measurable _), weight]
 
 theorem sum_weights : ∑ i, P.weight μ i = μ.real univ := by
@@ -176,14 +177,20 @@ private theorem jetIntegral_derivative (μ : Measure Θ) [IsFiniteMeasure μ] (k
   obtain ⟨s,hs,sub⟩ := Metric.mem_nhds_iff.mp (A.openDomain.mem_nhds hz)
   let K := Metric.closedBall z (s/2)
   have inside : K ⊆ A.domain := fun y hy ↦ sub (lt_of_le_of_lt (Metric.mem_closedBall.mp hy) (by linarith))
-  obtain ⟨C,hC⟩ := ((isCompact_closedBall z (s/2)).prod (isCompact_univ : IsCompact (univ : Set Θ))).exists_bound_of_continuousOn
-    (hd.mono (Set.prod_mono inside (Set.Subset.rfl)))
+  have compact : IsCompact (K ×ˢ (univ : Set Θ)) := (isCompact_closedBall z (s/2)).prod isCompact_univ
+  have normCont : ContinuousOn (fun w : X × Θ ↦ ‖der w‖) (K ×ˢ univ) :=
+    hd.norm.mono (Set.prod_mono inside Set.Subset.rfl)
+  obtain ⟨C,hC⟩ := compact.exists_bound_of_continuousOn normCont
   apply hasFDerivAt_integral_of_dominated_of_fderiv_le (μ := μ) (s := K)
-    (bound := fun _ ↦ C) (Metric.closedBall_mem_nhds z (by dsimp; linarith))
-  · exact (A.openDomain.mem_nhds hz).mono (fun y hy ↦ (A.jet_integrable μ k (by omega) hy).aestronglyMeasurable)
+    (F := fun y θ ↦ A.jet k y θ) (F' := fun y θ ↦ der (y,θ))
+    (bound := fun _ ↦ C) (Metric.closedBall_mem_nhds z (half_pos hs))
+  · filter_upwards [A.openDomain.mem_nhds hz] with y hy
+    exact (A.jet_integrable μ k (by omega) hy).aestronglyMeasurable
   · exact A.jet_integrable μ k (by omega) hz
   · exact (int_of_cont μ (A.slice hd hz)).aestronglyMeasurable
-  · exact .of_forall fun θ y hy ↦ hC (y,θ) ⟨hy,trivial⟩
+  · apply Filter.Eventually.of_forall
+    intro θ y hy
+    simpa only [Real.norm_eq_abs,abs_of_nonneg (norm_nonneg _)] using hC (y,θ) ⟨hy,trivial⟩
   · exact integrable_const C
   · exact .of_forall (fun θ y hy ↦
       (((A.regular θ).contDiffAt (A.openDomain.mem_nhds (inside hy))).differentiableAt_iteratedFDeriv
@@ -197,19 +204,22 @@ theorem mean_jet (μ : Measure Θ) [IsFiniteMeasure μ] (k : ℕ) (hk : k ≤ m+
     exact (L.toContinuousLinearEquiv.integral_comp_comm (fun θ ↦ A.field θ z)).symm
   | succ k ih =>
     let L := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k+1) ↦ X) B).symm
-    have germ : iteratedFDeriv ℝ k (A.mean μ) =ᶠ[𝓝 z] (fun y ↦ ∫ θ, A.jet k y θ ∂μ) :=
-      (A.openDomain.mem_nhds hz).mono (fun y hy ↦ ih (by omega) hy)
+    have germ : iteratedFDeriv ℝ k (A.mean μ) =ᶠ[𝓝 z] (fun y ↦ ∫ θ, A.jet k y θ ∂μ) := by
+      filter_upwards [A.openDomain.mem_nhds hz] with y hy
+      exact ih (by omega) hy
     have d := (A.jetIntegral_derivative μ k (by omega) hz).congr_of_eventuallyEq germ
     change L (fderiv ℝ (iteratedFDeriv ℝ k (A.mean μ)) z) = _
-    rw [d.fderiv, ← L.toContinuousLinearEquiv.integral_comp_comm] <;> rfl
+    rw [d.fderiv]
+    exact (L.toLinearIsometry.integral_comp_comm (μ := μ)
+      (fun θ ↦ fderiv ℝ (iteratedFDeriv ℝ k (A.field θ)) z)).symm
 
 theorem mean_regular (μ : Measure Θ) [IsFiniteMeasure μ] : ContDiffOn ℝ m (A.mean μ) A.domain := by
   apply (contDiffOn_nat_iff_continuousOn_differentiableOn A.openDomain.uniqueDiffOn).2
   have diff (k : ℕ) (hk : k ≤ m) : DifferentiableOn ℝ (iteratedFDerivWithin ℝ k (A.mean μ) A.domain) A.domain := by
     intro z hz
-    have germ : iteratedFDerivWithin ℝ k (A.mean μ) A.domain =ᶠ[𝓝 z] (fun y ↦ ∫ θ, A.jet k y θ ∂μ) :=
-      (A.openDomain.mem_nhds hz).mono fun y hy ↦
-        (iteratedFDerivWithin_of_isOpen k A.openDomain hy).trans (A.mean_jet μ k (by omega) hy)
+    have germ : iteratedFDerivWithin ℝ k (A.mean μ) A.domain =ᶠ[𝓝 z] (fun y ↦ ∫ θ, A.jet k y θ ∂μ) := by
+      filter_upwards [A.openDomain.mem_nhds hz] with y hy
+      exact (iteratedFDerivWithin_of_isOpen k A.openDomain hy).trans (A.mean_jet μ k (by omega) hy)
     exact ((A.jetIntegral_derivative μ k hk hz).congr_of_eventuallyEq germ).differentiableAt.differentiableWithinAt
   exact ⟨fun k hk ↦ (diff k hk).continuousOn, fun k hk ↦ diff k hk.le⟩
 
@@ -224,7 +234,7 @@ def sampled {m : ℕ} (pick : Fin P.count → Θ) (A : NativeMeanObservation Θ 
 
 theorem sampled_regular {m : ℕ} (pick : Fin P.count → Θ) (A : NativeMeanObservation Θ X B m) :
     ContDiffOn ℝ ∞ (P.sampled μ pick A) A.domain :=
-  ContDiffOn.sum (fun j _ ↦ (A.regular (pick j)).const_smul (P.weight μ j))
+  ContDiffOn.sum (s := Finset.univ) (fun j _ ↦ (A.regular (pick j)).const_smul (P.weight μ j))
 
 theorem sampled_jet {m : ℕ} (pick : Fin P.count → Θ) (A : NativeMeanObservation Θ X B m)
     (k : ℕ) {x : X} (hx : x ∈ A.domain) :
@@ -239,7 +249,7 @@ theorem sampled_jet {m : ℕ} (pick : Fin P.count → Θ) (A : NativeMeanObserva
 
 end MeanSamplingCells
 
-private theorem common_sampling_radius {ι : Type*} (s : Finset ι) (R : ι → ℝ) (pos : ∀ i, 0 < R i) :
+private theorem common_sampling_radius {«ι» : Type*} (s : Finset «ι») (R : «ι» → ℝ) (pos : ∀ i, 0 < R i) :
     ∃ d > 0, ∀ i ∈ s, d ≤ R i := by
   classical
   induction s using Finset.induction_on with
@@ -252,26 +262,26 @@ private theorem common_sampling_radius {ι : Type*} (s : Finset ι) (R : ι → 
     · exact min_le_left _ _
     · exact (min_le_right _ _).trans (below j hj)
 
-variable {Γ ι : Type*} [PseudoMetricSpace Γ] [CompactSpace Γ] [Fintype ι]
+variable {Γ «ι» : Type*} [PseudoMetricSpace Γ] [CompactSpace Γ] [Fintype «ι»]
 
 /-- The continuous family of currently admitted inputs may still be
 selected after the sample. Compactness is required of this actual
 parameter family and its observation windows as a whole. -/
-structure MaterialObservationFamily (Γ ι Θ X B : Type*) [TopologicalSpace Γ] [TopologicalSpace Θ]
+structure MaterialObservationFamily (Γ «ι» Θ X B : Type*) [TopologicalSpace Γ] [TopologicalSpace Θ]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup B] [NormedSpace ℝ B] (m : ℕ) where
-  atInput : Γ → ι → NativeMeanObservation Θ X B m
-  window : ι → Set X
+  atInput : Γ → «ι» → NativeMeanObservation Θ X B m
+  window : «ι» → Set X
   compact : ∀ b, IsCompact (window b)
   inside : ∀ p b, window b ⊆ (atInput p b).domain
   uniformJets : ∀ b k, k ≤ m → ContinuousOn (fun t : (Γ × X) × Θ ↦
-    (atInput t.1.1 b).jet k t.1.2 t.2) ((univ ×ˢ window b) ×ˢ univ)
+    iteratedFDeriv ℝ k ((atInput t.1.1 b).field t.2) t.1.2) ((univ ×ˢ window b) ×ˢ univ)
 
 variable {m : ℕ}
 
 /-- One fixed weighted sample controls all material inputs, charts and
 native tensor derivatives through the given order. The finite cells
 are chosen before their nodes and before the eventual material input. -/
-theorem exists_simultaneous_mean_sample (A : MaterialObservationFamily Γ ι Θ X B m)
+theorem exists_simultaneous_mean_sample (A : MaterialObservationFamily Γ «ι» Θ X B m)
     (μ : Measure Θ) [IsFiniteMeasure μ] (δ ε : ℝ) (hδ : 0 ≤ δ) (hε : 0 < ε) :
     ∃ r > 0, ∃ P : MeanSamplingCells Θ r, ∀ pick : Fin P.count → Θ,
       (∀ i, dist (pick i) (P.origin i) < r) → ∀ p b, ∀ z ∈ A.window b, ∀ k ≤ m,
@@ -281,7 +291,7 @@ theorem exists_simultaneous_mean_sample (A : MaterialObservationFamily Γ ι Θ 
   have hm : 0 ≤ mass := ENNReal.toReal_nonneg
   let tol := fun k : ℕ ↦ ε / ((1 + δ^k) * (1+mass))
   have ht (k) : 0 < tol k := by dsimp [tol]; positivity
-  have rad (i : ι × Fin (m+1)) : ∃ s > 0, ∀ p, ∀ z ∈ A.window i.1, ∀ θ θ' : Θ, dist θ θ' < s →
+  have rad (i : «ι» × Fin (m+1)) : ∃ s > 0, ∀ p, ∀ z ∈ A.window i.1, ∀ θ θ' : Θ, dist θ θ' < s →
       ‖(A.atInput p i.1).jet i.2.val z θ - (A.atInput p i.1).jet i.2.val z θ'‖ ≤ tol i.2.val := by
     have K := ((isCompact_univ : IsCompact (univ : Set Γ)).prod (A.compact i.1)).prod
       (isCompact_univ : IsCompact (univ : Set Θ))
@@ -289,16 +299,16 @@ theorem exists_simultaneous_mean_sample (A : MaterialObservationFamily Γ ι Θ 
       (K.uniformContinuousOn_of_continuous (A.uniformJets i.1 i.2.val (by omega))) _ (ht _)
     refine ⟨s,hs,?_⟩
     intro p z hz θ θ' h
-    have near : dist ((p,z),θ) ((p,z),θ') < s := by simpa [Prod.dist_eq] using h
+    have closeEnough : dist ((p,z),θ) ((p,z),θ') < s := by simpa [Prod.dist_eq] using h
     simpa only [dist_eq_norm] using (osc ((p,z),θ) ⟨⟨trivial,hz⟩,trivial⟩
-      ((p,z),θ') ⟨⟨trivial,hz⟩,trivial⟩ near).le
+      ((p,z),θ') ⟨⟨trivial,hz⟩,trivial⟩ closeEnough).le
   choose R hR bound using rad
   obtain ⟨d,hd,small⟩ := common_sampling_radius Finset.univ R hR
   obtain ⟨P⟩ := exists_meanSamplingCells (Θ := Θ) (d/2) (by linarith)
   refine ⟨d/2,by linarith,P,?_⟩
   intro pick admissible p b z hz k hk
   let a := A.atInput p b
-  let j : ι × Fin (m+1) := (b,⟨k,by omega⟩)
+  let j : «ι» × Fin (m+1) := (b,⟨k,by omega⟩)
   have hdom : z ∈ a.domain := A.inside p b hz
   have point (x y : Θ) (hxy : dist x y < 2*(d/2)) : ‖a.jet k z x - a.jet k z y‖ ≤ tol k :=
     bound j p z hz x y (lt_of_lt_of_le (by linarith : dist x y < d) (small j (Finset.mem_univ _)))
@@ -316,13 +326,15 @@ theorem exists_simultaneous_mean_sample (A : MaterialObservationFamily Γ ι Θ 
         _ = (ε * (δ^k*mass)) / ((1+δ^k)*(1+mass)) := by dsimp [tol]; ring
         _ ≤ ε := (div_le_iff₀ hd').mpr (mul_le_mul_of_nonneg_left (by nlinarith [pow_nonneg hδ k]) hε.le)
 
-private theorem eval_bilinear_norm (u v : X) : ‖bilinearEvaluation u v‖ ≤ ‖u‖ * ‖v‖ := by
-  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
-  intro H
-  calc
-    ‖H u v‖ ≤ ‖H u‖ * ‖v‖ := (H u).le_opNorm _
-    _ ≤ (‖H‖ * ‖u‖) * ‖v‖ := mul_le_mul_of_nonneg_right (H.le_opNorm _) (norm_nonneg _)
-    _ = (‖u‖*‖v‖)*‖H‖ := by ring
+private abbrev samplingDualNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+private abbrev samplingFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+private abbrev samplingFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) := (samplingFormNorm V).toSeminormedAddCommGroup
+private abbrev samplingFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
+attribute [local instance 2300] samplingDualNorm samplingFormNorm samplingFormSeminorm samplingFormSpace
 
 /-- The tensor quadrature price scales with both tested chart directions
 and with every native derivative slot. It also covers zero directions. -/
@@ -330,16 +342,14 @@ theorem quadrature_bilinear_jet {n : ℕ} {O : Set (E n)} (hO : IsOpen O) {z : E
     {f : E n → ChartForm (E n)} {k : ℕ} (reg : ContDiffWithinAt ℝ k f O z)
     {δ fee : ℝ} (hδ : 0 ≤ δ) (bound : δ^k * ‖iteratedFDeriv ℝ k f z‖ ≤ fee) (u v : E n) :
     Nonempty (QuarticComponentJet (fun y ↦ f y u v) z k δ (fee * (‖u‖*‖v‖))) := by
-  let L := bilinearEvaluation u v
   have regAt := reg.contDiffAt (hO.mem_nhds hz)
-  refine ⟨⟨O,hO,hz,(L.contDiff.contDiffAt.comp z regAt).contDiffWithinAt,?_⟩⟩
-  rw [iteratedFDerivWithin_of_isOpen k hO hz, bilinear_jet_coefficient regAt u v]
+  refine ⟨⟨O,hO,hz,(reg.clm_apply contDiffWithinAt_const).clm_apply contDiffWithinAt_const,?_⟩⟩
+  rw [iteratedFDerivWithin_of_isOpen k hO hz]
   calc
-    _ ≤ δ^k * (‖L‖ * ‖iteratedFDeriv ℝ k f z‖) :=
-      mul_le_mul_of_nonneg_left (L.norm_compContinuousMultilinearMap_le _) (pow_nonneg hδ _)
-    _ = (δ^k * ‖iteratedFDeriv ℝ k f z‖) * ‖L‖ := by ring
-    _ ≤ fee * (‖u‖*‖v‖) := mul_le_mul bound (eval_bilinear_norm _ _) (norm_nonneg _)
-      ((mul_nonneg (pow_nonneg hδ _) (norm_nonneg _)).trans bound)
+    _ ≤ δ^k * (‖iteratedFDeriv ℝ k f z‖ * ‖u‖ * ‖v‖) :=
+      mul_le_mul_of_nonneg_left (bilinear_coefficient_jet_norm_le regAt u v) (pow_nonneg hδ _)
+    _ = (δ^k * ‖iteratedFDeriv ℝ k f z‖) * (‖u‖*‖v‖) := by ring
+    _ ≤ fee * (‖u‖*‖v‖) := mul_le_mul_of_nonneg_right bound (mul_nonneg (norm_nonneg _) (norm_nonneg _))
 
 section GlobalPrimary
 
@@ -366,7 +376,7 @@ namespace GlobalSamplingPrimary
 def ofMaterialSource {Ω : Type*} [MeasurableSpace Ω] {S : Type}
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     {k : ℕ} {F : M → Y} {e : OpenPartialHomeomorph M X₀} {σ : ℝ}
-    {D : NormalMeanChart S k F e σ} {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
+    {«D» : NormalMeanChart S k F e σ} {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω}
     (L : MaterialPrimarySource A) {d : ℝ} (hd : 0 < d)
     (center : Θ → X₀) (angle : Θ → Ω) : GlobalSamplingPrimary Θ n M where
   realPosition θ := L.realPosition d (center θ) (angle θ)
@@ -385,7 +395,7 @@ theorem chartMean_smooth (e : OpenPartialHomeomorph M X₀) (he : e ∈ IsManifo
     (inducedMetric (I := IM) (G.realPosition θ) + inducedMetric (I := IM) (G.imagPosition θ)))) e.target
   rw [chartTensorField_smul, chartTensorField_add]
   exact ((chartTensorField_inducedMetric_contDiffOn e he _ (G.realSmooth θ)).add
-    (chartTensorField_inducedMetric_contDiffOn e he _ (G.imagSmooth θ))).const_smul _
+    (chartTensorField_inducedMetric_contDiffOn e he _ (G.imagSmooth θ))).const_smul (1/2 : ℝ)
 
 /-- A nonnegative mass or material density multiplies the position by
 its square root. This is constant with respect to the manifold variable
@@ -436,29 +446,34 @@ The physical placement must hold almost everywhere at the chosen width;
 pointwise right-hand germs alone do not supply a uniform width. -/
 theorem material_source_mean_reading {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     {k : ℕ} {F : M → Y} {e : OpenPartialHomeomorph M X₀} {σ : ℝ}
-    {D : NormalMeanChart S k F e σ} {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Θ}
+    {«D» : NormalMeanChart S k F e σ} {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Θ}
     (L : MaterialPrimarySource A) {d : ℝ} (hd : 0 < d) (x y u v : X₀)
     (pos : ∀ θ, 0 ≤ L.scalar d x y θ)
     (placed : ∀ᵐ θ ∂L.siteLaw x, L.resolved x y θ d = L.transport.symm (L.scalar d x y θ •
-      D.readGlobalMeanTensor (physicalHermitianMeanTensor (L.realPosition d x θ) (L.imagPosition d x θ))
+      «D».readGlobalMeanTensor (physicalHermitianMeanTensor (L.realPosition d x θ) (L.imagPosition d x θ))
         (L.observation d x y)))
     (hi : Integrable (fun θ ↦ L.resolved x y θ d) (L.siteLaw x)) :
     let U := (ofMaterialSource L hd (fun _ : Θ ↦ x) id).reweight (fun θ ↦ L.scalar d x y θ)
     (∫ θ, U.chartMean e θ (L.observation d x y) u v ∂L.siteLaw x) =
-      L.transport (∫ θ, L.resolved x y θ d ∂L.siteLaw x) (D.stress.symm (symmetricSquareProduct X₀ u v)) := by
+      L.transport (∫ θ, L.resolved x y θ d ∂L.siteLaw x) («D».stress.symm (symmetricSquareProduct X₀ u v)) := by
   intro U
-  let q := D.stress.symm (symmetricSquareProduct X₀ u v)
+  let q := «D».stress.symm (symmetricSquareProduct X₀ u v)
   let W := ofMaterialSource L hd (fun _ : Θ ↦ x) id
-  rw [← L.transport.integral_comp_comm, ContinuousLinearMap.integral_apply (L.transport.toContinuousLinearMap.integrable_comp hi)]
+  rw [← L.transport.integral_comp_comm]
+  let read := fun θ ↦ L.transport.toContinuousLinearMap (L.resolved x y θ d)
+  have int : Integrable read (L.siteLaw x) := L.transport.toContinuousLinearMap.integrable_comp hi
+  change _ = (∫ θ, read θ ∂L.siteLaw x) q
+  rw [ContinuousLinearMap.integral_apply int q]
   apply integral_congr_ae
   filter_upwards [placed] with θ hθ
+  change _ = L.transport (L.resolved x y θ d) q
   rw [hθ, L.transport.apply_symm_apply]
   change (W.reweight (fun θ ↦ L.scalar d x y θ)).chartMean e θ (L.observation d x y) u v = _
   rw [W.chartMean_reweight _ pos]
   change L.scalar d x y θ * quarticPacketComponent e u v
     (physicalHermitianMeanTensor (L.realPosition d x θ) (L.imagPosition d x θ)).val (L.observation d x y) =
-    L.scalar d x y θ * D.readGlobalMeanTensor _ (L.observation d x y) q
-  rw [D.readGlobalMeanTensor_slot]
+    L.scalar d x y θ * «D».readGlobalMeanTensor _ (L.observation d x y) q
+  rw [«D».readGlobalMeanTensor_slot]
 
 end GlobalSamplingPrimary
 
@@ -482,7 +497,7 @@ theorem sampled_diagonal (e : OpenPartialHomeomorph M X₀) (z : X₀) :
       P.sum μ pick (fun θ ↦ G.chartMean e θ z) := by
   apply Finset.sum_congr rfl
   intro i _
-  exact (G.select pick).chartMean_reweight (P.weight μ) (P.weight_nonneg μ) e i z
+  exact G.chartMean_reweight (fun _ ↦ P.weight μ i) (fun _ ↦ P.weight_nonneg μ i) e (pick i) z
 
 end MeanSamplingCells
 
@@ -490,12 +505,12 @@ end MeanSamplingCells
 material data. All the native observations are defined from the same
 global primary fields, so sampling never elects a second packet on
 a chart overlap. -/
-structure GlobalPrimaryObservations (Γ ι Θ : Type*) [TopologicalSpace Γ] [TopologicalSpace Θ]
+structure GlobalPrimaryObservations (Γ «ι» Θ : Type*) [TopologicalSpace Γ] [TopologicalSpace Θ]
     (n : ℕ) (M : Type*) [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] (m : ℕ) where
   primary : Γ → GlobalSamplingPrimary Θ n M
-  chart : ι → OpenPartialHomeomorph M (E n)
+  chart : «ι» → OpenPartialHomeomorph M (E n)
   maximal : ∀ b, chart b ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M
-  window : ι → Set (E n)
+  window : «ι» → Set (E n)
   compact : ∀ b, IsCompact (window b)
   inside : ∀ b, window b ⊆ (chart b).target
   jets : ∀ p b k, k ≤ m+1 → ContinuousOn (fun t : E n × Θ ↦
@@ -505,23 +520,23 @@ structure GlobalPrimaryObservations (Γ ι Θ : Type*) [TopologicalSpace Γ] [To
 
 namespace GlobalPrimaryObservations
 
-variable (A : GlobalPrimaryObservations Γ ι Θ n M m)
+variable (A : GlobalPrimaryObservations Γ «ι» Θ n M m)
 
-def family : MaterialObservationFamily Γ ι Θ X₀ (ChartForm X₀) m where
+def family (A : GlobalPrimaryObservations Γ «ι» Θ n M m) : MaterialObservationFamily Γ «ι» Θ X₀ (ChartForm X₀) m where
   atInput p b := (A.primary p).observed (A.chart b) (A.maximal b) (A.window b) (A.compact b) (A.inside b) (A.jets p b)
   window := A.window
   compact := A.compact
   inside _ b := A.inside b
   uniformJets := A.joint
 
-def continuum (μ : Measure Θ) (p : Γ) (b : ι) : X₀ → ChartForm X₀ := (A.family.atInput p b).mean μ
+def continuum (A : GlobalPrimaryObservations Γ «ι» Θ n M m) (μ : Measure Θ) (p : Γ) (b : «ι») : X₀ → ChartForm X₀ := (A.family.atInput p b).mean μ
 
 def finiteDiagonal {r : ℝ} (P : MeanSamplingCells Θ r) (μ : Measure Θ) [IsFiniteMeasure μ]
-    (pick : Fin P.count → Θ) (p : Γ) (b : ι) (y : X₀) : ChartForm X₀ :=
+    (pick : Fin P.count → Θ) (p : Γ) (b : «ι») (y : X₀) : ChartForm X₀ :=
   ∑ j, (P.positions μ pick (A.primary p)).chartMean (A.chart b) j y
 
 theorem finiteDiagonal_eq {r : ℝ} (P : MeanSamplingCells Θ r) (μ : Measure Θ) [IsFiniteMeasure μ]
-    (pick : Fin P.count → Θ) (p : Γ) (b : ι) :
+    (pick : Fin P.count → Θ) (p : Γ) (b : «ι») :
     A.finiteDiagonal P μ pick p b = P.sampled μ pick (A.family.atInput p b) := by
   funext y
   exact P.sampled_diagonal μ pick (A.primary p) (A.chart b) y
@@ -554,7 +569,7 @@ with the Hermitian tensor that was actually integrated. -/
 theorem hermitianPair_demodulated {d : ℕ} (a : ℂ) (unit : ‖a‖ = 1) (r i s j : E d) :
     fourierHermitianPair (demodulatedVelocity a r i) (demodulatedVelocity a s j) =
       (1/2 : ℝ) * (inner ℝ r s + inner ℝ i j) := by
-  have cancel : conj (a⁻¹) * a⁻¹ = 1 := by simp [Complex.conj_mul', unit]
+  have cancel : conj (a⁻¹) * a⁻¹ = 1 := by rw [Complex.conj_mul', norm_inv, unit]; norm_num
   calc
     _ = ∑ c, (r c*s c + i c*j c)/2 := by
       apply Finset.sum_congr rfl
@@ -569,13 +584,13 @@ theorem hermitianPair_demodulated {d : ℕ} (a : ℂ) (unit : ‖a‖ = 1) (r i 
       simp only [PiLp.inner_apply, Real.inner_apply, ← Finset.sum_add_distrib, ← Finset.sum_div]
       ring
 
-variable {r : ℝ} (A : GlobalPrimaryObservations Γ ι Θ n M m) (P : MeanSamplingCells Θ r)
+variable {r : ℝ} (A : GlobalPrimaryObservations Γ «ι» Θ n M m) (P : MeanSamplingCells Θ r)
 variable (μ : Measure Θ) [IsFiniteMeasure μ] (pick : Fin P.count → Θ) (p : Γ)
-variable (λ₀ : Fin P.count → ℝ)
+variable («λ₀» : Fin P.count → ℝ)
 
-theorem weighted_positions_Hermitian (b : ι)
-    (carrier : WeightCarrierTable (P.weightField μ pick (A.primary p) λ₀)) (z u v : X₀) :
-    let W := P.weightField μ pick (A.primary p) λ₀
+theorem weighted_positions_Hermitian (b : «ι»)
+    (carrier : WeightCarrierTable (P.weightField μ pick (A.primary p) «λ₀»)) (z u v : X₀) :
+    let W := P.weightField μ pick (A.primary p) «λ₀»
     (∑ j : Fin W.count, fourierHermitianPair
       (weightFourierVelocity W carrier.phase (A.chart b) (some j) z u)
       (weightFourierVelocity W carrier.phase (A.chart b) (some j) z v)) =
@@ -593,22 +608,22 @@ theorem weighted_positions_Hermitian (b : ι)
 diagonal. The doubled phases, all signed ordered cross terms and every
 resonant zero-character overlap remain. The finite principal symbols
 are those elected for the new weight. -/
-def finitePrincipalRemainder {N : ℕ} (D : QuarticComponentData n ι N) (b : ι)
-    (carrier : WeightCarrierTable (P.weightField μ pick (A.primary p) λ₀)) (u v z : X₀) : ℝ :=
+def finitePrincipalRemainder {N : ℕ} («D» : QuarticComponentData n «ι» N) (b : «ι»)
+    (carrier : WeightCarrierTable (P.weightField μ pick (A.primary p) «λ₀»)) (u v z : X₀) : ℝ :=
   -(selfFourierGram carrier (A.chart b) z u v - A.finiteDiagonal P μ pick p b z u v +
-    ∑ j, (D.carrier b j z * D.principal b j u v z).re)
+    ∑ j, («D».carrier b j z * «D».principal b j u v z).re)
 
-def continuumForcing (T : Demand) (b : ι) (u v z : X₀) : ℝ :=
+def continuumForcing (T : Demand) (b : «ι») (u v z : X₀) : ℝ :=
   quarticPacketComponent (A.chart b) u v T.val z - A.continuum μ p b z u v
 
 /-- The target tensor and all finite principal symbols cancel in
 the exact places in the sampled second-weight forcing. -/
-theorem secondMeanSampling_identity {N : ℕ} (D : QuarticComponentData n ι N) (T : Demand)
-    (carrier : ι → WeightCarrierTable (P.weightField μ pick (A.primary p) λ₀)) (b : ι) (u v : X₀) :
-    let Q : SelectedMeanForcing n M ι := .second T (P.weightField μ pick (A.primary p) λ₀) carrier
-    (fun z ↦ Q.observed b (A.chart b) z u v - (∑ j, (D.carrier b j z * D.principal b j u v z).re) -
+theorem secondMeanSampling_identity {N : ℕ} («D» : QuarticComponentData n «ι» N) (T : Demand)
+    (carrier : «ι» → WeightCarrierTable (P.weightField μ pick (A.primary p) «λ₀»)) (b : «ι») (u v : X₀) :
+    let Q : SelectedMeanForcing n M «ι» := .second T (P.weightField μ pick (A.primary p) «λ₀») carrier
+    (fun z ↦ Q.observed b (A.chart b) z u v - (∑ j, («D».carrier b j z * «D».principal b j u v z).re) -
       continuumForcing A μ p T b u v z) =
-      (finitePrincipalRemainder A P μ pick p λ₀ D b (carrier b) u v) -
+      (finitePrincipalRemainder A P μ pick p «λ₀» «D» b (carrier b) u v) -
       (fun z ↦ A.finiteDiagonal P μ pick p b z u v - A.continuum μ p b z u v) := by
   intro Q
   funext z
@@ -634,14 +649,14 @@ global normal mean. The finite compact atlas is fixed before choosing
 the common price. It includes position degree zero and the native
 velocity rows through the requested degree. -/
 theorem exists_common_normalMean_price {α : Type*} (I : Finset α) (fields : α → QuarticMeanField n M)
-    (chart : ι → OpenPartialHomeomorph M X₀) (maximal : ∀ b, chart b ∈ IsManifold.maximalAtlas IM ∞ M)
-    (K : ι → Set X₀) (hK : ∀ b, IsCompact (K b)) (inside : ∀ b, K b ⊆ (chart b).target)
+    (chart : «ι» → OpenPartialHomeomorph M X₀) (maximal : ∀ b, chart b ∈ IsManifold.maximalAtlas IM ∞ M)
+    (K : «ι» → Set X₀) (hK : ∀ b, IsCompact (K b)) (inside : ∀ b, K b ⊆ (chart b).target)
     (δ : ℝ) (m : ℕ) :
     ∃ C > 0, ∀ b, ∀ z ∈ K b, meanObservationPrice
       ((finiteNormalMean I fields).field ∘ ((chart b).symm : X₀ → M)) z m δ ≤ C := by
   classical
   let V := finiteNormalMean I fields
-  have localPrice (b : ι) : ∃ C : ℝ, ∀ z ∈ K b,
+  have localPrice (b : «ι») : ∃ C : ℝ, ∀ z ∈ K b,
       meanObservationPrice (V.field ∘ ((chart b).symm : X₀ → M)) z m δ ≤ C := by
     let e := chart b
     let f := V.field ∘ (e.symm : X₀ → M)
@@ -651,7 +666,7 @@ theorem exists_common_normalMean_price {α : Type*} (I : Finset α) (fields : α
     have each (j : Fin (m+3)) : ContinuousOn (fun z ↦ δ^j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) e.target :=
       continuousOn_const.mul ((ContinuousOn.continuousOn_iteratedFDeriv hd e.open_target (by simp)).norm)
     have reg : ContinuousOn (fun z ↦ meanObservationPrice f z m δ) e.target :=
-      hf.continuousOn.norm.max (continuousOn_finsetSum Finset.univ (fun j _ ↦ each j))
+      hf.continuousOn.norm.sup (continuousOn_finsetSum Finset.univ (fun j _ ↦ each j))
     obtain ⟨C,hC⟩ := (hK b).exists_bound_of_continuousOn (reg.mono (inside b))
     exact ⟨C,fun z hz ↦ (le_abs_self _).trans (hC z hz)⟩
   choose c hc using localPrice
@@ -665,7 +680,7 @@ the finite normal family enter this regularity assumption. The common
 price is selected from its compact image before the sample or eventual
 member of the compact material class is selected. -/
 structure NormalMeanNativeFamily {α : Type*} (I : Finset α) (fields : Γ → α → QuarticMeanField n M)
-    (chart : ι → OpenPartialHomeomorph M X₀) (K : ι → Set X₀) (m : ℕ) : Prop where
+    (chart : «ι» → OpenPartialHomeomorph M X₀) (K : «ι» → Set X₀) (m : ℕ) : Prop where
   position : ∀ b, ContinuousOn (fun t : Γ × X₀ ↦ (finiteNormalMean I (fields t.1)).field ((chart b).symm t.2))
     (univ ×ˢ K b)
   velocity : ∀ b (j : Fin (m+3)), ContinuousOn (fun t : Γ × X₀ ↦
@@ -673,17 +688,17 @@ structure NormalMeanNativeFamily {α : Type*} (I : Finset α) (fields : Γ → �
     (univ ×ˢ K b)
 
 theorem exists_uniform_normalMean_price {α : Type*} (I : Finset α) (fields : Γ → α → QuarticMeanField n M)
-    (chart : ι → OpenPartialHomeomorph M X₀) (K : ι → Set X₀) (hK : ∀ b, IsCompact (K b)) (δ : ℝ) (m : ℕ)
+    (chart : «ι» → OpenPartialHomeomorph M X₀) (K : «ι» → Set X₀) (hK : ∀ b, IsCompact (K b)) (δ : ℝ) (m : ℕ)
     (raw : NormalMeanNativeFamily I fields chart K m) :
     ∃ C > 0, ∀ p b, ∀ z ∈ K b, meanObservationPrice
       ((finiteNormalMean I (fields p)).field ∘ ((chart b).symm : X₀ → M)) z m δ ≤ C := by
   classical
-  have localPrice (b : ι) : ∃ c : ℝ, ∀ p z, z ∈ K b → meanObservationPrice
+  have localPrice (b : «ι») : ∃ c : ℝ, ∀ p z, z ∈ K b → meanObservationPrice
       ((finiteNormalMean I (fields p)).field ∘ ((chart b).symm : X₀ → M)) z m δ ≤ c := by
     let value := fun t : Γ × X₀ ↦ meanObservationPrice
       ((finiteNormalMean I (fields t.1)).field ∘ ((chart b).symm : X₀ → M)) t.2 m δ
     have cont : ContinuousOn value (univ ×ˢ K b) :=
-      (raw.position b).norm.max (continuousOn_finsetSum Finset.univ
+      (raw.position b).norm.sup (continuousOn_finsetSum Finset.univ
         (fun j _ ↦ continuousOn_const.mul (raw.velocity b j).norm))
     obtain ⟨c,hc⟩ := ((isCompact_univ : IsCompact (univ : Set Γ)).prod (hK b)).exists_bound_of_continuousOn cont
     exact ⟨c,fun p z hz ↦ (le_abs_self _).trans (hc (p,z) ⟨trivial,hz⟩)⟩
@@ -697,14 +712,14 @@ theorem exists_uniform_normalMean_price {α : Type*} (I : Finset α) (fields : �
 continuous normal solve separately. The former includes every surviving
 signed Fourier interaction. The sampled-versus-continuous Hermitian
 integral error is paid by the finite cells, uniformly on the window. -/
-def SecondMeanPrincipalAndNormal {N : ℕ} (D : QuarticComponentData n ι N) (T : Demand)
-    (F : M → Y) (σ δ ε : ℝ) (carrier : ι → WeightCarrierTable (P.weightField μ pick (A.primary p) λ₀))
+def SecondMeanPrincipalAndNormal {N : ℕ} («D» : QuarticComponentData n «ι» N) (T : Demand)
+    (F : M → Y) (σ δ ε : ℝ) (carrier : «ι» → WeightCarrierTable (P.weightField μ pick (A.primary p) «λ₀»))
     {α : Type*} (I : Finset α) (fields : α → QuarticMeanField n M) : Prop :=
   ∀ b, ∀ z ∈ A.window b, ∀ k ≤ m, ∀ u v : X₀,
     ∃ (O : Set X₀) (read : α → X₀ → X₀ → X₀ → ℝ) (fast slow : ℝ),
       IsOpen O ∧ z ∈ O ∧ (∀ l ∈ I, NormalMeanReading F (A.chart b) σ (fields l) O (read l)) ∧
-      (fast + ε*(‖u‖*‖v‖)) + slow ≤ D.meanError b z k * (‖u‖*‖v‖) ∧
-      Nonempty (QuarticComponentJet (finitePrincipalRemainder A P μ pick p λ₀ D b (carrier b) u v) z k δ fast) ∧
+      (fast + ε*(‖u‖*‖v‖)) + slow ≤ «D».meanError b z k * (‖u‖*‖v‖) ∧
+      Nonempty (QuarticComponentJet (finitePrincipalRemainder A P μ pick p «λ₀» «D» b (carrier b) u v) z k δ fast) ∧
       Nonempty (QuarticComponentJet (fun y ↦ continuumForcing A μ p T b u v y - ∑ l ∈ I, read l u v y) z k δ slow)
 
 /-- After the global family and its finite normal output are fixed,
@@ -716,25 +731,25 @@ theorem exists_sampled_secondMeanReady (μ : Measure Θ) [IsFiniteMeasure μ] (�
     (raw : NormalMeanNativeFamily I fields A.chart A.window m) :
     ∃ C > 0, ∃ r > 0, ∃ P : MeanSamplingCells Θ r,
       ∀ pick : Fin P.count → Θ, (∀ i, dist (pick i) (P.origin i) < r) →
-      ∀ (p : Γ) (λ₀ : Fin P.count → ℝ) (N : ℕ) (D : QuarticComponentData n ι N) (T : Demand)
+      ∀ (p : Γ) («λ₀» : Fin P.count → ℝ) (N : ℕ) («D» : QuarticComponentData n «ι» N) (T : Demand)
         (F : M → Y), ContMDiff IM IY ∞ F → ∀ σ : ℝ, σ ≠ 0 →
-      ∀ carrier : ι → WeightCarrierTable (P.weightField μ pick (A.primary p) λ₀),
-      (∀ b, ∀ z ∈ A.window b, C ≤ D.meanValue b z) →
-      SecondMeanPrincipalAndNormal A P μ pick p λ₀ D T F σ δ ε carrier I (fields p) →
-      D.MeanReady A.chart A.window (quarticSecondForcing T (P.weightField μ pick (A.primary p) λ₀))
+      ∀ carrier : «ι» → WeightCarrierTable (P.weightField μ pick (A.primary p) «λ₀»),
+      (∀ b, ∀ z ∈ A.window b, C ≤ «D».meanValue b z) →
+      SecondMeanPrincipalAndNormal A P μ pick p «λ₀» «D» T F σ δ ε carrier I (fields p) →
+      «D».MeanReady A.chart A.window (quarticSecondForcing T (P.weightField μ pick (A.primary p) «λ₀»))
         F σ δ m (finiteNormalMean I (fields p)) := by
   obtain ⟨C,hC,paid⟩ := exists_uniform_normalMean_price I fields A.chart A.window A.compact δ m raw
   obtain ⟨r,hr,P,quad⟩ := A.exists_global_primary_sample μ δ ε hδ hε
   refine ⟨C,hC,r,hr,P,?_⟩
-  intro pick hp p λ₀ N D T F hF σ hσ carrier hvalue costs
-  let Q : SelectedMeanForcing n M ι := .second T (P.weightField μ pick (A.primary p) λ₀) carrier
-  apply meanReady_of_actual_fourier_sampling Q D A.chart A.window F hF A.maximal A.inside hσ hδ m I (fields p)
+  intro pick hp p «λ₀» N «D» T F hF σ hσ carrier hvalue costs
+  let Q : SelectedMeanForcing n M «ι» := .second T (P.weightField μ pick (A.primary p) «λ₀») carrier
+  apply meanReady_of_actual_fourier_sampling Q «D» A.chart A.window F hF A.maximal A.inside hσ hδ m I (fields p)
     (fun b z hz ↦ (paid p b z hz).trans (hvalue b z hz))
   intro b z hz k hk u v
   obtain ⟨O,read,fast,slow,hO,mem,rows,total,⟨nonmean⟩,normal⟩ := costs b z hz k hk u v
   obtain ⟨sample⟩ := quad pick hp p b z hz k hk u v
   refine ⟨O,read,continuumForcing A μ p T b u v,fast + ε*(‖u‖*‖v‖),slow,hO,mem,rows,total,?_,normal⟩
-  rw [secondMeanSampling_identity A P μ pick p λ₀ D T carrier b u v]
+  rw [secondMeanSampling_identity A P μ pick p «λ₀» «D» T carrier b u v]
   exact subtract_component_jets hδ nonmean sample
 
 
@@ -742,15 +757,17 @@ section MaterialRow
 
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   {l : ℕ} {e : OpenPartialHomeomorph M X₀} {F : M → Y} {σ : ℝ} {Ω : Type*} [MeasurableSpace Ω]
-  (D : NormalMeanChart S l F e σ) (cover : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω)
+  («D» : NormalMeanChart S l F e σ) (cover : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω)
   (table : MaterialPrimaryTable cover) (T : Demand) (C : ℝ)
 
 /-- The zeroth coefficient of the assembled material operator, extended
 outside the material domain only to provide an ambient function for jets. -/
-def NormalMeanChart.primaryMeanLeadingOnChart (y : X₀) : StrongDual ℝ S := by
+def NormalMeanChart.primaryMeanLeadingOnChart
+    («D» : NormalMeanChart S l F e σ) (cover : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Ω)
+    (table : MaterialPrimaryTable cover) (T : Demand) (C : ℝ) (y : X₀) : StrongDual ℝ S := by
   classical
-  let stages := constructedMeanGrade cover (fun z ↦ D.readGlobalMeanTensor T z.1) C table.operator
-  exact if h : y ∈ D.domain then table.operator 0 (stages 0).2 ⟨y,h⟩ else 0
+  let stages := constructedMeanGrade cover (fun z ↦ «D».readGlobalMeanTensor T z.1) C table.operator
+  exact if h : y ∈ «D».domain then table.operator 0 (stages 0).2 ⟨y,h⟩ else 0
 
 /-- On a plateau of the placed normal field, the original target minus
 the physical finite-width angular integral and the actual normal strain
@@ -760,40 +777,40 @@ every derivative order. The leading coefficient is computed by the
 actual material table that produced the normal displacement. -/
 theorem NormalMeanChart.exists_sampling_continuousPrimary_row [T2Space M]
     (chart : e ∈ IsManifold.maximalAtlas IM ∞ M) (smooth : ContMDiff IM IY ∞ F) (hσ : σ ≠ 0)
-    (cut : X₀ → ℝ) (hw : ContDiffOn ℝ ∞ (D.materialMeanDifference cover table T C 0) D.domain)
-    (hc : ContDiffOn ℝ ∞ cut D.domain) (outside : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0)
+    (cut : X₀ → ℝ) (hw : ContDiffOn ℝ ∞ («D».materialMeanDifference cover table T C 0) «D».domain)
+    (hc : ContDiffOn ℝ ∞ cut «D».domain) (outside : ∀ z ∈ «D».domain, z ∉ «D».support → cut z = 0)
     (G : GlobalSamplingPrimary Θ n M) (μ : Measure Θ) :
-    let w := D.materialMeanDifference cover table T C 0
-    let row := fun u v y ↦ -(cut y * w y (D.stress.symm (symmetricSquareProduct X₀ u v)))
+    let w := «D».materialMeanDifference cover table T C 0
+    let row := fun u v y ↦ -(cut y * w y («D».stress.symm (symmetricSquareProduct X₀ u v)))
     let avg := fun u v y ↦ (∫ θ, G.chartMean e θ y ∂μ) u v
     let lhs := fun (V : QuarticMeanField n M) u v y ↦ quarticPacketComponent e u v T.val y -
       avg u v y - quarticPacketComponent e u v (linearStrain (I := IM) σ F V.field) y
-    let rhs := fun u v y ↦ D.primaryMeanLeadingOnChart cover table T C y
-      (D.stress.symm (symmetricSquareProduct X₀ u v)) - avg u v y
-    ∃ V : QuarticMeanField n M, tsupport V.field ⊆ e.symm '' D.support ∧
-      NormalMeanReading F e σ V D.domain row ∧
-      ∀ O ⊆ D.domain, (∀ y ∈ O, cut y = 1) → ∀ u v : X₀,
+    let rhs := fun u v y ↦ «D».primaryMeanLeadingOnChart cover table T C y
+      («D».stress.symm (symmetricSquareProduct X₀ u v)) - avg u v y
+    ∃ V : QuarticMeanField n M, tsupport V.field ⊆ e.symm '' «D».support ∧
+      NormalMeanReading F e σ V «D».domain row ∧
+      ∀ O ⊆ «D».domain, (∀ y ∈ O, cut y = 1) → ∀ u v : X₀,
         EqOn (lhs V u v) (rhs u v) O ∧ ∀ j,
           EqOn (iteratedFDerivWithin ℝ j (lhs V u v) O) (iteratedFDerivWithin ℝ j (rhs u v) O) O := by
   classical
   intro w row avg lhs rhs
-  obtain ⟨V,hs,_,reading,strain⟩ := D.exists_placed_continuousPrimaryMean chart smooth hσ cover table T C 0
+  obtain ⟨V,hs,_,reading,strain⟩ := «D».exists_placed_continuousPrimaryMean chart smooth hσ cover table T C 0
     cut hw hc outside
   refine ⟨V,hs,reading,?_⟩
   intro O included plateau u v
-  let q := D.stress.symm (symmetricSquareProduct X₀ u v)
+  let q := «D».stress.symm (symmetricSquareProduct X₀ u v)
   have eq : EqOn (lhs V u v) (rhs u v) O := by
     intro y hy
     have hyd := included hy
-    have coeff := (D.materialMeanDifference_coefficients cover table T C ⟨y,hyd⟩).1
+    have coeff := («D».materialMeanDifference_coefficients cover table T C ⟨y,hyd⟩).1
     have atq := congrArg (fun H : StrongDual ℝ S ↦ H q) coeff
-    have scalar : D.primaryMeanLeadingOnChart cover table T C y q - w y q =
+    have scalar : «D».primaryMeanLeadingOnChart cover table T C y q - w y q =
         quarticPacketComponent e u v T.val y := by
-      rw [← D.readGlobalMeanTensor_slot]
+      rw [← «D».readGlobalMeanTensor_slot]
       simpa only [NormalMeanChart.primaryMeanLeadingOnChart, dif_pos hyd, ContinuousLinearMap.sub_apply, w] using atq
     change quarticPacketComponent e u v T.val y - avg u v y -
       quarticPacketComponent e u v (linearStrain (I := IM) σ F V.field) y =
-      D.primaryMeanLeadingOnChart cover table T C y q - avg u v y
+      «D».primaryMeanLeadingOnChart cover table T C y q - avg u v y
     rw [strain y hyd u v]
     change quarticPacketComponent e u v T.val y - avg u v y - -(cut y * w y q) = _
     rw [plateau y hy, one_mul]
