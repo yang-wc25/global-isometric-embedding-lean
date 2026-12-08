@@ -5231,54 +5231,47 @@ noncomputable section
 namespace CriticalEmbedding.Stress
 open CriticalEmbedding.NewBatch10
 
-/-- Add one fixed scalar slot to the material and ambient spaces. For the two square
-column tables, the product of their relative zero indices measures the determinant
-in the reference frame. Both tables use the same material basis and ambient coordinates. -/
-theorem exists_stabilized_relative_zero_index_coordinates (n : ℕ) :
+private def stabilizedZeroIndexSlotReordering (n : ℕ) :
+    ((PreEu n × ℝ) × (PreEu n × ℝ)) ≃ₗ[ℝ] ((PreEu n × PreStab n) × ℝ) :=
+  { toFun := fun u ↦ ((u.1.1, WithLp.toLp 2 (u.2.1,u.1.2)), u.2.2)
+    invFun := fun u ↦ ((u.1.1,u.1.2.snd),(u.1.2.fst,u.2))
+    left_inv := fun _ ↦ rfl
+    right_inv := fun _ ↦ rfl
+    map_add' := fun _ _ ↦ rfl
+    map_smul' := fun _ _ ↦ rfl }
+
+/-- Compare any two complete frames in the stated material basis and ambient coordinates. -/
+theorem stabilized_relative_zero_index_comparison_of_columns (n : ℕ) :
     let X := PreEu n
     let V := X × ℝ
     let Y := X × PreStab n
     let G := PreStab (2*n)
     let Z := PreEu (2*(n+1))
-    ∃ (b : Module.Basis (Fin (n+1)) ℝ V) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+    ∀ (b : Module.Basis (Fin (n+1)) ℝ V) (c : (G × ℝ) ≃ₗ[ℝ] Z)
       (A B : (Y ≃ₗ[ℝ] G) → V →ₗ[ℝ] Z),
-      (∀ H v s, A H (v,s) = c (H (v, WithLp.toLp 2 ((0 : X),s)),0)) ∧
-      (∀ H h t, B H (h,t) = c (H (0, WithLp.toLp 2 (h,(0 : ℝ))),t)) ∧
+      (∀ H v s, A H (v,s) = c (H (v, WithLp.toLp 2 ((0 : X),s)),0)) →
+      (∀ H h t, B H (h,t) = c (H (0, WithLp.toLp 2 (h,(0 : ℝ))),t)) →
       ∀ E F : Y ≃ₗ[ℝ] G,
         relativeZeroDet b (A F) (B F) =
           relativeZeroDet b (A E) (B E) * (E.symm.toLinearMap.comp F.toLinearMap).det ∧
         relativeZeroIndex b (A E) (B E) * relativeZeroIndex b (A F) (B F) =
           (SignType.sign (E.symm.toLinearMap.comp F.toLinearMap).det : ℤ) := by
   classical
-  intro X V Y G Z
-  have hv : Module.finrank ℝ V = n+1 := by
-    change Module.finrank ℝ (PreEu n × ℝ) = n+1
-    rw [Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_self]
-  have hg : Module.finrank ℝ G = 2*n+1 := by
-    calc
-      _ = Module.finrank ℝ (PreEu (2*n) × ℝ) :=
-        (WithLp.linearEquiv 2 ℝ (PreEu (2*n) × ℝ)).finrank_eq
-      _ = _ := by rw [Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_self]
-  have hz : Module.finrank ℝ (G × ℝ) = Module.finrank ℝ Z := by
-    change Module.finrank ℝ (G × ℝ) = Module.finrank ℝ (PreEu (2*(n+1)))
-    rw [Module.finrank_prod, hg, Module.finrank_self, finrank_euclideanSpace_fin]
-    omega
-  let b := Module.finBasisOfFinrankEq ℝ V hv
-  let c : (G × ℝ) ≃ₗ[ℝ] Z := LinearEquiv.ofFinrankEq (G × ℝ) Z hz
-  let p : (V × V) ≃ₗ[ℝ] (Y × ℝ) :=
-    { toFun := fun u ↦ ((u.1.1, WithLp.toLp 2 (u.2.1,u.1.2)), u.2.2)
-      invFun := fun u ↦ ((u.1.1,u.1.2.snd),(u.1.2.fst,u.2))
-      left_inv := fun _ ↦ rfl
-      right_inv := fun _ ↦ rfl
-      map_add' := fun _ _ ↦ rfl
-      map_smul' := fun _ _ ↦ rfl }
+  intro X V Y G Z b c A B hA hB
+  let p : (V × V) ≃ₗ[ℝ] (Y × ℝ) := stabilizedZeroIndexSlotReordering n
   let aug (H : Y ≃ₗ[ℝ] G) : (V × V) ≃ₗ[ℝ] Z :=
     p.trans ((H.prodCongr (LinearEquiv.refl ℝ ℝ)).trans c)
-  let A (H : Y ≃ₗ[ℝ] G) := (aug H).toLinearMap.comp (LinearMap.inl ℝ V V)
-  let B (H : Y ≃ₗ[ℝ] G) := (aug H).toLinearMap.comp (LinearMap.inr ℝ V V)
-  have hcols (H : Y ≃ₗ[ℝ] G) : (A H).coprod (B H) = (aug H).toLinearMap :=
-    LinearMap.coprod_comp_inl_inr _
-  refine ⟨b,c,A,B,fun _ _ _ ↦ rfl,fun _ _ _ ↦ rfl,?_⟩
+  have hcols (H : Y ≃ₗ[ℝ] G) : (A H).coprod (B H) = (aug H).toLinearMap := by
+    have hleft : A H = (aug H).toLinearMap.comp (LinearMap.inl ℝ V V) := by
+      apply LinearMap.ext
+      rintro ⟨v,s⟩
+      exact hA H v s
+    have hright : B H = (aug H).toLinearMap.comp (LinearMap.inr ℝ V V) := by
+      apply LinearMap.ext
+      rintro ⟨h,t⟩
+      exact hB H h t
+    rw [hleft,hright]
+    exact LinearMap.coprod_comp_inl_inr _
   intro E F
   let R := E.symm.toLinearMap.comp F.toLinearMap
   let U := R.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)
@@ -5315,6 +5308,51 @@ theorem exists_stabilized_relative_zero_index_coordinates (n : ℕ) :
   rcases lt_or_gt_of_ne hnz with h | h
   · simp [sign_neg h]
   · simp [sign_pos h]
+
+/-- Add one fixed scalar slot to the material and ambient spaces. For the two square
+column tables, the product of their relative zero indices measures the determinant
+in the reference frame. Both tables use the same material basis and ambient coordinates. -/
+theorem exists_stabilized_relative_zero_index_coordinates (n : ℕ) :
+    let X := PreEu n
+    let V := X × ℝ
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let Z := PreEu (2*(n+1))
+    ∃ (b : Module.Basis (Fin (n+1)) ℝ V) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+      (A B : (Y ≃ₗ[ℝ] G) → V →ₗ[ℝ] Z),
+      (∀ H v s, A H (v,s) = c (H (v, WithLp.toLp 2 ((0 : X),s)),0)) ∧
+      (∀ H h t, B H (h,t) = c (H (0, WithLp.toLp 2 (h,(0 : ℝ))),t)) ∧
+      ∀ E F : Y ≃ₗ[ℝ] G,
+        relativeZeroDet b (A F) (B F) =
+          relativeZeroDet b (A E) (B E) * (E.symm.toLinearMap.comp F.toLinearMap).det ∧
+        relativeZeroIndex b (A E) (B E) * relativeZeroIndex b (A F) (B F) =
+          (SignType.sign (E.symm.toLinearMap.comp F.toLinearMap).det : ℤ) := by
+  classical
+  intro X V Y G Z
+  have hv : Module.finrank ℝ V = n+1 := by
+    change Module.finrank ℝ (PreEu n × ℝ) = n+1
+    rw [Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_self]
+  have hg : Module.finrank ℝ G = 2*n+1 := by
+    calc
+      _ = Module.finrank ℝ (PreEu (2*n) × ℝ) :=
+        (WithLp.linearEquiv 2 ℝ (PreEu (2*n) × ℝ)).finrank_eq
+      _ = _ := by rw [Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_self]
+  have hz : Module.finrank ℝ (G × ℝ) = Module.finrank ℝ Z := by
+    change Module.finrank ℝ (G × ℝ) = Module.finrank ℝ (PreEu (2*(n+1)))
+    rw [Module.finrank_prod, hg, Module.finrank_self, finrank_euclideanSpace_fin]
+    omega
+  let b := Module.finBasisOfFinrankEq ℝ V hv
+  let c : (G × ℝ) ≃ₗ[ℝ] Z := LinearEquiv.ofFinrankEq (G × ℝ) Z hz
+  let p : (V × V) ≃ₗ[ℝ] (Y × ℝ) := stabilizedZeroIndexSlotReordering n
+  let aug (H : Y ≃ₗ[ℝ] G) : (V × V) ≃ₗ[ℝ] Z :=
+    p.trans ((H.prodCongr (LinearEquiv.refl ℝ ℝ)).trans c)
+  let A (H : Y ≃ₗ[ℝ] G) := (aug H).toLinearMap.comp (LinearMap.inl ℝ V V)
+  let B (H : Y ≃ₗ[ℝ] G) := (aug H).toLinearMap.comp (LinearMap.inr ℝ V V)
+  have hA (H : Y ≃ₗ[ℝ] G) (v : X) (s : ℝ) :
+      A H (v,s) = c (H (v, WithLp.toLp 2 ((0 : X),s)),0) := rfl
+  have hB (H : Y ≃ₗ[ℝ] G) (h : X) (t : ℝ) :
+      B H (h,t) = c (H (0, WithLp.toLp 2 (h,(0 : ℝ))),t) := rfl
+  exact ⟨b,c,A,B,hA,hB,stabilized_relative_zero_index_comparison_of_columns n b c A B hA hB⟩
 
 end CriticalEmbedding.Stress
 end
