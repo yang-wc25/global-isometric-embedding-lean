@@ -122,7 +122,7 @@ theorem original_material_phase_graph (P F : X → Cols) (s : X → ℂ) (x₀ :
     filter_upwards [regular,smooth,smoothC,nonzero] with x hw hs hC hne
     have st : ContDiffAt ℝ ∞ θ x := by
       change ContDiffAt ℝ ∞ (fun y => (s y+a y)/c y) x
-      simpa only [div_eq_mul_inv] using (hs.2.2.add hw.1).mul (hC.inv hne)
+      simpa only [div_eq_mul_inv] using! (hs.2.2.add hw.1).mul (hC.fun_inv hne)
     exact ⟨st,smooth_right_chart P θ hs.1 st,smooth_right_chart F θ hs.2.1 st⟩
   have centerNorm : ‖θ x₀‖<1 := by rwa [θ₀]
   have radius : ∀ᶠ x in 𝓝 x₀,‖θ x‖<1 :=

@@ -28,9 +28,17 @@ private def pointReadIndex (o : Option L) :
 private theorem pointRead_first (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop)
     (c c' : Edge inc → ℝ) (o : Option L) (a : A) (j : OldVertices L A O Q T) :
     namedFirst c' (.inl a) j =
-      tableFirst layout en (old (keptScale c o)) (fallback (keptScale c o))
-        (.inl (.inl a)) (pointReadIndex o j) := by
-  rcases j with z | (b | y) <;> simp [pointReadIndex,tableFirst,old,oldReading,expandName,namedFirst,elementaryCoordinate]
+      tableFirst layout en (old (I := O ⊕ Moved inc o) (keptScale c o))
+        (fallback (I := O ⊕ Moved inc o) (keptScale c o)) (.inl (.inl a))
+        (pointReadIndex (inc := inc) (m := m) o j) := by
+  rcases j with z | (b | y)
+  · change (if (.inr (.inl a) : OldVertices L A O Q T) = .inl z then (1:ℝ) else 0) = 0
+    simp
+  · change (if (.inr (.inl a) : OldVertices L A O Q T) = .inr (.inl b) then (1:ℝ) else 0) =
+      (if (.inr (.inl a) : OldVertices (Kept o) A (O ⊕ Moved inc o) Q T) = .inr (.inl b) then (1:ℝ) else 0)
+    simp
+  · change (if (.inr (.inl a) : OldVertices L A O Q T) = .inr (.inr y) then (1:ℝ) else 0) = 0
+    simp
 
 /-- No active line or disabled bank can change a pure point formal
 rank. The original old matrix is pulled back from the tested funded
@@ -78,7 +86,38 @@ theorem purePoint_unrelated_zero (name : Fin q ≃ FullName (Name inc O) Q T) (u
   apply hp
   rintro ⟨a,ha⟩
   have h : name.symm (.inl (.inl a)) = name.symm (.inl (.inr (.inr i))) := ha
-  exact Sum.noConfusion (Sum.inl.inj (name.symm.injective h))
+  have different := name.symm.injective h
+  change (Sum.inl (Sum.inl a) : (A ⊕ (Edge inc ⊕ O)) ⊕ (Fin 2 × PaidName Q T)) =
+    Sum.inl (Sum.inr (Sum.inr i)) at different
+  cases different
+
+private theorem purePoint_square_symmetric {J : Type*} (row : Fin q → J → ℝ) (u : Fin q → ℝ) :
+    (combination (fun i => Funded.covectorSquare (row i)) u).IsSymm := by
+  ext i j
+  change combination (fun i => Funded.covectorSquare (row i)) u j i =
+    combination (fun i => Funded.covectorSquare (row i)) u i j
+  simp only [combination, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
+    Funded.covectorSquare, Matrix.of_apply]
+  exact Finset.sum_congr rfl fun k _ => congrArg (fun t : ℝ => u k*t) (mul_comm _ _)
+
+/-- The finite enumerations used for the named square relation, the
+reduced row test and the old rank all enumerate the same vertex type.
+Transport them while the vertex type and the matrices are abstract. -/
+private theorem purePoint_rank_from_live {J : Type*} {rawEnum evalEnum testEnum finalEnum : Fintype J}
+    {n : ℕ} (P R : Matrix (Fin n) J ℝ) (B : Fin q → Matrix J J ℝ) (u : Fin q → ℝ)
+    (sym : (combination B u).IsSymm)
+    (cols : ∀ i∈columnSet (combination B u),R.col i=P.col i)
+    (relation : combination (@actualRows J rawEnum n q P B) u=0)
+    (test : (letI : Fintype J := evalEnum; evaluate R (combination B u)=0) →
+      (letI : Fintype J := testEnum; (combination B u).rank≤2)) :
+    (letI : Fintype J := finalEnum; (combination B u).rank≤2) := by
+  cases Subsingleton.elim rawEnum evalEnum
+  cases Subsingleton.elim rawEnum testEnum
+  cases Subsingleton.elim rawEnum finalEnum
+  letI : Fintype J := rawEnum
+  have expand : evaluate P (combination B u) = combination (actualRows P B) u := by
+    simp only [evaluate,actualRows,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul]
+  exact test ((evaluate_on_columns R P (combination B u) sym cols).trans (expand.trans relation))
 
 end Algebra
 
@@ -156,20 +195,15 @@ theorem purePoint_of_tests (pos : 0<n)
   have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hraw (.inl j))
   have hz := (scalar_square_relation layout c G ρ sf supp θ bank prog hG (fun j => hraw _)
     (fun _ => contMDiff_const) (fun _ _ => hraw _) (fun _ _ => le_rfl) name x β u).mp hsum
-  have h0 : evaluate P D = 0 := by
-    simpa only [D,B,evaluate,combination,actualRows,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using hz
-  have sym : D.IsSymm := by
-    ext i j
-    simp only [D,B,combination,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
-    exact Finset.sum_congr rfl fun s _ => congrArg (fun a => u s*a) (mul_comm _ _)
+  have sym : D.IsSymm := purePoint_square_symmetric _ u
   have col (i) (hi : i ∈ columnSet D) : (P₁.submatrix id f).col i = P.col i := by
     exact congrArg (fun φ => fun j => intrinsicScalarFirst (I := I) φ x (β j))
       (live_material_potentials pos w layout c ρ θ o en raw i
         (funded_columns_live layout en (keptScale c o) (name.trans (fullEquiv o)) u hi))
   have ht := tests z x hx
   have hshort : unrelatedCount (ordinarySlots name) u ≤ 3*n := by rw [purePoint_unrelated_zero name u hp]; omega
-  exact (purePoint_reduced_rank layout en c c' name o u hp).trans
-    (ht.1 u hshort ((evaluate_on_columns _ _ D sym col).trans h0))
+  apply (purePoint_reduced_rank layout en c c' name o u hp).trans
+  exact purePoint_rank_from_live P (P₁.submatrix id f) B u sym col hz (ht.1 u hshort)
 
 /-- The interface used by donor selection. Neither the cutoffs nor the
 edge coefficients or numerical table need coincide with those used to
@@ -245,7 +279,7 @@ theorem ae_raw_purePoint_rank [CompactSpace M] (pos : 0<n) (hn : 12 ≤ n)
   let W := {w : CharacterNumbers n U V (Bank n) | smallNumericalRegisters (J := Free n (I₀ ⊕ Edge (oldIncidence pos))) K w}
   have hopen : IsOpen (num ⁻¹' W) := (smallNumericalRegisters_open K).preimage num.continuous
   obtain ⟨w,_,hw⟩ := smallNumericalRegisters_in_open (J := Free n (I₀ ⊕ Edge (oldIncidence pos)))
-    K (cap u₀) (cap v₀) (cap v₀) (univ : Set (CharacterNumbers n U V (Bank n))) isOpen_univ univ_nonempty
+    K (cap u₀) (cap v₀) (cap v₀) (Set.univ : Set (CharacterNumbers n U V (Bank n))) isOpen_univ ⟨0,Set.mem_univ _⟩
   have hne : (num ⁻¹' W).Nonempty := ⟨num.symm w,by simpa [W] using hw⟩
   obtain ⟨u,hu,he⟩ := ((frequently_ae_mem_iff.mpr (hopen.measure_pos volume hne).ne').and_eventually hall).exists
   exact he hu

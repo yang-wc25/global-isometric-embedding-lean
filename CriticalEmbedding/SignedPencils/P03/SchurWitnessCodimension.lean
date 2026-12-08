@@ -245,7 +245,9 @@ private theorem matrixWitnessCoefficients_ne_zero
     matrixWitnessCoefficients l ≠ 0 := by
   intro hz
   apply hl
-  ext A
+  apply LinearMap.ext
+  intro A
+  change l A = 0
   rw [matrixWitnessCoefficients_evaluate,hz]
   simp
 
@@ -331,21 +333,25 @@ theorem schurWitness_affine_fiber (H : Submodule K W) (Q : Fin r → W)
     have hv' : schurWitnessEquation W P Q R b Λ + F v = 0 :=
       (schurWitnessEquation_add_rows W P H Q R b Λ v).symm.trans hv
     have equal : F v=F v₀ := add_left_cancel (hv'.trans hc.symm)
-    have cancel {A : Type*} [AddCommMonoid A] [Module K A] (a : A) :
-        a + (-1:K) • a=0 := by
+    have cancelValue : F v₀ + (-1:K) • F v₀=0 := by
       calc
-        _ = (1:K) • a + (-1:K) • a := by rw [one_smul]
-        _ = (1+(-1:K)) • a := (add_smul _ _ a).symm
+        _ = (1:K) • F v₀ + (-1:K) • F v₀ := by rw [one_smul]
+        _ = (1+(-1:K)) • F v₀ := (add_smul _ _ _).symm
+        _ = 0 := by simp
+    have cancelInput : v₀ + (-1:K) • v₀=0 := by
+      calc
+        _ = (1:K) • v₀ + (-1:K) • v₀ := by rw [one_smul]
+        _ = (1+(-1:K)) • v₀ := (add_smul _ _ _).symm
         _ = 0 := by simp
     let k : F.ker := ⟨v + (-1:K) • v₀,by
       change F (v + (-1:K) • v₀) = 0
       rw [F.map_add,F.map_smul,equal]
-      exact cancel (F v₀)⟩
+      exact cancelValue⟩
     refine ⟨k,mem_univ _,?_⟩
     change v₀ + (v+(-1:K) • v₀)=v
     calc
       _ = (v₀+(-1:K) • v₀)+v := by ac_rfl
-      _ = v := by rw [cancel,zero_add]
+      _ = v := by rw [cancelInput,zero_add]
   · rintro ⟨k,_,rfl⟩
     change schurWitnessEquation W P (fun a => Q a + ((v₀ + (k:Fin r → H)) a : W)) R b Λ = 0
     calc
