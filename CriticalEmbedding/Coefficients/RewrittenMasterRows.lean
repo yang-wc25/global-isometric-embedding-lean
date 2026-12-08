@@ -96,7 +96,7 @@ theorem hessian_eq_padded_group (θ φ : Fin 2 → G → ℝ) (a : Fin 2) (g : G
 private theorem two_covector_coordinates [AddCommGroup X] [Module ℝ X]
     (b : Module.Basis (Fin n) ℝ X) (ξ : Fin 2 → X →ₗ[ℝ] ℝ) (θ φ : ℝ) :
     bilinearCoordinates b (groupTensor ξ θ φ) =
-      basisFirstMatrix b ξ * (primaryHessian θ φ : Matrix (Fin 2) (Fin 2) ℝ) *
+      Matrix.mul (Matrix.mul (basisFirstMatrix b ξ) (primaryHessian θ φ))
         (basisFirstMatrix b ξ).transpose := by
   apply Matrix.ext
   intro i j
