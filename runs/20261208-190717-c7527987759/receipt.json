@@ -1,0 +1,73 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796756845788",
+  "timestamp_utc": "2026-12-08T19:15:11Z",
+  "commit_sha": "ee89e704762b0f7ff1c794e2f79bd7e427da4ec8",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 14,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.PhysicalHermiteTransport",
+    "CriticalEmbedding.Coefficients.NativeSmoothedShapeElection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartzCoordinateEquiv",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartzConjugate_seminorm",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartz_real_stress_negative",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartzTransport_conjugate_hasSum",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalSchwartz_signed_seminorm_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physicalRealSchwartzWave_hasSum",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PreferredMeasuredGaussianProgram.installed_radial_primary_budgets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_on_registered_atoms",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalChargedGridRowCap_spec",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.charged_row_entry_before_grid_prices",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.charged_grid_carrier_from_paid_rows"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/PhysicalHermiteTransport.lean": {
+      "bytes": 66725,
+      "git_blob_sha": "d084cff3a55aef0bc523c953a02f5f72b22d4bf8"
+    },
+    "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean": {
+      "bytes": 2569248,
+      "git_blob_sha": "bb029eb2c5a6cb666940586740810bede74cbb0e"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.PhysicalHermiteTransport CriticalEmbedding.Coefficients.NativeSmoothedShapeElection",
+      "exit_code": 1,
+      "duration_sec": 449.91,
+      "output_bytes": 2269750
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 548.47
+}
