@@ -12355,6 +12355,26 @@ def OriginalTerminalTemplates.JointHaarPrice (δ₁ framePrice:ℝ) (J:ℕ) (pri
       let at₁ := (((a.mark,a.action),(row,jet)),frame)
       ‖col at₁‖≤price ∧ ∀ k≤J,‖iteratedFDeriv ℝ k col at₁‖≤price
 
+/-- A single aperture or all the positive apertures in its original window. -/
+def MaterialAngularScales (select : Bool) (r : ℝ) (test : ℝ→Prop) : Prop :=
+  match select with
+  | false => test r
+  | true => ∀ a∈Ioc 0 r,test a
+
+theorem MaterialAngularScales.prove {select:Bool} {r:ℝ} {test:ℝ→Prop}
+    (hr:0<r) (run:∀ a∈Ioc 0 r,(select=false → a=r) → test a) :
+    MaterialAngularScales select r test := by
+  cases select with
+  | false => exact run r ⟨hr,le_rfl⟩ (fun _=>rfl)
+  | true => exact fun a ha=>run a ha (by simp)
+
+theorem MaterialAngularScales.take {select:Bool} {r:ℝ} {test:ℝ→Prop}
+    (paid:MaterialAngularScales select r test) (a:ℝ) (ha:a∈Ioc 0 r)
+    (fixed:select=false → a=r) : test a := by
+  cases select with
+  | false => simpa only [fixed rfl] using paid
+  | true => exact paid a ha
+
 /-- A minimum over the finite original chart, sign and room labels fixes
 the perturbation tolerance before any terminal frame is chosen. The
 sum of the finite positive prices bounds each column separately. -/
@@ -15004,7 +15024,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry (charts : 
 open MeasureTheory GlobalEmbedding.Offline in
 include hh rawSmooth in
 /-- Buy the row, frame, forcing, and first Haar menu at one feedback scale of the reached state. -/
-theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_room_with_orders (grades : PaidMaterialGrades n) (flight : Bool := true) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_room_with_orders (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (flight : Bool := true) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
     (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
@@ -15077,6 +15097,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_room_with_orders
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         sampledFeedbackBand flight par x →
+        MaterialAngularScales sampleAll r fun angularScale =>
         let t:=b*Real.sqrt (state.amplitude^x)
         let source:=integerFeedbackStressRead j₀ ∘ chartTensorField e pair.2.val
         ∃ ht:0<t,∃ N:NormalMeanChart Vg qFrame Fbar e σ,
@@ -15100,7 +15121,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_room_with_orders
             P.window=Metric.ball y t ∧ EqOn N.forcing source P.window ∧
             (P.menu y P.atCenter).Signed ∧ Metric.closedBall y (2*t)⊆P.graph.domain ∧
             ∃ menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth xm)
-              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P,
+              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P angularScale,
               Nonempty (menu.WindowReceipt anchors hx _ _ _ source) := by
   obtain ⟨Kfast,kp,rowBuy⟩ := reached_mtj_forcing_plateau_on_sampled_band_with_orders (grades:=grades) (flight:=flight)
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
@@ -15123,7 +15144,10 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_room_with_orders
   refine ⟨min entry entryF,lt_min entryPos entryFPos,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par angle band t source
+    nodes old fast near par angle band
+  apply MaterialAngularScales.prove (δpos.trans_le δsmall)
+  intro angularScale fitsAngle fixed
+  intro t source
   have centerData:=original_mean_reader_at_reached_row (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (tensor:=j₀)
@@ -15149,10 +15173,10 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_room_with_orders
   obtain ⟨hframe,_,frameMove,_,frameCost⟩:=frameField par angle band
   have timeEq:(2*b)*Real.sqrt (state.amplitude^angle)=2*t:=by dsimp only [t];ring
   obtain ⟨P,sameGraph,sameWindow,forceP,signed,menu,receipt⟩:=
-    anchors.reached_first_room_of_plateau (N:=N)
+    anchors.reached_first_room_of_plateau_at_scale (N:=N)
       (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
-      (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) hx a charts (centers i) atChart atPoint
+      (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) hx angularScale fitsAngle a charts (centers i) atChart atPoint
       solve hs rangeχ marked imm rad geom rot hd hsf hds hw positive stress (isHaar i) (compact i)
       (mass i) field (congrFun metN y) val der nodes source t δread ht lim readCap forces graph
       fit sub proj inclusion (fun z hz=>(prices z hz).1)
@@ -17757,6 +17781,45 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.uniformAngles
     ∀ a∈Icc 0 r,book.AngularHaarJets δ₁ 3 a 0 quote.M₀ ∧
       book.AngularHaarJets δ₁ 3 a 1 quote.price ∧ book.AngularHaarJets δ₁ 3 a J quote.pJ
 
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.AngularStageLaw
+    {tol physical γ scalar:ℝ} {m₁:ℕ} (quote:anchors.WeakMaterialQuote tol physical γ scalar m₁)
+    (sampleAll:Bool) : Prop :=
+  let law:=anchors.AllStageMaterialLaw (max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1) (γ/2) scalar
+  match sampleAll with
+  | false => law
+  | true => law ∧ quote.uniformAngles ∧
+      ∀ J:ℕ,∃ cost>0,∀ a∈Icc 0 r,book.AngularHaarJets δ₁ 3 a J cost
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.AngularStageLaw.prices
+    {tol physical γ scalar:ℝ} {m₁:ℕ} {quote:anchors.WeakMaterialQuote tol physical γ scalar m₁}
+    {sampleAll:Bool} (paid:quote.AngularStageLaw (anchors:=anchors) sampleAll)
+    (cash:anchors.PrepaidGaussianBounds 3) :
+    let J:=quarticFeedbackBase m₁ (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
+    anchors.AllStageMaterialLaw (max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1) (γ/2) scalar ∧
+      MaterialAngularScales sampleAll r (fun a=>book.TestedHaarFloor δ₁ 3 (r^2) physical a) ∧
+      MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 0 quote.M₀ a) ∧
+      MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 1 quote.price a) ∧
+      MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 J quote.pJ a) ∧
+      ∀ k:ℕ,∃ cost>0,MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 k cost a) := by
+  intro J
+  obtain ⟨_,_,_,_,_,orders,_,_,_,_,_,_⟩:=cash
+  cases sampleAll with
+  | false => exact ⟨paid,quote.floor,quote.value,quote.one,quote.jets,orders⟩
+  | true =>
+    obtain ⟨law,atGrade,all⟩:=paid
+    refine ⟨law,fun _ ha=>book.tested_floor_at_scale ha atGrade.1,
+      fun a ha=>book.whole_price_at_scale (atGrade.2 a ⟨ha.1.le,ha.2⟩).1,
+      fun a ha=>book.whole_price_at_scale (atGrade.2 a ⟨ha.1.le,ha.2⟩).2.1,
+      fun a ha=>book.whole_price_at_scale (atGrade.2 a ⟨ha.1.le,ha.2⟩).2.2,?_⟩
+    intro k
+    obtain ⟨cost,hcost,fee⟩:=all k
+    exact ⟨cost,hcost,fun a ha=>book.whole_price_at_scale (fee a ⟨ha.1.le,ha.2⟩)⟩
+
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 def OriginalTerminalTemplates.Anchors.FixedMomentQuoteFamily (tol physical γ scalar:ℝ) : Prop :=
@@ -18174,6 +18237,7 @@ def OriginalFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
     ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤radius,∃ A:book.Anchors δ₁ hδ small,
       tolerance≤δ₁/8 ∧ A.PrepaidGaussianBounds 3 ∧
+      (∀ J:ℕ,∃ p>0,∀ a∈Icc 0 radius,book.AngularHaarJets δ₁ 3 a J p) ∧
       ∃ physical>0,∃ γ>0,∃ scalar>0,A.FixedMomentQuoteFamily tolerance physical γ scalar
 
 theorem FiniteGaussianChartRooms.original_fixed_moment_quote_entrance
@@ -18216,7 +18280,7 @@ theorem FiniteGaussianChartRooms.original_fixed_moment_quote_entrance
     charts smooth hd hsf hds solved compact hr paid uniform weak physical γ tolerance hγ ht
     (min_le_right _ _) first coord
   refine ⟨r,hr,tolerance,ht,early.trans ir,book.orbitBook (tensor:=j₀),?_,?_,
-    book,δ₁,hδ,small,A,min_le_right _ _,paid,physical,hphys,γ,hγ,scalar,hs,quotes⟩
+    book,δ₁,hδ,small,A,min_le_right _ _,paid,uniform,physical,hphys,γ,hγ,scalar,hs,quotes⟩
   · intro i w hw x late frame nominal F close
     exact recover i w hw late frame F (close.trans early)
   · intro i w hw x late frame nominal F close
@@ -18527,6 +18591,93 @@ theorem PreferredMeasuredGaussianProgram.first_all_stage_quoted_gaussian_purchas
   have quoted:=sampling.with_all_stage_material_quotes (rawSmooth:=rawSmooth) ht charts fields.1 hd hflag hsite
     solve.2.1 (fun _ _ k=>nativeSamplingUnitBall_compact k)
   exact ⟨r,hr,tol,ht,fit,quoted,elected⟩
+
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+theorem OriginalFixedMomentSamplingAt.all_stage_quotes {r tol:ℝ}
+    (sampling:OriginalFixedMomentSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+    (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol) :
+    OriginalAllStageQuotedGaussianSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+    (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol := by
+  obtain ⟨orbits,recover,rank,book,δ,hδ,small,A,fit,paid,_,physical,hp,γ,hγ,scalar,hs,
+    M,hM,law,quotes⟩:=sampling
+  refine ⟨orbits,recover,rank,book,δ,hδ,small,A,fit,paid,physical,hp,γ,hγ,scalar,hs,M,hM,law,?_⟩
+  intro m₁
+  obtain ⟨quote,same,_⟩:=quotes m₁
+  exact ⟨quote,same⟩
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+include hh rawSmooth in
+/-- The same elected parameter fixes the positive moment layouts and all later quartic requests. -/
+theorem PreferredMeasuredGaussianProgram.first_fixed_moment_gaussian_purchase
+    (positive : ∀ v:Vg,v≠0→0<met v v)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (rad : ℝ) (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h))
+    (hflag : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hsite : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h))
+    (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (unitCutoff:∀ i y,|atlas.cutoff i y|≤1)
+    (switch:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged:∀ i,range (χ i)⊆Icc 0 1)
+    (layer:∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
+    (firsts:WholePaymentFirsts «D» z m raw sf d ds C code ψ ε
+      (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+        restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
+    (hn:100≤n) (hz:z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (prices:GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (program : PreferredMeasuredGaussianProgram (hh:=hh) (seed:=seed) (b:=basis₀) («D»:=«D»)
+      (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ)
+      (C:=C) (code:=code) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      j₀ chart charts imm) :
+    ∃ B' : M×ℝ→Arr,
+    ∃ live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B',
+    ∃ p∈Metric.ball (0:Parameter) 1,
+      OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B' imm p ∧
+      OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
+      (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B' p y i)=1) ∧
+      OriginalGaussianReads («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+        (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (χ:=χ)
+        (weight:=weight) (weak:=weak) (fields:=fields) live p ∧
+      MaterialPairRegular z (f:=f) orderₚ radius₁ B' p ∧
+      OriginalSignedComplexCharts basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
+      ∃ radius>0,∃ tolerance:ℝ,∃ hTol:0<tolerance,tolerance≤radius ∧
+      OriginalFixedMomentSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+        (laws:=(fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))) (bodies:=(fun _ _ k => nativeSamplingUnitBall k)) (names:=names) (atlas:=atlas) (g:=g) (spray:=live) (q:=p) (fields:=fields) radius tolerance ∧
+      ∀ shapeOrder:ℕ,1≤shapeOrder →
+        OriginalQuarticShapePurchase (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+        (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+        (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
+          j₀ basis₀ href imm solve hd hflag hsite fields.1 chart charts tolerance hTol tolerance shapeOrder := by
+  obtain ⟨E,V,B',opened,slab,smooth,normalized,comparison,live,old,hold,p,hp,
+    regular,rotation,unit,reads,pair,stable,signs,complex,menus⟩ := program
+  obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
+  have outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1}:=by
+    intro i x hx
+    have hχ:χ i x=1:=interior_subset ((layer i).1 hx)
+    exact (layer i).2 (subset_tsupport (χ i) (show χ i x≠0 by simpa only [hχ] using (one_ne_zero : (1:ℝ)≠0)))
+  refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,?_⟩
+  obtain ⟨r,hr,tol,ht,fit,sampling⟩:=FiniteGaussianChartRooms.original_fixed_moment_quote_entrance
+    (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+    (laws:=(fun _ _ k => (volume : Measure (NativeMarkSource 96 k))))
+    (bodies:=(fun _ _ k => nativeSamplingUnitBall k))
+    (seed:=seed) (spray:=live) (q:=p) (fields:=fields) (atlas:=atlas) (names:=names) (g:=g)
+    charts href imm old regular 1 rawRadius κ jets total geometry hr.le hκ.le chartRooms
+    geom fields.1 rawSmooth hd hflag hsite solve.2.1 positive (fun _ _ _=>inferInstance)
+    (fun _ _ k=>nativeSamplingUnitBall_compact k) (fun _ _ k=>nativeSamplingUnitBall_pos k volume)
+  refine ⟨r,hr,tol,ht,fit,sampling,?_⟩
+  intro shapeOrder high
+  exact elect_full_quartic_measured_terminal (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+    (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+    (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
+    j₀ basis₀ href imm solve hd hflag hsite fields.1 chart charts tol ht tol shapeOrder ht high
+    unitCutoff switch ranged outer layer firsts hn hz prices
+
 
 /-- The quartic installation with the actual full-rank windows on every
 terminal run. The first width guard and the observed blocks are unchanged. -/
@@ -19597,7 +19748,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_relative_window
 open MeasureTheory GlobalEmbedding.Offline in
 include hh rawSmooth in
 /-- Against the actual joint entry threshold, the licensed raw template covers the full first room. -/
-theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source_with_orders (grades : PaidMaterialGrades n) (flight:Bool:=true) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source_with_orders (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (flight:Bool:=true) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
     (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
@@ -19611,10 +19762,10 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
     (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
     (physical γ M₀ K₀ K₁ price ρ₁:ℝ) (hγ:0<γ) (hM:0≤M₀) (hK:0≤K₁) (hp:0≤price)
-    (sourceFloor:book.WholeHaarFloor δ₁ strength 3 physical ∨
+    (sourceFloor:(if sampleAll then False else book.WholeHaarFloor δ₁ strength 3 physical) ∨
       ((∀ i side R,(book.template i side R).WeakFloor (nativeWeakOutputRead names)) ∧
-        book.TestedHaarFloor δ₁ 3 (r^2) physical)) (value:book.WholeHaarPrice δ₁ 3 0 M₀)
-    (one:book.WholeHaarPrice δ₁ 3 1 price) (coordinate:anchors.CoordinateMargin physical γ)
+        MaterialAngularScales sampleAll r (fun amp=>book.TestedHaarFloor δ₁ 3 (r^2) physical amp))) (value:MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 0 M₀ amp))
+    (one:MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 1 price amp)) (coordinate:anchors.CoordinateMargin physical γ)
     (zeroJet:∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K₀)
@@ -19682,6 +19833,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         sampledFeedbackBand flight par x →
+        MaterialAngularScales sampleAll r fun angularScale =>
         let t:=b*Real.sqrt (state.amplitude^x)
         let source:=integerFeedbackStressRead j₀ ∘ chartTensorField e pair.2.val
         ∃ ht:0<t,∃ N:NormalMeanChart Vg qFrame Fbar e σ,
@@ -19705,7 +19857,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
             P.window=Metric.ball y t ∧ EqOn N.forcing source P.window ∧
             (P.menu y P.atCenter).Signed ∧ Metric.closedBall y (2*t)⊆P.graph.domain ∧
             ∃ menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth xm)
-              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P,
+              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P angularScale,
               Nonempty (menu.WindowReceipt anchors hx _ _ _ source) ∧
               ∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
                 (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2),W.domain=P.window := by
@@ -19718,7 +19870,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
     calc change*osc≤(1+change)*osc:=mul_le_mul_of_nonneg_right (by linarith) oscPos.le
          _=γ/4:=by dsimp only [osc];field_simp [ne_of_gt den]
          _<γ/2:=by linarith only [hγ]
-  obtain ⟨Kfast,kp,go⟩:=anchors.first_gaussian_flight_room_with_orders (grades:=grades) (flight:=flight)
+  obtain ⟨Kfast,kp,go⟩:=anchors.first_gaussian_flight_room_with_orders (sampleAll:=sampleAll) (grades:=grades) (flight:=flight)
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place)
     (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -19731,11 +19883,14 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
   refine ⟨entry,he,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par angle band t source
+    nodes old fast near par angle band
+  apply MaterialAngularScales.prove (δpos.trans_le δsmall)
+  intro angularScale fitsAngle fixed
+  intro t source
   obtain ⟨ht,N,aff,stress,metN,val,der,dom,lim,domain,forces,prices,rowCost,jetCost,motion,
     frameMove,frameCost,P,window,original,signed,fitGraph,menu,receipt⟩:=
-    purchase a ha centers start small state low standard highOrder exp budget columns normals y hy
-      xm hx atChart atPoint nodes near par angle band
+    MaterialAngularScales.take (purchase a ha centers start small state low standard highOrder exp budget columns normals y hy
+      xm hx atChart atPoint nodes near par angle band) angularScale fitsAngle fixed
   have inBig:P.window⊆Metric.closedBall y (2*t):=by
     rw [window]
     exact Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith only [ht]))
@@ -19762,21 +19917,26 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
   have supplied:∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
       (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2),P.window⊆W.domain:=by
     rcases sourceFloor with held | ⟨weak,tested⟩
-    · exact menu.reached_feedback_window
-        (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
-        (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
-        (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) anchors hx a charts (centers i)
-        atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw rfl hy
-        strength 3 physical γ M₀ K₀ K₁ price η ρ₁ hγ hM hK hp hη.le positive (isHaar i) (compact i)
-        held value one coordinate zeroJet firstJet stress (fun z _=>congrFun metN z) (fun v=>(gain v).1)
-        P.window P.atCenter Subset.rfl frameCap moving margin nearAll
+    · cases sampleAll with
+      | true => exact False.elim held
+      | false =>
+        have eq:=fixed rfl
+        subst angularScale
+        exact menu.reached_feedback_window
+          (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
+          (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+          (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) anchors hx a charts (centers i)
+          atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw rfl hy
+          strength 3 physical γ M₀ K₀ K₁ price η ρ₁ hγ hM hK hp hη.le positive (isHaar i) (compact i)
+          held value one coordinate zeroJet firstJet stress (fun z _=>congrFun metN z) (fun v=>(gain v).1)
+          P.window P.atCenter Subset.rfl frameCap moving margin nearAll
     · exact menu.reached_tested_feedback_window
         (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
         (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) anchors hx a charts (centers i)
         atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw rfl hy
         3 physical γ M₀ K₀ K₁ price η ρ₁ hγ hM hK hp hη.le positive (isHaar i) (compact i)
-        tested value one coordinate zeroJet firstJet stress (fun z _=>congrFun metN z) weak start (fun v=>(gain v).2)
+        (MaterialAngularScales.take (tested) angularScale fitsAngle fixed) (MaterialAngularScales.take (value) angularScale fitsAngle fixed) (MaterialAngularScales.take (one) angularScale fitsAngle fixed) coordinate zeroJet firstJet stress (fun z _=>congrFun metN z) weak start (fun v=>(gain v).2)
         P.window P.atCenter Subset.rfl frameCap moving margin nearAll
   obtain ⟨W,covers⟩:=supplied
   exact ⟨ht,N,aff,stress,metN,val,der,dom,lim,domain,forces,prices,rowCost,jetCost,motion,frameMove,
@@ -20146,7 +20306,7 @@ theorem OriginalTerminalTemplates.Anchors.first_feedback_window (charts : ∀ i,
 open MeasureTheory GlobalEmbedding.Offline in
 include hh rawSmooth in
 /-- Pay the complete material raw data on every subset of the first flight room at the chosen or any smaller observation length. -/
-theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of_source_with_orders (grades : PaidMaterialGrades n) (flight:Bool:=true) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of_source_with_orders (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (flight:Bool:=true) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
     (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
@@ -20160,17 +20320,17 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of
     (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
     (physical γ M₀ K₀ K₁ price ρ₁:ℝ) (hγ:0<γ) (hM:0≤M₀) (hK:0≤K₁) (hp:0≤price)
-    (sourceFloor:book.WholeHaarFloor δ₁ strength 3 physical ∨
+    (sourceFloor:(if sampleAll then False else book.WholeHaarFloor δ₁ strength 3 physical) ∨
       ((∀ i side R,(book.template i side R).WeakFloor (nativeWeakOutputRead names)) ∧
-        book.TestedHaarFloor δ₁ 3 (r^2) physical)) (value:book.WholeHaarPrice δ₁ 3 0 M₀)
-    (one:book.WholeHaarPrice δ₁ 3 1 price) (coordinate:anchors.CoordinateMargin physical γ)
+        MaterialAngularScales sampleAll r (fun amp=>book.TestedHaarFloor δ₁ 3 (r^2) physical amp))) (value:MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 0 M₀ amp))
+    (one:MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 1 price amp)) (coordinate:anchors.CoordinateMargin physical γ)
     (zeroJet:∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K₀)
     (firstJet:∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
-    (allOrders:∀ J:ℕ,∃ fee>0,book.WholeHaarPrice δ₁ 3 J fee) :
+    (allOrders:∀ J:ℕ,∃ fee>0,MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 J fee amp)) :
     ∃ osc>0,(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*osc<γ/2 ∧
     ∃ Kfast>0,∀ (stage m₁:ℕ) (K δread tol η b:ℝ), 0<η → η≤osc → 0<b → η+tol≤δread → δread≤δ₁/2 → δread≤ρ₁ →
       let returns := nativeGridFeedbackDepth n stage
@@ -20178,7 +20338,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of
       (∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
         weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
         (originalCutoffBody atlas chart i) qFrame met (J+513) δread K) →
-      ∃ pJ>0,book.WholeHaarPrice δ₁ 3 J pJ ∧
+      ∃ pJ>0,MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 J pJ amp) ∧
       let R:=max 1 (tol+Kfast+η)
       let host:=max (max anchors.stemBudget (max R R)) 2
       let columnFee:=(J.factorial:ℝ)*pJ*(1+((J:ℝ)+1)*host)^J
@@ -20239,6 +20399,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         sampledFeedbackBand flight par x →
+        MaterialAngularScales sampleAll r fun angularScale =>
         let t:=b*Real.sqrt (state.amplitude^x)
         let source:=integerFeedbackStressRead j₀ ∘ chartTensorField e pair.2.val
         ∃ ht:0<t,∃ N:NormalMeanChart Vg qFrame Fbar e σ,
@@ -20247,7 +20408,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of
           ∃ P:MaterialHaarRoom (laws i) (bodies i) N y,P.window=Metric.ball y t ∧
             EqOn N.forcing source P.window ∧ Metric.closedBall y (2*t)⊆P.graph.domain ∧
             ∃ menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth xm)
-              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P,
+              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P angularScale,
               Nonempty (menu.WindowReceipt anchors hx _ _ _ source) ∧
               ∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
                 (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2),
@@ -20257,7 +20418,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of
                   WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) slow ∧
                     WeightedJetBound J bslow Z N.row R ∧ WeightedJetBound J bslow Z (fderiv ℝ N.row) R ∧
                     WeightedJetBound J bslow Z N.frame 2 := by
-  obtain ⟨osc,oscPos,bound,Kfast,kp,windows⟩:=anchors.first_gaussian_flight_window_of_source_with_orders (grades:=grades) (flight:=flight)
+  obtain ⟨osc,oscPos,bound,Kfast,kp,windows⟩:=anchors.first_gaussian_flight_window_of_source_with_orders (sampleAll:=sampleAll) (grades:=grades) (flight:=flight)
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place)
     (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -20274,11 +20435,14 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of
   refine ⟨oneSlow,entry,he,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par angle band t source
+    nodes old fast near par angle band
+  apply MaterialAngularScales.prove (δpos.trans_le δsmall)
+  intro angularScale fitsAngle fixed
+  intro t source
   obtain ⟨ht,N,aff,stress,metN,val,der,_,_,observed,_,prices,rowCost,jetCost,_,_,frameCost,
     P,window,original,_,fitGraph,menu,receipt,W,equals⟩:=
-    takeRoom a ha centers start small state low standard highOrder exp budget columns normals y hy
-      xm hx atChart atPoint nodes near par angle band
+    MaterialAngularScales.take (takeRoom a ha centers start small state low standard highOrder exp budget columns normals y hy
+      xm hx atChart atPoint nodes near par angle band) angularScale fitsAngle fixed
   have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
@@ -20310,7 +20474,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of
       (frameCost.2 k hk z (inside hz))
   refine ⟨?_,row,jets,framesPaid⟩
   apply W.raw_spatial_price anchors hx _ _ _ registered positive (isHaar i) (compact i)
-    stress (fun z _=>congrFun metN z) obs bslow J R R 2 K pJ priceK pJpos.le all row jets framesPaid
+    stress (fun z _=>congrFun metN z) obs bslow J R R 2 K pJ priceK pJpos.le (MaterialAngularScales.take (all) angularScale fitsAngle fixed) row jets framesPaid
   intro z hz
   have reader:FullMeanReaderJetPrice met (J+513) K (N.row z):=(prices z (inside hz)).2.2
   exact ⟨reader.1,fun k hk=>reader.2.1 k (by omega),reader.2.2.1,
@@ -21071,7 +21235,7 @@ open scoped NNReal in
 include hh rawSmooth in
 /-- The same material scalar and finite anchor layouts are used on every correction
 stage. Each later amplitude can be restricted to that stage's spatial entry. -/
-theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_with_orders (grades : PaidMaterialGrades n) (interpolation : Bool) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_with_orders (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
     (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
@@ -21086,15 +21250,15 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
     (physical γ M₀ K₀ K₁ price ρ₁ scalar:ℝ) (hγ:0<γ) (hM:0≤M₀) (hK:0≤K₁) (hp:0≤price)
     (weakSource:∀ i side R,(book.template i side R).WeakFloor (nativeWeakOutputRead names))
-    (floor:book.TestedHaarFloor δ₁ 3 (r^2) physical) (value:book.WholeHaarPrice δ₁ 3 0 M₀)
-    (one:book.WholeHaarPrice δ₁ 3 1 price) (coordinate:anchors.CoordinateMargin physical γ)
+    (floor:MaterialAngularScales sampleAll r (fun amp=>book.TestedHaarFloor δ₁ 3 (r^2) physical amp)) (value:MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 0 M₀ amp))
+    (one:MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 1 price amp)) (coordinate:anchors.CoordinateMargin physical γ)
     (zeroJet:∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K₀)
     (firstJet:∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
-    (allOrders:∀ J:ℕ,∃ fee>0,book.WholeHaarPrice δ₁ 3 J fee)
+    (allOrders:∀ J:ℕ,∃ fee>0,MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 J fee amp))
     (λ gaussianValue:ℝ) (gaussian:book.GaussianBounds δ₁ 3 λ gaussianValue)
     (orderPrice:∀ J:ℕ,∃ fee>0,book.GaussianJets δ₁ 3 J fee) 
     (material:anchors.AllStageMaterialLaw
@@ -21106,7 +21270,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
       (∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
         weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
         (originalCutoffBody atlas chart i) qFrame met (J+513) δread K) →
-      ∃ pJ>0,book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee>0,book.GaussianJets δ₁ 3 J jointFee ∧
+      ∃ pJ>0,MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 J pJ amp) ∧ ∃ jointFee>0,book.GaussianJets δ₁ 3 J jointFee ∧
       let R:=max 1 (tol+Kfast+η)
       let host:=max (max anchors.stemBudget (max R R)) 2
       let columnFee:=(J.factorial:ℝ)*pJ*(1+((J:ℝ)+1)*host)^J
@@ -21167,6 +21331,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
         (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → materialWindowLoss interpolation par band loss →
+        MaterialAngularScales sampleAll r fun angularScale =>
         let exponent:=band-2*par.β-2*loss
         let t:=(1+b)*Real.sqrt (state.amplitude^exponent)
         let source:=integerFeedbackStressRead j₀ ∘ chartTensorField e pair.2.val
@@ -21176,7 +21341,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
           ∃ P:MaterialHaarRoom (laws i) (bodies i) N y,P.window=Metric.ball y t ∧
             EqOn N.forcing source P.window ∧ Metric.closedBall y (2*t)⊆P.graph.domain ∧
             ∃ menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth xm)
-              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P,
+              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P angularScale,
               Nonempty (menu.WindowReceipt anchors hx _ _ _ source) ∧
               ∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
                 (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2),
@@ -21199,7 +21364,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
                   P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (unit:ℝ) true := by
   classical
   obtain ⟨angularCap,capPos,angleBounds⟩:=anchors.angle_budget compact
-  obtain ⟨osc,oscPos,limit,Kfast,kp,buy⟩:=anchors.first_gaussian_flight_raw_with_rows_of_source_with_orders (grades:=grades) (flight:=true)
+  obtain ⟨osc,oscPos,limit,Kfast,kp,buy⟩:=anchors.first_gaussian_flight_raw_with_rows_of_source_with_orders (sampleAll:=sampleAll) (grades:=grades) (flight:=true)
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place)
     (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -21219,25 +21384,29 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
   refine ⟨slowOne,unit,min roomEntry bufferEntry,lt_min roomPos bufferPos,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par band loss label nonneg lossPaid exponent t source
+    nodes old fast near par band loss label nonneg lossPaid
+  apply MaterialAngularScales.prove (δpos.trans_le δsmall)
+  intro angularScale fitsAngle fixed
+  intro exponent t source
   have smallH:=budget.trans (min_le_right _ _)
   have atMostOne:state.amplitude≤1:=smallH.trans bufferOne
   have physicalBand:sampledFeedbackBand true par exponent:=materialWindowLoss.band par label lossPaid
   obtain ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,
     equals,signed,raw⟩:=
-    purchase a ha centers start small state low standard highOrder exp (budget.trans (min_le_left _ _))
-      columns normals y hy xm hx atChart atPoint nodes near par exponent physicalBand
+    MaterialAngularScales.take (purchase a ha centers start small state low standard highOrder exp (budget.trans (min_le_left _ _))
+      columns normals y hy xm hx atChart atPoint nodes near par exponent physicalBand) angularScale fitsAngle fixed
   have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     anchors hx a charts (centers i) atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw
   have damping:P.PolynomialGaussianBounds P.samplingRadius λ gaussianValue:=by
-    rw [menu.radius]
-    exact menu.reached_gaussian_bounds (width:=width) (pulseWidth:=pulseWidth)
+    have allScales:=menu.reached_gaussian_bounds (width:=width) (pulseWidth:=pulseWidth)
       (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
       (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
       anchors hx a charts (centers i) atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw
       W equals metN λ gaussianValue gaussian
+    intro z hz j a ha θ d
+    exact allScales z hz j a ⟨ha.1,ha.2.trans (menu.radius.le.trans menu.scale_le)⟩ θ d
   refine ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,equals,
     signed,(fun v hv Z obs=>(raw v hv Z obs).1),damping,?_,?_⟩
   · intro v fit smallV Z obs
@@ -22337,7 +22506,7 @@ open scoped NNReal in
 include hh rawSmooth in
 /-- Apply the initial quote's scalar to all subsequent installed physical stages.
 The positive stages purchase their own admissible amplitudes on their selected field. -/
-theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windows_with_orders (grades : PaidMaterialGrades n) (interpolation : Bool)
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windows_with_orders (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
     (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
@@ -22353,8 +22522,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
     (cash:anchors.PrepaidGaussianBounds 3) {tol physical γ scalar:ℝ} {m₂:ℕ}
     (quote:anchors.WeakMaterialQuote tol physical γ scalar m₂)
-    (allStages:anchors.AllStageMaterialLaw
-      (max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1) (γ/2) scalar)
+    (allStages:quote.AngularStageLaw (anchors:=anchors) sampleAll)
     (ht:0<tol) (within:tol≤δ₁/8) :
       let M₀:=quote.M₀
       let K₀:=quote.K₀
@@ -22369,7 +22537,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
       let returns:=nativeGridFeedbackDepth n stage
       let J:=quarticFeedbackBase (grades.grade stage m₁) returns (0:Fin 2).castSucc+3
       ∃ K>0,∀ b:ℝ,0<b →
-      ∃ pJ>0,book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee>0,book.GaussianJets δ₁ 3 J jointFee ∧
+      ∃ pJ>0,MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 J pJ a) ∧ ∃ jointFee>0,book.GaussianJets δ₁ 3 J jointFee ∧
       let R:=max 1 (tol+Kfast+η)
       let host:=max (max anchors.stemBudget (max R R)) 2
       let columnFee:=(J.factorial:ℝ)*pJ*(1+((J:ℝ)+1)*host)^J
@@ -22430,6 +22598,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
       _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
         (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → materialWindowLoss interpolation par band loss →
+        MaterialAngularScales sampleAll r fun angularScale =>
         let exponent:=band-2*par.β-2*loss
         let t:=(1+b)*Real.sqrt (state.amplitude^exponent)
         let source:=integerFeedbackStressRead j₀ ∘ chartTensorField e pair.2.val
@@ -22439,7 +22608,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
           ∃ P:MaterialHaarRoom (laws i) (bodies i) N y,P.window=Metric.ball y t ∧
             EqOn N.forcing source P.window ∧ Metric.closedBall y (2*t)⊆P.graph.domain ∧
             ∃ menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth xm)
-              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P,
+              (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P angularScale,
               Nonempty (menu.WindowReceipt anchors hx _ _ _ source) ∧
               ∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
                 (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2),
@@ -22464,15 +22633,16 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
   intro M₀ K₀ K₁ price λ gaussianValue
   obtain ⟨hM,hK₀,hK₁,hp,_,_,_,_,_,_,_,_⟩:=quote.numbers
   obtain ⟨readers,_,_,_,_,orders,_,_,_,_,_,gaussianOrders⟩:=cash
+  obtain ⟨material,scaleFloor,scaleValue,scaleOne,_,scaleOrders⟩:=allStages.prices (anchors:=anchors) cash
   obtain ⟨angularCap,hcap,osc,hOsc,margin,Kfast,hfast,buy⟩:=
-    anchors.material_stages_with_purchased_scalar_with_orders (grades:=grades) (interpolation:=interpolation) (width:=width) (pulseWidth:=pulseWidth)
+    anchors.material_stages_with_purchased_scalar_with_orders (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (width:=width) (pulseWidth:=pulseWidth)
       (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray)
       (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
       charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
       isHaar compact mass physical γ M₀ K₀ K₁ price δ₁ scalar quote.margin_pos hM.le hK₁.le hp.le
-      quote.weak_source quote.floor quote.value quote.one quote.coordinate quote.value_reader
-      quote.first_reader orders λ gaussianValue quote.gaussian gaussianOrders allStages
+      quote.weak_source scaleFloor scaleValue scaleOne quote.coordinate quote.value_reader
+      quote.first_reader scaleOrders λ gaussianValue quote.gaussian gaussianOrders material
   refine ⟨angularCap,hcap,?_⟩
   let η:=min osc tol
   have hη:0<η:=lt_min hOsc ht
@@ -22834,8 +23004,8 @@ open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence Critica
 open scoped NNReal in
 /-- One installed iteration, with its first material quote and the prices of all
 successive stages. The tail may shrink, whereas its first amplitude is preserved. -/
-def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesWithOrders
-    (grades : PaidMaterialGrades n) (interpolation : Bool)
+def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWithOrders
+    (useAngle:ℕ→ℝ→(ℝ→Prop)→Prop) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
     (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
@@ -22906,6 +23076,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesWithOrders
         _root_.dist (physicalShapeJetAt field y) (old,fast)<tol ∧
         ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
           (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → materialWindowLoss interpolation par band loss →
+          useAngle stage state.amplitude fun angularScale =>
           let exponent:=band-2*par.β-2*loss
           let t:=(1+flight stage)*Real.sqrt (state.amplitude^exponent)
           let source:=integerFeedbackStressRead j₀ ∘ chartTensorField e pair.2.val
@@ -22915,7 +23086,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesWithOrders
             ∃ P:MaterialHaarRoom (laws i) (bodies i) N y,P.window=Metric.ball y t ∧
               EqOn N.forcing source P.window ∧ Metric.closedBall y (2*t)⊆P.graph.domain ∧
               ∃ menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth xm)
-                (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P,
+                (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P angularScale,
                 Nonempty (menu.WindowReceipt anchors hx _ _ _ source) ∧
                 ∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
                   valueBound (γ/2),
@@ -22936,6 +23107,78 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesWithOrders
                       Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
                     P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (unit stage:ℝ) true
 
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesWithOrders
+    (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
+    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
+  quote.QuarticStagesSelectingWithOrders (useAngle:=fun _ _=>MaterialAngularScales sampleAll r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
+    (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
+    (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+    smoothFout requestCaps guard gpos starts L α₀ flight
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.FixedMomentQuarticStagesWithOrders
+    (grades : PaidMaterialGrades n) (interpolation : Bool)
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
+    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
+  quote.QuarticStagesSelectingWithOrders (useAngle:=fun _ _=>MaterialAngularScales true r) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
+    (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
+    (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+    smoothFout requestCaps guard gpos starts L α₀ flight
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesAtAngularRadiusWithOrders
+    (angularAt:ℕ→ℝ→ℝ) (grades : PaidMaterialGrades n) (interpolation : Bool)
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
+    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ) : Prop :=
+  quote.QuarticStagesSelectingWithOrders (useAngle:=fun j h test=>test (angularAt j h)) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
+    (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
+    (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+    smoothFout requestCaps guard gpos starts L α₀ flight
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.FixedMomentQuarticStagesWithOrders.at_angular_radius
+    (grades : PaidMaterialGrades n) (interpolation : Bool)
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
+    (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀:ℝ) (flight:ℕ→ℝ)
+    (paid:quote.FixedMomentQuarticStagesWithOrders (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
+    (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
+    (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+    smoothFout requestCaps guard gpos starts L α₀ flight)
+    (angularAt:ℕ→ℝ→ℝ) (within:∀ j:ℕ,∀ h:ℝ,0<h →
+      h≤installedQuarticAmplitude atlas blocks requestCaps guard gpos → angularAt j h∈Ioc 0 r) :
+    quote.QuarticStagesAtAngularRadiusWithOrders (angularAt:=angularAt) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
+    (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
+    (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+    smoothFout requestCaps guard gpos starts L α₀ flight := by
+  obtain ⟨slow,joint,unit,zeroS,zeroJ,zeroU,slowOne,slot,member,centers⟩:=paid
+  refine ⟨slow,joint,unit,zeroS,zeroJ,zeroU,slowOne,slot,member,?_⟩
+  intro center
+  obtain ⟨small,budget,positive,first,same,table,points⟩:=centers center
+  refine ⟨small,budget,positive,first,same,table,?_⟩
+  intro x
+  obtain ⟨y,coord,hx,stateAt⟩:=points x
+  refine ⟨y,coord,hx,?_⟩
+  intro stage state standard amplitude cap low
+  obtain ⟨order,rank,error,takeRoom⟩:=stateAt stage state standard amplitude cap low
+  refine ⟨order,rank,error,?_⟩
+  intro par band loss hb hl window
+  exact takeRoom par band loss hb hl window (angularAt stage state.amplitude)
+    (within stage state.amplitude state.positive amplitude)
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
@@ -23045,7 +23288,7 @@ open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence Critica
 open scoped NNReal in
 include hh rawSmooth in
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_with_orders
-    (grades : PaidMaterialGrades n) (interpolation : Bool)
+    (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
     (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
@@ -23078,8 +23321,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     (flight:ℕ→ℝ) (flightPos:∀ stage,0<flight stage)
     (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     {physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
-    (allStages:anchors.AllStageMaterialLaw (max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1)
-      (γ/2) scalar) (bill Λ entry₀ H maxμ:ℝ) (entryOne:entry₀≤1)
+    (allStages:quote.AngularStageLaw (anchors:=anchors) sampleAll) (bill Λ entry₀ H maxμ:ℝ) (entryOne:entry₀≤1)
     (bufferAt:∀ h w:ℝ,0<h → h≤entry₀ → 0<w → w≤1 → 2*(w*h^(blockExponent 0/2048))≤atlas.radius)
     (firstBand:let J₀:=quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
       rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame) (blocks.block 0).grade J₀ L α₀ bill
@@ -23090,14 +23332,14 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (max 1 (J₀+513)) bill H)
     (μpos:0<αt) (μcap:αt≤maxμ)
     (entryPaid:installedQuarticAmplitude atlas blocks requestCaps guard gpos≤entry₀) :
-    quote.QuarticStagesWithOrders (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
+    quote.QuarticStagesWithOrders (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
       (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout requestCaps guard gpos starts L α₀ flight := by
   classical
   intro J₀ R₀ host₀ slow₀ joint₀ valueBound
   obtain ⟨angularCap,_,η,_,_,_,Kfast,_,buy⟩:=
-    quote.material_stage_windows_with_orders (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
+    quote.material_stage_windows_with_orders (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
       (terminalWidth:=terminalWidth) (blocks:=blocks)
@@ -23159,18 +23401,23 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
     have enough:max 1 (J₀+513)+1≤quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0):=by
       change J₀+514≤_ at many
       omega
-    have supply:=anchors.first_weak_material_at_sampled_exponent
+    intro par band loss bandOK lossPos lossBound
+    apply MaterialAngularScales.prove (δpos.trans_le δsmall)
+    intro angularScale fitsAngle fixed
+    obtain ⟨_,floorPay,valuePay,onePay,topPay,_⟩:=allStages.prices (anchors:=anchors) cash
+    have supply:=anchors.first_material_at_angular_scale
       (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
       (terminalWidth:=terminalWidth) (blocks:=blocks)
       charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
-      isHaar compact mass quote (blocks.block 0).grade (flight 0) bill guard Λ entry₀ H maxμ (flightPos 0)
+      isHaar compact mass quote (fun _=>angularScale)
+      (fun _ _ _=>⟨fitsAngle,floorPay.take angularScale fitsAngle fixed,valuePay.take angularScale fitsAngle fixed,
+        onePay.take angularScale fitsAngle fixed,topPay.take angularScale fitsAngle fixed⟩) (blocks.block 0).grade (flight 0) bill guard Λ entry₀ H maxμ (flightPos 0)
       entryOne bufferAt firstBand curvature μpos μcap rfl a (member xm).1 centers (starts i (centers i))
       small state guard (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0))
       standard source low enough (ordinary.prices 0).2.1 (h₀.trans entryPaid) receipts.1
       y inner xm hx target inverse ranked.2 near
-    intro par band loss bandOK lossPos lossBound
     let exponent:=band-2*par.β-2*loss
     have fitBand:sampledFeedbackBand true par exponent:=materialWindowLoss.band par bandOK lossBound
     have coarse:exponent≤blockExponent 0:=by
@@ -23188,8 +23435,10 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
       (starts i (centers i)) small state guard standard source (ordinary.prices stage).2.1 below
       receipts.2 receipts.1 y inner xm hx target inverse ranked.2 near
     intro par band loss bandOK lossPos lossBound
+    apply MaterialAngularScales.prove (δpos.trans_le δsmall)
+    intro angularScale fitsAngle fixed
     obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
-      domain,sign,rawFee,polynomial,coefficient,mean⟩:=supply par band loss bandOK lossPos lossBound
+      domain,sign,rawFee,polynomial,coefficient,mean⟩:=MaterialAngularScales.take (supply par band loss bandOK lossPos lossBound) angularScale fitsAngle fixed
     refine ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
       domain,sign,?_,polynomial,?_,?_⟩
     · simpa only [scales,if_neg initial] using rawFee
@@ -23532,7 +23781,7 @@ theorem OriginalTerminalTemplates.Anchors.material_windows_of_full_rank
 /-- Keep the chosen first-band radius while allowing later stages to use their requested radii. -/
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithOrders
-    (grades : PaidMaterialGrades n) (interpolation : Bool)
+    (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (firstFlight:ℝ) (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j) (guard:ℝ) (positive:0<guard)
     (L α₀:ℝ) (shapeOrder paidGrade:ℕ) (fixedCost:ℝ)
@@ -23572,12 +23821,26 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithOrders
             (U:=U) (fund:=fund) (cap:=savedCap) (τ:=τ) (terminalWidth:=terminalWidth)
             i a center (starts i center)) ∧
         ∀ flight:ℕ→ℝ,(∀ j,0<flight j) → flight 0=firstFlight →
-          quote.QuarticStagesWithOrders (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
+          quote.QuarticStagesWithOrders (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
             (terminalWidth:=terminalWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl)
             (seed:=seed) (doors:=runDoors) (spray:=spray) (q:=q) (seeds:=chosenSeeds)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
             (fund:=fund) (cap:=savedCap) (τ:=τ) (blocks:=blocks)
             installedHeight.1 requestCaps guard positive starts L α₀ flight
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.FixedMomentQuarticRunWithOrders
+    (grades : PaidMaterialGrades n) (interpolation : Bool)
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (firstFlight:ℝ) (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j) (guard:ℝ) (positive:0<guard)
+    (L α₀:ℝ) (shapeOrder paidGrade:ℕ) (fixedCost:ℝ)
+    (history:«ι»→HistoryPrices) (componentCaps:«ι»→FundedShapeCaps) : Prop :=
+  quote.QuarticRunWithOrders (sampleAll:=true) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
+      (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms)
+      (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
+      firstFlight requestCaps initialCaps guard positive L α₀ shapeOrder paidGrade fixedCost history componentCaps
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRun
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (blocks.block 1).grade)
@@ -23630,7 +23893,7 @@ include hh rawSmooth in
 /-- Evaluate the curvature receipt on the doors of the selected run. Its first
 flight uses the prepaid entry, and every positive flight uses the refined budget. -/
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_with_orders
-    (grades : PaidMaterialGrades n) (interpolation : Bool)
+    (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
     (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
     (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
@@ -23650,8 +23913,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
     (componentCaps:«ι»→FundedShapeCaps) (comparison velocity:ℕ→ℝ≥0)
     (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     {physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
-    (allStages:anchors.AllStageMaterialLaw (max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1)
-      (γ/2) scalar)
+    (allStages:quote.AngularStageLaw (anchors:=anchors) sampleAll)
     (firstFlight bill Λ entry₀ H maxμ:ℝ) (entryOne:entry₀≤1)
     (bufferAt:∀ h w:ℝ,0<h → h≤entry₀ → 0<w → w≤1 → 2*(w*h^(blockExponent 0/2048))≤atlas.radius)
     (firstBand:let J₀:=quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
@@ -23671,7 +23933,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
       (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
       j₀ basis₀ met eb chart laws bodies r tol requestCaps initialCaps guard gpos
       L α₀ shapeOrder paidGrade fixedCost history componentCaps) :
-    quote.QuarticRunWithOrders (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
+    quote.QuarticRunWithOrders (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
       (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms)
       (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund)
       (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
@@ -23679,7 +23941,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
   obtain ⟨runDoors,correction,heightOk,first,paidCap,capBound,starts,windows,columns,signed⟩:=run
   refine ⟨runDoors,correction,heightOk,first,paidCap,capBound,starts,windows,columns,?_⟩
   intro flight flightPos sameFlight
-  exact quote.quartic_iterations_with_orders (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names)
+  exact quote.quartic_iterations_with_orders (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names)
           (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (doors:=runDoors) (spray:=spray)
           (q:=q) (seeds:=chosenSeeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
           (U:=U) (fund:=fund) (cap:=paidCap) (τ:=τ) (blocks:=blocks)
@@ -23750,7 +24012,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank
 /-- Windows for every requested base, with one scalar on the installed map and all its later stages. -/
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticWindowsWithOrders
-    (grades : PaidMaterialGrades n) (interpolation : Bool)
+    (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
     (firstFlight:ℝ) (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j)
     (guard:ℝ) (positive:0<guard) (L α₀ axisCost initialCost:ℝ) (shapeOrder paidGrade:ℕ)
@@ -23768,13 +24030,28 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticWindowsWithOrders
       (guard:=guard) (hg:=positive) (U:=U) (names:=names) (rooms:=rooms)
         j₀ tol L α₀ axisCost initialCost shapeOrder paidGrade charge fund upper lower stageCost
         columnCost fixedCost history componentCaps strength τ schedule A price η u pl seeds₁ base widths p e ∧
-          quote.QuarticRunWithOrders (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+          quote.QuarticRunWithOrders (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
         (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
             firstFlight requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps
 
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+open scoped NNReal in
+def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.FixedMomentQuarticWindowsWithOrders
+    (grades : PaidMaterialGrades n) (interpolation : Bool)
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (firstFlight:ℝ) (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j)
+    (guard:ℝ) (positive:0<guard) (L α₀ axisCost initialCost:ℝ) (shapeOrder paidGrade:ℕ)
+    (upper lower stageCost columnCost fixedCost:ℝ) (history:«ι»→HistoryPrices)
+    (componentCaps:«ι»→FundedShapeCaps) : Prop :=
+  quote.QuarticWindowsWithOrders (sampleAll:=true) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+      (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
+      (strength:=strength) (τ:=τ) (A:=A) (price:=price) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
+      firstFlight requestCaps initialCaps guard positive L α₀ axisCost initialCost shapeOrder paidGrade
+      upper lower stageCost columnCost fixedCost history componentCaps
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticWindows
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (blocks.block 1).grade)
@@ -23886,7 +24163,7 @@ include hh rawSmooth in
 /-- Use the funded seed, width and curvature receipts returned by the original
 history to realize the selected material quote on every correction stage. -/
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.windows_of_priced_history_with_orders
-    (grades : PaidMaterialGrades n) (interpolation : Bool)
+    (sampleAll:Bool:=false) (grades : PaidMaterialGrades n) (interpolation : Bool)
     (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
@@ -23907,8 +24184,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.windows_of_priced_hi
     (history:«ι»→HistoryPrices) (componentCaps:«ι»→FundedShapeCaps)
     (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     {physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
-    (allStages:anchors.AllStageMaterialLaw (max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1)
-      (γ/2) scalar)
+    (allStages:quote.AngularStageLaw (anchors:=anchors) sampleAll)
     (firstFlight bill Λ entry₀ H maxμ:ℝ) (entryOne:entry₀≤1)
     (bufferAt:∀ h w:ℝ,0<h → h≤entry₀ → 0<w → w≤1 → 2*(w*h^(blockExponent 0/2048))≤atlas.radius)
     (firstBand:let J₀:=quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
@@ -23930,7 +24206,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.windows_of_priced_hi
         j₀ basis₀ href imm solve hd hsf hds hw chart charts tol tol L α₀ axisCost initialCost
         shapeOrder paidGrade charge fund upper lower stageCost columnCost fixedCost history componentCaps
         strength τ schedule A price η u pl (max 1 (J₀+513)) bill H) :
-    quote.QuarticWindowsWithOrders (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    quote.QuarticWindowsWithOrders (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
       (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
       (strength:=strength) (τ:=τ) (A:=A) (price:=price) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
@@ -23953,7 +24229,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.windows_of_priced_hi
     laws bodies r tol fits orbit recovery rank compact mass requestCaps initialCaps guard gpos
     L α₀ cap₂ axisCost initialCost shapeOrder paidGrade upper lower stageCost columnCost fixedCost
     history componentCaps base μpos μone guarded early stageOrder run fees
-  exact quote.run_of_full_rank_with_orders (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+  exact quote.run_of_full_rank_with_orders (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
       (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl)
       (strength:=strength) (τ:=τ) (A:=A) (price:=price) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
@@ -24754,6 +25030,7 @@ end OriginalReferenceSampling
 #print axioms PreferredMeasuredGaussianProgram.first_quoted_gaussian_purchase
 #print axioms OriginalTerminalTemplates.Anchors.initial_weak_material_quotes_all_stages
 #print axioms OriginalWeakGaussianSamplingAt.with_all_stage_material_quotes
+#print axioms PreferredMeasuredGaussianProgram.first_fixed_moment_gaussian_purchase
 #print axioms PreferredMeasuredGaussianProgram.first_all_stage_quoted_gaussian_purchase
 #print axioms OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
 #print axioms OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of_source
