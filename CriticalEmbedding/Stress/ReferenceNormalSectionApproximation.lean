@@ -5431,6 +5431,54 @@ private theorem stabilized_relative_zero_index_baseline
     ri F = (ri F₀ * ri F₀) * ri F := by rw [hs,one_mul]
     _ = ri F₀ * relativeZeroIndex β «D» S := by rw [mul_assoc,hr]
 
+/-- Changing both material columns by the same linear equivalence preserves the
+relative zero index in the given material basis and ambient coordinates. -/
+theorem stabilized_relative_zero_index_reparametrize_of_columns (n : ℕ) :
+    let X := PreEu n
+    let V := X × ℝ
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let Z := PreEu (2*(n+1))
+    ∀ (b : Module.Basis (Fin (n+1)) ℝ V) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+      (A B : (Y ≃ₗ[ℝ] G) → V →ₗ[ℝ] Z),
+      (∀ H v s, A H (v,s) = c (H (v, WithLp.toLp 2 ((0 : X),s)),0)) →
+      (∀ H h t, B H (h,t) = c (H (0, WithLp.toLp 2 (h,(0 : ℝ))),t)) →
+      ∀ P : X ≃ₗ[ℝ] X, ∃ R : Y ≃ₗ[ℝ] Y,
+        (∀ (v h : X) (t : ℝ), R (v,WithLp.toLp 2 (h,t)) =
+          (P v,WithLp.toLp 2 (P h,t))) ∧
+        R.toLinearMap.det = P.toLinearMap.det ^ 2 ∧ 0 < R.toLinearMap.det ∧
+        ∀ F : Y ≃ₗ[ℝ] G,
+          relativeZeroIndex b (A (R.trans F)) (B (R.trans F)) = relativeZeroIndex b (A F) (B F) := by
+  classical
+  intro X V Y G Z b c A B hA hB
+  have hfactor := stabilized_relative_zero_index_comparison_of_columns n b c A B hA hB
+  intro P
+  let K := WithLp.linearEquiv 2 ℝ (X × ℝ)
+  let U := P.prodCongr (LinearEquiv.refl ℝ ℝ)
+  let T := K.trans (U.trans K.symm)
+  let R := P.prodCongr T
+  have ht : T.toLinearMap.det = P.toLinearMap.det := by
+    calc
+      T.toLinearMap.det = U.toLinearMap.det := LinearMap.det_conj U.toLinearMap K.symm
+      _ = P.toLinearMap.det := by
+        change (P.toLinearMap.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).det = _
+        rw [LinearMap.det_prodMap,LinearMap.det_id,mul_one]
+  have hr : R.toLinearMap.det = P.toLinearMap.det ^ 2 := by
+    change (P.toLinearMap.prodMap T.toLinearMap).det = _
+    rw [LinearMap.det_prodMap,ht,pow_two]
+  have hpos : 0 < R.toLinearMap.det := by
+    rw [hr]
+    exact sq_pos_of_ne_zero P.isUnit_det'.ne_zero
+  refine ⟨R,fun _ _ _ ↦ rfl,hr,hpos,?_⟩
+  intro F
+  have hcancel : F.symm.toLinearMap.comp (R.trans F).toLinearMap = R.toLinearMap := by
+    apply LinearMap.ext
+    intro v
+    exact F.symm_apply_apply (R v)
+  change (SignType.sign (relativeZeroDet b (A (R.trans F)) (B (R.trans F))) : ℤ) =
+    (SignType.sign (relativeZeroDet b (A F) (B F)) : ℤ)
+  rw [(hfactor F (R.trans F)).1,hcancel,sign_mul,sign_pos hpos,mul_one]
+
 /-- A fixed sign compares every horizontal old zero block with its ordinary index.
 The same coordinates also preserve the index under every material change of basis. -/
 theorem exists_stabilized_relative_zero_index_coordinates_with_baseline (n : ℕ) :
@@ -5465,32 +5513,7 @@ theorem exists_stabilized_relative_zero_index_coordinates_with_baseline (n : ℕ
   obtain ⟨ε,hε,hold⟩ := stabilized_relative_zero_index_baseline n β
     (fun H ↦ relativeZeroIndex b (A H) (B H)) (fun E F ↦ (hfactor E F).2)
   refine ⟨b,c,A,B,ε,hA,hB,hfactor,hε,hold,?_⟩
-  intro P
-  let K := WithLp.linearEquiv 2 ℝ (X × ℝ)
-  let U := P.prodCongr (LinearEquiv.refl ℝ ℝ)
-  let T := K.trans (U.trans K.symm)
-  let R := P.prodCongr T
-  have ht : T.toLinearMap.det = P.toLinearMap.det := by
-    calc
-      T.toLinearMap.det = U.toLinearMap.det := LinearMap.det_conj U.toLinearMap K.symm
-      _ = P.toLinearMap.det := by
-        change (P.toLinearMap.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).det = _
-        rw [LinearMap.det_prodMap,LinearMap.det_id,mul_one]
-  have hr : R.toLinearMap.det = P.toLinearMap.det ^ 2 := by
-    change (P.toLinearMap.prodMap T.toLinearMap).det = _
-    rw [LinearMap.det_prodMap,ht,pow_two]
-  have hpos : 0 < R.toLinearMap.det := by
-    rw [hr]
-    exact sq_pos_of_ne_zero P.isUnit_det'.ne_zero
-  refine ⟨R,fun _ _ _ ↦ rfl,hr,hpos,?_⟩
-  intro F
-  have hcancel : F.symm.toLinearMap.comp (R.trans F).toLinearMap = R.toLinearMap := by
-    apply LinearMap.ext
-    intro v
-    exact F.symm_apply_apply (R v)
-  change (SignType.sign (relativeZeroDet b (A (R.trans F)) (B (R.trans F))) : ℤ) =
-    (SignType.sign (relativeZeroDet b (A F) (B F)) : ℤ)
-  rw [(hfactor F (R.trans F)).1,hcancel,sign_mul,sign_pos hpos,mul_one]
+  exact stabilized_relative_zero_index_reparametrize_of_columns n b c A B hA hB
 
 /-- Material tangent columns, derivative columns in the residual normal plane,
 and the normal axis together give an ambient basis. -/
