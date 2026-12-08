@@ -4882,3 +4882,71 @@ dimension zero. No import, extra public selector, budget increase or
 placeholder is planned. This freeze has no new body or native result:
 the canonical module still has 38 unverified exports in one pending
 node, with 22 earlier accepted canonical nodes unchanged.
+
+## Physical-cover scale support implemented with one shared assignment
+
+The public36-line and private29-line heads were frozen in
+[d040b986](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/d040b986678e81b3046ac93bcf0616fa79dc65b1)
+and registered as
+[7500855667](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7500855667)
+before bodies. The canonical implementation now adds export39's
+56-line body and the one 53-line private assignment. Export37 keeps
+its exact head and uses an 18-line body calling that same assignment,
+instead of repeating its former 65-line implementation.
+
+The shared proof selects only genuine occupied cells and real anchors
+before any late L/D. Each of its native anchor balls has radius 2R.
+The original fixed-native cover pays this ball through the old
+Lebesgue number. The new physical cover pays it through the exact
+inverse c+s*y and distance scaling by the same positive s. The
+original s-cap and b<=1 give 2*s*R<=radius. Its late support argument
+then uses the same actual body-ball theorem, trace inclusion,
+D.buffered and native cutoff germ.
+
+The module now has 234380 characters, 4153 split lines and 39 public
+exports. Net change is 127 lines: one new private declaration, one
+new public theorem and the frozen body-only refactor of export37.
+All 38 earlier public heads and every other prior declaration,
+including export38's entire body, are unchanged. Removing the new
+public/private insertions and restoring the original export37 body
+exactly reproduces the previous complete source. No import, option,
+placeholder or custom axiom was added.
+
+This support result preserves the actual first-h0 selection order.
+It does not assert that a material model or positive row floor survives
+every smaller scale. The real physical cover must precede the chosen
+s/c; D, trace, full columns and all competing geometry conditions must
+hold at the one selected scale. The actual B one-step correction is
+still a separate producer. No D75 terminalWidth record is silently
+converted into a different-scale record.
+
+At d040b986 all six known blocking imports were fetched completely
+and compared directly to 3ce42dcf; each remains unchanged. The only
+MTJ machine result is still
+[FAIL7488626906](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7488626906),
+which reached neither MTJ nor its named queries. All 39 exports are
+UNVERIFIED in one pending node. The earlier 22 canonical acceptances
+are retained. No repeated known-failure ticket was submitted.
+Theorem1, PrescribedMetricTarget and the whole build remain OPEN.
+
+### D76 actual ambient coefficient reuse
+
+The complete
+[NativeGaussianAmbientCoefficients source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/e6bb4a9e94fa536e1a16a80b1de9ee02a0268c82/CriticalEmbedding/Coefficients/NativeGaussianAmbientCoefficients.lean)
+has been read. Its gaussianAmbientReader is the original paid plus
+ambient-normal packet covector, extended by the actual normal
+projection. The lift identity returns the original polar reading on
+the same full joint packet. The independence theorem removes the
+whole arbitrary normal coordinate basis and enumeration; smoothness
+is then proved without assuming those arbitrary bases smooth.
+Joint, actual smooth-pullback and fixed-parameter compact derivative
+prices now exist for every original group/right reader, together with
+the original Gaussian target and floors on the same core.
+
+These are reusable prices for the actual two polar coefficients.
+They do not identify that packet covector with the complete
+StrongDual S angular-integrated menu column required by MTJ23/24.
+The actual stress/packet map, reached geometry, original law,
+mass/energy/placement factors and named column identity remain
+necessary. No new import, duplicated D producer or native acceptance
+is attached to this read-only inventory.

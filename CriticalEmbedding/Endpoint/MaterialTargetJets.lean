@@ -3725,6 +3725,88 @@ theorem broad_material_target_sub_placed_strain_eqOn_active_grid
 
 
 
+private theorem choose_grid_material_support_assignment
+    {n : ℕ} {ι κ M T : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [Fintype T]
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {w : ℝ // 0 < w})
+    (o : ι → E n) (b : {w : ℝ // 0 < w}) (box : Finset (Fin n → ℤ))
+    (V : ι → T → Set (E n))
+    (near : ∀ (i : ι) (x : E n), x ∈ (A.nativeCharts c s i) '' tsupport (A.part i) →
+      ∃ t : T, Metric.ball x (2 * materialGridRadius n b) ⊆ V i t) :
+        let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box
+        ∃ (cnt : ℕ) (slot : Fin cnt ↪ ↥cuts) (kind : Fin cnt → T),
+          (∀ a, (physicalGridSourceBody A c s o b (slot a).val.1 (slot a).val.2).Nonempty) ∧
+          (∀ c' : ↥cuts, (physicalGridSourceBody A c s o b c'.val.1 c'.val.2).Nonempty →
+            ∃ a : Fin cnt, slot a = c') ∧
+          ∀ (L : MixedPhysicalSite κ ι n M), L.atlas = A → L.center = c → L.scale = s →
+          ∀ (rank : Fin cnt → ℕ)
+            (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope),
+            (∀ a, ((A.nativeCharts c s (slot a).val.1) '' tsupport (A.part (slot a).val.1)) ∩
+              V (slot a).val.1 (kind a) ⊆ (D a).support) →
+            ∀ a : Fin cnt,
+              let i := (slot a).val.1
+              let m := (slot a).val.2
+              let Q := D a
+              let B := physicalGridSourceBody L.atlas L.center L.scale o b i m
+              let cut := (physicalGridMask L.atlas L.center L.scale o b i m) ∘
+                ((L.chart i).symm : E n → M)
+              B ⊆ Q.support ∧ B ⊆ Q.domain ∧ ∀ z ∈ Q.domain, z ∉ Q.support → cut z = 0 := by
+  classical
+  intro cuts
+  let K (i : ι) : Set (E n) := (A.nativeCharts c s i) '' tsupport (A.part i)
+  have includeBody (i : ι) (m : Fin n → ℤ) :
+      physicalGridSourceBody A c s o b i m ⊆ K i :=
+    Set.image_mono (physicalGridMask_tsupport A c s o b i m)
+  let cell (j : ↥cuts) : Set (E n) := physicalGridSourceBody A c s o b j.val.1 j.val.2
+  let Occ := {j : ↥cuts // (cell j).Nonempty}
+  let cnt := Fintype.card Occ
+  let enum : Fin cnt ≃ Occ := (Fintype.equivFin Occ).symm
+  let slot : Fin cnt ↪ ↥cuts :=
+    ⟨fun a ↦ (enum a).val, fun _ _ h ↦ enum.injective (Subtype.ext h)⟩
+  have occupied (a : Fin cnt) : (cell (slot a)).Nonempty := (enum a).property
+  have covered (j : ↥cuts) (hj : (cell j).Nonempty) : ∃ a : Fin cnt, slot a = j := by
+    refine ⟨enum.symm ⟨j, hj⟩, ?_⟩
+    exact congrArg (fun w : Occ ↦ (w : ↥cuts)) (enum.apply_symm_apply ⟨j, hj⟩)
+  let anchor (a : Fin cnt) : E n := (occupied a).choose
+  have anchorMem (a : Fin cnt) : anchor a ∈ physicalGridSourceBody A c s o b
+      (slot a).val.1 (slot a).val.2 := (occupied a).choose_spec
+  have hasTemplate (a : Fin cnt) : ∃ t : T,
+      Metric.ball (anchor a) (2 * materialGridRadius n b) ⊆ V (slot a).val.1 t :=
+    near (slot a).val.1 (anchor a) (includeBody _ _ (anchorMem a))
+  let kind (a : Fin cnt) : T := (hasTemplate a).choose
+  have chosen (a : Fin cnt) : Metric.ball (anchor a) (2 * materialGridRadius n b) ⊆
+      V (slot a).val.1 (kind a) := (hasTemplate a).choose_spec
+  refine ⟨cnt, slot, kind, occupied, covered, ?_⟩
+  intro L sameA sameC sameS rank D matched a i m Q B cut
+  have geo : B = physicalGridSourceBody A c s o b i m := by
+    change physicalGridSourceBody L.atlas L.center L.scale o b i m = _
+    rw [sameA, sameC, sameS]
+  let center := nativeGridCenter (o i) b m
+  have ballB : B ⊆ Metric.ball center (materialGridRadius n b) :=
+    physicalGridSourceBody_ball L o b i m
+  have anchorHit : anchor a ∈ B := by
+    rw [geo]
+    exact anchorMem a
+  have back : dist center (anchor a) < materialGridRadius n b := by
+    rw [dist_comm]
+    exact Metric.mem_ball.mp (ballB anchorHit)
+  have fits : B ⊆ Q.support := by
+    intro z hz
+    apply matched a
+    refine ⟨includeBody i m (geo ▸ hz), chosen a (Metric.mem_ball.mpr ?_)⟩
+    calc
+      dist z (anchor a) ≤ dist z center + dist center (anchor a) := dist_triangle _ _ _
+      _ < materialGridRadius n b + materialGridRadius n b :=
+        add_lt_add (Metric.mem_ball.mp (ballB hz)) back
+      _ = 2 * materialGridRadius n b := (two_mul _).symm
+  refine ⟨fits, fits.trans Q.buffered, ?_⟩
+  intro z hz off
+  exact (physicalGridMask_native_germ_off L o b i m (Q.inside hz)
+    (fun h ↦ off (fits h))).eq_of_nhds
+
 /-- One mesh radius and one enumeration of occupied cells select the original
 material templates before any later physical state or normal chart is supplied. -/
 theorem exists_early_grid_material_support_assignment
@@ -3769,58 +3851,11 @@ theorem exists_early_grid_material_support_assignment
   have pos : ∀ᶠ r in 𝓝[>] (0 : ℝ), 0 < r := self_mem_nhdsWithin
   obtain ⟨radius, hr, sub⟩ := (pos.and smallAll).exists
   refine ⟨radius, hr, ?_⟩
-  intro o b box small cuts
-  have includeBody (i : ι) (m : Fin n → ℤ) :
-      physicalGridSourceBody A c s o b i m ⊆ K i :=
-    Set.image_mono (physicalGridMask_tsupport A c s o b i m)
-  let cell (j : ↥cuts) : Set (E n) := physicalGridSourceBody A c s o b j.val.1 j.val.2
-  let Occ := {j : ↥cuts // (cell j).Nonempty}
-  let cnt := Fintype.card Occ
-  let enum : Fin cnt ≃ Occ := (Fintype.equivFin Occ).symm
-  let slot : Fin cnt ↪ ↥cuts :=
-    ⟨fun a ↦ (enum a).val, fun _ _ h ↦ enum.injective (Subtype.ext h)⟩
-  have occupied (a : Fin cnt) : (cell (slot a)).Nonempty := (enum a).property
-  have covered (j : ↥cuts) (hj : (cell j).Nonempty) : ∃ a : Fin cnt, slot a = j := by
-    refine ⟨enum.symm ⟨j, hj⟩, ?_⟩
-    exact congrArg (fun w : Occ ↦ (w : ↥cuts)) (enum.apply_symm_apply ⟨j, hj⟩)
-  let anchor (a : Fin cnt) : E n := (occupied a).choose
-  have anchorMem (a : Fin cnt) : anchor a ∈ physicalGridSourceBody A c s o b
-      (slot a).val.1 (slot a).val.2 := (occupied a).choose_spec
-  have hasTemplate (a : Fin cnt) : ∃ t : T,
-      Metric.ball (anchor a) (δ (slot a).val.1) ⊆ V (slot a).val.1 t :=
-    labelBall (slot a).val.1 (anchor a) (includeBody _ _ (anchorMem a))
-  let kind (a : Fin cnt) : T := (hasTemplate a).choose
-  have near (a : Fin cnt) : Metric.ball (anchor a) (δ (slot a).val.1) ⊆
-      V (slot a).val.1 (kind a) := (hasTemplate a).choose_spec
-  refine ⟨cnt, slot, kind, occupied, covered, ?_⟩
-  intro L sameA sameC sameS rank D matched a i m Q B cut
-  have geo : B = physicalGridSourceBody A c s o b i m := by
-    change physicalGridSourceBody L.atlas L.center L.scale o b i m = _
-    rw [sameA, sameC, sameS]
-  let center := nativeGridCenter (o i) b m
-  have ballB : B ⊆ Metric.ball center (materialGridRadius n b) :=
-    physicalGridSourceBody_ball L o b i m
-  have anchorHit : anchor a ∈ B := by
-    rw [geo]
-    exact anchorMem a
-  have back : dist center (anchor a) < materialGridRadius n b := by
-    rw [dist_comm]
-    exact Metric.mem_ball.mp (ballB anchorHit)
-  have fits : B ⊆ Q.support := by
-    intro z hz
-    apply matched a
-    refine ⟨includeBody i m (geo ▸ hz), near a (Metric.mem_ball.mpr ?_)⟩
-    calc
-      dist z (anchor a) ≤ dist z center + dist center (anchor a) := dist_triangle _ _ _
-      _ < materialGridRadius n b + materialGridRadius n b :=
-        add_lt_add (Metric.mem_ball.mp (ballB hz)) back
-      _ = 2 * materialGridRadius n b := (two_mul _).symm
-      _ ≤ radius := small
-      _ < δ i := sub i
-  refine ⟨fits, fits.trans Q.buffered, ?_⟩
-  intro z hz off
-  exact (physicalGridMask_native_germ_off L o b i m (Q.inside hz)
-    (fun h ↦ off (fits h))).eq_of_nhds
+  intro o b box small
+  apply choose_grid_material_support_assignment (κ := κ) (S := S) A c s o b box V
+  intro i x hx
+  obtain ⟨t, room⟩ := labelBall i x hx
+  exact ⟨t, (Metric.ball_subset_ball (small.trans (sub i).le)).trans room⟩
 
 
 /-- Buy the original uniform material prices, then choose the actual global
@@ -4021,5 +4056,97 @@ theorem SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sourc
     slot covered rank D body (fun a : Fin cnt ↦ ↥(Kθ a)) A (fun a ↦ (G a).table (pol a))
     scalar H (fun a ↦ (meta a).1) small fit means supports germs
   exact ⟨H, meta, strict, means, sourcePaid, target.2.1, target.2.2⟩
+
+/-- A physical cover gives a single positive material-scale cap before any
+native origin or mesh. The selected fields retain their actual chart supports. -/
+theorem exists_physical_cover_grid_material_support_assignment
+    {n : ℕ} {ι κ M T : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [Fintype T]
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (A : BufferedScalarAtlas ι n M)
+    (U : ι → T → Set (E n)) (opened : ∀ i t, IsOpen (U i t))
+    (cover : ∀ i, (A.chart i) '' tsupport (A.part i) ⊆ ⋃ t : T, U i t) :
+    ∃ radius : ℝ, 0 < radius ∧
+      let cap := min 1 (radius / (2 * (Real.sqrt (n : ℝ) + 1)))
+      0 < cap ∧ cap ≤ 1 ∧ ∀ s : {w : ℝ // 0 < w}, (s : ℝ) ≤ cap →
+        ∀ (c o : ι → E n) (b : {w : ℝ // 0 < w}), (b : ℝ) ≤ 1 →
+        ∀ box : Finset (Fin n → ℤ),
+        let pull := fun (i : ι) (y : E n) ↦ c i + (s : ℝ) • y
+        let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box
+        2 * (s : ℝ) * materialGridRadius n b ≤ radius ∧
+        ∃ (cnt : ℕ) (slot : Fin cnt ↪ ↥cuts) (kind : Fin cnt → T),
+          (∀ a, (physicalGridSourceBody A c s o b (slot a).val.1 (slot a).val.2).Nonempty) ∧
+          (∀ j : ↥cuts, (physicalGridSourceBody A c s o b j.val.1 j.val.2).Nonempty →
+            ∃ a : Fin cnt, slot a = j) ∧
+          ∀ (L : MixedPhysicalSite κ ι n M), L.atlas = A → L.center = c → L.scale = s →
+          ∀ (rank : Fin cnt → ℕ)
+            (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope),
+            (∀ a, ((A.nativeCharts c s (slot a).val.1) '' tsupport (A.part (slot a).val.1)) ∩
+              (pull (slot a).val.1) ⁻¹' U (slot a).val.1 (kind a) ⊆ (D a).support) →
+            ∀ a : Fin cnt,
+              let i := (slot a).val.1
+              let m := (slot a).val.2
+              let Q := D a
+              let B := physicalGridSourceBody L.atlas L.center L.scale o b i m
+              let cut := (physicalGridMask L.atlas L.center L.scale o b i m) ∘
+                ((L.chart i).symm : E n → M)
+              B ⊆ Q.support ∧ B ⊆ Q.domain ∧ ∀ z ∈ Q.domain, z ∉ Q.support → cut z = 0 := by
+  classical
+  let K (i : ι) : Set (E n) := (A.chart i) '' tsupport (A.part i)
+  have compactK (i : ι) : IsCompact (K i) :=
+    (isClosed_tsupport (A.part i)).isCompact.image_of_continuousOn
+      ((A.chart i).continuousOn.mono (A.subordinate i))
+  choose δ hδ labelBall using fun i : ι ↦
+    lebesgue_number_lemma_of_metric (compactK i) (opened i) (cover i)
+  have smallAll : ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ i, r < δ i :=
+    eventually_all.2 fun i ↦ (eventually_lt_nhds (hδ i)).filter_mono nhdsWithin_le_nhds
+  have pos : ∀ᶠ r in 𝓝[>] (0 : ℝ), 0 < r := self_mem_nhdsWithin
+  obtain ⟨radius, hr, sub⟩ := (pos.and smallAll).exists
+  refine ⟨radius, hr, ?_⟩
+  intro cap
+  have denom : 0 < 2 * (Real.sqrt (n : ℝ) + 1) := by positivity
+  refine ⟨lt_min zero_lt_one (div_pos hr denom), min_le_left _ _, ?_⟩
+  intro s hs c o b hb box pull cuts
+  have sPrice : (s : ℝ) * (2 * (Real.sqrt (n : ℝ) + 1)) ≤ radius :=
+    (le_div_iff₀ denom).mp (hs.trans (min_le_right _ _))
+  have size : 2 * (s : ℝ) * materialGridRadius n b ≤ radius := by
+    calc
+      _ = ((s : ℝ) * (2 * (Real.sqrt (n : ℝ) + 1))) * (b : ℝ) := by
+        unfold materialGridRadius
+        ring
+      _ ≤ (s : ℝ) * (2 * (Real.sqrt (n : ℝ) + 1)) :=
+        (mul_le_mul_of_nonneg_left hb (mul_nonneg s.2.le denom.le)).trans_eq (mul_one _)
+      _ ≤ radius := sPrice
+  have pullK (i : ι) (x : E n) (hx : x ∈ (A.nativeCharts c s i) '' tsupport (A.part i)) :
+      pull i x ∈ K i := by
+    obtain ⟨p, hp, rfl⟩ := hx
+    exact ⟨p, hp, ((nativeCoordinateHomeomorph (c i) s).symm_apply_apply ((A.chart i) p)).symm⟩
+  have pullDist (i : ι) (y x : E n) : dist (pull i y) (pull i x) = (s : ℝ) * dist y x := by
+    have diff : pull i y - pull i x = (s : ℝ) • (y - x) := by
+      change (c i + (s : ℝ) • y) - (c i + (s : ℝ) • x) = _
+      rw [smul_sub]
+      abel
+    calc
+      _ = ‖pull i y - pull i x‖ := dist_eq_norm _ _
+      _ = ‖(s : ℝ) • (y - x)‖ := congrArg (fun w : E n ↦ ‖w‖) diff
+      _ = (s : ℝ) * dist y x := by rw [norm_smul, Real.norm_eq_abs, abs_of_pos s.2, dist_eq_norm]
+  have window (i : ι) (x : E n) (hx : x ∈ (A.nativeCharts c s i) '' tsupport (A.part i)) :
+      ∃ t : T, Metric.ball x (2 * materialGridRadius n b) ⊆ (pull i) ⁻¹' U i t := by
+    obtain ⟨t, ballIn⟩ := labelBall i (pull i x) (pullK i x hx)
+    refine ⟨t, ?_⟩
+    intro y hy
+    change pull i y ∈ U i t
+    apply ballIn
+    apply Metric.mem_ball.mpr
+    calc
+      _ = (s : ℝ) * dist y x := pullDist i y x
+      _ < (s : ℝ) * (2 * materialGridRadius n b) := mul_lt_mul_of_pos_left (Metric.mem_ball.mp hy) s.2
+      _ = 2 * (s : ℝ) * materialGridRadius n b := by ring
+      _ ≤ radius := size
+      _ < δ i := sub i
+  exact ⟨size, choose_grid_material_support_assignment (κ := κ) (S := S) A c s o b box
+    (fun i t ↦ (pull i) ⁻¹' U i t) window⟩
 
 end CriticalEmbedding.Endpoint

@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain their actual native target and named standard-axiom acceptance. One pending MTJ node now implements 38 public exports. The canonical same-field chain includes early occupied-cell support assignment, one actual globally placed mean family from the original uniform price purchase, original source prices, true observer readings, paid movement and the complete all-observer/all-order target identity. Genuinely early reached-state material data and actual positive Taylor/angular/spatial error jets remain open. The only MTJ native run failed in upstream imports before the six-export source or queries; all expanded exports remain UNVERIFIED. Seven unused historical checks stay archived. Unauthorized B/C paths are untouched; PrescribedMetricTarget and the whole build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain their actual native target and named standard-axiom acceptance. One pending MTJ node implements 39 public exports. Its actual occupied-cell assignment now has both a fixed-native-cover entrance and an original-physical-cover scale-cap entrance compatible with the B first-h0 order. The same-field chain retains one actual placed mean family, original source prices, observer readings, paid movement and full all-observer/all-order target. Actual reached-state material data, same-scale shape/column/trace compatibility and true positive Taylor/angular/spatial error jets remain open. The only MTJ native attempt failed in upstream imports before its six-export source or queries; all expanded exports remain UNVERIFIED. Other owners' paths are untouched; PrescribedMetricTarget and the whole build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2905,7 +2905,8 @@
         "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets",
         "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_active_grid",
         "CriticalEmbedding.Endpoint.exists_early_grid_material_support_assignment",
-        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sources"
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sources",
+        "CriticalEmbedding.Endpoint.exists_physical_cover_grid_material_support_assignment"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2918,7 +2919,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "thirty-eight canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
+      "status": "thirty-nine canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2932,9 +2933,9 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "The owners must repair the six observed upstream import blockers; then compile the complete MTJ source and execute all 38 actual public exports' named type and axiom queries. The sole earlier failed native receipt remains unchanged.",
+        "The owners must repair the six observed upstream import blockers; then compile the complete MTJ source and execute all 39 actual public exports' named type and axiom queries. The sole earlier failed native receipt remains unchanged.",
         "The original physical material producer must supply one genuinely early finite template book/open cover and its actual trace-support match for every reached comparison field, along with complete full-column/read/mask/guard bounds, positive margins and true same-bslow weighted raw tables. Compactness at a single late state does not supply this.",
-        "Export37 chooses an early radius and real occupied-cell assignment from that early cover. Its same original mesh must satisfy the radius inequality through an entrance restriction bought before h; the original grid enough/stencil coverage is retained.",
+        "Exports37/39 share the real occupied-cell assignment. The original physical-cover consumer now chooses a positive s-cap before centers/scale, so the actual first h0 need not be changed. The material cover must precede this s; actual shape floors, trace-support and any competing fixed-width/lower-bound conditions still need real compatibility at the same chosen s. The original grid enough/stencil proof remains an input.",
         "Export38 now constructs the actual global mean family from the original H once and uses it simultaneously in the original same-book source, genuine physical mask support and all-observer/all-order target identity. Its actual floor/row/frame/stress bounds, complete material geometry and original pre-H multiplicity allowance remain inputs.",
         "Export35 supplies the true old-typed observer readings and paid movement from the same original source. Reserve C=(grade+3)*broad coefficient in meanMovement0 before the final book and h. The actual formal-to-continuum and continuum-to-same-finite-normal comparison jets at h^(9/8) are still owed by the original C/B construction.",
         "The C-owned transported NormalMeanReading proposal remains unauthorized and unapplied; exports33–35 instead reuse the original active/inactive constructors and do not depend on that change.",
@@ -2943,8 +2944,8 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 227343,
-        "lines": 4026,
+        "chars": 234380,
+        "lines": 4153,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
@@ -2962,8 +2963,9 @@
         "source_placeholders": [],
         "old_source_preserved": false,
         "original_public_interfaces_preserved": true,
-        "refactored_body_scope": "Only public24's body is specialized from the shared private original numerical proof; all prior public headers and the public25-27 bodies remain unchanged.",
-        "latest_append_preserves_previous_source": true
+        "refactored_body_scope": "Public24 retains the earlier shared numerical implementation. This batch refactors only public37's body to the frozen private occupied-cell assignment; all existing public heads and every other existing declaration, including public38, remain unchanged.",
+        "latest_append_preserves_previous_source": false,
+        "latest_change_scope": "One frozen private selector, the exact frozen public39, and only public37's body refactor. Undoing these exact changes restores the complete 38-export source."
       },
       "native_attempts": [
         {
@@ -3115,8 +3117,8 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "ref": "3ce42dcf484c0268eb66cabcf639bc4320010dff",
-        "comparison": "Actual complete six-file read at this ref equals the fa9b1f32/d1c90180 source baseline; no hashes were computed.",
+        "ref": "d040b986678e81b3046ac93bcf0616fa79dc65b1",
+        "comparison": "All six complete files compared directly with 3ce42dcf; each remains exactly unchanged from that earlier actual read and its fa9b1f32/d1c90180 baseline. No hashes computed.",
         "checks": [
           {
             "kind": "blocker",
@@ -5144,20 +5146,21 @@
           "reuse_bridge": "Same-field geometry rewrites, original whole-body and cutoff proofs",
           "audit": "Exact finite subtype/enumeration and independent empty-type/quantifier/price review"
         },
-        "native_status": "All 38 MTJ exports remain UNVERIFIED. The old 22 accepted canonical nodes are unchanged.",
+        "native_status": "All 39 MTJ exports remain UNVERIFIED; the old 22 accepted canonical nodes are unchanged.",
         "interface_freeze_commit": "3ce42dcf484c0268eb66cabcf639bc4320010dff",
         "claim_comment": 7500090251,
         "prepared_body": {
-          "lines": 65,
+          "lines": 18,
           "new_private_declarations": 0,
           "new_imports": [],
           "options_added": [],
           "placeholders": [],
           "native_status": "UNVERIFIED",
-          "canonical_implementation_present": true
+          "canonical_implementation_present": true,
+          "original_published_lines": 65
         },
         "implementation": {
-          "body_lines": 65,
+          "body_lines": 18,
           "net_lines": 99,
           "new_public_exports": 1,
           "new_private_declarations": 0,
@@ -5169,7 +5172,14 @@
           "geometry": "The actual L is supplied later with the same atlas, centers and scale. The original body-ball bound at two actual points gives the strict anchored-ball inclusion into the early template; the real trace-support hypothesis then contains the full body.",
           "cutoff": "The original physicalGridMask_native_germ_off gives the retained source29 cutoff condition, and D.buffered gives the full-body domain input to export38.",
           "quantifiers": "Empty manifolds, owner/template types and cell count are retained. There is no early fake L, unused template model or rank-positivity assumption.",
-          "review": "Root and the same original three agents reviewed the exact body under the frozen public head. No Lean verification inferred."
+          "review": "Root and the same original three agents reviewed the exact body under the frozen public head. No Lean verification inferred.",
+          "original_published_body_lines": 65,
+          "shared_refactor": {
+            "private_name": "choose_grid_material_support_assignment",
+            "interface_freeze_commit": "d040b986678e81b3046ac93bcf0616fa79dc65b1",
+            "public_head_unchanged": true,
+            "proof": "Pay the original private 2R ball through Metric.ball_subset_ball and the original selected Lebesgue number; invoke the same concrete assignment."
+          }
         }
       },
       "placed_uniform_grid_extension": {
@@ -5269,7 +5279,7 @@
         "native_status": "Source reuse only in this record. No independent MTJ native success or D73 complete acceptance is asserted."
       },
       "physical_cover_scale_support_extension": {
-        "status": "Complete public and private heads and five-step dependency graph frozen before proof. Canonical source remains the earlier 38-export version.",
+        "status": "The frozen public39 and private assignment are implemented in the canonical module; export37 reuses that exact private assignment under its unchanged head. Native gate pending.",
         "public_name": "CriticalEmbedding.Endpoint.exists_physical_cover_grid_material_support_assignment",
         "public_header": "/-- A physical cover gives a single positive material-scale cap before any\nnative origin or mesh. The selected fields retain their actual chart supports. -/\ntheorem exists_physical_cover_grid_material_support_assignment\n    {n : ℕ} {ι κ M T : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [Fintype T]\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (A : BufferedScalarAtlas ι n M)\n    (U : ι → T → Set (E n)) (opened : ∀ i t, IsOpen (U i t))\n    (cover : ∀ i, (A.chart i) '' tsupport (A.part i) ⊆ ⋃ t : T, U i t) :\n    ∃ radius : ℝ, 0 < radius ∧\n      let cap := min 1 (radius / (2 * (Real.sqrt (n : ℝ) + 1)))\n      0 < cap ∧ cap ≤ 1 ∧ ∀ s : {w : ℝ // 0 < w}, (s : ℝ) ≤ cap →\n        ∀ (c o : ι → E n) (b : {w : ℝ // 0 < w}), (b : ℝ) ≤ 1 →\n        ∀ box : Finset (Fin n → ℤ),\n        let pull := fun (i : ι) (y : E n) ↦ c i + (s : ℝ) • y\n        let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box\n        2 * (s : ℝ) * materialGridRadius n b ≤ radius ∧\n        ∃ (cnt : ℕ) (slot : Fin cnt ↪ ↥cuts) (kind : Fin cnt → T),\n          (∀ a, (physicalGridSourceBody A c s o b (slot a).val.1 (slot a).val.2).Nonempty) ∧\n          (∀ j : ↥cuts, (physicalGridSourceBody A c s o b j.val.1 j.val.2).Nonempty →\n            ∃ a : Fin cnt, slot a = j) ∧\n          ∀ (L : MixedPhysicalSite κ ι n M), L.atlas = A → L.center = c → L.scale = s →\n          ∀ (rank : Fin cnt → ℕ)\n            (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope),\n            (∀ a, ((A.nativeCharts c s (slot a).val.1) '' tsupport (A.part (slot a).val.1)) ∩\n              (pull (slot a).val.1) ⁻¹' U (slot a).val.1 (kind a) ⊆ (D a).support) →\n            ∀ a : Fin cnt,\n              let i := (slot a).val.1\n              let m := (slot a).val.2\n              let Q := D a\n              let B := physicalGridSourceBody L.atlas L.center L.scale o b i m\n              let cut := (physicalGridMask L.atlas L.center L.scale o b i m) ∘\n                ((L.chart i).symm : E n → M)\n              B ⊆ Q.support ∧ B ⊆ Q.domain ∧ ∀ z ∈ Q.domain, z ∉ Q.support → cut z = 0",
         "new_private_headers": [
@@ -5368,7 +5378,36 @@
           "reuse_bridge": "Exact physical/native anchor membership, distance scaling and scale-budget block after freeze",
           "audit": "Actual initial-order compatibility, one chosen scale, empty cases and mainline material/price boundaries"
         },
-        "native_status": "No new body or native run in this freeze. All 38 existing MTJ exports remain UNVERIFIED; 22 earlier canonical acceptances unchanged."
+        "native_status": "All 39 MTJ exports remain UNVERIFIED. No unchanged-failure rerun; 22 earlier accepted canonical nodes unchanged.",
+        "interface_freeze_commit": "d040b986678e81b3046ac93bcf0616fa79dc65b1",
+        "claim_comment": 7500855667,
+        "implementation": {
+          "public_body_lines": 56,
+          "private_body_lines": 53,
+          "export37_body_lines_before": 65,
+          "export37_body_lines_after": 18,
+          "net_lines": 127,
+          "new_public_exports": 1,
+          "new_private_declarations": 1,
+          "new_imports": [],
+          "options_added": [],
+          "placeholders": [],
+          "reuse": "The concrete private selector contains the original occupied subtype and actual anchor/late model proof. Both fixed-native and original-physical cover consumers call it once; there is no second public selection API.",
+          "physical_radius": "Only original physical compact chart images enter the finite-owner Lebesgue choice. radius/cap are selected before s/c/grid/late L/D.",
+          "actual_coordinates": "pullK uses the original nativeCoordinateHomeomorph.symm_apply_apply with the exact image-equality orientation. pullDist is the same positive scalar norm identity.",
+          "budget": "s<=cap and b<=1 give 2*s*materialGridRadius<=radius. Strict native-ball membership scales by s>0 and then falls below each original Lebesgue number.",
+          "unchanged": "All 38 prior public heads, the source38 actual same-means assembly and every declaration other than public37's body remain unchanged. Removing new public/private and restoring that old body reproduces the complete previous source.",
+          "review": "Root and the same original three agents supplied and checked the shared selector, radius budget, exact coordinate transport and unchanged-head reuse. No native success is inferred."
+        }
+      },
+      "d76_ambient_coefficient_reuse_inventory": {
+        "source_commit": "e6bb4a9e94fa536e1a16a80b1de9ee02a0268c82",
+        "path": "CriticalEmbedding/Coefficients/NativeGaussianAmbientCoefficients.lean",
+        "actual_domain": "The true paid-coordinate packet times ReferenceAmbient n, extended by the actual normal orthogonal projection.",
+        "exact_reuse": "gaussianAmbientReader_lift evaluates the same full packet reader on gaussianJointPacket b p Q to the original materialPencilRead b Q u v. gaussianAmbientReader_independent removes the chosen whole normal basis/enumeration. ambientReaders_smooth proves real smoothness without assuming those arbitrary bases smooth.",
+        "prices": "The original joint, smooth-pullback and fixed-parameter compact prices now include each actual group/right ambient reader, and compact_ambient_gaussian_prices combines them with the original Gaussian target jets and four floors on the same compact core.",
+        "boundary": "This entire ambient packet covector is useful for the two polar coefficients. It is not itself the StrongDual S angular-integrated full column required by MTJ23/24. The actual stress/packet map, same reached geometry, original law/mass/energy/placement factors and named-menu column identity remain necessary.",
+        "native_status": "Read-only reuse inventory; no new MTJ import or independent native acceptance is claimed."
       }
     }
   ],
@@ -5536,7 +5575,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "thirty-eight canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
+      "status": "thirty-nine canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906
