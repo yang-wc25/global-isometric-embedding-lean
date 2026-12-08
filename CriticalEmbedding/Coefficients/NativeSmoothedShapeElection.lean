@@ -23357,6 +23357,61 @@ theorem ReachedGaussianPartition.charged_buffered_closed_ball_letter [DecidableE
     w bumps wide δ A hA compare carried origins b o idx collar mesh a hit liveCell observation z inBall
   exact ⟨anchor.1,anchor.2.1,anchor.2.2.1⟩
 
+/-- One actual palette letter supplies an open observer domain for the full
+solving ball. Its image lies in that letter's original elected Haar room. -/
+theorem ReachedGaussianPartition.charged_buffered_grid_material_domain [DecidableEq L]
+    {U:MixedPhysicalWeight (ℕ⊕ℕ) n M} (phase:(ℕ⊕ℕ)→M→ℝ) (wave:(ℕ⊕ℕ)→ℝ)
+    (cover:MixedPrimaryCover (site.withMaterialPhases phase wave) U)
+    (src:Fin U.weight.count→FixedGaussianMaterial site) (geometry:Fin U.weight.count→L×Model×StrongDual ℝ Model)
+    (room:Fin U.weight.count→↥E₀.labels) (layout:E₀.ChargedBufferedLayout R cover src geometry room)
+    (w:{t:ℝ//0<t}) (bumps:E₀.PhysicalBumps R w) (wide:∀i:↥E₀.labels,8*(w:ℝ)≤E₀.width i.val)
+    (δ A:ℝ) (hA:1≤A) (compare:ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A)
+    (carried:∀o:L,tsupport (site.atlas.part o)⊆site.window o)
+    (origins:L→Model) (b:{t:ℝ//0<t}) (o:L) (idx:Fin n→ℤ)
+    (collar:(site.scale:ℝ)*((2*(n+1:ℝ))*(b:ℝ))≤δ)
+    (mesh:A*((2*(n+1:ℝ))*(b:ℝ))≤4*(w:ℝ))
+    (a:Fin U.weight.count) (hit:∃y∈nativeGridPaletteWindow site origins b o idx,
+      (site.chart o).symm y∈(site.chart (cover.source a)).symm '' cover.body a)
+    (liveCell:(physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty)
+    (observation:2*materialGridRadius n b≤site.atlas.radius) :
+    let ob:=site.chart o
+    let i:=room a
+    let own:=site.chart (owner i.val)
+    let back:Model→Model:=(own:M→Model) ∘ (ob.symm:Model→M)
+    let Z:=Metric.closedBall (nativeGridCenter (origins o) b idx) (materialGridRadius n b)
+    ∃ O:Set Model, IsOpen O ∧ Z⊆O ∧ O⊆ob.target∩(ob.symm:Model→M) ⁻¹' own.source ∧
+      MapsTo back O (R i.val).active ∧ MapsTo back O (R i.val).packet.window ∧
+      MapsTo back O (R i.val).normal.domain ∧ ∀z∈Z,ob.symm z∈site.window (owner i.val) := by
+  intro ob i own back Z
+  let V:=ob.target∩(ob.symm:Model→M) ⁻¹' own.source
+  let O:=V∩back ⁻¹' (R i.val).active
+  have hv:IsOpen V:=ob.isOpen_inter_preimage_symm own.open_source
+  have smooth:ContDiffOn ℝ ∞ back V:=maximalTransition_contDiffOn
+    (original_mixed_chart_maximal (site:=site) _) (original_mixed_chart_maximal (site:=site) _)
+  have reach (z:Model) (hz:z∈Z) : z∈O := by
+    have seen:=physicalGrid_closedBall_observed site origins b o idx liveCell observation hz
+    have visible:z∈ob.target:=nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ seen
+    obtain ⟨ins,body,_⟩:=E₀.charged_buffered_closed_ball_letter R phase wave cover src geometry room layout
+      w bumps wide δ A hA compare carried origins b o idx collar mesh a hit liveCell observation z hz
+    obtain ⟨source,full,_⟩:=layout.2 a
+    have sourceAt:ob.symm z∈own.source:=by
+      simpa only [FixedGaussianMaterial.chart,source,i,own] using ins
+    have mapped:back z∈Metric.closedBall (R i.val).center (E₀.width i.val):=by
+      simpa only [FixedGaussianMaterial.chart,source,full,i,own,back,Function.comp_apply] using body
+    exact ⟨⟨visible,sourceAt⟩,((E₀.buffer i.val).2 mapped).1⟩
+  have within:MapsTo back O (R i.val).active:=fun _ hz=>hz.2
+  refine ⟨O,smooth.continuousOn.isOpen_inter_preimage hv Metric.isOpen_ball,(fun z hz=>reach z hz),
+    inter_subset_left,within,(fun z hz=>(R i.val).subset (within hz)),(fun z hz=>
+    (R i.val).packet.inDomain ((R i.val).subset (within hz))),?_⟩
+  intro z hz
+  have h:=reach z hz
+  have sourceAt:ob.symm z∈own.source:=h.1.2
+  have wh:own.symm (back z)∈site.window (owner i.val):=
+    (interior_subset ((R i.val).source (subset_closure (within h)))).2
+  simpa only [back,Function.comp_apply,own.left_inv sourceAt] using wh
+
+#print axioms ReachedGaussianPartition.charged_buffered_grid_material_domain
+
 theorem ReachedGaussianPartition.charged_buffered_closed_ball_lattice_distance [DecidableEq L]
     {U:MixedPhysicalWeight (ℕ⊕ℕ) n M} (phase:(ℕ⊕ℕ)→M→ℝ) (wave:(ℕ⊕ℕ)→ℝ)
     (cover:MixedPrimaryCover (site.withMaterialPhases phase wave) U)
@@ -28269,6 +28324,168 @@ private theorem material_chart_jacobian_right_inverse
   rw [gf] at chain
   exact chain.symm.trans (pair.fderiv_eq.trans (by simp only [fderiv_id]))
 
+/-- At an overlap the two-slot stress map takes the inverse Jacobian back to
+the identity on all stresses. This includes stresses outside the row kernel. -/
+private theorem measured_stress_chart_right_inverse
+    {V₀ : Type} [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    (obs own : V₀ ≃ₗ[ℝ] SymmetricSquare Model) (A B : Model →L[ℝ] Model)
+    (cancel : A.comp B = ContinuousLinearMap.id ℝ Model) :
+    RightInverse (meanObserverStressMap own obs B) (meanObserverStressMap obs own A) := by
+  let up := meanObserverStressMap own obs B
+  let down := meanObserverStressMap obs own A
+  have scalar (l : StrongDual ℝ V₀) : (l.comp down).comp up = l := by
+    apply mean_stress_read_ext own
+    intro u v
+    simp only [ContinuousLinearMap.comp_apply,up,down,mean_observer_stress_product]
+    have cu : A (B u) = u := DFunLike.congr_fun cancel u
+    have cv : A (B v) = v := DFunLike.congr_fun cancel v
+    rw [cu,cv]
+  intro q
+  apply ext_inner_left ℝ
+  intro p
+  exact DFunLike.congr_fun (scalar (InnerProductSpace.toDual ℝ V₀ p)) q
+
+/-- The row in a second chart uses the same material frame at the same
+physical point. Its full right inverse is obtained by transporting the
+owner's right inverse back through both tensor slots. The constant is
+fixed from the two registered stress coordinates and the atlas budget. -/
+theorem measured_row_in_observer_chart
+    {V₀ : Type} [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    (tensor : V₀ ≃ₗ[ℝ] SymmetricSquare Model) (A : ℝ) :
+    ∃ P₀ : ℝ, 0 ≤ P₀ ∧ ∀ {h : ℕ} (F : M→Target),ContMDiff IM 𝓘(ℝ,Target) ∞ F →
+      ∀ (ob own : OpenPartialHomeomorph M Model), ob ∈ IsManifold.maximalAtlas IM ∞ M →
+        own ∈ IsManifold.maximalAtlas IM ∞ M → ∀ (σ : ℝ) (N : NormalMeanChart V₀ h F own σ),
+        N.stress = tensor → ∀ z ∈ ob.target,ob.symm z ∈ own.source →
+        let back := (own : M → Model) ∘ (ob.symm : Model → M)
+        let inv := (ob : M → Model) ∘ (own.symm : Model → M)
+        let Fc := F ∘ (ob.symm : Model → M)
+        let frame := N.frame ∘ back
+        let ident := fun _ : Model ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
+        let row := physicalMaterialShapeRow tensor σ Fc frame ident
+        back z ∈ N.domain →
+          row z = (N.row (back z)).comp (meanObserverStressMap tensor tensor (fderiv ℝ back z)) ∧
+          (∀ v,frame z v ∈ firstJetNormal (fderiv ℝ Fc z)) ∧
+          Surjective (row z) ∧
+          ∀ K, FullMetricRowJetPrice (N.metric (back z)) 0 K (N.row (back z)) →
+            ‖fderiv ℝ inv (back z)‖ ≤ A →
+            ‖metricRowRightInverse (InnerProductSpace.toDual ℝ V₀).toContinuousLinearEquiv (row z)‖ ≤ 1+P₀*K := by
+  obtain ⟨P₀,pos,cap⟩ := material_symmetric_transport_price tensor tensor A
+  refine ⟨P₀,pos,?_⟩
+  intro h F smooth ob own hob hown σ N nt z hz hx back inv Fc frame ident row inN
+  let pull := meanObserverStressMap tensor tensor (fderiv ℝ back z)
+  let push := meanObserverStressMap tensor tensor (fderiv ℝ inv (back z))
+  have geom := material_chart_normal_second F smooth ob own hob hown z hz hx
+  have reg : ContDiffAt ℝ ∞ Fc z :=
+    ((smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hob)).contDiffOn).contDiffAt
+      (ob.open_target.mem_nhds hz)
+  have equal : row z = (N.row (back z)).comp pull := by
+    symm
+    apply PhysicalRowReading.eq_material (B:=fun y=>(N.row (back y)).comp
+      (meanObserverStressMap tensor tensor (fderiv ℝ back y))) (smooth:=reg)
+    intro u v
+    simp only [ContinuousLinearMap.comp_apply,mean_observer_stress_product,ident,ContinuousLinearMap.comp_id]
+    rw [←nt,N.shape (back z) inN]
+    change σ⁻¹ • (N.frame (back z)).adjoint
+        (nativeSecondFormArray (F ∘ (own.symm : Model → M)) (back z) (fderiv ℝ back z u) (fderiv ℝ back z v)) =
+      σ⁻¹ • (N.frame (back z)).adjoint (nativeSecondFormArray Fc z u v)
+    rw [geom.2 u v]
+  have cancel : RightInverse push pull :=
+    measured_stress_chart_right_inverse tensor tensor _ _ (material_chart_jacobian_right_inverse ob own hob hown z hz hx)
+  have surj : Surjective (row z) := by
+    rw [equal]
+    exact (N.onto (back z) inN).comp cancel.surjective
+  refine ⟨equal,fun v => ?_,surj,?_⟩
+  · rw [geom.1]
+    exact N.normal (back z) inN v
+  intro K paid jac
+  let old := metricRowRightInverse (N.metric (back z)) (N.row (back z))
+  have right : RightInverse (push.comp old) (row z) := by
+    intro u
+    rw [equal]
+    change N.row (back z) (pull (push (old u))) = u
+    rw [show pull (push (old u)) = old u from cancel (old u)]
+    exact paid.2.1 u
+  have control : ‖push.comp old‖ ≤ P₀*K :=
+    (push.opNorm_comp_le old).trans (mul_le_mul (cap _ jac) paid.2.2.1 (norm_nonneg _) pos)
+  exact measured_riesz_section_price (row z) (push.comp old) right control
+
+#print axioms measured_row_in_observer_chart
+
+
+/-- Pull back the measured normalized second form in both tangent slots.
+Full derivatives in the observer chart therefore include derivatives of
+both Jacobians. The same material frame has the ordinary composition
+bound. -/
+theorem measured_grid_observer_jets
+    {V₀ : Type} [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    {h : ℕ} (F : M→Target) (smooth : ContMDiff IM 𝓘(ℝ,Target) ∞ F)
+    (ob own : OpenPartialHomeomorph M Model)
+    (hob : ob ∈ IsManifold.maximalAtlas IM ∞ M) (hown : own ∈ IsManifold.maximalAtlas IM ∞ M)
+    (σ : ℝ) (N : NormalMeanChart V₀ h F own σ) (O Z : Set Model) (opened : IsOpen O)
+    (body : Z ⊆ O) (inside : O ⊆ ob.target ∩ (ob.symm : Model→M) ⁻¹' own.source)
+    (v : {s : ℝ // 0<s}) (small : (v:ℝ)≤1) (J : ℕ) (A R₀ F₀ : ℝ) (one : 1≤A) :
+    let back := (own : M→Model) ∘ (ob.symm : Model→M)
+    let ident := fun _ : Model ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
+    let cols := fun l : Fin h ↦ normalizedNormalShapeRow σ (F ∘ (ob.symm : Model→M))
+      (physicalShapeColumns (N.frame ∘ back) ident l)
+    MapsTo back O N.domain → WeightedJetBound J v (back '' Z) N.row R₀ →
+    WeightedJetBound J v (back '' Z) N.frame F₀ →
+    (∀z∈Z,∀k,1≤k→k≤J+1→‖iteratedFDeriv ℝ k back z‖≤A^k) →
+      (∀ l,ContDiffOn ℝ ∞ (cols l) O ∧ WeightedJetBound J v Z (cols l)
+        (materialTensorPullbackPrice J A*(‖physicalNormalColumnRead N.stress l‖*R₀))) ∧
+      ContDiffOn ℝ ∞ (N.frame ∘ back) O ∧
+        WeightedJetBound J v Z (N.frame ∘ back) (((J.factorial:ℝ)*A^J)*F₀) := by
+  intro back ident cols maps rowPrice framePrice transition
+  let orig := fun l : Fin h ↦ normalizedNormalShapeRow σ (F ∘ (own.symm : Model→M))
+    (physicalShapeColumns N.frame ident l)
+  have sb : ContDiffOn ℝ ∞ back O := (maximalTransition_contDiffOn hown hob).mono inside
+  have dback := sb.fderiv_of_isOpen opened (m:=∞) (by simp)
+  have image : back '' Z ⊆ N.domain := by
+    rintro _ ⟨z,hz,rfl⟩
+    exact maps (body hz)
+  have owned (l : Fin h) := measured_column_jet_on N N.openDomain Subset.rfl image v J rowPrice l
+  have equal (l : Fin h) : EqOn (cols l)
+      (fun y ↦ (orig l (back y)).bilinearComp (fderiv ℝ back y) (fderiv ℝ back y)) O := by
+    intro y hy
+    have overlap := inside hy
+    have geom := material_chart_normal_second F smooth ob own hob hown y overlap.1 overlap.2
+    apply ContinuousLinearMap.ext
+    intro a
+    apply ContinuousLinearMap.ext
+    intro b
+    change normalizedNormalShapeRow σ (F ∘ (ob.symm : Model→M))
+        (physicalShapeColumns (N.frame ∘ back) ident l) y a b =
+      normalizedNormalShapeRow σ (F ∘ (own.symm : Model→M))
+        (physicalShapeColumns N.frame ident l) (back y) (fderiv ℝ back y a) (fderiv ℝ back y b)
+    simp only [normalizedNormalShapeRow_frame_apply,geom.2 a b,Function.comp_apply]
+  refine ⟨?_,N.frameSmooth.comp sb maps,?_⟩
+  · intro l
+    let pull := fun y ↦ (orig l (back y)).bilinearComp (fderiv ℝ back y) (fderiv ℝ back y)
+    have originalSmooth : ContDiffOn ℝ ∞ (orig l) N.domain := (owned l).smooth
+    have smoothPull : ContDiffOn ℝ ∞ pull O := by
+      let flip := ContinuousLinearMap.flipₗᵢ ℝ Model Model ℝ
+      let first := fun y ↦ (orig l (back y)).comp (fderiv ℝ back y)
+      have firstSmooth : ContDiffOn ℝ ∞ first O := (originalSmooth.comp sb maps).clm_comp dback
+      exact flip.contDiff.comp_contDiffOn
+        ((flip.contDiff.comp_contDiffOn firstSmooth).clm_comp dback)
+    have paid := material_tensor_pullback_price back (orig l) opened N.openDomain sb originalSmooth
+      body (fun _ hy ↦ maps (body hy)) v small J one (owned l).budget.2 transition
+    exact ⟨smoothPull.congr (equal l), weighted_jet_of_germs pull (cols l) Z v J paid
+      (fun _ hy ↦ (equal l).eventuallyEq_of_mem (opened.mem_nhds (body hy)))⟩
+  · refine ⟨mul_nonneg (mul_nonneg (by positivity) (pow_nonneg (zero_le_one.trans one) _)) framePrice.1,?_⟩
+    intro k hk z hz
+    have singleton : WeightedJetBound J v {back z} N.frame F₀ := by
+      refine ⟨framePrice.1,?_⟩
+      intro i hi y hy
+      rw [mem_singleton_iff.mp hy]
+      exact framePrice.2 i hi _ ⟨z,hz,rfl⟩
+    exact (weighted_jet_coordinate_composition_at back N.frame opened N.openDomain sb N.frameSmooth
+      z (body hz) (maps (body hz)) v small J one singleton
+      (fun i hp hi ↦ transition z hz i hp (hi.trans (Nat.le_succ J)))).2 k hk z (mem_singleton _)
+
+#print axioms measured_grid_observer_jets
+
+
 /-- The cost of moving this physical determinant to the observing chart
 is fixed from the two Jacobian bounds before the material map, the phase
 directions and the frames of the two sampled kernels. -/
@@ -32805,6 +33022,229 @@ end PhysicalHermiteCurl
 #print axioms physical_hermite_number_symmetric
 #print axioms physical_hermite_original_curl_gap
 #print axioms MaterialHaarRoom.pure_draw_curl_l2
+
+section PhysicalHermiteDecay
+
+open MeasureTheory MvPolynomial CriticalEmbedding.Correction.Phase1
+  CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+open scoped LineDeriv
+
+private def physicalPolynomialValue (p:MvPolynomial (Fin n) ℂ) (x:Model) : ℂ :=
+  eval (fun i ↦ (x i:ℂ)) p
+
+private theorem physicalPolynomial_temperate (p:MvPolynomial (Fin n) ℂ) :
+    Function.HasTemperateGrowth (physicalPolynomialValue p) := by
+  induction p using MvPolynomial.induction_on with
+  | C z => simpa [physicalPolynomialValue] using (Function.HasTemperateGrowth.const (E:=Model) z)
+  | add p q hp hq => simpa [physicalPolynomialValue,Pi.add_def] using hp.add hq
+  | mul_X p i hp =>
+    have hi:(fun x:Model ↦ (x i:ℂ)).HasTemperateGrowth :=
+      (Complex.ofRealCLM.comp (EuclideanSpace.proj i)).hasTemperateGrowth
+    simpa [physicalPolynomialValue,Pi.mul_def] using hp.mul hi
+
+private def physicalGaussianMode (p:MvPolynomial (Fin n) ℂ) : SchwartzMap Model ℂ :=
+  let vacuum:SchwartzMap Model ℝ := polynomialGaussian (fun _:Model ↦ (1:ℝ))
+    (fun x ↦ (1/4:ℝ)*‖x‖^2) (by fun_prop) (by fun_prop) (by norm_num : 0<(1/4:ℝ)) (fun _ ↦ le_rfl)
+  SchwartzMap.smulLeftCLM ℂ (physicalPolynomialValue p) (vacuum.postcompCLM Complex.ofRealCLM)
+
+private theorem physicalGaussianMode_apply (p:MvPolynomial (Fin n) ℂ) (x:Model) :
+    physicalGaussianMode p x=physicalPolynomialValue p x*(Real.exp (-‖x‖^2/4):ℂ) := by
+  unfold physicalGaussianMode
+  rw [SchwartzMap.smulLeftCLM_apply_apply (physicalPolynomial_temperate p)]
+  change _ * ((1*Real.exp (-((1/4:ℝ)*‖x‖^2)):ℝ):ℂ)=_
+  rw [one_mul,show -((1/4:ℝ)*‖x‖^2) = -‖x‖^2/4 by ring]
+
+private theorem physicalPolynomialValue_partial (p:MvPolynomial (Fin n) ℂ) (i:Fin n) (x:Model) :
+    fderiv ℝ (physicalPolynomialValue p) x (EuclideanSpace.single i 1)=physicalPolynomialValue (pderiv i p) x := by
+  induction p using MvPolynomial.induction_on with
+  | C z => simp [physicalPolynomialValue]
+  | add p q hp hq =>
+    have add : physicalPolynomialValue (p+q)=(fun z:Model ↦ physicalPolynomialValue p z+physicalPolynomialValue q z) :=
+      funext fun _ ↦ map_add _ _ _
+    rw [add,fderiv_fun_add ((physicalPolynomial_temperate p).1.differentiable (by simp)).differentiableAt ((physicalPolynomial_temperate q).1.differentiable (by simp)).differentiableAt,
+      ContinuousLinearMap.add_apply,hp,hq]
+    simp [physicalPolynomialValue]
+  | mul_X p j hp =>
+    let proj:=Complex.ofRealCLM.comp (EuclideanSpace.proj (𝕜:=ℝ) j)
+    have mul : physicalPolynomialValue (p*MvPolynomial.X j)=(fun z:Model ↦ physicalPolynomialValue p z*proj z) :=
+      funext fun _ ↦ by simp [physicalPolynomialValue,proj]
+    rw [mul,fderiv_fun_mul ((physicalPolynomial_temperate p).1.differentiable (by simp)).differentiableAt proj.differentiableAt,
+      ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.smul_apply,
+      proj.fderiv,hp]
+    by_cases same:i=j
+    · subst j; simp [physicalPolynomialValue,proj,pderiv_mul,PiLp.single_apply,add_comm]
+    · simp [physicalPolynomialValue,proj,pderiv_mul,pderiv_X_of_ne same,PiLp.single_apply,same,Ne.symm same]
+
+private def physicalGaussianHalfCoordinate (i:Fin n) (f:SchwartzMap Model ℂ) : SchwartzMap Model ℂ :=
+  SchwartzMap.smulLeftCLM ℂ (fun x:Model ↦ (x i:ℂ)/2) f
+
+private theorem physicalGaussianHalfCoordinate_apply (i:Fin n) (f:SchwartzMap Model ℂ) (x:Model) :
+    physicalGaussianHalfCoordinate i f x=((x i:ℂ)/2)*f x := by
+  have hg:(fun y:Model ↦ (y i:ℂ)/2).HasTemperateGrowth := by
+    simp only [div_eq_mul_inv]
+    exact (Complex.ofRealCLM.comp (EuclideanSpace.proj i)).hasTemperateGrowth.mul (.const _)
+  exact SchwartzMap.smulLeftCLM_apply_apply hg f x
+
+private theorem physicalGaussianMode_partial (p:MvPolynomial (Fin n) ℂ) (i:Fin n) :
+    ∂_{EuclideanSpace.single i (1:ℝ)} (physicalGaussianMode p)=
+      physicalGaussianMode (pderiv i p)-physicalGaussianHalfCoordinate i (physicalGaussianMode p) := by
+  ext x
+  let v:=EuclideanSpace.single i (1:ℝ)
+  let scalar:=fun y:Model ↦ (Real.exp (-‖y‖^2/4):ℂ)
+  have gDeriv:fderiv ℝ scalar x v=(-(x i:ℂ)/2)*scalar x := by
+    let t:=fun y:Model ↦ ((-(1/4:ℝ))*‖y‖^2)
+    have dg:=((hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_mul (-(1/4:ℝ))).exp
+    have composed:=Complex.ofRealCLM.hasFDerivAt.comp x dg
+    have represented:scalar=Complex.ofRealCLM ∘ (fun y:Model ↦ Real.exp (t y)) := by
+      funext y; change (Real.exp (-‖y‖^2/4):ℂ)=(Real.exp ((-(1/4:ℝ))*‖y‖^2):ℂ)
+      rw [show -‖y‖^2/4=(-(1/4:ℝ))*‖y‖^2 by ring]
+    rw [represented,composed.fderiv]
+    simp [t,v,ContinuousLinearMap.comp_apply,EuclideanSpace.inner_single_right]
+    <;> push_cast <;> ring
+  have repr : (physicalGaussianMode p:Model→ℂ)=fun y ↦ physicalPolynomialValue p y*scalar y :=
+    funext (physicalGaussianMode_apply p)
+  rw [SchwartzMap.lineDerivOp_apply_eq_fderiv,repr,
+    fderiv_fun_mul ((physicalPolynomial_temperate p).1.differentiable (by simp)).differentiableAt (by dsimp [scalar];fun_prop),
+    ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.smul_apply,
+    show fderiv ℝ scalar x (EuclideanSpace.single i 1)=_ from gDeriv,
+    physicalPolynomialValue_partial]
+  change _ = physicalGaussianMode (pderiv i p) x-physicalGaussianHalfCoordinate i (physicalGaussianMode p) x
+  rw [physicalGaussianHalfCoordinate_apply,physicalGaussianMode_apply,physicalGaussianMode_apply]
+  dsimp [scalar]
+  ring
+
+private def physicalIntegralPair (f g : SchwartzMap Model ℂ) : ℂ :=
+  (SchwartzMap.integralCLM ℂ volume) (SchwartzMap.pairing (ContinuousLinearMap.mul ℂ ℂ) f g)
+
+private theorem physicalIntegralPair_apply (f g : SchwartzMap Model ℂ) :
+    physicalIntegralPair f g = ∫x:Model,f x*g x := rfl
+
+private theorem physicalIntegralPair_half (i:Fin n) (f g:SchwartzMap Model ℂ) :
+    physicalIntegralPair (physicalGaussianHalfCoordinate i f) g=
+      physicalIntegralPair f (physicalGaussianHalfCoordinate i g) := by
+  apply integral_congr_ae
+  filter_upwards with x
+  change physicalGaussianHalfCoordinate i f x * g x=f x * physicalGaussianHalfCoordinate i g x
+  simp only [physicalGaussianHalfCoordinate_apply]
+  ring
+
+private def physicalCreationTest (i:Fin n) (f:SchwartzMap Model ℂ) : SchwartzMap Model ℂ :=
+  physicalGaussianHalfCoordinate i f-∂_{EuclideanSpace.single i (1:ℝ)} f
+
+private def physicalAnnihilationTest (i:Fin n) (f:SchwartzMap Model ℂ) : SchwartzMap Model ℂ :=
+  physicalGaussianHalfCoordinate i f+∂_{EuclideanSpace.single i (1:ℝ)} f
+
+private theorem physicalIntegralPair_ladders (i:Fin n) (p:MvPolynomial (Fin n) ℂ)
+    (f:SchwartzMap Model ℂ) :
+    physicalIntegralPair (physicalGaussianMode (polynomialCreation i p)) f=
+      physicalIntegralPair (physicalGaussianMode p) (physicalAnnihilationTest i f) ∧
+    physicalIntegralPair (physicalGaussianMode (pderiv i p)) f=
+      physicalIntegralPair (physicalGaussianMode p) (physicalCreationTest i f) := by
+  let g:=physicalGaussianMode p
+  let v:=EuclideanSpace.single i (1:ℝ)
+  have diff : ∂_{v} g=physicalGaussianMode (pderiv i p)-physicalGaussianHalfCoordinate i g :=
+    physicalGaussianMode_partial p i
+  have annih : physicalGaussianMode (pderiv i p)=physicalGaussianHalfCoordinate i g+∂_{v} g := by
+    rw [diff]; abel
+  have create : physicalGaussianMode (polynomialCreation i p)=physicalGaussianHalfCoordinate i g-∂_{v} g := by
+    rw [diff]
+    ext x
+    change physicalGaussianMode (polynomialCreation i p) x =
+      physicalGaussianHalfCoordinate i g x-(physicalGaussianMode (pderiv i p) x-physicalGaussianHalfCoordinate i g x)
+    simp only [physicalGaussianHalfCoordinate_apply,g,physicalGaussianMode_apply,physicalPolynomialValue,
+      polynomialCreation,map_sub,map_mul,eval_X]
+    ring
+  have derivative : physicalIntegralPair g (∂_{v} f) = -physicalIntegralPair (∂_{v} g) f :=
+    SchwartzMap.integral_mul_lineDerivOp_right_eq_neg_left (μ:=volume) g f v
+  have half:=physicalIntegralPair_half i g f
+  constructor
+  · rw [create]
+    change physicalIntegralPair _ _=physicalIntegralPair g (physicalGaussianHalfCoordinate i f+∂_{v} f)
+    simpa only [physicalIntegralPair,map_sub,map_add,ContinuousLinearMap.sub_apply,ContinuousLinearMap.add_apply]
+      using (show physicalIntegralPair (physicalGaussianHalfCoordinate i g) f-physicalIntegralPair (∂_{v} g) f=
+        physicalIntegralPair g (physicalGaussianHalfCoordinate i f)+physicalIntegralPair g (∂_{v} f) by rw [half,derivative]; ring)
+  · rw [annih]
+    change physicalIntegralPair _ _=physicalIntegralPair g (physicalGaussianHalfCoordinate i f-∂_{v} f)
+    simpa only [physicalIntegralPair,map_add,map_sub,ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply]
+      using (show physicalIntegralPair (physicalGaussianHalfCoordinate i g) f+physicalIntegralPair (∂_{v} g) f=
+        physicalIntegralPair g (physicalGaussianHalfCoordinate i f)-physicalIntegralPair g (∂_{v} f) by rw [half,derivative]; ring)
+
+private def physicalShiftedOscillator (f:SchwartzMap Model ℂ) : SchwartzMap Model ℂ :=
+  f+∑i:Fin n,physicalCreationTest i (physicalAnnihilationTest i f)
+
+private theorem physicalIntegralPair_number (α:Fin n→ℕ) (f:SchwartzMap Model ℂ) :
+    let g:=physicalGaussianMode (tensorHermiteMode α)
+    physicalIntegralPair g (physicalShiftedOscillator f) =
+      ((1+∑i,α i:ℕ):ℂ)*physicalIntegralPair g f := by
+  classical
+  intro g
+  have one (i:Fin n) : physicalIntegralPair g (physicalCreationTest i (physicalAnnihilationTest i f))=
+      (α i:ℂ)*physicalIntegralPair g f := by
+    rw [←(physicalIntegralPair_ladders i (tensorHermiteMode α) (physicalAnnihilationTest i f)).2,
+      ←(physicalIntegralPair_ladders i (pderiv i (tensorHermiteMode α)) f).1,
+      polynomialNumber_tensorHermiteMode,←MvPolynomial.smul_eq_C_mul]
+    have smul:physicalGaussianMode ((α i:ℂ) • tensorHermiteMode α)=(α i:ℂ) • g := by
+      ext x
+      simp [g,physicalGaussianMode_apply,physicalPolynomialValue,MvPolynomial.smul_eq_C_mul,mul_assoc]
+    rw [smul]
+    simp [physicalIntegralPair]
+  change physicalIntegralPair g (f+∑i:Fin n,_) = _
+  have expand:physicalIntegralPair g (physicalShiftedOscillator f)=
+      physicalIntegralPair g f+∑i,physicalIntegralPair g (physicalCreationTest i (physicalAnnihilationTest i f)) := by
+    simp only [physicalShiftedOscillator,physicalIntegralPair,map_add,map_sum]
+  rw [expand]
+  simp only [one,←Finset.sum_mul]
+  push_cast
+  ring
+
+/-- Applying the shifted harmonic oscillator to the forcing gives the exact polynomial
+weight on each original Cartesian coefficient. The weighted square sum is the physical
+Lebesgue squared norm of the resulting Schwartz field. -/
+theorem physical_schwartz_hermite_weighted_squares :
+    let Z:=Real.sqrt ((Real.sqrt (2*Real.pi))^n)
+    ∃ B:HilbertBasis (Fin n→ℕ) ℂ (Lp ℂ 2 (volume:Measure Model)),
+      (∀α,(B α:Model→ℂ)=ᵐ[volume] fun x↦((Z⁻¹:ℝ):ℂ)*
+        MvPolynomial.eval (fun i↦(x i:ℂ)) (tensorHermiteMode α)*(Real.exp (-‖x‖^2/4):ℂ)) ∧
+      ∀f:SchwartzMap Model ℂ,∀J:ℕ,∃g:SchwartzMap Model ℂ,
+        (∀α,B.repr (g.toLp 2 volume) α=(((1+∑i,α i:ℕ):ℂ)^J)*B.repr (f.toLp 2 volume) α) ∧
+        HasSum (fun α:Fin n→ℕ↦((((1+∑i,α i:ℕ):ℝ)^J)*‖B.repr (f.toLp 2 volume) α‖)^2)
+          (‖g.toLp 2 volume‖^2) := by
+  classical
+  intro Z
+  obtain ⟨B,original,_⟩:=physical_hermite_l2_basis (n:=n)
+  refine ⟨B,original,?_⟩
+  have read (α:Fin n→ℕ) (f:SchwartzMap Model ℂ) :
+      B.repr (f.toLp 2 volume) α=((Z⁻¹:ℝ):ℂ)*physicalIntegralPair (physicalGaussianMode (tensorHermiteMode α)) f := by
+    rw [B.repr_apply_apply,MeasureTheory.L2.inner_def,physicalIntegralPair_apply,←integral_const_mul]
+    apply integral_congr_ae
+    filter_upwards [original α,f.coeFn_toLp 2 volume] with x hx hf
+    rw [hx,hf]
+    simp only [physicalGaussianMode_apply,physicalPolynomialValue,RCLike.inner_apply,map_mul,
+      Complex.conj_ofReal,physical_hermite_eval_conj]
+    ring
+  have step (α:Fin n→ℕ) (f:SchwartzMap Model ℂ) :
+      B.repr ((physicalShiftedOscillator f).toLp 2 volume) α=
+        ((1+∑i,α i:ℕ):ℂ)*B.repr (f.toLp 2 volume) α := by
+    rw [read,read,physicalIntegralPair_number]
+    ring
+  intro f J
+  let g:SchwartzMap Model ℂ:=(physicalShiftedOscillator^[J]) f
+  have coeff (α:Fin n→ℕ) : B.repr (g.toLp 2 volume) α=
+      (((1+∑i,α i:ℕ):ℂ)^J)*B.repr (f.toLp 2 volume) α := by
+    dsimp only [g]
+    induction J with
+    | zero => simp
+    | succ j ih => rw [Function.iterate_succ_apply',step,ih,pow_succ];ring
+  refine ⟨g,coeff,?_⟩
+  have square: HasSum (fun α:Fin n→ℕ↦‖B.repr (g.toLp 2 volume) α‖^2) (‖g.toLp 2 volume‖^2) := by
+    simpa using lp.hasSum_norm (p:=2) (by norm_num) (B.repr (g.toLp 2 volume))
+  convert square using 1
+  funext α
+  rw [coeff,norm_mul,norm_pow]
+  simp
+end PhysicalHermiteDecay
+
+#print axioms physical_schwartz_hermite_weighted_squares
 
 /-- All the determinants used by the two-sheet sublevel bound are
 charged to the original finite book. The kernel basis is chosen once per
