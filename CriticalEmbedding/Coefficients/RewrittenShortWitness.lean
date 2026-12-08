@@ -157,7 +157,6 @@ private theorem short_regular_of_submersion {A : Type*}
   rw [derivative]
   exact (onto s hs i).comp (sub z.1 z.2 hz.2)
 
-set_option diagnostics true in
 set_option maxHeartbeats 800000 in
 /-- The deficient list depends on the effective first matrix at one
 material point. The affine parameterization is not expanded in the
@@ -195,7 +194,6 @@ private theorem rewritten_relation_short
     ∀ u : Fin q → ℝ,u≠0 → (∑ i,u i • intrinsicScalarSquare (I := I) (F (name i)) x)=0 →
       ShortWitness (siteColorBound (oldDegree n)) (P₁.submatrix id e) := by
   intro G layout F o en names act atoms eff P₁ prog tests hlong hnative left right u hne hsum
-  run_tac Lean.logInfo "rewritten_relation_short: material firsts"
   let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
   let supply (s : Edge (oldIncidence pos)) := raw (.inr (.inl s))
   let bank (a : Fin 2) (j : PaidName (Quints n) (Triples n)) := raw (.inr (.inr (a,j)))
@@ -205,21 +203,17 @@ private theorem rewritten_relation_short
   let D := combination B u
   have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hsraw (.inl j))
   have sym : D.IsSymm := squareCombination_isSymm _ u
-  run_tac Lean.logInfo "rewritten_relation_short: symmetric combination"
   have col (i) (hi : i∈columnSet D) : (P₁.submatrix id f).col i=P.col i := by
     have live := funded_columns_live layout en (keptScale c o) (name.trans (fullEquiv o)) u hi
     exact congrArg (fun φ => fun j => intrinsicScalarFirst (I := I) φ x (β j))
       (live_material_potentials pos w layout c ρ θ o en raw i live)
-  run_tac Lean.logInfo "rewritten_relation_short: live columns"
   have physical := scalar_square_relation layout c G ρ sf supply θ bank prog hG
     (fun i => hsraw _) hθ (fun _ _ => hsraw _) hpos name x β u
-  run_tac Lean.logInfo "rewritten_relation_short: original square relation"
   have actual : combination (actualRows P B) u=0 :=
     (actual_zero_enumeration rfl rfl u).mp (physical.mp hsum)
   have h0 : evaluate P D=0 := (evaluate_combination P B u).trans actual
   have hv : evaluate (P₁.submatrix id f) D=0 :=
     (evaluate_on_columns (P₁.submatrix id f) P D sym col).trans h0
-  run_tac Lean.logInfo "rewritten_relation_short: physical relation"
   have hshort : unrelatedCount (ordinarySlots name) u≤3*n := by
     by_contra! h
     exact hlong u h hsum
@@ -244,13 +238,12 @@ private theorem rewritten_relation_short
     ((supported_kernel_enumeration rfl (Set.union_self (columnSet D))).symm.trans_le hkernel)
   intro a ha
   have hh := banks a ha
-  change LinearIndependent ℝ (fun j : columnSet D ∩ {i | tag i=some a} =>
+  change LinearIndependent ℝ (fun j : {i // i∈columnSet D ∧ tag i=some a} =>
     (frame (fun i => w (.inr (.inr i))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) read).col (f j.val)) at hh
   rw [hnative] at hh
   exact hh
 
 
-set_option diagnostics true in
 set_option maxHeartbeats 800000 in
 /-- Every nonzero dependence of the actual rewritten held squares
 produces a dependent list in the very same smooth chart reader.
@@ -315,7 +308,6 @@ theorem short_on_rewritten_loss (pos : 0 < n) (hn : 9 ≤ n)
   rw [same]
   exact short
 
-set_option diagnostics true in
 set_option maxHeartbeats 800000 in
 /-- The original numerical minors control the partial derivatives of
 every short vertex sublist, on each old and bank activation branch.
