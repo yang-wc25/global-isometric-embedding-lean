@@ -7744,3 +7744,84 @@ theorem exists_fixed_chart_stabilized_residual_frame {n : ℕ} {M : Type*}
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open CriticalEmbedding.NewBatch10
+
+/-- One sign calibrates all residual derivative frames on a preconnected set
+in the given column coordinates. -/
+theorem exists_constant_stabilized_residual_index_calibration (n : ℕ) {P : Type*}
+    [TopologicalSpace P] :
+    let X := PreEu n
+    let E := PreEu (2*n)
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let Z := PreEu (2*(n+1))
+    let hor := fun v : E ↦ WithLp.toLp 2 (v,(0:ℝ))
+    ∀ (K : Set P), IsPreconnected K →
+      ∀ (di : P → X →L[ℝ] E) (J : P → X →L[ℝ] G) (N : P → G) (Q : P → G →L[ℝ] X),
+        ContinuousOn di K → ContinuousOn J K → ContinuousOn N K →
+        (∀ x ∈ K, (N x).fst ∈ (di x).toLinearMap.rangeᗮ) →
+        let W := fun x ↦ ((di x).toLinearMap.rangeᗮ).comap
+          (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+        (∀ x ∈ K, ∃ e : X ≃ₗᵢ[ℝ] W x,
+          (∀ h, J x h = (e h : G)) ∧ (∀ w : W x, Q x (w : G) = e.symm w)) →
+        ∀ (b : Module.Basis (Fin (n+1)) ℝ (X × ℝ)) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+          (A C : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] Z),
+          (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) →
+          (∀ H h t, C H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) →
+          ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ x ∈ K,
+            ∀ (DS : X →L[ℝ] G), DS.toLinearMap.range ≤ W x → ∀ F : Y ≃ₗ[ℝ] G,
+              (∀ (v h : X) (t : ℝ), F (v,WithLp.toLp 2 (h,t)) =
+                hor (di x v) + DS h + t • N x) →
+              relativeZeroIndex b (A F) (C F) =
+                ε * (SignType.sign ((Q x).comp DS).toLinearMap.det : ℤ) := by
+  classical
+  intro X E Y G Z hor K hK di J N Q hdi hJ hN horiz W hIso b c A C hA hC
+  by_cases hne : K.Nonempty
+  · obtain ⟨x₀,hx₀⟩ := hne
+    have hJR (x : P) (hx : x ∈ K) : (J x).toLinearMap.range = W x := by
+      obtain ⟨e,heJ,_⟩ := hIso x hx
+      ext w
+      constructor
+      · rintro ⟨v,rfl⟩
+        change J x v ∈ W x
+        rw [heJ v]
+        exact (e v).property
+      · intro hw
+        let u : W x := ⟨w,hw⟩
+        refine ⟨e.symm u,?_⟩
+        exact (heJ (e.symm u)).trans (congrArg Subtype.val (e.apply_symm_apply u))
+    obtain ⟨Φ,hΦ,hcols,hbij⟩ := exists_continuous_stabilized_residual_frame
+      n K di J N hdi hJ hN horiz hJR
+    let F₀ : Y ≃ₗ[ℝ] G := LinearEquiv.ofBijective (Φ x₀).toLinearMap (hbij x₀ hx₀)
+    have hF₀ : F₀.toLinearMap = (Φ x₀).toLinearMap := rfl
+    have hid : F₀.symm.toLinearMap.comp F₀.toLinearMap = LinearMap.id := by
+      apply LinearMap.ext
+      intro w
+      exact F₀.symm_apply_apply w
+    have hsign := (stabilized_relative_zero_index_comparison_of_columns n b c A C hA hC F₀ F₀).2
+    rw [hid,LinearMap.det_id,sign_one,SignType.coe_one] at hsign
+    refine ⟨relativeZeroIndex b (A F₀) (C F₀),
+      sq_eq_one_iff.mp (by simpa only [pow_two] using hsign),?_⟩
+    have hcal := stabilized_relative_zero_index_eq_of_preconnected_frame n b c A C hA hC
+      K hK Φ hΦ hbij x₀ hx₀ F₀ hF₀
+    intro x hx DS hDS F hF
+    obtain ⟨e,heJ,heQ⟩ := hIso x hx
+    obtain ⟨Eₓ,hEₓ,hpoint⟩ := stabilized_relative_zero_index_of_residual_coordinates
+      n b c A C hA hC (di x) (N x) (horiz x hx) (J x) (Q x) e heJ heQ
+    have heq : Eₓ.toLinearMap = (Φ x).toLinearMap := by
+      apply LinearMap.ext
+      intro w
+      change Eₓ (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd)) =
+        Φ x (w.1,WithLp.toLp 2 (w.2.fst,w.2.snd))
+      rw [hEₓ,hcols]
+    rw [(hpoint DS hDS F hF).2,hcal x hx Eₓ heq]
+  · refine ⟨1,Or.inl rfl,?_⟩
+    intro x hx
+    exact (hne ⟨x,hx⟩).elim
+
+end CriticalEmbedding.Stress
+end
