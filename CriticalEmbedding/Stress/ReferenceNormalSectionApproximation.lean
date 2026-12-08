@@ -7699,3 +7699,48 @@ theorem exists_continuous_stabilized_residual_frame (n : ℕ) {P : Type*}
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+
+/-- In a fixed chart the coordinate differential, residual normal columns and
+moving axis form a continuous family of complete frames on the specified subset. -/
+theorem exists_fixed_chart_stabilized_residual_frame {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (m₀ : M) (U : Set (PreEu n)) (hUt : U ⊆ (extChartAt 𝓘(ℝ,PreEu n) m₀).target)
+    (J : PreEu n → PreEu n →L[ℝ] PreStab (2*n)) (N : PreEu n → PreStab (2*n))
+    (hJ : ContinuousOn J U) (hN : ContinuousOn N U) :
+    let I := 𝓘(ℝ,PreEu n)
+    let κ := extChartAt I m₀
+    let ν := fun z ↦ normalSpace (I := I) i (κ.symm z)
+    let di := fderiv ℝ (i ∘ κ.symm)
+    (∀ z ∈ U, (N z).fst ∈ ν z) →
+    (∀ z ∈ U, (J z).toLinearMap.range =
+      (ν z).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N z)ᗮ) →
+    ∃ Φ : PreEu n → (PreEu n × PreStab n) →L[ℝ] PreStab (2*n),
+      ContinuousOn Φ U ∧
+      (∀ (z v h : PreEu n) (t : ℝ), Φ z (v,WithLp.toLp 2 (h,t)) =
+        WithLp.toLp 2 (di z v,(0:ℝ)) + J z h + t • N z) ∧
+      ∀ z ∈ U, Function.Bijective (Φ z) := by
+  intro I κ ν di horiz hrange
+  have hc : ContDiffOn ℝ ∞ (i ∘ κ.symm) κ.target :=
+    (hi.comp_contMDiffOn (contMDiffOn_extChartAt_symm m₀)).contDiffOn
+  have hdi : ContinuousOn di U :=
+    (hc.continuousOn_fderiv_of_isOpen (isOpen_extChartAt_target (I := I) m₀) (by simp)).mono hUt
+  have htrue (z : PreEu n) (hz : z ∈ U) : ν z = (di z).toLinearMap.rangeᗮ :=
+    normalSpace_eq_fixed_chart_range_orthogonal i m₀ z (hUt hz)
+      (hi.mdifferentiable (by simp) (κ.symm z))
+  apply exists_continuous_stabilized_residual_frame n U di J N hdi hJ hN
+  · intro z hz
+    rw [← htrue z hz]
+    exact horiz z hz
+  · intro z hz
+    rw [← htrue z hz]
+    exact hrange z hz
+
+end CriticalEmbedding.Stress
+end
