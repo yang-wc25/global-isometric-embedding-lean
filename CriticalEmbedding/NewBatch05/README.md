@@ -11,9 +11,22 @@ This section supersedes the status and scope claims in the historical packets be
 | `78f7281331b15693cb6aee441d0506b1eece3c41`, [request 7527016168](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527016168) | [FAIL 7527067446](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527067446); full [build.log](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/3f837317a965dca9c8343914e68f926b4a791746/runs/20261208-183401-c7527016168/build.log) read; lake 46.31 s, exit 1; total 83.99 s | `NativeMaterialHom` only Ran; `NativeMaterialPolynomial` not Built; both requested axiom queries did not run. |
 | `2dd6989163e1a5398fb4acf986390962c1197a46`, shared [request 7527230383](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527230383) | [FAIL 7527426233](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527426233); full [build.log](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/ca35ad54b2f220287085df676053e97208759aea/runs/20261208-184423-c7527230383/build.log) read; lake 27.36 s, exit 1; total 192.50 s | Normal/Ambient only Replayed in this receipt; no independent query acceptance. The rank helper timed out and `PhysicalIntegerUnitPrices` failed. |
 | `dc94ee98a6cac677a65dea3c91e9b8c9cf10b7a1`, shared [request 7527790841](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527790841) | [FAIL 7528103302](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528103302); full [build.log](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/3a754234fc2786cb52ba47daa65bf7c2f40a1b12/runs/20261208-190020-c7527790841/build.log) read; lake 600.41 s, exit 1 | `CoupledMasterRank` actually Built in 39 s; `PhysicalIntegerUnitPrices` actually Built in 58 s. This establishes source compilation within a failed shared gate, not independent axiom-query acceptance. |
-| `ee89e704762b0f7ff1c794e2f79bd7e427da4ec8`, [request 7528075378](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528075378) | Request body read back exactly; ancestor `CoupledMasterRank` changed to Git blob `915d7f72bf5baccc76676c672f0ca316b14e98bb` | Pending receipt at this checkpoint: same two B05 targets and their two original public theorem names. |
+| `ee89e704762b0f7ff1c794e2f79bd7e427da4ec8`, [request 7528075378](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528075378) | [FAIL 7528550906](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528550906); full [build.log](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/e79efe30468d838d0b08b9caefc54c85261f9be9/runs/20261208-191011-c7528075378/build.log) read; lake 814.47 s, exit 1; total 948.77 s | Only failing module: old `NativeGammaKernel` with nine timeout diagnostics. 47 B05 ancestors actually Built, but `NativeMaterialHom` only Ran, `NativeMaterialPolynomial` not Built, and both independent queries did not run. |
+| `5bc48e935af23944c992ddcac2e5e604b31c5fab`, shared [request 7528351046](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528351046) | [FAIL 7528504227](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528504227); full [build.log](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/a6569a3670caf7a3fb57eb51328c230e2a20596a/runs/20261208-191949-c7528351046/build.log) read; lake 227.54 s, exit 1; total 282.64 s | `NativeGammaKernel` actually Built in 45 s. The next known B05 chart ancestor fails in `NativeHeldKernelCharts`; the rewritten-seed and original-pencil failures belong to other shared branches. This gate is not accepted. |
 
 The B05 source blobs remain `14e94c4de595fb56d7e3ad4e931cfe2a8505637c` (`NativeMaterialHom.lean`) and `dea9aa45f4489d20c38e9eaa105dce803802cdae` (`NativeMaterialPolynomial.lean`), literally unchanged from the previous request. The new request is justified by an actual repaired ancestor, not by rerunning an unchanged failed tree. The [current rank helper](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/ee89e704762b0f7ff1c794e2f79bd7e427da4ec8/CriticalEmbedding/Coefficients/CoupledMasterRank.lean) now uses Mathlib's `LinearMap.linearIndependent_iff_of_injOn` and a separate matrix-rank lemma. The older `preserves`/two finite-sum expansion candidate and all old line-specific repairs are retired.
+
+### Current native repairs adopted upstream; validation pending
+
+The [mainline commit `74e04c79d0c8123c797bd473cc65e78ede820e4f`](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/74e04c79d0c8123c797bd473cc65e78ede820e4f) modifies the current chart, rewritten-seed and original-pencil sources. The root fetched their full new content. The earlier line-specific candidates are retired; a changed source is not yet a native PASS.
+
+| Existing canonical module | New Git blob | Source change actually observed |
+|---|---|---|
+| `NativeHeldKernelCharts.lean` | `8cdb82cf91b37618f2c935c1c7605c4dd4b32325` | Explicit original model `I` at the chart readers; complete scalar/coordinate-family arguments to `contDiff_apply`; original basis and chart center retained. |
+| `NativeRewrittenSeed.lean` | `a6a67cbe78db34a398912e91e0b42a207e839b7b` | Both proof-local finite-index helpers use `Type`; public `E`, `H`, `M` remain generic. |
+| `OriginalHeldPencil.lean` | `c3b9a10010d43750db6bd65781392346c3546e57` | Explicit bilinear subtype readings and specified kernel maps, plus the actual diagonal identity. This owner implementation differs from the retired B05 proof variant. |
+
+The two B05 targets reach `NativeHeldKernelCharts` through `NativeFrozenNormalEpi → NativeHeldKernelTransport → NativeHeldHomotopy → NativeHeldLineCancellation → NativeStableHeld`. Their additional imports do not make the rewritten-seed or original-pencil branches prerequisites. A new fixed-ref B05 [request 7529051763](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7529051763) names the same two targets and the same two public axiom queries at `74e04c79`; its four-line body was read back exactly. Its receipt is **pending at this checkpoint**. The B05 source files remain byte-for-byte unchanged. Further unseen downstream errors may still appear.
 
 ### Current mathematical dependency boundary
 
@@ -724,7 +737,41 @@ private theorem old_source_order_beta_cap (m L Q : ℕ) {β : ℝ} (hb : 0 ≤ �
   nlinarith only [mul_le_mul_of_nonneg_right bound hb,fee]
 ```
 
-The original angle order and chosen mesh can reuse their `9/8` margin once `1/8+3*a+a/32 < 9/8` is proved from the original stage bound. The unresolved Taylor edge is different: the old physical estimate uses `d/w_geom` with an additional `a/640` exponent. Two repairs being checked are proving a true larger-slow-width estimate for the same normalized start `−E₄₀/A₀`, or buying an independent later Taylor order with all of its original-state jet prices. The row/ground/old `site.demand` estimates already have the larger width, but the present estimate for this normalized start only has `d₁`; replacing its start by `site.demand` would change the statement. The generic scale enlargement costs `(max 1 (w_geom/d₁))^J`, containing `h^(−a*J/640)`, and cannot be renamed an early constant. If the latter order re-enters the sampling-loss inventory, re-electing `β` may create a cycle; no such cycle is being treated as a proof. This is a formal-consumer gap, not a verified counterexample to the paper.
+The original angle order and chosen mesh can reuse their `9/8` margin once `1/8+3*a+a/32 < 9/8` is proved from the original stage bound. The fine Taylor order must be chosen after the actual sampling exponent. The [paper source](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex), blob `c823daa54a9eac94ac2c2fc5926082c84ab415ab`, defines the old neutral term using a finite phase average of one actual sample, retains envelope derivatives at scale `d₁`, and chooses the late finite orders after the sampling losses. The root read these passages directly. The actual normalized target remains `−E₄₀/A₀` at scale `d₁`; the larger-width row/ground/old-demand estimates cannot replace its start. The generic scale enlargement would cost `(max 1 (w_geom/d₁))^J`, containing `h^(−a*J/640)`, and is not an early constant.
+
+A concrete repair route keeps the original `m`, word depth `L`, loss inventory, elected `P`, scalar and angle sample. Use the already purchased angle degree, or `exists_paper_sampling_orders`, to choose `Q` with the required strict fine margin; taking a maximum with the old `p` is harmless. For `J₄ = N + Q + 5`, the same actual `Z` and `Y` returns require source observation at least `G = J₄ + 2*(L+1)`, because each existing depth-`L` solve consumes the next `L+1` input derivatives. If the current high-row interpolation supplier is used, purchase at least `G+514`. Merely taking `J₄+514` misses the two returns. This high observation order is auxiliary and must not be substituted for the actual word depth or fed back into the sampling-loss election.
+
+The existing `PhysicalCorrectionOrderBudget.exists_correctionOrder_block` already accepts any finite source observation order while keeping the block grade, exponent, comparison price and velocity price fixed. In the original `NativePolarAxisInstallation` section, the following complete candidate elects one family at the high orders and obtains every lower observation from that same family:
+
+```lean
+private theorem elect_source_blocks_at_orders (sourceAt : ℕ → ℕ)
+    (covers : ∀ r, physicalQuarticFeedbackOrder r (nativeGridFeedbackDepth n r) ≤ sourceAt r)
+    (comparison velocity : ℕ → ℝ≥0) :
+    ∃ B : PhysicalTransferBlocks atlas, ObservedQuarticBlockPrices B comparison velocity ∧
+      (∀ r, CorrectionSourceObservation atlas (B.block r) (sourceAt r)) ∧
+      ∀ r t, t ≤ sourceAt r → CorrectionSourceObservation atlas (B.block r) t := by
+  classical
+  choose family grad eps comp vel bought using fun r : ℕ =>
+    exists_correctionOrder_block atlas r (sourceAt r) (comparison r) (velocity r)
+  have lower (r t : ℕ) (ht : t ≤ sourceAt r) :
+      CorrectionSourceObservation atlas (family r) t :=
+    fun c e hs i y hy => (bought r c e hs i y hy).lower_grade ht
+  have next (r : ℕ) : (family (r+1)).grade ≤ sourceAt r := by
+    rw [grad (r+1)]
+    apply le_trans _ (covers r)
+    dsimp only [physicalQuarticFeedbackOrder,quarticFeedbackOrder]
+    omega
+  let B := physicalTransferBlocksOfExitFamily atlas family grad
+    (fun c e hs r i y hy => lower r (family (r+1)).grade (next r) c e hs i y hy)
+  have prices : QuarticBlockPrices B comparison velocity :=
+    fun r => ⟨grad r,eps r,comp r,vel r⟩
+  refine ⟨B,⟨prices,?_⟩,bought,lower⟩
+  exact fun c e hs r i y hy => lower r (family (r+1)).grade (next r) c e hs i y hy
+```
+
+The strengthened installation must invoke this before choosing its single `chosen` family and first analytic reference. `OriginalFeedbackRefinementAtSource` must then quantify the requested observation order between the current block grade and `sourceAt r`, and recompute the corresponding native comparison demand at that exact order. An existing `PhysicalCorrectionOrderAt` at a higher grade is not itself a valid lower-grade record, because its exit-price expression also depends on the grade. The original low-order API can project from the same strengthened result. The old generic entrance that chooses a family before `∀ parAt` cannot justify an unbounded later `Q`; a concrete calibrated entrance must fix the actual `P` and degree schedule first.
+
+The companion template-floor and same-start supplier still has to be threaded through that same choice. The actual high-order `E₄₀` identity, its `d₁`-weighted bounds, and the positive first scalar are remaining proof obligations. These candidates repair an interface and order-of-choice problem; they do not establish a counterexample to the paper or close the final theorem.
 
 ### Weighted full-law price without an amplitude-dependent constant
 
