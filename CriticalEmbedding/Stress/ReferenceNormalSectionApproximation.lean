@@ -5597,27 +5597,22 @@ namespace CriticalEmbedding.Stress
 open Manifold GlobalEmbedding.Paper Filter
 open scoped ContDiff Topology BigOperators
 
-theorem fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range {n : ℕ} {M F : Type*}
+private theorem maximal_chart_symm_fderiv_range {n : ℕ} {M F : Type*}
     [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (g : M → F)
-    (hg : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,F) ∞ g) (c : M) (z : PreEu n)
-    (hz : z ∈ (extChartAt 𝓘(ℝ,PreEu n) c).target) :
-    (fderiv ℝ (g ∘ (extChartAt 𝓘(ℝ,PreEu n) c).symm) z).toLinearMap.range =
-      (mvfderiv 𝓘(ℝ,PreEu n) g ((extChartAt 𝓘(ℝ,PreEu n) c).symm z)).toLinearMap.range := by
+    (hg : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,F) ∞ g)
+    (κ : OpenPartialHomeomorph M (PreEu n)) (hκ : κ ∈ IsManifold.maximalAtlas 𝓘(ℝ,PreEu n) ∞ M)
+    (z : PreEu n) (hz : z ∈ κ.target) :
+    (fderiv ℝ (g ∘ κ.symm) z).toLinearMap.range =
+      (mvfderiv 𝓘(ℝ,PreEu n) g (κ.symm z)).toLinearMap.range := by
   let I := 𝓘(ℝ,PreEu n)
-  let κ := extChartAt I c
   let e := NormedSpace.fromTangentSpace (𝕜 := ℝ) z
-  have hκ : MDifferentiableAt I I κ.symm z :=
-    ((contMDiffOn_extChartAt_symm (I := I) (n := ∞) c).contMDiffAt
-      ((isOpen_extChartAt_target (I := I) c).mem_nhds hz)).mdifferentiableAt (by simp)
-  have hcomp := mvfderiv_comp z (hg.mdifferentiable (by simp) (κ.symm z)) hκ
+  have hd : κ.MDifferentiable I I :=
+    ⟨(contMDiffOn_of_mem_maximalAtlas hκ).mdifferentiableOn (by simp),
+      (contMDiffOn_symm_of_mem_maximalAtlas hκ).mdifferentiableOn (by simp)⟩
+  have hcomp := mvfderiv_comp z (hg.mdifferentiable (by simp) (κ.symm z)) (hd.mdifferentiableAt_symm hz)
   rw [mvfderiv_eq_fderiv] at hcomp
-  have hright := mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt (I := I) hz
-  have hnh : Set.range I ∈ 𝓝 z := by simp [I]
-  rw [mfderivWithin_of_mem_nhds hnh] at hright
-  have hsur : Function.Surjective (mfderiv I I κ.symm z) := by
-    intro v
-    exact ⟨mfderiv I I κ (κ.symm z) v, DFunLike.congr_fun hright v⟩
+  have hsur : Function.Surjective (mfderiv I I κ.symm z) := hd.symm.mfderiv_surjective hz
   ext w
   constructor
   · rintro ⟨v,hv⟩
@@ -5634,6 +5629,19 @@ theorem fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range {n : ℕ} {M F : Typ
       fderiv ℝ (g ∘ κ.symm) z (e u) =
         mvfderiv I g (κ.symm z) (mfderiv I I κ.symm z u) := DFunLike.congr_fun hcomp u
       _ = w := by rw [hu]; exact hv
+
+theorem fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range {n : ℕ} {M F : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (g : M → F)
+    (hg : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,F) ∞ g) (c : M) (z : PreEu n)
+    (hz : z ∈ (extChartAt 𝓘(ℝ,PreEu n) c).target) :
+    (fderiv ℝ (g ∘ (extChartAt 𝓘(ℝ,PreEu n) c).symm) z).toLinearMap.range =
+      (mvfderiv 𝓘(ℝ,PreEu n) g ((extChartAt 𝓘(ℝ,PreEu n) c).symm z)).toLinearMap.range := by
+  have hz' : z ∈ (chartAt (PreEu n) c).target := by
+    rw [extChartAt_target] at hz
+    exact hz.1
+  exact maximal_chart_symm_fderiv_range g hg (chartAt (PreEu n) c)
+    (IsManifold.chart_mem_maximalAtlas c) z hz'
 
 private theorem exists_transverse_bubble_pairs_at_sites {n : ℕ} {M «ι» : Type*} [Fintype «ι»]
     [TopologicalSpace M] [T2Space M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
@@ -7997,6 +8005,96 @@ namespace CriticalEmbedding.Stress
 open Manifold GlobalEmbedding.Paper CriticalEmbedding.NewBatch10
 open scoped ContDiff
 
+/-- On a preconnected subset of a smooth chart's target, one sign compares each
+section's index in its own chart with its residual coordinate derivative in the given chart. -/
+theorem exists_maximal_chart_stabilized_residual_zero_index_calibration {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (κ : OpenPartialHomeomorph M (PreEu n)) (hκ : κ ∈ IsManifold.maximalAtlas 𝓘(ℝ,PreEu n) ∞ M)
+    (K : Set (PreEu n)) (hK : IsPreconnected K) (hKt : K ⊆ κ.target)
+    (J : PreEu n → PreEu n →L[ℝ] PreStab (2*n)) (N : PreEu n → PreStab (2*n))
+    (Q : PreEu n → PreStab (2*n) →L[ℝ] PreEu n)
+    (hJ : ContinuousOn J K) (hN : ContinuousOn N K) (hQ : ∀ z ∈ K, DifferentiableAt ℝ Q z) :
+    let X := PreEu n
+    let E := PreEu (2*n)
+    let G := PreStab (2*n)
+    let Y := X × PreStab n
+    let Z := PreEu (2*(n+1))
+    let I := 𝓘(ℝ,X)
+    let ν := fun z ↦ normalSpace (I := I) i (κ.symm z)
+    let W := fun z ↦ (ν z).comap (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓ (ℝ ∙ N z)ᗮ
+    let hor := fun v : E ↦ WithLp.toLp 2 (v,(0:ℝ))
+    (∀ z ∈ K, (N z).fst ∈ ν z) →
+    (∀ z ∈ K, ∃ e : X ≃ₗᵢ[ℝ] W z,
+      (∀ h, J z h = (e h : G)) ∧ (∀ w : W z, Q z (w : G) = e.symm w)) →
+    ∀ (b : Module.Basis (Fin (n+1)) ℝ (X × ℝ)) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+      (A C : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] Z),
+      (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) →
+      (∀ H h t, C H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) →
+      ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ S : M → G, ContMDiff I 𝓘(ℝ,G) ∞ S →
+        let q := fun y : X ↦ Q y (S (κ.symm y))
+        ∀ z ∈ K,
+          let p := κ.symm z
+          let χ := extChartAt I p
+          let DS := fderiv ℝ (S ∘ κ.symm) z
+          S p = 0 → (mvfderiv I S p).toLinearMap.range = W z →
+            HasFDerivAt q ((Q z).comp DS) z ∧ ∀ Fown : Y ≃ₗ[ℝ] G,
+              (∀ (v h : X) (t : ℝ), Fown (v,WithLp.toLp 2 (h,t)) =
+                hor (fderiv ℝ (i ∘ χ.symm) (χ p) v) +
+                  fderiv ℝ (S ∘ χ.symm) (χ p) h + t • N z) →
+              relativeZeroIndex b (A Fown) (C Fown) =
+                ε * (SignType.sign (fderiv ℝ q z).toLinearMap.det : ℤ) := by
+  intro X E G Y Z I ν W hor horiz hIso b c A C hA hC
+  let di := fderiv ℝ (i ∘ κ.symm)
+  let Wd := fun z : X ↦ ((di z).toLinearMap.rangeᗮ).comap
+    (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓ (ℝ ∙ N z)ᗮ
+  have htarget : IsOpen κ.target := κ.open_target
+  have hc : ContDiffOn ℝ ∞ (i ∘ κ.symm) κ.target :=
+    (hi.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hκ)).contDiffOn
+  have hdi : ContinuousOn di K := (hc.continuousOn_fderiv_of_isOpen htarget (by simp)).mono hKt
+  have htrue (z : X) (hz : z ∈ K) : ν z = (di z).toLinearMap.rangeᗮ := by
+    change (mvfderiv I i (κ.symm z)).toLinearMap.rangeᗮ =
+      (fderiv ℝ (i ∘ κ.symm) z).toLinearMap.rangeᗮ
+    rw [maximal_chart_symm_fderiv_range i hi κ hκ z (hKt hz)]
+  have hW (z : X) (hz : z ∈ K) : W z = Wd z :=
+    congrArg (fun L : Submodule ℝ E ↦ L.comap (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓
+      (ℝ ∙ N z)ᗮ) (htrue z hz)
+  have hNd (z : X) (hz : z ∈ K) : (N z).fst ∈ (di z).toLinearMap.rangeᗮ := by
+    rw [← htrue z hz]
+    exact horiz z hz
+  have hId (z : X) (hz : z ∈ K) : ∃ e : X ≃ₗᵢ[ℝ] Wd z,
+      (∀ h, J z h = (e h : G)) ∧ (∀ w : Wd z, Q z (w : G) = e.symm w) := by
+    rw [← hW z hz]
+    exact hIso z hz
+  obtain ⟨ε,hε,hcal⟩ := exists_constant_stabilized_residual_index_calibration
+    n K hK di J N Q hdi hJ hN hNd hId b c A C hA hC
+  refine ⟨ε,hε,?_⟩
+  intro S hS q z hz p χ DS hzero hr
+  have hsκ : ContDiffOn ℝ ∞ (S ∘ κ.symm) κ.target :=
+    (hS.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hκ)).contDiffOn
+  have hdS := (hsκ.contDiffAt (htarget.mem_nhds (hKt hz))).differentiableAt (by simp)
+  have hfd : HasFDerivAt q ((Q z).comp DS) z := by
+    have he := (hQ z hz).hasFDerivAt.clm_apply hdS.hasFDerivAt
+    change HasFDerivAt q ((Q z).comp DS + (fderiv ℝ Q z).flip (S p)) z at he
+    simpa only [hzero,map_zero,add_zero] using he
+  refine ⟨hfd,?_⟩
+  intro Fown hFo
+  have hrκ : DS.toLinearMap.range = Wd z :=
+    ((maximal_chart_symm_fderiv_range S hS κ hκ z (hKt hz)).trans hr).trans (hW z hz)
+  obtain ⟨Fκ,hFκ⟩ := exists_stabilized_normal_derivative_column_frame
+    (di z) (N z) (hNd z hz) DS hrκ
+  have hfixed := hcal z hz DS hrκ.le Fκ hFκ
+  have hp : p ∈ κ.source := κ.map_target (hKt hz)
+  have hkp : κ p = z := κ.right_inv (hKt hz)
+  have hFc (v h : X) (t : ℝ) : Fκ (v,WithLp.toLp 2 (h,t)) =
+      hor (fderiv ℝ (i ∘ κ.symm) (κ p) v) + fderiv ℝ (S ∘ κ.symm) (κ p) h + t • N z := by
+    rw [hkp]
+    exact hFκ v h t
+  have hown := stabilized_relative_zero_index_eq_in_maximal_chart i S hi hS κ hκ p hp (N z)
+    b c A C hA hC Fown Fκ hFo hFc
+  rw [hfd.fderiv]
+  exact hown.trans hfixed
+
 /-- A single sign on a preconnected chart set compares the index in each zero's
 own chart with the derivative of the section coordinates in the fixed chart. -/
 theorem exists_fixed_chart_stabilized_residual_zero_index_calibration {n : ℕ} {M : Type*}
@@ -8037,55 +8135,13 @@ theorem exists_fixed_chart_stabilized_residual_zero_index_calibration {n : ℕ} 
                   fderiv ℝ (S ∘ χ.symm) (χ p) h + t • N z) →
               relativeZeroIndex b (A Fown) (C Fown) =
                 ε * (SignType.sign (fderiv ℝ q z).toLinearMap.det : ℤ) := by
-  intro X E G Y Z I κ ν W hor horiz hIso b c A C hA hC
-  let di := fderiv ℝ (i ∘ κ.symm)
-  let Wd := fun z : X ↦ ((di z).toLinearMap.rangeᗮ).comap
-    (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓ (ℝ ∙ N z)ᗮ
-  have htarget : IsOpen κ.target := isOpen_extChartAt_target (I := I) m₀
-  have hc : ContDiffOn ℝ ∞ (i ∘ κ.symm) κ.target :=
-    (hi.comp_contMDiffOn (contMDiffOn_extChartAt_symm m₀)).contDiffOn
-  have hdi : ContinuousOn di K := (hc.continuousOn_fderiv_of_isOpen htarget (by simp)).mono hKt
-  have htrue (z : X) (hz : z ∈ K) : ν z = (di z).toLinearMap.rangeᗮ :=
-    normalSpace_eq_fixed_chart_range_orthogonal i m₀ z (hKt hz)
-      (hi.mdifferentiable (by simp) (κ.symm z))
-  have hW (z : X) (hz : z ∈ K) : W z = Wd z :=
-    congrArg (fun L : Submodule ℝ E ↦ L.comap (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓
-      (ℝ ∙ N z)ᗮ) (htrue z hz)
-  have hNd (z : X) (hz : z ∈ K) : (N z).fst ∈ (di z).toLinearMap.rangeᗮ := by
-    rw [← htrue z hz]
-    exact horiz z hz
-  have hId (z : X) (hz : z ∈ K) : ∃ e : X ≃ₗᵢ[ℝ] Wd z,
-      (∀ h, J z h = (e h : G)) ∧ (∀ w : Wd z, Q z (w : G) = e.symm w) := by
-    rw [← hW z hz]
-    exact hIso z hz
-  obtain ⟨ε,hε,hcal⟩ := exists_constant_stabilized_residual_index_calibration
-    n K hK di J N Q hdi hJ hN hNd hId b c A C hA hC
-  refine ⟨ε,hε,?_⟩
-  intro S hS q z hz p χ DS hzero hr
-  have hsκ : ContDiffOn ℝ ∞ (S ∘ κ.symm) κ.target :=
-    (hS.comp_contMDiffOn (contMDiffOn_extChartAt_symm m₀)).contDiffOn
-  have hdS := (hsκ.contDiffAt (htarget.mem_nhds (hKt hz))).differentiableAt (by simp)
-  have hfd : HasFDerivAt q ((Q z).comp DS) z := by
-    have he := (hQ z hz).hasFDerivAt.clm_apply hdS.hasFDerivAt
-    change HasFDerivAt q ((Q z).comp DS + (fderiv ℝ Q z).flip (S p)) z at he
-    simpa only [hzero,map_zero,add_zero] using he
-  refine ⟨hfd,?_⟩
-  intro Fown hFo
-  have hrκ : DS.toLinearMap.range = Wd z :=
-    ((fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range S hS m₀ z (hKt hz)).trans hr).trans (hW z hz)
-  obtain ⟨Fκ,hFκ⟩ := exists_stabilized_normal_derivative_column_frame
-    (di z) (N z) (hNd z hz) DS hrκ
-  have hfixed := hcal z hz DS hrκ.le Fκ hFκ
-  have hp : p ∈ κ.source := κ.map_target (hKt hz)
-  have hkp : κ p = z := κ.right_inv (hKt hz)
-  have hFc (v h : X) (t : ℝ) : Fκ (v,WithLp.toLp 2 (h,t)) =
-      hor (fderiv ℝ (i ∘ κ.symm) (κ p) v) + fderiv ℝ (S ∘ κ.symm) (κ p) h + t • N z := by
-    rw [hkp]
-    exact hFκ v h t
-  have hown := stabilized_relative_zero_index_eq_in_fixed_chart i S hi hS m₀ p hp (N z)
-    b c A C hA hC Fown Fκ hFo hFc
-  rw [hfd.fderiv]
-  exact hown.trans hfixed
+  have ht : K ⊆ (chartAt (PreEu n) m₀).target := by
+    intro z hz
+    have ht' := hKt hz
+    rw [extChartAt_target] at ht'
+    exact ht'.1
+  exact exists_maximal_chart_stabilized_residual_zero_index_calibration i hi (chartAt (PreEu n) m₀)
+    (IsManifold.chart_mem_maximalAtlas m₀) K hK ht J N Q hJ hN hQ
 
 end CriticalEmbedding.Stress
 end
