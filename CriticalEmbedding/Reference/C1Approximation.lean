@@ -436,7 +436,7 @@ theorem exists_normalized_reference_contraction {n : ℕ} {M : Type*}
     apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (mul_nonneg hC.le hs.le) (norm_nonneg _))).2
     calc
       _ ≤ ‖mvfderiv I w x v - mvfderiv I f x v‖ + σ^2 * ‖mvfderiv I f x v‖ := hshift _ _
-      _ ≤ η * ‖mvfderiv I f x v‖ + σ^2 * ‖mvfderiv I f x v‖ := add_le_add_right (hclose x v) _
+      _ ≤ η * ‖mvfderiv I f x v‖ + σ^2 * ‖mvfderiv I f x v‖ := add_le_add (hclose x v) le_rfl
       _ ≤ (C * σ^2) * ‖mvfderiv I f x v‖ := by
         rw [← add_mul]
         exact mul_le_mul_of_nonneg_right (by dsimp [C]; nlinarith [mul_nonneg (abs_nonneg B) hs.le]) (norm_nonneg _)
