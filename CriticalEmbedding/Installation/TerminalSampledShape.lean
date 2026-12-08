@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
 import CriticalEmbedding.Coefficients.NativeMeasuredShapeInputs
+import CriticalEmbedding.Coefficients.NativeFourPartStressModel
 import CriticalEmbedding.Convergence.PhysicalTerminalSourceBuffers
 import CriticalEmbedding.Endpoint.MeanModeAssembly
 import CriticalEmbedding.Endpoint.TerminalShapeCoordinates
@@ -2225,6 +2226,185 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
   exact ⟨app,rfl,rfl,hSame,carrierReg,heldReg⟩
 
 #print axioms funded_applied_last_waveform_at_room
+
+section ActualFullPolarModel
+
+open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+variable {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
+  (material : Str ≃ₗ[ℝ] SymmetricSquare Model)
+local notation "Shape" => Str →L[ℝ] CriticalEmbedding.E qFrame
+
+local notation "originalCarry" => realize_carries innerData columns initial width α pulseWidth αp valid doors (bCount+1)
+local notation "originalSplit" => realizedTerminalSplit innerData f u physicalHeight s place.smooth
+  (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
+  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width α pulseWidth αp doors
+local notation "originalPulse" => fun x : M =>
+  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*innerData.pulsePhase x)
+
+/-- A finite-index transport acts on both the old frame and the actual
+packet before the reader is applied. The equality is of whole functions. -/
+private theorem native_room_recipe_index
+    {n₁ m₁ k₁ q₁ a₁ b₁ : ℕ} {M₁ Rest₁ Reg Res Ord Mode Site₁ : Type*}
+    [Fintype Reg] {W : CriticalEmbedding.E n₁ → Type*}
+    [∀ x,NormedAddCommGroup (W x)] [∀ x,InnerProductSpace ℝ (W x)] [∀ x,CompleteSpace (W x)]
+    (h : a₁=b₁) (names₁ : Fin q₁≃Fin m₁⊕(Unit⊕Rest₁))
+    (data₁ : Recipe M₁ m₁ k₁) (cutoff : Fin m₁→M₁→ℝ)
+    (inv : CriticalEmbedding.E n₁→M₁) (point : CriticalEmbedding.E n₁→CriticalEmbedding.E n₁)
+    (axes : CriticalEmbedding.E n₁→CriticalEmbedding.E q₁→ₗᵢ[ℝ] CriticalEmbedding.E a₁)
+    (pulse : M₁→CriticalEmbedding.E a₁)
+    (T : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n₁) W)
+    (H : SlowDebit.FourPartData Ord Res (Fin (m₁+1)) Mode Site₁ (CriticalEmbedding.E n₁))
+    (L : ∀ x,WithLp 2 (CriticalEmbedding.E (m₁+1)×W x)→ₗᵢ[ℝ] CriticalEmbedding.E a₁)
+    (strength₁ : ℝ) (center : CriticalEmbedding.E n₁) (scale : Scale) :
+    let J₀ := blockIndexIsometry h
+    let F := recipeTerminalFrame names₁ data₁ cutoff inv point axes pulse
+    let F' := recipeTerminalFrame names₁ data₁ cutoff inv point
+      (fun y => J₀.toLinearIsometry.comp (axes y)) (fun x => J₀ (pulse x))
+    let packet := carriedMainPacket T H L id
+    let packet' := carriedMainPacket T H (fun x => J₀.toLinearIsometry.comp (L x)) id
+    (fun y => F'.model strength₁ point y+
+      readTensor (F'.reader strength₁ y) (packetAcceleration packet' center scale y)) =
+      (fun y => F.model strength₁ point y+
+        readTensor (F.reader strength₁ y) (packetAcceleration packet center scale y)) := by
+  subst b₁
+  rfl
+
+/-- The original-coordinate full model uses the same seed, installed
+ordinary stages, incoming pulse, Fourier table and material parameter. -/
+private def nativeRoomOriginalModel (i : «ι») (a : M) (center : Model) : Model→Shape :=
+  let inv := pull i
+  let point := fun y : Model => center+(terminalWidth:ℝ) • y
+  let frame := recipeTerminalFrame names innerData fraction inv point
+    (fun y => recipeCarriedAxes initial (seeds.original a) (st (bCount+1)) originalCarry (inv (point y)))
+    originalPulse
+  let packet := carriedMainPacket (terminalFourierChartData table inv)
+    (terminalDebitChartData H₁ inv) (fun v => originalSplit (inv v)) id
+  fun y => terminalTensorStressRead material
+    (frame.model strength point y+readTensor (frame.reader strength y)
+      (packetAcceleration packet center terminalWidth y))
+
+local notation "originalModel" i a center =>
+  nativeRoomOriginalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+    (seeds:=seeds) (terminalWidth:=terminalWidth) material i a center
+
+include hh in
+/-- The paid critical-coordinate model is exactly the original full model.
+No restriction to the kernel, individual rows or a single base point is used. -/
+private theorem native_room_full_model (i : «ι») (a : M) (center : Model) (start : Local)
+    (V K : Set Model) :
+    let w := workingShapeWindow (funded i center start) V K
+    terminalModelShape material w (actualFrame a i w)=originalModel i a center := by
+  intro w
+  have cost_eq : w.C=strength := rfl
+  have center_eq : w.center=center := rfl
+  have scale_eq : w.scale=terminalWidth := rfl
+  have point_eq : w.point=(fun y : Model => center+(terminalWidth:ℝ) • y) := rfl
+  have main_eq : w.main=carriedMainPacket (terminalFourierChartData table (pull i))
+      (terminalDebitChartData H₁ (pull i))
+      (fun v => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp (originalSplit ((pull i) v))) id := rfl
+  have frame_eq := measured_polar_frame_eq «D» raw z m ρ θ ds χ ε strength weight weak fields
+    u height s h₇ place.smooth hh place.immersive place.door rooms names seeds
+    width α pulseWidth αp doors a (pull i) w.point
+  change (fun y => terminalTensorStressRead material
+    ((actualFrame a i w).model w.C w.point y+
+      readTensor ((actualFrame a i w).reader w.C y)
+        (packetAcceleration w.main w.center w.scale y)))=originalModel i a center
+  rw [frame_eq]
+  simp only [cost_eq,center_eq,scale_eq,point_eq,main_eq]
+  have exact_tensor := native_room_recipe_index (inventory_target_size «D» h₇)
+    names innerData fraction (pull i) (fun y : Model => center+(terminalWidth:ℝ) • y)
+    (fun y => recipeCarriedAxes initial (seeds.original a) (st (bCount+1)) originalCarry
+      ((pull i) (center+(terminalWidth:ℝ) • y)))
+    originalPulse (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
+    (fun v => originalSplit ((pull i) v)) strength center terminalWidth
+  have exact_read := congrArg
+    (fun F : Model→HeldShapeTensor n qFrame => fun y => terminalTensorStressRead material (F y)) exact_tensor
+  simpa only [nativeRoomOriginalModel,inventoryGraphCoordinates_index «D» h₇] using exact_read
+
+private def native_room_marked_operator
+    (mk : PaidMark n M lowerₚ upperₚ)
+    (ord : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+    (bas : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm mk.1)
+    {c : M} (hx : mk.1 ∈ (extChartAt IM c).source) : Shape :=
+  let heldRows := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mk
+  let col := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray
+    (materialRawDecode q) (fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 mk.2.2)
+  let weakRows := originalFourierResidual «D» raw z sf ds mk.1
+    (fun l => (col l mk.1).toLinearMap) mk.2.1
+  (EuclideanSpace.equiv (Fin qFrame) ℝ).symm.toContinuousLinearMap.comp
+    (((completePacketOperator ord bas heldRows weakRows).comp
+      (originalChartTensorEquiv material hx).symm.toLinearMap).toContinuousLinearMap)
+
+local notation "fullMarkRead" mk ord bas hx =>
+  native_room_marked_operator («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
+    (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+    (B:=B) (spray:=spray) (q:=q) material mk ord bas hx
+
+include hh b rawSmooth in
+/-- The full model is read at its actual physical mark. An output isometry
+changes only its complete order and normal basis, for every stress input. -/
+private theorem native_funded_model_on_material_mark
+    (a c : M) (center : Model) (start : Local)
+    (invEq : (pull (rooms.chart a)) = ((extChartAt IM c).symm : Model→M))
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) (hs : 1 ≤ strength)
+    (ranged : ∀ h,Set.range (χ h) ⊆ Icc 0 1)
+    (marked : ∀ h,tsupport (d h) ⊆ interior {x | χ h x=1}) :
+    let i := rooms.chart a
+    let w₀ := funded i center start
+    let V := w₀.point ⁻¹' roomBase a
+    let w := workingShapeWindow w₀ V V
+    ∀ y (hy : w.point y ∈ (extChartAt IM c).target),
+      let x := (extChartAt IM c).symm (w.point y)
+      let hx := (extChartAt IM c).map_target hy
+      let mk : PaidMark n M lowerₚ upperₚ := (x,
+        physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) terminalWidth x,speed x)
+      let actual := terminalModelShape material w (actualFrame a i w) y
+      actual = fullMarkRead mk names (seeds.basis a x) hx ∧
+      ∀ (ord : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+        (bas : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x),
+        ∃ Uout : CriticalEmbedding.E qFrame ≃ₗᵢ[ℝ] CriticalEmbedding.E qFrame,
+          Uout.toContinuousLinearEquiv.toContinuousLinearMap.comp actual = fullMarkRead mk ord bas hx := by
+  intro i w₀ V w y hy x hx mk actual
+  have exactModel := native_room_full_model (width:=width) (pulseWidth:=pulseWidth)
+    (names:=names) (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place)
+    (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds) (terminalWidth:=terminalWidth)
+    (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ) material i a center start V V
+  have packetStressValues := elected_packet_tensor_original
+    («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=χ) (strength:=strength)
+    (weight:=weight) (u:=u) (height:=physicalHeight) (h₀:=s) (hu:=place.smooth)
+    (hh:=inventoryHeight_smooth «D» hh) (hi:=place.immersive) (door:=place.door)
+    (weak:=weak) (fields:=fields) (radii:=width) (slopes:=α) (rp:=pulseWidth) (up:=αp)
+    (gap:=doors) (names:=names) (S:=seeds.original a) (basis:=seeds.basis a)
+    (same:=seeds.original_columns a) (horizontal:=seeds.horizontal_read a)
+    (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (rotation:=materialRawDecode q)
+    (ord:=ratios) (pulseRatio:=rp) (terminalRatio:=rt)
+    material rawSmooth solved.2.1 hs ranged marked b c center terminalWidth y hy
+  have firstRead : actual = fullMarkRead mk names (seeds.basis a x) hx := by
+    dsimp only [actual]
+    rw [exactModel]
+    apply ContinuousLinearMap.ext
+    intro σ₀
+    apply (EuclideanSpace.equiv (Fin qFrame) ℝ).injective
+    funext k
+    simpa only [nativeRoomOriginalModel,native_room_marked_operator,invEq] using packetStressValues σ₀ k
+  refine ⟨firstRead,?_⟩
+  intro ord bas
+  obtain ⟨Uout,hU⟩ := CriticalEmbedding.Installation.TerminalSampledShape.native_complete_packet_output_isometry
+    (V:=Old x) names ord (Nrm x) (seeds.basis a x) bas
+  refine ⟨Uout,?_⟩
+  rw [firstRead]
+  apply ContinuousLinearMap.ext
+  intro σ₀
+  dsimp only [native_room_marked_operator,ContinuousLinearMap.comp_apply]
+  exact hU _ _ ((originalChartTensorEquiv material hx).symm σ₀)
+
+#print axioms native_room_recipe_index
+#print axioms native_room_full_model
+#print axioms native_funded_model_on_material_mark
+
+end ActualFullPolarModel
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
