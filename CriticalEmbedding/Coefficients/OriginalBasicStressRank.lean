@@ -22,12 +22,12 @@ open FlagStarRows MaterialDirection RewrittenPrefix
 
 section RealMatrices
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+variable {«ι» κ : Type*} [Fintype «ι»] [Fintype κ]
 
 /-- A maximal nonsingular complex minor of a real matrix is already
 nonsingular over the reals. Together with the named real pivot this
 gives equality, including zero rank and rectangular matrices. -/
-theorem real_matrix_complexification_rank (A : Matrix ι κ ℝ) :
+theorem real_matrix_complexification_rank (A : Matrix «ι» κ ℝ) :
     (A.map Complex.ofReal).rank = A.rank := by
   let φ := algebraMap ℝ ℂ
   change (A.map φ).rank = A.rank
@@ -43,9 +43,9 @@ theorem real_matrix_complexification_rank (A : Matrix ι κ ℝ) :
 
 /-- Column independence of a finite real table passes to the complex
 table by the same maximal-minor identity. -/
-theorem original_columns_complex_independent (f : κ → ι → ℝ) (hi : LinearIndependent ℝ f) :
+theorem original_columns_complex_independent (f : κ → «ι» → ℝ) (hi : LinearIndependent ℝ f) :
     LinearIndependent ℂ (fun j i => (f j i : ℂ)) := by
-  let A : Matrix ι κ ℝ := Matrix.of fun i j => f j i
+  let A : Matrix «ι» κ ℝ := Matrix.of fun i j => f j i
   have ha : A.col = f := rfl
   have hc : (A.map Complex.ofReal).col = (fun j i => (f j i : ℂ)) := rfl
   apply linearIndependent_iff_card_eq_finrank_span.mpr
@@ -64,18 +64,18 @@ private def matrixAsCoordinates (𝕜 : Type*) [Field 𝕜] (n : ℕ) :
 /-- Any complex matrix space that contains the matrices of a basis of
 an injectively represented real space has at least its real dimension. -/
 theorem original_matrix_space_dimension {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
-    {n : ℕ} (D : V →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ) (hi : Injective D)
-    (U : Submodule ℂ (Ambient n)) (hU : ∀ v, (D v).map Complex.ofReal ∈ U) :
+    {n : ℕ} («D» : V →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ) (hi : Injective «D»)
+    (U : Submodule ℂ (Ambient n)) (hU : ∀ v, («D» v).map Complex.ofReal ∈ U) :
     finrank ℝ V ≤ finrank ℂ U := by
   let b := finBasis ℝ V
-  let F := (matrixAsCoordinates ℝ n).toLinearMap.comp D
+  let F := (matrixAsCoordinates ℝ n).toLinearMap.comp «D»
   have hf : Injective F := (matrixAsCoordinates ℝ n).injective.comp hi
   have hreal := b.linearIndependent.map' F (LinearMap.ker_eq_bot.mpr hf)
   have hc := original_columns_complex_independent (fun i => F (b i)) hreal
   let e := (matrixAsCoordinates ℂ n).symm
-  have hm : LinearIndependent ℂ (fun i => (D (b i)).map Complex.ofReal) :=
+  have hm : LinearIndependent ℂ (fun i => («D» (b i)).map Complex.ofReal) :=
     hc.map' e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
-  let S := span ℂ (range fun i => (D (b i)).map Complex.ofReal)
+  let S := span ℂ (range fun i => («D» (b i)).map Complex.ofReal)
   have hd : finrank ℂ S = finrank ℝ V := by simpa only [S,Fintype.card_fin] using finrank_span_eq_card hm
   rw [← hd]
   exact Submodule.finrank_mono (span_le.mpr (fun _ ⟨i,h⟩ => h ▸ hU (b i)))
@@ -262,64 +262,64 @@ open Incidence Incidence.MasterGroup Incidence.FundedInventory Incidence.SharpBa
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
-variable {pos : 0<n} (D : NativeInventory I M n pos)
+variable {pos : 0<n} («D» : NativeInventory I M n pos)
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-def originalBasicCovectors (raw : D.Inputs → M → ℝ) (x : M) (a : RetainedBasicRegister) :
+def originalBasicCovectors (raw : «D».Inputs → M → ℝ) (x : M) (a : RetainedBasicRegister) :
     Fin (retainedBasicWidth n a) → Cot x :=
   fun j => mvfderiv I (fun y => masterSlowMap (fundedTorusAxis n) raw y (retainedBasicPart n a j)) x
 
-theorem originalBasicCoordinates (raw : D.Inputs → M → ℝ) (b : Basis (Fin n) ℝ E)
+theorem originalBasicCoordinates (raw : «D».Inputs → M → ℝ) (b : Basis (Fin n) ℝ E)
     {c x : M} (hx : x∈(extChartAt I c).source) (a : RetainedBasicRegister) :
-    basicCovectorMatrix (materialCoframe b hx) (originalBasicCovectors D raw x a) =
-      nativeBasicFirstMatrix D raw x (materialChartBasis b hx) a := by
+    basicCovectorMatrix (materialCoframe b hx) (originalBasicCovectors «D» raw x a) =
+      nativeBasicFirstMatrix «D» raw x (materialChartBasis b hx) a := by
   ext i j
   exact materialCoframe_repr b hx _ i
 
 /-- The identity on tangent products uses the original positive-coupling
 solution and public sine/cosine arguments of this integer candidate. -/
-theorem native_original_products {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+theorem native_original_products {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
     (hr : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw j)) (z : NativeInteger n pos Nmin) (m : MasterChoices n)
-    (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
     {lo hi : ℝ} (δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
-    (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (ε : ℝ) (y : PaidMark n M lo hi) :
-    let L := nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε y
-    let Γ := nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε y
+    (code : Fin ((«D».beforePulse+1)*colors n) → ℝ) (ε : ℝ) (y : PaidMark n M lo hi) :
+    let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε y
+    let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε y
     ∀ u v j, L (stressProductProbe y.1 u v) j = Γ j u v := by
   intro L Γ u v j
   let axis := fundedTorusAxis n
   let foot : PaidMark n M lo hi → M := Prod.fst
-  let A := CoupledQuint.measuring pos D.name (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+  let A := CoupledQuint.measuring pos «D».name (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
     (paidSiteColor (n := n))
-  let base (x : M) (i : Fin (D.beforePulse+1)) := restoredScalarList pos axis z m D.name ρ θ raw i x
+  let base (x : M) (i : Fin («D».beforePulse+1)) := restoredScalarList pos axis z m «D».name ρ θ raw i x
   let ang (a l i) (mark : PaidMark n M lo hi) := publicAngle axis z.elementary a l i mark.2.1
   let pub := publicScalar axis z raw
-  let recv := fundedReceiver D.name
-  let det := restoredMasterCode z D.name recv (rowCode code)
+  let recv := fundedReceiver «D».name
+  let det := restoredMasterCode z «D».name recv (rowCode code)
   have hs (a l i) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (pub a l i) := linearMaterialPotential_smooth _ _ (fun _ => hr _)
-  exact originalHeld_product foot ang pub A ds d base recv (paidPulse (Fin.last D.beforePulse)) δ C det
+  exact originalHeld_product foot ang pub A ds d base recv (paidPulse (Fin.last «D».beforePulse)) δ C det
     (ε,y) (fun a l i => (hs a l i).mdifferentiableAt (by simp)) u v j
 
 /-- All nonzero members of the original held pencil have the full
 ambient lower bound and strict restricted lower bound on each actual
 covector image, even at its codimension-one rank loss. -/
-theorem original_basic_rank_of_rows (raw : D.Inputs → M → ℝ) (b : Basis (Fin n) ℝ E)
-    (x : M) (L : Old x →ₗ[ℝ] (Fin (D.beforePulse+1) → ℝ))
-    (Γ : Fin (D.beforePulse+1) → LinearMap.BilinForm ℝ (TangentSpace I x))
+theorem original_basic_rank_of_rows (raw : «D».Inputs → M → ℝ) (b : Basis (Fin n) ℝ E)
+    (x : M) (L : Old x →ₗ[ℝ] (Fin («D».beforePulse+1) → ℝ))
+    (Γ : Fin («D».beforePulse+1) → LinearMap.BilinForm ℝ (TangentSpace I x))
     (hprod : ∀ u v j, L (stressProductProbe x u v) j = Γ j u v)
-    (hr : NativeBasicRankAt D raw b x Γ) (a : RetainedBasicRegister) :
-    let U := span ℝ (range (originalBasicCovectors D raw x a))
+    (hr : NativeBasicRankAt «D» raw b x Γ) (a : RetainedBasicRegister) :
+    let U := span ℝ (range (originalBasicCovectors «D» raw x a))
     (finrank ℝ U = retainedBasicWidth n a ∨ finrank ℝ U = retainedBasicWidth n a - 1) ∧
       ∀ w : originalHeldForms x L, w ≠ 0 →
         97*n/100 ≤ finrank ℝ w.val.range ∧ 9*finrank ℝ U < 10*finrank ℝ (w.val.restrict U).range := by
   intro U
-  obtain ⟨c,hx,_⟩ := D.atlas.covers x
+  obtain ⟨c,hx,_⟩ := «D».atlas.covers x
   let B := materialCoframe b hx
-  let f := originalBasicCovectors D raw x a
+  let f := originalBasicCovectors «D» raw x a
   let P := basicCovectorMatrix B f
-  have hP := originalBasicCoordinates D raw b hx a
+  have hP := originalBasicCoordinates «D» raw b hx a
   have hdim : P.rank = finrank ℝ U := basicCovectorMatrix_rank B f
   have h := hr c hx a
   rw [← hP] at h
@@ -357,21 +357,88 @@ theorem originalComplexPencil_le_held (b : Basis (Fin n) ℝ E) {c x : M} (hx : 
     originalComplexPencil b hx L ≤ held ⊥ (complexHeldCoordinates (materialChartBasis b hx) Γ) :=
   span_le.mpr (fun _ ⟨w,hw⟩ => hw ▸ original_form_matrix_held b hx L Γ hprod w)
 
+/-- Complex members of the given pencil that vanish on the whole direction
+space. Both the pencil and the radical are taken over the complex numbers. -/
+def complexPencilRadical (W : Submodule ℂ (Ambient n)) (U : Submodule ℂ (Fin n → ℂ)) :
+    Submodule ℂ (Ambient n) where
+  carrier := {Q | Q ∈ W ∧ U ≤ Q.mulVecLin.ker}
+  zero_mem' := ⟨W.zero_mem, fun u _ => Matrix.zero_mulVec u⟩
+  add_mem' := by
+    rintro Q R ⟨hQ,hU⟩ ⟨hR,hV⟩
+    refine ⟨W.add_mem hQ hR,?_⟩
+    intro u hu
+    change (Q+R).mulVec u = 0
+    rw [Matrix.add_mulVec,show Q.mulVec u = 0 from hU hu,
+      show R.mulVec u = 0 from hV hu,zero_add]
+  smul_mem' := by
+    rintro a Q ⟨hQ,hU⟩
+    refine ⟨W.smul_mem a hQ,?_⟩
+    intro u hu
+    change (a • Q).mulVec u = 0
+    rw [Matrix.smul_mulVec,show Q.mulVec u = 0 from hU hu,smul_zero]
+
+theorem mem_complexPencilRadical_span (W : Submodule ℂ (Ambient n)) (s : Set (Fin n → ℂ))
+    (Q : Ambient n) :
+    Q ∈ complexPencilRadical W (span ℂ s) ↔ Q ∈ W ∧ ∀ u ∈ s, Q.mulVec u = 0 := by
+  constructor
+  · rintro ⟨hQ,hU⟩
+    exact ⟨hQ,fun u hu => hU (subset_span hu)⟩
+  · rintro ⟨hQ,hU⟩
+    exact ⟨hQ,span_le.mpr (fun u hu => hU u hu)⟩
+
+/-- A complex combination of original stresses still satisfies every
+coupled row. Imposing a complex radical preserves these equations. -/
+theorem originalComplexRadical_le_held (b : Basis (Fin n) ℝ E) {c x : M}
+    (hx : x∈(extChartAt I c).source) (L : Old x →ₗ[ℝ] (Fin q → ℝ))
+    (Γ : Fin q → LinearMap.BilinForm ℝ (TangentSpace I x))
+    (hprod : ∀ u v j, L (stressProductProbe x u v) j = Γ j u v)
+    (U : Submodule ℂ (Fin n → ℂ)) :
+    complexPencilRadical (originalComplexPencil b hx L) U ≤
+      held U (complexHeldCoordinates (materialChartBasis b hx) Γ) := by
+  rintro Q ⟨hQ,hU⟩
+  have eqs := (held_iff _ _ _).mp (originalComplexPencil_le_held b hx L Γ hprod hQ)
+  exact (held_iff _ _ _).mpr ⟨eqs.1,hU,eqs.2.2⟩
+
+/-- The coordinates are those of the original cotangent coframe.
+Each coordinate of each test vector can be any complex number. -/
+def OriginalComplexDirections (b : Basis (Fin n) ℝ E) (x : M)
+    (L : Old x →ₗ[ℝ] (Fin («D».beforePulse+1) → ℝ)) : Prop :=
+  ∀ (c : «D».atlas.centers), «D».atlas.bump c x = 1 →
+    ∀ hx : x ∈ (extChartAt I (c : M)).source,
+      let W := originalComplexPencil b hx L
+      (∀ u : Fin n → ℂ, u ≠ 0 →
+        finrank ℂ (complexPencilRadical W (span ℂ ({u} : Set _))) ≤ n-1+13603*(Nat.sqrt n+1)) ∧
+      ∀ u : Fin 2 → Fin n → ℂ, LinearIndependent ℂ u →
+        finrank ℂ (complexPencilRadical W (span ℂ (range u))) ≤ 13603*(Nat.sqrt n+1)
+
+theorem original_complex_direction_bounds (b : Basis (Fin n) ℝ E) {x : M}
+    (L : Old x →ₗ[ℝ] (Fin («D».beforePulse+1) → ℝ))
+    (Γ : Fin («D».beforePulse+1) → LinearMap.BilinForm ℝ (TangentSpace I x))
+    (hprod : ∀ u v j, L (stressProductProbe x u v) j = Γ j u v)
+    (direction : PlateauDirections «D».atlas b x Γ) : OriginalComplexDirections «D» b x L := by
+  intro c hp hx
+  obtain ⟨one,two⟩ := direction c hp hx
+  constructor
+  · intro u hu
+    exact (Submodule.finrank_mono (originalComplexRadical_le_held b hx L Γ hprod _)).trans (one u hu)
+  · intro u hu
+    exact (Submodule.finrank_mono (originalComplexRadical_le_held b hx L Γ hprod _)).trans (two u hu)
+
 /-- Complex restrictions are on the span of the complexified genuine
 covectors. A complex stress can have independent real and imaginary
 parts, and its kernel and restricted rank are both computed over ℂ. -/
-theorem original_complex_basic_rank (raw : D.Inputs → M → ℝ) (b : Basis (Fin n) ℝ E) {x : M}
-    (L : Old x →ₗ[ℝ] (Fin (D.beforePulse+1) → ℝ)) (Γ : Fin (D.beforePulse+1) → LinearMap.BilinForm ℝ (TangentSpace I x))
-    (hprod : ∀ u v j, L (stressProductProbe x u v) j = Γ j u v) (hr : NativeBasicRankAt D raw b x Γ)
-    (c : D.atlas.centers) (hx : x∈(extChartAt I (c : M)).source) (a : RetainedBasicRegister) :
-    let P := (nativeBasicFirstMatrix D raw x (materialChartBasis b hx) a).map (algebraMap ℝ ℂ)
+theorem original_complex_basic_rank (raw : «D».Inputs → M → ℝ) (b : Basis (Fin n) ℝ E) {x : M}
+    (L : Old x →ₗ[ℝ] (Fin («D».beforePulse+1) → ℝ)) (Γ : Fin («D».beforePulse+1) → LinearMap.BilinForm ℝ (TangentSpace I x))
+    (hprod : ∀ u v j, L (stressProductProbe x u v) j = Γ j u v) (hr : NativeBasicRankAt «D» raw b x Γ)
+    (c : «D».atlas.centers) (hx : x∈(extChartAt I (c : M)).source) (a : RetainedBasicRegister) :
+    let P := (nativeBasicFirstMatrix «D» raw x (materialChartBasis b hx) a).map (algebraMap ℝ ℂ)
     let U := span ℂ (range P.col)
     ∀ Q ∈ originalComplexPencil b hx L, Q ≠ 0 →
       97*n/100 ≤ Q.rank ∧ 9*finrank ℂ U < 10*finrank ℂ ((Matrix.toBilin (Pi.basisFun ℂ (Fin n)) Q).restrict U).range := by
   intro P U Q hQ hn
   let B := Pi.basisFun ℂ (Fin n)
   let F := Matrix.toBilin B Q
-  let p₀ := nativeBasicFirstMatrix D raw x (materialChartBasis b hx) a
+  let p₀ := nativeBasicFirstMatrix «D» raw x (materialChartBasis b hx) a
   have hh := originalComplexPencil_le_held b hx L Γ hprod hQ
   have rank := (hr c hx a).2 Q hn hh
   have hp : p₀.rank = finrank ℂ U :=
@@ -451,14 +518,14 @@ theorem original_direction_finrank_le (b : Basis (Fin n) ℝ E) {c x : M} (hx : 
 /-- One and two actual real cotangent directions at a mark consume
 exactly the bounds proved on its plateau chart. -/
 theorem original_direction_bounds (b : Basis (Fin n) ℝ E) {x : M}
-    (L : Old x →ₗ[ℝ] (Fin (D.beforePulse+1) → ℝ)) (Γ : Fin (D.beforePulse+1) → LinearMap.BilinForm ℝ (TangentSpace I x))
-    (hprod : ∀ u v j, L (stressProductProbe x u v) j = Γ j u v) (direction : PlateauDirections D.atlas b x Γ) :
+    (L : Old x →ₗ[ℝ] (Fin («D».beforePulse+1) → ℝ)) (Γ : Fin («D».beforePulse+1) → LinearMap.BilinForm ℝ (TangentSpace I x))
+    (hprod : ∀ u v j, L (stressProductProbe x u v) j = Γ j u v) (direction : PlateauDirections «D».atlas b x Γ) :
     let W := originalHeldForms x L
     (∀ u : Cot x, u ≠ 0 → finrank ℝ (HeldPencil.directions W {u}).ker ≤ n-1+13603*(Nat.sqrt n+1)) ∧
       ∀ u : Fin 2 → Cot x, LinearIndependent ℝ u →
         finrank ℝ (HeldPencil.directions W (range u)).ker ≤ 13603*(Nat.sqrt n+1) := by
   intro W
-  obtain ⟨c,hx,hp⟩ := D.atlas.covers x
+  obtain ⟨c,hx,hp⟩ := «D».atlas.covers x
   let B := materialCoframe b hx
   let coord := originalComplexCovector B
   obtain ⟨h₁,h₂⟩ := direction c hp hx
@@ -484,16 +551,16 @@ theorem original_direction_bounds (b : Basis (Fin n) ℝ E) {x : M}
 
 /-- Ranks and direction kernels on the original cotangent pencil.
 The complex test is on the complex span of that same real pencil. -/
-def OriginalPencilRanks (raw : D.Inputs → M → ℝ) (b : Basis (Fin n) ℝ E) (x : M)
-    (L : Old x →ₗ[ℝ] (Fin (D.beforePulse+1) → ℝ)) : Prop :=
+def OriginalPencilRanks (raw : «D».Inputs → M → ℝ) (b : Basis (Fin n) ℝ E) (x : M)
+    (L : Old x →ₗ[ℝ] (Fin («D».beforePulse+1) → ℝ)) : Prop :=
   let W := originalHeldForms x L
   (∀ a : RetainedBasicRegister,
-    let U := span ℝ (range (originalBasicCovectors D raw x a))
+    let U := span ℝ (range (originalBasicCovectors «D» raw x a))
     (finrank ℝ U = retainedBasicWidth n a ∨ finrank ℝ U = retainedBasicWidth n a - 1) ∧
       ∀ w : W, w ≠ 0 → 97*n/100 ≤ finrank ℝ w.val.range ∧
         9*finrank ℝ U < 10*finrank ℝ (w.val.restrict U).range) ∧
-  (∀ (c : D.atlas.centers) (hx : x∈(extChartAt I (c : M)).source) (a : RetainedBasicRegister),
-    let P := (nativeBasicFirstMatrix D raw x (materialChartBasis b hx) a).map (algebraMap ℝ ℂ)
+  (∀ (c : «D».atlas.centers) (hx : x∈(extChartAt I (c : M)).source) (a : RetainedBasicRegister),
+    let P := (nativeBasicFirstMatrix «D» raw x (materialChartBasis b hx) a).map (algebraMap ℝ ℂ)
     let U := span ℂ (range P.col)
     ∀ Q ∈ originalComplexPencil b hx L, Q ≠ 0 →
       97*n/100 ≤ Q.rank ∧ 9*finrank ℂ U < 10*finrank ℂ ((Matrix.toBilin (Pi.basisFun ℂ (Fin n)) Q).restrict U).range) ∧
@@ -503,19 +570,19 @@ def OriginalPencilRanks (raw : D.Inputs → M → ℝ) (b : Basis (Fin n) ℝ E)
 
 /-- Pointwise consumption of the uniform paid window on exactly its
 original mark, public code, pulse, integer table and positive coupling. -/
-theorem native_original_pencil_ranks {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+theorem native_original_pencil_ranks {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
     (hr : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw j)) (z : NativeInteger n pos Nmin) (m : MasterChoices n)
-    (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ)
     (b : Basis (Fin n) ℝ E) {lo hi : ℝ} (δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
-    (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (ε : ℝ) (y : PaidMark n M lo hi)
-    (ranks : NativeBasicRankAt D raw b y.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε y))
-    (direction : PlateauDirections D.atlas b y.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε y)) :
-    OriginalPencilRanks D raw b y.1 (nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε y) := by
-  let L := nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε y
-  let Γ := nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε y
-  have prod := native_original_products D raw hr z m ρ θ d ds δ C code ε y
-  exact ⟨original_basic_rank_of_rows D raw b y.1 L Γ prod ranks,
-    original_complex_basic_rank D raw b L Γ prod ranks,original_direction_bounds D b L Γ prod direction⟩
+    (code : Fin ((«D».beforePulse+1)*colors n) → ℝ) (ε : ℝ) (y : PaidMark n M lo hi)
+    (ranks : NativeBasicRankAt «D» raw b y.1 (nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε y))
+    (direction : PlateauDirections «D».atlas b y.1 (nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε y)) :
+    OriginalPencilRanks «D» raw b y.1 (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε y) := by
+  let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε y
+  let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε y
+  have prod := native_original_products «D» raw hr z m ρ θ d ds δ C code ε y
+  exact ⟨original_basic_rank_of_rows «D» raw b y.1 L Γ prod ranks,
+    original_complex_basic_rank «D» raw b L Γ prod ranks,original_direction_bounds «D» b L Γ prod direction⟩
 
 end Native
 
