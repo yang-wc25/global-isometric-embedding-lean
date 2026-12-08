@@ -5174,3 +5174,73 @@ comparison error jets remain open. At this freeze the canonical
 source still has 39 unverified exports and no export40 body; the
 earlier 22 accepted canonical nodes remain unchanged. Theorem1 and
 the whole build remain OPEN.
+
+## Complete all-history covered-source assembly implemented
+
+The complete 157-line head and five-step graph were frozen before
+proof in
+[5206c648](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/5206c648959e3d471a1b61777bfa63185bd53a2b),
+with registration
+[7501223331](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7501223331).
+Its 48-line body now implements export40 in the same canonical module.
+
+One source38 elimination chooses scalar and the entire units function.
+Every stage uses the choose_spec of exactly the witness used for its
+unit. The physical-cover theorem39 is called once outside all r/m/slow,
+so one positive cap and one s work for the whole history. The actual
+book at each stage is definitionally the original early bookAt.
+No already chosen h0 is changed and no sequence of separate caps is
+mistaken for one positive common scale.
+
+At each actual grid, the one selected slots/kinds and its real late
+geometry give the body and cutoff inputs. The original source38
+purchase then returns its entire H/guard/means/source/support/target
+package. All original price inputs, same actual sites and pre-H many
+remain; the normal-mean prices are not added twice. Empty count and
+zero components remain subject to the exact original many condition.
+
+The new module has 249361 characters, 4358 split lines and 40 public
+exports. This append adds 205 lines and no private declaration,
+import, option, placeholder or custom axiom. Deleting the exact
+insertion restores the full previous 39-export source. The actual
+late BIdx/F/J/P types and their instances constrain the original
+purchase inside one complete elaboration expression. All earlier
+public/private declarations remain unchanged.
+
+Root and the same original three agents checked the exact complete
+48-line body and the original source/geometry calls. This remains
+source review. The d040b986 complete six-file comparison still found
+all known import blockers unchanged, and the only MTJ machine result
+remains
+[FAIL7488626906](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7488626906),
+before this module or named queries. All 40 exports are UNVERIFIED,
+one pending node; 22 earlier canonical acceptances remain frozen.
+No unchanged-failure rerun or alternate runtime is used. Theorem1,
+PrescribedMetricTarget and the whole build remain OPEN.
+
+### Same-placement reuse boundary
+
+The original exists_placed_continuousPrimaryMean already supplies a
+caller's actual global field with its original owner support and
+whole-domain position germ. Source29's pack and target36 can both
+consume precisely that field family, provided the same selected
+geometry and original material difference are retained. This route
+avoids any second field choice.
+
+The public export40 tail instead gives mask support, a real source
+and a complete finite-strain target. It does not expose its selected
+field's position germ relative to the externally returned H/D, nor
+the internal selected-geometry continuation. A second source39 choice
+need not return the same slots/kinds. Consequently a separately
+selected C field cannot be identified with export40's field from
+total strain or from two existential source statements.
+
+With actual same-D support and position germs for both fields,
+pointwise equality follows by the original chart support-image
+argument and zero outside that image; existing fixed-moment primary
+code already uses that method. The finite sum and strain then
+transport by equality. This inventory adds no unused uniqueness
+wrapper or duplicate angle-integral proof. It also does not identify
+the positive-width Gaussian primary waves with the separate slow
+normal mean. The original C/D material and actual comparison-error
+producers remain required.
