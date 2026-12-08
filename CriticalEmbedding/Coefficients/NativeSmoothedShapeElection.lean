@@ -18328,9 +18328,9 @@ theorem ReachedGaussianPartition.charged_grid_component_jets (order p N J Ngrid:
     rw [←Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun i _=>
       E₀.charged_grid_observer_read R order p C par band hh i (admitted i) step ob obMax hy
-  have localGrid:=E₀.charged_grid_observer_price R order p N J Ngrid (by omega) C count counted cut
+  have localGrid:=(E₀.charged_grid_observer_price R order p N J Ngrid (by omega) C count counted cut
     par band hh rate cap positive early w one bumps siteSmall mass joint prices step lawMass sheetMass gaussian
-    weights admitted within mesh success o k hk z observed
+    weights admitted within mesh success o).2 k hk z observed
   change (h^x)^k*‖iteratedFDeriv ℝ k Δ z‖≤sc*localFee at localGrid
   rw [(near.iteratedFDeriv ℝ k).eq_of_nhds] at localGrid
   have angleReg:ContDiffAt ℝ k (sampled-grid) z:=
