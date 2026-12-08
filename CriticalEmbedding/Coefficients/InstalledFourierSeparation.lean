@@ -24,19 +24,21 @@ def firstPublic (l : PublicMode n) : Bank n := .inr (l.2,0)
 def secondPublic (l : PublicMode n) : Bank n := .inr (l.2,1)
 
 private theorem public_slots (s : Finset (PublicMode n)) :
-    Injective (slot Sigma.fst (@firstPublic n) (@secondPublic n) s) := by
+    Injective (slot (Row:=fun _ : Fin 2 => Bank n) Sigma.fst (@firstPublic n) (@secondPublic n) s) := by
   let decode (y : Sigma (fun _ : Fin 2 => Bank n)) : Option (PublicMode n × Fin 2) :=
     match y.2 with
     | .inl _ => none
     | .inr (g,k) => some (⟨y.1,g⟩,k)
   have back (p : ↥s × Fin 2) :
-      decode (slot Sigma.fst (@firstPublic n) (@secondPublic n) s p) = some (p.1.val,p.2) := by
+      decode (slot (Row:=fun _ : Fin 2 => Bank n) Sigma.fst (@firstPublic n) (@secondPublic n) s p) = some (p.1.val,p.2) := by
     obtain ⟨l,k⟩ := p
     fin_cases k <;> rfl
   intro p q he
   have h := congrArg decode he
   rw [back,back,Option.some.injEq] at h
-  exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (congrArg Prod.snd h)
+  refine Prod.ext (Subtype.ext ?_) ?_
+  · exact congrArg (fun t : PublicMode n × Fin 2 => t.1) h
+  · exact congrArg (fun t : PublicMode n × Fin 2 => t.2) h
 
 def publicArrayOfNumbers (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n)) :
     PublicArray n := fun a z => if a=0 then w (.inr (.inr (.inr (.inl z)))) else w (.inr (.inr (.inr (.inr z))))
@@ -57,7 +59,8 @@ def publicWall (hn : 100 ≤ n) (j : Wall (Finset.univ : Finset (PublicMode n)))
   wall Sigma.fst (@firstPublic n) (@secondPublic n) (fun _ => registerCoordinate hn) Finset.univ j
 
 theorem publicWall_ne_zero (hn : 100 ≤ n) (j : Wall (Finset.univ : Finset (PublicMode n))) : publicWall hn j ≠ 0 :=
-  wall_ne_zero Sigma.fst (@firstPublic n) (@secondPublic n) (fun _ => registerCoordinate hn) Finset.univ (public_slots _) j
+  wall_ne_zero (Row:=fun _ : Fin 2 => Bank n) (Axis:=fun _ : Fin 2 => MasterRegister n)
+    Sigma.fst (@firstPublic n) (@secondPublic n) (fun _ => registerCoordinate hn) Finset.univ (public_slots _) j
 
 def separatedPublicNumbers (hn : 100 ≤ n) : Set (CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n)) :=
   ⋂ j : Wall (Finset.univ : Finset (PublicMode n)), {w | publicWall hn j (publicArrayOfNumbers w) ≠ 0}
@@ -100,8 +103,9 @@ theorem elected_integer_row_separation (hn : 100 ≤ n) {pos : 0<n} {Nmin : Fin 
   have all (j : Wall (Finset.univ : Finset (PublicMode n))) : publicWall hn j numbers ≠ 0 := by
     rw [← he]
     exact mem_iInter.mp hz j
-  have owner (i : Fin q) (_ : i ∈ data.axes) (p q : PublicMode n × Fin 3)
-      (hp : p ∈ TerminalFourierData.activeMasterLabels data i) (hq : q ∈ TerminalFourierData.activeMasterLabels data i) :
+  have owner (i : Fin q) (_ : i ∈ data.axes) (p : PublicMode n × Fin 3)
+      (hp : p ∈ TerminalFourierData.activeMasterLabels data i) (q : PublicMode n × Fin 3)
+      (hq : q ∈ TerminalFourierData.activeMasterLabels data i) :
       p.1.1 = q.1.1 :=
     SiteCodeMenu.actual_same_owner D target cut receiver _ i p q hp hq
   apply rowSeparation_of_normalized_window T Sigma.fst (@firstPublic n) (@secondPublic n) register data (by omega)
@@ -113,7 +117,9 @@ theorem elected_integer_row_separation (hn : 100 ≤ n) {pos : 0<n} {Nmin : Fin 
     (⟨x.1.val,Finset.mem_univ _⟩,x.2)
   have inj : Injective lift := by
     intro x y h
-    exact Prod.ext (Subtype.ext (congrArg (fun s => s.1.val) h)) (congrArg Prod.snd h)
+    refine Prod.ext (Subtype.ext ?_) ?_
+    · exact congrArg (fun s : Triple (Finset.univ : Finset (PublicMode n)) => s.1.val) h
+    · exact congrArg (fun s : Triple (Finset.univ : Finset (PublicMode n)) => s.2) h
   cases t with
   | inl p => exact all (.inl ⟨(lift p.val.1,lift p.val.2),fun h => p.property (inj h)⟩)
   | inr p => exact all (.inr (lift p.1,lift p.2))
