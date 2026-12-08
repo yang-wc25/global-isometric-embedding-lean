@@ -1096,10 +1096,10 @@ private theorem native_performed_comparison_mean_chart_at_column_bounds
   refine ⟨physicalChart,inD,subD,sameSupport,sameStress,sameMetric,sameForcing,sameFrame,sameRow,?_⟩
   intro x hx
   change (‖updated.row x-old.row x‖<η ∧ ‖fderiv ℝ updated.row x-fderiv ℝ old.row x‖<η) ∧ _
-  have near := oldEq.eventuallyEq_of_mem (old.openDomain.mem_nhds (sample hx))
-  have reg := ((old.rowSmooth.contDiffAt (old.openDomain.mem_nhds (sample hx))).differentiableAt (by simp)).congr_of_eventuallyEq near.symm
+  have «near» := oldEq.eventuallyEq_of_mem (old.openDomain.mem_nhds (sample hx))
+  have reg := ((old.rowSmooth.contDiffAt (old.openDomain.mem_nhds (sample hx))).differentiableAt (by simp)).congr_of_eventuallyEq «near».symm
   have paid := rowAt i old.domain old.openDomain old.inside frame strength (fun t ↦ (colsReg t).of_le (by simp)) colsNormal x (observed hx) (sample hx) (fun t ↦ colBound t x hx) reg
-  rw [sameRow,near.eq_of_nhds,near.fderiv_eq]
+  rw [sameRow,«near».eq_of_nhds,«near».fderiv_eq]
   exact paid
 
 
@@ -2232,7 +2232,7 @@ private theorem native_energy_unit_kernel_recovery
     · exact ⟨1,zero_lt_one,fun z hz => (has ⟨z,hz⟩).elim⟩
   obtain ⟨d,hd,lower⟩ := floor
   refine ⟨d/2,half_pos hd,?_⟩
-  intro x F near t ht unit
+  intro x F «near» t ht unit
   let z : W := ⟨(x,t),unit⟩
   have zero : F t=0 := ht
   have price : ‖a z‖≤(d/2)*‖t‖ := by
@@ -2241,7 +2241,7 @@ private theorem native_energy_unit_kernel_recovery
       rw [ContinuousLinearMap.sub_apply,zero,sub_zero]
     rw [←eq]
     exact ((C x-F).le_opNorm t).trans
-      (mul_le_mul_of_nonneg_right ((norm_sub_rev _ _).le.trans near) (norm_nonneg t))
+      (mul_le_mul_of_nonneg_right ((norm_sub_rev _ _).le.trans «near») (norm_nonneg t))
   have inside : z∈good := by
     by_contra hn
     have less : defect z≤d/2 := (div_le_iff₀ (by positivity : 0<1+‖t‖)).mpr
@@ -2300,8 +2300,8 @@ private theorem native_compact_unit_kernel_graph
   obtain ⟨δ,hδ,back⟩ := native_energy_unit_kernel_recovery g pos Ck cont
     (fun x => onto x.val x.property) E ce ep scale ρ hρ
   refine ⟨δ,hδ,?_⟩
-  intro x hx F near v hv unit
-  obtain ⟨u,hu,eu,cost⟩ := back ⟨x,hx⟩ F near v hv unit
+  intro x hx F «near» v hv unit
+  obtain ⟨u,hu,eu,cost⟩ := back ⟨x,hx⟩ F «near» v hv unit
   refine ⟨⟨(x,u),⟨hx,eu,hu⟩⟩,rfl,cost,?_⟩
   change _root_.dist ((x,v):X×S) (x,u)<ρ
   rw [Prod.dist_eq,dist_self,max_eq_right dist_nonneg,dist_eq_norm]
@@ -3389,10 +3389,10 @@ private theorem native_chart_base_on_ball (c : M) (a : Model)
     have off : Φ t-a=b t • (t-a) := by change a+b t • (t-a)-a=_; abel
     change _root_.dist (Φ t) a<r
     rw [dist_eq_norm,off,norm_smul,Real.norm_eq_abs,abs_of_nonneg (b.nonneg' t)]
-    by_cases near : ‖t-a‖<r
-    · exact (mul_le_of_le_one_left (norm_nonneg _) b.le_one).trans_lt near
+    by_cases «near» : ‖t-a‖<r
+    · exact (mul_le_of_le_one_left (norm_nonneg _) b.le_one).trans_lt «near»
     · have out : b.rOut≤_root_.dist t a := by
-        rw [dist_eq_norm]; change 2*r/3≤‖t-a‖; linarith only [le_of_not_gt near,hr]
+        rw [dist_eq_norm]; change 2*r/3≤‖t-a‖; linarith only [le_of_not_gt «near»,hr]
       rw [b.zero_of_le_dist out,zero_mul]
       exact hr
   refine ⟨b.rIn,b.rIn_pos,(extChartAt IM c).symm ∘ Φ,
@@ -3540,14 +3540,14 @@ private theorem native_funded_signed_current_cells
     · intro i l
       obtain ⟨op,owner,sc,_,_,_,use⟩ := cells i l
       refine ⟨op,owner,sc,?_⟩
-      intro z hz p near F cf jet df test st sg ss
-      exact use z hz p near F cf jet df test
+      intro z hz p «near» F cf jet df test st sg ss
+      exact use z hz p «near» F cf jet df test
         (by simpa only [val i z.val z.property] using st) sg ss
     · intro i x hx F jet v hv unit cf df
-      obtain ⟨z,zx,sv,near⟩ := back i x hx F
+      obtain ⟨z,zx,sv,«near»⟩ := back i x hx F
         (cf.le.trans ((min_le_right _ _).trans (dd i))) v hv unit
       obtain ⟨l,owner⟩ := cover i z
-      refine ⟨z,l,owner,zx,near,sv,?_,?_⟩
+      refine ⟨z,l,owner,zx,«near»,sv,?_,?_⟩
       · rw [zx]
         exact cf.trans_le ((min_le_left _ _).trans (rr i))
       · rw [zx]
@@ -4484,9 +4484,9 @@ private theorem native_grouped_frozen_covector
     ((originalChartTensorEquiv material hx).symm Q₀) col nm (bs x) e
   apply observed.unique
   apply phys.congr_of_eventuallyEq
-  have near : ∀ᶠ t in 𝓝 (0:ℝ), curve t∈T.smoothDomain i :=
+  have «near» : ∀ᶠ t in 𝓝 (0:ℝ), curve t∈T.smoothDomain i :=
     step.continuousAt (by rw [zero]; exact openAt)
-  filter_upwards [near] with t ht
+  filter_upwards [«near»] with t ht
   have ang : (T.decode i (curve t)).2.1 = torusLine mark₀.2.1 ω t :=
     funext fun l => Real.Angle.coe_add _ _
   change chartOutputCovector e (nom (curve t) Q₀)=_
@@ -5668,7 +5668,7 @@ private theorem native_funded_grouped_kernel_jet
       chartDesc sectors ord frame nominal regOpen readOpen solved strong ranged marked a center start y hy
   let gathered := fun t : Model => nominal j (liftY t)
   obtain ⟨atKey,smoothGathered,_,_,nearNamed⟩ := reading
-  have near : ∀ᶠ t in 𝓝 y, liftY t∈Tg.smoothDomain j ∧ (liftY t).2.2∈Icc lowerₚ upperₚ ∧
+  have «near» : ∀ᶠ t in 𝓝 y, liftY t∈Tg.smoothDomain j ∧ (liftY t).2.2∈Icc lowerₚ upperₚ ∧
       Tg.decode j (liftY t)=registeredPhysicalPaidMark «D» raw ((ag.chart i).symm (w.point t))
         (terminalWidth:ℝ) (speed ((ag.chart i).symm (w.point t))) ∧
       ∃ Uout : CriticalEmbedding.E qFrame ≃ₗᵢ[ℝ] CriticalEmbedding.E qFrame,
@@ -5676,7 +5676,7 @@ private theorem native_funded_grouped_kernel_jet
     filter_upwards [nearNamed] with t ht
     obtain ⟨U,eq,_⟩ := ht.2.2.2
     exact ⟨ht.1,ht.2.1,ht.2.2.1,U,eq⟩
-  obtain ⟨Lout,readAt⟩ := near.self_of_nhds.2.2.2
+  obtain ⟨Lout,readAt⟩ := «near».self_of_nhds.2.2.2
   have ontoGathered : Surjective (gathered y) := by
     rw [show gathered y=nominal j key from atKey]
     exact ontoNom j key hk
@@ -5686,7 +5686,7 @@ private theorem native_funded_grouped_kernel_jet
     exact ⟨σ,Lout.injective ((readAt σ).symm.trans hσ)⟩
   have maps : ∀ᶠ t in 𝓝 y, ∃ U : CriticalEmbedding.E qFrame ≃L[ℝ] CriticalEmbedding.E qFrame,
       ∀ σ : Str, gathered t σ=U (model t σ) := by
-    filter_upwards [near] with t ht
+    filter_upwards [«near»] with t ht
     obtain ⟨U,hU⟩ := ht.2.2.2
     exact ⟨U.toContinuousLinearEquiv,hU⟩
   obtain ⟨L,readL,readKernel⟩ :=
@@ -5697,7 +5697,7 @@ private theorem native_funded_grouped_kernel_jet
     obtain ⟨σ,rfl⟩ := ontoModel v
     exact (readL σ).symm.trans (readAt σ)
   refine ⟨j,key,liftY,baseAt,chartAt',hk,markAt,liftAt,smoothLift,atKey,smoothGathered,
-    near,ontoModel,Lout,?_,?_⟩
+    «near»,ontoModel,Lout,?_,?_⟩
   · exact ContinuousLinearMap.ext (fun σ => readAt σ)
   · exact fun t σ hσ => (readKernel t σ hσ).trans (agree _)
 
@@ -6213,10 +6213,10 @@ private theorem native_funded_grouped_mean_rooms
     intro one x hx
     let real := terminalPhysicalShape material w fr
     let delta := fun y => real y-model y
-    have near := exactRow.eventuallyEq_of_mem (openV.mem_nhds hx)
+    have «near» := exactRow.eventuallyEq_of_mem (openV.mem_nhds hx)
     have dr : DifferentiableAt ℝ real x :=
       ((old.rowSmooth.contDiffAt (old.openDomain.mem_nhds (vOld hx))).differentiableAt
-        (by simp)).congr_of_eventuallyEq near.symm
+        (by simp)).congr_of_eventuallyEq «near».symm
     have h1 : (1 : ℕ∞ω) ≤ j := by exact_mod_cast one
     have dd : DifferentiableAt ℝ delta x :=
       ((err.1.of_le h1).contDiffAt (openV.mem_nhds hx)).differentiableAt_one
@@ -6226,7 +6226,7 @@ private theorem native_funded_grouped_mean_rooms
     have sub : fderiv ℝ real x-fderiv ℝ model x=fderiv ℝ delta x :=
       (dr.hasFDerivAt.sub dm.hasFDerivAt).fderiv.symm
     change max (_root_.dist (old.row x) (model x)) (_root_.dist (fderiv ℝ old.row x) (fderiv ℝ model x)) ≤ _
-    rw [near.eq_of_nhds,near.fderiv_eq]
+    rw [«near».eq_of_nhds,«near».fderiv_eq]
     change max (_root_.dist (real x) (model x)) (_root_.dist (fderiv ℝ real x) (fderiv ℝ model x)) ≤ _
     apply max_le
     · simpa only [dist_eq_norm,DonorGramJets.nativeScale,pow_zero,one_mul,norm_iteratedFDeriv_zero]
