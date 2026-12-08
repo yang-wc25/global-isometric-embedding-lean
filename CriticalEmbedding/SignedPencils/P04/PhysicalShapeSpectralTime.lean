@@ -165,7 +165,7 @@ theorem exists_full_shape_spectral_time_of_crossing_in (j : S ≃ₗ[ℝ] Symmet
     rw [hx,hx,hf,hf]
     have hq : Q (cut (o,t)) = fun i => ((InnerProductSpace.toDual ℝ C₀.ker).symm (left t i) : S) :=
       funext (hQcenter t)
-    simpa only [tab,fullShapeJetTable,fullShapeJetTableFor,hq,o] using ht
+    simpa only [tab,fullShapeJetTable,fullShapeJetTableFor,hq,o,X₀,F₀,ref,materialShapeTables] using ht
   obtain ⟨q,l,t₀,r₀,μ,hl,hlt,htr,hr,hμ,hXt,hFt,hmt,hzero,hT₀,him₀,hfloor,hctr⟩ :=
     exists_spectral_inputs_of_physical_crossing X F b' o X₀ F₀ a c₀ c₁ (min δ E) (lt_min hδ hE)
       ha hc hac hread hX hF hmatch
@@ -212,7 +212,7 @@ theorem exists_full_shape_spectral_time_of_crossing_in (j : S ≃ₗ[ℝ] Symmet
   let win : Set (J × ℝ) := {y | W y ∧ ratio (y,L)+η < quadraticSurd q ∧
     quadraticSurd q+η < ratio (y,R) ∧ τ y ∈ Ioo L R}
   have nwin : win ∈ 𝓝 o := hW.and (hleft.and (hright.and hτnear))
-  obtain ⟨E',hE',hsmall⟩ := Metric.mem_nhds_iff.mp nwin
+  obtain ⟨E',hE',hsmall⟩ := (Metric.mem_nhds_iff (α := J × ℝ) (x := o) (s := win)).mp nwin
   let ρ := min E (min ρ₀ E') / 2
   have hmin : 0 < min E (min ρ₀ E') := lt_min hE (lt_min hρ₀ hE')
   have hρ : 0 < ρ := half_pos hmin
