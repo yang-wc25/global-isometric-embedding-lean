@@ -1,0 +1,93 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796751963428",
+  "timestamp_utc": "2026-12-08T17:49:06Z",
+  "commit_sha": "1d83324622a311f3dcac43dac6019a26dfb16c60",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.MeanKernelCompatibility",
+    "CriticalEmbedding.Endpoint.ImmersedWeightEndpoint",
+    "CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets",
+    "CriticalEmbedding.Convergence.PhysicalIntegerFeedback",
+    "CriticalEmbedding.SignedPencils.P04.PhysicalShapeSpectralTime"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.MaterialPrimaryTable.operator_zero",
+    "CriticalEmbedding.Endpoint.MaterialPrimaryTable.grade_projection",
+    "CriticalEmbedding.Endpoint.materialMeanDifference_kills_kernel",
+    "CriticalEmbedding.Endpoint.exists_placed_continuousPrimaryMean",
+    "CriticalEmbedding.Endpoint.QuarticInstallationPath.standard_entrance_of_jets",
+    "CriticalEmbedding.Endpoint.exists_immersed_weight_endpoint",
+    "CriticalEmbedding.Endpoint.ReferenceWeightPreparation.immersed_run",
+    "CriticalEmbedding.Endpoint.exists_analytic_tail_for_installed_weights",
+    "CriticalEmbedding.Convergence.exists_terminal_reference_quarters_and_low",
+    "CriticalEmbedding.Convergence.exists_waveform_terminal_entrance_at_order",
+    "CriticalEmbedding.Convergence.exists_waveform_terminal_entrance",
+    "CriticalEmbedding.Convergence.integerFeedbackStressRead_product",
+    "CriticalEmbedding.Convergence.integerReturnRows_finite_budget",
+    "CriticalEmbedding.Convergence.exists_integerReturn_geometry_budget",
+    "CriticalEmbedding.SignedPencils.P04.exists_full_shape_spectral_time_of_crossing",
+    "CriticalEmbedding.SignedPencils.P04.exists_full_shape_spectral_time_of_rank_and_readings"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/MeanKernelCompatibility.lean": {
+      "bytes": 39177,
+      "git_blob_sha": "f622d3495610c87f3c150ac7380868e5a89b1bbb"
+    },
+    "CriticalEmbedding/Endpoint/ImmersedWeightEndpoint.lean": {
+      "bytes": 37279,
+      "git_blob_sha": "0b38a79367a641a94d1fbcd530f55f28baa7882d"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalReferenceJets.lean": {
+      "bytes": 49848,
+      "git_blob_sha": "12c0b4695d4ebd65863e9a40822b93186e18a086"
+    },
+    "CriticalEmbedding/Convergence/PhysicalIntegerFeedback.lean": {
+      "bytes": 40910,
+      "git_blob_sha": "2e1252968edd7786e9d3331223584b1e3ae38bdf"
+    },
+    "CriticalEmbedding/SignedPencils/P04/PhysicalShapeSpectralTime.lean": {
+      "bytes": 36130,
+      "git_blob_sha": "a7f2e510471a8c298523443d50cde73326b0f0c0"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.MeanKernelCompatibility CriticalEmbedding.Endpoint.ImmersedWeightEndpoint CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets CriticalEmbedding.Convergence.PhysicalIntegerFeedback CriticalEmbedding.SignedPencils.P04.PhysicalShapeSpectralTime",
+      "exit_code": 1,
+      "duration_sec": 141.92,
+      "output_bytes": 801808
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 197.48
+}
