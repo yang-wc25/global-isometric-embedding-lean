@@ -1,0 +1,98 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796753641695",
+  "timestamp_utc": "2026-12-08T18:23:22Z",
+  "commit_sha": "436ef63e6fefc9d3036ebc0e9738cb7876b4dfb2",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 8,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeFullRankElection",
+    "CriticalEmbedding.Convergence.PhysicalIntegerHomogeneity",
+    "CriticalEmbedding.Convergence.PhysicalFeedbackWindows",
+    "CriticalEmbedding.Convergence.PhysicalTerminalShapeRows",
+    "CriticalEmbedding.SignedPencils.P03.PhysicalDefinitePlanes",
+    "CriticalEmbedding.Coefficients.NativeSmoothedShapeElection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_full_rank",
+    "CriticalEmbedding.Convergence.scaledPlacedIntegerMode",
+    "CriticalEmbedding.Convergence.integerCarrierEnvelopes_source_smul",
+    "CriticalEmbedding.Convergence.integerCarrier_normalized_placement",
+    "CriticalEmbedding.Convergence.restoredIntegerUnitPacket",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.feedback_windows",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.feedback_rows",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.integerReturn_fees",
+    "CriticalEmbedding.Convergence.exists_four_part_terminal_row_floor",
+    "CriticalEmbedding.Convergence.exists_terminal_smoothed_shape_floor",
+    "CriticalEmbedding.SignedPencils.P03.exists_two_signed_highNodes_of_inertia",
+    "CriticalEmbedding.SignedPencils.P03.exists_signed_exact_point_on_elected_plane",
+    "CriticalEmbedding.SignedPencils.P03.elect_material_both_signed_highNodes",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.material_grid_det_in_purchased_atlas",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.material_grid_det_on_measured_ball",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.material_grid_det_from_registered_reference"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeFullRankElection.lean": {
+      "bytes": 13453,
+      "git_blob_sha": "d6bf14b1f55f2fd9900165b27837ad1e0c2b932c"
+    },
+    "CriticalEmbedding/Convergence/PhysicalIntegerHomogeneity.lean": {
+      "bytes": 26850,
+      "git_blob_sha": "b5ae1accb10996746f9bf56a47cdff2710c8d050"
+    },
+    "CriticalEmbedding/Convergence/PhysicalFeedbackWindows.lean": {
+      "bytes": 19638,
+      "git_blob_sha": "0c8969e7721e7355a654a8a71cb9d1b277e3c6f9"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalShapeRows.lean": {
+      "bytes": 38640,
+      "git_blob_sha": "4d1b5ced1a57a395445cd4d854d3c8e669b653f5"
+    },
+    "CriticalEmbedding/SignedPencils/P03/PhysicalDefinitePlanes.lean": {
+      "bytes": 20693,
+      "git_blob_sha": "b66f6f99ed5b1ce8ae45b67e1be2f0a19614be5d"
+    },
+    "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean": {
+      "bytes": 2315041,
+      "git_blob_sha": "e269e8b0c6aa7d607614811b2b19228922000c89"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeFullRankElection CriticalEmbedding.Convergence.PhysicalIntegerHomogeneity CriticalEmbedding.Convergence.PhysicalFeedbackWindows CriticalEmbedding.Convergence.PhysicalTerminalShapeRows CriticalEmbedding.SignedPencils.P03.PhysicalDefinitePlanes CriticalEmbedding.Coefficients.NativeSmoothedShapeElection",
+      "exit_code": 1,
+      "duration_sec": 547.63,
+      "output_bytes": 2217083
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 596.97
+}
