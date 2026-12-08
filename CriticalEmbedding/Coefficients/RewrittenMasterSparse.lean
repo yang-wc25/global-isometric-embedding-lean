@@ -113,19 +113,22 @@ theorem rewritten_master_graph (hn : 9≤n) (pos : 0<n)
   let K := activeOrdinary allName z
   let split : Fin v ≃ W ⊕ PhysicalVertices n Empty := e.trans splitOrdinary
   let rows := retainedRows split K
-  let S := fullStar (oldStar (oldIncidence pos)) layout
+  let S : PhysicalVertices n W → Finset (PhysicalVertices n W) :=
+    fullStar (oldStar (oldIncidence pos)) layout
   let star (i : Fin v) := (S (e i)).map e.symm.toEmbedding
   let g := trim star rows
   have degree (i : Fin v) : (star i).card ≤ Δ+1 := by
     rw [show (star i).card = (S (e i)).card from Finset.card_map _]
-    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (by omega)
-  have hactive := padded_active_bound o reduced allName w
-  rw [show genuineActive o reduced w = activeOrdinary name w from genuineActive_original o name w,activeOrdinary_card] at hactive
+    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (Nat.le_succ _)
   have hA : Fintype.card (RetainedPlanePoint n) ≤ 36*n := by
     have hp := oldVertexCount_le pos
     rw [Nat.card_sum,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at hp
     omega
-  have hkeep : K.card ≤ 39*n := by change K.card ≤ _ at hactive; omega
+  have hkeep : K.card ≤ 39*n := by
+    have counts := padded_active_bound o (name.trans (fullEquiv o)) allName w
+    rw [genuineActive_original] at counts
+    have original : (activeOrdinary name w).card ≤ 3*n := (activeOrdinary_card name w).le.trans hw
+    exact counts.trans ((Nat.add_le_add original hA).trans (by omega))
   have hrows : rows.card ≤ 7000039*n := by
     have h := retainedRows_card split K
     have hs := special_card_le pos
@@ -195,11 +198,14 @@ theorem reduced_master_rank (hn : 9≤n) (pos : 0<n)
   let Z := paddedSquare f D
   have sym : D.IsSymm := masterEquation_symm _ _ _ _ _ _ _ _
   have hZ : Z.IsSymm := by
-    change (selection f * D * (selection f).transpose).transpose = _
-    rw [Matrix.transpose_mul,Matrix.transpose_mul,Matrix.transpose_transpose,sym.eq,Matrix.mul_assoc]
+    change (selection f * D * (selection f).transpose).transpose =
+      selection f * D * (selection f).transpose
+    simp only [Matrix.transpose_mul,Matrix.transpose_transpose,sym.eq,Matrix.mul_assoc]
   have hz := (congruence_reindex e P Z).trans ((evaluate_paddedSquare f P D).trans hzero)
   have rank := tested g (Z.submatrix e e) (hZ.submatrix e) (hg h u v') hz
-  rwa [Z.rank_submatrix e e,paddedSquare_rank] at rank
+  have unchanged : (Z.submatrix e e).rank = D.rank :=
+    (Z.rank_submatrix e e).trans (paddedSquare_rank f D)
+  exact unchanged.ge.trans rank
 
 section Material
 

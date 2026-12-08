@@ -122,19 +122,28 @@ theorem elect_protected_integer_geometry (pos : 0 < n) (htail : 6400*(2048+1) �
   let Δ := extendedDegree (oldDegree n)
   let K := 10000*(Δ+1)
   let E₀ := Edge (oldIncidence pos)
-  let S (j : Type*) [Fintype j] := {w : CharacterNumbers n U V (Bank n) | smallNumericalRegisters (J := j) K w}
   have htail : sparseCommonTail C ≤ n := (le_max_left _ _).trans hg
   have hcap : (absoluteSmallPivotRegisterCapacity C).choose ≤ n := by dsimp [sparseCommonTail] at htail; omega
   have hΔ : Δ ≤ C*(Nat.sqrt n+1) := (retained_extendedDegree pos).trans (Nat.mul_le_mul_right _ (by norm_num [C]))
   have hK : K ≤ selectedRegisterWidth n := ((absoluteSmallPivotRegisterCapacity C).choose_spec n hcap Δ hΔ).trans (min_le_left _ _)
-  have cap {A : Type*} [Fintype A] (i : Fin (selectedRegisterWidth n) ↪ A) : K ≤ Fintype.card A :=
-    hK.trans (by simpa using Fintype.card_le_of_injective i i.injective)
-  let W₀ := W ∩ S (Free n I₀)
-  have h₀ : IsOpen W₀ := hW.inter (smallNumericalRegisters_open _)
-  have hn₀ := smallNumericalRegisters_in_open (J := Free n I₀) K (cap u₀) (cap v₀) (cap v₀) W hW hne
-  let W₁ := W₀ ∩ S (Free n (I₀ ⊕ E₀))
-  have h₁ : IsOpen W₁ := h₀.inter (smallNumericalRegisters_open _)
-  obtain ⟨z,hz⟩ := smallNumericalRegisters_in_open (J := Free n (I₀ ⊕ E₀)) K (cap u₀) (cap v₀) (cap v₀) W₀ h₀ hn₀
+  have hu : K ≤ Fintype.card U :=
+    hK.trans (by simpa only [Fintype.card_fin] using Fintype.card_le_of_injective u₀ u₀.injective)
+  have hv : K ≤ Fintype.card V :=
+    hK.trans (by simpa only [Fintype.card_fin] using Fintype.card_le_of_injective v₀ v₀.injective)
+  let W₀ : Set (CharacterNumbers n U V (Bank n)) :=
+    W ∩ {w | smallNumericalRegisters (J := Free n I₀) K w}
+  have h₀ : IsOpen W₀ := hW.inter (smallNumericalRegisters_open (J := Free n I₀) K)
+  have hn₀ : W₀.Nonempty := smallNumericalRegisters_in_open
+    (O := OldLine n) (U := U) (A := Bank n) (L := V) (B := Bank n) (R := V)
+    (J := Free n I₀) K hu hv hv W hW hne
+  let W₁ : Set (CharacterNumbers n U V (Bank n)) :=
+    W₀ ∩ {w | smallNumericalRegisters (J := Free n (I₀ ⊕ E₀)) K w}
+  have h₁ : IsOpen W₁ :=
+    h₀.inter (smallNumericalRegisters_open (J := Free n (I₀ ⊕ E₀)) K)
+  have hn₁ : W₁.Nonempty := smallNumericalRegisters_in_open
+    (O := OldLine n) (U := U) (A := Bank n) (L := V) (B := Bank n) (R := V)
+    (J := Free n (I₀ ⊕ E₀)) K hu hv hv W₀ h₀ hn₀
+  obtain ⟨z,hz⟩ := hn₁
   have nh : (num ⁻¹' W₁).Nonempty := ⟨num.symm z,by simpa using hz⟩
   have freq := frequently_ae_mem_iff.mpr (((h₁.preimage num.continuous).measure_pos volume nh).ne')
   obtain ⟨u,hu,hglobal⟩ := (freq.and_eventually main).exists

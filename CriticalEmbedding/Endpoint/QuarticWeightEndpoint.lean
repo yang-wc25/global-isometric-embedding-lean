@@ -305,8 +305,6 @@ theorem RecordedWeightResult.packetSeries {K L : ℕ → Fin 4 → ℝ≥0} {β 
     exact tsum_congr fun j ↦ congrArg (fun U : M → V ↦ σ • U x) (move j)
   exact same ▸ metric
 
-variable [CompactSpace M] [T2Space M]
-
 /-- The physical installation and the weight-labelled run issue from the
 same terminal map. The common material scale is a field of the installation. -/
 def InstalledWeightResult (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
@@ -316,11 +314,15 @@ def InstalledWeightResult (g auxiliary : MetricData) (A : BufferedScalarAtlas ι
     (T : QuarticInstallationPath A g raw (B.block 0).grade (installedQuarticAmplitude A B analytic ρ hρ)
       allowance) : Prop :=
   let h := installedQuarticAmplitude A B analytic ρ hρ
-  let seed := installedQuarticAmplitude_spec A B analytic hα ρ hρ
   let cap := finiteExitCap A B analytic ρ hρ
+  let caps : ∀ r,0<cap r := fun r =>
+    (finiteExitCap_spec A B (fun _ ↦ 0) ⟨1,zero_lt_one⟩ le_rfl analytic hα ρ hρ r).1
+  let seed := physicalInitialAmplitude_spec A B.block cap ρ hρ caps
   ∃ I : FiniteInstallationTo auxiliary (P ∘ T.F 0) P (T.F T.m) (cb / 2) (db / 4),
     I.K = T.m ∧ I.F = T.F ∧ I.U = (fun j ↦ T.F (j + 1) - T.F j) ∧
-    RecordedWeightResult A T.c T.s T.scale_le_one B.block g (T.F T.m) K L β cap ρ T.μ h seed.1 seed.2.1
+    RecordedWeightResult A T.c T.s T.scale_le_one B.block g (T.F T.m) K L β cap ρ T.μ h seed.1 (seed.2.1.trans_lt (by norm_num))
+
+variable [CompactSpace M] [T2Space M]
 
 theorem InstalledWeightResult.installedQuartic {g auxiliary : MetricData} {A : BufferedScalarAtlas ι n M}
     {B : PhysicalTransferBlocks A} {P : V →L[ℝ] E a} {raw : M → V} {cb db : ℝ}

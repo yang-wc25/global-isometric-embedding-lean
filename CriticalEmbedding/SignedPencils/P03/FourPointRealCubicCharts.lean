@@ -215,30 +215,74 @@ private def FourMovedConclusion (t : FourKernelParameter W C u R L P pick a) (H 
     (∀ i, rightAt W C' (u i) = rightAt W C (u i)) ∧
     ((∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) → H)
 
+private theorem real_common_coordinates (T : Type*) [AddCommGroup T]
+    [Module ℝ T] [FiniteDimensional ℝ T] (x : T) :
+    fourPointCoordinates ℝ T x=realRowCoordinates T x := rfl
+
+/-- Keep the original common measurement and only the right and left
+frame data needed by the four real cubic tests. -/
+private def CommonRealMotion (t : FourKernelParameter W C u R L P pick a) : Prop :=
+  ∃ G : W →ₗ[ℝ] E,Function.Surjective G ∧ finrank ℝ G.ker=finrank ℝ C.ker ∧
+    (∀ w, w∈G.ker ↔ ∃ k:C.ker,(k:W)+fourDisplacement W C u R L P pick a t k=w) ∧
+    (∀ i,rightAt W G (u i)=rightAt W C (u i)) ∧
+    ∀ i,∃ B : Basis (Fin r) ℝ (leftAt W G (u i)),∀ j,
+      ((B j:G.ker):W)=((L i j:C.ker):W)+(t.1 (i,j):W)
+
+private def commonRealMotionWindow (hC : Function.Surjective C) :
+    Set (RealRowCoordinates (FourKernelParameter W C u R L P pick a)) :=
+  (fourPoint_common_kernel_neighborhood (𝕂:=ℝ) (X:=X) (E:=E) (r:=r) W C u R L P pick a hC).choose
+
+private theorem commonRealMotionWindow_open (hC : Function.Surjective C) :
+    IsOpen (commonRealMotionWindow W C u R L P pick a hC) ∧
+    0∈commonRealMotionWindow W C u R L P pick a hC := by
+  classical
+  let witness := fourPoint_common_kernel_neighborhood (𝕂:=ℝ) (X:=X) (E:=E) (r:=r) W C u R L P pick a hC
+  exact ⟨witness.choose_spec.1,witness.choose_spec.2.1⟩
+
+private theorem commonRealMotion_at (hC : Function.Surjective C)
+    (t : FourKernelParameter W C u R L P pick a)
+    (ht : realRowCoordinates _ t∈commonRealMotionWindow W C u R L P pick a hC) :
+    CommonRealMotion W C u R L P pick a t := by
+  classical
+  let witness := fourPoint_common_kernel_neighborhood (𝕂:=ℝ) (X:=X) (E:=E) (r:=r) W C u R L P pick a hC
+  have mt : fourPointCoordinates ℝ (FourKernelParameter W C u R L P pick a) t∈witness.choose := by
+    rw [real_common_coordinates]
+    exact ht
+  have moved := witness.choose_spec.2.2 t mt
+  exact ⟨moved.choose,moved.choose_spec.1,moved.choose_spec.2.1,moved.choose_spec.2.2.1,
+    fun i => (moved.choose_spec.2.2.2.2.1 i).1,moved.choose_spec.2.2.2.2.2.1⟩
+
+private theorem real_row_failure_of_moved (t : FourKernelParameter W C u R L P pick a)
+    (G : W→ₗ[ℝ] E) (i : Fin 4) (same : rightAt W G (u i)=rightAt W C (u i))
+    (B : Basis (Fin r) ℝ (leftAt W G (u i)))
+    (values : ∀ j,((B j : G.ker) : W)=((L i j : C.ker) : W)+(t.1 (i,j) : W))
+    (fail : allPairsCubicFailure W G (u i) (fun j => (β j:X)) mask) :
+    FourRowFailure W C u R L P pick β mask i (fun j => t.1 (i,j)) := by
+  classical
+  let b (ν : Fin 2) : rightAt W G (u i) := ⟨(R i (pick ν):X),by rw [same]; exact (R i (pick ν)).property⟩
+  have h := intrinsic_failure_implies_real_stressCubicColumn_bad W G (u i) P β mask B b fail
+  have he : (fun k => ((B k : G.ker) : W))=fun k => ((L i k : C.ker) : W)+(t.1 (i,k) : W) :=
+    funext values
+  rw [he] at h
+  exact h
+
 private theorem fourMovedChartWindow (hC : Function.Surjective C) :
     let Θ := FourKernelParameter W C u R L P pick a
     ∃ U : Set (RealRowCoordinates Θ),IsOpen U ∧ 0 ∈ U ∧
       ∀ hit : Θ → Prop,
         (∀ t : Θ,(∀ i, FourRowFailure W C u R L P pick β mask i (fun j => t.1 (i,j))) → hit t) →
         ∀ t : Θ,realRowCoordinates Θ t ∈ U → FourMovedConclusion W C u R L P pick a β mask t (hit t) := by
-  classical
-  obtain ⟨U,hU,h₀,hmove⟩ := fourPoint_common_kernel_neighborhood W C u R L P pick a hC
-  refine ⟨U,hU,h₀,?_⟩
+  intro Θ
+  have opened := commonRealMotionWindow_open W C u R L P pick a hC
+  refine ⟨commonRealMotionWindow W C u R L P pick a hC,opened.1,opened.2,?_⟩
   intro hit covers t ht
-  obtain ⟨C',hC',hd,hgraph,_,hr,hL,_,_⟩ := hmove t ht
-  refine ⟨C',hC',hd,hgraph,fun i => (hr i).1,?_⟩
-  intro hall
+  obtain ⟨G,onto,dim,graph,rights,lefts⟩ := commonRealMotion_at W C u R L P pick a hC t ht
+  refine ⟨G,onto,dim,graph,rights,?_⟩
+  intro fails
   apply covers t
   intro i
-  obtain ⟨B,hB⟩ := hL i
-  let b (ν : Fin 2) : rightAt W C' (u i) := ⟨(R i (pick ν) : X),by
-    rw [(hr i).1]
-    exact (R i (pick ν)).property⟩
-  have hbad := intrinsic_failure_implies_real_stressCubicColumn_bad W C' (u i) P β mask B b (hall i)
-  have he : (fun j => ((B j : C'.ker) : W)) =
-      fun j => ((L i j : C.ker) : W) + (t.1 (i,j) : W) := funext hB
-  rw [he] at hbad
-  exact hbad
+  obtain ⟨B,values⟩ := lefts i
+  exact real_row_failure_of_moved W C u R L P pick a β mask t G i (rights i) B values (fails i)
 
 private theorem assemble_four_chart_window {I T Y : Type*} [TopologicalSpace Y] [Zero Y]
     (coord : T → Y) (bad : T → Prop) (moved : T → Prop → Prop)
