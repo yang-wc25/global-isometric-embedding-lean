@@ -6830,3 +6830,114 @@ theorem exists_global_even_dim_normal_sections_with_balanced_component_indices {
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper CriticalEmbedding.NewBatch10
+open scoped ContDiff Topology
+
+/-- The orthogonal projection onto the part of the stabilized normal space
+perpendicular to a smooth unit normal field varies smoothly. -/
+theorem contMDiff_stabilized_residual_normal_projection {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hunit : ∀ x, ‖N x‖ = 1)
+    (horiz : ∀ x, (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x) :
+    let I := 𝓘(ℝ,PreEu n)
+    let G := PreStab (2*n)
+    let ν := fun x ↦ normalSpace (I := I) i x
+    let W := fun x ↦ (ν x).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+    ContMDiff I 𝓘(ℝ,G →L[ℝ] G) ∞ (fun x ↦ (W x).starProjection) := by
+  intro I G ν W
+  let V := PreEu (2*n)
+  let C := fun x ↦ (ν x).comap (WithLp.fstL 2 ℝ V ℝ).toLinearMap
+  let Q (x : M) (w : G) : G := WithLp.toLp 2 ((ν x).starProjection w.fst,w.snd)
+  have hν : ContMDiff I 𝓘(ℝ,V →L[ℝ] V) ∞ (fun x ↦ (ν x).starProjection) :=
+    smooth_immersion_normal_projection (I := I) i hi hinj
+  have hQ (w : G) : ContMDiff I 𝓘(ℝ,G) ∞ (fun x ↦ Q x w) := by
+    have hfirst : ContMDiff I 𝓘(ℝ,V) ∞ (fun x ↦ (ν x).starProjection w.fst) :=
+      hν.clm_apply contMDiff_const
+    have hlast : ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun _ : M ↦ w.snd) := contMDiff_const
+    let toStab : (V × ℝ) →L[ℝ] G :=
+      (WithLp.prodContinuousLinearEquiv 2 ℝ V ℝ).symm.toContinuousLinearMap
+    exact (ContinuousLinearMap.contMDiff toStab).comp (hfirst.prodMk_space hlast)
+  have hproj (x : M) (w : G) :
+      (W x).starProjection w = unitNormalProjection (N x) (Q x w) := by
+    apply Submodule.eq_starProjection_of_mem_of_inner_eq_zero (K := W x)
+    · constructor
+      · change Q x w - inner ℝ (N x) (Q x w) • N x ∈ C x
+        have hcQ : Q x w ∈ C x := (ν x).starProjection_apply_mem w.fst
+        have hcN : N x ∈ C x := horiz x
+        exact (C x).sub_mem hcQ ((C x).smul_mem _ hcN)
+      · exact unitNormalProjection_mem (N x) (hunit x) (Q x w)
+    · intro y hy
+      have horth : inner ℝ (w - Q x w) y = 0 := by
+        rw [WithLp.prod_inner_apply]
+        change inner ℝ (w.fst - (ν x).starProjection w.fst) y.fst +
+          inner ℝ (w.snd - w.snd) y.snd = 0
+        rw [Submodule.starProjection_inner_eq_zero (K := ν x) w.fst y.fst hy.1,
+          sub_self, inner_zero_left, add_zero]
+      have hsplit : w - unitNormalProjection (N x) (Q x w) =
+          (w-Q x w) + (Q x w - unitNormalProjection (N x) (Q x w)) := by abel
+      rw [hsplit,inner_add_left,horth,zero_add,unitNormalProjection_eq_starProjection (N x) (hunit x)]
+      exact Submodule.starProjection_inner_eq_zero (K := (ℝ ∙ N x)ᗮ) _ _ hy.2
+  intro x
+  apply (manifold_finite_operator_smooth_iff (I := I) (fun y ↦ (W y).starProjection) x).2
+  intro w
+  have hfun : (fun y ↦ (W y).starProjection w) =
+      (fun y ↦ unitNormalProjection (N y) (Q y w)) := funext (fun y ↦ hproj y w)
+  rw [hfun]
+  exact ((contMDiff_unitNormalProjection N hN).clm_apply (hQ w)) x
+
+/-- Smooth a continuous nonvanishing residual normal section while preserving its
+values on a closed set where it is already smooth on a neighborhood. -/
+theorem exists_smooth_nonvanishing_stabilized_residual_section_eqOn {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    [SigmaCompactSpace M] [T2Space M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hunit : ∀ x, ‖N x‖ = 1)
+    (horiz : ∀ x, (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (s : M → PreStab (2*n)) (hs : Continuous s) (hs0 : ∀ x, s x ≠ 0)
+    {K U : Set M} (hK : IsClosed K) (hU : U ∈ 𝓝ˢ K)
+    (hsU : ContMDiffOn 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ s U) :
+    let W := fun x ↦ (normalSpace (I := 𝓘(ℝ,PreEu n)) i x).comap
+      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+    (∀ x, s x ∈ W x) → ∃ g : M → PreStab (2*n),
+      ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ g ∧ Set.EqOn g s K ∧
+      (∀ x, g x ∈ W x) ∧ (∀ x, g x ≠ 0) ∧ ∀ x, dist (g x) (s x) < ‖s x‖ / 2 := by
+  classical
+  intro W hmem
+  let I := 𝓘(ℝ,PreEu n)
+  let P := fun x : M ↦ (W x).starProjection
+  have hP : ContMDiff I 𝓘(ℝ,PreStab (2*n) →L[ℝ] PreStab (2*n)) ∞ P :=
+    contMDiff_stabilized_residual_normal_projection i hi hinj N hN hunit horiz
+  obtain ⟨u, hu, hKval, _⟩ :=
+    Continuous.exists_contMDiff_approx_and_eqOn I (⊤ : ℕ∞) hs (hs.norm.div_const (2 : ℝ))
+      (fun x ↦ half_pos (norm_pos_iff.mpr (hs0 x))) hK hU hsU
+  let g := fun x : M ↦ P x (u x)
+  have hfix (x : M) : P x (s x) = s x :=
+    Submodule.starProjection_eq_self_iff.mpr (hmem x)
+  have hclose (x : M) : dist (g x) (s x) < ‖s x‖ / 2 := by
+    refine lt_of_le_of_lt ?_ (hu x)
+    calc
+      dist (g x) (s x) = ‖P x (u x - s x)‖ := by
+        change dist (P x (u x)) (s x) = ‖P x (u x - s x)‖
+        rw [dist_eq_norm, map_sub, hfix x]
+      _ ≤ ‖u x - s x‖ := (W x).norm_starProjection_apply_le _
+      _ = dist (u x) (s x) := (dist_eq_norm _ _).symm
+  refine ⟨g, hP.clm_apply u.contMDiff, ?_, fun x ↦ (W x).starProjection_apply_mem _, ?_, hclose⟩
+  · intro x hx
+    change P x (u x) = s x
+    rw [hKval hx, hfix x]
+  · intro x hzero
+    have h := hclose x
+    rw [hzero, dist_zero_left] at h
+    linarith [norm_nonneg (s x)]
+
+end CriticalEmbedding.Stress
+end
