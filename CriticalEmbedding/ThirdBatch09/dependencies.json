@@ -5684,6 +5684,70 @@
           "audit": "Check source-boundary germs, true covector reconstruction, both observer slots and the remaining full-recursion price obligations."
         },
         "native_status": "No body or new native request in this freeze; all 41 existing MTJ exports remain UNVERIFIED in one pending node. The six known upstream blockers were unchanged at d35cc544; 22 earlier acceptances remain frozen."
+      },
+      "native_center_integral_extension": {
+        "status": "Complete 27-line head (25 declaration lines plus two documentation lines) and five-step DAG frozen before body. Canonical source still contains the same 41 unverified exports; export42's independently frozen body is being reviewed.",
+        "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude",
+        "public_header": "/-- The original native physical amplitude is the same center integral of one fixed\npositive-width global family, with the original angular laws and one volume factor. -/\ntheorem SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude\n    {n k : ℕ} {ι M I P : Type*} {S : Type}\n    [Fintype ι] [Fintype I] [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [MeasurableSpace P] [BorelSpace P]\n    {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}\n    {σ : ℝ} {F : M → E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}\n    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}\n    (G : SpatialGaussianFamily A I)\n    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))\n    (a : I) (t : MeanIntensityField A) (d : {v : ℝ // 0 < v}) :\n    let L := G.mother pol a\n    let τ := fun x : E n ↦ L.siteIntensity t x * L.centerJacobian x\n    let intensity := fun (x : E n) (θ : ↥Kθ) ↦ τ x * L.scalar (d : ℝ) x 0 θ\n    let family := fun x : E n ↦ ((G.plan a).family (d : ℝ) x).reweight (intensity x)\n    let ν : Measure (E n) := ENNReal.ofReal (((d : ℝ)^n)⁻¹) • volume\n    let read : StrongDual ℝ S →L[ℝ] ChartForm (E n) :=\n      (normalMeanStressReader D.stress).comp L.transport.toContinuousLinearMap\n    (∀ x ∈ D.domain, ∀ θ : ↥Kθ, 0 ≤ intensity x θ) →\n      (fun z : E n ↦ ∫ x : E n, ∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z\n        ∂(L.siteLaw x) ∂ν) =\n      (fun z : E n ↦ read (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ)\n        ∂L.nativeMeasure))",
+        "new_imports": [],
+        "new_private_headers": [],
+        "source_reuse_commit": "f8753e33c1b525a177702ca684bd25aa0e54f29e",
+        "dag": [
+          {
+            "id": "native_center.same_gaussian_family",
+            "needs": [
+              "The original G.mother/measureData with nativeMeasure=volume and same plan.family",
+              "materialFromEnergy's observation x+d*y and scalar independent of offset",
+              "The original siteIntensity and centerJacobian with actual total product nonnegative on D.domain"
+            ],
+            "gives": "Fix one genuine positive d and one actual global pair family(x) for all observation points. Outside D.domain, the original site is none so siteIntensity and the total weight vanish; no global active-center assumption."
+          },
+          {
+            "id": "native_center.same_physical_amplitude",
+            "needs": [
+              "MaterialPrimarySource.atNativeCenter updates only center",
+              "The original physicalAmplitude and physicalKernel"
+            ],
+            "gives": "For each observation z the actual old physical amplitude equals H(z-d*y,y), where H(x,y)=siteIntensity(x)*Jacobian(x) times the original angular integral of physicalKernel(x,y,theta,d). Updating the center preserves positions, law, transport and native measure."
+          },
+          {
+            "id": "native_center.original_volume",
+            "needs": [
+              "shiftedBanachSource_original_volume for the same d>0 and original Euclidean volume",
+              "integral_smul_measure and the exact nonnegative real factor (d^n)^(-1)"
+            ],
+            "gives": "Change original offsets to actual physical centers once. The outer center measure is exactly ENNReal.ofReal((d^n)^(-1))*volume. It is not arbitrary nu and need not be finite. No repeated scalar normalization, and n=0 is retained."
+          },
+          {
+            "id": "native_center.injective_whole_reader",
+            "needs": [
+              "normalMeanStressReader at the same D.stress",
+              "D.nativeSlotMap_injective and the same transport equivalence",
+              "Pinned Mathlib LinearMap.injective_iff_antilipschitz and ContinuousLinearMap.integral_comp_comm'"
+            ],
+            "gives": "The complete Cov-to-ChartForm read is injective and finite dimensional, so it commutes with the original two totalized Bochner integrals even without an added Integrable input. This is not valid for an arbitrary scalar slot projection or an arbitrary ChartForm-to-Cov reader."
+          },
+          {
+            "id": "native_center.pointwise_physical_identity",
+            "needs": [
+              "Original physicalKernel and transport.apply_symm_apply",
+              "The exact identity x+d*siteOffset(d,z,x)=z",
+              "Actual fixed total-weight chartMean_reweight and the original all-point tensor read"
+            ],
+            "gives": "The center and native-amplitude sides are equal as whole ChartForm-valued functions on all owner coordinates. Every within jet follows by congruence of functions. No exchange of observation derivatives with integration or numerical estimate is claimed."
+          }
+        ],
+        "normalization": "The same fixed d occurs in positions, physicalKernel, shiftedCenter, siteOffset and outer measure. A center-dependent d requires a different change-of-variables argument. The degree n factor appears once, in nu.",
+        "exact_owner_scope": "The conclusion uses the original owner chart site.chart i for every coordinate z, not every foreign chart. A foreign observer requires the true transition, including both direction slots and actual overlap/zero support conditions.",
+        "signs_and_densities": "tau(x) is the original signed siteIntensity(t,x) times original centerJacobian(x), inside the center integral. Only the actual product tau(x)*scalar(d,x,0,theta) on D.domain is assumed nonnegative. The law already contains its original angular density; no absolute value, normalized replacement, missing Jacobian or second density is inserted.",
+        "integrability_boundary": "The whole-reader anti-Lipschitz argument preserves totalized Bochner integrals and does not establish genuine integrability. The original continuumTaylor_remainder still requires its actual angular/center L1, regularity, derivative envelopes and remainder prices. Scalar slot evaluation cannot replace the full injective reader in the proof.",
+        "width_boundary": "No cap, plateau, positive mass or full-space active-domain hypothesis is added to this exact identity. At an inadmissible width the original plan.family is the original zero family on both sides; this says nothing about achieving a useful target or price at that width.",
+        "roles": {
+          "proof": "Independent source review after the same all-observer cut identity; no duplicate declarations.",
+          "reuse_bridge": "Implement the exact frozen center-volume identity with same whole reader and old physical amplitude.",
+          "audit": "Check original Jacobian/angle density/volume accounting, the all-owner-coordinate scope and totalized-integral limits."
+        },
+        "native_status": "Only the head is frozen here. All 41 current canonical exports remain UNVERIFIED in one pending node, the 22 earlier acceptances are unchanged, and the sole MTJ build failed upstream before target/query."
       }
     }
   ],

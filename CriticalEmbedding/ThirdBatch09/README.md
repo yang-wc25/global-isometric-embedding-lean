@@ -5566,3 +5566,95 @@ instances. The source remains the exact 41-export module in this
 freeze, all UNVERIFIED, one pending node. The old 22 accepted nodes
 and the sole upstream-failed MTJ native run are unchanged. Theorem1,
 PrescribedMetricTarget and the complete build remain OPEN.
+
+## Original native volume to actual center integral: complete interface freeze
+
+This next identity connects the actual physicalAmplitude used by C's
+continuumTaylor_remainder to the same whole ChartForm center integral
+used in export41. The 27-line complete head, including two documentation
+lines, is frozen before body. It is independent of the new full-cut
+observer identity and reuses the existing original volume formula.
+
+The actual Gaussian mother ignores the observation offset in its
+scalar, so one reweighted global pair is fixed for each center x.
+Its total coefficient is the original signed siteIntensity times
+the original centerJacobian times that scalar. The original law
+retains its own angular density. Nonnegativity is paid for precisely
+that product on D.domain. Outside the domain the original site is
+none, so its intensity is zero; no outside active field is invented.
+
+At each observation z, atNativeCenter z updates only the old center.
+The actual physicalAmplitude therefore reads H(z-d*y,y) with the same
+physicalKernel, original angular law, global fields, transport and
+native measure. shiftedBanachSource_original_volume performs exactly
+the affine change from y to physical center x. Its factor d^(-n)
+is stored once in nu; the width d is the same everywhere. This does
+not apply unchanged to a center-dependent width or an arbitrary
+external spatial law.
+
+The complete stress-covector-to-ChartForm read is injective: equality
+of all original basis-pair readings implies equality by the actual
+D.nativeSlotMap_injective. Compose with the original transport,
+then use the pinned Mathlib finite-dimensional anti-Lipschitz theorem
+and integral_comp_comm'. This preserves totalized Bochner integrals
+without adding an unrelated Integrable input. A single scalar
+evaluation is not injective and cannot replace this step.
+
+Finally x+d*siteOffset(d,z,x)=z and the same chartMean_reweight
+identify the whole physical tensor inside the original integrals.
+The resulting equality is a full function equality in owner-chart
+coordinates. Arbitrary within derivatives follow by congruence,
+without another public wrapper or moving derivatives under integrals.
+
+```lean
+/-- The original native physical amplitude is the same center integral of one fixed
+positive-width global family, with the original angular laws and one volume factor. -/
+theorem SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude
+    {n k : ℕ} {ι M I P : Type*} {S : Type}
+    [Fintype ι] [Fintype I] [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [MeasurableSpace P] [BorelSpace P]
+    {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}
+    {σ : ℝ} {F : M → E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
+    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (a : I) (t : MeanIntensityField A) (d : {v : ℝ // 0 < v}) :
+    let L := G.mother pol a
+    let τ := fun x : E n ↦ L.siteIntensity t x * L.centerJacobian x
+    let intensity := fun (x : E n) (θ : ↥Kθ) ↦ τ x * L.scalar (d : ℝ) x 0 θ
+    let family := fun x : E n ↦ ((G.plan a).family (d : ℝ) x).reweight (intensity x)
+    let ν : Measure (E n) := ENNReal.ofReal (((d : ℝ)^n)⁻¹) • volume
+    let read : StrongDual ℝ S →L[ℝ] ChartForm (E n) :=
+      (normalMeanStressReader D.stress).comp L.transport.toContinuousLinearMap
+    (∀ x ∈ D.domain, ∀ θ : ↥Kθ, 0 ≤ intensity x θ) →
+      (fun z : E n ↦ ∫ x : E n, ∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z
+        ∂(L.siteLaw x) ∂ν) =
+      (fun z : E n ↦ read (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ)
+        ∂L.nativeMeasure))
+```
+
+This is an identity of the original owner-chart integrals. Foreign
+observers still use the true two-slot transition and support conditions.
+The identity does not prove genuine L1 control from Bochner's default
+value, any numerical remainder, actual quadrature price, or the
+complete recursive cancellation. C's continuumTaylor_remainder
+continues to require its actual angular and center integrability,
+regularity and derivative envelopes. The original intensity/Jacobian
+is center-dependent and stays inside the center integral.
+
+No cap, plateau, positive total angle mass, finite outer measure,
+positive dimension or global active-center assumption is inserted.
+At inadmissible widths the existing plan.family is its original zero
+family, which preserves this exact identity but proves no useful
+target estimate there. The actual source cap is still required by
+any quantitative construction that uses it.
+
+Root and the original reuse and independent-audit agents checked
+this exact head and its five-step reuse graph. No import, private helper head or option is
+proposed. Source remains the previous 41-export module in this freeze,
+all UNVERIFIED and one pending node. The 22 older accepted nodes are
+frozen; the original upstream-failed MTJ run is still the only native
+evidence. Theorem1, PrescribedMetricTarget and the whole build are OPEN.
