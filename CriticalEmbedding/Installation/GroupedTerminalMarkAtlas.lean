@@ -454,6 +454,12 @@ theorem grouped_graph_seeds (data : Recipe M m k) (P u : M → Eu d)
         (∀ x j, (seedAt x₀ x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr j))))).val =
           (graphRegisteredResidual data P u b δ hu hb hi door v hv x
             (frame x₀ x (EuclideanSpace.basisFun (Fin (d-n)) ℝ j))).val) ∧
+        (∀ (U : Set M), ContMDiff (IM n) (IM d) ∞ P →
+          (∀ x, Function.Injective (mfderiv (IM n) (IM d) P x)) →
+          (∀ j, ContMDiffOn (IM n) (IM d) ∞
+            (fun x => (frame x₀ x (EuclideanSpace.basisFun (Fin (d-n)) ℝ j)).val) U) →
+          ∀ i, ContMDiffOn (IM n) (IM (d+(m+1))) ∞
+            (fun x => (seedAt x₀ x (EuclideanSpace.basisFun (Fin q) ℝ i)).val) U) ∧
         ∀ (st : State M (d+(m+1))) (carries : Carries (n:=n) F st) x j,
           recipeCarriedAxes F (seedAt x₀) st carries x (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr j)))) =
           st.G x (graphRegisteredResidual data P u b δ hu hb hi door v hv x
@@ -483,12 +489,132 @@ theorem grouped_graph_seeds (data : Recipe M m k) (P u : M → Eu d)
   refine ⟨seedAt,?_⟩
   intro x₀
   refine ⟨congrArg₂ (fun f g => InitialColumns.mk f g cols.weak)
-    (funext fun i => funext fun x => meas x₀ x i) (funext (pulse x₀)),rest x₀,?_⟩
-  intro st carries x j
-  change st.G x (seedAt x₀ x _).val = _
-  rw [rest]
-  rfl
+    (funext fun i => funext fun x => meas x₀ x i) (funext (pulse x₀)),rest x₀,?_,?_⟩
+  · intro U hP hiP smooth i
+    obtain ⟨z,rfl⟩ := names.symm.surjective i
+    rcases z with i | (⟨⟩ | j)
+    · exact (actualPrincipalGraphAxis_contMDiff u b δ hu hb hi i.castSucc).contMDiffOn.congr
+        (fun x _ => meas x₀ x i)
+    · exact (actualPrincipalGraphAxis_contMDiff u b δ hu hb hi (Fin.last m)).contMDiffOn.congr
+        (fun x _ => pulse x₀ x)
+    · let S := fun x => normalSpace (I:=IM n) P x
+      let L := fun x => normalSpace (I:=IM n) u x
+      let B := fun x => actualPolarOperator (L x).starProjection (S x).starProjection
+      let ej := EuclideanSpace.basisFun (Fin (d-n)) ℝ j
+      let inc := (graphLeft d (m+1)).toContinuousLinearMap
+      have hp : ContMDiffOn (IM n) 𝓘(ℝ,Eu d →L[ℝ] Eu d) ∞ B U :=
+        contMDiffOn_actualPolarOperator (IM n) _ _ U
+          (smooth_immersion_normal_projection (I:=IM n) u hu hi).contMDiffOn
+          (smooth_immersion_normal_projection (I:=IM n) P hP hiP).contMDiffOn (fun x _ => door x)
+      apply (inc.contMDiff.comp_contMDiffOn (hp.clm_apply (smooth j))).congr
+      intro x hx
+      rw [rest x₀ x j]
+      change (graphRegisteredResidual data P u b δ hu hb hi door v hv x (frame x₀ x ej)).val = _
+      rw [graphRegisteredResidual_apply]
+      change inc (actualNormalPolarEquiv (L x) (S x) (door x) (frame x₀ x ej)).val =
+        inc (actualPolarOperator (L x).starProjection (S x).starProjection (frame x₀ x ej).val)
+      rw [← actualNormalPolarEquiv_operator (L x) (S x) (door x)]
+      simp [ContinuousLinearMap.comp_apply]
+  · intro st carries x j
+    change st.G x (seedAt x₀ x _).val = _
+    rw [rest]
+    rfl
 end GraphSeeds
+
+section GroupedFrames
+open CriticalEmbedding.Endpoint CriticalEmbedding.Installation.TerminalShapeBudget
+
+private theorem grouped_realized_frame_eq {n d m k q N : ℕ} {M Rest : Type*}
+    [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M]
+    (hN : d+(m+1)=N) (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest))
+    (base : Recipe M m k) (χ : Fin m → M → ℝ) (C : ℝ)
+    (F : M → Eu (d+(m+1))) (cols : InitialColumns M (d+(m+1)) m k)
+    (seedAt : M → ∀ x : M, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x)
+    (weak : Fin k → M → Eu (d+(m+1)))
+    (sameBank : ∀ b : M, recipeInitialColumns names F (seedAt b) weak = cols)
+    (r : Fin m → FiniteInstallationFamily.Scale) (height : Fin m → ℝ)
+    (rp : FiniteInstallationFamily.Scale) (μp : ℝ) (term : FiniteInstallationFamily.Scale)
+    (invAt : M → Eu n → M) (cAt : M → Eu n)
+    (b₁ b₀ : M) (same : b₁=b₀) :
+    let data := strengthRecipe base χ C
+    let bank := fun b : M => recipeInitialColumns names F (seedAt b) weak
+    let hist := fun b : M => realize (n:=n) data (bank b) F r height rp μp
+    let actual := realize (n:=n) data cols F r height rp μp
+    let pt := fun (b : M) (y : Eu n) => cAt b+(term:ℝ) • y
+    ∀ (valid₁ : (bank b₁).Valid (n:=n) data F)
+      (doors₁ : ∀ j≤m, ProjectionDoor (n:=n) (hist b₁ j).F (hist b₁ (j+1)).F)
+      (valid₀ : (bank b₀).Valid (n:=n) data F)
+      (doors₀ : ∀ j≤m, ProjectionDoor (n:=n) (hist b₀ j).F (hist b₀ (j+1)).F),
+    let f₁ : OldFrame n N q := hN ▸ realizedRecipeFrame names base χ C F (seedAt b₁) weak
+      r height rp μp (invAt b₁) (pt b₁) valid₁ doors₁
+    let f₀ : OldFrame n N q := hN ▸ realizedRecipeFrame names base χ C F (seedAt b₀) weak
+      r height rp μp (invAt b₀) (pt b₀) valid₀ doors₀
+    f₁=f₀ ∧ f₁.reader C=f₀.reader C ∧ f₁.model C (pt b₁)=f₀.model C (pt b₀) ∧
+    hist b₁=actual ∧
+      (fun j y => terminalHistoryStrength data (bank b₁) (hist b₁ m) rp (invAt b₁) j (pt b₁ y)) =
+      (fun j y => terminalHistoryStrength data cols (actual m) rp (invAt b₀) j (pt b₀ y)) := by
+  subst b₁
+  intro data bank hist actual pt valid₁ doors₁ valid₀ doors₀ f₁ f₀
+  have hb : bank b₀ = cols := sameBank b₀
+  have hs : hist b₀ = actual :=
+    congrArg (fun cs => realize (n:=n) data cs F r height rp μp) hb
+  refine ⟨rfl,rfl,rfl,hs,?_⟩
+  rw [hs,hb]
+
+/-- At every observation use a sector over the same base point. Its complete
+realized frame, pulse strength and native origin are those of the original
+reader, with the same history and graph seed. -/
+theorem grouped_realized_frame_on_observation {n d m k q N : ℕ} {M Rest : Type*}
+    [TopologicalSpace M] [ChartedSpace (Eu n) M] [IsManifold (IM n) ∞ M] [T2Space M] [CompactSpace M]
+    (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ} (T : NativeCompactMarkAtlas A n lo hi)
+    (atlas : BufferedScalarAtlas T.ids n M) (eAt : M → OpenPartialHomeomorph M (Eu n))
+    (chartBase : ∀ i:T.ids, atlas.chart i=eAt i.val.1)
+    (sectors : ∀ i:T.ids, ∀ x∈atlas.observationBody i,
+      ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ j:T.ids, j.val.1=i.val.1 ∧ (x,v)∈interior (T.core j))
+    (hN : d+(m+1)=N) (names : Fin q ≃ Fin m ⊕ (Unit ⊕ Rest))
+    (base : Recipe M m k) (χ : Fin m → M → ℝ) (C : ℝ)
+    (F : M → Eu (d+(m+1))) (cols : InitialColumns M (d+(m+1)) m k)
+    (seedAt : M → ∀ x : M, Eu q →ₗᵢ[ℝ] normalSpace (I:=IM n) F x)
+    (weak : Fin k → M → Eu (d+(m+1)))
+    (sameBank : ∀ b, recipeInitialColumns names F (seedAt b) weak=cols)
+    (r : Fin m → FiniteInstallationFamily.Scale) (height : Fin m → ℝ)
+    (rp : FiniteInstallationFamily.Scale) (μp : ℝ) (term : FiniteInstallationFamily.Scale)
+    (cAt : M → Eu n) :
+    let data := strengthRecipe base χ C
+    let bank := fun i:T.ids => recipeInitialColumns names F (seedAt i.val.1) weak
+    let hist := fun i:T.ids => realize (n:=n) data (bank i) F r height rp μp
+    let actual := realize (n:=n) data cols F r height rp μp
+    let inv := fun i:T.ids => ((atlas.chart i).symm : Eu n → M)
+    let pt := fun (i:T.ids) (y : Eu n) => cAt i.val.1+(term:ℝ) • y
+    ∀ (valid : ∀ i:T.ids, (bank i).Valid (n:=n) data F)
+      (doors : ∀ i:T.ids, ∀ j≤m, ProjectionDoor (n:=n) (hist i j).F (hist i (j+1)).F),
+    let frame := fun i:T.ids => (hN ▸ realizedRecipeFrame names base χ C F (seedAt i.val.1) weak
+      r height rp μp (inv i) (pt i) (valid i) (doors i) : OldFrame n N q)
+    let strength := fun (i:T.ids) a y => terminalHistoryStrength data cols (actual m) rp (inv i) a (pt i y)
+    ∀ i:T.ids, ∀ x∈atlas.observationBody i,
+      ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ j:T.ids, j.val.1=i.val.1 ∧ (x,v)∈interior (T.core j) ∧
+          atlas.chart j=atlas.chart i ∧ pt j=pt i ∧ hist j=actual ∧ frame j=frame i ∧
+          (frame j).reader C=(frame i).reader C ∧
+          (frame j).model C (pt j)=(frame i).model C (pt i) ∧ strength j=strength i := by
+  intro data bank hist actual inv pt valid doors frame strength i x hx v
+  obtain ⟨j,baseEq,sector⟩ := sectors i x hx v
+  let foot := fun b : M => ((eAt b).symm : Eu n → M)
+  have footEq (l : T.ids) : inv l = foot l.val.1 :=
+    congrArg (fun e : OpenPartialHomeomorph M (Eu n) => (e.symm : Eu n → M)) (chartBase l)
+  have chartEq := (chartBase j).trans ((congrArg eAt baseEq).trans (chartBase i).symm)
+  have pointEq : pt j=pt i := congrArg (fun b (y : Eu n) => cAt b+(term:ℝ) • y) baseEq
+  obtain ⟨sameFrame,_,_,histEq,_⟩ := grouped_realized_frame_eq hN names base χ C F cols seedAt weak sameBank r height rp μp term foot cAt j.val.1 i.val.1 baseEq (valid j) (doors j) (valid i) (doors i)
+  have frames : frame j=frame i := by
+    dsimp only [frame]
+    rw [footEq j,footEq i]
+    exact sameFrame
+  refine ⟨j,baseEq,sector,chartEq,pointEq,histEq,frames,congrArg (fun f => f.reader C) frames,?_,?_⟩
+  · rw [frames,pointEq]
+  · exact congrArg₂ (fun (f : Eu n → M) (p : Eu n → Eu n) => fun (a : Fin (m+1)) (y : Eu n) => terminalHistoryStrength data cols (actual m) rp f a (p y)) (congrArg (fun e : OpenPartialHomeomorph M (Eu n) => (e.symm : Eu n → M)) chartEq) pointEq
+
+end GroupedFrames
 
 section PhysicalMarkLift
 
@@ -555,6 +681,75 @@ theorem native_physical_mark_local_lift
       (funext (tr x))
 
 end PhysicalMarkLift
+
+section ObservationMarks
+
+/-- Every native outer-cutoff observation has a representative in a sector
+over its own physical base. A local real lift stays in that sector's open
+domain; it need not stay inside the closed interval of angle representatives. -/
+theorem grouped_physical_mark_at_observation
+    {n : ℕ} {pos : 0<n} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+    [IsManifold (IM n) ∞ M] [T2Space M] [CompactSpace M]
+    (D : NativeInventory (IM n) M n pos) (raw : D.Inputs → M → ℝ) {lo hi : ℝ}
+    (T : NativeCompactMarkAtlas D.atlas n lo hi) (atlas : BufferedScalarAtlas T.ids n M)
+    (eAt : M → OpenPartialHomeomorph M (Eu n)) (chartBase : ∀ i:T.ids, atlas.chart i=eAt i.val.1)
+    (sectors : ∀ i:T.ids, ∀ x∈atlas.observationBody i,
+      ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ j:T.ids, j.val.1=i.val.1 ∧ (x,v)∈interior (T.core j))
+    (cAt : M → Eu n) (s : {r : ℝ // 0<r}) (term : ℝ) (i : T.ids) (z : Eu n)
+    (hz : z∈tsupport (atlas.nativeCutoffs (fun l => cAt l.val.1) s i)) :
+    let c := fun l:T.ids => cAt l.val.1
+    let point := ((atlas.nativeCharts c s i).symm : Eu n → M)
+    ∀ (pulse : Eu n → Icc lo hi), ContinuousAt pulse z →
+      (∀ k, ContinuousAt (fun y => masterSlowMap (fundedTorusAxis n) raw (point y) k/term) z) →
+      ∃ (j : T.ids) (a : HeldChartMark (Eu n) (n/20))
+        (t : Eu n → HeldChartMark (Eu n) (n/20)),
+        j.val.1=i.val.1 ∧ atlas.chart j=atlas.chart i ∧
+        atlas.nativeCharts c s j=atlas.nativeCharts c s i ∧ a∈T.K j ∧
+        T.decode j a=registeredPhysicalPaidMark D raw (point z) term (pulse z) ∧
+        ContinuousAt t z ∧ t z=a ∧
+        ∀ᶠ y in 𝓝 z, t y∈T.smoothDomain j ∧
+          T.decode j (t y)=registeredPhysicalPaidMark D raw (point y) term (pulse y) := by
+  classical
+  intro c point pulse hp phase
+  have phys : c i+(s:ℝ) • z∈tsupport (atlas.cutoff i) := by
+    change z∈tsupport (nativeOuterCutoff (atlas.cutoff i) (c i) s) at hz
+    rw [nativeOuterCutoff_tsupport] at hz
+    exact hz
+  have observed : point z∈atlas.observationBody i := ⟨c i+(s:ℝ) • z,phys,rfl⟩
+  have inTarget : z∈(atlas.nativeCharts c s i).target :=
+    nativeOuterCutoff_support_in_chart (atlas.supportCutoff i) (c i) s hz
+  have pointCont : ContinuousAt point z := (atlas.nativeCharts c s i).symm.continuousAt inTarget
+  let mark := registeredPhysicalPaidMark D raw (point z) term (pulse z)
+  obtain ⟨seed,rep⟩ := nativeClosedAngleMark_onto mark
+  have foot : seed.1=point z := congrArg (fun p : PaidMark n M lo hi => p.1) rep
+  obtain ⟨j,sameBase,sector⟩ := sectors i (point z) observed seed.2
+  have inCore : seed∈T.core j := by
+    change (seed.1,seed.2)∈T.core j
+    rw [foot]
+    exact interior_subset sector
+  let a := nativeLiftCoordinates (I:=IM n) (T.center j:M) seed
+  have inK : a∈T.K j := ⟨seed,inCore,rfl⟩
+  have inChart : point z∈(extChartAt (IM n) (T.center j:M)).source := foot ▸ T.source j seed inCore
+  have paid : T.decode j a=mark :=
+    (nativeLiftDecode_coordinates (I:=IM n) (T.center j:M) j.val.2.2 seed (T.source j seed inCore)).trans rep
+  obtain ⟨t,tc,at₀,decoded⟩ := native_physical_mark_local_lift D raw (T.center j:M) term z point
+    pulse seed rep inChart pointCont hp phase
+  have charts : atlas.chart j=atlas.chart i :=
+    (chartBase j).trans ((congrArg eAt sameBase).trans (chartBase i).symm)
+  have centers : c j=c i := congrArg cAt sameBase
+  have nativeCharts : atlas.nativeCharts c s j=atlas.nativeCharts c s i := by
+    change nativeChart (atlas.chart j) (c j) s=nativeChart (atlas.chart i) (c i) s
+    rw [charts,centers]
+  have lifted : ∀ᶠ y in 𝓝 z, t y∈T.smoothDomain j :=
+    tc ((T.smoothDomain_open j).mem_nhds (by rw [at₀]; exact T.K_subset_smoothDomain j inK))
+  have decoded' : ∀ᶠ y in 𝓝 z,
+      T.decode j (t y)=registeredPhysicalPaidMark D raw (point y) term (pulse y) := decoded
+  refine ⟨j,a,t,sameBase,charts,nativeCharts,inK,paid,tc,at₀,?_⟩
+  filter_upwards [lifted,decoded'] with y hy eq
+  exact ⟨hy,eq⟩
+
+end ObservationMarks
 
 end CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
 end
