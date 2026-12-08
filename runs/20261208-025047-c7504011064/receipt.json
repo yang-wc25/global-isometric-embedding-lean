@@ -1,0 +1,73 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T02:52:17Z",
+  "commit_sha": "3209581017e0114b9fafc96487438e7f8acf15bc",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P04.SecondMaterialCubicElection",
+    "CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation",
+    "CriticalEmbedding.Coefficients.NativeSchurCompressionTransfer"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P04.CubeCenterRealization.submersive",
+    "CriticalEmbedding.SignedPencils.P04.elect_common_compact_material_cubic",
+    "CriticalEmbedding.SignedPencils.P04.exists_ordinary_angular_pivot",
+    "CriticalEmbedding.SignedPencils.P04.exists_ordinary_mark_for_nearby_shapes",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_schur_mixed_normal_on",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_schur_mixed_normal",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_mixed_group_geometry"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P04/SecondMaterialCubicElection.lean": {
+      "bytes": 8936,
+      "git_blob_sha": "de4ee9f850646cfedda1b230696db0f89a2b72f6"
+    },
+    "CriticalEmbedding/SignedPencils/P04/PhysicalShapeContinuation.lean": {
+      "bytes": 20731,
+      "git_blob_sha": "40d403862836fc8495f0f1ed73c5ea2b29ca0c70"
+    },
+    "CriticalEmbedding/Coefficients/NativeSchurCompressionTransfer.lean": {
+      "bytes": 11521,
+      "git_blob_sha": "ca1dee050d4f5d6ac28cd86b028f6a94d7b4d741"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P04.SecondMaterialCubicElection CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation CriticalEmbedding.Coefficients.NativeSchurCompressionTransfer",
+      "exit_code": 1,
+      "duration_sec": 77.93,
+      "output_bytes": 1099400
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 93.52
+}
