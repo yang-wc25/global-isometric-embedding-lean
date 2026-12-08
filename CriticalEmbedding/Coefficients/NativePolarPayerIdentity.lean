@@ -118,6 +118,17 @@ theorem measured_polar_frame_eq (a : M) (inv : X→M) (point : X→X) :
   rw [axis,wave]
 
 include hh in
+/-- The weak coordinate of the measured critical frame has the spare tag
+in the same row ordering used by the Gaussian transpose. -/
+theorem measured_polar_weak_kind (a : M) (inv : X→M) (point : X→X) (i : Rest) :
+    (measuredPolarFrame «D» raw z m ρ θ ds σ ε strength weight weak fields u height s h₇
+      hu hh hi door rooms names seeds width heightSlot p up doors a inv point).kind
+        (names.symm (.inr (.inr i)))=.spare := by
+  rw [measured_polar_frame_eq «D» raw z m ρ θ ds σ ε strength weight weak fields u height s h₇
+    hu hh hi door rooms names seeds width heightSlot p up doors a inv point]
+  simp [recipeTerminalFrame]
+
+include hh in
 /-- Reinsert the four defining material fields into the exact elected
 window. Its observations can already be the localized polar core. -/
 theorem measured_polar_window_is_recipe {Ord : Type*} (a : M) (inv : X→M)
