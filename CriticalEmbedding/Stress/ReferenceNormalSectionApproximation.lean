@@ -6123,7 +6123,9 @@ theorem exists_global_even_dim_component_bubble_zero_index_adjustment_in {n : �
       Set.ncard_range_of_injective p.injective, Nat.card_eq_fintype_card,
       Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,Nat.mul_comm z.natAbs 2]
   · intro b
-    have hsumW := hw (wt b)
+    have hsumW : (∑ y ∈ hZ.toFinset, wt b y * idx y) =
+        ε * (∑ y ∈ hfinite.toFinset, wt b y * oi y) +
+          ∑ u : Fin z.natAbs × Bool, wt b (p u) * tag (wanted u.1) := hw (wt b)
     have hmembership (u : Fin z.natAbs × Bool) :
         p u ∈ connectedComponent b ↔ connectedComponent b = connectedComponent a := by
       constructor
