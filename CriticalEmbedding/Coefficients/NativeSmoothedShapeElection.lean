@@ -19095,6 +19095,124 @@ theorem ReachedGaussianPartition.charged_grid_component_jets_of_site_atoms (orde
     _≤sc*localFee+angular:=by rw [mul_add];exact add_le_add localGrid observedAtoms
     _≤leftFee*h^(9/8:ℝ):=(add_le_add_right (mul_le_mul_of_nonneg_left feeLe scNonneg) _).trans leftCap
 
+/-- The difference between the actual finite angular rule and its own original
+Haar integral at one positive site, before summing over sheets or centers. -/
+def chargedAngularDifference {Θ:Type} [MeasurableSpace Θ] {μ:Measure Θ}
+    (atoms:OriginalAngularAtoms μ) (U:GlobalSamplingPrimary Θ n M)
+    (ob:OpenPartialHomeomorph M Model) (z:Model) : ChartForm Model :=
+  atoms.diagonal U ob z-∫θ,U.chartMean ob θ z ∂μ
+
+private theorem chargedAngularDifference_read {Θ:Type} [MeasurableSpace Θ] {μ:Measure Θ}
+    (atoms:OriginalAngularAtoms μ) (U:GlobalSamplingPrimary Θ n M)
+    (ob:OpenPartialHomeomorph M Model) (z u v:Model)
+    (hi:Integrable (fun θ=>U.chartMean ob θ z) μ) :
+    chargedAngularDifference atoms U ob z u v=
+      atoms.read (fun θ=>U.chartMean ob θ z u v)-∫θ,U.chartMean ob θ z u v ∂μ := by
+  have ev:(∫θ,U.chartMean ob θ z ∂μ) u v=∫θ,U.chartMean ob θ z u v ∂μ:=
+    ((bilinearEvaluation u v).integral_comp_comm hi).symm
+  change atoms.diagonal U ob z u v-(∫θ,U.chartMean ob θ z ∂μ) u v=_
+  rw [ev,atoms.diagonal_eq_read]
+  simp only [OriginalAngularAtoms.read,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+    smul_eq_mul]
+
+private theorem ReachedGaussianPartition.charged_site_quadrature_regular
+    (order p:ℕ) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (hp:0<h)
+    (i:↥E₀.labels) (admitted:∀a,E₀.admitsBand R order par x h i a)
+    (step:{t:ℝ//0<t}) (l:Fin (Fintype.card (E₀.chargedGridIndex R i step)))
+    (atoms:OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (ob:OpenPartialHomeomorph M Model) (maximal:ob∈maximalAtlas IM ∞ M) :
+    let d:=Real.sqrt (h^x)
+    let U:=E₀.chargedGridPrimary R order p C par band i d step l
+    ContDiffOn ℝ ∞ (chargedAngularDifference atoms U ob) ob.target := by
+  classical
+  intro d U
+  let key:=(Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
+  let c:=physicalLatticeSite (step:ℝ) key.2.val
+  let jac:=((step:ℝ)/d)^n
+  let G:=E₀.gaussian R order i
+  let law:=G.law₀
+  let P:=(R i.val).packet
+  letI : CompactSpace P.commonBody:=isCompact_iff_compactSpace.mp G.compactAngle
+  letI : IsFiniteMeasure law:=G.law₀_finite
+  have hc:c∈(E₀.equation R i).domain:=(E₀.buffer i.val).2.trans inter_subset_left
+    ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp key.2.property)
+  apply (atoms.diagonal_smooth U ob maximal).sub
+  apply contDiffOn_infty.2
+  intro m
+  let obs:NativeMeanObservation P.commonBody Model (ChartForm Model) m:=
+    U.observed ob maximal ∅ isCompact_empty (empty_subset _)
+      (fun k _=>E₀.charged_grid_angular_jets R order p C par band hp i key.1 (admitted key.1)
+        ob maximal c hc jac k)
+  exact obs.mean_regular law
+
+/-- The normalized Gaussian lattice, including its spatial Jacobian, pays
+every occupied center in a single room. Its bound is independent of the
+number of spatial sites and permits a different moment rule at each site. -/
+theorem ReachedGaussianPartition.fixed_moment_room_jets
+    (order p N:ℕ) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (hp:0<h)
+    (i:↥E₀.labels) (admitted:∀a,E₀.admitsBand R order par x h i a)
+    (step:{t:ℝ//0<t}) (fine:(step:ℝ)≤Real.sqrt (h^x)) (count:ℕ)
+    (counted:(R i.val).packet.count≤count) (rate B:ℝ) (positive:0<rate) (nn:0≤B)
+    (atoms:Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀) :
+    let d:=Real.sqrt (h^x)
+    let I:=E₀.chargedGridIndex R i step
+    let c:=fun l:Fin (Fintype.card I)=>
+      physicalLatticeSite (step:ℝ) (((Fintype.equivFin I).symm l).2.val)
+    let e:=site.chart (owner i.val)
+    let prim:=E₀.chargedGridPrimary R order p C par band i d step
+    let V:=ball (R i.val).center (E₀.width i.val/2)
+    let δ:{t:ℝ//0<t}:=⟨h^x,Real.rpow_pos_of_pos hp _⟩
+    let universePrice:=(exists_original_physical_gaussian_lattice_mass n rate positive).choose
+    (∀ l,∀z∈V,∀k≤N,((δ:ℝ)^k)*‖iteratedFDeriv ℝ k (chargedAngularDifference (atoms l) (prim l) e) z‖≤
+      (((step:ℝ)/d)^n)*B*Real.exp (-rate*‖siteOffset d z (c l)‖^2)) →
+    WeightedJetBound N δ V (fun z=>∑l,chargedAngularDifference (atoms l) (prim l) e z)
+      ((count:ℝ)*B*universePrice) := by
+  classical
+  intro d I c e prim V δ universePrice point
+  let K:=closedBall (R i.val).center (E₀.width i.val)
+  let sites:=physicalLatticeSites K (isCompact_closedBall _ _) step
+  let jac:=((step:ℝ)/d)^n
+  have hd:0<d:=Real.sqrt_pos.mpr δ.property
+  have price:0<universePrice:=(exists_original_physical_gaussian_lattice_mass n rate positive).choose_spec.1
+  have targe:V⊆e.target:=by
+    intro z hz
+    exact (E₀.equation R i).inside (((E₀.buffer i.val).2
+      (closedBall_subset_closedBall (half_le_self (E₀.buffer i.val).1.le) (ball_subset_closedBall hz))).1)
+  refine ⟨mul_nonneg (mul_nonneg (Nat.cast_nonneg _) nn) price.le,?_⟩
+  intro k hk z hz
+  let one:=fun l:Fin (Fintype.card I)=>chargedAngularDifference (atoms l) (prim l) e
+  have smooth(l):ContDiffAt ℝ k (one l) z:=
+    ((E₀.charged_site_quadrature_regular R order p C par band hp i admitted step l (atoms l) e
+      (original_mixed_chart_maximal (site:=site) _)).contDiffAt (e.open_target.mem_nhds (targe hz))).of_le (by simp)
+  change _*‖iteratedFDeriv ℝ k (fun y=>∑l,one l y) z‖≤_
+  rw [iteratedFDeriv_fun_sum_apply (fun l _=>smooth l)]
+  let φ:=fun m:Fin n→ℤ=>Real.exp (-rate*‖siteOffset d z (physicalLatticeSite (step:ℝ) m)‖^2)
+  have mass:jac*(∑m∈sites,φ m)≤universePrice:=
+    (exists_original_physical_gaussian_lattice_mass n rate positive).choose_spec.2 K (isCompact_closedBall _ _)
+      step d z hd fine
+  let enum:Fin (Fintype.card I)≃I:=(Fintype.equivFin I).symm
+  let pay:=fun a:I=>jac*B*φ a.2.val
+  have per:∀ l:Fin (Fintype.card I),((δ:ℝ)^k)*‖iteratedFDeriv ℝ k (one l) z‖≤pay (enum l):=
+    fun l=>point l z hz k hk
+  calc
+    _≤((δ:ℝ)^k)*∑l,‖iteratedFDeriv ℝ k (one l) z‖:=
+      mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg δ.property.le _)
+    _≤∑l,pay (enum l):=by rw [Finset.mul_sum];exact Finset.sum_le_sum fun l _=>per l
+    _=∑a:I,pay a:=enum.sum_comp _
+    _=((R i.val).packet.count:ℝ)*B*(jac*∑m∈sites,φ m):=by
+      change (∑a:Fin (R i.val).packet.count × ↥sites,jac*B*φ a.2.val)=_
+      rw [Fintype.sum_prod_type]
+      simp only [Finset.sum_coe_sort,←Finset.mul_sum,Finset.sum_const,Finset.card_univ,
+        Fintype.card_fin,nsmul_eq_mul]
+      ring
+    _≤((R i.val).packet.count:ℝ)*B*universePrice:=
+      mul_le_mul_of_nonneg_left mass (mul_nonneg (Nat.cast_nonneg _) nn)
+    _≤(count:ℝ)*B*universePrice:=by
+      apply mul_le_mul_of_nonneg_right _ price.le
+      exact mul_le_mul_of_nonneg_right (by exact_mod_cast counted) nn
+
 /-- A common original rule may be used at every material site of the same room. -/
 theorem ReachedGaussianPartition.charged_grid_component_jets_of_atoms (order p N J Ngrid:ℕ) (fit:N+p+5≤J)
     (C:ℝ) (count:ℕ) (counted:∀i:↥E₀.labels,(R i.val).packet.count≤count)
@@ -24844,6 +24962,80 @@ theorem PreferredMeasuredGaussianProgram.installed_fixed_flight_density
     switch ranged hflag hsite hd outer layer firsts hn hz solve prices
 
 
+/-- The original scalar feedback threshold pays the angular remainder on the
+entire interval of actual amplitudes, including its prescribed upper endpoint. -/
+private theorem angular_moment_entry {β radius cost tolerance:ℝ} (degree:ℕ)
+    (radiusNN:0≤radius) (costNN:0≤cost) (pos:0<tolerance)
+    (gap:(9/8:ℝ)<((degree+1:ℕ):ℝ)*β) :
+    ∃ cap>0,cap≤1 ∧ ∀ h:ℝ,0<h→h≤cap→
+      cost*(radius*h^β)^(degree+1)≤tolerance*h^(9/8:ℝ) := by
+  let e:=((degree+1:ℕ):ℝ)*β
+  let bill:=cost*radius^(degree+1)
+  have eb:0<e-(9/8:ℝ):=sub_pos.mpr gap
+  have nn:0≤bill:=mul_nonneg costNN (pow_nonneg radiusNN _)
+  have bought:=fixedSourceThreshold_spec nn eb pos
+  refine ⟨min 1 (fixedSourceThreshold bill (e-(9/8:ℝ)) tolerance),
+    lt_min zero_lt_one bought.1,min_le_left _ _,?_⟩
+  intro h hp used
+  have paid:=bought.2.2 h 1 hp (used.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl bill nn le_rfl
+  have coeff:h^(e-(9/8:ℝ))*bill≤tolerance:=by simpa only [one_mul,mul_one,pow_one] using paid
+  have split:(h^β)^(degree+1)=h^(e-(9/8:ℝ))*h^(9/8:ℝ):=by
+    rw [←Real.rpow_mul_natCast hp.le,←Real.rpow_add hp]
+    congr 1
+    dsimp only [e]
+    ring
+  calc
+    cost*(radius*h^β)^(degree+1)=(h^(e-(9/8:ℝ))*bill)*h^(9/8:ℝ):=by
+      rw [mul_pow,split]; dsimp only [bill]; ring
+    _≤tolerance*h^(9/8:ℝ):=mul_le_mul_of_nonneg_right coeff (Real.rpow_nonneg hp.le _)
+
+/-- A fixed corrected moment layout is chosen for each *actual* stage exponent,
+before the Gaussian history is requested.  The count includes the spatial lattice
+as well as the angular primaries in each occupied sheet. -/
+def OriginalTerminalTemplates.Anchors.SpatialMomentStageHistory
+    (geometry:MixedPriceGeometry atlas) (order:ℕ→ℕ)
+    (use:(∀k,PhysicalFeedbackParameters n k)→(ℕ→ℝ)→Prop) : Prop :=
+  ∀ {Idx Norm:Type} [Fintype Idx] [DecidableEq Idx] [NormedAddCommGroup Norm] [NormedSpace ℝ Norm]
+    (βbasis:Module.Basis Idx ℝ (StrongDual ℝ Model)) (basis:Module.Basis Idx ℝ Norm)
+    (rates:ℕ→Fin 3→MixedInverseRates) (raw:ℕ→NativeGridSeedCosts) (required:ℕ→ℝ),
+    let par:=fun k=>pricedGridParameters (κ:=ℕ⊕ℕ) (q:=qFrame) j₀ βbasis basis atlas geometry k (order k) (rates k)
+      (spatialMomentGaussianSeedCosts (raw k) atlas geometry k (order k) 1 1 1 1 1 1)
+    let sheets:=∑i:«ι»,Fintype.card (anchors.Label i true)
+    let multiplicity:=physicalMaterialOverlap (n:=n) M «ι»*sheets
+    ∃ degree slots:ℕ→ℕ,∃ amplitude rejection:ℕ→ℝ,
+      (∀k,0<degree k ∧ required k<((degree k+1:ℕ):ℝ)*(par k).β ∧
+        0<slots k ∧ 0<amplitude k ∧ 0<rejection k ∧
+        (∀m≤sheets,∀arity:Fin m→ℕ,(∀j,arity j≤anchors.momentArityBound) →
+          NativeMomentStrataAt arity (degree k) (slots k) (rejection k) ∧
+            Real.sqrt ((nativeMomentHaar arity).real univ)*Real.sqrt (slots k)≤amplitude k) ∧
+        (∀cost≥0,∀ tolerance>0,∃ entry>0,entry≤1 ∧ ∀h:ℝ,0<h→h≤entry→
+          cost*(r*h^(par k).β)^(degree k+1)≤tolerance*h^(9/8:ℝ)) ∧
+        ∀ mass intensity shape frequency:ℝ≥0,
+          pricedGridParameters (κ:=ℕ⊕ℕ) (q:=qFrame) j₀ βbasis basis atlas geometry k (order k) (rates k)
+            (spatialMomentGaussianSeedCosts (raw k) atlas geometry k (order k) multiplicity (slots k)
+              mass intensity shape frequency)=par k) ∧
+      use par (fun k=>(par k).β)
+
+private theorem OriginalTerminalTemplates.Anchors.spatial_moment_stage_history
+    (geometry:MixedPriceGeometry atlas) (order:ℕ→ℕ)
+    (use:(∀k,PhysicalFeedbackParameters n k)→(ℕ→ℝ)→Prop)
+    (buy:∀ par:∀k,PhysicalFeedbackParameters n k,∀ σ:ℕ→ℝ,(∀k,0≤σ k)→use par σ) :
+    anchors.SpatialMomentStageHistory geometry order use := by
+  classical
+  intro Idx Norm fidx didx nrm space βbasis basis rates raw required par sheets multiplicity
+  have degreeAt(k:ℕ):=original_spatial_moment_degree_before_count (Key₁:=ℕ⊕ℕ) (codim₁:=qFrame)
+    j₀ βbasis basis atlas geometry k (order k) (rates k) (raw k) (max (required k) 2)
+  choose degree positive enough agrees using degreeAt
+  choose slots slotPos amplitude ampPos rejection rejectPos law using
+    fun k:ℕ=>anchors.initial_fixed_moment_packets (degree k)
+  refine ⟨degree,slots,amplitude,rejection,?_,buy par _ (fun k=>(par k).beta_pos.le)⟩
+  intro k
+  exact ⟨positive k,(le_max_left _ _).trans_lt (enough k),slotPos k,ampPos k,rejectPos k,law k,
+    fun cost hcost tolerance ht=>angular_moment_entry (degree k) (δpos.le.trans δsmall) hcost ht
+      ((show (9/8:ℝ)<2 by norm_num).trans_le ((le_max_right _ _).trans (enough k).le)),
+    fun mass intensity shape frequency=>
+      agrees k multiplicity (slots k) mass intensity shape frequency⟩
+
 /-- The first positive spatial return retains the same sampled room, amplitude and angular layout throughout the installed history. -/
 def OriginalFixedAngularSpatialInstallation {tol:ℝ} (samplingRadius:ℝ) (allowCap:Bool:=false) : Prop :=
     ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
@@ -24878,52 +25070,56 @@ def OriginalFixedAngularSpatialInstallation {tol:ℝ} (samplingRadius:ℝ) (allo
       (if allowCap then layouts ∧ ∃ rejection>0,∀ k≤∑i:«ι»,Fintype.card (bank.Label i true),
          ∀ arity:Fin k→ℕ,(∀ j,arity j≤bank.momentArityBound) →
            NativeMomentStrataAt arity degree slots rejection else layouts) ∧
-      ∀ parAt:∀stage,PhysicalFeedbackParameters n stage,∀σangle:ℕ→ℝ,(∀stage,0≤σangle stage) →
-      ∀ tolerance:ℕ→ℝ,(∀stage,0<tolerance stage) →
-      let par:=parAt 0
-      ∀ K:ℝ,0≤K→
-      let accept:=fun upperBound:ℝ =>
-        ∃ taylorEntry>0,(if allowCap then taylorEntry≤min 1 upperBound else taylorEntry≤1) ∧
-          (∀h:ℝ,0<h→h≤taylorEntry→∀x:ℝ,(x=blockExponent 0 ∨ x=blockExponent 0+2*par.β)→
-            let w:=(1+32:ℝ)*h^(blockExponent 0/2-blockExponent 0/640)/128
-            K*(Real.sqrt (h^x)/w)^(p+1)≤tolerance 0*h^(9/8:ℝ) ∧
-            quote.spatialSourcePrice geometry par p N quote.initialJointFee sheetFees*(Real.sqrt (h^x)/w)^(p+1)≤tolerance 0*h^(9/8:ℝ) ∧
-            Real.sqrt (h^x)≤w) ∧
-        let pdeEntry:=min (physicalSharedDensityEntry par 32 atlas.radius sheetFees J) taylorEntry
-        ∃ Λ≥0,∃ geometricEntry>0,geometricEntry≤1 ∧
-          (∀h w:ℝ,0<h→h≤geometricEntry→0<w→w≤1→2*(w*h^(blockExponent 0/2048))≤atlas.radius) ∧
-          (∀ H:ℝ,0≤H→∃ maxμ>0,rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame)
-            (chosen.block 0).grade J L α early room 1 (tol+quote.Kfast) (tol+quote.Kfast)
-            quote.K samplingRadius quote.η (1+32) Λ geometricEntry H maxμ) ∧
-        ∃ mc:ℝ,∃ mcPos:0<mc,mc≤geometricEntry ∧ mc≤pdeEntry ∧ WeightMetricAllowance g atlas mc ∧
-        ∀ request:ℕ→ℝ,∀ req:∀ j,0<request j,
-          let initial:=weightInitialAllowance request mc
-          let hp:=weightInitialAllowance_pos req mcPos
-          let G:=max (fullOrder+1) (max 2 (max (chosen.block 0).grade (chosen.block 1).grade))
-          let h₀ := installedQuarticAmplitude atlas chosen initial room positive
-          (0<h₀ ∧ h₀≤request 0 ∧ h₀≤geometricEntry ∧ h₀≤pdeEntry ∧
-            ∀ budget:ℕ→ℝ,budget 0=initial 0 →
-              installedQuarticAmplitude atlas chosen budget room positive=h₀ ∧
-              ∀ amplitude:ℝ,0<amplitude→amplitude≤installedQuarticAmplitude atlas chosen budget room positive →
-                amplitude≤geometricEntry ∧ amplitude≤pdeEntry ∧
-                128*physicalSharedTailPrice J sheetFees*amplitude^(par.β+par.η)≤1/2) ∧ ∃ minimum≥(1:ℝ),∀ held≥minimum,
-            ∃ axisPrice>(0:ℝ),∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
-            ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
-            ∃ H>0,∃ maxμ>0,rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame)
-              (chosen.block 0).grade J L α early room 1 (tol+quote.Kfast) (tol+quote.Kfast) quote.K samplingRadius quote.η
-              (1+32) Λ geometricEntry H maxμ ∧
-            ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-            ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
-            ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
-              ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
-              ∃ μpos:0<A*totalRatio τ t,∃ μone:A*totalRatio τ t≤1,A*totalRatio τ t≤maxμ ∧
-              quote.SpatialPrimaryWindows (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
-                (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen)
-                (U:=collar) (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl)
-                (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
-                geometry parAt (fun k h=>samplingRadius*h^(σangle k)) tolerance μpos μone initial hp room positive
-                  L α axisPrice initialPrice fullOrder G upper lower stages column bill hist fees
-      if allowCap then ∀ upperBound>0,accept upperBound else accept 1
+      let use:=fun (parAt:∀stage,PhysicalFeedbackParameters n stage) (σangle:ℕ→ℝ) =>
+       ∀ tolerance:ℕ→ℝ,(∀stage,0<tolerance stage) →
+       let par:=parAt 0
+       ∀ K:ℝ,0≤K→
+       let accept:=fun upperBound:ℝ =>
+         ∃ taylorEntry>0,(if allowCap then taylorEntry≤min 1 upperBound else taylorEntry≤1) ∧
+           (∀h:ℝ,0<h→h≤taylorEntry→∀x:ℝ,(x=blockExponent 0 ∨ x=blockExponent 0+2*par.β)→
+             let w:=(1+32:ℝ)*h^(blockExponent 0/2-blockExponent 0/640)/128
+             K*(Real.sqrt (h^x)/w)^(p+1)≤tolerance 0*h^(9/8:ℝ) ∧
+             quote.spatialSourcePrice geometry par p N quote.initialJointFee sheetFees*(Real.sqrt (h^x)/w)^(p+1)≤tolerance 0*h^(9/8:ℝ) ∧
+             Real.sqrt (h^x)≤w) ∧
+         let pdeEntry:=min (physicalSharedDensityEntry par 32 atlas.radius sheetFees J) taylorEntry
+         ∃ Λ≥0,∃ geometricEntry>0,geometricEntry≤1 ∧
+           (∀h w:ℝ,0<h→h≤geometricEntry→0<w→w≤1→2*(w*h^(blockExponent 0/2048))≤atlas.radius) ∧
+           (∀ H:ℝ,0≤H→∃ maxμ>0,rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame)
+             (chosen.block 0).grade J L α early room 1 (tol+quote.Kfast) (tol+quote.Kfast)
+             quote.K samplingRadius quote.η (1+32) Λ geometricEntry H maxμ) ∧
+         ∃ mc:ℝ,∃ mcPos:0<mc,mc≤geometricEntry ∧ mc≤pdeEntry ∧ WeightMetricAllowance g atlas mc ∧
+         ∀ request:ℕ→ℝ,∀ req:∀ j,0<request j,
+           let initial:=weightInitialAllowance request mc
+           let hp:=weightInitialAllowance_pos req mcPos
+           let G:=max (fullOrder+1) (max 2 (max (chosen.block 0).grade (chosen.block 1).grade))
+           let h₀ := installedQuarticAmplitude atlas chosen initial room positive
+           (0<h₀ ∧ h₀≤request 0 ∧ h₀≤geometricEntry ∧ h₀≤pdeEntry ∧
+             ∀ budget:ℕ→ℝ,budget 0=initial 0 →
+               installedQuarticAmplitude atlas chosen budget room positive=h₀ ∧
+               ∀ amplitude:ℝ,0<amplitude→amplitude≤installedQuarticAmplitude atlas chosen budget room positive →
+                 amplitude≤geometricEntry ∧ amplitude≤pdeEntry ∧
+                 128*physicalSharedTailPrice J sheetFees*amplitude^(par.β+par.η)≤1/2) ∧ ∃ minimum≥(1:ℝ),∀ held≥minimum,
+             ∃ axisPrice>(0:ℝ),∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
+             ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
+             ∃ H>0,∃ maxμ>0,rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame)
+               (chosen.block 0).grade J L α early room 1 (tol+quote.Kfast) (tol+quote.Kfast) quote.K samplingRadius quote.η
+               (1+32) Λ geometricEntry H maxμ ∧
+             ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+             ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+             ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+               ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+               ∃ μpos:0<A*totalRatio τ t,∃ μone:A*totalRatio τ t≤1,A*totalRatio τ t≤maxμ ∧
+               quote.SpatialPrimaryWindows (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+                 (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen)
+                 (U:=collar) (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl)
+                 (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
+                 geometry parAt (fun k h=>samplingRadius*h^(σangle k)) tolerance μpos μone initial hp room positive
+                   L α axisPrice initialPrice fullOrder G upper lower stages column bill hist fees
+       if allowCap then ∀ upperBound>0,accept upperBound else accept 1
+      let general:=∀parAt:∀stage,PhysicalFeedbackParameters n stage,∀σangle:ℕ→ℝ,
+        (∀stage,0≤σangle stage)→use parAt σangle
+      if allowCap then general ∧ bank.SpatialMomentStageHistory geometry
+        (fun k=>(chosen.block (k+1)).grade) use else general
 
 include hh rawSmooth in
 theorem OriginalFixedMomentSamplingAt.fixed_angular_spatial_installation
@@ -24974,6 +25170,11 @@ theorem OriginalFixedMomentSamplingAt.fixed_angular_spatial_installation
     · obtain ⟨rejection,positive,all⟩:=finite_native_moment_rejection _ _ degree slots
         (fun k hk arity ha=>(layouts k hk arity ha).1)
       exact ⟨layouts,rejection,positive,all⟩
+  intro use general
+  suffices spent:general by
+    cases allowCap
+    · exact spent
+    · exact ⟨spent,bank.spatial_moment_stage_history geometry (fun k=>(chosen.block (k+1)).grade) use spent⟩
   intro parAt σangle nonnegative tolerance positiveTolerance par K hK accept
   suffices paid:∀ upperBound>0,accept upperBound by
     cases allowCap
