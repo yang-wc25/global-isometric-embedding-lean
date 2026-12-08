@@ -1,0 +1,78 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796744331511",
+  "timestamp_utc": "2026-12-08T15:44:50Z",
+  "commit_sha": "8135dc661ec9194ee951d2dbb9c86a3731d46c5a",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 43,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativePurchasedShapeHistory",
+    "CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape",
+    "CriticalEmbedding.Coefficients.NativeSmoothedShapeElection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_spatial_moment_degree_before_count",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_fixed_moment_angular_remainder",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.fixed_site_moment_observer_error",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.charged_grid_priced_primary_receivers",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.triangleMean_observation_from_paid_sources",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.charged_grid_sitewise_mean_data_by_room"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativePurchasedShapeHistory.lean": {
+      "bytes": 816581,
+      "git_blob_sha": "71f328e403995e7bb8e24c443f6b452f56692079"
+    },
+    "CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean": {
+      "bytes": 1832615,
+      "git_blob_sha": "b4d3b89542c3d74e7b311bc8b274bfc2482283f2"
+    },
+    "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean": {
+      "bytes": 1750875,
+      "git_blob_sha": "5e5ddc9b287eaa617863cb18545bd3adb55a3818"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean:16390: obtain \u27e8U,openU,smoothU,admit\u27e9:=menu.gaussian_smooth_window anchors hx stamp kernel frames",
+    "CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean:16395: exact admit _ (scalePay ht) _ (member \u03b8)",
+    "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean:5295: /-- Both actual indicator positions of a placed packet admit joint",
+    "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean:22130: /-- Finitely many genuine labels admit a common positive cap. This"
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativePurchasedShapeHistory CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape CriticalEmbedding.Coefficients.NativeSmoothedShapeElection",
+      "exit_code": 1,
+      "duration_sec": 322.62,
+      "output_bytes": 2041883
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 382.52
+}
