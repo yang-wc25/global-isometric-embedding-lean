@@ -1,0 +1,116 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796748683964",
+  "timestamp_utc": "2026-12-08T16:54:16Z",
+  "commit_sha": "5e6d4e0965192cef34d2f0e6557c443c0c634283",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 5,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.RewrittenMasterRows",
+    "CriticalEmbedding.Coefficients.InstalledFourierSeparation",
+    "CriticalEmbedding.Coefficients.Mainline",
+    "CriticalEmbedding.SignedPencils.P02.HardyDivisibility",
+    "CriticalEmbedding.Convergence.PhysicalIntegerPriceBudget",
+    "CriticalEmbedding.Convergence.PhysicalTerminalEntry",
+    "CriticalEmbedding.Convergence.PhysicalCarrierGeometry",
+    "CriticalEmbedding.Endpoint.ReferenceWeightEndpoint",
+    "CriticalEmbedding.Endpoint.MeanModeAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.master_material_coordinates",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_program_master_independent",
+    "CriticalEmbedding.Coefficients.FlagStarRows.installed_amplitude_off",
+    "CriticalEmbedding.Coefficients.FlagStarRows.separatedPublicNumbers_meets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.elected_integer_row_separation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.nativeComplexDirectionThreshold_fee",
+    "CriticalEmbedding.Coefficients.FlagStarRows.exists_native_complex_directions",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.kernel_jet_buffers",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_jet_nearby_bound",
+    "CriticalEmbedding.SignedPencils.P02.hardy_sign_symbol_character",
+    "CriticalEmbedding.SignedPencils.P02.oddSphere_line_divisibility",
+    "CriticalEmbedding.Convergence.combinedPlacedIntegerReturn",
+    "CriticalEmbedding.Convergence.integerReturn_quartic_purchase",
+    "CriticalEmbedding.Convergence.exists_physicalTerminalEntry",
+    "CriticalEmbedding.Convergence.exists_carrier_transported_row_price",
+    "CriticalEmbedding.Convergence.exists_carrier_transported_frame_price",
+    "CriticalEmbedding.Endpoint.ReferenceWeightPreparation.realizes",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.strain",
+    "CriticalEmbedding.Endpoint.quarticComponentSolve_of_normal_mean_and_integer_modes"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/RewrittenMasterRows.lean": {
+      "bytes": 25070,
+      "git_blob_sha": "cbaf7935089e7fb2de6239f60c89be1007fa0b0a"
+    },
+    "CriticalEmbedding/Coefficients/InstalledFourierSeparation.lean": {
+      "bytes": 7451,
+      "git_blob_sha": "b74cd1dc1f887e4843fa9752269f7618fbd56119"
+    },
+    "CriticalEmbedding/Coefficients/Mainline.lean": {
+      "bytes": 2440,
+      "git_blob_sha": "703a5cf0e7631fa84d07f00341cdccd3c0d6138c"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyDivisibility.lean": {
+      "bytes": 15747,
+      "git_blob_sha": "2292b16ca6d9685e656bd05f04cabf03a1031ddb"
+    },
+    "CriticalEmbedding/Convergence/PhysicalIntegerPriceBudget.lean": {
+      "bytes": 34685,
+      "git_blob_sha": "dcd78cf24b97e0d27b388caddebc446c95577c33"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean": {
+      "bytes": 37114,
+      "git_blob_sha": "fad61f187d34c42f092308c2f766090d1ad4abb3"
+    },
+    "CriticalEmbedding/Convergence/PhysicalCarrierGeometry.lean": {
+      "bytes": 32389,
+      "git_blob_sha": "def934da2f4b15a6514471b4cfc361bb4aabe379"
+    },
+    "CriticalEmbedding/Endpoint/ReferenceWeightEndpoint.lean": {
+      "bytes": 25802,
+      "git_blob_sha": "ccbbd92fd2b99a1d4fd9ead0028b5dfffaebd6bd"
+    },
+    "CriticalEmbedding/Endpoint/MeanModeAssembly.lean": {
+      "bytes": 28771,
+      "git_blob_sha": "05891de2d0482a97fbd523dc5aa457c82932adc8"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.RewrittenMasterRows CriticalEmbedding.Coefficients.InstalledFourierSeparation CriticalEmbedding.Coefficients.Mainline CriticalEmbedding.SignedPencils.P02.HardyDivisibility CriticalEmbedding.Convergence.PhysicalIntegerPriceBudget CriticalEmbedding.Convergence.PhysicalTerminalEntry CriticalEmbedding.Convergence.PhysicalCarrierGeometry CriticalEmbedding.Endpoint.ReferenceWeightEndpoint CriticalEmbedding.Endpoint.MeanModeAssembly",
+      "exit_code": 1,
+      "duration_sec": 159.98,
+      "output_bytes": 1291315
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 208.56
+}
