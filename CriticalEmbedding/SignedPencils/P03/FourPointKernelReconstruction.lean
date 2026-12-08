@@ -273,6 +273,23 @@ private theorem markedGraph_bases_near {r : ℕ} (B : Fin 4 → Z →ₗ[ℝ] Mo
     funext fun k => (congrArg Y (hit k.1 k.2)).trans (Y.apply_symm_apply _)
   rwa [coord]
 
+private theorem markedGraph_neighborhood_of_frames {r : ℕ}
+    (B : Fin 4 → Z →ₗ[ℝ] Module.Dual ℝ X) (base : K →ₗ[ℝ] Z) (inc : H →ₗ[ℝ] Z)
+    (L : (i : Fin 4) → Basis (Fin r) ℝ ((B i).comp base).ker)
+    (a : MarkedKernelCoordinates (fun k : Fin 4 × Fin r => (L k.1 k.2 : K)) ℝ)
+    (out : (K →ₗ[ℝ] H) → Prop)
+    (finish : ∀ g : K →ₗ[ℝ] H,
+      ∀ frame : (i : Fin 4) → Basis (Fin r) ℝ ((B i).comp (base + inc.comp g)).ker,
+      Function.Bijective (recoveredFrameMap a (fun k => (frame k.1 k.2 : K))) → out g) :
+    ∃ U : Set (RealRowCoordinates (K →ₗ[ℝ] H)), IsOpen U ∧ 0 ∈ U ∧
+      ∀ g : K →ₗ[ℝ] H, realRowCoordinates _ g ∈ U →
+        (∀ i,finrank ℝ ((B i).comp (base + inc.comp g)).ker = finrank ℝ ((B i).comp base).ker) → out g := by
+  obtain ⟨U,op,center,localFrames⟩ := markedGraph_bases_near B base inc L a
+  refine ⟨U,op,center,?_⟩
+  intro g nearby equal
+  obtain ⟨frame,bij⟩ := localFrames g nearby equal
+  exact finish g frame bij
+
 end LeftFrameContinuation
 
 section FourActualGraphs
@@ -340,6 +357,21 @@ private theorem four_recovered_differences (g : FourGrassmannMap W C u R)
   exact ⟨fun k => ⟨v k,hmem k⟩,fun k => (hmark k).symm,
     recoveredMark_range a C.ker.subtype inc g z v hz.2 hmark⟩
 
+private def fourRecoveredAt (g : FourGrassmannMap W C u R) : Prop :=
+  ∃ (L' : (i : Fin 4) → Basis (Fin r) ℝ (fourGrassmannLeft W C u R g i))
+    (v : (k : FourCubicIndex r) → fourUnfrozenRows W C u R k.1),
+    (∀ k : FourCubicIndex r, fourGrassmannLift W C u R g (L' k.1 k.2 : C.ker) =
+      ((L k.1 k.2 : C.ker) : W) + (v k : W)) ∧
+    (C.ker.subtype + a.displacement (fun k => (v k : W))
+      ((fourComplementInclusion W C u R).comp (g.comp a.read.ker.subtype))).range =
+        (fourGrassmannLift W C u R g).range
+
+private theorem fourRecoveredAt_of_frame (g : FourGrassmannMap W C u R)
+    (frame : (i : Fin 4) → Basis (Fin r) ℝ (fourGrassmannLeft W C u R g i))
+    (bij : Function.Bijective (recoveredFrameMap a (fun k => (frame k.1 k.2 : C.ker)))) :
+    fourRecoveredAt W C u R L a g :=
+  ⟨frame,four_recovered_differences W C u R L a g frame bij⟩
+
 /-- Every nearby Grassmann graph of equal left nullities yields the
 actual full row list in the common annihilator. The completion is
 precisely the restriction of its own graph map. The new marked and free
@@ -361,13 +393,13 @@ theorem fourPoint_recover_nearby_grassmann (a : MarkedKernelCoordinates (fourMar
   let base : C.ker →ₗ[ℝ] W := C.ker.subtype
   let frames : (i : Fin 4) → Basis (Fin r) ℝ ((eval i).comp base).ker := fun i => L i
   let coord : MarkedKernelCoordinates (fun k : Fin 4 × Fin r => (frames k.1 k.2 : C.ker)) ℝ := a
-  obtain ⟨U,ho,hu,hU⟩ := markedGraph_bases_near (K := ↥C.ker)
+  change ∃ U : Set (RealRowCoordinates (FourGrassmannMap W C u R)), IsOpen U ∧ 0 ∈ U ∧
+    ∀ g : FourGrassmannMap W C u R, realRowCoordinates _ g ∈ U →
+      (∀ i,finrank ℝ ((eval i).comp (base + inc.comp g)).ker = finrank ℝ ((eval i).comp base).ker) →
+      fourRecoveredAt W C u R L a g
+  exact markedGraph_neighborhood_of_frames (K := ↥C.ker)
     (H := ↥(fourFreeDirections W C u R)) (Z := ↥W) (X := X) (r := r)
-    eval base inc frames coord
-  refine ⟨U,ho,hu,?_⟩
-  intro g hg hdim
-  obtain ⟨frame,hz⟩ := hU g hg hdim
-  exact ⟨frame,four_recovered_differences W C u R L a g frame hz⟩
+    eval base inc frames coord (fourRecoveredAt W C u R L a) (fourRecoveredAt_of_frame W C u R L a)
 
 
 /-- The graph variable ranges over every actual held plane in this

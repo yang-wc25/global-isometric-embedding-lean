@@ -54,7 +54,8 @@ def PhysicalTransferBlocks.of_correction_source (A : BufferedScalarAtlas ι n M)
     let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
     have hb : 0 < u*h^(b r).ε := mul_pos hu (Real.rpow_pos_of_pos positive _)
     have observed : TransferObservation G (b r) (G.chart i) z :=
-      (observations r c s hs i z hz).current ((grade r).trans (by omega))
+      ExitObservation.current G (b r) (observations r c s hs i z hz)
+        ((grade r).trans (Nat.le_add_right _ 3))
     have corrected := (transferCorrectionAt_iff_physicalPair A c s hs (b r)
       g Fstar W U μ h u w hb (G.chart i) z).mpr correction
     exact unsmoothedTransfer_full_jet G (b r) g Fstar W U smoothF smoothW smoothU nonzero
@@ -223,13 +224,13 @@ end Tail
 
 section Reached
 
-variable {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {c : ι → X}
-  {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1} {g : MetricData} {Fstar : M → V}
-  {μ L α ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1} {hρ : 0 < ρ} {analytic β : ℕ → ℝ}
-
 /-- A finite recorded history already fixes the amplitude, before the
 next correction is selected. Staying in the same block also decays it. -/
-theorem reached_weight_amplitude_le_initial {record : ℕ → State → State → Prop} {r : ℕ} {p : State}
+theorem reached_weight_amplitude_le_initial {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
+    {hρ : 0 < ρ} {analytic β : ℕ → ℝ}
+    {record : ℕ → State → State → Prop} {r : ℕ} {p : State}
     (chain : (finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β
       (finiteExitCap A B analytic ρ hρ) ρ).Reached record (PhysicalIterationState.first h hp hsmall) r p) :
     p.amplitude ≤ h := by
@@ -243,7 +244,10 @@ theorem reached_weight_amplitude_le_initial {record : ℕ → State → State �
   simpa only [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_ge hp hsmall.le
     (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 65/32) : 1 ≤ (65/32 : ℝ)^j)
 
-theorem EndpointCorrectionSourceReader.on_reached
+theorem EndpointCorrectionSourceReader.on_reached {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
+    {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
     {record : ℕ → State → State → Prop} {r : ℕ} {p : State}
     (chain : (finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β
@@ -255,7 +259,10 @@ theorem EndpointCorrectionSourceReader.on_reached
 
 /-- Every executed edge uses the same source as its recorded physical
 position and amplitude. No hypothetical successor is used in this read. -/
-theorem EndpointCorrectionSourceReader.on_run
+theorem EndpointCorrectionSourceReader.on_run {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
+    {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
     (H : AttainedLocalRun (finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β
       (finiteExitCap A B analytic ρ hρ) ρ) (finiteExitCap A B analytic ρ hρ) ρ
@@ -263,12 +270,23 @@ theorem EndpointCorrectionSourceReader.on_run
     PhysicalCorrectionSourceAt A c s B.block g Fstar μ L α ρ (stageIndex H.entry j) (H.state j) := by
   have edge : PhysicalFiniteStep A c s hs B.block g Fstar ((s : ℝ)*μ) β
       (finiteExitCap A B analytic ρ hρ) ρ (stageIndex H.entry j) (H.state j) (H.state (j+1)) := H.edge j
-  exact reader _ _ edge.input (attained_weight_amplitude_le_initial H j) edge.entry edge.low.le
+  have amplitude := amplitude_closed_form (fun k ↦ (H.state k).amplitude)
+    (H.state 0).positive H.next j
+  rw [H.initial] at amplitude
+  change (H.state j).amplitude = h ^ ((65/32 : ℝ)^j) at amplitude
+  have small : (H.state j).amplitude ≤ h := by
+    rw [amplitude]
+    simpa only [Real.rpow_one] using Real.rpow_le_rpow_of_exponent_ge hp hsmall.le
+      (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 65/32) : 1 ≤ (65/32 : ℝ)^j)
+  exact reader _ _ edge.input small edge.entry edge.low.le
 
 /-- The source tables refer to the very pair used for the finite weight
 solve: m+3 derivatives of the original demand and first array, m+4 of
 the comparison position, together with the actual immersion and low jets. -/
-theorem EndpointCorrectionSourceReader.native_on_reached
+theorem EndpointCorrectionSourceReader.native_on_reached {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
+    {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
     {record : ℕ → State → State → Prop} {r : ℕ} {p : State}
     (chain : (finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β
@@ -298,7 +316,10 @@ theorem EndpointCorrectionSourceReader.native_on_reached
 /-- The actual positive jets of the global map s⁻¹Fbar, which the packet
 constructor sees, equal those of the centred native comparison. Thus
 recentering does not silently introduce a second reference map. -/
-theorem EndpointCorrectionSourceReader.global_on_reached
+theorem EndpointCorrectionSourceReader.global_on_reached {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
+    {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
     {record : ℕ → State → State → Prop} {r : ℕ} {p : State}
     (chain : (finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β
@@ -323,7 +344,10 @@ theorem EndpointCorrectionSourceReader.global_on_reached
 
 /-- Give the stronger source to each real finite solve, then use the
 existing recorded continuation without changing its four chosen weights. -/
-theorem reachable_weight_supply_of_correction_source
+theorem reachable_weight_supply_of_correction_source {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {g : MetricData} {Fstar : M → V} {μ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
+    {hρ : 0 < ρ} {analytic β : ℕ → ℝ} {L α : ℝ}
     (reader : EndpointCorrectionSourceReader A B c s hs g Fstar μ L α h analytic ρ hρ)
     (K Vfee : ℕ → Fin 4 → ℝ≥0)
     (produce : let cap := finiteExitCap A B analytic ρ hρ
@@ -387,6 +411,7 @@ theorem exists_source_fixed_scale_quartic_endpoint [CompactSpace M] [T2Space M]
   intro ρ hρ within analytic β positive hβ₀ hβ Fstar hF c s hs μ hμ hμ1 h hp hsmall
     σ cap start standard entry produce
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  dsimp only
   intro height
   let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
   let allowance := physicalUniformThreshold A B.block analytic ρ hρ
@@ -407,8 +432,12 @@ theorem exists_source_fixed_scale_quartic_endpoint [CompactSpace M] [T2Space M]
   have initialHeight : Reference.Draft.heightMargins
       (fun x ↦ P (installedPosition Fstar ((s : ℝ) • start.position) μ x))
       (fun x y ↦ (riemannianEDist IM x y).toReal) cb db := by
-    simpa only [start,PhysicalIterationState.first,smul_zero,installedPosition,add_zero,
-      Function.comp_apply] using height
+    have same : (fun x ↦ P (installedPosition Fstar ((s : ℝ) • start.position) μ x)) =
+        P ∘ Fstar := by
+      funext x
+      simp [start, PhysicalIterationState.first, installedPosition]
+    rw [same]
+    exact height
   obtain ⟨H,witness⟩ := use B State (A.JetSpace c s 0 3 V) ρ hρ within D allowance β
     (fun r ↦ (physicalUniformThreshold_spec A B.block analytic ρ hρ positive r).1) hβ₀ hβ c s hs μ hμ hμ1
     start standard hp hsmall entry reference continuation Fstar (fun p ↦ (s : ℝ) • p.position)

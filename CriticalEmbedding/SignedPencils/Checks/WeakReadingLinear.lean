@@ -1,3 +1,4 @@
+import CriticalEmbedding.SignedPencils.Checks.Pointwise
 import Mathlib.Algebra.Module.NatInt
 import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -7,23 +8,6 @@ namespace SignedPencilScratch
 variable {𝕜 X E : Type*} [Field 𝕜]
   [AddCommGroup X] [Module 𝕜 X] [AddCommGroup E] [Module 𝕜 E]
 variable (W : Submodule 𝕜 (LinearMap.BilinForm 𝕜 X)) (C : W →ₗ[𝕜] E)
-
--- F04/S04 exports also give ∀ q : W, (q : LinearMap.BilinForm 𝕜 X).IsSymm
--- Paper's K is precisely C.ker. Its inclusion in forms is a composition.
-def kernelForm : C.ker →ₗ[𝕜] LinearMap.BilinForm 𝕜 X :=
-  W.subtype.comp C.ker.subtype
-
-def pencilAt (u : X) : X →ₗ[𝕜] Module.Dual 𝕜 C.ker :=
-  ((kernelForm W C).flip u).flip
-
-def leftAt (u : X) : Submodule 𝕜 C.ker :=
-  ((kernelForm W C).flip u).ker
-
-def rightAt (u : X) : Submodule 𝕜 X :=
-  (pencilAt W C u).ker
-
-def schurAt (u η : X) : leftAt W C u →ₗ[𝕜] Module.Dual 𝕜 (rightAt W C u) :=
-  ((kernelForm W C).flip η).domRestrict₁₂ (leftAt W C u) (rightAt W C u)
 
 /-- The weak reading of 1923 descends from the actual held space by its measurement. -/
 theorem existsUnique_weakReading (hC : Function.Surjective C) (u : X)
@@ -130,3 +114,4 @@ theorem weakReading_mem_quotientKer_iff (hC : Function.Surjective C) (u : X)
 #print axioms weakReading_mem_quotientKer_iff
 
 end SignedPencilScratch
+

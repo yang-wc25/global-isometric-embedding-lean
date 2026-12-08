@@ -20,29 +20,21 @@ variable {Site Color E H M Mark : Type*} [Fintype Site] [NormedAddCommGroup E] [
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [CompactSpace M] [IsManifold I ∞ M] [TopologicalSpace Mark] [CompactSpace Mark] {n m k q : ℕ}
 
+private theorem independent_matrix_columns_rank {B : Type*} [Fintype B] (A : Matrix B (Fin q) ℝ) :
+    LinearIndependent ℝ A.col ↔ q ≤ A.rank := by
+  rw [linearIndependent_iff_card_eq_finrank_span,Fintype.card_fin]
+  change q = Module.finrank ℝ (Submodule.span ℝ (range A.col)) ↔ q ≤ A.rank
+  rw [← Matrix.rank_eq_finrank_span_cols]
+  exact ⟨fun h => h.le,fun h => le_antisymm h (by simpa only [Fintype.card_fin] using A.rank_le_card_width)⟩
+
 private theorem independent_read_matrix_rank {B V : Type*} [Fintype B]
     [AddCommMonoid V] [Module ℝ V] (row : Fin q → V) (read : V →ₗ[ℝ] (B → ℝ))
     (injective : Function.Injective read) (A : Matrix B (Fin q) ℝ)
     (columns : ∀ i, read (row i) = A.col i) : LinearIndependent ℝ row ↔ q ≤ A.rank := by
-  have preserves (w : Fin q → ℝ) :
-      (∑ i, w i • row i) = 0 ↔ (∑ i, w i • A.col i) = 0 := by
-    calc
-      _ ↔ read (∑ i, w i • row i) = read 0 := injective.eq_iff.symm
-      _ ↔ _ := by simp only [map_sum,map_smul,map_zero,columns]
-  have co : LinearIndependent ℝ row ↔ LinearIndependent ℝ A.col := by
-    constructor
-    · intro independent
-      apply Fintype.linearIndependent_iff.mpr
-      intro w hw
-      exact Fintype.linearIndependent_iff.mp independent w ((preserves w).mpr hw)
-    · intro independent
-      apply Fintype.linearIndependent_iff.mpr
-      intro w hw
-      exact Fintype.linearIndependent_iff.mp independent w ((preserves w).mp hw)
-  rw [co,linearIndependent_iff_card_eq_finrank_span,Fintype.card_fin]
-  change q = Module.finrank ℝ (Submodule.span ℝ (range A.col)) ↔ q ≤ A.rank
-  rw [← Matrix.rank_eq_finrank_span_cols]
-  exact ⟨fun h => h.le,fun h => le_antisymm h (by simpa only [Fintype.card_fin] using A.rank_le_card_width)⟩
+  have eqn : read ∘ row = A.col := funext columns
+  have tested : LinearIndependent ℝ (read ∘ row) ↔ LinearIndependent ℝ row :=
+    read.linearIndependent_iff_of_injOn (v:=row) injective.injOn
+  exact tested.symm.trans (eqn.symm ▸ independent_matrix_columns_rank A)
 
 private theorem chart_rows_rank {X : Type*} [AddCommGroup X] [Module ℝ X] (β : Module.Basis (Fin n) ℝ X)
     (Γ : Fin q → X →ₗ[ℝ] X →ₗ[ℝ] ℝ) (A : Matrix (Fin n × Fin n) (Fin q) ℝ)

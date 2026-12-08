@@ -36,6 +36,18 @@ local notation "Scale" => {r : ℝ // 0 < r}
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 local notation "MetricData" => Reference.Draft.Metric n M
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev waveformHeightDualSeminorm (d : ℕ) : SeminormedAddCommGroup (E d →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E d) (F := ℝ)
+
+attribute [local instance 2300] waveformHeightDualSeminorm
+
+private abbrev waveformHeightFormSeminorm (d : ℕ) : SeminormedAddCommGroup (ChartForm (E d)) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E d) (F := E d →L[ℝ] ℝ)
+
+attribute [local instance 2300] waveformHeightFormSeminorm
+
 section AbsolutePosition
 
 variable {Reg Lab Donor Copy : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
@@ -87,6 +99,24 @@ theorem terminalWaveformAnchor_of_common_zero {w : Window Reg Lab Donor Copy n d
   apply terminalWaveformAnchor_of_applied_position strength z inside
   simpa only [vanishes,smul_zero,add_zero] using unchanged
 
+private theorem translated_waveform_germ {Z U : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup U] [NormedSpace ℝ U]
+    {source packet : Z → U} {domain : Set Z} {y : Z} {B fee : ℝ}
+    (around : domain ∈ 𝓝 y)
+    (shift : ∃ b : U, EqOn source (fun z ↦ packet z + b) domain)
+    (anchor : ∃ z ∈ domain, ‖source z - packet z‖ ≤ fee)
+    (regular : ContDiffAt ℝ 1 packet y)
+    (prices : ‖packet y‖ ≤ B ∧ ‖fderiv ℝ packet y‖ ≤ B) :
+    ∃ f : Z → U, source =ᶠ[𝓝 y] f ∧ ContDiffAt ℝ 1 f y ∧
+      ‖f y‖ ≤ B+fee ∧ ‖fderiv ℝ f y‖ ≤ B := by
+  obtain ⟨b, same⟩ := shift
+  obtain ⟨z, hz, paid⟩ := anchor
+  have hb : ‖b‖ ≤ fee := by simpa only [same hz, add_sub_cancel_left] using paid
+  refine ⟨fun z ↦ packet z + b, same.eventuallyEq_of_mem around,
+    regular.add contDiffAt_const, (norm_add_le _ _).trans (add_le_add prices.1 hb), ?_⟩
+  rw [((regular.differentiableAt (by simp)).hasFDerivAt.add_const b).fderiv]
+  exact prices.2
+
 /-- The unknown translation in the centred terminal reading is exactly
 the disparity measured at the anchor. Its fee is charged only to the
 value row; the derivative price remains the original waveform price. -/
@@ -99,17 +129,16 @@ theorem terminalWaveform_position_germ {w : Window Reg Lab Donor Copy n d (criti
     (jets : JetBudget (J+1) nativeScale w.domain w.observations (w.μ⁻¹ • w.Z) B) :
     ∃ f : X → V, nativeInstallationDisplacement (F (i+1)-F i) e w.center w.scale (slope i) =ᶠ[𝓝 y] f ∧
       ContDiffAt ℝ 1 f y ∧ ‖f y‖ ≤ B+fee ∧ ‖fderiv ℝ f y‖ ≤ B := by
-  let q := w.μ⁻¹ • w.Z
-  obtain ⟨b,same⟩ := reading.position_eqOn
-  obtain ⟨z,hz,paid⟩ := anchor
-  rw [same hz,add_sub_cancel_left] at paid
-  have original := nativeJetBudget_value_derivative jets (by omega) seen
-  have regular : ContDiffAt ℝ 1 q y :=
-    (jets.1.contDiffAt (openO.mem_nhds (inside seen))).of_le (by exact_mod_cast (show 1 ≤ J+1 by omega))
-  refine ⟨q + fun _ ↦ b,same.eventuallyEq_of_mem (openO.mem_nhds (inside seen)),regular.add contDiffAt_const,
-    (norm_add_le _ _).trans (add_le_add original.1 paid),?_⟩
-  rw [fderiv_add (regular.differentiableAt (by simp)) (differentiableAt_const b),fderiv_const_apply,add_zero]
-  exact original.2
+  let packet : X → V := w.μ⁻¹ • w.Z
+  let source := nativeInstallationDisplacement (F (i+1)-F i) e w.center w.scale (slope i)
+  have around : w.domain ∈ 𝓝 y := openO.mem_nhds (inside seen)
+  have shifted : ∃ b : V, EqOn source (fun z ↦ packet z + b) w.domain :=
+    reading.position_eqOn
+  have paid : ‖packet y‖ ≤ B ∧ ‖fderiv ℝ packet y‖ ≤ B :=
+    nativeJetBudget_value_derivative jets (by omega) seen
+  have regular : ContDiffAt ℝ 1 packet y :=
+    (jets.1.contDiffAt around).of_le (by exact_mod_cast (show 1 ≤ J+1 by omega))
+  exact translated_waveform_germ around shifted anchor regular paid
 
 end AbsolutePosition
 
@@ -161,7 +190,9 @@ def waveform_height_germ_of_native_packet (A : BufferedScalarAtlas ι n M) (f : 
     simpa only [sub_zero,point] using same
   have reg : ContDiffAt ℝ (0+1 : ℕ) packet (terminalObservation d t d r y) := by rwa [point]
   have jet := installationDisplacement_jet_at_receiving_scale 0 f P e d d r t hμ step packet y 0 paired reg
-  simp only [pow_zero,one_mul,Nat.zero_add,norm_iteratedFDeriv_one,point] at jet
+  change ‖iteratedFDeriv ℝ 1 (P ∘ ((nativeChart e d r).symm : X → M)) y‖ =
+    ((r : ℝ)/(t : ℝ))^0 * ‖iteratedFDeriv ℝ 1 packet (terminalObservation d t d r y)‖ at jet
+  rw [pow_zero, one_mul, point, norm_iteratedFDeriv_one, norm_iteratedFDeriv_one] at jet
   have recenter := congrFun (installationDisplacement_recenter 0 f P e d d r t hμ step) y
   change (P ∘ ((nativeChart e d r).symm : X → M)) y =
     ((t : ℝ)/(r : ℝ)) • nativeInstallationDisplacement (f-0) e d t μ (terminalObservation d t d r y) at recenter
@@ -404,9 +435,12 @@ theorem exists_anchored_waveform_height_endpoint_at_order (g auxiliary : MetricD
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   intro dist h
   obtain ⟨allowance,hallow,height⟩ := exists_waveform_height_allowance auxiliary A R cb db hcb hdb
-  obtain ⟨C,hC,geometry⟩ := exists_waveform_installed_weight_entrance_at_order (Donor := Donor) (Copy := Copy)
+  have purchased := _root_.CriticalEmbedding.Endpoint.exists_waveform_installed_weight_entrance_at_order
+    (n := n) (M := M) (W := W) (Donor := Donor) (Copy := Copy)
     (Leaves := Leaves) (Harm := Harm) (Channel := Channel) metric guard B J hgrade hJ initial positive capped ρ hρ within
     T data S m hf ht ratio hr
+  dsimp only at purchased
+  obtain ⟨C,hC,geometry⟩ := purchased
   refine ⟨C,hC,?_⟩
   intro hist
   obtain ⟨δ,hδ,hδ1,materials⟩ := geometry hist

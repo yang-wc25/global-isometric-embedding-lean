@@ -17,7 +17,8 @@ set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 120000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-variable {n q : ℕ}
+variable {n q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Q" => E q
@@ -69,8 +70,8 @@ theorem exists_physicalSourceRow_feedback {ι J S F : Type*} [Fintype J] [Decida
     (P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ : ℝ) (hP₀ : 0 ≤ P₀) (hP₁ : 0 ≤ P₁) (hR₀ : 0 ≤ R₀)
     (hV : 0 ≤ V) (hR : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) (hcG : 0 < cG) (hG : 0 ≤ G₀) :
     ∃ Ct : ℝ, 1 ≤ Ct ∧ ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
-      ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω → ∀ (m : ι →₀ ℤ) (φ : ι → X → ℝ) (λ₀ : ι → ℝ) (w : ℝ),
-      0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ λ₀ l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
+      ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω → ∀ (m : ι →₀ ℤ) (φ : ι → X → ℝ) («λ₀» : ι → ℝ) (w : ℝ),
+      0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ «λ₀» l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
       (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) → (∀ z ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) z‖ ≤ P₀) →
       (∀ d, 1 ≤ d → d ≤ grade+3+depth → ∀ z ∈ Z, ∀ l ∈ m.support,
         ell^d*‖iteratedFDeriv ℝ (d+1) (φ l) z‖ ≤ P₁*Δ) →
@@ -78,7 +79,7 @@ theorem exists_physicalSourceRow_feedback {ι J S F : Type*} [Fintype J] [Decida
       PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ (grade+3+depth) cG G₀ R₀ R_B F₀ E₀ →
       let B := physicalMaterialShapeRow j μ G frame strength
       ∀ (o : X) (chart : KernelAtlasChart B F o), Ω ⊆ chart.domain →
-      let ξ := fun y : X ↦ ∑ l ∈ m.support, ((m l : ℝ)*(w/λ₀ l)) • fderiv ℝ (φ l) y
+      let ξ := fun y : X ↦ ∑ l ∈ m.support, ((m l : ℝ)*(w/«λ₀» l)) • fderiv ℝ (φ l) y
       let mixed := fun y : X ↦ normedMixedStressPencil j (B y) (ξ y)
       let pencil := fun y : X ↦ coordinatePencilOperator j (ξ y) (ContinuousLinearMap.id ℝ S)
       (∀ y ∈ Ω, Δ ≤ |Matrix.det (fun i l ↦ pencil y (β l) (chart.inclusion y (u i)))|) →
@@ -90,15 +91,15 @@ theorem exists_physicalSourceRow_feedback {ι J S F : Type*} [Fintype J] [Decida
   obtain ⟨Ct,hCt,buy⟩ := exists_integerReturn_geometry_budget (ι := ι) (k := q) j β u grade depth
     P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hR hF hE hcG hG
   refine ⟨Ct,hCt,?_⟩
-  intro ell Δ he hd h1 Ω Z hopen body m φ λ₀ w hw hwe speed wt reg first high G μ frame strength geom B o
+  intro ell Δ he hd h1 Ω Z hopen body m φ «λ₀» w hw hwe speed wt reg first high G μ frame strength geom B o
     chart hchart ξ mixed pencil det incl K closed T t ht init
   let H := fun _ : X ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
-  exact buy ell Δ he hd h1 Ω Z hopen body m φ λ₀ w hw hwe speed wt reg first high G μ H B frame strength
+  exact buy ell Δ he hd h1 Ω Z hopen body m φ «λ₀» w hw hwe speed wt reg first high G μ H B frame strength
     geom.smooth geom.immersion geom.gram geom.position (fun _ _ v hv ↦ real_inner_self_pos.mpr hv)
     geom.onto geom.reading geom.components geom.rows geom.frameSmooth geom.strengthSmooth o chart hchart det incl
     geom.inverse geom.frameJets K closed T t ht init
 
-variable {ι M : Type*} [Fintype ι] [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+variable {ι : Type*} [Fintype ι]
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 local notation "State" => PhysicalIterationState (n := n) (M := M)
@@ -231,7 +232,7 @@ theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas ι n M) (m N : 
     have target := nativeOuterCutoff_support_in_chart (A.supportCutoff i) (c i) s (observed hx)
     have reg := ((smoothF _).comp x (contMDiffAt_symm_of_mem_maximalAtlas
       (nativeChart_mem_maximalAtlas (A.smoothChart i) (c i) s) target)).contDiffAt
-    exact ((reg.sub contDiffAt_const).const_smul _).contDiffWithinAt
+    exact ((reg.sub contDiffAt_const).const_smul ((s : ℝ)⁻¹ : ℝ)).contDiffWithinAt
   have first (x : X) (hx : x ∈ Ω) : fderiv ℝ old x ∈ firstJets L α :=
     source.1.2.1.referenceFirst i x (observed hx)
   have hessDisp := displacement radius hr.le c s hs μ b hμ hb hb1 buffer F p.position p.smooth low D i Ω hopen observed
@@ -343,7 +344,7 @@ theorem terminalReferenceRowMaterials (w : Win) (f : OldFrame n (criticalDim n) 
   have bridge := terminal_native_shape_identity w f oldChart newChart hΩ hμ old installed
   have cols := terminal_carrier_column_budget w f J hμ domain observed reader
   have row := terminal_old_row_jets w f J hμ domain observed K₀ KC Smodel residual model absorbs
-  have weighted {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T] {u : X → T} {C : ℝ}
+  have weighted {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T] {u : X → T} {C : ℝ}
       (jet : JetBudget J nativeScale w.domain w.observations u C)
       {k : ℕ} (hk : k ≤ N) {x : X} (hx : x ∈ Ω) : b^(k-1)*‖iteratedFDeriv ℝ k u x‖ ≤ C := by
     have raw : ‖iteratedFDeriv ℝ k u x‖ ≤ C := by

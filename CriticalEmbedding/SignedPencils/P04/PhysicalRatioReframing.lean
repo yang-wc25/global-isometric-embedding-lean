@@ -41,7 +41,7 @@ theorem phaseRowGram_change_basis (X F : Matrix ι (Fin 2) ℂ) (c : ℂ) (L : M
     simp only [phaseRowGram,Matrix.conjTranspose_smul,Matrix.smul_mul,Matrix.mul_smul,smul_smul,hc,
       ← smul_sub,smul_smul]
     congr 1
-    ring
+    linear_combination (Complex.I⁻¹ * (1 / 2 : ℂ)) * hc
   rw [hr,hs,Matrix.mul_smul,Matrix.smul_mul]
 
 /-- For a Hermitian two-by-two matrix, its imaginary off-diagonal entry
@@ -71,7 +71,8 @@ theorem gram_invariants_real_reframing (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.
   let M := L.map Complex.ofRealHom
   have hd : M.det = (L.det:ℂ) := by simp [M,Matrix.det_fin_two]
   have hcon : Mᴴ.det = (L.det:ℂ) := by
-    simpa only [Matrix.det_conjTranspose,hd,starRingEnd_apply,Complex.star_def,Complex.conj_ofReal]
+    rw [Matrix.det_conjTranspose, hd]
+    exact Complex.conj_ofReal _
   constructor
   · change (((t:ℂ) * ((Mᴴ*A*M) 0 1))).im = _
     rw [Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,add_zero,imaginary_cross_real_congruence A hA L]
@@ -118,7 +119,11 @@ theorem weighted_physical_spectrum_reframing (X F : Matrix ι (Fin 2) ℂ) (H H'
     exact hpair.2
   have hk : 0 < k := mul_pos (Complex.normSq_pos.mpr hc) hL
   refine ⟨hk,?_⟩
-  simpa only [hx,hd] using spectral_branches_pos_scale k (gramCross Z) (gramDet Z) hk
+  change spectralPlus (gramCross Z') (gramDet Z') = k * spectralPlus (gramCross Z) (gramDet Z) ∧
+    spectralMinus (gramCross Z') (gramDet Z') = k * spectralMinus (gramCross Z) (gramDet Z) ∧
+    spectralRatio (gramCross Z') (gramDet Z') = spectralRatio (gramCross Z) (gramDet Z)
+  rw [hx, hd]
+  exact spectral_branches_pos_scale k (gramCross Z) (gramDet Z) hk
 
 
 private theorem compatibility_real_left_basis (X F : Matrix ι (Fin 2) ℂ) (L : Matrix (Fin 2) (Fin 2) ℂ) :
@@ -157,7 +162,7 @@ theorem simple_physical_root_determines_line (X F : Matrix ι (Fin 2) ℂ)
   rw [hres,hres,hscale] at hzero
   have hz := (smul_eq_zero.mp hzero).resolve_left (mul_ne_zero ha ha)
   have hz' : physicalCompatibilityCurve X F (b/a) = 0 := congrFun (congrFun hz 0) 1
-  let v := fun i : Fin 2 => Pi.single i (1:ℝ)
+  let v : Fin 2 → Fin 2 → ℝ := fun i => Pi.single i 1
   let E := fun A : Matrix ι (Fin 2) ℂ => Fintype.linearCombination ℝ ![A.map Complex.re,A.map Complex.im]
   have hE (A : Matrix ι (Fin 2) ℂ) : physicalRightColumns (E A) v = A := by
     unfold physicalRightColumns
@@ -203,3 +208,4 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.weighted_physical_spectrum_reframing
 #print axioms CriticalEmbedding.SignedPencils.P04.simple_physical_root_determines_line
 #print axioms CriticalEmbedding.SignedPencils.P04.physical_ratio_deriv_under_compatible_frames
+

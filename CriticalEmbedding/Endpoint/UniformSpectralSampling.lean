@@ -15,7 +15,7 @@ zero physical weight and need no division by their spectral value.
 noncomputable section
 
 open Set Filter MeasureTheory Metric
-open scoped BigOperators Topology ContDiff NNReal
+open scoped BigOperators Topology ContDiff NNReal ENNReal
 
 namespace CriticalEmbedding.Endpoint
 
@@ -333,3 +333,4 @@ theorem exists_uniform_haar_spectral_mean_sample
 end ActualHaarSource
 
 end CriticalEmbedding.Endpoint
+

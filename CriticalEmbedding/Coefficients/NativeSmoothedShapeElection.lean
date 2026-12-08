@@ -2,6 +2,8 @@ import CriticalEmbedding.Convergence.PhysicalNormalMeanJets
 import CriticalEmbedding.Correction.Phase1.OccupationDivisionChecks
 import CriticalEmbedding.Correction.Phase1.HermiteTensorSpan
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
@@ -33579,6 +33581,714 @@ theorem physical_schwartz_hermite_weighted_squares :
 end PhysicalHermiteDecay
 
 #print axioms physical_schwartz_hermite_weighted_squares
+
+section PhysicalHermitePointPrices
+
+open MeasureTheory Polynomial CriticalEmbedding.Correction.Phase1
+open scoped Polynomial
+
+private def physicalHermiteFactor (k:ℕ) (x:ℝ) : ℂ :=
+  (normalizedHermite k).eval (x:ℂ)*(Real.exp (-x^2/4):ℂ)
+
+private theorem physicalHermiteFactor_product (i j:ℕ) (x:ℝ) :
+    physicalHermiteFactor i x*physicalHermiteFactor j x=
+      physicalGaussianPolynomial (normalizedHermite i*normalizedHermite j) x := by
+  have scales : -(1/2:ℝ)*x^2=(-x^2/4)+(-x^2/4) := by ring
+  simp only [physicalHermiteFactor,physicalGaussianPolynomial,Polynomial.eval_mul,
+    scales,Real.exp_add,Complex.ofReal_mul]
+  ring
+
+private theorem physicalHermiteFactor_square (j:ℕ) (x:ℝ) :
+    ((‖physicalHermiteFactor j x‖^2:ℝ):ℂ)=physicalGaussianPolynomial (normalizedHermite j*normalizedHermite j) x := by
+  obtain ⟨s,read⟩:=physical_hermite_real_eval j x
+  rw [←physicalHermiteFactor_product,physicalHermiteFactor,read,←Complex.ofReal_mul]
+  simp [Complex.norm_real,Real.norm_eq_abs,sq_abs,sq]
+
+private theorem physicalHermiteFactor_integral (j:ℕ) :
+    Integrable (fun x:ℝ↦‖physicalHermiteFactor j x‖^2) ∧
+      (∫x:ℝ,‖physicalHermiteFactor j x‖^2)=Real.sqrt (2*Real.pi) := by
+  have sq (x:ℝ) : ‖physicalGaussianPolynomial (normalizedHermite j*normalizedHermite j) x‖=
+      ‖physicalHermiteFactor j x‖^2 := by
+    rw [←physicalHermiteFactor_square,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
+  refine ⟨(physicalGaussianPolynomial_integrable _).norm.congr (.of_forall sq),?_⟩
+  apply Complex.ofReal_injective
+  rw [←integral_complex_ofReal]
+  simp_rw [physicalHermiteFactor_square]
+  simpa only [physicalGaussianPolynomial,Polynomial.eval_mul,if_pos rfl] using physical_normalized_hermite_gram j j
+
+private theorem physicalHermiteFactor_mixed (i j:ℕ) :
+    (∫x:ℝ,‖physicalGaussianPolynomial (normalizedHermite i*normalizedHermite j) x‖)≤Real.sqrt (2*Real.pi) := by
+  have point (x:ℝ) : ‖physicalGaussianPolynomial (normalizedHermite i*normalizedHermite j) x‖≤
+      (‖physicalHermiteFactor i x‖^2+‖physicalHermiteFactor j x‖^2)/2 := by
+    rw [←physicalHermiteFactor_product,norm_mul]
+    nlinarith only [sq_nonneg (‖physicalHermiteFactor i x‖-‖physicalHermiteFactor j x‖)]
+  have left:=physicalHermiteFactor_integral i
+  have right:=physicalHermiteFactor_integral j
+  calc
+    _≤ ∫x:ℝ,(‖physicalHermiteFactor i x‖^2+‖physicalHermiteFactor j x‖^2)/2 :=
+      integral_mono (physicalGaussianPolynomial_integrable _).norm ((left.1.add right.1).div_const _) point
+    _=Real.sqrt (2*Real.pi) := by rw [integral_div,integral_add left.1 right.1,left.2,right.2];ring
+
+/-- The supremum of each original one-coordinate oscillator mode grows at most
+linearly with its occupation number. The bound uses the physical Gaussian Gram. -/
+theorem physical_hermite_coordinate_point_price (j:ℕ) (x:ℝ) :
+    ‖(normalizedHermite j).eval (x:ℂ)*(Real.exp (-x^2/4):ℂ)‖ ≤
+      2*(1+Real.sqrt (2*Real.pi))*((j:ℝ)+1) := by
+  let H:=normalizedHermite j
+  let Q:=H*H.derivative-hermiteCreation H*H
+  let Z:=Real.sqrt (2*Real.pi)
+  have positiveZ:0≤Z:=Real.sqrt_nonneg _
+  have hdiff (y:ℝ) : HasDerivAt (physicalGaussianPolynomial (H*H))
+      (physicalGaussianPolynomial Q y) y := by
+    have gauss : HasDerivAt (fun z:ℝ↦Real.exp (-(1/2:ℝ)*z^2)) ((-y)*Real.exp (-(1/2:ℝ)*y^2)) y := by
+      convert (((hasDerivAt_id y).pow 2).const_mul (-(1/2:ℝ))).exp using 1 <;> ring
+    convert ((H*H).hasDerivAt (y:ℂ)).comp_ofReal.mul gauss.ofReal_comp using 1
+    simp only [physicalGaussianPolynomial,Q,hermiteCreation,Polynomial.eval_mul,Polynomial.eval_sub,
+      Polynomial.eval_X,Polynomial.derivative_mul,Polynomial.eval_add,Complex.ofReal_mul,Complex.ofReal_neg]
+    ring
+  have boundD : (∫y:ℝ,‖physicalGaussianPolynomial Q y‖)≤
+      (2*((j:ℝ)+1))*Z := by
+    have normStep (k:ℕ) : ‖hermiteStepCoeff k‖≤(k:ℝ)+1 := by
+      change ‖((Real.sqrt ((k:ℝ)+1):ℝ):ℂ)‖≤_
+      rw [Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (Real.sqrt_nonneg _)]
+      have sq := Real.sq_sqrt (by positivity : 0≤(k:ℝ)+1)
+      by_contra! h
+      have big:1<Real.sqrt ((k:ℝ)+1):=lt_of_le_of_lt (by positivity) h
+      nlinarith only [sq,mul_pos (sub_pos.mpr big) (Real.sqrt_pos.mpr (by positivity : 0<(k:ℝ)+1)),h]
+    have price (k a b:ℕ) : (∫y:ℝ,‖physicalGaussianPolynomial
+        (C (hermiteStepCoeff k)*(normalizedHermite a*normalizedHermite b)) y‖) ≤ ((k:ℝ)+1)*Z := by
+      have factor (y:ℝ):physicalGaussianPolynomial (C (hermiteStepCoeff k)*(normalizedHermite a*normalizedHermite b)) y=
+          hermiteStepCoeff k*physicalGaussianPolynomial (normalizedHermite a*normalizedHermite b) y := by
+        simp [physicalGaussianPolynomial,mul_assoc]
+      simp_rw [factor,norm_mul]
+      rw [integral_const_mul]
+      exact mul_le_mul (normStep k) (physicalHermiteFactor_mixed a b) (integral_nonneg fun _↦norm_nonneg _) (by positivity)
+    let U:=hermiteCreation H*H
+    let Dn:=H*H.derivative
+    have up : (∫y:ℝ,‖physicalGaussianPolynomial U y‖)≤((j:ℝ)+1)*Z := by
+      dsimp only [U,H];rw [(normalizedHermite_ladders j).1,mul_assoc];exact price j (j+1) j
+    have down : (∫y:ℝ,‖physicalGaussianPolynomial Dn y‖)≤((j:ℝ)+1)*Z := by
+      cases j with
+      | zero =>
+        simp [Dn,H,normalizedHermite,hermiteFactorialNormalizer,hermiteMode_zero,physicalGaussianPolynomial,positiveZ]
+      | succ k =>
+        dsimp only [Dn,H]
+        rw [(normalizedHermite_ladders k).2,mul_left_comm (normalizedHermite (k+1))]
+        exact (price k (k+1) k).trans (mul_le_mul_of_nonneg_right (by push_cast;linarith) positiveZ)
+    have point (y:ℝ):‖physicalGaussianPolynomial Q y‖≤‖physicalGaussianPolynomial Dn y‖+
+        ‖physicalGaussianPolynomial U y‖ := by
+      simpa only [physicalGaussianPolynomial,Q,Dn,U,Polynomial.eval_sub,sub_mul] using
+        norm_sub_le (physicalGaussianPolynomial Dn y) (physicalGaussianPolynomial U y)
+    have total:=integral_mono (physicalGaussianPolynomial_integrable _).norm
+      ((physicalGaussianPolynomial_integrable _).norm.add (physicalGaussianPolynomial_integrable _).norm) point
+    rw [integral_add (physicalGaussianPolynomial_integrable _).norm (physicalGaussianPolynomial_integrable _).norm] at total
+    linarith
+  have tail:=tendsto_zero_of_hasDerivAt_of_integrableOn_Iic (a:=x) (fun y _↦hdiff y)
+    (physicalGaussianPolynomial_integrable Q).integrableOn (physicalGaussianPolynomial_integrable (H*H)).integrableOn
+  have val:=integral_Iic_of_hasDerivAt_of_tendsto' (a:=x) (fun y _↦hdiff y)
+    (physicalGaussianPolynomial_integrable Q).integrableOn tail
+  rw [sub_zero] at val
+  have sq : ‖physicalHermiteFactor j x‖^2 ≤ 2*((j:ℝ)+1)*Z := by
+    calc
+      _=‖physicalGaussianPolynomial (H*H) x‖ := by rw [←physicalHermiteFactor_square,Complex.norm_real,
+        Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
+      _≤∫y in Set.Iic x,‖physicalGaussianPolynomial Q y‖ := by rw [←val];exact norm_integral_le_integral_norm _
+      _≤∫y:ℝ,‖physicalGaussianPolynomial Q y‖ := by
+        exact setIntegral_le_integral (physicalGaussianPolynomial_integrable Q).norm (ae_of_all _ fun _↦norm_nonneg _)
+      _≤_ := boundD
+  change ‖physicalHermiteFactor j x‖≤2*(1+Z)*((j:ℝ)+1)
+  have base:0≤Z*((j:ℝ)+1):=mul_nonneg positiveZ (by positivity)
+  nlinarith only [sq,sq_nonneg (‖physicalHermiteFactor j x‖-1), Nat.cast_nonneg (α:=ℝ) j,base]
+
+end PhysicalHermitePointPrices
+
+section PhysicalHermiteSeminorm
+
+open MeasureTheory MvPolynomial CriticalEmbedding.Correction.Phase1 LineDeriv
+  CriticalEmbedding.Endpoint.PrimaryGaussianTransport CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
+open scoped LineDeriv
+
+private abbrev physicalCartesianMode (α:Fin n→ℕ) :=
+  physicalGaussianMode (tensorHermiteMode α)
+
+private def physicalOccupationHeight (α:Fin n→ℕ) : ℝ := ((1+∑i,α i:ℕ):ℝ)
+
+private theorem physicalOccupationHeight_update (α:Fin n→ℕ) (i:Fin n) (k:ℕ) (hk:k≤α i+1) :
+    physicalOccupationHeight (Function.update α i k)≤2*physicalOccupationHeight α := by
+  classical
+  have split : (∑j,Function.update α i k j)=(∑j∈Finset.univ.erase i,α j)+k := by
+    rw [←Finset.sum_erase_add _ _ (Finset.mem_univ i),Function.update_self]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j hj
+    exact Function.update_of_ne (Finset.mem_erase.mp hj).1 _ _
+  have base := Finset.sum_erase_add Finset.univ α (Finset.mem_univ i)
+  dsimp only [physicalOccupationHeight]
+  rw [split]
+  exact_mod_cast (show 1+((∑j∈Finset.univ.erase i,α j)+k)≤2*(1+∑j,α j) by omega)
+
+private theorem physicalOccupationHeight_one (α:Fin n→ℕ) : 1≤physicalOccupationHeight α := by
+  unfold physicalOccupationHeight
+  exact_mod_cast Nat.le_add_right 1 _
+
+private theorem physicalHermiteStep_le_height (α:Fin n→ℕ) (i:Fin n) {k:ℕ} (hk:k≤α i) :
+    ‖hermiteStepCoeff k‖≤physicalOccupationHeight α := by
+  have between : k≤∑l,α l := hk.trans (Finset.single_le_sum (f:=α) (fun l _ ↦ Nat.zero_le _) (Finset.mem_univ i))
+  have term:‖hermiteStepCoeff k‖≤(k:ℝ)+1 := by
+    change ‖((Real.sqrt ((k:ℝ)+1):ℝ):ℂ)‖≤_
+    rw [Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (Real.sqrt_nonneg _)]
+    by_contra! h
+    have big:1<Real.sqrt ((k:ℝ)+1):=lt_of_le_of_lt (by positivity) h
+    nlinarith only [Real.sq_sqrt (by positivity : 0≤(k:ℝ)+1),h,
+      mul_pos (sub_pos.mpr big) (Real.sqrt_pos.mpr (by positivity : 0<(k:ℝ)+1))]
+  exact term.trans (by dsimp [physicalOccupationHeight];push_cast;exact_mod_cast (show k+1≤1+∑l,α l by omega))
+
+private theorem physicalCartesianMode_sup (α:Fin n→ℕ) (x:Model) :
+    ‖physicalCartesianMode α x‖≤ (2*(1+Real.sqrt (2*Real.pi)))^n * (physicalOccupationHeight α)^n := by
+  classical
+  have shape : physicalCartesianMode α x=∏i,physicalHermiteFactor (α i) (x i) := by
+    simp only [physicalCartesianMode,physicalGaussianMode_apply,physicalPolynomialValue,
+      physical_hermite_eval_product,physicalHermiteFactor,Finset.prod_mul_distrib]
+    congr 1
+    rw [←Complex.ofReal_prod,←Real.exp_sum]
+    congr 2
+    rw [EuclideanSpace.real_norm_sq_eq]
+    simp [Finset.sum_div,Finset.sum_neg_distrib]
+  rw [shape,norm_prod]
+  calc
+    _≤∏i:Fin n,(2*(1+Real.sqrt (2*Real.pi))*physicalOccupationHeight α) := by
+      apply Finset.prod_le_prod (fun _ _↦norm_nonneg _)
+      intro i _
+      apply (physical_hermite_coordinate_point_price (α i) (x i)).trans
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      dsimp [physicalOccupationHeight];push_cast
+      have hi : α i≤∑l,α l := Finset.single_le_sum (f:=α) (fun l _↦Nat.zero_le _) (Finset.mem_univ i)
+      exact_mod_cast (show α i+1≤1+∑l,α l by omega)
+    _=_ := by simp [mul_pow]
+
+private theorem physicalMode_smul (z:ℂ) (p:MvPolynomial (Fin n) ℂ) :
+    physicalGaussianMode (z • p)=z • physicalGaussianMode p := by
+  ext x
+  simp [physicalGaussianMode_apply,physicalPolynomialValue,MvPolynomial.smul_eq_C_mul,mul_assoc]
+
+private theorem physicalCartesianMode_shift (α:Fin n→ℕ) (i:Fin n) :
+    ∃(lo hi:Fin n→ℕ) (s t:ℂ), ‖s‖≤physicalOccupationHeight α ∧ ‖t‖≤physicalOccupationHeight α ∧
+      physicalOccupationHeight lo≤2*physicalOccupationHeight α ∧
+      physicalOccupationHeight hi≤2*physicalOccupationHeight α ∧
+      (2:ℂ) • physicalGaussianHalfCoordinate i (physicalCartesianMode α)=
+        s • physicalCartesianMode lo+t • physicalCartesianMode hi ∧
+      ∂_{EuclideanSpace.single i (1:ℝ)} (physicalCartesianMode α)=
+        (1/2:ℂ) • (s • physicalCartesianMode lo-t • physicalCartesianMode hi) := by
+  classical
+  let p:=tensorHermiteMode α
+  let hi:=Function.update α i (α i+1)
+  let t:=hermiteStepCoeff (α i)
+  have up:polynomialCreation i p=t • tensorHermiteMode hi := by
+    simpa only [p,hi,t,Function.update_eq_self,MvPolynomial.smul_eq_C_mul] using
+      polynomialCreation_tensorHermiteMode i α (α i)
+  obtain ⟨lo,s,sc,loc,down⟩ : ∃(lo:Fin n→ℕ)(s:ℂ),‖s‖≤physicalOccupationHeight α ∧
+      physicalOccupationHeight lo≤2*physicalOccupationHeight α ∧ pderiv i p=s • tensorHermiteMode lo := by
+    cases h:α i with
+    | zero =>
+      refine ⟨α,0,by simpa using (zero_le_one.trans (physicalOccupationHeight_one α)),
+        by linarith [physicalOccupationHeight_one α],?_⟩
+      have eq:=pderiv_tensorHermiteMode_vacuum i α
+      rw [←h,Function.update_eq_self] at eq
+      simpa only [p,zero_smul] using eq
+    | succ k =>
+      refine ⟨Function.update α i k,hermiteStepCoeff k,physicalHermiteStep_le_height α i (by omega),
+        physicalOccupationHeight_update α i k (by omega),?_⟩
+      have eq:=pderiv_tensorHermiteMode_succ i α k
+      rw [←h,Function.update_eq_self,←MvPolynomial.smul_eq_C_mul] at eq
+      exact eq
+  have twice: (2:ℂ) • physicalGaussianHalfCoordinate i (physicalCartesianMode α)=
+      s • physicalCartesianMode lo+t • physicalCartesianMode hi := by
+    have mode (q:MvPolynomial (Fin n) ℂ) :
+        physicalGaussianMode (polynomialCreation i q)+physicalGaussianMode (pderiv i q)=
+        (2:ℂ) • physicalGaussianHalfCoordinate i (physicalGaussianMode q) := by
+      ext x
+      simp only [SchwartzMap.add_apply,SchwartzMap.smul_apply,smul_eq_mul,physicalGaussianHalfCoordinate_apply,
+        physicalGaussianMode_apply,physicalPolynomialValue,polynomialCreation,map_sub,map_mul,eval_X]
+      ring
+    simpa only [up,down,physicalMode_smul,add_comm] using (mode p).symm
+  refine ⟨lo,hi,s,t,sc,physicalHermiteStep_le_height α i le_rfl,loc,
+    physicalOccupationHeight_update α i _ le_rfl,twice,?_⟩
+  have eq:=physicalGaussianMode_partial p i
+  rw [down,physicalMode_smul] at eq
+  rw [show ∂_{EuclideanSpace.single i (1:ℝ)} (physicalCartesianMode α)=_ from eq]
+  ext x
+  have val:=congrArg (fun g:SchwartzMap Model ℂ↦g x) twice
+  simp only [SchwartzMap.smul_apply,SchwartzMap.add_apply,SchwartzMap.sub_apply,smul_eq_mul] at val ⊢
+  linear_combination -(1/2:ℂ)*val
+
+private theorem physicalCartesian_ladder_price (T:SchwartzMap Model ℂ→ₗ[ℂ]ℂ) (q:ℕ) (R:ℝ)
+    (hr:0≤R) (bound:∀a:Fin n→ℕ,‖T (physicalCartesianMode a)‖≤R*physicalOccupationHeight a^q) (a:Fin n→ℕ) :
+    let limit:=(2:ℝ)^(q+1)*R*physicalOccupationHeight a^(q+1)
+    (∀i:Fin n,‖T ((2:ℂ) • physicalGaussianHalfCoordinate i (physicalCartesianMode a))‖≤limit) ∧
+    (∀i:Fin n,‖T (∂_{EuclideanSpace.single i (1:ℝ)} (physicalCartesianMode a))‖≤limit) := by
+  intro limit
+  have step (s:ℂ) (b:Fin n→ℕ) (hs:‖s‖≤physicalOccupationHeight a)
+      (hb:physicalOccupationHeight b≤2*physicalOccupationHeight a) :
+      ‖T (s • physicalCartesianMode b)‖≤(2:ℝ)^q*R*physicalOccupationHeight a^(q+1) := calc
+    _ = ‖s‖*‖T (physicalCartesianMode b)‖ := by rw [map_smul,norm_smul]
+    _ ≤ physicalOccupationHeight a*(R*(2*physicalOccupationHeight a)^q) :=
+      mul_le_mul hs ((bound b).trans (mul_le_mul_of_nonneg_left
+        (pow_le_pow_left₀ (zero_le_one.trans (physicalOccupationHeight_one b)) hb q) hr)) (norm_nonneg _)
+          (zero_le_one.trans (physicalOccupationHeight_one a))
+    _ = _ := by rw [mul_pow,pow_succ];ring
+  have both (i:Fin n) := physicalCartesianMode_shift a i
+  constructor <;> intro i
+  · obtain ⟨lo,hi,s,t,hs,ht,hl,hh,raised,_⟩:=both i
+    rw [raised,map_add]
+    apply (norm_add_le _ _).trans
+    dsimp only [limit]; rw [pow_succ (2:ℝ)]
+    linarith only [step s lo hs hl,step t hi ht hh]
+  · obtain ⟨lo,hi,s,t,hs,ht,hl,hh,_,diff⟩:=both i
+    rw [diff,map_smul,norm_smul,map_sub]
+    have normHalf : ‖(1/2:ℂ)‖≤1 := by norm_num [norm_div]
+    refine (mul_le_of_le_one_left (norm_nonneg _) normHalf).trans ((norm_sub_le _ _).trans ?_)
+    dsimp only [limit]; rw [pow_succ (2:ℝ)]
+    linarith only [step s lo hs hl,step t hi ht hh]
+
+private def physicalTestValue (k:ℕ) (x:Model) : SchwartzMap Model ℂ →ₗ[ℂ] ℂ where
+  toFun f:=((‖x‖^k:ℝ):ℂ)*f x
+  map_add' f g:=mul_add _ _ _
+  map_smul' c f:=by change _*(c*f x)=c*(_*f x);ring
+
+private theorem physicalModel_sum_axis (v:Model) : ∑i:Fin n,v i • EuclideanSpace.single i (1:ℝ)=v := by
+  classical
+  ext j
+  simp [PiLp.single_apply,PiLp.smul_apply]
+
+private theorem physicalModel_norm_sum (x:Model) : ‖x‖≤∑i,‖x i‖ := by
+  calc
+    _=‖∑i,x i • EuclideanSpace.single i (1:ℝ)‖:=by rw [physicalModel_sum_axis]
+    _≤∑i,‖x i • EuclideanSpace.single i (1:ℝ)‖:=norm_sum_le _ _
+    _=_:=by simp [norm_smul,EuclideanSpace.single,PiLp.norm_single]
+
+private theorem physicalCartesian_weighted_values (k:ℕ) :
+    ∃ R:ℝ,0≤R ∧ ∀x:Model,∀α:Fin n→ℕ,‖physicalTestValue k x (physicalCartesianMode α)‖≤
+      R*physicalOccupationHeight α^(n+k) := by
+  induction k with
+  | zero =>
+    refine ⟨(2*(1+Real.sqrt (2*Real.pi)))^n,by positivity,?_⟩
+    intro x α
+    simpa [physicalTestValue] using physicalCartesianMode_sup α x
+  | succ k ih =>
+    obtain ⟨R,hr,prices⟩:=ih
+    let q:=n+k
+    refine ⟨(n:ℝ)*(2:ℝ)^(q+1)*R,by positivity,?_⟩
+    intro x α
+    have axes:=(physicalCartesian_ladder_price (physicalTestValue k x) q R hr (prices x) α).1
+    let val:=‖physicalTestValue k x (physicalCartesianMode α)‖
+    have repr (i:Fin n):‖x i‖*val=‖physicalTestValue k x ((2:ℂ) • physicalGaussianHalfCoordinate i (physicalCartesianMode α))‖ := by
+      change _=‖(↑(‖x‖^k):ℂ)*(2*physicalGaussianHalfCoordinate i (physicalCartesianMode α) x)‖
+      rw [physicalGaussianHalfCoordinate_apply,show (2:ℂ)*((↑(x i)/2)*physicalCartesianMode α x)=
+        (x i:ℂ)*physicalCartesianMode α x by ring,mul_left_comm,norm_mul,Complex.norm_real]
+      rfl
+    calc
+      _=‖x‖*val := by simp [val,physicalTestValue,pow_succ,mul_assoc,mul_left_comm,mul_comm,norm_mul]
+      _≤(∑i,‖x i‖)*val:=mul_le_mul_of_nonneg_right (physicalModel_norm_sum x) (norm_nonneg _)
+      _=∑i,‖x i‖*val:=Finset.sum_mul _ _ _
+      _≤∑i:Fin n,(2:ℝ)^(q+1)*R*physicalOccupationHeight α^(q+1):=
+        Finset.sum_le_sum fun i _↦(repr i).le.trans (axes i)
+      _=_:=by simp [q,Nat.add_assoc,mul_assoc]
+
+private theorem physicalCartesian_directional_price (T:SchwartzMap Model ℂ→ₗ[ℂ]ℂ) (q:ℕ) (R:ℝ) (hr:0≤R)
+    (bound:∀a:Fin n→ℕ,‖T (physicalCartesianMode a)‖≤R*physicalOccupationHeight a^q)
+    (v:Model) (hv:‖v‖≤1) (a:Fin n→ℕ) :
+    ‖T (∂_{v} (physicalCartesianMode a))‖≤(n:ℝ)*(2:ℝ)^(q+1)*R*physicalOccupationHeight a^(q+1) := by
+  classical
+  have decomp (f:SchwartzMap Model ℂ):∂_{v} f=∑i:Fin n,(v i:ℂ) • (∂_{EuclideanSpace.single i (1:ℝ)} f) := by
+    ext x
+    simp only [SchwartzMap.lineDerivOp_apply_eq_fderiv,SchwartzMap.sum_apply,SchwartzMap.smul_apply]
+    nth_rw 1 [←physicalModel_sum_axis v]
+    simp only [map_sum,map_smul,Complex.real_smul,smul_eq_mul]
+  have axes:=(physicalCartesian_ladder_price T q R hr bound a).2
+  rw [decomp,map_sum]
+  apply (norm_sum_le _ _).trans
+  calc
+    _≤∑i:Fin n,(2:ℝ)^(q+1)*R*physicalOccupationHeight a^(q+1) := by
+      apply Finset.sum_le_sum
+      intro i _
+      rw [map_smul,norm_smul,Complex.norm_real]
+      exact (mul_le_of_le_one_left (norm_nonneg _) ((PiLp.norm_apply_le v i).trans hv)).trans (axes i)
+    _=_ := by simp [mul_assoc]
+
+/-- Every physical-space Schwartz seminorm of a Cartesian Gaussian mode is
+polynomially bounded in its total occupation. -/
+theorem physical_cartesian_mode_seminorm_price (k l:ℕ) :
+    ∃R:ℝ,0≤R ∧ ∀a:Fin n→ℕ,SchwartzMap.seminorm ℂ k l (physicalCartesianMode a)≤
+      R*physicalOccupationHeight a^(n+k+l) := by
+  classical
+  have words (j:ℕ) : ∃R:ℝ,0≤R ∧ ∀x:Model,∀v:Fin j→Model,(∀i,‖v i‖≤1)→∀a:Fin n→ℕ,
+      ‖physicalTestValue k x (∂^{v} (physicalCartesianMode a))‖≤R*physicalOccupationHeight a^(n+k+j) := by
+    induction j with
+    | zero =>
+      obtain ⟨R,hr,bound⟩:=physicalCartesian_weighted_values (n:=n) k
+      exact ⟨R,hr,fun x v _ a↦by simpa using bound x a⟩
+    | succ j ih =>
+      obtain ⟨R,hr,bound⟩:=ih
+      let q:=n+k+j
+      refine ⟨(n:ℝ)*(2:ℝ)^(q+1)*R,by positivity,?_⟩
+      intro x v unit a
+      let T:SchwartzMap Model ℂ→ₗ[ℂ]ℂ:=(physicalTestValue k x).comp
+        (iteratedLineDerivOpCLM ℂ (SchwartzMap Model ℂ) (Fin.init v)).toLinearMap
+      have prev:∀a:Fin n→ℕ,‖T (physicalCartesianMode a)‖≤R*physicalOccupationHeight a^q :=
+        bound x (Fin.init v) (fun i↦unit i.castSucc)
+      rw [iteratedLineDerivOp_succ_right]
+      exact physicalCartesian_directional_price T q R hr prev _ (unit (Fin.last j)) a
+  obtain ⟨R,hr,cost⟩:=words l
+  refine ⟨R,hr,?_⟩
+  intro a
+  let C:=R*physicalOccupationHeight a^(n+k+l)
+  have positive:0≤C:=mul_nonneg hr (pow_nonneg (zero_le_one.trans (physicalOccupationHeight_one a)) _)
+  apply SchwartzMap.seminorm_le_bound ℂ k l _ positive
+  intro x
+  let «D»:=iteratedFDeriv ℝ l (physicalCartesianMode a) x
+  let W:= (‖x‖^k:ℝ) • «D»
+  have bound (v:Fin l→Model) (unit:∀j,‖v j‖≤1) : ‖W v‖≤C := by
+    have eq:=cost x v unit a
+    simpa [physicalTestValue,SchwartzMap.iteratedLineDerivOp_eq_iteratedFDeriv,W,«D»,
+      norm_smul,norm_mul,Real.norm_of_nonneg (pow_nonneg (norm_nonneg _) _)] using eq
+  have op:‖W‖≤C := by
+    apply ContinuousMultilinearMap.opNorm_le_bound positive
+    intro t
+    let v:=fun i:Fin l↦(‖t i‖:ℝ)⁻¹ • t i
+    have unit (i:Fin l):‖v i‖≤1 := by
+      by_cases h:t i=0
+      · simp [v,h]
+      · simp [v,norm_smul,Real.norm_of_nonneg (norm_nonneg _),inv_mul_cancel₀ (norm_ne_zero_iff.mpr h)]
+    have undo (i:Fin l):‖t i‖ • v i=t i := by
+      by_cases h:t i=0
+      · simp [v,h]
+      · simp [v,smul_smul,mul_inv_cancel₀ (norm_ne_zero_iff.mpr h)]
+    calc
+      ‖W t‖=‖W (fun i↦‖t i‖ • v i)‖:=by simp only [undo]
+      _=(∏i,‖t i‖)*‖W v‖:=by rw [W.map_smul_univ,norm_smul,Real.norm_of_nonneg (Finset.prod_nonneg fun _ _↦norm_nonneg _)]
+      _≤C*∏i,‖t i‖:=by rw [mul_comm C];exact mul_le_mul_of_nonneg_left (bound _ unit) (Finset.prod_nonneg fun _ _↦norm_nonneg _)
+  simpa only [W,«D»,norm_smul,Real.norm_of_nonneg (pow_nonneg (norm_nonneg _) _)] using op
+
+private theorem physical_schwartz_series {I:Type*} (v:I→SchwartzMap Model ℂ)
+    (paid:∀k j:ℕ,Summable (fun i↦SchwartzMap.seminorm ℂ k j (v i))) :
+    ∃g:SchwartzMap Model ℂ,(∀x:Model,HasSum (fun i↦v i x) (g x)) ∧
+      (∀j:ℕ,∀x:Model,HasSum (fun i↦iteratedFDeriv ℝ j (v i) x) (iteratedFDeriv ℝ j g x)) ∧
+      ∀k j,SchwartzMap.seminorm ℂ k j g≤∑'i,SchwartzMap.seminorm ℂ k j (v i) := by
+  classical
+  let value:Model→ℂ:=fun x↦∑'i,v i x
+  let price:=fun (j:ℕ) (i:I)↦SchwartzMap.seminorm ℂ 0 j (v i)
+  have smooth (i:I):ContDiff ℝ ∞ (v i):=(v i).smooth ⊤
+  have bounded (j:ℕ) (i:I) (x:Model) : ‖iteratedFDeriv ℝ j (v i) x‖≤price j i :=
+    SchwartzMap.norm_iteratedFDeriv_le_seminorm ℂ (v i) j x
+  have smoothValue:ContDiff ℝ ∞ value := contDiff_tsum (v:=price) smooth
+    (fun j _↦paid 0 j) (fun j i x _↦bounded j i x)
+  have jets (j:ℕ) (x:Model) : HasSum (fun i↦iteratedFDeriv ℝ j (v i) x) (iteratedFDeriv ℝ j value x) := by
+    rw [show iteratedFDeriv ℝ j value x=_ from iteratedFDeriv_tsum_apply (v:=price) smooth
+      (fun j _↦paid 0 j) (fun j i x _↦bounded j i x) (by simp) x]
+    exact ((paid 0 j).of_norm_bounded (bounded j · x)).hasSum
+  have decay (k j:ℕ) (x:Model) : ‖x‖^k*‖iteratedFDeriv ℝ j value x‖≤∑'i,SchwartzMap.seminorm ℂ k j (v i) := by
+    have weight:=pow_nonneg (norm_nonneg x) k
+    have terms (i:I) : ‖((‖x‖^k:ℝ) • iteratedFDeriv ℝ j (v i) x)‖≤SchwartzMap.seminorm ℂ k j (v i) :=
+      by rw [norm_smul,Real.norm_of_nonneg weight];exact SchwartzMap.le_seminorm ℂ k j (v i) x
+    have sum:=(jets j x).const_smul (‖x‖^k)
+    calc
+      _=‖(‖x‖^k:ℝ) • iteratedFDeriv ℝ j value x‖:=by rw [norm_smul,Real.norm_of_nonneg weight]
+      _=‖∑'i,(‖x‖^k:ℝ) • iteratedFDeriv ℝ j (v i) x‖:=by rw [sum.tsum_eq]
+      _≤∑'i,‖(‖x‖^k:ℝ) • iteratedFDeriv ℝ j (v i) x‖:=
+        norm_tsum_le_tsum_norm ((paid k j).of_nonneg_of_le (fun _↦norm_nonneg _) terms)
+      _≤_:=((paid k j).of_nonneg_of_le (fun _↦norm_nonneg _) terms).tsum_le_tsum terms (paid k j)
+  let g:SchwartzMap Model ℂ:=⟨value,smoothValue,fun k j↦⟨_,decay k j⟩⟩
+  exact ⟨g,fun x↦((paid 0 0).of_norm_bounded (fun i↦SchwartzMap.norm_le_seminorm ℂ (v i) x)).hasSum,
+    jets,fun k j↦SchwartzMap.seminorm_le_bound ℂ k j g (tsum_nonneg fun _↦apply_nonneg _ _) (decay k j)⟩
+
+private theorem occupation_summable_inverse_height :
+    Summable (fun a:Fin n→ℕ↦(physicalOccupationHeight a^(2*n))⁻¹) := by
+  classical
+  let s:=fun i:ℕ↦(((i:ℝ)+1)^2)⁻¹
+  have snon (i:ℕ):0≤s i:=by dsimp [s];positivity
+  have paid:Summable s := by
+    have raw:=(Real.summable_one_div_nat_add_rpow 1 2).mpr (by norm_num)
+    apply raw.congr
+    intro i
+    simp [s,abs_of_nonneg (show 0≤(i:ℝ)+1 by positivity),Real.rpow_two,one_div]
+  have product : Summable (fun a:Fin n→ℕ↦∏i,s (a i)) := by
+    apply summable_of_sum_le (c:=(∑'i,s i)^n) (fun a↦Finset.prod_nonneg fun _ _↦snon _)
+    intro K
+    let box:=fun i:Fin n↦K.image (fun a↦a i)
+    calc
+      _≤∑a∈Fintype.piFinset box,∏i,s (a i) := Finset.sum_le_sum_of_subset_of_nonneg
+        (fun a ha↦Fintype.mem_piFinset.mpr fun i↦Finset.mem_image_of_mem _ ha) (fun _ _ _↦Finset.prod_nonneg fun _ _↦snon _)
+      _=∏i,∑k∈box i,s k:=(Finset.prod_univ_sum box fun _↦s).symm
+      _≤∏_:Fin n,∑'k,s k:=Finset.prod_le_prod (fun _ _↦Finset.sum_nonneg fun _ _↦snon _)
+        (fun i _↦paid.sum_le_tsum (box i) fun k _↦snon k)
+      _=_:=by simp
+  apply product.of_nonneg_of_le (fun a↦by positivity)
+  intro a
+  have hp:0<physicalOccupationHeight a:=zero_lt_one.trans_le (physicalOccupationHeight_one a)
+  have bound (i:Fin n): (physicalOccupationHeight a^2)⁻¹≤s (a i) := by
+    have le : (a i:ℝ)+1≤physicalOccupationHeight a := by
+      have entry:=Finset.single_le_sum (s:=Finset.univ) (f:=a) (fun i _↦Nat.zero_le _) (Finset.mem_univ i)
+      dsimp [physicalOccupationHeight];exact_mod_cast (show a i+1≤1+∑j,a j by omega)
+    exact inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) le 2)
+  simpa [←pow_mul,←inv_pow] using
+    (Finset.prod_le_prod (s:=Finset.univ) (show ∀i:Fin n,i∈Finset.univ→0≤(physicalOccupationHeight a^2)⁻¹ from fun _ _↦by positivity)
+      (fun i _↦bound i))
+
+private def physicalGaussianPolynomialMap : MvPolynomial (Fin n) ℂ→ₗ[ℂ]SchwartzMap Model ℂ where
+  toFun:=physicalGaussianMode
+  map_add' p q:=by ext x;simp [physicalGaussianMode_apply,physicalPolynomialValue,add_mul]
+  map_smul':=physicalMode_smul
+
+private theorem physical_cut_seminorm_price
+    (B:HilbertBasis (Fin n→ℕ) ℂ (Lp ℂ 2 (volume:Measure Model)))
+    (S:MvPolynomial (Fin n) ℂ →ₗ[ℂ] Lp ℂ 2 (volume:Measure Model))
+    (same:∀a,S (tensorHermiteMode a)=B a) (k j:ℕ) :
+    ∃R:ℝ,0≤R ∧ ∀«D»:ℕ,∀p:MvPolynomial (Fin n) ℂ,p∈restrictTotalDegree (Fin n) ℂ «D»→
+      SchwartzMap.seminorm ℂ k j (physicalGaussianMode p)≤R*((«D»:ℝ)+1)^(n+(n+k+j))*‖S p‖ := by
+  classical
+  obtain ⟨R,hr,mode⟩:=physical_cartesian_mode_seminorm_price (n:=n) k j
+  refine ⟨R,hr,?_⟩
+  intro «D»
+  let box:=Fintype.piFinset (fun _:Fin n↦Finset.range («D»+1))
+  let cut:=box.filter (fun a↦∑i,a i≤«D»)
+  let q:=n+k+j
+  have mem (a:Fin n→ℕ):a∈cut ↔ ∑i,a i≤«D» := by
+    constructor
+    · exact fun ha↦(Finset.mem_filter.mp ha).2
+    · intro h
+      exact Finset.mem_filter.mpr ⟨Fintype.mem_piFinset.mpr (fun i↦Finset.mem_range.mpr
+        (Nat.lt_succ_of_le ((Finset.single_le_sum (f:=a) (fun l _↦Nat.zero_le _) (Finset.mem_univ i)).trans h))),h⟩
+  have boxCard:box.card=(«D»+1)^n := by
+    simpa [box] using (Finset.prod_univ_sum (fun _:Fin n↦Finset.range («D»+1)) (fun (_:Fin n) (_:ℕ)↦(1:ℕ))).symm
+  have card:cut.card≤(«D»+1)^n := (Finset.card_le_card (Finset.filter_subset _ _)).trans boxCard.le
+  intro p hp
+  have expan:p=∑a∈cut,(B.repr (S p) a) • tensorHermiteMode a := by
+    rw [←tensorHermiteMode_span_totalDegree] at hp
+    induction hp using Submodule.span_induction with
+    | mem p h =>
+      obtain ⟨a,ha,rfl⟩:=h
+      have dot (b:Fin n→ℕ):B.repr (S (tensorHermiteMode a)) b=if b=a then 1 else 0 := by
+        rw [same,B.repr_apply_apply,orthonormal_iff_ite.mp B.orthonormal]
+      simp [dot,(mem a).mpr ha]
+    | zero => simp
+    | add p q _ _ ep eq =>
+      conv_lhs => rw [ep,eq]
+      simp only [map_add,lp.coeFn_add,Pi.add_apply,add_smul,Finset.sum_add_distrib]
+    | smul c p _ ep =>
+      conv_lhs => rw [ep]
+      simp only [map_smul,lp.coeFn_smul,Pi.smul_apply,smul_smul,Finset.smul_sum]
+      rfl
+  let semin:=SchwartzMap.seminorm ℂ k j
+  calc
+    semin (physicalGaussianMode p)=semin (∑a∈cut,(B.repr (S p) a) • physicalCartesianMode a) := by
+      apply congrArg semin
+      change physicalGaussianPolynomialMap p=_
+      conv_lhs => rw [expan]
+      simp only [map_sum,map_smul];rfl
+    _≤∑a∈cut,semin ((B.repr (S p) a) • physicalCartesianMode a):=Finset.map_sum_le_sum semin _ _
+    _≤∑_a∈cut,‖S p‖*(R*((«D»:ℝ)+1)^q) := by
+      apply Finset.sum_le_sum
+      intro a ha
+      rw [map_smul_eq_mul]
+      have price:=mode a
+      have h:physicalOccupationHeight a≤(«D»:ℝ)+1 := by
+        dsimp [physicalOccupationHeight];exact_mod_cast (show 1+∑i,a i≤«D»+1 by have:= (mem a).mp ha;omega)
+      exact mul_le_mul (by simpa using lp.norm_apply_le_norm (by norm_num : (2:ℝ≥0∞)≠0) (B.repr (S p)) a)
+        (price.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (zero_le_one.trans (physicalOccupationHeight_one a)) h q) hr))
+        (apply_nonneg _ _) (norm_nonneg _)
+    _≤((«D»:ℝ)+1)^n*(‖S p‖*(R*((«D»:ℝ)+1)^q)) := by
+      simp only [Finset.sum_const,nsmul_eq_mul]
+      exact mul_le_mul_of_nonneg_right (by exact_mod_cast card) (by positivity)
+    _=R*((«D»:ℝ)+1)^(n+q)*‖S p‖ := by rw [pow_add];ring
+
+private theorem physical_source_weighted_l1
+    (B:HilbertBasis (Fin n→ℕ) ℂ (Lp ℂ 2 (volume:Measure Model))) (f:SchwartzMap Model ℂ)
+    (rapid:∀J:ℕ,∃g:SchwartzMap Model ℂ,∀a:Fin n→ℕ,
+      B.repr (g.toLp 2 volume) a=(((1+∑i,a i:ℕ):ℂ)^J)*B.repr (f.toLp 2 volume) a) (Q:ℕ) :
+    Summable (fun a:Fin n→ℕ↦‖B.repr (f.toLp 2 volume) a‖*physicalOccupationHeight a^Q) := by
+  obtain ⟨g,read⟩:=rapid (Q+2*n)
+  apply ((occupation_summable_inverse_height (n:=n)).mul_left ‖g.toLp 2 volume‖).of_nonneg_of_le
+    (fun a↦mul_nonneg (norm_nonneg _) (pow_nonneg (zero_le_one.trans (physicalOccupationHeight_one a)) _))
+  intro a
+  have h:0<physicalOccupationHeight a:=zero_lt_one.trans_le (physicalOccupationHeight_one a)
+  have coeff:‖B.repr (g.toLp 2 volume) a‖≤‖g.toLp 2 volume‖ := by
+    simpa using lp.norm_apply_le_norm (by norm_num : (2:ℝ≥0∞)≠0) (B.repr (g.toLp 2 volume)) a
+  have same:‖B.repr (g.toLp 2 volume) a‖=physicalOccupationHeight a^(Q+2*n)*‖B.repr (f.toLp 2 volume) a‖ := by
+    rw [read,norm_mul,norm_pow];simp [physicalOccupationHeight]
+  rw [same,pow_add] at coeff
+  rw [←div_eq_mul_inv,le_div_iff₀ (pow_pos h _)]
+  linarith only [coeff]
+
+private theorem physical_schwartz_hasSum {I:Type*} (v:I→SchwartzMap Model ℂ)
+    (paid:∀k j:ℕ,Summable (fun i↦SchwartzMap.seminorm ℂ k j (v i))) :
+    ∃g:SchwartzMap Model ℂ,HasSum v g ∧
+      ∀k j,SchwartzMap.seminorm ℂ k j g≤∑'i,SchwartzMap.seminorm ℂ k j (v i) := by
+  classical
+  obtain ⟨g,pt,_,price⟩:=physical_schwartz_series v paid
+  refine ⟨g,?_,price⟩
+  apply ((schwartz_withSeminorms ℂ Model ℂ).tendsto_nhds _ g).mpr
+  rintro ⟨k,j⟩ eps he
+  let P:=SchwartzMap.seminorm ℂ k j
+  have tail:=tendsto_tsum_compl_atTop_zero (fun i↦P (v i))
+  filter_upwards [tail.eventually_lt_const he] with s small
+  let rem:=fun i:{i // i∉s}↦v i.val
+  obtain ⟨rest,point,_,cost⟩:=physical_schwartz_series rem (fun k j↦(paid k j).subtype _)
+  have eq:rest=g-∑i∈s,v i := by
+    ext x
+    exact (point x).unique (by simpa using (s.hasSum_iff_compl (f:=fun i↦v i x)).mp (pt x))
+  change P ((∑i∈s,v i)-g)<eps
+  rw [show (∑i∈s,v i)-g=-(g-∑i∈s,v i) from (neg_sub _ _).symm,map_neg_eq_map,←eq]
+  exact (cost k j).trans_lt small
+
+/-- The two actual rows, acting on Schwartz amplitudes relative to the square root
+of the standard Gaussian density. The second row operator uses the conjugated
+coefficient of the original adjoint row. -/
+def physicalSchwartzRow (m:ℝ) (a:Fin n→ℂ) (adj:Bool) :
+    SchwartzMap Model ℂ →L[ℂ] SchwartzMap Model ℂ :=
+  (Real.sqrt (2*m):ℂ) • ∑ i:Fin n,
+    let X:=SchwartzMap.smulLeftCLM ℂ (fun x:Model↦(x i:ℂ)/2)
+    let «D»:=lineDerivOpCLM ℂ (SchwartzMap Model ℂ) (EuclideanSpace.single i (1:ℝ))
+    if adj then (starRingEnd ℂ (a i)) • (X-«D») else a i • (X+«D»)
+
+def physicalSchwartzRowCurl (m:ℝ) (U:Matrix (Fin n) (Fin 2) ℂ) :
+    SchwartzMap Model ℂ →L[ℂ] SchwartzMap Model ℂ :=
+  (physicalSchwartzRow m (U.col 1) false).comp (physicalSchwartzRow m (U.col 0) true)-
+    (physicalSchwartzRow m (U.col 0) false).comp (physicalSchwartzRow m (U.col 1) true)
+
+private theorem physicalSchwartzRow_mode (m:ℝ) (a:Fin n→ℂ) (p:MvPolynomial (Fin n) ℂ) :
+    physicalSchwartzRow m a false (physicalGaussianMode p)=physicalGaussianMode (gaussianPolynomialDerivative m a p) ∧
+    physicalSchwartzRow m a true (physicalGaussianMode p)=physicalGaussianMode (gaussianPolynomialAdjoint m a p) := by
+  have down (i:Fin n):physicalGaussianHalfCoordinate i (physicalGaussianMode p)+
+      ∂_{EuclideanSpace.single i (1:ℝ)} (physicalGaussianMode p)=physicalGaussianMode (pderiv i p) := by
+    rw [physicalGaussianMode_partial];abel
+  have up (i:Fin n):physicalGaussianHalfCoordinate i (physicalGaussianMode p)-
+      ∂_{EuclideanSpace.single i (1:ℝ)} (physicalGaussianMode p)=physicalGaussianMode (polynomialCreation i p) := by
+    rw [physicalGaussianMode_partial]
+    ext x
+    simp only [SchwartzMap.sub_apply,physicalGaussianHalfCoordinate_apply,physicalGaussianMode_apply,
+      physicalPolynomialValue,polynomialCreation,map_sub,map_mul,eval_X]
+    ring
+  constructor
+  · change _=physicalGaussianPolynomialMap ((Real.sqrt (2*m):ℂ) • ∑i,MvPolynomial.C (a i)*pderiv i p)
+    simp only [physicalSchwartzRow,ite_false,Bool.false_eq_true,ContinuousLinearMap.sum_apply,
+      ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,map_smul,map_sum,←MvPolynomial.smul_eq_C_mul]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i _
+    exact congrArg ((a i) • ·) (down i)
+  · change _=physicalGaussianPolynomialMap ((Real.sqrt (2*m):ℂ) • ∑i,MvPolynomial.C (starRingEnd ℂ (a i))*polynomialCreation i p)
+    simp only [physicalSchwartzRow,ite_true,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+      ContinuousLinearMap.sub_apply,map_smul,map_sum,←MvPolynomial.smul_eq_C_mul]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i _
+    exact congrArg ((starRingEnd ℂ (a i)) • ·) (up i)
+
+private theorem physicalSchwartzRowCurl_mode (m:ℝ) (U:Matrix (Fin n) (Fin 2) ℂ) (p:MvPolynomial (Fin n) ℂ) :
+    physicalSchwartzRowCurl m U (physicalGaussianMode p)=physicalGaussianMode (physicalRowCurl m U p) := by
+  change _=physicalGaussianPolynomialMap (gaussianPolynomialDerivative m (U.col 1) (gaussianPolynomialAdjoint m (U.col 0) p)-
+    gaussianPolynomialDerivative m (U.col 0) (gaussianPolynomialAdjoint m (U.col 1) p))
+  rw [map_sub]
+  simp only [physicalSchwartzRowCurl,ContinuousLinearMap.sub_apply,ContinuousLinearMap.comp_apply,
+    (physicalSchwartzRow_mode _ _ _).2,(physicalSchwartzRow_mode _ _ _).1]
+  rfl
+
+/-- The same unrotated finite curl inverses reconstruct an actual Schwartz
+solution of the two-row curl for every Schwartz forcing. -/
+theorem MaterialHaarRoom.pure_draw_schwartz_curl
+    {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
+    {body:Host→∀k,Set (NativeMarkSource 96 k)}
+    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
+    {N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁} {y:Model}
+    (P:MaterialHaarRoom law body N₁ y) (j:Fin P.count) (z:Model) (hz:z∈P.window)
+    (t:body (P.sheet j) (P.arity j)) {ε₀:ℝ} (positive:0<ε₀)
+    (selected:Endpoint.SpectralSeparated (P.fieldRatio j z t) ε₀) :
+    let field:=P.original j
+    let point:=(z,field.offset z+P.samplingRadius • t.val)
+    let pair:=nativePhysicalPair N₁.stress (N₁.metric z) P.basis (N₁.row z) (fderiv ℝ N₁.row z)
+      (field.frequency point) (field.angular.right point) (field.angular.left point)
+    let U:=sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian point)) pair.1
+    let Z:=Real.sqrt ((Real.sqrt (2*Real.pi))^n)
+    ∃ B:HilbertBasis (Fin n→ℕ) ℂ (Lp ℂ 2 (volume:Measure Model)),
+      ∀m:ℝ,0<m→∀f:SchwartzMap Model ℂ,
+        let coef:=fun a:Fin n→ℕ↦((Z⁻¹:ℝ):ℂ)*B.repr (f.toLp 2 volume) a
+        let piece:=fun a:Fin n→ℕ↦coef a • physicalGaussianMode
+          (originalCurlInverse (∑i,a i) m U (tensorHermiteMode a))
+        ∃u:SchwartzMap Model ℂ,HasSum piece u ∧ physicalSchwartzRowCurl m U u=f ∧
+          ∀k l:ℕ,Summable (fun a↦SchwartzMap.seminorm ℂ k l (piece a)) ∧
+            SchwartzMap.seminorm ℂ k l u≤∑'a,SchwartzMap.seminorm ℂ k l (piece a) := by
+  classical
+  intro field point pair U Z
+  let Z₀:ℂ:=((Z⁻¹:ℝ):ℂ)
+  let minus:=spectralMinus (gramCross U) (gramDet U)
+  obtain ⟨B,original,weighted⟩:=physical_schwartz_hermite_weighted_squares (n:=n)
+  obtain ⟨S,physical,solve⟩:=P.pure_draw_curl_l2 j z hz t positive selected
+  have same (a:Fin n→ℕ):S (tensorHermiteMode a)=B a :=
+    Lp.ext ((physical (tensorHermiteMode a)).trans (original a).symm)
+  refine ⟨B,?_⟩
+  intro m hm f coef piece
+  have tcost:0<m*(|minus|*ε₀):=mul_pos hm (mul_pos (abs_pos.mpr (P.pure_draw_transport j z hz t positive selected).1.ne) positive)
+  have rapid (Q:ℕ):Summable (fun a:Fin n→ℕ↦‖B.repr (f.toLp 2 volume) a‖*physicalOccupationHeight a^Q) :=
+    physical_source_weighted_l1 B f (fun l↦by obtain ⟨g,h,_⟩:=weighted f l;exact ⟨g,h⟩) Q
+  have grad (a:Fin n→ℕ):tensorHermiteMode a∈restrictTotalDegree (Fin n) ℂ (∑i,a i) := by
+    rw [←tensorHermiteMode_span_totalDegree]
+    exact Submodule.subset_span ⟨a,le_rfl,rfl⟩
+  let inverse:=fun a:Fin n→ℕ↦originalCurlInverse (∑i,a i) m U (tensorHermiteMode a)
+  have degree (a:Fin n→ℕ):inverse a∈restrictTotalDegree (Fin n) ℂ (∑i,a i) :=
+    inverseAtPoles_preserves _ _ (physicalRowCurl_cut m hm.le U _) _ (grad a)
+  have solved (a:Fin n→ℕ):physicalRowCurl m U (inverse a)=tensorHermiteMode a ∧
+      ‖S (inverse a)‖≤(n+1:ℝ)^2/(m*(|minus|*ε₀))*physicalOccupationHeight a^2 := by
+    obtain ⟨eq,cost⟩:=solve (∑i,a i) m hm (tensorHermiteMode a) ((mem_restrictTotalDegree _ _ _).mp (grad a))
+    refine ⟨eq,?_⟩
+    rw [same,B.orthonormal.norm_eq_one,mul_one] at cost
+    have den:(((∑i,a i)+n:ℕ):ℝ)+1≤((n:ℝ)+1)*physicalOccupationHeight a := by
+      dsimp [physicalOccupationHeight];push_cast
+      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (Nat.cast_nonneg (α:=ℝ) (∑i,a i))]
+    calc
+      _≤_:=cost
+      _≤(((n:ℝ)+1)*physicalOccupationHeight a)^2/(m*(|minus|*ε₀)):=
+        div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) den 2) tcost.le
+      _=_:=by rw [mul_pow];ring
+  have paid (k l:ℕ):Summable (fun a↦SchwartzMap.seminorm ℂ k l (piece a)) := by
+    let Q:=n+(n+k+l)
+    obtain ⟨R,hr,sem⟩:=physical_cut_seminorm_price B S same k l
+    let fee:=‖Z₀‖*R*((n+1:ℝ)^2/(m*(|minus|*ε₀)))
+    apply ((rapid (Q+2)).mul_left fee).of_nonneg_of_le (fun _↦apply_nonneg _ _)
+    intro a
+    change _≤fee*(‖B.repr (f.toLp 2 volume) a‖*physicalOccupationHeight a^(Q+2))
+    have pr:=sem _ _ (degree a)
+    change SchwartzMap.seminorm ℂ k l (coef a • physicalGaussianMode (inverse a))≤_
+    rw [map_smul_eq_mul]
+    have orig:‖coef a‖=‖Z₀‖*‖B.repr (f.toLp 2 volume) a‖:=norm_mul _ _
+    have height:(((∑i,a i:ℕ):ℝ)+1)=physicalOccupationHeight a:=by simp [physicalOccupationHeight,add_comm]
+    rw [height] at pr
+    calc
+      _≤‖coef a‖*((R*physicalOccupationHeight a^Q)*(((n+1:ℝ)^2/(m*(|minus|*ε₀)))*physicalOccupationHeight a^2)):=
+        mul_le_mul_of_nonneg_left (pr.trans (mul_le_mul_of_nonneg_left (solved a).2
+          (mul_nonneg hr (pow_nonneg (zero_le_one.trans (physicalOccupationHeight_one a)) _)))) (norm_nonneg _)
+      _=_:=by rw [orig,pow_add];dsimp [fee];ring
+  obtain ⟨u,has,sem⟩:=physical_schwartz_hasSum piece paid
+  refine ⟨u,has,?_,fun k l↦⟨paid k l,sem k l⟩⟩
+  let project:=SchwartzMap.toLpCLM ℂ ℂ 2 (volume:Measure Model)
+  have basis (a:Fin n→ℕ):project (Z₀ • physicalCartesianMode a)=B a := by
+    apply Lp.ext
+    filter_upwards [(Z₀ • physicalCartesianMode a).coeFn_toLp 2 volume,original a] with x hx h
+    rw [hx,h]
+    simp [Z₀,physicalCartesianMode,physicalGaussianMode_apply,physicalPolynomialValue,mul_assoc]
+  have each (a:Fin n→ℕ) : project (physicalSchwartzRowCurl m U (piece a))=
+      B.repr (f.toLp 2 volume) a • B a := by
+    change project (physicalSchwartzRowCurl m U (coef a • physicalGaussianMode (inverse a)))=_
+    rw [map_smul,physicalSchwartzRowCurl_mode,(solved a).1]
+    rw [←basis a]
+    simp only [map_smul,smul_smul]
+    dsimp only [coef,Z₀];rw [mul_comm]
+  have passed:=((has.mapL (physicalSchwartzRowCurl m U)).mapL project)
+  simp only [each] at passed
+  exact SchwartzMap.injective_toLp 2 volume (passed.unique (B.hasSum_repr (f.toLp 2 volume)))
+end PhysicalHermiteSeminorm
+
+#print axioms physical_cartesian_mode_seminorm_price
+#print axioms MaterialHaarRoom.pure_draw_schwartz_curl
 
 /-- All the determinants used by the two-sheet sublevel bound are
 charged to the original finite book. The kernel basis is chosen once per

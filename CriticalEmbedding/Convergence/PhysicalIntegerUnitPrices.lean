@@ -201,11 +201,39 @@ theorem exists_integerUnitPlacement_price {ι J S F Nₘ : Type*} {n k : ℕ}
     dsimp only [base] at hprice
     linarith [abs_nonneg (fast*CT),abs_nonneg (fast*normal)])
   have paid := integerUnit_raw_prices (μ := μ) hw hell hΔ tanPaid normPaid errPaid
+  let right (y : Eu n) : StrongDual ℝ (Eu n) :=
+    (1/2 : ℝ) • Function.invFun (mixed y) ((T.2 y).comp (B y).ker.subtypeL)
+  let left (y : Eu n) : StrongDual ℝ (Eu n) :=
+    (-1/2 : ℝ) • Function.invFun (mixed y) ((T.1 y).comp (B y).ker.subtypeL)
+  let realField (y : Eu n) := freeGramRightInverse (fderiv ℝ G y) ((μ*w) • C.1 y) +
+    frame y (strength y ((InnerProductSpace.toDual ℝ (Eu k)).symm
+      (metricRowCoefficient (H y) (B y)
+        (-mixedStressCovector j (ξ y) (left y) - (1/2 : ℝ) • T.1 y))))
+  let imagField (y : Eu n) := freeGramRightInverse (fderiv ℝ G y) ((μ*w) • C.2 y) +
+    frame y (strength y ((InnerProductSpace.toDual ℝ (Eu k)).symm
+      (metricRowCoefficient (H y) (B y)
+        (mixedStressCovector j (ξ y) (right y) - (1/2 : ℝ) • T.2 y))))
+  have negative (v : StrongDual ℝ S) : (-1 : ℝ) • v = -v := by
+    ext x
+    change (-1 : ℝ) * v x = -(v x)
+    ring
+  have realRead : env.1 = realField := by
+    funext y
+    change integerCarrierEnvelopeAt j (ξ y) (H y) (B y) (frame y) (strength y) (fderiv ℝ G y)
+      μ w (-1) (C.1 y) ((InnerProductSpace.toDual ℝ (Eu n)).symm (left y)) (T.1 y) = realField y
+    unfold integerCarrierEnvelopeAt
+    rw [LinearIsometryEquiv.apply_symm_apply, negative]
+  have imagRead : env.2 = imagField := by
+    funext y
+    change integerCarrierEnvelopeAt j (ξ y) (H y) (B y) (frame y) (strength y) (fderiv ℝ G y)
+      μ w 1 (C.2 y) ((InnerProductSpace.toDual ℝ (Eu n)).symm (right y)) (T.2 y) = imagField y
+    unfold integerCarrierEnvelopeAt
+    rw [LinearIsometryEquiv.apply_symm_apply, one_smul]
+  have positions : pos = integerModulatedPositions carrier realField imagField :=
+    congrArg₂ (integerModulatedPositions carrier) realRead imagRead
   refine ⟨?_⟩
-  simpa only [pos,env,carrier,C,mixed,ξ,G,integerModulatedPositions,integerCarrierEnvelopes,
-    integerCarrierEnvelopeAt,integerReturnPrincipal,integerPacketLC,integerReturnCovectors,
-    LinearIsometryEquiv.apply_symm_apply,neg_smul,one_smul] using
-    repricePlacedIntegerMode packet paid.1 paid.2.1 paid.2.2
+  rw [positions]
+  exact repricePlacedIntegerMode packet paid.1 paid.2.1 paid.2.2
 
 
 

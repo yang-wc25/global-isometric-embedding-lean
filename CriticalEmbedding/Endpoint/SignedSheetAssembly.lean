@@ -24,6 +24,29 @@ open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open SignedPencilScratch (pencilTestDim)
 open scoped Classical ContDiff Topology BigOperators AtlasParameterInstances InnerProductSpace Matrix
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev sheetGraphOpen {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (D W : Submodule ℝ A) (U : Set (D →L[ℝ] W)) : Prop := IsOpen U
+
+private abbrev sheetTangentNorm {F H M : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
+    (I : ModelWithCorners ℝ F H) [TopologicalSpace M] [ChartedSpace H M] (x : M) :
+    NormedAddCommGroup (TangentSpace I x) := by
+  change NormedAddCommGroup F
+  infer_instance
+
+private abbrev sheetTangentNormedSpace {F H M : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
+    (I : ModelWithCorners ℝ F H) [TopologicalSpace M] [ChartedSpace H M] (x : M) :
+    letI : NormedAddCommGroup (TangentSpace I x) := sheetTangentNorm I x
+    NormedSpace ℝ (TangentSpace I x) := by
+  letI : NormedAddCommGroup (TangentSpace I x) := sheetTangentNorm I x
+  change NormedSpace ℝ F
+  infer_instance
+
+attribute [local instance 2200] sheetTangentNorm sheetTangentNormedSpace
+
 /-- Rank of the material tangent model directly from the supplied true
 cotangent basis. -/
 theorem sheetModelDimension {n : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -115,6 +138,7 @@ theorem InstalledPencilRows.read (q : C.ker) (u v : StrongDual ℝ X) :
     mixedStressPencil j C u v q = pencilStressReading b (a.source q.val) u v :=
   congrArg (fun t : LinearMap.BilinForm ℝ (StrongDual ℝ X) => t u v) (a.form q)
 
+include a in
 /-- Full physical surjectivity and the two original held/compressed
 surjectivities are equivalent. No metric preservation is needed of
 the coordinates to transport these two equations. -/
@@ -144,6 +168,7 @@ kernel, with no numerical choice of a new nullspace basis. -/
 def InstalledPencilRows.kernelEquiv : C.ker ≃ₗ[ℝ] (R.domRestrict B.ker).ker where
   toFun q := ⟨⟨a.source q.val, (a.zero_components q).1⟩, (a.zero_components q).2⟩
   invFun q := ⟨a.source.symm q.val.val, by
+    change C (a.source.symm q.val.val) = 0
     apply a.target.injective
     rw [a.stack, a.source.apply_symm_apply, map_zero]
     exact Prod.ext q.val.property q.property⟩
@@ -152,6 +177,7 @@ def InstalledPencilRows.kernelEquiv : C.ker ≃ₗ[ℝ] (R.domRestrict B.ker).ke
   map_add' u v := Subtype.ext (Subtype.ext (a.source.map_add u.val v.val))
   map_smul' r u := Subtype.ext (Subtype.ext (a.source.map_smul r u.val))
 
+include a in
 /-- Physical and measured right kernels are equal as subspaces of the
 same covectors. This assertion preserves all future restrictions of the
 direction or the chosen right vectors. -/
@@ -186,6 +212,7 @@ def InstalledPencilRows.left (u : StrongDual ℝ X) :
       intro v
       exact (a.read z u v).trans (hw v))
 
+include a in
 /-- The actual reference splitting pays the physical square-pencil
 equality. It is derived from the coordinates of the full target and
 the residual normal, not from the dimension of the held domain. -/
@@ -248,7 +275,7 @@ theorem elected_signed_indices {V : Type*} [AddCommGroup V] [Module ℝ V] [Fini
       rw [h]
       exact hpos ⟨x,hx⟩ (fun hz => hne (congrArg Subtype.val hz))
   exact ⟨pos 1 Q (fun _ => one_mul _),
-    (pos (-1) (-Q) (fun _ => neg_one_mul _)).trans (sigPos_neg Q)⟩
+    (pos (-1) (-Q) (fun _ => neg_one_mul _)).trans sigPos_neg⟩
 
 end Tail
 
@@ -409,7 +436,7 @@ has an unconditional real high node. On a transverse elected test the
 additional conclusion is an actual exact-r sheet. -/
 def InstalledSignedSheetFamily (a : InstalledPencilRows j C b B R) (q : C.ker) (s : ℝ) (r : ℕ) : Prop :=
   ∃ D W : Submodule ℝ (StrongDual ℝ X), IsCompl D W ∧ finrank ℝ D = n/9 ∧
-    ∃ U : Set (D →L[ℝ] W), IsOpen U ∧ 0 ∈ U ∧ ∀ L ∈ U,
+    ∃ U : Set (D →L[ℝ] W), sheetGraphOpen D W U ∧ 0 ∈ U ∧ ∀ L ∈ U,
       let P := testPlaneGraph D W L
       finrank ℝ P = n/9 ∧ StressDefiniteOn j C q s P ∧
       (∃ u : P, ‖u‖ = 1 ∧ 0 < s*mixedStressPencil j C u u q ∧

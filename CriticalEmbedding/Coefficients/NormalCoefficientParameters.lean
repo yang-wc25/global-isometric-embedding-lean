@@ -8,6 +8,9 @@ this same family contains each list of normal sphere-tangent operators. -/
 
 noncomputable section
 
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance 1001] NormedAddCommGroup.toAddCommGroup AddCommGroup.toAddCommMonoid
+
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
 open Set Bundle Function Manifold Matrix GlobalEmbedding.Paper Stress Continuation Incidence Incidence.OldClassification Incidence.OldRows Incidence.FundedBaseline
@@ -39,18 +42,22 @@ theorem UnitReferenceSeed.deformed_smooth (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,R
     contMDiff_const contMDiff_const seed.smooth
   have he : ContMDiff ((𝓘(ℝ,NormalCoefficientParameters n)).prod 𝓘(ℝ,E))
       𝓘(ℝ,FourEnergy →L[ℝ] ReferenceAmbient n) ∞
-      (fun z : NormalCoefficientParameters n × M => z.1 i) :=
-    (ContinuousLinearMap.proj (R := ℝ) i).contDiff.contMDiff.comp contMDiff_fst
+      (fun z : NormalCoefficientParameters n × M => z.1 i) := by
+    let ev : NormalCoefficientParameters n →L[ℝ] (FourEnergy →L[ℝ] ReferenceAmbient n) :=
+      ContinuousLinearMap.proj (R := ℝ) i
+    exact ev.contDiff.contMDiff.comp contMDiff_fst
   exact hs.comp ((contMDiff_const.prodMk he).prodMk contMDiff_snd)
 
 theorem UnitReferenceSeed.deformed_zero (i : OldLine n) (x : M) :
     seed.deformed 0 i x = seed.columns x := by
-  ext u
+  apply ContinuousLinearMap.ext
+  intro u
   have h := referenceNormalSphereSpray_eq_coefficientSpherePath (I := 𝓘(ℝ,E))
     f id (fun _ => 1) (fun _ => 1) seed.columns x rfl (seed.normal x)
     (0 : FourEnergy →L[ℝ] normalSpace (I := 𝓘(ℝ,E)) f x)
     (by change coefficientRadial _ _ 0 = 0; exact map_zero _) 0 u
-  simpa only [zero_smul,coefficientSpherePath_zero zero_lt_one] using h
+  simpa only [UnitReferenceSeed.deformed, Pi.zero_apply, zero_smul,
+    coefficientSpherePath_zero zero_lt_one] using h
 
 theorem UnitReferenceSeed.deformed_normal (a : NormalCoefficientParameters n) (i : OldLine n) (x : M) (u : FourEnergy) :
     seed.deformed a i x u ∈ normalSpace (I := 𝓘(ℝ,E)) f x :=
@@ -61,8 +68,8 @@ theorem UnitReferenceSeed.deformed_energy (a : NormalCoefficientParameters n) (i
     (1/2:ℝ)*∑ j : Fin 4, ‖accelerationColumn (seed.deformed a i x).toLinearMap j‖^2/(residualFrequency j)^2 = 1 := by
   rw [acceleration_energy_identity]
   have h := referenceNormalSphereSpray_energy (I := 𝓘(ℝ,E)) f id (fun _ => 1) (fun _ => 1) seed.columns
-    (a i) 1 x zero_lt_one (by simpa only [one_pow] using seed.energy x)
-  simpa only [one_pow] using h
+    (a i) 1 x zero_lt_one (by simpa only [seedColumnEnergy, columnEnergy, one_pow] using seed.energy x)
+  simpa only [UnitReferenceSeed.deformed, one_pow] using h
 
 /-- Every list of tangents is realized by one parameter direction,
 independent of the angular mark during evaluation and differentiation. -/
@@ -73,7 +80,7 @@ theorem UnitReferenceSeed.realizes_tangents (x : M)
       HasDerivAt (fun s : ℝ => seed.deformed (s • a) i x u) ((K i u : normalSpace (I := 𝓘(ℝ,E)) f x) : ReferenceAmbient n) 0 := by
   have h (i : OldLine n) : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (seed.columns x).toLinearMap
       (((normalSpace (I := 𝓘(ℝ,E)) f x).subtypeL.comp (K i).toContinuousLinearMap).toLinearMap) = 0 := by
-    exact hk i (Finset.mem_univ i)
+    exact hk i (Set.mem_univ i)
   choose a ha using fun i => referenceNormalSphereSpray_parameter_hasDerivAt (I := 𝓘(ℝ,E))
     f id (fun _ => 1) (fun _ => 1) seed.columns x zero_lt_one rfl (K i).toContinuousLinearMap (h i)
   exact ⟨a,ha⟩
@@ -87,7 +94,8 @@ theorem UnitReferenceSeed.rank_neighborhood (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ
   let L (i : OldLine n) (z : NormalCoefficientParameters n × M) :=
     LinearMap.toMatrix b c (seed.deformed z.1 i z.2).toLinearMap
   have rank (i z) : (L i z).rank = Module.finrank ℝ (seed.deformed z.1 i z.2).toLinearMap.range := by
-    rw [L,Matrix.rank_eq_finrank_range_toLin _ b c,Matrix.toLin_toMatrix]
+    dsimp only [L]
+    rw [Matrix.rank_eq_finrank_range_toLin _ b c,Matrix.toLin_toMatrix]
   have hcont (i : OldLine n) : Continuous (L i) := by
     apply continuous_pi
     intro j
@@ -97,7 +105,8 @@ theorem UnitReferenceSeed.rank_neighborhood (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ
       ContinuousLinearMap.apply ℝ (ReferenceAmbient n) (b k)
     have hval := eval.continuous.comp (seed.deformed_smooth hf hi i).continuous
     have hcoord := ((c.coord j).toContinuousLinearMap.continuous).comp hval
-    simpa only [L,LinearMap.toMatrix_apply] using hcoord
+    simpa only [L, LinearMap.toMatrix_apply, Function.comp_def, eval,
+      ContinuousLinearMap.apply_apply] using hcoord
   let O (i) := {z | 3 ≤ (L i z).rank}
   obtain ⟨r,hr,works⟩ := compactChartParameterNeighborhood (univ : Set M) isCompact_univ O
     (fun i => openRealLowerRank (L i) (hcont i) _) 0 (fun i x _ => by
@@ -226,7 +235,8 @@ def ParameterAngularTests (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
     (B : (z : ℝ × PaidMark n M lo hi) → V z →L[ℝ] (Fin q → ℝ))
     (row : (z : ℝ × PaidMark n M lo hi) → OldLine n → V z →L[ℝ] ℝ)
     (mask : ℝ × PaidMark n M lo hi → OldLine n → ℝ) (ε : ℝ) : Prop :=
-  letI (z) : FiniteDimensional ℝ (V z) := VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
+  letI : ∀ z, FiniteDimensional ℝ (V z) :=
+    fun z => VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
   ∀ (x : M) (p : Icc lo hi) (θ φ : Fin (n/20) → Real.Angle),
   let z₀ : ℝ × PaidMark n M lo hi := (ε,x,θ,p)
   let z₁ : ℝ × PaidMark n M lo hi := (ε,x,φ,p)
@@ -245,7 +255,8 @@ theorem normalMarkedTests_parameter (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
     (row : (z : ℝ × PaidMark n M lo hi) → OldLine n → V z →L[ℝ] ℝ)
     (mask : ℝ × PaidMark n M lo hi → OldLine n → ℝ) (ε : ℝ)
     (h : NormalMarkedTests f seed A B row mask ε) : ParameterAngularTests seed A B row mask ε := by
-  letI (z) : FiniteDimensional ℝ (V z) := VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
+  letI : ∀ z, FiniteDimensional ℝ (V z) :=
+    fun z => VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
   dsimp only [ParameterAngularTests]
   intro x p θ φ
   let mark (t : Fin (n/20) → Real.Angle) : ℝ × PaidMark n M lo hi := (ε,x,t,p)
@@ -317,7 +328,7 @@ def NativeParameterWindow (f : M → ReferenceAmbient n) (seed : UnitReferenceSe
 
 theorem NativeFourierCandidate.exists_normal_parameter_window [BoundarylessManifold 𝓘(ℝ,E) M]
     (f : M → ReferenceAmbient n) (hf : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
-    (hi : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (himm : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x))
     {pos : 0<n} (D : NativeInventory 𝓘(ℝ,E) M n pos) (Cdrop : ℕ) {Nmin : Fin 2 → ℕ} (f₀ : D.Inputs → M → ℝ)
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
     (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
@@ -333,9 +344,9 @@ theorem NativeFourierCandidate.exists_normal_parameter_window [BoundarylessManif
     NativeParameterWindow f seed (fundedTorusAxis n) z m (affineGlobalField D.atlas f₀ (D.jetCoordinates t))
       D.name ρ sf θ d ds b g (Fin.last D.beforePulse) lo hi δ C
       (restoredMasterCode z D.name (fundedReceiver D.name) (rowCode code)) := by
-  obtain ⟨seed,hw⟩ := NativeFourierCandidate.exists_normal_seed_window f hf hi D Cdrop f₀ t b g
+  obtain ⟨seed,hw⟩ := NativeFourierCandidate.exists_normal_seed_window f hf himm D Cdrop f₀ t b g
     ρ sf θ sw d ds lo hi C code z m cand
-  obtain ⟨r,hr,rank⟩ := seed.rank_neighborhood hf hi
+  obtain ⟨r,hr,rank⟩ := seed.rank_neighborhood hf himm
   refine ⟨seed,r,hr,fun a ha i x => ⟨rank a ha i x,seed.deformed_energy a i x⟩,?_⟩
   intro δ
   let foot : PaidMark n M lo hi → M := Prod.fst
@@ -350,3 +361,4 @@ end Selected
 #print axioms NativeFourierCandidate.exists_normal_parameter_window
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+
