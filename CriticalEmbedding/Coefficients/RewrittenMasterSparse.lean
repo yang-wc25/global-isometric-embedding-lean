@@ -90,7 +90,57 @@ theorem padded_master_equation (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-set_option maxHeartbeats 800000 in
+/-- The sparse menu is built on the ambient graph before specializing
+the ordinary coefficients to a padded rewritten table. -/
+private theorem ambient_master_support_menu {W : Type*} [Fintype W] {sAll : ℕ}
+    (hn : 9≤n) (pos : 0<n) (e : Fin v ≃ PhysicalVertices n W)
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j,l a j≠0) (hr : ∀ a j,r a j≠0)
+    (en : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j,c j≠0)
+    (full : Fin sAll ≃ FullPositions n pos W) (coeff : Fin sAll → ℝ)
+    (small : (activeOrdinary full coeff).card≤39*n) :
+    let Δ := extendedDegree (oldDegree n)
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    ∃ g : SparseStarMenu n v 6000000000 Δ, ∀ h u v' : Fin 2 → Fin (count n) → ℝ,
+      ∀ i j,j∉g.val i → masterEquation layout en c full coeff h u v' (e i) (e j)=0 := by
+  intro Δ layout
+  let K := activeOrdinary full coeff
+  let split : Fin v ≃ W ⊕ PhysicalVertices n Empty := e.trans splitOrdinary
+  let rows := retainedRows split K
+  let S : PhysicalVertices n W → Finset (PhysicalVertices n W) :=
+    fullStar (oldStar (oldIncidence pos)) layout
+  let star (i : Fin v) := (S (e i)).map e.symm.toEmbedding
+  let g := trim star rows
+  have degree (i : Fin v) : (star i).card ≤ Δ+1 := by
+    rw [show (star i).card = (S (e i)).card from Finset.card_map _]
+    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le)
+      (oldPointDegree_le pos) l r hl hr (e i)).trans (Nat.le_succ _)
+  have hkeep : K.card≤39*n := small
+  have hrows : rows.card≤7000039*n := by
+    have h := retainedRows_card split K
+    have hs := special_card_le pos
+    change rows.card≤K.card+_ at h
+    simp only [←Nat.card_eq_fintype_card] at h hs
+    omega
+  have bill : (∑ i,(g i).card)≤6000000000*n*(Nat.sqrt n+1) := by
+    calc
+      _≤rows.card*(846*(Nat.sqrt n+1)):=
+        trim_sum star rows _ (fun i=>(degree i).trans (closed_star_846 hn))
+      _≤(7000039*n)*(846*(Nat.sqrt n+1)):=Nat.mul_le_mul_right _ hrows
+      _=(7000039*846)*n*(Nat.sqrt n+1):=by ring
+      _≤_:=Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
+  refine ⟨⟨g,fun i=>(trim_card star rows i).trans (degree i),bill⟩,?_⟩
+  intro h u v' i j hj
+  by_cases hi : i∈rows
+  · apply M1_supported layout en c hc full coeff h u v' (e i) (e j)
+    intro hh
+    have hs : j∈star i:=Finset.mem_map.mpr ⟨e j,hh,e.symm_apply_apply j⟩
+    exact hj (by simpa [g,trim,hi] using hs)
+  · obtain ⟨s,hs,hn⟩:=missing_row split K i hi
+    rw [show e i=ordinaryVertex s from splitOrdinary.injective hs]
+    apply M1_ordinary_zero layout en c full coeff h u v' s _ (e j)
+    by_contra hne
+    exact hn (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hne⟩)
+
 /-- One menu element works for all two-bank coefficients and all angles
 when the ordinary support is fixed. Moved edges consume at most the
 points of one line in addition to the genuine three-n allowance. -/
@@ -112,37 +162,17 @@ theorem rewritten_master_graph (hn : 9≤n) (pos : 0<n)
   let reduced := name.trans (fullEquiv (inc := oldIncidence pos) o)
   let z := ambientCoefficient (nameInclusion o reduced allName) w
   let K := activeOrdinary allName z
-  let split : Fin v ≃ W ⊕ PhysicalVertices n Empty := e.trans splitOrdinary
-  let rows := retainedRows split K
-  let S : PhysicalVertices n W → Finset (PhysicalVertices n W) :=
-    fullStar (oldStar (oldIncidence pos)) layout
-  let star (i : Fin v) := (S (e i)).map e.symm.toEmbedding
-  let g := trim star rows
-  have degree (i : Fin v) : (star i).card ≤ Δ+1 := by
-    rw [show (star i).card = (S (e i)).card from Finset.card_map _]
-    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (Nat.le_succ _)
-  have hA : Fintype.card (RetainedPlanePoint n) ≤ 36*n := by
+  have hA : Fintype.card (RetainedPlanePoint n)≤36*n := by
     have hp := oldVertexCount_le pos
     rw [Nat.card_sum,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at hp
     omega
-  have hkeep : K.card ≤ 39*n := by
+  have hkeep : K.card≤39*n := by
     have counts := padded_active_bound o (name.trans (fullEquiv o)) allName w
     rw [genuineActive_original] at counts
-    have original : (activeOrdinary name w).card ≤ 3*n := (activeOrdinary_card name w).le.trans hw
+    have original : (activeOrdinary name w).card≤3*n := (activeOrdinary_card name w).le.trans hw
     exact counts.trans ((Nat.add_le_add original hA).trans (by omega))
-  have hrows : rows.card ≤ 7000039*n := by
-    have h := retainedRows_card split K
-    have hs := special_card_le pos
-    change rows.card ≤ K.card+_ at h
-    simp only [← Nat.card_eq_fintype_card] at h hs
-    omega
-  have bill : (∑ i, (g i).card) ≤ 6000000000*n*(Nat.sqrt n+1) := by
-    calc
-      _ ≤ rows.card*(846*(Nat.sqrt n+1)) := trim_sum star rows _ (fun i => (degree i).trans (closed_star_846 hn))
-      _ ≤ (7000039*n)*(846*(Nat.sqrt n+1)) := Nat.mul_le_mul_right _ hrows
-      _ = (7000039*846)*n*(Nat.sqrt n+1) := by ring
-      _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
-  refine ⟨⟨g,fun i => (trim_card star rows i).trans (degree i),bill⟩,?_⟩
+  obtain ⟨g,support⟩:=ambient_master_support_menu (W:=W) hn pos e l r hl hr en c hc allName z hkeep
+  refine ⟨g,?_⟩
   intro h u v' Z i j hj
   let L₀ : Fin 2 → Layout (Fin (colors n+12)) (Quints n) (Triples n) := layout
   let h₀ : Fin 2 → Fin (colors n+12) → ℝ := h
@@ -152,17 +182,7 @@ theorem rewritten_master_graph (hn : 9≤n) (pos : 0<n)
     (Q:=Quints n) (T:=Triples n) (m:=colors n) L₀ en c o reduced allName w h₀ u₀ v₀
   have entry : paddedSquare f Z (e i) (e j)=masterEquation L₀ en c allName z h₀ u₀ v₀ (e i) (e j) :=
     congrArg (fun B : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => B (e i) (e j)) matrixEq
-  apply entry.trans
-  by_cases hi : i ∈ rows
-  · apply M1_supported layout en c hc allName z h u v' (e i) (e j)
-    intro hh
-    have hs : j ∈ star i := Finset.mem_map.mpr ⟨e j,hh,e.symm_apply_apply j⟩
-    exact hj (by simpa [g,trim,hi] using hs)
-  · obtain ⟨s,hs,hn⟩ := missing_row split K i hi
-    rw [show e i = ordinaryVertex s from splitOrdinary.injective hs]
-    apply M1_ordinary_zero layout en c allName z h u v' s _ (e j)
-    by_contra hne
-    exact hn (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hne⟩)
+  exact entry.trans (support h u v' i j hj)
 
 /-- Every nonzero column of the signed master equation is physical on
 the current rewrite pattern. In particular the two public blocks need
