@@ -12,6 +12,7 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows
 
 open Bundle Matrix Set Function Manifold Filter Incidence Incidence.OldRows Incidence.OldClassification
   Incidence.FundedBaseline Incidence.MasterGroup Incidence.FundedGraph Incidence.FundedInventory Incidence.PhysicalRegister
+  Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding Continuation Installation Installation.ElectedHarmonics
   Installation.DonorGramJets Installation.NativeCircleJets Installation.NativeAccelerationJets
 open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
@@ -43,7 +44,11 @@ theorem carrierPhase_smooth {pos : 0<n} {Nmin : Fin 2 → ℕ} (z : NativeIntege
       (characterPhysicalFields (z.integerRead (fundedTorusAxis n)) (fun j => raw (.inl j)) v) :=
     linearMaterialPotential_smooth _ _ (fun _ => hf _)
   rcases i with ⟨l,k⟩ | ⟨mode,k⟩
-  · exact contMDiff_const.smul (hG _)
+  · change ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun x : M => (TerminalFourierData.harmonicOrder k : ℝ) *
+      characterPhysicalFields (z.integerRead (fundedTorusAxis n))
+        (fun j => raw (.inl j)) (.inl (.inl l)) x)
+    exact (contMDiff_const : ContMDiff I 𝓘(ℝ,ℝ) ∞
+      (fun _ : M => (TerminalFourierData.harmonicOrder k : ℝ))).mul (hG _)
   · have h (k : Fin 2) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (publicScalar (fundedTorusAxis n) z raw mode.1 mode.2 k) := hG _
     fin_cases k
     · exact h 0
@@ -106,7 +111,7 @@ theorem installed_carrier_jet_budget {pos : 0<n} {Nmin : Fin 2 → ℕ} (z : Nat
     ∃ B > (0 : ℝ), ∀ price : NativeCarrier n → ℝ, (∀ i ∈ live, 0 ≤ price i) →
       ∃ ratio > (0 : ℝ), ratio = (1+∑ i ∈ live, price i)⁻¹ ∧ ratio ≤ 1 ∧ ∀ c : centers,
         let e := extChartAt I (c : M)
-        RescaledPhaseEstimate J live (fun i => modelPhase (I := I) b c (carrierPhase z raw i))
+        RescaledPhaseEstimate J live (fun i => modelPhase (I := I) b (c : M) (carrierPhase z raw i))
           ((chartModel b) '' (e '' K c)) ((chartModel b).symm ⁻¹' e.target) height price ratio B := by
   let chart := chartModel b
   let e (c : centers) := extChartAt I (c : M)
@@ -120,8 +125,9 @@ theorem installed_carrier_jet_budget {pos : 0<n} {Nmin : Fin 2 → ℕ} (z : Nat
     change chart.symm (chart ((e c) x)) ∈ (e c).target
     rw [chart.symm_apply_apply]
     exact (e c).map_source (hc c hx)
-  let φ (c : centers) (i : NativeCarrier n) := modelPhase (I := I) b c (carrierPhase z raw i)
-  have hφ (c i) : ContDiffOn ℝ ∞ (φ c i) (Ω c) := modelPhase_smooth b c _ (carrierPhase_smooth z raw hf i)
+  let φ (c : centers) (i : NativeCarrier n) := modelPhase (I := I) b (c : M) (carrierPhase z raw i)
+  have hφ (c i) : ContDiffOn ℝ ∞ (φ c i) (Ω c) :=
+    modelPhase_smooth b (c : M) _ (carrierPhase_smooth z raw hf i)
   choose B hB good using fun c : centers => ThirdBatch07.strong_coefficient_budget_consumer J live (φ c)
     (L c) (Ω c) (hL c) (hΩ c) (hsub c) (fun i _ => hφ c i) height hv
   obtain ⟨A,hA⟩ := (Set.finite_range B).bddAbove
@@ -155,7 +161,9 @@ theorem fittedMasterEnvelope_smooth {Site : Type*} [Fintype Site] (target : Site
     by_cases h : recv i = l.1
     · simp only [fittedMasterEnvelope,if_pos h]
       exact (contMDiff_const.mul (siteAmplitude_contMDiff target cut hcut i)).mul contMDiff_const
-    · simpa only [fittedMasterEnvelope,if_neg h] using (contMDiff_const (c := (0:ℝ)))
+    · simp only [fittedMasterEnvelope,if_neg h]
+      change ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun _ : M => (0 : ℝ))
+      exact contMDiff_const
 
 /-- For the installed master coefficients all preceding amplitude and
 derivative budgets are paid here on the elected material charts. The
@@ -178,14 +186,14 @@ theorem fitted_master_jet_budget {pos : 0<n} {Nmin : Fin 2 → ℕ} (z : NativeI
       IsOpen U → S ⊆ U → MapsTo point U ((chartModel b).symm ⁻¹' e.target) →
       MapsTo point S ((chartModel b) '' (e '' K chart)) →
       JetBudget (J+1) nativeScale U S (fun y => ∑ label : NativeCarrier n,
-        modelPhase (I := I) b chart (envelope i label) (point y) *
-          Real.cos (angle label + nativePhase (modelPhase (I := I) b chart (carrierPhase z raw label)) c s y)) B := by
+        modelPhase (I := I) b (chart : M) (envelope i label) (point y) *
+          Real.cos (angle label + nativePhase (modelPhase (I := I) b (chart : M) (carrierPhase z raw label)) c s y)) B := by
   intro det envelope
   let e (c : centers) := extChartAt I (c : M)
   let Ω (c : centers) := (chartModel b).symm ⁻¹' (e c).target
   let obs (c : centers) := (chartModel b) '' (e c '' K c)
   let Index := centers × Fin q × NativeCarrier n
-  let env (k : Index) := modelPhase (I := I) b k.1 (envelope k.2.1 k.2.2)
+  let env (k : Index) := modelPhase (I := I) b (k.1 : M) (envelope k.2.1 k.2.2)
   have sm (i j) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (envelope i j) :=
     fittedMasterEnvelope_smooth upperSiteLabel cut hcut (fundedReceiver name) δ C det i j
   have hcpt (k : Index) : IsCompact (obs k.1) := ((hK k.1).image_of_continuousOn
@@ -195,7 +203,7 @@ theorem fitted_master_jet_budget {pos : 0<n} {Nmin : Fin 2 → ℕ} (z : NativeI
   have inside (k : Index) : obs k.1 ⊆ Ω k.1 := by
     rintro _ ⟨_,⟨x,hx,rfl⟩,rfl⟩
     exact ((chartModel b).symm_apply_apply _).symm ▸ (e k.1).map_source (hc k.1 hx)
-  have henv (k : Index) : ContDiffOn ℝ ∞ (env k) (Ω k.1) := modelPhase_smooth b k.1 _ (sm _ _)
+  have henv (k : Index) : ContDiffOn ℝ ∞ (env k) (Ω k.1) := modelPhase_smooth b (k.1 : M) _ (sm _ _)
   obtain ⟨A,hA,der⟩ := compactChartFiniteOrders (J+1) env (fun k => obs k.1) (fun k => Ω k.1)
     hcpt hop inside (fun k => (henv k).of_le (by simp))
   obtain ⟨B,hB,cost⟩ := installed_carrier_jet_budget z raw hf b centers K hK hc J Finset.univ (fun _ => A)
@@ -218,3 +226,4 @@ theorem fitted_master_jet_budget {pos : 0<n} {Nmin : Fin 2 → ℕ} (z : NativeI
 #print axioms fitted_master_jet_budget
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+

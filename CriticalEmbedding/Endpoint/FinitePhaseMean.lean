@@ -190,7 +190,10 @@ theorem quarticRootCharacter_eq_zero_iff {k : PhaseExponent O J} (bound : PhaseD
 theorem sum_quarticRootCharacter {k : PhaseExponent O J} (bound : PhaseDegree k 4) :
     (∑ d, quarticRootCharacter k d) = if k = 0 then (Fintype.card (QuarticPhaseGrid O J) : ℂ) else 0 := by
   classical
-  rw [AddChar.sum_eq_ite, quarticRootCharacter_eq_zero_iff bound]
+  rw [AddChar.sum_eq_ite]
+  by_cases hz : k = 0
+  · simp only [if_pos hz, if_pos ((quarticRootCharacter_eq_zero_iff bound).2 hz)]
+  · simp only [if_neg hz, if_neg (fun h ↦ hz ((quarticRootCharacter_eq_zero_iff bound).1 h))]
 
 /-- Finite phase mean as a linear operation on actual measurements. -/
 def quarticPhaseAverage (O J : Type*) [Fintype O] [Fintype J] : (QuarticPhaseGrid O J → ℝ) →ₗ[ℝ] ℝ where
@@ -205,11 +208,15 @@ theorem quarticPhaseAverage_const (c : ℝ) : quarticPhaseAverage O J (fun _ ↦
 theorem quarticPhaseAverage_character {k : PhaseExponent O J} (bound : PhaseDegree k 4) (c : ℂ) :
     quarticPhaseAverage O J (fun d ↦ (quarticRootCharacter k d * c).re) = if k = 0 then c.re else 0 := by
   classical
+  by_cases hz : k = 0
+  · subst k
+    simpa only [quarticRootCharacter_zero, one_mul, if_pos rfl] using
+      (quarticPhaseAverage_const (O := O) (J := J) c.re)
   change (∑ d, (quarticRootCharacter k d * c).re) / _ = _
   have parts := map_sum Complex.reCLM (fun d : QuarticPhaseGrid O J ↦ quarticRootCharacter k d * c) Finset.univ
   change (∑ d, quarticRootCharacter k d * c).re = ∑ d, (quarticRootCharacter k d * c).re at parts
   rw [← parts, ← Finset.sum_mul, sum_quarticRootCharacter bound]
-  by_cases h : k = 0 <;> simp [h,Complex.mul_re,Fintype.card_ne_zero]
+  simp only [if_neg hz, zero_mul, Complex.zero_re, zero_div]
 
 /-- Average the full complex product in two independently tested
 tangent slots. Both equal-label and opposite-label terms can survive. -/
@@ -323,10 +330,10 @@ theorem rephase_zero : P.rephase 0 = W := by
   simp [rephase, AddChar.map_zero_eq_one]
 
 theorem slot_matches {T : WeightCarrierTable W} (K : LiftedWeightCarriers T (PhaseExponent O J))
-    (matches : K.label = P.label) (i : Option (Fin W.count)) : K.slotLabel i = P.slot i := by
+    («matches» : K.label = P.label) (i : Option (Fin W.count)) : K.slotLabel i = P.slot i := by
   cases i with
   | none => rfl
-  | some i => exact congrFun matches i
+  | some i => exact congrFun «matches» i
 
 private theorem velocity_combination (a b : ℝ) (R I : M → Y) (hr : ContMDiff IM IY ∞ R)
     (hi : ContMDiff IM IY ∞ I) (e : OpenPartialHomeomorph M X) (z u : X) :
@@ -426,14 +433,12 @@ theorem rephased_slot_average (P : PhysicalPhaseLabels O J A a) (Q : PhysicalPha
     simp only [PiLp.inner_apply,Real.inner_apply]
     apply Finset.sum_congr rfl
     intro h _
-    change (V h).re * (W h).re = (V h).re * (W h).re
-    ring
+    simp [realVelocityCoefficients, r, V, W, mul_comm]
   have hs : inner ℝ (realVelocityCoefficients T e z u i).2 (realVelocityCoefficients U e z v j).2 = ∑ h, s h := by
     simp only [PiLp.inner_apply,Real.inner_apply]
     apply Finset.sum_congr rfl
     intro h _
-    change (-(V h).im) * (-(W h).im) = (V h).im * (W h).im
-    ring
+    simp [realVelocityCoefficients, s, V, W, mul_comm]
   rw [hr,hs]
   have plus h : (conj (V h)*W h).re = r h + s h := by simp [r,s,Complex.mul_re]
   have minus h : (V h*W h).re = r h - s h := by rfl
@@ -452,8 +457,22 @@ theorem physicalGramCoefficients_mean_slots {T : WeightCarrierTable A} {U : Weig
       ∑ i : Option (Fin A.count), ∑ j : Option (Fin B.count), neutralPhaseSlot (K.slotLabel i) (L.slotLabel j)
         (realVelocityCoefficients T e z u i) (realVelocityCoefficients U e z v j) := by
   classical
-  rw [physicalGramCoefficients_mean]
-  simp [jointVelocityLabels,jointLeftVelocity,jointRightVelocity,neutralPhaseSlot,Fintype.sum_sum_type]
+  let label := jointVelocityLabels K L
+  let left := jointLeftVelocity (B := B) T e z u
+  let right := jointRightVelocity (A := A) U e z v
+  have zeroLeft (k l : PhaseExponent O J) (b : Y × Y) :
+      neutralPhaseSlot k l 0 b = 0 := by simp [neutralPhaseSlot]
+  have zeroRight (k l : PhaseExponent O J) (a : Y × Y) :
+      neutralPhaseSlot k l a 0 = 0 := by simp [neutralPhaseSlot]
+  calc
+    _ = ∑ i, ∑ j, neutralPhaseSlot (label i) (label j) (left i) (right j) := by
+      rw [physicalGramCoefficients_mean]
+      refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+      dsimp only [label, left, right, neutralPhaseSlot]
+      split_ifs <;> rfl
+    _ = _ := by
+      simp [Fintype.sum_sum_type, label, left, right, jointVelocityLabels, jointLeftVelocity,
+        jointRightVelocity, zeroLeft, zeroRight]
 
 /-- The physical ordered pairing averaged on the finite root table is
 the old coefficient list's literal cosine coefficient at zero. Only a
@@ -476,6 +495,7 @@ theorem rephased_gram_formalMean (P : PhysicalPhaseLabels O J A a) (Q : Physical
     funext d
     rw [weightChartVelocity_slot_sum (P.rephase d),weightChartVelocity_slot_sum (Q.rephase d)]
     simp only [Finset.sum_apply,sum_inner,inner_sum]
+    exact Finset.sum_comm
   rw [source,physicalGramCoefficients_mean_slots]
   simp only [map_sum]
   apply Finset.sum_congr rfl
@@ -553,6 +573,13 @@ theorem quarticPhaseAverage_jet (f : QuarticPhaseGrid O J → X → ℝ) (z : X)
   rw [source,iteratedFDeriv_const_smul_apply' (ContDiffAt.sum (fun d _ ↦ regular d)),
     iteratedFDeriv_fun_sum_apply (fun d _ ↦ regular d)]
 
+private theorem smooth_bilinear_slot_sum {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {s : Set V} {f g : V → V →L[ℝ] V →L[ℝ] ℝ}
+    (hf : ContDiffOn ℝ ∞ f s) (hg : ContDiffOn ℝ ∞ g s) (u v : V) :
+    ContDiffOn ℝ ∞ (fun y ↦ f y u v + g y u v) s := by
+  exact ((hf.clm_apply contDiffOn_const).clm_apply contDiffOn_const).add
+    ((hg.clm_apply contDiffOn_const).clm_apply contDiffOn_const)
+
 /-- The actual neutral fourth coefficient is smooth on its native chart,
 and every one of its observation derivatives is the finite average of
 the derivatives of the physical, rephased metric rows. In particular no
@@ -576,7 +603,7 @@ theorem finite_old_neutral_fourth_native_jet (P : PhysicalPhaseLabels O J A 1)
       (QuarticPacketFamily.ofWeights (fun _ ↦ W)).field_smooth 0
     have g := chartTensorField_inducedMetric_contDiffOn e he _ (smooth (Q.rephase d))
     have cross := chartTensorField_metricCrossTerm_contDiffOn e he _ _ (smooth (P.rephase d)) (smooth (R.rephase d))
-    exact (bilinearEvaluation u v).contDiff.comp_contDiffOn (g.add cross)
+    exact smooth_bilinear_slot_sum g cross u v
   have physical : neutral = fun y ↦ quarticPhaseAverage O J (fun d ↦ rows d y) :=
     funext fun y ↦ (finite_old_neutral_fourth P Q R K L N kp lq nr e y u v (same y)).symm
   rw [physical]

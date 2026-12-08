@@ -44,8 +44,9 @@ theorem mem_integerPrimaryWords_succ (P : Finset κ) (k : ℕ) (x : Row) :
 theorem integerPrimaryWords_zero_mem (P : Finset κ) (k : ℕ) : (0 : Row) ∈ integerPrimaryWords P k := by
   induction k with
   | zero => simp [integerPrimaryWords]
-  | succ k ih => exact (mem_integerPrimaryWords_succ P k _).2
-      ⟨0,ih,0,(mem_integerPrimaryLetters P _).2 (Or.inl rfl),by simp⟩
+  | succ k ih =>
+    apply (mem_integerPrimaryWords_succ P k 0).2
+    exact ⟨0,ih,0,(mem_integerPrimaryLetters P 0).2 (Or.inl rfl),(zero_add 0).symm⟩
 
 theorem integerPrimaryWords_of_letter {P : Finset κ} {x : Row} (h : x ∈ integerPrimaryLetters P) :
     x ∈ integerPrimaryWords P 1 :=
@@ -252,12 +253,14 @@ private theorem trigGram_zero_outside {J G V : Type*} [AddCommGroup G] [Decidabl
     intro i hi
     apply Finset.sum_eq_zero
     intro j hj
+    have read (p : (G →₀ ℝ) × (G →₀ ℝ)) : eval p = (p.1 x,p.2 x) := rfl
+    rw [read]
     by_cases hl : L i = 0
-    · simp [eval,hl]
+    · simp [hl]
     by_cases hr : R j = 0
-    · simp [eval,hr]
+    · simp [hr]
     obtain ⟨hd,hs⟩ := miss i hi j hj hl hr
-    simp [eval,Finsupp.single_apply,Ne.symm hd,Ne.symm hs,hd,hs]
+    simp [Finsupp.single_apply,Ne.symm hd,Ne.symm hs]
   exact ⟨congrArg Prod.fst zero,congrArg Prod.snd zero⟩
 
 section Physical
