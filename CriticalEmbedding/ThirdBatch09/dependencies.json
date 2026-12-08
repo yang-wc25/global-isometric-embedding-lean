@@ -3219,7 +3219,7 @@
         "constraints": "Keep original public statements, actual material/maps/schedule/pointwise series, imports and default budgets; only B owner or an explicit bounded delegation may apply.",
         "native_status": "Pending canonical owner repair followed by the existing Issue 2 service; no overlay, alternate runtime, query file or source placeholder.",
         "hilbert_amplification": {
-          "status": "Complete five existing-body replacements reviewed by root and the same three direct agents; not applied to A and not compiled.",
+          "status": "Applied verbatim by D94 at 8937b1b0; native PASS7503845376 verified by root from the complete original receipt and log. Current 32095810 has the same accepted Git blob.",
           "path": "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean",
           "source_ref": "9346470e619b9899378ce5b5fdbab475d2294217",
           "tested_ref": "1e9c6c74aa1683b9938dda290095ea38f6c87e72",
@@ -5910,7 +5910,132 @@
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
         "next_work": "Repair and validate existing failures first. Check concrete own-source diagnostics when the target becomes reachable; preserve exact public signatures and default budgets. No unchanged-failure build resubmission.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
-        "latest_existing_repair": "HilbertAmplification five existing bodies prepared as 226-line in-memory candidate; only existing coordination docs updated, A source untouched."
+        "latest_existing_repair": "HilbertAmplification five existing bodies prepared as 226-line in-memory candidate; only existing coordination docs updated, A source untouched.",
+        "p02_bottom_pair_verified": {
+          "source_commit": "8937b1b06dbb1b9f322827a6cfeed7e8878e07da",
+          "request": 7503823432,
+          "response": 7503845376,
+          "receipt_commit": "b2042941176c9371840756a859b2f80a76cbe200",
+          "run": "runs/20261208-024157-c7503823432",
+          "raw_log_chars": 54182,
+          "raw_log_lines": 705,
+          "build_exit": 0,
+          "build_seconds": 14.75,
+          "query_exit": 0,
+          "query_seconds": 4.82,
+          "total_seconds": 36.37,
+          "actual_named_axioms": [
+            {
+              "name": "CriticalEmbedding.SignedPencils.P02.copiesOperator_eq_diagonal",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction_tmul",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.SignedPencils.P02.finiteAmplificationAction_intertwines",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.SignedPencils.P02.copiesOperator_fredholm",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.SignedPencils.P02.copiesOperator_indexTrace",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.SignedPencils.P02.hardyKoszulPlus_kernel_finrank",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.SignedPencils.P02.hardyKoszulPlus_indexTrace",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "scan": [],
+          "overlays": [],
+          "complete_candidates_equal_published": true,
+          "current_source_blob_check_ref": "3209581017e0114b9fafc96487438e7f8acf15bc",
+          "scope": "Only these two existing upstream P02 modules. Does not accept MTJ43 or change the 22 earlier TB09 acceptance count."
+        },
+        "current_repair_owner": "D93/D94 applied the P02 pair; D96 is applying the four original Convergence repairs, and D98 has changed PhysicalShapeContinuation. Do not apply the obsolete A3 in-memory candidates or duplicate their native requests.",
+        "deferred_authorization": "The separate A3 permission question was superseded by the actual D repairs and was explicitly withdrawn in commentary; no A source was written by TB09.",
+        "new_upper_p02_failures": {
+          "tested_ref": "795b5eca00900337d4d5d7f9f5e14345a1f91e57",
+          "request": 7503956924,
+          "response": 7504012745,
+          "receipt_commit": "27294451611f78ce23d72cb254e1759f1b11255b",
+          "run": "runs/20261208-024827-c7503956924",
+          "raw_log_chars": 1617152,
+          "raw_log_lines": 21178,
+          "build_exit": 1,
+          "build_seconds": 93.54,
+          "total_seconds": 129.25,
+          "target": "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas",
+          "query_executed": false,
+          "actual_modules": [
+            "CriticalEmbedding/SignedPencils/P02/HardySignSymbolEquivariance.lean",
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulCoordinates.lean"
+          ],
+          "actual_locations": {
+            "HardySignSymbolEquivariance": [
+              "49:67",
+              "90:6"
+            ],
+            "HardyKoszulCoordinates": [
+              "129:64",
+              "129:61",
+              "129:63",
+              "125:92",
+              "156:2",
+              "172:66"
+            ]
+          },
+          "source_ref_checked": "12fa0ecc6b8d8d4a8fd3da8cfe88d317c4db38b5",
+          "source_checks": [
+            {
+              "path": "CriticalEmbedding/SignedPencils/P02/HardySignSymbolEquivariance.lean",
+              "unchanged": true
+            },
+            {
+              "path": "CriticalEmbedding/SignedPencils/P02/HardyKoszulCoordinates.lean",
+              "unchanged": true
+            }
+          ],
+          "status": "Two complete minimal candidates reviewed by root and the original three agents; only handed to current D owner. No native claim for the candidates. No new declarations, imports, hypotheses or budget settings.",
+          "dependency": "These are actual mandatory upper layers of the already read HardyDivisibility and HardyKoszulEdgeMatrix chains, not regressions in the two accepted lower P02 modules.",
+          "other_failures": "PhysicalShapeContinuation is also proven reachable and has been changed by D98. D87's other five P03/P04 failures have not all been proved reachable from MTJ, so no exhaustive count is claimed."
+        }
       }
     }
   ],

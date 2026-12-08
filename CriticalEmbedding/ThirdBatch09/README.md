@@ -820,8 +820,8 @@ whnf timeout at the start of the whole line-249 declaration. The log does
 not locate that timeout at a specific tactic. These suggestions are
 uncompiled; the public signatures and default budgets are retained.
 
-At the existing local f in blockParityIsometry, replace its final equality
-and application with:
+At the existing f binder in parity_norm_for_face_enumeration, replace its
+final equality and application with:
 
 ~~~lean
   have hf : f = Pi.instFintype (α := ι) (β := fun _ : ι => Bool) :=
@@ -5938,3 +5938,103 @@ PhysicalFiniteContinuation. That actual original-state identity should
 be tested before assuming that the larger schedule split above is
 needed for the separately reported heartbeat failure. No extra budget
 or new mathematical premise is justified by that diagnostic.
+
+## Phase 2.5: two P02 roots adopted and verified; actual upper failures
+
+D94 applied the complete Hilbert and Hardy candidates verbatim at
+8937b1b06dbb1b9f322827a6cfeed7e8878e07da. Root read the complete
+[PASS7503845376](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7503845376)
+receipt and 54182-character, 705-line log at b2042941. The actual
+build exited 0 in 14.75 seconds and the independent query exited 0
+in 4.82 seconds. All seven requested public names were printed after
+the query command and depend only on propext, Classical.choice and
+Quot.sound. Source scan and overlays are empty. Both accepted file blobs
+are still exactly present at 32095810. These are upstream repairs;
+MTJ43 remains unverified and the 22 earlier TB09 acceptances are unchanged.
+
+D96 is applying the four Convergence repairs. D98 has separately changed
+PhysicalShapeContinuation at 32095810; its public heads are preserved,
+and request 7504011064 is the original validation gate. Do not overwrite
+those active changes with the old A3 candidates. The A3 permission
+question was superseded by these actual repairs and withdrawn in chat.
+
+The later [FAIL7504012745](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7504012745)
+is a real GroupedTerminalMarkAtlas run at 795b5eca, not an MTJ pass.
+Root retrieved the complete 27294451 receipt and 1617152-character,
+21178-line log: lake 93.54 seconds/exit 1, 129.25 total, no independent
+query. It exposed the next two mandatory P02 layers. Their full sources
+at 12fa0ecc are identical to the failed sources. Existing
+HardyDivisibility and HardyKoszulEdgeMatrix import witnesses establish
+their membership in the MTJ chain. No failure is attributed to the
+already accepted lower pair.
+
+### HardySignSymbolEquivariance: two exact existing-body replacements
+
+At original line 54, close the actual remaining identity application:
+
+~~~lean
+  rw [← Matrix.mulVecLin_mul,hS,Matrix.mulVecLin_one,LinearMap.id_apply]
+~~~
+
+Keep original lines 86--87 and 94--102. Replace only original 88--93 by
+the following typed reading of the same operator matrix:
+
+~~~lean
+  let M : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) :=
+    fun r j => sphereToeplitz m (A r j)
+  have read (v : HardyVectorSpace m ι) :
+      sphereMatrixToeplitz A v i = ∑ j, sphereToeplitz m (A i j) (v j) :=
+    matrixAmplification_apply M v i
+  change sphereMatrixToeplitz A (hardyMatrixSignAction m S x) i =
+    hardyMatrixSignAction m 1 (sphereMatrixToeplitz A x) i
+  rw [read (hardyMatrixSignAction m S x), hardyMatrixSignAction_one_apply, read x]
+  simp only [hardyMatrixSignAction_apply, map_sum, map_smul]
+~~~
+
+This yields a 201-line candidate from the original 198 lines. It retains
+the original A, S, antipodal action, two finite sums, public statements,
+and all defaults.
+
+### HardyKoszulCoordinates: original three proof sites
+
+At original 129, spell the existing extended-real type without relying
+on an unopened notation scope:
+
+~~~lean
+    simp [koszulBlockUnit,lp.norm_single (by norm_num : (0 : ENNReal) < 2)]
+~~~
+
+In the same original orthogonality branch, combine original 137--138
+to allow the rewrite itself to close its reflexive zero-coordinate goal:
+
+~~~lean
+      rw [lp.single_apply_ne _ _ _ h] <;> rfl
+~~~
+
+Immediately before the old original-156 simpa, expose the true zero
+coordinate. The simpa itself is unchanged:
+
+~~~lean
+  change x γ s = (0 : ℂ)
+  simpa only [Equiv.apply_symm_apply,koszulBlockUnit_inner] using he
+~~~
+
+After the existing original-170 application of repr.injective, replace
+only original 171--172 with the two same-index basis identities:
+
+~~~lean
+  calc
+    _ = (hardyExteriorBasis hm).repr ((hardyExteriorBasis hm) k) :=
+      (hardyBlockBasis m).repr.apply_symm_apply _
+    _ = lp.single 2 k (1 : ℂ) := (hardyExteriorBasis hm).repr_self k
+    _ = _ := ((hardyBlockBasis m).repr_self k).symm
+~~~
+
+This yields a 178-line candidate from the original 175 lines. The
+three parser/type diagnostics at 129 explain the unentered Pairwise
+branch reported at 125; the sequencing change is not claimed as an
+additional emitted error. Both candidates reverse exactly to their
+original complete files. Root and the same original three agents
+checked the actual diagnostics and fixed APIs. Neither source is written
+by TB09, and neither candidate is natively accepted. They are handed
+to the current D repair owner for the next original canonical gate.
