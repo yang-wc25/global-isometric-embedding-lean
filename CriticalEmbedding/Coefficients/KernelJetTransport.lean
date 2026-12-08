@@ -37,7 +37,7 @@ theorem surjective_kernel_section (F : X → S →L[ℝ] A) (x : X)
   have central : σ x=(Q:S) := by
     simp [σ,F₀,rankQKernelGraph]
   have differentiable : DifferentiableAt ℝ σ x :=
-    ((graph.differentiableAt (by simp)).comp x smooth).clm_apply differentiableAt_const
+    ((graph.differentiableAt (by simp)).comp x smooth).clm_apply (differentiableAt_const Q)
   have nearby : ∀ᶠ y in 𝓝 x,(rankQBlockA F₀ (F y)).IsInvertible :=
     smooth.continuousAt.tendsto.eventually (rankQBlockA_eventually_isInvertible F₀)
   have orth : F₀.rangeᗮ=⊥ := by

@@ -122,6 +122,7 @@ theorem reference_spray_rows_compute_cubic_shape_derivative
     θ hθ Ψ hΨ φ hφ b₁ b₂ b₀ recv D z mask hD hz hm δ C₀ code
   refine ⟨B,ρ,hBs,hρs,hB,hρ,?_⟩
   intro x j inj vel β A v Q
+  change E at v
   let j' : U ≃ₗ[ℝ] SymmetricSquare E := j.trans (stressFiberEquiv I M (foot x))
   change (residualShapeDerivative j' β (fun l => mask l x) inj vel) (v : E) Q = _
   rw [reference_residual_evaluation]

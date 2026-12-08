@@ -133,9 +133,9 @@ private theorem blockUnit_orthonormal (m : ℕ) : Orthonormal ℂ (koszulBlockUn
     · subst η
       have hst : s ≠ t := fun e => hne (by rw [e])
       simp [koszulBlockUnit,PiLp.single_apply,hst]
-    · change lp.single 2 η (EuclideanSpace.single t 1) γ s = 0
-      rw [lp.single_apply_ne _ _ _ h]
-      rfl
+    · have off : (koszulBlockUnit (m := m) ⟨η,t⟩) γ = 0 :=
+        lp.single_apply_ne (E := KoszulBlock (m := m)) 2 η (EuclideanSpace.single t (1:ℂ)) h
+      exact congrArg (fun v : KoszulBlock γ => v s) off
 
 private def physicalBlockUnit {m : ℕ} (k : HardyExteriorIndex m) : HardyKoszulHilbert m :=
   koszulBlockUnit (hardyKoszulIndexEquiv m k)

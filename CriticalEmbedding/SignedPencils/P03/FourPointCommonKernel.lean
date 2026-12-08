@@ -290,6 +290,52 @@ theorem movedKernelMeasurement_finrank (C : V →ₗ[𝕂] E) (D : C.ker →ₗ[
   rw [he]
   exact (e.submoduleMap C.ker).finrank_eq.symm
 
+private theorem kernel_evaluation_survives (C : V →ₗ[𝕂] E)
+    (D : Θ →ₗ[𝕂] C.ker →ₗ[𝕂] V) (B : V →ₗ[𝕂] Y) :
+    ∃ O : Set (FourPointCoordinates 𝕂 Θ), IsOpen O ∧ 0 ∈ O ∧
+      ∀ t, fourPointCoordinates 𝕂 Θ t ∈ O →
+        ∀ h : Function.Bijective (commonKernelMotion C (D t)),
+          finrank 𝕂 (B.comp C.ker.subtype).range ≤
+            finrank 𝕂 (B.comp (movedKernelMeasurement C (D t) h).ker.subtype).range := by
+  classical
+  let M := B.comp C.ker.subtype
+  let b := finBasis 𝕂 M.range
+  choose k hk using fun j => (b j).property
+  have hind : LinearIndependent 𝕂 (fun j => M (k j)) := by
+    simpa only [hk,Function.comp_def] using
+      b.linearIndependent.map' M.range.subtype (LinearMap.ker_eq_bot.mpr M.range.subtype_injective)
+  obtain ⟨O,ho,hO,h⟩ := joint_linear_variations_open (fun j => M (k j))
+    (fun j => B.comp (D.flip (k j))) hind
+  refine ⟨O,ho,hO,?_⟩
+  intro t ht hbij
+  let C' := movedKernelMeasurement C (D t) hbij
+  let M' := B.comp C'.ker.subtype
+  let w (j) : C'.ker := ⟨(k j : V)+D t (k j),
+    (mem_movedKernelMeasurement_iff C (D t) hbij _).mpr ⟨k j,rfl⟩⟩
+  let y (j) : M'.range := ⟨M' (w j),⟨w j,rfl⟩⟩
+  have hi : LinearIndependent 𝕂 y := by
+    apply LinearIndependent.of_comp M'.range.subtype
+    have eq : M'.range.subtype ∘ y = fun j => M (k j) + (B.comp (D.flip (k j))) t := by
+      funext j
+      exact map_add B _ _
+    rw [eq]
+    exact h t ht
+  simpa only [Fintype.card_fin] using hi.fintype_card_le_finrank
+
+private theorem common_evaluation_window (C : V →ₗ[𝕂] E)
+    (D : Θ →ₗ[𝕂] C.ker →ₗ[𝕂] V) (B : I → V →ₗ[𝕂] Y) :
+    ∃ U : Set (FourPointCoordinates 𝕂 Θ), IsOpen U ∧ 0 ∈ U ∧
+      ∀ t, fourPointCoordinates 𝕂 Θ t ∈ U →
+        ∃ h : Function.Bijective (commonKernelMotion C (D t)), ∀ i,
+          finrank 𝕂 ((B i).comp C.ker.subtype).range ≤
+            finrank 𝕂 ((B i).comp (movedKernelMeasurement C (D t) h).ker.subtype).range := by
+  classical
+  obtain ⟨O₀,hO₀,h₀,ha⟩ := commonKernelMotion_open C D
+  choose O hO hm hr using fun i => kernel_evaluation_survives C D (B i)
+  refine ⟨O₀ ∩ ⋂ i, O i,hO₀.inter (isOpen_iInter_of_finite hO),⟨h₀,mem_iInter.mpr hm⟩,?_⟩
+  intro t ht
+  exact ⟨ha t ht.1,fun i => hr i t (mem_iInter.mp ht.2 i) (ha t ht.1)⟩
+
 end Motion
 
 section FourFrames
@@ -358,9 +404,15 @@ def fourDisplacement : FourKernelParameter W C u R L P pick a →ₗ[𝕂] C.ker
     simp [MarkedKernelCoordinates.displacement,Fintype.linearCombination_apply,
       smul_add,Finset.sum_add_distrib] <;> abel
   map_smul' z d := by
-    ext k
-    simp [MarkedKernelCoordinates.displacement,Fintype.linearCombination_apply,Finset.smul_sum,
-      smul_add,smul_comm]
+    apply LinearMap.ext
+    intro k
+    let w : W := ((d.2 (a.freePart k) : fourRightAnnihilator W C u R) : W)
+    change Fintype.linearCombination 𝕂 (fun j => z • (d.1 j : W)) (a.read k) + z • w =
+      z • (Fintype.linearCombination 𝕂 (fun j => (d.1 j : W)) (a.read k) + w)
+    rw [smul_add]
+    apply congrArg (· + z • w)
+    simp only [Fintype.linearCombination_apply,Finset.smul_sum]
+    exact Finset.sum_congr rfl (fun j _ => smul_comm (a.read k j) z (d.1 j : W))
 
 @[simp] theorem fourDisplacement_mark (t : FourKernelParameter W C u R L P pick a) (k : FourCubicIndex r) :
     fourDisplacement W C u R L P pick a t (fourMarkedLeft W C u L k) = (t.1 k : W) :=
@@ -396,40 +448,6 @@ private theorem kernel_eval_range_finrank (C' : W →ₗ[𝕂] E) (x : X) :
   rw [he]
   exact Subspace.finrank_add_finrank_dualCoannihilator_eq G.range
 
-private theorem old_eval_rank_survives (i : Fin 4) :
-    ∃ O : Set (FourPointCoordinates 𝕂 (FourKernelParameter W C u R L P pick a)),
-      IsOpen O ∧ 0 ∈ O ∧ ∀ t, fourPointCoordinates 𝕂 _ t ∈ O →
-        ∀ h : Function.Bijective (commonKernelMotion C (fourDisplacement W C u R L P pick a t)),
-        let C' := movedKernelMeasurement C (fourDisplacement W C u R L P pick a t) h
-        finrank 𝕂 ((kernelForm W C).flip (u i)).range ≤ finrank 𝕂 ((kernelForm W C').flip (u i)).range := by
-  classical
-  let B := W.subtype.flip (u i)
-  let M := (kernelForm W C).flip (u i)
-  let D := fourDisplacement W C u R L P pick a
-  let b := finBasis 𝕂 M.range
-  choose k hk using fun j => (b j).property
-  have hind : LinearIndependent 𝕂 (fun j => M (k j)) := by
-    simpa only [hk,Function.comp_def] using
-      b.linearIndependent.map' M.range.subtype (LinearMap.ker_eq_bot.mpr M.range.subtype_injective)
-  obtain ⟨O,ho,hO,h⟩ := joint_linear_variations_open (fun j => M (k j))
-    (fun j => B.comp (D.flip (k j))) hind
-  refine ⟨O,ho,hO,?_⟩
-  intro t ht hbij
-  let C' := movedKernelMeasurement C (D t) hbij
-  let M' := (kernelForm W C').flip (u i)
-  let w (j) : C'.ker := ⟨(k j : W)+D t (k j),
-    (mem_movedKernelMeasurement_iff C (D t) hbij _).mpr ⟨k j,rfl⟩⟩
-  let y (j) : M'.range := ⟨M' (w j),⟨w j,rfl⟩⟩
-  have hi : LinearIndependent 𝕂 y := by
-    apply LinearIndependent.of_comp M'.range.subtype
-    have eq : M'.range.subtype ∘ y = fun j => M (k j) + (B.comp (D.flip (k j))) t := by
-      funext j
-      change B ((k j : W) + D t (k j)) = _
-      exact map_add B _ _
-    rw [eq]
-    exact h t ht
-  simpa only [Fintype.card_fin] using hi.fintype_card_le_finrank
-
 /-- A *single* open parameter set supports all four rank pivots and the
 ambient automorphism extending all independent left-row changes. -/
 theorem fourPoint_common_kernel_neighborhood (hC : Function.Surjective C) :
@@ -449,13 +467,12 @@ theorem fourPoint_common_kernel_neighborhood (hC : Function.Surjective C) :
           ∀ z : a.read.ker, ((z : C.ker) : W) + ((t.2 z : fourRightAnnihilator W C u R) : W) ∈ C'.ker := by
   classical
   let D := fourDisplacement W C u R L P pick a
-  obtain ⟨O₀,hO₀,h₀,ha⟩ := commonKernelMotion_open C D
-  choose O hO hmem hr using old_eval_rank_survives W C u R L P pick a
-  let U := O₀ ∩ ⋂ i, O i
-  have hU : IsOpen U := hO₀.inter (isOpen_iInter_of_finite hO)
-  refine ⟨U,hU,⟨h₀,mem_iInter.mpr hmem⟩,?_⟩
+  let B : Fin 4 → W →ₗ[𝕂] (Module.Dual 𝕂 X) := fun i => W.subtype.flip (u i)
+  obtain ⟨U,hU,h₀,atU⟩ := common_evaluation_window
+    (Θ := FourKernelParameter W C u R L P pick a) (V := W) (Y := Module.Dual 𝕂 X) C D B
+  refine ⟨U,hU,h₀,?_⟩
   intro t ht
-  have hbij : Function.Bijective (commonKernelMotion C (D t)) := ha t ht.1
+  obtain ⟨hbij,hr⟩ := atU t ht
   let C' := movedKernelMeasurement C (D t) hbij
   have hk := mem_movedKernelMeasurement_iff C (D t) hbij
   have hdim := movedKernelMeasurement_finrank C (D t) hbij
@@ -476,7 +493,8 @@ theorem fourPoint_common_kernel_neighborhood (hC : Function.Surjective C) :
         intro j
         exact (mem_fourRightAnnihilator W C u R w).mp (hX w.property) i j
       exact DFunLike.congr_fun hz (⟨x,hx⟩ : rightAt W C (u i))
-    have hrank := hr i t (mem_iInter.mp ht.2 i) hbij
+    have hrank : finrank 𝕂 ((kernelForm W C).flip (u i)).range ≤
+        finrank 𝕂 ((kernelForm W C').flip (u i)).range := hr i
     have h₁ := kernel_eval_range_finrank W C (u i)
     have h₂ := kernel_eval_range_finrank W C' (u i)
     have hmono := Submodule.finrank_mono hle
