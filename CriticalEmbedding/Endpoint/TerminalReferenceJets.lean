@@ -125,7 +125,7 @@ private theorem stage_sample_regular (A : BufferedScalarAtlas ι n M) (f : M →
     (smooth.contMDiffAt.comp _ (contMDiffAt_symm_of_mem_maximalAtlas (A.smoothChart a) target)).contDiffAt
   have affine : ContDiff ℝ ∞ (fun y : X ↦ d + (r : ℝ) • y) :=
     contDiff_const.add (contDiff_id.const_smul (r : ℝ))
-  exact (chart.comp w affine.contDiffAt).const_smul _
+  exact (chart.comp w affine.contDiffAt).const_smul (((r : ℝ)*«λ₀»)⁻¹ : ℝ)
 
 /-- The displacement actually applied at stage `i`, in the physical
 units of the endpoint's single observation scale. -/

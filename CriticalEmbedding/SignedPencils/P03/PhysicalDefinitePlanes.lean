@@ -24,6 +24,11 @@ namespace CriticalEmbedding.SignedPencils.P03
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+/-- Freeze the usual operator topology before substituting the physical dual.
+This is precisely openness of the same set of continuous graph maps. -/
+private abbrev materialGraphOpen {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (D W : Submodule ℝ A) (U : Set (D →L[ℝ] W)) : Prop := IsOpen U
+
 variable {X S E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -166,7 +171,7 @@ theorem signed_highNodes_in_open_graph_family (j : S ≃ₗ[ℝ] SymmetricSquare
     {k r : ℕ} (hk : k ≤ signedInertiaIndex (physicalStressQuadratic j C τ) s)
     (hr : 1 ≤ r) (hrn : r ≤ finrank ℝ X) (hbudget : pencilTestDim r (finrank ℝ X)+1 ≤ k) :
     ∃ D W : Submodule ℝ (StrongDual ℝ X), IsCompl D W ∧ finrank ℝ D = k ∧
-      ∃ U : Set (D →L[ℝ] W), IsOpen U ∧ 0 ∈ U ∧ ∀ L ∈ U,
+      ∃ U : Set (D →L[ℝ] W), materialGraphOpen D W U ∧ 0 ∈ U ∧ ∀ L ∈ U,
         let D' := testPlaneGraph D W L
         finrank ℝ D' = k ∧ StressDefiniteOn j C τ s D' ∧
         (∃ v : D', ‖v‖ = 1 ∧ 0 < s * mixedStressPencil j C v v τ ∧
@@ -325,15 +330,9 @@ theorem elect_material_both_signed_highNodes (deletionBound : ℕ) :
   intro hord hsingle hpair
   obtain ⟨hp,hm⟩ := hreserve x d (physicalStressQuadratic j C τ)
     (physicalStressQuadratic_ne_zero j C hτ) hord hsingle hpair
-  obtain ⟨chart,hchart,_⟩ := atlas.covers x
-  obtain ⟨D,_⟩ := isInvertible_mfderiv_extChartAt hchart
-  let L := D.trans (NormedSpace.fromTangentSpace (𝕜 := ℝ) (extChartAt I (chart : M) x))
-  let dual : Module.Dual ℝ (TangentSpace I x) ≃ₗ[ℝ] StrongDual ℝ (TangentSpace I x) :=
-    LinearMap.toContinuousLinearMap
-  have hx : finrank ℝ (TangentSpace I x) = n := calc
-    _ = finrank ℝ (StrongDual ℝ (TangentSpace I x)) :=
-      (dual.symm.finrank_eq.trans Subspace.dual_finrank_eq).symm
-    _ = _ := (cotangentFrameCoordinates L b).finrank_eq.trans (by simp)
+  have hx : finrank ℝ (TangentSpace I x) = n := by
+    change finrank ℝ F = n
+    exact hdim
   have hlarge : signedHighNodeThreshold96 ≤ finrank ℝ (TangentSpace I x) := by
     rw [hx]
     exact (le_max_right _ _).trans hn

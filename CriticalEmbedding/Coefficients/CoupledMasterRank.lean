@@ -37,12 +37,18 @@ private theorem chart_rows_rank {X : Type*} [AddCommGroup X] [Module ℝ X] (β 
     exact congrFun h (i,j)
   have same (i) : read (Γ i) = A.col i := funext fun z => (ident i z.1 z.2).symm
   have co : LinearIndependent ℝ Γ ↔ LinearIndependent ℝ A.col := by
-    rw [Fintype.linearIndependent_iff,Fintype.linearIndependent_iff]
-    have eq (w : Fin q → ℝ) : (∑ i, w i • Γ i) = 0 ↔ (∑ i, w i • A.col i) = 0 := by
-      rw [← hinj.eq_iff]
-      simp only [map_sum,map_smul,map_zero,same]
-    simp_rw [eq]
-  rw [co,linearIndependent_iff_card_eq_finrank_span,← Matrix.rank_eq_finrank_span_cols,Fintype.card_fin]
+    have columns : (fun i => read (Γ i)) = A.col := funext same
+    constructor
+    · intro independent
+      rw [← columns]
+      exact independent.map' read (LinearMap.ker_eq_bot.mpr hinj)
+    · intro independent
+      apply LinearIndependent.of_comp read
+      change LinearIndependent ℝ (fun i => read (Γ i))
+      rwa [columns]
+  rw [co,linearIndependent_iff_card_eq_finrank_span,Fintype.card_fin]
+  change q = Module.finrank ℝ (Submodule.span ℝ (range A.col)) ↔ q ≤ A.rank
+  rw [← Matrix.rank_eq_finrank_span_cols]
   exact ⟨fun h => h.le,fun h => le_antisymm h (by simpa only [Fintype.card_fin] using A.rank_le_card_width)⟩
 
 theorem primaryHessian_circle_continuous {Z : Type*} [TopologicalSpace Z] (u v : Z → Real.Angle)
@@ -53,9 +59,59 @@ theorem primaryHessian_circle_continuous {Z : Type*} [TopologicalSpace Z] (u v :
   have hs := Real.Angle.continuous_cos.comp (hu.add hv)
   have hu' := Real.Angle.continuous_cos.comp hu
   have hv' := Real.Angle.continuous_cos.comp hv
-  by_cases h : i=j <;> by_cases hi : i=0 <;>
-    simp only [primaryHessian,he,Real.Angle.cos_toReal,h,hi,if_true,if_false] <;>
-    first | exact hs.neg.sub hu' | exact hs.neg.sub hv' | exact hs.neg.sub continuous_const
+  fin_cases i <;> fin_cases j <;> simp [primaryHessian,he,Real.Angle.cos_toReal] <;>
+    first | exact hs.neg.sub hu' | exact hs.neg.sub hv' | exact hs.neg | exact hs.neg.sub continuous_const
+
+private def masterReadMatrix (recv : Fin q → Fin 2) (diag amp : Fin q → ℝ) (δ : ℝ)
+    (C : Matrix (Fin k) (Fin m) ℝ) (code : Fin q → Fin m → ℝ)
+    (hes : Fin 2 → Fin k → Fin 2 → Fin 2 → ℝ) (old : Fin q → Fin n → ℝ)
+    (pub : Fin 2 → Fin k → Fin 2 → Fin n → ℝ) : Matrix (Fin n × Fin n) (Fin q) ℝ :=
+  fun j i => diag i * (old i j.1 * old i j.2) +
+    (δ * amp i) * ∑ g, C.mulVec (code i) g * ∑ p, ∑ l,
+      hes (recv i) g p l * (pub (recv i) g p j.1 * pub (recv i) g l j.2)
+
+private theorem masterReadMatrix_continuousAt {Z : Type*} [TopologicalSpace Z] (z : Z)
+    (recv : Fin q → Fin 2) (diag amp : Z → Fin q → ℝ) (δ : ℝ)
+    (C : Matrix (Fin k) (Fin m) ℝ) (code : Fin q → Fin m → ℝ)
+    (hes : Z → Fin 2 → Fin k → Fin 2 → Fin 2 → ℝ) (old : Z → Fin q → Fin n → ℝ)
+    (pub : Z → Fin 2 → Fin k → Fin 2 → Fin n → ℝ)
+    (hd : ∀ i, ContinuousAt (fun v => diag v i) z)
+    (ha : ∀ i, ContinuousAt (fun v => amp v i) z)
+    (hh : ∀ a g p l, ContinuousAt (fun v => hes v a g p l) z)
+    (hF : ∀ i s, ContinuousAt (fun v => old v i s) z)
+    (hG : ∀ a g l s, ContinuousAt (fun v => pub v a g l s) z) :
+    ContinuousAt (fun v => masterReadMatrix recv (diag v) (amp v) δ C code (hes v) (old v) (pub v)) z := by
+  apply continuousAt_pi.mpr
+  intro j
+  apply continuousAt_pi.mpr
+  intro i
+  apply ContinuousAt.add ((hd i).mul ((hF i j.1).mul (hF i j.2)))
+  apply ContinuousAt.mul (continuousAt_const.mul (ha i))
+  apply tendsto_finsetSum
+  intro g _
+  apply ContinuousAt.mul continuousAt_const
+  apply tendsto_finsetSum
+  intro p _
+  apply tendsto_finsetSum
+  intro l _
+  exact (hh _ g p l).mul ((hG _ g p j.1).mul (hG _ g l j.2))
+
+private theorem masterReadMatrix_independent (x : M) (β : Module.Basis (Fin n) ℝ (TangentSpace I x))
+    (F : Fin q → M → ℝ) (G : Fin 2 → Fin k → Fin 2 → M → ℝ)
+    (recv : Fin q → Fin 2) (diag amp : Fin q → ℝ) (δ : ℝ) (C : Matrix (Fin k) (Fin m) ℝ)
+    (code : Fin q → Fin m → ℝ) (τ φ : Fin 2 → Fin k → ℝ) (old : Fin q → Fin n → ℝ)
+    (pub : Fin 2 → Fin k → Fin 2 → Fin n → ℝ)
+    (oldRead : ∀ i s, old i s = intrinsicScalarFirst (I := I) (F i) x (β s))
+    (pubRead : ∀ a g l s, pub a g l s = intrinsicScalarFirst (I := I) (G a g l) x (β s)) :
+    LinearIndependent ℝ (intrinsicMasterRows (I := I) F G recv diag amp δ C code τ φ x) ↔
+      q ≤ (masterReadMatrix recv diag amp δ C code
+        (fun a g => primaryHessian (τ a g) (φ a g)) old pub).rank := by
+  apply chart_rows_rank β
+  intro i s t
+  simp only [masterReadMatrix,intrinsicMasterRows,intrinsicScalarSquare,groupTensor,
+    LinearMap.add_apply,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.smulRight_apply,
+    smul_eq_mul,oldRead,pubRead]
+  all_goals rfl
 
 /-- A single positive interval preserves genuine full rank for every
 material mark with its own torus phases. The jointly smooth local
@@ -91,11 +147,9 @@ theorem coupled_master_rank_interval (A : MeasuringLayout Site Color (Fin q))
       fderiv ℝ (fun v => f (z.1,e.symm v)) (e (foot z.2)) (b s)
     let F (i : Fin q) (z : ℝ × M) := solvedScalarFamily A sw base z.1 z.2 i
     let G (a : Fin 2) (g : Fin k) (j : Fin 2) (z : ℝ × M) := pub a g j z.2
-    let B (z : ℝ × Mark) : Matrix (Fin n × Fin n) (Fin q) ℝ := fun j i =>
-      diag z.2 i * (rd (F i) z j.1 * rd (F i) z j.2) +
-      (δ * amp i (foot z.2)) * ∑ g, C.mulVec (code i) g * ∑ p, ∑ l,
-        primaryHessian (τ z.2 (recv i) g) (φ z.2 (recv i) g) p l *
-          (rd (G (recv i) g p) z j.1 * rd (G (recv i) g l) z j.2)
+    let B (z : ℝ × Mark) := masterReadMatrix recv (diag z.2) (fun i => amp i (foot z.2)) δ C code
+      (fun a g => primaryHessian (τ z.2 a g) (φ z.2 a g))
+      (fun i => rd (F i) z) (fun a g j => rd (G a g j) z)
     have hΩ₀ : (0,foot y) ∈ Ω := hsl ⟨⟨neg_nonpos.mpr hr.le,hr.le⟩,mem_univ _⟩
     have hF i s : ContinuousAt (fun z => rd (F i) z s) (0,y) :=
       continuous_chart_partial b c foot hfoot y hy (F i) Ω hΩ hΩ₀
@@ -103,22 +157,15 @@ theorem coupled_master_rank_interval (A : MeasuringLayout Site Color (Fin q))
     have hG a g j s : ContinuousAt (fun z => rd (G a g j) z s) (0,y) :=
       continuous_chart_partial b c foot hfoot y hy (G a g j) univ isOpen_univ (mem_univ _)
         ((hpub a g j).comp contMDiff_snd).contMDiffOn s
-    have hB : ContinuousAt B (0,y) := by
-      apply continuousAt_pi.mpr
-      intro j
-      apply continuousAt_pi.mpr
-      intro i
-      apply ContinuousAt.add (((hd i).comp continuous_snd).continuousAt.mul ((hF i j.1).mul (hF i j.2)))
-      apply ContinuousAt.mul (continuousAt_const.mul (((hamp i).comp (hfoot.comp continuous_snd)).continuousAt))
-      apply tendsto_finsetSum
-      intro g _
-      apply ContinuousAt.mul continuousAt_const
-      apply tendsto_finsetSum
-      intro p _
-      apply tendsto_finsetSum
-      intro l _
-      exact ((primaryHessian_circle_continuous _ _ (ha _ g 0) (ha _ g 1) p l).comp continuous_snd).continuousAt.mul
-        ((hG _ g p j.1).mul (hG _ g l j.2))
+    have hB : ContinuousAt B ((0 : ℝ),y) :=
+      masterReadMatrix_continuousAt ((0 : ℝ),y) recv (fun z => diag z.2)
+        (fun z i => amp i (foot z.2)) δ C code
+        (fun z a g => primaryHessian (τ z.2 a g) (φ z.2 a g))
+        (fun z i => rd (F i) z) (fun z a g j => rd (G a g j) z)
+        (fun i => ((hd i).comp continuous_snd).continuousAt)
+        (fun i => ((hamp i).comp (hfoot.comp continuous_snd)).continuousAt)
+        (fun a g p l => ((primaryHessian_circle_continuous _ _ (ha a g 0) (ha a g 1) p l).comp
+          continuous_snd).continuousAt) hF hG
     have rank (z : ℝ × Mark) (hc : foot z.2 ∈ e.source) (he : z.1 ∈ Icc (-r') r') :
         LinearIndependent ℝ (Γ z.1 z.2) ↔ q ≤ (B z).rank := by
       let β := materialChartBasis b hc
@@ -129,13 +176,12 @@ theorem coupled_master_rank_interval (A : MeasuringLayout Site Color (Fin q))
         (materialChartBasis_first b hc _ (hpot i) s).symm
       have pubRead a g j s : rd (G a g j) z s = intrinsicScalarFirst (I := I) (pub a g j) (foot z.2) (β s) :=
         (materialChartBasis_first b hc _ (hpub a g j) s).symm
-      apply chart_rows_rank β
-      intro i s t
-      simp only [B,Γ,intrinsicMasterRows,intrinsicScalarSquare,groupTensor,LinearMap.add_apply,LinearMap.sum_apply,
-        LinearMap.smul_apply,LinearMap.smulRight_apply,smul_eq_mul,oldRead,pubRead,F]
+      exact masterReadMatrix_independent (foot z.2) β (fun i x => F i (z.1,x)) pub recv (diag z.2)
+        (fun i => amp i (foot z.2)) δ C code (τ z.2) (φ z.2) (fun i => rd (F i) z)
+        (fun a g j => rd (G a g j) z) oldRead pubRead
     have seedRank := (rank (0,y) hy ⟨neg_nonpos.mpr hr'.le,hr'.le⟩).mp (seed y)
     have around := hB.preimage_mem_nhds ((openRealLowerRank (id : Matrix (Fin n × Fin n) (Fin q) ℝ → _) continuous_id q).mem_nhds seedRank)
-    have chart := ((hfoot.comp continuous_snd).continuousAt (x := (0,y))).preimage_mem_nhds
+    have chart := ((hfoot.comp continuous_snd).continuousAt (x := ((0 : ℝ),y))).preimage_mem_nhds
       ((isOpen_extChartAt_source c).mem_nhds hy)
     have slab := (continuous_fst : Continuous (@Prod.fst ℝ Mark)).continuousAt (x := (0,y))
     have he : ∀ᶠ z : ℝ × Mark in 𝓝 (0,y), z.1 ∈ Ioo (-r') r' :=
@@ -307,7 +353,7 @@ theorem NativeFourierCandidate.rank_paid (Cdrop : ℕ) {Nmin : Fin 2 → ℕ} (f
     (paidSiteColor (n := n))
   let base (x : M) (i : Fin (D.beforePulse+1)) := restoredScalarList pos axis z m name ρ θ raw i x
   let G := characterPhysicalFields (Iso := Fin D.ordinaryCount) (z.integerRead axis) (fun j => raw (.inl j))
-  let sup (j : Edge (oldIncidence pos)) (x : M) := oldBatchScale z.oldScale₁ z.oldScale₂ j.val.1 * raw (.inr (.inl j)) x
+  let sup (j : Edge (oldIncidence pos)) (x : M) := oldBatchScale (n := n) z.oldScale₁ z.oldScale₂ j.val.1 * raw (.inr (.inl j)) x
   let bank (a : Fin 2) (j : PaidName (Quints n) (Triples n)) (x : M) := (z.masterScale a : ℝ) * raw (.inr (.inr (a,j))) x
   let angles (a l i) (y : X) := publicAngle axis z.elementary a l i y.2.1
   have hraw i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i) := (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i)
@@ -319,12 +365,26 @@ theorem NativeFourierCandidate.rank_paid (Cdrop : ℕ) {Nmin : Fin 2 → ℕ} (f
     by_cases hp : i = pulse <;> simp only [diag,pulseDiagonal,hp,if_true,if_false] <;> fun_prop
   have ha (a l i) : Continuous (angles a l i) :=
     (continuous_publicAngle axis z.elementary a l i).comp (continuous_fst.comp continuous_snd)
-  have window := coupled_master_rank_interval A ds hds base hb b foot continuous_fst (publicScalar axis z raw)
-    (fun a l i => hG _) recv diag hdiag (siteAmplitude upperSiteLabel d)
-    (fun i => (siteAmplitude_contMDiff upperSiteLabel d hd i).continuous) δ C detector angles ha
-    (fun y => by simpa only [solvedScalarFamily_zero] using seed y)
-  apply paid_window_add_rank _ _ _ _ _ _ _ _ (cand.2.2.2.2.1 δ)
-  exact window
+  let σ := NativeStress.reading (I := I) b foot continuous_fst
+  let harm := publicHarmonic (n := n) foot σ angles (publicScalar axis z raw)
+  let B := coupledPhysicalHeld (I := I) (n := n) (V := (NativeStress.core (I := I) b foot continuous_fst).Fiber)
+    foot σ A ds d base recv (paidPulse pulse) δ C detector harm
+  let returns (ε : ℝ) := CoupledQuint.Returns (I := I) pos name (layout m) G θ upperSiteLabel
+    (paidSiteColor (n := n)) d ε (solvedScalarFamily A ds base ε)
+  let rank (ε : ℝ) := ∀ y : X, LinearIndependent ℝ (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε y)
+  have first : rank 0 := by
+    intro y
+    rw [nativeCoupledGammaRows_zero]
+    exact seed y
+  have window : ∃ c : ℝ, 0<c ∧ ∀ ε, |ε|≤c → rank ε :=
+    coupled_master_rank_interval A ds hds base hb b foot continuous_fst (publicScalar axis z raw)
+      (fun a l i => hG _) recv diag hdiag (siteAmplitude upperSiteLabel d)
+      (fun i => (siteAmplitude_contMDiff upperSiteLabel d hd i).continuous) δ C detector angles ha first
+  have own := cand.2.2.2.2.1 δ
+  unfold NativePaidWindow at own
+  unfold NativeRankPaidWindow
+  exact paid_window_add_rank (I := I) (V := (NativeStress.core (I := I) b foot continuous_fst).Fiber)
+    returns rank A ds base B _ _ own window
 
 /-- The exact positive-coupling predicate, with the physical four
 moment returns, solved material tensor independence and both signature
@@ -358,6 +418,40 @@ def NativeCoupledKernelWindow {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → �
     A ds base B
     (physicalOptionalReading (n := n) foot σ (fun l => G (.inl (.inl l))))
     (fun v j => oldOptionalMask (retainedPointStar pos) tag sf (oldDonorSelectors ren upperSiteLabel ds) j (foot v.2))
+
+private theorem combine_rank_inertia_window {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ E)
+    (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)) (lo hi δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+    (rankPaid : NativeRankPaidWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
+    (inertia : NativePaidInertiaWindow (fundedTorusAxis n) z m raw D.name ρ sf θ d ds b metric
+      (Fin.last D.beforePulse) lo hi δ C (restoredMasterCode z D.name (fundedReceiver D.name) (rowCode code))) :
+    NativeCoupledKernelWindow D raw z m ρ sf θ d ds b metric lo hi δ C code := by
+  let foot : PaidMark n M lo hi → M := Prod.fst
+  letI : RiemannianBundle (NativeStress.core (I := I) b foot continuous_fst).Fiber :=
+    ⟨(NativeStress.continuousMetric metric b foot continuous_fst).toRiemannianMetric⟩
+  let σ := NativeStress.reading (I := I) b foot continuous_fst
+  let axis := fundedTorusAxis n
+  let recv := fundedReceiver D.name
+  let detector := restoredMasterCode z D.name recv (rowCode code)
+  let G := characterPhysicalFields (Iso := Fin D.ordinaryCount) (z.integerRead axis) (fun j => raw (.inl j))
+  let A := CoupledQuint.measuring pos D.name (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+    (paidSiteColor (n := n))
+  let base (x : M) (i : Fin (D.beforePulse+1)) := restoredScalarList pos axis z m D.name ρ θ raw i x
+  let angles (a l i) (y : PaidMark n M lo hi) := publicAngle axis z.elementary a l i y.2.1
+  let harm := publicHarmonic (n := n) foot σ angles (publicScalar axis z raw)
+  let B := coupledPhysicalHeld (I := I) (n := n) (V := (NativeStress.core (I := I) b foot continuous_fst).Fiber)
+    foot σ A ds d base recv (paidPulse (Fin.last D.beforePulse)) δ C detector harm
+  let returns (ε : ℝ) := CoupledQuint.Returns (I := I) pos D.name (layout m) G θ upperSiteLabel
+    (paidSiteColor (n := n)) d ε (solvedScalarFamily A ds base ε)
+  let rank (ε : ℝ) := ∀ mark : PaidMark n M lo hi,
+    LinearIndependent ℝ (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark)
+  unfold NativeRankPaidWindow at rankPaid
+  unfold NativePaidInertiaWindow at inertia
+  unfold NativeCoupledKernelWindow
+  exact paid_window_both (I := I) (V := (NativeStress.core (I := I) b foot continuous_fst).Fiber)
+    returns rank (fun ε => HeldStressInertia foot σ B (n/8) ε) A ds base B _ _ rankPaid inertia
 
 /-- Fitted flags and cutoffs preceding a final open numerical
 neighborhood, with simultaneous tensor rank, inertia, quantitative
@@ -401,12 +495,9 @@ theorem NativeFullInertiaFiber.coupled (Cdrop : ℕ) (Nmin : Fin 2 → ℕ) (f�
   intro δ hδ J hJ hbase
   obtain ⟨z,m,hm,cand,rank,hsig⟩ := choose δ hδ J hJ hbase
   refine ⟨z,m,hm,cand,?_⟩
-  let foot : PaidMark n M lo hi → M := Prod.fst
-  letI : RiemannianBundle (NativeStress.core (I := I) b foot continuous_fst).Fiber :=
-    ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
   have rpaid := NativeFourierCandidate.rank_paid D Cdrop f₀ hf t b g ρ sf θ sw d ds prog.smooth
     (fun a => (lib.1 θ hθ a).1) sites.layout.selector_smooth sites.layout.donor_smooth lo hi δ C code z m cand rank
-  exact paid_window_both _ _ _ _ _ _ _ _ _ rpaid hsig
+  exact combine_rank_inertia_window D raw z m ρ sf θ d ds b g lo hi δ C code rpaid hsig
 
 theorem NativeInventory.elect_coupled_kernel (Cdrop : ℕ)
     (hn : max (nativeCoefficientThreshold Cdrop) (fundedInertiaThreshold 35) ≤ n)

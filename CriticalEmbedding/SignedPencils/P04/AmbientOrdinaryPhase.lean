@@ -52,7 +52,11 @@ theorem exists_ambient_ordinary_frames (j : S ≃ₗ[ℝ] SymmetricSquare V) (C 
   let v := fun x i => schurCokernelGraph B (A x) (Q₀ i)
   let L := fun x i => (v x i : S)
   have hA : ContDiff ℝ ∞ A := by
-    exact (mixedStressRieszPencil j C).contDiff.comp hξ
+    have hP : ContDiff ℝ ∞ (fun u : StrongDual ℝ V => mixedStressRieszPencil j C u) :=
+      ContinuousLinearMap.contDiff
+        (E := StrongDual ℝ V) (F := StrongDual ℝ V →L[ℝ] C.ker)
+        (mixedStressRieszPencil j C)
+    exact hP.comp hξ
   have hi : (rankQBlockA B B).IsInvertible := by rw [rankQBlockA_self]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
   have hvers := (((rankQBlockA_contDiff B).continuous.comp hA.continuous).continuousAt (x := x₀)).eventually
     (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hi)
