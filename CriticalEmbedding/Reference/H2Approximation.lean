@@ -456,8 +456,11 @@ theorem exists_fixed_family_metric_correction
           _ ≤ ε/2 + ε/2 := add_le_add (hcost x).1.le (hposQ x)
           _ = ε := by ring
       · intro x v hv
-        rw [hsplit, mvfderiv_add (hZ.mdifferentiableAt (by simp))
-          ((hQ.sub hP).mdifferentiableAt (by simp)), ContinuousLinearMap.add_apply]
+        have hZd : MDifferentiableAt 𝓘(ℝ, E n) 𝓘(ℝ, E m) Z x :=
+          hZ.mdifferentiableAt (by simp)
+        have hQPd : MDifferentiableAt 𝓘(ℝ, E n) 𝓘(ℝ, E m) (Q-P) x :=
+          (hQ.sub hP).mdifferentiableAt (by simp)
+        rw [hsplit, mvfderiv_add hZd hQPd, ContinuousLinearMap.add_apply]
         calc
           _ ≤ ‖mvfderiv 𝓘(ℝ, E n) Z x v‖ + ‖mvfderiv 𝓘(ℝ, E n) (Q-P) x v‖ :=
             norm_add_le _ _

@@ -85,7 +85,12 @@ private theorem h1_chart_read (x : M) (z : E n)
       mfderiv (HOneI n) (HOneI n) e.symm z := by
     have h := TangentBundle.symmL_trivializationAt (I := HOneI n) hsrc
     change _ = mfderivWithin (HOneI n) (HOneI n) e.symm (Set.range (HOneI n)) (e (e.symm z)) at h
-    simpa only [e.right_inv hz, (HOneI n).range_eq_univ, mfderivWithin_univ] using h
+    calc
+      _ = mfderiv (HOneI n) (HOneI n) e.symm (e (e.symm z)) := by
+        simpa only [(HOneI n).range_eq_univ, mfderivWithin_univ] using h
+      _ = _ := congrArg (fun y : E n ↦
+        (mfderiv (HOneI n) (HOneI n) e.symm y :
+          E n →L[ℝ] TangentSpace (HOneI n) (e.symm z))) (e.right_inv hz)
   have he : MDifferentiableAt (HOneI n) (HOneI n) e.symm z :=
     ((contMDiffOn_extChartAt_symm (I := HOneI n) (n := ∞) x).mdifferentiableOn (by simp) z hz).mdifferentiableAt
       (extChartAt_target_mem_nhds' (I := HOneI n) hz)
@@ -95,8 +100,11 @@ private theorem h1_chart_read (x : M) (z : E n)
   change _ = mvfderiv (HOneI n) A (e.symm z)
     ((trivializationAt (E n) (TangentSpace (HOneI n)) x).symmL ℝ (e.symm z) v)
   rw [hinv]
-  simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-    ContinuousLinearEquiv.apply_symm_apply] using h
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+    ContinuousLinearEquiv.apply_symm_apply] at h
+  exact h.trans (congrArg (fun t : TangentSpace (HOneI n) z ↦
+    mvfderiv (HOneI n) A (e.symm z) (mfderiv (HOneI n) (HOneI n) e.symm z t))
+    (show (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).symm v = v from rfl))
 
 
 set_option backward.isDefEq.respectTransparency false in
@@ -173,14 +181,19 @@ theorem exists_c1_limit_of_geometric_steps (u : ℕ → M → E N)
       have hh : MDifferentiableAt (HOneI n) (HOneI N) A (e.symm (e x)) := hleft.symm ▸ hA
       have h := h1_chart_read x (e x) (ht _ hx) A hh t
       change _ = mvfderiv (HOneI n) A (e.symm (e x)) (tr.symmL ℝ (e.symm (e x)) t) at h
-      simpa only [hleft,t,tr.symmL_continuousLinearMapAt hb] using h
+      calc
+        _ = mvfderiv (HOneI n) A (e.symm (e x)) (tr.symmL ℝ (e.symm (e x)) t) := h
+        _ = mvfderiv (HOneI n) A x (tr.symmL ℝ x t) :=
+          congrArg (fun y : M ↦ mvfderiv (HOneI n) A y (tr.symmL ℝ y t)) hleft
+        _ = _ := congrArg (mvfderiv (HOneI n) A x) (tr.symmL_continuousLinearMapAt hb v)
     have hj (j : ℕ) : fderiv ℝ (a j) (e x) t = mvfderiv (HOneI n) (u j) x v :=
       hread _ ((hu j).mdifferentiableAt (by simp))
     have hop : Tendsto (fun j ↦ fderiv ℝ (a j) (e x)) atTop
         (𝓝 (fderiv ℝ (f ∘ e.symm) (e x))) := hdc _ hx
     have hev : Continuous (fun B : E n →L[ℝ] E N ↦ B t) := continuous_id.clm_apply continuous_const
-    simpa only [Function.comp_def,hj,hread f (hfx.mdifferentiableAt one_ne_zero)] using
-      (hev.tendsto _).comp hop
+    have heval : Tendsto (fun j ↦ fderiv ℝ (a j) (e x) t) atTop
+        (𝓝 (fderiv ℝ (f ∘ e.symm) (e x) t)) := (hev.tendsto _).comp hop
+    simpa only [hj, hread f (hfx.mdifferentiableAt one_ne_zero)] using heval
   exact ⟨f, fun x ↦ (hlocal x).1, hvalue, fun x ↦ (hlocal x).2⟩
 
 end HOneFirstDerivativeLimit
