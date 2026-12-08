@@ -5457,3 +5457,537 @@ theorem exists_stabilized_normal_derivative_column_frame {n : ℕ}
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Filter
+open scoped ContDiff Topology BigOperators
+
+private theorem bubble_fixed_chart_derivative_range {n : ℕ} {M F : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (g : M → F)
+    (hg : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,F) ∞ g) (c : M) (z : PreEu n)
+    (hz : z ∈ (extChartAt 𝓘(ℝ,PreEu n) c).target) :
+    (fderiv ℝ (g ∘ (extChartAt 𝓘(ℝ,PreEu n) c).symm) z).toLinearMap.range =
+      (mvfderiv 𝓘(ℝ,PreEu n) g ((extChartAt 𝓘(ℝ,PreEu n) c).symm z)).toLinearMap.range := by
+  let I := 𝓘(ℝ,PreEu n)
+  let κ := extChartAt I c
+  let e := NormedSpace.fromTangentSpace (𝕜 := ℝ) z
+  have hκ : MDifferentiableAt I I κ.symm z :=
+    ((contMDiffOn_extChartAt_symm (I := I) (n := ∞) c).contMDiffAt
+      ((isOpen_extChartAt_target (I := I) c).mem_nhds hz)).mdifferentiableAt (by simp)
+  have hcomp := mvfderiv_comp z (hg.mdifferentiable (by simp) (κ.symm z)) hκ
+  rw [mvfderiv_eq_fderiv] at hcomp
+  have hright := mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt (I := I) hz
+  have hnh : Set.range I ∈ 𝓝 z := by simp [I]
+  rw [mfderivWithin_of_mem_nhds hnh] at hright
+  have hsur : Function.Surjective (mfderiv I I κ.symm z) := by
+    intro v
+    exact ⟨mfderiv I I κ (κ.symm z) v, DFunLike.congr_fun hright v⟩
+  ext w
+  constructor
+  · rintro ⟨v,hv⟩
+    refine ⟨mfderiv I I κ.symm z (e.symm v), ?_⟩
+    calc
+      mvfderiv I g (κ.symm z) (mfderiv I I κ.symm z (e.symm v)) =
+          fderiv ℝ (g ∘ κ.symm) z (e (e.symm v)) :=
+        (DFunLike.congr_fun hcomp (e.symm v)).symm
+      _ = w := by rw [e.apply_symm_apply]; exact hv
+  · rintro ⟨v,hv⟩
+    obtain ⟨u,hu⟩ := hsur v
+    refine ⟨e u, ?_⟩
+    calc
+      fderiv ℝ (g ∘ κ.symm) z (e u) =
+        mvfderiv I g (κ.symm z) (mfderiv I I κ.symm z u) := DFunLike.congr_fun hcomp u
+      _ = w := by rw [hu]; exact hv
+
+/-- Insert two zeros per disk and identify the derivative image in each zero's own chart.
+The complete pole frames use the same fields and the same signed determinants. -/
+theorem exists_global_even_dim_k_bubble_pairs_with_transverse_zero_set_in {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (s : M → PreEu (2*n)) (hs : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ s)
+    (hn : ∀ x, s x ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (hpos : 0 < n) (heven : Even n) (m₀ : M) (hs₀ : s m₀ ≠ 0)
+    (B : Set M) (hB : IsOpen B) (hmB : m₀ ∈ B) (k : ℕ)
+    (hfinite : {y | s y = 0}.Finite)
+    (htrans : ∀ y, s y = 0 → (mvfderiv 𝓘(ℝ,PreEu n) s y).toLinearMap.range =
+      normalSpace (I := 𝓘(ℝ,PreEu n)) i y) :
+    let I := 𝓘(ℝ,PreEu n)
+    let ν := fun x ↦ normalSpace (I := I) i x
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    let H₀ : PreEu (2*n) →L[ℝ] PreStab (2*n) :=
+      (WithLp.prodContinuousLinearEquiv 2 ℝ (PreEu (2*n)) ℝ).symm.toContinuousLinearMap.comp
+        ((ContinuousLinearMap.id ℝ (PreEu (2*n))).prod (0 : PreEu (2*n) →L[ℝ] ℝ))
+    let last := WithLp.toLp 2 ((0:PreEu (2*n)),(1:ℝ))
+    ∃ m : Fin k → M,
+      let κ := fun j ↦ extChartAt I (m j)
+      let x₀ := fun j ↦ κ j (m j)
+      let D := fun j ↦ fderiv ℝ (i ∘ (κ j).symm)
+      ∃ (r : Fin k → ℝ) (α : Fin k → PreEu n)
+        (ℓ₀ : ∀ j, PreEu n ≃ₗᵢ[ℝ] ν ((κ j).symm (x₀ j)))
+        (E : Fin k → ((PreEu n × PreStab n) ≃L[ℝ] PreStab (2*n)))
+        (p : (Fin k × Bool) ↪ M) (μ : Fin k × Bool → ℝ)
+        (N S : (Fin k → Bool) → M → PreStab (2*n)),
+        let d := fun j ↦ r j/12
+        let q := fun u : Fin k × Bool ↦ if u.2 then x₀ u.1 + d u.1 • α u.1 else x₀ u.1 - d u.1 • α u.1
+        let K := ⋃ j, (κ j).symm '' Metric.closedBall (x₀ j) (r j)
+        let detAt := fun j (F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n)) ↦
+          ((E j).symm.toLinearEquiv.toLinearMap.comp F.toLinearMap).det
+        (∀ j, 0 < r j ∧ ‖α j‖ = 1 ∧ Metric.closedBall (x₀ j) (r j) ⊆ (κ j).target ∧
+          ∀ (v : PreEu n) (w : PreStab n), E j (v,w) =
+            WithLp.toLp 2 (D j (x₀ j) v + (ℓ₀ j w.fst : PreEu (2*n)),w.snd)) ∧
+        IsCompact K ∧ K ⊆ B ∩ {x | s x ≠ 0} ∧ (Set.range p).ncard = 2*k ∧
+        (∀ u, p u = (κ u.1).symm (q u) ∧ q u ∈ Metric.ball (x₀ u.1) (r u.1/4) ∧
+          p u ∈ K ∧ 0 < μ u) ∧
+        (∀ y, s y = 0 → ∀ᶠ x in 𝓝 y, ∀ b, N b x = last ∧ S b x = hor (s x)) ∧
+        ∀ b : Fin k → Bool, ContMDiff I 𝓘(ℝ,PreStab (2*n)) ∞ (N b) ∧
+          ContMDiff I 𝓘(ℝ,PreStab (2*n)) ∞ (S b) ∧
+          (∀ x, ‖N b x‖ = 1 ∧ (N b x).fst ∈ ν x ∧ (S b x).fst ∈ ν x ∧
+            inner ℝ (S b x) (N b x) = 0) ∧
+          (∀ x, x ∉ K → N b x = last ∧ S b x = hor (s x)) ∧
+          {x | S b x = 0} = {x | s x = 0} ∪ Set.range p ∧
+          {x | S b x = 0}.Finite ∧ {x | S b x = 0}.ncard = {x | s x = 0}.ncard + 2*k ∧
+          (∀ y, S b y = 0 →
+            let κy := extChartAt I y
+            let DS := fderiv ℝ (S b ∘ κy.symm) (κy y)
+            HasFDerivAt (S b ∘ κy.symm) DS (κy y) ∧ DS.toLinearMap.range =
+              (ν y).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N b y)ᗮ) ∧
+          (∀ y, s y = 0 →
+            let κy := extChartAt I y
+            fderiv ℝ (S b ∘ κy.symm) (κy y) = H₀.comp (fderiv ℝ (s ∘ κy.symm) (κy y)) ∧
+            N b y = last) ∧
+          ∀ u : Fin k × Bool,
+            let DS := fderiv ℝ (S b ∘ (κ u.1).symm) (q u)
+            HasFDerivAt (S b ∘ (κ u.1).symm) DS (q u) ∧ (∀ h, ‖DS h‖ = (d u.1)⁻¹*‖h‖) ∧
+              Function.Injective DS ∧ DS.toLinearMap.range =
+                (ν (p u)).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N b (p u))ᗮ ∧
+              ∃ F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n),
+                (∀ (v h : PreEu n) (t : ℝ), F (v,WithLp.toLp 2 (h,t)) =
+                  hor (D u.1 (q u) v) + DS h + t • N b (p u)) ∧
+                detAt u.1 F = (if b u.1 then μ u else -μ u) := by
+  classical
+  intro I ν hor H₀ last
+  obtain ⟨m,hm⟩ := exists_global_even_dim_k_bubble_pairs_in i hi hinj s hs hn
+    hpos heven m₀ hs₀ B hB hmB k
+  refine ⟨m,?_⟩
+  intro κ x₀ D
+  obtain ⟨r,α,ℓ₀,E,p,μ,N,S,hfields⟩ := hm
+  refine ⟨r,α,ℓ₀,E,p,μ,N,S,?_⟩
+  intro d q K detAt
+  obtain ⟨hgeo,hK,hKB,hpCard,hp,hgerm,hfamily⟩ := hfields
+  refine ⟨hgeo,hK,hKB,hpCard,hp,hgerm,?_⟩
+  have hdis : Disjoint {y | s y = 0} (Set.range p) := by
+    apply Set.disjoint_left.mpr
+    rintro _ hy ⟨u,rfl⟩
+    exact (hKB (hp u).2.2.1).2 hy
+  have hperp (w : PreStab (2*n)) : w ∈ (ℝ ∙ last)ᗮ ↔ w.snd = 0 := by
+    rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
+    change inner ℝ (0 : PreEu (2*n)) w.fst + inner ℝ (1 : ℝ) w.snd = 0 ↔ w.snd = 0
+    simp [Real.inner_apply]
+  intro b
+  obtain ⟨hN,hS,hfiber,hout,hz,hjet⟩ := hfamily b
+  have old (y : M) (hy : s y = 0) :
+      let κy := extChartAt I y
+      fderiv ℝ (S b ∘ κy.symm) (κy y) = H₀.comp (fderiv ℝ (s ∘ κy.symm) (κy y)) ∧
+      N b y = last := by
+    intro κy
+    have hback : Tendsto κy.symm (𝓝 (κy y)) (𝓝 y) := by
+      simpa only [extChartAt_to_inv] using (continuousAt_extChartAt_symm (I := I) y).tendsto
+    have heq : S b ∘ κy.symm =ᶠ[𝓝 (κy y)] H₀ ∘ (s ∘ κy.symm) := by
+      filter_upwards [hback.eventually (hgerm y hy)] with v hv
+      exact (hv b).2
+    have hsc : ContDiffOn ℝ ∞ (s ∘ κy.symm) κy.target :=
+      (hs.comp_contMDiffOn (contMDiffOn_extChartAt_symm (I := I) y)).contDiffOn
+    have hd := (hsc.contDiffAt ((isOpen_extChartAt_target (I := I) y).mem_nhds
+      (mem_extChartAt_target y))).differentiableAt (by simp)
+    have hchain := H₀.hasFDerivAt.comp (κy y) hd.hasFDerivAt
+    exact ⟨(hchain.congr_of_eventuallyEq heq).fderiv, ((hgerm y hy).self_of_nhds b).1⟩
+  refine ⟨hN,hS,hfiber,hout,hz,?_,?_,?_,old,hjet⟩
+  · rw [hz]
+    exact hfinite.union (Set.finite_range p)
+  · rw [hz,Set.ncard_union_eq hdis hfinite (Set.finite_range p),hpCard]
+  · intro y hy κy DS
+    have hst : ContDiffOn ℝ ∞ (S b ∘ κy.symm) κy.target :=
+      (hS.comp_contMDiffOn (contMDiffOn_extChartAt_symm (I := I) y)).contDiffOn
+    have hdiff := (hst.contDiffAt ((isOpen_extChartAt_target (I := I) y).mem_nhds
+      (mem_extChartAt_target y))).differentiableAt (by simp)
+    refine ⟨hdiff.hasFDerivAt,?_⟩
+    have hmem : y ∈ {z | s z = 0} ∪ Set.range p := by rw [← hz]; exact hy
+    rcases hmem with hyold | hynew
+    · obtain ⟨ho,hNy⟩ := old y hyold
+      have hsrc : (fderiv ℝ (s ∘ κy.symm) (κy y)).toLinearMap.range = ν y := by
+        have hself : (fderiv ℝ (s ∘ κy.symm) (κy y)).toLinearMap.range =
+            (mvfderiv I s y).toLinearMap.range := by
+          simpa only [extChartAt_to_inv] using bubble_fixed_chart_derivative_range s hs y
+            (extChartAt I y y) (mem_extChartAt_target y)
+        exact hself.trans (htrans y hyold)
+      change (fderiv ℝ (S b ∘ κy.symm) (κy y)).toLinearMap.range = _
+      rw [ho,hNy]
+      ext w
+      constructor
+      · rintro ⟨v,rfl⟩
+        refine ⟨?_,(hperp _).mpr rfl⟩
+        change fderiv ℝ (s ∘ κy.symm) (κy y) v ∈ ν y
+        rw [← hsrc]
+        exact ⟨v,rfl⟩
+      · rintro ⟨hw,hh⟩
+        change w.fst ∈ ν y at hw
+        rw [← hsrc] at hw
+        obtain ⟨v,hv⟩ := hw
+        refine ⟨v,?_⟩
+        apply (WithLp.equiv 2 (PreEu (2*n) × ℝ)).injective
+        exact Prod.ext hv ((hperp w).mp hh).symm
+    · obtain ⟨u,hyu⟩ := hynew
+      have hrad : r u.1 / 4 ≤ r u.1 := by
+        have hr := (hgeo u.1).1
+        linarith
+      have hqt : q u ∈ (κ u.1).target := (hgeo u.1).2.2.1
+        ((Metric.ball_subset_ball hrad).trans Metric.ball_subset_closedBall (hp u).2.1)
+      have hch := bubble_fixed_chart_derivative_range (S b) hS (m u.1) (q u) hqt
+      have hsame : (κ u.1).symm (q u) = y := (hp u).1.symm.trans hyu
+      have hown : DS.toLinearMap.range = (mvfderiv I (S b) y).toLinearMap.range := by
+        simpa only [extChartAt_to_inv] using
+          bubble_fixed_chart_derivative_range (S b) hS y (extChartAt I y y) (mem_extChartAt_target y)
+      have hdisk : (fderiv ℝ (S b ∘ (κ u.1).symm) (q u)).toLinearMap.range =
+          (mvfderiv I (S b) y).toLinearMap.range := by
+        change _ = (mvfderiv I (S b) ((κ u.1).symm (q u))).toLinearMap.range at hch
+        rwa [hsame] at hch
+      have hrange := (hjet u).2.2.2.1
+      rw [hyu] at hrange
+      exact hown.trans (hdisk.symm.trans hrange)
+
+end CriticalEmbedding.Stress
+end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Filter Set CriticalEmbedding.NewBatch10
+open scoped Topology ContDiff BigOperators
+
+private theorem bubble_pole_chart_change_columns {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (S : M → PreStab (2*n))
+    (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hS : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ S)
+    (m₀ p : M) (hp : p ∈ (extChartAt 𝓘(ℝ,PreEu n) m₀).source) :
+    let I := 𝓘(ℝ,PreEu n)
+    let κ := extChartAt I m₀
+    let χ := extChartAt I p
+    ∃ P : PreEu n ≃ₗ[ℝ] PreEu n,
+      (∀ v, P v = fderiv ℝ (κ ∘ χ.symm) (χ p) v) ∧
+      (∀ v, fderiv ℝ (i ∘ χ.symm) (χ p) v = fderiv ℝ (i ∘ κ.symm) (κ p) (P v)) ∧
+      (∀ h, fderiv ℝ (S ∘ χ.symm) (χ p) h = fderiv ℝ (S ∘ κ.symm) (κ p) (P h)) := by
+  classical
+  intro I κ χ
+  have hself : p ∈ (extChartAt I p).source := mem_extChartAt_source p
+  let T := tangentCoordChange I p m₀ p
+  let P : PreEu n ≃ₗ[ℝ] PreEu n :=
+    { T.toLinearMap with
+      invFun := tangentCoordChange I m₀ p p
+      left_inv := fun v ↦
+        (tangentCoordChange_comp (I := I) (w := p) (x := m₀) (y := p) (z := p) (v := v)
+          (by simp only [Set.mem_inter_iff,hself,hp,and_self])).trans (tangentCoordChange_self hself)
+      right_inv := fun v ↦
+        (tangentCoordChange_comp (I := I) (w := m₀) (x := p) (y := m₀) (z := p) (v := v)
+          (by simp only [Set.mem_inter_iff,hself,hp,and_self])).trans (tangentCoordChange_self hp) }
+  have ht : HasFDerivAt (κ ∘ χ.symm) T (χ p) := by
+    simpa only [I.range_eq_univ,hasFDerivWithinAt_univ] using
+      (hasFDerivWithinAt_tangentCoordChange (I := I) (x := p) (y := m₀) (z := p)
+        ⟨hself,hp⟩)
+  have hχ : χ.symm (χ p) = p := χ.left_inv hself
+  have hχcont : ContinuousAt χ.symm (χ p) :=
+    (continuousOn_extChartAt_symm (I := I) p).continuousAt
+      ((isOpen_extChartAt_target (I := I) p).mem_nhds (χ.map_source hself))
+  have hnear : ∀ᶠ x in 𝓝 (χ p), χ.symm x ∈ κ.source := by
+    apply hχcont.preimage_mem_nhds
+    rw [hχ]
+    exact (isOpen_extChartAt_source (I := I) m₀).mem_nhds hp
+  have transport {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+      (g : M → W) (hg : ContMDiff I 𝓘(ℝ,W) ∞ g) :
+      fderiv ℝ (g ∘ χ.symm) (χ p) = (fderiv ℝ (g ∘ κ.symm) (κ p)).comp T := by
+    have hloc : ContDiffOn ℝ ∞ (g ∘ κ.symm) κ.target :=
+      (hg.comp_contMDiffOn (contMDiffOn_extChartAt_symm m₀)).contDiffOn
+    have hgD := (hloc.contDiffAt ((isOpen_extChartAt_target (I := I) m₀).mem_nhds
+      (κ.map_source hp))).differentiableAt (by simp)
+    have hat : HasFDerivAt (g ∘ κ.symm) (fderiv ℝ (g ∘ κ.symm) (κ p))
+        ((κ ∘ χ.symm) (χ p)) := by
+      change HasFDerivAt (g ∘ κ.symm) _ (κ (χ.symm (χ p)))
+      rw [hχ]
+      exact hgD.hasFDerivAt
+    have he : g ∘ χ.symm =ᶠ[𝓝 (χ p)] (g ∘ κ.symm) ∘ (κ ∘ χ.symm) := by
+      filter_upwards [hnear] with x hx
+      exact (congrArg g (κ.left_inv hx)).symm
+    exact ((hat.comp (χ p) ht).congr_of_eventuallyEq he).fderiv
+  refine ⟨P,?_,?_,?_⟩
+  · intro v
+    exact congrArg (fun L : PreEu n →L[ℝ] PreEu n ↦ L v) ht.fderiv.symm
+  · intro v
+    rw [transport i hi] <;> rfl
+  · intro h
+    rw [transport S hS] <;> rfl
+
+private theorem choose_bubble_pair_branches {n k : ℕ}
+    (ri : ((PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n)) → ℤ)
+    (hcmp : ∀ E F, ri E * ri F =
+      (SignType.sign (E.symm.toLinearMap.comp F.toLinearMap).det : ℤ))
+    (E : Fin k → ((PreEu n × PreStab n) ≃L[ℝ] PreStab (2*n)))
+    (wanted : Fin k → Bool) :
+    let tag := fun b : Bool ↦ if b then (1 : ℤ) else -1
+    ∃ b : Fin k → Bool,
+      (∀ j a, tag a = ri (E j).toLinearEquiv * tag (wanted j) ↔ a = b j) ∧
+      ∀ (j : Fin k) (F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n))
+        (μ : ℝ), 0 < μ →
+        ((E j).symm.toLinearEquiv.toLinearMap.comp F.toLinearMap).det =
+          (if b j then μ else -μ) → ri F = tag (wanted j) := by
+  intro tag
+  let b (j : Fin k) : Bool := if ri (E j).toLinearEquiv = 1 then wanted j else !(wanted j)
+  have hsgn (j : Fin k) : ri (E j).toLinearEquiv = 1 ∨ ri (E j).toLinearEquiv = -1 := by
+    let e := (E j).toLinearEquiv
+    have hid : e.symm.toLinearMap.comp e.toLinearMap = LinearMap.id := by
+      apply LinearMap.ext
+      intro v
+      exact e.symm_apply_apply v
+    have hh := hcmp e e
+    rw [hid,LinearMap.det_id,sign_one,SignType.coe_one] at hh
+    exact sq_eq_one_iff.mp (by simpa only [pow_two] using hh)
+  refine ⟨b,?_,?_⟩
+  · intro j a
+    rcases hsgn j with he | he <;> cases hw : wanted j <;> cases a <;>
+      simp [b,tag,he,hw]
+  · intro j F μ hμ hdet
+    have hh := hcmp (E j).toLinearEquiv F
+    change ri (E j).toLinearEquiv * ri F =
+      (SignType.sign (((E j).symm.toLinearEquiv.toLinearMap.comp F.toLinearMap).det) : ℤ) at hh
+    rw [hdet] at hh
+    rcases hsgn j with he | he <;> cases hw : wanted j <;>
+      simp [b,tag,he,hw,sign_pos hμ,sign_neg (neg_lt_zero.mpr hμ)] at hh ⊢ <;> omega
+
+private theorem weighted_sum_bubble_zero_indices {M : Type*} {k : ℕ}
+    (O Z : Set M) (hO : O.Finite) (hZ : Z.Finite) (p : (Fin k × Bool) ↪ M)
+    (hz : Z = O ∪ Set.range p) (hdis : ∀ u, p u ∉ O) (ε : ℤ)
+    (oi ni : M → ℤ) (wanted : Fin k → Bool)
+    (hold : ∀ x ∈ O, ni x = ε * oi x)
+    (hpole : ∀ u, ni (p u) = (if wanted u.1 then (1 : ℤ) else -1)) (w : M → ℤ) :
+    ∑ x ∈ hZ.toFinset, w x * ni x =
+      ε * (∑ x ∈ hO.toFinset, w x * oi x) +
+        ∑ u : Fin k × Bool, w (p u) * (if wanted u.1 then (1 : ℤ) else -1) := by
+  classical
+  have hset : hZ.toFinset = hO.toFinset ∪ Finset.univ.map p := by
+    ext x
+    simp only [Set.Finite.mem_toFinset,Finset.mem_union,Finset.mem_map,
+      Finset.mem_univ,true_and,hz,Set.mem_union,Set.mem_range]
+  have hsep : Disjoint hO.toFinset (Finset.univ.map p) := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hm
+    obtain ⟨u,_,rfl⟩ := Finset.mem_map.mp hm
+    exact hdis u (hO.mem_toFinset.mp hx)
+  rw [hset, Finset.sum_union hsep, Finset.sum_map]
+  congr 1
+  · rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro x hx
+    rw [hold x (hO.mem_toFinset.mp hx)]
+    ring
+  · apply Finset.sum_congr rfl
+    intro u _
+    rw [hpole u]
+
+/-- Prescribe the common sign of the two zeros in each disk. The old-zero
+calibration and the material and ambient coordinates are shared by all choices. -/
+theorem exists_global_even_dim_prescribed_bubble_zero_index_sum_in {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (PreEu n) M]
+    [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (s : M → PreEu (2*n)) (hs : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ s)
+    (hn : ∀ x, s x ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (hpos : 0 < n) (heven : Even n) (m₀ : M) (hs₀ : s m₀ ≠ 0)
+    (V : Set M) (hV : IsOpen V) (hmV : m₀ ∈ V) (k : ℕ)
+    (hfinite : {y | s y = 0}.Finite)
+    (htrans : ∀ y, s y = 0 → (mvfderiv 𝓘(ℝ,PreEu n) s y).toLinearMap.range =
+      normalSpace (I := 𝓘(ℝ,PreEu n)) i y) :
+    let X := PreEu n
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let κ := fun y : M ↦ extChartAt I y
+    let D := fun y ↦ fderiv ℝ (i ∘ (κ y).symm) (κ y y)
+    let ds := fun y ↦ fderiv ℝ (s ∘ (κ y).symm) (κ y y)
+    let ν := fun y ↦ normalSpace (I := I) i y
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    let last := WithLp.toLp 2 ((0:PreEu (2*n)),(1:ℝ))
+    let β := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    let oi := fun y ↦ relativeZeroIndex β (D y).toLinearMap (ds y).toLinearMap
+    let tag := fun bit : Bool ↦ if bit then (1:ℤ) else -1
+    ∃ (b₀ : Module.Basis (Fin (n+1)) ℝ (X × ℝ))
+      (c : (G × ℝ) ≃ₗ[ℝ] PreEu (2*(n+1)))
+      (A B : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] PreEu (2*(n+1)))
+      (ε : ℤ) (m : Fin k → M) (E : Fin k → (Y ≃L[ℝ] G))
+      (p : (Fin k × Bool) ↪ M) (N S : (Fin k → Bool) → M → G),
+      let ri := fun F ↦ relativeZeroIndex b₀ (A F) (B F)
+      (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) ∧
+      (∀ H h t, B H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) ∧
+      (ε = 1 ∨ ε = -1) ∧
+      (∀ j, ∃ ℓ : X ≃ₗᵢ[ℝ] ν ((κ (m j)).symm (κ (m j) (m j))),
+        ∀ (v : X) (w : PreStab n), E j (v,w) =
+          WithLp.toLp 2 (D (m j) v + (ℓ w.fst : PreEu (2*n)),w.snd)) ∧
+      (∀ u, p u ∈ V ∧ s (p u) ≠ 0) ∧
+      (∀ y, s y = 0 → ∀ᶠ x in 𝓝 y, ∀ bits, N bits x = last ∧ S bits x = hor (s x)) ∧
+      ∀ wanted : Fin k → Bool, ∃ bits : Fin k → Bool,
+        (∀ j a, tag a = ri (E j).toLinearEquiv * tag (wanted j) ↔ a = bits j) ∧
+        ContMDiff I 𝓘(ℝ,G) ∞ (N bits) ∧ ContMDiff I 𝓘(ℝ,G) ∞ (S bits) ∧
+        (∀ y, ‖N bits y‖ = 1 ∧ (N bits y).fst ∈ ν y ∧
+          (S bits y).fst ∈ ν y ∧ inner ℝ (S bits y) (N bits y) = 0) ∧
+        (∀ y, y ∉ V → N bits y = last ∧ S bits y = hor (s y)) ∧
+        {y | S bits y = 0} = {y | s y = 0} ∪ Set.range p ∧
+        ∃ (hZ : {y | S bits y = 0}.Finite) (idx : M → ℤ),
+          (∀ y, S bits y = 0 →
+            ∃ F : Y ≃ₗ[ℝ] G, (∀ (v h : X) (t : ℝ), F (v,WithLp.toLp 2 (h,t)) =
+              hor (D y v) + fderiv ℝ (S bits ∘ (κ y).symm) (κ y y) h + t • N bits y) ∧
+              idx y = ri F) ∧
+          (∀ y, S bits y = 0 →
+            let DS := fderiv ℝ (S bits ∘ (κ y).symm) (κ y y)
+            HasFDerivAt (S bits ∘ (κ y).symm) DS (κ y y) ∧ DS.toLinearMap.range =
+              (ν y).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N bits y)ᗮ) ∧
+          (∀ y, S bits y = 0 → idx y = 1 ∨ idx y = -1) ∧
+          (∀ y, s y = 0 → idx y = ε * oi y) ∧
+          (∀ u, idx (p u) = tag (wanted u.1)) ∧
+          (∀ w : M → ℤ, ∑ y ∈ hZ.toFinset, w y * idx y =
+            ε * (∑ y ∈ hfinite.toFinset, w y * oi y) +
+              ∑ u : Fin k × Bool, w (p u) * tag (wanted u.1)) ∧
+          ∑ y ∈ hZ.toFinset, idx y =
+            ε * (∑ y ∈ hfinite.toFinset, oi y) + 2 * ∑ j, tag (wanted j) := by
+  classical
+  intro X Y G I κ D ds ν hor last β oi tag
+  obtain ⟨b₀,c,A,B,ε,hA,hB,hfactor,hε,hbase,hchange⟩ :=
+    exists_stabilized_relative_zero_index_coordinates_with_baseline n
+  obtain ⟨m,r,α,ℓ,E,p,μ,N,S,hgeo,_,hKV,_,hpoint,hgerm,hfamily⟩ :=
+    exists_global_even_dim_k_bubble_pairs_with_transverse_zero_set_in i hi hinj s hs hn
+      hpos heven m₀ hs₀ V hV hmV k hfinite htrans
+  refine ⟨b₀,c,A,B,ε,m,E,p,N,S,?_⟩
+  intro ri
+  have hpin (u : Fin k × Bool) : p u ∈ V ∧ s (p u) ≠ 0 := hKV (hpoint u).2.2.1
+  refine ⟨hA,hB,hε,fun j ↦ ⟨ℓ j,(hgeo j).2.2.2⟩,hpin,hgerm,?_⟩
+  intro wanted
+  obtain ⟨bits,hunique,hcal⟩ := choose_bubble_pair_branches ri
+    (fun E F ↦ (hfactor E F).2) E wanted
+  obtain ⟨hN,hS,hfib,hout,hz,hZ,_,hown,hOld,hjet⟩ := hfamily bits
+  have hVout (y : M) (hy : y ∉ V) : N bits y = last ∧ S bits y = hor (s y) :=
+    hout y (fun h ↦ hy (hKV h).1)
+  refine ⟨bits,hunique,hN,hS,hfib,hVout,hz,hZ,?_⟩
+  let dd (y : M) := fderiv ℝ (S bits ∘ (κ y).symm) (κ y y)
+  let cols (y : M) (F : Y ≃ₗ[ℝ] G) :=
+    ∀ (v h : X) (t : ℝ), F (v,WithLp.toLp 2 (h,t)) =
+      hor (D y v) + dd y h + t • N bits y
+  have htrue (y : M) : ν y = (D y).toLinearMap.rangeᗮ := by
+    have hx : (κ y).symm (κ y y) = y := (κ y).left_inv (mem_extChartAt_source y)
+    have he := normalSpace_eq_fixed_chart_range_orthogonal i y (κ y y)
+      (mem_extChartAt_target y) (hi.mdifferentiable (by simp) ((κ y).symm (κ y y)))
+    change normalSpace (I := I) i ((κ y).symm (κ y y)) = (D y).toLinearMap.rangeᗮ at he
+    simpa only [hx] using he
+  have full (y : M) (hy : S bits y = 0) : ∃ F : Y ≃ₗ[ℝ] G, cols y F := by
+    have hfst : (N bits y).fst ∈ (D y).toLinearMap.rangeᗮ := by
+      rw [← htrue y]
+      exact (hfib y).2.1
+    have hr := (hown y hy).2
+    change (dd y).toLinearMap.range =
+      (ν y).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N bits y)ᗮ at hr
+    rw [htrue y] at hr
+    exact exists_stabilized_normal_derivative_column_frame (D y) (N bits y) hfst (dd y) hr
+  let idx (y : M) : ℤ := if hy : S bits y = 0 then ri (Classical.choose (full y hy)) else 0
+  have identify (y : M) (hy : S bits y = 0) (F : Y ≃ₗ[ℝ] G) (hf : cols y F) :
+      idx y = ri F := by
+    have he : Classical.choose (full y hy) = F := by
+      apply LinearEquiv.ext
+      intro w
+      exact ((Classical.choose_spec (full y hy)) w.1 w.2.fst w.2.snd).trans
+        (hf w.1 w.2.fst w.2.snd).symm
+    dsimp only [idx]
+    rw [dif_pos hy,he]
+  have hreal (y : M) (hy : S bits y = 0) :
+      ∃ F : Y ≃ₗ[ℝ] G, cols y F ∧ idx y = ri F := by
+    obtain ⟨F,hf⟩ := full y hy
+    exact ⟨F,hf,identify y hy F hf⟩
+  let H₀ : PreEu (2*n) →L[ℝ] G :=
+    (WithLp.prodContinuousLinearEquiv 2 ℝ (PreEu (2*n)) ℝ).symm.toContinuousLinearMap.comp
+      ((ContinuousLinearMap.id ℝ (PreEu (2*n))).prod (0 : PreEu (2*n) →L[ℝ] ℝ))
+  have old (y : M) (hy : s y = 0) : idx y = ε * oi y := by
+    have hyZ : y ∈ {x | S bits x = 0} := by rw [hz]; exact Or.inl hy
+    obtain ⟨F,hF⟩ := full y hyZ
+    refine (identify y hyZ F hF).trans ?_
+    apply hbase (D y).toLinearMap (ds y).toLinearMap F
+    intro v h t
+    have ho : dd y = H₀.comp (ds y) ∧ N bits y = last := hOld y hy
+    rw [hF v h t,ho.1,ho.2]
+    apply (WithLp.equiv 2 (PreEu (2*n) × ℝ)).injective
+    apply Prod.ext
+    · change D y v + ds y h + t • (0 : PreEu (2*n)) = D y v + ds y h
+      simp
+    · change (0:ℝ) + 0 + t • (1:ℝ) = t
+      simp [smul_eq_mul]
+  have pole (u : Fin k × Bool) : idx (p u) = tag (wanted u.1) := by
+    let κj := κ (m u.1)
+    let xj := κj (m u.1)
+    let q := if u.2 then xj + (r u.1/12) • α u.1 else xj - (r u.1/12) • α u.1
+    have hpu : p u = κj.symm q := (hpoint u).1
+    have hsmall : q ∈ Metric.ball xj (r u.1/4) := (hpoint u).2.1
+    have hr := (hgeo u.1).1
+    have hqt : q ∈ κj.target :=
+      (hgeo u.1).2.2.1 (Metric.ball_subset_closedBall
+        (Metric.ball_subset_ball (by linarith : r u.1/4 ≤ r u.1) hsmall))
+    have hps : p u ∈ κj.source := by rw [hpu]; exact κj.map_target hqt
+    have hcoord : κj (p u) = q := by rw [hpu,κj.right_inv hqt]
+    obtain ⟨P,_,hDi,hDS⟩ :=
+      bubble_pole_chart_change_columns i (S bits) hi hS (m u.1) (p u) hps
+    have hPv (v : X) : D (p u) v = fderiv ℝ (i ∘ κj.symm) q (P v) := by
+      have h := hDi v
+      change D (p u) v = fderiv ℝ (i ∘ κj.symm) (κj (p u)) (P v) at h
+      simpa only [hcoord] using h
+    have hPh (h : X) : dd (p u) h = fderiv ℝ (S bits ∘ κj.symm) q (P h) := by
+      have hw := hDS h
+      change dd (p u) h = fderiv ℝ (S bits ∘ κj.symm) (κj (p u)) (P h) at hw
+      simpa only [hcoord] using hw
+    obtain ⟨_,_,_,_,Fg,hFg,hdet⟩ := hjet u
+    obtain ⟨R,hR,_,_,hri⟩ := hchange P
+    have hfgen (v h : X) (t : ℝ) : Fg (v,WithLp.toLp 2 (h,t)) =
+        hor (fderiv ℝ (i ∘ κj.symm) q v) +
+          fderiv ℝ (S bits ∘ κj.symm) q h + t • N bits (p u) := hFg v h t
+    have hf : cols (p u) (R.trans Fg) := by
+      intro v h t
+      change Fg (R (v,WithLp.toLp 2 (h,t))) = hor (D (p u) v) + dd (p u) h + t • N bits (p u)
+      rw [hR v h t,hfgen (P v) (P h) t,hPv v,hPh h]
+    have hpZ : p u ∈ {x | S bits x = 0} := by
+      rw [hz]
+      exact Or.inr ⟨u,rfl⟩
+    exact (identify (p u) hpZ (R.trans Fg) hf).trans
+      ((hri Fg).trans (hcal u.1 Fg (μ u) (hpoint u).2.2.2 hdet))
+  have weighted (w : M → ℤ) :
+      ∑ y ∈ hZ.toFinset, w y * idx y =
+        ε * (∑ y ∈ hfinite.toFinset, w y * oi y) +
+          ∑ u : Fin k × Bool, w (p u) * tag (wanted u.1) :=
+    weighted_sum_bubble_zero_indices {y | s y = 0} {y | S bits y = 0} hfinite hZ p
+      hz (fun u ↦ (hpin u).2) ε oi idx wanted old pole w
+  have hsign (y : M) (hy : S bits y = 0) : idx y = 1 ∨ idx y = -1 := by
+    obtain ⟨F,_,hidx⟩ := hreal y hy
+    rw [hidx]
+    have hid : F.symm.toLinearMap.comp F.toLinearMap = LinearMap.id := by
+      apply LinearMap.ext
+      intro w
+      exact F.symm_apply_apply w
+    have hh := (hfactor F F).2
+    change ri F * ri F = (SignType.sign (F.symm.toLinearMap.comp F.toLinearMap).det : ℤ) at hh
+    rw [hid,LinearMap.det_id,sign_one,SignType.coe_one] at hh
+    exact sq_eq_one_iff.mp (by simpa only [pow_two] using hh)
+  refine ⟨idx,hreal,hown,hsign,old,pole,weighted,?_⟩
+  have htwice : (∑ u : Fin k × Bool, tag (wanted u.1)) = 2 * ∑ j, tag (wanted j) := by
+    rw [Fintype.sum_prod_type]
+    simp_rw [Fintype.sum_bool]
+    rw [Finset.sum_add_distrib,two_mul]
+  simpa only [one_mul,htwice] using weighted (fun _ ↦ 1)
+
+end CriticalEmbedding.Stress
+end
