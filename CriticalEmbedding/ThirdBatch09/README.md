@@ -6587,3 +6587,129 @@ current ownership. No44th MTJ export, new Lean file, increased budget,
 alternate runtime, team, branch or force push is introduced.
 ExactTheorem1, unconditional PrescribedMetricTarget and the whole
 repository build remain OPEN.
+
+## Phase 2.5: actual seven-cause failure, D111 and next MTJ43 gate
+
+The original43-name request7505938231 returned
+[FAIL7506153987](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7506153987).
+Root read the complete receipt and all1077625characters/12869split lines:
+[28d272d1/runs/20261208-043809-c7505938231](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/28d272d1218440bca55023f2867a6895ca77da39/runs/20261208-043809-c7505938231).
+The tested source was2e14419d9eaf2171a33a2a527d73530f2b3d9d25.
+Lake exited1 in103.87s; total129.91s. It has only one build step,
+scan[] and overlays[]. There were0/43 executed independent types and
+0/43 executed axiom lists. MTJ was only Ran and produced no own
+declaration-level diagnostic. Its input remained282902bytes,
+blob63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7.
+
+Five prior failures actually Built: PhysicalCoefficientClass33s,
+PhysicalSprayWitness38s, FiniteInstallationAssembly45s,
+HardyKoszulEdgeMatrix44s and FiniteExitAssembly51s.
+Freeze those repairs. The Schur target-section producer and the ordinary
+shape-phase producer actually printed only propext, Classical.choice and
+Quot.sound. These source prints do not replace the unexecuted43 queries.
+
+| Actual failed module | Actual remaining cause |
+| --- | --- |
+| PhysicalQuarticComponents |119: unsolved finite fee equality. Its3 downstream source axiom lists at222–224 contain recovery sorryAx and are not accepted. |
+| PhysicalAnalyticClass | NativeDemand and StandardEllipticity generated the same anonymous-instance auxiliary proof name on the actual import path. |
+| JointShapeSchurOpening |133: whole-declaration whnf200000; old first-producer74/89 errors cleared. |
+| PhysicalShapePhaseWindow |248: whole-declaration whnf200000; ordinary producer still printed standard axioms. |
+| InstalledQuarticEndpoint |144/302 full-function composition under heightMargins;356/363 reserved local name partial and recovery goals. |
+| PhysicalTerminalEntry | C^ lexical clashes, ReadsDebit bound-M universe, grouped-field parsing, recenter cancellation, bounded scalar action and subsequent lost declarations. |
+| HardyKoszulMatrixSquare |38/80 untyped projections;99/100 matrix/CLM expression;110:47 timeout in the public expression. |
+
+The exact root handoffs were fully read back:
+[terminal7506273756](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7506273756),
+[Components/import7506312805](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7506312805),
+[TerminalEntry7506334081](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7506334081).
+TB07 independently reached the same Installed and Matrix repairs:
+[7506201552](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7506201552) and
+[7506245647](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7506245647).
+TB09 reuses those handoffs and does not claim or write those paths.
+
+### D111 current canonical repair
+
+[D111f7875b14](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/f7875b1424df6c7248a0d654591034e54f5eb8ba)
+has now changed all7 actual failure causes, within14 existing canonical
+source files overall. Six directly failed files changed; the import
+collision is repaired in PhysicalNativeDemand, while the correct
+PhysicalAnalyticClass consumer and StandardEllipticity remain unchanged.
+Root read all8 relevant current files in full. The original proof,
+reuse_bridge and audit agents independently compared3/2/2 changed
+sources and the unchanged import-side suppliers with the tested source.
+
+Components explicitly identifies both sums with Fin N, using the actual
+fromComponents.count=N definition, and retains the original fee equation.
+No differing Fintype dictionary was shown in that error, so no new
+enumeration hypothesis is introduced. The generated sorryAx must still
+be checked against the next real log.
+
+NativeDemand gives its two original local norm instances unique names;
+their inferInstanceAs bodies and mathematical norms remain unchanged.
+TerminalEntry binds the ReadsDebit fifth universe to the actual M,
+spaces all9 C ^ 2 expressions, declares each original pair of fields
+separately, and uses the same recenter identity and operator-norm upper
+bounds. Its final sum-of-two-errors estimate uses the same original
+squared-slope inverse and the same two paid terms.
+
+InstalledQuarticEndpoint changes exactly the two composition
+simplifications and the two reserved-name occurrences.
+MatrixSquare explicitly types the same source/target projections,
+copies and rectangular operator difference. Its2 public expressions
+have new explicit implicit-argument/type annotations, while their
+mathematical statements, binders and original parameter order remain.
+
+The current P04 refinement is recorded by its actual canonical helpers:
+
+| Current D111 helper | Original mathematical task |
+| --- | --- |
+| OpeningDomain / opening_section_germs | The same product norm and the same selected Z/φ yield original center identities, pivots, smoothness, sign and transversality. |
+| opening_graph_nulls | The original Schur equality yields both null conditions and the original two-dimensional kernel at nonzero opening. |
+| material_stress_coordinate_inverse | Recover the same Riesz-coordinate row inside the original kernel. |
+| single_endpoint_phase_germ | Convert the original Gram data and strict margin for one original endpoint into its ordinary neighborhood. |
+| two_endpoint_phase_ball | Intersect the two original endpoint neighborhoods and simplify the two intervals under a generic predicate. |
+
+Both P04 public theorem headers and the already successful producer
+headers are unchanged. The same p,r,Q, original s, eta, full shape point
+and shared positive ball are retained. Root's original reviewers had
+also prepared equivalent generic private decompositions. Those late
+in-memory alternatives are superseded by D111's complete canonical
+implementation and are not written over it. No new source, verification,
+staging or auxiliary candidate file was created.
+
+No source-reviewed repair adds a mathematical premise, budget option,
+sorry, admit or custom axiom. This is source comparison, not native
+acceptance. D's independent26-target86-name request7506463146 is PENDING;
+root read the exact request, which does not explicitly target MTJ.
+The separate D110 joint failure7506289818 is owner-reported; TB09's full
+raw verification in this section is for its own7506153987 receipt.
+
+### Original single-target43-name rerun
+
+After all7 causes changed and the full current source checks completed,
+root submitted
+[7506522005](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7506522005)
+atf7875b1424df6c7248a0d654591034e54f5eb8ba.
+It requests only CriticalEmbedding.Endpoint.MaterialTargetJets and the
+same43 original named type/axiom queries, in the same order. The entire
+four-line request was read back exactly. This is a changed-input gate,
+not a duplicate pending MTJ request or an unchanged-failure retry.
+
+All3 owned files were read completely atf7875b14 and compared equal to
+the last published126d2109 snapshot before this documentation update.
+MTJ remains268415characters/4687split lines with no source change.
+All43 query names were located once;30/35/41 correctly use Convergence.
+The original agents' bounded compatibility reviews of exports1–29 and
+42–43 found no confirmed supplier-name/argument-order mismatch. The
+last integral retains the actual offset-independent scalar, the same
+cut radius and exactly one center-volume factor, using the already
+imported prime integral API also in its nonintegrable branch. These
+source reviews do not add any accepted declarations.
+
+The new gate is PENDING. MTJ remains one UNVERIFIED node with43 exports;
+the previous22 accepted canonical nodes remain frozen. Continue from
+its actual receipt and repair concrete existing-source diagnostics.
+No44th export, new Lean file, increased budget, alternate runtime,
+team, scheduled wake, branch or force push is introduced.
+ExactTheorem1, unconditional PrescribedMetricTarget and the complete
+repository build remain OPEN.

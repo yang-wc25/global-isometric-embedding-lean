@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Own7505603493 actually FAIL7505647013 at90a98504, lake100.97s/1 and0/43 independent queries. All8 actual failed ancestors now changed at2e14419d and fully source-reviewed by root and the same original three agents. New original single-target43-name gate7505938231 at2e14419d is PENDING. Earlier22accepted stay frozen. ExactTheorem1, unconditional PrescribedMetricTarget and full build remain OPEN.",
+  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Prior7505938231→FAIL7506153987 had lake103.87s/1 and0/43 queries. D111 f7875b14 now changed all7 diagnosed causes. New original single-target43-name gate7506522005 is PENDING, exact readback. Earlier22accepted frozen. ExactTheorem1, unconditional PrescribedMetricTarget and full build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Own7505603493 actually FAIL7505647013 at90a98504, lake100.97s/1 and0/43 independent queries. All8 actual failed ancestors now changed at2e14419d and fully source-reviewed by root and the same original three agents. New original single-target43-name gate7505938231 at2e14419d is PENDING. Earlier22accepted stay frozen.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Prior7505938231→FAIL7506153987 had lake103.87s/1 and0/43 queries. D111 f7875b14 now changed all7 diagnosed causes. New original single-target43-name gate7506522005 is PENDING, exact readback. Earlier22accepted frozen.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2937,7 +2937,7 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "Read the actual complete receipt/raw for original MTJ43 gate7505938231 at2e14419d. The previous7505603493 is a real ancestor failure with0/43 queries, not MTJ acceptance. Continue repairing concrete ancestors with current owners and any eventual own diagnostics in existing sources. All43 require lake exit0 plus their43 executed named type/standard-axiom queries.",
+        "Follow the actual7506522005 native result atf7875b14, including removal of Components119 recovery sorryAx and all43 executed types/axioms. Previous seven causes have source repairs but no native acceptance yet. Continue on concrete new ancestor/own-source diagnostics.",
         "The original physical material producer must supply one genuinely early finite template book/open cover and its actual trace-support match for every reached comparison field, along with complete full-column/read/mask/guard bounds, positive margins and true same-bslow weighted raw tables. Compactness at a single late state does not supply this.",
         "Exports37/39 share the real occupied-cell assignment. The original physical-cover consumer now chooses a positive s-cap before centers/scale, so the actual first h0 need not be changed. The material cover must precede this s; actual shape floors, trace-support and any competing fixed-width/lower-bound conditions still need real compatibility at the same chosen s. The original grid enough/stencil proof remains an input.",
         "Export40 now makes the early unit family and the one all-history physical-cover scale explicit, derives the actual selected grid/body/cutoff data internally and returns the same original source/means/target. Actual common U, every late D trace, full material geometry, positive margins, raw/normal prices and original pre-H many are retained inputs.",
@@ -3186,7 +3186,87 @@
         },
         {
           "request_comment": 7505938231,
+          "response_comment": 7506153987,
           "source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
+          "receipt_commit": "28d272d1218440bca55023f2867a6895ca77da39",
+          "receipt_directory": "runs/20261208-043809-c7505938231",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "FAIL",
+          "exit_code": 1,
+          "build_duration_seconds": 103.87,
+          "total_wall_seconds": 129.91,
+          "raw_characters": 1077625,
+          "raw_split_lines": 12869,
+          "full_receipt_and_raw_read_by_root": true,
+          "axiom_query_executed": false,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
+          "placeholder_scan": [],
+          "overlays": [],
+          "compiled_inputs": {
+            "CriticalEmbedding/Endpoint/MaterialTargetJets.lean": {
+              "bytes": 282902,
+              "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7"
+            }
+          },
+          "actual_failed_sources": {
+            "CriticalEmbedding/Convergence/PhysicalQuarticComponents.lean": [
+              "119:18"
+            ],
+            "CriticalEmbedding/Convergence/PhysicalAnalyticClass.lean": [
+              "1:0 import collision"
+            ],
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean": [
+              "133:0 whole-declaration whnf200000"
+            ],
+            "CriticalEmbedding/SignedPencils/P04/PhysicalShapePhaseWindow.lean": [
+              "248:0 whole-declaration whnf200000"
+            ],
+            "CriticalEmbedding/Endpoint/InstalledQuarticEndpoint.lean": [
+              "144:4",
+              "302:4",
+              "356:2",
+              "327:92",
+              "356:16",
+              "363:43"
+            ],
+            "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean": [
+              "C^ lexical failures74/217/290/340;153 universe;172 cancellation;202 norm;254/256 fields; downstream recovery"
+            ],
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulMatrixSquare.lean": [
+              "38:9",
+              "80:10",
+              "99:64",
+              "100:28",
+              "100:2",
+              "110:47"
+            ]
+          },
+          "actual_built": {
+            "PhysicalCoefficientClass": 33,
+            "PhysicalSprayWitness": 38,
+            "FiniteInstallationAssembly": 45,
+            "HardyKoszulEdgeMatrix": 44,
+            "FiniteExitAssembly": 51
+          },
+          "upstream_standard_axiom_source_prints": [
+            "CriticalEmbedding.SignedPencils.P04.exists_shape_schur_target_section",
+            "CriticalEmbedding.SignedPencils.P04.eventually_ordinary_shape_phase_in"
+          ],
+          "generated_recovery_sorryAx": [
+            "CriticalEmbedding.Convergence.QuarticComponentSolve.exists_weight",
+            "CriticalEmbedding.Convergence.physicalIndividualQuarticSolves_of_components",
+            "CriticalEmbedding.Convergence.physicalQuarticPacketSolve_of_components"
+          ],
+          "recovery_cause": "Actual unsolved cost equality at Components119; not a manual sorry, but still disqualifies the downstream declarations.",
+          "own_module_result": "Ran only, no own declaration diagnostic and no43-query execution.",
+          "exact_request_readback": true,
+          "handoff": 7506273756
+        },
+        {
+          "request_comment": 7506522005,
+          "source_commit": "f7875b1424df6c7248a0d654591034e54f5eb8ba",
           "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
           "requested_public_exports": 43,
           "status": "PENDING",
@@ -3195,7 +3275,7 @@
           "actual_named_types": 0,
           "actual_named_axiom_lists": 0,
           "exact_request_readback": true,
-          "reason": "All8 actual failing ancestors of7505603493 changed. Root read all8 complete sources; original reuse/proof/audit independently checked their assigned2/4/2 files. Same43 original names and order; canonical MTJ source unchanged. No duplicate pending request or unchanged-known-failure retry."
+          "reason": "D111 changed all7 actual causes of the previous failure:6 directly failed sources and NativeDemand supplying the unchanged AnalyticClass consumer. Root read8 complete relevant sources; original agents checked3/2/2 changed sources plus the unchanged import-side files. Same43 names and unchanged MTJ source. No duplicate pending or unchanged-input retry."
         }
       ],
       "consumer_handoffs": [
@@ -6053,7 +6133,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Own7505603493 actually FAIL7505647013 at90a98504, lake100.97s/1 and0/43 independent queries. All8 actual failed ancestors now changed at2e14419d and fully source-reviewed by root and the same original three agents. New original single-target43-name gate7505938231 at2e14419d is PENDING. Earlier22accepted stay frozen.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Prior7505938231→FAIL7506153987 had lake103.87s/1 and0/43 queries. D111 f7875b14 now changed all7 diagnosed causes. New original single-target43-name gate7506522005 is PENDING, exact readback. Earlier22accepted frozen.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -6087,7 +6167,7 @@
           }
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
-        "next_work": "Follow original7505938231 to full native evidence. Repair only concrete next existing-source diagnostics; no44th export, newLean file, raised budget, alternate runtime or unchanged-input duplicate. ExactTheorem1 and all dependencies remain OPEN.",
+        "next_work": "Read7506522005 actual receipt/raw. Fix concrete next canonical diagnostics with original owners. No44th export/newLean file/budget increase/alternate runtime/duplicate pending or unchanged-failure retry. Continue to exactTheorem1.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
         "latest_existing_repair": "The two bottom P02 modules retain the independently verified PASS7503845376. D100 preserves the five repaired modules' public declarations; D99's Quartic source makes six intended real-to-complex derivative casts explicit, so its mathematical interface is unchanged but its header text is not asserted byte-identical.",
         "p02_bottom_pair_verified": {
@@ -6519,32 +6599,18 @@
           "root_read_full": true
         },
         "current_seven_root_repair": {
-          "source_ref": "bb49641797090d3f7717698e5fccf750069784ac",
-          "fresh_reference": "4f8a68480dcd71f6a29ac844ed461f1d6137896b",
-          "handoff": 7505177457,
-          "repair_owner_comment": 7505073192,
-          "paths": [
-            "CriticalEmbedding.Convergence.PhysicalQuarticContinuation",
-            "CriticalEmbedding.SignedPencils.P04.MovingAngularTransversality",
-            "CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow",
-            "CriticalEmbedding.Convergence.PhysicalComparisonLowJets",
-            "CriticalEmbedding.Endpoint.FiniteInstallationAssembly",
-            "CriticalEmbedding.SignedPencils.P02.HardyKoszulEdgeMatrix",
-            "CriticalEmbedding.Convergence.PhysicalReferenceJetBudget"
+          "failure": 7506153987,
+          "source_handoffs": [
+            7506273756,
+            7506312805,
+            7506334081
           ],
-          "source_only_candidates_location": "D109 canonical90a98504 is authoritative. Exact D108 narrow handoff7505394701 is public and verified; older longer internal candidate bodies are not published as replacements for D109.",
-          "native_status": "D109 has changed all five remaining actual mandatory inputs; after full readback root submitted own43-export gate7505603493. D's separate18-target/84-name gate7505547058 is pending independently. Previous actual failures remain recorded.",
-          "finite_installation_boundary": {
-            "original_owner": "Endpoint seat C",
-            "original_claim": 7480146893,
-            "prior_tb09_delegation": 7488264113,
-            "scope": "The prior delegation only covers MaterialTargetJets; the 24 quoted-lambda identifier repairs require C's own application or a concrete single-path handoff.",
-            "handoff_request": 7505177457,
-            "subsequent_owner_action": "D10818a3fcf5 applied exactly24 quoted λ₀ names and submitted11-name gate7505302874; its realFAIL7505332640 replaces waiting for the old parse repair. TB09 did not write or claim that source."
-          },
-          "no_new_lean_file": true,
-          "no_new_public_export": true,
-          "no_budget_added": true
+          "reused_other_window_handoffs": [
+            7506201552,
+            7506245647
+          ],
+          "status": "Canonical D111 changes checked; original MTJ43 gate7506522005 pending. No TB09 foreign-source write.",
+          "components_recovery_sorryAx": "Must disappear in the next actual log; source changes alone do not discharge it."
         },
         "d107_adopted": {
           "source_commit": "a1333f91cf7638419b558a45dc65e782e0492f88",
@@ -6772,16 +6838,83 @@
         },
         "mtj43_2e144_gate": {
           "request_comment": 7505938231,
+          "response_comment": 7506153987,
           "source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
+          "receipt_commit": "28d272d1218440bca55023f2867a6895ca77da39",
+          "receipt_directory": "runs/20261208-043809-c7505938231",
           "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
           "requested_public_exports": 43,
-          "status": "PENDING",
-          "exit_code": null,
+          "status": "FAIL",
+          "exit_code": 1,
+          "build_duration_seconds": 103.87,
+          "total_wall_seconds": 129.91,
+          "raw_characters": 1077625,
+          "raw_split_lines": 12869,
+          "full_receipt_and_raw_read_by_root": true,
           "axiom_query_executed": false,
           "actual_named_types": 0,
           "actual_named_axiom_lists": 0,
+          "placeholder_scan": [],
+          "overlays": [],
+          "compiled_inputs": {
+            "CriticalEmbedding/Endpoint/MaterialTargetJets.lean": {
+              "bytes": 282902,
+              "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7"
+            }
+          },
+          "actual_failed_sources": {
+            "CriticalEmbedding/Convergence/PhysicalQuarticComponents.lean": [
+              "119:18"
+            ],
+            "CriticalEmbedding/Convergence/PhysicalAnalyticClass.lean": [
+              "1:0 import collision"
+            ],
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean": [
+              "133:0 whole-declaration whnf200000"
+            ],
+            "CriticalEmbedding/SignedPencils/P04/PhysicalShapePhaseWindow.lean": [
+              "248:0 whole-declaration whnf200000"
+            ],
+            "CriticalEmbedding/Endpoint/InstalledQuarticEndpoint.lean": [
+              "144:4",
+              "302:4",
+              "356:2",
+              "327:92",
+              "356:16",
+              "363:43"
+            ],
+            "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean": [
+              "C^ lexical failures74/217/290/340;153 universe;172 cancellation;202 norm;254/256 fields; downstream recovery"
+            ],
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulMatrixSquare.lean": [
+              "38:9",
+              "80:10",
+              "99:64",
+              "100:28",
+              "100:2",
+              "110:47"
+            ]
+          },
+          "actual_built": {
+            "PhysicalCoefficientClass": 33,
+            "PhysicalSprayWitness": 38,
+            "FiniteInstallationAssembly": 45,
+            "HardyKoszulEdgeMatrix": 44,
+            "FiniteExitAssembly": 51
+          },
+          "upstream_standard_axiom_source_prints": [
+            "CriticalEmbedding.SignedPencils.P04.exists_shape_schur_target_section",
+            "CriticalEmbedding.SignedPencils.P04.eventually_ordinary_shape_phase_in"
+          ],
+          "generated_recovery_sorryAx": [
+            "CriticalEmbedding.Convergence.QuarticComponentSolve.exists_weight",
+            "CriticalEmbedding.Convergence.physicalIndividualQuarticSolves_of_components",
+            "CriticalEmbedding.Convergence.physicalQuarticPacketSolve_of_components"
+          ],
+          "recovery_cause": "Actual unsolved cost equality at Components119; not a manual sorry, but still disqualifies the downstream declarations.",
+          "own_module_result": "Ran only, no own declaration diagnostic and no43-query execution.",
           "exact_request_readback": true,
-          "reason": "All8 actual failing ancestors of7505603493 changed. Root read all8 complete sources; original reuse/proof/audit independently checked their assigned2/4/2 files. Same43 original names and order; canonical MTJ source unchanged. No duplicate pending request or unchanged-known-failure retry."
+          "handoff": 7506273756
         },
         "d109_service_timeout": {
           "request_comment": 7505547058,
@@ -6842,6 +6975,82 @@
           "own_git_blob": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7",
           "not_native_acceptance": true,
           "late_alternative_not_applied": "GE rankQBlockA_eventually_isInvertible and TB09 two_spectral_balls notes were delivered after D's equivalent current implementation; do not overwrite current owner source simply to match those candidates."
+        },
+        "mtj43_d111_gate": {
+          "request_comment": 7506522005,
+          "source_commit": "f7875b1424df6c7248a0d654591034e54f5eb8ba",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "PENDING",
+          "exit_code": null,
+          "axiom_query_executed": false,
+          "actual_named_types": 0,
+          "actual_named_axiom_lists": 0,
+          "exact_request_readback": true,
+          "reason": "D111 changed all7 actual causes of the previous failure:6 directly failed sources and NativeDemand supplying the unchanged AnalyticClass consumer. Root read8 complete relevant sources; original agents checked3/2/2 changed sources plus the unchanged import-side files. Same43 names and unchanged MTJ source. No duplicate pending or unchanged-input retry."
+        },
+        "d111_adopted": {
+          "source_commit": "f7875b1424df6c7248a0d654591034e54f5eb8ba",
+          "owner_comment": 7506463357,
+          "owner_assignment_comment": 7506315151,
+          "joint_request": 7506463146,
+          "joint_target_count": 26,
+          "joint_named_query_count": 86,
+          "joint_status": "PENDING; independently read original request; it does not explicitly target MaterialTargetJets.",
+          "actual_failure_causes_changed": 7,
+          "root_full_sources": [
+            "PhysicalQuarticComponents",
+            "PhysicalAnalyticClass",
+            "PhysicalNativeDemand",
+            "PhysicalTerminalEntry",
+            "InstalledQuarticEndpoint",
+            "HardyKoszulMatrixSquare",
+            "JointShapeSchurOpening",
+            "PhysicalShapePhaseWindow"
+          ],
+          "independent_review": {
+            "proof": [
+              "MatrixSquare",
+              "InstalledQuarticEndpoint",
+              "Components"
+            ],
+            "reuse_bridge": [
+              "NativeDemand",
+              "TerminalEntry",
+              "unchanged AnalyticClass/StandardEllipticity import path"
+            ],
+            "audit": [
+              "JointShapeSchurOpening",
+              "PhysicalShapePhaseWindow"
+            ]
+          },
+          "actual_changes": {
+            "Components": "Explicit Fin N sums for the same fromComponents count and original distributive fee.",
+            "NativeDemand": "Name the2 original local norm instances; same inferInstanceAs; resolve the actual imported auxiliary-proof collision.",
+            "TerminalEntry": "Actual M universe at ReadsDebit fifth slot,9 C ^ 2 lexical fixes,3 separately declared field pairs, same recenter cancellation and bounded scalar-action inequalities.",
+            "Installed": "Only full-function composition simplifications and2 partial→pointSum_eq identifier substitutions.",
+            "MatrixSquare": "Explicit original projection/copy/matrix types, same rectangular operators and compact-commutator transport.2 public expressions add only implicit-argument/type annotations.",
+            "Joint": "Same4 public headers including the existing producer; split actual section germs, graph nulls and Riesz inverse into private proofs, use OpeningDomain abbreviation of the original normed product.",
+            "Phase": "Original public header; private generic common ball and single physical endpoint, then the same2 endpoint conclusion."
+          },
+          "public_mathematical_premises_preserved": true,
+          "existing_budgets_preserved": true,
+          "new_placeholder_tokens": [],
+          "new_imports": [],
+          "own_source_unchanged": true,
+          "own_blob": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7",
+          "late_candidate_boundary": "Use D111's current complete canonical decomposition. Earlier in-memory alternative helper drafts were not published as new source files and must not overwrite this current implementation."
+        },
+        "d110_joint_owner_report": {
+          "request": 7505832223,
+          "response": 7506289818,
+          "owner_comment": 7506315151,
+          "status": "Owner reports FAIL,18targets/59queries unexecuted. TB09 has not independently read that separate full raw; own receipt is not substituted."
+        },
+        "bounded_mtj_source_review": {
+          "source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
+          "ranges": "Original agents checked existing exports1–29 and42–43; all43 exact names resolved once in unchanged source.",
+          "result": "No confirmed supplier-name/argument-order mismatch. Same final source scalar, radius and center-volume factor; existing prime integral API covers the nonintegrable branch. Source review only, no acceptance."
         }
       }
     }
@@ -7010,15 +7219,15 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Own7505603493 actually FAIL7505647013 at90a98504, lake100.97s/1 and0/43 independent queries. All8 actual failed ancestors now changed at2e14419d and fully source-reviewed by root and the same original three agents. New original single-target43-name gate7505938231 at2e14419d is PENDING. Earlier22accepted stay frozen.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Prior7505938231→FAIL7506153987 had lake103.87s/1 and0/43 queries. D111 f7875b14 now changed all7 diagnosed causes. New original single-target43-name gate7506522005 is PENDING, exact readback. Earlier22accepted frozen.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
-      "latest_native_request": 7505938231,
-      "latest_native_response": 7505647013,
-      "latest_source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
-      "latest_terminal_request": 7505603493,
-      "latest_terminal_receipt": "ab00f7962f01a8661dfb25614cece5e990586c64"
+      "latest_native_request": 7506522005,
+      "latest_native_response": 7506153987,
+      "latest_source_commit": "f7875b1424df6c7248a0d654591034e54f5eb8ba",
+      "latest_terminal_request": 7505938231,
+      "latest_terminal_receipt": "28d272d1218440bca55023f2867a6895ca77da39"
     }
   }
 }
