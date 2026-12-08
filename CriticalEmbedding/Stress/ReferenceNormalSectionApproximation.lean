@@ -7924,3 +7924,82 @@ theorem exists_fixed_chart_stabilized_residual_zero_index_calibration {n : ℕ} 
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper CriticalEmbedding.NewBatch10
+open scoped ContDiff
+
+/-- One local residual trivialization calibrates the zero indices of all sections
+on each preconnected subset of a fixed chart in its domain. -/
+theorem exists_local_stabilized_residual_index_calibration {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hunit : ∀ x, ‖N x‖ = 1)
+    (horiz : ∀ x, (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (m₀ : M) :
+    let X := PreEu n
+    let E := PreEu (2*n)
+    let G := PreStab (2*n)
+    let Y := X × PreStab n
+    let Z := PreEu (2*(n+1))
+    let I := 𝓘(ℝ,X)
+    let W := fun x ↦ (normalSpace (I := I) i x).comap
+      (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+    let hor := fun v : E ↦ WithLp.toLp 2 (v,(0:ℝ))
+    ∃ U : Set M, IsOpen U ∧ m₀ ∈ U ∧
+      ∃ (J : M → X →L[ℝ] G) (Q : M → G →L[ℝ] X),
+        ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ J U ∧ ContMDiffOn I 𝓘(ℝ,G →L[ℝ] X) ∞ Q U ∧
+        (∀ x ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W x, (∀ h, J x h = (e h : G)) ∧
+          ∀ w : W x, Q x (w : G) = e.symm w) ∧
+        ∀ m₁ : M,
+          let κ := extChartAt I m₁
+          ∀ K : Set X, IsPreconnected K → K ⊆ κ.target ∩ κ.symm ⁻¹' U →
+            ∀ (b : Module.Basis (Fin (n+1)) ℝ (X × ℝ)) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+              (A C : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] Z),
+              (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) →
+              (∀ H h t, C H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) →
+              ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ S : M → G, ContMDiff I 𝓘(ℝ,G) ∞ S →
+                (∀ x ∈ U, S x ∈ W x) →
+                let q := fun x : M ↦ Q x (S x)
+                ContMDiffOn I 𝓘(ℝ,X) ∞ q U ∧ (∀ x ∈ U, q x = 0 ↔ S x = 0) ∧
+                ∀ z ∈ K,
+                  let p := κ.symm z
+                  let χ := extChartAt I p
+                  let DS := fderiv ℝ (S ∘ κ.symm) z
+                  S p = 0 → (mvfderiv I S p).toLinearMap.range = W p →
+                    HasFDerivAt (q ∘ κ.symm) ((Q p).comp DS) z ∧ ∀ Fown : Y ≃ₗ[ℝ] G,
+                      (∀ (v h : X) (t : ℝ), Fown (v,WithLp.toLp 2 (h,t)) =
+                        hor (fderiv ℝ (i ∘ χ.symm) (χ p) v) +
+                          fderiv ℝ (S ∘ χ.symm) (χ p) h + t • N p) →
+                      relativeZeroIndex b (A Fown) (C Fown) =
+                        ε * (SignType.sign (fderiv ℝ (q ∘ κ.symm) z).toLinearMap.det : ℤ) := by
+  intro X E G Y Z I W hor
+  obtain ⟨U,hU,hm₀,J,Q,hJ,hQ,hIso,hspec⟩ :=
+    exists_local_stabilized_residual_section_coordinates i hi hinj N hN hunit horiz m₀
+  refine ⟨U,hU,hm₀,J,Q,hJ,hQ,hIso,?_⟩
+  intro m₁ κ K hK hsub b c A C hA hC
+  have hKt : K ⊆ κ.target := hsub.trans Set.inter_subset_left
+  have hKU : K ⊆ κ.symm ⁻¹' U := hsub.trans Set.inter_subset_right
+  have hκ : ContMDiffOn 𝓘(ℝ,X) I ∞ κ.symm κ.target :=
+    contMDiffOn_extChartAt_symm (I := I) m₁
+  have hJκ : ContinuousOn (J ∘ κ.symm) K :=
+    (hJ.comp (hκ.mono hKt) hKU).continuousOn
+  have hNκ : ContinuousOn (N ∘ κ.symm) K :=
+    hN.continuous.comp_continuousOn (hκ.mono hKt).continuousOn
+  have hQκ (z : X) (hz : z ∈ K) : DifferentiableAt ℝ (Q ∘ κ.symm) z := by
+    have hκz := hκ.contMDiffAt ((isOpen_extChartAt_target (I := I) m₁).mem_nhds (hKt hz))
+    exact ((hQ.contMDiffAt (hU.mem_nhds (hKU hz))).comp z hκz).contDiffAt.differentiableAt (by simp)
+  obtain ⟨ε,hε,hcal⟩ := exists_fixed_chart_stabilized_residual_zero_index_calibration
+    i hi m₁ K hK hKt (J ∘ κ.symm) (N ∘ κ.symm) (Q ∘ κ.symm) hJκ hNκ hQκ
+    (fun z _ ↦ horiz (κ.symm z)) (fun z hz ↦ hIso (κ.symm z) (hKU hz)) b c A C hA hC
+  refine ⟨ε,hε,?_⟩
+  intro S hS hSW q
+  obtain ⟨hqs,hqzero,_⟩ := hspec S hS.contMDiffOn hSW
+  exact ⟨hqs,hqzero,hcal S hS⟩
+
+end CriticalEmbedding.Stress
+end
