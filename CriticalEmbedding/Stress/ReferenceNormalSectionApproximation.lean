@@ -2947,3 +2947,184 @@ theorem exists_local_stabilized_normal_bubble_sections_with_pole_ranges {n : ℕ
     (fderiv ℝ S' p) hD
 
 end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+open scoped ContDiff RealInnerProductSpace
+
+namespace CriticalEmbedding.Stress
+
+/-- Precompose a spherical bubble with a source isometry. Each unit equatorial
+vector has its prescribed inverse image and the differential there acts on the
+transported source vector. -/
+theorem exists_smooth_spherical_bubble_precomp (X : Type*) [NormedAddCommGroup X]
+    [InnerProductSpace ℝ X] [FiniteDimensional ℝ X] (R : X ≃ₗᵢ[ℝ] X) :
+    ∃ N : X → WithLp 2 (X × ℝ), ContDiff ℝ ∞ N ∧ (∀ x, ‖N x‖ = 1) ∧
+      (∀ x, 3 ≤ ‖x‖ → N x = WithLp.toLp 2 ((0 : X), (1 : ℝ))) ∧
+      ∀ b : X, ‖b‖ = 1 →
+        (∀ x, N x = WithLp.toLp 2 (b, (0 : ℝ)) ↔ x = R.symm b) ∧
+        ∃ k : X ≃ₗᵢ[ℝ] (ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ,
+          HasFDerivAt N
+            ((ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ.subtypeL.comp
+              k.toContinuousLinearEquiv.toContinuousLinearMap) (R.symm b) ∧
+          ∀ h, (k h : WithLp 2 (X × ℝ)) =
+            WithLp.toLp 2 (R h - inner ℝ b (R h) • b, inner ℝ b (R h)) := by
+  obtain ⟨N₀, hN, hunit, hout, hreg⟩ := exists_smooth_spherical_bubble X
+  refine ⟨N₀ ∘ R, hN.comp R.toContinuousLinearEquiv.contDiff, fun x ↦ hunit (R x), ?_, ?_⟩
+  · intro x hx
+    exact hout (R x) (by simpa only [R.norm_map] using hx)
+  · intro b hb
+    obtain ⟨hpre, k₀, hk, hkval⟩ := hreg b hb
+    constructor
+    · intro x
+      refine (hpre (R x)).trans ⟨fun h ↦ R.injective (h.trans (R.apply_symm_apply b).symm), ?_⟩
+      rintro rfl
+      exact R.apply_symm_apply b
+    · refine ⟨R.trans k₀, ?_, fun h ↦ hkval (R h)⟩
+      let D := (ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ.subtypeL.comp
+        k₀.toContinuousLinearEquiv.toContinuousLinearMap
+      have hb' : HasFDerivAt N₀ D (R (R.symm b)) := by
+        rw [R.apply_symm_apply]
+        exact hk
+      have hcomp := hb'.comp (R.symm b) R.toContinuousLinearEquiv.toContinuousLinearMap.hasFDerivAt
+      have hD : D.comp R.toContinuousLinearEquiv.toContinuousLinearMap =
+          (ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ.subtypeL.comp
+            (R.trans k₀).toContinuousLinearEquiv.toContinuousLinearMap := by
+        apply ContinuousLinearMap.ext
+        intro h
+        rfl
+      rw [← hD]
+      exact hcomp
+
+end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+open Filter
+open scoped ContDiff Topology RealInnerProductSpace
+
+namespace CriticalEmbedding.Stress
+
+/-- Precomposing the spherical bubble by a source isometry moves both poles and
+multiplies the determinants of both completed pole derivatives by its determinant. -/
+theorem exists_smooth_spherical_bubble_precomp_pole_section (X : Type*)
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    (R : X ≃ₗᵢ[ℝ] X) :
+    ∃ N : X → WithLp 2 (X × ℝ), ContDiff ℝ ∞ N ∧ (∀ x, ‖N x‖ = 1) ∧
+      (∀ x, 3 ≤ ‖x‖ → N x = WithLp.toLp 2 ((0 : X), (1 : ℝ))) ∧
+      (∀ b : X, ‖b‖ = 1 →
+        (∀ x, N x = WithLp.toLp 2 (b, (0 : ℝ)) ↔ x = R.symm b) ∧
+        ∃ k : X ≃ₗᵢ[ℝ] (ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ,
+          HasFDerivAt N ((ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ.subtypeL.comp
+            k.toContinuousLinearEquiv.toContinuousLinearMap) (R.symm b) ∧
+          ∀ h, (k h : WithLp 2 (X × ℝ)) = WithLp.toLp 2
+            (R h - inner ℝ b (R h) • b, inner ℝ b (R h))) ∧
+      ∀ α : X, ‖α‖ = 1 →
+        let u := WithLp.toLp 2 (α, (0 : ℝ))
+        let S := fun x : X ↦ u - inner ℝ u (N x) • N x
+        let pos := R.symm α
+        let neg := R.symm (-α)
+        ContDiff ℝ ∞ S ∧ (∀ x, inner ℝ (S x) (N x) = 0) ∧
+          (∀ x, 3 ≤ ‖x‖ → S x = u) ∧ (∀ x, S x = 0 ↔ x = pos ∨ x = neg) ∧ pos ≠ neg ∧
+          (HasFDerivAt S (fderiv ℝ S pos) pos ∧ ∀ h, ‖fderiv ℝ S pos h‖ = ‖h‖) ∧
+          (HasFDerivAt S (fderiv ℝ S neg) neg ∧ ∀ h, ‖fderiv ℝ S neg h‖ = ‖h‖) ∧
+          ∃ Bpos Bneg : WithLp 2 (X × ℝ) ≃ₗ[ℝ] WithLp 2 (X × ℝ),
+            (∀ (h : X) (t : ℝ), Bpos (WithLp.toLp 2 (h,t)) =
+              fderiv ℝ S pos h + t • N pos) ∧
+            (∀ (h : X) (t : ℝ), Bneg (WithLp.toLp 2 (h,t)) =
+              fderiv ℝ S neg h + t • N neg) ∧
+            Bpos.toLinearMap.det = -((-1 : ℝ) ^ Module.finrank ℝ X) * R.toLinearMap.det ∧
+            Bneg.toLinearMap.det = -R.toLinearMap.det := by
+  obtain ⟨N, hN, hunit, hout, hreg⟩ := exists_smooth_spherical_bubble_precomp X R
+  refine ⟨N, hN, hunit, hout, hreg, ?_⟩
+  intro α hα u S pos neg
+  let W := WithLp 2 (X × ℝ)
+  let um := WithLp.toLp 2 (-α, (0 : ℝ))
+  have hu : ‖u‖ = 1 := (WithLp.norm_toLp_fst 2 X ℝ α).trans hα
+  have hum : um = -u := by
+    change WithLp.toLp 2 (-α, (0 : ℝ)) = WithLp.toLp 2 (-α, -(0 : ℝ))
+    rw [neg_zero]
+  obtain ⟨hpre, kp, hkp, hkpval⟩ := hreg α hα
+  obtain ⟨hpre', km, hkm, hkmval⟩ := hreg (-α) ((norm_neg α).trans hα)
+  have hNp : N pos = u := (hpre pos).mpr rfl
+  have hNm : N neg = um := (hpre' neg).mpr rfl
+  have hconst : ContDiff ℝ ∞ (fun _ : X ↦ u) := contDiff_const
+  have hs : ContDiff ℝ ∞ S := hconst.sub ((hconst.inner ℝ hN).smul hN)
+  have hval (x : X) := unit_sphere_pole_section_values u (N x) hu (hunit x)
+  have hcollar (x : X) (hx : 3 ≤ ‖x‖) : S x = u := by
+    apply (hval x).2.2.2
+    rw [hout x hx]
+    simp [u, WithLp.prod_inner_apply]
+  have hzeros (x : X) : S x = 0 ↔ x = pos ∨ x = neg := by
+    have hm : N x = -u ↔ x = neg := by rw [← hum]; exact hpre' x
+    exact (hval x).2.2.1.trans (or_congr (hpre x) hm)
+  have hne : pos ≠ neg := by
+    intro he
+    have hbad : α = -α := R.symm.injective he
+    have hh := congrArg (inner ℝ α) hbad
+    change inner ℝ α α = inner ℝ α (-α) at hh
+    rw [inner_neg_right, real_inner_self_eq_norm_sq, hα] at hh
+    norm_num at hh
+  let Dp := (ℝ ∙ u)ᗮ.subtypeL.comp kp.toContinuousLinearEquiv.toContinuousLinearMap
+  let Dm := (ℝ ∙ um)ᗮ.subtypeL.comp km.toContinuousLinearEquiv.toContinuousLinearMap
+  have hpp : N pos = (1 : ℝ) • u := by rw [one_smul]; exact hNp
+  have hmm : N neg = (-1 : ℝ) • u := by rw [neg_one_smul]; exact hNm.trans hum
+  have hp : HasFDerivAt S (-Dp) pos := by
+    simpa only [neg_smul, one_smul] using
+      hasFDerivAt_unit_pole_projection hkp (Eventually.of_forall hunit) hu hpp (Or.inl rfl)
+  have hm : HasFDerivAt S Dm neg := by
+    simpa only [neg_neg, one_smul] using
+      hasFDerivAt_unit_pole_projection hkm (Eventually.of_forall hunit) hu hmm (Or.inr rfl)
+  have hdp (h : X) : fderiv ℝ S pos h = -(kp h : W) := DFunLike.congr_fun hp.fderiv h
+  have hdm (h : X) : fderiv ℝ S neg h = (km h : W) := DFunLike.congr_fun hm.fderiv h
+  refine ⟨hs, fun x ↦ (hval x).2.1, hcollar, hzeros, hne,
+    ⟨hp.differentiableAt.hasFDerivAt, fun h ↦ (congrArg norm (hdp h)).trans
+      ((norm_neg (kp h : W)).trans (kp.norm_map h))⟩,
+    ⟨hm.differentiableAt.hasFDerivAt, fun h ↦ (congrArg norm (hdm h)).trans (km.norm_map h)⟩, ?_⟩
+  obtain ⟨Cp, Cm, hCp, hCm, _, _, _, hdetp, hdetm⟩ :=
+    exists_stabilized_bubble_pole_blocks_with_determinants α hα 1 zero_lt_one
+  let j := WithLp.linearEquiv 2 ℝ (X × ℝ)
+  let G₀ := R.toLinearEquiv.prodCongr (LinearEquiv.refl ℝ ℝ)
+  let G := (j.trans G₀).trans j.symm
+  have hdetG : G.toLinearMap.det = R.toLinearMap.det := by
+    calc
+      _ = G₀.toLinearMap.det := LinearMap.det_conj G₀.toLinearMap j.symm
+      _ = _ := by
+        change (R.toLinearMap.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).det = _
+        rw [LinearMap.det_prodMap, LinearMap.det_id, mul_one]
+  have hdet (C : W ≃ₗ[ℝ] W) :
+      (G.trans C).toLinearMap.det = C.toLinearMap.det * R.toLinearMap.det := by
+    change (C.toLinearMap.comp G.toLinearMap).det = _
+    rw [LinearMap.det_comp, hdetG]
+  have hpack (v b : X) (s t : ℝ) : WithLp.toLp 2 (v + t • b,s) =
+      WithLp.toLp 2 (v,s) + t • WithLp.toLp 2 (b,(0 : ℝ)) := by
+    change WithLp.toLp 2 (v + t • b,s) = WithLp.toLp 2 (v + t • b,s + t • (0 : ℝ))
+    rw [smul_zero, add_zero]
+  have hpval (h : X) : fderiv ℝ S pos h = WithLp.toLp 2
+      (-(R h - inner ℝ α (R h) • α), -inner ℝ α (R h)) := by
+    calc
+      _ = -(kp h : W) := hdp h
+      _ = -(WithLp.toLp 2 (R h - inner ℝ α (R h) • α, inner ℝ α (R h))) :=
+        congrArg Neg.neg (hkpval h)
+      _ = _ := rfl
+  have hmval (h : X) : fderiv ℝ S neg h = WithLp.toLp 2
+      (R h - inner ℝ α (R h) • α, -inner ℝ α (R h)) := by
+    rw [hdm, hkmval]
+    simp only [inner_neg_left, neg_smul, smul_neg, neg_neg]
+  refine ⟨G.trans Cp, G.trans Cm, ?_, ?_, ?_, ?_⟩
+  · intro h t
+    change Cp (WithLp.toLp 2 (R h,t)) = _
+    rw [hCp, hpval, hNp]
+    simpa only [inv_one, neg_one_smul, neg_one_mul] using
+      hpack (-(R h - inner ℝ α (R h) • α)) α (-inner ℝ α (R h)) t
+  · intro h t
+    change Cm (WithLp.toLp 2 (R h,t)) = _
+    rw [hCm, hmval, hNm]
+    simpa only [inv_one, one_smul, neg_one_mul, smul_neg, sub_eq_add_neg] using
+      hpack (R h - inner ℝ α (R h) • α) (-α) (-inner ℝ α (R h)) t
+  · rw [hdet, hdetp, inv_one]
+  · rw [hdet, hdetm, inv_one, one_pow, neg_one_mul]
+
+end CriticalEmbedding.Stress
