@@ -1,0 +1,112 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796750098390",
+  "timestamp_utc": "2026-12-08T17:20:14Z",
+  "commit_sha": "beff78e601c816ceb60c0f58d8bd5da931ffb3d3",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Stress.ReferenceNormalSectionApproximation",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayPhysicalElection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Stress.exists_global_finite_prescribed_bubble_zero_index_sum_in",
+    "CriticalEmbedding.Stress.exists_global_even_dim_k_bubble_pairs_in",
+    "CriticalEmbedding.Stress.exists_global_even_dim_k_bubble_pairs_with_transverse_zero_set_in",
+    "CriticalEmbedding.Stress.exists_global_even_dim_prescribed_bubble_zero_index_sum_in",
+    "CriticalEmbedding.Stress.exists_global_even_dim_component_bubble_zero_index_adjustment_in",
+    "CriticalEmbedding.Stress.horizontalStart_of_nonvanishing_stabilized_normal_section",
+    "CriticalEmbedding.Stress.exists_global_even_dim_finite_component_bubble_zero_index_adjustment_in",
+    "CriticalEmbedding.Stress.exists_global_even_dim_normal_sections_with_balanced_component_indices",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_natural_stress_physical_ball",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_physical_bad_projection_null_and_election",
+    "CriticalEmbedding.Stress.stabilized_relative_zero_index_comparison_of_columns",
+    "CriticalEmbedding.Stress.contMDiff_stabilized_residual_normal_projection",
+    "CriticalEmbedding.Stress.exists_smooth_nonvanishing_stabilized_residual_section_eqOn",
+    "CriticalEmbedding.Stress.finrank_stabilized_residual_normal_space",
+    "CriticalEmbedding.Stress.exists_local_stabilized_residual_normal_isometry_coordinates",
+    "CriticalEmbedding.Stress.exists_local_stabilized_residual_section_coordinates",
+    "CriticalEmbedding.Stress.exists_stabilized_normal_sections_with_original_zero_indices",
+    "CriticalEmbedding.Stress.exists_component_preserving_equiv_of_balanced_zero_indices",
+    "CriticalEmbedding.Stress.stabilized_relative_zero_index_reparametrize_of_columns",
+    "CriticalEmbedding.Stress.exists_stabilized_relative_zero_index_coordinates_with_baseline",
+    "CriticalEmbedding.Stress.stabilized_relative_zero_index_of_residual_coordinates",
+    "CriticalEmbedding.Stress.exists_local_stabilized_residual_zero_index_coordinates",
+    "CriticalEmbedding.Stress.stabilized_relative_zero_index_eq_of_preconnected_frame",
+    "CriticalEmbedding.Stress.stabilized_relative_zero_index_eq_in_fixed_chart",
+    "CriticalEmbedding.Stress.exists_continuous_stabilized_residual_frame",
+    "CriticalEmbedding.Stress.exists_fixed_chart_stabilized_residual_frame",
+    "CriticalEmbedding.Stress.exists_constant_stabilized_residual_index_calibration",
+    "CriticalEmbedding.Stress.exists_fixed_chart_stabilized_residual_zero_index_calibration",
+    "CriticalEmbedding.Stress.exists_local_stabilized_residual_index_calibration",
+    "CriticalEmbedding.Stress.fderiv_comp_extChartAt_symm_range_eq_mvfderiv_range",
+    "CriticalEmbedding.Stress.exists_smooth_stabilized_residual_section_preserving_zero_germs",
+    "CriticalEmbedding.Stress.horizontalStart_of_continuous_nonvanishing_stabilized_normal_section",
+    "CriticalEmbedding.Stress.exists_local_transverse_zero_linearization_homotopy",
+    "CriticalEmbedding.Stress.exists_stabilized_residual_section_linearization_homotopy",
+    "CriticalEmbedding.Stress.exists_small_sphere_normalized_map_homotopic_linearization",
+    "CriticalEmbedding.Stress.joined_one_real_specialLinearGroup",
+    "CriticalEmbedding.Stress.joined_one_real_generalLinearGroup_pos",
+    "CriticalEmbedding.Stress.exists_normalized_linear_equiv_sphere_homotopy",
+    "CriticalEmbedding.Stress.joined_one_real_specialOrthogonalGroup",
+    "CriticalEmbedding.Stress.exists_continuous_stabilized_residual_section_of_coordinate_replacement",
+    "CriticalEmbedding.Stress.exists_smooth_stabilized_residual_section_of_coordinate_replacement",
+    "CriticalEmbedding.Stress.stabilized_relative_zero_index_eq_in_maximal_chart",
+    "CriticalEmbedding.Stress.exists_maximal_chart_stabilized_residual_zero_index_calibration",
+    "CriticalEmbedding.Stress.exists_smooth_stabilized_residual_section_of_linear_coordinate_replacement"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Stress/ReferenceNormalSectionApproximation.lean": {
+      "bytes": 488982,
+      "git_blob_sha": "408fd42d60e3813faa4723712574ca2b9d112894"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayPhysicalElection.lean": {
+      "bytes": 22704,
+      "git_blob_sha": "e31bc1b153e2485890a0240a0ee9aa07736e330b"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Stress.ReferenceNormalSectionApproximation CriticalEmbedding.Stress.ReferenceNormalSprayPhysicalElection",
+      "exit_code": 0,
+      "duration_sec": 295.92,
+      "output_bytes": 227121
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.46,
+      "output_bytes": 117424
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 337.45
+}
