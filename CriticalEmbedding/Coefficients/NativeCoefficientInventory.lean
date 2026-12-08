@@ -51,7 +51,9 @@ theorem integer_named_primary {n : ℕ} {pos : 0<n} {R : Type*} {Nmin : Fin 2 �
       ![z.elementary a (.inr (l,0),j),z.elementary a (.inr (l,1),j),
         z.elementary a (.inr (l,0),j)+z.elementary a (.inr (l,1),j)] i := by
   let N : ℚ := z.masterScale a
-  have hn : N ≠ 0 := by exact_mod_cast (z.masterPositive a).1.ne'
+  have hn : N ≠ 0 := by
+    change (z.masterScale a : ℚ) ≠ 0
+    exact_mod_cast (z.masterPositive a).1.ne'
   let e (i : Fin 2) (s : Bank n) : ℚ := if s = .inr (l,i) then 1 else 0
   let x (s : Bank n) : ℚ := (z.elementary a (s,j) : ℚ)/N
   have read (k : Fin 2) : ∑ s, e k s*x s = x (.inr (l,k)) := by simp [e,ite_mul]
@@ -83,7 +85,7 @@ def initialMasterChoices (n : ℕ) : MasterChoices n :=
 abbrev nativeCoefficientThreshold (Cdrop : ℕ) :=
   max (6400*(12000000+1)) (max (max (sparseCommonTail 6000000000) (absoluteBoundedSparseGramFee 6000000000).choose)
     (max (absoluteComplexStallRealFee 0).choose (max (max 36 (4*Cdrop+4))
-      (max exists_released_layout.choose FundedPrefixInventory.exists_full_reserve.choose))))
+      (max exists_released_layout.choose FundedPrefixInventory.exists_full_reserve.{0}.choose))))
 
 /-- The material and chart inventory, with the last held label fixed
 at a real unrelated slot before the code and detector elections. -/
@@ -100,19 +102,20 @@ structure NativeInventory (I : ModelWithCorners ℝ E H) (M : Type*) [Topologica
 theorem exists_native_inventory (pos : 0<n) (Cdrop : ℕ) (hn : nativeCoefficientThreshold Cdrop ≤ n)
     (U : M → Set M) (hU : ∀ c, U c ∈ 𝓝 c) :
     ∃ D : NativeInventory I M n pos, ∀ c, tsupport (D.atlas.bump c : M → ℝ) ⊆ U c := by
-  have ht : max exists_released_layout.choose FundedPrefixInventory.exists_full_reserve.choose ≤ n := by
+  have ht : max exists_released_layout.choose FundedPrefixInventory.exists_full_reserve.{0}.choose ≤ n := by
     dsimp [nativeCoefficientThreshold] at hn; omega
   obtain ⟨s,o,_⟩ := exists_released_layout.choose_spec n (by omega) pos
-  obtain ⟨reserve⟩ := FundedPrefixInventory.exists_full_reserve.choose_spec n (by omega) pos rfl o
+  obtain ⟨reserve⟩ := FundedPrefixInventory.exists_full_reserve.{0}.choose_spec n (by omega) pos rfl o
   obtain ⟨A,hA⟩ := exists_subordinate_finiteJetAtlas (I := I) U hU
   let f := (n-1).choose 2-1
   have hdim : 2 ≤ n-1 := by dsimp [nativeCoefficientThreshold] at hn; omega
   have hq : f+1 = (n-1).choose 2 := by
     have : 0 < (n-1).choose 2 := Nat.choose_pos hdim
     dsimp [f]; omega
-  let o' := (finCongr hq).trans o
-  let pulse := ordinaryName (reserve ⟨0,by positivity⟩)
-  let name := (Equiv.swap (Fin.last f) (o'.symm pulse)).trans o'
+  let o' : Fin (f+1) ≃ FullPositions n pos (Fin s) := (finCongr hq).trans o
+  let pulse : FullPositions n pos (Fin s) := ordinaryName (reserve ⟨0,by positivity⟩)
+  let name : Fin (f+1) ≃ FullPositions n pos (Fin s) :=
+    (Equiv.swap (Fin.last f) (o'.symm pulse)).trans o'
   have he : name (Fin.last f) = pulse := by simp [name]
   exact ⟨⟨s,f,hq,name,reserve,he,A⟩, hA⟩
 
