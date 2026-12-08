@@ -1083,10 +1083,10 @@ private theorem terminal_tensor_floor_from_full_stress
     κ * ‖v‖ = (α * ‖v‖) / (1 + ‖R‖) := by dsimp only [κ, R]; ring
     _ ≤ ‖normalHessianPair v T‖ := (div_le_iff₀ positive).mpr (by simpa only [mul_comm (1 + ‖R‖)] using h')
 
+open CriticalEmbedding.Coefficients.NativeStress in
 /-- The same complete packet in two named normal coordinates differs by
 one Euclidean output isometry. This isometry is fixed before the two
 component operators and every stress on which they are evaluated. -/
-open CriticalEmbedding.Coefficients.NativeStress in
 private theorem native_complete_packet_output_isometry {N m h r : ℕ}
     {V : Type*} [AddCommGroup V] [Module ℝ V]
     (oldNames newNames : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
