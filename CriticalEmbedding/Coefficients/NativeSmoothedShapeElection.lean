@@ -15220,6 +15220,209 @@ theorem fixed_center_gaussian_observer_price {X:Type*}
   apply mul_le_mul_of_nonneg_left _ (pow_nonneg hd.1.le k)
   exact priced.trans_eq (by dsimp [B];ring)
 
+abbrev FrozenGaussianTuple (n:ℕ) :=
+  StrongDual ℝ (CriticalEmbedding.E n) × (ChartForm (CriticalEmbedding.E n) ×
+    (ChartForm (CriticalEmbedding.E n) × (CriticalEmbedding.E (criticalDim n) ×
+      CriticalEmbedding.E (criticalDim n))))
+
+/-- Width and material density are fixed at this site. Frequency, both
+quadratic forms, both ground vectors and the observation offset still
+enter the nonlinear Gaussian together. -/
+def groundFixedWidthSlot (rate value:ℝ) (positive:0<rate)
+    (slot:(Model×Model)⊕Option Model) (radius width density gain:ℝ)
+    (p:FrozenGaussianTuple n×Model) : ℝ :=
+  gain*cutTranslatedPacketSlot (groundParameterMenu n rate value positive) slot radius
+    (((width,density/gain),p.1),p.2)
+
+theorem groundFixedWidthSlot_prices (rate value:ℝ) (positive:0<rate)
+    (ν:ℝ) (hν:0<ν) (test:Fin n) (slot:(Model×Model)⊕Option Model)
+    (J:ℕ) (d:ℝ) (hd:d∈Ioc (0:ℝ) 1) (density gain:ℝ) (gp:0<gain) :
+    let menu:=groundParameterMenu n rate value positive
+    let slotRead:=groundFixedWidthSlot rate value positive slot (d^ν) d density gain
+    let price:=2*gain*groundParameterPrice rate value positive ν hν test slot J 0
+    ContDiff ℝ ∞ slotRead ∧ 0<price ∧
+    ∀G:FrozenGaussianTuple n,((d,density/gain),G)∈menu.parameters →
+    ∀Y:Model,∀j≤J,‖iteratedFDeriv ℝ j slotRead (G,Y)‖≤price*Real.exp (-(rate/2)*‖Y‖^2) := by
+  intro menu slotRead price
+  let add:GroundParameterSpace n×Model:=(((d,density/gain),0),0)
+  let L:(FrozenGaussianTuple n×Model)→L[ℝ](GroundParameterSpace n×Model):=
+    ((ContinuousLinearMap.inr ℝ (ℝ×ℝ) (FrozenGaussianTuple n)).comp
+      (ContinuousLinearMap.fst ℝ _ Model)).prod (ContinuousLinearMap.snd ℝ _ Model)
+  let cut:=cutTranslatedPacketSlot menu slot (d^ν)
+  let uncut:=translatedPacketSlot menu slot
+  have cs:ContDiff ℝ ∞ cut:=cutTranslatedPacketSlot_regular menu test slot _
+  have us:ContDiff ℝ ∞ uncut:=by
+    rw [show uncut=cutTranslatedPacketSlot menu slot 0 from (cut_slot_at_zero menu test slot).symm]
+    exact cutTranslatedPacketSlot_regular menu test slot _
+  have embed(p:FrozenGaussianTuple n×Model):add+L p=(((d,density/gain),p.1),p.2):=by simp [add,L]
+  have nL:‖L‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
+    change max (max ‖(0:ℝ×ℝ)‖ ‖p.1‖) ‖p.2‖≤1*max ‖p.1‖ ‖p.2‖
+    simp)
+  have identity:slotRead=gain • (fun p:FrozenGaussianTuple n×Model=>cut (add+L p)):=by
+    funext p;rw [Pi.smul_apply,embed];rfl
+  have js:ContDiff ℝ ∞ (fun p:FrozenGaussianTuple n×Model=>cut (add+L p)):=
+    cs.comp (contDiff_const.add L.contDiff)
+  have early:0<groundParameterPrice rate value positive ν hν test slot J 0:=
+    (ground_parameter_slot_prices rate value positive ν hν test slot J 0).choose_spec.1
+  refine ⟨by rw [identity];exact js.const_smul _,mul_pos (mul_pos (by norm_num) gp) early,?_⟩
+  intro G hG Y j hj
+  let p:FrozenGaussianTuple n×Model:=(G,Y)
+  let B:=groundParameterPrice rate value positive ν hν test slot J 0*Real.exp (-(rate/2)*‖Y‖^2)
+  have prices:=(ground_parameter_slot_prices rate value positive ν hν test slot J 0).choose_spec.2
+    _ hG Y j hj
+  have unc:‖iteratedFDeriv ℝ j uncut (add+L p)‖≤B:=by simpa only [embed] using prices.1
+  have diff:‖iteratedFDeriv ℝ j (cut-uncut) (add+L p)‖≤B:=by
+    rw [embed];simpa only [pow_zero,one_mul] using prices.2 d hd
+  rw [iteratedFDeriv_sub_apply (cs.contDiffAt.of_le (by simp)) (us.contDiffAt.of_le (by simp))] at diff
+  have both:‖iteratedFDeriv ℝ j cut (add+L p)‖≤B+B:=by
+    calc
+      _=‖(iteratedFDeriv ℝ j cut (add+L p)-iteratedFDeriv ℝ j uncut (add+L p))+
+          iteratedFDeriv ℝ j uncut (add+L p)‖:=by rw [sub_add_cancel]
+      _≤_:= (norm_add_le _ _).trans (add_le_add diff unc)
+  have slice:=material_affine_slice_jet cut cs add L p j
+  rw [identity,iteratedFDeriv_const_smul_apply' (js.contDiffAt.of_le (by simp)),norm_smul,
+    Real.norm_eq_abs,abs_of_pos gp,slice]
+  apply (mul_le_mul_of_nonneg_left ((iteratedFDeriv ℝ j cut (add+L p)).norm_compContinuousLinearMap_le
+    (fun _:Fin j=>L)) gp.le).trans
+  simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+  apply (mul_le_mul_of_nonneg_left ((mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) nL)).trans both) gp.le).trans_eq
+  dsimp only [price,B];ring
+
+private theorem fixed_center_observer_jet_eq (f:Model→ℝ) (regular:ContDiff ℝ ∞ f)
+    (c Y:Model) (d:ℝ) (positive:0<d) (m:ℕ) :
+    iteratedFDeriv ℝ m (fun q:Model=>f (d⁻¹ • (q-c))) (c+d • Y)=
+      (d⁻¹)^m • iteratedFDeriv ℝ m f Y := by
+  let L:=d⁻¹ • ContinuousLinearMap.id ℝ Model
+  let offset:=-(d⁻¹ • c)
+  have mk(q:Model):offset+L q=d⁻¹ • (q-c):=by
+    change -(d⁻¹ • c)+d⁻¹ • q=_
+    rw [smul_sub];abel
+  have point:offset+L (c+d • Y)=Y:=by
+    rw [mk,add_sub_cancel_left,smul_smul,inv_mul_cancel₀ positive.ne',one_smul]
+  have eqn:=material_affine_slice_jet f regular offset L (c+d • Y) m
+  rw [point] at eqn
+  simp only [mk] at eqn
+  rw [eqn]
+  apply ContinuousMultilinearMap.ext
+  intro args
+  change (iteratedFDeriv ℝ m f Y) (fun j=>d⁻¹ • args j)=(d⁻¹)^m • (iteratedFDeriv ℝ m f Y) args
+  simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
+    (iteratedFDeriv ℝ m f Y).toMultilinearMap.map_smul_univ (fun _:Fin m=>d⁻¹) args
+
+/-- Cubature of one of the four actual Hermitian slots uses a single
+rule at the fixed spatial site. Its derivatives may run over the
+whole observer space. The spatial price keeps the original Gaussian
+tail, including for observation points far from the center. -/
+theorem ReachedGaussianPartition.unit_fixed_moment_slot
+    (order:ℕ) (i:↥E₀.labels) (a:Fin (R i.val).packet.count)
+    (cut:(R i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate)
+    (early:(R i.val).packet.PolynomialGaussianBounds (R i.val).packet.samplingRadius rate value)
+    (body:∀θ:nativeMomentBody (R i.val).packet.arity,θ.val∈(R i.val).packet.commonBody)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (hp:0<h)
+    (admitted:E₀.admitsBand R order par x h i a) (test:Fin n)
+    (slot:(Model×Model)⊕Option Model) (degree slots m:ℕ) (cost coord:ℝ)
+    (paid:(R i.val).packet.FrozenMomentResponses degree m cost coord)
+    (rule:NativeFixedMomentPacket (R i.val).packet.arity degree slots) :
+    let P:=(R i.val).packet
+    let G:=E₀.gaussian R order i
+    let ν:=2*par.β/x
+    let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
+    let unit:=powerGaussianCoefficients G ν (physical_band_radius par band).1
+      (physical_band_radius par band).2.1 (E₀.unitPacket R order i a)
+    let actual:=originalPositionMenu Q a unit
+    let d:=Real.sqrt (h^x)
+    let J:=degree+1+m
+    let gain:=max 1 (P.density a:ℝ)
+    let profile:=2*gain*groundParameterPrice rate value positive ν (physical_band_radius par band).1 test slot J 0
+    let fee:=(nativeMomentHaar P.arity).real univ*
+      (2*(m.factorial:ℝ)*((J.factorial:ℝ)*profile*(max 1 cost)^J*coord^J)*
+        coord^(degree+1)/(degree.factorial:ℝ))
+    ∀c∈(E₀.equation R i).domain,∀Y:Model,
+      let jets:=fun θ:nativeMomentBody P.arity=>iteratedFDeriv ℝ m
+        (fun z:Model=>cutTranslatedPacketSlot actual slot (h^par.β) ((θ.val,(d,c)),d⁻¹ • (z-c))) (c+d • Y)
+      (h^x)^m*‖rule.atoms.read jets-∫θ,jets θ ∂(nativeMomentHaar P.arity)‖≤
+        d^m*(fee*P.samplingRadius^(degree+1)*Real.exp (-(rate/2)*‖Y‖^2)) := by
+  classical
+  intro P G ν Q unit actual d J gain profile fee c hc Y jets
+  let density:ℝ:=P.density a
+  have gp:0<gain:=zero_lt_one.trans_le (le_max_left _ _)
+  have dd:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+  have legal:d∈Ioc (0:ℝ) 1:=⟨dd,admitted.1⟩
+  have window:c∈P.window:=(R i.val).subset hc
+  let response:=groundFixedWidthSlot rate value positive slot (d^ν) d density gain
+  obtain ⟨smooth,pricePos,charged⟩:=groundFixedWidthSlot_prices rate value positive
+    ν (physical_band_radius par band).1 test slot J d legal density gain gp
+  let tail:=Real.exp (-(rate/2)*‖Y‖^2)
+  have densityBound:|density|≤gain:=by rw [abs_of_nonneg (P.density a).property];exact le_max_right _ _
+  have price (θ:nativeMomentBody P.arity) (t:ℝ) (ht:t∈Icc (0:ℝ) P.samplingRadius) (k:ℕ) (hk:k≤J):
+      let mark:=P.sheetPolynomial a 1 (c,(P.original a).offset c+t • θ.val a) d
+      ‖iteratedFDeriv ℝ k response ((mark.frequency,(mark.damping,(mark.chirp,
+        (mark.realCoeff 0,mark.imagCoeff 0)))),Y)‖≤profile*tail:=by
+    intro mark
+    obtain ⟨floor,size⟩:=early c window a t ht ⟨θ.val a,body θ a (mem_univ a)⟩ d
+    let marked:PolynomialMark (Fin 1) n (criticalDim n):={mark with weight:=density}
+    have member:=normalizedGroundParameter_mem gain rate value marked gp
+      (by change |d|≤1;rw [abs_of_pos dd];exact legal.2) densityBound size floor
+    exact charged _ member Y k hk
+  let marked:=fun θ:nativeMomentBody P.arity=>P.sheetPolynomial a 1
+    (c,(P.original a).offset c+P.samplingRadius • θ.val a) d
+  let offsetJets:=fun θ:nativeMomentBody P.arity=>
+    let g:=marked θ
+    iteratedFDeriv ℝ m (fun u:Model=>response ((g.frequency,(g.damping,(g.chirp,
+      (g.realCoeff 0,g.imagCoeff 0)))),u)) Y
+  have cubature:=paid a c window d slots rule response smooth Y (profile*tail)
+    (mul_nonneg pricePos.le (Real.exp_pos _).le) price
+  change ‖rule.atoms.read offsetJets-∫θ,offsetJets θ ∂(nativeMomentHaar P.arity)‖≤_ at cubature
+  have step:=E₀.sharedTargets R order 0 0
+  let row:=step.coefficient R E₀ order 0 0 i a
+  have thick:c∈row.compactCenters:=interior_subset ((step.thick R E₀ order 0 0 i a) (subset_closure hc))
+  have rad:d^ν=h^par.β:=((physical_band_radius par band).2.2 h hp).1
+  have equal (θ:nativeMomentBody P.arity) :
+      (fun u:Model=>cutTranslatedPacketSlot actual slot (h^par.β) ((θ.val,(d,c)),u)) =
+        fun u:Model=>let g:=marked θ
+          response ((g.frequency,(g.damping,(g.chirp,(g.realCoeff 0,g.imagCoeff 0)))),u) := by
+    let p:=(θ.val,(d,c))
+    let name:=actual.mark p
+    have raw:=((step.coefficient_original_parameters R E₀ order 0 0 i a).1 ⟨θ.val,body θ⟩ c thick d).eq_of_nhds
+    have wid:name.width=d:=congrArg PolynomialMark.width raw
+    have wt₀:(unit.raw p).weight=1:=congrArg PolynomialMark.weight raw
+    have wt:name.weight=density:=by
+      change (E₀.unitPacket R order i a).density p*(unit.raw p).weight=density
+      rw [(E₀.unitPacket_cylinder R order i a).2,wt₀,mul_one]
+    have tuple:(name.frequency,(name.damping,(name.chirp,(name.realCoeff 0,name.imagCoeff 0))))=
+        ((marked θ).frequency,((marked θ).damping,((marked θ).chirp,
+          ((marked θ).realCoeff 0,(marked θ).imagCoeff 0)))):=by
+      exact congrArg (fun g:PolynomialMark (Fin 1) n (criticalDim n)=>
+        (g.frequency,(g.damping,(g.chirp,(g.realCoeff 0,g.imagCoeff 0))))) raw
+    have parEq:normalizedGroundParameter gain name=
+        ((d,density/gain),((marked θ).frequency,((marked θ).damping,((marked θ).chirp,
+          ((marked θ).realCoeff 0,(marked θ).imagCoeff 0))))) :=by
+      change ((name.width,name.weight/gain),_)=_;rw [wid,wt,tuple]
+    funext u
+    rw [←rad,ground_parameter_cut_slot actual rate value positive gain gp cut rfl rfl rfl
+      test slot (d^ν) p u,parEq]
+    rfl
+  have move (θ:nativeMomentBody P.arity):jets θ=(d⁻¹)^m • offsetJets θ:=by
+    let f:=fun u:Model=>cutTranslatedPacketSlot actual slot (h^par.β) ((θ.val,(d,c)),u)
+    have regular:ContDiff ℝ ∞ f:=(cutTranslatedPacketSlot_regular actual test slot _).comp
+      (contDiff_const.prodMk contDiff_id)
+    change iteratedFDeriv ℝ m (fun z:Model=>f (d⁻¹ • (z-c))) (c+d • Y)=_
+    rw [fixed_center_observer_jet_eq f regular c Y d dd m,show f=_ from equal θ]
+  have moveAll:rule.atoms.read jets-∫θ,jets θ ∂(nativeMomentHaar P.arity)=
+      (d⁻¹)^m • (rule.atoms.read offsetJets-∫θ,offsetJets θ ∂(nativeMomentHaar P.arity)):=by
+    rw [smul_sub]
+    congr 1
+    · rw [funext move]
+      exact rule.atoms.read_smul ((d⁻¹)^m) offsetJets
+    · simp only [move,integral_smul]
+  have square:d^2=h^x:=Real.sq_sqrt (Real.rpow_nonneg hp.le _)
+  rw [moveAll,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (inv_nonneg.mpr dd.le) _),
+    ←mul_assoc,←square,←mul_pow,show d^2*d⁻¹=d from by field_simp [dd.ne'] <;> ring]
+  apply mul_le_mul_of_nonneg_left _ (pow_nonneg dd.le _)
+  exact cubature.trans_eq (by dsimp only [fee];ring)
+
 /-- The four fixed-center slots of the elected physical pair use only
 the value of the original unit-sheet density. No width, angular, or
 center derivative of this density or its Gaussian parameters is
@@ -20255,6 +20458,8 @@ end PurchasedFlightSource
 #print axioms ReachedGaussianPartition.amplitude_data
 #print axioms ReachedGaussianPartition.place_tables
 #print axioms ReachedGaussianPartition.place_positive_tables
+#print axioms groundFixedWidthSlot_prices
+#print axioms ReachedGaussianPartition.unit_fixed_moment_slot
 #print axioms ReachedGaussianPartition.occupied_material_cells
 #print axioms OriginalNormalMeanIteration.reached_spatial_program
 #print axioms exists_original_mixed_price_geometry
