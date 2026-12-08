@@ -223,9 +223,9 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
   rw [←eq] at all
   have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
   have cr : ContinuousAt R c := ((continuous_apply j).continuousAt.comp (smooth.continuousOn.continuousAt (L.opened.mem_nhds h0)))
-  have near : V∩R ⁻¹' Metric.ball (R c) (r/2) ∈𝓝 c :=
+  have «near» : V∩R ⁻¹' Metric.ball (R c) (r/2) ∈𝓝 c :=
     (opV.mem_nhds atV).inter (cr (Metric.ball_mem_nhds _ (half_pos hr)))
-  obtain ⟨rad,hRad,ball⟩ := Metric.mem_nhds_iff.mp near
+  obtain ⟨rad,hRad,ball⟩ := Metric.mem_nhds_iff.mp «near»
   let K := Metric.closedBall c (rad/2)
   have kc : IsCompact K := isCompact_closedBall _ _
   have inside : K⊆V∩R ⁻¹' Metric.ball (R c) (r/2) := (Metric.closedBall_subset_ball (half_lt_self hRad)).trans ball
@@ -405,10 +405,10 @@ theorem elect_original_buffered_gaussian_rooms
     OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds e δ C code width.le radius B imm q sign y
   have late : ∀ᵐ p : Parameter, p∈Metric.ball q σ → passed p :=
     event.mono fun _ h hp => h (Metric.ball_subset_closedBall hp)
-  obtain ⟨p,near,saved,success⟩ := PersistentMaterialPoint.choose_inside volume persist (Metric.ball q σ)
+  obtain ⟨p,«near»,saved,success⟩ := PersistentMaterialPoint.choose_inside volume persist (Metric.ball q σ)
     Metric.isOpen_ball (Metric.mem_ball_self hσ) passed late
   obtain ⟨hp,test,rotation,groups,complexCharts⟩ := saved
-  refine ⟨q,hq.1,σ,hσ,p,hp.1,near,test,rotation,groups,complexCharts,pairRegular p hp.2,success,?_⟩
+  refine ⟨q,hq.1,σ,hσ,p,hp.1,«near»,test,rotation,groups,complexCharts,pairRegular p hp.2,success,?_⟩
   intro order
   exact finite_gaussian_rooms_both_signs b «D» raw z m ρ sf θ d ds e δ C code g width radius B
     spray imm q p hf hflag hsite hinner hs held groups order success

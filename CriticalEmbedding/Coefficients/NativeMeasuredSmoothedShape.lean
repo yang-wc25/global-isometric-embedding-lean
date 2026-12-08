@@ -843,7 +843,7 @@ theorem original_reference_cell_on_terminal_jet
     (paidRoom : room.sampled tensor metric coords (fun w => nominalShape basis₀ c w.1)
       (fun w => nominalJet basis₀ c w.1) Prod.snd (fun _ => sg) law support r)
     (shape : Fibre →L[ℝ] ObsOut) (deriv : Model →L[ℝ] Fibre →L[ℝ] ObsOut)
-    (near : _root_.dist (shape,deriv) (originalModel₀ terminalWidth i a center y,
+    («near» : _root_.dist (shape,deriv) (originalModel₀ terminalWidth i a center y,
       originalFast₀ terminalWidth basis₀ c a center y)≤r) :
     let w : ObsHost := (terminalMark c terminalWidth x,originalChartTensorEquiv tensor (inside mx) tested)
     room.serves tensor metric coords
@@ -864,7 +864,7 @@ theorem original_reference_cell_on_terminal_jet
   apply room.serves_late_jet tensor metric coords (fun z => packet z.1) (fun z => angular z.1)
     Prod.snd (fun _ => sg) law support r paidRoom w hit names (seeds.basis a (base w)) shape deriv
   rw [←pair]
-  exact near
+  exact «near»
 
 include hh rawSmooth in
 theorem original_reference_cell_on_terminal_jet_near
@@ -891,7 +891,7 @@ theorem original_reference_cell_on_terminal_jet_near
       (fun w => nominalJet basis₀ c w.1) Prod.snd (fun _ => sg) law support r)
     (shape : Fibre →L[ℝ] ObsOut) (deriv : Model →L[ℝ] Fibre →L[ℝ] ObsOut)
     (v : Fibre) (stressNear : ‖v-originalChartTensorEquiv tensor (inside mx) tested‖<r)
-    (near : _root_.dist (shape,deriv) (originalModel₀ terminalWidth i a center y,
+    («near» : _root_.dist (shape,deriv) (originalModel₀ terminalWidth i a center y,
       originalFast₀ terminalWidth basis₀ c a center y)<r) :
     let w : ObsHost := (terminalMark c terminalWidth x,originalChartTensorEquiv tensor (inside mx) tested)
     room.servesNear tensor metric coords
@@ -912,7 +912,7 @@ theorem original_reference_cell_on_terminal_jet_near
   apply room.servesNear_late_jet tensor metric coords (fun z => packet z.1) (fun z => angular z.1)
     Prod.snd (fun _ => sg) law support r paidRoom w hit names (seeds.basis a (base w)) shape deriv v stressNear
   rw [←pair]
-  exact near
+  exact «near»
 
 local notation "materialBody" chart i => originalCutoffBody atlas chart i
 local notation "roomShell" basis₀ chart i => unitShell basis₀ (chart i) (materialBody chart i)
@@ -1150,10 +1150,10 @@ theorem OriginalTerminalTemplates.Address.open_box (a:book.Address i side)
   have smooth := N.rowSmooth.contDiffAt (N.openDomain.mem_nhds inside)
   have first := (N.rowSmooth.fderiv_of_isOpen N.openDomain (m:=∞) (by simp)).contDiffAt
     (N.openDomain.mem_nhds inside)
-  have near : ∀ᶠ z in 𝓝 y,z∈N.domain ∧ jet z∈Metric.ball nominal r :=
+  have «near» : ∀ᶠ z in 𝓝 y,z∈N.domain ∧ jet z∈Metric.ball nominal r :=
     (N.openDomain.mem_nhds inside).inter ((smooth.continuousAt.prodMk first.continuousAt)
       (Metric.isOpen_ball.mem_nhds nearJet))
-  obtain ⟨b₁,bpos,sub⟩ := Metric.mem_nhds_iff.mp near
+  obtain ⟨b₁,bpos,sub⟩ := Metric.mem_nhds_iff.mp «near»
   let d := min b₁ (r-‖v-a.mark.2‖)
   have hd : 0<d := lt_min bpos (sub_pos.mpr nearStress)
   have paid := (T.paid a.center).2.2.2.2.2.2 z₀ a.selected (stemₗ a)
@@ -1203,7 +1203,7 @@ theorem OriginalTerminalTemplates.reached_box_with_frame
     (inShell:((terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor (inside mx) old):ObsHost)
       ∈roomShell basis₀ chart i)
     (stressNear:‖v-originalChartTensorEquiv tensor (inside mx) old‖<r)
-    (near : _root_.dist (N.row y,fderiv ℝ N.row y)
+    («near» : _root_.dist (N.row y,fderiv ℝ N.row y)
       (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
     ∃ addr:book.Address i side,addr.mark=(terminalMark (chart i) terminalWidth x,
       originalChartTensorEquiv tensor (inside mx) old) ∧ addr.readsFrame book (seeds.basis a) ∧
@@ -1218,7 +1218,7 @@ theorem OriginalTerminalTemplates.reached_box_with_frame
       tensor basis₀ i (chart i) a (charts i) materialCore inside center y hy solve hs rangeχ marked imm rad
       geom rot hd hflag hsite smooth x actual mx old
     rw [hC,hJ,←equation]
-    exact near)
+    exact «near»)
   refine ⟨addr,selected,?_,d,paid⟩
   unfold OriginalTerminalTemplates.Address.readsFrame
   simpa only [selected] using And.intro hC hJ
@@ -1244,7 +1244,7 @@ theorem OriginalTerminalTemplates.reached_box
     (inShell:((terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor (inside mx) old):ObsHost)
       ∈roomShell basis₀ chart i)
     (stressNear:‖v-originalChartTensorEquiv tensor (inside mx) old‖<r)
-    (near : _root_.dist (N.row y,fderiv ℝ N.row y)
+    («near» : _root_.dist (N.row y,fderiv ℝ N.row y)
       (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
     ∃ addr:book.Address i side,addr.mark=(terminalMark (chart i) terminalWidth x,
       originalChartTensorEquiv tensor (inside mx) old) ∧ ∃ d:ℝ,addr.Box book N y v d := by
@@ -1252,7 +1252,7 @@ theorem OriginalTerminalTemplates.reached_box
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
     (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth)
     a charts materialCore inside center y hy solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
-    x actual mx old N atN v inShell stressNear near
+    x actual mx old N atN v inShell stressNear «near»
   exact ⟨addr,hw,d₁,box⟩
 
 /-- A finite family of possible material stems is fixed in each purchased
@@ -1309,7 +1309,7 @@ theorem OriginalTerminalTemplates.Anchors.frozen_box_on_ball (l:anchors.Label i 
     {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
     (N:NormalMeanChart Fibre qFrame F₁ e₁ σ₁) (y:Model) (s:ℝ) (hs:0<s) (small:s≤r)
     (inside:Metric.ball y s⊆N.domain)
-    (near:∀ z∈Metric.ball y s,_root_.dist (N.row z,fderiv ℝ N.row z)
+    («near»:∀ z∈Metric.ball y s,_root_.dist (N.row z,fderiv ℝ N.row z)
       (outputOrbitShape (l.1.val.shape (shapeₗ i)) live.val,
        outputOrbitJet (l.1.val.jet (jetₗ i)) live.val)≤r) :
     (anchors.frozen l).Box book N y live.val.1.2 s := by
@@ -1322,7 +1322,7 @@ theorem OriginalTerminalTemplates.Anchors.frozen_box_on_ball (l:anchors.Label i 
   intro z hz sample
   have clos := max_le_iff.mp (show max
     (_root_.dist (N.row z) (outputOrbitShape (l.1.val.shape (shapeₗ i)) live.val))
-    (_root_.dist (fderiv ℝ N.row z) (outputOrbitJet (l.1.val.jet (jetₗ i)) live.val))≤r from near z hz)
+    (_root_.dist (fderiv ℝ N.row z) (outputOrbitJet (l.1.val.jet (jetₗ i)) live.val))≤r from «near» z hz)
   have test := paid (N.row z) (by simpa only [dist_eq_norm] using clos.1)
     (fderiv ℝ N.row z) (by simpa only [dist_eq_norm] using clos.2)
   have read (q:Fibre) (hq:‖q-live.val.1.2‖≤r) :=
@@ -1366,10 +1366,10 @@ theorem OriginalTerminalTemplates.Anchors.frozen_open_box (l:anchors.Label i sid
   have gate := (T.paid (A.index l.2)).2.2.2.2.2.2 z₀ (A.inside l.2 member) (A.stem l.2) stemNear
   refine ⟨t,ht,fun _ hz=>(within (sub hz)).1,?_⟩
   intro z hz sample
-  have near := max_lt_iff.mp (show max (_root_.dist (N.row z) nominal.1)
+  have «near» := max_lt_iff.mp (show max (_root_.dist (N.row z) nominal.1)
     (_root_.dist (fderiv ℝ N.row z) nominal.2)<r from (within (sub hz)).2)
-  have test := gate (N.row z) (by simpa only [dist_eq_norm] using near.1.le)
-    (fderiv ℝ N.row z) (by simpa only [dist_eq_norm] using near.2.le)
+  have test := gate (N.row z) (by simpa only [dist_eq_norm] using «near».1.le)
+    (fderiv ℝ N.row z) (by simpa only [dist_eq_norm] using «near».2.le)
   have read (q:Fibre) (hq:‖q-z₀.val.1.2‖≤r) :=
     test q (by
       change ‖q-(l.1.val.stress (shapeₗ i) Prod.snd T.null z₀.val.1:Fibre)‖≤r
@@ -1415,7 +1415,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_hit
     (inShell:((terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old):ObsHost)
       ∈roomShell basis₀ chart i)
     (stressNear:‖v-originalChartTensorEquiv tensor hx old‖<r)
-    (near:_root_.dist (N.row y,fderiv ℝ N.row y)
+    («near»:_root_.dist (N.row y,fderiv ℝ N.row y)
       (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
     ∃ l:anchors.Label i side,anchors.Hit l N y x hx (terminalMark (chart i) terminalWidth x)
       (actualAngularKernel terminalWidth x:Set (Old x)) (seeds.basis a) v := by
@@ -1442,7 +1442,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_hit
     change ‖v-adr.mark.2‖<r
     rw [atOld]
     exact stressNear
-  obtain ⟨t,box⟩ := anchors.frozen_open_box l z₀ mem N y atN v close (by rw [matches]; exact near)
+  obtain ⟨t,box⟩ := anchors.frozen_open_box l z₀ mem N y atN v close (by rw [matches]; exact «near»)
   exact ⟨l,z₀,mem,⟨carried,old,unit,ker,atOld,stressNear⟩,t,box⟩
 
 end FixedIndexedStems
@@ -1534,12 +1534,12 @@ theorem original_smoothed_orbit_cells
   refine ⟨room,hit,(paidRoom room member).1,(paidRoom room member).2,?_⟩
   intro start small stage state hstate
   let measured := physicalShapeJetAt (smoothed₀ e a centers start small stage state) y
-  have near := (inRoom start small stage state tol hstate (pay e pulseWidth ratio narrow a ha).le).le.trans fits
+  have «near» := (inRoom start small stage state tol hstate (pay e pulseWidth ratio narrow a ha).le).le.trans fits
   exact original_reference_cell_on_terminal_jet (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=e)
     tensor basis₀ metric coords i (chart i) a (charts i) body inside (centers i) y hy solve hs
     rangeχ marked imm rad geom rot hd hflag hsite smooth x atPoint mx tested r sg (law i) (support i)
-    room hit (paidRoom room member).2 measured.1 measured.2 near
+    room hit (paidRoom room member).2 measured.1 measured.2 «near»
 
 theorem FiniteGaussianChartRooms.original_preferred_orbit_book
     (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
@@ -1727,10 +1727,10 @@ theorem FiniteGaussianChartRooms.original_rank_recovery_and_sampling
     (fun i => originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
     names metric positive coords r positiveR
   refine ⟨r,positiveR,min r δ₁,lt_min positiveR hδ,min_le_left _ _,book r positiveR le_rfl,?_,?_⟩
-  · intro i w hwin late basis F near v null unit
-    exact (keep i).2 w hwin late basis F (near.trans (min_le_right _ _)) v null unit
-  · intro i w hwin late basis F near
-    exact (keep i).1 w hwin late basis F (near.trans (min_le_right _ _))
+  · intro i w hwin late basis F «near» v null unit
+    exact (keep i).2 w hwin late basis F («near».trans (min_le_right _ _)) v null unit
+  · intro i w hwin late basis F «near»
+    exact (keep i).1 w hwin late basis F («near».trans (min_le_right _ _))
 
 theorem FiniteGaussianChartRooms.original_weak_rank_recovery_and_sampling
     (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
@@ -1780,10 +1780,10 @@ theorem FiniteGaussianChartRooms.original_weak_rank_recovery_and_sampling
     names metric positive coords r positiveR
   obtain ⟨chosen,weak⟩:=book r positiveR le_rfl
   refine ⟨r,positiveR,chosen,weak,min r δ₁,lt_min positiveR hδ,min_le_left _ _,?_,?_⟩
-  · intro i w hwin late basis F near v null unit
-    exact (keep i).2 w hwin late basis F (near.trans (min_le_right _ _)) v null unit
-  · intro i w hwin late basis F near
-    exact (keep i).1 w hwin late basis F (near.trans (min_le_right _ _))
+  · intro i w hwin late basis F «near» v null unit
+    exact (keep i).2 w hwin late basis F («near».trans (min_le_right _ _)) v null unit
+  · intro i w hwin late basis F «near»
+    exact (keep i).1 w hwin late basis F («near».trans (min_le_right _ _))
 
 theorem FiniteGaussianChartRooms.original_recovery_and_sampling
     (basis₀ : Basis (Fin n) ℝ Model) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
@@ -1979,7 +1979,7 @@ private theorem funded_signed_kernel_data
     exact atPoint
   refine ⟨y,coord,inside mx,?_⟩
   intro start small stage state hstate measured
-  have near := inRoom start small stage state tol hstate (allFees a ha).le
+  have «near» := inRoom start small stage state tol hstate (allFees a ha).le
   let fixedAt (p : M) := (completeObservationMap names (Nrm p) (seeds.basis a p)).comp
     (nominalShape basis₀ (chart i) ((extChartAt IM (chart i)) p,angleMark terminalWidth p,realPhase p))
   have frozen := original_polar_frozen_packet (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
@@ -1989,8 +1989,8 @@ private theorem funded_signed_kernel_data
     frozen.1.trans (congrArg fixedAt atPoint)
   have close : ‖measured.1-fixedAt x‖≤tol := by
     rw [←zeroEq,←dist_eq_norm]
-    exact (le_max_left _ (_root_.dist measured.2 (originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y))).trans near.le
-  refine ⟨?_,near⟩
+    exact (le_max_left _ (_root_.dist measured.2 (originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y))).trans «near».le
+  refine ⟨?_,«near»⟩
   suffices proofNodes : trueNodes basis₀ metric coords chart law support r i x (inside mx) measured.1 measured.2 by
     cases requireRank with
     | false => exact proofNodes
@@ -2024,12 +2024,12 @@ private theorem funded_signed_kernel_data
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     tensor basis₀ metric coords i (chart i) a (charts i) body inside (centers i) y hy solve hs rangeχ
     marked imm rad geom rot hd hflag hsite smooth x atPoint mx tested r sg (law i) (support i)
-    room hit record measured.1 measured.2 (near.le.trans fits)
+    room hit record measured.1 measured.2 («near».le.trans fits)
   have persists := original_reference_cell_on_terminal_jet_near (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     tensor basis₀ metric coords i (chart i) a (charts i) body inside (centers i) y hy solve hs rangeχ
     marked imm rad geom rot hd hflag hsite smooth x atPoint mx tested r sg (law i) (support i)
-    room hit record measured.1 measured.2 v stressNear (near.trans_le fits)
+    room hit record measured.1 measured.2 v stressNear («near».trans_le fits)
   exact ⟨room,hit,margin,record,serves,serves.exists_signed_irrational_node (supports i) (mass i) v stressNear.le,persists⟩
 
 include hh in
@@ -4483,7 +4483,7 @@ theorem reached_affine_normal_row_price (d₁ : ℕ) (L α₀ : ℝ) (hα : 0<α
   refine ⟨Cproj,positive,?_⟩
   intro a centers start small stage state low analytic grade i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field column v unit fit S y hy inner window
-    N affine value deriv metric K early basis₀ chart tol old fast near H R
+    N affine value deriv metric K early basis₀ chart tol old fast «near» H R
   have observed : V⊆atlas.observationSet centers terminalWidth i :=
     polar_native_room_observed (U:=U) rooms a centers terminalWidth
   obtain ⟨first,slope,curve⟩ := normalized_native_shape_budget atlas centers terminalWidth small
@@ -4526,7 +4526,7 @@ theorem reached_affine_normal_row_price (d₁ : ℕ) (L α₀ : ℝ) (hα : 0<α
     simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using through.2
   have hDist : ‖fderiv ℝ field y-fast‖≤tol := by
     rw [←dist_eq_norm]
-    exact (le_max_right (_root_.dist (field y) old) _).trans near.le
+    exact (le_max_right (_root_.dist (field y) old) _).trans «near».le
   have measuredCost : (v:ℝ)*‖fderiv ℝ field y‖≤tol+‖fast‖ := by
     calc
       _ ≤ ‖fderiv ℝ field y‖ := mul_le_of_le_one_left (norm_nonneg _) unit
@@ -4831,7 +4831,7 @@ theorem reached_affine_row_on_sampled_band (flight : Bool := true) (basis₀ : B
     (fixedSourceThreshold_spec (mul_nonneg hb.le hFee) gPos (lt_min eta zero_lt_one)).1,?_⟩
   intro a ha centers start small state low order standard source exp grade smallH i native e β σ Fn Din pair
     Fbar w₀ V w frame f₀ f₁ base strength₁ moved actual field column y inner N affine value
-    deriv metric early old fast near par x label t B₁
+    deriv metric early old fast «near» par x label t B₁
   let u := β*state.amplitude^α
   obtain ⟨bw,bu,uh,ub,rootPos,_rootFits,_,_,power,pay⟩ :=
     native_flight_interpolation_window standard exp par x label.floor
@@ -4869,7 +4869,7 @@ theorem reached_affine_row_on_sampled_band (flight : Bool := true) (basis₀ : B
   have fastCost : ‖fast‖≤Kfast := (priced terminalWidth a (centers i) y inner).2
   have dnear : ‖fderiv ℝ field y-fast‖≤tol := by
     rw [←dist_eq_norm]
-    exact (le_max_right (_root_.dist (field y) old) _).trans near.le
+    exact (le_max_right (_root_.dist (field y) old) _).trans «near».le
   have cost : ‖fderiv ℝ field y‖≤tol+Kfast := by
     calc _ = ‖(fderiv ℝ field y-fast)+fast‖ := by rw [sub_add_cancel]
          _ ≤ _ := norm_add_le _ _
@@ -4903,7 +4903,7 @@ theorem reached_affine_row_on_sampled_band (flight : Bool := true) (basis₀ : B
     rw [value]
     have d : ‖field y-old‖≤tol := by
       rw [←dist_eq_norm]
-      exact (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans near.le
+      exact (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans «near».le
     calc _ = ‖(field y-old)+old‖ := by rw [sub_add_cancel]
          _ ≤ _ := norm_add_le _ _
          _ ≤ _ := add_le_add d oldFee
@@ -5077,9 +5077,9 @@ theorem reached_affine_row_on_feedback_lengths_at_source_order (basis₀ : Basis
   refine ⟨entry,he,?_⟩
   intro a ha centers start small state low order standard source exp grade cutoff i native e β σ Fn Din
     pair Fbar w₀ V w frame f₀ f₁ base strength₁ moved actual field column y hy N affine value
-    deriv metric early old fast near par x label t B₁
+    deriv metric early old fast «near» par x label t B₁
   obtain ⟨ht,_,_,cost⟩ := go a ha centers start small state low order standard source exp grade
-    cutoff column y hy N affine value deriv metric early near par x label
+    cutoff column y hy N affine value deriv metric early «near» par x label
   exact ⟨ht,cost⟩
 
 open MeasureTheory GlobalEmbedding.Offline in
@@ -5630,7 +5630,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   refine ⟨Λ,by dsimp only [Λ]; positivity,Q₁,by dsimp only [Q₁]; positivity,?_⟩
   intro a centers start small stage state low analytic i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field column O opened inside y inner hy
-    N affine value jet metric early old fast near G physicalFrame physicalRow
+    N affine value jet metric early old fast «near» G physicalFrame physicalRow
   let off := (terminalWidth:ℝ)⁻¹ • Fbar ((pull i) (centers i))
   have centered : (fun z=>(terminalWidth:ℝ)⁻¹ • G z-off)=f₁ := by
     funext z; exact (smul_sub (terminalWidth:ℝ)⁻¹ _ _).symm
@@ -5709,7 +5709,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   have paid : FullMetricRowJetPrice metric 1 K (normRow y) := (value.symm.trans eq₀) ▸ early
   have distance : ‖fderiv ℝ field y-fast‖≤tol := by
     rw [←dist_eq_norm]
-    exact (le_max_right (_root_.dist (field y) old) _).trans near.le
+    exact (le_max_right (_root_.dist (field y) old) _).trans «near».le
   have firstAt : (one:ℝ)*‖fderiv ℝ field y‖≤tol+Kfast := by
     rw [show (one:ℝ)=1 by rfl,one_mul]
     calc _ = ‖(fderiv ℝ field y-fast)+fast‖ := by rw [sub_add_cancel]
@@ -5833,13 +5833,13 @@ theorem reached_frame_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ Model)
   refine ⟨entry,positive,?_⟩
   intro a ha centers start small state low analytic enter i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field column y inner N affine value jet
-    metric early old fast near G ref row
+    metric early old fast «near» G ref row
   let O := (fun z:Model=>centers i+(terminalWidth:ℝ)•z) ⁻¹'
     Metric.ball (atlas.chart i a) (rooms.radius a/4)
   obtain ⟨_,opened,inside,contain⟩ := collars a ha centers terminalWidth small
   have yO : y∈O := contain 0 hgap.le y inner (Metric.mem_closedBall_self le_rfl)
   obtain ⟨l,rows,frames,slope,first,around⟩ := atState a centers start small stage state low
-    analytic column O opened inside y inner yO N affine value jet metric early near
+    analytic column O opened inside y inner yO N affine value jet metric early «near»
   refine ⟨l,rows,frames,slope,first,?_⟩
   intro par x label d
   have bigger : blockExponent stage≤x := by
@@ -6016,13 +6016,13 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
   refine ⟨entry,lt_min positive (fixedSourceThreshold_spec hM hg targetPos).1,?_⟩
   intro a ha centers start small state low standard source exp enter i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field column initial y inner N yN affine value jet
-    metric early old fast near G ref row
+    metric early old fast «near» G ref row
   let O := (fun z:Model=>centers i+(terminalWidth:ℝ)•z) ⁻¹'
     Metric.ball (atlas.chart i a) (rooms.radius a/4)
   obtain ⟨_,opened,inside,contain⟩ := collars a ha centers terminalWidth small
   have yO : y∈O := contain 0 hgap.le y inner (Metric.mem_closedBall_self le_rfl)
   obtain ⟨l,rowsEq,frameEq,slope,first,around⟩ := atState a centers start small stage state low
-    source.1 column O opened inside y inner yO N affine value jet metric early near
+    source.1 column O opened inside y inner yO N affine value jet metric early «near»
   refine ⟨l,rowsEq,frameEq,slope,first,?_⟩
   intro par x label d Z
   have bigger := label.floor
@@ -6362,9 +6362,9 @@ theorem reached_normal_row_with_original_fast_price (basis₀ : Basis (Fin n) �
   refine ⟨Cproj,cp,Kfast,kp,?_⟩
   intro a centers start small stage state low analytic grade i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field column v unit fit S y hy inner window
-    N affine value deriv metric K early tol old fast near H R
+    N affine value deriv metric K early tol old fast «near» H R
   have actualCost := purchase a centers start small stage state low analytic grade column v unit fit S y
-    hy inner window N affine value deriv metric K early basis₀ chart tol near
+    hy inner window N affine value deriv metric K early basis₀ chart tol «near»
   have hfast : ‖fast‖≤Kfast := (buy terminalWidth a (centers i) y (inner hy).1).2
   have hK : 0≤K := (norm_nonneg _).trans early.2.2.1
   have hP : 0≤P := zero_le_one.trans (le_max_right _ _)
@@ -6460,11 +6460,11 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
   refine ⟨Cproj,cp,Kfast,kp,?_⟩
   intro a centers start small stage state low analytic grade i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field column v unit fit S y hy inner window
-    N affine value deriv metric K early tol old fast near H R Rrow
+    N affine value deriv metric K early tol old fast «near» H R Rrow
   have level : max 1 m₁=m₁ := max_eq_right (Nat.succ_le_succ (Nat.zero_le J))
   have allowed : max 1 m₁+1≤(blocks.block (stage+1)).grade := by rw [level]; exact grade
   have actualCost := purchase a centers start small stage state low analytic allowed column v unit fit S y
-    hy inner window N affine value deriv metric K early basis₀ chart tol near
+    hy inner window N affine value deriv metric K early basis₀ chart tol «near»
   simp only [level] at actualCost
   have hfast : ‖fast‖≤Kfast := (buy terminalWidth a (centers i) y (inner hy).1).2
   have hK : 0≤K := (norm_nonneg _).trans early.2.2.1
@@ -6478,7 +6478,7 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
     ⟨actualCost.1.trans acc,fun k hk x hx => (actualCost.2 k hk x hx).trans acc⟩
   have drift : ‖fderiv ℝ N.row y-fast‖≤tol := by
     rw [deriv,←dist_eq_norm]
-    exact (le_max_right (_root_.dist (field y) old) _).trans near.le
+    exact (le_max_right (_root_.dist (field y) old) _).trans «near».le
   have center : ‖fderiv ℝ N.row y‖≤tol+Kfast := by
     calc
       _ = ‖(fderiv ℝ N.row y-fast)+fast‖ := by rw [sub_add_cancel]
@@ -6581,16 +6581,16 @@ theorem reached_spatial_row_pair_at_length (basis₀ : Basis (Fin n) ℝ Model)
   refine ⟨Cproj,cp,Kfast,kp,Kvalue,hval,?_⟩
   intro a centers start small stage state low analytic grade i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field column w₁ unit fit y d₀ hd₀ dw N
-    keep affine value deriv metric K early tol old fast near H R Rrow η hη t inside smaller fee Rjoint
+    keep affine value deriv metric K early tol old fast «near» H R Rrow η hη t inside smaller fee Rjoint
   have center : y∈Metric.closedBall y d₀ := Metric.mem_closedBall_self hd₀.le
   have withinNative : Metric.closedBall y d₀⊆V∩e.target := fun x hx=>⟨(keep hx).2,N.inside (keep hx).1⟩
   have actualJet := purchase a centers start small stage state low analytic grade column w₁ unit fit
     (Metric.closedBall y d₀) y center withinNative (Metric.closedBall_subset_closedBall dw)
-    N affine value deriv metric K early tol near
+    N affine value deriv metric K early tol «near»
   have modelBound : ‖old‖≤Kvalue := (measuredPair terminalWidth a (centers i) y (keep center).2).1
   have valueDrift : ‖N.row y-old‖≤tol := by
     rw [value,←dist_eq_norm]
-    exact (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans near.le
+    exact (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans «near».le
   have valueCenter : ‖N.row y‖≤tol+max Kvalue Kfast := by
     calc
       _ = ‖(N.row y-old)+old‖ := by rw [sub_add_cancel]
@@ -6679,7 +6679,7 @@ theorem reached_normal_row_on_purchased_subball (basis₀ : Basis (Fin n) ℝ Mo
   refine ⟨Kvalue,kval,?_⟩
   intro a centers start small stage state low analytic grade i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns y yV N yN affine value deriv
-    metric K early tol old fast near η d₀ hη hd₀
+    metric K early tol old fast «near» η d₀ hη hd₀
   have βpos : 0<β := by
     dsimp only [β]
     have ampl := state.positive
@@ -6703,12 +6703,12 @@ theorem reached_normal_row_on_purchased_subball (basis₀ : Basis (Fin n) ℝ Mo
     exact grade
   have rowPrice := purchase a centers start small stage state low analytic grade' columns w₁ unit fit
     (Metric.closedBall y rad₀) y (Metric.mem_closedBall_self pos₀.le) buffer (Metric.closedBall_subset_closedBall dw)
-    N affine value deriv metric K early tol near
+    N affine value deriv metric K early tol «near»
   have diff (z:Model) (hz:z∈Metric.closedBall y rad₀) : DifferentiableAt ℝ N.row z :=
     (N.rowSmooth.contDiffAt (N.openDomain.mem_nhds (keep hz).1)).differentiableAt (by simp)
   have first : ‖N.row y-old‖≤tol := by
     rw [value,←dist_eq_norm]
-    exact (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans near.le
+    exact (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans «near».le
   have costVal : ‖old‖≤Kvalue := (measuredPair terminalWidth a (centers i) y yV).1
   have center : ‖N.row y‖≤tol+Kvalue := by
     calc
@@ -6874,7 +6874,7 @@ theorem original_mean_reader_at_reached_row (basis₀ : Basis (Fin n) ℝ Model)
       ∀ center y:Model,let point:=center+(trm:ℝ) • y
       point∈roomBase a → ∀ F:Fibre→L[ℝ]ObsOut,‖F-originalModel₀ trm i a center y‖≤δ₁ →
         FullMetricRowJetPrice metric order K F ∧ FullMeanReaderJetPrice metric order K F := by
-  intro trm a i center y point inner F near
+  intro trm a i center y point inner F «near»
   have cut : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
     simpa only [←charts i] using atlas.supportCutoff i
   have big : point∈Metric.closedBall (atlas.chart i a) (rooms.radius a) :=
@@ -6986,17 +6986,17 @@ theorem reached_partitioned_mean_forcing_price (basis₀ : Basis (Fin n) ℝ Mod
   refine ⟨Kvalue,hval,?_⟩
   intro a centers start small stage state low analytic grade i native e β σ Fn Din pair Fbar w₀ V w
     frame f₀ f₁ base strength₁ moved actual field column y yV N yN affine value deriv met germ
-    tol old fast near η d₀ hη hd₀ margin I _ P es maximal c r active sub inside l owner part gain cost H fee
+    tol old fast «near» η d₀ hη hd₀ margin I _ P es maximal c r active sub inside l owner part gain cost H fee
   have tube := original_mean_reader_at_reached_row (width:=width) (pulseWidth:=pulseWidth) (names:=names)
     (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
     (seeds:=seeds) (rawSmooth:=rawSmooth) (tensor:=tensor) basis₀ chart charts solve hs rangeχ marked
     imm rad geom rot hd hsf hds hw metric m₁ δ₁ K bought terminalWidth a (centers i) y yV
   have at₀ : ‖field y-old‖≤tol := by
     rw [←dist_eq_norm]
-    exact (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans near.le
+    exact (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans «near».le
   have atCenter := tube (field y) (at₀.trans (by linarith only [hη,margin]))
   obtain ⟨δR,hR,capR,_,βR,domR,rj⟩ := rows a centers start small stage state low analytic grade column
-    y yV N yN affine value deriv metric K atCenter.1 tol near η d₀ hη hd₀
+    y yV N yN affine value deriv metric K atCenter.1 tol «near» η d₀ hη hd₀
   obtain ⟨δF,hF,_,_,_,fj⟩ := reached_normal_forcing_price_on_subball
     (width:=width) (pulseWidth:=pulseWidth) (rooms:=rooms) (hh:=hh) (place:=place)
     (U:=U) (seed:=seed) (spray:=spray) (q:=q) (doors:=doors) (rawSmooth:=rawSmooth)
@@ -7577,10 +7577,10 @@ theorem reached_forcing_plateau_at_source_order (basis₀ : Basis (Fin n) ℝ Mo
   refine ⟨entry,he,?_⟩
   intro a ha centers start small state low order standard highOrder blockExp grade cutoff i native e β σ Fn Din
     pair Fbar w₀ V w frame f₀ f₁ base strength₁ moved actual field column y hy v sg radius node
-    old fast near par x band t source
+    old fast «near» par x band t source
   obtain ⟨ht,N,aff,stress,met,val,der,dom,lim,body,forces,prices,A,B₁,_,graph⟩ :=
     go a ha centers start small state low order standard highOrder blockExp grade cutoff column y hy
-      v sg radius node near par x band
+      v sg radius node «near» par x band
   exact ⟨ht,N,aff,stress,met,val,der,dom,lim,body,forces,prices,A,B₁,graph⟩
 
 open MeasureTheory GlobalEmbedding.Offline in
@@ -8490,12 +8490,12 @@ theorem finite_normal_mean_kernel_cells_all
       rw [atPoint,nominalChartEnergy_original basis₀ (chart i) tensor g x hx] at val
       exact val
     obtain ⟨old,_,_,_,both⟩ := hits v.val v.property.1 unit
-    obtain ⟨R,inR,margin,near,_⟩ := both sg sign
+    obtain ⟨R,inR,margin,«near»,_⟩ := both sg sign
     let w : ObsHost := (terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old)
     obtain ⟨T,hT,z,l,source,cell,stress,pol,pos,scale,fee,openCell,smooth,d,hd,dom,works⟩ :=
       normal_mean_room_open_box (names:=names) (atlas:=atlas) (fields:=fields) (spray:=spray)
         (g:=g) tensor basis₀ metric coords chart i (law i) (support i) r sg R N y hy
-        (fun _=>w) continuousAt_const v.val near
+        (fun _=>w) continuousAt_const v.val «near»
     exact ⟨d,hd,w,R,inR,margin,T,hT,z,l,source,cell,stress,pol,pos,scale,fee,openCell,smooth,hd,dom,works⟩
   choose size pos cells using one
   let box (j : S) := Metric.ball y (size j) ×ˢ Metric.ball j.val (size j)
@@ -8876,7 +8876,7 @@ theorem reached_priced_normal_mean_buffer (basis₀ : Basis (Fin n) ℝ Model) (
   refine ⟨Cproj,pos,?_⟩
   intro a centers start small stage state low smoothFout analytic grade
     i native e β σ Fn Din pair Fbar field forcing w₀ V w frame f₀ f₁ moved actual
-    columns x hx y coord inner epi nodes tol fast near
+    columns x hx y coord inner epi nodes tol fast «near»
   obtain ⟨N,affine,pullEq,atN,stress,met,row,jet,force,roomsAt,payment⟩ :=
     reached_finite_normal_mean_prices_all_affine (width:=width) (pulseWidth:=pulseWidth)
       (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
@@ -8909,7 +8909,7 @@ theorem reached_priced_normal_mean_buffer (basis₀ : Basis (Fin n) ℝ Model) (
   intro K early R
   exact price a centers start small stage state low analytic grade columns v (hv.trans toOne)
     (hv.trans toWidth) S y (Metric.mem_closedBall_self v.property.le) (fun _ hz=>(covered hz).1)
-    Subset.rfl N affine row jet metric K early basis₀ chart tol near
+    Subset.rfl N affine row jet metric K early basis₀ chart tol «near»
 
 include hh in
 theorem reached_finite_normal_mean_prices_all (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
@@ -12136,7 +12136,7 @@ theorem buffered_spatial_moment (a : L) (t : MeanIntensityField A₁)
   have center (x : Model) (hx : x∈D₁.domain) : src.toTaylor.centerAmplitude t j y x=H (x,y) :=
     GaussianSourcePlan.material_centerAmplitude_eq E₀.smooth E₀.smoothDensity K ck c hc lower E₀.openBuffer
       (E₀.realization (pol:=pol)) j x y (E₀.centers x hx) (Or.inl MeasurableEmbedding.id)
-  have near : src.toTaylor.centerAmplitude t j y =ᶠ[𝓝 z] fun x=>H (x,y) :=
+  have «near» : src.toTaylor.centerAmplitude t j y =ᶠ[𝓝 z] fun x=>H (x,y) :=
     (D₁.openDomain.mem_nhds hz).mono fun x hx=>center x hx
   symm
   change (G.transport a) (((r.factorial:ℝ)⁻¹) • iteratedFDeriv ℝ r (src.toTaylor.centerAmplitude t j y) z
@@ -12147,7 +12147,7 @@ theorem buffered_spatial_moment (a : L) (t : MeanIntensityField A₁)
   have frozen : iteratedFDeriv ℝ r (fun x=>H (x,y)) z =
       (iteratedFDeriv ℝ r H (z,y)).compContinuousLinearMap (fun _=>horizontal) := by
     simpa only [grid] using material_affine_slice_jet H sh shift horizontal z r
-  rw [(near.iteratedFDeriv ℝ r).eq_of_nhds,frozen]
+  rw [(«near».iteratedFDeriv ℝ r).eq_of_nhds,frozen]
   rfl
 
 /-- Integrate each actual label and each complementary width/spatial
@@ -12409,12 +12409,12 @@ theorem OriginalTerminalTemplates.whole_haar_prices (hr:0<r)
     have common (j:I) : p j≤1+total :=
       (Finset.single_le_sum (fun k _=>(hp k).le) (Finset.mem_univ j)).trans (by linarith)
     refine ⟨1+total,by linarith,?_⟩
-    intro i side a stem move row jet near frame capped
+    intro i side a stem move row jet «near» frame capped
     let j:I := ⟨i,side,a.room⟩
     let p₀ : a.room.val.core ×ˢ orthogonalOutputActions ObsOut :=
       ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
     have fits : _root_.dist (row,jet) (a.nominalJetPair book)≤δ₀ j :=
-      near.trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)))
+      «near».trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)))
     have distRaw : _root_.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤δ₀ j :=
       max_le (move.trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)) )) fits
     have bound := bounds j a.center p₀ a.selected (stem,(row,jet)) distRaw frame capped
@@ -12519,12 +12519,12 @@ theorem OriginalTerminalTemplates.whole_haar_floor (hr:0<r)
   obtain ⟨b,posB,smallB⟩ := positive_floor_on_finset δ₀ pos₀ Finset.univ
   obtain ⟨γ,hγ,common⟩ := positive_floor_on_finset floor floorPos Finset.univ
   refine ⟨min r b,lt_min hr posB,min_le_left _ _,γ,hγ,?_⟩
-  intro i side a stem move row jet near frame upperBound lowerBound v tested
+  intro i side a stem move row jet «near» frame upperBound lowerBound v tested
   let j:I := ⟨i,side,a.room⟩
   let p₀ : a.room.val.core ×ˢ orthogonalOutputActions ObsOut :=
     ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
   have fits : _root_.dist (row,jet) (a.nominalJetPair book)≤δ₀ j :=
-    near.trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)))
+    «near».trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)))
   have distRaw : _root_.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤δ₀ j :=
     max_le (move.trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)) )) fits
   exact (common j (Finset.mem_univ j)).trans (bound j a.center p₀ a.selected
@@ -12582,9 +12582,9 @@ theorem OriginalTerminalTemplates.original_joint_haar_bounds (hr:0<r)
     (fun i=>(data i).2.2.2.1) haar compact mass strength₁ framePrice hs
   have shrink {J:ℕ} {p:ℝ} (paid:book.JointHaarPrice δA framePrice J p) :
       book.JointHaarPrice (min δA δB) framePrice J p :=
-    fun i s a row jet near=>paid i s a row jet (near.trans (min_le_left _ _))
+    fun i s a row jet «near»=>paid i s a row jet («near».trans (min_le_left _ _))
   refine ⟨min δA δB,lt_min hA hB,(min_le_left _ _).trans ar,γ,hγ,?_,M₀,hm,shrink atZero,?_⟩
-  · exact fun i s a row jet near=>lower i s a row jet (near.trans (min_le_right _ _))
+  · exact fun i s a row jet «near»=>lower i s a row jet («near».trans (min_le_right _ _))
   · intro J
     obtain ⟨p,hp,paid⟩ := all J
     exact ⟨p,hp,shrink paid⟩
@@ -12628,9 +12628,9 @@ theorem OriginalTerminalTemplates.original_whole_haar_bounds (hr:0<r)
     (fun i=>(data i).2.2.2.1) haar compact mass strength₁ framePrice hs
   have shrink {J:ℕ} {p:ℝ} (paid:book.WholeHaarPrice δA framePrice J p) :
       book.WholeHaarPrice (min δA δB) framePrice J p :=
-    fun i s a stem move row jet near=>paid i s a stem (move.trans (min_le_left _ _)) row jet (near.trans (min_le_left _ _))
+    fun i s a stem move row jet «near»=>paid i s a stem (move.trans (min_le_left _ _)) row jet («near».trans (min_le_left _ _))
   refine ⟨min δA δB,lt_min hA hB,(min_le_left _ _).trans ar,γ,hγ,?_,M₀,hm,shrink atZero,?_⟩
-  · exact fun i s a stem move row jet near=>lower i s a stem (move.trans (min_le_right _ _)) row jet (near.trans (min_le_right _ _))
+  · exact fun i s a stem move row jet «near»=>lower i s a stem (move.trans (min_le_right _ _)) row jet («near».trans (min_le_right _ _))
   · intro J
     obtain ⟨p,hp,paid⟩ := all J
     exact ⟨p,hp,shrink paid⟩
@@ -12652,7 +12652,7 @@ theorem OriginalTerminalTemplates.whole_column_restrict {δ₁ δ₂ upper:ℝ}
     {test:∀ (i:«ι») (side:Bool),book.Address i side→HaarParameter→Prop}
     (small:δ₂≤δ₁) (paid:book.WholeColumnTest δ₁ upper test) :
     book.WholeColumnTest δ₂ upper test :=
-  fun i side a stem move row jet near => paid i side a stem (move.trans small) row jet (near.trans small)
+  fun i side a stem move row jet «near» => paid i side a stem (move.trans small) row jet («near».trans small)
 
 def OriginalTerminalTemplates.AngularHaarBounds (δ₁ strength₁ upper M₀ γ:ℝ) : Prop :=
   book.WholeColumnTest δ₁ upper (fun _ side a host =>
@@ -12784,7 +12784,7 @@ theorem OriginalTerminalTemplates.tested_angular_haar_floor_of_gaussian
   let weight:=b*(1/2:ℝ)*gain
   have hw:0<weight:=mul_pos (mul_pos hb (by norm_num)) hg
   refine ⟨(weight*r)*m,mul_pos (mul_pos hw hr) hm,?_⟩
-  intro i side a stem move row jet near onto frame upperBound amplitude₀ inRange pair q₀ qNear
+  intro i side a stem move row jet «near» onto frame upperBound amplitude₀ inRange pair q₀ qNear
   let T:=book.template i side a.room
   let cell:=T.cell a.center
   let src:=T.source a.center.val
@@ -12796,11 +12796,11 @@ theorem OriginalTerminalTemplates.tested_angular_haar_floor_of_gaussian
   have hC:‖row-(a.nominalJetPair book).1‖≤r:=by
     rw [←dist_eq_norm]
     exact (le_max_left (_root_.dist row (a.nominalJetPair book).1)
-      (_root_.dist jet (a.nominalJetPair book).2)).trans (near.trans small)
+      (_root_.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
   have hD:‖jet-(a.nominalJetPair book).2‖≤r:=by
     rw [←dist_eq_norm]
     exact (le_max_right (_root_.dist row (a.nominalJetPair book).1)
-      (_root_.dist jet (a.nominalJetPair book).2)).trans (near.trans small)
+      (_root_.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
   let sg:ℝ:=if side then 1 else -1
   have node:=T.haar_box a.center live a.selected stem (move.trans small) row hC jet hD q₀ qNear
     sg (by simpa only [sg,sub_self,abs_zero] using T.positive.le)
@@ -12812,7 +12812,7 @@ theorem OriginalTerminalTemplates.tested_angular_haar_floor_of_gaussian
     amplitude₀ inRange.1 (inRange.2.trans scale) L (compact i l cell.d) μ opened regular onto node.1 frame
   have comparison (θ:L):weight*r≤sg*field θ q₀:=by
     let p:=a.gaussianRaw book (amplitude₀ • θ.val,((stem,(row,jet)),frame))
-    have gh:=bounds i side a stem move row jet near frame upperBound amplitude₀ ⟨inRange.1.le,inRange.2⟩ θ.val θ.property
+    have gh:=bounds i side a stem move row jet «near» frame upperBound amplitude₀ ⟨inRange.1.le,inRange.2⟩ θ.val θ.property
     have form:‖p.2.1‖≤amplitude:=
       (show ‖p.2.1‖≤‖p‖ from (le_max_left _ _).trans (le_max_right _ _)).trans gh.2
     have mh:=hessian p.2.1 form gh.1
@@ -12844,8 +12844,8 @@ theorem OriginalTerminalTemplates.tested_haar_floor_of_gaussian
     (bounds:book.GaussianBounds δ₁ upper λ amplitude) :
     ∃ γ>0,book.TestedHaarFloor δ₁ upper gain γ := by
   obtain ⟨γ,hγ,all⟩:=book.tested_angular_haar_floor_of_gaussian positive haar compact mass small hr hλ hg bounds
-  exact ⟨γ,hγ,fun i side a stem move row jet near onto frame upperBound pair q qNear=>
-    all i side a stem move row jet near onto frame upperBound r ⟨hr,le_rfl⟩ pair q qNear⟩
+  exact ⟨γ,hγ,fun i side a stem move row jet «near» onto frame upperBound pair q qNear=>
+    all i side a stem move row jet «near» onto frame upperBound r ⟨hr,le_rfl⟩ pair q qNear⟩
 
 /-- The actual frequency supplied by the whole Gaussian value controls
 the norm of the original positive-sheet integral relative to its own
@@ -12855,7 +12855,7 @@ theorem OriginalTerminalTemplates.positive_column_ratio_of_gaussian
     (compact:∀ i l k,IsCompact (bodies i l k))
     {δ₁ upper λ amplitude:ℝ} (small:δ₁≤r) (value:book.GaussianBounds δ₁ upper λ amplitude) :
     book.PositiveColumnRatio δ₁ upper (bareAngularStressPrice j₀ amplitude/r) := by
-  intro i a stem move row jet near onto frame bound q₀ qNear
+  intro i a stem move row jet «near» onto frame bound q₀ qNear
   let T:=book.template i true a.room
   let cell:=T.cell a.center
   let src:=T.source a.center.val
@@ -12867,11 +12867,11 @@ theorem OriginalTerminalTemplates.positive_column_ratio_of_gaussian
   have hC:‖row-(a.nominalJetPair book).1‖≤r:=by
     rw [←dist_eq_norm]
     exact (le_max_left (_root_.dist row (a.nominalJetPair book).1)
-      (_root_.dist jet (a.nominalJetPair book).2)).trans (near.trans small)
+      (_root_.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
   have hD:‖jet-(a.nominalJetPair book).2‖≤r:=by
     rw [←dist_eq_norm]
     exact (le_max_right (_root_.dist row (a.nominalJetPair book).1)
-      (_root_.dist jet (a.nominalJetPair book).2)).trans (near.trans small)
+      (_root_.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
   have stressNear:‖q₀-(a.room.val.stress (value₁ i) Prod.snd T.null a.mark:Vg)‖≤r:=by
     rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
     exact qNear
@@ -12883,7 +12883,7 @@ theorem OriginalTerminalTemplates.positive_column_ratio_of_gaussian
   intro θ hθ
   let raw:=a.gaussianRaw book (r • θ,((stem,(row,jet)),frame))
   have cap:‖raw‖≤amplitude:=
-    (value i true a stem move row jet near frame bound r ⟨T.positive.le,le_rfl⟩ θ hθ).2
+    (value i true a stem move row jet «near» frame bound r ⟨T.positive.le,le_rfl⟩ θ hθ).2
   refine ⟨(show ‖raw.1‖≤‖raw‖ from le_max_left _ _).trans cap,?_⟩
   simpa only [one_mul] using ((node.2 r T.positive le_rfl).1 θ hθ).1.le
 
@@ -12912,10 +12912,10 @@ theorem OriginalTerminalTemplates.whole_gaussian_prices_before_scale (hr:0<r)
   let δ₁:=min r dd
   have cut (j:I):δ₁≤d j:=(min_le_right _ _).trans (tubes j (Finset.mem_univ j))
   refine ⟨δ₁,lt_min hr posδ,min_le_left _ _,λ,posλ,_,valuePos,?_,?_⟩
-  · intro i side a stem move row jet near frame frameBound scale hs θ hθ
+  · intro i side a stem move row jet «near» frame frameBound scale hs θ hθ
     let j:I:=⟨i,side,a.room⟩
     let live:a.room.val.core ×ˢ orthogonalOutputActions ObsOut:=⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-    have h:=atZero j a.center live a.selected (stem,(row,jet)) ((max_le move near).trans (cut j))
+    have h:=atZero j a.center live a.selected (stem,(row,jet)) ((max_le move «near»).trans (cut j))
       frame frameBound scale hs θ hθ
     exact ⟨fun u=>(mul_le_mul_of_nonneg_right (floors j (Finset.mem_univ j)) (sq_nonneg ‖u‖)).trans
       (h.1 u),h.2.trans (values j)⟩
@@ -12923,10 +12923,10 @@ theorem OriginalTerminalTemplates.whole_gaussian_prices_before_scale (hr:0<r)
     choose p hp paid using fun j:I=>jets j J
     obtain ⟨positiveP,prices⟩:=finitePrice p hp
     refine ⟨_,positiveP,?_⟩
-    intro i side a stem move row jet near frame frameBound scale hs θ hθ k hk
+    intro i side a stem move row jet «near» frame frameBound scale hs θ hθ k hk
     let j:I:=⟨i,side,a.room⟩
     let live:a.room.val.core ×ˢ orthogonalOutputActions ObsOut:=⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-    exact (paid j a.center live a.selected (stem,(row,jet)) ((max_le move near).trans (cut j))
+    exact (paid j a.center live a.selected (stem,(row,jet)) ((max_le move «near»).trans (cut j))
       frame frameBound scale hs θ hθ k hk).trans (prices j)
 
 /-- Both signs and every preferred chart use one closed perturbation tube.
@@ -12936,8 +12936,8 @@ The positive scale and the derivative order may affect the derivative price. -/
 theorem OriginalTerminalTemplates.whole_price_at_scale {δ₁ upper cost:ℝ} {J:ℕ} {a:ℝ}
     (paid:book.AngularHaarJets δ₁ upper a J cost) :
     book.WholeHaarPrice δ₁ upper J cost a := by
-  intro i side live stem move row jet near frame bound
-  have reads:=paid i side live stem move row jet near frame bound
+  intro i side live stem move row jet «near» frame bound
+  have reads:=paid i side live stem move row jet «near» frame bound
   refine ⟨?_,reads⟩
   simpa only [norm_iteratedFDeriv_zero] using reads 0 (Nat.zero_le J)
 
@@ -12948,8 +12948,8 @@ theorem OriginalTerminalTemplates.whole_price_at_original_radius {δ₁ upper co
 theorem OriginalTerminalTemplates.tested_floor_at_scale {δ₁ upper gain margin:ℝ}
     {a:ℝ} (ha:a∈Ioc 0 r) (floor:book.TestedAngularHaarFloor δ₁ upper gain margin) :
     book.TestedHaarFloor δ₁ upper gain margin a := by
-  intro i side live stem move row jet near onto frame bound
-  exact floor i side live stem move row jet near onto frame bound a ha
+  intro i side live stem move row jet «near» onto frame bound
+  exact floor i side live stem move row jet «near» onto frame bound a ha
 
 theorem OriginalTerminalTemplates.tested_floor_at_original_radius {δ₁ upper gain margin:ℝ}
     (hr:0<r) (floor:book.TestedAngularHaarFloor δ₁ upper gain margin) :
@@ -12980,12 +12980,12 @@ theorem OriginalTerminalTemplates.whole_uniform_angular_haar_jets (hr:0<r)
   choose price positivePrice atJet using fun j:I=>all j J
   obtain ⟨hM,bounds⟩:=finiteMax price positivePrice
   refine ⟨_,hM,?_⟩
-  intro scale hscale i side a stem move row jet near frame fit k hk
+  intro scale hscale i side a stem move row jet «near» frame fit k hk
   let j:I:=⟨i,side,a.room⟩
   let anchor:a.room.val.core ×ˢ orthogonalOutputActions ObsOut:=
     ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
   have close:_root_.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤d j:=
-    (max_le move near).trans ((min_le_right r dd).trans (small j (Finset.mem_univ j)))
+    (max_le move «near»).trans ((min_le_right r dd).trans (small j (Finset.mem_univ j)))
   exact (atJet j scale hscale a.center anchor a.selected (stem,(row,jet)) close frame fit k hk).trans (bounds j)
 
 theorem OriginalTerminalTemplates.whole_haar_bounds_before_strength (hr:0<r)
@@ -13015,12 +13015,12 @@ theorem OriginalTerminalTemplates.whole_haar_bounds_before_strength (hr:0<r)
     choose floor₁ posFloor bounds using fun j=>floorAt j strength₁ hs
     obtain ⟨γ,hγ,lower⟩:=positive_floor_on_finset floor₁ posFloor Finset.univ
     refine ⟨γ,hγ,?_⟩
-    intro i side a stem move row jet near frame fit
+    intro i side a stem move row jet «near» frame fit
     let j:I := ⟨i,side,a.room⟩
     let anchor : a.room.val.core ×ˢ orthogonalOutputActions ObsOut :=
       ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
     have close : _root_.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤d j :=
-      (max_le move near).trans (shrink j)
+      (max_le move «near»).trans (shrink j)
     obtain ⟨up,lo⟩ := bounds j a.center anchor a.selected (stem,(row,jet)) close frame fit
     refine ⟨fun scale hs' => (up scale hs').trans (capped j),?_⟩
     intro gain scale hscale v test
@@ -13030,12 +13030,12 @@ theorem OriginalTerminalTemplates.whole_haar_bounds_before_strength (hr:0<r)
     choose p hp atJet using fun j:I=>jets j scale hscale J
     obtain ⟨hM,M⟩ := finiteMax p hp
     refine ⟨_,hM,?_⟩
-    intro i side a stem move row jet near frame fit k hk
+    intro i side a stem move row jet «near» frame fit k hk
     let j:I := ⟨i,side,a.room⟩
     let anchor : a.room.val.core ×ˢ orthogonalOutputActions ObsOut :=
       ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
     have close : _root_.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤d j :=
-      (max_le move near).trans (shrink j)
+      (max_le move «near»).trans (shrink j)
     exact (atJet j a.center anchor a.selected (stem,(row,jet)) close frame fit k hk).trans (M j)
 
 theorem OriginalTerminalTemplates.whole_haar_bounds_before_scale (hr:0<r)
@@ -13193,10 +13193,10 @@ theorem OriginalTerminalTemplates.material_haar_room_of_addresses
       regular:=fun j=>(paid j).2.2.1.mono (into j) }
   have find (w:Vg) (null:w∈(N.row y).ker) (unit:unitAt w) :
       ∃ j:Fin count,w∈Metric.ball (index j).val.val (d₁ j) := by
-    obtain ⟨u,iu,near⟩ := indexFor w null unit
+    obtain ⟨u,iu,«near»⟩ := indexFor w null unit
     let j := index.symm ⟨u,iu⟩
     have found : (index j).val=u := congrArg Subtype.val (index.apply_symm_apply ⟨u,iu⟩)
-    exact ⟨j,by simpa only [d₁,found] using near⟩
+    exact ⟨j,by simpa only [d₁,found] using «near»⟩
   refine ⟨P,fun _ h=>h.1.1,same.mono (fun _ h=>h.1.1),?_,?_⟩
   · apply physical_menu_signed_of_unit_stresses (P.menu y P.atCenter) j₀ g x hx
     intro w null unit
@@ -13236,7 +13236,7 @@ theorem OriginalTerminalTemplates.reached_material_haar_room
     (hits:OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
       (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields)
       (spray:=spray) j₀ basis₀ met eb chart laws bodies r i x hx N y)
-    (near:_root_.dist (N.row y,fderiv ℝ N.row y)
+    («near»:_root_.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -13262,7 +13262,7 @@ theorem OriginalTerminalTemplates.reached_material_haar_room
       (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray)
       (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
       a charts {x} singleton center y hy solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
-      x actual (mem_singleton x) old N atN v (R.subset hit) nearV near
+      x actual (mem_singleton x) old N atN v (R.subset hit) nearV «near»
     exact ⟨addr,⟨atFrame,old,unitOld,kerOld,atOld,nearV⟩,d₁,box⟩
   obtain ⟨P,_,same,signed,trace⟩ := book.material_haar_room_of_addresses (N:=N) hx
     (terminalMark (chart i) terminalWidth x) (actualAngularKernel terminalWidth x:Set (Old x))
@@ -13458,16 +13458,16 @@ theorem OriginalTerminalTemplates.HaarTrace.reached_prices
       ∀ k≤J,let adr:=trace.address j
         ‖iteratedFDeriv ℝ k (adr.jointColumn (registry:=book))
           (((adr.mark,adr.action),(N.row y,fderiv ℝ N.row y)),N.frame y)‖≤M₀ := by
-  have near (j:Fin P.count) :
+  have «near» (j:Fin P.count) :
       _root_.dist (N.row y,fderiv ℝ N.row y) ((trace.address j).nominalJetPair book)≤δ₁ := by
     rw [trace.reached_nominal_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
       (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
       book hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth j]
     exact close
-  refine ⟨trace.unit_floor book hx _ _ _ δ₁ strength₁ upper γ first stress metric near upperBound lowerBound,?_⟩
+  refine ⟨trace.unit_floor book hx _ _ _ δ₁ strength₁ upper γ first stress metric «near» upperBound lowerBound,?_⟩
   intro j
-  have paid := trace.priced_column book hx _ _ _ δ₁ upper J M₀ all j y stress metric (near j) upperBound
+  have paid := trace.priced_column book hx _ _ _ δ₁ upper J M₀ all j y stress metric («near» j) upperBound
   refine ⟨?_,paid.2⟩
   rw [P.menu_column y P.atCenter]
   exact paid.1
@@ -13578,13 +13578,13 @@ private theorem material_moment_strata_eventually
   refine ⟨U,each,?_⟩
   intro node inside
   let first : Fin n₀→Fin N := fun i => ⟨i.val,i.isLt.trans_le enough⟩
-  have near (i:Fin n₀) : ‖v (node (first i))-(v ∘ center) i‖≤ε := by
+  have «near» (i:Fin n₀) : ‖v (node (first i))-(v ∘ center) i‖≤ε := by
     have h : ‖φ (node (first i))-φ (center i)‖<ε := by simpa [U,first,i.isLt] using inside (first i)
     have equal : v (node (first i))-(v ∘ center) i=φ (node (first i))-φ (center i) := by
       dsimp [v]; abel
     rw [equal]
     exact h.le
-  have margin := (stable (fun i => v (node (first i))) near).1
+  have margin := (stable (fun i => v (node (first i))) «near»).1
   have sign (u:V) (hu:u≠0) : ∃ i,0<inner ℝ (v (node i)) u := by
     have hn := norm_pos_iff.mpr hu
     have unit : ‖(‖u‖⁻¹:ℝ) • u‖=1 := by
@@ -14401,7 +14401,7 @@ theorem OriginalTerminalTemplates.Anchors.material_haar_room_on_ball_at_scale
     (proj:graph.coordinates=(N.row y).ker.orthogonalProjectionOnto)
     (inclusion:∀ z∈graph.domain,‖graph.inclusion z‖≤2) (fit:Metric.ball y s⊆graph.domain)
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
-    (near:∀ z∈Metric.ball y s,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤r)
+    («near»:∀ z∈Metric.ball y s,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤r)
     (select:∀ v∈(N.row y).ker,unitOn v → ∃ l:earlyLabel,validLabel l v)
     (registered:∀ (l:earlyLabel) (v:Vg),validLabel l v →
       ∃ live:l.1.val.core ×ˢ orthogonalOutputActions ObsOut,
@@ -14420,7 +14420,7 @@ theorem OriginalTerminalTemplates.Anchors.material_haar_room_on_ball_at_scale
     intro z hz
     change _root_.dist (N.row z,fderiv ℝ N.row z) ((anchors.matched l live mem).nominalJetPair book)≤r
     rw [pair]
-    exact near z hz
+    exact «near» z hz
   obtain ⟨P,gp,within,sub,forcing,signed,menu,receipt⟩ := anchors.material_haar_room_covering_at_scale
     (N:=N) hx stamp kernel frames metricPos stressEq isHaar compact mass angularScale positiveScale atMost atN demand
     (Metric.ball y s) (Metric.ball y s) Metric.isOpen_ball (Metric.mem_ball_self hs) force
@@ -14437,7 +14437,7 @@ theorem OriginalTerminalTemplates.Anchors.material_haar_room_on_ball
     (proj:graph.coordinates=(N.row y).ker.orthogonalProjectionOnto)
     (inclusion:∀ z∈graph.domain,‖graph.inclusion z‖≤2) (fit:Metric.ball y s⊆graph.domain)
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
-    (near:∀ z∈Metric.ball y s,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤r)
+    («near»:∀ z∈Metric.ball y s,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤r)
     (select:∀ v∈(N.row y).ker,unitOn v → ∃ l:earlyLabel,validLabel l v)
     (registered:∀ (l:earlyLabel) (v:Vg),validLabel l v →
       ∃ live:l.1.val.core ×ˢ orthogonalOutputActions ObsOut,
@@ -14449,7 +14449,7 @@ theorem OriginalTerminalTemplates.Anchors.material_haar_room_on_ball
         Nonempty (menu.WindowReceipt anchors hx stamp kernel frames demand) := by
   exact anchors.material_haar_room_on_ball_at_scale (N:=N) hx stamp kernel frames metricPos
     stressEq isHaar compact mass r (δpos.trans_le δsmall) le_rfl atN demand s hs small force
-    graph graphInside proj inclusion fit nominal near select registered
+    graph graphInside proj inclusion fit nominal «near» select registered
 
 theorem OriginalTerminalTemplates.Anchors.material_haar_room
     (metricPos:∀ v:Vg,v≠0→0<met v v) (stressEq:N.stress=j₀)
@@ -14484,7 +14484,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room_with_window
     (hits:OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
       (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields)
       (spray:=spray) j₀ basis₀ met eb chart laws bodies r i x hx N y)
-    (near:_root_.dist (N.row y,fderiv ℝ N.row y)
+    («near»:_root_.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -14505,7 +14505,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room_with_window
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     a charts center y hy solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
-    x hx actual old oldUnit oldKer N atN v (R.subset atR) nearStress near
+    x hx actual old oldUnit oldKer N atN v (R.subset atR) nearStress «near»
 
 include hh rawSmooth in
 /-- Buy a reached room on the specified ball using the full measured pair
@@ -14534,7 +14534,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room_on_ball_at_
     (hits:OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
       (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields)
       (spray:=spray) j₀ basis₀ met eb chart laws bodies r i x hx N y)
-    (near:∀ z∈Metric.ball y t,_root_.dist (N.row z,fderiv ℝ N.row z)
+    («near»:∀ z∈Metric.ball y t,_root_.dist (N.row z,fderiv ℝ N.row z)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -14554,7 +14554,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room_on_ball_at_
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a center y)
   apply anchors.material_haar_room_on_ball_at_scale (N:=N) hx (terminalMark (chart i) terminalWidth x)
     (actualAngularKernel terminalWidth x:Set (Old x)) (seeds.basis a) metricPos stressEq isHaar compact mass
-    angularScale positiveScale atMost atN demand t ht small force graph graphInside proj inclusion fit nominal (fun z hz=>(near z hz).le)
+    angularScale positiveScale atMost atN demand t ht small force graph graphInside proj inclusion fit nominal (fun z hz=>(«near» z hz).le)
   · intro v null unit
     obtain ⟨old,oldUnit,oldKer,nearStress,both⟩ := hits v null unit
     obtain ⟨R,atR,_,_,_⟩ := both 1 (Or.inl rfl)
@@ -14562,7 +14562,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room_on_ball_at_
       (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
       (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
       a charts center y hy solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
-      x hx actual old oldUnit oldKer N atN v (R.subset atR) nearStress (near y (Metric.mem_ball_self ht))
+      x hx actual old oldUnit oldKer N atN v (R.subset atR) nearStress («near» y (Metric.mem_ball_self ht))
   · intro l v hit
     obtain ⟨live,mem,physical,_⟩ := hit
     refine ⟨live,mem,?_⟩
@@ -14596,7 +14596,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room_on_ball
     (hits:OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
       (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields)
       (spray:=spray) j₀ basis₀ met eb chart laws bodies r i x hx N y)
-    (near:∀ z∈Metric.ball y t,_root_.dist (N.row z,fderiv ℝ N.row z)
+    («near»:∀ z∈Metric.ball y t,_root_.dist (N.row z,fderiv ℝ N.row z)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -14616,7 +14616,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room_on_ball
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a center y)
   apply anchors.material_haar_room_on_ball (N:=N) hx (terminalMark (chart i) terminalWidth x)
     (actualAngularKernel terminalWidth x:Set (Old x)) (seeds.basis a) metricPos stressEq isHaar compact mass
-    atN demand t ht small force graph graphInside proj inclusion fit nominal (fun z hz=>(near z hz).le)
+    atN demand t ht small force graph graphInside proj inclusion fit nominal (fun z hz=>(«near» z hz).le)
   · intro v null unit
     obtain ⟨old,oldUnit,oldKer,nearStress,both⟩ := hits v null unit
     obtain ⟨R,atR,_,_,_⟩ := both 1 (Or.inl rfl)
@@ -14624,7 +14624,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room_on_ball
       (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
       (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
       a charts center y hy solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
-      x hx actual old oldUnit oldKer N atN v (R.subset atR) nearStress (near y (Metric.mem_ball_self ht))
+      x hx actual old oldUnit oldKer N atN v (R.subset atR) nearStress («near» y (Metric.mem_ball_self ht))
   · intro l v hit
     obtain ⟨live,mem,physical,_⟩ := hit
     refine ⟨live,mem,?_⟩
@@ -14663,7 +14663,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_first_room_of_plateau_at_scale
     (fit:Metric.closedBall y (2*t)⊆graph.domain) (graphInside:graph.domain⊆N.domain)
     (proj:graph.coordinates=(N.row y).ker.orthogonalProjectionOnto)
     (inclusion:∀ z∈graph.domain,‖graph.inclusion z‖≤2)
-    (near:∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z)
+    («near»:∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -14689,7 +14689,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_first_room_of_plateau_at_scale
     (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) hx angularScale hscale.1 hscale.2 a charts center hy actual solve hs
     rangeχ marked imm rad geom rot hd hflag hsite smooth metricPos stressEq isHaar compact mass
     atN demand t ht (extend.trans small) (fun z hz=>(force z (Metric.ball_subset_closedBall hz)).eq_of_nhds)
-    graph graphInside proj inclusion (inner.trans fit) hits (fun z hz=>(near z (inner hz)).trans_le readCap)
+    graph graphInside proj inclusion (inner.trans fit) hits (fun z hz=>(«near» z (inner hz)).trans_le readCap)
 
 include hh rawSmooth in
 theorem OriginalTerminalTemplates.Anchors.reached_first_room_of_plateau
@@ -14719,7 +14719,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_first_room_of_plateau
     (fit:Metric.closedBall y (2*t)⊆graph.domain) (graphInside:graph.domain⊆N.domain)
     (proj:graph.coordinates=(N.row y).ker.orthogonalProjectionOnto)
     (inclusion:∀ z∈graph.domain,‖graph.inclusion z‖≤2)
-    (near:∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z)
+    («near»:∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -14736,7 +14736,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_first_room_of_plateau
     (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
     (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) hx r ⟨δpos.trans_le δsmall,le_rfl⟩ a charts center hy actual solve hs
     rangeχ marked imm rad geom rot hd hflag hsite smooth metricPos stressEq isHaar compact mass field metAt row jet nodes
-    demand t δread ht small readCap force graph fit graphInside proj inclusion near
+    demand t δread ht small readCap force graph fit graphInside proj inclusion «near»
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 /-- The initial amplitude is selected from the funded atlas, two row
@@ -15211,7 +15211,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
   intro Kfast fastBill m₀ J K δread tol η b bill lowBound Λ entry H maxμ hη enough readCap bought
     fieldsPaid curve μpos μcap grade a ha centers start small state low order standard highOrder lowPaid
     enoughOrder exponent used i native e β σ Fn Din pair Fbar w₀ V w frame f₀ f₁ base strength₁
-    moved actual field normals y hy xm hx atChart atPoint nodes old fast near par angle band t source
+    moved actual field normals y hy xm hx atChart atPoint nodes old fast «near» par angle band t source
   let motionCap:=min η (min r ((1/8)/(1+|K|)))
   have capη:motionCap≤η:=min_le_left _ _
   have den:0<1+|K|:=add_pos_of_pos_of_nonneg zero_lt_one (abs_nonneg _)
@@ -15226,7 +15226,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
     basis₀ chart charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw met (J+513) δread K bought
     terminalWidth a (centers i) y hy
   have centerMove:_root_.dist (field y) old<tol:=
-    (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans_lt near
+    (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans_lt «near»
   have atCenter:=centerData (field y) (by
     rw [←dist_eq_norm]
     exact centerMove.le.trans (by linarith only [hη,enough]))
@@ -15260,7 +15260,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
     exact (firstRoom_norm_le_shift _ old).trans (add_le_add (by simpa only [dist_eq_norm] using centerMove.le) complete.1)
   have dBound:‖fderiv ℝ N₀.row y‖≤tol+Kfast:=by
     rw [deriv]
-    have dClose:= (le_max_right (_root_.dist (field y) old) (_root_.dist (fderiv ℝ field y) fast)).trans_lt near
+    have dClose:= (le_max_right (_root_.dist (field y) old) (_root_.dist (fderiv ℝ field y) fast)).trans_lt «near»
     exact (firstRoom_norm_le_shift _ fast).trans (add_le_add (by simpa only [dist_eq_norm] using dClose.le) complete.2)
   have atOne:FullMetricRowJetPrice met 1 K (N₀.row y):=by
     rw [val]
@@ -15277,7 +15277,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
       max_le (by simpa only [dist_eq_norm] using (move z hz).trans capη)
         (by simpa only [dist_eq_norm] using (moveJet z hz).trans capη)
     have mid:_root_.dist (N₀.row y,fderiv ℝ N₀.row y) (old,fast)<tol:=by
-      simpa only [val,deriv] using near
+      simpa only [val,deriv] using «near»
     exact (dist_triangle _ _ _).trans_lt ((add_lt_add_of_le_of_lt step mid).trans_le enough)
   have atRow (z:Model) (hz:z∈Metric.closedBall y (2*t)) :=
     centerData (N₀.row z) (by
@@ -15584,7 +15584,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_room_with_orders
   refine ⟨min entry entryF,lt_min entryPos entryFPos,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par angle band
+    nodes old fast «near» par angle band
   apply MaterialAngularScales.prove (δpos.trans_le δsmall)
   intro angularScale fitsAngle fixed
   intro t source
@@ -15594,7 +15594,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_room_with_orders
     basis₀ chart charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw met (J+513) δread K bought
     terminalWidth a (centers i) y hy
   have centerMove:_root_.dist (field y) old<tol:=
-    (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans_lt near
+    (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans_lt «near»
   have atCenter:=centerData (field y) (by
     rw [←dist_eq_norm]
     exact centerMove.le.trans (by linarith only [hη,enough]))
@@ -15604,12 +15604,12 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_room_with_orders
   obtain ⟨ht,N,aff,stress,metN,val,der,dom,lim,domain,forces,prices,rowCost,jetCost,motion,
     graph,fit,sub,proj,inclusion⟩:=
     rowPaid a ha centers start small state low standard highOrder exp (budget.trans (min_le_left _ _))
-      columns y hy v 1 r node near par angle band
+      columns y hy v 1 r node «near» par angle band
   have atN:y∈N.domain:=sub (fit (Metric.mem_closedBall_self (by positivity)))
   have lowPrice:FullMetricRowJetPrice met 1 K (field y):=
     ⟨atCenter.1.1,atCenter.1.2.1,atCenter.1.2.2.1,fun k hk=>atCenter.1.2.2.2 k (by omega)⟩
   obtain ⟨_,_,_,_,_,frameField⟩:=framePaid a ha centers start small state low standard highOrder exp
-    (budget.trans (min_le_right _ _)) columns normals y hy N atN aff val der met lowPrice near
+    (budget.trans (min_le_right _ _)) columns normals y hy N atN aff val der met lowPrice «near»
   obtain ⟨hframe,_,frameMove,_,frameCost⟩:=frameField par angle band
   have timeEq:(2*b)*Real.sqrt (state.amplitude^angle)=2*t:=by dsimp only [t];ring
   obtain ⟨P,sameGraph,sameWindow,forceP,signed,menu,receipt⟩:=
@@ -15858,7 +15858,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room
     (hits:OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
       (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields)
       (spray:=spray) j₀ basis₀ met eb chart laws bodies r i x hx N y)
-    (near:_root_.dist (N.row y,fderiv ℝ N.row y)
+    («near»:_root_.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -15873,7 +15873,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room
     (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
     (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) hx a charts center hy actual solve hs
     rangeχ marked imm rad geom rot hd hflag hsite smooth metricPos stressEq isHaar compact mass
-    atN demand force hits near
+    atN demand force hits «near»
   exact ⟨P,same,signed,⟨menu⟩⟩
 
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.count_uniform
@@ -16678,7 +16678,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.sheet_gaussian_bounds
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (upper λ value:ℝ) (paid:book.GaussianBounds δ₁ upper λ value)
     (z:Model) (metric:N.metric z=met)
-    (near:_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁) (frame:‖N.frame z‖≤upper)
+    («near»:_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁) (frame:‖N.frame z‖≤upper)
     (j:Fin P.count) (scale:ℝ) (hscale:scale∈Icc 0 r) (θ:bodies i (P.sheet j) (P.arity j)) (d:ℝ) :
     let mark:=P.sheetPolynomial j 1 (z,(P.original j).offset z+scale • θ.val) d
     (∀ u:Model,λ*‖u‖^2≤mark.damping u u) ∧
@@ -16693,7 +16693,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.sheet_gaussian_bounds
     ((anchors.family i true l.1).stem_near l.2 t ht).le.trans (by linarith only [δpos])
   have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤δ₁:=by
     rw [show live.nominalJetPair book=nominal from pair]
-    exact near
+    exact «near»
   obtain ⟨u,_,actual⟩:=menu.sheet_gaussian anchors hx stamp kernel frames j z metric θ
   have bound:=paid i true live stem move (N.row z) (fderiv ℝ N.row z) fits (N.frame z) frame
     scale hscale u.val u.property
@@ -16713,7 +16713,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.raw_bound_at
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (upper M₀ K:ℝ) (paid:book.WholeHaarPrice δ₁ upper 0 M₀ angularScale)
     (z:Model) (hz:z∈P.window) (stress:N.stress=j₀) (metric:N.metric z=met)
-    (near:_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁) (frame:‖N.frame z‖≤upper)
+    («near»:_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁) (frame:‖N.frame z‖≤upper)
     (inverse:‖metricKernelProjection met (N.row z)‖≤K) :
     ‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖≤max M₀ (max (‖met.symm.toContinuousLinearMap‖*K) 1) := by
   apply P.templateRaw_bound _ z hz M₀ (‖met.symm.toContinuousLinearMap‖*K)
@@ -16727,7 +16727,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.raw_bound_at
       ((anchors.family i true l.1).stem_near l.2 p member).le.trans (by linarith only [δpos])
     have rowNear:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤δ₁ := by
       rw [show live.nominalJetPair book=nominal from eqn]
-      exact near
+      exact «near»
     rw [menu.joint_column_at_scale anchors hx stamp kernel frames j z hz stress metric]
     exact (paid i true live stem move (N.row z) (fderiv ℝ N.row z) rowNear (N.frame z) frame).1
   · exact normalizedMeanGraphRead_norm N y P.graph P.coordinates menu.center_projection
@@ -16745,7 +16745,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.spatial_prices_of_jet
     (metric:EqOn N.metric (fun _=>met) N.domain)
     {Z:Set Model} (obs:Z⊆P.window) (v:{t:ℝ // 0<t}) (J:ℕ) (R R₁ S K price upper:ℝ)
     (hK:0≤K) (hp:0≤price) (all:book.WholeHaarPrice δ₁ upper J price angularScale)
-    (near:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (framesPaid:∀ z∈Z,‖N.frame z‖≤upper) (rowPaid:WeightedJetBound J v Z N.row R)
     (derivativePaid:WeightedJetBound J v Z (fderiv ℝ N.row) R₁)
     (framePaid:WeightedJetBound J v Z N.frame S)
@@ -16773,7 +16773,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.spatial_prices_of_jet
     (A.stem_near l.2 z₀ member).trans_le (by linarith only [δpos])
   have close (z:Model) (hz:z∈Z) : _root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)<δ₁ := by
     rw [show live.nominalJetPair book=nominal from registeredPair]
-    exact near z hz
+    exact «near» z hz
   have actual := live.spatial_column_price_at_scale book N angularScale
     ⟨lt_of_lt_of_eq P.radius_pos menu.radius,menu.scale_le⟩ positive haar compact stem inside
     (fun z hz=>(max_lt_iff.mpr ⟨move,close z hz⟩).trans_le δsmall) v J R R₁ S price hp rowPaid derivativePaid framePaid
@@ -16811,7 +16811,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.spatial_prices
     (metric:EqOn N.metric (fun _=>met) N.domain)
     {Z:Set Model} (obs:Z⊆P.window) (v:{t:ℝ // 0<t}) (J:ℕ) (R S K price upper:ℝ)
     (hK:0≤K) (hp:0≤price) (all:book.WholeHaarPrice δ₁ upper J price)
-    (near:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (framesPaid:∀ z∈Z,‖N.frame z‖≤upper) (rowPaid:WeightedJetBound (J+1) v Z N.row R)
     (framePaid:WeightedJetBound J v Z N.frame S)
     (inverse:∀ z∈Z,FullMeanReaderJetPrice met J K (N.row z)) :
@@ -16825,7 +16825,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.spatial_prices
   have rowJ : WeightedJetBound J v Z N.row R :=
     ⟨rowPaid.1,fun k hk=>rowPaid.2 k (hk.trans (Nat.le_succ _))⟩
   exact menu.spatial_prices_of_jet anchors hx stamp kernel frames nominal registered positive
-    haar compact stress metric obs v J R (R/(v:ℝ)) S K price upper hK hp all near framesPaid rowJ
+    haar compact stress metric obs v J R (R/(v:ℝ)) S K price upper hK hp all «near» framesPaid rowJ
     (weighted_jet_fderiv N.row Z v J rowPaid) framePaid inverse
 
 
@@ -17050,11 +17050,11 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.contains
     {nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)} {upper rawCost γ:ℝ}
     (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost γ)
     (B:Set Model) (inside:B⊆P.window)
-    (near:∀ z∈B,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈B,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (frame:∀ z∈B,‖N.frame z‖<upper)
     (raw:∀ z∈B,‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖<rawCost)
     (small:∀ z∈B,∀ j,‖P.vector z j-P.vector y j‖<γ) : B⊆W.domain :=
-  fun z hz=>W.accept z (inside hz) (near z hz) (frame z hz) (raw z hz) (small z hz)
+  fun z hz=>W.accept z (inside hz) («near» z hz) (frame z hz) (raw z hz) (small z hz)
 
 /-- Pay motion of each true column on a closed observation ball using
 its first spatial derivative at the purchased width. -/
@@ -17087,14 +17087,14 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.vector_oscillation
   have eqn:live.nominalJetPair book=nominal:=eq
   have stemClose:_root_.dist stem (live.mark,live.action)≤δ₁:=
     (A.stem_near l.2 p hw).le.trans (by linarith only [δpos])
-  have inside (u:Model) (near:_root_.dist (N.row u,fderiv ℝ N.row u) nominal≤δ₁/2) :
+  have inside (u:Model) («near»:_root_.dist (N.row u,fderiv ℝ N.row u) nominal≤δ₁/2) :
       ‖N.row u-(live.nominalJetPair book).1‖≤δ₁/2 ∧
         ‖fderiv ℝ N.row u-(live.nominalJetPair book).2‖≤δ₁/2 := by
     rw [eqn]
     exact ⟨by simpa only [dist_eq_norm] using (le_max_left (_root_.dist (N.row u) nominal.1)
-      (_root_.dist (fderiv ℝ N.row u) nominal.2)).trans near,
+      (_root_.dist (fderiv ℝ N.row u) nominal.2)).trans «near»,
       by simpa only [dist_eq_norm] using (le_max_right (_root_.dist (N.row u) nominal.1)
-        (_root_.dist (fderiv ℝ N.row u) nominal.2)).trans near⟩
+        (_root_.dist (fderiv ℝ N.row u) nominal.2)).trans «near»⟩
   have cy:=inside y withinY
   have cz:=inside z withinZ
   have buyer:=T.anchored_column_oscillation pos haar compact δpos δsmall A l.2 p hw angularScale
@@ -17144,12 +17144,12 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.contains_of_co
     (onto:∀ C:Vg→L[ℝ]ObsOut,‖C-nominal.1‖<δ₁→Surjective C)
     (reader:∀ C:Vg→L[ℝ]ObsOut,‖C-nominal.1‖<δread→Surjective C ∧ FullMeanReaderJetPrice met 1 K₁ C)
     (price₀:∀ z∈Z,‖metricKernelProjection met (N.row z)‖≤K₀)
-    (near:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁/2)
+    («near»:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁/2)
     (rowIn:∀ z∈Z,‖N.row z-nominal.1‖<δread) (frame:∀ z∈Z,‖N.frame z‖<upper)
     (motion:∀ z∈Z,‖N.row z-N.row y‖≤η ∧ ‖fderiv ℝ N.row z-fderiv ℝ N.row y‖≤η ∧ ‖N.frame z-N.frame y‖≤η)
     (fits:(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*η<γ) : Z⊆W.domain := by
   have fullNear z (hz:z∈Z):_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁:=
-    (near z hz).trans_lt (half_lt_self δpos)
+    («near» z hz).trans_lt (half_lt_self δpos)
   apply W.contains anchors hx stamp kernel frames Z inside fullNear frame
   · intro z hz
     have raw:=menu.raw_bound_at anchors hx stamp kernel frames nominal registered upper M₀ K₀
@@ -17159,7 +17159,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.contains_of_co
     obtain ⟨drow,djet,dframe⟩:=motion z hz
     exact (menu.vector_oscillation anchors hx stamp kernel frames nominal registered pos haar compact
       upper M₀ K₁ price η δread hM hK hp hη value one onto reader z (inside hz) stress
-      (metric (P.inDomain P.atCenter)) (metric (P.inDomain (inside hz))) (near y yZ) (near z hz)
+      (metric (P.inDomain P.atCenter)) (metric (P.inDomain (inside hz))) («near» y yZ) («near» z hz)
       (rowIn y yZ) (rowIn z hz) (frame y yZ).le (frame z hz).le drow djet dframe j).trans_lt fits
 
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.closedBall_of_spatial_price
@@ -17171,16 +17171,16 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.closedBall_of_
     (paid:book.WholeHaarPrice δ₁ upper 0 M₀)
     (stress:N.stress=j₀) (metric:EqOn N.metric (fun _=>met) N.domain)
     (s:ℝ) (hs:0≤s) (inside:Metric.closedBall y s⊆P.window)
-    (near:∀ z∈Metric.closedBall y s,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈Metric.closedBall y s,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (frame:∀ z∈Metric.closedBall y s,‖N.frame z‖<upper)
     (inverse:∀ z∈Metric.closedBall y s,‖metricKernelProjection met (N.row z)‖≤K)
     (w:{t:ℝ // 0<t}) (fee:ℝ)
     (cost:∀ j:Fin P.count,WeightedJetBound 1 w (Metric.closedBall y s) (fun z=>P.vector z j) fee)
     (room:s*fee<γ*(w:ℝ)) : Metric.closedBall y s⊆W.domain := by
-  refine W.contains anchors hx stamp kernel frames _ inside near frame ?_ ?_
+  refine W.contains anchors hx stamp kernel frames _ inside «near» frame ?_ ?_
   · intro z hz
     have h:=menu.raw_bound_at anchors hx stamp kernel frames nominal registered upper M₀ K
-      paid z (inside hz) stress (metric (P.inDomain (inside hz))) (near z hz).le (frame z hz).le (inverse z hz)
+      paid z (inside hz) stress (metric (P.inDomain (inside hz))) («near» z hz).le (frame z hz).le (inverse z hz)
     exact h.trans_lt (lt_add_of_pos_right _ zero_lt_one)
   · intro z hz j
     let f:=fun z=>P.vector z j
@@ -17210,7 +17210,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.closedBall_of_
     (compact:∀ l k,IsCompact (bodies i l k)) (stress:N.stress=j₀)
     (metric:EqOn N.metric (fun _=>met) N.domain)
     (s:ℝ) (hs:0≤s) (inside:Metric.closedBall y s⊆P.window)
-    (near:∀ z∈Metric.closedBall y s,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈Metric.closedBall y s,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (frame:∀ z∈Metric.closedBall y s,‖N.frame z‖<upper)
     (w:{t:ℝ // 0<t}) (R R₁ S price:ℝ) (hK:0≤K) (hp:0≤price)
     (value:book.WholeHaarPrice δ₁ upper 0 M₀) (derivative:book.WholeHaarPrice δ₁ upper 1 price)
@@ -17224,16 +17224,16 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.closedBall_of_
   intro H vectorFee fits
   obtain ⟨_,columns⟩ := menu.spatial_prices_of_jet anchors hx stamp kernel frames
     nominal registered positive haar compact stress metric inside w 1 R R₁ S K price upper
-    hK hp derivative near (fun z hz=>(frame z hz).le) rowPaid firstPaid framePaid inverse
+    hK hp derivative «near» (fun z hz=>(frame z hz).le) rowPaid firstPaid framePaid inverse
   refine W.closedBall_of_spatial_price anchors hx stamp kernel frames registered value
-    stress metric s hs inside near frame (fun z hz=>(inverse z hz).1) w vectorFee ?_ fits
+    stress metric s hs inside «near» frame (fun z hz=>(inverse z hz).1) w vectorFee ?_ fits
   intro j
   simpa [vectorFee,H,Nat.factorial,add_assoc] using (columns j).2
 
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
     {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)) (upper A B γ:ℝ)
-    (near:_root_.dist (N.row y,fderiv ℝ N.row y) nominal<δ₁)
+    («near»:_root_.dist (N.row y,fderiv ℝ N.row y) nominal<δ₁)
     (frame:‖N.frame y‖<upper) (hγ:0<γ)
     (floor:∀ u:CriticalEmbedding.E n,‖u‖=1→∃ j,γ≤inner ℝ (P.vector y j) u)
     (columns:∀ j,‖(P.menu y P.atCenter).column j‖≤A)
@@ -17266,7 +17266,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
     exact ⟨⟨⟨⟨hz,jump⟩,by simpa only [Metric.mem_ball,dist_zero_right] using fc⟩,
       by simpa only [Metric.mem_ball,dist_zero_right] using raw⟩,
       by simpa only [Metric.mem_ball,dist_zero_right] using delta⟩
-  have cy:y∈W:=accept y P.atCenter near frame
+  have cy:y∈W:=accept y P.atCenter «near» frame
     ((P.templateRaw_bound slots y P.atCenter A B columns reader).trans_lt (by dsimp [Mraw]; linarith))
     (fun _=>by simpa only [sub_self,norm_zero] using half_pos hγ)
   have margin (z:Model) (hz:z∈W) (u:CriticalEmbedding.E n) (unit:‖u‖=1) :
@@ -17398,7 +17398,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.relative_template_window
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
     (upper rawCost U V physical dR:ℝ) (hU:0<U) (hV:0≤V) (hp:0<physical) (hd:0≤dR)
     (unitPrice:∀ u:Vg,unitOn u → ‖u‖≤U) (my:N.metric y=met)
-    (near:∀ z∈P.window,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈P.window,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (frame:∀ z∈P.window,‖N.frame z‖≤upper)
     (rawBound:∀ z∈P.window,‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖≤rawCost)
     (reader:∀ z∈P.window,‖nativeMeanGraphRead N P.graph P.coordinates z-
@@ -17415,7 +17415,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.relative_template_window
     menu.relative_coordinate_margin anchors hx stamp kernel frames my U V physical dR
       hU hV hp hd unitPrice z hz (reader z hz) (selected z hz) movement
   refine ⟨{domain:=P.window,opened:=P.openWindow,center:=P.atCenter,subset:=Subset.rfl,
-    row_near:=near,frame_bound:=frame,regular:=P.templateRaw_smooth slots,cost:=rawBound,
+    row_near:=«near»,frame_bound:=frame,regular:=P.templateRaw_smooth slots,cost:=rawBound,
     margin:=?_,hull:=?_,accept:=fun _ hz _ _ _ _=>hz},rfl⟩
   · intro z hz a u hu
     obtain ⟨j,hj⟩:=margin z hz u hu
@@ -17706,15 +17706,15 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_prices
       (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
       (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
       book hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth live v physical
-    have near : _root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
+    have «near» : _root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
       rw [real]
       exact close
     have fits : ‖v-live.mark.2‖≤r := by
       obtain ⟨_,old,_,_,stampEq,price⟩ := physical
       simpa only [live,stampEq] using price.le
-    have lower := first i true live stem move (N.row y) (fderiv ℝ N.row y) near
+    have lower := first i true live stem move (N.row y) (fderiv ℝ N.row y) «near»
       (N.frame y) upperBound lowerBound v fits
-    have upperJet := all i true live stem move (N.row y) (fderiv ℝ N.row y) near
+    have upperJet := all i true live stem move (N.row y) (fderiv ℝ N.row y) «near»
       (N.frame y) upperBound
     have column := menu.joint_column anchors hx actualStamp actualKernel (seeds.basis a)
       j y P.atCenter stress metric
@@ -17778,7 +17778,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_pair_at_scales
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     book hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth live v physical
-  have near : _root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
+  have «near» : _root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
     rw [real]
     exact close
   let T:=book.template i true l.1
@@ -17789,12 +17789,12 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_pair_at_scales
     apply le_trans _ δsmall
     simpa only [←dist_eq_norm] using
       (le_max_left (_root_.dist (N.row y) (live.nominalJetPair book).1)
-        (_root_.dist (fderiv ℝ N.row y) (live.nominalJetPair book).2)).trans near
+        (_root_.dist (fderiv ℝ N.row y) (live.nominalJetPair book).2)).trans «near»
   have hd':‖fderiv ℝ N.row y-(live.nominalJetPair book).2‖≤r:=by
     apply le_trans _ δsmall
     simpa only [←dist_eq_norm] using
       (le_max_right (_root_.dist (N.row y) (live.nominalJetPair book).1)
-        (_root_.dist (fderiv ℝ N.row y) (live.nominalJetPair book).2)).trans near
+        (_root_.dist (fderiv ℝ N.row y) (live.nominalJetPair book).2)).trans «near»
   have rp:0<r:=T.positive
   intro t ht
   let pt:=(sample,cell.sectionPoint sample+amp • t)
@@ -17995,15 +17995,15 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_prices
       (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
       (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
       book hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth live v physical
-    have near : _root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
+    have «near» : _root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
       rw [real]
       exact close
     have fits : ‖v-live.mark.2‖≤r := by
       obtain ⟨_,old,_,_,stampEq,price⟩ := physical
       simpa only [live,stampEq] using price.le
-    have lower := first i true live stem move (N.row y) (fderiv ℝ N.row y) near
+    have lower := first i true live stem move (N.row y) (fderiv ℝ N.row y) «near»
       (N.onto y (P.inDomain P.atCenter)) (N.frame y) upperBound (lowerBound j) v fits
-    have upperJet := all i true live stem move (N.row y) (fderiv ℝ N.row y) near
+    have upperJet := all i true live stem move (N.row y) (fderiv ℝ N.row y) «near»
       (N.frame y) upperBound
     have column := menu.joint_column_at_scale anchors hx actualStamp actualKernel (seeds.basis a)
       j y P.atCenter stress metric
@@ -18070,7 +18070,7 @@ theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_uniform_scal
   obtain ⟨δu,hu,_,uniform⟩:=book.whole_uniform_angular_haar_jets hr positive (fun i=>(data i).2.2.1)
     (fun i=>(data i).2.2.2.1) haar compact framePrice
   let target:=min δ₀ (min δu δG)
-  obtain ⟨d₁,hd₁,near,reader⟩ := FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
+  obtain ⟨d₁,hd₁,«near»,reader⟩ := FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
     (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
     (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
@@ -18078,9 +18078,9 @@ theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_uniform_scal
     rawPos hk chart (originalCutoffBody atlas chart) (fun i=>originalCutoffBody_compact atlas chart i (cut i))
     (fun i=>originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
     names met positive eb target (lt_min hδ₀ (lt_min hu hG))
-  have haarNear:d₁≤δ₀:=near.trans (min_le_left _ _)
-  have spaceNear:d₁≤δu:=near.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have gaussianNear:d₁≤δG:=near.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have haarNear:d₁≤δ₀:=«near».trans (min_le_left _ _)
+  have spaceNear:d₁≤δu:=«near».trans ((min_le_right _ _).trans (min_le_left _ _))
+  have gaussianNear:d₁≤δG:=«near».trans ((min_le_right _ _).trans (min_le_right _ _))
   obtain ⟨A⟩ := book.has_anchors d₁ hd₁ (haarNear.trans small)
   refine ⟨d₁,hd₁,haarNear.trans small,A,?_,M₀,hM₀,?_,?_,λ,hλ,gaussianValue,hValue,
     book.whole_column_restrict gaussianNear gaussianBounds,?_⟩
@@ -18673,8 +18673,8 @@ theorem OriginalTerminalTemplates.original_prepaid_gaussian_bounds_uniform (book
       haar compact mass framePrice
   obtain ⟨_,_,_,_,_,upper⟩:=floorAt 1 zero_lt_one
   refine ⟨δ₁,hδ,small,A,⟨readers,M₀,hM,?_,?_,?_,gauss⟩,jets⟩
-  · intro i side a stem move row jet near frame fit
-    have bound:=(upper i side a stem move row jet near frame fit).1 r ⟨hr.le,le_rfl⟩
+  · intro i side a stem move row jet «near» frame fit
+    have bound:=(upper i side a stem move row jet «near» frame fit).1 r ⟨hr.le,le_rfl⟩
     refine ⟨bound,?_⟩
     intro k hk
     have zero:k=0:=Nat.eq_zero_of_le_zero hk
@@ -18682,14 +18682,14 @@ theorem OriginalTerminalTemplates.original_prepaid_gaussian_bounds_uniform (book
   · intro held hheld
     obtain ⟨physical,hphysical,γ,hγ,margin,paid⟩:=floorAt held hheld
     refine ⟨physical,hphysical,?_,γ,hγ,margin⟩
-    intro i side a stem move row jet near frame fit gain v tested
-    exact (paid i side a stem move row jet near frame fit).2 gain r ⟨hr,le_rfl⟩ v tested
+    intro i side a stem move row jet «near» frame fit gain v tested
+    exact (paid i side a stem move row jet «near» frame fit).2 gain r ⟨hr,le_rfl⟩ v tested
   · intro J
     obtain ⟨p,hp,all⟩:=jets J
     have bought:=all r ⟨hr.le,le_rfl⟩
     refine ⟨p,hp,?_⟩
-    intro i side a stem move row jet near frame fit
-    have atJet:=bought i side a stem move row jet near frame fit
+    intro i side a stem move row jet «near» frame fit
+    have atJet:=bought i side a stem move row jet «near» frame fit
     refine ⟨?_,atJet⟩
     simpa only [norm_iteratedFDeriv_zero] using atJet 0 (Nat.zero_le J)
 
@@ -19890,14 +19890,14 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_feedback_window
       (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2), Z⊆W.domain := by
   subst i
   let i:=rooms.chart a
-  intro nominal near
+  intro nominal «near»
   obtain ⟨W⟩:=menu.reached_template_window
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
     (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
     (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) anchors hx a charts center hy actual solve
     hs rangeχ marked imm rad geom rot hd hflag hsite smooth rfl innerY strength₁ upper physical γ M₀ K₀
     hγ first value coordinate bought₀ stress (metric (P.inDomain P.atCenter)) (frame y yZ) lowerBound
-    ((near y yZ).1.trans_lt (half_lt_self δpos))
+    ((«near» y yZ).1.trans_lt (half_lt_self δpos))
   have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
@@ -19915,12 +19915,12 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_feedback_window
   refine ⟨W,W.contains_of_column_motion anchors hx _ _ _ registered positive haar compact stress metric
     Z yZ inside K₁ price η δread hM hK hp hη value one (fun C hC=>(fee₀ C hC.le).1.1)
       (fun C hC=>⟨(fee₁ C hC.le).1.1,(fee₁ C hC.le).2⟩) ?_
-      (fun z hz=>(near z hz).1) (fun z hz=>(near z hz).2) frame motion fits⟩
+      (fun z hz=>(«near» z hz).1) (fun z hz=>(«near» z hz).2) frame motion fits⟩
   intro z hz
   have close₀:‖N.row z-nominal.1‖≤δ₁:=by
     rw [←dist_eq_norm]
     exact (le_max_left (_root_.dist (N.row z) nominal.1) (_root_.dist (fderiv ℝ N.row z) nominal.2)).trans
-      ((near z hz).1.trans (half_le_self δpos.le))
+      ((«near» z hz).1.trans (half_le_self δpos.le))
   exact (fee₀ (N.row z) close₀).2.1
 
 include hh rawSmooth in
@@ -19979,20 +19979,20 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_tested_feedback_windo
       (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2), Z⊆W.domain := by
   subst i
   let i:=rooms.chart a
-  intro nominal near
+  intro nominal «near»
   have ground:=menu.reached_physical_ground_pair_at_scales
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
     (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
     (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) anchors hx a charts center hy actual solve
     hs rangeχ marked imm rad geom rot hd hflag hsite smooth strong start gain
-    ((near y yZ).1.trans (half_le_self δpos.le)) angularScale ⟨(lt_of_lt_of_eq P.radius_pos menu.radius).le,menu.scale_le⟩
+    ((«near» y yZ).1.trans (half_le_self δpos.le)) angularScale ⟨(lt_of_lt_of_eq P.radius_pos menu.radius).le,menu.scale_le⟩
   obtain ⟨W⟩:=menu.reached_ground_template_window
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
     (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
     (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) anchors hx a charts center hy actual solve
     hs rangeχ marked imm rad geom rot hd hflag hsite smooth rfl innerY (r^2) upper physical γ M₀ K₀
     hγ first value coordinate bought₀ stress (metric (P.inDomain P.atCenter)) (frame y yZ) ground
-    ((near y yZ).1.trans_lt (half_lt_self δpos))
+    ((«near» y yZ).1.trans_lt (half_lt_self δpos))
   have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
@@ -20010,12 +20010,12 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_tested_feedback_windo
   refine ⟨W,W.contains_of_column_motion anchors hx _ _ _ registered positive haar compact stress metric
     Z yZ inside K₁ price η δread hM hK hp hη value one (fun C hC=>(fee₀ C hC.le).1.1)
       (fun C hC=>⟨(fee₁ C hC.le).1.1,(fee₁ C hC.le).2⟩) ?_
-      (fun z hz=>(near z hz).1) (fun z hz=>(near z hz).2) frame motion fits⟩
+      (fun z hz=>(«near» z hz).1) (fun z hz=>(«near» z hz).2) frame motion fits⟩
   intro z hz
   have close₀:‖N.row z-nominal.1‖≤δ₁:=by
     rw [←dist_eq_norm]
     exact (le_max_left (_root_.dist (N.row z) nominal.1) (_root_.dist (fderiv ℝ N.row z) nominal.2)).trans
-      ((near z hz).1.trans (half_le_self δpos.le))
+      ((«near» z hz).1.trans (half_le_self δpos.le))
   exact (fee₀ (N.row z) close₀).2.1
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
@@ -20148,7 +20148,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_window_at_initial_entry_at_
   intro Kfast fastBill m₀ J K δread tol η b bill lowBound Λ entry H maxμ hη enough halfCap readerCap margin bought
     fieldsPaid curve μpos μcap grade a ha centers start small state low order standard highOrder lowPaid
     enoughOrder exp used i native e β σ Fn Din pair Fbar w₀ V w frame f₀ f₁ base strength₁
-    moved actual field normals y hy xm hx atChart atPoint nodes old fast near par angle band t source
+    moved actual field normals y hy xm hx atChart atPoint nodes old fast «near» par angle band t source
   obtain ⟨ht,N,aff,stress,metN,val,der,dom,lim,domain,forces,prices,rowCost,jetCost,motion,
     frameMove,frameEq,gain,frameCost,P,window,original,signed,fitGraph,menu,receipt⟩:=
     anchors.first_room_at_initial_entry_at_scale
@@ -20159,7 +20159,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_window_at_initial_entry_at_
       hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass Kfast fastBill m₀ J K δread tol
       η b bill lowBound Λ entry H maxμ hη enough (halfCap.trans ((half_le_self δpos.le).trans δsmall))
       bought fieldsPaid curve μpos μcap grade a ha centers start small state low order standard highOrder
-      lowPaid enoughOrder exp used normals y hy xm hx atChart atPoint nodes near par angle band
+      lowPaid enoughOrder exp used normals y hy xm hx atChart atPoint nodes «near» par angle band
   have inBig:P.window⊆Metric.closedBall y (2*t):=by
     rw [window]
     exact Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith only [ht]))
@@ -20365,7 +20365,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_relative_window
       (physical/(2*((max 1 ‖met.toContinuousLinearMap‖)*2*U₀))),W.domain=P.window := by
   subst i
   let i:=rooms.chart a
-  intro nominal near
+  intro nominal «near»
   have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
@@ -20385,19 +20385,19 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_relative_window
     have close₀:‖N.row z-nominal.1‖≤δ₁:=by
       rw [←dist_eq_norm]
       exact (le_max_left (_root_.dist (N.row z) nominal.1) (_root_.dist (fderiv ℝ N.row z) nominal.2)).trans
-        (near z hz).1.le
+        («near» z hz).1.le
     exact (fee₀ (N.row z) close₀).2.1
   let O:=Metric.ball nominal.1 δread
   have valid (C:Vg→L[ℝ]ObsOut) (hC:C∈O) := fee₁ C
     (by have hh:_root_.dist C nominal.1<δread:=hC;simpa only [dist_eq_norm] using hh.le)
   have atRow (z:Model) (hz:z∈P.window) : N.row z∈O := by
-    simpa only [Metric.mem_ball,dist_eq_norm] using (near z hz).2
+    simpa only [Metric.mem_ball,dist_eq_norm] using («near» z hz).2
   apply menu.relative_template_window anchors hx _ _ _ nominal upper _ U₀ V physical
     ((‖met.symm.toContinuousLinearMap‖*K₁)*η) hU hV hp
-    (mul_nonneg (mul_nonneg (norm_nonneg _) hK) hη) unitPrice my (fun z hz=>(near z hz).1) frame
+    (mul_nonneg (mul_nonneg (norm_nonneg _) hK) hη) unitPrice my (fun z hz=>(«near» z hz).1) frame
   · intro z hz
     have bounded:=menu.raw_bound_at anchors hx _ _ _ nominal registered upper M₀ K₀ value
-      z hz stress (metric (P.inDomain hz)) (near z hz).1.le (frame z hz) (projection z hz)
+      z hz stress (metric (P.inDomain hz)) («near» z hz).1.le (frame z hz) (projection z hz)
     exact bounded.trans (by linarith)
   · intro z hz
     exact normalizedMeanGraphRead_oscillation N y z P.graph P.coordinates menu.center_projection
@@ -20420,7 +20420,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_relative_window
       solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth live v physicalAt
     have claim:_root_.dist (N.row z₁,fderiv ℝ N.row z₁) (live.nominalJetPair book)≤δ₁:=by
       rw [same]
-      exact (near z₁ hz).1.le
+      exact («near» z₁ hz).1.le
     have fitsStress:‖v-live.mark.2‖≤r:=by
       obtain ⟨_,old,_,_,stampEq,price⟩:=physicalAt
       simpa only [live,stampEq] using price.le
@@ -20570,14 +20570,14 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
   refine ⟨entry,he,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par angle band
+    nodes old fast «near» par angle band
   apply MaterialAngularScales.prove (δpos.trans_le δsmall)
   intro angularScale fitsAngle fixed
   intro t source
   obtain ⟨ht,N,aff,stress,metN,val,der,dom,lim,domain,forces,prices,rowCost,jetCost,motion,
     frameMove,frameCost,P,window,original,signed,fitGraph,menu,receipt⟩:=
     MaterialAngularScales.take (purchase a ha centers start small state low standard highOrder exp budget columns normals y hy
-      xm hx atChart atPoint nodes near par angle band) angularScale fitsAngle fixed
+      xm hx atChart atPoint nodes «near» par angle band) angularScale fitsAngle fixed
   have inBig:P.window⊆Metric.closedBall y (2*t):=by
     rw [window]
     exact Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith only [ht]))
@@ -21122,14 +21122,14 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw_with_rows_of
   refine ⟨oneSlow,entry,he,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par angle band
+    nodes old fast «near» par angle band
   apply MaterialAngularScales.prove (δpos.trans_le δsmall)
   intro angularScale fitsAngle fixed
   intro t source
   obtain ⟨ht,N,aff,stress,metN,val,der,_,_,observed,_,prices,rowCost,jetCost,_,_,frameCost,
     P,window,original,_,fitGraph,menu,receipt,W,equals⟩:=
     MaterialAngularScales.take (takeRoom a ha centers start small state low standard highOrder exp budget columns normals y hy
-      xm hx atChart atPoint nodes near par angle band) angularScale fitsAngle fixed
+      xm hx atChart atPoint nodes «near» par angle band) angularScale fitsAngle fixed
   have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
@@ -21531,10 +21531,10 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_raw (flight:Bool
   refine ⟨slowOne,entry,pos,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par angle band t source
+    nodes old fast «near» par angle band t source
   obtain ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,equals,
     signed,space⟩:=purchase a ha centers start small state low standard highOrder exp budget columns normals
-      y hy xm hx atChart atPoint nodes near par angle band
+      y hy xm hx atChart atPoint nodes «near» par angle band
   exact ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,equals,signed,
     fun bslow bfit Z obs=>(space bslow bfit Z obs).1⟩
 
@@ -21685,14 +21685,14 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_price (charts 
   refine ⟨slowOne,unit,min roomEntry bufferEntry,lt_min roomPos bufferPos,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par band loss label nonneg lossPaid exponent t source
+    nodes old fast «near» par band loss label nonneg lossPaid exponent t source
   have smallH:=budget.trans (min_le_right _ _)
   have atMostOne:state.amplitude≤1:=smallH.trans bufferOne
   have physicalBand:sampledFeedbackBand true par exponent:=gaussian_flight_exponent par label lossPaid
   obtain ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,
     equals,signed,raw⟩:=
     purchase a ha centers start small state low standard highOrder exp (budget.trans (min_le_left _ _))
-      columns normals y hy xm hx atChart atPoint nodes near par exponent physicalBand
+      columns normals y hy xm hx atChart atPoint nodes «near» par exponent physicalBand
   refine ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,equals,
     signed,raw,?_⟩
   intro win slopePos slopeOne fine finePos smallFine phase wave grade site v k equation eqStress inside
@@ -21870,14 +21870,14 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_and_coefficien
   refine ⟨slowOne,unit,min roomEntry bufferEntry,lt_min roomPos bufferPos,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par band loss label nonneg lossPaid exponent t source
+    nodes old fast «near» par band loss label nonneg lossPaid exponent t source
   have smallH:=budget.trans (min_le_right _ _)
   have atMostOne:state.amplitude≤1:=smallH.trans bufferOne
   have physicalBand:sampledFeedbackBand true par exponent:=gaussian_flight_exponent par label lossPaid
   obtain ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,
     equals,signed,raw⟩:=
     purchase a ha centers start small state low standard highOrder exp (budget.trans (min_le_left _ _))
-      columns normals y hy xm hx atChart atPoint nodes near par exponent physicalBand
+      columns normals y hy xm hx atChart atPoint nodes «near» par exponent physicalBand
   have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
@@ -22071,7 +22071,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
   refine ⟨slowOne,unit,min roomEntry bufferEntry,lt_min roomPos bufferPos,?_⟩
   intro a ha centers start small state low standard highOrder exp budget i native e β σ Fn Din pair Fbar
     w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
-    nodes old fast near par band loss label nonneg lossPaid
+    nodes old fast «near» par band loss label nonneg lossPaid
   apply MaterialAngularScales.prove (δpos.trans_le δsmall)
   intro angularScale fitsAngle fixed
   intro exponent t source
@@ -22081,7 +22081,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
   obtain ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,
     equals,signed,raw⟩:=
     MaterialAngularScales.take (purchase a ha centers start small state low standard highOrder exp (budget.trans (min_le_left _ _))
-      columns normals y hy xm hx atChart atPoint nodes near par exponent physicalBand) angularScale fitsAngle fixed
+      columns normals y hy xm hx atChart atPoint nodes «near» par exponent physicalBand) angularScale fitsAngle fixed
   have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
@@ -22382,7 +22382,7 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale (chart
   classical
   intro J R host slow fieldsPaid curve μpos μcap grade a ha centers start small state low order
     standard highOrder lowPaid enoughOrder exp used i native e β σ Fn Din pair Fbar w₀ V w frame
-    f₀ f₁ base strength₁ moved actual field normals y hy xm hx atChart atPoint nodes old fast near
+    f₀ f₁ base strength₁ moved actual field normals y hy xm hx atChart atPoint nodes old fast «near»
     par exponent physicalBand exponentLe t source
   obtain ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hpJ,hλ,hamp,hjoint,hcap⟩:=quote.numbers
   have atMostOne:state.amplitude≤1:=used.trans entryOne
@@ -22400,7 +22400,7 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale (chart
       tol quote.η (1+b) bill lowBound Λ entry H maxμ hη quote.tolerance le_rfl (half_le_self δpos.le)
       quote.movement quote.jets_reader fieldsPaid curve μpos μcap grade a ha centers start small state
       low order standard highOrder lowPaid enoughOrder exp used normals y hy xm hx atChart atPoint
-      nodes near par exponent physicalBand
+      nodes «near» par exponent physicalBand
   have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
@@ -22829,7 +22829,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_material_window_at_initial_
                   P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (quote.unit:ℝ) true := by
   intro J R host slow fieldsPaid curve μpos μcap grade a ha centers start small state low order
     standard highOrder lowPaid enoughOrder exp used i native e β σ Fn Din pair Fbar w₀ V w frame
-    f₀ f₁ base strength₁ moved actual field normals y hy xm hx atChart atPoint nodes old fast near
+    f₀ f₁ base strength₁ moved actual field normals y hy xm hx atChart atPoint nodes old fast «near»
     par band loss label nonneg lossPaid exponent
   have measured : sampledFeedbackBand true par exponent := gaussian_flight_exponent par label lossPaid
   have coarse : exponent≤blockExponent 0 := by
@@ -22841,7 +22841,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_material_window_at_initial_
     charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
     isHaar compact mass quote m₀ b bill lowBound Λ entry H maxμ hb entryOne bufferAt fieldsPaid curve
     μpos μcap grade a ha centers start small state low order standard highOrder lowPaid enoughOrder exp
-    used normals y hy xm hx atChart atPoint nodes near par exponent measured coarse
+    used normals y hy xm hx atChart atPoint nodes «near» par exponent measured coarse
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
@@ -22993,7 +22993,7 @@ theorem OriginalTerminalTemplates.Anchors.installed_first_weak_material_windows 
   obtain ⟨small,budget,paid,zero,sameHeight,table,standard,amplitude,exit,vanishes,sites⟩:=atCenters centers
   refine ⟨small,budget,paid,zero,sameHeight,table,standard,amplitude,vanishes,?_⟩
   intro xm
-  obtain ⟨y,xy,inner,hx,order,nodes,near⟩:=sites xm
+  obtain ⟨y,xy,inner,hx,order,nodes,«near»⟩:=sites xm
   let a:=slot xm
   let i:=rooms.chart a
   have atPreferred:(extChartAt IM (chart i)) xm=atlas.chart i xm:=by
@@ -23013,7 +23013,7 @@ theorem OriginalTerminalTemplates.Anchors.installed_first_weak_material_windows 
   have low:‖state.low atlas centers terminalWidth‖≤guard:=by
     rw [vanishes,norm_zero]
     exact guardPositive.le
-  refine ⟨y,xy,inner,hx,order,near,nodes.1,nodes.2,?_⟩
+  refine ⟨y,xy,inner,hx,order,«near»,nodes.1,nodes.2,?_⟩
   intro par band loss label lossPos lossCap
   obtain ⟨ht,N,shape,stress,metric,row,der,P,window,force,domain,menu,receipt,W,ball,openEq,
     signs,rawPrice,polynomial,coefficients,mean⟩:=
@@ -23027,7 +23027,7 @@ theorem OriginalTerminalTemplates.Anchors.installed_first_weak_material_windows 
       entryOne bufferAt fieldPurchase curvature μpos μcap rfl a (material xm).1 centers
       (starts i (centers i)) small state guard _ standard order low enough (ordinary.prices 0).2.1
       (amplitude.le.trans initialPaid) (normals a (material xm).1 (centers i)) y inner xm hx target inverse
-      nodes.2 near par band loss label lossPos lossCap
+      nodes.2 «near» par band loss label lossPos lossCap
   refine ⟨ht,N,shape,stress,metric,row,der,P,window,force,domain,menu,receipt,W,ball,openEq,signs,
     rawPrice,polynomial,coefficients,?_⟩
   intro win slopePos slopeOne fine finePos fineCap phase wave
@@ -23660,7 +23660,7 @@ theorem OriginalTerminalTemplates.Anchors.quartic_material_iterations
   let i:=rooms.chart a
   refine ⟨y,coord,hx,?_⟩
   intro stage state standard h₀ tail low initial
-  obtain ⟨capped,source,ranked,near⟩:=atState stage state standard h₀ tail low
+  obtain ⟨capped,source,ranked,«near»⟩:=atState stage state standard h₀ tail low
   have below:state.amplitude≤entry stage:=by
     by_cases zero:stage=0
     · simpa only [zero] using initial zero
@@ -23675,10 +23675,10 @@ theorem OriginalTerminalTemplates.Anchors.quartic_material_iterations
   have inverse:(extChartAt IM (chart i)).symm (centers i+(terminalWidth:ℝ) • y)=xm:=by
     rw [xy,(extChartAt IM (chart i)).left_inv hx]
   have receipts:=columns a (member xm).1 (centers i)
-  refine ⟨source,ranked,near,?_⟩
+  refine ⟨source,ranked,«near»,?_⟩
   have supply:=(evaluation stage).2.choose_spec.choose_spec.2 a (member xm).1 centers
     (starts i (centers i)) small state guard standard source (ordinary.prices stage).2.1 below
-    receipts.2 receipts.1 y inner xm hx target inverse ranked.2 near
+    receipts.2 receipts.1 y inner xm hx target inverse ranked.2 «near»
   intro par band loss bandOK lossPos lossBound
   obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
     domain,sign,rawFee,polynomial,coefficient,mean⟩:=supply par band loss bandOK lossPos lossBound
@@ -24075,7 +24075,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
   let i:=rooms.chart a
   refine ⟨y,coord,hx,?_⟩
   intro stage state standard h₀ tail low
-  obtain ⟨capped,source,ranked,near⟩:=atState stage state standard h₀ tail low
+  obtain ⟨capped,source,ranked,«near»⟩:=atState stage state standard h₀ tail low
   have atPreferred:(extChartAt IM (chart i)) xm=atlas.chart i xm:=by
     change (extChartAt IM (chart i)) xm=(atlas.chart i).toPartialEquiv xm
     rw [charts i]
@@ -24086,7 +24086,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
   have inverse:(extChartAt IM (chart i)).symm (centers i+(terminalWidth:ℝ) • y)=xm:=by
     rw [xy,(extChartAt IM (chart i)).left_inv hx]
   have receipts:=columns a (member xm).1 (centers i)
-  refine ⟨source,ranked,near,?_⟩
+  refine ⟨source,ranked,«near»,?_⟩
   by_cases initial:stage=0
   · subst stage
     have many:= (grades.orders 0 (blocks.block 1).grade).2
@@ -24109,7 +24109,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
       entryOne bufferAt firstBand curvature μpos μcap rfl a (member xm).1 centers (starts i (centers i))
       small state guard (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0))
       standard source low enough (ordinary.prices 0).2.1 (h₀.trans entryPaid) receipts.1
-      y inner xm hx target inverse ranked.2 near
+      y inner xm hx target inverse ranked.2 «near»
     let exponent:=band-2*par.β-2*loss
     have fitBand:sampledFeedbackBand true par exponent:=materialWindowLoss.band par bandOK lossBound
     have coarse:exponent≤blockExponent 0:=by
@@ -24132,7 +24132,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
   · have below:state.amplitude≤entry stage:=by simpa only [if_neg initial] using capped
     have supply:=(evaluation stage).2.choose_spec.choose_spec.2 a (member xm).1 centers
       (starts i (centers i)) small state guard standard source (ordinary.prices stage).2.1 below
-      receipts.2 receipts.1 y inner xm hx target inverse ranked.2 near
+      receipts.2 receipts.1 y inner xm hx target inverse ranked.2 «near»
     intro par band loss bandOK lossPos lossBound
     apply MaterialAngularScales.prove (δpos.trans_le δsmall)
     intro angularScale fitsAngle fixed
@@ -24251,7 +24251,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations
   let i:=rooms.chart a
   refine ⟨y,coord,hx,?_⟩
   intro stage state standard h₀ tail low
-  obtain ⟨capped,source,ranked,near⟩:=atState stage state standard h₀ tail low
+  obtain ⟨capped,source,ranked,«near»⟩:=atState stage state standard h₀ tail low
   have atPreferred:(extChartAt IM (chart i)) xm=atlas.chart i xm:=by
     change (extChartAt IM (chart i)) xm=(atlas.chart i).toPartialEquiv xm
     rw [charts i]
@@ -24262,7 +24262,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations
   have inverse:(extChartAt IM (chart i)).symm (centers i+(terminalWidth:ℝ) • y)=xm:=by
     rw [xy,(extChartAt IM (chart i)).left_inv hx]
   have receipts:=columns a (member xm).1 (centers i)
-  refine ⟨source,ranked,near,?_⟩
+  refine ⟨source,ranked,«near»,?_⟩
   by_cases initial:stage=0
   · subst stage
     have many:= (native_quartic_moment_orders n 0 (blocks.block 1).grade).2
@@ -24279,7 +24279,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations
       entryOne bufferAt firstBand curvature μpos μcap rfl a (member xm).1 centers (starts i (centers i))
       small state guard (quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0))
       standard source low enough (ordinary.prices 0).2.1 (h₀.trans entryPaid) receipts.1
-      y inner xm hx target inverse ranked.2 near
+      y inner xm hx target inverse ranked.2 «near»
     intro par band loss bandOK lossPos lossBound
     obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
       domain,sign,rawFee,polynomial,coefficient,mean⟩:=supply par band loss bandOK lossPos lossBound
@@ -24292,7 +24292,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations
   · have below:state.amplitude≤entry stage:=by simpa only [if_neg initial] using capped
     have supply:=(evaluation stage).2.choose_spec.choose_spec.2 a (member xm).1 centers
       (starts i (centers i)) small state guard standard source (ordinary.prices stage).2.1 below
-      receipts.2 receipts.1 y inner xm hx target inverse ranked.2 near
+      receipts.2 receipts.1 y inner xm hx target inverse ranked.2 «near»
     intro par band loss bandOK lossPos lossBound
     obtain ⟨ht,N,frame,stress,metric,value,jet,P,window,force,graph,menu,receipt,W,buffer,
       domain,sign,rawFee,polynomial,coefficient,mean⟩:=supply par band loss bandOK lossPos lossBound
@@ -25441,7 +25441,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_polar_support_room
           (∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ/2≤inner ℝ (P.vector z j) u) ∧
           Metric.closedBall (0:CriticalEmbedding.E n) (γ/2)⊆convexHull ℝ (range (P.vector z)) := by
   intro i center x w₀ V w frame f₀ f₁ actual native paid innerY hy hx σ N yN affine stress metric
-    demand force hits near
+    demand force hits «near»
   obtain ⟨_,frameBound,frameFloor⟩ := reached_polar_normal_frame_two_sided
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
     (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth)
@@ -25452,14 +25452,14 @@ theorem OriginalTerminalTemplates.Anchors.reached_polar_support_room
     (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
     (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) hx a charts center hy rfl solve hs rangeχ
     marked imm rad geom rot hd hflag hsite smooth metricPos stress (haar i) (compact i) (mass i)
-    yN demand force hits (near.trans_le δsmall)
+    yN demand force hits («near».trans_le δsmall)
   refine ⟨P,same,signed,menu,menu.count_uniform anchors hx _ _ _,?_⟩
   exact menu.reached_support_window (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
     (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
     (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     anchors hx a charts center hy rfl solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
     rfl innerY strength 1 physical γ M₀ K hγ first all coordinate bought stress metric frameBound
-    (fun t=>(frameFloor t).1) near.le
+    (fun t=>(frameFloor t).1) «near».le
 
 
 include hh rawSmooth in
@@ -25534,7 +25534,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_polar_template_room
         Nonempty (menu.TemplateWindow anchors hx _ _ _ nominal 2
           (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K) 1)+1) (γ/2)) := by
   intro i center x w₀ V w frame f₀ f₁ actual native paid innerY hy hx σ N yN affine stress metric
-    demand force hits near
+    demand force hits «near»
   obtain ⟨_,frameBound,frameFloor⟩ := reached_polar_normal_frame_two_sided
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
     (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth)
@@ -25545,7 +25545,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_polar_template_room
     (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
     (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) hx a charts center hy rfl solve hs rangeχ
     marked imm rad geom rot hd hflag hsite smooth metricPos stress (haar i) (compact i) (mass i)
-    yN demand force hits (near.trans_le δsmall)
+    yN demand force hits («near».trans_le δsmall)
   refine ⟨P,same,signed,menu,receipt,menu.count_uniform anchors hx _ _ _,?_,?_⟩
   · exact menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
@@ -25556,7 +25556,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_polar_template_room
       (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
       anchors hx a charts center hy rfl solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
       rfl innerY strength 2 physical γ M₀ K hγ first all coordinate bought stress metric
-      (frameBound.trans_lt (by norm_num)) (fun t=>(frameFloor t).1) near
+      (frameBound.trans_lt (by norm_num)) (fun t=>(frameFloor t).1) «near»
 
 end FirstAnchoredMenu
 
@@ -25635,8 +25635,8 @@ theorem FullNormalMeanPaymentAt.material_haar_room_at_radius
   obtain ⟨u,iu,yu,wu⟩ := covered y center w ker ((readUnit w).trans uw)
   let j := index.symm ⟨u,iu⟩
   have found : (index j).val=u := congrArg Subtype.val (index.apply_symm_apply ⟨u,iu⟩)
-  have near : w∈Metric.ball (index j).val.val (rad j) := by simpa only [rad,found] using wu
-  have sign := (((col j).2.2.2 y (into j yc)).2 w near).2
+  have «near» : w∈Metric.ball (index j).val.val (rad j) := by simpa only [rad,found] using wu
+  have sign := (((col j).2.2.2 y (into j yc)).2 w «near»).2
   refine ⟨j,?_⟩
   rw [P.menu_column y P.atCenter]
   simpa only [one_mul] using sign

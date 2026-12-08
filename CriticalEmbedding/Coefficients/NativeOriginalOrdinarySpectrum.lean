@@ -428,8 +428,8 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     exact add_left_cancel h
   have remain : ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),∀ g : Prop,g → test (ψ y) g := by
     have continuous : ContinuousAt ψ ((0,0):ℝ×ℝ) := opened.self_of_nhds.1.continuousAt
-    have near : ∀ᶠ v in 𝓝 (ψ ((0,0):ℝ×ℝ)),∀ g : Prop,g → test v g := by rwa [zero]
-    exact continuous.tendsto.eventually near
+    have «near» : ∀ᶠ v in 𝓝 (ψ ((0,0):ℝ×ℝ)),∀ g : Prop,g → test v g := by rwa [zero]
+    exact continuous.tendsto.eventually «near»
   filter_upwards [opened,remain] with y hy hyTest
   intro nz
   obtain ⟨_,_,_,plane,gauge,positive,rights,rightAll,leftAll,sur,rank⟩ := hy
@@ -591,10 +591,10 @@ private theorem reserve_map_in_ball {k : ℕ}
     low,high,hit,irr,unique,inverse,?_,tail⟩
   intro t' ht'
   have pos' := hl.trans_le ht'.1
-  have near : (p,t')∈Metric.ball ((0,0):ℝ×ℝ) δ₀ := by
+  have «near» : (p,t')∈Metric.ball ((0,0):ℝ×ℝ) δ₀ := by
     simpa [Metric.mem_ball,Prod.dist_eq,Real.dist_eq,abs_of_pos hp,abs_of_pos pos'] using
       max_lt pb (ht'.2.trans_lt rb)
-  exact ⟨keep (p,t') near (on t' ht').1,(on t' ht').2⟩
+  exact ⟨keep (p,t') «near» (on t' ht').1,(on t' ht').2⟩
 
 /-- At the first choice of ordinary centers the two weak readings of the
 winning group separate the complete physical right space all along the
@@ -636,8 +636,8 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
   have sameCap : min β radius=min α cap := by simp only [β,cap,min_assoc,min_left_comm,min_comm]
   rw [sameCap] at small
   apply reserve_map_in_ball small
-  intro y near geom
-  have inBall := Metric.ball_subset_ball ((min_le_right α cap).trans (min_le_right radius ε')) near
+  intro y «near» geom
+  have inBall := Metric.ball_subset_ball ((min_le_right α cap).trans (min_le_right radius ε')) «near»
   have separated := weakOn inBall
   let cot := Cot w hx
   let K := rightAt (W_at w) (C_at w hx) (ξ y)

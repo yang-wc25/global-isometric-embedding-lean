@@ -810,8 +810,8 @@ theorem NamedBufferedGaussianGraphFiber.elect_measured_pencil (large : physicalS
   obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,prog,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
     code,inCode,detect,pick⟩ := fiber
   refine ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,K,O,d,ds,η,sites,copies,χ,code,inCode,?_⟩
-  intro δ posδ J opened near
-  obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,initial,stalls⟩ := pick δ posδ J opened near
+  intro δ posδ J opened «near»
+  obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,initial,stalls⟩ := pick δ posδ J opened «near»
   obtain ⟨hn,hz⟩ := candidate.2.2.2.2.2
   have buy := original_copy_firsts_and_election «D» z m 35 f₀ hf₀ t b g ρ sf θ sw K O d ds base' η lowerₚ upperₚ δ
     sites tubes (library.1 θ hθ) code C candidate copies coupled
@@ -1055,8 +1055,8 @@ theorem NamedBufferedGaussianGraphFiber.elect_grouped_measured_pencil_with_data_
     code,inCode,detect,pick⟩ := fiber
   refine ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,prog,tubes,good,K,O,d,ds,η,sites,copies,χ,
     inner,layer,nerve,code,inCode,detect,?_⟩
-  intro δ posδ J opened near
-  obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,initial,stalls⟩ := pick δ posδ J opened near
+  intro δ posδ J opened «near»
+  obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,initial,stalls⟩ := pick δ posδ J opened «near»
   obtain ⟨hn,hz⟩ := candidate.2.2.2.2.2
   have buy := original_copy_firsts_and_election «D» z m 35 f₀ hf₀ t b g ρ sf θ sw K O d ds base' η lowerₚ upperₚ δ
     sites tubes (library.1 θ hθ) code C candidate copies coupled
@@ -1142,8 +1142,8 @@ theorem NamedBufferedGaussianGraphFiber.elect_grouped_measured_pencil
   obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,_,_,_,K,O,d,ds,η,sites,copies,χ,
     _,_,_,code,inCode,_,pick⟩ := all
   refine ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,K,O,d,ds,η,sites,copies,χ,code,inCode,?_⟩
-  intro δ posδ J opened near
-  obtain ⟨z,m,member,candidate,_,_,_,_,floor,positive,buy⟩ := pick δ posδ J opened near
+  intro δ posδ J opened «near»
+  obtain ⟨z,m,member,candidate,_,_,_,_,floor,positive,buy⟩ := pick δ posδ J opened «near»
   exact ⟨z,m,member,candidate,floor,positive,buy⟩
 
 section GroupedNominal
@@ -1473,14 +1473,14 @@ theorem purchased_polar_grouped_germ
     congrArg (fun tab : PartialEquiv M Model => (tab.symm : Model→M)) preferred
   have inChart : center+(terminalWidth:ℝ) • y∈(atlas.chart i).target := by
     simpa only [←preferred] using hy
-  obtain ⟨j,t,inK,dec,regular,_,_,near⟩ := smooth_terminal_grouped_coordinates
+  obtain ⟨j,t,inK,dec,regular,_,_,«near»⟩ := smooth_terminal_grouped_coordinates
     (hh:=hh) (place:=place) (rawSmooth:=rawSmooth) (doors:=doors) (terminalWidth:=terminalWidth)
     (atlas:=atlas) T solved i center y inChart
   refine ⟨j,t,?_⟩
   intro nominal
   have actual : T.decode j (t y)=mark y := by simpa only [point,mark,invEq] using dec
   have nearby : ∀ᶠ v in 𝓝 y,t v∈T.U j ∧ t v∈T.smoothDomain j ∧ T.decode j (t v)=mark v := by
-    simpa only [point,mark,invEq] using near
+    simpa only [point,mark,invEq] using «near»
   have inTarget : ∀ᶠ v in 𝓝 y,center+(terminalWidth:ℝ) • v∈(extChartAt IM c).target :=
     (continuous_const.add (continuous_const.smul continuous_id)).continuousAt
       ((isOpen_extChartAt_target (I:=IM) c).mem_nhds hy)
@@ -3127,12 +3127,12 @@ theorem original_metric_canonical_measured_starts
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
-    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,near,der,
+    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charted,responding,buffered⟩ :=
     original_metric_preferred_buffered_starts_of_horizontalStart
       (originalMeasuredThreshold_spec large).1 g U hU Nmin horizontal
   refine ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
-    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,near,der,
+    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charted,responding,?_⟩
   exact BufferedGaussianMaterialData.canonical_grouped_material
     (hh:=hh) (atlas:=atlas) large unit smoothRef immRef U Nmin buffered
@@ -3429,11 +3429,11 @@ theorem original_metric_preferred_gaussian_histories
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
-    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,near,der,
+    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charts,responding,measured⟩ :=
     original_metric_canonical_measured_starts large g U hU Nmin horizontal
   refine ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
-    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,near,der,
+    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charts,responding,?_⟩
   exact CanonicalGroupedMeasuredMaterial.preferred_gaussian_histories (hh:=hh) (atlas:=atlas)
     smoothRef immRef U Nmin (fun i : indices => (i:M)) charts measured
@@ -3967,11 +3967,11 @@ theorem original_metric_registered_critical_starts
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
-    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,near,der,
+    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charts,responding,measured⟩ :=
     original_metric_preferred_gaussian_histories (originalCriticalMeasurementThreshold_spec large).1 g U hU Nmin horizontal
   refine ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
-    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,near,der,
+    readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charts,responding,?_⟩
   exact OriginalPreferredGaussianMaterial.registered_critical_material (hh:=hh) (atlas:=atlas)
     immRef U Nmin (fun i : indices => (i:M)) charts measured
@@ -5742,8 +5742,8 @@ theorem jointPhysicalHaarColumn_tube
         let f := jointPhysicalHaarColumn tensor metric basis src cell a L μ
         ‖f (w,b)‖≤price ∧ ∀ k≤J,‖iteratedFDeriv ℝ k f (w,b)‖≤price := by
   classical
-  let near : Set JRaw := ⋃ v : V,Metric.ball (v:JRaw) ρ
-  have on : IsOpen near := isOpen_iUnion fun _ => Metric.isOpen_ball
+  let «near» : Set JRaw := ⋃ v : V,Metric.ball (v:JRaw) ρ
+  have on : IsOpen «near» := isOpen_iUnion fun _ => Metric.isOpen_ball
   let row : JRaw → Fibre →L[ℝ] JOut := fun w => w.2.1
   have cr : Continuous row := continuous_fst.comp continuous_snd
   obtain ⟨d,hd,stable⟩ := compact_full_row_rank_radius (row '' B) (kB.image cr)
@@ -5757,10 +5757,10 @@ theorem jointPhysicalHaarColumn_tube
     kB.of_isClosed_subset isClosed_closure (closure_minimal inside kB.isClosed)
   have kt : IsCompact tube :=
     (closedV.prod (isCompact_closedBall (0:JRaw) δ₀)).image (continuous_fst.add continuous_snd)
-  let O : Set JHost := {z | z.1∈near ∧ Surjective z.1.2.1}
+  let O : Set JHost := {z | z.1∈«near» ∧ Surjective z.1.2.1}
   have oo : IsOpen O := (on.preimage continuous_fst).inter
     (CriticalEmbedding.Stress.isOpen_surjective_finite_target.preimage (cr.comp continuous_fst))
-  have room (w : JRaw) (hw : w∈tube) : w∈near ∧ Surjective (row w) := by
+  have room (w : JRaw) (hw : w∈tube) : w∈«near» ∧ Surjective (row w) := by
     obtain ⟨⟨x,u⟩,⟨inV,smallU⟩,rfl⟩ := hw
     have hu : ‖u‖≤δ₀ := by simpa only [Metric.mem_closedBall,dist_zero_right] using smallU
     have dx : dist (x+u) x ≤ δ₀ := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
@@ -5905,8 +5905,8 @@ private theorem compact_signed_raw_tube (ρ : ℝ) (hρ : 0<ρ)
       (∀ v∈V,∀ w,dist w v≤δ₀ → w∈H) ∧
       ∀ w∈H,Surjective w.2.1 ∧ ∃ v∈V,dist w v<ρ := by
   classical
-  let near : Set JRaw := ⋃ v : V,Metric.ball (v:JRaw) ρ
-  have on : IsOpen near := isOpen_iUnion fun _ => Metric.isOpen_ball
+  let «near» : Set JRaw := ⋃ v : V,Metric.ball (v:JRaw) ρ
+  have on : IsOpen «near» := isOpen_iUnion fun _ => Metric.isOpen_ball
   let row : JRaw → Fibre →L[ℝ] JOut := fun w => w.2.1
   have cr : Continuous row := continuous_fst.comp continuous_snd
   obtain ⟨d,hd,stable⟩ := compact_full_row_rank_radius (row '' B) (kB.image cr)
@@ -5920,7 +5920,7 @@ private theorem compact_signed_raw_tube (ρ : ℝ) (hρ : 0<ρ)
     kB.of_isClosed_subset isClosed_closure (closure_minimal inside kB.isClosed)
   have kt : IsCompact tube :=
     (closedV.prod (isCompact_closedBall (0:JRaw) δ₀)).image (continuous_fst.add continuous_snd)
-  have room (w : JRaw) (hw : w∈tube) : w∈near ∧ Surjective (row w) := by
+  have room (w : JRaw) (hw : w∈tube) : w∈«near» ∧ Surjective (row w) := by
     obtain ⟨⟨x,u⟩,⟨inV,smallU⟩,rfl⟩ := hw
     have hu : ‖u‖≤δ₀ := by simpa only [Metric.mem_closedBall,dist_zero_right] using smallU
     have dx : dist (x+u) x ≤ δ₀ := by simpa only [dist_eq_norm,add_sub_cancel_left] using hu
@@ -6163,12 +6163,12 @@ theorem jointPhysicalHaarColumn_uniform_scale_tube
         ∀ b:JFrame,‖b‖≤frameBound → ∀ k≤J,
           ‖iteratedFDeriv ℝ k (jointPhysicalHaarColumn tensor metric basis src cell a L μ) (w,b)‖≤price := by
   classical
-  obtain ⟨δ₀,hd,below,H,kH,contain,near⟩ :=
+  obtain ⟨δ₀,hd,below,H,kH,contain,«near»⟩ :=
     compact_signed_raw_tube ρ hρ B V kB inside onto
   obtain ⟨M₀,hM,bound⟩ := compact_joint_haar_column_upper tensor metric basis src cell
-    positive L compact μ og rg ρ frameBound small H kH (fun w hw=>(near w hw).1) (by
+    positive L compact μ og rg ρ frameBound small H kH (fun w hw=>(«near» w hw).1) (by
       intro w hw
-      obtain ⟨v,hv,close⟩ := (near w hw).2
+      obtain ⟨v,hv,close⟩ := («near» w hw).2
       exact bought v hv w close.le)
   refine ⟨δ₀,hd,below,M₀,hM,fun v hv w close b hb a ha=>
     bound a ha w (contain v hv w close) b hb,?_⟩
@@ -6184,8 +6184,8 @@ theorem jointPhysicalHaarColumn_uniform_scale_tube
   have kk : IsCompact K₀ := kH.prod (isCompact_closedBall _ _)
   have kw : K₀⊆W := by
     intro z hz
-    obtain ⟨v,hv,close⟩ := (near z.1 hz.1).2
-    exact ⟨mem_iUnion.mpr ⟨⟨v,hv⟩,Metric.mem_ball.mpr close⟩,(near z.1 hz.1).1⟩
+    obtain ⟨v,hv,close⟩ := («near» z.1 hz.1).2
+    exact ⟨mem_iUnion.mpr ⟨⟨v,hv⟩,Metric.mem_ball.mpr close⟩,(«near» z.1 hz.1).1⟩
   let Θ:=NativeMarkSource r cell.d
   let Base:=ℝ×JHost
   let raw:Base×Θ→JRaw:=fun p=>p.1.2.1
@@ -6282,12 +6282,12 @@ theorem jointPhysicalHaarColumn_upper_tube
         ∀ b:JFrame,‖b‖≤frameBound → ∀ k≤J,
           ‖iteratedFDeriv ℝ k (jointPhysicalHaarColumn tensor metric basis src cell a L μ) (w,b)‖≤price := by
   classical
-  obtain ⟨δ₀,hd,below,H,kH,contain,near⟩ :=
+  obtain ⟨δ₀,hd,below,H,kH,contain,«near»⟩ :=
     compact_signed_raw_tube ρ hρ B V kB inside onto
   obtain ⟨M₀,hM,bound⟩ := compact_joint_haar_column_upper tensor metric basis src cell
-    positive L compact μ og rg ρ frameBound small H kH (fun w hw=>(near w hw).1) (by
+    positive L compact μ og rg ρ frameBound small H kH (fun w hw=>(«near» w hw).1) (by
       intro w hw
-      obtain ⟨v,hv,close⟩ := (near w hw).2
+      obtain ⟨v,hv,close⟩ := («near» w hw).2
       exact bought v hv w close.le)
   refine ⟨δ₀,hd,below,M₀,hM,fun v hv w close b hb a ha=>
     bound a ha w (contain v hv w close) b hb,?_⟩
@@ -6303,8 +6303,8 @@ theorem jointPhysicalHaarColumn_upper_tube
   have kk : IsCompact K₀ := kH.prod (isCompact_closedBall _ _)
   have kw : K₀⊆W := by
     intro z hz
-    obtain ⟨v,hv,close⟩ := (near z.1 hz.1).2
-    exact ⟨mem_iUnion.mpr ⟨⟨v,hv⟩,Metric.mem_ball.mpr close⟩,(near z.1 hz.1).1⟩
+    obtain ⟨v,hv,close⟩ := («near» z.1 hz.1).2
+    exact ⟨mem_iUnion.mpr ⟨⟨v,hv⟩,Metric.mem_ball.mpr close⟩,(«near» z.1 hz.1).1⟩
   let columnAt := jointPhysicalHaarColumn tensor metric basis src cell a L μ
   have reg : ContDiffOn ℝ ∞ columnAt W := by
     apply jointPhysicalHaarColumn_smooth tensor metric basis src cell positive a ha.1 (ha.2.trans small)
@@ -6427,12 +6427,12 @@ theorem jointPhysicalGaussianRaw_tube
         ∀ b:JFrame,‖b‖≤frameBound → ∀ a∈Icc 0 ρ,∀ t∈L,∀ k≤J,
           ‖iteratedFDeriv ℝ k raw (a • t,(w,b))‖≤price := by
   intro raw
-  obtain ⟨δ₀,hd,below,H,kH,contain,near⟩ :=
+  obtain ⟨δ₀,hd,below,H,kH,contain,«near»⟩ :=
     compact_signed_raw_tube ρ hρ B V kB inside onto
   obtain ⟨λ,hλ,floor,jets⟩ := compact_joint_gaussian_raw tensor metric basis src cell
-    positive L compact μ og rg ρ frameBound small H kH (fun w hw=>(near w hw).1) (by
+    positive L compact μ og rg ρ frameBound small H kH (fun w hw=>(«near» w hw).1) (by
       intro w hw
-      obtain ⟨v,hv,close⟩ := (near w hw).2
+      obtain ⟨v,hv,close⟩ := («near» w hw).2
       exact bought v hv w close.le)
   refine ⟨δ₀,hd,below,λ,hλ,?_,?_⟩
   · intro v hv w hw b hb a ha t ht
@@ -7656,7 +7656,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_haar_prices
     jointPhysicalHaarColumn tensor metric basis (T.source (R.index l).val) (T.cell (R.index l)) a
       (body (R.nomination l) (T.cell (R.index l)).d)
       (law (R.nomination l) (T.cell (R.index l)).d)
-  have near (l:Fin R.count) (z:room.core ×ˢ orthogonalOutputActions Out₁)
+  have «near» (l:Fin R.count) (z:room.core ×ˢ orthogonalOutputActions Out₁)
       (hz:z∈R.window l) (C:Fibre→L[ℝ]Out₁)
       (hC:‖C-outputOrbitShape (room.shape packet) z‖≤δ₀)
       (D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁)
@@ -7673,13 +7673,13 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_haar_prices
   refine ⟨δ₀,hδ₀,below,R,M₀,hM₀,?_,?_⟩
   · intro l z hz C hC D₁ hD b hb
     exact (zeroPrice (R.index l) z (R.inside l hz)
-      (R.raw l C D₁) (near l z hz C hC D₁ hD) b hb).1
+      (R.raw l C D₁) («near» l z hz C hC D₁ hD) b hb).1
   · intro J
     obtain ⟨price,hprice,fullPrice⟩ := priced J
     refine ⟨price,hprice,?_⟩
     intro l z hz C hC D₁ hD b hb k hk
     exact (fullPrice (R.index l) z (R.inside l hz)
-      (R.raw l C D₁) (near l z hz C hC D₁ hD) b hb).2 k hk
+      (R.raw l C D₁) («near» l z hz C hC D₁ hD) b hb).2 k hk
 
 /-- The priced anchored column is literally the physical primary
 column of any actual normal chart having this stress, metric, row,
@@ -8112,7 +8112,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_haar_prices_before_scale
     T.joint_haar_prices_before_scale positive cp ca haar compact mass strength frameBound strengthPos
   let smallT := T.smaller δ₀ hδ₀ below
   obtain ⟨R⟩ := smallT.anchored_family
-  have near (l:Fin R.count) (z:room.core ×ˢ orthogonalOutputActions Out₁)
+  have «near» (l:Fin R.count) (z:room.core ×ˢ orthogonalOutputActions Out₁)
       (hz:z∈R.window l) (C:Fibre→L[ℝ]Out₁)
       (hC:‖C-outputOrbitShape (room.shape packet) z‖≤δ₀)
       (D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁)
@@ -8127,12 +8127,12 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_haar_prices_before_scale
     · simpa only [dist_eq_norm] using hD
   refine ⟨δ₀,hδ₀,below,R,M₀,hM,γ,hγ,?_,?_⟩
   · intro l z hz C hC D₁ hD b hb
-    have both := priced (R.index l) z (R.inside l hz) (R.raw l C D₁) (near l z hz C hC D₁ hD) b hb
+    have both := priced (R.index l) z (R.inside l hz) (R.raw l C D₁) («near» l z hz C hC D₁ hD) b hb
     exact ⟨both.1,fun inject a ha=>both.2 inject a ha.1 ha.2⟩
   · intro a ha J
     obtain ⟨price,hp,jet⟩ := jets a ha J
     exact ⟨price,hp,fun l z hz C hC D₁ hD b hb k hk=>
-      jet (R.index l) z (R.inside l hz) (R.raw l C D₁) (near l z hz C hC D₁ hD) b hb k hk⟩
+      jet (R.index l) z (R.inside l hz) (R.raw l C D₁) («near» l z hz C hC D₁ hD) b hb k hk⟩
 
 #print axioms ReferenceOutputRoom.SamplingTemplate.anchored_haar_prices_before_scale
 
@@ -8206,23 +8206,23 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_column_oscillation
   have sur:∀ u∈O,Surjective u.1.2.1:=by
     intro u hu
     apply onto
-    have near:dist u.1 rawNom<δ₀:=Metric.mem_ball.mp hu.1
+    have «near»:dist u.1 rawNom<δ₀:=Metric.mem_ball.mp hu.1
     have rowDist:dist u.1.2.1 Cnom<δ₀:=
-      ((le_max_left _ _).trans (le_max_right _ _)).trans_lt near
+      ((le_max_left _ _).trans (le_max_right _ _)).trans_lt «near»
     simpa only [dist_eq_norm] using rowDist
   have works:∀ u∈O,(T.cell (R.index l)).works tensor metric basis
       (T.source (R.index l).val)
       (law (R.nomination l) (T.cell (R.index l)).d)
       (body (R.nomination l) (T.cell (R.index l)).d) u.1:=by
     intro u hu
-    have near:dist u.1 rawNom≤r₀:=(Metric.mem_ball.mp hu.1).le.trans small
-    have stem:dist u.1.1 nominal.val≤r₀:=(le_max_left _ _).trans near
+    have «near»:dist u.1 rawNom≤r₀:=(Metric.mem_ball.mp hu.1).le.trans small
+    have stem:dist u.1.1 nominal.val≤r₀:=(le_max_left _ _).trans «near»
     have row:‖u.1.2.1-Cnom‖≤r₀:=by
       simpa only [dist_eq_norm] using
-        (show dist u.1.2.1 Cnom≤r₀ from ((le_max_left _ _).trans (le_max_right _ _)).trans near)
+        (show dist u.1.2.1 Cnom≤r₀ from ((le_max_left _ _).trans (le_max_right _ _)).trans «near»)
     have jet:‖u.1.2.2-Dnom‖≤r₀:=by
       simpa only [dist_eq_norm] using
-        (show dist u.1.2.2 Dnom≤r₀ from ((le_max_right _ _).trans (le_max_right _ _)).trans near)
+        (show dist u.1.2.2 Dnom≤r₀ from ((le_max_right _ _).trans (le_max_right _ _)).trans «near»)
     exact (test nominal (R.inside l inWindow) u.1.1 stem u.1.2.1 row u.1.2.2 jet
       (outputOrbitStress (room.shape packet) (room.stress packet stress T.null) nominal:Fibre)
       (by simpa only [sub_self,norm_zero] using T.positive.le) (sign nominal.val.1)
@@ -8416,7 +8416,7 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_sca
     T.joint_gaussian_prices_before_scale positive cp ca compact frameBound
   refine ⟨δ₀,hδ₀,small,λ,hλ,M₀,hM,?_⟩
   intro δ hδ below paid R raw
-  have near (l:Fin R.count) (z:room.core ×ˢ orthogonalOutputActions Out₁)
+  have «near» (l:Fin R.count) (z:room.core ×ˢ orthogonalOutputActions Out₁)
       (hz:z∈R.window l) (C:Fibre→L[ℝ]Out₁)
       (hC:‖C-outputOrbitShape (room.shape packet) z‖≤δ)
       (D₁:Model→L[ℝ]Fibre→L[ℝ]Out₁)
@@ -8433,13 +8433,13 @@ theorem ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_sca
   constructor
   · intro l z hz C hC D₁ hD b hb a ha θ hθ
     exact zero (R.index l) z (R.inside l hz) (R.raw l C D₁)
-      (near l z hz C hC D₁ hD) b hb a ha θ hθ
+      («near» l z hz C hC D₁ hD) b hb a ha θ hθ
   · intro J
     obtain ⟨price,hprice,bound⟩ := all J
     refine ⟨price,hprice,?_⟩
     intro l z hz C hC D₁ hD b hb a ha θ hθ k hk
     exact bound (R.index l) z (R.inside l hz) (R.raw l C D₁)
-      (near l z hz C hC D₁ hD) b hb a ha θ hθ k hk
+      («near» l z hz C hC D₁ hD) b hb a ha θ hθ k hk
 
 #print axioms ReferenceOutputRoom.SamplingTemplate.joint_gaussian_prices_before_scale
 #print axioms ReferenceOutputRoom.SamplingTemplate.anchored_gaussian_prices_before_scale
@@ -8881,7 +8881,7 @@ variable {X₀ S₀ W₀ Y₀ : Type*}
 /-- The inverse estimate uses the genuine finite-dimensional operator.
 It also applies to the zero space. -/
 theorem near_identity_equiv_with_inverse_bound (a : Y₀ →L[ℝ] Y₀)
-    (near : ‖a - ContinuousLinearMap.id ℝ Y₀‖ ≤ (1:ℝ)/2) :
+    («near» : ‖a - ContinuousLinearMap.id ℝ Y₀‖ ≤ (1:ℝ)/2) :
     ∃ q : Y₀ ≃L[ℝ] Y₀, q.toContinuousLinearMap = a ∧
       ‖q.symm.toContinuousLinearMap‖ ≤ 2 := by
   have lower (v : Y₀) : ‖v‖ ≤ 2 * ‖a v‖ := by
@@ -8892,7 +8892,7 @@ theorem near_identity_equiv_with_inverse_bound (a : Y₀ →L[ℝ] Y₀)
         _ ≤ ‖a v‖ + ‖(a - ContinuousLinearMap.id ℝ Y₀) v‖ := norm_sub_le _ _
         _ ≤ ‖a v‖ + ((1:ℝ)/2) * ‖v‖ := add_le_add_left
           (((a - ContinuousLinearMap.id ℝ Y₀).le_opNorm v).trans
-            (mul_le_mul_of_nonneg_right near (norm_nonneg v))) _
+            (mul_le_mul_of_nonneg_right «near» (norm_nonneg v))) _
     linarith
   have injective : Injective a := by
     intro u v same
@@ -8981,7 +8981,7 @@ theorem kernel_blocks_norm_le (b₀ : S₀ →L[ℝ] W₀) (onto : Surjective b�
 block and the norm of the original kernel parametrization. -/
 theorem kernel_parametrization_normalized_of_row
     (b₀ : S₀ →L[ℝ] W₀) (onto : Surjective b₀) (c₀ : S₀ →L[ℝ] W₀)
-    (near : nativeKernelRowCost b₀ onto * ‖c₀-b₀‖ < (1:ℝ)/4) :
+    («near» : nativeKernelRowCost b₀ onto * ‖c₀-b₀‖ < (1:ℝ)/4) :
     (supportedKernelRightBlock (supportedRankKernelChartOperator b₀ onto c₀)).IsInvertible ∧
       ‖supportedKernelParametrization b₀ onto c₀‖ ≤ 2 := by
   let q := (supportedRankKernelComplementEquiv b₀ onto).symm.toContinuousLinearMap
@@ -8989,7 +8989,7 @@ theorem kernel_parametrization_normalized_of_row
     change ‖q‖ ≤ 1+‖q‖
     linarith
   have paid : ‖q‖*‖c₀-b₀‖ < (1:ℝ)/4 :=
-    (mul_le_mul_of_nonneg_right fee (norm_nonneg _)).trans_lt near
+    (mul_le_mul_of_nonneg_right fee (norm_nonneg _)).trans_lt «near»
   have leftEq :
       supportedKernelLeftBlock (supportedRankKernelChartOperator b₀ onto c₀) =
       supportedKernelLeftBlock (supportedRankKernelChartOperator b₀ onto (c₀-b₀)) := by
@@ -9148,10 +9148,10 @@ theorem kernel_row_surjective_of_right_block
 
 theorem kernel_row_surjective_of_row
     (b₀ : S₀→L[ℝ]W₀) (onto : Surjective b₀) (c₀ : S₀→L[ℝ]W₀)
-    (near : nativeKernelRowCost b₀ onto*‖c₀-b₀‖<(1:ℝ)/4) :
+    («near» : nativeKernelRowCost b₀ onto*‖c₀-b₀‖<(1:ℝ)/4) :
     Surjective c₀ :=
   kernel_row_surjective_of_right_block b₀ onto c₀
-    (kernel_parametrization_normalized_of_row b₀ onto c₀ near).1
+    (kernel_parametrization_normalized_of_row b₀ onto c₀ «near»).1
 
 /-- The numerical derivative test supplies the original surjective-row
 locus on the prescribed ball. No normal-mean neighborhood is assumed. -/
@@ -9344,18 +9344,18 @@ theorem uniform_material_packing_price {X₀ : Type*}
   have each (i:κ) : ∃ p∈net,dist (unit i) p<(1/3:ℝ) := by
     obtain ⟨p,hp,close⟩ := mem_iUnion₂.mp (covered (inBall i))
     exact ⟨p,hp,Metric.mem_ball.mp close⟩
-  choose point member near using each
+  choose point member «near» using each
   let choosePoint : κ→↥net := fun i=>⟨point i,member i⟩
   have injective : Injective choosePoint := by
     intro i j eqn
     by_contra different
     have same : point i=point j := congrArg Subtype.val eqn
     have nearI : dist (unit i) (point j)<(1/3:ℝ) := by
-      simpa only [same] using near i
+      simpa only [same] using «near» i
     have close : dist (unit i) (unit j)<(2/3:ℝ) :=
       (dist_triangle (unit i) (point j) (unit j)).trans_lt (by
         rw [dist_comm (point j) (unit j)]
-        linarith only [nearI,near j])
+        linarith only [nearI,«near» j])
     have scaleEq : dist (unit i) (unit j)=dist (points i) (points j)/scale := by
       change dist (scale⁻¹ • (points i-center)) (scale⁻¹ • (points j-center))=_
       rw [dist_eq_norm,←smul_sub,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_pos hs]
@@ -9398,8 +9398,8 @@ theorem finite_material_separated_selection {P₀ L₀ X₀ : Type*}
   have far (y:P₀) (hy:y∈I) (same:owner y=owner x) :
       scale<dist (point x) (point y) := by
     apply lt_of_not_ge
-    intro near
-    exact failure ⟨y,hy,same,near⟩
+    intro «near»
+    exact failure ⟨y,hy,same,«near»⟩
   have enlarged : separated (insert x I) := by
     intro a ha c hc distinct same
     rcases Finset.mem_insert.mp ha with rfl|ha
@@ -9446,12 +9446,12 @@ theorem finite_separated_material_cover {L₀ : Type*}
     rw [same]
     exact Metric.mem_ball_self hs
   obtain ⟨fine,cover⟩ := isCompact_univ.elim_finite_subcover B opened covers
-  obtain ⟨I,_,apart,near⟩ :=
+  obtain ⟨I,_,apart,«near»⟩ :=
     finite_material_separated_selection fine owner point scale hs.le
   refine ⟨I,apart,?_⟩
   intro p
   obtain ⟨x,hx,hp⟩ := mem_iUnion₂.mp (cover (mem_univ p))
-  obtain ⟨y,hy,same,distance⟩ := near x hx
+  obtain ⟨y,hy,same,distance⟩ := «near» x hx
   refine ⟨y,hy,?_,?_⟩
   · simpa only [same] using hp.1
   · rw [same]
@@ -9539,10 +9539,10 @@ theorem materialChartPart_tsupport (e : OpenPartialHomeomorph M Model) (mask : M
   by_contra off
   have vanish : part=ᶠ[𝓝 (e p)] 0 := notMem_tsupport_iff_eventuallyEq.mp off
   have src := supported hp
-  have near : ∀ᶠ q in 𝓝 p,part (e q)=0 :=
+  have «near» : ∀ᶠ q in 𝓝 p,part (e q)=0 :=
     (e.continuousOn.continuousAt (e.open_source.mem_nhds src)).tendsto.eventually vanish
   have localZero : mask=ᶠ[𝓝 p] 0 := by
-    filter_upwards [e.open_source.mem_nhds src,near] with q hq hzero
+    filter_upwards [e.open_source.mem_nhds src,«near»] with q hq hzero
     exact (materialChartPart_on_source e mask hq).symm.trans hzero
   exact (notMem_tsupport_iff_eventuallyEq.mpr localZero) hp
 
@@ -10515,23 +10515,23 @@ theorem exists_quantitative_material_partition {L₀:Type*} [Fintype L₀] :
   have nonneg (i:↥I) (p:M) : 0≤bump i p :=
     (materialPhysicalBump_range _ _ _ p).1
   have covered (p:M) : ∃ i:↥I,bump i p=1 := by
-    obtain ⟨x,hx,src,near⟩ := cover p
-    exact ⟨⟨x,hx⟩,materialPhysicalBump_one _ _ _ src near.le⟩
+    obtain ⟨x,hx,src,«near»⟩ := cover p
+    exact ⟨⟨x,hx⟩,materialPhysicalBump_one _ _ _ src «near».le⟩
   let P:=normalizedMaterialPartition bump smooth nonneg covered
   have support (i:↥I) : tsupport (P i:M→ℝ)=tsupport (bump i) :=
     normalizedMaterialPartition_tsupport bump smooth nonneg covered i
   refine ⟨I,P,cover,?_,support,?_,?_,?_⟩
   · intro i x live
     rw [support i] at live
-    obtain ⟨src,near⟩ := materialPhysicalBump_support_read _ _ _ (buffer i.val) live
+    obtain ⟨src,«near»⟩ := materialPhysicalBump_support_read _ _ _ (buffer i.val) live
     refine ⟨src,Metric.mem_ball.mpr ?_⟩
-    linarith only [near,scale.property]
+    linarith only [«near»,scale.property]
   · intro p
-    let near:=I.filter (fun x=>dist (point x) ((charts (owner x)) p)≤4*(scale:ℝ))
+    let «near»:=I.filter (fun x=>dist (point x) ((charts (owner x)) p)≤4*(scale:ℝ))
     let live:=Finset.univ.filter (fun i:↥I=>p∈tsupport (bump i))
-    have localPrice : near.card≤K :=
+    have localPrice : «near».card≤K :=
       packing I owner point (fun l=>(charts l) p) scale scale.property apart
-    let code : ↥live→↥near := fun i=>
+    let code : ↥live→↥«near» := fun i=>
       ⟨i.val.val,Finset.mem_filter.mpr ⟨i.val.property,by
         have h := (materialPhysicalBump_support_read _ _ _ (buffer i.val.val)
           (Finset.mem_filter.mp i.property).2).2
@@ -10539,7 +10539,7 @@ theorem exists_quantitative_material_partition {L₀:Type*} [Fintype L₀] :
     have injective : Injective code := by
       intro i j eqn
       exact Subtype.ext (Subtype.ext (congrArg Subtype.val eqn))
-    have card : live.card≤near.card := by
+    have card : live.card≤«near».card := by
       simpa only [Fintype.card_coe] using Fintype.card_le_of_injective code injective
     exact card.trans localPrice
   · intro i
@@ -10636,11 +10636,11 @@ theorem material_observer_tsupport (observer:OpenPartialHomeomorph M Model)
     observer.symm z∈tsupport field := by
   by_contra off
   have zero := notMem_tsupport_iff_eventuallyEq.mp off
-  have near : (field ∘ (observer.symm:Model→M))=ᶠ[𝓝 z] 0 := by
+  have «near» : (field ∘ (observer.symm:Model→M))=ᶠ[𝓝 z] 0 := by
     have pulled := (observer.symm.continuousOn.continuousAt
       (observer.open_target.mem_nhds target)).tendsto.eventually zero
     simpa only [Function.comp_apply,Pi.zero_apply] using pulled
-  exact (notMem_tsupport_iff_eventuallyEq.mpr near) live
+  exact (notMem_tsupport_iff_eventuallyEq.mpr «near») live
 
 /-- The primitive bump price is uniform on every observing chart with
 the paid positive-order transition bound. Its value is paid by actual
@@ -10697,13 +10697,13 @@ theorem materialPhysicalBump_observer_prices (J:ℕ) (A:ℝ) (one:1≤A) :
       (by simp) (mem_univ _) scale J (max 4 (A^J)) profileFee hostPrice
       (fun l hl=>profileBound _ l hl) k hk
   · have zero:=notMem_tsupport_iff_eventuallyEq.mp live
-    have near:field=ᶠ[𝓝 z] 0 := by
+    have «near»:field=ᶠ[𝓝 z] 0 := by
       have pulled := (observer.symm.continuousOn.continuousAt
         (observer.open_target.mem_nhds (inside hz))).tendsto.eventually zero
       simpa only [Function.comp_apply,Pi.zero_apply] using pulled
     have jet:iteratedFDeriv ℝ k field z=0 := by
       simpa only [iteratedFDeriv_zero,Pi.zero_apply] using
-        (near.iteratedFDeriv ℝ k).eq_of_nhds
+        («near».iteratedFDeriv ℝ k).eq_of_nhds
     rw [jet,norm_zero,mul_zero]
     exact positive.le
 
@@ -12223,7 +12223,7 @@ private theorem exists_original_translated_schwartz_mass (n₁:ℕ)
   have partial:(∑m₁∈sites,f₁ (shift+mesh • nativeIntegerPoint m₁))≤
       ∑'m₁:Fin n₁→ℤ,f₁ (shift+mesh • nativeIntegerPoint m₁):=
     Summable.sum_le_tsum sites (fun _ _=>nonnegative _) summable
-  have near:
+  have «near»:
       |mesh^n₁*(∑'m₁:Fin n₁→ℤ,f₁ (shift+mesh • nativeIntegerPoint m₁))-
         ∫x:CriticalEmbedding.E n₁,f₁ x|≤constant*jets:=by
     simpa only [jets,nativeIntegerPoint,Real.norm_eq_abs,smul_eq_mul,pow_zero,mul_one,Nat.zero_add]
@@ -12231,7 +12231,7 @@ private theorem exists_original_translated_schwartz_mass (n₁:ℕ)
   have above:mesh^n₁*(∑'m₁:Fin n₁→ℤ,f₁ (shift+mesh • nativeIntegerPoint m₁))≤
       constant*jets+|∫x:CriticalEmbedding.E n₁,f₁ x|:=by
     have error:=(le_abs_self (mesh^n₁*(∑'m₁:Fin n₁→ℤ,f₁ (shift+mesh • nativeIntegerPoint m₁))-
-      ∫x:CriticalEmbedding.E n₁,f₁ x)).trans near
+      ∫x:CriticalEmbedding.E n₁,f₁ x)).trans «near»
     have integralBound:=le_abs_self (∫x:CriticalEmbedding.E n₁,f₁ x)
     linarith only [error,integralBound]
   calc
@@ -12471,7 +12471,7 @@ theorem original_half_ball_offset_escape {n₁:ℕ} (center x site:CriticalEmbed
     (radius width:ℝ) (positiveWidth:0<width)
     (inside:x∈Metric.closedBall center (radius/2)) (outside:site∉Metric.closedBall center radius) :
     radius/2<width*‖siteOffset width x site‖ := by
-  have near:_root_.dist x center≤radius/2:=Metric.mem_closedBall.mp inside
+  have «near»:_root_.dist x center≤radius/2:=Metric.mem_closedBall.mp inside
   have far:radius<_root_.dist site center:=lt_of_not_ge (fun h=>outside (Metric.mem_closedBall.mpr h))
   have triangle:=_root_.dist_triangle site x center
   have offset:width*‖siteOffset width x site‖=_root_.dist site x:=by
@@ -12479,7 +12479,7 @@ theorem original_half_ball_offset_escape {n₁:ℕ} (center x site:CriticalEmbed
     rw [←mul_assoc,mul_inv_cancel₀ positiveWidth.ne',one_mul]
     rw [dist_eq_norm,norm_sub_rev]
   rw [offset]
-  linarith only [near,far,triangle]
+  linarith only [«near»,far,triangle]
 
 /-- The true half-ball geometry gives the growing-offset condition for
 the same excluded physical centers, with their original width. -/
@@ -12803,8 +12803,8 @@ theorem material_mixed_slices {Z B:Type*} {U W:Type}
   have sameD {g h : Z → B} (eq : Set.EqOn g h O) (v : Z) :
       Set.EqOn (Dv v g) (Dv v h) O := by
     intro p hp
-    have near : g =ᶠ[𝓝 p] h := (op.mem_nhds hp).mono fun _ hu ↦ eq hu
-    exact congrArg (fun A : Z →L[ℝ] B ↦ A v) (near.fderiv_eq (𝕜 := ℝ))
+    have «near» : g =ᶠ[𝓝 p] h := (op.mem_nhds hp).mono fun _ hu ↦ eq hu
+    exact congrArg (fun A : Z →L[ℝ] B ↦ A v) («near».fderiv_eq (𝕜 := ℝ))
   have smoothWord (g : Z → B) (sg : ContDiffOn ℝ ∞ g O) (l : List Z) :
       ContDiffOn ℝ ∞ (l.foldr Dv g) O := by
     induction l with
@@ -12874,14 +12874,14 @@ theorem material_mixed_slices {Z B:Type*} {U W:Type}
     have cp : Continuous (fun a : A ↦ p + I a) := continuous_const.add I.continuous
     have good : ∀ᶠ a : A in 𝓝 0, p + I a ∈ O :=
       cp.continuousAt.preimage_mem_nhds (op.mem_nhds (by simpa only [map_zero, add_zero] using hp))
-    have near : (fun a : A ↦ iteratedFDeriv ℝ k (fun b : V ↦ f (p + I a + J b)) 0 v) =ᶠ[𝓝 0]
+    have «near» : (fun a : A ↦ iteratedFDeriv ℝ k (fun b : V ↦ f (p + I a + J b)) 0 v) =ᶠ[𝓝 0]
         (fun a : A ↦ tail (p + I a)) := by
       filter_upwards [good] with a ha
       simpa only [map_zero, add_zero] using
         wordSlice J (p + I a) f sf 0 (by simpa only [map_zero, add_zero] using ha) k v
     calc
       _ = iteratedFDeriv ℝ h (fun a : A ↦ tail (p + I a)) 0 w :=
-        congrArg (fun T : A [×h]→L[ℝ] B ↦ T w) ((near.iteratedFDeriv ℝ h).eq_of_nhds)
+        congrArg (fun T : A [×h]→L[ℝ] B ↦ T w) ((«near».iteratedFDeriv ℝ h).eq_of_nhds)
       _ = _ := by simpa only [map_zero, add_zero] using
                     wordSlice I p tail st 0 (by simpa only [map_zero, add_zero] using hp) h w
   have mixedRead {A V : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]

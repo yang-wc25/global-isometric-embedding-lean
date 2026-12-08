@@ -113,10 +113,10 @@ theorem exists_funded_polar_chart_cover (atlas : BufferedScalarAtlas «ι» n M)
     have inv : e.symm c=x := e.left_inv hs
     have inTarget : c∈e.target := e.map_source hs
     have isIn : e.symm c∈P a := inv.symm ▸ ha
-    have near : (e.symm : X→M) ⁻¹' P a ∈ 𝓝 c :=
+    have «near» : (e.symm : X→M) ⁻¹' P a ∈ 𝓝 c :=
       (e.symm.continuousAt inTarget).preimage_mem_nhds ((opened a).mem_nhds isIn)
     have all : Metric.ball c atlas.radius ∩ ((e.symm : X→M) ⁻¹' P a) ∈ 𝓝 c :=
-      inter_mem (Metric.ball_mem_nhds c atlas.radius_pos) near
+      inter_mem (Metric.ball_mem_nhds c atlas.radius_pos) «near»
     obtain ⟨d,hd,ball⟩ := Metric.mem_nhds_iff.mp all
     let r := d/2
     have hr : 0<r := half_pos hd

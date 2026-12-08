@@ -1058,10 +1058,10 @@ theorem FiniteGaussianReaderRooms.reached_pair
           paidAt j b c center s y hy e (total*(price*((s:ℝ)+(s:ℝ)/(rp:ℝ))+(s:ℝ)*framePrice*valPrice)) := by
   classical
   obtain ⟨count,O,paid,cover⟩ := menu
-  have near : Y₀.val.1∈Metric.closedBall parameter r := by
+  have «near» : Y₀.val.1∈Metric.closedBall parameter r := by
     rw [rawEq,Metric.mem_closedBall,dist_self]
     exact hr
-  obtain ⟨k,hk⟩ := cover Y₀ unit near
+  obtain ⟨k,hk⟩ := cover Y₀ unit «near»
   obtain ⟨_,low,high,cost,hlow,hhigh,hcost,room⟩ := paid k
   obtain ⟨μ,P,a₀,ha₀,onto,τ₀,plane,pivot,dim,F,L,i,v,K,compact,sub,core,jet,bound,hit⟩ := room
   obtain ⟨w,hw,eq⟩ := hit Y₀ hk

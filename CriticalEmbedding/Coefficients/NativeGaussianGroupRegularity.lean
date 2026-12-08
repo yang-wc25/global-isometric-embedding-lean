@@ -207,13 +207,13 @@ theorem MaterialKernelPatch.RawSignedProgram.product_smooth
     exact ⟨hx,onto',hr j σ⟩
   have smoothF := P.gaussianJointPacket_smooth b spray hf hflag hsite hinner hsol
   intro y hy
-  have near := prog.opened.mem_nhds hy
+  have «near» := prog.opened.mem_nhds hy
   obtain ⟨hx,e0,_⟩ := physical y hy
   have sj : ContDiffAt ℝ ∞ joint y := (smoothF.contDiffAt (P.raw_submersion.1.mem_nhds hx)).comp y contDiffAt_fst
   have sA (k) : ContDiffAt ℝ ∞ (A k) y := P.gaussianLeftPrimitive_smoothAt b q a ha imm Prod.fst _ y hx contDiffAt_fst
-    (((prog.smooth j).2.2 k).contDiffAt near)
-  have su := ((prog.smooth j).1.contDiffAt near)
-  have sr (t : Fin 2) := ((prog.smooth j).2.1 t).contDiffAt near
+    (((prog.smooth j).2.2 k).contDiffAt «near»)
+  have su := ((prog.smooth j).1.contDiffAt «near»)
+  have sr (t : Fin 2) := ((prog.smooth j).2.1 t).contDiffAt «near»
   have sL : ContDiffAt ℝ ∞ L y := by
     apply smoothAt_of_basis_evaluation
     intro Q
@@ -222,17 +222,17 @@ theorem MaterialKernelPatch.RawSignedProgram.product_smooth
     Prod.fst (A i) (A l) _ y hx contDiffAt_fst (sA i) (sA l) (sr ν)
   apply ContDiffAt.contDiffWithinAt
   apply smooth_image_polar_reading joint L speed read y sj sL sv
-  · filter_upwards [near] with w hw
+  · filter_upwards [«near»] with w hw
     obtain ⟨hp,ep,_⟩ := physical w hw
     have eq (t : ChartSpace) : finrank ℝ (Nrm (μ t).1.1)=finrank ℝ (CriticalEmbedding.E r) :=
       (basis t).toLinearEquiv.finrank_eq.symm
     simp only [joint,P.gaussianJointPacket_rank b width spray w.1 hp imm ep (gonto _),
       P.gaussianJointPacket_rank b width spray y.1 hx imm e0 (gonto _),eq,le_refl]
-  · filter_upwards [near] with w hw
+  · filter_upwards [«near»] with w hw
     obtain ⟨hp,ep,_⟩ := physical w hw
     exact (P.gaussianJointPacket_image b width spray w.1 hp imm ep (gonto _) (speed w)).mpr
       (P.gaussianSpeedPacket_normal b w.1 (A i w) (A l w) (prog.right j w ν))
-  · filter_upwards [near] with w hw
+  · filter_upwards [«near»] with w hw
     intro Q eq
     obtain ⟨hp,ep,hr⟩ := physical w hw
     have trueRead := P.gaussianSpeedPacket_lift_reads b width spray hf w.1 hp imm ep (gonto _) names (basis w.1.2)

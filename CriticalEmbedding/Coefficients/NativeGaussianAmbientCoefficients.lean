@@ -502,11 +502,11 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_smoothOn
           (AtCompression (π w).1 (π w).2 hp imm) (u w)) :
     ContDiffOn ℝ ∞ (P.gaussianAmbientFamily π names basis u v) U := by
   intro y hy
-  have near := opened.mem_nhds hy
+  have «near» := opened.mem_nhds hy
   apply ContDiffAt.contDiffWithinAt
   apply P.gaussianAmbientFamily_smoothAt b π names basis u v href width spray imm hf hflag hsite hinner hsol gonto
-    y (hπ.contDiffAt near) (hu.contDiffAt near) (hv.contDiffAt near)
-  filter_upwards [near] with w hw
+    y (hπ.contDiffAt «near») (hu.contDiffAt «near») (hv.contDiffAt «near»)
+  filter_upwards [«near»] with w hw
   exact physical w hw
 
 /-- A finite collection of transported original covector pairs has one

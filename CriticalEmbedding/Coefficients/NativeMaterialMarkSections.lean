@@ -56,7 +56,7 @@ vary with the chart, so no global trivialization is required. -/
 theorem compact_section_cover {«ι» : Type*} {Z : «ι» → Type*}
     [∀ i,TopologicalSpace (Z i)] (p : ∀ i,Z i → Y) (center : ∀ i,Z i)
     (U : ∀ i,Set (Z i)) (sections : ∀ i,LocalMarkSectionAt (p i) (center i))
-    (near : ∀ i,U i∈𝓝 (center i)) (K : Set Y) (compact : IsCompact K)
+    («near» : ∀ i,U i∈𝓝 (center i)) (K : Set Y) (compact : IsCompact K)
     (covered : ∀ y∈K,∃ i,p i (center i)=y) :
     ∃ (s : Finset «ι») (V : «ι» → Set Y),
       (∀ i,IsOpen (V i) ∧ p i (center i)∈V i ∧ V i⊆p i '' U i) ∧
@@ -64,7 +64,7 @@ theorem compact_section_cover {«ι» : Type*} {Z : «ι» → Type*}
   classical
   have chooseOpen (i : «ι») : ∃ W : Set Y,
       IsOpen W ∧ p i (center i)∈W ∧ W⊆p i '' U i := by
-    obtain ⟨W,inside,op,point⟩ := mem_nhds_iff.mp ((sections i).image_mem_nhds (near i))
+    obtain ⟨W,inside,op,point⟩ := mem_nhds_iff.mp ((sections i).image_mem_nhds («near» i))
     exact ⟨W,op,point,inside⟩
   choose V data using chooseOpen
   have cover : K⊆⋃ i,V i := by
@@ -80,13 +80,13 @@ window. The finite selection keeps the original chart index. -/
 theorem compact_section_predicate_cover {«ι» : Type*} {Z : «ι» → Type*}
     [∀ i,TopologicalSpace (Z i)] (p : ∀ i,Z i → Y) (center : ∀ i,Z i)
     (U : ∀ i,Set (Z i)) (sections : ∀ i,LocalMarkSectionAt (p i) (center i))
-    (near : ∀ i,U i∈𝓝 (center i)) (K : Set Y) (compact : IsCompact K)
+    («near» : ∀ i,U i∈𝓝 (center i)) (K : Set Y) (compact : IsCompact K)
     (covered : ∀ y∈K,∃ i,p i (center i)=y)
     (test : «ι» → Y → Prop) (passes : ∀ i x,x∈U i → test i (p i x)) :
     ∃ (s : Finset «ι») (V : «ι» → Set Y),
       (∀ i,IsOpen (V i) ∧ p i (center i)∈V i ∧ V i⊆p i '' U i) ∧
       (∀ i y,y∈V i → test i y) ∧ K⊆⋃ i∈s,V i := by
-  obtain ⟨s,V,data,cover⟩ := compact_section_cover p center U sections near K compact covered
+  obtain ⟨s,V,data,cover⟩ := compact_section_cover p center U sections «near» K compact covered
   refine ⟨s,V,data,?_,cover⟩
   intro i y hy
   obtain ⟨x,hx,rfl⟩ := (data i).2.2 hy

@@ -1539,7 +1539,7 @@ structure AnchoredFamily where
   open_window : ∀ l, IsOpen (window l)
   at_anchor : ∀ l, anchor l ∈ window l
   inside : ∀ l, window l ⊆ T.window (index l)
-  near : ∀ l, ∀ z ∈ window l, dist z (anchor l) < ρ/3
+  «near» : ∀ l, ∀ z ∈ window l, dist z (anchor l) < ρ/3
   radius : ℝ
   positive : 0 < radius
   small : radius ≤ ρ/3
@@ -1582,7 +1582,7 @@ theorem anchored_family : Nonempty (T.AnchoredFamily) := by
       open_window := openW
       at_anchor := fun l => center _
       inside := fun l z hz => hz.1
-      near := fun l z hz => Metric.mem_ball.mp hz.2
+      «near» := fun l z hz => Metric.mem_ball.mp hz.2
       radius := radius
       positive := radPos
       small := min_le_right _ _
@@ -1613,7 +1613,7 @@ theorem stem_near (l : Fin R.count)
     dist (R.stem l) z.val < ρ/3 := by
   change dist (R.anchor l) z < ρ/3
   rw [dist_comm]
-  exact R.near l z hz
+  exact R.«near» l z hz
 
 theorem window_in_original (l : Fin R.count)
     (z : i.core ×ˢ orthogonalOutputActions Yout) (hz : z ∈ R.window l) :
@@ -2689,7 +2689,7 @@ theorem compact_weak_native_sampled_stress_cover
     intro scale nonneg small t ht
     obtain ⟨sign,weakFloor⟩ := hfloor' scale nonneg (small.trans hδx) t ht
     refine ⟨hδx.trans_lt sign,?_⟩
-    intro p' near
+    intro p' «near»
     have dzx : dist (z:A) (x:A) ≤ dist (nom z) (nom x) :=
       (le_max_left _ _).trans (le_max_left _ _)
     have small' : dist p' (x:A) ≤ δ x :=
@@ -2819,8 +2819,8 @@ def WeakFloor (weak : StrongDual ℝ Yout →L[ℝ] F) : Prop :=
 theorem weakFloor_smaller (weak : StrongDual ℝ Yout →L[ℝ] F) (floor : T.WeakFloor weak)
     (r : ℝ) (positive : 0<r) (le : r≤ρ) :
     (T.smaller r positive le).WeakFloor weak := by
-  intro k z hz p near C hc D₁ hd a ha small t ht w close
-  exact le.trans_lt (floor k z hz p (near.trans le) C (hc.trans le) D₁ (hd.trans le)
+  intro k z hz p «near» C hc D₁ hd a ha small t ht w close
+  exact le.trans_lt (floor k z hz p («near».trans le) C (hc.trans le) D₁ (hd.trans le)
     a ha (small.trans le) t ht w (close.trans le))
 
 theorem AnchoredFamily.weak_floor_at_observer {T : ReferenceOutputRoom.SamplingTemplate i j metric e
@@ -2834,9 +2834,9 @@ theorem AnchoredFamily.weak_floor_at_observer {T : ReferenceOutputRoom.SamplingT
     ρ<‖nativeSampledWeakRight (T.cell (R.index l)) j metric
       (fun _ => weakOutputOrbitRead weak z.val.2) (T.source (R.index l).val).chart
       (R.raw l C D₁) a t‖ := by
-  have near : dist (R.stem l) z.val≤ρ :=
+  have «near» : dist (R.stem l) z.val≤ρ :=
     (R.stem_near l z hz).le.trans (by linarith [T.positive])
-  exact floor (R.index l) z (R.inside l hz) (R.stem l) near C hc D₁ hd a ha small t ht
+  exact floor (R.index l) z (R.inside l hz) (R.stem l) «near» C hc D₁ hd a ha small t ht
     z.val (by simpa only [dist_self] using T.positive.le)
 
 end ReferenceOutputRoom.SamplingTemplate

@@ -489,8 +489,8 @@ theorem NamedBufferedGaussianGraphFiber.elect_embedded_pencil (large : physicalS
   obtain ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,prog,tubes,good,K,O,d,ds,η,sites,copies,χ,inner,layer,nerve,
     code,inCode,detect,pick⟩ := fiber
   refine ⟨ρ,hr,sf,hsf,θ,hθ,sw,hsw,K,O,d,ds,η,sites,copies,χ,code,inCode,?_⟩
-  intro δ posδ J opened near
-  obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,initial,stalls⟩ := pick δ posδ J opened near
+  intro δ posδ J opened «near»
+  obtain ⟨z,m,member,candidate,main,mixed,directions,coupled,initial,stalls⟩ := pick δ posδ J opened «near»
   obtain ⟨hn,hz⟩ := candidate.2.2.2.2.2
   have buy := original_copy_firsts_and_election «D» z m 35 f₀ hf₀ t b g ρ sf θ sw K O d ds base' η lowerₚ upperₚ δ
     sites tubes (library.1 θ hθ) code C candidate copies coupled

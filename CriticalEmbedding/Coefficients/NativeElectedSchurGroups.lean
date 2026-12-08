@@ -312,11 +312,11 @@ theorem original_spray_base_rank_onto (ord : lo≤hi) (radius : OldLine n → M�
     (∀ y : M×Icc lo hi,allFourRankThree (B (y.1,y.2.val))) ∧
       ∀ k : PaidMark n M lo hi,Surjective (wk (B (k.1,k.2.2.val)) k) := by
   obtain ⟨normal,_,zero,_,a,ha,physical⟩ := spray
-  have near : (0 : Raw)∈Metric.ball (0:Raw) a := by simpa using ha
+  have «near» : (0 : Raw)∈Metric.ball (0:Raw) a := by simpa using ha
   have ambient (v : UnitMark) (i : Label) :
       3≤finrank ℝ ((At B radius ord 0 v.1 i).toLinearMap.range) := by
     let L := ((At B radius ord 0 v.1 i).codRestrict (Nrm v.1.1) (normal 0 v.1 i)).toLinearMap
-    have rankL : 3≤finrank ℝ L.range := (physical 0 near v).1 i
+    have rankL : 3≤finrank ℝ L.range := (physical 0 «near» v).1 i
     change 3≤finrank ℝ ((Nrm v.1.1).subtype.comp L).range
     rwa [LinearMap.range_comp,Submodule.finrank_map_subtype_eq]
   constructor
@@ -328,7 +328,7 @@ theorem original_spray_base_rank_onto (ord : lo≤hi) (radius : OldLine n → M�
     simpa only [v,Equiv.apply_symm_apply] using rank
   · intro k
     obtain ⟨v,rfl⟩ := sprayMark_onto (M := M) (n := n) ord k
-    have onto := (physical 0 near v).2.1
+    have onto := (physical 0 «near» v).2.1
     have field : (fun i => columnCoordinates (At B radius ord 0 v.1 (ℓ.symm i)))=
         B (v.1.1,(sprayPulse lo hi ord v.1.2).val) := by
       funext i

@@ -238,7 +238,7 @@ theorem original_metric_buffered_reference_starts
     criticalHeightReadout_norm_le n h₇,
     fun u => funext (criticalHeightReadout_graph h₇ u height s),?_⟩
   intro f exactGram approximation
-  obtain ⟨refF,a,positive,small,smoothRef,immRef,near,der,four,buy⟩ :=
+  obtain ⟨refF,a,positive,small,smoothRef,immRef,«near»,der,four,buy⟩ :=
     four_directions_on_smooth_horizontal_reference ((le_max_left _ _).trans hn)
       g₀ g f exactGram approximation U hU Nmin
   have response := original_metric_graph_response g₀ g h₇ height s hh hs inject reserved half
@@ -249,7 +249,7 @@ theorem original_metric_buffered_reference_starts
   have buffered := RespondingMaterialData.buffered_gaussian_material
     (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
     (cb:=s*c) (db:=s*d) (lim:=f) ((le_max_right _ _).trans hn) smoothRef material
-  exact ⟨refF,a,positive,small,smoothRef,immRef,near,der,material,buffered⟩
+  exact ⟨refF,a,positive,small,smoothRef,immRef,«near»,der,material,buffered⟩
 
 /-- Choose the preferred physical atlas after the smooth reference has
 been fixed and before any subsequent price or scale. Both the original
@@ -291,10 +291,10 @@ theorem original_metric_preferred_buffered_starts
   refine ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
     readBound,readGraph,?_⟩
   intro f exactGram approximation
-  obtain ⟨refF,a,positive,small,smoothRef,immRef,near,der,responding,buffered⟩ :=
+  obtain ⟨refF,a,positive,small,smoothRef,immRef,«near»,der,responding,buffered⟩ :=
     buy f exactGram approximation
   obtain ⟨indices,atlas,cutoffs,charted⟩ := exists_preferred_unit_bufferedScalarAtlas (n:=n) (M:=M)
-  exact ⟨refF,a,positive,small,smoothRef,immRef,near,der,indices,atlas,cutoffs,charted,
+  exact ⟨refF,a,positive,small,smoothRef,immRef,«near»,der,indices,atlas,cutoffs,charted,
     responding,buffered⟩
 
 /-- The existing horizontal-start realization supplies the reserve

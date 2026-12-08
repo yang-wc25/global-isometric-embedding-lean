@@ -260,9 +260,9 @@ theorem actual_bad_charts_of_dense_good (β : J → X) (mask : J → ℝ)
     let L := Module.finBasisOfFinrankEq ℝ (leftAt W C (φ x.val)) (leftRank x.val x.property)
     let R := Module.finBasisOfFinrankEq ℝ (rightAt W C (φ x.val)) (exactRank x.val x.property)
     obtain ⟨N,q,r',openN,inN,analyticMinor,reads⟩ := analytic_original_minor_chart W C β mask (φ x.val) L R
-    have near : ∀ᶠ t in 𝓝 x.val,t∈U ∧ φ t∈N :=
+    have «near» : ∀ᶠ t in 𝓝 x.val,t∈U ∧ φ t∈N :=
       (openU.mem_nhds x.property).and ((analytic _ x.property).continuousAt.eventually (openN.mem_nhds inN))
-    obtain ⟨δ,hδ,sub⟩ := Metric.mem_nhds_iff.mp near
+    obtain ⟨δ,hδ,sub⟩ := Metric.mem_nhds_iff.mp «near»
     let V := Metric.ball x.val δ
     have base : x.val∈V := Metric.mem_ball_self hδ
     obtain ⟨z,hz,good⟩ := dense V Metric.isOpen_ball ⟨x.val,base⟩ (fun _ ht => (sub ht).1)

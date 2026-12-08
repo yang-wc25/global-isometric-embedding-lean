@@ -134,9 +134,9 @@ theorem MaterialKernelPatch.original_moving_ordinary_center_values
     (moving : P.originalMovingOrdinaryAt b c hc imm piv ξ σ sign) :
     piv.read ξ=1 ∧ 0<sign*originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) ξ)
       ((MarkTensor c hc imm) σ).val := by
-  obtain ⟨θ,fixed,near⟩ := moving
+  obtain ⟨θ,fixed,«near»⟩ := moving
   have f₀ : θ (c,0)=0 := fixed.self_of_nhds
-  obtain ⟨_,_,_,projective,_,positive⟩ := near.self_of_nhds
+  obtain ⟨_,_,_,projective,_,positive⟩ := «near».self_of_nhds
   constructor
   · simpa only [f₀,Submodule.coe_zero,add_zero] using projective
   · simpa only [f₀,Submodule.coe_zero,add_zero,LinearEquiv.symm_apply_apply,P.varyingStressEquiv_self] using positive
@@ -1554,10 +1554,10 @@ theorem FiniteGaussianChartRooms.installed_reached_target
       (chart i) center s y Y₀ := by
   classical
   obtain ⟨count,O,funded,cover⟩ := menu
-  have near : Y₀.val.1∈Metric.closedBall parameter r := by
+  have «near» : Y₀.val.1∈Metric.closedBall parameter r := by
     rw [rawEq,Metric.mem_closedBall,dist_self]
     exact hr
-  obtain ⟨k,hkRoom⟩ := cover Y₀ unit near
+  obtain ⟨k,hkRoom⟩ := cover Y₀ unit «near»
   obtain ⟨_,low,high,cost,lower,upper,cost_le,room⟩ := funded k
   obtain ⟨μ,P,a₀,ha₀,onto,τ₀,plane,pivot,dim,F,L,group,v,K,compact,sub,core,
     jetBounds,read,charts,hit⟩ := room
@@ -3356,7 +3356,7 @@ theorem compact_full_metric_and_mean_jets (K : Set (S₁→L[ℝ] N₁)) (compac
   let A := S₁→L[ℝ] N₁
   let U : Set A := {F | Surjective F}
   have opened : IsOpen U := CriticalEmbedding.Stress.isOpen_surjective_finite_target
-  obtain ⟨d,hd,near⟩ := compact_full_row_rank_radius K compact onto
+  obtain ⟨d,hd,«near»⟩ := compact_full_row_rank_radius K compact onto
   let δ₁ := min d early
   have hδ : 0<δ₁ := lt_min hd hearly
   let tube : Set A := (fun z : A×A => z.1+z.2) '' (K ×ˢ Metric.closedBall (0:A) δ₁)
@@ -3364,7 +3364,7 @@ theorem compact_full_metric_and_mean_jets (K : Set (S₁→L[ℝ] N₁)) (compac
     (compact.prod (isCompact_closedBall (0:A) δ₁)).image (continuous_fst.add continuous_snd)
   have sub : tube⊆U := by
     rintro F ⟨⟨C,P⟩,⟨hC,hP⟩,rfl⟩
-    apply near C hC (C+P)
+    apply «near» C hC (C+P)
     rw [show C+P-C=P by abel]
     exact (show ‖P‖≤δ₁ by simpa only [Metric.mem_closedBall,dist_zero_right] using hP).trans (min_le_left _ _)
   let R : A→N₁→L[ℝ] S₁ := metricRowRightInverse metric
@@ -5995,8 +5995,8 @@ private theorem added_profile_positive_jet {X Y : Type*} [NormedAddCommGroup X] 
     iteratedFDeriv ℝ (k+2) G atX-iteratedFDeriv ℝ (k+2) F atX=
       a • iteratedFDeriv ℝ (k+2) Z atX := by
   have sm : ContDiffAt ℝ (k+2:ℕ) (F+a • Z) atX := f.add (z.const_smul a)
-  have near : G=ᶠ[𝓝 atX] (F+a • Z)-fun _=>v :=eqn
-  rw [(near.iteratedFDeriv ℝ (k+2)).eq_of_nhds,iteratedFDeriv_sub_apply sm contDiffAt_const,
+  have «near» : G=ᶠ[𝓝 atX] (F+a • Z)-fun _=>v :=eqn
+  rw [(«near».iteratedFDeriv ℝ (k+2)).eq_of_nhds,iteratedFDeriv_sub_apply sm contDiffAt_const,
     iteratedFDeriv_const_of_ne (Nat.succ_ne_zero (k+1)),sub_zero,
     iteratedFDeriv_add_apply f (z.const_smul a),iteratedFDeriv_const_smul_apply' z]
   abel
@@ -7035,11 +7035,11 @@ theorem exists_original_preterminal_history_price_at_payment_grade {m₀ k:ℕ} 
                     dist_triangle (qjet (old (d+1)).F) (qjet (old d).F) (qjet init)
            _≤factor*fee+(d:ℝ)*(factor*fee):=add_le_add (circleStep i) (ih (by omega))
            _=_:=by push_cast;ring
-  have near:actual ∘ (e₀.symm:E n→M) =ᶠ[𝓝 x] last:=by
+  have «near»:actual ∘ (e₀.symm:E n→M) =ᶠ[𝓝 x] last:=by
     have reading:=chart.after.map_eq.eventuallyEq_of_mem ((U.patch_open l).mem_nhds inPatch)
     simpa only [actual,←rates,←pr] using reading
   change ‖μ⁻¹ • (_-_)‖≤factor*_
-  rw [smul_sub,native_position_jet_congr_on_chart c y s j near (localReg.of_le boundOrder)]
+  rw [smul_sub,native_position_jet_congr_on_chart c y s j «near» (localReg.of_le boundOrder)]
   calc ‖qjet last-qjet init‖≤‖qjet last-qjet (old m₀).F‖+‖qjet (old m₀).F-qjet init‖:=by
          simpa only [dist_eq_norm] using dist_triangle (qjet last) (qjet (old m₀).F) (qjet init)
        _≤factor*fee+(m₀:ℝ)*(factor*fee):=add_le_add pulseStepBound (accu _ le_rfl)
@@ -7093,11 +7093,11 @@ private theorem divided_window_curvature {Reg Lab Donor Copy:Type*}
   have horder:k+2≤J+1:=by omega
   have sm:ContDiffAt ℝ (k+2:ℕ) delta x:=
     (paid.1.contDiffAt here).of_le (by exact_mod_cast horder)
-  have near:F =ᶠ[𝓝 x] fun z=>w.old z+w.μ • delta z-offset:=by
+  have «near»:F =ᶠ[𝓝 x] fun z=>w.old z+w.μ • delta z-offset:=by
     filter_upwards [same.eventuallyEq_of_mem here] with z eq
     simpa only [delta,Pi.add_apply,Pi.smul_apply,smul_smul,mul_inv_cancel₀ valid.μ_pos.ne',
       one_smul] using eq
-  rw [added_profile_positive_jet w.old F delta offset w.μ k before sm near,
+  rw [added_profile_positive_jet w.old F delta offset w.μ k before sm «near»,
     smul_smul,inv_mul_cancel₀ valid.μ_pos.ne',one_smul]
   simpa only [nativeScale,one_pow,one_mul] using paid.2.2 (k+2) horder x seen
 
@@ -7347,8 +7347,8 @@ theorem compact_kernel_sphere_approximation
       exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
     have piv := ((rankQBlockA_contDiff i.val).continuous.continuousAt (x:=i.val)).tendsto.eventually
       (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hi)
-    have near := piv.and (normalizedStressGraph_uniform_near_self i.val (half_pos pos))
-    obtain ⟨r,hr,good⟩ := Metric.mem_nhds_iff.mp near
+    have «near» := piv.and (normalizedStressGraph_uniform_near_self i.val (half_pos pos))
+    obtain ⟨r,hr,good⟩ := Metric.mem_nhds_iff.mp «near»
     exact ⟨r,hr,good⟩
   choose radius positive good using patch
   let U := fun i : K => Metric.ball i.val (radius i/2)
@@ -7436,7 +7436,7 @@ theorem compact_energy_kernel_approximation
     exact (econt.sqrt.inv₀ (fun w h => (Real.sqrt_pos.mpr (epos w h)).ne')).smul continuous_snd.continuousOn
   have uc := kc.uniformContinuousOn_of_continuous radial
   obtain ⟨η,hη,transfer⟩ := Metric.uniformContinuousOn_iff.mp uc ε₁ pos
-  obtain ⟨δ,hδ,near⟩ := compact_kernel_sphere_approximation K compactK onto η hη
+  obtain ⟨δ,hδ,«near»⟩ := compact_kernel_sphere_approximation K compactK onto η hη
   refine ⟨δ,hδ,?_⟩
   intro x hx C hC F close v hv unit
   have nz : v≠0 := by
@@ -7446,7 +7446,7 @@ theorem compact_energy_kernel_approximation
     exact zero_ne_one (hz.symm.trans unit)
   let v₁ := ‖v‖⁻¹ • v
   have vu : ‖v₁‖=1 := norm_smul_inv_norm nz
-  obtain ⟨u,hu,uu,dist⟩ := near C hC F close v₁ (F.ker.smul_mem _ hv) vu
+  obtain ⟨u,hu,uu,dist⟩ := «near» C hC F close v₁ (F.ker.smul_mem _ hv) vu
   let u₁ := energyUnitRadial energy x u
   have live : 0<energy (x,u) := epos (x,u) ⟨hx,mem_sphere_zero_iff_norm.mpr uu⟩
   refine ⟨u₁,C.ker.smul_mem _ hu,energyUnitRadial_one energy x u live (scale x hx u),?_⟩
@@ -7755,14 +7755,14 @@ theorem FiniteGaussianChartRooms.nominal_full_rank_and_kernel_recovery
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
     labels metric positive coords
-  obtain ⟨δ₁,hδ,near⟩ := compact_energy_kernel_approximation B compact family kFamily full energy energyC
+  obtain ⟨δ₁,hδ,«near»⟩ := compact_energy_kernel_approximation B compact family kFamily full energy energyC
     (fun w hw v => (en w hw v).1) (fun w hw v => (en w hw v).2) tolerance htol
   obtain ⟨δ₂,pos₂,fullNear⟩ := compact_full_row_rank_radius family kFamily full
   refine ⟨min δ₁ δ₂,lt_min hδ pos₂,?_⟩
   intro w hw x late frame C₁ F close
   have member : C₁∈family := contains w hw late frame
   refine ⟨fullNear C₁ member F (close.trans (min_le_right _ _)),?_⟩
-  have recover := near w hw C₁ member F (close.trans (min_le_left _ _))
+  have recover := «near» w hw C₁ member F (close.trans (min_le_left _ _))
   intro v member unit
   obtain ⟨u,ku,eu,vu⟩ := recover v member unit
   refine ⟨u,ku,eu,?_,vu⟩

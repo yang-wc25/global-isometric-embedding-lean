@@ -473,7 +473,7 @@ theorem kernelJetCell_guard {r : ℕ} (c : NativeMarkedCell r A P V S N «ι») 
     (opened : IsOpen c.guard) (smooth : c.smoothOnGuard) :
     IsOpen (kernelJetCell c Ci Di).guard ∧ (kernelJetCell c Ci Di).smoothOnGuard := by
   let F := cellTimeMap (A := A) (Z := NativeMarkSource r c.d) Ci Di
-  have near (t : RawCell×NativeMarkSource r c.d) (ht : t∈(kernelJetCell c Ci Di).guard) :
+  have «near» (t : RawCell×NativeMarkSource r c.d) (ht : t∈(kernelJetCell c Ci Di).guard) :
       ContDiffAt ℝ ∞ F t := cellTimeMap_smooth Ci Di t ht.1.1
   constructor
   · apply isOpen_iff_mem_nhds.mpr
@@ -481,13 +481,13 @@ theorem kernelJetCell_guard {r : ℕ} (c : NativeMarkedCell r A P V S N «ι») 
     have shape : ContinuousAt (fun z : RawCell×NativeMarkSource r c.d => z.1.2.1) t :=
       continuous_fst.continuousAt.comp (continuous_snd.continuousAt.comp continuous_fst.continuousAt)
     exact Filter.inter_mem (shape.tendsto ((cellPivotDomain_open Ci).mem_nhds ht.1))
-      ((near t ht).continuousAt.tendsto (opened.mem_nhds ht.2))
+      ((«near» t ht).continuousAt.tendsto (opened.mem_nhds ht.2))
   · obtain ⟨sr,sl,sh,sa⟩ := smooth
     refine ⟨fun i t ht => ?_,fun i t ht => ?_,fun t ht => ?_,fun t ht => ?_⟩
-    · exact (((sr i).contDiffAt (opened.mem_nhds ht.2)).comp t (near t ht)).contDiffWithinAt
-    · exact (((sl i).contDiffAt (opened.mem_nhds ht.2)).comp t (near t ht)).contDiffWithinAt
-    · exact ((sh.contDiffAt (opened.mem_nhds ht.2)).comp t (near t ht)).contDiffWithinAt
-    · exact ((sa.contDiffAt (opened.mem_nhds ht.2)).comp t (near t ht)).contDiffWithinAt
+    · exact (((sr i).contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
+    · exact (((sl i).contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
+    · exact ((sh.contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
+    · exact ((sa.contDiffAt (opened.mem_nhds ht.2)).comp t («near» t ht)).contDiffWithinAt
 
 
 private theorem cell_native_pair_eq
