@@ -10934,9 +10934,12 @@ theorem radialGroundGain_smooth (n:ℕ) : ContDiffOn ℝ ∞ (radialGroundGain n
 /-- Joint angular-radial source with the original full covector as its
 pointwise unit mean. The rescaling uses the two actual Gaussian masses,
 so the radial law may be any fixed probability on the admitted interval. -/
-theorem exists_balanced_radial_field_with_ground (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
+theorem exists_balanced_radial_field_with_frames (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
     ∃ R : NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
         (o₀.1,(o₀.2,0)),
+      (∀ p,let gain:=radialGroundGain n (radialFactor p)/(radialFactor p)
+        R.right p=(fun i=>gain • G.right (radialBasePoint p) i) ∧
+        R.left p=(fun i=>gain⁻¹ • G.left (radialBasePoint p) i)) ∧
       R.guard = radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p} ∧
       (∀ p, R.hessian p = radialFactor p • G.hessian (radialBasePoint p)) ∧
       (∀ p,0<radialFactor p → ∀l:Fin 2,R.realGround l p =
@@ -10968,7 +10971,7 @@ theorem exists_balanced_radial_field_with_ground (G : NativeAngularField N eb₀
     ((radialGroundGain_smooth n).comp asmo.contDiffOn (fun p hp=>hp.2)).div
       asmo.contDiffOn (fun p hp=>hp.2.ne')
   let R := radialAngularField N G c reg (fun p hp => (cpos p hp).ne')
-  refine ⟨R,rfl,fun _ => rfl,?_,?_⟩
+  refine ⟨R,fun _=>⟨rfl,rfl⟩,rfl,fun _ => rfl,?_,?_⟩
   · intro p pos l
     change N.groundVector p.1 (a p • ξ₀ (base p)) (c p • G.right (base p) l)=_
     have gain : a p*c p=radialGroundGain n (a p) := by dsimp only [c]; field_simp [pos.ne']
@@ -11025,6 +11028,22 @@ theorem exists_balanced_radial_field_with_ground (G : NativeAngularField N eb₀
   · exact (native_sample_radial N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
       _ _ _ _ (G.physical _ hpO.1) (a p) (c p) ht hc.ne').2
 
+theorem exists_balanced_radial_field_with_ground (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
+    ∃ R : NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
+        (o₀.1,(o₀.2,0)),
+      R.guard = radialBasePoint ⁻¹' G.guard ∩ {p | 0 < radialFactor p} ∧
+      (∀ p, R.hessian p = radialFactor p • G.hessian (radialBasePoint p)) ∧
+      (∀ p,0<radialFactor p → ∀l:Fin 2,R.realGround l p =
+        radialGroundGain n (radialFactor p) • G.realGround l (radialBasePoint p)) ∧
+      ∀ p ∈ R.guard, R.unitColumn p = G.unitColumn (radialBasePoint p) ∧
+        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
+          (radialFactor p • ξ₀ (radialBasePoint p)) (R.right p) (R.left p) (R.hessian p) =
+        nativePhysicalRatio N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
+          (ξ₀ (radialBasePoint p)) (G.right (radialBasePoint p))
+          (G.left (radialBasePoint p)) (G.hessian (radialBasePoint p)) := by
+  obtain ⟨R,_,ground⟩:=exists_balanced_radial_field_with_frames N G
+  exact ⟨R,ground⟩
+
 /-- Forget only the explicit formula for the two ground polarizations. -/
 theorem exists_balanced_radial_field (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
     ∃ R : NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
@@ -11076,6 +11095,14 @@ def MaterialHaarField.ratioAtShift {eb:Basis (Fin n) ℝ Model} {k:ℕ}
   let p:=(z,field.offset z+shift)
   nativePhysicalRatio N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
     (field.frequency p) (field.angular.right p) (field.angular.left p) (field.angular.hessian p)
+
+def MaterialHaarField.physicalPairAtShift {eb:Basis (Fin n) ℝ Model} {k:ℕ}
+    {B₀:Set (NativeMarkSource 96 k)} {O:Set Model} {radius:ℝ} {mark:Model→B₀→MeanAngularMark n}
+    {N:NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ}
+    (field:MaterialHaarField N eb k B₀ O radius mark) (z:Model) (shift:NativeMarkSource 96 k) :=
+  let p:=(z,field.offset z+shift)
+  (nativePhysicalPair N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+    (field.frequency p) (field.angular.right p) (field.angular.left p),field.angular.hessian p)
 
 abbrev RadialGaussianTuple (m:ℕ) :=
   StrongDual ℝ (CriticalEmbedding.E m) ×
@@ -11227,7 +11254,7 @@ private theorem radial_affine_price {X:Type*} [NormedAddCommGroup X] [NormedSpac
 /-- Elect the joint sheet before the spatial Gaussian plans are selected.
 Its column descends pointwise to the old angular mark, while its phase
 runs over an actual interval of length `r` on every directional fiber. -/
-theorem MaterialHaarField.radial_parameters {eb : Basis (Fin n) ℝ Model} {k : ℕ}
+theorem MaterialHaarField.radial_parameters_with_pair {eb : Basis (Fin n) ℝ Model} {k : ℕ}
     {K : Set (NativeMarkSource 96 k)} {O : Set Model} {r : ℝ} (hr : 0<r)
     {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {mark : Model→K→MeanAngularMark n}
     (shader : MaterialHaarField N eb k K O r mark) :
@@ -11237,7 +11264,9 @@ theorem MaterialHaarField.radial_parameters {eb : Basis (Fin n) ℝ Model} {k : 
           let read:=nativeRadialSourceSplit k shift
           let α:=1+r/2+read.2
           0<α → shader'.gaussianParameters z shift =
-            radialGaussianParameters n α (shader.gaussianParameters z read.1)) ∧
+            radialGaussianParameters n α (shader.gaussianParameters z read.1) ∧
+            let oldPair:=shader.physicalPairAtShift z read.1
+            shader'.physicalPairAtShift z shift=((oldPair.1.1,α • oldPair.1.2),α • oldPair.2)) ∧
         ∀z∈O,∀t:nativeRadialBody K,
           let key := nativeRadialAngularKey K t
           let old := (z,shader.offset z+r • key.val)
@@ -11256,7 +11285,7 @@ theorem MaterialHaarField.radial_parameters {eb : Basis (Fin n) ℝ Model} {k : 
   let L := nativeRadialSourceSplit k
   let point := fun p : Model × NativeMarkSource 96 (k+1) => (p.1,L p.2)
   have sPoint : ContDiff ℝ ∞ point := contDiff_fst.prodMk (L.contDiff.comp contDiff_snd)
-  obtain ⟨R,guard,hessian,ground,column⟩ := exists_balanced_radial_field_with_ground N shader.angular
+  obtain ⟨R,frames,guard,hessian,ground,column⟩ := exists_balanced_radial_field_with_frames N shader.angular
   let anchor := (shader.anchor.1,L.symm (shader.anchor.2,0))
   let frequency := fun p => radialFactor (point p) • shader.frequency (radialBasePoint (point p))
   have atAnchor : point anchor = (shader.anchor.1,(shader.anchor.2,0)) := by simp [point,anchor]
@@ -11306,11 +11335,27 @@ theorem MaterialHaarField.radial_parameters {eb : Basis (Fin n) ℝ Model} {k : 
       simp; ring
     have hess := hessian (point p)
     have gvec (l:Fin 2) := ground (point p) (radial.symm ▸ pos) l
-    change (frequency p,(markHessianForm (R.hessian (point p)) _ Complex.imCLM,
-      (markHessianForm (R.hessian (point p)) _ Complex.reCLM,
-      (R.realGround 0 (point p),R.realGround 1 (point p)))))=_
-    simp only [frequency,hess,gvec,radial,old,radialHessianForm_smul]
-    rfl
+    constructor
+    · change (frequency p,(markHessianForm (R.hessian (point p)) _ Complex.imCLM,
+        (markHessianForm (R.hessian (point p)) _ Complex.reCLM,
+        (R.realGround 0 (point p),R.realGround 1 (point p)))))=_
+      simp only [frequency,hess,gvec,radial,old,radialHessianForm_smul]
+      rfl
+    · let x:=(z,shader.offset z+read.1)
+      let c:=radialGroundGain n α/α
+      have prim : R.right (point p)=(fun i=>c • shader.angular.right x i) ∧
+          R.left (point p)=(fun i=>c⁻¹ • shader.angular.left x i) := by
+        simpa only [radial,old] using frames (point p)
+      have phase : frequency p=α • shader.frequency x := by simp only [frequency,radial,old,x]
+      have hess' : R.hessian (point p)=α • shader.angular.hessian x := by
+        simpa only [radial,old] using hess
+      have symmPair:=native_pair_radial N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+        (shader.frequency x) (shader.angular.right x) (shader.angular.left x) α c
+        (div_pos (radialGroundGain_pos n pos) pos).ne'
+      change (nativePhysicalPair N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+        (frequency p) (R.right (point p)) (R.left (point p)),R.hessian (point p))=_
+      rw [phase,prim.1,prim.2,symmPair,hess']
+      rfl
   intro z hz t
   have hit := column (point (eval z t)) (inside z hz t)
   refine ⟨?_,?_,?_,?_⟩
@@ -11325,6 +11370,34 @@ theorem MaterialHaarField.radial_parameters {eb : Basis (Fin n) ℝ Model} {k : 
     change R.unitColumn (point (eval z t))=shader.angular.unitColumn (val z t)
     rw [hit.1,base]
   · simpa only [base] using hit.2
+
+theorem MaterialHaarField.radial_parameters {eb : Basis (Fin n) ℝ Model} {k : ℕ}
+    {K : Set (NativeMarkSource 96 k)} {O : Set Model} {r : ℝ} (hr : 0<r)
+    {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {mark : Model→K→MeanAngularMark n}
+    (shader : MaterialHaarField N eb k K O r mark) :
+    ∃ mark' : Model→nativeRadialBody K→MeanAngularMark n,
+      ∃ shader' : MaterialHaarField N eb (k+1) (nativeRadialBody K) O r mark',
+        (∀z:Model,∀shift:NativeMarkSource 96 (k+1),
+          let read:=nativeRadialSourceSplit k shift
+          let α:=1+r/2+read.2
+          0<α → shader'.gaussianParameters z shift =
+            radialGaussianParameters n α (shader.gaussianParameters z read.1)) ∧
+        ∀z∈O,∀t:nativeRadialBody K,
+          let key := nativeRadialAngularKey K t
+          let old := (z,shader.offset z+r • key.val)
+          let node := (z,shader'.offset z+r • t.val)
+          let α := 1+r*((nativeRadialSourceSplit k t.val).2+1/2)
+          shader'.frequency node=α • shader.frequency old ∧
+          shader'.angular.hessian node=α • shader.angular.hessian old ∧
+          N.primaryIntegrand z (mark' z t)=N.primaryIntegrand z (mark z key) ∧
+          nativePhysicalRatio N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+            (shader'.frequency node) (shader'.angular.right node) (shader'.angular.left node)
+            (shader'.angular.hessian node) =
+          nativePhysicalRatio N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+            (shader.frequency old) (shader.angular.right old) (shader.angular.left old)
+            (shader.angular.hessian old) := by
+  obtain ⟨mark',field,formula,realized⟩:=shader.radial_parameters_with_pair hr
+  exact ⟨mark',field,fun z shift h=>(formula z shift h).1,realized⟩
 
 /-- The same elected radial shader, retaining just the physical source,
 its mass-balanced column, spectrum and Hessian. -/
@@ -11499,7 +11572,14 @@ def OriginalTerminalTemplates.Address.sheetRatioAtShift (z:Model)
   nativePhysicalRatio j₀ met eb (N.row z) (fderiv ℝ N.row z)
     (birth.chart (1,tile.angle p)) (tile.right p) (tile.left p) (tile.hessian p)
 
-theorem OriginalTerminalTemplates.Address.haar_gaussian_field_and_ratio_at_scale
+def OriginalTerminalTemplates.Address.physicalPairAtShift (z:Model)
+    (shift:NativeMarkSource 96 tile.d) :=
+  let w:=frozen_mean_jet N rawStem z
+  let p:=(w,tile.sectionPoint w+shift)
+  (nativePhysicalPair j₀ met eb (N.row z) (fderiv ℝ N.row z)
+    (birth.chart (1,tile.angle p)) (tile.right p) (tile.left p),tile.hessian p)
+
+theorem OriginalTerminalTemplates.Address.haar_gaussian_field_with_pair_at_scale
     (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)
     (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
     (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
@@ -11510,8 +11590,10 @@ theorem OriginalTerminalTemplates.Address.haar_gaussian_field_and_ratio_at_scale
       (∀ z:Model,N.metric z=met → ∀ shift:NativeMarkSource 96 tile.d,
         field.gaussianParameters z shift=
           jointPhysicalGaussianRaw j₀ met eb birth tile (shift,frozen_mean_host N rawStem z)) ∧
-      ∀ z:Model,N.metric z=met → ∀shift:NativeMarkSource 96 tile.d,
+      (∀ z:Model,N.metric z=met → ∀shift:NativeMarkSource 96 tile.d,
         field.ratioAtShift z shift=addr.sheetRatioAtShift (registry:=registry) (N:=N) z shift) ∧
+      ∀ z:Model,N.metric z=met → ∀shift:NativeMarkSource 96 tile.d,
+        field.physicalPairAtShift z shift=addr.physicalPairAtShift (registry:=registry) (N:=N) z shift) ∧
     ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
     ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
       ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧
@@ -11597,7 +11679,12 @@ theorem OriginalTerminalTemplates.Address.haar_gaussian_field_and_ratio_at_scale
     unfold MaterialHaarField.ratioAtShift OriginalTerminalTemplates.Address.sheetRatioAtShift
     dsimp only
     rw [hm] <;> rfl
-  refine ⟨(one y yc).2.1,⟨shader,reads,ratios⟩,?_,fun z hz => ⟨(one z hz).1,(one z hz).2.2⟩⟩
+  have pairs (z:Model) (hm:N.metric z=met) (shift:NativeMarkSource 96 tile.d) :
+      shader.physicalPairAtShift z shift=addr.physicalPairAtShift (registry:=registry) (N:=N) z shift := by
+    unfold MaterialHaarField.physicalPairAtShift OriginalTerminalTemplates.Address.physicalPairAtShift
+    dsimp only
+    rw [hm] <;> rfl
+  refine ⟨(one y yc).2.1,⟨shader,reads,ratios,pairs⟩,?_,fun z hz => ⟨(one z hz).1,(one z hz).2.2⟩⟩
   apply (compact_parameter_integral_smoothOn ν W openW O Metric.isOpen_ball
     (fun p => G.unitColumn (site p)) mj ((↑) : Bdy→Z) continuous_subtype_val joint).congr
   intro z hz
@@ -11605,6 +11692,27 @@ theorem OriginalTerminalTemplates.Address.haar_gaussian_field_and_ratio_at_scale
   exact ae_of_all _ fun t => by
     have same := G.unitColumn_same (site (t.val,z)) 1 1
     simpa only [one_mul,one_smul] using same
+
+theorem OriginalTerminalTemplates.Address.haar_gaussian_field_and_ratio_at_scale
+    (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)
+    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
+    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
+    (y:Model) (v:Vg) (rad:ℝ) (box:addr.Box registry N y v rad) (amp:ℝ) (positiveAmp:0<amp) (within:amp≤rr) :
+    let ν := compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d)
+    let mark := OriginalTerminalTemplates.Address.haarMarkAtScale (registry:=registry) (addr:=addr) (N:=N) amp
+    0<ν univ ∧ (∃ field:MaterialHaarField N eb tile.d (bodies i baseₗ tile.d) (Metric.ball y rad) amp mark,
+      (∀ z:Model,N.metric z=met → ∀ shift:NativeMarkSource 96 tile.d,
+        field.gaussianParameters z shift=
+          jointPhysicalGaussianRaw j₀ met eb birth tile (shift,frozen_mean_host N rawStem z)) ∧
+      ∀ z:Model,N.metric z=met → ∀shift:NativeMarkSource 96 tile.d,
+        field.ratioAtShift z shift=addr.sheetRatioAtShift (registry:=registry) (N:=N) z shift) ∧
+    ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
+    ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
+      ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧
+        0<(if side then (1:ℝ) else -1)*N.primaryColumn z ν (mark z) w := by
+  obtain ⟨mass',⟨field,reads,ratios,_⟩,smooth,signed⟩:=addr.haar_gaussian_field_with_pair_at_scale
+    (registry:=registry) (N:=N) metricPos stressEq isHaar compact mass y v rad box amp positiveAmp within
+  exact ⟨mass',⟨field,reads,ratios⟩,smooth,signed⟩
 
 theorem OriginalTerminalTemplates.Address.haar_gaussian_field_at_scale
     (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)
@@ -11898,7 +12006,25 @@ def MaterialHaarRoom.RadialGaussianReadings
       let plane:=nativeRadialSourceSplit (P.arity j) (change.symm shift)
       let α:=1+P.samplingRadius/2+plane.2
       0<α→(P'.original (labels j)).gaussianParameters z shift=
-        radialGaussianParameters n α ((P.original j).gaussianParameters z plane.1)
+        radialGaussianParameters n α ((P.original j).gaussianParameters z plane.1) ∧
+        let oldPair:=(P.original j).physicalPairAtShift z plane.1
+        (P'.original (labels j)).physicalPairAtShift z shift=((oldPair.1.1,α • oldPair.1.2),α • oldPair.2)
+
+theorem MaterialHaarRoom.RadialGaussianReadings.gaussian
+    {P:MaterialHaarRoom μ body N y} {y':Model} {N':NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ}
+    {P':MaterialHaarRoom (nativeRadialLaws μ) (nativeRadialBodies body) N' y'}
+    {labels:Fin P.count≃Fin P'.count} (same:P.RadialGaussianReadings P' labels) :
+  ∀j:Fin P.count,∃change:NativeMarkSource 96 (P.arity j+1)≃ₗᵢ[ℝ]NativeMarkSource 96 (P'.arity (labels j)),
+    (∀θ:nativeRadialBodies body (P'.sheet (labels j)) (P'.arity (labels j)),
+      change.symm θ.val∈nativeRadialBody (body (P.sheet j) (P.arity j))) ∧
+    ∀z:Model,∀shift:NativeMarkSource 96 (P'.arity (labels j)),
+      let plane:=nativeRadialSourceSplit (P.arity j) (change.symm shift)
+      let α:=1+P.samplingRadius/2+plane.2
+      0<α→(P'.original (labels j)).gaussianParameters z shift=
+        radialGaussianParameters n α ((P.original j).gaussianParameters z plane.1) := by
+  intro j
+  obtain ⟨change,bodyMap,formula⟩:=same j
+  exact ⟨change,bodyMap,fun z shift h=>(formula z shift h).1⟩
 
 /-- The radial variable is added at the menu election, before choosing a
 plan, energy certificate or spatial family. The same material domain,
@@ -11944,7 +12070,7 @@ theorem MaterialHaarRoom.radial_purchase_with_parameters
   let K := fun j : Fin P.count => body (P.sheet j) (P.arity j)
   let μ₀ := fun j : Fin P.count => μ (P.sheet j) (P.arity j)
   let law := fun j : Fin P.count => compactMaterialHaar (nativeRadialBody (K j)) (nativeRadialLaw (μ₀ j))
-  choose marks shaders parameters reading using fun j : Fin P.count => (P.original j).radial_parameters P.radius_pos
+  choose marks shaders parameters reading using fun j : Fin P.count => (P.original j).radial_parameters_with_pair P.radius_pos
   have proj (j : Fin P.count) : (law j).map (nativeRadialAngularKey (K j))=P.sheetLaw j :=
     nativeRadialLaw_angular (μ₀ j) (K j) (compact _ _)
   have int (z : Model) (hz : z∈P.window) (j : Fin P.count) :
@@ -12616,7 +12742,7 @@ theorem MaterialHaarRoom.RadialGaussianReadings.polynomial_bounds
   intro z hz label s hs θ d
   let j:=labels.symm label
   obtain ⟨l,rfl⟩:=labels.surjective label
-  obtain ⟨change,bodyMap,formula⟩:=same l
+  obtain ⟨change,bodyMap,formula⟩:=same.gaussian l
   let read:=nativeRadialSourceSplit (P.arity l) (change.symm θ.val)
   let old:(body (P.sheet l) (P.arity l)):=⟨read.1,(bodyMap θ).1⟩
   let α:=1+P.samplingRadius/2+s*read.2
@@ -12819,7 +12945,7 @@ theorem MaterialHaarRoom.RadialGaussianReadings.joint_price
   let K':Set Θ':=univ.pi (fun l=>nativeRadialBodies body (P'.sheet l) (P'.arity l))
   let observed:Set Y:={p|p.1∈K ∧ p.2.2∈Z}
   let observed':Set Y':={p|p.1∈K' ∧ p.2.2∈Z}
-  choose eqv stays formula using same
+  choose eqv stays formula using same.gaussian
   let split:=fun l:Fin P.count=>(nativeRadialSourceSplit (P.arity l)).toContinuousLinearMap.comp
     ((eqv l).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp (ContinuousLinearMap.proj (labels l) : Θ'→L[ℝ]_))
   let collapse:Θ'→L[ℝ]Θ:=ContinuousLinearMap.pi
@@ -15727,6 +15853,9 @@ structure OriginalTerminalTemplates.Anchors.HaarMenu (P:MaterialHaarRoom (laws i
   ratio_eq : ∀ j z,N.metric z=met →
     let fz:=anchors.frozen (index j).val
     HEq ((P.original j).ratioAtShift z) (fz.sheetRatioAtShift (registry:=book) (N:=N) z)
+  pair_eq : ∀ j z,N.metric z=met →
+    let fz:=anchors.frozen (index j).val
+    HEq ((P.original j).physicalPairAtShift z) (fz.physicalPairAtShift (registry:=book) (N:=N) z)
   column_eq : ∀ j z,(N.primaryColumn z (P.sheetLaw j) (P.mark j z))=
     N.primaryColumn z
       (compactMaterialHaar (bodies i (fixedSheet (index j).val) (fixedArity (index j).val))
@@ -15837,7 +15966,7 @@ theorem OriginalTerminalTemplates.Anchors.material_haar_room_covering_at_scale
     exact ⟨idx.symm label,by simpa only [Equiv.apply_symm_apply] using hit⟩
   choose direction rad box contains using fun j:Fin count =>
     cells (idx j).val ((selected (idx j).val).mp (idx j).property)
-  have paid (j:Fin count) := (anchors.frozen (idx j).val).haar_gaussian_field_and_ratio_at_scale (registry:=book) (N:=N)
+  have paid (j:Fin count) := (anchors.frozen (idx j).val).haar_gaussian_field_with_pair_at_scale (registry:=book) (N:=N)
     metricPos stressEq isHaar compact mass y (direction j) (rad j) (box j) angularScale positiveScale atMost
   let field (j:Fin count) := (paid j).2.1.choose
   let coordI : (N.row y).ker≃ₗᵢ[ℝ]CriticalEmbedding.E n := by
@@ -15875,7 +16004,8 @@ theorem OriginalTerminalTemplates.Anchors.material_haar_room_covering_at_scale
       {active:=active,index:=idx,order_eq:=HEq.rfl,selected:=selected,hits:=find,radius:=rfl,scale_le:=atMost,
             basis_eq:=rfl,sheet_eq:=fun _=>rfl,arity_eq:=fun _=>rfl,mark_eq:=fun _=>HEq.rfl,
             gaussian_eq:=fun j z hz=>heq_of_eq (funext ((paid j).2.1.choose_spec.1 z hz)),
-            ratio_eq:=fun j z hz=>heq_of_eq (funext ((paid j).2.1.choose_spec.2 z hz)),
+            ratio_eq:=fun j z hz=>heq_of_eq (funext ((paid j).2.1.choose_spec.2.1 z hz)),
+            pair_eq:=fun j z hz=>heq_of_eq (funext ((paid j).2.1.choose_spec.2.2 z hz)),
             column_eq:=fun _ _=>rfl,coordinates_norm:=fun u=>coordI.symm.norm_map u,
             center_projection:=proj,inclusion_bound:=fun z hz=>inclusion z hz.1.2}
     exact ⟨menu,⟨{forcingDomain:=O,open_forcing:=openO,center:=atO,forcing_eq:=same,
@@ -18284,7 +18414,7 @@ theorem MaterialHaarRoom.RadialGaussianReadings.frozen_angular_jets
     P'.FrozenAngularJets J ((J.factorial:ℝ)*outer*(1+((J:ℝ)+1)*max (1+radius) cost)^J) := by
   intro j' c hc
   obtain ⟨j,rfl⟩:=labels.surjective j'
-  obtain ⟨eqv,fit,formula⟩:=same j
+  obtain ⟨eqv,fit,formula⟩:=same.gaussian j
   obtain ⟨U,opened,oldSmooth,oldPrice⟩:=old j c (by rwa [←window])
   let X:=NativeMarkSource 96 (P'.arity (labels j))
   let split: X→L[ℝ](NativeMarkSource 96 (P.arity j)×ℝ):=

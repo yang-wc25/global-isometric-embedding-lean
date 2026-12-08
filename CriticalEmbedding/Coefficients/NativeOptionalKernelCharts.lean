@@ -301,6 +301,7 @@ theorem NativeExactHeldWindow.optional_frames (hn : 100≤n) (hf : ∀ i, ContMD
   refine ⟨A,hA,hy,sub,frame,hfr,span,fun j => frameOptionalRow_smooth D raw z sf ds b center hf hsf hds sub frame hfr j,
     floor,fun S hS => (full S hS).1,fun direction hdirection => (full _ (varying_torus_count z.oldRows z.primeTests direction hdirection)).1,lower,?_⟩
   intro S hS
+  change 2*(n/20)+8 < Module.finrank ℝ (Stress.markedRowSpan r S)
   have dim := distinguishingScoreDimension hn
   have h := lower S (by omega)
   omega
@@ -326,8 +327,9 @@ theorem kernelFrameAngleLine_optional_derivative {A : Set X} (hA : IsOpen A) (y 
       ((fderiv ℝ (R j) y (0,direction,0)) u) 0 := by
   let v : X := (0,direction,0)
   have line : HasDerivAt (kernelFrameAngleLine y direction) v 0 := by
-    simpa only [kernelFrameAngleLine,v,one_smul,id_eq] using
-      (((hasDerivAt_id (0:ℝ)).smul_const v).const_add y)
+    with_unfolding_all
+      simpa only [kernelFrameAngleLine,v,one_smul,id_eq] using
+        (((hasDerivAt_id (0:ℝ)).smul_const v).const_add y)
   have chart : HasFDerivAt (R j) (fderiv ℝ (R j) y) (kernelFrameAngleLine y direction 0) := by
     rw [kernelFrameAngleLine_zero]
     exact ((hR j).contDiffAt (hA.mem_nhds hy)).differentiableAt (by simp) |>.hasFDerivAt

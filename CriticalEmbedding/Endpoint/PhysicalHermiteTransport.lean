@@ -1788,6 +1788,312 @@ theorem jointPhysicalSchwartzRestore_uniform_prices (R : ℝ) (hR : 1 ≤ R) (k 
 #print axioms jointPhysicalSchwartzRestore_smooth
 #print axioms jointPhysicalSchwartzRestore_uniform_prices
 
+
+/-- Enlarging the finite weight/derivative rectangle only increases its
+Schwartz seminorm. This is the rectangle used by every later datum. -/
+private theorem physicalSchwartz_rectangle_mono {q q' n n' : ℕ}
+    (hq : q ≤ q') (hn : n ≤ n') (f : SchwartzMap X ℂ) :
+    ((Finset.Iic (q,n)).sup (schwartzSeminormFamily ℝ X ℂ)) f ≤
+      ((Finset.Iic (q',n')).sup (schwartzSeminormFamily ℝ X ℂ)) f := by
+  have sub : Finset.Iic (q,n) ⊆ Finset.Iic (q',n') := by
+    intro a ha
+    have h := Finset.mem_Iic.mp ha
+    exact Finset.mem_Iic.mpr ⟨h.1.trans hq,h.2.trans hn⟩
+  exact Seminorm.le_def.1 (Finset.sup_mono sub) f
+
+/-- One rectangle and one polynomial radius price cover every derivative
+up to the chosen order. The choices precede the radius and all physical
+data, so no derivative order selects a new whitening or amplitude. -/
+theorem jointPhysicalSchwartzRestore_polynomial_jet_prices (k N : ℕ) :
+    ∃ q p : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ R : ℝ, 1 ≤ R →
+      ∀ (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ)
+        (e : X ≃L[ℝ] X) (z : X),
+        ‖(m,ξ,B,z)‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R →
+        ‖e.symm.toContinuousLinearMap‖ ≤ R →
+        ∀ j ≤ N, ∀ (f : SchwartzMap X ℂ) (x : X),
+        (1+‖x‖)^k *
+          ‖iteratedFDeriv ℝ j (jointPhysicalSchwartzRestore f)
+            (((m,ξ,B,z),e.toContinuousLinearMap),x)‖ ≤
+          (C*R^p)*((Finset.Iic (q,N)).sup (schwartzSeminormFamily ℝ X ℂ)) f := by
+  classical
+  choose q p C hC price using fun j : Fin (N+1) =>
+    jointPhysicalSchwartzRestore_polynomial_prices (X := X) k j.val
+  let q₀ := Finset.univ.sup q
+  let p₀ := Finset.univ.sup p
+  let fee : ℝ := 1+∑ i, C i
+  have positive : 0 < fee := by
+    dsimp only [fee]
+    exact add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun i _ => (hC i).le)
+  refine ⟨q₀,p₀,fee,positive,?_⟩
+  intro R hR m ξ B e z hm he hei j hj f x
+  let i : Fin (N+1) := ⟨j,by omega⟩
+  have hq : q i ≤ q₀ := Finset.le_sup (Finset.mem_univ i)
+  have hp : p i ≤ p₀ := Finset.le_sup (Finset.mem_univ i)
+  have hc : C i ≤ fee :=
+    (Finset.single_le_sum (fun b _ => (hC b).le) (Finset.mem_univ i)).trans
+      (le_add_of_nonneg_left zero_le_one)
+  have hpow : R^(p i) ≤ R^p₀ := pow_le_pow_right₀ hR hp
+  have hfee : C i*R^(p i) ≤ fee*R^p₀ :=
+    mul_le_mul hc hpow (pow_nonneg (zero_le_one.trans hR) _) positive.le
+  have hrect := physicalSchwartz_rectangle_mono hq hj f
+  exact (price i R hR m ξ B e z hm he hei f x).trans
+    (mul_le_mul hfee hrect (apply_nonneg _ _)
+      (mul_nonneg positive.le (pow_nonneg (zero_le_one.trans hR) _)))
+
+section MovingPhysicalData
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+/-- Pull back the actual joint transform along one smooth physical
+parameter map. The inner derivative fee is explicit, and the inverse
+coordinate bound is needed only at the point under observation. -/
+theorem jointPhysicalSchwartzRestore_pullback_prices (k N : ℕ) :
+    ∃ q p : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ R J : ℝ, 1 ≤ R → 1 ≤ J →
+      ∀ (a : V → PhysicalTransportData X × X), ContDiff ℝ ∞ a →
+      ∀ (t : V) (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ)
+        (e : X ≃L[ℝ] X) (z x : X),
+        a t = (((m,ξ,B,z),e.toContinuousLinearMap),x) →
+        ‖(m,ξ,B,z)‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R →
+        ‖e.symm.toContinuousLinearMap‖ ≤ R →
+        (∀ i, 1 ≤ i → i ≤ N → ‖iteratedFDeriv ℝ i a t‖ ≤ J^i) →
+        ∀ j ≤ N, ∀ f : SchwartzMap X ℂ,
+        (1+‖x‖)^k *
+          ‖iteratedFDeriv ℝ j (jointPhysicalSchwartzRestore f ∘ a) t‖ ≤
+          (C*R^p*J^j)*((Finset.Iic (q,N)).sup (schwartzSeminormFamily ℝ X ℂ)) f := by
+  obtain ⟨q,p,A,hA,price⟩ :=
+    jointPhysicalSchwartzRestore_polynomial_jet_prices (X := X) k N
+  have factpos : 0 < (N.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos N
+  refine ⟨q,p,(N.factorial:ℝ)*A,mul_pos factpos hA,?_⟩
+  intro R J hR hJ a smooth t m ξ B e z x same hm he hei inner j hj f
+  let Q := ((Finset.Iic (q,N)).sup (schwartzSeminormFamily ℝ X ℂ)) f
+  let w : ℝ := (1+‖x‖)^k
+  have hw : 0 < w := by dsimp only [w]; positivity
+  have hQ : 0 ≤ Q := apply_nonneg _ _
+  have outer (i : ℕ) (hi : i ≤ j) :
+      ‖iteratedFDeriv ℝ i (jointPhysicalSchwartzRestore f) (a t)‖ ≤
+        (A*R^p*Q)/w := by
+    apply (le_div_iff₀' hw).mpr
+    rw [same]
+    exact price R hR m ξ B e z hm he hei i (hi.trans hj) f x
+  have composed := norm_iteratedFDeriv_comp_le
+    (jointPhysicalSchwartzRestore_smooth f) smooth (n := j) (by simp) t outer
+      (fun i hi hin => inner i hi (hin.trans hj))
+  have fact : (j.factorial:ℝ) ≤ (N.factorial:ℝ) := by
+    exact_mod_cast Nat.factorial_le_factorial hj
+  calc
+    _ ≤ w*((j.factorial:ℝ)*((A*R^p*Q)/w)*J^j) :=
+      mul_le_mul_of_nonneg_left composed hw.le
+    _ = ((j.factorial:ℝ)*A*R^p*J^j)*Q := by
+      field_simp [hw.ne']
+      <;> ring
+    _ ≤ ((N.factorial:ℝ)*A*R^p*J^j)*Q := by
+      gcongr
+    _ = _ := rfl
+
+/-- The original frequency, quadratic phase, centre and whitening are
+encoded without a coordinate or frame replacement. -/
+def physicalTransportFamilyCoordinates
+    (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
+    (e : V → X ≃L[ℝ] X) (z x : V → X) : V → PhysicalTransportData X × X :=
+  fun t => (((m t,ξ t,B t,z t),(e t).toContinuousLinearMap),x t)
+
+theorem physicalTransportFamilyCoordinates_smooth
+    (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
+    (e : V → X ≃L[ℝ] X) (z x : V → X)
+    (hm : ContDiff ℝ ∞ m) (hξ : ContDiff ℝ ∞ ξ) (hB : ContDiff ℝ ∞ B)
+    (he : ContDiff ℝ ∞ (fun t => (e t).toContinuousLinearMap))
+    (hz : ContDiff ℝ ∞ z) (hx : ContDiff ℝ ∞ x) :
+    ContDiff ℝ ∞ (physicalTransportFamilyCoordinates m ξ B e z x) :=
+  (((hm.prodMk (hξ.prodMk (hB.prodMk hz))).prodMk he).prodMk hx)
+
+/-- Evaluate the same transported amplitude along its physical data
+family. Differentiation of this value includes every parameter. -/
+def movingPhysicalSchwartzValue
+    (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
+    (e : V → X ≃L[ℝ] X) (z x : V → X) (f : SchwartzMap X ℂ) : V → ℂ :=
+  fun t => physicalSchwartzTransport (m t) (ξ t) (B t) (e t) (z t) f (x t)
+
+theorem movingPhysicalSchwartzValue_eq
+    (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
+    (e : V → X ≃L[ℝ] X) (z x : V → X) (f : SchwartzMap X ℂ) :
+    movingPhysicalSchwartzValue m ξ B e z x f =
+      jointPhysicalSchwartzRestore f ∘ physicalTransportFamilyCoordinates m ξ B e z x := rfl
+
+theorem movingPhysicalSchwartzValue_smooth
+    (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
+    (e : V → X ≃L[ℝ] X) (z x : V → X) (f : SchwartzMap X ℂ)
+    (smooth : ContDiff ℝ ∞ (physicalTransportFamilyCoordinates m ξ B e z x)) :
+    ContDiff ℝ ∞ (movingPhysicalSchwartzValue m ξ B e z x f) :=
+  (jointPhysicalSchwartzRestore_smooth f).comp smooth
+
+/-- A finite spatial and parameter jet budget for the true moving data.
+The radius exponent and coefficient precede both the data family and
+its derivative fee. -/
+theorem movingPhysicalSchwartzValue_prices (k N : ℕ) :
+    ∃ q p : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ R J : ℝ, 1 ≤ R → 1 ≤ J →
+      ∀ (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
+        (e : V → X ≃L[ℝ] X) (z x : V → X),
+        ContDiff ℝ ∞ (physicalTransportFamilyCoordinates m ξ B e z x) →
+        ∀ t : V, ‖(m t,ξ t,B t,z t)‖ ≤ R →
+          ‖(e t).toContinuousLinearMap‖ ≤ R →
+          ‖(e t).symm.toContinuousLinearMap‖ ≤ R →
+          (∀ i, 1 ≤ i → i ≤ N →
+            ‖iteratedFDeriv ℝ i (physicalTransportFamilyCoordinates m ξ B e z x) t‖ ≤ J^i) →
+          ∀ j ≤ N, ∀ f : SchwartzMap X ℂ,
+          (1+‖x t‖)^k *
+            ‖iteratedFDeriv ℝ j (movingPhysicalSchwartzValue m ξ B e z x f) t‖ ≤
+            (C*R^p*J^j)*((Finset.Iic (q,N)).sup (schwartzSeminormFamily ℝ X ℂ)) f := by
+  obtain ⟨q,p,C,hC,price⟩ :=
+    jointPhysicalSchwartzRestore_pullback_prices (X := X) (V := V) k N
+  refine ⟨q,p,C,hC,?_⟩
+  intro R J hR hJ m ξ B e z x smooth t hm he hei inner j hj f
+  exact price R J hR hJ (physicalTransportFamilyCoordinates m ξ B e z x)
+    smooth t (m t) (ξ t) (B t) (e t) (z t) (x t) rfl hm he hei inner j hj f
+
+/-- The negative harmonic is conjugation of the same moving solution,
+including derivatives of its genuine physical parameters. -/
+theorem movingPhysicalSchwartzValue_negative
+    (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
+    (e : V → X ≃L[ℝ] X) (z x : V → X) (f : SchwartzMap X ℂ) :
+    movingPhysicalSchwartzValue (fun t => -m t) ξ B e z x (physicalSchwartzConjugate f) =
+      Complex.conjCLE.toContinuousLinearMap ∘ movingPhysicalSchwartzValue m ξ B e z x f := by
+  funext t
+  exact (congrArg (fun g : SchwartzMap X ℂ => g (x t))
+    (physicalSchwartzConjugate_transport (m t) (ξ t) (B t) (e t) (z t) f)).symm
+
+theorem movingPhysicalSchwartzValue_negative_jet_le
+    (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
+    (e : V → X ≃L[ℝ] X) (z x : V → X) (f : SchwartzMap X ℂ)
+    (smooth : ContDiff ℝ ∞ (physicalTransportFamilyCoordinates m ξ B e z x))
+    (j : ℕ) (t : V) :
+    ‖iteratedFDeriv ℝ j
+      (movingPhysicalSchwartzValue (fun s => -m s) ξ B e z x (physicalSchwartzConjugate f)) t‖ ≤
+      ‖iteratedFDeriv ℝ j (movingPhysicalSchwartzValue m ξ B e z x f) t‖ := by
+  rw [movingPhysicalSchwartzValue_negative]
+  have hL : ‖Complex.conjCLE.toContinuousLinearMap‖ ≤ (1:ℝ) := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro u
+    simp
+  have price := Complex.conjCLE.toContinuousLinearMap.norm_iteratedFDeriv_comp_left
+    (movingPhysicalSchwartzValue_smooth m ξ B e z x f smooth).contDiffAt
+      (n := j) (by simp)
+  exact price.trans (by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hL
+      (norm_nonneg (iteratedFDeriv ℝ j (movingPhysicalSchwartzValue m ξ B e z x f) t)))
+
+/-- Realification has the explicit factor two at every derivative order. -/
+theorem movingPhysicalRealSchwartzWave_jet_le
+    (m : V → ℝ) (ξ : V → X →L[ℝ] ℝ) (B : V → X →L[ℝ] X →L[ℝ] ℝ)
+    (e : V → X ≃L[ℝ] X) (z x : V → X) (f : SchwartzMap X ℂ)
+    (smooth : ContDiff ℝ ∞ (physicalTransportFamilyCoordinates m ξ B e z x))
+    (j : ℕ) (t : V) :
+    ‖iteratedFDeriv ℝ j
+      (fun s => physicalRealSchwartzWave (m s) (ξ s) (B s) (e s) (z s) f (x s)) t‖ ≤
+      2*‖iteratedFDeriv ℝ j (movingPhysicalSchwartzValue m ξ B e z x f) t‖ := by
+  let L : ℂ →L[ℝ] ℝ := (2:ℝ) • Complex.reCLM
+  have hL : ‖L‖ ≤ (2:ℝ) := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+    intro u
+    change ‖(2:ℝ)*u.re‖ ≤ 2*‖u‖
+    rw [norm_mul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
+    exact mul_le_mul_of_nonneg_left (Complex.abs_re_le_norm u) (by norm_num)
+  change ‖iteratedFDeriv ℝ j
+    (L ∘ movingPhysicalSchwartzValue m ξ B e z x f) t‖ ≤ _
+  exact (L.norm_iteratedFDeriv_comp_left
+    (movingPhysicalSchwartzValue_smooth m ξ B e z x f smooth).contDiffAt (n := j) (by simp)).trans
+    (mul_le_mul_of_nonneg_right hL (norm_nonneg _))
+
+/-- A finite family of fixed Schwartz profiles may have genuinely varying
+scalar coefficients. The binomial factor pays the actual Leibniz rule;
+the right-hand side records the sum of the original profile seminorms. -/
+theorem jointPhysicalSchwartzRestore_finite_family_prices
+    {κ : Type*} [Fintype κ] (k N : ℕ) :
+    ∃ q p : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ R J A : ℝ, 1 ≤ R → 1 ≤ J → 0 ≤ A →
+      ∀ (a : V → PhysicalTransportData X × X), ContDiff ℝ ∞ a →
+      ∀ (t : V) (m : ℝ) (ξ : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ)
+        (e : X ≃L[ℝ] X) (z x : X),
+        a t = (((m,ξ,B,z),e.toContinuousLinearMap),x) →
+        ‖(m,ξ,B,z)‖ ≤ R → ‖e.toContinuousLinearMap‖ ≤ R →
+        ‖e.symm.toContinuousLinearMap‖ ≤ R →
+        (∀ i, 1 ≤ i → i ≤ N → ‖iteratedFDeriv ℝ i a t‖ ≤ J^i) →
+        ∀ (c : κ → V → ℂ), (∀ i, ContDiff ℝ ∞ (c i)) →
+        (∀ i j, j ≤ N → ‖iteratedFDeriv ℝ j (c i) t‖ ≤ A*J^j) →
+        ∀ f : κ → SchwartzMap X ℂ,
+        (1+‖x‖)^k *
+          ‖iteratedFDeriv ℝ N (fun s => ∑ i, c i s*jointPhysicalSchwartzRestore (f i) (a s)) t‖ ≤
+          (C*A*R^p*J^N)*
+            ∑ i, ((Finset.Iic (q,N)).sup (schwartzSeminormFamily ℝ X ℂ)) (f i) := by
+  classical
+  obtain ⟨q,p,C,hC,price⟩ :=
+    jointPhysicalSchwartzRestore_pullback_prices (X := X) (V := V) k N
+  refine ⟨q,p,2^N*C,mul_pos (by positivity) hC,?_⟩
+  intro R J A hR hJ hA a smooth t m ξ B e z x same hm he hei inner c hc coef f
+  let Q (i : κ) := ((Finset.Iic (q,N)).sup (schwartzSeminormFamily ℝ X ℂ)) (f i)
+  let w : ℝ := (1+‖x‖)^k
+  let F (i : κ) : V → ℂ := jointPhysicalSchwartzRestore (f i) ∘ a
+  have hw : 0 ≤ w := by dsimp only [w]; positivity
+  have hQ (i : κ) : 0 ≤ Q i := apply_nonneg _ _
+  have hF (i : κ) : ContDiff ℝ ∞ (F i) :=
+    (jointPhysicalSchwartzRestore_smooth (f i)).comp smooth
+  have lower (i : κ) (j : ℕ) (hj : j ≤ N) :
+      w*‖iteratedFDeriv ℝ j (F i) t‖ ≤ (C*R^p*J^j)*Q i :=
+    price R J hR hJ a smooth t m ξ B e z x same hm he hei inner j hj (f i)
+  have piece (i : κ) :
+      w*‖iteratedFDeriv ℝ N (fun s => c i s*F i s) t‖ ≤
+        (2^N*C*A*R^p*J^N)*Q i := by
+    have term (j : ℕ) (hj : j ∈ Finset.range (N+1)) :
+        w*((N.choose j:ℝ)*‖iteratedFDeriv ℝ j (c i) t‖*
+          ‖iteratedFDeriv ℝ (N-j) (F i) t‖) ≤
+        (N.choose j:ℝ)*(A*C*R^p*J^N*Q i) := by
+      have hjn : j ≤ N := Finset.mem_range_succ_iff.mp hj
+      have add : j+(N-j) = N := Nat.add_sub_of_le hjn
+      calc
+        _ = (N.choose j:ℝ)*‖iteratedFDeriv ℝ j (c i) t‖*
+            (w*‖iteratedFDeriv ℝ (N-j) (F i) t‖) := by ring
+        _ ≤ (N.choose j:ℝ)*(A*J^j)*((C*R^p*J^(N-j))*Q i) := by
+          gcongr
+          · exact coef i j hjn
+          · exact lower i (N-j) (Nat.sub_le N j)
+        _ = (N.choose j:ℝ)*(A*C*R^p*(J^j*J^(N-j))*Q i) := by ring
+        _ = _ := by rw [← pow_add,add]
+    have binomial : (∑ j ∈ Finset.range (N+1), (N.choose j:ℝ)) = 2^N := by
+      exact_mod_cast Nat.sum_range_choose N
+    calc
+      _ ≤ w*∑ j ∈ Finset.range (N+1),
+          (N.choose j:ℝ)*‖iteratedFDeriv ℝ j (c i) t‖*
+            ‖iteratedFDeriv ℝ (N-j) (F i) t‖ :=
+        mul_le_mul_of_nonneg_left (norm_iteratedFDeriv_mul_le (hc i) (hF i) t (by simp)) hw
+      _ = ∑ j ∈ Finset.range (N+1),
+          w*((N.choose j:ℝ)*‖iteratedFDeriv ℝ j (c i) t‖*
+            ‖iteratedFDeriv ℝ (N-j) (F i) t‖) := Finset.mul_sum
+      _ ≤ ∑ j ∈ Finset.range (N+1), (N.choose j:ℝ)*(A*C*R^p*J^N*Q i) :=
+        Finset.sum_le_sum term
+      _ = (2^N*C*A*R^p*J^N)*Q i := by
+        rw [← Finset.sum_mul,binomial]
+        ring
+  have derivative :
+      iteratedFDeriv ℝ N (fun s => ∑ i, c i s*F i s) t =
+        ∑ i, iteratedFDeriv ℝ N (fun s => c i s*F i s) t :=
+    iteratedFDeriv_fun_sum_apply fun i _ =>
+      ((hc i).mul (hF i)).contDiffAt.of_le (by simp)
+  change w*‖iteratedFDeriv ℝ N (fun s => ∑ i, c i s*F i s) t‖ ≤ _
+  rw [derivative]
+  calc
+    _ ≤ w*∑ i, ‖iteratedFDeriv ℝ N (fun s => c i s*F i s) t‖ :=
+      mul_le_mul_of_nonneg_left (norm_sum_le _ _) hw
+    _ = ∑ i, w*‖iteratedFDeriv ℝ N (fun s => c i s*F i s) t‖ := Finset.mul_sum
+    _ ≤ ∑ i, (2^N*C*A*R^p*J^N)*Q i := Finset.sum_le_sum fun i _ => piece i
+    _ = _ := by rw [Finset.mul_sum]
+
+end MovingPhysicalData
+
+#print axioms jointPhysicalSchwartzRestore_polynomial_jet_prices
+#print axioms jointPhysicalSchwartzRestore_pullback_prices
+#print axioms movingPhysicalSchwartzValue_prices
+#print axioms movingPhysicalSchwartzValue_negative_jet_le
+#print axioms movingPhysicalRealSchwartzWave_jet_le
+#print axioms jointPhysicalSchwartzRestore_finite_family_prices
+
 end PhysicalSchwartzCoordinates
 
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport

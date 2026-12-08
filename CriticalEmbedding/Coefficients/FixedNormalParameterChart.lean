@@ -43,18 +43,20 @@ theorem fixedParameterHemisphere_lifts (A : F) (hA : ‖A‖=1) (L : P →L[ℝ]
   let B := F₀ p
   have hm := hemispherePoint_mem zero_lt_one hA (energyTangentProjection_radial A (L p) hA)
   have hB : ‖B‖=1 := hm.1
-  have hp : 0<inner ℝ A B := hm.2
+  have hp : 0 < inner ℝ A B := hm.2
   let U := hemisphereCoordinates 1 A
   have hU₀ : U B = J (L p) := hemisphereCoordinates_point zero_lt_one hA (energyTangentProjection_radial A (L p) hA)
   let path (s : ℝ) := hemispherePoint 1 B (s • K)
   have hz : path 0=B := by simp [path,hemispherePoint_zero zero_lt_one]
-  have ray : HasDerivAt (fun s : ℝ => s • K) K 0 := by simpa only [one_smul] using (hasDerivAt_id (0:ℝ)).smul_const K
+  have ray : HasDerivAt (fun s : ℝ => s • K) K 0 := by simpa only [one_smul, id_eq] using (hasDerivAt_id (0:ℝ)).smul_const K
   have hP : HasFDerivAt (hemispherePoint 1 B) (ContinuousLinearMap.id ℝ F) ((0:ℝ) • K) := by
     simpa only [zero_smul] using hemispherePoint_hasFDerivAt_zero zero_lt_one B
-  have dpath : HasDerivAt path K 0 := hP.comp_hasDerivAt 0 ray
-  have nh : {v : F | 0<inner ℝ A v} ∈ 𝓝 (path 0) :=
+  have dpath : HasDerivAt path K 0 := by
+    change HasDerivAt ((hemispherePoint 1 B) ∘ fun s : ℝ => s • K) ((ContinuousLinearMap.id ℝ F) K) 0
+    exact hP.comp_hasDerivAt 0 ray
+  have nh : {v : F | 0 < inner ℝ A v} ∈ 𝓝 (path 0) :=
     (isOpen_hemisphereHalfSpace A).mem_nhds (by simpa only [hz] using hp)
-  have near : ∀ᶠ s in 𝓝 (0:ℝ), 0<inner ℝ A (path s) := dpath.continuousAt.preimage_mem_nhds nh
+  have «near» : ∀ᶠ s in 𝓝 (0:ℝ), 0 < inner ℝ A (path s) := dpath.continuousAt.preimage_mem_nhds nh
   have hs : DifferentiableAt ℝ U (path 0) :=
     ((hemisphereCoordinates_contDiffOn 1 A 1).contDiffAt nh).differentiableAt (by simp)
   let u (s : ℝ) := U (path s)
@@ -67,7 +69,7 @@ theorem fixedParameterHemisphere_lifts (A : F) (hA : ‖A‖=1) (L : P →L[ℝ]
   have dq : DifferentiableAt ℝ q 0 := (differentiableAt_const p).add
     (lift.differentiableAt.comp 0 (du.sub (differentiableAt_const (u 0))))
   have equal : (fun s => F₀ (q s)) =ᶠ[𝓝 0] path := by
-    filter_upwards [near] with s hpos
+    filter_upwards [«near»] with s hpos
     have uk : inner ℝ A (u s)=0 := hemisphereCoordinates_tangent hA hpos
     have uk₀ : inner ℝ A (u 0)=0 := hemisphereCoordinates_tangent hA (by simpa only [hz] using hp)
     have tt : J (L (q s))=u s := by
@@ -134,6 +136,12 @@ variable {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := E) f)
 local notation "Sₓ" => normalSpace (I := 𝓘(ℝ,E)) f
 local notation "RawOp" => (FourEnergy →L[ℝ] ReferenceAmbient n)
 
+attribute [local instance 2100] Submodule.innerProductSpace PiLp.innerProductSpace
+
+local instance (priority := 2101) normalColumnInner (x : M) :
+    InnerProductSpace ℝ (EnergyColumnSpace (Sₓ x)) :=
+  PiLp.innerProductSpace (𝕜 := ℝ) (fun _ : Fin 4 => Sₓ x)
+
 /-- First project ambient coefficients into the same actual normal fiber. -/
 def referenceColumnProjection (x : M) : RawOp →L[ℝ] EnergyColumnSpace (Sₓ x) :=
   let p : RawOp →ₗ[ℝ] (FourEnergy →ₗ[ℝ] Sₓ x) := {
@@ -151,12 +159,12 @@ def referenceColumnProjection (x : M) : RawOp →L[ℝ] EnergyColumnSpace (Sₓ 
       exact congrArg (fun H : RawOp => H v) ((referenceNormalFourColumns (I := 𝓘(ℝ,E)) f x).map_smul c a) }
   (energyColumnEquiv.toLinearMap.comp p).toContinuousLinearMap
 
-theorem referenceColumnProjection_surjective (x : M) : Surjective (referenceColumnProjection (f := f) x) := by
+theorem referenceColumnProjection_surjective (x : M) : Surjective (referenceColumnProjection (E := E) (f := f) x) := by
   intro H
   let K := (energyColumnEquiv (V := Sₓ x)).symm H
   let a := (Sₓ x).subtypeL.comp K.toContinuousLinearMap
   have hfix := referenceNormalFourColumns_fixes (I := 𝓘(ℝ,E)) f x K.toContinuousLinearMap
-  have eq : referenceColumnProjection (f := f) x a = fourEnergyColumns K := by
+  have eq : referenceColumnProjection (E := E) (f := f) x a = fourEnergyColumns K := by
     apply PiLp.ext
     intro i
     apply Subtype.ext
@@ -174,7 +182,7 @@ def UnitReferenceSeed.parameterColumns (x : M) (p : RawOp) : EnergyColumnSpace (
 
 theorem UnitReferenceSeed.parameterColumns_eq (x : M) :
     seed.parameterColumns x = fixedParameterHemisphere (fourEnergyColumns (seed.normalColumn x).toLinearMap)
-      (referenceColumnProjection (f := f) x) := by
+      (referenceColumnProjection (E := E) (f := f) x) := by
   funext p
   let A := (seed.normalColumn x).toLinearMap
   let Q := referenceNormalFourColumns (I := 𝓘(ℝ,E)) f x p
@@ -194,7 +202,7 @@ theorem UnitReferenceSeed.parameterColumns_eq (x : M) :
     change coefficientSpherePath 1 (seed.columns x).toLinearMap T₀ 1 u = _
     simp only [coefficientSpherePath,energy,one_smul,LinearMap.smul_apply,LinearMap.add_apply,value]
     rfl
-  have tangent : fourEnergyColumns T = energyTangentProjection (fourEnergyColumns A) (referenceColumnProjection (f := f) x p) :=
+  have tangent : fourEnergyColumns T = energyTangentProjection (fourEnergyColumns A) (referenceColumnProjection (E := E) (f := f) x p) :=
     PiLp.ext (fun _ => rfl)
   change fourEnergyColumns (seed.parameterNormal x p) = _
   rw [path,energyColumn_path,tangent]
@@ -203,7 +211,7 @@ theorem UnitReferenceSeed.parameterColumns_eq (x : M) :
 theorem UnitReferenceSeed.parameterColumns_contDiff (x : M) : ContDiff ℝ ∞ (seed.parameterColumns x) := by
   rw [seed.parameterColumns_eq]
   exact (hemispherePoint_contDiff zero_lt_one _ ∞).comp
-    ((energyTangentProjection _).comp (referenceColumnProjection (f := f) x)).contDiff
+    ((energyTangentProjection _).comp (referenceColumnProjection (E := E) (f := f) x)).contDiff
 
 theorem UnitReferenceSeed.parameterColumns_lifts (x : M) (p : RawOp) (H : FourEnergy →ₗ[ℝ] Sₓ x)
     (hrad : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (seed.parameterNormal x p) H=0) :
@@ -214,7 +222,7 @@ theorem UnitReferenceSeed.parameterColumns_lifts (x : M) (p : RawOp) (H : FourEn
     nlinarith [norm_nonneg A]
   have h : inner ℝ (seed.parameterColumns x p) (fourEnergyColumns H)=0 := hrad
   rw [seed.parameterColumns_eq] at h ⊢
-  exact fixedParameterHemisphere_lifts A unit _ (referenceColumnProjection_surjective (f := f) x) p (fourEnergyColumns H) h
+  exact fixedParameterHemisphere_lifts A unit _ (referenceColumnProjection_surjective (E := E) (f := f) x) p (fourEnergyColumns H) h
 
 end Normal
 

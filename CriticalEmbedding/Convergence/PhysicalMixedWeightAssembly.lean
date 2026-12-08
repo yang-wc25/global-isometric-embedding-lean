@@ -133,7 +133,7 @@ theorem mixedWord_active_source_price {D J : Type*} [DecidableEq D] [DecidableEq
 
 end LocalCount
 
-section Word
+section LocalizedIntegerWords
 variable {κ ι J S F M : Type*} {n q : ℕ} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -174,6 +174,10 @@ def MixedIntegerWord.carrier (D : Word) (y : X) : ℂ :=
 
 def MixedIntegerWord.body (D : Word) := mixedWordBody D.domain D.forcing
 
+private abbrev mixedShapeJetNorm {n : ℕ} (d : ℕ)
+    (row : E n → E n →L[ℝ] E n →L[ℝ] ℝ) (x : E n) : ℝ :=
+  ‖iteratedFDeriv ℝ d row x‖
+
 /-- All raw inputs in the window that are read by the mixed inverse. The
 source norm is the full dual norm on its actual sampling set. -/
 structure MixedIntegerWord.Raw (D : Word) (e : OpenPartialHomeomorph M X) (Fᵣ : M → Y)
@@ -206,8 +210,8 @@ structure MixedIntegerWord.Raw (D : Word) (e : OpenPartialHomeomorph M X) (Fᵣ 
   rowSmooth : ∀ i : Fin q, ContDiffOn ℝ ∞ (NewBatch09.normalizedNormalShapeRow μ (Fᵣ ∘ (e.symm : X → M))
     (fun y ↦ D.frame y (D.strength y (EuclideanSpace.single i 1)))) D.domain
   rowJet : ∀ d, 1 ≤ d → d ≤ N → ∀ x ∈ D.samples, (∑ i : Fin q, (Real.sqrt (h^D.exponent))^d *
-    ‖iteratedFDeriv ℝ d (NewBatch09.normalizedNormalShapeRow μ (Fᵣ ∘ (e.symm : X → M))
-      (fun y ↦ D.frame y (D.strength y (EuclideanSpace.single i 1)))) x‖) ≤ R₀*D.determinant
+    mixedShapeJetNorm d (NewBatch09.normalizedNormalShapeRow μ (Fᵣ ∘ (e.symm : X → M))
+      (fun y ↦ D.frame y (D.strength y (EuclideanSpace.single i (1 : ℝ))))) x) ≤ R₀*D.determinant
   frameSmooth : ContDiffOn ℝ ∞ D.frame D.domain
   strengthSmooth : ContDiffOn ℝ ∞ D.strength D.domain
   inKernel : D.domain ⊆ D.kernel.domain
@@ -232,14 +236,14 @@ def MixedIntegerWord.error (D : Word) (L : ℕ) (h C K : ℝ) : ℝ :=
   let w := h^D.exponent
   integerReturnRawError w (Real.sqrt w) D.determinant K C ((C*(w/(Real.sqrt w*D.determinant)))^L*D.seed)
 
-def MixedIntegerWord.geometry (D : Word) (e : OpenPartialHomeomorph M X) (G : M → Y) (μ h : ℝ) :
+def MixedIntegerWord.geometry (j : S ≃ₗ[ℝ] SymmetricSquare X) (D : Word) (e : OpenPartialHomeomorph M X) (G : M → Y) (μ h : ℝ) :
     IntegerWordGeometry S n q :=
   ⟨j,D.xi (h^D.exponent),D.H,D.B,D.frame,D.strength,G ∘ (e.symm : X → M),μ,h^D.exponent⟩
 
-def MixedIntegerWord.sourcePlaced (D : Word) (e : OpenPartialHomeomorph M X) (G : M → Y)
+def MixedIntegerWord.sourcePlaced (j : S ≃ₗ[ℝ] SymmetricSquare X) (D : Word) (e : OpenPartialHomeomorph M X) (G : M → Y)
     (m L : ℕ) (μ h C K : ℝ) : Prop :=
   let w := h^D.exponent
-  let geo := D.geometry j e G μ h
+  let geo : IntegerWordGeometry S n q := D.geometry j e G μ h
   let last := integerReturnCovectors D.B geo.mixed (geo.rows D.forcing L)
   let loc := geo.positions D.forcing D.carrier
   Nonempty (PlacedIntegerMode G e D.domain D.samples D.body μ w (m+2)
@@ -278,7 +282,7 @@ theorem exists_mixedWord_supplier [T2Space M] (m L : ℕ) (P₀ P₁ R₀ V R_B 
     raw.kernelValue raw.inverseValue raw.frameJet D.body comp inside D.forcing D.seed raw.seed_pos hnew
   exact packet
 
-end Word
+end LocalizedIntegerWords
 section Pricing
 variable {κ ι J S F M : Type*} {n q N : ℕ} [DecidableEq κ]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -635,7 +639,7 @@ theorem exists_mixedWeight_of_sources {Cut : Type*} [DecidableEq Cut] [Fintype J
     rw [abs_of_nonneg (Real.sqrt_nonneg _),mul_add]
     exact (add_le_add (mLast b z hz k hk) (charges b z hz k hk).2).trans_eq (add_mul _ _ _).symm
   have smoothG : ContMDiff IM IY ∞ G := contMDiff_const.smul hF
-  let geo (a : Fin N) := (W a).geometry j (chart (W a).source) G μ h
+  let geo (a : Fin N) : IntegerWordGeometry S n q := (W a).geometry j (chart (W a).source) G μ h
   let tr (a : Fin N) := integerReturnCovectors (W a).B (geo a).mixed ((geo a).rows (W a).forcing L)
   let positions (a : Fin N) := (geo a).positions (W a).forcing (W a).carrier
   have solved (a : Fin N) := buy (W a) (chart (W a).source)
@@ -671,7 +675,7 @@ theorem exists_mixedWeight_of_sources {Cut : Type*} [DecidableEq Cut] [Fintype J
   have completed : QuarticComponentSolve chart obs i.succ H Fbar m (Real.sqrt h) ((s:ℝ)*μ) h δ move last
       {QuarticWeight.fromComponents (fun a ↦ h^(W a).exponent) P modes} := by
     refine ⟨N,D,{P},fun _ a ↦ {modes a},?_,movement,comparison,?_,?_⟩
-    · rintro Y ⟨P',hP,V',hV,eq⟩
+    · rintro outWeight ⟨P',hP,V',hV,eq⟩
       have ep : P' = P := hP
       have ev : V' = modes := funext fun a ↦ hV a
       subst P' V'
@@ -756,7 +760,7 @@ theorem mixedPurchasedPiece_ready (W : Fin N → Word) (j : S ≃ₗ[ℝ] Symmet
         NativePacketBound (chart b) z (m+2) δ piece.paid.mode.realField (data.packetValue b z a) ∧
         NativePacketBound (chart b) z (m+2) δ piece.paid.mode.imagField (data.packetValue b z a) := by
   intro D chart e G data op ic comp ks sz win vel err paid piece
-  let geo := D.geometry j e G μ h
+  let geo : IntegerWordGeometry S n q := D.geometry j e G μ h
   let tr := integerReturnCovectors D.B geo.mixed (geo.rows D.forcing L)
   let positions := geo.positions D.forcing D.carrier
   have out (y : X) (hy : y ∈ D.domain) (absent : y ∉ D.body) (u v : X) :

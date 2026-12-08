@@ -25,6 +25,8 @@ open scoped AtlasParameterInstances
 
 namespace HeldSplitting
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 variable {V F V' F' X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup V'] [NormedSpace ℝ V'] [FiniteDimensional ℝ V']
@@ -49,9 +51,10 @@ private theorem prod_maps_smoothAt {A B C Z : Type*}
     [NormedAddCommGroup C] [NormedSpace ℝ C] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (f : Z → A →L[ℝ] B) (g : Z → A →L[ℝ] C) (z : Z)
     (hf : ContDiffAt ℝ ∞ f z) (hg : ContDiffAt ℝ ∞ g z) :
-    ContDiffAt ℝ ∞ (fun t => (f t).prod (g t)) z :=
-  (ContinuousLinearMap.prodₗᵢ (E := A) (F := B) (G := C) ℝ).contDiff.contDiffAt.comp z
-    (hf.prodMk hg)
+    ContDiffAt ℝ ∞ (fun t => (f t).prod (g t)) z := by
+  let e := ContinuousLinearMap.prodₗᵢ (𝕜 := ℝ) (E := A) (F := B) (G := C) ℝ
+  change ContDiffAt ℝ ∞ ((e : _ → _) ∘ fun t => (f t, g t)) z
+  exact e.contDiff.contDiffAt.comp z (hf.prodMk hg)
 
 private theorem system_smoothAt (G : X → V →L[ℝ] DV) (H : X → V →L[ℝ] F) (x : X)
     (hg : ContDiffAt ℝ ∞ G x) (hh : ContDiffAt ℝ ∞ H x) :
@@ -279,6 +282,7 @@ private theorem smoothAt_metric_entries (u v : S) :
     (mem_baseSet_trivializationAt S (stressBundleCore I M).Fiber c)] with x hx
   have scalar (r : ℝ) : (trivializationAt ℝ (fun _ : M => ℝ) c).linearMapAt ℝ x r = r := by
     rw [Trivialization.linearMapAt_apply, if_pos (show x ∈ (trivializationAt ℝ (fun _ : M => ℝ) c).baseSet from mem_univ x)]
+    rfl
   simpa only [Trivialization.symmL_apply _ hx, scalar] using
     (inCoordinates_apply_eq₂ (F₃ := ℝ) (E₃ := fun _ : M => ℝ)
       (ϕ := stressMetricCLM g x) (v := u) (w := v) hx hx (mem_univ x)).symm

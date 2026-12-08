@@ -74,33 +74,36 @@ theorem transverse_ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[�
   let t₀ := τ y
   let x := fun t => slice (p (z t))
   let θ := fun t => chart (1,x t)
-  have hang (t : ℝ) : chart (1,0) + affineAngularSlice chart slice (p (z t)) = θ t :=
+  have hang (t : ℝ) :
+      chart (1,0) + affineAngularSlice chart slice (p (((C,dC),s),t)) = θ t :=
     affineAngularSlice_add chart slice _
   obtain ⟨_,_,_,_,_,_,point,hτ,hhit,_,_,_,hGaussian⟩ :=
     window (C,dC) (by simpa using hρ.le) s (half_pos hρ) (half_le_self hρ.le)
+  have inInterval : ∀ᶠ t in 𝓝 t₀, t ∈ Ioo L T := isOpen_Ioo.mem_nhds hτ
   have hevent : ∀ᶠ t in 𝓝 t₀, t ∈ Icc L T :=
-    (isOpen_Ioo.mem_nhds hτ).mono fun t ht => ⟨ht.1.le,ht.2.le⟩
+    inInterval.mono fun t ht => ⟨ht.1.le,ht.2.le⟩
   have hpoint := point
   have h₀ := hpoint t₀ ⟨hτ.1.le,hτ.2.le⟩
   obtain ⟨hθ,hbs,hQs,h₂,hsg,hb,hQ,hgs,hg,hΩ,hd,hdne,hHs,hs,hHU,hHpos,hgram,_,hslope,hsmall,_,hguard⟩ := h₀
   have hz : ContDiff ℝ ∞ z := contDiff_const.prodMk contDiff_id
   have hθs : ContDiffAt ℝ ∞ θ t₀ := by
-    simpa only [Function.comp_def,hang] using (hθ.comp t₀ hz.contDiffAt)
+    simpa only [Function.comp_def,z,y,hang] using (hθ.comp t₀ hz.contDiffAt)
   have hx : ContDiffAt ℝ ∞ x t₀ := by
     have hh := contDiff_snd.contDiffAt.comp t₀ (chart.symm.contDiff.contDiffAt.comp t₀ hθs)
-    simpa only [θ,ContinuousLinearEquiv.symm_apply_apply] using hh
+    simpa only [Function.comp_def,θ,ContinuousLinearEquiv.symm_apply_apply] using hh
   have h₂' : finrank ℝ (mixedStressPencil j C (θ t₀)).ker = 2 := hang t₀ ▸ h₂
   have hU₀ : x t₀ ∈ U := by
     change (chart.symm (chart (1,0) + affineAngularSlice chart slice (p (z t₀)))).2 ∈ U at hguard
-    simpa only [hang,θ,ContinuousLinearEquiv.symm_apply_apply] using hguard
+    simpa only [z,y,hang,θ,ContinuousLinearEquiv.symm_apply_apply] using hguard
   have seed : OrdinarySpectralSeed r j metric C dC e chart σ sign (x t₀) (b (z t₀)) (Q (z t₀))
       (g (z t₀)) (H (z t₀)) q := by
     have hsg' : 0 < sign * mixedStressPencil j C (θ t₀) (θ t₀) σ := by
-      simpa only [hang,openedKernelGraph_self] using hsg
-    exact ⟨hosts _ hU₀ h₂',h₂',hsg',by simpa only [hang] using hb,
-      by simpa only [hang] using hQ,hg,by simpa only [hang] using hΩ,by simpa only [hang] using hgram,
-      by simpa only [hang] using hd,by simpa only [hang] using hdne,
-      by simpa only [hang] using hhit,by simpa only [hang] using hGaussian⟩
+      change 0 < sign * mixedStressCovector j (θ t₀) (θ t₀) (σ : S)
+      simpa only [z,y,hang,openedKernelGraph_self] using hsg
+    exact ⟨hosts _ hU₀ h₂',h₂',hsg',by simpa only [z,y,hang] using hb,
+      by simpa only [z,y,hang] using hQ,hg,by simpa only [z,y,hang] using hΩ,by simpa only [z,y,hang] using hgram,
+      by simpa only [z,y,hang] using hd,by simpa only [z,y,hang] using hdne,
+      by simpa only [z,y,hang] using hhit,by simpa only [z,y,hang] using hGaussian⟩
   obtain ⟨b',Q',g',H',c,heb,heQ,heH,hbc,hphase⟩ :=
     exists_ambient_phase_at_elected_rows r j metric hm C dC e hC chart σ sign (x t₀) _ _ _ _ _ seed
   let g₀ := g (z t₀)
@@ -118,7 +121,7 @@ theorem transverse_ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[�
     (opened_fullShapeJetTable_chart j metric C dC e (θ t) v f w).2
   have hnode : ∀ᶠ t in 𝓝 t₀, finrank ℝ (mixedStressPencil j C (θ t)).ker = 2 := by
     filter_upwards [hevent] with t ht
-    simpa only [hang t] using (hpoint t ht).2.2.2.1
+    simpa only [z,y,hang t] using (hpoint t ht).2.2.2.1
   have host := hphase.2.2.2.2.2
   have halong := ((hx.continuousAt.tendsto.eventually host).and hnode).mono fun t ht => ht.1 ht.2
   have hbref : a' t₀ = a t₀ := by simp only [a',a,hphase.2.1,realRowsOfChart_zero,heb,g₀]
@@ -141,7 +144,7 @@ theorem transverse_ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[�
       rw [← hang t]
       exact hr i
     exact ⟨ht₂,fun i => ⟨realRowsOfChart_mem _ _ _ hrr i,realRowsOfChart_mem _ _ _
-      (realRowsOfChart_mem _ _ _ hh.1) i⟩,by simpa only [hang t] using hq,hh.2.1⟩
+      (realRowsOfChart_mem _ _ _ hh.1) i⟩,by simpa only [z,y,hang t] using hq,hh.2.1⟩
   have foldX (t) (v : Fin 2 → StrongDual ℝ V) (f : Fin 2 → S) :
       openedRightTable (fun i => (fullShapeJetTable j metric e (C,dC) (θ t) (v i) f).1) = X t v f := rfl
   have foldF (t) (v : Fin 2 → StrongDual ℝ V) (f : Fin 2 → S) :
@@ -151,7 +154,7 @@ theorem transverse_ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[�
       dsimp only
       simp only [Function.comp_apply,foldX,foldF,a,a',hX,hF]
       constructor
-      · simpa only [hang t₀] using hgram
+      · simpa only [z,y,hang t₀] using hgram
       · filter_upwards [hevent,halong] with t ht hh
         obtain ⟨_,_,_,_,_,_,_,_,_,hΩ,_,hd,_,hs,hHU,hHp,_⟩ := hpoint t ht
         obtain ⟨_,_,_,_,_,hs',hHU',hHp',hΩ',_⟩ := hh
@@ -160,9 +163,9 @@ theorem transverse_ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[�
           intro he
           have hn : ((-4 * (phaseRowGram (rightChartColumns (X t (b (z t)) (Q (z t))) (g (z t)))
               (rightChartColumns (F t (b (z t)) (Q (z t))) (g (z t))) 0 1).im : ℝ) : ℂ) ≠ 0 := by
-            simpa only [hang t] using hd
+            simpa only [z,y,hang t] using hd
           exact hn (by simp only [he,mul_zero,Complex.ofReal_zero])
-        exact ⟨by simpa only [hang t] using hΩ,him,hΩ',hs,by simpa only [hang t] using hHU,hHp,hs',hHU',hHp'⟩)
+        exact ⟨by simpa only [z,y,hang t] using hΩ,him,hΩ',hs,by simpa only [z,y,hang t] using hHU,hHp,hs',hHU',hHp'⟩)
   let R := ambientFrameRatio j metric C dC e chart b' Q' g₀ g' H'
   let R₀ := fun t =>
     let Z := sqrtWeightedColumns (phaseImaginaryWeight (H (z t)))
@@ -173,7 +176,7 @@ theorem transverse_ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[�
     simpa only [Function.comp_apply,foldX,a,a',hX] using hcompare.2
   have hpos : 0 < deriv (fun t => R (x t)) t₀ := by
     rw [he]
-    exact hμ.trans (by simpa only [hang] using hslope)
+    exact hμ.trans (by simpa only [z,y,hang] using hslope)
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,hR⟩ := halong.self_of_nhds
   have hRR : ContDiffAt ℝ ∞ R (x t₀) := hR
   have hf := ((hRR.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt t₀
@@ -183,7 +186,7 @@ theorem transverse_ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[�
   intro M
   have hs : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (θ t₀))).comp
       ((mixedStressRieszPencil j C).comp (affineAngularSlice chart slice))) := by
-    simpa only [hang t₀] using hsmall
+    simpa only [z,y,hang t₀] using hsmall
   obtain ⟨v,hv⟩ := hs M
   exact ⟨slice v,hv⟩
 theorem ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V)

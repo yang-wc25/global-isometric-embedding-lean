@@ -116,9 +116,9 @@ the annihilation equations, so no assumption on their separate ranks
 enters the proof. -/
 theorem isOpen_directionBound (d loss : ℕ) :
     IsOpen {A : Fin k → Ambient n | DirectionBound d loss A} := by
-  let Cube := materialGraphCube d (n-d)
-  letI : CompactSpace Cube := (isCompact_materialGraphCube d (n-d)).compactSpace
-  let X := Fin k → Ambient n
+  let Cube : Type := ↥(materialGraphCube d (n-d))
+  letI : CompactSpace Cube := isCompact_iff_compactSpace.mp (isCompact_materialGraphCube d (n-d))
+  let X : Type := Fin k → Ambient n
   let G (j : Fin d ↪ Fin n) (y : Cube) := materialGraphPlane (completeFirstPivot j).choose y.val
   let table (j : Fin d ↪ Fin n) (z : X × Cube) := directionTable z.1 (G j z.2)
   let V (j : Fin d ↪ Fin n) := {z : X × Cube | slots n-loss ≤ (table j z).rank}
@@ -142,7 +142,9 @@ theorem isOpen_directionBound (d loss : ℕ) :
   constructor
   · intro h
     apply mem_iInter.mpr
-    rintro j ⟨⟨_,y⟩,hy,rfl⟩
+    rintro j ⟨⟨B,y⟩,hy,hBA⟩
+    change B = A at hBA
+    subst B
     exact hy ((rank A (G j y)).mp (h _ (materialGraphPlane_fullRank _ _)))
   · intro h U hU
     obtain ⟨j,T,hT,hB,he⟩ := boundedMaterialGraphCover U hU
@@ -156,7 +158,10 @@ theorem isOpen_directionBound (d loss : ℕ) :
 
 private theorem rows_independent (U : Matrix (Fin d) (Fin n) ℂ) :
     LinearIndependent ℂ U ↔ U.rank=d := by
-  rw [linearIndependent_iff_card_eq_finrank_span,← Matrix.rank_eq_finrank_span_row,Fintype.card_fin,eq_comm]
+  change LinearIndependent ℂ U.row ↔ U.rank = d
+  rw [linearIndependent_iff_card_eq_finrank_span, Fintype.card_fin]
+  change d = Module.finrank ℂ (Submodule.span ℂ (range U.row)) ↔ U.rank = d
+  rw [← U.rank_eq_finrank_span_row, eq_comm]
 
 def OneTwoBounds (A : Fin k → Ambient n) : Prop :=
   (∀ u : Fin n → ℂ, u ≠ 0 → Module.finrank ℂ (held (Submodule.span ℂ ({u} : Set (Fin n → ℂ))) A) ≤
@@ -184,7 +189,11 @@ theorem isOpen_oneTwoBounds : IsOpen {A : Fin k → Ambient n | OneTwoBounds A} 
       have h₀ : f 0 • u = 0 := by simpa [U,Fin.sum_univ_one] using hf
       rw [Subsingleton.elim j 0]
       exact (smul_eq_zero.mp h₀).resolve_right hu
-    simpa only [hr] using one U ((rows_independent U).mp hi)
+    calc
+      Module.finrank ℂ (held (Submodule.span ℂ ({u} : Set (Fin n → ℂ))) A) =
+          Module.finrank ℂ (held (Submodule.span ℂ (range U)) A) :=
+        congrArg (fun T : Set (Fin n → ℂ) => Module.finrank ℂ (held (Submodule.span ℂ T) A)) hr.symm
+      _ ≤ _ := one U ((rows_independent U).mp hi)
   · rintro ⟨one,two⟩
     refine ⟨fun U hU => ?_,fun U hU => two U ((rows_independent U).mpr hU)⟩
     have hi := (rows_independent U).mpr hU
@@ -197,7 +206,11 @@ theorem isOpen_oneTwoBounds : IsOpen {A : Fin k → Ambient n | OneTwoBounds A} 
         exact mem_singleton _
       · rintro rfl
         exact ⟨0,rfl⟩
-    simpa only [hr] using one _ (hu 0)
+    calc
+      Module.finrank ℂ (held (Submodule.span ℂ (range U)) A) =
+          Module.finrank ℂ (held (Submodule.span ℂ ({U 0} : Set (Fin n → ℂ))) A) :=
+        congrArg (fun T : Set (Fin n → ℂ) => Module.finrank ℂ (held (Submodule.span ℂ T) A)) hr
+      _ ≤ _ := one _ (hu 0)
 
 end Algebra
 
@@ -319,13 +332,14 @@ theorem coupled_direction_interval (atlas : FiniteJetAtlas I M) (A : MeasuringLa
       funext i
       ext s t
       apply congrArg ((↑) : ℝ → ℂ)
+      change B z (s,t) i = Γ z.1 z.2 i (β s) (β t)
       simp only [B,Γ,intrinsicMasterRows,intrinsicScalarSquare,groupTensor,LinearMap.add_apply,LinearMap.sum_apply,
         LinearMap.smul_apply,LinearMap.smulRight_apply,smul_eq_mul,oldRead,pubRead,F,bilinearCoordinates]
     have baseGood : OneTwoBounds (rows (0,y)) := by
       rw [actual (0,y) hy ⟨neg_nonpos.mpr hr'.le,hr'.le⟩]
       exact seed y c hp hy
     have around := hrows.preimage_mem_nhds (isOpen_oneTwoBounds.mem_nhds baseGood)
-    have chart := ((hfoot.comp continuous_snd).continuousAt (x := (0,y))).preimage_mem_nhds
+    have chart := ((hfoot.comp (continuous_snd : Continuous (@Prod.snd ℝ Mark))).continuousAt (x := ((0:ℝ),y))).preimage_mem_nhds
       ((isOpen_extChartAt_source (c : M)).mem_nhds hy)
     have slab := (continuous_fst : Continuous (@Prod.fst ℝ Mark)).continuousAt (x := (0,y))
     have he : ∀ᶠ z : ℝ × Mark in 𝓝 (0,y), z.1 ∈ Ioo (-r') r' :=
@@ -415,7 +429,7 @@ theorem NativeExactHeldWindow.withDirections (hn : 9 ≤ n) {Nmin : Fin 2 → �
     (hd : ∀ s, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d s)) (hds : ∀ s, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ds s))
     (hactive : ∀ x, (activeSiteNames d x).card ≤ siteColorBound (oldDegree n))
     (initial : plateauInitialBound pos D.name D.reserve D.atlas b (restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw))
-    (prefix : RestoredPrefixPass 35 pos D.name D.reserve D.atlas b (restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw))
+    («prefix» : RestoredPrefixPass 35 pos D.name D.reserve D.atlas b (restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw))
     (paid : NativeExactHeldWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
     NativeDirectionalHeldWindow D raw z m ρ sf θ d ds b g lo hi δ C code := by
   let axis := fundedTorusAxis n
@@ -456,7 +470,7 @@ theorem NativeExactHeldWindow.withDirections (hn : 9 ≤ n) {Nmin : Fin 2 → �
     let del := (activeSiteNames d y.1).image upperSiteLabel
     have hdrop : del.card ≤ 35*(Nat.sqrt n+1) := Finset.card_image_le.trans ((hactive _).trans hsite)
     let sc (i : Fin (D.beforePulse+1)) : ℂ := diag y i
-    apply plateau_held_one_two hn D.heldCount pos name D.reserve D.atlas b F initial prefix c y.1 hx hp del hdrop
+    apply plateau_held_one_two hn D.heldCount pos name D.reserve D.atlas b F initial «prefix» c y.1 hx hp del hdrop
       rows id sc
     · intro i _
       exact_mod_cast (pulseDiagonal_pos pulse (hlo.trans_le y.2.2.property.1) i).ne'
@@ -524,11 +538,11 @@ theorem NativeRewrittenDirectionFiber.coupled (hn : 9 ≤ n) (Nmin : Fin 2 → �
     simpa only [Fintype.card_fin] using colored_site_tsupport_card_le K d upperSiteColor sites.separate
       (fun j => (sites.layout.donor_incidence j).mpr) x
   intro δ hδ J hJ hbase
-  obtain ⟨z,m,hm,cand,paid,initial,prefix⟩ := choose δ hδ J hJ hbase
+  obtain ⟨z,m,hm,cand,paid,initial,«prefix»⟩ := choose δ hδ J hJ hbase
   have hrows := NativeExactHeldWindow.withDirections D hn raw (fun i => (hf i).add (finiteJetField_contMDiff _ _ _))
     z m ρ sf θ d ds b g lo hi δ hlo C code prog.smooth (fun a => (lib.1 _ hθ a).1)
-    sites.layout.donor_smooth sites.layout.selector_smooth hsite initial prefix paid
-  exact ⟨z,m,hm,cand,hrows,initial,prefix⟩
+    sites.layout.donor_smooth sites.layout.selector_smooth hsite initial «prefix» paid
+  exact ⟨z,m,hm,cand,hrows,initial,«prefix»⟩
 
 theorem NativeInventory.elect_coupled_directions
     (hn : max (nativeCoefficientThreshold 35) (FundedInertia.fundedInertiaThreshold 35) ≤ n)

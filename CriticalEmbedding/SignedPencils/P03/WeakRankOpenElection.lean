@@ -41,7 +41,14 @@ private theorem earlierRight_eventually_le
   let A := earlierCoordinatePencil W C S
   have hcont : ContinuousAt (fun y => A (φ y)) x := A.continuous.continuousAt.comp hφ
   have h := hcont.eventually (eventually_ker_finrank_le_at_operator (A (φ x)))
-  simpa only [A,earlierCoordinatePencil_ker] using h
+  filter_upwards [h] with y hy
+  have left : finrank ℝ (A (φ y)).ker = finrank ℝ (earlierRight W C S (φ y)) := by
+    rw [show (A (φ y)).ker = earlierRight W C S (φ y) from
+      earlierCoordinatePencil_ker W C S (φ y)]
+  have right : finrank ℝ (A (φ x)).ker = finrank ℝ (earlierRight W C S (φ x)) := by
+    rw [show (A (φ x)).ker = earlierRight W C S (φ x) from
+      earlierCoordinatePencil_ker W C S (φ x)]
+  exact left ▸ right ▸ hy
 
 private theorem injective_derivative_of_sheet_readout
     {d : ℕ} (φ : (Fin d → ℝ) → X) (read : X →L[ℝ] (Fin d → ℝ)) (offset : Fin d → ℝ)
@@ -101,14 +108,15 @@ theorem weak_rank_open_dense_on_sheet
     have hconst : ∀ᶠ y in 𝓝 x, k y = k x := by
       filter_upwards [hV.mem_nhds hx,upper x (hVU hx)] with y hy hle
       exact le_antisymm hle (hmin y hy)
+    have inU : ∀ᶠ y in 𝓝 x, y ∈ U := hU.mem_nhds (hVU hx)
     have himm := injective_derivative_of_sheet_readout φ read offset x
       ((hsmooth x (hVU hx)).differentiableAt (by simp))
-      ((hU.mem_nhds (hVU hx)).mono fun y hy => hread y hy)
+      (inU.mono fun y hy => hread y hy)
     have hsmall : k x ≤ 1 := by
       by_contra! hb
       have hell : ell (φ x) ≠ 0 := (hnorm x (hVU hx)).trans_ne one_ne_zero
       have hn : ∀ᶠ y in 𝓝 x, ell (φ y) = ell (φ x) :=
-        (hU.mem_nhds (hVU hx)).mono fun y hy => (hnorm y hy).trans (hnorm x (hVU hx)).symm
+        inU.mono fun y hy => (hnorm y hy).trans (hnorm x (hVU hx)).symm
       have hdim := earlier_radical_constant_rank_projective_bound W C hC hW hsymm S φ x
         (hsmooth x (hVU hx)) himm hconst hb ell hell hn J hdouble
       have : d ≤ finrank ℝ S + J := by simpa using hdim
@@ -116,7 +124,7 @@ theorem weak_rank_open_dense_on_sheet
     exact ⟨x,hx,hVU hx,hsmall⟩
   refine ⟨hopen,?_,hit⟩
   intro x hx
-  apply mem_closure_iff.mpr
+  apply _root_.mem_closure_iff.mpr
   intro V hV hxV
   obtain ⟨y,hy,hg⟩ := hit (V ∩ U) inter_subset_right (hV.inter hU) ⟨x,hxV,hx⟩
   exact ⟨y,hy.1,hg⟩
@@ -247,7 +255,7 @@ theorem eventually_signedGroupStep_on_projective_sheet (c : ℝ) (hc : 0 ≤ c) 
         (τ : C.ker) (s : ℝ) (sheet : Set X) (β : I → X) (mask : I → ℝ)
         (D : SignedGroupProjectiveSheet W C τ s sheet β mask 96),
         finrank ℝ X = n → D.d = n/9-1-96^2 → finrank ℝ W = 2*finrank ℝ X-1 →
-        (∀ q : W, ∀ a b : X, (q : LinearMap.BilinForm ℝ X) a b = q b a) →
+        (∀ q : W, ∀ a b : X, (q : LinearMap.BilinForm ℝ X) a b = (q : LinearMap.BilinForm ℝ X) b a) →
         (∀ q : C.ker, q ≠ 0 → (97*n)/100 ≤ finrank ℝ (kernelForm W C q).range) →
         (∀ a b : X, LinearIndependent ℝ ![a,b] → finrank ℝ (doubleStressKernel W a b) ≤ J) →
         SignedGroupStep W C hC τ s sheet β mask 96 (n/(17*96)) := by

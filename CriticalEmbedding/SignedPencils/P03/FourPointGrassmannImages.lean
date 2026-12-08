@@ -627,6 +627,31 @@ private theorem image_flag_of_recovered (C' : W →ₗ[ℝ] E) (g : FourGrassman
   refine ⟨(v,g.comp a.read.ker.subtype), ?_, heq⟩
   exact actual_reconstructed_rows_bad W C u R L P pick β mask C' g he hR hschur hbad L' v hL
 
+private def imageWindowProperty (U : Set (RealRowCoordinates (FourGrassmannMap W C u R))) : Prop :=
+  ∀ (C' : W →ₗ[ℝ] E) (g : FourGrassmannMap W C u R), (fourGrassmannLift W C u R g).range = C'.ker →
+        realRowCoordinates _ g ∈ U → (∀ i, rightAt W C' (u i) = rightAt W C (u i)) →
+        (∀ i, finrank ℝ (leftAt W C' (u i)) = r) →
+        (∀ i, Function.Surjective (intrinsicTerminalSchur W P C' (u i))) →
+        (∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) →
+        ∃ t, recoveredImageFlag W C u R L P pick a β mask t ∧ recoveredImageGraph W C u R L a g t
+
+private theorem imageWindowProperty_of_frames (U : Set (RealRowCoordinates (FourGrassmannMap W C u R)))
+    (recover : ∀ g : FourGrassmannMap W C u R, realRowCoordinates _ g ∈ U →
+      (∀ i, finrank ℝ (fourGrassmannLeft W C u R g i) = finrank ℝ (leftAt W C (u i))) →
+      recoveredImageFrames W C u R L a g) : imageWindowProperty W C u R L P pick a β mask U := by
+  intro C' g he hg hR hdim hschur hbad
+  apply image_flag_of_recovered W C u R L P pick a β mask C' g he hR hschur hbad
+  apply recover g hg
+  intro i
+  exact (fourGraphLeftEquiv W C u R C' g he i).finrank_eq.trans
+    ((hdim i).trans (by simpa using (Module.finrank_eq_card_basis (L i)).symm))
+
+private theorem map_image_open_window {T : Type*} [TopologicalSpace T] [Zero T]
+    (P Q : Set T → Prop) (h : ∃ U : Set T, IsOpen U ∧ 0 ∈ U ∧ P U)
+    (imp : ∀ U, P U → Q U) : ∃ U : Set T, IsOpen U ∧ 0 ∈ U ∧ Q U := by
+  obtain ⟨U,hu,hz,hp⟩ := h
+  exact ⟨U,hu,hz,imp U hp⟩
+
 private theorem image_bad_window :
     ∃ U : Set (RealRowCoordinates (FourGrassmannMap W C u R)), IsOpen U ∧ 0 ∈ U ∧
       ∀ (C' : W →ₗ[ℝ] E) (g : FourGrassmannMap W C u R), (fourGrassmannLift W C u R g).range = C'.ker →
@@ -634,15 +659,11 @@ private theorem image_bad_window :
         (∀ i, finrank ℝ (leftAt W C' (u i)) = r) →
         (∀ i, Function.Surjective (intrinsicTerminalSchur W P C' (u i))) →
         (∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) →
-        ∃ t, recoveredImageFlag W C u R L P pick a β mask t ∧ recoveredImageGraph W C u R L a g t := by
-  obtain ⟨U,hU,h₀,recover⟩ := recoveredImageFrame_window W C u R L a
-  refine ⟨U,hU,h₀,?_⟩
-  intro C' g he hg hR hdim hschur hbad
-  apply image_flag_of_recovered W C u R L P pick a β mask C' g he hR hschur hbad
-  apply recover g hg
-  intro i
-  exact (fourGraphLeftEquiv W C u R C' g he i).finrank_eq.trans
-    ((hdim i).trans (by simpa using (Module.finrank_eq_card_basis (L i)).symm))
+        ∃ t, recoveredImageFlag W C u R L P pick a β mask t ∧ recoveredImageGraph W C u R L a g t :=
+  map_image_open_window (fun U => ∀ g : FourGrassmannMap W C u R, realRowCoordinates _ g ∈ U →
+    (∀ i, finrank ℝ (fourGrassmannLeft W C u R g i) = finrank ℝ (leftAt W C (u i))) →
+      recoveredImageFrames W C u R L a g) (imageWindowProperty W C u R L P pick a β mask)
+    (recoveredImageFrame_window W C u R L a) (imageWindowProperty_of_frames W C u R L P pick a β mask)
 
 /-- Every nearby actual bad held kernel, of the indicated constant
 corank and with the nominated right spaces, is covered in its own

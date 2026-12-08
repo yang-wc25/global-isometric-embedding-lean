@@ -115,13 +115,20 @@ theorem testPlaneGraph_bad_image_null (D W : Submodule ℝ X) (h : IsCompl D W)
         hasFDerivAt_prodMk_left (𝕜 := ℝ) (E := T) (F := Fin a → ℝ) p.1 p.2
       have derivative : HasFDerivAt f (fderiv ℝ f p) p :=
         ((hf.contDiffAt (hU.mem_nhds hpU)).differentiableAt (by simp)).hasFDerivAt
-      have hd : HasFDerivAt (fun L : T => f (L,p.2)) ((fderiv ℝ f p).comp inc) p.1 :=
-        HasFDerivAt.comp (𝕜 := ℝ) (E := T) (F := T × (Fin a → ℝ)) (G := W)
-          (f := fun L : T => (L,p.2)) (f' := inc) (g := f) (g' := fderiv ℝ f p)
-          p.1 derivative hi
+      have hd : HasFDerivAt (fun L : T => f (L,p.2)) ((fderiv ℝ f p).comp inc) p.1 := by
+        with_unfolding_all
+          exact HasFDerivAt.comp (𝕜 := ℝ) (E := T) (F := T × (Fin a → ℝ)) (G := W)
+            (f := fun L : T => (L,p.2)) (f' := inc) (g := f) (g' := fderiv ℝ f p)
+            p.1 derivative hi
       have heval : HasFDerivAt (fun L : T => θ (γ p.2)-L (π (γ p.2))) eval p.1 := by
-        simpa only [zero_sub] using (hasFDerivAt_const (θ (γ p.2)) p.1).sub
-          (ContinuousLinearMap.apply ℝ W (π (γ p.2))).hasFDerivAt
+        have constant : HasFDerivAt (fun _ : T => θ (γ p.2)) (0 : T →L[ℝ] W) p.1 :=
+          hasFDerivAt_const (θ (γ p.2)) p.1
+        have linear : HasFDerivAt (fun L : T => L (π (γ p.2)))
+            (ContinuousLinearMap.apply ℝ W (π (γ p.2))) p.1 :=
+          ContinuousLinearMap.hasFDerivAt (𝕜 := ℝ) (E := T) (F := W)
+            (ContinuousLinearMap.apply ℝ W (π (γ p.2)))
+        with_unfolding_all
+          simpa only [zero_sub] using constant.sub linear
       exact hd.unique heval
     have honto : Function.Surjective (fderiv ℝ f p) := by
       intro w

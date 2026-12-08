@@ -288,6 +288,48 @@ def FeedbackSourcePreparation (A : BufferedScalarAtlas ι n M) (B : PhysicalTran
     (FeedbackSourceComponentSolves A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice →
       FeedbackExecutedSourceSeries A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice)
 
+private theorem feedback_component_supply_of_readers
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
+    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s:ℝ)≤1} {g : MetricData} {Fstar : M → V}
+    {μ ρ h L α rowPrice : ℝ} {hp : 0<h} {hsmall : h<1} {hρ : 0<ρ}
+    {analytic β : ℕ → ℝ} {K fee : ℕ → Fin 4 → ℝ≥0}
+    (reader : EndpointCorrectionOrderReader A B orders c s hs g Fstar μ L α h analytic ρ hρ)
+    (reference : EndpointReferenceTable A B c s Fstar analytic ρ hρ)
+    (rows : InstalledReferenceRows A B.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice))
+    (component : FeedbackSourceComponentSolves A B orders g Fstar μ c s hs K fee analytic β ρ hρ h hp hsmall L α rowPrice) :
+    ReachableQuarticComponentSupply A c s hs B.block g Fstar ((s:ℝ)*μ) K fee β
+      (finiteExitCap A B analytic ρ hρ) ρ (PhysicalIterationState.first h hp hsmall) := by
+  intro r p reached standard entry below
+  have amplitude : p.amplitude≤h := reached_weight_amplitude_le_initial (A:=A) (B:=B)
+    (c:=c) (s:=s) (hs:=hs) (g:=g) (Fstar:=Fstar) (μ:=μ) (ρ:=ρ) (hρ:=hρ)
+    (h:=h) (hp:=hp) (hsmall:=hsmall) (analytic:=analytic) (β:=β)
+    (record:=ExecutedQuarticWeights A c s hs B.block g Fstar ((s:ℝ)*μ) K fee β)
+    (r:=r) (p:=p) reached
+  have source : PhysicalCorrectionOrderAt A c s B.block g Fstar μ L α ρ r (orders r) p :=
+    reader r p standard amplitude entry below.le
+  have incoming : IncomingReferenceRows A B.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p :=
+    reference.at_amplitude (r:=r) (p:=p) rows amplitude entry
+  exact component r p reached standard entry below source incoming
+
+private theorem feedback_series_of_recorded_result
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
+    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s:ℝ)≤1} {g : MetricData} {Fstar : M → V}
+    {μ ρ h L α rowPrice : ℝ} {hp : 0<h} {hsmall : h<1} {hρ : 0<ρ}
+    {analytic β : ℕ → ℝ} {K fee : ℕ → Fin 4 → ℝ≥0}
+    (reader : EndpointCorrectionOrderReader A B orders c s hs g Fstar μ L α h analytic ρ hρ)
+    (reference : EndpointReferenceTable A B c s Fstar analytic ρ hρ)
+    (rows : InstalledReferenceRows A B.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice))
+    (recorded : RecordedWeightResult A c s hs B.block g Fstar K fee β
+      (finiteExitCap A B analytic ρ hρ) ρ μ h hp hsmall) :
+    FeedbackExecutedSourceSeries A B orders g Fstar μ c s hs K fee analytic β ρ hρ h hp hsmall L α rowPrice := by
+  obtain ⟨H,W,weights,displacement,witness⟩ :=
+    RecordedWeightResult.packetSeries A c s hs B.block g Fstar recorded
+  refine ⟨H,W,?_,displacement,witness⟩
+  intro j
+  exact ⟨reader.on_run (β:=β) (hp:=hp) (hsmall:=hsmall) H j,
+    reference.full_on_weight_run (hs:=hs) (g:=g) (σ:=(s:ℝ)*μ) (β:=β)
+      (hp:=hp) (hsmall:=hsmall) rows H j,weights j⟩
+
 /-- The same finite waveform path supplies all early rows. The recorded
 continuation consumes the stronger order reader without electing new
 blocks, changing the installation or resetting its first amplitude. -/
@@ -325,10 +367,10 @@ theorem feedback_source_preparation_of_installation {A : BufferedScalarAtlas ι 
   let σ := (s : ℝ)*μ
   let start := PhysicalIterationState.first (n := n) (M := M) h seed.1 seed.2.1
   have supply : ReachableQuarticComponentSupply A c s hs B.block g (F m) σ K fee β cap ρ start := by
-    dsimp only [ReachableQuarticComponentSupply]
-    intro r p reached standard entry «near»
-    exact component r p reached standard entry «near» (reader.on_reached reached standard entry «near».le)
-      (reference.before_step rows reached entry)
+    exact feedback_component_supply_of_readers (A:=A) (B:=B) (orders:=orders) (c:=c) (s:=s)
+      (hs:=hs) (g:=g) (Fstar:=F m) (μ:=μ) (ρ:=ρ) (hρ:=hρ) (h:=h) (hp:=seed.1)
+      (hsmall:=seed.2.1) (K:=K) (fee:=fee) (analytic:=analytic) (β:=β) (L:=L) (α:=α)
+      (rowPrice:=rowPrice) reader reference rows component
   have entrance := (entered.2 analytic sameStart (fun r ↦ (priceTail r).2)).2.1
   obtain ⟨_,_,_,_,_,projected⟩ := height
   have paidHeight : Reference.Draft.heightMargins (R ∘ F m) (fun x y ↦ (riemannianEDist IM x y).toReal)
@@ -336,8 +378,10 @@ theorem feedback_source_preparation_of_installation {A : BufferedScalarAtlas ι 
     simpa only [installedPosition,Pi.zero_apply,Pi.smul_apply,smul_zero,Pi.add_apply,add_zero,Function.comp_def] using projected
   have recorded := useSeries ρ hρ within analytic β (fun r ↦ (priceTail r).1) hβ₀ hβ (F m) endSmooth
     c s hs μ hμ hμ1 h seed.1 seed.2.1 entrance paidHeight supply
-  obtain ⟨H,W,weights,displacement,witness⟩ := RecordedWeightResult.packetSeries A c s hs B.block g (F m) recorded
-  exact ⟨H,W,fun j ↦ ⟨reader.on_run H j,reference.full_on_weight_run rows H j,weights j⟩,displacement,witness⟩
+  exact feedback_series_of_recorded_result (A:=A) (B:=B) (orders:=orders) (c:=c) (s:=s)
+    (hs:=hs) (g:=g) (Fstar:=F m) (μ:=μ) (ρ:=ρ) (hρ:=hρ) (h:=h) (hp:=seed.1)
+    (hsmall:=seed.2.1) (K:=K) (fee:=fee) (analytic:=analytic) (β:=β) (L:=L) (α:=α)
+    (rowPrice:=rowPrice) reader reference rows recorded
 
 end Series
 

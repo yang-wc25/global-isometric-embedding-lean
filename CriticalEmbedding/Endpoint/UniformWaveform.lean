@@ -82,8 +82,26 @@ def terminalMaterialWithBackground {T : TerminalFourierData Reg Res Mode (Critic
   isCompact := S.isCompact
   isOpen := S.isOpen
   included := S.included
-  phases := S.phases
-  eventPhases := S.eventPhases
+  phases := by
+    have rows : baseRow T (p.install base rFinal) = baseRow T base := by
+      funext i
+      cases i <;> rfl
+    have phases : materialPhase T (p.install base rFinal) = materialPhase T base := by
+      funext i x
+      simp only [materialPhase,rows]
+    intro i
+    rw [phases]
+    exact S.phases i
+  eventPhases := by
+    have rows : baseRow T (p.install base rFinal) = baseRow T base := by
+      funext i
+      cases i <;> rfl
+    have phases : materialEventPhase T (p.install base rFinal) = materialEventPhase T base := by
+      funext o x
+      cases o <;> simp only [materialEventPhase,rows]
+    intro o
+    rw [phases]
+    exact S.eventPhases o
   ceiling := S.ceiling
 
 theorem terminal_self_ratio_share (m : ℕ) (η : ℝ) {r : ℝ} (hr : r ≠ 0) :
@@ -116,7 +134,7 @@ def TerminalShapeReadingAt.{shapeU} {Lab : Type*} [Fintype Lab] {q J : ℕ}
     {K Ω : Set X} {initial : MainPacket.Event Lab (criticalDim n) → ℝ} {history : ShapePrices}
     {w : Window Reg Lab Donor Copy n (criticalDim n) (criticalDim n)}
     (frame : OldFrame n (criticalDim n) q) (h : ShapeInputs J K Ω initial history w frame)
-    (C shapeTolerance gainPrice gainTolerance : ℝ) : Prop :=
+    (C shapeTolerance gainPrice gainTolerance : ℝ) (modelLevel : Type shapeU := PUnit.{shapeU+1}) : Prop :=
   JetBudget J nativeScale w.domain w.observations (shapeResidual w frame) shapeTolerance ∧
   ReadsTrueShape.{shapeU} h.physicalOld w.old (w.μ⁻¹ • w.Z) w.center w.scale w.μ h.stageSlope (frame.reader C) w.domain ∧
   (∀ y ∈ w.domain, (terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y).comp
@@ -148,7 +166,8 @@ def UniformTerminalReceipt.{shapeU} (T : Labels → TerminalFourierData Reg Res 
     (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ)
     (C δ η shapeTolerance gainPrice gainTolerance : ℝ)
-    (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices) : Prop :=
+    (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices)
+    (modelLevel : Type shapeU := PUnit.{shapeU+1}) : Prop :=
   ∀ (p : Labels → TerminalBackground Ord X) (rFinal : ℝ) (a : ℝ), 0 < rFinal → 0 < a → a*rFinal ≤ δ →
     ∀ l, let data := (p l).install (base l) rFinal
     ∀ w : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n),
@@ -158,7 +177,7 @@ def UniformTerminalReceipt.{shapeU} (T : Labels → TerminalFourierData Reg Res 
       w.ReadsDebit (terminalDebit (T l) data a) ∧
       ∀ (frame : OldFrame n (criticalDim n) q)
         (h : ShapeInputs J (S l).compact (S l).openSet (S l).initial (shapeHist l) w frame),
-        TerminalShapeReadingAt.{shapeU} frame h C shapeTolerance gainPrice gainTolerance
+        TerminalShapeReadingAt frame h C shapeTolerance gainPrice gainTolerance (modelLevel:=modelLevel)
 
 /-- The common leading strength is fixed ahead of both history classes,
 the background and all three ratios. The positive cutoff includes the
@@ -167,11 +186,12 @@ theorem exists_uniform_terminal_receipt.{shapeU} (T : Labels → TerminalFourier
     (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ)
     (η shapeTolerance gainPrice gainTolerance : ℝ)
-    (hη : 0 < η) (hshape : 0 < shapeTolerance) (hgain : 0 < gainTolerance) :
+    (hη : 0 < η) (hshape : 0 < shapeTolerance) (hgain : 0 < gainTolerance)
+    (modelLevel : Type shapeU := PUnit.{shapeU+1}) :
     ∃ C : ℝ, 1 ≤ C ∧ gainPrice/C ≤ gainTolerance ∧
       ∀ (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices), ∃ δ : ℝ,
-        0 < δ ∧ δ ≤ 1 ∧ UniformTerminalReceipt.{shapeU} (Donor:=Donor) (Copy:=Copy) T base S J q m
-          C δ η shapeTolerance gainPrice gainTolerance hist shapeHist := by
+        0 < δ ∧ δ ≤ 1 ∧ UniformTerminalReceipt (Donor:=Donor) (Copy:=Copy) T base S J q m
+          C δ η shapeTolerance gainPrice gainTolerance hist shapeHist (modelLevel:=modelLevel) := by
   classical
   choose M hM metric using fun l ↦ exists_four_part_terminal_metric_budget_uniform_ratios
     (κ:=Donor) (G:=Copy) J (T l) (base l) (S l).separated (S l).initial (S l).compact (S l).openSet
@@ -228,7 +248,7 @@ theorem exists_uniform_terminal_receipt.{shapeU} (T : Labels → TerminalFourier
     next.2.2.2.2,next.2.2.1,fun i table ↦ (next.2.2.2.1 i gainPrice table).le gain⟩
 
 variable {T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
-  {base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X}
+  {base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site (CriticalEmbedding.E n)}
   {S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)}
 
 /-- Read the received derivatives of the actual last stage. The ratio
@@ -236,8 +256,9 @@ cancels because its applied slope equals the terminal slope. The chart
 dilation at positive derivative order can only improve this row. -/
 theorem UniformTerminalReceipt.last_stage.{shapeU} {J q m Jpos : ℕ} {C δ η shapeTol gainPrice gainTol : ℝ}
     {hist : Labels → HistoryPrices} {shapeHist : Labels → ShapePrices}
-    (read : UniformTerminalReceipt.{shapeU} (Donor:=Donor) (Copy:=Copy) T base S J q m C δ η
-      shapeTol gainPrice gainTol hist shapeHist)
+    {modelLevel : Type shapeU}
+    (read : UniformTerminalReceipt (Donor:=Donor) (Copy:=Copy) T base S J q m C δ η
+      shapeTol gainPrice gainTol hist shapeHist (modelLevel:=modelLevel))
     (p : Labels → TerminalBackground Ord X) {rFinal a : ℝ} (hr : 0 < rFinal) (ha : 0 < a)
     (small : a*rFinal ≤ δ) (hη : 0 ≤ η) {F : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ} {i : ℕ}
     {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale}
@@ -434,7 +455,7 @@ def UniformInstalledWaveform (A : BufferedScalarAtlas ι n M) (b : ℕ → Trans
   ∀ (l : Labels) j z, ∀ w : AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) (T l) ((p l).install (base l) rFinal)
     (terminalMaterialWithBackground (S l) (p l) rFinal) (hist l) (shapeHist l) J q m C a (anchorFee l) err oldWidth
     F D slope (A.chart j) (c j) z s, w.window.eOld ≤ δ ∧ w.window.t ≤ δ ∧
-    TerminalShapeReadingAt.{u} w.frame w.shape C shapeTol gainPrice gainTol
+    TerminalShapeReadingAt w.frame w.shape C shapeTol gainPrice gainTol (modelLevel:=PUnit.{u+1})
 
 /-- Select the strength, histories, cutoff, H6 prices and backward ratios,
 then fill in the ordinary weights, pulse energy and all strength ratios.
@@ -496,7 +517,7 @@ theorem exists_late_background_waveform_entrance (g auxiliary : MetricData) (A :
   let h := physicalInitialAmplitude A b analytic ρ hρ
   have bounds := physicalInitialAmplitude_spec A b analytic ρ hρ positive
   have hp : 0 < h := bounds.1
-  obtain ⟨C,hC,gain,quote⟩ := exists_uniform_terminal_receipt.{u} (Donor:=Donor) (Copy:=Copy)
+  obtain ⟨C,hC,gain,quote⟩ := exists_uniform_terminal_receipt (modelLevel:=PUnit.{u+1}) (Donor:=Donor) (Copy:=Copy)
     T base S J q (m+1) (h/2) shapeTol gainPrice gainTol (half_pos hp) hshape hgain
   refine ⟨C,hC,gain,?_⟩
   intro hist shapeHist
