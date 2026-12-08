@@ -7825,3 +7825,102 @@ theorem exists_constant_stabilized_residual_index_calibration (n : ℕ) {P : Typ
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper CriticalEmbedding.NewBatch10
+open scoped ContDiff
+
+/-- A single sign on a preconnected chart set compares the index in each zero's
+own chart with the derivative of the section coordinates in the fixed chart. -/
+theorem exists_fixed_chart_stabilized_residual_zero_index_calibration {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (m₀ : M) (K : Set (PreEu n)) (hK : IsPreconnected K)
+    (hKt : K ⊆ (extChartAt 𝓘(ℝ,PreEu n) m₀).target)
+    (J : PreEu n → PreEu n →L[ℝ] PreStab (2*n)) (N : PreEu n → PreStab (2*n))
+    (Q : PreEu n → PreStab (2*n) →L[ℝ] PreEu n)
+    (hJ : ContinuousOn J K) (hN : ContinuousOn N K) (hQ : ∀ z ∈ K, DifferentiableAt ℝ Q z) :
+    let X := PreEu n
+    let E := PreEu (2*n)
+    let G := PreStab (2*n)
+    let Y := X × PreStab n
+    let Z := PreEu (2*(n+1))
+    let I := 𝓘(ℝ,X)
+    let κ := extChartAt I m₀
+    let ν := fun z ↦ normalSpace (I := I) i (κ.symm z)
+    let W := fun z ↦ (ν z).comap (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓ (ℝ ∙ N z)ᗮ
+    let hor := fun v : E ↦ WithLp.toLp 2 (v,(0:ℝ))
+    (∀ z ∈ K, (N z).fst ∈ ν z) →
+    (∀ z ∈ K, ∃ e : X ≃ₗᵢ[ℝ] W z,
+      (∀ h, J z h = (e h : G)) ∧ (∀ w : W z, Q z (w : G) = e.symm w)) →
+    ∀ (b : Module.Basis (Fin (n+1)) ℝ (X × ℝ)) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+      (A C : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] Z),
+      (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) →
+      (∀ H h t, C H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) →
+      ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ S : M → G, ContMDiff I 𝓘(ℝ,G) ∞ S →
+        let q := fun y : X ↦ Q y (S (κ.symm y))
+        ∀ z ∈ K,
+          let p := κ.symm z
+          let χ := extChartAt I p
+          let DS := fderiv ℝ (S ∘ κ.symm) z
+          S p = 0 → (mvfderiv I S p).toLinearMap.range = W z →
+            HasFDerivAt q ((Q z).comp DS) z ∧ ∀ Fown : Y ≃ₗ[ℝ] G,
+              (∀ (v h : X) (t : ℝ), Fown (v,WithLp.toLp 2 (h,t)) =
+                hor (fderiv ℝ (i ∘ χ.symm) (χ p) v) +
+                  fderiv ℝ (S ∘ χ.symm) (χ p) h + t • N z) →
+              relativeZeroIndex b (A Fown) (C Fown) =
+                ε * (SignType.sign (fderiv ℝ q z).toLinearMap.det : ℤ) := by
+  intro X E G Y Z I κ ν W hor horiz hIso b c A C hA hC
+  let di := fderiv ℝ (i ∘ κ.symm)
+  let Wd := fun z : X ↦ ((di z).toLinearMap.rangeᗮ).comap
+    (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓ (ℝ ∙ N z)ᗮ
+  have htarget : IsOpen κ.target := isOpen_extChartAt_target (I := I) m₀
+  have hc : ContDiffOn ℝ ∞ (i ∘ κ.symm) κ.target :=
+    (hi.comp_contMDiffOn (contMDiffOn_extChartAt_symm m₀)).contDiffOn
+  have hdi : ContinuousOn di K := (hc.continuousOn_fderiv_of_isOpen htarget (by simp)).mono hKt
+  have htrue (z : X) (hz : z ∈ K) : ν z = (di z).toLinearMap.rangeᗮ :=
+    normalSpace_eq_fixed_chart_range_orthogonal i m₀ z (hKt hz)
+      (hi.mdifferentiable (by simp) (κ.symm z))
+  have hW (z : X) (hz : z ∈ K) : W z = Wd z :=
+    congrArg (fun L : Submodule ℝ E ↦ L.comap (WithLp.fstL 2 ℝ E ℝ).toLinearMap ⊓
+      (ℝ ∙ N z)ᗮ) (htrue z hz)
+  have hNd (z : X) (hz : z ∈ K) : (N z).fst ∈ (di z).toLinearMap.rangeᗮ := by
+    rw [← htrue z hz]
+    exact horiz z hz
+  have hId (z : X) (hz : z ∈ K) : ∃ e : X ≃ₗᵢ[ℝ] Wd z,
+      (∀ h, J z h = (e h : G)) ∧ (∀ w : Wd z, Q z (w : G) = e.symm w) := by
+    rw [← hW z hz]
+    exact hIso z hz
+  obtain ⟨ε,hε,hcal⟩ := exists_constant_stabilized_residual_index_calibration
+    n K hK di J N Q hdi hJ hN hNd hId b c A C hA hC
+  refine ⟨ε,hε,?_⟩
+  intro S hS q z hz p χ DS hzero hr
+  have hsκ : ContDiffOn ℝ ∞ (S ∘ κ.symm) κ.target :=
+    (hS.comp_contMDiffOn (contMDiffOn_extChartAt_symm m₀)).contDiffOn
+  have hdS := (hsκ.contDiffAt (htarget.mem_nhds (hKt hz))).differentiableAt (by simp)
+  have hfd : HasFDerivAt q ((Q z).comp DS) z := by
+    have he := (hQ z hz).hasFDerivAt.clm_apply hdS.hasFDerivAt
+    change HasFDerivAt q ((Q z).comp DS + (fderiv ℝ Q z).flip (S p)) z at he
+    simpa only [hzero,map_zero,add_zero] using he
+  refine ⟨hfd,?_⟩
+  intro Fown hFo
+  have hrκ : DS.toLinearMap.range = Wd z :=
+    ((bubble_fixed_chart_derivative_range S hS m₀ z (hKt hz)).trans hr).trans (hW z hz)
+  obtain ⟨Fκ,hFκ⟩ := exists_stabilized_normal_derivative_column_frame
+    (di z) (N z) (hNd z hz) DS hrκ
+  have hfixed := hcal z hz DS hrκ.le Fκ hFκ
+  have hp : p ∈ κ.source := κ.map_target (hKt hz)
+  have hkp : κ p = z := κ.right_inv (hKt hz)
+  have hFc (v h : X) (t : ℝ) : Fκ (v,WithLp.toLp 2 (h,t)) =
+      hor (fderiv ℝ (i ∘ κ.symm) (κ p) v) + fderiv ℝ (S ∘ κ.symm) (κ p) h + t • N z := by
+    rw [hkp]
+    exact hFκ v h t
+  have hown := stabilized_relative_zero_index_eq_in_fixed_chart i S hi hS m₀ p hp (N z)
+    b c A C hA hC Fown Fκ hFo hFc
+  rw [hfd.fderiv]
+  exact hown.trans hfixed
+
+end CriticalEmbedding.Stress
+end
