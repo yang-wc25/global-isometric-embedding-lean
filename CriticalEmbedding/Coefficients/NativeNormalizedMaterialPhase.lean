@@ -1,5 +1,4 @@
 import CriticalEmbedding.NewBatch06.PhysicalRootWindow
-import CriticalEmbedding.Coefficients.NativeOriginalOpenedReserve
 
 /-! Continue an already opened physical root across the material mark.
 Both quadratic forms are evaluated in the original normalized right chart. -/
