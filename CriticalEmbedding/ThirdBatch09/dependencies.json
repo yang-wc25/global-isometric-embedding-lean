@@ -7728,7 +7728,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Original7509277062 at fixed7bf6b2da ended in service error7509819295 (07:39:50 UTC): Colab exec exit1,SSLError/Max retries; no Lean receipt/raw or actual43-query output. The720s field is a command argument,not an observed timeout. No own request is pending or retried. Last actual Lean result remains7508189717→FAIL7508816366:lake91.88s/exit1,total124s,0/43 executed queries. Earlier22 accepted frozen;exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Own7509277062 ended in service ERROR7509819295; no own pending request/retry. Last actual own result7508189717 -> FAIL7508816366:lake91.88s/exit1,total124s,0/43 executed queries. External D7511644294 -> TimeoutExpired7511936515 (09:10:52Z), no immutable receipt/full log/normal lake exit/query. External D7512109861 fixedf9b95f42 requests2 targets/6names and remains pending at last root read; not service recovery or MTJ acceptance. Earlier22 accepted frozen; ExactTheorem1/unconditional target/full build OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -7762,7 +7762,7 @@
           }
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
-        "next_work": "No own pending native request after7509819295. Continue support-first local observer-jet and true cover adapters within original node/handoffs; no new Lean file or44th export. Resume the same43-name gate only after actual existing-service recovery evidence. Source-only fragments do not accept any node.",
+        "next_work": "Continue within the original MTJ node and three agents: reuse the actual a732 global sharedTargets and alpha/dalpha family; complete the fixed-radius k-center cutoff error, actual mixed receiver rows and the original uniform pre-h constants/caps. No new Lean file,44th export,carrier,foreign write or alternative ledger. Resume unchanged43-name native gate only on actual existing-service recovery evidence.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
         "latest_existing_repair": "The two bottom P02 modules retain the independently verified PASS7503845376. D100 preserves the five repaired modules' public declarations; D99's Quartic source makes six intended real-to-complex derivative casts explicit, so its mathematical interface is unchanged but its header text is not asserted byte-identical.",
         "p02_bottom_pair_verified": {
@@ -11134,6 +11134,146 @@
             "Original state-independent early prices and amplitude/cap comparison",
             "ExactTheorem1 and unconditional PrescribedMetricTarget/full build"
           ]
+        },
+        "same_grid_mask_and_actual_global_supplier": {
+          "status": "SOURCE_REVIEWED_UNCOMPILED; no new node or export; current canonical module unchanged",
+          "source_commit": "a732524247fff9b5a93fe7b11c3a00dbd80fdfc4",
+          "source_parent": "1502404a1545467029190a8d665d0e368ebfdabb",
+          "source_tree": "414d5336629401714135d1dbeaf55331ae9df927",
+          "root_read_main": "d7aea45ad24da1620f9b1a13147d7c06e892c1cc",
+          "root_complete_source_reads": [
+            {
+              "path": "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean",
+              "characters": 332731,
+              "split_lines": 5747
+            },
+            {
+              "path": "CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean",
+              "characters": 516521,
+              "split_lines": 8101
+            }
+          ],
+          "source_status": "Detached mathematical integration, not read main and not native accepted. GitHub commit diff26 changed paths; the larger coordinator inventory also contains unchanged paths.",
+          "actual_mask": {
+            "definition": "nativeGridMaskExtension of the same L/o/b/owner/grid index from the existing #39 witness",
+            "nonnegative": "Original target indicator; original atlas part >=0 and gridCardinalCube >=0",
+            "support": "physicalGridMaskExtension_tsupport: tsupport pi = physicalGridSourceBody; compact, contained in original obs and chart.target; SAME #39 geom puts it in D.support and D.domain",
+            "jets": "physicalGridMaskExtension_all_jets gives original target germ and complete zero germs/jets off the body",
+            "coefficient_consumer": "ground_cut_extension on same open D.domain + original SelectedLabelGeometry.extendedSelected + same-G Coefficients.of_unit",
+            "preserves": [
+              "G",
+              "labels",
+              "mark",
+              "law",
+              "raw",
+              "buffer",
+              "compactCenters"
+            ],
+            "new_density": "(pi(center)*f(center))*unit.density; this is a new weighted intensity if actually selected",
+            "positivity_boundary": "Establish the full unweighted physical product on the actual body, then multiply by pi>=0; no divide pi or require a positive minimum of pi. Body subset obs does not automatically give guard=1."
+          },
+          "leading_boundary": {
+            "actual_zero": "operator0(pi*fit) = pi • operator0(fit); full difference = pi • (operator0(fit)-H)",
+            "kernel_only": "Only restriction to the original row kernel vanishes; do not erase the normal forcing or assert fullCov=pi*H",
+            "offset_difference": "selected0(C,pi H)-pi selected0(C,H) = (1-pi)*C*guard^2*positiveWeight",
+            "placement": "#38 already puts one mask on its unweighted difference and leading term. Never multiply a center-weighted result by that mask a second time.",
+            "positive_width": "pi(z-dY) is not pi(z)"
+          },
+          "actual_global_assets": [
+            "ReachedGaussianTarget:one intrinsic tensor and chartRead/same in every room",
+            "coefficient:actual same-G unit.of_unit",
+            "contribution_slot:alpha(observer)^2*operator plus actual materialAmplitudeCorrectionSlots",
+            "sharedTargets_succ:one global triangular recurrence of the actual full coefficients",
+            "sharedTargets_positive:actual fixed-room finite-history positive cap",
+            "sharedTargets_primaries:materialAmplitudePrimary V alpha then density reweight",
+            "sharedTargets_observations:original finite labels/centers and exact observer/angular-rule inputs"
+          ],
+          "global_identity_boundary": "Original global alpha observer family and its dAlpha d^3/d^4 contributions are retained. Bare center-mask reweight is different; no new global recurrence created and no old sharedTargets_succ claimed for altered coefficients.",
+          "fiber_refinement": {
+            "theorem": "GlobalSamplingPrimary.chartMean_reweight + same physicalGridPartition sum_eq_one",
+            "identity": "For each original mother/center/angle, sum_c chartMean(pair.reweight pi_c(center)) equals the original complete ChartForm; all within-jets follow by function congruence",
+            "sum_smul_correction": "Pinned Mathlib Finset.sum_smul arguments are implicit; use rw [Finset.sum_smul]",
+            "integrals": "Rewrite the whole finite sum inside the original integrals. Separate Bochner integrals require actual L1.",
+            "index_gap": "#39 single kind per cell does not imply each original mother retains a complete center partition; a product index is a sufficient mathematical expansion but is not registered here",
+            "carrier_scope": "Only proof-level diagonal Gram refinement; all original nodes/rules/space/carrierWave retained. Positions and Fourier cross terms are not identified; physical copies require original mode/cardinality/payment.",
+            "zero_or_empty": "Zero center weights allowed. Complete partition/unit sum supplies its own applicability; no global Nonempty manifold or labels added."
+          },
+          "tube": {
+            "supplier": "positive_original_material_tube at same G/E and actual compact K subset D.domain",
+            "same_buffer": "of_unit preserves buffer; reuse one unit slab when the actual raw/buffer agree, or take finite positive minima",
+            "floor_choice": "Do not equate separate E.floor.choose values; transfer one actually selected raw damping lower bound when needed",
+            "auxiliary_eta": "Equals one near paid compact K; actual cutoff flight yields exact integrand equality on one open observer ball; individual fixed-offset zero-width germs preserve all original coefficients",
+            "geometric_consumer": "exists_gaussian_radius_width r/(4L) with actual same-radius effective flight/nonzero; observer ball(c,3r/4), paid center closedBall(c,r)",
+            "preserves": "Old alpha/dAlpha pair, same global stages, original carriers; auxiliary proof localization only"
+          },
+          "mixed_observer_leaf": {
+            "existing_slot_supplier": "positive_original_slot_price gives all joint derivatives of actual three slot types on the same positive slab; cap precedes derivative order",
+            "existing_limit": "original_integrated_spatial_remainder is a scalar value bound with sqrt(d); cannot differentiate that conclusion",
+            "new_local_candidates": "64/65-line fixed-radius mixed-tail fragment +19-line moving-center affine slice +23-line general-radius collar; stored only in original README, not importable private symbols in MTJ",
+            "tail_work": "finite_polynomial_growing_tail m=k+1,N for a k-center plus one-offset derivative; pure Gram/mass can use m=k",
+            "order": "Actual translated uncut slot k+q+1; some-direction slot internally purchases one more raw position-mass derivative",
+            "quantifiers": "B chosen for fixed original menu/k/N before radius,d,center,Y,w; this is not by itself state-uniform",
+            "actual_receiver": "Affine base includes -d*Y; radius and d fixed for receiver differentiation",
+            "exact_finite_radius_formula": "Keep derivative of chi(rho Y); d^3 A/2 times dA cross mixed and d^4 dA*dA*cutMass. cutMass already includes1/2.",
+            "weights": "Concrete raw.weight=1 must be retained from same groundPacket; generic G lacks it. Actual density/J/G.weights/raw.weight/law0 each once.",
+            "integration": "Original C-infinity mixed identity before integrating; same open window and finite-N DCT/MaterialIntegralRows; no analytic omega or hidden extra integrated N+1",
+            "zero_dimension": "Use complete zero-dimensional bilinear form identity; do not invent Fin0 test or claim scalar mass zero"
+          },
+          "late_tail_quantifiers": {
+            "resolved_ambiguity": "spatialPrimary_choose_loss grid/tail are geometric real exponent multipliers, not natural Gaussian N or C_N; no parameter circle established by the name",
+            "actual_same_P": [
+              "pricedGridParameters_spatial_reserve",
+              "pricedGridParameters_spatial_sampling"
+            ],
+            "orders": "exists_paper_sampling_orders takes P first. Preserve chosen Q; choose only N later with N beta > ell + (Q+1)*(e+2beta)/2.",
+            "constant": "N increases polynomial Gaussian moment constants, not required raw mixed derivative order m. Actual constants still need their correct pre-h uniform supplier.",
+            "threshold": "fixedSourceThreshold B epsilon target, with epsilon=N beta-ell-(Q+1)*(e+2beta)/2>0 and target>0; take min with original cap and same-radius geometric cap",
+            "boundary": "No fixed-state compact supremum may be promoted before h; no retroactive cap; zero wallet requires actual zero error.",
+            "paper_pin": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+            "paper_source": "critical-dimension-prescribed-metric.tex lines3190-3257: finite cutoff-order constants, late tail order, then small h"
+          },
+          "external_service": [
+            {
+              "request": 7511644294,
+              "response": 7511936515,
+              "ref": "b0244b4af05c77832c2c5ac1883612bbf3acd4d5",
+              "targets": 11,
+              "requested_axioms": 53,
+              "created_utc": "2026-12-08T09:10:52Z",
+              "worker": "lean-builder-2",
+              "outer_exit": 1,
+              "kind": "TimeoutExpired on attempted lake command",
+              "full_receipt": false,
+              "full_log": false,
+              "normal_lake_exit": null,
+              "actual_queries": 0,
+              "source_acceptance": false,
+              "root_full_read": true
+            },
+            {
+              "request": 7512109861,
+              "ref": "f9b95f42e790407d19bb9309e8b12805caffd682",
+              "targets": 2,
+              "requested_axioms": 6,
+              "status": "PENDING at last read",
+              "root_full_read": true,
+              "not_own_request": true
+            }
+          ],
+          "native_verified": false,
+          "source_mutated": false,
+          "new_export_count": 0,
+          "new_node_count": 0,
+          "acceptance_changed": false,
+          "remaining": [
+            "actual MTJ43 native gate",
+            "state-uniform pre-h raw coefficient and compact-family prices",
+            "actual same-family positive-width observer remainder at chosen radius",
+            "exact original registered #41 quadrature and normal-mean connection",
+            "unconditional original Theorem1"
+          ],
+          "publication_preflight_main": "2815afc74f502ec08fbf360685d04d5ce35bfca8",
+          "latest_seen_external_integration": "73ddc40349f5539b1254bf1364203d37c52f1821 (coordinator report; this checkpoint's exact mathematical source review is the fixed a732 tree)"
         }
       }
     }

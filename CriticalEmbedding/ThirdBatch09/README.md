@@ -9127,3 +9127,334 @@ The existing gaussian_inverseRadius_tendsto and gaussian_power_effective_radius 
 Two different bands generally need their respective exponents chosen before their placements. A single already chosen radius function cannot be changed when switching bands. The current original_spatial_tables still takes state/reached before choosing the room. Quantifying over alpha in that fixed room buys caps after that room, and does not prove the given state's width is below them. The actual cap comparison or the original uniform early tube is still required.
 
 All source candidates above remain UNVERIFIED. No source outside the three original TB09 paths was changed, and MaterialTargetJets.lean itself remains its original 43-export blob. Positive full-history reweighting, true common global coefficient/history construction, all-source center localization, the actual early fees, native validation and the exact unconditional Theorem1 remain open.
+
+
+## Same physical grid, current global supplier, and the center-mask boundary
+
+This checkpoint continues T3.09.MTJ1. It adds no node, no Lean file, no export and no source mutation. The canonical MaterialTargetJets module remains the exact 43-export blob 63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7. All snippets below are source-reviewed, uncompiled local consumers. The earlier 22 accepted items remain frozen.
+
+### Native evidence and source pins
+
+The root fully reread Issue2 request 7511644294 at b0244b4af05c77832c2c5ac1883612bbf3acd4d5: eleven targets and 53 requested names. Its reply 7511936515, created 2026-12-08T09:10:52Z, reports worker lean-builder-2, outer Colab exec exit 1, and TimeoutExpired while attempting lake build; the public stderr ends inside the target list. It provides no immutable receipt, full build.log, normal lake exit, elapsed build measurement or executed query output. This is a service error, not a successful recovery or a source PASS/FAIL. The newer D request 7512109861 at f9b95f42e790407d19bb9309e8b12805caffd682 requests NativeCoefficientElection and RewrittenMasterSparse with six names; the last root read found the request and no terminal response. Neither request accepts this module.
+
+The own request 7509277062 remains terminated by service error 7509819295; there is no own pending request or duplicate retry. The latest actual own Lean result remains 7508189717 -> FAIL7508816366 at 5deb4744add66c5fb1da3a1ed9b35744cec778c7: lake 91.88 seconds/exit 1, total 124 seconds, only a build step and zero of 43 executed queries. Actual service recovery is required before resuming the same 43-name gate.
+
+The root fetched two complete source files from mathematical integration a732524247fff9b5a93fe7b11c3a00dbd80fdfc4: NativeSmoothedShapeElection is 332731 characters/5747 split lines and NativeMeasuredSmoothedShape is 516521 characters/8101 split lines. The commit has parent 1502404a1545467029190a8d665d0e368ebfdabb and tree 414d5336629401714135d1dbeaf55331ae9df927. Its GitHub diff lists 26 changed source paths; the coordinator's larger integration inventory also includes unchanged sources. This mathematical integration is separate from the root-read main d7aea45ad24da1620f9b1a13147d7c06e892c1cc. No detached statement is promoted to a mainline/native acceptance. Earlier d450/2b5 source boundaries remain historical; the actual additions described below supersede any assertion that this integration lacks a common global recurrence or a unit coefficient producer.
+
+### 1. The actual nonnegative grid mask and its same-witness support
+
+For the exact L, o, b, owner i and grid index m chosen by the existing #39 callback, let
+
+- pi = Convergence.nativeGridMaskExtension L.atlas L.center L.scale o b i m;
+- B = Convergence.physicalGridSourceBody L.atlas L.center L.scale o b i m.
+
+PhysicalGridCutoffJets.nativeGridMaskExtension_spec gives full real C-infinity regularity and the germ of the original manifold grid mask on the same chart target. PhysicalCarrierObservationWindows.physicalGridMaskExtension_tsupport gives tsupport pi = B, including boundary points. physicalGridSourceBody_spec gives B compact and B contained in both L.obs i and (L.chart i).target. The same #39 geometry witness in MaterialTargetJets supplies B contained in D.support and D.domain. The #40 callback retains this witness; independently choosing another cover does not identify these objects.
+
+Nonnegativity follows from the actual indicator definition: inside the chart target the value is the product of the original nonnegative atlas partition and gridCardinalCube; outside it the indicator is zero. physicalGridMaskExtension_all_jets gives a true zero germ and every order of the ambient jet off B. These facts concern source-center support; a cover of observation points alone would not supply them.
+
+For an already paid SelectedLabelGeometry and an actual same-G unit coefficient, the following local consumer uses the existing ground_cut_extension and Coefficients.of_unit. Here hH is ContDiffOn real infinity H D.domain, smoothpi is the actual global smoothness above and supportpi is the same tsupport inclusion. No new global extension of H is postulated.
+
+```lean
+  let f := geometry.extendedSelected q C H
+  let tπ : MeanIntensityField A := fun z b l ↦ π z.1 * (A z).selected q C (H z.1) b l
+  have reg : ContDiffOn ℝ ∞ f D.domain := by
+    exact (contDiffOn_const.mul geometry.extendedOffset_smooth.contDiffOn).add
+      (geometry.extendedResponse_smooth.contDiffOn.clm_apply hH)
+  have smooth : ContDiff ℝ ∞ (fun x ↦ π x * f x) := by
+    simpa only [smul_eq_mul] using
+      ground_cut_extension D.domain D.openDomain f reg π smoothπ supportπ
+  let certificate : G.Coefficients a tπ :=
+    unit.of_unit tπ (fun x ↦ π x * f x) smooth
+      (fun z ↦ congrArg (fun w : ℝ ↦ π z.1 * w)
+        (geometry.extendedSelected_same q C H z))
+```
+
+
+This certificate has the same G, labels, mark, law, raw polynomial, buffer and compactCenters as the given unit. Its density is literally (pi(center)*f(center))*unit.density. A zero germ of pi therefore gives a zero germ of that density with respect to the center. The construction produces a new weighted intensity; it does not identify that intensity with the previously unweighted physical family. General target histories must still be the common global histories of the actual physical coefficients.
+
+If the unweighted truncated history is nonnegative in the full physical product on B, multiplying by pi >= 0 proves the product nonnegative throughout D; outside B it vanishes. There is no uniform positive lower bound for pi near the boundary, and none is required. First establish the original unweighted reserve, then multiply. B contained in obs pays the location restriction of the #28/#40 value bound, but does not prove that an arbitrary cover guard equals one there. The actual producer must supply that plateau or another actual positive reserve. In the concrete old local G0 the guard/mask/J/mark-weight identities are available only when the same construction witness is retained. Generic J nonzero and generic real mark.weight do not themselves prove nonnegative total physical weight.
+
+### 2. Zero-order compatibility is a full difference, not equality of every column
+
+For any actual table P, fixed shared chart reads H and selected family, the original operator_zero yields the following finite algebra. The full covector difference remains the one that feeds the normal solve. Only its evaluation on the original row kernel vanishes.
+
+```lean
+  let fit (j : ℕ) : MeanIntensityField A :=
+    fitMeanField A j C (fun z ↦ H j z.1)
+  let wt (j : ℕ) : MeanIntensityField A :=
+    fun z b l ↦ π z.1 * fit j z b l
+  let total : MeanIntensityField A := fun z b l ↦
+    ∑ j ∈ Finset.range (Q+1), d^j * wt j z b l
+  have factor (z : D.domain) (b : Fin (A z).count)
+      (l : Fin ((A z).menu b).count) :
+      total z b l = π z.1 * ∑ j ∈ Finset.range (Q+1), d^j * fit j z b l := by
+    dsimp only [total,wt]
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun j _ ↦ by ring)
+  have lead (j : ℕ) (z : D.domain) :
+      P.operator 0 (wt j) z = π z.1 • P.operator 0 (fit j) z := by
+    rw [P.operator_zero,P.operator_zero]
+    simp only [leadingMeanField,PhysicalMeanCover.leading,PhysicalMeanMenu.fullMean,wt,
+      Finset.smul_sum,smul_smul]
+  have difference (j : ℕ) (z : D.domain) :
+      P.operator 0 (wt j) z - π z.1 • H j z.1 =
+        π z.1 • (P.operator 0 (fit j) z - H j z.1) := by
+    rw [lead,smul_sub]
+  have kills (j : ℕ) (z : D.domain) (q : S) (hq : q ∈ (D.row z.1).ker) :
+      (P.operator 0 (wt j) z - π z.1 • H j z.1) q = 0 := by
+    rw [difference,P.operator_zero]
+    change π z.1 *
+      (((A z).leading ((A z).selected j C (H j z.1)) - H j z.1) q) = 0
+    rw [(A z).selected_kills_kernel j C (H j z.1) q hq,mul_zero]
+```
+
+
+In #38, the original normal forcing is already -(cut * unweighted materialMeanDifference), and its displayed leading tensor already has one outer grid mask. A hypothetical primary whose center intensity is pi times the unweighted selected intensity has the corresponding weighted zero-order leading term. Applying the old outer mask to this already weighted term again would insert a second pi.
+
+The two scalar selections are also different:
+selected(0,C,pi*H) - pi*selected(0,C,H)
+= (1-pi)*C*guard^2*positiveWeight.
+The kernel projection can kill this offset; the complete covector, named scalar and physical Gram need not be equal. Replacing one with the other is prohibited. At positive width the center is z-dY, and a center mask pi(z-dY) cannot be replaced by pi(z) outside the integral.
+
+### 3. The current global recurrence already contains the actual amplitude terms
+
+In the fixed a732 integration, NativeSmoothedShapeElection now supplies:
+
+| Existing source object | Actual content | Remaining scope |
+| --- | --- | --- |
+| ReachedGaussianTarget, chartRead, same | One intrinsic tensor and its smooth reads in all original rooms | This is a source supplier, still uncompiled |
+| ReachedGaussianTarget.coefficient | The same-G unit.of_unit for the exact selected intensity | Uses the same original global target |
+| contribution_slot and totalCoefficient | Full intrinsic coefficient, including alpha squared and derivative-amplitude slots | Not a center-mask-only coefficient |
+| ReachedGaussianPartition.sharedTargets_succ | Negative sum of all strictly older full global coefficients | Preserve this history and its actual operators |
+| sharedTargets_positive | One positive cap for a fixed finite history on all selected compact center balls | minimum/C/cap are still after the selected rooms; early uniform price is separate |
+| sharedTargets_primaries | Actual materialAmplitudePrimary, then one density reweight | Keep alpha at the physical observation point |
+| sharedTargets_observations | Original finite labels and centers, all chosen observer windows, and an angular rule | Does not automatically register extra carriers |
+
+The exact localPrimary is alpha(z)^2 times the unweighted table coefficient plus materialAmplitudeCorrectionSlots. Those extra terms are the d^3 mixed-position term and the d^4 position-mass term. The actual pair is (materialAmplitudePrimary V alpha).reweight density. In contrast, reweighting the bare V by a center mask pi(x) gives a different positive-width pair, even if pi were alpha squared. The two partitions are not definitionally the same either: #39 uses the original atlas times a grid cardinal cube, whereas the integrated ReachedGaussianPartition uses materialSquarePartition of its actual amplitudeBase. The existing sharedTargets_succ equation cannot be reused for an altered center-masked coefficient without proving the true full-coefficient identity. This checkpoint creates no alternative global recursion.
+
+### 4. Safe finite refinement inside the original complete Gram expression
+
+There is a smaller exact reuse: keep the existing pair, including alpha, its derivatives and the original density, and fix the actual physical source center p. For every element of the same complete physical grid partition pi, define sub c = pair.reweight (fun _ => pi c p). The following proof uses the original chartMean_reweight. The root reread pinned Mathlib Algebra/Module/BigOperators: Finset.sum_smul has implicit arguments, so the earlier draft with three explicit placeholders has been replaced by rw [Finset.sum_smul].
+
+```lean
+  let sub (c : Cuts) := pair.reweight (fun _ ↦ π c p)
+  have whole (ob : OpenPartialHomeomorph M (E n)) (θ : Θ) :
+      (fun y : E n ↦ ∑ c : Cuts, (sub c).chartMean ob θ y) = pair.chartMean ob θ := by
+    funext y
+    calc
+      _ = ∑ c : Cuts, π c p • pair.chartMean ob θ y :=
+        Finset.sum_congr rfl
+          (fun c _ ↦ pair.chartMean_reweight _ (fun _ ↦ π.nonneg c p) ob θ y)
+      _ = (∑ c : Cuts, π c p) • pair.chartMean ob θ y := by
+        rw [Finset.sum_smul]
+      _ = _ := by
+        rw [show (∑ c : Cuts, π c p) = 1 by
+          simpa only [finsum_fintype] using π.sum_eq_one (Set.mem_univ p),one_smul]
+  have jets (ob : OpenPartialHomeomorph M (E n)) (θ : Θ)
+      (O : Set (E n)) (k : ℕ) :
+      iteratedFDerivWithin ℝ k
+          (fun y : E n ↦ ∑ c : Cuts, (sub c).chartMean ob θ y) O =
+        iteratedFDerivWithin ℝ k (pair.chartMean ob θ) O := by
+    rw [whole ob θ]
+```
+
+
+This is equality of the complete bilinear Hermitian mean and its jets, for every fixed original center and angle. It requires no smooth square root of the center partition. Rewrite this equality inside the original angular and center integrals to preserve them by pointwise equality; this order does not exchange a sum and an integral. If the consumer wants a sum of separate Bochner integrals instead, it must provide integrability of the original expression (bounded nonnegative partition factors then preserve integrability) or integrability of the individual pieces.
+
+The complete sum over retained occupied cells can reuse the existing MTJ #36 sum_map/sum_subset argument. However, #39 selects one kind per occupied cell; it does not state that, for each original mother, the cells assigned that particular kind still sum to one. A product index consisting of the original mother and the full cell set is a sufficient mathematical refinement. Deleting a copy requires the original center weight or complete original positive-width contribution to be zero. alpha(center)=0 alone does not imply alpha(receiver)=0. Different rooms also carry their own actual charts, ranks, laws and normal fields; the cell-to-one-room selector does not erase those dependencies.
+
+Keep this as a proof-level identity before the original carrier assembly. It preserves the diagonal Hermitian tensor, not the sum of positions: two equal center weights 1/2 produce two same-phase position copies whose sum is sqrt(2) times the original position. Distinct phases add new Fourier interactions. PhysicalSpatialPrimaryFamilies ties its actual positions and carrier modes to the original finite samples; PhysicalPrimaryGridCounts and IntegerModeAssembly require real label/index injections, principal positions, errors and prices. Therefore no extra physical center, wave, normal slot, count or carrier is introduced by this checkpoint. The same #41 family, angular rule, source nodes, space weights and carrierWave are retained. If later actual copies are wanted, the original per-center overlap bound card(iota)*2^n is available, but must enter the true count and mode budgets.
+
+### 5. Reuse the actual compact tube and keep center localization auxiliary
+
+The fixed integration's positive_original_material_tube accepts the same G, an actual coefficient E, and a compact K contained in the original domain. It returns a cap at most one, a full real-width slab in E.buffer and a half-floor damping bound for every angle. Thus the actual grid body B, or the original room's closed center ball, can be passed directly. Coefficients.of_unit retains the exact same buffer, so one such unit slab can be reused for every selected coefficient with that buffer; finite rooms and labels use one positive minimum. A generic open buffer need not contain a uniform slab over the whole open domain.
+
+The existing sharedTargets_observations already uses its original compact center balls and same coefficient buffers. Its existential cap is not a numerical lower bound usable at an earlier, already fixed state. The earlier early-template/cap payment remains distinct.
+
+For purely auxiliary analytic localization, use a single smooth eta equal to one near the paid center ball and supported inside the original domain. On an observer window where the true packet cutoff forces all moving centers into that plateau, inserting eta leaves the actual cut integrand unchanged on a common open window. This does not modify the physical pair or the global history. All off-cut derivatives require a zero germ, supplied by the existing packetCutGram_off/cutTranslatedPacketSlot_off argument. Pointwise zero at one observation is insufficient.
+
+The existing finite_refined_physical_mask_jets already pays products of an original grid mask and the actual square partition, at the same evaluation point, by 2^J times carrierObservationCutoffPrice. Its hypotheses include v <= grid spacing and v <= the selected finite observer-partition scale. It does not move alpha from the receiver to the source center.
+
+### 6. Current exact entry for complete observer Taylor jets
+
+The root and the original proof/audit agents inspected the a732 positive_original_slot_price, movingAngularSlot, movingCutAngularSlot, cutGram_tail_price, original_spatial_taylor_on_cutoff, original_spatial_full_offset_remainder and original_integrated_spatial_remainder.
+
+positive_original_slot_price already gives all mixed derivatives through a requested order for each of the three actual slot types on the same angle/width/compact-center set. Its cap is before the derivative order. movingAngularSlot and movingCutAngularSlot read the same original mark at (theta,d,z-dY), the same offset Y and the same original angular law. The current public integrated remainder is a scalar value bound with rho = sqrt(d); it does not supply derivatives in the receiver.
+
+For an observer order k, apply the previously archived real C-infinity finite mixed-derivative bridge to the actual uncut slot before integration. Each center direction has norm at most one and each width direction is (1,-Y), with norm max(1,norm Y). Buy the actual slot through order k+q+1, use a common open observer window, and use the two existing MaterialIntegralRows plus the finite-order DCT argument. No analyticity and no extra N+1 integrability input are inferred from a finite C^N integrated function.
+
+For the cutoff difference, rho is fixed while taking receiver derivatives. The nearest unclosed private consumer is cutGram_tail_price with k center derivatives; the existing finite_polynomial_growing_tail accepts independent mixed order m and tail order N. Pure Gram and mass use m=k; the mixed position slot additionally contains one offset derivative and uses m=k+1. positionMassRead_price internally obtains order N+1 of positionMassDensity for its some-direction slot; this raw derivative cost is explicitly retained, even though the translated-slot interface already packages it. No derivative of rho(d) is taken to estimate a receiver jet.
+
+To assemble the actual complete material-amplitude kernel, the fixed-rho analogue of positionMassRead_masked_slot is still needed: its existing displayed formula is at rho=0, whereas the actual pair uses the same finite cutoff rho. The offset derivative of the finite cutoff is part of cutMixed and must be retained. After that exact identity, the d^3 term uses Taylor degree q-3 and the d^4 term degree q-4 when those are nonnegative. For q below three or four, bound the respective entire term and its receiver jets and use its existing power of d. The common global recurrence already includes these coefficient shifts. If n=0, there is no Fin n test; complete bilinear forms are zero on the zero-dimensional model, rather than being supplied an invented test vector. This does not assert that an independent scalar position-mass function is zero.
+
+The real grid derivative fee remains b^j*norm(D^j pi) <= C_j. In moving-center Taylor terms it appears with (d/b)^j, and in scaled receiver jets with (delta/b)^k. PhysicalFeedbackWindows.feedback_windows, instantiated with the actual determinant reserve, supplies the corresponding width-to-grid gains. A fixed-state compact supremum is not promoted to an early uniform fee. Any new tail exponent, mixed order, constants and given-state cap comparison must respect the original order of choices.
+
+### Remaining exact obligations
+
+The preserved MTJ node still needs actual native acceptance of its unchanged 43 exports, true early state-uniform supplier fees/caps, the full receiver-jet remainder of the same positive-width family at its chosen radius, and its exact connection to the registered quadrature/normal-mean data. The source integration now has a common global history and actual positive family; these are reused as source assets, not reported as accepted or unconditional. No fatal mathematical counterexample has been established. ExactTheorem1, the unconditional PrescribedMetricTarget and the full repository build remain open.
+
+
+### 7. Reviewed local fragments for the original fixed-radius tail proof
+
+The following code is a local proof fragment for the original C-owned NativeSmoothedShapeElection proof scope. Its packetCutGram, packetOffsetDerivative and regularity names are private to that existing file. It is not an importable MTJ theorem, not a new export and not a compiled proof. Fix the original menu, directions u/v, observer order k and tail order N first; take H and the witness B from finite_polynomial_growing_tail before entering the forall rho in Ioc(0,1) branch. The later fixed rho, offset direction w, material point p and offset Y do not enter that purchase.
+
+The first slice freezes the radius in the true mixed difference. Its norm is at most one. The returned smooth representative f is used only through its actual neighborhood equality to H at the original material point. The offset-direction branch differentiates the difference itself. The independent audit corrected the derivative subtraction to use dc.hasFDerivAt and df.hasFDerivAt; dc and df alone are DifferentiableAt proofs.
+
+```lean
+  let H := fun t : (ℝ × P) × Model ↦ (menu.mark t.1.2).windowDifference menu.cutoff
+    menu.coordinate menu.grade menu.powers u v t.1.1 t.2
+  obtain ⟨B,hB,hi,⟨f,sf,near⟩,_,bd⟩ := finite_polynomial_growing_tail menu.mark menu.smoothMark
+    menu.cutoff menu.compactCutoff menu.smoothCutoff flat menu.coordinate menu.grade menu.powers
+    u v menu.parameters menu.compactParameters menu.positive menu.coercive (k+1) N
+  -- The radius branch starts only after B is chosen for these fixed k and N.
+  let W := packetCutGram menu u v ρ - menu.fullSlot u v
+  have sW : ContDiff ℝ ∞ W :=
+    (packetCutGram_regular menu u v ρ).sub (menu.fullSlot_smooth u v)
+  have read (z : P × Model) : H ((ρ,z.1),z.2) = W z := by
+    simp [H,W,PolynomialMark.windowDifference,GrowingPrimaryMenu.fullSlot,packetCutGram,
+      PolynomialMark.cutSlot,PolynomialMark.chartAmplitude,flat 0 (by simp),mul_sub]
+  let b : (ℝ × P) × Model := ((ρ,0),0)
+  let I : P × Model →L[ℝ] (ℝ × P) × Model :=
+    ((0 : P × Model →L[ℝ] ℝ).prod (ContinuousLinearMap.fst ℝ P Model)).prod
+      (ContinuousLinearMap.snd ℝ P Model)
+  have ins (z : P × Model) : b+I z = ((ρ,z.1),z.2) := by simp [b,I]
+  have oneI : ‖I‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro z
+    change ‖(((0:ℝ),z.1),z.2)‖ ≤ 1*‖z‖
+    simp [Prod.norm_def]
+  let fee := fun Y : Model ↦ ρ^N * (B*Real.exp (-(menu.dampingFloor/2)*‖Y‖^2))
+  have joint (p : P) (hp : p∈menu.parameters) (Y : Model) (j : ℕ) (hj : j≤k+1) :
+      ‖iteratedFDeriv ℝ j W (p,Y)‖ ≤ fee Y := by
+    have atH : H =ᶠ[𝓝 ((ρ,p),Y)] f := near ρ p hp Y
+    have cont : Continuous (fun z : P × Model ↦ b+I z) := continuous_const.add I.continuous
+    have gt : Tendsto (fun z : P × Model ↦ b+I z) (𝓝 (p,Y)) (𝓝 ((ρ,p),Y)) := by
+      simpa only [ins] using cont.continuousAt (x := (p,Y))
+    have eq : W =ᶠ[𝓝 (p,Y)] (fun z : P × Model ↦ f (b+I z)) := by
+      filter_upwards [atH.comp_tendsto gt] with z hz
+      exact (read z).symm.trans (by simpa only [Function.comp_apply,ins] using hz)
+    rw [(eq.iteratedFDeriv ℝ j).eq_of_nhds]
+    calc
+      _ ≤ ‖iteratedFDeriv ℝ j f (b+I (p,Y))‖ :=
+        material_affine_slice_bound f sf b I oneI (p,Y) j
+      _ = ‖iteratedFDeriv ℝ j H ((ρ,p),Y)‖ := by
+        rw [ins,(atH.iteratedFDeriv ℝ j).eq_of_nhds]
+      _ ≤ _ := by
+        simpa only [fee,mul_one,Real.rpow_one,Real.rpow_natCast] using
+          bd (h:=ρ) (ν:=1) hρ zero_le_one p hp Y j hj
+  let v₀ : P × Model := (0,w)
+  let evaluated := fun z : P × Model ↦ fderiv ℝ W z v₀
+  have sDF : ContDiff ℝ ∞ (fderiv ℝ W) := sW.fderiv_right (by simp)
+  have sEval : ContDiff ℝ ∞ evaluated := sDF.clm_apply contDiff_const
+  have actual (z : P × Model) :
+      packetOffsetDerivative (some w) (packetCutGram menu u v ρ) z -
+        packetOffsetDerivative (some w) (menu.fullSlot u v) z = evaluated z := by
+    have dc := (packetCutGram_regular menu u v ρ).differentiable (by simp) z
+    have df := (menu.fullSlot_smooth u v).differentiable (by simp) z
+    change fderiv ℝ (packetCutGram menu u v ρ) z v₀ -
+      fderiv ℝ (menu.fullSlot u v) z v₀ =
+      fderiv ℝ (packetCutGram menu u v ρ - menu.fullSlot u v) z v₀
+    rw [(dc.hasFDerivAt.sub df.hasFDerivAt).fderiv] <;> rfl
+  have tilt (p : P) (hp : p∈menu.parameters) (Y : Model) :
+      ‖iteratedFDeriv ℝ k evaluated (p,Y)‖ ≤ (1+‖w‖)*fee Y := by
+    have reg : ContDiffAt ℝ k (fderiv ℝ W) (p,Y) := sDF.contDiffAt.of_le (by simp)
+    have bound := norm_iteratedFDeriv_clm_apply_const (c:=v₀) reg le_rfl
+    have nv : ‖v₀‖ ≤ 1+‖w‖ := by simp [v₀,Prod.norm_def]
+    calc
+      _ ≤ ‖v₀‖*‖iteratedFDeriv ℝ k (fderiv ℝ W) (p,Y)‖ := bound
+      _ = ‖v₀‖*‖iteratedFDeriv ℝ (k+1) W (p,Y)‖ := by
+        rw [norm_iteratedFDeriv_fderiv]
+      _ ≤ (1+‖w‖)*fee Y := mul_le_mul nv
+        (joint p hp Y (k+1) le_rfl) (norm_nonneg _) (by positivity)
+```
+
+
+For the actual receiver variable, specialize P = Omega times (real times Model). Use the translation -d*Y in the base point and the same norm-one insertion below. This reads the actual moving center x-dY. Both d and rho are fixed in this receiver derivative. The displayed goal is the k-th derivative norm of the physical fixed-radius offset-derivative difference, bounded by (1+norm w)*fee Y. The pure Gram and pure mass cases use W, sW and joint directly, without the additional offset derivative.
+
+```lean
+  let b₀ : (Ω × (ℝ × Model)) × Model := ((θ,(d,-d•Y)),Y)
+  let C₀ := (ContinuousLinearMap.inr ℝ Ω (ℝ × Model)).comp
+    (ContinuousLinearMap.inr ℝ ℝ Model)
+  let Cx := (ContinuousLinearMap.inl ℝ (Ω × (ℝ × Model)) Model).comp C₀
+  have cx (x' : Model) : b₀+Cx x' = ((θ,(d,x'-d•Y)),Y) := by simp [b₀,Cx,C₀,sub_eq_add_neg,add_comm]
+  have oneCx : ‖Cx‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    change ‖(((0:Ω),((0:ℝ),v)),(0:Model))‖ ≤ 1*‖v‖
+    simp [Prod.norm_def]
+  have field :
+      (fun x' : Model ↦
+        packetOffsetDerivative (some w) (packetCutGram menu u v ρ) ((θ,(d,x'-d•Y)),Y) -
+        packetOffsetDerivative (some w) (menu.fullSlot u v) ((θ,(d,x'-d•Y)),Y)) =
+      (fun x' : Model ↦ evaluated (b₀+Cx x')) :=
+    funext (fun x' ↦ by rw [cx]; exact actual _)
+  rw [field]
+  exact (material_affine_slice_bound evaluated sEval b₀ Cx oneCx x k).trans
+    (by rw [cx]; exact tilt (θ,(d,x-d•Y)) hp Y)
+```
+
+
+The coefficient B is independent of rho, p, Y and w for the fixed original menu and the fixed pair (k,N). It is not thereby uniform in a later selected material state or equal to an earlier paid coefficient. The angular integral then uses the same finite G.law0 once; the outer offset integral uses the actual Gaussian envelope and the original finite-order integral rows. The common compact-center damping constant can be taken from a unit with the same raw polynomial. Different E.floor.choose terms are not silently identified merely because the raws agree.
+
+The full finite-radius amplitude identity still has to be instantiated in that original scope. With m the actual weighted mark and with A,dA the actual receiver amplitude and covector, it is exactly:
+
+m.weight * spatialAmplitudeKernel(m.frequency,c_false_rho,c_true_rho,m.width,Y,A,dA,u,v)
+= A^2*cutGram(u,v)
+  + m.width^3*(A/2)*(dA(u)*cutMixed(v)+dA(v)*cutMixed(u))
+  + m.width^4*dA(u)*dA(v)*cutMass.
+
+The cutMixed value is the actual offset derivative of cutMass at fixed rho and material parameter, so derivatives of the cutoff remain present. cutMass already contains its factor 1/2. In the concrete actual groundPacket, raw.weight is one and CenteredGaussianMenu.mark overwrites only width. A generic SpatialGaussianFamily does not have that weight identity. The certified scalar density contains intensity, center Jacobian and the angular density once; the weighted mark then includes raw.weight once. Integrating in the original G.law0 must not charge any of these again. The signed coefficient estimate does not take a square root of each Taylor coefficient.
+
+### 8. An actual-radius collar and a precise tail-order boundary
+
+The geometric flight proof can use the already selected actual radius function, without creating another family. Here effective is its actual right-zero limit for d/rho(d), nonzero is its actual eventual nonzero property, and L bounds the norm on the original cutoff support. The existing exists_gaussian_radius_width returns one width cap for the entire open observer ball. The inner observed half-ball lies strictly inside this ball.
+
+```lean
+  obtain ⟨u,hu,size⟩ := exists_gaussian_radius_width (r/(4*L))
+    (div_pos hr (by positivity)) effective nonzero
+  have flight {d s : ℝ} (hd : d ∈ Ioc (0:ℝ) u)
+      (hs : s ∈ Icc (0:ℝ) d) (z y : Model)
+      (hz : z ∈ Metric.ball c (3*r/4)) (hy : ‖ρ d • y‖ ≤ L) :
+      z-s•y ∈ Metric.closedBall c r := by
+    obtain ⟨hne,cost⟩ := size d hd
+    have prod : |d/ρ d| * ‖ρ d • y‖ = d * ‖y‖ := by
+      rw [abs_div,abs_of_pos hd.1,norm_smul,Real.norm_eq_abs,← mul_assoc,
+        div_mul_cancel₀ _ (abs_ne_zero.mpr hne)]
+    have dh : d * ‖y‖ ≤ r/4 := calc
+      _ = |d/ρ d| * ‖ρ d • y‖ := prod.symm
+      _ ≤ (r/(4*L))*L :=
+        mul_le_mul cost hy (norm_nonneg _) (by positivity)
+      _ = r/4 := by field_simp [hL.ne'] <;> ring
+    have ds : dist (z-s•y) z ≤ r/4 := by
+      rw [dist_eq_norm,show z-s•y-z = -(s•y) by abel,norm_neg,norm_smul,
+        Real.norm_eq_abs,abs_of_nonneg hs.1]
+      exact (mul_le_mul_of_nonneg_right hs.2 (norm_nonneg _)).trans dh
+    apply Metric.mem_closedBall.mpr
+    have h := dist_triangle (z-s•y) z c
+    have hz' := Metric.mem_ball.mp hz
+    linarith
+```
+
+
+Choose auxiliary eta equal to one on a neighborhood of the paid closed ball. If rho(d)*Y meets the true cutoff support, the displayed flight puts every intermediate center into that ball. Otherwise the original cut slot has a zero germ. Hence the original cut integrand equals eta(z-dY) times itself on the whole observer open ball, before any derivative is taken. For every fixed z,Y, eta(z-sY) is one on a neighborhood of s=0, so the zero-width derivative and Taylor polynomial of the original uncut slot are also unchanged. These individual width neighborhoods may depend on Y; no common width neighborhood for all unbounded offsets is asserted.
+
+There is also a direct zero-order reuse of the current sqrt-tail theorem. Its auxiliary d-prime controls only sqrt(d-prime), while the mother parameter p is separate. At fixed actual d use d-prime = rho(d)^2 and p = (theta,(d,z-dY)). Real.sqrt_sq identifies the cutoff radius when rho(d)>0. The true mother width remains d. Alternatively finite_polynomial_growing_tail accepts h=d and nu=gamma directly for rho(d)=d^gamma.
+
+For a fixed gamma>0 and required q, choose N with N*gamma >= q+1 and then pay the corresponding actual constant. An upper bound gamma <= 1/4096 cannot provide one N for all subsequently vanishing gamma. Source inspection shows that the mixed order m and tail order N are independent: N raises a Gaussian polynomial-moment/factorial constant, while the raw mixed derivatives remain through m (including the original Gram/position derivative already present). This does not prove that increasing N preserves an earlier frozen payment. PhysicalFeedbackParameters and the physical budget selectors must be checked at their actual quantifier order: a constant bought after beta can only occupy a constant slot still available after beta and before the actual amplitude h. No later constant is substituted into a loss or K_r that was already fixed.
+
+
+### 9. Resolved notation ambiguity in the early tail payment
+
+The root subsequently read the actual PhysicalSpatialParameterElection and PhysicalSpatialPrimaryBudgets heads, and manuscript lines 3190–3257 at the fixed paper commit. The generic spatialPrimary_choose_loss takes grid and tail as nonnegative real geometric exponent multipliers. Its formula is n*(grid/2+tail)*(beta+eta). They are neither the natural Gaussian cutoff order N nor its multiplicative constant C_N. That generic existential selector must not replace the already chosen pricedGridParameters.
+
+The exact reusable heads are pricedGridParameters_spatial_reserve and pricedGridParameters_spatial_sampling: both refer to the original selected P and its real count book. The latter pays spatialPrimaryLoss n P.beta P.beta and the original spectral gaps. exists_late_sampling_orders and exists_paper_sampling_orders explicitly take P first and then select finite Taylor, angular, spatial and tail orders. The manuscript likewise places cutoff-order increases after the small exponents and before the final amplitude reduction. There is no parameter circle established merely by the name tail.
+
+For an already selected Q, retain that Q and pick only an additional N. For a supplied nonnegative state-uniform coefficient loss ell, choose N so that
+epsilon = N*P.beta - ell - (Q+1)*(blockExponent r+2*P.beta)/2 > 0.
+The external local proof can use exists_nat_gt of the quotient by P.beta; exists_order_for_power in the parameter-election file is private. This keeps the original global history and works for both surviving width bands.
+
+For a genuine coefficient bound B >= 0 acquired before the actual h and a positive wallet target, the existing fixedSourceThreshold_spec, at u=1 and j=1, gives h^epsilon*B <= target. Multiplying the exact radius identity rho = h^P.beta and the two original width identities yields
+B*h^(-ell)*rho^N <= target*(sqrt(h^x))^(Q+1)
+for both x = blockExponent r and x = blockExponent r+2*P.beta. The resulting entrance is the minimum of the old positive entrance, the same-family geometric cap and this threshold; P, the history Q and the actual book are retained. The existing exists_spatial_cutoff_cap already supplies the true two-band physical-flight comparison for rho=h^P.beta.
+
+The remaining restriction is substantive: positive_original_slot_price and finite_polynomial_growing_tail at a late selected G/E/K give a fixed-state constant. A supplied bound uniform over the allowed future states is still necessary before this threshold may govern their h. A new cap cannot retroactively certify an already chosen h. If the original wallet is zero, this positive-target threshold is unavailable and actual zero error is required; no division by a zero wallet is used. PhysicalPrepaidGridStages also separates the nonnegative meanError/meanMovement amounts from the exponent losses read by P, but no previously chosen amount is changed here.
