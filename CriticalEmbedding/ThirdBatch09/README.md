@@ -2,7 +2,7 @@
 
 ## Current verified boundary
 
-The only current MTJ43 request is[7508189717](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7508189717),fixed5deb4744,and remains PENDING at the last verified read. It contains D113451938c2; it does not contain the laterf346 generality restoration. The last actual own result remains FAIL7507871608,88.3s/exit1,with0/43 queries executed. Earlier22accepted remain frozen. All43 MTJ exports are UNVERIFIED;Theorem1,unconditional PrescribedMetricTarget andfull build remain OPEN. The dated sections below preserve the original evidence history;the latest appendices update the pending gate and canonical interface range.
+Original[7508189717](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7508189717) returned[FAIL7508816366](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7508816366),fixed5deb4744. Actual lake91.88s/exit1,total124s;the43 type/axiom queries were not executed. Five old roots actually Built;D114ba738841 has now changed all7 actual failed inputs. Root andthe original3 completed source review at7dd45bce;no new native result is claimed. There is no own pending request before this publication. Laterf346 restores the general InstalledWeightResult definition,but is not covered by this pin. Earlier22accepted remain frozen;MTJ43,Theorem1,unconditional PrescribedMetricTarget andfull build remain OPEN. Historical sections preserve their original state;the final appendices contain the latest full receipt and concrete original-owner repair candidates.
 
 This new complementary window works only in CriticalEmbedding/ThirdBatch09. BLUEPRINT.md, INTERFACES.md, dependencies.json, REUSE.md and AUDIT.md refine the existing shared DAG and preserve the original owners. The common graph has not been declared globally frozen.
 
@@ -7310,3 +7310,438 @@ Taylor estimate or identify independently constructed local recursions.
 The original three agents continue the native gate and these existing
 handoffs. Earlier22accepted remain frozen;MTJ43,Theorem1,unconditional
 PrescribedMetricTarget andfull build remain OPEN.
+
+## Actual D113 MTJ result: five old roots Built, seven failed sources
+
+[7508816366](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7508816366)
+is the actual terminal reply for the unchanged43-name gate7508189717.
+Root and the original three agents obtained and reviewed the complete
+[e574c47b receipt and raw](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/e574c47b0ffeddc17d8b24367a13a7eafb457911/runs/20261208-065112-c7508189717):
+1121362characters/13519split lines,fixed5deb4744,worker3.
+The only step is lake build,91.88s,exit1,total124s. The query command is
+absent from both receipt steps and the entire raw. The requested43 names
+in metadata do not count as execution. Scan and overlays are empty.
+The same282902byte MTJ blob63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7
+was only Ran;none of its43 exports is accepted.
+
+| Old failed input now actually Built | Seconds |
+| --- | ---: |
+| HardyKoszulParityTransport |15|
+| ReferencePriceEndpoint |20|
+| PhysicalCorrectionSource |25|
+| PhysicalPacketTransitions |46|
+| IntegerModeAssembly |53|
+
+ReferencePriceEndpoint's six existing source prints now contain only
+propext,Classical.choice,Quot.sound;its former consumer recovery sorryAx
+is gone. The other four Built markers do not substitute for any requested
+MTJ query. CorrectionOrderBudget370 still prints recovery sorryAx.
+Terminal574 andJoint445 print no axioms after their declarations time out;
+neither is accepted. PhysicalIntegerPacket117 andMeanMode72/75/80 have
+earlier recovery warnings,which precede their later missing-type errors.
+
+| Actual failed source | Concrete sites in the tested source |
+| --- | --- |
+| HardyKoszulFaceIndex |36/47/135 projection types;78 typed scalar subtraction;98 sector inverse;111/127 action timeout;154/161 recovered unknown action. |
+| PhysicalCorrectionOrderBudget |223 over-introduces locals hidden behind its actual definition. |
+| QuarticWeightEndpoint |114 missing originalp.positive;101 residual goal;202/228/230 continuation budget;419 whole initial-height function;382 recovered unknown continuation. |
+| PhysicalIntegerPacket |69 beta composition;117 early recovery;127/142/162 missing original dimension;275/276 support conditional;283/297 recovered unknown declarations. |
+| PhysicalTerminalEntry |550 under-specified half-scalar smoothness;463 whole-declaration isDefEq200000. |
+| MeanModeAssembly |72/75/80 early missing dimension;83 projection proof;99–233 recovered D.position;251/253 zero functions;302 actual germ. |
+| JointShapeSchurOpening |374 unspecified composed graph;376 whole-declaration whnf200000. |
+
+[7508940938](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7508940938)
+hands these seven actual roots to the original owners. Root fully read
+all7 sources atfreshb516. Six equal the tested source;Quartic alone has
+the laterf346 six-line restoration of generality. That restoration does
+not fix the new114/419/continuation diagnostics. The original3 agents
+review3/2/Joint,androotQuartic;their later cross-checks retain the actual
+objects and original budgets. There is no own pending request. Resume
+only after failed inputs actually change and complete source checks.
+
+### Exact narrow corrections handed to D
+
+FaceIndex uses the original complex family inPiLp.proj. The scalar
+subtraction is a typedsub_smul.trans(sub_eq_zero.mpr he). Its sector
+inverse first changes the beta-reduced original coordinate expression.
+The action proof is pointwise in the samej,c andAntipodal,using the
+original insert-at-member equality;no altered operator is introduced.
+
+IntegerPacket explicitly binds the same dimension and all four original
+PlacedIntegerMode self parameters,including the unchanged error
+integerPacketLC G e CR CI. Its derivative is real-valued. The support
+condition is changed to the literal original chart/image membership
+beforeif simplification. Neither the fields nor the charged fees change.
+
+MeanMode's first actual contexts containE(sorry),so the fix first names
+thisn inF,e andD. The subsequent repair uses the existing metric row
+right-inverse onD.row z q. The empty sum andzero actualVelocity are
+explicitly the constant-zero functions. The same open-window germ is
+Filter.eventuallyEq_of_mem. These are repairs of actual typed objects,
+not added mathematical inputs.
+
+CorrectionOrderBudget223 should begin with only the actual five binders:
+
+```lean
+  intro r p standard entry low
+  let w : ℝ := p.width*p.amplitude^(B r).ε
+  let σ : ℝ := (s : ℝ)*μ
+  let D := originalTransferDemand g (installedPosition (F t) p.position σ) σ p.amplitude
+```
+
+Its laterQ is still the actual pair at physical widths*w,and the outer
+high-order multiplier is stillw^k. Its unused localQ binder is not needed.
+The same shape already Built inPhysicalAnalyticClass andCorrectionSource.
+
+Terminal550 should first prove the explicit pointwise halfSelf map,and
+then subtracthB. The two existingIsBoundedSMul statements may be moved
+before this proof;they are proposition-only bounds for the original
+norms,not new norm or scalar-action structures. The actual fees remain
+h0/4+h0/4=h0/2. This does not claim the463 whole-declaration timeout is
+automatically cleared.
+
+Joint374 should name both functions inContDiffAt.comp,then explicitly
+changeQ to the originalgraphMap applied toq. If the376 whole declaration
+still needs decomposition,the reviewed fallback collects original414–429
+into one private prepared-sections proof. That private chooses the same
+Z andphi once;the public proof receives abstractp,r,q and applies the
+same kernel graph. All realt center equalities,the same strict sign,
+both kernel reads,dimension2 for nonzero parameter,and the two original
+onto conclusions remain unchanged. This fallback is UNCOMPILED.
+
+### Quartic: same returned paid successor, without a larger budget
+
+At114,pass the already availablep.positive tooriginalTransferDemand_spec.
+Root read the actualincoming_tensor_total_contMDiff supplier in
+SmoothedCorrectionPair;it needs the resulting pointwise identity,not
+an un-applied positivity implication.
+
+The following local private candidate isolates the actual successor from
+the large continuation proof. Insert it only under the original owner's
+scope afterReachableQuarticComponentSupply. It takes existing data from
+the public proof;it adds no premise to the public theorem.
+
+```lean
+private theorem pricedRecordedQuarticSuccessor
+    (hstar : ContMDiff IM IV ∞ Fstar) (hσ : σ ≠ 0)
+    (K L : ℕ → Fin 4 → ℝ≥0) (β cap : ℕ → ℝ) (ρ : ℝ)
+    (grades : ∀ j, (b j).grade = Convergence.Checks.outputGrade (blockExponent j))
+    (r : ℕ) (p : State) (heps : (b r).ε = blockExponent r / 2048)
+    (hβ₀ : 0 ≤ β r) (hβ : 2 * β r ≤ blockExponent r / 4096)
+    (hm : (b r).grade ≤ (b (r+1)).grade)
+    (hv : quarticBlockVelocityPrice (K r) ≤ (b r).velocityPrice)
+    (hc : quarticBlockComparisonPrice (b (r+1)).grade (K r) (L r) ≤ (b r).comparisonPrice)
+    (cls : cap r ≤ classPropagationThreshold (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r))
+    (observe : ∀ i z, z ∈ A.observationSet c s i → ExitObservation
+      (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (b (r+1)).grade
+      ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart i) z)
+    (std : PhysicalIterationStandard A c s hs b g Fstar σ r p)
+    (entry : p.amplitude ≤ cap r) (low : ‖p.low A c s‖ < ρ)
+    (offered : ∃ selected : QuarticWeightSelections (QuarticWeight n M),
+      PhysicalQuarticComponentSolves A c s hs b g Fstar σ r (β r) p (K r) (L r) selected) :
+    let D := finiteExitSystem A c s hs b g Fstar σ β cap ρ
+    ∃ q : State, PricedBlockStep D.raw D.standard D.amplitude D.position D.cost r p q ∧
+      ExecutedQuarticWeights A c s hs b g Fstar σ K L β r p q := by
+  intro D
+  obtain ⟨selected, components⟩ := offered
+  have solve : PhysicalIndividualQuarticSolves A c s hs b g Fstar σ r (β r) p
+      (K r) (L r) selected := physicalIndividualQuarticSolves_of_components
+    A c s hs b g Fstar σ r (β r) p (K r) (L r) (selected := selected) components
+  obtain ⟨q, raw, actual⟩ := exists_step_of_successive_weight_solves
+    A c s hs b g Fstar σ hstar hσ β cap ρ K L r p hβ₀ hβ hm hv hc std entry low
+    (selected := selected) solve
+  exact ⟨q, PhysicalFiniteStep.priced hstar hσ grades heps hβ₀ hβ cls observe raw, actual⟩
+```
+
+Replace only the first public successor branch by:
+
+```lean
+  · intro r p std _ _ entry near
+    change dist (0 : A.JetSpace c s 0 3 (CriticalEmbedding.E (criticalDim n))) (p.low A c s) < ρ at near
+    have low : ‖p.low A c s‖ < ρ := (dist_zero_left (p.low A c s)) ▸ near
+    have oldStd : D.standard r p := std.1
+    have path : D.Reached record start r p := std.2
+    obtain ⟨q, paid, actual⟩ := pricedRecordedQuarticSuccessor
+      (A := A) (c := c) (s := s) (hs := hs) (b := b) (g := g) (Fstar := Fstar) (σ := σ)
+      hstar hσ K L β cap ρ grades r p (heps r) (hβ₀ r) (hβ r) (hm r) (hv r) (hc r)
+      (cls r) (observe r) oldStd entry low (supply r p path oldStd entry low)
+    exact ⟨q, ⟨paid.1, actual⟩, std,
+      ⟨paid.2.2.1, LocalCorrectionSystem.Reached.step path paid.1 actual⟩, paid.2.2.2⟩
+```
+
+The original proof and reuse agents independently checked all five
+PricedBlockStep fields inGlobalBlockContinuation36–41,the actual
+PhysicalFiniteStep.priced argument order,andwithRecordedSteps. The
+single selected family andsingleq are retained. paid.2.2.1 is the same
+out-state standardness;paid.2.2.2 contains the original amplitude and
+distance bounds. Reached.step keeps the same start andpath. Higher and
+upgrade branches andthe public head remain unchanged. Both declarations
+use the default budget. No success is claimed until native verification.
+
+For the initial height,use a whole-function equality underheightMargins,
+as already actually Built forInstalled andReference:
+
+```lean
+    have sameMap : installedPosition Fstar ((s : ℝ) • start.position) μ = Fstar := by
+      funext x
+      simp only [start, PhysicalIterationState.first, installedPosition,
+        Pi.smul_apply, Pi.zero_apply, smul_zero, add_zero]
+    have projected :
+        (fun x : M ↦ P (installedPosition Fstar ((s : ℝ) • start.position) μ x)) =
+          (P : V → CriticalEmbedding.E a) ∘ Fstar := by
+      funext x
+      exact congrArg P (congrFun sameMap x)
+    rw [projected]
+    exact height
+```
+
+Preserve the separatef346 generality restoration ofInstalledWeightResult.
+It must not be reverted while fixing the tested older source.
+
+### Archived complete same-source hm local candidate
+
+The registered C/B handoff now has a complete local measurability
+candidate. HereE is the originalG.Coefficients a t,z:D.domain,
+X=CriticalEmbedding.E n,Cov=StrongDual R S,andangles is the original
+angular table forLz at the caller'sq,cap. The original proof agent
+independently checked the actual positive-width slot read,zero-field
+branch,completion-map direction,andboth restriction domains. The
+explicit pointwise scaled-integrability correction is included.
+
+This is a local body archive in the existing document,not a new Lean
+file orpublic declaration. It has not been compiled. To apply the
+preceding39-line sourceInt block,instantiate that block's genericL to
+Lz in this candidate;do not accidentally use the uncentered motherL.
+
+```lean
+  let L := G.mother pol a
+  let Lz := L.atNativeCenter z.1
+  have hm (d : ℝ) (hd : 0 < d) (small : d ≤ cap) :
+      AEStronglyMeasurable (fun y : X ↦ Lz.physicalAmplitude t y d) Lz.nativeMeasure := by
+    classical
+    borelize Cov
+    let g := G.menu a
+    let plan := G.plan a
+    let ν := G.law₀
+    letI : IsFiniteMeasure ν := G.law₀_finite
+    let x : X → X := fun y ↦ z.1 - d • y
+    let τ : X → ℝ := fun c ↦ L.siteIntensity t c * L.centerJacobian c
+    let U : Set X := x ⁻¹' D.domain
+    let K : X → ↥Kθ → Cov := fun y θ ↦ L.physicalKernel (x y) y θ d
+    let amp : X → Cov := fun y ↦ τ (x y) • ∫ θ, K y θ ∂L.siteLaw (x y)
+    let Φ : U → ↥Kθ → Cov := fun y θ ↦
+      (τ (x y) * (G.weights a (x y) θ : ℝ)) • K y θ
+    have cx : Continuous x := continuous_const.sub (continuous_const.smul continuous_id)
+    have op : IsOpen U := D.openDomain.preimage cx
+    have moved (y : X) : Lz.shiftedCenter y d = x y := by
+      change z.1 + d • (-y) = z.1 - d • y
+      rw [smul_neg, sub_eq_add_neg]
+    have sameAmp : (fun y : X ↦ Lz.physicalAmplitude t y d) = amp := by
+      funext y
+      simp only [MaterialPrimarySource.physicalAmplitude, moved, amp, K, τ] <;> rfl
+    have law (p : U) : L.siteLaw (x p) =
+        ν.withDensity (fun θ : ↥Kθ ↦ (G.weights a (x p) θ : ℝ≥0∞)) :=
+      G.mother_law pol a ⟨x p,p.property⟩
+    have fy (p : U) : Integrable (Φ p) ν := by
+      have actual := (angles d hd small (p : X)).actual
+      change Integrable (fun θ ↦ L.physicalKernel (Lz.shiftedCenter p d) p θ d)
+        (L.siteLaw (Lz.shiftedCenter p d)) at actual
+      rw [moved p, law p] at actual
+      have unweighted := (integrable_withDensity_iff_integrable_coe_smul₀
+        (μ := ν) ((G.weightsContinuous a (x p)).aemeasurable)
+        (g := K p)).mp actual
+      have scaled := unweighted.smul (τ (x p))
+      change Integrable (fun θ : ↥Kθ ↦ τ (x p) •
+        ((G.weights a (x p) θ : ℝ) • K p θ)) ν at scaled
+      simpa only [Φ, smul_smul] using scaled
+    have siteMean (p : U) : amp p = ∫ θ : ↥Kθ, Φ p θ ∂ν := by
+      change τ (x p) • (∫ θ, K p θ ∂L.siteLaw (x p)) = _
+      rw [law p, integral_withDensity_eq_integral_smul₀
+        (μ := ν) (G.weightsContinuous a (x p)).aemeasurable (K p), ← integral_smul]
+      apply integral_congr_ae
+      exact ae_of_all _ (fun θ ↦ by simp only [Φ, NNReal.smul_def, smul_smul])
+    let T := L.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+    let slots (θ : ↥Kθ) (y : X) := fun j : Fin n × Fin n ↦
+      (g.mark θ (d,x y)).cutSlot g.cutoff g.coordinate g.grade g.multi (G.radius a d) y
+        (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)
+    have hit (y : X) : x y + d • y ∈ (site.chart i).target := by
+      simpa only [x, sub_add_cancel] using D.inside z.property
+    have cy (θ : ↥Kθ) : Continuous (fun y : U ↦ Φ y θ) := by
+      by_cases hdP : d ∈ Set.Ioc 0 plan.cap
+      · have same (p : U) :
+            Φ p θ = E.density (θ.val,((0:ℝ),x p)) • T (slots θ p) := by
+          have at₀ := E.centers (x p) p.property
+          have active := E.placed ((0:ℝ),x p) at₀
+          have weight : E.density (θ.val,((0:ℝ),x p)) =
+              τ (x p) * (G.weights a (x p) θ : ℝ) := by
+            rw [E.certified ((0:ℝ),x p) at₀ θ]
+            change _ = (L.siteIntensity t (x p) * G.jacobian a (x p)) * _
+            rw [G.mother_intensity pol a ⟨x p,p.property⟩ t]
+          let w := L.transport (K p θ)
+          have native : D.nativeSlotMap w = slots θ p := by
+            funext j
+            change L.transport (L.physicalKernel (x p) p θ d)
+              (D.stress.symm (symmetricSquareProduct X (nativeSlotBasis n j.1)
+                (nativeSlotBasis n j.2))) = _
+            rw [MaterialPrimarySource.physicalKernel, L.transport.apply_symm_apply]
+            change (if x p ∈ plan.tube.centerWindow then (g.mark θ (d,x p)).weight else 0) *
+                D.readGlobalMeanTensor (physicalHermitianMeanTensor
+                  ((plan.family d (x p)).realPosition θ) ((plan.family d (x p)).imagPosition θ))
+                  (x p + d • (p : X)) (D.stress.symm (symmetricSquareProduct X
+                    (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))) = _
+            rw [if_pos active]
+            exact plan.actual_slot (D := D) hdP active p
+              (nativeSlotBasis n j.1) (nativeSlotBasis n j.2) θ (hit p)
+          have rec : w = D.ofNativeSlots (slots θ p) :=
+            (D.ofNativeSlots_read w).symm.trans (congrArg D.ofNativeSlots native)
+          have full : K p θ = T (slots θ p) :=
+            (L.transport.symm_apply_apply (K p θ)).symm.trans (congrArg L.transport.symm rec)
+          change (τ (x p) * (G.weights a (x p) θ : ℝ)) • K p θ = _
+          rw [weight, full]
+        have cs (j : Fin n × Fin n) : Continuous (fun y : X ↦ slots θ y j) :=
+          (GaussianPrimary.PolynomialMark.cutSlot_joint (g.mark θ) (g.mark_smooth θ)
+            g.cutoff g.regularCutoff g.coordinate g.grade g.multi
+            (fun _ ↦ G.radius a d) contDiff_const
+            (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)).continuous.comp
+              ((continuous_const.prodMk cx).prodMk continuous_id)
+        have cslots : Continuous (slots θ) := continuous_pi cs
+        have ϕ : Continuous (fun y : X ↦ E.density (θ.val,((0:ℝ),x y))) :=
+          E.smoothDensity.continuous.comp (continuous_const.prodMk (continuous_const.prodMk cx))
+        rw [show (fun p : U ↦ Φ p θ) =
+          (fun p : U ↦ E.density (θ.val,((0:ℝ),x p)) • T (slots θ p)) from funext same]
+        exact (ϕ.smul (T.continuous.comp cslots)).comp continuous_subtype_val
+      · have zero (p : U) : K p θ = 0 := by
+          have past : ¬ (d ∈ Set.Ioc 0 plan.cap ∧ x p ∈ plan.tube.centerWindow) :=
+            fun h ↦ hdP h.1
+          have re0 : L.realPosition d (x p) θ = (fun _ : M ↦ (0 : CriticalEmbedding.E (criticalDim n))) := by
+            change (plan.family d (x p)).realPosition θ = _
+            simp only [GaussianSourcePlan.family, dif_neg past]
+          have im0 : L.imagPosition d (x p) θ = (fun _ : M ↦ (0 : CriticalEmbedding.E (criticalDim n))) := by
+            change (plan.family d (x p)).imagPosition θ = _
+            simp only [GaussianSourcePlan.family, dif_neg past]
+          have chart : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M :=
+            nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
+          apply L.transport.injective
+          rw [map_zero]
+          apply D.nativeSlotMap_injective
+          rw [map_zero]
+          funext j
+          change L.transport (K p θ) (D.stress.symm (symmetricSquareProduct X
+            (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))) = 0
+          have point := L.physicalRepresentative_native hd (x p) p θ chart (hit p)
+            (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)
+          rw [L.physicalRepresentative_at d hd] at point
+          exact point.trans (by simp [MaterialPrimarySource.nativeKernelSlot, re0, im0,
+            Function.comp_def])
+        have eq0 : (fun p : U ↦ Φ p θ) = (fun _ : U ↦ (0 : Cov)) := by
+          funext p
+          simp only [Φ, zero p, smul_zero]
+        rw [eq0]
+        exact continuous_const
+    let Θc := NullMeasurableSpace (↥Kθ) ν
+    let back : Θc → ↥Kθ := fun θ ↦ θ
+    have mb : Measurable back := fun _ hs ↦ hs.nullMeasurableSet
+    have pushed : ν.completion.map back = ν := by
+      ext s hs
+      rw [Measure.map_apply mb hs] <;> rfl
+    letI : IsFiniteMeasure ν.completion := ⟨by
+      simpa only [Measure.completion_apply] using (measure_lt_top ν (Set.univ : Set (↥Kθ)))⟩
+    let Ψ : U → Θc → Cov := fun p θ ↦ Φ p (back θ)
+    have joint : Measurable (Function.uncurry Ψ) :=
+      measurable_uncurry_of_continuous_of_measurable (fun θ ↦ cy (back θ))
+        (fun p ↦ (fy p).aestronglyMeasurable.aemeasurable.nullMeasurable.measurable')
+    have equal (p : U) : (∫ θ : ↥Kθ, Φ p θ ∂ν) = ∫ θ : Θc, Ψ p θ ∂ν.completion := by
+      have hmapped : AEStronglyMeasurable (Φ p) (ν.completion.map back) := by
+        rw [pushed]
+        exact (fy p).aestronglyMeasurable
+      calc
+        _ = ∫ θ : ↥Kθ, Φ p θ ∂(ν.completion.map back) := by rw [pushed]
+        _ = _ := integral_map mb.aemeasurable hmapped
+    have inU : Measurable (U.domRestrict amp) := by
+      have read : U.domRestrict amp = (fun p : U ↦ ∫ θ : Θc, Ψ p θ ∂ν.completion) :=
+        funext (fun p ↦ (siteMean p).trans (equal p))
+      rw [read]
+      exact joint.stronglyMeasurable.integral_prod_right.measurable
+    have offU : Measurable ((Uᶜ).domRestrict amp) := by
+      have outside (p : ↥(Uᶜ)) : L.site (x p) = none := by
+        change spatialMaterialName G.labels a (x p) = none
+        exact dif_neg p.property
+      have vanish : (Uᶜ).domRestrict amp = (fun _ : ↥(Uᶜ) ↦ (0 : Cov)) := by
+        funext p
+        change (L.siteIntensity t (x p) * L.centerJacobian (x p)) • _ = _
+        simp only [MaterialPrimarySource.siteIntensity, outside p, zero_mul, zero_smul]
+      rw [vanish]
+      exact measurable_const
+    rw [sameAmp]
+    exact (measurable_of_restrict_of_restrict_compl op.measurableSet inU offU).aestronglyMeasurable
+```
+
+The actual recursive consumer isSpatialMaterialRows773–808. Its inputk
+is the second component of the same history atdegree-k.val,andE k a is
+a certificate for exactly thatinputk andthatmothera. Atz:D.domain,the
+actualsourcez b l is the same mother atNativeCenter z,with
+a=(G.labels z).symm(b,l). No certificate is produced merely by namingG.
+
+For the buffered interface,Pz.toTaylor changes the extension kernel.
+Itscoefficient_eq andpolynomial_eq identify the finite coefficients.
+The physical_integral_remainder call still takes allcenter smoothness,
+bounds andintegrability arguments literally forLz.toTaylor.
+centerAmplitude_germ andshiftedCenter_germ only hold locally;they do
+not rewrite every positive-width center integral. Whole-space center
+smoothness andthe full interval centerBound remain real obligations.
+The original agents continue with actualcenter masks andthe existing
+growing-tail suppliers. None of this creates a globalH_j orpays its
+observer derivative price without the previously recorded compatibility.
+
+Earlier22accepted remain frozen. All43 MTJ exports,exactTheorem1,
+unconditional PrescribedMetricTarget andfull build remain OPEN.
+
+## D114 adopted canonical repair, before the next native gate
+
+D publishedba738841ab96b6f78fe1a4325448b7b2b7fc75f2 overb516.
+It changes all7 sources diagnosed by7508816366 plus4 sources from
+other owners' native failures. Root obtained all11 complete sources and
+the full diff at7dd45bce. The same original3 independently reviewed
+Face/Integer/Mean,the2 convergence files,andJoint;root reviewedQuartic.
+All7 actual failed inputs have changed. This is not a native result.
+
+The actual Quartic source usesD's reachable_weight_priced_steps private,
+which returns the original recorded-step system's priced successor.
+The same selected weights,q,start,path andoriginal fees remain.
+Its dist-zero conversion uses the direct equality. The late alternative
+pricedRecordedQuarticSuccessor archived above was not substituted.
+The originalp.positive is now supplied,and the whole initial projected
+function is rewritten. The restored general InstalledWeightResult is
+still beforeCompact/T2,now337/352/354.
+
+The actual Joint source usesPhysicalOpeningGeometry and
+assemble_full_shape_opening_geometry. Its public proof choosesZ andphi
+once and passes both into that private. The public declarations remain
+exactly527/2096characters through:=by,as independently compared.
+The full central line for everyt,the same stress graph,strict sign,
+dimension2 andtwo onto conclusions remain. The earlier prepared-sections
+alternative was not substituted.
+
+Terminal uses the standard original CLM norm instances with local
+priority2300,then two private lemmas. One adds cross/debit fees at the
+samepoint/order;the other restores the actual squared-slope stage price.
+The exact twoh0/4 fees still payh0/2 atμ=a*rFinal. Covered observations
+keep the same donor/copy witnesses. CorrectionOrderBudget explicitly
+changes to its existingN,w,sigma,D,Q conjunction at physicalwidths*w.
+
+Face keeps all14 public names andoriginalHilbert data. Integer keeps
+all20 public names andsamefourpacket self parameters,transport,
+fields,support andfees. Mean keeps all25 public names andfixes the
+originaldimension without adding a mathematical hypothesis.
+The seven modules add no imports,budget options,manual placeholders
+orcustom axioms. Explicit dimension/header annotations are not all
+byte-identical;only the public heads actually compared are so claimed.
+
+The four additional repaired sources remain their owners' work.
+7dd45bce's concurrentReference fixes are preserved. All3 TB09 owned
+files were fully read there and equalb516 before this update;MTJ remains
+268415characters/4687split lines with its original blob. After this
+owned-only publication andfullreadback,the same original43-name gate
+may resume onfreshmain. No extra target,query name,Lean file orpublic
+export is added. Only a real successful build plus all executed named
+queries can change the acceptance count.

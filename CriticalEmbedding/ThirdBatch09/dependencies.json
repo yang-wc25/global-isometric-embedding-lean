@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Original7508189717 at5deb4744 is PENDING at the last verified read; it uses D113451938c2 and does not include f346's later generality restoration. Latest actual original result remains7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Earlier22accepted frozen. Original owner restored general InstalledWeightResult atf3468871; source review is not native acceptance. ExactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Latest original7508189717→FAIL7508816366 at5deb4744:lake91.88s/1,total124s,0/43 actual queries. D114ba738841 changed all7 actual failed inputs;root fully read all11 changed sources/diff at7dd45bce and original3 independently reviewed3/2/Joint,rootQuartic. No own pending request before this publication. Source review is not acceptance. Earlier22accepted frozen;exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Original7508189717 at5deb4744 is PENDING at the last verified read; it uses D113451938c2 and does not include f346's later generality restoration. Latest actual original result remains7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Earlier22accepted frozen. Original owner restored general InstalledWeightResult atf3468871; source review is not native acceptance. ExactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Latest original7508189717→FAIL7508816366 at5deb4744:lake91.88s/1,total124s,0/43 actual queries. D114ba738841 changed all7 actual failed inputs;root fully read all11 changed sources/diff at7dd45bce and original3 independently reviewed3/2/Joint,rootQuartic. No own pending request before this publication. Source review is not acceptance. Earlier22accepted frozen;exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -4119,8 +4119,8 @@
           "source_commit": "5deb4744add66c5fb1da3a1ed9b35744cec778c7",
           "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
           "requested_public_exports": 43,
-          "status": "PENDING",
-          "exit_code": null,
+          "status": "FAIL",
+          "exit_code": 1,
           "axiom_query_executed": false,
           "actual_named_types": 0,
           "actual_named_axiom_lists": 0,
@@ -4135,7 +4135,601 @@
             "characters": 268415,
             "split_lines": 4687,
             "bytes": 282902
-          }
+          },
+          "response_comment": 7508816366,
+          "receipt_commit": "e574c47b0ffeddc17d8b24367a13a7eafb457911",
+          "receipt_directory": "runs/20261208-065112-c7508189717",
+          "build_duration_seconds": 91.88,
+          "total_wall_seconds": 124,
+          "worker": "lean-builder-3",
+          "raw_characters": 1121362,
+          "raw_split_lines": 13519,
+          "full_receipt_and_raw_obtained_and_reviewed_by_root": true,
+          "original_agents_full_raw_read": true,
+          "query_command_present": false,
+          "placeholder_scan": [],
+          "overlays": [],
+          "compiled_inputs": {
+            "CriticalEmbedding/Endpoint/MaterialTargetJets.lean": {
+              "bytes": 282902,
+              "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7"
+            }
+          },
+          "actual_failed_sources": {
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulFaceIndex.lean": [
+              {
+                "location": "36:10",
+                "message": "typeclass instance problem is stuck, it is often due to metavariables",
+                "rawLine": 12403
+              },
+              {
+                "location": "47:10",
+                "message": "typeclass instance problem is stuck, it is often due to metavariables",
+                "rawLine": 12405
+              },
+              {
+                "location": "78:65",
+                "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+                "rawLine": 12419
+              },
+              {
+                "location": "98:37",
+                "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+                "rawLine": 12432
+              },
+              {
+                "location": "127:11",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 12446
+              },
+              {
+                "location": "111:0",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 12451
+              },
+              {
+                "location": "135:40",
+                "message": "typeclass instance problem is stuck, it is often due to metavariables",
+                "rawLine": 12456
+              },
+              {
+                "location": "154:8",
+                "message": "(kernel) unknown constant 'CriticalEmbedding.SignedPencils.P02.hardyFaceSectorEquiv_action'",
+                "rawLine": 12458
+              },
+              {
+                "location": "161:8",
+                "message": "(kernel) unknown constant 'CriticalEmbedding.SignedPencils.P02.hardyFaceSectorEquiv_action'",
+                "rawLine": 12459
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean": [
+              {
+                "location": "223:31",
+                "message": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+                "rawLine": 12464
+              }
+            ],
+            "CriticalEmbedding/Endpoint/QuarticWeightEndpoint.lean": [
+              {
+                "location": "114:21",
+                "message": "Application type mismatch: The argument",
+                "rawLine": 12787
+              },
+              {
+                "location": "101:65",
+                "message": "unsolved goals",
+                "rawLine": 12799
+              },
+              {
+                "location": "228:39",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 12868
+              },
+              {
+                "location": "230:4",
+                "message": "(deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 12873
+              },
+              {
+                "location": "202:0",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 12878
+              },
+              {
+                "location": "419:4",
+                "message": "Type mismatch: After simplification, term",
+                "rawLine": 12891
+              },
+              {
+                "location": "382:8",
+                "message": "(kernel) unknown constant 'CriticalEmbedding.Endpoint.weightContinuation_of_reachable_solves'",
+                "rawLine": 12898
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalIntegerPacket.lean": [
+              {
+                "location": "69:6",
+                "message": "Type mismatch: After simplification, term",
+                "rawLine": 12923
+              },
+              {
+                "location": "127:11",
+                "message": "typeclass instance problem is stuck",
+                "rawLine": 12991
+              },
+              {
+                "location": "142:43",
+                "message": "typeclass instance problem is stuck",
+                "rawLine": 12997
+              },
+              {
+                "location": "162:43",
+                "message": "typeclass instance problem is stuck",
+                "rawLine": 13003
+              },
+              {
+                "location": "275:6",
+                "message": "Type mismatch: After simplification, term",
+                "rawLine": 13013
+              },
+              {
+                "location": "276:4",
+                "message": "unsolved goals",
+                "rawLine": 13032
+              },
+              {
+                "location": "283:6",
+                "message": "Unknown identifier `placedIntegerMode_observed_positions`",
+                "rawLine": 13134
+              },
+              {
+                "location": "297:12",
+                "message": "Unknown identifier `placedIntegerMode_observed_metric`",
+                "rawLine": 13135
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean": [
+              {
+                "location": "550:57",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 13238
+              },
+              {
+                "location": "463:0",
+                "message": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 13243
+              }
+            ],
+            "CriticalEmbedding/Endpoint/MeanModeAssembly.lean": [
+              {
+                "location": "83:97",
+                "message": "unsolved goals",
+                "rawLine": 13268
+              },
+              {
+                "location": "99:41",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13289
+              },
+              {
+                "location": "108:74",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13292
+              },
+              {
+                "location": "109:31",
+                "message": "Unknown identifier `D.vanishes`",
+                "rawLine": 13295
+              },
+              {
+                "location": "108:94",
+                "message": "unsolved goals",
+                "rawLine": 13296
+              },
+              {
+                "location": "116:31",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13325
+              },
+              {
+                "location": "117:53",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13328
+              },
+              {
+                "location": "119:13",
+                "message": "Unknown identifier `D.position`",
+                "rawLine": 13331
+              },
+              {
+                "location": "119:39",
+                "message": "Unknown identifier `D.smooth_position.contDiffAt`",
+                "rawLine": 13332
+              },
+              {
+                "location": "123:9",
+                "message": "Invalid `⟨...⟩` notation: The expected type of this term could not be determined",
+                "rawLine": 13333
+              },
+              {
+                "location": "139:57",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13334
+              },
+              {
+                "location": "141:30",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13337
+              },
+              {
+                "location": "139:71",
+                "message": "unsolved goals",
+                "rawLine": 13340
+              },
+              {
+                "location": "174:49",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13357
+              },
+              {
+                "location": "177:56",
+                "message": "unsolved goals",
+                "rawLine": 13360
+              },
+              {
+                "location": "232:51",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13384
+              },
+              {
+                "location": "233:26",
+                "message": "Invalid field notation: Function `exists_position_price` does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13387
+              },
+              {
+                "location": "233:9",
+                "message": "Tactic `rcases` failed: `x✝ : X → Y` is not an inductive datatype",
+                "rawLine": 13390
+              },
+              {
+                "location": "251:15",
+                "message": "Type mismatch: After simplification, term",
+                "rawLine": 13391
+              },
+              {
+                "location": "253:62",
+                "message": "unsolved goals",
+                "rawLine": 13405
+              },
+              {
+                "location": "288:48",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `NormalMeanChart.position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13424
+              },
+              {
+                "location": "302:19",
+                "message": "Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+                "rawLine": 13427
+              },
+              {
+                "location": "378:75",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `NormalMeanChart.position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D",
+                "rawLine": 13430
+              }
+            ],
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean": [
+              {
+                "location": "374:22",
+                "message": "Type mismatch",
+                "rawLine": 13490
+              },
+              {
+                "location": "376:0",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 13496
+              }
+            ]
+          },
+          "actual_built": {
+            "HardyKoszulParityTransport": 15,
+            "ReferencePriceEndpoint": 20,
+            "PhysicalCorrectionSource": 25,
+            "PhysicalPacketTransitions": 46,
+            "IntegerModeAssembly": 53
+          },
+          "own_module_result": "Ran only;unchanged source;no43-name query command was executed.",
+          "source_axioms": [
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 331,
+              "name": "CriticalEmbedding.Endpoint.finiteExitCap_congr_at",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 332,
+              "name": "CriticalEmbedding.Endpoint.installedQuarticAmplitude_initial_congr",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 333,
+              "name": "CriticalEmbedding.Endpoint.exists_refined_endpoint_reference_tail",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 334,
+              "name": "CriticalEmbedding.Endpoint.EndpointReferenceTable.on_run",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 335,
+              "name": "CriticalEmbedding.Endpoint.exists_reference_priced_installed_endpoint",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 336,
+              "name": "CriticalEmbedding.Endpoint.ReferencePricedInstalledResult.realizes",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 568,
+              "name": "CriticalEmbedding.Convergence.initialStageTolerance_commonAmplitude",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 569,
+              "name": "CriticalEmbedding.Convergence.TerminalStageReading.jet",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 570,
+              "name": "CriticalEmbedding.Convergence.exists_masked_terminal_entry_prices",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 571,
+              "name": "CriticalEmbedding.Convergence.FourPartEntryMaterial.prices",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 572,
+              "name": "CriticalEmbedding.Convergence.exists_fourPart_terminal_entry_plan",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 573,
+              "name": "CriticalEmbedding.Convergence.exists_paid_terminal_observations",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean",
+              "line": 444,
+              "name": "CriticalEmbedding.SignedPencils.P04.exists_shape_schur_target_section",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "failed_source_axioms": [
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 368,
+              "name": "CriticalEmbedding.Convergence.exists_correctionOrder_blockFamily_with_first",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 369,
+              "name": "CriticalEmbedding.Convergence.exists_correctionFeedback_blockFamily_with_first",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 370,
+              "name": "CriticalEmbedding.Convergence.exists_prepaid_physicalCorrectionOrderClass",
+              "axioms": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 371,
+              "name": "CriticalEmbedding.Convergence.PhysicalCorrectionOrderAt.native_source",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 372,
+              "name": "CriticalEmbedding.Convergence.PhysicalCorrectionOrderAt.global_comparison_jets",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 373,
+              "name": "CriticalEmbedding.Convergence.PhysicalCorrectionOrderAt.feedback_source_rows",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 568,
+              "name": "CriticalEmbedding.Convergence.initialStageTolerance_commonAmplitude",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 569,
+              "name": "CriticalEmbedding.Convergence.TerminalStageReading.jet",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 570,
+              "name": "CriticalEmbedding.Convergence.exists_masked_terminal_entry_prices",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 571,
+              "name": "CriticalEmbedding.Convergence.FourPartEntryMaterial.prices",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 572,
+              "name": "CriticalEmbedding.Convergence.exists_fourPart_terminal_entry_plan",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 573,
+              "name": "CriticalEmbedding.Convergence.exists_paid_terminal_observations",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean",
+              "line": 444,
+              "name": "CriticalEmbedding.SignedPencils.P04.exists_shape_schur_target_section",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "recovery_warnings": [
+            "warning: CriticalEmbedding/Convergence/PhysicalIntegerPacket.lean:117:4: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:72:4: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:75:4: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:80:4: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:90:13: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:87:8: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:93:8: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:109:8: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:109:18: declaration uses `sorry`"
+          ],
+          "no_axioms_after_failed_declarations": [
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 574,
+              "name": "CriticalEmbedding.Convergence.exists_physicalTerminalEntry"
+            },
+            {
+              "file": "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean",
+              "line": 445,
+              "name": "CriticalEmbedding.SignedPencils.P04.exists_full_shape_opening_geometry"
+            }
+          ],
+          "source_print_limits": "ReferencePrice6 allstandard3;its earlier consumer sorryAx removed. CorrectionOrder370 contains recovery sorryAx. Terminal574 andJoint445 report noaxioms only after declaration timeouts,not accepted. Built Parity/Transitions/CorrectionSource/Integer lack named43 queries.",
+          "failure_handoff": 7508940938,
+          "source_ref_checked": "b5169728bedcd58d0ce0f1c88f2899e17c2f9384"
         }
       ],
       "consumer_handoffs": [
@@ -7027,7 +7621,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Original7508189717 at5deb4744 is PENDING at the last verified read; it uses D113451938c2 and does not include f346's later generality restoration. Latest actual original result remains7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Earlier22accepted frozen. Original owner restored general InstalledWeightResult atf3468871; source review is not native acceptance. ExactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Latest original7508189717→FAIL7508816366 at5deb4744:lake91.88s/1,total124s,0/43 actual queries. D114ba738841 changed all7 actual failed inputs;root fully read all11 changed sources/diff at7dd45bce and original3 independently reviewed3/2/Joint,rootQuartic. No own pending request before this publication. Source review is not acceptance. Earlier22accepted frozen;exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -7061,7 +7655,7 @@
           }
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
-        "next_work": "Keep only original7508189717 pending. Inspect its actual receipt/raw before accepting any MTJ43 name; original D owns any remaining ancestor repair. Continue the registered C/B source-integrability and common-positive-family handoffs in memory and the existing two owned documents, without a new Lean file or44th export. Do not replace the requested source pin with a later canonical change.",
+        "next_work": "All seven actual failed inputs changed and source reviews complete. After owned-only freshmain publication/full3readback,resume the same single MTJ43 target/names/order,with only one pending own request. Inspect its actual native receipt and executed queries;do not accept any name from source review.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
         "latest_existing_repair": "The two bottom P02 modules retain the independently verified PASS7503845376. D100 preserves the five repaired modules' public declarations; D99's Quartic source makes six intended real-to-complex derivative casts explicit, so its mathematical interface is unchanged but its header text is not asserted byte-identical.",
         "p02_bottom_pair_verified": {
@@ -9010,8 +9604,8 @@
           "source_commit": "5deb4744add66c5fb1da3a1ed9b35744cec778c7",
           "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
           "requested_public_exports": 43,
-          "status": "PENDING",
-          "exit_code": null,
+          "status": "FAIL",
+          "exit_code": 1,
           "axiom_query_executed": false,
           "actual_named_types": 0,
           "actual_named_axiom_lists": 0,
@@ -9026,7 +9620,601 @@
             "characters": 268415,
             "split_lines": 4687,
             "bytes": 282902
-          }
+          },
+          "response_comment": 7508816366,
+          "receipt_commit": "e574c47b0ffeddc17d8b24367a13a7eafb457911",
+          "receipt_directory": "runs/20261208-065112-c7508189717",
+          "build_duration_seconds": 91.88,
+          "total_wall_seconds": 124,
+          "worker": "lean-builder-3",
+          "raw_characters": 1121362,
+          "raw_split_lines": 13519,
+          "full_receipt_and_raw_obtained_and_reviewed_by_root": true,
+          "original_agents_full_raw_read": true,
+          "query_command_present": false,
+          "placeholder_scan": [],
+          "overlays": [],
+          "compiled_inputs": {
+            "CriticalEmbedding/Endpoint/MaterialTargetJets.lean": {
+              "bytes": 282902,
+              "git_blob_sha": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7"
+            }
+          },
+          "actual_failed_sources": {
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulFaceIndex.lean": [
+              {
+                "location": "36:10",
+                "message": "typeclass instance problem is stuck, it is often due to metavariables",
+                "rawLine": 12403
+              },
+              {
+                "location": "47:10",
+                "message": "typeclass instance problem is stuck, it is often due to metavariables",
+                "rawLine": 12405
+              },
+              {
+                "location": "78:65",
+                "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+                "rawLine": 12419
+              },
+              {
+                "location": "98:37",
+                "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+                "rawLine": 12432
+              },
+              {
+                "location": "127:11",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 12446
+              },
+              {
+                "location": "111:0",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 12451
+              },
+              {
+                "location": "135:40",
+                "message": "typeclass instance problem is stuck, it is often due to metavariables",
+                "rawLine": 12456
+              },
+              {
+                "location": "154:8",
+                "message": "(kernel) unknown constant 'CriticalEmbedding.SignedPencils.P02.hardyFaceSectorEquiv_action'",
+                "rawLine": 12458
+              },
+              {
+                "location": "161:8",
+                "message": "(kernel) unknown constant 'CriticalEmbedding.SignedPencils.P02.hardyFaceSectorEquiv_action'",
+                "rawLine": 12459
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean": [
+              {
+                "location": "223:31",
+                "message": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+                "rawLine": 12464
+              }
+            ],
+            "CriticalEmbedding/Endpoint/QuarticWeightEndpoint.lean": [
+              {
+                "location": "114:21",
+                "message": "Application type mismatch: The argument",
+                "rawLine": 12787
+              },
+              {
+                "location": "101:65",
+                "message": "unsolved goals",
+                "rawLine": 12799
+              },
+              {
+                "location": "228:39",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 12868
+              },
+              {
+                "location": "230:4",
+                "message": "(deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 12873
+              },
+              {
+                "location": "202:0",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 12878
+              },
+              {
+                "location": "419:4",
+                "message": "Type mismatch: After simplification, term",
+                "rawLine": 12891
+              },
+              {
+                "location": "382:8",
+                "message": "(kernel) unknown constant 'CriticalEmbedding.Endpoint.weightContinuation_of_reachable_solves'",
+                "rawLine": 12898
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalIntegerPacket.lean": [
+              {
+                "location": "69:6",
+                "message": "Type mismatch: After simplification, term",
+                "rawLine": 12923
+              },
+              {
+                "location": "127:11",
+                "message": "typeclass instance problem is stuck",
+                "rawLine": 12991
+              },
+              {
+                "location": "142:43",
+                "message": "typeclass instance problem is stuck",
+                "rawLine": 12997
+              },
+              {
+                "location": "162:43",
+                "message": "typeclass instance problem is stuck",
+                "rawLine": 13003
+              },
+              {
+                "location": "275:6",
+                "message": "Type mismatch: After simplification, term",
+                "rawLine": 13013
+              },
+              {
+                "location": "276:4",
+                "message": "unsolved goals",
+                "rawLine": 13032
+              },
+              {
+                "location": "283:6",
+                "message": "Unknown identifier `placedIntegerMode_observed_positions`",
+                "rawLine": 13134
+              },
+              {
+                "location": "297:12",
+                "message": "Unknown identifier `placedIntegerMode_observed_metric`",
+                "rawLine": 13135
+              }
+            ],
+            "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean": [
+              {
+                "location": "550:57",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 13238
+              },
+              {
+                "location": "463:0",
+                "message": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 13243
+              }
+            ],
+            "CriticalEmbedding/Endpoint/MeanModeAssembly.lean": [
+              {
+                "location": "83:97",
+                "message": "unsolved goals",
+                "rawLine": 13268
+              },
+              {
+                "location": "99:41",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13289
+              },
+              {
+                "location": "108:74",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13292
+              },
+              {
+                "location": "109:31",
+                "message": "Unknown identifier `D.vanishes`",
+                "rawLine": 13295
+              },
+              {
+                "location": "108:94",
+                "message": "unsolved goals",
+                "rawLine": 13296
+              },
+              {
+                "location": "116:31",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13325
+              },
+              {
+                "location": "117:53",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13328
+              },
+              {
+                "location": "119:13",
+                "message": "Unknown identifier `D.position`",
+                "rawLine": 13331
+              },
+              {
+                "location": "119:39",
+                "message": "Unknown identifier `D.smooth_position.contDiffAt`",
+                "rawLine": 13332
+              },
+              {
+                "location": "123:9",
+                "message": "Invalid `⟨...⟩` notation: The expected type of this term could not be determined",
+                "rawLine": 13333
+              },
+              {
+                "location": "139:57",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13334
+              },
+              {
+                "location": "141:30",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13337
+              },
+              {
+                "location": "139:71",
+                "message": "unsolved goals",
+                "rawLine": 13340
+              },
+              {
+                "location": "174:49",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13357
+              },
+              {
+                "location": "177:56",
+                "message": "unsolved goals",
+                "rawLine": 13360
+              },
+              {
+                "location": "232:51",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13384
+              },
+              {
+                "location": "233:26",
+                "message": "Invalid field notation: Function `exists_position_price` does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13387
+              },
+              {
+                "location": "233:9",
+                "message": "Tactic `rcases` failed: `x✝ : X → Y` is not an inductive datatype",
+                "rawLine": 13390
+              },
+              {
+                "location": "251:15",
+                "message": "Type mismatch: After simplification, term",
+                "rawLine": 13391
+              },
+              {
+                "location": "253:62",
+                "message": "unsolved goals",
+                "rawLine": 13405
+              },
+              {
+                "location": "288:48",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `NormalMeanChart.position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D`",
+                "rawLine": 13424
+              },
+              {
+                "location": "302:19",
+                "message": "Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression",
+                "rawLine": 13427
+              },
+              {
+                "location": "378:75",
+                "message": "Invalid field notation: Function `WithLp.ofLp` (coerced from `NormalMeanChart.position`) does not have a usable parameter of type `NormalMeanChart ...` for which to substitute `D",
+                "rawLine": 13430
+              }
+            ],
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean": [
+              {
+                "location": "374:22",
+                "message": "Type mismatch",
+                "rawLine": 13490
+              },
+              {
+                "location": "376:0",
+                "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+                "rawLine": 13496
+              }
+            ]
+          },
+          "actual_built": {
+            "HardyKoszulParityTransport": 15,
+            "ReferencePriceEndpoint": 20,
+            "PhysicalCorrectionSource": 25,
+            "PhysicalPacketTransitions": 46,
+            "IntegerModeAssembly": 53
+          },
+          "own_module_result": "Ran only;unchanged source;no43-name query command was executed.",
+          "source_axioms": [
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 331,
+              "name": "CriticalEmbedding.Endpoint.finiteExitCap_congr_at",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 332,
+              "name": "CriticalEmbedding.Endpoint.installedQuarticAmplitude_initial_congr",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 333,
+              "name": "CriticalEmbedding.Endpoint.exists_refined_endpoint_reference_tail",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 334,
+              "name": "CriticalEmbedding.Endpoint.EndpointReferenceTable.on_run",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 335,
+              "name": "CriticalEmbedding.Endpoint.exists_reference_priced_installed_endpoint",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Endpoint/ReferencePriceEndpoint.lean",
+              "line": 336,
+              "name": "CriticalEmbedding.Endpoint.ReferencePricedInstalledResult.realizes",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 568,
+              "name": "CriticalEmbedding.Convergence.initialStageTolerance_commonAmplitude",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 569,
+              "name": "CriticalEmbedding.Convergence.TerminalStageReading.jet",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 570,
+              "name": "CriticalEmbedding.Convergence.exists_masked_terminal_entry_prices",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 571,
+              "name": "CriticalEmbedding.Convergence.FourPartEntryMaterial.prices",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 572,
+              "name": "CriticalEmbedding.Convergence.exists_fourPart_terminal_entry_plan",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 573,
+              "name": "CriticalEmbedding.Convergence.exists_paid_terminal_observations",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean",
+              "line": 444,
+              "name": "CriticalEmbedding.SignedPencils.P04.exists_shape_schur_target_section",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "failed_source_axioms": [
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 368,
+              "name": "CriticalEmbedding.Convergence.exists_correctionOrder_blockFamily_with_first",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 369,
+              "name": "CriticalEmbedding.Convergence.exists_correctionFeedback_blockFamily_with_first",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 370,
+              "name": "CriticalEmbedding.Convergence.exists_prepaid_physicalCorrectionOrderClass",
+              "axioms": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 371,
+              "name": "CriticalEmbedding.Convergence.PhysicalCorrectionOrderAt.native_source",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 372,
+              "name": "CriticalEmbedding.Convergence.PhysicalCorrectionOrderAt.global_comparison_jets",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+              "line": 373,
+              "name": "CriticalEmbedding.Convergence.PhysicalCorrectionOrderAt.feedback_source_rows",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 568,
+              "name": "CriticalEmbedding.Convergence.initialStageTolerance_commonAmplitude",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 569,
+              "name": "CriticalEmbedding.Convergence.TerminalStageReading.jet",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 570,
+              "name": "CriticalEmbedding.Convergence.exists_masked_terminal_entry_prices",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 571,
+              "name": "CriticalEmbedding.Convergence.FourPartEntryMaterial.prices",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 572,
+              "name": "CriticalEmbedding.Convergence.exists_fourPart_terminal_entry_plan",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 573,
+              "name": "CriticalEmbedding.Convergence.exists_paid_terminal_observations",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "file": "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean",
+              "line": 444,
+              "name": "CriticalEmbedding.SignedPencils.P04.exists_shape_schur_target_section",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "recovery_warnings": [
+            "warning: CriticalEmbedding/Convergence/PhysicalIntegerPacket.lean:117:4: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:72:4: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:75:4: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:80:4: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:90:13: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:87:8: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:93:8: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:109:8: declaration uses `sorry`",
+            "warning: CriticalEmbedding/Endpoint/MeanModeAssembly.lean:109:18: declaration uses `sorry`"
+          ],
+          "no_axioms_after_failed_declarations": [
+            {
+              "file": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "line": 574,
+              "name": "CriticalEmbedding.Convergence.exists_physicalTerminalEntry"
+            },
+            {
+              "file": "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean",
+              "line": 445,
+              "name": "CriticalEmbedding.SignedPencils.P04.exists_full_shape_opening_geometry"
+            }
+          ],
+          "source_print_limits": "ReferencePrice6 allstandard3;its earlier consumer sorryAx removed. CorrectionOrder370 contains recovery sorryAx. Terminal574 andJoint445 report noaxioms only after declaration timeouts,not accepted. Built Parity/Transitions/CorrectionSource/Integer lack named43 queries.",
+          "failure_handoff": 7508940938,
+          "source_ref_checked": "b5169728bedcd58d0ce0f1c88f2899e17c2f9384"
         },
         "d113_source_review": {
           "source_commit": "451938c261e5e62d2b835fa1b3c5457de8e2d16b",
@@ -9116,7 +10304,19 @@
             "fixed Mathlib Bochner/Basic",
             "fixed Mathlib NullMeasurable"
           ],
-          "accepted_nodes_added": 0
+          "accepted_nodes_added": 0,
+          "full_hm_candidate": {
+            "archive": "Existing README appendix: complete same-source positive-width measurability local candidate",
+            "lines": 160,
+            "characters": 9032,
+            "native_verified": false,
+            "root_and_original_proof_review": true,
+            "source_int_instantiation": "Use the preceding39-line norm block with its generic L instantiated toLz,not the uncentered motherL.",
+            "scaled_integrable_function_explicitly_pointwise": true
+          },
+          "exact_existing_certificate_use": "SpatialMaterialRows773–808 uses inputk=(sameconstructedMeanGrade history(degree-k.val)).2 and E k a:G.Coefficients a(inputk);a=(G.labels z).symm(b,l),z:D.domain. No producer ofE is inferred from bareG.",
+          "kernel_dictionary_boundary": "BufferedGaussianMaterial.toTaylor replaces kernel;coefficient_eq/polynomial_eq identify finite coefficients via localgerms. All smooth/centerBound/centerInt/coefficientInt arguments of physical_integral_remainder remain literally Lz.toTaylor. Do not extend centerAmplitude_germ orshiftedCenter_germ to all positive widths.",
+          "remaining_center_smoothness": "Full-x centerAmplitude smoothness and the full[0,cap]centerBound remain real inputs. A localnativeReadingRows extension alone does not discharge them;original agents inspect actualcenter mask/support and existinggrowing-tail APIs."
         },
         "common_positive_family_supplier_review": {
           "source_commit": "f3468871bb5400ae5f906e99fc509fe4e52f4556",
@@ -9125,6 +10325,124 @@
           "actual_source": "MeanSamplingAssembly.GlobalSamplingPrimary.ofMaterialSource and chartMean use the same global real/imag positions for all charts. PhysicalSpatialPrimaryFamilies supplies the same finite registered diagonal. Original MTJ42/43 and MaterialTaylorTube617 can bridge the actual family only with their real inputs.",
           "coefficient_read": "For Lz,toTaylor.coefficient already contains L.transport. Read each coefficient using normalMeanStressReader D.stress once,not a second transport.",
           "glue": "Only after same full positive-width global tensor sum is identified on each effective window can existing right-polynomial uniqueness and tensor reconstruction form common H_j. Keep original center masks,Jacobian,conditional angular law,history and derivative prices."
+        },
+        "d113_seven_root_repair": {
+          "request": 7508189717,
+          "response": 7508816366,
+          "receipt": "e574c47b0ffeddc17d8b24367a13a7eafb457911",
+          "tested": "5deb4744add66c5fb1da3a1ed9b35744cec778c7",
+          "current_source_read": "b5169728bedcd58d0ce0f1c88f2899e17c2f9384",
+          "handoff": 7508940938,
+          "root_full_sources": [
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulFaceIndex.lean",
+            "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean",
+            "CriticalEmbedding/Endpoint/QuarticWeightEndpoint.lean",
+            "CriticalEmbedding/Convergence/PhysicalIntegerPacket.lean",
+            "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+            "CriticalEmbedding/Endpoint/MeanModeAssembly.lean",
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean"
+          ],
+          "source_write_by_tb09": false,
+          "new_native_acceptances": 0,
+          "independent_assignment": {
+            "proof": [
+              "HardyKoszulFaceIndex",
+              "PhysicalIntegerPacket",
+              "MeanModeAssembly",
+              "Quartic continuation private"
+            ],
+            "reuse": [
+              "PhysicalCorrectionOrderBudget",
+              "PhysicalTerminalEntry",
+              "independent Integer/Mean/Quartic checks"
+            ],
+            "audit": [
+              "JointShapeSchurOpening",
+              "receipt and actual execution boundary"
+            ],
+            "root": [
+              "QuarticWeightEndpoint",
+              "full diagnostic inventory",
+              "owned-only publication"
+            ]
+          },
+          "same_failed_input_note": "Six current files equal tested5deb;Quartic has only f346 generality restoration beyond the tested source. It does not fix the new114/419/continuation diagnoses.",
+          "candidates": {
+            "HardyKoszulFaceIndex": "Explicit complex PiLp.proj original family;typed sub_smul;beta-change sector right_inv;pointwise samec/Antipodal insert action. Leave recovery unknown-constant descendants until real action proof repaired.",
+            "PhysicalCorrectionOrderBudget": "Keep only r,p,standard,entry,low intros;explicit originalw,sigma,D lets. Q remains actual s*w smoothing and originalw^k outer weight.",
+            "PhysicalIntegerPacket": "Explicit thisn Euclidean types and all4 original PlacedIntegerMode self binders;real error derivative;Function.comp_apply;hb exact original chart/image support before if simp.",
+            "MeanModeAssembly": "Fix earliest missingn inF/e andNormalMeanChart;preserve actual position/normal projector;typed original rightInverse proof,zero function andmfderiv_const,actual same open-window eventuallyEq.",
+            "PhysicalTerminalEntry": "Explicit real halfSelf regularity then subhB;existing proposition-only bounded-SMul instances may precede it. Default200000 stays;whole-declaration timeout unverified.",
+            "QuarticWeightEndpoint": "Pass originalp.positive to originalTransferDemand_spec;rewrite whole initial projected function;sameq/same selected paid-recorded successor private plus typed oldJetSpace dist0 conversion. Preservef346 generality.",
+            "JointShapeSchurOpening": "Name compf/g and actualgraphMap;explicit sameQ application. Optional prepared-sections private abstracts originalp/r/q after choosing sameZ/phi once. Original publichead/allt/sign/kerneldim/twoonto remain unchanged."
+          },
+          "quartic_successor_candidate": "private theorem pricedRecordedQuarticSuccessor\n    (hstar : ContMDiff IM IV ∞ Fstar) (hσ : σ ≠ 0)\n    (K L : ℕ → Fin 4 → ℝ≥0) (β cap : ℕ → ℝ) (ρ : ℝ)\n    (grades : ∀ j, (b j).grade = Convergence.Checks.outputGrade (blockExponent j))\n    (r : ℕ) (p : State) (heps : (b r).ε = blockExponent r / 2048)\n    (hβ₀ : 0 ≤ β r) (hβ : 2 * β r ≤ blockExponent r / 4096)\n    (hm : (b r).grade ≤ (b (r+1)).grade)\n    (hv : quarticBlockVelocityPrice (K r) ≤ (b r).velocityPrice)\n    (hc : quarticBlockComparisonPrice (b (r+1)).grade (K r) (L r) ≤ (b r).comparisonPrice)\n    (cls : cap r ≤ classPropagationThreshold (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r))\n    (observe : ∀ i z, z ∈ A.observationSet c s i → ExitObservation\n      (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (b (r+1)).grade\n      ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart i) z)\n    (std : PhysicalIterationStandard A c s hs b g Fstar σ r p)\n    (entry : p.amplitude ≤ cap r) (low : ‖p.low A c s‖ < ρ)\n    (offered : ∃ selected : QuarticWeightSelections (QuarticWeight n M),\n      PhysicalQuarticComponentSolves A c s hs b g Fstar σ r (β r) p (K r) (L r) selected) :\n    let D := finiteExitSystem A c s hs b g Fstar σ β cap ρ\n    ∃ q : State, PricedBlockStep D.raw D.standard D.amplitude D.position D.cost r p q ∧\n      ExecutedQuarticWeights A c s hs b g Fstar σ K L β r p q := by\n  intro D\n  obtain ⟨selected, components⟩ := offered\n  have solve : PhysicalIndividualQuarticSolves A c s hs b g Fstar σ r (β r) p\n      (K r) (L r) selected := physicalIndividualQuarticSolves_of_components\n    A c s hs b g Fstar σ r (β r) p (K r) (L r) (selected := selected) components\n  obtain ⟨q, raw, actual⟩ := exists_step_of_successive_weight_solves\n    A c s hs b g Fstar σ hstar hσ β cap ρ K L r p hβ₀ hβ hm hv hc std entry low\n    (selected := selected) solve\n  exact ⟨q, PhysicalFiniteStep.priced hstar hσ grades heps hβ₀ hβ cls observe raw, actual⟩",
+          "quartic_successor_use_candidate": "  · intro r p std _ _ entry near\n    change dist (0 : A.JetSpace c s 0 3 (CriticalEmbedding.E (criticalDim n))) (p.low A c s) < ρ at near\n    have low : ‖p.low A c s‖ < ρ := (dist_zero_left (p.low A c s)) ▸ near\n    have oldStd : D.standard r p := std.1\n    have path : D.Reached record start r p := std.2\n    obtain ⟨q, paid, actual⟩ := pricedRecordedQuarticSuccessor\n      (A := A) (c := c) (s := s) (hs := hs) (b := b) (g := g) (Fstar := Fstar) (σ := σ)\n      hstar hσ K L β cap ρ grades r p (heps r) (hβ₀ r) (hβ r) (hm r) (hv r) (hc r)\n      (cls r) (observe r) oldStd entry low (supply r p path oldStd entry low)\n    exact ⟨q, ⟨paid.1, actual⟩, std,\n      ⟨paid.2.2.1, LocalCorrectionSystem.Reached.step path paid.1 actual⟩, paid.2.2.2⟩",
+          "quartic_initial_height_candidate": "    have sameMap : installedPosition Fstar ((s : ℝ) • start.position) μ = Fstar := by\n      funext x\n      simp only [start, PhysicalIterationState.first, installedPosition,\n        Pi.smul_apply, Pi.zero_apply, smul_zero, add_zero]\n    have projected :\n        (fun x : M ↦ P (installedPosition Fstar ((s : ℝ) • start.position) μ x)) =\n          (P : V → CriticalEmbedding.E a) ∘ Fstar := by\n      funext x\n      exact congrArg P (congrFun sameMap x)\n    rw [projected]\n    exact height",
+          "quartic_same_q_independently_reviewed": true,
+          "joint_optional_split_independently_reviewed": true,
+          "candidates_natively_verified": false
+        },
+        "d114_adopted": {
+          "source_commit": "ba738841ab96b6f78fe1a4325448b7b2b7fc75f2",
+          "parent": "b5169728bedcd58d0ce0f1c88f2899e17c2f9384",
+          "current_full_read": "7dd45bce9f6dbbb777c3c5ec07893f43af3f1514",
+          "all_seven_actual_failed_inputs_changed": true,
+          "root_full_changed_sources": [
+            "CriticalEmbedding/SignedPencils/P04/JointShapeSchurOpening.lean",
+            "CriticalEmbedding/Coefficients/RewrittenMasterSparse.lean",
+            "CriticalEmbedding/Coefficients/NativeCoefficientElection.lean",
+            "CriticalEmbedding/Endpoint/MeanModeAssembly.lean",
+            "CriticalEmbedding/Coefficients/SignedFiniteNaturality.lean",
+            "CriticalEmbedding/SignedPencils/P02/HardyKoszulFaceIndex.lean",
+            "CriticalEmbedding/Endpoint/QuarticWeightEndpoint.lean",
+            "CriticalEmbedding/SignedPencils/P03/FourPointRealCubicCharts.lean",
+            "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+            "CriticalEmbedding/Convergence/PhysicalIntegerPacket.lean",
+            "CriticalEmbedding/Convergence/PhysicalCorrectionOrderBudget.lean"
+          ],
+          "root_full_commit_diff_read": true,
+          "original_proof_review": [
+            "HardyKoszulFaceIndex",
+            "PhysicalIntegerPacket",
+            "MeanModeAssembly"
+          ],
+          "original_reuse_review": [
+            "PhysicalCorrectionOrderBudget",
+            "PhysicalTerminalEntry"
+          ],
+          "original_audit_review": [
+            "JointShapeSchurOpening"
+          ],
+          "quartic_root_review": true,
+          "source_write_by_tb09": false,
+          "natively_verified": false,
+          "new_native_acceptances": 0,
+          "new_budget_options": [],
+          "new_manual_placeholders": [],
+          "new_imports_in_seven": [],
+          "actual_changes": {
+            "HardyKoszulFaceIndex": "Same complex projection family;private physicalSector_coordinate anddiagonal_insert_coordinate preserve original parity/Antipodal/insert.14 existing public names retained.",
+            "PhysicalIntegerPacket": "Explicit original n and4 complete samepacketself binders;real source error;eta-expanded same chart transition;same support membership beforeifs.20 existing public names retained.",
+            "MeanModeAssembly": "Original n bound inF/e/D;actualrightInverse onrow(q);samezero field/strain;sameEqOn germ.25 existing public names retained.",
+            "PhysicalCorrectionOrderBudget": "Actual N,w,sigma,D,Qlets and explicit originalconjunction withphysicalwidths*w,originalpower weights andexitGainPrice.Original publichead preserved.",
+            "PhysicalTerminalEntry": "Same standard CLM dual/formnorm priorities2300;private terminal_pair_jet_price then terminal_prior_stage_price preserve sameZ/cross/debit/μ=a*rFinal,h0/4+h0/4,h0/2.Original publichead preserved;covered donor/copy branch unchanged.",
+            "QuarticWeightEndpoint": "Originalp.positive applied;D's actualreachable_weight_priced_steps private returns originalrecord-enhancedPricedBlockStep for sameq/path;direct dist_zero_left transport;wholeinitial projected-functionequality.OriginalgeneralInstalledWeightResult retained at337,classes352,projection354.",
+            "JointShapeSchurOpening": "Explicit compf/g fixes actual374. D chose privatePhysicalOpeningGeometry plusassemble_full_shape_opening_geometry accepting samechosenZ/phi.Original527/2096characterpublicheads byte-identical;fulltcenter/sign/kernel2/twoonto unchanged."
+          },
+          "quartic_late_alternative_not_applied": "The earlier pricedRecordedQuarticSuccessor archive is an alternative candidate. D's canonical source usesreachable_weight_priced_steps;do not overwrite it with the late variant without new diagnostics.",
+          "joint_late_alternative_not_applied": "CanonicalD usesPhysicalOpeningGeometry+assemble;the earlieropening_prepared_sections idea remains only an alternative.",
+          "four_other_owner_repairs": [
+            "NativeCoefficientElection",
+            "RewrittenMasterSparse",
+            "SignedFiniteNaturality",
+            "FourPointRealCubicCharts"
+          ],
+          "concurrent_reference_preserved": "7dd45bce updatesReferenceNormalSectionApproximation andReferenceNormalSprayPhysicalCompression only;own3 equalb516 in full.",
+          "own_source_unchanged": true,
+          "own_git_blob": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7",
+          "own_characters": 268415,
+          "own_split_lines": 4687
         }
       }
     }
@@ -9293,20 +10611,20 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Original7508189717 at5deb4744 is PENDING at the last verified read; it uses D113451938c2 and does not include f346's later generality restoration. Latest actual original result remains7507826216→FAIL7507871608 at581357ea:lake88.3s/1,0/43 queries. Earlier22accepted frozen. Original owner restored general InstalledWeightResult atf3468871; source review is not native acceptance. ExactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. Latest original7508189717→FAIL7508816366 at5deb4744:lake91.88s/1,total124s,0/43 actual queries. D114ba738841 changed all7 actual failed inputs;root fully read all11 changed sources/diff at7dd45bce and original3 independently reviewed3/2/Joint,rootQuartic. No own pending request before this publication. Source review is not acceptance. Earlier22accepted frozen;exactTheorem1,unconditional PrescribedMetricTarget andfull build OPEN.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
       "latest_native_request": 7508189717,
-      "latest_native_response": null,
+      "latest_native_response": 7508816366,
       "latest_source_commit": "5deb4744add66c5fb1da3a1ed9b35744cec778c7",
-      "latest_terminal_request": 7507826216,
-      "latest_terminal_receipt": "f080c3d98f51c6a0b187a12cb3848d661d90ebe7",
+      "latest_terminal_request": 7508189717,
+      "latest_terminal_receipt": "e574c47b0ffeddc17d8b24367a13a7eafb457911",
       "latest_service_terminal_request": 7506522005,
       "latest_service_terminal_response": 7506782595,
-      "latest_lean_terminal_request": 7507826216,
-      "latest_lean_terminal_response": 7507871608,
-      "latest_pending_request": 7508189717,
+      "latest_lean_terminal_request": 7508189717,
+      "latest_lean_terminal_response": 7508816366,
+      "latest_pending_request": null,
       "latest_canonical_source_review": "f3468871bb5400ae5f906e99fc509fe4e52f4556"
     }
   }
