@@ -1,5 +1,6 @@
 import Upgrade.RankQSchurRank
 import Upgrade.RankQSchurDifferential
+import Mathlib.Tactic.Ring
 
 /-! Differentiate the actual kernel relation using a section of the full
 surjective shape. The other observation map may have a proper image.
@@ -137,9 +138,74 @@ theorem kernel_fderiv_readings {I : Type*}
   fun i Q v => kernel_fderiv_reader_transport F G x hF hG onto kernels T factor
     (row i) (original i) (transpose i) Q v
 
+
+/-- A bound on the original kernel extends to a nearby actual kernel.
+The additional term pays for the change of shape using the actual right
+inverse and the finite norm of the whole remainder. It does not assert
+that the whole remainder is small. -/
+theorem kernel_nearby_bound
+    (C F : S →L[ℝ] A) (R : A →L[ℝ] S)
+    (right : C.comp R=ContinuousLinearMap.id ℝ A)
+    (D : S →L[ℝ] B) {δ : ℝ} (hδ : 0≤δ)
+    (small : ∀ q : C.ker, ‖D (q:S)‖≤δ*‖(q:S)‖) (Q : F.ker) :
+    ‖D (Q:S)‖≤
+      (δ*‖ContinuousLinearMap.id ℝ S-R.comp C‖+‖D‖*‖R‖*‖C-F‖)*‖(Q:S)‖ := by
+  let P : S →L[ℝ] S := ContinuousLinearMap.id ℝ S-R.comp C
+  have projected : C (P (Q:S))=0 := by
+    change C ((Q:S)-R (C (Q:S)))=0
+    rw [map_sub]
+    have h := DFunLike.congr_fun right (C (Q:S))
+    change C (R (C (Q:S)))=C (Q:S) at h
+    exact sub_eq_zero.mpr h.symm
+  let q : C.ker := ⟨P (Q:S),projected⟩
+  have first : ‖D (P (Q:S))‖≤δ*(‖P‖*‖(Q:S)‖) :=
+    (small q).trans (mul_le_mul_of_nonneg_left (P.le_opNorm (Q:S)) hδ)
+  have second : ‖D (R ((C-F) (Q:S)))‖≤‖D‖*‖R‖*‖C-F‖*‖(Q:S)‖ := by
+    calc
+      ‖D (R ((C-F) (Q:S)))‖≤‖D‖*‖R ((C-F) (Q:S))‖ := D.le_opNorm _
+      _ ≤ ‖D‖*(‖R‖*‖(C-F) (Q:S)‖) :=
+        mul_le_mul_of_nonneg_left (R.le_opNorm _) (norm_nonneg D)
+      _ ≤ ‖D‖*(‖R‖*(‖C-F‖*‖(Q:S)‖)) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left ((C-F).le_opNorm _) (norm_nonneg R)) (norm_nonneg D)
+      _ = ‖D‖*‖R‖*‖C-F‖*‖(Q:S)‖ := by ring
+  have split : D (Q:S)=D (P (Q:S))+D (R ((C-F) (Q:S))) := by
+    change D (Q:S)=D ((Q:S)-R (C (Q:S)))+D (R (C (Q:S)-F (Q:S)))
+    rw [Q.property,sub_zero,map_sub,sub_add_cancel]
+  calc
+    ‖D (Q:S)‖=‖D (P (Q:S))+D (R ((C-F) (Q:S)))‖ := congrArg norm split
+    _ ≤ ‖D (P (Q:S))‖+‖D (R ((C-F) (Q:S)))‖ := norm_add_le _ _
+    _ ≤ δ*(‖P‖*‖(Q:S)‖)+‖D‖*‖R‖*‖C-F‖*‖(Q:S)‖ := add_le_add first second
+    _ = (δ*‖P‖+‖D‖*‖R‖*‖C-F‖)*‖(Q:S)‖ := by ring
+
+/-- The same estimate is uniform in the material direction. A purchased
+bound for the full derivative remainder pays only the shape displacement;
+its small part is still required solely on the original kernel. -/
+theorem kernel_jet_nearby_bound
+    (C F : S →L[ℝ] A) (R : A →L[ℝ] S)
+    (right : C.comp R=ContinuousLinearMap.id ℝ A)
+    (D : X →L[ℝ] S →L[ℝ] B) {δ : ℝ} (hδ : 0≤δ)
+    (small : ∀ (v : X) (q : C.ker), ‖D v (q:S)‖≤δ*‖v‖*‖(q:S)‖)
+    (v : X) (Q : F.ker) :
+    ‖D v (Q:S)‖≤
+      (δ*‖ContinuousLinearMap.id ℝ S-R.comp C‖+‖D‖*‖R‖*‖C-F‖)*‖v‖*‖(Q:S)‖ := by
+  let P : S →L[ℝ] S := ContinuousLinearMap.id ℝ S-R.comp C
+  have localBound := kernel_nearby_bound C F R right (D v)
+    (mul_nonneg hδ (norm_nonneg v)) (fun q => small v q) Q
+  have full : ‖D v‖*‖R‖*‖C-F‖≤(‖D‖*‖v‖)*‖R‖*‖C-F‖ :=
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (D.le_opNorm v) (norm_nonneg R)) (norm_nonneg (C-F))
+  calc
+    ‖D v (Q:S)‖≤((δ*‖v‖)*‖P‖+‖D v‖*‖R‖*‖C-F‖)*‖(Q:S)‖ := localBound
+    _ ≤ ((δ*‖v‖)*‖P‖+(‖D‖*‖v‖)*‖R‖*‖C-F‖)*‖(Q:S)‖ :=
+      mul_le_mul_of_nonneg_right (add_le_add le_rfl full) (norm_nonneg (Q:S))
+    _ = (δ*‖P‖+‖D‖*‖R‖*‖C-F‖)*‖v‖*‖(Q:S)‖ := by ring
+
 #print axioms surjective_kernel_section
 #print axioms kernel_fderiv_transport
 #print axioms kernel_fderiv_operator_transport
 #print axioms kernel_fderiv_reader_transport
+#print axioms kernel_nearby_bound
+#print axioms kernel_jet_nearby_bound
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
