@@ -305,6 +305,25 @@ private theorem realPivotSource_dim (k : RealFrozenPivot W P β mask V r) :
   rw [Module.finrank_prod,← (realRowCoordinates p.read.ker).finrank_eq,Module.finrank_pi]
   omega
 
+private def pivotCoversRow (v : Fin r → V) : Prop :=
+  ∃ (k : RealFrozenPivot W P β mask V r) (t : RealPivotSource W P β mask V k),
+    t ∈ pivotDomain W P β mask V b Q k ∧
+    pivotLift W P β mask V b Q k t = realRowCoordinates (Fin r → V) v
+
+private theorem coveredRow_fixed_image (v : Fin r → V)
+    (h : pivotCoversRow W P β mask V b Q v) :
+    let A (k : RealFrozenPivot W P β mask V r) := RealPivotSource W P β mask V k
+    let N (k : RealFrozenPivot W P β mask V r) := (realRowCoordinates (A k)).symm.toContinuousLinearEquiv
+    ∃ k, realRowCoordinates (Fin r → V) v ∈ (pivotLift W P β mask V b Q k ∘ N k) ''
+      (N k ⁻¹' pivotDomain W P β mask V b Q k) := by
+  let N (k : RealFrozenPivot W P β mask V r) :=
+    (realRowCoordinates (RealPivotSource W P β mask V k)).symm.toContinuousLinearEquiv
+  obtain ⟨k,t,hU,ht⟩ := h
+  refine ⟨k,(N k).symm t,?_,?_⟩
+  · change N k ((N k).symm t) ∈ pivotDomain W P β mask V b Q k
+    rwa [(N k).apply_symm_apply]
+  · simpa only [Function.comp_apply,(N k).apply_symm_apply] using ht
+
 end FiniteCharts
 
 section RealCover
@@ -322,10 +341,7 @@ private theorem deficient_sample_in_real_pivot (b : Fin 2 → X)
       span ℝ (heldCubicSquare W P β mask '' (T : Set J)) = ⊤)
     (v : Fin r → frozenCubicRows W P X₀ u b)
     (hv : span ℝ (range (stressCubicColumn W P β mask b (fun a => Q a + (v a : W)))) ≠ ⊤) :
-    let V := frozenCubicRows W P X₀ u b
-    ∃ (k : RealFrozenPivot W P β mask V r) (ts : RealPivotSource W P β mask V k),
-      ts ∈ pivotDomain W P β mask V b Q k ∧
-        pivotLift W P β mask V b Q k ts = realRowCoordinates (Fin r → V) v := by
+    pivotCoversRow W P β mask (frozenCubicRows W P X₀ u b) b Q v := by
   classical
   let V := frozenCubicRows W P X₀ u b
   let I := RealFrozenPivot W P β mask V r
@@ -411,12 +427,9 @@ theorem real_frozen_cubic_bad_finite_charts
       (contDiffOn_realPivotLift W P β mask V b Q k).comp (N k).contDiff.contDiffOn (fun _ hx => hx),
       realPivotSource_dim W P β mask V k⟩
   · intro v hv
-    obtain ⟨k,ts,hU,heq⟩ := deficient_sample_in_real_pivot W P β mask X₀ u Q b
-      (mixedCubicScores_surjective W P Q R pick hschur) p e hgeneral hbudget herase v hv
-    refine ⟨k,(N k).symm ts,?_,?_⟩
-    · change N k ((N k).symm ts) ∈ U k
-      rwa [(N k).apply_symm_apply]
-    · simpa only [Function.comp_apply,(N k).apply_symm_apply] using heq
+    exact coveredRow_fixed_image W P β mask V b Q v
+      (deficient_sample_in_real_pivot W P β mask X₀ u Q b
+        (mixedCubicScores_surjective W P Q R pick hschur) p e hgeneral hbudget herase v hv)
 
 end RealCover
 
@@ -613,6 +626,25 @@ private theorem moving_chart_properties (k : RealFrozenPivot W P β mask V r) :
   have hdim := realPivotSource_dim W P β mask V k
   omega
 
+private theorem coveredRow_moving_image (s : Fin n → ℝ) (v : Fin r → V)
+    (h : pivotCoversRow W P β mask V b (Q+D s) v) :
+    let A (k : RealFrozenPivot W P β mask V r) := MovingRealPivot W P β mask V k n
+    let N (k : RealFrozenPivot W P β mask V r) := (realRowCoordinates (A k)).symm.toContinuousLinearEquiv
+    let f (k : RealFrozenPivot W P β mask V r) (z : A k) :=
+      (z.1,pivotLift W P β mask V b (Q+D z.1) k z.2)
+    ∃ k, (s,realRowCoordinates (Fin r → V) v) ∈ (f k ∘ N k) ''
+      (N k ⁻¹' movingRealDomain W P β mask V b Q D k) := by
+  let N (k : RealFrozenPivot W P β mask V r) :=
+    (realRowCoordinates (MovingRealPivot W P β mask V k n)).symm.toContinuousLinearEquiv
+  obtain ⟨k,t,hU,ht⟩ := h
+  let z : MovingRealPivot W P β mask V k n := (s,t)
+  refine ⟨k,(N k).symm z,?_,?_⟩
+  · change N k ((N k).symm z) ∈ movingRealDomain W P β mask V b Q D k
+    rw [(N k).apply_symm_apply]
+    exact hU
+  · simp only [Function.comp_apply,(N k).apply_symm_apply]
+    exact Prod.ext rfl ht
+
 end MovingReadings
 
 section MovingCover
@@ -650,16 +682,9 @@ theorem real_moving_reading_bad_finite_charts (p e : ℕ)
   refine ⟨fun k => finrank ℝ (A k),fun k => N k ⁻¹' U k,fun k => f k ∘ N k,?_,?_⟩
   · exact fun k => moving_chart_properties W P β mask V b Q D k
   · intro s v hmix hbad
-    obtain ⟨k,t,hU,ht⟩ := deficient_sample_in_real_pivot W P β mask X₀ u (Q+D s) b hmix
-      p e hgeneral hbudget herase v hbad
-    let z : A k := (s,t)
-    refine ⟨k,(N k).symm z,?_,?_⟩
-    · change N k ((N k).symm z) ∈ U k
-      rw [(N k).apply_symm_apply]
-      exact hU
-    · change f k (N k ((N k).symm z)) = _
-      rw [(N k).apply_symm_apply]
-      exact Prod.ext rfl ht
+    exact coveredRow_moving_image W P β mask V b Q D s v
+      (deficient_sample_in_real_pivot W P β mask X₀ u (Q+D s) b hmix
+        p e hgeneral hbudget herase v hbad)
 
 end MovingCover
 

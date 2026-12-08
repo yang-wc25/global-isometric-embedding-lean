@@ -111,7 +111,7 @@ theorem exists_ordinary_angular_pivot (B : V →L[ℝ] H) (D : P →L[ℝ] (V �
   have dim : finrank ℝ A.ker=finrank ℝ B.ker := by
     calc
       _ = finrank ℝ ((0 : B.ker →ₗ[ℝ] B.rangeᗮ).ker) := hcor
-      _ = _ := by rw [LinearMap.ker_zero,Submodule.finrank_top]
+      _ = _ := by rw [LinearMap.ker_zero,finrank_top]
   have graphSmooth : ContDiffAt ℝ ∞ (fun w : Y => (w,g w)) y := contDiffAt_id.prodMk hy
   have fullPair : ContDiffAt ℝ ∞ (fun w : Y => pair (w,g w)) y :=
     ContDiffAt.comp (f := fun w : Y => (w,g w)) (g := pair) y hpair.contDiffAt graphSmooth

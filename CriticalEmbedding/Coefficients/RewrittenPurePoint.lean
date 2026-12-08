@@ -275,15 +275,15 @@ theorem ae_raw_purePoint_rank [CompactSpace M] (pos : 0<n) (hn : 12 ≤ n)
   have hΔ : Δ ≤ 6000000000*(Nat.sqrt n+1) := (retained_extendedDegree pos).trans (Nat.mul_le_mul_right _ (by norm_num))
   have hK : K ≤ selectedRegisterWidth n :=
     ((absoluteSmallPivotRegisterCapacity 6000000000).choose_spec n hcap Δ hΔ).trans (min_le_left _ _)
-  have cap {W : Type*} [Fintype W] (j : Fin (selectedRegisterWidth n) ↪ W) : K ≤ Fintype.card W :=
-    hK.trans (by simpa using Fintype.card_le_of_injective j j.injective)
   let W := {w : CharacterNumbers n U V (Bank n) | smallNumericalRegisters (J := Free n (I₀ ⊕ Edge (oldIncidence pos))) K w}
   have hopen : IsOpen (num ⁻¹' W) := (smallNumericalRegisters_open K).preimage num.continuous
   let whole : Set (CharacterNumbers n U V (Bank n)) := Set.univ
   have wholeOpen : IsOpen whole := isOpen_univ
   have wholeNonempty : whole.Nonempty := ⟨0,Set.mem_univ _⟩
-  have enoughU : K ≤ Fintype.card U := cap u₀
-  have enoughV : K ≤ Fintype.card V := cap v₀
+  have enoughU : K ≤ Fintype.card U := hK.trans (by
+    simpa only [Fintype.card_fin] using Fintype.card_le_of_injective u₀ u₀.injective)
+  have enoughV : K ≤ Fintype.card V := hK.trans (by
+    simpa only [Fintype.card_fin] using Fintype.card_le_of_injective v₀ v₀.injective)
   have chosen : (whole ∩ W).Nonempty := smallNumericalRegisters_in_open
     (O := OldLine n) (U := U) (A := Bank n) (L := V) (B := Bank n) (R := V)
     (J := Free n (I₀ ⊕ Edge (oldIncidence pos))) K enoughU enoughV enoughV
