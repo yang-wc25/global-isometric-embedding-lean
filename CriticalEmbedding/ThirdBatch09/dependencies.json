@@ -12613,7 +12613,8 @@
             "Same quote, actual menu/slots/count, mass, Gaussian rate and joint/slow fields.",
             "Actual curvature plus normal/shape and center-nearness receipts must be spent on the same run; tight history alone does not imply the measured terminal run.",
             "Preserve one strong all-stage material purchase at initial_quartic_history; do not obtain a second scalar.",
-            "Each later stage still needs its own actual physical window and finite raw/joint source prices."
+            "Each later stage still needs its own actual physical window and finite raw/joint source prices.",
+            "Retain same-budget successor right bounds before forall xm so global PDE/forcing bounds remain valid for empty M."
           ],
           "slow_scale": "The historical ell=u/128 fragment is optional. The current first stage uses w=t/128 directly: physicalObserverEntry_spec supplies w<=smoothingWidth and the radius buffer; the separate density entry pays the same physical tail.",
           "scalar_majorant": "materialFeedbackPrice(C,k)<=max(1,norm C)*materialFeedbackPrice(1,k); numerical only. For a fixed legitimate early C the original table can be used directly.",
@@ -12635,7 +12636,7 @@
             "paper": "60a95780c6dbbfca98a43b67b6837965cf17ff1d:3195-3249",
             "current_first_use": "911ad installed_first_quartic plus native_quartic_moment_orders and physical_first_curvature_grade pay the actual first window's order on the same run."
           },
-          "first_entrance_remaining": "Source early weak margin and same h0 dual entry now exist. initial_quartic_history still returns tight history; same-run spend_terminal/curvature/physical centers must supply the actual material window and then R/E0. Strong all-stage material receipt is currently discarded by the weak quote projection.",
+          "first_entrance_remaining": "Same-run first W/R/E0 and positive-stage consumers are source-reviewed candidates. Canonical owner integration still must retain original cash/allLaw, early cap2/cmin/curveBill, same global successor budget cap and actual block-price majorants; no new native acceptance.",
           "candidates": [
             {
               "title": "Original slow estimate scale",
@@ -12762,7 +12763,9 @@
             "history": "Election13630-13727, same quote and one install, both mc caps before request and held.",
             "curvature": "Purchased2300-2325, early before blocks/analytic/guard/held; same history supplies H and later ratio/amplitude/base ceilings.",
             "actual_window": "Measured18971-19172 requires real curve, slope cap, high state, actual node/normal/near receipts.",
-            "limitation": "OriginalTightFeedbackHistory cannot simply be coerced to MeasuredQuarticTerminalRun; use same-election receipts and spend_terminal, not another election."
+            "limitation": "OriginalTightFeedbackHistory cannot simply be coerced to MeasuredQuarticTerminalRun; use same-election receipts and spend_terminal, not another election.",
+            "consumer_candidate": "CriticalEmbedding/ThirdBatch09/README.md#same-run-physical-rooms-and-successor-entry-order-at-911ad",
+            "remaining": "Same-run consumer now source-reviewed with original early cap2/cmin/curveBill and single measured/fullRank base; canonical application and native execution remain open."
           },
           "all_stage_material_receipt": {
             "existing": "Measured16383-16453 WeakMaterialQuoteFamily contains Mraw, AllStageMaterialLaw and same-Mraw per-grade quotes.",
@@ -12789,6 +12792,50 @@
             "preconditions": "Actual highObs top and same first reference rows through top0 bought before h0, covers orders<=top.",
             "proof": "Recompute nativeComparisonDemand_high_jets at requested N; only lower_grade the original observation. Project old result from same tuple.",
             "native_result": null
+          },
+          "same_run_actual_windows": {
+            "status": "SOURCE_REVIEWED_CONSUMER_CANDIDATE_UNCOMPILED",
+            "mathematical_ref": "911ad0657cdc0c3bc1a36574b49fdeac5148e619",
+            "archive": "CriticalEmbedding/ThirdBatch09/README.md#same-run-physical-rooms-and-successor-entry-order-at-911ad",
+            "same_package": "OriginalAllStageQuotedGaussianSamplingAt / with_all_stage_material_quotes16630-16662 retains same anchors/cash/scalar/family; old initial history public head discards cash/allLaw.",
+            "early_gates": [
+              "Buy same two-column cap before universal room; use min radius cap2.",
+              "Buy same-room cmin before held; use max oldMinimum cmin.",
+              "Buy curvature earlyBill at max1(J+513) before atPar/mc/request/h0; keep history oldBill distinct."
+            ],
+            "actual_run": "One spend_terminal, then full_rank_quartic_windows returns measured and fullRank at the same base/seeds/width/p/e; curveRun measured is applied to those same doors.",
+            "first_state": "One with_successor_entries result plus first_state_arguments gives same slot/budget/y/read for first and later states. A first-only consumer may instead use installed_first_state once.",
+            "room_partition": "Choose N/P/menu/W once per original point; ofFirstBall preserves P, original samplingRadius r, center y, roomRadius t/4 and physicalGroundCutoff. One on_flight partition at w=t/128 retains original mass, raw/joint/MTJ reports.",
+            "first_width": "For b=32 actual positive flight exponent and amplitude<=1 imply t<=33, hence w<=1, with no new first cap.",
+            "stage_parameters": "Fix params/flight/fee/J before successor budget. Nat cases preserve original first par,32,quote.solvedSourceFees and actual J0 by reduction; do not assert PDE threshold uniform over budget-later arbitrary par.",
+            "empty_manifold_boundary": {
+              "status": "LOCAL_PROOF_AVAILABLE_PUBLIC_FIELD_STILL_REQUIRED",
+              "problem": "Public with_successor_entries amplitude cap is under forall xm:M. It cannot yield a point-free global cap on an empty M.",
+              "repair": "Retain forall k,budget(k+1)<=entries(k+1) from the same original min construction before forall xm. Compose current-stage finiteExitCap_le_uniform; zero uses original h0. No Nonempty M assumption or second budget.",
+              "references": [
+                "Measured2301-2317",
+                "Measured2329-2340",
+                "Measured2350-2356"
+              ]
+            },
+            "positive_stage": {
+              "supplier": "first_gaussian_flight_room14147 supplies run-fixed Kfast before all states. Same cash supplies readers(J+513), ordersJ, gaussianOrdersJ at actual next block grade.",
+              "tested_window": "Reuse same18130 N/P/menu, gain.2 from18139 and quote.TestedHaarFloor/weak_source/coordinate/movement via reached_tested_feedback_window17619; preserve original low-order quote constants and qBound=Mraw.",
+              "same_scalar": "allLaw stage m1 slow chooses unit before actual layout/state; original18959-64 applies this law with same raw jets and labels, yielding keepFloor=true.",
+              "gaussian_choice": "Use original quote.gaussian (no order parameter) for every damping. Higher GaussianJets/JointCoefficientPrice do not depend on rate/value, so same cash's higher jets compose with original quote.lambda/value without choice equalities.",
+              "forcing": "physicalDemandJetFee_at_entry uses the fixed stage physicalDemandJetFee; its actual-demand jet is separate from MTJ's difference jet.",
+              "admits_band": "If required, also pay32*h^eta<=flight; firstflight32 follows from h<=1. Smaller successorflight uses original threshold at that stage."
+            },
+            "remaining": [
+              "Actual application in owner's canonical factory and native build/type/axiom gate.",
+              "Keep allLaw/cash and global successor cap in the same output or same internal consumption.",
+              "Prove real preselected block comparison/movement/velocity majorants; density-floor consumption of a later unit is not that proof."
+            ],
+            "new_files": 0,
+            "new_nodes": 0,
+            "new_public_names": 0,
+            "new_native_requests": 0,
+            "accepted_proofs_added": 0
           }
         }
       }

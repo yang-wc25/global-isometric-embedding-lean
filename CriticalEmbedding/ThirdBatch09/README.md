@@ -12814,6 +12814,148 @@ PhysicalMixedBlockPrices' physicalMixedSite definition assigns atlas/window/clos
 
 The curvature's public receipt currently asks for a MeasuredQuarticTerminalRun. OriginalTightFeedbackHistory alone does not contain its actual normal/shape receipts. Use the same-election rooms/column prices and one spend_terminal, with the existing early, ratio, amplitude and base caps all paid before their corresponding choices. The original elect_full_quartic_measured_terminal helper would re-elect chosen; it cannot be used to identify two histories. A smaller curvature consumer may reuse the same prefix and funded-window facts actually used in Purchased2300's body, but cannot thereby manufacture the missing physical shape and node receipts.
 
+### Same-run physical rooms and successor entry order at 911ad
+
+This is an implementation handoff on the fixed mathematical draft 911ad0657cdc0c3bc1a36574b49fdeac5148e619, not a native result. The original proof, reuse and audit agents checked the same source; root also read the public heads and the actual budget, room and price consumers. No canonical Lean source, public export, accepted node or build request changes here.
+
+The actual first-window consumer can retain one installation throughout. The existing suppliers have the following required order:
+
+| Choice | Existing source and exact use |
+|---|---|
+| Same preferred program and weak book | Measured16970–85 supplies the same live/rotation, positive metric, geometry, volume Haar instances and nativeSamplingUnitBall compactness/mass. Use original_weak_gaussian_sampling_entrance16711 once; do not run another election merely to get these inputs. |
+| Two-column cap before room | Prepaid412–13 buys cap₂/smoothTwo from the original g/atlas/j₀/tol. At Election13653 give min radius cap₂; pass room≤radius to the one atRoom and retain room≤cap₂ for Measured3197. |
+| Same strong material package | Measured16630–62 already packages the same book/anchors/fit/cash/physical/gamma/scalar/WeakMaterialQuoteFamily. Consume it once inside the strengthened first factory. Current Election13647's weaker public output does not recover its discarded cash or allLaw. |
+| Actual curvature fee before h₀ | Purchased2300 at I=max 1 (J+513), with the same collar/rooms/charge, supplies earlyBill. Pass earlyBill to the existing atPar before mc/request/h₀. The later history's oldBill is a separate fee. |
+| Room prices before held | Prepaid425–50 buys cmin/summer on those same rooms and charge. Give max minimum cmin before the universal held choice. Keep the original ambient weak field separate from the template WeakFloor proof. |
+| Same schedule and actual base | One original pick uses the minimum of the external, numerical schedule and curvature ceilings for τ and A; the same atA supplies graphη/u/pl. Intersect the requested base bound with the curvature bmax. None of these steps revises h₀. |
+| One measured and full-rank run | One OriginalTightFeedbackHistory.spend_terminal1922 feeds PricedQuarticTerminalHistory.full_rank_quartic_windows3171. Its one atBase returns measured and fullRank for the same seeds/base/width/p/e. Apply curveRun to measured and then to the doors from that fullRank. |
+| Actual first W | installed_first_state2178, or the single successor-budget route below, gives actual standard/high-order/normal/node/near receipts. Measured18971 consumes these and the same quote/earlyBill/band. The first quartic order pays I+1 through native_quartic_moment_orders; no arbitrary high-order state is inferred from shapeOrder. |
+
+The smallest same-package opening is the existing strong one. These are context-dependent Lean consumer fragments, not standalone compiled declarations:
+
+```lean
+  obtain ⟨orbit,recover,rank,book,δ₁,hδ,small,A,fit,cash,physical,hp,γ,hγ,
+      scalar,hscalar,quoteFamily⟩ :=
+    sample.with_all_stage_material_quotes (rawSmooth:=rawSmooth) tolPos charts fields.1
+      hd hsf hds solved.2.1 compact
+  obtain ⟨Mraw,MrawPos,allLaw,byGrade⟩ := quoteFamily
+  -- After the original chosen family is selected exactly once:
+  obtain ⟨quote,qBound⟩ := byGrade (chosen.block 1).grade
+```
+
+If only the first window is needed, installed_first_state returns one slot before all centers. If first and successor windows must share slot, budget and coordinates, use with_successor_entries once instead. At the same returned centers/budget, first_state_arguments gives the actual first state. The same atPoint/read is retained for the later stages:
+
+```lean
+  obtain ⟨small,budget,limits,zero,amount,table,atPoint⟩ := atCenters centers
+  obtain ⟨standard,amp,exit,low,elliptic,vanishes⟩ :=
+    OriginalInstalledCorrectionAt.first_state_arguments installed centers small budget zero
+  obtain ⟨y,coord,inner,hx,read⟩ := atPoint xm
+  let h₀ := installedQuarticAmplitude atlas chosen initial room positive
+  let spec := installedQuarticAmplitude_spec atlas chosen initial hp room positive
+  let state := PhysicalIterationState.first (n:=n) (M:=M) h₀ spec.1 spec.2.1
+  obtain ⟨cap0,order0,rank0,near0⟩ := read 0 state standard amp.le exit low
+  have firstGeometry := amp.le.trans geometryPaid
+  have firstDensity := amp.le.trans sourcePaid
+```
+
+Here the extra cap precedes order0 in with_successor_entries; installed_first_state has no such extra cap in its per-point tuple. SignedIteration, QuarticIteration and the installed-first-state tuple shapes must not be mixed. For an entire family of points, choose y/coord/inner/hx/read once from this atPoint, then specialize the same read at zero.
+
+#### Original N/P/menu/W into one R/E₀
+
+For each xm, point xm below is exactly the report at Measured19053–79 from that same first state. Its first existential is the proof that t is positive. The subsequent projections are fixed by the actual report, not by another invocation of the window theorem:
+
+```lean
+  let N (xm:M) := (point xm).choose_spec.choose
+  have nf (xm:M) := (point xm).choose_spec.choose_spec
+  let P (xm:M) := (nf xm).2.2.2.2.2.choose
+  have pf (xm:M) := (nf xm).2.2.2.2.2.choose_spec
+  let menu (xm:M) := (pf xm).2.2.2.choose
+  have mf (xm:M) := (pf xm).2.2.2.choose_spec
+  let W (xm:M) := (mf xm).2.choose
+  have wr (xm:M) := (mf xm).2.choose_spec
+```
+
+Use ofFirstBall2012 with N/P, the original coordinate inverse, nf stress/metric, menu.radius, pf forcing, the original Haar/compact instances, pf.window, and wr's source/signed report. It sets R.packet=P, R.center=y, R.radius=t/4 and the same physicalGroundCutoff. The sampling identity remains P.samplingRadius=r. It is never replaced by t/128.
+
+At the first stage b=32, the actual positive flight exponent and state.amplitude≤1 give t≤33. Thus w=t/128≤1 without buying a third first amplitude cap. The old direct observer/PDE route also remains available. Obtain the original partition just once:
+
+```lean
+  obtain ⟨E₀,kept,bumps⟩ := exists_reached_gaussian_partition_on_flight
+    R (w:ℝ) w.property wOne
+    (fun xm => by rw [radiusR xm]; change t/4=32*(t/128); ring)
+  let O := fun i : ↥E₀.labels => (E₀.equation R i).domain
+  let mN (i:↥E₀.labels) := Fintype.card ↥((menu i.val).active)
+  let slots (i:↥E₀.labels) : Fin (mN i)≃Fin (R i.val).packet.count :=
+    (menu i.val).slots anchors (hx i.val) _ _ _
+  have nBound (i:↥E₀.labels) : mN i≤count := by
+    have c : Fintype.card (Fin (mN i))=Fintype.card (Fin (R i.val).packet.count) :=
+      Fintype.card_congr (slots i)
+    simp only [Fintype.card_fin] at c
+    exact c.le.trans ((menu i.val).count_uniform anchors (hx i.val) _ _ _)
+```
+
+The retained wr fields are, in order, buffered/domain/signed/rawJet/damping/joint/mean. In particular rawJet is wr.2.2.2.1, joint is wr.2.2.2.2.2.1, and mean is wr.2.2.2.2.2.2. Restrict rawJet, W.cost and W.margin to O using R.subset and W.domain=P.window. The joint field permits every Z⊆P.window, not only O. menu.product_mass_bounds gives the same unnormalized law₀ and sheet-density bounds. Rewrite damping along menu.radius. Apply mean with the same geometry, slope, fine parameter, phase/wavelength and observed.prices0.1. Its width is the native square-root band v, whereas raw/joint estimates use w. These are the exact arguments of the existing 17-line fixed-fee consumer above.
+
+#### Successor parameters, budget and the empty manifold
+
+Measured19340 chooses budget before19394 universally quantifies geometric par. That geometric statement does not supply a parameter-independent physicalSharedDensityEntry: the latter explicitly uses par.β+par.η. Fix the actual parameter/flight/fee family before making the successor budget. Preserve the already-paid four first values by construction:
+
+```lean
+  let params : (s:ℕ) → PhysicalFeedbackParameters n s
+    | 0 => par
+    | k+1 => nextParams k
+  let flight : ℕ → ℝ
+    | 0 => 32
+    | k+1 => nextFlight k
+  let fee : ℕ → ℕ → ℝ×ℝ
+    | 0 => quote.solvedSourceFees geometry
+    | k+1 => nextFee k
+  let Jstage (s:ℕ) := quarticFeedbackBase (chosen.block (s+1)).grade
+    (nativeGridFeedbackDepth n s) (0:Fin 2).castSucc+3
+  let densityEntry (s:ℕ) :=
+    physicalSharedDensityEntry (params s) (flight s) atlas.radius (fee s) (Jstage s)
+  let entries (s:ℕ) := min (geometryEntry s) (densityEntry s)
+```
+
+Each nextFee must be the actual computed physicalSolvedSourcePrices at that stage, using the fixed physicalDemandJetFee atlas s (Jstage s), the same geometry/book/scalar, and the actual slow/joint/count/mass/rate/value data. An arbitrary numerical table only buys a numerical threshold. No uniform positive infimum of the entries is required. The stage-zero entry is not retroactively imposed on h₀; the original first sourcePaid already pays densityEntry 0 by definitional equality.
+
+There is one real empty-manifold issue in the existing public budget interface. Measured2306–17 places the amplitude≤entry conclusion under ∀xm:M. If M is empty, that does not give a global amplitude bound for the common forcing/partition consumer. The same proof already defines budget k=if k=0 then old k else min (old k) (entries k). Retain its right bound in the same strengthened result, before ∀xm; do not add Nonempty M and do not select another budget:
+
+```lean
+  have capLater (k:ℕ) : budget (k+1)≤entries (k+1) := by
+    simpa only [budget,if_neg (Nat.succ_ne_zero k)] using
+      min_le_right (old (k+1)) (entries (k+1))
+  have laterEntry := inExit.trans
+    ((finiteExitCap_le_uniform atlas chosen budget room positive (k+1)).trans
+      ((min_le_left _ _).trans (capLater k)))
+  have laterDensity := laterEntry.trans (min_le_right _ _)
+```
+
+This is a local strengthening of the original min construction, not yet a returned field of the public911ad theorem. Existing weak callers may erase it. The finiteExitCap index here is the current stage k+1; the separate stage+1 in Measured2342 belongs to the reference table's next entrance. The zero case uses the original h₀ bound. This supplies a uniform amplitude implication even on an empty M.
+
+#### Positive-stage material and Gaussian prices from the same book
+
+At Measured14147, first_gaussian_flight_room supplies one Kfast on the installed run before any stage/state/center. For each actual stage and next-block grade, use the same cash to buy readers(J+513), orders J and gaussianOrders J. The old zero-stage quote.jets_reader is not a higher-stage receipt. Keep quote.M₀/K₀/K₁/price/η, their original low-order proofs, and qBound=Mraw for the tested window.
+
+Keep the one N/P/menu selected at18130. Its actual two-sided frame theorem at18139 gives (gain v).2, the norm identity required by reached_tested_feedback_window17619. The old18146 caller uses the other component and WholeHaarFloor; it must not be invoked on TestedHaarFloor. Use quote.floor/weak_source/coordinate/movement and that same norm identity to obtain W with the same Mraw and gamma/2. Then the existing raw_spatial_price and common_coefficient_price apply to this W.
+
+The strongest same-scalar step is local and already has the correct quantifiers:
+
+```lean
+  obtain ⟨unit,unitLaw⟩ := allLaw stage m₁ (fun _ => slow) (fun _ => slowOne)
+  have applyMean : anchors.LayoutMaterialStageLaw stage J scalar (fun _ => slow) unit
+      (max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1) (γ/2) := by
+    simpa only [qBound] using unitLaw
+```
+
+Use the original18959–64 material consumer with the same menu, layout, labels and raw jets, now with applyMean; it gives the actual P.PhysicalMeanPrice with keepFloor=true. The actual demand tensor jet remains a separate physicalDemandJetFee_at_entry obligation. For arbitrary positive flight, the observer component of densityEntry gives w≤state.width*h^epsilon≤1 and the buffer; the fixed-fee density consumer itself already quantifies over every stage.
+
+No equality between independent Gaussian price choices is needed. quote.gaussian is GaussianBounds with no J parameter, so it remains valid for every later W. GaussianJets and JointCoefficientPrice have a J parameter but no Gaussian rate/value parameter. Consequently keep quote.λ/value and explicitly use quote.gaussian for damping, while buying higher-order GaussianJets from the same cash. Keep these exact rate/value constants in fee and shared_density_at_prepaid_entry. A different cash-selected rate is optional only if damping, fee and the final consumer are all changed together; qBound does not prove such an equality.
+
+If the later consumer also needs admitsBand, its separate condition is 32*h^eta≤flight. At first flight=32 this follows from h≤1, preserving h₀. For later flight<32 use the existing positive fixedSourceThreshold in that successor's min entry. Density positivity alone is not an admitsBand proof.
+
+Remaining implementation/gate boundary: carry the existing strong package into the actual mainline factory; apply these same-run consumers there; retain the global successor cap; and pay the actual preselected block comparison/movement/velocity bounds required by PhysicalMixedBlockPrices and PhysicalPricedQuarticChain. A unit chosen after the installation is early enough for the density-floor consumer, but this does not prove those separate block-price majorants. All candidate applications here remain UNCOMPILED. MTJ44 and ExactTheorem1 retain their previously recorded status.
+
 ### Optional higher-order same-tail extension
 
 The actual first quartic stage has sufficient purchased order via physical_first_curvature_grade and native_quartic_moment_orders. No additional arbitrary top is needed for that specific use. The retained plan below addresses a later mixed observation/width consumer only if its required k+q exceeds the original purchased J. Merely increasing shapeOrder, or obtaining quotes for all m1, does not increase the actual correction class or the raw/joint prices of an already chosen state.
