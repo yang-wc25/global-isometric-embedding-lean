@@ -145,7 +145,13 @@ private theorem retainedIntrinsicBudget.scale {protectedNames : Finset (Fin q)} 
     cases h : (Fintype.equivFin (RetainedSpecialName protectedNames e s)).symm i with
     | inl j => simpa only [read,c,retainedReading,h,Sum.elim_inl] using intrinsicSquare_const_mul (F j.val) (hf _) (a _) x
     | inr j => simpa only [read,c,retainedReading,h,Sum.elim_inr] using intrinsicSquare_const_mul (opt j.val) (ho _) (d _) x
-  simp_rw [hsq]
+  let rows := fun i => intrinsicScalarSquare (I := I)
+    (retainedReading protectedNames e s (fun i x => a i*F i x) (fun i x => d i*opt i x) i) x
+  let scaled := fun i => c i^2 • intrinsicScalarSquare (I := I) (read i) x
+  have rows_eq : rows = scaled := funext hsq
+  change Module.finrank ℝ (Fintype.linearCombination ℝ rows).ker ≤ loss
+  rw [rows_eq]
+  dsimp only [scaled]
   rw [scaledRowKernel_finrank (fun i => c i^2) (fun i => pow_ne_zero _ (hc i))]
   exact hb e he s hs x
 
@@ -183,7 +189,7 @@ theorem compact_funded_integer_relation_window [CompactSpace M] (pos : 0 < n)
   refine ⟨J,hJ,hbase,?_⟩
   intro z m hz center
   let v : W := ((z.normalized axis,z.normalizedShift),m)
-  let s := oldBatchScale z.oldScale₁ z.oldScale₂
+  let s : OldLine n → ℝ := oldBatchScale (n := n) z.oldScale₁ z.oldScale₂
   let a (j : Fin 2) := (z.masterScale j : ℝ)
   let sc (i : Fin q) := heldScalarScale s a (name i)
   have hs (l : OldLine n) : s l ≠ 0 := (oldBatchScale_pos z.oldPositive.1 z.oldPositive.2 l).ne'

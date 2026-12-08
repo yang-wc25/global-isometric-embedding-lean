@@ -1,0 +1,399 @@
+import CriticalEmbedding.Coefficients.NativeGaussianCrossingRows
+
+/-! Ordinary Gaussian spectra at an elected physical high group. The two
+position and velocity matrices are evaluated in the original tangent
+basis at this mark. Their ordinary rows are transported along a single
+angular chart of the original compression. -/
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Freq" => Frequency (n/20)
+local notation "Arr" => FourColumnFamily n Amb
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
+  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+local notation "G" => (Probe D.atlas → ℝ)
+local notation "EC" => EnergyColumnSpace Amb
+local notation "Slo" => M × Icc lo hi
+local notation "Marks" => PaidMark n M lo hi
+local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
+local notation "Read" => ambientRead D raw z sf ds
+local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "UnitSlow" => M × Pulse
+local notation "UnitMark" => UnitSlow × Angles
+local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
+local notation "Label" => Fin (4*n)
+local notation "axis" => fundedTorusAxis n
+local notation "recv" => fundedReceiver D.name
+local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow D raw z sf ds
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+local notation "ℓ" => sprayLabel n
+local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+
+local notation "SF" => SymmetricSquare Model
+local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
+
+local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
+local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
+local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
+local notation "Cov" => (Model →L[ℝ] ℝ)
+local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
+local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+
+
+local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
+local notation "Site" => RetainedSite n (D.beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε
+
+
+open CriticalEmbedding.SignedPencils
+open CriticalEmbedding.SignedPencils.P03
+open SignedPencilScratch MeasureTheory
+open scoped MeasureTheory
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
+
+section Patch
+variable {D raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
+variable (P : Patch ord radius B μ)
+local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
+local notation "Point" P => (ChartSpace×Velocities P)
+local notation "BaseOp" P => (P.compression P.center)
+local notation "ModelKer" P:arg => (BaseOp P).ker
+local notation "Split" P => supportedRankKernelCoordinates (BaseOp P)
+local notation "Slots" => FourCompletionSlots 96 (n-4*96)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+
+private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+
+
+local notation "Kmark" s:arg => sprayMark ord (μ s.1)
+local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+
+local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
+local notation "Dim" => (n-(pencilTestDim 96 n+1))
+
+local notation "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
+local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
+  P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode q,x) hx) imm
+local notation "G" => Fin (n/(17*96))
+local notation "NativeKer" => materialAmbientKernel D raw z m ρ sf θ d ds ε δ C code (f := f)
+
+local notation "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (op).ker)
+
+local notation "Table" => (Fin 2 → Fin 96 → Fin 96 → ℝ)
+
+local notation "Moving" => MovingOriginalStressMarks D raw z m ρ sf θ d ds ε δ C code (f := f)
+  (lo := lo) (hi := hi) radius B
+local notation "Foot" y:arg => ((y).val.1,((y).val.2.1.proj,(y).val.2.2))
+local notation "AtMark" t:arg => sprayMark ord (μ t)
+
+
+
+
+open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
+open scoped ComplexOrder Matrix.Norms.Elementwise
+
+section Program
+
+variable {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
+  {imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)}
+  {onto : Surjective (AtCompression q a ha imm)} {τ : (AtCompression q a ha imm).ker}
+  {sign : ℝ} {plane : Submodule ℝ Cov} {pivot : CubicWitnessPivot Cov ℝ}
+  {F : RegularSignedGroupFamily (Forms b P (MarkAt q a)) (AtCompression q a ha imm) onto τ sign plane
+    (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n}
+
+local notation "C₀" => AtCompression q a ha imm
+local notation "Z" => Zraw C₀
+local notation "mark₀" w:arg => MarkAt (w).1.1 (w).1.2
+local notation "k₀" w:arg => sprayMark ord (μ (w).1.2)
+local notation "W_at" w:arg => Forms b P (mark₀ w)
+local notation "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
+variable {b P}
+
+
+local notation "Y_at" w:arg h:arg => CubicKernelCoordinates (Module.Dual ℝ (C_at w h).ker)
+local notation "Tang" => (plane⊓pivot.read.ker)
+local notation "AtStress" w:arg hx:arg => P.varyingStressEquiv b q a ha (w).1.1 (w).1.2 hx imm
+local notation "Native" w:arg hx:arg => P.nativeStressAtMark b (w).1.1 (w).1.2 hx imm
+local notation "RieszAt" w:arg hx:arg => originalOpeningRiesz (W_at w) (C_at w hx)
+local notation "Cot" w:arg hx:arg => P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (w).1.1,(w).1.2) hx)
+
+
+
+local notation "Two" => (Fin 2 → ℝ)
+
+/-- Read the actual two ordinary tensors against the physical directions.
+The two matrices use the same material tangent and normal frames. -/
+def MaterialKernelPatch.openedReadTables (P : Patch ord radius B μ) (b : Basis (Fin n) ℝ Model)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) {h e : ℕ}
+    (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (basis : Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
+    (u : Cov) (r : Fin 2 → Cov)
+    (l : Fin 2 → CubicKernelCoordinates (Module.Dual ℝ (AtCompression p x hx imm).ker)) :
+    (Two →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ) × (Two →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ) :=
+  let k := μ x
+  let co := P.cotangentReindex (MarkAt p x) (P.within_support (materialRawDecode p,x) hx)
+  let T := fun i => (P.nativeStressAtMark b p x hx imm
+    ((originalOpeningRiesz (Forms b P (MarkAt p x)) (AtCompression p x hx imm)).symm (l i))).val
+  let col := materialMarkColumn (f := f) ord radius B k p
+  (physicalPairMap fun ν => positionColumns basis (fun i => originalStressTangent k.1.1 (T i) (co (r ν))),
+   physicalPairMap fun ν => covectorColumns basis (fun i => physicalFastCovector D raw z sf d ds δ C code
+     k.1.1 (T i) k.2 col names normal (P.gaussianNormalRead p x hx names normal u (r ν))))
+
+/-- The sign and all the kinetic quantities refer to the original
+covectors and the actual material stress at the nominated mark. -/
+def MaterialKernelPatch.RawSignedProgram.ordinarySpectrumAt (L : P.RawSignedProgram b q a ha imm F)
+    (w : Z) (hx : w.1∈P.rawSource) (j : G) {h e : ℕ}
+    (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
+    (basis : Basis (Fin n) ℝ (TangentSpace IM (μ w.1.2).1.1)) : Prop :=
+  let u := L.u j w
+  let τ' := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
+  let nat := Native w hx
+  let cot := Cot w hx
+  let k := k₀ w
+  let K := NativeKer radius B (materialRawDecode w.1.1) k
+  ∃ (ψ : ℝ×ℝ → Tang) (r : ℝ×ℝ → Fin 2 → Cov) (l : ℝ×ℝ → Fin 2 → Y_at w hx)
+    (d₂ : Two), (d₂=Pi.single 1 1 ∨ d₂= -Pi.single 1 1) ∧
+      let ξ (v : ℝ×ℝ) := u+(ψ v:Cov)
+      let right (v : ℝ×ℝ) := (rightAt (W_at w) (C_at w hx) (ξ v)).map cot.toLinearMap
+      let left (v : ℝ×ℝ) (i : Fin 2) := nat ((RieszAt w hx).symm (l v i))
+      let tab (v : ℝ×ℝ) := P.openedReadTables b w.1.1 w.1.2 hx imm names normal basis (ξ v) (r v) (l v)
+      (∀ t,ξ (0,t)=u ∧ r (0,t)=L.right j w) ∧
+      ∀ α : ℝ,0<α → OriginalOpeningSpectrum (fun y => (tab y).1) (fun y => (tab y).2)
+        ![Pi.single 0 (1:ℝ),d₂] (fun y => ξ y∈plane ∧ pivot.read (ξ y)=1 ∧
+        0<sign*originalSquare (I := IM) k.1 (cot (ξ y)) (nat τ').val ∧ finrank ℝ (right y)=2 ∧
+        (∀ i,cot (r y i)∈right y) ∧ (∀ η,η∈right y ↔ ∀ Q : K,originalPolarRow k.1 (cot (ξ y)) η Q.val=0) ∧
+        (∀ i η,originalPolarRow k.1 (cot (ξ y)) η (left y i).val=0) ∧
+        Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (ξ y))) α
+
+theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_of_winning_group
+    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
+    (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (basis : (x : ChartSpace) → Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
+    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
+    (good : let pair := L.gaussianMatrices b P names normal basis w j
+      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
+      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
+      9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    L.ordinarySpectrumAt w hx j names (normal w.1.2) (basis w.1.2) := by
+  classical
+  let nat := Native w hx
+  let cot := Cot w hx
+  let riesz := RieszAt w hx
+  let k := μ w.1.2
+  let u := L.u j w
+  let v₀ := L.right j w
+  obtain ⟨base,identified,openRows⟩ := L.ordinary_opening_of_schur w hw hx j schur
+  let ref : Fin 96 → Y_at w hx := fun i => riesz (base i).val
+  obtain ⟨X,V,entries⟩ := P.opening_gaussian_entries b hf w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+  let T₀ := openingReadTable X v₀ ref
+  let V₀ := openingReadTable (fun i => V i u) v₀ ref
+  let pair := L.gaussianMatrices b P names normal basis w j
+  have original (i : Fin 96) : (nat (riesz.symm (ref i))).val=
+      P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hx (L.left j w i) := by
+    rw [show riesz.symm (ref i)=(base i).val from riesz.symm_apply_apply _]
+    change (P.nativeStressAtMark b w.1.1 w.1.2 hx imm (base i).val).val=_
+    simpa only [P.nativeStressAtMark_eq_tensor b w.1.1 w.1.2 hx imm (base i).val,identified i,
+      MaterialKernelPatch.gaussianLeftTensor]
+  have pairEq : pair=P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx u v₀ (L.left j w) := by
+    simp only [pair,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,dif_pos hx,u,v₀]
+  have basisRead (ν : Fin 2) : T₀ (Pi.single ν 1)=pair.1 ν ∧ V₀ (Pi.single ν 1)=pair.2 ν := by
+    rw [pairEq]
+    constructor
+    · change physicalPairMap _ (Pi.single ν 1)=_
+      rw [physicalPairMap_single]
+      ext i t : 1
+      exact (entries i u (v₀ ν) (ref t)).1.trans (congrArg
+        (fun Q => (basis w.1.2).coord i (originalStressTangent k.1.1 Q (cot (v₀ ν)))) (original t))
+    · change physicalPairMap _ (Pi.single ν 1)=_
+      rw [physicalPairMap_single]
+      ext i t : 1
+      exact (entries i u (v₀ ν) (ref t)).2.trans (congrArg
+        (fun Q => physicalFastCovector D raw z sf d ds δ C code k.1.1 Q k.2
+          (materialMarkColumn (f := f) ord radius B k w.1.1) names (normal w.1.2)
+          (P.gaussianNormalRead w.1.1 w.1.2 hx names (normal w.1.2) u (v₀ ν)) (basis w.1.2 i)) (original t))
+  let e₂ := fun ν : Fin 2 => Pi.single ν (1:ℝ)
+  have high : (let T := physicalRightColumns T₀ e₂
+                let A := physicalRightColumns V₀ e₂
+                9≤((phaseRowGram T A).map Complex.re).rank ∧
+                  ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms T A i v)) := by
+    change 9≤((phaseRowGram (columnsOfRealImag (T₀ (e₂ 0)) (T₀ (e₂ 1)))
+      (columnsOfRealImag (V₀ (e₂ 0)) (V₀ (e₂ 1)))).map Complex.re).rank ∧ _
+    simpa only [physicalRightColumns,e₂,(basisRead 0).1,(basisRead 1).1,(basisRead 0).2,(basisRead 1).2] using good
+  obtain ⟨d₂,hd₂,a₀,c₀,c₁,ind,cross⟩ := elect_original_crossing_rows T₀ V₀ high
+  let oriented := ![Pi.single 0 (1:ℝ),d₂]
+  obtain ⟨ψ,r,l,center,centralL,opened⟩ := openRows a₀ c₀ c₁ ind
+  let ξ (v : ℝ×ℝ) := u+(ψ v : Cov)
+  let T (v : ℝ×ℝ) := openingReadTable X (r v) (l v)
+  let Vel (v : ℝ×ℝ) := openingReadTable (fun i => V i (ξ v)) (r v) (l v)
+  let rawTables (v : ℝ×ℝ) := P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2) (ξ v) (r v) (l v)
+  have matrices (v : ℝ×ℝ) : T v=(rawTables v).1 ∧ Vel v=(rawTables v).2 := by
+    constructor
+    · apply (Pi.basisFun ℝ (Fin 2)).ext
+      intro ν
+      change physicalPairMap _ (Pi.single ν 1)=physicalPairMap _ (Pi.single ν 1)
+      simp only [physicalPairMap_single]
+      ext i t : 1
+      exact (entries i (ξ v) (r v ν) (l v t)).1
+    · apply (Pi.basisFun ℝ (Fin 2)).ext
+      intro ν
+      change physicalPairMap _ (Pi.single ν 1)=physicalPairMap _ (Pi.single ν 1)
+      simp only [physicalPairMap_single]
+      ext i t : 1
+      exact (entries i (ξ v) (r v ν) (l v t)).2
+  have weights (v : Fin 96 → ℝ) : riesz (base.equivFun.symm v).val=∑ i,v i • ref i := by
+    rw [base.equivFun_symm_apply]
+    simp only [Submodule.coe_sum,Submodule.coe_smul,map_sum,map_smul,ref]
+  have cent (t : ℝ) : ξ (0,t)=u ∧ r (0,t)=v₀ ∧
+      l (0,t)=![∑ i,a₀ i • ref i,∑ i,(c₀+t • c₁) i • ref i] := by
+    refine ⟨(center t).1,(center t).2,?_⟩
+    funext i
+    have hh := congrFun (centralL t) i
+    fin_cases i
+    · change nat (riesz.symm (l (0,t) 0))=nat (base.equivFun.symm a₀).val at hh
+      rw [←weights]
+      exact (riesz.apply_symm_apply _).symm.trans (congrArg riesz (nat.injective hh))
+    · change nat (riesz.symm (l (0,t) 1))=nat (base.equivFun.symm (c₀+t • c₁)).val at hh
+      rw [←weights]
+      exact (riesz.apply_symm_apply _).symm.trans (congrArg riesz (nat.injective hh))
+  have sm : ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),ContDiffAt ℝ ∞ ξ y ∧
+      (∀ i,ContDiffAt ℝ ∞ (fun z => r z i) y) ∧ ∀ i,ContDiffAt ℝ ∞ (fun z => l z i) y := by
+    filter_upwards [opened] with y hy
+    exact ⟨contDiffAt_const.add (Tang.subtypeL.contDiffAt.comp y hy.1),hy.2.1,hy.2.2.1⟩
+  obtain ⟨pSmooth,vSmooth,matched⟩ := opening_gaussian_germs X V ξ r l u v₀ ref a₀ c₀ c₁ cent sm oriented
+  have peq : T=fun y => (rawTables y).1 := funext fun y => (matrices y).1
+  have veq : Vel=fun y => (rawTables y).2 := funext fun y => (matrices y).2
+  refine ⟨ψ,r,l,d₂,hd₂,center,?_⟩
+  intro α hα
+  change OriginalOpeningSpectrum (fun y => (rawTables y).1) (fun y => (rawTables y).2) oriented _ α
+  rw [←peq,←veq]
+  refine buy_original_opened_spectrum T Vel oriented (physicalRightColumns T₀ oriented) (physicalRightColumns V₀ oriented)
+    a₀ c₀ c₁ α hα _ ?_ cross pSmooth vSmooth (.of_forall matched)
+  filter_upwards [opened] with y hy
+  intro nz
+  obtain ⟨_,_,_,plane,gauge,positive,rights,rightAll,leftAll,sur,rank⟩ := hy
+  exact ⟨plane,gauge,positive,rank nz,rights,rightAll,leftAll,sur⟩
+
+end Program
+end Patch
+
+section PhysicalMarks
+
+variable {D raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
+  {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)} {base : Parameter} {sign : ℝ}
+local notation "At" => MovingOriginalStressMarks D raw z m ρ sf θ d ds ε δ C code (f := f)
+  (lo := lo) (hi := hi) radius B
+local notation "Names" => completeOutputOrder D.beforePulse (n-1)
+local notation "Pick" P p a => (a,((P).rawRead (p,a)).2)
+local notation "OpAt" P p a ha => (P).cubicCompression b p (Pick P p a)
+  ((P).within_support (materialRawDecode p,a) ha) imm
+private local instance ordinaryMarkFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+/-- At a winning original unit mark, retain the physical chart and
+stress identification when buying the ordinary spectrum. All Gaussian
+rows and their angular continuation use the candidate that reached
+this mark. -/
+theorem OriginalGaussianUnitAt.ordinary_spectrum (y : At)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (success : OriginalGaussianUnitAt b D raw z m ρ sf θ d ds ε δ C code ord radius B imm base sign y) :
+    ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (base,a)∈P.rawSource),
+      let s := Pick P base a
+      let cmp := OpAt P base a ha
+      ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (piv : Fin (finrank ℝ Cov)),
+        finrank ℝ plane=n/9 ∧
+        ∃ (F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b s)) cmp onto τ sign plane
+            (Submodule.span ℝ (range (P.cubicBeta s))) (originalMaterialPivot piv) (P.cubicBeta s) (P.cubicMask s) n)
+          (L : P.RawSignedProgram b base a ha imm F) (w : P.rawSource × CubicKernelCoordinates cmp.ker) (j : Fin (n/(17*96))),
+          (w.1.val,w.2)∈L.region ∧ P.movingStressMarkMap b base a ha imm w=y ∧
+          L.ordinarySpectrumAt (w.1.val,w.2) w.1.property j Names
+            (originalGaussianBasis (f := f) imm (μ w.1.val.2).1.1) (originalGaussianTangent b (μ w.1.val.2).1.1) := by
+  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w,mem,hit,j,schur,_,rank,ind,_⟩ := success
+  let normal := fun x => originalGaussianBasis (f := f) imm (μ x).1.1
+  let coords := fun x => originalGaussianTangent b (μ x).1.1
+  exact ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w,j,mem,hit,
+    L.ordinary_spectrum_of_winning_group (w.1.val,w.2) mem w.1.property j hf Names normal coords schur ⟨rank,ind⟩⟩
+
+end PhysicalMarks
+
+#print axioms MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_of_winning_group
+#print axioms OriginalGaussianUnitAt.ordinary_spectrum
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

@@ -137,7 +137,7 @@ theorem elected_chart_terminal_debit (a : ι) (t t' : M → Pulse) (o : Fin D.be
   unfold terminalDebit
   rw [eqn]
 
-private theorem chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (a : ι)
+theorem chart_reading_smooth (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (a : ι)
     (k : Register n → ℤ) (U : Set Model) (chart : U⊆(atlas.chart a).target) :
     ContDiffOn ℝ ∞ (fun y => (atTable a zeroTime).physicalReading 1 y k) U := by
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (anchor).slow :=

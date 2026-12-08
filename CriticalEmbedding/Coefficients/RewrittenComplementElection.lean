@@ -236,7 +236,7 @@ theorem complement_column_zero (pos : 0 < n)
   funext k
   change paddedSquare f (combination B u) k (.inr (a,j)) = 0
   apply (congrFun (congrFun padded k) (.inr (a,j))).trans
-  change (∑ i, u i • _) k (.inr (a,j)) = 0
+  change (∑ i, u i • R i) k (.inr (a,j)) = 0
   rw [Matrix.sum_apply]
   apply Finset.sum_eq_zero
   intro i _
@@ -340,6 +340,7 @@ private theorem independence_by_zero_extension {F : Type*} [AddCommGroup F] [Mod
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
+set_option maxHeartbeats 800000 in
 /-- At a loss of either raw basic bank the actual remaining scalar
 squares are independent. The raw parameter is common to every mark,
 every old active-line pattern and both banks. The row tests and long
@@ -390,6 +391,7 @@ theorem ae_funded_complements_on_bankLoss (pos : 0 < n) (hn : 9 ≤ n)
   let read (k : key) := fixedFirsts atlas coords f₀ (k.1.1 : M) (act k.1.2 k.2) (slotBase layout c g w) cut b names
   have hall (k : key) := ae_frozen_complement_columns ord w hw' hwidth atlas coords f₀ hf
     (k.1.1 : M) (act k.1.2 k.2) (slotBase layout c g w) hs cut hcut b names
+  run_tac Lean.logInfo "complement common frozen tests"
   filter_upwards [ae_all_iff.mpr hall] with t ht
   intro raw G layout' F sf prog center x hx a hbank tests hlong
   let y := extChartAt I (center : M) x
@@ -415,6 +417,7 @@ theorem ae_funded_complements_on_bankLoss (pos : 0 < n) (hn : 9 ≤ n)
   have hfreeze : (Matrix.of (frozenBasic a (read k (t,y)))).rank < Fintype.card V := by
     rw [hsame]
     exact (baseMat.rank_submatrix (Equiv.refl _) (Fintype.equivFin V).symm).trans_lt hrawloss
+  run_tac Lean.logInfo "complement frozen bank identification"
   have hcolTest := ht k y hy a hfreeze
   let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
   let supply (j : Edge (oldIncidence pos)) := raw (.inr (.inl j))
@@ -434,6 +437,7 @@ theorem ae_funded_complements_on_bankLoss (pos : 0 < n) (hn : 9 ≤ n)
       ((P₁.submatrix id e).submatrix id (Subtype.val : Z → _)).rank = Z.card := by
     rw [← hsamp]
     exact hcolTest Z hc' ha
+  run_tac Lean.logInfo "complement physical sample identification"
   have hrw i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i) := (hf i).add (finiteJetField_contMDiff atlas (coords t) i)
   have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hrw (.inl j))
   have col i (hi : live en i) : (P₁.submatrix id f).col i = P.col i := by
@@ -447,6 +451,7 @@ theorem ae_funded_complements_on_bankLoss (pos : 0 < n) (hn : 9 ≤ n)
     change (∑ s,u s • B s) j i = (∑ s,u s • B s) i j
     simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
     exact Finset.sum_congr rfl fun s _ => congrArg (fun m => u s*m) (mul_comm _ _)
+  run_tac Lean.logInfo "complement supported symmetric relation"
   have physical := (scalar_square_relation layout c G ρ sf supply θ bank prog hG
     (fun i => hrw _) hθ (fun _ _ => hrw _) hpos name x β u).mp hsum
   have actual : combination (actualRows P B) u = 0 :=
@@ -459,6 +464,7 @@ theorem ae_funded_complements_on_bankLoss (pos : 0 < n) (hn : 9 ≤ n)
   have hshort : unrelatedCount (ordinarySlots name) u ≤ 3*n := by
     by_contra! h
     exact hlong u h hsum
+  run_tac Lean.logInfo "complement actual relation and short support"
   have rank : D.rank ≤ 2 := (square_rank_enumeration rfl).trans_le
     (tests.1 u hshort ((evaluate_zero_enumeration rfl rfl).mp hz))
   exact complementary_reduced_zero hn pos e l r hl hr en c hc name o a P₁ u huv hsample
