@@ -56,9 +56,11 @@ private theorem funded_dependent_room_shape_readings
     (J q : ℕ) (tol gainPrice gainTol : ℝ) (htol : 0 < tol) (hGain : 0 < gainTol) :
     ∃ minimum : ℝ, 1 ≤ minimum ∧ ∀ held ≥ minimum, ∀ sh : Room → ShapePrices,
       ∃ cut : ℝ, 0 < cut ∧ cut ≤ 1 ∧
-      ∀ (l : Room) (bg : TerminalBackground Ord (Eu n)) (rt : ℝ),
+      ∀ (l : Room) (Sl : FourPartEntryMaterial (T l) (base l)),
+        Sl.compact = (S0 l).compact → Sl.openSet = (S0 l).openSet →
+        Sl.initial = (S0 l).initial → ∀ (bg : TerminalBackground Ord (Eu n)) (rt : ℝ),
         let data := bg.install (base l) rt
-        let mat := terminalMaterialWithBackground (S0 l) bg rt
+        let mat := terminalMaterialWithBackground Sl bg rt
         ∀ (hist : HistoryPrices)
           (w : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n)) (amp : ℝ),
           FourPartEntryWindow mat J held hist w amp →
@@ -93,7 +95,24 @@ private theorem funded_dependent_room_shape_readings
     (fun l : Room => (resp l)⁻¹) (fun l => (inv_pos.mpr (respPos l)).le)
     (δ := 1) zero_lt_one
   refine ⟨min d response, lt_min hd hResponse, (min_le_left _ _).trans dOne, ?_⟩
-  intro l bg rt data mat hist w amp geo old step slope fr H
+  intro l Sl hK hO hI
+  have sameMaterial {X Y : FourPartEntryMaterial (T l) (base l)}
+      (ec : X.compact = Y.compact) (eo : X.openSet = Y.openSet)
+      (ei : X.initial = Y.initial) : X = Y := by
+    cases X with
+    | mk k o v sep kc oo sub ph ev nn =>
+      cases Y with
+      | mk k' o' v' sep' kc' oo' sub' ph' ev' nn' =>
+        change k = k' at ec
+        change o = o' at eo
+        change v = v' at ei
+        subst k'
+        subst o'
+        subst v'
+        rfl
+  have eS : Sl = S0 l := sameMaterial hK hO hI
+  subst Sl
+  intro bg rt data mat hist w amp geo old step slope fr H
   have smallMu : w.μ ≤ resp l := by
     have h := responseBound w.μ geo.valid.μ_pos.le (slope.trans (min_le_right _ _)) l
     have h' : w.μ / resp l ≤ 1 := by simpa only [div_eq_mul_inv] using h
