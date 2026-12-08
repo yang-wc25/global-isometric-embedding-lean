@@ -159,6 +159,16 @@ private theorem rewritten_ambient_active_card {sAll : ℕ} (pos : 0<n)
     (activeOrdinary_card name w).le.trans hw
   exact counts.trans ((Nat.add_le_add original hA).trans (by omega))
 
+/-- Padding uses a finite sum over the source vertices. Changing that
+enumeration preserves the padding of the same matrix. -/
+private theorem sparse_padding_enumeration {B V : Type*} [Fintype V] {i₁ i₂ : Fintype B}
+    (f : B ↪ V) {P Q : Matrix B B ℝ} (same : P=Q) :
+    (letI : Fintype B := i₁; paddedSquare f P)=
+      (letI : Fintype B := i₂; paddedSquare f Q) := by
+  cases Subsingleton.elim i₁ i₂
+  cases same
+  rfl
+
 /-- Matrix transport is checked once with an abstract layout and
 ambient enumeration, before either is expanded by the sparse-menu proof. -/
 private theorem rewritten_padded_master_equation {sAll : ℕ} (pos : 0<n)
@@ -173,9 +183,16 @@ private theorem rewritten_padded_master_equation {sAll : ℕ} (pos : 0<n)
       (masterEquation layout en (keptScale c o) (name.trans (fullEquiv o)) w h u v') =
     masterEquation layout en c allName
       (ambientCoefficient (nameInclusion o (name.trans (fullEquiv o)) allName) w) h u v' := by
-  exact padded_master_equation (inc:=oldIncidence pos) (I₀:=I₀)
-    (Q:=Quints n) (T:=Triples n) (m:=colors n)
-    layout en c o (name.trans (fullEquiv o)) allName w h u v'
+  let reduced : Fin q ≃ FullName
+      (Name (KeptInc (oldIncidence pos) o) (I₀ ⊕ Moved (oldIncidence pos) o)) (Quints n) (Triples n) :=
+    name.trans (fullEquiv (inc:=oldIncidence pos) o)
+  have raw := padded_master_equation (L:=OldLine n) (A:=RetainedPlanePoint n)
+    (I₀:=I₀) (inc:=oldIncidence pos) (Q:=Quints n) (T:=Triples n) (m:=colors n)
+    (q:=q) (s:=sAll) layout en c o reduced allName w h u v'
+  refine Eq.trans ?_ raw
+  apply sparse_padding_enumeration (vertexEmbedding (inc:=oldIncidence pos) (I₀:=I₀)
+    (Q:=Quints n) (T:=Triples n) (m:=colors n) o)
+  rfl
 
 /-- The sparse padded equation is independent of the choice of ambient
 enumeration. Keeping that enumeration abstract isolates all matrix transport
