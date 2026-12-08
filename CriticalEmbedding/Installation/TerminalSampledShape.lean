@@ -91,6 +91,30 @@ private theorem native_terminal_carrier_frame_smooth
 
 #print axioms native_terminal_carrier_frame_smooth
 
+private theorem native_common_polar_slope_cap {Idx : Type*} [Fintype Idx]
+    (cost : Idx → ShapePrices) :
+    ∃ cap : ℝ, 0 < cap ∧ ∀ i (μ : ℝ), 0 < μ → μ ≤ cap →
+      μ * ((cost i).firsts : ℝ) ≤ (cost i).elliptic / 6 := by
+  classical
+  let b (i : Idx) := (cost i).elliptic / (6 * (1 + ((cost i).firsts : ℝ)))
+  have hb (i : Idx) : 0 < b i := div_pos (cost i).elliptic_pos (by positivity)
+  let menu : Finset ℝ := insert 1 (Finset.univ.image b)
+  have ne : menu.Nonempty := ⟨1,Finset.mem_insert_self _ _⟩
+  have pos (v : ℝ) (hv : v ∈ menu) : 0 < v := by
+    rcases Finset.mem_insert.mp hv with rfl | hv
+    · norm_num
+    · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hv
+      exact hb i
+  refine ⟨menu.min' ne,pos _ (Finset.min'_mem menu ne),?_⟩
+  intro i μ hμ sm
+  have mem : b i ∈ menu := Finset.mem_insert_of_mem (Finset.mem_image_of_mem b (Finset.mem_univ i))
+  have small : μ ≤ b i := sm.trans (Finset.min'_le menu _ mem)
+  have den : 0 < 6 * (1 + ((cost i).firsts : ℝ)) := by positivity
+  have paid := (le_div_iff₀ den).mp small
+  nlinarith only [paid,hμ]
+
+#print axioms native_common_polar_slope_cap
+
 private theorem native_shape_reading_of_heq
     {Reg : Type*} {Lab : Type*} {Donor : Type*} {Copy : Type*}
     [Fintype Lab] [Fintype Donor] [Fintype Copy] {n q J : ℕ}
@@ -1898,6 +1922,111 @@ local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLab
 local notation "actualFrame" a i w => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
 
+open Installation.PulseStageMetricBudget
+
+private theorem old_frame_strength_smooth_of_columns
+    {n p q : ℕ} (fr : OldFrame n p q) {O : Set (CriticalEmbedding.E n)}
+    (hO : IsOpen O) {C : ℝ} (hC : 1 ≤ C)
+    (axisSmooth : ∀ r, ContDiffOn ℝ ∞
+      (fun x => fr.frame x (EuclideanSpace.single r (1:ℝ))) O)
+    (cutSmooth : ∀ r, fr.kind r = .ordinary → ContDiffOn ℝ ∞ (fr.cutoff r) O)
+    (cutRange : ∀ r x, x ∈ O → fr.kind r = .ordinary →
+      0 ≤ fr.cutoff r x ∧ fr.cutoff r x ≤ 1) :
+    ContDiffOn ℝ ∞ (fun x => (fr.frame x).toContinuousLinearMap) O ∧
+    ContDiffOn ℝ ∞ (terminalHeldStrength fr C) O := by
+  have zeroJet {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+      {g : CriticalEmbedding.E n → E} (sm : ContDiffOn ℝ ∞ g O)
+      (bound : ∀ x ∈ O, ‖g x‖ ≤ 1) :
+      JetBudget 0 nativeScale O O g 1 := by
+    refine ⟨sm.of_le (by simp),zero_le_one,?_⟩
+    intro d hd x hx
+    have hd₀ : d = 0 := by omega
+    subst d
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using bound x hx
+  have raw0 : TerminalOldOperatorMaterials 0 O O fr (fun _ => 1) (fun _ => 1) := {
+    basisSmooth := axisSmooth
+    basisJet := fun r => zeroJet (axisSmooth r) (fun x _ => by
+      rw [(fr.frame x).norm_map]
+      have unit : ‖EuclideanSpace.single r (1:ℝ)‖ = 1 := by
+        simpa only [EuclideanSpace.basisFun_apply] using
+          (EuclideanSpace.basisFun (Fin q) ℝ).norm_eq_one r
+      exact unit.le)
+    cutoffSmooth := cutSmooth
+    cutoffJet := fun r hr => zeroJet (cutSmooth r hr) (fun x hx => by
+      obtain ⟨lo,hi⟩ := cutRange r x hx hr
+      simpa only [Real.norm_eq_abs,abs_of_nonneg lo] using hi) }
+  exact ⟨(raw0.unweighted hO Subset.rfl).1,(raw0.held hO Subset.rfl hC).1⟩
+
+#print axioms old_frame_strength_smooth_of_columns
+
+include hh in
+private theorem funded_room_old_frame_strength_smooth
+    (a : M) (center : Model) (start : Local) (j : ℕ) (cost : ShapePrices)
+    (regular : ∀ s, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ s)) :
+    let i := rooms.chart a
+    let e := atlas.chart i
+    let cd := innerData.inChart e
+    let cb := paid.inChart e
+    let Ω := roomAt a
+    let K := coreAt a
+    let w₀ := funded i center start
+    let V := w₀.point ⁻¹' roomBase a
+    let w := workingShapeWindow w₀ V V
+    let fr := actualFrame a i w
+    let axis := fun (r : Fin qFrame) x =>
+      (seeds.critical a (e.symm x) ((EuclideanSpace.basisFun (Fin qFrame) ℝ) r)).val
+    let past := ordinaryPrefix (n:=n) cd cb (physical ∘ (e.symm : Model→M)) width α bCount
+    let post := pulseStep (n:=n) cd cb past pulseWidth αp
+    let traj := realize (n:=n) innerData paid physical width α pulseWidth αp
+    ShapeInputs j K Ω (fun _=>charge) cost w fr →
+    (traj (bCount+1)).InChart post e Ω →
+    (∀ r, ContDiffOn ℝ ∞ (post.read (axis r)) Ω) →
+    ContDiffOn ℝ ∞ (fun y => (fr.frame y).toContinuousLinearMap) w.domain ∧
+    ContDiffOn ℝ ∞ (terminalHeldStrength fr w.C) w.domain := by
+  intro i e cd cb Ω K w₀ V w fr axis past post traj H chart smoothAxes
+  have sub : Ω ⊆ U.patch i := by
+    intro x hx
+    exact (rooms.supported a x (Metric.ball_subset_closedBall
+      (Metric.ball_subset_ball (show rooms.radius a/4 ≤ rooms.radius a by
+        linarith [rooms.positive a]) hx))).1
+  have inChart := (contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)).mono
+    (sub.trans (U.patch_target i))
+  have aff : ContDiff ℝ ∞ w.point := contDiff_const.add (contDiff_id.const_smul (w.scale:ℝ))
+  have carriedValid := (critical_history_valid «D» h₇ innerData columns u height s).mpr valid
+  have carriedDoors := (critical_history_doors «D» h₇ innerData columns u height s
+    width α pulseWidth αp).mpr doors
+  have frameId := realizedRecipeFrame_withColumns names
+    (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
+    fraction strength physical (seeds.critical a) paid.weak paid (seeds.critical_columns a)
+    width α pulseWidth αp (pull i) w.point carriedValid carriedDoors
+  change fr = _ at frameId
+  have axisEq (r : Fin qFrame) : EqOn
+      (fun y => fr.frame y (EuclideanSpace.single r (1:ℝ)))
+      ((post.read (axis r)) ∘ w.point) w.domain := by
+    intro y hy
+    rw [frameId]
+    have op := congrArg (fun T : Target →L[ℝ] Target => T (axis r (w.point y)))
+      (chart.operator_eq (H.valid.material hy))
+    simpa only [axis,EuclideanSpace.basisFun_apply,Function.comp_apply] using op
+  have cutEq (r : Fin qFrame) (ordinary : fr.kind r = .ordinary) :
+      ∃ k : Fin bCount, fr.cutoff r = (fraction k ∘ (pull i)) ∘ w.point := by
+    rw [frameId] at ordinary ⊢
+    rcases tag : names r with k | u
+    · exact ⟨k,by funext y; simp [recipeTerminalFrame,tag]⟩
+    · rcases u with spare | extra <;> simp [recipeTerminalFrame,recipeKind,tag] at ordinary
+  apply old_frame_strength_smooth_of_columns fr H.valid.openDomain H.valid.C_ge
+  · intro r
+    exact ((smoothAxes r).comp aff.contDiffOn H.valid.material).congr (axisEq r)
+  · intro r ordinary
+    obtain ⟨k,hk⟩ := cutEq r ordinary
+    rw [hk]
+    have sm : ContDiffOn ℝ ∞ (fraction k ∘ (pull i)) Ω :=
+      ((donorFraction_smooth χ regular upperSiteLabel k.castSucc).comp_contMDiffOn inChart).contDiffOn
+    exact sm.comp aff.contDiffOn H.valid.material
+  · exact H.cutoff_range
+
+#print axioms funded_room_old_frame_strength_smooth
+
 include hh in
 /-- The actual funded terminal waveform on one room, with one shape witness chosen
 before the material and every observation point. The material fields are transported
@@ -1947,6 +2076,7 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     let fullD := fun l : ℕ => if l=bCount+1 then lastD else pref l
     let fullSl := fun l : ℕ => if l=bCount+1 then αt else historySlope α αp l
     let cost := fundedShapePrices fees hist j bCount qFrame B₀ low hlow column divided axes 2
+    αt*(cost.firsts:ℝ) ≤ cost.elliptic/6 →
     ∃ H : ShapeInputs j K Ω (fun _=>charge) cost w (actualFrame a i w),
       ∀ S0 : FourPartEntryMaterial T0 base,
         S0.compact=K → S0.openSet=Ω → S0.initial=(fun _=>charge) →
@@ -1954,10 +2084,12 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
         ∀ y ∈ V, ∃ app : Endpoint.AppliedLastWaveform (Donor:=Fin bCount) (Copy:=Fin 2)
           T0 (bg.install base rt) S hist cost j qFrame (bCount+1) strength A 0 cap (pulseWidth:ℝ)
           path fullD fullSl e center y terminalWidth,
-          app.window=w ∧ app.frame=actualFrame a i w ∧ HEq app.shape H := by
+          app.window=w ∧ app.frame=actualFrame a i w ∧ HEq app.shape H ∧
+          ContDiffOn ℝ ∞ (terminalCarrierFrame app.window app.frame) app.window.domain ∧
+          ContDiffOn ℝ ∞ (terminalHeldStrength app.frame app.window.C) app.window.domain := by
   classical
   intro i e cd cb Ω K w₀ V w axis past post rec reads axisPrice cutPrice
-  intro zeroTime T0 base Hc bg pref lastD fullD fullSl cost
+  intro zeroTime T0 base Hc bg pref lastD fullD fullSl cost polar
   obtain ⟨H⟩ := funded_measured_shape_in_room
     (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
     (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
@@ -1966,6 +2098,20 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
     a center start j order L B₀ low hL hlow column divided axes hist fees
     regular ranged outer layer solve smoothEnd rateO rateP rateT ratio oneP rec reads axisPrice cutPrice
+  have sub : Ω ⊆ U.patch i := by
+    intro x hx
+    exact (rooms.supported a x (Metric.ball_subset_closedBall
+      (Metric.ball_subset_ball (show rooms.radius a/4 ≤ rooms.radius a by
+        linarith [rooms.positive a]) hx))).1
+  obtain ⟨oldReg,heldReg⟩ := funded_room_old_frame_strength_smooth
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
+    (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors)
+    (core:=core) (copies:=copies) (U:=U) (charge:=charge)
+    (fund:=fund) (cap:=cap) (τ:=τ)
+    a center start j cost regular H (cut_prefix_chart reads.after sub) (fun k => (axisPrice k).1)
+  have carrierReg := CriticalEmbedding.Installation.TerminalSampledShape.native_terminal_carrier_frame_smooth
+    H oldReg polar
   refine ⟨H,?_⟩
   intro S0 hK hO hI S
   have align {K' Ω' : Set Model} {init' : Ev → ℝ}
@@ -1976,11 +2122,6 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     subst init'
     exact ⟨H,HEq.rfl⟩
   obtain ⟨HS,hSame⟩ := align (K':=S.compact) (Ω':=S.openSet) (init':=S.initial) hK hO hI
-  have sub : Ω ⊆ U.patch i := by
-    intro x hx
-    exact (rooms.supported a x (Metric.ball_subset_closedBall
-      (Metric.ball_subset_ball (show rooms.radius a/4 ≤ rooms.radius a by
-        linarith [rooms.positive a]) hx))).1
   have domain : V ⊆ w₀.domain := fun _ hy => sub (H.valid.material hy)
   have toTarget : MapsTo w.point w.domain e.target :=
     fun y hy => U.patch_target i (sub (H.valid.material hy))
@@ -2081,7 +2222,7 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
     applied := stageRead
     sample := sample
     anchor := anchored }
-  exact ⟨app,rfl,rfl,hSame⟩
+  exact ⟨app,rfl,rfl,hSame,carrierReg,heldReg⟩
 
 #print axioms funded_applied_last_waveform_at_room
 
