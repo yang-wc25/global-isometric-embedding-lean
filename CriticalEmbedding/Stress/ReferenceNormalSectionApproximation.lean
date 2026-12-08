@@ -4641,12 +4641,14 @@ theorem exists_global_even_dim_opposite_bubble_pair_in {n : ℕ} {M : Type*}
   let Sg (b : Bool) := ext (S b) (fun m ↦ hor (s m))
   have haway (m : M) (hm : m∉K) (b : Bool) : Ng b m = last ∧ Sg b m = hor (s m) := by
     obtain ⟨_,_,_,_,_,hout,_⟩ := hpair b
-    exact ⟨hOff (N b) _ (fun x hx ↦ (hout x hx).1) m hm,
-      hOff (S b) _ (fun x hx ↦ (hout x hx).2) m hm⟩
+    exact ⟨hOff (N b) (fun _ : M ↦ last) (fun x hx ↦ (hout x hx).1) m hm,
+      hOff (S b) (fun y : M ↦ hor (s y)) (fun x hx ↦ (hout x hx).2) m hm⟩
   have hback (x : PreEu n) (hx : x ∈ κ.target) (b : Bool) :
       Ng b (κ.symm x) = N b x ∧ Sg b (κ.symm x) = S b x := by
-    rw [show Ng b (κ.symm x) = N b (κ (κ.symm x)) from hOn _ _ _ (κ.map_target hx),
-      show Sg b (κ.symm x) = S b (κ (κ.symm x)) from hOn _ _ _ (κ.map_target hx),
+    rw [show Ng b (κ.symm x) = N b (κ (κ.symm x)) from
+        hOn (N b) (fun _ : M ↦ last) (κ.symm x) (κ.map_target hx),
+      show Sg b (κ.symm x) = S b (κ (κ.symm x)) from
+        hOn (S b) (fun y : M ↦ hor (s y)) (κ.symm x) (κ.map_target hx),
       κ.right_inv hx] <;> exact ⟨rfl,rfl⟩
   let H₀ : PreEu (2*n) →L[ℝ] PreStab (2*n) :=
     (WithLp.prodContinuousLinearEquiv 2 ℝ (PreEu (2*n)) ℝ).symm.toContinuousLinearMap.comp
@@ -4673,7 +4675,8 @@ theorem exists_global_even_dim_opposite_bubble_pair_in {n : ℕ} {M : Type*}
     have hnsm := hSmooth (N b) (fun _ ↦ last) hNc contMDiff_const (fun x hx ↦ (hout x hx).1)
     have hssm := hSmooth (S b) (fun m ↦ hor (s m)) hSc hhor (fun x hx ↦ (hout x hx).2)
     have hvalues (m : M) (hm : m∈κ.source) : Ng b m=N b (κ m) ∧ Sg b m=S b (κ m) :=
-      ⟨hOn _ _ _ hm,hOn _ _ _ hm⟩
+      ⟨hOn (N b) (fun _ : M ↦ last) m hm,
+        hOn (S b) (fun y : M ↦ hor (s y)) m hm⟩
     have hxgerm (x : PreEu n) (hx : x∈κ.target) :
         Sg b ∘ κ.symm =ᶠ[𝓝 x] S b := by
       filter_upwards [htarget.mem_nhds hx] with y hy
