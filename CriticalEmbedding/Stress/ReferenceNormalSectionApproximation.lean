@@ -3944,7 +3944,9 @@ theorem exists_local_stabilized_normal_bubble_family {n : ℕ} {M : Type*}
             apply congrArg (T p)
             rw [hk]
             exact (signed_scaled_bubble_pole_formula α (R h) d σ hσ).symm
-          _ = _ := by rw [map_smul,Submodule.coe_smul,smul_smul,hTL]
+          _ = _ := by
+            rw [map_smul,Submodule.coe_smul,smul_smul,hTL]
+            rfl
       have hq : -σ*d⁻¹ ≠ 0 := by
         apply mul_ne_zero _ (inv_ne_zero hd.ne')
         rcases hσ with h | h <;> rw [h] <;> norm_num
