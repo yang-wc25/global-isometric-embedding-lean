@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeOriginalGraphSelection
 import CriticalEmbedding.Coefficients.NativeCubicFrameCover
 import CriticalEmbedding.Coefficients.NativeCubicHighNode
+import CriticalEmbedding.Coefficients.NativeRegularCubicPencil
 
 /-! A single rotation in the original smooth coefficient field is
 selected after the actual endpoint, its independent radii, and the
@@ -214,6 +215,120 @@ theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
   intro radius rad hr
   obtain ⟨V,B,opened,slab,smooth,norm,compare,_,rotate⟩ := hE radius rad hr
   exact ⟨V,B,opened,slab,smooth,norm,compare,rotate⟩
+
+
+section RegularRotation
+
+private local instance regularRotationFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
+/-- The original four-frame election chooses one rotation for every physical
+mark. In the actual chart at each mark, every normalized regular direction
+has an analytic sheet and the compressed complex pencil has the original
+one- and two-direction bounds. The velocity is the second component of the
+same raw readout. -/
+theorem elect_original_regular_cubic_sheets (hn : nativeComplexDirectionThreshold ≤ n)
+    (ord : lo ≤ hi) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (full : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code)
+    (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η)
+    (upper : ℝ) (hu : 0 < upper) :
+    100*(13603*(Nat.sqrt n+1)) < n ∧
+    ∃ e ∈ Ioo 0 upper, ∃ (κ : ℝ) (E : Endp e), 0 < κ ∧
+      NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code e κ ∧
+      ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
+        (∀ i (y : Slo),0 < radius i (y.1,y.2.val)) →
+        ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr), IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
+          ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
+          (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+          (∀ (y : Slo) k, 2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+            (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
+              (fun i => radius i (y.1,y.2.val))))) ∧
+          NativePhysicalSprayAt «D» raw z m ρ sf θ d ds e δ C code (f := f) ord radius B ∧
+          ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter, extra q) →
+            ∀ R : Set Parameter, IsOpen R → 0∈R → ∃ q∈R, extra q ∧
+              OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code e ord radius B imm q ∧
+              ∀ mark : Marks, ∃ (μ : ChartSpace → UnitMark) (v : ChartSpace) (P : Patch e ord radius B μ),
+                sprayMark ord (μ v)=mark ∧ ∃ hq : (q,v)∈P.rawSource,
+                  let s := (v,(P.rawRead (q,v)).2)
+                  let hs := P.within_support (materialRawDecode q,v) hq
+                  let W := materialCubicHeld (P.cubicOperator b s)
+                  let C₀ := P.cubicCompression b q s hs imm
+                  let A := Submodule.span ℝ (range (P.cubicBeta s))
+                  ∃ (c : «D».atlas.centers) (hx : (μ v).1.1 ∈ (extChartAt IM (c : M)).source),
+                    «D».atlas.bump c (μ v).1.1=1 ∧
+                    let basis := (materialCoframe b hx).map (P.cotangentReindex s hs).symm
+                    let residual := cubicComplexResidual basis W C₀
+                    finrank ℝ C₀.ker=n ∧
+                    (∀ reg : RetainedBasicRegister,
+                      let columns := (nativeBasicFirstMatrix «D» raw (μ v).1.1
+                        (materialChartBasis b hx) reg).map (algebraMap ℝ ℂ)
+                      let basic := Submodule.span ℂ (range columns.col)
+                      ∀ Q ∈ residual, Q ≠ 0 →
+                        97*n/100 ≤ Q.rank ∧ 9*finrank ℂ basic <
+                          10*finrank ℂ ((Matrix.toBilin (Pi.basisFun ℂ (Fin n)) Q).restrict basic).range) ∧
+                    (∀ a : Fin n → ℂ, a≠0 → finrank ℂ
+                      (complexPencilRadical residual (Submodule.span ℂ ({a} : Set _))) ≤
+                        n-1+13603*(Nat.sqrt n+1)) ∧
+                    (∀ a : Fin 2 → Fin n → ℂ, LinearIndependent ℂ a → finrank ℂ
+                      (complexPencilRadical residual (Submodule.span ℂ (range a))) ≤
+                        13603*(Nat.sqrt n+1)) ∧
+                    ∀ (i : Fin (finrank ℝ Cov)) (u : Cov), (originalMaterialPivot (X := Cov) i).read u=1 →
+                      finrank ℝ (rightAt W C₀ u)=96 → Surjective (intrinsicTerminalSchur W A C₀ u) →
+                    ∃ (φ : RealChartSpace D₄ → Cov) (S : Set (RealChartSpace D₄)),
+                      IsOpen S ∧ 0∈S ∧ φ 0=u ∧ AnalyticOnNhd ℝ φ S ∧
+                      (∀ y∈S,Injective (fderiv ℝ φ y)) ∧
+                      (∀ y∈S,(originalMaterialPivot (X := Cov) i).read (φ y)=1) ∧
+                      (∀ y∈S,finrank ℝ (rightAt W C₀ (φ y))=96) ∧
+                      (∀ y∈S,Surjective (intrinsicTerminalSchur W A C₀ (φ y))) ∧
+                      ∃ (J : Type) (_ : Countable J),
+                        Nonempty (IntrinsicCubicBadCharts W C₀ (P.cubicBeta s) (P.cubicMask s) φ S J) := by
+  have tail : 1000000000 ≤ n :=
+    (by norm_num : 1000000000 ≤ (2*(100*13603)+1)^2).trans ((le_max_right _ _).trans hn)
+  obtain ⟨t,ht,rotate⟩ := elect_original_four_rotations_with_spray
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (seed := seed) (b := b)
+    (g := g) ord (by omega) href imm hf hflag hsite hinner full numeric sw K O η installed
+  obtain ⟨e,he,κ,hκ,geometry,atMark⟩ :=
+    NativeMainlineWindow.complex_directions «D» raw hf z m ρ sf θ d ds b g lo hi δ C code full
+      (min upper t) (lt_min hu ht)
+  obtain ⟨E,fields⟩ := rotate e ⟨he.1,he.2.le.trans (min_le_right _ _)⟩
+  refine ⟨nativeComplexDirectionThreshold_fee hn,e,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,κ,E,hκ,geometry,?_⟩
+  intro radius rad hr
+  obtain ⟨V,B,op,slab,sm,col,compare,spray,select⟩ := fields radius rad hr
+  refine ⟨V,B,op,slab,sm,col,compare,spray,?_⟩
+  intro extra good R hR h₀
+  obtain ⟨q,hq,accepted,rotation⟩ := select extra good R hR h₀
+  refine ⟨q,hq,accepted,rotation,?_⟩
+  obtain ⟨centers,U,μ,L,charts,_,represented,avoid⟩ := rotation.2.2
+  intro mark
+  obtain ⟨j,v,_,l,original,src⟩ := represented mark
+  refine ⟨μ j,v,charts j l,original,src,?_⟩
+  intro s hs W C₀ A
+  let P := charts j l
+  have onto := P.compression_onto_on_rawSource b g imm geometry q s src
+  have dim : finrank ℝ C₀.ker=n :=
+    (P.original_direction_geometry b g (by omega) imm geometry q s src onto).2.2.1
+  obtain ⟨c,hx,hp,same,subspace,bounds⟩ := P.complex_direction_geometry b imm q s src
+    (atMark (sprayMark ord (μ j v))).2
+  obtain ⟨one,two⟩ := bounds _ subspace
+  have inOriginal := subspace.trans same.le
+  refine ⟨c,hx,hp,dim,?_,one,two,?_⟩
+  · intro reg columns basic Q hQ nz
+    exact ((geometry.2.2 (sprayMark ord (μ j v))).2.2.2.1 c hx reg)
+      Q (inOriginal hQ) nz
+  intro i u normed rank schur
+  refine P.original_regular_direction_bad_charts b g tail imm geometry q s src rfl onto
+    (originalMaterialPivot (X := Cov) i) ?_ u normed rank schur
+  intro T φ x hT ht hφ hi
+  obtain ⟨w,hw,simultaneous⟩ := avoid T φ x hT ht hφ hi
+  exact ⟨w,hw,simultaneous j l (fun _ => i)⟩
+
+end RegularRotation
 
 #print axioms elect_original_four_rotations_with_spray
 #print axioms original_four_pivots_cover

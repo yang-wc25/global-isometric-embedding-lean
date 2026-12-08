@@ -500,6 +500,155 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_inside
   exact L.ordinary_reserve_from_germ w hw hx j hf names normal basis schur (fun v g => v∈U ∧ g)
     (by filter_upwards [hU] with v hv; exact fun _ hg => ⟨hv,hg⟩) good
 
+/-- The actual weak component of the complete packet separates the whole
+ordinary right space at this direction. -/
+def MaterialKernelPatch.weakRightSeparated (P : Patch ord radius B μ) (b : Basis (Fin n) ℝ Model)
+    (p : Parameter) (x : ChartSpace)
+    (hx : (p,x)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (u : Cov) : Prop :=
+  let s := MarkAt p x
+  let hs := P.within_support (materialRawDecode p,x) hx
+  ∃ sur : Surjective (AtCompression p x hx imm),
+    Injective (fun v : rightAt (Forms b P s) (AtCompression p x hx imm) u =>
+      P.physicalWeakReading b p s hs imm sur u v)
+
+private theorem injective_of_two_independent_images
+    {X Y : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup Y] [Module ℝ Y] (T : X →ₗ[ℝ] Y) (x : Fin 2 → X)
+    (dim : finrank ℝ X=2) (ind : LinearIndependent ℝ (fun i => T (x i))) :
+    Injective T := by
+  classical
+  let y : Fin 2 → LinearMap.range T := fun i => ⟨T (x i),x i,rfl⟩
+  have yi : LinearIndependent ℝ y := LinearIndependent.of_comp (LinearMap.range T).subtype ind
+  have bound : 2 ≤ finrank ℝ (LinearMap.range T) := by simpa using yi.fintype_card_le_finrank
+  have total := T.finrank_range_add_finrank_ker
+  have zero : finrank ℝ (LinearMap.ker T)=0 := by omega
+  exact LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp zero)
+
+private theorem MaterialKernelPatch.weakRightSeparated_of_basis
+    (P : Patch ord radius B μ) (b : Basis (Fin n) ℝ Model) (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (sur : Surjective (AtCompression p x hx imm))
+    (u : Cov) (r : Fin 2 → Cov)
+    (rank : finrank ℝ (rightAt (Forms b P (MarkAt p x)) (AtCompression p x hx imm) u)=2)
+    (right : ∀ i,r i∈rightAt (Forms b P (MarkAt p x)) (AtCompression p x hx imm) u)
+    (ind : LinearIndependent ℝ (fun i => P.weakBasisValues b p x u (r i))) :
+    P.weakRightSeparated b p x hx imm u := by
+  classical
+  let s := MarkAt p x
+  let hs := P.within_support (materialRawDecode p,x) hx
+  let cmp := AtCompression p x hx imm
+  let K := rightAt (Forms b P s) cmp u
+  let eval : K →ₗ[ℝ] (Fin (finrank ℝ P.domain) → ℝ) := LinearMap.pi fun h =>
+    ((P.cubicOperator b s (finBasis ℝ P.domain h) u).toLinearMap).comp K.subtype
+  let pair : Fin 2 → K := fun i => ⟨r i,right i⟩
+  have unique : Injective eval := injective_of_two_independent_images eval pair rank ind
+  refine ⟨sur,?_⟩
+  intro v v' same
+  have rawSame : weakReading (Forms b P s) cmp sur u v=weakReading (Forms b P s) cmp sur u v' := by
+    apply LinearMap.ext
+    intro a
+    obtain ⟨b',rfl⟩ := (P.normalCoord s imm).surjective a
+    exact DFunLike.congr_fun same b'
+  let probe := weakBasisRead (finBasis ℝ P.domain) (cmp.comp (P.formEquiv b s hs).toLinearMap)
+  apply unique
+  exact (P.weakBasisValues_read b p x hx imm sur u v).symm.trans
+    ((congrArg probe rawSame).trans (P.weakBasisValues_read b p x hx imm sur u v'))
+
+private theorem MaterialKernelPatch.RawSignedProgram.opened_weak_basis_germ
+    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (j : G)
+    (ξ : ℝ×ℝ → Cov) (r : ℝ×ℝ → Fin 2 → Cov)
+    (u₀ : ξ (0,0)=L.u j w) (r₀ : r (0,0)=L.right j w)
+    (su : ContinuousAt ξ (0,0)) (sr : ∀ i,ContinuousAt (fun y => r y i) (0,0)) :
+    ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ),LinearIndependent ℝ
+      (fun i : Fin 2 => P.weakBasisValues b w.1.1 w.1.2 (ξ y) (r y i)) := by
+  let read := fun (y : ℝ×ℝ) (i : Fin 2) => P.weakBasisValues b w.1.1 w.1.2 (ξ y) (r y i)
+  have reg : ContinuousAt read (0,0) := by
+    apply continuousAt_pi.mpr
+    intro i
+    apply continuousAt_pi.mpr
+    intro h
+    exact ((P.cubicOperator b (mark₀ w) (finBasis ℝ P.domain h)).continuous.continuousAt.comp su).clm_apply (sr i)
+  have rows := (L.physical w hw).choose_spec
+  have eq : read (0,0)=fun i : Fin 2 => L.weakValues w (j,i) := by
+    funext i
+    change P.weakBasisValues b w.1.1 w.1.2 (ξ (0,0)) (r (0,0) i)=_
+    rw [u₀,r₀]
+    exact (rows.2.2.1 (j,i)).symm
+  have independent : LinearIndependent ℝ (read (0,0)) := by
+    rw [eq]
+    exact rows.2.1.comp (fun i : Fin 2 => (j,i)) (fun _ _ h => congrArg Prod.snd h)
+  exact reg.tendsto.eventually (isOpen_setOfPred_linearIndependent.mem_nhds independent)
+
+/-- Keep the original interval and every spectral and divisor receipt
+while applying a condition proved on its ambient ball. -/
+private theorem reserve_map_in_ball {k : ℕ}
+    {R S : ℝ×ℝ → Two →ₗ[ℝ] Matrix (Fin k) (Fin 2) ℝ} {v : Fin 2 → Two}
+    {condition result : ℝ×ℝ → Prop} {δ₀ : ℝ} (res : OriginalOpeningReserve R S v condition δ₀)
+    (keep : ∀ y∈Metric.ball ((0,0):ℝ×ℝ) δ₀,condition y → result y) :
+    OriginalOpeningReserve R S v result δ₀ := by
+  obtain ⟨p,l,t,r,slope,gap,c,cap,price,rat,root,H,hp,pb,hl,lt',tr,rb,ps,pg,pc,cc,pp,
+    low,high,hit,irr,unique,inverse,on,tail⟩ := res
+  refine ⟨p,l,t,r,slope,gap,c,cap,price,rat,root,H,hp,pb,hl,lt',tr,rb,ps,pg,pc,cc,pp,
+    low,high,hit,irr,unique,inverse,?_,tail⟩
+  intro t' ht'
+  have pos' := hl.trans_le ht'.1
+  have near : (p,t')∈Metric.ball ((0,0):ℝ×ℝ) δ₀ := by
+    simpa [Metric.mem_ball,Prod.dist_eq,Real.dist_eq,abs_of_pos hp,abs_of_pos pos'] using
+      max_lt pb (ht'.2.trans_lt rb)
+  exact ⟨keep (p,t') near (on t' ht').1,(on t' ht').2⟩
+
+/-- At the first choice of ordinary centers the two weak readings of the
+winning group separate the complete physical right space all along the
+closed spectral interval. The mark, angular slice, and opened tensors
+are those of the selected group. -/
+theorem MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
+    (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
+    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (basis : (x : ChartSpace) → Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
+    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
+    (U : Set Tang) (hU : U ∈ 𝓝 (0:Tang))
+    (good : let pair := L.gaussianMatrices b P names normal basis w j
+      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
+      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
+      9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) (fun v g =>
+      v∈U ∧ g ∧ P.weakRightSeparated b w.1.1 w.1.2 hx imm (L.u j w+(v:Cov))) := by
+  classical
+  obtain ⟨ψ,r,l,d₂,dir,center,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy⟩ :=
+    L.ordinary_reserve_inside w hw hx j hf names normal basis schur U hU good
+  let ξ := fun v : ℝ×ℝ => L.u j w+(ψ v:Cov)
+  have at₀ := rows.2 (0,0) (Metric.mem_ball_self pr)
+  have su : ContinuousAt ξ (0,0) :=
+    continuousAt_const.add (Tang.subtypeL.continuous.continuousAt.comp at₀.1.continuousAt)
+  have germ := L.opened_weak_basis_germ w hw j ξ r (center 0).1 (center 0).2 su
+    (fun i => (at₀.2.1 i).continuousAt)
+  obtain ⟨ε',hε',weakOn⟩ := Metric.mem_nhds_iff.mp germ
+  let cap := min radius ε'
+  have positive : 0<cap := lt_min pr hε'
+  obtain ⟨sur,_,_⟩ := (L.physical w hw).choose_spec.2.2.2.2
+  refine ⟨ψ,r,l,d₂,dir,center,a₀,c₀,c₁,cap,gain,ind,positive,pg,
+    fun t ht => low t (ht.trans (min_le_left _ _)),
+    ⟨rows.1,fun y hy => rows.2 y (Metric.ball_subset_ball (min_le_left _ _) hy)⟩,?_⟩
+  intro α hα
+  let β := min α ε'
+  have small := buy β (lt_min hα hε')
+  have sameCap : min β radius=min α cap := by simp only [β,cap,min_assoc,min_left_comm,min_comm]
+  rw [sameCap] at small
+  apply reserve_map_in_ball small
+  intro y near geom
+  have inBall := Metric.ball_subset_ball ((min_le_right α cap).trans (min_le_right radius ε')) near
+  have separated := weakOn inBall
+  let cot := Cot w hx
+  let K := rightAt (W_at w) (C_at w hx) (ξ y)
+  have rank : finrank ℝ K=2 :=
+    (K.equivMapOfInjective cot.toLinearMap cot.injective).finrank_eq.trans geom.2.2.2.2.1
+  have right (i : Fin 2) : r y i∈K := by
+    obtain ⟨v,hv,eq⟩ := geom.2.2.2.2.2.1 i
+    exact (cot.injective eq) ▸ hv
+  exact ⟨geom.1,geom.2,P.weakRightSeparated_of_basis b w.1.1 w.1.2 hx imm sur
+    (ξ y) (r y) rank right separated⟩
+
 end Program
 end Patch
 
