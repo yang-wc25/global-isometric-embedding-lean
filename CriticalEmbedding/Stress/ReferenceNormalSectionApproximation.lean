@@ -7137,6 +7137,68 @@ theorem finrank_stabilized_residual_normal_space {n : ℕ} {M : Type*}
   rw [inf_comm]
   exact Submodule.finrank_add_inf_finrank_orthogonal' hline hd
 
+/-- Transport a given frame along a finite chain of nearby orthogonal projections.
+The ambient representative of the inverse on the terminal fiber is the adjoint. -/
+theorem smooth_fiber_isometry_of_finite_projection_chain
+    {X G M : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    [TopologicalSpace M] [ChartedSpace X M] (N : ℕ) (U : Set M)
+    (W : Fin (N+1) → M → Submodule ℝ G) (J₀ : M → X →L[ℝ] G)
+    (hP : ∀ j, ContMDiffOn 𝓘(ℝ,X) 𝓘(ℝ,G →L[ℝ] G) ∞ (fun x ↦ (W j x).starProjection) U)
+    (hgap : ∀ j : Fin N, ∀ x ∈ U, ‖(W j.succ x).starProjection - (W j.castSucc x).starProjection‖ < 1)
+    (hJ₀ : ContMDiffOn 𝓘(ℝ,X) 𝓘(ℝ,X →L[ℝ] G) ∞ J₀ U)
+    (he₀ : ∀ x ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W 0 x, ∀ v, J₀ x v = (e v : G)) :
+    let F (i : Fin (N+1)) := Fin.induction (motive := fun _ : Fin (N+1) ↦ M → X →L[ℝ] G) J₀
+      (fun j prev x ↦ (actualPolarOperator (W j.succ x).starProjection
+        (W j.castSucc x).starProjection).comp (prev x)) i
+    let J := F (Fin.last N)
+    let Q := fun x ↦ (J x).adjoint
+    ContMDiffOn 𝓘(ℝ,X) 𝓘(ℝ,X →L[ℝ] G) ∞ J U ∧
+      ContMDiffOn 𝓘(ℝ,X) 𝓘(ℝ,G →L[ℝ] X) ∞ Q U ∧
+      ∀ x ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W (Fin.last N) x,
+        (∀ v, J x v = (e v : G)) ∧ ∀ w : W (Fin.last N) x, Q x (w : G) = e.symm w := by
+  intro F J Q
+  let I := 𝓘(ℝ,X)
+  have hstage (i : Fin (N+1)) :
+      ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ (F i) U ∧
+      ∀ x ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W i x, ∀ v, F i x v = (e v : G) := by
+    induction i using Fin.induction with
+    | zero => exact ⟨hJ₀,he₀⟩
+    | succ j ih =>
+      let T := fun x : M ↦ actualPolarOperator (W j.succ x).starProjection (W j.castSucc x).starProjection
+      have hT : ContMDiffOn I 𝓘(ℝ,G →L[ℝ] G) ∞ T U :=
+        contMDiffOn_actualPolarOperator I _ _ U (hP j.succ) (hP j.castSucc) (hgap j)
+      constructor
+      · change ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ (fun x ↦ (T x).comp (F j.castSucc x)) U
+        exact hT.clm_comp ih.1
+      · intro x hx
+        obtain ⟨e,he⟩ := ih.2 x hx
+        let k := actualNormalPolarEquiv (W j.succ x) (W j.castSucc x) (hgap j x hx)
+        refine ⟨e.trans k,?_⟩
+        intro v
+        change actualPolarOperator (W j.succ x).starProjection (W j.castSucc x).starProjection
+          (F j.castSucc x v) = (k (e v) : G)
+        rw [he v,← actualNormalPolarEquiv_operator (W j.succ x) (W j.castSucc x) (hgap j x hx)]
+        change (k ((W j.castSucc x).orthogonalProjectionOnto (e v : G)) : G) = (k (e v) : G)
+        rw [Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
+  obtain ⟨hJ,heJ⟩ := hstage (Fin.last N)
+  let adj : (X →L[ℝ] G) →L[ℝ] (G →L[ℝ] X) :=
+    (ContinuousLinearMap.adjoint (𝕜 := ℝ) (E := X) (F := G)).toContinuousLinearEquiv.toContinuousLinearMap
+  have hAdj : ContMDiff 𝓘(ℝ,X →L[ℝ] G) 𝓘(ℝ,G →L[ℝ] X) ∞ adj :=
+    ContinuousLinearMap.contMDiff (𝕜 := ℝ) (E := X →L[ℝ] G) (F := G →L[ℝ] X) (n := ∞) adj
+  refine ⟨hJ,hAdj.comp_contMDiffOn hJ,?_⟩
+  intro x hx
+  obtain ⟨e,he⟩ := heJ x hx
+  have hv (v : X) : J x v = (e v : G) := he v
+  refine ⟨e,hv,?_⟩
+  intro w
+  change (J x).adjoint (w : G) = e.symm w
+  apply ext_inner_left ℝ
+  intro v
+  rw [ContinuousLinearMap.adjoint_inner_right,hv v]
+  change inner ℝ (e v) w = inner ℝ v (e.symm w)
+  exact LinearIsometryEquiv.inner_map_eq_flip (𝕜 := ℝ) (E := X) (E' := ↥(W (Fin.last N) x)) e v w
+
 private theorem exists_local_fiber_isometry_of_smooth_starProjection
     {X : Type*} {G : Type*} {M : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
@@ -7159,35 +7221,21 @@ private theorem exists_local_fiber_isometry_of_smooth_starProjection
     change ‖P m₀ - P m₀‖ < 1
     simp
   have hclose (x : M) (hx : x ∈ U) : ‖P x - P m₀‖ < 1 := hx
-  let T := fun x : M ↦ actualPolarOperator (P x) (P m₀)
-  have hT : ContMDiffOn I 𝓘(ℝ,G →L[ℝ] G) ∞ T U :=
-    contMDiffOn_actualPolarOperator I P (fun _ ↦ P m₀) U hP.contMDiffOn contMDiffOn_const hclose
+  let W₂ (j : Fin 2) : M → Submodule ℝ G := Fin.cases
+    (motive := fun _ : Fin 2 ↦ M → Submodule ℝ G) (fun _ ↦ W m₀) (fun _ ↦ W) j
+  have hP₂ (j : Fin 2) : ContMDiffOn I 𝓘(ℝ,G →L[ℝ] G) ∞ (fun x ↦ (W₂ j x).starProjection) U := by
+    cases j using Fin.cases with
+    | zero => exact contMDiffOn_const
+    | succ j => exact hP.contMDiffOn
+  have hgap (j : Fin 1) (x : M) (hx : x ∈ U) :
+      ‖(W₂ j.succ x).starProjection - (W₂ j.castSucc x).starProjection‖ < 1 := by
+    rw [Subsingleton.elim j (0 : Fin 1)]
+    exact hclose x hx
   let J₀ : X →L[ℝ] G := (W m₀).subtypeL.comp e₀.toContinuousLinearEquiv.toContinuousLinearMap
-  let J := fun x : M ↦ (T x).comp J₀
-  have hJ : ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ J U := hT.clm_comp contMDiffOn_const
-  let Q := fun x : M ↦ (J x).adjoint
-  let adj : (X →L[ℝ] G) →L[ℝ] (G →L[ℝ] X) :=
-    (ContinuousLinearMap.adjoint (𝕜 := ℝ) (E := X) (F := G)).toContinuousLinearEquiv.toContinuousLinearMap
-  have hAdj : ContMDiff 𝓘(ℝ,X →L[ℝ] G) 𝓘(ℝ,G →L[ℝ] X) ∞ adj :=
-    ContinuousLinearMap.contMDiff (𝕜 := ℝ) (E := X →L[ℝ] G) (F := G →L[ℝ] X) (n := ∞) adj
-  have hQ : ContMDiffOn I 𝓘(ℝ,G →L[ℝ] X) ∞ Q U := hAdj.comp_contMDiffOn hJ
-  refine ⟨U,hU,hm₀,J,Q,hJ,hQ,?_⟩
-  intro x hx
-  let k := actualNormalPolarEquiv (W x) (W m₀) (hclose x hx)
-  let e : X ≃ₗᵢ[ℝ] W x := e₀.trans k
-  have heJ (v : X) : J x v = (e v : G) := by
-    change actualPolarOperator (W x).starProjection (W m₀).starProjection (e₀ v : G) = (k (e₀ v) : G)
-    rw [← actualNormalPolarEquiv_operator (W x) (W m₀) (hclose x hx)]
-    change (k ((W m₀).orthogonalProjectionOnto (e₀ v : G)) : G) = (k (e₀ v) : G)
-    rw [Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
-  refine ⟨e,heJ,?_⟩
-  intro w
-  change (J x).adjoint (w : G) = e.symm w
-  apply ext_inner_left ℝ
-  intro v
-  rw [ContinuousLinearMap.adjoint_inner_right, heJ v]
-  change inner ℝ (e v) w = inner ℝ v (e.symm w)
-  exact LinearIsometryEquiv.inner_map_eq_flip (𝕜 := ℝ) (E := X) (E' := ↥(W x)) e v w
+  have hh := smooth_fiber_isometry_of_finite_projection_chain 1 U W₂ (fun _ : M ↦ J₀)
+    hP₂ hgap contMDiffOn_const (fun _ _ ↦ ⟨e₀,fun _ ↦ rfl⟩)
+  let J := fun x : M ↦ (actualPolarOperator (P x) (P m₀)).comp J₀
+  exact ⟨U,hU,hm₀,J,fun x ↦ (J x).adjoint,hh⟩
 
 /-- On an open neighborhood, the residual normal spaces have smooth ambient
 representatives of a fiberwise isometry from Euclidean space and of its inverse. -/
