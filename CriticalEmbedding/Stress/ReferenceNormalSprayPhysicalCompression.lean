@@ -340,8 +340,8 @@ theorem referenceNormalSprayGlobalFamily_exists_natural_stress_physical_ball
     (φ : HeldIndex n → M → ℝ) (hφ : ∀ i, ContMDiff (𝓡 n) 𝓘(ℝ) ∞ (φ i))
     (b₁ b₂ : Fin 2 → Fin k → Fin p → ℤ) (b₀ : Label → Fin p → ℤ)
     (recv : HeldIndex n → Fin 2)
-    (D amp : HeldIndex n → Z p → ℝ) (mask : Label → Z p → ℝ)
-    (hD : ∀ i, ContMDiff (NaturalMarkModel p) 𝓘(ℝ) ∞ (D i))
+    («D» amp : HeldIndex n → Z p → ℝ) (mask : Label → Z p → ℝ)
+    (hD : ∀ i, ContMDiff (NaturalMarkModel p) 𝓘(ℝ) ∞ («D» i))
     (hamp : ∀ i, ContMDiff (NaturalMarkModel p) 𝓘(ℝ) ∞ (amp i))
     (hmask : ∀ i, ContMDiff (NaturalMarkModel p) 𝓘(ℝ) ∞ (mask i))
     (δ : ℝ) (C : Matrix (Fin k) (Fin m) ℝ) (code : HeldIndex n → Fin m → ℝ)
@@ -352,7 +352,7 @@ theorem referenceNormalSprayGlobalFamily_exists_natural_stress_physical_ball
         ((tangentSpaceCastModel 𝓘(ℝ) (g x)).toContinuousLinearMap.comp (mfderiv (𝓡 n) 𝓘(ℝ) g x))
     let mode := fun (z : Z p) (b : Fin p → ℤ) (Q : V z.1.1) ↦
       (Coefficients.Continuation.integerRowCharacter b z.2).cos * sq z.1.1 (slow b) Q
-    (∀ (z : Z p) (Q : V z.1.1) i, held z Q i = D i z * sq z.1.1 (φ i) Q -
+    (∀ (z : Z p) (Q : V z.1.1) i, held z Q i = «D» i z * sq z.1.1 (φ i) Q -
       (δ * amp i z) * ∑ l, C.mulVec (code i) l *
         (mode z (b₁ (recv i) l) Q + mode z (b₂ (recv i) l) Q +
          mode z (b₁ (recv i) l + b₂ (recv i) l) Q)) →
@@ -378,7 +378,7 @@ theorem referenceNormalSprayGlobalFamily_exists_natural_stress_physical_ball
       p ((n-2)*(n-1)/2) k m (4*n) Set.univ
       (fun z : Z p ↦ z.1.1) (naturalPhysicalBase_contMDiff (n := n) (M := M) p).contMDiffOn
       (fun z : Z p ↦ z.2) (naturalPhysicalAngles_contMDiff (n := n) (M := M) p).contMDiffOn
-      Ψ hΨ φ hφ b₁ b₂ b₀ recv D amp mask
+      Ψ hΨ φ hφ b₁ b₂ b₀ recv «D» amp mask
       (fun i ↦ (hD i).contMDiffOn) (fun i ↦ (hamp i).contMDiffOn)
       (fun j ↦ (hmask j).contMDiffOn) δ C code
   have hsquare (x : M) (g : M → ℝ) (Q : V x) :
