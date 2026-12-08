@@ -14029,6 +14029,127 @@ theorem NativeFixedMomentPacket.material_remainder
   exact mul_le_mul_of_nonneg_left bound ENNReal.toReal_nonneg
 
 
+private theorem native_contract_higher_jet {X Y:Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (L:X→L[ℝ]Y) (contract:‖L‖≤1) (x:X) (j:ℕ) (positive:1≤j) :
+    ‖iteratedFDeriv ℝ j (L:X→Y) x‖≤1 := by
+  cases j with
+  | zero=>omega
+  | succ j=>cases j with
+    | zero=>simpa only [norm_iteratedFDeriv_one,L.fderiv] using contract
+    | succ j=>
+      have fixed:fderiv ℝ (L:X→Y)=fun _=>L:=funext fun _=>L.fderiv
+      rw [←norm_iteratedFDeriv_fderiv,fixed,iteratedFDeriv_succ_const,norm_zero]
+      exact zero_le_one
+
+/-- Evaluate the response at the selected coefficient and at the observation
+offset before taking either angular average. The coefficient is frozen in
+the material center. Only positive derivatives of the map that inserts the
+offset are charged, so the bound preserves any decay in the response. -/
+theorem NativeFixedMomentPacket.frozen_response
+    {k degree slots:ℕ} {arity:Fin k→ℕ} (P:NativeFixedMomentPacket arity degree slots)
+    {Space:Type} {Angle Host Param Out:Type*}
+    [NormedAddCommGroup Space] [NormedSpace ℝ Space] [FiniteDimensional ℝ Space]
+    [NormedAddCommGroup Angle] [NormedSpace ℝ Angle] [FiniteDimensional ℝ Angle]
+    [NormedAddCommGroup Host] [NormedSpace ℝ Host] [FiniteDimensional ℝ Host]
+    [NormedAddCommGroup Param] [NormedSpace ℝ Param]
+    [NormedAddCommGroup Out] [NormedSpace ℝ Out] [CompleteSpace Out]
+    (raw:Angle×Host→Param) (fixed:Host) (read:NativeMomentSpace arity→L[ℝ]Angle)
+    (contract:‖read‖≤1) (response:Param×Space→Out) (reg:ContDiff ℝ ∞ response)
+    (z:Space) (m:ℕ) (radius cost profileFee coord:ℝ) (small:0≤radius)
+    (priceNonneg:0≤profileFee) (one:1≤coord)
+    (forward:‖(nativeMomentEuclidean arity).toContinuousLinearMap‖≤coord)
+    (backward:‖(nativeMomentEuclidean arity).symm.toContinuousLinearMap‖≤coord)
+    {U:Set (Angle×Host)} (openU:IsOpen U) (smooth:ContDiffOn ℝ ∞ raw U)
+    (path:∀θ:nativeMomentBody arity,∀t∈Icc (0:ℝ) 1,(t • (radius • read θ.val),fixed)∈U)
+    (rawPrice:∀θ:nativeMomentBody arity,∀t∈Icc (0:ℝ) 1,∀j≤degree+1+m,
+      ‖iteratedFDeriv ℝ j raw (t • (radius • read θ.val),fixed)‖≤cost)
+    (responsePrice:∀θ:nativeMomentBody arity,∀t∈Icc (0:ℝ) 1,∀j≤degree+1+m,
+      ‖iteratedFDeriv ℝ j response (raw (t • (radius • read θ.val),fixed),z)‖≤profileFee) :
+    let J:=degree+1+m
+    let jets:=fun θ:nativeMomentBody arity=>iteratedFDeriv ℝ m
+      (fun u:Space=>response (raw (radius • read θ.val,fixed),u)) z
+    ‖P.atoms.read jets-∫ θ,jets θ ∂(nativeMomentHaar arity)‖≤
+      (nativeMomentHaar arity).real univ*
+        (2*(m.factorial:ℝ)*((J.factorial:ℝ)*profileFee*(max 1 cost)^J*coord^J)*
+          coord^(degree+1)/(degree.factorial:ℝ))*radius^(degree+1) := by
+  classical
+  intro J jets
+  let K:=nativeMomentBody arity
+  have ck:IsCompact K:=isCompact_univ_pi (fun j=>nativeSamplingUnitBall_compact (arity j))
+  letI : CompactSpace K:=isCompact_iff_compactSpace.mp ck
+  let xy:=fun p:ℝ×K=>(p.1 • (radius • read p.2.val),fixed)
+  let C:=xy '' (Icc (0:ℝ) 1 ×ˢ (univ:Set K))
+  have compact:IsCompact C:=(isCompact_Icc.prod isCompact_univ).image
+    ((continuous_fst.smul ((read.continuous.comp (continuous_subtype_val.comp continuous_snd)).const_smul radius)).prodMk continuous_const)
+  obtain ⟨raw₀,regular,agree⟩:=native_compact_smooth_germs raw openU smooth compact
+    (fun _ ⟨p,h,eq⟩=>eq ▸ path p.2 p.1 h.1)
+  have germ (θ:K) (t:ℝ) (h:t∈Icc (0:ℝ) 1):raw₀=ᶠ[𝓝 (t • (radius • read θ.val),fixed)] raw:=
+    agree _ ⟨(t,θ),⟨h,mem_univ _⟩,rfl⟩
+  let L:(Angle×Space)→L[ℝ](Angle×Host):=(ContinuousLinearMap.fst ℝ Angle Space).prod 0
+  let snd:=ContinuousLinearMap.snd ℝ Angle Space
+  let g:=fun p:Angle×Space=>(raw₀ (p.1,fixed),p.2)
+  have sleft:ContDiff ℝ ∞ (fun p:Angle×Space=>raw₀ (p.1,fixed)):=
+    regular.comp (contDiff_fst.prodMk contDiff_const)
+  have sg:ContDiff ℝ ∞ g:=sleft.prodMk contDiff_snd
+  have nl:‖L‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
+    change max ‖p.1‖ ‖(0:Host)‖≤1*max ‖p.1‖ ‖p.2‖
+    simpa using (le_max_left ‖p.1‖ ‖p.2‖))
+  have ns:‖snd‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
+    simpa only [one_mul] using (le_max_right ‖p.1‖ ‖p.2‖))
+  have left (p:Angle×Space) (j:ℕ):
+      ‖iteratedFDeriv ℝ j (fun q:Angle×Space=>raw₀ (q.1,fixed)) p‖≤
+        ‖iteratedFDeriv ℝ j raw₀ (p.1,fixed)‖:=by
+    have eqn:(fun q:Angle×Space=>raw₀ (q.1,fixed))=(fun u=>raw₀ (((0:Angle),fixed)+u))∘L:=by
+      funext q; simp [L]
+    rw [eqn]
+    apply (native_linear_pullback_jet_bound L _ (regular.comp (contDiff_const.add contDiff_id)) p j).trans
+    rw [iteratedFDeriv_comp_add_left]
+    simpa [L] using mul_le_of_le_one_right (norm_nonneg (iteratedFDeriv ℝ j raw₀ (p.1,fixed)))
+      (show ‖L‖^j≤1 from pow_le_one₀ (norm_nonneg L) nl)
+  let fee:=(J.factorial:ℝ)*profileFee*(max 1 cost)^J
+  have feeNN:0≤fee:=mul_nonneg (mul_nonneg (Nat.cast_nonneg _) priceNonneg)
+    (pow_nonneg (zero_le_one.trans (le_max_left 1 cost)) _)
+  have pay (θ:K) (t:ℝ) (ht:t∈Icc (0:ℝ) 1) (l:ℕ) (hl:l≤m):
+      ‖iteratedFDeriv ℝ (degree+1+l) (response∘g) (t • (radius • read θ.val),z)‖≤fee:=by
+    let p:Angle×Space:=(t • (radius • read θ.val),z)
+    have eq:=germ θ t ht
+    have hk:degree+1+l≤J:=by dsimp [J];omega
+    have outer(j:ℕ)(hj:j≤degree+1+l):‖iteratedFDeriv ℝ j response (g p)‖≤profileFee:=by
+      change ‖iteratedFDeriv ℝ j response (raw₀ (t • (radius • read θ.val),fixed),z)‖≤_
+      rw [eq.eq_of_nhds]
+      exact responsePrice θ t ht j (hj.trans hk)
+    have inner(j:ℕ)(hp:1≤j)(hj:j≤degree+1+l): (1:ℝ)^j*‖iteratedFDeriv ℝ j g p‖≤max 1 cost:=by
+      change (1:ℝ)^j*‖iteratedFDeriv ℝ j (fun q:Angle×Space=>(raw₀ (q.1,fixed),snd q)) p‖≤_
+      rw [one_pow,one_mul,iteratedFDeriv_prodMk sleft.contDiffAt snd.contDiff.contDiffAt
+        (by simp : (j:ℕ∞ω)≤∞),ContinuousMultilinearMap.opNorm_prod]
+      apply max_le
+      · apply (left p j).trans
+        change ‖iteratedFDeriv ℝ j raw₀ (t • (radius • read θ.val),fixed)‖≤_
+        rw [(eq.iteratedFDeriv (𝕜:=ℝ) j).self_of_nhds]
+        exact (rawPrice θ t ht j (hj.trans hk)).trans (le_max_right _ _)
+      · exact (native_contract_higher_jet snd ns p j hp).trans (le_max_left _ _)
+    simpa only [one_pow,one_mul] using ground_composite_jet response g p J _ hk reg sg
+      (v:=1) one_pos (le_max_left 1 cost) outer inner
+  let ident:=ContinuousLinearMap.id ℝ Space
+  have ni:‖ident‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by simp [ident])
+  have result:=P.material_remainder (response∘g) read id z m 1 radius fee 1 one_pos small feeNN le_rfl
+    isOpen_univ (reg.comp sg).contDiffOn (fun _ _ _=>mem_univ _) isOpen_univ (mem_univ z)
+    contDiff_id.contDiffOn pay (fun j hp _=>by simpa only [one_pow,one_mul] using
+      native_contract_higher_jet ident ni z j hp)
+  have same (θ:K):(fun u:Space=>(response∘g) (radius • read θ.val,id u))=
+      (fun u:Space=>response (raw (radius • read θ.val,fixed),u)):=by
+    have eq:= (germ θ 1 (right_mem_Icc.mpr zero_le_one)).eq_of_nhds
+    simp only [one_smul] at eq
+    funext u; change response (raw₀ (radius • read θ.val,fixed),u)=_;rw [eq]
+  dsimp only at result
+  simp only [one_pow,one_mul,mul_one,same] at result
+  rw [mul_assoc ((nativeMomentHaar arity).real univ) _ (radius^(degree+1))]
+  apply result.trans
+  gcongr
+  · exact native_moment_transform_bound _ read contract one backward
+  · exact forward
+
 end NativeAngularMomentLayouts
 
 section FirstAnchoredMenu
@@ -16297,6 +16418,139 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_rema
   gcongr
   · exact native_moment_transform_bound _ read contract one backward
   · exact forward
+
+open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
+/-- At a fixed grid center the width, density, tuple and angular nodes stay
+fixed while the observation offset varies. The integrated field is the
+response of the actual marked coefficient on each original Haar sheet. -/
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_frozen_response
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
+    (nominal:(Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut))
+    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (positive:∀v:Vg,v≠0→0<met v v) (metric:N.metric=fun _=>met)
+    (j:Fin P.count) (source:nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j))
+    (c:Model) (hc:c∈N.domain) (close:_root_.dist (N.row c,fderiv ℝ N.row c) nominal<δ₁)
+    (upper:ℝ) (frame:‖N.frame c‖≤upper) (degree slots m:ℕ)
+    (rule:NativeFixedMomentPacket P.arity degree slots)
+    (price:ℝ) (paid:book.GaussianJets δ₁ upper (degree+1+m) price)
+    (coord:ℝ) (one:1≤coord) (forward:‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖≤coord)
+    (backward:‖(nativeMomentEuclidean P.arity).symm.toContinuousLinearMap‖≤coord)
+    (width:ℝ) {count:ℕ} (coefficient:NativeMomentSpace P.arity×(ℝ×Model)→PolynomialMark (Fin count) n (criticalDim n))
+    (germ:∀θ:nativeMomentBody P.arity,coefficient=ᶠ[𝓝 (θ.val,(width,c))] fun p=>
+      repeatGroundCoefficient count (P.sheetPolynomial j 1 (p.2.2,(P.original j).offset p.2.2+
+        P.samplingRadius • p.1 j) p.2.1)) (l:Fin count)
+    {Out:Type*} [NormedAddCommGroup Out] [NormedSpace ℝ Out] [CompleteSpace Out]
+    (response:((StrongDual ℝ Model × ((Model→L[ℝ]Model→L[ℝ]ℝ) ×
+      ((Model→L[ℝ]Model→L[ℝ]ℝ) × (Target × Target))))×Model)→Out)
+    (smoothResponse:ContDiff ℝ ∞ response) (Y:Model) (profileFee:ℝ) (posFee:0≤profileFee)
+    (responsePrice:∀θ:nativeMomentBody P.arity,∀a∈Icc (0:ℝ) P.samplingRadius,∀b≤degree+1+m,
+      let mark:=P.sheetPolynomial j 1 (c,(P.original j).offset c+a • θ.val j) width
+      ‖iteratedFDeriv ℝ b response ((mark.frequency,(mark.damping,(mark.chirp,
+        (mark.realCoeff 0,mark.imagCoeff 0)))),Y)‖≤profileFee) :
+    let J:=degree+1+m
+    let jets:=fun θ:nativeMomentBody P.arity=>
+      let mark:=coefficient (θ.val,(width,c))
+      iteratedFDeriv ℝ m (fun u:Model=>response ((mark.frequency,(mark.damping,
+        (mark.chirp,(mark.realCoeff l,mark.imagCoeff l)))),u)) Y
+    ‖rule.atoms.read jets-∫θ,jets θ ∂(nativeMomentHaar P.arity)‖≤
+      (nativeMomentHaar P.arity).real univ*
+        (2*(m.factorial:ℝ)*((J.factorial:ℝ)*profileFee*(max 1 price)^J*coord^J)*
+          coord^(degree+1)/(degree.factorial:ℝ))*P.samplingRadius^(degree+1) := by
+  intro J jets
+  let a:=anchors.frozen (menu.index j).val
+  let H:=frozen_mean_host N (a.mark,a.action) c
+  let project:NativeMomentSpace P.arity→L[ℝ]NativeMarkSource 96 (P.arity j):=ContinuousLinearMap.proj j
+  let change:=(menu.sourceAngle anchors hx stamp kernel frames j).toContinuousLinearEquiv.toContinuousLinearMap
+  let read:=change.comp project
+  have member(θ:nativeMomentBody P.arity):θ.val j∈bodies i (P.sheet j) (P.arity j):=
+    source (θ.property j (mem_univ j))
+  have contract:‖read‖≤1:=by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro θ
+    change ‖menu.sourceAngle anchors hx stamp kernel frames j (θ j)‖≤1*‖θ‖
+    rw [LinearIsometryEquiv.norm_map,one_mul]
+    exact norm_le_pi_norm θ j
+  have mulIn {t:ℝ} (ht:t∈Icc (0:ℝ) 1):t*P.samplingRadius∈Icc (0:ℝ) P.samplingRadius:=
+    ⟨mul_nonneg ht.1 P.radius_pos.le,mul_le_of_le_one_left P.radius_pos.le ht.2⟩
+  have small {t:ℝ} (ht:t∈Icc (0:ℝ) 1):t*P.samplingRadius∈Icc (0:ℝ) r:=
+    ⟨(mulIn ht).1,(mulIn ht).2.trans (menu.radius.le.trans menu.scale_le)⟩
+  obtain ⟨U,op,sU,valid⟩:=menu.gaussian_smooth_window anchors hx stamp kernel frames
+    nominal registered positive c hc close j
+  have path(θ:nativeMomentBody P.arity)(t:ℝ)(ht:t∈Icc (0:ℝ) 1):
+      (t • (P.samplingRadius • read θ.val),H)∈U:=by
+    rw [smul_smul]
+    exact valid _ (small ht) _ (member θ)
+  have paidRaw(θ:nativeMomentBody P.arity)(t:ℝ)(ht:t∈Icc (0:ℝ) 1)(b:ℕ)(hb:b≤J):
+      ‖iteratedFDeriv ℝ b (a.gaussianRaw book) (t • (P.samplingRadius • read θ.val),H)‖≤price:=by
+    rw [smul_smul]
+    exact menu.gaussian_jet_at anchors hx stamp kernel frames nominal registered upper J price paid
+      c close.le frame j _ (small ht) _ (member θ) b hb
+  have paidProfile(θ:nativeMomentBody P.arity)(t:ℝ)(ht:t∈Icc (0:ℝ) 1)(b:ℕ)(hb:b≤J):
+      ‖iteratedFDeriv ℝ b response (a.gaussianRaw book (t • (P.samplingRadius • read θ.val),H),Y)‖≤profileFee:=by
+    have original:=menu.sheet_gaussian_at_shift anchors hx stamp kernel frames j c (congrFun metric c)
+      (t*P.samplingRadius) (θ.val j) width
+    rw [smul_smul,←original]
+    exact responsePrice θ _ (mulIn ht) b hb
+  have same(θ:nativeMomentBody P.arity):iteratedFDeriv ℝ m
+      (fun u:Model=>response (a.gaussianRaw book (P.samplingRadius • read θ.val,H),u)) Y=jets θ:=by
+    have original:=(menu.coefficient_gaussian_germ anchors hx stamp kernel frames metric j project
+      coefficient θ.val width c (germ θ) l).eq_of_nhds
+    dsimp only [jets]
+    rw [original]
+  have result:=rule.frozen_response (a.gaussianRaw book) H read contract response smoothResponse
+    Y m P.samplingRadius price profileFee coord P.radius_pos.le posFee one forward backward
+    op sU path paidRaw paidProfile
+  dsimp only at result
+  simpa only [same] using result
+
+open MeasureTheory Endpoint in
+/-- The nonlinear angular comparison on this same room and on the full
+original Haar body, for arbitrary fixed-cardinality exact moment nodes. -/
+def MaterialHaarRoom.FrozenMomentResponses {P₀:Type*}
+    {law:P₀→∀k,Measure (NativeMarkSource 96 k)} {body:P₀→∀k,Set (NativeMarkSource 96 k)}
+    {N₀:NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} (P:MaterialHaarRoom law body N₀ y)
+    (degree m:ℕ) (price coord:ℝ) : Prop :=
+  ∀ (j:Fin P.count) (c:Model),c∈P.window→∀(d:ℝ)(slots:ℕ)
+    (rule:NativeFixedMomentPacket P.arity degree slots)
+    (response:((StrongDual ℝ Model × ((Model→L[ℝ]Model→L[ℝ]ℝ) ×
+      ((Model→L[ℝ]Model→L[ℝ]ℝ) × (Target × Target))))×Model)→ℝ),
+    ContDiff ℝ ∞ response→∀ (Y:Model)(profileFee:ℝ),0≤profileFee→
+    (∀θ:nativeMomentBody P.arity,∀t∈Icc (0:ℝ) P.samplingRadius,∀k≤degree+1+m,
+      let mark:=P.sheetPolynomial j 1 (c,(P.original j).offset c+t • θ.val j) d
+      ‖iteratedFDeriv ℝ k response ((mark.frequency,(mark.damping,(mark.chirp,
+        (mark.realCoeff 0,mark.imagCoeff 0)))),Y)‖≤profileFee) →
+    let J:=degree+1+m
+    let jets:=fun θ:nativeMomentBody P.arity=>
+      let mark:=P.sheetPolynomial j 1 (c,(P.original j).offset c+P.samplingRadius • θ.val j) d
+      iteratedFDeriv ℝ m (fun u:Model=>response ((mark.frequency,(mark.damping,
+        (mark.chirp,(mark.realCoeff 0,mark.imagCoeff 0)))),u)) Y
+    ‖rule.atoms.read jets-∫θ,jets θ ∂(nativeMomentHaar P.arity)‖≤
+      (nativeMomentHaar P.arity).real univ*
+        (2*(m.factorial:ℝ)*((J.factorial:ℝ)*profileFee*(max 1 price)^J*coord^J)*
+          coord^(degree+1)/(degree.factorial:ℝ))*P.samplingRadius^(degree+1)
+
+open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
+theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.frozen_moment_responses
+    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
+    {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}
+    {nominal:(Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut)}
+    {upper rawCost margin:ℝ} (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost margin)
+    (whole:W.domain=P.window) (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
+    (positive:∀v:Vg,v≠0→0<met v v) (metric:N.metric=fun _=>met)
+    (source:∀ j:Fin P.count,nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j))
+    (degree m:ℕ) (price:ℝ) (paid:book.GaussianJets δ₁ upper (degree+1+m) price)
+    (coord:ℝ) (one:1≤coord) (forward:‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖≤coord)
+    (backward:‖(nativeMomentEuclidean P.arity).symm.toContinuousLinearMap‖≤coord) :
+    P.FrozenMomentResponses degree m price coord := by
+  intro j c hc d slots rule response reg Y fee hfee read
+  let coefficient:=fun p:NativeMomentSpace P.arity×(ℝ×Model)=>repeatGroundCoefficient 1
+    (P.sheetPolynomial j 1 (p.2.2,(P.original j).offset p.2.2+P.samplingRadius • p.1 j) p.2.1)
+  have member:c∈W.domain:=whole.symm ▸ hc
+  exact menu.fixed_moment_frozen_response anchors hx stamp kernel frames nominal registered
+    positive metric j (source j) c (P.inDomain hc) (W.row_near c member) upper (W.frame_bound c member)
+    degree slots m rule price paid coord one forward backward d coefficient (fun _=>Filter.EventuallyEq.rfl)
+    0 response reg Y fee hfee read
 
 /-- The complete Taylor coefficients of the polynomial chosen on the
 compact-center collar have one joint angular, width and center price.
@@ -25654,6 +25908,9 @@ end OriginalReferenceSampling
 #print axioms OriginalTerminalTemplates.Anchors.initial_fixed_moment_packets
 #print axioms finite_native_moment_rejection
 #print axioms NativeFixedMomentPacket.material_remainder
+#print axioms NativeFixedMomentPacket.frozen_response
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_frozen_response
+#print axioms OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.frozen_moment_responses
 #print axioms OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_remainder
 #print axioms NativeMomentStrata.select
 #print axioms NativeFixedMomentPacket.physical_velocity
