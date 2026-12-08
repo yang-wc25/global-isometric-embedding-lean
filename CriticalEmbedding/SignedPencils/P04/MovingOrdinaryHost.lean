@@ -40,8 +40,14 @@ theorem exists_smooth_schur_level_identification {Y P A : Type*}
   have hs' : ∀ᶠ z in 𝓝 (o,(0:A)), ContDiffAt ℝ ∞ F z := by
     have h1 := hsrc.continuous.continuousAt (x := (o,(0:A)))
     have h2 := href.continuous.continuousAt (x := (o,(0:A)))
-    filter_upwards [h1.tendsto.eventually (hsrc₀.symm ▸ hs),h2.tendsto.eventually (href₀.symm ▸ hs)] with z h1 h2
-    exact (h1.comp z hsrc.contDiffAt).sub (h2.comp z href.contDiffAt)
+    have sourceNear : ∀ᶠ z in 𝓝 (src (o,(0:A))), ContDiffAt ℝ ∞ S z := by
+      rw [hsrc₀]
+      exact hs
+    have referenceNear : ∀ᶠ z in 𝓝 (ref (o,(0:A))), ContDiffAt ℝ ∞ S z := by
+      rw [href₀]
+      exact hs
+    filter_upwards [h1.tendsto.eventually sourceNear,h2.tendsto.eventually referenceNear] with z hz₁ hz₂
+    exact (hz₁.comp z hsrc.contDiffAt).sub (hz₂.comp z href.contDiffAt)
   have hder : HasFDerivAt (fun v => F (o,v)) (ContinuousLinearMap.id ℝ A) 0 := by
     have hd' : HasFDerivAt (fun w => S (y₀,p₀+w)) D (R 0) := by simpa only [map_zero] using hD
     simpa only [F,src,ref,o,Function.comp_def,hR] using ((hd'.comp 0 R.hasFDerivAt).sub_const (S (y₀,p₀)))
@@ -72,7 +78,8 @@ theorem exists_smooth_schur_level_identification {Y P A : Type*}
   have hDθ : ContinuousAt Dθ o := (hθ.self_of_nhds.continuousAt_fderiv (by simp)).clm_comp continuousAt_const
   have hpart (z : Y × P) (h : ContDiffAt ℝ ∞ θ z) :
       HasFDerivAt (fun p => θ (z.1,p)) (Dθ z) z.2 :=
-    (h.differentiableAt (by simp)).hasFDerivAt.comp z.2 ((hasFDerivAt_const z.1 z.2).prodMk (hasFDerivAt_id z.2))
+    (h.differentiableAt (by simp)).hasFDerivAt.comp
+      (f:=fun p : P => (z.1,p)) (g:=θ) z.2 (hasFDerivAt_prodMk_right (𝕜:=ℝ) z.1 z.2)
   have hid : Dθ o = ContinuousLinearMap.id ℝ P :=
     (hpart o hθ.self_of_nhds).unique ((hasFDerivAt_id p₀).congr_of_eventuallyEq hrefθ)
   have hi₀ : (Dθ o).IsInvertible := by rw [hid]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
@@ -115,7 +122,10 @@ theorem exists_moving_angular_host (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ :
   have hshape : ∀ᶠ z in 𝓝 (C₀,p₀), (rankQBlockA C₀ z.1).IsInvertible :=
     ((rankQBlockA_contDiff C₀).continuous.comp continuous_fst).continuousAt.eventually hi₀.eventually_nhds
   have hF := hshape.mono fun z hz => (show ContDiffAt ℝ ∞ F z from
-    (shapeTrivializedPencil_smooth j C₀ z.1 hz _).comp z (contDiffAt_fst.prodMk (hu.contDiffAt.comp z contDiffAt_snd)))
+    (shapeTrivializedPencil_smooth j C₀ z.1 hz (u z.2)).comp
+      (f:=fun w : (S →L[ℝ] N) × P => (w.1,u w.2))
+      (g:=fun w : (S →L[ℝ] N) × StrongDual ℝ V => shapeTrivializedPencil j C₀ w.1 w.2)
+      z (contDiffAt_fst.prodMk (hu.contDiffAt.comp z contDiffAt_snd)))
   have hB : F (C₀,p₀) = B := hF₀ p₀
   have hiB : (rankQBlockA B B).IsInvertible := by rw [rankQBlockA_self]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
   have hpi : ∀ᶠ z in 𝓝 (C₀,p₀), (rankQBlockA B (F z)).IsInvertible := by
@@ -146,3 +156,4 @@ theorem exists_moving_angular_host (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ :
 end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_moving_angular_host
+

@@ -273,16 +273,22 @@ private theorem fourMovedChartWindow (hC : Function.Surjective C) :
         (∀ t : Θ,(∀ i, FourRowFailure W C u R L P pick β mask i (fun j => t.1 (i,j))) → hit t) →
         ∀ t : Θ,realRowCoordinates Θ t ∈ U → FourMovedConclusion W C u R L P pick a β mask t (hit t) := by
   intro Θ
-  obtain ⟨U,openU,zero,atParam⟩ := commonRealMotion_neighborhood W C u R L P pick a hC
-  refine ⟨U,openU,zero,?_⟩
+  have neighborhood := commonRealMotion_neighborhood W C u R L P pick a hC
+  let U : Set (RealRowCoordinates Θ) := Classical.choose neighborhood
+  have neighborhood_spec := Classical.choose_spec neighborhood
+  refine ⟨U,neighborhood_spec.1,neighborhood_spec.2.1,?_⟩
   intro hit covers t ht
-  obtain ⟨G,onto,dim,graph,rights,lefts⟩ := atParam t ht
-  refine ⟨G,onto,dim,graph,rights,?_⟩
+  have motion : CommonRealMotion W C u R L P pick a t := neighborhood_spec.2.2 t ht
+  let G : W →ₗ[ℝ] E := Classical.choose motion
+  have motion_spec := Classical.choose_spec motion
+  refine ⟨G,motion_spec.1,motion_spec.2.1,motion_spec.2.2.1,motion_spec.2.2.2.1,?_⟩
   intro fails
   apply covers t
   intro i
-  obtain ⟨B,values⟩ := lefts i
-  exact real_row_failure_of_moved W C u R L P pick a β mask t G i (rights i) B values (fails i)
+  let B : Basis (Fin r) ℝ (leftAt W G (u i)) := Classical.choose (motion_spec.2.2.2.2 i)
+  have values := Classical.choose_spec (motion_spec.2.2.2.2 i)
+  exact real_row_failure_of_moved W C u R L P pick a β mask t G i
+    (motion_spec.2.2.2.1 i) B values (fails i)
 
 private theorem assemble_four_chart_window {I T Y : Type*} [TopologicalSpace Y] [Zero Y]
     (coord : T → Y) (bad : T → Prop) (moved : T → Prop → Prop)
@@ -350,3 +356,4 @@ theorem fourPoint_real_cost_exceeds_mark {n m D : ℕ} (hn : 100000 ≤ n)
 end ActualKernel
 
 end CriticalEmbedding.SignedPencils.P03
+

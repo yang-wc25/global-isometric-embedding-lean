@@ -135,9 +135,12 @@ theorem exists_full_shape_spectral_time_of_crossing_in (j : S ≃ₗ[ℝ] Symmet
     (Fintype.linearCombination_apply_single ℝ _ ν 1).trans (one_smul ℝ _)
   have hg := (hcut.continuous.continuousAt (x := (o,0))).tendsto.eventually hgeom
   have hguard' : ∀ᶠ z in 𝓝 (o,0), ξ z ∈ guard := by
-    have hcont := (hg.self_of_nhds.2.1.comp (o,0) hcut.contDiffAt).continuousAt
+    have hcont : ContinuousAt ξ (o,0) :=
+      (hg.self_of_nhds.2.1.comp (f:=cut) (g:=fun z : G => u+D (p z))
+        (o,0) hcut.contDiffAt).continuousAt
     have hbase : ξ (o,0) = u := (hcenter 0).1
-    exact hcont.eventually (hbase.symm ▸ hguard)
+    have guardAt : guard ∈ 𝓝 (ξ (o,0)) := by rw [hbase]; exact hguard
+    exact hcont.eventually guardAt
   obtain ⟨E,hE,hball⟩ := Metric.mem_nhds_iff.mp (hg.and hguard')
   have htab (ν : Fin 2) := hg.mono fun z hz => fullShapeJetTable_smooth j metric hm e
     (fun z : Y => z.1.1.1) (fun z : Y => z.1.1.2) ξ (fun z => r (cut z) ν) (Q ∘ cut) z hz.1
@@ -162,7 +165,7 @@ theorem exists_full_shape_spectral_time_of_crossing_in (j : S ≃ₗ[ℝ] Symmet
     rw [hx,hx,hf,hf]
     have hq : Q (cut (o,t)) = fun i => ((InnerProductSpace.toDual ℝ C₀.ker).symm (left t i) : S) :=
       funext (hQcenter t)
-    simpa only [tab,fullShapeJetTable,hq,o] using ht
+    simpa only [tab,fullShapeJetTable,fullShapeJetTableFor,hq,o] using ht
   obtain ⟨q,l,t₀,r₀,μ,hl,hlt,htr,hr,hμ,hXt,hFt,hmt,hzero,hT₀,him₀,hfloor,hctr⟩ :=
     exists_spectral_inputs_of_physical_crossing X F b' o X₀ F₀ a c₀ c₁ (min δ E) (lt_min hδ hE)
       ha hc hac hread hX hF hmatch
@@ -199,11 +202,17 @@ theorem exists_full_shape_spectral_time_of_crossing_in (j : S ≃ₗ[ℝ] Symmet
     (f := fun y : J × ℝ => (y,R)) (continuousAt_id.prodMk continuousAt_const)
   have hleft : ∀ᶠ y in 𝓝 o, ratio (y,L)+η < quadraticSurd q :=
     (hLs.add continuousAt_const).eventually (Iio_mem_nhds (hlo.trans_eq hvalue))
-  have hright : ∀ᶠ y in 𝓝 o, quadraticSurd q+η < ratio (y,R) :=
-    hRs.eventually (Ioi_mem_nhds (by simpa only [← hvalue] using hhi))
+  have hright : ∀ᶠ y in 𝓝 o, quadraticSurd q+η < ratio (y,R) := by
+    have rightAtBase : quadraticSurd q+η < ratio (o,R) :=
+      (congrArg (fun z : ℝ => z+η) hvalue).symm.trans_lt hhi
+    have rightContinuous : ContinuousAt (fun y : J × ℝ => ratio (y,R)) o := hRs
+    exact rightContinuous.eventually (Ioi_mem_nhds rightAtBase)
   have hτnear : ∀ᶠ y in 𝓝 o, τ y ∈ Ioo L R :=
     hτs.continuousAt.eventually (Ioo_mem_nhds (hτ₀.symm ▸ hLt') (hτ₀.symm ▸ htR'))
-  obtain ⟨E',hE',hsmall⟩ := Metric.mem_nhds_iff.mp (hW.and (hleft.and (hright.and hτnear)))
+  let win : Set (J × ℝ) := {y | W y ∧ ratio (y,L)+η < quadraticSurd q ∧
+    quadraticSurd q+η < ratio (y,R) ∧ τ y ∈ Ioo L R}
+  have nwin : win ∈ 𝓝 o := hW.and (hleft.and (hright.and hτnear))
+  obtain ⟨E',hE',hsmall⟩ := Metric.mem_nhds_iff.mp nwin
   let ρ := min E (min ρ₀ E') / 2
   have hmin : 0 < min E (min ρ₀ E') := lt_min hE (lt_min hρ₀ hE')
   have hρ : 0 < ρ := half_pos hmin
@@ -335,3 +344,4 @@ end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_full_shape_spectral_time_of_crossing
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_full_shape_spectral_time_of_rank_and_readings
+
