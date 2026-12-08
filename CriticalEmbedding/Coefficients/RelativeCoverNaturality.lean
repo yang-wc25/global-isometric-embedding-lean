@@ -17,6 +17,7 @@ namespace CriticalEmbedding.Coefficients.RelativeCoverNaturality
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Set Function
 open SingularSubdivision.Realization SingularSubdivision.SmallChains TwoOpenExcision
 open SingularChainComparison SupportedSingular RelativeCoverSequence
+open SignedSingular
 
 variable {X Y : TopCat.{0}} {k : ℕ}
 variable (f : X ⟶ Y) (U : Set X) (P : Set Y) (hU : MapsTo f U P)
@@ -49,6 +50,7 @@ def patchComplexMap : quotientComplex U A ⟶ quotientComplex P B :=
 
 variable (V : Set X) (Q : Set Y) (hV : MapsTo f V Q)
 
+include hU hV in
 theorem pair_preserved : ∀ j,MapsTo f (pairCover U V j) (pairCover P Q j) := by
   rintro (_|_) <;> assumption
 

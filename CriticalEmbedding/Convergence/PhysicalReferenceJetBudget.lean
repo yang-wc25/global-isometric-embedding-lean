@@ -97,8 +97,9 @@ theorem nativeReferenceMap_installed_jet (A : BufferedScalarAtlas ι n M) (c : �
   have q := contMDiffAt_symm_of_mem_maximalAtlas (nativeChart_mem_maximalAtlas (A.smoothChart a) (c a) s) target
   have hW (i : ℕ) (hi : i ∈ Finset.range m) : ContDiffAt ℝ j (W i) z :=
     (((smooth i (Finset.mem_range.mp hi)).contMDiffAt.comp z q).contDiffAt).of_le (by simp)
-  have hS (i : ℕ) (hi : i ∈ Finset.range m) : ContDiffAt ℝ j (slope i • W i) z :=
-    (hW i hi).const_smul _
+  have hS (i : ℕ) (hi : i ∈ Finset.range m) : ContDiffAt ℝ j (slope i • W i) z := by
+    change ContDiffAt ℝ j (fun y => slope i • W i y) z
+    exact (hW i hi).const_smul (slope i)
   have sumReg : ContDiffAt ℝ j (∑ i ∈ Finset.range m, slope i • W i) z := by
     rw [show (∑ i ∈ Finset.range m, slope i • W i) =
       (fun y ↦ ∑ i ∈ Finset.range m, (slope i • W i) y) by funext y; rw [Finset.sum_apply]]

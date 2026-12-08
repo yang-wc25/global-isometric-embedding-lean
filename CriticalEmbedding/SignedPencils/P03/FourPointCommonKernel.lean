@@ -539,7 +539,9 @@ private theorem fourPointGeometry_of_rank (hC : Function.Surjective C)
       show (W.subtype.flip (u k.1)) (t.1 k : W) = 0 from (t.1 k).property.1.2,add_zero]
   refine ⟨C',movedKernelMeasurement_surjective C hC (D t) hbij,hdim,hk,hX,hnewrank,?_,?_,?_⟩
   · intro i
-    choose y hy using fun j => hmark (i,j)
+    have fixedRow (j : Fin r) : ∃ v : leftAt W C' (u i),
+        ((v : C'.ker) : W) = ((L i j : C.ker) : W) + (t.1 (i,j) : W) := hmark (i,j)
+    choose y hy using fixedRow
     let inc := C'.ker.subtype.comp (leftAt W C' (u i)).subtype
     let old := C.ker.subtype.comp (leftAt W C (u i)).subtype
     have hold : LinearIndependent 𝕂 (fun j => old (L i j)) := (L i).linearIndependent.map' old
@@ -581,11 +583,25 @@ theorem fourPoint_common_kernel_neighborhood (hC : Function.Surjective C) :
               LinearMap.BilinForm 𝕂 X) p (R k.1 (pick ν)) =
               kernelForm W C (fourMarkedLeft W C u L k) p (R k.1 (pick ν))) ∧
           ∀ z : a.read.ker, ((z : C.ker) : W) + ((t.2 z : fourRightAnnihilator W C u R) : W) ∈ C'.ker := by
+  letI : FiniteDimensional 𝕂 (Module.Dual 𝕂 X) := inferInstance
+  letI : FiniteDimensional 𝕂 (LinearMap.BilinForm 𝕂 X) :=
+    inferInstanceAs (FiniteDimensional 𝕂 (X →ₗ[𝕂] Module.Dual 𝕂 X))
+  letI : FiniteDimensional 𝕂 W := inferInstance
+  letI : FiniteDimensional 𝕂 C.ker := inferInstance
+  letI : FiniteDimensional 𝕂 a.read.ker := inferInstance
+  letI : FiniteDimensional 𝕂 (fourRightAnnihilator W C u R) := inferInstance
+  letI : FiniteDimensional 𝕂 (fourFreeDirections W C u R) := inferInstance
+  letI : ∀ k : FourCubicIndex r, FiniteDimensional 𝕂 (fourFrozenRows W C u R P pick k.1) :=
+    fun _ => inferInstance
+  letI : FiniteDimensional 𝕂 (FourKernelParameter W C u R L P pick a) := by
+    unfold FourKernelParameter
+    infer_instance
   let D := fourDisplacement W C u R L P pick a
   let B : Fin 4 → W →ₗ[𝕂] Module.Dual 𝕂 X := fun i => W.subtype.flip (u i)
   let G := fourPointGeometryAt W C u R L P pick a
   change ∃ O : Set (FourPointCoordinates 𝕂 (FourKernelParameter W C u R L P pick a)),
-    IsOpen O ∧ 0 ∈ O ∧ ∀ t, fourPointCoordinates 𝕂 _ t ∈ O → G t
+    IsOpen O ∧ 0 ∈ O ∧ ∀ t : FourKernelParameter W C u R L P pick a,
+      fourPointCoordinates 𝕂 (FourKernelParameter W C u R L P pick a) t ∈ O → G t
   exact common_evaluation_conclusion C D B G (fourPointGeometry_of_rank W C u R L P pick a hC)
 
 /-- Dimension of the single Grassmannian completion after the four left

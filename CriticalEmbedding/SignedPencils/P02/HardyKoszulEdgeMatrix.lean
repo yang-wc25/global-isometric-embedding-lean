@@ -287,12 +287,19 @@ private theorem koszul_face_inner_sum {ι : Type*} [Fintype ι] [LinearOrder ι]
   have hf : faces = Pi.instFintype (α := ι) (β := fun _ : ι => Bool) := Subsingleton.elim _ _
   rw [hf] <;> rfl
 
+private theorem clifford_symmetric_with_faces {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (faces : Fintype (KoszulFaces ι)) (v : ι → ℝ) (x y : KoszulFaceSpace ι) :
+    (∑ s ∈ @Finset.univ _ faces, inner ℂ ((koszulCliffordVector v x) s) (y s)) =
+      ∑ s ∈ @Finset.univ _ faces, inner ℂ (x s) ((koszulCliffordVector v y) s) := by
+  exact (koszul_face_inner_sum faces (koszulCliffordVector v x) y).trans
+    ((koszulCliffordVector_symmetric v x y).trans
+      (koszul_face_inner_sum faces x (koszulCliffordVector v y)).symm)
+
 private theorem block_symmetric_with_faces {m : ℕ} (γ : Fin m → ℕ)
     (faces : Fintype (KoszulFaces (KoszulSupport γ))) (x y : KoszulBlock γ) :
     (∑ s ∈ @Finset.univ _ faces, inner ℂ ((hardyKoszulBlock γ x) s) (y s)) =
       ∑ s ∈ @Finset.univ _ faces, inner ℂ (x s) ((hardyKoszulBlock γ y) s) := by
-  exact (koszul_face_inner_sum faces (hardyKoszulBlock γ x) y).trans
-    ((hardyKoszulBlock_symmetric γ x y).trans (koszul_face_inner_sum faces x (hardyKoszulBlock γ y)).symm)
+  exact clifford_symmetric_with_faces faces (koszulBlockWeight γ) x y
 
 private theorem blockDirac_symmetric {m : ℕ} (x y : HardyKoszulHilbert m) :
     inner ℂ (hardyKoszulDirac m x) y = inner ℂ x (hardyKoszulDirac m y) := by

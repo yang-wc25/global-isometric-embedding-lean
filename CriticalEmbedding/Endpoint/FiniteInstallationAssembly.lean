@@ -54,7 +54,9 @@ variable {A : BufferedScalarAtlas ι n M} {f : M → E N} {s : {r : ℝ // 0 < r
 theorem InstallationDisplacementGerm.contMDiffAt
     (G : InstallationDisplacementGerm A f s «λ₀» t p) : ContMDiffAt IM 𝓘(ℝ, E N) ∞ f p := by
   let scale := fun y : X ↦ (s : ℝ)⁻¹ • (y - G.center)
-  have hs : ContDiff ℝ ∞ scale := contDiff_const.smul (contDiff_id.sub contDiff_const)
+  have hs : ContDiff ℝ ∞ scale := by
+    have shifted : ContDiff ℝ ∞ (fun y : X ↦ y - G.center) := contDiff_id.sub contDiff_const
+    exact ContDiff.const_smul ((s : ℝ)⁻¹) shifted
   have hrep : ContDiffAt ℝ ∞ (fun y : X ↦ ((s : ℝ) * «λ₀») • G.native (scale y))
       (A.chart G.chart p) := (G.smooth.comp _ hs.contDiffAt).const_smul _
   exact (hrep.contMDiffAt.comp p (contMDiffAt_of_mem_maximalAtlas (A.smoothChart G.chart)
@@ -92,8 +94,8 @@ theorem exists_installation_displacement_price [CompactSpace M] [T2Space M]
     (fun x ↦ (chartAt X x).target) (fun x ↦ (chartAt X x).open_target)
     (fun x ↦ (chartAt X x).map_source (mem_chart_source _ _)) (fun _ ↦ 1) (fun _ ↦ 1)
   refine ⟨C, hC, ?_⟩
-  intro f s «λ₀» t hλ ht germs
-  have priced := use f s «λ₀» t s.property hλ ht (by
+  intro f s «λ₀» t «hλ» ht germs
+  have priced := use f s «λ₀» t s.property «hλ» ht (by
     intro x z hz
     obtain ⟨G⟩ := germs ((extChartAt IM x).symm z)
     have hback : ContinuousAt (extChartAt IM x).symm z :=
@@ -212,7 +214,7 @@ map difference in its centered coordinates. Smoothness is only used on
 the genuine chart target. -/
 def installationDisplacementGerm_of_coordinates (A : BufferedScalarAtlas ι n M)
     (f : M → E N) (hf : ContMDiff IM 𝓘(ℝ, E N) ∞ f) (s : {r : ℝ // 0 < r})
-    («λ₀» t : ℝ) (hλ : «λ₀» ≠ 0) (p : M) (i : ι) (hp : p ∈ A.observationBody i) (c : X)
+    («λ₀» t : ℝ) («hλ» : «λ₀» ≠ 0) (p : M) (i : ι) (hp : p ∈ A.observationBody i) (c : X)
     (val : ‖nativeInstallationDisplacement f (A.chart i) c s «λ₀»
       ((s : ℝ)⁻¹ • (A.chart i p - c))‖ ≤ t)
     (der : ‖fderiv ℝ (nativeInstallationDisplacement f (A.chart i) c s «λ₀»)
@@ -228,11 +230,11 @@ def installationDisplacementGerm_of_coordinates (A : BufferedScalarAtlas ι n M)
   · filter_upwards [e.open_source.mem_nhds hsource] with y hy
     change f y = ((s : ℝ) * «λ₀») • (((s : ℝ) * «λ₀»)⁻¹ •
       f (e.symm (c + (s : ℝ) • ((s : ℝ)⁻¹ • (e y - c)))))
-    rw [installation_recenter, e.left_inv hy, smul_smul, mul_inv_cancel₀ (mul_ne_zero s.property.ne' hλ), one_smul]
+    rw [installation_recenter, e.left_inv hy, smul_smul, mul_inv_cancel₀ (mul_ne_zero s.property.ne' «hλ»), one_smul]
   · have chart : ContDiffAt ℝ ∞ (f ∘ (e.symm : X → M)) (c + (s : ℝ) • w) :=
       (hf.contMDiffAt.comp _ (contMDiffAt_symm_of_mem_maximalAtlas (A.smoothChart i) htarget)).contDiffAt
     have affine : ContDiff ℝ ∞ (fun y : X ↦ c + (s : ℝ) • y) :=
-      contDiff_const.add (contDiff_const.smul contDiff_id)
+      contDiff_const.add (ContDiff.const_smul (s : ℝ) (contDiff_id : ContDiff ℝ ∞ (fun y : X ↦ y)))
     exact (chart.comp w affine.contDiffAt).const_smul _
 
 /-- A finite native table read directly from the physical maps. At each

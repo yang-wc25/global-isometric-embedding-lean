@@ -51,12 +51,6 @@ private theorem native_cutoff_covers (A : BufferedScalarAtlas ι n M)
 
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
-variable {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : {a : ℝ // 0 < a}}
-  {hs : (s : ℝ) ≤ 1} {b : ℕ → TransferBlock} {g : MetricData} {Fstar : M → V} {μ σ : ℝ}
-  {β threshold : ℕ → ℝ} {ρ : ℝ} {r : ℕ} {p q : State}
-
-local notation "G" => TransferAtlas.ofBufferedScalarAtlas A c s hs
-
 /-- The high observation prices of the elected physical block family also
 price the low-order unsmoothed comparison at the endpoint. The kernel and
 the declared comparison and velocity prices belong to that same family. -/
@@ -82,10 +76,15 @@ def physicalTransferBlocksOfExitFamily (A : BufferedScalarAtlas ι n M) (b : ℕ
 increment is μ times the spatially rescaled difference. Changing chart or
 point never changes this physical map. -/
 def movingGerm_of_physicalFiniteStep
+    {A : BufferedScalarAtlas ι n M} {c : ι → E n} {s : {a : ℝ // 0 < a}}
+    {hs : (s : ℝ) ≤ 1} {b : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
+    {Fstar : M → E (criticalDim n)} {μ : ℝ} {β threshold : ℕ → ℝ} {ρ : ℝ} {r : ℕ}
+    {p q : PhysicalIterationState (n := n) (M := M)}
     (op : PhysicalFiniteStep A c s hs b g Fstar ((s : ℝ) * μ) β threshold ρ r p q)
     (grades : ∀ j, (b j).grade = Convergence.Checks.outputGrade (blockExponent j)) (x : M) :
     MovingVelocityGerm A.chart A.observationBody (μ • ((s : ℝ) • p.move q)) s μ r p.amplitude
       (b r).velocityPrice (β r) x := by
+  let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
   let selected := A.part.exists_pos_of_mem (mem_univ x)
   let i := selected.choose
   have hi : 0 < A.part i x := selected.choose_spec
@@ -96,13 +95,13 @@ def movingGerm_of_physicalFiniteStep
     exact ⟨A.chart i x, subset_tsupport _ (hone.trans_ne one_ne_zero), (A.chart i).left_inv hsrc⟩
   let e := A.nativeCharts c s i
   have hxe : x ∈ e.source := hsrc
-  have hone : G.cutoff i (e x) = 1 := G.plateau i x hx (Metric.mem_ball_self G.radius_pos)
+  have hone : atlas.cutoff i (e x) = 1 := atlas.plateau i x hx (Metric.mem_ball_self atlas.radius_pos)
   have hz : e x ∈ A.observationSet c s i := subset_tsupport _ (hone.trans_ne one_ne_zero)
   let f := p.move q ∘ (e.symm : X → M)
   have hnorm : ‖f (e x)‖ ≤ (b r).velocityPrice * p.amplitude ^ (2 / 5 : ℝ) := by
     simpa only [f, Function.comp_apply, e.left_inv hxe] using op.value x
   refine ⟨i, hbody, c i, f, e.target, e.open_target, e.map_source hxe,
-    ((p.move_smooth q).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (G.maximal i))).contDiffOn,
+    ((p.move_smooth q).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (atlas.maximal i))).contDiffOn,
     ?_, hnorm, ?_⟩
   · filter_upwards [e.open_source.mem_nhds hxe] with y hy
     change μ • ((s : ℝ) • p.move q y) = ((s : ℝ) * μ) • p.move q (e.symm (e y))
@@ -233,14 +232,18 @@ def FiniteQuarticEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι
 /-- Reuse the same successor, outgoing width and chosen native chart after
 passing from the dimensionless state to its physical displacement. -/
 def physicalPairEdge_of_finite_return
+    {A : BufferedScalarAtlas ι n M} {c : ι → E n} {s : {a : ℝ // 0 < a}}
+    {hs : (s : ℝ) ≤ 1} {b : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
+    {Fstar : M → E (criticalDim n)} {μ : ℝ} {β threshold : ℕ → ℝ} {ρ : ℝ} {r : ℕ}
+    {p q : PhysicalIterationState (n := n) (M := M)}
     (op : PhysicalFiniteStep A c s hs b g Fstar ((s : ℝ) * μ) β threshold ρ r p q)
     (grades : ∀ j, (b j).grade = Convergence.Checks.outputGrade (blockExponent j))
     (heps : (b r).ε = blockExponent r / 2048) (hβ₀ : 0 ≤ β r)
     (hβ : 2 * β r ≤ blockExponent r / 4096)
-    (source : TransferSourceTables G (b r) g Fstar ((s : ℝ) • p.position) μ p.amplitude p.width)
+    (source : TransferSourceTables (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) g Fstar ((s : ℝ) • p.position) μ p.amplitude p.width)
     (physical : ∀ i, ∀ z ∈ A.observationSet c s i,
       PhysicalPairCorrectionAt A s (b r) g Fstar ((s : ℝ) • p.position) ((s : ℝ) • p.move q)
-        μ p.amplitude p.width q.width (G.chart i) z) :
+        μ p.amplitude p.width q.width ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart i) z) :
     LocalPhysicalPairEdge A (b r) g Fstar ((s : ℝ) • p.position) ((s : ℝ) • q.position)
       ((s : ℝ) • p.move q) r c s hs μ p.amplitude (b r).velocityPrice (β r) := by
   have ratio : q.width / p.width ≤ p.amplitude ^ (b r).ε := by
@@ -351,6 +354,29 @@ theorem physicalPairBounds_of_finite_step (A : BufferedScalarAtlas ι n M) (g : 
       exact (weighted_jet_contraction s.property.le hs (pow_nonneg q.width_pos.le _)
         (regular.of_le (by simp))).trans (native.2 k hk)
 
+/-- The two rescaled jet estimates and the moving germ give one edge of
+the actual finite return. Fixing the family here retains its original
+successor and both widths throughout the endpoint construction. -/
+private theorem finite_exit_edges (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {a : ℝ // 0 < a}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → V) (hstar : ContMDiff IM IV ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (β cap : ℕ → ℝ) (ρ : ℝ)
+    (grades : ∀ r, (b r).grade = Convergence.Checks.outputGrade (blockExponent r))
+    (heps : ∀ r, (b r).ε = blockExponent r / 2048) (hβ₀ : ∀ r, 0 ≤ β r)
+    (hβ : ∀ r, 2 * β r ≤ blockExponent r / 4096)
+    (r : ℕ) (p q : State)
+    (op : PhysicalFiniteStep A c s hs b g Fstar ((s : ℝ)*μ) β cap ρ r p q) :
+    Nonempty (LocalPhysicalPairEdge A (b r) g Fstar ((s : ℝ) • p.position)
+      ((s : ℝ) • q.position) ((s : ℝ) • p.move q) r c s hs μ p.amplitude (b r).velocityPrice (β r)) := by
+  have hm : (b r).grade ≤ (b (r+1)).grade := by
+    rw [grades r, grades (r+1)]
+    exact physicalOutputGrade_mono r
+  obtain ⟨source,pair⟩ :=
+    physicalPairBounds_of_finite_step A g c s hs b Fstar hstar μ hμ β cap ρ r p q hm op
+  exact ⟨physicalPairEdge_of_finite_return (A := A) (c := c) (s := s) (hs := hs) (b := b)
+    (g := g) (Fstar := Fstar) (μ := μ) (β := β) (threshold := cap) (ρ := ρ)
+    (r := r) (p := p) (q := q) op grades (heps r) (hβ₀ r) (hβ r) source pair⟩
+
 /-- The same attained run determines the smooth, isometric, topologically embedded
 physical series. All finite exit and germ inputs come from its actual edges. -/
 theorem exists_finite_quartic_endpoint [CompactSpace M] [T2Space M]
@@ -381,14 +407,7 @@ theorem exists_finite_quartic_endpoint [CompactSpace M] [T2Space M]
     g Fstar hstar σ hσ analytic β hα hβ₀ hβ ρ hρ produce
   have std := (starts s hsize c hs).entrance.1
   have href : D.position start = D.reference := PhysicalIterationState.first_low A c s h hpos hsmall
-  have edges (r : ℕ) (p q : State) (op : D.raw r p q) :
-      Nonempty (LocalPhysicalPairEdge A (B.block r) g Fstar ((s : ℝ) • p.position)
-        ((s : ℝ) • q.position) ((s : ℝ) • p.move q) r c s hs μ p.amplitude (b r).velocityPrice (β r)) := by
-    have hm : (b r).grade ≤ (b (r + 1)).grade := by
-      rw [grades r, grades (r + 1)]
-      exact physicalOutputGrade_mono r
-    have scale := physicalPairBounds_of_finite_step A g c s hs b Fstar hstar μ hμ β cap ρ r p q hm op
-    exact ⟨physicalPairEdge_of_finite_return op grades (heps r) (hβ₀ r) (hβ r) scale.1 scale.2⟩
+  have edges := finite_exit_edges A c s hs B.block g Fstar hstar μ hμ β cap ρ grades heps hβ₀ hβ
   have hstart : ContMDiff IM IV ∞ ((s : ℝ) • start.position) := by
     change ContMDiff IM IV ∞ ((s : ℝ) • (0 : M → V))
     rw [smul_zero]

@@ -98,7 +98,14 @@ theorem ae_menu_single_paid_group {J : Type*} [Countable J]
   exact (material_corank_and_paid_group_at pos (by omega) l r hl hr c hc name (num u) hw (ρ j) sf (θ j)
     (hθ j) (hnn j) atlas coords f₀ hf b (center : M) t x hx prog (by
       simpa only [programRowTests,P,fields,atoms,ha] using tests) (hlonge j x)
-    (by simpa [basicInput] using basic 0) (by simpa [basicInput] using basic 1)).2
+    (by
+      intro hzero
+      change (Matrix.of fun k (i : V) => α (.inl i) k).rank = Fintype.card V
+      simpa [basicInput] using! (basic 0 hzero))
+    (by
+      intro hzero
+      change (Matrix.of fun k (i : V) => α (.inr (.inl i)) k).rank = Fintype.card V
+      simpa [basicInput] using! (basic 1 hzero))).2
 
 open DenseRewrittenFunding DenseFundedCharacters Incidence.ActualCopies
 
@@ -123,9 +130,9 @@ theorem InstalledRewrittenSites.protected_cores (pos : 0 < n) (name : Fin q ≃ 
   have hθ : θ g.1 x = 0 := hs ▸ installed_receiver_zero pos name raw w ρ sf θ sw K O d ds η installed tubes s x
     (subset_tsupport _ ((interior_subset (installed.layout.donor_core s hx)).trans_ne one_ne_zero))
   obtain ⟨u,hne,hz⟩ := ((installed.region s).2.2.1 hx).1
-  obtain ⟨a,ha⟩ : ∃ a, u a ≠ 0 := by simpa only [Function.ne_iff] using hne
+  obtain ⟨a,ha⟩ : ∃ a, u a ≠ 0 := by simpa only [Function.ne_iff,Pi.zero_apply] using hne
   obtain ⟨j,_,hj⟩ := Finset.exists_max_image (Finset.univ : Finset (Fin q)) (fun i => |u i|) ⟨a,Finset.mem_univ _⟩
-  have hpos : 0<|u j| := (abs_pos.mpr ha).trans_le (hj a (Finset.mem_univ _))
+  have hpos : 0 < |u j| := (abs_pos.mpr ha).trans_le (hj a (Finset.mem_univ _))
   let v (i : Fin q) := |u j|⁻¹ * u i
   have hv (i) : |v i| = |u i| / |u j| := by simp only [v,abs_mul,abs_of_pos (inv_pos.mpr hpos),div_eq_inv_mul]
   have hvz : (∑ i, v i • intrinsicScalarSquare (I := I) (rewrittenList pos name raw ρ θ w i) x) = 0 := by
@@ -231,8 +238,12 @@ theorem ae_installed_closed_copies
   apply installed.closed_copy_programs pos name raw ((num u,c),m₀) ρ sf θ sw K O d ds η tubes
   intro x v hne hz a hzero
   obtain ⟨z,hx,_⟩ := atlas.covers x
-  exact ht j sf prog z x hx (fun c hc hloss => zero_ne_one (hc.symm.trans (interior_subset (tubes.core c hloss))))
-    v hne hz a hzero
+  have bank (c : Fin 2) (hc : second j c x = 0) : x ∉ intrinsicBankLoss (I := I) pos raw c := by
+    intro hloss
+    have one : θ c x = 1 :=
+      (interior_subset : interior {y : M | θ c y = 1} ⊆ {y : M | θ c y = 1}) (tubes.core c hloss)
+    exact zero_ne_one ((show θ c x = 0 from hc).symm.trans one)
+  exact ht j sf prog z x hx bank v hne hz a hzero
 
 #print axioms ae_installed_closed_copies
 #print axioms ClosedCopyPrograms.partitions

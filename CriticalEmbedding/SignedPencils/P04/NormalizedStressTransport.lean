@@ -36,9 +36,11 @@ private theorem normalize_error (x y : H) (hx : x ≠ 0) (hy : ‖y‖ = 1) :
     rw [abs_sub_comm]
     simpa only [hy] using abs_norm_sub_norm_le x y
   calc
-    ‖‖x‖⁻¹ • x - y‖ ≤ ‖‖x‖⁻¹ • x - x‖ + ‖x-y‖ := norm_sub_le _ _ _
+    ‖‖x‖⁻¹ • x - y‖ ≤ ‖‖x‖⁻¹ • x - x‖ + ‖x-y‖ := by
+      rw [← sub_add_sub_cancel (‖x‖⁻¹ • x) x y]
+      exact norm_add_le _ _
     _ = |1-‖x‖| + ‖x-y‖ := by rw [hrad]
-    _ ≤ ‖x-y‖ + ‖x-y‖ := add_le_add_right hdist _
+    _ ≤ ‖x-y‖ + ‖x-y‖ := add_le_add hdist (le_refl _)
     _ = 2 * ‖x-y‖ := by ring
 
 end RadialEstimate
@@ -81,7 +83,7 @@ theorem normalizedStressGraph_self (C₀ : S →L[ℝ] N)
 theorem normalizedStressGraph_pos_smul (C₀ C : S →L[ℝ] N)
     (σ : C₀.ker) {a : ℝ} (ha : 0 < a) :
     normalizedStressGraph C₀ C (a • σ) = normalizedStressGraph C₀ C σ := by
-  simp only [normalizedStressGraph,map_smul,norm_smul,Real.norm_of_pos ha,
+  simp only [normalizedStressGraph,map_smul,norm_smul,Real.norm_eq_abs,abs_of_pos ha,
     mul_inv_rev,smul_smul,mul_assoc,inv_mul_cancel₀ ha.ne',mul_one]
 
 /-- Normalization preserves the strict sign of every physical linear
@@ -199,6 +201,11 @@ theorem normalizedStressGraph_smooth (C₀ C : S →L[ℝ] N)
   have hn := hG.norm ℝ (stressKernelGraph_ne_zero C₀ C hσ)
   exact (hn.inv (norm_ne_zero_iff.mpr (stressKernelGraph_ne_zero C₀ C hσ))).smul hG
 
+private theorem norm_difference_at {T Y : Type*} [TopologicalSpace T] [SeminormedAddCommGroup Y]
+    (f : T → Y) (t : T) (hf : ContinuousAt f t) :
+    ContinuousAt (fun x => ‖f x-f t‖) t :=
+  (hf.sub continuousAt_const).norm
+
 /-- A single neighborhood controls all stresses on the original unit
 sphere. The factor two follows from radial normalization itself, so no
 pointwise choice of neighborhoods or trivialization is needed. -/
@@ -212,7 +219,7 @@ theorem normalizedStressGraph_uniform_near_self (C₀ : S →L[ℝ] N)
   have hG := (schur_graphs_smooth_at_pivot C₀ C₀ hi).1.continuousAt
   have hn : ContinuousAt
       (fun C => ‖rankQKernelGraph C₀ C - rankQKernelGraph C₀ C₀‖) C₀ :=
-    (hG.sub continuousAt_const).norm
+    norm_difference_at (rankQKernelGraph C₀) C₀ hG
   have hnear : ∀ᶠ C in 𝓝 C₀,
       ‖rankQKernelGraph C₀ C - rankQKernelGraph C₀ C₀‖ < ε / 2 :=
     hn.eventually (isOpen_Iio.mem_nhds (by simpa using half_pos hε))

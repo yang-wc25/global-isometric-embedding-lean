@@ -149,7 +149,11 @@ theorem eventually_actual_shape_angular_transverse (j : S ≃ₗ[ℝ] SymmetricS
     (ContDiffAt.comp (f := (Prod.fst : (S →L[ℝ] N) × StrongDual ℝ V → (S →L[ℝ] N)))
       (g := A) (C₀,u) (pulledAngularFamily_smooth j C₀ C₀ hi) contDiffAt_fst).continuousAt
   have hc : ContinuousAt F (C₀,u) := (hs.clm_apply continuousAt_snd).prodMk (hs.clm_comp continuousAt_const)
-  have hu := hc.eventually (isOpen_surjective_angular_normal_pair.mem_nhds (by simpa only [F,hbase] using hn))
+  have base : F (C₀,u) ∈ {z | Function.Surjective ((rankQNormalBlock z.1).comp z.2)} := by
+    change Function.Surjective ((rankQNormalBlock (A C₀ u)).comp ((A C₀).comp D))
+    rw [hbase]
+    exact hn
+  have hu := hc.eventually (isOpen_surjective_angular_normal_pair.mem_nhds base)
   filter_upwards [hp,hu] with z hz hn'
   obtain ⟨E,hE⟩ := exists_actual_stress_pullback j C₀ z.1 hC hz
   have hout := angular_normal_of_target_pullback (mixedStressRieszPencil j z.1 z.2) (A z.1 z.2)

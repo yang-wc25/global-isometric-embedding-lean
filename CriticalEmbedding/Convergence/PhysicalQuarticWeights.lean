@@ -44,22 +44,29 @@ def QuarticPacketFamily.ofWeights (weights : Fin 4 → QuarticWeight n M) : Quar
   realSmooth := fun i ↦ (weights i).realSmooth
   wavelength := fun i ↦ (weights i).wavelength
 
+private theorem prefix_forcing_values {V R : Type*} (f h : Fin 4 → V)
+    (base : R) (second : V → R) (third : V → V → R) (fourth : V → V → V → R)
+    (i : Fin 4) (same : ∀ j : Fin 4, j.val < i.val → f j = h j) :
+    ![base,second (f 0),third (f 0) (f 1),fourth (f 0) (f 1) (f 2)] i =
+    ![base,second (h 0),third (h 0) (h 1),fourth (h 0) (h 1) (h 2)] i := by
+  fin_cases i
+  · rfl
+  · exact congrArg second (same 0 (by decide))
+  · exact congrArg₂ third (same 0 (by decide)) (same 1 (by decide))
+  · change fourth (f 0) (f 1) (f 2) = fourth (h 0) (h 1) (h 2)
+    rw [same 0 (by decide),same 1 (by decide),same 2 (by decide)]
+
 /-- The corrector at the current weight does not occur in its right-hand
 side. Agreement of the already installed prefix suffices even when every
 future field and its mode count are different. -/
 theorem QuarticPacketFamily.forcing_eq_of_prefix (Q P : QuarticPacketFamily n M)
     (T : SymTensor) (i : Fin 4) (earlierFields : ∀ j : Fin 4, j.val < i.val → Q.field j = P.field j) :
-    Q.forcing T i = P.forcing T i := by
-  fin_cases i
-  · rfl
-  · change T.val - inducedMetric (I := IM) (Q.field 0) = T.val - inducedMetric (I := IM) (P.field 0)
-    rw [earlierFields 0 (by decide)]
-  · change -metricCrossTerm (I := IM) (Q.field 0) (Q.field 1) =
-      -metricCrossTerm (I := IM) (P.field 0) (P.field 1)
-    rw [earlierFields 0 (by decide), earlierFields 1 (by decide)]
-  · change -(metricCrossTerm (I := IM) (Q.field 0) (Q.field 2) + inducedMetric (I := IM) (Q.field 1)) =
-      -(metricCrossTerm (I := IM) (P.field 0) (P.field 2) + inducedMetric (I := IM) (P.field 1))
-    rw [earlierFields 0 (by decide), earlierFields 2 (by decide), earlierFields 1 (by decide)]
+    Q.forcing T i = P.forcing T i :=
+  prefix_forcing_values Q.field P.field (0 : Tensor)
+    (fun A => T.val - inducedMetric (I := IM) A)
+    (fun A B => -metricCrossTerm (I := IM) A B)
+    (fun A B C => -(metricCrossTerm (I := IM) A C + inducedMetric (I := IM) B))
+    i earlierFields
 
 /-- A single-weight solver records the raw carrier identity and the
 measured forcing-minus-mean-minus-principal error in the supplied tensor
@@ -76,8 +83,8 @@ structure QuarticWeightSlot (W : QuarticWeight n M) (H : Tensor)
   demodulated : ∀ y ∈ window, ∀ j,
     let γ := fun (P : M → Y) (t : ℝ) ↦ quarticPacketComponent e a d
       (inducedMetric (I := IM) (fun x ↦ F x + t • P x)) y
-    (carrier j y)⁻¹ * ((deriv (γ (W.realField j)) 0 : ℂ) +
-      Complex.I * (deriv (γ (W.imagField j)) 0 : ℂ)) =
+    (carrier j y)⁻¹ * (Complex.ofReal (deriv (γ (W.realField j) : ℝ → ℝ) (0 : ℝ)) +
+      Complex.I * Complex.ofReal (deriv (γ (W.imagField j) : ℝ → ℝ) (0 : ℝ))) =
       (σ : ℂ) * (principal j y + (W.wavelength j : ℂ) * transport j y)
   meanFee : ℝ
   transportFee : Fin (W.count) → ℝ
@@ -193,44 +200,52 @@ theorem SuccessiveQuarticWeightSolvers.exists_weights {T : SymTensor}
   · exact hC
   · exact hD
 
-variable [Fintype ι] (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {v : ℝ // 0 < v})
-  (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock) (g : MetricData) (Fstar : M → Y) (σ : ℝ)
-local notation "G" => TransferAtlas.ofBufferedScalarAtlas A c s hs
+variable [Fintype ι]
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
 /-- The finite correction source at an actual physical state, in the
 order a primary and three correction solvers can supply it. The common
 price allocations may vary on a native chart but precede all four solves. -/
-def PhysicalSuccessiveQuarticSolves (r : ℕ) (β : ℝ) (p : State)
+def PhysicalSuccessiveQuarticSolves
+    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (selected : QuarticWeightSelections (QuarticWeight n M)) : Prop :=
   let v := p.amplitude ^ (blockExponent r + 2 * β)
-  let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+  let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let d : SymTensor := originalTransferDemand (n := n) (M := M) g
+    (installedPosition (n := n) (M := M) Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    (G).part (G).chart (G).cutoff p.position d
+    atlas.part atlas.chart atlas.cutoff p.position d
   let m := (b (r+1)).grade
   ∃ K L : ι → X → ℝ,
     (∀ a, ∀ z ∈ A.observationSet c s a, 0 ≤ K a z ∧ 4*K a z ≤ (b r).velocityPrice ∧
       4*L a z + 2^m*(10*(K a z)^2) ≤ (b r).comparisonPrice) ∧
     SuccessiveQuarticWeightSolvers pair.2 selected (fun i H W ↦
       ∀ a, ∀ z ∈ A.observationSet c s a, Nonempty (QuarticWeightPrices i H W
-        (installedPosition Fstar pair.1 σ) ((G).chart a) z m (Real.sqrt p.amplitude)
+        (installedPosition Fstar pair.1 σ) (atlas.chart a) z m (Real.sqrt p.amplitude)
         σ p.amplitude v (K a z) (L a z)))
 
-theorem physicalQuarticPacketSolve_of_successiveWeights (r : ℕ) (β : ℝ) (p : State)
+theorem physicalQuarticPacketSolve_of_successiveWeights
+    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     {selected : QuarticWeightSelections (QuarticWeight n M)}
     (supply : PhysicalSuccessiveQuarticSolves A c s hs b g Fstar σ r β p selected) :
     PhysicalQuarticPacketSolve A c s hs b g Fstar σ r β p := by
   let v := p.amplitude ^ (blockExponent r + 2 * β)
-  let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+  let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let d : SymTensor := originalTransferDemand (n := n) (M := M) g
+    (installedPosition (n := n) (M := M) Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    (G).part (G).chart (G).cutoff p.position d
+    atlas.part atlas.chart atlas.cutoff p.position d
   obtain ⟨K, L, cap, solvers⟩ := supply
   obtain ⟨W, solved⟩ := solvers.exists_weights
   refine ⟨QuarticPacketFamily.ofWeights W, ?_⟩
   intro a z hz
   obtain ⟨nonneg, velocity, comparison⟩ := cap a z hz
   exact ⟨quarticPacketPrices_of_weightPrices W pair.2 (installedPosition Fstar pair.1 σ)
-    ((G).chart a) z (b r) (b (r+1)).grade (Real.sqrt p.amplitude) σ p.amplitude v
+    (atlas.chart a) z (b r) (b (r+1)).grade (Real.sqrt p.amplitude) σ p.amplitude v
     (K a z) (L a z) nonneg velocity comparison (fun i ↦ (solved i a z hz).some)⟩
 
 #print axioms QuarticPacketFamily.forcing_eq_of_prefix
@@ -263,29 +278,39 @@ def quarticBlockComparisonPrice (m : ℕ) (K L : Fin 4 → ℝ≥0) : ℝ≥0 :=
 /-- The separate fees depend only on the weight and the elected block.
 They can be supplied before the centers, common physical scale, initial
 map or the actual amplitudes are chosen. -/
-def PhysicalIndividualQuarticSolves (r : ℕ) (β : ℝ) (p : State)
+def PhysicalIndividualQuarticSolves
+    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (K L : Fin 4 → ℝ≥0) (selected : QuarticWeightSelections (QuarticWeight n M)) : Prop :=
   let v := p.amplitude ^ (blockExponent r + 2 * β)
-  let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+  let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let d : SymTensor := originalTransferDemand (n := n) (M := M) g
+    (installedPosition (n := n) (M := M) Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    (G).part (G).chart (G).cutoff p.position d
+    atlas.part atlas.chart atlas.cutoff p.position d
   SuccessiveQuarticWeightSolvers pair.2 selected (fun i H W ↦
     ∀ a, ∀ z ∈ A.observationSet c s a, Nonempty (QuarticWeightPrices i H W
-      (installedPosition Fstar pair.1 σ) ((G).chart a) z (b (r+1)).grade (Real.sqrt p.amplitude)
+      (installedPosition Fstar pair.1 σ) (atlas.chart a) z (b (r+1)).grade (Real.sqrt p.amplitude)
       σ p.amplitude v (K i) (L i)))
 
-theorem physicalQuarticPacketSolve_of_individualWeights (r : ℕ) (β : ℝ) (p : State)
+theorem physicalQuarticPacketSolve_of_individualWeights
+    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State)
     (K L : Fin 4 → ℝ≥0) (hv : quarticBlockVelocityPrice K ≤ (b r).velocityPrice)
     (hc : quarticBlockComparisonPrice (b (r+1)).grade K L ≤ (b r).comparisonPrice)
     {selected : QuarticWeightSelections (QuarticWeight n M)}
     (supply : PhysicalIndividualQuarticSolves A c s hs b g Fstar σ r β p K L selected) :
     PhysicalQuarticPacketSolve A c s hs b g Fstar σ r β p := by
-  let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+  let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let d : SymTensor := originalTransferDemand (n := n) (M := M) g
+    (installedPosition (n := n) (M := M) Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    (G).part (G).chart (G).cutoff p.position d
+    atlas.part atlas.chart atlas.cutoff p.position d
   let v := p.amplitude ^ (blockExponent r + 2 * β)
   have sub (P : Fin 4 → ℝ≥0) (i : Fin 4) : P i ≤ ∑ j, P j :=
-    Finset.single_le_sum (f := P) (fun _ _ ↦ zero_le _) (Finset.mem_univ i)
+    Finset.single_le_sum (f := P) (fun j _ ↦ (P j).property) (Finset.mem_univ i)
   have hsK (i : Fin 4) : (K i : ℝ) ≤ ((∑ j, K j : ℝ≥0) : ℝ) := by exact_mod_cast sub K i
   have hsL (i : Fin 4) : (L i : ℝ) ≤ ((∑ j, L j : ℝ≥0) : ℝ) := by exact_mod_cast sub L i
   have vel : 4 * ((∑ i, K i : ℝ≥0) : ℝ) ≤ (b r).velocityPrice := by
@@ -299,14 +324,14 @@ theorem physicalQuarticPacketSolve_of_individualWeights (r : ℕ) (β : ℝ) (p 
   refine ⟨QuarticPacketFamily.ofWeights W, ?_⟩
   intro a z hz
   exact ⟨quarticPacketPrices_of_weightPrices W pair.2 (installedPosition Fstar pair.1 σ)
-    ((G).chart a) z (b r) (b (r+1)).grade (Real.sqrt p.amplitude) σ p.amplitude v
+    (atlas.chart a) z (b r) (b (r+1)).grade (Real.sqrt p.amplitude) σ p.amplitude v
     (∑ i, K i : ℝ≥0) (∑ i, L i : ℝ≥0) (∑ i, K i : ℝ≥0).property vel cmp
     (fun i ↦ (solved i a z hz).some.enlarge p.positive.le (Real.rpow_nonneg p.positive.le _) (hsK i) (hsL i))⟩
 
 /-- Elect the physical block family from the four separate per-block fees.
 The geometry, including the next-grade observation tables, and the
 single-weight solver use the resulting same block prices. -/
-theorem exists_physicalBlockFamily_of_weightPrices (K L : ℕ → Fin 4 → ℝ≥0) :
+theorem exists_physicalBlockFamily_of_weightPrices (A : BufferedScalarAtlas ι n M) (K L : ℕ → Fin 4 → ℝ≥0) :
     ∃ b' : ℕ → TransferBlock,
       (∀ r, (b' r).grade = Checks.outputGrade (blockExponent r) ∧
         (b' r).ε = blockExponent r / 2048 ∧

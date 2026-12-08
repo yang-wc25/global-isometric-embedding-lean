@@ -45,14 +45,14 @@ theorem special_menu_with_empty_ordinary (hn : 9 ≤ n) (e : Fin v ≃ PhysicalV
         ((fundedSquares layout enabled c name j).submatrix e e).map (algebraMap ℝ ℂ) ∈ graphStressSpace g.val := by
   intro pos layout
   let inc := fun (j : OldLine n) (p : RetainedPlanePoint n) => p ∈ oldRetainedLines n pos j
-  let allStars := fullStar (oldStar inc) layout
+  let allStars : PhysicalVertices n W → Finset (PhysicalVertices n W) := fullStar (oldStar inc) layout
   let whole (i : Fin v) := (allStars (e i)).map e.symm.toEmbedding
   let split : Fin v ≃ W ⊕ PhysicalVertices n Empty := e.trans splitOrdinary
   let keep := retainedRows split ∅
   let trimmed := trim whole keep
   have hdeg (i : Fin v) : (whole i).card ≤ extendedDegree (oldDegree n)+1 := by
     rw [show (whole i).card = (allStars (e i)).card from Finset.card_map _]
-    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (by omega)
+    exact (named_fullStar_card (Δ := oldDegree n) (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (Nat.le_succ _)
   have hcount : keep.card ≤ 7000000*n := by
     simpa only [Finset.card_empty,zero_add] using (retainedRows_card split ∅).trans
       (Nat.add_le_add_left (special_card_le pos) (∅ : Finset W).card)
@@ -171,8 +171,12 @@ theorem initial_bound_original_menu (hn : 9 ≤ n) (e : Fin v ≃ PhysicalVertic
       ((rows (live j)).submatrix e e).map (algebraMap ℝ ℂ) ∈ graphStressSpace g.val := by
     rcases initial_paid (ordinarySlot name) reserve erased j with h | ⟨i,hi⟩
     · exact hsp enabled c hc name _ h
-    · rw [hi,show rows = fundedSquares layout enabled c name from rfl,ordinary_row_matrix layout enabled c name e]
-      exact his i
+    · have eq : ((rows (live j)).submatrix e e).map (algebraMap ℝ ℂ) =
+          Matrix.single (reserveOwner e reserve i) (reserveOwner e reserve i) 1 := by
+        change live j = ordinarySlot name (reserve i) at hi
+        rw [hi]
+        exact ordinary_row_matrix (b := colors n) layout enabled c name e (reserve i)
+      exact (congrArg (fun A : Ambient v => A ∈ graphStressSpace g.val) eq).mpr (his i)
   apply integer_relation_bound T P (namedDecode e rows live) hf g.val _ _ (hwin g a ha T hT)
   intro coeff
   change (∑ i, coeff i • ((rows (live i)).submatrix e e).map (algebraMap ℝ ℂ)) ∈ graphStressSpace g.val
@@ -318,13 +322,13 @@ theorem held_one_two_of_original_pass (hn : 9 ≤ n) (hq : q=(n-1).choose 2) (po
     (A : Fin k → Ambient n) (place : Fin q → Fin k) (scale : Fin q → ℂ)
     (hscale : ∀ j ∉ erased, scale j ≠ 0)
     (hwin : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers
-        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x))
+        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
       ∀ g : SparseStarMenu n v 6000000000 (extendedDegree (oldDegree n)),
         ∀ a ≥ n-2, ∀ T : Matrix (Fin a) (Fin n) ℂ, T.rank=a →
           sampledGraphNullity g.val (T*P) ≤ 16*(extendedDegree (oldDegree n)+1))
     (hkept : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers
-        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x))
-      let layout := fun i => namedLayout (count n) (colors n) (l i) (r i) (hl i) (hr i)
+        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
+      let layout := fun i => namedLayout (count n) (colors n) (l i) (r i) (hl i) (hr i);
       ∀ j ∉ erased, A (place j) = scale j •
         namedAmbient e P (fundedSquares layout (fun i => enabled i = true) shift name) j) :
     (∀ u : Fin n → ℂ, u ≠ 0 →

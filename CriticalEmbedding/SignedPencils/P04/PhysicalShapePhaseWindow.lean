@@ -186,13 +186,25 @@ theorem eventually_ordinary_shape_phase_in (j : S ≃ₗ[ℝ] SymmetricSquare V)
     obtain ⟨_,_,_,_,_,_,hs,hx,hp,_⟩ := hz
     exact ⟨hs,hx,hp.posSemidef⟩
   have hratio := (contDiffAt_physical_signed_spectrum_and_ratio U W H z₀ hUs hWs hgraph hdet).2.2
-  have hguard : ∀ᶠ z in 𝓝 z₀, ratio z ∈ G :=
-    hratio.continuousAt.eventually (hG.mem_nhds (heq.symm ▸ hbase.2.2.2))
-  have hτ : ContinuousAt (fun z => phaseRowGram (U z) (W z)) z₀ := by
-    change ContinuousAt (fun z => (2 * Complex.I)⁻¹ • ((U z)ᴴ * W z - (W z)ᴴ * U z)) z₀
-    fun_prop (disch := first | exact hUs.continuousAt | exact hWs.continuousAt)
+  have rmem : ratio z₀ ∈ G := by rw [heq]; exact hbase.2.2.2
+  have rcont : ContinuousAt ratio z₀ := hratio.continuousAt
+  have hguard : ∀ᶠ z in 𝓝 z₀, ratio z ∈ G := rcont.eventually (hG.mem_nhds rmem)
   have him : ∀ᶠ z in 𝓝 z₀, (phaseRowGram (U z) (W z) 0 1).im ≠ 0 := by
-    have hcont := Complex.continuous_im.continuousAt.comp ((hτ.apply (0:Fin 2)).apply (1:Fin 2))
+    have entry (A B : J → Matrix ι (Fin 2) ℂ) (i k : Fin 2)
+        (ha : ContDiffAt ℝ ∞ A z₀) (hb : ContDiffAt ℝ ∞ B z₀) :
+        ContDiffAt ℝ ∞ (fun z => ∑ t, star (A z t i) * B z t k) z₀ := by
+      apply ContDiffAt.sum
+      intro t _
+      exact (Complex.conjCLE.contDiff.contDiffAt.comp z₀
+        (contDiffAt_pi.mp (contDiffAt_pi.mp ha t) i)).mul
+        (contDiffAt_pi.mp (contDiffAt_pi.mp hb t) k)
+    have hsmooth : ContDiffAt ℝ ∞ (fun z => phaseRowGram (U z) (W z) 0 1) z₀ := by
+      simpa only [phaseRowGram,Matrix.smul_apply,Matrix.sub_apply,Matrix.mul_apply,
+        Matrix.conjTranspose_apply,smul_eq_mul] using
+        (contDiffAt_const : ContDiffAt ℝ ∞ (fun _ : J => ((2 * Complex.I)⁻¹)) z₀).mul
+          ((entry U W 0 1 hUs hWs).sub (entry W U 0 1 hWs hUs))
+    have hcont : ContinuousAt (fun z => (phaseRowGram (U z) (W z) 0 1).im) z₀ :=
+      (Complex.imCLM.contDiff.contDiffAt.comp z₀ hsmooth).continuousAt
     exact hcont.eventually_ne (by simpa only [hU₀,hW₀] using hbase.2.1)
   filter_upwards [hgeom,hwin,hguard,him] with z hz hw hrat hij
   obtain ⟨_,_,_,_,h₂,hσ,hsg,hr,hq⟩ := hz
@@ -202,6 +214,11 @@ theorem eventually_ordinary_shape_phase_in (j : S ≃ₗ[ℝ] SymmetricSquare V)
   obtain ⟨_,hgrad,hess,_,_⟩ := materialScalarPhase_jet_and_decay grad (H z) hs hpos
   exact ⟨p z.1,r z.1,Q z.1,g z,H z,h₂,hσ,hsg,hr,hq,hroot,hΩ,hT,hder,hnz,hs,hXF,hpos,hGram,hgrad,hess,hrat⟩
 
+
+private theorem product_guard_ball {A B : Type*} [PseudoMetricSpace A] [PseudoMetricSpace B]
+    (a : A) (b : B) (O : Set (A × B)) (hO : O ∈ 𝓝 (a,b)) :
+    ∃ ε > 0, Metric.ball (a,b) ε ⊆ O :=
+  Metric.mem_nhds_iff.mp hO
 
 /-- Intersect the two actual endpoint germs in the *same full jet space*.
 The nominated target and its two strict margins stay fixed. Each endpoint
@@ -241,7 +258,7 @@ theorem eventually_full_shape_spectral_endpoints (j : S ≃ₗ[ℝ] SymmetricSqu
     OrdinaryShapePhaseIn j metric e z (u 0) (D 0) (rankQKernelGraph C₀ z.1 σ) s (Set.Iio (quadraticSurd q - η)) ∧
     OrdinaryShapePhaseIn j metric e z (u 1) (D 1) (rankQKernelGraph C₀ z.1 σ) s (Set.Ioi (quadraticSurd q + η))}
   have prior : O ∈ 𝓝 (C₀,d₀) := hL.and hR
-  obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp prior
+  obtain ⟨ε,hε,hball⟩ := product_guard_ball C₀ d₀ O prior
   exact ⟨ε,hε,fun _ hz => hball hz⟩
 
 end CriticalEmbedding.SignedPencils.P04

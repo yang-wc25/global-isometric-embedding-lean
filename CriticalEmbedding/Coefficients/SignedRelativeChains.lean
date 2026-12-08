@@ -83,7 +83,9 @@ def quotientIsColimit {U V : Set X} (h : V⊆U) : IsColimit (quotientCofork τ h
     (CokernelCofork.isColimitMapCoconeEquiv (quotientCofork τ h) (HomologicalComplex.eval _ _ k)).symm
       (ModuleCat.isColimitCokernelCofork (ModuleCat.ofHom (subIncl τ h k))
         (ModuleCat.ofHom (dropped τ U V k).mkQ)
-        (LinearMap.exact_iff.mpr (by rw [range_subIncl,Submodule.ker_mkQ]))
+        (LinearMap.exact_iff.mpr (by
+          change (dropped τ U V k).mkQ.ker = (subIncl τ h k).range
+          rw [range_subIncl,Submodule.ker_mkQ]))
         (dropped τ U V k).mkQ_surjective)
 
 def cokernelToQuotient {U V : Set X} (h : V⊆U) :
@@ -129,35 +131,42 @@ def short (U V : Set X) (k : ℕ) : ShortComplex IntMod :=
 def shortIso (U V : Set X) (k : ℕ) :
     (quotientComplex τ U V).sc' (k+1) k (k-1) ≅ short τ U V k :=
   ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _) (by
-    change (quotientComplex τ U V).d (k+1) k ≫ 𝟙 _=𝟙 _ ≫ ModuleCat.ofHom (diffQ τ U V k)
-    simp) (by
-    change (quotientComplex τ U V).d k (k-1) ≫ 𝟙 _=𝟙 _ ≫ ModuleCat.ofHom (outQ τ U V k)
+    change 𝟙 _ ≫ ModuleCat.ofHom (diffQ τ U V k) = (quotientComplex τ U V).d (k+1) k ≫ 𝟙 _
+    rw [Category.id_comp,quotientComplex_d]
+    exact (Category.comp_id (ModuleCat.ofHom (diffQ τ U V k))).symm) (by
+    change 𝟙 _ ≫ ModuleCat.ofHom (outQ τ U V k) = (quotientComplex τ U V).d k (k-1) ≫ 𝟙 _
     rw [Category.comp_id,Category.id_comp]
     cases k with
     | zero =>
-      change (quotientComplex τ U V).d 0 0=ModuleCat.ofHom 0
+      change ModuleCat.ofHom 0 = (quotientComplex τ U V).d 0 0
       rw [(quotientComplex τ U V).shape 0 0 (by decide)]
       rfl
-    | succ k => exact quotientComplex_d τ U V k)
+    | succ k => exact (quotientComplex_d τ U V k).symm)
 
 def actualShortIso (U V : Set X) (k : ℕ) :
     (quotientComplex τ U V).homology k ≅ (short τ U V k).homology :=
   (quotientComplex τ U V).homologyIsoSc' (k+1) k (k-1) (ChainComplex.prev ℕ k)
     (SupportedRelativeHomology.next_degree k) ≪≫ ShortComplex.homologyMapIso (shortIso τ U V k)
 
-def cycleMap (U V : Set X) (k : ℕ) : cycles τ U V k →ₗ[ℤ] (outQ τ U V k).ker where
-  toFun c := ⟨(dropped τ U V k).mkQ ⟨c.val,c.property.1⟩,by
-    rw [LinearMap.mem_ker,outQ_mk]
-    exact (Submodule.Quotient.mk_eq_zero _).mpr c.property.2⟩
-  map_add' c e := Subtype.ext ((dropped τ U V k).mkQ.map_add _ _)
-  map_smul' z c := Subtype.ext ((dropped τ U V k).mkQ.map_smul z _)
+private def cycleQuotient (U V : Set X) (k : ℕ) : cycles τ U V k →ₗ[ℤ] RelativeGroup τ U V k :=
+  (dropped τ U V k).mkQ.comp (Submodule.inclusion
+    (show cycles τ U V k ≤ inside τ U k from inf_le_left))
+
+def cycleMap (U V : Set X) (k : ℕ) : cycles τ U V k →ₗ[ℤ] (outQ τ U V k).ker :=
+  (cycleQuotient τ U V k).codRestrict _ (fun c => by
+    change outQ τ U V k ((dropped τ U V k).mkQ ⟨c.val,c.property.1⟩) = 0
+    rw [outQ_mk]
+    exact (Submodule.Quotient.mk_eq_zero _).mpr c.property.2)
 
 theorem cycle_surjective (U V : Set X) (k : ℕ) : Surjective (cycleMap τ U V k) := by
   rintro ⟨q,hq⟩
   obtain ⟨c,rfl⟩ := (dropped τ U V k).mkQ_surjective q
   change outQ τ U V k ((dropped τ U V k).mkQ c)=0 at hq
   rw [outQ_mk] at hq
-  exact ⟨⟨c.val,c.property,(Submodule.Quotient.mk_eq_zero _).mp hq⟩,Subtype.ext rfl⟩
+  have hd : (⟨outgoing τ k c.val,outgoing_inside τ c.property⟩ : inside τ U (k-1)) ∈ dropped τ U V (k-1) :=
+    (Submodule.Quotient.mk_eq_zero (dropped τ U V (k-1))).mp hq
+  have hc : outgoing τ k c.val ∈ inside τ V (k-1) := hd
+  exact ⟨⟨c.val,c.property,hc⟩,Subtype.ext rfl⟩
 
 theorem image_cycle_iff (U V : Set X) (k : ℕ) (c : cycles τ U V k) :
     cycleMap τ U V k c∈(short τ U V k).moduleCatToCycles.range ↔ c.val∈boundaries τ U V k := by
@@ -168,7 +177,9 @@ theorem image_cycle_iff (U V : Set X) (k : ℕ) (c : cycles τ U V k) :
     change diffQ τ U V k ((dropped τ U V (k+1)).mkQ b)=
       (dropped τ U V k).mkQ ⟨c.val,c.property.1⟩ at he
     rw [diffQ_mk] at he
-    have hv : c.val-boundary τ k b.val∈inside τ V k := (Submodule.Quotient.eq _).mp he.symm
+    have hv' : (⟨c.val,c.property.1⟩ : inside τ U k) - subD τ U k b ∈ dropped τ U V k :=
+      (Submodule.Quotient.eq (dropped τ U V k)).mp he.symm
+    have hv : c.val-boundary τ k b.val∈inside τ V k := hv'
     exact (mem_boundaries τ U V _).mpr ⟨b.val,b.property,_,hv,by abel⟩
   · intro hc
     obtain ⟨b,hb,v,hv,eq⟩ := (mem_boundaries τ U V _).mp hc
@@ -280,8 +291,15 @@ theorem class_natural (u : U⊆U') (v : V⊆V') (k : ℕ) :
   change ShortComplex.homologyMap (shortArrow τ u v k)
       ((classIso τ U V k).hom ((cycleBoundaries τ U V k).mkQ c))=
     (classIso τ U' V' k).hom ((cycleBoundaries τ U' V' k).mkQ (cycleMove τ u v k c))
-  rw [classIso_mk,classIso_mk,← RelativeExcision.represented_quotient,← RelativeExcision.represented_quotient]
-  exact RelativeExcision.represented_natural _ _ _ rfl
+  rw [classIso_mk,classIso_mk]
+  let x : (short τ U V k).g.hom.ker := cycleMap τ U V k c
+  let y : (short τ U' V' k).g.hom.ker := cycleMap τ U' V' k (cycleMove τ u v k c)
+  calc
+    _ = ShortComplex.homologyMap (shortArrow τ u v k) (RelativeExcision.represented (short τ U V k) x) :=
+      congrArg (ShortComplex.homologyMap (shortArrow τ u v k))
+        (RelativeExcision.represented_quotient (short τ U V k) x).symm
+    _ = RelativeExcision.represented (short τ U' V' k) y := RelativeExcision.represented_natural _ x y rfl
+    _ = _ := RelativeExcision.represented_quotient (short τ U' V' k) y
 
 theorem nativeClass_natural (u : U⊆U') (v : V⊆V') (k : ℕ) :
     homologyMap (quotientArrow τ u v) k ≫ (nativeClassIso τ U' V' k).hom=

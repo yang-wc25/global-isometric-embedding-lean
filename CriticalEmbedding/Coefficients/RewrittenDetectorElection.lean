@@ -125,7 +125,7 @@ theorem donorCover_pivot {S : Type*} [Fintype S]
     (x : M) (w : Fin q → ℝ) (hn : w ≠ 0)
     (hz : (∑ i, w i • intrinsicScalarSquare (I := I) (F i) x) = 0) :
     ∃ i, w i * siteAmplitude target χ i x ≠ 0 := by
-  obtain ⟨a,ha⟩ : ∃ a, w a ≠ 0 := by simpa only [Function.ne_iff] using hn
+  obtain ⟨a,ha⟩ : ∃ a, w a ≠ 0 := by simpa only [Function.ne_iff,Pi.zero_apply] using hn
   obtain ⟨j,_,hj⟩ := Finset.exists_max_image (Finset.univ : Finset (Fin q)) (fun i => |w i|) ⟨a,Finset.mem_univ _⟩
   have hpos : 0 < |w j| := (abs_pos.mpr ha).trans_le (hj a (Finset.mem_univ _))
   let u (i : Fin q) := |w j|⁻¹ * w i
@@ -139,7 +139,7 @@ theorem donorCover_pivot {S : Type*} [Fintype S]
     apply (abs_pos.mp (hη.trans_le hfloor))
     simp [u,h]
   have hs := site_le_siteAmplitude target χ hχ s x
-  have hone : χ s x = 1 := interior_subset hcore
+  have hone : χ s x = 1 := (interior_subset (s := {y : M | χ s y = 1})) hcore
   exact ⟨target s,mul_ne_zero hi ((zero_lt_one.trans_le (hone ▸ hs)).ne')⟩
 
 section Pattern

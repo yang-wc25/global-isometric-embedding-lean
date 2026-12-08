@@ -23,9 +23,9 @@ variable {X : TopCat.{0}} {J : Type*} (τ : X ⟶ X) (U : J → Set X)
   (Z : IntMod) (f : (F : Finset J) → FiniteGroup τ U F k ⟶ Z)
   (compatible : ∀ (F G : Finset J) (h : F⊆G),transition τ U h k ≫ f G=f F)
 
-/-- Two finite representatives of the same original class have the
-same image: their difference bounds in a finite common enlargement. -/
 include oU cover compatible in
+/-- Two finite representatives of the same original class have the
+same image because their difference bounds in a finite common enlargement. -/
 theorem equal_images (F G : Finset J) (x : FiniteGroup τ U F k) (y : FiniteGroup τ U G k)
     (eq : includeClass τ U F k x=includeClass τ U G k y) : f F x=f G y := by
   let H := F∪G
@@ -102,16 +102,25 @@ include compatible in
 theorem value_smul (t : ℤ) (x : (SignedChainComplex.complex τ).homology k) :
     value τ U oU cover k Z f (t • x)=t • value τ U oU cover k Z f x := by
   obtain ⟨F,a,rfl⟩ := classes_finite_support τ U oU cover k x
-  rw [← (includeClass τ U F k).hom.map_smul,
-    value_include τ U oU cover k Z f compatible,value_include τ U oU cover k Z f compatible]
-  exact (f F).hom.map_smul t a
+  have read : includeClass τ U F k (t • a) = t • includeClass τ U F k a :=
+    map_zsmul (includeClass τ U F k).hom t a
+  calc
+    _ = value τ U oU cover k Z f (includeClass τ U F k (t • a)) :=
+      congrArg (value τ U oU cover k Z f) read.symm
+    _ = f F (t • a) := value_include τ U oU cover k Z f compatible F (t • a)
+    _ = t • f F a := map_zsmul (f F).hom t a
+    _ = _ := congrArg (fun z : Z => t • z) (value_include τ U oU cover k Z f compatible F a).symm
 
 /-- A single map on the original orientation homology, formed from
 the actual compatible finite-cover maps. -/
 def descend : (SignedChainComplex.complex τ).homology k ⟶ Z := ModuleCat.ofHom
   { toFun := value τ U oU cover k Z f
     map_add' := value_add τ U oU cover k Z f compatible
-    map_smul' := value_smul τ U oU cover k Z f compatible }
+    map_smul' t x := by
+      let g := value τ U oU cover k Z f
+      exact (congrArg g (int_smul_eq_zsmul ((SignedChainComplex.complex τ).homology k).isModule t x)).trans
+        ((value_smul τ U oU cover k Z f compatible t x).trans
+          (int_smul_eq_zsmul Z.isModule t (g x)).symm) }
 
 theorem descend_restricts (F : Finset J) :
     includeClass τ U F k ≫ descend τ U oU cover k Z f compatible=f F := by

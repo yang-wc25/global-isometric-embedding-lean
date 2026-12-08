@@ -38,8 +38,8 @@ def kernelEquiv (e : U ≃ₗ[ℝ] V) (L : V →ₗ[ℝ] W) :
     exact v.property⟩
   left_inv u := by apply Subtype.ext; exact e.symm_apply_apply u
   right_inv v := by apply Subtype.ext; exact e.apply_symm_apply v
-  map_add' u v := by apply Subtype.ext; exact map_add e u v
-  map_smul' c v := by apply Subtype.ext; exact map_smul e c v
+  map_add' u v := by apply Subtype.ext; exact map_add e (u : U) (v : U)
+  map_smul' c v := by apply Subtype.ext; exact map_smul e c (v : U)
 
 theorem kernelEquiv_apply (e : U ≃ₗ[ℝ] V) (L : V →ₗ[ℝ] W)
     (u : (L.comp e.toLinearMap).ker) :
@@ -104,7 +104,7 @@ variable (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
 
 local notation "New" => VectorBundleCore.Fiber (core (I := I) b foot hfoot)
 
-private local instance nativeRiemannian : RiemannianBundle New :=
+private abbrev nativeRiemannian : RiemannianBundle New :=
   ⟨(continuousMetric g b foot hfoot).toRiemannianMetric⟩
 
 private local instance nativeFinite (z : ℝ × Mark) : FiniteDimensional ℝ (New z) :=
@@ -113,13 +113,16 @@ private local instance nativeFinite (z : ℝ × Mark) : FiniteDimensional ℝ (N
 /-- The C05 norm is precisely the original metric quadratic form after
 the recorded fiber identification. -/
 theorem norm_sq_original_metric (z : ℝ × Mark) (Q : New z) :
+    letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
     ‖Q‖^2 = stressMetricForm g (foot z.2)
       (fiberEquiv (I := I) b foot hfoot z Q) (fiberEquiv (I := I) b foot hfoot z Q) := by
-  rw [← real_inner_self_eq_norm_sq]
-  rfl
+  letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+  rw [← real_inner_self_eq_norm_sq] <;> rfl
 
 theorem inverse_norm_sq_original_metric (z : ℝ × Mark) (Q : Old (foot z.2)) :
+    letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
     ‖(fiberEquiv (I := I) b foot hfoot z).symm Q‖^2 = stressMetricForm g (foot z.2) Q Q := by
+  letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
   rw [norm_sq_original_metric g b foot hfoot,ContinuousLinearEquiv.apply_symm_apply]
 
 /-- The original diagonal stress contraction, as a linear row on the
@@ -158,10 +161,13 @@ def originalOptional (opt : RetainedOldLineName n → M → ℝ)
   originalSquare (I := I) (foot z.2) (mvfderiv I (opt i) (foot z.2))
 
 theorem nativeSquare_eq_original (z : ℝ × Mark) (ξ : TangentSpace I (foot z.2) →L[ℝ] ℝ) :
-    intrinsicSquareReading (reading (I := I) b foot hfoot z) ξ =
+    letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+    intrinsicSquareReading (V := New z) (reading (I := I) b foot hfoot z) ξ =
       (originalSquare (I := I) (foot z.2) ξ).comp
         (fiberEquiv (I := I) b foot hfoot z).toContinuousLinearMap := by
-  ext Q
+  letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+  apply ContinuousLinearMap.ext
+  intro Q
   rfl
 
 /-- Exact conjugacy of the full marked held stack, with its original
@@ -171,22 +177,25 @@ theorem nativeHeld_eq_original (layout : Incidence.MeasuringLayout Site Color (F
     (receiver : Fin q → Fin 2) (diag : ℝ × Mark → Fin q → ℝ)
     (δ : ℝ) (code : Matrix (Fin k) (Fin m) ℝ) (detector : Fin q → Fin m → ℝ)
     (H : (z : ℝ × Mark) → Fin 2 → Fin k → Old (foot z.2) →L[ℝ] ℝ) (z : ℝ × Mark) :
-    coupledPhysicalHeld (n := n) foot (reading (I := I) b foot hfoot) layout sw donor base
+    letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+    coupledPhysicalHeld (I := I) (n := n) (V := New) foot (reading (I := I) b foot hfoot) layout sw donor base
       receiver diag δ code detector (pullbackHarmonics b foot hfoot H) z =
     (originalHeld foot layout sw donor base receiver diag δ code detector H z).comp
       (fiberEquiv (I := I) b foot hfoot z).toContinuousLinearMap := by
+  letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
   ext Q j
   simp only [coupledPhysicalHeld,originalHeld,pullbackHarmonics,
     ContinuousLinearMap.pi_apply,ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.sum_apply,smul_eq_mul]
-  rfl
+    ContinuousLinearMap.sum_apply,smul_eq_mul] <;> rfl
 
 theorem nativeOptional_eq_original (opt : RetainedOldLineName n → M → ℝ) (z : ℝ × Mark)
     (i : RetainedOldLineName n) :
-    physicalOptionalReading (n := n) foot (reading (I := I) b foot hfoot) opt z i =
-      (originalOptional foot opt z i).comp (fiberEquiv (I := I) b foot hfoot z).toContinuousLinearMap :=
-  nativeSquare_eq_original g b foot hfoot z _
+    letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+    physicalOptionalReading (I := I) (n := n) (V := New) foot (reading (I := I) b foot hfoot) opt z i =
+      (originalOptional foot opt z i).comp (fiberEquiv (I := I) b foot hfoot z).toContinuousLinearMap := by
+  letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+  exact nativeSquare_eq_original g b foot hfoot z _
 
 /-- The actual original held kernel is isomorphic to the elected C05
 kernel. In particular all previously paid finite-dimensional bounds
@@ -196,9 +205,11 @@ def originalHeldKernelEquiv (layout : Incidence.MeasuringLayout Site Color (Fin 
     (receiver : Fin q → Fin 2) (diag : ℝ × Mark → Fin q → ℝ)
     (δ : ℝ) (code : Matrix (Fin k) (Fin m) ℝ) (detector : Fin q → Fin m → ℝ)
     (H : (z : ℝ × Mark) → Fin 2 → Fin k → Old (foot z.2) →L[ℝ] ℝ) (z : ℝ × Mark) :
-    (coupledPhysicalHeld (n := n) foot (reading (I := I) b foot hfoot) layout sw donor base
+    letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+    (coupledPhysicalHeld (I := I) (n := n) (V := New) foot (reading (I := I) b foot hfoot) layout sw donor base
       receiver diag δ code detector (pullbackHarmonics b foot hfoot H) z).toLinearMap.ker ≃ₗ[ℝ]
       (originalHeld foot layout sw donor base receiver diag δ code detector H z).toLinearMap.ker := by
+  letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
   rw [nativeHeld_eq_original g b foot hfoot]
   exact kernelEquiv (fiberEquiv (I := I) b foot hfoot z).toLinearEquiv _
 
@@ -207,10 +218,12 @@ theorem originalHeld_kernel_finrank (layout : Incidence.MeasuringLayout Site Col
     (receiver : Fin q → Fin 2) (diag : ℝ × Mark → Fin q → ℝ)
     (δ : ℝ) (code : Matrix (Fin k) (Fin m) ℝ) (detector : Fin q → Fin m → ℝ)
     (H : (z : ℝ × Mark) → Fin 2 → Fin k → Old (foot z.2) →L[ℝ] ℝ) (z : ℝ × Mark) :
-    Module.finrank ℝ (coupledPhysicalHeld (n := n) foot (reading (I := I) b foot hfoot) layout sw donor base
+    letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+    Module.finrank ℝ (coupledPhysicalHeld (I := I) (n := n) (V := New) foot (reading (I := I) b foot hfoot) layout sw donor base
       receiver diag δ code detector (pullbackHarmonics b foot hfoot H) z).toLinearMap.ker =
-    Module.finrank ℝ (originalHeld foot layout sw donor base receiver diag δ code detector H z).toLinearMap.ker :=
-  (originalHeldKernelEquiv g b foot hfoot layout sw donor base receiver diag δ code detector H z).finrank_eq
+    Module.finrank ℝ (originalHeld foot layout sw donor base receiver diag δ code detector H z).toLinearMap.ker := by
+  letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+  exact (originalHeldKernelEquiv g b foot hfoot layout sw donor base receiver diag δ code detector H z).finrank_eq
 
 /-- The exact quantitative lower bound is transferred to original
 stresses. The left-hand side is the prescribed metric, with no chart
@@ -218,10 +231,13 @@ condition number and no newly chosen normalization. -/
 theorem original_stress_floor {J : Type*}
     (z : ℝ × Mark) (B : Old (foot z.2) →L[ℝ] (Fin q → ℝ))
     (rows : J → Old (foot z.2) →L[ℝ] ℝ) (mask : J → ℝ) (s : Finset J) (κ : ℝ)
-    (hfloor : ∀ Q : New z, B (fiberEquiv (I := I) b foot hfoot z Q) = 0 →
+    (hfloor :
+      letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+      ∀ Q : New z, B (fiberEquiv (I := I) b foot hfoot z Q) = 0 →
       κ*‖Q‖^2 ≤ ∑ j ∈ s, (mask j * rows j (fiberEquiv (I := I) b foot hfoot z Q))^2) :
     ∀ Q : Old (foot z.2), B Q = 0 →
       κ*stressMetricForm g (foot z.2) Q Q ≤ ∑ j ∈ s, (mask j * rows j Q)^2 := by
+  letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
   intro Q hQ
   have h := hfloor ((fiberEquiv (I := I) b foot hfoot z).symm Q)
     (by simpa only [ContinuousLinearEquiv.apply_symm_apply] using hQ)
@@ -255,15 +271,18 @@ theorem physicalWindow_original_floors
     (δ : ℝ) (code : Matrix (Fin k) (Fin m) ℝ) (detector : Fin q → Fin m → ℝ)
     (H : (z : ℝ × Mark) → Fin 2 → Fin k → Old (foot z.2) →L[ℝ] ℝ)
     (opt : RetainedOldLineName n → M → ℝ) (mask : ℝ × Mark → RetainedOldLineName n → ℝ)
-    (hw : PhysicalWindow (I := I) layout sw base
-      (coupledPhysicalHeld (n := n) foot (reading (I := I) b foot hfoot) layout sw donor base
+    (hw :
+      letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
+      PhysicalWindow (I := I) (V := New) layout sw base
+      (coupledPhysicalHeld (I := I) (n := n) (V := New) foot (reading (I := I) b foot hfoot) layout sw donor base
         receiver diag δ code detector (pullbackHarmonics b foot hfoot H))
-      (physicalOptionalReading (n := n) foot (reading (I := I) b foot hfoot) opt) mask) :
+      (physicalOptionalReading (I := I) (n := n) (V := New) foot (reading (I := I) b foot hfoot) opt) mask) :
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ ∀ ε : ℝ, |ε| ≤ a → ∀ mark : Mark,
       ∀ s : Finset (RetainedOldLineName n), s.card = (31*n+9)/10 →
       ∀ Q : Old (foot mark), originalHeld foot layout sw donor base receiver diag δ code detector H (ε,mark) Q = 0 →
         κ*stressMetricForm g (foot mark) Q Q ≤
           ∑ j ∈ s, (mask (ε,mark) j * originalOptional foot opt (ε,mark) j Q)^2 := by
+  letI : RiemannianBundle New := nativeRiemannian g b foot hfoot
   obtain ⟨t,K,a,κ,ha,hκ,hK,hsrc,hcover,hjet,hmain⟩ := hw
   refine ⟨a,κ,ha,hκ,?_⟩
   intro ε hε mark s hs
@@ -271,7 +290,7 @@ theorem physicalWindow_original_floors
   intro Q hQ
   have hz := ((hmain ε hε).2.2 mark).1 s hs Q
   have hb := nativeHeld_eq_original g b foot hfoot layout sw donor base receiver diag δ code detector H (ε,mark)
-  have hv : coupledPhysicalHeld (n := n) foot (reading (I := I) b foot hfoot) layout sw donor base
+  have hv : coupledPhysicalHeld (I := I) (n := n) (V := New) foot (reading (I := I) b foot hfoot) layout sw donor base
       receiver diag δ code detector (pullbackHarmonics b foot hfoot H) (ε,mark) Q = 0 := by
     rw [hb]
     exact hQ
