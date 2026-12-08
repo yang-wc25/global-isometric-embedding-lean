@@ -48,7 +48,7 @@ theorem accelerationEnergyCoordinates_single (i : Fin 4) :
     energyReadScale i * EuclideanSpace.single i (1:ℝ) j
   by_cases h : i = j
   · rw [h]
-  · simp [EuclideanSpace.single_apply,h,Ne.symm h]
+  · simp [PiLp.single_apply,h,Ne.symm h]
 
 theorem acceleration_energy_identity {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (L : FourEnergy →ₗ[ℝ] F) :
@@ -120,14 +120,14 @@ theorem UnitReferenceSeed.normal_energy (x : M) :
   (acceleration_energy_identity _).trans (seed.energy x)
 
 theorem UnitReferenceSeed.angular_velocity (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
-    (x : M) (θ : Fin (n/20) → Real.Angle) (ω : Fin (n/20) → ℝ)
+    (x : M) (θ : Fin (n/20) → Real.Angle) («ω» : Fin (n/20) → ℝ)
     (v : OldLine n → normalSpace (I := 𝓘(ℝ,E)) f x) :
     ∃ H : OldLine n → FourEnergy →ₗ[ℝ] normalSpace (I := 𝓘(ℝ,E)) f x,
       H ∈ sphereCoefficientTangents (fun _ => (seed.normalColumn x).toLinearMap) ∧
       (∀ i, H i (accelerationEnergyCoordinates (fourHarmonicColumn (markedIntegerAngle (A i) θ)))=0) ∧
-      ∀ i ∈ varyingTorusRows A ω, HasDerivAt (fun t : ℝ => H i (accelerationEnergyCoordinates (fourHarmonicColumn
-        (markedIntegerAngle (A i) (fun j => θ j + ((t*ω j : ℝ) : Real.Angle)))))) (v i) 0 :=
-  varying_four_harmonic_variations A (fun _ => accelerationEnergyCoordinates) θ ω
+      ∀ i ∈ varyingTorusRows A «ω», HasDerivAt (fun t : ℝ => H i (accelerationEnergyCoordinates (fourHarmonicColumn
+        (markedIntegerAngle (A i) (fun j => θ j + ((t*«ω» j : ℝ) : Real.Angle)))))) (v i) 0 :=
+  varying_four_harmonic_variations A (fun _ => accelerationEnergyCoordinates) θ «ω»
     (fun _ => (seed.normalColumn x).toLinearMap) (fun _ => seed.normal_rank x) v
 
 /-- Every normal tangent just obtained is a direction in the public
@@ -145,10 +145,16 @@ theorem UnitReferenceSeed.spray_rotation (x : M)
         (referenceNormalSphereSpray_normal (I := 𝓘(ℝ,E)) f id (fun _ => 1) (fun _ => 1) seed.columns
           (s • (S.subtypeL.comp K.toContinuousLinearMap)) 1 x (seed.normal x)))
     ‖P‖ = 1 ∧ 0 < inner ℝ a P ∧ 1 < 1 + inner ℝ a P ∧ Installation.PulseRotation.rotation a P a = P := by
+  intro S a P
   have he : (∑ j : Fin 4, ‖seed.columns x (EuclideanSpace.single j 1)‖^2) = (1:ℝ)^2 := by
-    simpa only [one_pow] using seed.energy x
+    have energy := seed.energy x
+    change (∑ j : Fin 4, ‖seed.columns x (EuclideanSpace.single j 1)‖^2) = 1 at energy
+    simpa only [one_pow] using energy
   have h := Installation.PulseRotation.rotation_referenceNormalSphereSpray (I := 𝓘(ℝ,E))
     f id (fun _ => 1) (fun _ => 1) seed.columns x zero_lt_one rfl (seed.normal x) he K.toContinuousLinearMap hk s
+  change ‖P‖ = 1 ∧ 0 < inner ℝ a P ∧
+    1 < 1 + inner ℝ ((1 : ℝ)⁻¹ • a) ((1 : ℝ)⁻¹ • P) ∧
+      Installation.PulseRotation.rotation ((1 : ℝ)⁻¹ • a) ((1 : ℝ)⁻¹ • P) a = P at h
   simpa only [inv_one,one_smul] using h
 
 end Reference
@@ -172,7 +178,7 @@ def NormalMarkedTests (f : M → ReferenceAmbient n) (seed : UnitReferenceSeed (
     (B : (z : ℝ × PaidMark n M lo hi) → V z →L[ℝ] (Fin q → ℝ))
     (row : (z : ℝ × PaidMark n M lo hi) → OldLine n → V z →L[ℝ] ℝ)
     (mask : ℝ × PaidMark n M lo hi → OldLine n → ℝ) (ε : ℝ) : Prop :=
-  letI (z) : FiniteDimensional ℝ (V z) := VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
+  letI : ∀ z, FiniteDimensional ℝ (V z) := fun z => VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
   ∀ (x : M) (p : Icc lo hi) (θ : Fin (n/20) → Real.Angle),
   let z₀ : ℝ × PaidMark n M lo hi := (ε,x,θ,p)
   let R₀ := maskedRestriction (B z₀) (row z₀) (mask z₀)
@@ -201,7 +207,7 @@ theorem normal_marked_tests_of_paid_window (hn : 100 ≤ n) (hq : q=(n-1).choose
     (mask : ℝ × PaidMark n M lo hi → OldLine n → ℝ)
     (win : PaidPhysicalWindow (I := 𝓘(ℝ,E)) paid layout sw base B row mask) :
     ∃ a : ℝ, 0<a ∧ (∀ ε ∈ Ioc 0 a, paid ε) ∧ ∀ ε, |ε|≤a → NormalMarkedTests f seed A B row mask ε := by
-  letI (z) : FiniteDimensional ℝ (V z) := VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
+  letI : ∀ z, FiniteDimensional ℝ (V z) := fun z => VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
   obtain ⟨_,_,a,κ,ha,hκ,_,_,_,_,main,ret⟩ := win
   refine ⟨a,ha,ret,?_⟩
   intro ε hε
@@ -315,7 +321,7 @@ theorem NativeFourierCandidate.exists_normal_seed_window [BoundarylessManifold �
       (restoredMasterCode z D.name (fundedReceiver D.name) (rowCode code)) := by
   obtain ⟨hn,_⟩ := cand.2.2.2.2.2
   have hd : Module.finrank ℝ E = n := by simpa only [Fintype.card_fin] using Module.finrank_eq_card_basis b
-  obtain ⟨seed⟩ := exists_unitReferenceSeed (by omega : 11≤n) hd f hf hi
+  obtain ⟨seed⟩ := exists_unitReferenceSeed (by omega : 11≤n) hd f hf (by assumption)
   exact ⟨seed,fun δ => NativeFourierCandidate.normal_seed_window f seed D Cdrop f₀ t b g
     ρ sf θ sw d ds lo hi C code z m cand δ⟩
 
@@ -326,3 +332,4 @@ end Selected
 #print axioms NativeFourierCandidate.exists_normal_seed_window
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+

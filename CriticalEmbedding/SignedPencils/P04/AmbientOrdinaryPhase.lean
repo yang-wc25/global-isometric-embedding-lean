@@ -50,7 +50,11 @@ theorem exists_ambient_ordinary_frames (j : S ≃ₗ[ℝ] SymmetricSquare V) (C 
   let r := fun x i => rankQKernelGraph B (A x) (b₀ i)
   let v := fun x i => schurCokernelGraph B (A x) (Q₀ i)
   let L := fun x i => (v x i : S)
-  have hA : ContDiff ℝ ∞ A := (mixedStressRieszPencil j C).contDiff.comp hξ
+  have hA : ContDiff ℝ ∞ A := by
+    let L : StrongDual ℝ V →L[ℝ] (StrongDual ℝ V →L[ℝ] C.ker) :=
+      (mixedStressRieszPencil j C).toLinearMap.toContinuousLinearMap
+    change ContDiff ℝ ∞ (L ∘ ξ)
+    exact L.contDiff.comp hξ
   have hi : (rankQBlockA B B).IsInvertible := by rw [rankQBlockA_self]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
   have hvers := (((rankQBlockA_contDiff B).continuous.comp hA.continuous).continuousAt (x := x₀)).eventually
     (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hi)
@@ -113,7 +117,7 @@ theorem exists_anchored_physical_spectrum (X F : P → (Fin 2 → ℝ) →ₗ[�
         c < spectralPlus (gramCross (Z x)) (gramDet (Z x)) ∧ c < |spectralMinus (gramCross (Z x)) (gramDet (Z x))| ∧
         ContDiffAt ℝ ∞ (fun x => spectralRatio (gramCross (Z x)) (gramDet (Z x))) x ∧
         ContDiffAt ℝ ∞ U x ∧ ContDiffAt ℝ ∞ T x := by
-  let b := fun i : Fin 2 => Pi.single i (1:ℝ)
+  let b : Fin 2 → (Fin 2 → ℝ) := fun i => Pi.single i (1:ℝ)
   obtain ⟨hΩ,hi,hT,hs,hm,hp⟩ := hbase
   obtain ⟨g,_,hg,hroots,_⟩ := exists_nearby_physical_root_spectrum X F b x₀ hX hF
     (congrFun (congrFun hΩ 0) 1) hi hT
@@ -179,8 +183,8 @@ private theorem smooth_recenteredPhysicalTable (A : P → Fin 2 → Matrix ι (F
     have h1 := contDiffAt_pi.mp (contDiffAt_pi.mp (h 1) i) j
     have he : (fun y => Z y i j) = fun y => ((A y 0 i j : ℝ) : ℂ) + ((A y 1 i j : ℝ) : ℂ)*Complex.I := by
       funext y
-      simpa only [Z,openedRightTable,physicalRightColumns,Fintype.linearCombination_apply_single,one_smul] using
-        (Complex.re_add_im (columnsOfRealImag (A y 0) (A y 1) i j)).symm
+      simp [Z,openedRightTable,physicalRightColumns,
+        Fintype.linearCombination_apply_single,columnsOfRealImag,mul_comm]
     rw [he]
     exact (Complex.ofRealCLM.contDiff.contDiffAt.comp x h0).add ((Complex.ofRealCLM.contDiff.contDiffAt.comp x h1).mul contDiffAt_const)
   have hG (i j) : ContDiffAt ℝ ∞ (fun y => rightChartColumns (Z y) g i j) x :=
@@ -237,7 +241,7 @@ theorem exists_ambient_phase_at_elected_rows [FiniteDimensional ℝ P] (r : ℕ)
   let tab := fun x ν => fullShapeJetTable j metric e (C,dC) (ξ x) (right x ν) (left x)
   let X := fun x => recenteredPhysicalTable (fun ν => (tab x ν).1) g₀
   let F := fun x => recenteredPhysicalTable (fun ν => (tab x ν).2) g₀
-  let b' := fun i : Fin 2 => Pi.single i (1:ℝ)
+  let b' : Fin 2 → (Fin 2 → ℝ) := fun i => Pi.single i (1:ℝ)
   let X₀ := physicalRightColumns (X x₀) b'
   let F₀ := physicalRightColumns (F x₀) b'
   have ht (ν : Fin 2) := hgeom.mono fun x hx => fullShapeJetTable_smooth j metric hm e (fun _ : P => C)
@@ -332,3 +336,4 @@ end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_ambient_ordinary_frames
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_same_phase_on_ambient_ordinary_host
+
