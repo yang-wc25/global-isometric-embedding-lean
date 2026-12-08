@@ -32,9 +32,14 @@ private abbrev faceAction (c : ℂ) (S : Matrix V V ℂ) :=
 private theorem faceAction_apply (c : ℂ) (S : Matrix V V ℂ)
     (x : HilbertCopies (HardyVectorSpace m V) (HardyParityFace m c)) (i : HardyParityFace m c) :
     faceAction c S x i = c • hardyMatrixSignAction m S (x i) := by
-  change matrixAmplification _ x i = _
-  rw [matrixAmplification_apply]
-  simp [faceCharacter,Pi.single_apply,eq_comm]
+  classical
+  let B : Matrix (HardyParityFace m c) (HardyParityFace m c)
+      (HardyVectorSpace m V →L[ℂ] HardyVectorSpace m V) :=
+    fun a b => (faceCharacter (HardyParityFace m c) c) (Pi.single b 1) a • hardyMatrixSignAction m S
+  calc
+    _ = ∑ j, (faceCharacter (HardyParityFace m c) c) (Pi.single j 1) i •
+        hardyMatrixSignAction m S (x j) := matrixAmplification_apply B x i
+    _ = _ := by simp [faceCharacter,Pi.single_apply,eq_comm]
 
 private theorem faceAction_involution (c : ℂ) (hc : c*c = 1)
     (S : Matrix V V ℂ) (hS : S*S = 1)
@@ -49,19 +54,31 @@ private theorem transpose_faceAction (c : ℂ) (S : Matrix V V ℂ)
     (x : HilbertCopies (HardyVectorSpace m V) (HardyParityFace m c)) :
     finiteCopiesTranspose (faceAction c S x) =
       finiteAmplificationAction S.mulVecLin (hardyPhysicalSectorAction m c) (finiteCopiesTranspose x) := by
+  let B : Matrix V V
+      (HardyVectorSpace m (HardyParityFace m c) →L[ℂ] HardyVectorSpace m (HardyParityFace m c)) :=
+    fun a b => S.mulVecLin (Pi.single b 1) a • hardyPhysicalSectorAction m c
   apply (WithLp.ext_iff 2).mpr
   funext v
   apply (WithLp.ext_iff 2).mpr
   funext i
-  change faceAction c S x i v = (PiLp.proj 2 (fun _ : HardyParityFace m c => sphereHardySpace m) i)
-    (matrixAmplification _ (finiteCopiesTranspose x) v)
-  simp only [faceAction_apply,PiLp.smul_apply,hardyMatrixSignAction_apply,
-    finiteAmplificationAction,matrixAmplification_apply,Matrix.mulVecLin_apply,Matrix.mulVec_single_one,
-    Matrix.col_apply,ContinuousLinearMap.smul_apply,map_sum,map_smul,Finset.smul_sum,
-    hardyPhysicalSectorAction,copiesOperator_apply,finiteCopiesTranspose_apply]
-  apply Finset.sum_congr rfl
-  intro w _
-  exact smul_comm _ _ _
+  change faceAction c S x i v =
+    (finiteAmplificationAction S.mulVecLin (hardyPhysicalSectorAction m c) (finiteCopiesTranspose x) v) i
+  calc
+    _ = ∑ w : V, S v w • (c • hardyAntipodal m (x i w)) := by
+      rw [faceAction_apply]
+      simp only [PiLp.smul_apply,hardyMatrixSignAction_apply,Finset.smul_sum]
+      exact Finset.sum_congr rfl (fun w _ => smul_comm _ _ _)
+    _ = (∑ w : V, B v w (finiteCopiesTranspose x w)) i := by
+      change _ = (PiLp.proj (𝕜:=ℂ) 2 (fun _ : HardyParityFace m c => sphereHardySpace m) i)
+        (∑ w : V, B v w (finiteCopiesTranspose x w))
+      rw [map_sum]
+      apply Finset.sum_congr rfl
+      intro w _
+      simp only [B,Matrix.mulVecLin_apply,Matrix.mulVec_single_one,Matrix.col_apply,
+        ContinuousLinearMap.smul_apply,PiLp.smul_apply,hardyPhysicalSectorAction,
+        copiesOperator_apply,finiteCopiesTranspose_apply] <;> rfl
+    _ = _ := (congrArg (fun y : HardyVectorSpace m (HardyParityFace m c) => y i)
+      (matrixAmplification_apply B (finiteCopiesTranspose x) v)).symm
 
 private abbrev vectorKoszul (hm : 0 < m) :
     HilbertCopies (HardyVectorSpace m V) (HardyParityFace m 1) →L[ℂ]
@@ -78,7 +95,9 @@ private theorem vectorKoszul_transpose (hm : 0 < m)
 private theorem vectorKoszul_intertwines (hm : 0 < m) (S : Matrix V V ℂ)
     (x : HilbertCopies (HardyVectorSpace m V) (HardyParityFace m 1)) :
     vectorKoszul hm (faceAction 1 S x) = faceAction (-1) S (vectorKoszul hm x) := by
-  apply finiteCopiesTransposeEquiv.injective
+  apply (finiteCopiesTransposeEquiv :
+    HilbertCopies (HardyVectorSpace m V) (HardyParityFace m (-1)) ≃L[ℂ]
+      HilbertCopies (HardyVectorSpace m (HardyParityFace m (-1))) V).injective
   change finiteCopiesTranspose _ = finiteCopiesTranspose _
   rw [vectorKoszul_transpose,transpose_faceAction,transpose_faceAction,vectorKoszul_transpose]
   exact finiteAmplificationAction_intertwines _ _ _ (hardyPhysicalPlus_intertwines hm) S.mulVecLin _
@@ -122,7 +141,8 @@ private theorem vectorKoszul_indexTrace (hm : 0 < m) (S : Matrix V V ℂ) :
         (finiteAmplificationAction S.mulVecLin J₁).toLinearMap
         (finiteAmplificationAction_intertwines K J₀ J₁ (hardyPhysicalPlus_intertwines hm) S.mulVecLin) := h.symm
     _ = _ := by
-      rw [copiesOperator_indexTrace K (hardyPhysicalPlus_fredholm hm),hardyPhysicalPlus_indexTrace hm,mul_one]
+      rw [copiesOperator_indexTrace K (hardyPhysicalPlus_fredholm hm) J₀ J₁
+        (hardyPhysicalPlus_intertwines hm) S.mulVecLin,hardyPhysicalPlus_indexTrace hm,mul_one]
       exact Matrix.trace_toLin'_eq S
 
 private theorem copiedSymbol_intertwines (c : ℂ) (A : Matrix V V C(HardySphere m,ℂ))
@@ -141,7 +161,8 @@ private theorem copiedSymbol_indexTrace (c : ℂ) (A : Matrix V V C(HardySphere 
         (c * (Fintype.card (HardyParityFace m c) : ℂ)) *
         fredholmIndexTrace (sphereMatrixToeplitz A) (hardyMatrixSignAction m S).toLinearMap
           (hardyMatrixSignAction m 1).toLinearMap ht := by
-  rw [copiesOperator_indexTrace _ hT]
+  rw [copiesOperator_indexTrace (sphereMatrixToeplitz A) hT (hardyMatrixSignAction m S)
+    (hardyMatrixSignAction m 1) ht (faceCharacter (HardyParityFace m c) c)]
   simp [faceCharacter,LinearMap.trace_id]
 
 end FaceAction
@@ -165,7 +186,9 @@ private theorem parityFace_card_add (m : ℕ) :
       · exact congrArg Sum.inr (Subtype.ext h)
     · intro s
       let t : ℂ := koszulFaceParity s
-      have ht : t*t = 1 := by exact_mod_cast koszulFaceParity_sq s
+      have ht : t*t = 1 := by
+        dsimp only [t]
+        exact_mod_cast koszulFaceParity_sq s
       have hmul : (t-1)*(t+1) = 0 := by linear_combination ht
       rcases mul_eq_zero.mp hmul with h|h
       · exact ⟨Sum.inl ⟨s,sub_eq_zero.mp h⟩,rfl⟩
@@ -229,3 +252,4 @@ theorem oddSphere_line_divisibility {m N : ℕ} (hm : 0 < m)
 #print axioms oddSphere_line_divisibility
 
 end CriticalEmbedding.SignedPencils.P02
+
