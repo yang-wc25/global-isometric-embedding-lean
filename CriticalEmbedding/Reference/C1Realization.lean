@@ -89,9 +89,13 @@ private theorem h1_chart_read (x : M) (z : E n)
     calc
       _ = mfderiv (HOneI n) (HOneI n) e.symm (e (e.symm z)) := by
         simpa only [(HOneI n).range_eq_univ, mfderivWithin_univ] using h
-      _ = _ := congrArg (fun y : E n ↦
-        (mfderiv (HOneI n) (HOneI n) e.symm y :
-          E n →L[ℝ] TangentSpace (HOneI n) (e.symm z))) (e.right_inv hz)
+      _ = _ := by
+        have transport (p q : E n) (hpq : p = q) :
+            HEq (mfderiv (HOneI n) (HOneI n) e.symm p)
+              (mfderiv (HOneI n) (HOneI n) e.symm q) := by
+          cases hpq
+          rfl
+        exact eq_of_heq (transport _ _ (e.right_inv hz))
   have he : MDifferentiableAt (HOneI n) (HOneI n) e.symm z :=
     ((contMDiffOn_extChartAt_symm (I := HOneI n) (n := ∞) x).mdifferentiableOn (by simp) z hz).mdifferentiableAt
       (extChartAt_target_mem_nhds' (I := HOneI n) hz)
