@@ -122,8 +122,17 @@ theorem exists_full_shape_spectral_time_of_crossing_in (j : S ≃ₗ[ℝ] Symmet
       have h₀ : a = 0 := by simpa [hk'] using hk.symm
       have h' : 0 < S₀ a a := ha
       simp [h₀] at h'
-  obtain ⟨p,r,Q,hcenter,hQcenter,hgeom⟩ := exists_full_shape_opening_geometry j C₀ hC hdim u D σ sign hsign hn
+  have opening := exists_full_shape_opening_geometry j C₀ hC hdim u D σ sign hsign hn
     b hb target a c₀ c₁ hlin
+  let p : G → P := opening.choose
+  have openingR := opening.choose_spec
+  let r : G → Fin 2 → StrongDual ℝ V := openingR.choose
+  have openingQ := openingR.choose_spec
+  let Q : G → Fin 2 → S := openingQ.choose
+  have openingData := openingQ.choose_spec
+  have hcenter := openingData.1
+  have hQcenter := openingData.2.1
+  have hgeom := openingData.2.2
   let ξ := fun z : Y => u + D (p (cut z))
   let tab := fun z : Y => fun ν => fullShapeJetTable j metric e z.1.1 (ξ z) (r (cut z) ν) (Q (cut z))
   let X := fun z : Y => Fintype.linearCombination ℝ (fun ν => (tab z ν).1)
@@ -166,18 +175,77 @@ theorem exists_full_shape_spectral_time_of_crossing_in (j : S ≃ₗ[ℝ] Symmet
     have hq : Q (cut (o,t)) = fun i => ((InnerProductSpace.toDual ℝ C₀.ker).symm (left t i) : S) :=
       funext (hQcenter t)
     simpa only [tab,fullShapeJetTable,fullShapeJetTableFor,hq,o,X₀,F₀,ref,materialShapeTables] using ht
-  obtain ⟨q,l,t₀,r₀,μ,hl,hlt,htr,hr,hμ,hXt,hFt,hmt,hzero,hT₀,him₀,hfloor,hctr⟩ :=
+  have inputs :=
     exists_spectral_inputs_of_physical_crossing X F b' o X₀ F₀ a c₀ c₁ (min δ E) (lt_min hδ hE)
       ha hc hac hread hX hF hmatch
-  obtain ⟨g,H,hg₀,_,hline,hvalue,L₀,R₀,η₀,c,M,ρ₀,ε,τ,hlL,hLt,htR,hRr,_,hcpos,_,hρ₀,hε,_,hτ₀,hwin⟩ :=
+  let q : ℚ := inputs.choose
+  have inputsL := inputs.choose_spec
+  let l : ℝ := inputsL.choose
+  have inputsTime := inputsL.choose_spec
+  let t₀ : ℝ := inputsTime.choose
+  have inputsR := inputsTime.choose_spec
+  let r₀ : ℝ := inputsR.choose
+  have inputsMu := inputsR.choose_spec
+  let μ : ℝ := inputsMu.choose
+  have inputBounds := inputsMu.choose_spec
+  have hl := inputBounds.1
+  have hlt := inputBounds.2.1
+  have htr := inputBounds.2.2.1
+  have hr := inputBounds.2.2.2.1
+  have hμ := inputBounds.2.2.2.2.1
+  have inputReadings := inputBounds.2.2.2.2.2
+  have hXt := inputReadings.1
+  have hFt := inputReadings.2.1
+  have hmt := inputReadings.2.2.1
+  have hzero := inputReadings.2.2.2.1
+  have hT₀ := inputReadings.2.2.2.2.1
+  have him₀ := inputReadings.2.2.2.2.2.1
+  have hfloor := inputReadings.2.2.2.2.2.2.1
+  have hctr := inputReadings.2.2.2.2.2.2.2
+  have reserve :=
     exists_uniform_physical_shifted_divisor_reserve X F b' o X₀ F₀ a c₀ c₁ q hlt htr hμ
       hXt hFt hmt hzero hT₀ him₀ hfloor hctr
+  let g : Y → ℂ := reserve.choose
+  have reserveH := reserve.choose_spec
+  let H : Y → Matrix ι ι ℂ := reserveH.choose
+  have reserveData := reserveH.choose_spec
+  have hg₀ := reserveData.1
+  have spectralData := reserveData.2.2
+  have hvalue := spectralData.2.1
+  have reserveL := spectralData.2.2
+  let L₀ : ℝ := reserveL.choose
+  have reserveR := reserveL.choose_spec
+  let R₀ : ℝ := reserveR.choose
+  have reserveEta := reserveR.choose_spec
+  let η₀ : ℝ := reserveEta.choose
+  have reserveLower := reserveEta.choose_spec
+  let c : ℝ := reserveLower.choose
+  have reserveUpper := reserveLower.choose_spec
+  let M : ℝ := reserveUpper.choose
+  have reserveRadius := reserveUpper.choose_spec
+  let ρ₀ : ℝ := reserveRadius.choose
+  have reserveEpsilon := reserveRadius.choose_spec
+  let ε : ℝ := reserveEpsilon.choose
+  have reserveTime := reserveEpsilon.choose_spec
+  let τ : J × ℝ → ℝ := reserveTime.choose
+  have reserveBounds := reserveTime.choose_spec
+  have hlL := reserveBounds.1
+  have hLt := reserveBounds.2.1
+  have htR := reserveBounds.2.2.1
+  have hRr := reserveBounds.2.2.2.1
+  have reservePositive := reserveBounds.2.2.2.2
+  have hcpos := reservePositive.2.1
+  have hρ₀ := reservePositive.2.2.2.1
+  have hε := reservePositive.2.2.2.2.1
+  have hτ₀ := reservePositive.2.2.2.2.2.2.1
+  have hwin := reservePositive.2.2.2.2.2.2.2
   let U := fun z => rightChartColumns (physicalRightColumns (X z) b') (g z)
   let T := fun z => rightChartColumns (physicalRightColumns (F z) b') (g z)
   let Z := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (U z)
   let ratio := fun z => spectralRatio (gramCross (Z z)) (gramDet (Z z))
   have hbase := hwin o (by simpa using hρ₀.le)
-  obtain ⟨hτs,_,_,hpoint₀,_,_,_,_,_⟩ := hbase
+  have hτs := hbase.1
+  have hpoint₀ := hbase.2.2.2.1
   have hw₀ := (hpoint₀ t₀ ⟨hLt.le,htR.le⟩).1
   have hIm₀ : (phaseRowGram (U (o,t₀)) (T (o,t₀)) 0 1).im ≠ 0 := by
     simpa only [U,T,hg₀,rightChartColumns,zero_smul,add_zero,hmt.self_of_nhds.1,hmt.self_of_nhds.2] using him₀
