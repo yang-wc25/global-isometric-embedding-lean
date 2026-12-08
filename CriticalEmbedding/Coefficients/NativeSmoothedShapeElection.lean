@@ -17885,16 +17885,16 @@ def ReachedGaussianPartition.chargedGridObserverMean (order p:ℕ) (C:ℝ) {stag
     ∫θ,(E₀.chargedBandPrimary R order p C par band i a d (((step:ℝ)/d)^n)
       (physicalLatticeSite (step:ℝ) m)).chartMean ob θ z ∂G.law₀
 
-private theorem ReachedGaussianPartition.charged_grid_angular_integrable (order p:ℕ) (C:ℝ) {stage:ℕ}
+private theorem ReachedGaussianPartition.charged_grid_angular_jets (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x h:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (hh:0<h) (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (admitted:E₀.admitsBand R order par x h i a)
-    (ob:OpenPartialHomeomorph M Model) (maximal:ob∈maximalAtlas IM ∞ M) (z:Model) (hz:z∈ob.target)
-    (c:Model) (hc:c∈(E₀.equation R i).domain) (jac:ℝ) :
+    (ob:OpenPartialHomeomorph M Model) (maximal:ob∈maximalAtlas IM ∞ M)
+    (c:Model) (hc:c∈(E₀.equation R i).domain) (jac:ℝ) (k:ℕ) :
     let d:=Real.sqrt (h^x)
     let G:=E₀.gaussian R order i
     let P:=(R i.val).packet
     let U:=E₀.chargedBandPrimary R order p C par band i a d jac c
-    Integrable (fun θ=>U.chartMean ob θ z) G.law₀:=by
+    ContinuousOn (fun q:Model×P.commonBody=>iteratedFDeriv ℝ k (U.chartMean ob q.2) q.1) (ob.target ×ˢ univ):=by
   intro d G P U
   let ν:=2*par.β/x
   let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
@@ -17913,8 +17913,21 @@ private theorem ReachedGaussianPartition.charged_grid_angular_integrable (order 
   have footprint:tsupport (E₀.amplitude R i)⊆(site.chart (owner i.val)).source:=by
     rw [((E₀.amplitude_data R).1 i).2.2.1];exact (E₀.subordinate i).trans inter_subset_left
   let gain:=jac*(P.density a:ℝ)*max 0 (E₀.actualStrength R order p C i a d c)
-  have smooth:=gaussian_amplitude_observer_jets (Q.plan a) legal (row.placed _ buf) mark sr (row.marks _ buf)
-    (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1 footprint gain ob maximal 0
+  exact gaussian_amplitude_observer_jets (Q.plan a) legal (row.placed _ buf) mark sr (row.marks _ buf)
+    (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1 footprint gain ob maximal k
+
+private theorem ReachedGaussianPartition.charged_grid_angular_integrable (order p:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x h:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (hh:0<h) (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (admitted:E₀.admitsBand R order par x h i a)
+    (ob:OpenPartialHomeomorph M Model) (maximal:ob∈maximalAtlas IM ∞ M) (z:Model) (hz:z∈ob.target)
+    (c:Model) (hc:c∈(E₀.equation R i).domain) (jac:ℝ) :
+    let d:=Real.sqrt (h^x)
+    let G:=E₀.gaussian R order i
+    let P:=(R i.val).packet
+    let U:=E₀.chargedBandPrimary R order p C par band i a d jac c
+    Integrable (fun θ=>U.chartMean ob θ z) G.law₀:=by
+  intro d G P U
+  have smooth:=E₀.charged_grid_angular_jets R order p C par band hh i a admitted ob maximal c hc jac 0
   let forget:=continuousMultilinearCurryFin0 ℝ Model (ChartForm Model)
   have atSite:Continuous (fun θ:P.commonBody=>iteratedFDeriv ℝ 0 (U.chartMean ob θ) z):=
     smooth.comp_continuous (continuous_const.prodMk continuous_id) (fun θ=>⟨hz,mem_univ _⟩)
@@ -17924,6 +17937,37 @@ private theorem ReachedGaussianPartition.charged_grid_angular_integrable (order 
   letI:CompactSpace P.commonBody:=isCompact_iff_compactSpace.mp G.compactAngle
   letI:=G.law₀_finite
   exact cont.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
+
+/-- All material derivatives of the actual integrated grid exist in every original observing chart.
+The finite angular rule is absent from this statement. -/
+theorem ReachedGaussianPartition.charged_grid_observer_regular (order p m:ℕ) (C:ℝ) {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {x h:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (hh:0<h) (i:↥E₀.labels) (admitted:∀a,E₀.admitsBand R order par x h i a)
+    (step:{s:ℝ//0<s}) (ob:OpenPartialHomeomorph M Model) (maximal:ob∈maximalAtlas IM ∞ M) :
+    ContDiffOn ℝ m (E₀.chargedGridObserverMean R order p C par band i (Real.sqrt (h^x)) step ob) ob.target := by
+  classical
+  let d:=Real.sqrt (h^x)
+  let G:=E₀.gaussian R order i
+  let law:=G.law₀
+  let P:=(R i.val).packet
+  let K:=closedBall (R i.val).center (E₀.width i.val)
+  let sites:=physicalLatticeSites K (isCompact_closedBall _ _) step
+  let loc:=physicalLatticeSite (step:ℝ)
+  let jac:=((step:ℝ)/d)^n
+  letI : CompactSpace P.commonBody:=isCompact_iff_compactSpace.mp G.compactAngle
+  letI : IsFiniteMeasure law:=G.law₀_finite
+  apply ContDiffOn.sum (s:=Finset.univ)
+  intro a _
+  apply ContDiffOn.sum (s:=sites)
+  intro m₁ hm
+  let U:=E₀.chargedBandPrimary R order p C par band i a d jac (loc m₁)
+  have active:loc m₁∈(E₀.equation R i).domain:=(E₀.buffer i.val).2.trans inter_subset_left
+    ((mem_physicalLatticeSites K (isCompact_closedBall _ _) step _).mp hm)
+  let integral:NativeMeanObservation P.commonBody Model (ChartForm Model) m:=
+    U.observed ob maximal ∅ isCompact_empty (empty_subset _)
+      (fun k _=>E₀.charged_grid_angular_jets R order p C par band hh i a (admitted a)
+        ob maximal (loc m₁) active jac k)
+  exact integral.mean_regular law
 
 /-- The intrinsic error section reads as the full installed spatial
 lattice minus the continuous positive tensor in every observer, even
@@ -18249,6 +18293,127 @@ def physicalFrozenGridPairFee {L₀:Type*} [Fintype L₀] (base:BufferedScalarAt
 /-- Pay both parts of the broad Fourier mean on one realized state. Its first component
 compares the continuous spatial primary to the genuine positive spatial and angular lattice.
 Its second component uses the same physical tensor and the same intrinsic strain. -/
+theorem ReachedGaussianPartition.charged_grid_component_jets_of_atoms (order p N J Ngrid:ℕ) (fit:N+p+5≤J)
+    (C:ℝ) (count:ℕ) (counted:∀i:↥E₀.labels,(R i.val).packet.count≤count)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h:ℝ}
+    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (hh:0<h)
+    (rate cap:ℝ) (positive:0<rate) (early:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate cap)
+    (w:{s:ℝ//0<s}) (one:(w:ℝ)≤1) (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1)
+    (mass joint:ℝ) (mpos:1≤mass) (prices:ℕ→ℝ) (step:{s:ℝ//0<s})
+    (leftFee rightFee angular:ℝ) :
+    let stages:=E₀.sharedTargets R order C
+    let G:=E₀.gaussian R order
+    let d:=Real.sqrt (h^x)
+    let prim:=fun i=>E₀.chargedGridPrimary R order p C par band i d step
+    let gridFee:=physicalFrozenGridPairFee site.atlas ⟨site.window,site.closed,site.inside⟩ p N Ngrid count
+      par mass joint rate cap positive prices
+    let contFee:=physicalPositivePrimaryPairFee site.atlas ⟨site.window,site.closed,site.inside⟩ p N count
+      par mass joint rate cap positive prices
+    (((d/(w:ℝ))^(p+1)+((step:ℝ)/d)^Ngrid)*gridFee+angular≤leftFee*h^(9/8:ℝ)) →
+    contFee*(d/(w:ℝ))^(p+1)≤rightFee*h^(9/8:ℝ) →
+    (∀i:↥E₀.labels,(G i).law₀.real univ≤mass) →
+    (∀i:↥E₀.labels,∀a,((R i.val).packet.density a:ℝ)≤mass) →
+    (∀i:↥E₀.labels,∀K⊆(R i.val).packet.window,(R i.val).packet.JointCoefficientPrice J w K joint) →
+    (∀i:↥E₀.labels,∀j≤p,∀a,WeightedJetBound (J-j) w (E₀.equation R i).domain
+      (fun z=>(w:ℝ)^j • (stages j).densityRead R E₀ order j C i a z) (prices j)) →
+    (∀i:↥E₀.labels,∀a,E₀.admitsBand R order par x h i a) → d≤w → (step:ℝ)≤d →
+    (∀ (i:↥E₀.labels) a (z:(E₀.equation R i).domain),(1/2:ℝ)≤
+      ∑j:Fin(p+1),d^j.val*(stages j.val).intensities R E₀ j.val C i z ((G i).labels z a).1 ((G i).labels z a).2) →
+    ∀atoms:∀i:↥E₀.labels,OriginalAngularAtoms (G i).law₀,
+      (∀o:L,let ob:=site.chart o
+        let sampled:=fun z=>∑i:↥E₀.labels,∑l,(atoms i).diagonal (prim i l) ob z
+        let grid:=fun z=>∑i:↥E₀.labels,E₀.chargedGridObserverMean R order p C par band i d step ob z
+        ∀z∈site.obs o,∀k≤N,(h^x)^k*‖iteratedFDeriv ℝ k (sampled-grid) z‖≤angular) →
+      ∀o:L,let ob:=site.chart o
+      let physical:=fun z=>∑i:↥E₀.labels,chartTensorField ob (E₀.integratedRoomTensor R order p C par band i d).val z
+      let sampled:=fun z=>∑i:↥E₀.labels,∑l,(atoms i).diagonal (prim i l) ob z
+      let leading:=chartTensorField ob site.demand.val-chartTensorField ob
+        (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p C d).field)
+      ∀z∈site.obs o,z∈CenteredGaussianMenu.sourceInterior site o→∀k≤N,∀u v:Model,
+        Nonempty (QuarticComponentJet (fun y=>(physical y-sampled y) u v) z k (h^x)
+          ((leftFee*h^(9/8:ℝ))*(‖u‖*‖v‖))) ∧
+        Nonempty (QuarticComponentJet (fun y=>(leading y-physical y) u v) z k (h^x)
+          ((rightFee*h^(9/8:ℝ))*(‖u‖*‖v‖))) := by
+  classical
+  intro stages G d prim gridFee contFee leftCap rightCap lawMass sheetMass gaussian weights
+    admitted within mesh floor atoms angle
+  have success(i:↥E₀.labels)(a)(z:Model)(hz:z∈closedBall (R i.val).center (E₀.width i.val)):
+      0≤E₀.actualStrength R order p C i a d z:=by
+    let pt:(E₀.equation R i).domain:=⟨z,(E₀.buffer i.val).2.trans inter_subset_left hz⟩
+    rw [E₀.actualStrength_eq R order p C i a d pt]
+    exact (by norm_num : (0:ℝ)≤1/2).trans (floor i a pt)
+  let amp:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)
+  let A:=(compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
+    (fun l=>(site.closed l).isCompact) site.inside (N+1)).choose
+  let localFee:=physicalFrozenGridObserverFee n p N Ngrid count amp A rate cap (2*par.β/x) mass joint
+    positive (physical_band_radius par band).1 prices (physicalMaterialOverlap (n:=n) M L)
+  have feeLe:localFee≤gridFee:=by
+    rcases band with rfl|rfl
+    · exact (le_max_left _ _).trans (le_max_right _ _)
+    · exact (le_max_right _ _).trans (le_max_right _ _)
+  let sc:=(d/(w:ℝ))^(p+1)+((step:ℝ)/d)^Ngrid
+  have scNonneg:0≤sc:=
+    add_nonneg (pow_nonneg (div_nonneg (Real.sqrt_nonneg _) w.property.le) _)
+      (pow_nonneg (div_nonneg step.property.le (Real.sqrt_nonneg _)) _)
+  intro o ob physical sampled leading z hz observed k hk u v
+  have continuousPart:=E₀.positive_primary_component_at_entry R order p N J fit C count counted cut
+    par band hh rate cap positive early w one bumps siteSmall mass joint mpos prices rightFee rightCap
+    lawMass sheetMass gaussian weights admitted within success o z observed k hk u v
+  refine ⟨?_,continuousPart⟩
+  let grid:=fun y=>∑i:↥E₀.labels,E₀.chargedGridObserverMean R order p C par band i d step ob y
+  let Δ:=fun y=>∑i:↥E₀.labels,chartTensorField ob (E₀.chargedGridErrorTensor R order p C par band i d step).val y
+  have obMax:=original_mixed_chart_maximal (site:=site) o
+  have oz:z∈ob.target:=(interior_subset observed).1
+  have near:Δ=ᶠ[𝓝 z] grid-physical:=by
+    filter_upwards [ob.open_target.mem_nhds oz] with y hy
+    change (∑i:↥E₀.labels,_)=(∑i:↥E₀.labels,_)-(∑i:↥E₀.labels,_)
+    rw [←Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i _=>
+      E₀.charged_grid_observer_read R order p C par band hh i (admitted i) step ob obMax hy
+  have localGrid:=(E₀.charged_grid_observer_price R order p N J Ngrid (by omega) C count counted cut
+    par band hh rate cap positive early w one bumps siteSmall mass joint prices step lawMass sheetMass gaussian
+    weights admitted within mesh success o).2 k hk z observed
+  change (h^x)^k*‖iteratedFDeriv ℝ k Δ z‖≤sc*localFee at localGrid
+  rw [(near.iteratedFDeriv ℝ k).eq_of_nhds] at localGrid
+  have observedAtoms:(h^x)^k*‖iteratedFDeriv ℝ k (sampled-grid) z‖≤angular:=
+    angle o z hz k hk
+  have sr:ContDiffOn ℝ ∞ sampled ob.target:=
+    ContDiffOn.sum (s:=Finset.univ) fun i _=>ContDiffOn.sum (s:=Finset.univ) fun l _=>
+      (atoms i).diagonal_smooth (prim i l) ob obMax
+  have sampledReg:ContDiffAt ℝ k sampled z:=(sr.contDiffAt (ob.open_target.mem_nhds oz)).of_le (by simp)
+  have gr:ContDiffOn ℝ k grid ob.target:=ContDiffOn.sum (s:=Finset.univ) fun i _=>
+    E₀.charged_grid_observer_regular R order p k C par band hh i (admitted i) step ob obMax
+  have gridReg:ContDiffAt ℝ k grid z:=gr.contDiffAt (ob.open_target.mem_nhds oz)
+  have angleReg:ContDiffAt ℝ k (sampled-grid) z:=sampledReg.sub gridReg
+  have pr:ContDiffOn ℝ ∞ physical ob.target:=by
+    apply ContDiffOn.sum (s:=Finset.univ)
+    intro i _
+    let e:=site.chart (owner i.val)
+    have source:tsupport (E₀.amplitude R i)⊆e.source:=by
+      rw [((E₀.amplitude_data R).1 i).2.2.1]
+      exact (E₀.subordinate i).trans inter_subset_left
+    have full:=materialPatchTensor_regular e (original_mixed_chart_maximal (site:=site) _)
+      (E₀.integratedRoomForm R order p C par band i d) (E₀.integrated_room_symmetric R order p C par band i d)
+      (E₀.integrated_room_smooth R order p C par band hh i (admitted i) (success i)).2
+      (tsupport (E₀.amplitude R i)) (isClosed_tsupport _) source (E₀.integrated_room_off R order p C par band i d)
+      ob obMax
+    exact full
+  have physReg:ContDiffAt ℝ k physical z:=(pr.contDiffAt (ob.open_target.mem_nhds oz)).of_le (by simp)
+  have reading:(physical-sampled)=(-1:ℝ) • ((grid-physical)+(sampled-grid)):=by
+    rw [neg_one_smul]
+    abel
+  apply quadrature_bilinear_jet ob.open_target oz (f:=physical-sampled) (physReg.sub sampledReg).contDiffWithinAt
+    (Real.rpow_nonneg hh.le _) _ u v
+  rw [reading,iteratedFDeriv_const_smul_apply' ((gridReg.sub physReg).add angleReg),
+    norm_smul,Real.norm_eq_abs,abs_neg,abs_one,one_mul,iteratedFDeriv_add_apply (gridReg.sub physReg) angleReg]
+  calc
+    _≤(h^x)^k*(‖iteratedFDeriv ℝ k (grid-physical) z‖+‖iteratedFDeriv ℝ k (sampled-grid) z‖):=
+      mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg (Real.rpow_nonneg hh.le _) _)
+    _≤sc*localFee+angular:=by rw [mul_add];exact add_le_add localGrid observedAtoms
+    _≤leftFee*h^(9/8:ℝ):=(add_le_add_right (mul_le_mul_of_nonneg_left feeLe scNonneg) _).trans leftCap
+
+/-- Choose a single positive angular rule at a prescribed tolerance and consume it in both components. -/
 theorem ReachedGaussianPartition.charged_grid_component_jets (order p N J Ngrid:ℕ) (fit:N+p+5≤J)
     (C:ℝ) (count:ℕ) (counted:∀i:↥E₀.labels,(R i.val).packet.count≤count)
     (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
@@ -18292,83 +18457,13 @@ theorem ReachedGaussianPartition.charged_grid_component_jets (order p N J Ngrid:
   classical
   intro stages G d prim gridFee contFee leftCap rightCap lawMass sheetMass gaussian weights
     admitted within mesh floor
-  have success(i:↥E₀.labels)(a)(z:Model)(hz:z∈closedBall (R i.val).center (E₀.width i.val)):
-      0≤E₀.actualStrength R order p C i a d z:=by
-    let pt:(E₀.equation R i).domain:=⟨z,(E₀.buffer i.val).2.trans inter_subset_left hz⟩
-    rw [E₀.actualStrength_eq R order p C i a d pt]
-    exact (by norm_num : (0:ℝ)≤1/2).trans (floor i a pt)
-  obtain ⟨atoms,positiveAtoms,angle⟩:=
+  obtain ⟨atoms,weightsPositive,angularPaid⟩:=
     E₀.charged_grid_angular_selection R order p N C par band hh step angular apos admitted floor
-  let amp:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)
-  let A:=(compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
-    (fun l=>(site.closed l).isCompact) site.inside (N+1)).choose
-  let localFee:=physicalFrozenGridObserverFee n p N Ngrid count amp A rate cap (2*par.β/x) mass joint
-    positive (physical_band_radius par band).1 prices (physicalMaterialOverlap (n:=n) M L)
-  have feeLe:localFee≤gridFee:=by
-    rcases band with rfl|rfl
-    · exact (le_max_left _ _).trans (le_max_right _ _)
-    · exact (le_max_right _ _).trans (le_max_right _ _)
-  let sc:=(d/(w:ℝ))^(p+1)+((step:ℝ)/d)^Ngrid
-  have scNonneg:0≤sc:=
-    add_nonneg (pow_nonneg (div_nonneg (Real.sqrt_nonneg _) w.property.le) _)
-      (pow_nonneg (div_nonneg step.property.le (Real.sqrt_nonneg _)) _)
-  refine ⟨atoms,positiveAtoms,?_⟩
-  intro o ob physical sampled leading z hz observed k hk u v
-  have continuousPart:=E₀.positive_primary_component_at_entry R order p N J fit C count counted cut
-    par band hh rate cap positive early w one bumps siteSmall mass joint mpos prices rightFee rightCap
-    lawMass sheetMass gaussian weights admitted within success o z observed k hk u v
-  refine ⟨?_,continuousPart⟩
-  let grid:=fun y=>∑i:↥E₀.labels,E₀.chargedGridObserverMean R order p C par band i d step ob y
-  let Δ:=fun y=>∑i:↥E₀.labels,chartTensorField ob (E₀.chargedGridErrorTensor R order p C par band i d step).val y
-  have obMax:=original_mixed_chart_maximal (site:=site) o
-  have oz:z∈ob.target:=(interior_subset observed).1
-  have near:Δ=ᶠ[𝓝 z] grid-physical:=by
-    filter_upwards [ob.open_target.mem_nhds oz] with y hy
-    change (∑i:↥E₀.labels,_)=(∑i:↥E₀.labels,_)-(∑i:↥E₀.labels,_)
-    rw [←Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun i _=>
-      E₀.charged_grid_observer_read R order p C par band hh i (admitted i) step ob obMax hy
-  have localGrid:=(E₀.charged_grid_observer_price R order p N J Ngrid (by omega) C count counted cut
-    par band hh rate cap positive early w one bumps siteSmall mass joint prices step lawMass sheetMass gaussian
-    weights admitted within mesh success o).2 k hk z observed
-  change (h^x)^k*‖iteratedFDeriv ℝ k Δ z‖≤sc*localFee at localGrid
-  rw [(near.iteratedFDeriv ℝ k).eq_of_nhds] at localGrid
-  have angleReg:ContDiffAt ℝ k (sampled-grid) z:=
-    ((angle o).1.contDiffAt (ob.open_target.mem_nhds oz)).of_le (by exact_mod_cast hk)
-  have observedAtoms:(h^x)^k*‖iteratedFDeriv ℝ k (sampled-grid) z‖≤angular:=
-    ((angle o).2 z hz k hk).le
-  have sr:ContDiffOn ℝ ∞ sampled ob.target:=
-    ContDiffOn.sum (s:=Finset.univ) fun i _=>ContDiffOn.sum (s:=Finset.univ) fun l _=>
-      (atoms i).diagonal_smooth (prim i l) ob obMax
-  have sampledReg:ContDiffAt ℝ k sampled z:=(sr.contDiffAt (ob.open_target.mem_nhds oz)).of_le (by simp)
-  have gridReg:ContDiffAt ℝ k grid z:=by
-    simpa only [sub_sub_cancel] using sampledReg.sub angleReg
-  have pr:ContDiffOn ℝ ∞ physical ob.target:=by
-    apply ContDiffOn.sum (s:=Finset.univ)
-    intro i _
-    let e:=site.chart (owner i.val)
-    have source:tsupport (E₀.amplitude R i)⊆e.source:=by
-      rw [((E₀.amplitude_data R).1 i).2.2.1]
-      exact (E₀.subordinate i).trans inter_subset_left
-    have full:=materialPatchTensor_regular e (original_mixed_chart_maximal (site:=site) _)
-      (E₀.integratedRoomForm R order p C par band i d) (E₀.integrated_room_symmetric R order p C par band i d)
-      (E₀.integrated_room_smooth R order p C par band hh i (admitted i) (success i)).2
-      (tsupport (E₀.amplitude R i)) (isClosed_tsupport _) source (E₀.integrated_room_off R order p C par band i d)
-      ob obMax
-    exact full
-  have physReg:ContDiffAt ℝ k physical z:=(pr.contDiffAt (ob.open_target.mem_nhds oz)).of_le (by simp)
-  have reading:(physical-sampled)=(-1:ℝ) • ((grid-physical)+(sampled-grid)):=by
-    rw [neg_one_smul]
-    abel
-  apply quadrature_bilinear_jet ob.open_target oz (f:=physical-sampled) (physReg.sub sampledReg).contDiffWithinAt
-    (Real.rpow_nonneg hh.le _) _ u v
-  rw [reading,iteratedFDeriv_const_smul_apply' ((gridReg.sub physReg).add angleReg),
-    norm_smul,Real.norm_eq_abs,abs_neg,abs_one,one_mul,iteratedFDeriv_add_apply (gridReg.sub physReg) angleReg]
-  calc
-    _≤(h^x)^k*(‖iteratedFDeriv ℝ k (grid-physical) z‖+‖iteratedFDeriv ℝ k (sampled-grid) z‖):=
-      mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg (Real.rpow_nonneg hh.le _) _)
-    _≤sc*localFee+angular:=by rw [mul_add];exact add_le_add localGrid observedAtoms
-    _≤leftFee*h^(9/8:ℝ):=(add_le_add_right (mul_le_mul_of_nonneg_left feeLe scNonneg) _).trans leftCap
+  refine ⟨atoms,weightsPositive,?_⟩
+  exact E₀.charged_grid_component_jets_of_atoms R order p N J Ngrid fit C count counted cut
+    par band hh rate cap positive early w one bumps siteSmall mass joint mpos prices step leftFee rightFee angular
+    leftCap rightCap lawMass sheetMass gaussian weights admitted within mesh floor atoms
+    (fun o z hz k hk=>((angularPaid o).2 z hz k hk).le)
 
 /-- Evaluate the actual phase table after removing only its constant character. Both real
 coefficients retain their original values at every nonzero integer row. -/
