@@ -1,3 +1,385 @@
+# B05 active repair: native stable splitting and fine fourth-order entry
+
+This current section supersedes status statements in the preserved historical text below. All new Lean candidates in this section are **UNCOMPILED**. No foreign module is changed by this README update. The unconditional `CriticalEmbedding.PrescribedMetricTarget`, exact paper Theorem 1, full `lake build`, and final independent axiom audit remain **OPEN**.
+
+## Actual native evidence and the next failed dependency
+
+The own two-target request [7529051763](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7529051763) at `74e04c79d0c8123c797bd473cc65e78ede820e4f` returned [FAIL 7529342554](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7529342554): `lake build` exit 1, 592.43 seconds, total 632.1 seconds. Its complete [raw log](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/ab960ea6a962137d4d147ea2b9a7abbecca6463f/runs/20261208-194434-c7529051763/build.log) was read: Git blob `b6a9b141f554a87ae2d8be8f03b2241d19558c95`, 900512 characters. It contains exactly the six previously reported Charts errors. Forty-seven B05 ancestor modules were actually Built, and NativeGammaKernel was Built in 41 seconds; neither fact is acceptance of the requested targets.
+
+After the source repair, own request [7529482768](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7529482768) at `86b6114ec45a3d2c79c619d7f0c5cde3f0f9051c` returned [FAIL 7529547505](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7529547505): `lake build` exit 1, 67.04 seconds, total 114.64 seconds. The complete [raw log](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/e4a1897bcd1031782b5b1ca2bba80e9085b26d05/runs/20261208-200045-c7529482768/build.log), Git blob `05b4a385f86fa4722b8411f08f87d825ee475db8`, has 904726 characters. NativeHeldKernelCharts is now actually **Built (29 seconds)**. The only failed module is NativeStableHeld, Git blob `a29feced3bd00d4a8b84d7b724fda118a6ab38d3`. NativeMaterialHom is only **Ran**, NativeMaterialPolynomial is not Built, and both requested independent axiom queries were not executed. Ran, Replayed, Built and query PASS remain distinct.
+
+## Complete minimal NativeStableHeld substitutions for its owner
+
+These eight replacements apply uniquely to the fixed 86 source above, also unchanged at reviewed main `d02fd63bc3bbf951cd71a21b20b6ed9cd8878501`. They preserve every public theorem head and the original metric, kernel, physical interval and chart map. The reconstructed in-memory source has 514 lines, contains no remaining use of the removed private assembly, and has not been compiled. No source change to this foreign file is included here.
+
+### remove unused private assembly (original lines 47–71)
+
+Delete exactly this unused private declaration; its sole former consumer is replaced by the pointwise smooth-system proof below.
+
+### explicit submodule argument (original line 81)
+
+```lean
+    apply (Submodule.eq_bot_iff _).mpr
+```
+
+### rewrite the first metric argument (original line 126)
+
+```lean
+  rw [map_sub G u v] at h
+  change 0 < G u (u-v) - G v (u-v) at h
+  rw [hu _ zero,hv _ zero,sub_zero] at h
+```
+
+### pointwise smooth system (original lines 160–161)
+
+```lean
+  have hsys : ContDiffAt ℝ ∞ (fun y => system (G y) (H y)) x := by
+    rw [← contDiffWithinAt_univ]
+    apply (contDiffWithinAt_clm_apply (𝕜 := ℝ) (n := ∞)
+      (f := fun y : X => system (G y) (H y)) (s := Set.univ) (x := x)).mpr
+    rintro ⟨v,l⟩
+    change ContDiffWithinAt ℝ ∞ (fun y => (G y v + l.comp (H y), H y v)) Set.univ x
+    exact ((hg.contDiffWithinAt.clm_apply (contDiffWithinAt_const (c := v))).add
+      ((contDiffWithinAt_const (c := l)).clm_comp hh.contDiffWithinAt)).prodMk
+      (hh.contDiffWithinAt.clm_apply (contDiffWithinAt_const (c := v)))
+```
+
+### same dependent base point (original lines 267–268)
+
+```lean
+  let read (p : M) : ℝ := stressMetricCLM g p
+    ((trivializationAt S Old c).symmL ℝ p ((NativeStress.coordinateEquiv b).symm u))
+    ((trivializationAt S Old c).symmL ℝ p ((NativeStress.coordinateEquiv b).symm v))
+  calc
+    _ = read ((extChartAt I c).symm (extChartAt I c x)) := rfl
+    _ = read x := congrArg read ((extChartAt I c).left_inv hx)
+    _ = _ := by simp only [originalStressFrame_apply] <;> rfl
+```
+
+### actual scalar trivialization (original lines 279–281)
+
+```lean
+  have scalar (a : ℝ) : (trivializationAt ℝ (fun _ : M => ℝ) c).linearMapAt ℝ x a = a := by
+    have mem : x ∈ (trivializationAt ℝ (fun _ : M => ℝ) c).baseSet := mem_univ x
+    rw [Trivialization.linearMapAt_apply,if_pos mem] <;> rfl
+  simpa only [Trivialization.symmL_apply _ hx,scalar] using
+    (inCoordinates_apply_eq₂ (F₃ := ℝ) (E₃ := fun _ : M => ℝ)
+      (ϕ := stressMetricCLM g x) (v := u) (w := v) hx hx (mem_univ x)).symm
+```
+
+### fixed frozen composition (original line 437)
+
+```lean
+  let liftAt := displayHeldLift b c g D raw z m ρ θ d ds δ C code ε
+  have frozenLift : ContDiffAt ℝ ∞ (liftAt ∘ frozen) t₁ :=
+    ContDiffAt.comp (f := frozen) (g := liftAt) t₁ hR₀ hfr.contDiffAt
+  have frozenRead : ContDiffAt ℝ ∞ (Hchart ∘ frozen) t₁ :=
+    ContDiffAt.comp (f := frozen) (g := Hchart) t₁ hH₀ hfr.contDiffAt
+  exact stableExtension_smoothAt liftAt (liftAt ∘ frozen) (Hchart ∘ frozen)
+    t₁ hR₁ frozenLift frozenRead
+```
+
+### fixed original pulse interval (original line 460)
+
+```lean
+  let oldR := originalHeldLift (lo := lo) (hi := hi) g D raw z m ρ θ d ds δ C code ε
+```
+
+The system proof uses the finite-dimensional `contDiffWithinAt_clm_apply` criterion on the actual vectors `(v,l)`. The submodule theorem takes its submodule as an explicit argument. The metric identity transports one scalar-valued reading along the exact chart inverse equality, and the bundle-coordinate identity explicitly evaluates the trivial scalar-line map. The final two fixes determine the actual frozen functions and pulse interval rather than changing the statement. These are repairs of observed diagnostics; another native gate is still required.
+
+## Fine Taylor order with the original spatial mesh
+
+The previously verified obstruction for the canonical `p = L - 520` still stands: the same priced inventory bounds `(p+1)*β` by `1/160`, so that old order cannot pay the fine-scale fourth-mode exponent. The repair below keeps the original `fixedPrimaryMeshOrder par p`, the same parameter choice and the same sampling object, and raises only the auxiliary Taylor order `Q`. The geometric width is used solely to pay the old spatial-mesh term. The actual fine Taylor ratio remains `d₂/d₁ = h^β`; no `w_geom` estimate is substituted for the normalized fourth-mode start.
+
+The following complete numeric definition and proof are candidates for the existing Election scope immediately before `section RegisteredAddressPairs` (fixed 86 source line 33472). They use the already-present original mesh theorem, original primary entry theorem, and the earlier complete `angular_moment_entry_at` candidate. The constants `Kc`, `Kg`, `Ka` are explicit intermediate fees; this lemma does **not** prove that arbitrary such constants bound the actual fourth tensor.
+
+```lean
+def originalFourthSpendAt {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (Q degree : ℕ) (radius Kc Kg Ka tol h : ℝ) : Prop :=
+  let a := blockExponent stage
+  let p := nativeGridFeedbackDepth n stage-520
+  let gain : ℝ := 1/8+3*a+a/32
+  let d₁ := Real.sqrt (h^a)
+  let d₂ := Real.sqrt (h^(a+2*par.β))
+  let step := d₂*h^par.β
+  let A₀ := (h^a)^(-3:ℝ)*h^(-(a/32))
+  let left := ((d₂/d₁)^(Q+1)+(step/d₂)^(fixedPrimaryMeshOrder par p))*Kg
+    +Ka*(radius*h^par.β)^(degree+1)
+  let right := Kc*(d₂/d₁)^(Q+1)
+  left≤(3*tol/4)*h^gain ∧ right≤(tol/4)*h^gain ∧
+    h^2*A₀*(left+right)≤tol*h^(2+1/8:ℝ)
+
+private theorem original_fourth_spend_entry {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (Q degree : ℕ) (radius Kc Kg Ka tol : ℝ) (hr : 0≤radius) (hc : 0≤Kc)
+    (hg : 0≤Kg) (ha : 0≤Ka) (ht : 0<tol)
+    (gQ : 1/8+3*blockExponent stage+blockExponent stage/32 < ((Q+1:ℕ):ℝ)*par.β)
+    (gA : (9/8:ℝ)<((degree+1:ℕ):ℝ)*par.β) :
+    ∃ entry>0, entry≤1 ∧ ∀h:ℝ,0<h→h≤entry→originalFourthSpendAt par Q degree radius Kc Kg Ka tol h := by
+  let a := blockExponent stage
+  let g : ℝ := 1/8+3*a+a/32
+  let p := nativeGridFeedbackDepth n stage-520
+  have gg : g < (9/8:ℝ) := by dsimp only [g,a]; linarith only [blockExponent_le stage]
+  have quarter : 0<tol/4 := by linarith only [ht]
+  obtain ⟨b,hb,b1,buyQ⟩ := angular_moment_entry_at (gain:=g) Q zero_le_one
+    (hc.trans (le_max_left Kc Kg)) quarter gQ
+  obtain ⟨f,hf,_,buyA⟩ := angular_moment_entry_at (gain:=g) degree hr ha quarter (gg.trans gA)
+  obtain ⟨m,hm,_,buyG⟩ := exists_fixed_positive_primary_entry n stage par (max 1 Kg) (tol/4)
+    (le_max_left _ _) quarter
+  refine ⟨min b (min m f),lt_min hb (lt_min hm hf),(min_le_left _ _).trans b1,?_⟩
+  intro h hh small
+  let d₁ := Real.sqrt (h^a)
+  let d₂ := Real.sqrt (h^(a+2*par.β))
+  let step := d₂*h^par.β
+  let w := (1+32:ℝ)*h^(a/2-a/640)/128
+  let A₀ := (h^a)^(-3:ℝ)*h^(-(a/32))
+  let left := ((d₂/d₁)^(Q+1)+(step/d₂)^(fixedPrimaryMeshOrder par p))*Kg+Ka*(radius*h^par.β)^(degree+1)
+  let right := Kc*(d₂/d₁)^(Q+1)
+  have h1 := small.trans ((min_le_left _ _).trans b1)
+  have hhQ := buyQ h hh (small.trans (min_le_left _ _))
+  have pure : max Kc Kg*(h^par.β)^(Q+1)≤(tol/4)*h^g := by simpa only [one_mul] using hhQ
+  have angle := buyA h hh (small.trans ((min_le_right _ _).trans (min_le_right _ _)))
+  have grid := (buyG h hh (small.trans ((min_le_right _ _).trans (min_le_left _ _)))
+    (a+2*par.β) (Or.inr rfl)).1
+  have mesh := (((exists_fixed_flight_mesh_order par p).choose_spec.2 h hh h1
+    (a+2*par.β) (Or.inr rfl)).2.2)
+  have exactMesh : (step/d₂)^(fixedPrimaryMeshOrder par p) ≤ (d₂/w)^(p+1) := mesh
+  have nonneg : 0≤(step/d₂)^(fixedPrimaryMeshOrder par p) := by dsimp [step,d₂]; positivity
+  have gridFee : Kg*(step/d₂)^(fixedPrimaryMeshOrder par p) ≤ (tol/4)*h^g := by
+    calc
+      _ ≤ max 1 Kg*(d₂/w)^(p+1) := mul_le_mul (le_max_right _ _) exactMesh nonneg (zero_le_one.trans (le_max_left _ _))
+      _ ≤ (tol/4)*h^(9/8:ℝ) := grid
+      _ ≤ _ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hh h1 gg.le) quarter.le
+  have dp : 0<d₁ := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hh _)
+  have roots : d₂=d₁*h^par.β := by
+    dsimp only [d₁,d₂]
+    simp only [Real.sqrt_eq_rpow,←Real.rpow_mul hh.le,←Real.rpow_add hh]
+    congr 1 <;> ring
+  have ratio : d₂/d₁=h^par.β := by rw [roots]; field_simp [dp.ne']
+  have gn : 0≤(h^par.β)^(Q+1) := pow_nonneg (Real.rpow_nonneg hh.le _) _
+  have main := (mul_le_mul_of_nonneg_right (le_max_right Kc Kg) gn).trans pure
+  have leftFee : left ≤ (3*tol/4)*h^g := by
+    dsimp only [left]; rw [ratio]; linarith only [main,gridFee,angle]
+  have rightFee : right ≤ (tol/4)*h^g := by
+    dsimp only [right]; rw [ratio]
+    exact (mul_le_mul_of_nonneg_right (le_max_left Kc Kg) gn).trans pure
+  change left≤(3*tol/4)*h^g ∧ right≤(tol/4)*h^g ∧ h^2*A₀*(left+right)≤tol*h^(2+1/8:ℝ)
+  refine ⟨leftFee,rightFee,?_⟩
+  have restore : h^2*A₀*h^g=h^(2+1/8:ℝ) := by
+    dsimp only [A₀]
+    rw [←Real.rpow_natCast h 2,←Real.rpow_mul hh.le,←Real.rpow_add hh,←Real.rpow_add hh,←Real.rpow_add hh]
+    congr 1 <;> dsimp only [g] <;> ring
+  have factor : 0≤h^2*A₀ := mul_nonneg (sq_nonneg _) (mul_nonneg
+    (Real.rpow_nonneg (Real.rpow_nonneg hh.le _) _) (Real.rpow_nonneg hh.le _))
+  calc
+    _≤(h^2*A₀)*(tol*h^g) := mul_le_mul_of_nonneg_left (by linarith only [leftFee,rightFee]) factor
+    _=tol*(h^2*A₀*h^g) := by ring
+    _=tol*h^(2+1/8:ℝ) := by rw [restore]
+```
+
+## One actual first amplitude carrying the higher observations
+
+The following stronger producer fixes the actual calibrated parameters and radial degree before it chooses the correction family. It uses `Q = max (L - 520) degree`, quotes at the higher grade, and buys `sourceAt ≥ quoteJ + 2*(L+1) + 514`. It selects the initial amplitude only once, with the fine entry included in that same purchase. The output retains the predicate at that actual amplitude and every smaller amplitude from the same zero-budget value. The original smoothness witness for `d` is preserved: the degree-positivity witness is named `degPositive` to avoid shadowing it.
+
+This declaration depends on the complete target-floor producer in the historical packet, `elect_full_quartic_polar_history_at_source_entries`, `OriginalTightFeedbackHistoryAtSource`, and the same-family high-observation companions. Those dependencies are not claimed as native PASS or as already merged into their foreign modules. The true normalized `-E₄₀/A₀` start, its early uniform tensor fee, and the actual positive/mesh/angular reconstruction consumers still must be supplied. In particular, the canonical `solvedSourceFees` and `radialStageSourceFees` currently read the original `site.demand`; their names alone do not identify the fourth-mode tensor. No new assumption is being attached to the intended embedding theorem.
+
+```lean
+include hh rawSmooth in
+theorem OriginalMaterialQuoteSamplingAtWithTargetFloor.initial_quartic_history_at_calibrated_fourth_entry
+    {sampleAll quadratic:Bool} {tol:ℝ} (sample:OriginalMaterialQuoteSamplingAtWithTargetFloor (sampleAll:=sampleAll)
+      (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb) (laws:=laws)
+      (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
+      (fields:=fields) r tol quadratic) (tolPos:0<tol)
+    (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (compact:∀i l k,IsCompact (bodies i l k))
+    (unitCutoff : ∀ i y,|atlas.cutoff i y|≤1)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ j,tsupport (d j)⊆interior {x | χ j x=1} ∧ tsupport (χ j)⊆interior {x | ds j x=1})
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε Φ)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (prices : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    : ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+        (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
+      ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤r,∃ A:book.Anchors δ₁ hδ small,
+      tol≤δ₁/8 ∧ A.sampledBookPrices quadratic ∧ ∃ physical>0,∃ γ>0,∃ scalar>0,∃ ballRadius>0,∃ geometry:MixedPriceGeometry atlas,
+      (∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i)) ∧
+      ∃ cap₂>(0:ℝ),cap₂≤1 ∧ OriginalTwoColumnSmoothing (q:=qFrame) g atlas j₀ tol cap₂ ∧
+      ∀ {Test Idx F₁ : Type} [Fintype Test] [Fintype Idx] [DecidableEq Idx]
+        [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
+        (dual : Module.Basis Idx ℝ (StrongDual ℝ Model)) (normal : Module.Basis Idx ℝ F₁)
+        (inverse : ℕ → Fin 3 → MixedInverseRates) (kernels : ℕ → Fin 3 → MaterialGridKernelCosts)
+        (costs : ℕ → NativeGridSeedCosts) (dimension : ℕ → Test → ℕ)
+        (exponent : ℕ → Test → {s:ℝ // 0<s}),
+      let old := fun k : ℕ => Checks.outputGrade (blockExponent (k+1))
+      let rates := fun (k : ℕ) (i : Fin 3) => MaterialGridKernelCosts.rates normal (inverse k i)
+      let parAt := fun k : ℕ => pricedGridParameters (κ:=ℕ⊕ℕ) (q:=qFrame) j₀ dual normal atlas geometry
+        k (old k) (rates k) (calibratedSpatialMomentGaussianSeedCosts (costs k) atlas geometry
+          k (old k) 1 1 (dimension k) (exponent k) 1 1 1 1)
+      let sheets := ∑ i : «ι», Fintype.card (A.Label i true)
+      let spectral := fun k : ℕ => commonMaterialSpectralFraction
+        (fun i => (kernels k i).spectralFraction j₀ dual normal (inverse k i))
+      let roomCap := materialClusterRoomPrice (n:=n) M «ι»
+      ∃ degree slots : ℕ→ℕ, ∃ reserve velocity : ℕ→ℝ,
+      (∀ k₀, 0<degree k₀ ∧ (9/8:ℝ) < ((degree k₀+1:ℕ):ℝ)*(parAt k₀).β ∧
+        0<slots k₀ ∧ 0<reserve k₀ ∧ 0<velocity k₀ ∧
+      (∀k≤sheets,∀arity:Fin k→ℕ,(∀j,arity j≤A.momentArityBound)→RadialMomentStrata arity (degree k₀) (slots k₀) (reserve k₀) ∧
+       Real.sqrt ((radialMomentHaar arity).real univ)*Real.sqrt (slots k₀)≤(velocity k₀)) ∧
+      ∀(order:ℕ) (source position speed mass intensity shape frequency span:ℝ≥0)
+        (fraction:{s:ℝ//0<s}) (oneDraw twoDraw:Test→ℝ≥0),
+      let charged:=originalFirstMeanSeedCosts (costs k₀) order source position speed
+      let raw:=calibratedSpatialMomentGaussianSeedCosts charged atlas geometry k₀ (old k₀)
+        (physicalMaterialOverlap (n:=n) M «ι»*sheets) (slots k₀) (dimension k₀) (exponent k₀) mass intensity shape frequency
+      let par:=pricedGridParameters (κ:=ℕ⊕ℕ) (q:=qFrame) j₀ dual normal atlas geometry k₀ (old k₀) (rates k₀) raw
+      par=(parAt k₀) ∧ ∃cap>0,cap≤pricedGridAmplitudeCap (κ:=ℕ⊕ℕ) (q:=qFrame)
+        j₀ dual normal atlas geometry k₀ (old k₀) (rates k₀) raw fraction ∧ cap≤1 ∧
+        ∀h:ℝ,∀hp:0<h,h≤cap→
+        OriginalChargedRadialMeshAt atlas geometry par (spectral k₀) (commonMaterialDeterminantPrice raw.determinant) h hp ∧
+        ∀j:Test,
+        let e:=blockExponent k₀
+        let halo:=(span:ℝ)*h^(e/2-par.β)
+        let w:=33*h^(e/2-e/640)/128
+        let x:=fun t:Fin 2=>if t=0 then e else e+2*par.β
+        let step:=fun t:Fin 2=>Real.sqrt (h^(x t))*h^par.β
+        let m:=⌈∑t:Fin 2,((roomCap*sheets*(slots k₀):ℕ):ℝ)*(2*(halo/step t)+5)^n⌉₊
+        let p:=(oneDraw j:ℝ)/(reserve k₀)*h^(par.η-par.β)+(twoDraw j:ℝ)/(reserve k₀)^2*
+          h^(((exponent k₀) j:ℝ)*par.η-2*((dimension k₀) j:ℝ)*par.β)
+        0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧ Real.exp 1*p*
+          ((4*(Fintype.card (Option (Fin 4→Fin 3))*m^4):ℕ)+1:ℝ)<1) ∧
+      let L₀ := fun k:ℕ => nativeGridFeedbackDepth n k
+      let Q := fun k:ℕ => max (L₀ k-520) (degree k)
+      let quoteJ := fun k:ℕ => quarticFeedbackBase (old k+Q k+3) (L₀ k) (0:Fin 2).castSucc+3
+      let sourceAt := fun k:ℕ => max (physicalQuarticFeedbackOrder k (L₀ k)) (quoteJ k+2*(L₀ k+1)+514)
+      (∀ k, 1/8+3*blockExponent k+blockExponent k/32 < ((Q k+1:ℕ):ℝ)*(parAt k).β ∧
+        quarticFeedbackBase (old k) (L₀ k) (0:Fin 2).castSucc+Q k+5 ≤ quoteJ k ∧
+        quoteJ k+2*(L₀ k+1)+514 ≤ sourceAt k) ∧
+      ∀shapeOrder:ℕ,let fullOrder:=max shapeOrder (sourceAt 0+1)
+      ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧ radius≤cap₂ ∧
+      ∀ room : ℝ,∀ positive : 0<room,room≤radius → ∀ comparison velocity : ℕ → ℝ≥0,
+      ∃ chosen : PhysicalTransferBlocks atlas,ObservedQuarticBlockPrices chosen comparison velocity ∧
+      (∀ k, (chosen.block (k+1)).grade=old k) ∧
+      (∀ k, CorrectionSourceObservation atlas (chosen.block k) (sourceAt k)) ∧
+      (∀ r,CorrectionSourceObservation atlas (chosen.block r)
+        (quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
+      (let G:=max (fullOrder+1) (max 2 (max (chosen.block 0).grade (chosen.block 1).grade))
+       ∀ r,firstMeasuredFeedbackOrder chosen G r=
+        quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r)) ∧
+      ∃ collar : PrefixChartCollars atlas bCount,
+      ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),
+      let extra:=Q 0+3
+      ∃ quote:A.WeakMaterialQuote tol physical γ scalar ((chosen.block 1).grade+extra),
+      quote.AngularStageLaw (anchors:=A) sampleAll ∧
+      A.LayoutTargetFloor (max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1) (γ/2) scalar ballRadius ∧
+      let J:=quarticFeedbackBase ((chosen.block 1).grade+extra) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
+      let sheetFees:=quote.solvedSourceFees geometry
+      let par:=parAt 0
+      ∀ (bill Kc Kg Ka fineTol:ℝ),0≤bill→0≤Kc→0≤Kg→0≤Ka→0<fineTol→
+      ∃ fineEntry>0,fineEntry≤1 ∧
+      ∀ ceiling : ℝ,0<ceiling →
+      let pdeEntry:=min (physicalSharedDensityEntry par 32 atlas.radius sheetFees J) (min ceiling fineEntry)
+      ∃ Λ≥0,∃ geometricEntry>0,geometricEntry≤1 ∧
+        (∀h w:ℝ,0<h→h≤geometricEntry→0<w→w≤1→2*(w*h^(blockExponent 0/2048))≤atlas.radius) ∧
+        (∀ H:ℝ,0≤H→∃ maxμ>0,rooms.FirstSpatialBand (g:=g) (j₀:=j₀) (qFrame:=qFrame)
+          (chosen.block 0).grade J L α bill room 1 (tol+quote.Kfast) (tol+quote.Kfast)
+          quote.K r quote.η (1+32) Λ geometricEntry H maxμ) ∧
+      ∃ mc:ℝ,∃ mcPos:0<mc,mc≤geometricEntry ∧ mc≤pdeEntry ∧ WeightMetricAllowance g atlas mc ∧
+      ∀ request:ℕ→ℝ,∀ req:∀ j,0<request j,
+        let initial:=weightInitialAllowance request mc
+        let hp:=weightInitialAllowance_pos req mcPos
+        let G:=max (fullOrder+1) (max 2 (max (chosen.block 0).grade (chosen.block 1).grade))
+        let h₀ := installedQuarticAmplitude atlas chosen initial room positive
+        (0<h₀ ∧ h₀≤request 0 ∧ h₀≤geometricEntry ∧ h₀≤pdeEntry ∧
+          originalFourthSpendAt par (Q 0) (degree 0) r Kc Kg Ka fineTol h₀ ∧
+          ∀ budget:ℕ→ℝ,budget 0=initial 0 →
+            installedQuarticAmplitude atlas chosen budget room positive=h₀ ∧
+            ∀ amplitude:ℝ,0<amplitude→amplitude≤installedQuarticAmplitude atlas chosen budget room positive →
+              amplitude≤geometricEntry ∧ amplitude≤pdeEntry ∧
+              128*physicalSharedTailPrice J sheetFees*amplitude^(par.β+par.η)≤1/2 ∧ originalFourthSpendAt par (Q 0) (degree 0) r Kc Kg Ka fineTol amplitude) ∧ ∃ minimum≥(1:ℝ),∀ held≥minimum,
+          ∃ axisPrice>(0:ℝ),∃ initialPrice≥(2:ℝ),∃ upper : ℝ,∃ lower>0,∃ stages>0,∃ column>0,∃ fund>0,∃ hist : «ι» → HistoryPrices,
+          ∃ fees : «ι» → FundedShapeCaps,∃ bill≥(0:ℝ),
+          ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
+            ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
+            OriginalTightFeedbackHistoryAtSource (sourceAt:=sourceAt) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) (analytic:=initial)
+              (hα:=hp) (guard:=room) (hg:=positive) (U:=collar) (names:=names) (rooms:=rooms)
+              L α axisPrice initialPrice fullOrder G charge fund upper lower stages
+              column bill hist fees held τ t A fee η u pl := by
+  classical
+  obtain ⟨_,_,_,book,δ₁,hδ,small,A,fit,cash,physical,hp,γ,hγ,scalar,scalarPos,ballRadius,ballPos,quotes⟩:=sample
+  obtain ⟨geometry,cover⟩:=exists_original_mixed_price_geometry (atlas:=atlas) chart charts
+  obtain ⟨cap₂,capPos,capOne,smoothing⟩:=exists_original_two_column_smoothing (q:=qFrame) g atlas j₀ tol tolPos
+  refine ⟨book,δ₁,hδ,small,A,fit,cash,physical,hp,γ,hγ,scalar,scalarPos,ballRadius,ballPos,geometry,cover,cap₂,capPos,capOne,smoothing,?_⟩
+  intro Test Idx F₁ fTest fIdx di ng ns dual normal inverse kernels costs dimension exponent
+    old rates parAt sheets spectral roomCap
+  have entryAt (k:ℕ) := calibrated_joint_radial_cell_entry (tensor:=j₀) (codim₁:=qFrame)
+    dual normal atlas geometry k (old k) sheets A.momentArityBound (inverse k) (kernels k)
+    (costs k) (dimension k) (exponent k) (9/8)
+  choose degree degPositive gap slots hs reserve hr velocity hv layout charged using entryAt
+  refine ⟨degree,slots,reserve,velocity,fun k=>⟨degPositive k,gap k,hs k,hr k,hv k,layout k,charged k⟩,?_⟩
+  intro L₀ Q quoteJ sourceAt
+  have numeric (k:ℕ) : 1/8+3*blockExponent k+blockExponent k/32 < ((Q k+1:ℕ):ℝ)*(parAt k).β ∧
+      quarticFeedbackBase (old k) (L₀ k) (0:Fin 2).castSucc+Q k+5 ≤ quoteJ k ∧
+      quoteJ k+2*(L₀ k+1)+514 ≤ sourceAt k := by
+    have enough : (9/8:ℝ) < ((degree k+1:ℕ):ℝ)*(parAt k).β := gap k
+    have inc : ((degree k+1:ℕ):ℝ) ≤ ((Q k+1:ℕ):ℝ) := by
+      exact_mod_cast Nat.add_le_add_right (le_max_right (L₀ k-520) (degree k)) 1
+    refine ⟨(lt_of_lt_of_le ((show 1/8+3*blockExponent k+blockExponent k/32<(9/8:ℝ)
+      from by linarith only [blockExponent_le k]).trans enough)
+      (mul_le_mul_of_nonneg_right inc (parAt k).beta_pos.le)),?_,le_max_right _ _⟩
+    dsimp only [quoteJ,quarticFeedbackBase]
+    omega
+  refine ⟨numeric,?_⟩
+  intro shapeOrder fullOrder
+  obtain ⟨L,α,radius,Lpos,αpos,rpos,rle,install⟩:=elect_full_quartic_polar_history_at_source_entries
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core)
+    (copies:=copies) (atlas:=atlas) (names:=names) shapeOrder sourceAt (fun k=>le_max_left _ _) unitCutoff refSmooth refImm regular
+    ranged hsf hds hd outer layer firsts hn hz solved prices
+  refine ⟨L,α,min radius cap₂,Lpos,αpos,lt_min rpos capPos,(min_le_left _ _).trans rle,min_le_right _ _,?_⟩
+  intro room positive within comparison velocity
+  obtain ⟨chosen,observed,high,source,grade,collar,rooms,charge,chargePos,purchase⟩:=
+    install room positive (within.trans (min_le_left _ _)) comparison velocity
+  refine ⟨chosen,observed,(fun k=>(observed.prices (k+1)).1),high,source,grade,collar,rooms,charge,chargePos,?_⟩
+  intro extra
+  obtain ⟨quote,same,targetFloor⟩:=quotes ((chosen.block 1).grade+extra)
+  refine ⟨quote,same,targetFloor,?_⟩
+  intro J sheetFees par bill Kc Kg Ka fineTol billNN hc hg ha ht
+  obtain ⟨fineEntry,finePos,fineOne,fine⟩ := original_fourth_spend_entry par (Q 0) (degree 0)
+    r Kc Kg Ka fineTol (hδ.le.trans small) hc hg ha ht (numeric 0).1 (gap 0)
+  refine ⟨fineEntry,finePos,fineOne,?_⟩
+  intro ceiling ceilingPos pdeEntry
+  obtain ⟨Λ,hΛ,entry,entryPos,entryOne,bufferAt,fieldsAt⟩:=quote.initial_entries (rooms:=rooms)
+    (chosen.block 0).grade L α bill room 32 αpos billNN positive.le tolPos (by norm_num)
+  have density:=physicalSharedDensityEntry_spec par 32 atlas.radius sheetFees J (by norm_num) atlas.radius_pos
+  obtain ⟨mc,mcPos,mcRoom,mcDensity,metric,respond⟩:=purchase entry pdeEntry entryPos (lt_min density.1 (lt_min ceilingPos finePos))
+  refine ⟨Λ,hΛ,entry,entryPos,entryOne,bufferAt,fieldsAt,mc,mcPos,mcRoom,mcDensity,metric,?_⟩
+  intro request req initial hp₀ G h₀
+  obtain ⟨⟨firstPos,requested,geometryPaid,sourcePaid,budgets⟩,history⟩:=respond request req
+  have atFine (x:ℝ) (hx:0<x) (purchased:x≤pdeEntry) :=
+    fine x hx (purchased.trans ((min_le_right _ _).trans (min_le_right _ _)))
+  refine ⟨⟨firstPos,requested,geometryPaid,sourcePaid,atFine h₀ firstPos sourcePaid,?_⟩,history⟩
+  intro budget sameZero
+  obtain ⟨fixed,state⟩:=budgets budget sameZero
+  refine ⟨fixed,?_⟩
+  intro amplitude ampPos reached
+  have paid:=state amplitude reached
+  exact ⟨paid.1,paid.2,(density.2 amplitude ampPos (paid.2.trans (min_le_left _ _))).2,atFine amplitude ampPos paid.2⟩
+```
+
+### Remaining exact obligations
+
+- Connect the same high source receipt to the actual first and successor states, preserving the original material and signed test families.
+- Use the existing generic room purchaser at the larger auxiliary quote grade; do not increase the actual feedback depth, re-elect β, or silently alter the old spatial mesh.
+- Prove the normalized fourth-mode low norm enters the already fixed target ball and prove its high derivatives at fine start `d₁`, with the actual reserved loss and early uniform constants.
+- Read the three reconstruction fees from the same physical object, including radial value/joint prices and exactly one factor of the radial radius in the angular term.
+- Spend the shared-tail half bound and all geometric, metric and fine thresholds in the same first-amplitude purchase.
+- Re-run the actual own two-target native gate after the failed ancestor source is repaired, then resolve any newly exposed own errors and execute both independent axiom queries.
+
+---
+
 # New batch B05: actual bundle transport, election and smoothing
 
 ## Active mainline integration: native gate and original-object suppliers
