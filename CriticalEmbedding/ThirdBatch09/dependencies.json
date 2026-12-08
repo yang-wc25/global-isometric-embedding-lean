@@ -6996,7 +6996,7 @@
           "joint_request": 7506463146,
           "joint_target_count": 26,
           "joint_named_query_count": 86,
-          "joint_status": "PENDING; independently read original request; it does not explicitly target MaterialTargetJets.",
+          "joint_status": "SERVICE_ERROR:7506473684 upload /content/job_src.tar.gz failed before Lean execution; not a Lean FAIL or executed query result.",
           "actual_failure_causes_changed": 7,
           "root_full_sources": [
             "PhysicalQuarticComponents",
@@ -7039,7 +7039,12 @@
           "new_imports": [],
           "own_source_unchanged": true,
           "own_blob": "63401c03e3d0eda01be5f3c5fd6a4bc25e1804d7",
-          "late_candidate_boundary": "Use D111's current complete canonical decomposition. Earlier in-memory alternative helper drafts were not published as new source files and must not overwrite this current implementation."
+          "late_candidate_boundary": "Use D111's current complete canonical decomposition. Earlier in-memory alternative helper drafts were not published as new source files and must not overwrite this current implementation.",
+          "joint_service_comment": 7506473684,
+          "joint_service_comment_root_read": true,
+          "owner_resumed_request": 7506689869,
+          "owner_resumed_source": "73cad3129316ad33b2ea49a471b27ec40a4af413",
+          "owner_resumed_status": "Separate owner request after upload failure; not the MTJ43 gate7506522005."
         },
         "d110_joint_owner_report": {
           "request": 7505832223,
@@ -7048,9 +7053,23 @@
           "status": "Owner reports FAIL,18targets/59queries unexecuted. TB09 has not independently read that separate full raw; own receipt is not substituted."
         },
         "bounded_mtj_source_review": {
-          "source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
-          "ranges": "Original agents checked existing exports1–29 and42–43; all43 exact names resolved once in unchanged source.",
-          "result": "No confirmed supplier-name/argument-order mismatch. Same final source scalar, radius and center-volume factor; existing prime integral API covers the nonintegrable branch. Source review only, no acceptance."
+          "prior_source_commit": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
+          "prior_ranges": "Existing exports1–29 and42–43, earlier original-agent source checks; all43 exact names resolved once in the unchanged MTJ source.",
+          "complementary_source_commit": "f7875b1424df6c7248a0d654591034e54f5eb8ba",
+          "complementary_ranges": {
+            "reuse_bridge": "30–33, actual source/observer/transport and original movement price",
+            "proof": "34–38, same placement/source/error tuple, active-grid support and early cell assignment",
+            "audit": "39–41, common cap and prices, original measures and one angular-mass restoration"
+          },
+          "source_status": "All43 source-reviewed; zero new native declarations accepted. No confirmed supplier-name/argument-order/scale/support/fee mismatch.",
+          "retained_obligations": [
+            "Movement still requires the grade+3-term coefficient paid in original raw.meanMovement0.",
+            "The same occupied-cell assignment, placed means/support/germ tuple and original count feed source and target.",
+            "Actual late trace match, full-column/read/mask/guard and normal/frame bounds remain inputs.",
+            "The original center measure and angular law are retained; normalized node laws restore mass exactly once.",
+            "Export41 still requires both full observation-jet errors A-sampled and leading-A on the same original global family, at the original combined h^(9/8) budget."
+          ],
+          "final_integral": "Export43 retains the same actual scalar, radius and exactly one center-volume factor; the already imported prime integral API also covers its nonintegrable branch."
         }
       }
     }

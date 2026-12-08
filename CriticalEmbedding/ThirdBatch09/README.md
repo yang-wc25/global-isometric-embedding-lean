@@ -6679,8 +6679,13 @@ staging or auxiliary candidate file was created.
 
 No source-reviewed repair adds a mathematical premise, budget option,
 sorry, admit or custom axiom. This is source comparison, not native
-acceptance. D's independent26-target86-name request7506463146 is PENDING;
-root read the exact request, which does not explicitly target MTJ.
+acceptance. D's independent26-target86-name request7506463146 returned
+service error7506473684: upload of /content/job_src.tar.gz failed before
+Lean execution. Root read the exact service comment. It is neither a
+Lean FAIL nor an executed86-query result and does not target MTJ.
+D resumed that separate gate as7506689869 at73cad312, whose only changes
+fromf7875b14 were TB09's two documents. That request is separate from
+the original pending MTJ request7506522005.
 The separate D110 joint failure7506289818 is owner-reported; TB09's full
 raw verification in this section is for its own7506153987 receipt.
 
@@ -6700,11 +6705,32 @@ the last published126d2109 snapshot before this documentation update.
 MTJ remains268415characters/4687split lines with no source change.
 All43 query names were located once;30/35/41 correctly use Convergence.
 The original agents' bounded compatibility reviews of exports1–29 and
-42–43 found no confirmed supplier-name/argument-order mismatch. The
+42–43 found no confirmed supplier-name/argument-order mismatch. The same
+three agents then completed the complementary30–33,34–38 and39–41
+ranges atf7875b14, reading their actual pinned suppliers. No confirmed
+argument-order, scale, support or fee mismatch was found. This covers
+all43 existing exports without adding a declaration or replacing a proof. The
 last integral retains the actual offset-independent scalar, the same
 cut radius and exactly one center-volume factor, using the already
 imported prime integral API also in its nonintegrable branch. These
 source reviews do not add any accepted declarations.
+
+The complementary review retains the precise boundaries:
+- Exports30–33 keep the actual source, owner chart, observation point,
+  both transported slots and one original material demand. The movement
+  estimate still needs its (grade+3)-term price in raw.meanMovement0.
+- Exports34–38 use one placed means/support/germ tuple. Inactive terms
+  vanish on the actual support complement. The active-grid partition
+  omits only cells whose mask vanishes, preserving the original count.
+  The existing source/value/error constructor receives the same two fees.
+- Exports39–40 choose the common cap and scalar/unit family before the
+  later physical state and place means exactly once. They still require
+  the genuine late trace match and paid full-column/row/frame bounds.
+- Export41 integrates against the original center measure and angular
+  law, normalizes only the sampled angular rules, and restores angular
+  mass once by spatialMass*law.real univ. The complete A-sampled and
+  leading-A jets on that same original family remain actual inputs;
+  export40 does not produce those high-order error estimates.
 
 The new gate is PENDING. MTJ remains one UNVERIFIED node with43 exports;
 the previous22 accepted canonical nodes remain frozen. Continue from
