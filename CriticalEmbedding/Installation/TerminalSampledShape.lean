@@ -43,6 +43,74 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 variable {n q : ℕ}
 
+/-- Buy the shape readings before the scales, allowing each room its own fiber. -/
+private theorem funded_dependent_room_shape_readings
+    {Room Reg Res Mode Site Ord Ax Donor Copy : Type*}
+    [Fintype Room] [Fintype Reg] [Fintype Donor] [Fintype Copy]
+    {Fib : Room → Eu n → Type*}
+    [∀ l x, NormedAddCommGroup (Fib l x)] [∀ l x, InnerProductSpace ℝ (Fib l x)]
+    [∀ l x, CompleteSpace (Fib l x)]
+    (T : (l : Room) → TerminalFourierData Reg Res Mode (Eu n) (Fib l))
+    (base : Room → SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
+    (S0 : (l : Room) → FourPartEntryMaterial (T l) (base l))
+    (J q : ℕ) (tol gainPrice gainTol : ℝ) (htol : 0 < tol) (hGain : 0 < gainTol) :
+    ∃ minimum : ℝ, 1 ≤ minimum ∧ ∀ held ≥ minimum, ∀ sh : Room → ShapePrices,
+      ∃ cut : ℝ, 0 < cut ∧ cut ≤ 1 ∧
+      ∀ (l : Room) (bg : TerminalBackground Ord (Eu n)) (rt : ℝ),
+        let data := bg.install (base l) rt
+        let mat := terminalMaterialWithBackground (S0 l) bg rt
+        ∀ (hist : HistoryPrices)
+          (w : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n)) (amp : ℝ),
+          FourPartEntryWindow mat J held hist w amp →
+          w.eOld ≤ cut → w.t ≤ cut → w.μ ≤ cut →
+          ∀ (fr : OldFrame n (criticalDim n) q)
+            (H : ShapeInputs J mat.compact mat.openSet mat.initial (sh l) w fr),
+            TerminalShapeReadingAt fr H held tol gainPrice gainTol := by
+  classical
+  choose lead leadPos byHeld using fun l : Room =>
+    TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios
+      (κ := Donor) (G := Copy) (q := q) J (T l) (base l) (S0 l).initial
+      (S0 l).compact (S0 l).openSet (S0 l).isCompact (S0 l).isOpen (S0 l).included
+      (S0 l).phases (S0 l).eventPhases (S0 l).ceiling
+  obtain ⟨floorC, hFloor, leadHalf⟩ := exists_common_terminal_strength lead
+    (fun _ => tol) (fun l => (leadPos l).le) (fun _ => htol)
+  let minimum := max floorC (gainPrice / gainTol)
+  refine ⟨minimum, hFloor.trans (le_max_left _ _), ?_⟩
+  intro held heldLarge sh
+  have grow : floorC ≤ held := (le_max_left _ _).trans heldLarge
+  have one : 1 ≤ held := hFloor.trans grow
+  have gain : gainPrice / held ≤ gainTol := by
+    apply (div_le_iff₀ (zero_lt_one.trans_le one)).mpr
+    have h := (div_le_iff₀ hGain).mp ((le_max_right _ _).trans heldLarge)
+    simpa only [mul_comm] using h
+  have leadPay (l : Room) : lead l / held^2 ≤ tol/2 :=
+    (div_le_div_of_nonneg_left (leadPos l).le (sq_pos_of_pos (zero_lt_one.trans_le hFloor))
+      (pow_le_pow_left₀ (zero_le_one.trans hFloor) grow 2)).trans (leadHalf l)
+  choose resp respPos slow slowPos read using fun l : Room => byHeld l held one (sh l)
+  obtain ⟨d, hd, dOne, small⟩ := exists_common_terminal_cutoff slow (fun _ => tol)
+    slowPos (fun _ => htol)
+  obtain ⟨response, hResponse, responseBound⟩ := exists_common_installation_amplitude
+    (fun l : Room => (resp l)⁻¹) (fun l => (inv_pos.mpr (respPos l)).le)
+    (δ := 1) zero_lt_one
+  refine ⟨min d response, lt_min hd hResponse, (min_le_left _ _).trans dOne, ?_⟩
+  intro l bg rt data mat hist w amp geo old step slope fr H
+  have smallMu : w.μ ≤ resp l := by
+    have h := responseBound w.μ geo.valid.μ_pos.le (slope.trans (min_le_right _ _)) l
+    have h' : w.μ / resp l ≤ 1 := by simpa only [div_eq_mul_inv] using h
+    simpa only [one_mul] using (div_le_iff₀ (respPos l)).mp h'
+  have rest := small l w.eOld w.t w.μ (old.trans (min_le_left _ _))
+    (step.trans (min_le_left _ _)) (slope.trans (min_le_left _ _))
+  have paid : lead l / held^2 + slow l*(w.eOld+w.t+w.μ) ≤ tol :=
+    (add_le_add (leadPay l) rest).trans_eq (by ring)
+  have out := read l bg.weight bg.pulseAmplitude bg.pulseEnergy bg.ordinaryRatio
+    bg.pulseRatio rt w fr amp geo.cosine geo.sine geo.frame geo.axis geo.size geo.receivingPhase
+    geo.energy geo.actual geo.receivingSize geo.receivingFirsts geo.strength geo.amplitude smallMu
+    (fun y hy k => (geo.orthonormal _ ⟨y,hy,rfl⟩).norm_eq_one k) H
+  exact ⟨out.1.le paid, out.2.2.2.2, out.2.2.1,
+    fun k table => (out.2.2.2.1 k gainPrice table).le gain⟩
+
+#print axioms funded_dependent_room_shape_readings
+
 /-- Smooth carrier transport on the actual window, using its first displacement bound. -/
 private theorem native_terminal_carrier_frame_smooth
     {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy]
@@ -2161,7 +2229,8 @@ private theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (s
   have carrierReg := CriticalEmbedding.Installation.TerminalSampledShape.native_terminal_carrier_frame_smooth
     H oldReg polar
   obtain ⟨S0,hK,hO,hI⟩ := funded_original_room_material
-    (seed:=seed) (χ:=χ) (fields:=fields) (spray:=spray) (q:=q)
+    (seed:=seed) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+    (B:=B) (spray:=spray) (q:=q) (atlas:=atlas)
     (rawSmooth:=rawSmooth) (U:=U) (rooms:=rooms) (charge:=charge)
     a hn hz posCharge
   refine ⟨H,S0,hK,hO,hI,?_⟩
@@ -2293,6 +2362,33 @@ local notation "originalSplit" => realizedTerminalSplit innerData f u physicalHe
 local notation "originalPulse" => fun x : M =>
   pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*innerData.pulsePhase x)
 
+/-- One domain coordinate change represents the same stress throughout the chart. -/
+private theorem native_room_fixed_stress_coordinates (c : M) :
+    ∃ J : Str ≃ₗ[ℝ] StressCoordinateModel n, ∀ (x : M)
+      (hx : x∈(extChartAt IM c).source) (σ : Str),
+      originalStressFrame b c x hx (J σ) = (originalChartTensorEquiv material hx).symm σ := by
+  let hc := mem_extChartAt_source (I:=IM) c
+  let e := (originalStressFrame b c c hc).toLinearEquiv.trans (originalChartTensorEquiv material hc)
+  let J := e.symm
+  refine ⟨J,?_⟩
+  intro x hx σ
+  let Q := J σ
+  let v := modelPrimitiveCoordinates (I:=IM) b c Q
+  have get {z : M} (hz : z∈(extChartAt IM c).source) :
+      (originalStressCoordinates b hz).symm v = originalStressFrame b c z hz Q := by
+    change (originalStressCoordinates b hz).symm (modelPrimitiveCoordinates (I:=IM) b c Q)=_
+    rw [modelPrimitiveCoordinates_original b hz,(originalStressCoordinates b hz).symm_apply_apply]
+  have eval {z : M} (hz : z∈(extChartAt IM c).source) :
+      originalChartTensorEquiv material hz (originalStressFrame b c z hz Q) =
+        ∑ i,∑ k,materialStressEntries n v i k • material.symm (symmetricSquareProduct Model (b i) (b k)) := by
+    rw [←get hz,originalStressCoordinates_synthesis,originalStressSynthesis_apply]
+    simp only [map_sum,map_smul,originalChartTensorEquiv_product]
+  apply (originalChartTensorEquiv material hx).injective
+  rw [LinearEquiv.apply_symm_apply]
+  exact ((eval hx).trans (eval hc).symm).trans (e.apply_symm_apply σ)
+
+#print axioms native_room_fixed_stress_coordinates
+
 /-- A finite-index transport acts on both the old frame and the actual
 packet before the reader is applied. The equality is of whole functions. -/
 private theorem native_room_recipe_index
@@ -2372,6 +2468,95 @@ private theorem native_room_full_model (i : «ι») (a : M) (center : Model) (st
   have exact_read := congrArg
     (fun F : Model→HeldShapeTensor n qFrame => fun y => terminalTensorStressRead material (F y)) exact_tensor
   simpa only [nativeRoomOriginalModel,inventoryGraphCoordinates_index «D» h₇] using exact_read
+
+/-- Read the same complete material column after reindexing its raw parameters. -/
+private theorem native_room_reindexed_spray_column
+    (Bg : M × ℝ → Arr)
+    (sameB : Set.EqOn Bg B ((Set.univ : Set M) ×ˢ Set.Icc lowerₚ upperₚ))
+    (p : PaidMark n M lowerₚ upperₚ) (l : OldLine n) :
+    let rd := materialRawDecode (n:=n) q
+    let pt : M × ℝ := (p.1,(p.2.2:ℝ))
+    let tm := fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 p.2.2
+    let col := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray rd tm l p.1
+    (Nrm p.1).subtypeL.comp col = referenceNormalSprayGlobalFamily (I:=IM) f
+      (Prod.fst : M × ℝ → M) radius₁ (fun _ _ => (1:ℝ))
+      (fun j s => energyColumnOperator (Bg s j)) (fun j => rd ((sprayLabel n).symm j)) pt l := by
+  intro rd pt tm col
+  have baseAt : Bg (p.1,(p.2.2:ℝ))=B (p.1,(p.2.2:ℝ)) := sameB ⟨Set.mem_univ _,p.2.2.property⟩
+  have slowAt : spraySlow orderₚ (p.1,tm p.1)=(p.1,p.2.2) :=
+    Prod.ext rfl (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 p.2.2)
+  have back := materialSpray_pullback (f:=f) orderₚ radius₁ B rd (p.1,tm p.1) ((sprayLabel n).symm l)
+  rw [slowAt] at back
+  have read : materialSpray (f:=f) radius₁ B rd (p.1,p.2.2) ((sprayLabel n).symm l) =
+      referenceNormalSprayGlobalFamily (I:=IM) f (Prod.fst : M × ℝ → M) radius₁
+        (fun _ _ => (1:ℝ)) (fun j s => energyColumnOperator (Bg s j))
+        (fun j => rd ((sprayLabel n).symm j)) pt l := by
+    simp only [pt,materialSpray,referenceNormalSprayGlobalFamily,referenceNormalSphereSpray,
+      referenceNormalSphereTangent,supportedCoefficientTangent,(sprayLabel n).apply_symm_apply,baseAt]
+  apply ContinuousLinearMap.ext
+  intro v
+  exact (electedSliceColumn_value «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray rd tm l p.1 v).trans
+    (congrArg (fun K : FourEnergy →L[ℝ] Amb => K v) (back.symm.trans read))
+
+#print axioms native_room_reindexed_spray_column
+
+include spray in
+/-- The original sphere field itself supplies the zero-parameter election seed. -/
+private theorem native_zero_slice_supplies_grouped_seed
+    (p : PaidMark n M lowerₚ upperₚ) :
+    let A := fun l : OldLine n => energyColumnOperator (B (p.1,(p.2.2:ℝ)) l)
+    ∃ hB : ∀ l v, A l v ∈ Nrm p.1,
+      (∀ l, 3 ≤ Module.finrank ℝ (((A l).codRestrict _ (hB l)).toLinearMap.range)) ∧
+      Function.Surjective ((originalFourierResidual «D» raw z sf ds p.1
+        (fun l => ((A l).codRestrict _ (hB l)).toLinearMap) p.2.1).domRestrict
+          (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε p).ker) := by
+  rcases p with ⟨x,angles,pul⟩
+  intro A
+  let tm := fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 pul
+  let ys : M × Time := (x,tm x)
+  let v : (M × Time) × Torus (n/20) := (ys,angles)
+  let Ek := fun l : OldLine n => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+    orderₚ radius₁ B spray (0:Raw) tm l x
+  obtain ⟨_,zeroAt,_,rad,hRad,good⟩ := spray.choose_spec
+  have at0 := good (0:Raw) (by simpa only [Metric.mem_ball,dist_self] using hRad) v
+  have rawRead (l : OldLine n) : (Nrm x).subtypeL.comp (Ek l) = A l := by
+    apply ContinuousLinearMap.ext
+    intro u
+    have z0 := congrArg (fun K : FourEnergy →L[ℝ] Amb => K u) (zeroAt ys ((sprayLabel n).symm l))
+    apply (electedSliceColumn_value «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
+      spray (0:Raw) tm l x u).trans
+    simpa only [ys,tm,A,Equiv.apply_symm_apply,sprayPulse_physicalPulseCoordinate] using z0
+  have hn (l : OldLine n) (u : FourEnergy) : A l u ∈ Nrm x := by
+    rw [←rawRead l]
+    exact (Ek l u).property
+  have colEq (l : OldLine n) : (A l).codRestrict (Nrm x) (hn l) = Ek l := by
+    apply ContinuousLinearMap.ext
+    intro u
+    apply Subtype.ext
+    exact (congrArg (fun K : FourEnergy→L[ℝ]Amb => K u) (rawRead l)).symm
+  refine ⟨hn,?_,?_⟩
+  · intro l
+    rw [colEq l]
+    exact at0.1 ((sprayLabel n).symm l)
+  · have pm : sprayMark orderₚ v = ((x,angles,pul) : PaidMark n M lowerₚ upperₚ) :=
+      Prod.ext rfl (Prod.ext rfl (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 pul))
+    have cm : Function.Surjective (materialCompression «D» raw z m ρ sf θ d ds ε δ C code
+        (f:=f) radius₁ B (0:Raw) (x,angles,pul)) := by
+      rw [←pm]
+      change Function.Surjective (SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
+        (fun l => columnCoordinates (materialSpray (f:=f) radius₁ B (0:Raw)
+          (spraySlow orderₚ v.1) ((sprayLabel n).symm l))) (sprayMark orderₚ v))
+      simpa only [materialSpray_pullback] using at0.2.1
+    simp only [colEq]
+    have ident := electedSlice_compression «D» raw z m ρ sf θ d ds ε δ C code
+      (materialPulseInterval 4).2.1 radius₁ B spray (0:Raw) (fun _ : M => pul) x angles
+    change Function.Surjective ((originalFourierResidual «D» raw z sf ds x
+      (fun l => (Ek l).toLinearMap) angles).domRestrict
+        (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (x,angles,pul)).ker)
+    rw [ident]
+    exact cm
+
+#print axioms native_zero_slice_supplies_grouped_seed
 
 private def native_room_marked_operator
     (mk : PaidMark n M lowerₚ upperₚ)
