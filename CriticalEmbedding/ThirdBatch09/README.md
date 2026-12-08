@@ -8058,3 +8058,439 @@ When the actual active centers with tau(x)!=0 satisfy (d,x) in E.buffer, E.marks
 For the difference alone, plateau_slot (GaussianSourcePlacement:436-447) makes it zero where norm(rho*y)<1. Only the remaining active, nonzero-weight region needs positive-width angular matching. This reduction does not establish separate L1 for both original terms. Their L1 must still be obtained before subtracting integrals.
 
 The actual power-radius schedule has rho>0. A generic plan only asserts rho!=0. Replacing a negative rho by abs(rho) without reflecting the original cutoff is invalid. A generic signed-radius adapter could use chi(-v) for the negative branch and preserve its smoothness, compact support and unit-ball plateau, but it would still owe the true abs(rho)^N versus d^(q+1) comparison. The present handoff uses the actual positive schedule.
+
+## Original support, fixed-band radius and actual history continuation
+
+Native status is unchanged: the latest own request7509277062 ended in service error7509819295 without a Lean receipt or query output. The last recovery check at08:07:28 UTC found no new actual recovery evidence. No request is pending or retried. This continuation is documentation under the original MTJ node and two existing C/B handoffs. All fragments below are UNCOMPILED, with zero new Lean files, exports, claims or accepted proofs.
+
+### The exact original band radius and cutoff order
+
+Fix the actual PhysicalFeedbackParameters P, then fix a label's band x=e or e+2beta. Define d_x(h)=sqrt(h^x), nu_x=2beta/x and rho_x(d)=d^nu_x. The original growing_radius_exponent gives0<nu_x<1. The two required limits have different suppliers: gaussian_inverseRadius_tendsto gives rho->0, while gaussian_power_effective_radius gives d/rho->0. The following complete local fragment proves the exact radius match and a single tail order for both bands.
+
+```lean
+  let ν (x : ℝ) : ℝ := 2 * P.β / x
+  let ρ (x d : ℝ) : ℝ := d ^ (ν x)
+  let d (x h : ℝ) : ℝ := Real.sqrt (h ^ x)
+  have bandGap (x : ℝ) (band : x = blockExponent r ∨ x = blockExponent r + 2 * P.β) :
+      0 < x ∧ 2 * P.β < x := by
+    have g := P.growing_radius_exponent band
+    constructor <;> linarith only [g, P.beta_pos]
+  have exponent (x : ℝ) (band : x = blockExponent r ∨ x = blockExponent r + 2 * P.β) :
+      0 < ν x ∧ ν x < 1 := by
+    obtain ⟨hx, hg⟩ := bandGap x band
+    exact ⟨div_pos (mul_pos (by norm_num) P.beta_pos) hx,
+      (div_lt_iff₀ hx).2 (by simpa only [one_mul] using hg)⟩
+  have width (x : ℝ) {h : ℝ} (hh : 0 < h) : d x h = h ^ (x / 2) := by
+    change Real.sqrt (h ^ x) = _
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hh.le]
+    congr 1 <;> ring
+  have matchRadius (x : ℝ) (band : x = blockExponent r ∨ x = blockExponent r + 2 * P.β)
+      {h : ℝ} (hh : 0 < h) : ρ x (d x h) = h ^ P.β := by
+    change (d x h) ^ (2 * P.β / x) = _
+    rw [width x hh, ← Real.rpow_mul hh.le]
+    have hx : x ≠ 0 := (bandGap x band).1.ne'
+    have ident : x / 2 * (2 * P.β / x) = P.β := by field_simp [hx] <;> ring
+    rw [ident]
+  have limits (x : ℝ) (band : x = blockExponent r ∨ x = blockExponent r + 2 * P.β) :
+      Tendsto (ρ x) (𝓝[>] (0 : ℝ)) (𝓝 0) ∧
+      Tendsto (fun w : ℝ ↦ w / ρ x w) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+    exact ⟨CriticalEmbedding.Endpoint.gaussian_inverseRadius_tendsto
+      (show Tendsto (fun w : ℝ ↦ w) (𝓝[>] (0 : ℝ)) (𝓝 0) from nhdsWithin_le_nhds)
+      (exponent x band).1,
+      CriticalEmbedding.Endpoint.gaussian_power_effective_radius (exponent x band).2⟩
+  have nz (x : ℝ) : ∀ᶠ w in 𝓝[>] (0 : ℝ), ρ x w ≠ 0 := by
+    filter_upwards [self_mem_nhdsWithin : Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ)] with w hw
+    exact (Real.rpow_pos_of_pos hw (ν x)).ne'
+  let need (x : ℝ) : ℝ := ((q : ℝ) + 1) * x / 2
+  let worst : ℝ := max (need (blockExponent r)) (need (blockExponent r + 2 * P.β))
+  obtain ⟨N, hN⟩ := exists_nat_gt (worst / P.β)
+  have budget : worst ≤ (N : ℝ) * P.β := ((div_lt_iff₀ P.beta_pos).mp hN).le
+  have bandBudget (x : ℝ) (band : x = blockExponent r ∨ x = blockExponent r + 2 * P.β) :
+      need x ≤ (N : ℝ) * P.β := by
+    rcases band with rfl | rfl
+    · exact (le_max_left _ _).trans budget
+    · exact (le_max_right _ _).trans budget
+  have cutGain (x : ℝ) (band : x = blockExponent r ∨ x = blockExponent r + 2 * P.β)
+      {h : ℝ} (hh : 0 < h) (h₁ : h ≤ 1) : (ρ x (d x h))^N ≤ (d x h)^(q+1) := by
+    rw [matchRadius x band hh, width x hh,
+      ← Real.rpow_natCast (h ^ P.β) N, ← Real.rpow_natCast (h ^ (x / 2)) (q + 1),
+      ← Real.rpow_mul hh.le, ← Real.rpow_mul hh.le]
+    apply Real.rpow_le_rpow_of_exponent_ge hh h₁
+    calc
+      x / 2 * ((q + 1 : ℕ) : ℝ) = need x := by dsimp only [need]; push_cast; ring
+      _ ≤ (N : ℝ) * P.β := bandBudget x band
+      _ = P.β * (N : ℝ) := mul_comm _ _
+```
+
+Use this only for the actual label's original radius function. One label must not silently switch its function between bands. Original plan.cap and the physical flight threshold remain. If q is already fixed, the original exists_late_sampling_orders or exists_paper_sampling_orders can receive max(oldTailGoal,worst); retain the old goal as well. If q is the same call's returned Q, first choose Q and then increase the still-free cutoff order. Feeding a future Q into that call's input would be circular.
+
+### Uncut width Taylor uses the final center held fixed
+
+At given d,y, put x_d=z-d*y. Hold x_d fixed while s runs from0 to d. Apply materialTaylor_remainder separately to every original angle of gaussianTensorRead in the actual weighted raw model. The compact positive-width slab supplies its(q+1)th derivative bound. materialWidthCoefficient_apply identifies each1/j! normalization; no derivative of rho is involved. materialAngularIntegrand_eq and material_centerAmplitude_eq identify the positive-width value and original zero-width rows after the angular integral.
+
+Compact angles and the original finite law give genuine L1 for the value and each finite coefficient. In the following fragment, value,cf,cInt,aInt andoneAngle are these actual objects, and cost is C*exp(-(lambda/2)*norm(y)^2)*d^(q+1)/q!.
+
+```lean
+  have moveSum : (∫ θ, ∑ j ∈ Finset.range (q+1), d^j • cf j θ ∂ν) =
+      ∑ j ∈ Finset.range (q+1), d^j • (∫ θ, cf j θ ∂ν) := by
+    rw [integral_finsetSum _ cInt]
+    simp only [integral_smul]
+  have averaged : ‖(∫ θ, value θ ∂ν) -
+      ∑ j ∈ Finset.range (q+1), d^j • (∫ θ, cf j θ ∂ν)‖ ≤ cost * ν.real Set.univ := by
+    rw [← moveSum, ← integral_sub aInt (integrable_finsetSum _ cInt)]
+    exact norm_integral_le_of_norm_le_const (.of_forall oneAngle)
+```
+
+The original outer diagonal is a continuous-model indicator on x_d inD, or a globally smooth eta-localized model below. Gaussian domination supplies its true native-measure L1 before outer integral_sub. The bare uncut width price after one transport is norm(T.observe)*C*law0.real(univ)*I(lambda/2)/q!, multiplying d^(q+1). lambda=cFloor/2 gives decay cFloor/4. The mass and observation norm occur once. If using exists_materialAngular_rows as a black box, use its own fee and nonnegative sum bound; do not equate its existentially chosen envelope with another concrete C.
+
+### Merge the same fixed physical history before one physical reweight
+
+Fix hist_i before d and keep one L=(G.mother pol a).atNativeCenter z.1. The law,kernel,Jacobian and measure are unchanged. srcInt supplies each original row's native L1. Actual physicalAmplitude is linear in the named strength by its none/some site definition; the position pair obtained by square-root reweight is not linear.
+
+```lean
+  let full (i : ℕ) :=
+    L.transport (∫ y, L.physicalAmplitude (hist i) y d ∂L.nativeMeasure)
+  let total : MeanIntensityField A := fun z' b l ↦
+    ∑ i ∈ Finset.range (Q+1), d^i * hist i z' b l
+  have named (x : X) : L.siteIntensity total x =
+      ∑ i ∈ Finset.range (Q+1), d^i * L.siteIntensity (hist i) x := by
+    cases h : L.site x with
+    | none => simp [MaterialPrimarySource.siteIntensity, h]
+    | some slot =>
+      rcases slot with ⟨z', b, l⟩
+      simp only [MaterialPrimarySource.siteIntensity, h, total]
+  have amplitude (y : X) : L.physicalAmplitude total y d =
+      ∑ i ∈ Finset.range (Q+1), d^i • L.physicalAmplitude (hist i) y d := by
+    simp only [MaterialPrimarySource.physicalAmplitude, named, Finset.sum_mul,
+      Finset.sum_smul, smul_smul, mul_assoc]
+  have weighted (i : ℕ) (hi : i ∈ Finset.range (Q+1)) :
+      Integrable (fun y ↦ d^i • L.physicalAmplitude (hist i) y d) L.nativeMeasure :=
+    (srcInt i hi).smul _
+  have totalInt : Integrable (fun y ↦ L.physicalAmplitude total y d) L.nativeMeasure :=
+    (integrable_finsetSum _ weighted).congr (ae_of_all _ fun y ↦ (amplitude y).symm)
+  have physical : L.transport (∫ y, L.physicalAmplitude total y d ∂L.nativeMeasure) =
+      ∑ i ∈ Finset.range (Q+1), d^i • full i := by
+    simp_rw [amplitude]
+    rw [integral_finsetSum _ weighted, map_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [integral_smul, map_smul]
+```
+
+With T=L.toTaylor, regroup the actual per-history coefficients using the public pinned Mathlib sum_range_reflect and sum_range_diag_flip. No private triangular helper from another file is invoked. diag_h is one mother's contribution; the original finite label sums are still needed for table.operator.
+
+```lean
+  let c (i j : ℕ) : Cov := T.coefficient (hist i) j
+  let poly (i : ℕ) : Cov := ∑ j ∈ Finset.range (Q-i+1), d^j • c i j
+  let diag (h : ℕ) : Cov := ∑ j ∈ Finset.range (h+1), c (h-j) j
+  let pair (i j : ℕ) : Cov := d^(i+j) • c i j
+  have reverse (h : ℕ) : (∑ i ∈ Finset.range (h+1), c i (h-i)) = diag h := by
+    calc
+      _ = ∑ i ∈ Finset.range (h+1), (fun j ↦ c (h-j) j) (h+1-1-i) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        have hi' := Finset.mem_range.mp hi
+        have a : h+1-1-i = h-i := by omega
+        have b : h-(h-i) = i := by omega
+        simp only [a,b]
+      _ = _ := Finset.sum_range_reflect _ _
+  have regroup : (∑ i ∈ Finset.range (Q+1), d^i • poly i) =
+      ∑ h ∈ Finset.range (Q+1), d^h • diag h := by
+    calc
+      _ = ∑ i ∈ Finset.range (Q+1), ∑ j ∈ Finset.range (Q+1-i), pair i j := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        have hi' := Finset.mem_range.mp hi
+        have hlen : Q+1-i = Q-i+1 := by omega
+        simp only [poly, pair, hlen, Finset.smul_sum, smul_smul, pow_add]
+      _ = ∑ h ∈ Finset.range (Q+1), ∑ i ∈ Finset.range (h+1), pair i (h-i) :=
+        (Finset.sum_range_diag_flip (Q+1) pair).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro h _
+        rw [← reverse h, Finset.smul_sum]
+        apply Finset.sum_congr rfl
+        intro i hi
+        have hi' := Finset.mem_range.mp hi
+        have e : i+(h-i) = h := by omega
+        simp only [pair,e]
+  have diagFin (h : ℕ) : diag h =
+      ∑ j : Fin (h+1), c (h-j.val) j.val :=
+    Finset.sum_range (fun j : ℕ ↦ c (h-j) j)
+```
+
+If paid_i is the already established real bound norm(full_i-poly_i)<=fee_i*d^(Q-i+1), the aggregate price is exactly the finite sum of those fees, with no extraQ+1 factor.
+
+```lean
+  have totalPaid : ‖L.transport (∫ y, L.physicalAmplitude total y d ∂L.nativeMeasure) -
+      ∑ h ∈ Finset.range (Q+1), d^h • diag h‖ ≤
+      (∑ i ∈ Finset.range (Q+1), fee i) * d^(Q+1) := by
+    rw [physical, ← regroup, ← Finset.sum_sub_distrib]
+    simp_rw [← smul_sub]
+    calc
+      _ ≤ ∑ i ∈ Finset.range (Q+1), ‖d^i • (full i-poly i)‖ := norm_sum_le _ _
+      _ ≤ ∑ i ∈ Finset.range (Q+1), fee i * d^(Q+1) := by
+        apply Finset.sum_le_sum
+        intro i hi
+        have hi' := Finset.mem_range.mp hi
+        have order : i+(Q-i+1) = Q+1 := by omega
+        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg hd.le i)]
+        calc
+          _ ≤ d^i * (fee i * d^(Q-i+1)) :=
+            mul_le_mul_of_nonneg_left (paid i hi) (pow_nonneg hd.le i)
+          _ = _ := by rw [mul_left_comm (d^i) (fee i), ← pow_add, order]
+      _ = _ := by rw [Finset.sum_mul]
+```
+
+This avoids asserting additivity of totalized derivatives for arbitrary nonsmooth intensities. Choose a common positive cap for the fixed finite history before d. If a later state changes G,E or the history, its early uniform price is still owed. Only the final total strength may be used for the actual single nonnegative reweight and placement; do not separately take square roots of potentially signed history rows.
+
+### The actual #41 observation weight and grade
+
+MTJ4360 is def MaterialGridMeanData.of_broad_registered_primary_error_jets. Its public head at4395 states site.exponent=e+2params.beta, and4400-4403 asks for all k<=grade, where grade=quarticFeedbackBase m(nativeGridFeedbackDepth n r)(0:Fin2).castSucc. The separate grade+3 is only a movement factor. For these same parameters, delta=h^(e+2beta)=d_fine^2 and0<delta<=d_fine<=d_broad.
+
+```lean
+  have observerWidth (x : ℝ)
+      (band : x = blockExponent r ∨ x = blockExponent r + 2 * params.β) :
+      let dₓ := Real.sqrt (site.amplitude ^ x)
+      0 < dₓ ∧ L.δ ≤ dₓ ∧ ∀ k : ℕ, (L.δ / dₓ)^k ≤ 1 := by
+    intro dₓ
+    have hd : 0 < dₓ := Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive x)
+    have compare : x / 2 ≤ blockExponent r + 2 * params.β := by
+      rcases band with rfl | rfl <;> linarith only [blockExponent_pos r, params.beta_pos]
+    have fit : L.δ ≤ dₓ := calc
+      L.δ = site.amplitude ^ (blockExponent r + 2 * params.β) := by
+        change site.amplitude ^ site.exponent = _
+        rw [width]
+      _ ≤ site.amplitude ^ (x / 2) :=
+        Real.rpow_le_rpow_of_exponent_ge site.positive site.small compare
+      _ = dₓ := by
+        change site.amplitude ^ (x / 2) = Real.sqrt (site.amplitude ^ x)
+        rw [Real.sqrt_eq_rpow, ← Real.rpow_mul site.positive.le]
+        congr 1 <;> ring
+    have nonneg : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
+    exact ⟨hd, fit, fun k ↦
+      pow_le_one₀ (div_nonneg nonneg hd.le) ((div_le_one hd).2 fit) k⟩
+```
+
+The local variable width above is exactly the original #41 width equality, not a new assumption. The actual site already supplies0<h<=1. Thus a true fixed-center derivative factor d^-k is absorbed by(delta/d)^k<=1 in #41's weighted estimate. This does not supply the derivative or its regularity. The full mixed supplier needs q_i+1+k; a center rowj needs q_i+1-j+k additional derivatives and its existing implementation buys+j, giving the same total. Direction-specific real suppliers are enough if already available; all mixed derivatives are a convenient sufficient purchase.
+
+PhysicalPacketTransitions.packetTransport_chart_jet (:234) needs source derivatives throughk and actual chart transition derivatives1..k+1, with bothDR slots. Use exists_packet_transition_price (:120) with g=grade, hence throughgrade+1. The transition identity at174 and ordinary packet price at64 are different statements. GaussianGrowingTail.growing_window_continuum_tail837 calls its full mixed supplier508 only at order0, so its value output alone is not a #41 jet receipt.
+
+### First localize the true physical cutoff support
+
+Take a compact actual observation set K inside this D.domain. Choose eta with compact support inD and equal to1 on a common r-neighborhood ofK. A fixed norm-ball bound Cchi>=1 for the original cutoff support is obtained from compactCutoff.exists_bound_of_continuousOn(id). The original physical radius election can then enforce Cchi*d/rho<=r/2 for the same positive rho. plan.cutoffScale by itself only guarantees its own tube.cap, and G.shrink alone does not guarantee this smaller margin.
+
+The zero proof must use a neighborhood, since the kernel contains cutoff derivatives. The following local fragment uses the same real/imaginary fields, all original ordered slots, and the actual nativeSlotMap injectivity. Context: M0=G.menu a, P0=G.plan a, L=G.mother pol a, chi=M0.cutoff,rhod=G.radius a d,hd inIoc0P0.cap. The code uses χ andρd.
+
+```lean
+  have cutGone (m : PolynomialMark (Fin M₀.size) n (criticalDim n)) (y : X)
+      (off : ρd • y ∉ tsupport χ) (u v : X) :
+      m.cutSlot χ M₀.coordinate M₀.grade M₀.multi ρd y u v = 0 := by
+    let c := m.chartAmplitude χ M₀.coordinate M₀.grade M₀.multi true
+    have near : ∀ᶠ w in 𝓝 y, ρd • w ∉ tsupport χ :=
+      (continuous_const.smul continuous_id).continuousAt.preimage_mem_nhds
+        ((isClosed_tsupport χ).isOpen_compl.mem_nhds off)
+    have vanish (im : Bool) : c im ρd =ᶠ[𝓝 y] (fun _ ↦ 0) := by
+      filter_upwards [near] with w hw
+      simp only [c, PolynomialMark.chartAmplitude, if_true,
+        image_eq_zero_of_notMem_tsupport hw, zero_smul, smul_zero]
+    change m.weight * kernel m.frequency (c false ρd) (c true ρd) m.width y u v = 0
+    simp [kernel, realRow, imagRow, envelopeRow, (vanish false).fderiv_eq (𝕜 := ℝ),
+      (vanish true).fderiv_eq (𝕜 := ℝ), (vanish false).eq_of_nhds, (vanish true).eq_of_nhds]
+  have physGone (x y : X) (hx : x ∈ D.domain) (θ : Kθ)
+      (hit : x + (d:ℝ) • y ∈ (site.chart i).target) (off : ρd • y ∉ tsupport χ) :
+      L.physicalKernel x y θ (d:ℝ) = 0 := by
+    let m := M₀.mark θ ((d:ℝ),x)
+    let B := P₀.family (d:ℝ) x
+    let T := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)
+    have active : x ∈ P₀.tube.centerWindow := E.placed _ (E.centers _ hx)
+    have cov : m.weight • D.readGlobalMeanTensor T (x + (d:ℝ) • y) = 0 := by
+      apply D.nativeSlotMap_injective
+      funext j
+      change m.weight * D.readGlobalMeanTensor T (x + (d:ℝ) • y)
+        (D.stress.symm (symmetricSquareProduct X (nativeSlotBasis n j.1)
+          (nativeSlotBasis n j.2))) = 0
+      exact (P₀.actual_slot (D := D) hd active y (nativeSlotBasis n j.1)
+        (nativeSlotBasis n j.2) θ hit).trans (cutGone m y off _ _)
+    change L.transport.symm ((if x ∈ P₀.tube.centerWindow then m.weight else 0) •
+      D.readGlobalMeanTensor T (x + (d:ℝ) • y)) = 0
+    rw [if_pos active, cov, map_zero]
+```
+
+If x is outsideD, only siteIntensity is asserted zero; the bare kernel need not vanish. For z' in the r/4-neighborhood of a pointz inK, any nonzero cutoff contribution has center x within3r/4 ofz and eta(x)=1. Intersect this neighborhood with the actual owner chart target. Consequently original fullcut and eta*fullcut agree as whole functions on the same open observer window, and all within jets agree. Original FixedGaussianPlacement footprint/body/germ lemmas provide another route to the same support fact.
+
+### Local width tubes remove the full product-buffer requirement
+
+For a general actual E, tsupport eta is compactly contained inD. The original exists_material_width_tube at MaterialTaylorTube52 therefore buys one positive width on that entire support. It is not necessary to require E.buffer=univ timesD for this local route. The following local fragment gives the real eta-weighted uncut identity and its joint regularity on the open width tube.
+
+```lean
+  obtain ⟨rE, hrE, V, openV, coverV, tube⟩ :=
+    exists_material_width_tube (tsupport η) hcη E.buffer E.openBuffer
+      (fun x hx ↦ E.centers x (hηD hx))
+  have reached (s : ℝ) (hs : |s| ≤ rE) (x : X) (hx : x ∈ tsupport η) :
+      (s,x) ∈ E.buffer := tube s hs x (coverV hx)
+  letI : CompactSpace (↥Kθ) := isCompact_iff_compactSpace.mp G.compactAngle
+  letI := G.law₀_finite
+  let K₀ := Kθ ×ˢ ({(0:ℝ)} ×ˢ E.compactCenters)
+  have hK₀ : IsCompact K₀ :=
+    G.compactAngle.prod (isCompact_singleton.prod E.compact)
+  obtain ⟨λ₀, hλ₀, floor₀⟩ := E.floor
+  let U₀ := GaussianSourcePlan.angularMenu (G.menu a) E.raw E.smooth E.density
+    E.smoothDensity K₀ hK₀ λ₀ hλ₀ floor₀
+  let R := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let F₀ := gaussianTensorRead R U₀
+  let H := angularIntegral G.law₀ ((↑) : ↥Kθ → P) F₀
+  have smoothH : ContDiff ℝ ∞ H := angularIntegral_smooth G.law₀ ((↑) : ↥Kθ → P)
+    continuous_subtype_val F₀ (gaussianTensorRead_smooth R U₀)
+  let model := fun p : (ℝ × X) × X ↦ η p.1.2 • H p
+  have smoothModel : ContDiff ℝ ∞ model :=
+    (sη.comp (contDiff_snd.comp contDiff_fst)).smul smoothH
+  let actual := fun p : (ℝ × X) × X ↦
+    (Lz.siteIntensity t p.1.2 * Lz.centerJacobian p.1.2) •
+      ∫ θ, Lz.resolved p.1.2 p.2 θ p.1.1 ∂Lz.siteLaw p.1.2
+  have certified (s : ℝ) (hs : |s| ≤ rE) (x y : X) :
+      η x • actual ((s,x),y) = model ((s,x),y) := by
+    by_cases hx : x ∈ tsupport η
+    · exact congrArg (fun u : Cov ↦ η x • u)
+        (GaussianSourcePlan.materialAngularIntegrand_eq E.smooth E.smoothDensity K₀ hK₀
+          λ₀ hλ₀ floor₀ (E.realization (pol := pol)) (s,x) (reached s hs x hx) y)
+    · simp only [model, image_eq_zero_of_notMem_tsupport hx, zero_smul]
+  let W : Set ((ℝ × X) × X) :=
+    (fun p ↦ p.1.1) ⁻¹' Set.Ioo (-rE) rE
+  have openedW : IsOpen W :=
+    isOpen_Ioo.preimage (continuous_fst.comp continuous_fst)
+  have sameW : Set.EqOn (fun p ↦ η p.1.2 • actual p) model W := by
+    rintro ⟨⟨s,x⟩,y⟩ hp
+    exact certified s (abs_le.mpr ⟨hp.1.le,hp.2.le⟩) x y
+  have regularW : ContDiffOn ℝ ∞ (fun p ↦ η p.1.2 • actual p) W :=
+    smoothModel.contDiffOn.congr (fun p hp ↦ sameW hp)
+  have sameJets (j : ℕ) (p : (ℝ × X) × X) (hp : p ∈ W) :=
+    ((openedW.mem_nhds hp).mono (fun b hb ↦ sameW hb)).iteratedFDeriv ℝ j
+```
+
+The raw model is globally smooth. Numerical Gaussian bounds still need the positive-width damping slab proved earlier. Intersect rE/2, that slab's half-width and the original plan.cap; also pay the actual physical support margin. The same original raw/density functions occur in both zero-width and positive-width menus, even though their compact parameter sets and proof fields differ.
+
+Having exactly localized the physical fullcut, compare eta*fullcut with eta*uncut, and expand eta*uncut. The eta=1 germ recovers the original moment/coefficient on the common observer window. This route avoids introducing full uncut outsideeta, so it need not pay the earlier original-minus-eta center-tail term. That earlier term remains valid and required if using the alternative whole-uncut route. Do not mix their accounting.
+
+### Freeze rho for observer derivatives and keep the original hit condition
+
+For each fixed actual d, build two globally smooth analytic models using r=rho(d) andr=0. The mark is still E.raw(theta,(d,x)); zero means the cutoff parameter,not the mark width. All original density factors enter once.
+
+```lean
+  let wm := fun p : P × (ℝ × X) ↦ weightedGaussianMark (E.density p) (E.raw p)
+  have sw := weightedGaussianMark_smooth E.density E.raw E.smoothDensity E.smooth
+  let raw (r : ℝ) (w : (P × (ℝ × X)) × X) : Cov := R (fun j : Fin n × Fin n ↦
+    (wm w.1).cutSlot g.cutoff g.coordinate g.grade g.multi r w.2
+      (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))
+  have sraw (r : ℝ) : ContDiff ℝ ∞ (raw r) := by
+    apply R.contDiff.comp
+    apply contDiff_pi.mpr
+    intro j
+    exact PolynomialMark.cutSlot_joint wm sw g.cutoff g.regularCutoff
+      g.coordinate g.grade g.multi (fun _ ↦ r) contDiff_const
+      (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)
+  let model (r : ℝ) (p : X × X) := η p.1 •
+    angularIntegral ν ((↑) : ↥Kθ → P) (raw r) ((d,p.1),p.2)
+  have smodel (r : ℝ) : ContDiff ℝ ∞ (model r) :=
+    (sη.comp contDiff_fst).smul ((angularIntegral_smooth ν ((↑) : ↥Kθ → P)
+      continuous_subtype_val (raw r) (sraw r)).comp
+        ((contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd))
+```
+
+With hd inIoc0plan.cap, positive-width buffer membership hB, hxD inD, hc inplan.centerWindow, and hit:x+d*y inowner.target, the real readback is:
+
+```lean
+  let τ : ℝ := Lz.siteIntensity t x * Lz.centerJacobian x
+  let S (θ : ↥Kθ) := fun j : Fin n × Fin n ↦
+    (E.raw (θ.val,(d,x))).cutSlot g.cutoff g.coordinate g.grade g.multi (G.radius a d) y
+      (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)
+  have bare (θ : ↥Kθ) : Lz.physicalKernel x y θ d = R (S θ) := by
+    let m := g.mark θ (d,x)
+    let T := physicalHermitianMeanTensor ((plan.family d x).realPosition θ)
+      ((plan.family d x).imagPosition θ)
+    let w := m.weight • D.readGlobalMeanTensor T (x+d • y)
+    have seen : D.nativeSlotMap w = S θ := by
+      funext j
+      change m.weight * D.readGlobalMeanTensor T (x+d • y)
+        (D.stress.symm (symmetricSquareProduct X (nativeSlotBasis n j.1)
+          (nativeSlotBasis n j.2))) = _
+      dsimp only [S]
+      rw [E.marks (d,x) hB θ]
+      exact plan.actual_slot (D := D) hd hc y (nativeSlotBasis n j.1)
+        (nativeSlotBasis n j.2) θ hit
+    have scalar : Lz.scalar d x y θ = m.weight := if_pos hc
+    change (G.transport a).symm (Lz.scalar d x y θ • D.readGlobalMeanTensor T (x+d • y)) =
+      (G.transport a).symm (D.ofNativeSlots (S θ))
+    rw [scalar, ← seen, D.ofNativeSlots_read]
+  have law : Lz.siteLaw x = ν.withDensity (fun θ ↦ (G.weights a x θ : ℝ≥0∞)) :=
+    G.mother_law pol a ⟨x,hxD⟩
+  have paid : τ • (∫ θ, Lz.physicalKernel x y θ d ∂Lz.siteLaw x) =
+      angularIntegral ν ((↑) : ↥Kθ → P) (raw (G.radius a d)) ((d,x),y) := by
+    rw [law, integral_withDensity_eq_integral_smul₀ (G.weightsContinuous a x).aemeasurable,
+      ← integral_smul]
+    apply integral_congr_ae
+    filter_upwards [(E.realization (pol:=pol)).factor x] with θ fac
+    have factor : E.density (θ.val,(d,x)) = τ * (G.weights a x θ : ℝ) := fac d hB
+    change τ • (G.weights a x θ • Lz.physicalKernel x y θ d) = _
+    rw [bare θ]
+    simp only [raw,wm,weightedGaussianMark_slot,factor,NNReal.smul_def,smul_smul]
+    exact (R.map_smul (τ * (G.weights a x θ : ℝ)) (S θ)).symm
+```
+
+The exact physical EqOn domain is W_d={(x,y):x+d*y belongs toowner.target}. actual_slot requires hit. Outside the chart target, inverse-chart readouts were not defined by a zero branch, so no all-space physical identity is claimed. For actual z inowner.target, substituting(x,y)=(z-d*y,y) lands inW_d for everyy, giving a whole-offset-function identity. On the resulting open observer domain, fixed-rho model regularity and jets transfer by EqOn.
+
+For pricing, eta may be folded directly into weightedGaussianMark with scalar eta(center)*E.density. The existing smoothness and mixed growing-tail bounds then include every derivative of eta,the actual intensity,Jacobian and law density. Do not also multiply eta or these densities a second time. This is an auxiliary analytic menu; E.realization still certifies the original density. Signed analytic weights are allowed, while actual square-root field reweight remains subject to the original final total nonnegative product.
+
+The real full covector price is obtained from every ordered native slot by the existing column expansion, then multiplied by the original finite law0 mass once. Zero dimension and zero mass cause no division. A scalar mass bound only controls order0; it cannot replace derivatives of the density. Both sides' true Bochner L1, or one side plus the same-level gap L1, are established before integral_sub.
+
+### Recover original coefficient observer derivatives from existing rows
+
+SpatialMaterialRows.exists_nativeReading_rows596-645 already treats the varying observation point and the same actual moment integrand. MaterialNormalPosition.integral_jet and jet_integrable give the genuine continuous-multilinear-valued derivative and L1.
+
+```lean
+  let L (x : X) := (G.mother pol a).atNativeCenter x
+  obtain ⟨fee, hfee, buy⟩ := G.exists_nativeReading_rows pol a t E j r k
+  obtain ⟨row, price⟩ := buy ⟨1,one_pos⟩ le_rfl
+  have original : (fun x : X ↦ (L x).toTaylor.moment t j r) =
+      (fun x : X ↦ ∫ y, G.nativeReading pol a t j r y x) :=
+    funext (fun x ↦ (L x).moment_eq_integral t j r)
+  have mjet (z : X) (hz : z ∈ D.domain) :
+      iteratedFDeriv ℝ k (fun x : X ↦ (L x).toTaylor.moment t j r) z =
+      ∫ y, iteratedFDeriv ℝ k (G.nativeReading pol a t j r y) z := by
+    rw [original]
+    exact row.integral_jet le_rfl hz
+```
+
+Finite original coefficient sums and the existing diagonal rows give corresponding derivatives of C_h(z). A common eta plateau gives equality of coefficients on an open set, not only at one point. EqOn.iteratedFDerivWithin then gives equality of all observation derivatives there.
+
+To compare a width Taylor expansion taken in B_k=(X[×k]→L[real]Cov), use the same smooth uncut U(s,z). Its value Taylor coefficients agree on the open observer window with the original coefficients by the existing right-polynomial uniqueness candidate. The remaining mixed-direction assembly uses real C2 Schwarz repeatedly. The following local swap is the actual primitive; the complete finite permutation assembly is still uncompiled.
+
+```lean
+  have hd' : DifferentiableAt ℝ (fderiv ℝ f) p :=
+    (h.fderiv_right (m := 1) (by simp)).differentiableAt one_ne_zero
+  have read (v w : Z) : fderiv ℝ (fun x ↦ fderiv ℝ f x w) p v =
+      fderiv ℝ (fderiv ℝ f) p v w := by
+    let ev := ContinuousLinearMap.apply ℝ V w
+    change fderiv ℝ (ev ∘ fderiv ℝ f) p v = _
+    rw [fderiv_comp p ev.differentiableAt hd', ev.fderiv] <;> rfl
+  have swap (v w : Z) : fderiv ℝ (fun x ↦ fderiv ℝ f x w) p v =
+      fderiv ℝ (fun x ↦ fderiv ℝ f x v) p w := by
+    rw [read v w, read w v]
+    exact (h.isSymmSndFDerivAt (by simp [minSmoothness])) v w
+```
+
+Here h is ContDiffAt real infinity f p, Z=real timesX and V is the actual Banach value space. No double-dual wrapper is necessary. The analyticity-only iteratedFDeriv_comp_perm is not available for an arbitrary smooth eta. material_jet_tower_norm is a norm statement and cannot by itself identify permuted directional values.
+
+On the fixed joint width/observer window, the comoving linear map(s,z)->(s,z-s*y) has norm at most1+norm(y). Actual mixed rows therefore have an integrable Gaussian-polynomial majorant at each finite order. MaterialIntegralRows.integral_jet supplies precise derivative/integral exchange; qualitative smoothness uses all orders, while the finite remainder pays only its requested q+1+k. A pointwise O bound is never substituted for these rows.
+
+### The real cover that is paid, and the center-support gap
+
+NormalMeanChart.support is compact and buffered inD.domain, but D.vanishes at59 controls only forcing. physicalGridSourceBody_spec gives the same grid B_a compact in its owner observation/chart target, and the same #39 geometry additionally gives B_a subsetD_a.support/domain. Keep that geom inside the same #40 elimination, or call #38 under the original #39 witness. A new existential #39 choice cannot be identified with the earlier slot/kind by assertion.
+
+The original grid masks sum to1, so the open sets owner.source intersect owner^-1(D_a.domain) cover every manifold point. This is enough to choose a local observer for an already common full tensor. It does not show that every other Gaussian source contribution at that point can be estimated inside its ownD. Original siteIntensity is zero outsideD, but its support may reach closureD. E.contains is D.domain subsetE.compactCenters,not the reverse. GaussianSourcePlan sourceInterior and FixedGaussianSite.body_in do not put the centers insideB_a.
+
+A verified original center weight or full weighted source supported on a compact C_a insideD_a is a sufficient bridge. If that center multiplier is actually the original physical grid extension, physicalGridMaskExtension_tsupport gives C_a=B_a. Its identity must come from the real physical data. The #38 observation multiplier is physicalGridMask,whereas a center chi^2 is a different function despite equal supports; do not alter either multiplier or #43's law merely from support equality.
+
+Every contributing source must have a valid expression or a zero germ on the common observer window. Finite-label windows may be intersected. Pointwise integral identities may use an a.e. set depending on that point; differentiating inside the integral or using a common derivative envelope needs its own legitimate quantifier order. The same whole positive-width family,original global history,actual effective cover and uniform early prices over any later-changing state remain open assembly obligations.
+
+All new work remains source-only. Earlier22 accepted nodes are unchanged; all43 MTJ exports,the exact Theorem1,unconditional PrescribedMetricTarget andfull build remain OPEN.
