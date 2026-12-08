@@ -53,16 +53,16 @@ theorem LocalMarkSectionAt.prod {X' Y' : Type*} [TopologicalSpace X'] [Topologic
 /-- Source neighborhoods of the elected lifts give a finite genuine
 open cover of a compact set of physical points. The source types may
 vary with the chart, so no global trivialization is required. -/
-theorem compact_section_cover {ι : Type*} {Z : ι → Type*}
+theorem compact_section_cover {«ι» : Type*} {Z : «ι» → Type*}
     [∀ i,TopologicalSpace (Z i)] (p : ∀ i,Z i → Y) (center : ∀ i,Z i)
     (U : ∀ i,Set (Z i)) (sections : ∀ i,LocalMarkSectionAt (p i) (center i))
     (near : ∀ i,U i∈𝓝 (center i)) (K : Set Y) (compact : IsCompact K)
     (covered : ∀ y∈K,∃ i,p i (center i)=y) :
-    ∃ (s : Finset ι) (V : ι → Set Y),
+    ∃ (s : Finset «ι») (V : «ι» → Set Y),
       (∀ i,IsOpen (V i) ∧ p i (center i)∈V i ∧ V i⊆p i '' U i) ∧
       K⊆⋃ i∈s,V i := by
   classical
-  have chooseOpen (i : ι) : ∃ W : Set Y,
+  have chooseOpen (i : «ι») : ∃ W : Set Y,
       IsOpen W ∧ p i (center i)∈W ∧ W⊆p i '' U i := by
     obtain ⟨W,inside,op,point⟩ := mem_nhds_iff.mp ((sections i).image_mem_nhds (near i))
     exact ⟨W,op,point,inside⟩
@@ -77,13 +77,13 @@ theorem compact_section_cover {ι : Type*} {Z : ι → Type*}
 /-- All the original tests on a source window pass to every point of
 its physical neighborhood, using an actual preimage in that same
 window. The finite selection keeps the original chart index. -/
-theorem compact_section_predicate_cover {ι : Type*} {Z : ι → Type*}
+theorem compact_section_predicate_cover {«ι» : Type*} {Z : «ι» → Type*}
     [∀ i,TopologicalSpace (Z i)] (p : ∀ i,Z i → Y) (center : ∀ i,Z i)
     (U : ∀ i,Set (Z i)) (sections : ∀ i,LocalMarkSectionAt (p i) (center i))
     (near : ∀ i,U i∈𝓝 (center i)) (K : Set Y) (compact : IsCompact K)
     (covered : ∀ y∈K,∃ i,p i (center i)=y)
-    (test : ι → Y → Prop) (passes : ∀ i x,x∈U i → test i (p i x)) :
-    ∃ (s : Finset ι) (V : ι → Set Y),
+    (test : «ι» → Y → Prop) (passes : ∀ i x,x∈U i → test i (p i x)) :
+    ∃ (s : Finset «ι») (V : «ι» → Set Y),
       (∀ i,IsOpen (V i) ∧ p i (center i)∈V i ∧ V i⊆p i '' U i) ∧
       (∀ i y,y∈V i → test i y) ∧ K⊆⋃ i∈s,V i := by
   obtain ⟨s,V,data,cover⟩ := compact_section_cover p center U sections near K compact covered
@@ -94,7 +94,7 @@ theorem compact_section_predicate_cover {ι : Type*} {Z : ι → Type*}
 
 /-- A finite selection of positive local floors has one positive
 floor, including when the physical compact set is empty. -/
-theorem finite_marked_floor {ι : Type*} (s : Finset ι) (price : ι → ℝ)
+theorem finite_marked_floor {«ι» : Type*} (s : Finset «ι») (price : «ι» → ℝ)
     (positive : ∀ i∈s,0<price i) :
     ∃ κ : ℝ,0<κ ∧ ∀ i∈s,κ≤price i := by
   classical

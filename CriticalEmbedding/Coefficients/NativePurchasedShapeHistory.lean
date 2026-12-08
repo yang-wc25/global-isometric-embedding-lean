@@ -296,12 +296,12 @@ def OriginalMeasuredShapeHistory (radius : ℝ) (L₀ α₀ axisPrice initialPri
           ∀ a∈rooms.centers,∀ center : Model,
             let i := rooms.chart a
             let win := starts i center
-            OriginalPolarColumnsAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+            OriginalPolarColumnsAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
               (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
               (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center win ∧
-            OriginalPolarShapeJetAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
+            OriginalPolarShapeJetAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
               (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -367,7 +367,8 @@ theorem OriginalTightPolarHistory.spend_shape
     exact ind bCount le_rfl
   have amounts := actual cap oldBound k
   obtain ⟨post,cuts⟩ := axisAt a ha
-  exact funded_measured_columns_and_jet (seeds:=seeds) (doors:=doors) (seed:=seed) (q:=q)
+  exact funded_measured_columns_and_jet (hh:=hh) (place:=pl)
+    (width:=width) (pulseWidth:=p) (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors) (seed:=seed) (q:=q)
     (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
     material a center (starts i center) j one order L B₀ low (div_pos posA base.property) hl

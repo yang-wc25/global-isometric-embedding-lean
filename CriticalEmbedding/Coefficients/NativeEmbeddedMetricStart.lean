@@ -214,6 +214,7 @@ local notation "Units" B => movingUnitStressMarks D raw z m ρ sf θ d ds ε δ 
 local notation "Gaussian" B imm q sign y => OriginalGaussianUnitAt b D raw z m ρ sf θ d ds ε δ C code
   orderₚ radius₁ B imm q sign y
 
+include hh rawSmooth in
 theorem elect_embedded_block_starts
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (inner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1)
@@ -249,9 +250,13 @@ theorem elect_embedded_block_starts
   obtain ⟨η,hη,u,pl,history⟩ := buy A hA
   refine ⟨hp,?_⟩
   intro bound hb
-  obtain ⟨F,r,inBound,installed⟩ := history.embedded_start bound hb hdist
+  obtain ⟨F,r,inBound,installed⟩ := OriginalCorrectionHeightHistory.embedded_start
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
+    (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=allow) (hα:=hp)
+    (guard:=room) (hg:=positive) (U:=collar) history bound hb hdist
   exact ⟨F,r,A*(termR τ t),inBound,μpos,μunit,installed⟩
 
+include hh rawSmooth in
 theorem GaussianMaterialProgram.to_embedded_starts (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (inner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ j) ∧ range (χ j)⊆Icc 0 1)
@@ -280,6 +285,7 @@ theorem GaussianMaterialProgram.to_embedded_starts (href : ContMDiff IM 𝓘(ℝ
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
     href imm inner hsf hds hd outer layer firsts hn hz solved prices hdist
 
+include hh in
 theorem NamedGaussianGraphFiber.embedded_starts (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (r : ℝ) (Nmin : Fin 2 → ℕ)
     (f₀ : D.Inputs → M → ℝ) (hf₀ : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ j))
@@ -313,6 +319,7 @@ theorem NamedGaussianGraphFiber.embedded_starts (href : ContMDiff IM 𝓘(ℝ,Am
     acquire (fun _ => True) (Filter.Eventually.of_forall fun _ => trivial) univ isOpen_univ (mem_univ _)
   exact starts
 
+include hh in
 theorem GaussianGraphMaterialData.embedded_starts {F : M → Amb}
     {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) F x)} (sm : ContMDiff IM 𝓘(ℝ,Amb) ∞ F)
     {regions : M → Set M} {Nmin : Fin 2 → ℕ}

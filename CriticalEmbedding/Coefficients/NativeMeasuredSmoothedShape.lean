@@ -221,7 +221,8 @@ local notation "roomAt" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.
 local notation "coreAt" a => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "roomBase" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
-local notation "actualFrame" a i w => measuredPolarFrame (seeds:=seeds) (doors:=doors) a (pull i) (w).point
+local notation "actualFrame" a i w => measuredPolarFrame D raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
 local notation "critValid" => (critical_history_valid D h₇ innerData columns u height s).mpr valid
 local notation "critDoors" => (critical_history_doors D h₇ innerData columns u height s width α pulseWidth αp).mpr doors
 
@@ -289,14 +290,14 @@ theorem funded_smoothed_shape_on_state (a : M) (centers : ι→Model) (start : L
     (entered : state.amplitude≤finiteExitCap atlas blocks budget guard pos stage)
     (low : ‖state.low atlas centers terminalWidth‖≤guard) :
     let i := rooms.chart a
-    OriginalPolarColumnsAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    OriginalPolarColumnsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
       (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
-    OriginalPolarShapeJetAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    OriginalPolarShapeJetAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
       (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
       material i a (centers i) start radius →
-    OriginalSmoothedShapeAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    OriginalSmoothedShapeAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
       (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
       material blocks a centers start small stage state radius := by
@@ -314,7 +315,7 @@ theorem funded_smoothed_shape_on_state (a : M) (centers : ι→Model) (start : L
   have nativeEq := smoothedCorrectionPair_eq_physical atlas centers terminalWidth (blocks.block stage).grade
     (show 0<β from paid.1) state.position demand
   have obs : V⊆atlas.observationSet centers terminalWidth i :=
-    polar_native_room_observed rooms a centers terminalWidth
+    polar_native_room_observed (U:=U) rooms a centers terminalWidth
   have op : IsOpen V := Metric.isOpen_ball.preimage
     (continuous_const.add (continuous_const.smul continuous_id))
   let native := nativePosition (Fout ∘ (pull i)) (centers i) terminalWidth
@@ -351,7 +352,7 @@ def OriginalRefinedShapeStates
       ‖state.low atlas centers terminalWidth‖≤guard →
       PhysicalAnalyticState atlas centers terminalWidth blocks.block g Fout αt L α₀ guard j state ∧
       ∀ a∈rooms.centers,
-        OriginalSmoothedShapeAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+        OriginalSmoothedShapeAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
           (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
           (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
           material blocks a centers (starts (rooms.chart a) (centers (rooms.chart a))) small j state radius
@@ -380,14 +381,14 @@ theorem original_refined_shape_states
     (allRooms : ∀ a∈rooms.centers,∀ center : Model,
       let i := rooms.chart a
       let win := starts i center
-      OriginalPolarColumnsAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+      OriginalPolarColumnsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
         (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a center win ∧
-      OriginalPolarShapeJetAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+      OriginalPolarShapeJetAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
         (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
         material i a center win radius) :
-    OriginalRefinedShapeStates (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    OriginalRefinedShapeStates (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
       (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
       material blocks requestCaps guard positive starts L α₀ radius := by
@@ -400,7 +401,7 @@ theorem original_refined_shape_states
   intro a ha
   let i := rooms.chart a
   obtain ⟨cols,jet⟩ := allRooms a ha (centers i)
-  exact funded_smoothed_shape_on_state (seeds:=seeds) (doors:=doors) (seed:=seed) (spray:=spray)
+  exact funded_smoothed_shape_on_state (hh:=hh) (place:=place) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors) (seed:=seed) (spray:=spray)
     (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
     (cap:=cap) (fund:=fund) (τ:=τ) (terminalWidth:=terminalWidth)
     material blocks a centers (starts i (centers i)) small μpos μone radius cap₂ guard positive

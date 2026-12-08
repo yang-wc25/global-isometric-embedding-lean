@@ -222,7 +222,8 @@ local notation "roomAt" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.
 local notation "coreAt" a => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "roomBase" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
-local notation "actualFrame" a i w => measuredPolarFrame (seeds:=seeds) (doors:=doors) a (pull i) (w).point
+local notation "actualFrame" a i w => measuredPolarFrame D raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
 local notation "critValid" => (critical_history_valid D h₇ innerData columns u height s).mpr valid
 local notation "critDoors" => (critical_history_doors D h₇ innerData columns u height s width α pulseWidth αp).mpr doors
 
@@ -266,7 +267,7 @@ theorem funded_measured_jet_in_room {i : ι} (a : M) (center : Model) (start : L
     let w := workingShapeWindow w₀ V V
     V⊆w₀.domain →
     Nonempty (ShapeInputs j (coreAt a) (roomAt a) (fun _ => charge) price w (actualFrame a i w)) →
-    OriginalPolarShapeJetAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    OriginalPolarShapeJetAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
       (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) material i a center start radius := by
   intro w₀ V w inside inputs

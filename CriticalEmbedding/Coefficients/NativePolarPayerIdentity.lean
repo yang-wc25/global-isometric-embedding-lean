@@ -100,16 +100,19 @@ include hh in
 /-- Equality of the complete functions, including the pulse row,
 for the critical-coordinate realization on a late material chart. -/
 theorem measured_polar_frame_eq (a : M) (inv : X→M) (point : X→X) :
-    measuredPolarFrame (seeds:=seeds) (doors:=doors) a inv point =
+    measuredPolarFrame D raw z m ρ θ ds σ ε strength weight weak fields u height s h₇
+      hu hh hi door rooms names seeds width heightSlot p up doors a inv point =
       recipeTerminalFrame names data₁ fraction inv point
         (fun y => J₀.toLinearIsometry.comp
           (recipeCarriedAxes old (seeds.original a) (oldRun (count₁+1)) oldCarries (inv (point y))))
         (fun x => J₀ (oldPulse x)) := by
   have calcFrame := realizedRecipeFrame_withColumns names baseRecipe fraction strength physical
     (seeds.critical a) crit.weak crit (seeds.critical_columns a) width heightSlot p up inv point valid₁ doors₁
-  change measuredPolarFrame (seeds:=seeds) (doors:=doors) a inv point = _ at calcFrame
+  change measuredPolarFrame D raw z m ρ θ ds σ ε strength weight weak fields u height s h₇
+      hu hh hi door rooms names seeds width heightSlot p up doors a inv point = _ at calcFrame
   rw [calcFrame]
-  have axis := funext fun y => seeds.carried_coordinates (doors:=doors) a (inv (point y))
+  have axis := funext fun y => OriginalPolarSeeds.carried_coordinates D raw z m ρ θ ds σ ε strength weight weak fields u height s h₇
+      hu hh hi door rooms names seeds width heightSlot p up doors a (inv (point y))
   have wave := funext fun x => critical_history_waveform D h₇ data₁ oldCols u height s width heightSlot p up
     count₁ x ((p:ℝ)⁻¹*data₁.pulsePhase x)
   rw [axis,wave]
@@ -128,10 +131,12 @@ theorem measured_polar_window_is_recipe {Ord : Type*} (a : M) (inv : X→M)
     let v := withNativeTangentLift (carriedTerminalWindow T H₀ L id id (terminalHistoryPhase data₁ inv)
       (terminalHistoryStrength data₁ oldCols (oldRun count₁) p inv) f₁ {start with C:=strength})
     let w := workingShapeWindow v V K
-    recipeMaterialWindow w f₁ (measuredPolarFrame (seeds:=seeds) (doors:=doors) a inv w.point)
+    recipeMaterialWindow w f₁ (measuredPolarFrame D raw z m ρ θ ds σ ε strength weight weak fields u height s h₇
+      hu hh hi door rooms names seeds width heightSlot p up doors a inv w.point)
       (fun j => names.symm (.inl j))=w := by
   intro L f₁ v w
-  rw [measured_polar_frame_eq (seeds:=seeds) (doors:=doors)]
+  rw [measured_polar_frame_eq D raw z m ρ θ ds σ ε strength weight weak fields u height s h₇
+      hu hh hi door rooms names seeds width heightSlot p up doors a inv w.point]
   have physicalEq : f₁=(fun x => J₀ (oldF (inv x))) :=
     congrArg (fun F => F ∘ inv) (critical_history_map D h₇ data₁ oldCols u height s width heightSlot p up (count₁+1))
   have h := funded_payer_window_is_recipe (D:=D) (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (θ:=θ) (ds:=ds) (ε:=ε)

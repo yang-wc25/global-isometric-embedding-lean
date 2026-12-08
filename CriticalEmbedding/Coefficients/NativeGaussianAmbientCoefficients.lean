@@ -50,25 +50,25 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -81,9 +81,9 @@ local notation "UnitModel" => IM.prod (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
@@ -91,11 +91,11 @@ private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → Eucli
 
 local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
 local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
 local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
@@ -105,13 +105,13 @@ local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
 local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Site" => RetainedSite n (D.beforePulse+1)
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
-local notation "C05" => OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "C05" => OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε
 
 
 open CriticalEmbedding.SignedPencils
@@ -126,11 +126,11 @@ local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 
 section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
 
-local notation "Paid" => Fin (D.beforePulse+1) → ℝ
+local notation "Paid" => Fin («D».beforePulse+1) → ℝ
 local notation "Obs" => (Paid × Amb)
 local notation "MarkAt" p:arg x:arg => (x,(P.rawRead (p,x)).2)
 local notation "AtCompression" p:arg x:arg hx:arg imm:arg =>
@@ -141,7 +141,7 @@ local notation "Reg" s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
 /-- Both components come from the original full transpose solution.
 The weak part is extended by the actual orthogonal normal projection. -/
 def MaterialKernelPatch.gaussianAmbientReader (p : Parameter×ChartSpace) (hp : p∈P.rawSource)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1) (u v : Cov) : Obs →L[ℝ] ℝ :=
   let e := P.gaussianNormalRead p.1 p.2 hp names basis u v
   (paidNormalCovector names e).toContinuousLinearMap.comp (ContinuousLinearMap.fst ℝ Paid Amb) +
@@ -151,7 +151,7 @@ def MaterialKernelPatch.gaussianAmbientReader (p : Parameter×ChartSpace) (hp : 
 physical weak reading of this fixed packet covector. -/
 theorem MaterialKernelPatch.gaussianAmbientReader_projected
     (p : Parameter×ChartSpace) (hp : p∈P.rawSource)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1) (u v : Cov) (value : Obs) :
     P.gaussianAmbientReader p hp names basis u v
       (value.1,(Nrm (μ p.2).1.1).starProjection value.2)=
@@ -166,11 +166,11 @@ theorem MaterialKernelPatch.gaussianAmbientReader_projected
 /-- The extended ambient covector pulls back to the same polar row
 on every original stress, including the paid coordinates. -/
 theorem MaterialKernelPatch.gaussianAmbientReader_lift
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (p : Parameter×ChartSpace) (hp : p∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (onto : Surjective (AtCompression p.1 p.2 hp imm)) (gonto : Surjective (Hold (sprayMark ord (μ p.2))))
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1) (u v : Cov)
     (right : v∈rightAt (Forms (MarkAt p.1 p.2)) (AtCompression p.1 p.2 hp imm) u)
     (Q : Primitives) :
@@ -182,13 +182,13 @@ theorem MaterialKernelPatch.gaussianAmbientReader_lift
   let k := sprayMark ord mark
   let cot := P.cotangentReindex s hs
   let col := materialMarkColumn (f := f) ord radius B mark p.1
-  let R := originalFourierResidual D raw z sf ds mark.1.1 (fun j => (col j).toLinearMap) mark.2
+  let R := originalFourierResidual «D» raw z sf ds mark.1.1 (fun j => (col j).toLinearMap) mark.2
   let e := P.gaussianNormalRead p.1 p.2 hp names basis u v
   obtain ⟨e',⟨rep,_⟩,_⟩ := P.signed_weak_vector b width p.1 s hs imm onto gonto spray names basis u ⟨v,right⟩
   have exactRow (T : Old mark.1.1) :
       ∑ i,e' i*completePacketOperator names basis (Hold k).toLinearMap R T i=
         originalPolarRow mark.1.1 (cot u) (cot v) T := by
-    simpa only [R,col,materialMarkColumn_elected D raw z m ρ sf θ d ds ε δ C code width radius B spray] using rep T
+    simpa only [R,col,materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width radius B spray] using rep T
   have same : e=e' := P.gaussianNormalRead_unique b width spray p.1 p.2 hp imm onto gonto names basis u v e' exactRow
   have packet : P.gaussianJointPacket b p Q=(Hold k (co.symm Q),(R (co.symm Q)).val) := by
     unfold MaterialKernelPatch.gaussianJointPacket
@@ -204,18 +204,18 @@ theorem MaterialKernelPatch.gaussianAmbientReader_lift
 The paid coordinates and weak normal component come from the full
 original packet, before any coordinate basis is used to test it. -/
 theorem MaterialKernelPatch.gaussianAmbientReader_original_stress
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (p : Parameter×ChartSpace) (hp : p∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (onto : Surjective (AtCompression p.1 p.2 hp imm)) (gonto : Surjective (Hold (sprayMark ord (μ p.2))))
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1) (u v : Cov)
     (right : v∈rightAt (Forms (MarkAt p.1 p.2)) (AtCompression p.1 p.2 hp imm) u)
     (T : Old (μ p.2).1.1) :
     let hs := P.within_support (materialRawDecode p.1,p.2) hp
     let e := (chart_tangent_equiv (P.material_source p.2 hs)).choose
     let col := materialMarkColumn (f := f) ord radius B (μ p.2) p.1
-    let R := originalFourierResidual D raw z sf ds (μ p.2).1.1
+    let R := originalFourierResidual «D» raw z sf ds (μ p.2).1.1
       (fun j => (col j).toLinearMap) (μ p.2).2
     P.gaussianAmbientReader p hp names basis u v (Hold (sprayMark ord (μ p.2)) T,(R T).val)=
       originalPolarRow (μ p.2).1.1 (u.comp e.toContinuousLinearMap) (v.comp e.toContinuousLinearMap) T := by
@@ -235,11 +235,11 @@ theorem MaterialKernelPatch.gaussianAmbientReader_original_stress
 extension is unique.  This identifies a later stress construction
 directly with the already priced ambient covector. -/
 theorem MaterialKernelPatch.gaussianAmbientReader_unique_original
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (p : Parameter×ChartSpace) (hp : p∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (onto : Surjective (AtCompression p.1 p.2 hp imm)) (gonto : Surjective (Hold (sprayMark ord (μ p.2))))
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1) (u v : Cov)
     (right : v∈rightAt (Forms (MarkAt p.1 p.2)) (AtCompression p.1 p.2 hp imm) u)
     (candidate : Obs →L[ℝ] ℝ)
@@ -248,7 +248,7 @@ theorem MaterialKernelPatch.gaussianAmbientReader_unique_original
       let hs := P.within_support (materialRawDecode p.1,p.2) hp
       let e := (chart_tangent_equiv (P.material_source p.2 hs)).choose
       let col := materialMarkColumn (f := f) ord radius B (μ p.2) p.1
-      let R := originalFourierResidual D raw z sf ds (μ p.2).1.1
+      let R := originalFourierResidual «D» raw z sf ds (μ p.2).1.1
         (fun j => (col j).toLinearMap) (μ p.2).2
       ∀ T : Old (μ p.2).1.1,
         candidate (Hold (sprayMark ord (μ p.2)) T,(R T).val)=
@@ -262,7 +262,7 @@ theorem MaterialKernelPatch.gaussianAmbientReader_unique_original
   let co := originalStressCoordinates b (P.material_source p.2 hs)
   let T := co.symm Q
   let col := materialMarkColumn (f := f) ord radius B (μ p.2) p.1
-  let R := originalFourierResidual D raw z sf ds (μ p.2).1.1
+  let R := originalFourierResidual «D» raw z sf ds (μ p.2).1.1
     (fun j => (col j).toLinearMap) (μ p.2).2
   have packet : P.gaussianJointPacket b p Q=
       (Hold (sprayMark ord (μ p.2)) T,(R T).val) := by
@@ -284,13 +284,13 @@ theorem MaterialKernelPatch.gaussianAmbientReader_unique_original
 /-- Changing the entire normal coordinate frame and output enumeration
 does not change the physical ambient covector. -/
 theorem MaterialKernelPatch.gaussianAmbientReader_independent
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (p : Parameter×ChartSpace) (hp : p∈P.rawSource)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (onto : Surjective (AtCompression p.1 p.2 hp imm)) (gonto : Surjective (Hold (sprayMark ord (μ p.2))))
-    {h r h' r' : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r h' r' : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1)
-    (names' : Fin h' ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r'))
+    (names' : Fin h' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
     (basis' : CriticalEmbedding.E r' ≃ₗᵢ[ℝ] Nrm (μ p.2).1.1) (u v : Cov)
     (right : v∈rightAt (Forms (MarkAt p.1 p.2)) (AtCompression p.1 p.2 hp imm) u) :
     P.gaussianAmbientReader p hp names basis u v=P.gaussianAmbientReader p hp names' basis' u v := by
@@ -318,7 +318,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 family. Normal coordinates may be chosen independently at every point. -/
 def MaterialKernelPatch.gaussianAmbientFamily
     (π : X → Parameter×ChartSpace)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
     (u v : X → Cov) (w : X) : Obs →L[ℝ] ℝ :=
   if hp : π w∈P.rawSource then
@@ -330,10 +330,10 @@ def MaterialKernelPatch.gaussianAmbientFamily
 as an equality of continuous linear maps on all primitive stresses. -/
 theorem MaterialKernelPatch.gaussianAmbientFamily_lift
     (π : X → Parameter×ChartSpace)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
     (u v : X → Cov)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (w : X) (hp : π w∈P.rawSource) (onto : Surjective (AtCompression (π w).1 (π w).2 hp imm))
     (gonto : Surjective (Hold (sprayMark ord (μ (π w).2))))
@@ -352,15 +352,15 @@ rank. Only the parameter and the two actual covectors are differentiated;
 no regularity of the normal bases is required. -/
 theorem MaterialKernelPatch.gaussianAmbientFamily_smoothAt
     (π : X → Parameter×ChartSpace)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
     (u v : X → Cov)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (y : X) (hπ : ContDiffAt ℝ ∞ π y) (hu : ContDiffAt ℝ ∞ u y) (hv : ContDiffAt ℝ ∞ v y)
     (physical : ∀ᶠ w in 𝓝 y,∃ hp : π w∈P.rawSource,
       Surjective (AtCompression (π w).1 (π w).2 hp imm) ∧
@@ -419,15 +419,15 @@ of the moving joint packet is retained, so this includes the paid,
 normal, raw and material changes on the same family. -/
 theorem MaterialKernelPatch.gaussianAmbientFamily_derivative
     (π : X → Parameter×ChartSpace)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
     (u v : X → Cov)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (y : X) (hπ : ContDiffAt ℝ ∞ π y) (hu : ContDiffAt ℝ ∞ u y) (hv : ContDiffAt ℝ ∞ v y)
     (physical : ∀ᶠ w in 𝓝 y,∃ hp : π w∈P.rawSource,
       Surjective (AtCompression (π w).1 (π w).2 hp imm) ∧
@@ -484,15 +484,15 @@ theorem MaterialKernelPatch.gaussianAmbientFamily_derivative
 including a Schur chart whose raw and material coordinates both move. -/
 theorem MaterialKernelPatch.gaussianAmbientFamily_smoothOn
     (π : X → Parameter×ChartSpace)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
     (u v : X → Cov)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (U : Set X) (opened : IsOpen U)
     (hπ : ContDiffOn ℝ ∞ π U) (hu : ContDiffOn ℝ ∞ u U) (hv : ContDiffOn ℝ ∞ v U)
     (physical : ∀ w∈U,∃ hp : π w∈P.rawSource,
@@ -513,15 +513,15 @@ finite-order price on a compact joint raw and material parameter set. -/
 theorem MaterialKernelPatch.compact_ambient_family_jets
     {J : Type*} [Fintype J]
     (π : X → Parameter×ChartSpace)
-    {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (basis : (w : X) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ (π w).2).1.1)
     (u v : J → X → Cov)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (order : ℕ) (K U : Set X) (compact : IsCompact K) (opened : IsOpen U) (sub : K⊆U)
     (hπ : ContDiffOn ℝ ∞ π U) (hu : ∀ i,ContDiffOn ℝ ∞ (u i) U) (hv : ∀ i,ContDiffOn ℝ ∞ (v i) U)
     (physical : ∀ i w,w∈U → ∃ hp : π w∈P.rawSource,
@@ -545,7 +545,7 @@ variable {q : Parameter} {a : ChartSpace} {ha : (q,a)∈P.rawSource}
   {F : RegularSignedGroupFamily (Forms (MarkAt q a)) (AtCompression q a ha imm) onto τ sign plane
     (Reg (MarkAt q a)) pivot (P.cubicBeta (MarkAt q a)) (P.cubicMask (MarkAt q a)) n}
   (prog : P.RawSignedProgram b q a ha imm F)
-  {h r : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+  {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
   (basis : (x : ChartSpace) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
 
 local notation "Gamma" => Fin (n/(17*96))
@@ -564,10 +564,10 @@ by the smooth normal projection. No continuity of the appointed normal
 bases is assumed or used. -/
 theorem MaterialKernelPatch.RawSignedProgram.ambientReaders_smooth
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (i : Index) : ContDiffOn ℝ ∞ (fun w => prog.ambientReaders names basis w i) prog.region := by
   change ContDiffOn ℝ ∞
     (P.gaussianAmbientFamily (fun w : Z => w.1) names (fun w => basis w.1.2)
@@ -583,10 +583,10 @@ theorem MaterialKernelPatch.RawSignedProgram.ambientReaders_smooth
 operator and every joint derivative through the requested order. -/
 theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_coefficient_jets
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (order : ℕ) (K : Set Z) (compact : IsCompact K) (sub : K⊆prog.region) :
     ∃ price : ℝ,0<price ∧ ∀ i : Index,∀ j≤order,∀ w∈K,
       ‖iteratedFDeriv ℝ j (fun z => prog.ambientReaders names basis z i) w‖≤price :=
@@ -598,10 +598,10 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_coefficient_jets
 are applied to the actual ambient covector before taking derivatives. -/
 theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_pullback_jets
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (order : ℕ) (chart : X → Z) (K U : Set X) (compact : IsCompact K) (opened : IsOpen U)
     (sub : K⊆U) (smooth : ContDiffOn ℝ order chart U) (inside : MapsTo chart U prog.region) :
@@ -616,10 +616,10 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_pullback_jets
 a compact product before any particular raw parameter is selected. -/
 theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_fixed_parameter_jets
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (order : ℕ) (A : Set Parameter)
     (K : Set (ChartSpace×CubicKernelCoordinates (AtCompression q a ha imm).ker))
     (compactA : IsCompact A) (compactK : IsCompact K)
@@ -645,10 +645,10 @@ Gaussian tensor jets, and the full physical coefficient jets together. -/
 theorem MaterialKernelPatch.RawSignedProgram.compact_ambient_gaussian_prices
     (coords : (x : ChartSpace) → Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (width : lo<hi) (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
     (order : ℕ) (K : Set Z) (compact : IsCompact K) (sub : K⊆prog.region) :
     ∃ κ price : ℝ,0<κ ∧ 0<price ∧
       (∀ w∈K,∃ hx : w.1∈P.rawSource,prog.floorAt w hx κ) ∧

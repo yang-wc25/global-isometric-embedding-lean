@@ -221,7 +221,8 @@ local notation "roomAt" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.
 local notation "coreAt" a => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "roomBase" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
-local notation "actualFrame" a i w => measuredPolarFrame (seeds:=seeds) (doors:=doors) a (pull i) (w).point
+local notation "actualFrame" a i w => measuredPolarFrame D raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
 local notation "critValid" => (critical_history_valid D h₇ innerData columns u height s).mpr valid
 local notation "critDoors" => (critical_history_doors D h₇ innerData columns u height s width α pulseWidth αp).mpr doors
 
@@ -265,7 +266,9 @@ theorem funded_reference_recipe_eq (i : ι) (a : M) (center : Model) (start : Lo
   have phase : (fun j => paidPhase j ∘ (pull i))=terminalHistoryPhase innerData (pull i) := by
     funext j
     refine Fin.lastCases ?_ (fun j => ?_) j <;> rfl
-  have h := measured_polar_window_is_recipe (seeds:=seeds) (doors:=doors) a (pull i)
+  have h := measured_polar_window_is_recipe D raw z m ρ θ ds χ ε strength weight weak fields
+    u height s h₇ place.smooth hh place.immersive place.door rooms names seeds
+    width α pulseWidth αp doors a (pull i)
     (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i)) windowStart V V
   rw [←phase,←fields₁.2] at h
   exact h
@@ -362,7 +365,7 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
     (q:=q) (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
     i center start regular outer layer (fun _ hy => U.patch_target i (rec.1.material hy))
-  have fixed := funded_reference_recipe_eq (seeds:=seeds) (place:=place) (seed:=seed) (spray:=spray)
+  have fixed := funded_reference_recipe_eq (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seeds:=seeds) (place:=place) (seed:=seed) (spray:=spray)
     (q:=q) (terminalWidth:=terminalWidth) (doors:=doors) (core:=core) (copies:=copies)
     (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center start V
   have nativeSm := localized_centered_smooth (atlas:=atlas) (i:=i) smoothEnd center terminalWidth
@@ -373,7 +376,8 @@ theorem funded_measured_shape_in_room (a : M) (center : Model) (start : Local) (
     physical (seeds.critical a) paid.weak width pulseWidth L B₀ low hlow column divided axes 2
     e (atlas.smoothChart i) Metric.isOpen_ball (sub.trans (U.patch_target i)) oneP ratio hL rateT dim
     (fun r x => donorFraction_range χ ranged upperSiteLabel r.castSucc x) cost₀
-  change Nonempty (ShapeInputs j K Ω _ _ w (measuredPolarFrame (seeds:=seeds) (doors:=doors) a (pull i) w.point))
+  change Nonempty (ShapeInputs j K Ω _ _ w (measuredPolarFrame D raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) w.point))
   have same := seeds.critical_columns a
   dsimp only at use
   rw [←rateO,←rateP] at use

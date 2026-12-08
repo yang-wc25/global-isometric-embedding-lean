@@ -51,25 +51,25 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -82,9 +82,9 @@ local notation "UnitModel" => IM.prod (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 /-- Concatenate the two actual old batches in order. -/
 def sprayLabel (n : ℕ) : Fin (4*n) ≃ OldLine n :=
@@ -92,8 +92,8 @@ def sprayLabel (n : ℕ) : Fin (4*n) ≃ OldLine n :=
 
 /-- The pulse is the distinguished final original held row. The
 bijection changes only its name in the TB01 index set. -/
-def sprayHeldIndex : HeldIndex ≃ Fin (D.beforePulse+1) :=
-  finCongr (by rw [D.heldCount,Nat.choose_two_right,show n-1-1=n-2 by omega,Nat.mul_comm (n-1) (n-2)])
+def sprayHeldIndex : HeldIndex ≃ Fin («D».beforePulse+1) :=
+  finCongr (by rw [«D».heldCount,Nat.choose_two_right,show n-1-1=n-2 by omega,Nat.mul_comm (n-1) (n-2)])
 
 def sprayPulse (lo hi : ℝ) (ord : lo≤hi) (t : Pulse) : Icc lo hi :=
   ⟨lo+(hi-lo)*(t:ℝ),by
@@ -163,29 +163,29 @@ private theorem slow_add (a b : Fin (n/20) → ℤ) :
   simp only [Pi.add_apply,Int.cast_add,dotProduct,add_mul,Finset.sum_add_distrib]
 
 def sprayHeld (ord : lo≤hi) (v : UnitMark) : Old v.1.1 →L[ℝ] (HeldIndex → ℝ) :=
-  (Pi.compRightL ℝ (fun _ : Fin (D.beforePulse+1) => ℝ) (sprayHeldIndex D)).comp (Hold (sprayMark ord v))
+  (Pi.compRightL ℝ (fun _ : Fin («D».beforePulse+1) => ℝ) (sprayHeldIndex «D»)).comp (Hold (sprayMark ord v))
 
 def sprayRow (v : UnitMark) (i : Label) : Old v.1.1 →L[ℝ] ℝ :=
-  originalMaskedOptional D raw z sf ds v.1.1 (sprayLabel n i)
+  originalMaskedOptional «D» raw z sf ds v.1.1 (sprayLabel n i)
 
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Slow" r => (fun x => dotProduct (fun j => ((r j : ℤ) : ℝ)) (masterSlowMap axis raw x))
 
 theorem sprayHeld_surjective (ord : lo≤hi) (onto : ∀ k : Marks,Surjective (Hold k)) (v : UnitMark) :
     Surjective (Held ord v) := by
   intro y
-  obtain ⟨Q,hQ⟩ := onto (sprayMark ord v) (fun i => y ((sprayHeldIndex D).symm i))
-  exact ⟨Q,funext fun i => (congrFun hQ ((sprayHeldIndex D) i)).trans
-    (congrArg y ((sprayHeldIndex D).symm_apply_apply i))⟩
+  obtain ⟨Q,hQ⟩ := onto (sprayMark ord v) (fun i => y ((sprayHeldIndex «D»).symm i))
+  exact ⟨Q,funext fun i => (congrFun hQ ((sprayHeldIndex «D») i)).trans
+    (congrArg y ((sprayHeldIndex «D»).symm_apply_apply i))⟩
 
 theorem sprayHeld_ker (ord : lo≤hi) (v : UnitMark) : (Held ord v).ker=(Hold (sprayMark ord v)).ker := by
   ext Q
-  change ((fun i => Hold (sprayMark ord v) Q ((sprayHeldIndex D) i))=0) ↔ Hold (sprayMark ord v) Q=0
+  change ((fun i => Hold (sprayMark ord v) Q ((sprayHeldIndex «D») i))=0) ↔ Hold (sprayMark ord v) Q=0
   constructor
   · intro h
     funext i
-    obtain ⟨j,rfl⟩ := (sprayHeldIndex D).surjective i
+    obtain ⟨j,rfl⟩ := (sprayHeldIndex «D»).surjective i
     exact congrFun h j
   · intro h
     funext i
@@ -209,24 +209,24 @@ theorem sprayHarmonic_value (ord : lo≤hi) (v : UnitMark) (a : Fin 2) (l : Fin 
     originalPublicHarmonic (I := IM) (Prod.fst : Marks → M)
       (fun a l i (k : Marks) => publicAngle axis z.elementary a l i k.2.1)
       (publicScalar axis z raw) (ε,sprayMark ord v) a l Q =
-      -(sprayMode D raw v (Brow a l 0) Q+sprayMode D raw v (Brow a l 1) Q+
-        sprayMode D raw v (Brow a l 0+Brow a l 1) Q) := by
+      -(sprayMode «D» raw v (Brow a l 0) Q+sprayMode «D» raw v (Brow a l 1) Q+
+        sprayMode «D» raw v (Brow a l 0+Brow a l 1) Q) := by
   have scalar (j : Fin 2) : Slow (Brow a l j)=publicScalar axis z raw a l j :=
-    funext (sprayMaster_scalar D raw z a l j)
+    funext (sprayMaster_scalar «D» raw z a l j)
   simp only [originalPublicHarmonic,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
-    smul_eq_mul,sprayMark,Prod.fst,sprayMode,char_add,slow_add D raw,sprayMaster_angle,scalar,square_eq]
+    smul_eq_mul,sprayMark,Prod.fst,sprayMode,char_add,slow_add «D» raw,sprayMaster_angle,scalar,square_eq]
   ring
 
 /-- The actual measuring potential is the scalar solved at ε. Its
 diagonal and detector are indexed through the original inventory. -/
 theorem sprayHeld_natural (ord : lo≤hi) (v : UnitMark) (Q : Old v.1.1) (i : HeldIndex) :
-    let j := sprayHeldIndex D i
-    let A := siteAmplitude (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) d j v.1.1
-    let D₀ := pulseDiagonal (Fin.last D.beforePulse) (sprayPulse lo hi ord v.1.2).val j
+    let j := sprayHeldIndex «D» i
+    let A := siteAmplitude (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) d j v.1.1
+    let D₀ := pulseDiagonal (Fin.last «D».beforePulse) (sprayPulse lo hi ord v.1.2).val j
     Held ord v Q i=D₀*sourceSquare v.1.1 (fun x => Sol x j) Q-
       (δ*A)*∑ l,C.mulVec (Detector j) l *
-        (sprayMode D raw v (Brow (recv j) l 0) Q+sprayMode D raw v (Brow (recv j) l 1) Q+
-         sprayMode D raw v (Brow (recv j) l 0+Brow (recv j) l 1) Q) := by
+        (sprayMode «D» raw v (Brow (recv j) l 0) Q+sprayMode «D» raw v (Brow (recv j) l 1) Q+
+         sprayMode «D» raw v (Brow (recv j) l 0+Brow (recv j) l 1) Q) := by
   intro j A D₀
   change (Hold (sprayMark ord v)) Q j=_
   simp only [originalIntegerHeld,NativeStress.originalHeld,ContinuousLinearMap.pi_apply,ContinuousLinearMap.add_apply,
@@ -235,9 +235,9 @@ theorem sprayHeld_natural (ord : lo≤hi) (v : UnitMark) (Q : Old v.1.1) (i : He
   <;> rfl
 
 theorem sprayRow_natural (v : UnitMark) (Q : Old v.1.1) (i : Label) :
-    Row v i Q=installedOptionalMask D sf ds (sprayLabel n i) v.1.1 *
+    Row v i Q=installedOptionalMask «D» sf ds (sprayLabel n i) v.1.1 *
       sourceSquare v.1.1 (Slow (z.oldRows (sprayLabel n i))) Q := by
-  have scalar : installedOptionalScalar D raw z (sprayLabel n i)=Slow (z.oldRows (sprayLabel n i)) :=
+  have scalar : installedOptionalScalar «D» raw z (sprayLabel n i)=Slow (z.oldRows (sprayLabel n i)) :=
     funext (oldScalar_eq_integer_read axis z raw _)
   simp only [sprayRow,originalMaskedOptional,ContinuousLinearMap.smul_apply,smul_eq_mul,scalar,square_eq]
 

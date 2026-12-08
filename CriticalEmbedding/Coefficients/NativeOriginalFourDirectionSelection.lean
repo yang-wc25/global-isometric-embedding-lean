@@ -203,7 +203,9 @@ theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
           ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
             ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ,extra q ∧
               OriginalFourRotation b D raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
-  obtain ⟨t,ht,forCoupling⟩ := elect_original_four_rotations_with_spray (seed := seed) (b := b) (g := g)
+  obtain ⟨t,ht,forCoupling⟩ := elect_original_four_rotations_with_spray
+    (D:=D) (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (seed := seed) (b := b) (g := g)
     ord tail href imm hf hflag hsite hinner full numeric sw K O η installed
   refine ⟨t,ht,?_⟩
   intro e he

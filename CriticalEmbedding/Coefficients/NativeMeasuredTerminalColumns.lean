@@ -220,7 +220,8 @@ local notation "roomAt" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.
 local notation "coreAt" a => Metric.closedBall (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "roomBase" a => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
-local notation "actualFrame" a i w => measuredPolarFrame (seeds:=seeds) (doors:=doors) a (pull i) (w).point
+local notation "actualFrame" a i w => measuredPolarFrame D raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+  place.smooth hh place.immersive place.door rooms names seeds width α pulseWidth αp doors a (pull i) (w).point
 local notation "critValid" => (critical_history_valid D h₇ innerData columns u height s).mpr valid
 local notation "critDoors" => (critical_history_doors D h₇ innerData columns u height s width α pulseWidth αp).mpr doors
 
@@ -293,14 +294,14 @@ theorem funded_measured_columns_and_jet (a : M) (center : Model) (start : Local)
     PrefixChartReadings innerData paid physical e (U.patch i) J width pulseWidth α αp L B₀ low column cap →
     (∀ r,ContDiffOn ℝ ∞ (post.read (axis r)) Ω ∧ WeightedJetBound J pulseWidth Ω (post.read (axis r)) axes) →
     (∀ r (S : Set Model),S⊆Ω → JetBudget J pulseWidth Ω S (fraction r ∘ (e.symm : Model→M)) 2) →
-    OriginalPolarColumnsAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    OriginalPolarColumnsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
       (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a center start ∧
-    OriginalPolarShapeJetAt (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    OriginalPolarShapeJetAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
       (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) material i a center start radius := by
   intro i e cd cb Ω K w₀ V w axis past post cost shapeRoom lowRoom rec reads axisPrice cutPrice
-  obtain ⟨H⟩ := funded_measured_shape_in_room (seeds:=seeds) (doors:=doors)
+  obtain ⟨H⟩ := funded_measured_shape_in_room (hh:=hh) (place:=place) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors)
     (seed:=seed) (q:=q) (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (U:=U) (J:=J) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
     a center start j order L B₀ low hL hlow column divided axes hist fees
@@ -310,7 +311,7 @@ theorem funded_measured_columns_and_jet (a : M) (center : Model) (start : Local)
     exact (rooms.supported a x (Metric.ball_subset_closedBall
       (Metric.ball_subset_ball (show rooms.radius a/4≤rooms.radius a by linarith [rooms.positive a]) hx))).1
   have domain : V⊆w₀.domain := fun _ hy => sub (H.valid.material hy)
-  refine ⟨?_,funded_measured_jet_in_room (seeds:=seeds) (doors:=doors) (seed:=seed) (q:=q)
+  refine ⟨?_,funded_measured_jet_in_room (hh:=hh) (place:=place) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors) (seed:=seed) (q:=q)
     (spray:=spray) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (U:=U) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
     material a center start j cost radius tiny late shapeRoom smoothPre injPre solve size err domain ⟨H⟩⟩
