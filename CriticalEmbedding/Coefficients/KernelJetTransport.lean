@@ -171,7 +171,8 @@ theorem kernel_nearby_bound
       _ = ‖D‖*‖R‖*‖C-F‖*‖(Q:S)‖ := by ring
   have split : D (Q:S)=D (P (Q:S))+D (R ((C-F) (Q:S))) := by
     change D (Q:S)=D ((Q:S)-R (C (Q:S)))+D (R (C (Q:S)-F (Q:S)))
-    rw [Q.property,sub_zero,map_sub,sub_add_cancel]
+    have zero : F (Q:S)=0 := Q.property
+    rw [zero,sub_zero,map_sub,sub_add_cancel]
   calc
     ‖D (Q:S)‖=‖D (P (Q:S))+D (R ((C-F) (Q:S)))‖ := congrArg norm split
     _ ≤ ‖D (P (Q:S))‖+‖D (R ((C-F) (Q:S)))‖ := norm_add_le _ _
