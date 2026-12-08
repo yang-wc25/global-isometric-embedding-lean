@@ -1,4 +1,5 @@
 import CriticalEmbedding.Reference.MetricReserve
+import CriticalEmbedding.Reference.H2Approximation
 import GlobalEmbedding.Offline.ChartSeriesLimit
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
@@ -278,6 +279,169 @@ private theorem h1_initial_deficit [CompactSpace M] (g : Draft.Metric n M)
     change 0 ≤ inner ℝ (mvfderiv (HOneI n) P x v) (mvfderiv (HOneI n) P x v)
     exact real_inner_self_nonneg
   exact ⟨by linarith [hreserve x v], sub_le_self _ hnon⟩
+
+private theorem h1_step_target (g G : Draft.Metric n M)
+    (P : M → E (2*n-1)) (hP : ContMDiff (HOneI n) (HOneI (2*n-1)) ∞ P)
+    {d θ ρ : ℝ} (hd : 0 < d) (hθ : 4/3 * θ ≤ ρ)
+    (hclose : ∀ x v,
+      |g.inner x v v - inducedMetric (I := HOneI n) P x v v - d * G.inner x v v| ≤
+        θ * d * G.inner x v v) :
+    ∃ H : CovariantTwoTensorField n M, IsSmoothSymmetricTensor H ∧
+      (∀ x v, |H x v v - G.inner x v v| ≤ ρ * G.inner x v v) ∧
+      ∀ x v, (3*d/4) * H x v v =
+        g.inner x v v - inducedMetric (I := HOneI n) P x v v - d/4 * G.inner x v v := by
+  obtain ⟨T, hT, hval⟩ := exists_smooth_height_gram P hP
+  let k : ℝ := 3*d/4
+  have hk : 0 < k := by dsimp [k]; positivity
+  let H : CovariantTwoTensorField n M := k⁻¹ • (g.inner - T - (d/4) • G.inner)
+  have hread (x : M) (v w : TangentSpace (HOneI n) x) :
+      H x v w = k⁻¹ * (g.inner x v w - T x v w - d/4 * G.inner x v w) := rfl
+  have hs : IsSmoothSymmetricTensor H := by
+    refine ⟨fun x ↦ ⟨fun v w ↦ ?_⟩, ?_⟩
+    · change H x v w = H x w v
+      have hswap : T x v w = T x w v := (hT.1 x).eq v w
+      rw [hread, hread, g.symm x v w, hswap, G.symm x v w]
+    · exact ((g.contMDiff.sub_section hT.2).sub_section G.contMDiff.const_smul_section).const_smul_section
+  refine ⟨H, hs, ?_, ?_⟩
+  · intro x v
+    have hG : 0 ≤ G.inner x v v := by
+      by_cases hv : v = 0
+      · simp [hv]
+      · exact (G.pos x v hv).le
+    have heq : H x v v-G.inner x v v =
+        k⁻¹*(g.inner x v v-inducedMetric (I := HOneI n) P x v v-d*G.inner x v v) := by
+      rw [hread,hval]
+      dsimp [k]
+      field_simp [hd.ne']
+      <;> ring
+    rw [heq, abs_mul, abs_of_pos (inv_pos.mpr hk)]
+    calc
+      _ ≤ k⁻¹*(θ*d*G.inner x v v) :=
+        mul_le_mul_of_nonneg_left (hclose x v) (inv_nonneg.mpr hk.le)
+      _ = (4/3*θ)*G.inner x v v := by
+        dsimp [k]
+        field_simp [hd.ne']
+        <;> ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right hθ hG
+  · intro x v
+    rw [hread,hval]
+    change k * (k⁻¹ * _) = _
+    rw [← mul_assoc, mul_inv_cancel₀ hk.ne', one_mul]
+
+/-- A smooth immersion in the critical horizontal Euclidean dimension yields
+a C¹ realization of the prescribed smooth metric on the same compact manifold. -/
+theorem exists_c1_realization_of_smooth_immersion [T2Space M] [CompactSpace M]
+    (hn : 3 ≤ n) (g : Draft.Metric n M) (u₀ : M → E (2*n-1))
+    (hu₀ : ContMDiff (HOneI n) (HOneI (2*n-1)) ∞ u₀)
+    (hi₀ : ∀ x, Function.Injective (mfderiv (HOneI n) (HOneI (2*n-1)) u₀ x)) :
+    ∃ f : M → E (2*n-1), Draft.c1Realizes g f := by
+  classical
+  obtain ⟨P₀, G, hP₀, hiP₀, hG₀, hGle⟩ := h1_initial_deficit g u₀ hu₀ hi₀
+  obtain ⟨ρ,C,hρ,hC,correct⟩ := exists_fixed_metric_correction_scheme hn G
+  letI : RiemannianBundle (TangentSpace (HOneI n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  letI : IsContinuousRiemannianBundle (E n) (TangentSpace (HOneI n) : M → Type _) :=
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
+  let b (j : ℕ) : ℝ := (1/2 : ℝ)^j
+  let d (j : ℕ) : ℝ := (b j)^2
+  have hb (j : ℕ) : 0 < b j := pow_pos (by norm_num) j
+  have hd (j : ℕ) : 0 < d j := pow_pos (hb j) 2
+  have hdnext (j : ℕ) : d (j+1) = d j/4 := by
+    simp only [d,b,pow_succ _ j]
+    ring
+  let θ := min (ρ/2) (1/8)
+  have hθ : 0 < θ := lt_min (half_pos hρ) (by norm_num)
+  have hθρ : 4/3 * θ ≤ ρ := by
+    have ht : θ ≤ ρ/2 := min_le_left _ _
+    linarith
+  let Good (j : ℕ) (P : M → E (2*n-1)) : Prop :=
+    ContMDiff (HOneI n) (HOneI (2*n-1)) ∞ P ∧
+    (∀ x, Function.Injective (mfderiv (HOneI n) (HOneI (2*n-1)) P x)) ∧
+    ∀ x v, |g.inner x v v - inducedMetric (I := HOneI n) P x v v - d j * G.inner x v v| ≤
+      θ * d j * G.inner x v v
+  let S (j : ℕ) := {P : M → E (2*n-1) // Good j P}
+  have hGn (x : M) (v : TangentSpace (HOneI n) x) : 0 ≤ G.inner x v v := by
+    by_cases hv : v = 0
+    · simp [hv]
+    · exact (G.pos x v hv).le
+  have hinit : Good 0 P₀ := by
+    refine ⟨hP₀,hiP₀,?_⟩
+    intro x v
+    rw [← hG₀ x v v]
+    simpa only [d,b,pow_zero,one_pow,one_mul,mul_one,sub_self,abs_zero] using
+      mul_nonneg hθ.le (hGn x v)
+  have advance (j : ℕ) (P : S j) : ∃ Q : S (j+1),
+      (∀ x, ‖Q.val x-P.val x‖ ≤ b j) ∧ ∀ x (v : TangentSpace (HOneI n) x),
+        ‖mvfderiv (HOneI n) (Q.val-P.val) x v‖ ≤ (C+1)*b j*‖v‖ := by
+    obtain ⟨hP,hiP,hclose⟩ := P.property
+    obtain ⟨H,hsH,hnear,hread⟩ := h1_step_target g G P.val hP (hd j) hθρ hclose
+    let σ := Real.sqrt (3*d j/4)
+    have hk : 0 ≤ 3*d j/4 := div_nonneg (mul_nonneg (by norm_num) (hd j).le) (by norm_num)
+    have hσ : 0 ≤ σ := Real.sqrt_nonneg _
+    have hσ2 : σ^2 = 3*d j/4 := Real.sq_sqrt hk
+    have hσb : σ ≤ b j := by
+      refine le_of_sq_le_sq ?_ (hb j).le
+      have he : σ^2 = 3*(b j)^2/4 := hσ2
+      nlinarith only [he, sq_nonneg (b j)]
+    let ε := min (b j) (θ * d (j+1))
+    have hε : 0 < ε := lt_min (hb j) (mul_pos hθ (hd (j+1)))
+    have hεb : ε ≤ b j := min_le_left _ _
+    have hεd : ε ≤ θ * d (j+1) := min_le_right _ _
+    obtain ⟨Q,hQ,hiQ,hpos,herr,hder⟩ := correct H hsH hnear P.val hP hiP σ hσ ε hε
+    have hnext : Good (j+1) Q := by
+      refine ⟨hQ,hiQ,?_⟩
+      intro x v
+      have he := herr x v
+      rw [hσ2,hread] at he
+      have heq : g.inner x v v-inducedMetric (I := HOneI n) Q x v v-d (j+1)*G.inner x v v =
+          -(inducedMetric (I := HOneI n) Q x v v-inducedMetric (I := HOneI n) P.val x v v-
+              (g.inner x v v-inducedMetric (I := HOneI n) P.val x v v-d j/4*G.inner x v v)) := by
+        rw [hdnext]; ring
+      rw [heq,abs_neg]
+      exact he.trans (mul_le_mul_of_nonneg_right hεd (hGn x v))
+    refine ⟨⟨Q,hnext⟩, fun x ↦ (hpos x).trans hεb, ?_⟩
+    intro x v
+    have hz := hder x v
+    change inner ℝ (mvfderiv (HOneI n) (Q-P.val) x v)
+      (mvfderiv (HOneI n) (Q-P.val) x v) ≤ _ at hz
+    rw [real_inner_self_eq_norm_sq] at hz
+    have hgg : G.inner x v v ≤ ‖v‖^2 := (hGle x v).2.trans_eq (real_inner_self_eq_norm_sq v)
+    have hK : 0 ≤ C*σ+ε := add_nonneg (mul_nonneg hC.le hσ) hε.le
+    have hm : C*σ+ε ≤ (C+1)*b j := by
+      calc
+        _ ≤ C*b j+b j := add_le_add (mul_le_mul_of_nonneg_left hσb hC.le) hεb
+        _ = _ := by ring
+    have hsq : ‖mvfderiv (HOneI n) (Q-P.val) x v‖^2 ≤ ((C*σ+ε)*‖v‖)^2 := by
+      rw [mul_pow]
+      exact hz.trans (mul_le_mul_of_nonneg_left hgg (sq_nonneg _))
+    exact (le_of_sq_le_sq hsq (mul_nonneg hK (norm_nonneg v))).trans
+      (mul_le_mul_of_nonneg_right hm (norm_nonneg v))
+  let chain : (j : ℕ) → S j := fun j ↦
+    Nat.rec (motive := S) ⟨P₀,hinit⟩ (fun j P ↦ (advance j P).choose) j
+  let u := fun j ↦ (chain j).val
+  have step (j : ℕ) : (∀ x, ‖u (j+1) x-u j x‖ ≤ b j) ∧
+      ∀ x (v : TangentSpace (HOneI n) x),
+        ‖mvfderiv (HOneI n) (u (j+1)-u j) x v‖ ≤ (C+1)*b j*‖v‖ :=
+    (advance j (chain j)).choose_spec
+  obtain ⟨f,hf,_,hdf⟩ := exists_c1_limit_of_geometric_steps u
+    (fun j ↦ (chain j).property.1) (1/2) (C+1) (by norm_num) (by norm_num) (by linarith)
+    (fun j ↦ (step j).1) (fun j ↦ (step j).2)
+  refine ⟨f, c1Realizes_of_diagonal_limit g u f hf hdf (fun j ↦ (θ+1)*d j) ?_ ?_⟩
+  · have hb0 : Tendsto b atTop (𝓝 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+    simpa only [d,zero_pow (by decide : 2 ≠ 0),mul_zero] using (hb0.pow 2).const_mul (θ+1)
+  · intro j x v
+    have ht := (chain j).property.2.2 x v
+    have hval : g.inner x v v - inducedMetric (I := HOneI n) (u j) x v v =
+        (g.inner x v v - inducedMetric (I := HOneI n) (u j) x v v - d j*G.inner x v v) +
+          d j*G.inner x v v := by ring
+    calc
+      _ = _ := congrArg abs hval
+      _ ≤ _ := abs_add_le _ _
+      _ ≤ θ*d j*G.inner x v v + d j*G.inner x v v := by
+        rw [abs_of_nonneg (mul_nonneg (hd j).le (hGn x v))]
+        exact add_le_add ht le_rfl
+      _ = (θ+1)*d j*G.inner x v v := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (hGle x v).2 (mul_nonneg (by linarith [hθ]) (hd j).le)
 
 end HOneRepair
 

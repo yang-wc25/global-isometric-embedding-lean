@@ -8,6 +8,8 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import CriticalEmbedding.Reference.PrimitiveMetricIdentity
 import CriticalEmbedding.Reference.MetricReserve
+import CriticalEmbedding.Reference.MetricDictionary
+import CriticalEmbedding.Reference.C1Approximation
 
 /-!
 # Approximation on fixed reference patches
@@ -487,5 +489,327 @@ theorem exists_fixed_family_metric_correction
         exact (abs_add_le _ _).trans
           ((add_le_add ((hcost x).2.2 v w hv hw).le (hmQ x v w hv hw)).trans_eq (by ring))
   exact build Finset.univ ε hε
+
+end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+
+private theorem correction_bound_from_unit_vectors {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] (F : X → ℝ) (b : ℝ)
+    (hscale : ∀ t : ℝ, ∀ v, F (t • v) = t^2 * F v)
+    (hunit : ∀ v, ‖v‖ ≤ 1 → F v ≤ b) (w : X) :
+    F w ≤ b * ‖w‖^2 := by
+  by_cases hw : w = 0
+  · subst w
+    have hz : F 0 = 0 := by simpa using hscale 0 0
+    simp [hz]
+  let t := ‖w‖
+  have ht : 0 < t := norm_pos_iff.mpr hw
+  let v := t⁻¹ • w
+  have hv : ‖v‖ = 1 := by simp [v, t, norm_smul, ht.ne']
+  have htv : t • v = w := by simp [v, smul_smul, ht.ne']
+  calc
+    F w = F (t • v) := congrArg F htv.symm
+    _ = t^2 * F v := hscale t v
+    _ ≤ t^2 * b := mul_le_mul_of_nonneg_left (hunit v hv.le) (sq_nonneg t)
+    _ = _ := mul_comm _ _
+
+/-- A finite list of phases and supporting coordinate balls, chosen for the
+metric, corrects every nearby smooth symmetric tensor on each later immersion. -/
+theorem exists_fixed_metric_correction_scheme
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    (hn : 3 ≤ n) (g : Draft.Metric n M) :
+    ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧
+      ∀ H : Phase1.CovariantTwoTensorField n M, Phase1.IsSmoothSymmetricTensor H →
+        (∀ x v, |H x v v - g.inner x v v| ≤ ρ * g.inner x v v) →
+        ∀ P : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ P →
+          (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) P x)) →
+          ∀ σ : ℝ, 0 ≤ σ → ∀ ε : ℝ, 0 < ε →
+          ∃ Q : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ Q ∧
+            (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) Q x)) ∧
+            (∀ x, ‖Q x-P x‖ ≤ ε) ∧
+            (∀ x v, |inducedMetric (I := 𝓘(ℝ,E n)) Q x v v -
+              inducedMetric (I := 𝓘(ℝ,E n)) P x v v - σ^2 * H x v v| ≤
+              ε * g.inner x v v) ∧
+            ∀ x v, inducedMetric (I := 𝓘(ℝ,E n)) (Q-P) x v v ≤
+              (C*σ+ε)^2 * g.inner x v v := by
+  classical
+  let e (p : M) := chartAt (E n) p
+  have hrad (p : M) : ∃ r > (0 : ℝ), Metric.ball (e p p) r ⊆ (e p).target :=
+    Metric.isOpen_iff.mp (e p).open_target _ ((e p).map_source (mem_chart_source _ _))
+  choose r hr hball using hrad
+  let V (p : M) := (e p).source ∩ (e p) ⁻¹' Metric.ball (e p p) (r p/2)
+  have hV (p : M) : V p ∈ 𝓝 p :=
+    ((e p).isOpen_inter_preimage Metric.isOpen_ball).mem_nhds
+      ⟨mem_chart_source _ _, Metric.mem_ball_self (half_pos (hr p))⟩
+  obtain ⟨m,c,U,φ,ρ,hρ,hchart,hdecomp⟩ := exists_fixed_positive_metric_dictionary g V hV
+  let D := Real.sqrt (m : ℝ) * Real.sqrt 2
+  have hD : 0 ≤ D := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  refine ⟨min 1 ρ, 1+D, lt_min zero_lt_one hρ, add_pos_of_pos_of_nonneg zero_lt_one hD, ?_⟩
+  intro H hH hclose P hP hi σ hσ ε hε
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  have hg (x : M) (v : TangentSpace 𝓘(ℝ,E n) x) : g.inner x v v = ‖v‖^2 :=
+    real_inner_self_eq_norm_sq v
+  have hgn (x : M) (v : TangentSpace 𝓘(ℝ,E n) x) : 0 ≤ g.inner x v v := by
+    rw [hg]; exact sq_nonneg _
+  obtain ⟨a,ha,hrec⟩ := hdecomp H hH (fun x v ↦
+    (hclose x v).trans (mul_le_mul_of_nonneg_right (min_le_right _ _) (hgn x v)))
+  let b (j : Fin m) (x : M) := σ * a j x
+  have hb (j : Fin m) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (b j) :=
+    contMDiff_const.mul (ha j).1
+  have hbs (j : Fin m) : tsupport (b j) ⊆ V (c j) := by
+    have hs : tsupport (b j) ⊆ tsupport (a j) := tsupport_mul_subset_right
+    exact hs.trans ((ha j).2.2.trans (fun x hx ↦ ((hchart j).2.1 hx).1))
+  have hφ (j : Fin m) : ContMDiffOn 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (φ j) (V (c j)) :=
+    (hchart j).2.2.mono Set.inter_subset_left
+  obtain ⟨Q,hQ,hQi,hpos,hdQ,hmQ⟩ := exists_fixed_family_metric_correction g
+    (show n + 2 ≤ 2*n-1 by omega) (fun j : Fin m ↦ e (c j))
+    (fun j ↦ IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ,E n)) (n := ∞) (c j))
+    (fun j ↦ e (c j) (c j)) (fun j ↦ r (c j)/2) (fun j ↦ r (c j))
+    (fun j ↦ ⟨half_pos (hr _), half_lt_self (hr _), hball _⟩)
+    id φ hφ b hb hbs P hP hi hε
+  have hsum (x : M) (v : TangentSpace 𝓘(ℝ,E n) x) :
+      ∑ j, (b j x)^2 * mvfderiv 𝓘(ℝ,E n) (φ j) x v * mvfderiv 𝓘(ℝ,E n) (φ j) x v =
+        σ^2 * H x v v := by
+    rw [hrec, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp only [b]
+    ring
+  have hcost (x : M) (v : TangentSpace 𝓘(ℝ,E n) x) (hv : ‖v‖ ≤ 1) :
+      ‖mvfderiv 𝓘(ℝ,E n) (Q-P) x v‖ ≤ (1+D)*σ+ε := by
+    have hHmax : H x v v ≤ 2 := by
+      have hc := (abs_le.mp (hclose x v)).2
+      have hc' := mul_le_mul_of_nonneg_right (min_le_left (1:ℝ) ρ) (hgn x v)
+      rw [one_mul] at hc'
+      rw [hg x v] at hc hc'
+      have hs : ‖v‖^2 ≤ 1 := by simpa using pow_le_pow_left₀ (norm_nonneg v) hv 2
+      linarith
+    have hprice := metric_dictionary_derivative_budget a φ H hrec x v
+    rw [Fintype.card_fin] at hprice
+    have htotal : (∑ j, |a j x * mvfderiv 𝓘(ℝ,E n) (φ j) x v|) ≤ D :=
+      hprice.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hHmax) (Real.sqrt_nonneg _))
+    have hfact : (∑ j, |b j x * mvfderiv 𝓘(ℝ,E n) (φ j) x v|) =
+        σ * ∑ j, |a j x * mvfderiv 𝓘(ℝ,E n) (φ j) x v| := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j _
+      change |(σ * a j x) * _| = _
+      rw [mul_assoc, abs_mul, abs_of_nonneg hσ]
+    have hd := hdQ x v hv
+    rw [hfact] at hd
+    have hh := mul_le_mul_of_nonneg_left htotal hσ
+    nlinarith only [hd, hh, hσ]
+  refine ⟨Q,hQ,hQi,hpos,?_,?_⟩
+  · intro x v
+    let δ (w : TangentSpace 𝓘(ℝ,E n) x) :=
+      |inducedMetric (I := 𝓘(ℝ,E n)) Q x w w -
+       inducedMetric (I := 𝓘(ℝ,E n)) P x w w - σ^2 * H x w w|
+    have hsc (t : ℝ) (w : TangentSpace 𝓘(ℝ,E n) x) : δ (t • w) = t^2 * δ w := by
+      have hQsc : inducedMetric (I := 𝓘(ℝ,E n)) Q x (t • w) (t • w) =
+          t^2 * inducedMetric (I := 𝓘(ℝ,E n)) Q x w w := by
+        simp [map_smul, smul_eq_mul, pow_two, mul_assoc]
+      have hPsc : inducedMetric (I := 𝓘(ℝ,E n)) P x (t • w) (t • w) =
+          t^2 * inducedMetric (I := 𝓘(ℝ,E n)) P x w w := by
+        simp [map_smul, smul_eq_mul, pow_two, mul_assoc]
+      have hHsc : H x (t • w) (t • w) = t^2 * H x w w := by
+        simp [map_smul, smul_eq_mul, pow_two, mul_assoc]
+      dsimp only [δ]
+      rw [hQsc,hPsc,hHsc,show t^2 * inducedMetric (I := 𝓘(ℝ,E n)) Q x w w -
+          t^2 * inducedMetric (I := 𝓘(ℝ,E n)) P x w w - σ^2 * (t^2 * H x w w) =
+          t^2 * (inducedMetric (I := 𝓘(ℝ,E n)) Q x w w -
+            inducedMetric (I := 𝓘(ℝ,E n)) P x w w - σ^2 * H x w w) by ring,
+        abs_mul, abs_of_nonneg (sq_nonneg t)]
+    have hunit (w : TangentSpace 𝓘(ℝ,E n) x) (hw : ‖w‖ ≤ 1) : δ w ≤ ε := by
+      have hh := hmQ x w w hw hw
+      rwa [hsum] at hh
+    rw [hg]
+    exact correction_bound_from_unit_vectors δ ε hsc hunit v
+  · intro x v
+    let B := inducedMetric (I := 𝓘(ℝ,E n)) (Q-P) x
+    have hsc (t : ℝ) (w : TangentSpace 𝓘(ℝ,E n) x) : B (t • w) (t • w) = t^2 * B w w := by
+      simp [map_smul, smul_eq_mul, pow_two, mul_assoc]
+    have hunit (w : TangentSpace 𝓘(ℝ,E n) x) (hw : ‖w‖ ≤ 1) : B w w ≤ ((1+D)*σ+ε)^2 := by
+      change inner ℝ (mvfderiv 𝓘(ℝ,E n) (Q-P) x w) (mvfderiv 𝓘(ℝ,E n) (Q-P) x w) ≤ _
+      rw [real_inner_self_eq_norm_sq]
+      exact pow_le_pow_left₀ (norm_nonneg _) (hcost x w hw) _
+    rw [hg]
+    exact correction_bound_from_unit_vectors (fun w ↦ B w w) _ hsc hunit v
+
+
+open CriticalEmbedding.Phase1
+
+/-- The original H2 contract for the same C¹ isometric reference map.
+The constants precede the target metric and the requested final accuracy. -/
+theorem approximationContract_of_c1Realizes {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [CompactSpace M] [T2Space M] (hn : 3 ≤ n) (g : Draft.Metric n M)
+    {f : M → E (2*n-1)} (hf : Draft.c1Realizes g f) :
+    Draft.approximationContract g f := by
+  intro L₀ hL₀
+  obtain ⟨ρ, K, hρ, hK, correct⟩ := exists_fixed_metric_correction_scheme hn g
+  let r := min ρ 1
+  have hr : 0 < r := lt_min hρ zero_lt_one
+  have hrρ : r ≤ ρ := min_le_left _ _
+  obtain ⟨σ₀, C₀, hσ₀, hC₀, seed⟩ :=
+    exists_normalized_reference_contraction g hf (show 0 < r/4 by positivity)
+  let k := Real.sqrt (1 + 4*L₀/r)
+  have hkarg : 0 < 1 + 4*L₀/r :=
+    add_pos_of_pos_of_nonneg zero_lt_one (div_nonneg (mul_nonneg (by norm_num) hL₀) hr.le)
+  have hk : 0 < k := Real.sqrt_pos.mpr hkarg
+  have hk2 : k^2 = 1 + 4*L₀/r := Real.sq_sqrt hkarg.le
+  have hkr : r * (k^2-1) = 4*L₀ := by
+    rw [hk2]
+    field_simp [hr.ne'] <;> ring
+  have hL : L₀ ≤ (r/4)*k^2 := by nlinarith
+  let S := C₀*k^2
+  let R := K*k+1
+  let C := 2*(S+R)
+  have hS : 0 ≤ S := mul_nonneg hC₀.le (sq_nonneg k)
+  have hR : 1 ≤ R := by dsimp [R]; linarith [mul_nonneg hK.le hk.le]
+  have hC : 0 < C := by dsimp [C]; linarith
+  let A₀ := min 1 (σ₀/k)
+  have hA₀ : 0 < A₀ := lt_min zero_lt_one (div_pos hσ₀ hk)
+  refine ⟨A₀, C, hA₀, hC, ?_⟩
+  intro A hA hAA₀ t ht η hη
+  have hA1 : A < 1 := lt_of_lt_of_le hAA₀ (min_le_left _ _)
+  have hAs : A < σ₀/k := lt_of_lt_of_le hAA₀ (min_le_right _ _)
+  have hA2 : A^2 ≤ A := sq_le_self hA.le hA1.le
+  let σ := k*A
+  have hσ : 0 < σ := mul_pos hk hA
+  have hσsmall : σ < σ₀ := by
+    simpa only [σ, mul_comm] using (lt_div_iff₀ hk).mp hAs
+  have hs : 0 < σ^2 := sq_pos_of_pos hσ
+  obtain ⟨P, hP, hPi, hPmetric, hPpos, hPdiff⟩ := seed σ hσ hσsmall
+  obtain ⟨B, hB, hBgram⟩ := exists_smooth_height_gram P hP
+  let b := min (η/4) (r*σ^2/4)
+  have hb : 0 < b := lt_min (by positivity) (by positivity)
+  have hbη : b ≤ η/4 := min_le_left _ _
+  have hbr : b ≤ r*σ^2/4 := min_le_right _ _
+  let ε := min (A^2) (b/2)
+  have hε : 0 < ε := lt_min (sq_pos_of_pos hA) (half_pos hb)
+  have hεA : ε ≤ A^2 := min_le_left _ _
+  have hεb : ε ≤ b/2 := min_le_right _ _
+  let H : CovariantTwoTensorField n M := (σ^2)⁻¹ • (t.inner - B - b • g.inner)
+  have hbg : IsSmoothSymmetricTensor (b • g.inner) :=
+    ⟨fun x => ⟨fun v w => by
+      change b*g.inner x v w = b*g.inner x w v
+      rw [g.symm x v w]⟩, g.contMDiff.const_smul_section⟩
+  have hH : IsSmoothSymmetricTensor H := by
+    refine ⟨fun x => ⟨fun v w => ?_⟩, ?_⟩
+    · change (σ^2)⁻¹*(t.inner x v w-B x v w-b*g.inner x v w) =
+        (σ^2)⁻¹*(t.inner x w v-B x w v-b*g.inner x w v)
+      have hswap : B x v w = B x w v := (hB.1 x).eq v w
+      rw [t.symm x v w, hswap, g.symm x v w]
+    · exact ((t.contMDiff.sub_section hB.2).sub_section hbg.2).const_smul_section
+  have hHprod (x : M) (v w : TangentSpace 𝓘(ℝ, E n) x) :
+      σ^2*H x v w = t.inner x v w - inducedMetric (I := 𝓘(ℝ, E n)) P x v w -
+        b*g.inner x v w := by
+    change σ^2*((σ^2)⁻¹*(t.inner x v w-B x v w-b*g.inner x v w)) = _
+    rw [← mul_assoc, mul_inv_cancel₀ hs.ne', one_mul, hBgram]
+  have hg (x : M) (v : TangentSpace 𝓘(ℝ, E n) x) : 0 ≤ g.inner x v v := by
+    by_cases hv : v = 0
+    · simp [hv]
+    · exact (g.pos x v hv).le
+  have hHnear : ∀ x v, |H x v v - g.inner x v v| ≤ ρ*g.inner x v v := by
+    intro x v
+    have hsize : L₀*A^2*g.inner x v v ≤ (r/4)*σ^2*g.inner x v v := calc
+      _ = L₀*(A^2*g.inner x v v) := by ring
+      _ ≤ ((r/4)*k^2)*(A^2*g.inner x v v) :=
+        mul_le_mul_of_nonneg_right hL (mul_nonneg (sq_nonneg A) (hg x v))
+      _ = _ := by dsimp [σ]; ring
+    have hbsize : b*g.inner x v v ≤ (r/4)*σ^2*g.inner x v v := by
+      convert mul_le_mul_of_nonneg_right hbr (hg x v) using 1 <;> ring
+    have hbnon : 0 ≤ b*g.inner x v v := mul_nonneg hb.le (hg x v)
+    have hrnon : 0 ≤ r*σ^2*g.inner x v v :=
+      mul_nonneg (mul_nonneg hr.le hs.le) (hg x v)
+    have ht' := abs_le.mp (ht x v)
+    have hp' := abs_le.mp (hPmetric x v)
+    have hid := hHprod x v v
+    have hclose : |H x v v-g.inner x v v| ≤ r*g.inner x v v := by
+      apply abs_le.mpr
+      constructor
+      · apply (mul_le_mul_iff_right₀ hs).mp
+        nlinarith only [hid, ht'.1, ht'.2, hp'.1, hp'.2, hsize, hbsize, hbnon, hrnon]
+      · apply (mul_le_mul_iff_right₀ hs).mp
+        nlinarith only [hid, ht'.1, ht'.2, hp'.1, hp'.2, hsize, hbsize, hbnon, hrnon]
+    exact hclose.trans (mul_le_mul_of_nonneg_right hrρ (hg x v))
+  obtain ⟨Q, hQ, hQi, hQpos, hQmetric, hQdiff⟩ :=
+    correct H hH hHnear P hP hPi σ hσ.le ε hε
+  refine ⟨Q, hQ, hQi, ?_, ?_, ?_⟩
+  · intro x v hv
+    have hgv : 0 < g.inner x v v := g.pos x v hv
+    have herr := hQmetric x v
+    have hid : inducedMetric (I := 𝓘(ℝ, E n)) Q x v v -
+        inducedMetric (I := 𝓘(ℝ, E n)) P x v v - σ^2*H x v v =
+        -(t.inner x v v - inducedMetric (I := 𝓘(ℝ, E n)) Q x v v - b*g.inner x v v) := by
+      rw [hHprod]
+      ring
+    rw [hid, abs_neg] at herr
+    have heps := mul_le_mul_of_nonneg_right hεb hgv.le
+    have hsmall := mul_le_mul_of_nonneg_right hbη hgv.le
+    have hbp := mul_pos hb hgv
+    have hηg := mul_pos hη hgv
+    have hlo := (abs_le.mp herr).1
+    have hhi := (abs_le.mp herr).2
+    constructor <;> dsimp only
+    · nlinarith
+    · nlinarith
+  · intro x
+    have hSC : 1+S ≤ C := by dsimp [C]; linarith
+    calc
+      ‖Q x-f x‖ = ‖(Q x-P x)+(P x-f x)‖ := congrArg norm (by abel)
+      _ ≤ ‖Q x-P x‖+‖P x-f x‖ := norm_add_le _ _
+      _ ≤ ε+C₀*σ^2 := add_le_add (hQpos x) (hPpos x)
+      _ ≤ (1+S)*A^2 := by dsimp [S, σ]; nlinarith
+      _ ≤ (1+S)*A := mul_le_mul_of_nonneg_left hA2 (by linarith)
+      _ ≤ C*A := mul_le_mul_of_nonneg_right hSC hA.le
+  · intro x v
+    have hSd : C₀*σ^2 ≤ S*A := calc
+      _ = S*A^2 := by dsimp [S, σ]; ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left hA2 hS
+    have hRd : K*σ+ε ≤ R*A := by
+      have heA : ε ≤ A := hεA.trans hA2
+      dsimp [R, σ]
+      nlinarith
+    have hRn : 0 ≤ K*σ+ε := add_nonneg (mul_nonneg hK.le hσ.le) hε.le
+    have hSn : 0 ≤ C₀*σ^2 := mul_nonneg hC₀.le hs.le
+    have hfirst := hQdiff x v
+    have hsecond := hPdiff x v
+    change inner ℝ (mvfderiv 𝓘(ℝ, E n) (Q-P) x v)
+      (mvfderiv 𝓘(ℝ, E n) (Q-P) x v) ≤ _ at hfirst
+    change inner ℝ (mvfderiv 𝓘(ℝ, E n) (P-f) x v)
+      (mvfderiv 𝓘(ℝ, E n) (P-f) x v) ≤ _ at hsecond
+    rw [real_inner_self_eq_norm_sq] at hfirst hsecond
+    have hfirst' := hfirst.trans (mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ hRn hRd 2) (hg x v))
+    have hsecond' := hsecond.trans (mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ hSn hSd 2) (hg x v))
+    have hsplit : Q-f = (Q-P)+(P-f) := by funext y; change _-_=(_-_)+(_-_); abel
+    have hdQP : MDifferentiableAt 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n-1)) (Q-P) x :=
+      (hQ.sub hP).mdifferentiableAt (by simp)
+    have hdPf : MDifferentiableAt 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n-1)) (P-f) x :=
+      ((hP.of_le (by simp : (1 : ℕ∞ω) ≤ ∞)).sub hf.1).mdifferentiableAt one_ne_zero
+    change inner ℝ (mvfderiv 𝓘(ℝ, E n) (Q-f) x v)
+      (mvfderiv 𝓘(ℝ, E n) (Q-f) x v) ≤ _
+    rw [real_inner_self_eq_norm_sq, hsplit, mvfderiv_add hdQP hdPf, ContinuousLinearMap.add_apply]
+    let X := mvfderiv 𝓘(ℝ, E n) (Q-P) x v
+    let Y := mvfderiv 𝓘(ℝ, E n) (P-f) x v
+    have hn : ‖X+Y‖^2 ≤ 2*‖X‖^2+2*‖Y‖^2 := by
+      have ht := pow_le_pow_left₀ (norm_nonneg (X+Y)) (norm_add_le X Y) 2
+      nlinarith [sq_nonneg (‖X‖-‖Y‖)]
+    have hcoef : 2*R^2+2*S^2 ≤ C^2 := by
+      have hrs : 0 ≤ R*S := mul_nonneg (by linarith) hS
+      dsimp [C]
+      nlinarith [sq_nonneg R, sq_nonneg S]
+    calc
+      ‖X+Y‖^2 ≤ 2*‖X‖^2+2*‖Y‖^2 := hn
+      _ ≤ 2*((R*A)^2*g.inner x v v)+2*((S*A)^2*g.inner x v v) := by
+        nlinarith [hfirst', hsecond']
+      _ = (2*R^2+2*S^2)*(A^2*g.inner x v v) := by ring
+      _ ≤ C^2*(A^2*g.inner x v v) :=
+        mul_le_mul_of_nonneg_right hcoef (mul_nonneg (sq_nonneg A) (hg x v))
+      _ = (C*A)^2*g.inner x v v := by ring
 
 end CriticalEmbedding.Reference
