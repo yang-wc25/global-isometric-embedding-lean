@@ -118,7 +118,7 @@ structure InstalledIntegerTable (pos : 0 < n) (Cdrop : ℕ)
     (z : SparseIntegerCharacters n pos (Bank n) V Mark T Nmin) (m : MasterChoices n) : Prop where
   member : IsCandidatePair pos axis T Nmin z m
   direction : DirectedMasterFunding.Good m
-  prefix : Pass Cdrop pos name orig (Function.Embedding.inl : Original n I₀ V U ↪ _) reserve A coords f₀ b t
+  «prefix» : Pass Cdrop pos name orig (Function.Embedding.inl : Original n I₀ V U ↪ _) reserve A coords f₀ b t
     (layout m) z.actualShift (z.integerRead axis)
   rows : rewrittenRowsGood (I := I)
     (restoredScalarList pos axis z m name ρ θ (affineGlobalField A f₀ (coords t))) name (fun a => tsupport (sw a))
@@ -221,7 +221,14 @@ theorem ae_installed_integer_geometry (pos : 0 < n) (htail : 6400*(2048+1) ≤ n
   obtain ⟨z,m,pair,hz,hm,hpass,hrows,hgraphs⟩ := hchoose w ρ (fun e => raw (.inr (.inl e))) θ
     (fun a j => raw (.inr (.inr (a,j)))) prog.smooth (fun _ => hraw _) hθs (fun _ _ => hraw _)
     (fun a => tsupport (sw a)) (fun _ => isClosed_tsupport _) (J ∩ V₀) (hJ.inter hV₀) ⟨hj,hbase⟩ hsp good
-  refine ⟨z,m,hz.1,pair,hm,hpass,hrows,?_,keep z m hz.2,hgraphs⟩
+  refine ⟨z,m,hz.1,{
+    member := pair
+    direction := hm
+    «prefix» := hpass
+    rows := hrows
+    metric := ?_
+    donor := keep z m hz.2
+    graph := hgraphs }⟩
   obtain ⟨i,j,hi,hj⟩ := pair
   rw [hi,hj]
   exact hmetric i j ρ hρ θ hθ c (num u) sf prog (hl.1 θ hθ)
@@ -249,19 +256,31 @@ theorem elect_installed_integer_geometry (pos : 0 < n) (htail : 6400*(2048+1) �
   let Δ := extendedDegree (oldDegree n)
   let K := 10000*(Δ+1)
   let E₀ := Edge (oldIncidence pos)
-  let S (j : Type*) [Fintype j] := {w : CharacterNumbers n U V (Bank n) | smallNumericalRegisters (J := j) K w}
+  let original : Set (CharacterNumbers n U V (Bank n)) :=
+    {w | smallNumericalRegisters (J := Free n I₀) K w}
+  let padded : Set (CharacterNumbers n U V (Bank n)) :=
+    {w | smallNumericalRegisters (J := Free n (I₀ ⊕ E₀)) K w}
   have htail : sparseCommonTail C ≤ n := (le_max_left _ _).trans hg
   have hcap : (absoluteSmallPivotRegisterCapacity C).choose ≤ n := by dsimp [sparseCommonTail] at htail; omega
   have hΔ : Δ ≤ C*(Nat.sqrt n+1) := (retained_extendedDegree pos).trans (Nat.mul_le_mul_right _ (by norm_num [C]))
   have hK : K ≤ selectedRegisterWidth n := ((absoluteSmallPivotRegisterCapacity C).choose_spec n hcap Δ hΔ).trans (min_le_left _ _)
-  have cap {A : Type*} [Fintype A] (i : Fin (selectedRegisterWidth n) ↪ A) : K ≤ Fintype.card A :=
-    hK.trans (by simpa using Fintype.card_le_of_injective i i.injective)
-  let W₀ := W ∩ S (Free n I₀)
-  have h₀ : IsOpen W₀ := hW.inter (smallNumericalRegisters_open _)
-  have hn₀ := smallNumericalRegisters_in_open (J := Free n I₀) K (cap u₀) (cap v₀) (cap v₀) W hW hne
-  let W₁ := W₀ ∩ S (Free n (I₀ ⊕ E₀))
-  have h₁ : IsOpen W₁ := h₀.inter (smallNumericalRegisters_open _)
-  obtain ⟨z,hz⟩ := smallNumericalRegisters_in_open (J := Free n (I₀ ⊕ E₀)) K (cap u₀) (cap v₀) (cap v₀) W₀ h₀ hn₀
+  have enoughU : K ≤ Fintype.card U := hK.trans (by
+    simpa only [Fintype.card_fin] using Fintype.card_le_of_injective u₀ u₀.injective)
+  have enoughV : K ≤ Fintype.card V := hK.trans (by
+    simpa only [Fintype.card_fin] using Fintype.card_le_of_injective v₀ v₀.injective)
+  let W₀ := W ∩ original
+  have originalOpen : IsOpen original := smallNumericalRegisters_open K
+  have h₀ : IsOpen W₀ := hW.inter originalOpen
+  have hn₀ : W₀.Nonempty := smallNumericalRegisters_in_open
+    (O := OldLine n) (U := U) (A := Bank n) (L := V) (B := Bank n) (R := V)
+    (J := Free n I₀) K enoughU enoughV enoughV W hW hne
+  let W₁ := W₀ ∩ padded
+  have paddedOpen : IsOpen padded := smallNumericalRegisters_open K
+  have h₁ : IsOpen W₁ := h₀.inter paddedOpen
+  have hn₁ : W₁.Nonempty := smallNumericalRegisters_in_open
+    (O := OldLine n) (U := U) (A := Bank n) (L := V) (B := Bank n) (R := V)
+    (J := Free n (I₀ ⊕ E₀)) K enoughU enoughV enoughV W₀ h₀ hn₀
+  obtain ⟨z,hz⟩ := hn₁
   have nh : (num ⁻¹' W₁).Nonempty := ⟨num.symm z,by simpa using hz⟩
   have freq := frequently_ae_mem_iff.mpr (((h₁.preimage num.continuous).measure_pos volume nh).ne')
   obtain ⟨u,hu,hglobal⟩ := (freq.and_eventually main).exists
