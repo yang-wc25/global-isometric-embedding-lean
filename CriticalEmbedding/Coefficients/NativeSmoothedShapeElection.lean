@@ -20282,7 +20282,7 @@ private theorem ReachedGaussianPartition.charged_grid_magnitude_bound (order p J
 /-- All observations of the actual primary fields, at their coarse and fine return
 widths. The count and the velocity prices use the same finite register. Only active
 supports contribute, and the zero Fourier mean carries zero velocity. -/
-theorem ReachedGaussianPartition.charged_grid_observed_velocity_window [DecidableEq L]
+theorem ReachedGaussianPartition.charged_grid_observed_velocity_window_and_cover [DecidableEq L]
     (order p N J sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
     {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
@@ -20309,7 +20309,9 @@ theorem ReachedGaussianPartition.charged_grid_observed_velocity_window [Decidabl
     ∃src:Fin U.weight.count→FixedGaussianMaterial site,
       let phase:=chargedPhaseRegister src other
       let observed:=site.withMaterialPhases phase wave
-      ∀k≤N,∀chart:ℝ≥0,
+      ∃cover:MixedPrimaryCover observed U,cover.countRate=count.coefficient ∧
+        cover.loss=count.loss*⟨par.β,par.beta_pos.le⟩ ∧
+        ∀k≤N,∀chart:ℝ≥0,
         returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k≤chart →
         ∀y:ℝ,(y=blockExponent stage ∨ y=blockExponent stage+2*par.β)→∀o:L,∀z∈site.obs o,
           let v:{t:ℝ//0<t}:=⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
@@ -20321,7 +20323,12 @@ theorem ReachedGaussianPartition.charged_grid_observed_velocity_window [Decidabl
     order p N sheets angles C par band small step spacing w within bumps siteSmall sheetBound cut rate value
     positive early admitted atoms angleBound other later
   refine ⟨src,?_⟩
-  intro phase observed k grade chart chartBound y receiver o z hz v
+  intro phase observed
+  let originalCover : MixedPrimaryCover observed U :=
+    ⟨cover.source,cover.body,cover.primary,cover.closed,cover.realBody,cover.imagBody,
+      cover.label,cover.countRate,cover.loss,cover.count⟩
+  refine ⟨originalCover,countEq,lossEq,?_⟩
+  intro k grade chart chartBound y receiver o z hz v
   let layout := Σj:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin 1 × Fin (atoms j.1 j.2).count
   let enum : Fin U.weight.count ≃ layout := (Fintype.equivFin layout).symm
   let room := fun a:Fin U.weight.count=>(enum a).1.1
@@ -20435,6 +20442,112 @@ theorem ReachedGaussianPartition.charged_grid_observed_velocity_window [Decidabl
     simp [list,nsmul_eq_mul]
   rw [total]
   exact countPaid.mul site.positive (Real.rpow_pos_of_pos site.positive _) single
+
+/-- All observations of the actual primary fields, at their coarse and fine return
+widths. The count and the velocity prices use the same finite register. Only active
+supports contribute, and the zero Fourier mean carries zero velocity. -/
+theorem ReachedGaussianPartition.charged_grid_observed_velocity_window [DecidableEq L]
+    (order p N J sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
+    (w:{s:ℝ//0<s}) (within:Real.sqrt (site.amplitude^x)≤(w:ℝ)) (bumps:E₀.PhysicalBumps R w)
+    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate) (early:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (admitted:∀i a,E₀.admitsBand R order par x site.amplitude i a)
+    (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleBound:∀i l,(atoms i l).count≤angles) (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ)
+    (fees:ℕ→ℝ×ℝ) (μcap sheetCap:ℝ≥0) (lawBound:∀i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤μcap)
+    (sheetMass:∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤sheetCap)
+    (paid:∀(i:↥E₀.labels) a j, j≤p→WeightedJetBound (J-j) w (E₀.equation R i).domain
+      (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fees j).2) :
+    let d : {s:ℝ//0<s} := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let prim := fun i => E₀.chargedGridPrimary R order p C par band i d step
+    let U : MixedPhysicalWeight (ℕ⊕ℕ) n M := ⟨originalSiteLatticeWeight atoms prim (fun _=>(d:ℝ)^2),sampledPrimaryLabel⟩
+    let mass:ℝ≥0 := ⟨Real.sqrt μcap,Real.sqrt_nonneg _⟩
+    let material:ℝ≥0 := ⟨Real.sqrt ((sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees),Real.sqrt_nonneg _⟩
+    let tariff := (2:ℝ)^(N+1)*materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)*
+      ((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    let count := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*angles) 2 2
+    let wave := chargedWaveRegister U.weight.count d later
+    ∃src:Fin U.weight.count→FixedGaussianMaterial site,
+      let phase:=chargedPhaseRegister src other
+      let observed:=site.withMaterialPhases phase wave
+      ∀k≤N,∀chart:ℝ≥0,
+        returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside k) k≤chart →
+        ∀y:ℝ,(y=blockExponent stage ∨ y=blockExponent stage+2*par.β)→∀o:L,∀z∈site.obs o,
+          let v:{t:ℝ//0<t}:=⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+          observed.observedVelocityWindow U o k v (sampledPrimarySeedRate count (mass*material)
+            tariff.toNNReal value.toNNReal chart N) (par.β+par.η) 0 z := by
+  intro d prim U mass material tariff count wave
+  obtain ⟨src,_,_,_,all⟩ := E₀.charged_grid_observed_velocity_window_and_cover R order p N J
+    sheets angles C par band small step spacing w within bumps siteSmall sheetBound cut rate value positive
+    early admitted atoms angleBound other later fees μcap sheetCap lawBound sheetMass paid
+  exact ⟨src,all⟩
+
+/-- Evaluate all three feedback receivers using the spatial seed book. The common
+parameters are fixed using unit numerical coefficients before the primary layout
+is selected. The subsequent slot count, mask tariff, density and frequencies
+supply the actual rate in the very same book. -/
+theorem ReachedGaussianPartition.charged_grid_priced_primary_receivers {codim₁:ℕ} {BIdx F₁:Type*}
+    [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
+    (dual : Module.Basis BIdx ℝ (StrongDual ℝ Model)) (normal : Module.Basis BIdx ℝ F₁)
+    (stage m order p J sheets angles:ℕ) (C:ℝ) (rates:Fin 3→MixedInverseRates) (costs:NativeGridSeedCosts)
+    (rate value:ℝ) (positive:0<rate) (μcap sheetCap:ℝ≥0) (fees:ℕ→ℝ×ℝ)
+    (w:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1)
+    (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (earlyGaussian:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (lawBound:∀i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤μcap)
+    (sheetMass:∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤sheetCap)
+    (paid:∀(i:↥E₀.labels) a j, j≤p→WeightedJetBound (J-j) w (E₀.equation R i).domain
+      (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fees j).2) :
+    let depth := nativeGridFeedbackDepth n stage
+    let H₀ := quarticFeedbackOrder m depth
+    let geometry : MixedPriceGeometry site.atlas := ⟨site.window,site.closed,site.inside⟩
+    let mass : ℝ≥0 := ⟨Real.sqrt μcap,Real.sqrt_nonneg _⟩
+    let intensity : ℝ≥0 := ⟨Real.sqrt ((sheetCap:ℝ)*physicalDensityPolynomialFee p 0 fees),Real.sqrt_nonneg _⟩
+    let tariff := (2:ℝ)^(H₀+1)*materialNativeAmplitudePrice site.atlas geometry (H₀+1)*
+      ((groundParameterMenu n rate value positive).positionPrice (H₀+1):ℝ)
+    let raw := spatialMomentGaussianSeedCosts costs site.atlas geometry stage m
+      (physicalMaterialOverlap (n:=n) M L*sheets) angles mass intensity tariff.toNNReal value.toNNReal
+    let start := spatialMomentGaussianSeedCosts costs site.atlas geometry stage m 1 1 1 1 1 1
+    let actual := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates raw
+    let fixed := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates start
+    let book := prepaidGridBook (κ:=ℕ⊕ℕ) (ι:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
+      (fun j=>(rates j).buffered) (raw.physicalAtlasPrices site.atlas site.window site.closed site.inside stage m)
+      (nativeGridCountRate L n)
+    actual=fixed ∧ ∀x:ℝ,∀band:x=blockExponent stage ∨ x=blockExponent stage+2*fixed.β,
+      let d:{t:ℝ//0<t}:=⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      (d:ℝ)≤w → (∀i a,E₀.admitsBand R order fixed x site.amplitude i a) →
+      ∀step:{t:ℝ//0<t},(step:ℝ)=(d:ℝ)*site.amplitude^fixed.β →
+      ∀atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀,
+        (∀i l,(atoms i l).count≤angles) → ∀(other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ),
+        let prim := fun i=>E₀.chargedGridPrimary R order p C fixed band i d step
+        let U : MixedPhysicalWeight (ℕ⊕ℕ) n M := ⟨originalSiteLatticeWeight atoms prim (fun _=>(d:ℝ)^2),sampledPrimaryLabel⟩
+        let wave := chargedWaveRegister U.weight.count d later
+        ∃src:Fin U.weight.count→FixedGaussianMaterial site,
+          let installed:=site.withMaterialPhases (chargedPhaseRegister src other) wave
+          ∃cover:MixedPrimaryCover installed U,cover.countRate=raw.primaryCount.coefficient ∧
+            cover.loss=raw.primaryCount.loss*⟨fixed.β,fixed.beta_pos.le⟩ ∧
+            ∀j:Fin 3,∀y:ℝ,(y=blockExponent stage ∨ y=blockExponent stage+2*fixed.β)→∀o:L,∀z∈site.obs o,
+              let v:{t:ℝ//0<t}:=⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+              installed.observedVelocityWindow U o (quarticFeedbackSourceOrder m depth j) v
+                (book.2 0) (fixed.β+fixed.η) 0 z := by
+  intro depth H₀ geometry mass intensity tariff raw start actual fixed book
+  have eqn : actual=fixed := original_spatial_moment_grid_parameters (Key₁:=ℕ⊕ℕ) (codim₁:=codim₁)
+    tensor dual normal site.atlas geometry stage m rates costs (physicalMaterialOverlap (n:=n) M L*sheets)
+    angles 1 1 mass intensity tariff.toNNReal value.toNNReal 1 1 1 1
+  refine ⟨eqn,?_⟩
+  intro x band d within admitted step spacing atoms angleBound other later prim U wave
+  obtain ⟨src,cover,countEq,lossEq,velocity⟩ := E₀.charged_grid_observed_velocity_window_and_cover R
+    order p H₀ J sheets angles C fixed band site.small step spacing w within bumps siteSmall sheetBound cut
+    rate value positive earlyGaussian admitted atoms angleBound other later fees μcap sheetCap lawBound sheetMass paid
+  refine ⟨src,cover,countEq,lossEq,?_⟩
+  intro j y bandY o z hz
+  exact velocity (quarticFeedbackSourceOrder m depth j) (quarticFeedbackSourceOrder_le m depth j)
+    (returnedVelocityAtlasBudget site.atlas site.window site.closed site.inside m depth)
+    (returnedVelocityAtlasBudget_covers site m depth j) y bandY o z hz
 
 section FixedSiteMomentPacket
 
