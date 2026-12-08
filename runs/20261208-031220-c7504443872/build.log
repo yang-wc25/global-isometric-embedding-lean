@@ -1,0 +1,483 @@
+$ lake build CriticalEmbedding.Reference.C1Approximation CriticalEmbedding.Reference.MetricDictionary
+[exit=0 duration=37.3s]
+⚠ [2858/2910] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2890/2910] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2897/2910] Replayed CriticalEmbedding.Reference.PrimitiveMetricIdentity
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2909/3095] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2916/3095] Replayed CriticalEmbedding.Reference.MetricReserve
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Analysis.LocallyConvex.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2917/3095] Replayed CriticalEmbedding.Convergence.Smoothing.ChartSmoothing
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:201:0: 'CriticalEmbedding.Convergence.Smoothing.exists_finite_chart_buffers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:203:0: 'CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.exists_chart_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:205:0: 'CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:206:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2918/3095] Replayed CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.tangentChartChange_eq_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:205:0: 'CriticalEmbedding.Convergence.Smoothing.formToChart_fromOtherChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:206:0: 'CriticalEmbedding.Convergence.Smoothing.formToChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:207:0: 'CriticalEmbedding.Convergence.Smoothing.formFromChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:208:0: 'CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:209:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2919/3095] Replayed CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:196:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_chartAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:197:0: 'CriticalEmbedding.Convergence.Smoothing.forwardChartFrame_chartAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:198:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_via_chartAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:199:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:200:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartFrame_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:201:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartFrame_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:202:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTransition_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:203:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2920/3095] Replayed CriticalEmbedding.Installation.NativeMetricBounds
+info: CriticalEmbedding/Installation/NativeMetricBounds.lean:122:0: 'CriticalEmbedding.Installation.inverseChartDifferential_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeMetricBounds.lean:123:0: 'CriticalEmbedding.Installation.continuousOn_native_metric_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeMetricBounds.lean:124:0: 'CriticalEmbedding.Installation.exists_native_metric_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativeMetricBounds.lean:125:0: 'CriticalEmbedding.Installation.exists_finite_native_metric_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2921/3095] Replayed CriticalEmbedding.Installation.Bridges
+warning: CriticalEmbedding/Installation/Bridges.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2922/3095] Replayed CriticalEmbedding.Installation.NativeResidual
+warning: CriticalEmbedding/Installation/NativeResidual.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/NativeResidual.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/NativeResidual.lean:100:0: 'CriticalEmbedding.Installation.fderiv_nativePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativeResidual.lean:101:0: 'CriticalEmbedding.Installation.native_inducedMetric_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativeResidual.lean:102:0: 'CriticalEmbedding.Installation.native_originalResidual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3609/3624] Replayed Initialization.Geometry.CoframeFreezing
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Topology.MetricSpace.ProperSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3611/3624] Replayed CriticalEmbedding.Installation.NativeJets
+warning: CriticalEmbedding/Installation/NativeJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/NativeJets.lean:159:0: 'CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeJets.lean:160:0: 'CriticalEmbedding.Installation.weightedJetBound_nativePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeJets.lean:161:0: 'CriticalEmbedding.Installation.exists_native_chart_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeJets.lean:163:0: 'CriticalEmbedding.Installation.exists_weightedJetBound_native_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3612/3624] Replayed CriticalEmbedding.Installation.SlowRadius
+info: CriticalEmbedding/Installation/SlowRadius.lean:137:0: 'CriticalEmbedding.Installation.exists_native_slow_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/SlowRadius.lean:138:0: 'CriticalEmbedding.Installation.exists_finite_native_slow_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/SlowRadius.lean:139:0: 'CriticalEmbedding.Installation.contDiffOn_slow_chart_metric_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/SlowRadius.lean:140:0: 'CriticalEmbedding.Installation.slow_chart_metric_defect_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3614/3624] Replayed CriticalEmbedding.Installation.NativeResidualJets
+warning: CriticalEmbedding/Installation/NativeResidualJets.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/NativeResidualJets.lean:102:0: 'CriticalEmbedding.Installation.initialSlowDefectCoordinates_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeResidualJets.lean:103:0: 'CriticalEmbedding.Installation.initialSlowDefectCoordinates_eq_native_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeResidualJets.lean:104:0: 'CriticalEmbedding.Installation.contDiffOn_initialSlowDefectCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeResidualJets.lean:105:0: 'CriticalEmbedding.Installation.exists_finite_initialSlowDefect_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3615/3624] Replayed CriticalEmbedding.Installation.NativeResidualNorm
+info: CriticalEmbedding/Installation/NativeResidualNorm.lean:138:0: 'CriticalEmbedding.Installation.norm_symmetric_bilinear_le_of_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeResidualNorm.lean:139:0: 'CriticalEmbedding.Installation.initialSlowDefectCoordinates_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeResidualNorm.lean:140:0: 'CriticalEmbedding.Installation.normalized_initialSlowDefectCoordinates_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeResidualNorm.lean:141:0: 'CriticalEmbedding.Installation.exists_finite_initialSlowDefect_all_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3638/3644] Replayed GlobalEmbedding.Offline.SquareCutoffNormalization
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.Algebra.LieGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.Algebra.Structures` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Topology.Algebra.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:347:0: 'GlobalEmbedding.Offline.reciprocalSquareRoot_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:348:0: 'GlobalEmbedding.Offline.one_le_squareCutoffSum_of_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:349:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:350:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_support_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:351:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_tsupport_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:352:0: 'GlobalEmbedding.Offline.exists_reciprocalSquareRoot_derivative_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:353:0: 'GlobalEmbedding.Offline.exists_reciprocalSquareRoot_composition_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:354:0: 'GlobalEmbedding.Offline.exists_squareNormalizedCutoff_derivative_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:355:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:356:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_hasCompactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:357:0: 'GlobalEmbedding.Offline.exists_uniform_squareNormalizedCutoffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3639/3644] Built GlobalEmbedding.Offline.PositiveFormTransport (3.8s)
+warning: src/Foundations/GlobalEmbedding/Offline/PositiveFormTransport.lean: imports `Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/PositiveFormTransport.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/PositiveFormTransport.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/PositiveFormTransport.lean:66:0: 'GlobalEmbedding.Offline.positive_quadratic_isometry_sum_squares' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/PositiveFormTransport.lean:67:0: 'GlobalEmbedding.Offline.positive_quadratic_isometry_of_finrank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/PositiveFormTransport.lean:68:0: 'GlobalEmbedding.Offline.positive_bilinear_isometry_of_finrank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3640/3644] Built GlobalEmbedding.Offline.EdgeRootBasis (6.5s)
+warning: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean: imports `Mathlib.Data.Fin.Tuple.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:485:0: 'GlobalEmbedding.Offline.weightedEdgeBilinForm_offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:486:0: 'GlobalEmbedding.Offline.weightedEdgeBilinForm_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:487:0: 'GlobalEmbedding.Offline.edgeBilinForm_restrict_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:488:0: 'GlobalEmbedding.Offline.sum_edge_forms_complete_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:489:0: 'GlobalEmbedding.Offline.sum_edge_forms_on_zeroSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:490:0: 'GlobalEmbedding.Offline.edgeCoefficientLinear_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:491:0: 'GlobalEmbedding.Offline.reconstructEdgeForm_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:492:0: 'GlobalEmbedding.Offline.edge_form_decomposition_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:493:0: 'GlobalEmbedding.Offline.normalizedEdgeForm_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:494:0: 'GlobalEmbedding.Offline.normalizedEdgeReconstruct_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:495:0: 'GlobalEmbedding.Offline.normalizedEdgeForm_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:496:0: 'GlobalEmbedding.Offline.normalizedEdgeReconstruct_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:497:0: 'GlobalEmbedding.Offline.normalizedEdgeCoefficient_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:498:0: 'GlobalEmbedding.Offline.zeroSumDotForm_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:499:0: 'GlobalEmbedding.Offline.normalizedEdgeCovector_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:500:0: 'GlobalEmbedding.Offline.card_edgePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/EdgeRootBasis.lean:501:0: 'GlobalEmbedding.Offline.finrank_zeroSumSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3641/3644] Built CriticalEmbedding.Reference.C1Approximation (7.0s)
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Const` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Topology.ContinuousMap.CompactlySupported` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean:47:12: `ext` did not consume the patterns `v`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: CriticalEmbedding/Reference/C1Approximation.lean:154:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/C1Approximation.lean:231:18: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: CriticalEmbedding/Reference/C1Approximation.lean:250:11: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Reference/C1Approximation.lean:263:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/C1Approximation.lean:264:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3642/3644] Built GlobalEmbedding.Offline.PositiveRankOneBasis (5.4s)
+warning: src/Foundations/GlobalEmbedding/Offline/PositiveRankOneBasis.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/PositiveRankOneBasis.lean:148:0: 'GlobalEmbedding.Offline.positive_rank_one_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3643/3644] Built GlobalEmbedding.Offline.ContinuousRankOneBasis (7.1s)
+warning: src/Foundations/GlobalEmbedding/Offline/ContinuousRankOneBasis.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/ContinuousRankOneBasis.lean:124:0: 'GlobalEmbedding.Offline.continuousBilinearForget_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ContinuousRankOneBasis.lean:125:0: 'GlobalEmbedding.Offline.positive_continuous_rank_one_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3644/3644] Built CriticalEmbedding.Reference.MetricDictionary (14s)
+warning: CriticalEmbedding/Reference/MetricDictionary.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricDictionary.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricDictionary.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:22:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Reference.metric_dictionary_derivative_budget`:
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, E n) ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:82:36: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:82:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:120:51: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:120:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:157:57: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:157:61: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:157:61: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:181:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:182:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:183:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:184:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:230:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:231:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:232:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:233:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:214:25: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CriticalEmbedding/Reference/MetricDictionary.lean:294:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (3644 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.55s]
+@CriticalEmbedding.Reference.exists_smooth_c1_approximation_supported_in_open : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace ℝ F] [CompleteSpace F] (f : E → F),
+  ContDiff ℝ 1 f →
+    HasCompactSupport f →
+      ∀ {U : Set E},
+        IsOpen U →
+          tsupport f ⊆ U →
+            ∀ {ε : ℝ},
+              0 < ε →
+                ∃ u,
+                  ContDiff ℝ (↑⊤) u ∧
+                    HasCompactSupport u ∧
+                      tsupport u ⊆ U ∧ (∀ (x : E), ‖u x - f x‖ < ε) ∧ ∀ (x : E), ‖fderiv ℝ u x - fderiv ℝ f x‖ < ε
+'CriticalEmbedding.Reference.exists_smooth_c1_approximation_supported_in_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Reference.exists_smooth_metric_c1_approximation : ∀ {n N : ℕ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] [CompactSpace M] [T2Space M]
+  (g : CriticalEmbedding.Reference.Draft.Metric n M) (f : M → CriticalEmbedding.E N),
+  ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E N)) 1 f →
+    ∀ {ε : ℝ},
+      0 < ε →
+        ∃ u,
+          ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E N))
+              (↑⊤) u ∧
+            (∀ (x : M), ‖u x - f x‖ < ε) ∧
+              ∀ (x : M) (v : TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x),
+                ‖((d% fun y => u y - f y) x) v‖ ≤ ε * √(((g.inner x) v) v)
+'CriticalEmbedding.Reference.exists_smooth_metric_c1_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Reference.metric_dictionary_derivative_budget : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (CriticalEmbedding.E n) M] [IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  {ι : Type u_2} [inst_3 : Fintype ι] (a φ : ι → M → ℝ) (H : CriticalEmbedding.Phase1.CovariantTwoTensorField n M),
+  (∀ (x : M) (v w : TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x),
+      ((H x) v) w = ∑ i, a i x ^ 2 * (d% (φ i) x) v * (d% (φ i) x) w) →
+    ∀ (x : M) (v : TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x),
+      ∑ i, |a i x * (d% (φ i) x) v| ≤ √↑(Fintype.card ι) * √(((H x) v) v)
+'CriticalEmbedding.Reference.metric_dictionary_derivative_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Reference.exists_fixed_positive_metric_dictionary : ∀ {n : ℕ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] [T2Space M] [CompactSpace M]
+  (g : CriticalEmbedding.Reference.Draft.Metric n M) (V : M → Set M),
+  (∀ (p : M), V p ∈ nhds p) →
+    ∃ m c U φ ρ,
+      0 < ρ ∧
+        (∀ (j : Fin m),
+            IsOpen (U j) ∧
+              U j ⊆ V (c j) ∩ (chartAt (CriticalEmbedding.E n) (c j)).source ∧
+                ContMDiffOn (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ ℝ) (↑⊤) (φ j)
+                  (chartAt (CriticalEmbedding.E n) (c j)).source) ∧
+          ∀ (H : CriticalEmbedding.Phase1.CovariantTwoTensorField n M),
+            CriticalEmbedding.Phase1.IsSmoothSymmetricTensor H →
+              (∀ (x : M) (v : TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x),
+                  |((H x) v) v - ((g.inner x) v) v| ≤ ρ * ((g.inner x) v) v) →
+                ∃ a,
+                  (∀ (j : Fin m),
+                      ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ ℝ) (↑⊤) (a j) ∧
+                        HasCompactSupport (a j) ∧ tsupport (a j) ⊆ U j) ∧
+                    ∀ (x : M) (v w : TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x),
+                      ((H x) v) w = ∑ j, a j x ^ 2 * (d% (φ j) x) v * (d% (φ j) x) w
+'CriticalEmbedding.Reference.exists_fixed_positive_metric_dictionary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
