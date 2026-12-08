@@ -47,19 +47,19 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
   (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -92,9 +92,9 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "MarkModel" => (IM.prod (𝓡∂ 1)).prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "Site" => RetainedSite n (D.beforePulse+1)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Numerical" => AllCoordinates n pos (RemainingRegister n) (MasterRegister n)
-local notation "Patch" e => MaterialKernelPatch D raw z m ρ sf θ d ds e δ C code (f := f)
+local notation "Patch" e => MaterialKernelPatch «D» raw z m ρ sf θ d ds e δ C code (f := f)
 local notation "D₄" => (n-1-96*96)
 local notation "Directions" => (Fin 4 → RealRowCoordinates Cov)
 local notation "Pivots" => (Fin 4 → Fin (Module.finrank ℝ Cov))
@@ -108,12 +108,12 @@ def OriginalFourRotation (e : ℝ) (ord : lo≤hi) (radius : OldLine n → M×�
   (∀ v : UnitMark,
     (∀ i,seedColumnEnergy (Ωat B radius ord (materialRawDecode q) v.1 i)=(Rads radius ord i v.1)^2) ∧
     (∀ i,3≤Module.finrank ℝ (Ωat B radius ord (materialRawDecode q) v.1 i).toLinearMap.range) ∧
-    Surjective (SmallEndpoint.weak D raw z m ρ sf θ d ds e δ C code f
+    Surjective (SmallEndpoint.weak «D» raw z m ρ sf θ d ds e δ C code f
       (fun i => columnCoordinates (Ωat B radius ord (materialRawDecode q) v.1 (ℓ.symm i))) (sprayMark ord v)) ∧
-    NativeCurrentKernelGraph D raw z m ρ sf θ d ds e δ C code (f := f) ord radius B (materialRawDecode q) v) ∧
+    NativeCurrentKernelGraph «D» raw z m ρ sf θ d ds e δ C code (f := f) ord radius B (materialRawDecode q) v) ∧
   (∀ k : Marks,(∀ i,3≤Module.finrank ℝ
     (materialSpray (f := f) radius B (materialRawDecode q) (k.1,k.2.2) i).toLinearMap.range) ∧
-    Surjective (materialCompression D raw z m ρ sf θ d ds e δ C code (f := f) radius B (materialRawDecode q) k)) ∧
+    Surjective (materialCompression «D» raw z m ρ sf θ d ds e δ C code (f := f) radius B (materialRawDecode q) k)) ∧
   ∃ centers : Finset ((M×Angles)×M),∃ (U : (↥centers) → Set ChartSpace)
     (μ : (↥centers) → ChartSpace → UnitMark) (L : (↥centers) → Type)
     (charts : ∀ j : ↥centers,L j → Patch e ord radius B (μ j)),
@@ -136,9 +136,9 @@ theorem elect_original_four_rotations_with_spray (ord : lo≤hi) (tail : 6400*(2
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (full : NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code)
+    (full : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code)
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
-    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η) :
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η) :
     ∃ t : ℝ,0<t ∧ ∀ e∈Ioc 0 t,∃ E : Endp e,
       ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
         (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
@@ -146,18 +146,18 @@ theorem elect_original_four_rotations_with_spray (ord : lo≤hi) (tail : 6400*(2
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
           (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
+            (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
               (fun i => radius i (y.1,y.2.val))))) ∧
-          NativePhysicalSprayAt D raw z m ρ sf θ d ds e δ C code (f := f) ord radius B ∧
+          NativePhysicalSprayAt «D» raw z m ρ sf θ d ds e δ C code (f := f) ord radius B ∧
           ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
             ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ,extra q ∧
-              OriginalFourRotation b D raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
-  have basic := NativeMainlineWindow.basic D raw z m ρ sf θ d ds b g lo hi δ C code full
-  have exactHeld := NativeBasicRankWindow.exact_held D raw z m ρ sf θ d ds b g lo hi δ C code basic
+              OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
+  have basic := NativeMainlineWindow.basic «D» raw z m ρ sf θ d ds b g lo hi δ C code full
+  have exactHeld := NativeBasicRankWindow.exact_held «D» raw z m ρ sf θ d ds b g lo hi δ C code basic
   obtain ⟨a,ha,fields⟩ := elect_original_kernel_graphs (seed := seed) (b := b) (g := g)
     ord (by omega) href imm hf hflag hsite hinner exactHeld
   obtain ⟨t₁,κ,h₁,hκ,floor⟩ :=
-    NativeExactHeldWindow.original_optional_floor D raw z sf ds b m ρ θ d g lo hi δ C code exactHeld
+    NativeExactHeldWindow.original_optional_floor «D» raw z sf ds b m ρ θ d g lo hi δ C code exactHeld
   obtain ⟨κf,_,paid⟩ := full
   obtain ⟨_,_,t₂,_,h₂,_,_,_,_,_,_,geometry⟩ := paid
   refine ⟨min a (min t₁ t₂),lt_min ha (lt_min h₁ h₂),?_⟩
@@ -177,7 +177,7 @@ theorem elect_original_four_rotations_with_spray (ord : lo≤hi) (tail : 6400*(2
   have zW : 0∈W := ⟨origin,by simpa only [Set.mem_preimage,map_zero,Metric.mem_ball,dist_self] using hs⟩
   let pick : Fin 2 ↪ Fin 96 := Fin.castLEEmb (by decide)
   obtain ⟨q,_,_,hq,hext,_,physical,rest⟩ :=
-    elect_material_four_frame_fiber (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
+    elect_material_four_frame_fiber (b := b) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ)
       (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := e) (δ := δ) (C := C) (code := code) (g := g)
       ord radius B atlas tail imm hf hflag hsite hκ cg cf numeric sw K O η installed allPivots pick
       extra good W hW zW
@@ -188,9 +188,9 @@ theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (full : NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code)
+    (full : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code)
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
-    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η) :
+    (installed : InstalledRewrittenSites (I := IM) pos «D».name raw numeric ρ sf θ sw K O d ds η) :
     ∃ t : ℝ,0<t ∧ ∀ e∈Ioc 0 t,∃ E : Endp e,
       ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
         (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
@@ -198,13 +198,13 @@ theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
           (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
+            (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
               (fun i => radius i (y.1,y.2.val))))) ∧
           ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
             ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ,extra q ∧
-              OriginalFourRotation b D raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
+              OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
   obtain ⟨t,ht,forCoupling⟩ := elect_original_four_rotations_with_spray
-    (D:=D) (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
     (d:=d) (ds:=ds) (δ:=δ) (C:=C) (code:=code) (seed := seed) (b := b) (g := g)
     ord tail href imm hf hflag hsite hinner full numeric sw K O η installed
   refine ⟨t,ht,?_⟩
