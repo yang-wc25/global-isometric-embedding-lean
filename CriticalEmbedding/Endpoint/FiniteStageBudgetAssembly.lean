@@ -152,8 +152,11 @@ theorem exists_finite_stage_metric_rows (A : BufferedScalarAtlas ι n M) (J m : 
     let sample := fun i : Fin m ↦ terminalObservation (stage i).origin (width i) (c a) s
     let O : Set X := ⋂ i : Fin m, (sample i) ⁻¹' (stage i).domain
     have continuousSample (i : Fin m) : Continuous (sample i) := by
-      dsimp only [sample,terminalObservation]
-      fun_prop
+      change Continuous (fun y : X => (width i : ℝ)⁻¹ • (c a - (stage i).origin) +
+        ((s : ℝ)/(width i : ℝ)) • y)
+      exact (continuous_const : Continuous (fun _ : X =>
+        (width i : ℝ)⁻¹ • (c a - (stage i).origin))).add
+          ((continuous_id : Continuous (fun y : X => y)).const_smul ((s : ℝ)/(width i : ℝ)))
     have openO : IsOpen O := isOpen_iInter_of_finite (fun i ↦ (stage i).openDomain.preimage (continuousSample i))
     have inside : {z} ⊆ O := by
       intro y hy
@@ -172,10 +175,12 @@ theorem exists_finite_stage_metric_rows (A : BufferedScalarAtlas ι n M) (J m : 
       openO inside toOpen toSample (fun i ↦ (stage i).metric)
     constructor
     · intro i k hk
-      simpa only [nativeScale,one_pow,one_mul,nativeInstallationStage,initialStageTolerance] using
+      simpa only [nativeScale,one_pow,one_mul,
+        _root_.CriticalEmbedding.Convergence.nativeInstallationStage,initialStageTolerance] using
         (each i).2.2 k hk z (Set.mem_singleton z)
     · intro k hk
-      simpa only [nativeScale,one_pow,one_mul,nativeInstallationStage] using combined.2.2 k hk z (Set.mem_singleton z)
+      simpa only [nativeScale,one_pow,one_mul,
+        _root_.CriticalEmbedding.Convergence.nativeInstallationStage] using combined.2.2 k hk z (Set.mem_singleton z)
   exact ⟨fun i hi a z hz k hk ↦ (atSample a z hz).1 ⟨i,hi⟩ k hk,fun a z hz ↦ (atSample a z hz).2⟩
 
 section Pulse

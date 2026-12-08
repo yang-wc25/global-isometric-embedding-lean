@@ -173,6 +173,12 @@ def fixedLabelReading (β : X) :
        map_smul' := by intro t q; ext x; simp
      } : CubicKernelCoordinates C.ker →ₗ[ℝ] CubicKernelCoordinates X →ₗ[ℝ] ℝ)).toContinuousLinearMap
 
+private theorem fixedLabelReading_apply (β : X) (q : CubicKernelCoordinates C.ker)
+    (v : CubicKernelCoordinates X) :
+    fixedLabelReading W C β q v =
+      kernelForm W C ((cubicKernelCoordinatesEquiv C.ker).symm q) β
+        ((cubicKernelCoordinatesEquiv X).symm v) := rfl
+
 /-- A fixed list of actual discrete labels, evaluated against ambient
 coordinates for the continued stresses and right vectors. -/
 def continuedCubicMatrix (β : J → X) (mask : J → ℝ) (σ : CubicRow κ → J)
@@ -188,9 +194,7 @@ theorem continuedCubicMatrix_entry (β : J → X) (mask : J → ℝ) (σ : Cubic
       mask (σ k) * (kernelForm W C ((cubicKernelCoordinatesEquiv C.ker).symm (q i.2.1))
         (β (σ k)) ((cubicKernelCoordinatesEquiv X).symm (v i.1)) *
       kernelForm W C ((cubicKernelCoordinatesEquiv C.ker).symm (q i.2.2)) (β (σ k)) (β (σ k))) := by
-  change _ * (_ * kernelForm W C _ _ ((cubicKernelCoordinatesEquiv X).symm
-    (cubicKernelCoordinatesEquiv X (β (σ k))))) = _
-  rw [LinearEquiv.symm_apply_apply]
+  simp only [continuedCubicMatrix,fixedLabelReading_apply,LinearEquiv.symm_apply_apply]
 
 theorem continuousAt_continuedCubicMinor (β : J → X) (mask : J → ℝ) (σ : CubicRow κ → J)
     {T : Type*} [TopologicalSpace T] (x : T)
@@ -223,6 +227,29 @@ theorem continuedCubicMatrix_at_frames (β : J → X) (mask : J → ℝ) (σ : C
   rw [continuedCubicMatrix_entry,← hq,← hq,← hv]
   simp only [rightPairOfCoordinates_repr] <;> rfl
 
+private theorem exists_real_cubic_minor_pair
+    (β : J → X) (mask : J → ℝ) (u : X) (d : Basis κ ℝ (leftAt W C u))
+    (hgood : ¬ allPairsCubicFailure W C u β mask) :
+    ∃ (σ : CubicRow κ → J) (b : Fin 2 → rightAt W C u),
+      MvPolynomial.eval (coordinatesOfRightPair b)
+        (maskedCubicMinor (rightAt W C u)
+          (fun a => kernelForm W C (d a : C.ker)) β mask σ) ≠ 0 := by
+  classical
+  let R := rightAt W C u
+  let Q := fun a => kernelForm W C (d a : C.ker)
+  obtain ⟨z,hz⟩ := (not_allPairsCubicFailure_iff_in_left_basis W C u β mask d).mp hgood
+  obtain ⟨σ,hp⟩ := exists_nonzero_maskedCubicMinor R Q β mask z hz
+  let p := maskedCubicMinor R Q β mask σ
+  obtain ⟨x,_hx,hn⟩ := dense_iff_inter_open.mp (realPolynomial_nonzero_dense p hp)
+    Set.univ isOpen_univ ⟨0,Set.mem_univ _⟩
+  let b : Fin 2 → R := rightPairOfCoordinates x
+  have hre (ν : Fin 2) : (rightPairOfCoordinates (coordinatesOfRightPair b) ν : R) =
+      rightPairOfCoordinates x ν := rightPairOfCoordinates_repr b ν
+  refine ⟨σ,b,?_⟩
+  change MvPolynomial.eval x (maskedCubicMinor R Q β mask σ) ≠ 0 at hn
+  change MvPolynomial.eval _ (maskedCubicMinor R Q β mask σ) ≠ 0
+  simpa only [maskedCubicMinor_eval_real,hre] using hn
+
 /-- The same finite minor continues at all nearby points on the exact
 left and right rank locus. The moving basis and pair are obtained from
 the two operators of the actual pencil. -/
@@ -241,20 +268,7 @@ theorem exists_persistent_real_cubic_minor
         (finrank ℝ (rightAt W C y) = finrank ℝ (rightAt W C u) →
           ∀ ν, (cubicKernelCoordinatesEquiv X).symm (v y ν) ∈ rightAt W C y) := by
   classical
-  let R := rightAt W C u
-  let Q := fun a => kernelForm W C (d a : C.ker)
-  obtain ⟨z,hz⟩ := (not_allPairsCubicFailure_iff_in_left_basis W C u β mask d).mp hgood
-  obtain ⟨σ,hp⟩ := exists_nonzero_maskedCubicMinor R Q β mask z hz
-  let p := maskedCubicMinor R Q β mask σ
-  obtain ⟨x,_hx,hn⟩ := dense_iff_inter_open.mp (realPolynomial_nonzero_dense p hp)
-    Set.univ isOpen_univ ⟨0,Set.mem_univ _⟩
-  let b : Fin 2 → R := rightPairOfCoordinates x
-  have hre (ν : Fin 2) : (rightPairOfCoordinates (coordinatesOfRightPair b) ν : R) =
-      rightPairOfCoordinates x ν := rightPairOfCoordinates_repr b ν
-  have hbdet : MvPolynomial.eval (coordinatesOfRightPair b) p ≠ 0 := by
-    change MvPolynomial.eval x (maskedCubicMinor R Q β mask σ) ≠ 0 at hn
-    change MvPolynomial.eval _ (maskedCubicMinor R Q β mask σ) ≠ 0
-    simpa only [maskedCubicMinor_eval_real,hre] using hn
+  obtain ⟨σ,b,hbdet⟩ := exists_real_cubic_minor_pair W C β mask u d hgood
   let L := (kernelForm W C).flip
   obtain ⟨q,hq,hqs,hql⟩ := exists_cubic_kernel_basis_sections L u d
   obtain ⟨v,hv,hvs,hvr⟩ := exists_cubic_kernel_sections (rightKernelFamily W C) u b
@@ -276,6 +290,10 @@ section ExactSheet
 variable {X E J T : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [AddCommGroup E] [Module ℝ E] [TopologicalSpace T]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
+
+local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+local instance (u : X) : AddCommGroup (leftAt W C u) := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Relative openness in the ambient material space with the two actual
 kernel dimensions held fixed. -/

@@ -128,8 +128,18 @@ theorem exists_unit_mixedStress_highNode (hC : Function.Surjective C)
   have hvnorm : 0 < ‖v‖ := by
     exact (norm_pos_iff (E := ↥T) (a := v)).mpr hv
   have hu : ‖u‖ = 1 := by
-    change ‖‖v‖⁻¹ • v‖ = 1
-    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hvnorm),inv_mul_cancel₀ hvnorm.ne']
+    have upper := ContinuousLinearMap.opNorm_smul_le (‖v‖⁻¹ : ℝ) (v : StrongDual ℝ X)
+    change ‖u‖ ≤ ‖(‖v‖⁻¹ : ℝ)‖ * ‖v‖ at upper
+    rw [Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hvnorm), inv_mul_cancel₀ hvnorm.ne'] at upper
+    have lower := ContinuousLinearMap.opNorm_smul_le (‖v‖ : ℝ) (u : StrongDual ℝ X)
+    have recover : ‖v‖ • (u : StrongDual ℝ X) = (v : StrongDual ℝ X) := by
+      change ‖v‖ • (‖v‖⁻¹ • (v : StrongDual ℝ X)) = _
+      rw [smul_smul, mul_inv_cancel₀ hvnorm.ne', one_smul]
+    rw [recover, Real.norm_eq_abs, abs_of_pos hvnorm] at lower
+    change ‖v‖ ≤ ‖v‖ * ‖u‖ at lower
+    refine le_antisymm upper (le_of_not_gt ?_)
+    intro bad
+    exact (not_lt_of_ge lower) (by simpa only [mul_one] using mul_lt_mul_of_pos_left bad hvnorm)
   refine ⟨u,hu,?_⟩
   change r ≤ finrank ℝ (mixedStressPencil j C (‖v‖⁻¹ • (v : StrongDual ℝ X))).ker
   rw [mixedStress_ker_of_nonzero_scale j C _ (inv_ne_zero hvnorm.ne')]
