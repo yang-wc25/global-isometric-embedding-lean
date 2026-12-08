@@ -31,8 +31,9 @@ local notation "IV" => 𝓘(ℝ, V)
 local notation "MetricData" => Reference.Draft.Metric n M
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
-variable (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {r : ℝ // 0 < r})
-  (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock) (g : MetricData) (Fstar : M → V) (σ : ℝ)
+variable (A : BufferedScalarAtlas ι n M) (c : ι → CriticalEmbedding.E n) (s : {r : ℝ // 0 < r})
+  (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
+  (Fstar : M → CriticalEmbedding.E (criticalDim n)) (σ : ℝ)
 local notation "G" => TransferAtlas.ofBufferedScalarAtlas A c s hs
 
 /-- Measurements of the *chosen* weights, retaining their separate fees
@@ -44,10 +45,10 @@ def PricedQuarticWeights (r : ℕ) (β : ℝ) (p : State) (K L : Fin 4 → ℝ�
   let v := p.amplitude ^ (blockExponent r + 2 * β)
   let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.cutoff p.position d
+    (G).part (G).chart (G).cutoff p.position d
   ∀ i a, ∀ z ∈ A.observationSet c s a,
     Nonempty (QuarticWeightPrices i ((QuarticPacketFamily.ofWeights W).forcing pair.2 i)
-      (W i) (installedPosition Fstar pair.1 σ) (G.chart a) z (b (r + 1)).grade
+      (W i) (installedPosition Fstar pair.1 σ) ((G).chart a) z (b (r + 1)).grade
       (Real.sqrt p.amplitude) σ p.amplitude v (K i) (L i))
 
 /-- Actual finite sums of mode fees may be charged to the total block
@@ -59,18 +60,18 @@ theorem PricedQuarticWeights.packet {r : ℕ} {β : ℝ} {p : State} {K L : Fin 
     (comparison : quarticBlockComparisonPrice (b (r + 1)).grade K L ≤ (b r).comparisonPrice) :
     let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
     let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-      G.part G.chart G.cutoff p.position d
+      (G).part (G).chart (G).cutoff p.position d
     let v := p.amplitude ^ (blockExponent r + 2 * β)
     ∀ a, ∀ z ∈ A.observationSet c s a, Nonempty (QuarticPacketPrices (QuarticPacketFamily.ofWeights W)
-      pair.2 (installedPosition Fstar pair.1 σ) (G.chart a) z (b r) (b (r + 1)).grade
+      pair.2 (installedPosition Fstar pair.1 σ) ((G).chart a) z (b r) (b (r + 1)).grade
       (Real.sqrt p.amplitude) σ p.amplitude v) := by
   intro d pair v a z hz
   have part (f : Fin 4 → ℝ≥0) (i : Fin 4) : (f i : ℝ) ≤ ((∑ j, f j : ℝ≥0) : ℝ) := by
-    exact_mod_cast Finset.single_le_sum (f := f) (fun _ _ ↦ zero_le _) (Finset.mem_univ i)
+    exact_mod_cast Finset.single_le_sum (f := f) (fun j _ ↦ by positivity) (Finset.mem_univ i)
   unfold quarticBlockVelocityPrice at velocity
   unfold quarticBlockComparisonPrice at comparison
   refine ⟨quarticPacketPrices_of_weightPrices W pair.2 (installedPosition Fstar pair.1 σ)
-    (G.chart a) z (b r) (b (r + 1)).grade (Real.sqrt p.amplitude) σ p.amplitude v
+    ((G).chart a) z (b r) (b (r + 1)).grade (Real.sqrt p.amplitude) σ p.amplitude v
     (∑ i, K i : ℝ≥0) (∑ i, L i : ℝ≥0) (∑ i, K i : ℝ≥0).property
     (by exact_mod_cast velocity) (by exact_mod_cast comparison) ?_⟩
   intro i
@@ -102,7 +103,7 @@ theorem exists_step_of_successive_weight_solves
   let v := p.amplitude ^ (blockExponent r + 2 * β r)
   let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.cutoff p.position d
+    (G).part (G).chart (G).cutoff p.position d
   obtain ⟨W, hW⟩ := SuccessiveQuarticWeightSolvers.exists_weights supply
   have fees : PricedQuarticWeights A c s hs b g Fstar σ r (β r) p (K r) (L r) W := hW
   let Q := QuarticPacketFamily.ofWeights W
@@ -112,23 +113,23 @@ theorem exists_step_of_successive_weight_solves
   have hd := incoming_tensor_total_contMDiff g (installedPosition Fstar p.position σ) regular
     p.positive.ne' d (originalTransferDemand_spec g (installedPosition Fstar p.position σ) σ p.amplitude)
   have hp := smoothedCorrectionPair_spec (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.maximal G.subordinate G.cutoff (fun i ↦ (G.regular i).1)
-    (fun i ↦ (G.regular i).2.1) (fun i ↦ (G.regular i).2.2) p.position p.smooth d hd
+    (G).part (G).chart (G).maximal (G).subordinate (G).cutoff (fun i ↦ ((G).regular i).1)
+    (fun i ↦ ((G).regular i).2.1) (fun i ↦ ((G).regular i).2.2) p.position p.smooth d hd
   have hF : ContMDiff IM IV ∞ (installedPosition Fstar pair.1 σ) :=
     hstar.add (contMDiff_const_rescale _ hp.2.2.1 σ)
   have hv : 0 ≤ v := Real.rpow_nonneg p.positive.le _
   have localStep (a : ι) (z : X) (hz : z ∈ A.observationSet c s a) :
-      ‖Q.displacement t ((G.chart a).symm z)‖ ≤ (b r).velocityPrice * p.amplitude ^ (2/5 : ℝ) ∧
+      ‖Q.displacement t (((G).chart a).symm z)‖ ≤ (b r).velocityPrice * p.amplitude ^ (2/5 : ℝ) ∧
       ExitCorrectionAt G (b r) (b (r + 1)).grade g Fstar p.position (Q.displacement t)
-        σ p.amplitude p.width v (G.chart a) z := by
+        σ p.amplitude p.width v ((G).chart a) z := by
     obtain ⟨q⟩ := raw a z hz
-    have hz' : z ∈ (G.chart a).target := (G.regular a).2.2 hz
+    have hz' : z ∈ ((G).chart a).target := ((G).regular a).2.2 hz
     let P := fun i ↦ q.meanPrice i + ∑ j, q.packetPrice i j
-    have atom (i : Fin 4) := Q.native_bound i (G.chart a) (G.maximal a) z hz'
+    have atom (i : Fin 4) := Q.native_bound i ((G).chart a) ((G).maximal a) z hz'
       ((b (r + 1)).grade + 2) v hv (q.meanPrice i) (q.packetPrice i) (q.mean i) (q.packet i)
     have hP (i : Fin 4) : 0 ≤ P i := (norm_nonneg _).trans (atom i).1
     have step := quartic_operation_of_finite_errors G (b r) r (b (r + 1)).grade hm g Fstar p.position
-      hstar p.smooth Q.field Q.field_smooth (G.chart a) (G.maximal a) z hz' (Real.sq_sqrt p.positive.le)
+      hstar p.smooth Q.field Q.field_smooth ((G).chart a) ((G).maximal a) z hz' (Real.sq_sqrt p.positive.le)
       p.positive p.small.le hβ q.nonnegative P hP q.errorPrice q.velocityPrice q.comparisonPrice q.degree
       (fun i ↦ (atom i).1) (fun i ↦ (atom i).2) q.error
       (fun k hk i u w ↦ (q.slot k hk i u w).some.bound hF hσ hv hz')
@@ -139,8 +140,8 @@ theorem exists_step_of_successive_weight_solves
   refine ⟨q, ⟨std, small, low, rfl, rfl, ?_, ?_⟩, W, fees, move⟩
   · intro x
     obtain ⟨a, hx, hw⟩ := A.native_windows_cover c s x
-    have h := (localStep a (G.chart a x) (A.native_window_subset_cutoff c s hs a (subset_closure hw))).1
-    rwa [(G.chart a).left_inv hx, ← move] at h
+    have h := (localStep a ((G).chart a x) (A.native_window_subset_cutoff c s hs a (subset_closure hw))).1
+    rwa [((G).chart a).left_inv hx, ← move] at h
   · intro a z hz
     rw [move, out]
     exact (localStep a z hz).2
@@ -211,7 +212,7 @@ theorem weightContinuation_of_reachable_solves
     (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2 * β r ≤ blockExponent r / 4096)
     (cls : ∀ r, cap r ≤ classPropagationThreshold G (b r))
     (ex : ∀ r, cap r ≤ physicalExitThreshold G (b r))
-    (observe : ∀ r i z, z ∈ A.observationSet c s i → ExitObservation G (b r) (b (r + 1)).grade (G.chart i) z)
+    (observe : ∀ r i z, z ∈ A.observationSet c s i → ExitObservation G (b r) (b (r + 1)).grade ((G).chart i) z)
     (supply : ReachableQuarticComponentSupply A c s hs b g Fstar σ K L β cap ρ start) :
     let D := finiteExitSystem A c s hs b g Fstar σ β cap ρ
     let record := ExecutedQuarticWeights A c s hs b g Fstar σ K L β
@@ -238,7 +239,7 @@ theorem weightContinuation_of_reachable_solves
       rw [grades r]
       exact physicalOutputGrade_price r
     exact physicalExitMeasurements_higher G (b r) (A.observationSet c s)
-      (fun i ↦ (G.regular i).2.1) (fun i ↦ (G.regular i).2.2)
+      (fun i ↦ ((G).regular i).2.1) (fun i ↦ ((G).regular i).2.2)
       (TransferAtlas.ofBufferedScalarAtlas_cutoff_le_one A hA c s hs)
       r (b (r + 1)).grade (hm r) (heps r) high g Fstar hstar hσ (hβ₀ r) (hβ r) hρ.le
       PhysicalIterationState.position PhysicalIterationState.move PhysicalIterationState.amplitude
@@ -304,6 +305,8 @@ theorem RecordedWeightResult.packetSeries {K L : ℕ → Fin 4 → ℝ≥0} {β 
     exact tsum_congr fun j ↦ congrArg (fun U : M → V ↦ σ • U x) (move j)
   exact same ▸ metric
 
+variable [CompactSpace M] [T2Space M]
+
 /-- The physical installation and the weight-labelled run issue from the
 same terminal map. The common material scale is a field of the installation. -/
 def InstalledWeightResult (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
@@ -328,8 +331,6 @@ theorem InstalledWeightResult.installedQuartic {g auxiliary : MetricData} {A : B
     InstalledQuarticResult g auxiliary A B P raw cb db analytic β hα ρ hρ allowance T := by
   obtain ⟨I, count, maps, moves, result⟩ := run
   exact ⟨I, count, maps, moves, RecordedWeightResult.fixedScale A T.c T.s T.scale_le_one B.block g (T.F T.m) result⟩
-
-variable [CompactSpace M] [T2Space M]
 
 /-- Choose all four individual fees per grade before the reference
 installation. Each later selector is asked only at a reachable physical
@@ -459,10 +460,16 @@ theorem exists_installed_weight_endpoint (g auxiliary : MetricData) (A : Buffere
     T.derivative T.value T.remainder T.stage
   have terminal : Reference.Draft.heightMargins (P ∘ T.F T.m)
       (fun x y ↦ (riemannianEDist IM x y).toReal) (cb / 2) (db / 2) := by
-    have same : installedPosition (T.F T.m) (fun _ ↦ 0) ((T.s : ℝ) * T.μ) = T.F T.m := by
+    have sameMap : installedPosition (T.F T.m) (fun _ ↦ 0) ((T.s : ℝ) * T.μ) = T.F T.m := by
       funext x
       simp [installedPosition]
-    simpa only [same, Function.comp_apply] using installedHeight
+    have projected :
+        (fun x : M ↦ P (installedPosition (T.F T.m) (fun _ ↦ 0) ((T.s : ℝ) * T.μ) x)) =
+          (P : V → CriticalEmbedding.E a) ∘ T.F T.m := by
+      funext x
+      exact congrArg P (congrFun sameMap x)
+    rw [← projected]
+    exact installedHeight
   exact ⟨I, hK, hF, hU, use ρ hρ hreserve analytic β hα hβ₀ hβ (T.F T.m) smooth T.c T.s
     T.scale_le_one T.μ T.μ_pos T.μ_le_one h seed.1 seed.2.1 initial.1 seed.2.2 solvers terminal⟩
 

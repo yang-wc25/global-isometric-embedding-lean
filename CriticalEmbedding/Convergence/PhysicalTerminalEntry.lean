@@ -538,7 +538,7 @@ theorem exists_physicalTerminalEntry (A : BufferedScalarAtlas ι n M) (blocks : 
     have inChart : c j + (s : ℝ) • z ∈ (A.chart j).target :=
       nativeOuterCutoff_support_in_chart (A.supportCutoff j) (c j) s hz
     have aff : ContDiffAt ℝ ∞ (fun p : X ↦ c j + (s : ℝ) • p) z :=
-      contDiffAt_const.add (contDiffAt_const.smul contDiffAt_id)
+      (contDiff_const.add (contDiff_id.const_smul (s : ℝ))).contDiffAt
     have reg (U V : M → Y) (hU : ContMDiff IM IY ∞ U) (hV : ContMDiff IM IY ∞ V) :
         ContDiffAt ℝ k (nativeStagePairing U V (A.chart j) (c j) s) z :=
       (((chartTensorField_metricCrossTerm_contDiffOn (A.chart j) (A.smoothChart j) U V hU hV).contDiffAt

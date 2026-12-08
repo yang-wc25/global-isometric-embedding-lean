@@ -75,7 +75,10 @@ private theorem blockAntipodal_unit {m : ℕ} (k : KoszulMultidegreeIndex m) :
   by_cases h : η = γ
   · subst η
     rfl
-  · simp [lp.single_apply_ne (E := KoszulBlock (m := m)) 2 γ (EuclideanSpace.single s (1 : ℂ)) h]
+  · have off : lp.single (E := KoszulBlock (m := m)) 2 γ
+          (EuclideanSpace.single s (1 : ℂ)) η = 0 :=
+        lp.single_apply_ne (E := KoszulBlock (m := m)) 2 γ _ h
+    simp only [off, smul_zero]
 
 private theorem geometricDiagonal_unit {m : ℕ} (hm : 0 < m) (k : HardyExteriorIndex m)
     (T : sphereHardySpace m →L[ℂ] sphereHardySpace m) (c : ℂ)

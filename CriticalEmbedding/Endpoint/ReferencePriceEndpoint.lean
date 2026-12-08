@@ -251,7 +251,13 @@ theorem FixedScaleQuarticEndpoint.installed_reference_prices
     have sameMap : installedPosition (T.F T.m) (fun _ ↦ 0) ((T.s : ℝ) * T.μ) = T.F T.m := by
       funext x
       simp [installedPosition]
-    simpa only [sameMap, Function.comp_apply] using terminalHeight
+    have projected :
+        (fun x : M ↦ P (installedPosition (T.F T.m) (fun _ ↦ 0) ((T.s : ℝ) * T.μ) x)) =
+          (P : V → CriticalEmbedding.E a) ∘ T.F T.m := by
+      funext x
+      exact congrArg P (congrFun sameMap x)
+    rw [← projected]
+    exact terminalHeight
   exact use ρ hρ within analytic β pos hβ₀ hβ (T.F T.m) smooth T.c T.s T.scale_le_one
     T.μ T.μ_pos T.μ_le_one h seed.1 seed.2.1 entrance.1 paid packets terminal
 

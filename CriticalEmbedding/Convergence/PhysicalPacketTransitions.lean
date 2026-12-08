@@ -420,9 +420,10 @@ theorem QuarticSourceMode.observed_germ {e d : OpenPartialHomeomorph M X}
     (((contDiffOn_infty_iff_fderiv_of_isOpen ho).mp hR).2.mono inc)
   have eq : EqOn (fun y ↦ w * (carrier y * τ y).re) (fun y ↦ B y a b) O := by
     intro y hy
+    change w * (carrier y * τ y).re = B y a b
     rw [(sub hy.2).1]
     exact (Q.error_apply _ (maps hy) _ _).symm
-  have jet : QuarticComponentJet (fun y ↦ w * (carrier y * τ y).re) z k v (fee * (‖a‖*‖b‖)) := by
+  let jet : QuarticComponentJet (fun y ↦ w * (carrier y * τ y).re) z k v (fee * (‖a‖*‖b‖)) := by
     refine ⟨O,openO,mem,?_,?_⟩
     · exact ((((reg.clm_apply contDiffOn_const).clm_apply contDiffOn_const).congr eq).of_le (by simp)) z mem
     · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k mem,iteratedFDerivWithin_of_isOpen k openO mem]
@@ -431,9 +432,11 @@ theorem QuarticSourceMode.observed_germ {e d : OpenPartialHomeomorph M X}
         (mul_le_mul_of_nonneg_right paid (mul_nonneg (norm_nonneg a) (norm_nonneg b)))
   refine ⟨⟨τ,jet,?_,?_⟩⟩
   · intro y hy
+    change y ∈ O at hy
     rw [(sub hy.2).1]
     exact Q.nonzero _ (maps hy)
   · intro y hy γ
+    change y ∈ O at hy
     rw [(sub hy.2).1,(sub hy.2).2]
     exact packet_demodulation_chart_transition e d he hd F V.realField V.imagField σ w
       Q.carrier Q.principal Q.transport y a b (inc hy).1 (inc hy).2 (Q.metric _ (maps hy))

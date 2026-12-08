@@ -279,6 +279,100 @@ private theorem opening_physical_nulls (j : S ≃ₗ[ℝ] SymmetricSquare V)
     exact left i β
   · rwa [←kernels]
 
+private theorem opening_coordinate_blocks {X H κ : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [Fintype κ] [DecidableEq κ] (B : X →L[ℝ] H)
+    (heq : finrank ℝ B.ker = finrank ℝ B.rangeᗮ)
+    (b : Fin 2 → B.ker) (hb : LinearIndependent ℝ b) (target : Basis κ ℝ B.rangeᗮ)
+    (a c₀ c₁ : κ→ℝ) (hc : LinearIndependent ℝ ![a,c₀]) :
+    let e := materialStressCoordinates target
+    ∃ Z : ℝ → B.ker →L[ℝ] B.rangeᗮ, ContDiff ℝ ∞ Z ∧
+      (∀ t i, Z t (b i)=0) ∧
+      (∀ t k, ⟪e a,Z t k⟫_ℝ=0 ∧ ⟪e c₀+t • e c₁,Z t k⟫_ℝ=0) ∧
+      ∀ᶠ t in 𝓝 (0:ℝ), (Z t).ker=Submodule.span ℝ (Set.range b) := by
+  intro e
+  have h := hc.map' e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
+  have hvec : e ∘ ![a,c₀] = ![e a,e c₀] := by funext i; fin_cases i <;> rfl
+  have hlin : LinearIndependent ℝ ![e a,e c₀] := by
+    simpa only [LinearEquiv.coe_toLinearMap,hvec] using h
+  exact exists_moving_schur_opening_blocks B heq b hb (e a) (e c₀) (e c₁) hlin
+
+private def OpeningGraphReads {T X H : Type*}
+    [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    (A : T → X →L[ℝ] H) (r : T → Fin 2 → X) (q : T → Fin 2 → H) (s : ℝ) (z : T) : Prop :=
+  (∀ i, ContDiffAt ℝ ∞ (fun y => r y i) z) ∧
+  (∀ i, ContDiffAt ℝ ∞ (fun y => q y i) z) ∧
+  (∀ i, r z i ∈ (A z).ker) ∧ (∀ i x, ⟪q z i,A z x⟫_ℝ = 0) ∧
+  (s ≠ 0 → finrank ℝ (A z).ker = 2)
+
+private theorem opening_graph_sections {T X H : Type*}
+    [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (B : X →L[ℝ] H) (A : T → X →L[ℝ] H) (o : T) (line : ℝ → T)
+    (s t : T → ℝ) (ht : ContDiff ℝ ∞ t) (h₀ : t o = 0)
+    (central : ∀ h, A (line h) = B) (onLine : ∀ h, t (line h) = h)
+    (b : Fin 2 → B.ker) (hb : LinearIndependent ℝ b) (a c₀ c₁ : B.rangeᗮ)
+    (Z : ℝ → B.ker →L[ℝ] B.rangeᗮ)
+    (right : ∀ h i, Z h (b i) = 0)
+    (left : ∀ h k, ⟪a,Z h k⟫_ℝ = 0 ∧ ⟪c₀+h • c₁,Z h k⟫_ℝ = 0)
+    (kernel : ∀ᶠ h in 𝓝 (0:ℝ), (Z h).ker = Submodule.span ℝ (Set.range b))
+    (germ : ∀ᶠ z in 𝓝 o, ContDiffAt ℝ ∞ A z ∧
+      (rankQBlockA B (A z)).IsInvertible ∧ rankQSchur B (A z) = s z • Z (t z)) :
+    ∃ r : T → Fin 2 → X, ∃ q : T → Fin 2 → H,
+      (∀ h i, r (line h) i = (b i : X)) ∧
+      (∀ h i, q (line h) i = ((![a,c₀+h • c₁] i : B.rangeᗮ) : H)) ∧
+      ∀ᶠ z in 𝓝 o, OpeningGraphReads A r q (s z) z := by
+  let v (z : T) : Fin 2 → B.rangeᗮ := ![a,c₀+t z • c₁]
+  let r (z : T) (i : Fin 2) : X := rankQKernelGraph B (A z) (b i)
+  let q (z : T) (i : Fin 2) : H := schurCokernelGraph B (A z) (v z i)
+  have hv (i : Fin 2) : ContDiff ℝ ∞ (fun z => v z i) := by
+    fin_cases i
+    · exact contDiff_const
+    · exact contDiff_const.add (ht.smul contDiff_const)
+  have tend : Tendsto t (𝓝 o) (𝓝 (0:ℝ)) := h₀ ▸ (ht.continuous.continuousAt (x:=o)).tendsto
+  refine ⟨r,q,?_,?_,?_⟩
+  · intro h i
+    simp only [r,central,openedKernelGraph_self]
+  · intro h i
+    simp only [q,central,schurCokernelGraph_self,v,onLine]
+  · filter_upwards [germ,tend.eventually kernel] with z hz hK
+    obtain ⟨smooth,pivot,schur⟩ := hz
+    have pair (i : Fin 2) := schur_lifted_pair_smooth B A (fun w => v w i) (fun _ => b i)
+      z smooth (hv i).contDiffAt contDiffAt_const pivot
+    have annihilate (i : Fin 2) (k : B.ker) : ⟪v z i,Z (t z) k⟫_ℝ = 0 := by
+      fin_cases i
+      · exact (left (t z) k).1
+      · exact (left (t z) k).2
+    have nulls := opening_graph_nulls B (A z) pivot b hb (v z) (Z (t z)) (s z)
+      schur (right (t z)) annihilate hK
+    exact ⟨fun i => (pair i).1,fun i => (pair i).2,nulls⟩
+
+private theorem opening_material_graph_reads (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (C₀ : S →L[ℝ] N) (hC : Function.Surjective C₀)
+    (ξ : OpeningDomain S N → StrongDual ℝ V)
+    (r : OpeningDomain S N → Fin 2 → StrongDual ℝ V)
+    (q : OpeningDomain S N → Fin 2 → C₀.ker)
+    (z : OpeningDomain S N) (hp : (rankQBlockA C₀ z.1.1).IsInvertible)
+    (graph : OpeningGraphReads (fun w : OpeningDomain S N => shapeTrivializedPencil j C₀ w.1.1 (ξ w))
+      r q z.1.2 z) :
+    let Q := fun (w : OpeningDomain S N) (i : Fin 2) => rankQKernelGraph C₀ w.1.1 (q w i)
+    (∀ i, ContDiffAt ℝ ∞ (fun w => r w i) z) ∧
+    (∀ i, ContDiffAt ℝ ∞ (fun w => Q w i) z) ∧
+    (∀ i, mixedStressPencil j z.1.1 (ξ z) (r z i) = 0) ∧
+    (∀ i, Q z i ∈ z.1.1.ker ∧ ∀ β, mixedStressCovector j (ξ z) β (Q z i) = 0) ∧
+    (z.1.2 ≠ 0 → finrank ℝ (mixedStressPencil j z.1.1 (ξ z)).ker = 2) := by
+  intro Q
+  obtain ⟨hsr,hsq,hr,hl,hk⟩ := graph
+  have proj : ContDiffAt ℝ ∞ (fun w : OpeningDomain S N => w.1.1) z :=
+    (contDiff_fst.comp contDiff_fst).contDiffAt
+  have hgraph := (schur_graphs_smooth_at_pivot C₀ z.1.1 hp).1
+  have physical := opening_physical_nulls j C₀ z.1.1 hC hp (ξ z) (r z) (q z) z.1.2 hr hl hk
+  exact ⟨hsr,fun i => (hgraph.comp z proj).clm_apply (hsq i),physical⟩
+
 /-- All shapes and times use one angular section. The ambient stress vectors
 land in the actual shape kernel along the entire graph. At zero opening and
 the reference shape, the complete central crossing is exactly recovered. -/
@@ -315,54 +409,35 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
         Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j z.1.1 (ξ z))).comp
           (mixedStressRieszPencil j z.1.1)) := by
   classical
-  let J := ((S →L[ℝ] N) × ℝ) × ℝ
-  let o : J := ((C₀,0),0)
-  let B := mixedStressRieszPencil j C₀ u
+  intro J B row
   let e := materialStressCoordinates target
   have heq := opening_kernel_dimensions C₀ hC hdim B
-  have hlin : LinearIndependent ℝ ![e a,e c₀] := by
-    have h := hc.map' e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
-    have hvec : e ∘ ![a,c₀] = ![e a,e c₀] := by funext i; fin_cases i <;> rfl
-    simpa only [LinearEquiv.coe_toLinearMap,hvec] using h
-  obtain ⟨Z,hsZ,hrZ,hlZ,hkerZ⟩ := exists_moving_schur_opening_blocks B heq b hb (e a) (e c₀) (e c₁) hlin
+  obtain ⟨Z,hsZ,hrZ,hlZ,hkerZ⟩ := opening_coordinate_blocks B heq b hb target a c₀ c₁ hc
   obtain ⟨φ,hφ₀,hφ⟩ := exists_shape_schur_target_section j C₀ u D hn
-  let C : J → (S →L[ℝ] N) := fun z => z.1.1
-  let w := fun z : J => (C z,z.1.2 • Z z.2)
-  let p := φ ∘ w
-  let ξ := fun z => u + D (p z)
-  let A := fun z => shapeTrivializedPencil j C₀ (C z) (ξ z)
-  let v := fun z : J => ![e a,e c₀ + z.2 • e c₁]
-  let r := fun z ν => rankQKernelGraph B (A z) (b ν)
-  let q := fun z i => schurCokernelGraph B (A z) (v z i)
-  let Q := fun z i => rankQKernelGraph C₀ (C z) (q z i)
-  have hCs : ContDiff ℝ ∞ C := contDiff_fst.comp contDiff_fst
+  let o : J := ((C₀,0),0)
+  let line (t : ℝ) : J := ((C₀,0),t)
+  let p (z : J) : P := φ (z.1.1,z.1.2 • Z z.2)
+  let ξ (z : J) : StrongDual ℝ V := u + D (p z)
+  let A (z : J) : StrongDual ℝ V →L[ℝ] C₀.ker := shapeTrivializedPencil j C₀ z.1.1 (ξ z)
   obtain ⟨center,germ⟩ := opening_section_germs j C₀ hC u D σ sign hsign hn Z hsZ φ hφ₀ hφ
-  have hξ₀ (t : ℝ) : ξ ((C₀,0),t) = u := (center t).1
-  have hA₀ (t : ℝ) : A ((C₀,0),t) = B := (center t).2
-  have htime := (continuous_snd.continuousAt (x := o)).tendsto.eventually hkerZ
-  refine ⟨p,r,Q,fun t => ⟨hξ₀ t,funext fun i => by simp only [r,hA₀,openedKernelGraph_self]⟩,?_,?_⟩
+  have hA₀ (t : ℝ) : A (line t) = B := (center t).2
+  have openGraph : ∀ᶠ z : J in 𝓝 o, ContDiffAt ℝ ∞ A z ∧
+      (rankQBlockA B (A z)).IsInvertible ∧ rankQSchur B (A z) = z.1.2 • Z z.2 :=
+    germ.mono fun _ g => ⟨g.2.2.1,g.2.2.2.2.1,g.2.2.2.2.2.1⟩
+  obtain ⟨r,q,rc,qc,graphs⟩ := opening_graph_sections B A o line (fun z : J => z.1.2)
+    (fun z : J => z.2) contDiff_snd rfl hA₀ (fun _ => rfl) b hb (e a) (e c₀) (e c₁)
+    Z hrZ hlZ hkerZ openGraph
+  let Q (z : J) (i : Fin 2) : S := rankQKernelGraph C₀ z.1.1 (q z i)
+  refine ⟨p,r,Q,fun t => ⟨(center t).1,funext (rc t)⟩,?_,?_⟩
   · intro t i
-    have read := congrArg (fun k : C₀.ker => (k:S)) (opening_center_stress_pair B.rangeᗮ target a c₀ c₁ t i)
-    simpa only [Q,q,C,hA₀,openedKernelGraph_self,schurCokernelGraph_self] using read
-  · filter_upwards [germ,htime] with z hlocal hK
-    obtain ⟨honto,hξ,hA,hshape,hpi,hSch,hsg,hang⟩ := hlocal
-    have him := shape_kernel_graph_range C₀ (C z) hC hshape
-    have hv (i : Fin 2) : ContDiff ℝ ∞ (fun z => v z i) := by
-      fin_cases i
-      · exact contDiff_const
-      · exact contDiff_const.add (contDiff_snd.smul contDiff_const)
-    have hqr (i : Fin 2) := schur_lifted_pair_smooth B A (fun z => v z i) (fun _ => b i) z
-      hA (hv i).contDiffAt contDiffAt_const hpi
-    have hl (i : Fin 2) (k : B.ker) : ⟪v z i,Z z.2 k⟫_ℝ = 0 := by
-      fin_cases i
-      · exact (hlZ z.2 k).1
-      · exact (hlZ z.2 k).2
-    have nulls := opening_graph_nulls B (A z) hpi b hb (v z) (Z z.2) z.1.2 hSch (hrZ z.2) hl hK
-    have physical := opening_physical_nulls j C₀ (C z) hC hshape (ξ z) (r z) (q z) z.1.2
-      nulls.1 nulls.2.1 nulls.2.2
-    exact ⟨honto,hξ,fun i => (hqr i).1,fun i =>
-      ((schur_graphs_smooth_at_pivot C₀ (C z) hshape).1.comp z hCs.contDiffAt).clm_apply (hqr i).2,
-      him,him ▸ ⟨σ,rfl⟩,hsg,physical.1,physical.2.1,physical.2.2,hang⟩
+    change rankQKernelGraph C₀ C₀ (q (line t) i) = _
+    rw [openedKernelGraph_self,qc]
+    exact congrArg (fun k : C₀.ker => (k:S)) (opening_center_stress_pair B.rangeᗮ target a c₀ c₁ t i)
+  · filter_upwards [germ,graphs] with z localData graph
+    obtain ⟨surj,smooth,_,pivot,_,_,pos,angular⟩ := localData
+    obtain ⟨rs,qs,right,left,rank⟩ := opening_material_graph_reads j C₀ hC ξ r q z pivot graph
+    have image := shape_kernel_graph_range C₀ z.1.1 hC pivot
+    exact ⟨surj,smooth,rs,qs,image,image ▸ ⟨σ,rfl⟩,pos,right,left,rank,angular⟩
 
 end CriticalEmbedding.SignedPencils.P04
 

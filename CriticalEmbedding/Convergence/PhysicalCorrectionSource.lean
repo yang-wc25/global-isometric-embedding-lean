@@ -221,7 +221,18 @@ theorem exists_prepaid_physicalCorrectionSource (A : BufferedScalarAtlas ι n M)
   have preserved := physicalInitialAmplitude_at_initial_height A B initial analytic ρ hρ elected
   refine ⟨analytic,fun r ↦ ⟨(fees r).1,(fees r).2.trans (basePaid r).2⟩,elected,preserved.1,preserved.2,
     physical_first_entrance_at_coefficient_cap A B initial analytic ρ hρ hi elected c s hs g (F t) μ entrance,?_⟩
-  intro r p standard entry low N w σ D Q
+  intro r p standard entry low
+  let N := (B (r+1)).grade+3
+  let w := p.width*p.amplitude^(B r).ε
+  let σ := (s : ℝ)*μ
+  let D := originalTransferDemand g (installedPosition (F t) p.position σ) σ p.amplitude
+  let Q := smoothedCorrectionPair (B r).grade ((s : ℝ)*w) A.part A.chart A.cutoff p.position D
+  change PhysicalAnalyticState A c s B g (F t) μ L α ρ r p ∧ ∀ i z, z ∈ A.observationSet c s i →
+    (∀ j : ℕ, 2 ≤ j → j ≤ N → w^(j-1) *
+      ‖iteratedFDeriv ℝ j (physicalComparisonFirstArray A c s (B r).grade w μ (F t) p.position D i) z‖ ≤ 1) ∧
+    ∀ k ≤ N, w^k * ‖iteratedFDeriv ℝ k
+      (fun y ↦ chartComparisonDemand p.amplitude (A.nativeCharts c s i) Q.2 y) z‖ ≤
+      p.amplitude * exitGainPrice (n := n) (B r) N ρ
   have oldEntry : p.amplitude ≤ physicalUniformThreshold A B base ρ hρ r :=
     entry.trans (min_le_min (fees r).2 le_rfl)
   have analyticPaid : p.amplitude ≤ analytic r := entry.trans (min_le_left _ _)

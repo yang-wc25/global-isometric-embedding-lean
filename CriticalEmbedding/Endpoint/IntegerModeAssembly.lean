@@ -130,6 +130,20 @@ structure PlacedIntegerMode (G : M → Y) (e : OpenPartialHomeomorph M X)
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private abbrev integerModeDualSeminorm (d : ℕ) :
+    SeminormedAddCommGroup (Eu d →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup
+    (σ₁₂ := RingHom.id ℝ) (E := Eu d) (F := ℝ)
+
+attribute [local instance 2300] integerModeDualSeminorm
+
+private abbrev integerModeBilinearSeminorm (d : ℕ) :
+    SeminormedAddCommGroup (Eu d →L[ℝ] Eu d →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup
+    (σ₁₂ := RingHom.id ℝ) (E := Eu d) (F := Eu d →L[ℝ] ℝ)
+
+attribute [local instance 2300] integerModeBilinearSeminorm
+
 /-- The physical determinant, the actual shaped Hessian and the source and frame
 jets pay both sampled prices of the compactly placed pair. The comparison
 map in the induced metric is exactly the one differentiated in the Gram term. -/
@@ -336,9 +350,14 @@ theorem exists_priced_placed_integer_mode
   · intro u v
     exact (error u v).2.2.1
   · intro δ hδ u v i hi z hz
-    have atCarrier := ((error u v).2.2.2.2.2 w hw.le le_rfl i hi z hz).1
-    have resized := integerMode_change_width hw hδ (norm_nonneg _) hi atCarrier
-    simpa only [mul_assoc] using resized
+    have atCarrier : w^i * ‖iteratedFDeriv ℝ i
+          (fun y ↦ w * (a y * transport u v y).re) z‖ ≤
+          Cmod*w*Ct/(ell*Δ) * ‖u‖ * ‖v‖ :=
+      ((error u v).2.2.2.2.2 w hw.le le_rfl i hi z hz).1
+    calc
+      _ ≤ integerModeWidthCost w δ g * (Cmod*w*Ct/(ell*Δ) * ‖u‖ * ‖v‖) :=
+        integerMode_change_width hw hδ (norm_nonneg _) hi atCarrier
+      _ = _ := by ring
   · intro z hz u v
     have nonzero : a z ≠ 0 := Finset.prod_ne_zero_iff.mpr fun l _ ↦ zpow_ne_zero _ (Complex.exp_ne_zero _)
     refine ⟨nonzero, ?_⟩
@@ -350,15 +369,17 @@ theorem exists_priced_placed_integer_mode
 
 namespace PlacedIntegerMode
 
-variable {G : M → Y} {e : OpenPartialHomeomorph M X} {Ω Z K : Set X} {σ w : ℝ}
-  {grade : ℕ} {value velocity errorFee : ℝ} {carrier : X → ℂ} {principal transport : X → X → X → ℂ}
-  {UR UI : X → Y}
-variable (packet : PlacedIntegerMode G e Ω Z K σ w grade value velocity errorFee carrier principal transport UR UI)
+variable {G : M → Eu (criticalDim n)} {e : OpenPartialHomeomorph M (Eu n)}
+  {Ω Z K : Set (Eu n)} {σ w : ℝ} {grade : ℕ} {value velocity errorFee : ℝ}
+  {carrier : Eu n → ℂ} {principal transport : Eu n → Eu n → Eu n → ℂ}
+  {UR UI : Eu n → Eu (criticalDim n)}
 
 /-- The real transport slot of a mode uses a scalar estimate on each
 pair of directions. The neighbourhood is the same open material chart on
 which the metric identity for the very same global pair was proved. -/
-def germ (openΩ : IsOpen Ω) (sample : Z ⊆ Ω) {z : X} (hz : z ∈ Z)
+def germ (packet : PlacedIntegerMode (n := n) G e Ω Z K σ w grade
+      value velocity errorFee carrier principal transport UR UI)
+    (openΩ : IsOpen Ω) (sample : Z ⊆ Ω) {z : X} (hz : z ∈ Z)
     (u v : X) (k : ℕ) (hk : k ≤ grade) {δ fee : ℝ} (hδ : 0 ≤ δ)
     (errorPaid : integerModeWidthCost w δ grade * errorFee ≤ fee) :
     QuarticModeGerm packet.mode G e u v z k σ δ w (fee * (‖u‖*‖v‖)) carrier (principal u v) where
@@ -373,7 +394,9 @@ def germ (openΩ : IsOpen Ω) (sample : Z ⊆ Ω) {z : X} (hz : z ∈ Z)
 /-- Price a sample in the owning chart. The only remaining numerical
 comparisons charge the computed position/velocity and transport constants
 to a mode's two fee slots. -/
-theorem active (openΩ : IsOpen Ω) (sample : Z ⊆ Ω) {z : X} (hz : z ∈ Z)
+theorem active (packet : PlacedIntegerMode (n := n) G e Ω Z K σ w grade
+      value velocity errorFee carrier principal transport UR UI)
+    (openΩ : IsOpen Ω) (sample : Z ⊆ Ω) {z : X} (hz : z ∈ Z)
     {m : ℕ} (order : m + 2 ≤ grade) {δ pv : ℝ} (hδ : 0 ≤ δ)
     (valuePaid : integerModeNativePrice w δ grade value velocity ≤ pv) (pe : ℕ → ℝ)
     (errorPaid : ∀ k ≤ m, integerModeWidthCost w δ grade * errorFee ≤ pe k) :
