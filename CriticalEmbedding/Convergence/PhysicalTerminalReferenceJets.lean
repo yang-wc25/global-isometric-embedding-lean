@@ -302,7 +302,7 @@ private theorem exists_signed_column_price (J : ℕ) (φ : X → ℝ) (K Ω : Se
         (q (d + (s : ℝ) • y) * (if sinTag then Real.sin (nativePhase φ d s y)
           else Real.cos (nativePhase φ d s y))) • f y) B := by
   classical
-  obtain ⟨B,hB,receipt⟩ := exists_native_strong_frame_budget (N := criticalDim n) J
+  obtain ⟨B,hB,receipt⟩ := _root_.CriticalEmbedding.Endpoint.exists_native_strong_frame_budget (N := criticalDim n) J
     (Finset.univ : Finset Unit) (Finset.univ : Finset Unit) (fun _ ↦ φ) K Ω hK hΩ inside
     (fun _ _ ↦ hφ) (fun _ ↦ value) (fun _ _ ↦ hv) (fun _ ↦ col) (fun _ _ ↦ hc)
   refine ⟨B,hB,?_⟩
@@ -313,7 +313,8 @@ private theorem exists_signed_column_price (J : ℕ) (φ : X → ℝ) (K Ω : Se
   have got := use d s (fun _ ↦ r) hs (fun _ _ ↦ by rw [hδ]; exact ratio) O S (fun _ _ ↦ q) (fun _ _ ↦ angle)
     (fun _ ↦ f) hO hS mat comp (fun _ _ _ _ ↦ reg) (fun _ _ _ _ ↦ val)
     (fun _ _ _ _ ↦ deriv) (fun _ _ ↦ frame)
-  cases tag <;> simpa [Endpoint.nativeStrongFramePacket,Endpoint.nativeStrongCoefficient,angle,add_comm (-(Real.pi/2)),
+  cases tag <;> simpa [_root_.CriticalEmbedding.Endpoint.nativeStrongFramePacket,
+    _root_.CriticalEmbedding.Endpoint.nativeStrongCoefficient,angle,add_comm (-(Real.pi/2)),
     ← sub_eq_add_neg,Real.cos_sub_pi_div_two] using got
 
 /-- The high-order inputs used for the position calculation. The order for
@@ -663,8 +664,11 @@ theorem exists_waveform_terminal_entrance_at_order (A : BufferedScalarAtlas ι n
         (h₀^(blocks 0).ε)^(k-1) * ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤
           referenceJetStageQuarter m (slope i) := by
   intro h₀
-  obtain ⟨C,hC,metric⟩ := exists_physicalTerminalEntry (Donor := Donor) (Copy := Copy) A blocks analytic ρ hρ ha
+  have paid := _root_.CriticalEmbedding.Convergence.exists_physicalTerminalEntry
+    (n := n) (M := M) (Donor := Donor) (Copy := Copy) A blocks analytic ρ hρ ha
     T data S m hf ht
+  dsimp only at paid
+  obtain ⟨C,hC,metric⟩ := paid
   refine ⟨C,hC,?_⟩
   intro hist
   obtain ⟨δ,hδ,hδ1,metricCap,hcap,entrance⟩ := metric hist

@@ -96,7 +96,11 @@ theorem exists_cubic_kernel_sections {ι : Type*} [Fintype ι]
   let b (i : ι) : B.ker := (coordinateKernelEquiv M u).symm (v i)
   let z (x : X) (i : ι) := rankQKernelGraph B (A x) (b i)
   have h (i : ι) := kernelGraph_continues_on_equal_rank B (b i)
-  refine ⟨z,fun i => (h i).1,fun i => (h i).2.1.comp u A.contDiff.contDiffAt,?_⟩
+  have smooth (i : ι) : ContDiffAt ℝ ∞ (fun x => z x i) u :=
+    ContDiffAt.comp (f := fun x : X => A x)
+      (g := fun T : CubicKernelCoordinates Y →L[ℝ] CubicKernelCoordinates Z =>
+        rankQKernelGraph B T (b i)) u (h i).2.1 A.contDiff.contDiffAt
+  refine ⟨z,fun i => (h i).1,smooth,?_⟩
   have hall : ∀ᶠ x in 𝓝 u, ∀ i : ι, finrank ℝ (A x).ker = finrank ℝ B.ker →
       A x (z x i) = 0 := by
     apply Filter.eventually_all.mpr
@@ -136,7 +140,7 @@ theorem exists_cubic_kernel_basis_sections {κ : Type*} [Fintype κ]
       LinearMap.comp_apply,LinearEquiv.coe_toLinearMap,Submodule.subtype_apply,e.apply_symm_apply] using hi)
   have hcard : Fintype.card κ = finrank ℝ (M x).ker := (Module.finrank_eq_card_basis b).symm.trans hr.symm
   let d := Basis.mk hvi (hvi.span_eq_top_of_card_eq_finrank' hcard).ge
-  exact ⟨d,fun a => by simp [d,v]⟩
+  exact ⟨d,fun a => by simp [d,v,e]⟩
 
 end KernelCoordinates
 
@@ -145,6 +149,8 @@ section KernelMinor
 variable {X E J κ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [AddCommGroup E] [Module ℝ E] [Fintype κ] [DecidableEq κ]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
+
+local instance : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
 
 def rightKernelFamily : X →ₗ[ℝ] X →ₗ[ℝ] C.ker →ₗ[ℝ] ℝ where
   toFun := pencilAt W C

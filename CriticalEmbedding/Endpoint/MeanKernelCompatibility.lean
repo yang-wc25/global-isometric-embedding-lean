@@ -29,11 +29,6 @@ variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (
   [IsManifold 𝓘(ℝ, E n) ∞ M]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
-local notation "X" => E n
-local notation "Y" => E (criticalDim n)
-local notation "IM" => 𝓘(ℝ, X)
-local notation "IY" => 𝓘(ℝ, Y)
-local notation "Cov" => StrongDual ℝ S
 
 variable {F : M → EuclideanSpace ℝ (Fin (criticalDim n))}
   {e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} {σ : ℝ}
@@ -44,15 +39,15 @@ coordinates. Both directions are pulled forward by this actual chart,
 and symmetry permits descent to the same symmetric-square quotient
 used by the shape row. -/
 def NormalMeanChart.readGlobalMeanTensor (D : NormalMeanChart (n := n) S k F e σ)
-    (T : SymmetricTensorSection (I := IM) (M := M)) (z : X) : Cov :=
+    (T : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)) (z : (E n)) : (StrongDual ℝ S) :=
   let β := (T.val (e.symm z)).compl₁₂ (inverseChartTangent e z).toLinearMap (inverseChartTangent e z).toLinearMap
   let hβ : ∀ u v, β u v = β v u := fun u v ↦
     (T.property (e.symm z)).eq (inverseChartTangent e z u) (inverseChartTangent e z v)
   ((symmetricBilinearDescend β hβ).comp D.stress.toLinearMap).toContinuousLinearMap
 
 theorem NormalMeanChart.readGlobalMeanTensor_slot (D : NormalMeanChart (n := n) S k F e σ)
-    (T : SymmetricTensorSection (I := IM) (M := M)) (z u v : X) :
-    D.readGlobalMeanTensor T z (D.stress.symm (symmetricSquareProduct X u v)) =
+    (T : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)) (z u v : (E n)) :
+    D.readGlobalMeanTensor T z (D.stress.symm (symmetricSquareProduct (E n) u v)) =
       quarticPacketComponent e u v T.val z := by
   let β := (T.val (e.symm z)).compl₁₂ (inverseChartTangent e z).toLinearMap
     (inverseChartTangent e z).toLinearMap
@@ -64,8 +59,8 @@ theorem NormalMeanChart.readGlobalMeanTensor_slot (D : NormalMeanChart (n := n) 
 /-- Test a full physical covector against the actual shape kernel, after
 raising its index with the chosen stress metric. The codomain is the
 kernel itself, before choosing any coordinates on it. -/
-def NormalMeanChart.projectMean (D : NormalMeanChart (n := n) S k F e σ) (z : X) (hz : z ∈ D.domain) :
-    Cov →ₗ[ℝ] (D.row z).ker :=
+def NormalMeanChart.projectMean (D : NormalMeanChart (n := n) S k F e σ) (z : (E n)) (hz : z ∈ D.domain) :
+    (StrongDual ℝ S) →ₗ[ℝ] (D.row z).ker :=
   ((metricKernelProjection (D.metric z) (D.row z)).toLinearMap.comp
     (D.metric z).symm.toContinuousLinearMap.toLinearMap).codRestrict (D.row z).ker
     (fun H ↦ metricKernelProjection_mem (D.metric z) (D.positive z hz) (D.row z)
@@ -75,7 +70,7 @@ def NormalMeanChart.projectMean (D : NormalMeanChart (n := n) S k F e σ) (z : X
 annihilation needed by the row solver. This direction only uses
 orthogonality in the chosen stress metric. -/
 theorem NormalMeanChart.annihilates_of_projectMean_zero (D : NormalMeanChart (n := n) S k F e σ)
-    (z : X) (hz : z ∈ D.domain) (H : Cov) (zero : D.projectMean z hz H = 0)
+    (z : (E n)) (hz : z ∈ D.domain) (H : (StrongDual ℝ S)) (zero : D.projectMean z hz H = 0)
     (q : S) (hq : q ∈ (D.row z).ker) : H q = 0 := by
   have p := congrArg (fun t : (D.row z).ker ↦ (t : S)) zero
   change metricKernelProjection (D.metric z) (D.row z) ((D.metric z).symm H) = 0 at p
@@ -92,23 +87,23 @@ structure MeanAngularMark (n : ℕ) where
 
 /-- The physical leading amplitude is the original normal frame applied
 to the metric-row coefficient of the same symmetric mixed covector. -/
-def NormalMeanChart.primaryVector (D : NormalMeanChart (n := n) S k F e σ) (z : X)
-    (m : MeanAngularMark n) : Y :=
+def NormalMeanChart.primaryVector (D : NormalMeanChart (n := n) S k F e σ) (z : (E n))
+    (m : MeanAngularMark n) : (E (criticalDim n)) :=
   D.frame z ((InnerProductSpace.toDual ℝ (E k)).symm
     (metricRowCoefficient (D.metric z) (D.row z) (mixedStressCovector D.stress m.direction m.polarization)))
 
-def NormalMeanChart.primaryIntegrand (D : NormalMeanChart (n := n) S k F e σ) (z : X) (m : MeanAngularMark n) : Cov :=
+def NormalMeanChart.primaryIntegrand (D : NormalMeanChart (n := n) S k F e σ) (z : (E n)) (m : MeanAngularMark n) : (StrongDual ℝ S) :=
   (m.mass * (1/2 : ℝ) * ‖D.primaryVector z m‖^2) • mixedStressCovector D.stress m.direction m.direction
 
 /-- The leading rank-one tensor is evaluated in two independent chart
 directions. In particular its scalar factor is the squared norm after
 the actual frame, including the strength of that frame. -/
-theorem NormalMeanChart.primaryIntegrand_slot (D : NormalMeanChart (n := n) S k F e σ) (z : X)
-    (m : MeanAngularMark n) (u v : X) :
-    D.primaryIntegrand z m (D.stress.symm (symmetricSquareProduct X u v)) =
+theorem NormalMeanChart.primaryIntegrand_slot (D : NormalMeanChart (n := n) S k F e σ) (z : (E n))
+    (m : MeanAngularMark n) (u v : (E n)) :
+    D.primaryIntegrand z m (D.stress.symm (symmetricSquareProduct (E n) u v)) =
       m.mass * (1/2 : ℝ) * ‖D.primaryVector z m‖^2 * (m.direction u * m.direction v) := by
   have mixed : mixedStressCovector D.stress m.direction m.direction
-      (D.stress.symm (symmetricSquareProduct X u v)) = m.direction u * m.direction v := by
+      (D.stress.symm (symmetricSquareProduct (E n) u v)) = m.direction u * m.direction v := by
     rw [mixedStressCovector_apply, D.stress.apply_symm_apply, contractionKernelCovectorEval_apply,
       contractionKernelQuotientMap_product]
     change m.direction ((1/2 : ℝ) • (m.direction u • v + m.direction v • u)) = _
@@ -117,14 +112,14 @@ theorem NormalMeanChart.primaryIntegrand_slot (D : NormalMeanChart (n := n) S k 
   change _ * mixedStressCovector D.stress m.direction m.direction _ = _
   rw [mixed]
 
-def NormalMeanChart.primaryColumn (D : NormalMeanChart (n := n) S k F e σ) (z : X)
-    (law : Measure Ω) (mark : Ω → MeanAngularMark n) : Cov :=
+def NormalMeanChart.primaryColumn (D : NormalMeanChart (n := n) S k F e σ) (z : (E n))
+    (law : Measure Ω) (mark : Ω → MeanAngularMark n) : (StrongDual ℝ S) :=
   ∫ θ, D.primaryIntegrand z (mark θ) ∂law
 
-theorem NormalMeanChart.primaryColumn_slot (D : NormalMeanChart (n := n) S k F e σ) (z : X)
+theorem NormalMeanChart.primaryColumn_slot (D : NormalMeanChart (n := n) S k F e σ) (z : (E n))
     (law : Measure Ω) (mark : Ω → MeanAngularMark n)
-    (hi : Integrable (fun θ ↦ D.primaryIntegrand z (mark θ)) law) (u v : X) :
-    D.primaryColumn z law mark (D.stress.symm (symmetricSquareProduct X u v)) =
+    (hi : Integrable (fun θ ↦ D.primaryIntegrand z (mark θ)) law) (u v : (E n)) :
+    D.primaryColumn z law mark (D.stress.symm (symmetricSquareProduct (E n) u v)) =
       ∫ θ, (mark θ).mass * (1/2 : ℝ) * ‖D.primaryVector z (mark θ)‖^2 *
         ((mark θ).direction u * (mark θ).direction v) ∂law := by
   rw [NormalMeanChart.primaryColumn, ContinuousLinearMap.integral_apply hi]
@@ -133,7 +128,7 @@ theorem NormalMeanChart.primaryColumn_slot (D : NormalMeanChart (n := n) S k F e
 /-- A finite selected menu at an observation. Its coordinates refer to
 the true kernel of this chart's actual shape row. Integrability is
 required for each actual leading tensor of the selected angular law. -/
-structure PhysicalMeanMenu (D : NormalMeanChart (n := n) S k F e σ) (z : X) (hz : z ∈ D.domain)
+structure PhysicalMeanMenu (D : NormalMeanChart (n := n) S k F e σ) (z : EuclideanSpace ℝ (Fin n)) (hz : z ∈ D.domain)
     (Ω : Type*) [MeasurableSpace Ω] where
   count : ℕ
   count_pos : 0 < count
@@ -145,11 +140,11 @@ structure PhysicalMeanMenu (D : NormalMeanChart (n := n) S k F e σ) (z : X) (hz
 
 namespace PhysicalMeanMenu
 
-variable {D : NormalMeanChart (n := n) S k F e σ} {z : X} {hz : z ∈ D.domain}
-variable (P : PhysicalMeanMenu D z hz Ω)
+variable {D : NormalMeanChart (n := n) S k F e σ} {z : EuclideanSpace ℝ (Fin n)} {hz : z ∈ D.domain}
+variable (P : CriticalEmbedding.Endpoint.PhysicalMeanMenu (n := n) D z hz Ω)
 
 /-- Full, unprojected averaged column in the observation fiber. -/
-def column (j : Fin P.count) : Cov := D.primaryColumn z (P.law j) (P.mark j)
+def column (j : Fin P.count) : (StrongDual ℝ S) := D.primaryColumn z (P.law j) (P.mark j)
 
 /-- The true projected and then trivialized versions of the very same
 named columns. A separate coordinate system may be used on each patch. -/
@@ -184,10 +179,10 @@ theorem gramCoefficient_moment (sign : P.Signed) (y : E P.dim) :
 
 /-- On the leading grade the broad positive kernel is added to the
 signed solve. Higher grades use only the mask-weighted right inverse. -/
-def intensity (base mask : ℝ) (target : Cov) (j : Fin P.count) : ℝ :=
+def intensity (base mask : ℝ) (target : (StrongDual ℝ S)) (j : Fin P.count) : ℝ :=
   base * P.positiveWeight j + mask^2 * P.gramCoefficient (P.coordinates (D.projectMean z hz target)) j
 
-def fullMean (t : Fin P.count → ℝ) : Cov := ∑ j, t j • P.column j
+def fullMean (t : Fin P.count → ℝ) : (StrongDual ℝ S) := ∑ j, t j • P.column j
 
 /-- An integral form of the signed leading operator. No square root or
 positivity is needed to evaluate an individual Taylor coefficient. -/
@@ -195,21 +190,21 @@ theorem fullMean_eq_integrals (t : Fin P.count → ℝ) :
     P.fullMean t = ∑ j, ∫ θ, t j • D.primaryIntegrand z (P.mark j θ) ∂(P.law j) := by
   simp only [fullMean, column, NormalMeanChart.primaryColumn, integral_smul]
 
-theorem fullMean_slot (t : Fin P.count → ℝ) (u v : X) :
-    P.fullMean t (D.stress.symm (symmetricSquareProduct X u v)) =
+theorem fullMean_slot (t : Fin P.count → ℝ) (u v : (E n)) :
+    P.fullMean t (D.stress.symm (symmetricSquareProduct (E n) u v)) =
       ∑ j, t j * ∫ θ, (P.mark j θ).mass * (1/2 : ℝ) * ‖D.primaryVector z (P.mark j θ)‖^2 *
         ((P.mark j θ).direction u * (P.mark j θ).direction v) ∂(P.law j) := by
   rw [fullMean, ContinuousLinearMap.sum_apply]
   apply Finset.sum_congr rfl
   intro j _
   exact congrArg (fun a : ℝ ↦ t j * a)
-    (D.primaryColumn_slot z (P.law j) (P.mark j) (P.integrable j) u v)
+    (D.primaryColumn_slot _ (P.law j) (P.mark j) (P.integrable j) u v)
 
 theorem project_fullMean (t : Fin P.count → ℝ) :
     P.coordinates (D.projectMean z hz (P.fullMean t)) = ∑ j, t j • P.vector j := by
   simp only [fullMean, map_sum, map_smul, vector]
 
-theorem projected_intensity (sign : P.Signed) (base mask : ℝ) (target : Cov) :
+theorem projected_intensity (sign : P.Signed) (base mask : ℝ) (target : (StrongDual ℝ S)) :
     D.projectMean z hz (P.fullMean (P.intensity base mask target)) = mask^2 • D.projectMean z hz target := by
   apply P.coordinates.injective
   rw [P.project_fullMean, map_smul]
@@ -218,45 +213,45 @@ theorem projected_intensity (sign : P.Signed) (base mask : ℝ) (target : Cov) :
 
 end PhysicalMeanMenu
 
+/-- All menus at a single observation are measured against the same
+comparison row and the same target tensor. The list only contains
+active broad patches, so their coordinates are never requested outside
+their domains. -/
+structure PhysicalMeanCover (D : NormalMeanChart (n := n) S k F e σ) (z : EuclideanSpace ℝ (Fin n)) (hz : z ∈ D.domain)
+    (Ω : Type*) [MeasurableSpace Ω] where
+  count : ℕ
+  menu : Fin count → CriticalEmbedding.Endpoint.PhysicalMeanMenu (n := n) D z hz Ω
+  signed : ∀ i, (menu i).Signed
+  mask : Fin count → ℝ
+  «guard» : Fin count → ℝ
+  partition : ∑ i, mask i ^ 2 = 1
+
 /-- Positive moment coefficients are smooth on their actual open
 material window. Smooth columns and the strict signs only need to hold
 on that window. This does not assert uniform material derivative prices. -/
 theorem positive_mean_weights_smooth_on {d l : ℕ} [Nonempty (Fin l)]
-    (O : Set X) (hO : IsOpen O) (V : X → Fin l → E d)
+    (O : Set (E n)) (hO : IsOpen O) (V : (E n) → Fin l → E d)
     (smooth : ∀ j, ContDiffOn ℝ ∞ (fun z ↦ V z j) O)
     (signed : ∀ z ∈ O, ∀ u : E d, u ≠ 0 → ∃ j, 0 < inner ℝ (V z j) u) (j : Fin l) :
     ContDiffOn ℝ ∞ (fun z ↦ Real.exp (inner ℝ (V z j) (matrixExponentialMomentInverse (V z) 0))) O := by
   have h := matrixExponentialMomentInverse_contDiffOn O hO V (fun _ ↦ (0 : E d)) smooth contDiffOn_const signed
   exact ((smooth j).inner ℝ h).exp
 
-/-- All menus at a single observation are measured against the same
-comparison row and the same target tensor. The list only contains
-active broad patches, so their coordinates are never requested outside
-their domains. -/
-structure «PhysicalMeanCover» (D : NormalMeanChart (n := n) S k F e σ) (z : X) (hz : z ∈ D.domain)
-    (Ω : Type*) [MeasurableSpace Ω] where
-  count : ℕ
-  menu : Fin count → PhysicalMeanMenu D z hz Ω
-  signed : ∀ i, (menu i).Signed
-  mask : Fin count → ℝ
-  «guard» : Fin count → ℝ
-  partition : ∑ i, mask i ^ 2 = 1
-
 namespace PhysicalMeanCover
 
-variable {D : NormalMeanChart (n := n) S k F e σ} {z : X} {hz : z ∈ D.domain}
-variable (A : PhysicalMeanCover D z hz Ω)
+variable {D : NormalMeanChart (n := n) S k F e σ} {z : EuclideanSpace ℝ (Fin n)} {hz : z ∈ D.domain}
+variable (A : CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z hz Ω)
 
 abbrev Intensities := (i : Fin A.count) → Fin (A.menu i).count → ℝ
 
-def selected (a : ℕ) (C : ℝ) (target : Cov) : A.Intensities :=
+def selected (a : ℕ) (C : ℝ) (target : (StrongDual ℝ S)) : A.Intensities :=
   fun i ↦ (A.menu i).intensity (if a = 0 then C * (A.guard i)^2 else 0) (A.mask i) target
 
-def leading (t : A.Intensities) : Cov := ∑ i, (A.menu i).fullMean (t i)
+def leading (t : A.Intensities) : (StrongDual ℝ S) := ∑ i, (A.menu i).fullMean (t i)
 
 /-- The full unprojected mean is first added across all patches in
 one fiber. Only then is its projection taken. -/
-theorem project_selected (a : ℕ) (C : ℝ) (target : Cov) :
+theorem project_selected (a : ℕ) (C : ℝ) (target : (StrongDual ℝ S)) :
     D.projectMean z hz (A.leading (A.selected a C target)) = D.projectMean z hz target := by
   calc
     _ = ∑ i, (A.mask i)^2 • D.projectMean z hz target := by
@@ -266,17 +261,17 @@ theorem project_selected (a : ℕ) (C : ℝ) (target : Cov) :
       exact (A.menu i).projected_intensity (A.signed i) _ _ target
     _ = _ := by rw [← Finset.sum_smul, A.partition, one_smul]
 
-theorem selected_kills_kernel (a : ℕ) (C : ℝ) (target : Cov) (q : S) (hq : q ∈ (D.row z).ker) :
+theorem selected_kills_kernel (a : ℕ) (C : ℝ) (target : (StrongDual ℝ S)) (q : S) (hq : q ∈ (D.row z).ker) :
     (A.leading (A.selected a C target) - target) q = 0 := by
   apply D.annihilates_of_projectMean_zero z hz _ _ q hq
   rw [map_sub, A.project_selected, sub_self]
 
-theorem selected_reading (a : ℕ) (C : ℝ) (target : Cov) (q : S) (hq : q ∈ (D.row z).ker) :
+theorem selected_reading (a : ℕ) (C : ℝ) (target : (StrongDual ℝ S)) (q : S) (hq : q ∈ (D.row z).ker) :
     A.leading (A.selected a C target) q = target q := sub_eq_zero.mp (A.selected_kills_kernel a C target q hq)
 
 /-- Positive entries on a plateau follow from the actual named
 minimum and the actual signed right-inverse correction at this point. -/
-theorem selected_initial_pos (C : ℝ) (target : Cov) (i : Fin A.count) (j : Fin (A.menu i).count)
+theorem selected_initial_pos (C : ℝ) (target : (StrongDual ℝ S)) (i : Fin A.count) (j : Fin (A.menu i).count)
     (plateau : A.guard i = 1)
     (reserve : |A.mask i^2 * (A.menu i).gramCoefficient
       ((A.menu i).coordinates (D.projectMean z hz target)) j| < C * (A.menu i).positiveWeight j) :
@@ -290,7 +285,7 @@ end PhysicalMeanCover
 section GlobalCoefficients
 
 variable {D : NormalMeanChart (n := n) S k F e σ}
-variable (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω)
+variable (A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω)
 
 /-- The intensity field may have different active menus at different
 points. A higher mean reads the whole field, and may consequently
@@ -299,18 +294,18 @@ abbrev MeanIntensityField := (z : D.domain) → (A z).Intensities
 
 /-- The global coefficient on the observation domain, signed in every
 grade. Its zero-order operator always uses the explicit full columns. -/
-def leadingMeanField (t : MeanIntensityField A) (z : D.domain) : Cov := (A z).leading (t z)
+def leadingMeanField (t : MeanIntensityField A) (z : D.domain) : (StrongDual ℝ S) := (A z).leading (t z)
 
-def fitMeanField (a : ℕ) (C : ℝ) (H : D.domain → Cov) : MeanIntensityField A :=
+def fitMeanField (a : ℕ) (C : ℝ) (H : D.domain → (StrongDual ℝ S)) : MeanIntensityField A :=
   fun z ↦ (A z).selected a C (H z)
 
-variable (T : D.domain → Cov) (C : ℝ)
-variable (higher : ℕ → MeanIntensityField A → D.domain → Cov)
+variable (T : D.domain → (StrongDual ℝ S)) (C : ℝ)
+variable (higher : ℕ → MeanIntensityField A → D.domain → (StrongDual ℝ S))
 
 private def constructedMeanStep (a : ℕ)
-    (previous : (b : ℕ) → b < a → (D.domain → Cov) × MeanIntensityField A) :
-    (D.domain → Cov) × MeanIntensityField A :=
-  let target : D.domain → Cov :=
+    (previous : (b : ℕ) → b < a → (D.domain → (StrongDual ℝ S)) × MeanIntensityField A) :
+    (D.domain → (StrongDual ℝ S)) × MeanIntensityField A :=
+  let target : D.domain → (StrongDual ℝ S) :=
     if a = 0 then T else
       fun z ↦ -(∑ j : Fin a, higher (j.val+1) (previous (a-(j.val+1)) (by have := j.isLt; omega)).2 z)
   (target, fitMeanField A a C target)
@@ -318,7 +313,7 @@ private def constructedMeanStep (a : ℕ)
 /-- First form the full higher forcing on the common observation
 domain. All patches then fit that same already constructed covector.
 The recurrence uses strictly earlier intensity fields. -/
-def constructedMeanGrade (a : ℕ) : (D.domain → Cov) × MeanIntensityField A :=
+def constructedMeanGrade (a : ℕ) : (D.domain → (StrongDual ℝ S)) × MeanIntensityField A :=
   Nat.strongRecOn a (constructedMeanStep A T C higher)
 
 private theorem constructedMeanGrade_eq (a : ℕ) :
@@ -336,7 +331,7 @@ theorem constructedMeanGrade_higher (a : ℕ) (z : D.domain) :
     (constructedMeanGrade A T C higher (a+1)).1 z =
       -(∑ j : Fin (a+1), higher (j.val+1)
         (constructedMeanGrade A T C higher ((a+1)-(j.val+1))).2 z) := by
-  have h := congrArg (fun p : (D.domain → Cov) × MeanIntensityField A ↦ p.1 z)
+  have h := congrArg (fun p : (D.domain → (StrongDual ℝ S)) × MeanIntensityField A ↦ p.1 z)
     (constructedMeanGrade_eq A T C higher (a+1))
   simpa only [constructedMeanStep, Nat.succ_ne_zero, if_false] using h
 
@@ -345,7 +340,7 @@ theorem constructedMeanGrade_intensity (a : ℕ) :
       fitMeanField A a C (constructedMeanGrade A T C higher a).1 := by
   rw [constructedMeanGrade_eq A T C higher a]
 
-def meanGradeDifference (a : ℕ) (z : D.domain) : Cov :=
+def meanGradeDifference (a : ℕ) (z : D.domain) : (StrongDual ℝ S) :=
   let stage := constructedMeanGrade A T C higher a
   leadingMeanField A stage.2 z - stage.1 z
 
@@ -366,13 +361,13 @@ theorem meanGradeDifference_kills_kernel (a : ℕ) (z : D.domain) (q : S) (hq : 
 coefficient of the mean. Consequently the paper's positive half
 coefficient gives exactly minus the difference in divided strain. -/
 theorem meanGradeDifference_coefficient (a : ℕ) (z : D.domain) (q : S) :
-    let w := meanGradeDifference A T C higher a z;
-    -2 * (((1/2 : ℝ) • metricRowCoefficient (D.metric z.1) (D.row z.1) w) (D.row z.1 q)) =
+    let w : StrongDual ℝ S := meanGradeDifference A T C higher a z;
+    (-2 : ℝ) * (((1/2 : ℝ) • metricRowCoefficient (D.metric z.1) (D.row z.1) w) (D.row z.1 q)) =
       -w q := by
   intro w
   have full := metricRowCoefficient_comp (D.metric z.1) (D.positive z.1 z.2) (D.row z.1)
     (D.onto z.1 z.2) w (meanGradeDifference_kills_kernel A T C higher a z)
-  have slot := congrArg (fun f : Cov ↦ f q) full
+  have slot := congrArg (fun f : (StrongDual ℝ S) ↦ f q) full
   change metricRowCoefficient (D.metric z.1) (D.row z.1) w (D.row z.1 q) = w q at slot
   change -2 * ((1/2 : ℝ) * metricRowCoefficient (D.metric z.1) (D.row z.1) w (D.row z.1 q)) = _
   rw [slot]
@@ -396,24 +391,24 @@ coordinates. The transport of tensors into the observation reading
 takes place after the center derivatives. The angular law may depend
 on the center. -/
 structure PrimaryTaylorSource (Θ Ω : Type*) [MeasurableSpace Ω]
-    (S «X» : Type*) [NormedAddCommGroup S] [NormedSpace ℝ S]
-    [NormedAddCommGroup «X»] [NormedSpace ℝ «X»] [MeasurableSpace «X»] where
-  native : «X»
-  intensity : Θ → «X» → ℝ
-  jacobian : «X» → ℝ
-  measure : Measure «X»
-  angularLaw : «X» → Measure Ω
-  kernel : ℕ → «X» → «X» → Ω → StrongDual ℝ S
+    (S X : Type*) [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [MeasurableSpace X] where
+  native : X
+  intensity : Θ → X → ℝ
+  jacobian : X → ℝ
+  measure : Measure X
+  angularLaw : X → Measure Ω
+  kernel : ℕ → X → X → Ω → StrongDual ℝ S
   observe : StrongDual ℝ S →L[ℝ] StrongDual ℝ S
 
 namespace PrimaryTaylorSource
 
-variable {Θ : Type*} (L : PrimaryTaylorSource Θ Ω S X)
+variable {Θ : Type*} (L : PrimaryTaylorSource Θ Ω S (E n))
 
 /-- An iterated derivative contracted repeatedly with `-Y` retains
 the sign of the center substitution `z=x-dY`. Division by the
 factorial gives the summed homogeneous Taylor coefficient. -/
-def moment (t : Θ) (j r : ℕ) : Cov :=
+def moment (t : Θ) (j r : ℕ) : (StrongDual ℝ S) :=
   L.observe (((r.factorial : ℝ)⁻¹) •
     ∫ y, iteratedFDeriv ℝ r
       (fun x ↦ (L.intensity t x * L.jacobian x) •
@@ -422,7 +417,7 @@ def moment (t : Θ) (j r : ℕ) : Cov :=
 /-- Positive homogeneous degrees mix the individual kernel orders and
 center derivatives. The outer source is retained so its absolute
 Jacobian stays inside the differentiated expression. -/
-def coefficient (t : Θ) (a : ℕ) : Cov :=
+def coefficient (t : Θ) (a : ℕ) : (StrongDual ℝ S) :=
   ∑ j : Fin (a+1), L.moment t j.val (a-j.val)
 
 theorem moment_zero (t : Θ) (j : ℕ) :
@@ -441,14 +436,14 @@ end PrimaryTaylorSource
 imaginary positions is the physical Hermitian mean. Demodulation by
 a unit carrier preserves this tensor. In particular the whole spatial
 differential of each selected field is used. -/
-def physicalHermitianMeanTensor (Pr Pi : M → Y) : SymmetricTensorSection (I := IM) (M := M) := by
-  refine ⟨fun x ↦ (1/2 : ℝ) • (inducedMetric (I := IM) Pr x + inducedMetric (I := IM) Pi x),
+def physicalHermitianMeanTensor (Pr Pi : M → (E (criticalDim n))) : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M) := by
+  refine ⟨fun x ↦ (1/2 : ℝ) • (inducedMetric (I := 𝓘(ℝ, E n)) Pr x + inducedMetric (I := 𝓘(ℝ, E n)) Pi x),
     fun x ↦ ⟨?_⟩⟩
   intro v w
-  have sym (P : M → Y) := (LinearMap.BilinForm.isPosSemidef_def.mp
-    (inducedMetric_isPosSemidef (I := IM) P x)).1
-  change (1/2 : ℝ) * (inducedMetric (I := IM) Pr x v w + inducedMetric (I := IM) Pi x v w) =
-    (1/2 : ℝ) * (inducedMetric (I := IM) Pr x w v + inducedMetric (I := IM) Pi x w v)
+  have sym (P : M → (E (criticalDim n))) := (LinearMap.BilinForm.isPosSemidef_def.mp
+    (inducedMetric_isPosSemidef (I := 𝓘(ℝ, E n)) P x)).1
+  change (1/2 : ℝ) * (inducedMetric (I := 𝓘(ℝ, E n)) Pr x v w + inducedMetric (I := 𝓘(ℝ, E n)) Pi x v w) =
+    (1/2 : ℝ) * (inducedMetric (I := 𝓘(ℝ, E n)) Pr x w v + inducedMetric (I := 𝓘(ℝ, E n)) Pi x w v)
   rw [(sym Pr).eq v w, (sym Pi).eq v w]
 
 /-- The source obtains the signed input and the angular law by naming
@@ -456,24 +451,24 @@ the same active menu and label at a center. At inactive centers the
 input vanishes. The higher kernels are derivatives of a single smooth
 width germ of the actual normalized physical Hermitian Gram. -/
 structure MaterialPrimarySource {D : NormalMeanChart (n := n) S k F e σ}
-    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) where
-  center : X
-  site : X → Option ((z : D.domain) × (i : Fin (A z).count) × Fin ((A z).menu i).count)
-  centerJacobian : X → ℝ
-  nativeMeasure : Measure X
-  observation : ℝ → X → X → X
-  scalar : ℝ → X → X → Ω → ℝ
-  realPosition : ℝ → X → Ω → M → Y
-  imagPosition : ℝ → X → Ω → M → Y
-  realSmooth : ∀ d > 0, ∀ x θ, ContMDiff IM IY ∞ (realPosition d x θ)
-  imagSmooth : ∀ d > 0, ∀ x θ, ContMDiff IM IY ∞ (imagPosition d x θ)
+    (A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω) where
+  center : (E n)
+  site : (E n) → Option ((z : D.domain) × (i : Fin (A z).count) × Fin ((A z).menu i).count)
+  centerJacobian : (E n) → ℝ
+  nativeMeasure : Measure (E n)
+  observation : ℝ → (E n) → (E n) → (E n)
+  scalar : ℝ → (E n) → (E n) → Ω → ℝ
+  realPosition : ℝ → (E n) → Ω → M → (E (criticalDim n))
+  imagPosition : ℝ → (E n) → Ω → M → (E (criticalDim n))
+  realSmooth : ∀ d > 0, ∀ x θ, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ (realPosition d x θ)
+  imagSmooth : ∀ d > 0, ∀ x θ, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ (imagPosition d x θ)
   order : ℕ
-  resolved : X → X → Ω → ℝ → Cov
+  resolved : (E n) → (E n) → Ω → ℝ → (StrongDual ℝ S)
   regular : ∀ x y θ, ContDiffAt ℝ order (resolved x y θ) 0
-  transport : Cov ≃L[ℝ] Cov
+  transport : (StrongDual ℝ S) ≃L[ℝ] (StrongDual ℝ S)
   physical : ∀ x y θ, resolved x y θ =ᶠ[𝓝[>] (0 : ℝ)] (fun d ↦ transport.symm (scalar d x y θ •
     D.readGlobalMeanTensor (physicalHermitianMeanTensor (realPosition d x θ) (imagPosition d x θ)) (observation d x y)))
-  profile : X → X → Ω → ℝ
+  profile : (E n) → (E n) → Ω → ℝ
   leading : ∀ x (z : D.domain) (i : Fin (A z).count) (j : Fin ((A z).menu i).count),
     site x = some ⟨z, i, j⟩ → ∀ y θ,
     Tendsto (fun d ↦ scalar d x y θ • D.readGlobalMeanTensor
@@ -482,7 +477,7 @@ structure MaterialPrimarySource {D : NormalMeanChart (n := n) S k F e σ}
   profileMass : ∀ x (z : D.domain) (i : Fin (A z).count) (j : Fin ((A z).menu i).count),
     site x = some ⟨z, i, j⟩ → ∀ θ, centerJacobian x * (∫ y, profile x y θ ∂nativeMeasure) = 1
   productIntegrable : ∀ x (z : D.domain) (i : Fin (A z).count) (j : Fin ((A z).menu i).count),
-    site x = some ⟨z, i, j⟩ → Integrable (fun p : X × Ω ↦
+    site x = some ⟨z, i, j⟩ → Integrable (fun p : (E n) × Ω ↦
       profile x p.1 p.2 • D.primaryIntegrand z.1 (((A z).menu i).mark j p.2))
         (nativeMeasure.prod (((A z).menu i).law j))
   sigmaNative : SFinite nativeMeasure
@@ -491,26 +486,26 @@ structure MaterialPrimarySource {D : NormalMeanChart (n := n) S k F e σ}
 namespace MaterialPrimarySource
 
 variable {D : NormalMeanChart (n := n) S k F e σ}
-variable {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω} (L : MaterialPrimarySource A)
+variable {A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω} (L : MaterialPrimarySource A)
 
-def siteIntensity (t : MeanIntensityField A) (x : X) : ℝ :=
+def siteIntensity (t : MeanIntensityField A) (x : (E n)) : ℝ :=
   match L.site x with
   | none => 0
   | some ⟨z, i, j⟩ => t z i j
 
-def siteLaw (x : X) : Measure Ω :=
+def siteLaw (x : (E n)) : Measure Ω :=
   match L.site x with
   | none => 0
   | some ⟨z, i, j⟩ => ((A z).menu i).law j
 
-def kernelCoefficient (j : ℕ) (x y : X) (θ : Ω) : Cov :=
+def kernelCoefficient (j : ℕ) (x y : (E n)) (θ : Ω) : (StrongDual ℝ S) :=
   ((j.factorial : ℝ)⁻¹) • iteratedDeriv j (L.resolved x y θ) 0
 
 /-- The zero grade agrees with the actual primary leading tensor if the
 positive-width physical family has the indicated leading limit. This
 requires just the physical limit and continuity of the resolved germ;
 its value at zero is never independently selected. -/
-theorem kernelCoefficient_zero_of_limit (x y : X) (θ : Ω) (z : D.domain)
+theorem kernelCoefficient_zero_of_limit (x y : (E n)) (θ : Ω) (z : D.domain)
     (i : Fin (A z).count) (j : Fin ((A z).menu i).count) (profile : ℝ)
     (limit : Tendsto (fun d ↦ L.scalar d x y θ • D.readGlobalMeanTensor
       (physicalHermitianMeanTensor (L.realPosition d x θ) (L.imagPosition d x θ)) (L.observation d x y))
@@ -525,7 +520,7 @@ theorem kernelCoefficient_zero_of_limit (x y : X) (θ : Ω) (z : D.domain)
 /-- Every signed intensity is the one chosen by the recurrence at an
 actual named site, and each kernel jet comes from the given physical
 real and imaginary fields. -/
-def toTaylor : PrimaryTaylorSource (MeanIntensityField A) Ω S X where
+def toTaylor : PrimaryTaylorSource (MeanIntensityField A) Ω S (E n) where
   native := L.center
   intensity := L.siteIntensity
   jacobian := L.centerJacobian
@@ -577,19 +572,19 @@ end MaterialPrimarySource
 observation. The index is dependent so the size of the active list
 can vary across observations without extending menus outside a patch. -/
 structure MaterialPrimaryTable {D : NormalMeanChart (n := n) S k F e σ}
-    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) where
+    (A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω) where
   source : (z : D.domain) → (i : Fin (A z).count) → Fin ((A z).menu i).count → MaterialPrimarySource A
   elected : ∀ z i j, (source z i j).site (source z i j).center = some ⟨z, i, j⟩
 
 def MaterialPrimaryTable.operator {D : NormalMeanChart (n := n) S k F e σ}
-    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω} (P : MaterialPrimaryTable A)
-    (a : ℕ) (t : MeanIntensityField A) (z : D.domain) : Cov :=
+    {A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω} (P : MaterialPrimaryTable A)
+    (a : ℕ) (t : MeanIntensityField A) (z : D.domain) : (StrongDual ℝ S) :=
   ∑ i, ∑ j, (P.source z i j).toTaylor.coefficient t a
 
 /-- The grade-zero Taylor operator of this very source family is the
 full signed leading mean used by every projection and normal solve. -/
 theorem MaterialPrimaryTable.operator_zero {D : NormalMeanChart (n := n) S k F e σ}
-    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω} (P : MaterialPrimaryTable A)
+    {A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω} (P : MaterialPrimaryTable A)
     (t : MeanIntensityField A) (z : D.domain) : P.operator 0 t z = leadingMeanField A t z := by
   unfold MaterialPrimaryTable.operator leadingMeanField PhysicalMeanCover.leading
   apply Finset.sum_congr rfl
@@ -599,8 +594,8 @@ theorem MaterialPrimaryTable.operator_zero {D : NormalMeanChart (n := n) S k F e
   exact (P.source z i j).zero_coefficient t z i j (P.elected z i j)
 
 theorem MaterialPrimaryTable.grade_projection {D : NormalMeanChart (n := n) S k F e σ}
-    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω} (P : MaterialPrimaryTable A)
-    (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (a : ℕ) (z : D.domain) :
+    {A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω} (P : MaterialPrimaryTable A)
+    (T : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)) (C : ℝ) (a : ℕ) (z : D.domain) :
     let stage := constructedMeanGrade A (fun y ↦ D.readGlobalMeanTensor T y.1) C P.operator a
     D.projectMean z.1 z.2 (P.operator 0 stage.2 z) = D.projectMean z.1 z.2 (stage.1 z) := by
   intro stage
@@ -617,7 +612,7 @@ variable (D : NormalMeanChart (n := n) S k F e σ)
 normal geometry. The sign makes the displacement coefficient positive
 one half of the coefficient of `w = H₀(tₐ)-Hₐ`. The physical row,
 stress metric, frame, comparison map and support remain the same. -/
-def withPrimaryDifference (w : X → Cov) (cut : X → ℝ)
+def withPrimaryDifference (w : (E n) → (StrongDual ℝ S)) (cut : (E n) → ℝ)
     (hw : ContDiffOn ℝ ∞ w D.domain) (hc : ContDiffOn ℝ ∞ cut D.domain)
     (outside : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0) : NormalMeanChart (n := n) S k F e σ :=
   { D with
@@ -628,9 +623,9 @@ def withPrimaryDifference (w : X → Cov) (cut : X → ℝ)
 /-- The same full material table provides every coefficient, including
 the exact leading operator. At positive grade the forcing averages are
 computed from the already selected lower intensity fields. -/
-def materialMeanDifference (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω)
-    (P : MaterialPrimaryTable A) (T : SymmetricTensorSection (I := IM) (M := M))
-    (C : ℝ) (a : ℕ) (z : X) : Cov := by
+def materialMeanDifference (A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω)
+    (P : MaterialPrimaryTable A) (T : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M))
+    (C : ℝ) (a : ℕ) (z : (E n)) : (StrongDual ℝ S) := by
   classical
   exact if hz : z ∈ D.domain then
     let stage := constructedMeanGrade A (fun y ↦ D.readGlobalMeanTensor T y.1) C P.operator a
@@ -638,9 +633,9 @@ def materialMeanDifference (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 �
     else 0
 
 theorem materialMeanDifference_kills_kernel
-    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) (P : MaterialPrimaryTable A)
-    (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (a : ℕ)
-    (z : X) (hz : z ∈ D.domain) (q : S) (hq : q ∈ (D.row z).ker) :
+    (A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω) (P : MaterialPrimaryTable A)
+    (T : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)) (C : ℝ) (a : ℕ)
+    (z : (E n)) (hz : z ∈ D.domain) (q : S) (hq : q ∈ (D.row z).ker) :
     D.materialMeanDifference A P T C a z q = 0 := by
   classical
   apply D.annihilates_of_projectMean_zero z hz _ _ q hq
@@ -652,8 +647,8 @@ coefficient by coefficient. The constant term is the original target
 read in this stress fiber. Every higher term uses the same previously
 elected intensity fields and vanishes as a full covector. -/
 theorem materialMeanDifference_coefficients
-    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) (P : MaterialPrimaryTable A)
-    (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (z : D.domain) :
+    (A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω) (P : MaterialPrimaryTable A)
+    (T : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)) (C : ℝ) (z : D.domain) :
     let stages := constructedMeanGrade A (fun y ↦ D.readGlobalMeanTensor T y.1) C P.operator
     P.operator 0 (stages 0).2 z - D.materialMeanDifference A P T C 0 z.1 = D.readGlobalMeanTensor T z.1 ∧
     ∀ a, P.operator 0 (stages (a+1)).2 z +
@@ -680,18 +675,18 @@ identity in all chart directions. The geometric sign menu, physical
 leading limit, integrability and smoothness of the computed difference
 remain requirements on those selected physical fields. -/
 theorem exists_placed_continuousPrimaryMean [T2Space M]
-    (chart : e ∈ IsManifold.maximalAtlas IM ∞ M) (smooth : ContMDiff IM IY ∞ F) (hσ : σ ≠ 0)
-    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) (P : MaterialPrimaryTable A)
-    (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (a : ℕ) (cut : X → ℝ)
+    (chart : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M) (smooth : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F) (hσ : σ ≠ 0)
+    (A : (z : D.domain) → CriticalEmbedding.Endpoint.PhysicalMeanCover (n := n) D z.1 z.2 Ω) (P : MaterialPrimaryTable A)
+    (T : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)) (C : ℝ) (a : ℕ) (cut : (E n) → ℝ)
     (hw : ContDiffOn ℝ ∞ (D.materialMeanDifference A P T C a) D.domain)
     (hc : ContDiffOn ℝ ∞ cut D.domain) (outside : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0) :
     let w := D.materialMeanDifference A P T C a
-    let row := fun u v z ↦ -(cut z * w z (D.stress.symm (symmetricSquareProduct X u v)))
+    let row := fun u v z ↦ -(cut z * w z (D.stress.symm (symmetricSquareProduct (E n) u v)))
     ∃ V : QuarticMeanField n M, tsupport V.field ⊆ e.symm '' D.support ∧
-      (∀ z ∈ D.domain, V.field ∘ (e.symm : X → M) =ᶠ[𝓝 z]
+      (∀ z ∈ D.domain, V.field ∘ (e.symm : (E n) → M) =ᶠ[𝓝 z]
         (D.withPrimaryDifference w cut hw hc outside).position) ∧
       NormalMeanReading F e σ V D.domain row ∧
-      ∀ z ∈ D.domain, ∀ u v : X, quarticPacketComponent e u v (linearStrain (I := IM) σ F V.field) z =
+      ∀ z ∈ D.domain, ∀ u v : (E n), quarticPacketComponent e u v (linearStrain (I := 𝓘(ℝ, E n)) σ F V.field) z =
         row u v z := by
   intro w row
   let N := D.withPrimaryDifference w cut hw hc outside

@@ -125,7 +125,8 @@ theorem exists_unit_mixedStress_highNode (hC : Function.Surjective C)
   change (A (v : StrongDual ℝ X)).rank + _ = _ at hnull
   have high : r ≤ finrank ℝ (mixedStressPencil j C (v : StrongDual ℝ X)).ker := by omega
   let u : T := ‖v‖⁻¹ • v
-  have hvnorm : 0 < ‖v‖ := norm_pos_iff.mpr hv
+  have hvnorm : 0 < ‖v‖ := by
+    exact (norm_pos_iff (E := ↥T) (a := v)).mpr hv
   have hu : ‖u‖ = 1 := by
     change ‖‖v‖⁻¹ • v‖ = 1
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hvnorm),inv_mul_cancel₀ hvnorm.ne']
@@ -218,7 +219,9 @@ theorem materialChart_normal_surjective
   refine ⟨⟨p,hp⟩,?_⟩
   change F ((v : A) - l v • (u : A)) = y
   have vanish : l v • F (u : A) = 0 :=
-    (congrArg (fun t : B.ker →L[ℝ] B.rangeᗮ => l v • t) hrad).trans (smul_zero (l v))
+    (congrArg (fun t : B.ker →L[ℝ] B.rangeᗮ => l v • t) hrad).trans (by
+      ext x
+      simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.zero_apply,smul_zero])
   calc
     F ((v : A) - l v • (u : A)) = F (v : A) - l v • F (u : A) := by rw [map_sub,map_smul]
     _ = F (v : A) := (congrArg (fun t : B.ker →L[ℝ] B.rangeᗮ => F (v : A) - t) vanish).trans (sub_zero _)

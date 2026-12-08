@@ -267,7 +267,8 @@ def ImmersedWeightComponentSupply (A : BufferedScalarAtlas ι n M) (B : Physical
 install, passing the geometric guard to the finite solver before it
 produces its four weights. The returned series, per-edge prices and
 comparison jets refer to one and the same attained state sequence. -/
-theorem ReferenceWeightPreparation.immersed_run {metricCap R L α guardRadius : ℝ}
+theorem _root_.CriticalEmbedding.Endpoint.ReferenceWeightPreparation.immersed_run
+    {metricCap R L α guardRadius : ℝ}
     (prepared : ReferenceWeightPreparation g auxiliary A B P raw cb db K Vfee initial β positive ρ hρ allowance T)
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A R L α guardRadius)
     (within : ρ ≤ guardRadius) (capped : ∀ r, initial r ≤ metricCap) (hraw : ContMDiff IM IV ∞ raw)
@@ -345,6 +346,7 @@ def ImmersedWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas �
             (∀ r, analytic r ≤ initial r) →
             InstalledWeightJetReader A B T.c T.s T.scale_le_one g (T.F T.m) T.μ L α analytic ρ hρ)
 
+set_option maxHeartbeats 800000 in
 private theorem immersed_weight_from_paid_geometry (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (cap R L α radius price : ℝ) (hcap : 0 < cap) (hrad : 0 < radius) (hprice : 0 < price)
     (metric : WeightMetricAllowance g A cap) (guard : UniformPhysicalComparisonLowJets g A R L α radius)

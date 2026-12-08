@@ -151,8 +151,9 @@ theorem exists_finite_stage_metric_rows (A : BufferedScalarAtlas ι n M) (J m : 
     let stage := fun i : Fin m ↦ (windows a z hz i).some
     let sample := fun i : Fin m ↦ terminalObservation (stage i).origin (width i) (c a) s
     let O : Set X := ⋂ i : Fin m, (sample i) ⁻¹' (stage i).domain
-    have continuousSample (i : Fin m) : Continuous (sample i) :=
-      continuous_const.add (continuous_id.const_smul _)
+    have continuousSample (i : Fin m) : Continuous (sample i) := by
+      dsimp only [sample,terminalObservation]
+      fun_prop
     have openO : IsOpen O := isOpen_iInter_of_finite (fun i ↦ (stage i).openDomain.preimage (continuousSample i))
     have inside : {z} ⊆ O := by
       intro y hy

@@ -268,7 +268,11 @@ theorem initial_bound_of_program (hn : 9 ≤ n) (pos : 0<n)
       D₁.map φ) hgram)
     have value := congrArg (fun q₁ : Fin n → ℝ => (Funded.covectorSquare q₁).map φ) (first j)
     simp only [materialRows,B,namedDecode,Fintype.linearCombination_apply_single,one_smul,push_apply]
-    exact ((expand _).trans readSquare).trans value
+    refine (((expand _).trans readSquare).trans value).trans ?_
+    ext i k
+    change (algebraMap ℝ ℂ) (α j i * α j k) =
+      (algebraMap ℝ ℂ) (α j i) * (algebraMap ℝ ℂ) (α j k)
+    exact map_mul _ _ _
   obtain ⟨g,hg⟩ := rewritten_reserve_menu hn pos e m.val.1 m.val.2
     (fun a j => (m.property a j).1) (fun a j => (m.property a j).2) reserve
   have mem (u) : B u ∈ graphStressSpace g.val := by

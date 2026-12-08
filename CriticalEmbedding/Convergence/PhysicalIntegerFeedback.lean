@@ -33,6 +33,18 @@ private abbrev feedbackFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSp
 
 attribute [local instance 2300] feedbackFormNorm feedbackFormSeminorm
 
+private abbrev feedbackFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] feedbackFormSpace
+
+private abbrev feedbackReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2300] feedbackReaderNorm
+
 section Stress
 variable {V S : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -176,6 +188,25 @@ theorem integerFeedback_inverse_support {k : ℕ} (B : X → S →L[ℝ] E k)
     exact inverseZero
   simp [vanish TI hi, vanish TR hr]
 
+private theorem feedback_postcompose_jet {A B H : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup H] [NormedSpace ℝ H] (L : B →L[ℝ] H) (f : A → B)
+    (p : ℕ) (z : A) (w ell Δ Ct : ℝ) (hw : 0 ≤ w) (hell : 0 ≤ ell)
+    (regular : ContDiffAt ℝ p f z) (paid : ell^p*‖iteratedFDeriv ℝ p f z‖ ≤ Ct/(ell*Δ)) :
+    ell^p*‖iteratedFDeriv ℝ p (((-w) • L) ∘ f) z‖ ≤ ‖L‖*Ct*(w/(ell*Δ)) := by
+  let T := (-w) • L
+  change ell^p*‖iteratedFDeriv ℝ p (T ∘ f) z‖ ≤ _
+  rw [T.iteratedFDeriv_comp_left regular le_rfl]
+  calc
+    _ ≤ ell^p*(‖T‖*‖iteratedFDeriv ℝ p f z‖) :=
+      mul_le_mul_of_nonneg_left (T.norm_compContinuousMultilinearMap_le _) (pow_nonneg hell p)
+    _ = ‖T‖*(ell^p*‖iteratedFDeriv ℝ p f z‖) := by ring
+    _ ≤ ‖T‖*(Ct/(ell*Δ)) := mul_le_mul_of_nonneg_left paid (norm_nonneg _)
+    _ = _ := by
+      dsimp only [T]
+      rw [norm_smul, Real.norm_eq_abs, abs_neg, abs_of_nonneg hw]
+      ring
+
 /-- Convert the slow fixed-slot jets from the physical integer solver into
 the full norm paid by its next stress-dual input. The width ratio is w/ell,
 and the determinant loss occurs precisely once. -/
@@ -189,26 +220,15 @@ theorem integerFeedbackRow_slow_budget (j : S ≃ₗ[ℝ] SymmetricSquare X) (G 
     ContDiffOn ℝ ∞ (integerFeedbackRow j w G C) Ω ∧ ∀ p ≤ grade, ∀ z ∈ Z,
       ell^p * ‖iteratedFDeriv ℝ p (integerFeedbackRow j w G C) z‖ ≤
         ‖integerFeedbackStressRead j‖ * Ct * (w/(ell*Δ)) := by
-  let L := (-w) • integerFeedbackStressRead j
   let B := packetLeviCivitaForm G C
   have smoothB : ContDiffOn ℝ ∞ B Ω := contDiffOn_clm_apply.mpr fun a ↦
     contDiffOn_clm_apply.mpr (regular a)
-  refine ⟨L.contDiff.comp_contDiffOn smoothB,?_⟩
+  refine ⟨((-w) • integerFeedbackStressRead j).contDiff.comp_contDiffOn smoothB,?_⟩
   intro p hp z hz
   have localB : ContDiffAt ℝ p B z := (smoothB.contDiffAt (openΩ.mem_nhds (sample hz))).of_le (by simp)
-  have coeff := weighted_bilinear_jet_norm_le localB hell (div_nonneg hCt (mul_nonneg hell.le hΔ.le))
+  apply feedback_postcompose_jet (integerFeedbackStressRead j) B p z w ell Δ Ct hw hell.le localB
+  exact weighted_bilinear_jet_norm_le localB hell (div_nonneg hCt (mul_nonneg hell.le hΔ.le))
     (fun a b ↦ cost a b p hp z hz)
-  change ell^p * ‖iteratedFDeriv ℝ p (L ∘ B) z‖ ≤ _
-  rw [L.iteratedFDeriv_comp_left localB le_rfl]
-  calc
-    _ ≤ ell^p * (‖L‖ * ‖iteratedFDeriv ℝ p B z‖) :=
-      mul_le_mul_of_nonneg_left (L.norm_compContinuousMultilinearMap_le _) (pow_nonneg hell.le _)
-    _ = ‖L‖ * (ell^p * ‖iteratedFDeriv ℝ p B z‖) := by ring
-    _ ≤ ‖L‖ * (Ct/(ell*Δ)) := mul_le_mul_of_nonneg_left coeff (norm_nonneg _)
-    _ = _ := by
-      dsimp only [L]
-      rw [norm_smul, Real.norm_eq_abs, abs_neg, abs_of_nonneg hw]
-      ring
 
 section History
 variable {k : ℕ}
@@ -442,6 +462,9 @@ end CriticalEmbedding.Convergence
 
 namespace CriticalEmbedding.Convergence
 open Smoothing CriticalEmbedding.Phase1
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+attribute [local instance 2300] feedbackDualSeminorm feedbackFormNorm feedbackFormSeminorm
+  feedbackFormSpace feedbackReaderNorm
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 
 /-- Choose the slow coefficient at unit input before any physical width,

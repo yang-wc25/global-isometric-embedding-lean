@@ -64,12 +64,15 @@ theorem moving_host_continuous_coordinates (θ : Y × P → P) (O : Y → Set P)
     filter_upwards [hp.eventually hA] with a ha
     change (src a : P) ∈ A
     by_cases h : inv a ∈ O y₀
-    · simpa only [src,dif_pos h] using ha
+    · change A (src a : P)
+      simpa only [src,dif_pos h] using ha
     · simpa only [src,dif_neg h] using (mem_of_mem_nhds hA)
   have hs₀ : src (y₀,p₀) = H z := by
     apply Subtype.ext
     have hmem : p₀ ∈ O y₀ := (H z).property
-    simpa only [src,h₀,dif_pos hmem] using (rfl : p₀ = (H z).val)
+    change (src (y₀,p₀) : P) = (H z).val
+    simp only [src,h₀,dif_pos hmem]
+    rfl
   let coord := H.symm ∘ src
   have hcoord : coord (y₀,p₀) = z := by rw [show coord (y₀,p₀) = H.symm (src (y₀,p₀)) from rfl,hs₀,H.left_inv hz]
   have hc : Tendsto coord (𝓝 (y₀,p₀)) (𝓝 z) := by

@@ -77,23 +77,24 @@ theorem distinguishing_four_columns (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (h
     ∃ s : Finset (OldLine n), s.card=7*n/5 ∧ ∀ i ∈ s,
       markedIntegerAngle (A i) θ ≠ markedIntegerAngle (A i) φ ∧ LinearIndependent ℝ (electedReadings A T θ φ i) := by
   let live := Finset.univ.filter fun i => markedIntegerAngle (A i) θ ≠ markedIntegerAngle (A i) φ
-  have hc : 7*n/5 ≤ live.card := hA.angleCount θ φ hne
+  have hc : 7*n/5 ≤ live.card := by
+    simpa only [live,markedIntegerAngle,integerRowCharacter_apply] using hA.angleCount θ φ hne
   obtain ⟨s,hs,hcount⟩ := Finset.exists_subset_card_eq hc
   refine ⟨s,hcount,?_⟩
   intro i hi
   have h := (Finset.mem_filter.mp (hs hi)).2
   exact ⟨h,(fourHarmonic_energy_coordinates (T i)).2.2.2 _ _ h⟩
 
-def varyingTorusRows (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (ω : Fin (n/20) → ℝ) : Finset (OldLine n) :=
-  Finset.univ.filter fun i => markedIntegerRate (A i) ω ≠ 0
+def varyingTorusRows (A : Matrix (OldLine n) (Fin (n/20)) ℤ) («ω» : Fin (n/20) → ℝ) : Finset (OldLine n) :=
+  Finset.univ.filter fun i => markedIntegerRate (A i) «ω» ≠ 0
 
 theorem varying_torus_count (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (hA : ElectedOldRowTests n A)
-    (ω : Fin (n/20) → ℝ) (hω : ω ≠ 0) : (31*n+9)/10 ≤ (varyingTorusRows A ω).card := by
-  have h := (hA.tangentCounts ω hω).1
+    («ω» : Fin (n/20) → ℝ) (hω : «ω» ≠ 0) : (31*n+9)/10 ≤ (varyingTorusRows A «ω»).card := by
+  have h := (hA.tangentCounts «ω» hω).1
   have total := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (OldLine n)))
-    (fun i => dotProduct (fun j => (A i j : ℝ)) ω = 0)
+    (fun i => dotProduct (fun j => (A i j : ℝ)) «ω» = 0)
   simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin] at total
-  change _ ≤ (Finset.univ.filter fun i => dotProduct (fun j => (A i j:ℝ)) ω ≠ 0).card
+  change _ ≤ (Finset.univ.filter fun i => dotProduct (fun j => (A i j:ℝ)) «ω» ≠ 0).card
   omega
 
 section Joint
@@ -130,16 +131,16 @@ theorem actual_two_mark_joint_rank (hn : 100 ≤ n) (A : Matrix (OldLine n) (Fin
 angular velocity while preserving every first reading. -/
 theorem varying_four_harmonic_variations (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
     (T : OldLine n → FourEnergy ≃ₗ[ℝ] FourEnergy) (θ : Fin (n/20) → Real.Angle)
-    (ω : Fin (n/20) → ℝ) (C : OldLine n → FourEnergy →ₗ[ℝ] F)
+    («ω» : Fin (n/20) → ℝ) (C : OldLine n → FourEnergy →ₗ[ℝ] F)
     (hc : ∀ i, 3 ≤ Module.finrank ℝ (C i).range) (v : OldLine n → F) :
     ∃ H : OldLine n → FourEnergy →ₗ[ℝ] F, H ∈ sphereCoefficientTangents C ∧
       (∀ i, H i (T i (fourHarmonicColumn (markedIntegerAngle (A i) θ))) = 0) ∧
-      ∀ i ∈ varyingTorusRows A ω, HasDerivAt (fun t : ℝ => H i (T i (fourHarmonicColumn
-        (markedIntegerAngle (A i) (fun j => θ j + ((t*ω j : ℝ) : Real.Angle)))))) (v i) 0 := by
+      ∀ i ∈ varyingTorusRows A «ω», HasDerivAt (fun t : ℝ => H i (T i (fourHarmonicColumn
+        (markedIntegerAngle (A i) (fun j => θ j + ((t*«ω» j : ℝ) : Real.Angle)))))) (v i) 0 := by
   classical
-  let live := varyingTorusRows A ω
+  let live := varyingTorusRows A «ω»
   choose G hrad hzero hder using fun i : live => exists_character_tangent_fixed_first (T i.val)
-    (A i.val) θ ω (Finset.mem_filter.mp i.property).2 (C i.val) (hc i.val) (v i.val)
+    (A i.val) θ «ω» (Finset.mem_filter.mp i.property).2 (C i.val) (hc i.val) (v i.val)
   let H (i : OldLine n) : FourEnergy →ₗ[ℝ] F := if h : i ∈ live then G ⟨i,h⟩ else 0
   refine ⟨H,?_,?_,?_⟩
   · intro i _
@@ -175,11 +176,12 @@ def AngularFiberTests (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ 
     (B : (z : ℝ × PaidMark n M lo hi) → V z →L[ℝ] (Fin q → ℝ))
     (row : (z : ℝ × PaidMark n M lo hi) → OldLine n → V z →L[ℝ] ℝ)
     (mask : ℝ × PaidMark n M lo hi → OldLine n → ℝ) (ε : ℝ) : Prop :=
-  letI (z) : FiniteDimensional ℝ (V z) := VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
+  letI : ∀ z, FiniteDimensional ℝ (V z) := fun z =>
+    VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
   ∀ (x : M) (p : Icc lo hi) (θ : Fin (n/20) → Real.Angle),
   let z₀ : ℝ × PaidMark n M lo hi := (ε,x,θ,p)
   let R₀ := maskedRestriction (B z₀) (row z₀) (mask z₀)
-  (∀ ω : Fin (n/20) → ℝ, ω ≠ 0 → let s := varyingTorusRows A ω
+  (∀ «ω» : Fin (n/20) → ℝ, «ω» ≠ 0 → let s := varyingTorusRows A «ω»
     Submodule.span ℝ (range fun i : s => R₀ i.val) = ⊤) ∧
   ∀ (φ : Fin (n/20) → Real.Angle), θ ≠ φ →
     ∀ (T : OldLine n → FourEnergy ≃ₗ[ℝ] FourEnergy) (C : OldLine n → FourEnergy →ₗ[ℝ] F),
@@ -200,7 +202,8 @@ theorem actual_angular_fibers (hn : 100 ≤ n) (hq : q=(n-1).choose 2)
     (win : PaidPhysicalWindow (I := I) paid layout sw base B row mask) :
     ∃ a : ℝ, 0<a ∧ (∀ ε ∈ Ioc 0 a, paid ε) ∧
       ∀ ε, |ε| ≤ a → AngularFiberTests F A B row mask ε := by
-  letI (z) : FiniteDimensional ℝ (V z) := VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
+  letI : ∀ z, FiniteDimensional ℝ (V z) := fun z =>
+    VectorBundle.finiteDimensional ℝ (StressCoordinateModel n) V z
   obtain ⟨_,_,a,κ,ha,hκ,_,_,_,_,main,returns⟩ := win
   refine ⟨a,ha,returns,?_⟩
   intro ε hε
@@ -212,8 +215,8 @@ theorem actual_angular_fibers (hn : 100 ≤ n) (hq : q=(n-1).choose 2)
       ∀ w : (B z).toLinearMap.ker, κ*‖w‖^2 ≤ ∑ i ∈ s,(maskedRestriction (B z) (row z) (mask z) i w)^2 :=
     fun w => (data φ).1 s hs w.val w.property
   constructor
-  · intro ω hω
-    exact (data θ).2.1 _ (varying_torus_count A hA ω hω)
+  · intro «ω» hω
+    exact (data θ).2.1 _ (varying_torus_count A hA «ω» hω)
   · intro φ hne T C hc l hl
     let z : ℝ × PaidMark n M lo hi := (ε,x,φ,p)
     have hd : Module.finrank ℝ (V z) = (n+1).choose 2 := by

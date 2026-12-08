@@ -270,7 +270,11 @@ private theorem window_scalar_correction (e : Basis ι ℝ V) (ξ : StrongDual �
     OpenedScalarCorrection e ξ H U T := by
   let Z := sqrtWeightedColumns (phaseImaginaryWeight H) U
   have hirr : Irrational (spectralPlus (gramCross Z) (gramDet Z) /
-      |spectralMinus (gramCross Z) (gramDet Z)|) := hhit.symm ▸ quadraticSurd_irrational q
+      |spectralMinus (gramCross Z) (gramDet Z)|) := by
+    have value : spectralRatio (gramCross Z) (gramDet Z) = quadraticSurd q := hhit
+    change Irrational (spectralRatio (gramCross Z) (gramDet Z))
+    rw [value]
+    exact quadraticSurd_irrational q
   let grad := ξ.comp e.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap
   obtain ⟨hsm,hgrad,hess,hdec,_⟩ := materialScalarPhase_jet_and_decay grad H hsym hpos
   refine ⟨hsym,hXF,hpos,hsm,hgrad,hess,hdec,?_⟩

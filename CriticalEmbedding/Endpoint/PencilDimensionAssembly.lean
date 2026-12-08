@@ -112,8 +112,11 @@ theorem measuredHeldForms_finrank (hn : fixedDimensionThreshold ≤ n) (hB : Fun
     finrank ℝ (measuredHeldForms b B) = 2*n-1 := by
   have h := B.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hB] at h
-  simp only [finrank_top, PencilStressCoordinates, Module.finrank_fin_fun] at h
-  have count := stressCoordinateCount n
+  have hdom : finrank ℝ (PencilStressCoordinates n) = criticalDim n := by
+    exact (Module.finrank_fin_fun ℝ).trans (stressCoordinateCount n)
+  have hcod : finrank ℝ (Fin (verticalSlotCount n) → ℝ) = verticalSlotCount n :=
+    Module.finrank_fin_fun ℝ
+  rw [finrank_top,hcod,hdom] at h
   have hs := (fixedDimensionNumerics hn).exactTarget
   rw [← (measuredHeldEquiv b B).finrank_eq]
   omega
