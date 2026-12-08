@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape
 import CriticalEmbedding.Endpoint.SpatialPrimaryQuadrature
 import CriticalEmbedding.Convergence.PhysicalMixedBlockPrices
+import CriticalEmbedding.Convergence.PhysicalPrimaryGridCounts
 import CriticalEmbedding.Convergence.PhysicalSamplingParameterChoice
 import CriticalEmbedding.Convergence.ReferenceCoefficientThresholds
 import Mathlib.Analysis.Calculus.TaylorIntegral
@@ -18445,6 +18446,165 @@ theorem ReachedGaussianPartition.charged_grid_position_body (order p:ℕ) (C:ℝ
   · intro cap bounded z hz k
     exact primaryCutoffBody_coordinate_bound _ c ⟨d,positiveWidth⟩
       (scaled_primary_cutoff_radius χ (Real.rpow_pos_of_pos hh _) bounded) z hz.1 k
+
+private theorem active_gaussian_grid_count {A Room : Type*} [Fintype Room]
+    (S : Finset A) (kept : Finset Room) (room : A → Room) (sheet angle : A → ℕ)
+    (index : A → Fin n → ℤ)
+    (unique : Injective (fun a => (room a, sheet a, angle a, index a)))
+    (rooms sheets angles : ℕ) (size : kept.card ≤ rooms)
+    (active : ∀ a ∈ S, room a ∈ kept)
+    (hs : ∀ a ∈ S, sheet a < sheets) (ha : ∀ a ∈ S, angle a < angles)
+    (coord : Room → Fin n → ℝ) {radius : ℝ} (hr : 0 ≤ radius)
+    (near : ∀ a ∈ S, ∀ k, |coord (room a) k - (index a k : ℝ)| ≤ radius) :
+    (S.card : ℝ) ≤ ((rooms * sheets * angles : ℕ) : ℝ) * (2 * radius + 5)^n := by
+  classical
+  let tag (a : ↥S) : ↥kept × Fin sheets × Fin angles :=
+    (⟨room a.val, active a.val a.property⟩, ⟨sheet a.val, hs a.val a.property⟩,
+      ⟨angle a.val, ha a.val a.property⟩)
+  have inj : Injective (fun a : ↥S => (tag a, index a.val)) := by
+    intro a b e
+    apply Subtype.ext
+    apply unique
+    exact Prod.ext (congrArg (fun p => p.1.1.val) e)
+      (Prod.ext (congrArg (fun p => p.1.2.1.val) e)
+        (Prod.ext (congrArg (fun p => p.1.2.2.val) e) (congrArg Prod.snd e)))
+  let J := ↥kept × Fin sheets × Fin angles
+  have counted := primary_grid_card_of_real_coordinate_bounds (Finset.univ : Finset ↥S)
+    tag (fun a => index a.val) inj (fun a : J => coord a.1.val) hr
+    (fun a _ k => near a.val a.property k)
+  have cap : Fintype.card J ≤ rooms * sheets * angles := by
+    simpa [J, Nat.mul_assoc] using Nat.mul_le_mul_right angles (Nat.mul_le_mul_right sheets size)
+  rw [Finset.card_univ, Fintype.card_coe] at counted
+  exact counted.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast cap) (by positivity))
+
+private theorem gaussian_grid_register_injective {Room : Type*}
+    (sheets angles : Room → ℕ) (sites : Room → Finset (Fin n → ℤ)) :
+    let layout := Σ i : Room, Fin (Fintype.card (Fin (sheets i) × ↥(sites i))) × Fin (angles i)
+    let dec := fun (i : Room) => (Fintype.equivFin (Fin (sheets i) × ↥(sites i))).symm
+    Injective (fun a : layout =>
+      (a.1, (dec a.1 a.2.1).1.val, a.2.2.val, -(dec a.1 a.2.1).2.val)) := by
+  classical
+  intro layout dec
+  rintro ⟨i,l,j⟩ ⟨i',l',j'⟩ e
+  have eq₁ : i = i' := congrArg Prod.fst e
+  subst i'
+  have sh : (dec i l).1.val = (dec i l').1.val := congrArg (fun p => p.2.1) e
+  have atEq : j.val = j'.val := congrArg (fun p => p.2.2.1) e
+  have siteEq : -(dec i l).2.val = -(dec i l').2.val := congrArg (fun p => p.2.2.2) e
+  have lEq : l = l' := (dec i).injective
+    (Prod.ext (Fin.ext sh) (Subtype.ext (neg_injective siteEq)))
+  have jEq : j = j' := Fin.ext atEq
+  subst l'
+  subst j'
+  rfl
+
+/-- The original fixed angular labels and both signed positions have one actual primary
+cover. Only rooms meeting the observation contribute to its count coefficient. -/
+theorem ReachedGaussianPartition.charged_grid_primary_cover [DecidableEq L] (order p:ℕ) (C:ℝ)
+    {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (band:site.exponent=blockExponent stage ∨ site.exponent=blockExponent stage+2*par.β)
+    (small:site.amplitude≤1) (step:{s:ℝ//0<s})
+    (spacing:(step:ℝ)=Real.sqrt site.δ*site.amplitude^par.β)
+    (w:{s:ℝ//0<s}) (bumps:E₀.PhysicalBumps R w)
+    (sheets angles:ℕ) (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (admitted:∀i a,E₀.admitsBand R order par site.exponent site.amplitude i a)
+    (atoms:∀i:↥E₀.labels,OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleBound:∀i,(atoms i).count≤angles)
+    (waves:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step)) × Fin (atoms i).count)→ℝ) :
+    let d:=Real.sqrt site.δ
+    let prim:=fun i=>E₀.chargedGridPrimary R order p C par band i d step
+    let U:MixedPhysicalWeight (ℕ⊕ℕ) n M:=⟨originalLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
+    let rate:=primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L * sheets * angles) 2 2
+    ∃ cover:MixedPrimaryCover site U, cover.countRate=rate.coefficient ∧
+      cover.loss=rate.loss*⟨par.β,par.beta_pos.le⟩ ∧
+      ∀a,cover.body a⊆(site.chart (cover.source a)).target := by
+  classical
+  intro d prim U rate
+  let sites (i:↥E₀.labels):=physicalLatticeSites
+    (closedBall (R i.val).center (E₀.width i.val)) (isCompact_closedBall _ _) step
+  let Layout:=Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step)) × Fin (atoms i).count
+  let enum : Fin U.weight.count ≃ Layout := (Fintype.equivFin Layout).symm
+  let room (a:Fin U.weight.count):=(enum a).1
+  let dec (i:↥E₀.labels):=(Fintype.equivFin (E₀.chargedGridIndex R i step)).symm
+  let pick (a:Fin U.weight.count):=dec (room a) (enum a).2.1
+  let angle (a:Fin U.weight.count):=(enum a).2.2
+  let source (a:Fin U.weight.count):=owner (room a).val
+  let idx (a:Fin U.weight.count):= -(pick a).2.val
+  let center (a:Fin U.weight.count):=physicalLatticeSite (step:ℝ) (pick a).2.val
+  let B (a:Fin U.weight.count):=E₀.chargedGridBody R order par (x:=site.exponent)
+    site.positive (room a) (pick a).1 (center a)
+  have loc (a:Fin U.weight.count):center a∈(E₀.equation R (room a)).domain:=by
+    apply ((E₀.buffer (room a).val).2.trans inter_subset_left)
+    exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp (pick a).2.property
+  let jac:=((step:ℝ)/d)^n
+  have body (a:Fin U.weight.count):=
+    E₀.charged_grid_position_body R order p C par band site.positive (room a) (pick a).1
+      (admitted _ _) (center a) (loc a) jac (atoms (room a)) (angle a)
+  have tgt (a:Fin U.weight.count): B a ⊆ (site.chart (source a)).target := (body a).2.1
+  let tau:ℝ≥0:=⟨par.β,par.beta_pos.le⟩
+  let cov:MixedPrimaryCover site U := {
+    source:=source, body:=B, primary:=fun a=>Sum.inl a.val,
+    closed:=fun a=>(body a).1, realBody:=fun a=>(body a).2.2.1,
+    imagBody:=fun a=>(body a).2.2.2.1, label:=fun _=>Or.inl rfl,
+    countRate:=rate.coefficient, loss:=rate.loss*tau, count:=by
+      intro o z _
+      let point:=(site.chart o).symm z
+      let S:=activeIntegerPacketModes site.chart source B o z
+      obtain ⟨hw,_,_,_,overlap,supportEq,_⟩:=bumps
+      let patch:=fun i:↥E₀.labels=>materialPhysicalBump (site.chart (owner i.val)) (R i.val).center
+        (⟨(w:ℝ),hw⟩:{s:ℝ//0<s})
+      let kept:Finset ↥E₀.labels:=Finset.univ.filter (fun i=>point∈tsupport (patch i))
+      have active (a:Fin U.weight.count)(ha:a∈S):
+          point∈(site.chart (source a)).symm '' B a := (Finset.mem_filter.mp ha).2
+      have keeps (a:Fin U.weight.count)(ha:a∈S):room a∈kept:=by
+        apply Finset.mem_filter.mpr
+        refine ⟨Finset.mem_univ _,?_⟩
+        have supportAgree : tsupport (E₀.amplitude R (room a))=tsupport (patch (room a)) :=
+          (materialSquareAmplitude_tsupport E₀.amplitudeBase _).trans (supportEq _)
+        rw [←supportAgree]
+        exact (body a).2.2.2.2.1 (active a ha)
+      let h:=site.amplitude
+      let radius:ℝ:=2*h^(-(2:ℝ)*par.β)
+      let coord (i:↥E₀.labels) : Fin n→ℝ :=
+        fun k=>((step:ℝ)⁻¹ • ((site.chart (owner i.val)) point-(0:Model))) k
+      have near (a:Fin U.weight.count)(ha:a∈S):∀k,|coord (room a) k-(idx a k:ℝ)|≤radius:=by
+        obtain ⟨y,hy,back⟩:=active a ha
+        have chartEq:(site.chart (source a)) point=y:=by
+          rw [←back]
+          exact (site.chart (source a)).right_inv (tgt a hy)
+        have cut:∀y∈tsupport ((E₀.gaussian R order (room a)).menu (pick a).1).cutoff,
+            ∀k:Fin n,|y k|≤(2:ℝ):=by
+          intro v hv k
+          have inside: v∈Metric.closedBall (0:Model) 2:=(R (room a).val).ground.cutSupport hv
+          have close:‖v‖≤2:=by simpa only [Metric.mem_closedBall,dist_zero_right] using inside
+          exact (PiLp.norm_apply_le v k).trans close
+        have scaled : d * (2/h^par.β) = (step:ℝ)*radius := by
+          rw [spacing]
+          change d*(2/site.amplitude^par.β)=
+            (d*site.amplitude^par.β)*(2*site.amplitude^(-(2:ℝ)*par.β))
+          rw [show -(2:ℝ)*par.β=(-par.β)+(-par.β) by ring,
+            Real.rpow_add site.positive,Real.rpow_neg site.positive.le]
+          field_simp [(Real.rpow_pos_of_pos site.positive par.β).ne'] <;> ring
+        intro k
+        change |((step:ℝ)⁻¹ • ((site.chart (source a)) point-(0:Model))) k-(idx a k:ℝ)|≤radius
+        rw [chartEq]
+        refine primaryGrid_coordinate_bound (0:Model) y step (idx a) ?_ k
+        intro j
+        rw [←show center a=nativeGridCenter (0:Model) step (idx a) from physicalLatticeSite_original step _]
+        exact ((body a).2.2.2.2.2 (2:ℝ≥0) cut y hy j).trans_eq scaled
+      have inj : Injective (fun a:Fin U.weight.count=>
+          (room a,(pick a).1.val,(angle a).val,idx a)) :=
+        (gaussian_grid_register_injective (fun i:↥E₀.labels=>(R i.val).packet.count)
+          (fun i=>(atoms i).count) sites).comp enum.injective
+      let tags:=physicalMaterialOverlap (n:=n) M L*sheets*angles
+      have raw: (S.card:ℝ)≤(tags:ℝ)*(2*radius+5)^n:=
+        active_gaussian_grid_count S kept room (fun a=>(pick a).1.val) (fun a=>(angle a).val)
+          idx inj (physicalMaterialOverlap (n:=n) M L) sheets angles (overlap point) keeps
+          (fun a _=>(pick a).1.isLt.trans_le (sheetBound _))
+          (fun a _=>(angle a).isLt.trans_le (angleBound _)) coord (by dsimp [radius];positivity) near
+      have paid:=primaryGridCountRate_pays S tags (2:ℝ≥0) 2 (δ:=site.δ) site.positive small par.beta_pos.le raw
+      simpa [ForcingSeedRate.value,tau,NNReal.coe_mul,neg_mul] using paid.bound }
+  exact ⟨cov,rfl,rfl,tgt⟩
 
 /-- All spatial observer jets of the full finite positive positions
 are compared to the intrinsic shared Taylor stages at the supplied amplitude. -/
