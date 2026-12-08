@@ -1,0 +1,515 @@
+$ lake build CriticalEmbedding.Reference.C1Approximation CriticalEmbedding.Reference.H2Approximation CriticalEmbedding.Reference.C1Realization
+[exit=1 duration=13.14s]
+⚠ [2858/2939] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2890/2939] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2892/2939] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2903/2939] Replayed CriticalEmbedding.Reference.MetricReserve
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Analysis.LocallyConvex.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2907/2939] Replayed CriticalEmbedding.Reference.PrimitiveMetricIdentity
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2922/2939] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2924/2939] Replayed GlobalEmbedding.Paper.SmoothFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2925/2939] Replayed GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean: imports `Mathlib.Analysis.InnerProductSpace.EuclideanDist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2926/2939] Replayed NormalPolar.ConstructionProjectorAlgebra
+warning: src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2998/3124] Replayed NormalPolar.InverseSqrtSeries
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.Analytic.Binomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.Normed.Group.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean:89:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.norm_sub_sq_lt_one`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3683/3712] Replayed NormalPolar.ConstructionInverseSqrtAlgebra
+warning: src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean: imports `Mathlib.Analysis.Normed.Ring.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3684/3712] Replayed NormalPolar.ConstructionPolarAlgebra
+warning: src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:18:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualInvSqrt_projection_commute_left`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:23:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualInvSqrt_projection_commute_right`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:82:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualAmbientPolar_mul_new`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3686/3712] Replayed Probes.ActualFixedMetricNormalProjection
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:36: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, zero_apply, map_zero, zero_add, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:63: This simp argument is unused:
+  map_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, zero_add, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:73: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, map_zero, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:50:4: This simp argument is unused:
+  ContinuousLinearMap.zero_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, map_zero, zero_add, add_zero,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:129:0: 'GlobalEmbedding.Offline.fderiv_actualNormalProjection_fixed_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:130:0: 'GlobalEmbedding.Offline.norm_fderiv_actualNormalProjection_fixed_metric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:131:0: 'GlobalEmbedding.Offline.norm_actualNormalProjection_sub_fixed_metric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3692/3712] Replayed GlobalEmbedding.Paper.InverseDerivativeBounds
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3693/3712] Replayed Smoothing.WeightedActualInverse
+warning: src/Analysis/Smoothing/WeightedActualInverse.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:118:0: 'GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:119:0: 'GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3694/3712] Replayed GlobalEmbedding.Paper.CoerciveInverseBounds
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3695/3712] Replayed Smoothing.WeightedCoerciveInverse
+warning: src/Analysis/Smoothing/WeightedCoerciveInverse.lean: imports `Mathlib.Analysis.Normed.Operator.Banach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedCoerciveInverse.lean:46:0: 'GlobalEmbedding.Continuation.actual_coercive_inverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3696/3712] Replayed GlobalEmbedding.Paper.FiniteCjNorm
+warning: src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean: imports `Mathlib.Order.ConditionallyCompleteLattice.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3698/3712] Replayed GlobalEmbedding.Paper.IncrementsWeightedFirstOrder
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:231:0: 'GlobalEmbedding.Paper.increments_first_order_scaled_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:232:0: 'GlobalEmbedding.Paper.increments_first_order_weighted_finiteCj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:234:0: 'GlobalEmbedding.Paper.scaled_finiteCj_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:236:0: 'GlobalEmbedding.Paper.scaled_clm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:237:0: 'GlobalEmbedding.Paper.scaled_finiteCj_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3699/3712] Replayed GlobalEmbedding.Paper.SmoothFrameGramCoefficients
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3700/3712] Replayed GlobalEmbedding.Paper.FreeGramRightInverse
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:69:0: 'GlobalEmbedding.Paper.freeGramInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:70:0: 'GlobalEmbedding.Paper.freeGramRightInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:71:0: 'GlobalEmbedding.Paper.freeGramRightInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:72:0: 'GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3701/3712] Replayed Smoothing.WeightedActualGram
+info: src/Analysis/Smoothing/WeightedActualGram.lean:146:0: 'GlobalEmbedding.Continuation.actual_gram_inverse_slow_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualGram.lean:147:0: 'GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3702/3712] Replayed Smoothing.WeightedActualOperations
+info: src/Analysis/Smoothing/WeightedActualOperations.lean:50:0: 'GlobalEmbedding.Continuation.slow_bilinear_jet_bound_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3703/3712] Replayed Probes.ActualNormalCompression
+info: src/Probes/Probes/ActualNormalCompression.lean:178:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_sub_id_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:179:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_coercive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:180:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:182:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_inverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:184:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_inverse_sub_id_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3704/3712] Replayed Probes.ActualNormalCompressionResponse
+warning: src/Probes/Probes/ActualNormalCompressionResponse.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:163:0: 'GlobalEmbedding.Offline.fderiv_native_inverse_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:164:0: 'GlobalEmbedding.Offline.norm_fderiv_normalProjectionCompression_inverse_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:165:0: 'GlobalEmbedding.Offline.norm_fderiv_actualNormalCompression_inverse_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:166:0: 'GlobalEmbedding.Offline.norm_fderiv_actualNormalCompression_inverse_from_frame_gap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3705/3712] Replayed NormalPolar.Smooth
+warning: src/Probes/NormalPolar/Smooth.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/Smooth.lean: imports `Mathlib.Geometry.Manifold.Algebra.LieGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3706/3712] Replayed GlobalEmbedding.Paper.NormalSpace
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3707/3712] Replayed GlobalEmbedding.Offline.SmoothSeries
+warning: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean: imports `Mathlib.Analysis.Normed.Group.FunctionSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean:176:0: 'GlobalEmbedding.Offline.hasFDerivAt_tsum_on_of_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean:177:0: 'GlobalEmbedding.Offline.summable_iteratedFDerivWithin_on_of_eventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean:178:0: 'GlobalEmbedding.Offline.smooth_series_on_of_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean:179:0: 'GlobalEmbedding.Offline.smooth_series_on_of_eventual_scaled_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3708/3712] Replayed GlobalEmbedding.Offline.MetricLimit
+warning: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean: imports `Mathlib.Analysis.InnerProductSpace.Continuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean: imports `Mathlib.Analysis.Asymptotics.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean:157:0: 'GlobalEmbedding.Offline.inducedMetric_apply_mvfderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean:158:0: 'GlobalEmbedding.Offline.inducedMetric_tendsto_of_mvfderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean:159:0: 'GlobalEmbedding.Offline.inducedMetric_eq_of_tendsto_normalized_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean:160:0: 'GlobalEmbedding.Offline.inducedMetric_eq_of_tendsto_mvfderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean:161:0: 'GlobalEmbedding.Offline.inducedMetric_eq_of_tendsto_normalized_defect_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3709/3712] Replayed GlobalEmbedding.Offline.ChartSeriesLimit
+warning: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:237:0: 'GlobalEmbedding.Offline.contMDiffAt_of_contDiffOn_extChartAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:238:0: 'GlobalEmbedding.Offline.tendstoUniformlyOn_fderivWithin_of_iterated_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:239:0: 'GlobalEmbedding.Offline.mvfderiv_eq_fderivWithin_extChartAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:240:0: 'GlobalEmbedding.Offline.smooth_tsum_at_and_tendsto_mvfderiv_of_eventual_chart_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:241:0: 'GlobalEmbedding.Offline.smooth_tsum_and_tendsto_mvfderiv_of_eventual_chart_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:242:0: 'GlobalEmbedding.Offline.smooth_base_add_tsum_and_tendsto_mvfderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:243:0: 'GlobalEmbedding.Offline.smooth_repair_series_metric_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [3710/3712] Building CriticalEmbedding.Reference.C1Approximation (7.5s)
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Const` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Topology.ContinuousMap.CompactlySupported` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Approximation.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Reference/C1Approximation.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/C1Approximation.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/C1Approximation.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Reference/C1Approximation.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Reference/C1Approximation.setup.json --json
+warning: CriticalEmbedding/Reference/C1Approximation.lean:48:12: `ext` did not consume the patterns `v`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+warning: CriticalEmbedding/Reference/C1Approximation.lean:155:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/C1Approximation.lean:232:18: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: CriticalEmbedding/Reference/C1Approximation.lean:251:11: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Reference/C1Approximation.lean:264:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/C1Approximation.lean:265:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/C1Approximation.lean:360:39: Type mismatch
+  ContMDiff.smul contMDiff_const hw
+has type
+  ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n - 1)) ∞ ((fun x => ?m.1318) • w)
+but is expected to have type
+  ContMDiff I 𝓘(ℝ, V) ∞ P
+✖ [3711/3712] Building CriticalEmbedding.Reference.H2Approximation (9.3s)
+warning: CriticalEmbedding/Reference/H2Approximation.lean: imports `Mathlib.Analysis.Normed.Module.Convex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/H2Approximation.lean: imports `Mathlib.Topology.UniformSpace.HeineCantor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/H2Approximation.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/H2Approximation.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Reference/H2Approximation.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/H2Approximation.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/H2Approximation.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Reference/H2Approximation.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Reference/H2Approximation.setup.json --json
+warning: CriticalEmbedding/Reference/H2Approximation.lean:409:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/H2Approximation.lean:459:20: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d% (Z + fun x => Q x - P x) ?m.1550
+in the target expression
+  ‖(d% (Z + (Q - P)) x) v‖ ≤ ∑ j ∈ insert j T, |a j x * (d% (φ j) x) v| + ε
+
+case insert.refine_2
+n m k N : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : CompactSpace M
+inst✝¹ : ChartedSpace (E n) M
+inst✝ : IsManifold 𝓘(ℝ, E n) ∞ M
+g : Draft.Metric n M
+hdim : n + 2 ≤ m
+e : Fin k → OpenPartialHomeomorph M (E n)
+he : ∀ (i : Fin k), e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M
+c : Fin k → E n
+s r : Fin k → ℝ
+hball : ∀ (i : Fin k), 0 < s i ∧ s i < r i ∧ Metric.ball (c i) (r i) ⊆ (e i).target
+slot : Fin N → Fin k
+φ : Fin N → M → ℝ
+hφ :
+  ∀ (j : Fin N),
+    ContMDiffOn 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (φ j)
+      ((e (slot j)).source ∩ ↑(e (slot j)) ⁻¹' Metric.ball (c (slot j)) (s (slot j)))
+a : Fin N → M → ℝ
+ha : ∀ (j : Fin N), ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (a j)
+hsupp : ∀ (j : Fin N), tsupport (a j) ⊆ (e (slot j)).source ∩ ↑(e (slot j)) ⁻¹' Metric.ball (c (slot j)) (s (slot j))
+P : M → E m
+hP : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ P
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% P x)
+ε✝ : ℝ
+hε✝ : 0 < ε✝
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, E n)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+j : Fin N
+T : Finset (Fin N)
+hj : j ∉ T
+ih :
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ Q,
+        ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ Q ∧
+          (∀ (x : M), Function.Injective ⇑(mfderiv% Q x)) ∧
+            (∀ (x : M), ‖Q x - P x‖ ≤ ε) ∧
+              (∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x),
+                  ‖v‖ ≤ 1 → ‖(d% (Q - P) x) v‖ ≤ ∑ j ∈ T, |a j x * (d% (φ j) x) v| + ε) ∧
+                ∀ (x : M) (v w : TangentSpace 𝓘(ℝ, E n) x),
+                  ‖v‖ ≤ 1 →
+                    ‖w‖ ≤ 1 →
+                      |((inducedMetric Q x) v) w - ((inducedMetric P x) v) w -
+                            ∑ j ∈ T, a j x ^ 2 * (d% (φ j) x) v * (d% (φ j) x) w| ≤
+                        ε
+ε : ℝ
+hε : 0 < ε
+Q : M → E m
+hQ : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ Q
+hQi : ∀ (x : M), Function.Injective ⇑(mfderiv% Q x)
+hposQ : ∀ (x : M), ‖Q x - P x‖ ≤ ε / 2
+hdQ : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x), ‖v‖ ≤ 1 → ‖(d% (Q - P) x) v‖ ≤ ∑ j ∈ T, |a j x * (d% (φ j) x) v| + ε / 2
+hmQ :
+  ∀ (x : M) (v w : TangentSpace 𝓘(ℝ, E n) x),
+    ‖v‖ ≤ 1 →
+      ‖w‖ ≤ 1 →
+        |((inducedMetric Q x) v) w - ((inducedMetric P x) v) w - ∑ j ∈ T, a j x ^ 2 * (d% (φ j) x) v * (d% (φ j) x) w| ≤
+          ε / 2
+normal : Fin k → Fin 2 → M → E m
+κ : ℝ
+hκ : 0 < κ
+hnormal :
+  ∀ (i : Fin k) (l : Fin 2),
+    ContMDiffOn 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ (normal i l) ((fun i => (e i).source ∩ ↑(e i) ⁻¹' Metric.ball (c i) (s i)) i)
+hgeo :
+  ∀ (i : Fin k),
+    ∀ x ∈ (fun i => (e i).source ∩ ↑(e i) ⁻¹' Metric.ball (c i) (s i)) i,
+      (∀ (l : Fin 2), normal i l x ∈ normalSpace Q x) ∧ Orthonormal ℝ fun l => normal i l x
+hstep :
+  ∀ (a : Fin N → M → ℝ),
+    (∀ (j : Fin N), ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (a j)) →
+      (∀ (j : Fin N), tsupport (a j) ⊆ (fun i => (e i).source ∩ ↑(e i) ⁻¹' Metric.ball (c i) (s i)) (slot j)) →
+        ∀ τ > 0,
+          ∀ᶠ (freq : ℝ) in atTop,
+            ∀ (j : Fin N),
+              have Z := primitiveCorrection freq (a j) (φ j) (normal (slot j) 0) (normal (slot j) 1);
+              have Q_1 := Q + Z;
+              ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ Q_1 ∧
+                (∀ (x : M), Function.Injective ⇑(mfderiv% Q_1 x)) ∧
+                  (∀ (x : M) (w : TangentSpace 𝓘(ℝ, E n) x), κ * ((g.inner x) w) w ≤ ((inducedMetric Q_1 x) w) w) ∧
+                    ∀ (x : M),
+                      ‖Z x‖ < τ ∧
+                        (∀ (u : TangentSpace 𝓘(ℝ, E n) x), ‖u‖ ≤ 1 → ‖(d% Z x) u‖ ≤ |a j x * (d% (φ j) x) u| + τ) ∧
+                          ∀ (u w : TangentSpace 𝓘(ℝ, E n) x),
+                            ‖u‖ ≤ 1 →
+                              ‖w‖ ≤ 1 →
+                                |((inducedMetric Q_1 x) u) w - ((inducedMetric Q x) u) w -
+                                      a j x ^ 2 * (d% (φ j) x) u * (d% (φ j) x) w| <
+                                  τ
+freq : ℝ
+hf :
+  ∀ (j : Fin N),
+    have Z := primitiveCorrection freq (a j) (φ j) (normal (slot j) 0) (normal (slot j) 1);
+    have Q_1 := Q + Z;
+    ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ Q_1 ∧
+      (∀ (x : M), Function.Injective ⇑(mfderiv% Q_1 x)) ∧
+        (∀ (x : M) (w : TangentSpace 𝓘(ℝ, E n) x), κ * ((g.inner x) w) w ≤ ((inducedMetric Q_1 x) w) w) ∧
+          ∀ (x : M),
+            ‖Z x‖ < ε / 2 ∧
+              (∀ (u : TangentSpace 𝓘(ℝ, E n) x), ‖u‖ ≤ 1 → ‖(d% Z x) u‖ ≤ |a j x * (d% (φ j) x) u| + ε / 2) ∧
+                ∀ (u w : TangentSpace 𝓘(ℝ, E n) x),
+                  ‖u‖ ≤ 1 →
+                    ‖w‖ ≤ 1 →
+                      |((inducedMetric Q_1 x) u) w - ((inducedMetric Q x) u) w -
+                            a j x ^ 2 * (d% (φ j) x) u * (d% (φ j) x) w| <
+                        ε / 2
+Z : M → E m := primitiveCorrection freq (a j) (φ j) (normal (slot j) 0) (normal (slot j) 1)
+R : M → E m := Q + Z
+hR : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ (Q + primitiveCorrection freq (a j) (φ j) (normal (slot j) 0) (normal (slot j) 1))
+hRi :
+  ∀ (x : M),
+    Function.Injective ⇑(mfderiv% (Q + primitiveCorrection freq (a j) (φ j) (normal (slot j) 0) (normal (slot j) 1)) x)
+hfloor :
+  ∀ (x : M) (w : TangentSpace 𝓘(ℝ, E n) x),
+    κ * ((g.inner x) w) w ≤
+      ((inducedMetric (Q + primitiveCorrection freq (a j) (φ j) (normal (slot j) 0) (normal (slot j) 1)) x) w) w
+hcost :
+  ∀ (x : M),
+    ‖primitiveCorrection freq (a j) (φ j) (normal (slot j) 0) (normal (slot j) 1) x‖ < ε / 2 ∧
+      (∀ (u : TangentSpace 𝓘(ℝ, E n) x),
+          ‖u‖ ≤ 1 →
+            ‖(d% (primitiveCorrection freq (a j) (φ j) (normal (slot j) 0) (normal (slot j) 1)) x) u‖ ≤
+              |a j x * (d% (φ j) x) u| + ε / 2) ∧
+        ∀ (u w : TangentSpace 𝓘(ℝ, E n) x),
+          ‖u‖ ≤ 1 →
+            ‖w‖ ≤ 1 →
+              |((inducedMetric (Q + primitiveCorrection freq (a j) (φ j) (normal (slot j) 0) (normal (slot j) 1)) x) u)
+                        w -
+                      ((inducedMetric Q x) u) w -
+                    a j x ^ 2 * (d% (φ j) x) u * (d% (φ j) x) w| <
+                ε / 2
+hZ : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ Z
+hsplit : R - P = Z + (Q - P)
+x : M
+v : TangentSpace 𝓘(ℝ, E n) x
+hv : ‖v‖ ≤ 1
+⊢ ‖(d% (Z + (Q - P)) x) v‖ ≤ ∑ j ∈ insert j T, |a j x * (d% (φ j) x) v| + ε
+✖ [3712/3712] Building CriticalEmbedding.Reference.C1Realization (9.9s)
+warning: CriticalEmbedding/Reference/C1Realization.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Realization.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/C1Realization.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Reference/C1Realization.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/C1Realization.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/C1Realization.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Reference/C1Realization.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Reference/C1Realization.setup.json --json
+error: CriticalEmbedding/Reference/C1Realization.lean:88:4: Type mismatch: After simplification, term
+  h
+ has type
+  Trivialization.symmL ℝ (trivializationAt (E n) (TangentSpace 𝓘(ℝ, E n)) x) (↑e.symm z) =
+    mfderiv% ↑e.symm (↑e (↑e.symm z))
+but is expected to have type
+  Trivialization.symmL ℝ (trivializationAt (E n) (TangentSpace 𝓘(ℝ, E n)) x) (↑e.symm z) = mfderiv% ↑e.symm z
+error: CriticalEmbedding/Reference/C1Realization.lean:98:2: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (E N) ((fderiv ℝ (A ∘ ↑(extChartAt 𝓘(ℝ, E n) x).symm) z) v)
+    ((d% A (↑(extChartAt 𝓘(ℝ, E n) x).symm z))
+      ((mfderiv% ↑(extChartAt 𝓘(ℝ, E n) x).symm z) ((NormedSpace.fromTangentSpace z).symm v)))
+but is expected to have type
+  @Eq (E N) ((fderiv ℝ (A ∘ ↑(extChartAt 𝓘(ℝ, E n) x).symm) z) v) ((d% A (↑e.symm z)) ((mfderiv% ↑e.symm z) v))
+error: CriticalEmbedding/Reference/C1Realization.lean:176:6: Type mismatch: After simplification, term
+  h
+ has type
+  (fderiv ℝ (A ∘ ↑(extChartAt 𝓘(ℝ, E n) x).symm) (↑e x)) ((Trivialization.continuousLinearMapAt ℝ tr x) v) =
+    (d% A (↑e.symm (↑e x)))
+      ((Trivialization.symmL ℝ tr (↑e.symm (↑e x))) ((Trivialization.continuousLinearMapAt ℝ tr x) v))
+but is expected to have type
+  (fderiv ℝ (A ∘ ↑e.symm) (↑e x)) ((Trivialization.continuousLinearMapAt ℝ tr x) v) = (d% A x) v
+error: CriticalEmbedding/Reference/C1Realization.lean:182:4: Type mismatch: After simplification, term
+  Tendsto.comp (Continuous.tendsto hev (fderiv ℝ (f ∘ ↑e.symm) (↑e x))) hop
+ has type
+  Tendsto (fun x_1 => (d% (u x_1) x) v) atTop (𝓝 ((fderiv ℝ (fun x => f (↑e.symm x)) (↑e x)) t))
+but is expected to have type
+  Tendsto (fun j => (d% (u j) x) v) atTop (𝓝 ((d% f x) v))
+warning: CriticalEmbedding/Reference/C1Realization.lean:228:45: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+Some required targets logged failures:
+- CriticalEmbedding.Reference.C1Approximation
+- CriticalEmbedding.Reference.H2Approximation
+- CriticalEmbedding.Reference.C1Realization
+error: build failed

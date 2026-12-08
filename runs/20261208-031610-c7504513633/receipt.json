@@ -1,0 +1,73 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T03:16:38Z",
+  "commit_sha": "1b3561fbe9aa9ff4f0f0d1182a7a42bfa74234e0",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 16,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Reference.C1Approximation",
+    "CriticalEmbedding.Reference.H2Approximation",
+    "CriticalEmbedding.Reference.C1Realization"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Reference.exists_smooth_c1_approximation_supported_in_open",
+    "CriticalEmbedding.Reference.exists_smooth_metric_c1_approximation",
+    "CriticalEmbedding.Reference.exists_normalized_reference_contraction",
+    "CriticalEmbedding.Reference.exists_normal_pairs_for_fixed_primitive_family",
+    "CriticalEmbedding.Reference.exists_fixed_family_metric_correction",
+    "CriticalEmbedding.Reference.exists_c1_limit_of_geometric_steps",
+    "CriticalEmbedding.Reference.c1Realizes_of_diagonal_limit"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Reference/C1Approximation.lean": {
+      "bytes": 24502,
+      "git_blob_sha": "f28364ec52debea6db52fdc1e3dd55ede73f3739"
+    },
+    "CriticalEmbedding/Reference/H2Approximation.lean": {
+      "bytes": 25552,
+      "git_blob_sha": "a57bd838b2c756b1ee0f1afc17bcc7bef293f1dd"
+    },
+    "CriticalEmbedding/Reference/C1Realization.lean": {
+      "bytes": 14264,
+      "git_blob_sha": "6fedf371e7bdf2a0f5b13f420706c39834b7673d"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Reference.C1Approximation CriticalEmbedding.Reference.H2Approximation CriticalEmbedding.Reference.C1Realization",
+      "exit_code": 1,
+      "duration_sec": 13.14,
+      "output_bytes": 50339
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 32.24
+}
