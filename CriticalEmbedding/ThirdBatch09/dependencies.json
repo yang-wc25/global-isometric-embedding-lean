@@ -2908,7 +2908,9 @@
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sources",
         "CriticalEmbedding.Endpoint.exists_physical_cover_grid_material_support_assignment",
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_covered_placed_physical_grid_zeroMean_sources",
-        "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets"
+        "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets",
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots",
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2921,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "forty-one canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
+      "status": "forty-three canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2943,12 +2945,13 @@
         "The C-owned transported NormalMeanReading proposal remains unauthorized and unapplied; exports33–35 instead reuse the original active/inactive constructors and do not depend on that change.",
         "The actual second/fine target, higher positive Taylor grades, actual angular/spatial quadrature and unconditional producer remain distinct original-owner work.",
         "Export41 now identifies source35's actual errors with the same original-integral A minus registered full sampled diagonal S and actual weighted leading W minus A, using normalized angular rules with original masses restored once. The complete positive-width observation ChartForm jet prices and the true same-family/node/weight identities are still original C/B obligations; no coefficient-only bound closes them.",
+        "Exports42/43 now identify the same full-cut global primary in every observer and the exact original native-volume physical amplitude with its center integral. Actual full triangular global H_a consistency across all source charts, the same aggregated normal positions and their early funded prices, and the two full positive-width error bounds still remain.",
         "PrescribedMetricTarget, Theorem1 and the whole repository build remain OPEN."
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 255257,
-        "lines": 4454,
+        "chars": 268415,
+        "lines": 4687,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
@@ -2968,7 +2971,7 @@
         "original_public_interfaces_preserved": true,
         "refactored_body_scope": "Historical source24 shared numerical proof and source37 shared occupied-cell assignment only. This batch changes no existing declaration.",
         "latest_append_preserves_previous_source": true,
-        "latest_change_scope": "Append only frozen public41. Removing the exact 96-line insertion restores the full prior 40-export source; historical public24/public37 refactors remain unchanged."
+        "latest_change_scope": "Append only frozen public42 and public43. Deleting their exact 233 net added lines restores the full previous 41-export source; every existing declaration, import and option remains unchanged."
       },
       "native_attempts": [
         {
@@ -3120,43 +3123,43 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "source_commit": "d35cc544c9e653cfebe2595676e60a95bb9ba59e",
-        "compared_to": "d040b986678e81b3046ac93bcf0616fa79dc65b1",
-        "method": "Full source strings read and compared; no digest calculation.",
+        "source_commit": "1e9c6c74aa1683b9938dda290095ea38f6c87e72",
+        "compared_to": "d35cc544c9e653cfebe2595676e60a95bb9ba59e",
+        "method": "Every complete source string fetched and directly compared; no digest calculation.",
         "files": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
-            "length": 19295,
+            "chars": 19295,
             "unchanged": true
           },
           {
             "path": "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
-            "length": 27930,
+            "chars": 27930,
             "unchanged": true
           },
           {
             "path": "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
-            "length": 16440,
+            "chars": 16440,
             "unchanged": true
           },
           {
             "path": "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean",
-            "length": 19345,
+            "chars": 19345,
             "unchanged": true
           },
           {
             "path": "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean",
-            "length": 11945,
+            "chars": 11945,
             "unchanged": true
           },
           {
             "path": "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean",
-            "length": 9171,
+            "chars": 9171,
             "unchanged": true
           }
         ],
         "all_unchanged": true,
-        "native_action": "Do not rerun the unchanged known import failure; do not modify other owners' paths."
+        "native_action": "Keep the unique upstream failure; no unchanged-failure request and no other owner's source changes."
       },
       "coordinate_readout_extension": {
         "status": "canonical body implemented after exact interface freeze; moment and Gram parts independently cross-reviewed, native compile pending",
@@ -5624,7 +5627,7 @@
         "subsequent_original_volume_edge": "The original shiftedBanachSource_original_volume changes native offset integral to the actual center integral with d^(-n). Pair it with the actual Gaussian scalar's offset independence, same physicalKernel and atNativeCenter. Full tensor linear readers, actual original measures and normalization must agree; no new moment or repeated mass."
       },
       "full_cut_observer_extension": {
-        "status": "Complete 42-line public head (40 declaration/scope lines plus two documentation lines) and five-step DAG frozen before body. Existing source retains 41 unverified exports.",
+        "status": "Complete frozen 42-line head implemented by 80 body lines (81 with the := by delimiter), 123 net lines. All 43 current MTJ exports remain unverified.",
         "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots",
         "public_header": "/-- The same positive-width primary gives its full cutoff tensor in every observer,\nincluding the zero germ outside its source chart and the original angular integral. -/\nopen scoped Classical in\ntheorem SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots\n    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}\n    {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}\n    {F : M → E (criticalDim n)} {σ : ℝ} {D : NormalMeanChart S k F (site.chart i) σ}\n    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}\n    (G : SpatialGaussianFamily A I)\n    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))\n    (a : I) (z₀ : D.domain) {d : ℝ} (hd : d ∈ Ioc 0 (G.plan a).cap) (τ : ℝ)\n    (positive : ∀ θ : Kθ, 0 ≤ τ * ((G.menu a).mark θ (d, z₀.1)).weight)\n    (ob : OpenPartialHomeomorph M (E n))\n    (hob : ob ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M) :\n    let P₀ := G.plan a\n    let menu := G.menu a\n    let mother := G.mother pol a\n    let ν := mother.siteLaw z₀.1\n    let weight := fun θ : Kθ ↦ τ * (menu.mark θ (d, z₀.1)).weight\n    let H := (P₀.family d z₀.1).reweight weight\n    let R := ((site.chart i) : M → E n) ∘ (ob.symm : E n → M)\n    let cov := fun (θ : Kθ) (y : E n) ↦ D.ofNativeSlots (fun j : Fin n × Fin n ↦\n      (menu.mark θ (d, z₀.1)).cutSlot menu.cutoff menu.coordinate menu.grade menu.multi\n        (G.radius a d) (d⁻¹ • (R y - z₀.1))\n        (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))\n    let kernel := fun (θ : Kθ) (y : E n) ↦\n      if ob.symm y ∈ (site.chart i).source then\n        τ • ((normalMeanStressForm D.stress (cov θ y)).bilinearComp\n          (fderiv ℝ R y) (fderiv ℝ R y))\n      else 0\n    let physicalMean := fun y : E n ↦ ∫ θ, H.chartMean ob θ y ∂ν\n    let cutMean := fun y : E n ↦ ∫ θ, kernel θ y ∂ν\n    (∀ θ : Kθ, EqOn (H.chartMean ob θ) (kernel θ) ob.target ∧\n      ∀ j : ℕ, EqOn (iteratedFDerivWithin ℝ j (H.chartMean ob θ) ob.target)\n        (iteratedFDerivWithin ℝ j (kernel θ) ob.target) ob.target) ∧\n    EqOn physicalMean cutMean ob.target ∧\n      ∀ j : ℕ, EqOn (iteratedFDerivWithin ℝ j physicalMean ob.target)\n        (iteratedFDerivWithin ℝ j cutMean ob.target) ob.target",
         "new_imports": [],
@@ -5683,10 +5686,25 @@
           "reuse_bridge": "Audit original kernels, measures, actual square-root weighting and subsequent native-volume-to-center normalization.",
           "audit": "Check source-boundary germs, true covector reconstruction, both observer slots and the remaining full-recursion price obligations."
         },
-        "native_status": "No body or new native request in this freeze; all 41 existing MTJ exports remain UNVERIFIED in one pending node. The six known upstream blockers were unchanged at d35cc544; 22 earlier acceptances remain frozen."
+        "native_status": "All 43 canonical MTJ exports remain UNVERIFIED in one pending node. Six complete original failing files are unchanged at 1e9c6c74; the unique MTJ attempt stopped upstream before target/query. No same-failure rerun.",
+        "interface_freeze_commit": "594483058a416f85858862c972aa464359c5a9b2",
+        "interface_claim": 7502246914,
+        "implementation": {
+          "body": "  classical\n  intro P₀ menu mother ν weight H R cov kernel physicalMean cutMean\n  let B := P₀.family d z₀.1\n  have active : z₀.1 ∈ P₀.tube.centerWindow :=\n    (pol a).active z₀.1 z₀ (G.labels z₀ a).1 (G.labels z₀ a).2\n      (spatialMaterialName_center G.labels z₀ a)\n  have maximal : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=\n    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale\n  have angle (θ : Kθ) : EqOn (H.chartMean ob θ) (kernel θ) ob.target := by\n    intro y hy\n    have weighted : H.chartMean ob θ y = weight θ • B.chartMean ob θ y :=\n      B.chartMean_reweight weight positive ob θ y\n    rw [weighted]\n    by_cases hit : ob.symm y ∈ (site.chart i).source\n    · let m := menu.mark θ (d, z₀.1)\n      let T := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)\n      let off := d⁻¹ • (R y - z₀.1)\n      have centerEq : z₀.1 + d • off = R y := by\n        dsimp only [off]\n        rw [smul_smul, mul_inv_cancel₀ hd.1.ne', one_smul]\n        abel\n      have seen : z₀.1 + d • off ∈ (site.chart i).target := by\n        rw [centerEq]\n        exact (site.chart i).map_source hit\n      have slots : D.nativeSlotMap (m.weight • D.readGlobalMeanTensor T (R y)) =\n          fun j : Fin n × Fin n ↦ m.cutSlot menu.cutoff menu.coordinate menu.grade menu.multi\n            (G.radius a d) off (nativeSlotBasis n j.1) (nativeSlotBasis n j.2) := by\n        funext j\n        change m.weight * D.readGlobalMeanTensor T (R y)\n          (D.stress.symm (symmetricSquareProduct (E n) (nativeSlotBasis n j.1)\n            (nativeSlotBasis n j.2))) = _\n        simpa only [centerEq] using P₀.actual_slot (D := D) hd active off\n          (nativeSlotBasis n j.1) (nativeSlotBasis n j.2) θ seen\n      have covEq : cov θ y = m.weight • D.readGlobalMeanTensor T (R y) := by\n        change D.ofNativeSlots (fun j : Fin n × Fin n ↦\n          m.cutSlot menu.cutoff menu.coordinate menu.grade menu.multi (G.radius a d) off\n            (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) = _\n        rw [← slots, D.ofNativeSlots_read]\n      have on : kernel θ y = τ • ((normalMeanStressForm D.stress (cov θ y)).bilinearComp\n          (fderiv ℝ R y) (fderiv ℝ R y)) := if_pos hit\n      rw [on, covEq]\n      ext u v\n      change (τ * m.weight) * quarticPacketComponent ob u v T.val y =\n        τ * (m.weight * D.readGlobalMeanTensor T (R y)\n          (D.stress.symm (symmetricSquareProduct (E n) (fderiv ℝ R y u) (fderiv ℝ R y v))))\n      rw [D.readGlobalMeanTensor_slot,\n        quarticPacketComponent_chart_transition (site.chart i) ob maximal hob T.val y u v hy hit]\n      ring\n    · let S₀ := fixedGaussianEndpointSite (P₀.selected d hd z₀.1 active θ)\n      have outside : ob.symm y ∉ S₀.physicalBody := fun h ↦ hit (S₀.body_in h)\n      have vanished : B.realPosition θ =ᶠ[𝓝 (ob.symm y)] (fun _ ↦ 0) ∧\n          B.imagPosition θ =ᶠ[𝓝 (ob.symm y)] (fun _ ↦ 0) := by\n        change (P₀.family d z₀.1).realPosition θ =ᶠ[𝓝 (ob.symm y)] (fun _ ↦ 0) ∧\n          (P₀.family d z₀.1).imagPosition θ =ᶠ[𝓝 (ob.symm y)] (fun _ ↦ 0)\n        rw [P₀.family_endpoint d hd z₀.1 active]\n        exact S₀.source_off_germ outside\n      have killed (f : M → E (criticalDim n)) (sf : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ f)\n          (gone : f =ᶠ[𝓝 (ob.symm y)] (fun _ ↦ 0)) (u : E n) :\n          weightChartVelocity ob f y u = 0 := by\n        have localZero : (f ∘ (ob.symm : E n → M)) =ᶠ[𝓝 y] (fun _ : E n ↦ (0 : E (criticalDim n))) :=\n          gone.comp_tendsto (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hy)).tendsto\n        have df : fderiv ℝ (f ∘ (ob.symm : E n → M)) y = 0 :=\n          (localZero.fderiv_eq (𝕜 := ℝ)).trans\n            (hasFDerivAt_const (𝕜 := ℝ) (0 : E (criticalDim n)) y).fderiv\n        exact (fderiv_chart_repr_apply f ob hob hy (sf.contMDiffAt.mdifferentiableAt (by simp)) u).symm.trans\n          (congrArg (fun L : E n →L[ℝ] E (criticalDim n) ↦ L u) df)\n      have zero : B.chartMean ob θ y = 0 := by\n        ext u v\n        change (1 / 2 : ℝ) * (inner ℝ (weightChartVelocity ob (B.realPosition θ) y u)\n          (weightChartVelocity ob (B.realPosition θ) y v) +\n          inner ℝ (weightChartVelocity ob (B.imagPosition θ) y u)\n          (weightChartVelocity ob (B.imagPosition θ) y v)) = 0\n        rw [killed _ (B.realSmooth θ) vanished.1 u, killed _ (B.imagSmooth θ) vanished.2 u]\n        simp\n      rw [zero, smul_zero, show kernel θ y = 0 from if_neg hit]\n  have mean : EqOn physicalMean cutMean ob.target := by\n    intro y hy\n    exact integral_congr_ae (ae_of_all ν fun θ ↦ angle θ hy)\n  exact ⟨fun θ ↦ ⟨angle θ, fun j _ hy ↦ (angle θ).iteratedFDerivWithin (𝕜 := ℝ) j hy⟩,\n    mean, fun j _ hy ↦ mean.iteratedFDerivWithin (𝕜 := ℝ) j hy⟩\n",
+          "body_lines": 80,
+          "net_added_lines": 123,
+          "head_lines": 42,
+          "source_chars_after_append": 262424,
+          "source_lines_after_append": 4577,
+          "no_new_imports": true,
+          "no_new_private": true,
+          "no_new_options": true,
+          "source_placeholders": [],
+          "review": "Root and the same original three agents checked the exact body and all source APIs, including the pinned hasFDerivAt_const argument order, actual weightChartVelocity identity, reconstruction only on true covectors and genuine off-source germs. Source review only."
+        }
       },
       "native_center_integral_extension": {
-        "status": "Complete 27-line head (25 declaration lines plus two documentation lines) and five-step DAG frozen before body. Canonical source still contains the same 41 unverified exports; export42's independently frozen body is being reviewed.",
+        "status": "Complete frozen 27-line head implemented by 82 body lines (83 with the := by delimiter), 110 net lines. All 43 current MTJ exports remain unverified.",
         "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude",
         "public_header": "/-- The original native physical amplitude is the same center integral of one fixed\npositive-width global family, with the original angular laws and one volume factor. -/\ntheorem SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude\n    {n k : ℕ} {ι M I P : Type*} {S : Type}\n    [Fintype ι] [Fintype I] [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [MeasurableSpace P] [BorelSpace P]\n    {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}\n    {σ : ℝ} {F : M → E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}\n    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}\n    (G : SpatialGaussianFamily A I)\n    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))\n    (a : I) (t : MeanIntensityField A) (d : {v : ℝ // 0 < v}) :\n    let L := G.mother pol a\n    let τ := fun x : E n ↦ L.siteIntensity t x * L.centerJacobian x\n    let intensity := fun (x : E n) (θ : ↥Kθ) ↦ τ x * L.scalar (d : ℝ) x 0 θ\n    let family := fun x : E n ↦ ((G.plan a).family (d : ℝ) x).reweight (intensity x)\n    let ν : Measure (E n) := ENNReal.ofReal (((d : ℝ)^n)⁻¹) • volume\n    let read : StrongDual ℝ S →L[ℝ] ChartForm (E n) :=\n      (normalMeanStressReader D.stress).comp L.transport.toContinuousLinearMap\n    (∀ x ∈ D.domain, ∀ θ : ↥Kθ, 0 ≤ intensity x θ) →\n      (fun z : E n ↦ ∫ x : E n, ∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z\n        ∂(L.siteLaw x) ∂ν) =\n      (fun z : E n ↦ read (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ)\n        ∂L.nativeMeasure))",
         "new_imports": [],
@@ -5747,7 +5765,42 @@
           "reuse_bridge": "Implement the exact frozen center-volume identity with same whole reader and old physical amplitude.",
           "audit": "Check original Jacobian/angle density/volume accounting, the all-owner-coordinate scope and totalized-integral limits."
         },
-        "native_status": "Only the head is frozen here. All 41 current canonical exports remain UNVERIFIED in one pending node, the 22 earlier acceptances are unchanged, and the sole MTJ build failed upstream before target/query."
+        "native_status": "All 43 canonical MTJ exports remain UNVERIFIED in one pending node. Six complete original failing files are unchanged at 1e9c6c74; the unique MTJ attempt stopped upstream before target/query. No same-failure rerun.",
+        "interface_freeze_commit": "60dba891e86fec04025c79fee317bcdd14923423",
+        "interface_claim": 7502406402,
+        "implementation": {
+          "body": "  classical\n  intro L τ intensity family ν read positive\n  have nonneg (x : E n) (θ : ↥Kθ) : 0 ≤ intensity x θ := by\n    by_cases hx : x ∈ D.domain\n    · exact positive x hx θ\n    · have off : L.site x = none := by\n        change spatialMaterialName G.labels a x = none\n        exact dif_neg hx\n      have inactive : L.siteIntensity t x = 0 := by\n        simp only [MaterialPrimarySource.siteIntensity, off]\n      change 0 ≤ (L.siteIntensity t x * L.centerJacobian x) * L.scalar (d : ℝ) x 0 θ\n      simp only [inactive, zero_mul, le_refl]\n  have injective : Function.Injective read := by\n    intro p q same\n    apply L.transport.injective\n    apply D.nativeSlotMap_injective\n    funext j\n    exact congrArg (fun B : ChartForm (E n) ↦\n      B (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) same\n  obtain ⟨_, _, anti⟩ := read.toLinearMap.injective_iff_antilipschitz.mp injective\n  let H := fun p : E n × E n ↦ τ p.1 •\n    ∫ θ : ↥Kθ, L.physicalKernel p.1 p.2 θ (d : ℝ) ∂(L.siteLaw p.1)\n  have node (z x : E n) (θ : ↥Kθ) :\n      (family x).chartMean (site.chart i) θ z =\n        read (τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ)) := by\n    let offset := siteOffset (d : ℝ) z x\n    let B := (G.plan a).family (d : ℝ) x\n    let T := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)\n    have observed : L.observation (d : ℝ) x offset = z := by\n      change x + (d : ℝ) • ((d : ℝ)⁻¹ • (z - x)) = z\n      rw [smul_smul, mul_inv_cancel₀ d.property.ne', one_smul]\n      abel\n    have actual : B.chartMean (site.chart i) θ z =\n        normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by\n      ext u v\n      exact (D.readGlobalMeanTensor_slot T z u v).symm\n    have kernel : read (L.physicalKernel x offset θ (d : ℝ)) =\n        L.scalar (d : ℝ) x 0 θ •\n          normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by\n      change normalMeanStressReader D.stress (L.transport (L.transport.symm\n        (L.scalar (d : ℝ) x offset θ •\n          D.readGlobalMeanTensor T (L.observation (d : ℝ) x offset)))) = _\n      rw [L.transport.apply_symm_apply, observed, map_smul]\n    calc\n      _ = intensity x θ • B.chartMean (site.chart i) θ z :=\n        B.chartMean_reweight (intensity x) (nonneg x) (site.chart i) θ z\n      _ = intensity x θ • normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by\n        rw [actual]\n      _ = read (τ x • L.physicalKernel x offset θ (d : ℝ)) := by\n        rw [read.map_smul, kernel, smul_smul]\n  have angular (z x : E n) :\n      (∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z ∂(L.siteLaw x)) =\n        read (H (x, siteOffset (d : ℝ) z x)) := by\n    calc\n      _ = ∫ θ : ↥Kθ, read (τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ\n          (d : ℝ)) ∂(L.siteLaw x) := integral_congr_ae (ae_of_all _ (node z x))\n      _ = read (∫ θ : ↥Kθ, τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ\n          (d : ℝ) ∂(L.siteLaw x)) := read.integral_comp_comm' anti _\n      _ = read (H (x, siteOffset (d : ℝ) z x)) :=\n        congrArg read (integral_smul (τ x) (fun θ : ↥Kθ ↦\n          L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ)))\n  funext z\n  have native : (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ)\n      ∂L.nativeMeasure) = ∫ y : E n, shiftedBanachSource H (d : ℝ) z y := by\n    change (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ) ∂volume) = _\n    apply integral_congr_ae\n    filter_upwards with y\n    have moved : (L.atNativeCenter z).shiftedCenter y (d : ℝ) = z - (d : ℝ) • y := by\n      change z + (d : ℝ) • (-y) = z - (d : ℝ) • y\n      rw [smul_neg, sub_eq_add_neg]\n    simp only [MaterialPrimarySource.physicalAmplitude, moved, shiftedBanachSource, H] <;> rfl\n  calc\n    _ = ∫ x : E n, read (H (x, siteOffset (d : ℝ) z x)) ∂ν :=\n      integral_congr_ae (ae_of_all _ (angular z))\n    _ = read (∫ x : E n, H (x, siteOffset (d : ℝ) z x) ∂ν) :=\n      read.integral_comp_comm' anti _\n    _ = _ := by\n      apply congrArg read\n      rw [native, shiftedBanachSource_original_volume H d.property z]\n      change (∫ x : E n, H (x, siteOffset (d : ℝ) z x)\n        ∂(ENNReal.ofReal (((d : ℝ)^n)⁻¹) • (volume : Measure (E n)))) = _\n      rw [integral_smul_measure, ENNReal.toReal_ofReal (inv_nonneg.mpr (pow_nonneg d.property.le n))]\n",
+          "body_lines": 82,
+          "net_added_lines": 110,
+          "head_lines": 27,
+          "no_new_imports": true,
+          "no_new_private": true,
+          "no_new_options": true,
+          "source_placeholders": [],
+          "review": "Root and the same original three agents checked the exact body, complete-reader injection and fixed Mathlib anti-Lipschitz integral API, original source/domain zeros and exact single original-volume factor. No native result."
+        }
+      },
+      "terminal_geometry_reuse_inventory": {
+        "source_commit": "60dba891e86fec04025c79fee317bcdd14923423",
+        "paths": [
+          "CriticalEmbedding/Installation/TerminalSampledShape.lean",
+          "CriticalEmbedding/Installation/GroupedTerminalMarkAtlas.lean"
+        ],
+        "actual_gain": "The performed comparison theorem constructs the actual Fbar/s*mu NormalMeanChart and preserves updated.support=old.support, all listed original fields and real updated frame/row estimates. A previously established trace subset of old.support transfers unchanged.",
+        "support_limit": "Its inputs only have old.support subset Z subset old.domain. Trace subset Z does not imply trace subset old.support. Grouped reader geometry supplies its own atlas/groups/pads; equality with a previously fixed atlas or the old normal support remains required.",
+        "scaling_limit": "The existing private native_rescaled_mean_chart implements G=a*F and new slope=a*old slope while keeping original domain/support/stress/metric/frame/row/forcing. The actual public comparison conclusion still uses Fbar/s*mu; source40 uses s^-1*Fbar/mu. Request the original owner expose the existing bridge rather than duplicate its proof.",
+        "public_entry_request": 7502607698,
+        "request_verified": true,
+        "ownership": "Read only. No C/TB07 paths or scope changed."
+      },
+      "global_recursive_target_boundary": {
+        "paper_source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+        "actual_local_scope": "constructedMeanGrade and GaussianMaterialTable.cancellation sum every menu component in one fixed D/table and rigorously cancel that table's actual Cov coefficients. Their heads do not identify independent D histories with one common global target.",
+        "needed_global_identity": "At positive degree, the paper first constructs the full global H_a from every actual source and original center intensity/law/Jacobian, then each chart fits D.readGlobalMeanTensor H_a. Either prove the existing local table histories are those same global readings or construct that genuine common source table.",
+        "mask_limit": "A center mask inside the source is differentiated by higher moment operators. Replacing it by an exterior observation mask loses product-derivative terms; the existing degree-zero partition/observer identities do not license that replacement.",
+        "same_position_and_prices": "Positive-grade forcing can be combined in the same old D using the existing weighted_meanGradeDifference_kills_kernel, ForcingJet sum/scale APIs and one actual placement. Its genuine aggregate fee and total-intensity nonnegativity still need payment. One field per occupied cell is retained; neither the old zero-grade field nor its unit reserve automatically represents the full polynomial.",
+        "no_counterexample_claim": "This is a remaining formalization interface obligation, not a counterexample to the original paper or to the proved local cancellation lemmas.",
+        "ownership": "Reuse original C positive-grade and full-price producers; no duplicate local recurrence or fake global closure."
       }
     }
   ],
@@ -5915,7 +5968,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "forty-one canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
+      "status": "forty-three canonical exports implemented; the only six-export native attempt failed upstream before this module or its queries",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906

@@ -5658,3 +5658,105 @@ proposed. Source remains the previous 41-export module in this freeze,
 all UNVERIFIED and one pending node. The 22 older accepted nodes are
 frozen; the original upstream-failed MTJ run is still the only native
 evidence. Theorem1, PrescribedMetricTarget and the whole build are OPEN.
+
+## Same physical primary: full observer cutoff and original center integral
+
+Two independently frozen interfaces are now implemented together in
+the original canonical module:
+
+| Export | Complete head freeze | Body lines | Net added lines |
+| --- | --- | ---: | ---: |
+| fixedWidth_chartMean_eqOn_cutSlots | [59448305](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/594483058a416f85858862c972aa464359c5a9b2) / [7502246914](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7502246914) | 80 | 123 |
+| mother_centerIntegral_eq_native_physicalAmplitude | [60dba891](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/60dba891e86fec04025c79fee317bcdd14923423) / [7502406402](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7502406402) | 82 | 110 |
+
+The body counts exclude each head's := by delimiter; including it
+gives the reviewed 81 and 83 lines respectively. Both complete heads
+remain exactly as frozen, including their 42 and 27 lines.
+
+Export42 obtains the actual center window from the original named
+slot and EnergyAgreement. In the source chart its full basis array
+comes from the actual weighted stress covector, so ofNativeSlots_read
+recovers that covector without assuming arbitrary arrays are symmetric.
+The real chart transition applies to both argument slots. Outside
+the source chart, the same fixed global fields vanish on a genuine
+neighborhood. Their chart derivatives and the Hermitian tensor are
+therefore zero, including at the source boundary. The original angle
+law integrates the resulting whole ChartForm equality, and EqOn
+transfers every within derivative. The original finite cutoff radius
+and the one actual total reweighting remain throughout.
+
+Export43 fixes the original mother and one d for every center. The
+coefficient siteIntensity(x)*Jacobian(x) stays at the same center
+inside both integrals. The original scalar ignores the observation
+offset, so its reweighted pair is fixed globally. The complete
+Cov-to-ChartForm reader is injective by all native basis-pair readings;
+the pinned finite-dimensional anti-Lipschitz API moves it through
+both original Bochner integrals. The updated evaluation center gives
+exactly z-d*y. The original volume change contributes d^(-n) once,
+in the center measure. All owner coordinates, zero angle mass,
+zero-dimensional stress and n=0 are retained. No finite outer
+measure, plateau or extra active-domain assumption is inserted.
+
+The complete module has 268415 characters and 4687 split lines,
+with 43 public exports. Removing these exact 233 net added lines
+restores the full previous 41-export source. No prior declaration,
+import or option changed; there is no new private declaration,
+placeholder, custom axiom or heartbeat setting. Root and the same
+original three agents independently reviewed both complete bodies
+against their real source APIs and the fixed Mathlib pin.
+
+This remains source review. At
+[1e9c6c74](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/1e9c6c74aa1683b9938dda290095ea38f6c87e72),
+all six original failing source files were fetched in full and were
+identical to d35cc544. The only MTJ machine result remains
+[FAIL7488626906](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7488626906),
+before the target and every named type/axiom query. No identical
+failure is rerun. All 43 exports remain UNVERIFIED in one pending
+node, with the 22 earlier acceptances frozen. Theorem1,
+PrescribedMetricTarget and the complete build remain OPEN.
+
+### Reuse of the performed comparison chart
+
+The latest TerminalSampledShape comparison theorem builds the
+actual updated NormalMeanChart and preserves its original support.
+Consequently an existing source40 trace-subset-old-support proof
+transfers immediately. Its larger observation set Z alone is
+insufficient: the hypotheses only say old.support is contained in Z.
+The grouped-reader construction supplies genuine groups/pads and
+its own compatible atlas, but does not identify those sets with an
+arbitrarily pre-existing atlas or a late normal support.
+
+The source already contains a private, general rescaling bridge
+preserving the same domain/support/stress/metric/frame/row/forcing.
+It converts the physical Fbar, s*mu chart to the s^-1*Fbar, mu chart
+needed by the native site. The original owner has been asked to
+expose that existing bridge in
+[7502607698](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7502607698).
+No copy of the private proof or modification of the owner's source
+was made.
+
+### Common global recursion remains a real obligation
+
+The existing constructedMeanGrade and GaussianMaterialTable.cancellation
+rigorously sum all menu components of one fixed D/table in its actual
+stress fiber. They do not by themselves identify separate chart
+histories with the paper's one globally computed positive-grade H_a.
+The paper computes that full global tensor from all original sources
+before asking each chart to fit its readGlobalMeanTensor.
+
+A center mask inside a source is differentiated by higher moments.
+Replacing it by an observation mask outside the operator loses
+product-derivative terms. The existing degree-zero partition and
+two-slot observer identities do not provide this higher-degree
+commutation. The required edge is an actual equality between each
+local table reading and the same full global source operator, or a
+genuine common source table which already contains them all.
+
+The original weighted_meanGradeDifference_kills_kernel and finite
+ForcingJet scaling/summing can combine an already valid history in
+one old chart. One whole forcing and one real placement preserve one
+field per occupied cell. The aggregate price, early reserve and
+nonnegativity of the final intensity polynomial must still be paid.
+The old degree-zero field and unit fee are not automatically the
+whole positive-width construction. These are remaining interface
+obligations; no counterexample to the original paper is asserted.
