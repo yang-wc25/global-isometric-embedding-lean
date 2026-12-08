@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED;22/30 unchanged. MeanSampling actual Built66s fixed2f4; new actual ancestors UniformSpectralSampling7 diagnostics and PhysicalSourceRowGeometry34 diagnostics. Unitb86 fixed2dd still205 type mismatch,13 queries not run. Source-only existing-file candidates under original owners, no duplicate gate. Finite inverse coherence/same Cartesian/shell candidates UNCOMPILED; exactTheorem1/unconditionalPrescribedMetricTarget/full lake/axioms OPEN.",
+  "proof_status": "MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 native UNVERIFIED;22/30 unchanged. Full74e FAIL7529086857: lake187.8s/1,total238.82s,13failed modules,0/19queries; Orders actualBuilt11s/OriginalHeldPencil33s. New true ancestors ReturnWords1/SourcePacket3/Pulse1/WaveformSource4 continue; no duplicate gate. Main b11 foreign-only guard. Same Schwartz pair source exists, actual forcing/basis/prepaid prices and ExactTheorem1/unconditional PrescribedMetricTarget/full lake/final axioms OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2924,7 +2924,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "44 canonical-source public names native UNVERIFIED;22/30 unchanged. MeanSampling Built66s. Unitb86 and new Uniform/Geometry actual failures are next; original source and mathematical premises unchanged by this documentation.",
+      "status": "MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 native UNVERIFIED;22/30 unchanged. Full74e FAIL7529086857: lake187.8s/1,total238.82s,13failed modules,0/19queries; Orders actualBuilt11s/OriginalHeldPencil33s. New true ancestors ReturnWords1/SourcePacket3/Pulse1/WaveformSource4 continue; no duplicate gate. Main b11 foreign-only guard. Same Schwartz pair source exists, actual forcing/basis/prepaid prices and ExactTheorem1/unconditional PrescribedMetricTarget/full lake/final axioms OPEN.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -13564,373 +13564,1112 @@
           },
           "previous_fields_are_historical": true,
           "latest_verified_update": {
-            "snapshot_ref": "2ef157e0bd236b93ac9d9a989dd0a5aab0dbf381",
-            "prior_owned_publication": "f0c3026d4b7a812ee392cf486ef3d431383ac7bc",
-            "ledger": {
-              "issue": 4,
-              "comment": 7525585518,
-              "max_lines": 6,
-              "archived_issues_not_read": [
-                1,
-                3
-              ],
-              "read_filter": "since"
-            },
+            "snapshot_ref": "530159a28e2eae733600bd3b53fb04262dcb51cd",
+            "prior_owned_publication": "bb0d7525bf4934f9fee770cadd018e7307bf2a93",
+            "ledger": 7525585518,
             "own": {
-              "blob": "08a9397477dda69379c085ce348055efaf26f198",
-              "imports": 15,
-              "exports": 44,
+              "source_blob": "08a9397477dda69379c085ce348055efaf26f198",
+              "public_names": 44,
+              "native": "UNVERIFIED",
               "accepted": 22,
-              "nodes": 30,
-              "status": "UNVERIFIED",
-              "native_gate": "No duplicate MTJ gate while actual ancestors still have pending repairs."
+              "total_claimed": 30,
+              "foreign_writes": 0,
+              "new_lean_files": 0,
+              "new_agents": 0,
+              "new_native_requests": 0
             },
             "verified_receipts": [
               {
-                "request": 7526628131,
-                "result": 7526814769,
-                "ref": "41d46dc93c69d8e75119ccb0465a160950c36e55",
-                "archive": "11d1183de6995e45f6bd139fa8a6412fba8698c9",
-                "run": "runs/20261208-181942-c7526628131",
-                "status": "FAIL",
-                "lake_seconds": 359.18,
-                "lake_exit": 1,
-                "total_seconds": 418.34,
-                "queries_requested": 16,
+                "ref": "dc94ee98a6cac677a65dea3c91e9b8c9cf10b7a1",
+                "request": 7527790841,
+                "response": 7528103302,
+                "archive": "3a754234fc2786cb52ba47daa65bf7c2f40a1b12",
+                "directory": "runs/20261208-190020-c7527790841",
+                "lake_seconds": 600.41,
+                "total_seconds": 638.06,
+                "exit": 1,
+                "queries_requested": 15,
                 "queries_executed": 0,
-                "actual_built": [
-                  "PhysicalFeedbackReferenceJets46s"
+                "raw_chars": 2241570,
+                "raw_lines": 29956,
+                "failed_modules": 12,
+                "selected_actual_built": [
+                  [
+                    "PhysicalIntegerUnitPrices",
+                    58
+                  ],
+                  [
+                    "CoupledMasterRank",
+                    39
+                  ],
+                  [
+                    "FourPointKernelReconstruction",
+                    23
+                  ],
+                  [
+                    "SignedSheetAvoidance",
+                    37
+                  ]
                 ],
-                "overlays": [],
-                "scan": [],
-                "raw_full_fetched": true
-              },
-              {
-                "request": 7526829822,
-                "result": 7526900722,
-                "ref": "39f5469ca45cdb0fde2b23d0c1aec2d8f99df7d5",
-                "archive": "2c676264a8e816d0b119655a11e6ef949cbd4b3a",
-                "run": "runs/20261208-182731-c7526829822",
+                "mtj": "Ran",
+                "pht": "Ran",
+                "election": "Ran",
                 "status": "FAIL",
-                "lake_seconds": 101.63,
-                "lake_exit": 1,
-                "total_seconds": 141.13,
-                "queries_requested": 10,
-                "queries_executed": 0,
-                "actual_built": [
-                  "CoupledFundedInertia36s"
-                ],
+                "full_receipt_and_raw_read": true,
+                "files": [],
                 "overlays": [],
                 "scan": [],
-                "raw_full_fetched": true
+                "independent_axiom_pass": false
               },
               {
-                "request": 7526878531,
-                "result": 7527116721,
-                "ref": "6085d5031f2c7db82c46f8e56462dcf240b4b6df",
-                "archive": "6e67535d03aaacd3defe61b885e4d771941cd0d4",
-                "run": "runs/20261208-182933-c7526878531",
+                "ref": "ee89e704762b0f7ff1c794e2f79bd7e427da4ec8",
+                "request": 7527987759,
+                "response": 7528261103,
+                "archive": "a95799dc9d04752305ecfbe738d07c6d3e29def1",
+                "directory": "runs/20261208-190717-c7527987759",
+                "lake_seconds": 449.91,
+                "total_seconds": 548.47,
+                "exit": 1,
+                "queries_requested": 11,
+                "queries_executed": 0,
+                "raw_chars": 2241273,
+                "raw_lines": 29957,
+                "failed_modules": 12,
+                "selected_actual_built": [
+                  [
+                    "PhysicalIntegerUnitPrices",
+                    42
+                  ],
+                  [
+                    "CoupledMasterRank",
+                    23
+                  ],
+                  [
+                    "FourPointKernelReconstruction",
+                    16
+                  ],
+                  [
+                    "SignedSheetAvoidance",
+                    27
+                  ]
+                ],
+                "mtj": "Ran",
+                "pht": "Ran",
+                "election": "Ran",
                 "status": "FAIL",
-                "lake_seconds": 32.9,
-                "lake_exit": 1,
-                "total_seconds": 450.03,
-                "queries_requested": 14,
-                "queries_executed": 0,
-                "actual_built": [
-                  "PhysicalSamplingParameterChoice8.2s",
-                  "PhysicalShapeRowInverse27s"
-                ],
+                "full_receipt_and_raw_read": true,
+                "files": [],
                 "overlays": [],
                 "scan": [],
-                "raw_full_fetched": true
+                "independent_axiom_pass": false
               },
               {
-                "request": 7526980070,
-                "result": 7527031342,
-                "ref": "78f7281331b15693cb6aee441d0506b1eece3c41",
-                "archive": "fd99ad7f8813e8434e57c126c9d8f83556006a84",
-                "run": "runs/20261208-183254-c7526980070",
+                "ref": "5bc48e935af23944c992ddcac2e5e604b31c5fab",
+                "request": 7528351046,
+                "response": 7528504227,
+                "archive": "a6569a3670caf7a3fb57eb51328c230e2a20596a",
+                "directory": "runs/20261208-191949-c7528351046",
+                "lake_seconds": 227.54,
+                "total_seconds": 282.64,
+                "exit": 1,
+                "queries_requested": 15,
+                "queries_executed": 0,
+                "raw_chars": 2320203,
+                "raw_lines": 31227,
+                "failed_modules": 15,
+                "selected_actual_built": [
+                  [
+                    "PhysicalRatioReframing",
+                    6.8
+                  ],
+                  [
+                    "UniformSpectralSampling",
+                    11
+                  ],
+                  [
+                    "CorrectionSourceEndpoint",
+                    30
+                  ],
+                  [
+                    "WaveformHeightEndpoint",
+                    33
+                  ],
+                  [
+                    "NativeGammaKernel",
+                    45
+                  ],
+                  [
+                    "PhysicalSourceRowGeometry",
+                    93
+                  ]
+                ],
+                "mtj": "Ran",
+                "pht": "Ran",
+                "election": "Ran",
                 "status": "FAIL",
-                "lake_seconds": 39.54,
-                "lake_exit": 1,
-                "total_seconds": 78.15,
-                "queries_requested": 21,
-                "queries_executed": 0,
-                "actual_built": [
-                  "CoupledFundedInertia20s"
-                ],
+                "full_receipt_and_raw_read": true,
+                "files": [],
                 "overlays": [],
                 "scan": [],
-                "raw_full_fetched": true
+                "independent_axiom_pass": false
               },
               {
-                "request": 7527230383,
-                "result": 7527426233,
-                "ref": "2dd6989163e1a5398fb4acf986390962c1197a46",
-                "archive": "ca35ad54b2f220287085df676053e97208759aea",
-                "run": "runs/20261208-184423-c7527230383",
+                "ref": "ee89e704762b0f7ff1c794e2f79bd7e427da4ec8",
+                "request": 7528075378,
+                "response": 7528550906,
+                "archive": "e79efe30468d838d0b08b9caefc54c85261f9be9",
+                "directory": "runs/20261208-191011-c7528075378",
+                "lake_seconds": 814.47,
+                "total_seconds": 948.77,
+                "exit": 1,
+                "queries_requested": 2,
+                "queries_executed": 0,
+                "raw_chars": 885100,
+                "raw_lines": 12231,
+                "failed_modules": 1,
+                "sole_failed_module": "CriticalEmbedding.Coefficients.NativeGammaKernel",
+                "hom": "Ran",
+                "polynomial": "No Built row",
                 "status": "FAIL",
-                "lake_seconds": 27.36,
-                "lake_exit": 1,
-                "total_seconds": 192.5,
-                "queries_requested": 13,
-                "queries_executed": 0,
-                "actual_built": [],
+                "full_receipt_and_raw_read": true,
+                "files": [],
                 "overlays": [],
                 "scan": [],
-                "raw_full_fetched": true
+                "independent_axiom_pass": false
               },
               {
-                "request": 7527148212,
-                "result": 7527540439,
-                "ref": "2f4dd470bfda355adb547d81560439d8cafaf74a",
-                "archive": "9306d2f6f9039bfda4b84eb03c0057743953264c",
-                "run": "runs/20261208-184423-c7527148212",
+                "ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f",
+                "request": 7528971742,
+                "response": 7529086857,
+                "archive": "ae682286ca707b3ffa5e5f82cc424aad5b876f78",
+                "directory": "runs/20261208-194139-c7528971742",
                 "status": "FAIL",
-                "lake_seconds": 377.73,
-                "lake_exit": 1,
-                "total_seconds": 429.16,
-                "queries_requested": 23,
+                "lake_seconds": 187.8,
+                "total_seconds": 238.82,
+                "exit": 1,
+                "queries_requested": 19,
                 "queries_executed": 0,
-                "actual_built": [
-                  "TerminalReferenceJets37s",
-                  "PhysicalDefinitePlanes40s",
-                  "PhysicalFeedbackReferenceJets53s",
-                  "MeanSamplingAssembly66s"
+                "raw_chars": 2289953,
+                "raw_lines": 30533,
+                "failed_modules": 13,
+                "selected_actual_built": [
+                  [
+                    "OriginalHeldPencil",
+                    33
+                  ],
+                  [
+                    "PhysicalQuarticFeedbackOrders",
+                    11
+                  ]
                 ],
+                "mtj": "Ran",
+                "pht": "Ran",
+                "election": "Ran",
+                "files": [],
                 "overlays": [],
-                "scan": [],
-                "raw_full_fetched": true
-              },
-              {
-                "request": 7527273706,
-                "result": 7527520404,
-                "ref": "1279a9f9cf98d9d0e284a5b0f73aded0bbd8ff41",
-                "archive": "bdefe4fd254cdc77d985567db31cec151f8d4cc0",
-                "run": "runs/20261208-184423-c7527273706",
-                "status": "FAIL; M/E Ran only",
-                "lake_seconds": 343.32,
-                "lake_exit": 1,
-                "total_seconds": 387.9,
-                "queries_requested": 13,
-                "queries_executed": 0,
-                "actual_built": [
-                  "NativeNormalEnergySeed43s",
-                  "AmbientOrdinaryPhase25s"
+                "scan": [
+                  "CriticalEmbedding/Coefficients/NativeHeldKernelCharts.lean:211: /-- The original row equations admit one smooth family of exact solves"
                 ],
-                "overlays": [],
-                "scan": [],
-                "raw_full_fetched": true
-              },
-              {
-                "request": 7527447562,
-                "result": 7527640180,
-                "ref": "2ef157e0bd236b93ac9d9a989dd0a5aab0dbf381",
-                "archive": "12361ae32a98fcfcccf206b9c914f511d80478d4",
-                "run": "runs/20261208-184838-c7527447562",
-                "status": "FAIL; M/E Ran only",
-                "lake_seconds": 241.21,
-                "lake_exit": 1,
-                "total_seconds": 376.85,
-                "queries_requested": 9,
-                "queries_executed": 0,
-                "actual_built": [],
-                "overlays": [],
-                "scan": [],
-                "raw_full_fetched": true
+                "scan_scope": "One English documentation comment containing the verb admit; not a Lean proof command. No zero-scan claim for this run.",
+                "full_receipt_and_raw_read": true,
+                "independent_axiom_pass": false
               }
             ],
-            "pending": [],
-            "current_source": {
-              "Unit": {
-                "blob": "b86ba01dda7ad3a688e55251242be217851c5b75",
-                "ref": "2dd6989163e1a5398fb4acf986390962c1197a46",
-                "previous_blob": "4853bff10c03f9ea158e0ce079c86eb0debdccd1",
-                "previous_native": "6085 actual sole error205 type mismatch",
-                "repair": "Expand the same packet's carrier,C,mixed,xi,G,original principal and packet LC; neg_smul/one_smul normalize the same real component. Same public heads, prices, positions and witnesses.",
-                "status": "2dd native FAIL sole205 type mismatch; original fixed packet principal/LC/normal-envelope conversion under review; not pending and no duplicate gate.",
-                "current_candidate": "UNCOMPILED local eR/eI using original Riesz inverse and explicit +/-1 scalar, posEq, principal/LC equations, then exact original reprice packet. README only; no foreign write.",
-                "candidate_replaces": "Only b86 lines205-208 after original refine204; all public heads and three prices untouched.",
-                "independent_source_review": true,
-                "retired_candidate": "b86 explicit-envelope candidate is archived only; source dc94 now9054c99b79a26cac68daa614f774e7e6e6103846 already contains original-owner explicit realRead/imagRead/positions proof, current native pending."
+            "current_failures": {
+              "source_ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f",
+              "all_failed_modules": 13,
+              "groups": {
+                "CriticalEmbedding/SignedPencils/P04/OrdinaryFrameRatio.lean": [
+                  {
+                    "line": 81,
+                    "col": 81,
+                    "text": "Invalid field `matrix_det`: The environment does not contain `Function.matrix_det`, so it is not possible to project the field `matrix_det` from an expression"
+                  },
+                  {
+                    "line": 82,
+                    "col": 81,
+                    "text": "Invalid field `matrix_det`: The environment does not contain `Function.matrix_det`, so it is not possible to project the field `matrix_det` from an expression"
+                  },
+                  {
+                    "line": 83,
+                    "col": 21,
+                    "text": "Invalid field `matrix_det`: The environment does not contain `Function.matrix_det`, so it is not possible to project the field `matrix_det` from an expression"
+                  },
+                  {
+                    "line": 45,
+                    "col": 73,
+                    "text": "unsolved goals"
+                  }
+                ],
+                "CriticalEmbedding/SignedPencils/P03/DefinitePlaneAvoidance.lean": [
+                  {
+                    "line": 101,
+                    "col": 29,
+                    "text": "Application type mismatch: The argument"
+                  },
+                  {
+                    "line": 114,
+                    "col": 16,
+                    "text": "Application type mismatch: The argument"
+                  },
+                  {
+                    "line": 115,
+                    "col": 101,
+                    "text": "Application type mismatch: The argument"
+                  }
+                ],
+                "CriticalEmbedding/SignedPencils/P03/SignedGroupStepFromPoint.lean": [
+                  {
+                    "line": 103,
+                    "col": 33,
+                    "text": "Application type mismatch: The argument"
+                  },
+                  {
+                    "line": 121,
+                    "col": 42,
+                    "text": "omega could not prove the goal:"
+                  }
+                ],
+                "CriticalEmbedding/Convergence/PhysicalReturnWords.lean": [
+                  {
+                    "line": 772,
+                    "col": 14,
+                    "text": "Unknown constant `PhysicalReturnWordPiece.full_velocity`"
+                  }
+                ],
+                "CriticalEmbedding/Endpoint/SignedSheetAssembly.lean": [
+                  {
+                    "line": 314,
+                    "col": 9,
+                    "text": "failed to synthesize instance of type class"
+                  },
+                  {
+                    "line": 321,
+                    "col": 30,
+                    "text": "failed to synthesize instance of type class"
+                  },
+                  {
+                    "line": 321,
+                    "col": 10,
+                    "text": "failed to synthesize instance of type class"
+                  },
+                  {
+                    "line": 322,
+                    "col": 30,
+                    "text": "failed to synthesize instance of type class"
+                  },
+                  {
+                    "line": 322,
+                    "col": 10,
+                    "text": "failed to synthesize instance of type class"
+                  },
+                  {
+                    "line": 322,
+                    "col": 69,
+                    "text": "unsolved goals"
+                  },
+                  {
+                    "line": 579,
+                    "col": 9,
+                    "text": "failed to synthesize instance of type class"
+                  },
+                  {
+                    "line": 590,
+                    "col": 9,
+                    "text": "Tactic `rcases` failed: `x✝ : ?m.622` is not an inductive datatype"
+                  }
+                ],
+                "CriticalEmbedding/Coefficients/NativeRewrittenSeed.lean": [
+                  {
+                    "line": 142,
+                    "col": 52,
+                    "text": "Type mismatch: After simplification, term"
+                  },
+                  {
+                    "line": 147,
+                    "col": 26,
+                    "text": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+                  }
+                ],
+                "CriticalEmbedding/Coefficients/NormalCoefficientParameters.lean": [
+                  {
+                    "line": 42,
+                    "col": 0,
+                    "text": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+                  },
+                  {
+                    "line": 77,
+                    "col": 4,
+                    "text": "Type mismatch: After simplification, term"
+                  },
+                  {
+                    "line": 107,
+                    "col": 8,
+                    "text": "(kernel) unknown constant 'CriticalEmbedding.Coefficients.FlagStarRows.UnitReferenceSeed.deformed_smooth'"
+                  },
+                  {
+                    "line": 288,
+                    "col": 36,
+                    "text": "Unknown identifier `innerSL_apply`"
+                  },
+                  {
+                    "line": 287,
+                    "col": 6,
+                    "text": "Type mismatch: After simplification, term"
+                  }
+                ],
+                "CriticalEmbedding/Endpoint/PulseWaveformSource.lean": [
+                  {
+                    "line": 66,
+                    "col": 36,
+                    "text": "unsolved goals"
+                  }
+                ],
+                "CriticalEmbedding/Endpoint/WaveformSourceEndpoint.lean": [
+                  {
+                    "line": 107,
+                    "col": 4,
+                    "text": "Type mismatch: After simplification, term"
+                  },
+                  {
+                    "line": 300,
+                    "col": 20,
+                    "text": "Application type mismatch: The argument"
+                  },
+                  {
+                    "line": 305,
+                    "col": 4,
+                    "text": "Type mismatch: After simplification, term"
+                  },
+                  {
+                    "line": 433,
+                    "col": 82,
+                    "text": "omega could not prove the goal:"
+                  }
+                ],
+                "CriticalEmbedding/SignedPencils/P03/FourPointGrassmannImages.lean": [
+                  {
+                    "line": 409,
+                    "col": 27,
+                    "text": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached"
+                  },
+                  {
+                    "line": 330,
+                    "col": 0,
+                    "text": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached"
+                  },
+                  {
+                    "line": 426,
+                    "col": 18,
+                    "text": "Function expected at"
+                  },
+                  {
+                    "line": 426,
+                    "col": 11,
+                    "text": "Application type mismatch: The argument"
+                  },
+                  {
+                    "line": 469,
+                    "col": 8,
+                    "text": "Unknown identifier `compose_open_image_family`"
+                  },
+                  {
+                    "line": 474,
+                    "col": 2,
+                    "text": "No goals to be solved"
+                  },
+                  {
+                    "line": 582,
+                    "col": 2,
+                    "text": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+                  },
+                  {
+                    "line": 557,
+                    "col": 0,
+                    "text": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached"
+                  }
+                ],
+                "CriticalEmbedding/Coefficients/NativeHeldKernelCharts.lean": [
+                  {
+                    "line": 114,
+                    "col": 29,
+                    "text": "typeclass instance problem is stuck"
+                  },
+                  {
+                    "line": 132,
+                    "col": 2,
+                    "text": "linarith failed to find a contradiction"
+                  },
+                  {
+                    "line": 203,
+                    "col": 65,
+                    "text": "Type mismatch"
+                  },
+                  {
+                    "line": 358,
+                    "col": 94,
+                    "text": "unsolved goals"
+                  },
+                  {
+                    "line": 405,
+                    "col": 4,
+                    "text": "Type mismatch: After simplification, term"
+                  },
+                  {
+                    "line": 412,
+                    "col": 6,
+                    "text": "Type mismatch: After simplification, term"
+                  }
+                ],
+                "CriticalEmbedding/Convergence/PhysicalSourcePacket.lean": [
+                  {
+                    "line": 79,
+                    "col": 2,
+                    "text": "Type mismatch: After simplification, term"
+                  },
+                  {
+                    "line": 91,
+                    "col": 0,
+                    "text": "Not a definitional equality: the left-hand side"
+                  },
+                  {
+                    "line": 98,
+                    "col": 82,
+                    "text": "Type mismatch"
+                  }
+                ],
+                "CriticalEmbedding/Convergence/PhysicalTerminalFrameStrength.lean": [
+                  {
+                    "line": 325,
+                    "col": 10,
+                    "text": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+                  },
+                  {
+                    "line": 348,
+                    "col": 113,
+                    "text": "Tactic `rewrite` failed: motive is not type correct:"
+                  }
+                ]
               },
-              "MeanSampling": {
-                "blob": "bc8bd9c4fd20e4465de8a36dbf8e6da479dae2a3",
-                "ref": "2f4dd470bfda355adb547d81560439d8cafaf74a",
-                "previous_blob": "3167cfaff2baa5dc633192f016b7687913a10950",
-                "previous_native": "78f sole201 simp made no progress; four41d diagnoses cleared",
-                "repair": "Use actual finite order < infinity via WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top k), then differentiableAt_iteratedFDeriv.hasFDerivAt on the same regular field/domain.",
-                "status": "actual Built66s in fixed2f4; no independent23-query run because ancestors failed; old201 candidate retired."
+              "owned_module_status": "Ran",
+              "direct_real_ancestors": {
+                "PhysicalReturnWords": 1,
+                "PhysicalSourcePacket": 3,
+                "PulseWaveformSource": 1,
+                "WaveformSourceEndpoint": 4
               },
-              "lexical": {
-                "reviewed_sites": 19,
-                "adopted_sites": 19,
-                "Unit": {
-                  "count": 5,
-                  "ref": "6085d5031f2c7db82c46f8e56462dcf240b4b6df"
-                },
-                "Mixed": {
-                  "count": 4,
-                  "blob": "afe0d61ebc487751ebc30765853d23fe0f5611d7"
-                },
-                "Forcing": {
-                  "count": 8,
-                  "blob": "b724c2c1d0bd6c0a2de14981063d29438873a4c9"
-                },
-                "Spatial": {
-                  "count": 2,
-                  "blob": "3c3a00e14e9cecd019a2cc321762694da5cf79eb"
-                },
-                "change": "|* -> | * only for these sites; old candidates retired; source adoption does not imply native PASS"
-              },
-              "additional_seed_lexical": {
-                "blob": "e9c694f377d091bba1316a5a95dbf3085c30eb97",
-                "count": 9,
-                "independent_review": "all nine sites retain the same public heads, actual label/wavelength/seed/determinant and full_velocity_jets fees",
-                "status": "source adopted, UNVERIFIED"
-              },
-              "Sampling": {
-                "blob": "1428705052a83306c36761e4550ed015dd4e2f01",
-                "native": "actual Built8.2s6085; known complete MTJ import chain"
-              },
-              "ShapeInverse": {
-                "blob": "239a7d036f0313bf9d286e2a78be4f71ff54163a",
-                "native": "actual Built27s6085; necessity for MTJ not inferred from this multi-target log"
-              }
+              "new_actual_built_ancestor": "PhysicalQuarticFeedbackOrders11s",
+              "scope": "Exact error headers from full raw; bad #print is still a module error, not waived."
             },
-            "actual_import_chains": [
-              [
-                "Endpoint.MaterialTargetJets",
-                "Convergence.PhysicalForcingSourceJets",
-                "Convergence.PhysicalMixedWeightAssembly",
-                "Convergence.PhysicalFeedbackWindows"
+            "actual_import_chains": {
+              "return_words": [
+                "Endpoint/MaterialTargetJets:11",
+                "Convergence/PhysicalForcingSourceJets:1",
+                "Convergence/PhysicalMixedWeightAssembly:2",
+                "Convergence/PhysicalReturnWords"
               ],
-              [
-                "Endpoint.MaterialTargetJets",
-                "Convergence.PhysicalForcingSourceJets",
-                "Convergence.PhysicalMixedWeightAssembly",
-                "Convergence.PhysicalIntegerUnitPrices",
-                "Convergence.PhysicalIntegerHomogeneity"
+              "quartic_orders": [
+                "Endpoint/MaterialTargetJets:11",
+                "Convergence/PhysicalForcingSourceJets:3",
+                "Convergence/PhysicalQuarticFeedbackOrders"
               ],
-              [
-                "Endpoint.MaterialTargetJets",
-                "Endpoint.SpatialMaterialRows",
-                "Endpoint.AngularGaussianSourceRows",
-                "Endpoint.UniformSpectralSampling",
-                "Endpoint.MeanSamplingAssembly"
+              "source_packet": [
+                "Endpoint/MaterialTargetJets:14",
+                "Convergence/PhysicalNormalMeanSourcePrices:1",
+                "Convergence/PhysicalSpatialQuarticAssembly:2",
+                "Convergence/PhysicalNormalMeanJets:1",
+                "Convergence/PhysicalPricedQuarticChain:1",
+                "Convergence/PhysicalPricedGridInputs:2",
+                "Convergence/PhysicalReturnedVelocityTables:1",
+                "Convergence/PhysicalPrepaidGridStages:3",
+                "Convergence/PhysicalMixedBlockPrices:2",
+                "Convergence/PhysicalSourcePacket"
               ],
-              [
-                "Endpoint.MaterialTargetJets",
-                "Convergence.PhysicalNormalMeanSourcePrices",
-                "Convergence.PhysicalSpatialQuarticAssembly",
-                "Convergence.PhysicalNormalMeanJets",
-                "Convergence.PhysicalPricedQuarticChain",
-                "Convergence.PhysicalPricedGridInputs",
-                "Convergence.PhysicalReturnedVelocityTables",
-                "Convergence.PhysicalPrepaidGridStages",
-                "Convergence.PhysicalSamplingParameterChoice"
+              "pulse": [
+                "Endpoint/MaterialTargetJets:14",
+                "Convergence/PhysicalNormalMeanSourcePrices:1",
+                "Convergence/PhysicalSpatialQuarticAssembly:3",
+                "Convergence/PhysicalSpatialPrimaryFamilies:1",
+                "Endpoint/FixedMomentPrimary:2",
+                "Endpoint/PrimaryFeedbackAssembly:1",
+                "Endpoint/MixedStageFeedbackEndpoint:1",
+                "Endpoint/QuarticFeedbackEndpoint:1",
+                "Endpoint/UniformFeedbackEndpoint:1",
+                "Endpoint/UniformWaveform:1",
+                "Endpoint/PulseWaveformSource"
+              ],
+              "waveform_source": [
+                "Endpoint/UniformFeedbackEndpoint:2",
+                "Endpoint/FeedbackHessianEndpoint:1",
+                "Endpoint/FeedbackSourceEndpoint:1",
+                "Endpoint/WaveformSourceEndpoint"
               ]
-            ],
-            "finite_curl_coherence": {
-              "status": "UNCOMPILED exact candidate in existing README; no new file or public accepted node",
-              "candidate": "originalCurlInverse_cutoff_eq",
-              "source": "PhysicalHermiteTransport blob0048ff7f9a2b3e59489094899483acbd820775cf",
-              "dependencies": [
-                "originalCurlInverse_spec",
-                "physicalRowCurl_cut",
-                "Mathlib LinearMap.injOn_iff_surjOn",
-                "MvPolynomial.mem_restrictTotalDegree",
-                "existing finite-dimensional restrictTotalDegree instance"
-              ],
-              "same_original_operator": true,
-              "no_extra_nonempty_or_finite_dimensional_hypothesis": true
             },
-            "same_cartesian_reuse": {
-              "source": "1279a9f9cf98d9d0e284a5b0f73aded0bbd8ff41",
-              "blob": "e46996b4f4a4f6ccb52b718235b688e0d5102afa",
-              "unchanged_original_curl_gap_and_pure_draw_block": true,
-              "new": "physical_schwartz_hermite_weighted_squares",
-              "meaning": "One original physical Cartesian Hilbert basis B; for every Schwartz f and J, oscillator iterate g has exactly weighted coefficients and HasSum equal to its physical L2 squared norm.",
-              "onMode": "MeasureTheory.Lp.ext ((sOriginal _).trans (bOriginal alpha).symm)",
-              "finite_truncation": "tensorHermiteMode_span_totalDegree and map_sum/map_smul feed the same original curl and same physical point",
-              "not_closed": [
-                "same physical forcing Schwartz identity",
-                "total-order shell preservation and uniform cutoff estimates",
-                "Schwartz synthesis/parameter seminorm prices",
-                "negative integer-word conjugation",
-                "physical scale/chirp/Jacobian transport",
-                "same frozen negative-branch magnitude fee"
-              ],
-              "shell_candidate": "UNCOMPILED same-S lower-test orthogonality using original low-cut inverse and existing shiftedNumber symmetry; exact original inverse remains unchanged; vacuum handled by all k<d."
-            },
-            "same_negative_branch": {
-              "existing_reuse": [
-                "NewBatch06.exists_uniform_physical_signed_spectral_bounds",
-                "Installation.UniformMargins.finiteWindowReserve"
-              ],
-              "boundary": "Only the bound for the same actually supplied physical pair/H may be used. Public Gaussian and ratio equalities alone do not fix the negative magnitude.",
-              "minimal_source_handoff": "Preserve the negative-branch reading beside NativeMeasuredSmoothedShape39f:11596 ratios for the same shader; carry it through the same paid j .choose at15840. No re-election.",
-              "radial": "NativeShapeStressCoordinates39f:2974-2982 already proves same Gram scales by alpha; original radial alpha>=1 is already paid, but the reading equality still must be exposed."
-            },
-            "no_false_transfer": [
-              "Actual module Built inside a failed request is not an independent query PASS.",
-              "Ran and Replayed are not new compilation results.",
-              "Fixed3858 Stress46 standard-three-axiom PASS is retained only for its two targets.",
-              "No claim that FourPoint or new Stress physical election is an MTJ ancestor without a full import path.",
-              "Exact theorem signature, unconditional producer and final full build remain OPEN.",
-              "Fixed1279 has true NormalEnergy43s/Ambient25s Built, even though fixed2dd recorded them only Replayed; each claim is attached to its actual receipt."
-            ],
-            "accepted_counts_changed": false,
-            "exact_mainline": "OPEN",
-            "new_actual_mtj_failures": {
-              "UniformSpectralSampling": {
-                "blob": "254aac166084cbdfb93daa6d5a999f153c1bc60e",
-                "diagnostics": 7,
-                "actual_first": "57:22 unexpected token infinity inside scoped ENNReal type notation",
-                "candidate": "line18 open scoped BigOperators Topology ENNReal ContDiff NNReal",
-                "status": "UNCOMPILED; original owner only",
-                "retired_candidate": "dc94 source5a0bb2487a651b7bbe665c42dfc78cc020adf8ee opens ENNReal; old one-line patch retired, awaiting native."
+            "original_owner_repair_candidates": [
+              {
+                "path": "CriticalEmbedding/Convergence/PhysicalReturnWords.lean",
+                "source_ref": "530159a28e2eae733600bd3b53fb04262dcb51cd",
+                "source_blob": "ee580473fb057b1543d559a4f8bea7c37dc02678",
+                "status": "HISTORICAL_UNCOMPILED_ALTERNATIVE_SOURCE_REPAIRED_AT_74e",
+                "edits": [
+                  {
+                    "label": "Unfold the same two preimage predicates",
+                    "count": 1,
+                    "old": "    · have atX : e x ∈ U := ⟨⟨⟨target hit.2,by simpa only [e.left_inv hit.1] using hx⟩,\n          by simpa only [R,Function.comp_apply,e.left_inv hit.1] using inside⟩,hit.2⟩",
+                    "new": "    · have atX : e x ∈ U := by\n        refine ⟨⟨⟨target hit.2, ?_⟩, ?_⟩, hit.2⟩\n        · change e.symm (e x) ∈ ob.source\n          simpa only [e.left_inv hit.1] using hx\n        · change ob (e.symm (e x)) ∈ O\n          simpa only [e.left_inv hit.1] using inside"
+                  },
+                  {
+                    "label": "Terminate the original function let",
+                    "count": 1,
+                    "old": "    let C := p.geometry.envelopes p.firstSource",
+                    "new": "    let C : ℕ → (X → Y) × (X → Y) := fun d ↦ p.geometry.envelopes p.firstSource d;"
+                  },
+                  {
+                    "label": "Quote the original identifier",
+                    "count": 4,
+                    "old": "obλ",
+                    "new": "«obλ»"
+                  }
+                ],
+                "notes": [
+                  "New diagnostics: 309/310, 462 twice, 510/705 and three dependent unknown #prints.",
+                  "The let denotes the identical envelope function. A semicolon prevents its following parenthesized function being parsed as another RHS argument.",
+                  "Original packets, supports, prices and declarations are preserved."
+                ],
+                "reverse_exact": true,
+                "imports_unchanged": true,
+                "original_chars": 44826,
+                "candidate_chars": 44958,
+                "retired": true,
+                "repaired_source_blob": "115c665c2b555bf4636f5157d6c333aa9b50d1a6",
+                "repaired_source_ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f"
               },
-              "PhysicalSourceRowGeometry": {
-                "blob": "eb55d9136368baf9a8b3cc4655966094e6dc7774",
-                "diagnostics": 34,
-                "groups": {
-                  "parser": 1,
-                  "ChartedSpace": 28,
-                  "symm": 2,
-                  "whnf115": 1,
-                  "choose294": 1,
-                  "universe353": 1
+              {
+                "path": "CriticalEmbedding/Convergence/PhysicalQuarticFeedbackOrders.lean",
+                "source_ref": "530159a28e2eae733600bd3b53fb04262dcb51cd",
+                "source_blob": "cbf85745349c8e7a795fb3e32eaddca46784ce71",
+                "status": "HISTORICAL_UNCOMPILED_ALTERNATIVE_SOURCE_REPAIRED_AT_74e",
+                "edits": [
+                  {
+                    "label": "Close the original nine finite cases",
+                    "count": 1,
+                    "old": "  fin_cases i <;> fin_cases k <;> norm_num at before ⊢ <;>\n    simp [quarticFeedbackSourceOrder,quarticFeedbackBase] <;> omega",
+                    "new": "  fin_cases i <;> fin_cases k <;>\n    simp_all [quarticFeedbackSourceOrder,quarticFeedbackBase] <;> omega"
+                  },
+                  {
+                    "label": "Reuse the standard concrete CLM instances",
+                    "count": 1,
+                    "old": "local notation \"State\" => PhysicalIterationState (n := n) (M := M)",
+                    "new": "local notation \"State\" => PhysicalIterationState (n := n) (M := M)\n\nattribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup\n\nprivate abbrev quarticFeedbackDualSeminorm (d : ℕ) : SeminormedAddCommGroup (E d →L[ℝ] ℝ) :=\n  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E d) (F := ℝ)\n\nattribute [local instance 2300] quarticFeedbackDualSeminorm\n\nprivate abbrev quarticFeedbackFormSeminorm (d : ℕ) : SeminormedAddCommGroup (ChartForm (E d)) :=\n  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E d) (F := E d →L[ℝ] ℝ)\n\nattribute [local instance 2300] quarticFeedbackFormSeminorm"
+                  }
+                ],
+                "notes": [
+                  "Six cases contradict before. Two remaining cases are equalities, and (0,2) has slack L+1.",
+                  "Instance bodies match the actually Built WaveformHeightEndpoint, with new private names only; no norm, hypothesis, price or heartbeat is changed."
+                ],
+                "reverse_exact": true,
+                "imports_unchanged": true,
+                "original_chars": 16462,
+                "candidate_chars": 17017,
+                "retired": true,
+                "repaired_source_blob": "f73a99c36d6de4c7f4ff6bf1d8e64b26c24c2291",
+                "repaired_source_ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f"
+              },
+              {
+                "path": "CriticalEmbedding/Convergence/PhysicalSourcePacket.lean",
+                "source_ref": "530159a28e2eae733600bd3b53fb04262dcb51cd",
+                "source_blob": "e1ad9c54f3a5052a41ac9fe1f76173ca84307c16",
+                "status": "HISTORICAL_UNCOMPILED_ALTERNATIVE_SOURCE_REPAIRED_AT_74e",
+                "edits": [
+                  {
+                    "label": "Keep the real derivative before coercion",
+                    "count": 1,
+                    "old": "  intro γ\n  have original := (packet.metric z hz v u).2\n  change (carrier z)⁻¹ *\n    ((deriv (fun t : ℝ ↦ quarticPacketComponent e v u\n      (inducedMetric (I := IM) (fun x ↦ (a • G) x+t • packet.mode.realField x)) z) 0 : ℂ) +\n      Complex.I*(deriv (fun t : ℝ ↦ quarticPacketComponent e v u\n        (inducedMetric (I := IM) (fun x ↦ (a • G) x+t • packet.mode.imagField x)) z) 0 : ℂ)) = _\n  rw [quartic_path_deriv_reference_smul G packet.mode.realField hG packet.mode.realSmooth a e v u z,\n    quartic_path_deriv_reference_smul G packet.mode.imagField hG packet.imagSmooth a e v u z]\n  push_cast\n  calc\n    _ = (a : ℂ)*((carrier z)⁻¹ *\n        ((deriv (fun t : ℝ ↦ quarticPacketComponent e v u\n          (inducedMetric (I := IM) (fun x ↦ G x+t • packet.mode.realField x)) z) 0 : ℂ) +\n            Complex.I*(deriv (fun t : ℝ ↦ quarticPacketComponent e v u\n              (inducedMetric (I := IM) (fun x ↦ G x+t • packet.mode.imagField x)) z) 0 : ℂ))) := by ring\n    _ = _ := by rw [original]; ring",
+                    "new": "  have original := (packet.metric z hz v u).2\n  dsimp only at original ⊢\n  rw [quartic_path_deriv_reference_smul G packet.mode.realField hG packet.mode.realSmooth a e v u z,\n    quartic_path_deriv_reference_smul G packet.mode.imagField hG packet.imagSmooth a e v u z]\n  push_cast\n  linear_combination (a : ℂ) * original"
+                  },
+                  {
+                    "label": "Use the existing Convergence restoration declaration",
+                    "count": 1,
+                    "old": "  let restored := packet.reference_rescale nativeSmooth (s : ℝ)",
+                    "new": "  let restored := PlacedIntegerMode.reference_rescale nativeSmooth packet (s : ℝ)"
+                  },
+                  {
+                    "label": "Use the existing declaration in the unchanged rfl",
+                    "count": 1,
+                    "old": "(packet.reference_rescale hG a).mode",
+                    "new": "(PlacedIntegerMode.reference_rescale hG packet a).mode"
+                  },
+                  {
+                    "label": "Use the existing normalized restoration in the unchanged rfl",
+                    "count": 1,
+                    "old": "(packet.of_normalized_reference hF s).mode",
+                    "new": "(PlacedIntegerMode.of_normalized_reference hF s packet).mode"
+                  },
+                  {
+                    "label": "Restore the actual source packet",
+                    "count": 1,
+                    "old": "  exact ⟨packet.of_normalized_reference smoothBar s⟩",
+                    "new": "  exact ⟨PlacedIntegerMode.of_normalized_reference smoothBar s packet⟩"
+                  },
+                  {
+                    "label": "Open the actual namespace of the three coefficient types",
+                    "count": 1,
+                    "old": "open Installation Correction.Phase1 Correction.IntegerCarriers Endpoint Smoothing",
+                    "new": "open Installation Correction.Phase1 Correction.IntegerCarriers Endpoint Smoothing\nopen CriticalEmbedding.Phase1"
+                  }
+                ],
+                "notes": [
+                  "packet.imagSmooth is the actual packet field; realSmooth is packet.mode.realSmooth.",
+                  "Real derivative scaling follows PhysicalPacketUnits 77,97-103 and the original metric let at IntegerModeAssembly 125-129.",
+                  "The four field-notation errors have a namespace cause independent of line 54; original support, fields and prices are kept."
+                ],
+                "reverse_exact": true,
+                "imports_unchanged": true,
+                "original_chars": 18013,
+                "candidate_chars": 17439,
+                "retired": true,
+                "repaired_source_blob": "4ad51990c44c9ce0b50b4cbadf88e14b2613909b",
+                "repaired_source_ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f"
+              },
+              {
+                "path": "CriticalEmbedding/Endpoint/PulseWaveformSource.lean",
+                "source_ref": "530159a28e2eae733600bd3b53fb04262dcb51cd",
+                "source_blob": "08a5d553e3bc82a887b63743316c5af64a6950f2",
+                "status": "HISTORICAL_UNCOMPILED_ALTERNATIVE_SOURCE_REPAIRED_AT_74e",
+                "edits": [
+                  {
+                    "label": "Spell the original dimensions in the nested namespace",
+                    "count": 1,
+                    "old": "variable {mat : FinitePulseMaterial n} {J i : ℕ} {F : ℕ → M → V} {D : ℕ → Debit}\n  {slope : ℕ → ℝ} {e : OpenPartialHomeomorph M X} {c z : X} {s r oldWidth : Scale} {L err : ℝ}",
+                    "new": "variable {mat : FinitePulseMaterial n} {J i : ℕ} {F : ℕ → M → E (criticalDim n)}\n  {D : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}\n  {slope : ℕ → ℝ} {e : OpenPartialHomeomorph M (E n)} {c z : E n} {s r oldWidth : Scale} {L err : ℝ}"
+                  },
+                  {
+                    "label": "Keep two structure fields in their original order",
+                    "count": 1,
+                    "old": "  domain observed : Set X",
+                    "new": "  domain : Set X\n  observed : Set X"
+                  },
+                  {
+                    "label": "Spell the same dependent fiber twice",
+                    "count": 2,
+                    "old": "variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]\n  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]",
+                    "new": "variable {«W» : CriticalEmbedding.E n → Type*}\n  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]\n  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]\n  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]"
+                  },
+                  {
+                    "label": "Use the explicit fiber in terminal data",
+                    "count": 2,
+                    "old": "TerminalFourierData Reg Res Mode X W",
+                    "new": "TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»"
+                  },
+                  {
+                    "label": "Pass the same fiber to materials",
+                    "count": 2,
+                    "old": "FourPartEntryMaterial (T l) (data l)",
+                    "new": "FourPartEntryMaterial (W := «W») (T l) (data l)"
+                  },
+                  {
+                    "label": "Pass the same fiber to anchored observations",
+                    "count": 2,
+                    "old": "AnchoredTerminalObservation (Donor:=Donor) (Copy:=Copy)",
+                    "new": "AnchoredTerminalObservation (W := «W») (Donor:=Donor) (Copy:=Copy)"
+                  },
+                  {
+                    "label": "Pass the same fiber to the price supplier",
+                    "count": 1,
+                    "old": "exists_mixed_waveform_position_price (M:=M) (Donor:=Donor) (Copy:=Copy)",
+                    "new": "exists_mixed_waveform_position_price (M:=M) (W:=«W») (Donor:=Donor) (Copy:=Copy)"
+                  }
+                ],
+                "notes": [
+                  "45 diagnostics include 24 repeated n/M replay errors and the damaged WaveformPositionSample head.",
+                  "Keep Donor/Copy on the genuine line-310 supplier; the actually Built WaveformHeightEndpoint uses that call.",
+                  "Recheck all dependent declarations after repairing the head; no claim that static source edits close them."
+                ],
+                "reverse_exact": true,
+                "imports_unchanged": true,
+                "original_chars": 33182,
+                "candidate_chars": 33572,
+                "retired": true,
+                "repaired_source_blob": "6f10e9ff611a6e9c5b16824f2556a99d43251736",
+                "repaired_source_ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f"
+              },
+              {
+                "path": "CriticalEmbedding/Endpoint/WaveformSourceEndpoint.lean",
+                "source_ref": "530159a28e2eae733600bd3b53fb04262dcb51cd",
+                "source_blob": "cd0d48f2fe5d904191ca4c41681b25ad8a024068",
+                "status": "HISTORICAL_UNCOMPILED_ALTERNATIVE_SOURCE_REPAIRED_AT_74e",
+                "edits": [
+                  {
+                    "label": "Define distance without consuming rho",
+                    "count": 1,
+                    "old": "  intro distance ρ hρ within analytic β positive hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall\n    start cap entrance height supply",
+                    "new": "  let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal\n  intro ρ hρ within analytic β positive hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall\n    start cap entrance height supply"
+                  },
+                  {
+                    "label": "Keep the two original definitional lets",
+                    "count": 1,
+                    "old": "  intro h seed",
+                    "new": "  let h := installedQuarticAmplitude A B initial ρ hρ\n  let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ"
+                  },
+                  {
+                    "label": "Spell the original dependent fiber",
+                    "count": 1,
+                    "old": "variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]\n  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]",
+                    "new": "variable {«W» : CriticalEmbedding.E n → Type*}\n  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]\n  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]\n  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]"
+                  },
+                  {
+                    "label": "Explicitly bind the original five material types",
+                    "count": 1,
+                    "old": "def WaveformSourceInstallationPlan (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)",
+                    "new": "def WaveformSourceInstallationPlan {Donor Copy Leaves Harm Channel : Type*}\n    [Fintype Donor] [Fintype Copy] [Fintype Leaves]\n    (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)"
+                  },
+                  {
+                    "label": "Use the explicit fiber in both data headers",
+                    "count": 2,
+                    "old": "TerminalFourierData Reg Res Mode X W",
+                    "new": "TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»"
+                  },
+                  {
+                    "label": "Pass that fiber to the original materials",
+                    "count": 2,
+                    "old": "FourPartEntryMaterial (T l) (data l)",
+                    "new": "FourPartEntryMaterial (W := «W») (T l) (data l)"
+                  },
+                  {
+                    "label": "Pass that fiber to the plan observation",
+                    "count": 1,
+                    "old": "AnchoredTerminalObservation (Donor := Donor) (Copy := Copy)",
+                    "new": "AnchoredTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy)"
+                  },
+                  {
+                    "label": "Retain the amplitude used in rawJets",
+                    "count": 1,
+                    "old": "  intro distance h J",
+                    "new": "  let h := installedQuarticAmplitude A B initial ρ hρ"
+                  },
+                  {
+                    "label": "Pass the same fiber through the actual height supplier",
+                    "count": 1,
+                    "old": "  obtain ⟨C,hC,windows⟩ := exists_anchored_waveform_height_endpoint\n    (Donor := Donor)",
+                    "new": "  obtain ⟨C,hC,windows⟩ := exists_anchored_waveform_height_endpoint\n    (W := «W») (Donor := Donor)"
+                  }
+                ],
+                "notes": [
+                  "The five material types and three Fintype assumptions were already declared in the original section and used in the intended plan.",
+                  "The line-320 recovery warning and line-414 recovery goal are not proof evidence. Native verification must establish the corrected definition and full public type.",
+                  "No extra physical assumption, new field or alternative selected material is introduced."
+                ],
+                "reverse_exact": true,
+                "imports_unchanged": true,
+                "original_chars": 28996,
+                "candidate_chars": 29487,
+                "retired": true,
+                "repaired_source_blob": "939812c0ff60307bb37004a6c2b0f1171415bc5d",
+                "repaired_source_ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f"
+              }
+            ],
+            "retired": {
+              "dc94_ee89_candidates": "All 5bc-adopted old candidates are retired; four original ancestor modules now have actual Built rows.",
+              "unit_old_205": "retired; dc94/ee89 actual Built58/42 and four embedded standard-three axiom reports",
+              "only_curl_no_common_A": "retired at source286; no native acceptance of Election",
+              "missing_radial_two_space_budgets": "retired at sourceee89; selected-packet consumer remains"
+            },
+            "unit_embedded_axioms": {
+              "names": [
+                "CriticalEmbedding.Convergence.exists_integerUnitPlacement_finite_prices",
+                "CriticalEmbedding.Convergence.exists_integerUnitPlacement_prices_of_shape_floor",
+                "CriticalEmbedding.Convergence.integerUnitPlacement_restore",
+                "CriticalEmbedding.Convergence.exists_combinedIntegerWord_of_geometry"
+              ],
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "full_independent_queries_run": false,
+              "does_not_accept_MTJ": true
+            },
+            "schwartz_pair": {
+              "source_ref": "286afa705769ee47f6cb85a1dfba4b619f33ceb6",
+              "blob": "10375f3036555662bf96381b61bddd4fdc19230c",
+              "status": "SOURCE_ONLY_UNVERIFIED",
+              "closed_primitive_line": 34925,
+              "actual_mark_pair_line": 35047,
+              "common_A": "Closed finite two-row space; invert d∘div and take A=div v, in the adjoint range; same two-row equations.",
+              "curl_same_Y": true,
+              "hasSum_derivative": "Continuous CLM HasSum.mapL, not interchange of an unbounded pointwise derivative.",
+              "K": "(1+sum i,l norm(((UᴴU)^-1*Uᴴ) i l))/sqrt(2*m)",
+              "K_quantifier": "fixed original mark and m before every degree cut; not yet uniform before the mark",
+              "public_price": "X shell sums only; same Y price must be retained from the single solve at35071",
+              "actual_forcing_constructed": false,
+              "no_fatal_paper_flaw_claim": true,
+              "latest_ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f",
+              "latest_pair_line": 35369
+            },
+            "same_Q_columns": {
+              "code": "theorem nativeRoot_columns_eq (H : Matrix (Fin n) (Fin n) ℂ)\n    (hs : H.transpose = H) (hp : (phaseImaginaryWeight H).PosDef)\n    (X : Matrix (Fin n) (Fin 2) ℂ) :\n    realMatrixC (nativeRoot H) * X = sqrtWeightedColumns (phaseImaginaryWeight H) X := by\n  let A := nativeRoot H\n  let S := CFC.sqrt A\n  have hA : 0 ≤ A := CFC.sqrt_nonneg _\n  have sqS : S * S = A := by\n    simpa only [pow_two] using CFC.sq_sqrt A hA\n  have sc : (realMatrixC S).conjTranspose = realMatrixC S := by\n    ext i j\n    have hij : S j i = S i j :=\n      congrFun (congrFun ((CFC.sqrt_nonneg A).posSemidef.isHermitian.isSymm) i) j\n    simp [realMatrixC, Matrix.conjTranspose_apply, hij]\n  have factor : (realMatrixC S).conjTranspose * realMatrixC S = realMatrixC A := by\n    rw [sc, ← realMatrixC_mul, sqS]\n  have nonneg : 0 ≤ realMatrixC A :=\n    factor ▸ (Matrix.posSemidef_conjTranspose_mul_self (realMatrixC S)).nonneg\n  have square : realMatrixC A * realMatrixC A = phaseImaginaryWeight H := by\n    change realMatrixC (nativeRoot H) * realMatrixC (nativeRoot H) = _\n    rw [← realMatrixC_mul, nativeRoot_prod H hs hp]\n    rfl\n  have root : CFC.sqrt (phaseImaginaryWeight H) = realMatrixC A :=\n    (CFC.sqrt_eq_iff _ _ hp.posSemidef.nonneg nonneg).2 square\n  change realMatrixC A * X = CFC.sqrt (phaseImaginaryWeight H) * X\n  exact congrArg (fun L : Matrix (Fin n) (Fin n) ℂ ↦ L * X) root.symm",
+              "status": "UNCOMPILED",
+              "purpose": "Whole literal columns, not only Gram equality",
+              "sources": [
+                {
+                  "declarations": [
+                    "nativeRoot",
+                    "nativeRoot_prod",
+                    "nativeRoot_weight",
+                    "nativeRoot_gram"
+                  ],
+                  "blob": "34d9a9fb1120fd00019111890790b99fbb94d25b",
+                  "lines": [
+                    53,
+                    63,
+                    84,
+                    130
+                  ]
                 },
-                "candidate": [
-                  "Quote same lambda-zero identifier at five sites",
-                  "Explicit E n model in existing two section instances",
-                  "Restrict private local weighted helper to Type0, matching actual four targets"
+                {
+                  "pattern": "factor positive as CᴴC using realMatrixC_mul",
+                  "blob": "3edb960d764b1677df311a55251b1e2071cb6867",
+                  "lines": [
+                    60,
+                    69
+                  ]
+                },
+                {
+                  "declaration": "sqrtWeightedColumns",
+                  "blob": "de1cbbf1e5975d32360101686cbddb2e2c3c15a5",
+                  "line": 16
+                },
+                {
+                  "declaration": "CFC.sqrt_eq_iff",
+                  "mathlib_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+                  "blob": "5cf8bdf47b6dbcff855e74583dfb86a17582391f",
+                  "lines": [
+                    270,
+                    296
+                  ]
+                }
+              ],
+              "source_path": "CriticalEmbedding/Endpoint/NativeWhitenedTransport.lean"
+            },
+            "actual_forcing": {
+              "compact_extension_code": "  let F (i : Fin 2) := U.indicator (read i)\n  have zero (i : Fin 2) (x : Model) (hx : x ∉ K) : F i x = 0 := by\n    by_cases h : x ∈ U\n    · simpa only [F, Set.indicator_of_mem h] using off i x h hx\n    · simp only [F, Set.indicator_of_notMem h]\n  have compactF (i : Fin 2) : HasCompactSupport (F i) :=\n    HasCompactSupport.intro kCmp (zero i)\n  have smoothF (i : Fin 2) : ContDiff ℝ ∞ (F i) := by\n    apply contDiff_iff_contDiffAt.2\n    intro x\n    by_cases h : x ∈ U\n    · apply ((reg i).contDiffAt (oU.mem_nhds h)).congr_of_eventuallyEq\n      filter_upwards [oU.mem_nhds h] with y hy\n      exact Set.indicator_of_mem hy _\n    · apply (contDiffAt_const (c := (0 : ℂ))).congr_of_eventuallyEq\n      filter_upwards [kCmp.isClosed.isOpen_compl.mem_nhds (fun hx => h (kSub hx))] with y hy\n      exact zero i y hy\n  let projected (i : Fin 2) : SchwartzMap Model ℂ :=\n    (compactF i).toSchwartzMap (smoothF i)",
+              "status": "UNCOMPILED",
+              "local_U": "Omega intersection the domain on which the same moving normal rows are smooth",
+              "requires_actual_support_inclusion": "K subset U, from original selected support/buffer, not a new theorem premise",
+              "read": "sum a L_i_a * ((T.1 x rows_a : Complex)+(T.2 x rows_a : Complex)*I), divided by the separately justified paper stress factor2",
+              "current_suppliers": [
+                "IntegerReturnInput:322-325 only smooth on Omega and zero on Omega\\K",
+                "PhysicalIntegerUnitPrices:124-125 same compact K and K subset Omega",
+                "NativeWhitenedTransport:519-529,698-713 same frozen left coefficients and moving kernel rows",
+                "Election23364-23407 same charged-grid open O maps to original active/window/normal.domain",
+                "Election4531-4532 physicalGridSourceBody_ball into same grid closed ball",
+                "Election21672-21683 same primary chargedGridBody into original source body/owner room"
+              ],
+              "remaining": "Full same pure forcing support, chart/trivialization and stress half-factor; a lone nonzero point from selected_pure_return_singular does not supply support inclusion"
+            },
+            "physical_conjugation": {
+              "status": "UNCOMPILED",
+              "L": "sqrt(2*m) times nativeRoot H",
+              "m": "positive real; actual nonzero integer harmonics need separate 1<=abs m receipt",
+              "formula": "actual frozen T1(chi*(B*A(LY)+conj B*D(LY))) row j = chi(Y)*(physicalSchwartzRow m U_j false A - physicalSchwartzRow m U_j true D)(LY)",
+              "phase": "Already carrier-stripped relative coordinates: PHT m,xi=0,z=0; no second carrier or center translation",
+              "jacobian": "None in pointwise conjugation. L2 change gives abs(det L)^-1; add square-root density factors consistently only if choosing unitary normalization.",
+              "scalar_code": "  have sq : rc * rc = 2 * mm := by\n    exact_mod_cast Real.mul_self_sqrt (show 0 ≤ 2*m by positivity)\n  have signs (s q : ℂ) :\n      Complex.I*mm*(s-(s+Complex.I*q)) = mm*q ∧\n      Complex.I*mm*(s-(s-Complex.I*q)) = -(mm*q) := by\n    constructor\n    · calc\n        _ = -(Complex.I*Complex.I)*(mm*q) := by ring\n        _ = _ := by rw [Complex.I_mul_I]; ring\n    · calc\n        _ = (Complex.I*Complex.I)*(mm*q) := by ring\n        _ = _ := by rw [Complex.I_mul_I]; ring\n  have scaleQ (q : ℂ) : mm*q = rc/2*(rc*q) := calc\n    _ = ((rc*rc)/2)*q := by rw [sq]; ring\n    _ = _ := by ring",
+              "remaining_full_stress": "NWT555 concerns frozen T1; full variable-coefficient remainder R_d still needs original price",
+              "actual_source_path": "CriticalEmbedding/Endpoint/NativeWhitenedTransport.lean"
+            },
+            "same_basis": {
+              "status": "SOURCE_ONLY_UNCOMPILED",
+              "actual_free_first_purchase": "M21248-21305 inputs before output do not depend on eb; E39568-39572 passes eb without fixing it",
+              "canonical_first_choice": "eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis",
+              "ordinary_receipt": "M15855 basis:=eb; M15876 menu.basis_eq:=rfl",
+              "radial_proof_dropped": "M11912 P'.basis=P.basis is first underscore of E3809; name basisSame and carry same proof through E3821/3909 to E36442",
+              "no_resampling": true,
+              "arbitrary_P_warning": "M11060 Gaussian Hessian uses canonical EuclideanSpace.equiv while M11072 nativePhysicalPair uses eb; a previously arbitrary purchased P cannot be silently relabeled Cartesian.",
+              "current_source_check": {
+                "ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f",
+                "E_blob": "eaea09b0e430205e274e4d51b708723adfb24440",
+                "M_blob": "7149e54e608050ac0ce23eacddc5890a655a2d9b",
+                "basis_still_dropped_at": 3855,
+                "reference_wrapper": [
+                  3955,
+                  3958
                 ],
-                "status": "UNCOMPILED;115 timeout remains untested",
-                "chain": [
-                  "Endpoint.MaterialTargetJets",
-                  "Convergence.PhysicalForcingSourceJets",
-                  "Convergence.PhysicalQuarticFeedbackOrders",
-                  "Convergence.PhysicalSourceRowGeometry"
+                "actual_caller": [
+                  36841,
+                  36845
                 ],
-                "independent_source_review": true,
-                "retired_candidate": "dc94 sourcebfab18fca47e11caf011fcba697b39547747516d quotes the five original lambda names, moves explicit En/Manifold declarations before shorthand, Type0 helper, and types original scale scalar; old three-part patch retired, awaiting native."
+                "first_purchase_line": 39970,
+                "whole_column_or_T1_consumer_added": false
               }
             },
-            "radial_later_source": {
-              "ref": "2ef157e0bd236b93ac9d9a989dd0a5aab0dbf381",
-              "status": "Original direct reuse agent has reviewed the new row-price propagation; same radial R/E row/inverse prices now present, final two spatial-budget SitewisePrimaryReturn caller remains. Static only; M/E native Ran due ancestor failures."
+            "primitive_uniform_price": {
+              "status": "SOURCE_ONLY_UNCOMPILED",
+              "elementary_bound": "If same early tube has every G entry norm<=H and 0<delta<=det G, then each left inverse entry <=2H sqrt(H)/delta; m>=1 gives K<=(1+4*n*H*sqrt(H)/delta)/sqrt(2).",
+              "suppliers": [
+                "PHT743-765 gramDual_smooth explicit det_fin_two/adjugate",
+                "Purchased5903,6019-6022 original compact tubes",
+                "Measured13841/20152-20161 early Gaussian lambda/value"
+              ],
+              "remaining": "Purchase same Gram reserve and its entry bound before mark; spatial damping lambda alone is not the Gram determinant lower bound.",
+              "external_TB01": "7527872172 also gives a sharper trace/spectral bound; original owner retains that node."
             },
-            "cross_team_primitive_boundary": {
-              "comment": 7527619931,
-              "owner": "TB01 / original Correction8/D",
-              "status": "Reported and archived by original team; root has not independently verified the full counterexample.",
-              "scope": "Finite slice primitive transportPair A is not yet a continuous Schwartz supplier. This update's cutoff-coherence/shell candidates concern originalCurlInverse Y only and do not promote A to an infinite inverse.",
-              "reported_repair": "same original Y; next-layer physical orthogonal minimal compatible primitive, pending proof",
-              "fatal_main_theorem_counterexample": false
+            "radial": {
+              "same_two_space_budgets_source_adopted": true,
+              "selected_packets_consumer": "same E/R/first h, actual pk indexed by chargedGridIndex; no fresh selection",
+              "remaining": [
+                "keep same width<=16w proof from original radii/kept choice",
+                "actual original oneDraw/twoDraw probability bounds",
+                "same first preselection degreegap; arbitrary later Q cannot be fed back into beta inventory"
+              ],
+              "external_B05": 7528285292,
+              "external_obstruction_scope": "Reported actual fine Taylor p beta conflict; repairable consumer boundary, not fatal Theorem1 counterexample",
+              "latest_source_status": "74e adds registered raw windows, same radial sheet/frequency proofs and same-owner determinant transport; full consumer review in progress.",
+              "actual_74e": {
+                "source_ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f",
+                "registered_window": "M18224-18251 chooses one live address per label valid over the same whole P.window; no uniqueness assertion",
+                "same_law": "M17660-17690 preserves original sheet/arity angle measure and independent radial factor",
+                "registered_nodes": "E26377-26422 keeps same two-band nodes and exact real Haar mass times rule weight; no second mass",
+                "actual_grid_window": "E24065-24106 same atoms/prim/src/cover, center radius and both actual velocity windows; same grid domain is supplied",
+                "width_receipt": "At E36917-36919, use original kept/radii to prove E0.width x=16*w and retain it; current public phase only retains half room radius",
+                "selected_packets": "fun i l => pk t ⟨i,(Fintype.equivFin (E0.chargedGridIndex R i (step t))).symm l⟩",
+                "missing_actual_call": "registered_radial_moment_grids E28266 and primary_return_on_registered_atoms E38642 each have declaration/#print only in reviewed file; same pk and original probability/degree/shape/early stage budget must meet in one consumer",
+                "det_boundary": "New true change-of-frame estimate still takes same-frame motion<=1 and margin; old registered_mixed_sheet_cost rows and materialGridCenterMatrix_registered rows are not definitionally the same without their actual transport equality",
+                "pure_support": "Existing same-grid full support/window is supplied; whole enlarged pure forcing support remains separate from a nonzero witness point"
+              }
             },
-            "publication_guard_ref": "dc94ee98a6cac677a65dea3c91e9b8c9cf10b7a1"
+            "pins": {
+              "paper_ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+              "mathlib_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+              "ge_ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+              "lean": "4.35.0"
+            },
+            "accepted_counts_changed": false,
+            "exact_mainline": {
+              "ExactTheorem1": "OPEN",
+              "unconditional_PrescribedMetricTarget": "OPEN",
+              "full_lake_build": "OPEN",
+              "final_axioms": "OPEN"
+            },
+            "recovery": {
+              "exec_runtime_reset": true,
+              "mutations_inspected": true,
+              "owned_full_reloaded_at": "530159a28e2eae733600bd3b53fb04262dcb51cd",
+              "no_duplicate_submission": true
+            },
+            "pending_original_owner_gates": [
+              {
+                "request": 7529051763,
+                "ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f",
+                "targets": 2,
+                "queries": 2,
+                "status": "PENDING",
+                "owner": "B05",
+                "duplicate_by_TB09": false
+              }
+            ],
+            "terminal_sampled_shape_report_only": {
+              "request": 7527408693,
+              "response": 7528663650,
+              "reported_exit": 124,
+              "reported_lake_seconds": 2500.08,
+              "full_raw_read_by_root": false,
+              "owner": "original TB07"
+            },
+            "publication_guard_ref": "b11fc2ec0ece2fcb7848031cc043bda696b29048",
+            "source_repair_adoption": {
+              "ref": "74e04c79d0c8123c797bd473cc65e78ede820e4f",
+              "status": "74e_SOURCE_REPAIRED; Orders actual Built11s; four audited neighbors still actual errors",
+              "own_or_rule_changes": 0,
+              "paths": [
+                {
+                  "path": "CriticalEmbedding/Coefficients/NativeHeldKernelCharts.lean",
+                  "blob": "8cdb82cf91b37618f2c935c1c7605c4dd4b32325"
+                },
+                {
+                  "path": "CriticalEmbedding/Coefficients/NativeMeasuredSmoothedShape.lean",
+                  "blob": "7149e54e608050ac0ce23eacddc5890a655a2d9b"
+                },
+                {
+                  "path": "CriticalEmbedding/Coefficients/NativeRewrittenSeed.lean",
+                  "blob": "a6a67cbe78db34a398912e91e0b42a207e839b7b"
+                },
+                {
+                  "path": "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean",
+                  "blob": "eaea09b0e430205e274e4d51b708723adfb24440"
+                },
+                {
+                  "path": "CriticalEmbedding/Coefficients/NormalCoefficientParameters.lean",
+                  "blob": "25d83b12ced4d17c5dd001e52630bdfbd954e862"
+                },
+                {
+                  "path": "CriticalEmbedding/Coefficients/OriginalHeldPencil.lean",
+                  "blob": "c3b9a10010d43750db6bd65781392346c3546e57"
+                },
+                {
+                  "path": "CriticalEmbedding/Convergence/PhysicalQuarticFeedbackOrders.lean",
+                  "blob": "f73a99c36d6de4c7f4ff6bf1d8e64b26c24c2291"
+                },
+                {
+                  "path": "CriticalEmbedding/Convergence/PhysicalReturnWords.lean",
+                  "blob": "115c665c2b555bf4636f5157d6c333aa9b50d1a6"
+                },
+                {
+                  "path": "CriticalEmbedding/Convergence/PhysicalSourcePacket.lean",
+                  "blob": "4ad51990c44c9ce0b50b4cbadf88e14b2613909b"
+                },
+                {
+                  "path": "CriticalEmbedding/Convergence/PhysicalTerminalFrameStrength.lean",
+                  "blob": "aec159df12aa9d55697a49daf10c0de95b8ad139"
+                },
+                {
+                  "path": "CriticalEmbedding/Endpoint/PulseWaveformSource.lean",
+                  "blob": "6f10e9ff611a6e9c5b16824f2556a99d43251736"
+                },
+                {
+                  "path": "CriticalEmbedding/Endpoint/SignedSheetAssembly.lean",
+                  "blob": "5f248c5b42c6121f878b0eaee372e3e9a2f8a372"
+                },
+                {
+                  "path": "CriticalEmbedding/Endpoint/WaveformSourceEndpoint.lean",
+                  "blob": "939812c0ff60307bb37004a6c2b0f1171415bc5d"
+                },
+                {
+                  "path": "CriticalEmbedding/SignedPencils/P03/DefinitePlaneAvoidance.lean",
+                  "blob": "a10b5c17b2d1386d7f9b281562d145c7cb7bb8d0"
+                },
+                {
+                  "path": "CriticalEmbedding/SignedPencils/P03/FourPointGrassmannImages.lean",
+                  "blob": "0a6889c5bc673948a5d7fdfcc19a0e459ea3a769"
+                },
+                {
+                  "path": "CriticalEmbedding/SignedPencils/P03/SignedGroupStepFromPoint.lean",
+                  "blob": "6625dadd862f5af245d30f56376bf128b6a2a306"
+                },
+                {
+                  "path": "CriticalEmbedding/SignedPencils/P04/OrdinaryFrameRatio.lean",
+                  "blob": "b87a68b27ee7a9000a4cf6983bfe1fd0db931a21"
+                }
+              ],
+              "summary": "All five 5bc repair targets changed at74e under their original owner; root/direct review confirms old primary causes addressed without changing the physical witnesses or prices. Retain candidate snippets as historical alternatives only."
+            },
+            "verified_5bc_failures": {
+              "source_ref": "5bc48e935af23944c992ddcac2e5e604b31c5fab",
+              "all_failed_modules": 15,
+              "owned_module_status": "Ran",
+              "direct_real_ancestors": {
+                "PhysicalReturnWords": 9,
+                "PhysicalQuarticFeedbackOrders": 8,
+                "PhysicalSourcePacket": 16,
+                "PulseWaveformSource": 45,
+                "WaveformSourceEndpoint": 4
+              },
+              "scope": "Counts are actual error headers, including repeated/cascading diagnostics; not independent mathematical failures."
+            },
+            "guard_changes_after_74e": [
+              "Installation/TerminalSampledShape",
+              "NewBatch05/README.md"
+            ]
           },
           "verified_update_4aa": {
             "snapshot_ref": "4aa3b6e2644bc5228ef8319d9e6adbf73e1f0df6",
@@ -14428,6 +15167,375 @@
               "norm_source": "PhysicalIntegerFeedback canonical standard dual/form instances; no new mathematical assumptions",
               "third_direct_N_binder_untouched": true
             }
+          },
+          "verified_update_bb0": {
+            "snapshot_ref": "2ef157e0bd236b93ac9d9a989dd0a5aab0dbf381",
+            "prior_owned_publication": "f0c3026d4b7a812ee392cf486ef3d431383ac7bc",
+            "ledger": {
+              "issue": 4,
+              "comment": 7525585518,
+              "max_lines": 6,
+              "archived_issues_not_read": [
+                1,
+                3
+              ],
+              "read_filter": "since"
+            },
+            "own": {
+              "blob": "08a9397477dda69379c085ce348055efaf26f198",
+              "imports": 15,
+              "exports": 44,
+              "accepted": 22,
+              "nodes": 30,
+              "status": "UNVERIFIED",
+              "native_gate": "No duplicate MTJ gate while actual ancestors still have pending repairs."
+            },
+            "verified_receipts": [
+              {
+                "request": 7526628131,
+                "result": 7526814769,
+                "ref": "41d46dc93c69d8e75119ccb0465a160950c36e55",
+                "archive": "11d1183de6995e45f6bd139fa8a6412fba8698c9",
+                "run": "runs/20261208-181942-c7526628131",
+                "status": "FAIL",
+                "lake_seconds": 359.18,
+                "lake_exit": 1,
+                "total_seconds": 418.34,
+                "queries_requested": 16,
+                "queries_executed": 0,
+                "actual_built": [
+                  "PhysicalFeedbackReferenceJets46s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7526829822,
+                "result": 7526900722,
+                "ref": "39f5469ca45cdb0fde2b23d0c1aec2d8f99df7d5",
+                "archive": "2c676264a8e816d0b119655a11e6ef949cbd4b3a",
+                "run": "runs/20261208-182731-c7526829822",
+                "status": "FAIL",
+                "lake_seconds": 101.63,
+                "lake_exit": 1,
+                "total_seconds": 141.13,
+                "queries_requested": 10,
+                "queries_executed": 0,
+                "actual_built": [
+                  "CoupledFundedInertia36s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7526878531,
+                "result": 7527116721,
+                "ref": "6085d5031f2c7db82c46f8e56462dcf240b4b6df",
+                "archive": "6e67535d03aaacd3defe61b885e4d771941cd0d4",
+                "run": "runs/20261208-182933-c7526878531",
+                "status": "FAIL",
+                "lake_seconds": 32.9,
+                "lake_exit": 1,
+                "total_seconds": 450.03,
+                "queries_requested": 14,
+                "queries_executed": 0,
+                "actual_built": [
+                  "PhysicalSamplingParameterChoice8.2s",
+                  "PhysicalShapeRowInverse27s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7526980070,
+                "result": 7527031342,
+                "ref": "78f7281331b15693cb6aee441d0506b1eece3c41",
+                "archive": "fd99ad7f8813e8434e57c126c9d8f83556006a84",
+                "run": "runs/20261208-183254-c7526980070",
+                "status": "FAIL",
+                "lake_seconds": 39.54,
+                "lake_exit": 1,
+                "total_seconds": 78.15,
+                "queries_requested": 21,
+                "queries_executed": 0,
+                "actual_built": [
+                  "CoupledFundedInertia20s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7527230383,
+                "result": 7527426233,
+                "ref": "2dd6989163e1a5398fb4acf986390962c1197a46",
+                "archive": "ca35ad54b2f220287085df676053e97208759aea",
+                "run": "runs/20261208-184423-c7527230383",
+                "status": "FAIL",
+                "lake_seconds": 27.36,
+                "lake_exit": 1,
+                "total_seconds": 192.5,
+                "queries_requested": 13,
+                "queries_executed": 0,
+                "actual_built": [],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7527148212,
+                "result": 7527540439,
+                "ref": "2f4dd470bfda355adb547d81560439d8cafaf74a",
+                "archive": "9306d2f6f9039bfda4b84eb03c0057743953264c",
+                "run": "runs/20261208-184423-c7527148212",
+                "status": "FAIL",
+                "lake_seconds": 377.73,
+                "lake_exit": 1,
+                "total_seconds": 429.16,
+                "queries_requested": 23,
+                "queries_executed": 0,
+                "actual_built": [
+                  "TerminalReferenceJets37s",
+                  "PhysicalDefinitePlanes40s",
+                  "PhysicalFeedbackReferenceJets53s",
+                  "MeanSamplingAssembly66s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7527273706,
+                "result": 7527520404,
+                "ref": "1279a9f9cf98d9d0e284a5b0f73aded0bbd8ff41",
+                "archive": "bdefe4fd254cdc77d985567db31cec151f8d4cc0",
+                "run": "runs/20261208-184423-c7527273706",
+                "status": "FAIL; M/E Ran only",
+                "lake_seconds": 343.32,
+                "lake_exit": 1,
+                "total_seconds": 387.9,
+                "queries_requested": 13,
+                "queries_executed": 0,
+                "actual_built": [
+                  "NativeNormalEnergySeed43s",
+                  "AmbientOrdinaryPhase25s"
+                ],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              },
+              {
+                "request": 7527447562,
+                "result": 7527640180,
+                "ref": "2ef157e0bd236b93ac9d9a989dd0a5aab0dbf381",
+                "archive": "12361ae32a98fcfcccf206b9c914f511d80478d4",
+                "run": "runs/20261208-184838-c7527447562",
+                "status": "FAIL; M/E Ran only",
+                "lake_seconds": 241.21,
+                "lake_exit": 1,
+                "total_seconds": 376.85,
+                "queries_requested": 9,
+                "queries_executed": 0,
+                "actual_built": [],
+                "overlays": [],
+                "scan": [],
+                "raw_full_fetched": true
+              }
+            ],
+            "pending": [],
+            "current_source": {
+              "Unit": {
+                "blob": "b86ba01dda7ad3a688e55251242be217851c5b75",
+                "ref": "2dd6989163e1a5398fb4acf986390962c1197a46",
+                "previous_blob": "4853bff10c03f9ea158e0ce079c86eb0debdccd1",
+                "previous_native": "6085 actual sole error205 type mismatch",
+                "repair": "Expand the same packet's carrier,C,mixed,xi,G,original principal and packet LC; neg_smul/one_smul normalize the same real component. Same public heads, prices, positions and witnesses.",
+                "status": "2dd native FAIL sole205 type mismatch; original fixed packet principal/LC/normal-envelope conversion under review; not pending and no duplicate gate.",
+                "current_candidate": "UNCOMPILED local eR/eI using original Riesz inverse and explicit +/-1 scalar, posEq, principal/LC equations, then exact original reprice packet. README only; no foreign write.",
+                "candidate_replaces": "Only b86 lines205-208 after original refine204; all public heads and three prices untouched.",
+                "independent_source_review": true,
+                "retired_candidate": "b86 explicit-envelope candidate is archived only; source dc94 now9054c99b79a26cac68daa614f774e7e6e6103846 already contains original-owner explicit realRead/imagRead/positions proof, current native pending."
+              },
+              "MeanSampling": {
+                "blob": "bc8bd9c4fd20e4465de8a36dbf8e6da479dae2a3",
+                "ref": "2f4dd470bfda355adb547d81560439d8cafaf74a",
+                "previous_blob": "3167cfaff2baa5dc633192f016b7687913a10950",
+                "previous_native": "78f sole201 simp made no progress; four41d diagnoses cleared",
+                "repair": "Use actual finite order < infinity via WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top k), then differentiableAt_iteratedFDeriv.hasFDerivAt on the same regular field/domain.",
+                "status": "actual Built66s in fixed2f4; no independent23-query run because ancestors failed; old201 candidate retired."
+              },
+              "lexical": {
+                "reviewed_sites": 19,
+                "adopted_sites": 19,
+                "Unit": {
+                  "count": 5,
+                  "ref": "6085d5031f2c7db82c46f8e56462dcf240b4b6df"
+                },
+                "Mixed": {
+                  "count": 4,
+                  "blob": "afe0d61ebc487751ebc30765853d23fe0f5611d7"
+                },
+                "Forcing": {
+                  "count": 8,
+                  "blob": "b724c2c1d0bd6c0a2de14981063d29438873a4c9"
+                },
+                "Spatial": {
+                  "count": 2,
+                  "blob": "3c3a00e14e9cecd019a2cc321762694da5cf79eb"
+                },
+                "change": "|* -> | * only for these sites; old candidates retired; source adoption does not imply native PASS"
+              },
+              "additional_seed_lexical": {
+                "blob": "e9c694f377d091bba1316a5a95dbf3085c30eb97",
+                "count": 9,
+                "independent_review": "all nine sites retain the same public heads, actual label/wavelength/seed/determinant and full_velocity_jets fees",
+                "status": "source adopted, UNVERIFIED"
+              },
+              "Sampling": {
+                "blob": "1428705052a83306c36761e4550ed015dd4e2f01",
+                "native": "actual Built8.2s6085; known complete MTJ import chain"
+              },
+              "ShapeInverse": {
+                "blob": "239a7d036f0313bf9d286e2a78be4f71ff54163a",
+                "native": "actual Built27s6085; necessity for MTJ not inferred from this multi-target log"
+              }
+            },
+            "actual_import_chains": [
+              [
+                "Endpoint.MaterialTargetJets",
+                "Convergence.PhysicalForcingSourceJets",
+                "Convergence.PhysicalMixedWeightAssembly",
+                "Convergence.PhysicalFeedbackWindows"
+              ],
+              [
+                "Endpoint.MaterialTargetJets",
+                "Convergence.PhysicalForcingSourceJets",
+                "Convergence.PhysicalMixedWeightAssembly",
+                "Convergence.PhysicalIntegerUnitPrices",
+                "Convergence.PhysicalIntegerHomogeneity"
+              ],
+              [
+                "Endpoint.MaterialTargetJets",
+                "Endpoint.SpatialMaterialRows",
+                "Endpoint.AngularGaussianSourceRows",
+                "Endpoint.UniformSpectralSampling",
+                "Endpoint.MeanSamplingAssembly"
+              ],
+              [
+                "Endpoint.MaterialTargetJets",
+                "Convergence.PhysicalNormalMeanSourcePrices",
+                "Convergence.PhysicalSpatialQuarticAssembly",
+                "Convergence.PhysicalNormalMeanJets",
+                "Convergence.PhysicalPricedQuarticChain",
+                "Convergence.PhysicalPricedGridInputs",
+                "Convergence.PhysicalReturnedVelocityTables",
+                "Convergence.PhysicalPrepaidGridStages",
+                "Convergence.PhysicalSamplingParameterChoice"
+              ]
+            ],
+            "finite_curl_coherence": {
+              "status": "UNCOMPILED exact candidate in existing README; no new file or public accepted node",
+              "candidate": "originalCurlInverse_cutoff_eq",
+              "source": "PhysicalHermiteTransport blob0048ff7f9a2b3e59489094899483acbd820775cf",
+              "dependencies": [
+                "originalCurlInverse_spec",
+                "physicalRowCurl_cut",
+                "Mathlib LinearMap.injOn_iff_surjOn",
+                "MvPolynomial.mem_restrictTotalDegree",
+                "existing finite-dimensional restrictTotalDegree instance"
+              ],
+              "same_original_operator": true,
+              "no_extra_nonempty_or_finite_dimensional_hypothesis": true
+            },
+            "same_cartesian_reuse": {
+              "source": "1279a9f9cf98d9d0e284a5b0f73aded0bbd8ff41",
+              "blob": "e46996b4f4a4f6ccb52b718235b688e0d5102afa",
+              "unchanged_original_curl_gap_and_pure_draw_block": true,
+              "new": "physical_schwartz_hermite_weighted_squares",
+              "meaning": "One original physical Cartesian Hilbert basis B; for every Schwartz f and J, oscillator iterate g has exactly weighted coefficients and HasSum equal to its physical L2 squared norm.",
+              "onMode": "MeasureTheory.Lp.ext ((sOriginal _).trans (bOriginal alpha).symm)",
+              "finite_truncation": "tensorHermiteMode_span_totalDegree and map_sum/map_smul feed the same original curl and same physical point",
+              "not_closed": [
+                "same physical forcing Schwartz identity",
+                "total-order shell preservation and uniform cutoff estimates",
+                "Schwartz synthesis/parameter seminorm prices",
+                "negative integer-word conjugation",
+                "physical scale/chirp/Jacobian transport",
+                "same frozen negative-branch magnitude fee"
+              ],
+              "shell_candidate": "UNCOMPILED same-S lower-test orthogonality using original low-cut inverse and existing shiftedNumber symmetry; exact original inverse remains unchanged; vacuum handled by all k<d."
+            },
+            "same_negative_branch": {
+              "existing_reuse": [
+                "NewBatch06.exists_uniform_physical_signed_spectral_bounds",
+                "Installation.UniformMargins.finiteWindowReserve"
+              ],
+              "boundary": "Only the bound for the same actually supplied physical pair/H may be used. Public Gaussian and ratio equalities alone do not fix the negative magnitude.",
+              "minimal_source_handoff": "Preserve the negative-branch reading beside NativeMeasuredSmoothedShape39f:11596 ratios for the same shader; carry it through the same paid j .choose at15840. No re-election.",
+              "radial": "NativeShapeStressCoordinates39f:2974-2982 already proves same Gram scales by alpha; original radial alpha>=1 is already paid, but the reading equality still must be exposed."
+            },
+            "no_false_transfer": [
+              "Actual module Built inside a failed request is not an independent query PASS.",
+              "Ran and Replayed are not new compilation results.",
+              "Fixed3858 Stress46 standard-three-axiom PASS is retained only for its two targets.",
+              "No claim that FourPoint or new Stress physical election is an MTJ ancestor without a full import path.",
+              "Exact theorem signature, unconditional producer and final full build remain OPEN.",
+              "Fixed1279 has true NormalEnergy43s/Ambient25s Built, even though fixed2dd recorded them only Replayed; each claim is attached to its actual receipt."
+            ],
+            "accepted_counts_changed": false,
+            "exact_mainline": "OPEN",
+            "new_actual_mtj_failures": {
+              "UniformSpectralSampling": {
+                "blob": "254aac166084cbdfb93daa6d5a999f153c1bc60e",
+                "diagnostics": 7,
+                "actual_first": "57:22 unexpected token infinity inside scoped ENNReal type notation",
+                "candidate": "line18 open scoped BigOperators Topology ENNReal ContDiff NNReal",
+                "status": "UNCOMPILED; original owner only",
+                "retired_candidate": "dc94 source5a0bb2487a651b7bbe665c42dfc78cc020adf8ee opens ENNReal; old one-line patch retired, awaiting native."
+              },
+              "PhysicalSourceRowGeometry": {
+                "blob": "eb55d9136368baf9a8b3cc4655966094e6dc7774",
+                "diagnostics": 34,
+                "groups": {
+                  "parser": 1,
+                  "ChartedSpace": 28,
+                  "symm": 2,
+                  "whnf115": 1,
+                  "choose294": 1,
+                  "universe353": 1
+                },
+                "candidate": [
+                  "Quote same lambda-zero identifier at five sites",
+                  "Explicit E n model in existing two section instances",
+                  "Restrict private local weighted helper to Type0, matching actual four targets"
+                ],
+                "status": "UNCOMPILED;115 timeout remains untested",
+                "chain": [
+                  "Endpoint.MaterialTargetJets",
+                  "Convergence.PhysicalForcingSourceJets",
+                  "Convergence.PhysicalQuarticFeedbackOrders",
+                  "Convergence.PhysicalSourceRowGeometry"
+                ],
+                "independent_source_review": true,
+                "retired_candidate": "dc94 sourcebfab18fca47e11caf011fcba697b39547747516d quotes the five original lambda names, moves explicit En/Manifold declarations before shorthand, Type0 helper, and types original scale scalar; old three-part patch retired, awaiting native."
+              }
+            },
+            "radial_later_source": {
+              "ref": "2ef157e0bd236b93ac9d9a989dd0a5aab0dbf381",
+              "status": "Original direct reuse agent has reviewed the new row-price propagation; same radial R/E row/inverse prices now present, final two spatial-budget SitewisePrimaryReturn caller remains. Static only; M/E native Ran due ancestor failures."
+            },
+            "cross_team_primitive_boundary": {
+              "comment": 7527619931,
+              "owner": "TB01 / original Correction8/D",
+              "status": "Reported and archived by original team; root has not independently verified the full counterexample.",
+              "scope": "Finite slice primitive transportPair A is not yet a continuous Schwartz supplier. This update's cutoff-coherence/shell candidates concern originalCurlInverse Y only and do not promote A to an infinite inverse.",
+              "reported_repair": "same original Y; next-layer physical orthogonal minimal compatible primitive, pending proof",
+              "fatal_main_theorem_counterexample": false
+            },
+            "publication_guard_ref": "dc94ee98a6cac677a65dea3c91e9b8c9cf10b7a1"
           }
         }
       }
@@ -14597,7 +15705,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "Canonical MTJ44 remains UNVERIFIED at source commit8d1426163db107eaa4c102b6ed2ba46af9226352 (blob08a9397477dda69379c085ce348055efaf26f198). The two neighborhood proof-body repairs preserve all44 public declarations, imports, options and witnesses; they have no native request. Last own request7519697041 at1fbd/old86d87585 has SERVICE ERROR7520030299: outer timeout720, Lean/query execution UNKNOWN, with no normal result in the read-through of Issue2 updates to15:17:58Z. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1 and0/43queries. Late external Mainline7519426853 now has normal FAIL7520910448: twelve upstream modules, lake285.42s/1, no query step and no MTJ entry. Separate Inventory7519875712->PASS7520665470 has three actual full-type/standard-three-axiom queries; its target was Replayed and it does not accept MTJ. Earlier22 acceptances and30nodes remain frozen. Latest reviewed mathematical source8135dc661ec9194ee951d2dbb9c86a3731d46c5a is on main; the same-field values, velocities, observation prices and room-flattened mean assemblies remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+      "status": "MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 native UNVERIFIED;22/30 unchanged. Full74e FAIL7529086857: lake187.8s/1,total238.82s,13failed modules,0/19queries; Orders actualBuilt11s/OriginalHeldPencil33s. New true ancestors ReturnWords1/SourcePacket3/Pulse1/WaveformSource4 continue; no duplicate gate. Main b11 foreign-only guard. Same Schwartz pair source exists, actual forcing/basis/prepaid prices and ExactTheorem1/unconditional PrescribedMetricTarget/full lake/final axioms OPEN.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
@@ -14616,7 +15724,7 @@
       "mathematical_draft_is_main": true,
       "current_public_exports": 44,
       "new_owner_requested_export": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor",
-      "latest_source_commit_note": "Canonical MTJ proof-only source08a93974 is unchanged and exactly matches reviewed main8135dc66; no native result for this repaired source.",
+      "latest_source_commit_note": "MTJ08a93974 unchanged; complete source read at530, no changes in74e comparison; failed shared gates only Ran, no successful independent MTJ query.",
       "latest_unsubmitted_source_repair": "owned_filter_member_repair",
       "late_native_source_review": {
         "scope": "Foreign native evidence and proof-only handoffs; no new owned acceptance or build request.",
@@ -14925,6 +16033,14 @@
             "owned_acceptance_change": 0
           }
         }
+      },
+      "latest_cross_team_review": {
+        "ref": "b11fc2ec0ece2fcb7848031cc043bda696b29048",
+        "request": 7528971742,
+        "response": 7529086857,
+        "status": "FAIL",
+        "readme_anchor": "phase28-native-ancestor-recovery-and-the-same-physical-forcing",
+        "acceptance_change": 0
       }
     }
   }

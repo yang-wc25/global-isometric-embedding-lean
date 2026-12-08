@@ -2,7 +2,9 @@
 
 ## Current verified boundary
 
-Canonical MTJ44 remains UNVERIFIED at source commit8d1426163db107eaa4c102b6ed2ba46af9226352 (blob08a9397477dda69379c085ce348055efaf26f198). The two neighborhood proof-body repairs preserve all44 public declarations, imports, options and witnesses; they have no native request. Last own request7519697041 at1fbd/old86d87585 has SERVICE ERROR7520030299: outer timeout720, Lean/query execution UNKNOWN, with no normal result in the read-through of Issue2 updates to15:17:58Z. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1 and0/43queries. Late external Mainline7519426853 now has normal FAIL7520910448: twelve upstream modules, lake285.42s/1, no query step and no MTJ entry. Separate Inventory7519875712->PASS7520665470 has three actual full-type/standard-three-axiom queries; its target was Replayed and it does not accept MTJ. Earlier22 acceptances and30nodes remain frozen. Latest reviewed mathematical source8135dc661ec9194ee951d2dbb9c86a3731d46c5a is on main; the same-field values, velocities, observation prices and room-flattened mean assemblies remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.
+Canonical MTJ44 remains **UNVERIFIED**, with unchanged blob `08a9397477dda69379c085ce348055efaf26f198`. The acceptance count remains **22/30**. The latest fully read shared receipt is [74e request7528971742 → FAIL7529086857](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7529086857): lake187.80s/1, total238.82s, thirteen failed modules and no execution of its nineteen independent type/axiom queries. PhysicalQuarticFeedbackOrders actually Built11s and OriginalHeldPencil Built33s. The prior5bc run actually Built six direct modules, including UniformSpectralSampling, CorrectionSourceEndpoint, WaveformHeightEndpoint and PhysicalSourceRowGeometry. MTJ, PhysicalHermiteTransport and Election remain Ran.
+
+The next native failures on audited MTJ ancestors are ReturnWords one diagnostic, SourcePacket three, Pulse one and WaveformSource four. The original three direct agents and this window's three owned paths remain unchanged. No foreign-source edit or duplicate native request was made. Main was guarded through `b11fc2ec0ece2fcb7848031cc043bda696b29048`; its later foreign Terminal/doc changes leave these audited sources and all owned paths unchanged. The same-mark Schwartz pair exists in source; actual forcing, same-basis receipts, prepaid uniform prices and the selected-packet consumer still require concrete closure. ExactTheorem1, unconditional PrescribedMetricTarget, full lake build and the final complete axiom audit remain **OPEN**.
 
 Current owned writes are exactly CriticalEmbedding/Endpoint/MaterialTargetJets.lean, CriticalEmbedding/ThirdBatch09/README.md and CriticalEmbedding/ThirdBatch09/dependencies.json. Older local blueprint/reuse/audit notes are historical; they are not extra current write claims. This window refines the existing shared DAG under the current Phase2.5 build-first directive and preserves all original owners.
 
@@ -14925,3 +14927,755 @@ not native PASS. The same commit also changes the three other endpoint
 failures and adds a positive-frequency Schwartz curl construction in Election;
 the original three direct agents are now inspecting those new implementations.
 Their untested status is not replaced by the earlier unrelated Built rows.
+
+
+## Phase2.8: native ancestor recovery and the same physical forcing
+
+Reviewed source `530159a28e2eae733600bd3b53fb04262dcb51cd`, guarded through `74e04c79d0c8123c797bd473cc65e78ede820e4f`. Prior owned publication `bb0d7525bf4934f9fee770cadd018e7307bf2a93`. MaterialTargetJets is unchanged; this update writes only the same two existing documentation files. All five5bc repair candidates below are historical after74e source adoption. They are retained for review, **not to reapply over the new source**. They were never submitted as separate files or claimed compiled.
+
+### Complete native evidence
+
+| Request → response | Tested source | Lake seconds / exit | Total seconds | Independent queries run / requested | Complete archive |
+|---|---|---:|---:|---:|---|
+
+| [7527790841](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527790841) → [7528103302](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528103302) | `dc94ee98` | 600.41 / 1 | 638.06 | 0 / 15 | [raw and receipt](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/3a754234fc2786cb52ba47daa65bf7c2f40a1b12/runs/20261208-190020-c7527790841) |
+
+| [7527987759](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7527987759) → [7528261103](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528261103) | `ee89e704` | 449.91 / 1 | 548.47 | 0 / 11 | [raw and receipt](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/a95799dc9d04752305ecfbe738d07c6d3e29def1/runs/20261208-190717-c7527987759) |
+
+| [7528351046](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528351046) → [7528504227](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528504227) | `5bc48e93` | 227.54 / 1 | 282.64 | 0 / 15 | [raw and receipt](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/a6569a3670caf7a3fb57eb51328c230e2a20596a/runs/20261208-191949-c7528351046) |
+
+| [7528075378](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528075378) → [7528550906](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528550906) | `ee89e704` | 814.47 / 1 | 948.77 | 0 / 2 | [raw and receipt](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/e79efe30468d838d0b08b9caefc54c85261f9be9/runs/20261208-191011-c7528075378) |
+
+
+All four full logs and receipts were read. Each has empty files, overlays and scan arrays; none has an executed independent-query step. After the transient execution-context reset the root inspected its issue update, main and all three complete owned files before continuing; no mutation or build request was duplicated.
+
+| Tested source | Selected actual Built modules (seconds) | MTJ / PHT / Election |
+|---|---|---|
+
+| `dc94ee98` | PhysicalIntegerUnitPrices 58; CoupledMasterRank 39; FourPointKernelReconstruction 23; SignedSheetAvoidance 37 | Ran / Ran / Ran |
+
+| `ee89e704` | PhysicalIntegerUnitPrices 42; CoupledMasterRank 23; FourPointKernelReconstruction 16; SignedSheetAvoidance 27 | Ran / Ran / Ran |
+
+| `5bc48e93` | PhysicalRatioReframing 6.8; UniformSpectralSampling 11; CorrectionSourceEndpoint 30; WaveformHeightEndpoint 33; NativeGammaKernel 45; PhysicalSourceRowGeometry 93 | Ran / Ran / Ran |
+
+
+The actual Built PhysicalIntegerUnitPrices output also contains the four declarations `exists_integerUnitPlacement_finite_prices`, `exists_integerUnitPlacement_prices_of_shape_floor`, `integerUnitPlacement_restore` and `exists_combinedIntegerWord_of_geometry`, all under CriticalEmbedding.Convergence and with exactly `propext, Classical.choice, Quot.sound`. These embedded reports are not the failed batches' unexecuted independent queries and do not accept MTJ. A previous abbreviated-name search did not match this module's full name; the full-name ℹ Built58s/42s lines settle the status.
+
+B05's foreign run failed only at its old NativeGammaKernel; Hom Ran and Polynomial had no Built row. The later5bc Gamma Built45s retires that old ancestor failure without accepting the B05 modules. TB07's original7527408693 has a terminal report7528663650 with exit124; its full raw was not read by this root in this update, and its owner retains the follow-up.
+
+### Actual import paths
+
+The5bc error-header counts for ReturnWords, QuarticOrders, SourcePacket, Pulse and WaveformSource are respectively9,8,16,45,4. Repeated and cascading diagnostics are included. A multi-target failure alone was not used as an import proof.
+
+
+- return_words: `Endpoint/MaterialTargetJets:11` → `Convergence/PhysicalForcingSourceJets:1` → `Convergence/PhysicalMixedWeightAssembly:2` → `Convergence/PhysicalReturnWords`.
+
+- quartic_orders: `Endpoint/MaterialTargetJets:11` → `Convergence/PhysicalForcingSourceJets:3` → `Convergence/PhysicalQuarticFeedbackOrders`.
+
+- source_packet: `Endpoint/MaterialTargetJets:14` → `Convergence/PhysicalNormalMeanSourcePrices:1` → `Convergence/PhysicalSpatialQuarticAssembly:2` → `Convergence/PhysicalNormalMeanJets:1` → `Convergence/PhysicalPricedQuarticChain:1` → `Convergence/PhysicalPricedGridInputs:2` → `Convergence/PhysicalReturnedVelocityTables:1` → `Convergence/PhysicalPrepaidGridStages:3` → `Convergence/PhysicalMixedBlockPrices:2` → `Convergence/PhysicalSourcePacket`.
+
+- pulse: `Endpoint/MaterialTargetJets:14` → `Convergence/PhysicalNormalMeanSourcePrices:1` → `Convergence/PhysicalSpatialQuarticAssembly:3` → `Convergence/PhysicalSpatialPrimaryFamilies:1` → `Endpoint/FixedMomentPrimary:2` → `Endpoint/PrimaryFeedbackAssembly:1` → `Endpoint/MixedStageFeedbackEndpoint:1` → `Endpoint/QuarticFeedbackEndpoint:1` → `Endpoint/UniformFeedbackEndpoint:1` → `Endpoint/UniformWaveform:1` → `Endpoint/PulseWaveformSource`.
+
+- waveform_source: `Endpoint/UniformFeedbackEndpoint:2` → `Endpoint/FeedbackHessianEndpoint:1` → `Endpoint/FeedbackSourceEndpoint:1` → `Endpoint/WaveformSourceEndpoint`.
+
+
+The waveform_source suffix starts at the UniformFeedbackEndpoint already reached above. The source_packet chain was read header by header by the direct reuse agent.
+
+### Historical exact repair alternatives
+
+The root checked each old anchor count and reversed the substitutions to the exact source text, with imports unchanged. This is an edit check, not a Lean test. At74e the original owner adopted equivalent repairs in all five files. Native acceptance is pending. The source adopting the repairs may use a different local proof, such as the three explicit valid Fin cases instead of the nine-case alternative below.
+
+
+#### PhysicalReturnWords.lean
+
+[Reviewed source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/530159a28e2eae733600bd3b53fb04262dcb51cd/CriticalEmbedding/Convergence/PhysicalReturnWords.lean), blob `ee580473fb057b1543d559a4f8bea7c37dc02678`; repaired blob `115c665c2b555bf4636f5157d6c333aa9b50d1a6`. **Retired / UNCOMPILED alternative.**
+
+- New diagnostics: 309/310, 462 twice, 510/705 and three dependent unknown #prints.
+- The let denotes the identical envelope function. A semicolon prevents its following parenthesized function being parsed as another RHS argument.
+- Original packets, supports, prices and declarations are preserved.
+
+
+**Unfold the same two preimage predicates** (1 occurrence).
+
+Original:
+
+```lean
+    · have atX : e x ∈ U := ⟨⟨⟨target hit.2,by simpa only [e.left_inv hit.1] using hx⟩,
+          by simpa only [R,Function.comp_apply,e.left_inv hit.1] using inside⟩,hit.2⟩
+```
+
+Reviewed alternative:
+
+```lean
+    · have atX : e x ∈ U := by
+        refine ⟨⟨⟨target hit.2, ?_⟩, ?_⟩, hit.2⟩
+        · change e.symm (e x) ∈ ob.source
+          simpa only [e.left_inv hit.1] using hx
+        · change ob (e.symm (e x)) ∈ O
+          simpa only [e.left_inv hit.1] using inside
+```
+
+
+**Terminate the original function let** (1 occurrence).
+
+Original:
+
+```lean
+    let C := p.geometry.envelopes p.firstSource
+```
+
+Reviewed alternative:
+
+```lean
+    let C : ℕ → (X → Y) × (X → Y) := fun d ↦ p.geometry.envelopes p.firstSource d;
+```
+
+
+**Quote the original identifier** (4 occurrences).
+
+Original:
+
+```lean
+obλ
+```
+
+Reviewed alternative:
+
+```lean
+«obλ»
+```
+
+
+#### PhysicalQuarticFeedbackOrders.lean
+
+[Reviewed source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/530159a28e2eae733600bd3b53fb04262dcb51cd/CriticalEmbedding/Convergence/PhysicalQuarticFeedbackOrders.lean), blob `cbf85745349c8e7a795fb3e32eaddca46784ce71`; repaired blob `f73a99c36d6de4c7f4ff6bf1d8e64b26c24c2291`. **Retired / UNCOMPILED alternative.**
+
+- Six cases contradict before. Two remaining cases are equalities, and (0,2) has slack L+1.
+- Instance bodies match the actually Built WaveformHeightEndpoint, with new private names only; no norm, hypothesis, price or heartbeat is changed.
+
+
+**Close the original nine finite cases** (1 occurrence).
+
+Original:
+
+```lean
+  fin_cases i <;> fin_cases k <;> norm_num at before ⊢ <;>
+    simp [quarticFeedbackSourceOrder,quarticFeedbackBase] <;> omega
+```
+
+Reviewed alternative:
+
+```lean
+  fin_cases i <;> fin_cases k <;>
+    simp_all [quarticFeedbackSourceOrder,quarticFeedbackBase] <;> omega
+```
+
+
+**Reuse the standard concrete CLM instances** (1 occurrence).
+
+Original:
+
+```lean
+local notation "State" => PhysicalIterationState (n := n) (M := M)
+```
+
+Reviewed alternative:
+
+```lean
+local notation "State" => PhysicalIterationState (n := n) (M := M)
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev quarticFeedbackDualSeminorm (d : ℕ) : SeminormedAddCommGroup (E d →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E d) (F := ℝ)
+
+attribute [local instance 2300] quarticFeedbackDualSeminorm
+
+private abbrev quarticFeedbackFormSeminorm (d : ℕ) : SeminormedAddCommGroup (ChartForm (E d)) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E d) (F := E d →L[ℝ] ℝ)
+
+attribute [local instance 2300] quarticFeedbackFormSeminorm
+```
+
+
+#### PhysicalSourcePacket.lean
+
+[Reviewed source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/530159a28e2eae733600bd3b53fb04262dcb51cd/CriticalEmbedding/Convergence/PhysicalSourcePacket.lean), blob `e1ad9c54f3a5052a41ac9fe1f76173ca84307c16`; repaired blob `4ad51990c44c9ce0b50b4cbadf88e14b2613909b`. **Retired / UNCOMPILED alternative.**
+
+- packet.imagSmooth is the actual packet field; realSmooth is packet.mode.realSmooth.
+- Real derivative scaling follows PhysicalPacketUnits 77,97-103 and the original metric let at IntegerModeAssembly 125-129.
+- The four field-notation errors have a namespace cause independent of line 54; original support, fields and prices are kept.
+
+
+**Keep the real derivative before coercion** (1 occurrence).
+
+Original:
+
+```lean
+  intro γ
+  have original := (packet.metric z hz v u).2
+  change (carrier z)⁻¹ *
+    ((deriv (fun t : ℝ ↦ quarticPacketComponent e v u
+      (inducedMetric (I := IM) (fun x ↦ (a • G) x+t • packet.mode.realField x)) z) 0 : ℂ) +
+      Complex.I*(deriv (fun t : ℝ ↦ quarticPacketComponent e v u
+        (inducedMetric (I := IM) (fun x ↦ (a • G) x+t • packet.mode.imagField x)) z) 0 : ℂ)) = _
+  rw [quartic_path_deriv_reference_smul G packet.mode.realField hG packet.mode.realSmooth a e v u z,
+    quartic_path_deriv_reference_smul G packet.mode.imagField hG packet.imagSmooth a e v u z]
+  push_cast
+  calc
+    _ = (a : ℂ)*((carrier z)⁻¹ *
+        ((deriv (fun t : ℝ ↦ quarticPacketComponent e v u
+          (inducedMetric (I := IM) (fun x ↦ G x+t • packet.mode.realField x)) z) 0 : ℂ) +
+            Complex.I*(deriv (fun t : ℝ ↦ quarticPacketComponent e v u
+              (inducedMetric (I := IM) (fun x ↦ G x+t • packet.mode.imagField x)) z) 0 : ℂ))) := by ring
+    _ = _ := by rw [original]; ring
+```
+
+Reviewed alternative:
+
+```lean
+  have original := (packet.metric z hz v u).2
+  dsimp only at original ⊢
+  rw [quartic_path_deriv_reference_smul G packet.mode.realField hG packet.mode.realSmooth a e v u z,
+    quartic_path_deriv_reference_smul G packet.mode.imagField hG packet.imagSmooth a e v u z]
+  push_cast
+  linear_combination (a : ℂ) * original
+```
+
+
+**Use the existing Convergence restoration declaration** (1 occurrence).
+
+Original:
+
+```lean
+  let restored := packet.reference_rescale nativeSmooth (s : ℝ)
+```
+
+Reviewed alternative:
+
+```lean
+  let restored := PlacedIntegerMode.reference_rescale nativeSmooth packet (s : ℝ)
+```
+
+
+**Use the existing declaration in the unchanged rfl** (1 occurrence).
+
+Original:
+
+```lean
+(packet.reference_rescale hG a).mode
+```
+
+Reviewed alternative:
+
+```lean
+(PlacedIntegerMode.reference_rescale hG packet a).mode
+```
+
+
+**Use the existing normalized restoration in the unchanged rfl** (1 occurrence).
+
+Original:
+
+```lean
+(packet.of_normalized_reference hF s).mode
+```
+
+Reviewed alternative:
+
+```lean
+(PlacedIntegerMode.of_normalized_reference hF s packet).mode
+```
+
+
+**Restore the actual source packet** (1 occurrence).
+
+Original:
+
+```lean
+  exact ⟨packet.of_normalized_reference smoothBar s⟩
+```
+
+Reviewed alternative:
+
+```lean
+  exact ⟨PlacedIntegerMode.of_normalized_reference smoothBar s packet⟩
+```
+
+
+**Open the actual namespace of the three coefficient types** (1 occurrence).
+
+Original:
+
+```lean
+open Installation Correction.Phase1 Correction.IntegerCarriers Endpoint Smoothing
+```
+
+Reviewed alternative:
+
+```lean
+open Installation Correction.Phase1 Correction.IntegerCarriers Endpoint Smoothing
+open CriticalEmbedding.Phase1
+```
+
+
+#### PulseWaveformSource.lean
+
+[Reviewed source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/530159a28e2eae733600bd3b53fb04262dcb51cd/CriticalEmbedding/Endpoint/PulseWaveformSource.lean), blob `08a5d553e3bc82a887b63743316c5af64a6950f2`; repaired blob `6f10e9ff611a6e9c5b16824f2556a99d43251736`. **Retired / UNCOMPILED alternative.**
+
+- 45 diagnostics include 24 repeated n/M replay errors and the damaged WaveformPositionSample head.
+- Keep Donor/Copy on the genuine line-310 supplier; the actually Built WaveformHeightEndpoint uses that call.
+- Recheck all dependent declarations after repairing the head; no claim that static source edits close them.
+
+
+**Spell the original dimensions in the nested namespace** (1 occurrence).
+
+Original:
+
+```lean
+variable {mat : FinitePulseMaterial n} {J i : ℕ} {F : ℕ → M → V} {D : ℕ → Debit}
+  {slope : ℕ → ℝ} {e : OpenPartialHomeomorph M X} {c z : X} {s r oldWidth : Scale} {L err : ℝ}
+```
+
+Reviewed alternative:
+
+```lean
+variable {mat : FinitePulseMaterial n} {J i : ℕ} {F : ℕ → M → E (criticalDim n)}
+  {D : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
+  {slope : ℕ → ℝ} {e : OpenPartialHomeomorph M (E n)} {c z : E n} {s r oldWidth : Scale} {L err : ℝ}
+```
+
+
+**Keep two structure fields in their original order** (1 occurrence).
+
+Original:
+
+```lean
+  domain observed : Set X
+```
+
+Reviewed alternative:
+
+```lean
+  domain : Set X
+  observed : Set X
+```
+
+
+**Spell the same dependent fiber twice** (2 occurrences).
+
+Original:
+
+```lean
+variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
+  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+```
+
+Reviewed alternative:
+
+```lean
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
+```
+
+
+**Use the explicit fiber in terminal data** (2 occurrences).
+
+Original:
+
+```lean
+TerminalFourierData Reg Res Mode X W
+```
+
+Reviewed alternative:
+
+```lean
+TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»
+```
+
+
+**Pass the same fiber to materials** (2 occurrences).
+
+Original:
+
+```lean
+FourPartEntryMaterial (T l) (data l)
+```
+
+Reviewed alternative:
+
+```lean
+FourPartEntryMaterial (W := «W») (T l) (data l)
+```
+
+
+**Pass the same fiber to anchored observations** (2 occurrences).
+
+Original:
+
+```lean
+AnchoredTerminalObservation (Donor:=Donor) (Copy:=Copy)
+```
+
+Reviewed alternative:
+
+```lean
+AnchoredTerminalObservation (W := «W») (Donor:=Donor) (Copy:=Copy)
+```
+
+
+**Pass the same fiber to the price supplier** (1 occurrence).
+
+Original:
+
+```lean
+exists_mixed_waveform_position_price (M:=M) (Donor:=Donor) (Copy:=Copy)
+```
+
+Reviewed alternative:
+
+```lean
+exists_mixed_waveform_position_price (M:=M) (W:=«W») (Donor:=Donor) (Copy:=Copy)
+```
+
+
+#### WaveformSourceEndpoint.lean
+
+[Reviewed source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/530159a28e2eae733600bd3b53fb04262dcb51cd/CriticalEmbedding/Endpoint/WaveformSourceEndpoint.lean), blob `cd0d48f2fe5d904191ca4c41681b25ad8a024068`; repaired blob `939812c0ff60307bb37004a6c2b0f1171415bc5d`. **Retired / UNCOMPILED alternative.**
+
+- The five material types and three Fintype assumptions were already declared in the original section and used in the intended plan.
+- The line-320 recovery warning and line-414 recovery goal are not proof evidence. Native verification must establish the corrected definition and full public type.
+- No extra physical assumption, new field or alternative selected material is introduced.
+
+
+**Define distance without consuming rho** (1 occurrence).
+
+Original:
+
+```lean
+  intro distance ρ hρ within analytic β positive hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall
+    start cap entrance height supply
+```
+
+Reviewed alternative:
+
+```lean
+  let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
+  intro ρ hρ within analytic β positive hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall
+    start cap entrance height supply
+```
+
+
+**Keep the two original definitional lets** (1 occurrence).
+
+Original:
+
+```lean
+  intro h seed
+```
+
+Reviewed alternative:
+
+```lean
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+```
+
+
+**Spell the original dependent fiber** (1 occurrence).
+
+Original:
+
+```lean
+variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
+  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+```
+
+Reviewed alternative:
+
+```lean
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
+```
+
+
+**Explicitly bind the original five material types** (1 occurrence).
+
+Original:
+
+```lean
+def WaveformSourceInstallationPlan (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+```
+
+Reviewed alternative:
+
+```lean
+def WaveformSourceInstallationPlan {Donor Copy Leaves Harm Channel : Type*}
+    [Fintype Donor] [Fintype Copy] [Fintype Leaves]
+    (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+```
+
+
+**Use the explicit fiber in both data headers** (2 occurrences).
+
+Original:
+
+```lean
+TerminalFourierData Reg Res Mode X W
+```
+
+Reviewed alternative:
+
+```lean
+TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»
+```
+
+
+**Pass that fiber to the original materials** (2 occurrences).
+
+Original:
+
+```lean
+FourPartEntryMaterial (T l) (data l)
+```
+
+Reviewed alternative:
+
+```lean
+FourPartEntryMaterial (W := «W») (T l) (data l)
+```
+
+
+**Pass that fiber to the plan observation** (1 occurrence).
+
+Original:
+
+```lean
+AnchoredTerminalObservation (Donor := Donor) (Copy := Copy)
+```
+
+Reviewed alternative:
+
+```lean
+AnchoredTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy)
+```
+
+
+**Retain the amplitude used in rawJets** (1 occurrence).
+
+Original:
+
+```lean
+  intro distance h J
+```
+
+Reviewed alternative:
+
+```lean
+  let h := installedQuarticAmplitude A B initial ρ hρ
+```
+
+
+**Pass the same fiber through the actual height supplier** (1 occurrence).
+
+Original:
+
+```lean
+  obtain ⟨C,hC,windows⟩ := exists_anchored_waveform_height_endpoint
+    (Donor := Donor)
+```
+
+Reviewed alternative:
+
+```lean
+  obtain ⟨C,hC,windows⟩ := exists_anchored_waveform_height_endpoint
+    (W := «W») (Donor := Donor)
+```
+
+
+### Common primitive and its exact boundary
+
+The286 Election source at34638–35083 gives the real physical adjoint/CCR identity, the finite closed-pair primitive and the same-mark Schwartz pair. At74e the pair moves to35369. On the finite closed two-row space it inverts d∘div and takes A=div v. The same A solves both rows and lies in the adjoint range; it need not equal the old complex slice primitive. The constant
+
+K = (1 + Σᵢₗ ‖((UᴴU)⁻¹Uᴴ)ᵢₗ‖) / √(2m)
+
+is fixed before all cut degrees. The occupation-shell construction passes each continuous Schwartz row CLM through HasSum.mapL. It does not assume that an unbounded pointwise derivative commutes with an infinite sum.
+
+The pair takes one curl solution Y, sets hᵢ=gᵢ+aᵢY, proves d₀h₁=d₁h₀ and returns dᵢA−aᵢY=gᵢ for the same P/j/z/t/m and original U. The older “only curl/no common A” blocker is retired in source. TB01's general slice-extension counterexample does not refute this different primitive or Theorem1.
+
+The public right-hand side remains arbitrary g:Fin2→SchwartzMap. The public sum bound for A is in terms of A's pieces. At old35071 the pair discards the decomposition/price of its one Y. Retain that same return to keep both estimates; do not solve again and identify another Y with it. K is early relative to degree, but is still late relative to the mark and m. Election's independent native query has not run.
+
+### Whole columns of the same square root
+
+NativeWhitenedTransport has nativeRoot_prod, nativeRoot_weight and a Gram equality, but the physical derivative reads literal columns. Its source is still blob34d9a9fb at74e. In its existing scope, the following UNCOMPILED candidate identifies the same positive square root as a matrix, with no unitary rotation. The real root is embedded as a positive complex matrix by factoring CᴴC; CFC.sqrt_eq_iff then gives uniqueness. The symmetry and positive damping are the actual Hessian's existing properties.
+
+
+```lean
+theorem nativeRoot_columns_eq (H : Matrix (Fin n) (Fin n) ℂ)
+    (hs : H.transpose = H) (hp : (phaseImaginaryWeight H).PosDef)
+    (X : Matrix (Fin n) (Fin 2) ℂ) :
+    realMatrixC (nativeRoot H) * X = sqrtWeightedColumns (phaseImaginaryWeight H) X := by
+  let A := nativeRoot H
+  let S := CFC.sqrt A
+  have hA : 0 ≤ A := CFC.sqrt_nonneg _
+  have sqS : S * S = A := by
+    simpa only [pow_two] using CFC.sq_sqrt A hA
+  have sc : (realMatrixC S).conjTranspose = realMatrixC S := by
+    ext i j
+    have hij : S j i = S i j :=
+      congrFun (congrFun ((CFC.sqrt_nonneg A).posSemidef.isHermitian.isSymm) i) j
+    simp [realMatrixC, Matrix.conjTranspose_apply, hij]
+  have factor : (realMatrixC S).conjTranspose * realMatrixC S = realMatrixC A := by
+    rw [sc, ← realMatrixC_mul, sqS]
+  have nonneg : 0 ≤ realMatrixC A :=
+    factor ▸ (Matrix.posSemidef_conjTranspose_mul_self (realMatrixC S)).nonneg
+  have square : realMatrixC A * realMatrixC A = phaseImaginaryWeight H := by
+    change realMatrixC (nativeRoot H) * realMatrixC (nativeRoot H) = _
+    rw [← realMatrixC_mul, nativeRoot_prod H hs hp]
+    rfl
+  have root : CFC.sqrt (phaseImaginaryWeight H) = realMatrixC A :=
+    (CFC.sqrt_eq_iff _ _ hp.posSemidef.nonneg nonneg).2 square
+  change realMatrixC A * X = CFC.sqrt (phaseImaginaryWeight H) * X
+  exact congrArg (fun L : Matrix (Fin n) (Fin n) ℂ ↦ L * X) root.symm
+```
+
+
+The fixed Mathlib pin is `56a005855ea17e0b0958f73ec801ae140b0a1679`; `CFC.sqrt_eq_iff` was read in blob5cf8bdf47b6dbcff855e74583dfb86a17582391f. [Original physical root source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/530159a28e2eae733600bd3b53fb04262dcb51cd/CriticalEmbedding/Endpoint/NativeWhitenedTransport.lean). This identity alone does not fix a physical basis mismatch.
+
+
+### Retain the original basis through the first radial purchase
+
+Measured21248–21305 has first-purchase input hypotheses independent of eb; its result depends on eb. Election39568–39572, shifted to39970–39972 at74e, still passes a free eb. A final consumer requiring canonical coordinates may choose, at the first purchase:
+
+```lean
+(eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+```
+
+The same construction writes basis:=eb atMeasured15855 and menu.basis_eq:=rfl at15876. Do not replace a later book. In the radial branch, Measured11912 already returns P'.basis=P.basis. Election3809, now3855, drops it as the first underscore after radii. Name it basisSame. At the same ofFirstBall construction, the intended definitional reuse is:
+
+```lean
+have rb : R.packet.basis = P.basis := basisSame
+```
+
+Keep rb through the existing reference wrapper and actual consumer, then use rb.trans menu.basis_eq. This returns stronger evidence for the same R; it does not purchase R again. At74e the reference wrapper3955–3958 and caller36841–36845 still lose this equality, and the new radial trace does not supply it.
+
+An already purchased arbitrary P cannot be relabeled Cartesian. Measured11060–11069 forms the Gaussian Hessian using canonical EuclideanSpace.equiv;11072 reads its pair through eb. With b₀ canonical and S=b₀.toMatrix eb, vectors obey X_std=S X_eb and covectors obey F_eb=SᵀF_std. A generic repair must also transform the same Hessian, forcing and positions. The early canonical choice plus the original radial equality avoids that extra general interface without adding a mathematical premise.
+
+### The original compact forcing
+
+IntegerReturnInput322–325 gives smoothness only on Omega and zero on Omega\K. PhysicalIntegerUnitPrices124–125 supplies the same compact K and K⊆Omega. On a true domain U for the same moving normal rows, use the original materialKernelRows and actualLeftCoordinates, then read
+
+readᵢ(x) = (Σₐ Lᵢₐ * [(T.1 x rowsₐ : ℂ) + (T.2 x rowsₐ : ℂ)*I]) / 2.
+
+The plus sign agrees with integerReturnPrincipal: the actual folded imaginary coefficient already includes its sign. The /2 must be identified with the paper's linear stress convention; the separate double-slot /2 in quarticFoldedSourceRows_principal does not supply that identification.
+
+The original row smoothness, ContDiffOn.clm_apply, fixed left coefficients and finite sums give reg i : ContDiffOn ℝ ∞ (read i) U. The existing zero property gives off i x : x∈U → x∉K → read i x=0. Once the actual support/buffer supplier gives kSub : K⊆U, with the original compact K and open U, this local zero extension uses no global smoothness assumption on T:
+
+
+```lean
+  let F (i : Fin 2) := U.indicator (read i)
+  have zero (i : Fin 2) (x : Model) (hx : x ∉ K) : F i x = 0 := by
+    by_cases h : x ∈ U
+    · simpa only [F, Set.indicator_of_mem h] using off i x h hx
+    · simp only [F, Set.indicator_of_notMem h]
+  have compactF (i : Fin 2) : HasCompactSupport (F i) :=
+    HasCompactSupport.intro kCmp (zero i)
+  have smoothF (i : Fin 2) : ContDiff ℝ ∞ (F i) := by
+    apply contDiff_iff_contDiffAt.2
+    intro x
+    by_cases h : x ∈ U
+    · apply ((reg i).contDiffAt (oU.mem_nhds h)).congr_of_eventuallyEq
+      filter_upwards [oU.mem_nhds h] with y hy
+      exact Set.indicator_of_mem hy _
+    · apply (contDiffAt_const (c := (0 : ℂ))).congr_of_eventuallyEq
+      filter_upwards [kCmp.isClosed.isOpen_compl.mem_nhds (fun hx => h (kSub hx))] with y hy
+      exact zero i y hy
+  let projected (i : Fin 2) : SchwartzMap Model ℂ :=
+    (compactF i).toSchwartzMap (smoothF i)
+```
+
+
+This is an UNCOMPILED consumer, not an accepted theorem with a new support oracle. It keeps the original value on U and vanishes off the original K. HasCompactSupport.toSchwartzMap at fixed Mathlib SchwartzSpace/Basic546 uses the same function.
+
+Election23364–23407 already supplies charged_buffered_grid_material_domain for the actual palette letter: an open O containing the original grid closed ball, mapped by the original chart transition into the same selected room's active set, packet window and normal domain. physicalGridSourceBody_ball, used at4531–4532, puts the original grid body in that ball. The same K⊆body and K⊆Omega therefore give K⊆Omega∩O. The actual primary at21672–21683 also supplies its original chargedGridBody in the owner room. In observer coordinates the moving rows must be composed with the same transition; different chart domains are not interchangeable.
+
+For an enlarged pure return, the existing nonzero point inside the body at28275 does not bound the entire source support. selectedReturnWordSet_spec and the same palette Finset.mem_image recover its original singleton letter without selecting another anchor. The whole support still has to follow from the actual mask/ancestry formula.
+
+### The physical conjugation and the remaining full stress
+
+For the same actual H=R+iQ, set W=nativeRoot H, r=√(2m), L=rW, U=W_C X and x=LY. After stripping the original carrier and using relative coordinates, use physicalSchwartzUntransport m 0 R L 0. This is pure phase and real coordinate change, not inverse Gaussian multiplication. The intended frozen-T1 identity is
+
+ℓⱼ T1(χ(Y)[B A(LY)+conj(B) D(LY)])
+ = χ(Y)[row_false(m,Uⱼ,A)−row_true(m,Uⱼ,D)](LY).
+
+Its derivative term is r(D_U A+D_conj(U)D). Its two zero-order signs are +m(QX)·Y and −m(Qconj(X))·Y, the exact r/2 position terms of the existing row. With rc=(r:ℂ), mm=(m:ℂ), the scalar proof leaves are:
+
+
+```lean
+  have sq : rc * rc = 2 * mm := by
+    exact_mod_cast Real.mul_self_sqrt (show 0 ≤ 2*m by positivity)
+  have signs (s q : ℂ) :
+      Complex.I*mm*(s-(s+Complex.I*q)) = mm*q ∧
+      Complex.I*mm*(s-(s-Complex.I*q)) = -(mm*q) := by
+    constructor
+    · calc
+        _ = -(Complex.I*Complex.I)*(mm*q) := by ring
+        _ = _ := by rw [Complex.I_mul_I]; ring
+    · calc
+        _ = (Complex.I*Complex.I)*(mm*q) := by ring
+        _ = _ := by rw [Complex.I_mul_I]; ring
+  have scaleQ (q : ℂ) : mm*q = rc/2*(rc*q) := calc
+    _ = ((rc*rc)/2)*q := by rw [sq]; ring
+    _ = _ := by ring
+```
+
+
+The full derivative chain still has to consume the same canonical-basis receipts. There is no Jacobian scalar in this unscaled pointwise equation. The L2 change of variables has factor |det L|⁻¹; if a unitary convention is chosen, its square-root factor and inverse must each be inserted once. Account for an already present C_m scalar once as well. The actual negative-frequency equation follows through the real physical conjugation in PHT1088 only after this positive-frequency identity is proved. Frozen T1 and the full variable-coefficient remainder R_d remain separate obligations.
+
+### Prices and the selected radial packets
+
+For G=UᴴU, same-tube entry bounds ≤H and a positive determinant floor delta give |U_li|≤√H and |(G⁻¹Uᴴ)_il|≤2H√H/delta. At actual |m|≥1 this implies K≤(1+4nH√H/delta)/√2. The missing purchase is the original common Gram reserve and entry bound before mark selection. PHT743–765 already expands gramDual with det_fin_two and adjugate; the spatial damping lambda is not that determinant floor. TB01 retains its existing sharper trace estimate and number-operator finite-seminorm node.
+
+The ee89 radial endpoint already pays both original spatial accounts alongside the angular account before the same first h; the old missing-two-space-budgets blocker is retired. Its actual consumer must still use the same E/R/bank and the original chargedGridIndex reindexing of pk. Preserve width≤16w at the original radii/kept choice, not by resampling. Actual original oneDraw/twoDraw probabilities and the first preselection degree gap remain required. B05's same-state fine Taylor p-beta conflict remains its existing repairable consumer-order issue7528285292, not a fatal counterexample.
+
+74e adds registered raw windows, same radial sheet/frequency identities, original node/weight grid registration and same-owner determinant transport. The same native gate covers these source additions. Source presence is not native acceptance.
+
+### Publication guard and continuation
+
+
+The74e compare changes17 foreign source files and no owned path or coordination rule. The root and original direct agents verified adoption in all five repaired ancestor files; the old candidate code above is retired. [Request7528971742](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7528971742) has18 targets and19 queried names. This window has not duplicated it. The next repair starts from its complete raw result.
+
+No new acceptance is recorded: MTJ44, ExactTheorem1, unconditional PrescribedMetricTarget, full lake build and final axioms remain open. No physical forcing, support or price is asserted from an unproved interface. No custom axiom or admitted proof is added. The transient runtime reset was recovered by source/ledger readback; it did not end the task.
+
+### Superseded front-matter preserved as history
+
+The following was the earlier front-matter. Its pending statuses and source snapshots are superseded above:
+
+Canonical MTJ44 remains UNVERIFIED at source commit8d1426163db107eaa4c102b6ed2ba46af9226352 (blob08a9397477dda69379c085ce348055efaf26f198). The two neighborhood proof-body repairs preserve all44 public declarations, imports, options and witnesses; they have no native request. Last own request7519697041 at1fbd/old86d87585 has SERVICE ERROR7520030299: outer timeout720, Lean/query execution UNKNOWN, with no normal result in the read-through of Issue2 updates to15:17:58Z. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1 and0/43queries. Late external Mainline7519426853 now has normal FAIL7520910448: twelve upstream modules, lake285.42s/1, no query step and no MTJ entry. Separate Inventory7519875712->PASS7520665470 has three actual full-type/standard-three-axiom queries; its target was Replayed and it does not accept MTJ. Earlier22 acceptances and30nodes remain frozen. Latest reviewed mathematical source8135dc661ec9194ee951d2dbb9c86a3731d46c5a is on main; the same-field values, velocities, observation prices and room-flattened mean assemblies remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.
+
+### Final74e source review: actual radial windows and unchanged packets
+
+The original reuse agent completed both revised files. Measured18224–18251 chooses one live address per label for the same entire window; it does not claim uniqueness. Measured17660–17690 preserves the original angle measure under radial reindexing. Election26377–26422 preserves the actual two-band nodes, and the angular atom weight is the original real Haar total mass times the original rule weight, with no second multiplication by that mass.
+
+The same-grid support window is supplied: Election24065–24106 uses the same atoms/prim/src/cover and records the center radius plus both actual velocity windows. The remaining support question concerns the enlarged pure forcing, not the original grid body. At36917–36919 the original radii and kept equality give E₀.width x=16*w. Preserve this proof there; the current public stage result only says width=(R x).radius/2.
+
+The actual consumer reindexing is
+```lean
+fun i l ↦ pk t ⟨i, (Fintype.equivFin (E₀.chargedGridIndex R i (step t))).symm l⟩
+```
+
+In the reviewed Election file, registered_radial_moment_grids and primary_return_on_registered_atoms still occur as declarations and #prints, without the final joint call. Their same pk must meet the original probability, degree, shape and early stage budgets in that one caller. The new determinant estimate still consumes the actual motion≤1 and the actual frame margin; it cannot silently equate the two different row-table formulas. These are precise consumer obligations and remain UNCOMPILED.
+
+### Publication-time native result:74e is terminal FAIL
+
+The original18-target/19-name request7528971742 has now returned [FAIL7529086857](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7529086857). The root read the complete [raw and receipt](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/ae682286ca707b3ffa5e5f82cc424aad5b876f78/runs/20261208-194139-c7528971742): lake187.80s/1, total238.82s,13 actual failed modules and0/19 independent queries. Raw length2289953 characters/30533 split lines. This terminal result supersedes the earlier pending status in this Phase2.8 narrative.
+
+OriginalHeldPencil Built33s and PhysicalQuarticFeedbackOrders Built11s. In the audited MTJ neighbors, PhysicalReturnWords now has only772:14 unknown PhysicalReturnWordPiece.full_velocity; Pulse has only66:36 an unsolved goal; SourcePacket has79:2 the restored-mode equality and91/98 dependent definitional-equality errors; WaveformSource has107/305 height normalization,300 a shifted component binder and433 an unreduced grade index. The original three direct agents and root continue from these precise new diagnostics. The bad #print is not ignored or replaced by an unrelated theorem.
+
+This run has empty files/overlays and **one scan match**: NativeHeldKernelCharts211 is a documentation comment saying the original equations “admit one smooth family”. That word in the comment is not a Lean admit command; no zero-scan claim is made for this run. Failed-module recovery prints remain unacceptable as proof evidence. MTJ/PHT/Election only Ran.
+
+Main then advanced from74e through81b9 to b11fc2ec0ece2fcb7848031cc043bda696b29048, changing only foreign TerminalSampledShape and B05 README. No owned path, rule or audited repair source changed. B05's separate two-target request7529051763 is pending under its original owner; this window does not duplicate it.
