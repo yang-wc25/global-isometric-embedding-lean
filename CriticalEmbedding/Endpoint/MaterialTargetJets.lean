@@ -1811,7 +1811,7 @@ private theorem exists_native_configuration_reserve {I V : Type*} [Fintype I]
     (count dim : I → ℕ) (label : (a : I) → Fin (count a)) (M₀ γ : ℝ) (hγ : 0 < γ) :
     ∃ reserve : ℝ, 0 < reserve ∧ ∀ p ∈ marginSet (V := V) count dim M₀ γ,
       ∀ (a : I) (bound C : ℝ), 0 ≤ bound → reserve * (1 + bound) ≤ C →
-        ∀ H : V, ‖H‖ ≤ bound → 0 < C * weight label a p + response label a p H := by
+        ∀ H : V, ‖H‖ ≤ bound → 1 ≤ C * weight label a p + response label a p H := by
   classical
   let K := marginSet (V := V) count dim M₀ γ
   let W := signedSet (V := V) count dim
@@ -1849,12 +1849,13 @@ private theorem exists_native_configuration_reserve {I V : Type*} [Fintype I]
     rw [← Real.norm_eq_abs]
     exact ((response label a p).le_opNorm H).trans
       (mul_le_mul linearBound hH (norm_nonneg _) hR)
-  have strict : R * bound < (1 + R) * (1 + bound) := by nlinarith only [hR, hb]
-  linarith only [paid, strict, ab, neg_abs_le (response label a p H)]
+  have margin : 1 + R * bound ≤ (1 + R) * (1 + bound) := by
+    nlinarith only [hR, hb]
+  linarith only [paid, margin, ab, neg_abs_le (response label a p H)]
 
 universe uMTJLabel uMTJActualLabel uMTJAngle
 
-private theorem exists_native_geometry_control_over_material_fibers
+private theorem exists_native_geometry_control_over_material_fibers_with_floor
     {n : ℕ} {ι M : Type*} {I : Type uMTJLabel} {S : Type} [Fintype ι] [Fintype I]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -1900,7 +1901,7 @@ private theorem exists_native_geometry_control_over_material_fibers
             ∀ (bound C : ℝ), 0 ≤ bound → reserve * (1 + bound) ≤ C →
               ∀ (z : D.domain) (a : I), (A z).guard (G.labels z (names a)).1 = 1 →
                 ∀ H : StrongDual ℝ S, ‖H‖ ≤ bound →
-                  0 < (A z).selected 0 C H (G.labels z (names a)).1 (G.labels z (names a)).2 := by
+                  1 ≤ (A z).selected 0 C H (G.labels z (names a)).1 (G.labels z (names a)).2 := by
   classical
   let K := MTJUniform.marginSet (V := StrongDual ℝ S) count dim M₀ γ
   let W := MTJUniform.signedSet (V := StrongDual ℝ S) count dim
@@ -1990,7 +1991,7 @@ private theorem exists_native_geometry_control_over_material_fibers
   have positive (bound C : ℝ) (hb : 0 ≤ bound) (hC : reserve * (1 + bound) ≤ C)
       (z : D.domain) (a : I) (plateau : (A z).guard (G.labels z (names a)).1 = 1)
       (H : StrongDual ℝ S) (hH : ‖H‖ ≤ bound) :
-      0 < (A z).selected 0 C H (G.labels z (names a)).1 (G.labels z (names a)).2 := by
+      1 ≤ (A z).selected 0 C H (G.labels z (names a)).1 (G.labels z (names a)).2 := by
     have one : (raw z.1 a).2.2.2 = 1 := (sameGuard z a).trans plateau
     rw [readSelected]
     simpa only [if_pos rfl, one, one_pow, mul_one] using
@@ -2049,13 +2050,18 @@ theorem SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data
               ∀ (z : D.domain) (a : I), (A z).guard (G.labels z a).1 = 1 →
                 ∀ H : StrongDual ℝ S, ‖H‖ ≤ bound →
                   0 < (A z).selected 0 C H (G.labels z a).1 (G.labels z a).2 := by
-  obtain ⟨reserve, reservePos, prices⟩ :=
-    exists_native_geometry_control_over_material_fibers (n := n) (ι := ι) (M := M) (S := S)
-      count dim label M₀ γ hM₀ hγ
-  refine ⟨reserve, reservePos, ?_⟩
-  intro N slowPrice slowOne
-  obtain ⟨C₀, Cᵤ, hC₀, hCᵤ, geometry⟩ := prices N slowPrice slowOne
-  exact ⟨C₀, Cᵤ, hC₀, hCᵤ, geometry k I (Equiv.refl I) P Kθ⟩
+  refine (exists_native_geometry_control_over_material_fibers_with_floor
+    (n := n) (ι := ι) (M := M) (S := S) count dim label M₀ γ hM₀ hγ).elim
+    fun reserve ⟨reservePos, prices⟩ ↦ ⟨reserve, reservePos, fun N slowPrice slowOne ↦
+      (prices N slowPrice slowOne).elim fun C₀ ⟨Cᵤ, hC₀, hCᵤ, geometry⟩ ↦
+        let purchased := geometry k I (Equiv.refl I) P Kθ
+        ⟨C₀, Cᵤ, hC₀, hCᵤ, ?_⟩⟩
+  intro site i σ F D A G bslow v fit raw smooth bound slow margin coordinates enumeration
+    named sameColumn sameRead sameMask sameGuard
+  obtain ⟨off, resp, floorPaid⟩ := purchased site i σ F D A G bslow v fit raw smooth bound
+    slow margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
+  exact ⟨off, resp, fun upper C hb hC z a plateau H hH ↦
+    lt_of_lt_of_le zero_lt_one (floorPaid upper C hb hC z a plateau H hH)⟩
 
 /-- The same physical pair has a zero-order tensor price before every later kernel grade. -/
 theorem exists_physicalMixedSite_demand_norm_bound
@@ -2412,9 +2418,9 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices
       _ ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) :=
         mul_le_mul_of_nonneg_left hδgain unit.property
 
-/-- One early original scalar and primitive fee for all admitted finite material templates. -/
+/-- The same early scalar and primitive fee give a unit lower bound at each guarded slot. -/
 open scoped NNReal in
-theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates
+theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor
     {n : ℕ} {ι M T : Type*} {S : Type} [Fintype ι] [Fintype T]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -2477,7 +2483,7 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templat
                 (D.materialMeanDifference A (G.table pol) site.demand scalar 0) (unit : ℝ) ∧
               (∀ (z : D.domain), z.1 ∈ site.obs i → ∀ a : I t,
                 (A z).guard (G.labels z (names a)).1 = 1 →
-                0 < (A z).selected 0 scalar (D.readGlobalMeanTensor site.demand z.1)
+                1 ≤ (A z).selected 0 scalar (D.readGlobalMeanTensor site.demand z.1)
                   (G.labels z (names a)).1 (G.labels z (names a)).2) ∧
               (unit : ℝ) ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) := by
   classical
@@ -2487,7 +2493,7 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templat
           ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧
             ∀ (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I t ≃ J)
               (P : Type uMTJAngle), _ :=
-    exists_native_geometry_control_over_material_fibers
+    exists_native_geometry_control_over_material_fibers_with_floor
       (n := n) (ι := ι) (M := M) (S := S)
       (count t) (dim t) (label t) (M₀ t) (γ t) (hM₀ t) (hγ t)
   choose reserve hReserve geometryPrices using buy
@@ -2568,6 +2574,92 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templat
       (unit : ℝ) = (unit : ℝ) * 1 := (mul_one _).symm
       _ ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) :=
         mul_le_mul_of_nonneg_left hδgain unit.property
+
+/-- One early original scalar and primitive fee for all admitted finite material templates. -/
+open scoped NNReal in
+theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates
+    {n : ℕ} {ι M T : Type*} {S : Type} [Fintype ι] [Fintype T]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (atlas : BufferedScalarAtlas ι n M) (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (I : T → Type uMTJLabel) [∀ t, Fintype (I t)]
+    (count dim : (t : T) → I t → ℕ) (label : (t : T) → (a : I t) → Fin (count t a))
+    (M₀ γ : T → ℝ) (hM₀ : ∀ t, 0 ≤ M₀ t) (hγ : ∀ t, 0 < γ t) :
+    ∃ scalar : ℝ, 0 < scalar ∧
+      ∀ (r m : ℕ) (slowPrice : T → ℝ), (∀ t, 1 ≤ slowPrice t) →
+        let kernelGrade := Checks.outputGrade (blockExponent r)
+        let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc + 3
+        ∃ unit : ℝ≥0,
+          ∀ (t : T) (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I t ≃ J)
+            (P : Type uMTJAngle) [NormedAddCommGroup P] [NormedSpace ℝ P]
+            [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P] (Kθ : Set P)
+            (win : MixedPriceGeometry atlas) (c : ι → E n) (s : {t : ℝ // 0 < t})
+            (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock),
+            (B r).grade = kernelGrade → (B r).ε = blockExponent r / 2048 →
+          ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))
+            (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)
+            (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (fine : ℝ) (hfine : 0 ≤ fine)
+            (smallFine : 2*fine ≤ blockExponent r/4096)
+            (p : PhysicalIterationState (n:=n) (M:=M))
+            (phase : ι → (ℕ ⊕ ℕ) → E n → ℝ) (wavelength : ι → (ℕ ⊕ ℕ) → ℝ),
+            PhysicalIterationStandard atlas c s hs B g Fstar ((s:ℝ)*μ) r p →
+            2*(p.width*p.amplitude^(B r).ε) ≤ atlas.radius →
+            let site := physicalMixedSite atlas win c s hs (B r) g Fstar hF μ hμ hμ₁ r fine hfine
+              smallFine p phase wavelength
+            let v : {t : ℝ // 0 < t} :=
+              ⟨Real.sqrt (p.amplitude ^ blockExponent r),
+                Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩
+            ∀ (i : ι) (D : NormalMeanChart S k site.G (site.chart i) site.slope),
+              D.stress = stress →
+            ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)
+              (G : SpatialGaussianFamily A J)
+              (pol : ∀ j : J, GaussianSourcePlan.EnergyAgreement (G.plan j) (G.measureData j))
+              (bslow : {t : ℝ // 0 < t}), (v : ℝ) ≤ bslow →
+            ∀ raw : E n → (a : I t) →
+                (Fin (count t a) → StrongDual ℝ S) ×
+                  ((StrongDual ℝ S →L[ℝ] E (dim t a)) × (ℝ × ℝ)),
+              ContDiffOn ℝ ∞ raw D.domain →
+              (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀ t) →
+              (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,
+                (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice t) →
+              (∀ x ∈ D.domain, ∀ a : I t, ∀ u : E (dim t a), ‖u‖ = 1 →
+                ∃ j : Fin (count t a),
+                  γ t ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →
+            ∀ (coordinates : (z : D.domain) → (a : I t) →
+                (D.row z.1).ker ≃L[ℝ] E (dim t a))
+              (enumeration : (z : D.domain) → (a : I t) →
+                Fin (count t a) ≃ Fin (((A z).menu (G.labels z (names a)).1).count)),
+              (∀ (z : D.domain) (a : I t), enumeration z a (label t a) = (G.labels z (names a)).2) →
+              (∀ (z : D.domain) (a : I t) (j : Fin (count t a)),
+                (raw z.1 a).1 j = ((A z).menu (G.labels z (names a)).1).column (enumeration z a j)) →
+              (∀ (z : D.domain) (a : I t) (H : StrongDual ℝ S),
+                (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →
+              (∀ (z : D.domain) (a : I t), (raw z.1 a).2.2.1 = (A z).mask (G.labels z (names a)).1) →
+              (∀ (z : D.domain) (a : I t), (raw z.1 a).2.2.2 = (A z).guard (G.labels z (names a)).1) →
+              ForcingJet N v D.domain (D.domain ∩ site.obs i)
+                (D.materialMeanDifference A (G.table pol) site.demand scalar 0) (unit : ℝ) ∧
+              (∀ (z : D.domain), z.1 ∈ site.obs i → ∀ a : I t,
+                (A z).guard (G.labels z (names a)).1 = 1 →
+                0 < (A z).selected 0 scalar (D.readGlobalMeanTensor site.demand z.1)
+                  (G.labels z (names a)).1 (G.labels z (names a)).2) ∧
+              (unit : ℝ) ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) := by
+  refine (SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor
+    atlas stress I count dim label M₀ γ hM₀ hγ).elim fun scalar ⟨scalarPos, buy⟩ ↦
+    ⟨scalar, scalarPos, fun r m slowPrice slowOne ↦
+      (buy r m slowPrice slowOne).elim fun unit paid ↦ ⟨unit,
+        fun t k J [fj : Fintype J] names P
+          [np : NormedAddCommGroup P] [sp : NormedSpace ℝ P]
+          [fp : FiniteDimensional ℝ P] [mp : MeasurableSpace P] [bp : BorelSpace P] Kθ ↦
+          let purchased := paid t k J names P Kθ
+          ?_⟩⟩
+  intro win c s hs B hgrade exponent g Fstar hF μ hμ hμ₁ fine hfine smallFine p phase wavelength
+    standard buffer site v i D sameStress A G pol bslow fitSlow raw rawSmooth rawNorm rawJets
+    margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
+  obtain ⟨difference, floorPaid, gain⟩ := purchased win c s hs B hgrade exponent g Fstar hF μ
+    hμ hμ₁ fine hfine smallFine p phase wavelength standard buffer i D sameStress A G pol
+    bslow fitSlow raw rawSmooth rawNorm rawJets margin coordinates enumeration named
+    sameColumn sameRead sameMask sameGuard
+  exact ⟨difference, fun z hz a plateau ↦ lt_of_lt_of_le zero_lt_one (floorPaid z hz a plateau), gain⟩
 
 /-- Buy one scalar and one broad-stage primitive price before selecting the
 physical grid and its material summands, then assemble their original normal sources. -/

@@ -2,7 +2,7 @@
 
 ## Current verified boundary
 
-The latest own MTJ43 request [7513865646](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7513865646), fixed 707afe199dbc1cda49e74f5723f4dd21e5396f36, ended in [SERVICE ERROR7514587766](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7514587766). The public worker TimeoutExpired response contains no normal lake exit or actual named query output, and the original 475-run archive at b29542a7 contains no own receipt. No own request is pending or duplicated. Last actual own Lean remains7508189717 -> FAIL7508816366 at5deb4744:lake91.88s/exit1,total124s,0/43 executed post-build queries. All43 canonical MTJ exports remain UNVERIFIED; earlier22 accepted remain frozen. The final appendix gives the current e52 first-source identities, joint-jet price candidates and exact remaining early-uniform obligations. ExactTheorem1, unconditional PrescribedMetricTarget and full build remain OPEN.
+The existing MaterialTargetJets module now contains the owner-requested `SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor`, which carries the original selected intensity bound as `1 ≤` using the same witness. The old43 public heads are byte-for-byte preserved and project to their former strict conclusions; there are now44 public exports, all still UNVERIFIED. The earlier22 accepted items remain frozen. This source change awaits its44-name native gate. The last MTJ43 request7513865646 ended in SERVICE ERROR7514587766, with no normal lake exit or actual named query output; its Lean/query execution is UNKNOWN. Last actual own Lean remains7508189717→FAIL7508816366 at5deb4744, lake91.88s/exit1,total124s,0/43 executed queries. The final owner-floor appendix records the exact request, same-witness construction and remaining verification. The preceding mathematical candidates distinguish da084/b790 detached drafts from main. ExactTheorem1, unconditional PrescribedMetricTarget and full build remain OPEN.
 
 Current owned writes are exactly CriticalEmbedding/Endpoint/MaterialTargetJets.lean, CriticalEmbedding/ThirdBatch09/README.md and CriticalEmbedding/ThirdBatch09/dependencies.json. Older local blueprint/reuse/audit notes are historical; they are not extra current write claims. This window refines the existing shared DAG under the current Phase2.5 build-first directive and preserves all original owners.
 
@@ -11318,3 +11318,1409 @@ The concrete next edges remain inside the existing MTJ1 node:
 5. Preserve the original observation domain, original material track/width caps, both physical bands, offset-derivative slots and full observer-mask derivatives. The new scalar and geometric estimates do not replace those hypotheses.
 
 No source-only block is added to the accepted count, and no public export or shared graph node is added. The original three direct agents continue on these edges; no additional team, runtime, branch, automation or foreign path is created.
+
+
+## Original sheet mass, first-cutoff receipts and finite-label prices
+
+This mathematical candidate archive refines the same T3.09.MTJ1 node. Its28 candidate blocks add no Lean file or DAG node. The separate, explicitly owner-requested canonical floor extension is recorded in the following owner-floor appendix; it is the only new public export in this publication. The original three direct roles supplied and cross-checked the following local proof bodies. They are **UNCOMPILED SOURCE CANDIDATES**. At their drafting boundary the original43 canonical MTJ exports were unverified; the owner-floor extension below raises the current count to44 without changing acceptance.
+
+### Source and native boundaries
+
+The root read all three mathematical files at [D's fixed mathematical draft da084edd](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/da084edd8696433101d99054d49676d1c85954a2). This is a detached mathematical draft, not an adoption into current main. At main a6764440809b3be6495a79126f3ba3cf1d20801d, NativeSmoothedShapeElection.lean has 24,156 JavaScript characters and 377 split lines; the draft has 570,573 characters and 9,879 split lines. Draft NativeMeasuredSmoothedShape.lean has 933,044 characters/14,392 split lines, and NativePurchasedShapeHistory.lean has 503,796/8,442. Claims about the new first-flight program below refer to that fixed draft.
+
+The original own request 7513865646 remains terminal SERVICE ERROR7514587766: no normal lake exit, build log, or executed named type/axiom outputs were made available. Lean/query execution is unknown. There is no own pending or replacement request. The last actual own native result remains FAIL7508816366 for 7508189717 at 5deb4744, lake 91.88s/exit1, total124s, and zero of the 43 post-build queries executed. The last queue read through the public 10:53:07Z entry adds no new result. D's Sparse timeout7514624340 is also a service failure. Source review, main synchronization and this archive do not alter these conclusions.
+
+### Reuse corrections for the actual draft branch
+
+The earlier e52 ordinary weak-receipt analysis remains historical and branch-specific. In the current draft's actual anchored branch, HaarMenu already returns active/index, sheet_eq, arity_eq, mark_eq, column_eq, the same WindowReceipt and TemplateWindow. Election9528–9538 and9753/9791–9793 carry that same menu for the actual R.packet. It is incorrect to report missing early finite-book membership for this branch. Independent whole-Hessian/two-ground identities, required uniform prices and all native gates remain separate obligations.
+
+The draft's quarterGround1778–1798 and ofFirstBall1991–2013 directly construct the fixed bump with inner/outer radii1 and2, including cutSupport. Actual first_spatial_flight_program9570 uses ofFirstBall on the same N/P. Its result currently forgets the full function equality, even though the witness has it by rfl. The following two strong bodies and two old-body projections retain it without changing the room, window, sampling radius, laws, prescribed E₀.width, either flight band, or the once-chosen E₀. They replace neither quarterGround nor the older ordinary prepare factory. Each theorem retains its preceding include hh rawSmooth in. The old public heads remain exactly the original source heads.
+
+### First flight retains its original cutoff
+
+Complete strong local theorem body and head, reconstructed from draft9426–9597. The subtype packages the already-constructed room; the explicit semicolon after let R := cert.val fixes the dependent result's scope.
+
+```lean
+private theorem OriginalTerminalTemplates.Anchors.first_spatial_flight_program_with_cut (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
+    (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot : OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
+    (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h)) (hsf : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hds : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (hw : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    (L α₀:ℝ) (hα:0<α₀) (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout)
+    (positive:∀ Q:Vg,Q≠0→0<met Q Q)
+    (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (physical γ M₀ K₀ K₁ price ρ₁:ℝ) (hγ:0<γ) (hM:0≤M₀) (hK:0≤K₁) (hp:0≤price)
+    (floor:book.WholeHaarFloor δ₁ strength 3 physical) (value:book.WholeHaarPrice δ₁ 3 0 M₀)
+    (one:book.WholeHaarPrice δ₁ 3 1 price) (coordinate:anchors.CoordinateMargin physical γ)
+    (zeroJet:∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+      (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K₀)
+    (firstJet:∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+      (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
+    (allOrders:∀ J:ℕ,∃ fee>0,book.WholeHaarPrice δ₁ 3 J fee)
+    (geometry:MixedPriceGeometry atlas) (buy:∀ i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
+    (slopePos:0<αt) (slopeOne:αt≤1) :
+    ∃ scalar>0,∃ osc>0,(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*osc<γ/2 ∧
+    ∃ Kfast>0,∀ (stage m₁:ℕ) (par:PhysicalFeedbackParameters n stage) (K δread tol η b:ℝ), 0<η → η≤osc → 0<b → η+tol≤δread → δread≤δ₁/2 → δread≤ρ₁ →
+      let returns := nativeGridFeedbackDepth n stage
+      let J := quarticFeedbackBase m₁ returns (0:Fin 2).castSucc+3
+      (∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+        (originalCutoffBody atlas chart i) qFrame met (J+513) δread K) →
+      ∃ pJ>0,book.WholeHaarPrice δ₁ 3 J pJ ∧
+      let H:=max 1 (tol+Kfast+η)
+      let host:=max (max anchors.stemBudget (max H H)) 2
+      let columnFee:=(J.factorial:ℝ)*pJ*(1+((J:ℝ)+1)*host)^J
+      let readerFee:=‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*H)^J)
+      let slow:=max columnFee (max readerFee 1)
+      1≤slow ∧ ∃ unit:ℝ≥0,
+      ∃ entry>0,∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
+        (small:(terminalWidth:ℝ)≤1) (state:stateᶠ) (low:ℝ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
+        ((terminalWidth:ℝ)*αt) stage state →
+      PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ low stage (quarticFeedbackOrder m₁ returns) state →
+      (blocks.block stage).ε=blockExponent stage/2048 →
+      state.amplitude≤entry →
+      let i := rooms.chart a
+      let native := TransferAtlas.ofBufferedScalarAtlas atlas centers terminalWidth small
+      let e := native.chart i
+      let β := state.width*state.amplitude^(blocks.block stage).ε
+      let σ := (terminalWidth:ℝ)*αt
+      let Fn := installedPosition Fout state.position σ
+      let Din := originalTransferDemand g Fn σ state.amplitude
+      let pair := smoothedCorrectionPair (blocks.block stage).grade β native.part native.chart
+        native.cutoff state.position Din
+      let Fbar := installedPosition Fout pair.1 σ
+      let w₀ := fundedᶠ i (centers i) start
+      let V := w₀.point ⁻¹' roomBaseᶠ a
+      let w := workingShapeWindow w₀ V V
+      let frame := frameᶠ a i w
+      let f₀ := nativePosition (Fout ∘ (pull i)) (centers i) terminalWidth
+      let f₁ := nativePosition (Fbar ∘ (pull i)) (centers i) terminalWidth
+      let base := terminalCarrierFrame w frame
+      let strength₁ := terminalHeldStrength frame w.C
+      let moved := carrierTransportedFrame f₀ f₁ base
+      let actual := fun z => (moved z).comp (strength₁ z)
+      let field := originalSmoothedPolarOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+        (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+        (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) j₀ blocks a centers start small stage state
+      OriginalPolarColumnsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
+        (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
+      OriginalPolarInitialNormalsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
+        (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
+      ∀ y:Model,y∈V → ∀ xm:M,∀ hx:xm∈(extChartAt IM (chart i)).source,
+      centers i+(terminalWidth:ℝ) • y∈(extChartAt IM (chart i)).target →
+      (extChartAt IM (chart i)).symm (centers i+(terminalWidth:ℝ) • y)=xm →
+      OriginalTrueKernelNodes (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
+        (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth)
+        (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i xm hx (field y) (fderiv ℝ field y) →
+      let old:=originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
+        (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+        (terminalWidth:=terminalWidth) j₀ i a (centers i) y
+      let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
+        (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
+        (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
+      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wavelength:«ι»→(ℕ⊕ℕ)→ℝ),
+      let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
+        smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wavelength
+      let t:=(1+b)*state.amplitude^(blockExponent stage/2-par.β-par.η)
+      let source:=integerFeedbackStressRead j₀ ∘ chartTensorField e pair.2.val
+      ∃ cert : {R : OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (laws i) (bodies i) r xm //
+         R.ground.cut=((⟨1,2,one_pos,by norm_num⟩ : ContDiffBump (0:Model)) : Model→ℝ)},
+        let R := cert.val;
+        R.center=y ∧ R.radius=t/4 ∧ R.packet.window=Metric.ball y t ∧
+        R.normal.row y=field y ∧ fderiv ℝ R.normal.row y=fderiv ℝ field y ∧
+        Metric.closedBall R.center (2*R.radius)⊆CenteredGaussianMenu.sourceInterior site i ∧
+        (∀ (x:ℝ), (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          8*state.amplitude^(x/2-par.β)≤R.radius) ∧
+        ∃ menu:anchors.HaarMenu hx (stampᶠ (chart i) terminalWidth xm)
+          (kernelᶠ terminalWidth xm : Set (Old xm)) (seeds.basis a) R.packet,
+          Nonempty (menu.WindowReceipt anchors hx _ _ _ source) ∧
+          ∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
+            (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2),
+          W.domain=R.packet.window ∧ (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
+            WeightedJetBound J bslow Z (R.packet.templateRaw (menu.slots anchors hx _ _ _)) slow) ∧
+          R.active⊆site.obs i ∧ ((blocks.block stage).grade=Checks.outputGrade (blockExponent stage) →
+            R.packet.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J
+              ⟨Real.sqrt (state.amplitude^blockExponent stage),Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
+              scalar (unit:ℝ)) := by
+  obtain ⟨scalar,hscalar,osc,ho,change,Kfast,hfast,chooseRaw⟩:=anchors.first_gaussian_material_price
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
+    (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (terminalWidth:=terminalWidth) (blocks:=blocks) charts solve hs rangeχ marked imm rad geom rot
+    hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass physical γ M₀ K₀ K₁ price ρ₁
+    hγ hM hK hp floor value one coordinate zeroJet firstJet allOrders
+  refine ⟨scalar,hscalar,osc,ho,change,Kfast,hfast,?_⟩
+  intro stage m₁ par K δread tol η b hη ηle hb enough hhalf hread returns J bought
+  obtain ⟨pJ,hpJ,all,oneSlow,unit,entry,he,use⟩:=
+    chooseRaw stage m₁ K δread tol η b hη ηle hb enough hhalf hread bought
+  have thresh:=fixedSourceThreshold_spec (by norm_num:0≤(32:ℝ)) par.eta_pos hb
+  refine ⟨pJ,hpJ,all,?_⟩
+  intro H host columnFee readerFee slow
+  refine ⟨oneSlow,unit,min entry (fixedSourceThreshold 32 par.η b),lt_min he thresh.1,?_⟩
+  intro a ha centers start small state low standard highOrder exp paid i native e β σ Fn Din pair Fbar
+    w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
+    nodes old fast near phase wavelength site t source
+  have budget:=le_min_iff.mp paid
+  let coarse:=blockExponent stage
+  obtain ⟨ht,N,aff,stress,metN,val,der,P,window,original,graph,menu,receipt,W,observed,same,sign,rawJet,pricePlan⟩:=
+    use a ha centers start small state low standard highOrder exp budget.1 columns normals y hy
+      xm hx atChart atPoint nodes near par coarse par.η (Or.inl rfl) par.eta_pos.le (by linarith only [par.eta_pos])
+  have size:(1+b)*Real.sqrt (state.amplitude^(coarse-2*par.β-2*par.η))=t:=by
+    rw [gaussian_flight_wavelength state.positive]
+  rw [size] at ht window observed rawJet
+  have chartBack:(site.chart i).symm y=xm:=by
+    change (atlas.chart i).symm (centers i+(terminalWidth:ℝ) • y)=xm
+    exact (congrArg (fun e:PartialEquiv M Model=>e.symm (centers i+(terminalWidth:ℝ) • y)) (charts i)).trans atPoint
+  have sourceBall:Metric.closedBall y (t/2)⊆CenteredGaussianMenu.sourceInterior site i:=
+    observed_flight_ball_source site chart charts buy i ht observed
+  let room:=OriginalSpatialSiteRoom.ofFirstBall (site:=site) (i:=i) N P chartBack stress metN
+    menu.radius original (fun j=>isHaar i _ _) (fun j=>compact i _ _) t ht window sourceBall
+    (fun z hz=>sign z (by rwa [same]))
+  have cash:state.amplitude^par.η*32≤b:=by
+    simpa only [one_mul,pow_one] using
+      thresh.2.2 state.amplitude 1 state.positive budget.2 one_pos le_rfl 1 le_rfl 32 (by norm_num) le_rfl
+  have prices (x:ℝ) (band:x=coarse ∨ x=coarse+2*par.β):8*state.amplitude^(x/2-par.β)≤t/4:=by
+    have cmp:coarse≤x:=by rcases band with h|h <;> rw [h] <;> linarith only [par.beta_pos]
+    have smaller:=Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le
+      (show coarse/2-par.β≤x/2-par.β by linarith)
+    have prod:state.amplitude^(coarse/2-par.β-par.η)*state.amplitude^par.η=state.amplitude^(coarse/2-par.β):=by
+      rw [←Real.rpow_add state.positive]
+      congr 1
+      ring
+    have scaled:=mul_le_mul_of_nonneg_left cash
+      (Real.rpow_nonneg state.positive.le (coarse/2-par.β-par.η))
+    rw [←mul_assoc,prod] at scaled
+    change 8*state.amplitude^(x/2-par.β)≤(1+b)*state.amplitude^(coarse/2-par.β-par.η)/4
+    nlinarith only [scaled,smaller,Real.rpow_nonneg state.positive.le (coarse/2-par.β-par.η)]
+  have collar:Metric.closedBall y (2*(t/4))⊆CenteredGaussianMenu.sourceInterior site i:=by
+    rwa [show 2*(t/4)=t/2 by ring]
+  have activeObs:room.active⊆site.obs i:=by
+    intro z hz
+    have inside:z∈Metric.closedBall y (2*t):=
+      (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith only [ht]:t/4≤2*t))) hz
+    exact (observed inside).1
+  exact ⟨⟨room,rfl⟩,rfl,rfl,window,val,der,collar,prices,menu,receipt,W,same,rawJet,activeObs,
+    pricePlan geometry slopePos slopeOne par.β par.beta_pos.le par.fine_width phase wavelength⟩
+```
+
+### First partition retains the same cutoff receipt
+
+Complete strong local theorem, reconstructed from9603–9793. get xm is chosen once, R is that choice's value, and the original exists_reached_gaussian_partition_with_width R call is unchanged. The equality travels beside the existing center/radius/window facts.
+
+```lean
+private theorem OriginalTerminalTemplates.Anchors.first_spatial_partition_with_cut (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hs : 1≤strength) (rangeχ : ∀ h,Set.range (χ h)⊆Icc 0 1)
+    (marked : ∀ h,tsupport (d h)⊆interior {x | χ h x=1})
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (rad : ℝ)
+    (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot : OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
+    (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h)) (hsf : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hds : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (hw : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
+    (L α₀:ℝ) (hα:0<α₀) (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout)
+    (positive:∀ Q:Vg,Q≠0→0<met Q Q)
+    (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (physical γ M₀ K₀ K₁ price ρ₁:ℝ) (hγ:0<γ) (hM:0≤M₀) (hK:0≤K₁) (hp:0≤price)
+    (floor:book.WholeHaarFloor δ₁ strength 3 physical) (value:book.WholeHaarPrice δ₁ 3 0 M₀)
+    (one:book.WholeHaarPrice δ₁ 3 1 price) (coordinate:anchors.CoordinateMargin physical γ)
+    (zeroJet:∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+      (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K₀)
+    (firstJet:∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+      (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
+    (allOrders:∀ J:ℕ,∃ fee>0,book.WholeHaarPrice δ₁ 3 J fee)
+    (geometry:MixedPriceGeometry atlas) (buy:∀ i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
+    (slopePos:0<αt) (slopeOne:αt≤1) :
+    ∃ scalar>0,∃ osc>0,(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*osc<γ/2 ∧
+    ∃ Kfast>0,∀ (stage m₁:ℕ) (par:PhysicalFeedbackParameters n stage) (K δread tol η b:ℝ), 0<η → η≤osc → 0<b → η+tol≤δread → δread≤δ₁/2 → δread≤ρ₁ →
+      let returns := nativeGridFeedbackDepth n stage
+      let J := quarticFeedbackBase m₁ returns (0:Fin 2).castSucc+3
+      (∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+        (originalCutoffBody atlas chart i) qFrame met (J+513) δread K) →
+      ∃ pJ>0,book.WholeHaarPrice δ₁ 3 J pJ ∧
+      let H:=max 1 (tol+Kfast+η)
+      let host:=max (max anchors.stemBudget (max H H)) 2
+      let columnFee:=(J.factorial:ℝ)*pJ*(1+((J:ℝ)+1)*host)^J
+      let readerFee:=‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*H)^J)
+      let slow:=max columnFee (max readerFee 1)
+      1≤slow ∧ ∃ unit:ℝ≥0,
+      ∃ entry>0,∀ (starts:«ι»→Model→Local) (request:ℕ→ℝ) (guard:ℝ) (hg:0<guard),
+      (∀ a∈rooms.centers,∀ center:Model,let i:=rooms.chart a
+        OriginalPolarInitialNormalsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+          (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
+          (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a center (starts i center) ∧
+        OriginalPolarColumnsAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+          (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
+          (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a center (starts i center)) →
+      OriginalRoomSignedIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+        (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+        (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
+        (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+        j₀ basis₀ met eb chart laws bodies r request guard hg starts L α₀ tol true →
+      ∃ slot:M→M,(∀ xm,slot xm∈rooms.centers) ∧ ∀ centers:«ι»→Model,
+      ∃ small:(terminalWidth:ℝ)≤1,∃ caps:ℕ→ℝ,
+      (∀k,0<caps k ∧ caps k≤request k) ∧ caps 0=request 0 ∧
+      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg ∧
+      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg ∧
+      ∀ (state:stateᶠ),
+        PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:ℝ)*αt) stage state →
+        state.amplitude≤installedQuarticAmplitude atlas blocks request guard hg →
+        state.amplitude≤finiteExitCap atlas blocks caps guard hg stage →
+        ‖state.low atlas centers terminalWidth‖≤guard →
+        PhysicalCorrectionOrderAt atlas centers terminalWidth blocks.block g Fout αt L α₀ guard stage
+          (quarticFeedbackOrder m₁ returns) state →
+        (blocks.block stage).ε=blockExponent stage/2048 → state.amplitude≤entry →
+        ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wavelength:«ι»→(ℕ⊕ℕ)→ℝ),
+        let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
+          smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wavelength
+        let t:=(1+b)*state.amplitude^(blockExponent stage/2-par.β-par.η)
+        let own:=fun xm:M=>rooms.chart (slot xm)
+        ∃ centersOn:M→Model,∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (laws (own xm)) (bodies (own xm)) r xm,
+        ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun xm=>(R xm).radius/2) ∧
+          (∀ xm,(R xm).center=centersOn xm ∧ (R xm).radius=t/4 ∧ (R xm).packet.window=Metric.ball (centersOn xm) t ∧
+             (R xm).ground.cut=((⟨1,2,one_pos,by norm_num⟩ : ContDiffBump (0:Model)) : Model→ℝ)) ∧
+          (∀(order:ℕ) (x:ℝ),(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+            Real.sqrt (state.amplitude^x)≤1 ∧ ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
+          (((blocks.block stage).grade=Checks.outputGrade (blockExponent stage)) →
+            ∀ (order:ℕ) (i:↥E₀.labels),let N:=E₀.equation R i;let A:=E₀.cover R i;let G:=E₀.gaussian R order i
+              let v:{s:ℝ//0<s}:=⟨Real.sqrt (state.amplitude^blockExponent stage),
+                Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
+              ForcingJet J v N.domain (N.domain∩site.obs (own i.val))
+                (N.materialMeanDifference A (E₀.table R order i) site.demand scalar 0) (unit:ℝ) ∧
+              ∀ (a:Fin (R i.val).packet.count) (z:N.domain),
+                0<(E₀.sharedTargets R order scalar 0).intensities R E₀ 0 scalar i z
+                  (G.labels z a).1 (G.labels z a).2) ∧
+          ∀xm:M,let a:=slot xm;let i:=own xm;let y:=centersOn xm
+            let old:=originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names)
+              (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray)
+              (q:=q) (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a (centers i) y
+            let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+              (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray)
+              (q:=q) (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
+            ∃ hx:xm∈(extChartAt IM (chart i)).source,
+              ∃ menu:anchors.HaarMenu hx (stampᶠ (chart i) terminalWidth xm)
+                (kernelᶠ terminalWidth xm:Set (Old xm)) (seeds.basis a) (R xm).packet,
+                Nonempty (menu.WindowReceipt anchors hx _ _ _
+                  (integerFeedbackStressRead j₀ ∘ chartTensorField (site.chart i) site.demand.val)) ∧
+                ∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
+                  (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2),
+                W.domain=(R xm).packet.window ∧ (∀ bslow:{u:ℝ//0<u},(bslow:ℝ)≤2*t →
+                  ∀ Z⊆W.domain,WeightedJetBound J bslow Z
+                    ((R xm).packet.templateRaw (menu.slots anchors hx _ _ _)) slow) ∧
+                (R xm).active⊆site.obs i ∧ ((blocks.block stage).grade=Checks.outputGrade (blockExponent stage) →
+                  (R xm).packet.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J
+                    ⟨Real.sqrt (state.amplitude^blockExponent stage),Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
+                    scalar (unit:ℝ)) := by
+  classical
+  obtain ⟨scalar,hscalar,osc,ho,motion,Kfast,hfast,chooseFirst⟩:=anchors.first_spatial_flight_program_with_cut
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
+    (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (terminalWidth:=terminalWidth) (blocks:=blocks) charts solve hs rangeχ marked imm rad geom rot
+    hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass physical γ M₀ K₀ K₁ price ρ₁
+    hγ hM hK hp floor value one coordinate zeroJet firstJet allOrders geometry buy slopePos slopeOne
+  refine ⟨scalar,hscalar,osc,ho,motion,Kfast,hfast,?_⟩
+  intro stage m₁ par K δread tol η b hη ηle hb enough hhalf hread returns J bought
+  obtain ⟨pJ,posJ,all,oneSlow,unit,entry,he,each⟩:=
+    chooseFirst stage m₁ par K δread tol η b hη ηle hb enough hhalf hread bought
+  refine ⟨pJ,posJ,all,?_⟩
+  intro H host columnFee readerFee slow
+  refine ⟨oneSlow,unit,entry,he,?_⟩
+  intro starts request guard hg initials signed
+  obtain ⟨slot,hslot,states⟩:=signed
+  refine ⟨slot,fun xm=>(hslot xm).1,?_⟩
+  intro centers
+  obtain ⟨small,caps,capsPos,capsZero,firstBudget,reference,points⟩:=states centers
+  refine ⟨small,caps,capsPos,capsZero,firstBudget,reference,?_⟩
+  intro state standard amplitude withinBudget low highOrder exp paid phase wavelength site t own
+  choose y coord hx reached using points
+  let get (xm:M) :=
+    let a:=slot xm
+    let i:=own xm
+    have member:a∈rooms.centers:=(hslot xm).1
+    have target:centers i+(terminalWidth:ℝ) • y xm∈(extChartAt IM (chart i)).target:=by
+      rw [coord xm]
+      simpa only [show (atlas.chart i) xm=(extChartAt IM (chart i)) xm from
+        congrArg (fun e:PartialEquiv M Model=>e xm) (charts i)] using (extChartAt IM (chart i)).map_source (hx xm)
+    have back:(extChartAt IM (chart i)).symm (centers i+(terminalWidth:ℝ) • y xm)=xm:=by
+      rw [coord xm,show (atlas.chart i) xm=(extChartAt IM (chart i)) xm from
+        congrArg (fun e:PartialEquiv M Model=>e xm) (charts i)]
+      exact (extChartAt IM (chart i)).left_inv (hx xm)
+    have inner:centers i+(terminalWidth:ℝ) • y xm∈roomBaseᶠ a:=by
+      rw [coord xm]
+      exact (hslot xm).2
+    have info:=reached xm stage state standard amplitude withinBudget low
+    have cols:=initials a member (centers i)
+    each a member centers (starts i (centers i)) small state guard standard highOrder exp paid
+      cols.2 cols.1 (y xm) inner xm (hx xm) target back info.2.1.2 info.2.2 phase wavelength
+  let R:=fun xm:M=>(get xm).choose.val
+  have report (xm:M):=(get xm).choose_spec
+  obtain ⟨E₀,kept⟩:=exists_reached_gaussian_partition_with_width R
+  refine ⟨y,R,E₀,kept,?_,?_,?_,?_⟩
+  · intro xm
+    exact ⟨(report xm).1,(report xm).2.1,(report xm).2.2.1,(get xm).choose.property⟩
+  · intro order x band
+    have lower:0<x:=by rcases band with h|h <;> rw [h] <;> linarith only [blockExponent_pos stage,par.beta_pos]
+    have done:Real.sqrt (state.amplitude^x)≤1:=by
+      rw [Real.sqrt_eq_rpow,←Real.rpow_mul state.positive.le]
+      exact Real.rpow_le_one state.positive.le state.small.le (by positivity)
+    refine ⟨done,?_⟩
+    intro i a
+    have full:∀j:↥E₀.labels,Metric.closedBall (R j.val).center (2*(R j.val).radius)⊆
+        CenteredGaussianMenu.sourceInterior site (own j.val):=fun j=>(report j.val).2.2.2.2.2.1
+    obtain ⟨capEq,cut,_⟩:=E₀.band_geometry_on_original_balls R order kept full i a
+    have price:=((report i.val).2.2.2.2.2.2.1) x band
+    have dLe:Real.sqrt (state.amplitude^x)≤state.amplitude^(x/2-par.β):=by
+      rw [Real.sqrt_eq_rpow,←Real.rpow_mul state.positive.le]
+      apply Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le
+      linarith only [par.beta_pos]
+    have capOk:state.amplitude^(x/2-par.β)≤((E₀.gaussian R order i).plan a).tube.cap:=by
+      rw [capEq]
+      linarith only [price]
+    have offset:=mul_le_mul_of_nonneg_left cut (Real.rpow_nonneg state.positive.le (x/2-par.β))
+    refine ⟨done,dLe.trans capOk,capOk,?_⟩
+    rw [congrFun kept i.val]
+    nlinarith only [offset,price]
+  · intro grade order i N A G v
+    obtain ⟨center,rad,win,val,der,collar,price,menu,receipt,W,eq,cost,obs,pricePlan⟩:=report i.val
+    let part:=materialChartPart (site.chart (own i.val)) (E₀.part i)
+    have actual:=(R i.val).divided_material_price part (E₀.charts i).1 (E₀.charts i).2.1
+      (E₀.charts i).2.2.1 (menu.slots anchors (hx i.val) _ _ _) order J v scalar (unit:ℝ) (pricePlan grade)
+    refine ⟨actual.1,?_⟩
+    intro a z
+    change 0<(A z).selected 0 scalar (N.readGlobalMeanTensor (E₀.sharedTargets R order scalar 0).tensorField z.val)
+      (G.labels z a).1 (G.labels z a).2
+    rw [E₀.sharedTargets_zero R order scalar]
+    exact actual.2.1 z (obs z.property) a rfl
+  · intro xm a i yy old fast
+    obtain ⟨center,rad,win,val,der,collar,price,menu,receipt,W,eq,cost,obs,pricePlan⟩:=report xm
+    exact ⟨hx xm,menu,receipt,W,eq,cost,obs,pricePlan⟩
+```
+
+### Old flight body forgets only the new equality
+
+Keep the exact original public head9426–9538 and replace only its body by this21-line body. Its parameter prefix is copied from9710–9724; the original local lets site/t/source are introduced, not supplied as extra arguments.
+
+```lean
+  classical
+  obtain ⟨scalar,hscalar,osc,ho,motion,Kfast,hfast,chooseFirst⟩:=anchors.first_spatial_flight_program_with_cut
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
+    (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (terminalWidth:=terminalWidth) (blocks:=blocks) charts solve hs rangeχ marked imm rad geom rot
+    hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass physical γ M₀ K₀ K₁ price ρ₁
+    hγ hM hK hp floor value one coordinate zeroJet firstJet allOrders geometry buy slopePos slopeOne
+  refine ⟨scalar,hscalar,osc,ho,motion,Kfast,hfast,?_⟩
+  intro stage m₁ par K δread tol η b hη ηle hb enough hhalf hread returns J bought
+  obtain ⟨pJ,posJ,all,oneSlow,unit,entry,he,each⟩:=
+    chooseFirst stage m₁ par K δread tol η b hη ηle hb enough hhalf hread bought
+  refine ⟨pJ,posJ,all,?_⟩
+  intro H host columnFee readerFee slow
+  refine ⟨oneSlow,unit,entry,he,?_⟩
+  intro a ha centers start small state low standard highOrder exp paid i native e β σ Fn Din pair Fbar
+    w₀ V w frame f₀ f₁ base strength₁ moved actual field columns normals y hy xm hx atChart atPoint
+    nodes old fast near phase wavelength site t source
+  obtain ⟨cert,allRoom⟩ := each a ha centers start small state low standard highOrder exp paid
+    columns normals y hy xm hx atChart atPoint nodes near phase wavelength
+  exact ⟨cert.val,allRoom⟩
+```
+
+### Old partition body forgets only the new equality
+
+Keep the exact original public head9603–9709 and replace only its body. The original R, E₀, width, menu reports and tailPay remain the same values.
+
+```lean
+  classical
+  obtain ⟨scalar,hscalar,osc,ho,motion,Kfast,hfast,chooseFirst⟩:=anchors.first_spatial_partition_with_cut
+    (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
+    (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (terminalWidth:=terminalWidth) (blocks:=blocks) charts solve hs rangeχ marked imm rad geom rot
+    hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass physical γ M₀ K₀ K₁ price ρ₁
+    hγ hM hK hp floor value one coordinate zeroJet firstJet allOrders geometry buy slopePos slopeOne
+  refine ⟨scalar,hscalar,osc,ho,motion,Kfast,hfast,?_⟩
+  intro stage m₁ par K δread tol η b hη ηle hb enough hhalf hread returns J bought
+  obtain ⟨pJ,posJ,all,oneSlow,unit,entry,he,each⟩:=
+    chooseFirst stage m₁ par K δread tol η b hη ηle hb enough hhalf hread bought
+  refine ⟨pJ,posJ,all,?_⟩
+  intro H host columnFee readerFee slow
+  refine ⟨oneSlow,unit,entry,he,?_⟩
+  intro starts request guard hg initials signed
+  obtain ⟨slot,hslot,states⟩ := each starts request guard hg initials signed
+  refine ⟨slot,hslot,?_⟩
+  intro centers
+  obtain ⟨small,caps,capsPos,capsZero,firstBudget,reference,use⟩ := states centers
+  refine ⟨small,caps,capsPos,capsZero,firstBudget,reference,?_⟩
+  intro state standard amplitude withinBudget low highOrder exp paid phase wavelength site t own
+  obtain ⟨ctr,R,E₀,kept,geometry,tailPay⟩ :=
+    use state standard amplitude withinBudget low highOrder exp paid phase wavelength
+  refine ⟨ctr,R,E₀,kept,?_,tailPay⟩
+  intro xm
+  obtain ⟨center,rad,window,_⟩ := geometry xm
+  exact ⟨center,rad,window⟩
+```
+
+### Actual scalar density and named prices
+
+For the same actual stage j, write scalarX = geo.extendedSelected j C (H₁.chartRead i) and sheet = (R i.val).packet.density a. Draft coefficient_unit_density8532 and unitPacket_cylinder8577 prove row.density(θ,(s,x)) = sheet * scalarX x for every real width s. The original raw mark retains weight1 on the same open geometric germ; this is not a claim that a sum of s^j history terms is width-independent.
+
+The next fixed-geometry block records the exact original offset/response and historical-reader price interfaces. Its fixed-geometry purchase alone is not early across states. The following finite-layout block supplies a separate early purchase for m≤J from the actual template margin and raw jet receipt. The old stage0 read uses the original fixedStressRead and target tensor price; successor chart reads use the same previousMaterialRows germ. No history price is silently widened from K to the whole active room.
+
+### Fixed-geometry named scalar and joint-width bound
+
+Context: chartData/G/row/geo/sheet/scalarX/σθ/germ are exactly the same actual-density objects from the preceding appendix; 0<v≤1, hHist is WeightedJetBound m v K (H₁.chartRead i) Hfee. This block preserves the closed K and the actual whole germ; C0/Cu here are a fixed-run fallback until replaced by the finite-layout purchase below.
+
+```lean
+  let K := Metric.closedBall (R i.val).center (E₀.width i.val)
+  have inside : K ⊆ chartData.domain := (E₀.buffer i.val).2.trans Set.inter_subset_left
+  obtain ⟨C₀,Cᵤ,_,_,buy⟩ := geo.exists_compact_native_selection_prices K
+    (isCompact_closedBall _ _) (inside.trans geo.contains) m
+  obtain ⟨off,resp⟩ := buy v hv1
+  let broad : ℝ := if j=0 then C else 0
+  let H := H₁.chartRead i
+  let nameFee : ℝ := |broad|*C₀ + (2:ℝ)^m*Cᵤ*Hfee
+  have Hsmooth : ContDiff ℝ ∞ H := H₁.smooth i
+  have localOff : ForcingJet m v chartData.domain K geo.offset C₀ :=
+    ⟨off.smooth.mono geo.contains,off.budget.1.mono geo.contains,off.budget.2⟩
+  have localResp : ForcingJet m v chartData.domain K geo.response Cᵤ :=
+    ⟨resp.smooth.mono geo.contains,resp.budget.1.mono geo.contains,resp.budget.2⟩
+  have paidOff : ForcingJet m v chartData.domain K geo.extendedOffset C₀ :=
+    ForcingJet.congr chartData.openDomain inside localOff (fun x hx ↦ by
+      change geo.cutoff x * geo.offset x = geo.offset x
+      rw [geo.plateau x hx,one_mul])
+  have paidResp : ForcingJet m v chartData.domain K geo.extendedResponse Cᵤ :=
+    ForcingJet.congr chartData.openDomain inside localResp (fun x hx ↦ by
+      change geo.cutoff x • geo.response x = geo.response x
+      rw [geo.plateau x hx,one_smul])
+  have app := weighted_jet_apply geo.extendedResponse H chartData.openDomain
+    geo.extendedResponse_smooth.contDiffOn Hsmooth.contDiffOn inside v m paidResp.budget.2 hHist
+  have appReg : ContDiff ℝ ∞ (fun x ↦ geo.extendedResponse x (H x)) :=
+    geo.extendedResponse_smooth.clm_apply Hsmooth
+  have appJet : ForcingJet m v chartData.domain K (fun x ↦ geo.extendedResponse x (H x))
+      ((2:ℝ)^m*Cᵤ*Hfee) := ⟨appReg.contDiffOn,appReg.contDiffOn.of_le (by simp),app⟩
+  have paidSelected : ForcingJet m v chartData.domain K scalarX nameFee :=
+    ForcingJet.add chartData.openDomain inside (ForcingJet.scale chartData.openDomain inside broad paidOff) appJet
+  let phi (x : Model) : ℝ := sheet*scalarX x
+  have hSheet : 0 ≤ sheet := ((R i.val).packet.density a).property
+  have phiReg : ContDiff ℝ ∞ phi :=
+    contDiff_const.mul (geo.extendedSelected_smooth j C H Hsmooth)
+  have paidPhi : ForcingJet m v chartData.domain K phi (sheet*nameFee) := by
+    simpa only [abs_of_nonneg hSheet] using (ForcingJet.scale chartData.openDomain inside sheet paidSelected)
+  let pr : (ℝ×Model) →L[ℝ] Model := ContinuousLinearMap.snd ℝ ℝ Model
+  have onePr : ‖pr‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro p
+    change ‖p.2‖ ≤ 1*‖p‖
+    simpa only [one_mul,Prod.norm_def] using (le_max_right ‖p.1‖ ‖p.2‖)
+  have mixedPaid : WeightedJetBound m v ((Prod.snd : ℝ×Model→Model) ⁻¹' K) σθ (sheet*nameFee) := by
+    refine ⟨paidPhi.budget.2.1,?_⟩
+    intro k hk p hp
+    rw [((germ p (inside hp)).iteratedFDeriv ℝ k).eq_of_nhds]
+    have slice : ‖iteratedFDeriv ℝ k (fun q : ℝ×Model ↦ phi q.2) p‖ ≤
+        ‖iteratedFDeriv ℝ k phi p.2‖ := by
+      simpa only [zero_add] using material_affine_slice_bound phi phiReg (0:Model) pr onePr p k
+    exact (mul_le_mul_of_nonneg_left slice (pow_nonneg v.property.le k)).trans
+      (paidPhi.budget.2.2 k hk p.2 hp)
+```
+
+### Same successor history read on the original closed ball
+
+Use the same K, chartData and buffer inclusion. attained_previous_prices is an actual fixed-run supplier, not by itself a uniform early supplier. Initial history instead uses the original tensor price and fixedStressRead identity.
+
+```lean
+  obtain ⟨fees,feesNonneg,price⟩ := E₀.attained_previous_prices R order p m C
+  have stagePaid (l : Fin p) : WeightedJetBound m v K
+      ((E₀.sharedTargets R order C (l.val+1)).chartRead i) (fees l) := by
+    refine ⟨feesNonneg l,?_⟩
+    intro k hk x hx
+    have idRead : (E₀.sharedTargets R order C (l.val+1)).chartRead i =ᶠ[𝓝 x]
+        E₀.previousMaterialRows R order C l.val i :=
+      (chartData.openDomain.mem_nhds (inside hx)).mono (fun y hy ↦ E₀.succ_read_previous R order l.val C i hy)
+    rw [(idRead.iteratedFDeriv ℝ k).eq_of_nhds]
+    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ v.property.le hv1)).trans
+      (price i l k hk x hx)
+```
+
+### Early per-label purchase over the original finite layouts
+
+This generic body belongs inside the existing MTJ module, where its private helpers are visible. Context: {T}[Fintype T], I:T→Type* with each I t finite, count/dim:∀t,I t→ℕ, slot:∀t(a:I t),Fin(count t a), Cov=StrongDual ℝ S, gamma>0, 1≤slow. For the actual draft take T=anchors.Layout, I=anchors.TemplateLabels, and the existing templateCount/templateDim/templateSlot. Kt is the original norm/margin compact set, Mraw=max M₀(max(‖met.symm.toContinuousLinearMap‖*K₀)1)+1 and gamma=γ/2. The sum over all (layout,label) is finite and may be empty. This buys before raw, H, C, v and state; m is at most the actually purchased J.
+
+```lean
+  classical
+  let Kt (t : T) := MTJUniform.marginSet (V := Cov) (count t) (dim t) Mraw gamma
+  let Ot (t : T) := MTJUniform.signedSet (V := Cov) (count t) (dim t)
+  let off (t : T) (a : I t) := MTJUniform.weight (V := Cov) (dim := dim t) (slot t) a
+  let rsp (t : T) (a : I t) := MTJUniform.response (V := Cov) (dim := dim t) (slot t) a
+  have op (t : T) : IsOpen (Ot t) := MTJUniform.signedSet_open (V := Cov) (count t) (dim t) (slot t)
+  have ck (t : T) : IsCompact (Kt t) := MTJUniform.marginSet_compact (V := Cov) (count t) (dim t) Mraw gamma
+  have into (t : T) : Kt t ⊆ Ot t := MTJUniform.marginSet_subset (V := Cov) (count t) (dim t) Mraw gamma hg
+  let buy0 (p : (t : T) × I t) :=
+    exists_native_material_pullback_price n m (op p.1) (ck p.1) (into p.1)
+      (off p.1 p.2) (MTJUniform.weight_smooth (V := Cov) (count p.1) (dim p.1) (slot p.1) p.2) slow oneSlow
+  let buyU (p : (t : T) × I t) :=
+    exists_native_material_pullback_price n m (op p.1) (ck p.1) (into p.1)
+      (rsp p.1 p.2) (MTJUniform.response_smooth (V := Cov) (count p.1) (dim p.1) (slot p.1) p.2) slow oneSlow
+  let c0 (p : (t : T) × I t) : ℝ := (buy0 p).choose
+  let cu (p : (t : T) × I t) : ℝ := (buyU p).choose
+  have h0 (p : (t : T) × I t) : 0 ≤ c0 p := (buy0 p).choose_spec.1
+  have hu (p : (t : T) × I t) : 0 ≤ cu p := (buyU p).choose_spec.1
+  let C0 := ∑ p : (t : T) × I t, c0 p
+  let Cu := ∑ p : (t : T) × I t, cu p
+  have nonneg0 : 0 ≤ C0 := Finset.sum_nonneg (fun p _ ↦ h0 p)
+  have nonnegU : 0 ≤ Cu := Finset.sum_nonneg (fun p _ ↦ hu p)
+  have paid (t : T) (a : I t) (U : Set (E n)) (opened : IsOpen U)
+      (v : {r : ℝ // 0 < r}) (raw : E n → MTJUniform.Cfg Cov (count t) (dim t))
+      (sraw : ContDiffOn ℝ ∞ raw U) (qual : MapsTo raw U (Kt t))
+      (jets : ∀ k : ℕ, 1 ≤ k → k ≤ m → ∀ z ∈ U, (v : ℝ)^k * ‖iteratedFDeriv ℝ k raw z‖ ≤ slow) :
+      ForcingJet m v U U (off t a ∘ raw) C0 ∧ ForcingJet m v U U (rsp t a ∘ raw) Cu := by
+    let p : (t : T) × I t := ⟨t,a⟩
+    have l0 : c0 p ≤ C0 := Finset.single_le_sum (fun b _ ↦ h0 b) (Finset.mem_univ p)
+    have lu : cu p ≤ Cu := Finset.single_le_sum (fun b _ ↦ hu b) (Finset.mem_univ p)
+    exact ⟨((buy0 p).choose_spec.2 U opened v v le_rfl raw sraw qual jets).increase l0,
+      ((buyU p).choose_spec.2 U opened v v le_rfl raw sraw qual jets).increase lu⟩
+```
+
+The private names MTJUniform.Cfg/weight/response/signedSet/marginSet and exists_native_material_pullback_price cannot be called from Election by spelling those names. The late blocks consume the transparent functions and paid contract above. A cross-module implementation must either expose that precise result after the frozen core gate, or use the existing public nativeMeanOffset_smoothOn/nativeMeanResponse_smoothOn, exists_compact_coefficient_jet_price and weighted_spatial_operator_comp_price in the owning module. The latter public composition price is m! A(1+(m+1)slow)^m. Neither route inverts the aggregate PhysicalMeanPrice conclusion. No explicit polynomial dependence on 1/gamma is asserted.
+
+### The actual layout and raw template consume the purchase
+
+In the draft's actual first partition, P=R.packet and W is the returned TemplateWindow with Wdom:W.domain=P.window; rawJets is its original purchased J-order table. named:Fin P.count, hmJ:m≤J. Specialize the transparent early functions/paid contract above; do not import private MTJ names into D. The two Nonempty instances arise only after an actual label is supplied. TemplateLabels uses Fin(Fintype.card active), so no unproved cardinality coercion is inserted.
+
+```lean
+  let layout : anchors.Layout := ⟨idx, menu.active⟩
+  let slots := menu.slots anchors hx stamp kernel frames
+  let a : anchors.TemplateLabels layout := slots.symm named
+  have ha : slots a = named := slots.apply_symm_apply named
+  letI : Nonempty (Fin P.count) := ⟨named⟩
+  letI : Nonempty (anchors.TemplateLabels layout) := ⟨a⟩
+  have activeIn : R.active ⊆ W.domain := by rw [Wdom]; exact R.subset
+  let raw := P.templateRaw slots
+  have qual : MapsTo raw R.active (Kt layout) := fun z hz ↦
+    ⟨W.cost z (activeIn hz), W.margin z (activeIn hz)⟩
+  have models := paid layout a R.active Metric.isOpen_ball v raw
+    (W.regular.mono activeIn) qual
+    (fun k _ hk z hz ↦ (rawJets v fit R.active activeIn).2 k (hk.trans hmJ) z hz)
+  let rd := nativeMeanGraphRead R.normal P.graph P.coordinates
+  let vv (z : Model) (k : anchors.TemplateLabels layout) := P.vector z (slots k)
+  let model0 (z : Model) := Real.exp (inner ℝ (vv z a) (matrixExponentialMomentInverse (vv z) 0))
+  let modelU (z : Model) := (1:ℝ)^2 • (innerSL ℝ (vv z a)).comp ((matrixExponentialHessian (vv z) 0).inverse.comp (rd z))
+  change ForcingJet m v R.active R.active model0 C0 ∧ ForcingJet m v R.active R.active modelU Cu at models
+  let geo := R.selectedGeometry part₀ regular cc inside order named
+  have signed (z : Model) (hz:z∈R.active) : ∀ u:CriticalEmbedding.E n, u≠0 → ∃k, 0<inner ℝ (P.vector z k) u := geo.signed z (geo.contains hz)
+```
+
+### Original reindexing identifies the actual selected functions
+
+The public isometric-reindex identities use the same slots and the identity isometry. gate=1 is used only on the actual active open ball, where the original plateau supplies a neighborhood equality. These identities do not change the fields or the original physical labels.
+
+```lean
+  have same0 : EqOn geo.extendedOffset model0 R.active := by
+    intro z hz
+    have gate := (R.ground.plateau z (subset_closure hz)).eq_of_nhds
+    have re := mean_positive_weight_isometric_reindex (P.vector z)
+      (LinearIsometryEquiv.refl ℝ (CriticalEmbedding.E n)) slots (signed z hz) a
+    change model0 z = Real.exp (inner ℝ (P.vector z (slots a))
+      (matrixExponentialMomentInverse (P.vector z) 0)) at re
+    change R.ground.gate z * ((1:ℝ)^2 * Real.exp (inner ℝ (P.vector z named)
+      (matrixExponentialMomentInverse (P.vector z) 0))) = model0 z
+    simpa only [gate, ha, one_pow, one_mul] using re.symm
+  have sameU : EqOn geo.extendedResponse modelU R.active := by
+    intro z hz
+    apply ContinuousLinearMap.ext
+    intro H
+    have gate := (R.ground.plateau z (subset_closure hz)).eq_of_nhds
+    have re := mean_gram_coefficient_isometric_reindex (P.vector z)
+      (LinearIsometryEquiv.refl ℝ (CriticalEmbedding.E n)) slots (signed z hz) (rd z H) a
+    change inner ℝ (vv z a) ((matrixExponentialHessian (vv z) 0).inverse (rd z H)) =
+      inner ℝ (P.vector z (slots a)) ((matrixExponentialHessian (P.vector z) 0).inverse (rd z H)) at re
+    change R.ground.gate z * ((1:ℝ)^2 * inner ℝ (P.vector z named)
+      ((matrixExponentialHessian (P.vector z) 0).inverse (rd z H))) =
+      (1:ℝ)^2 * inner ℝ (vv z a) ((matrixExponentialHessian (vv z) 0).inverse (rd z H))
+    simpa only [gate, ha, one_pow, one_mul] using re.symm
+  have sold0 := ForcingJet.congr Metric.isOpen_ball Set.Subset.rfl models.1 same0
+  have soldU := ForcingJet.congr Metric.isOpen_ball Set.Subset.rfl models.2 sameU
+```
+
+### Restrict prices to the history's actual carrier
+
+For the real history take Z=K=closedBall R.center E₀.width with sub z hz=((E₀.buffer i.val).2 hz).1. H_j is the same sharedTargets chartRead. Its existing global smoothness and K-only weighted budget give hist; no new all-active numerical price is required. This namePriceOn supplies paidSelected for the direct-product block below.
+
+```lean
+  have namePriceOn (Z : Set Model) (sub : Z ⊆ R.active) (j : ℕ) (C Hfee : ℝ) (Hj : Model → Cov)
+      (hist : ForcingJet m v R.active Z Hj Hfee) :
+      ForcingJet m v R.active Z (geo.extendedSelected j C Hj)
+        (|if j=0 then C else 0| * C0 + (2:ℝ)^m * Cu * Hfee) := by
+    have o : ForcingJet m v R.active Z geo.extendedOffset C0 :=
+      ⟨sold0.smooth,sold0.budget.1,sold0.budget.2.1,fun k hk z hz ↦ sold0.budget.2.2 k hk z (sub hz)⟩
+    have u : ForcingJet m v R.active Z geo.extendedResponse Cu :=
+      ⟨soldU.smooth,soldU.budget.1,soldU.budget.2.1,fun k hk z hz ↦ soldU.budget.2.2 k hk z (sub hz)⟩
+    let ev : (Cov →L[ℝ] ℝ) →L[ℝ] Cov →L[ℝ] ℝ := ContinuousLinearMap.id ℝ (Cov →L[ℝ] ℝ)
+    have act := ForcingJet.bilinear Metric.isOpen_ball sub ev ContinuousLinearMap.norm_id_le u hist
+    exact ForcingJet.add Metric.isOpen_ball sub (ForcingJet.scale Metric.isOpen_ball sub (if j=0 then C else 0) o) act
+```
+
+### Both actual observing widths fit the already bought raw table
+
+coarse=blockExponent stage, band says x=coarse or x=coarse+2*par.β, hb:0<b, t=(1+b)*state.amplitude^(coarse/2−par.β−par.η). The same actual h=state.amplitude is used. The original rawJets permits bslow≤2t, so take bslow=v.
+
+```lean
+  let v : {v : ℝ // 0 < v} := ⟨Real.sqrt (state.amplitude^x),Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
+  have vr : (v:ℝ) = state.amplitude^(x/2) := by
+    change Real.sqrt (state.amplitude^x) = _
+    rw [Real.sqrt_eq_rpow, ←Real.rpow_mul state.positive.le] <;> congr 1 <;> ring
+  have fit : (v:ℝ) ≤ 2*t := by
+    have ex : coarse/2-par.β-par.η ≤ x/2 := by
+      rcases band with h | h <;> rw [h] <;> linarith only [par.beta_pos,par.eta_pos]
+    have s := Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le ex
+    have nn := Real.rpow_nonneg state.positive.le (coarse/2-par.β-par.η)
+    rw [vr]
+    change _ ≤ 2*((1+b)*state.amplitude^(coarse/2-par.β-par.η))
+    nlinarith only [s, nn, mul_nonneg hb.le nn]
+```
+
+### Original product mass restores one sheet exactly
+
+G.law₀ is the original unweighted compact product Haar measure, roomPacket.commonLaw a its constant-density version, and roomPacket.key a the original sheet projection. The fixed Mathlib withDensity_const, measureReal_ennreal_smul_apply and map_measureReal_apply give this scalar identity. It does not push forward an arbitrary kernel without a separate factor-through-key identity.
+
+```lean
+  let roomPacket := (R i.val).packet
+  have weightLaw : roomPacket.commonLaw a =
+      G.law₀.withDensity (fun _ ↦ (roomPacket.density a : ℝ≥0∞)) := rfl
+  have keyMeas : Measurable (roomPacket.key a) :=
+    (materialSheetKey_continuous roomPacket.arity _ a).measurable
+  have massOnce : sheet * G.law₀.real Set.univ = (roomPacket.sheetLaw a).real Set.univ := by
+    calc
+      _ = (roomPacket.commonLaw a).real Set.univ := by
+        rw [weightLaw,withDensity_const,measureReal_ennreal_smul_apply] <;> rfl
+      _ = ((roomPacket.commonLaw a).map (roomPacket.key a)).real Set.univ := by
+        rw [map_measureReal_apply keyMeas MeasurableSet.univ,Set.preimage_univ]
+      _ = _ := by
+        rw [roomPacket.law_projection (R i.val).haar (R i.val).compact a]
+```
+
+### The same original slots factor their scalar density
+
+slot is the actual Gram/mass/offset slot, and test:Fin n is the original auxiliary coordinate required by the offset formulas. bare changes only the added scalar density; raw, its own weight, cutoff, frequency, Hessian, both ground positions, grade and powers remain the same. No positive-width coercivity is inferred from originalPositionMenu's zero-width parameter set.
+
+```lean
+  let menu := originalPositionMenu G a row
+  let bare := {menu with mark := row.raw, smoothMark := row.smooth,
+    coercive := row.floor.choose_spec.2}
+  let realCut := cutTranslatedPacketSlot menu slot ρ
+  let full := translatedPacketSlot menu slot
+  let bareCut := cutTranslatedPacketSlot bare slot ρ
+  let bareFull := translatedPacketSlot bare slot
+  have factor (p) (Y : Model) : realCut (p,Y) - full (p,Y) =
+      row.density p * (bareCut (p,Y) - bareFull (p,Y)) := by
+    cases slot with
+    | inl uv =>
+      change (weightedGaussianMark (row.density p) (row.raw p)).cutSlot _ _ _ _ ρ Y uv.1 uv.2 -
+        (weightedGaussianMark (row.density p) (row.raw p)).cutSlot _ _ _ _ 0 Y uv.1 uv.2 = _
+      rw [weightedGaussianMark_slot,weightedGaussianMark_slot,mul_sub]
+    | inr dir =>
+      cases dir with
+      | none =>
+        change ((row.density p * (row.raw p).weight) * (1/2:ℝ) * envelope Y^2 * _ -
+          (row.density p * (row.raw p).weight) * (1/2:ℝ) * envelope Y^2 * _) =
+          row.density p * ((row.raw p).weight * (1/2:ℝ) * envelope Y^2 * _ -
+            (row.raw p).weight * (1/2:ℝ) * envelope Y^2 * _)
+        ring
+      | some w =>
+        change cutTranslatedPacketSlot menu (.inr (some w)) ρ (p,Y) - positionMassRead menu (some w) (p,Y) =
+          row.density p * (cutTranslatedPacketSlot bare (.inr (some w)) ρ (p,Y) - positionMassRead bare (some w) (p,Y))
+        rw [packetCutMass_mixed menu test, positionMassRead_some menu (G.menu a).plateau test,
+          packetCutMass_mixed bare test, positionMassRead_some bare (G.menu a).plateau test]
+        change ((row.density p * (row.raw p).weight) * envelope Y^2 * _ -
+          (row.density p * (row.raw p).weight) * envelope Y^2 * _) =
+          row.density p * ((row.raw p).weight * envelope Y^2 * _ - (row.raw p).weight * envelope Y^2 * _)
+        ring
+  have den (θ) (s : ℝ) (u : Model) : row.density (θ,(s,u)) = sheet * scalarX u := by
+    rw [H₁.coefficient_unit_density R E₀ order j C i a θ s u,
+      (E₀.unitPacket_cylinder R order i a).2]
+    exact mul_comm _ _
+```
+
+### Direct product pays the name once, without normalization
+
+Assume x=z−d•Y lies in the paid K. kAct and kBare are the two actual fixed-θ physical observer functions from the factor block; kernelPaid θ is the genuine bare ForcingJet on this singleton with a fee uniform in all original θ. The universal construction below supplies it under its actual geometry hypotheses. This current version removes the unnecessary Dname normalization entirely; sheet and nameFee may vanish.
+
+```lean
+  let φ (u : Model) := scalarX (-(d • Y) + u)
+  have atx (u : Model) : -(d • Y) + u = u - d • Y := by abel
+  have sφ : ContDiff ℝ ∞ φ := (H₁.densityRead_spec R E₀ order j C i a).1.comp
+    (contDiff_const.add contDiff_id)
+  have incl : ({z} : Set Model) ⊆ univ := Set.subset_univ _
+  have intake : ForcingJet m v univ {z} φ nameFee := by
+    refine ⟨sφ.contDiffOn,(sφ.of_le (by simp)).contDiffOn,paidSelected.budget.2.1,?_⟩
+    intro r hr u hu
+    have uz : u=z := Set.mem_singleton_iff.mp hu
+    subst u
+    rw [show iteratedFDeriv ℝ r φ z = iteratedFDeriv ℝ r scalarX (-(d • Y)+z) from
+      iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=scalarX) r (-(d • Y)) z,atx]
+    exact paidSelected.budget.2.2 r hr _ hx
+  let jointFee : ℝ := (2:ℝ)^m * nameFee * bareFee
+  have paidAct (θ : ↥Kθ) : ForcingJet m v univ {z} (kAct θ) (sheet * jointFee) := by
+    have hsh : 0≤sheet := (roomPacket.density a).property
+    have mult : ForcingJet m v univ {z} (fun u ↦ sheet * (φ u * kBare θ u))
+        (sheet*jointFee) := by
+      simpa only [abs_of_nonneg hsh] using ForcingJet.scale isOpen_univ incl sheet
+        (ForcingJet.product isOpen_univ incl intake (kernelPaid θ))
+    apply ForcingJet.congr isOpen_univ incl mult
+    intro u _
+    change realCut ((θ.val,(d,u-d•Y)),Y)-full ((θ.val,(d,u-d•Y)),Y) =
+      sheet * (φ u * kBare θ u)
+    rw [factor,den]
+    change (sheet*scalarX (u-d•Y))*kBare θ u = sheet*(φ u*kBare θ u)
+    dsimp only [φ]
+    rw [atx,mul_assoc]
+```
+
+### Original angular integral keeps the exact per-label mass
+
+sc/reg are the original two globally smooth cut/full slot functions. Their true derivatives are integrable over the compact original angular body. Use the existing angular_packetCenterJet to identify the actual moving jet; no new differentiation-under-integral theorem or fictitious angle-derivative price is introduced.
+
+```lean
+  letI := G.law₀_finite
+  letI : CompactSpace ↥Kθ := isCompact_iff_compactSpace.mp G.compactAngle
+  let get := fun θ : ↥Kθ ↦ ((θ.val,(d,z-d•Y)),Y)
+  have cget : Continuous get :=
+    (continuous_subtype_val.prodMk continuous_const).prodMk continuous_const
+  let Aθ := fun θ : ↥Kθ ↦ packetCenterJet k realCut (get θ)
+  let Bθ := fun θ : ↥Kθ ↦ packetCenterJet k full (get θ)
+  have ai : Integrable Aθ G.law₀ := ((packetCenterJet_smooth k sc).continuous.comp cget).integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
+  have bi : Integrable Bθ G.law₀ := ((packetCenterJet_smooth k reg).continuous.comp cget).integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
+  have read (θ : ↥Kθ) : iteratedFDeriv ℝ k (kAct θ) z = Aθ θ - Bθ θ := by
+    have aff : ContDiff ℝ ∞ (fun u:Model ↦ ((θ.val,(d,u-d•Y)),Y)) := by fun_prop
+    change iteratedFDeriv ℝ k ((realCut ∘ _) - (full ∘ _)) z = _
+    rw [iteratedFDeriv_sub_apply ((sc.comp aff).contDiffAt.of_le (by simp))
+      ((reg.comp aff).contDiffAt.of_le (by simp)),packetCenterJet_read k realCut sc,
+      packetCenterJet_read k full reg]
+  have perAngle (θ : ↥Kθ) : ‖((v:ℝ)^k) • (Aθ θ-Bθ θ)‖ ≤ sheet*jointFee := by
+    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg v.property.le k),←read θ]
+    exact (paidAct θ).budget.2.2 k hk z (Set.mem_singleton z)
+  have intBound := norm_integral_le_of_norm_le_const (μ:=G.law₀) (ae_of_all _ perAngle)
+  have readInt : movingCutSlotSpatialJet G a row slot k d ρ z Y - movingSlotSpatialJet G a row slot k z Y d =
+      ∫ θ, Aθ θ-Bθ θ ∂G.law₀ := by
+    unfold movingCutSlotSpatialJet movingSlotSpatialJet movingCutAngularSlot movingAngularSlot
+    rw [angular_packetCenterJet G.law₀ G.compactAngle k realCut sc,
+      angular_packetCenterJet G.law₀ G.compactAngle k full reg,←integral_sub ai bi]
+  rw [integral_smul,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg v.property.le k)] at intBound
+  calc
+    (v:ℝ)^k * ‖movingCutSlotSpatialJet G a row slot k d ρ z Y - movingSlotSpatialJet G a row slot k z Y d‖
+        ≤ (sheet*jointFee)*G.law₀.real univ := by rw [readInt]; exact intBound
+    _ = (roomPacket.sheetLaw a).real univ * jointFee := by rw [←massOnce]; ring
+```
+
+### Sum original masses through the actual early labels
+
+Here menu:anchors.HaarMenu ... P is the very receipt returned by the actual first-flight program. For every nonnegative early fee on anchors.Label i true, the finite active subset costs at most the whole early label sum. This uses only sheet_eq/arity_eq/index, not an inferred equality of separately chosen data. It works for an empty active set and adds no factor P.count.
+
+```lean
+  let earlyMass (l : anchors.Label i true) : ℝ :=
+    (compactMaterialHaar
+      (bodies i ((anchors.frozen l).haarSheet (registry:=book))
+        ((anchors.frozen l).haarArity (registry:=book)))
+      (laws i ((anchors.frozen l).haarSheet (registry:=book))
+        ((anchors.frozen l).haarArity (registry:=book)))).real Set.univ
+  have massNonneg (l : anchors.Label i true) : 0 ≤ earlyMass l := measureReal_nonneg
+  have massEq (j : Fin P.count) :
+      (P.sheetLaw j).real Set.univ = earlyMass (menu.index j).val := by
+    change (compactMaterialHaar (bodies i (P.sheet j) (P.arity j))
+      (laws i (P.sheet j) (P.arity j))).real Set.univ = _
+    rw [menu.sheet_eq j,menu.arity_eq j] <;> rfl
+  have readActive (f : anchors.Label i true → ℝ) :
+      (∑ j : Fin P.count,f (menu.index j).val) = ∑ l∈menu.active,f l :=
+    (menu.index.sum_comp (fun l : menu.active ↦ f l.val)).trans
+      (Finset.sum_coe_sort menu.active f)
+  have pricedMassSum (fee : anchors.Label i true → ℝ) (feeNonneg : ∀ l,0≤fee l) :
+      (∑ j : Fin P.count,(P.sheetLaw j).real Set.univ * fee (menu.index j).val) ≤
+        ∑ l : anchors.Label i true,earlyMass l * fee l := by
+    calc
+      _ = ∑ j : Fin P.count,earlyMass (menu.index j).val * fee (menu.index j).val := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [massEq j]
+      _ = ∑ l∈menu.active,earlyMass l * fee l := readActive _
+      _ ≤ ∑ l : anchors.Label i true,earlyMass l * fee l :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun l _ _ ↦
+          mul_nonneg (massNonneg l) (feeNonneg l))
+```
+
+### The actual finite operator sum uses that same label map
+
+Jfield a is the original CML-valued jet difference; point a is the angular bound above. feeJ a=2^m*nameFee a*bareFee a. paidAtLabel must be supplied by genuine early per-label purchases; it is not inferred from finiteness alone. Global chart sums require the same finite atlas sum in addition to this fixed-i block.
+
+```lean
+  calc
+    (v:ℝ)^k * ‖∑ a, Jfield a‖ ≤ (v:ℝ)^k * ∑ a, ‖Jfield a‖ :=
+      mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg v.property.le _)
+    _ ≤ ∑ a, (roomPacket.sheetLaw a).real univ * feeJ a := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_le_sum (fun a _ ↦ point a)
+    _ ≤ ∑ a, earlyMass (menu.index a).val * earlyFee (menu.index a).val := by
+      apply Finset.sum_le_sum
+      intro a _
+      rw [sheetMassEq a]
+      exact mul_le_mul_of_nonneg_left (paidAtLabel a) ENNReal.toReal_nonneg
+    _ = ∑ l : ↥menu.active, earlyMass l.val * earlyFee l.val :=
+      menu.index.sum_comp (fun l ↦ earlyMass l.val * earlyFee l.val)
+    _ ≤ ∑ l, earlyMass l * earlyFee l := by
+      rw [Finset.sum_coe_sort]
+      exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+        (fun l _ _ ↦ mul_nonneg ENNReal.toReal_nonneg (earlyFeeNonneg l))
+```
+
+### Bare Gaussian price without circular name fees
+
+Use the same universal geometry UM and compact KU from the previous appendix. Its weight is1. For a mass slot, use the actual transformed Umark p = positionMassMark (UM p) grade ξ, with width0, the original width powers inside its coefficients, and the same damping/chirp. It is a synthetic read of the same raw field, not a replacement physical family. Its smoothness follows from the original smoothUM fields using powers and scalar multiplication.
+
+Purchase the universal outer order M=m for Gram/none, or M=m+1 for some, with tail exponent0. Only after that purchase choose the tail exponent N. The archived windowDifference_N0_to_late_tail applies before composition. The direction in the some case is V=((0,0),w), so the extra derivative belongs to the universal offset read. The actual host parameter map still needs only m derivatives. A state-dependent direction norm must remain explicit.
+
+### Buy the universal zero-tail price before choosing the tail exponent
+
+Big=(ℝ×Param)×Model, base₀=((ρ₀,actual parameter),Y₀), coeffInK is the actual same compact membership, and hρ₀:ρ₀∈Ioc 0 1. smU/low concern the original Umark. windowDifference_N0_to_late_tail is the preceding archived local candidate, not an already exported theorem.
+
+```lean
+  let EE := fun t : Big ↦ (Umark t.1.2).windowDifference χ coord grade₁ multi u₁ v₁ t.1.1 t.2
+  obtain ⟨C,hC,_int,⟨f,sf,loc⟩,_at,baseBound⟩ := finite_polynomial_growing_tail Umark smU χ compactχ smoothχ plateau coord grade₁ multi u₁ v₁ KU kU hλ low M 0
+  let λb := λ/2
+  have λbPos : 0<λb := half_pos hλ
+  let T := ρ₀^tailN*C*((tailN.factorial:ℝ)*Real.exp (1+1/(2*λb)))*Real.exp (-(λb/2)*‖Y₀‖^2)
+  have late (r : ℕ) (hr : r≤M) : ‖iteratedFDeriv ℝ r f base₀‖ ≤ T := by
+    rw [←((loc ρ₀ _ coeffInK Y₀).iteratedFDeriv ℝ r).eq_of_nhds]
+    have base (l : ℕ) (hl : l≤M) : ‖iteratedFDeriv ℝ l EE base₀‖ ≤ C*(1:ℝ)^(-(0:ℝ))*Real.exp (-λb*‖Y₀‖^2) := by
+      simpa only [λb,Nat.cast_zero,zero_mul,Real.rpow_zero,Real.rpow_one,Real.one_rpow,one_mul,mul_one] using baseBound (h:=ρ₀) (ν:=1) hρ₀ zero_le_one _ coeffInK Y₀ l hl
+    simpa only [T,Real.one_rpow,mul_one] using
+      windowDifference_N0_to_late_tail Umark χ plateau coord grade₁ multi u₁ v₁ M
+        (h:=1) (ℓ:=0) (ρ:=ρ₀) (B₀:=C) (λ:=λb) zero_lt_one hρ₀.1 hC.le λbPos _ Y₀ base tailN r hr
+```
+
+### Read the original offset direction before host composition
+
+Z₀=(ℝ×(ℝ×Model))×Model. eqF is rawToEE.trans((loc ...).comp_tendsto fullCont.tendsto), a true whole-neighborhood equality; a pointwise match is insufficient. full's first component is independent of its last Y input when reading this offset derivative. shift and zeroRow are the same centered parameter identities.
+
+```lean
+  let K : Model →L[ℝ] Big := ContinuousLinearMap.inr ℝ (ℝ×Param) Model
+  let V : Big := K w
+  let ev := fun b : Big ↦ fderiv ℝ f b V
+  let opY := fun b : Big ↦ ev (base₀+b)
+  have sEv : ContDiff ℝ ∞ ev := (sf.fderiv_right (m:=∞) (by simp)).clm_apply contDiff_const
+  have sOpY : ContDiff ℝ ∞ opY := sEv.comp (contDiff_const.add contDiff_id)
+  have outY (j : ℕ) (hj : j≤m) : ‖iteratedFDeriv ℝ j opY (row z₀)‖ ≤ ‖V‖*T := by
+    rw [zeroRow,show iteratedFDeriv ℝ j opY 0 = iteratedFDeriv ℝ j ev base₀ by
+      simpa only [opY,add_zero] using iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=ev) j base₀ 0]
+    have sm : ContDiffAt ℝ j (fderiv ℝ f) base₀ := (sf.fderiv_right (m:=∞) (by simp)).contDiffAt.of_le (by simp)
+    apply (norm_iteratedFDeriv_clm_apply_const (c:=V) sm le_rfl).trans
+    rw [norm_iteratedFDeriv_fderiv]
+    exact mul_le_mul_of_nonneg_left (late (j+1) (Nat.succ_le_succ hj)) (norm_nonneg _)
+  have priceY j hj := weighted_spatial_operator_comp_price row opY oo isOpen_univ srow sOpY.contDiffOn z₀ hpO (Set.mem_singleton z₀) (Set.mem_univ _) v m Rinner _ pRow outY j hj
+  let readY := fun z : Z₀ ↦ fderiv ℝ (fun y:Model ↦ rawG (z.1,y)) z.2 w
+  have sameRead : readY =ᶠ[𝓝 z₀] opY ∘ row := by
+    filter_upwards [eqF.eventuallyEq_nhds] with z ez
+    let b : Big := ((full z).1,0)
+    have shiftY (y:Model) : b+K y=full (z.1,y) := by
+      change ((full z).1+0,(0:Model)+y)=((full z).1,y)
+      rw [add_zero,zero_add]
+    have ins : Tendsto (fun y:Model ↦ (z.1,y)) (𝓝 z.2) (𝓝 z) :=
+      (continuous_const.prodMk continuous_id).continuousAt.tendsto
+    have same : (fun y:Model ↦ rawG (z.1,y)) =ᶠ[𝓝 z.2] fun y ↦ f (b+K y) := by
+      simpa only [Function.comp_apply,shiftY] using ez.comp_tendsto ins
+    have dh : HasFDerivAt (fun y:Model ↦ b+K y) K z.2 := K.hasFDerivAt.const_add b
+    have ch := ((sf.differentiable (by simp) _).hasFDerivAt.comp z.2 dh).fderiv
+    change fderiv ℝ (fun y:Model ↦ rawG (z.1,y)) z.2 w = fderiv ℝ f (base₀+row z) V
+    rw [same.fderiv_eq (𝕜:=ℝ),ch,ContinuousLinearMap.comp_apply,shiftY,shift]
+```
+
+### Restrict to the actual observer without another width loss
+
+Jread=op∘rowG, or opY∘rowG for some, has its true regularity on open O and the already purchased Jprice. bareFee=m!*Tslot*(1+(m+1)*Rinner)^m. sliceGerm is the actual raw identity pulled back along the displayed affine map. The norm-one slice adds no inverse v factor. The actual kBare is globally smooth by its original cut/full formulas, so direct packages into kernelPaid on {z} even though the auxiliary Jread is only regular on O.
+
+```lean
+  let Lx : Model →L[ℝ] Z₀ := ((0:Model→L[ℝ]ℝ).prod ((0:Model→L[ℝ]ℝ).prod (ContinuousLinearMap.id ℝ Model))).prod 0
+  have nL : ‖Lx‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro w
+    change ‖(((0:ℝ),((0:ℝ),w)),(0:Model))‖ ≤ 1*‖w‖
+    simp [Prod.norm_def]
+  let bX : Z₀ := ((ρ₀,(d,-(d•Y))),Y)
+  let tr := fun t : Z₀ ↦ bX+t
+  let W := tr ⁻¹' O
+  let Jshift := Jread ∘ tr
+  have trSm : ContDiff ℝ ∞ tr := contDiff_const.add contDiff_id
+  have oW : IsOpen W := oo.preimage trSm.continuous
+  have sJshift : ContDiffOn ℝ ∞ Jshift W := sJ.comp trSm.contDiffOn (fun _ h ↦ h)
+  have place (u:Model) : tr (Lx u) = ((ρ₀,(d,u-d•Y)),Y) := by
+    change ((ρ₀+0,(d+0,-(d•Y)+u)),Y+0)=_
+    rw [add_zero,add_zero,add_zero,show -(d•Y)+u=u-d•Y by abel]
+  have hW : Lx z∈W := by change tr (Lx z)∈O; rw [place]; exact hpO
+  have oW' := oW.preimage Lx.continuous
+  have direct (r:ℕ) (hr:r≤m) : (v:ℝ)^r*‖iteratedFDeriv ℝ r (kBare θ) z‖≤bareFee := by
+    rw [(sliceGerm.iteratedFDeriv ℝ r).eq_of_nhds]
+    apply le_trans _ (Jprice r hr)
+    apply mul_le_mul_of_nonneg_left _ (pow_nonneg v.property.le _)
+    rw [← iteratedFDerivWithin_of_isOpen r oW' hW,
+      Lx.iteratedFDerivWithin_comp_right sJshift oW.uniqueDiffOn oW'.uniqueDiffOn hW (by simp),
+      iteratedFDerivWithin_of_isOpen r oW hW]
+    apply ((iteratedFDeriv ℝ r Jshift (Lx z)).norm_compContinuousLinearMap_le _).trans
+    rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin,
+      show iteratedFDeriv ℝ r Jshift (Lx z) = iteratedFDeriv ℝ r Jread z₀ by
+        calc
+          _ = iteratedFDeriv ℝ r Jread (bX + Lx z) :=
+            iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=Jread) r bX (Lx z)
+          _ = _ := congrArg (iteratedFDeriv ℝ r Jread) (place z)]
+    exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) nL)
+```
+
+### Keep weighted prices through the actual numeric loss
+
+This includes the reused geometric polynomial prefix explicitly. Inputs are the same centered map/Rinner and PΓ from the preceding appendix, 0<h≤1, 0<v≤1, 0≤bLoss, Roff≥0, Rhost≤H0*h^(−bLoss), and true nameFee≤D0*h^(−cLoss). bareEq follows by expanding the already defined bareFee/Tslot/T; readFac=1 or ‖V‖. hρ₀ is the same positive cutoff radius hypothesis for ρ. No h^a≤v assumption is needed until the next block. Weighted loss is cLoss+bLoss*m*m.
+
+```lean
+  let loss (e : ℝ) := h ^ (-e)
+  let orderFactor : ℝ := (m : ℝ) + 1
+  let KH : ℝ := max Roff H0
+  let KΓ : ℝ := (m.factorial : ℝ) * Bg * (1 + orderFactor * KH)^m
+  let Kinner : ℝ := max 1 KΓ
+  have bgNonneg : 0 ≤ Bg := hBg.le
+  have lp (e : ℝ) : 0 < loss e := Real.rpow_pos_of_pos hh _
+  have pone {e : ℝ} (he : 0 ≤ e) : (1 : ℝ) ≤ loss e :=
+    Real.one_le_rpow_of_pos_of_le_one_of_nonpos hh hh1 (neg_nonpos.mpr he)
+  have pprod (e f : ℝ) : loss e * loss f = loss (e+f) := by
+    change h^(-e) * h^(-f) = h^(-(e+f))
+    rw [show -(e+f) = -e + -f by ring, Real.rpow_add hh]
+  have ppow (e : ℝ) : (loss e)^m = loss (e*(m:ℝ)) := by
+    change (h^(-e))^m = h^(-(e*(m:ℝ)))
+    rw [← Real.rpow_mul_natCast hh.le, show (-e)*(m:ℝ) = -(e*(m:ℝ)) by ring]
+  have ht : 0 ≤ orderFactor := by dsimp only [orderFactor]; positivity
+  have inflate {X K e : ℝ} (he : 0 ≤ e) (hX : 0 ≤ X) (paidX : X ≤ K*loss e) :
+      (1+orderFactor*X)^m ≤ (1+orderFactor*K)^m * loss (e*(m:ℝ)) := by
+    have base : 1+orderFactor*X ≤ (1+orderFactor*K)*loss e := by
+      calc
+        _ ≤ loss e + orderFactor*(K*loss e) :=
+          add_le_add (pone he) (mul_le_mul_of_nonneg_left paidX ht)
+        _ = _ := by ring
+    calc
+      _ ≤ ((1+orderFactor*K)*loss e)^m :=
+        pow_le_pow_left₀ (add_nonneg zero_le_one (mul_nonneg ht hX)) base m
+      _ = _ := by rw [mul_pow, ppow]
+  have hm : 0 ≤ (m:ℝ) := Nat.cast_nonneg _
+  have hKH : 0 ≤ KH := hoff.trans (le_max_left _ _)
+  have khCost : KH ≤ KH*loss bLoss :=
+    (mul_one KH).symm.le.trans (mul_le_mul_of_nonneg_left (pone hbLoss) hKH)
+  have mx : max Roff Rhost ≤ KH*loss bLoss := max_le
+    ((le_max_left Roff H0).trans khCost)
+    (hostBound.trans (mul_le_mul_of_nonneg_right (le_max_right Roff H0) (lp bLoss).le))
+  have pg : PΓ ≤ KΓ*loss (bLoss*(m:ℝ)) := by
+    calc
+      _ ≤ ((m.factorial:ℝ)*Bg)*((1+orderFactor*KH)^m*loss (bLoss*(m:ℝ))) :=
+        mul_le_mul_of_nonneg_left (inflate hbLoss (hoff.trans (le_max_left _ _)) mx)
+          (mul_nonneg (Nat.cast_nonneg _) bgNonneg)
+      _ = _ := by dsimp only [KΓ]; ring
+  have hKI : 0 ≤ Kinner := zero_le_one.trans (le_max_left _ _)
+  have eb : 0 ≤ bLoss*(m:ℝ) := mul_nonneg hbLoss hm
+  have oneI : 1 ≤ Kinner*loss (bLoss*(m:ℝ)) := (le_max_left _ _).trans
+    ((mul_one Kinner).symm.le.trans (mul_le_mul_of_nonneg_left (pone eb) hKI))
+  have maxI : PΓ ≤ Kinner*loss (bLoss*(m:ℝ)) := pg.trans
+    (mul_le_mul_of_nonneg_right (le_max_right (1:ℝ) KΓ) (lp _).le)
+  have ri : Rinner ≤ Kinner*loss (bLoss*(m:ℝ)) :=
+    max_le (max_le (hv1.trans oneI) (max_le (hv1.trans oneI) (max_le oneI maxI))) (hv1.trans oneI)
+  have rpos : 0 ≤ Rinner := v.property.le.trans (le_max_right _ _)
+  let expo : ℝ := bLoss*(m:ℝ)*(m:ℝ)
+  let ell : ℝ := cLoss + expo
+  let absorbN : ℝ := (N.factorial:ℝ)*Real.exp (1+1/(2*λb))
+  let gain : ℝ := ρ^N*absorbN*Real.exp (-(λb/2)*‖Y‖^2)
+  let gear : ℝ := (m.factorial:ℝ)*readFac*C
+  let Kbare : ℝ := gear*(1+orderFactor*Kinner)^m
+  let B : ℝ := (2:ℝ)^m*D0*Kbare
+  have gg : 0 ≤ gain := mul_nonneg
+    (mul_nonneg (pow_nonneg hρ₀.1.le _)
+      (mul_nonneg (Nat.cast_nonneg _) (Real.exp_pos _).le)) (Real.exp_pos _).le
+  have ge : 0 ≤ gear := mul_nonneg (mul_nonneg (Nat.cast_nonneg _) readNonneg) hC.le
+  have kb : 0 ≤ Kbare := mul_nonneg ge
+    (pow_nonneg (add_nonneg zero_le_one (mul_nonneg ht hKI)) _)
+  have hd0 : 0 ≤ D0 := by
+    by_contra! negD
+    exact (not_lt_of_ge nameNonneg) (nameBound.trans_lt (mul_neg_of_neg_of_pos negD (lp cLoss)))
+  have b0 : 0 ≤ bareFee := by
+    rw [bareEq]
+    exact mul_nonneg (mul_nonneg ge gg)
+      (pow_nonneg (add_nonneg zero_le_one (mul_nonneg ht rpos)) _)
+  have barePrice : bareFee ≤ Kbare * loss expo * gain := by
+    calc
+      _ = gear*gain*(1+orderFactor*Rinner)^m := bareEq
+      _ ≤ gear*gain*((1+orderFactor*Kinner)^m * loss expo) :=
+        mul_le_mul_of_nonneg_left (inflate eb rpos ri) (mul_nonneg ge gg)
+      _ = _ := by dsimp only [Kbare]; ring
+  have namedPrice : (2:ℝ)^m * nameFee * bareFee ≤ B * loss ell * gain := by
+    have b := mul_le_mul nameBound barePrice b0 (mul_nonneg hd0 (lp cLoss).le)
+    calc
+      _ = (2:ℝ)^m*(nameFee*bareFee) := by ring
+      _ ≤ (2:ℝ)^m*((D0*loss cLoss)*(Kbare*loss expo*gain)) :=
+        mul_le_mul_of_nonneg_left b (by positivity)
+      _ = B*(loss cLoss*loss expo)*gain := by dsimp only [B]; ring
+      _ = _ := by rw [pprod cLoss expo]
+  have weightedPrice : (v:ℝ)^k * ‖J‖ ≤ mass * (B * loss ell * gain) :=
+    point.trans (mul_le_mul_of_nonneg_left namedPrice massNonneg)
+```
+
+### Remove the observation weight only when requested
+
+Here additionally h^aLoss≤v. Keep the actual order k for loss aLoss*k, or use m to give one bound for every k≤m. The original R/v loss has already been paid inside bLoss; it is not silently removed or counted twice.
+
+```lean
+  have invPow (r : ℕ) : ((v:ℝ)^r)⁻¹ ≤ loss (aLoss*(r:ℝ)) := by
+    change ((v:ℝ)^r)⁻¹ ≤ h^(-(aLoss*(r:ℝ)))
+    rw [Real.rpow_neg hh.le, Real.rpow_mul_natCast hh.le]
+    exact (inv_le_inv₀ (pow_pos v.property r) (pow_pos (Real.rpow_pos_of_pos hh aLoss) r)).mpr
+      (pow_le_pow_left₀ (Real.rpow_pos_of_pos hh aLoss).le hvlow r)
+  have unweight (r : ℕ) (kr : k ≤ r) :
+      ‖J‖ ≤ mass * (B * loss (ell+aLoss*(r:ℝ)) * gain) := by
+    have smallPower : (v:ℝ)^r ≤ (v:ℝ)^k :=
+      pow_le_pow_of_le_one v.property.le hv1 kr
+    have weightedR := (mul_le_mul_of_nonneg_right smallPower (norm_nonneg J)).trans weightedPrice
+    calc
+      _ = ((v:ℝ)^r)⁻¹ * ((v:ℝ)^r*‖J‖) := by
+        rw [←mul_assoc,inv_mul_cancel₀ (pow_pos v.property r).ne',one_mul]
+      _ ≤ loss (aLoss*(r:ℝ)) * (mass*(B*loss ell*gain)) :=
+        mul_le_mul (invPow r) weightedR (mul_nonneg (pow_nonneg v.property.le _) (norm_nonneg J)) (lp _).le
+      _ = mass*(B*(loss ell*loss (aLoss*(r:ℝ)))*gain) := by ring
+      _ = _ := by rw [pprod ell (aLoss*(r:ℝ))]
+  have perOrder := unweight k le_rfl
+  have allOrders := unweight m hk
+```
+
+### Pay the cutoff power on the original physical band
+
+Use the existing physical_band_radius identity ρ=d^(2*P.β/x)=h^P.β for d=sqrt(h^x). e is the actual weighted or unweighted loss. This produces the power h^target; the factorial, Gaussian constant, original sheet mass and any outer volume moment remain in the prefactor.
+
+```lean
+  let lateN : ℕ := ⌈(target+e)/P.β⌉₊
+  have paidDegree : target+e ≤ P.β*(lateN:ℝ) := by
+    simpa only [mul_comm] using (div_le_iff₀ P.beta_pos).mp (Nat.le_ceil ((target+e)/P.β))
+  have powerMix : loss e * ρ^lateN = h^(P.β*(lateN:ℝ)-e) := by
+    change h^(-e) * ρ^lateN = _
+    rw [ρeq, ←Real.rpow_mul_natCast hh.le, ←Real.rpow_add hh]
+    congr 1 <;> ring
+  have payPower : loss e * ρ^lateN ≤ h^target := by
+    rw [powerMix]
+    exact Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [paidDegree])
+```
+
+### Reuse the original positive threshold for all fixed prefactors
+
+The existing fixedSourceThreshold_spec supplies this consumer, including A=0. A must already contain the actual finite-label sum, outer constants, N!, the fixed Gaussian moment and all other fixed multipliers. Choose a strict slack δ>0 and N large enough for target+loss+δ, then intersect an existing upper cap before choosing h. oldCap is an upper bound, not an already fixed h₀. An infinite family of positive stage caps has no asserted positive common minimum.
+
+```lean
+  have pay := fixedSourceThreshold_spec hA hδ hε
+  let cap := min oldCap (fixedSourceThreshold A δ ε)
+  have capPos : 0 < cap := lt_min oldCapPos pay.1
+  have capOld : cap ≤ oldCap := min_le_left _ _
+  have capOne : cap < 1 := (min_le_right _ _).trans_lt pay.2.1
+  have absorb (h : ℝ) (hh : 0<h) (hc : h≤cap) (target Z : ℝ)
+      (hZ : 0≤Z) (paidZ : Z≤A) : Z*h^(target+δ) ≤ ε*h^target := by
+    have cash : h^δ*Z ≤ ε := by
+      simpa only [one_mul,pow_one] using
+        pay.2.2 h 1 hh (hc.trans (min_le_right _ _)) zero_lt_one le_rfl 1 le_rfl Z hZ paidZ
+    calc
+      _ = (h^δ*Z)*h^target := by rw [Real.rpow_add hh]; ring
+      _ ≤ ε*h^target := mul_le_mul_of_nonneg_right cash (Real.rpow_pos_of_pos hh _).le
+```
+
+### Correct outer-volume integration boundary
+
+The direct product and angular fee require the moving center z−dY in K. They are not an all-Y estimate of cut−uncut based only on K prices. The actual draft already proves the required **cut minus Taylor** estimate by two regions in power_spatial_jet_on_slab:
+
+- If ‖ρY‖≤materialCutoffBound, MaterialWidthSlab.track puts the full width segment in K. The new hit-branch price can be substituted on this licensed region.
+- Otherwise the actual cut term is identically zero as a function of the observer, and the proof estimates the same original width-zero Taylor coefficients at z. It never requires the positive-width moved center outside K to be priced.
+
+The outside coefficients need an actual uncut full-slot price, not merely a price for a cut difference. For observer order m and Taylor degree q_slot, their true mixed order is m+q_slot; the inside Taylor remainder needs m+q_slot+1. A some-offset read may additionally use one universal outer derivative. Converting v^(k+j) to v^k keeps v^(−j), or keeps the actual factor(d/v)^j. The ongoing refinement retains those factors or pays them with extra scalar Gaussian escape order; it does not increase the actual derivative order without funding it.
+
+The da084 draft's numerical let W shadowed W:MaterialWidthSlab at the W.track call. B05 recorded that draft fix in Issue3/7510302080; the newer b790 draft has already renamed the numerical fee to outsideFee and keeps W.track on the actual slab. This is a resolved draft source issue, not a current missing fix or a native failure.
+
+### Original uncut width coefficients need only fixed-angle prices
+
+read is the original translatedPacketSlot(originalPositionMenu G a row) slot with its genuine global smoothness sr. The same original g is differentiated under the angular integral. Only its numerical bound freezes θ. The norm-one drop avoids assuming prices for angular derivatives. The width-zero point is ((0,z),Y); its local same-field germ may depend on Y without a uniform positive-width neighborhood.
+
+```lean
+  let thin (θ : Ω) (p : (ℝ × Model) × Model) := read ((θ,p.1),p.2)
+  have st (θ : Ω) : ContDiff ℝ ∞ (thin θ) :=
+    sr.comp (show ContDiff ℝ ∞ (fun p : (ℝ × Model) × Model ↦ ((θ,p.1),p.2)) by fun_prop)
+  let drop : ((Ω × (ℝ × Model)) × Model) →L[ℝ] ((ℝ × Model) × Model) :=
+    ((ContinuousLinearMap.snd ℝ Ω (ℝ × Model)).comp (ContinuousLinearMap.fst ℝ _ _)).prod
+      (ContinuousLinearMap.snd ℝ _ _)
+  have oneDrop : ‖drop‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro p
+    change max ‖p.1.2‖ ‖p.2‖ ≤ 1 * max (max ‖p.1.1‖ ‖p.1.2‖) ‖p.2‖
+    rw [one_mul]
+    exact max_le_max (le_max_right _ _) le_rfl
+  let g (p : Ω × ℝ) := packetCenterJet k read ((p.1,(p.2,z-p.2•Y)),Y)
+  have sg : ContDiff ℝ ∞ g := (packetCenterJet_smooth k sr).comp
+    (show ContDiff ℝ ∞ (fun p : Ω × ℝ ↦ ((p.1,(p.2,z-p.2•Y)),Y)) by fun_prop)
+  have frozenLine (θ : ↥Kθ) (j : ℕ) : ‖iteratedDeriv j (fun s : ℝ ↦ g (θ.val,s)) 0‖ ≤
+      ‖iteratedFDeriv ℝ (k+j) (thin θ.val) ((0,z),Y)‖ * (1+‖Y‖)^j := by
+    let F := (thin θ.val) ∘ drop
+    have sf : ContDiff ℝ ∞ F := (st θ.val).comp drop.contDiff
+    have eq : (fun s : ℝ ↦ g (θ.val,s)) =
+        (fun s : ℝ ↦ packetCenterJet k F ((θ.val,(s,z-s•Y)),Y)) := by
+      funext s
+      change packetCenterJet k read ((θ.val,(s,z-s•Y)),Y) = _
+      rw [← packetCenterJet_read k read sr θ.val s z Y, ← packetCenterJet_read k F sf θ.val s z Y] <;> rfl
+    rw [eq]
+    have line := material_translated_line_price (packetCenterJet k F)
+      (packetCenterJet_smooth k sf) θ.val z Y 0 j
+    simp only [zero_smul,sub_zero] at line
+    refine line.trans (mul_le_mul_of_nonneg_right ?_ (pow_nonneg (by positivity : 0 ≤ 1+‖Y‖) j))
+    apply (packetCenterJet_mixed_bound k j F sf _).trans
+    simpa only [F,Function.comp_def,zero_add] using
+      material_affine_slice_bound (thin θ.val) (st θ.val) (0 : (ℝ × Model) × Model)
+        drop oneDrop ((θ.val,((0:ℝ),z)),Y) (k+j)
+```
+
+### The original angular coefficient counts its sheet mass once
+
+k≤m, j≤qSlot, vp:0<v, and fixed θ r hr is a genuine uncut full-slot bound v^r*‖D^r thin‖≤sheet*fullFee*exp(−λ₁‖Y‖²) through m+qSlot. Obtain that from the original fullSlot_mixed_price/positionMassRead_price or its actual early universal counterpart, not from a cut-difference bound. The final massOnce replaces only the scalar product mass. No artificial 1+mass is introduced.
+
+```lean
+  letI := G.law₀_finite
+  letI : CompactSpace ↥Kθ := isCompact_iff_compactSpace.mp G.compactAngle
+  have readEq : movingSlotSpatialJet G a row slot k z Y =
+      (fun s : ℝ ↦ ∫ θ : ↥Kθ, g (θ.val,s) ∂G.law₀) := by
+    funext s
+    exact angular_packetCenterJet G.law₀ G.compactAngle k read sr s Y z
+  have angleFee (j : ℕ) (hj : j ≤ qSlot) :
+      ‖iteratedDeriv j (movingSlotSpatialJet G a row slot k z Y) 0‖ ≤
+      (μa * (fullFee * Real.exp (-λ₁*‖Y‖^2) * (1+‖Y‖)^j)) / v^(k+j) := by
+    have point (θ : ↥Kθ) : ‖iteratedDeriv j (fun s : ℝ ↦ g (θ.val,s)) 0‖ ≤
+        (sheet*fullFee*Real.exp (-λ₁*‖Y‖^2)*(1+‖Y‖)^j) / v^(k+j) := by
+      apply (le_div_iff₀ (pow_pos vp _)).mpr
+      calc
+        _ ≤ (‖iteratedFDeriv ℝ (k+j) (thin θ.val) ((0,z),Y)‖ * (1+‖Y‖)^j) * v^(k+j) :=
+          mul_le_mul_of_nonneg_right (frozenLine θ j) (pow_nonneg vp.le _)
+        _ = (v^(k+j) * ‖iteratedFDeriv ℝ (k+j) (thin θ.val) ((0,z),Y)‖) * (1+‖Y‖)^j := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right (fixed θ (k+j) (by omega)) (by positivity)
+    rw [readEq,compactAngle_deriv G.law₀ ((↑):↥Kθ→Ω) continuous_subtype_val g sg j 0]
+    have b := norm_integral_le_of_norm_le_const (μ:=G.law₀) (ae_of_all _ point)
+    apply b.trans_eq
+    rw [← massOnce]
+    ring
+```
+
+### Extra Gaussian escape pays the true inverse observing width
+
+Choose L before h from x>0, aLoss and qSlot. Thereafter 0<h≤1, h^aLoss≤v and the same d=sqrt(h^x)∈Ioc 0 1 are used. outside is the original 1≤‖d^ν•Y‖ and λ>0 is the post-line-absorption decay. This raises a scalar Gaussian escape moment and its explicit factorial only. It does not raise the actual kernel derivative order. If the same history and geometry are already bought at d≤v, the original termwise (d/v)^j route permits L=0.
+
+```lean
+  let L : ℕ := ⌈aLoss * (qSlot : ℝ) / (x / 2)⌉₊
+  have boughtL : aLoss * (qSlot : ℝ) ≤ (x / 2) * (L : ℝ) := by
+    rw [mul_comm (x / 2) (L : ℝ)]
+    exact (div_le_iff₀ (half_pos hx)).mp (Nat.le_ceil _)
+  have hdEq : d = h ^ (x / 2) := by
+    dsimp only [d]
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hh.le] <;> congr 1 <;> ring
+  have vp : 0 < v := (Real.rpow_pos_of_pos hh aLoss).trans_le hv
+  have dL : d^L ≤ v^qSlot := calc
+    d^L = (h^(x/2))^L := congrArg (fun u : ℝ ↦ u^L) hdEq
+    _ = h^((x/2)*(L:ℝ)) := (Real.rpow_mul_natCast hh.le _ _).symm
+    _ ≤ h^(aLoss*(qSlot:ℝ)) := Real.rpow_le_rpow_of_exponent_ge hh h1 boughtL
+    _ = (h^aLoss)^qSlot := Real.rpow_mul_natCast hh.le _ _
+    _ ≤ v^qSlot := pow_le_pow_left₀ (Real.rpow_nonneg hh.le _) hv _
+  have price : d^(qSlot+1+L) / v^qSlot ≤ d^(qSlot+1) := by
+    apply (div_le_iff₀ (pow_pos vp _)).mpr
+    rw [pow_add d (qSlot+1) L]
+    exact mul_le_mul_of_nonneg_left dL (pow_nonneg hd.1.le _)
+  let escapeFee := ((gaussianEscapeOrder ν (qSlot+1+L)).factorial : ℝ) *
+    Real.exp (1+1/(2*λ)) * Real.exp (-(λ/2)*‖Y‖^2)
+  have tail := escaping_power_gaussian ν hν (qSlot+1+L) hλ hd Y outside
+  have outsidePaid : Real.exp (-λ*‖Y‖^2) / v^qSlot ≤ d^(qSlot+1) * escapeFee := by
+    calc
+      _ ≤ (d^(qSlot+1+L) * escapeFee) / v^qSlot :=
+        div_le_div_of_nonneg_right tail (pow_nonneg vp.le _)
+      _ = (d^(qSlot+1+L) / v^qSlot) * escapeFee := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right price (by dsimp [escapeFee]; positivity)
+```
+
+### All four actual slots require the complete purchased mixed order
+
+The actual masked degrees are[0,3,3,4]. Their Taylor-remainder requirements are m+q+5,m+q+2,m+q+2,m+q+1. This is a bookkeeping obligation of the existing draft interface, not an alleged counterexample to the paper. first_spatial_partition delivers J=quarticFeedbackBase m₁ depth 0+3=m₁+2(depth+1)+3. If m is that same base, the first slot exceeds J even at q=0; if m=m₁, the condition is q≤2depth. One may choose m₁′=m₁+q+2 before the single original purchase, but must actually supply its raised nominal jets, PhysicalCorrectionOrderAt, pJ and entry proofs. An already chosen run is not retrospectively raised by arithmetic. The input J+513 does not automatically upgrade the returned raw table.
+
+```lean
+  let need (s:Fin 4) := m + ((q+4-maskedMomentDegree s)+1)
+  have ne : (∀ s:Fin 4, need s ≤ J) ↔ m+q+5 ≤ J := by
+    constructor
+    · intro all
+      have z := all 0
+      change m + ((q+4-0)+1) ≤ J at z
+      omega
+    · intro all s
+      dsimp only [need]
+      omega
+```
+
+### Remaining integration obligations
+
+1. A genuine MTJ43 native pass with all43 executed complete types and standard-only axioms, followed by the unchanged global release gate.
+2. The frozen-core-compatible cross-module route for the transparent per-label purchase; current private helpers must not leak across modules.
+3. The actual same raw/kernel whole-neighborhood identities, original common damping bound, row/drow/frame prices and actual history fee at each required order.
+4. The original outside uncut coefficient price, its real width-to-observer losses, all masked observer multipliers and the same full Taylor table. The new tail exponent pays cutoff escape only.
+5. Compatibility of all fixed prefactors and local stage entries with the actual first h₀ and all-order schedule. A late fixed-state price cannot be moved before state, and per-stage positivity does not prove a uniform global cap.
+
+The complete anchored first-ball branch already supplies its original finite labels, laws, prescribed widths and two-band flight structure. Those facts are reused. ExactTheorem1, unconditional PrescribedMetricTarget and the complete dependency build remain OPEN. Work continues on the same node and original three-agent team.
+
+
+### Newer mathematical draft inventory, b7905f9f
+
+The root also read all of b7905f9fff465692dbc8d69067267a277eacae82's Election(612837 characters/10581 splitlines), Measured(1003499/15453), and Purchased(536338/9084). That detached draft already implements the same shader's complete Gaussian tuple and whole germs, joint raw prices, explicit-rate tail interfaces, the W-shadow correction, and the original first-room cutoff equality (Election10225/10366–10370). The da084 cutoff and same-field candidates above are therefore historical source derivations; do not reapply them as missing work. Signed-density early prices, exact angular mass bookkeeping, actual controlled-partition prices and the required mixed orders still need their exact connections. The main Election file at the last full comparison remained the377-line implementation; none of these draft reads is a main adoption or native acceptance.
+
+
+## Owner-requested original selected unit floor
+
+The repository owner explicitly requested this change in [Issue3/7514819876](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7514819876): retain the unit floor in the original MTJ reserve and geometry path, publish the original template-price method with that floor, and make the old head a projection. This is a change to the already owned canonical MaterialTargetJets file. It creates no new module or claim and adds no assumptions, imports, proof budgets or custom axioms.
+
+The exact reserve remains (1+Q)(1+R). The original proof already obtains
+(1+R)(1+bound)≤C*weight and |response H|≤R*bound with R,bound≥0.
+The stronger conclusion uses the following existing data:
+
+
+```lean
+  have margin : 1 + R * bound ≤ (1 + R) * (1 + bound) := by
+    nlinarith only [hR, hb]
+  linarith only [paid, margin, ab, neg_abs_le (response label a p H)]
+```
+
+The same selected identity and guard=1 equation carry this floor through the private geometry method. The strong template method is the former full implementation with only its name, its final inequality and the strengthened private callee changed. Its scalar remains (1+Σreserve)*(1+cap), selected before all stage/order/future-menu inputs; the same unit price and actual G/table/raw/labels are retained. The complete new head is:
+
+```lean
+/-- The same early scalar and primitive fee give a unit lower bound at each guarded slot. -/
+open scoped NNReal in
+theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor
+    {n : ℕ} {ι M T : Type*} {S : Type} [Fintype ι] [Fintype T]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (atlas : BufferedScalarAtlas ι n M) (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (I : T → Type uMTJLabel) [∀ t, Fintype (I t)]
+    (count dim : (t : T) → I t → ℕ) (label : (t : T) → (a : I t) → Fin (count t a))
+    (M₀ γ : T → ℝ) (hM₀ : ∀ t, 0 ≤ M₀ t) (hγ : ∀ t, 0 < γ t) :
+    ∃ scalar : ℝ, 0 < scalar ∧
+      ∀ (r m : ℕ) (slowPrice : T → ℝ), (∀ t, 1 ≤ slowPrice t) →
+        let kernelGrade := Checks.outputGrade (blockExponent r)
+        let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc + 3
+        ∃ unit : ℝ≥0,
+          ∀ (t : T) (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I t ≃ J)
+            (P : Type uMTJAngle) [NormedAddCommGroup P] [NormedSpace ℝ P]
+            [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P] (Kθ : Set P)
+            (win : MixedPriceGeometry atlas) (c : ι → E n) (s : {t : ℝ // 0 < t})
+            (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock),
+            (B r).grade = kernelGrade → (B r).ε = blockExponent r / 2048 →
+          ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))
+            (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)
+            (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (fine : ℝ) (hfine : 0 ≤ fine)
+            (smallFine : 2*fine ≤ blockExponent r/4096)
+            (p : PhysicalIterationState (n:=n) (M:=M))
+            (phase : ι → (ℕ ⊕ ℕ) → E n → ℝ) (wavelength : ι → (ℕ ⊕ ℕ) → ℝ),
+            PhysicalIterationStandard atlas c s hs B g Fstar ((s:ℝ)*μ) r p →
+            2*(p.width*p.amplitude^(B r).ε) ≤ atlas.radius →
+            let site := physicalMixedSite atlas win c s hs (B r) g Fstar hF μ hμ hμ₁ r fine hfine
+              smallFine p phase wavelength
+            let v : {t : ℝ // 0 < t} :=
+              ⟨Real.sqrt (p.amplitude ^ blockExponent r),
+                Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩
+            ∀ (i : ι) (D : NormalMeanChart S k site.G (site.chart i) site.slope),
+              D.stress = stress →
+            ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)
+              (G : SpatialGaussianFamily A J)
+              (pol : ∀ j : J, GaussianSourcePlan.EnergyAgreement (G.plan j) (G.measureData j))
+              (bslow : {t : ℝ // 0 < t}), (v : ℝ) ≤ bslow →
+            ∀ raw : E n → (a : I t) →
+                (Fin (count t a) → StrongDual ℝ S) ×
+                  ((StrongDual ℝ S →L[ℝ] E (dim t a)) × (ℝ × ℝ)),
+              ContDiffOn ℝ ∞ raw D.domain →
+              (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀ t) →
+              (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,
+                (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice t) →
+              (∀ x ∈ D.domain, ∀ a : I t, ∀ u : E (dim t a), ‖u‖ = 1 →
+                ∃ j : Fin (count t a),
+                  γ t ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →
+            ∀ (coordinates : (z : D.domain) → (a : I t) →
+                (D.row z.1).ker ≃L[ℝ] E (dim t a))
+              (enumeration : (z : D.domain) → (a : I t) →
+                Fin (count t a) ≃ Fin (((A z).menu (G.labels z (names a)).1).count)),
+              (∀ (z : D.domain) (a : I t), enumeration z a (label t a) = (G.labels z (names a)).2) →
+              (∀ (z : D.domain) (a : I t) (j : Fin (count t a)),
+                (raw z.1 a).1 j = ((A z).menu (G.labels z (names a)).1).column (enumeration z a j)) →
+              (∀ (z : D.domain) (a : I t) (H : StrongDual ℝ S),
+                (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →
+              (∀ (z : D.domain) (a : I t), (raw z.1 a).2.2.1 = (A z).mask (G.labels z (names a)).1) →
+              (∀ (z : D.domain) (a : I t), (raw z.1 a).2.2.2 = (A z).guard (G.labels z (names a)).1) →
+              ForcingJet N v D.domain (D.domain ∩ site.obs i)
+                (D.materialMeanDifference A (G.table pol) site.demand scalar 0) (unit : ℝ) ∧
+              (∀ (z : D.domain), z.1 ∈ site.obs i → ∀ a : I t,
+                (A z).guard (G.labels z (names a)).1 = 1 →
+                1 ≤ (A z).selected 0 scalar (D.readGlobalMeanTensor site.demand z.1)
+                  (G.labels z (names a)).1 (G.labels z (names a)).2) ∧
+              (unit : ℝ) ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) := by
+```
+
+The old public geometry head is retained byte for byte and uses this one-witness projection body:
+
+```lean
+  refine (exists_native_geometry_control_over_material_fibers_with_floor
+    (n := n) (ι := ι) (M := M) (S := S) count dim label M₀ γ hM₀ hγ).elim
+    fun reserve ⟨reservePos, prices⟩ ↦ ⟨reserve, reservePos, fun N slowPrice slowOne ↦
+      (prices N slowPrice slowOne).elim fun C₀ ⟨Cᵤ, hC₀, hCᵤ, geometry⟩ ↦
+        let purchased := geometry k I (Equiv.refl I) P Kθ
+        ⟨C₀, Cᵤ, hC₀, hCᵤ, ?_⟩⟩
+  intro site i σ F D A G bslow v fit raw smooth bound slow margin coordinates enumeration
+    named sameColumn sameRead sameMask sameGuard
+  obtain ⟨off, resp, floorPaid⟩ := purchased site i σ F D A G bslow v fit raw smooth bound
+    slow margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
+  exact ⟨off, resp, fun upper C hb hC z a plateau H hH ↦
+    lt_of_lt_of_le zero_lt_one (floorPaid upper C hb hC z a plateau H hH)⟩
+```
+
+The old public template head is also retained byte for byte and uses this one-witness projection body:
+
+```lean
+  refine (SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor
+    atlas stress I count dim label M₀ γ hM₀ hγ).elim fun scalar ⟨scalarPos, buy⟩ ↦
+    ⟨scalar, scalarPos, fun r m slowPrice slowOne ↦
+      (buy r m slowPrice slowOne).elim fun unit paid ↦ ⟨unit,
+        fun t k J [fj : Fintype J] names P
+          [np : NormedAddCommGroup P] [sp : NormedSpace ℝ P]
+          [fp : FiniteDimensional ℝ P] [mp : MeasurableSpace P] [bp : BorelSpace P] Kθ ↦
+          let purchased := paid t k J names P Kθ
+          ?_⟩⟩
+  intro win c s hs B hgrade exponent g Fstar hF μ hμ hμ₁ fine hfine smallFine p phase wavelength
+    standard buffer site v i D sameStress A G pol bslow fitSlow raw rawSmooth rawNorm rawJets
+    margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
+  obtain ⟨difference, floorPaid, gain⟩ := purchased win c s hs B hgrade exponent g Fstar hF μ
+    hμ hμ₁ fine hfine smallFine p phase wavelength standard buffer i D sameStress A G pol
+    bslow fitSlow raw rawSmooth rawNorm rawJets margin coordinates enumeration named
+    sameColumn sameRead sameMask sameGuard
+  exact ⟨difference, fun z hz a plateau ↦ lt_of_lt_of_le zero_lt_one (floorPaid z hz a plateau), gain⟩
+```
+
+Both declarations keep their own `open scoped NNReal in`. The late actual-label/angle universes and all six instance binders retain the original order. The old source after original line2570 is unchanged. The44th export is CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor. All43 former public heads are unchanged; no old consumer is required to change merely to retain its strict result.
+
+The same-witness assertion concerns one destructured strong result. It does not identify Classical.choose values obtained independently from the old and new existential propositions. D's floor consumer should first destructure the strong method once, then derive any old strict fact from that same tuple. In b790's Measured13373–13395, the current Anchors.exists_physical_template_prices call can use the new method and the same slots.symm/Equiv.apply_symm_apply readout to retain1≤; that foreign path remains D's responsibility.
+
+Root and the original three roles checked the arithmetic, binder order, every old public head and the exact source suffix. The resulting canonical candidate is274776 JavaScript characters/4779 splitlines, compared with268415/4687. These are source checks only. No44-name native result exists at this code snapshot. The new gate must build the original canonical target and actually execute all43 old named queries plus this floor declaration, with complete types and only the standard Lean axioms. Prior service errors, source-level declarations and this strengthened interface do not close the main theorem.
