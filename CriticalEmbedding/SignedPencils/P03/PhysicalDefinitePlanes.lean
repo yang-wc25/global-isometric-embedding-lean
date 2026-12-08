@@ -20,6 +20,8 @@ open SignedPencilScratch (pencilTestDim)
 
 namespace CriticalEmbedding.SignedPencils.P03
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 variable {X S E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -60,6 +62,7 @@ private theorem reconstruct_symmetric_stress (q : SymmetricSquare X) :
       ∑ i, b.coord i x • symmetricSquareProduct X (b i) y = symmetricSquareProduct X x y := by
     let L := (symmetricSquareProduct X).flip y
     have h := congrArg (fun z => L z) (b.sum_repr x)
+    change (∑ i, (b.repr x) i • L (b i)) = L x
     simpa only [map_sum,map_smul] using h
   have hR : R = LinearMap.id := by
     apply (symmetricSquareRelations X).linearMap_qext
@@ -92,7 +95,8 @@ theorem physicalStressQuadratic_ne_zero (j : S ≃ₗ[ℝ] SymmetricSquare X) (C
     obtain ⟨w,_,hw⟩ := exists_dual_vector ℝ _ hnorm.ne'
     have hread : w (contractionKernelCovectorEval (j τ.val) a) = 0 := hpair w a
     rw [hread] at hw
-    linarith
+    change (0 : ℝ) = ‖contractionKernelCovectorEval (j τ.val) a‖ at hw
+    exact hnorm.ne' hw.symm
   have hre := reconstruct_symmetric_stress (j τ.val)
   let b := finBasis ℝ X
   have hz (i) : contractionKernelQuotientMap (b.coord i) (j τ.val) = 0 := hcon (b.coord i).toContinuousLinearMap
@@ -110,12 +114,14 @@ theorem signedInertiaIndex_one_eq_sigPos (Q : QuadraticForm ℝ A) : signedInert
     rw [← hd]
     apply le_sigPos_of_posDef Q (V := D)
     intro x hx
+    change 0 < Q x.val
     simpa only [one_mul] using hpos x x.property (fun h => hx (Subtype.ext h))
   · obtain ⟨D,hd,hpos⟩ := exists_finrank_eq_sigPos_and_posDef Q
     rw [← hd]
     apply definite_testPlane_finrank_le_index Q 1 D
     intro x hx hne
-    simpa only [one_mul] using hpos (⟨x,hx⟩ : D) (fun h => hne (congrArg Subtype.val h))
+    have hp : 0 < Q x := hpos (⟨x,hx⟩ : D) (fun h => hne (congrArg Subtype.val h))
+    simpa only [one_mul] using hp
 
 theorem signedInertiaIndex_neg_one_eq_sigNeg (Q : QuadraticForm ℝ A) : signedInertiaIndex Q (-1) = sigNeg Q := by
   apply le_antisymm
@@ -243,6 +249,31 @@ section MaterialElection
 open Manifold CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Incidence
 open scoped ContDiff AtlasParameterInstances
 
+/-- The pointwise auxiliary norm is obtained from the existing tangent
+topology. It is used only to normalize a nonzero direction; it does not
+replace the stress, the contraction, or the material quadratic form. -/
+private abbrev materialTangentNorm {F H M : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
+    (I : ModelWithCorners ℝ F H) [TopologicalSpace M] [ChartedSpace H M] (x : M) :
+    NormedAddCommGroup (TangentSpace I x) := by
+  letI : SeminormedAddCommGroup (TangentSpace I x) :=
+    IsNormableSpace.toSeminormedAddCommGroup ℝ (TangentSpace I x)
+  refine NormedAddCommGroup.ofSeparation ?_
+  intro v hv
+  by_contra hne
+  obtain ⟨i,hi⟩ := (IsNormableSpace.withSeminorms_seminorm ℝ (TangentSpace I x)).separating_of_T1 v hne
+  exact hi hv
+
+private abbrev materialTangentNormedSpace {F H M : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
+    (I : ModelWithCorners ℝ F H) [TopologicalSpace M] [ChartedSpace H M] (x : M) :
+    letI : NormedAddCommGroup (TangentSpace I x) := materialTangentNorm I x
+    NormedSpace ℝ (TangentSpace I x) := by
+  letI : NormedAddCommGroup (TangentSpace I x) := materialTangentNorm I x
+  exact IsNormableSpace.toNormedSpace ℝ (TangentSpace I x)
+
+attribute [local instance 2200] materialTangentNorm materialTangentNormedSpace
+
 /-- One material election supplies the high sign directions of every
 nonzero surviving stress at every point. Its actual ordinary, singleton,
 and same-color pair readings are exactly the hypotheses of the inertia
@@ -322,3 +353,4 @@ end MaterialElection
 #print axioms elect_material_both_signed_highNodes
 
 end CriticalEmbedding.SignedPencils.P03
+

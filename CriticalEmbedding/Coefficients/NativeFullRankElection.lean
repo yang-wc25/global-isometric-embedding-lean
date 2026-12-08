@@ -135,9 +135,15 @@ theorem NativeInventory.elect_full_rank (Cdrop : ℕ) (hn : nativeCoefficientThr
     (fun j => j.1.val) (fun j => j.2.val) (fun j => j.1.property.2) (fun j a => (lib.1 _ j.2.property a).1)
     (fun j a x => ((lib.1 _ j.2.property a).2 (mem_range_self x)).1)
   have hu : K ≤ Fintype.card U :=
-    hK.trans (by simpa only [Fintype.card_fin] using Fintype.card_le_of_injective u₀ u₀.injective)
+    calc
+      K ≤ selectedRegisterWidth n := hK
+      _ = Fintype.card (Fin (selectedRegisterWidth n)) := (Fintype.card_fin _).symm
+      _ ≤ Fintype.card U := Fintype.card_le_of_injective u₀ u₀.injective
   have hv : K ≤ Fintype.card V :=
-    hK.trans (by simpa only [Fintype.card_fin] using Fintype.card_le_of_injective v₀ v₀.injective)
+    calc
+      K ≤ selectedRegisterWidth n := hK
+      _ = Fintype.card (Fin (selectedRegisterWidth n)) := (Fintype.card_fin _).symm
+      _ ≤ Fintype.card V := Fintype.card_le_of_injective v₀ v₀.injective
   have h100 : 100 ≤ n := by omega
   let W₀ : Set (CharacterNumbers n U V (Bank n)) := W ∩ separatedPublicNumbers h100
   let W₁ : Set (CharacterNumbers n U V (Bank n)) :=

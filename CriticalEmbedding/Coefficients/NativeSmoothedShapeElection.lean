@@ -28088,6 +28088,279 @@ theorem material_grid_det_at_common_point
 #print axioms materialGridCenterMatrix_registered
 #print axioms material_grid_det_at_common_point
 
+/-- A single cost compares the registered determinants on the purchased observation and
+material windows. Both directions of the chart transition are priced before the
+native centers, the scale, the physical immersion and the two kernel frames. -/
+theorem material_grid_det_in_purchased_atlas
+    {H : Type} {F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {Idx L₁ : Type*} [Fintype Idx] [DecidableEq Idx] [Fintype L₁]
+    (tensor : H ≃ₗ[ℝ] SymmetricSquare Model) (β : Module.Basis Idx ℝ (StrongDual ℝ Model))
+    (u : Module.Basis Idx ℝ F) (atlas : BufferedScalarAtlas L₁ n M) (windows : MixedPriceGeometry atlas) :
+    ∃ cost : ℝ, 1 ≤ cost ∧ ∀ (c : L₁ → Model) (s : {t : ℝ // 0 < t}), (s : ℝ) ≤ 1 →
+      ∀ (o i : L₁), let ob := atlas.nativeCharts c s o
+      let own := atlas.nativeCharts c s i
+      let f : Model → Model := (own : M → Model) ∘ (ob.symm : Model → M)
+      ∀ z ∈ atlas.observationSet c s o, ob.symm z ∈ windows.window i →
+      ∀ (map₀ : M → CriticalEmbedding.E (criticalDim n)), ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ map₀ →
+      ∀ (h : ℕ) (σ : ℝ) (B : NormalMeanChart H h map₀ ob σ) (C : NormalMeanChart H h map₀ own σ),
+      B.stress = tensor → C.stress = tensor → z ∈ B.domain → f z ∈ C.domain →
+      finrank ℝ (CriticalEmbedding.E (criticalDim n)) = finrank ℝ Model + finrank ℝ (CriticalEmbedding.E h) →
+      Injective (fderiv ℝ (map₀ ∘ (own.symm : Model → M)) (f z)) →
+      ∀ (eOwn : (C.row (f z)).ker ≃ₗᵢ[ℝ] F) (eObs : (B.row z).ker ≃ₗᵢ[ℝ] F) (ξ : StrongDual ℝ Model),
+      |(materialGridCenterMatrix tensor β u (C.row (f z)) eOwn ξ).det| ≤
+        cost * |(materialGridCenterMatrix tensor β u (B.row z) eObs (ξ.comp (fderiv ℝ f z))).det| := by
+  let cores (i : L₁) := atlas.observationBody i ∪ windows.window i
+  have compact (i : L₁) : IsCompact (cores i) :=
+    (atlas.compact_observationBody i).union (windows.closed i).isCompact
+  have inside (i : L₁) : cores i ⊆ (atlas.chart i).source :=
+    union_subset (atlas.observationBody_subset_source i) (windows.inside i)
+  obtain ⟨bound,_,jets⟩ := compact_material_native_transition_price atlas.chart atlas.smoothChart cores compact inside 1
+  obtain ⟨cost,hcost,compare⟩ := material_grid_det_at_common_point (M := M) tensor β u bound
+  refine ⟨cost,hcost,?_⟩
+  intro c s small o i ob own f z seen visit map₀ reg h σ B C tensorB tensorC inB inC dim imm eOwn eObs ξ
+  have nativeCut : c o + (s : ℝ) • z ∈ tsupport (atlas.cutoff o) := by
+    change z ∈ tsupport (atlas.nativeCutoffs c s o) at seen
+    rwa [nativeOuterCutoff_tsupport] at seen
+  have observed : ob.symm z ∈ atlas.observationBody o := ⟨_,nativeCut,rfl⟩
+  have ownerSource : ob.symm z ∈ own.source := windows.inside i visit
+  have commonO : ob.symm z ∈ cores o := Or.inl observed
+  have commonI : ob.symm z ∈ cores i := Or.inr visit
+  have target : z ∈ ob.target := B.inside inB
+  have ownerTarget : f z ∈ own.target := own.map_source ownerSource
+  have baseIdentity : own.symm (f z) = ob.symm z := own.left_inv ownerSource
+  have backCores : own.symm (f z) ∈ cores o ∩ cores i := by
+    rw [baseIdentity]
+    exact ⟨commonO,commonI⟩
+  have forward := jets i o (c i) (c o) s small 1 le_rfl le_rfl z target ⟨commonI,commonO⟩
+  have backward := jets o i (c o) (c i) s small 1 le_rfl le_rfl (f z) ownerTarget backCores
+  exact compare map₀ reg ob own (nativeChart_mem_maximalAtlas (atlas.smoothChart o) _ _)
+    (nativeChart_mem_maximalAtlas (atlas.smoothChart i) _ _) h σ B C tensorB tensorC z inB ownerSource inC dim imm
+    (by simpa only [norm_iteratedFDeriv_one,pow_one] using forward)
+    (by simpa only [norm_iteratedFDeriv_one,pow_one] using backward) eOwn eObs ξ
+
+private theorem material_pencil_det_lipschitz
+    {H F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx] (tensor : H ≃ₗ[ℝ] SymmetricSquare Model)
+    (β : Module.Basis Idx ℝ (StrongDual ℝ Model)) (u : Module.Basis Idx ℝ F) (cap : ℝ) :
+    ∃ fee : ℝ, 1 ≤ fee ∧ ∀ (L₀ L₁ : F →L[ℝ] H) (ξ₀ ξ₁ : StrongDual ℝ Model),
+      ‖L₀‖ ≤ 2 → ‖L₁‖ ≤ 2 → ‖ξ₀‖ ≤ cap → ‖ξ₁‖ ≤ cap →
+      |(nativeRegisteredPencilMatrix tensor β (fun j => L₀ (u j)) ξ₀).det -
+        (nativeRegisteredPencilMatrix tensor β (fun j => L₁ (u j)) ξ₁).det| ≤
+        fee * (‖L₀-L₁‖ + ‖ξ₀-ξ₁‖) := by
+  let Z := (F →L[ℝ] H) × StrongDual ℝ Model
+  let det (z : Z) := (nativeRegisteredPencilMatrix tensor β (fun j => z.1 (u j)) z.2).det
+  have smooth : ContDiff ℝ ∞ det := by
+    dsimp [det,nativeRegisteredPencilMatrix,Matrix.det_apply']
+    simp only [coordinatePencilOperator_apply,mixedStressCovector,ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.id_apply]
+    fun_prop
+  let ball := Metric.closedBall (0 : Z) (max 2 cap)
+  obtain ⟨A,upper⟩ := (isCompact_closedBall (0 : Z) (max 2 cap)).bddAbove_image
+    ((smooth.continuous_fderiv (by simp)).norm.continuousOn)
+  let fee := max 1 A
+  have nn : 0 ≤ fee := zero_le_one.trans (le_max_left _ _)
+  refine ⟨fee,le_max_left _ _,?_⟩
+  intro L₀ L₁ ξ₀ ξ₁ hL₀ hL₁ hξ₀ hξ₁
+  have inside (L : F →L[ℝ] H) (ξ : StrongDual ℝ Model) (hl : ‖L‖ ≤ 2) (hx : ‖ξ‖ ≤ cap) :
+      (L,ξ) ∈ ball := by
+    change (L,ξ) ∈ Metric.closedBall (0 : Z) _
+    rw [Metric.mem_closedBall,dist_zero_right,Prod.norm_def]
+    exact max_le (hl.trans (le_max_left _ _)) (hx.trans (le_max_right _ _))
+  have control (z : Z) (hz : z ∈ ball) : ‖fderiv ℝ det z‖ ≤ fee :=
+    (upper ⟨z,hz,rfl⟩).trans (le_max_right _ _)
+  have lip := (convex_closedBall (0 : Z) (max 2 cap)).norm_image_sub_le_of_norm_fderiv_le
+    (fun z _ => smooth.differentiable (by simp) z) control
+    (inside L₁ ξ₁ hL₁ hξ₁) (inside L₀ ξ₀ hL₀ hξ₀)
+  have diff : ‖((L₀,ξ₀) : Z)-(L₁,ξ₁)‖ ≤ ‖L₀-L₁‖+‖ξ₀-ξ₁‖ := by
+    rw [Prod.norm_def]
+    exact max_le (le_add_of_nonneg_right (norm_nonneg _)) (le_add_of_nonneg_left (norm_nonneg _))
+  exact (by simpa only [det,Real.norm_eq_abs] using lip :
+    |(nativeRegisteredPencilMatrix tensor β (fun j => L₀ (u j)) ξ₀).det -
+      (nativeRegisteredPencilMatrix tensor β (fun j => L₁ (u j)) ξ₁).det| ≤
+      fee * ‖((L₀,ξ₀) : Z)-(L₁,ξ₁)‖).trans (mul_le_mul_of_nonneg_left diff nn)
+
+private theorem material_pencil_det_at_two_rows
+    {H : Type} {F : Type*} {q₁ : ℕ} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx] (tensor : H ≃ₗ[ℝ] SymmetricSquare Model)
+    (β : Module.Basis Idx ℝ (StrongDual ℝ Model)) (u : Module.Basis Idx ℝ F) (cap D₀ V : ℝ)
+    (hD : 1 ≤ D₀)
+    (lip : ∀ (L₀ L₁ : F →L[ℝ] H) (ξ₀ ξ₁ : StrongDual ℝ Model),
+      ‖L₀‖ ≤ 2 → ‖L₁‖ ≤ 2 → ‖ξ₀‖ ≤ cap → ‖ξ₁‖ ≤ cap →
+      |(nativeRegisteredPencilMatrix tensor β (fun j => L₀ (u j)) ξ₀).det -
+        (nativeRegisteredPencilMatrix tensor β (fun j => L₁ (u j)) ξ₁).det| ≤
+        D₀ * (‖L₀-L₁‖ + ‖ξ₀-ξ₁‖))
+    (coordFee : ∀ L : F →L[ℝ] F, ‖L‖ ≤ 2 →
+      |(fun i j => (u.coord i).toContinuousLinearMap (L (u j)) : Matrix Idx Idx ℝ).det| ≤ V) :
+    ∀ (B₀ B₁ : H →L[ℝ] CriticalEmbedding.E q₁) (inv : CriticalEmbedding.E q₁ →L[ℝ] H), Function.RightInverse inv B₁ →
+      ∀ (e₀ : B₀.ker ≃ₗᵢ[ℝ] F) (e₁ : B₁.ker ≃ₗᵢ[ℝ] F) (ξ₀ ξ₁ : StrongDual ℝ Model),
+      ‖ξ₀‖ ≤ cap → ‖ξ₁‖ ≤ cap → ‖inv‖ * ‖B₁-B₀‖ ≤ 1 →
+      |(materialGridCenterMatrix tensor β u B₀ e₀ ξ₀).det| ≤ max D₀ V *
+        (|(materialGridCenterMatrix tensor β u B₁ e₁ ξ₁).det| + ‖inv‖ * ‖B₁-B₀‖ + ‖ξ₀-ξ₁‖) := by
+  classical
+  let fee := max D₀ V
+  intro B₀ B₁ inv right e₀ e₁ ξ₀ ξ₁ hz hx drift
+  let lift := B₀.ker.subtypeL.comp e₀.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have one : ‖lift‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro b
+    change ‖e₀.symm b‖ ≤ _
+    rw [e₀.symm.norm_map,one_mul]
+  let error := inv.comp ((B₁-B₀).comp lift)
+  let moved := lift-error
+  have err : ‖error‖ ≤ ‖inv‖ * ‖B₁-B₀‖ :=
+    (inv.opNorm_comp_le _).trans (mul_le_mul_of_nonneg_left
+      (((B₁-B₀).opNorm_comp_le lift).trans (mul_le_of_le_one_right (norm_nonneg _) one)) (norm_nonneg _))
+  have two : ‖moved‖ ≤ 2 := (norm_sub_le _ _).trans (by linarith only [one,err,drift])
+  have inK (b : F) : moved b ∈ B₁.ker := by
+    change B₁ (lift b - inv (B₁ (lift b)-B₀ (lift b))) = 0
+    rw [show B₀ (lift b) = 0 from (e₀.symm b).property,sub_zero,map_sub,right,sub_self]
+  let inner := moved.codRestrict B₁.ker inK
+  let changeFrame := e₁.toContinuousLinearEquiv.toContinuousLinearMap.comp inner
+  have changeBound : ‖changeFrame‖ ≤ 2 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+    intro b
+    change ‖e₁ (inner b)‖ ≤ _
+    rw [e₁.norm_map]
+    exact (moved.le_opNorm b).trans (mul_le_mul_of_nonneg_right two (norm_nonneg _))
+  let A : Matrix Idx Idx ℝ := fun i k => (u.coord k).toContinuousLinearMap (changeFrame (u i))
+  have factor : |A.det| ≤ V := by
+    have h := coordFee changeFrame changeBound
+    change |A.transpose.det| ≤ V at h
+    rwa [Matrix.det_transpose] at h
+  let lift₁ := B₁.ker.subtypeL.comp e₁.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have decompose (i : Idx) : moved (u i) = ∑ k, A i k • lift₁ (u k) := by
+    have h := congrArg lift₁ (u.sum_repr (changeFrame (u i))).symm
+    have back : lift₁ (changeFrame (u i)) = moved (u i) :=
+      congrArg (fun v : B₁.ker => (v : H)) (e₁.symm_apply_apply (inner (u i)))
+    rw [back,map_sum] at h
+    simpa only [A,map_smul] using h
+  have identity (l : Idx) : β l = ∑ k, (1 : Matrix Idx Idx ℝ) k l • β k := by
+    simp [Matrix.one_apply]
+  have det := nativeRegisteredPencilMatrix_change tensor β β (fun k => lift₁ (u k))
+    (fun k => moved (u k)) A 1 decompose identity ξ₁
+  let z := (nativeRegisteredPencilMatrix tensor β (fun i => lift (u i)) ξ₀).det
+  let x := (nativeRegisteredPencilMatrix tensor β (fun i => lift₁ (u i)) ξ₁).det
+  let m := (nativeRegisteredPencilMatrix tensor β (fun i => moved (u i)) ξ₁).det
+  have mx : |m| ≤ V*|x| := by
+    change |(nativeRegisteredPencilMatrix tensor β (fun i => moved (u i)) ξ₁).det| ≤ _
+    rw [det,Matrix.det_one,mul_one,abs_mul]
+    exact mul_le_mul_of_nonneg_right factor (abs_nonneg _)
+  have shift := lip lift moved ξ₀ ξ₁ (one.trans (by norm_num)) two hz hx
+  have same : lift-moved = error := by dsimp only [moved]; abel
+  rw [same] at shift
+  have dd : |z-m| ≤ D₀*(‖inv‖*‖B₁-B₀‖+‖ξ₀-ξ₁‖) :=
+    shift.trans (mul_le_mul_of_nonneg_left (add_le_add_right err _) (zero_le_one.trans hD))
+  simp only [materialGridCenterMatrix_registered]
+  change |z| ≤ fee * (|x| + ‖inv‖*‖B₁-B₀‖ + ‖ξ₀-ξ₁‖)
+  calc
+    |z| ≤ |z-m| + |m| := by simpa only [sub_add_cancel] using abs_add_le (z-m) m
+    _ ≤ D₀*(‖inv‖*‖B₁-B₀‖+‖ξ₀-ξ₁‖)+V*|x| := add_le_add dd mx
+    _ ≤ fee*(‖inv‖*‖B₁-B₀‖+‖ξ₀-ξ₁‖)+fee*|x| :=
+      add_le_add (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
+        (mul_le_mul_of_nonneg_right (le_max_right _ _) (abs_nonneg _))
+    _ = _ := by ring
+
+/-- Move a registered determinant from the common sheet point to a cell center in the
+same observing chart. The weighted first derivative is spent over their actual
+distance. The target kernel uses its own isometric coordinates and the measured
+right inverse of exactly the target row. -/
+theorem material_grid_det_on_measured_ball
+    {H : Type} {F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx] (tensor : H ≃ₗ[ℝ] SymmetricSquare Model)
+    (β : Module.Basis Idx ℝ (StrongDual ℝ Model)) (u : Module.Basis Idx ℝ F) (cap : ℝ) :
+    ∃ fee : ℝ, 1 ≤ fee ∧ ∀ (h : ℕ) (map₀ : M → CriticalEmbedding.E (criticalDim n))
+      (ob : OpenPartialHomeomorph M Model) (σ : ℝ) (N₀ : NormalMeanChart H h map₀ ob σ),
+      N₀.stress = tensor →
+      ∀ (y z : Model) (s : ℝ), 0 ≤ s → z ∈ Metric.closedBall y s → Metric.closedBall y s ⊆ N₀.domain →
+      ∀ (w : {t : ℝ // 0 < t}) (R K : ℝ), WeightedJetBound 1 w (Metric.closedBall y s) N₀.row R →
+        FullMetricRowJetPrice (N₀.metric z) 0 K (N₀.row z) →
+      let motion := K * ((R / (w : ℝ)) * ‖z-y‖)
+      motion ≤ 1 → ∀ (e₀ : (N₀.row y).ker ≃ₗᵢ[ℝ] F) (e₁ : (N₀.row z).ker ≃ₗᵢ[ℝ] F)
+        (ξ₀ ξ₁ : StrongDual ℝ Model), ‖ξ₀‖ ≤ cap → ‖ξ₁‖ ≤ cap → ∀ Δ : ℝ,
+        fee * (2*Δ + motion + ‖ξ₀-ξ₁‖) ≤ |(materialGridCenterMatrix N₀.stress β u (N₀.row y) e₀ ξ₀).det| →
+        2*Δ ≤ |(materialGridCenterMatrix N₀.stress β u (N₀.row z) e₁ ξ₁).det| := by
+  /- The determinant cost only uses the two fixed coordinate spaces and bases;
+  apply the row argument in that ambient space, independently of the output dimension. -/
+  obtain ⟨D₀,hD,lip⟩ := material_pencil_det_lipschitz tensor β u cap
+  obtain ⟨V,hV,coord⟩ := material_registered_basis_det_price u 2
+  refine ⟨max D₀ V,hD.trans (le_max_left _ _),?_⟩
+  intro h map₀ ob σ N₀ stress y z s hs hz inside w R K row right motion small e₀ e₁ ξ₀ ξ₁ p₀ p₁ Δ gap
+  let inv := metricRowRightInverse (N₀.metric z) (N₀.row z)
+  have hK : 0 ≤ K := (norm_nonneg inv).trans right.2.2.1
+  have derivative (p : Model) (hp : p ∈ Metric.closedBall y s) : ‖fderiv ℝ N₀.row p‖ ≤ R / (w : ℝ) := by
+    apply (le_div_iff₀ w.property).mpr
+    simpa only [pow_one,norm_iteratedFDeriv_one,mul_comm] using row.2 1 le_rfl p hp
+  have drift := (convex_closedBall y s).norm_image_sub_le_of_norm_fderiv_le
+    (fun p hp => (N₀.rowSmooth.contDiffAt (N₀.openDomain.mem_nhds (inside hp))).differentiableAt (by simp))
+    derivative (Metric.mem_closedBall_self hs) hz
+  have moved : ‖inv‖*‖N₀.row z - N₀.row y‖ ≤ motion :=
+    mul_le_mul right.2.2.1 drift (norm_nonneg _) hK
+  have upper := material_pencil_det_at_two_rows tensor β u cap D₀ V hD lip coord
+    (N₀.row y) (N₀.row z) inv right.2.1 e₀ e₁ ξ₀ ξ₁ p₀ p₁ (moved.trans small)
+  rw [stress] at gap ⊢
+  have feePos : 0 < max D₀ V := zero_lt_one.trans_le (hD.trans (le_max_left _ _))
+  by_contra! fails
+  have bad : |(materialGridCenterMatrix tensor β u (N₀.row z) e₁ ξ₁).det| +
+      ‖inv‖ * ‖N₀.row z - N₀.row y‖ + ‖ξ₀-ξ₁‖ < 2*Δ + motion + ‖ξ₀-ξ₁‖ := by
+    linarith only [fails,moved]
+  exact (not_lt_of_ge (gap.trans upper)) (mul_lt_mul_of_pos_left bad feePos)
+
+#print axioms material_grid_det_in_purchased_atlas
+#print axioms material_grid_det_on_measured_ball
+
+/-- An owner-chart test at the registered reference point pays the final grid
+center in the observer chart. The atlas factor and the row perturbation factor
+are fixed together before the native scale, row fields, nodes and gap. -/
+theorem material_grid_det_from_registered_reference
+    {H : Type} {F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {Idx L₁ : Type*} [Fintype Idx] [DecidableEq Idx] [Fintype L₁]
+    (tensor : H ≃ₗ[ℝ] SymmetricSquare Model) (β : Module.Basis Idx ℝ (StrongDual ℝ Model))
+    (u : Module.Basis Idx ℝ F) (atlas : BufferedScalarAtlas L₁ n M) (windows : MixedPriceGeometry atlas) (cap : ℝ) :
+    ∃ fee : ℝ, 1 ≤ fee ∧ ∀ (c : L₁ → Model) (s : {t : ℝ // 0 < t}), (s : ℝ) ≤ 1 →
+      ∀ (o i : L₁), let ob := atlas.nativeCharts c s o
+      let own := atlas.nativeCharts c s i
+      let f : Model → Model := (own : M → Model) ∘ (ob.symm : Model → M)
+      ∀ y ∈ atlas.observationSet c s o, ob.symm y ∈ windows.window i →
+      ∀ (map₀ : M → CriticalEmbedding.E (criticalDim n)), ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ map₀ →
+      ∀ (h : ℕ) (σ : ℝ) (N₀ : NormalMeanChart H h map₀ ob σ) (C : NormalMeanChart H h map₀ own σ),
+      N₀.stress = tensor → C.stress = tensor → f y ∈ C.domain →
+      finrank ℝ (CriticalEmbedding.E (criticalDim n)) = finrank ℝ Model + finrank ℝ (CriticalEmbedding.E h) →
+      Injective (fderiv ℝ (map₀ ∘ (own.symm : Model → M)) (f y)) →
+      ∀ (z : Model) (a : ℝ), 0 ≤ a → z ∈ Metric.closedBall y a → Metric.closedBall y a ⊆ N₀.domain →
+      ∀ (w : {t : ℝ // 0 < t}) (R K : ℝ), WeightedJetBound 1 w (Metric.closedBall y a) N₀.row R →
+        FullMetricRowJetPrice (N₀.metric z) 0 K (N₀.row z) →
+      let motion := K * ((R / (w : ℝ)) * ‖z-y‖)
+      motion ≤ 1 → ∀ (eOwn : (C.row (f y)).ker ≃ₗᵢ[ℝ] F)
+        (eRef : (N₀.row y).ker ≃ₗᵢ[ℝ] F) (eGrid : (N₀.row z).ker ≃ₗᵢ[ℝ] F)
+        (ξ ξGrid : StrongDual ℝ Model), let ξRef := ξ.comp (fderiv ℝ f y)
+      ‖ξRef‖ ≤ cap → ‖ξGrid‖ ≤ cap → ∀ Δ : ℝ,
+      fee*(2*Δ + motion + ‖ξRef-ξGrid‖) ≤ |(materialGridCenterMatrix tensor β u (C.row (f y)) eOwn ξ).det| →
+      2*Δ ≤ |(materialGridCenterMatrix tensor β u (N₀.row z) eGrid ξGrid).det| := by
+  obtain ⟨A,ha,atlasPrice⟩ := material_grid_det_in_purchased_atlas tensor β u atlas windows
+  obtain ⟨B,hb,ballPrice⟩ := material_grid_det_on_measured_ball (M := M) tensor β u cap
+  have apos : 0 < A := zero_lt_one.trans_le ha
+  refine ⟨A*B,ha.trans (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hb apos.le),?_⟩
+  intro c s small o i ob own f y seen visit map₀ reg h σ N₀ C stress stressC inC dim imm z a nn
+    inBall inDomain w R K row right motion fits eOwn eRef eGrid ξ ξGrid ξRef cap₀ cap₁ Δ gap
+  have center := inDomain (Metric.mem_closedBall_self nn)
+  have compare := atlasPrice c s small o i y seen visit map₀ reg h σ N₀ C stress stressC center inC dim imm
+    eOwn eRef ξ
+  have target := ballPrice h map₀ ob σ N₀ stress y z a nn inBall inDomain w R K row right fits
+    eRef eGrid ξRef ξGrid cap₀ cap₁ Δ
+  rw [stress] at target
+  apply target
+  by_contra! less
+  have wrong := mul_lt_mul_of_pos_left less apos
+  rw [←mul_assoc] at wrong
+  exact (not_lt_of_ge (gap.trans compare)) wrong
+
+#print axioms material_grid_det_from_registered_reference
+
 #print axioms native_registered_mixed_sheet_price
 #print axioms mixed_radial_sublevel_power
 #print axioms radialMomentSheet_pair_law

@@ -83,7 +83,9 @@ theorem quartic_path_deriv_source_smul (G F : M → Y)
   let v := inverseChartTangent e z a
   let w := inverseChartTangent e z b
   change inner ℝ (actualVelocity (I := IM) G x v) (actualVelocity (I := IM) (r • F) x w) +
-      inner ℝ (actualVelocity (I := IM) (r • F) x v) (actualVelocity (I := IM) G x w) = _
+      inner ℝ (actualVelocity (I := IM) (r • F) x v) (actualVelocity (I := IM) G x w) =
+      r * (inner ℝ (actualVelocity (I := IM) G x v) (actualVelocity (I := IM) F x w) +
+        inner ℝ (actualVelocity (I := IM) F x v) (actualVelocity (I := IM) G x w))
   have vel : actualVelocity (I := IM) (r • F) x = r • actualVelocity (I := IM) F x :=
     ambientDerivative_const_rescale F hF r x
   rw [vel]
@@ -156,13 +158,17 @@ def scaledPlacedIntegerMode {G : M → Y} (hG : ContMDiff IM IY ∞ G)
     intro γ
     have original := (packet.metric z hz a b).2
     change (carrier z)⁻¹ *
-      ((deriv (γ (r • packet.mode.realField)) 0 : ℂ) + Complex.I*(deriv (γ (r • packet.mode.imagField)) 0 : ℂ)) = _
-    rw [quartic_path_deriv_source_smul G _ hG packet.mode.realSmooth r e a b z,
-      quartic_path_deriv_source_smul G _ hG packet.imagSmooth r e a b z]
+      (Complex.ofReal (deriv (γ (r • packet.mode.realField)) (0 : ℝ)) +
+        Complex.I * Complex.ofReal (deriv (γ (r • packet.mode.imagField)) (0 : ℝ))) = _
+    have rescale (U : M → Y) (hU : ContMDiff IM IY ∞ U) :
+        deriv (γ (r • U)) (0 : ℝ) = r * deriv (γ U) (0 : ℝ) :=
+      quartic_path_deriv_source_smul G U hG hU r e a b z
+    rw [rescale _ packet.mode.realSmooth,rescale _ packet.imagSmooth]
     push_cast
     calc
       _ = (r : ℂ)*((carrier z)⁻¹ *
-        ((deriv (γ packet.mode.realField) 0 : ℂ)+Complex.I*(deriv (γ packet.mode.imagField) 0 : ℂ))) := by ring
+        (Complex.ofReal (deriv (γ packet.mode.realField) (0 : ℝ)) +
+          Complex.I * Complex.ofReal (deriv (γ packet.mode.imagField) (0 : ℝ)))) := by ring
       _ = _ := by rw [original]; ring
 
 section ActualEnvelope
@@ -455,10 +461,12 @@ def restoredIntegerUnitPacket {S : Type*}
     rw [restore] at same
     exact same
   · intro a b z hz
-    have real : actualC.1 =ᶠ[𝓝 z] u • unitC.1 :=
-      (openΩ.mem_nhds hz).mono (fun y hy ↦ (cov y hy).1)
-    have imag : actualC.2 =ᶠ[𝓝 z] u • unitC.2 :=
-      (openΩ.mem_nhds hz).mono (fun y hy ↦ (cov y hy).2)
+    have real : actualC.1 =ᶠ[𝓝 z] u • unitC.1 := by
+      filter_upwards [openΩ.mem_nhds hz] with y hy
+      exact (cov y hy).1
+    have imag : actualC.2 =ᶠ[𝓝 z] u • unitC.2 := by
+      filter_upwards [openΩ.mem_nhds hz] with y hy
+      exact (cov y hy).2
     exact integerPacketLC_source_smul_germ G e _ _ _ _ u real imag a b
 
 #print axioms scaledPlacedIntegerMode

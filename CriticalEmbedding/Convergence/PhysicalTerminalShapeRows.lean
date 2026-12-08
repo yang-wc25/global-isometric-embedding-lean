@@ -24,6 +24,107 @@ open NewBatch09 Smoothing Correction.Phase1
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxHeartbeats 120000
 set_option backward.isDefEq.respectTransparency false
+
+section NormalHessianEstimates
+variable {V H₀ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [NormedAddCommGroup H₀] [InnerProductSpace ℝ H₀]
+
+local notation "ValueMap" => V →L[ℝ] H₀
+local notation "ValueHessian" => V →L[ℝ] V →L[ℝ] H₀
+local notation "ScalarMap" => V →L[ℝ] ℝ
+local notation "ScalarHessian" => V →L[ℝ] V →L[ℝ] ℝ
+
+private local instance valueMapNorm : NormedAddCommGroup ValueMap := inferInstance
+private local instance valueMapSpace : NormedSpace ℝ ValueMap := inferInstance
+private local instance valueHessianNorm : NormedAddCommGroup ValueHessian :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance valueHessianSpace : NormedSpace ℝ ValueHessian := inferInstance
+private local instance scalarMapNorm : NormedAddCommGroup ScalarMap := inferInstance
+private local instance scalarMapSpace : NormedSpace ℝ ScalarMap := inferInstance
+private local instance scalarHessianNorm : NormedAddCommGroup ScalarHessian :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance scalarHessianSpace : NormedSpace ℝ ScalarHessian := inferInstance
+private local instance hessianReaderNorm : NormedAddCommGroup (ValueHessian →L[ℝ] ScalarHessian) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance hessianReaderSpace : NormedSpace ℝ (ValueHessian →L[ℝ] ScalarHessian) :=
+  inferInstance
+private local instance hessianPairNorm : NormedAddCommGroup (H₀ →L[ℝ] ValueHessian →L[ℝ] ScalarHessian) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private theorem abstractHessianReadNorm (v : H₀) :
+    ‖normalHessianPair («X» := V) v‖ ≤ ‖v‖ := by
+  exact ((normalHessianPair («X» := V) (H := H₀)).le_opNorm v).trans
+    (mul_le_of_le_one_left (norm_nonneg v) (norm_normalHessianPair_le_one («X» := V) (H := H₀)))
+
+private theorem abstractHessianNormSub (T U : ValueHessian) (v : H₀) :
+    ‖normalHessianPair v T - normalHessianPair v U‖ ≤ ‖T-U‖*‖v‖ := by
+  let L := normalHessianPair («X» := V) v
+  change ‖L T - L U‖ ≤ ‖T-U‖*‖v‖
+  rw [← L.map_sub, mul_comm ‖T-U‖]
+  exact (L.le_opNorm (T-U)).trans
+    (mul_le_mul_of_nonneg_right (abstractHessianReadNorm (V := V) v) (norm_nonneg _))
+
+private theorem abstractHessianReadJets {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (v : H₀) (hv : ‖v‖ ≤ 1) (t : Z → ValueHessian) (read : Z → ScalarHessian)
+    {O K : Set Z} (opened : IsOpen O) (inside : K ⊆ O) (J : ℕ) (price : ℝ)
+    (paid : JetBudget J nativeScale O K t price)
+    (equal : EqOn read (fun z ↦ normalHessianPair v (t z)) O) :
+    JetBudget J nativeScale O K read price := by
+  let L := normalHessianPair («X» := V) v
+  have cost : ‖L‖ ≤ 1 := (abstractHessianReadNorm (V := V) v).trans hv
+  have regular : ContDiffOn ℝ J (L ∘ t) O := L.contDiff.comp_contDiffOn paid.1
+  refine ⟨regular.congr (fun _ h ↦ equal h),paid.2.1,?_⟩
+  intro k hk z hz
+  have order : (k : ℕ∞ω) ≤ J := by exact_mod_cast hk
+  have debit := L.norm_iteratedFDeriv_comp_left (paid.1.contDiffAt (opened.mem_nhds (inside hz))) order
+  have germ : read =ᶠ[𝓝 z] L ∘ t := equal.eventuallyEq_of_mem (opened.mem_nhds (inside hz))
+  rw [(germ.iteratedFDeriv ℝ k).eq_of_nhds]
+  exact (mul_le_mul_of_nonneg_left
+    (debit.trans (mul_le_of_le_one_left (norm_nonneg _) cost)) (pow_nonneg nativeScale.property.le _)).trans
+    (paid.2.2 k hk z hz)
+
+private theorem abstractHessianFamilyFloor [ProperSpace H₀]
+    (models : Set ValueHessian) (compact : IsCompact models)
+    (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun pair : V×V ↦ T pair.1 pair.2)) = ⊤) :
+    ∃ α : ℝ, 0 < α ∧ ∀ T ∈ models, ∀ v : H₀, α*‖v‖ ≤ ‖normalHessianPair v T‖ := by
+  let P := normalHessianPair («X» := V) (H := H₀)
+  let score := fun z : ValueHessian×H₀ ↦ ‖P z.2 z.1‖
+  let S := models ×ˢ Metric.sphere (0 : H₀) 1
+  have hs : IsCompact S := compact.prod (isCompact_sphere _ _)
+  have smooth : Continuous score :=
+    ((P.continuous.comp continuous_snd).clm_apply continuous_fst).norm
+  have positive (z : ValueHessian×H₀) (hz : z ∈ S) : 0 < score z := by
+    change 0 < ‖P z.2 z.1‖
+    apply norm_pos_iff.mpr
+    intro zero
+    have all : (⊤ : Submodule ℝ H₀) ≤ (innerSL ℝ z.2).ker := by
+      rw [← span z.1 hz.1]
+      apply Submodule.span_le.mpr
+      rintro _ ⟨ab,rfl⟩
+      exact congrArg (fun T : ScalarHessian ↦ T ab.1 ab.2) zero
+    have hpair : inner ℝ z.2 z.2 = 0 := all (Submodule.mem_top : z.2 ∈ (⊤ : Submodule ℝ H₀))
+    have unit : ‖z.2‖ = 1 := by simpa only [Metric.mem_sphere,dist_zero_right] using hz.2
+    rw [inner_self_eq_zero.mp hpair,norm_zero] at unit
+    exact zero_ne_one unit
+  obtain ⟨α,ha,floor⟩ := hs.exists_forall_le' smooth.continuousOn positive
+  refine ⟨α,ha,?_⟩
+  intro T hT v
+  by_cases hv : v = 0
+  · rw [hv,norm_zero,mul_zero]
+    exact norm_nonneg _
+  let u := ‖v‖⁻¹ • v
+  have unit : ‖u‖ = 1 := norm_smul_inv_norm hv
+  have h : α ≤ ‖P u T‖ := floor (T,u) ⟨hT,by simpa only [Metric.mem_sphere,dist_zero_right] using unit⟩
+  have normv := norm_pos_iff.mpr hv
+  have read : P u T = ‖v‖⁻¹ • (P v T) := by
+    change (P (‖v‖⁻¹ • v)) T = _
+    rw [map_smul,ContinuousLinearMap.smul_apply]
+  have scaled : ‖P u T‖ = ‖P v T‖ / ‖v‖ := by
+    rw [read,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr normv),div_eq_inv_mul]
+  exact (le_div_iff₀ normv).mp (h.trans_eq scaled)
+
+end NormalHessianEstimates
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private abbrev rowMapSeminorm (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -128,49 +229,6 @@ theorem terminalCarrier_reader_column (w : Win) (f : OldFrame n p q) (hμ : 0 < 
       congrArg (fun G : X → Y ↦ polar G ((f.reader w.C y).adjoint direction)) update
     _ = _ := congrArg (polar (w.old+w.Z)) column
 
-section BoundedPair
-variable {A₀ B₀ C₀ D₀ : Type*}
-  [NormedAddCommGroup A₀] [NormedSpace ℝ A₀] [NormedAddCommGroup B₀] [NormedSpace ℝ B₀]
-  [NormedAddCommGroup C₀] [NormedSpace ℝ C₀] [NormedAddCommGroup D₀] [NormedSpace ℝ D₀]
-
-private theorem boundedPair_sub (P : A₀ →L[ℝ] B₀ →L[ℝ] C₀) (hp : ‖P‖ ≤ 1)
-    (v : A₀) (t u : B₀) : ‖P v t-P v u‖ ≤ ‖t-u‖*‖v‖ := by
-  have cost : ‖P v‖ ≤ ‖v‖ :=
-    (P.le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg v) hp)
-  rw [← (P v).map_sub,mul_comm ‖t-u‖]
-  exact ((P v).le_opNorm (t-u)).trans (mul_le_mul_of_nonneg_right cost (norm_nonneg _))
-
-private theorem boundedPair_score (P : A₀ →L[ℝ] B₀ →L[ℝ] C₀) :
-    Continuous (fun z : B₀ × A₀ ↦ ‖P z.2 z.1‖) :=
-  ((P.continuous.comp continuous_snd).clm_apply continuous_fst).norm
-
-private theorem boundedPair_jets (P : A₀ →L[ℝ] B₀ →L[ℝ] C₀) (hp : ‖P‖ ≤ 1)
-    (v : A₀) (hv : ‖v‖ ≤ 1) (t : D₀ → B₀) (read : D₀ → C₀)
-    {O K : Set D₀} (opened : IsOpen O) (inside : K ⊆ O) (J : ℕ) (price : ℝ)
-    (paid : JetBudget J nativeScale O K t price)
-    (equal : EqOn read (fun z ↦ P v (t z)) O) :
-    JetBudget J nativeScale O K read price := by
-  let L : B₀ →L[ℝ] C₀ := P v
-  have cost : ‖L‖ ≤ 1 := ((P.le_opNorm v).trans
-    (mul_le_of_le_one_left (norm_nonneg v) hp)).trans hv
-  have regular : ContDiffOn ℝ J (L ∘ t) O := L.contDiff.comp_contDiffOn paid.1
-  refine ⟨regular.congr (fun _ h ↦ equal h),paid.2.1,?_⟩
-  intro k hk z hz
-  have order : (k : ℕ∞ω) ≤ J := by exact_mod_cast hk
-  have debit := L.norm_iteratedFDeriv_comp_left (paid.1.contDiffAt (opened.mem_nhds (inside hz))) order
-  have germ : read =ᶠ[𝓝 z] L ∘ t := equal.eventuallyEq_of_mem (opened.mem_nhds (inside hz))
-  rw [(germ.iteratedFDeriv ℝ k).eq_of_nhds]
-  exact (mul_le_mul_of_nonneg_left
-    (debit.trans (mul_le_of_le_one_left (norm_nonneg _) cost)) (pow_nonneg nativeScale.property.le _)).trans
-    (paid.2.2 k hk z hz)
-
-end BoundedPair
-
-private theorem modelSynthesis_norm_sub (T U : Tensor) (v : Q) :
-    ‖normalHessianPair v T - normalHessianPair v U‖ ≤ ‖T-U‖*‖v‖ :=
-  boundedPair_sub (A₀ := Q) (B₀ := Tensor) (C₀ := Form) (normalHessianPair («X» := X) (H := Q))
-    (norm_normalHessianPair_le_one («X» := X) (H := Q)) v T U
-
 private theorem terminal_basis_row_reading (w : Win) (f : OldFrame n p q) (hμ : 0 < w.μ)
     (y : X) (absorbs : (terminalCarrierReader w f y).comp
       (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y)
@@ -197,7 +255,7 @@ private theorem terminal_basis_row_reading (w : Win) (f : OldFrame n p q) (hμ :
   change w.μ⁻¹ * inner ℝ (terminalCarrierColumn w f i y) (P K) = inner ℝ (e i) (w.μ⁻¹ • L K)
   rw [← terminalCarrier_reader_column w f hμ i y,ContinuousLinearMap.adjoint_inner_left,
     real_inner_smul_right]
-  rw [show e i = EuclideanSpace.single i (1:ℝ) from EuclideanSpace.basisFun_apply i]
+  simp only [e,EuclideanSpace.basisFun_apply]
   exact congrArg (fun z : Q ↦ w.μ⁻¹*inner ℝ (EuclideanSpace.single i (1:ℝ)) z) absorb
 
 /-- A normal reader sends the projected Hessian to its raw reading.
@@ -240,7 +298,7 @@ theorem terminal_shape_floor_of_model (w : Win) (f : OldFrame n p q) (J : ℕ)
   have debit : ‖L T-L (shapeResidual w f y+T)‖ ≤ E₀*‖v‖ := by
     calc
       _ = ‖L (shapeResidual w f y+T)-L T‖ := norm_sub_rev (L T) (L (shapeResidual w f y+T))
-      _ ≤ ‖shapeResidual w f y+T-T‖*‖v‖ := modelSynthesis_norm_sub _ _ v
+      _ ≤ ‖shapeResidual w f y+T-T‖*‖v‖ := abstractHessianNormSub (V := X) (H₀ := Q) _ _ v
       _ ≤ _ := by
         have cancel : shapeResidual w f y+T-T = shapeResidual w f y := by
           apply ContinuousLinearMap.ext
@@ -262,40 +320,7 @@ evaluations spanning the entire coordinate space give the common floor. -/
 theorem exists_shape_model_family_floor (models : Set Tensor) (compact : IsCompact models)
     (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun pair : X×X ↦ T pair.1 pair.2)) = ⊤) :
     ∃ α : ℝ, 0 < α ∧ ∀ T ∈ models, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v T‖ := by
-  let P := normalHessianPair («X» := X) (H := Q)
-  let score := fun z : Tensor×Q ↦ ‖P z.2 z.1‖
-  let S := models ×ˢ Metric.sphere (0 : Q) 1
-  have hs : IsCompact S := compact.prod (isCompact_sphere _ _)
-  have smooth : Continuous score := boundedPair_score (A₀ := Q) (B₀ := Tensor) (C₀ := Form) P
-  have positive (z : Tensor×Q) (hz : z ∈ S) : 0 < score z := by
-    change 0 < ‖P z.2 z.1‖
-    apply norm_pos_iff.mpr
-    intro zero
-    have all : (⊤ : Submodule ℝ Q) ≤ (innerSL ℝ z.2).ker := by
-      rw [← span z.1 hz.1]
-      apply Submodule.span_le.mpr
-      rintro _ ⟨ab,rfl⟩
-      exact congrArg (fun T : Form ↦ T ab.1 ab.2) zero
-    have hpair : inner ℝ z.2 z.2 = 0 := all (Submodule.mem_top : z.2 ∈ (⊤ : Submodule ℝ Q))
-    have unit : ‖z.2‖ = 1 := by simpa only [Metric.mem_sphere,dist_zero_right] using hz.2
-    rw [inner_self_eq_zero.mp hpair,norm_zero] at unit
-    exact zero_ne_one unit
-  obtain ⟨α,ha,floor⟩ := hs.exists_forall_le' smooth.continuousOn positive
-  refine ⟨α,ha,?_⟩
-  intro T hT v
-  by_cases hv : v = 0
-  · rw [hv,norm_zero,mul_zero]
-    exact norm_nonneg _
-  let u := ‖v‖⁻¹ • v
-  have unit : ‖u‖ = 1 := norm_smul_inv_norm hv
-  have h : α ≤ ‖P u T‖ := floor (T,u) ⟨hT,by simpa only [Metric.mem_sphere,dist_zero_right] using unit⟩
-  have normv := norm_pos_iff.mpr hv
-  have read : P u T = ‖v‖⁻¹ • (P v T) := by
-    change (P (‖v‖⁻¹ • v)) T = _
-    rw [map_smul,ContinuousLinearMap.smul_apply]
-  have scaled : ‖P u T‖ = ‖P v T‖ / ‖v‖ := by
-    rw [read,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr normv),div_eq_inv_mul]
-  exact (le_div_iff₀ normv).mp (h.trans_eq scaled)
+  exact abstractHessianFamilyFloor (V := X) (H₀ := Q) models compact span
 
 /-- Choose the held gain before the history-dependent coefficient.
 After K_C is known there is one reserve for the realized old discrepancy,
@@ -372,9 +397,8 @@ theorem terminal_old_row_jets (w : Win) (f : OldFrame n p q) (J : ℕ)
   let T := shapeResidual w f+terminalShapeModel w f
   have total : JetBudget J nativeScale w.domain w.observations T
       ((K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ))+S) := JetBudget.add openO observed residual model
-  exact boundedPair_jets (A₀ := Q) (B₀ := Tensor) (C₀ := Form) (D₀ := X)
-    (normalHessianPair («X» := X) (H := Q)) (norm_normalHessianPair_le_one («X» := X) (H := Q))
-    v hv T _ openO observed J _ total (fun y hy ↦ terminal_basis_row_reading w f hμ y (absorbs y hy) i)
+  exact abstractHessianReadJets (V := X) (H₀ := Q) v hv T _ openO observed J _ total
+    (fun y hy ↦ terminal_basis_row_reading w f hμ y (absorbs y hy) i)
 
 /-- For a fixed realized terminal model compactness prices its own finite
 jets. Uniformity over windows requires a uniform model budget over them. -/

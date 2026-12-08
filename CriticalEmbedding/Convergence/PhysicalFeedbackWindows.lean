@@ -311,10 +311,10 @@ theorem PhysicalIterationStandard.integerReturn_fees {D J : Type*} [Fintype D]
       (max 1 (‖read (kind j)‖*transport (kind j))*(w j/(ell j*Δ j)))^l*seed j
     let pos := packetTransitionPrice T (m+2)
     let tensorCost := packetTransportPrice T k
-    let movement := fun j l ↦ integerModeNativePrice (w j) v (grade j l)
+    let movement := fun j l ↦ Endpoint.integerModeNativePrice (w j) v (grade j l)
       (integerReturnRawValue μ (w j) (Δ j) fast CT Cnor (u j l))
       (integerReturnRawVelocity μ (w j) (Δ j) fast CT Cnor (u j l))
-    let tail := fun j ↦ integerModeWidthCost (w j) v (grade j L) *
+    let tail := fun j ↦ Endpoint.integerModeWidthCost (w j) v (grade j L) *
       integerReturnRawError (w j) (ell j) (Δ j) modulated Ct (u j L)
     (∑ j ∈ I, pos * ∑ l ∈ Finset.range (L+1), movement j l) ≤
       (pos*((L+1 : ℕ) : ℝ)*(fast*(|μ| * CT+Cnor)*C))*v^(-3/2 : ℝ)*(∑ j ∈ I, seed j) ∧
