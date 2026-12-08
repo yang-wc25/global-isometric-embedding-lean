@@ -200,6 +200,7 @@ private theorem c1Chart_approximate_piece {n : ℕ} {M V : Type*}
     filter_upwards [e.open_source.mem_nhds hx] with y hy
     change c1ChartLift e u y - h y = u (e y) - c1ChartLift e.symm h (e y)
     rw [(c1ChartLift_germ e u hy).self_of_nhds, c1ChartLift_back e h hy]
+    rfl
   refine ⟨w, c1ChartLift_smooth e u huK.isCompact Subset.rfl huT contMDiffOn_chart
     hu.contMDiff, ?_, ?_⟩
   · intro x
@@ -219,11 +220,13 @@ private theorem c1Chart_approximate_piece {n : ℕ} {M V : Type*}
         (h₁.sub h₂).mdifferentiableAt hx', mvfderiv_eq_fderiv, fderiv_sub h₁ h₂]
       change ‖(fderiv ℝ u (e x) - fderiv ℝ g (e x)) (mvfderiv I e x v)‖ ≤ ε * ‖v‖
       calc
-        _ ≤ ‖fderiv ℝ u (e x) - fderiv ℝ g (e x)‖ * ‖mvfderiv I e x v‖ := _.le_opNorm _
+        _ ≤ ‖fderiv ℝ u (e x) - fderiv ℝ g (e x)‖ * ‖mvfderiv I e x v‖ :=
+          (fderiv ℝ u (e x) - fderiv ℝ g (e x)).le_opNorm _
         _ ≤ q * (C * ‖v‖) := mul_le_mul (hud (e x)).le (hbound x hx v) (norm_nonneg _) hq.le
         _ ≤ ε * ‖v‖ := by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right hqC (norm_nonneg _)
-    · have hgerm : w - h =ᶠ[𝓝 x] fun _ ↦ (0 : V) :=
-        (hK.isClosed.isOpen_compl.mem_nhds hx).mono fun _ hy ↦ haway hy
+    · have hgerm : w - h =ᶠ[𝓝 x] fun _ ↦ (0 : V) := by
+        filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hx] with y hy
+        exact haway hy
       rw [c1Chart_mvfderiv_congr hgerm, mvfderiv_const]
       simpa only [ContinuousLinearMap.zero_apply, norm_zero] using mul_nonneg hε.le (norm_nonneg v)
 
@@ -291,7 +294,9 @@ theorem exists_smooth_metric_c1_approximation {n N : ℕ} {M : Type*}
     funext y
     calc
       _ = (∑ i, w i y) - ∑ i, h i y := congrArg (fun z ↦ u y - z) (hsum y).symm
-      _ = _ := Finset.sum_sub_distrib.symm
+      _ = _ := by
+        change (∑ i, w i y) - ∑ i, h i y = ∑ i, (w i y - h i y)
+        rw [Finset.sum_sub_distrib]
   refine ⟨u, contMDiff_finsetSum (fun i _ ↦ hw i), ?_, ?_⟩
   · intro x
     calc

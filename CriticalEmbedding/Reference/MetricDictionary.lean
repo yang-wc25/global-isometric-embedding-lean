@@ -48,8 +48,10 @@ private theorem dictionary_chart_smooth (H : CovariantTwoTensorField n M)
       (fun x => formToChart (E n) p x (H x)) (chartAt (E n) p).source := by
   intro x hx
   have hm : x ∈ (formTriv (E n) p).baseSet := ⟨hx, hx, Set.mem_univ _⟩
-  exact (((formTriv (E n) p).contMDiffAt_section_iff
-    (IB := 𝓘(ℝ,E n)) (s := H) hm).mp (hH.2.contMDiffAt (x := x))).contMDiffWithinAt
+  have hcoord := ((formTriv (E n) p).contMDiffAt_section_iff
+    (IB := 𝓘(ℝ,E n)) (s := H) hm).mp (hH.2.contMDiffAt (x := x))
+  unfold formToChart
+  exact hcoord.contMDiffWithinAt
 
 private theorem dictionary_chart_recover (H : CovariantTwoTensorField n M)
     (p x : M) (hx : x ∈ (chartAt (E n) p).source)
@@ -119,6 +121,52 @@ private theorem dictionary_coefficient_change {V ι : Type*} [NormedAddCommGroup
   _ ≤ ‖C (a-b)‖ := norm_le_pi_norm _ _
   _ ≤ _ := C.le_opNorm _
 
+private theorem dictionary_positive_neighborhood {Z B ι : Type*}
+    [TopologicalSpace Z] [NormedAddCommGroup B] [NormedSpace ℝ B] [Fintype ι]
+    (p : Z) (G : Z → B) (C : B →L[ℝ] (ι → ℝ)) (hG : ContinuousAt G p)
+    (hunit : C (G p) = fun _ => 1) (W : Set Z) (hW : W ∈ 𝓝 p) :
+    ∃ (U : Set Z) (δ : ℝ), IsOpen U ∧ p ∈ U ∧ U ⊆ W ∧ 0 < δ ∧
+      ∀ x ∈ U, ∀ A : B, ‖A - G x‖ ≤ δ * ‖G x‖ → ∀ j, 0 < C A j := by
+  let b : ℝ := ‖G p‖ + 1
+  let D : ℝ := ‖C‖ * b + 1
+  have hb : 0 < b := add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one
+  have hD : 0 < D := add_pos_of_nonneg_of_pos
+    (mul_nonneg (norm_nonneg _) hb.le) zero_lt_one
+  let δ : ℝ := 1 / (4 * D)
+  have hδ : 0 < δ := one_div_pos.mpr (mul_pos (by norm_num) hD)
+  have hbp : ‖G p‖ < b := lt_add_of_pos_right _ zero_lt_one
+  have hn : ∀ᶠ x in 𝓝 p, ‖G x‖ < b := hG.norm.eventually (Iio_mem_nhds hbp)
+  have hcoeff : ∀ᶠ x in 𝓝 p, ∀ j, (3/4 : ℝ) < C (G x) j := by
+    apply Filter.eventually_all.mpr
+    intro j
+    have hc : ContinuousAt (fun x => C (G x) j) p :=
+      (continuous_apply j).continuousAt.comp (C.continuous.continuousAt.comp hG)
+    apply hc.eventually_const_lt
+    change (3 / 4 : ℝ) < C (G p) j
+    rw [hunit]
+    norm_num
+  obtain ⟨U, hsub, ho, hp⟩ := mem_nhds_iff.mp (inter_mem hW (inter_mem hn hcoeff))
+  refine ⟨U, δ, ho, hp, fun _ hx => (hsub hx).1, hδ, ?_⟩
+  intro x hx A hA j
+  obtain ⟨_, hxb, hxc⟩ := hsub hx
+  have hsize : ‖C‖ * (δ * ‖G x‖) ≤ 1/4 := calc
+    _ = δ * (‖C‖ * ‖G x‖) := by ring
+    _ ≤ δ * D := mul_le_mul_of_nonneg_left
+      ((mul_le_mul_of_nonneg_left hxb.le (norm_nonneg C)).trans
+        (le_add_of_nonneg_right zero_le_one)) hδ.le
+    _ = _ := by dsimp only [δ]; field_simp [ne_of_gt hD] <;> ring
+  have he := (dictionary_coefficient_change C A (G x) j).trans
+    ((mul_le_mul_of_nonneg_left hA (norm_nonneg C)).trans hsize)
+  linarith only [(abs_le.mp he).1, hxc j]
+
+private abbrev dictionaryOpGroup (X Y : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] : NormedAddCommGroup (X →L[ℝ] Y) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev dictionaryOpSpace (X Y : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] : NormedSpace ℝ (X →L[ℝ] Y) :=
+  ContinuousLinearMap.toNormedSpace
+
 private theorem dictionary_near_point (g : Draft.Metric n M) (p : M)
     (V : Set M) (hV : V ∈ 𝓝 p) :
     ∃ (U : Set M) (ξ : DictRows n → E n →L[ℝ] ℝ)
@@ -130,6 +178,10 @@ private theorem dictionary_near_point (g : Draft.Metric n M) (p : M)
         (∀ x v, |H x v v - g.inner x v v| ≤ δ * g.inner x v v) →
         ∀ x ∈ U, ∀ j, 0 < C (formToChart (E n) p x (H x)) j := by
   classical
+  letI : NormedAddCommGroup (E n →L[ℝ] ℝ) := dictionaryOpGroup (E n) ℝ
+  letI : NormedSpace ℝ (E n →L[ℝ] ℝ) := dictionaryOpSpace (E n) ℝ
+  letI : NormedAddCommGroup (ChartForm (E n)) := dictionaryOpGroup (E n) (E n →L[ℝ] ℝ)
+  letI : NormedSpace ℝ (ChartForm (E n)) := dictionaryOpSpace (E n) (E n →L[ℝ] ℝ)
   let e := chartAt (E n) p
   let B := fun x : M => formToChart (E n) p x (g.inner x)
   have hp : p ∈ e.source := mem_chart_source _ _
@@ -150,36 +202,13 @@ private theorem dictionary_near_point (g : Draft.Metric n M) (p : M)
     (B p) (dictionary_chart_symmetric _ hs p p hp) hpos
   have hB : ContinuousAt B p :=
     (dictionary_chart_smooth _ hs p).continuousOn.continuousAt (e.open_source.mem_nhds hp)
-  let b := ‖B p‖ + 1
-  let D := ‖C‖ * b + 1
-  have hb : 0 < b := by dsimp [b]; positivity
-  have hD : 0 < D := by dsimp [D]; positivity
-  let δ := 1 / (4 * D)
-  have hδ : 0 < δ := by dsimp [δ]; positivity
-  have hn : ∀ᶠ x in 𝓝 p, ‖B x‖ < b := hB.norm.eventually_lt_const (by dsimp [b]; linarith)
-  have hpC (j : DictRows n) : ContinuousAt (fun x => C (B x) j) p :=
-    (continuous_apply j).continuousAt.comp (C.continuous.continuousAt.comp hB)
-  have hcoeff : ∀ᶠ x in 𝓝 p, ∀ j, (3/4 : ℝ) < C (B x) j := by
-    apply Filter.eventually_all.mpr
-    intro j
-    apply (hpC j).eventually_const_lt
-    rw [hunit]
-    norm_num
-  obtain ⟨U, hUsub, hU, hpU⟩ := mem_nhds_iff.mp
-    (inter_mem (inter_mem hV (e.open_source.mem_nhds hp)) (inter_mem hn hcoeff))
-  refine ⟨U, ξ, C, δ, hU, hpU, (fun x hx => (hUsub hx).1), hδ, hrec, ?_⟩
-  intro H hH hrel x hx j
-  rcases hUsub hx with ⟨⟨_, hxe⟩, hxb, hxc⟩
-  let A := formToChart (E n) p x (H x)
-  have hdif : ‖A - B x‖ ≤ δ * ‖B x‖ := dictionary_chart_change g H hH p x hxe hδ.le (hrel x)
-  have hsize : ‖C‖ * (δ * ‖B x‖) ≤ 1/4 := calc
-    _ = δ * (‖C‖ * ‖B x‖) := by ring
-    _ ≤ δ * D := mul_le_mul_of_nonneg_left
-      (le_trans (mul_le_mul_of_nonneg_left hxb.le (norm_nonneg C)) (by dsimp [D]; linarith)) hδ.le
-    _ = _ := by dsimp only [δ]; field_simp [ne_of_gt hD] <;> ring
-  have hdiff := (dictionary_coefficient_change C A (B x) j).trans
-    ((mul_le_mul_of_nonneg_left hdif (norm_nonneg C)).trans hsize)
-  linarith [(abs_le.mp hdiff).1, hxc j]
+  obtain ⟨U, δ, ho, hin, hsub, hd, hkeep⟩ :=
+    dictionary_positive_neighborhood (B := ChartForm (E n)) p B C hB hunit
+      (V ∩ e.source) (inter_mem hV (e.open_source.mem_nhds hp))
+  refine ⟨U, ξ, C, δ, ho, hin, hsub, hd, hrec, ?_⟩
+  intro H hH hrel x hx
+  exact hkeep x hx (formToChart (E n) p x (H x))
+    (dictionary_chart_change g H hH p x (hsub hx).2 hd.le (hrel x))
 
 private theorem dictionary_patch_terms
     (p : M) (U : Set M) (hU : IsOpen U) (hUe : U ⊆ (chartAt (E n) p).source)
@@ -198,6 +227,10 @@ private theorem dictionary_patch_terms
         mvfderiv 𝓘(ℝ,E n) (φ j) x w = (χ x)^2 * H x v w := by
   classical
   intro φ a
+  letI : NormedAddCommGroup (E n →L[ℝ] ℝ) := dictionaryOpGroup (E n) ℝ
+  letI : NormedSpace ℝ (E n →L[ℝ] ℝ) := dictionaryOpSpace (E n) ℝ
+  letI : NormedAddCommGroup (ChartForm (E n)) := dictionaryOpGroup (E n) (E n →L[ℝ] ℝ)
+  letI : NormedSpace ℝ (ChartForm (E n)) := dictionaryOpSpace (E n) (E n →L[ℝ] ℝ)
   let B := fun x : M => formToChart (E n) p x (H x)
   have ha (j : DictRows n) : tsupport (a j) ⊆ tsupport χ := tsupport_mul_subset_left
   constructor
@@ -209,7 +242,7 @@ private theorem dictionary_patch_terms
       (dictionary_chart_smooth H hH p).contMDiffAt ((chartAt (E n) p).open_source.mem_nhds hxE)
     let eval : (DictRows n → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj j
     have hval : ContMDiffAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (fun y => C (B y) j) x :=
-      ((eval.comp C).contMDiff.contMDiffAt).comp x hB
+      (ContinuousLinearMap.contMDiffAt (eval.comp C)).comp x hB
     have hroot : ContDiffAt ℝ ∞ Real.sqrt (C (B x) j) :=
       Real.contDiffAt_sqrt (ne_of_gt (hc x hxU j))
     exact hχ.contMDiffAt.mul (hroot.contMDiffAt.comp x hval)
@@ -245,7 +278,7 @@ theorem exists_fixed_positive_metric_dictionary [T2Space M] [CompactSpace M]
     (g : Draft.Metric n M) (V : M → Set M) (hV : ∀ p, V p ∈ 𝓝 p) :
     ∃ (m : ℕ) (c : Fin m → M) (U : Fin m → Set M) (φ : Fin m → M → ℝ) (ρ : ℝ),
       0 < ρ ∧ (∀ j, IsOpen (U j) ∧ U j ⊆ V (c j) ∩ (chartAt (E n) (c j)).source ∧
-        ContMDiffOn 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (φ j) (U j)) ∧
+        ContMDiffOn 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (φ j) (chartAt (E n) (c j)).source) ∧
       ∀ H : CovariantTwoTensorField n M, IsSmoothSymmetricTensor H →
         (∀ x v, |H x v v - g.inner x v v| ≤ ρ * g.inner x v v) →
         ∃ a : Fin m → M → ℝ,
@@ -287,8 +320,7 @@ theorem exists_fixed_positive_metric_dictionary [T2Space M] [CompactSpace M]
   · intro i
     let j := e.symm i
     refine ⟨hU _, hUV _, ?_⟩
-    exact (dictionary_chart_phase (center j) (ξ (center j) j.2)).1.mono
-      (fun x hx => ((hUV (center j)) hx).2)
+    exact (dictionary_chart_phase (center j) (ξ (center j) j.2)).1
   · intro H hH hrel
     let amp (j : K) (x : M) := χ j.1 x *
       Real.sqrt (C (center j) (formToChart (E n) (center j) x (H x)) j.2)
