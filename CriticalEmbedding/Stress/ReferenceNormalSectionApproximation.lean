@@ -4730,3 +4730,260 @@ theorem exists_global_even_dim_opposite_bubble_pair_in {n : ℕ} {M : Type*}
       exact hFm v h t
 
 end CriticalEmbedding.Stress
+
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Filter
+open scoped ContDiff Topology BigOperators
+
+/-- Insert a signed pair of zeros in each of finitely many disjoint open sets.
+The material points and center frames are fixed before the signs are chosen. -/
+theorem exists_global_finite_even_dim_opposite_bubble_pairs_in {n : ℕ} {M ι : Type*}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    [Fintype ι] (i : M → PreEu (2*n))
+    (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ m, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i m))
+    (s : M → PreEu (2*n)) (hs : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ s)
+    (hn : ∀ m, s m ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i m)
+    (m₀ : ι → M) (hs₀ : ∀ j, s (m₀ j) ≠ 0) (heven : Even n)
+    (B : ι → Set M) (hB : ∀ j, IsOpen (B j)) (hmB : ∀ j, m₀ j ∈ B j)
+    (hdis : Pairwise (fun j k ↦ Disjoint (B j) (B k))) :
+    let I := 𝓘(ℝ,PreEu n)
+    let κ := fun j : ι ↦ extChartAt I (m₀ j)
+    let x₀ := fun j ↦ κ j (m₀ j)
+    let D := fun j ↦ fderiv ℝ (i ∘ (κ j).symm)
+    let ν := fun m ↦ normalSpace (I := I) i m
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    let last := WithLp.toLp 2 ((0:PreEu (2*n)),(1:ℝ))
+    ∃ (r : ι → ℝ) (α : ι → PreEu n) (ℓ₀ : ∀ j, PreEu n ≃ₗᵢ[ℝ] ν ((κ j).symm (x₀ j)))
+      (E : ι → ((PreEu n × PreStab n) ≃L[ℝ] PreStab (2*n))) (μp μm : ι → ℝ)
+      (Ng Sg : ι → Bool → M → PreStab (2*n)),
+      let d := fun j ↦ r j/12
+      let qp := fun j ↦ x₀ j + d j • α j
+      let qm := fun j ↦ x₀ j - d j • α j
+      let K := fun j ↦ (κ j).symm '' Metric.closedBall (x₀ j) (r j)
+      let detAt := fun j (F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n)) ↦
+        ((E j).symm.toLinearEquiv.toLinearMap.comp F.toLinearMap).det
+      let N := fun (b : ι → Bool) m ↦ last + ∑ j, (Ng j (b j) m - last)
+      let S := fun (b : ι → Bool) m ↦ hor (s m) + ∑ j, (Sg j (b j) m - hor (s m))
+      (∀ j, 0 < r j ∧ ‖α j‖ = 1 ∧ Metric.closedBall (x₀ j) (r j) ⊆ (κ j).target ∧
+        IsCompact (K j) ∧ K j ⊆ B j ∧ (∀ m ∈ K j, s m ≠ 0) ∧
+        qp j ∈ Metric.ball (x₀ j) (r j/4) ∧ qm j ∈ Metric.ball (x₀ j) (r j/4) ∧
+        (κ j).symm (qp j) ≠ (κ j).symm (qm j) ∧
+        (∀ (v : PreEu n) (w : PreStab n), E j (v,w) =
+          WithLp.toLp 2 (D j (x₀ j) v + (ℓ₀ j w.fst : PreEu (2*n)),w.snd)) ∧
+        0 < μp j ∧ 0 < μm j) ∧
+      Function.Injective (fun p : ι × Bool ↦
+        if p.2 then (κ p.1).symm (qp p.1) else (κ p.1).symm (qm p.1)) ∧
+      (∀ j m, m ∈ B j → ∀ b : ι → Bool,
+        N b m = Ng j (b j) m ∧ S b m = Sg j (b j) m) ∧
+      (∀ y, s y = 0 → ∀ᶠ m in 𝓝 y, ∀ b : ι → Bool, N b m = last ∧ S b m = hor (s m)) ∧
+      ∀ b : ι → Bool, ContMDiff I 𝓘(ℝ,PreStab (2*n)) ∞ (N b) ∧
+        ContMDiff I 𝓘(ℝ,PreStab (2*n)) ∞ (S b) ∧
+        (∀ m, ‖N b m‖ = 1) ∧ (∀ m, (N b m).fst ∈ ν m ∧ (S b m).fst ∈ ν m) ∧
+        (∀ m, inner ℝ (S b m) (N b m) = 0) ∧
+        (∀ m, m ∉ (⋃ j, K j) → N b m = last ∧ S b m = hor (s m)) ∧
+        (∀ m, S b m = 0 ↔ s m = 0 ∨ ∃ j, m = (κ j).symm (qp j) ∨ m = (κ j).symm (qm j)) ∧
+        ∀ j, (∀ x, x = qp j ∨ x = qm j →
+          HasFDerivAt (S b ∘ (κ j).symm) (fderiv ℝ (S b ∘ (κ j).symm) x) x ∧
+          (∀ h, ‖fderiv ℝ (S b ∘ (κ j).symm) x h‖ = (d j)⁻¹ * ‖h‖) ∧
+          Function.Injective (fderiv ℝ (S b ∘ (κ j).symm) x) ∧
+          (fderiv ℝ (S b ∘ (κ j).symm) x).toLinearMap.range =
+            (ν ((κ j).symm x)).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓
+              (ℝ ∙ N b ((κ j).symm x))ᗮ) ∧
+          ∃ Fp Fm : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n),
+            (∀ (v h : PreEu n) (t : ℝ), Fp (v,WithLp.toLp 2 (h,t)) =
+              hor (D j (qp j) v) + fderiv ℝ (S b ∘ (κ j).symm) (qp j) h +
+                t • N b ((κ j).symm (qp j))) ∧
+            (∀ (v h : PreEu n) (t : ℝ), Fm (v,WithLp.toLp 2 (h,t)) =
+              hor (D j (qm j) v) + fderiv ℝ (S b ∘ (κ j).symm) (qm j) h +
+                t • N b ((κ j).symm (qm j))) ∧
+            detAt j Fp = (if b j then μp j else -μp j) ∧
+            detAt j Fm = (if b j then μm j else -μm j) := by
+  classical
+  intro I κ x₀ D ν hor last
+  choose r α ℓ₀ E μp μm Ng Sg hraw using fun j : ι ↦
+    exists_global_even_dim_opposite_bubble_pair_in i hi hinj s hs hn (m₀ j) (hs₀ j)
+      heven (B j) (hB j) (hmB j)
+  refine ⟨r,α,ℓ₀,E,μp,μm,Ng,Sg,?_⟩
+  intro d qp qm K detAt N S
+  let loc (j : ι) := (hraw j).2.2.2.2.2.2.2.2.2.2.2.2.2
+  have aux (j : ι) : IsClosed (K j) ∧ K j ⊆ B j ∧ (∀ m ∈ K j, s m ≠ 0) ∧
+      (qp j ∈ (κ j).target ∧ (κ j).symm (qp j) ∈ K j) ∧
+      (qm j ∈ (κ j).target ∧ (κ j).symm (qm j) ∈ K j) ∧
+      (κ j).symm (qp j) ≠ (κ j).symm (qm j) := by
+    obtain ⟨hr,_,ht,hc,hsub,hnz,hp,hm,hne,_⟩ := hraw j
+    have hb : Metric.ball (x₀ j) (r j/4) ⊆ Metric.closedBall (x₀ j) (r j) :=
+      (Metric.ball_subset_ball (by linarith : r j/4 ≤ r j)).trans Metric.ball_subset_closedBall
+    exact ⟨hc.isClosed,hsub,hnz,⟨ht (hb hp),qp j,hb hp,rfl⟩,
+      ⟨ht (hb hm),qm j,hb hm,rfl⟩,hne⟩
+  have hsingleOff (j : ι) (b : Bool) (m : M) (hm : m ∉ K j) :
+      Ng j b m = last ∧ Sg j b m = hor (s m) := (loc j b).2.2.2.2.2.1 m hm
+  have inB (j : ι) (m : M) (hm : m ∈ B j) (b : ι → Bool) :
+      N b m = Ng j (b j) m ∧ S b m = Sg j (b j) m := by
+    have off (k : ι) (hk : k ≠ j) : Ng k (b k) m = last ∧ Sg k (b k) m = hor (s m) :=
+      hsingleOff k (b k) m (fun h ↦ Set.disjoint_left.mp (hdis hk) ((aux k).2.1 h) hm)
+    constructor
+    · change last + (∑ k, (Ng k (b k) m - last)) = Ng j (b j) m
+      rw [Finset.sum_eq_single j]
+      · abel
+      · intro k _ hk
+        rw [(off k hk).1,sub_self]
+      · simp
+    · change hor (s m) + (∑ k, (Sg k (b k) m - hor (s m))) = Sg j (b j) m
+      rw [Finset.sum_eq_single j]
+      · abel
+      · intro k _ hk
+        rw [(off k hk).2,sub_self]
+      · simp
+  have away (m : M) (hm : m ∉ (⋃ j, K j)) (b : ι → Bool) :
+      N b m = last ∧ S b m = hor (s m) := by
+    have off (j : ι) := hsingleOff j (b j) m (fun h ↦ hm (Set.mem_iUnion.mpr ⟨j,h⟩))
+    constructor
+    · change last + (∑ j, (Ng j (b j) m - last)) = last
+      simp [fun j ↦ (off j).1]
+    · change hor (s m) + (∑ j, (Sg j (b j) m - hor (s m))) = hor (s m)
+      simp [fun j ↦ (off j).2]
+  have hclosed : IsClosed (⋃ j, K j) := isClosed_iUnion_of_finite (fun j ↦ (aux j).1)
+  have pole (j : ι) (c : Bool) : (if c then (κ j).symm (qp j) else (κ j).symm (qm j)) ∈ K j := by
+    cases c
+    · exact (aux j).2.2.2.2.1.2
+    · exact (aux j).2.2.2.1.2
+  refine ⟨?_,?_,inB,?_,?_⟩
+  · intro j
+    obtain ⟨h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,_⟩ := hraw j
+    exact ⟨h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12⟩
+  · rintro ⟨j,c⟩ ⟨k,c'⟩ he
+    have hjk : j = k := by
+      by_contra h
+      have hmem := (aux j).2.1 (pole j c)
+      change (if c then (κ j).symm (qp j) else (κ j).symm (qm j)) =
+        (if c' then (κ k).symm (qp k) else (κ k).symm (qm k)) at he
+      rw [he] at hmem
+      exact Set.disjoint_left.mp (hdis h) hmem ((aux k).2.1 (pole k c'))
+    subst k
+    cases c <;> cases c'
+    · rfl
+    · exact ((aux j).2.2.2.2.2 he.symm).elim
+    · exact ((aux j).2.2.2.2.2 he).elim
+    · rfl
+  · intro y hy
+    have hout : y ∉ (⋃ j, K j) := by
+      intro h
+      obtain ⟨j,hj⟩ := Set.mem_iUnion.mp h
+      exact (aux j).2.2.1 y hj hy
+    filter_upwards [hclosed.isOpen_compl.mem_nhds hout] with m hm
+    exact away m hm
+  · intro b
+    let H₀ : PreEu (2*n) →L[ℝ] PreStab (2*n) :=
+      (WithLp.prodContinuousLinearEquiv 2 ℝ (PreEu (2*n)) ℝ).symm.toContinuousLinearMap.comp
+        ((ContinuousLinearMap.id ℝ (PreEu (2*n))).prod 0)
+    have hhor : ContMDiff I 𝓘(ℝ,PreStab (2*n)) ∞ (fun m ↦ hor (s m)) :=
+      (ContinuousLinearMap.contMDiff H₀).comp hs
+    have hlast : ‖last‖ = 1 := by
+      have h := WithLp.prod_norm_sq_eq_of_L2 last
+      change ‖last‖^2 = ‖(0:PreEu (2*n))‖^2 + ‖(1:ℝ)‖^2 at h
+      simp only [norm_zero,zero_pow (by decide : (2:ℕ) ≠ 0),norm_one,one_pow,zero_add] at h
+      nlinarith [norm_nonneg last]
+    have hor_zero (v : PreEu (2*n)) : hor v = 0 ↔ v = 0 := by
+      constructor
+      · intro h
+        exact congrArg (fun w : PreStab (2*n) ↦ w.fst) h
+      · rintro rfl
+        rfl
+    have smooth (m : M) :
+        ContMDiffAt I 𝓘(ℝ,PreStab (2*n)) ∞ (N b) m ∧
+        ContMDiffAt I 𝓘(ℝ,PreStab (2*n)) ∞ (S b) m := by
+      by_cases hm : m ∈ (⋃ j, K j)
+      · obtain ⟨j,hj⟩ := Set.mem_iUnion.mp hm
+        have hnb := (hB j).mem_nhds ((aux j).2.1 hj)
+        constructor
+        · apply ((loc j (b j)).1 m).congr_of_eventuallyEq
+          filter_upwards [hnb] with y hy
+          exact (inB j y hy b).1
+        · apply ((loc j (b j)).2.1 m).congr_of_eventuallyEq
+          filter_upwards [hnb] with y hy
+          exact (inB j y hy b).2
+      · have hnb := hclosed.isOpen_compl.mem_nhds hm
+        constructor
+        · have hc : ContMDiffAt I 𝓘(ℝ,PreStab (2*n)) ∞ (fun _ : M ↦ last) m := contMDiffAt_const
+          apply hc.congr_of_eventuallyEq
+          filter_upwards [hnb] with y hy
+          exact (away y hy b).1
+        · apply (hhor m).congr_of_eventuallyEq
+          filter_upwards [hnb] with y hy
+          exact (away y hy b).2
+    have facts (m : M) : ‖N b m‖ = 1 ∧ ((N b m).fst ∈ ν m ∧ (S b m).fst ∈ ν m) ∧
+        inner ℝ (S b m) (N b m) = 0 ∧
+        (S b m = 0 ↔ s m = 0 ∨ ∃ j, m = (κ j).symm (qp j) ∨ m = (κ j).symm (qm j)) := by
+      have inside (j : ι) (h : m = (κ j).symm (qp j) ∨ m = (κ j).symm (qm j)) : m ∈ K j := by
+        rcases h with rfl | rfl
+        · exact (aux j).2.2.2.1.2
+        · exact (aux j).2.2.2.2.1.2
+      by_cases hm : m ∈ (⋃ j, K j)
+      · obtain ⟨j,hj⟩ := Set.mem_iUnion.mp hm
+        obtain ⟨_,_,hu,hnm,ho,_,hz,_⟩ := loc j (b j)
+        obtain ⟨en,es⟩ := inB j m ((aux j).2.1 hj) b
+        rw [en,es]
+        refine ⟨hu m,hnm m,ho m,(hz m).trans ?_⟩
+        constructor
+        · rintro (h | h)
+          · exact Or.inl h
+          · exact Or.inr ⟨j,h⟩
+        · rintro (h | ⟨k,h⟩)
+          · exact Or.inl h
+          · have hkj : k = j := by
+              by_contra hne
+              exact Set.disjoint_left.mp (hdis hne) ((aux k).2.1 (inside k h)) ((aux j).2.1 hj)
+            subst k
+            exact Or.inr h
+      · obtain ⟨en,es⟩ := away m hm b
+        rw [en,es]
+        refine ⟨hlast,⟨(ν m).zero_mem,hn m⟩,?_,?_⟩
+        · simp [hor,last,WithLp.prod_inner_apply]
+        · rw [hor_zero]
+          constructor
+          · exact Or.inl
+          · rintro (h | ⟨j,h⟩)
+            · exact h
+            · exact (hm (Set.mem_iUnion.mpr ⟨j,inside j h⟩)).elim
+    refine ⟨fun m ↦ (smooth m).1,fun m ↦ (smooth m).2,fun m ↦ (facts m).1,
+      fun m ↦ (facts m).2.1,fun m ↦ (facts m).2.2.1,fun m hm ↦ away m hm b,
+      fun m ↦ (facts m).2.2.2,?_⟩
+    intro j
+    obtain ⟨_,_,_,_,_,_,_,hjet,Fp,Fm,hFp,hFm,hpdet,hmdet⟩ := loc j (b j)
+    have near (x : PreEu n) (hx : x = qp j ∨ x = qm j) :
+        (S b ∘ (κ j).symm =ᶠ[𝓝 x] Sg j (b j) ∘ (κ j).symm) ∧
+        N b ((κ j).symm x) = Ng j (b j) ((κ j).symm x) := by
+      have hm : x ∈ (κ j).target ∧ (κ j).symm x ∈ K j := by
+        rcases hx with rfl | rfl
+        · exact (aux j).2.2.2.1
+        · exact (aux j).2.2.2.2.1
+      have hBx := (aux j).2.1 hm.2
+      have hct : ContinuousAt (κ j).symm x :=
+        (continuousOn_extChartAt_symm (I := I) (m₀ j)).continuousAt
+          ((isOpen_extChartAt_target (I := I) (m₀ j)).mem_nhds hm.1)
+      refine ⟨?_,(inB j _ hBx b).1⟩
+      have hnb : (κ j).symm ⁻¹' B j ∈ 𝓝 x := hct.preimage_mem_nhds ((hB j).mem_nhds hBx)
+      filter_upwards [hnb] with y hy
+      exact (inB j ((κ j).symm y) hy b).2
+    have df (x : PreEu n) (hx : x = qp j ∨ x = qm j) :
+        fderiv ℝ (S b ∘ (κ j).symm) x = fderiv ℝ (Sg j (b j) ∘ (κ j).symm) x :=
+      (near x hx).1.fderiv_eq
+    constructor
+    · intro x hx
+      obtain ⟨hg,hnval⟩ := near x hx
+      obtain ⟨hd,hnorm,hin,hrange⟩ := hjet x hx
+      rw [df x hx,hnval]
+      exact ⟨hd.congr_of_eventuallyEq hg,hnorm,hin,hrange⟩
+    · obtain ⟨_,enp⟩ := near (qp j) (Or.inl rfl)
+      obtain ⟨_,enm⟩ := near (qm j) (Or.inr rfl)
+      refine ⟨Fp,Fm,?_,?_,hpdet,hmdet⟩
+      · intro v h t
+        rw [df (qp j) (Or.inl rfl),enp]
+        exact hFp v h t
+      · intro v h t
+        rw [df (qm j) (Or.inr rfl),enm]
+        exact hFm v h t
+
+end CriticalEmbedding.Stress
