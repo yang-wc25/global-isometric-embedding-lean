@@ -8090,3 +8090,41 @@ theorem exists_local_stabilized_residual_index_calibration {n : ℕ} {M : Type*}
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff Topology
+
+/-- A continuous nowhere-zero residual normal section can be smoothed in the
+same stabilized normal spaces to obtain a horizontal immersion. -/
+theorem horizontalStart_of_continuous_nonvanishing_stabilized_normal_section {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [CompactSpace M] [T2Space M] [ChartedSpace (PreEu n) M]
+    [IsManifold 𝓘(ℝ,PreEu n) ∞ M] (hn : 2 ≤ n)
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hiInj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N S : M → PreStab (2*n))
+    (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hS : Continuous S)
+    (hf : ∀ x, ‖N x‖ = 1 ∧
+      (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x ∧
+      (S x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x ∧ inner ℝ (S x) (N x) = 0)
+    (hs0 : ∀ x, S x ≠ 0) : Reference.Draft.horizontalStart n M := by
+  classical
+  let I := 𝓘(ℝ,PreEu n)
+  let W := fun x ↦ (normalSpace (I := I) i x).comap
+    (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+  have hSW (x : M) : S x ∈ W x :=
+    ⟨(hf x).2.2.1, Submodule.mem_orthogonal_singleton_iff_inner_left.mpr (hf x).2.2.2⟩
+  obtain ⟨T,hT,_,hWT,hT0,_⟩ :=
+    exists_smooth_nonvanishing_stabilized_residual_section_eqOn (K := ∅) (U := ∅)
+      i hi hiInj N hN (fun x ↦ (hf x).1) (fun x ↦ (hf x).2.1) S hS hs0
+      isClosed_empty mem_nhdsSet_empty contMDiffOn_empty hSW
+  refine horizontalStart_of_nonvanishing_stabilized_normal_section hn i hi hiInj N T hN hT ?_ hT0
+  intro x
+  exact ⟨(hf x).1,(hf x).2.1,(hWT x).1,
+    Submodule.mem_orthogonal_singleton_iff_inner_left.mp (hWT x).2⟩
+
+end CriticalEmbedding.Stress
+end
