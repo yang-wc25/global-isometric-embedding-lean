@@ -260,3 +260,99 @@ Three direct Astra Ultra agents only; no descendants, schedules or wake-ups. All
 
 An empty base is allowed. Orientation, connectedness and a global frame are not assumptions.
 
+
+## Phase 2.5: same observation map and its uniform norm
+
+This is a candidate handoff for the existing
+`CriticalEmbedding/Coefficients/NativeShapeStressCoordinates.lean` Output
+section. It is not a compiled theorem and does not change ownership of that
+canonical path. The fixed input is `bbe2b72014f187fa928c0ee42287180e59ccef5c`.
+The relevant input blobs are `20caabd7c755a5d9b4ce96d9b54d470002d6e8f0`
+and `07bd3e9407e654b627bd62e9791ed59ce7385156`.
+No new Lean file, build option, hypothesis, or dependency is proposed.
+
+The map includes all ordinary paid coordinates, the last paid pulse
+coordinate, and the orthogonal projection to the actual reference normal
+space expressed in the same orthonormal frame. Reordering with `names`
+does not change the Euclidean norm. Its exact squared norm is the sum of
+the squared paid and projected weak norms; the domain product norm is
+the maximum. Thus the constant 2 is independent of the frame, names,
+dimensions, and all later scales. Empty ordinary or weak index types
+are included.
+
+```lean
+theorem completeObservationMap_norm_le_two
+    (names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin r))
+    (W : Submodule ℝ (CriticalEmbedding.E N))
+    (b : CriticalEmbedding.E r ≃ₗᵢ[ℝ] W) :
+    ‖completeObservationMap names W b‖ ≤ 2 := by
+  classical
+  apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+  intro z
+  let pay := (EuclideanSpace.equiv (Fin (m+1)) ℝ).toLinearEquiv.toLinearMap.comp
+    (LinearMap.fst ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E N))
+  let weak := W.orthogonalProjectionOnto.toLinearMap.comp
+    (LinearMap.snd ℝ (CriticalEmbedding.E (m+1)) (CriticalEmbedding.E N))
+  let y : CriticalEmbedding.E r := b.symm (W.orthogonalProjectionOnto z.2)
+  let row (i : Fin h) := (completePacketOperator names b pay weak) z i
+  have ordinary (i : Fin m) :
+      row (names.symm (.inl i)) = z.1 i.castSucc := by
+    simp only [row,completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,
+      LinearMap.comp_apply,LinearMap.proj_apply] <;> rfl
+  have last : row (names.symm (.inr (.inl ()))) = z.1 (Fin.last m) := by
+    simp only [row,completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,
+      LinearMap.comp_apply,LinearMap.proj_apply] <;> rfl
+  have normal (i : Fin r) : row (names.symm (.inr (.inr i))) = y i := by
+    have hy : b y = W.orthogonalProjectionOnto z.2 := b.apply_symm_apply _
+    simp only [row,completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,
+      LinearMap.comp_apply,ContinuousLinearMap.coe_coe,innerSL_apply_apply]
+    change inner ℝ (b ((EuclideanSpace.basisFun (Fin r) ℝ) i))
+      (W.orthogonalProjectionOnto z.2) = y i
+    calc
+      _ = inner ℝ (b ((EuclideanSpace.basisFun (Fin r) ℝ) i)) (b y) := by rw [hy]
+      _ = inner ℝ ((EuclideanSpace.basisFun (Fin r) ℝ) i) y := b.inner_map_map _ _
+      _ = y i := EuclideanSpace.basisFun_inner y i
+  let g (j : Fin m ⊕ (Unit ⊕ Fin r)) := (row (names.symm j))^2
+  have re := names.sum_comp g
+  change (∑ i, g (names i)) = ∑ j, g j at re
+  have re' : (∑ i, (row i)^2) = ∑ j, g j := by
+    simpa only [g,names.symm_apply_apply] using re
+  have square :
+      ‖completeObservationMap names W b z‖^2 = ‖z.1‖^2+‖y‖^2 := by
+    calc
+      _ = ∑ i, (row i)^2 := EuclideanSpace.real_norm_sq_eq _
+      _ = ∑ j, g j := re'
+      _ = _ := by
+        rw [Fintype.sum_sum_type,Fintype.sum_sum_type]
+        simp only [g,Fintype.sum_unique,ordinary,last,normal]
+        rw [EuclideanSpace.real_norm_sq_eq z.1,EuclideanSpace.real_norm_sq_eq y,
+          Fin.sum_univ_castSucc (fun i : Fin (m+1) => (z.1 i)^2)]
+        <;> abel
+  have h₁ : ‖z.1‖ ≤ ‖z‖ := norm_fst_le z
+  have h₂ : ‖y‖ ≤ ‖z‖ := calc
+    ‖y‖ = ‖W.orthogonalProjectionOnto z.2‖ := b.symm.norm_map _
+    _ ≤ ‖z.2‖ := W.norm_orthogonalProjectionOnto_apply_le _
+    _ ≤ ‖z‖ := norm_snd_le z
+  have a₁ := (sq_le_sq₀ (norm_nonneg z.1) (norm_nonneg z)).mpr h₁
+  have a₂ := (sq_le_sq₀ (norm_nonneg y) (norm_nonneg z)).mpr h₂
+  apply (sq_le_sq₀ (norm_nonneg _)
+    (mul_nonneg (by norm_num : 0 ≤ (2:ℝ)) (norm_nonneg z))).mp
+  nlinarith only [square,a₁,a₂,sq_nonneg ‖z‖]
+```
+
+The two existing B05 consumers remain unaccepted. Their current exact
+request is [7504742137](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7504742137),
+at the fixed input above; no successful query is asserted here.
+The prior timeout had no Lean terminal result. D101's actual error log
+was read in full before the installed-election repair and this request.
+
+The remaining mainline distinction is recorded in
+[7504923216](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7504923216).
+A bound on a model kernel does not automatically pass to a nearby
+physical kernel: changing the kernel projection creates an uncontrolled
+off-kernel derivative term. The same-map norm bound above is one input to
+the alternative full-operator estimate, which must also pay for the
+derivative of the same late selected local frame. The existing
+`∃ seeds, ∀ bound > 0, ∃ base ≤ bound` order permits a later ceiling,
+but its application and the exact frame regularity still require proof.
+Theorem 1 and the full repository gate remain open.
