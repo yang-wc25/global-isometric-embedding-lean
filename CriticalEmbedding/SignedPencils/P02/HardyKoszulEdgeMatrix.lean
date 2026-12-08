@@ -76,7 +76,7 @@ theorem koszulDirac_blockUnit_apply {m : ℕ} (γ : Fin m → ℕ) (s t : Koszul
     hardyKoszulDirac m (koszulBlockUnit ⟨γ,s⟩) γ t =
       ∑ j, if koszulFlip j t = s then (koszulBlockWeight γ j : ℂ) * koszulFaceSign j t else 0 := by
   classical
-  change koszulCliffordVector (koszulBlockWeight γ) ((lp.single 2 γ (EuclideanSpace.single s 1)) γ) t = _
+  change koszulCliffordVector (koszulBlockWeight γ) ((lp.single (E := KoszulBlock (m := m)) 2 γ (EuclideanSpace.single s (1:ℂ))) γ) t = _
   rw [lp.single_apply_self]
   change (∑ j, (koszulBlockWeight γ j : ℂ) • koszulClifford j) (EuclideanSpace.single s 1) t = _
   rw [LinearMap.sum_apply]
@@ -131,8 +131,15 @@ private theorem contract_block_eq {m : ℕ} (s : KoszulFaces (Fin m)) (a : Fin m
   apply Sigma.ext (contract_degree_eq s a j h)
   apply koszulFace_heq (contract_degree_eq s a j h)
   intro i hi hi'
-  change koszulFlip j s i = koszulFlip _ (fun i => s i.val) ⟨i,hi'⟩
-  by_cases e : i = j <;> simp [koszulFlip,Subtype.ext_iff,e]
+  let γ := hardyExteriorMultidegree (s,a)
+  let v : KoszulSupport γ := ⟨j,by simp [γ,hardyExteriorMultidegree,h]⟩
+  change koszulFlip j s i =
+    koszulFlip v (fun k : KoszulSupport γ => s k.val) (⟨i,hi'⟩ : KoszulSupport γ)
+  by_cases e : i = j
+  · subst i
+    simp [koszulFlip,v]
+  · have different : (⟨i,hi'⟩ : KoszulSupport γ) ≠ v := fun eq => e (congrArg Subtype.val eq)
+    simp [koszulFlip,e,different]
 
 def hardyPhysicalKoszul {m : ℕ} (hm : 0 < m) : HardyExteriorHilbert m →L[ℂ] HardyExteriorHilbert m :=
   let e := (hardyKoszulCoordinates hm).toContinuousLinearEquiv
@@ -163,7 +170,11 @@ theorem koszulExtendFace_flip {m : ℕ} (γ : Fin m → ℕ) (s : KoszulFaces (K
     (j : KoszulSupport γ) : koszulExtendFace (koszulFlip j s) = koszulFlip j.val (koszulExtendFace s) := by
   funext i
   by_cases hi : 0 < γ i
-  · by_cases e : i = j.val <;> simp [koszulExtendFace,koszulFlip,hi,Subtype.ext_iff,e]
+  · by_cases e : i = j.val
+    · subst i
+      simp [koszulExtendFace,koszulFlip,j.property]
+    · have ne : (⟨i,hi⟩ : KoszulSupport γ) ≠ j := fun eq => e (congrArg Subtype.val eq)
+      simp [koszulExtendFace,koszulFlip,hi,e,ne]
   · have hj : i ≠ j.val := by intro e; subst i; exact hi j.property
     simp [koszulExtendFace,koszulFlip,hi,hj]
 
@@ -210,11 +221,13 @@ private theorem coeff_ext {ι H : Type*} [NormedAddCommGroup H] [InnerProductSpa
   have hs : Submodule.span ℂ (Set.range b) ≤ (F-G).ker := by
     apply Submodule.span_le.mpr
     rintro _ ⟨j,rfl⟩
+    change F (b j) - G (b j) = 0
     apply sub_eq_zero.mpr
     apply b.repr.injective
     apply lp.ext
     funext i
-    simpa only [HilbertBasis.repr_apply_apply] using h i j
+    exact ((HilbertBasis.repr_apply_apply b (F (b j)) i).trans (h i j)).trans
+      (HilbertBasis.repr_apply_apply b (G (b j)) i).symm
   have ht := (Submodule.span ℂ (Set.range b)).topologicalClosure_minimal hs (F-G).isClosed_ker
   rw [b.dense_span] at ht
   ext x
@@ -238,14 +251,20 @@ theorem hardyPhysicalKoszulEntry_down {m : ℕ} (hm : 0 < m) (s : KoszulFaces (F
       (koszulFaceSign j s : ℂ) • normalizedHardyKoszulEdge (hardyExteriorSize_pos h) (hardyExteriorSize_le s) j := by
   apply coeff_ext (hardyMonomialBasis hm)
   intro b a
-  rw [physicalEntry_coeff,ContinuousLinearMap.smul_apply,normalizedHardyKoszulEdge_basis,
-    inner_smul_right,inner_smul_right]
+  let weight : ℂ := (Real.sqrt ((a j + 1 : ℝ) / ((hardyExteriorSize s : ℝ) + ∑ i, (a i : ℝ))) : ℂ)
+  let B := hardyMonomialBasis hm
+  have action : normalizedHardyKoszulEdge (hardyExteriorSize_pos h) (hardyExteriorSize_le s) j (B a) =
+      weight • B (monomialUnitIndex j+a) :=
+    normalizedHardyKoszulEdge_basis (hardyExteriorSize_pos h) (hardyExteriorSize_le s) j a
+  rw [physicalEntry_coeff,ContinuousLinearMap.smul_apply,action]
+  rw [inner_smul_right (𝕜 := ℂ) (B b) (weight • B (monomialUnitIndex j+a)) (koszulFaceSign j s : ℂ),
+    inner_smul_right (𝕜 := ℂ) (B b) (B (monomialUnitIndex j+a)) weight]
   by_cases he : b = monomialUnitIndex j + a
   · subst b
     rw [hardyPhysicalKoszul_down_entry hm s a j h]
     have hnorm := (hardyMonomialBasis hm).orthonormal.1 (monomialUnitIndex j+a)
     rw [inner_self_eq_norm_sq_to_K,hnorm]
-    simp [mul_comm]
+    simp [weight,mul_comm]
   · rw [physical_block_inner,koszulBlockUnit_inner,
       (hardyMonomialBasis hm).orthonormal.2 he,mul_zero,mul_zero]
     have hγ : hardyExteriorMultidegree (koszulFlip j s,b) ≠ hardyExteriorMultidegree (s,a) := by
@@ -259,54 +278,109 @@ theorem hardyPhysicalKoszulEntry_down {m : ℕ} (hm : 0 < m) (s : KoszulFaces (F
     rw [koszulDirac_blockUnit_other _ _ hγ]
     rfl
 
+private theorem block_symmetric_with_faces {m : ℕ} (γ : Fin m → ℕ)
+    (faces : Fintype (KoszulFaces (KoszulSupport γ))) (x y : KoszulBlock γ) :
+    (∑ s ∈ @Finset.univ _ faces, inner ℂ ((hardyKoszulBlock γ x) s) (y s)) =
+      ∑ s ∈ @Finset.univ _ faces, inner ℂ (x s) ((hardyKoszulBlock γ y) s) := by
+  have enum : faces = Pi.instFintype (α := KoszulSupport γ) (β := fun _ => Bool) := Subsingleton.elim _ _
+  rw [enum]
+  exact hardyKoszulBlock_symmetric γ x y
+
+private theorem blockDirac_symmetric {m : ℕ} (x y : HardyKoszulHilbert m) :
+    inner ℂ (hardyKoszulDirac m x) y = inner ℂ x (hardyKoszulDirac m y) := by
+  rw [lp.inner_eq_tsum,lp.inner_eq_tsum]
+  apply tsum_congr
+  intro γ
+  have act (z : HardyKoszulHilbert m) : (hardyKoszulDirac m z) γ = hardyKoszulBlock γ (z γ) := rfl
+  rw [act,act]
+  simp only [PiLp.inner_apply]
+  exact block_symmetric_with_faces γ _ (x γ) (y γ)
+
 theorem hardyPhysicalKoszul_symmetric {m : ℕ} (hm : 0 < m) (x y : HardyExteriorHilbert m) :
     inner ℂ (hardyPhysicalKoszul hm x) y = inner ℂ x (hardyPhysicalKoszul hm y) := by
   let e := hardyKoszulCoordinates hm
   rw [← e.inner_map_map (hardyPhysicalKoszul hm x) y,← e.inner_map_map x (hardyPhysicalKoszul hm y)]
   change inner ℂ (e (e.symm (hardyKoszulDirac m (e x)))) (e y) =
     inner ℂ (e x) (e (e.symm (hardyKoszulDirac m (e y))))
-  rw [e.apply_symm_apply,e.apply_symm_apply,lp.inner_eq_tsum,lp.inner_eq_tsum]
-  exact tsum_congr (fun γ => hardyKoszulBlock_symmetric γ _ _)
+  rw [e.apply_symm_apply,e.apply_symm_apply]
+  exact blockDirac_symmetric (e x) (e y)
 
 theorem hardyPhysicalKoszulEntry_adjoint {m : ℕ} (hm : 0 < m) (t s : KoszulFaces (Fin m)) :
     hardyPhysicalKoszulEntry hm t s = (hardyPhysicalKoszulEntry hm s t).adjoint := by
   apply coeff_ext (hardyMonomialBasis hm)
   intro b a
-  rw [physicalEntry_coeff,← hardyPhysicalKoszul_symmetric,ContinuousLinearMap.adjoint_inner_right]
-  have h := congrArg (starRingEnd ℂ) (physicalEntry_coeff hm s t a b)
-  simpa only [inner_conj_symm] using h.symm
+  let B := hardyMonomialBasis hm
+  let u := hardyExteriorMonomial hm (s,a)
+  let v := hardyExteriorMonomial hm (t,b)
+  let T := hardyPhysicalKoszul hm
+  let A := hardyPhysicalKoszulEntry hm s t
+  have edge : inner ℂ (B a) (A (B b)) = inner ℂ u (T v) := physicalEntry_coeff hm s t a b
+  have reverse : inner ℂ (T v) u = inner ℂ (A (B b)) (B a) := by
+    simpa only [inner_conj_symm] using (congrArg (starRingEnd ℂ) edge).symm
+  exact (physicalEntry_coeff hm t s b a).trans
+    ((hardyPhysicalKoszul_symmetric hm v u).symm.trans
+      (reverse.trans (ContinuousLinearMap.adjoint_inner_right A (B b) (B a)).symm))
+
+private theorem adjoint_of_real_diagonal {ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (B : HilbertBasis ι ℂ H) (T : H →L[ℂ] H) (w : ι → ℝ)
+    (action : ∀ i,T (B i) = (w i : ℂ) • B i) : T.adjoint = T := by
+  apply coeff_ext B
+  intro i j
+  rw [ContinuousLinearMap.adjoint_inner_right,action i,action j,
+    inner_smul_left (𝕜 := ℂ) (B i) (B j) (w i : ℂ),
+    inner_smul_right (𝕜 := ℂ) (B i) (B j) (w j : ℂ),Complex.conj_ofReal]
+  by_cases e : i=j
+  · rw [e]
+  · rw [B.orthonormal.2 e,mul_zero,mul_zero]
 
 private theorem radialCorrection_selfAdjoint {m q : ℕ} (hq : 0 < q) (hqm : q ≤ m) :
     (hardyKoszulRadialCorrection hq hqm).adjoint = hardyKoszulRadialCorrection hq hqm := by
-  let b := hardyMonomialBasis (hq.trans_le hqm)
-  apply coeff_ext b
-  intro i j
-  rw [ContinuousLinearMap.adjoint_inner_right]
-  change inner ℂ (hardyKoszulRadialCorrection hq hqm (hardyMonomialBasis _ i)) (hardyMonomialBasis _ j) =
-    inner ℂ (hardyMonomialBasis _ i) (hardyKoszulRadialCorrection hq hqm (hardyMonomialBasis _ j))
-  rw [hardyKoszulRadialCorrection_basis,hardyKoszulRadialCorrection_basis,inner_smul_left,inner_smul_right]
-  by_cases h : i = j
-  · subst j
-    simp
-  · rw [b.orthonormal.2 h,mul_zero,mul_zero]
+  apply adjoint_of_real_diagonal (hardyMonomialBasis (hq.trans_le hqm)) _
+    (fun i => koszulRadialWeight q i - 1)
+  intro i
+  simpa only [Complex.ofReal_sub,Complex.ofReal_one] using hardyKoszulRadialCorrection_basis hq hqm i
 
 private theorem compactCommutes_compact {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H]
     (A K : H →L[ℂ] H) (hK : IsCompactOperator K) : CompactCommutes A K :=
   (hK.clm_comp A).sub (hK.comp_clm A)
 
+private theorem compactCommutes_corrected {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (A S K : H →L[ℂ] H) (hS : CompactCommutes A S) (hK : IsCompactOperator K) :
+    CompactCommutes A (S+S.comp K) := by
+  apply hS.add_right
+  apply compactCommutes_compact A (S.comp K)
+  exact hK.clm_comp S
+
+private theorem compactCommutes_corrected_adjoint {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] (A S K : H →L[ℂ] H)
+    (hS : CompactCommutes A S.adjoint) (hK : IsCompactOperator K) (self : K.adjoint=K) :
+    CompactCommutes A (S+S.comp K).adjoint := by
+  have adj : (S+S.comp K).adjoint=S.adjoint+K.comp S.adjoint := by
+    rw [map_add,ContinuousLinearMap.adjoint_comp,self]
+  rw [adj]
+  apply hS.add_right
+  apply compactCommutes_compact A (K.comp S.adjoint)
+  exact hK.comp_clm S.adjoint
+
 private theorem edge_compactCommutes {m q : ℕ} (hq : 0 < q) (hqm : q ≤ m) (j : Fin m)
-    (f : C(HardySphere m,ℂ)) : CompactCommutes (sphereToeplitz m f) (normalizedHardyKoszulEdge hq hqm j) := by
-  apply CompactCommutes.add_right
-  · exact sphereToeplitz_compactCommutes (hq.trans_le hqm) f (hardySphereCoordinate m j)
-  · exact compactCommutes_compact _ _ ((hardyKoszulRadialCorrection_compact hq hqm).clm_comp _)
+    (f : C(HardySphere m,ℂ)) : CompactCommutes (sphereToeplitz m f) (normalizedHardyKoszulEdge hq hqm j) :=
+  compactCommutes_corrected (sphereToeplitz m f) (hardyCoordinateShift j) (hardyKoszulRadialCorrection hq hqm)
+    (sphereToeplitz_compactCommutes (hq.trans_le hqm) f (hardySphereCoordinate m j))
+    (hardyKoszulRadialCorrection_compact hq hqm)
 
 private theorem edgeAdjoint_compactCommutes {m q : ℕ} (hq : 0 < q) (hqm : q ≤ m) (j : Fin m)
     (f : C(HardySphere m,ℂ)) : CompactCommutes (sphereToeplitz m f) (normalizedHardyKoszulEdge hq hqm j).adjoint := by
-  rw [normalizedHardyKoszulEdge,map_add,ContinuousLinearMap.adjoint_comp,radialCorrection_selfAdjoint]
-  apply CompactCommutes.add_right
-  · have h := sphereToeplitz_compactCommutes (hq.trans_le hqm) f (star (hardySphereCoordinate m j))
-    rwa [sphereToeplitz_star] at h
-  · exact compactCommutes_compact _ _ ((hardyKoszulRadialCorrection_compact hq hqm).comp_clm _)
+  have h := sphereToeplitz_compactCommutes (hq.trans_le hqm) f (star (hardySphereCoordinate m j))
+  rw [sphereToeplitz_star] at h
+  exact compactCommutes_corrected_adjoint (sphereToeplitz m f) (hardyCoordinateShift j)
+    (hardyKoszulRadialCorrection hq hqm) h (hardyKoszulRadialCorrection_compact hq hqm)
+    (radialCorrection_selfAdjoint hq hqm)
+
+private theorem compactCommutes_adjoint_entry {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] (A T R S : H →L[ℂ] H) (c : ℂ)
+    (up : T=R.adjoint) (down : R=c • S) (commute : CompactCommutes A S.adjoint) : CompactCommutes A T := by
+  rw [up,down,map_smulₛₗ]
+  exact commute.smul_right _
 
 /-- Every scalar continuous Toeplitz symbol commutes modulo compacts with
 every true face-to-face entry of the index-one operator. -/
@@ -319,15 +393,19 @@ theorem hardyPhysicalKoszulEntry_compactCommutes {m : ℕ} (hm : 0 < m)
     subst s
     cases h : t j with
     | true =>
-      rw [hardyPhysicalKoszulEntry_adjoint,hardyPhysicalKoszulEntry_down hm t j h]
-      rw [map_smulₛₗ]
-      exact (edgeAdjoint_compactCommutes _ _ _ _).smul_right _
+      exact compactCommutes_adjoint_entry (sphereToeplitz m f) (hardyPhysicalKoszulEntry hm t (koszulFlip j t))
+        (hardyPhysicalKoszulEntry hm (koszulFlip j t) t)
+        (normalizedHardyKoszulEdge (hardyExteriorSize_pos h) (hardyExteriorSize_le t) j) (koszulFaceSign j t : ℂ)
+        (hardyPhysicalKoszulEntry_adjoint hm t (koszulFlip j t)) (hardyPhysicalKoszulEntry_down hm t j h)
+        (edgeAdjoint_compactCommutes (hardyExteriorSize_pos h) (hardyExteriorSize_le t) j f)
     | false =>
       have hj : koszulFlip j t j = true := by simp [koszulFlip,h]
       have hd := hardyPhysicalKoszulEntry_down hm (koszulFlip j t) j hj
-      rw [koszulFlip_self] at hd
-      rw [hd]
-      exact (edge_compactCommutes _ _ _ _).smul_right _
+      let v := koszulFlip j t
+      have e : hardyPhysicalKoszulEntry hm t v = hardyPhysicalKoszulEntry hm (koszulFlip j v) v :=
+        congrArg (fun u => hardyPhysicalKoszulEntry hm u v) (koszulFlip_self j t).symm
+      exact (congrArg (CompactCommutes (sphereToeplitz m f)) (e.trans hd)).mpr
+        ((edge_compactCommutes (hardyExteriorSize_pos hj) (hardyExteriorSize_le v) j f).smul_right (koszulFaceSign j v : ℂ))
   · rw [hardyPhysicalKoszulEntry_nonedge hm t s (not_exists.mp he)]
     exact compactCommutes_zero _
 
