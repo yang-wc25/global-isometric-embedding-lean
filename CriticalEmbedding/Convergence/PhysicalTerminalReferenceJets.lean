@@ -313,9 +313,23 @@ private theorem exists_signed_column_price (J : ℕ) (φ : X → ℝ) (K Ω : Se
   have got := use d s (fun _ ↦ r) hs (fun _ _ ↦ by rw [hδ]; exact ratio) O S (fun _ _ ↦ q) (fun _ _ ↦ angle)
     (fun _ ↦ f) hO hS mat comp (fun _ _ _ _ ↦ reg) (fun _ _ _ _ ↦ val)
     (fun _ _ _ _ ↦ deriv) (fun _ _ ↦ frame)
-  cases tag <;> simpa [_root_.CriticalEmbedding.Endpoint.nativeStrongFramePacket,
-    _root_.CriticalEmbedding.Endpoint.nativeStrongCoefficient,angle,add_comm (-(Real.pi/2)),
-    ← sub_eq_add_neg,Real.cos_sub_pi_div_two] using got
+  have harmonic (x : ℝ) :
+      Real.cos (angle + x) = if tag then Real.sin x else Real.cos x := by
+    cases tag
+    · change Real.cos (0 + x) = Real.cos x
+      rw [zero_add]
+    · change Real.cos (-(Real.pi/2) + x) = Real.sin x
+      rw [add_comm, ← sub_eq_add_neg, Real.cos_sub_pi_div_two]
+  have packet :
+      _root_.CriticalEmbedding.Endpoint.nativeStrongFramePacket (Finset.univ : Finset Unit)
+        (Finset.univ : Finset Unit) (fun _ => φ) (fun _ _ => q) (fun _ _ => angle) (fun _ => f) d s =
+        fun y => (q (d + (s:ℝ) • y) *
+          (if tag then Real.sin (nativePhase φ d s y) else Real.cos (nativePhase φ d s y))) • f y := by
+    funext y
+    simp [_root_.CriticalEmbedding.Endpoint.nativeStrongFramePacket,
+      _root_.CriticalEmbedding.Endpoint.nativeStrongCoefficient,harmonic]
+  rw [← packet]
+  exact got
 
 /-- The high-order inputs used for the position calculation. The order for
 these data can exceed that needed by the metric and shape calculation. -/
@@ -520,15 +534,17 @@ section Final
 open Installation.TerminalMetricBudget TerminalMetricBudget.InstalledPacket
 variable {Ord Res Ax Mode Site Reg Donor Copy Harm Channel Leaves : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype L] [Fintype Leaves]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {«W» : CriticalEmbedding.E n → Type*}
+  [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)]
+  [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 
 /-- The metric window and its centered map identities may be reused at the
 higher position order with only the corresponding extra component rows. -/
-def TerminalPositionObservation (T : L → TerminalFourierData Reg Res Mode X W)
+def TerminalPositionObservation (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (data l)) (hist : L → HistoryPrices)
+    (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l)) (hist : L → HistoryPrices)
     (g J : ℕ) (C a : ℝ) (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ)
     (i : ℕ) (e : OpenPartialHomeomorph M X) (c : X) (s : Scale) (z : X) : Prop :=
   ∃ (l : L) (w : Window Reg (Label (data l)) Donor Copy n (criticalDim n) (criticalDim n)),
@@ -543,9 +559,9 @@ transported strong frame or the full main/donor/tangential terminal update.
 The conclusion pays the quarter rows in all orders through J, as well as the
 absolute reference bound 1/2 independently of the resulting material scale. -/
 theorem exists_terminal_reference_quarters_and_low (A : BufferedScalarAtlas ι n M)
-    (T : L → TerminalFourierData Reg Res Mode X W)
+    (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (data l)) (hist : L → HistoryPrices)
+    (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l)) (hist : L → HistoryPrices)
     (strong : Leaves → StrongPositionMaterial n Harm Channel) (g J m : ℕ) (hJ : 2 ≤ J)
     (C rFinal : ℝ) (hf : 0 < rFinal) (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i) {metricCap : ℝ} (cap : 0 < metricCap) :
     ∃ a₀ : ℝ, 0 < a₀ ∧ a₀ ≤ metricCap ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ →
@@ -553,7 +569,7 @@ theorem exists_terminal_reference_quarters_and_low (A : BufferedScalarAtlas ι n
       (∀ i < m, slope i = a*ratio i) → (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
         StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∨
-        TerminalPositionObservation (Donor := Donor) (Copy := Copy) T data S hist g J C a F D slope
+        TerminalPositionObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist g J C a F D slope
           i (A.chart j) (c j) s z) →
       ∀ h ε : ℝ, 0 < h → h ≤ 1/2 → 0 < ε →
       ContMDiff IM IY ∞ (F 0) → (∀ i < m, ContMDiff IM IY ∞ (P i)) →
@@ -612,9 +628,9 @@ theorem exists_terminal_reference_quarters_and_low (A : BufferedScalarAtlas ι n
 
 /-- One window on the true terminal update supplies both the metric-grade
 shape estimate and the extra position-grade rows. -/
-def JointTerminalObservation (T : L → TerminalFourierData Reg Res Mode X W)
+def JointTerminalObservation (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
-    (S : ∀ l, FourPartEntryMaterial (T l) (data l)) (hist : L → HistoryPrices)
+    (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l)) (hist : L → HistoryPrices)
     (g J : ℕ) (C δ a : ℝ) (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ)
     (i : ℕ) (e : OpenPartialHomeomorph M X) (c : X) (s : Scale) (z : X) : Prop :=
   ∃ (l : L) (w : Window Reg (Label (data l)) Donor Copy n (criticalDim n) (criticalDim n)),
@@ -630,8 +646,8 @@ The same maps and radius supply the physical entrance. -/
 theorem exists_waveform_terminal_entrance_at_order (A : BufferedScalarAtlas ι n M) (blocks : ℕ → TransferBlock)
     (J : ℕ) (hgrade : (blocks 1).grade ≤ J) (hJ : 2 ≤ J)
     (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ j, 0 < analytic j)
-    (T : L → TerminalFourierData Reg Res Mode X W)
-    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
     (m : ℕ) {rFinal : ℝ} (hf : 0 < rFinal) (ht : ∀ l, 0 < (data l).terminalRatio)
     (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i) :
     let h₀ := physicalInitialAmplitude A blocks analytic ρ hρ
@@ -649,7 +665,7 @@ theorem exists_waveform_terminal_entrance_at_order (A : BufferedScalarAtlas ι n
       (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
       (∀ i < m, ContMDiff IM IY ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-        JointTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist (blocks 0).grade J C δ a F D slope
+        JointTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (blocks 0).grade J C δ a F D slope
           i (A.chart j) (c j) s z ∨
         StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
         let Z := ((s : ℝ)*slope i) • P i
@@ -665,7 +681,7 @@ theorem exists_waveform_terminal_entrance_at_order (A : BufferedScalarAtlas ι n
           referenceJetStageQuarter m (slope i) := by
   intro h₀
   have paid := _root_.CriticalEmbedding.Convergence.exists_physicalTerminalEntry
-    (n := n) (M := M) (Donor := Donor) (Copy := Copy) A blocks analytic ρ hρ ha
+    (n := n) (M := M) (W := «W») (Donor := Donor) (Copy := Copy) A blocks analytic ρ hρ ha
     T data S m hf ht
   dsimp only at paid
   obtain ⟨C,hC,metric⟩ := paid
@@ -674,7 +690,7 @@ theorem exists_waveform_terminal_entrance_at_order (A : BufferedScalarAtlas ι n
   obtain ⟨δ,hδ,hδ1,metricCap,hcap,entrance⟩ := metric hist
   refine ⟨δ,hδ,hδ1,?_⟩
   intro strong
-  obtain ⟨a₀,ha₀,cap,compute⟩ := exists_terminal_reference_quarters_and_low (Donor := Donor) (Copy := Copy)
+  obtain ⟨a₀,ha₀,cap,compute⟩ := exists_terminal_reference_quarters_and_low (W := «W») (Donor := Donor) (Copy := Copy)
     A T data S hist strong (blocks 0).grade J m hJ C rFinal hf ratio hr hcap
   refine ⟨a₀,ha₀,?_⟩
   intro a apos acap hn g g' b δgraph f fRef u H Cgraph aGraph η source grade c s hs native F P D slope start
@@ -684,7 +700,7 @@ theorem exists_waveform_terminal_entrance_at_order (A : BufferedScalarAtlas ι n
   have graph : NativeSourcePositiveJets A (F 0) (a*rFinal) h₀ (J+1) s := by rw [start]; exact native.graphJets
   have posWaves : ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
       StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∨
-      TerminalPositionObservation (Donor := Donor) (Copy := Copy) T data S hist (blocks 0).grade J C a F D slope
+      TerminalPositionObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (blocks 0).grade J C a F D slope
         i (A.chart j) (c j) s z := by
     intro i hi j z hz
     rcases windows i hi j z hz with full | rest
@@ -715,8 +731,8 @@ through the order needed by the correction source. The actual waveform
 supplies every later position row, including the absolute low rows. -/
 theorem exists_waveform_terminal_entrance (A : BufferedScalarAtlas ι n M) (blocks : ℕ → TransferBlock)
     (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ j, 0 < analytic j)
-    (T : L → TerminalFourierData Reg Res Mode X W)
-    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (T : L → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
     (m : ℕ) {rFinal : ℝ} (hf : 0 < rFinal) (ht : ∀ l, 0 < (data l).terminalRatio)
     (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i) :
     let h₀ := physicalInitialAmplitude A blocks analytic ρ hρ
@@ -735,7 +751,7 @@ theorem exists_waveform_terminal_entrance (A : BufferedScalarAtlas ι n M) (bloc
       (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
       (∀ i < m, ContMDiff IM IY ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-        JointTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist (blocks 0).grade J C δ a F D slope
+        JointTerminalObservation (W := «W») (Donor := Donor) (Copy := Copy) T data S hist (blocks 0).grade J C δ a F D slope
           i (A.chart j) (c j) s z ∨
         StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
         let Z := ((s : ℝ)*slope i) • P i
@@ -749,7 +765,7 @@ theorem exists_waveform_terminal_entrance (A : BufferedScalarAtlas ι n M) (bloc
       ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 2 ≤ k → k ≤ J →
         (h₀^(blocks 0).ε)^(k-1) * ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤
           referenceJetStageQuarter m (slope i) := by
-  exact exists_waveform_terminal_entrance_at_order (Donor := Donor) (Copy := Copy)
+  exact exists_waveform_terminal_entrance_at_order (W := «W») (Donor := Donor) (Copy := Copy)
     (Leaves := Leaves) (Harm := Harm) (Channel := Channel) A blocks ((blocks 1).grade+3)
     (by omega) (by omega) analytic ρ hρ ha T data S m hf ht ratio hr
 

@@ -227,6 +227,16 @@ theorem continuedCubicMatrix_at_frames (β : J → X) (mask : J → ℝ) (σ : C
   rw [continuedCubicMatrix_entry,← hq,← hq,← hv]
   simp only [rightPairOfCoordinates_repr] <;> rfl
 
+private theorem exists_pair_with_prescribed_coordinates {S : Type*}
+    [AddCommGroup S] [Module ℝ S] [FiniteDimensional ℝ S]
+    (x : RightPairCoordinate S → ℝ) :
+    ∃ b : Fin 2 → S, coordinatesOfRightPair b = x := by
+  let e := (finBasis ℝ S).equivFun
+  refine ⟨fun ν => e.symm (fun j => x (ν,j)), ?_⟩
+  funext i
+  rcases i with ⟨ν,k⟩
+  exact congrFun (e.apply_symm_apply (fun j => x (ν,j))) k
+
 private theorem exists_real_cubic_minor_pair
     (β : J → X) (mask : J → ℝ) (u : X) (d : Basis κ ℝ (leftAt W C u))
     (hgood : ¬ allPairsCubicFailure W C u β mask) :
@@ -242,13 +252,45 @@ private theorem exists_real_cubic_minor_pair
   let p := maskedCubicMinor R Q β mask σ
   obtain ⟨x,_hx,hn⟩ := dense_iff_inter_open.mp (realPolynomial_nonzero_dense p hp)
     Set.univ isOpen_univ ⟨0,Set.mem_univ _⟩
-  let b : Fin 2 → R := rightPairOfCoordinates x
-  have hre (ν : Fin 2) : (rightPairOfCoordinates (coordinatesOfRightPair b) ν : R) =
-      rightPairOfCoordinates x ν := rightPairOfCoordinates_repr b ν
+  obtain ⟨b,hcoords⟩ := exists_pair_with_prescribed_coordinates (S := R) x
   refine ⟨σ,b,?_⟩
-  change MvPolynomial.eval x (maskedCubicMinor R Q β mask σ) ≠ 0 at hn
-  change MvPolynomial.eval _ (maskedCubicMinor R Q β mask σ) ≠ 0
-  simpa only [maskedCubicMinor_eval_real,hre] using hn
+  change MvPolynomial.eval (coordinatesOfRightPair b) p ≠ 0
+  rw [hcoords]
+  exact hn
+
+private theorem cubic_left_basis_sections (u : X) (d : Basis κ ℝ (leftAt W C u)) :
+    ∃ q : X → κ → CubicKernelCoordinates C.ker,
+      (∀ a, q u a = cubicKernelCoordinatesEquiv C.ker (d a : C.ker)) ∧
+      (∀ a, ContDiffAt ℝ ∞ (fun y => q y a) u) ∧
+      ∀ᶠ y in 𝓝 u, finrank ℝ (leftAt W C y) = finrank ℝ (leftAt W C u) →
+        ∃ d' : Basis κ ℝ (leftAt W C y),
+          ∀ a, (d' a : C.ker) = (cubicKernelCoordinatesEquiv C.ker).symm (q y a) :=
+  exists_cubic_kernel_basis_sections (kernelForm W C).flip u d
+
+private theorem cubic_right_pair_sections (u : X) (b : Fin 2 → rightAt W C u) :
+    ∃ v : X → Fin 2 → CubicKernelCoordinates X,
+      (∀ ν, v u ν = cubicKernelCoordinatesEquiv X (b ν : X)) ∧
+      (∀ ν, ContDiffAt ℝ ∞ (fun y => v y ν) u) ∧
+      ∀ᶠ y in 𝓝 u, finrank ℝ (rightAt W C y) = finrank ℝ (rightAt W C u) →
+        ∀ ν, (cubicKernelCoordinatesEquiv X).symm (v y ν) ∈ rightAt W C y :=
+  exists_cubic_kernel_sections (rightKernelFamily W C) u b
+
+private theorem cubic_center_minor_nonzero
+    (β : J → X) (mask : J → ℝ) (σ : CubicRow κ → J) (u : X)
+    (d : Basis κ ℝ (leftAt W C u)) (b : Fin 2 → rightAt W C u)
+    (q : κ → CubicKernelCoordinates C.ker) (v : Fin 2 → CubicKernelCoordinates X)
+    (hq : ∀ a, q a = cubicKernelCoordinatesEquiv C.ker (d a : C.ker))
+    (hv : ∀ ν, v ν = cubicKernelCoordinatesEquiv X (b ν : X))
+    (hminor : MvPolynomial.eval (coordinatesOfRightPair b)
+      (maskedCubicMinor (rightAt W C u) (fun a => kernelForm W C (d a : C.ker)) β mask σ) ≠ 0) :
+    (continuedCubicMatrix W C β mask σ q v).det ≠ 0 := by
+  let e := cubicKernelCoordinatesEquiv C.ker
+  let f := cubicKernelCoordinatesEquiv X
+  have left (a : κ) : (d a : C.ker) = e.symm (q a) :=
+    (e.symm_apply_apply (d a : C.ker)).symm.trans (congrArg (fun t => e.symm t) (hq a).symm)
+  have right (ν : Fin 2) : (b ν : X) = f.symm (v ν) :=
+    (f.symm_apply_apply (b ν : X)).symm.trans (congrArg (fun t => f.symm t) (hv ν).symm)
+  exact (continuedCubicMatrix_at_frames W C β mask σ u q v d b left right).trans_ne hminor
 
 /-- The same finite minor continues at all nearby points on the exact
 left and right rank locus. The moving basis and pair are obtained from
@@ -269,14 +311,9 @@ theorem exists_persistent_real_cubic_minor
           ∀ ν, (cubicKernelCoordinatesEquiv X).symm (v y ν) ∈ rightAt W C y) := by
   classical
   obtain ⟨σ,b,hbdet⟩ := exists_real_cubic_minor_pair W C β mask u d hgood
-  let L := (kernelForm W C).flip
-  obtain ⟨q,hq,hqs,hql⟩ := exists_cubic_kernel_basis_sections L u d
-  obtain ⟨v,hv,hvs,hvr⟩ := exists_cubic_kernel_sections (rightKernelFamily W C) u b
-  have h₀ : (continuedCubicMatrix W C β mask σ (q u) (v u)).det ≠ 0 := by
-    rw [continuedCubicMatrix_at_frames W C β mask σ u (q u) (v u) d b
-      (fun a => by rw [hq,LinearEquiv.symm_apply_apply])
-      (fun ν => by rw [hv,LinearEquiv.symm_apply_apply])]
-    exact hbdet
+  obtain ⟨q,hq,hqs,hql⟩ := cubic_left_basis_sections W C u d
+  obtain ⟨v,hv,hvs,hvr⟩ := cubic_right_pair_sections W C u b
+  have h₀ := cubic_center_minor_nonzero W C β mask σ u d b (q u) (v u) hq hv hbdet
   have hdet := (continuousAt_continuedCubicMinor W C β mask σ u q v
     (fun a => (hqs a).continuousAt) (fun ν => (hvs ν).continuousAt)).eventually (isOpen_compl_singleton.mem_nhds h₀)
   exact ⟨σ,q,v,hq,hqs,hvs,by

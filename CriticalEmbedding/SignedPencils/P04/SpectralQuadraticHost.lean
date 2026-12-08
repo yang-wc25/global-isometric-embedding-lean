@@ -67,7 +67,10 @@ theorem exists_signed_angular_jet_host_neighborhood {r : ℕ} (hr : 4 ≤ r)
   · intro x hx
     obtain ⟨H,z,rad,menu,n,c,hrad,hz,hxz,_,hsub,_,han,hc,hf⟩ := hosts x hx.1.1 hx.2
     have hr := continuous_subtype_val.continuousAt.comp (H.continuousAt hz)
-    have hpre := hr.eventually (hG.mem_nhds (hxz.symm ▸ hx.1.2))
+    have hzG : (H z).val ∈ G := by
+      rw [hxz]
+      exact hx.1.2
+    have hpre := hr.eventually (hG.mem_nhds hzG)
     obtain ⟨ε,hε,hg⟩ := Metric.mem_nhds_iff.mp hpre
     let rad' := min rad ε / 2
     have hrad' : 0 < rad' := half_pos (lt_min hrad hε)
@@ -78,12 +81,12 @@ theorem exists_signed_angular_jet_host_neighborhood {r : ℕ} (hr : 4 ≤ r)
       han,fun w hw => hsg _ (hg (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hw).trans_lt hlt))),
       hc,fun Q hQ w hw => hf Q hQ w (hball hw)⟩
   · rintro O hO ⟨x,hx,hxu,hxa⟩ Q hQ
-    obtain ⟨p,hp,hpG,hpA,hv⟩ := hquad (O ∩ V') (hO.inter hV') ⟨x,⟨hx,hxu.1⟩,hxu.2,hxa⟩ Q hQ
-    exact ⟨p,hp.1,⟨hp.2,hpG⟩,hpA,hv⟩
+    obtain ⟨p,hp,hv⟩ := hquad (O ∩ V') (hO.inter hV') ⟨x,⟨hx,hxu.1⟩,hxu.2,hxa⟩ Q hQ
+    exact ⟨p,⟨hp.1.1,⟨hp.1.2,hp.2.1⟩,hp.2.2⟩,hv⟩
   · rintro O T hO hT ⟨x,hx,hxu,hxa⟩ ⟨y,hy,hyu,hya⟩ B hB
-    obtain ⟨p,hp,hpG,hpA,q,hq,hqG,hqA,hv⟩ := hpair (O ∩ V') (T ∩ V') (hO.inter hV') (hT.inter hV')
+    obtain ⟨p,hp,q,hq,hv⟩ := hpair (O ∩ V') (T ∩ V') (hO.inter hV') (hT.inter hV')
       ⟨x,⟨hx,hxu.1⟩,hxu.2,hxa⟩ ⟨y,⟨hy,hyu.1⟩,hyu.2,hya⟩ B hB
-    exact ⟨p,hp.1,⟨hp.2,hpG⟩,hpA,q,hq.1,⟨hq.2,hqG⟩,hqA,hv⟩
+    exact ⟨p,⟨hp.1.1,⟨hp.1.2,hp.2.1⟩,hp.2.2⟩,q,⟨hq.1.1,⟨hq.1.2,hq.2.1⟩,hq.2.2⟩,hv⟩
 
 def affineAngularSlice (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (slice : K →L[ℝ] P) :
     K →L[ℝ] StrongDual ℝ V :=
@@ -183,14 +186,18 @@ theorem exists_spectral_quadratic_host_of_rank_and_readings {r : ℕ} (hr : 4 �
     change (chart.symm (u+D (p z))).2 ∈ U at hguard
     simpa only [hang,ContinuousLinearEquiv.symm_apply_apply] using hguard
   have hrank' : finrank ℝ (mixedStressPencil j C (chart (1,slice (p z)))).ker = 2 := hang ▸ hrank
+  have atHit := hhost _ ⟨hp,hrank'⟩
   have hsg' : 0 < sign * mixedStressPencil j C (u + D (p z)) (u + D (p z)) σ := by
-    simpa only [openedKernelGraph_self] using hsg
+    obtain ⟨_,H',z',rad',_,_,_,_,radPos,_,atCenter,_,_,_,signed,_⟩ := atHit
+    rw [hang]
+    have retain := signed z' (Metric.mem_closedBall_self radPos.le)
+    simpa only [atCenter] using retain
   refine ⟨U,hU,hU₀,⟨p z,hp,?_⟩,hquad,hmix⟩
   refine ⟨right z,left z,g z,H z,q,?_⟩
   unfold OrdinarySpectralSeed
   dsimp only
   rw [← hang]
-  exact ⟨hhost _ ⟨hp,hrank'⟩,hrank,hsg',hkr,hkl,hg,hΩ,hG,
+  exact ⟨atHit,hrank,hsg',hkr,hkl,hg,hΩ,hG,
     hd,hdne,hhit,hgauss⟩
 
 end CriticalEmbedding.SignedPencils.P04
