@@ -79,20 +79,49 @@ def FixedPrefixChartPrices (upper lower P C error : ℝ) : Prop :=
     PrefixChartReadings data bank F (atlas.chart i) (U.patch i) J width pulse slopes pSlope
       (A/(base:ℝ)) upper lower C cap
 
+/-- Displacements in the physical units of the incoming graph, on every
+prefix of this very realization. The position estimate retains the
+absolute base width. -/
+def PrefixC1Displacement (fee : ℝ) : Prop :=
+  ∀ j : ℕ, (∀ x,‖(sequence₀ j).F x-F x‖≤fee*A*(base:ℝ)) ∧
+    ∀ i y,y∈U.patch i → ‖fderiv ℝ ((sequence₀ j).F ∘ ((atlas.chart i).symm : X → M)) y-
+      fderiv ℝ (F ∘ ((atlas.chart i).symm : X → M)) y‖≤fee*A
+
+private theorem first_jet_price {r : Scale} {O : Set X} {F : X → ℝ} {R : ℝ} {j : ℕ}
+    (hj : 1≤j) (h : WeightedJetBound j r O F R) : WeightedJetBound 1 r O F R :=
+  ⟨h.1,fun k hk y hy => h.2 k (hk.trans hj) y hy⟩
+
+theorem PrefixChartCollars.patch_subset_domain (i : ι) {j : ℕ} (hj : j≤m) :
+    U.patch i⊆U.domain i j := by
+  have down (k : ℕ) (hjk : j≤k) (hkm : k≤m) : U.domain i k⊆U.domain i j := by
+    induction k with
+    | zero =>
+      have z : j=0 := by omega
+      subst j
+      exact Subset.rfl
+    | succ k ih =>
+      by_cases eq : j=k+1
+      · subst j
+        exact Subset.rfl
+      · let a : Fin m := ⟨k,by omega⟩
+        exact ((U.next_inside i a).trans (U.stage_inside i a)).trans (ih (by omega) (by omega))
+  exact (U.patch_pulse i).trans ((U.pulse_domain i).trans (down m hj le_rfl))
+
 /-- The ordinary reserve, the pulse price and the upper amplitude are
 fixed before the desired terminal error or terminal/pulse ratio. -/
-theorem elect_native_preterminal_early
+theorem elect_native_preterminal_early_height
     (phase : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
     (phasePulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
     (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) :
-    ∃ P> (0:ℝ),∃ C>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
+    ∃ P> (0:ℝ),∃ C>0,∃ fee>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
       ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
         ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
         bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
         ∃ (width : Fin m → Scale) (pulse terminal : Scale),
           NativePrefixPayment U data bank F J t τ target A base width pulse terminal ∧
-          FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err := by
+          FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err ∧
+          PrefixC1Displacement U data bank F t A base width pulse fee := by
   let ph (i : ι) := (data.inChart (atlas.chart i)).phase
   let ps (i : ι) := (data.inChart (atlas.chart i)).pulsePhase
   have inverse (i : ι) := contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)
@@ -105,7 +134,10 @@ theorem elect_native_preterminal_early
       atlas.chart atlas.smoothChart U.domain U.compactStage U.domain_open U.stage_compact U.stage_inside
       U.next_inside (fun i => U.domain_target i 0) sm U.pulse U.pulse_compact U.pulse_domain sp
       U.patch U.patch_open U.patch_pulse U.covers upper lower R hl hR
-  refine ⟨P,hP,C,hC,amax,ha,?_⟩
+  obtain ⟨fee,hfee,close⟩ := exists_finite_history_c1_closeness (dv:=criticalDim n) (k:=k)
+    ph ps atlas.chart U.domain U.compactStage U.domain_open U.stage_compact U.stage_inside U.next_inside
+    sm U.pulse U.pulse_compact U.pulse_domain sp U.patch U.patch_open U.patch_pulse U.covers upper lower R P hl hR hP.le
+  refine ⟨P,hP,C,hC,fee,hfee,amax,ha,?_⟩
   intro target goal τ tau
   obtain ⟨t,ht,error,he,install⟩ := all target τ goal tau.1 tau.2
   refine ⟨t,ht,error,he,?_⟩
@@ -147,8 +179,25 @@ theorem elect_native_preterminal_early
         simpa only [realize,if_neg (Nat.not_succ_le_self m)] using (gap y hy).2
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using inventory
     exact ⟨small,by simpa only [ordinary,pulseSlope] using chartRead⟩
+  have nativeCost := close J A error hA.1 (hA.2.trans (min_le_left _ _)) data
+    (fun _ => rfl) (fun _ => rfl) bank F base r p hbase (fun i => (steps i).2) pulseStepBound
+  have cost := nativeCost (by
+    intro i
+    obtain ⟨beg,weight,pulseSmooth,pulseBound,_⟩ := start i
+    obtain ⟨⟨before,after,stage,_⟩,_,_⟩ := paid i
+    have firstOrd : 1≤ordinaryGrade J m 0 := by unfold ordinaryGrade; omega
+    have firstPulse : 1≤J+3 := by omega
+    refine ⟨fun j => ⟨(beg.amplitude j).1,first_jet_price firstOrd (beg.amplitude j).2⟩,
+      fun j => ⟨(weight j).1,first_jet_price firstPulse (weight j).2⟩,
+      pulseSmooth,first_jet_price firstPulse pulseBound,stage,?_⟩
+    intro j hj
+    by_cases early : j≤m
+    · exact ((before j early).map_eq).mono (U.patch_subset_domain i early)
+    · have last : j=m+1 := by omega
+      subst j
+      exact after.map_eq)
   refine ⟨r,p,e,⟨hr,hp,htm,divides,(fun i => (steps i).2),pulseStepBound,down,down.trans pb,?_,?_,?_,?_,upper,lower,hl,C,hC,cap,allCharts⟩,
-    ?_,cap,allCharts⟩
+    ⟨?_,cap,allCharts⟩,?_⟩
   · simpa only [←ordinary,←pulseSlope] using smooth
   · simpa only [←ordinary,←pulseSlope] using doors
   · simpa only [←ordinary,←pulseSlope] using carried
@@ -157,6 +206,32 @@ theorem elect_native_preterminal_early
       (atlas.chart i) (U.patch i) J target (L*(e:ℝ)) (paid i).2.2
     simpa only [ordinary,pulseSlope,termSlope] using price
   · exact fun i => (paid i).1.2.2.1
+
+  · intro j
+    simpa only [←ordinary,←pulseSlope] using cost j
+
+/-- The same stage prices with the position estimate omitted. -/
+theorem elect_native_preterminal_early
+    (phase : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
+    (phasePulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
+    (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) :
+    ∃ P> (0:ℝ),∃ C>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
+      ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
+        ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
+        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+        PrefixInitialData U data bank F J A base upper lower R err →
+        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+          NativePrefixPayment U data bank F J t τ target A base width pulse terminal ∧
+          FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err := by
+  obtain ⟨P,hP,C,hC,fee,hfee,amax,ha,run⟩ :=
+    elect_native_preterminal_early_height U data J phase phasePulse upper lower R hl hR
+  refine ⟨P,hP,C,hC,amax,ha,?_⟩
+  intro target goal τ ht
+  obtain ⟨t,ratios,err,positive,purchase⟩ := run target goal τ ht
+  refine ⟨t,ratios,err,positive,?_⟩
+  intro A hA bank F valid base radius starts
+  obtain ⟨r,p,e,paid,fixed,_⟩ := purchase A hA bank F valid base radius starts
+  exact ⟨r,p,e,paid,fixed⟩
 
 /-- The ratios and the start tolerance are fixed before an amplitude,
 a bank, a placement or an absolute base radius is given. -/

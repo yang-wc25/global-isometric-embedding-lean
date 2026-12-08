@@ -331,7 +331,8 @@ theorem elect_funded_homogeneous (hn : 0 < n) (htail : fundedInertiaThreshold C 
         ((finiteJetField_contMDiff A v _).mdifferentiableAt (by simp))] at hactual
     change Q (mvfderiv I (affineGlobalField A zeroField v (joint i)) x +
       mvfderiv I (affineGlobalField A zeroField v (joint j)) x) = 0
-    simpa only [hz] using hactual
+    simp only [hz, joint, Function.Embedding.trans_apply]
+    exact hactual
 
 end Election
 
@@ -347,7 +348,8 @@ private theorem finiteForms (n : ℕ) : FiniteDimensional ℝ (QuadraticForm ℝ
     intro Q R eq
     exact QuadraticMap.polarBilin_injective (isUnit_iff_ne_zero.mpr (by norm_num : (2 : ℝ) ≠ 0))
       (show Q.polarBilin=R.polarBilin from eq)
-  exact FiniteDimensional.of_injective L inj
+  let finite := Module.Finite.of_injective (f := L) inj
+  exact finite
 
 private def formCoordinates (n : ℕ) : QuadraticForm ℝ (Fin n → ℝ) ≃ₗ[ℝ]
     (Fin (Module.finrank ℝ (QuadraticForm ℝ (Fin n → ℝ))) → ℝ) := by

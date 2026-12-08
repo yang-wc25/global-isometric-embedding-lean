@@ -186,7 +186,8 @@ theorem fundedNamedPotential_eq (pos : 0 < n) (axis : ScoreAxes V U ≃ Fin (n/2
   · rw [namedPotential,dif_pos hi]
     rcases h : name i with (a | (edge | iso)) | ⟨a,j⟩
     · simp only [fundedProtectedRecipe,restoredScalarList,h,scalar,rewrittenFundedScalar,fundedOldPotential]
-      rw [physical_free_scalar] <;> rfl
+      have point := (hpoint (show RetainedPlanePoint n from a)).symm
+      simpa only [G,PhysicalVertices,FullVertex,count,groupCount] using point
     · simp only [fundedProtectedRecipe,restoredScalarList,h,scalar,edgeScalar,fundedOldPotential,Pi.add_apply,
         Pi.sub_apply,Pi.smul_apply,smul_eq_mul,Pi.mul_apply,lineValue_eq,← hpoint]
       rfl

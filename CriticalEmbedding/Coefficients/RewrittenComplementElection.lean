@@ -4,12 +4,14 @@ import CriticalEmbedding.Coefficients.RewrittenBankCores
 material columns of the old-edge rewrite, at a fixed numerical parameter. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
 open Matrix Set Function Manifold Filter MeasureTheory Incidence Incidence.OldRows Incidence.OldClassification
   Incidence.FundedBaseline Incidence.MasterGroup Incidence.BaselineBlocks Incidence.FundedInventory
-  Incidence.SharpBaseline Incidence.FundedGraph Incidence.PhysicalRegister Incidence.RegisteredShort Continuation
+  Incidence.SharpBaseline Incidence.FundedGraph Incidence.PhysicalRegister Incidence.RegisteredShort
+  Incidence.LargeSupport Continuation
 open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
 
 section Complement
@@ -39,7 +41,7 @@ private theorem fillWithFrozen {L : Type*} [Fintype L] (P : Matrix L V ℝ)
   by_cases h : freeze
   · refine ⟨F,?_,fun _ => rfl⟩
     ext j
-    exact (he h).false j
+    exact ((he h).false j).elim
   obtain ⟨X,hX⟩ := fillRegister P hp Y
   exact ⟨X,hX,fun hf => (h hf).elim⟩
 
@@ -96,8 +98,14 @@ theorem frozen_and_away_surjective (a : Fin 2) (ord : Fin v ≃ RegisteredNames 
     change raw (if a = 0 then Sum.inl ((Fintype.equivFin V).symm j)
       else Sum.inr (Sum.inl ((Fintype.equivFin V).symm j))) i = F i j
     by_cases h : a = 0
-    · simp [h,raw,hfixL h,fix]
-    · simp [h,raw,hfixR h,fix]
+    · rw [if_pos h]
+      change X ((Fintype.equivFin V).symm j) i = F i j
+      rw [hfixL h]
+      exact congrArg (F i) ((Fintype.equivFin V).apply_symm_apply j)
+    · rw [if_neg h]
+      change Y' ((Fintype.equivFin V).symm j) i = F i j
+      rw [hfixR h]
+      exact congrArg (F i) ((Fintype.equivFin V).apply_symm_apply j)
   · funext k j
     change registeredSampleMap n OL OR old left right raw (g j) k = Y k j
     rw [registeredSampleMap_apply]
@@ -145,7 +153,9 @@ theorem ae_frozen_complement_columns (ord : Fin v ≃ RegisteredNames O A B J)
     intro z hz
     have h := (hm.contDiffAt ((isOpen_univ.prod hT).mem_nhds hz)).differentiableAt (by simp)
     have hs : DifferentiableAt ℝ (fun t => F (t,z.2)) z.1 :=
-      h.comp z.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
+      DifferentiableAt.comp (f := fun t : Fin p → ℝ => (t,z.2)) (g := F) z.1 h
+        (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
+    change Surjective (fderiv ℝ (read u ∘ fun t : Fin p → ℝ => F (t,z.2)) z.1)
     rw [((read u).hasFDerivAt.comp z.1 hs.hasFDerivAt).fderiv]
     exact hC.comp (hder z.1 z.2 hz.2)
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp (measure_iUnion_null hnull)] with t ht
@@ -168,6 +178,44 @@ variable {I₀ V U M E H : Type*} [Fintype I₀] [Fintype V] [Fintype U] {q n v 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
+private theorem padded_square_enumeration {A B : Type*} [Fintype B] {i₁ i₂ : Fintype A}
+    (e : A ↪ B) {S T : Matrix A A ℝ} (same : S=T) :
+    (letI : Fintype A := i₁; paddedSquare e S)=
+      (letI : Fintype A := i₂; paddedSquare e T) := by
+  cases Subsingleton.elim i₁ i₂
+  cases same
+  rfl
+
+private theorem actual_zero_enumeration {A : Type*} {i₁ i₂ : Fintype A} {a q : ℕ}
+    {P Q : Matrix (Fin a) A ℝ} {B D : Fin q → Matrix A A ℝ}
+    (firsts : P=Q) (rows : B=D) (u : Fin q → ℝ) :
+    combination (@actualRows A i₁ a q P B) u=0 ↔
+      combination (@actualRows A i₂ a q Q D) u=0 := by
+  cases Subsingleton.elim i₁ i₂
+  cases firsts
+  cases rows
+  rfl
+
+private theorem evaluate_zero_enumeration {A : Type*} {i₁ i₂ : Fintype A} {a : ℕ}
+    {P Q : Matrix (Fin a) A ℝ} {S T : Matrix A A ℝ} (firsts : P=Q) (matrix : S=T) :
+    (letI : Fintype A := i₁; evaluate P S=0) ↔
+      (letI : Fintype A := i₂; evaluate Q T=0) := by
+  cases Subsingleton.elim i₁ i₂
+  cases firsts
+  cases matrix
+  rfl
+
+private theorem square_rank_enumeration {A : Type*} {i₁ i₂ : Fintype A}
+    {S T : Matrix A A ℝ} (matrix : S=T) :
+    (letI : Fintype A := i₁; S.rank)=(letI : Fintype A := i₂; T.rank) := by
+  cases Subsingleton.elim i₁ i₂
+  cases matrix
+  rfl
+
+private theorem away_from_other_bank {W : Type*} (a d : Fin 2) (hne : d ≠ a) (k : Bank n) :
+    awayFromBank a (channel (.inr (d,k) : PhysicalVertices n W)) := by
+  fin_cases d <;> fin_cases a <;> simp_all [channel,awayFromBank]
+
 /-- Removing the paid positions of one bank removes all its genuine
 private and public columns. Old rows and fallback coordinates stay in
 the complementary vertex set even after moving a line into the isolates. -/
@@ -180,8 +228,14 @@ theorem complement_column_zero (pos : 0 < n)
     let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
     ∀ j : Bank n, (paddedSquare f (combination B u)).col (.inr (a,j)) = 0 := by
   intro names B f j
-  rw [padded_funded_combination]
+  let R := fun i : Fin q => Funded.covectorSquare
+    (tableFirst layout en (old c) (fallback c) (ambientName o (names i)))
+  have padded : paddedSquare f (combination B u) = combination R u :=
+    (padded_square_enumeration f rfl).trans
+      (padded_funded_combination (m := colors n) layout en c o names u)
   funext k
+  change paddedSquare f (combination B u) k (.inr (a,j)) = 0
+  apply (congrFun (congrFun padded k) (.inr (a,j))).trans
   change (∑ i, u i • _) k (.inr (a,j)) = 0
   rw [Matrix.sum_apply]
   apply Finset.sum_eq_zero
@@ -222,9 +276,18 @@ theorem complementary_reduced_zero (hn : 9 ≤ n) (pos : 0 < n)
   let Z := Y.submatrix e e
   let support := Phase1Check.nonzeroColumns Z
   obtain ⟨whole,hdeg,hs,_⟩ := rewritten_row_graph hn pos e l r hl hr en c hc name o
+  have registered : rewrittenRegisteredMatrix layout en c name o e u=Z := by
+    unfold rewrittenRegisteredMatrix
+    apply congrArg (fun H : Matrix (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))) _ ℝ =>
+      H.submatrix e e)
+    exact padded_square_enumeration f rfl
+  have hsym : Z.IsSymm := by rw [← registered]; exact (hs u).1
+  have hsupport (i j : Fin v) (hj : j ∉ whole i) : Z i j=0 := by
+    rw [← registered]
+    exact (hs u).2 i j hj
   have hZrank : Z.rank ≤ 2 := (Y.rank_submatrix e e).le.trans ((paddedSquare_rank f D).le.trans hrank)
   have hcard : support.card ≤ 2*(Δ+1) :=
-    (Phase1Check.nonzeroColumnCardBound Z (hs u).1 whole (hs u).2 hdeg).trans (Nat.mul_le_mul_right _ hZrank)
+    (Phase1Check.nonzeroColumnCardBound Z hsym whole hsupport hdeg).trans (Nat.mul_le_mul_right _ hZrank)
   have haway (j : Fin v) (hj : j ∈ support) : awayFromBank a (channel (e j)) := by
     have nz : Z.col j ≠ 0 := (Finset.mem_filter.mp hj).2
     cases he : e j with
@@ -241,10 +304,10 @@ theorem complementary_reduced_zero (hn : 9 ≤ n) (pos : 0 < n)
         change Y (e i) (e j) = 0
         rw [he]
         exact congrFun hcol (e i)
-      fin_cases d <;> fin_cases a <;> simp_all [channel,awayFromBank]
+      exact away_from_other_bank a d hne k
   have hgram : (P.submatrix id e)*Z*(P.submatrix id e).transpose = 0 :=
     (congruence_reindex e P Y).trans ((evaluate_paddedSquare f P D).trans hzero)
-  have hz : Z = 0 := sparseGram_injectiveOnSupport (P.submatrix id e) Z (hs u).1 support (by
+  have hz : Z = 0 := sparseGram_injectiveOnSupport (P.submatrix id e) Z hsym support (by
     intro j hj
     by_contra h
     exact hj (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)) (hreg support hcard haway) hgram
@@ -381,19 +444,25 @@ theorem ae_funded_complements_on_bankLoss (pos : 0 < n) (hn : 9 ≤ n)
   let D := combination B u
   have sym : D.IsSymm := by
     ext i j
-    simp only [D,B,fundedSquares,combination,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
+    change (∑ s,u s • B s) j i = (∑ s,u s • B s) i j
+    simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
     exact Finset.sum_congr rfl fun s _ => congrArg (fun m => u s*m) (mul_comm _ _)
-  have actual := (scalar_square_relation layout c G ρ sf supply θ bank prog hG
+  have physical := (scalar_square_relation layout c G ρ sf supply θ bank prog hG
     (fun i => hrw _) hθ (fun _ _ => hrw _) hpos name x β u).mp hsum
+  have actual : combination (actualRows P B) u = 0 :=
+    (actual_zero_enumeration rfl rfl u).mp physical
   have hzero : evaluate P D = 0 := by
-    simpa only [D,B,evaluate,actualRows,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using actual
+    simpa only [D,evaluate,actualRows,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using actual
   have hz : evaluate (P₁.submatrix id f) D = 0 :=
     (evaluate_on_columns _ _ D sym (fun i hi => col i (funded_columns_live layout en (keptScale c o)
       (name.trans (fullEquiv o)) u hi))).trans hzero
   have hshort : unrelatedCount (ordinarySlots name) u ≤ 3*n := by
     by_contra! h
     exact hlong u h hsum
-  exact complementary_reduced_zero hn pos e l r hl hr en c hc name o a P₁ u huv hsample (tests.1 u hshort hz) hz
+  have rank : D.rank ≤ 2 := (square_rank_enumeration rfl).trans_le
+    (tests.1 u hshort ((evaluate_zero_enumeration rfl rfl).mp hz))
+  exact complementary_reduced_zero hn pos e l r hl hr en c hc name o a P₁ u huv hsample
+    ((square_rank_enumeration rfl).trans_le rank) ((evaluate_zero_enumeration rfl rfl).mp hz)
 
 #print axioms ae_funded_complements_on_bankLoss
 

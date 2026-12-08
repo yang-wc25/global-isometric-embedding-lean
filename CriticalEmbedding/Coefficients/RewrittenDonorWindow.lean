@@ -129,7 +129,9 @@ theorem physicalDonorCover_scale (F : Fin q → M → ℝ) (hf : ∀ i, ContMDif
     calc
       η * a lo ^ 2 ≤ η * |v k| := mul_le_mul_of_nonneg_left hmax' hη.le
       _ ≤ |v (target s)| := hsu
-      _ = |w (target s)| * a (target s)^2 := by rw [v,abs_mul,abs_of_pos (pos _)]
+      _ = |w (target s)| * a (target s)^2 := by
+        change |w (target s) * a (target s)^2|=_
+        rw [abs_mul,abs_of_pos (pos _)]
       _ ≤ |w (target s)| * a hi ^ 2 := mul_le_mul_of_nonneg_left (hh _ (Finset.mem_univ _)) (abs_nonneg _)
   · exact ⟨1,by norm_num,fun _ _ _ ⟨j,_⟩ _ => (hq ⟨j⟩).elim⟩
 

@@ -78,9 +78,12 @@ theorem complement_on_tube (pos : 0 < n) (layout : Fin 2 → Layout (Fin (count 
     have hφ : ContMDiff I 𝓘(ℝ,ℝ) ∞ φ := linearMaterialPotential_smooth _ _ (fun j => hG (.inr (d,j)))
     have hf := (cutoff_rewrite_first_jet_at_zero (hφ.mdifferentiableAt (by simp)) ((hθ d).mdifferentiableAt (by simp))
       ((hb d j).mdifferentiableAt (by simp)) (hpos d) hzero).2
-    change (mvfderiv I (φ + θ d * bank d j) x).toLinearMap.smulRight _ =
-      (mvfderiv I (φ + 0 * bank d j) x).toLinearMap.smulRight _
-    simp only [zero_mul,add_zero,hf]
+    have first : intrinsicScalarFirst (I := I) (scalar layout c G ρ sup θ bank (.inr (d,j))) x =
+        intrinsicScalarFirst (I := I) (scalar layout c G ρ sup 0 bank (.inr (d,j))) x := by
+      change (mvfderiv I (φ + θ d * bank d j) x).toLinearMap =
+        (mvfderiv I (φ + 0 * bank d j) x).toLinearMap
+      simp only [zero_mul,add_zero,hf]
+    exact congrArg (fun A : TangentSpace I x →ₗ[ℝ] ℝ => A.smulRight A) first
 
 /-- A whole parameter section, with both bank loss loci, a separated
 old program and every later bank neighborhood. The global scalar
@@ -145,7 +148,8 @@ theorem ae_full_rewritten_corank (pos : 0 < n) (hn : 12 ≤ n) (hq : f+1 = (n-1)
         (z : M) (t,extChartAt I (z : M) x) (basicInput n I₀ U a i) k).rank = Fintype.card V := by
     have hout : x ∉ K a := by
       intro h
-      exact zero_ne_one (ha.symm.trans (interior_subset (tubes.core a h)))
+      have plateau : x ∈ ({y : M | θ a y = 1} : Set M) := interior_subset (tubes.core a h)
+      exact zero_ne_one (ha.symm.trans plateau)
     have h := (bankLoss_chart_iff pos atlas coords f₀ hf b (z : M) x hx t a).not.mp hout
     exact le_antisymm (Matrix.rank_le_card_width _) (le_of_not_gt h)
   exact material_corank_at pos (by omega) l r hl hr c hc name (num u) hw ρ sf θ

@@ -656,6 +656,11 @@ import CriticalEmbedding.Coefficients.NativeElectedBlockProgram
 import CriticalEmbedding.Coefficients.NativeInstalledBlockElection
 import CriticalEmbedding.Coefficients.NativeGaussianBufferedRooms
 import CriticalEmbedding.Coefficients.NativeOriginalOrdinaryOpening
+import CriticalEmbedding.Coefficients.NativeOrdinaryGaussianReadings
+import CriticalEmbedding.Coefficients.NativeGaussianCrossingRows
+import CriticalEmbedding.Coefficients.NativeGaussianInstalledBlocks
+import CriticalEmbedding.Coefficients.NativeOriginalMetricBlocks
+import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 
 /-!
 # Incidence and coefficient mainline
