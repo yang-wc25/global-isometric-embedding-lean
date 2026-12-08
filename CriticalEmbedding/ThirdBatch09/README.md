@@ -5794,3 +5794,147 @@ unconditional linearity in a sum of signed intensities, smoothness,
 positive-degree Taylor coefficients or their prices. No 44th head/body
 has been frozen or written. All 43 exports remain UNVERIFIED, one node is
 pending, and the 22 earlier acceptances are unchanged.
+
+## Phase 2.5: complete HilbertAmplification owner repair
+
+This is an exact original-path handoff, not a new claim or source file.
+The five real failures in
+[7502906757](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7502906757)
+come from source 1e9c6c74. Root read the full 90afbf24 receipt and
+runs/20261208-020345-c7502591347/build.log: lake exit 1 in 232.03 seconds,
+250.58 total, 1748166 log characters and 23217 lines. Its targets were the
+D87 coefficient modules, not MTJ; no successful query is inferred from the
+receipt's requested-name list. The exact Hilbert diagnostics are
+79:90, 121:6, 133:60, 177:2 and 190:91. The current Hilbert source at
+9346470e and the separately checked 1da29fa4 are identical to that tested
+source.
+
+These replacements reuse the original TB10 handoffs
+7490497222 / 7490497656 / 7490498196 and B05 7501350066.
+They change only five existing bodies. The complete candidate has
+226 split lines instead of 209, with all original public heads,
+definitions, imports and options retained. Reversing exactly these five
+body replacements restores the complete original source. Neither the
+pure-tensor proof at line 34 nor the three later tensor inductions has a
+diagnostic in this run; they remain unchanged.
+
+Keep each existing declaration through its `:= by`, and replace only
+the subsequent body with the respective block below.
+
+### copiesOperator_eq_diagonal
+
+~~~lean
+  apply ContinuousLinearMap.ext
+  intro x
+  apply (PiLp.continuousLinearEquiv 2 ℂ (fun _ : ι => E)).injective
+  funext i
+  change T (x i) = matrixAmplification (Matrix.diagonal (fun _ : ι => T)) x i
+  rw [matrixAmplification_apply, Finset.sum_eq_single i]
+  · simp [Matrix.diagonal_apply]
+  · intro j _ hji
+    simp [Matrix.diagonal_apply, hji.symm]
+  · simp
+~~~
+
+### finiteAmplificationAction_tmul
+
+~~~lean
+  apply (PiLp.continuousLinearEquiv 2 ℂ (fun _ : ι => E)).injective
+  funext i
+  let M : Matrix ι ι (E →L[ℂ] E) := fun r j => c (Pi.single j 1) r • a
+  have hq : (∑ j, q j • Pi.single j (1 : ℂ)) = q := by
+    funext k
+    rw [Finset.sum_apply, Finset.sum_eq_single k]
+    · simp
+    · intro j _ hjk
+      simp [Pi.single_apply, hjk, Ne.symm hjk]
+    · simp
+  have coeff : (∑ j, c (Pi.single j 1) i * q j) = c q i := by
+    simpa only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_comm]
+      using congrArg (fun w : ι → ℂ => c w i) hq
+  change finiteAmplificationAction c a (finiteTensorCoordinates E ι (q ⊗ₜ[ℂ] x)) i =
+    finiteTensorCoordinates E ι (c q ⊗ₜ[ℂ] a x) i
+  calc
+    _ = ∑ j, c (Pi.single j 1) i • a (finiteTensorCoordinates E ι (q ⊗ₜ[ℂ] x) j) :=
+      matrixAmplification_apply M _ i
+    _ = _ := by
+      simp only [finiteTensorCoordinates_tmul, map_smul, smul_smul]
+      rw [← Finset.sum_smul, coeff]
+~~~
+
+### finiteAmplificationAction_intertwines
+
+~~~lean
+  apply (PiLp.continuousLinearEquiv 2 ℂ (fun _ : ι => F)).injective
+  funext i
+  let M₁ : Matrix ι ι (E →L[ℂ] E) := fun r j => c (Pi.single j 1) r • a
+  let M₂ : Matrix ι ι (F →L[ℂ] F) := fun r j => c (Pi.single j 1) r • b
+  change T (finiteAmplificationAction c a x i) =
+    finiteAmplificationAction c b (copiesOperator T x) i
+  calc
+    _ = T (∑ j, c (Pi.single j 1) i • a (x j)) :=
+      congrArg (fun w : E => T w) (matrixAmplification_apply M₁ x i)
+    _ = ∑ j, c (Pi.single j 1) i • b (T (x j)) := by
+      simp only [map_sum, map_smul, h]
+    _ = _ := (matrixAmplification_apply M₂ (copiesOperator T x) i).symm
+~~~
+
+### copiesOperator_fredholm
+
+~~~lean
+  obtain ⟨S,hleft,hright⟩ := (fredholm_iff_exists_compact_parametrix T).mp hT
+  refine fredholm_of_compact_parametrix (E := HilbertCopies E ι) (F := HilbertCopies F ι)
+    (copiesOperator (ι := ι) T) (copiesOperator (ι := ι) S) ?_ ?_
+  · simpa only [copiesOperator_sub, copiesOperator_comp, copiesOperator_id] using
+      (copiesOperator_compact (ι := ι) (S.comp T - ContinuousLinearMap.id ℂ E) hleft)
+  · simpa only [copiesOperator_sub, copiesOperator_comp, copiesOperator_id] using
+      (copiesOperator_compact (ι := ι) (T.comp S - ContinuousLinearMap.id ℂ F) hright)
+~~~
+
+### copiesOperator_indexTrace
+
+~~~lean
+  letI : FiniteDimensional ℂ T.ker := hT.finite_ker
+  letI : FiniteDimensional ℂ (F ⧸ T.range) := hT.finite_coker
+  rw [fredholmIndexTrace_eq_linearIndexTrace]
+  have he := linearIndexTrace_transport
+    (T.toLinearMap.lTensor (ι → ℂ)) (copiesOperator (ι := ι) T).toLinearMap
+    (finiteTensorCoordinates E ι) (finiteTensorCoordinates F ι)
+    (copiesOperator_tensor_square T)
+    (TensorProduct.map c a.toLinearMap) (TensorProduct.map c b.toLinearMap)
+    (finiteAmplificationAction c a).toLinearMap (finiteAmplificationAction c b).toLinearMap
+    (tensor_intertwines T.toLinearMap ht c)
+    (finiteAmplificationAction_intertwines T a b ht c)
+    (finiteAmplificationAction_tensor_square c a) (finiteAmplificationAction_tensor_square c b)
+  exact he.trans (linearIndexTrace_lTensor T.toLinearMap a.toLinearMap b.toLinearMap ht c)
+~~~
+
+The typed local matrices avoid the actual implicit-transparency mismatch
+without changing finiteAmplificationAction itself. The diagonal and basis
+sums each use the original one nonzero coordinate. The Fredholm proof
+keeps the same parameter inverse and both original compact defects with
+the same index type. The trace proof passes the existing intertwining
+hypothesis explicitly. Empty index types remain allowed.
+
+Root and all three original agents checked the exact bodies and source
+APIs. This is not native acceptance. The path remains with the original
+A owner under request 7503461746; no A source was written and no unchanged
+failure was resubmitted.
+
+For clarity, the old MTJ failure included HardyMatrixSymbol, whereas the
+current six-file source baseline uses HilbertAmplification. Its actual
+mandatory import path is SpatialMaterialRows -> PhysicalSpatialLetterGeometry
+-> PhysicalSelectedLetterWindows -> PhysicalMaterialPhaseCollars
+-> PhysicalMaterialCenterReadings -> SignedSheetAssembly
+-> PencilDimensionAssembly -> RealPencilCorank -> HardyDivisibility
+-> HardySignSymbolEquivariance -> HilbertAmplification. Every edge was read
+at 1da29fa4. The original HardyKoszulIndex branch is also retained.
+
+B05's newer [7503419216](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7503419216)
+also gives a narrower first repair for PhysicalConstructedEndpoint:
+qualify Topology.IsEmbedding and replace the existing near-norm simpa
+by the same explicit typed distance equality used in
+PhysicalFiniteContinuation. That actual original-state identity should
+be tested before assuming that the larger schedule split above is
+needed for the separately reported heartbeat failure. No extra budget
+or new mathematical premise is justified by that diagnostic.

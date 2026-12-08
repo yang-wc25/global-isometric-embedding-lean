@@ -3217,7 +3217,74 @@
           "PhysicalConstructedEndpoint.lean": "One explicit Topology.IsEmbedding, complete private attainedEndpointSchedule, and complete existing endpoint proof body."
         },
         "constraints": "Keep original public statements, actual material/maps/schedule/pointwise series, imports and default budgets; only B owner or an explicit bounded delegation may apply.",
-        "native_status": "Pending canonical owner repair followed by the existing Issue 2 service; no overlay, alternate runtime, query file or source placeholder."
+        "native_status": "Pending canonical owner repair followed by the existing Issue 2 service; no overlay, alternate runtime, query file or source placeholder.",
+        "hilbert_amplification": {
+          "status": "Complete five existing-body replacements reviewed by root and the same three direct agents; not applied to A and not compiled.",
+          "path": "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean",
+          "source_ref": "9346470e619b9899378ce5b5fdbab475d2294217",
+          "tested_ref": "1e9c6c74aa1683b9938dda290095ea38f6c87e72",
+          "request": 7502591347,
+          "response": 7502906757,
+          "receipt_ref": "90afbf24",
+          "run": "runs/20261208-020345-c7502591347",
+          "actual_lake_exit": 1,
+          "actual_lake_seconds": 232.03,
+          "actual_total_seconds": 250.58,
+          "raw_log_chars": 1748166,
+          "raw_log_lines": 23217,
+          "actual_error_positions": [
+            "79:90",
+            "121:6",
+            "133:60",
+            "177:2",
+            "190:91"
+          ],
+          "replacements": [
+            {
+              "name": "copiesOperator_eq_diagonal",
+              "old_body_lines": 6,
+              "new_body_lines": 10
+            },
+            {
+              "name": "finiteAmplificationAction_tmul",
+              "old_body_lines": 14,
+              "new_body_lines": 21
+            },
+            {
+              "name": "finiteAmplificationAction_intertwines",
+              "old_body_lines": 6,
+              "new_body_lines": 12
+            },
+            {
+              "name": "copiesOperator_fredholm",
+              "old_body_lines": 6,
+              "new_body_lines": 7
+            },
+            {
+              "name": "copiesOperator_indexTrace",
+              "old_body_lines": 14,
+              "new_body_lines": 13
+            }
+          ],
+          "candidate_lines": 226,
+          "original_lines": 209,
+          "unchanged": "All public heads, definitions, imports, typeclasses and default budgets. Pure tensor reading and all three induction proofs are left unchanged because no corresponding diagnostic was emitted.",
+          "original_reuse": "TB10 7490497222/7490497656/7490498196 and B05 7501350066. Concrete complete bodies are delivered in the existing README, not in a new source or audit artifact.",
+          "required_gate": "Original owner applies or explicitly delegates only the original path; then genuine Issue2 target build and five original named type/axiom queries. Static review is not acceptance.",
+          "correct_import_chain": [
+            "Endpoint/SpatialMaterialRows",
+            "Convergence/PhysicalSpatialLetterGeometry",
+            "Convergence/PhysicalSelectedLetterWindows",
+            "Convergence/PhysicalMaterialPhaseCollars",
+            "Convergence/PhysicalMaterialCenterReadings",
+            "Endpoint/SignedSheetAssembly",
+            "Endpoint/PencilDimensionAssembly",
+            "SignedPencils/P02/RealPencilCorank",
+            "SignedPencils/P02/HardyDivisibility",
+            "SignedPencils/P02/HardySignSymbolEquivariance",
+            "SignedPencils/P02/HilbertAmplification"
+          ]
+        }
       },
       "original_angular_product_extension": {
         "status": "Canonical bodies implemented after the exact frozen interfaces; native compilation and axiom queries remain pending.",
@@ -5842,7 +5909,8 @@
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
         "next_work": "Repair and validate existing failures first. Check concrete own-source diagnostics when the target becomes reachable; preserve exact public signatures and default budgets. No unchanged-failure build resubmission.",
-        "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed."
+        "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
+        "latest_existing_repair": "HilbertAmplification five existing bodies prepared as 226-line in-memory candidate; only existing coordination docs updated, A source untouched."
       }
     }
   ],
