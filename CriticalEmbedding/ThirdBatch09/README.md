@@ -2,7 +2,7 @@
 
 ## Current verified boundary
 
-Canonical MTJ44 remains UNVERIFIED. The single request7519697041 at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5 ended in SERVICE ERROR7520030299: worker3 outer exit1/TimeoutExpired720; no normal Lake/query receipt, execution UNKNOWN, zero accepted declarations. Archive d3d7f6ff/runs481 contains no request run. No unchanged retry. Earlier Sparse PASS7519336536 accepts only its own3 names. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. MTJ source86d87585/44 is unchanged, old43 public heads preserved; earlier22 accepted/30nodes frozen. Non-main81ba source adoption and consumer fragments remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.
+Canonical MTJ44 remains UNVERIFIED. This commit repairs only two existing proof bodies: explicit Filter.inter_mem for the same three neighborhoods and Filter.mem_of_superset for the same inverse-chart germ. All44 public declarations, imports, options and witnesses remain unchanged; no new native request has been made for the repaired source. Last own request7519697041 at1fbd/old86d87585 ended in SERVICE ERROR7520030299, outer timeout720 with Lean/query execution UNKNOWN and no archived run at d3d7f6ff. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,0/43queries. Separate late external FAIL7520434090/7520437713 are normal old-source runs, not MTJ results. Earlier22 acceptances and30nodes frozen. Source-level807 adoption and foreign repair candidates remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.
 
 Current owned writes are exactly CriticalEmbedding/Endpoint/MaterialTargetJets.lean, CriticalEmbedding/ThirdBatch09/README.md and CriticalEmbedding/ThirdBatch09/dependencies.json. Older local blueprint/reuse/audit notes are historical; they are not extra current write claims. This window refines the existing shared DAG under the current Phase2.5 build-first directive and preserves all original owners.
 
@@ -13164,6 +13164,138 @@ Set meanMovement0 at least(g+3)*the final mean0.coefficient and meanError0 at le
 **Upstream native context.** The complete B05 raw at d3d7f6ff/runs/20261208-141556-c7519742255 reports a real lake failure at1fbd:281.15s/exit1,total299.9s, failures NativeCoefficientInventory and RewrittenMasterRows. D already repaired the three Inventory root diagnostics at mainc71a275a and submitted its own gate7519875712; audit checked that exact patch and unchanged public heads. D/inc owns the Rows repairs. Root does not duplicate these edits or requests. Compiler-generated sorryAx in the failed Rows diagnostic is not an accepted theorem, even though the source-placeholder scan is empty.
 
 The remaining active edges are the one strengthened placement certificate, retaining the already purchased same-N row/frame/inverse projections, actual fixed-stratum joint nodes and contracted room consumers, both original error identities and estimates, and the final-book/block price inequalities. The three original direct agents continue on these complementary edges. ExactTheorem1, unconditional PrescribedMetricTarget and the full canonical native build remain OPEN.
+
+### Proof-only neighborhood repairs and late native blockers
+
+**Owned change in this commit.** MTJ's old1419-1420 projected .and twice from set-membership proofs in a neighborhood filter; old3445 projected .mono from another such proof. Both match the concrete native MeanModeAssembly diagnostics, not a conjectural mathematical defect. Root applies only the following two exact proof-body replacements. They preserve the original three neighborhood events, inverse-chart germ, all44 public declarations and every chosen witness. The two original reviewers independently checked the pinned Filter API; reversing these two replacements reproduces the entire old86d87585 source byte for byte. Source changes from274776 to274833 characters and from4779 to4780 split lines. No native success is claimed.
+
+```lean
+    Filter.inter_mem (hO.mem_nhds hx₀)
+      (Filter.inter_mem (Metric.ball_mem_nhds x₀ quarter)
+        (sectionCont.preimage_mem_nhds (Metric.ball_mem_nhds o.2 quarter)))
+```
+
+```lean
+      Filter.mem_of_superset (open₁.mem_nhds h₁) (fun p hp ↦ by
+        simp only [R,back,Function.comp_apply,d.left_inv hp.2,e.right_inv hp.1,id_eq])
+```
+
+The rest of the directed owned audit found no additional established error: the other .and/.mono receivers are valid eventual predicates or smoothness/continuity witnesses. MTJ1834-1837 uses Nat.add_zero for the supplier's actual k+offset, unlike the failed MeanModeAssembly Nat.zero_add. MTJ contains no iteratedFDeriv_const_smul_apply call. The44th export keeps the same reserve, scalar, unit and numerical lower bound. This repair changes no import or option and introduces no declaration.
+
+#### Actual late external results
+
+These are external requests, distinct from the own MTJ44 service-error ticket. Full normal receipts and raw logs were read before extracting the following information.
+
+| Request -> normal response | Tested commit | Actual lake | Requested query names | Executed query steps | Raw archive |
+| --- | --- | --- | ---: | ---: | --- |
+| 7511644294 -> FAIL7520434090 | b0244b4af05c77832c2c5ac1883612bbf3acd4d5 | 11 targets,64.95s,exit1; total101.55s | 53 | 0 | 1b3c575f190a3c39cee1599d840e3a3d356f839b/runs/20261208-143830-c7511644294 |
+| 7512109861 -> FAIL7520437713 | f9b95f42e790407d19bb9309e8b12805caffd682 | 2 targets,53.31s,exit1; total105.01s | 6 | 0 | 184d33ca232ec9590e54aa21c74701390e308f67/runs/20261208-143830-c7512109861 |
+
+The first complete log has1391004 characters/18362 split lines and reports MeanModeAssembly128/149/157/187/195, PhysicalTerminalEntry479, old Sparse93/189, and P03 FourPointRealCubicCharts269/276/304. The second has633198 characters/8777 split lines and reports only the old Sparse root failure. Both receipts have only a Lake step, empty source scan and no overlays. The53/6 names are requested names, not executed or accepted queries. The new normal reports supersede only the old execution-unknown status of these external requests.
+
+Current Sparse at main4de64e46 has blob560f356d34af6b4347a832bf52ab818cf66cd381 and is byte-for-byte identical to the independently verified PASS at1fbd. Its old delayed failure does not reopen that repair. The three other files below are still byte-for-byte identical between tested b024, main4de and mathematical81ba: MeanModeAssembly0cdbc4a8, PhysicalTerminalEntry7b7ede88, FourPointRealCubicChartsd42944b8. Original owners retain these paths; root publishes candidate text only.
+
+#### Minimal MeanModeAssembly and terminal candidates
+
+The first candidate replaces the indicated existing proof terms. It adds no hypothesis. The zero-order estimate is typed before rewriting, the neighborhood-membership proofs are passed explicitly, and the right-hand lambda of cross is reduced before replacing its actual derivative.
+
+```lean
+-- MeanModeAssembly: replace the body of the local value bound at old128.
+  have value : ‖D.position z‖ <= P := by
+    have jet₀ : ‖iteratedFDeriv ℝ 0 D.position z‖ <= P := paid () 0 (Nat.zero_le _) z hz
+    rwa [norm_iteratedFDeriv_zero] at jet₀
+
+-- At old149, keeping the original germ type:
+    Filter.mem_of_superset (D.openDomain.mem_nhds h) (fun _ hy => indicator_of_mem hy _)
+-- At old157, keeping the original surrounding congr_of_eventuallyEq:
+        (Filter.mem_of_superset (D.compact.isClosed.compl_mem_nhds off) (fun _ hx => outside hx))
+-- At old187, keeping the original normal type:
+    Filter.mem_of_superset (D.openDomain.mem_nhds hz) (fun y hy => D.normal y hy _)
+-- Replace old195:
+  dsimp only [] at cross
+  rw [placed.fderiv_eq (𝕜 := ℝ)] at cross
+```
+
+For PhysicalTerminalEntry replace only old479 with the following; retain the original halfSelf, difference and subsequent norm estimate. Explicitly typing the Pi function prevents the rewrite lemma from specializing to an unmatching lambda.
+
+```lean
+  have total : ContDiffAt ℝ k (cross + ((1/2 : ℝ) • self - debit)) z := hc.add difference
+  rw [iteratedFDeriv_const_smul_apply (a := (slope^2)⁻¹) total,
+    iteratedFDeriv_add_apply hc difference]
+```
+
+Both candidates were independently checked against the complete failure goals and Mathlib56a: Filter/Defs110, FTaylorSeries824, FDeriv/Congr258 and IteratedFDeriv/Operations228/671. They have not been executed.
+
+#### P03 default-budget candidate
+
+The concrete window's existential elimination at old276 causes the first whnf200000 timeout; the declaration at269 then reaches isDefEq200000, and304 reports its missing private constant. Move only this elimination into the existing generic assembly theorem. The original physical motion is passed as an opaque predicate until the pointwise finish is needed. This keeps the same G, all four right spaces and left bases, the same neighborhood, the same chart cover and the exact dimension equation.
+
+Replace the two private declarations at old269-298 with these two private declarations:
+
+```lean
+private theorem real_motion_chart_hit (t : FourKernelParameter W C u R L P pick a)
+    (H : Prop)
+    (hit : (∀ i, FourRowFailure W C u R L P pick β mask i (fun j => t.1 (i,j))) → H)
+    (motion : CommonRealMotion W C u R L P pick a t) :
+    FourMovedConclusion W C u R L P pick a β mask t H := by
+  obtain ⟨G,onto,dim,graph,rights,lefts⟩ := motion
+  refine ⟨G,onto,dim,graph,rights,?_⟩
+  intro fails
+  apply hit
+  intro i
+  obtain ⟨B,values⟩ := lefts i
+  exact real_row_failure_of_moved W C u R L P pick a β mask t G i (rights i) B values (fails i)
+
+private theorem assemble_four_chart_window {I T Y : Type*} [TopologicalSpace Y] [Zero Y]
+    (coord : T → Y) (bad motion : T → Prop) (moved : T → Prop → Prop)
+    (price : (d : I → ℕ) → ((s : I) → Set (Fin (d s) → ℝ)) →
+      ((s : I) → (Fin (d s) → ℝ) → Y) → Prop)
+    (charts : ∃ d O f,price d O f ∧ ∀ t,bad t → ∃ s,coord t ∈ f s '' O s)
+    (window : ∃ U : Set Y,IsOpen U ∧ 0 ∈ U ∧ ∀ t,coord t ∈ U → motion t)
+    (finish : ∀ (t : T) (H : Prop), (bad t → H) → motion t → moved t H) :
+    ∃ U d O f,IsOpen U ∧ 0 ∈ U ∧ price d O f ∧
+      ∀ t,coord t ∈ U → moved t (∃ s,coord t ∈ f s '' O s) := by
+  obtain ⟨d,O,f,cost,cover⟩ := charts
+  obtain ⟨U,opened,zero,read⟩ := window
+  exact ⟨U,d,O,f,opened,zero,cost,fun t ht =>
+    finish t (∃ s,coord t ∈ f s '' O s) (cover t) (read t ht)⟩
+```
+
+Keep the whole public fourPoint_real_cubic_bad_charts signature at old304-323. Replace only its old324-332 body with:
+
+```lean
+  exact assemble_four_chart_window (I := FourRealCubicPivots W C u R P pick β mask)
+    (realRowCoordinates (FourKernelParameter W C u R L P pick a))
+    (fun t => ∀ i,FourRowFailure W C u R L P pick β mask i (fun j => t.1 (i,j)))
+    (CommonRealMotion W C u R L P pick a)
+    (FourMovedConclusion W C u R L P pick a β mask)
+    (fun d O f => ∀ s,IsOpen (O s) ∧ ContDiffOn ℝ ∞ (f s) (O s) ∧
+      d s + (∑ i, finrank ℝ (fourFrozenRows W C u R P pick i)) + 4 =
+        4*(2*r*r) + finrank ℝ (FourKernelParameter W C u R L P pick a))
+    (fourRealFrozenRowCharts W C u R L P pick a β mask p e hschur hgeneral hbudget herase)
+    (commonRealMotion_neighborhood W C u R L P pick a hC)
+    (real_motion_chart_hit W C u R L P pick a β mask)
+```
+
+The two direct reviewers checked the binder/universe order and the exact same-G construction. This is a candidate to reduce elaboration under the unchanged default budget, not an assertion that the new proof has met that budget. No heartbeat or recursion limit is raised.
+
+#### Source adoption at807d4722 and the original joint sample
+
+Root subsequently fully read the three mathematical sources at807d472223bbdf9f8938cdeb8ad9093e2d45401a. Purchased is unchanged from81ba; Measured is blob40882cf1f274d15b61f519f9c84d6fb985654a55 (1666685 characters), Election is bloba8ca7ce1d0ae61414a7e37a3c9413223c9d06262 (1294922 characters). The two one_le_pow0 corrections are now applied at Election6020 and18094. All four API corrections from9b are therefore source-adopted, still without native acceptance.
+
+Measured21742 first_fixed_moment_material_at_sampled_exponent now returns the actual menu at r*h^sigmaAngle. sigmaAngle is selected before that theorem's later universal par; it is not automatically every future par.beta. To obtain the paper's beta=delta=nu=sigma choice, first fix the actual complete par, call the original producer with sigmaAngle=par.beta and retain that same par in both bands. The new actual room/fixed-moment suppliers are adopted; their final consumer must keep the same R. B05's existing7519428859 owns the concurrent same-canonical-triangleFields/velocity handoff; this window's independent review is handed there for reuse rather than a second implementation.
+
+The joint two-width tuple remains the existing Correction Q02.05 / owner8 contract, with status proposed_not_integrated in the current shared Correction graph. The existing CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence is the reusable probability theorem: independent coordinate sigma-algebras, <=4 coordinates per bad event, <=c+1 events per coordinate, measurable original bad events, and exp(1)*p*(4*c+1)<1 give a strictly positive avoidance probability for one joint law. Do not create another local-lemma theorem or replace it by a one-node rejection statement.
+
+For each distinct actual draw label use the original product-ball Haar law conditioned on its preselected positive-measure moment stratum. Mathlib's conditional-law and independent product-coordinate theorems provide the probability structure. One draw is the full product-body variable; its internal sheet coordinates can be correlated after conditioning on an arbitrary open stratum. Different draw labels, including different strata at one center, remain independent. Choose strata once for the finite early layout family, then take positive lower mass bounds; a late arbitrary choice of strata has no uniform lower bound merely from its existence statement.
+
+Election.materialProduct_marginal1212-1215 maps the original product law under the actual materialSheetKey to otherMass times the chosen sheet law. Thus a conditioned sheet event has upper density factor otherMass/mass(stratum). Composing with the real affine map offset+a*theta uses the original single-sheet dimension in the a-power. The inverse otherMass in the physical field density belongs to the moment integral and is not inserted again into the probability law. Freeze the other labels and pay only the actual marginal factors used by the geometric sublevel estimate.
+
+Correction.IntegerCarriers.mixed_carrier_actual_pencil_coordinate3537 gives the actual scalar phase gradient from the signed integer support and original wavelengths, independently of the later quadrature weights. mixed_carrier_nominal_gap_on_open_ball3590 transfers the original nominal determinant to the actual gap with its explicit errors. These are the phase/gap bridges needed to prove that each original event really uses at most four distinct draw labels. A carrier or reference selected after weighting must not be silently substituted into that statement. Positive cubature weights change positions; they do not themselves prove a new carrier phase identity or preserve an absolute unweighted determinant bound.
+
+Measured.NativeMomentStrata restores the same node tuple after the joint election. The supplied positive weights have an upper square-root-sum estimate, while their lower bound is only pointwise positivity. The raw r-squared weak ground bound holds on every original angle; after reweighting the pointwise bound is weight*r-squared. Do not erase that factor. Election.finite_positive_band_observer_price at807 accepts original atoms independently at each actual center, which can consume the fixed tuple and exact moments without invoking the older single-atoms-for-all-centers existence branch.
+
+Remaining work is still the actual same-stratum event/marginal/incidence construction at Q02.05, the final same-R consumers and real finite carrier, the two actual errors and final-book budgets, and canonical native compilation. Theorem1 and unconditional PrescribedMetricTarget remain OPEN; no new node or path is claimed.
 
 ### Optional higher-order same-tail extension
 

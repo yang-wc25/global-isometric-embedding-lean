@@ -1416,8 +1416,9 @@ theorem NormalMeanChart.exists_growing_primary_of_sliced_marked_cell
   have quarter : 0 < r₀ / 4 := by positivity
   have near : ∀ᶠ x in 𝓝 x₀, x ∈ O ∧ x ∈ Metric.ball x₀ (r₀/4) ∧
       c.sectionPoint (raw x) ∈ Metric.ball o.2 (r₀/4) :=
-    (hO.mem_nhds hx₀).and ((Metric.ball_mem_nhds _ quarter).and
-      (sectionCont.preimage_mem_nhds (Metric.ball_mem_nhds _ quarter)))
+    Filter.inter_mem (hO.mem_nhds hx₀)
+      (Filter.inter_mem (Metric.ball_mem_nhds x₀ quarter)
+        (sectionCont.preimage_mem_nhds (Metric.ball_mem_nhds o.2 quarter)))
   obtain ⟨ε, ep, window⟩ := Metric.mem_nhds_iff.mp near
   refine ⟨T, ε, ep, min h cap, lt_min hpos hcap, min_le_right _ _, cut, degree, ?_⟩
   intro x hε
@@ -3442,8 +3443,8 @@ theorem NormalMeanChart.exists_observer_active_reading
       simp only [back,R,Function.comp_apply,e.left_inv hy.1.2,d.right_inv hy.1.1]
     have revReg : ContDiffOn ℝ ∞ back U₁ := maximalTransition_contDiffOn hd he
     have localId : R ∘ back =ᶠ[𝓝 (R y)] (id : E n → E n) :=
-      (open₁.mem_nhds h₁).mono fun p hp ↦ by
-        simp only [R,back,Function.comp_apply,d.left_inv hp.2,e.right_inv hp.1,id_eq]
+      Filter.mem_of_superset (open₁.mem_nhds h₁) (fun p hp ↦ by
+        simp only [R,back,Function.comp_apply,d.left_inv hp.2,e.right_inv hp.1,id_eq])
     have hr : DifferentiableAt ℝ R (back (R y)) := by
       rw [rev]
       exact (reg.contDiffAt (openU.mem_nhds hy)).differentiableAt (by simp)

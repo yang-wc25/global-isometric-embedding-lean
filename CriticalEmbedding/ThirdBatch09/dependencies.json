@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Canonical MTJ44 remains UNVERIFIED. The single request7519697041 at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5 ended in SERVICE ERROR7520030299: worker3 outer exit1/TimeoutExpired720; no normal Lake/query receipt, execution UNKNOWN, zero accepted declarations. Archive d3d7f6ff/runs481 contains no request run. No unchanged retry. Earlier Sparse PASS7519336536 accepts only its own3 names. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. MTJ source86d87585/44 is unchanged, old43 public heads preserved; earlier22 accepted/30nodes frozen. Non-main81ba source adoption and consumer fragments remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+  "proof_status": "Canonical MTJ44 remains UNVERIFIED. This commit repairs only two existing proof bodies: explicit Filter.inter_mem for the same three neighborhoods and Filter.mem_of_superset for the same inverse-chart germ. All44 public declarations, imports, options and witnesses remain unchanged; no new native request has been made for the repaired source. Last own request7519697041 at1fbd/old86d87585 ended in SERVICE ERROR7520030299, outer timeout720 with Lean/query execution UNKNOWN and no archived run at d3d7f6ff. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,0/43queries. Separate late external FAIL7520434090/7520437713 are normal old-source runs, not MTJ results. Earlier22 acceptances and30nodes frozen. Source-level807 adoption and foreign repair candidates remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -7857,7 +7857,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Same original owned MaterialTargetJets file and three direct agents. Owner7514819876 explicitly requested the same-witness unit-floor extension, with old public heads projected unchanged; one new public declaration, no new Lean file. All44 await native acceptance; no unrelated expansion.",
         "current_public_exports": 44,
-        "native_status": "Canonical MTJ44 remains UNVERIFIED. The single request7519697041 at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5 ended in SERVICE ERROR7520030299: worker3 outer exit1/TimeoutExpired720; no normal Lake/query receipt, execution UNKNOWN, zero accepted declarations. Archive d3d7f6ff/runs481 contains no request run. No unchanged retry. Earlier Sparse PASS7519336536 accepts only its own3 names. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. MTJ source86d87585/44 is unchanged, old43 public heads preserved; earlier22 accepted/30nodes frozen. Non-main81ba source adoption and consumer fragments remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+        "native_status": "Canonical MTJ44 remains UNVERIFIED. This commit repairs only two existing proof bodies: explicit Filter.inter_mem for the same three neighborhoods and Filter.mem_of_superset for the same inverse-chart germ. All44 public declarations, imports, options and witnesses remain unchanged; no new native request has been made for the repaired source. Last own request7519697041 at1fbd/old86d87585 ended in SERVICE ERROR7520030299, outer timeout720 with Lean/query execution UNKNOWN and no archived run at d3d7f6ff. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,0/43queries. Separate late external FAIL7520434090/7520437713 are normal old-source runs, not MTJ results. Earlier22 acceptances and30nodes frozen. Source-level807 adoption and foreign repair candidates remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -12572,7 +12572,7 @@
         "same_source_slow_history": {
           "status": "CURRENT_D_SOURCE_REUSED; EARLY_WEAK_BOOK_AND_SAME_H0_ENTRIES_PRESENT; ACTUAL_ROOM_PARTITION_CONSUMPTION_OPEN; UNCOMPILED",
           "canonical_mtj_ref": "b714054b6aade11a9081d52cacad0700d8a5a68a",
-          "mathematical_ref": "81ba5b030c0cff128874b4c46c4b6ca3fa144112",
+          "mathematical_ref": "807d472223bbdf9f8938cdeb8ad9093e2d45401a",
           "mathematical_ref_is_main": false,
           "files": {
             "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean": {
@@ -12703,7 +12703,8 @@
           "previous_mathematical_refs": [
             "b70c9be24334e8bfa0d6352a18f2c07442f76c92",
             "4b81bc2211ab704a8e025b970d2e7c75a02cae69",
-            "911ad0657cdc0c3bc1a36574b49fdeac5148e619"
+            "911ad0657cdc0c3bc1a36574b49fdeac5148e619",
+            "81ba5b030c0cff128874b4c46c4b6ca3fa144112"
           ],
           "definite_source_fixes": [
             {
@@ -12841,10 +12842,10 @@
             "adopted_at": "9b482404eb0eec8656ecc2488a32bab12abd9142"
           },
           "latest_source_adoption": {
-            "ref": "81ba5b030c0cff128874b4c46c4b6ca3fa144112",
+            "ref": "807d472223bbdf9f8938cdeb8ad9093e2d45401a",
             "ref_is_main": false,
             "status": "SOURCE_REVIEW_ONLY_UNCOMPILED",
-            "archive": "CriticalEmbedding/ThirdBatch09/README.md#81ba5b-source-adoption-original-means-and-final-book-prices",
+            "archive": "CriticalEmbedding/ThirdBatch09/README.md#proof-only-neighborhood-repairs-and-late-native-blockers",
             "files": [
               [
                 "NativePurchasedShapeHistory",
@@ -12853,13 +12854,13 @@
               ],
               [
                 "NativeMeasuredSmoothedShape",
-                "66265faf97e40fa173e8f9a5b17fa5836acd2ff8",
-                1621462
+                "40882cf1f274d15b61f519f9c84d6fb985654a55",
+                1666685
               ],
               [
                 "NativeSmoothedShapeElection",
-                "bb66c892f4983a011df9cca28f89a7d8cf84919d",
-                1267401
+                "a8ca7ce1d0ae61414a7e37a3c9413223c9d06262",
+                1294922
               ]
             ],
             "root_full_read": true,
@@ -12872,16 +12873,7 @@
               "Complete pricedGridParameters equality for different fixed-moment purchases.",
               "All-slot global positive-primary observer price and same stage0 early two-band calibration."
             ],
-            "static_api_fixes": [
-              {
-                "file": "NativeSmoothedShapeElection",
-                "lines": [
-                  6020,
-                  17855
-                ],
-                "repair": "Remove second positional argument to one_le_pow0; exponent implicit. First use explicit expected power goal."
-              }
-            ],
+            "static_api_fixes": [],
             "resolved_api_fixes": [
               {
                 "file": "NativePurchasedShapeHistory",
@@ -12890,6 +12882,14 @@
                   11520
                 ],
                 "repair": "Both ContDiffOn.sum finite-set arguments now s:=."
+              },
+              {
+                "file": "NativeSmoothedShapeElection",
+                "lines": [
+                  6020,
+                  18094
+                ],
+                "repair": "Both one_le_pow0 explicit exponent mistakes fixed."
               }
             ],
             "same_fields": {
@@ -12940,7 +12940,9 @@
             "no_new_files": true,
             "no_new_nodes": true,
             "no_new_exports": true,
-            "new_acceptances": 0
+            "new_acceptances": 0,
+            "source_adoption_addendum": "First fixed-moment producer returns actual r*h^sigmaAngle; fix actual par then supply sigmaAngle=par.beta. No universal identity for arbitrary later par.",
+            "same_fields_consumer_handoff": 7519428859
           },
           "source_adoption_history": [
             {
@@ -13035,6 +13037,108 @@
                 "owner_reported_next_ref": "bd877c0e78921ef98bf63166dd51a8fafd431ae8",
                 "next_ref_independently_verified": false
               }
+            },
+            {
+              "ref": "81ba5b030c0cff128874b4c46c4b6ca3fa144112",
+              "ref_is_main": false,
+              "status": "SOURCE_REVIEW_ONLY_UNCOMPILED",
+              "archive": "CriticalEmbedding/ThirdBatch09/README.md#81ba5b-source-adoption-original-means-and-final-book-prices",
+              "files": [
+                [
+                  "NativePurchasedShapeHistory",
+                  "ff3e2bf692b7c2ad2fde8b8fc6c679ee651b60e4",
+                  734929
+                ],
+                [
+                  "NativeMeasuredSmoothedShape",
+                  "66265faf97e40fa173e8f9a5b17fa5836acd2ff8",
+                  1621462
+                ],
+                [
+                  "NativeSmoothedShapeElection",
+                  "bb66c892f4983a011df9cca28f89a7d8cf84919d",
+                  1267401
+                ]
+              ],
+              "root_full_read": true,
+              "independent_original_agents": 3,
+              "adopted": [
+                "Same physical triangular leading and four higher bands; actual extra=p+3 and Jhist=g+p+6.",
+                "FixedFlight width and both-band entry; same coarse source radius<=w and selected d<=w.",
+                "Uniform integrated Haar price forallJ existsprice foralla in[0,r]; same raw cash, gamma, scalar.",
+                "Fixed finite full-rank positive moment strata on the original product-ball Haar law.",
+                "Complete pricedGridParameters equality for different fixed-moment purchases.",
+                "All-slot global positive-primary observer price and same stage0 early two-band calibration."
+              ],
+              "static_api_fixes": [
+                {
+                  "file": "NativeSmoothedShapeElection",
+                  "lines": [
+                    6020,
+                    17855
+                  ],
+                  "repair": "Remove second positional argument to one_le_pow0; exponent implicit. First use explicit expected power goal."
+                }
+              ],
+              "resolved_api_fixes": [
+                {
+                  "file": "NativePurchasedShapeHistory",
+                  "lines": [
+                    10172,
+                    11520
+                  ],
+                  "repair": "Both ContDiffOn.sum finite-set arguments now s:=."
+                }
+              ],
+              "same_fields": {
+                "canonical_choice": "Election17190 triangleFields and17212 balance must project one stronger same-P germ certificate; do not identify separate choose witnesses.",
+                "source_germs": "Measured9933-9936 retained through Election4237 and original triangular proof.",
+                "aggregation": "Within original owner sum d^j Pji; Finset.sum_comm proves exact global field equality.",
+                "normalization": "Original dividedEquation preserves metric,row,frame; mixed_divided_strain_observer identifies actual strain."
+              },
+              "direct_mean_route": {
+                "interface": "PhysicalPricedQuarticChain86-114 MaterialGridMeanJets/MaterialGridMeanData",
+                "reuse": [
+                  "PhysicalNormalMeanJets283,297,353",
+                  "MTJ3000-3055 same movement proof"
+                ],
+                "producer": "Measured21091-21230 already has same N row/frame/inverse tickets; preserve them through Election19748-19779.",
+                "price": "Explicit early Fcov and inverse B, actual Ppos; coefficient>=overlap*max1(chart tariff)*Ppos, loss0=0.",
+                "unverified": true
+              },
+              "right_error": {
+                "producer": "Election17321-17385 positive_primary_component_at_entry",
+                "domain": "Real obs subset sourceInterior; fine delta=h^x, coarse delta<=h^x.",
+                "same_integral": "Identify same physical integratedRoomTensor with actual A on open target, using same chargedBandPrimary weight1/law/center Jacobian; mass once.",
+                "stages": "Stage0 early quote calibration exists. Each successor needs its own same-stage prebudget price.",
+                "positive_error": "Actual original book reserve must be positive for half-reserve tolerance; NNReal alone insufficient."
+              },
+              "left_error": {
+                "room": "Issue same original P at actual a=rS*h^sigma; ofFirstBall r:=a with old cap r and a<=r. Current fixed-r outer exits still need this wiring.",
+                "rules": "Use actual joint good tuple inside original fixed moment strata; same nodes/count/weights. Single-node rejection does not imply correlated two-band event avoidance.",
+                "raw": "Same unit.raw reparametrized by inverse a gives global extension; same neighborhood identity cancels a before differentiating, no inverse-a norm estimate.",
+                "orders": "Cash GaussianJets at momentDegree+1+observerGrade, original full cut kernel, one a^(degree+1).",
+                "rate": "Use actual sigma in degree choice; beta inequality needs sigma identity/comparison.",
+                "unverified": true
+              },
+              "final_book": {
+                "parameter_transport": "Preserve installed loss profile; pointwise loss equality induces equality of complete physicalSamplingParameters. Determinant/rates/fraction unchanged gives same pricedGridAmplitudeCap.",
+                "installations": "withFixedMomentGaussian and withGridNormalMeans commute definitionally; latter overwrites bare mean edits.",
+                "reserves": "Choose real mean0 coefficient, meanMovement0>=(g+3)*coef, meanError0>=1 before first block when producer has that choice.",
+                "block": "Pay final earlyMixedTotals comparison and velocity inequalities; parameter equality does not preserve an already selected block/h0 by itself.",
+                "zero_reserve": "No inference for already fixed meanError0=0 except actual zero errors."
+              },
+              "remaining": [
+                "Retain stronger same-P germs once and already purchased same-N row/frame/inverse projections.",
+                "Actual contracted-scale rooms and original joint fixed-stratum tuple producer.",
+                "Both same-field positive-width error identities/estimates and original registered carrier.",
+                "Final same-book actual block comparison/velocity/movement/count payments.",
+                "Canonical native44/full theorem validation."
+              ],
+              "no_new_files": true,
+              "no_new_nodes": true,
+              "no_new_exports": true,
+              "new_acceptances": 0
             }
           ]
         },
@@ -13095,7 +13199,7 @@
           "terminal_response": 7520030299,
           "independent_terminal_read": true
         },
-        "latest_current_mathematical_review": "81ba5b030c0cff128874b4c46c4b6ca3fa144112",
+        "latest_current_mathematical_review": "807d472223bbdf9f8938cdeb8ad9093e2d45401a",
         "upstream_b05_7519742255": {
           "request": 7519742255,
           "response": 7519889860,
@@ -13125,6 +13229,154 @@
           },
           "foreign_owned": true,
           "no_duplicate_edit_or_request": true
+        },
+        "owned_filter_member_repair": {
+          "base": "4de64e461ddaffb3a9cba6b79e3115062118e0cd",
+          "original_blob": "86d87585f78d4ef1b072c6485a999608f9d9d8bc",
+          "old_characters": 274776,
+          "new_characters": 274833,
+          "old_split_lines": 4779,
+          "new_split_lines": 4780,
+          "changed_regions": 2,
+          "public_exports": 44,
+          "declaration_lines_identical": true,
+          "exact_reverse": true,
+          "independent_reviews": [
+            "audit",
+            "proof"
+          ],
+          "native_status": "UNCOMPILED_NO_NEW_GATE",
+          "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
+          "source_in_same_commit": true,
+          "no_new_declarations": true,
+          "imports_options_unchanged": true,
+          "regions": [
+            {
+              "old": "    (hO.mem_nhds hx₀).and ((Metric.ball_mem_nhds _ quarter).and\n      (sectionCont.preimage_mem_nhds (Metric.ball_mem_nhds _ quarter)))",
+              "new": "    Filter.inter_mem (hO.mem_nhds hx₀)\n      (Filter.inter_mem (Metric.ball_mem_nhds x₀ quarter)\n        (sectionCont.preimage_mem_nhds (Metric.ball_mem_nhds o.2 quarter)))",
+              "original_lines": [
+                1419,
+                1420
+              ]
+            },
+            {
+              "old": "      (open₁.mem_nhds h₁).mono fun p hp ↦ by\n        simp only [R,back,Function.comp_apply,d.left_inv hp.2,e.right_inv hp.1,id_eq]",
+              "new": "      Filter.mem_of_superset (open₁.mem_nhds h₁) (fun p hp ↦ by\n        simp only [R,back,Function.comp_apply,d.left_inv hp.2,e.right_inv hp.1,id_eq])",
+              "original_lines": [
+                3445,
+                3446
+              ]
+            }
+          ],
+          "observed_related_native_request": 7511644294,
+          "observed_related_native_response": 7520434090,
+          "related_module": "CriticalEmbedding.Endpoint.MeanModeAssembly",
+          "candidate_not_native_verified": true,
+          "next_gate": "Wait for actual known import blockers to be repaired; no duplicate same-input service retry."
+        },
+        "late_external_normal_receipts": [
+          {
+            "request": 7511644294,
+            "response": 7520434090,
+            "source": "b0244b4af05c77832c2c5ac1883612bbf3acd4d5",
+            "archive": "1b3c575f190a3c39cee1599d840e3a3d356f839b",
+            "run": "runs/20261208-143830-c7511644294",
+            "lake_exit": 1,
+            "lake_seconds": 64.95,
+            "total_seconds": 101.55,
+            "raw_characters": 1391004,
+            "raw_lines": 18362,
+            "requested_queries": 53,
+            "executed_query_steps": 0,
+            "targets": 11,
+            "scan": [],
+            "overlays": [],
+            "root_full_read": true
+          },
+          {
+            "request": 7512109861,
+            "response": 7520437713,
+            "source": "f9b95f42e790407d19bb9309e8b12805caffd682",
+            "archive": "184d33ca232ec9590e54aa21c74701390e308f67",
+            "run": "runs/20261208-143830-c7512109861",
+            "lake_exit": 1,
+            "lake_seconds": 53.31,
+            "total_seconds": 105.01,
+            "raw_characters": 633198,
+            "raw_lines": 8777,
+            "requested_queries": 6,
+            "executed_query_steps": 0,
+            "targets": 2,
+            "scan": [],
+            "overlays": [],
+            "root_full_read": true
+          }
+        ],
+        "late_external_repair_handoff": {
+          "source_main": "4de64e461ddaffb3a9cba6b79e3115062118e0cd",
+          "tested_sources_unchanged": true,
+          "archive": "CriticalEmbedding/ThirdBatch09/README.md#proof-only-neighborhood-repairs-and-late-native-blockers",
+          "files": [
+            {
+              "path": "CriticalEmbedding/Endpoint/MeanModeAssembly.lean",
+              "blob": "0cdbc4a8330dd57bace706c4e232276e59b8423a",
+              "lines": [
+                128,
+                149,
+                157,
+                187,
+                195
+              ],
+              "candidate": "-- MeanModeAssembly: replace the body of the local value bound at old128.\n  have value : ‖D.position z‖ <= P := by\n    have jet₀ : ‖iteratedFDeriv ℝ 0 D.position z‖ <= P := paid () 0 (Nat.zero_le _) z hz\n    rwa [norm_iteratedFDeriv_zero] at jet₀\n\n-- At old149, keeping the original germ type:\n    Filter.mem_of_superset (D.openDomain.mem_nhds h) (fun _ hy => indicator_of_mem hy _)\n-- At old157, keeping the original surrounding congr_of_eventuallyEq:\n        (Filter.mem_of_superset (D.compact.isClosed.compl_mem_nhds off) (fun _ hx => outside hx))\n-- At old187, keeping the original normal type:\n    Filter.mem_of_superset (D.openDomain.mem_nhds hz) (fun y hy => D.normal y hy _)\n-- Replace old195:\n  dsimp only [] at cross\n  rw [placed.fderiv_eq (𝕜 := ℝ)] at cross"
+            },
+            {
+              "path": "CriticalEmbedding/Convergence/PhysicalTerminalEntry.lean",
+              "blob": "7b7ede88ead04e81380fa67f15d79fc75f6362fe",
+              "lines": [
+                479
+              ],
+              "candidate": "  have total : ContDiffAt ℝ k (cross + ((1/2 : ℝ) • self - debit)) z := hc.add difference\n  rw [iteratedFDeriv_const_smul_apply (a := (slope^2)⁻¹) total,\n    iteratedFDeriv_add_apply hc difference]"
+            },
+            {
+              "path": "CriticalEmbedding/SignedPencils/P03/FourPointRealCubicCharts.lean",
+              "blob": "d42944b805d04d97f12d4e9b7f638946e72a9980",
+              "lines": [
+                269,
+                276,
+                304
+              ],
+              "candidate": "private theorem real_motion_chart_hit (t : FourKernelParameter W C u R L P pick a)\n    (H : Prop)\n    (hit : (∀ i, FourRowFailure W C u R L P pick β mask i (fun j => t.1 (i,j))) → H)\n    (motion : CommonRealMotion W C u R L P pick a t) :\n    FourMovedConclusion W C u R L P pick a β mask t H := by\n  obtain ⟨G,onto,dim,graph,rights,lefts⟩ := motion\n  refine ⟨G,onto,dim,graph,rights,?_⟩\n  intro fails\n  apply hit\n  intro i\n  obtain ⟨B,values⟩ := lefts i\n  exact real_row_failure_of_moved W C u R L P pick a β mask t G i (rights i) B values (fails i)\n\nprivate theorem assemble_four_chart_window {I T Y : Type*} [TopologicalSpace Y] [Zero Y]\n    (coord : T → Y) (bad motion : T → Prop) (moved : T → Prop → Prop)\n    (price : (d : I → ℕ) → ((s : I) → Set (Fin (d s) → ℝ)) →\n      ((s : I) → (Fin (d s) → ℝ) → Y) → Prop)\n    (charts : ∃ d O f,price d O f ∧ ∀ t,bad t → ∃ s,coord t ∈ f s '' O s)\n    (window : ∃ U : Set Y,IsOpen U ∧ 0 ∈ U ∧ ∀ t,coord t ∈ U → motion t)\n    (finish : ∀ (t : T) (H : Prop), (bad t → H) → motion t → moved t H) :\n    ∃ U d O f,IsOpen U ∧ 0 ∈ U ∧ price d O f ∧\n      ∀ t,coord t ∈ U → moved t (∃ s,coord t ∈ f s '' O s) := by\n  obtain ⟨d,O,f,cost,cover⟩ := charts\n  obtain ⟨U,opened,zero,read⟩ := window\n  exact ⟨U,d,O,f,opened,zero,cost,fun t ht =>\n    finish t (∃ s,coord t ∈ f s '' O s) (cover t) (read t ht)⟩",
+              "public_body": "  exact assemble_four_chart_window (I := FourRealCubicPivots W C u R P pick β mask)\n    (realRowCoordinates (FourKernelParameter W C u R L P pick a))\n    (fun t => ∀ i,FourRowFailure W C u R L P pick β mask i (fun j => t.1 (i,j)))\n    (CommonRealMotion W C u R L P pick a)\n    (FourMovedConclusion W C u R L P pick a β mask)\n    (fun d O f => ∀ s,IsOpen (O s) ∧ ContDiffOn ℝ ∞ (f s) (O s) ∧\n      d s + (∑ i, finrank ℝ (fourFrozenRows W C u R P pick i)) + 4 =\n        4*(2*r*r) + finrank ℝ (FourKernelParameter W C u R L P pick a))\n    (fourRealFrozenRowCharts W C u R L P pick a β mask p e hschur hgeneral hbudget herase)\n    (commonRealMotion_neighborhood W C u R L P pick a hC)\n    (real_motion_chart_hit W C u R L P pick a β mask)"
+            }
+          ],
+          "root_source_read": true,
+          "independent_reviews": [
+            "audit",
+            "proof"
+          ],
+          "native_verified": false,
+          "foreign_write": false,
+          "default_budget_unchanged": true,
+          "sparse_current_matches_verified_pass": {
+            "blob": "560f356d34af6b4347a832bf52ab818cf66cd381",
+            "pass": 7519336536,
+            "source": "1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5"
+          }
+        },
+        "original_joint_sample_reuse": {
+          "ref": "807d472223bbdf9f8938cdeb8ad9093e2d45401a",
+          "node": "Q02.05",
+          "owner": 8,
+          "status": "proposed_not_integrated",
+          "new_claim": false,
+          "existing_probability_theorem": "CriticalEmbedding.CompactParametrix.finite_local_lemma_avoidance_of_coordinate_incidence",
+          "conditions": "Independent full draw labels; at most4 per event; reciprocal incidence c+1; exp(1)*p*(4*c+1)<1; actual event measurability and marginal bounds.",
+          "strata": "Preselect original positive-mass open strata once over the finite early layout family, then condition each draw independently; sheet coordinates within a conditioned draw need not be independent.",
+          "marginal": "materialProduct_marginal plus conditional law gives otherMass/mass(stratum) times the original single-sheet law; physical density inverse is not another probability factor.",
+          "phase": "Correction.IntegerCarriers3537 actual pencil identity and3590 actual nominal-gap transport do not read cubature weights; actual carrier factorization and old-neutral order still required.",
+          "weights": "Same tuple restored after joint election; positive weights do not preserve an unweighted absolute gap or the literal r^2 bound.",
+          "new_exports": 0,
+          "native_verified": false
         }
       }
     }
@@ -13293,13 +13545,13 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "Canonical MTJ44 remains UNVERIFIED. The single request7519697041 at fixed main1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5 ended in SERVICE ERROR7520030299: worker3 outer exit1/TimeoutExpired720; no normal Lake/query receipt, execution UNKNOWN, zero accepted declarations. Archive d3d7f6ff/runs481 contains no request run. No unchanged retry. Earlier Sparse PASS7519336536 accepts only its own3 names. Last actual own Lean7508189717->FAIL7508816366 at5deb remains lake91.88s/1,total124s,0/43 executed queries. MTJ source86d87585/44 is unchanged, old43 public heads preserved; earlier22 accepted/30nodes frozen. Non-main81ba source adoption and consumer fragments remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+      "status": "Canonical MTJ44 remains UNVERIFIED. This commit repairs only two existing proof bodies: explicit Filter.inter_mem for the same three neighborhoods and Filter.mem_of_superset for the same inverse-chart germ. All44 public declarations, imports, options and witnesses remain unchanged; no new native request has been made for the repaired source. Last own request7519697041 at1fbd/old86d87585 ended in SERVICE ERROR7520030299, outer timeout720 with Lean/query execution UNKNOWN and no archived run at d3d7f6ff. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,0/43queries. Separate late external FAIL7520434090/7520437713 are normal old-source runs, not MTJ results. Earlier22 acceptances and30nodes frozen. Source-level807 adoption and foreign repair candidates remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
       "latest_native_request": 7519697041,
       "latest_native_response": 7520030299,
-      "latest_source_commit": "b714054b6aade11a9081d52cacad0700d8a5a68a",
+      "latest_source_commit": null,
       "latest_terminal_request": 7519697041,
       "latest_terminal_receipt": null,
       "latest_service_terminal_request": 7519697041,
@@ -13307,11 +13559,13 @@
       "latest_lean_terminal_request": 7508189717,
       "latest_lean_terminal_response": 7508816366,
       "latest_pending_request": null,
-      "latest_canonical_source_review": "b714054b6aade11a9081d52cacad0700d8a5a68a",
-      "latest_mathematical_draft_review": "81ba5b030c0cff128874b4c46c4b6ca3fa144112",
+      "latest_canonical_source_review": null,
+      "latest_mathematical_draft_review": "807d472223bbdf9f8938cdeb8ad9093e2d45401a",
       "mathematical_draft_is_main": false,
       "current_public_exports": 44,
-      "new_owner_requested_export": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor"
+      "new_owner_requested_export": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor",
+      "latest_source_commit_note": "The two proof-body filter repairs are in this same file revision; prior native requests refer to old b714/86d87585.",
+      "latest_unsubmitted_source_repair": "owned_filter_member_repair"
     }
   }
 }
