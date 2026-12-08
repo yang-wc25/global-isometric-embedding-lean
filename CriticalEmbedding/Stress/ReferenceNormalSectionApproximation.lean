@@ -7554,3 +7554,46 @@ theorem exists_local_stabilized_residual_zero_index_coordinates {n : ℕ} {M : T
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open CriticalEmbedding.NewBatch10
+
+/-- A continuous family of complete frames on a preconnected set has the same
+relative zero index as its specified frame at the anchor. -/
+theorem stabilized_relative_zero_index_eq_of_preconnected_frame (n : ℕ)
+    {P : Type*} [TopologicalSpace P] :
+    let X := PreEu n
+    let V := X × ℝ
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let Z := PreEu (2*(n+1))
+    ∀ (b : Module.Basis (Fin (n+1)) ℝ V) (c : (G × ℝ) ≃ₗ[ℝ] Z)
+      (A C : (Y ≃ₗ[ℝ] G) → V →ₗ[ℝ] Z),
+      (∀ H v s, A H (v,s) = c (H (v, WithLp.toLp 2 ((0:X),s)),0)) →
+      (∀ H h t, C H (h,t) = c (H (0, WithLp.toLp 2 (h,(0:ℝ))),t)) →
+      ∀ (K : Set P), IsPreconnected K → ∀ (Φ : P → Y →L[ℝ] G),
+        ContinuousOn Φ K → (∀ x ∈ K, Function.Bijective (Φ x)) →
+        ∀ x₀ ∈ K, ∀ F₀ : Y ≃ₗ[ℝ] G, F₀.toLinearMap = (Φ x₀).toLinearMap →
+        ∀ x ∈ K, ∀ F : Y ≃ₗ[ℝ] G, F.toLinearMap = (Φ x).toLinearMap →
+          relativeZeroIndex b (A F) (C F) = relativeZeroIndex b (A F₀) (C F₀) := by
+  classical
+  intro X V Y G Z b c A C hA hC K hK Φ hΦ hbij x₀ hx₀ F₀ hF₀
+  obtain ⟨E,hE,hpos⟩ := exists_positive_connected_frame_reference K hK Φ hΦ hbij x₀ hx₀
+  have hanchor : E.toLinearEquiv = F₀ := by
+    apply LinearEquiv.ext
+    intro v
+    exact (congrArg (fun L : Y →L[ℝ] G ↦ L v) hE).trans
+      (congrArg (fun L : Y →ₗ[ℝ] G ↦ L v) hF₀.symm)
+  intro x hx F hF
+  have hp : 0 < (F₀.symm.toLinearMap.comp F.toLinearMap).det := by
+    rw [← hanchor,hF]
+    exact hpos x hx
+  have hcmp := (stabilized_relative_zero_index_comparison_of_columns n b c A C hA hC F₀ F).1
+  change (SignType.sign (relativeZeroDet b (A F) (C F)) : ℤ) =
+    (SignType.sign (relativeZeroDet b (A F₀) (C F₀)) : ℤ)
+  rw [hcmp,sign_mul,sign_pos hp,mul_one]
+
+end CriticalEmbedding.Stress
+end
