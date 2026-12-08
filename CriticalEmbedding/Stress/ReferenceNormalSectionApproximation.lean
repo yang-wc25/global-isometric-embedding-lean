@@ -12,6 +12,7 @@ import Mathlib.Geometry.Manifold.SmoothApprox
 import CriticalEmbedding.NewBatch10.SectionZeroDerivative
 import CriticalEmbedding.NewBatch02.NormalImmersionAdapter
 import CriticalEmbedding.NewBatch10.StabilizedNormalColumns
+import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
 
 /-! # Relative smoothing of actual prescribed-energy normal coefficient sections
 
@@ -8125,6 +8126,114 @@ theorem horizontalStart_of_continuous_nonvanishing_stabilized_normal_section {n 
   intro x
   exact ⟨(hf x).1,(hf x).2.1,(hWT x).1,
     Submodule.mem_orthogonal_singleton_iff_inner_left.mp (hWT x).2⟩
+
+end CriticalEmbedding.Stress
+end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Set Filter
+open scoped ContDiff Topology
+
+/-- Deform a transverse zero to its actual linear part inside a prescribed neighborhood.
+The homotopy fixes its derivative and preserves the zero set throughout the unit interval. -/
+theorem exists_local_transverse_zero_linearization_homotopy
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    (q : X → Y) {O : Set X} (hO : IsOpen O) (z : X) (hz : z ∈ O)
+    (hq : ContDiffOn ℝ ∞ q O) (hzero : q z = 0) (B : X ≃L[ℝ] Y)
+    (hB : HasFDerivAt q B.toContinuousLinearMap z) {V : Set X} (hV : V ∈ 𝓝 z) :
+    ∃ (r : ℝ) (χ : ContDiffBump z),
+      let H := fun p : ℝ × X ↦ q p.2 + (p.1 * χ p.2) • (B (p.2-z) - q p.2)
+      0 < r ∧ χ.rIn = r/2 ∧ χ.rOut = r ∧ Metric.closedBall z r ⊆ O ∩ V ∧
+      ContDiffOn ℝ ∞ H ((Set.univ : Set ℝ) ×ˢ O) ∧
+      (∀ x, H (0,x) = q x) ∧
+      (∀ x ∈ Metric.closedBall z (r/2), H (1,x) = B (x-z)) ∧
+      (∀ t x, x ∉ Metric.closedBall z r → H (t,x) = q x) ∧
+      (∀ t : ℝ, H (t,z) = 0 ∧ HasFDerivAt (fun x ↦ H (t,x)) B.toContinuousLinearMap z) ∧
+      (∀ t ∈ Set.Icc (0:ℝ) 1, ∀ x ∈ Metric.closedBall z r, H (t,x) = 0 ↔ x = z) ∧
+      ∀ t ∈ Set.Icc (0:ℝ) 1, ∀ x : X, H (t,x) = 0 ↔ q x = 0 := by
+  have hq₁ : ContDiffAt ℝ 1 q z := (hq.contDiffAt (hO.mem_nhds hz)).of_le (by simp)
+  have hinj : Function.Injective (fderiv ℝ q z) := by
+    rw [hB.fderiv]
+    exact B.injective
+  obtain ⟨c,hc,U,hU,hco⟩ := NewBatch10.exists_local_chord_tangent_coercivity hq₁ hinj
+  obtain ⟨r,hr,hball⟩ :=
+    Metric.nhds_basis_closedBall.mem_iff.mp (inter_mem (inter_mem (hO.mem_nhds hz) hV) hU)
+  let χ : ContDiffBump z := ⟨r/2,r,half_pos hr,half_lt_self hr⟩
+  refine ⟨r,χ,?_⟩
+  intro H
+  have hpair (x : X) (hx : x ∈ Metric.closedBall z r) (hne : x ≠ z) :
+      0 < inner ℝ (q x) (B (x-z)) := by
+    have h := hco x (hball hx).2 z (mem_of_mem_nhds hU)
+    rw [hzero,sub_zero,hB.fderiv] at h
+    exact (mul_pos hc (sq_pos_of_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hne)))).trans_le h
+  have hsnd : ContDiffOn ℝ ∞ (fun p : ℝ × X ↦ q p.2) ((Set.univ : Set ℝ) ×ˢ O) :=
+    hq.comp contDiff_snd.contDiffOn (fun _ hp ↦ hp.2)
+  have hlin : ContDiff ℝ ∞ (fun p : ℝ × X ↦ B (p.2-z)) := by
+    have hsub : ContDiff ℝ ∞ (fun p : ℝ × X ↦ p.2-z) :=
+      contDiff_snd.sub (contDiff_const (c := z))
+    exact B.toContinuousLinearMap.contDiff.comp hsub
+  have htime : ContDiff ℝ ∞ (fun p : ℝ × X ↦ p.1 * χ p.2) :=
+    contDiff_fst.mul (χ.contDiff.comp contDiff_snd)
+  have hH : ContDiffOn ℝ ∞ H ((Set.univ : Set ℝ) ×ˢ O) := by
+    simpa only [H,Pi.smul_apply'] using hsnd.add (htime.contDiffOn.smul (hlin.contDiffOn.sub hsnd))
+  have hstart (x : X) : H (0,x) = q x := by simp [H]
+  have hend (x : X) (hx : x ∈ Metric.closedBall z (r/2)) : H (1,x) = B (x-z) := by
+    have hone : χ x = 1 := χ.one_of_mem_closedBall hx
+    simp only [H,hone,one_mul,one_smul]
+    abel
+  have hout (t : ℝ) (x : X) (hx : x ∉ Metric.closedBall z r) : H (t,x) = q x := by
+    have hd : r < dist x z := lt_of_not_ge (fun h ↦ hx (Metric.mem_closedBall.mpr h))
+    have hoff : χ x = 0 := χ.zero_of_le_dist hd.le
+    simp [H,hoff]
+  have hcenter (t : ℝ) : H (t,z) = 0 ∧
+      HasFDerivAt (fun x ↦ H (t,x)) B.toContinuousLinearMap z := by
+    refine ⟨by simp [H,hzero],?_⟩
+    have hdlin : HasFDerivAt (fun x : X ↦ B (x-z)) B.toContinuousLinearMap z := by
+      simpa only [map_sub] using
+        (B.toContinuousLinearMap.hasFDerivAt (x := z)).sub_const (B z)
+    have hd : HasFDerivAt (fun x : X ↦ q x + t • (B (x-z) - q x)) B.toContinuousLinearMap z := by
+      simpa only [sub_self,smul_zero,add_zero] using hB.add ((hdlin.sub hB).const_smul t)
+    apply hd.congr_of_eventuallyEq
+    filter_upwards [χ.eventuallyEq_one] with x hx
+    change χ x = 1 at hx
+    simp only [H,hx,mul_one]
+  have hisolated (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1) (x : X)
+      (hx : x ∈ Metric.closedBall z r) : H (t,x) = 0 ↔ x = z := by
+    refine ⟨?_,fun h ↦ by simpa only [h] using (hcenter t).1⟩
+    intro h0
+    by_contra hne
+    have hdot := hpair x hx hne
+    have hBn : B (x-z) ≠ 0 := by
+      intro h
+      exact hne (sub_eq_zero.mp (B.injective (h.trans B.map_zero.symm)))
+    have hself : 0 < inner ℝ (B (x-z)) (B (x-z)) := by
+      rw [real_inner_self_eq_norm_sq]
+      exact sq_pos_of_pos (norm_pos_iff.mpr hBn)
+    have ha : 0 ≤ t * χ x := mul_nonneg ht.1 χ.nonneg
+    have hb : t * χ x ≤ 1 := calc
+      t * χ x ≤ 1 * χ x := mul_le_mul_of_nonneg_right ht.2 χ.nonneg
+      _ ≤ 1 := by simpa only [one_mul] using (χ.le_one (x := x))
+    have hm : 0 < inner ℝ (H (t,x)) (B (x-z)) := by
+      have he : inner ℝ (H (t,x)) (B (x-z)) =
+          (1-t*χ x) * inner ℝ (q x) (B (x-z)) + (t*χ x) * inner ℝ (B (x-z)) (B (x-z)) := by
+        change inner ℝ (q x + (t*χ x) • (B (x-z) - q x)) (B (x-z)) = _
+        rw [inner_add_left,real_inner_smul_left,inner_sub_left]
+        ring
+      rw [he]
+      rcases eq_or_lt_of_le ha with h | h
+      · simpa only [← h,sub_zero,one_mul,zero_mul,add_zero] using hdot
+      · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr hb) hdot.le) (mul_pos h hself)
+    simpa [h0] using hm
+  refine ⟨hr,rfl,rfl,fun _ hx ↦ (hball hx).1,hH,hstart,hend,hout,hcenter,hisolated,?_⟩
+  intro t ht x
+  by_cases hx : x ∈ Metric.closedBall z r
+  · have hqiff : q x = 0 ↔ x = z := by
+      simpa only [hstart x] using hisolated 0 ⟨le_rfl,zero_le_one⟩ x hx
+    exact (hisolated t ht x hx).trans hqiff.symm
+  · rw [hout t x hx]
 
 end CriticalEmbedding.Stress
 end
