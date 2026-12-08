@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Shared Feedback2e125296 actually Built49s/69s, but fixedc24 exposes genuine ancestors PhysicalFeedbackWindows and PhysicalIntegerHomogeneity through PhysicalForcingSourceJets/PhysicalMixedWeightAssembly. No redundant MTJ request before these known failures change. Own last service error execution UNKNOWN. External Stress45 PASS7525766618 and other Built imports do not accept MTJ. Accepted22/30 frozen; exact Theorem1, unconditional PrescribedMetricTarget and whole lake build OPEN.",
+  "proof_status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Fixed436 actually Built Homogeneity40s, Windows28s, FullRank23s and ShapeRows116s; its independent16 queries did not run. Next true failure is Unit645291e3 with a lexical error, two standard ChartForm instances and two extra intro binders. MeanSampling fixed41d native pending. Nineteen lexical sites handed to original owners (Unit46 now native, remaining source review). External Stress46 PASS7526578718 does not accept MTJ. Accepted22/30, exact Theorem1 and full closure unchanged OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2924,7 +2924,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Shared Feedback2e125296 actually Built49s/69s, but fixedc24 exposes genuine ancestors PhysicalFeedbackWindows and PhysicalIntegerHomogeneity through PhysicalForcingSourceJets/PhysicalMixedWeightAssembly. No redundant MTJ request before these known failures change. Own last service error execution UNKNOWN. External Stress45 PASS7525766618 and other Built imports do not accept MTJ. Accepted22/30 frozen; exact Theorem1, unconditional PrescribedMetricTarget and whole lake build OPEN.",
+      "status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Fixed436 actually Built Homogeneity40s, Windows28s, FullRank23s and ShapeRows116s; its independent16 queries did not run. Next true failure is Unit645291e3 with a lexical error, two standard ChartForm instances and two extra intro binders. MeanSampling fixed41d native pending. Nineteen lexical sites handed to original owners (Unit46 now native, remaining source review). External Stress46 PASS7526578718 does not accept MTJ. Accepted22/30, exact Theorem1 and full closure unchanged OPEN.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -7857,7 +7857,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Same original owned MaterialTargetJets file and three direct agents. Owner7514819876 explicitly requested the same-witness unit-floor extension, with old public heads projected unchanged; one new public declaration, no new Lean file. All44 await native acceptance; no unrelated expansion.",
         "current_public_exports": 44,
-        "native_status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Shared Feedback2e125296 actually Built49s/69s, but fixedc24 exposes genuine ancestors PhysicalFeedbackWindows and PhysicalIntegerHomogeneity through PhysicalForcingSourceJets/PhysicalMixedWeightAssembly. No redundant MTJ request before these known failures change. Own last service error execution UNKNOWN. External Stress45 PASS7525766618 and other Built imports do not accept MTJ. Accepted22/30 frozen; exact Theorem1, unconditional PrescribedMetricTarget and whole lake build OPEN.",
+        "native_status": "Canonical MTJ44 blob08a9397477dda69379c085ce348055efaf26f198 remains UNVERIFIED. Fixed436 actually Built Homogeneity40s, Windows28s, FullRank23s and ShapeRows116s; its independent16 queries did not run. Next true failure is Unit645291e3 with a lexical error, two standard ChartForm instances and two extra intro binders. MeanSampling fixed41d native pending. Nineteen lexical sites handed to original owners (Unit46 now native, remaining source review). External Stress46 PASS7526578718 does not accept MTJ. Accepted22/30, exact Theorem1 and full closure unchanged OPEN.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -13564,6 +13564,322 @@
           },
           "previous_fields_are_historical": true,
           "latest_verified_update": {
+            "snapshot_ref": "41d46dc93c69d8e75119ccb0465a160950c36e55",
+            "ledger": {
+              "issue": 4,
+              "comment": 7525585518,
+              "max_lines": 6,
+              "archived_issues_not_read": [
+                1,
+                3
+              ],
+              "read_filter": "since",
+              "owner_blob": "2eebb5dbacdec4cde36a57e765a02bd1113db40d",
+              "coordination_blob": "31c945f9c34917668185f2ce603f9100878131c0"
+            },
+            "own": {
+              "blob": "08a9397477dda69379c085ce348055efaf26f198",
+              "imports": 15,
+              "exports": 44,
+              "accepted": 22,
+              "nodes": 30,
+              "status": "UNVERIFIED",
+              "native_gate": "none pending; Unit actual failures and MeanSampling fixed41d native still pending"
+            },
+            "verified_receipts": [
+              {
+                "request": 7526181780,
+                "result": 7526242181,
+                "ref": "8802f35f0d8e5d7e83f6227d47994f56cd9858c7",
+                "archive": "a76e561741dde93919c5ac804d51a907237b132a",
+                "run": "runs/20261208-180301-c7526181780",
+                "status": "FAIL",
+                "lake_seconds": 73.11,
+                "lake_exit": 1,
+                "total_seconds": 111.53,
+                "queries_requested": 23,
+                "queries_executed": 0,
+                "actual_built": [
+                  "RewrittenDirectionBound11s",
+                  "NativeAngularReadings40s",
+                  "MeanKernelCompatibility43s",
+                  "FinitePhaseMean30s",
+                  "InstalledPhaseBudgets18s",
+                  "FiniteStageBudgetAssembly50s"
+                ],
+                "failed": [
+                  "NativeFullRankElection",
+                  "PhysicalFeedbackWindows",
+                  "PhysicalIntegerHomogeneity"
+                ]
+              },
+              {
+                "request": 7525885174,
+                "result": 7526214232,
+                "ref": "4aa3b6e2644bc5228ef8319d9e6adbf73e1f0df6",
+                "archive": "a1ee5799e658686b24d69337d1f2a03a6ab292bb",
+                "run": "runs/20261208-175137-c7525885174",
+                "status": "FAIL",
+                "lake_seconds": 599.36,
+                "lake_exit": 1,
+                "total_seconds": 735.33,
+                "queries_requested": 43,
+                "queries_executed": 0,
+                "actual_built": [
+                  "ImmersedWeightEndpoint54s"
+                ],
+                "shape_errors": [
+                  "169/259/355 whnf timeout 1000000",
+                  "200 basisFun_apply wrong Type parameter",
+                  "224/482 downstream unknown constants"
+                ]
+              },
+              {
+                "request": 7526233480,
+                "result": 7526435410,
+                "ref": "5de5467f658c363ca5e8335a527ec55cf7c13c8a",
+                "archive": "8f95bc1ac26c5c0748833fa0c47ee65d11cb6dae",
+                "run": "runs/20261208-180448-c7526233480",
+                "status": "FAIL",
+                "lake_seconds": 408.17,
+                "lake_exit": 1,
+                "total_seconds": 438.55,
+                "queries_requested": 21,
+                "queries_executed": 0,
+                "failed_modules": 12,
+                "actual_built": [
+                  "PhysicalTerminalReferenceJets67s",
+                  "CubicGoodSheetOpen81s",
+                  "SpectralQuadraticHost62s"
+                ],
+                "E_status": "Ran, not Built",
+                "new_true_mtj_failure": "MeanSamplingAssembly"
+              },
+              {
+                "request": 7526362701,
+                "result": 7526578718,
+                "ref": "3858dd6bf701689134310c8cc689347e5c2bb66a",
+                "archive": "48f0c3ac120b4678ceaca8320a149a788e099e17",
+                "run": "runs/20261208-180941-c7526362701",
+                "status": "PASS fixed Stress only",
+                "lake_seconds": 437.02,
+                "lake_exit": 0,
+                "query_seconds": 7.38,
+                "query_exit": 0,
+                "total_seconds": 470.5,
+                "names": 46,
+                "same_order": true,
+                "standard_axioms_only": [
+                  "propext",
+                  "Classical.choice",
+                  "Quot.sound"
+                ],
+                "types_unabridged": 30,
+                "types_abbreviated": 16,
+                "ellipsis_marks": 80,
+                "display_limit": "Some omitted fragments are logical clauses, not merely instance arguments.",
+                "compiled_blobs": {
+                  "ReferenceNormalSectionApproximation": "754abe5b98e1255c47883281e0f0a89dd11148d5",
+                  "ReferenceNormalSprayPhysicalElection": "e31bc1b153e2485890a0240a0ee9aa07736e330b"
+                },
+                "scan": [],
+                "overlays": [],
+                "actual_built": [
+                  "ReferenceNormalSectionApproximation259s",
+                  "ReferenceNormalSprayPhysicalCompression50s",
+                  "ReferenceNormalSprayPhysicalElection123s"
+                ]
+              },
+              {
+                "request": 7526472051,
+                "result": 7526741327,
+                "ref": "436ef63e6fefc9d3036ebc0e9738cb7876b4dfb2",
+                "archive": "a09d441cafc76e1077df1bd77ef5ae9e7d0421e5",
+                "run": "runs/20261208-181354-c7526472051",
+                "status": "FAIL; four repaired ancestors actually Built; MTJ Ran",
+                "lake_seconds": 547.63,
+                "lake_exit": 1,
+                "total_seconds": 596.97,
+                "queries_requested": 16,
+                "queries_executed": 0,
+                "failed_modules": 11,
+                "actual_built": [
+                  "NativeFullRankElection23s",
+                  "PhysicalFeedbackWindows28s",
+                  "PhysicalIntegerHomogeneity40s",
+                  "PhysicalTerminalShapeRows116s"
+                ],
+                "unit_blob": "645291e3efecdd2750a3108c29cc718ea665af00",
+                "unit_errors": [
+                  "46:12 absolute-value |* parser",
+                  "99:28 and 373:28 standard ChartForm norms",
+                  "175:116 and 306:99 extra introduced alias order binder"
+                ],
+                "scan": [],
+                "overlays": []
+              }
+            ],
+            "pending": [
+              {
+                "request": 7526628131,
+                "ref": "41d46dc93c69d8e75119ccb0465a160950c36e55",
+                "targets": 5,
+                "queries": 16,
+                "status": "PENDING at snapshot"
+              }
+            ],
+            "actual_import_chains": [
+              [
+                "Endpoint.MaterialTargetJets",
+                "Convergence.PhysicalForcingSourceJets",
+                "Convergence.PhysicalMixedWeightAssembly",
+                "Convergence.PhysicalFeedbackWindows"
+              ],
+              [
+                "Endpoint.MaterialTargetJets",
+                "Convergence.PhysicalForcingSourceJets",
+                "Convergence.PhysicalMixedWeightAssembly",
+                "Convergence.PhysicalIntegerUnitPrices",
+                "Convergence.PhysicalIntegerHomogeneity"
+              ],
+              [
+                "Endpoint.MaterialTargetJets",
+                "Endpoint.SpatialMaterialRows",
+                "Endpoint.AngularGaussianSourceRows",
+                "Endpoint.UniformSpectralSampling",
+                "Endpoint.MeanSamplingAssembly"
+              ]
+            ],
+            "source_repairs": {
+              "Homogeneity": {
+                "ref": "436ef63e6fefc9d3036ebc0e9738cb7876b4dfb2",
+                "blob": "b5ae1accb10996746f9bf56a47cdff2710c8d050",
+                "changes": [
+                  "same-slot full RHS metricCrossTerm expansion",
+                  "real deriv then Complex.ofReal",
+                  "same open-domain covector germ via filter_upwards"
+                ],
+                "native": "Built40s at fixed436; independent 16 queries did not run"
+              },
+              "Windows": {
+                "blob": "0c8969e7721e7355a654a8a71cb9d1b277e3c6f9",
+                "changes": [
+                  "qualify original Endpoint price functions; original fees proof retained"
+                ],
+                "native": "Built28s at fixed436; independent 16 queries did not run"
+              },
+              "ShapeRows": {
+                "blob": "4d1b5ced1a57a395445cd4d854d3c8e669b653f5",
+                "public_heads_identical": 21,
+                "standard_norm": true,
+                "budgets_unchanged": true,
+                "status": "actual Built116s at fixed436; 21 public heads unchanged; independent 16 queries did not run"
+              },
+              "MeanSampling": {
+                "blob": "22d928b8bedfb8b1a003db334e3ce7efb68c2627",
+                "changes": [
+                  "same indicator integral",
+                  "actual derivative norm compact bound",
+                  "same-domain germ",
+                  "isometric curry commutes with same integral",
+                  "uniformJets expanded without adding MetricSpace Theta",
+                  "same original G and chosen cell weight",
+                  "quoted original lambda identifier",
+                  "standard bilinear opnorm and .sup",
+                  "explicit original leading table arguments"
+                ],
+                "status": "source adopted, native pending"
+              }
+            },
+            "lexical_handoff": {
+              "total": 19,
+              "change": "closing absolute value |* to | * only",
+              "status": "Unit:46 now actual native parser error at436; other sites remain static source review.",
+              "files": [
+                {
+                  "path": "CriticalEmbedding/Convergence/PhysicalIntegerUnitPrices.lean",
+                  "blob": "645291e3efecdd2750a3108c29cc718ea665af00",
+                  "count": 5,
+                  "lines": [
+                    46,
+                    47,
+                    49,
+                    49,
+                    50
+                  ]
+                },
+                {
+                  "path": "CriticalEmbedding/Convergence/PhysicalMixedWeightAssembly.lean",
+                  "blob": "7e9619a6243a2bd0ac9aa9bb0b44e89ffd710cd6",
+                  "count": 4,
+                  "lines": [
+                    333,
+                    348,
+                    415,
+                    424
+                  ]
+                },
+                {
+                  "path": "CriticalEmbedding/Convergence/PhysicalForcingSourceJets.lean",
+                  "blob": "8656ce41e5fd9b66e5ba24fd25d29489219ad2ce",
+                  "count": 8,
+                  "lines": [
+                    64,
+                    167,
+                    382,
+                    473,
+                    600,
+                    687,
+                    727,
+                    804
+                  ]
+                },
+                {
+                  "path": "CriticalEmbedding/Endpoint/SpatialMaterialRows.lean",
+                  "blob": "e39485e37046188f631c4a2cd333ca3f300882ca",
+                  "count": 2,
+                  "lines": [
+                    269,
+                    322
+                  ]
+                }
+              ],
+              "foreign_paths_modified": false
+            },
+            "radial": {
+              "source_adopted": "5de source same first h0 radialEntry, enhanced coordinates, initial min cap and actual same density windows",
+              "latest_E": "b6c294e4fe555a718a28018ed8e5f8cf57a5027d",
+              "later_E_changes": "436 determinant transport; 41d L2 Hermite synthesis/basis; no inference that physical inverse is thereby complete",
+              "remaining": [
+                "same radial R/E SitewisePrimaryReturn using charged_grid_component_jets_of_site_atoms",
+                "early K = continuous fee + 2*grid fee with radial value/joint/source prices; do not change h0 later",
+                "same selected packet under Fintype.equivFin decoding",
+                "degree gap and strict joint selection probability assumptions still required"
+              ],
+              "status": "UNCOMPILED exact caller work"
+            },
+            "no_false_transfer": [
+              "Other targets Built or Stress PASS do not accept MTJ44.",
+              "FourPointKernelReconstruction and new Stress branch necessity for MTJ not established; no claim from a multi-target log.",
+              "No final exact theorem or unconditional physical producer has been certified."
+            ],
+            "independent_audit": true,
+            "full_raw_read_by_root": true,
+            "accepted_counts_changed": false,
+            "exact_mainline": "OPEN",
+            "publication_snapshot_ref": "a6deb1d1493670f6c94717cb2ecb15b6620e082e",
+            "unit_minimal_handoff": {
+              "status": "UNCOMPILED; original owner only",
+              "intro_changes": [
+                "intro price hprice N' ell Δ -> intro price hprice ell Δ",
+                "intro N ell Δ -> intro ell Δ"
+              ],
+              "reason": "only the leading let N of each alias has been zeta reduced; retain all later actual source/state/price binders",
+              "norm_source": "PhysicalIntegerFeedback canonical standard dual/form instances; no new mathematical assumptions",
+              "third_direct_N_binder_untouched": true
+            }
+          },
+          "verified_update_4aa": {
             "snapshot_ref": "4aa3b6e2644bc5228ef8319d9e6adbf73e1f0df6",
             "ledger": {
               "issue": 4,

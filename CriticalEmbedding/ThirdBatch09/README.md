@@ -14326,3 +14326,156 @@ ShapeRows' 4b failure is historical after `4aa3b6e2`: current blob `290bce4684db
 `4aa3b6e2` changes M to blob `482a429d6de9043ac0033148acf606b0afa4f1c5` and E to `9c55464a032ce053ad469d4f59499d0e357124ab`. The radial projection naming collision was already fixed. E now contains actual `radial_product_masses`, `radialSiteMomentAtoms`, `radial_site_moment_observer_error`, `radial_site_moment_primary_return`, radial value/joint fee definitions, and `all_reached_radial_densities`. The earlier c24 slot/mask, 160-line local observer, and separate mass-transport proposals are therefore retired in favor of these actual implementations. Old c24 source line numbers must not be used as insertion anchors into 4aa.
 
 The new source also adds true chart-second-derivative/normal-row transport and Gaussian/tensor-Hermite moment uniqueness declarations. These are source additions with unverified native status. Their presence does not establish the physical Schwartz inverse, same-run first-request threshold, full returned-word price or exact top-level theorem. Next work continues through the actual consumers and native failures, with no enlargement of the accepted node or export counts.
+## Phase 2.6 — actual MTJ ancestors, source-adopted repairs, and native boundaries
+
+Snapshot: `41d46dc93c69d8e75119ccb0465a160950c36e55`. The current shared rules are
+OWNER `2eebb5dbacdec4cde36a57e765a02bd1113db40d` and COORDINATION
+`31c945f9c34917668185f2ce603f9100878131c0`. Issue 4 comment
+[7525585518](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/4#issuecomment-7525585518)
+remains this window's six-line ledger. Archived Issues 1 and 3 were not read.
+Only the original three direct agents and the original three owned paths are used.
+
+**MTJ remains UNVERIFIED.** Its canonical blob is still
+`08a9397477dda69379c085ce348055efaf26f198`, with 15 imports and the same 44 public names.
+The accepted count is still 22/30. None of the external receipts below is an acceptance
+of this module or of the exact main theorem. No new MTJ gate has been submitted over
+a known unchanged failed ancestor.
+
+### Full raw native evidence
+
+| Fixed request / result | Actual outcome | Independent queries |
+| --- | --- | --- |
+| 8802: [7526181780](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526181780) → [7526242181](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526242181) | FAIL; lake 73.11 s / exit 1; total 111.53 s. RewrittenDirectionBound 11 s, NativeAngularReadings 40 s, MeanKernelCompatibility 43 s, FinitePhaseMean 30 s, InstalledPhaseBudgets 18 s and FiniteStageBudgetAssembly 50 s actually Built. FullRank, Windows and Homogeneity failed. | 0/23 |
+| 4aa: [7525885174](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7525885174) → [7526214232](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526214232) | FAIL; lake 599.36 s / exit 1; total 735.33 s. ImmersedWeightEndpoint actually Built 54 s. ShapeRows had three declaration-level whnf timeouts and the incorrect basisFun Type argument. | 0/43 |
+| 5de: [7526233480](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526233480) → [7526435410](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526435410) | FAIL; lake 408.17 s / exit 1; total 438.55 s; 12 failed modules. PhysicalTerminalReferenceJets 67 s, CubicGoodSheetOpen 81 s and SpectralQuadraticHost 62 s actually Built. Election only Ran. MeanSamplingAssembly was an actual failure. | 0/21 |
+| 3858: [7526362701](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526362701) → [7526578718](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526578718) | PASS for the fixed two Stress targets; lake 437.02 s / exit 0, query 7.38 s / exit 0, total 470.50 s. SectionApproximation Built 259 s, Compression 50 s and PhysicalElection 123 s. | All 46 requested names, type heads and same-name axiom reports agree in order. Only propext, Classical.choice and Quot.sound. |
+
+The root and original audit agent independently read the complete Stress receipt and raw
+log. Thirty printed type blocks have no ellipsis; sixteen contain eighty `⋯` marks,
+including omitted logical clauses. Do not describe all 46 signatures as fully displayed.
+The receipt has no overlays or scan findings. The full archives are retained in
+`dependencies.json`; the new Stress proof does not validate MTJ.
+
+At this snapshot, request [7526472051](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526472051)
+tests six targets / sixteen names at `436ef63e6fefc9d3036ebc0e9738cb7876b4dfb2`.
+Request [7526628131](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526628131)
+tests five targets / sixteen names at `41d46dc93c69d8e75119ccb0465a160950c36e55`.
+The 436 gate subsequently returned [FAIL7526741327](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7526741327), fully read before this publication against `a6deb1d1493670f6c94717cb2ecb15b6620e082e`: lake 547.63 s / exit 1, total 596.97 s, eleven failed modules, and 0/16 independent queries. **FullRank Built 23 s, Windows Built 28 s, Homogeneity Built 40 s and ShapeRows Built 116 s.** MTJ only Ran. This verifies the repaired modules at that commit without accepting their unexecuted independent query gate. The 41d gate remains PENDING.
+
+### Verified actual import chains and adopted source repairs
+
+The following edges were read from the actual pinned files, rather than inferred from a
+multi-target failure log.
+
+1. MTJ → PhysicalForcingSourceJets → PhysicalMixedWeightAssembly → PhysicalFeedbackWindows.
+2. MTJ → PhysicalForcingSourceJets → PhysicalMixedWeightAssembly → PhysicalIntegerUnitPrices → PhysicalIntegerHomogeneity.
+3. MTJ → SpatialMaterialRows → AngularGaussianSourceRows → UniformSpectralSampling → MeanSamplingAssembly.
+
+The original owners adopted the Homogeneity and Windows repairs at 436. Homogeneity
+`b5ae1accb10996746f9bf56a47cdff2710c8d050` expands the original cross term on both
+sides, differentiates the actual real path before applying Complex.ofReal, and derives
+the original two covector germs from the same open domain. Windows
+`0c8969e7721e7355a654a8a71cb9d1b277e3c6f9` binds the two intended Endpoint price
+functions; the original fee proof stays in place. The earlier guarded repair generators
+are historical and must not be reapplied.
+
+ShapeRows `4d1b5ced1a57a395445cd4d854d3c8e669b653f5` retains all 21 public heads
+verbatim and the same heartbeat budgets. Its private abstract Hessian estimates use the
+original normalHessianPair and standard operator norms. The private ProperSpace parameter
+is supplied by the actual finite Euclidean target, including dimension zero. The original
+state, complete model tensor, packet acceleration, observation windows and jet fee remain.
+The older concrete BoundedPair alternatives are retired. The later fixed436 log actually records this module Built 116 s; the independent
+query phase of that combined gate was not executed.
+
+MeanSamplingAssembly `22d928b8bedfb8b1a003db334e3ce7efb68c2627` adopts the actual
+indicator integral, a bound on the norm of the original derivative, same-domain filter
+germs, and the isometric curry/integral identity. The uniformJets field now writes its
+iterated derivative definition directly, so the structure retains only its original
+TopologicalSpace parameter for Θ. The sampled diagonal uses the original G with the same
+constant cell weight at the same pick i; neither a new metric on the finite sample nor a
+new packet is introduced. Its original λ₀ identifier is escaped consistently. The
+bilinear price uses standard norms; continuous maxima use the actual ContinuousOn.sup
+lemma. The leading-chart definition explicitly binds the original D, cover, table, T and C.
+Root/proof/audit/bridge checked the relevant supplier/consumer equalities; none is claimed
+compiled before its fixed gate returns.
+
+Pinned Mathlib checks supporting the review include
+Order/Filter/Basic:973 (eventuallyEq_of_mem),
+Order/Filter/Defs:110 (mem_of_superset),
+MeasureTheory/Integral/Bochner/ContinuousLinearMap:73 and 126 (evaluation and equivalence
+commute with the actual integral), and Topology/Order/Lattice:197 (ContinuousOn.sup).
+The pin remains `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+
+### Nineteen remaining lexical sites handed to the original owners
+
+All nineteen are closing absolute-value delimiters immediately followed by multiplication.
+UnitPrices line 46 is now a real parser diagnostic in the fixed436 log. The remaining
+sites are source review; no successful build of these four files is claimed.
+
+| Existing path | Pinned blob | Sites |
+| --- | --- | --- |
+| CriticalEmbedding/Convergence/PhysicalIntegerUnitPrices.lean | `645291e3efecdd2750a3108c29cc718ea665af00` | 5: 46, 47, 49, 49, 50 |
+| CriticalEmbedding/Convergence/PhysicalMixedWeightAssembly.lean | `7e9619a6243a2bd0ac9aa9bb0b44e89ffd710cd6` | 4: 333, 348, 415, 424 |
+| CriticalEmbedding/Convergence/PhysicalForcingSourceJets.lean | `8656ce41e5fd9b66e5ba24fd25d29489219ad2ce` | 8: 64, 167, 382, 473, 600, 687, 727, 804 |
+| CriticalEmbedding/Endpoint/SpatialMaterialRows.lean | `e39485e37046188f631c4a2cd333ca3f300882ca` | 2: 269, 322 |
+
+The smallest guarded transformation, to be applied only by each original owner to the
+matching full source, is:
+
+```javascript
+function separateAbsMultiplication(source, expectedCount) {
+  if (source.split("|*").length - 1 !== expectedCount)
+    throw new Error("stale source: inspect the current owner revision");
+  return source.replaceAll("|*", "| *");
+}
+```
+
+Counts are 5, 4, 8 and 2 in the table order. No foreign file was modified by this window.
+The existing field/placement/price supplier calls retain their actual argument order.
+The two SpatialMaterialRows sites are additional to, and separately recorded from, the
+earlier seventeen. The same Unit log also reports standard ChartForm instances at 99/373 and surplus
+intro binders at 175/306. The narrow candidates remove only N' from
+`intro price hprice N' ell Δ` and N from `intro N ell Δ`: the alias's initial
+let-bound order has already been reduced. The direct third declaration's explicit
+N binder remains. Standard dual/form instances can be reused from the already-built
+PhysicalIntegerFeedback source; no budget, price, state or added norm assumption is proposed.
+These candidates remain UNCOMPILED pending the original owner's application.
+
+No claim is made that either FourPointKernelReconstruction or the new
+Stress physical-election branch is an MTJ ancestor: the investigated imports did not
+establish those complete paths.
+
+### Remaining radial caller, with the original witnesses
+
+The 5de installation now buys the enhanced coordinates, radial angular price and initial
+minimum cap before the same first request. It sends the same numeric first h₀ and selected
+windows to fixed_radial_density_windows and all_reached_radial_densities. Those earlier
+missing source calls are retired. The 436 determinant transport and 41d L2 Hermite additions
+are separate source additions; their presence does not supply the missing physical inverse
+or the remaining radial caller.
+
+The remaining caller must build SitewisePrimaryReturn for the same radial R/E, not supply
+it as a new theorem hypothesis. The existing charged_grid_component_jets_of_site_atoms
+takes precisely those rooms, actual angular atoms, integrated physical tensor and leading
+strain. In the same callback, set value to radialMaterialValueFee and joint to
+radialMaterialJointFee, retain radialStageSourceFees, and purchase
+
+`K = physicalPositivePrimaryPairFee … + 2 * physicalFrozenGridPairFee …`.
+
+The first quote already accepts this K before h₀. Later-stage spatial and radial caps can
+be combined before the existing ceiling callback. The two spatial inequalities, the
+angular error, the unchanged order gap N+p+5≤J and the actual density floor then supply the
+existing transfer. The bound on raw density sums and the bound on actualStrength are
+distinct types; use actualStrength_eq for the latter.
+
+For a joint packet already selected on the same partition, the index passed to
+radial_site_moment_primary_return is
+`fun i l ↦ pk b ⟨i,(Fintype.equivFin (E₀.chargedGridIndex R i (step b))).symm l⟩`.
+This is the original grid decoding, not a new sample. Selecting those packets still
+requires the original strict one-point/two-point probability conditions. If that selector
+is called inside the same room callback, preserve the available radii and kept equalities
+to prove E₀.width x≤16*w. The conditional angular payment still requires
+`9/8 < (degree+1)*par.β`; no arbitrary-degree conclusion is asserted.
+
+This caller work is UNCOMPILED. The exact Theorem1, unconditional PrescribedMetricTarget,
+whole-repository lake build and final standard-axiom verification remain OPEN.
