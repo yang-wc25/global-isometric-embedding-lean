@@ -6941,3 +6941,114 @@ theorem exists_smooth_nonvanishing_stabilized_residual_section_eqOn {n : ℕ} {M
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper GlobalEmbedding.NormalPolar
+open scoped ContDiff
+
+/-- Removing the distinguished unit line from the stabilized normal space
+leaves a space of the dimension of the source. -/
+theorem finrank_stabilized_residual_normal_space {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M]
+    (i : M → PreEu (2*n)) (x : M)
+    (hinj : Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (u : PreStab (2*n)) (hunit : ‖u‖ = 1)
+    (horiz : u.fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x) :
+    let ν := normalSpace (I := 𝓘(ℝ,PreEu n)) i x
+    let W := ν.comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ u)ᗮ
+    Module.finrank ℝ W = n := by
+  intro ν W
+  let C := ν.comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap
+  have hν : Module.finrank ℝ ν = n := by
+    have h := immersion_normal_rank (I := 𝓘(ℝ,PreEu n)) i x hinj
+    rw [finrank_euclideanSpace_fin] at h
+    change Module.finrank ℝ ν = 2*n - n at h
+    omega
+  let unpack : C ≃ₗ[ℝ] (ν × ℝ) :=
+    { toFun := fun w ↦ (⟨w.val.fst,w.property⟩,w.val.snd)
+      invFun := fun p ↦ ⟨WithLp.toLp 2 ((p.1 : PreEu (2*n)),p.2),p.1.property⟩
+      left_inv := fun _ ↦ rfl
+      right_inv := fun _ ↦ rfl
+      map_add' := fun _ _ ↦ rfl
+      map_smul' := fun _ _ ↦ rfl }
+  have hC : Module.finrank ℝ C = n+1 := by
+    rw [unpack.finrank_eq, Module.finrank_prod, hν, Module.finrank_self]
+  have hline : ℝ ∙ u ≤ C := (Submodule.span_singleton_le_iff_mem u C).mpr horiz
+  have hn0 : u ≠ 0 := by
+    intro h
+    simpa [h] using hunit
+  have hd : Module.finrank ℝ (ℝ ∙ u) + n = Module.finrank ℝ C := by
+    rw [finrank_span_singleton hn0,hC]
+    omega
+  change Module.finrank ℝ (C ⊓ (ℝ ∙ u)ᗮ : Submodule ℝ (PreStab (2*n))) = n
+  rw [inf_comm]
+  exact Submodule.finrank_add_inf_finrank_orthogonal' hline hd
+
+/-- On an open neighborhood, the residual normal spaces have smooth ambient
+representatives of a fiberwise isometry from Euclidean space and of its inverse. -/
+theorem exists_local_stabilized_residual_normal_isometry_coordinates {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N : M → PreStab (2*n)) (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hunit : ∀ x, ‖N x‖ = 1)
+    (horiz : ∀ x, (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x) (m₀ : M) :
+    let X := PreEu n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let W := fun x ↦ (normalSpace (I := I) i x).comap
+      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N x)ᗮ
+    ∃ U : Set M, IsOpen U ∧ m₀ ∈ U ∧
+      ∃ (J : M → X →L[ℝ] G) (Q : M → G →L[ℝ] X),
+        ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ J U ∧ ContMDiffOn I 𝓘(ℝ,G →L[ℝ] X) ∞ Q U ∧
+        ∀ x ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W x, (∀ v, J x v = (e v : G)) ∧
+          ∀ w : W x, Q x (w : G) = e.symm w := by
+  intro X G I W
+  have hdim : Module.finrank ℝ (W m₀) = n :=
+    finrank_stabilized_residual_normal_space i m₀ (hinj m₀) (N m₀) (hunit m₀) (horiz m₀)
+  obtain ⟨e₀⟩ : Nonempty (X ≃ₗᵢ[ℝ] W m₀) :=
+    ⟨((stdOrthonormalBasis ℝ (W m₀)).reindex (finCongr hdim)).repr.symm⟩
+  let P := fun x : M ↦ (W x).starProjection
+  have hP : ContMDiff I 𝓘(ℝ,G →L[ℝ] G) ∞ P :=
+    contMDiff_stabilized_residual_normal_projection i hi hinj N hN hunit horiz
+  let O := {L : G →L[ℝ] G | ‖L - P m₀‖ < 1}
+  have hO : IsOpen O := isOpen_lt (continuous_id.sub continuous_const).norm continuous_const
+  let U := P ⁻¹' O
+  have hU : IsOpen U := hO.preimage hP.continuous
+  have hm₀ : m₀ ∈ U := by
+    change ‖P m₀ - P m₀‖ < 1
+    simp
+  have hclose (x : M) (hx : x ∈ U) : ‖P x - P m₀‖ < 1 := hx
+  let T := fun x : M ↦ actualPolarOperator (P x) (P m₀)
+  have hT : ContMDiffOn I 𝓘(ℝ,G →L[ℝ] G) ∞ T U :=
+    contMDiffOn_actualPolarOperator I P (fun _ ↦ P m₀) U hP.contMDiffOn contMDiffOn_const hclose
+  let J₀ : X →L[ℝ] G := (W m₀).subtypeL.comp e₀.toContinuousLinearEquiv.toContinuousLinearMap
+  let J := fun x : M ↦ (T x).comp J₀
+  have hJ : ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ J U := hT.clm_comp contMDiffOn_const
+  let Q := fun x : M ↦ (J x).adjoint
+  let adj : (X →L[ℝ] G) →L[ℝ] (G →L[ℝ] X) :=
+    (ContinuousLinearMap.adjoint (𝕜 := ℝ) (E := X) (F := G)).toContinuousLinearEquiv.toContinuousLinearMap
+  have hAdj : ContMDiff 𝓘(ℝ,X →L[ℝ] G) 𝓘(ℝ,G →L[ℝ] X) ∞ adj :=
+    ContinuousLinearMap.contMDiff (𝕜 := ℝ) (E := X →L[ℝ] G) (F := G →L[ℝ] X) (n := ∞) adj
+  have hQ : ContMDiffOn I 𝓘(ℝ,G →L[ℝ] X) ∞ Q U := hAdj.comp_contMDiffOn hJ
+  refine ⟨U,hU,hm₀,J,Q,hJ,hQ,?_⟩
+  intro x hx
+  let k := actualNormalPolarEquiv (W x) (W m₀) (hclose x hx)
+  let e : X ≃ₗᵢ[ℝ] W x := e₀.trans k
+  have heJ (v : X) : J x v = (e v : G) := by
+    change actualPolarOperator (W x).starProjection (W m₀).starProjection (e₀ v : G) = (k (e₀ v) : G)
+    rw [← actualNormalPolarEquiv_operator (W x) (W m₀) (hclose x hx)]
+    simp [k, ContinuousLinearMap.comp_apply]
+  refine ⟨e,heJ,?_⟩
+  intro w
+  change (J x).adjoint (w : G) = e.symm w
+  apply ext_inner_left ℝ
+  intro v
+  rw [ContinuousLinearMap.adjoint_inner_right, heJ v]
+  change inner ℝ (e v) w = inner ℝ v (e.symm w)
+  simpa only [e.apply_symm_apply] using e.inner_map_map v (e.symm w)
+
+end CriticalEmbedding.Stress
+end
