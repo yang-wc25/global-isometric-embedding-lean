@@ -1,0 +1,93 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796753096460",
+  "timestamp_utc": "2026-12-08T18:11:58Z",
+  "commit_sha": "5de5467f658c363ca5e8335a527ec55cf7c13c8a",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 14,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeSmoothedShapeElection",
+    "CriticalEmbedding.SignedPencils.P03.CubicGoodSheetOpen",
+    "CriticalEmbedding.SignedPencils.P04.SpectralQuadraticHost",
+    "CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRadialRoomTrace.moment_strata",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density_windows",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalQuadraticFixedMomentSamplingAt.installed_radial_densities",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PreferredMeasuredGaussianProgram.installed_radial_density",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalTerminalTemplates.Anchors.radial_moment_jet_costs",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_stage_moment_entry",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.material_registered_kernel_det_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.material_grid_det_at_common_point",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_normalized_hermite_gram",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_tensor_hermite_gram",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.physical_finite_hermite_coefficient",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_densities",
+    "CriticalEmbedding.SignedPencils.P03.exists_persistent_real_cubic_minor",
+    "CriticalEmbedding.SignedPencils.P03.isOpen_cubic_good_on_exact_sheet",
+    "CriticalEmbedding.SignedPencils.P03.exists_cubic_good_subpatch",
+    "CriticalEmbedding.SignedPencils.P04.exists_signed_angular_jet_host_neighborhood",
+    "CriticalEmbedding.SignedPencils.P04.exists_spectral_quadratic_host_of_rank_and_readings",
+    "CriticalEmbedding.Convergence.exists_terminal_divided_position_price",
+    "CriticalEmbedding.Convergence.exists_terminal_reference_quarters_and_low",
+    "CriticalEmbedding.Convergence.exists_waveform_terminal_entrance_at_order",
+    "CriticalEmbedding.Convergence.exists_waveform_terminal_entrance"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeSmoothedShapeElection.lean": {
+      "bytes": 2295707,
+      "git_blob_sha": "e65ea895a6be0b0b24915c1ccc854440d823c955"
+    },
+    "CriticalEmbedding/SignedPencils/P03/CubicGoodSheetOpen.lean": {
+      "bytes": 24163,
+      "git_blob_sha": "ddc5de6ae2e264d8e6b57bb6333f5f29a67ac9cc"
+    },
+    "CriticalEmbedding/SignedPencils/P04/SpectralQuadraticHost.lean": {
+      "bytes": 13382,
+      "git_blob_sha": "1118bf35190f18d61fc98b5f49e692becaec5aa0"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalReferenceJets.lean": {
+      "bytes": 50860,
+      "git_blob_sha": "fc15d69058ced885b2d4028f20f13f6d40f1dcf5"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeSmoothedShapeElection CriticalEmbedding.SignedPencils.P03.CubicGoodSheetOpen CriticalEmbedding.SignedPencils.P04.SpectralQuadraticHost CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets",
+      "exit_code": 1,
+      "duration_sec": 408.17,
+      "output_bytes": 2189896
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 438.55
+}
