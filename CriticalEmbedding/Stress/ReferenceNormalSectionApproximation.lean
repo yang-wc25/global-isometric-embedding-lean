@@ -6669,3 +6669,126 @@ theorem exists_global_even_dim_finite_component_bubble_zero_index_adjustment_in 
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Filter CriticalEmbedding.NewBatch10
+open scoped Classical ContDiff Topology BigOperators
+
+/-- If each component meeting the old zero set has even signed index sum,
+choose one stabilized pair whose signed sum vanishes on every component. -/
+theorem exists_global_even_dim_normal_sections_with_balanced_component_indices {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (PreEu n) M]
+    [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (s : M → PreEu (2*n)) (hs : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ s)
+    (hn : ∀ x, s x ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x)
+    (hpos : 0 < n) (heven : Even n)
+    (hfinite : {y | s y = 0}.Finite)
+    (htrans : ∀ y, s y = 0 → (mvfderiv 𝓘(ℝ,PreEu n) s y).toLinearMap.range =
+      normalSpace (I := 𝓘(ℝ,PreEu n)) i y) :
+    let X := PreEu n
+    let Y := X × PreStab n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let κ := fun y : M ↦ extChartAt I y
+    let D := fun y ↦ fderiv ℝ (i ∘ (κ y).symm) (κ y y)
+    let ds := fun y ↦ fderiv ℝ (s ∘ (κ y).symm) (κ y y)
+    let ν := fun y ↦ normalSpace (I := I) i y
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    let last := WithLp.toLp 2 ((0:PreEu (2*n)),(1:ℝ))
+    let β := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    let oi := fun y ↦ relativeZeroIndex β (D y).toLinearMap (ds y).toLinearMap
+    let wt := fun (b y : M) ↦ if y ∈ connectedComponent b then (1:ℤ) else 0
+    let oldSum := fun b ↦ ∑ y ∈ hfinite.toFinset, wt b y * oi y
+    (∀ y, s y = 0 → Even (oldSum y)) →
+    ∃ (b₀ : Module.Basis (Fin (n+1)) ℝ (X × ℝ))
+      (c : (G × ℝ) ≃ₗ[ℝ] PreEu (2*(n+1)))
+      (A B : (Y ≃ₗ[ℝ] G) → (X × ℝ) →ₗ[ℝ] PreEu (2*(n+1)))
+      (ε : ℤ) (N S : M → G)
+      (hZ : {y | S y = 0}.Finite) (idx : M → ℤ),
+      let ri := fun F ↦ relativeZeroIndex b₀ (A F) (B F)
+      (∀ H v t, A H (v,t) = c (H (v,WithLp.toLp 2 ((0:X),t)),0)) ∧
+      (∀ H h t, B H (h,t) = c (H (0,WithLp.toLp 2 (h,(0:ℝ))),t)) ∧
+      (ε = 1 ∨ ε = -1) ∧
+      (∀ y, s y = 0 → ∀ᶠ x in 𝓝 y, N x = last ∧ S x = hor (s x)) ∧
+      ContMDiff I 𝓘(ℝ,G) ∞ N ∧ ContMDiff I 𝓘(ℝ,G) ∞ S ∧
+      (∀ y, ‖N y‖ = 1 ∧ (N y).fst ∈ ν y ∧ (S y).fst ∈ ν y ∧ inner ℝ (S y) (N y) = 0) ∧
+      (∀ y, (∀ x, s x = 0 → y ∉ connectedComponent x) → N y = last ∧ S y = hor (s y)) ∧
+      (∀ y, S y = 0 →
+        ∃ F : Y ≃ₗ[ℝ] G, (∀ (v h : X) (t : ℝ), F (v,WithLp.toLp 2 (h,t)) =
+          hor (D y v) + fderiv ℝ (S ∘ (κ y).symm) (κ y y) h + t • N y) ∧ idx y = ri F) ∧
+      (∀ y, S y = 0 →
+        let DS := fderiv ℝ (S ∘ (κ y).symm) (κ y y)
+        HasFDerivAt (S ∘ (κ y).symm) DS (κ y y) ∧ DS.toLinearMap.range =
+          (ν y).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N y)ᗮ) ∧
+      (∀ y, S y = 0 → idx y = 1 ∨ idx y = -1) ∧
+      (∀ y, s y = 0 → idx y = ε * oi y) ∧
+      (∀ b : M, ∑ y ∈ hZ.toFinset, wt b y * idx y = 0) := by
+  classical
+  intro X Y G I κ D ds ν hor last β oi wt oldSum hEven
+  let C : Set (Set M) := connectedComponent '' {y | s y = 0}
+  have hC : C.Finite := hfinite.image connectedComponent
+  letI : Fintype C := hC.fintype
+  have repr (j : C) : ∃ y : M, s y = 0 ∧ connectedComponent y = (j : Set M) :=
+    j.property
+  choose a ha using repr
+  have hdist : Pairwise (fun j l : C ↦ connectedComponent (a j) ≠ connectedComponent (a l)) := by
+    intro j l hjl h
+    exact hjl (Subtype.ext ((ha j).2.symm.trans (h.trans (ha l).2)))
+  choose t ht using fun j : C ↦ hEven (a j) (ha j).1
+  let z (j : C) := -t j
+  have hmeet (j : C) (_ : z j ≠ 0) :
+      (Set.univ ∩ connectedComponent (a j)).Nonempty :=
+    ⟨a j, Set.mem_univ _, mem_connectedComponent⟩
+  obtain ⟨b₀,c,A,B,ε,p,N,S,hZ,idx,H⟩ :=
+    exists_global_even_dim_finite_component_bubble_zero_index_adjustment_in
+      i hi hinj s hs hn hpos heven a z hdist Set.univ isOpen_univ hmeet hfinite htrans
+  obtain ⟨hA,hB,hε,_,hgerm,hN,hS,hfiber,hout,_,_,hreal,hown,hsign,hold,_,hsum⟩ := H
+  refine ⟨b₀,c,A,B,ε,N,S,hZ,idx,?_⟩
+  intro ri
+  refine ⟨hA,hB,hε,hgerm,hN,hS,hfiber,?_,hreal,hown,hsign,hold,?_⟩
+  · intro y hy
+    exact hout y (Or.inr (fun j _ ↦ hy (a j) (ha j).1))
+  · intro b
+    have hsumB : (∑ y ∈ hZ.toFinset, wt b y * idx y) = ε * (oldSum b +
+        2 * (∑ j : C, if connectedComponent b = connectedComponent (a j) then z j else 0)) := hsum b
+    rw [hsumB]
+    by_cases hb : connectedComponent b ∈ C
+    · let j : C := ⟨connectedComponent b,hb⟩
+      have he : connectedComponent b = connectedComponent (a j) := (ha j).2.symm
+      have ho : oldSum b = t j + t j := by
+        calc
+          oldSum b = oldSum (a j) := by simp only [oldSum,wt,he]
+          _ = t j + t j := ht j
+      have hu : (∑ l : C, if connectedComponent b = connectedComponent (a l) then z l else 0) =
+          z j := by
+        rw [Finset.sum_eq_single j]
+        · exact if_pos he
+        · intro l _ hlj
+          exact if_neg (fun hl ↦ hdist hlj (hl.symm.trans he))
+        · simp
+      rw [ho,hu]
+      change ε * ((t j + t j) + 2 * (-t j)) = 0
+      ring
+    · have hnC (j : C) : connectedComponent b ≠ connectedComponent (a j) := by
+        intro he
+        apply hb
+        rw [he,(ha j).2]
+        exact j.property
+      have hu : (∑ j : C, if connectedComponent b = connectedComponent (a j) then z j else 0) =
+          0 := Finset.sum_eq_zero (fun j _ ↦ if_neg (hnC j))
+      have ho : oldSum b = 0 := by
+        apply Finset.sum_eq_zero
+        intro y hy
+        have hy0 : s y = 0 := hfinite.mem_toFinset.mp hy
+        have hyout : y ∉ connectedComponent b :=
+          fun hyb ↦ hb ⟨y,hy0,(connectedComponent_eq hyb).symm⟩
+        change (if y ∈ connectedComponent b then (1:ℤ) else 0) * oi y = 0
+        rw [if_neg hyout,zero_mul]
+      rw [ho,hu,mul_zero,add_zero,mul_zero]
+
+end CriticalEmbedding.Stress
+end
