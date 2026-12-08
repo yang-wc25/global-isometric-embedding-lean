@@ -763,6 +763,155 @@ variable {ι : Type*} [Fintype ι] {J steps : ℕ}
 variable {Ord Res Ax Mode Site Reg Donor Copy : Type*} [Fintype Reg] [Fintype Donor] [Fintype Copy]
 variable {W : E n → Type*} [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
+private theorem native_performed_comparison_mean_chart_at_column_bounds
+    (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (L a rBase R κ η : ℝ)
+    (ha : 0<a) (hr : 0<rBase) (hr1 : rBase≤1) (book : UniformPhysicalComparisonLowJets g A (1/2) L a rBase)
+    (oneR : 1≤R) (hk : 0<κ) (hη : 0<η) :
+    ∃ r : ℝ, 0<r ∧ r≤rBase ∧ ∀ m N : ℕ, ∃ Hu : ℝ, 0≤Hu ∧
+    ∀ (c : ι → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
+    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : ι) (z : Eu n)
+      (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M) (sl : ℕ → ℝ)
+      (T : TerminalFourierData Reg Res Mode (Eu n) W)
+      (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
+      (mat : FourPartEntryMaterial T data) (hist : HistoryPrices) (sh : ShapePrices) (C amp fee err prev : ℝ)
+      (app : AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) T data mat hist sh J q steps C amp fee err prev F debit sl (A.chart i) (c i) z s),
+    let μ := app.window.μ
+    let Fstar := F (steps+1)
+    let e := A.nativeCharts c s i
+    (∀ k : Fin q, ∀ y ∈ app.window.observations,
+      ‖terminalCarrierColumn app.window app.frame k y‖ ≤ R ∧
+      ‖fderiv ℝ (terminalCarrierColumn app.window app.frame k) y‖ ≤ R) →
+    ContDiffOn ℝ ∞ (terminalCarrierFrame app.window app.frame) app.window.domain →
+    ContDiffOn ℝ ∞ (terminalHeldStrength app.frame app.window.C) app.window.domain →
+    ContMDiff 𝓘(ℝ,Eu n) 𝓘(ℝ,Eu (criticalDim n)) ∞ Fstar →
+    (∀ x v, |originalResidual g Fstar x v v|≤(1/2:ℝ)*g.inner x v v) → NativeReferenceSecondThird A c s (1/2) Fstar →
+    ∀ (shapeTol gainPrice gainTol : ℝ), TerminalShapeReadingAt app.frame app.shape C shapeTol gainPrice gainTol →
+    shapeTol≤κ/2 → (∀ y∈app.window.observations, ∀ v : Eu q, κ*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel app.window app.frame y)‖) →
+    ∀ (p : PhysicalIterationState (n:=n) (M:=M)), ‖p.low A c s‖≤r → ∀ (b : ℝ), 0<b → b≤1 → 2*b≤A.radius →
+    ∀ D : SymmetricTensorSection (I:=𝓘(ℝ,Eu n)) (M:=M),
+    let pair := smoothedCorrectionPair m ((s:ℝ)*b) A.part A.chart A.cutoff p.position D
+    let Fbar := installedPosition Fstar pair.1 ((s:ℝ)*μ)
+    let f := nativeReferenceMap A c s Fstar i
+    let fbar := nativeReferenceMap A c s Fbar i
+    let shift := fun y ↦ lastWaveOffset app.window.center (c i) s+y
+    let frame := terminalCarrierFrame app.window app.frame ∘ shift
+    let strength := terminalHeldStrength app.frame app.window.C ∘ shift
+    let moved := carrierTransportedFrame f fbar frame
+    ∀ (old : NormalMeanChart S q Fstar e ((s:ℝ)*μ)) (Z : Set (Eu n)),
+    old.stress=j → EqOn old.frame (fun y ↦ (frame y).comp (strength y)) old.domain →
+    old.support⊆Z → Z⊆old.domain → Z⊆A.observationSet c s i → MapsTo shift old.domain app.window.domain → MapsTo shift Z app.window.observations →
+    ∃ updated : NormalMeanChart S q Fbar e ((s:ℝ)*μ),
+      Z⊆updated.domain ∧ updated.domain⊆old.domain ∧ updated.support=old.support ∧
+      updated.stress=old.stress ∧ updated.metric=old.metric ∧ updated.forcing=old.forcing ∧
+      updated.frame=(fun y ↦ (moved y).comp (strength y)) ∧
+      updated.row=physicalMaterialShapeRow j μ fbar moved strength ∧
+      ∀ x∈Z, (‖updated.row x-old.row x‖<η ∧ ‖fderiv ℝ updated.row x-fderiv ℝ old.row x‖<η) ∧
+        ∀ d≤N, b^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (μ⁻¹ • (fbar-f))) x‖≤Hu := by
+  classical
+  obtain ⟨δ,hδ,hδa,payFloor⟩ := exists_terminal_sampled_comparison_floor (n:=n) (q:=q) L a R (κ/2) ha (half_pos hk)
+  obtain ⟨rMotion,hMotion,_,buyMotion⟩ := sampled_displacement_all_orders A δ hδ
+  obtain ⟨rRow,hRow,inBase,_,buyRows⟩ := exists_same_low_class_shape_sampling (q:=q) g A j L a rBase R η ha hr hr1 book oneR hη
+  refine ⟨min rRow rMotion,lt_min hRow hMotion,(min_le_left ..).trans inBase,?_⟩
+  intro m N
+  obtain ⟨Hu,hHu,rows⟩ := buyRows m N
+  obtain ⟨_,_,motion⟩ := buyMotion m 0
+  refine ⟨Hu,hHu,?_⟩
+  intro c s hs F i z debit sl T data mat hist sh C amp fee err prev app μ Fstar e points frameSmooth strengthSmooth hF relative source tol gain gainTol read tolSmall model p hp
+    b hb hb1 buffer D pair Fbar f fbar shift frame strength moved oldPhysical Z hj frameRead body sample observed dom seen
+  let old : NormalMeanChart S q ((s:ℝ)⁻¹ • Fstar) e μ :=
+    native_rescaled_mean_chart oldPhysical (s:ℝ)⁻¹ (inv_ne_zero s.property.ne') rfl
+      (by rw [←mul_assoc,inv_mul_cancel₀ s.property.ne',one_mul])
+  have stressEq : old.stress=j := hj
+  have frames : EqOn old.frame (fun y ↦ (frame y).comp (strength y)) old.domain := frameRead
+  have hm : 0<μ := app.shape.valid.μ_pos
+  have hm1 : μ≤1 := app.shape.valid.μ_le
+  obtain ⟨physical,rowAt⟩ := rows c s hs μ b hm hm1 hb hb1 buffer Fstar hF relative source p (hp.trans (min_le_left ..)) D
+  have fReg := native_reference_smooth_on_chart A c s Fstar hF i old.domain old.inside
+  have fbReg := native_reference_smooth_on_chart A c s Fbar physical.comparisonSmooth i old.domain old.inside
+  let u := μ⁻¹ • (fbar-f)
+  have uReg : ContDiffOn ℝ ∞ u old.domain := (fbReg.sub fReg).const_smul μ⁻¹
+  let fc := nativePosition (Fstar ∘ ((A.chart i).symm : Eu n → M)) (c i) s
+  let bc := nativePosition (Fbar ∘ ((A.chart i).symm : Eu n → M)) (c i) s
+  have fcEq := native_centered_position_eq A c s Fstar i
+  have bcEq := native_centered_position_eq A c s Fbar i
+  have df : fderiv ℝ fc=fderiv ℝ f := by funext y; rw [fcEq,fderiv_sub_const]
+  have df₂ : fderiv ℝ (fderiv ℝ fc)=fderiv ℝ (fderiv ℝ f) := congrArg (fderiv ℝ) df
+  have shReg : ContDiff ℝ ∞ shift := contDiff_const.add contDiff_id
+  have rf₀ : ContDiffOn ℝ ∞ frame old.domain := frameSmooth.comp shReg.contDiffOn dom
+  have re₀ : ContDiffOn ℝ ∞ strength old.domain := strengthSmooth.comp shReg.contDiffOn dom
+  obtain ⟨_,_,arrays⟩ := lastWave_native_arrays app
+  have colsReg (k : Fin q) : ContDiffOn ℝ ∞ (physicalShapeColumns frame strength k) old.domain :=
+    rf₀.clm_apply (re₀.clm_apply contDiffOn_const)
+  have colsNormal (k : Fin q) (x) (hx : x∈old.domain) :
+      physicalShapeColumns frame strength k x ∈ firstJetNormal (fderiv ℝ f x) := by
+    rw [←df,(arrays x (dom hx)).1]
+    change actualPolarOperator (firstJetNormal (fderiv ℝ (app.window.old+app.window.Z) (shift x))).starProjection _ _ ∈ _
+    rw [actualPolarOperator_eq_compression_formula]
+    exact SetLike.coe_mem _
+  have hess (x) (hx : x∈Z) : ‖ShapeResponse.rawHessian f x‖≤R ∧
+      ‖fderiv ℝ (ShapeResponse.rawHessian f) x‖≤R := by
+    have hff : ShapeResponse.rawHessian fc=ShapeResponse.rawHessian f := df₂
+    have low := source i x (observed hx)
+    have eqs := ShapeResponse.raw_jet_norms fc x
+    have hR : (1/2:ℝ)≤R := (by norm_num : (1/2:ℝ)≤1).trans oneR
+    simpa only [hff] using And.intro (eqs.1.le.trans (low.1.trans hR)) (eqs.2.le.trans (low.2.trans hR))
+  have colBound (k : Fin q) (x) (hx : x∈Z) : ‖physicalShapeColumns frame strength k x‖≤R ∧
+      ‖fderiv ℝ (physicalShapeColumns frame strength k) x‖≤R := by
+    let v := terminalCarrierColumn app.window app.frame k
+    change ‖v (shift x)‖≤R ∧ ‖fderiv ℝ (fun y ↦ v (lastWaveOffset app.window.center (c i) s+y)) x‖≤R
+    rw [fderiv_comp_add_left]
+    exact points k (shift x) (seen hx)
+  have first (x) (hx : x∈Z) : fderiv ℝ f x∈firstJets L a := by
+    rw [←df]
+    exact physical.referenceFirst i x (observed hx)
+  have oldFloor (x) (hx : x∈Z) (v : Eu q) : (κ/2)*‖v‖ ≤ ‖normalRowSynthesis μ f (physicalShapeColumns frame strength) x v‖ := by
+    have paid := lastWave_reference_floor app read tolSmall model x (seen hx) v
+    change (κ/2)*‖v‖ ≤ ‖normalRowSynthesis μ fc (physicalShapeColumns frame strength) x v‖ at paid
+    simpa only [normalRowSynthesis_apply,normalizedNormalShapeRow,nativeSecondFormArray,df,df₂] using paid
+  have cd : fderiv ℝ (μ⁻¹ • (bc-fc))=fderiv ℝ u := by
+    rw [bcEq,fcEq]
+    exact native_divided_displacement_first_eq f fbar _ _ μ
+  have cd₂ : ShapeResponse.rawHessian (μ⁻¹ • (bc-fc))=ShapeResponse.rawHessian u := congrArg (fderiv ℝ) cd
+  have small (x) (hx : x∈Z) : ‖fderiv ℝ u x‖≤δ ∧ ‖ShapeResponse.rawHessian u x‖≤δ ∧ ‖fderiv ℝ (ShapeResponse.rawHessian u) x‖≤δ := by
+    have bill := (motion c s hs μ b hm hb hb1 buffer Fstar p.position p.smooth (hp.trans (min_le_right ..)) D i x (observed hx)).1
+    change ‖fderiv ℝ (μ⁻¹ • (bc-fc)) x‖≤δ ∧ ‖ShapeResponse.rawHessian (μ⁻¹ • (bc-fc)) x‖≤δ ∧ ‖fderiv ℝ (ShapeResponse.rawHessian (μ⁻¹ • (bc-fc))) x‖≤δ at bill
+    simpa only [cd,cd₂] using bill
+  have newFloor := payFloor f fbar μ hm hm1 old.domain Z old.openDomain sample fReg uReg
+    (fun x hx ↦ ⟨first x hx,hess x hx⟩) small frame strength colsReg colsNormal colBound oldFloor
+  have gap (x) (hx : x∈Z) : ‖fderiv ℝ fbar x-fderiv ℝ f x‖≤a/48 := by
+    have nb := old.openDomain.mem_nhds (sample hx)
+    have d₁ := (fbReg.contDiffAt nb).differentiableAt (by simp)
+    have d₀ := (fReg.contDiffAt nb).differentiableAt (by simp)
+    have eq : μ • fderiv ℝ u x=fderiv ℝ fbar x-fderiv ℝ f x := by
+      change μ • fderiv ℝ (μ⁻¹ • (fbar-f)) x=_
+      rw [fderiv_const_smul (d₁.sub d₀) μ⁻¹,fderiv_sub d₁ d₀,smul_smul,mul_inv_cancel₀ hm.ne',one_smul]
+    rw [←eq,norm_smul,Real.norm_eq_abs,abs_of_pos hm]
+    exact (mul_le_of_le_one_left (norm_nonneg _) hm1).trans ((small x hx).1.trans hδa)
+  obtain ⟨updated,inD,subD,sameSupport,sameStress,sameMetric,sameForcing,sameRow,sameFrame⟩ :=
+    native_transported_mean_domain (F₁:=(s:ℝ)⁻¹ • Fbar) old Z sample body frame strength a ((κ/2)/2) ha (half_pos (half_pos hk)) fReg fbReg
+      rf₀ re₀ (fun x hx ↦ (first x hx).2) gap newFloor
+  rw [stressEq] at sameRow
+  have oldEq : EqOn old.row (physicalMaterialShapeRow j μ f frame strength) old.domain := by
+    intro x hx
+    have actual : PhysicalRowReading old.stress μ f frame strength old.row x := by
+      intro v w
+      simpa only [frames hx] using old.shape x hx v w
+    rw [←stressEq]
+    exact actual.eq_material (fReg.contDiffAt (old.openDomain.mem_nhds hx))
+  let physicalChart : NormalMeanChart S q Fbar e ((s:ℝ)*μ) :=
+    native_rescaled_mean_chart updated (s:ℝ) s.property.ne'
+      (by rw [smul_smul,mul_inv_cancel₀ s.property.ne',one_smul]) rfl
+  refine ⟨physicalChart,inD,subD,sameSupport,sameStress,sameMetric,sameForcing,sameFrame,sameRow,?_⟩
+  intro x hx
+  change (‖updated.row x-old.row x‖<η ∧ ‖fderiv ℝ updated.row x-fderiv ℝ old.row x‖<η) ∧ _
+  have near := oldEq.eventuallyEq_of_mem (old.openDomain.mem_nhds (sample hx))
+  have reg := ((old.rowSmooth.contDiffAt (old.openDomain.mem_nhds (sample hx))).differentiableAt (by simp)).congr_of_eventuallyEq near.symm
+  have paid := rowAt i old.domain old.openDomain old.inside frame strength (fun t ↦ (colsReg t).of_le (by simp)) colsNormal x (observed hx) (sample hx) (fun t ↦ colBound t x hx) reg
+  rw [sameRow,near.eq_of_nhds,near.fderiv_eq]
+  exact paid
+
+
 /-- The applied terminal waveform and the original low-class book select
 one radius before all smoothing orders. The resulting mean chart belongs
 to the actual comparison map at physical amplitude s*μ. Its metric,
@@ -808,85 +957,26 @@ theorem exists_performed_comparison_normal_mean_chart
       updated.row=physicalMaterialShapeRow j μ fbar moved strength ∧
       ∀ x∈Z, (‖updated.row x-old.row x‖<η ∧ ‖fderiv ℝ updated.row x-fderiv ℝ old.row x‖<η) ∧
         ∀ d≤N, b^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (μ⁻¹ • (fbar-f))) x‖≤Hu := by
-  classical
-  obtain ⟨δ,hδ,hδa,payFloor⟩ := exists_terminal_sampled_comparison_floor (n:=n) (q:=q) L a R (κ/2) ha (half_pos hk)
-  obtain ⟨rMotion,hMotion,_,buyMotion⟩ := sampled_displacement_all_orders A δ hδ
-  obtain ⟨rRow,hRow,inBase,_,buyRows⟩ := exists_same_low_class_shape_sampling (q:=q) g A j L a rBase R η ha hr hr1 book oneR hη
-  refine ⟨min rRow rMotion,lt_min hRow hMotion,(min_le_left ..).trans inBase,?_⟩
+  obtain ⟨r,hr',rle,atOrder⟩ := native_performed_comparison_mean_chart_at_column_bounds
+    (J:=J) (steps:=steps) (Ord:=Ord) (Res:=Res) (Ax:=Ax) (Mode:=Mode) (Site:=Site)
+    (Reg:=Reg) (Donor:=Donor) (Copy:=Copy) (W:=W) (q:=q) g A j L a rBase R κ η ha hr hr1 book oneR hk hη
+  refine ⟨r,hr',rle,?_⟩
   intro m N
-  obtain ⟨Hu,hHu,rows⟩ := buyRows m N
-  obtain ⟨_,_,motion⟩ := buyMotion m 0
+  obtain ⟨Hu,hHu,applyAt⟩ := atOrder m N
   refine ⟨Hu,hHu,?_⟩
-  intro c s hs F i z debit sl T data mat hist sh C amp fee err prev app μ Fstar e F₀ E₀ Vr ops one bound hF relative source tol gain gainTol read tolSmall model p hp
-    b hb hb1 buffer D pair Fbar f fbar shift frame strength moved oldPhysical Z hj frameRead body sample observed dom seen
-  let old : NormalMeanChart S q ((s:ℝ)⁻¹ • Fstar) e μ :=
-    native_rescaled_mean_chart oldPhysical (s:ℝ)⁻¹ (inv_ne_zero s.property.ne') rfl
-      (by rw [←mul_assoc,inv_mul_cancel₀ s.property.ne',one_mul])
-  have stressEq : old.stress=j := hj
-  have frames : EqOn old.frame (fun y ↦ (frame y).comp (strength y)) old.domain := frameRead
-  have hm : 0<μ := app.shape.valid.μ_pos
-  have hm1 : μ≤1 := app.shape.valid.μ_le
-  obtain ⟨physical,rowAt⟩ := rows c s hs μ b hm hm1 hb hb1 buffer Fstar hF relative source p (hp.trans (min_le_left ..)) D
-  have fReg := native_reference_smooth_on_chart A c s Fstar hF i old.domain old.inside
-  have fbReg := native_reference_smooth_on_chart A c s Fbar physical.comparisonSmooth i old.domain old.inside
-  let u := μ⁻¹ • (fbar-f)
-  have uReg : ContDiffOn ℝ ∞ u old.domain := (fbReg.sub fReg).const_smul μ⁻¹
-  obtain ⟨hess,colsReg,colsNormal,colBound⟩ := performed_reference_material_rows A c s F i app ops one oneR bound source old.domain Z observed dom seen
-  let fc := nativePosition (Fstar ∘ ((A.chart i).symm : Eu n → M)) (c i) s
-  let bc := nativePosition (Fbar ∘ ((A.chart i).symm : Eu n → M)) (c i) s
-  have fcEq := native_centered_position_eq A c s Fstar i
-  have bcEq := native_centered_position_eq A c s Fbar i
-  have df : fderiv ℝ fc=fderiv ℝ f := by funext y; rw [fcEq,fderiv_sub_const]
-  have df₂ : fderiv ℝ (fderiv ℝ fc)=fderiv ℝ (fderiv ℝ f) := congrArg (fderiv ℝ) df
-  have first (x) (hx : x∈Z) : fderiv ℝ f x∈firstJets L a := by
-    rw [←df]
-    exact physical.referenceFirst i x (observed hx)
-  have oldFloor (x) (hx : x∈Z) (v : Eu q) : (κ/2)*‖v‖ ≤ ‖normalRowSynthesis μ f (physicalShapeColumns frame strength) x v‖ := by
-    have paid := lastWave_reference_floor app read tolSmall model x (seen hx) v
-    change (κ/2)*‖v‖ ≤ ‖normalRowSynthesis μ fc (physicalShapeColumns frame strength) x v‖ at paid
-    simpa only [normalRowSynthesis_apply,normalizedNormalShapeRow,nativeSecondFormArray,df,df₂] using paid
-  have cd : fderiv ℝ (μ⁻¹ • (bc-fc))=fderiv ℝ u := by
-    rw [bcEq,fcEq]
-    exact native_divided_displacement_first_eq f fbar _ _ μ
-  have cd₂ : ShapeResponse.rawHessian (μ⁻¹ • (bc-fc))=ShapeResponse.rawHessian u := congrArg (fderiv ℝ) cd
-  have small (x) (hx : x∈Z) : ‖fderiv ℝ u x‖≤δ ∧ ‖ShapeResponse.rawHessian u x‖≤δ ∧ ‖fderiv ℝ (ShapeResponse.rawHessian u) x‖≤δ := by
-    have bill := (motion c s hs μ b hm hb hb1 buffer Fstar p.position p.smooth (hp.trans (min_le_right ..)) D i x (observed hx)).1
-    change ‖fderiv ℝ (μ⁻¹ • (bc-fc)) x‖≤δ ∧ ‖ShapeResponse.rawHessian (μ⁻¹ • (bc-fc)) x‖≤δ ∧ ‖fderiv ℝ (ShapeResponse.rawHessian (μ⁻¹ • (bc-fc))) x‖≤δ at bill
-    simpa only [cd,cd₂] using bill
-  have newFloor := payFloor f fbar μ hm hm1 old.domain Z old.openDomain sample fReg uReg
-    (fun x hx ↦ ⟨first x hx,hess x hx⟩) small frame strength colsReg colsNormal colBound oldFloor
-  have gap (x) (hx : x∈Z) : ‖fderiv ℝ fbar x-fderiv ℝ f x‖≤a/48 := by
-    have nb := old.openDomain.mem_nhds (sample hx)
-    have d₁ := (fbReg.contDiffAt nb).differentiableAt (by simp)
-    have d₀ := (fReg.contDiffAt nb).differentiableAt (by simp)
-    have eq : μ • fderiv ℝ u x=fderiv ℝ fbar x-fderiv ℝ f x := by
-      change μ • fderiv ℝ (μ⁻¹ • (fbar-f)) x=_
-      rw [fderiv_const_smul (d₁.sub d₀) μ⁻¹,fderiv_sub d₁ d₀,smul_smul,mul_inv_cancel₀ hm.ne',one_smul]
-    rw [←eq,norm_smul,Real.norm_eq_abs,abs_of_pos hm]
-    exact (mul_le_of_le_one_left (norm_nonneg _) hm1).trans ((small x hx).1.trans hδa)
-  have shReg : ContDiff ℝ ∞ shift := contDiff_const.add contDiff_id
-  obtain ⟨updated,inD,subD,sameSupport,sameStress,sameMetric,sameForcing,sameRow,sameFrame⟩ :=
-    native_transported_mean_domain (F₁:=(s:ℝ)⁻¹ • Fbar) old Z sample body frame strength a ((κ/2)/2) ha (half_pos (half_pos hk)) fReg fbReg
-      (ops.frameReg.comp shReg.contDiffOn dom) (ops.strengthReg.comp shReg.contDiffOn dom) (fun x hx ↦ (first x hx).2) gap newFloor
-  rw [stressEq] at sameRow
-  have oldEq : EqOn old.row (physicalMaterialShapeRow j μ f frame strength) old.domain := by
-    intro x hx
-    have actual : PhysicalRowReading old.stress μ f frame strength old.row x := by
-      intro v w
-      simpa only [frames hx] using old.shape x hx v w
-    rw [←stressEq]
-    exact actual.eq_material (fReg.contDiffAt (old.openDomain.mem_nhds hx))
-  let physicalChart : NormalMeanChart S q Fbar e ((s:ℝ)*μ) :=
-    native_rescaled_mean_chart updated (s:ℝ) s.property.ne'
-      (by rw [smul_smul,mul_inv_cancel₀ s.property.ne',one_smul]) rfl
-  refine ⟨physicalChart,inD,subD,sameSupport,sameStress,sameMetric,sameForcing,sameFrame,sameRow,?_⟩
-  intro x hx
-  change (‖updated.row x-old.row x‖<η ∧ ‖fderiv ℝ updated.row x-fderiv ℝ old.row x‖<η) ∧ _
-  have near := oldEq.eventuallyEq_of_mem (old.openDomain.mem_nhds (sample hx))
-  have reg := ((old.rowSmooth.contDiffAt (old.openDomain.mem_nhds (sample hx))).differentiableAt (by simp)).congr_of_eventuallyEq near.symm
-  have paid := rowAt i old.domain old.openDomain old.inside frame strength (fun t ↦ (colsReg t).of_le (by simp)) colsNormal x (observed hx) (sample hx) (fun t ↦ colBound t x hx) reg
-  rw [sameRow,near.eq_of_nhds,near.fderiv_eq]
-  exact paid
+  intro c s hs F i z debit sl T data mat hist sh C amp fee err prev app μ Fstar e F₀ E₀ Vr ops one bound
+  have points (k : Fin q) (y) (hy : y ∈ app.window.observations) :
+      ‖terminalCarrierColumn app.window app.frame k y‖≤R ∧
+      ‖fderiv ℝ (terminalCarrierColumn app.window app.frame k) y‖≤R := by
+    have jb := terminal_carrier_column_budget app.window app.frame J app.shape.valid.μ_pos
+      app.shape.valid.openDomain app.shape.valid.observed ops.reader k
+    constructor
+    · apply le_trans _ bound
+      simpa only [DonorGramJets.nativeScale,one_pow,one_mul,norm_iteratedFDeriv_zero] using jb.2.2 0 (Nat.zero_le _) y hy
+    · apply le_trans _ bound
+      simpa only [DonorGramJets.nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one] using jb.2.2 1 one y hy
+  exact applyAt c s hs F i z debit sl T data mat hist sh C amp fee err prev app points
+    ops.frameReg ops.strengthReg
 
 private theorem native_compact_nominal_dual_floor
     {I : Type*} [Finite I] {P : I → Type*} [∀ i, TopologicalSpace (P i)]
@@ -992,6 +1082,45 @@ private theorem terminal_tensor_floor_from_full_stress
   calc
     κ * ‖v‖ = (α * ‖v‖) / (1 + ‖R‖) := by dsimp only [κ, R]; ring
     _ ≤ ‖normalHessianPair v T‖ := (div_le_iff₀ positive).mpr (by simpa only [mul_comm (1 + ‖R‖)] using h')
+
+private theorem terminal_dual_floor_of_output_isometry
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (α : ℝ) (nominal actual : S →L[ℝ] Eu q)
+    (U : Eu q ≃ₗᵢ[ℝ] Eu q)
+    (pay : ∀ A : S →L[ℝ] Eu q, ‖A - nominal‖ ≤ α →
+      ∀ w : Eu q, α * ‖w‖ ≤ ‖(innerSL ℝ w).comp A‖)
+    (fit : ‖U.toContinuousLinearEquiv.toContinuousLinearMap.comp actual - nominal‖ ≤ α) :
+    ∀ v : Eu q, α * ‖v‖ ≤ ‖(innerSL ℝ v).comp actual‖ := by
+  intro v
+  have bound := pay _ fit (U v)
+  have same : (innerSL ℝ (U v)).comp
+      (U.toContinuousLinearEquiv.toContinuousLinearMap.comp actual) =
+      (innerSL ℝ v).comp actual := by
+    apply ContinuousLinearMap.ext
+    intro z
+    change inner ℝ (U v) (U (actual z)) = inner ℝ v (actual z)
+    exact U.inner_map_map v (actual z)
+  simpa only [U.norm_map, same] using bound
+
+private theorem surjective_nominal_tensor_floor_in_output_coordinates
+    {Piece : Type*} [Finite Piece] {Mark : Piece → Type*}
+    [∀ l, TopologicalSpace (Mark l)] (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (core : ∀ l, Set (Mark l)) (compact : ∀ l, IsCompact (core l))
+    (nominal : ∀ l, Mark l → S →L[ℝ] Eu q)
+    (regular : ∀ l, ContinuousOn (nominal l) (core l))
+    (onto : ∀ l x, x∈core l → Surjective (nominal l x)) :
+    ∃ α : ℝ, 0<α ∧ ∃ κ : ℝ, 0<κ ∧ ∀ l x, x∈core l →
+      ∀ (T : HeldShapeTensor n q) (U : Eu q ≃ₗᵢ[ℝ] Eu q),
+      ‖U.toContinuousLinearEquiv.toContinuousLinearMap.comp (terminalTensorStressRead j T)
+        - nominal l x‖≤α →
+      ∀ v : Eu q, κ*‖v‖ ≤ ‖normalHessianPair v T‖ := by
+  classical
+  obtain ⟨α,hα,payDual⟩ := native_compact_nominal_dual_floor core compact nominal regular onto
+  obtain ⟨hκ,payTensor⟩ := terminal_tensor_floor_from_full_stress (q:=q) j α hα
+  refine ⟨α,hα,α/(1+‖integerFeedbackStressRead j‖),hκ,?_⟩
+  intro l x hx T U fit
+  exact payTensor T (terminal_dual_floor_of_output_isometry α
+    (nominal l x) (terminalTensorStressRead j T) U (payDual l x hx) fit)
 
 private theorem selected_nominal_tensor_floor
     {Piece : Type*} [Finite Piece] {Mark : Piece → Type*}
@@ -1186,6 +1315,95 @@ theorem exists_performed_comparison_normal_mean_chart_of_nominal_cores
       obtain ⟨l,x,hx,close⟩ := fit y hy
       exact cert l x hx (terminalShapeModel app.window app.frame y) close)
 
+private theorem native_performed_normal_mean_charts_of_full_nominal
+    {Piece : Type*} [Finite Piece] {Mark : Piece → Type*}
+    [∀ l, TopologicalSpace (Mark l)] (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (core : ∀ l, Set (Mark l)) (compact : ∀ l, IsCompact (core l))
+    (nominal : ∀ l, Mark l → S →L[ℝ] Eu q) (regular : ∀ l, ContinuousOn (nominal l) (core l))
+    (onto : ∀ l x, x∈core l → Function.Surjective (nominal l x)) :
+    ∃ α : ℝ, 0<α ∧ ∃ κ : ℝ, 0<κ ∧
+    ∀ (g : CriticalEmbedding.Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M)
+      (L a rBase R η : ℝ), 0<a → 0<rBase → rBase≤1 →
+      UniformPhysicalComparisonLowJets g A (1/2) L a rBase → 1≤R → 0<η →
+    ∃ r : ℝ, 0<r ∧ r≤rBase ∧ ∀ m N : ℕ, ∃ Hu : ℝ, 0≤Hu ∧
+    ∀ (c : ι → Eu n) (s : {r : ℝ // 0<r}), (s:ℝ)≤1 →
+    ∀ (F : ℕ → M → Eu (criticalDim n)) (i : ι) (z : Eu n)
+      (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M) (sl : ℕ → ℝ)
+      (T : TerminalFourierData Reg Res Mode (Eu n) W)
+      (data : SlowDebit.FourPartData Ord Res Ax Mode Site (Eu n))
+      (mat : FourPartEntryMaterial T data) (hist : HistoryPrices) (sh : ShapePrices) (C amp fee err prev : ℝ)
+      (app : AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) T data mat hist sh J q steps C amp fee err prev F debit sl (A.chart i) (c i) z s),
+    let μ := app.window.μ
+    let Fstar := F (steps+1)
+    let e := A.nativeCharts c s i
+    ∀ (F₀ E₀ Vr : ℝ), TerminalFrameStrengthBudget app.window app.frame J F₀ E₀ Vr →
+    (∀ k : Fin q, ∀ y∈app.window.observations,
+      ‖terminalCarrierColumn app.window app.frame k y‖≤R ∧
+      ‖fderiv ℝ (terminalCarrierColumn app.window app.frame k) y‖≤R) →
+    ContMDiff 𝓘(ℝ,Eu n) 𝓘(ℝ,Eu (criticalDim n)) ∞ Fstar →
+    (∀ x v, |originalResidual g Fstar x v v|≤(1/2:ℝ)*g.inner x v v) → NativeReferenceSecondThird A c s (1/2) Fstar →
+    ∀ (shapeTol gainPrice gainTol : ℝ), TerminalShapeReadingAt app.frame app.shape C shapeTol gainPrice gainTol →
+    shapeTol≤κ/2 → (∀ y∈app.window.observations, ∃ (l : Piece) (x : Mark l) (U : Eu q ≃ₗᵢ[ℝ] Eu q),
+      x∈core l ∧ ‖U.toContinuousLinearEquiv.toContinuousLinearMap.comp (terminalModelShape j app.window app.frame y) - nominal l x‖≤α) →
+    let f := nativeReferenceMap A c s Fstar i
+    let shift := fun y ↦ lastWaveOffset app.window.center (c i) s+y
+    let frame := terminalCarrierFrame app.window app.frame ∘ shift
+    let strength := terminalHeldStrength app.frame app.window.C ∘ shift
+    ∀ (O Z K : Set (Eu n)), IsOpen O → Z⊆O → O⊆e.target → IsCompact K → K⊆Z → Z⊆A.observationSet c s i →
+    MapsTo shift O app.window.domain → MapsTo shift Z app.window.observations →
+    ∀ (metric : Eu n → S ≃L[ℝ] StrongDual ℝ S) (forcing : Eu n → StrongDual ℝ S),
+    ContDiffOn ℝ ∞ (fun y => (metric y).toContinuousLinearMap) O →
+    (∀ y ∈ O, ∀ v : S, v ≠ 0 → 0 < metric y v v) →
+    ContDiffOn ℝ ∞ forcing O → (∀ y ∈ O, y ∉ K → forcing y = 0) →
+    ∃ (old : NormalMeanChart S q Fstar e ((s:ℝ)*μ)) (pad : ℝ), 0<pad ∧ thickening pad K ⊆ old.domain ∧
+      Z⊆old.domain ∧ old.domain⊆O ∧ old.support=K ∧ old.stress=j ∧ old.metric=metric ∧ old.forcing=forcing ∧
+      old.frame=(fun y ↦ (frame y).comp (strength y)) ∧ old.row=physicalMaterialShapeRow j μ f frame strength ∧
+    ∀ (p : PhysicalIterationState (n:=n) (M:=M)), ‖p.low A c s‖≤r → ∀ (b : ℝ), 0<b → b≤1 → 2*b≤A.radius →
+    ∀ D : SymmetricTensorSection (I:=𝓘(ℝ,Eu n)) (M:=M),
+    let pair := smoothedCorrectionPair m ((s:ℝ)*b) A.part A.chart A.cutoff p.position D
+    let Fbar := installedPosition Fstar pair.1 ((s:ℝ)*μ)
+    let fbar := nativeReferenceMap A c s Fbar i
+    let moved := carrierTransportedFrame f fbar frame
+    ∃ updated : NormalMeanChart S q Fbar e ((s:ℝ)*μ),
+      Z⊆updated.domain ∧ updated.domain⊆old.domain ∧ updated.support=old.support ∧
+      updated.stress=old.stress ∧ updated.metric=old.metric ∧ updated.forcing=old.forcing ∧
+      updated.frame=(fun y ↦ (moved y).comp (strength y)) ∧
+      updated.row=physicalMaterialShapeRow j μ fbar moved strength ∧
+      ∀ x∈Z, (‖updated.row x-old.row x‖<η ∧ ‖fderiv ℝ updated.row x-fderiv ℝ old.row x‖<η) ∧
+        ∀ d≤N, b^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (μ⁻¹ • (fbar-f))) x‖≤Hu := by
+  classical
+  obtain ⟨α,hα,κ,hκ,cert⟩ := surjective_nominal_tensor_floor_in_output_coordinates
+    j core compact nominal regular onto
+  refine ⟨α,hα,κ,hκ,?_⟩
+  intro g A L a rBase R η ha hr hr1 book oneR hη
+  obtain ⟨r,hradius,within,buy⟩ := native_performed_comparison_mean_chart_at_column_bounds
+    (J:=J) (steps:=steps) (Ord:=Ord) (Res:=Res) (Ax:=Ax) (Mode:=Mode) (Site:=Site)
+    (Reg:=Reg) (Donor:=Donor) (Copy:=Copy) (W:=W) (q:=q)
+    g A j L a rBase R κ η ha hr hr1 book oneR hκ hη
+  refine ⟨r,hradius,within,?_⟩
+  intro m N
+  obtain ⟨Hu,hHu,window⟩ := buy m N
+  refine ⟨Hu,hHu,?_⟩
+  intro c s hs F i z debit sl T data mat hist sh C amp fee err prev app μ Fstar e F₀ E₀ Vr
+    ops points hF relative source tol gain gainTol read tolSmall fit
+  have model (y) (hy : y∈app.window.observations) :
+      ∀ v : Eu q, κ*‖v‖≤‖normalHessianPair v (terminalShapeModel app.window app.frame y)‖ := by
+    obtain ⟨l,x,U,hx,close⟩ := fit y hy
+    change ‖U.toContinuousLinearEquiv.toContinuousLinearMap.comp
+      (terminalTensorStressRead j (terminalShapeModel app.window app.frame y)) - nominal l x‖ ≤ α at close
+    exact cert l x hx (terminalShapeModel app.window app.frame y) U close
+  intro f shift frame strength O Z K openO sample target compactK body observed dom seen
+    metric forcing metricReg metricPos forceReg off
+  obtain ⟨old,pad,hpad,padded,keep,inside,supp,hj,hm,hf,frameEq,rowEq⟩ :=
+    exists_performed_reference_normal_mean_chart A j c s F i app ops hκ read tolSmall hF O Z K
+      openO sample target compactK body metric forcing metricReg metricPos forceReg off dom seen model
+  refine ⟨old,pad,hpad,padded,keep,inside,supp,hj,hm,hf,frameEq,rowEq,?_⟩
+  intro p hp b hb hb1 buffer D pair Fbar fbar moved
+  exact window c s hs F i z debit sl T data mat hist sh C amp fee err prev app
+    points ops.frameReg ops.strengthReg hF relative source tol gain gainTol read tolSmall model
+    p hp b hb hb1 buffer D old Z hj (fun y _ => congrFun frameEq y)
+    (by simpa only [supp] using body) keep observed (fun y hy => dom (inside hy)) seen
+
 /-- Construct both physical mean charts using one selected nominal family,
 one model floor and one low-class radius. The reference chart is built from
 the actual waveform and the given forcing, then used for every permitted
@@ -1244,33 +1462,51 @@ theorem exists_performed_normal_mean_charts_of_nominal_cores
       ∀ x∈Z, (‖updated.row x-old.row x‖<η ∧ ‖fderiv ℝ updated.row x-fderiv ℝ old.row x‖<η) ∧
         ∀ d≤N, b^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian (μ⁻¹ • (fbar-f))) x‖≤Hu := by
   classical
-  obtain ⟨α,hα,κ,hκ,cert⟩ := selected_nominal_tensor_floor j core compact nominal regular pivot pivotOnto selected
+  have onto (l : Piece) (x : Mark l) (hx : x∈core l) : Surjective (nominal l x) := by
+    have top : (pivot l).range=⊤ := LinearMap.range_eq_top.mpr (pivotOnto l)
+    have rank := GlobalEmbedding.Upgrade.rankQSchur_finrank_range (pivot l) (nominal l x) (selected l x hx)
+    have full : Module.finrank ℝ (pivot l).range=Module.finrank ℝ (Eu q) := by simp [top]
+    rw [full] at rank
+    apply LinearMap.range_eq_top.mp
+    apply Submodule.eq_top_of_finrank_eq
+    exact (Submodule.finrank_le _).antisymm (by omega)
+  obtain ⟨α,hα,κ,hκ,all⟩ := native_performed_normal_mean_charts_of_full_nominal
+    (M:=M) (ι:=ι) (J:=J) (steps:=steps) (Ord:=Ord) (Res:=Res) (Ax:=Ax) (Mode:=Mode) (Site:=Site)
+    (Reg:=Reg) (Donor:=Donor) (Copy:=Copy) (W:=W) (q:=q) j core compact nominal regular onto
   refine ⟨α,hα,κ,hκ,?_⟩
   intro g A L a rBase R η ha hr hr1 book oneR hη
-  obtain ⟨r,hradius,within,buy⟩ := exists_performed_comparison_normal_mean_chart
-    (J:=J) (steps:=steps) (Ord:=Ord) (Res:=Res) (Ax:=Ax) (Mode:=Mode) (Site:=Site)
-    (Reg:=Reg) (Donor:=Donor) (Copy:=Copy) (W:=W) (q:=q) g A j L a rBase R κ η ha hr hr1 book oneR hκ hη
+  obtain ⟨r,hradius,within,buy⟩ := all g A L a rBase R η ha hr hr1 book oneR hη
   refine ⟨r,hradius,within,?_⟩
   intro m N
   obtain ⟨Hu,hHu,window⟩ := buy m N
   refine ⟨Hu,hHu,?_⟩
   intro c s hs F i z debit sl T data mat hist sh C amp fee err prev app μ Fstar e F₀ E₀ Vr
     ops one bound hF relative source tol gain gainTol read tolSmall fit
-  have model (y) (hy : y∈app.window.observations) :
-      ∀ v : Eu q, κ*‖v‖≤‖normalHessianPair v (terminalShapeModel app.window app.frame y)‖ := by
-    obtain ⟨l,x,hx,close⟩ := fit y hy
-    exact cert l x hx (terminalShapeModel app.window app.frame y) close
-  intro f shift frame strength O Z K openO sample target compactK body observed dom seen
-    metric forcing metricReg metricPos forceReg off
-  obtain ⟨old,pad,hpad,padded,keep,inside,supp,hj,hm,hf,frameEq,rowEq⟩ :=
-    exists_performed_reference_normal_mean_chart A j c s F i app ops hκ read tolSmall hF O Z K
-      openO sample target compactK body metric forcing metricReg metricPos forceReg off dom seen model
-  refine ⟨old,pad,hpad,padded,keep,inside,supp,hj,hm,hf,frameEq,rowEq,?_⟩
-  intro p hp b hb hb1 buffer D pair Fbar fbar moved
-  exact window c s hs F i z debit sl T data mat hist sh C amp fee err prev app
-    F₀ E₀ Vr ops one bound hF relative source tol gain gainTol read tolSmall model
-    p hp b hb hb1 buffer D old Z hj (fun y _ => congrFun frameEq y)
-    (by simpa only [supp] using body) keep observed (fun y hy => dom (inside hy)) seen
+  have col := terminal_carrier_column_budget app.window app.frame J app.shape.valid.μ_pos
+    app.shape.valid.openDomain app.shape.valid.observed ops.reader
+  have points (k : Fin q) (y : Eu n) (hy : y∈app.window.observations) :
+      ‖terminalCarrierColumn app.window app.frame k y‖≤R ∧
+      ‖fderiv ℝ (terminalCarrierColumn app.window app.frame k) y‖≤R := by
+    constructor
+    · apply le_trans _ bound
+      simpa only [DonorGramJets.nativeScale,one_pow,one_mul,norm_iteratedFDeriv_zero]
+        using (col k).2.2 0 (Nat.zero_le _) y hy
+    · apply le_trans _ bound
+      simpa only [DonorGramJets.nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one]
+        using (col k).2.2 1 one y hy
+  refine window c s hs F i z debit sl T data mat hist sh C amp fee err prev app
+    F₀ E₀ Vr ops points hF relative source tol gain gainTol read tolSmall ?_
+  intro y hy
+  obtain ⟨l,x,hx,close⟩ := fit y hy
+  let U := LinearIsometryEquiv.refl ℝ (Eu q)
+  refine ⟨l,x,U,hx,?_⟩
+  have idComp (row : S →L[ℝ] Eu q) :
+      U.toContinuousLinearEquiv.toContinuousLinearMap.comp row = row := by
+    apply ContinuousLinearMap.ext
+    intro v
+    rfl
+  rw [idComp]
+  exact close
 
 end AppliedMeanChart
 
