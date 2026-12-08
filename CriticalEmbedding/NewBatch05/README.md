@@ -356,3 +356,316 @@ derivative of the same late selected local frame. The existing
 `∃ seeds, ∀ bound > 0, ∃ base ≤ bound` order permits a later ceiling,
 but its application and the exact frame regularity still require proof.
 Theorem 1 and the full repository gate remain open.
+
+## Same-frame full-operator bridge: prepared owner handoff, not compiled
+
+These are complete proof candidates for existing owner modules, preserved here while the
+current required build repairs run. They have not been added to a Lean module or queried
+for axioms. No new file, global frame, connectedness, orientability, nonempty assumption,
+or replacement metric is introduced. The three original B05 direct agents performed
+source review only. A successful source review is not a Colab acceptance.
+
+### Current real gates and dependency order
+
+The B05 request 7504742137 at bbe2b720 failed (7505007887): lake 29.46 s / exit 1,
+no independent query. The actual blockers were InstalledPaidWindow and
+RewrittenDetectorElection. D107 request 7505259618 at a1333f91 also failed
+(7505345159): lake 201.89 s / exit 1, no independent query. Its entire receipt
+and 1,823,574-character / 23,933-line log were read. InstalledPaidWindow really
+built in 17 s; the remaining Detector 128/142 and newly reached NativeStressKernel
+errors were handed to D in 7505432911 and 7505494107. D109 owns the source repairs;
+B05 has not modified those paths and does not resubmit unchanged failing inputs.
+
+D106 7505072962 at aa06cda1 did pass (7505088176): lake 10.58 s / exit 0,
+independent query 6.09 s / exit 0. All 34 queried names and their order matched
+its request; each had only the standard Lean axioms. This validates its eleven
+listed modules, not B05's two consumers or the global theorem.
+
+| Required step | Existing source / exact identity | Current status |
+| --- | --- | --- |
+| Whole-neighborhood factorization | NativeReachedPacketObservation, compare at 198–205 | Original proof contains the equality; consumer still to integrate |
+| Same selected basis is smooth | NativePolarSeedElection / graph reader / actual polar operator | Complete candidate below, uncompiled |
+| Uniform norm of same observation map | NativeShapeStressCoordinates | Candidate in preceding section, uncompiled |
+| Positive value bound before all histories | NativeFullPacketSlowPrice / free packet periodicity | Complete candidate below, uncompiled |
+| Whole derivative product estimate | Mathlib compL / clm_comp / eventual equality | Complete candidate below, uncompiled |
+| Late absolute-scale payment | Same purchased seeds, original ratio and preterminal widths | Arithmetic candidate below; actual producer integration remains |
+
+The order is essential: choose the actual successful rotation and weights, then buy P
+and M on the early finite observation bodies, then choose the ratio cap and the original
+seeds. Obtain a local derivative bound L for that same seed on the supplied compact
+closed room cores. Only then reduce the absolute base bound, which the existing
+`∃ seeds, ∀ bound > 0, ∃ base ≤ bound` interface explicitly permits. The terminal
+width e satisfies e = p*τ and e ≤ base. L must not be used retroactively to select τ.
+
+### Genuine germ, with a fixed observation anchor
+
+At source blob 40e41f087f9c0c1efc091920b3754bdf2566ab2f, the local
+`observed` uses the fixed anchor x = inv(point y). The original `compare v hv`
+proves the equality for that same observed function at every nearby v, not
+just equality of its kernel. After `op` is defined, the missing input is exactly:
+
+```lean
+have hfactor : model =ᶠ[𝓝 y]
+    (fun v => (completeObservationMap names (Nrm (inv (point v)))
+      (basis (inv (point v)))).comp (observed v)) :=
+  (op.mem_nhds hy).mono fun v hv => (compare v hv).1
+```
+
+The existing public head need not be weakened or replaced. A consumer can also
+call the public factorization at each v and use centeredShapeObservation_named
+with the center anchor and the moving anchor to identify the same named operator.
+The tensor-coordinate join depends on fixed j,b,c. Only the actual moving output
+map T_B must be differentiated; replacing it by the constant T_B(y) on a neighborhood
+would discard a real derivative term.
+
+### Whole operator derivative estimate
+
+Use in an existing owner namespace with the ordinary real calculus imports.
+This takes a full neighborhood equality and bounds the entire nested CLM norm.
+The fixed Mathlib inputs are CompCLM.clm_comp, Congr.congr_of_eventuallyEq and
+ContinuousLinearMap.opNorm_le_bound, at mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+
+```lean
+private theorem observed_composition_fderiv_error
+    {X S O N : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup O] [NormedSpace ℝ O]
+    [NormedAddCommGroup N] [NormedSpace ℝ N]
+    (T : X → O →L[ℝ] N) (G : X → S →L[ℝ] O) (F : X → S →L[ℝ] N)
+    (x : X) (fast : X →L[ℝ] (S →L[ℝ] O)) (α β M : ℝ)
+    (hFG : ∀ᶠ z in 𝓝 x, F z = (T z).comp (G z))
+    (hT : DifferentiableAt ℝ T x) (hG : DifferentiableAt ℝ G x)
+    (hα : 0 ≤ α) (hβ : 0 ≤ β) (hM : 0 ≤ M)
+    (hTx : ‖T x‖ ≤ 2)
+    (hfast : ∀ v, ‖(fderiv ℝ G x) v - fast v‖ ≤ α * ‖v‖)
+    (hdT : ‖fderiv ℝ T x‖ ≤ β) (hGx : ‖G x‖ ≤ M) :
+    ‖fderiv ℝ F x - ((ContinuousLinearMap.compL ℝ S O N) (T x)).comp fast‖ ≤
+      2 * α + β * M := by
+  let B := ContinuousLinearMap.compL ℝ S O N
+  have hF := (hT.hasFDerivAt.clm_comp hG.hasFDerivAt).congr_of_eventuallyEq
+    (show F =ᶠ[𝓝 x] (fun z => (T z).comp (G z)) from hFG)
+  have split (v : X) : ((fderiv ℝ F x - (B (T x)).comp fast) v) =
+      (T x).comp ((fderiv ℝ G x) v - fast v) +
+        ((fderiv ℝ T x) v).comp (G x) := by
+    rw [hF.fderiv]
+    change (T x).comp ((fderiv ℝ G x) v) +
+      ((fderiv ℝ T x) v).comp (G x) - (T x).comp (fast v) = _
+    rw [ContinuousLinearMap.comp_sub]
+    abel
+  apply ContinuousLinearMap.opNorm_le_bound _
+    (add_nonneg (mul_nonneg (by norm_num) hα) (mul_nonneg hβ hM))
+  intro v
+  rw [split v]
+  have ht : ‖(fderiv ℝ T x) v‖ ≤ β * ‖v‖ :=
+    ((fderiv ℝ T x).le_opNorm v).trans
+      (mul_le_mul_of_nonneg_right hdT (norm_nonneg v))
+  have h₁ : ‖(T x).comp ((fderiv ℝ G x) v - fast v)‖ ≤ 2 * (α * ‖v‖) :=
+    ((T x).opNorm_comp_le _).trans
+      (mul_le_mul hTx (hfast v) (norm_nonneg _) (by norm_num))
+  have h₂ : ‖((fderiv ℝ T x) v).comp (G x)‖ ≤ (β * ‖v‖) * M :=
+    (((fderiv ℝ T x) v).opNorm_comp_le _).trans
+      (mul_le_mul ht hGx (norm_nonneg (G x)) (mul_nonneg hβ (norm_nonneg v)))
+  exact (norm_add_le _ _).trans ((add_le_add h₁ h₂).trans_eq (by ring))
+```
+
+### Same original polar basis, without reselecting it
+
+Candidate for the existing NativePolarSeedElection namespace, using its exact local
+notation and OriginalPolarSeeds arguments (blob 9987e9311a21505f47a326a580d7a3ceae579c21).
+The existing seed record by itself does not store hf or hiRef; these original
+reference-map hypotheses are therefore explicit and must come from the same producer.
+The input projection is essential: the polar map is an isometry on the reference
+normal space, not on the whole ambient space. Its second projection is removed
+using the existing projection-of-a-member lemma. No ambient isometry is assumed.
+
+```lean
+private theorem originalPolarBasisColumn_adjoint
+    (seeds : OriginalPolarSeeds D raw z m ρ θ ds σ ε strength weight weak fields
+      u height s h₇ hu hh hi door rooms names)
+    (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (hiRef : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (a : M) (i : Rest) :
+    let J := inventoryGraphCoordinates D h₇
+    let L := Reference.graphLeft (2*n-1) (D.beforePulse+1)
+    let N := normalSpace (I:=IM) u
+    let P (x : M) : Amb →L[ℝ] Tgt := J.toContinuousLinearEquiv.toContinuousLinearMap.comp
+      (L.toContinuousLinearMap.comp ((actualPolarOperator (N x).starProjection
+        (Nrm x).starProjection).comp (Nrm x).starProjection))
+    let k := names.symm (.inr (.inr i))
+    let c (x : M) := (seeds.critical a x ((EuclideanSpace.basisFun (Fin q) ℝ) k)).val
+    let v (x : M) := seeds.basis a x ((EuclideanSpace.basisFun Rest ℝ) i)
+    (∀ x,(P x).adjoint (c x)=(v x).val) ∧
+      ContMDiffOn IM 𝓘(ℝ,Amb) ∞ (fun x=>(v x).val)
+        (referencePolarPatch f (rooms.frame a)) := by
+  intro J L N P k c v
+  let T (x : M) := actualNormalPolarEquiv (N x) (Nrm x) (door x)
+  have hc (x : M) : c x = J (L ((T x (v x)).val)) := by
+    change (seeds.critical a x ((EuclideanSpace.basisFun (Fin q) ℝ)
+      (names.symm (.inr (.inr i))))).val = _
+    rw [seeds.critical_read, seeds.horizontal_read, graphRegisteredResidual_apply] <;> rfl
+  have hp (x : M) (w : Amb) :
+      P x w = J (L ((T x ((Nrm x).orthogonalProjectionOnto w)).val)) := by
+    let t : Nrm x := (Nrm x).orthogonalProjectionOnto w
+    change J (L (actualPolarOperator (N x).starProjection (Nrm x).starProjection
+      (t : Amb))) = J (L ((T x t).val))
+    rw [← actualNormalPolarEquiv_operator (N x) (Nrm x) (door x)]
+    change J (L ((T x ((Nrm x).orthogonalProjectionOnto (t : Amb))).val)) =
+      J (L ((T x t).val))
+    rw [Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
+  have heq (x : M) : (P x).adjoint (c x) = (v x).val := by
+    apply ext_inner_right ℝ
+    intro w
+    rw [ContinuousLinearMap.adjoint_inner_left, hc, hp, J.inner_map_map, L.inner_map_map]
+    change inner ℝ (T x (v x)) (T x ((Nrm x).orthogonalProjectionOnto w)) = _
+    rw [(T x).inner_map_map]
+    exact Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left (K := Nrm x) (v x) w
+  let O := referencePolarPatch f (rooms.frame a)
+  have hN : ContMDiffOn IM 𝓘(ℝ,Amb →L[ℝ] Amb) ∞
+      (fun x => (Nrm x).starProjection) O :=
+    (smooth_immersion_normal_projection (I:=IM) f hf hiRef).contMDiffOn
+  have hR : ContMDiffOn IM 𝓘(ℝ,Amb →L[ℝ] Amb) ∞
+      (fun x => actualPolarOperator (N x).starProjection (Nrm x).starProjection) O :=
+    contMDiffOn_actualPolarOperator IM _ _ O
+      (smooth_immersion_normal_projection (I:=IM) u hu hi).contMDiffOn hN (fun x _ => door x)
+  have hP : ContMDiffOn IM 𝓘(ℝ,Amb →L[ℝ] Tgt) ∞ P O :=
+    (contMDiffOn_const (c:=J.toContinuousLinearEquiv.toContinuousLinearMap)).clm_comp
+      ((contMDiffOn_const (c:=L.toContinuousLinearMap)).clm_comp (hR.clm_comp hN))
+  let adj := ContinuousLinearMap.adjoint (𝕜:=ℝ) (E:=Amb) (F:=Tgt)
+  let adjR : (Amb →L[ℝ] Tgt) →L[ℝ] (Tgt →L[ℝ] Amb) :=
+    { toFun := fun A => adj A
+      map_add' := fun A B => map_add adj A B
+      map_smul' := fun t A => by simpa using (map_smulₛₗ adj t A)
+      cont := adj.continuous }
+  have hAdj : ContMDiffOn IM 𝓘(ℝ,Tgt →L[ℝ] Amb) ∞ (fun x => (P x).adjoint) O :=
+    adjR.contMDiff.comp_contMDiffOn hP
+  exact ⟨heq,(hAdj.clm_apply (seeds.regular a k)).congr (fun x _ => (heq x).symm)⟩
+```
+
+Finite reconstruction of the completeObservationMap from these same basis columns,
+the paid coordinate projections and the smooth normal projection supplies the local
+operator smoothness. Its derivative is bounded on the actual closed room cores,
+which lie inside the original open polar patches; boundary points are retained.
+This reconstruction and the derivative-bound consumer remain integration obligations.
+
+### Uniform original packet value before base or history
+
+Candidate appended inside the existing NativeFullPacketSlowPrice namespace, using
+its existing local notation. Its source blob is 209a70695d61059c14fbb076467d04c6b5ddc543;
+NativeFreePulsePacket is b77fc00054ec6d044bd2e1a27ab4459cd7f4c721. A generic fixed J
+is passed because the concrete joinPacketOperators is defined downstream, so this
+choice creates no reverse import. At the call site J is exactly the original join₀.
+The compact time interval covers all real incoming pulse times using the whole-packet
+2π period. No globally continuous angular principal-value selection is asserted.
+
+```lean
+include hw in
+theorem originalHistoryPacket_anchor_value_bound
+    {Z₀ : Type*} [NormedAddCommGroup Z₀] [NormedSpace ℝ Z₀]
+    (J : Val →L[ℝ] Z₀)
+    (smooth : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (w i))
+    (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hd : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hflag : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hs : ContMDiff IM 𝓘(ℝ,Rows) ∞ sol)
+    (K : Set M) (hK : IsCompact K) (sub : K ⊆ chart.source) :
+    ∃ M₀ : ℝ, 0 < M₀ ∧
+      ∀ (N : ℕ) (data : Recipe M D.beforePulse 4), data.weight = w →
+      ∀ (cols : InitialColumns M N D.beforePulse 4)
+        (F : M → CriticalEmbedding.E N) (st : State M N)
+        (valid : cols.Valid (n := n) data F)
+        (carry : Carries (n := n) F st) (rp : Scale) (s : ℝ) (x : M), x ∈ K →
+        ‖J (actual data cols F st valid carry rp (chart x)
+          (centeredMaterialAngle Φ s x))‖ ≤ M₀ := by
+  let box : Set Host :=
+    (chart '' K) ×ˢ (Metric.closedBall (0 : Vel) Real.pi ×ˢ Icc (-Real.pi) Real.pi)
+  have imageCompact :=
+    hK.image_of_continuousOn ((continuousOn_extChartAt (I := IM) c).mono sub)
+  have boxCompact : IsCompact box :=
+    imageCompact.prod ((isCompact_closedBall _ _).prod isCompact_Icc)
+  have imageInside : chart '' K ⊆ chart.target := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact chart.map_source (sub hx)
+  have inside : box ⊆ chart.target ×ˢ (univ : Set (Vel × ℝ)) :=
+    fun y hy => ⟨imageInside hy.1, mem_univ _⟩
+  have sm := freeMaterialPacket_smooth b D raw z m ρ sf θ d ds ε δ C code
+    w hw radius B spray q c smooth hf hd hflag hsite hs
+  have per := freeMaterialPacket_periodic b D raw z m ρ sf θ d ds ε δ C code
+    w hw radius B spray q c
+  have valCont : ContinuousOn (fun y : Host => ‖J (packet y)‖) box :=
+    (J.continuous.comp_continuousOn (sm.continuousOn.mono inside)).norm
+  obtain ⟨bound, hb⟩ := boxCompact.bddAbove_image valCont
+  refine ⟨max 1 bound, zero_lt_one.trans_le (le_max_left _ _), ?_⟩
+  intro N data weightEq cols F st valid carry rp s x hx
+  let u := chart x
+  let a := centeredMaterialAngle Φ s x
+  let t : ℝ := (rp : ℝ)⁻¹ * data.pulsePhase (chart.symm u)
+  let t₀ := (t : Real.Angle).toReal
+  have same : (t : Real.Angle) = (t₀ : Real.Angle) :=
+    (Real.Angle.coe_toReal _).symm
+  obtain ⟨k, hk⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.mp same
+  have repr : t = t₀ + (k : ℝ) * (2 * Real.pi) := by
+    rw [mul_comm (k : ℝ) (2 * Real.pi)]
+    linarith only [hk]
+  have here : (u, a, t₀) ∈ box := by
+    refine ⟨⟨x, hx, rfl⟩, ?_, (Real.Angle.neg_pi_lt_toReal _).le,
+      Real.Angle.toReal_le_pi _⟩
+    simpa only [Metric.mem_closedBall, dist_zero_right] using
+      (centeredMaterialAngle_bound Φ s x)
+  have read := freeMaterialPacket_on_history b D raw z m ρ sf θ d ds ε δ C code
+    w hw radius B spray q c data cols F st valid carry rp weightEq u a
+  change packet (u, a, t) = actual data cols F st valid carry rp u a at read
+  have cycle : packet (u, a, t) = packet (u, a, t₀) := by
+    calc
+      packet (u, a, t) = packet (u, a, t₀ + (k : ℝ) * (2 * Real.pi)) :=
+        congrArg (fun v : ℝ => packet (u, a, v)) repr
+      _ = packet (u, a, t₀) := (per u a).int_mul k t₀
+  calc
+    ‖J (actual data cols F st valid carry rp u a)‖ = ‖J (packet (u, a, t₀))‖ :=
+      congrArg (fun v : Val => ‖J v‖) (read.symm.trans cycle)
+    _ ≤ bound := hb ⟨(u, a, t₀), here, rfl⟩
+    _ ≤ max 1 bound := le_max_right _ _
+```
+
+At the actual anchor, chart.left_inv, sub_self, smul_zero and add_zero identify the
+original centeredShapeObservation with this bound. M₀ is positive even for an empty
+compact body. The theorem has no requirement that the later pulsePhase equal a fixed
+ψ, because it already covers all real times. The derivative price still separately
+uses the same actual solved pulse phase and its smoothness.
+
+### Payment of the frame derivative at the late absolute scale
+
+For the normalized chart, the composition estimate has α = P*(e+e/p), β = e*L,
+and e/p = τ. Buy the early ratio cap ρ/(32*(1+P)). After the same basis is chosen,
+use the late base bound min(ρ/(32*(1+P)), ρ/(8*(1+L*M))). The following pure scalar
+candidate retains both parts of the full operator cost. Positive ρ is needed to
+choose the caps in the producer, although the inequality itself uses only the
+explicit assumptions below.
+
+```lean
+private theorem same_frame_late_scale_budget
+    (P L M τ e ρ : ℝ) (hP : 0 < P) (hL : 0 ≤ L) (hM : 0 ≤ M)
+    (hτ0 : 0 ≤ τ) (he0 : 0 ≤ e)
+    (hτ : τ ≤ ρ / (32 * (1 + P)))
+    (he : e ≤ min (ρ / (32 * (1 + P))) (ρ / (8 * (1 + L * M)))) :
+    2 * P * (e + τ) + e * L * M ≤ ρ / 4 := by
+  obtain ⟨heP, heLM⟩ := le_min_iff.mp he
+  have hp : 0 < 32 * (1 + P) := by positivity
+  have hm : 0 < 8 * (1 + L * M) := by positivity
+  have ht' := (le_div_iff₀ hp).mp hτ
+  have he' := (le_div_iff₀ hp).mp heP
+  have hm' := (le_div_iff₀ hm).mp heLM
+  nlinarith only [ht', he', hm', hτ0, he0]
+```
+
+The next exact identity is the zero-order equality between the same model and its
+frozen free packet at the actual principal angle and actual pulse time. The scalar
+angular derivative must then be identified with physicalFastCovector on every
+original stress tensor, before the genuine Gaussian contractions and right/kernel
+witnesses are used. These remain explicit integration work. No equality of matrices
+in different tangent frames, no transfer from a model kernel to a physical kernel,
+and no unconditional global theorem is claimed by these candidates.
+
+D109 subsequently published the actual ancestor repairs at
+`90a9850448ed20c864421265ca2d0b654cbc8d7e`, without modifying either B05 Lean
+consumer. Its new full mainline request is pending; publication alone does not
+validate the repairs. The next B05 two-target gate must use these changed inputs.
