@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. Complete gate7504796424 -> FAIL7505010438: seven upstream roots, lake88.22s/1, zero named query. D107 now changes six of those sources and its7505259618/35-name gate is PENDING at this snapshot. FiniteInstallationAssembly remains the unchanged C-owned parse failure; single-path response requested7505177457. Earlier22accepted frozen. Theorem1, unconditional PrescribedMetricTarget and full build remain OPEN.",
+  "proof_status": "All43 canonical MTJ exports remain UNVERIFIED. D107 actually Built LowJets/Quartic with no remaining Quartic recovery sorry; D108 exposed finite-installation57 and fourhλ names. D109 now changed those and all four other mandatory failed sources. Root/source review complete; new own single-target43-name gate7505603493 at90a98504 is PENDING. Earlier22accepted frozen. ExactTheorem1, unconditional PrescribedMetricTarget and full build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "All43 canonical MTJ exports remain UNVERIFIED. Complete gate7504796424 -> FAIL7505010438: seven upstream roots, lake88.22s/1, zero named query. D107 now changes six of those sources and its7505259618/35-name gate is PENDING at this snapshot. FiniteInstallationAssembly remains the unchanged C-owned parse failure; single-path response requested7505177457. Earlier22accepted frozen.",
+      "status": "All43 canonical MTJ exports remain UNVERIFIED. D107 actually Built LowJets/Quartic with no remaining Quartic recovery sorry; D108 exposed finite-installation57 and fourhλ names. D109 now changed those and all four other mandatory failed sources. Root/source review complete; new own single-target43-name gate7505603493 at90a98504 is PENDING. Earlier22accepted frozen.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -3091,6 +3091,17 @@
             }
           ],
           "log_review": "Root read complete receipt/raw; original three agents independently reviewed assigned failures. Source scan[] is not a successful elaboration or axiom query. Quartic401 generated a sorry warning; failed-source prints498/499 contain sorryAx."
+        },
+        {
+          "request_comment": 7505603493,
+          "source_commit": "90a9850448ed20c864421265ca2d0b654cbc8d7e",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "PENDING",
+          "exit_code": null,
+          "axiom_query_executed": false,
+          "exact_request_readback": true,
+          "reason": "D109 changed every remaining actual mandatory failure from D107/D108; all five complete sources were checked by root and the original three direct agents. LowJets/Quartic are unchanged from their actually Built D107 source. Own canonical43-export source remains unchanged."
         }
       ],
       "consumer_handoffs": [
@@ -5969,7 +5980,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. Complete gate7504796424 -> FAIL7505010438: seven upstream roots, lake88.22s/1, zero named query. D107 now changes six of those sources and its7505259618/35-name gate is PENDING at this snapshot. FiniteInstallationAssembly remains the unchanged C-owned parse failure; single-path response requested7505177457. Earlier22accepted frozen.",
+        "native_status": "All43 canonical MTJ exports remain UNVERIFIED. D107 actually Built LowJets/Quartic with no remaining Quartic recovery sorry; D108 exposed finite-installation57 and fourhλ names. D109 now changed those and all four other mandatory failed sources. Root/source review complete; new own single-target43-name gate7505603493 at90a98504 is PENDING. Earlier22accepted frozen.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -6003,7 +6014,7 @@
           }
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
-        "next_work": "Finish actual seven-root repairs, re-read changed inputs, then rerun the unchanged canonical MTJ43 once. Do not resubmit identical failed inputs. Follow Phase2.5 into the shortest mainline gap only after the owned existing module is genuinely green.",
+        "next_work": "Read the next native receipt in full, distinguish actual own-source diagnostics from new upstream roots, and fix in existing canonical paths. No44th export/newLean file/budget/runtime. Continue until exactTheorem1 and all dependencies genuinely close.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
         "latest_existing_repair": "The two bottom P02 modules retain the independently verified PASS7503845376. D100 preserves the five repaired modules' public declarations; D99's Quartic source makes six intended real-to-complex derivative casts explicit, so its mathematical interface is unchanged but its header text is not asserted byte-identical.",
         "p02_bottom_pair_verified": {
@@ -6083,7 +6094,7 @@
           "current_source_blob_check_ref": "3209581017e0114b9fafc96487438e7f8acf15bc",
           "scope": "Only these two existing upstream P02 modules. Does not accept MTJ43 or change the 22 earlier TB09 acceptance count."
         },
-        "current_repair_owner": "D retains the six existing Convergence/P02/P04 failures (7505073192); original Endpoint C owns FiniteInstallationAssembly. TB09 supplies exact read-only candidates in its existing README and awaits C's single-path response.",
+        "current_repair_owner": "D applies current canonical repairs. TB09 stays read-only on foreign sources, with original3 agents. Normalized/FiniteExit overlap with TB07's read-only work is handed over for reuse, not claimed.",
         "deferred_authorization": "The separate A3 permission question was superseded by the actual D repairs and was explicitly withdrawn in commentary; no A source was written by TB09.",
         "new_upper_p02_failures": {
           "tested_ref": "795b5eca00900337d4d5d7f9f5e14345a1f91e57",
@@ -6448,14 +6459,15 @@
             "CriticalEmbedding.SignedPencils.P02.HardyKoszulEdgeMatrix",
             "CriticalEmbedding.Convergence.PhysicalReferenceJetBudget"
           ],
-          "source_only_candidates_location": "CriticalEmbedding/ThirdBatch09/README.md: Phase2.5 seven-root failure, D107 applied repairs and remaining owner boundary",
-          "native_status": "D107 has now changed six failed mandatory sources and submitted7505259618. D's current source takes precedence over earlier candidate bodies. FiniteInstallationAssembly remains the identical C-owned parsed failure; no duplicate MTJ request.",
+          "source_only_candidates_location": "D109 canonical90a98504 is authoritative. Exact D108 narrow handoff7505394701 is public and verified; older longer internal candidate bodies are not published as replacements for D109.",
+          "native_status": "D109 has changed all five remaining actual mandatory inputs; after full readback root submitted own43-export gate7505603493. D's separate18-target/84-name gate7505547058 is pending independently. Previous actual failures remain recorded.",
           "finite_installation_boundary": {
             "original_owner": "Endpoint seat C",
             "original_claim": 7480146893,
             "prior_tb09_delegation": 7488264113,
             "scope": "The prior delegation only covers MaterialTargetJets; the 24 quoted-lambda identifier repairs require C's own application or a concrete single-path handoff.",
-            "handoff_request": 7505177457
+            "handoff_request": 7505177457,
+            "subsequent_owner_action": "D10818a3fcf5 applied exactly24 quoted λ₀ names and submitted11-name gate7505302874; its realFAIL7505332640 replaces waiting for the old parse repair. TB09 did not write or claim that source."
           },
           "no_new_lean_file": true,
           "no_new_public_export": true,
@@ -6465,7 +6477,7 @@
           "source_commit": "a1333f91cf7638419b558a45dc65e782e0492f88",
           "request": 7505259618,
           "handoff": 7505259844,
-          "status": "PENDING at source-review snapshot",
+          "status": "FAIL7505345159; two repaired mandatory Convergence modules actually Built, zero35 independent queries",
           "target_count": 10,
           "named_query_count": 35,
           "full_sources_read": true,
@@ -6507,6 +6519,102 @@
           "overlays": [],
           "root_full_read": true,
           "scope": "Upstream D106 declarations only; not MTJ and not an addition to22own accepted nodes."
+        },
+        "d107_real_failure": {
+          "request": 7505259618,
+          "response": 7505345159,
+          "source_commit": "a1333f91cf7638419b558a45dc65e782e0492f88",
+          "receipt_commit": "0be41d422ff6168dd5ad9a9e14173ea5f610ea9f",
+          "run": "runs/20261208-035404-c7505259618",
+          "raw_characters": 1823574,
+          "raw_split_lines": 23933,
+          "build_exit": 1,
+          "build_seconds": 201.89,
+          "total_seconds": 229.07,
+          "actual_named_queries": 0,
+          "scan": [],
+          "overlays": [],
+          "actual_failure_count": 16,
+          "observed_failed_modules": [
+            "CriticalEmbedding.Coefficients.FundedReserveMenu",
+            "CriticalEmbedding.SignedPencils.P02.HardyKoszulEdgeMatrix",
+            "CriticalEmbedding.Coefficients.RewrittenDetectorElection",
+            "CriticalEmbedding.SignedPencils.P03.FourPointCommonKernel",
+            "CriticalEmbedding.Coefficients.RewrittenProtectedSites",
+            "CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow",
+            "CriticalEmbedding.SignedPencils.P04.MovingAngularTransversality",
+            "CriticalEmbedding.Coefficients.NativeStressKernel",
+            "CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport",
+            "CriticalEmbedding.Endpoint.FiniteInstallationAssembly",
+            "CriticalEmbedding.Coefficients.SignedFiniteDescent",
+            "CriticalEmbedding.Coefficients.SignedRelativeChains",
+            "CriticalEmbedding.Endpoint.FiniteExitAssembly",
+            "CriticalEmbedding.Convergence.PhysicalReferenceJetBudget",
+            "CriticalEmbedding.Coefficients.RelativeCoverNaturality",
+            "CriticalEmbedding.Convergence.PhysicalQuarticWeights"
+          ],
+          "actual_built_mandatory": [
+            {
+              "module": "CriticalEmbedding.Convergence.PhysicalComparisonLowJets",
+              "seconds": 25
+            },
+            {
+              "module": "CriticalEmbedding.Convergence.PhysicalQuarticContinuation",
+              "seconds": 61
+            }
+          ],
+          "quartic_recovery_sorry_warning_gone": true,
+          "quartic_actual_source_axiom_prints": "Five existing source prints contain only propext/Classical.choice/Quot.sound, including both repaired consumers; no independent35-name query.",
+          "root_full_read": true
+        },
+        "d108_real_failure": {
+          "request": 7505302874,
+          "response": 7505332640,
+          "source_commit": "18a3fcf54f3d73f678e3f1c8429511ac4f5d3c91",
+          "receipt_commit": "510216c599d46694b7f191d94abdd971b6ae2e64",
+          "run": "runs/20261208-035557-c7505302874",
+          "raw_characters": 236308,
+          "raw_split_lines": 2587,
+          "build_exit": 1,
+          "build_seconds": 58.85,
+          "total_seconds": 76.12,
+          "actual_named_queries": 0,
+          "source_characters": 23973,
+          "source_split_lines": 415,
+          "lambda_zero_quoted_count": 24,
+          "reverse_source_equals_previous": true,
+          "source_write_by": "D",
+          "handoff_comment": 7505394701,
+          "remaining_real_sites": [
+            "57:34 ContDiff scale",
+            "95/96/215/231 four bare hλ identifiers; parser errors95/215 and consequent undefined consumer254"
+          ],
+          "root_full_read": true
+        },
+        "d109_adopted": {
+          "source_commit": "90a9850448ed20c864421265ca2d0b654cbc8d7e",
+          "owner_handoff": 7505547299,
+          "request": 7505547058,
+          "status": "PENDING",
+          "target_count": 18,
+          "named_query_count": 84,
+          "all_five_mandatory_failed_inputs_changed": true,
+          "mandatory_full_sources_read": true,
+          "original_three_agents_source_review": true,
+          "lowjets_and_quartic_equal_actual_built_d107": true,
+          "own_source_unchanged": true,
+          "no_foreign_source_write_by_tb09": true
+        },
+        "mtj43_d109_gate": {
+          "request_comment": 7505603493,
+          "source_commit": "90a9850448ed20c864421265ca2d0b654cbc8d7e",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "PENDING",
+          "exit_code": null,
+          "axiom_query_executed": false,
+          "exact_request_readback": true,
+          "reason": "D109 changed every remaining actual mandatory failure from D107/D108; all five complete sources were checked by root and the original three direct agents. LowJets/Quartic are unchanged from their actually Built D107 source. Own canonical43-export source remains unchanged."
         }
       }
     }

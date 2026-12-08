@@ -6385,3 +6385,107 @@ D104's separate request7504771092 is not relabeled with another ticket.
 Do not rerun MTJ while the same known finite-installation failure remains.
 Continue existing source repairs and actual native results; Theorem1,
 unconditional PrescribedMetricTarget and the full build remain OPEN.
+
+## Phase 2.5: D107/D108 failures repaired, next complete MTJ43 gate
+
+The complete D107 receipt and all1823574characters/23933split lines were
+read by root and the original audit agent:
+[0be41d42/runs/20261208-035404-c7505259618](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/0be41d422ff6168dd5ad9a9e14173ea5f610ea9f/runs/20261208-035404-c7505259618).
+Request7505259618→FAIL7505345159, lake201.89s/1, total229.07s, zero35
+independent queries. LowJets actually Built25s and Quartic61s. The old
+Quartic401 generated-sorry warning is gone. Its five actual source axiom
+prints, including both repaired consumers, contain only propext,
+Classical.choice and Quot.sound. The overall gate still failed.
+
+That joint Incidence/Coefficients gate reported16 failed sources.
+Only five have failure-job lines in the prior single-target MTJ log:
+HardyKoszulEdgeMatrix, MovingAngularTransversality,
+PhysicalShapePhaseWindow, PhysicalReferenceJetBudget and
+FiniteInstallationAssembly. No claim is made that the other11 belong
+to the MTJ import closure. The unchanged MTJ source itself had no
+independent query or native acceptance.
+
+D108 independently took the finite-installation repair at18a3fcf5.
+Root read its complete source: exactly24 λ₀→«λ₀» substitutions, with
+full reverse equality to the original23925-character source.
+Its original request7505302874 returned FAIL7505332640, and root read
+[510216c5/runs/20261208-035557-c7505302874](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/510216c599d46694b7f191d94abdd971b6ae2e64/runs/20261208-035557-c7505302874):
+236308characters/2587split lines, lake58.85s/1, zero11-name query.
+Actual remaining diagnostics were scale smoothness57 and bare hλ at
+95/215;254 referenced the declaration lost to215's parsing. Exactly
+four hλ code occurrences at95/96/215/231 require quotes. Verified
+handoff7505394701 supplied those and the same explicitly typed
+real constant-scalar smoothness proof. D, not TB09, wrote the source.
+
+### D109 current canonical sources
+
+[D10990a98504](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/90a9850448ed20c864421265ca2d0b654cbc8d7e)
+now changes all five remaining mandatory failure inputs, together with
+the other observed Mainline failures in16 existing files. Its separate
+request7505547058 covers18targets/84names and is PENDING at this snapshot.
+Root read all five complete sources and the same original three direct
+agents checked their assigned complete files. LowJets and Quartic are
+exactly their actually Built D107 sources.
+
+- EdgeMatrix428split lines: a new private generic face-space identity
+  uses the public Clifford symmetry before instantiating the actual
+  block weight. The failed external private-inner equality is no longer
+  used at the original join. All19 public heads remain unchanged.
+- MovingAngular167split lines: the actual pair's set membership is
+  separately typed, reduced to the same two compositions, rewritten
+  using hbase, and proved by the original hn. All6 public heads remain.
+- ShapePhaseWindow269split lines: actual ratio membership and continuous
+  ratio are separately typed; the same Gram(0,1) coordinate is proved
+  smooth by the original finite entry sums and Complex.imCLM; a generic
+  product-neighborhood helper extracts the ball in the same topology.
+  All9 public heads remain unchanged.
+- ReferenceJetBudget427split lines: only the original scalar-action
+  proof is changed to the exact pointwise function y↦slope i•W i y.
+  All original heads,8source axiom prints and the standard local norm
+  instances are unchanged.
+- FiniteInstallation417split lines: the four hλ names are quoted and
+  the original difference is typed before multiplication by s⁻¹.
+  The inverse affine chart also explicitly uses the same scalar s.
+  All24 earlier «λ₀» names,16 public names, actual maps and prices remain.
+
+All five preserve imports, mathematical premises and existing budgets.
+There is no manual sorry, admit, custom axiom or new file. Source review
+does not establish the repair-after result; the original native service
+must decide that.
+
+The original proof agent also checked D109's Weights changes against
+its actual D107 diagnostics: the Fin4 forcing identity is first proved
+for abstract fields; actual real derivatives are injected by
+Complex.ofReal after differentiating at real0; the original eight
+geometric parameters and typed demands are explicit. No public name,
+import or existing axiom-print list is changed. This is complementary
+Mainline work under D's source ownership, not another TB09 claim.
+
+TB07's original lease already assigns read-only Normalized/FiniteExit
+assistance. TB09 had prepared alternatives before observing that update, then
+returned the same three reviewers to the mandatory MTJ failures. In particular the
+existing PhysicalFiniteStep.localPhysicalPairEdge supplier is available
+for the finite-exit proof; no new substitute source, assumption, branch,
+runtime or team is introduced. Older internal candidate bodies are
+not applied over D109's actual current source.
+
+### Original service: new single-target43-name request
+
+After all five real failures had changed and their complete sources
+were checked, root submitted
+[7505603493](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7505603493)
+at90a9850448ed20c864421265ca2d0b654cbc8d7e. The target is the unchanged
+CriticalEmbedding.Endpoint.MaterialTargetJets, and the exact same43
+named type/axiom queries remain in their original order. The entire
+four-line request was read back and matched. This is a new input after
+actual repairs, not an unchanged-failure retry or a duplicate of D's
+18-target/84-name gate.
+
+This own gate is PENDING. All43 exports remain UNVERIFIED in the same
+single node;22 earlier accepted nodes stay frozen. The earlier failed
+gates7504355721 and7504796424 retain their separate actual receipts.
+D104's old standalone7504771092 is not relabeled with another ticket.
+Continue from the next real diagnostic and fix existing canonical
+sources; no44th export or new Lean file before this core is green.
+ExactTheorem1, unconditional PrescribedMetricTarget and full lake build
+remain OPEN.
