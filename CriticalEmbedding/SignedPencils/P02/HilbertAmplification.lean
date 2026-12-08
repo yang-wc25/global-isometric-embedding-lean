@@ -82,7 +82,11 @@ theorem copiesOperator_eq_diagonal (T : E →L[ℂ] E) :
   apply (PiLp.continuousLinearEquiv 2 ℂ (fun _ : ι => E)).injective
   funext i
   change T (x i) = matrixAmplification (Matrix.diagonal (fun _ : ι => T)) x i
-  simp [matrixAmplification_apply, Matrix.diagonal_apply]
+  rw [matrixAmplification_apply, Finset.sum_eq_single i]
+  · simp [Matrix.diagonal_apply]
+  · intro j _ hji
+    simp [Matrix.diagonal_apply, hji.symm]
+  · simp
 
 theorem copiesOperator_compact (T : E →L[ℂ] E) (hT : IsCompactOperator T) :
     IsCompactOperator (copiesOperator (ι := ι) T) := by
@@ -113,18 +117,25 @@ theorem finiteAmplificationAction_tmul (c : Module.End ℂ (ι → ℂ)) (a : E 
       finiteTensorCoordinates E ι (c q ⊗ₜ[ℂ] a x) := by
   apply (PiLp.continuousLinearEquiv 2 ℂ (fun _ : ι => E)).injective
   funext i
-  change matrixAmplification (fun i j => c (Pi.single j 1) i • a)
-    (finiteTensorCoordinates E ι (q ⊗ₜ[ℂ] x)) i =
-      finiteTensorCoordinates E ι (c q ⊗ₜ[ℂ] a x) i
-  simp only [matrixAmplification_apply, ContinuousLinearMap.smul_apply,
-    finiteTensorCoordinates_tmul, map_smul, smul_smul]
-  rw [← Finset.sum_smul]
-  congr 1
+  let M : Matrix ι ι (E →L[ℂ] E) := fun r j => c (Pi.single j 1) r • a
   have hq : (∑ j, q j • Pi.single j (1 : ℂ)) = q := by
     funext k
-    simp [Pi.single_apply, eq_comm]
-  simpa only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_comm]
-    using congrArg (fun z : ι → ℂ => c z i) hq
+    rw [Finset.sum_apply, Finset.sum_eq_single k]
+    · simp
+    · intro j _ hjk
+      simp [Pi.single_apply, hjk, Ne.symm hjk]
+    · simp
+  have coeff : (∑ j, c (Pi.single j 1) i * q j) = c q i := by
+    simpa only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_comm]
+      using congrArg (fun w : ι → ℂ => c w i) hq
+  change finiteAmplificationAction c a (finiteTensorCoordinates E ι (q ⊗ₜ[ℂ] x)) i =
+    finiteTensorCoordinates E ι (c q ⊗ₜ[ℂ] a x) i
+  calc
+    _ = ∑ j, c (Pi.single j 1) i • a (finiteTensorCoordinates E ι (q ⊗ₜ[ℂ] x) j) :=
+      matrixAmplification_apply M _ i
+    _ = _ := by
+      simp only [finiteTensorCoordinates_tmul, map_smul, smul_smul]
+      rw [← Finset.sum_smul, coeff]
 
 theorem finiteAmplificationAction_intertwines (T : E →L[ℂ] F)
     (a : E →L[ℂ] E) (b : F →L[ℂ] F) (h : ∀ x, T (a x) = b (T x))
@@ -133,10 +144,16 @@ theorem finiteAmplificationAction_intertwines (T : E →L[ℂ] F)
       finiteAmplificationAction c b (copiesOperator T x) := by
   apply (PiLp.continuousLinearEquiv 2 ℂ (fun _ : ι => F)).injective
   funext i
-  change T (matrixAmplification (fun i j => c (Pi.single j 1) i • a) x i) =
-    matrixAmplification (fun i j => c (Pi.single j 1) i • b) (copiesOperator T x) i
-  simp only [matrixAmplification_apply, ContinuousLinearMap.smul_apply, copiesOperator_apply,
-    map_sum, map_smul, h]
+  let M₁ : Matrix ι ι (E →L[ℂ] E) := fun r j => c (Pi.single j 1) r • a
+  let M₂ : Matrix ι ι (F →L[ℂ] F) := fun r j => c (Pi.single j 1) r • b
+  change T (finiteAmplificationAction c a x i) =
+    finiteAmplificationAction c b (copiesOperator T x) i
+  calc
+    _ = T (∑ j, c (Pi.single j 1) i • a (x j)) :=
+      congrArg (fun w : E => T w) (matrixAmplification_apply M₁ x i)
+    _ = ∑ j, c (Pi.single j 1) i • b (T (x j)) := by
+      simp only [map_sum, map_smul, h]
+    _ = _ := (matrixAmplification_apply M₂ (copiesOperator T x) i).symm
 
 theorem finiteAmplificationAction_involution (c : Module.End ℂ (ι → ℂ))
     (a : E →L[ℂ] E) (hc : ∀ q, c (c q) = q) (ha : ∀ x, a (a x) = x)
@@ -174,11 +191,12 @@ variable {E : Type u} {F : Type w}
 theorem copiesOperator_fredholm (T : E →L[ℂ] F) (hT : T.IsFredholm) :
     (copiesOperator (ι := ι) T).IsFredholm := by
   obtain ⟨S,hleft,hright⟩ := (fredholm_iff_exists_compact_parametrix T).mp hT
-  apply fredholm_of_compact_parametrix (copiesOperator T) (copiesOperator S)
+  refine fredholm_of_compact_parametrix (E := HilbertCopies E ι) (F := HilbertCopies F ι)
+    (copiesOperator (ι := ι) T) (copiesOperator (ι := ι) S) ?_ ?_
   · simpa only [copiesOperator_sub, copiesOperator_comp, copiesOperator_id] using
-      copiesOperator_compact (ι := ι) _ hleft
+      (copiesOperator_compact (ι := ι) (S.comp T - ContinuousLinearMap.id ℂ E) hleft)
   · simpa only [copiesOperator_sub, copiesOperator_comp, copiesOperator_id] using
-      copiesOperator_compact (ι := ι) _ hright
+      (copiesOperator_compact (ι := ι) (T.comp S - ContinuousLinearMap.id ℂ F) hright)
 
 /-- The character is multiplied by the trace of the specified finite
 representation, on the same Hilbert copies used for the bounded operator. -/
@@ -200,8 +218,7 @@ theorem copiesOperator_indexTrace (T : E →L[ℂ] F) (hT : T.IsFredholm)
     (tensor_intertwines T.toLinearMap ht c)
     (finiteAmplificationAction_intertwines T a b ht c)
     (finiteAmplificationAction_tensor_square c a) (finiteAmplificationAction_tensor_square c b)
-  rw [he, linearIndexTrace_lTensor]
-  rfl
+  exact he.trans (linearIndexTrace_lTensor T.toLinearMap a.toLinearMap b.toLinearMap ht c)
 
 end FredholmCopies
 

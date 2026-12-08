@@ -37,7 +37,8 @@ private theorem parity_norm_for_face_enumeration {ι : Type*} [Fintype ι] [Line
       (koszulBlockParity x) =
     @norm _ (@PiLp.instNorm 2 (KoszulFaces ι) (fun _ => ℂ) f (fun _ => Complex.instNorm))
       x := by
-  have hf : f = (inferInstance : Fintype (KoszulFaces ι)) := Subsingleton.elim _ _
+  have hf : f = Pi.instFintype (α := ι) (β := fun _ : ι => Bool) :=
+    Subsingleton.elim _ _
   rw [hf]
   exact koszulBlockParity_norm x
 
@@ -246,29 +247,38 @@ theorem hardyKoszulPlus_intertwines (m : ℕ) (x : HardyKoszulEven m) :
   funext γ
   exact map_smul (hardyKoszulBlock γ) ((-1 : ℂ)^(∑ i, γ i)) _
 
+private theorem hardy_indexTrace_of_fixed_line
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F]
+    (T : E →L[ℂ] F) (a : Module.End ℂ E) (b : Module.End ℂ F)
+    (h : ∀ x, T (a x) = b (T x)) (hf : T.IsFredholm)
+    (hs : Function.Surjective T) (hk : Module.finrank ℂ T.ker = 1)
+    (fixed : ∀ x : T.ker, kernelAction T a b h x = x) :
+    fredholmIndexTrace T a b h = 1 := by
+  classical
+  letI : FiniteDimensional ℂ T.ker := hf.finite_ker
+  letI : Subsingleton (F ⧸ T.range) :=
+    Submodule.Quotient.subsingleton_iff.mpr (LinearMap.range_eq_top.mpr hs)
+  have ha : kernelAction T a b h = LinearMap.id := LinearMap.ext fixed
+  have hb : cokernelAction T a b h = 0 := Subsingleton.elim _ _
+  simp only [fredholmIndexTrace, ha, hb, map_zero, sub_zero,
+    LinearMap.trace_id, hk, Nat.cast_one]
+
 /-- The equivariant Fredholm character of the actual operator on the Hilbert
 sum equals one. The dimensions, intertwiners, and fixed action on the
 kernel are established for this operator. -/
 theorem hardyKoszulPlus_indexTrace (m : ℕ) :
     fredholmIndexTrace (hardyKoszulPlus m) (hardyKoszulSectorAction m 1).toLinearMap
       (hardyKoszulSectorAction m (-1)).toLinearMap (hardyKoszulPlus_intertwines m) = 1 := by
-  let T := hardyKoszulPlus m
-  let A := (hardyKoszulSectorAction m 1).toLinearMap
-  let B := (hardyKoszulSectorAction m (-1)).toLinearMap
-  let h := hardyKoszulPlus_intertwines m
-  letI : FiniteDimensional ℂ T.ker := (hardyKoszulPlus_fredholm m).finite_ker
-  have hk : Module.finrank ℂ T.ker = 1 := hardyKoszulPlus_kernel_finrank m
-  have hr : T.range = ⊤ := LinearMap.range_eq_top.mpr (hardyKoszulPlus_surjective m)
-  letI : Subsingleton (HardyKoszulOdd m ⧸ T.range) := Submodule.Quotient.subsingleton_iff.mpr hr
-  have hid : kernelAction T A B h = LinearMap.id := by
-    ext x : 1
-    apply (hardyKoszulKernelEquiv m).injective
-    change ((-1 : ℂ)^(∑ i, (0 : Fin m → ℕ) i)) • x.val.val 0 = x.val.val 0
-    simp
-  have hz : cokernelAction T A B h = 0 := Subsingleton.elim _ _
-  change LinearMap.trace ℂ T.ker (kernelAction T A B h) -
-    LinearMap.trace ℂ (HardyKoszulOdd m ⧸ T.range) (cokernelAction T A B h) = 1
-  rw [hid,hz,map_zero,sub_zero,LinearMap.trace_id,hk]
+  refine hardy_indexTrace_of_fixed_line (hardyKoszulPlus m)
+    (hardyKoszulSectorAction m 1).toLinearMap
+    (hardyKoszulSectorAction m (-1)).toLinearMap (hardyKoszulPlus_intertwines m)
+    (hardyKoszulPlus_fredholm m) (hardyKoszulPlus_surjective m)
+    (hardyKoszulPlus_kernel_finrank m) ?_
+  intro x
+  apply (hardyKoszulKernelEquiv m).injective
+  change hardyKoszulAntipodal m x.val.val 0 = x.val.val 0
+  rw [antipodal_apply]
   simp
 
 end CriticalEmbedding.SignedPencils.P02
