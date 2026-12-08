@@ -450,7 +450,7 @@ private theorem native_original_packet_onto_of_selected_core
 #print axioms native_original_packet_onto_of_selected_core
 
 open CriticalEmbedding.Coefficients.NativeStress in
-/-- The actual paid and weak coordinate rows are smooth on the compact sector. -/
+/-- The actual paid and weak coordinate rows are smooth on the open mark chart. -/
 private theorem grouped_packet_coordinate_field_smooth
     {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
     (J : Str ≃ₗ[ℝ] StressCoordinateModel n)
@@ -477,21 +477,21 @@ private theorem grouped_packet_coordinate_field_smooth
       | .inl o => (pay o.castSucc).comp (Γ a)
       | .inr (.inl _) => (pay (Fin.last D.beforePulse)).comp (Γ a)
       | .inr (.inr v) => ∑ l, weak v (G a l) • β l a
-    ContDiffOn ℝ ∞ (fun a => (stackEuclidean (fun k => row k a)).comp J.toLinearMap.toContinuousLinearMap) (T.K i) := by
+    ContDiffOn ℝ ∞ (fun a => (stackEuclidean (fun k => row k a)).comp J.toLinearMap.toContinuousLinearMap) (T.smoothDomain i) := by
   classical
   intro c Γ β G pay weak row
-  have sub : T.K i ⊆ (extChartAt I c).target ×ˢ univ := fun a ha => ⟨T.K_target i a ha,mem_univ _⟩
+  have sub : T.smoothDomain i ⊆ (extChartAt I c).target ×ˢ univ := fun _ ha => ⟨ha.2,mem_univ _⟩
   have hp := (nativeIntegerHeldChart_smooth b c D raw z m ρ θ d ds δ C code ε hr₀ hd hsol).mono sub
-  have hb (l : OldLine n) : ContDiffOn ℝ ∞ (β l) (T.K i) := by
+  have hb (l : OldLine n) : ContDiffOn ℝ ∞ (β l) (T.smoothDomain i) := by
     have mask := ((installedOptionalMask_smooth D sf ds hsf hds l).comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn
     exact (mask.comp contDiff_fst.contDiffOn (fun a ha => (sub ha).1)).smul
       ((heldChartSquare_smooth b c _ (installedOptionalScalar_smooth D raw z hr₀ l)).comp contDiff_fst.contDiffOn (fun a ha => (sub ha).1))
-  have hG : ContDiffOn ℝ ∞ G (T.K i) :=
+  have hG : ContDiffOn ℝ ∞ G (T.smoothDomain i) :=
     (nativeFrameFourierRead_smooth z f R χ A hΩ c frame 0 (T.U i) (H₀.contained i) _
       (H₀.foot_polar i) hframe hf hinj hR hRs hχ hA).comp
       (contDiff_const.prodMk (contDiff_const.prodMk contDiff_id)).contDiffOn
-      (fun a ha => ⟨mem_univ _,mem_univ _,T.K_subset_U i ha⟩)
-  have hrow (k : Fin h) : ContDiffOn ℝ ∞ (row k) (T.K i) := by
+      (fun _ ha => ⟨mem_univ _,mem_univ _,ha.1⟩)
+  have hrow (k : Fin h) : ContDiffOn ℝ ∞ (row k) (T.smoothDomain i) := by
     rcases ek : names k with o | (u | v)
     · simpa only [row,ek] using (contDiffOn_const (c:=pay o.castSucc)).clm_comp hp
     · simpa only [row,ek] using (contDiffOn_const (c:=pay (Fin.last D.beforePulse))).clm_comp hp
@@ -500,7 +500,7 @@ private theorem grouped_packet_coordinate_field_smooth
   exact (stackEuclidean_smooth row hrow).clm_comp (contDiffOn_const (c:=J.toLinearMap.toContinuousLinearMap))
 
 open CriticalEmbedding.Coefficients.NativeStress in
-/-- Every coordinate reads the same original packet, including the pulse row. -/
+/-- Read the full packet throughout the chart at every admissible pulse. -/
 private theorem grouped_packet_coordinate_field_read
     {M₀ : Type*} [TopologicalSpace M₀] [ChartedSpace (Eu n) M₀]
     [IsManifold (IM n) ∞ M₀] [T2Space M₀] [CompactSpace M₀] [BoundarylessManifold (IM n) M₀]
@@ -518,7 +518,7 @@ private theorem grouped_packet_coordinate_field_read
     (hsol : ContMDiff (IM n) 𝓘(ℝ,Fin (D₀.beforePulse+1) → ℝ) ∞
       (solvedScalarFamily (CoupledQuint.measuring pos D₀.name (upperSiteLabel (p:=D₀.beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n))) ds₀ (fun x k => restoredScalarList pos (fundedTorusAxis n) z m D₀.name ρ₀ θ₀ raw₀ k x) ε))
     (q : Raw) {h : ℕ} (names : Fin h ≃ Fin D₀.beforePulse ⊕ (Unit ⊕ Fin L))
-    (a : HeldChartMark (Eu n) (n/20)) (ha : a∈T.K i) :
+    (a : HeldChartMark (Eu n) (n/20)) (ha : a∈T.smoothDomain i) (hpulse : a.2.2∈Icc lo hi) :
     let c := (T.center i : M₀)
     let Γ := nativeIntegerHeldChart b₀ c D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε
     let β := chartOptionalRow D₀ raw₀ z sf₀ ds₀ b₀ c
@@ -538,17 +538,18 @@ private theorem grouped_packet_coordinate_field_read
       (nativeOriginalHeldOperator D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε p)
       (originalFourierResidual D₀ raw₀ z sf₀ ds₀ p.1 col p.2.1)
     ∀ σ : Str, ∀ k : Fin h, ((stackEuclidean (fun l => row l a)).comp J.toLinearMap.toContinuousLinearMap) σ k =
-      full (originalStressFrame b₀ c p.1 (T.K_point i a ha).1 (J σ)) k := by
+      full (originalStressFrame b₀ c p.1 ((extChartAt (IM n) c).map_target ha.2) (J σ)) k := by
   classical
   intro c Γ β G pay weak row p s col full σ k
   let Q := J σ
-  let hx := (T.K_point i a ha).1
+  let hx : p.1∈(extChartAt (IM n) c).source := (extChartAt (IM n) c).map_target ha.2
   let qold := originalStressFrame b₀ c p.1 hx Q
-  have atX : extChartAt (IM n) c p.1 = a.1 := (T.K_point i a ha).2.1
-  have back : (extChartAt (IM n) c).symm a.1 = p.1 := (T.decode_values i a ha).1.symm
-  have rad : (p.2.2:ℝ)=a.2.2 := (T.decode_values i a ha).2.2
-  have markEq : ((p.1,(fun j => (a.2.1 j : Real.Angle)),p.2.2) : PaidMark n M₀ lo hi)=p :=
-    Prod.ext rfl (Prod.ext (T.decode_values i a ha).2.1.symm rfl)
+  have atX : extChartAt (IM n) c p.1 = a.1 := (extChartAt (IM n) c).right_inv ha.2
+  have back : (extChartAt (IM n) c).symm a.1 = p.1 := rfl
+  have rad : (p.2.2:ℝ)=a.2.2 := by
+    change (projIcc lo hi _ a.2.2 : ℝ)=a.2.2
+    rw [projIcc_of_mem hpulse]
+  have markEq : ((p.1,(fun j => (a.2.1 j : Real.Angle)),p.2.2) : PaidMark n M₀ lo hi)=p := rfl
   have paidAt (j : Fin (D₀.beforePulse+1)) :
       Γ a Q j = nativeOriginalHeldOperator D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε p qold j := by
     have hj := nativeIntegerHeldChart_original b₀ c D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε
@@ -564,12 +565,12 @@ private theorem grouped_packet_coordinate_field_read
   let cp (w : M₀ × ℝ) (l : OldLine n) :=
     ((referenceNormalSprayGlobalFamily (I:=IM n) f₀ Prod.fst R χ A
       (originalSprayRawDecode (OldLine n) N q) w l).codRestrict _ (hΩ _ _ _)).toLinearMap
-  have hs : s₀=s := nativeOpenSlowPoint_on_core D₀ T i a ha
+  have hs : s₀=s := Prod.ext rfl rad.symm
   have velocity (l : OldLine n) : G a l = (frame p.1).symm (terminalFourierVector z col p.2.1 l) := by
     calc
       _ = (frame s.1).symm (cp s l (nativeFiniteAccelerationRows z a l 0)) :=
         congrArg (fun w : M₀ × ℝ => (frame w.1).symm (cp w l (nativeFiniteAccelerationRows z a l 0))) hs
-      _ = _ := congrArg (frame p.1).symm (native_finite_terminalFourierVector D₀ z T i a ha col l)
+      _ = _ := congrArg (frame p.1).symm (show col l (nativeFiniteAccelerationRows z a l 0) = terminalFourierVector z col p.2.1 l from rfl)
   have weakAt (v : Fin L) (l : OldLine n) :
       weak v (G a l) = inner ℝ (frame p.1 (EuclideanSpace.basisFun (Fin L) ℝ v))
         (terminalFourierVector z col p.2.1 l) := by
@@ -594,6 +595,102 @@ private theorem grouped_packet_coordinate_field_read
     intro l _
     rw [weakAt,optAt]
     exact mul_comm _ _
+
+open CriticalEmbedding.Coefficients.NativeStress in
+/-- The same paid packet is smooth on the open chart and onto on the compact core. -/
+theorem grouped_full_packet_core_open
+    {M₀ : Type*} [TopologicalSpace M₀] [ChartedSpace (Eu n) M₀]
+    [IsManifold (IM n) ∞ M₀] [T2Space M₀] [CompactSpace M₀] [BoundarylessManifold (IM n) M₀]
+    (D₀ : NativeInventory (IM n) M₀ n pos) (raw₀ : D₀.Inputs → M₀ → ℝ)
+    (b₀ : Basis (Fin n) ℝ (Eu n)) (ρ₀ sf₀ : OldLine n → M₀ → ℝ)
+    (θ₀ : Fin 2 → M₀ → ℝ) (d₀ ds₀ : RetainedSite n (D₀.beforePulse+1) → M₀ → ℝ)
+    (code₀ : Fin ((D₀.beforePulse+1)*colors n) → ℝ)
+    {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
+    (J : Str ≃ₗ[ℝ] StressCoordinateModel n)
+    (f₀ : M₀ → Eu N) (T : NativeCompactMarkAtlas D₀.atlas n lo hi)
+    (H₀ : NativeHeldNormalAtlas (V:=Eu L) D₀ raw₀ z b₀ m ρ₀ θ₀ d₀ ds₀ δ C code₀ lo hi ε f₀ T)
+    (i : T.ids) (R χ : OldLine n → M₀ × ℝ → ℝ) (A : OldLine n → M₀ × ℝ → Col)
+    (hΩ : ∀ q y l v, referenceNormalSprayGlobalFamily (I:=IM n) f₀ Prod.fst R χ A q y l v
+      ∈ normalSpace (I:=IM n) f₀ y.1)
+    (frame : ∀ x : M₀, Eu L ≃ₗᵢ[ℝ] normalSpace (I:=IM n) f₀ x)
+    (hframe : ∀ v, ContMDiffOn (IM n) 𝓘(ℝ,Eu N) ∞
+      (fun x => (frame x (EuclideanSpace.basisFun (Fin L) ℝ v)).val)
+      (nativePhysicalFrameWindow (I:=IM n) f₀ (H₀.anchor i)))
+    (hf : ContMDiff (IM n) 𝓘(ℝ,Eu N) ∞ f₀)
+    (hinj : ∀ x, Function.Injective (mfderiv (IM n) 𝓘(ℝ,Eu N) f₀ x))
+    (hR : ∀ l y, 0<R l y) (hRs : ∀ l, ContMDiff ((IM n).prod 𝓘(ℝ,ℝ)) 𝓘(ℝ) ∞ (R l))
+    (hχ : ∀ l, ContMDiff ((IM n).prod 𝓘(ℝ,ℝ)) 𝓘(ℝ) ∞ (χ l))
+    (hA : ∀ l, ContMDiff ((IM n).prod 𝓘(ℝ,ℝ)) 𝓘(ℝ,Col) ∞ (A l))
+    (hr₀ : ∀ l, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (raw₀ l))
+    (hd : ∀ l, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (d₀ l))
+    (hsf : ∀ l, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (sf₀ l))
+    (hds : ∀ l, ContMDiff (IM n) 𝓘(ℝ,ℝ) ∞ (ds₀ l))
+    (hsol : ContMDiff (IM n) 𝓘(ℝ,Fin (D₀.beforePulse+1) → ℝ) ∞
+      (solvedScalarFamily (CoupledQuint.measuring pos D₀.name
+        (upperSiteLabel (p:=D₀.beforePulse+1) (d:=siteColorBound (oldDegree n))) (paidSiteColor (n:=n)))
+        ds₀ (fun x k => restoredScalarList pos (fundedTorusAxis n) z m D₀.name ρ₀ θ₀ raw₀ k x) ε))
+    (q : Raw) {h : ℕ} (names : Fin h ≃ Fin D₀.beforePulse ⊕ (Unit ⊕ Fin L))
+    (primal : Basis (Fin n) ℝ (Eu n))
+    (terms : ∀ a (ha : a∈T.K i), nativeFiniteTerminalInputsAt D₀ raw₀ z m ρ₀ sf₀ θ₀ d₀ ds₀
+      b₀ δ C code₀ ε T i a ha primal)
+    (accepted : ∀ a∈T.K i, nativeExactRegisteredAt (Reg:=Reg) (Lab:=Lab) (Donor:=Donor) (Copy:=Copy)
+      (S:=S) (F:=F) (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+      D₀ raw₀ z b₀ m ρ₀ θ₀ d₀ ds₀ δ C code₀ lo hi ε sf₀ T i primal
+      (nativeFrameFourierRead z f₀ R χ A hΩ (T.center i:M₀) frame 0 (0,q,a)) a) :
+    let c := (T.center i : M₀)
+    let op := fun a : HeldChartMark (Eu n) (n/20) =>
+      let p := T.decode i a
+      let s := ((p.1,(p.2.2:ℝ)) : M₀ × ℝ)
+      let col := fun l : OldLine n =>
+        ((referenceNormalSprayGlobalFamily (I:=IM n) f₀ Prod.fst R χ A
+          (originalSprayRawDecode (OldLine n) N q) s l).codRestrict _ (hΩ _ _ _)).toLinearMap
+      NativeStress.completePacketOperator names (frame p.1)
+        (NativeStress.nativeOriginalHeldOperator D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε p)
+        (NativeStress.originalFourierResidual D₀ raw₀ z sf₀ ds₀ p.1 col p.2.1)
+    ∃ nominal : HeldChartMark (Eu n) (n/20) → Str →L[ℝ] Eu h,
+      ContDiffOn ℝ ∞ nominal (T.smoothDomain i) ∧ (∀ a∈T.K i, Function.Surjective (nominal a)) ∧
+      ∀ a (ha : a∈T.smoothDomain i) (_hp : a.2.2∈Icc lo hi) (σ : Str) (k : Fin h),
+        nominal a σ k = op a (originalStressFrame b₀ c (T.decode i a).1
+          ((extChartAt (IM n) c).map_target ha.2) (J σ)) k := by
+  classical
+  intro c op
+  let Γ := nativeIntegerHeldChart b₀ c D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε
+  let β := chartOptionalRow D₀ raw₀ z sf₀ ds₀ b₀ c
+  let G := fun a : HeldChartMark (Eu n) (n/20) => nativeFrameFourierRead z f₀ R χ A hΩ c frame 0 (0,q,a)
+  let pay := fun k : Fin (D₀.beforePulse+1) => innerSL ℝ (EuclideanSpace.basisFun _ ℝ k)
+  let weak := fun k : Fin L => innerSL ℝ (EuclideanSpace.basisFun _ ℝ k)
+  let row := fun (k : Fin h) (a : HeldChartMark (Eu n) (n/20)) => match names k with
+    | .inl o => (pay o.castSucc).comp (Γ a)
+    | .inr (.inl _) => (pay (Fin.last D₀.beforePulse)).comp (Γ a)
+    | .inr (.inr v) => ∑ l, weak v (G a l) • β l a
+  let nominal := fun a => (stackEuclidean (fun k => row k a)).comp J.toLinearMap.toContinuousLinearMap
+  have each (a : HeldChartMark (Eu n) (n/20)) (ha : a∈T.smoothDomain i)
+      (hpulse : a.2.2∈Icc lo hi) (σ : Str) (k : Fin h) :
+      nominal a σ k = op a (originalStressFrame b₀ c (T.decode i a).1
+        ((extChartAt (IM n) c).map_target ha.2) (J σ)) k :=
+    grouped_packet_coordinate_field_read (z:=z) (m:=m) (δ:=δ) (C:=C) (lo:=lo) (hi:=hi) (ε:=ε)
+      D₀ raw₀ b₀ ρ₀ sf₀ θ₀ d₀ ds₀ code₀ hr₀ J f₀ T i R χ A hΩ frame hsol q names a ha hpulse σ k
+  refine ⟨nominal,?_,?_,each⟩
+  · exact grouped_packet_coordinate_field_smooth
+      (D:=D₀) (raw:=raw₀) (z:=z) (b:=b₀) (m:=m) (ρ:=ρ₀) (θ:=θ₀)
+      (d:=d₀) (ds:=ds₀) (δ:=δ) (C:=C) (code:=code₀) (lo:=lo) (hi:=hi) (ε:=ε) (f:=f₀) (sf:=sf₀)
+      J T H₀ i R χ A hΩ frame hframe hf hinj hR hRs hχ hA hr₀ hd hsf hds hsol q names
+  · intro a ha v
+    have fullOnto : Function.Surjective (op a) := native_original_packet_onto_of_selected_core
+      (z:=z) (m:=m) (δ:=δ) (C:=C) (lo:=lo) (hi:=hi) (ε:=ε)
+      (Reg:=Reg) (Lab:=Lab) (Donor:=Donor) (Copy:=Copy) (S:=S) (F:=F)
+      (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+      D₀ raw₀ b₀ ρ₀ sf₀ θ₀ d₀ ds₀ code₀ hr₀ f₀ T i a ha primal R χ A hΩ frame q names
+      (terms a ha) (accepted a ha)
+    obtain ⟨w,hw⟩ := fullOnto ((EuclideanSpace.equiv (Fin h) ℝ) v)
+    let e := originalStressFrame b₀ c (T.decode i a).1 (T.K_point i a ha).1
+    let σ := J.symm (e.symm w)
+    refine ⟨σ,(EuclideanSpace.equiv (Fin h) ℝ).injective ?_⟩
+    funext k
+    calc
+      nominal a σ k = op a (e (J σ)) k := each a (T.K_subset_smoothDomain i ha) (T.K_pulse i a ha) σ k
+      _ = op a w k := by simp only [σ,J.apply_symm_apply,e.apply_symm_apply]
+      _ = _ := congrFun hw k
 
 open CriticalEmbedding.Coefficients.NativeStress in
 /-- On one compact sector, the fixed first-harmonic field gives a smooth
@@ -652,47 +749,20 @@ theorem grouped_full_packet_core
       ContDiffOn ℝ ∞ nominal (T.K i) ∧ (∀ a∈T.K i, Function.Surjective (nominal a)) ∧
       ∀ a (ha : a∈T.K i) (σ : Str) (k : Fin h),
         nominal a σ k = op a (originalStressFrame b₀ c (T.decode i a).1 (T.K_point i a ha).1 (J σ)) k := by
-  classical
   intro c op
-  let Γ := nativeIntegerHeldChart b₀ c D₀ raw₀ z m ρ₀ θ₀ d₀ ds₀ δ C code₀ ε
-  let β := chartOptionalRow D₀ raw₀ z sf₀ ds₀ b₀ c
-  let G := fun a : HeldChartMark (Eu n) (n/20) => nativeFrameFourierRead z f₀ R χ A hΩ c frame 0 (0,q,a)
-  let pay := fun k : Fin (D₀.beforePulse+1) => innerSL ℝ (EuclideanSpace.basisFun _ ℝ k)
-  let weak := fun k : Fin L => innerSL ℝ (EuclideanSpace.basisFun _ ℝ k)
-  let row := fun (k : Fin h) (a : HeldChartMark (Eu n) (n/20)) => match names k with
-    | .inl o => (pay o.castSucc).comp (Γ a)
-    | .inr (.inl _) => (pay (Fin.last D₀.beforePulse)).comp (Γ a)
-    | .inr (.inr v) => ∑ l, weak v (G a l) • β l a
-  let nominal := fun a => (stackEuclidean (fun k => row k a)).comp J.toLinearMap.toContinuousLinearMap
-  have each (a) (ha : a∈T.K i) (σ : Str) (k : Fin h) :
-      nominal a σ k = op a (originalStressFrame b₀ c (T.decode i a).1 (T.K_point i a ha).1 (J σ)) k :=
-    grouped_packet_coordinate_field_read (z:=z) (m:=m) (δ:=δ) (C:=C) (lo:=lo) (hi:=hi) (ε:=ε)
-      D₀ raw₀ b₀ ρ₀ sf₀ θ₀ d₀ ds₀ code₀ hr₀ J f₀ T i R χ A hΩ frame hsol q names a ha σ k
-  refine ⟨nominal,?_,?_,each⟩
-  · exact grouped_packet_coordinate_field_smooth
-      (D:=D₀) (raw:=raw₀) (z:=z) (b:=b₀) (m:=m) (ρ:=ρ₀) (θ:=θ₀)
-      (d:=d₀) (ds:=ds₀) (δ:=δ) (C:=C) (code:=code₀) (lo:=lo) (hi:=hi) (ε:=ε) (f:=f₀) (sf:=sf₀)
-      J T H₀ i R χ A hΩ frame hframe hf hinj hR hRs hχ hA hr₀ hd hsf hds hsol q names
-  · intro a ha v
-    have fullOnto : Function.Surjective (op a) := native_original_packet_onto_of_selected_core
-      (z:=z) (m:=m) (δ:=δ) (C:=C) (lo:=lo) (hi:=hi) (ε:=ε)
-      (Reg:=Reg) (Lab:=Lab) (Donor:=Donor) (Copy:=Copy) (S:=S) (F:=F)
-      (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
-      D₀ raw₀ b₀ ρ₀ sf₀ θ₀ d₀ ds₀ code₀ hr₀ f₀ T i a ha primal R χ A hΩ frame q names
-      (terms a ha) (accepted a ha)
-    obtain ⟨w,hw⟩ := fullOnto ((EuclideanSpace.equiv (Fin h) ℝ) v)
-    let e := originalStressFrame b₀ c (T.decode i a).1 (T.K_point i a ha).1
-    let σ := J.symm (e.symm w)
-    refine ⟨σ,(EuclideanSpace.equiv (Fin h) ℝ).injective ?_⟩
-    funext k
-    calc
-      nominal a σ k = op a (e (J σ)) k := each a ha σ k
-      _ = op a w k := by simp only [σ,J.apply_symm_apply,e.apply_symm_apply]
-      _ = _ := congrFun hw k
+  obtain ⟨nom,reg,onto,reads⟩ := grouped_full_packet_core_open
+    (z:=z) (m:=m) (δ:=δ) (C:=C) (lo:=lo) (hi:=hi) (ε:=ε)
+    (Reg:=Reg) (Lab:=Lab) (Donor:=Donor) (Copy:=Copy) (S:=S) (F:=F)
+    (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+    D₀ raw₀ b₀ ρ₀ sf₀ θ₀ d₀ ds₀ code₀ J f₀ T H₀ i R χ A hΩ frame hframe
+    hf hinj hR hRs hχ hA hr₀ hd hsf hds hsol q names primal terms accepted
+  exact ⟨nom,reg.mono (T.K_subset_smoothDomain i),onto,
+    fun a ha σ k => reads a (T.K_subset_smoothDomain i ha) (T.K_pulse i a ha) σ k⟩
 
 #print axioms grouped_packet_coordinate_field_smooth
 #print axioms grouped_packet_coordinate_field_read
 #print axioms grouped_full_packet_core
+#print axioms grouped_full_packet_core_open
 end Election
 
 section PhysicalReaders
