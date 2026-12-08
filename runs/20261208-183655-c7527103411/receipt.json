@@ -1,0 +1,93 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796755023030",
+  "timestamp_utc": "2026-12-08T18:37:55Z",
+  "commit_sha": "45b783ecf9dc53fb99789d27f86481119de3bdba",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeNormalEnergySeed",
+    "CriticalEmbedding.Coefficients.CoupledMasterRank",
+    "CriticalEmbedding.SignedPencils.P04.AmbientOrdinaryPhase",
+    "CriticalEmbedding.SignedPencils.P03.PhysicalDefinitePlanes",
+    "CriticalEmbedding.Endpoint.TerminalReferenceJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.exists_unitReferenceSeed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.UnitReferenceSeed.spray_rotation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeFourierCandidate.exists_normal_seed_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.coupled_master_rank_interval",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeFourierCandidate.rank_paid",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_coupled_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.paid_window_choose",
+    "CriticalEmbedding.SignedPencils.P04.exists_ambient_ordinary_frames",
+    "CriticalEmbedding.SignedPencils.P04.exists_same_phase_on_ambient_ordinary_host",
+    "CriticalEmbedding.SignedPencils.P03.exists_two_signed_highNodes_of_inertia",
+    "CriticalEmbedding.SignedPencils.P03.exists_signed_exact_point_on_elected_plane",
+    "CriticalEmbedding.SignedPencils.P03.elect_material_both_signed_highNodes",
+    "CriticalEmbedding.Endpoint.QuarticInstallationPath.terminal_reference_of_prepaid_tables",
+    "CriticalEmbedding.Endpoint.exists_prepaid_stage_weight_reader",
+    "CriticalEmbedding.Endpoint.exists_waveform_installed_weight_entrance_at_order",
+    "CriticalEmbedding.Endpoint.exists_waveform_installed_weight_entrance"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeNormalEnergySeed.lean": {
+      "bytes": 20888,
+      "git_blob_sha": "037723f2569b5f87e6b38240e36591bdf94d1a5e"
+    },
+    "CriticalEmbedding/Coefficients/CoupledMasterRank.lean": {
+      "bytes": 36829,
+      "git_blob_sha": "8da5f03fced83f9373236384a4242d3a0ec47119"
+    },
+    "CriticalEmbedding/SignedPencils/P04/AmbientOrdinaryPhase.lean": {
+      "bytes": 23511,
+      "git_blob_sha": "c3d94ae1170456f543f7268001bb9d7b0cd3c357"
+    },
+    "CriticalEmbedding/SignedPencils/P03/PhysicalDefinitePlanes.lean": {
+      "bytes": 20367,
+      "git_blob_sha": "ae654c762163c0bfd0bb4e55068b220ae5b00c9d"
+    },
+    "CriticalEmbedding/Endpoint/TerminalReferenceJets.lean": {
+      "bytes": 39141,
+      "git_blob_sha": "11d7ab63df1c70178752016c2b245b40b0977689"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeNormalEnergySeed CriticalEmbedding.Coefficients.CoupledMasterRank CriticalEmbedding.SignedPencils.P04.AmbientOrdinaryPhase CriticalEmbedding.SignedPencils.P03.PhysicalDefinitePlanes CriticalEmbedding.Endpoint.TerminalReferenceJets",
+      "exit_code": 1,
+      "duration_sec": 37.58,
+      "output_bytes": 1481766
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 77.14
+}
