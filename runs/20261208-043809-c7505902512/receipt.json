@@ -1,0 +1,73 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-08T04:45:09Z",
+  "commit_sha": "2e14419d9eaf2171a33a2a527d73530f2b3d9d25",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 17,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Installation.TerminalSampledShape",
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Installation.TerminalSampledShape.exists_same_low_class_shape_sampling",
+    "CriticalEmbedding.Installation.TerminalSampledShape.performed_reference_material_rows",
+    "CriticalEmbedding.Installation.TerminalSampledShape.exists_performed_comparison_normal_mean_chart",
+    "CriticalEmbedding.Installation.TerminalSampledShape.exists_performed_reference_normal_mean_chart",
+    "CriticalEmbedding.Installation.TerminalSampledShape.exists_performed_comparison_normal_mean_chart_of_nominal_cores",
+    "CriticalEmbedding.Installation.TerminalSampledShape.exists_performed_normal_mean_charts_of_nominal_cores",
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.exists_grouped_registered_window",
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.grouped_reader_geometry",
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.grouped_graph_seeds",
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.grouped_realized_frame_on_observation",
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.native_physical_mark_local_lift",
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.grouped_physical_mark_at_observation"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Installation/TerminalSampledShape.lean": {
+      "bytes": 79425,
+      "git_blob_sha": "7f969175fa1692f0c772ad16cc35bc1f2bbcf141"
+    },
+    "CriticalEmbedding/Installation/GroupedTerminalMarkAtlas.lean": {
+      "bytes": 48165,
+      "git_blob_sha": "5b9c4caf5dce1d974b1e57a2b24a06e1f9f12f23"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Installation.TerminalSampledShape CriticalEmbedding.Installation.GroupedTerminalMarkAtlas",
+      "exit_code": 1,
+      "duration_sec": 403.43,
+      "output_bytes": 1866280
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 423.43
+}
