@@ -3128,3 +3128,294 @@ theorem exists_smooth_spherical_bubble_precomp_pole_section (X : Type*)
   · rw [hdet, hdetm, inv_one, one_pow, neg_one_mul]
 
 end CriticalEmbedding.Stress
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Filter
+open scoped ContDiff Topology
+
+private abbrev PreEu (k : ℕ) := EuclideanSpace ℝ (Fin k)
+private abbrev PreStab (k : ℕ) := WithLp 2 (PreEu k × ℝ)
+
+/-- Pull back one actual local normal bubble by a source isometry fixing its center.
+The same fields, normal frame, pole derivatives, and complete pole columns are retained. -/
+theorem exists_local_stabilized_normal_bubble_sections_precomp {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ, PreEu n) ∞ M]
+    (i : M → PreEu (2*n))
+    (hi : ContMDiff 𝓘(ℝ, PreEu n) 𝓘(ℝ, PreEu (2*n)) ∞ i)
+    (hinj : ∀ m, Function.Injective (mfderiv 𝓘(ℝ, PreEu n) 𝓘(ℝ, PreEu (2*n)) i m))
+    (a : PreEu n → M) (O : Set (PreEu n)) (hO : IsOpen O)
+    (ha : ContMDiffOn 𝓘(ℝ, PreEu n) 𝓘(ℝ, PreEu n) ∞ a O)
+    (A : PreEu n → PreEu (2*n)) (hA : ContDiffOn ℝ ∞ A O)
+    (hn : ∀ x ∈ O, A x ∈ normalSpace (I := 𝓘(ℝ, PreEu n)) i (a x))
+    (x₀ : PreEu n) (hx₀ : x₀ ∈ O) (h₀ : A x₀ ≠ 0) (R : PreEu n ≃ₗᵢ[ℝ] PreEu n) :
+    let ν := fun x ↦ normalSpace (I := 𝓘(ℝ, PreEu n)) i (a x)
+    let last := WithLp.toLp 2 ((0 : PreEu (2*n)), (1 : ℝ))
+    ∃ (U : Set (PreEu n)) (L : PreEu n → PreEu n →L[ℝ] PreEu (2*n)) (r : ℝ)
+      (α : PreEu n) (Fflat : PreEu n → PreEu (2*n)) (N' S' : PreEu n → PreStab (2*n)),
+      let d := r / 12
+      let pos := x₀ + d • R.symm α
+      let neg := x₀ - d • R.symm α
+      let T := fun x (w : PreStab n) ↦ WithLp.toLp 2 (L x w.fst, w.snd)
+      IsOpen U ∧ x₀ ∈ U ∧ U ⊆ O ∧ ContDiffOn ℝ ∞ L U ∧
+      (∀ x ∈ U, ∃ ℓ : PreEu n ≃ₗᵢ[ℝ] ν x, ∀ v, L x v = (ℓ v : PreEu (2*n))) ∧
+      0 < r ∧ Metric.closedBall x₀ r ⊆ U ∧
+      (∀ x ∈ Metric.closedBall x₀ r, A x ≠ 0) ∧ ‖α‖ = 1 ∧
+      (∀ x ∈ Metric.closedBall x₀ (r / 2), Fflat x = L x α) ∧
+      ContDiffOn ℝ ∞ N' O ∧ ContDiffOn ℝ ∞ S' O ∧ (∀ x, ‖N' x‖ = 1) ∧
+      (∀ x ∈ O, (N' x).fst ∈ ν x ∧ (S' x).fst ∈ ν x) ∧
+      (∀ x, inner ℝ (S' x) (N' x) = 0) ∧
+      (∀ x, x ∉ Metric.closedBall x₀ (r / 4) →
+        N' x = last ∧ S' x = WithLp.toLp 2 (Fflat x, (0 : ℝ))) ∧
+      (∀ x, x ∉ Metric.closedBall x₀ r →
+        N' x = last ∧ S' x = WithLp.toLp 2 (A x, (0 : ℝ))) ∧
+      pos ∈ Metric.ball x₀ (r / 4) ∧ neg ∈ Metric.ball x₀ (r / 4) ∧ pos ≠ neg ∧
+      (∀ x, S' x = 0 ↔ A x = 0 ∨ x = pos ∨ x = neg) ∧
+      (∀ y, A y = 0 → ∀ᶠ x in 𝓝 y, N' x = last ∧ S' x = WithLp.toLp 2 (A x, (0 : ℝ))) ∧
+      (∀ σ : ℝ, σ = 1 ∨ σ = -1 →
+        let p := x₀ + d • R.symm (σ • α)
+        N' p = T p (WithLp.toLp 2 (σ • α, (0 : ℝ))) ∧
+        HasFDerivAt S' (fderiv ℝ S' p) p ∧
+        (∀ h, fderiv ℝ S' p h = T p (WithLp.toLp 2
+          ((-σ * d⁻¹) • (R h - inner ℝ α (R h) • α), -d⁻¹ * inner ℝ α (R h))) ∧
+          ‖fderiv ℝ S' p h‖ = d⁻¹ * ‖h‖) ∧
+        Function.Injective (fderiv ℝ S' p) ∧
+        (fderiv ℝ S' p).toLinearMap.range =
+          (ν p).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N' p)ᗮ) ∧
+      ∃ Bpos Bneg : PreStab n ≃ₗ[ℝ] PreStab n,
+        (∀ (h : PreEu n) (t : ℝ), T pos (Bpos (WithLp.toLp 2 (h, t))) =
+          fderiv ℝ S' pos h + t • N' pos) ∧
+        (∀ (h : PreEu n) (t : ℝ), T neg (Bneg (WithLp.toLp 2 (h, t))) =
+          fderiv ℝ S' neg h + t • N' neg) ∧
+        Bpos.toLinearMap.det = -((-d⁻¹)^n) * R.toLinearEquiv.toLinearMap.det ∧
+        Bneg.toLinearMap.det = -((d⁻¹)^n) * R.toLinearEquiv.toLinearMap.det := by
+  classical
+  intro ν last
+  let f (x : PreEu n) := x₀ + R (x - x₀)
+  let g (x : PreEu n) := x₀ + R.symm (x - x₀)
+  have hcancel (v : PreEu n) : x₀ + v - x₀ = v := by abel
+  have hf0 : f x₀ = x₀ := by simp [f]
+  have hg0 : g x₀ = x₀ := by simp [g]
+  have hgf (x : PreEu n) : g (f x) = x := by
+    change x₀ + R.symm (x₀ + R (x - x₀) - x₀) = x
+    rw [hcancel, R.symm_apply_apply]
+    abel
+  have hinjf : Function.Injective f := Function.LeftInverse.injective hgf
+  have hfadd : f = fun x : PreEu n ↦ R x + (x₀ - R x₀) := by
+    funext x
+    change x₀ + R (x - x₀) = _
+    rw [map_sub]
+    abel
+  have hgadd : g = fun x : PreEu n ↦ R.symm x + (x₀ - R.symm x₀) := by
+    funext x
+    change x₀ + R.symm (x - x₀) = _
+    rw [map_sub]
+    abel
+  let Rl := R.toContinuousLinearEquiv.toContinuousLinearMap
+  have hf : ContDiff ℝ ∞ f := by
+    rw [hfadd]
+    exact Rl.contDiff.add contDiff_const
+  have hg : ContDiff ℝ ∞ g := by
+    rw [hgadd]
+    exact R.symm.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.add contDiff_const
+  have hfD (x : PreEu n) : HasFDerivAt f Rl x := by
+    rw [hfadd]
+    exact Rl.hasFDerivAt.add_const _
+  have hdist (x : PreEu n) : dist (f x) x₀ = dist x x₀ := by
+    simp only [dist_eq_norm]
+    change ‖x₀ + R (x - x₀) - x₀‖ = _
+    rw [hcancel, R.norm_map]
+  have hball (x : PreEu n) (t : ℝ) : f x ∈ Metric.ball x₀ t ↔ x ∈ Metric.ball x₀ t := by
+    simp only [Metric.mem_ball, hdist]
+  have hclosed (x : PreEu n) (t : ℝ) : f x ∈ Metric.closedBall x₀ t ↔
+      x ∈ Metric.closedBall x₀ t := by simp only [Metric.mem_closedBall, hdist]
+  let Oold := g ⁻¹' O
+  have hOo : IsOpen Oold := hO.preimage hg.continuous
+  have hfO : Set.MapsTo f O Oold := by
+    intro x hx
+    change g (f x) ∈ O
+    rwa [hgf]
+  have hAO : ContDiffOn ℝ ∞ (A ∘ g) Oold :=
+    hA.comp hg.contDiffOn (fun _ hx ↦ hx)
+  have hag : ContMDiffOn 𝓘(ℝ, PreEu n) 𝓘(ℝ, PreEu n) ∞ (a ∘ g) Oold :=
+    ha.comp hg.contMDiff.contMDiffOn (fun _ hx ↦ hx)
+  have hAback (x : PreEu n) : (A ∘ g) (f x) = A x := congrArg A (hgf x)
+  obtain ⟨V, hV, hxV, hVO, J, Q, hJ, _, hIso, r, χ, e, N, ho⟩ :=
+    exists_local_stabilized_normal_bubble_sections_with_pole_ranges i hi hinj (a ∘ g) Oold
+      hOo hag (A ∘ g) hAO (fun x hx ↦ hn (g x) hx) x₀
+      (by change g x₀ ∈ O; rwa [hg0]) (by change A (g x₀) ≠ 0; rwa [hg0])
+  let q := fun x ↦ Q x ((A ∘ g) x)
+  let c := ‖q x₀‖⁻¹ • q x₀
+  let α := e.symm c
+  let δ := r / 12
+  let z₀ := fun x : PreEu n ↦ δ⁻¹ • (x - x₀)
+  let north := WithLp.toLp 2 ((0 : PreEu n), (1 : ℝ))
+  let u := WithLp.toLp 2 (α, (0 : ℝ))
+  let P := fun w ↦ u - inner ℝ u (N w) • N w
+  let T₀ := fun x (w : PreStab n) ↦ WithLp.toLp 2 (J x (e w.fst), w.snd)
+  let F₀ := fun x ↦ @ite (PreEu (2*n)) (x ∈ V) (Classical.propDecidable _)
+    (J x (q x + (1 * χ x) • (c - q x))) ((A ∘ g) x)
+  let NN := fun x ↦ last + T₀ x (N (z₀ x) - north)
+  let SS := fun x ↦ WithLp.toLp 2 (F₀ x, (0 : ℝ)) + T₀ x (P (z₀ x) - u)
+  obtain ⟨hr, _, _, hRV, hnz, hα, _, _, _, hreg, hflat, hNN, hSS, hunit,
+    hnormal, horth, hdisk, hcollar, hfar, hpoints, hzero, hgerm, hjets,
+    Cp, Cm, _, _, _, _, _, hcolp, hcolm, hdetp, hdetm, hranges⟩ := ho
+  let U := f ⁻¹' V
+  let L := fun x ↦ (J (f x)).comp e.toContinuousLinearEquiv.toContinuousLinearMap
+  have hν (x : PreEu n) : ν (g (f x)) = ν x := congrArg ν (hgf x)
+  have hFU : Set.MapsTo f U V := fun _ hx ↦ hx
+  have hLU : ContDiffOn ℝ ∞ L U := (hJ.comp hf.contDiffOn hFU).clm_comp contDiffOn_const
+  have hIL (x : PreEu n) (hx : x ∈ U) :
+      ∃ l : PreEu n ≃ₗᵢ[ℝ] ν x, ∀ v, L x v = (l v : PreEu (2*n)) := by
+    obtain ⟨k, hk, _⟩ := hIso (f x) hx
+    let l := (e.trans k).trans (LinearIsometryEquiv.ofEq _ _ (hν x))
+    refine ⟨l, fun v ↦ ?_⟩
+    exact (hk (e v)).trans (LinearIsometryEquiv.coe_ofEq_apply (hν x) (k (e v))).symm
+  have hOmem (x : PreEu n) (hx : x ∈ U) : x ∈ O := by
+    have hm := hVO hx
+    change g (f x) ∈ O at hm
+    rwa [hgf] at hm
+  have hjetcomp (x y : PreEu n) (hxy : f x = y)
+      (hyj : HasFDerivAt SS (fderiv ℝ SS y) y) :
+      HasFDerivAt (SS ∘ f) ((fderiv ℝ SS y).comp Rl) x := by
+    have hyj' : HasFDerivAt SS (fderiv ℝ SS y) (f x) := by
+      rw [hxy]
+      exact hyj
+    exact hyj'.comp x (hfD x)
+  refine ⟨U, L, r, α, F₀ ∘ f, NN ∘ f, SS ∘ f, ?_⟩
+  intro d pos neg T
+  have hfPole (b : PreEu n) : f (x₀ + d • R.symm b) = x₀ + d • b := by
+    change x₀ + R (x₀ + d • R.symm b - x₀) = _
+    rw [hcancel, map_smul, R.apply_symm_apply]
+  have hpos : f pos = x₀ + d • α := hfPole α
+  have hneg : f neg = x₀ - d • α := by
+    simpa only [map_neg, smul_neg, ← sub_eq_add_neg] using hfPole (-α)
+  have hposB : pos ∈ Metric.ball x₀ (r / 4) := by
+    apply (hball pos _).mp
+    rw [hpos]
+    exact hpoints.1
+  have hnegB : neg ∈ Metric.ball x₀ (r / 4) := by
+    apply (hball neg _).mp
+    rw [hneg]
+    exact hpoints.2.1
+  have hne : pos ≠ neg := fun he ↦ hpoints.2.2 (hpos.symm.trans ((congrArg f he).trans hneg))
+  have hzp (x : PreEu n) : (f x = x₀ + d • α) ↔ x = pos := by
+    rw [← hpos]
+    exact hinjf.eq_iff
+  have hzm (x : PreEu n) : (f x = x₀ - d • α) ↔ x = neg := by
+    rw [← hneg]
+    exact hinjf.eq_iff
+  refine ⟨hV.preimage hf.continuous, ?_, fun _ hx ↦ hOmem _ hx, hLU, hIL, hr,
+    ?_, ?_, hα, ?_, hNN.comp hf.contDiffOn hfO, hSS.comp hf.contDiffOn hfO,
+    fun x ↦ hunit (f x), ?_, fun x ↦ horth (f x), ?_, ?_,
+    hposB, hnegB, hne, ?_, ?_, ?_, ?_⟩
+  · change f x₀ ∈ V
+    rwa [hf0]
+  · intro x hx
+    exact hRV ((hclosed x r).mpr hx)
+  · intro x hx he
+    exact hnz (f x) ((hclosed x r).mpr hx) ((hAback x).trans he)
+  · intro x hx
+    change F₀ (f x) = J (f x) (e (e.symm c))
+    rw [e.apply_symm_apply]
+    exact hflat (f x) ((hclosed x _).mpr hx)
+  · intro x hx
+    change (NN (f x)).fst ∈ ν x ∧ (SS (f x)).fst ∈ ν x
+    rw [← hν x]
+    exact hnormal (f x) (hfO hx)
+  · intro x hx
+    exact hcollar (f x) (fun hm ↦ hx ((hclosed x _).mp hm))
+  · intro x hx
+    obtain ⟨h1, h2⟩ := hfar (f x) (fun hm ↦ hx ((hclosed x _).mp hm))
+    exact ⟨h1, h2.trans (congrArg (fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v, (0 : ℝ)))
+      (hAback x))⟩
+  · intro x
+    have he := hzero (f x)
+    change SS (f x) = 0 ↔ (A ∘ g) (f x) = 0 ∨ f x = x₀ + d • α ∨ f x = x₀ - d • α at he
+    rw [hAback, hzp, hzm] at he
+    exact he
+  · intro y hy
+    have he := hgerm (f y) ((hAback y).trans hy)
+    filter_upwards [hf.continuous.continuousAt.eventually he] with x hx
+    exact ⟨hx.1, hx.2.trans (congrArg (fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v, (0 : ℝ)))
+      (hAback x))⟩
+  · intro σ hσ p
+    let y := x₀ + d • (σ • α)
+    have hfy : f p = y := hfPole (σ • α)
+    have hb : ‖σ • α‖ = 1 := by
+      rcases hσ with h | h
+      · simpa only [h, one_smul] using hα
+      · simpa only [h, neg_one_smul, norm_neg] using hα
+    have hy₄ : y ∈ Metric.ball x₀ (r / 4) := by
+      change x₀ + d • (σ • α) ∈ _
+      rcases hσ with h | h
+      · simpa only [h, one_smul] using hpoints.1
+      · simpa only [h, neg_one_smul, smul_neg, ← sub_eq_add_neg] using hpoints.2.1
+    have hy₂ : y ∈ Metric.closedBall x₀ (r / 2) :=
+      Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith : r / 4 ≤ r / 2) hy₄)
+    have hd : 0 < d := div_pos hr (by norm_num)
+    have hzy : z₀ y = σ • α := by
+      change d⁻¹ • (x₀ + d • (σ • α) - x₀) = σ • α
+      rw [hcancel, inv_smul_smul₀ hd.ne']
+    have hbN : N (z₀ y) = WithLp.toLp 2 (σ • α, (0 : ℝ)) :=
+      ((hreg (σ • α) hb).1 (z₀ y)).mpr hzy
+    have hj := hjetcomp p y hfy (hjets σ hσ).1
+    have hv (h : PreEu n) : fderiv ℝ (SS ∘ f) p h = fderiv ℝ SS y (R h) :=
+      DFunLike.congr_fun hj.fderiv h
+    have hT (w : PreStab n) : T₀ y w = T p w := congrArg (fun x ↦ T₀ x w) hfy.symm
+    refine ⟨?_, hj.differentiableAt.hasFDerivAt, ?_, ?_, ?_⟩
+    · change NN (f p) = T₀ (f p) (WithLp.toLp 2 (σ • α, (0 : ℝ)))
+      rw [hfy]
+      exact (hdisk y hy₂).1.trans (congrArg (T₀ y) hbN)
+    · intro h
+      obtain ⟨hraw, hnorm⟩ := (hjets σ hσ).2.1 (R h)
+      exact ⟨(hv h).trans (hraw.trans (hT _)),
+        (congrArg norm (hv h)).trans (hnorm.trans (congrArg (fun t : ℝ ↦ d⁻¹*t) (R.norm_map h)))⟩
+    · intro v w he
+      apply R.injective
+      apply (hjets σ hσ).2.2
+      exact (hv v).symm.trans (he.trans (hv w))
+    · have hνy : ν (g y) = ν p := by rw [← hfy, hgf]
+      calc
+        (fderiv ℝ (SS ∘ f) p).toLinearMap.range = (fderiv ℝ SS y).toLinearMap.range := by
+          rw [hj.fderiv]
+          exact LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr R.surjective)
+        _ = (ν (g y)).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓
+            (ℝ ∙ NN y)ᗮ := hranges σ hσ
+        _ = (ν p).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓
+            (ℝ ∙ (NN ∘ f) p)ᗮ := by
+          change _ = _ ⊓ (ℝ ∙ NN (f p))ᗮ
+          rw [hνy, hfy]
+  · let j := WithLp.linearEquiv 2 ℝ (PreEu n × ℝ)
+    let G₀ := R.toLinearEquiv.prodCongr (LinearEquiv.refl ℝ ℝ)
+    let G := (j.trans G₀).trans j.symm
+    have hdetG : G.toLinearMap.det = R.toLinearEquiv.toLinearMap.det := by
+      calc
+        _ = G₀.toLinearMap.det := LinearMap.det_conj G₀.toLinearMap j.symm
+        _ = _ := by
+          change (R.toLinearMap.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).det = _
+          rw [LinearMap.det_prodMap, LinearMap.det_id, mul_one]
+    have hdet (C : PreStab n ≃ₗ[ℝ] PreStab n) :
+        (G.trans C).toLinearMap.det = C.toLinearMap.det * R.toLinearEquiv.toLinearMap.det := by
+      change (C.toLinearMap.comp G.toLinearMap).det = _
+      rw [LinearMap.det_comp, hdetG]
+    have hpj : HasFDerivAt SS (fderiv ℝ SS (x₀ + d • α)) (x₀ + d • α) := by
+      simpa only [one_smul] using (hjets 1 (Or.inl rfl)).1
+    have hmj : HasFDerivAt SS (fderiv ℝ SS (x₀ - d • α)) (x₀ - d • α) := by
+      simpa only [neg_one_smul, smul_neg, ← sub_eq_add_neg] using (hjets (-1) (Or.inr rfl)).1
+    have hpD := (hjetcomp pos (x₀ + d • α) hpos hpj).fderiv
+    have hmD := (hjetcomp neg (x₀ - d • α) hneg hmj).fderiv
+    refine ⟨G.trans Cp, G.trans Cm, ?_, ?_, ?_, ?_⟩
+    · intro h t
+      change T₀ (f pos) (Cp (WithLp.toLp 2 (R h, t))) = fderiv ℝ (SS ∘ f) pos h + t • NN (f pos)
+      rw [hpos, hpD]
+      exact hcolp (R h) t
+    · intro h t
+      change T₀ (f neg) (Cm (WithLp.toLp 2 (R h, t))) = fderiv ℝ (SS ∘ f) neg h + t • NN (f neg)
+      rw [hneg, hmD]
+      exact hcolm (R h) t
+    · rw [hdet, hdetp, finrank_euclideanSpace_fin]
+    · rw [hdet, hdetm, finrank_euclideanSpace_fin]
+
+end CriticalEmbedding.Stress
