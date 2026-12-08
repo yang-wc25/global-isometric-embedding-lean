@@ -295,6 +295,68 @@ local notation "Accepted" eps:arg T:arg i:arg => nativeExactRegisteredAt (Reg :=
 include hr in
 /-- The reference rotation acts on each sector of the grouped atlas, including all
 representatives of physical marks in the prescribed-energy field. -/
+theorem exists_grouped_registered_window_with_inputs
+    (hlarge : exactNativeGroupThreshold≤n) (hL : L=n-1) (hN : N=n+(n-1))
+    (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K₀ O₀ : RetainedSite n (D.beforePulse+1) → Set M) (dw : ℝ)
+    (sites : InstalledRewrittenSites (I := I) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
+    (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
+    (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x)) :
+    ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
+      ∃ (base : Finset M) (center : M → D.atlas.centers) (groups : M → Set M) (T : Atlas)
+        (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T),
+      (∀ x₀, IsOpen (groups x₀) ∧ x₀∈groups x₀) ∧ (∀ x, ∃ x₀∈base, x∈groups x₀) ∧
+      (∀ i : T.ids, i.val.1∈base ∧ T.center i=center i.val.1 ∧ H.anchor i=i.val.1) ∧
+      (∀ x₀∈base, ∀ x∈groups x₀, ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ i : T.ids, i.val.1=x₀ ∧ (x,v)∈interior (T.core i)) ∧
+      (∀ (primal : T.ids → Basis (Fin n) ℝ (Eu n)) (i : T.ids) (a : Marks)
+          (ha : a ∈ T.K i),
+        nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i a ha (primal i)) ∧
+      ∀ (R χ : OldLine n → M × ℝ → ℝ) (A : OldLine n → M × ℝ → Col)
+        (hnA : ∀ y j v, A j y v ∈ normalSpace (I := I) f y.1)
+        (hΩ : ∀ q y j v, referenceNormalSprayGlobalFamily (I := I) f Prod.fst R χ A q y j v ∈ normalSpace (I := I) f y.1)
+        (hR : ∀ i y, 0 < R i y) (hRs : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (R i))
+        (hχ : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A i))
+        (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2) = R i y^2),
+      ∀ (primal : T.ids → Basis (Fin n) ℝ (Eu n)) (frame : T.ids → ∀ x : M, Eu L ≃ₗᵢ[ℝ] normalSpace (I := I) f x),
+      (∀ i j, ContMDiffOn I 𝓘(ℝ,Eu N) ∞ (fun x => (frame i x (EuclideanSpace.basisFun _ ℝ j)).val)
+        (nativePhysicalFrameWindow (I := I) f (H.anchor i))) →
+      (∀ y : M × ℝ, y.2∈Icc lo hi → ∀ j, χ j y=1) →
+      (∀ y : M × ℝ, y.2∈Icc lo hi → ∀ j,3≤finrank ℝ (((A j y).codRestrict (normalSpace (I := I) f y.1) (hnA y j)).toLinearMap.range)) →
+      (∀ p : PaidMark n M lo hi, let B := NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε p
+        let y : M × ℝ := (p.1,p.2.2.val)
+        let cols := fun j => ((A j y).codRestrict (normalSpace (I := I) f y.1) (hnA y j)).toLinearMap
+        Function.Surjective ((NativeStress.originalFourierResidual D raw z sf ds p.1 cols p.2.1).domRestrict B.ker)) →
+      let G := fun (q : Raw) (i : T.ids) (a : Marks) => nativeFrameFourierRead z f R χ A hΩ (T.center i:M) (frame i) 0 (0,q,a)
+      ∃ r>0, ∀ᵐ q : Raw, q∈Metric.closedBall 0 r →
+        (∀ i a, a∈T.K i → Accepted ε T i (primal i) (G q i a) a) ∧
+          ∀ p : PaidMark n M lo hi, ∃ i a, a∈T.K i ∧ T.decode i a=p ∧ Accepted ε T i (primal i) (G q i a) a := by
+  have hd : 6400*(2048+1)≤n := (le_max_left _ _).trans hlarge
+  have hn : measuredSignedGroupThreshold 27206 (by norm_num)≤n := (le_max_right _ _).trans hlarge
+  have hp : 1≤n/20 := by omega
+  have hdim : finrank ℝ E=n := by simpa using finrank_eq_card_basis b
+  have hnormal : finrank ℝ (Eu L)=N-finrank ℝ E := by rw [finrank_euclideanSpace_fin]; omega
+  obtain ⟨r,κ,hr',hκ,hterm⟩ := native_every_finite_terminal_atlas D raw z m ρ sf θ sw d ds b metric δ C code hd hr choices K₀ O₀ dw sites hw
+  have hex := nativeExact_of_basic_window D raw z m ρ sf θ d ds b metric δ C code hw
+  obtain ⟨s,hs,hfull⟩ := native_window_grouped_held_normal_atlas D raw z b m ρ θ d ds δ C code lo hi f sf metric hr sites.layout.donor_smooth hex hf hi hnormal
+  refine ⟨min r s,κ,lt_min hr' hs,hκ,?_⟩
+  intro ε hε
+  obtain ⟨floor,terms⟩ := hterm ε ⟨hε.1,hε.2.trans (min_le_left _ _)⟩
+  obtain ⟨base,center,groups,T,H,op,covers,anchors,sectors⟩ := hfull ε ⟨hε.1,hε.2.trans (min_le_right _ _)⟩
+  refine ⟨floor,base,center,groups,T,H,op,covers,anchors,sectors,
+    (fun primal i a ha => terms T i a ha (primal i)),?_⟩
+  intro R χ A hnA hΩ hR hRs hχ hA henergy primal frame hframe plateau rank seed
+  exact native_finite_exact_registered_rotation D raw z b m ρ θ d ds δ C code lo hi ε sf hr f R χ A hnA hΩ
+    27206 (by norm_num) hn (funded_direction_fee_bound pos) hp hL sw choices K₀ O₀ dw sites T H primal
+    (fun i a ha => terms T i a ha (primal i)) hf hi hR hRs hχ hA henergy frame hframe
+    (fun i a _ => plateau (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
+    (fun i a _ => rank (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
+    (fun i a _ => seed (T.decode i a))
+
+include hr in
+/-- The registered window obtained from the same supplied finite inputs. -/
 theorem exists_grouped_registered_window
     (hlarge : exactNativeGroupThreshold≤n) (hL : L=n-1) (hN : N=n+(n-1))
     (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
@@ -330,26 +392,16 @@ theorem exists_grouped_registered_window
       ∃ r>0, ∀ᵐ q : Raw, q∈Metric.closedBall 0 r →
         (∀ i a, a∈T.K i → Accepted ε T i (primal i) (G q i a) a) ∧
           ∀ p : PaidMark n M lo hi, ∃ i a, a∈T.K i ∧ T.decode i a=p ∧ Accepted ε T i (primal i) (G q i a) a := by
-  have hd : 6400*(2048+1)≤n := (le_max_left _ _).trans hlarge
-  have hn : measuredSignedGroupThreshold 27206 (by norm_num)≤n := (le_max_right _ _).trans hlarge
-  have hp : 1≤n/20 := by omega
-  have hdim : finrank ℝ E=n := by simpa using finrank_eq_card_basis b
-  have hnormal : finrank ℝ (Eu L)=N-finrank ℝ E := by rw [finrank_euclideanSpace_fin]; omega
-  obtain ⟨r,κ,hr',hκ,hterm⟩ := native_every_finite_terminal_atlas D raw z m ρ sf θ sw d ds b metric δ C code hd hr choices K₀ O₀ dw sites hw
-  have hex := nativeExact_of_basic_window D raw z m ρ sf θ d ds b metric δ C code hw
-  obtain ⟨s,hs,hfull⟩ := native_window_grouped_held_normal_atlas D raw z b m ρ θ d ds δ C code lo hi f sf metric hr sites.layout.donor_smooth hex hf hi hnormal
-  refine ⟨min r s,κ,lt_min hr' hs,hκ,?_⟩
+  obtain ⟨η,κ,hη,hκ,atε⟩ := exists_grouped_registered_window_with_inputs
+    (Reg:=Reg) (Lab:=Lab) (Donor:=Donor) (Copy:=Copy) (S:=S) (F:=F)
+    (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+    D raw z b m ρ θ d ds δ C code lo hi f sf hr hlarge hL hN sw choices K₀ O₀ dw sites metric hw hf hi
+  refine ⟨η,κ,hη,hκ,?_⟩
   intro ε hε
-  obtain ⟨floor,terms⟩ := hterm ε ⟨hε.1,hε.2.trans (min_le_left _ _)⟩
-  obtain ⟨base,center,groups,T,H,op,covers,anchors,sectors⟩ := hfull ε ⟨hε.1,hε.2.trans (min_le_right _ _)⟩
-  refine ⟨floor,base,center,groups,T,H,op,covers,anchors,sectors,?_⟩
-  intro R χ A hnA hΩ hR hRs hχ hA henergy primal frame hframe plateau rank seed
-  exact native_finite_exact_registered_rotation D raw z b m ρ θ d ds δ C code lo hi ε sf hr f R χ A hnA hΩ
-    27206 (by norm_num) hn (funded_direction_fee_bound pos) hp hL sw choices K₀ O₀ dw sites T H primal
-    (fun i a ha => terms T i a ha (primal i)) hf hi hR hRs hχ hA henergy frame hframe
-    (fun i a _ => plateau (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
-    (fun i a _ => rank (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
-    (fun i a _ => seed (T.decode i a))
+  obtain ⟨floor,base,center,groups,T,H,op,covers,anchors,sectors,_terms,elect⟩ := atε ε hε
+  exact ⟨floor,base,center,groups,T,H,op,covers,anchors,sectors,elect⟩
+
+#print axioms exists_grouped_registered_window_with_inputs
 
 /-- The elected first harmonic fills the entire original weak fiber on the
 held kernel at this mark, and the measured ordinary and pulse rows are onto. -/
