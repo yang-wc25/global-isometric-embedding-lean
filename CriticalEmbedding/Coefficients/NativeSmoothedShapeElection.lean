@@ -18370,6 +18370,145 @@ theorem ReachedGaussianPartition.charged_grid_component_jets (order p N J Ngrid:
     _≤sc*localFee+angular:=by rw [mul_add];exact add_le_add localGrid observedAtoms
     _≤leftFee*h^(9/8:ℝ):=(add_le_add_right (mul_le_mul_of_nonneg_left feeLe scNonneg) _).trans leftCap
 
+/-- Evaluate the actual phase table after removing only its constant character. Both real
+coefficients retain their original values at every nonzero integer row. -/
+private def originalNonconstantTable {T:Type*} [AddCommGroup T]
+    (f:(T→₀ℝ)×(T→₀ℝ)) : (T→₀ℝ)×(T→₀ℝ) :=
+  f-(Finsupp.single 0 (f.1 0),Finsupp.single 0 (f.2 0))
+
+private theorem originalNonconstantTable_realize {T:Type*} [AddCommGroup T] (θ:T→+ℝ)
+    (f:(T→₀ℝ)×(T→₀ℝ)) :
+    trigRealize θ (originalNonconstantTable f)=trigRealize θ f-formalTrigMean f := by
+  rw [originalNonconstantTable,map_sub]
+  simp [formalTrigMean,trigRealize,LinearMap.coprod_apply,Finsupp.linearCombination_single]
+
+/-- The remainder in the true phase of the registered packet is exactly the realized
+nonconstant part of its own forcing table. This function identity includes all double
+phases and all cross terms and is valid before taking spatial derivatives. -/
+theorem originalLatticeWeight_phase_remainder {I₁:Type*} [Fintype I₁]
+    {Θ:I₁→Type*} [∀i,MeasurableSpace (Θ i)] {μ:∀i,Measure (Θ i)} {points:I₁→ℕ}
+    (atoms:∀i,OriginalAngularAtoms (μ i))
+    (prim:∀i,Fin (points i)→GlobalSamplingPrimary (Θ i) n M)
+    (waves:(Σi:I₁,Fin (points i) × Fin (atoms i).count)→ℝ)
+    (site₀:MixedPhysicalSite (ℕ⊕ℕ) L n M) (phase:(ℕ⊕ℕ)→M→ℝ) (wavelength:(ℕ⊕ℕ)→ℝ)
+    (o:L) (u v:Model) :
+    let site₁:=site₀.withMaterialPhases phase wavelength
+    let ob:=site₁.chart o
+    let weight:=originalLatticeWeight atoms prim waves
+    let live:MixedPhysicalWeight (ℕ⊕ℕ) n M:=⟨weight,sampledPrimaryLabel⟩
+    let lift:=live.carriers (site₁.phase o) (site₁.wavelength o)
+    let table:=site₁.forcing live live live 0 o u v
+    ∃osc:Model→(((ℕ⊕ℕ)→₀ℤ)→₀ℝ)×(((ℕ⊕ℕ)→₀ℤ)→₀ℝ),
+      (∀z,(osc z).1 0=0 ∧ (osc z).2 0=0 ∧ ∀g,g≠0→
+        (osc z).1 g=(table z).1 g ∧ (osc z).2 g=(table z).2 g) ∧
+      (fun z=>quarticPacketComponent ob u v site₁.demand.val z-
+        quarticPacketComponent ob u v (inducedMetric (I:=IM) weight.field) z-
+        (mixedChartLift site₁ live live live (0:Fin 2).castSucc).formalMean o ob u v z)=
+        fun z=>trigRealize (lift.angle z) (osc z) := by
+  classical
+  intro site₁ ob weight live lift table
+  refine ⟨fun z=>originalNonconstantTable (table z),?_,?_⟩
+  · intro z
+    refine ⟨by simp [originalNonconstantTable],by simp [originalNonconstantTable],?_⟩
+    intro g nonzero
+    simp [originalNonconstantTable,nonzero,Ne.symm nonzero]
+  · funext z
+    let gram:=physicalGramCoefficients lift lift ob z u v
+    have neg:table z= -gram:=rfl
+    have metric:quarticPacketComponent ob u v (inducedMetric (I:=IM) weight.field) z=
+        trigRealize (lift.angle z) gram:=by
+      rw [selfFourierGram_metric (WeightCarrierTable.integer weight sampledPrimaryLabel (site₁.phase o) (site₁.wavelength o)),
+        selfFourierGram_eq]
+      exact (physicalGramCoefficients_realize lift lift ob z u v rfl).symm
+    have mean:(mixedChartLift site₁ live live live (0:Fin 2).castSucc).formalMean o ob u v z=
+        quarticPacketComponent ob u v site₁.demand.val z-formalTrigMean gram:=rfl
+    rw [metric,mean,originalNonconstantTable_realize,neg,map_neg]
+    change quarticPacketComponent ob u v site₁.demand.val z-trigRealize (lift.angle z) gram-
+      (quarticPacketComponent ob u v site₁.demand.val z-gram.1 0)=
+      -(trigRealize (lift.angle z) gram)-(-(gram.1 0))
+    ring
+
+/-- Use the two purchased component jets at the broad return. The supplied source is for
+the actual triangular means, in the prescribed normalized reference. Its field, the
+registered positions and every observation window are retained by the returned grid data. -/
+theorem ReachedGaussianPartition.charged_grid_mean_data {q:ℕ} {BIdx F₀:Type*}
+    [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx] [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]
+    (βbasis:Module.Basis BIdx ℝ (StrongDual ℝ Model)) (basis:Module.Basis BIdx ℝ F₀)
+    (phase:(ℕ⊕ℕ)→M→ℝ) (wavelength:(ℕ⊕ℕ)→ℝ)
+    (stage order p N:ℕ) (C:ℝ) (rates:Fin 3→MixedInverseRates) (raw:NativeGridSeedCosts)
+    (par:PhysicalFeedbackParameters n stage)
+    (band:site.exponent=blockExponent stage ∨ site.exponent=blockExponent stage+2*par.β)
+    (step:{s:ℝ//0<s}) (atoms:∀i:↥E₀.labels,OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (leftFee rightFee:ℝ) :
+    let d:=Real.sqrt site.δ
+    let means:=fun j:Fin(p+1)=>materialScaledMean (d^j.val)
+      (finiteNormalMean Finset.univ (E₀.triangleFields R order p C j))
+    let prim:=fun i=>E₀.chargedGridPrimary R order p C par band i d step
+    let win:MixedPriceGeometry site.atlas:=⟨site.window,site.closed,site.inside⟩
+    let params:=pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor βbasis basis site.atlas win stage order rates raw
+    let grade:=quarticFeedbackBase order (nativeGridFeedbackDepth n stage) (0:Fin 2).castSucc
+    let movement:ℝ≥0:=((grade+3:ℕ):ℝ≥0)*(raw.mean 0).coefficient
+    site.exponent=blockExponent stage+2*params.β → (raw.mean 0).loss=0 → movement≤raw.meanMovement 0 →
+    grade≤N → leftFee+rightFee≤(raw.meanError 0:ℝ) →
+    (∀o:L,site.obs o⊆CenteredGaussianMenu.sourceInterior site o) →
+    SpatialNormalMeanSources (q:=q) tensor βbasis basis site phase wavelength stage order rates raw
+      (0:Fin 2).castSucc (p+1) means 0 →
+    (∀o:L,let ob:=site.chart o
+      let physical:=fun z=>∑i:↥E₀.labels,chartTensorField ob (E₀.integratedRoomTensor R order p C par band i d).val z
+      let sampled:=fun z=>∑i:↥E₀.labels,∑l,(atoms i).diagonal (prim i l) ob z
+      let leading:=chartTensorField ob site.demand.val-chartTensorField ob
+        (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p C d).field)
+      ∀z∈site.obs o,z∈CenteredGaussianMenu.sourceInterior site o→∀k≤N,∀u v:Model,
+        Nonempty (QuarticComponentJet (fun y=>(physical y-sampled y) u v) z k site.δ
+          ((leftFee*site.amplitude^(9/8:ℝ))*(‖u‖*‖v‖))) ∧
+        Nonempty (QuarticComponentJet (fun y=>(leading y-physical y) u v) z k site.δ
+          ((rightFee*site.amplitude^(9/8:ℝ))*(‖u‖*‖v‖)))) →
+    ∀waves:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step)) × Fin (atoms i).count)→ℝ,
+    let U:MixedPhysicalWeight (ℕ⊕ℕ) n M:=⟨originalLatticeWeight atoms prim waves,sampledPrimaryLabel⟩
+    Nonempty (MaterialGridMeanData (q:=q) tensor βbasis basis site phase wavelength stage order rates raw
+      U U U (0:Fin 2).castSucc) := by
+  classical
+  intro d means prim win params grade movement width loss reserve enough budget obs source components waves U
+  let continuum:=fun o:L=>fun z:Model=>∑i:↥E₀.labels,
+    chartTensorField (site.chart o) (E₀.integratedRoomTensor R order p C par band i d).val z
+  refine ⟨originalLatticeWeight_grid_mean (q:=q) tensor βbasis basis site phase wavelength
+    stage order rates raw means source atoms prim waves continuum width loss reserve ?_⟩
+  intro o z hz k hk u v
+  obtain ⟨first,⟨second⟩⟩:=components o z hz (obs o hz) k (hk.trans enough) u v
+  let e:=site.chart o
+  let size:=‖u‖*‖v‖
+  let hpow:=site.amplitude^(9/8:ℝ)
+  refine ⟨leftFee*hpow*size,rightFee*hpow*size,?_,?_,?_⟩
+  · change leftFee*hpow*size+rightFee*hpow*size≤
+      ((raw.meanError 0:ℝ)*site.amplitude^(1+1/8:ℝ))*size
+    rw [show (1+1/8:ℝ)=9/8 by norm_num,←add_mul,←add_mul]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right budget
+      (Real.rpow_nonneg site.positive.le _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+  · simpa only [Pi.sub_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.sum_apply] using first
+  · let supplied:=fun y=>quarticPacketComponent e u v site.demand.val y-
+      quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
+        (finiteNormalMean Finset.univ means).field) y-continuum o y u v
+    let expected:=fun y=>(chartTensorField e site.demand.val y-chartTensorField e
+      (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p C d).field) y-continuum o y) u v
+    have target:z∈e.target:=(interior_subset (obs o hz)).1
+    let V:=second.window∩e.target
+    have vo:IsOpen V:=second.isOpen.inter e.open_target
+    have here:z∈V:=⟨second.mem,target⟩
+    have same:EqOn supplied expected V:=by
+      intro y hy
+      have strain:=mixed_divided_strain_observer site (E₀.triangleMean R order p C d) e
+        (original_mixed_chart_maximal (site:=site) o) hy.2
+      have val:=congrArg (fun A:ChartForm Model=>A u v) strain
+      change quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
+        (finiteNormalMean Finset.univ means).field) y=_ at val
+      dsimp only [expected,supplied,ContinuousLinearMap.sub_apply]
+      exact congrArg (fun b:ℝ=>quarticPacketComponent e u v site.demand.val y-b-continuum o y u v) val
+    change Nonempty (QuarticComponentJet supplied z k site.δ _)
+    refine ⟨⟨V,vo,here,?_,?_⟩⟩
+    · exact (second.reg.mono (show V⊆second.window from inter_subset_left)).congr_of_mem (fun _ hy=>same hy) here
+    · rw [same.iteratedFDerivWithin (𝕜:=ℝ) k here]
+      exact second.restrict_bound vo here
+
 /-- All spatial observer jets of the full finite positive positions
 are compared to the intrinsic shared Taylor stages at the supplied amplitude. -/
 theorem ReachedGaussianPartition.admitted_positive_band_remainder (order p:ℕ) (C:ℝ)
