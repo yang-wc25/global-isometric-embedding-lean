@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeElectedMetricHistory
-import CriticalEmbedding.Endpoint.NativeInvoiceGluing
+import CriticalEmbedding.Coefficients.NativeInvoiceGluing
 
 /-! The true preterminal sequence pays the ordinary and pulse part of H5.
 Its remaining debit is exactly the sum of the two formal terminal means
@@ -80,9 +80,8 @@ local notation "ℓ" => sprayLabel n
 
 open MeasureTheory
 open scoped MeasureTheory
-private local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-private local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 

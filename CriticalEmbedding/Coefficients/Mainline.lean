@@ -715,3 +715,8 @@ Schur, and endpoint bridges require successful native compilation;
 the unconditional reference, correction, and convergence inputs remain
 separate obligations of the full mainline.
 -/
+import CriticalEmbedding.Coefficients.NativeInvoiceGluing
+import CriticalEmbedding.Coefficients.NativeEmbeddedMetricStart
+import CriticalEmbedding.Coefficients.NativeOriginalEmbeddedStart
+import CriticalEmbedding.Coefficients.NativeOriginalQuadraticHost
+import CriticalEmbedding.Coefficients.NativeFourPartStressModel

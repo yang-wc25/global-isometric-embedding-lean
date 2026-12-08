@@ -39,11 +39,21 @@ theorem isOpen_intrinsicSquareIndependent {J : Type*} [Fintype J] (atlas : Finit
   have eq : {x : M | LinearIndependent ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x)} =
       {x : M | ((A x).transpose).rank = Fintype.card J} := by
     ext x
-    change LinearIndependent ℝ _ ↔ ((A x).transpose).rank = _
-    rw [linearIndependent_iff_injective_fintypeLinearCombination,← LinearMap.ker_eq_bot,
-      ← Submodule.finrank_eq_zero,Matrix.rank_transpose]
-    have := he x
-    omega
+    let row := fun i : J => intrinsicScalarSquare (I := I) (F i) x
+    let L := Fintype.linearCombination ℝ row
+    have dimension : (A x).rank+Module.finrank ℝ L.ker=Fintype.card J := he x
+    have injective : LinearIndependent ℝ row ↔ Function.Injective L :=
+      linearIndependent_iff_injective_fintypeLinearCombination
+    change LinearIndependent ℝ row ↔ ((A x).transpose).rank=Fintype.card J
+    rw [Matrix.rank_transpose]
+    constructor
+    · intro independent
+      have kernel : L.ker=⊥ := LinearMap.ker_eq_bot.mpr (injective.mp independent)
+      have zero : Module.finrank ℝ L.ker=0 := Submodule.finrank_eq_zero.mpr kernel
+      omega
+    · intro full
+      have zero : Module.finrank ℝ L.ker=0 := by omega
+      exact injective.mpr (LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp zero))
   rw [eq]
   exact isOpen_fullRowRank _ hA
 
@@ -113,7 +123,13 @@ theorem ae_rewritten_rows_good (pos : 0 < n) (hn : 12 ≤ n) (hq : f+1 = (n-1).c
   have eq (j : {i : Fin (f+1) // i ∉ fundedPositions name a}) :=
     complement_on_tube pos layout c name G hG ρ supply paid (fun _ _ => hsraw _)
       θ sw (fun d => (lib.1 _ hθ d).1) (fun d y => ((lib.1 _ hθ d).2 ⟨y,rfl⟩).1) tubes a x hx j.val j.property
-  simpa only [eq] using he
+  let J := {i : Fin (f+1) // i ∉ fundedPositions name a}
+  let actual (i : J) := intrinsicScalarSquare (I := I) (scalar layout c G ρ supply θ paid (name i.val)) x
+  let disabled (i : J) := intrinsicScalarSquare (I := I) (F₀ (name i.val)) x
+  have same : actual=disabled := funext fun i => eq i
+  change LinearIndependent ℝ disabled at he
+  change LinearIndependent ℝ actual
+  exact same.symm ▸ he
 
 #print axioms ae_rewritten_rows_good
 
