@@ -6071,3 +6071,144 @@ nodes remain frozen. No 44th declaration or new Lean file is added.
 Continue from actual receipt diagnostics and exact executed axiom output;
 Theorem1, unconditional PrescribedMetricTarget and the whole build remain
 OPEN.
+
+## Phase 2.5: complete MTJ failure and four minimal existing-body repairs
+
+The new original request 7504355721 returned FAIL7504427472 at ddc4790e.
+Root read the complete 216a9191729c05e7b690e69c1351feb25fb8d1fb receipt and
+runs/20261208-030917-c7504355721/build.log: 1119232 characters, 13500 split
+lines, lake exit1/102.28s, total119.37s, no independent query. The own
+module only has the log label Ran. All 43 exports remain UNVERIFIED;
+22 earlier nodes remain accepted. Source scan and overlays are empty.
+PhysicalComparisonFirstArray actually Built in60s and the sign module
+Built in39s, but these facts do not accept this failed complete gate.
+
+The actual six failed modules are ConstructedEndpoint, HardyKoszulCoordinates,
+PhysicalShapeContinuation, ComparisonLowJets, QuarticContinuation and
+InstalledJetBalance under their existing canonical prefixes. D101 has
+now changed the two A roots and explicitly requested the four Convergence
+candidates in Issue3 7504526746. The two A exact narrow candidates were
+already sent in verified Issue3 7504456756. No D-owned source is changed
+by TB09. D99's separate 7504121796 returned service timeout7504383986
+without a receipt/raw log; its Lean result is UNKNOWN.
+
+All replacements below refer to the complete tested ddc4790e sources.
+They preserve public heads, imports, original mathematical objects and
+all existing option lines. They are source-reviewed candidates, not
+native acceptances. No new file, declaration, premise or budget is added.
+
+### PhysicalComparisonLowJets: three actual diagnostic sites
+
+Original59: replace the final expression by:
+
+~~~lean
+    exact guard.2.1.1.trans (add_le_add (le_max_left B R) (le_refl (a / 12)))
+~~~
+
+Original120--122: replace the complete zeroLow proof by:
+
+~~~lean
+  have zeroLow : ‖A.lowPosition c s 0 smoothZero‖ ≤ ρ := by
+    calc
+      ‖A.lowPosition c s 0 smoothZero‖ = ‖(0 : A.JetSpace c s 0 3 Y)‖ :=
+        congrArg (fun V : A.JetSpace c s 0 3 Y ↦ ‖V‖) (A.lowPosition_zero c s smoothZero)
+      _ = 0 := norm_zero
+      _ ≤ ρ := hρ
+~~~
+
+Original126: replace the complete upper binding by:
+
+~~~lean
+  have upper : B+a/12 ≤ max B R + a/12 :=
+    add_le_add (le_max_left B R) (le_refl (a / 12))
+~~~
+
+The original guard prices B+a/12, and the result is max B R+a/12.
+The zero norm uses exactly A.JetSpace c s 0 3 Y and the same smoothZero,
+not another chart, scale or derivative order. The complete candidate is
+179 split lines instead of175.
+
+### PhysicalConstructedEndpoint: the same complete limit map
+
+Keep1--198, including the working distance-to-zero conversion. Replace
+only the original199--202 bullet by:
+
+~~~lean
+  · have same : (fun x ↦ F 0 x + ∑' j, U j x) =
+        (fun x ↦ installedPosition Fstar start.position σ x +
+          ∑' j, σ • PhysicalIterationState.move (state j) (state (j+1)) x) := by
+      funext x
+      have term : (fun j : ℕ ↦ U j x) =
+          (fun j : ℕ ↦ σ • PhysicalIterationState.move (state j) (state (j+1)) x) := by
+        funext j
+        change μ • ((s : ℝ) • PhysicalIterationState.move (state j) (state (j+1)) x) =
+          ((s : ℝ)*μ) • PhysicalIterationState.move (state j) (state (j+1)) x
+        rw [smul_smul, mul_comm μ (s : ℝ)]
+      exact congrArg₂ (fun y w : Y ↦ y + w) (congrFun hF0 x)
+        (congrArg (fun seq : ℕ → Y ↦ ∑' j, seq j) term)
+    change Endpoint.PrescribedMetricWitness g (fun x ↦ F 0 x + ∑' j, U j x) at limit
+    exact (congrArg (Endpoint.PrescribedMetricWitness g) same).mp limit
+~~~
+
+Endpoint/ManifoldCases defines exactly these four properties of the same
+map; Endpoint/LocalConstruction already uses this change for the same
+physicalSeries theorem. The original import chain makes it available.
+The congruence is for each original pointwise tsum and then for the whole
+map, so it also transports the derivative predicate. No interchange of
+two kinds of infinite sum, new witness or metric premise is used. The
+complete candidate is311 split lines instead of301.
+
+### PhysicalInstalledJetBalance: local bounded scalar actions
+
+After the original222 intro i hi and before the original223 bound, insert:
+
+~~~lean
+  letI : IsBoundedSMul ℝ (X →L[ℝ] ℝ) :=
+    .of_norm_smul_le (fun c f ↦ ContinuousLinearMap.opNorm_smul_le c f)
+  letI : IsBoundedSMul ℝ (ChartForm X) :=
+    .of_norm_smul_le (fun c (f : X →L[ℝ] X →L[ℝ] ℝ) ↦
+      ContinuousLinearMap.opNorm_smul_le c f)
+~~~
+
+Both actual diagnostics are the same IsBoundedSMul target. The two
+certificates follow the original continuous-linear-map operator norm
+through its two codomains down to the real numbers. No global instance
+or option is added; every existing option line is preserved. The
+complete candidate is302 split lines instead of297.
+
+### PhysicalQuarticContinuation: preserve the original scalar arguments
+
+Replace original378--381 by:
+
+~~~lean
+    have collect (r i u t : ℝ) :
+        (μ : ℂ) * (((r + w * u : ℝ) : ℂ) + Complex.I * ((i + w * t : ℝ) : ℂ)) =
+          (μ : ℂ) * (((r : ℂ) + Complex.I * (i : ℂ)) +
+            (w : ℂ) * ((u : ℂ) + Complex.I * (t : ℂ))) := by
+      push_cast
+      ring
+    exact hdem.trans (collect (TR x q) (TI x q) (L CR) (L CI))
+~~~
+
+This proves the scalar identity before substituting the actual TR/TI,
+q and CR/CI. It does not unfold their derivative formulas into ring.
+At both original400 and419 replace the identical d binding by:
+
+~~~lean
+  let d : SymTensor := originalTransferDemand (n := n) (M := M) g
+    (installedPosition (n := n) (M := M) Fstar p.position σ) σ p.amplitude
+~~~
+
+The original signed demand, physical multiplier, amplitude and eight
+section parameters are unchanged. Start with these two typed bindings:
+400 is the first actual type-inference failure; later missing g/Fstar/c
+and notation free variables can be consequences of the unavailable
+preceding definition. The original three public heads and G notation
+are preserved. A broader explicit-binder rewrite is only a deferred
+fallback if a new native diagnostic requires it. The complete narrow
+candidate is503 split lines instead of498.
+
+Root and the same original three agents checked these replacements.
+D applies and validates them under its existing ownership; MTJ is rerun
+only after the actual failing inputs change. Theorem1, unconditional
+PrescribedMetricTarget and the full repository build remain OPEN.
