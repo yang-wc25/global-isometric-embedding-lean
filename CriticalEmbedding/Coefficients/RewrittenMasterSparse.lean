@@ -159,6 +159,24 @@ private theorem rewritten_ambient_active_card {sAll : ℕ} (pos : 0<n)
     (activeOrdinary_card name w).le.trans hw
   exact counts.trans ((Nat.add_le_add original hA).trans (by omega))
 
+/-- Matrix transport is checked once with an abstract layout and
+ambient enumeration, before either is expanded by the sparse-menu proof. -/
+private theorem rewritten_padded_master_equation {sAll : ℕ} (pos : 0<n)
+    (layout : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
+    (en : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n))
+    (allName : Fin sAll ≃ FullPositions n pos (I₀ ⊕ Edge (oldIncidence pos)))
+    (w : Fin q → ℝ) (h u v' : Fin 2 → Fin (count n) → ℝ) :
+    paddedSquare
+      (vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n)
+        (T := Triples n) (m := colors n) o)
+      (masterEquation layout en (keptScale c o) (name.trans (fullEquiv o)) w h u v') =
+    masterEquation layout en c allName
+      (ambientCoefficient (nameInclusion o (name.trans (fullEquiv o)) allName) w) h u v' := by
+  exact padded_master_equation (inc:=oldIncidence pos) (I₀:=I₀)
+    (Q:=Quints n) (T:=Triples n) (m:=colors n)
+    layout en c o (name.trans (fullEquiv o)) allName w h u v'
+
 /-- The sparse padded equation is independent of the choice of ambient
 enumeration. Keeping that enumeration abstract isolates all matrix transport
 from the reduction of the canonical finite-type equivalence. -/
@@ -184,13 +202,8 @@ private theorem rewritten_master_graph_named {sAll : ℕ} (hn : 9≤n) (pos : 0<
   obtain ⟨g,support⟩:=ambient_master_support_menu (W:=W) hn pos e l r hl hr en c hc allName z hkeep
   refine ⟨g,?_⟩
   intro h u v' Z i j hj
-  let L₀ : Fin 2 → Layout (Fin (colors n+12)) (Quints n) (Triples n) := layout
-  let h₀ : Fin 2 → Fin (colors n+12) → ℝ := h
-  let u₀ : Fin 2 → Fin (colors n+12) → ℝ := u
-  let v₀ : Fin 2 → Fin (colors n+12) → ℝ := v'
-  have matrixEq := padded_master_equation (inc:=oldIncidence pos) (I₀:=I₀)
-    (Q:=Quints n) (T:=Triples n) (m:=colors n) L₀ en c o reduced allName w h₀ u₀ v₀
-  have entry : paddedSquare f Z (e i) (e j)=masterEquation L₀ en c allName z h₀ u₀ v₀ (e i) (e j) :=
+  have matrixEq := rewritten_padded_master_equation pos layout en c name o allName w h u v'
+  have entry : paddedSquare f Z (e i) (e j)=masterEquation layout en c allName z h u v' (e i) (e j) :=
     congrArg (fun B : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => B (e i) (e j)) matrixEq
   exact entry.trans (support h u v' i j hj)
 
