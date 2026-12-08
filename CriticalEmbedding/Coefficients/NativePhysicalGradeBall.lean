@@ -134,7 +134,7 @@ theorem original_finite_grade_window {X : Type*} [NormedAddCommGroup X] [NormedS
       mul_le_mul (by
         have boundAt : neg y < -c := ymem.2
         rw [abs_of_neg negy]
-        linarith only [boundAt] only [ymem.2]) safeRatio
+        linarith only [boundAt]) safeRatio
         (div_nonneg (half_pos hη).le hjpos.le) (abs_nonneg _)
     _ = abs (((j:ℝ)*ratio y-(i:ℝ))* |neg y|) := by rw [abs_mul,abs_abs,mul_comm]
     _ = |(j:ℝ)*pos y+(i:ℝ)*neg y| := by
