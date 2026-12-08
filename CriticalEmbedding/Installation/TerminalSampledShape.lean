@@ -1,3 +1,4 @@
+import CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
 import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
 import CriticalEmbedding.Coefficients.NativeMeasuredShapeInputs
 import CriticalEmbedding.Coefficients.NativeFourPartStressModel
@@ -2488,6 +2489,162 @@ private theorem native_room_full_model (i : «ι») (a : M) (center : Model) (st
     (fun F : Model→HeldShapeTensor n qFrame => fun y => terminalTensorStressRead material (F y)) exact_tensor
   simpa only [nativeRoomOriginalModel,inventoryGraphCoordinates_index «D» h₇] using exact_read
 
+section GroupedRawMarkTest
+
+local notation "GroupedRawChart" =>
+  (Fin (Module.finrank ℝ (OldLine n → FourEnergy →L[ℝ] Amb)) → ℝ)
+
+open CriticalEmbedding.SignedPencils.P03 in
+private theorem native_grouped_raw_mark_test :
+    ∃ e : Parameter ≃L[ℝ] GroupedRawChart,
+      (∀ (p : Parameter) (l : OldLine n),
+        originalSprayRawDecode (OldLine n) (2*n-1) (e p) l =
+          materialRawDecode (n:=n) p ((sprayLabel n).symm l)) ∧
+      (∀ (Good : GroupedRawChart → Prop) (r : ℝ),
+        (∀ᵐ x : GroupedRawChart, x ∈ Metric.closedBall 0 r → Good x) →
+        ∀ᵐ p : Parameter, e p ∈ Metric.closedBall 0 r → Good (e p)) ∧
+      ∀ (r : ℝ), 0 < r → ∀ U : Set Parameter, IsOpen U → (0 : Parameter) ∈ U →
+        ∃ W : Set Parameter, IsOpen W ∧ (0 : Parameter) ∈ W ∧
+          ∀ p ∈ W, p ∈ U ∧ e p ∈ Metric.ball 0 r := by
+  classical
+  let re := (LinearEquiv.piCongrLeft' ℝ
+    (fun _ : Fin (4*n) => FourEnergy →L[ℝ] Amb) (sprayLabel n)).toContinuousLinearEquiv
+  let d := materialRawDecode (n:=n)
+  let g := originalSprayRawDecode (OldLine n) (2*n-1)
+  let e : Parameter ≃L[ℝ] GroupedRawChart := (d.trans re).trans g.symm
+  refine ⟨e, ?_, ?_, ?_⟩
+  · intro p l
+    calc
+      g (e p) l = (re (d p)) l := congrFun (g.apply_symm_apply (re (d p))) l
+      _ = d p ((sprayLabel n).symm l) := rfl
+  · intro Good r hGood
+    letI : Measure.IsAddHaarMeasure ((volume : Measure Parameter).map e) :=
+      e.isAddHaarMeasure_map _
+    have nonsing : QuasiMeasurePreserving e
+        (volume : Measure Parameter) (volume : Measure GroupedRawChart) :=
+      ⟨e.continuous.measurable, Measure.absolutelyContinuous_isAddHaarMeasure _ _⟩
+    exact nonsing.ae hGood
+  · intro r hr U hU h0
+    refine ⟨U ∩ e ⁻¹' Metric.ball 0 r, hU.inter (Metric.isOpen_ball.preimage e.continuous),
+      ⟨h0, ?_⟩, fun _ hp => hp⟩
+    change e 0 ∈ Metric.ball 0 r
+    rw [map_zero]
+    exact Metric.mem_ball_self hr
+
+#print axioms native_grouped_raw_mark_test
+
+end GroupedRawMarkTest
+
+/-- A smooth pulse map fixes a neighborhood of the closed physical interval. -/
+private theorem grouped_smooth_pulse_clock {lo hi : ℝ} (hband : lo ≤ hi)
+    (J : Set ℝ) (openJ : IsOpen J) (band : Set.Icc lo hi ⊆ J) :
+    ∃ θ : ℝ → ℝ, ContDiff ℝ ∞ θ ∧ (∀ t, θ t ∈ J) ∧
+      ∃ I : Set ℝ, IsOpen I ∧ Set.Icc lo hi ⊆ I ∧ Set.EqOn θ id I := by
+  obtain ⟨d, hd, inside⟩ :=
+    (show IsCompact (Set.Icc lo hi) from isCompact_Icc).exists_cthickening_subset_open openJ band
+  let c : ℝ := (lo+hi)/2
+  let w : ℝ := (hi-lo)/2
+  have hw : 0 ≤ w := by change 0 ≤ (hi-lo)/2; linarith only [hband]
+  let b : ContDiffBump c :=
+    ⟨w+d/3, w+2*d/3, by linarith only [hw,hd], by linarith only [hd]⟩
+  let θ : ℝ → ℝ := fun t => c+b t*(t-c)
+  have smooth : ContDiff ℝ ∞ θ :=
+    contDiff_const.add (b.contDiff.mul (contDiff_id.sub contDiff_const))
+  have bound (t : ℝ) : |θ t-c| ≤ w+2*d/3 := by
+    by_cases h : dist t c < b.rOut
+    · have h' : |t-c| ≤ w+2*d/3 := by
+        change |t-c| ≤ b.rOut
+        simpa only [Real.dist_eq] using h.le
+      have eq : θ t-c = b t*(t-c) := by change c+b t*(t-c)-c = _; ring
+      rw [eq, abs_mul, abs_of_nonneg (b.nonneg' t)]
+      calc
+        b t * |t-c| ≤ 1 * |t-c| := mul_le_mul_of_nonneg_right b.le_one (abs_nonneg _)
+        _ ≤ w+2*d/3 := by simpa only [one_mul] using h'
+    · have z := b.zero_of_le_dist (le_of_not_gt h)
+      change |c+b t*(t-c)-c| ≤ w+2*d/3
+      simp only [z,zero_mul,add_zero,sub_self,abs_zero]
+      linarith only [hw,hd]
+  have into (t : ℝ) : θ t ∈ J := by
+    apply inside
+    obtain ⟨low,high⟩ := abs_le.mp (bound t)
+    change -((hi-lo)/2+2*d/3) ≤ θ t-(lo+hi)/2 at low
+    change θ t-(lo+hi)/2 ≤ (hi-lo)/2+2*d/3 at high
+    by_cases left : θ t < lo
+    · apply Metric.mem_cthickening_of_dist_le (θ t) lo d (Set.Icc lo hi) ⟨le_rfl,hband⟩
+      rw [Real.dist_eq,abs_of_nonpos (sub_nonpos.mpr left.le)]
+      linarith only [low,hd]
+    by_cases right : hi < θ t
+    · apply Metric.mem_cthickening_of_dist_le (θ t) hi d (Set.Icc lo hi) ⟨hband,le_rfl⟩
+      rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr right.le)]
+      linarith only [high,hd]
+    · exact Metric.mem_cthickening_of_dist_le (θ t) (θ t) d (Set.Icc lo hi)
+        ⟨le_of_not_gt left,le_of_not_gt right⟩ (by simpa only [dist_self] using hd.le)
+  refine ⟨θ,smooth,into,Metric.ball c b.rIn,Metric.isOpen_ball,?_,?_⟩
+  · intro t ht
+    change dist t c < w+d/3
+    rw [Real.dist_eq,abs_lt]
+    change -((hi-lo)/2+d/3) < t-(lo+hi)/2 ∧ t-(lo+hi)/2 < (hi-lo)/2+d/3
+    constructor <;> linarith only [ht.1,ht.2,hd]
+  · intro t ht
+    have one : b t = 1 := b.one_of_mem_closedBall (Metric.ball_subset_closedBall ht)
+    change c+b t*(t-c) = t
+    rw [one,one_mul]
+    abel
+
+#print axioms grouped_smooth_pulse_clock
+
+/-- Extend the selected field while preserving a neighborhood of its physical pulses. -/
+private theorem funded_global_pulse_material (B₀ : M × ℝ → Arr) {V : Set (M × ℝ)}
+    (opened : IsOpen V) (slab : (Set.univ : Set M) ×ˢ Set.Icc lowerₚ upperₚ ⊆ V)
+    (smoothB : ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B₀ V)
+    (normal : ∀ y∈V, ∀ l, (∀ v,energyColumnOperator (B₀ y l) v ∈ Nrm y.1) ∧ ‖B₀ y l‖=1) :
+    ∃ (Bg : M × ℝ → Arr) (J : Set ℝ), IsOpen J ∧ Set.Icc lowerₚ upperₚ ⊆ J ∧
+      Set.EqOn Bg B₀ ((Set.univ : Set M) ×ˢ J) ∧ ContMDiff IS 𝓘(ℝ,Arr) ∞ Bg ∧
+      let A := fun (l : OldLine n) (y : M × ℝ) => energyColumnOperator (Bg y l)
+      (∀ l,ContMDiff IS 𝓘(ℝ,FourEnergy →L[ℝ] Amb) ∞ (A l)) ∧
+      (∀ y l v,A l y v ∈ Nrm y.1) ∧
+      (∀ y l,seedColumnEnergy (A l y)=(1:ℝ)^2) ∧
+      (∀ q y l v,referenceNormalSprayGlobalFamily (I:=IM) f (Prod.fst : M × ℝ → M)
+        radius₁ radius₁ A q y l v ∈ Nrm y.1) := by
+  obtain ⟨U,J,_,openJ,allU,band,tube⟩ :=
+    generalized_tube_lemma (show IsCompact (Set.univ : Set M) from isCompact_univ)
+      (show IsCompact (Set.Icc lowerₚ upperₚ) from isCompact_Icc) opened slab
+  obtain ⟨clock,clockReg,into,O,openO,bandO,idO⟩ :=
+    grouped_smooth_pulse_clock orderₚ J openJ band
+  let φ : M × ℝ → M × ℝ := fun y => (y.1,clock y.2)
+  have hφ : ContMDiff IS IS ∞ φ :=
+    contMDiff_fst.prodMk (clockReg.contMDiff.comp contMDiff_snd)
+  have inV (y : M × ℝ) : φ y ∈ V := tube ⟨allU (Set.mem_univ y.1),into y.2⟩
+  let Bg : M × ℝ → Arr := B₀ ∘ φ
+  have regB : ContMDiff IS 𝓘(ℝ,Arr) ∞ Bg := smoothB.comp_contMDiff hφ inV
+  have sameB : Set.EqOn Bg B₀ ((Set.univ : Set M) ×ˢ O) := by
+    rintro ⟨x,t⟩ ht
+    change B₀ (x,clock t) = B₀ (x,t)
+    rw [show clock t = t from idO ht.2]
+  let A := fun (l : OldLine n) (y : M × ℝ) => energyColumnOperator (Bg y l)
+  have hA (l : OldLine n) : ContMDiff IS 𝓘(ℝ,FourEnergy →L[ℝ] Amb) ∞ (A l) :=
+    energyColumnOperator.contDiff.contMDiff.comp ((contMDiff_pi_module_iff.mp regB) l)
+  have hn (y : M × ℝ) (l : OldLine n) (v : FourEnergy) : A l y v ∈ Nrm y.1 :=
+    (normal (φ y) (inV y) l).1 v
+  have he (y : M × ℝ) (l : OldLine n) : seedColumnEnergy (A l y)=(1:ℝ)^2 := by
+    have eq := energyColumn_norm_sq ((A l y).toLinearMap)
+    change ‖columnCoordinates (A l y)‖^2=seedColumnEnergy (A l y) at eq
+    rw [show columnCoordinates (A l y)=B₀ (φ y) l from coordinates_operator _,
+      (normal (φ y) (inV y) l).2] at eq
+    exact eq.symm
+  refine ⟨Bg,O,openO,bandO,sameB,regB,hA,hn,he,?_⟩
+  intro q y l v
+  have value : referenceNormalSprayGlobalFamily (I:=IM) f (Prod.fst : M × ℝ → M)
+      radius₁ radius₁ A q y l v =
+      referenceNormalSphereSpray (I:=IM) f (Prod.fst : M × ℝ → M)
+        (radius₁ l) (radius₁ l) (A l) (q l) 1 y v := by
+    with_unfolding_all exact congrFun (LinearMap.coe_toContinuousLinearMap' _) v
+  rw [value]
+  exact referenceNormalSphereSpray_normal (I:=IM) f (Prod.fst : M × ℝ → M)
+    (radius₁ l) (radius₁ l) (A l) (q l) 1 y (hn y l) v
+
+#print axioms funded_global_pulse_material
+
 /-- Read the same complete material column after reindexing its raw parameters. -/
 private theorem native_room_reindexed_spray_column
     (Bg : M × ℝ → Arr)
@@ -2577,6 +2734,59 @@ private theorem native_zero_slice_supplies_grouped_seed
 
 #print axioms native_zero_slice_supplies_grouped_seed
 
+include spray in
+/-- Extend the selected physical field while retaining its rank and original held kernel. -/
+theorem exists_global_physical_pulse_model {V : Set (M × ℝ)}
+    (opened : IsOpen V) (slab : (Set.univ : Set M) ×ˢ Set.Icc lowerₚ upperₚ ⊆ V)
+    (smoothB : ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V)
+    (normal : ∀ y∈V, ∀ l, (∀ v,energyColumnOperator (B y l) v ∈ Nrm y.1) ∧ ‖B y l‖=1) :
+    ∃ (Bg : M × ℝ → Arr) (O : Set ℝ), IsOpen O ∧ Set.Icc lowerₚ upperₚ ⊆ O ∧
+      Set.EqOn Bg B ((Set.univ : Set M) ×ˢ O) ∧ ContMDiff IS 𝓘(ℝ,Arr) ∞ Bg ∧
+      (∀ y l,‖Bg y l‖=1) ∧
+      let A := fun (l : OldLine n) (y : M × ℝ) => energyColumnOperator (Bg y l)
+      ∃ hnA : ∀ y l v,A l y v ∈ Nrm y.1,
+        (∀ l,ContMDiff IS 𝓘(ℝ,FourEnergy →L[ℝ] Amb) ∞ (A l)) ∧
+        (∀ y l,(∑ k : Fin 4, ‖A l y (EuclideanSpace.single k 1)‖^2)=(1:ℝ)^2) ∧
+        (∀ q y l v,referenceNormalSprayGlobalFamily (I:=IM) f (Prod.fst : M × ℝ → M)
+          radius₁ radius₁ A q y l v ∈ Nrm y.1) ∧
+        (∀ y : M × ℝ,y.2∈Set.Icc lowerₚ upperₚ → ∀ l,
+          3≤Module.finrank ℝ (((A l y).codRestrict (Nrm y.1) (hnA y l)).toLinearMap.range)) ∧
+        ∀ p : PaidMark n M lowerₚ upperₚ,
+          let y : M × ℝ := (p.1,(p.2.2:ℝ))
+          Function.Surjective ((originalFourierResidual «D» raw z sf ds p.1
+            (fun l => ((A l y).codRestrict (Nrm p.1) (hnA y l)).toLinearMap) p.2.1).domRestrict
+              (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε p).ker) := by
+  obtain ⟨Bg,O,hO,bandO,agree,regB,hA,hnA,he,hΩ⟩ :=
+    funded_global_pulse_material (f:=f) B opened slab smoothB normal
+  let A := fun (l : OldLine n) (y : M × ℝ) => energyColumnOperator (Bg y l)
+  have unitRaw (y : M × ℝ) (l : OldLine n) : ‖Bg y l‖=1 := by
+    have eq := energyColumn_norm_sq ((A l y).toLinearMap)
+    change ‖columnCoordinates (A l y)‖^2=seedColumnEnergy (A l y) at eq
+    rw [show columnCoordinates (A l y)=Bg y l from coordinates_operator _,he y l] at eq
+    exact (Real.sqrt_sq (norm_nonneg (Bg y l))).symm.trans
+      ((congrArg Real.sqrt eq).trans (Real.sqrt_sq (by norm_num : (0:ℝ)≤1)))
+  have atMark (p : PaidMark n M lowerₚ upperₚ) :
+      let Z := fun l : OldLine n => energyColumnOperator (Bg (p.1,(p.2.2:ℝ)) l)
+      ∃ hZ : ∀ l v,Z l v ∈ Nrm p.1,
+        (∀ l,3≤Module.finrank ℝ (((Z l).codRestrict _ (hZ l)).toLinearMap.range)) ∧
+        Function.Surjective ((originalFourierResidual «D» raw z sf ds p.1
+          (fun l => ((Z l).codRestrict _ (hZ l)).toLinearMap) p.2.1).domRestrict
+            (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε p).ker) := by
+    have hpoint : Bg (p.1,(p.2.2:ℝ))=B (p.1,(p.2.2:ℝ)) :=
+      agree ⟨Set.mem_univ p.1,bandO p.2.2.property⟩
+    rw [hpoint]
+    exact native_zero_slice_supplies_grouped_seed (spray:=spray) p
+  refine ⟨Bg,O,hO,bandO,agree,regB,unitRaw,hnA,hA,he,hΩ,?_,?_⟩
+  · intro y hy l
+    let p : PaidMark n M lowerₚ upperₚ := (y.1,(0:Torus (n/20)),⟨y.2,hy⟩)
+    obtain ⟨_,rank,_⟩ := atMark p
+    exact rank l
+  · intro p
+    obtain ⟨_,_,onto⟩ := atMark p
+    exact onto
+
+#print axioms exists_global_physical_pulse_model
+
 private def native_room_marked_operator
     (mk : PaidMark n M lowerₚ upperₚ)
     (ord : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
@@ -2658,6 +2868,110 @@ private theorem native_funded_model_on_material_mark
 #print axioms native_room_recipe_index
 #print axioms native_room_full_model
 #print axioms native_funded_model_on_material_mark
+
+section GroupedPacketCoreFamily
+
+open CriticalEmbedding.SignedPencils.P03
+
+local notation "coreCols" Bg:arg =>
+  (fun (l : OldLine n) (s₀ : M × ℝ) => energyColumnOperator (Bg s₀ l))
+local notation "CoreMark" => HeldChartMark Model (n/20)
+
+variable {GReg GLab GDon GCopy GS GF : Type*} [Fintype GLab] [Fintype GDon] [Fintype GCopy]
+  [NormedAddCommGroup GS] [InnerProductSpace ℝ GS] [FiniteDimensional ℝ GS]
+  [NormedAddCommGroup GF] [InnerProductSpace ℝ GF] [FiniteDimensional ℝ GF]
+  {q₁ m₁ s₁ v₁ d₁ p₁ : ℕ}
+
+include rawSmooth in
+/-- The smooth grouped packet represents the entire selected material operator. -/
+private theorem native_room_nominal_packet_family
+    (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ)
+    (H₀ : NativeHeldNormalAtlas (V:=CriticalEmbedding.E ((2*n-1)-n))
+      «D» raw z b m ρ θ d ds δ C code lowerₚ upperₚ ε f T)
+    (Bg : M × ℝ → Arr) (sameB : EqOn Bg B ((univ : Set M) ×ˢ Icc lowerₚ upperₚ))
+    (hΩ : ∀ a y l v, referenceNormalSprayGlobalFamily (I:=IM) f Prod.fst radius₁ radius₁
+      (coreCols Bg) a y l v ∈ Nrm y.1)
+    (hA : ∀ l, ContMDiff IS 𝓘(ℝ,FourEnergy →L[ℝ] Amb) ∞ ((coreCols Bg) l))
+    (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hd : ∀ l, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds : ∀ l, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (qG : Fin (Module.finrank ℝ (OldLine n → FourEnergy →L[ℝ] Amb)) → ℝ)
+    (decode : ∀ l, originalSprayRawDecode (OldLine n) (2*n-1) qG l =
+      materialRawDecode (n:=n) q ((sprayLabel n).symm l))
+    (ord : T.ids → Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+    (frame : T.ids → ∀ x : M, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
+    (hframe : ∀ i v, ContMDiffOn IM 𝓘(ℝ,Amb) ∞
+      (fun x => (frame i x (EuclideanSpace.basisFun Rnormal ℝ v)).val)
+      (nativePhysicalFrameWindow (I:=IM) f (H₀.anchor i)))
+    (primal : T.ids → Module.Basis (Fin n) ℝ Model)
+    (terms : ∀ i a (ha : a∈T.K i), nativeFiniteTerminalInputsAt «D» raw z m ρ sf θ d ds
+      b δ C code ε T i a ha (primal i))
+    (selected : ∀ i a, a∈T.K i → nativeExactRegisteredAt (Reg:=GReg) (Lab:=GLab)
+      (Donor:=GDon) (Copy:=GCopy) (S:=GS) (F:=GF)
+      (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+      «D» raw z b m ρ θ d ds δ C code lowerₚ upperₚ ε sf T i (primal i)
+      (nativeFrameFourierRead z f radius₁ radius₁ (coreCols Bg) hΩ (T.center i:M) (frame i)
+        0 (0,qG,a)) a) :
+    ∃ nominal : T.ids → CoreMark → Shape,
+      (∀ i, ContDiffOn ℝ ∞ (nominal i) (T.K i)) ∧
+      (∀ i a, a∈T.K i → Surjective (nominal i a)) ∧
+      ∀ i a (ha : a∈T.K i), nominal i a =
+        fullMarkRead (T.decode i a) (ord i) (frame i (T.decode i a).1) (T.K_point i a ha).1 := by
+  classical
+  choose Ji coord using fun i : T.ids =>
+    native_room_fixed_stress_coordinates (b:=b) material (T.center i:M)
+  have pieces (i : T.ids) :=
+    CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.grouped_full_packet_core
+      (z:=z) (m:=m) (δ:=δ) (C:=C) (lo:=lowerₚ) (hi:=upperₚ) (ε:=ε)
+      (Reg:=GReg) (Lab:=GLab) (Donor:=GDon) (Copy:=GCopy) (S:=GS) (F:=GF)
+      (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+      «D» raw b ρ sf θ d ds code (Ji i) f T H₀ i radius₁ radius₁ (coreCols Bg) hΩ
+      (frame i) (hframe i) hf hi (fun _ _ => zero_lt_one) (fun _ => contMDiff_const)
+      (fun _ => contMDiff_const) hA rawSmooth hd hsf hds solved.2.1 qG (ord i)
+      (primal i) (terms i) (selected i)
+  choose nominal regular onto valAt using pieces
+  refine ⟨nominal,regular,onto,?_⟩
+  intro i a ha
+  let p := T.decode i a
+  let x := p.1
+  let hx : x∈(extChartAt IM (T.center i:M)).source := (T.K_point i a ha).1
+  let pt : M × ℝ := (x,(p.2.2:ℝ))
+  let t₀ := fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 p.2.2
+  let actual := fun l : OldLine n => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
+    orderₚ radius₁ B spray (materialRawDecode q) t₀ l x
+  let g := originalSprayRawDecode (OldLine n) (2*n-1) qG
+  let col := fun l : OldLine n => ((referenceNormalSprayGlobalFamily (I:=IM) f Prod.fst
+    radius₁ radius₁ (coreCols Bg) g pt l).codRestrict _ (hΩ _ _ _)).toLinearMap
+  have rawAt : g = fun l => materialRawDecode (n:=n) q ((sprayLabel n).symm l) := funext decode
+  have colAt : col = fun l => (actual l).toLinearMap := by
+    funext l
+    apply LinearMap.ext
+    intro v
+    apply Subtype.ext
+    have paid := native_room_reindexed_spray_column («D»:=«D») (raw:=raw) (z:=z)
+      (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C)
+      (code:=code) (B:=B) (spray:=spray) (q:=q) Bg sameB p l
+    have same : (Nrm x).subtypeL.comp (actual l) =
+        referenceNormalSprayGlobalFamily (I:=IM) f Prod.fst radius₁ radius₁ (coreCols Bg) g pt l := by
+      rw [rawAt]
+      exact paid
+    exact (congrArg (fun K : FourEnergy →L[ℝ] Amb => K v) same).symm
+  apply ContinuousLinearMap.ext
+  intro σ
+  apply (EuclideanSpace.equiv (Fin qFrame) ℝ).injective
+  funext k
+  have slot := valAt i a ha σ k
+  change nominal i a σ k = completePacketOperator (ord i) (frame i x)
+    (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε p)
+    (originalFourierResidual «D» raw z sf ds x col p.2.1)
+    (originalStressFrame b (T.center i:M) x hx (Ji i σ)) k at slot
+  rw [colAt,coord i x hx σ] at slot
+  exact slot
+
+#print axioms native_room_nominal_packet_family
+
+end GroupedPacketCoreFamily
 
 end ActualFullPolarModel
 
