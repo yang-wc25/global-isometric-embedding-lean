@@ -7745,3 +7745,316 @@ owned-only publication andfullreadback,the same original43-name gate
 may resume onfreshmain. No extra target,query name,Lean file orpublic
 export is added. Only a real successful build plus all executed named
 queries can change the acceptance count.
+
+## Same-source center expansion and D114 service terminal
+
+All 43 MTJ exports remain UNVERIFIED. Original request [7509277062](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7509277062), fixed at 7bf6b2da29f835d82db3679e06af40eeb2f6ea38 with the same target and original43-name order, ended in [service error7509819295](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7509819295) at 07:39:50 UTC. Root read the full terminal comment: lean-builder-3 Colab exec exit1, requests/urllib3 SSLError and connection retries exhausted. The720s field is the command's timeout argument, not evidence of an actual timeout. No receipt.json, build.log, Lean exit or named-query output was returned. This is a service failure; Lean status is UNKNOWN. No own request is pending or retried. Last actual Lean result remains7508189717 -> FAIL7508816366, lake exit1 and no query command.
+
+The work below remains in the original 7506983954 / 7507339408 handoffs and existing MTJ node. It creates no Lean file, new public declaration, claimed node or accepted proof. Every local Lean fragment is UNCOMPILED. Source references use the fixed 7bf sources and unchanged pinned Mathlib.
+
+### Preserve the original moments with a proof-only center cutoff
+
+Fix the actual G, pol, a, t, certificate E : G.Coefficients a t and z : D.domain. Put Lz := (G.mother pol a).atNativeCenter z.1 and T := Lz.toTaylor. The full F_j(x,y) := T.centerAmplitude t j y x retains the actual signed intensity, center-dependent angular law, Jacobian and inverse transport. E must certify this same recursive history; naming bare G does not produce it.
+
+The zero extension of F_j need not be globally smooth: a selected base intensity can have a positive guard term at the boundary of D. A local germ does not establish global smoothness. This is a remaining interface issue, not a verified counterexample to an installed source or the paper. Requiring a finite partition with every mask compactly contained in a proper noncompact D while still summing to one is not a valid general fix.
+
+Choose eta smooth, compactly supported inside D, valued in [0,1], and equal to one near z. Teta changes only T.intensity to eta times that intensity. It is a proof record: the actual positive-width Lz source and its real/imaginary positions remain unchanged. With etaOne on ball(z,r) and hr : 0<r, the following local fragment preserves every moment and coefficient. Integral congruence alone needs no L1 premise.
+
+```lean
+  let Lz := (G.mother pol a).atNativeCenter z.1
+  let T := Lz.toTaylor
+  let Tη : PrimaryTaylorSource (MeanIntensityField A) (↥Kθ) S X :=
+    { T with intensity := fun t' x ↦ η x * T.intensity t' x }
+  have etaNear : η =ᶠ[𝓝 z.1] (fun _ : X ↦ (1 : ℝ)) :=
+    (Metric.ball_mem_nhds z.1 hr).mono (fun _ hx ↦ etaOne hx)
+  have etaAmplitude (j : ℕ) (y x : X) :
+      Tη.centerAmplitude t j y x = η x • T.centerAmplitude t j y x := by
+    change ((η x * T.intensity t x) * T.jacobian x) •
+      (∫ θ, T.kernel j x y θ ∂(T.angularLaw x)) =
+      η x • ((T.intensity t x * T.jacobian x) •
+        (∫ θ, T.kernel j x y θ ∂(T.angularLaw x)))
+    rw [smul_smul, mul_assoc]
+  have etaGerm (j : ℕ) (y : X) :
+      Tη.centerAmplitude t j y =ᶠ[𝓝 T.native] T.centerAmplitude t j y := by
+    change Tη.centerAmplitude t j y =ᶠ[𝓝 z.1] T.centerAmplitude t j y
+    filter_upwards [etaNear] with x hx
+    rw [etaAmplitude, hx, one_smul]
+  have etaMoment (j k : ℕ) : Tη.moment t j k = T.moment t j k := by
+    change T.observe (((k.factorial : ℝ)⁻¹) • ∫ y, iteratedFDeriv ℝ k
+      (Tη.centerAmplitude t j y) T.native (fun _ ↦ -y) ∂T.measure) =
+      T.observe (((k.factorial : ℝ)⁻¹) • ∫ y, iteratedFDeriv ℝ k
+        (T.centerAmplitude t j y) T.native (fun _ ↦ -y) ∂T.measure)
+    apply congrArg (fun h : Cov ↦ T.observe (((k.factorial : ℝ)⁻¹) • h))
+    apply integral_congr_ae
+    exact ae_of_all _ fun y ↦ congrArg (fun B ↦ B (fun _ ↦ -y))
+      (((etaGerm j y).iteratedFDeriv ℝ k).self_of_nhds)
+  have etaCoefficient (k : ℕ) : Tη.coefficient t k = T.coefficient t k := by
+    change (∑ j : Fin (k+1), Tη.moment t j.val (k-j.val)) =
+      ∑ j : Fin (k+1), T.moment t j.val (k-j.val)
+    exact Finset.sum_congr rfl (fun j _ ↦ etaMoment j.val (k-j.val))
+```
+
+### A common plateau radius before choosing the observation point
+
+ChartSmoothing.exists_buffer_cutoff (70-85) gives the range proof as well as an open plateau V and compact support inside U. The existing pattern at 190-199 chooses a thickening radius for the whole compact K. The fixed Mathlib APIs are IsCompact.exists_thickening_subset_open (Thickening:439) and Metric.ball_subset_thickening (:153).
+
+```lean
+  obtain ⟨η, V, sη, compη, suppη, rangeη, openV, innerV, oneV⟩ :=
+    Smoothing.exists_buffer_cutoff hK openU hKU
+  obtain ⟨r, hr, thick⟩ := hK.exists_thickening_subset_open openV innerV
+  have oneBall {z : X} (hz : z ∈ K) :
+      Set.EqOn η (fun _ ↦ (1 : ℝ)) (Metric.ball z r) :=
+    oneV.mono ((Metric.ball_subset_thickening hz r).trans thick)
+```
+
+Here hK is compactness, openU is openness and hKU is K subset U. The same eta and r are chosen before z in K and before d; K may be empty. NativeMaterialBuffer's constructor at NativePrimaryMaterialFamily:42-55 discards the returned range proof, so an arbitrary buffer does not supply it automatically. If later domains D_p vary, this common construction still needs a fixed U with K subset U subset D_p.domain for every allowed p. Separate containments of K in each D_p do not give a uniform positive r.
+
+### Obtain the original diagonal L1 and the cutoff mixed rows
+
+AngularGaussianSourceRows.material_centerAmplitude_eq (:633) identifies F_j inside D with the existing jointly smooth angular model; outside D its original siteIntensity is zero. Thus F_j has an exact indicator representation. Composing it with y |-> (z-d*y,y) gives measurability of the actual diagonal. A value bound alone would not give measurability.
+
+exists_material_centerAmplitude_rows (:697-711), at v=1 and N=0, supplies B_j>=0 and a Gaussian value bound. MaterialIntegralRows.bound (MaterialNormalPosition:37) says: for almost every y, for every x in D. This common almost-everywhere set permits the substitution x=z-d*y; a separate almost-everywhere set for each fixed x would not. Outside D the value is zero. Gaussian domination then proves original diagonal L1, before any integral_sub or finite integral linearity.
+
+SpatialPrimaryQuadrature.windowedOriginalTensor (:1015) and exists_windowedOriginalTensor_mixed_rows (:1022-1028) give H_j(x,y)=eta(x)*F_j(x,y) globally smooth, with all joint derivatives through a chosen N bounded by A_j*exp(-cCut_j*norm(y)^2), including the cutoff transition. Set c_j=min(cFloor/2,cCut_j)>0; do not forget that the original floor was already halved.
+
+### Full local center cutoff tail arithmetic
+
+For j<=q set m=q+1-j. On the plateau the error is zero. Outside it, r<=d*norm(y), and 0<=eta<=1 gives abs(1-eta)<=1, with no extra factor2. Therefore the weighted row difference is bounded by d^(q+1)*(B_j/r^m)*norm(y)^m*exp(-c_j*norm(y)^2). GaussianGrowingTail.absorb_gaussian_power (:36-38) uses M_m(c)=m!*exp(1+1/(2*c)), leaving decay c/2.
+
+Context for this complete local fragment: hd : 0<d, hr : 0<r, hc : 0<c, hj : j<=q, rng : forall x, eta x in Icc 0 1, oneη on ball(z,r), and raw bounding this same Fj at z-d*y.
+
+```lean
+  let m : ℕ := q + 1 - j
+  let x := z - d • y
+  let v := Fj x y
+  let g := Real.exp (-c * ‖y‖^2)
+  have hg : 0 < g := Real.exp_pos _
+  have hv : ‖v‖ ≤ B * g := raw
+  have hB : 0 ≤ B := by
+    by_contra! neg
+    exact (not_lt_of_ge ((norm_nonneg v).trans hv)) (mul_neg_of_neg_of_pos neg hg)
+  have jm : j + m = q + 1 := by dsimp only [m]; omega
+  have distance : dist x z = d * ‖y‖ := by
+    have sub : x - z = -(d • y) := by dsimp only [x]; abel
+    rw [dist_eq_norm, sub, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos hd]
+  have cutBound : d^j * ‖v - η x • v‖ ≤
+      d^(q+1) * (B / r^m) * ‖y‖^m * g := by
+    by_cases hit : x ∈ Metric.ball z r
+    · have h1 : η x = 1 := oneη hit
+      rw [h1, one_smul, sub_self, norm_zero, mul_zero]
+      exact mul_nonneg (mul_nonneg (mul_nonneg (pow_nonneg hd.le _)
+        (div_nonneg hB (pow_pos hr _).le)) (pow_nonneg (norm_nonneg y) _)) hg.le
+    · have reach : r ≤ d * ‖y‖ := by
+        rw [← distance]
+        exact le_of_not_gt (fun h => hit (Metric.mem_ball.mpr h))
+      have powers : d^j ≤ d^(q+1) * ‖y‖^m / r^m := by
+        apply (le_div_iff₀ (pow_pos hr m)).mpr
+        calc
+          d^j * r^m ≤ d^j * (d * ‖y‖)^m :=
+            mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr.le reach m) (pow_nonneg hd.le _)
+          _ = d^(q+1) * ‖y‖^m := by rw [mul_pow, ← mul_assoc, ← pow_add, jm]
+      have diff : v - η x • v = (1 - η x) • v := by rw [sub_smul, one_smul]
+      have size : ‖v - η x • v‖ ≤ ‖v‖ := by
+        rw [diff, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr (rng x).2)]
+        exact mul_le_of_le_one_left (norm_nonneg v) (by linarith [(rng x).1])
+      calc
+        _ ≤ d^j * (B * g) := mul_le_mul_of_nonneg_left (size.trans hv) (pow_nonneg hd.le _)
+        _ ≤ (d^(q+1) * ‖y‖^m / r^m) * (B * g) :=
+          mul_le_mul_of_nonneg_right powers (mul_nonneg hB hg.le)
+        _ = _ := by simp only [div_eq_mul_inv]; ring
+  let Mpow := (m.factorial : ℝ) * Real.exp (1 + 1 / (2 * c))
+  have pay : ‖y‖^m * g ≤ Mpow * Real.exp (-(c/2) * ‖y‖^2) := by
+    calc
+      ‖y‖^m * g ≤ (1 + ‖y‖)^m * g :=
+        mul_le_mul_of_nonneg_right
+          (pow_le_pow_left₀ (norm_nonneg y) (by linarith : ‖y‖ ≤ 1 + ‖y‖) m) hg.le
+      _ ≤ _ := GaussianPrimary.absorb_gaussian_power m hc ‖y‖ (norm_nonneg y)
+  have cutGaussian : d^j * ‖v - η x • v‖ ≤ d^(q+1) * (B / r^m) *
+      (Mpow * Real.exp (-(c/2) * ‖y‖^2)) := by
+    calc
+      _ ≤ d^(q+1) * (B / r^m) * ‖y‖^m * g := cutBound
+      _ = (d^(q+1) * (B / r^m)) * (‖y‖^m * g) := mul_assoc _ _ _
+      _ ≤ _ := mul_le_mul_of_nonneg_left pay
+        (mul_nonneg (pow_nonneg hd.le _) (div_nonneg hB (pow_pos hr _).le))
+```
+
+No step divides by norm(y). For q=0, m=1. For n=0, y=0 and the center path is constant, so the center cutoff error is zero. No orientation or nonempty-manifold hypothesis is added.
+
+### Compose the three estimates with the actual center theorem
+
+Apply MaterialTaylorTube.PrimaryTaylorSource.centerOperator_remainder (:517-547) to Teta, with the exact order:
+
+```lean
+  have centerPaid := Tη.centerOperator_remainder t q hcap
+    major majorInt smooth directional diagonalInt nativeCoeffInt
+  have atWidth := centerPaid d ⟨hd.le, hdCap⟩
+```
+
+hcap is positivity of the physical width cap, distinct from the plateau radius r. For m=q+1-j the full path is (z,y)+s*(-y,0), and its direction has norm norm(y). Use major_j=A_j*M_m(c_j)*exp(-(c_j/2)*norm(y)^2), integrable by GaussianGrowingTail.integrable_floor_gaussian (:149). The mixed rows supply smoothness, diagonal L1, and native coefficient L1. Each lower k<=q-j requires its own M_k(c_j), not an unjustified common absorption constant. AngularGaussianSourceRows:751-755 also supplies signed_offset_integrable when its actual rows are used.
+
+The theorem's denominator is (q-j)!=(m-1)!, not m!. Exact etaCoefficient gives the original polynomial. Compare the original and cutoff center polynomials using both diagonal L1 proofs and one T.observe. Finally combine the original angular segment at MaterialTaylorTube:643-677. Do not invoke the entire theorem at :617 while its uncut whole-space smoothness input is missing.
+
+```text
+norm(T.observe) * ( integral(envelope) / q!
+  + sum_{j<=q} ( B_j / r^(q+1-j) + A_j / (q-j)! )
+      * M_(q+1-j)(c_j) * I(c_j/2) )
+I(c) := integral_y exp(-c*norm(y)^2) d(Lz.nativeMeasure)
+```
+
+This price multiplies d^(q+1). It is the sum of original angular error, original-minus-cutoff center error, and cutoff center Taylor error. The actual physical family is unchanged. The center masks, conditional law and Jacobian remain inside the derivatives of the original coefficients.
+
+The genuine same-source angular remainder, density bound, integrable envelope and physicalAmplitude measurability remain real inputs. The earlier 160-line hm and 39-line sourceInt fragments are instantiated to Lz. Original diagonal L1 above supplies their center-integrability input without assuming sourceInt circularly. This source-only construction does not yet purchase uniform early history prices or paid observer derivative rows.
+
+### Use original cut-to-resolved values without differentiating the radius
+
+GaussianSourcePlan (GaussianSourcePlacement:250-267) supplies a nonzero radius and a small d/radius ratio. These generic fields alone do not supply a d^(q+1) cutoff-tail price. PhysicalSpatialParameterElection.exists_late_sampling_orders (:272), exists_paper_sampling_orders (:299) and exists_spatial_cutoff_cap (:312) already choose rho=h^beta and the original two bands d=sqrt(h^x). Choosing N with (q+1)*(blockExponent r+2*beta)/2 < N*beta gives rho^N<=d^(q+1) for both bands when 0<h<=1.
+
+The actual G.radius a d must equal this selected rho. For a fixed band x, rho(d)=d^(2*beta/x) gives the identity; one label cannot silently change its radius function between bands. SpatialMaterialRows.growingMaterial_eq_selected (:897) keeps the same p=G.radius a d, while PhysicalSpatialPrimaryBudgets.spatial_raw_prices (:658) uses rho=L.amplitude^nu. The required equality is a real construction constraint.
+
+A closer same-source supplier than the generic scalar receiver is GaussianGrowingTail.MaterialPrimarySource.growing_window_continuum_tail (:837-859). It uses the original shifted center, siteLaw, signed intensity times Jacobian, nativeMeasure=volume, and transported bilinear slot. It bounds the absolute double-integral difference between the actual cutoff kernel and the same positive-width uncut mark by h^(N*nu)*B*charge. It never differentiates rho. GaussianSourcePlacement.original_growing_placement (:351-362) identifies the actual selected pair of position fields, observation and mark weight; the original materialFromEnergy provides these identities on its real tube.
+
+For the same E, the needed density-mass bound can be bought from existing zero-width data. Bound abs(E.density) by B0 on compact Ktheta times {0} times E.compactCenters. E.certified at width zero, mother_law and nonnegative withDensity weights give abs(tau*J)*siteLaw.real(univ)=integral abs(E.density) <= B0*law0.real(univ) in D; outside D, tau=0. This does not establish the separate positive-width mark membership or outer measurability.
+
+AngularGaussianSourceRows.materialAngularIntegrand (:422) is the original signed integral of resolved. materialAngularIntegrand_eq (:453) identifies the complete covector, exists_materialAngular_rows (:500) gives its joint derivative rows, and material_centerAmplitude_eq (:633) identifies the actual zero-width coefficients. Apply pure-width Taylor to this uncut integrand only when the whole [0,d] times {x} stays in the same realization window and positive compact parameter body. Combine this with cut-to-resolved values; no derivative of rho is required.
+
+E.floor (SpatialMaterialRows:581) initially states only zero-width coercivity. Smoothness and compactness of its raw damping can extend that lower bound to a small width slab, but actual marks/certified identities still need membership in E.buffer. coefficientsOfGrowing (:1017, buffer at1032) has buffer=univ times D.domain. Generic E does not. NativeSelectedMeanCoefficients.of_unit (:372-393) preserves unit.buffer; selectedCoefficients_same_mark (:432-439) preserves it again. A selected certificate inherits the full-width buffer only if its actual unit certificate came from that constructor.
+
+### Recover full covectors from the true ordered slots
+
+The growing-tail statement prices each scalar bilinear slot. The following finite-column argument keeps all ordered slots and the original inverse transport. Use Slots := (Fin n times Fin n) -> real and L equal to the original Lz.
+
+```lean
+  classical
+  let T : Slots →L[ℝ] Cov :=
+    L.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let col (i : Fin n × Fin n) : ℝ := ‖T (Pi.single i 1)‖
+  have recover (k : Cov) : T (D.nativeSlotMap (L.transport k)) = k := by
+    change L.transport.symm (D.ofNativeSlots (D.nativeSlotMap (L.transport k))) = k
+    rw [D.ofNativeSlots_read, L.transport.symm_apply_apply]
+  have gap (k r : Cov) (s₀ : Slots) (hr : r = T s₀) :
+      k - r = T (D.nativeSlotMap (L.transport k) - s₀) := by
+    calc
+      k - r = T (D.nativeSlotMap (L.transport k)) - T s₀ :=
+        congrArg₂ (fun u v : Cov ↦ u-v) (recover k).symm hr
+      _ = _ := (map_sub T _ _).symm
+  have byColumn (s : Slots) : ‖T s‖ ≤ ∑ i, col i * |s i| := by
+    have expand : T s = ∑ i, s i • T (Pi.single i 1) := by
+      simpa only [map_sum, map_smul] using congrArg T (pi_eq_sum_univ' s)
+    rw [expand]
+    apply (norm_sum_le _ _).trans
+    apply Finset.sum_le_sum
+    intro i _
+    exact le_of_eq (by rw [norm_smul, Real.norm_eq_abs]; exact mul_comm _ _)
+```
+
+Here s0 is the actual uncut positive-width slot function, and hr must come from the original materialFromEnergy resolved formula at an active center. The uncut chartAmplitude at radius rho equals the zero-cutoff chartAmplitude as a whole function, using the original cutoff plateau at zero. An arbitrary GrowingGaussianPlacement does not identify L.resolved on a whole positive-width interval. Do not replace this proof by nativeSlotMap(ofNativeSlots s0)=s0: the available ofNativeSlots_read goes in the opposite direction and suffices for recover above.
+
+The columns give norm(K-R)<=sum_i norm(T(Pi.single i 1))*abs(slotGap_i). This is pointwise and needs no integrability; n=0 is an empty finite sum and the existing recover identity forces the actual covector to vanish. To integrate, separately prove inner and outer measurability and L1, then use real Bochner integral_sub and finite sums. The absolute slot estimates can dominate the gap and establish its L1, but do not by themselves establish L1 of both K and R for a split of their integrals. The pattern already appears in AngularGaussianSourceRows.gaussianTensorRead_price (:345-367).
+
+NativeCutReceiverTail.exists_measured_cut_receiver (:916-944) remains a separate reusable fixed-(i,l) estimate C*((d/r)^(q+1)+rho^N)*mass. Its r is a positive lower bound on a width ratio b, not the auxiliary plateau radius. It uses fixed finite law/key, native Haar measure, z+d*Y and a normalized-history Taylor direction. Equating that receiver with C's center-varying law, actual history and full covector still needs a proved adapter.
+
+The original proof and reuse agents independently checked these signatures and boundaries, and root read the original center, growing-tail, angular and election sources. None of these local fragments was executed in Lean. Earlier22 accepted nodes remain unchanged; all43 MTJ exports, exact Theorem1, unconditional PrescribedMetricTarget and the full build remain OPEN.
+
+### Complete positive-width damping and signed fiber fragments
+
+The following local damping-slab proof uses only the existing E.floor, smooth raw damping and compact angle/center sets. Par is the same nested parameter product. The product metric gives dist((theta,(d,x)),(theta,(0,x)))=abs(d). The available le_opNorm₂ is at Mathlib Analysis/Normed/Operator/Bilinear:71. Closed thickening APIs are Thickening:201 and426. No norm(y) division or nonempty sphere is used.
+
+```lean
+  have dampingSlab : ∃ ε : ℝ, 0 < ε ∧ ∃ c' : ℝ, 0 < c' ∧
+      ∀ θ ∈ Kθ, ∀ d ∈ Set.Icc (-ε) ε, ∀ x ∈ E.compactCenters, ∀ y : X,
+        c' * ‖y‖ ^ 2 ≤ (E.raw (θ,(d,x))).damping y y := by
+    obtain ⟨c, hc, base⟩ := E.floor
+    let K₀ : Set Par := Kθ ×ˢ ({(0:ℝ)} ×ˢ E.compactCenters)
+    let p₀ : Par → Par := fun p ↦ (p.1, ((0:ℝ),p.2.2))
+    let Q : Par → X →L[ℝ] X →L[ℝ] ℝ := fun p ↦ (E.raw p).damping
+    let gap : Par → X →L[ℝ] X →L[ℝ] ℝ := fun p ↦ Q (p₀ p) - Q p
+    let U : Set Par := {p | ‖gap p‖ < c/2}
+    have compact₀ : IsCompact K₀ :=
+      G.compactAngle.prod (isCompact_singleton.prod E.compact)
+    have cp : Continuous p₀ :=
+      continuous_fst.prodMk (continuous_const.prodMk (continuous_snd.comp continuous_snd))
+    have cq : Continuous Q := E.smooth.damping.continuous
+    have openU : IsOpen U :=
+      isOpen_lt ((cq.comp cp).sub cq).norm continuous_const
+    have inside₀ : K₀ ⊆ U := by
+      rintro ⟨θ,d,x⟩ ⟨_,hd,_⟩
+      have hz : d = 0 := hd
+      subst d
+      change ‖Q (θ,(0,x)) - Q (θ,(0,x))‖ < c/2
+      simpa only [sub_self,norm_zero] using (half_pos hc)
+    obtain ⟨ε,hε,thick⟩ := compact₀.exists_cthickening_subset_open openU inside₀
+    refine ⟨ε,hε,c/2,half_pos hc,?_⟩
+    intro θ hθ d hd x hx y
+    let p : Par := (θ,(d,x))
+    have hp₀ : p₀ p ∈ K₀ := ⟨hθ,Set.mem_singleton _,hx⟩
+    have distance : dist p (p₀ p) = |d| := by
+      change max (dist θ θ) (max (dist d 0) (dist x x)) = |d|
+      simp only [dist_self,Real.dist_eq,sub_zero,max_eq_left (abs_nonneg d),
+        max_eq_right (abs_nonneg d)]
+    have hdist : dist p (p₀ p) ≤ ε := distance.trans_le (abs_le.mpr hd)
+    have small : ‖gap p‖ < c/2 :=
+      thick (Metric.mem_cthickening_of_dist_le p (p₀ p) ε K₀ hp₀ hdist)
+    have err : Q (p₀ p) y y - Q p y y ≤ (c/2)*‖y‖^2 := calc
+      _ ≤ |Q (p₀ p) y y - Q p y y| := le_abs_self _
+      _ = ‖(gap p) y y‖ := (Real.norm_eq_abs _).symm
+      _ ≤ ‖gap p‖ * ‖y‖ * ‖y‖ := (gap p).le_opNorm₂ y y
+      _ = ‖gap p‖ * ‖y‖^2 := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right small.le (sq_nonneg _)
+    have lower : c*‖y‖^2 ≤ Q (p₀ p) y y := base (p₀ p) hp₀ y
+    change (c/2)*‖y‖^2 ≤ Q p y y
+    linarith only [lower,err]
+```
+
+This supplies coercivity of the raw model on a common small-width slab, independently of E.buffer. It does not prove that actual positive-width marks equal that model. If the actual unit certificate has unitWide a : (unit a).buffer=univ times D.domain, the original recursive selection preserves that fact:
+
+```lean
+  have selectedWide (a : I) : (G.selectedCoefficients unit geometry q C H sH a).buffer =
+      Set.univ ×ˢ D.domain :=
+    (G.selectedCoefficients_same_mark unit geometry q C H sH a).2.1.trans (unitWide a)
+  have segment (a : I) (d : ℝ) {x : X} (hx : x ∈ D.domain) :
+      (d,x) ∈ (G.selectedCoefficients unit geometry q C H sH a).buffer := by
+    rw [selectedWide a]
+    exact ⟨Set.mem_univ d,hx⟩
+```
+
+When unit is actually coefficientsOfGrowing, unitWide is the constructor's rfl field at SpatialMaterialRows:1032. Otherwise it remains an input whose provenance must be shown. For a compact actual material-center set K inside D, E.centers and E.openBuffer also give a small common width slab inside E.buffer by the same thickening argument. A compact observation set is not interchangeable with that material-center set: z-d*y may leave it.
+
+For the signed gap, let mu_y=L.siteLaw(shiftedCenter y d), w(y)=original signed intensity times Jacobian, Delta=K-R, eps_i be the signed slot difference and p_i(y)=abs(w(y))*integral abs(eps_i(y,theta)) in mu_y. With the actual fiber L1 and signed measurability inputs, the complete local estimate is:
+
+```lean
+  have fiber (y : X) (ri : ∀ i, Integrable (fun θ ↦ |eps i y θ|) (μy y))
+      (meas : AEStronglyMeasurable (Δ y) (μy y))
+      (bd : ∀ᵐ θ ∂(μy y), ‖Δ y θ‖ ≤ ∑ i, col i * |eps i y θ|) :
+      Integrable (Δ y) (μy y) ∧
+        ‖w y • (∫ θ, Δ y θ ∂(μy y))‖ ≤ ∑ i, col i * p i y := by
+    have dom := integrable_finsetSum (Finset.univ : Finset (Fin n × Fin n))
+      (fun i _ ↦ (ri i).const_mul (col i))
+    refine ⟨dom.mono' meas bd, ?_⟩
+    rw [norm_smul, Real.norm_eq_abs]
+    calc
+      _ ≤ |w y| * (∫ θ, ∑ i, col i * |eps i y θ| ∂(μy y)) :=
+        mul_le_mul_of_nonneg_left (norm_integral_le_of_norm_le dom bd) (abs_nonneg _)
+      _ = _ := by
+        rw [integral_finsetSum _ (fun i _ ↦ (ri i).const_mul (col i))]
+        simp_rw [integral_const_mul]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        exact mul_left_comm _ _ _
+```
+
+Each GrowingTail scalar conclusion supplies L1 and the fee for p_i, but not signed outer measurability. Let out(y)=w(y) times integral Delta in mu_y. Given its actual AESM, finite column domination supplies its L1 and bounds norm(integral out) by sum_i col_i*(h^(N*nu)*B*charge_i). There is no exchange of the two measures. Fiber L1 can itself follow from signed slot AESM, the finite angular law and the pointwise Gaussian bound. To identify this with two original integrals, establish one original side's L1 at each level, recover the other from the gap, and only then apply integral_sub. Zero weights need no positivity assumption; empty slots are allowed.
+
+These are complete local source candidates, not executed Lean proofs. The original service terminal adds no accepted node and does not alter the last real Lean failure.
+
+### Independent review and signed outer measurability
+
+The original audit agent independently confirmed the raw damping slab and the separation from the actual buffer. An open buffer can contain every (0,x) for x in D without containing one common width strip over D: take D=(0,1) and abs(d)<x*(1-x). Thus the damping extension does not authorize a uniform mark identity. The audit also checked MaterialTargetJets.Coefficients.of_unitIntensity (:446-491): it keeps E1.buffer, raw, marks and compactCenters and changes only density. The full-width buffer propagates when the actual unit source was coefficientsOfGrowing.
+
+The signed outer gap's measurability need not be added as a finished-result hypothesis. At fixed 0<d<=plan.cap, set x(y)=z-d*y and U=x^-1(D.domain). Reweight the original law once, using mother_law and E.certified at width zero. The resulting integrand in the fixed finite G.law0 is E.density(theta,(0,x)) times T(s_rho-s_0). Both slot functions use the same original mark at positive width (d,x); the0 in s_0 is only the cutoff parameter. mark.weight is already inside both slots.
+
+When the actual active centers with tau(x)!=0 satisfy (d,x) in E.buffer, E.marks supplies a jointly measurable E.raw model for both slots. At tau=0, E.certified makes the weighted contribution zero. Integral measurability then follows under the fixed law. The analogous model abs(E.density)*abs(slotGap_i) supplies each absolute outer row's measurability as well. Under a weaker signed angular-AESM input, the earlier completion/Caratheodory construction remains usable. Mere membership of mark values in a compact set is not a measurability proof.
+
+For the difference alone, plateau_slot (GaussianSourcePlacement:436-447) makes it zero where norm(rho*y)<1. Only the remaining active, nonzero-weight region needs positive-width angular matching. This reduction does not establish separate L1 for both original terms. Their L1 must still be obtained before subtracting integrals.
+
+The actual power-radius schedule has rho>0. A generic plan only asserts rho!=0. Replacing a negative rho by abs(rho) without reflecting the original cutoff is invalid. A generic signed-radius adapter could use chi(-v) for the negative branch and preserve its smoothness, compact support and unit-ball plateau, but it would still owe the true abs(rho)^N versus d^(q+1) comparison. The present handoff uses the actual positive schedule.
