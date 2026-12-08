@@ -2,7 +2,7 @@
 
 ## Current verified boundary
 
-Canonical MTJ44 remains UNVERIFIED. This commit repairs only two existing proof bodies: explicit Filter.inter_mem for the same three neighborhoods and Filter.mem_of_superset for the same inverse-chart germ. All44 public declarations, imports, options and witnesses remain unchanged; no new native request has been made for the repaired source. Last own request7519697041 at1fbd/old86d87585 ended in SERVICE ERROR7520030299, outer timeout720 with Lean/query execution UNKNOWN and no archived run at d3d7f6ff. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,0/43queries. Separate late external FAIL7520434090/7520437713 are normal old-source runs, not MTJ results. Earlier22 acceptances and30nodes frozen. Source-level807 adoption and foreign repair candidates remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.
+Canonical MTJ44 remains UNVERIFIED at source commit8d1426163db107eaa4c102b6ed2ba46af9226352 (blob08a9397477dda69379c085ce348055efaf26f198). The two neighborhood proof-body repairs preserve all44 public declarations, imports, options and witnesses; they have no native request. Last own request7519697041 at1fbd/old86d87585 has SERVICE ERROR7520030299: outer timeout720, Lean/query execution UNKNOWN, with no normal result in the read-through of Issue2 updates to15:17:58Z. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1 and0/43queries. Late external Mainline7519426853 now has normal FAIL7520910448: twelve upstream modules, lake285.42s/1, no query step and no MTJ entry. Separate Inventory7519875712->PASS7520665470 has three actual full-type/standard-three-axiom queries; its target was Replayed and it does not accept MTJ. Earlier22 acceptances and30nodes remain frozen. Latest reviewed mathematical source8135dc661ec9194ee951d2dbb9c86a3731d46c5a is on main; the same-field values, velocities, observation prices and room-flattened mean assemblies remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.
 
 Current owned writes are exactly CriticalEmbedding/Endpoint/MaterialTargetJets.lean, CriticalEmbedding/ThirdBatch09/README.md and CriticalEmbedding/ThirdBatch09/dependencies.json. Older local blueprint/reuse/audit notes are historical; they are not extra current write claims. This window refines the existing shared DAG under the current Phase2.5 build-first directive and preserves all original owners.
 
@@ -13687,3 +13687,351 @@ The paper at pin60a95780, lines3195–3249, chooses the late Taylor/cubature ord
 At the earlier b70 pin, the remaining supply was the initial installation: firstMeasuredFeedbackOrder capped its first state at the former quartic order. The911ad actual first-quartic use is now paid as described above; an additional higher mixed-order request still needs its real extra purchase. The existing exists_correctionOrder_block, exists_correctionOrder_blockFamily_with_first and exists_prepaid_physicalCorrectionOrderClass can choose the new orders before firstCap/initial/h0 while preserving physical block.grade, epsilon, comparison and velocity fields. OriginalInstalledPositiveRows supplies actual high jets of the same installed F at the same terminal width; choose the shape purchase large enough before that installation. The whole original high-order receipt and first entry must be carried into the same run. Later positive block caps can preserve the original h0 only after this first purchase is complete.
 
 At the earlier b70 pin, these receiver fragments did not move a held-dependent gamma before held. The911ad first weak-book, tested-ground and early-entry suppliers above now provide that source-level route. The remaining obligation is their application to the same actually installed run and returned R/E0, together with preserving the strong all-stage receipt; it is not a need to re-prove the old generic numerical history. ExactTheorem1, the unconditional PrescribedMetricTarget and the whole-repository native build remain OPEN. Original three direct agents continue; no new files, branches, runtimes, automation, descendants or accepted nodes are introduced by this handoff.
+
+
+## Late Mainline failures and exact P04 proof handoff
+
+The normal [Mainline receipt7520910448](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7520910448), for request7519426853 at1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5, supersedes that ticket's earlier service-error-only knowledge. Root and the original audit agent read the complete 27952-line build log and receipt at [43b1ebb2/runs/20261208-145150-c7519426853](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/43b1ebb293188f886f4451ed4624ea2902785fd4/runs/20261208-145150-c7519426853). Lake exits1 after285.42s; total323.0s; the sole step is the build. Its three queries were not run. There is no MaterialTargetJets occurrence. The actual failed modules are ReferenceWeightEndpoint, NativeCoefficientInventory, PhysicalShapeSpectralTime, PhysicalTerminalEntry, RewrittenMasterRows, PhysicalIntegerPriceBudget, MovingOrdinaryHost, MeanModeAssembly, FourPointRealCubicCharts, HardyDivisibility, PhysicalCarrierGeometry and ReferenceNormalSectionApproximation. Inventory subsequently has its separate normal PASS; Rows and ReferenceNormal source repairs retain their original owners and need their own later gates.
+
+The independent [Inventory receipt7520665470](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7520665470), fixedc71a275aecc0d77c12ad6e1860ceeed5e95b7231, is fully checked at [e5a4e2d4/runs/20261208-144742-c7519875712](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/e5a4e2d48fb450598efa3d18abe5afb4e939a5ab/runs/20261208-144742-c7519875712). Lake4.00s/0 uses the Replayed target; the independent query step5.93s/0 prints the complete types and same-name axiom lists for FlagStarRows.integer_named_primary, exists_native_inventory and NativeInventory.elect_in_material_region. Each list is precisely propext, Classical.choice, Quot.sound. Scans and overlays are empty. This is foreign-source evidence, not an increase to this window's accepted22.
+
+All foreign fixes below stay with the original owners and the [existing TB07 handoff7508050898](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7508050898). The same actual roots in ReferenceWeightEndpoint, PhysicalIntegerPriceBudget, PhysicalCarrierGeometry and HardyDivisibility were independently checked; no duplicate claim or new build ticket is created. PhysicalIntegerPriceBudget:115 has a further static clarification after the14 lexical repairs: use `(add_le_add (mul_le_mul_of_nonneg_right unit (mul_nonneg hCT hu)) (le_refl (Cnor*u))) hfast` so the same constant remains on the right. This was not an independent parsed native error;99/353/587 are first rechecked after their upstream corrections.
+
+The following is a complete proof-body handoff for the existing P04 files, both byte-identical at tested1fbd and reviewed0e7d. Commit6b513c changes only the three coefficient modules. PhysicalShapeSpectralTime blobb9b7ed69 and MovingOrdinaryHost blobeaccf894 are not changed by this window. The seven replacements reverse exactly to the original texts. All public heads, physical choices, guards, widths and budget options are unchanged; every replacement is UNCOMPILED.
+
+### PhysicalShapeSpectralTime
+
+Replace the original proof at137–140. Type the same geometric map before composition; rewrite the center only in the guard-neighborhood fact.
+
+```lean
+    have rawSmooth : ContDiffAt ℝ ∞ (fun w : G => u + D (p w)) (cut (o,0)) :=
+      hg.self_of_nhds.2.1
+    have smoothξ : ContDiffAt ℝ ∞ ξ (o,0) :=
+      rawSmooth.comp (o,0) hcut.contDiffAt
+    have hbase : ξ (o,0) = u := (hcenter 0).1
+    have guardAt : guard ∈ 𝓝 (ξ (o,0)) := by
+      rw [hbase]
+      exact hguard
+    exact smoothξ.continuousAt.tendsto.eventually guardAt
+```
+
+At165 unfold the actual two-slot table through fullShapeJetTableFor.
+
+```lean
+    simpa only [tab,fullShapeJetTable,fullShapeJetTableFor,hq,o] using ht
+```
+
+Replace the right-endpoint proof at202–203. Name the value identity before using the same endpoint continuity.
+
+```lean
+  have hright : ∀ᶠ y in 𝓝 o, quadraticSurd q+η < ratio (y,R) := by
+    have value₀ : ratio (o,t₀) = quadraticSurd q := hvalue
+    have right₀ : quadraticSurd q + η < ratio (o,R) := calc
+      quadraticSurd q + η = ratio (o,t₀) + η :=
+        congrArg (fun v : ℝ => v+η) value₀.symm
+      _ < _ := hhi
+    have cr : ContinuousAt (fun y : J × ℝ => ratio (y,R)) o := hRs
+    have upper : Ioi (quadraticSurd q + η) ∈ 𝓝 (ratio (o,R)) := Ioi_mem_nhds right₀
+    exact cr.tendsto.eventually upper
+```
+
+At206 make the four original events one explicit set member of the neighborhood. The later hsmall result keeps the same four conjuncts.
+
+```lean
+  let win : Set (J × ℝ) := {y | W y ∧ ratio (y,L)+η < quadraticSurd q ∧
+    quadraticSurd q+η < ratio (y,R) ∧ τ y ∈ Ioo L R}
+  have nwin : win ∈ 𝓝 o := hW.and (hleft.and (hright.and hτnear))
+  obtain ⟨E',hE',hsmall⟩ := Metric.mem_nhds_iff.mp nwin
+```
+
+
+### MovingOrdinaryHost
+
+Replace43–44 after the existing h1 and h2. Fix both pulled-back smoothness neighborhoods explicitly.
+
+```lean
+    have hsSrc : ∀ᶠ q in 𝓝 (src (o,(0:A))), ContDiffAt ℝ ∞ S q := by
+      simpa only [hsrc₀] using (show ∀ᶠ q in 𝓝 o, ContDiffAt ℝ ∞ S q from hs)
+    have hsRef : ∀ᶠ q in 𝓝 (ref (o,(0:A))), ContDiffAt ℝ ∞ S q := by
+      simpa only [href₀] using (show ∀ᶠ q in 𝓝 o, ContDiffAt ℝ ∞ S q from hs)
+    filter_upwards [h1.tendsto.eventually hsSrc,h2.tendsto.eventually hsRef] with z hS hR
+    exact (ContDiffAt.comp (f := src) (g := S) z hS hsrc.contDiffAt).sub
+      (ContDiffAt.comp (f := ref) (g := S) z hR href.contDiffAt)
+```
+
+Replace75 using the actual right product insertion, whose derivative is exactly the inr in Dθ.
+
+```lean
+    HasFDerivAt.comp (f := fun p : P => (z.1,p)) (g := θ) z.2
+      (h.differentiableAt (by simp)).hasFDerivAt
+      (hasFDerivAt_prodMk_right (𝕜 := ℝ) z.1 z.2)
+```
+
+Replace117–118 with the same shapeTrivializedPencil composition and its explicit domain and codomain.
+
+```lean
+  have hF : ∀ᶠ z in 𝓝 (C₀,p₀), ContDiffAt ℝ ∞ F z := by
+    filter_upwards [hshape] with z hz
+    exact ContDiffAt.comp
+      (f := fun w : (S →L[ℝ] N) × P => (w.1,u w.2))
+      (g := fun w : (S →L[ℝ] N) × StrongDual ℝ V =>
+        shapeTrivializedPencil j C₀ w.1 w.2)
+      z (shapeTrivializedPencil_smooth j C₀ z.1 hz (u z.2))
+      (contDiffAt_fst.prodMk
+        (ContDiffAt.comp (f := Prod.snd) (g := u) z hu.contDiffAt contDiffAt_snd))
+```
+
+
+### Latest source adoption and the remaining joint-sampling input
+
+Main6b513c049a27557c604487d31685eb97dc4dc268 adopts the actual spatial count loss before beta and angular degree (Purchased12648–12721), and chooses the canonical triangleFields once from triangular_physical_leading_with_germs (Election17847–17867). The same choice now exposes position germs, support and tensor readings; Election18020 has the same total-field velocity estimate. These are source-level advances, not native PASS. The remaining fee consumer must still retain each actual zero-order position reading and the original purchased mean/movement/error budgets. A total-field derivative bound alone neither supplies a value bound nor licenses a different per-room support count; original B05/D handoffs retain ownership of this assembly.
+
+The same NativeMomentStrataAt in Measured13752–13758 provides a uniform strict stratum-mass floor directly: applying chooseOne to its own window contradicts window mass ≤ ofReal rejection. This uses the original rejection selected in initial_fixed_moment_packets (now15917), and does not choose a later minimum. Election19876–19917 already preserves all chosen nodes when correcting weights. Its ordered exceptional-set budget is conditional on all previous nodes; a two-coordinate joint sublevel estimate does not imply that stronger section bound. For the paper's one sample for both widths, use the original finite coordinate-incidence local lemma on the single product with Slot = Σ b:Fin2, Σ q:(Σ i,SiteIx b i), Fin slots, keep the one good ω, then apply correct separately to each packet and prove the complete realized-node function equals ω. The two calls to charged_grid_sitewise_primary_cover only consume these retained packets. The actual joint bad events, measurability, conditional-law probability bounds, reverse incidence and strict local-lemma budget remain inputs of original Q02.05 owner8; they are not new theorem premises declared closed here.
+
+The paper's canceled leaves cannot be recovered from a net word's support. Reuse the existing Endpoint.FinitePhaseMean.PhysicalPhaseWord O J: slow/old/fine/conjugate/product already retain the ancestral tree, and only exponent folds it. PhysicalPhaseLabels.ofWords/ofIntegerWords consume this same tree; retain their original word witness for the dependency event. MeanFourierAssembly.orderedFourierPair is the actual multiplication boundary before coefficient folding: conjugate-left/right has net right−left, while the real integer-pair convention has its corresponding signs. Do not introduce a second tree type or drop zero net subwords. PhysicalPrimaryGridCounts.primary_grid_card_of_coordinate_bounds can pay a fixed-label enlarged-neighborhood count once its actual tag/index injection and radius are supplied. The already registered CompactParametrix raw-label/finite-incidence handoffs remain authoritative; per-cell net-word counts alone do not bound the reverse number of events touching a fixed original draw. No new tree file, task or claim is created.
+
+The two existing one-band covers each use sampledPrimaryLabel j = Finsupp.single (Sum.inl j.val) 1. Their local index0 therefore has the same name whenever both are nonempty. For a joint two-width actual carrier, use one shared finite enumeration of the retained Slots and the existing spatialGaussian_grid_phase_tables receiver, or the original sampleRegister embedding with its appropriate two-summand phase identities. Keep the band in the actual injection. Two independently obtained one-band covers alone do not prove this common label/phase equation. This is a repairable integration obligation, not a counterexample to the manuscript or a newly claimed node.
+
+The H7 unexpected-token near diagnostic was also checked against the vendor notation and Lean's escaped-identifier parser. A concrete import chain is established for ReferenceNormalSectionApproximation, not for MTJ. All six MTJ near identifiers are therefore left unchanged; no MTJ-specific parser failure is asserted. The semantic-equivalent escape candidate is not published as a source fix without this evidence.
+
+
+### 8135 adoption supersedes the earlier value and reindexing gaps
+
+Root retrieved the complete three files at [8135dc66](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/8135dc661ec9194ee951d2dbb9c86a3731d46c5a), and the original audit seat independently checked the same-field chain. Purchased71f328e4 and Measuredb4d3b895 are exactly their6b predecessors after reversing near escapes. Election5e5ddc9b now supplies triangleMean_observation_from_paid_sources at18509: the same canonical fields have both zeroth values and native/observed velocities, with overlap counted on the actual amplitude support. The ordinary and sitewise by_room assemblers at20249/20343 flatten grade×room and prove their finiteNormalMean field equals the original triangleMean; their mixed_divided_strain_observer step keeps the original normalization. These two previous source gaps are closed at the source level, not at a native gate.
+
+The narrow remaining producer is the SpatialNormalMeanSources record still explicitly assumed at20271/20365, for the same flattened fields and original raw book. Its per-summand support must be the actual materialChartPart/dividedEquation support, or a proved restriction to it; the large collar closed ball has no inherited amplitude overlap bound. The total-field estimate already counts the true support correctly. Retain the same-room J+1 row/frame bounds and zero-order FullMetricRowJetPrice that18525–18535 actually consume. For the actual grade g, use J=g+2 and pay the resulting position price against (raw.mean 0).coefficient*site.δ^(-1), the original zero loss and (g+3)*coefficient≤raw.meanMovement 0. The actual two errors in25078–25093 cost2*tolerance plus tolerance; their same-book comparison is3*tolerance≤raw.meanError 0. None of these late comparisons can silently change the previously selected beta, initial amplitude, rooms or normal fields.
+
+### The existing ancestral tree supplies the four-coordinate combinatorial bound
+
+The following local block uses only the existing PhysicalPhaseWord at FinitePhaseMean78–119. It keeps canceled old/fine leaves and maps them to the true, band-labelled draw coordinates. It is a source-reviewed handoff to original Q02.05 owner8, not a new file, declaration, accepted node or compiled proof.
+
+```lean
+  classical
+  let rawLeaves : PhysicalPhaseWord O J → Finset (O ⊕ J) :=
+    PhysicalPhaseWord.rec (motive := fun _ ↦ Finset (O ⊕ J))
+      ∅ (fun i ↦ {Sum.inl i}) (fun j ↦ {Sum.inr j})
+      (fun _ leaves ↦ leaves) (fun _ _ left right ↦ left ∪ right)
+  have leafCard (w : PhysicalPhaseWord O J) : (rawLeaves w).card ≤ w.degree := by
+    induction w with
+    | slow => simp [rawLeaves, PhysicalPhaseWord.degree]
+    | old i => simp [rawLeaves, PhysicalPhaseWord.degree]
+    | fine j =>
+      simpa only [rawLeaves, PhysicalPhaseWord.degree, Finset.card_singleton] using
+        (show (1 : ℕ) ≤ 2 by decide)
+    | conjugate w ih => exact ih
+    | product u v hu hv =>
+      change (rawLeaves u ∪ rawLeaves v).card ≤ u.degree + v.degree
+      exact (Finset.card_union_le _ _).trans (Nat.add_le_add hu hv)
+  let uses (w : PhysicalPhaseWord O J) := (rawLeaves w).image draw
+  have arityFour (w : PhysicalPhaseWord O J) (hw : w.degree ≤ 4) :
+      (uses w).card ≤ 4 :=
+    Finset.card_image_le.trans ((leafCard w).trans hw)
+```
+
+The actual event must be measurable in these coordinates. A bad event reading post-correction cubature weights may depend on all nodes of a packet and cannot use this four-leaf certificate without a further dependence proof; the paper elects phase/divisor events before these weights. Degree≤4 does not make all PhysicalPhaseWord values finite: repeated conjugation and inserted slow factors preserve degree. Use the finite templates of the actual quadratic/cubic/quartic source construction, or a proved finite normalization that retains canceled physical leaves. The fixed-label geometric reverse incidence remains an independent obligation.
+
+
+## Recovered main review: actual normal sources and the fixed-label local count
+
+This section supersedes the remaining-producer description at8135 above. Root fetched the complete current sources at [65394bc2](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/65394bc27e532bbb44917f8aecd45f80dc59d86b), compared all three owned files byte for byte to8d142616, and reread unchanged OWNER_DIRECTIVE/COORDINATION/DEPENDENCY_GRAPH and the original Issue3 registrations. The ordinary API quota failure prevented an earlier publication; no tree, commit or branch update was made during that failure. Only the existing README and dependencies.json are changed by this documentation handoff. MTJ remains08a93974, with44 public exports UNVERIFIED, accepted22 and claimed30 unchanged.
+
+### Current native evidence and five definite spelling corrections
+
+Root read the complete receipt and10064-line raw log for [7522631091 → FAIL7522670594](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7522670594), tested2cf8f9db, at [c0b9b5b8/runs/20261208-155741-c7522631091](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/c0b9b5b85ce442b24ec0d86554b1a103b91879c5/runs/20261208-155741-c7522631091). Lake17.08s/1; total63.08s; the nine requested queries did not run. RewrittenMasterRows:99 reports Unknown constant Matrix.mul, with a following recovery goal at100. The recovery term printed by Lean is not a source placeholder. The earlier Matrix.of proposal belongs to the existing B05/D handoff7522704126; this window does not edit or re-claim Rows.
+
+The full receipt and26614-line raw log for [7521921911 → FAIL7522286768](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7522286768), tested8135dc66, are at [ffac6c75/runs/20261208-153835-c7521921911](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/ffac6c751194a85cebd17910de4bebbb1302b431/runs/20261208-153835-c7521921911). Lake322.62s/1; total382.52s; eleven upstream modules fail and the six requested queries do not run. Its four textual scan matches are two occurrences of a locally bound variable and two English comments; the original owner has renamed them in later source. This receipt neither verifies the new coefficient declarations nor changes this window's acceptance. The newer six-name e2cccc request7522673045 was PENDING at this review.
+
+Root and the original audit seat independently checked five mechanical spelling errors in the65394 Election public head charged_grid_first_mean_and_receivers. At22324,22326,22330,22332 replace WeightedJₘetBound by WeightedJetBound; at22329 replace FullMetricRowJₘetPrice by FullMetricRowJetPrice. Keep the local grade name Jₘ and every (Jₘ+1) unchanged. These are the only five Jₘet occurrences in that complete file. This is a deterministic source correction handed to the original owner through the existing comment7506983954. It is not a new native diagnostic or a permission to edit the foreign path.
+
+### Same-field source producer now exists
+
+Election18336 scaled_room_normal_source constructs a NormalMeanChart and SourcePrices for the original placed field. Although its base is collarEquation,18393–18399 explicitly replace support by tsupport(materialChartPart e α), where α is the same room's actual amplitude. The proof establishes that the inverse-chart image is exactly tsupport α, which equals the original part's support. The forcing retains the original part once. Its kernel and position use the same canonical germ and the linear metricRowCoefficient/frame maps. No later normal field or wider support is substituted.
+
+Election18511 triangle_normal_sources_of_material_prices applies that construction at every original pair (grade,room), with a=d^j and gain=v^j, where v is the coarse sqrt(amplitude^(blockExponent stage)). Thus the price factor is (d/v)^j≤1; v is not silently identified with the flight width w. The original support-overlap estimate is counted once at18469–18506. The finite enumeration of grade×room preserves the actual triangular field, and18583–18628 fills the genuine SpatialNormalMeanSources record. Election22389–22395 then passes that very record to the same src, chargedPhaseRegister, chargedWaveRegister and sitewise atoms in charged_grid_first_mean_and_receivers. These are source-level mathematical advances, all still awaiting successful native execution.
+
+The remaining caller obligations are explicit in that public head:22322–22341 requires the original raw.mean zero loss; (grade+3)*coefficient≤meanMovement; the left/right error charge; same-R row/frame/right-inverse bounds; actual target/localPrimary prices; and physicalMaterialOverlap*normalMeanChartPrice*Σfee≤raw.mean0.coefficient. Lines22346–22356 also require the two actual component-error jets. No subsequent invocation of charged_grid_first_mean_and_receivers is present in this pinned Election file. Merely constructing the source conditional on these inputs does not purchase them for an arbitrary original seed book or install the unconditional endpoint.
+
+The original early suppliers remain usable: first-window raw geometry contains row and frame bounds at the same chosen N, and its prices projection .2.1 is FullMetricRowJetPrice; the adjacent full-reader projection is different. Preserve these facts when the room is first selected, then restrict to its actual active domain and lower the weighted width to v. Do not rerun the room selector. The same fixed-atlas normalMeanChartPrice depends on atlas/window/closed/inside and the requested finite grade, not on the late centers or h.
+
+A numerical mean coefficient can be enlarged before the final book is selected. With losses, rates, determinants and fraction fixed, original_native_grid_parameters_of_losses preserves the complete parameters, and the specific pricedGridAmplitudeCap is definitionally unchanged. The final earlyMixedTotals and all dependent block/comparison/velocity entry inequalities must nevertheless be purchased for the enlarged book. Equality of the parameters and of that one cap does not transport every original installed-run hypothesis. In particular no assumption here says an arbitrary zero coefficient already pays a nonzero source.
+
+### Enlarged-room count uses the original E₀
+
+Fix an early real ratio and obtain Kratio from Purchased10279 uniform_material_chart_overlap. Its price already includes the finite number of owner charts. Let pt x=(R x).center, choose any centers:L→Model, and set
+
+    nearRooms = E₀.labels.filter (fun x => dist (pt x) (centers (owner x)) ≤ ratio*w).
+
+Apply Purchased9375 finite_material_separated_selection to these same original labels at separation w. It returns J⊆nearRooms, separated separately in each owner, and for every i∈nearRooms a j∈J with owner j=owner i and dist(pt i)(pt j)≤w. The original packing theorem gives J.card≤Kratio.
+
+For a representative j, let live j be the original label indices whose actual fixed-profile bump contains j in its closed support. From (R j).material and the inverse-chart identities, chart(owner j) j=pt j and j lies in that chart's source. Rewrite the i chart using owner j=owner i. The center-distance estimate, with symmetry in the distance, gives dist(chart(owner i) j)(pt i)≤2*w. Purchased10448 materialPhysicalBump_one therefore gives bump i j=1. It is the original i bump evaluated at representative j, not the representative bump evaluated at i.
+
+Map each original i to (its representative j, its original index in live j). Projection to that retained original index proves injectivity. PhysicalBumps bounds each live j by physicalMaterialOverlap. Counting the finite sigma type yields
+
+    nearRooms.card ≤ ∑ j:↥J, (live j.val).card
+                  ≤ J.card * physicalMaterialOverlap
+                  ≤ Kratio * physicalMaterialOverlap.
+
+This argument needs no nonempty manifold, no connectedness, no orientation and no reselection of E₀. The raw bump is one on its inner ball; the normalized amplitude need not be one. materialSquareAmplitude_tsupport and materialSquarePartition_tsupport transfer exactly its closed support to the original amplitude and part. A pointwise overlap bound alone would not count all intersecting rooms; here the missing information is supplied by the actual fixed-profile inner ball. To apply the result to an event cluster, prove its centers satisfy the displayed owner-coordinate condition. Do not charge the late global E₀.labels.card as an early constant.
+
+The actual flight identity is w=(33/128)*h^(e/2-e/640). If x≥e,0<h≤1 and νcluster≤e/640, fixed_flight_scale_gaps and rpow antitonicity give sqrt(h^x)*h^(-νcluster)≤(128/33)*w. For the actual one-letter cutoff, νcluster=β comes from its support radius, and par.fine_width yields β≤e/8192<e/640. The separate source exponent 2β/x only rewrites d^(2β/x)=h^β; it is not a second spatial-cluster loss.
+
+### Same fine grid, including the real rounding price
+
+The charged-grid source retains center a=physicalLatticeSite step (pick a).2.val and idx a=-(pick a).2.val; physicalLatticeSite_original proves this equals nativeGridCenter 0 step (idx a). Keep that negative sign and the original sheet/angle tags. For fine exponent x=e+2β and step=sqrt(h^x)*h^β, the spacing is h^(e/2+2β).
+
+Suppose the original event supplies, for each active a and coordinate k in its owner's chart,
+
+    |(hub (room a)-center a) k| ≤ C*h^(e/2-νcluster),
+
+where C≥0 is chosen early. Then radius/spacing is exactly C*h^(-(2β+νcluster)). No claim that a general event has νcluster≤β is inserted. The existing PhysicalPrimaryGridCounts already pays the natural ceiling and obtains (2R+5)^n; a separate ceiling proof or a global room count is unnecessary. Let rooms be the same enlarged-room bound above, and use the original early sheet and angular caps. Its precise estimate is
+
+    (#S:ℝ) ≤ ((rooms*sheets*angles:ℕ):ℝ)*(2*C+5)^n
+              * h^(-((n:ℝ)*(2β+νcluster))).
+
+Here the last displayed exponent presupposes the nonnegative loss2β+νcluster. In a bound by a larger nonnegative loss ℓ, replace it by n*ℓ. The original fee's δ parameter is site.δ; it is separate from the physical wavelength sqrt(site.δ), and its order is zero. The following local receiver uses the original Election active_gaussian_grid_count; it is not a new declaration. Local names avoid the reserved near token.
+
+~~~lean
+  let tags := rooms*sheets*angles
+  let coord (i : ↥E₀.labels) : Fin n → ℝ :=
+    fun k ↦ ((step:ℝ)⁻¹ • (hub i - (0:Model))) k
+  have counted (ℓ : ℝ≥0) (dom : 2*β+νcluster ≤ (ℓ:ℝ)) :
+      (S.card:ℝ) ≤ (tags:ℝ)*(2*((C:ℝ)*h^(-(ℓ:ℝ)))+5)^n := by
+    let radius := (C:ℝ)*h^(-(ℓ:ℝ))
+    have radNN : 0 ≤ radius :=
+      mul_nonneg C.property (Real.rpow_nonneg hh.le _)
+    have coordinateBound (a : Fin U.weight.count) (haS : a∈S) (k : Fin n) :
+        |coord (room a) k - (idx a k : ℝ)| ≤ radius := by
+      refine primaryGrid_coordinate_bound (0:Model) (hub (room a)) step (idx a) ?_ k
+      intro j
+      rw [← show center a = nativeGridCenter (0:Model) step (idx a) from
+        physicalLatticeSite_original step _]
+      exact ((within a haS j).trans_eq scaled.symm).trans
+        (mul_le_mul_of_nonneg_left (radiusBound ℓ dom) step.property.le)
+    exact active_gaussian_grid_count S kept room (fun a ↦ (pick a).1.val)
+      (fun a ↦ (angle a).val) idx inj rooms sheets angles size keeps
+      sheetOK angleOK coord radNN coordinateBound
+  have pay (ℓ : ℝ≥0) (dom : 2*β+νcluster ≤ (ℓ:ℝ)) :
+      (primaryGridCountRate n tags C ℓ).Pays h site.δ 1 0 (S.card:ℝ) := by
+    apply primaryGridCountRate_pays S tags C ℓ hh small zero_le_one
+    simpa only [mul_one] using counted ℓ dom
+  have physicalPay (hνβ : νcluster ≤ β) :
+      (primaryGridCountRate n tags C 3).Pays h site.δ β 0 (S.card:ℝ) := by
+    have hβ : 0<β := par.beta_pos
+    let ℓ : ℝ≥0 := ⟨3*β, by positivity⟩
+    have dom : 2*β+νcluster ≤ (ℓ:ℝ) := by
+      change 2*β+νcluster ≤ 3*β
+      linarith
+    apply primaryGridCountRate_pays S tags C 3 hh small hβ.le
+    change (S.card:ℝ) ≤ (tags:ℝ)*(2*((C:ℝ)*h^(-(3:ℝ)*β))+5)^n
+    rw [neg_mul]
+    exact counted ℓ dom
+~~~
+
+The above block assumes the original tag injection inj, kept-room inclusion keeps, sheetOK, angleOK, size, and the displayed within geometry. Its two elementary scale inputs are:
+
+~~~lean
+  have scaled : (step:ℝ)*((C:ℝ)*h^(-(2*β+νcluster))) =
+      (C:ℝ)*h^(e/2-νcluster) := by
+    rw [fineMesh]
+    calc
+      _ = (C:ℝ)*(h^(e/2+2*β)*h^(-(2*β+νcluster))) := by ring
+      _ = _ := by
+        rw [←Real.rpow_add hh,
+          show e/2+2*β + -(2*β+νcluster) = e/2-νcluster by ring]
+  have radiusBound (ℓ:ℝ≥0) (dom:2*β+νcluster≤(ℓ:ℝ)) :
+      (C:ℝ)*h^(-(2*β+νcluster)) ≤ (C:ℝ)*h^(-(ℓ:ℝ)) :=
+    mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_ge hh small (neg_le_neg dom)) C.property
+~~~
+
+These are static, uncompiled proof fragments in the original owner8 handoff. The physical version uses loss=3 and τ=β; the generic version uses loss=ℓ and τ=1. They must not both charge β. Empty active sets and dimension0 require no extra nonemptiness premise.
+
+### Actual chart distances and the remaining ancestral binding
+
+A nonzero derivative of an actual original field belongs to its closed support by tsupport_iteratedFDeriv_subset. The uncollapsed quadratic/cubic/quartic Gram summands are read at one observation point. Their pointwise products therefore offer a real common-support witness. For two original single-letter cut bodies in one owner chart sharing a point, their coordinate centers are at distance at most4*h^(e/2-β). This gives the preceding C=4,νcluster=β in that actual subcase.
+
+For two owner charts, use the original unscaled compact intersection of their paid windows. A smooth cutoff equal to one on that compact set and ground_cut_extension extend the coordinate transition to a smooth compactly supported function on the full model. Buy its first-derivative supremum once for the finite atlas. The mean-value estimate on the full convex model bounds any two compact-window endpoints; no convexity of the original overlap is assumed. The same native site.scale occurs on source and target, and dist(s⁻¹•(x-c),s⁻¹•(y-c))=s⁻¹*dist x y shows the factors cancel. This step pays no additional late inverse-scale loss. Both actual endpoints must still belong to the specified paid windows; merely lying in a larger Gaussian cutoff body does not imply membership in the original bump's support.
+
+The manuscript60a95780:2832–2844 explicitly retains the raw signed product trees, including canceled ancestors. A pure response is cut on its surviving anchor and may extend beyond a canceled ancestor's support. The current PhysicalReturnUsesSource local witness distinguishes a zero net integer label from a nonzero combined Gram source. The zero case does not prove that the ancestor tree is empty. In the other case, first separate a nonzero term of the actual finite Gram sum, retaining both Option slots, signs, raw trees and the same point. Do not recover its ancestry by inverting a final integerPrimaryWords membership.
+
+The quantifier over every open neighborhood is useful for genuinely pointwise mixed branches: a finite set of possible raw trees and their closed leaf supports permits a finite-open-complement argument to choose one tree with all leaf supports at the limit point. This is an existential witness for the actual nonzero reading, not a statement about every tree with the same net exponent. It cannot substitute for the pure-return binding. That branch must retain the original surviving anchor, its original child trees and the generation reference point in the very primitive/cutoff payload. Connecting through that same anchor then gives a short chain with fixed cutoff enlargement. The existing public net-word usesSource statement alone does not expose these data.
+
+Finally, the event menu must be chosen before the old quartic demand and before the final draw. An existential active tree extracted after fixing one angular tuple is not automatically a uniform bad-event menu. Keep the finite actual source templates, use each full raw leaf set for coordinate dependence, and prove the corresponding fixed-label reverse incidence. The paper's coarse Nloc^12 estimate includes references and finite signed tree types; four-coordinate arity alone does not prove it. This is the still-open original Q02.05 integration, not a new claimed node or a fatal flaw in Theorem1. The original three direct seats continue on those concrete bindings and on upstream native failures.
+
+
+### Fixed-draw reverse incidence without collapsing canceled leaves
+
+The combinatorial part of the remaining Q02.05 reverse incidence can be expressed independently of the unfinished physical-tree binding. Fix a layer I of actual events with exactly r+1 non-slow raw leaf occurrences,1≤r+1≤4. Let raw:Event→Fin(r+1)→Leaf retain those ordered occurrences and meta:Event→Meta retain the actual finite template and reference data. Require the pair (meta,raw) to identify each event, and use the same actual registered draw label s. Every event in I contains s at one of its positions, and every raw leaf, including a canceled one, must lie in the fixed enlarged pool for s.
+
+The following local injection chooses one occurrence of s, swaps it to position0, and records the other r occurrences in their order. Repeated labels and cancellations remain distinguishable. No Fintype instance for the whole PhysicalPhaseWord syntax is used.
+
+~~~lean
+  classical
+  let pivot (e : ↥I) : Fin (r+1) := (occurs e.val e.property).choose
+  let turn (e : ↥I) := Equiv.swap (0 : Fin (r+1)) (pivot e)
+  let Code := (Meta × Fin (r+1)) × (Fin r → ↥pool)
+  let encode (e : ↥I) : Code := ((meta e.val,pivot e), fun j ↦
+    ⟨raw e.val ((turn e) j.succ), located e.val e.property _⟩)
+  have chosen (e : ↥I) : raw e.val (pivot e) = s :=
+    (occurs e.val e.property).choose_spec
+  have atZero (e : ↥I) : raw e.val ((turn e) 0) = s := by
+    simpa only [turn, Equiv.swap_apply_left] using chosen e
+  have inj : Function.Injective encode := by
+    intro a b hab
+    have mt : meta a.val = meta b.val :=
+      congrArg (fun q : Code ↦ q.1.1) hab
+    have hp : pivot a = pivot b :=
+      congrArg (fun q : Code ↦ q.1.2) hab
+    have sw : turn a = turn b :=
+      congrArg (fun i : Fin (r+1) ↦ Equiv.swap 0 i) hp
+    have same (j : Fin (r+1)) :
+        raw a.val ((turn a) j) = raw b.val ((turn b) j) := by
+      refine Fin.cases ?_ (fun i ↦ ?_) j
+      · exact (atZero a).trans (atZero b).symm
+      · exact congrArg (fun q : Code ↦ ((q.2 i : ↥pool) : Leaf)) hab
+    have letters : raw a.val = raw b.val := by
+      funext j
+      obtain ⟨i, hi⟩ := (turn a).surjective j
+      simpa only [←sw,hi] using same i
+    exact Subtype.ext (unique (Prod.ext mt letters))
+  have reverseCard : I.card ≤ (Fintype.card Meta*(r+1))*pool.card^r := by
+    have q := Fintype.card_le_of_injective encode inj
+    simpa [Code,Fintype.card_coe] using q
+~~~
+
+In this fragment occurs supplies an occurrence of the fixed s, located supplies membership in that same pool, and unique is injectivity of the actual event's (meta,raw) code. A canonical tuple/template representation has this injectivity directly. If an existing event type has redundant extra tags, they must be retained and paid; they cannot be discarded to manufacture injectivity. If different physical leaf labels read the same draw, either use the proved injective shared register or pay its actual fiber size before applying this bound.
+
+For each fixed early template, let Meta be Unit if the reference is deterministic, or its actual finite reference pool otherwise. With pool.card≤N,card Meta≤N,N≥1 and r+1≤4, the estimate is at most4*N^12. This is a deliberately loose exponent, not a claim that an event has twelve leaves. Sum over the finite early template type T to obtain4*card(T)*N^12 for events containing one draw. Constants can be enlarged before h; the zero-local-count case is empty or can be covered by taking max1. The local-lemma coordinate-incidence theorem then uses the at-most-four coordinate bound once to pass from fixed-draw fibers to event neighbors.
+
+The actual Gram expansion offers the finite ordered branches AA,AB,BA,AC,CA,BB, with finite sign, real/imaginary and reading choices. A finite template constructed from these branches can retain the full expression before net-index folding. It still needs an actual map from the pure-return payload, as explained above. Material cut indices are not automatically an early finite constant; they require the same local geometric count or a deterministic reference rule. This conditional combinatorial proof does not declare the physical event family already constructed.
+
+The numerical strictness also has an existing supplier. If p≤Cprob*h^a and 4c+1≤Cdeg*h^(-b), with a>b and both constants purchased before h, put gap=a-b and budget=exp(1)*Cprob*Cdeg. The existing fixedSourceThreshold_spec, at tolerance1/2 and order1, gives h^gap*budget≤1/2 for h below the same early threshold. Multiplication yields exp(1)*p*(4c+1)≤1/2<1. No division by a possibly zero constant is needed. This closes the generic arithmetic once the actual probabilities and fixed-label degree bounds are supplied; it does not move their purchase after the draw or after the first installed amplitude.
+
+All fragments in this section remain UNCOMPILED and belong to the existing owner8 Q02.05 handoff. They add no owned public theorem, claim, axiom or accepted node.
+
+
+### Publication guard at f77 and the newly cleared Stress import
+
+The publication guard reread [f77f9677](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/f77f9677c9fdc3531f1d19a5a56ee809afbc86c9): all three owned files and all three governing documents remain exactly as reviewed. Its two intervening commits change only TerminalSampledShape and RewrittenMasterRows. Both foreign changes are preserved.
+
+The e2cccc six-name request has now returned normal [FAIL7522857295](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7522857295). Root read the complete receipt and26653-line log at [481a2d54/runs/20261208-155915-c7522673045](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/481a2d54a25a1fcb7f3deb7608c7b7748e414ce4/runs/20261208-155915-c7522673045): lake299.14s/1,total364.44s,eleven upstream failures,six queries not run,scan[] and overlays[]. The same five Election spelling errors remain a static correction; failure before that file is not their native verification.
+
+Root also read the complete [f77 core FAIL7523079441](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7523079441) at [5b15608a/runs/20261208-161219-c7523038405](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5b15608a2f5114627bf0dded3621b382ac226bdd/runs/20261208-161219-c7523038405). Lake14.89s/1,total56.39s,nine queries not run,scan[] and overlays[]. The original owner has replaced Matrix.mul by the existing evaluate map. The sole remaining source error is Rows99's coordinate equality: the outer product expands but the two inner (basisFirstMatrix b ξ * primaryHessian θ φ) i 0/1 terms do not. No old Matrix.mul error is attributed to f77. The original proof seat is preparing its exact local expansion for the same owner.
+
+The Stress request7522739121 now has actual [PASS7522946488](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7522946488), fixed65394bc2. Root and the original audit seat independently read [ff534303/runs/20261208-160135-c7522739121](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/ff534303616d7183786f0f101bf0cf39813778fa/runs/20261208-160135-c7522739121). Both ReferenceNormalSectionApproximation and ReferenceNormalSprayPhysicalElection actually say Built. Lake348.37s/0; independent query5.72s/0; total415.02s. Every one of the41 unique requested names has its own type output and same-name axiom report, precisely propext,Classical.choice,Quot.sound. Twenty-seven type displays are unabbreviated; fourteen contain Lean's ellipsis character, so this record does not call all41 displays unabridged. Files, scans and overlays are empty. The two actual source blobs are3422d07ca9cef456023525c30fdd429b42f97ca6 ande31bc1b153e2485890a0240a0ee9aa07736e330b. This clears that pinned Stress import and does not increase this window's accepted22 or verify MTJ's44 names.
+
+No new local runtime, build script, query file or redundant own build request is introduced. Remaining known failing imports keep their original owners and the explicit proof handoffs above; the original team continues.
+
+
+The exact f77 Rows proof-body handoff, sent through the original comment7506983954, is to replace102–105 by the two finite sums below. Matrix.mul_apply at the fixed Mathlib pin is proved by rfl; the inner index reads the row of A and the outer index reads A's transposed column. No Matrix.mul constant, additional typeclass, new hypothesis or heartbeat option is introduced.
+
+~~~lean
+  change groupTensor ξ θ φ (b i) (b j) =
+    ∑ v : Fin 2, (∑ u : Fin 2, ξ u (b i) * (primaryHessian θ φ) u v) * ξ v (b j)
+  simp only [groupTensor, LinearMap.sum_apply, LinearMap.add_apply, LinearMap.smul_apply,
+    LinearMap.smulRight_apply, smul_eq_mul, Fin.sum_univ_two] <;> ring
+~~~
+
+This is still a foreign, UNCOMPILED proof candidate; only its original owner may apply it.
+
+The final fresh-main guard at086ff6e4876e9c3c7b7a04b35d929a8f4f3d8429 shows the original Rows owner has adopted the two-explicit-sums repair, including an explicit left-hand groupTensor sum. The same declaration and default budget remain. Root and audit checked the four scalar terms, including distinct H01 and H10; no symmetry is assumed. This source adoption supersedes the preceding unapplied status for that one Rows proof. No successful native result for086 is claimed here. All three owned files and governing documents again read exactly equal before this two-document publication.

@@ -13545,13 +13545,13 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "Canonical MTJ44 remains UNVERIFIED. This commit repairs only two existing proof bodies: explicit Filter.inter_mem for the same three neighborhoods and Filter.mem_of_superset for the same inverse-chart germ. All44 public declarations, imports, options and witnesses remain unchanged; no new native request has been made for the repaired source. Last own request7519697041 at1fbd/old86d87585 ended in SERVICE ERROR7520030299, outer timeout720 with Lean/query execution UNKNOWN and no archived run at d3d7f6ff. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1,0/43queries. Separate late external FAIL7520434090/7520437713 are normal old-source runs, not MTJ results. Earlier22 acceptances and30nodes frozen. Source-level807 adoption and foreign repair candidates remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
+      "status": "Canonical MTJ44 remains UNVERIFIED at source commit8d1426163db107eaa4c102b6ed2ba46af9226352 (blob08a9397477dda69379c085ce348055efaf26f198). The two neighborhood proof-body repairs preserve all44 public declarations, imports, options and witnesses; they have no native request. Last own request7519697041 at1fbd/old86d87585 has SERVICE ERROR7520030299: outer timeout720, Lean/query execution UNKNOWN, with no normal result in the read-through of Issue2 updates to15:17:58Z. Last actual own Lean7508189717->FAIL7508816366 remains lake91.88s/1 and0/43queries. Late external Mainline7519426853 now has normal FAIL7520910448: twelve upstream modules, lake285.42s/1, no query step and no MTJ entry. Separate Inventory7519875712->PASS7520665470 has three actual full-type/standard-three-axiom queries; its target was Replayed and it does not accept MTJ. Earlier22 acceptances and30nodes remain frozen. Latest reviewed mathematical source8135dc661ec9194ee951d2dbb9c86a3731d46c5a is on main; the same-field values, velocities, observation prices and room-flattened mean assemblies remain UNCOMPILED. ExactTheorem1/unconditional PrescribedMetricTarget/full build OPEN.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
       "latest_native_request": 7519697041,
       "latest_native_response": 7520030299,
-      "latest_source_commit": null,
+      "latest_source_commit": "8d1426163db107eaa4c102b6ed2ba46af9226352",
       "latest_terminal_request": 7519697041,
       "latest_terminal_receipt": null,
       "latest_service_terminal_request": 7519697041,
@@ -13560,12 +13560,320 @@
       "latest_lean_terminal_response": 7508816366,
       "latest_pending_request": null,
       "latest_canonical_source_review": null,
-      "latest_mathematical_draft_review": "807d472223bbdf9f8938cdeb8ad9093e2d45401a",
-      "mathematical_draft_is_main": false,
+      "latest_mathematical_draft_review": "8135dc661ec9194ee951d2dbb9c86a3731d46c5a",
+      "mathematical_draft_is_main": true,
       "current_public_exports": 44,
       "new_owner_requested_export": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates_with_floor",
-      "latest_source_commit_note": "The two proof-body filter repairs are in this same file revision; prior native requests refer to old b714/86d87585.",
-      "latest_unsubmitted_source_repair": "owned_filter_member_repair"
+      "latest_source_commit_note": "Canonical MTJ proof-only source08a93974 is unchanged and exactly matches reviewed main8135dc66; no native result for this repaired source.",
+      "latest_unsubmitted_source_repair": "owned_filter_member_repair",
+      "late_native_source_review": {
+        "scope": "Foreign native evidence and proof-only handoffs; no new owned acceptance or build request.",
+        "main_ref": "6b513c049a27557c604487d31685eb97dc4dc268",
+        "inventory": {
+          "request": 7519875712,
+          "report": 7520665470,
+          "ref": "c71a275aecc0d77c12ad6e1860ceeed5e95b7231",
+          "archive": "e5a4e2d48fb450598efa3d18abe5afb4e939a5ab",
+          "directory": "runs/20261208-144742-c7519875712",
+          "lake_exit": 0,
+          "lake_seconds": 4,
+          "target_mode": "Replayed",
+          "query_exit": 0,
+          "query_seconds": 5.93,
+          "queried": [
+            {
+              "name": "CriticalEmbedding.Coefficients.FlagStarRows.integer_named_primary",
+              "fullType": true,
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.Coefficients.FlagStarRows.exists_native_inventory",
+              "fullType": true,
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_in_material_region",
+              "fullType": true,
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "scan": [],
+          "overlays": []
+        },
+        "mainline": {
+          "request": 7519426853,
+          "report": 7520910448,
+          "ref": "1fbd73c240eaf2d3b79f2798c6ef87d16e8461c5",
+          "archive": "43b1ebb293188f886f4451ed4624ea2902785fd4",
+          "directory": "runs/20261208-145150-c7519426853",
+          "lake_exit": 1,
+          "lake_seconds": 285.42,
+          "total_seconds": 323,
+          "steps": 1,
+          "query_execution": "NOT_RUN",
+          "material_target_appears": false,
+          "failed_modules": 12
+        },
+        "p04": {
+          "existing_owner_handoff": 7508050898,
+          "source_review_only": true,
+          "foreign_edits": 0,
+          "shape_regions": 4,
+          "host_regions": 3,
+          "heads_witnesses_options_unchanged": true,
+          "readme_anchor": "late-mainline-failures-and-exact-p04-proof-handoff"
+        },
+        "shared_sample": {
+          "owner": 8,
+          "original_node": "Q02.05",
+          "same_early_rejection": "Strict window mass follows by choosing the bad set equal to that window.",
+          "same_two_width_draw": "One product over both bands; retained packet nodes equal the same good sample.",
+          "remaining": [
+            "actual measurable event family fixed before both-width sampling and old quartic demand",
+            "small probability under the same conditioned product law",
+            "same physical register and retained nodes for both bands",
+            "raw pure-return anchor/child-tree/reference binding, retaining canceled leaves",
+            "fixed-label reverse incidence for the finite actual templates",
+            "first-h purchase of the strict local-lemma probability-degree budget"
+          ],
+          "native_status": "UNCOMPILED",
+          "existing_tree": {
+            "path": "CriticalEmbedding/Endpoint/FinitePhaseMean.lean",
+            "type": "CriticalEmbedding.Endpoint.PhysicalPhaseWord",
+            "suppliers": [
+              "PhysicalPhaseLabels.ofWords",
+              "PhysicalPhaseLabels.ofIntegerWords"
+            ],
+            "local_card_bound": "rawLeaves.card ≤ degree; image in actual draw coordinates has card≤4",
+            "native": "UNCOMPILED",
+            "limitations": [
+              "same event measurability must be proved",
+              "post-correction weights may read more coordinates",
+              "degree alone does not make the whole word syntax finite",
+              "reverse incidence needs actual geometric templates"
+            ]
+          },
+          "same_room_count": {
+            "status": "STATIC_UNCOMPILED",
+            "bound": "Kratio * physicalMaterialOverlap",
+            "suppliers": [
+              "finite_material_separated_selection",
+              "uniform_material_chart_overlap",
+              "materialPhysicalBump_one",
+              "PhysicalBumps"
+            ],
+            "original_partition_preserved": true,
+            "packing_already_counts_chart_owners": true,
+            "receiver_condition": "Actual centers lie within ratio*w of their owner-coordinate reference."
+          },
+          "same_grid_count": {
+            "status": "STATIC_UNCOMPILED",
+            "actual_index": "idx a = -(pick a).2.val",
+            "general_loss": "n*(2*beta+nucluster)",
+            "physical_loss": "3*n*beta only after nucluster<=beta",
+            "early_prefactor": "rooms*sheets*angles*(2*C+5)^n",
+            "suppliers": [
+              "physicalLatticeSite_original",
+              "active_gaussian_grid_count",
+              "primaryGrid_coordinate_bound",
+              "primaryGridCountRate_pays"
+            ],
+            "no_new_nonempty_assumption": true
+          },
+          "local_geometry": {
+            "status": "STATIC_UNCOMPILED",
+            "paid_chart_transition": "Compact-core smooth extension, fixed derivative bound, equal native scales cancel.",
+            "one_letter_radius": "2*d*h^(-beta) per coordinate from the actual original cut.",
+            "pure_return_warning": "Every-open-neighborhood net-word source membership does not recover canceled ancestors.",
+            "no_fatal_flaw_claim": true
+          },
+          "reverse_fiber": {
+            "status": "STATIC_UNCOMPILED",
+            "encoding": "template/reference, chosen fixed-leaf position, ordered remaining raw leaves",
+            "bound": "card(Meta)*(r+1)*pool.card^r; at most 4*card(T)*N^12 after finite early templates",
+            "requires": [
+              "actual event code injective before net folding",
+              "all ancestral raw leaves in the same fixed-draw pool",
+              "reference and cut tags either deterministic or locally paid",
+              "same actual draw registration, or explicit fiber multiplicity"
+            ],
+            "no_fintype_for_full_word_syntax": true
+          },
+          "strict_numerical_budget": {
+            "supplier": "fixedSourceThreshold_spec",
+            "early_gap": "a-b>0",
+            "early_budget": "exp(1)*Cprob*Cdeg",
+            "ceiling": "h^(a-b)*budget <= 1/2",
+            "conclusion": "exp(1)*p*(4*c+1)<1 after actual probability and reverse-degree bounds",
+            "native": "UNCOMPILED"
+          }
+        },
+        "near_scope_check": {
+          "h7_import_confirmed": true,
+          "mtj_import_confirmed": false,
+          "mtj_source_changed": false,
+          "scope": "No MTJ parser failure inferred from the foreign H7 diagnostic."
+        },
+        "latest_math_adoption": {
+          "ref": "8135dc661ec9194ee951d2dbb9c86a3731d46c5a",
+          "purchased_blob": "71f328e403995e7bb8e24c443f6b452f56692079",
+          "measured_blob": "b4d3b89542c3d74e7b311bc8b274bfc2482283f2",
+          "election_blob": "5e5ddc9b287eaa617863cb18545bd3adb55a3818",
+          "status": "UNCOMPILED",
+          "adopted": [
+            "same-field zeroth value and meanObservationPrice",
+            "grade-by-room finite reindexing with exact triangleMean identity",
+            "same intrinsic/divided strain observer normalization"
+          ],
+          "remaining": [
+            "actual flattened SpatialNormalMeanSources constructor",
+            "same-room row/frame/right-inverse receipts",
+            "comparisons to the original raw.mean, meanMovement and meanError"
+          ]
+        },
+        "current_review": {
+          "ref": "65394bc27e532bbb44917f8aecd45f80dc59d86b",
+          "owned_source": "8d1426163db107eaa4c102b6ed2ba46af9226352",
+          "source_status": "UNCOMPILED",
+          "native_acceptance_change": 0,
+          "source_typo_handoff": {
+            "comment": 7506983954,
+            "weighted_lines": [
+              22324,
+              22326,
+              22330,
+              22332
+            ],
+            "inverse_line": 22329,
+            "preserve_local_grade": "Jₘ",
+            "foreign_edits": 0
+          },
+          "adopted": [
+            "same-amplitude-support scaled normal source and same canonical germ",
+            "grade-by-room SpatialNormalMeanSources with (d/v)^j price",
+            "same src, phase, wave and sitewise atoms in first mean and three receivers"
+          ],
+          "remaining": [
+            "first-book loss/movement/error and original mean coefficient purchase",
+            "same-room row/frame/inverse and target/localPrimary supplier retention",
+            "actual two component-error jets",
+            "successful native execution"
+          ],
+          "core_native": {
+            "request": 7522631091,
+            "report": 7522670594,
+            "ref": "2cf8f9dbb8c25371ad9b13cea439f74091ff56c1",
+            "archive": "c0b9b5b85ce442b24ec0d86554b1a103b91879c5",
+            "directory": "runs/20261208-155741-c7522631091",
+            "lake_seconds": 17.08,
+            "lake_exit": 1,
+            "total_seconds": 63.08,
+            "queries": "NOT_RUN",
+            "diagnostic": "Unknown constant Matrix.mul at Rows99; following recovery goal at100"
+          },
+          "math_native": {
+            "request": 7521921911,
+            "report": 7522286768,
+            "ref": "8135dc661ec9194ee951d2dbb9c86a3731d46c5a",
+            "archive": "ffac6c751194a85cebd17910de4bebbb1302b431",
+            "directory": "runs/20261208-153835-c7521921911",
+            "lake_seconds": 322.62,
+            "lake_exit": 1,
+            "total_seconds": 382.52,
+            "queries": "NOT_RUN",
+            "failed_upstreams": 11,
+            "scan_matches": "four local-variable/comment text matches, not source proof placeholders"
+          },
+          "newer_math_request": {
+            "request": 7522673045,
+            "report": 7522857295,
+            "ref": "e2cccc4f72f8d2e20cfd3e4cfe674845cd1df873",
+            "status": "FAIL",
+            "archive": "481a2d54a25a1fcb7f3deb7608c7b7748e414ce4",
+            "directory": "runs/20261208-155915-c7522673045",
+            "lake_seconds": 299.14,
+            "lake_exit": 1,
+            "total_seconds": 364.44,
+            "queries": "NOT_RUN",
+            "failed_upstreams": 11,
+            "scan": [],
+            "overlays": []
+          },
+          "readme_anchor": "recovered-main-review-actual-normal-sources-and-the-fixed-label-local-count",
+          "publication_guard_ref": "086ff6e4876e9c3c7b7a04b35d929a8f4f3d8429",
+          "latest_core": {
+            "request": 7523038405,
+            "report": 7523079441,
+            "ref": "f77f9677c9fdc3531f1d19a5a56ee809afbc86c9",
+            "archive": "5b15608a2f5114627bf0dded3621b382ac226bdd",
+            "directory": "runs/20261208-161219-c7523038405",
+            "status": "FAIL",
+            "lake_seconds": 14.89,
+            "lake_exit": 1,
+            "total_seconds": 56.39,
+            "queries": "NOT_RUN",
+            "diagnostic": "Rows99 inner matrix product coordinate equality remains; former Matrix.mul identifier error is gone.",
+            "scan": [],
+            "overlays": [],
+            "proof_handoff": {
+              "comment": 7506983954,
+              "region": "Rows102–105",
+              "status": "UNCOMPILED",
+              "method": "change to the two actual Fin2 sums in A*H*A.transpose, then scalar simplification/ring",
+              "preserves": [
+                "declaration",
+                "instances",
+                "default heartbeat budget",
+                "actual matrix witness"
+              ],
+              "foreign_edits": 0
+            },
+            "repair_adopted": {
+              "ref": "086ff6e4876e9c3c7b7a04b35d929a8f4f3d8429",
+              "status": "SOURCE_ONLY_UNVERIFIED",
+              "path": "CriticalEmbedding/Coefficients/RewrittenMasterRows.lean",
+              "method": "Both actual Fin2 sums explicitly exposed by original owner; public head unchanged."
+            }
+          },
+          "stress_pass": {
+            "request": 7522739121,
+            "report": 7522946488,
+            "ref": "65394bc27e532bbb44917f8aecd45f80dc59d86b",
+            "archive": "ff534303616d7183786f0f101bf0cf39813778fa",
+            "directory": "runs/20261208-160135-c7522739121",
+            "lake_seconds": 348.37,
+            "lake_exit": 0,
+            "query_seconds": 5.72,
+            "query_exit": 0,
+            "total_seconds": 415.02,
+            "actual_built": true,
+            "queried": 41,
+            "unabbreviated_type_displays": 27,
+            "abbreviated_type_displays": 14,
+            "all_self_name_standard_axioms": true,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "scan": [],
+            "overlays": [],
+            "owned_acceptance_change": 0
+          }
+        }
+      }
     }
   }
 }
