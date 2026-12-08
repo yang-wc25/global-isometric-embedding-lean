@@ -8237,3 +8237,198 @@ theorem exists_local_transverse_zero_linearization_homotopy
 
 end CriticalEmbedding.Stress
 end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Set Filter
+open scoped ContDiff Topology
+
+/-- In a prescribed chart and residual frame, linearize a transverse zero by
+a compactly supported homotopy of global smooth residual sections. -/
+theorem exists_stabilized_residual_section_linearization_homotopy {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (N S : M → PreStab (2*n)) (m₀ p : M)
+    {U V : Set M} (hU : IsOpen U) (hpU : p ∈ U) (hV : IsOpen V) (hpV : p ∈ V)
+    (J : M → PreEu n →L[ℝ] PreStab (2*n)) (Q : M → PreStab (2*n) →L[ℝ] PreEu n) :
+    let X := PreEu n
+    let G := PreStab (2*n)
+    let I := 𝓘(ℝ,X)
+    let W := fun m ↦ (normalSpace (I := I) i m).comap
+      (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N m)ᗮ
+    let κ := extChartAt I m₀
+    let z := κ p
+    let q := fun m ↦ Q m (S m)
+    let DS := fderiv ℝ (S ∘ κ.symm) z
+    p ∈ κ.source →
+    ContMDiffOn I 𝓘(ℝ,X →L[ℝ] G) ∞ J U → ContMDiffOn I 𝓘(ℝ,G →L[ℝ] X) ∞ Q U →
+    (∀ m ∈ U, ∃ e : X ≃ₗᵢ[ℝ] W m, (∀ h, J m h = (e h : G)) ∧
+      ∀ w : W m, Q m (w : G) = e.symm w) →
+    ContMDiff I 𝓘(ℝ,G) ∞ S → (∀ m, S m ∈ W m) → S p = 0 →
+    ∀ B : X ≃L[ℝ] X, HasFDerivAt (q ∘ κ.symm) B.toContinuousLinearMap z →
+      ∃ (r : ℝ) (T : M → G),
+        let K := κ.symm '' Metric.closedBall z r
+        let F := fun a : ℝ × M ↦ S a.2 + a.1 • (T a.2 - S a.2)
+        0 < r ∧ Metric.closedBall z r ⊆ κ.target ∧ IsCompact K ∧ K ⊆ U ∩ V ∧
+        ContMDiff I 𝓘(ℝ,G) ∞ T ∧ ContMDiff (𝓘(ℝ,ℝ).prod I) 𝓘(ℝ,G) ∞ F ∧
+        (∀ m, F (0,m) = S m ∧ F (1,m) = T m) ∧ (∀ t m, F (t,m) ∈ W m) ∧
+        (∀ m, m ∉ K → ∀ t, F (t,m) = S m) ∧
+        (∀ t ∈ Set.Icc (0:ℝ) 1, ∀ m, F (t,m) = 0 ↔ S m = 0) ∧
+        (∀ t : ℝ, F (t,p) = 0 ∧ HasFDerivAt (fun x ↦ F (t,κ.symm x)) DS z) ∧
+        (∀ y, y ≠ p → S y = 0 → ∀ᶠ m in 𝓝 y, ∀ t : ℝ, F (t,m) = S m) ∧
+        ∀ x ∈ Metric.closedBall z (r/2), Q (κ.symm x) (T (κ.symm x)) = B (x-z) := by
+  classical
+  intro X G I W κ z q DS hpκ hJ hQ hIso hS hSW hp0 B hB
+  let O := κ.target ∩ κ.symm ⁻¹' (U ∩ V)
+  let L := κ.source ∩ (U ∩ V)
+  have ht : IsOpen κ.target := isOpen_extChartAt_target (I := I) m₀
+  have hO : IsOpen O :=
+    (continuousOn_extChartAt_symm (I := I) m₀).isOpen_inter_preimage ht (hU.inter hV)
+  have hL : IsOpen L := (isOpen_extChartAt_source (I := I) m₀).inter (hU.inter hV)
+  have hback : κ.symm z = p := κ.left_inv hpκ
+  have hzO : z ∈ O := ⟨κ.map_source hpκ,by change κ.symm z ∈ U ∩ V; rw [hback]; exact ⟨hpU,hpV⟩⟩
+  have hsO (x : X) (hx : x ∈ O) : κ.symm x ∈ L := ⟨κ.map_target hx.1,hx.2⟩
+  have hκO : L ⊆ κ ⁻¹' O := by
+    intro m hm
+    refine ⟨κ.map_source hm.1,?_⟩
+    change κ.symm (κ m) ∈ U ∩ V
+    rw [κ.left_inv hm.1]
+    exact hm.2
+  have hLU : L ⊆ U := fun _ hm ↦ hm.2.1
+  have hOU : O ⊆ κ.symm ⁻¹' U := fun _ hx ↦ hx.2.1
+  have hκi : ContMDiffOn I I ∞ κ.symm O :=
+    (contMDiffOn_extChartAt_symm (I := I) m₀).mono (fun _ hx ↦ hx.1)
+  have hκf : ContMDiffOn I I ∞ κ L := by
+    have hc : ContMDiffOn I I ∞ κ κ.source := by
+      simpa only [κ,extChartAt_source] using (contMDiffOn_extChartAt (I := I) (n := ∞) (x := m₀))
+    exact hc.mono (fun _ hm ↦ hm.1)
+  have hqs : ContMDiffOn I I ∞ q U := hQ.clm_apply hS.contMDiffOn
+  have hqc : ContDiffOn ℝ ∞ (q ∘ κ.symm) O := (hqs.comp hκi hOU).contDiffOn
+  have hqz : (q ∘ κ.symm) z = 0 := by
+    change Q (κ.symm z) (S (κ.symm z)) = 0
+    rw [hback,hp0,map_zero]
+  obtain ⟨r,χ,hr,_,_,hb,hHs,hstart,hend,hout,hcenter,hiso,hzeros⟩ :=
+    exists_local_transverse_zero_linearization_homotopy (q ∘ κ.symm) hO z hzO hqc hqz B hB
+      (V := Set.univ) Filter.univ_mem
+  let H := fun a : ℝ × X ↦ (q ∘ κ.symm) a.2 +
+    (a.1 * χ a.2) • (B (a.2-z) - (q ∘ κ.symm) a.2)
+  let K := κ.symm '' Metric.closedBall z r
+  have hbO : Metric.closedBall z r ⊆ O := fun x hx ↦ (hb hx).1
+  have hbt : Metric.closedBall z r ⊆ κ.target := fun x hx ↦ (hbO hx).1
+  have hKc : IsCompact K := (isCompact_closedBall z r).image_of_continuousOn
+    ((continuousOn_extChartAt_symm (I := I) m₀).mono hbt)
+  have hKL : K ⊆ L := by
+    rintro _ ⟨x,hx,rfl⟩
+    exact hsO x (hbO hx)
+  have hc (m : M) (hm : m ∈ U) :
+      (∀ v, J m v ∈ W m ∧ Q m (J m v) = v) ∧ J m (q m) = S m := by
+    obtain ⟨e,heJ,heQ⟩ := hIso m hm
+    constructor
+    · intro v
+      rw [heJ v]
+      exact ⟨(e v).property,(heQ (e v)).trans (e.symm_apply_apply v)⟩
+    · let w : W m := ⟨S m,hSW m⟩
+      change J m (Q m (w : G)) = (w : G)
+      rw [heQ w,heJ,e.apply_symm_apply]
+  have hJzero (m : M) (hm : m ∈ U) (v : X) : J m v = 0 ↔ v = 0 := by
+    refine ⟨fun he ↦ ?_,fun he ↦ by rw [he,map_zero]⟩
+    exact ((hc m hm).1 v).2.symm.trans ((congrArg (Q m) he).trans (map_zero _))
+  let T := fun m : M ↦ if m ∈ L then J m (H (1,κ m)) else S m
+  let F := fun a : ℝ × M ↦ S a.2 + a.1 • (T a.2 - S a.2)
+  have hTon (m : M) (hm : m ∈ L) : T m = J m (H (1,κ m)) := if_pos hm
+  have hToff (m : M) (hm : m ∉ K) : T m = S m := by
+    by_cases h : m ∈ L
+    · have hx : κ m ∉ Metric.closedBall z r := fun hz ↦ hm ⟨κ m,hz,κ.left_inv h.1⟩
+      rw [hTon m h,hout 1 _ hx,Function.comp_apply,κ.left_inv h.1]
+      exact (hc m h.2.1).2
+    · exact if_neg h
+  have hHs1 : ContDiffOn ℝ ∞ (fun x : X ↦ H (1,x)) O :=
+    hHs.comp ((contDiffOn_const (c := (1:ℝ))).prodMk contDiffOn_id) (fun _ hx ↦ ⟨Set.mem_univ _,hx⟩)
+  have hlocal : ContMDiffOn I 𝓘(ℝ,G) ∞ (fun m ↦ J m (H (1,κ m))) L :=
+    (hJ.mono hLU).clm_apply (hHs1.contMDiffOn.comp hκf hκO)
+  have hT : ContMDiff I 𝓘(ℝ,G) ∞ T := by
+    intro m
+    by_cases hm : m ∈ L
+    · apply (hlocal.contMDiffAt (hL.mem_nhds hm)).congr_of_eventuallyEq
+      filter_upwards [hL.mem_nhds hm] with y hy
+      exact hTon y hy
+    · apply (hS m).congr_of_eventuallyEq
+      filter_upwards [hKc.isClosed.isOpen_compl.mem_nhds (show m ∉ K from fun hk ↦ hm (hKL hk))] with y hy
+      exact hToff y hy
+  have hfst : ContMDiff (𝓘(ℝ,ℝ).prod I) 𝓘(ℝ,ℝ) ∞ (Prod.fst : ℝ × M → ℝ) := contMDiff_fst
+  have hsnd : ContMDiff (𝓘(ℝ,ℝ).prod I) I ∞ (Prod.snd : ℝ × M → M) := contMDiff_snd
+  have hsm : ContMDiff (𝓘(ℝ,ℝ).prod I) 𝓘(ℝ,G) ∞ F :=
+    (hS.comp hsnd).add (hfst.smul ((hT.sub hS).comp hsnd))
+  have hends (m : M) : F (0,m) = S m ∧ F (1,m) = T m := by
+    constructor
+    · simp [F]
+    · change S m + (1:ℝ) • (T m - S m) = T m
+      rw [one_smul]
+      abel
+  have haway (m : M) (hm : m ∉ K) (t : ℝ) : F (t,m) = S m := by simp [F,hToff m hm]
+  have hSC (m : M) (hm : m ∈ L) : J m ((q ∘ κ.symm) (κ m)) = S m := by
+    rw [Function.comp_apply,κ.left_inv hm.1]
+    exact (hc m hm.2.1).2
+  have hAff (t : ℝ) (x : X) : H (t,x) = (q ∘ κ.symm) x + t • (H (1,x) - (q ∘ κ.symm) x) := by
+    have he : H (1,x) - (q ∘ κ.symm) x = χ x • (B (x-z) - (q ∘ κ.symm) x) := by
+      change (q ∘ κ.symm) x + (1 * χ x) • _ - (q ∘ κ.symm) x = _
+      rw [one_mul]
+      abel
+    rw [he,smul_smul]
+  have hFon (t : ℝ) (m : M) (hm : m ∈ L) : F (t,m) = J m (H (t,κ m)) := by
+    change S m + t • (T m - S m) = _
+    rw [hAff t (κ m),map_add,map_smul,map_sub,hSC m hm,hTon m hm]
+  have hzeroall (t : ℝ) (ht' : t ∈ Set.Icc (0:ℝ) 1) (m : M) : F (t,m) = 0 ↔ S m = 0 := by
+    by_cases hm : m ∈ L
+    · calc
+        _ ↔ H (t,κ m) = 0 := by rw [hFon t m hm,hJzero m hm.2.1]
+        _ ↔ (q ∘ κ.symm) (κ m) = 0 := hzeros t ht' (κ m)
+        _ ↔ S m = 0 := by rw [← hSC m hm,hJzero m hm.2.1]
+    · rw [haway m (fun hk ↦ hm (hKL hk)) t]
+  have hJd : DifferentiableAt ℝ (J ∘ κ.symm) z :=
+    ((hJ.comp hκi hOU).contDiffOn.contDiffAt (hO.mem_nhds hzO)).differentiableAt (by simp)
+  let deriv := (J (κ.symm z)).comp B.toContinuousLinearMap
+  have hjet (t : ℝ) : HasFDerivAt (fun x ↦ F (t,κ.symm x)) deriv z := by
+    have hmod : HasFDerivAt (fun x ↦ J (κ.symm x) (H (t,x))) deriv z := by
+      simpa only [Function.comp_apply,(hcenter t).1,map_zero,add_zero] using
+        hJd.hasFDerivAt.clm_apply (hcenter t).2
+    apply hmod.congr_of_eventuallyEq
+    filter_upwards [hO.mem_nhds hzO] with x hx
+    change F (t,κ.symm x) = J (κ.symm x) (H (t,x))
+    rw [hFon t _ (hsO x hx),κ.right_inv hx.1]
+  have hDS : DS = deriv := by
+    have hsjet : HasFDerivAt (S ∘ κ.symm) deriv z :=
+      (hjet 0).congr_of_eventuallyEq (Filter.Eventually.of_forall (fun x ↦ ((hends (κ.symm x)).1).symm))
+    exact hsjet.fderiv
+  refine ⟨r,T,hr,hbt,hKc,fun m hm ↦ (hKL hm).2,hT,hsm,hends,?_,haway,hzeroall,?_,?_,?_⟩
+  · intro t m
+    by_cases hm : m ∈ L
+    · rw [hFon t m hm]
+      exact ((hc m hm.2.1).1 _).1
+    · rw [haway m (fun hk ↦ hm (hKL hk)) t]
+      exact hSW m
+  · intro t
+    constructor
+    · calc
+        F (t,p) = J p (H (t,z)) := hFon t p ⟨hpκ,hpU,hpV⟩
+        _ = 0 := by rw [(hcenter t).1,map_zero]
+    · rw [hDS]
+      exact hjet t
+  · intro y hyneq hy
+    have hyK : y ∉ K := by
+      rintro ⟨x,hx,rfl⟩
+      have hzero : (q ∘ κ.symm) x = 0 := by
+        change Q (κ.symm x) (S (κ.symm x)) = 0
+        rw [hy,map_zero]
+      have hxz := (hiso 0 ⟨le_rfl,zero_le_one⟩ x hx).mp ((hstart x).trans hzero)
+      exact hyneq ((congrArg κ.symm hxz).trans hback)
+    filter_upwards [hKc.isClosed.isOpen_compl.mem_nhds hyK] with m hm
+    exact haway m hm
+  · intro x hx
+    have hxr := Metric.closedBall_subset_closedBall (half_le_self hr.le) hx
+    have hxO := hbO hxr
+    rw [hTon _ (hsO x hxO),κ.right_inv hxO.1,hend x hx]
+    exact ((hc _ hxO.2.1).1 _).2
+
+end CriticalEmbedding.Stress
+end
