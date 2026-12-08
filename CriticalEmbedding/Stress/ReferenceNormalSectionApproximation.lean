@@ -16,6 +16,8 @@ import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
 import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.Topology.Connected.PathConnected
+import Mathlib.LinearAlgebra.UnitaryGroup
+import GlobalEmbedding.Paper.SmoothPositiveMatrixRoot
 
 /-! # Relative smoothing of actual prescribed-energy normal coefficient sections
 
@@ -8746,6 +8748,82 @@ theorem exists_normalized_linear_equiv_sphere_homotopy
   · intro u
     exact congrArg NormedSpace.normalize (hend u)
   · exact { toContinuousMap := H, map_zero_left := fun _ ↦ rfl, map_one_left := fun _ ↦ rfl }
+
+end CriticalEmbedding.Stress
+end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Matrix
+open scoped MatrixOrder Matrix.Norms.L2Operator
+
+/-- Orthogonal polar normalization sends paths in the real special linear group to paths
+in the special orthogonal group and fixes their special orthogonal endpoints. -/
+theorem joined_one_real_specialOrthogonalGroup
+    {K : Type*} [Fintype K] [DecidableEq K]
+    (A : Matrix.specialOrthogonalGroup K ℝ) : Joined 1 A := by
+  classical
+  let SL := Matrix.SpecialLinearGroup K ℝ
+  let Sym := selfAdjoint.submodule ℝ (Matrix K K ℝ)
+  let M (a : SL) : Matrix K K ℝ := a.val
+  have hM : Continuous M := continuous_subtype_val
+  have hG (a : SL) : ((M a)ᴴ * M a).PosDef :=
+    Matrix.PosDef.conjTranspose_mul_self _ (Matrix.mulVec_injective_of_isUnit
+      (Matrix.SpecialLinearGroup.toGL a).isUnit)
+  let gram (a : SL) : Sym := ⟨(M a)ᴴ * M a, (hG a).isHermitian⟩
+  have hg : Continuous gram := (hM.matrix_conjTranspose.mul hM).subtype_mk _
+  have hroot (a : SL) := GlobalEmbedding.Paper.smooth_positive_matrix_root (gram a) (hG a)
+  let P (a : SL) := CFC.sqrt (gram a : Matrix K K ℝ)
+  let C (a : SL) := (P a)⁻¹
+  have hP (a : SL) : (P a).PosDef := (hroot a).1
+  have hPP (a : SL) : P a * P a = (gram a : Matrix K K ℝ) :=
+    (pow_two (P a)).symm.trans (hroot a).2.1
+  have hC : Continuous C := by
+    apply continuous_iff_continuousAt.mpr
+    intro a
+    have hR : ContinuousAt (fun H : Sym ↦ (CFC.sqrt (H : Matrix K K ℝ))⁻¹) (gram a) :=
+      (hroot a).2.2.2.2.1.continuousAt
+    exact hR.comp hg.continuousAt
+  let Q (a : SL) := M a * C a
+  have horth (a : SL) : (Q a)ᵀ * Q a = 1 := by
+    have hu : IsUnit (P a).det := (Matrix.isUnit_iff_isUnit_det _).mp (hP a).isUnit
+    have hCP : C a * P a = 1 := Matrix.nonsing_inv_mul _ hu
+    have hPC : P a * C a = 1 := Matrix.mul_nonsing_inv _ hu
+    have hcstar : (C a)ᴴ = C a := (hP a).inv.isHermitian.eq
+    rw [← Matrix.conjTranspose_eq_transpose_of_trivial (Q a)]
+    change (M a * C a)ᴴ * (M a * C a) = 1
+    rw [Matrix.conjTranspose_mul, hcstar]
+    calc
+      C a * (M a)ᴴ * (M a * C a) = C a * (gram a : Matrix K K ℝ) * C a := by
+        change _ = C a * ((M a)ᴴ * M a) * C a
+        simp only [mul_assoc]
+      _ = (C a * P a) * (P a * C a) := by rw [← hPP a]; simp only [mul_assoc]
+      _ = 1 := by rw [hCP,hPC,one_mul]
+  have hdet (a : SL) : (Q a).det = 1 := by
+    have hpos : 0 < (Q a).det := by
+      change 0 < (M a * C a).det
+      rw [Matrix.det_mul, show (M a).det = 1 from a.property, one_mul]
+      exact (hP a).inv.det_pos
+    have hs : (Q a).det ^ 2 = 1 := by
+      simpa only [pow_two, Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] using
+        (congrArg Matrix.det (horth a))
+    exact (sq_eq_one_iff.mp hs).resolve_right (by intro he; linarith only [hpos, he])
+  let pol (a : SL) : Matrix.specialOrthogonalGroup K ℝ :=
+    ⟨Q a, Matrix.mem_specialOrthogonalGroup_iff.mpr
+      ⟨(Matrix.mem_orthogonalGroup_iff' K ℝ).mpr (horth a), hdet a⟩⟩
+  have hpol : Continuous pol := (hM.mul hC).subtype_mk _
+  have hfix (a : SL) (h : (M a)ᵀ * M a = 1) : (pol a).val = M a := by
+    change M a * (CFC.sqrt ((M a)ᴴ * M a))⁻¹ = M a
+    rw [Matrix.conjTranspose_eq_transpose_of_trivial, h, CFC.sqrt_one, inv_one, mul_one]
+  have hone : pol (1 : SL) = 1 := Subtype.ext (hfix 1 (by
+    change (1 : Matrix K K ℝ)ᵀ * 1 = 1
+    simp))
+  have hA := Matrix.mem_specialOrthogonalGroup_iff.mp A.property
+  let liftA : SL := ⟨A.val,hA.2⟩
+  have hend : pol liftA = A :=
+    Subtype.ext (hfix liftA ((Matrix.mem_orthogonalGroup_iff' K ℝ).mp hA.1))
+  simpa only [hone, hend] using (joined_one_real_specialLinearGroup liftA).map hpol
 
 end CriticalEmbedding.Stress
 end
