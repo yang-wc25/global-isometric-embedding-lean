@@ -1,6 +1,9 @@
 import CriticalEmbedding.Installation.H2SingleWitness
 import CriticalEmbedding.Installation.PolarGap
 import GlobalEmbedding.Paper.NormalSpace
+import CriticalEmbedding.Reference.C1Realization
+import CriticalEmbedding.Reference.HeightExistence
+import CriticalEmbedding.Reference.ReferenceSeed
 
 open Bundle Manifold Topology GlobalEmbedding.Paper
 open CriticalEmbedding.Installation
@@ -166,6 +169,94 @@ theorem exists_referenceHorizontal_and_initialCriticalGraph_with_normal_gap
   have hrGap := normal_gap_of_H2_derivative_bound g' f fRef hf (1/12)
     (by norm_num) le_rfl hRefBound x
   exact half_gap_of_quarter_gaps huGap hrGap
+
+/-- Construct the horizontal realization and its uniform approximation contract
+before choosing the common smooth reference and the subsequent graph witnesses. -/
+theorem exists_referenceHorizontal_and_initialCriticalGraph_of_horizontalStart
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] [T2Space M] (hn : 7 ≤ n)
+    {δ : ℝ} (hδ : 0 < δ) (b : M → E (2*n+1))
+    (hb : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n+1)) ∞ b) (hbInj : Function.Injective b)
+    (g g' : Reference.Draft.Metric n M)
+    (hbase : ∀ x v w, g'.inner x v w = g.inner x v w -
+      δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v w)
+    (hstart : Reference.Draft.horizontalStart n M) :
+    ∃ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f ∧
+      Reference.Draft.approximationContract g' f ∧
+    ∃ fRef : M → E (2*n-1),
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ fRef ∧
+      (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) fRef x)) ∧
+      (∀ x, ‖fRef x - f x‖ ≤ (1/12:ℝ)) ∧
+      (∀ x (v : TangentSpace 𝓘(ℝ,E n) x), ‖mvfderiv 𝓘(ℝ,E n) fRef x v -
+        mvfderiv 𝓘(ℝ,E n) f x v‖^2 ≤ (1/12:ℝ)^2 * g'.inner x v v) ∧
+      ∀ K : ℝ, 0 ≤ K → ∃ A₀ C : ℝ, 0 < A₀ ∧ 0 < C ∧
+        ∀ H : ℝ → Phase1.CovariantTwoTensorField n M, ∀ A : ℝ,
+        0 < A → A < A₀ → K*A^2 < 1 → Phase1.IsSmoothSymmetricTensor (H A) →
+        (∀ x v, |H A x v v| ≤ K*A^2*g'.inner x v v) →
+        ∀ η : ℝ, 0 < η → ∃ u : M → E (2*n-1),
+          ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u ∧
+          (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) u x)) ∧
+          (∀ x, ‖u x-f x‖ ≤ C*A) ∧
+          (∀ x (v : TangentSpace 𝓘(ℝ,E n) x), ‖mvfderiv 𝓘(ℝ,E n) u x v -
+            mvfderiv 𝓘(ℝ,E n) f x v‖^2 ≤ (C*A)^2 * g'.inner x v v) ∧
+          (∀ x, ‖(normalSpace (I := 𝓘(ℝ,E n)) u x).starProjection -
+            (normalSpace (I := 𝓘(ℝ,E n)) fRef x).starProjection‖ ≤ (1/2:ℝ)) ∧
+          let F := initialCriticalGraph hn δ u b
+          ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧ IsEmbedding F ∧
+          (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x)) ∧
+          (∀ x v w, originalResidual g F x v w =
+            g'.inner x v w - inducedMetric (I := 𝓘(ℝ,E n)) u x v w) ∧
+          (∀ x v, v ≠ 0 → let err := originalResidual g F x v v - H A x v v
+            0 < err ∧ err < η*g'.inner x v v) := by
+  have hn₃ : 3 ≤ n := by omega
+  obtain ⟨f, hf, hH2⟩ := Reference.exists_c1_reference_of_horizontalStart hn₃ g' hstart
+  exact ⟨f, hf, hH2, exists_referenceHorizontal_and_initialCriticalGraph_with_normal_gap
+    hn hδ b hb hbInj g g' hbase f hf hH2⟩
+
+/-- Elect the height before its scale and realize the reduced metric at every
+smaller positive scale using the given horizontal immersion. -/
+theorem exists_height_scale_and_initialCriticalGraph_of_horizontalStart
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] [T2Space M] (hn : 7 ≤ n)
+    (g : Reference.Draft.Metric n M) (hstart : Reference.Draft.horizontalStart n M) :
+    ∃ b : M → E (2*n+1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n+1)) ∞ b ∧
+      IsEmbedding b ∧ (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n+1)) b x)) ∧
+      ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∃ g' : Reference.Draft.Metric n M,
+        (∀ x v w, g'.inner x v w = g.inner x v w -
+          δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v w) ∧
+        (∀ x v, (1/2 : ℝ) * g.inner x v v ≤ g'.inner x v v) ∧
+        ∃ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f ∧
+          Reference.Draft.approximationContract g' f ∧
+        ∃ fRef : M → E (2*n-1),
+          ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ fRef ∧
+          (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) fRef x)) ∧
+          (∀ x, ‖fRef x - f x‖ ≤ (1/12:ℝ)) ∧
+          (∀ x (v : TangentSpace 𝓘(ℝ,E n) x), ‖mvfderiv 𝓘(ℝ,E n) fRef x v -
+            mvfderiv 𝓘(ℝ,E n) f x v‖^2 ≤ (1/12:ℝ)^2 * g'.inner x v v) ∧
+          ∀ K : ℝ, 0 ≤ K → ∃ A₀ C : ℝ, 0 < A₀ ∧ 0 < C ∧
+            ∀ H : ℝ → Phase1.CovariantTwoTensorField n M, ∀ A : ℝ,
+            0 < A → A < A₀ → K*A^2 < 1 → Phase1.IsSmoothSymmetricTensor (H A) →
+            (∀ x v, |H A x v v| ≤ K*A^2*g'.inner x v v) →
+            ∀ η : ℝ, 0 < η → ∃ u : M → E (2*n-1),
+              ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u ∧
+              (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) u x)) ∧
+              (∀ x, ‖u x-f x‖ ≤ C*A) ∧
+              (∀ x (v : TangentSpace 𝓘(ℝ,E n) x), ‖mvfderiv 𝓘(ℝ,E n) u x v -
+                mvfderiv 𝓘(ℝ,E n) f x v‖^2 ≤ (C*A)^2 * g'.inner x v v) ∧
+              (∀ x, ‖(normalSpace (I := 𝓘(ℝ,E n)) u x).starProjection -
+                (normalSpace (I := 𝓘(ℝ,E n)) fRef x).starProjection‖ ≤ (1/2:ℝ)) ∧
+              let F := initialCriticalGraph hn δ u b
+              ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧ IsEmbedding F ∧
+              (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x)) ∧
+              (∀ x v w, originalResidual g F x v w =
+                g'.inner x v w - inducedMetric (I := 𝓘(ℝ,E n)) u x v w) ∧
+              (∀ x v, v ≠ 0 → let err := originalResidual g F x v v - H A x v v
+                0 < err ∧ err < η*g'.inner x v v) := by
+  obtain ⟨b, hb, he, hi⟩ := Reference.heightExists_of_compact (n := n) (M := M)
+  obtain ⟨δ₀, h₀, hscale⟩ := Reference.exists_height_metric_scale_cap g b hb
+  refine ⟨b, hb, he, hi, δ₀, h₀, ?_⟩
+  intro δ hδ hδ₀
+  obtain ⟨g', hbase, hlower⟩ := hscale δ hδ hδ₀
+  exact ⟨g', hbase, hlower, exists_referenceHorizontal_and_initialCriticalGraph_of_horizontalStart
+    hn hδ b hb he.injective g g' hbase hstart⟩
 
 end
 end CriticalEmbedding.Stress

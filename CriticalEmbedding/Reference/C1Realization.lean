@@ -452,6 +452,15 @@ theorem exists_c1_realization_of_smooth_immersion [T2Space M] [CompactSpace M]
       _ = (θ+1)*d j*G.inner x v v := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (hGle x v).2 (mul_nonneg (by linarith [hθ]) (hd j).le)
 
+/-- One horizontal immersion yields a single C¹ realization to which the
+smooth approximation contract applies for every target and tolerance. -/
+theorem exists_c1_reference_of_horizontalStart [T2Space M] [CompactSpace M]
+    (hn : 3 ≤ n) (g : Draft.Metric n M) (hstart : Draft.horizontalStart n M) :
+    ∃ f : M → E (2*n-1), Draft.c1Realizes g f ∧ Draft.approximationContract g f := by
+  obtain ⟨u, hu, hi⟩ := hstart
+  obtain ⟨f, hf⟩ := exists_c1_realization_of_smooth_immersion hn g u hu hi
+  exact ⟨f, hf, approximationContract_of_c1Realizes hn g hf⟩
+
 end HOneRepair
 
 end CriticalEmbedding.Reference

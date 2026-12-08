@@ -4529,3 +4529,201 @@ theorem exists_fixed_chart_even_dim_opposite_bubble_pair {n : ℕ} {M : Type*}
       i hi hinj s hs hn m₀ hs₀ heven Set.univ isOpen_univ (Set.mem_univ m₀))
 
 end CriticalEmbedding.Stress
+
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper Filter
+open scoped ContDiff Topology
+
+/-- Insert either signed bubble into one prescribed neighborhood. The fields are
+global, and both choices use the same two material points and center frame. -/
+theorem exists_global_even_dim_opposite_bubble_pair_in {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (PreEu n) M] [IsManifold 𝓘(ℝ,PreEu n) ∞ M]
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hinj : ∀ m, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i m))
+    (s : M → PreEu (2*n)) (hs : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ s)
+    (hn : ∀ m, s m ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i m) (m₀ : M)
+    (hs₀ : s m₀ ≠ 0) (heven : Even n) (B : Set M) (hB : IsOpen B) (hmB : m₀ ∈ B) :
+    let I := 𝓘(ℝ,PreEu n)
+    let κ := extChartAt I m₀
+    let x₀ := κ m₀
+    let D := fderiv ℝ (i ∘ κ.symm)
+    let ν := fun m ↦ normalSpace (I := I) i m
+    let hor := fun v : PreEu (2*n) ↦ WithLp.toLp 2 (v,(0:ℝ))
+    let last := WithLp.toLp 2 ((0:PreEu (2*n)),(1:ℝ))
+    ∃ (r : ℝ) (α : PreEu n) (ℓ₀ : PreEu n ≃ₗᵢ[ℝ] ν (κ.symm x₀))
+      (E : (PreEu n × PreStab n) ≃L[ℝ] PreStab (2*n)) (μp μm : ℝ)
+      (N S : Bool → M → PreStab (2*n)),
+      let d := r/12
+      let qp := x₀+d • α
+      let qm := x₀-d • α
+      let K := κ.symm '' Metric.closedBall x₀ r
+      let detAt := fun F : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n) ↦
+        (E.symm.toLinearEquiv.toLinearMap.comp F.toLinearMap).det
+      0<r ∧ ‖α‖=1 ∧ Metric.closedBall x₀ r⊆κ.target ∧ IsCompact K ∧ K⊆B ∧
+      (∀ m∈K, s m≠0) ∧ qp∈Metric.ball x₀ (r/4) ∧ qm∈Metric.ball x₀ (r/4) ∧
+      κ.symm qp≠κ.symm qm ∧
+      (∀ (v : PreEu n) (w : PreStab n), E (v,w)=WithLp.toLp 2 (D x₀ v+(ℓ₀ w.fst : PreEu (2*n)),w.snd)) ∧
+      0<μp ∧ 0<μm ∧
+      (∀ y,s y=0 → ∀ᶠ m in 𝓝 y, ∀b, N b m=last ∧ S b m=hor (s m)) ∧
+      ∀ b : Bool, ContMDiff I 𝓘(ℝ,PreStab (2*n)) ∞ (N b) ∧
+        ContMDiff I 𝓘(ℝ,PreStab (2*n)) ∞ (S b) ∧
+        (∀ m, ‖N b m‖=1) ∧ (∀ m, (N b m).fst ∈ ν m ∧ (S b m).fst ∈ ν m) ∧
+        (∀ m, inner ℝ (S b m) (N b m)=0) ∧
+        (∀ m, m∉K → N b m=last ∧ S b m=hor (s m)) ∧
+        (∀ m, S b m=0 ↔ s m=0 ∨ m=κ.symm qp ∨ m=κ.symm qm) ∧
+        (∀ x, x=qp ∨ x=qm → HasFDerivAt (S b ∘ κ.symm) (fderiv ℝ (S b ∘ κ.symm) x) x ∧
+          (∀ h, ‖fderiv ℝ (S b ∘ κ.symm) x h‖=d⁻¹*‖h‖) ∧
+          Function.Injective (fderiv ℝ (S b ∘ κ.symm) x) ∧
+          (fderiv ℝ (S b ∘ κ.symm) x).toLinearMap.range =
+            (ν (κ.symm x)).comap (WithLp.fstL 2 ℝ (PreEu (2*n)) ℝ).toLinearMap ⊓ (ℝ ∙ N b (κ.symm x))ᗮ) ∧
+        ∃ Fp Fm : (PreEu n × PreStab n) ≃ₗ[ℝ] PreStab (2*n),
+          (∀(v h : PreEu n)(t:ℝ), Fp (v,WithLp.toLp 2 (h,t))=
+            hor (D qp v)+fderiv ℝ (S b ∘ κ.symm) qp h+t • N b (κ.symm qp)) ∧
+          (∀(v h : PreEu n)(t:ℝ), Fm (v,WithLp.toLp 2 (h,t))=
+            hor (D qm v)+fderiv ℝ (S b ∘ κ.symm) qm h+t • N b (κ.symm qm)) ∧
+          detAt Fp = (if b then μp else -μp) ∧ detAt Fm = (if b then μm else -μm) := by
+  classical
+  intro I κ x₀ D ν hor last
+  obtain ⟨r,α,ℓ₀,E,μp,μm,N,S,hfields⟩ :=
+    exists_fixed_chart_even_dim_opposite_bubble_pair_in i hi hinj s hs hn m₀ hs₀ heven B hB hmB
+  let d := r/12
+  let qp := x₀+d • α
+  let qm := x₀-d • α
+  let Z := Metric.closedBall x₀ r
+  let K := κ.symm '' Z
+  obtain ⟨hr,hα,hZ,hknz,hpb,hmb,_,hmat,hE,hμp,hμm,_,hpair⟩ := hfields
+  have hZt : Z ⊆ κ.target := fun x hx ↦ (hZ hx).1
+  have hKt : IsCompact K := (isCompact_closedBall x₀ r).image_of_continuousOn
+    ((continuousOn_extChartAt_symm (I := I) m₀).mono hZt)
+  have hKs : K ⊆ κ.source := by
+    rintro _ ⟨x,hx,rfl⟩
+    exact κ.map_target (hZt hx)
+  have hKB : K ⊆ B := by
+    rintro _ ⟨x,hx,rfl⟩
+    exact (hZ hx).2
+  have hNZ : ∀ m∈K, s m ≠ 0 := by
+    rintro _ ⟨x,hx,rfl⟩
+    exact hknz x hx
+  have hpball : Metric.ball x₀ (r/4) ⊆ Z :=
+    (Metric.ball_subset_ball (by linarith : r/4 ≤ r)).trans Metric.ball_subset_closedBall
+  have hpt : qp ∈ κ.target := hZt (hpball hpb)
+  have hmt : qm ∈ κ.target := hZt (hpball hmb)
+  have hsource : IsOpen κ.source := isOpen_extChartAt_source (I := I) m₀
+  have htarget : IsOpen κ.target := isOpen_extChartAt_target (I := I) m₀
+  have hκ : ContMDiffOn I 𝓘(ℝ,PreEu n) ∞ κ κ.source := by
+    simpa only [κ, extChartAt_source] using (contMDiffOn_extChartAt (I := I) (n := ∞) (x := m₀))
+  let ext (f : PreEu n → PreStab (2*n)) (f₀ : M → PreStab (2*n)) (m : M) :=
+    if m ∈ κ.source then f (κ m) else f₀ m
+  have hOn (f f₀) (m : M) (hm : m ∈ κ.source) : ext f f₀ m = f (κ m) := by
+    simp only [ext, if_pos hm]
+  have hOff (f f₀) (hmatch : ∀ x, x∉Z → f x = f₀ (κ.symm x))
+      (m : M) (hm : m∉K) : ext f f₀ m = f₀ m := by
+    by_cases hsrc : m ∈ κ.source
+    · have hz : κ m ∉ Z := fun h ↦ hm ⟨κ m,h,κ.left_inv hsrc⟩
+      rw [hOn f f₀ m hsrc,hmatch _ hz,κ.left_inv hsrc]
+    · simp only [ext, if_neg hsrc]
+  have hSmooth (f f₀) (hf : ContDiffOn ℝ ∞ f κ.target)
+      (hf₀ : ContMDiff I 𝓘(ℝ,PreStab (2*n)) ∞ f₀)
+      (hmatch : ∀ x, x∉Z → f x = f₀ (κ.symm x)) :
+      ContMDiff I 𝓘(ℝ,PreStab (2*n)) ∞ (ext f f₀) := by
+    intro m
+    by_cases hm : m ∈ κ.source
+    · have hf' : ContMDiffAt 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ f (κ m) :=
+        (hf.contDiffAt (htarget.mem_nhds (κ.map_source hm))).contMDiffAt
+      apply (hf'.comp m (hκ.contMDiffAt (hsource.mem_nhds hm))).congr_of_eventuallyEq
+      filter_upwards [hsource.mem_nhds hm] with y hy
+      exact hOn f f₀ y hy
+    · apply (hf₀ m).congr_of_eventuallyEq
+      filter_upwards [hKt.isClosed.isOpen_compl.mem_nhds (show m∉K from fun h ↦ hm (hKs h))] with y hy
+      exact hOff f f₀ hmatch y hy
+  let Ng (b : Bool) := ext (N b) (fun _ ↦ last)
+  let Sg (b : Bool) := ext (S b) (fun m ↦ hor (s m))
+  have haway (m : M) (hm : m∉K) (b : Bool) : Ng b m = last ∧ Sg b m = hor (s m) := by
+    obtain ⟨_,_,_,_,_,hout,_⟩ := hpair b
+    exact ⟨hOff (N b) _ (fun x hx ↦ (hout x hx).1) m hm,
+      hOff (S b) _ (fun x hx ↦ (hout x hx).2) m hm⟩
+  have hback (x : PreEu n) (hx : x ∈ κ.target) (b : Bool) :
+      Ng b (κ.symm x) = N b x ∧ Sg b (κ.symm x) = S b x := by
+    rw [show Ng b (κ.symm x) = N b (κ (κ.symm x)) from hOn _ _ _ (κ.map_target hx),
+      show Sg b (κ.symm x) = S b (κ (κ.symm x)) from hOn _ _ _ (κ.map_target hx),
+      κ.right_inv hx] <;> exact ⟨rfl,rfl⟩
+  let H₀ : PreEu (2*n) →L[ℝ] PreStab (2*n) :=
+    (WithLp.prodContinuousLinearEquiv 2 ℝ (PreEu (2*n)) ℝ).symm.toContinuousLinearMap.comp
+      ((ContinuousLinearMap.id ℝ (PreEu (2*n))).prod 0)
+  have hhor : ContMDiff I 𝓘(ℝ,PreStab (2*n)) ∞ (fun m ↦ hor (s m)) :=
+    (ContinuousLinearMap.contMDiff H₀).comp hs
+  have hlast : ‖last‖ = 1 := by
+    have hh := WithLp.prod_norm_sq_eq_of_L2 last
+    change ‖last‖^2 = ‖(0 : PreEu (2*n))‖^2 + ‖(1:ℝ)‖^2 at hh
+    simp only [norm_zero, zero_pow (by decide : (2:ℕ) ≠ 0), norm_one, one_pow, zero_add] at hh
+    nlinarith [norm_nonneg last]
+  have hor_zero (v : PreEu (2*n)) : hor v=0 ↔ v=0 := by
+    constructor
+    · intro h
+      exact congrArg (fun w : PreStab (2*n) ↦ w.fst) h
+    · rintro rfl
+      rfl
+  refine ⟨r,α,ℓ₀,E,μp,μm,Ng,Sg,hr,hα,hZt,hKt,hKB,hNZ,hpb,hmb,hmat,hE,hμp,hμm,?_,?_⟩
+  · intro m hm
+    filter_upwards [hKt.isClosed.isOpen_compl.mem_nhds (show m∉K from fun h ↦ hNZ m h hm)] with y hy
+    exact haway y hy
+  · intro b
+    obtain ⟨hNc,hSc,hNu,hNν,horth,hout,hzero,hjet,Fp,Fm,hFp,hFm,hdetp,hdetm⟩ := hpair b
+    have hnsm := hSmooth (N b) (fun _ ↦ last) hNc contMDiff_const (fun x hx ↦ (hout x hx).1)
+    have hssm := hSmooth (S b) (fun m ↦ hor (s m)) hSc hhor (fun x hx ↦ (hout x hx).2)
+    have hvalues (m : M) (hm : m∈κ.source) : Ng b m=N b (κ m) ∧ Sg b m=S b (κ m) :=
+      ⟨hOn _ _ _ hm,hOn _ _ _ hm⟩
+    have hxgerm (x : PreEu n) (hx : x∈κ.target) :
+        Sg b ∘ κ.symm =ᶠ[𝓝 x] S b := by
+      filter_upwards [htarget.mem_nhds hx] with y hy
+      exact (hback y hy b).2
+    have hdf (x : PreEu n) (hx : x∈κ.target) :
+        fderiv ℝ (Sg b ∘ κ.symm) x = fderiv ℝ (S b) x := (hxgerm x hx).fderiv_eq
+    refine ⟨hnsm,hssm,?_,?_,?_,fun m hm ↦ haway m hm b,?_,?_,Fp,Fm,?_,?_,hdetp,hdetm⟩
+    · intro m
+      by_cases hm : m∈κ.source
+      · rw [(hvalues m hm).1]
+        exact hNu _
+      · rw [(haway m (fun h ↦ hm (hKs h)) b).1]
+        exact hlast
+    · intro m
+      by_cases hm : m∈κ.source
+      · rw [(hvalues m hm).1,(hvalues m hm).2]
+        have h := hNν (κ m) (κ.map_source hm)
+        change (N b (κ m)).fst ∈ ν (κ.symm (κ m)) ∧ (S b (κ m)).fst ∈ ν (κ.symm (κ m)) at h
+        rwa [κ.left_inv hm] at h
+      · rw [(haway m (fun h ↦ hm (hKs h)) b).1,(haway m (fun h ↦ hm (hKs h)) b).2]
+        exact ⟨(ν m).zero_mem,hn m⟩
+    · intro m
+      by_cases hm : m∈κ.source
+      · rw [(hvalues m hm).1,(hvalues m hm).2]
+        exact horth _
+      · rw [(haway m (fun h ↦ hm (hKs h)) b).1,(haway m (fun h ↦ hm (hKs h)) b).2]
+        simp [hor,last,WithLp.prod_inner_apply]
+    · intro m
+      by_cases hm : m∈κ.source
+      · rw [(hvalues m hm).2,hzero]
+        change (s (κ.symm (κ m))=0 ∨ κ m=qp ∨ κ m=qm) ↔ _
+        rw [κ.left_inv hm]
+        have heq (x : PreEu n) (hx : x∈κ.target) : κ m=x ↔ m=κ.symm x :=
+          ⟨fun h ↦ (κ.left_inv hm).symm.trans (congrArg κ.symm h),
+            fun h ↦ (congrArg κ h).trans (κ.right_inv hx)⟩
+        rw [heq qp hpt,heq qm hmt]
+      · have hpx : m≠κ.symm qp := by rintro rfl; exact hm (κ.map_target hpt)
+        have hmx : m≠κ.symm qm := by rintro rfl; exact hm (κ.map_target hmt)
+        rw [(haway m (fun h ↦ hm (hKs h)) b).2,hor_zero]
+        simp only [hpx,hmx,or_false]
+    · intro x hx
+      have hxt : x∈κ.target := hx.elim (fun h ↦ h.symm ▸ hpt) (fun h ↦ h.symm ▸ hmt)
+      obtain ⟨hd,hnorm,hin,hrange⟩ := hjet x hx
+      rw [hdf x hxt,(hback x hxt b).1]
+      exact ⟨hd.congr_of_eventuallyEq (hxgerm x hxt),hnorm,hin,hrange⟩
+    · intro v h t
+      rw [hdf qp hpt,(hback qp hpt b).1]
+      exact hFp v h t
+    · intro v h t
+      rw [hdf qm hmt,(hback qm hmt b).1]
+      exact hFm v h t
+
+end CriticalEmbedding.Stress
