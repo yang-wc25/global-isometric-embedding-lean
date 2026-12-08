@@ -6212,3 +6212,47 @@ Root and the same original three agents checked these replacements.
 D applies and validates them under its existing ownership; MTJ is rerun
 only after the actual failing inputs change. Theorem1, unconditional
 PrescribedMetricTarget and the full repository build remain OPEN.
+
+## Phase 2.5: next actual dependency layer and new complete MTJ gate
+
+The D101 receipt 7504641026 for request 7504524174 was read in full:
+0990eac4f4598bc3166085fa26a6d718e18b291f,
+runs/20261208-031634-c7504524174, 1085578 raw characters/14108 split lines,
+lake 292.82 s / exit 1, total 323.39 s. Coordinates actually Built in 14 s and
+PhysicalShapeContinuation in 35 s. No independent query executed; the
+requested 21 names are not an acceptance result. The mandatory Hardy
+chain then exposed 15 actual diagnostics in HardyKoszulEdgeMatrix.
+
+The same original three agents split those diagnostics into typed block
+coordinates, operator identities, and default-budget proof elaboration.
+The first three exact replacements were handed over in verified Issue3
+7504704018. A complete 335-to-389-line internal candidate was reviewed,
+but D104 independently published its own repair first. The old candidate
+is not applied or published as a current replacement for D104.
+
+D102 at 21199b65 applied the four Convergence repairs above. Root read
+all four complete sources again at bb496417: Constructed, Installed and
+Quartic equal the handed-over complete candidates; LowJets uses le_rfl
+for the same bound. All current source texts match D102, and every
+existing option is preserved. Its original request 7504648707 is pending
+at this snapshot. No D-owned source has been written by TB09.
+
+D104 at bb49641797090d3f7717698e5fccf750069784ac repairs every observed
+EdgeMatrix diagnostic group. Root and the original proof agent checked
+the complete 20933-character / 413-split-line source: all 19 public heads
+and 3 imports are unchanged, no option or placeholder is added. Its
+explicit actual finite-face enumeration and concrete/generic operator
+identities retain the original Hardy operator and complex conjugation.
+The original D104 request 7504771092 is pending at this snapshot.
+
+All then-known mandatory failed inputs therefore have actual source
+changes. Root re-read the unchanged canonical MTJ source and the repaired
+ancestors, then issued original Issue2
+[7504796424](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7504796424)
+at bb496417: the single MaterialTargetJets target with the same 43 exact
+named queries. Its four-line body was read back in full. This new gate
+is PENDING; the earlier two failed attempts remain recorded separately.
+All 43 exports remain UNVERIFIED in one pending node; 22 accepted nodes
+are unchanged. Continue from actual receipts and concrete diagnostics.
+Theorem1, unconditional PrescribedMetricTarget and the full build remain
+OPEN.

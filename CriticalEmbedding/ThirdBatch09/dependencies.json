@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2.5: 22 earlier canonical nodes remain accepted. The one MTJ node contains 43 unverified public exports. Its complete original Issue2 gate 7504355721 -> FAIL7504427472 was read in full (216a9191, 1119232 characters, 13500 split lines): lake build exit1/102.28s, total119.37s, no independent type/axiom query. PhysicalComparisonFirstArray and HardySignSymbolEquivariance actually Built, exposing six remaining upstream roots. D101 has repaired the two A roots; four minimal existing Convergence candidates are handed to D, with no source or budget change by TB09. True common positive Taylor/angular/spatial comparison jets, PrescribedMetricTarget, Theorem1 and the whole build remain OPEN.",
+  "proof_status": "Phase 2.5: 22 earlier canonical nodes remain accepted; MTJ is the single pending canonical node with 43 unverified public exports. Complete gate 7504355721 failed at six upstream roots. Root fully read D101's 0990eac4 receipt/raw: Coordinates and PhysicalShapeContinuation actually Built, while new mandatory HardyKoszulEdgeMatrix failed. D102 applied the four remaining Convergence repairs; D104 changed all observed EdgeMatrix diagnostic sites while preserving all 19 public heads, imports and budgets. Root verified current complete sources and submitted new original Issue2 gate 7504796424 at bb496417; the canonical MTJ source is unchanged from673d7f1f and no native acceptance is inferred. Main theorem, unconditional PrescribedMetricTarget and full build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2923,7 +2923,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "Forty-three canonical exports remain UNVERIFIED. Complete MTJ gate 7504355721 -> FAIL7504427472 at ddc4790e stopped at six actual upstream roots; own source only Ran, and no independent named query executed.",
+      "status": "Forty-three canonical exports remain UNVERIFIED. Prior complete gate 7504355721 -> FAIL7504427472 remains archived; new gate 7504796424 at bb49641797090d3f7717698e5fccf750069784ac is PENDING after D102/D104 repaired all then-known mandatory failing inputs.",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2937,7 +2937,7 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "Apply and natively validate the concrete remaining ancestor repairs through their current D owner. D101 changed the two A roots; four existing Convergence candidates are recorded here and in README. Resubmit MTJ only after these actual failing inputs change. MTJ43 still needs actual build exit0, all 43 executed named type/axiom queries and zero placeholders.",
+        "Read the actual terminal receipt/raw log for new original MTJ gate 7504796424. Fix concrete new ancestor diagnostics with current owners and any eventual own-source errors. All43 still require actual lake exit0 plus all43 executed named type/axiom queries; source comparison, Built ancestors and pending request metadata do not accept MTJ.",
         "The original physical material producer must supply one genuinely early finite template book/open cover and its actual trace-support match for every reached comparison field, along with complete full-column/read/mask/guard bounds, positive margins and true same-bslow weighted raw tables. Compactness at a single late state does not supply this.",
         "Exports37/39 share the real occupied-cell assignment. The original physical-cover consumer now chooses a positive s-cap before centers/scale, so the actual first h0 need not be changed. The material cover must precede this s; actual shape floors, trace-support and any competing fixed-width/lower-bound conditions still need real compatibility at the same chosen s. The original grid enough/stencil proof remains an input.",
         "Export40 now makes the early unit family and the one all-history physical-cover scale explicit, derives the actual selected grid/body/cutoff data internally and returns the same original source/means/target. Actual common U, every late D trace, full material geometry, positive margins, raw/normal prices and original pre-H many are retained inputs.",
@@ -3038,6 +3038,17 @@
             }
           ],
           "log_review": "Root read full receipt and raw; original three agents independently reviewed assigned diagnostic blocks. Request metadata axioms_queried is not an executed-query result."
+        },
+        {
+          "request_comment": 7504796424,
+          "source_commit": "bb49641797090d3f7717698e5fccf750069784ac",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_public_exports": 43,
+          "status": "PENDING",
+          "exit_code": null,
+          "axiom_query_executed": false,
+          "exact_request_readback": true,
+          "reason": "D102 repaired four remaining Convergence inputs and D104 repaired the newly exposed mandatory HardyKoszulEdgeMatrix source. All were fully re-read before issuing the next own canonical gate."
         }
       ],
       "consumer_handoffs": [
@@ -5916,7 +5927,7 @@
         "directive_source_commit": "9346470e619b9899378ce5b5fdbab475d2294217",
         "scope": "Existing MaterialTargetJets and the same original three direct agents. No new Lean file or new declaration is being added before unblocking its native gate.",
         "current_public_exports": 43,
-        "native_status": "Forty-three canonical exports remain UNVERIFIED. Complete MTJ gate 7504355721 -> FAIL7504427472 at ddc4790e stopped at six actual upstream roots; own source only Ran, and no independent named query executed.",
+        "native_status": "Forty-three canonical exports remain UNVERIFIED. Prior complete gate 7504355721 -> FAIL7504427472 remains archived; new gate 7504796424 at bb49641797090d3f7717698e5fccf750069784ac is PENDING after D102/D104 repaired all then-known mandatory failing inputs.",
         "source_check": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
@@ -5950,7 +5961,7 @@
           }
         ],
         "existing_repairs": "Complete B-owner replacements remain in the existing README and Issue3 7490031860 / 7491313540, under the still unanswered bounded-scope request 7489432577. The HardyKoszulIndex candidate is already in the same README. No A/B source is edited without a bounded delegation.",
-        "next_work": "D applies the concrete four existing Convergence candidates; inspect its new native receipts and repair any actual residual errors. Own MTJ source remains unchanged, all 43 unverified. No same-failure rerun or new declaration/file/runtime/team.",
+        "next_work": "Consume original own gate7504796424 and D102/D104 actual receipts. Continue minimal source repairs from concrete new errors under current ownership; retain all43 UNVERIFIED until complete actual target/query acceptance. No44/new file/runtime/team/same-failure rerun.",
         "deferred_reuse": "A fixed-width signed double-integral tensor can reuse integral_bilinear_isSymm, genuine tangent reconstruction and invertible full ChartForm transports. No 44th header/body has been frozen or committed; no positive-degree global Taylor operator, smoothness or price is claimed.",
         "latest_existing_repair": "The two bottom P02 modules retain the independently verified PASS7503845376. D100 preserves the five repaired modules' public declarations; D99's Quartic source makes six intended real-to-complex derivative casts explicit, so its mathematical interface is unchanged but its header text is not asserted byte-identical.",
         "p02_bottom_pair_verified": {
@@ -6030,7 +6041,7 @@
           "current_source_blob_check_ref": "3209581017e0114b9fafc96487438e7f8acf15bc",
           "scope": "Only these two existing upstream P02 modules. Does not accept MTJ43 or change the 22 earlier TB09 acceptance count."
         },
-        "current_repair_owner": "D101 published seven existing A/Coefficients repairs at bb0d842aae6f89ae663923dab4c8659628e03d65; its original gate 7504524174 is pending. It explicitly requests TB09's existing LowJets and three Convergence remaining-body candidates in Issue3 7504526746. TB09 only hands over these candidates, preserving D's write ownership.",
+        "current_repair_owner": "D retains the existing SignedPencils and Convergence sources. D102 applied TB09's four actual Convergence candidates; D104 independently repaired the new EdgeMatrix failure before TB09 published its complete internal fallback. Preserve D104 source and consume the original gates.",
         "deferred_authorization": "The separate A3 permission question was superseded by the actual D repairs and was explicitly withdrawn in commentary; no A source was written by TB09.",
         "new_upper_p02_failures": {
           "tested_ref": "795b5eca00900337d4d5d7f9f5e14345a1f91e57",
@@ -6224,6 +6235,142 @@
           },
           "review": "Root and the same original three agents reviewed the real native diagnostics, fixed APIs and original mathematical objects. All public heads, imports and existing option lines are preserved. Quartic400/419 first receives only explicit original SymTensor/n/M; broader header/notation edits are deferred unless a new actual diagnostic requires them.",
           "reuse": "Constructed uses existing Endpoint.PrescribedMetricWitness and whole-function congruence of the same pointwise tsum; no interchange of function-valued and pointwise sums."
+        },
+        "d101_real_failure": {
+          "source_commit": "bb0d842aae6f89ae663923dab4c8659628e03d65",
+          "request": 7504524174,
+          "response": 7504641026,
+          "receipt_commit": "0990eac4f4598bc3166085fa26a6d718e18b291f",
+          "run": "runs/20261208-031634-c7504524174",
+          "raw_characters": 1085578,
+          "raw_split_lines": 14108,
+          "build_exit": 1,
+          "build_seconds": 292.82,
+          "total_seconds": 323.39,
+          "query_executed": false,
+          "actual_named_queries": 0,
+          "scan": [],
+          "overlays": [],
+          "actual_built_mandatory_ancestors": [
+            {
+              "module": "CriticalEmbedding.SignedPencils.P02.HardyKoszulCoordinates",
+              "seconds": 14
+            },
+            {
+              "module": "CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation",
+              "seconds": 35
+            }
+          ],
+          "new_mandatory_failure": "CriticalEmbedding.SignedPencils.P02.HardyKoszulEdgeMatrix",
+          "actual_diagnostic_count": 15,
+          "source_lines": [
+            "79:69",
+            "79:52",
+            "134:53",
+            "134:60",
+            "166:2",
+            "217:4",
+            "242:21",
+            "269:29",
+            "275:6",
+            "287:74",
+            "301:38",
+            "305:6",
+            "322:43",
+            "325:4",
+            "311:0"
+          ]
+        },
+        "d102_adopted": {
+          "source_commit": "21199b65e5e3bfd785613b1c0b0e94dc2888a6d5",
+          "request": 7504648707,
+          "status_at_retry": "PENDING",
+          "current_source_read_ref": "bb49641797090d3f7717698e5fccf750069784ac",
+          "paths": [
+            "CriticalEmbedding/Convergence/PhysicalComparisonLowJets.lean",
+            "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean",
+            "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
+            "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean"
+          ],
+          "three_candidates_equal_published": [
+            "PhysicalConstructedEndpoint",
+            "PhysicalInstalledJetBalance",
+            "PhysicalQuarticContinuation"
+          ],
+          "lowjets_difference": "Same exact bound, written le_rfl in place of le_refl(a/12); complete zero proof and physical objects preserved.",
+          "all_current_complete_sources_match_d102": true,
+          "all_existing_options_preserved": true,
+          "source_write_by_tb09": false
+        },
+        "d104_edge_adopted": {
+          "source_commit": "bb49641797090d3f7717698e5fccf750069784ac",
+          "request": 7504771092,
+          "status_at_retry": "PENDING",
+          "path": "CriticalEmbedding/SignedPencils/P02/HardyKoszulEdgeMatrix.lean",
+          "source_characters": 20933,
+          "source_split_lines": 413,
+          "public_heads": 19,
+          "all_public_heads_preserved": true,
+          "imports_preserved": true,
+          "options_added": [],
+          "source_placeholders": [],
+          "first_handoff": 7504704018,
+          "review": "Root and the original proof agent compared the full D104 source and all public heads. D104 changes every original diagnostic group, including explicit finite face enumeration and generic operator identities; it is retained as the authoritative current source.",
+          "prior_internal_candidate": "A335-to389-line candidate was source-reviewed by the same original3 agents, but D104 independently published first. The old complete candidate is not applied, not published as the current requested patch, and only remains an internal diagnostic fallback."
+        },
+        "mtj43_retry_gate": {
+          "request": 7504796424,
+          "source_commit": "bb49641797090d3f7717698e5fccf750069784ac",
+          "status": "PENDING",
+          "target": "CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "requested_names": [
+            "CriticalEmbedding.Endpoint.NormalMeanChart.readGlobalMeanTensor_eq_fixedStressRead",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_forcingJet_of_chartTensor",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_originalTransferDemand",
+            "CriticalEmbedding.Endpoint.MaterialPrimaryTable.difference_zero_budget_of_chartTensor",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zero_difference_price_of_chartTensor",
+            "CriticalEmbedding.Endpoint.materialNormalSourcePrices_of_chartTensor",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanOffset",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanResponse",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference_zero_eq_affine",
+            "CriticalEmbedding.Endpoint.MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests",
+            "CriticalEmbedding.Endpoint.physicalMixedSite_demand_forcingJet_on_normalGrid",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.nativeColumn_contDiffOn_of_unitIntensity",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity",
+            "CriticalEmbedding.Endpoint.PhysicalMeanMenu.intensity_eq_in_coordinates",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.originalAngularProduct_columns",
+            "CriticalEmbedding.Endpoint.PhysicalMeanMenu.signed_iff_kernel_column",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.groundEnergy_pos_of_native_gram",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.primaryColumn_pos_of_native_gram",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_sliced_markedCellAngularField",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_growing_primary_of_sliced_marked_cell",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data",
+            "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_norm_bound",
+            "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_forcingJet_bound",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_grid_zeroMean_sources",
+            "CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound",
+            "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn",
+            "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid",
+            "CriticalEmbedding.Endpoint.NormalMeanChart.exists_observer_active_reading",
+            "CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed",
+            "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets",
+            "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_active_grid",
+            "CriticalEmbedding.Endpoint.exists_early_grid_material_support_assignment",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_placed_physical_grid_zeroMean_sources",
+            "CriticalEmbedding.Endpoint.exists_physical_cover_grid_material_support_assignment",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_covered_placed_physical_grid_zeroMean_sources",
+            "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_primary_error_jets",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots",
+            "CriticalEmbedding.Endpoint.SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude"
+          ],
+          "own_source_unchanged_from": "673d7f1f5d06b80c0668927aefa80ce3e0ab6019",
+          "full_request_readback": true,
+          "own_native_acceptance": false
         }
       }
     }
@@ -6392,11 +6539,11 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "Forty-three canonical exports remain UNVERIFIED. Complete MTJ gate 7504355721 -> FAIL7504427472 at ddc4790e stopped at six actual upstream roots; own source only Ran, and no independent named query executed.",
+      "status": "Forty-three canonical exports remain UNVERIFIED. Prior complete gate 7504355721 -> FAIL7504427472 remains archived; new gate 7504796424 at bb49641797090d3f7717698e5fccf750069784ac is PENDING after D102/D104 repaired all then-known mandatory failing inputs.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906,
-      "latest_native_request": 7504355721,
+      "latest_native_request": 7504796424,
       "latest_native_response": 7504427472
     }
   }
