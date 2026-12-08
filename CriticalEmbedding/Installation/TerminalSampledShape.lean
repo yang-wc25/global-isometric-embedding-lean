@@ -3942,6 +3942,86 @@ private theorem native_common_menu_window_of_compact_tests
 
 #print axioms native_common_menu_window_of_compact_tests
 
+private theorem native_finite_paired_owner_windows
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {k : ℕ} {F₀ : M→Target} {ep : OpenPartialHomeomorph M Model} {amp : ℝ}
+    (N : NormalMeanChart S k F₀ ep amp) (V : Set Model) (openV : IsOpen V)
+    (inside : V⊆N.domain) (x:Model) (hx:x∈V)
+    (strict : Module.finrank ℝ (CriticalEmbedding.E k) < Module.finrank ℝ S) :
+    let At := {v:S // v∈(N.row x).ker ∧ N.metric x v v=1}
+    ∀ (room : At→Bool→Set Model) (anchor : At→Bool→S) (radius : At→Bool→ℝ),
+      (∀ u b,IsOpen (room u b)) → (∀ u b,x∈room u b) →
+      (∀ u b,‖(u:S)-anchor u b‖<radius u b) →
+      let both := fun u:At => room u false ∩ room u true
+      ∃ (I : Finset {u:At // x∈both u}) (O : Set Model),
+        I.Nonempty ∧ IsOpen O ∧ x∈O ∧ O⊆V ∧
+        (∀ l:↥I,∀ b:Bool,O⊆room l.val.val b) ∧
+        ∀ y∈O,∀ v:S,v∈(N.row y).ker → N.metric y v v=1 →
+          ∃ l:↥I,∀ b:Bool,‖v-anchor l.val.val b‖<radius l.val.val b := by
+  classical
+  intro At room anchor radius opened contains atStress both
+  obtain ⟨d,hd,ballIn⟩ := Metric.isOpen_iff.mp openV x hx
+  let K := Metric.closedBall x (d/2)
+  have subK : K⊆V := (Metric.closedBall_subset_ball (half_lt_self hd)).trans ballIn
+  have subD := subK.trans inside
+  have xK : x∈K := Metric.mem_closedBall_self (half_pos hd).le
+  let energy := fun z:(↥K)×S => N.metric z.1.val z.2 z.2
+  have mc : Continuous (fun y:↥K => (N.metric y.val).toContinuousLinearMap) :=
+    continuousOn_iff_continuous_restrict.mp (N.metricSmooth.continuousOn.mono subD)
+  have ce : Continuous energy := ((mc.comp continuous_fst).clm_apply continuous_snd).clm_apply continuous_snd
+  have scale (a:Model) (v:S) (t:ℝ) :
+      N.metric a (t • v) (t • v)=t*t*N.metric a v v := by
+    simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul]
+    ring
+  let graph := {z:Model×S | ∃ hy:z.1∈K,energy (⟨z.1,hy⟩,z.2)=1 ∧ N.row z.1 z.2=0}
+  have compact : IsCompact graph := (CriticalEmbedding.Installation.TerminalSampledShape.native_compact_unit_kernel_graph
+    (N.metric x) (N.positive x (inside hx)) K (isCompact_closedBall _ _) N.row
+    (N.rowSmooth.continuousOn.mono subD) (fun y hy => N.onto y (subD hy)) energy ce
+    (fun y v hv => N.positive y.val (subD y.property) v hv)
+    (fun y v t => scale y.val v t)).1
+  let stresses := fun u:At => Metric.ball (anchor u false) (radius u false) ∩
+    Metric.ball (anchor u true) (radius u true)
+  let patch := fun u:At => both u ×ˢ stresses u
+  have hit (z:Model×S) (hz:z∈graph) (eq:z.1=x) : ∃ u:At,x∈both u ∧ z∈patch u := by
+    rcases z with ⟨y,v⟩
+    change y=x at eq
+    subst y
+    obtain ⟨_,hu,ker⟩ := hz
+    let u : At := ⟨v,ker,hu⟩
+    have bothAt : x∈both u := ⟨contains u false,contains u true⟩
+    refine ⟨u,bothAt,bothAt,?_,?_⟩
+    · simpa only [Metric.mem_ball,dist_eq_norm] using atStress u false
+    · simpa only [Metric.mem_ball,dist_eq_norm] using atStress u true
+  obtain ⟨I,O₀,op₀,at₀,localAt,cover⟩ := native_common_menu_window_of_compact_tests
+    compact x both (fun u=>(opened u false).inter (opened u true)) patch
+    (fun u=>((opened u false).inter (opened u true)).prod (Metric.isOpen_ball.inter Metric.isOpen_ball)) hit
+  let gap := Module.finrank ℝ S - Module.finrank ℝ (CriticalEmbedding.E k)
+  have dim : Module.finrank ℝ S = Module.finrank ℝ (CriticalEmbedding.E k) + gap := by
+    dsimp only [gap]
+    omega
+  have hn : 0 < gap := Nat.sub_pos_of_lt strict
+  obtain ⟨v,hk,hu⟩ := native_actual_unit_kernel_nonempty (n:=gap) (N.row x) (N.onto x (inside hx)) dim hn
+    (fun v=>N.metric x v v) (N.positive x (inside hx)) (scale x)
+  have gx : (x,v)∈graph := ⟨xK,hu,hk⟩
+  obtain ⟨u₀,_⟩ := cover (x,v) gx at₀
+  refine ⟨I,O₀∩Metric.ball x (d/2),⟨u₀.val,u₀.property⟩,op₀.inter Metric.isOpen_ball,
+    ⟨at₀,Metric.mem_ball_self (half_pos hd)⟩,fun _ hy => subK (Metric.ball_subset_closedBall hy.2),?_,?_⟩
+  · intro l b y hy
+    cases b with
+    | false => exact (localAt l hy.1).1
+    | true => exact (localAt l hy.1).2
+  · intro y hy v ker hu
+    have gy : (y,v)∈graph := ⟨Metric.ball_subset_closedBall hy.2,hu,ker⟩
+    obtain ⟨l,hl⟩ := cover (y,v) gy hy.1
+    refine ⟨l,?_⟩
+    intro b
+    cases b with
+    | false => simpa only [Metric.mem_ball,dist_eq_norm] using hl.2.1
+    | true => simpa only [Metric.mem_ball,dist_eq_norm] using hl.2.2
+
+#print axioms native_finite_paired_owner_windows
+
+
 
 /-- A finite-index transport acts on both the old frame and the actual
 packet before the reader is applied. The equality is of whole functions. -/
@@ -6969,10 +7049,33 @@ private abbrev native_funded_room_history_spent (bought : RoomBook) : Prop :=
         CriticalEmbedding.Installation.TerminalSampledShape.native_named_packet_change
           names (ord gi) (Nrm foot) (sg.basis l.val foot) (frame gi foot)
       let test := fun t:Model => (named t).toContinuousLinearEquiv.toContinuousLinearMap.comp (upd.row t)
-      ∀ (bit:Bool) (σ:Fibre),σ∈(upd.row x).ker → upd.metric x σ σ=1 →
+      ∃ each : (∀ (bit:Bool) (σ:Fibre),σ∈(upd.row x).ker → upd.metric x σ σ=1 →
         native_signed_physical_cell_receipt jg gm coords HistK (fun a:HistIndex=>nom a.1)
           (fun a:HistIndex=>HistFast a.1) HistEnergy HistSign HistMu HistSupport bought
-          (⟨gi,tile,bit⟩:HistIndex) V x liftY key test upd.row upd.metric σ
+          (⟨gi,tile,bit⟩:HistIndex) V x liftY key test upd.row upd.metric σ),
+      let At := {v:Fibre // v∈(upd.row x).ker ∧ upd.metric x v v=1}
+      let sheet := fun (u:At) (b:Bool) => each b u.val u.property.1 u.property.2
+      let anchor := fun (u:At) (b:Bool) => (sheet u b).choose.val.2
+      let label := fun (u:At) (b:Bool) => (sheet u b).choose_spec.choose
+      let window := fun (u:At) (b:Bool) => (sheet u b).choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2
+      let roomOf := fun (u:At) (b:Bool) => (window u b).choose
+      let both := fun u:At => roomOf u false ∩ roomOf u true
+      let facts := prices.choose_spec.2.choose_spec.2
+      let rad := fun b:Bool => facts.2.2.1.choose_spec.choose (⟨gi,tile,b⟩:HistIndex)
+      ∃ (J₀ : Finset {u:At // x∈both u}) (Onew:Set Model),
+        J₀.Nonempty ∧ IsOpen Onew ∧ x∈Onew ∧ Onew⊆V ∧
+        (∀ t:↥J₀,∀ b:Bool,Onew⊆roomOf t.val.val b) ∧
+        ∀ y∈Onew,∀ v:Fibre,v∈(upd.row y).ker → upd.metric y v v=1 →
+          ∃ t:↥J₀,∀ b:Bool,
+            let u := t.val.val
+            let idx : HistIndex := ⟨gi,tile,b⟩
+            let labelAt := label u b
+            let c := bought.choose_spec.choose_spec.choose_spec.choose idx labelAt
+            let center := bought.choose_spec.choose idx labelAt.val
+            let rawY := fun w':Model => ((liftY w',u.val),(test w',fderiv ℝ test w'))
+            ‖v-anchor u b‖<rad b ∧
+              ∀ a:ℝ,0≤a → a≤rad b → ∀ θ∈HistSupport idx labelAt.val.val c.d,
+                rad b<c.sampledStress jg center.chart (rawY y) v (HistSign idx) a θ
 
 local notation "SpentRoom" => native_funded_room_history_spent
   (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
@@ -6987,7 +7090,8 @@ local notation "SpentRoom" => native_funded_room_history_spent
 private theorem native_funded_room_history_spent_iff
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (covered : ∀ i k,k∈Tg.K i → ∃ a,k∈W i a)
-    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j) (bought : RoomBook) :
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (strict : Module.finrank ℝ (CriticalEmbedding.E qFrame)<Module.finrank ℝ Fibre) (bought : RoomBook) :
     let prices:=bought.choose_spec.choose_spec.choose_spec.choose_spec
     SpentRoom bought ↔ (4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤min prices.choose prices.choose_spec.2.choose
       ∧ RoomResult) := by
@@ -7003,7 +7107,7 @@ private theorem native_funded_room_history_spent_iff
     have pickedAt := picked.choose_spec.choose_spec.choose_spec.1 x hx
     obtain ⟨tile,inTile⟩ := covered gi key pickedAt.2.2.1
     refine ⟨tile,inTile,?_⟩
-    intro state low b₀ hb h1 hs D₀ upd named test bit σ hKernel hUnit
+    intro state low b₀ hb h1 hs D₀ upd named test
     obtain ⟨vUpd,_,_,sUpd,_,updCore,_,_,_,atX⟩ :=
       (atUpdate state low b₀ hb h1 hs D₀).choose_spec
     obtain ⟨si,ki,li,paidAt⟩ := ((atX x hx).2.2 one).2
@@ -7019,21 +7123,41 @@ private theorem native_funded_room_history_spent_iff
     have foot : (Tg.decode gi key).1=(ag.nativeCharts centers terminalWidth i).symm x := by
       change (Tg.decode gi key).1=(ag.chart i).symm (w.point x)
       exact congrArg (fun p₀:PaidMark n M lowerₚ upperₚ => p₀.1) hMark
-    have energyRead := updCore x hx gi key hKey (shared gi i baseEq) foot σ σ
-    have oldStress := oldData.2.2.2.2.2.1
-    rw [sUpd,oldStress] at energyRead
-    let idx : HistIndex := ⟨gi,tile,bit⟩
-    have unit : HistEnergy idx (⟨key,inTile⟩,σ)=1 := energyRead.symm.trans hUnit
-    have ker : σ∈(test x).ker := by
-      change test x σ=0
-      apply (named x).symm.injective
-      exact (((whole x hx).2.1 σ).symm.trans (show upd.row x σ=0 from hKernel)).trans
-        (map_zero (named x).symm).symm
-    have small := fit prices.choose prices.choose_spec.2.choose joint
-    exact native_signed_unit_cell_physical_sampling jg gm gmPos coords HistK
-      (fun a:HistIndex=>nom a.1) (fun a:HistIndex=>HistFast a.1) HistEnergy HistSign HistMu HistSupport
-      bought idx V openV x hx liftY key inTile hLift test upd.row named rawOn
-      upd.metric (fun y hy=>upd.positive y (vUpd hy)) whole σ ker unit small.1 small.2
+    have each (bit:Bool) (σ:Fibre) (hKernel:σ∈(upd.row x).ker) (hUnit:upd.metric x σ σ=1) :
+        native_signed_physical_cell_receipt jg gm coords HistK (fun a:HistIndex=>nom a.1)
+          (fun a:HistIndex=>HistFast a.1) HistEnergy HistSign HistMu HistSupport bought
+          (⟨gi,tile,bit⟩:HistIndex) V x liftY key test upd.row upd.metric σ := by
+      have energyRead := updCore x hx gi key hKey (shared gi i baseEq) foot σ σ
+      have oldStress := oldData.2.2.2.2.2.1
+      rw [sUpd,oldStress] at energyRead
+      let idx : HistIndex := ⟨gi,tile,bit⟩
+      have unit : HistEnergy idx (⟨key,inTile⟩,σ)=1 := energyRead.symm.trans hUnit
+      have ker : σ∈(test x).ker := by
+        change test x σ=0
+        apply (named x).symm.injective
+        exact (((whole x hx).2.1 σ).symm.trans (show upd.row x σ=0 from hKernel)).trans
+          (map_zero (named x).symm).symm
+      have small := fit prices.choose prices.choose_spec.2.choose joint
+      exact native_signed_unit_cell_physical_sampling jg gm gmPos coords HistK
+        (fun a:HistIndex=>nom a.1) (fun a:HistIndex=>HistFast a.1) HistEnergy HistSign HistMu HistSupport
+        bought idx V openV x hx liftY key inTile hLift test upd.row named rawOn
+        upd.metric (fun y hy=>upd.positive y (vUpd hy)) whole σ ker unit small.1 small.2
+    refine ⟨each,?_⟩
+    intro At sheet anchor label window roomOf both facts rad
+    have opened (u:At) (b:Bool) : IsOpen (roomOf u b) := (window u b).choose_spec.1
+    have contains (u:At) (b:Bool) : x∈roomOf u b := (window u b).choose_spec.2.1
+    have insideStress (u:At) (b:Bool) : ‖(u:Fibre)-anchor u b‖<rad b :=
+      (sheet u b).choose_spec.choose_spec.2.2.2.1
+    obtain ⟨J₀,Onew,hJ,op,hxO,sub,sheetInside,allStress⟩ :=
+      native_finite_paired_owner_windows upd V openV vUpd x hx strict roomOf anchor
+        (fun _ b => rad b) opened contains insideStress
+    refine ⟨J₀,Onew,hJ,op,hxO,sub,sheetInside,?_⟩
+    intro y hy v hKer hUnit
+    obtain ⟨t,close⟩ := allStress y hy v hKer hUnit
+    refine ⟨t,?_⟩
+    intro b u idx labelAt c center rawY
+    have onSheet : y∈roomOf u b := sheetInside t b hy
+    exact ⟨close b,(window u b).choose_spec.2.2.2.2.2.2 y onSheet v (close b)⟩
 
 #print axioms native_funded_room_history_spent_iff
 end SpentRoomHistory
@@ -7319,8 +7443,11 @@ private theorem native_grouped_cell_book_and_funded_history
   intro radii ρCell deltaTicket δCell hρ hδ regNom
   have readK (i : Tg.ids) (key : CoreMark) (hk : key∈Tg.K i) :=
     readOpen i key (Tg.K_subset_smoothDomain i hk) (Tg.K_pulse i key hk)
-  simp only [native_funded_room_history_spent_iff (shared:=sharedCenter) (covered:=cover)
-    (gmPos:=gmPos) (one:=le_max_left 1 requestedJ)]
+  have hStrictE : Module.finrank ℝ (CriticalEmbedding.E qFrame)<Module.finrank ℝ Fibre := by
+    simpa only [finrank_euclideanSpace_fin] using strictDim
+  simp only [native_funded_room_history_spent_iff (Tg:=Tg) (jg:=jg) (nom:=nom)
+    (I:=ids) (W:=patch) (subK:=subsetAt) (bought:=bought) (shared:=sharedCenter)
+    (covered:=cover) (gmPos:=gmPos) (one:=le_max_left 1 requestedJ) (strict:=hStrictE)]
   exact native_funded_rooms_from_tight_history (Tg:=Tg) (ag:=ag) (material:=jg)
     (b:=b) (seed:=seed) (names:=names) (B:=B₁) (spray:=sp) (q:=p)
     (hh:=hh) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
