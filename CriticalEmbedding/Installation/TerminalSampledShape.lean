@@ -3635,27 +3635,20 @@ private theorem native_funded_signed_current_cells
 
 #print axioms native_funded_signed_current_cells
 
-/-- Spend the same early cell on the actual current jet and retain its full fiber law. -/
-private theorem native_signed_unit_cell_physical_sampling
+private abbrev native_signed_physical_cell_receipt
     {P X S N : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
     (j : S ≃ₗ[ℝ] SymmetricSquare Model) (gm : S ≃L[ℝ] StrongDual ℝ S)
-    (pos₀ : ∀ v:S,v≠0 → 0<gm v v) (e : Module.Basis (Fin n) ℝ Model)
+    (e : Module.Basis (Fin n) ℝ Model)
     (K : P→Set X) (C : P→X→S→L[ℝ] N) (D₁ : P→X→Model→L[ℝ] S→L[ℝ] N)
     (E : ∀ i,(↥(K i))×S→ℝ) (sign : P→ℝ)
     (μ : ∀ (i:P),X×S→∀ d,Measure (NativeMarkSource 96 d))
     (L : ∀ (i:P),X×S→∀ d,Set (NativeMarkSource 96 d))
     (bought : NativeSignedUnitCellBook j gm e K C D₁ E sign μ L)
-    (i : P) (O : Set Model) (op : IsOpen O) (x : Model) (hx : x∈O)
-    (liftY : Model→X) (key : X) (hk : key∈K i) (atKey : liftY x=key)
-    (test actual : Model→S→L[ℝ] N) (named : Model→N ≃ₗᵢ[ℝ] N)
-    (reg : ContinuousOn (fun y : Model => (liftY y,(test y,fderiv ℝ test y))) O)
-    (met : Model→S ≃L[ℝ] StrongDual ℝ S) (pos : ∀ y∈O,∀ v:S,v≠0 → 0<met y v v)
-    (whole : ∀ y∈O,Surjective (test y) ∧
-      (∀ v:S,actual y v=(named y).symm (test y v)) ∧
-      ∀ h v,v∈(test y).ker → fderiv ℝ actual y h v=(named y).symm (fderiv ℝ test y h v))
-    (σ : S) (kernel : σ∈(test x).ker) (unit : E i (⟨key,hk⟩,σ)=1) :
+    (i : P) (O : Set Model) (x : Model) (liftY : Model→X) (key : X)
+    (test actual : Model→S→L[ℝ] N) (met : Model→S ≃L[ℝ] StrongDual ℝ S)
+    (σ : S) : Prop :=
     let shell := fun k => {z : X×S | ∃ hz : z.1∈K k,E k (⟨z.1,hz⟩,z.2)=1 ∧ C k z.1 z.2=0}
     let centers := bought.choose_spec.choose
     let labels := bought.choose_spec.choose_spec.choose
@@ -3669,7 +3662,6 @@ private theorem native_signed_unit_cell_physical_sampling
     let U := tubes.choose
     let r := tubes.choose_spec.choose
     let rawY := fun y : Model => ((liftY y,σ),(test y,fderiv ℝ test y))
-    ‖test x-C i key‖<min ρ δ → ‖fderiv ℝ test x-D₁ i key‖<ρ →
     ∃ (z : ↥(shell i)) (l : ↥(labels i)),z∈U i l ∧ z.val.1=key ∧
       _root_.dist (key,σ) z.val<r i ∧ ‖σ-z.val.2‖<r i ∧
       ‖test x-C i z.val.1‖<r i ∧ ‖fderiv ℝ test x-D₁ i z.val.1‖<r i ∧
@@ -3693,7 +3685,127 @@ private theorem native_signed_unit_cell_physical_sampling
           (ξ t) (right t) (left t) (hess t)) ∧
       NativeFiberSampling μc (fun t => nativePhysicalRatio j (met t.1) e (actual t.1)
         (fderiv ℝ actual t.1) (ξ t) (right t) (left t) (hess t))
-        x (c.sectionPoint (rawY x)) guard support c.scale c.constant c.cutoff := by
+        x (c.sectionPoint (rawY x)) guard support c.scale c.constant c.cutoff ∧
+      ∃ W : Set Model, IsOpen W ∧ x∈W ∧ W⊆O ∧
+        (∀ y∈W,c.works j gm e center μc support (rawY y)) ∧
+        ContDiffOn ℝ ∞ (fun y => c.sectionPoint (rawY y)) W ∧
+        (∀ y∈W,∀ a:ℝ,0<a → a≤r i →
+          MapsTo (fun t => (y,c.sectionPoint (rawY y)+a • t)) support guard) ∧
+        ∀ y∈W,∀ v:S,‖v-z.val.2‖<r i → ∀ a:ℝ,0≤a → a≤r i → ∀ t∈support,
+          r i<c.sampledStress j center.chart (rawY y) v (sign i) a t
+
+/-- Keep the purchased owner, angular law and body on one spatial neighborhood. -/
+private theorem native_signed_owner_window
+    {P X S N : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (gm : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Module.Basis (Fin n) ℝ Model) (K : P→Set X)
+    (C : P→X→S→L[ℝ] N) (D₁ : P→X→Model→L[ℝ] S→L[ℝ] N)
+    (E : ∀ i,(↥(K i))×S→ℝ) (sign : P→ℝ)
+    (μ : ∀ (i:P),X×S→∀ d,Measure (NativeMarkSource 96 d))
+    (L : ∀ (i:P),X×S→∀ d,Set (NativeMarkSource 96 d))
+    (bought : NativeSignedUnitCellBook j gm e K C D₁ E sign μ L)
+    (i : P) (O : Set Model) (op : IsOpen O) (x : Model) (hx : x∈O)
+    (liftY : Model→X) (test : Model→S→L[ℝ] N) (σ : S)
+    (reg : ContDiffOn ℝ ∞ (fun y : Model => (liftY y,(test y,fderiv ℝ test y))) O) :
+    let shell := fun k => {z : X×S | ∃ hz : z.1∈K k,E k (⟨z.1,hz⟩,z.2)=1 ∧ C k z.1 z.2=0}
+    let centers := bought.choose_spec.choose
+    let labels := bought.choose_spec.choose_spec.choose
+    let cell := bought.choose_spec.choose_spec.choose_spec.choose
+    let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
+    let facts := prices.choose_spec.2.choose_spec.2
+    let tubes := facts.2.2.1
+    let U := tubes.choose
+    let r := tubes.choose_spec.choose
+    let rawY := fun y : Model => ((liftY y,σ),(test y,fderiv ℝ test y))
+    ∀ (z : ↥(shell i)) (l : ↥(labels i)),z∈U i l →
+      _root_.dist (liftY x,σ) z.val<r i → ‖σ-z.val.2‖<r i →
+      ‖test x-C i z.val.1‖<r i → ‖fderiv ℝ test x-D₁ i z.val.1‖<r i →
+      let c := cell i l
+      let center := centers i l.val
+      let law := μ i l.val.val c.d
+      let body := L i l.val.val c.d
+      let inc := fun t : Model×NativeMarkSource 96 c.d => (rawY t.1,t.2)
+      let guard := (Prod.fst ⁻¹' O) ∩ (inc ⁻¹' c.guard)
+      ∃ W : Set Model,IsOpen W ∧ x∈W ∧ W⊆O ∧
+        (∀ y∈W,c.works j gm e center law body (rawY y)) ∧
+        ContDiffOn ℝ ∞ (fun y => c.sectionPoint (rawY y)) W ∧
+        (∀ y∈W,∀ a:ℝ,0<a → a≤r i →
+          MapsTo (fun t => (y,c.sectionPoint (rawY y)+a • t)) body guard) ∧
+        ∀ y∈W,∀ v:S,‖v-z.val.2‖<r i → ∀ a:ℝ,0≤a → a≤r i → ∀ t∈body,
+          r i<c.sampledStress j center.chart (rawY y) v (sign i) a t := by
+  classical
+  intro shell centers labels cell prices facts tubes U r rawY z l owner pClose vClose fClose dClose
+    c center law body inc guard
+  let box : Set ((X×S)×((S→L[ℝ] N)×(Model→L[ℝ] S→L[ℝ] N))) :=
+    {w | _root_.dist w.1 z.val<r i ∧ ‖w.2.1-C i z.val.1‖<r i ∧ ‖w.2.2-D₁ i z.val.1‖<r i}
+  have boxOp : IsOpen box := by
+    exact (isOpen_lt (continuous_fst.dist continuous_const) continuous_const).inter
+      ((isOpen_lt ((continuous_fst.comp continuous_snd).sub continuous_const).norm continuous_const).inter
+        (isOpen_lt ((continuous_snd.comp continuous_snd).sub continuous_const).norm continuous_const))
+  have regRaw : ContDiffOn ℝ ∞ rawY O :=
+    (reg.fst.prodMk contDiffOn_const).prodMk reg.snd
+  let W := O ∩ rawY ⁻¹' box
+  have sub : W⊆O := fun _ h => h.1
+  have openW : IsOpen W := regRaw.continuousOn.isOpen_inter_preimage op boxOp
+  have inW : x∈W := ⟨hx,pClose,fClose,dClose⟩
+  have useAt := (tubes.choose_spec.choose_spec.2.2.1 i l).2.2.2
+  have radius := (tubes.choose_spec.choose_spec.1 i).1
+  have ownerAt (y : Model) (hy : y∈W) (v:S) (close : ‖v-z.val.2‖<r i) :=
+    useAt z owner (rawY y).1 hy.2.1.le (test y) hy.2.2.1.le (fderiv ℝ test y)
+      hy.2.2.2.le v close.le (sign i) (by simpa only [sub_self,abs_zero] using radius.le)
+  have work (y : Model) (hy : y∈W) : c.works j gm e center law body (rawY y) :=
+    (ownerAt y hy σ vClose).1
+  refine ⟨W,openW,inW,sub,work,?_,?_,?_⟩
+  · intro y hy
+    exact ((work y hy).2.1.comp y (regRaw.contDiffAt (op.mem_nhds (sub hy)))).contDiffWithinAt
+  · intro y hy a ha har t ht
+    have scale := (tubes.choose_spec.choose_spec.2.2.1 i l).2.2.1
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := work y hy
+    exact ⟨sub hy,(fiber a ha (har.trans scale)).1 ht⟩
+  · intro y hy v close
+    exact (ownerAt y hy v close).2
+
+#print axioms native_signed_owner_window
+
+/-- Spend the same early cell on the actual current jet and retain its full fiber law. -/
+private theorem native_signed_unit_cell_physical_sampling
+    {P X S N : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+    (j : S ≃ₗ[ℝ] SymmetricSquare Model) (gm : S ≃L[ℝ] StrongDual ℝ S)
+    (pos₀ : ∀ v:S,v≠0 → 0<gm v v) (e : Module.Basis (Fin n) ℝ Model)
+    (K : P→Set X) (C : P→X→S→L[ℝ] N) (D₁ : P→X→Model→L[ℝ] S→L[ℝ] N)
+    (E : ∀ i,(↥(K i))×S→ℝ) (sign : P→ℝ)
+    (μ : ∀ (i:P),X×S→∀ d,Measure (NativeMarkSource 96 d))
+    (L : ∀ (i:P),X×S→∀ d,Set (NativeMarkSource 96 d))
+    (bought : NativeSignedUnitCellBook j gm e K C D₁ E sign μ L)
+    (i : P) (O : Set Model) (op : IsOpen O) (x : Model) (hx : x∈O)
+    (liftY : Model→X) (key : X) (hk : key∈K i) (atKey : liftY x=key)
+    (test actual : Model→S→L[ℝ] N) (named : Model→N ≃ₗᵢ[ℝ] N)
+    (reg : ContDiffOn ℝ ∞ (fun y : Model => (liftY y,(test y,fderiv ℝ test y))) O)
+    (met : Model→S ≃L[ℝ] StrongDual ℝ S) (pos : ∀ y∈O,∀ v:S,v≠0 → 0<met y v v)
+    (whole : ∀ y∈O,Surjective (test y) ∧
+      (∀ v:S,actual y v=(named y).symm (test y v)) ∧
+      ∀ h v,v∈(test y).ker → fderiv ℝ actual y h v=(named y).symm (fderiv ℝ test y h v))
+    (σ : S) (kernel : σ∈(test x).ker) (unit : E i (⟨key,hk⟩,σ)=1) :
+    let shell := fun k => {z : X×S | ∃ hz : z.1∈K k,E k (⟨z.1,hz⟩,z.2)=1 ∧ C k z.1 z.2=0}
+    let centers := bought.choose_spec.choose
+    let labels := bought.choose_spec.choose_spec.choose
+    let cell := bought.choose_spec.choose_spec.choose_spec.choose
+    let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
+    let ρ := prices.choose
+    let rest := prices.choose_spec.2
+    let δ := rest.choose
+    let facts := rest.choose_spec.2
+    let tubes := facts.2.2.1
+    let U := tubes.choose
+    let r := tubes.choose_spec.choose
+    let rawY := fun y : Model => ((liftY y,σ),(test y,fderiv ℝ test y))
+    ‖test x-C i key‖<min ρ δ → ‖fderiv ℝ test x-D₁ i key‖<ρ →
+    native_signed_physical_cell_receipt j gm e K C D₁ E sign μ L bought
+      i O x liftY key test actual met σ := by
   classical
   intro shell centers labels cell prices ρ rest δ facts tubes U r rawY smallF smallJ
   have spend := tubes.choose_spec.choose_spec.2.2.2
@@ -3707,16 +3819,21 @@ private theorem native_signed_unit_cell_physical_sampling
   have paidNow : c.works j gm e center μc support (rawY x) := by
     rw [atRaw]
     exact works
-  have contRaw : ContinuousOn rawY O :=
-    (reg.fst.prodMk continuousOn_const).prodMk reg.snd
-  refine ⟨paidNow,?_,?_⟩
-  · intro a ha hr t ht
-    rw [atRaw]
-    exact margin a ha hr t ht
-  · exact CriticalEmbedding.Installation.TerminalSampledShape.native_purchased_cell_on_physical_jet
-      j gm pos₀ e center c (facts.2.1 i l).1 μc support O op x hx rawY contRaw
+  have regRaw : ContDiffOn ℝ ∞ rawY O :=
+    (reg.fst.prodMk contDiffOn_const).prodMk reg.snd
+  have ownerWindow := native_signed_owner_window j gm e K C D₁ E sign μ L bought
+    i O op x hx liftY test σ reg z l owner
+    (show _root_.dist (liftY x,σ) z.val<r i by
+      simpa only [atKey] using nearRaw) nearStress nearF nearJ
+  obtain ⟨openGuard,hit,samples,fee⟩ :=
+    CriticalEmbedding.Installation.TerminalSampledShape.native_purchased_cell_on_physical_jet
+      j gm pos₀ e center c (facts.2.1 i l).1 μc support O op x hx rawY regRaw.continuousOn
       met pos (fun y hy => (whole y hy).1) paidNow actual (fderiv ℝ actual)
       (fun y hy => ⟨(named y).symm.toContinuousLinearEquiv,(whole y hy).2.1,(whole y hy).2.2⟩)
+  refine ⟨paidNow,?_,openGuard,hit,samples,fee,ownerWindow⟩
+  intro a ha hr t ht
+  rw [atRaw]
+  exact margin a ha hr t ht
 
 #print axioms native_signed_unit_cell_physical_sampling
 
@@ -6794,6 +6911,133 @@ local notation "earlyRead" B₁:arg sp:arg p:arg mk:arg nm:arg fr:arg hx:arg =>
     (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
     (B:=B₁) (spray:=sp) (q:=p) jg mk nm fr hx
 
+section SpentRoomHistory
+variable {I : ∀ i:Tg.ids,Finset (↥(Tg.K i))} {W : ∀ i,↥(I i)→Set CoreMark}
+  (subK : ∀ i l,W i l⊆Tg.K i)
+  (gm : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (coords : Module.Basis (Fin n) ℝ Model)
+  (μ : Tg.ids→ℝ→CoreMark×Fibre→∀ d,Measure (NativeMarkSource 96 d))
+  (L : Tg.ids→ℝ→CoreMark×Fibre→∀ d,Set (NativeMarkSource 96 d))
+  (ord : Tg.ids → Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+  (frame : Tg.ids → ∀ x:M,CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
+  (nom : Tg.ids→CoreMark→Fibre→L[ℝ]CriticalEmbedding.E qFrame)
+  (starts : Tg.ids→Model→Local) (j:ℕ) (ηRow r tol Kname qRad:ℝ) (high:ℕ→ℕ→ℝ)
+local notation "HistIndex" => Σ i:Tg.ids, ↥(I i)×Bool
+local notation "HistK" => (fun a:HistIndex => W a.1 a.2.1)
+local notation "HistSign" => (fun a:HistIndex => if a.2.2 then (-1:ℝ) else 1)
+local notation "HistFast" => (fun (i:Tg.ids) (k:CoreMark) =>
+  let β:=fderiv ℝ (masterSlowMap (fundedTorusAxis n) raw ∘ (extChartAt IM (Tg.center i:M)).symm) k.1
+  (fderiv ℝ (nom i) k).comp ((0:Model→L[ℝ]Model).prod (β.prod 0)))
+local notation "HistEnergy" => (fun (a:HistIndex) (z₀:(↥(HistK a))×Fibre) =>
+  let hk:=subK a.1 a.2.1 z₀.1.property
+  let Q:=(originalChartTensorEquiv jg (Tg.K_point a.1 z₀.1.val hk).1).symm z₀.2
+  stressMetricForm g (Tg.decode a.1 z₀.1.val).1 Q Q)
+local notation "HistMu" => (fun (a:HistIndex) z d => μ a.1 (HistSign a) z d)
+local notation "HistSupport" => (fun (a:HistIndex) z d => L a.1 (HistSign a) z d)
+local notation "RoomBook" => NativeSignedUnitCellBook jg gm coords HistK (fun a:HistIndex => nom a.1)
+  (fun a:HistIndex => HistFast a.1) HistEnergy HistSign HistMu HistSupport
+local notation "RoomResult" => native_funded_room_history_result
+  (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (material:=jg)
+  (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+  (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+  (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+  (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+  ord frame nom starts j ηRow r tol Kname qRad high
+
+private abbrev native_funded_room_history_spent (bought : RoomBook) : Prop :=
+  let prices := bought.choose_spec.choose_spec.choose_spec.choose_spec
+  ∃ joint : 4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤min prices.choose prices.choose_spec.2.choose,
+  ∃ history : RoomResult,
+  ∀ (mOrd NOrd:ℕ) (centers:Tg.ids→Model) (l:↥rg.centers),
+    let i := rg.chart l.val
+    let w := (groupedWF l.val (centers i) (starts i (centers i))).1
+    let V := w.observations
+    let room := history.choose_spec.2.2 mOrd NOrd centers l
+    ∀ (rawForce:Model→StrongDual ℝ Fibre) (hr:ContDiffOn ℝ ∞ rawForce V),
+    let oldData := (room.choose_spec.2.2 rawForce hr).choose_spec.choose_spec
+    let picked := oldData.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+    let sectorAt := picked.choose
+    let keyAt := picked.choose_spec.choose
+    let liftAt := picked.choose_spec.choose_spec.choose
+    let atUpdate := picked.choose_spec.choose_spec.choose_spec.2
+    ∀ (x:Model) (hx:x∈V),let gi:=sectorAt x hx; let key:=keyAt x hx; let liftY:=liftAt x hx
+    ∃ tile:↥(I gi),key∈W gi tile ∧
+    ∀ (state:PhysicalIterationState (n:=n) (M:=M)) (low : ‖state.low ag centers terminalWidth‖≤r)
+      (b₀:ℝ) (hb:0<b₀) (h1:b₀≤1) (hs:2*b₀≤ag.radius) (D₀:SymmetricTensorSection (I:=IM) (M:=M)),
+      let upd := (atUpdate state low b₀ hb h1 hs D₀).choose
+      let named := fun t:Model =>
+        let foot := (ag.chart i).symm (w.point t)
+        CriticalEmbedding.Installation.TerminalSampledShape.native_named_packet_change
+          names (ord gi) (Nrm foot) (sg.basis l.val foot) (frame gi foot)
+      let test := fun t:Model => (named t).toContinuousLinearEquiv.toContinuousLinearMap.comp (upd.row t)
+      ∀ (bit:Bool) (σ:Fibre),σ∈(upd.row x).ker → upd.metric x σ σ=1 →
+        native_signed_physical_cell_receipt jg gm coords HistK (fun a:HistIndex=>nom a.1)
+          (fun a:HistIndex=>HistFast a.1) HistEnergy HistSign HistMu HistSupport bought
+          (⟨gi,tile,bit⟩:HistIndex) V x liftY key test upd.row upd.metric σ
+
+local notation "SpentRoom" => native_funded_room_history_spent
+  (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+  (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+  (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+  (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+  (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+  (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+  (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+  (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+
+private theorem native_funded_room_history_spent_iff
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (covered : ∀ i k,k∈Tg.K i → ∃ a,k∈W i a)
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j) (bought : RoomBook) :
+    let prices:=bought.choose_spec.choose_spec.choose_spec.choose_spec
+    SpentRoom bought ↔ (4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤min prices.choose prices.choose_spec.2.choose
+      ∧ RoomResult) := by
+  classical
+  intro prices
+  constructor
+  · rintro ⟨joint,history,_⟩
+    exact ⟨joint,history⟩
+  · rintro ⟨joint,history⟩
+    refine ⟨joint,history,?_⟩
+    intro mOrd NOrd centers l i w V room rawForce hr oldData picked sectorAt keyAt liftAt atUpdate
+      x hx gi key liftY
+    have pickedAt := picked.choose_spec.choose_spec.choose_spec.1 x hx
+    obtain ⟨tile,inTile⟩ := covered gi key pickedAt.2.2.1
+    refine ⟨tile,inTile,?_⟩
+    intro state low b₀ hb h1 hs D₀ upd named test bit σ hKernel hUnit
+    obtain ⟨vUpd,_,_,sUpd,_,updCore,_,_,_,atX⟩ :=
+      (atUpdate state low b₀ hb h1 hs D₀).choose_spec
+    obtain ⟨si,ki,li,paidAt⟩ := ((atX x hx).2.2 one).2
+    obtain ⟨es,ek,el,baseEq,_,hKey,hMark,hLift,_,_,_,_,fit,rawOn,whole⟩ := paidAt
+    subst si
+    subst ki
+    subst li
+    have openV : IsOpen V := by
+      have domEq : V=(room.choose_spec.2.2 rawForce hr).choose.domain :=
+        Set.Subset.antisymm oldData.2.2.1 oldData.2.2.2.1
+      rw [domEq]
+      exact (room.choose_spec.2.2 rawForce hr).choose.openDomain
+    have foot : (Tg.decode gi key).1=(ag.nativeCharts centers terminalWidth i).symm x := by
+      change (Tg.decode gi key).1=(ag.chart i).symm (w.point x)
+      exact congrArg (fun p₀:PaidMark n M lowerₚ upperₚ => p₀.1) hMark
+    have energyRead := updCore x hx gi key hKey (shared gi i baseEq) foot σ σ
+    have oldStress := oldData.2.2.2.2.2.1
+    rw [sUpd,oldStress] at energyRead
+    let idx : HistIndex := ⟨gi,tile,bit⟩
+    have unit : HistEnergy idx (⟨key,inTile⟩,σ)=1 := energyRead.symm.trans hUnit
+    have ker : σ∈(test x).ker := by
+      change test x σ=0
+      apply (named x).symm.injective
+      exact (((whole x hx).2.1 σ).symm.trans (show upd.row x σ=0 from hKernel)).trans
+        (map_zero (named x).symm).symm
+    have small := fit prices.choose prices.choose_spec.2.choose joint
+    exact native_signed_unit_cell_physical_sampling jg gm gmPos coords HistK
+      (fun a:HistIndex=>nom a.1) (fun a:HistIndex=>HistFast a.1) HistEnergy HistSign HistMu HistSupport
+      bought idx V openV x hx liftY key inTile hLift test upd.row named rawOn
+      upd.metric (fun y hy=>upd.positive y (vUpd hy)) whole σ ker unit small.1 small.2
+
+#print axioms native_funded_room_history_spent_iff
+end SpentRoomHistory
+
 include b rawSmooth hh in
 private theorem native_grouped_cell_book_and_funded_history
     (hlarge : exactNativeGroupThreshold≤n)
@@ -7004,14 +7248,15 @@ private theorem native_grouped_cell_book_and_funded_history
             ∃ oldCap : ℝ,oldCap≤τ^2*(entryD/4)/((bCount:ℝ)+2) ∧
             ∃ starts : Tg.ids→Model→Window (Register n) (physicalTerminalLabels H)
               (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),
-            4*ηRow+Kname*((e:ℝ)+τ*qRad)≤min ρCell δCell ∧
-            native_funded_room_history_result
-              (Tg:=Tg) (ag:=ag) (ug:=UG) (rg:=RG) (sg:=sg₀) (material:=jg)
+            native_funded_room_history_spent
+              (Tg:=Tg) (ag:=ag) (ug:=UG) (rg:=RG) (sg:=sg₀) (jg:=jg)
               (hh:=hh) (place:=pl) (seed:=seed) (spray:=sp) (q:=p) (ratios:=rat) (rp:=rp₀) (rt:=rt₀)
               (strength:=held) (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (names:=names) (doors:=dsGap)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=oldCap) (τ:=τ)
-              ord frame nom starts j ηRow r tol Kname qRad
-              (fun m₀ N₀ => (atLow.choose_spec.2.2 m₀ N₀).choose) := by
+              (subK:=sub) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+              (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+              (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad)
+              (high:=fun m₀ N₀ => (atLow.choose_spec.2.2 m₀ N₀).choose) bought := by
   classical
   intro gm coords μ L
   have gmPos (v : Fibre) (hv : v≠0) : 0<gm v v := by
@@ -7074,6 +7319,8 @@ private theorem native_grouped_cell_book_and_funded_history
   intro radii ρCell deltaTicket δCell hρ hδ regNom
   have readK (i : Tg.ids) (key : CoreMark) (hk : key∈Tg.K i) :=
     readOpen i key (Tg.K_subset_smoothDomain i hk) (Tg.K_pulse i key hk)
+  simp only [native_funded_room_history_spent_iff (shared:=sharedCenter) (covered:=cover)
+    (gmPos:=gmPos) (one:=le_max_left 1 requestedJ)]
   exact native_funded_rooms_from_tight_history (Tg:=Tg) (ag:=ag) (material:=jg)
     (b:=b) (seed:=seed) (names:=names) (B:=B₁) (spray:=sp) (q:=p)
     (hh:=hh) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
