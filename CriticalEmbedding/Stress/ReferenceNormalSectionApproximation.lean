@@ -10,6 +10,8 @@ import CriticalEmbedding.Foundations.Phase1.StressBundleCore
 import Mathlib.Topology.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.SmoothApprox
 import CriticalEmbedding.NewBatch10.SectionZeroDerivative
+import CriticalEmbedding.NewBatch02.NormalImmersionAdapter
+import CriticalEmbedding.NewBatch10.StabilizedNormalColumns
 
 /-! # Relative smoothing of actual prescribed-energy normal coefficient sections
 
@@ -6143,6 +6145,82 @@ theorem exists_global_even_dim_component_bubble_zero_index_adjustment_in {n : �
         if_neg (fun h ↦ hb ((hmembership u).mp h))
       rw [hsumW]
       simp only [hzero,zero_mul,Finset.sum_const_zero,if_neg hb,add_zero]
+
+end CriticalEmbedding.Stress
+end
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+
+/-- A nowhere-zero residual normal section in the stabilized pair supplies the
+second normal field for the horizontal immersion theorem. -/
+theorem horizontalStart_of_nonvanishing_stabilized_normal_section {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [CompactSpace M] [T2Space M] [ChartedSpace (PreEu n) M]
+    [IsManifold 𝓘(ℝ,PreEu n) ∞ M] (hn : 2 ≤ n)
+    (i : M → PreEu (2*n)) (hi : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) ∞ i)
+    (hiInj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreEu (2*n)) i x))
+    (N S : M → PreStab (2*n))
+    (hN : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ N)
+    (hS : ContMDiff 𝓘(ℝ,PreEu n) 𝓘(ℝ,PreStab (2*n)) ∞ S)
+    (hf : ∀ x, ‖N x‖ = 1 ∧
+      (N x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x ∧
+      (S x).fst ∈ normalSpace (I := 𝓘(ℝ,PreEu n)) i x ∧ inner ℝ (S x) (N x) = 0)
+    (hs0 : ∀ x, S x ≠ 0) : Reference.Draft.horizontalStart n M := by
+  let I := 𝓘(ℝ,PreEu n)
+  let Z := PreEu (2*n+1)
+  let j₁ : ℝ ≃ₗᵢ[ℝ] PreEu 1 := (OrthonormalBasis.singleton (Fin 1) ℝ).repr
+  let G : PreStab (2*n) ≃ₗᵢ[ℝ] Z :=
+    (LinearIsometryEquiv.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ (PreEu (2*n))) j₁).trans
+      (Reference.graphCoordinates (2*n) 1)
+  have hG (w : PreStab (2*n)) :
+      G w = Reference.graphConcat (2*n) 1 (w.fst,j₁ w.snd) := rfl
+  let L := (Reference.graphLeft (2*n) 1).toContinuousLinearMap
+  let b : M → Z := fun x ↦ G (WithLp.toLp 2 (i x,(0:ℝ)))
+  have hbEq : b = L ∘ i := by
+    funext x
+    change G (WithLp.toLp 2 (i x,(0:ℝ))) = L (i x)
+    rw [hG]
+    change Reference.graphConcat (2*n) 1 (i x,j₁ 0) = Reference.graphConcat (2*n) 1 (i x,0)
+    rw [map_zero]
+  have hb : ContMDiff I 𝓘(ℝ,Z) ∞ b := by
+    rw [hbEq]
+    exact (ContinuousLinearMap.contMDiff L).comp hi
+  have hd (x : M) : mvfderiv I b x = L.comp (mvfderiv I i x) := by
+    rw [hbEq]
+    exact Reference.mvfderiv_linear_postcomp L (hi.mdifferentiable (by simp) x)
+  have hbi (x : M) : Function.Injective (mfderiv I 𝓘(ℝ,Z) b x) := by
+    intro u v huv
+    have he : mvfderiv I b x u = mvfderiv I b x v :=
+      congrArg (fun w ↦ NormedSpace.fromTangentSpace (𝕜 := ℝ) (b x) w) huv
+    rw [hd x] at he
+    have he' : mvfderiv I i x u = mvfderiv I i x v := (Reference.graphLeft (2*n) 1).injective he
+    exact hiInj x ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (i x)).injective he')
+  have hnormal (x : M) (w : PreStab (2*n)) (hw : w.fst ∈ normalSpace (I := I) i x) :
+      G w ∈ normalSpace (I := I) b x := by
+    rw [hG,hbEq]
+    exact (NewBatch10.mem_normalSpace_graphLeft_iff i x (hi.mdifferentiable (by simp) x) _ _).mpr hw
+  have hscalar : ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun x ↦ ‖S x‖⁻¹) := by
+    intro x
+    have h : ContDiffAt ℝ ∞ (fun w : PreStab (2*n) ↦ ‖w‖⁻¹) (S x) :=
+      (contDiffAt_norm ℝ (hs0 x)).inv (norm_ne_zero_iff.mpr (hs0 x))
+    exact h.comp_contMDiffAt (f := S) (x := x) (hS x)
+  let G' := G.toContinuousLinearEquiv.toContinuousLinearMap
+  have hGN : ContMDiff I 𝓘(ℝ,Z) ∞ (fun x ↦ G (N x)) := (ContinuousLinearMap.contMDiff G').comp hN
+  have hGS : ContMDiff I 𝓘(ℝ,Z) ∞ (fun x ↦ G (S x)) := (ContinuousLinearMap.contMDiff G').comp hS
+  refine NewBatch02.exists_horizontal_immersion_of_two_normal_fields hn b hb hbi
+    (fun x ↦ G (N x)) (fun x ↦ ‖S x‖⁻¹ • G (S x)) hGN (hscalar.smul hGS)
+    (fun x ↦ (G.norm_map (N x)).trans (hf x).1) ?_ ?_ ?_
+  · intro x
+    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
+      G.norm_map,inv_mul_cancel₀ (norm_ne_zero_iff.mpr (hs0 x))]
+  · intro x
+    rw [real_inner_smul_right,G.inner_map_map,real_inner_comm (S x) (N x),(hf x).2.2.2,mul_zero]
+  · intro x
+    exact ⟨hnormal x (N x) (hf x).2.1,
+      (normalSpace (I := I) b x).smul_mem _ (hnormal x (S x) (hf x).2.2.1)⟩
 
 end CriticalEmbedding.Stress
 end
