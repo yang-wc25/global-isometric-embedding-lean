@@ -126,7 +126,7 @@ private theorem blockUnit_orthonormal (m : ℕ) : Orthonormal ℂ (koszulBlockUn
   classical
   constructor
   · intro k
-    simp [koszulBlockUnit,lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2)]
+    simp [koszulBlockUnit,lp.norm_single (by norm_num : (0 : ENNReal) < 2)]
   · rintro ⟨γ,s⟩ ⟨η,t⟩ hne
     rw [koszulBlockUnit_inner]
     by_cases h : γ = η
@@ -153,7 +153,8 @@ def hardyBlockBasis (m : ℕ) : HilbertBasis (HardyExteriorIndex m) ℂ (HardyKo
   have he := Submodule.inner_right_of_mem_orthogonal
     (subset_span (mem_range_self (f := physicalBlockUnit) k)) hx
   change inner ℂ (koszulBlockUnit ((hardyKoszulIndexEquiv m) ((hardyKoszulIndexEquiv m).symm ⟨γ,s⟩))) x = 0 at he
-  simpa only [Equiv.apply_symm_apply,koszulBlockUnit_inner] using he
+  simpa only [Equiv.apply_symm_apply,koszulBlockUnit_inner,lp.coeFn_zero,Pi.zero_apply,
+    PiLp.zero_apply] using he
 
 def hardyKoszulCoordinates {m : ℕ} (hm : 0 < m) : HardyExteriorHilbert m ≃ₗᵢ[ℂ] HardyKoszulHilbert m :=
   (hardyExteriorBasis hm).repr.trans (hardyBlockBasis m).repr.symm
@@ -169,6 +170,10 @@ theorem hardyKoszulCoordinates_monomial {m : ℕ} (hm : 0 < m) (k : HardyExterio
   rw [← hx,← hy]
   apply (hardyBlockBasis m).repr.injective
   change (hardyBlockBasis m).repr ((hardyBlockBasis m).repr.symm _) = _
-  rw [LinearIsometryEquiv.apply_symm_apply,HilbertBasis.repr_self,HilbertBasis.repr_self]
+  calc
+    _ = (hardyExteriorBasis hm).repr ((hardyExteriorBasis hm) k) :=
+      (hardyBlockBasis m).repr.apply_symm_apply _
+    _ = lp.single 2 k (1:ℂ) := (hardyExteriorBasis hm).repr_self k
+    _ = _ := ((hardyBlockBasis m).repr_self k).symm
 
 end CriticalEmbedding.SignedPencils.P02

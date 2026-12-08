@@ -72,6 +72,10 @@ private theorem every_real_witness_in_chart (z : H) (hz : z ≠ 0) :
 
 end RealProjective
 
+private local instance realFrozenRowAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    {W : Submodule ℝ (LinearMap.BilinForm ℝ X)} (V : Submodule ℝ W) : AddCommGroup V :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
 section SquareBasis
 
 variable {X J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X] [Fintype J]
@@ -95,14 +99,19 @@ private theorem realSquareBasis_on_survivors
   have hcard := cubicWitness_survivor_card P β mask mix hM Λ hΛ p e hgeneral hbudget
   obtain ⟨S,hST,hS⟩ := Finset.exists_subset_card_eq hcard
   have hgood (j) (hj : j ∈ S) : mask j ≠ 0 ∧ Λ (mix (β j)) ≠ 0 :=
-    (Finset.mem_filter.mp (hST hj)).2
+    cubicWitnessSurvivors_mem P β mask mix Λ j (hST hj)
   let s := realSquare W P β mask V '' (S : Set J)
   have hs : span ℝ s = ⊤ := cubicSquare_span_restrict W P β mask V S
     (herase S hS (fun j hj => (hgood j hj).1))
+  letI : Module.Finite ℝ (span ℝ s) :=
+    Module.Finite.span_of_finite ℝ (S.finite_toSet.image (realSquare W P β mask V))
   obtain ⟨f,hf,_,hi⟩ := Submodule.exists_fun_fin_finrank_span_eq ℝ s
   choose q hq heq using hf
-  have hd : finrank ℝ V = finrank ℝ (span ℝ s) := by
-    rw [hs,finrank_top,Subspace.dual_finrank_eq]
+  have hd : finrank ℝ V = finrank ℝ (span ℝ s) := Eq.symm <| calc
+    _ = finrank ℝ (⊤ : Submodule ℝ (Module.Dual ℝ V)) :=
+      congrArg (fun U : Submodule ℝ (Module.Dual ℝ V) => finrank ℝ U) hs
+    _ = finrank ℝ (Module.Dual ℝ V) := finrank_top ℝ _
+    _ = finrank ℝ V := by rw [Subspace.dual_finrank_eq]
   let eqv := finCongr hd
   refine ⟨q ∘ eqv,?_,fun i => (hgood _ (hq (eqv i))).2⟩
   simpa only [Function.comp_def,heq] using hi.comp eqv eqv.injective
@@ -117,8 +126,16 @@ private def scoreCoordinates (labels : Fin (finrank ℝ V) → J)
   change span ℝ ((LinearMap.pi f).range : Set (Fin (finrank ℝ V) → ℝ)) = ⊤ at h
   have hsur := LinearMap.range_eq_top.mp (show (LinearMap.pi f).range = ⊤ by
     simpa only [Submodule.span_eq] using h)
+  have hdim : finrank ℝ V = finrank ℝ (Fin (finrank ℝ V) → ℝ) := by
+    rw [Module.finrank_fin_fun]
   exact LinearEquiv.ofBijective (LinearMap.pi f)
-    ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by simp)).mpr hsur,hsur⟩
+    ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mpr hsur,hsur⟩
+
+private theorem scoreCoordinates_apply (labels : Fin (finrank ℝ V) → J)
+    (hi : LinearIndependent ℝ (fun i => realSquare W P β mask V (labels i)))
+    (v : V) (i : Fin (finrank ℝ V)) :
+    scoreCoordinates W P β mask V labels hi v i = heldCubicSquare W P β mask (labels i) (v : W) :=
+  rfl
 
 end SquareBasis
 
@@ -130,13 +147,11 @@ abbrev UnsolvedRealRows (a : Fin d → Fin r) := {k : Fin d × Fin r // k.2 ≠ 
 
 private theorem unsolvedRealRows_card (a : Fin d → Fin r) :
     Fintype.card (UnsolvedRealRows a) + d = r*d := by
-  let eqv : {k : Fin d × Fin r // k.2 = a k.1} ≃ Fin d where
-    toFun k := k.val.1
-    invFun i := ⟨(i,a i),rfl⟩
-    left_inv k := by
-      apply Subtype.ext
-      exact Prod.ext rfl k.property.symm
-    right_inv _ := rfl
+  let eqv : {k : Fin d × Fin r // k.2 = a k.1} ≃ Fin d :=
+    { toFun := fun k => k.val.1
+      invFun := fun i => ⟨(i,a i),rfl⟩
+      left_inv := fun k => Subtype.ext (Prod.ext rfl k.property.symm)
+      right_inv := fun _ => rfl }
   have hc : Fintype.card {k : Fin d × Fin r // k.2 = a k.1} = d :=
     (Fintype.card_congr eqv).trans (Fintype.card_fin d)
   have hle : d ≤ d*r := by
@@ -351,7 +366,7 @@ private theorem deficient_sample_in_real_pivot (b : Fin 2 → X)
     have eq := congrFun ((cubicWitnessReadout_add_frozen W P β mask X₀ u b Λ' Q v).symm.trans hzero')
       (label i)
     rw [Pi.add_apply,cubicWitnessVariation_apply] at eq
-    exact eq
+    simpa only [c,w,M,x,E,scoreCoordinates_apply,Pi.zero_apply] using eq
   have hre := solveRealRows_recovers a w c x ha hsum
   have heq : f k ts = realRowCoordinates (Fin r → V) v := by
     apply congrArg (realRowCoordinates (Fin r → V))
@@ -577,6 +592,27 @@ private theorem movingRealLift_smooth (k : RealFrozenPivot W P β mask V r) :
       (LinearEquiv.piCongrRight (fun _ : Fin r => E.symm)).toLinearMap).toContinuousLinearMap
   exact write.contDiff.comp_contDiffOn hs
 
+private theorem moving_chart_properties (k : RealFrozenPivot W P β mask V r) :
+    let A := MovingRealPivot W P β mask V k n
+    let N := (realRowCoordinates A).symm.toContinuousLinearEquiv
+    let U := movingRealDomain W P β mask V b Q D k
+    let f := fun z : A => (z.1,pivotLift W P β mask V b (Q+D z.1) k z.2)
+    IsOpen (N ⁻¹' U) ∧ ContDiffOn ℝ ∞ (f ∘ N) (N ⁻¹' U) ∧
+      finrank ℝ A + finrank ℝ V + 1 = n + 2*r*r + r*finrank ℝ V := by
+  let A := MovingRealPivot W P β mask V k n
+  let N := (realRowCoordinates A).symm.toContinuousLinearEquiv
+  let U := movingRealDomain W P β mask V b Q D k
+  have hs := movingRealLift_smooth W P β mask V b Q D k
+  have hpair : ContDiffOn ℝ ∞
+      (fun z : A => (z.1,pivotLift W P β mask V b (Q+D z.1) k z.2)) U :=
+    contDiff_fst.contDiffOn.prodMk hs
+  refine ⟨(movingRealDomain_open W P β mask V b Q D k).preimage N.continuous,
+    hpair.comp N.contDiff.contDiffOn (fun _ hx => hx),?_⟩
+  change finrank ℝ ((Fin n → ℝ) × RealPivotSource W P β mask V k) + _ + _ = _
+  rw [Module.finrank_prod,Module.finrank_fin_fun]
+  have hdim := realPivotSource_dim W P β mask V k
+  omega
+
 end MovingReadings
 
 section MovingCover
@@ -612,13 +648,7 @@ theorem real_moving_reading_bad_finite_charts (p e : ℕ)
   let U (k : I) := movingRealDomain W P β mask V b Q D k
   let f (k : I) (z : A k) := (z.1,pivotLift W P β mask V b (Q+D z.1) k z.2)
   refine ⟨fun k => finrank ℝ (A k),fun k => N k ⁻¹' U k,fun k => f k ∘ N k,?_,?_⟩
-  · intro k
-    have hdim := realPivotSource_dim W P β mask V k
-    have hd : finrank ℝ (A k) = n + finrank ℝ (RealPivotSource W P β mask V k) := by
-      rw [Module.finrank_prod,Module.finrank_pi,Fintype.card_fin]
-    exact ⟨(movingRealDomain_open W P β mask V b Q D k).preimage (N k).continuous,
-      (contDiff_fst.contDiffOn.prodMk (movingRealLift_smooth W P β mask V b Q D k)).comp
-        (N k).contDiff.contDiffOn (fun _ h => h),by omega⟩
+  · exact fun k => moving_chart_properties W P β mask V b Q D k
   · intro s v hmix hbad
     obtain ⟨k,t,hU,ht⟩ := deficient_sample_in_real_pivot W P β mask X₀ u (Q+D s) b hmix
       p e hgeneral hbudget herase v hbad
