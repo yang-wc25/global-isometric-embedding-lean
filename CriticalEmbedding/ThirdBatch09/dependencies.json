@@ -5137,7 +5137,7 @@
         "material_input": "Only K_owner intersect the early ambient-open V_owner,kind must lie in the selected actual D_a support. No full-grid model, unused template model, global frame, oriented/connected/nonempty manifold or nonempty template assumption.",
         "no_fabricated_state": "The selection uses real body anchors and the early Lebesgue ball only. The original site-valued body_ball theorem is invoked after actual L is supplied. Do not construct a default or surrogate L to bypass that quantifier order.",
         "grid_boundary": "The original original-grid enough/stencil coverage remains an existing purchased-grid input to source29 and target36. This assignment theorem needs no extra enough premise and makes no change to the chosen grid, source fields, raw book or h.",
-        "price_boundary": "The real mesh must satisfy 2*materialGridRadius n b <= radius. Buy this restriction before h through the original free fraction/amplitude cap or a smaller early threshold for the same original b. Existing collared_grid_spacing is reusable evidence for joint width/radius purchase, not proof that every already chosen grid fits a new material cover.",
+        "price_boundary": "The real mesh must satisfy 2*materialGridRadius n b <= radius. Buy this restriction before h through the original free fraction/amplitude cap or a smaller early threshold for the same original b. Existing collared_grid_spacing is reusable evidence for joint width/radius purchase, not proof that every already chosen grid fits a new material cover. In the actual initial entry, h0 precedes installed F/μ and the native c/s; a radius chosen after c/s cannot shrink h0 retroactively. The separately frozen physical-cover/scale consumer addresses this by using the original later s-cap entrance, subject to actual material compatibility at that chosen s.",
         "remaining": "The C/Installation material producer must still supply the same early open cover and show the selected trace-support inclusion for each actually reached field. A state-dependent late cover cannot be moved before h. Closed support coverage without an open relative cover is insufficient.",
         "roles": {
           "proof": "Compact K_i, common early radius, true finite enumeration, and full assembly after freeze",
@@ -5267,6 +5267,108 @@
         "actual_success": "gaussianSuccessWindow_ball retains one actual v and a genuine closed perturbation ball where the original rank and three readings succeed. These are real source bridges, not a replacement physical material model.",
         "timing_limit": "Neither a fixed-parameter derivative nor a norm on selected left-group coefficients pays an early uniform full-kernel bound for every late reached physical state or a varying p(x) chain.",
         "native_status": "Source reuse only in this record. No independent MTJ native success or D73 complete acceptance is asserted."
+      },
+      "physical_cover_scale_support_extension": {
+        "status": "Complete public and private heads and five-step dependency graph frozen before proof. Canonical source remains the earlier 38-export version.",
+        "public_name": "CriticalEmbedding.Endpoint.exists_physical_cover_grid_material_support_assignment",
+        "public_header": "/-- A physical cover gives a single positive material-scale cap before any\nnative origin or mesh. The selected fields retain their actual chart supports. -/\ntheorem exists_physical_cover_grid_material_support_assignment\n    {n : ℕ} {ι κ M T : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [Fintype T]\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (A : BufferedScalarAtlas ι n M)\n    (U : ι → T → Set (E n)) (opened : ∀ i t, IsOpen (U i t))\n    (cover : ∀ i, (A.chart i) '' tsupport (A.part i) ⊆ ⋃ t : T, U i t) :\n    ∃ radius : ℝ, 0 < radius ∧\n      let cap := min 1 (radius / (2 * (Real.sqrt (n : ℝ) + 1)))\n      0 < cap ∧ cap ≤ 1 ∧ ∀ s : {w : ℝ // 0 < w}, (s : ℝ) ≤ cap →\n        ∀ (c o : ι → E n) (b : {w : ℝ // 0 < w}), (b : ℝ) ≤ 1 →\n        ∀ box : Finset (Fin n → ℤ),\n        let pull := fun (i : ι) (y : E n) ↦ c i + (s : ℝ) • y\n        let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box\n        2 * (s : ℝ) * materialGridRadius n b ≤ radius ∧\n        ∃ (cnt : ℕ) (slot : Fin cnt ↪ ↥cuts) (kind : Fin cnt → T),\n          (∀ a, (physicalGridSourceBody A c s o b (slot a).val.1 (slot a).val.2).Nonempty) ∧\n          (∀ j : ↥cuts, (physicalGridSourceBody A c s o b j.val.1 j.val.2).Nonempty →\n            ∃ a : Fin cnt, slot a = j) ∧\n          ∀ (L : MixedPhysicalSite κ ι n M), L.atlas = A → L.center = c → L.scale = s →\n          ∀ (rank : Fin cnt → ℕ)\n            (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope),\n            (∀ a, ((A.nativeCharts c s (slot a).val.1) '' tsupport (A.part (slot a).val.1)) ∩\n              (pull (slot a).val.1) ⁻¹' U (slot a).val.1 (kind a) ⊆ (D a).support) →\n            ∀ a : Fin cnt,\n              let i := (slot a).val.1\n              let m := (slot a).val.2\n              let Q := D a\n              let B := physicalGridSourceBody L.atlas L.center L.scale o b i m\n              let cut := (physicalGridMask L.atlas L.center L.scale o b i m) ∘\n                ((L.chart i).symm : E n → M)\n              B ⊆ Q.support ∧ B ⊆ Q.domain ∧ ∀ z ∈ Q.domain, z ∉ Q.support → cut z = 0",
+        "new_private_headers": [
+          {
+            "name": "choose_grid_material_support_assignment",
+            "header": "private theorem choose_grid_material_support_assignment\n    {n : ℕ} {ι κ M T : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [Fintype T]\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {w : ℝ // 0 < w})\n    (o : ι → E n) (b : {w : ℝ // 0 < w}) (box : Finset (Fin n → ℤ))\n    (V : ι → T → Set (E n))\n    (near : ∀ (i : ι) (x : E n), x ∈ (A.nativeCharts c s i) '' tsupport (A.part i) →\n      ∃ t : T, Metric.ball x (2 * materialGridRadius n b) ⊆ V i t) :\n        let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box\n        ∃ (cnt : ℕ) (slot : Fin cnt ↪ ↥cuts) (kind : Fin cnt → T),\n          (∀ a, (physicalGridSourceBody A c s o b (slot a).val.1 (slot a).val.2).Nonempty) ∧\n          (∀ c' : ↥cuts, (physicalGridSourceBody A c s o b c'.val.1 c'.val.2).Nonempty →\n            ∃ a : Fin cnt, slot a = c') ∧\n          ∀ (L : MixedPhysicalSite κ ι n M), L.atlas = A → L.center = c → L.scale = s →\n          ∀ (rank : Fin cnt → ℕ)\n            (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope),\n            (∀ a, ((A.nativeCharts c s (slot a).val.1) '' tsupport (A.part (slot a).val.1)) ∩\n              V (slot a).val.1 (kind a) ⊆ (D a).support) →\n            ∀ a : Fin cnt,\n              let i := (slot a).val.1\n              let m := (slot a).val.2\n              let Q := D a\n              let B := physicalGridSourceBody L.atlas L.center L.scale o b i m\n              let cut := (physicalGridMask L.atlas L.center L.scale o b i m) ∘\n                ((L.chart i).symm : E n → M)\n              B ⊆ Q.support ∧ B ⊆ Q.domain ∧ ∀ z ∈ Q.domain, z ∉ Q.support → cut z = 0"
+          }
+        ],
+        "new_imports": [],
+        "dag": [
+          {
+            "id": "physical_support.original_compact_images",
+            "needs": [
+              "Original A.chart, partition and subordinate",
+              "Compact M",
+              "Open physical template cover U on the original chart images"
+            ],
+            "gives": "One physical Lebesgue radius for all original owners is chosen before native scale s, origins c, grid o/b/box or any actual late normal chart."
+          },
+          {
+            "id": "physical_support.same_initial_scale_order",
+            "needs": [
+              "The positive original physical radius",
+              "cap=min 1 (radius/(2*(sqrt n+1)))",
+              "s<=cap and the original purchased b<=1"
+            ],
+            "gives": "2*s*materialGridRadius n b<=radius. The actual B entry allows this positive cap before its one choice of s, retaining the previously selected h0/F/μ."
+          },
+          {
+            "id": "physical_support.actual_coordinate_transport",
+            "needs": [
+              "Original nativeCoordinateHomeomorph and nativeCharts",
+              "Its exact symm_apply_apply identity",
+              "dist(c+s*z,c+s*x)=s*dist(z,x)"
+            ],
+            "gives": "Each real native anchor maps into the original physical compact image, and its native 2R ball maps into the selected original template."
+          },
+          {
+            "id": "physical_support.shared_real_assignment",
+            "needs": [
+              "The one private concrete choose_grid_material_support_assignment",
+              "The original finite subtype of nonempty physicalGridSourceBody cuts",
+              "Only later the actual L with atlas/center/scale equalities"
+            ],
+            "gives": "Select the same original occupied cells and kind before D; share the exact enumeration, support-ball and cutoff implementation with export37, without a duplicate public selector."
+          },
+          {
+            "id": "physical_support.actual_late_support",
+            "needs": [
+              "The actual D support contains native K intersect the pullback of the selected U",
+              "Original body-ball geometry, D.buffered and physicalGridMask_native_germ_off"
+            ],
+            "gives": "Whole actual body inclusion in D.support and D.domain and the exact cutoff-zero condition for source29/38 and target36. No unused template or default physical state."
+          }
+        ],
+        "source_reuse_commit": "019cc060beae4103c1751386faffdb93eecc37ae",
+        "refactor_scope": "Introduce one private concrete occupied-cell assignment. Refactor only export37's proof body to use it; preserve its complete public head and all other 37 existing public declarations, in particular export38's source/means assembly. Export39 uses the same private implementation.",
+        "actual_entry_sources": [
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalEntryScale.lean",
+            "declaration": "exists_uniform_installed_physicalEntry",
+            "lines": "265-285",
+            "fact": "h0 and eta precede the realized F/μ. Given the real installation hypotheses, any positive cap is accepted before one s, then every c."
+          },
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean",
+            "declaration": "PhysicalEndpointAtPrice.of_originalInstallation",
+            "lines": "258-304",
+            "fact": "The actual proof uses the same realize(...).2 cap hcap once, then asks for OnePhysicalCorrection at exactly that chosen s; it does not construct this correction from the entrance."
+          },
+          {
+            "path": "CriticalEmbedding/Convergence/ManifoldScalarSmoothing.lean",
+            "declaration": "BufferedScalarAtlas/nativeCharts",
+            "lines": "121/188",
+            "fact": "Use the true original chart and its native affine change."
+          },
+          {
+            "path": "CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean",
+            "declaration": "nativeCoordinateHomeomorph/nativeChart_apply/nativeChart_symm_apply",
+            "lines": "17-36",
+            "fact": "Exact affine homeomorphism; no surrogate chart or false global inverse of a partial chart."
+          },
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalMaterialPhaseCollars.lean",
+            "declaration": "exists_materialPhaseCollar",
+            "lines": "63-80",
+            "fact": "Existing same-coordinate distance proof supplies the direct affine scaling pattern, without claiming the collar's fixed window is a signed material template."
+          }
+        ],
+        "initial_amplitude_boundary": "A radius chosen after native c/s cannot retroactively shrink the already selected first h0. The physical U cover may depend on the actual installed F/μ, but must precede the still-free s/c. This theorem pays support through the first choice of s and b<=1, not by changing h0, fraction, book or an already constructed phase/site.",
+        "scale_compatibility": "Only extra positive upper caps and downward-stable conditions combine by min. B's entrance does not give positive shape floors, full-row kernel norms, actual signed columns or template support. A competing lower bound, fixed terminalWidth, or a D record at another scale needs a real compatibility/transport proof. D75's installed Fout itself depends on its terminalWidth; do not identify a new B observation scale with that old width.",
+        "empty_cases": "No Nonempty M/ι/T, positive count or positive rank assumption. The occupied subtype can be empty; sqrt n+1 keeps the scale cap valid at n=0.",
+        "price_and_ownership": "The original grid box/enough, actual D trace-support and actual full-column/law/price producers remain their owners' inputs. This adds one support consumer within the existing MTJ node, with no B/C/D edit and no new node claim.",
+        "roles": {
+          "proof": "Shared actual occupied-cell assignment, unchanged-head export37 reuse and whole export39 assembly after freeze",
+          "reuse_bridge": "Exact physical/native anchor membership, distance scaling and scale-budget block after freeze",
+          "audit": "Actual initial-order compatibility, one chosen scale, empty cases and mainline material/price boundaries"
+        },
+        "native_status": "No new body or native run in this freeze. All 38 existing MTJ exports remain UNVERIFIED; 22 earlier canonical acceptances unchanged."
       }
     }
   ],

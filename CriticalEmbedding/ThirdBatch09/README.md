@@ -4752,3 +4752,133 @@ actual D.row kernel. Constants chosen after one smooth pullback do
 not become a uniform early bound for every later reached state, and
 holding p fixed does not price a varying p(x) chain. No such missing
 physical identification or native acceptance is claimed here.
+
+## Physical-cover scale support: complete public/private interface freeze
+
+The actual initial entry fixes h0 before the realized installation and
+before native s/c. A late native Lebesgue radius therefore cannot be
+used to change that same h0. This is a real ordering obligation, now
+registered in Issue3 [7500679692](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7500679692).
+
+The existing exists_uniform_installed_physicalEntry instead accepts any
+positive scale cap after the actual F/μ and their installation error
+hypotheses, then chooses one s and works for every center. The actual
+of_originalInstallation proof uses exactly that order. If the original
+physical chart images have an open template cover before s/c, its one
+physical radius supplies a cap for this still-free s. The same original
+h0, book, grid formula and future one-step state are retained.
+
+The new complete 36-line public head is frozen below before its body.
+It consumes the real original physical cover and returns an assignment
+for every actual b<=1. It keeps the real late trace-support assumption;
+it does not infer material geometry or positivity from scale smallness.
+
+~~~lean
+/-- A physical cover gives a single positive material-scale cap before any
+native origin or mesh. The selected fields retain their actual chart supports. -/
+theorem exists_physical_cover_grid_material_support_assignment
+    {n : ℕ} {ι κ M T : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [Fintype T]
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (A : BufferedScalarAtlas ι n M)
+    (U : ι → T → Set (E n)) (opened : ∀ i t, IsOpen (U i t))
+    (cover : ∀ i, (A.chart i) '' tsupport (A.part i) ⊆ ⋃ t : T, U i t) :
+    ∃ radius : ℝ, 0 < radius ∧
+      let cap := min 1 (radius / (2 * (Real.sqrt (n : ℝ) + 1)))
+      0 < cap ∧ cap ≤ 1 ∧ ∀ s : {w : ℝ // 0 < w}, (s : ℝ) ≤ cap →
+        ∀ (c o : ι → E n) (b : {w : ℝ // 0 < w}), (b : ℝ) ≤ 1 →
+        ∀ box : Finset (Fin n → ℤ),
+        let pull := fun (i : ι) (y : E n) ↦ c i + (s : ℝ) • y
+        let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box
+        2 * (s : ℝ) * materialGridRadius n b ≤ radius ∧
+        ∃ (cnt : ℕ) (slot : Fin cnt ↪ ↥cuts) (kind : Fin cnt → T),
+          (∀ a, (physicalGridSourceBody A c s o b (slot a).val.1 (slot a).val.2).Nonempty) ∧
+          (∀ j : ↥cuts, (physicalGridSourceBody A c s o b j.val.1 j.val.2).Nonempty →
+            ∃ a : Fin cnt, slot a = j) ∧
+          ∀ (L : MixedPhysicalSite κ ι n M), L.atlas = A → L.center = c → L.scale = s →
+          ∀ (rank : Fin cnt → ℕ)
+            (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope),
+            (∀ a, ((A.nativeCharts c s (slot a).val.1) '' tsupport (A.part (slot a).val.1)) ∩
+              (pull (slot a).val.1) ⁻¹' U (slot a).val.1 (kind a) ⊆ (D a).support) →
+            ∀ a : Fin cnt,
+              let i := (slot a).val.1
+              let m := (slot a).val.2
+              let Q := D a
+              let B := physicalGridSourceBody L.atlas L.center L.scale o b i m
+              let cut := (physicalGridMask L.atlas L.center L.scale o b i m) ∘
+                ((L.chart i).symm : E n → M)
+              B ⊆ Q.support ∧ B ⊆ Q.domain ∧ ∀ z ∈ Q.domain, z ∉ Q.support → cut z = 0
+~~~
+
+To reuse the actual occupied-cell implementation, freeze exactly one
+concrete private head. Only export37's proof body will be refactored to
+call it; export37's complete head and every other existing public
+declaration, including export38, remain unchanged. The helper contains
+the original true occupied subtype, anchor choice, late body-ball and
+cutoff argument. Both public cover consumers pay its same 2R ball.
+
+~~~lean
+private theorem choose_grid_material_support_assignment
+    {n : ℕ} {ι κ M T : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [Fintype T]
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {w : ℝ // 0 < w})
+    (o : ι → E n) (b : {w : ℝ // 0 < w}) (box : Finset (Fin n → ℤ))
+    (V : ι → T → Set (E n))
+    (near : ∀ (i : ι) (x : E n), x ∈ (A.nativeCharts c s i) '' tsupport (A.part i) →
+      ∃ t : T, Metric.ball x (2 * materialGridRadius n b) ⊆ V i t) :
+        let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box
+        ∃ (cnt : ℕ) (slot : Fin cnt ↪ ↥cuts) (kind : Fin cnt → T),
+          (∀ a, (physicalGridSourceBody A c s o b (slot a).val.1 (slot a).val.2).Nonempty) ∧
+          (∀ c' : ↥cuts, (physicalGridSourceBody A c s o b c'.val.1 c'.val.2).Nonempty →
+            ∃ a : Fin cnt, slot a = c') ∧
+          ∀ (L : MixedPhysicalSite κ ι n M), L.atlas = A → L.center = c → L.scale = s →
+          ∀ (rank : Fin cnt → ℕ)
+            (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope),
+            (∀ a, ((A.nativeCharts c s (slot a).val.1) '' tsupport (A.part (slot a).val.1)) ∩
+              V (slot a).val.1 (kind a) ⊆ (D a).support) →
+            ∀ a : Fin cnt,
+              let i := (slot a).val.1
+              let m := (slot a).val.2
+              let Q := D a
+              let B := physicalGridSourceBody L.atlas L.center L.scale o b i m
+              let cut := (physicalGridMask L.atlas L.center L.scale o b i m) ∘
+                ((L.chart i).symm : E n → M)
+              B ⊆ Q.support ∧ B ⊆ Q.domain ∧ ∀ z ∈ Q.domain, z ∉ Q.support → cut z = 0
+~~~
+
+- physical_support.original_compact_images: One physical Lebesgue radius for all original owners is chosen before native scale s, origins c, grid o/b/box or any actual late normal chart.
+- physical_support.same_initial_scale_order: 2*s*materialGridRadius n b<=radius. The actual B entry allows this positive cap before its one choice of s, retaining the previously selected h0/F/μ.
+- physical_support.actual_coordinate_transport: Each real native anchor maps into the original physical compact image, and its native 2R ball maps into the selected original template.
+- physical_support.shared_real_assignment: Select the same original occupied cells and kind before D; share the exact enumeration, support-ball and cutoff implementation with export37, without a duplicate public selector.
+- physical_support.actual_late_support: Whole actual body inclusion in D.support and D.domain and the exact cutoff-zero condition for source29/38 and target36. No unused template or default physical state.
+
+The exact nativeCoordinateHomeomorph inverse is c+s*y. Its
+symm_apply_apply identifies the transformed native image with the
+original A.chart image at every physical point. The affine distance
+identity scales by the same positive s. The cap is min 1 of the
+physical radius divided by 2*(sqrt n+1); b<=1 then pays 2*s*R.
+No alternate physical state or unit-scale reference chart is created.
+
+This only uses the freedom to select s once. It does not change an
+already constructed L, phase pullback or material history. The genuine
+open cover may depend on installed F/μ, but not on the still-unselected
+s/c. Other positive upper bounds can be combined by min. A competing
+lower bound or a fixed terminalWidth needs an actual compatibility
+proof. In particular B's entrance gives the real first metric/position
+bounds, not a positive shape floor, complete signed column, whole-kernel
+norm equivalence or an actual NormalMeanChart at every smaller s.
+D75's installed Fout depends on its terminalWidth; that old width cannot
+be replaced and silently identified with B's observation scale.
+
+The original enough/stencil proof, selected late D trace-support,
+full-column/law and source/error prices remain with their material
+owners. Empty M/ι/T and zero count remain allowed. sqrt n+1 covers
+dimension zero. No import, extra public selector, budget increase or
+placeholder is planned. This freeze has no new body or native result:
+the canonical module still has 38 unverified exports in one pending
+node, with 22 earlier accepted canonical nodes unchanged.
