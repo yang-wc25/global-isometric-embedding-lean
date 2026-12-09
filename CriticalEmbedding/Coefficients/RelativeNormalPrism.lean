@@ -50,6 +50,7 @@ variable {P Q : TopPair.{0}} {f g : P ⟶ Q}
   (B : TopCat.Homotopy (TopPair.Hom.snd f) (TopPair.Hom.snd g))
   (sq : ∀ t x,A (t,P.map x)=Q.map (B (t,x)))
 
+include sq in
 theorem prism_sub (i j : ℕ) :
     (mapComplex P.map).f i ≫ (integralHomotopy A).hom i j =
       (integralHomotopy B).hom i j ≫ (mapComplex Q.map).f j := by
