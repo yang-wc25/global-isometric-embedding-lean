@@ -16,7 +16,7 @@ open Installation Installation.NativeAccelerationJets Installation.FiniteInstall
   Installation.FiniteStageMetricBudget Convergence Convergence.Smoothing
 
 variable {n m k N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
-  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] {ι : Type*} [Fintype ι]
+  [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] {«ι» : Type*} [Fintype «ι»]
 local notation "X" => CriticalEmbedding.E n
 local notation "Y" => CriticalEmbedding.E N
 
