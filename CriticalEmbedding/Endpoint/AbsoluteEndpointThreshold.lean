@@ -1,5 +1,7 @@
 import CriticalEmbedding.Endpoint.ComplexOrdinaryDimension
 import CriticalEmbedding.Endpoint.FeedbackSourceEndpoint
+import CriticalEmbedding.Endpoint.MixedStageFeedbackEndpoint
+import CriticalEmbedding.Installation.TerminalSampledShape
 import CriticalEmbedding.Endpoint.ManifoldCases
 import CriticalEmbedding.Coefficients.CommonSparseSupports
 import CriticalEmbedding.Coefficients.BasicRestrictionElection
@@ -790,6 +792,36 @@ theorem absoluteEndpoint_run_of_installed_start {n : ℕ} (h₇ : 7 ≤ n)
   exact ⟨narrow, fun weights ↦ evaluator ρ hρ within analytic β positive hβ₀ hβ F smooth c e narrow
     μ hμ hμ₁ h seed.1 seed.2.1 entrance height weights⟩
 
+
+/-- On the same normalized map the feedback Hessian of order k is a position
+derivative of order k+2. The original second and third rows handle k=0,1. -/
+private theorem native_feedback_hessian_of_position {n : ℕ} {M : Type u} [TopologicalSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
+    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (e : {r : ℝ // 0 < r})
+    (F : M → E (criticalDim n)) (smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F)
+    {h ε : ℝ} (hunit : h ≤ 1) (hε : 0 ≤ ε) {N G : ℕ} (enough : N+1 ≤ G)
+    (low : NativeReferenceSecondThird A c e (1/2) F)
+    (positiveRows : ∀ i, ∀ y ∈ A.observationSet c e i, ∀ j : ℕ, 1 ≤ j → j ≤ G →
+      ‖iteratedFDeriv ℝ (j+1) (nativePosition (F ∘ ((A.chart i).symm : E n → M)) (c i) e) y‖ ≤ 1/2) :
+    FeedbackReferenceTables A c e F h ε N := by
+  intro a w ha small hw hw1 i y hy j hj
+  have unit : w*a^ε ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg ha.le _) hw1).trans
+    (Real.rpow_le_one ha.le (small.trans hunit) hε)
+  have factor : (w*a^ε)^(j-1) ≤ 1 := pow_le_one₀ (mul_nonneg hw.le (Real.rpow_nonneg ha.le _)) unit
+  constructor
+  · intro htwo
+    rw [norm_iteratedFDeriv_fderiv,nativeReferenceMap_eq_centered_jet A c e F smooth i y hy (j+1) (by omega)]
+    exact (mul_le_of_le_one_left (norm_nonneg _) factor).trans (positiveRows i y hy j (by omega) (by omega))
+  · change (w*a^ε)^(j-1)*‖iteratedFDeriv ℝ j (fderiv ℝ (fderiv ℝ
+        (nativePosition (F ∘ ((A.chart i).symm : E n → M)) (c i) e))) y‖ ≤ _
+    rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
+    apply (mul_le_of_le_one_left (norm_nonneg _) factor).trans
+    rcases lt_or_ge j 2 with smaller | _
+    · rcases (show j = 0 ∨ j = 1 by omega) with rfl | rfl
+      · exact (low i y hy).1
+      · exact (low i y hy).2
+    · exact positiveRows i y hy (j+1) (by omega) (by omega)
+
 end FiniteEntrance
 
 /-- Choose the dimension before the manifold, metric, finite atlas and
@@ -838,4 +870,305 @@ theorem absoluteEndpoint_reference_orders :
 end Reference
 
 end CriticalEmbedding.Endpoint
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+
+local notation "Arr" => FourColumnFamily n Amb
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+variable («D» : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
+  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "Label" => Fin (4*n)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+
+open MeasureTheory
+open scoped MeasureTheory
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+
+local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
+
+open Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+local notation "Site" => RetainedSite n («D».beforePulse+1)
+
+local notation "Q" => ((n-2)*(n-1)/2)
+
+variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
+  (height : M → CriticalEmbedding.E Q) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
+  (lim : M → Amb) (χ : Site → M → ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+  (fields : ReferencePulseFields (f := f) weight weak)
+
+local notation "Hdebit" e ratios p t cost => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+  χ weight weak fields (fun _ _ => 1) ratios p t cost
+local notation "Tread" B spray q pulse => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+  seed orderₚ radius₁ B spray (materialRawDecode q) pulse
+
+variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
+  (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η : ℝ)
+  (B : M×ℝ → Arr)
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B)
+  (q : Parameter) (u : M → Amb)
+
+local notation "H₁" => Hdebit ε ratios rp rt strength
+local notation "Placed" => OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H₁.family (n := n) A) A price η u
+local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
+local notation "Th" t => Tread B spray q t
+
+variable {«D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
+variable {hh ratios rp rt strength A price η B spray q u}
+variable (place : Placed)
+
+local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
+local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
+local notation "physicalHeight" => inventoryHeight «D» height
+local notation "initial" => referenceGraph u physicalHeight s
+local notation "columns" => actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄
+local notation "valid" => actualGraphColumns_valid innerData f u physicalHeight s place.smooth
+  (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
+  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+
+local notation "α" => (fun i : Fin «D».beforePulse => A*ratios i)
+local notation "αp" => (A*rp)
+local notation "αt" => (A*rt)
+local notation "bCount" => «D».beforePulse
+variable (width : Fin «D».beforePulse → Scale) (pulseWidth : Scale)
+local notation "st" => realize (n := n) innerData columns initial width α pulseWidth αp
+variable (doors : ∀ j≤bCount,ProjectionDoor (n := n) (st j).F (st (j+1)).F)
+
+local notation "carry" => realize_carries innerData columns initial width α pulseWidth αp valid doors bCount
+local notation "prior" => st bCount
+local notation "speed" => incomingPulseMark innerData columns initial prior valid carry pulseWidth
+local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
+local notation "table" => Th time
+
+local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+  (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+    place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+    width α pulseWidth αp doors x))
+
+variable (rawSmooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+  (core : Site → Set M) (copies : ClosedCopyPrograms «D».name core d ds) (terminalWidth : Scale)
+
+local notation "ψ" => originalPaidCopyWeight core copies
+local notation "paidPhase" => (fun i : Fin (bCount+1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
+local notation "paidStrength" => paidHistoryStrength «D» χ strength (fun x => (speed x).val)
+local notation "invoice" => nativeFundedMaterials (N := criticalDim n) «D» H₁ z m raw rawSmooth ε ψ
+  table lastLift paidPhase paidStrength
+
+open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
+  Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
+local notation "paid" => criticalHistoryColumns «D» h₇ columns
+local notation "pre" => historyMap (n := n) innerData paid physical width α pulseWidth αp (bCount+1)
+local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakReader (lastLift x))
+  (fun i x => terminalNamedAxis (lastLift x) i) invoice pre terminalWidth αt strength
+
+variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
+
+variable {atlas place width pulseWidth terminalWidth doors rawSmooth core copies}
+open scoped NNReal
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable
+  {blocks : PhysicalTransferBlocks atlas} {analytic : ℕ → ℝ} {hα : ∀ r, 0 < analytic r}
+  {guard : ℝ} {hg : 0 < guard} {L₀ α₀ : ℝ} {κ : Type*} [DecidableEq κ]
+  (hA : ∀ i y, |atlas.cutoff i y| ≤ 1) (hcb : 0 < cb) (hdb : 0 < db)
+  (K fee : ℕ → Fin 4 → ℝ≥0) (requestedJ : ℕ)
+  (ticket : ObservedQuarticBlockPrices blocks
+      (fun r ↦ quarticBlockComparisonPrice (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r))
+      (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+    ∀ r, CorrectionSourceObservation atlas (blocks.block r)
+      (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r)))
+  (data : let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
+          let j := max 1 (max requestedJ (need+1))
+          let G := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
+          NativeInstalledEndpointData (atlas:=atlas) (hh:=hh) (place:=place) (seed:=seed)
+            (q:=q) (spray:=spray) (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+            (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+            (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) blocks analytic hα guard hg G L₀ α₀)
+  (hμ : 0 < αt) (hμ₁ : αt ≤ 1) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
+  (within : guard ≤ ((exists_uniform_waveform_priced_evaluator g g atlas hA).choose_spec.2
+    (criticalHeightReadout n h₇) (half_pos hcb) (half_pos hdb)).choose)
+
+include ticket data within hμ hμ₁
+
+/-- The refinement and the four-field continuation refer to the same native
+terminal map and the same first amplitude. The reserve precedes the choice
+of installed blocks and the numerically preordered derivative depth. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_continuation :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    dist = (fun x y : M ↦ (riemannianEDist IM x y).toReal) →
+    ∃ I : FiniteInstallationTo g (fun x ↦ s • height x) (criticalHeightReadout n h₇) Fout (cb/2) (db/4),
+      2 ≤ I.K ∧ ∀ c : «ι» → Model, ∃ narrow : (terminalWidth : ℝ) ≤ 1,
+        UniformFeedbackPricedContinuation atlas blocks (allQuarticOrders blocks (nativeGridFeedbackDepth n))
+          g Fout αt c terminalWidth narrow K fee analytic (fun r ↦ (sampling r).β) hα guard hg L₀ α₀ := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro hd
+  let h := installedQuarticAmplitude atlas blocks analytic guard hg
+  let spec := installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
+  let depth := nativeGridFeedbackDepth n
+  let F := Fout
+  obtain ⟨smooth,_,margin,⟨install,length⟩,entrances⟩ := data.embedded_start hd
+  refine ⟨install,length,?_⟩
+  intro c
+  obtain ⟨narrow,refinement⟩ := data.feedback.2 c
+  refine ⟨narrow,?_⟩
+  let need := physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)
+  let j := max 1 (max requestedJ (need+1))
+  let G := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
+  have extra : allQuarticOrders blocks depth 0+1 ≤ G := by
+    change quarticFeedbackOrder (blocks.block 1).grade (nativeGridFeedbackDepth n 0)+1 ≤ G
+    rw [(ticket.1.prices 1).1]
+    change need+1 ≤ G
+    have hj : need+1 ≤ j := (le_max_right requestedJ (need+1)).trans (le_max_right 1 _)
+    exact (hj.trans (Nat.le_succ j)).trans (le_max_left _ _)
+  have hessian : FeedbackReferenceTables atlas c terminalWidth F h (blocks.block 0).ε
+      (allQuarticOrders blocks depth 0) :=
+    Endpoint.native_feedback_hessian_of_position atlas c terminalWidth F smooth spec.2.1.le
+      (blocks.block 0).ε_pos.le extra (data.firstTable c).1 (data.feedback.1 c)
+  have prepared : FeedbackPricedSourcePreparation atlas blocks (allQuarticOrders blocks depth) g F αt
+      c terminalWidth narrow K fee analytic (fun r ↦ (sampling r).β) hα guard hg L₀ α₀ := by
+    obtain ⟨budget,under,atZero,same,reference,order⟩ :=
+      refinement.at_quartic_order ((Nat.le_succ _).trans extra)
+    have reader : EndpointCorrectionOrderReader atlas blocks (allQuarticOrders blocks depth)
+        c terminalWidth narrow g F αt L₀ α₀ h budget guard hg := order
+    obtain ⟨rowPrice,nonneg,measured⟩ := exists_measured_installed_reference_rows atlas blocks.block
+      c terminalWidth F smooth spec.1.le spec.2.1.le
+    refine ⟨budget,rowPrice,under,atZero,same,nonneg,reference,measured,reader,?_⟩
+    intro weights
+    obtain ⟨_,_,entered,_⟩ := entrances c
+    have entered' : BlockEntrance (PhysicalIterationStandard atlas c terminalWidth narrow blocks.block g F
+        ((terminalWidth : ℝ)*αt)) PhysicalIterationState.amplitude (PhysicalIterationState.low atlas c terminalWidth)
+        0 (finiteExitCap atlas blocks budget guard hg) guard 0 (PhysicalIterationState.first h spec.1 spec.2.1) := by
+      refine ⟨entered.1,entered.2.1,entered.2.2.1,?_,entered.2.2.2.2⟩
+      rw [finiteExitCap_congr_at atlas blocks budget analytic guard hg 0 atZero]
+      exact entered.2.2.2.1
+    have use := ((exists_uniform_waveform_priced_evaluator g g atlas hA).choose_spec.2
+      (criticalHeightReadout n h₇) (half_pos hcb) (half_pos hdb)).choose_spec.2.2.2
+      K fee blocks ticket.1.prices (fun r c' e he i y hy ↦
+        (ticket.2 r c' e he i y hy).lower_grade (by unfold quarticFeedbackOrder; omega))
+    have recorded := use guard hg within budget (fun r ↦ (sampling r).β) (fun r ↦ (under r).1)
+      (fun r ↦ (sampling r).beta_pos.le) (fun r ↦ (sampling r).fine_width) F smooth c terminalWidth narrow
+      αt hμ hμ₁ h spec.1 spec.2.1 entered' margin weights
+    obtain ⟨H,W,prices,moves,witness⟩ := RecordedWeightResult.packetSeries atlas c terminalWidth narrow
+      blocks.block g F recorded
+    refine ⟨H,W,?_,moves,witness⟩
+    intro r
+    exact ⟨reader.on_run (β:=fun r ↦ (sampling r).β) (hp:=spec.1) (hsmall:=spec.2.1) H r,
+      reference.full_on_weight_run (hs:=narrow) (g:=g) (σ:=(terminalWidth : ℝ)*αt)
+        (β:=fun r ↦ (sampling r).β) (hp:=spec.1) (hsmall:=spec.2.1) measured H r,prices r⟩
+  exact uniformFeedbackPricedContinuation_of_preparation prepared hessian
+
+local notation "NativePricedExit" outcome:arg =>
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+    dist = (fun x y : M ↦ (riemannianEDist IM x y).toReal) →
+    let h := installedQuarticAmplitude atlas blocks analytic guard hg
+    let spec := installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
+    let depth := nativeGridFeedbackDepth n
+    let F := Fout
+    ∃ I : FiniteInstallationTo g (fun x ↦ s • height x) (criticalHeightReadout n h₇) F (cb/2) (db/4),
+      2 ≤ I.K ∧ ∀ c : «ι» → Model, ∃ narrow : (terminalWidth : ℝ) ≤ 1,
+      ∃ (budget : ℕ → ℝ) (rowPrice : ℝ), (∀ r, 0 < budget r ∧ budget r ≤ analytic r) ∧
+        budget 0 = analytic 0 ∧ installedQuarticAmplitude atlas blocks budget guard hg = h ∧ 0 ≤ rowPrice ∧
+        EndpointReferenceTable atlas blocks c terminalWidth F budget guard hg ∧
+        InstalledReferenceRows atlas blocks.block c terminalWidth F h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
+        EndpointCorrectionOrderReader atlas blocks (allQuarticOrders blocks depth) c terminalWidth narrow
+          g F αt L₀ α₀ h budget guard hg ∧
+        FeedbackReferenceTables atlas c terminalWidth F h (blocks.block 0).ε (allQuarticOrders blocks depth 0) ∧
+        outcome
+          (ReachedPaidFeedbackStages (κ:=κ) atlas blocks depth g F data.installedHeight.1 αt hμ hμ₁
+          c terminalWidth narrow K fee budget sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice)
+          (ReachedFeedbackComponents (κ:=κ) atlas blocks depth g F data.installedHeight.1 αt hμ hμ₁
+          c terminalWidth narrow K fee budget sampling guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice)
+          (UniformFeedbackPhysicalSeries atlas blocks (allQuarticOrders blocks depth) g F αt c terminalWidth narrow
+            K fee budget (fun r ↦ (sampling r).β) guard hg h spec.1 spec.2.1 L₀ α₀ rowPrice)
+
+/-- The component and paid-stage producers may be evaluated at the very same
+displayed budget, measured reference and original first amplitude. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_components :
+    NativePricedExit (fun P C R : Prop ↦ (P → R) ∧ (C → R)) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro hd h spec depth F
+  obtain ⟨I,length,ready⟩ := Endpoint.absoluteEndpoint_native_priced_continuation
+    (K:=K) (fee:=fee) (data:=data) (ticket:=ticket) (requestedJ:=requestedJ) (hA:=hA)
+    (hcb:=hcb) (hdb:=hdb) (within:=within) (hμ:=hμ) (hμ₁:=hμ₁) (sampling:=sampling) hd
+  refine ⟨I,length,?_⟩
+  intro c
+  obtain ⟨narrow,installed⟩ := ready c
+  obtain ⟨budget,rowPrice,under,atZero,same,nonneg,reference,measured,reader,hessian,run⟩ := installed
+  refine ⟨narrow,budget,rowPrice,under,atZero,same,nonneg,reference,measured,reader,?_,?_,?_⟩
+  · rw [← same]
+    exact hessian
+  · intro stages
+    exact run (finiteFeedbackPricedQuarticProvider_of_paid_stages (κ:=κ) (sampling:=sampling) stages)
+  · intro components
+    exact run (finiteFeedbackPricedQuarticProvider_of_components (κ:=κ) (sampling:=sampling) components)
+
+/-- Execute the paid stages on the tail exposed by the native installation. -/
+theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_native_paid_stages :
+    NativePricedExit (fun P _ R : Prop ↦ P → R) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro hd h spec depth F
+  obtain ⟨I,length,ready⟩ := Endpoint.absoluteEndpoint_native_components (κ:=κ)
+    (K:=K) (fee:=fee) (data:=data) (ticket:=ticket) (requestedJ:=requestedJ) (hA:=hA)
+    (hcb:=hcb) (hdb:=hdb) (within:=within) (hμ:=hμ) (hμ₁:=hμ₁) (sampling:=sampling) hd
+  refine ⟨I,length,?_⟩
+  intro c
+  obtain ⟨narrow,budget,rowPrice,under,atZero,same,nonneg,reference,measured,reader,hessian,run,_⟩ := ready c
+  exact ⟨narrow,budget,rowPrice,under,atZero,same,nonneg,reference,measured,reader,hessian,run⟩
+
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_native_priced_continuation
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_native_components
+#print axioms CriticalEmbedding.Endpoint.absoluteEndpoint_native_paid_stages
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
 
