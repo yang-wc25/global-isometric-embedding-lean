@@ -100,15 +100,15 @@ open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "A₀" => z.oldRows
 local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c
-local notation "good" a => {p : EnergyTangentProduct (a : Sphere).val × Pol |
-  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
+local notation "good" a => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
 local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (q.1.val,q.2)∉except} : Set (Sphere×Pol))
+local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
 local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation "hemi" a => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
+local notation "hemi" a => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c
 
@@ -117,10 +117,10 @@ local notation "Disc" => ((trueGood)ᶜ : Set remaining)
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
 local notation "Orientation" => markOrientation z.oldRows K (Fin mDim) (Fin cDim)
-local notation "Tangent" a => (EnergyTangentProduct (a : Sphere).val × Pol)
-local notation "Patch" a u => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "Tangent" a => (EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol)
+local notation "Patch" a:max u:max => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R a u
-local notation "normalChart" a u H => EnergyOrientationPatch.normChart (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "normalChart" a:max u:max H:max => EnergyOrientationPatch.normChart (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R a u H
 
 variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -137,9 +137,9 @@ local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex
 open MarkedRectangleRestrictions NormalSlicePatches NestedCarrierResolution
 
-local notation "At" => (fun t : Disc => t.val.val.1)
-local notation "PolAt" => (fun t : Disc => t.val.val.2)
-local notation "ModelAt" => (fun t : Disc => EnergyTangentProduct (At t).val × Pol)
+local notation "At" => (fun t : Disc => Prod.fst (Subtype.val (Subtype.val t)))
+local notation "PolAt" => (fun t : Disc => Prod.snd (Subtype.val (Subtype.val t)))
+local notation "ModelAt" => (fun t : Disc => EnergyTangentProduct (Subtype.val (At t)) × Pol)
 local notation "chartAtMark" => (fun t : Disc => hemi (At t))
 local notation "origin" => (fun t : Disc => ((0,PolAt t) : ModelAt t))
 local notation "canonical" => Module.finBasisOfFinrankEq ℝ (Nrm x)
@@ -149,8 +149,8 @@ local notation "μ" => EnergySliceProductCharts.fullMark (f := f) (lo := lo) (hi
   hR hf hs metric η frames canonical
 local notation "Lift" => Atlas.PullbackTotal full μ
 local notation "deckFull" => fullFlip full μ
-local notation "address" t => (full).atPoint ((μ) t)
-local notation "markWindow" t => (full).domain (address t)
+local notation "address" t => Atlas.atPoint full ((μ) t)
+local notation "markWindow" t:max => Atlas.domain full (address t)
 
 def fullEnergyCarrierFoot : TopCat.of Lift ⟶ TopCat.of remaining :=
   TopCat.ofHom ⟨fun w => w.val.1.val,continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)⟩
@@ -166,10 +166,10 @@ def fullEnergyRoomGuard (t : Disc) : Set (ModelAt t) :=
 
 local notation "guardAt" => fullEnergyRoomGuard (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H
-local notation "coordAt" => (fun t : Disc => (H t).coord)
-local notation "keptOpen" => (isClosed_energyExceptional (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "coordAt" => (fun t : Disc => EnergyOrientationPatch.coord (H t))
+local notation "keptOpen" => IsClosed.isOpen_compl (isClosed_energyExceptional (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R metric
-  hn inj η frames hR hf hs).isOpen_compl
+  hn inj η frames hR hf hs)
 
 theorem fullEnergyRoomGuard_near (t : Disc) : guardAt t∈𝓝 (origin t) := by
   have src : origin t∈(chartAtMark t).source := ⟨mem_univ _,mem_univ _⟩

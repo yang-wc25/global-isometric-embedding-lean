@@ -81,13 +81,13 @@ local notation "Mod" => ProjectorModel n (n-1)
 local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
-local notation "good" a:max => {p : EnergyTangentProduct (a : Sphere).val × Pol |
-  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
+local notation "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
 local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (q.1.val,q.2)∉except} : Set (Sphere×Pol))
+local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
 local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation "hemi" a:max => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
+local notation "hemi" a:max => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
 
 open IntegralOrientationCover ResidualOrientationCover
@@ -114,7 +114,7 @@ local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) 
 open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCarriers
   ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
 open CategoryTheory MarkedSliceProduct
-local notation "smallBad" => ({v : Sphere | (v.val,(0 : Pol))∈except} : Set Sphere)
+local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
 local notation "smallG" => prescribedSmallGood (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "smallGood" => ((Subtype.val : smallBadᶜ → Sphere) ⁻¹' smallG)
 local notation "smallDisc" => ((smallGood)ᶜ : Set smallBadᶜ)
@@ -122,8 +122,8 @@ variable (q : (((Subtype.val : smallBadᶜ → EnergySphereProduct (V := EnergyC
   prescribedSmallGood (f := f) (lo := lo) (hi := hi) (code := code)
     D raw z m ρ sf θ d ds δ C ε x s c R)ᶜ : Set smallBadᶜ))
 local notation "centerEnergy" => q.val.val
-local notation "Tg" => EnergyTangentProduct (centerEnergy).val
-local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (centerEnergy).val v) 0 α)} : Set Tg)
+local notation "Tg" => EnergyTangentProduct (Subtype.val centerEnergy)
+local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val centerEnergy) v) 0 α)} : Set Tg)
 local notation "Par" => (Tg × Pol)
 local notation "largeG" => good centerEnergy
 local notation "Eqs" basis:max pivot:max fr:max => spherePolynomialEquation (n := n) (M := M) (f := f)
@@ -230,8 +230,8 @@ theorem pushed (w : Orientation H.mark) : (f₀).push cDim (cs w)=ct w := by
 
 variable (target : RadiusPair H.big)
   (N : Neighborhood (0 : EnergyTangentProduct q.val.val.val))
-local notation "Ds" => TopCat.of {v : (neighborhood A₀' (carrier A₀' J₀ f₀ target N)).val // v.val∉zeroG}
-local notation "Dt" => TopCat.of {v : (neighborhood J₀ target).val // v.val∉largeG}
+local notation "Ds" => TopCat.of {v : Subtype.val (neighborhood A₀' (carrier A₀' J₀ f₀ target N)) // Subtype.val v∉zeroG}
+local notation "Dt" => TopCat.of {v : Subtype.val (neighborhood J₀ target) // Subtype.val v∉largeG}
 
 def markOn : C(Dt,Mk) where
   toFun v := chartMark z.oldRows H.basis H.idx.pivot (H.germ.mark v.val.val)
@@ -252,12 +252,12 @@ theorem real_root (v : Dt) : atMark (energyHemisphereFamily R (centerEnergy).val
   have sameMark : w=ν v := H.reads v.val.val (H.big.source_le v.val.property.1) w hw
   exact sameMark ▸ hw
 
-local notation "ref" => (fun (v : Tg) (_ : v∈(neighborhood A₀' (carrier A₀' J₀ f₀ target N)).val) (h : v∉zeroG) => h)
+local notation "ref" => (fun (v : Tg) (_ : v∈Subtype.val (neighborhood A₀' (carrier A₀' J₀ f₀ target N))) (h : v∉zeroG) => h)
 local notation "arr" => locusArrow A₀' J₀ f₀ target N ref
-local notation "μ" => (ν).comp (arr).hom
+local notation "μ" => ContinuousMap.comp ν (TopCat.Hom.hom arr)
 local notation "S₀" => full
 variable (j : ProjectiveMark (E := normalSpace (I := I₀) f x) z.oldRows)
-local notation "weight" => ((S₀).read j H.mark).symm 1
+local notation "weight" => (AddEquiv.symm (IntegralOrientationCover.Atlas.read S₀ j H.mark)) 1
 
 include hf hs frames hn inj in
 /-- The comparison lives on the actual pullback over the zero-polynomial

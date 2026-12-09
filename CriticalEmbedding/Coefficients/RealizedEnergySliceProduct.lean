@@ -80,13 +80,13 @@ local notation "Mod" => ProjectorModel n (n-1)
 local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
-local notation "good" a:max => {p : EnergyTangentProduct (a : Sphere).val × Pol |
-  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
+local notation "good" a:max => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
 local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (q.1.val,q.2)∉except} : Set (Sphere×Pol))
+local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
 local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation "hemi" a:max => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
+local notation "hemi" a:max => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
 
 open IntegralOrientationCover ResidualOrientationCover
@@ -113,7 +113,7 @@ local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) 
 open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCarriers
   ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
 open CategoryTheory MarkedSliceProduct
-local notation "smallBad" => ({v : Sphere | (v.val,(0 : Pol))∈except} : Set Sphere)
+local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
 local notation "smallG" => prescribedSmallGood (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "smallGood" => ((Subtype.val : smallBadᶜ → Sphere) ⁻¹' smallG)
 local notation "smallDisc" => ((smallGood)ᶜ : Set smallBadᶜ)
@@ -121,8 +121,8 @@ variable (q : (((Subtype.val : smallBadᶜ → EnergySphereProduct (V := EnergyC
   prescribedSmallGood (f := f) (lo := lo) (hi := hi) (code := code)
     D raw z m ρ sf θ d ds δ C ε x s c R)ᶜ : Set smallBadᶜ))
 local notation "centerEnergy" => q.val.val
-local notation "Tg" => EnergyTangentProduct (centerEnergy).val
-local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (centerEnergy).val v) 0 α)} : Set Tg)
+local notation "Tg" => EnergyTangentProduct (Subtype.val centerEnergy)
+local notation "zeroG" => ({v : Tg | ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val centerEnergy) v) 0 α)} : Set Tg)
 local notation "Par" => (Tg × Pol)
 local notation "largeG" => good centerEnergy
 local notation "Eqs" basis:max pivot:max fr:max => spherePolynomialEquation (n := n) (M := M) (f := f)
@@ -149,8 +149,8 @@ local notation "coordL" => H.big
 
 variable (NS : Neighborhood q.val) (NL : Neighborhood (deletedAmbientInclusion (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R q.val))
-local notation "BoxS" j:max N:max => (neighborhood H.small (carrier H.small H.big f₀ j N)).val
-local notation "BoxL" j:max => (neighborhood H.big j).val
+local notation "BoxS" j:max N:max => Subtype.val (neighborhood H.small (carrier H.small H.big f₀ j N))
+local notation "BoxL" j:max => Subtype.val (neighborhood H.big j)
 
 /-- The two Euclidean coordinate rectangles fit simultaneously in the
 prescribed neighborhoods of the two real retained ambient spaces. -/
@@ -194,8 +194,8 @@ variable (C₀ : Realization (f := f) (lo := lo) (hi := hi) (code := code)
 local notation "j₀" => C₀.target
 local notation "N₀" => C₀.sourceBound
 local notation "src" => carrier H.small H.big f₀ j₀ N₀
-local notation "SBox" => originalPair H.small zeroG (src).s (src).r
-local notation "LBox" => originalPair H.big largeG (j₀).s (j₀).r
+local notation "SBox" => originalPair H.small zeroG (RadiusPair.s src) (RadiusPair.r src)
+local notation "LBox" => originalPair H.big largeG (RadiusPair.s j₀) (RadiusPair.r j₀)
 
 def largeInto : LBox ⟶ LNative := by
   let eg (p : BoxL j₀) : Sphere × Pol := (eL) p.val

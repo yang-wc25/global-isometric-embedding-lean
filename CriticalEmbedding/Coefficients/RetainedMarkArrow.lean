@@ -52,7 +52,7 @@ variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inpu
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
+local notation "K" => (fun a : Angles => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
 local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
@@ -91,13 +91,13 @@ local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "A₀" => z.oldRows
 local notation "compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "good" a => {p : EnergyTangentProduct (a : Sphere).val × Pol |
-  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
+local notation "good" a => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
 local notation "except" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (q.1.val,q.2)∉except} : Set (Sphere×Pol))
+local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
 local notation "ambientGood" => prescribedEnergyGood D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation "hemi" a => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
+local notation "hemi" a => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
 
 open IntegralOrientationCover ResidualOrientationCover
@@ -105,7 +105,7 @@ local notation "Disc" => ((trueGood)ᶜ : Set remaining)
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
 local notation "Orientation" => markOrientation z.oldRows K (Fin mDim) (Fin cDim)
-local notation "Tangent" a => (EnergyTangentProduct (a : Sphere).val × Pol)
+local notation "Tangent" a => (EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol)
 local notation "Patch" a u => EnergyOrientationPatch D raw z m ρ sf θ d ds δ C code ε x s c b R a u
 local notation "normalChart" a u H => EnergyOrientationPatch.normChart D raw z m ρ sf θ d ds δ C code ε x s c b R a u H
 
@@ -119,33 +119,33 @@ local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas x D raw z
   lo hi ε δ C code s hn inj η frames hf hs
 local notation "coordinate" a u H => EnergyOrientationPatch.coefficient D raw z m ρ sf θ d ds δ C code ε x s c b R a u hf hs H
 local notation "ambient" a p q eq op => retainedChart D raw z m ρ sf θ d ds δ C code ε x s c R hR a p q eq op cDim
-local notation "qAt" => (fun t : Disc => t.val.val)
-local notation "centerAt" => (fun t : Disc => t.val.val.1)
-local notation "polAt" => (fun t : Disc => t.val.val.2)
+local notation "qAt" => (fun t : Disc => Subtype.val (Subtype.val t))
+local notation "centerAt" => (fun t : Disc => Prod.fst (Subtype.val (Subtype.val t)))
+local notation "polAt" => (fun t : Disc => Prod.snd (Subtype.val (Subtype.val t)))
 local notation "markAt" basis => discriminantMark D raw z m ρ sf θ d ds δ C code ε x s c R basis
 
 open CategoryTheory ColorCarrier.RelativeDisks HomologicalComplex
 local notation "Inc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
-local notation "Little" => {y : Inc // y.val.2.2=0}
-local notation "bigJ" => ({y : Inc | (y.val.2.1,y.val.2.2)∉except} : Set Inc)
-local notation "smJ" => ({y : Little | (y.val.val.2.1,y.val.val.2.2)∉except} : Set Little)
-local notation "smallBad" => ({v : Sphere | (v.val,(0 : Pol))∈except} : Set Sphere)
+local notation "Little" => {y : Inc // Prod.snd (Prod.snd (Subtype.val y))=0}
+local notation "bigJ" => ({y : Inc | Prod.snd (Subtype.val y)∉except} : Set Inc)
+local notation "smJ" => ({y : Little | Prod.snd (Subtype.val (Subtype.val y))∉except} : Set Little)
+local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
 local notation "smallG" => prescribedSmallGood D raw z m ρ sf θ d ds δ C code ε x s c R
 local notation "smallGood" => ((Subtype.val : smallBadᶜ → Sphere) ⁻¹' smallG)
 local notation "smallDisc" => ((smallGood)ᶜ : Set smallBadᶜ)
 local notation "fDisc" => retainedDiscriminantInclusion D raw z m ρ sf θ d ds δ C code ε x s c R
 local notation "fInc" => retainedIncidenceInclusion D raw z m ρ sf θ d ds δ C code ε x s c R
 local notation "foot" => incidenceEnergyParameter D raw z m ρ sf θ d ds δ C code ε x s c R
-local notation "bigMark" => (fun a : bigJ => a.val.val.1)
-local notation "smMark" => (fun a : smJ => a.val.val.val.1)
+local notation "bigMark" => (fun a : bigJ => Prod.fst (Subtype.val (Subtype.val a)))
+local notation "smMark" => (fun a : smJ => Prod.fst (Subtype.val (Subtype.val (Subtype.val a))))
 
 section Reordering
 variable {I : Type} {F : Mk → Type} [∀ v,AddCommGroup (F v)] (S : Atlas (ι := I) F)
 local notation "π" => (⟨S.proj,S.isCoveringMap.continuous⟩ : C(S.Total,Mk))
 local notation "lift₀" => MarkedPullback z.oldRows K Rows c R π
 local notation "little₀" => {y : lift₀ // PullbackSmall z.oldRows K Rows c R π y}
-local notation "W₀" => ({y : lift₀ | (y.val.1.val.2.1,y.val.1.val.2.2)∉except} : Set lift₀)
-local notation "U₀" => ({y : little₀ | (y.val.val.1.val.2.1,y.val.val.1.val.2.2)∉except} : Set little₀)
+local notation "W₀" => ({y : lift₀ | Prod.snd (Subtype.val (Prod.fst (Subtype.val y)))∉except} : Set lift₀)
+local notation "U₀" => ({y : little₀ | Prod.snd (Subtype.val (Prod.fst (Subtype.val (Subtype.val y))))∉except} : Set little₀)
 
 def largeRetainedLift : W₀ ≃ₜ Atlas.PullbackTotal S bigMark where
   toFun y := ⟨(⟨y.val.val.1,y.property⟩,y.val.val.2),y.val.property⟩
@@ -175,15 +175,15 @@ def smallRetainedLift : U₀ ≃ₜ Atlas.PullbackTotal S smMark where
 
 variable (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x))
 local notation "μ" => markAt basis
-local notation "incl" => (⟨fDisc,by
-  exact (((((continuous_subtype_val.comp continuous_subtype_val).prodMk continuous_const).subtype_mk _)).subtype_mk _)⟩ :
+local notation "incl" => (⟨fDisc,Continuous.subtype_mk (Continuous.subtype_mk
+  (Continuous.prodMk (continuous_subtype_val.comp continuous_subtype_val) continuous_const) _) _⟩ :
   C(smallDisc,Disc))
 local notation "largeL" => largeRetainedLift D raw z m ρ sf θ d ds δ C code ε x s c R S
 local notation "smallL" => smallRetainedLift D raw z m ρ sf θ d ds δ C code ε x s c R S
-local notation "keep" => (fun t : U₀ => (⟨t.val.val,t.property⟩ : W₀))
-local notation "bigFlip" => (fun t : W₀ => (⟨⟨(t.val.val.1,S.deck t.val.val.2),t.val.property⟩,t.property⟩ : W₀))
-local notation "smFlip" => (fun t : U₀ => (⟨⟨⟨(t.val.val.val.1,S.deck t.val.val.val.2),t.val.val.property⟩,
-  t.val.property⟩,t.property⟩ : U₀))
+local notation "keep" => (fun t : U₀ => (⟨Subtype.val (Subtype.val t),Subtype.property t⟩ : W₀))
+local notation "bigFlip" => (fun t : W₀ => (⟨⟨(Prod.fst (Subtype.val (Subtype.val t)),S.deck (Prod.snd (Subtype.val (Subtype.val t)))),Subtype.property (Subtype.val t)⟩,Subtype.property t⟩ : W₀))
+local notation "smFlip" => (fun t : U₀ => (⟨⟨⟨(Prod.fst (Subtype.val (Subtype.val (Subtype.val t))),S.deck (Prod.snd (Subtype.val (Subtype.val (Subtype.val t))))),Subtype.property (Subtype.val (Subtype.val t))⟩,
+  Subtype.property (Subtype.val t)⟩,Subtype.property t⟩ : U₀))
 
 include hR hf hs frames in
 /-- The very two retained lifts of the marked deformation and deletion
