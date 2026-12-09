@@ -49,47 +49,57 @@ private local instance originalNorm (x : M) : NormedAddCommGroup (Old x) :=
 private local instance originalSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 
-local instance : CompactSpace Real.Angle := by
+private local instance physicalOrientationPatchesCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory Iₘ M n pos)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
 variable (x : M) (pulse : Icc lo hi)
-local notation "Root" => fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
+local notation "Root" => fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
 local notation "Model" => Equatorial.ProjectorModel n (n-1)
 
 local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
-local notation "Roots" => rootSet seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "Reg" => Regular seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "Disc" => discriminant seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "unique" => uniqueMark seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
+local notation "Roots" => rootSet (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "Reg" => Regular (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "Disc" => discriminant (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "unique" => uniqueMark (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
 
 
 open ResidualMarkedGerm ResidualMarkedSplitting IncidenceOrientation DiscriminantCostalkTransport
-local notation "comp₀" => fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+local notation "comp₀" => fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+  seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
 local notation "good₀" => ({p : Par | ∀ v : Ang,Surjective (comp₀ p v)} : Set Par)
 
 open Equatorial NormalHomologyCostalk ResidualOrientationCover MarkedCostalkChange
 
 local notation "Frame" => (Fin (2*n-1) → Host → StressCoordinateModel n)
-local notation "rows" r fr lift => markedFrameSection seed D raw z sf ds b lo hi x pulse r fr lift
-local notation "hold₀" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K₀" => (fun ω : AngularPolynomial.Torus (n/20) => (hold₀ (x,ω,pulse)).ker)
+local notation "rows" r:max fr:max lift:max => markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f)
+  seed D raw z sf ds b lo hi x pulse r fr lift
+local notation "hold₀" => originalIntegerHeld (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K₀" => (fun ω : AngularPolynomial.Torus (n/20) =>
+  LinearMap.ker (ContinuousLinearMap.toLinearMap (hold₀ (x,ω,pulse))))
 local notation "win" => heldWindow x D raw z m ρ θ d ds b lo hi ε δ C code pulse
 local notation "atRow" => originalReadAt x b lo hi pulse
 local notation "markDim" => (n/20+(n-1-1))
 local notation "codim" => (n+1-n/20)
-local notation "Hchart" => nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε
+local notation "Hchart" => nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (code := code) b x D raw z m ρ θ d ds δ C ε
 local notation "host₀" α => ((extChartAt Iₘ x x,α,pulse.val) : Host)
 
 structure PhysicalOrientationPatch (center : Par) where
@@ -97,7 +107,7 @@ structure PhysicalOrientationPatch (center : Par) where
   chart : ProjectorChartIndex n (n-1) (Nrm x)
   frame : Frame
   k : Model
-  germ : RegularProjectionGerm (fun v : Par×Model => rows v.1 frame (normalizedMarkLift basis chart.pivot v.2)) center k
+  germ : RegularProjectionGerm (fun v : Par×Model => rows (Prod.fst v) frame (normalizedMarkLift basis chart.pivot (Prod.snd v))) center k
   environment : Set Par
   coord : ResidualCoordinates germ.residual center environment
   dim : Module.finrank ℝ germ.read.ker=codim
@@ -110,7 +120,7 @@ structure PhysicalOrientationPatch (center : Par) where
   records : ∀ (u : Disc),u.val.val∈domain → chartMark z.oldRows basis chart.pivot (germ.mark u.val.val)=unique u
   actual : ∀ p∈domain,win frame (germ.mark p).1
   smooth : ∀ p∈domain,DifferentiableAt ℝ
-    (fun v : Par×Model => rows v.1 frame (normalizedMarkLift basis chart.pivot v.2)) (p,germ.mark p)
+    (fun v : Par×Model => rows (Prod.fst v) frame (normalizedMarkLift basis chart.pivot (Prod.snd v))) (p,germ.mark p)
   equation : ∀ p∈domain,(germ.residual p).val=rows p frame (normalizedMarkLift basis chart.pivot (germ.mark p))
   regular : ∀ p∈domain,Bijective (germ.read.comp (markD germ p))
   quotient : ∀ p (hp : p∈domain) (v : Par),trueQuotient germ.read (markD germ p) (regular p hp)
@@ -118,22 +128,25 @@ structure PhysicalOrientationPatch (center : Par) where
 
 local notation "Patch" => PhysicalOrientationPatch seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
 
-variable (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
+variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
 
+include hf hs in
 theorem physical_orientation_patches (hn : 100≤n)
     (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε η)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε η)
     (a : Disc) (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a.val.val i x).toLinearMap.range) :
     Nonempty (Patch a.val.val) := by
   obtain ⟨basis,d₀,fr,k,G,⟨W,wOpen,wAt,rowsSm,rowsKer⟩,_,_,dim,near,_,O,op,has,_,resSm,uniform⟩ :=
-    original_discriminant_projector_with_frame seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse
+    original_discriminant_projector_with_frame (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f)
+      (code := code) seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse
       hn hiRef η frames hf hs a rank
   obtain ⟨H⟩ := residualCoordinates G.residual a.val.val O op has resSm G.residual_at (uniform _ has).1
   have good (p) (hp : p∈H.chart.source) : p∈good₀ ↔ (H.chart p).2≠0 := by
     rw [H.normal_coordinate]
     simpa only [not_exists,not_not] using not_congr (uniform p (H.source_le hp)).2.2.1
-  let S (v : Par×Model) := rows v.1 fr (normalizedMarkLift basis d₀.pivot v.2)
+  let S (v : Par×Model) := rows (Prod.fst v) fr (normalizedMarkLift basis d₀.pivot (Prod.snd v))
   let graph (p : Par) := (p,G.mark p)
   have ct : ContinuousAt graph a.val.val := continuousAt_id.prodMk G.mark_smooth.continuousAt
   have cs : ContDiffAt ℝ ∞ S (graph a.val.val) := by
@@ -153,7 +166,8 @@ theorem physical_orientation_patches (hn : 100≤n)
     fun _ h => (into h).2.1.1,?_,?_,?_,?_,inv,?_⟩⟩
   · intro u hu
     exact ((into hu).2.1.2.2 (unique u)
-      (uniqueMark_graph seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse u)).symm
+      (uniqueMark_graph (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) (code := code)
+        seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse u)).symm
   · intro p hp
     exact ⟨W,wOpen,(into hp).2.2.1,rowsSm,rowsKer⟩
   · intro p hp
@@ -170,12 +184,13 @@ variable {center center' : Par} (H : Patch center)
 def normalChart : ResidualOrientationCover.Chart Frm Model good₀ center codim :=
   ⟨H.germ.read,H.germ.residual,H.environment,H.coord,H.dim,H.good⟩
 
+include hf hs in
 theorem materialBasis (u : Disc) (pu : u.val.val∈H.domain) :
     ∃ B : Module.Basis (Fin (2*n-1)) ℝ (K₀ (unique u).val.1),
       ∀ i,(B i : Old x)=atRow H.frame (H.germ.mark u.val.val).1 i := by
   let α := (H.germ.mark u.val.val).1
   obtain ⟨W,_,atW,_,ker⟩ := H.actual _ pu
-  exact physical_basis_at_record x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs H.frame H.basis H.chart.pivot
+  exact physical_basis_at_record (f := f) x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs H.frame H.basis H.chart.pivot
     (H.germ.mark u.val.val) (unique u) (H.records u pu) (ker (host₀ α) atW).1 (ker (host₀ α) atW).2
 
 def coefficient (u : Disc) (pu : u.val.val∈H.domain) (bad : u.val.val∉good₀) :
