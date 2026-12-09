@@ -553,34 +553,40 @@ theorem exists_spatial_reference_velocity_price :
   exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (Real.rpow_nonneg site.positive.le _) small)).trans
     (cap i k hk x hx)
 
-/-- Add the paid profile remainder to the forward projection at the same
-spatial node, with a reference price uniform on the original chart windows. -/
-theorem exists_spatialPrimaryReconstruction_of_position_remainders (steps : ℕ) (buffer : Pos) :
-    ∃ A₀ : ℝ, 0 ≤ A₀ ∧ ∀ (forward error : ℝ≥0) (T : slot → FixedGaussianSite n M),
-    (∀ a, (T a).chart = (Bnode a).spatialSite.chart) →
+/-- The two local position and projection prices on the same material
+node. The slope and reference cap specify the cost of differentiating
+the position error on its own width. -/
+abbrev SpatialPrimaryPositionRemainders (steps : ℕ) (buffer : Pos) (slope A₀ : ℝ)
+    (forward error : ℝ≥0) (T : slot → FixedGaussianSite n M) : Prop :=
     let scale : Pos := ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
     let gain := fun a : slot ↦ (dₛ a:ℝ)^2*((dₛ a:ℝ)/buffer)^steps
-    (∀ a : slot, ∀ z ∈ (Bnode a).body, ∃ O : Set X, ∃ ell : Pos, ∃ E : ℝ,
+    ∀ a : slot, ∀ z ∈ (Bnode a).body, ∃ O : Set X, ∃ ell : Pos, ∃ E : ℝ,
       IsOpen O ∧ z ∈ O ∧ O ⊆ (Bnode a).spatialSite.chart.target ∧ site.δ ≤ ell ∧
       ForcingJet (m+1) ell O {z} ((Bnode a).spatialSite.localReal-(T a).localReal) E ∧
-      |site.σ⁻¹|*((2:ℝ)^(m+1)*A₀*(E/(ell:ℝ))) ≤ gain a*(error:ℝ) ∧
+      |slope⁻¹|*((2:ℝ)^(m+1)*A₀*(E/(ell:ℝ))) ≤ gain a*(error:ℝ) ∧
       ∀ v w : X, ForcingJet m scale O {z} ((T a).sourceProjection site.reference site.σ v w)
-        (gain a*((forward:ℝ)*‖v‖*‖w‖))) →
+        (gain a*((forward:ℝ)*‖v‖*‖w‖))
+
+local notation "remainders" => SpatialPrimaryPositionRemainders R A site ν source center radius param target window m
+
+private theorem spatialPrimaryReconstruction_of_reference_velocity (steps : ℕ) (buffer : Pos) (A₀ : ℝ)
+    (reference : ∀ a : slot, ∀ z ∈ (Bnode a).body, ∀ O : Set X, IsOpen O → z ∈ O →
+      O ⊆ (Bnode a).spatialSite.chart.target →
+      ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {z}
+        (fderiv ℝ (site.reference ∘ ((Bnode a).spatialSite.chart.symm : X → M))) A₀)
+    (forward error : ℝ≥0) (T : slot → FixedGaussianSite n M)
+    (chart : ∀ a, (T a).chart = (Bnode a).spatialSite.chart)
+    (leaf : remainders steps buffer site.σ A₀ forward error T) :
     Nonempty (rebuild steps buffer (forward+error)) := by
-  obtain ⟨A₀,hA,refPrice⟩ := exists_spatial_reference_velocity_price site m
-  refine ⟨A₀,hA,?_⟩
-  intro forward error T chart scale gain leaf
+  let scale : Pos := ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
+  let gain := fun a : slot ↦ (dₛ a:ℝ)^2*((dₛ a:ℝ)/buffer)^steps
   refine ⟨spatialReconstruction_of_priced_projections R A site ν source center radius param target window m
     steps buffer (forward+error) ?_⟩
   intro a z hz v w
   obtain ⟨O,ell,E,op,mem,fit,small,positions,fee,base⟩ := leaf a z hz
-  let D := Bnode a
-  have windowPoint : z ∈ (site.chart D.source) '' site.window D.source :=
-    ⟨D.chart.symm z,D.window ⟨z,hz,rfl⟩,D.chart.right_inv (D.target hz)⟩
-  have reference := refPrice D.source z windowPoint O fit
   have h := primary_projection_of_position_remainder (Bnode a).spatialSite (T a) (chart a)
     site.reference site.smooth site.σ v w m ell scale small O {z} op (singleton_subset_iff.mpr mem)
-    fit A₀ E (gain a*((forward:ℝ)*‖v‖*‖w‖)) reference positions (base v w)
+    fit A₀ E (gain a*((forward:ℝ)*‖v‖*‖w‖)) (reference a z hz O op mem fit) positions (base v w)
   refine ⟨O,op,mem,h.increase ?_⟩
   have pair := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right fee (norm_nonneg v)) (norm_nonneg w)
   change gain a*((forward:ℝ)*‖v‖*‖w‖)+_ ≤ gain a*((((forward+error:ℝ≥0):ℝ))*‖v‖*‖w‖)
@@ -591,6 +597,127 @@ theorem exists_spatialPrimaryReconstruction_of_position_remainders (steps : ℕ)
     _ ≤ gain a*((forward:ℝ)*‖v‖*‖w‖)+(gain a*(error:ℝ))*‖v‖*‖w‖ :=
       add_le_add_left pair _
     _ = _ := by ring
+
+/-- Add the paid profile remainder to the forward projection at the same
+spatial node, with a reference price uniform on the original chart windows. -/
+theorem exists_spatialPrimaryReconstruction_of_position_remainders (steps : ℕ) (buffer : Pos) :
+    ∃ A₀ : ℝ, 0 ≤ A₀ ∧ ∀ (forward error : ℝ≥0) (T : slot → FixedGaussianSite n M),
+    (∀ a, (T a).chart = (Bnode a).spatialSite.chart) →
+    remainders steps buffer site.σ A₀ forward error T →
+    Nonempty (rebuild steps buffer (forward+error)) := by
+  obtain ⟨A₀,hA,refPrice⟩ := exists_spatial_reference_velocity_price site m
+  refine ⟨A₀,hA,?_⟩
+  intro forward error T chart leaf
+  refine spatialPrimaryReconstruction_of_reference_velocity R A site ν source center radius param target window m
+    steps buffer A₀ ?_ forward error T chart leaf
+  intro a z hz O _ _ fit
+  let D := Bnode a
+  have hit : z ∈ (site.chart D.source) '' site.window D.source :=
+    ⟨D.chart.symm z,D.window ⟨z,hz,rfl⟩,D.chart.right_inv (D.target hz)⟩
+  exact refPrice D.source z hit O fit
+
+/-- The chart observation bodies are admissible closed material windows
+before the spatial centers, phases and the physical state are selected. -/
+def spatialObservedPriceGeometry (atlas : BufferedScalarAtlas ι n M) : MixedPriceGeometry atlas :=
+  ⟨atlas.observationBody,fun i ↦ (atlas.compact_observationBody i).isClosed,atlas.observationBody_subset_source⟩
+
+/-- These same observed windows carry the partition rows used by the
+collared assembly. -/
+theorem spatialObservedPriceGeometry_carries (atlas : BufferedScalarAtlas ι n M) (i : ι) :
+    tsupport (atlas.part i) ⊆ (spatialObservedPriceGeometry atlas).window i := by
+  intro x hx
+  have src := atlas.subordinate i hx
+  have one : atlas.cutoff i (atlas.chart i x) = 1 :=
+    atlas.plateau i x hx (Metric.mem_ball_self atlas.radius_pos)
+  exact ⟨atlas.chart i x,subset_tsupport _ (one.trans_ne one_ne_zero),(atlas.chart i).left_inv src⟩
+
+/-- On the original observation bodies, the comparison table of the
+reached state pays the velocity of its actual smoothed reference. In
+physical units the factor from that velocity cancels the chart scale
+in the slope. The remaining division is by the installation slope. -/
+theorem PhysicalCorrectionOrderAt.spatialPrimaryReconstruction_of_position_remainders
+    {atlas : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks atlas} {c : ι → X}
+    {s : Pos} {hs : (s:ℝ) ≤ 1} {g : Reference.Draft.Metric n M} {F : M → Y}
+    {μ L α ρ : ℝ} {orders : ℕ} (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ F)
+    (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (sampling : PhysicalFeedbackParameters n r)
+    (windows : FeedbackMaterialWindows atlas Key)
+    (reached : site = reachedMixedPhysicalSite atlas B c s hs g F smooth μ hμ hμ₁ r sampling p windows)
+    (std : PhysicalIterationStandard atlas c s hs B.block g F ((s:ℝ)*μ) r p)
+    (exp : (B.block r).ε = blockExponent r/2048)
+    (held : PhysicalCorrectionOrderAt atlas c s B.block g F μ L α ρ r orders p) (grade : m ≤ orders)
+    (observed : ∀ i, windows.geometry.window i ⊆ atlas.observationBody i)
+    (steps : ℕ) (buffer : Pos) (forward error : ℝ≥0) (T : slot → FixedGaussianSite n M)
+    (chart : ∀ a, (T a).chart = (Bnode a).spatialSite.chart)
+    (leaf : remainders steps buffer μ (max 1 L) forward error T) :
+    Nonempty (rebuild steps buffer (forward+error)) := by
+  subst site
+  let site : Site := reachedMixedPhysicalSite atlas B c s hs g F smooth μ hμ hμ₁ r sampling p windows
+  let w := p.width*p.amplitude^(B.block r).ε
+  have wpos : 0 < w := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have wsmall : w ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
+    (Real.rpow_le_one p.positive.le p.small.le (B.block r).ε_pos.le)
+  have width : site.δ ≤ w := by
+    change p.amplitude^(blockExponent r+2*sampling.β) ≤ p.amplitude^p.incomingExponent*p.amplitude^(B.block r).ε
+    rw [← Real.rpow_add p.positive]
+    apply Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le
+    linarith only [std.feedback_margin exp,physicalFeedbackMargin_pos r,blockExponent_pos r,sampling.beta_pos]
+  refine spatialPrimaryReconstruction_of_reference_velocity R A site ν source center radius param target window m
+    steps buffer ((s:ℝ)*max 1 L) ?_ forward error T chart ?_
+  · intro a z hz O op mem fit
+    let D := Bnode a
+    let i := D.source
+    have obs : z ∈ site.obs i := by
+      obtain ⟨x,hx,eq⟩ := observed i (D.window ⟨z,hz,rfl⟩)
+      have src : c i+(s:ℝ) • z ∈ (atlas.chart i).target := D.target hz
+      change (atlas.chart i).symm x = (atlas.chart i).symm (c i+(s:ℝ) • z) at eq
+      have pt := congrArg (atlas.chart i) eq
+      rw [(atlas.chart i).right_inv (atlas.supportCutoff i hx),(atlas.chart i).right_inv src] at pt
+      change z ∈ tsupport (nativeOuterCutoff (atlas.cutoff i) (c i) s)
+      rw [nativeOuterCutoff_tsupport]
+      exact pt ▸ hx
+    let G := site.reference ∘ ((site.chart i).symm : X → M)
+    let H := site.G ∘ ((site.chart i).symm : X → M)
+    have reg : ContDiffOn ℝ ∞ G (site.chart i).target :=
+      (site.smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas
+        (nativeChart_mem_maximalAtlas (atlas.smoothChart i) (c i) s))).contDiffOn
+    have hreg : ContDiffOn ℝ ∞ H (site.chart i).target := reg.const_smul (s:ℝ)⁻¹
+    have rows := held.global_comparison_jets hs i z obs
+    have native : ForcingJet m ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩ O {z}
+        (fderiv ℝ H) (max 1 L) := by
+      have dg := (hreg.fderiv_of_isOpen (site.chart i).open_target (m := ∞) (by simp)).mono fit
+      refine ⟨dg,dg.of_le (by simp),zero_le_one.trans (le_max_left _ _),?_⟩
+      intro k hk y hy
+      rw [mem_singleton_iff.mp hy,norm_iteratedFDeriv_fderiv]
+      by_cases low : k ≤ 2
+      · have paid : ‖iteratedFDeriv ℝ (k+1) H z‖ ≤ L := rows.2.1 (k+1) (by omega) (by omega)
+        exact (mul_le_of_le_one_left (norm_nonneg _)
+          (pow_le_one₀ (Real.rpow_nonneg site.positive.le _) (width.trans wsmall))).trans
+          (paid.trans (le_max_right _ _))
+      · have high : w^(k-1)*‖iteratedFDeriv ℝ (k+1) H z‖ ≤ 1 := by
+          simpa only [show k+1-2 = k-1 by omega] using rows.2.2 (k+1) (by omega) (by omega)
+        have smaller := (pow_le_pow_left₀ (Real.rpow_nonneg site.positive.le _) width k).trans
+          (pow_le_pow_of_le_one wpos.le wsmall (Nat.sub_le k 1))
+        exact (mul_le_mul_of_nonneg_right smaller (norm_nonneg _)).trans (high.trans (le_max_left _ _))
+    have same : G = fun y ↦ (s:ℝ) • H y := by
+      funext y
+      change G y = (s:ℝ) • ((s:ℝ)⁻¹ • G y)
+      rw [smul_smul,mul_inv_cancel₀ s.property.ne',one_smul]
+    have scaled := ForcingJet.scale op (singleton_subset_iff.mpr mem) (s:ℝ) native
+    rw [abs_of_pos s.property] at scaled
+    apply ForcingJet.congr op (singleton_subset_iff.mpr mem) scaled
+    intro y hy
+    change fderiv ℝ G y = (s:ℝ) • fderiv ℝ H y
+    rw [same]
+    exact (((hreg.contDiffAt ((site.chart i).open_target.mem_nhds (fit hy))).differentiableAt
+      (by simp)).hasFDerivAt.const_smul (s:ℝ)).fderiv
+  · intro a z hz
+    obtain ⟨O,ell,E,op,mem,fit,small,positions,fee,base⟩ := leaf a z hz
+    refine ⟨O,ell,E,op,mem,fit,small,positions,?_,base⟩
+    apply le_trans (le_of_eq ?_) fee
+    change |((s:ℝ)*μ)⁻¹|*((2:ℝ)^(m+1)*((s:ℝ)*max 1 L)*(E/(ell:ℝ))) =
+      |μ⁻¹|*((2:ℝ)^(m+1)*max 1 L*(E/(ell:ℝ)))
+    simp only [mul_inv_rev,abs_mul,abs_inv,abs_of_pos s.property,abs_of_pos hμ]
+    field_simp [s.property.ne',hμ.ne',ell.property.ne'] <;> ring
 
 open Endpoint.PrimaryGaussianTransport CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 in
 open scoped Matrix ComplexOrder Classical in
