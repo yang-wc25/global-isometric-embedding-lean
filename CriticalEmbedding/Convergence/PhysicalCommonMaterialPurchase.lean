@@ -2,6 +2,7 @@ import CriticalEmbedding.Convergence.PhysicalSelectedGridStages
 import CriticalEmbedding.Endpoint.PhysicalHermiteTransport
 import CriticalEmbedding.Foundations.Phase1.KernelUniform
 import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
+import CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction
 
 /-! One physical partition serves the three orders of the successive
 quartic. Its early spectral fraction is the least of the three fractions,
@@ -501,6 +502,89 @@ theorem PhysicalIterationStandard.exists_common_material_quartic
 
 end FixedMenu
 
+section MetricValuePrices
+
+open CriticalEmbedding.Phase1
+
+variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+
+/-- All surjective rows share a projection price fixed by the stress metric. -/
+theorem exists_metricKernelProjection_value_price (met : V ≃L[ℝ] StrongDual ℝ V)
+    (positive : ∀ v : V, v ≠ 0 → 0 < met v v) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ B : V →L[ℝ] W, Surjective B → ‖metricKernelProjection met B‖ ≤ C := by
+  obtain ⟨t,ht,bound⟩ := SignedPencils.P03.exists_uniform_inverse_riesz_block_norm_bound (W := W) met positive
+  let J := (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv
+  let L := J.symm.toContinuousLinearMap.comp met.toContinuousLinearMap
+  refine ⟨t*‖L‖,mul_nonneg ht.le (norm_nonneg _),?_⟩
+  intro B onto
+  let P := metricKernelProjection J B
+  let H := P.comp (L.comp P) + (ContinuousLinearMap.id ℝ V - P)
+  have factor : metricKernelProjection met B = H.inverse.comp (P.comp L) :=
+    (SignedPencils.P03.metricKernelProjection_eq_inverse_riesz_block met positive B onto).2
+  have one : ‖P‖ ≤ 1 := by
+    have star : P = B.ker.starProjection := metricKernelProjection_eq_starProjection J (fun _ _ ↦ rfl) B onto
+    rw [star]
+    exact B.ker.starProjection_norm_le
+  have innerBound : ‖P.comp L‖ ≤ ‖L‖ := (P.opNorm_comp_le L).trans
+    ((mul_le_mul_of_nonneg_right one (norm_nonneg L)).trans_eq (one_mul _))
+  rw [factor]
+  exact (H.inverse.opNorm_comp_le _).trans
+    (mul_le_mul (bound B onto) innerBound (norm_nonneg _) ht.le)
+
+/-- Transfer the norm of any right inverse to the one in the fixed stress
+metric. The same metric constant pays for every later choice of row. -/
+theorem exists_metricRowRightInverse_transfer_price (met : V ≃L[ℝ] StrongDual ℝ V)
+    (positive : ∀ v : V, v ≠ 0 → 0 < met v v) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (B : V →L[ℝ] W) (R : W →L[ℝ] V), RightInverse R B →
+      ‖metricKernelProjection met B‖ ≤ C ∧
+      metricRowRightInverse met B = (ContinuousLinearMap.id ℝ V - metricKernelProjection met B).comp R ∧
+      ‖metricRowRightInverse met B‖ ≤ (1+C)*‖R‖ := by
+  obtain ⟨C,nonnegative,price⟩ := exists_metricKernelProjection_value_price (W := W) met positive
+  refine ⟨C,nonnegative,?_⟩
+  intro B R right
+  let P := metricKernelProjection met B
+  have paid : ‖P‖ ≤ C := price B right.surjective
+  have difference (v : V) : (ContinuousLinearMap.id ℝ V - P) v = metricRowRightInverse met B (B v) := by
+    change v - (v - met.symm (metricRowTranspose B ((metricRowGram met B).inverse (B v)))) =
+      met.symm (metricRowTranspose B ((metricRowGram met B).inverse (B v)))
+    exact sub_sub_cancel _ _
+  have transfer : metricRowRightInverse met B = (ContinuousLinearMap.id ℝ V - P).comp R := by
+    apply ContinuousLinearMap.ext
+    intro w
+    change metricRowRightInverse met B w = (ContinuousLinearMap.id ℝ V - P) (R w)
+    rw [difference,right w]
+  have one : ‖ContinuousLinearMap.id ℝ V‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    simp
+  refine ⟨paid,transfer,?_⟩
+  rw [transfer]
+  exact ((ContinuousLinearMap.id ℝ V - P).opNorm_comp_le R).trans
+    (mul_le_mul_of_nonneg_right ((norm_sub_le _ _).trans (add_le_add one paid)) (norm_nonneg R))
+
+/-- The word's original right inverse pays the fixed-metric inverse on its
+own samples, even when the word's metric varies across the samples. -/
+theorem exists_raw_metricRowRightInverse_value_price (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {D : MixedIntegerWord κ ι S F n q}
+      {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {β₀ : Module.Basis J ℝ (StrongDual ℝ (E n))}
+      {u₀ : Module.Basis J ℝ F} {e : OpenPartialHomeomorph M (E n)} {G : M → E (criticalDim n)}
+      {μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ : ℝ} {N : ℕ},
+      D.Raw j₀ β₀ u₀ e G μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ N →
+      ∀ x ∈ D.samples, ‖metricKernelProjection met (D.B x)‖ ≤ C ∧
+        ‖metricRowRightInverse met (D.B x)‖ ≤ (1+C)*R_B := by
+  obtain ⟨C,nonnegative,transfer⟩ := exists_metricRowRightInverse_transfer_price (W := E q) met positive
+  refine ⟨C,nonnegative,?_⟩
+  intro D j₀ β₀ u₀ e G μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ N raw x hx
+  have known := metricRowRightInverse_rightInverse (D.H x) (raw.positive x (raw.sample hx))
+    (D.B x) (raw.surj x (raw.sample hx))
+  obtain ⟨projection,_,inverse⟩ := transfer (D.B x) (metricRowRightInverse (D.H x) (D.B x)) known
+  exact ⟨projection,inverse.trans (mul_le_mul_of_nonneg_left (raw.inverseValue x hx)
+    (add_nonneg zero_le_one nonnegative))⟩
+
+end MetricValuePrices
+
 section CompactProjection
 
 open CriticalEmbedding.Phase1
@@ -984,6 +1068,159 @@ def MixedIntegerWord.RestoredFixedGridHermiteJets (D : MixedIntegerWord κ ι S 
         (C*(max 1 (radius/(d:ℝ)))^K*(max 1 ((d:ℝ)/(ell:ℝ)))^demand*price)
 
 
+section RowNormalization
+
+open scoped InnerProductSpace
+
+variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+
+/-- Normalize the row at one sample by a change of coordinates in its target.
+The norm of that change is paid by the supplied right inverse. -/
+theorem exists_row_left_normalization (B : V →L[ℝ] W) (R : W →L[ℝ] V)
+    (right : B.comp R = ContinuousLinearMap.id ℝ W) :
+    ∃ T : W ≃L[ℝ] W, ‖T.toContinuousLinearMap‖ ≤ ‖R‖ ∧
+      ‖T.toContinuousLinearMap.comp B‖ ≤ 1 ∧
+      ∀ w : W, ‖w‖ ≤ ‖(T.toContinuousLinearMap.comp B).adjoint w‖ := by
+  classical
+  let K : Submodule ℝ V := B.ker
+  have solve (w : W) : B (R w) = w := DFunLike.congr_fun right w
+  have onto : Surjective B := fun w ↦ ⟨R w,solve w⟩
+  have dim : Module.finrank ℝ Kᗮ = Module.finrank ℝ W := by
+    apply Submodule.finrank_add_finrank_orthogonal' (K := K)
+    have rankNull := B.toLinearMap.finrank_range_add_finrank_ker
+    rw [LinearMap.range_eq_top.mpr onto,finrank_top] at rankNull
+    simpa only [K,add_comm] using rankNull
+  let J : Kᗮ ≃ₗᵢ[ℝ] W :=
+    (stdOrthonormalBasis ℝ Kᗮ).equiv (stdOrthonormalBasis ℝ W) (finCongr dim)
+  let P : V →L[ℝ] Kᗮ := (Kᗮ).orthogonalProjectionOnto
+  let U := J.toContinuousLinearEquiv.toContinuousLinearMap.comp (P.comp R)
+  let H := (Kᗮ).subtypeL.comp J.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have normalized (v : V) : U (B v) = J (P v) := by
+    have mem : R (B v) - v ∈ K := by
+      change B (R (B v) - v) = 0
+      rw [map_sub,solve,sub_self]
+    have killed : P (R (B v) - v) = 0 :=
+      Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr (K.le_orthogonal_orthogonal mem)
+    rw [map_sub] at killed
+    exact congrArg J (sub_eq_zero.mp killed)
+  have lift (w : W) : U (B (H w)) = w := by
+    rw [normalized]
+    change J ((Kᗮ).orthogonalProjectionOnto ((J.symm w : Kᗮ) : V)) = w
+    rw [Submodule.orthogonalProjectionOnto_mem_subspace_eq_self,J.apply_symm_apply]
+  have ontoU : Surjective U := fun w ↦ ⟨B (H w),lift w⟩
+  have oneToOne : Injective U :=
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := U.toLinearMap) rfl).2 ontoU
+  let T := (LinearEquiv.ofBijective U.toLinearMap ⟨oneToOne,ontoU⟩).toContinuousLinearEquiv
+  have same : T.toContinuousLinearMap = U := by
+    apply ContinuousLinearMap.ext
+    intro w
+    rfl
+  refine ⟨T,?_⟩
+  rw [same]
+  refine ⟨?_,?_,?_⟩
+  · apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg R)
+    intro w
+    calc
+      ‖U w‖ = ‖P (R w)‖ := J.norm_map _
+      _ ≤ ‖R w‖ := (Kᗮ).norm_orthogonalProjectionOnto_apply_le _
+      _ ≤ ‖R‖*‖w‖ := R.le_opNorm _
+  · apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    change ‖U (B v)‖ ≤ 1*‖v‖
+    rw [normalized,J.norm_map,one_mul]
+    exact (Kᗮ).norm_orthogonalProjectionOnto_apply_le _
+  · have contract : ‖H‖ ≤ 1 := by
+      apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+      intro w
+      change ‖J.symm w‖ ≤ 1*‖w‖
+      rw [J.symm.norm_map,one_mul]
+    have rightU : (U.comp B).comp H = ContinuousLinearMap.id ℝ W := by
+      apply ContinuousLinearMap.ext
+      exact lift
+    have left := congrArg (fun Q : W →L[ℝ] W ↦ Q.adjoint) rightU
+    rw [ContinuousLinearMap.adjoint_comp,ContinuousLinearMap.adjoint_id] at left
+    intro w
+    calc
+      ‖w‖ = ‖H.adjoint ((U.comp B).adjoint w)‖ :=
+        (congrArg norm (DFunLike.congr_fun left w)).symm
+      _ ≤ ‖H.adjoint‖*‖(U.comp B).adjoint w‖ := H.adjoint.le_opNorm _
+      _ ≤ 1*‖(U.comp B).adjoint w‖ := mul_le_mul_of_nonneg_right
+        ((ContinuousLinearMap.adjoint.norm_map H).le.trans contract) (norm_nonneg _)
+      _ = _ := one_mul _
+
+end RowNormalization
+
+section NormalizedProjectionPrice
+
+open CriticalEmbedding.Phase1
+
+variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+
+/-- A bound on a right inverse pays all row derivatives of the fixed-metric kernel
+projection. At each row a single change of target coordinates is held fixed on
+an open neighborhood while differentiating. -/
+theorem exists_metricKernelProjection_derivative_price_of_rightInverse
+    (met : V ≃L[ℝ] StrongDual ℝ V) (positive : ∀ v : V, v ≠ 0 → 0 < met v v)
+    (R_B : ℝ) (N : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (B : V →L[ℝ] W) (R : W →L[ℝ] V),
+      B.comp R = ContinuousLinearMap.id ℝ W → ‖R‖ ≤ R_B →
+      ContDiffAt ℝ ∞ (metricKernelProjection met : (V →L[ℝ] W) → (V →L[ℝ] V)) B ∧
+        ∀ k ≤ N, ‖iteratedFDeriv ℝ k (metricKernelProjection met : (V →L[ℝ] W) → (V →L[ℝ] V)) B‖ ≤ C := by
+  classical
+  obtain ⟨A,hA,buy⟩ := exists_metricKernelProjection_derivative_price
+    (W := W) met positive 1 1 zero_lt_one N
+  let D := max 1 R_B
+  have one : 1 ≤ D := le_max_left _ _
+  have nonnegative : 0 ≤ D := zero_le_one.trans one
+  refine ⟨A*D^N,mul_nonneg hA (pow_nonneg nonnegative _),?_⟩
+  intro B R right paid
+  obtain ⟨T,changeCost,normalized,lower⟩ := exists_row_left_normalization B R right
+  let g : (V →L[ℝ] W) →L[ℝ] (V →L[ℝ] W) := ContinuousLinearMap.compL ℝ V W W T.toContinuousLinearMap
+  have cost : ‖g‖ ≤ D := by
+    apply g.opNorm_le_bound nonnegative
+    intro S
+    exact (T.toContinuousLinearMap.opNorm_comp_le S).trans (mul_le_mul_of_nonneg_right
+      (changeCost.trans (paid.trans (le_max_right _ _))) (norm_nonneg _))
+  let proj := (metricKernelProjection met : (V →L[ℝ] W) → (V →L[ℝ] V))
+  have known := buy (g B) normalized (fun w ↦ by simpa only [one_mul] using lower w)
+  have inv : (B.comp R).IsInvertible := by
+    rw [right]
+    exact ⟨ContinuousLinearEquiv.refl ℝ W,rfl⟩
+  have around : Continuous (fun S : V →L[ℝ] W ↦ S.comp R) := continuous_id.clm_comp_const R
+  have near : ∀ᶠ S : V →L[ℝ] W in 𝓝 B, (S.comp R).IsInvertible :=
+    around.continuousAt.preimage_mem_nhds inv.eventually_nhds
+  have same : proj =ᶠ[𝓝 B] proj ∘ g := by
+    filter_upwards [near] with S hS
+    have onto : Surjective S := fun w ↦ ⟨R ((S.comp R).inverse w),hS.self_apply_inverse w⟩
+    have onto' : Surjective (g S) := T.surjective.comp onto
+    apply ContinuousLinearMap.ext
+    intro v
+    exact metricKernelProjection_change met met positive positive S (g S) onto onto'
+      (ContinuousLinearEquiv.refl ℝ V) T (fun _ _ ↦ rfl) (fun _ ↦ rfl) v
+  refine ⟨(known.1.comp B g.contDiff.contDiffAt).congr_of_eventuallyEq same,?_⟩
+  intro k hk
+  obtain ⟨nbhd,nearby,reg⟩ := known.1.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
+  obtain ⟨O,hO,openO,pointO⟩ := mem_nhds_iff.mp nearby
+  have openU := openO.preimage g.continuous
+  have pointU : B ∈ g ⁻¹' O := pointO
+  have chain := g.iteratedFDerivWithin_comp_right (reg.mono hO) openO.uniqueDiffOn
+    openU.uniqueDiffOn pointO (i := k) le_rfl
+  rw [iteratedFDerivWithin_of_isOpen k openU pointU,
+    iteratedFDerivWithin_of_isOpen k openO pointO] at chain
+  change ‖iteratedFDeriv ℝ k proj B‖ ≤ A*D^N
+  rw [(same.iteratedFDeriv ℝ k).eq_of_nhds,chain]
+  calc
+    _ ≤ ‖iteratedFDeriv ℝ k proj (g B)‖*‖g‖^k := by
+      simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
+        (iteratedFDeriv ℝ k proj (g B)).norm_compContinuousLinearMap_le (fun _ : Fin k ↦ g)
+    _ ≤ A*D^N := mul_le_mul (known.2 k hk)
+      ((pow_le_pow_left₀ (norm_nonneg _) cost k).trans (pow_le_pow_right₀ one hk))
+      (pow_nonneg (norm_nonneg _) _) hA
+
+end NormalizedProjectionPrice
+
 section SampledRowFloor
 open CriticalEmbedding.Phase1
 
@@ -1106,32 +1343,28 @@ theorem MixedIntegerWord.Raw.rowValue_of_dividedHessian {D : MixedIntegerWord κ
       hessian (norm_nonneg _) (mul_nonneg (by norm_num) (mul_nonneg hF hE))
     _ = _ := by rw [one_mul]
 
-/-- The component rows of the paid word recover its full row jet. The
-undifferentiated row on the samples is charged separately. -/
-theorem MixedIntegerWord.Raw.forcingRowJet_of_value {D : MixedIntegerWord κ ι S F n q}
+/-- Assembly of the paid shape components gives smoothness of the original
+row and pays every positive order independently of its value. -/
+theorem MixedIntegerWord.Raw.positive_row_jets {D : MixedIntegerWord κ ι S F n q}
     {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {β₀ : Module.Basis J ℝ (StrongDual ℝ (E n))}
     {u₀ : Module.Basis J ℝ F} {e : OpenPartialHomeomorph M (E n)} {G : M → E (criticalDim n)}
-    {μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ B₀ : ℝ} {N : ℕ}
+    {μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ : ℝ} {N : ℕ}
     (raw : D.Raw j₀ β₀ u₀ e G μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ N)
-    (hpos : 0 < h) (hR : 0 ≤ R₀) (value : ∀ x ∈ D.samples, ‖D.B x‖ ≤ B₀) :
-    ForcingJet N ⟨Real.sqrt (h^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hpos _)⟩ D.domain D.samples D.B
-      (max 0 B₀ + ‖Coefficients.ReachedShape.assembleShapeRows q j₀‖*R₀) := by
+    (hR : 0 ≤ R₀) :
+    ContDiffOn ℝ ∞ D.B D.domain ∧ ∀ d, 1 ≤ d → d ≤ N → ∀ x ∈ D.samples,
+      (Real.sqrt (h^D.exponent))^d * ‖iteratedFDeriv ℝ d D.B x‖ ≤
+        ‖Coefficients.ReachedShape.assembleShapeRows q j₀‖*R₀ := by
   classical
   let A := Coefficients.ReachedShape.assembleShapeRows q j₀
   let g := G ∘ (e.symm : X → M)
   let row := fun i : Fin q ↦ normalizedNormalShapeRow μ g (physicalShapeColumns D.frame D.strength i)
   let H := fun z (i : Fin q) ↦ row i z
   have joined : EqOn D.B (A ∘ H) D.domain := raw.eq_materialShapeRow
-  refine ForcingJet.congr raw.openDomain raw.sample ?_ joined
   have reg : ContDiffOn ℝ ∞ H D.domain := contDiffOn_pi.mpr raw.rowSmooth
   have smooth := A.contDiff.comp_contDiffOn reg
-  have fee : 0 ≤ ‖A‖*R₀ := mul_nonneg (norm_nonneg _) hR
-  refine ⟨smooth,smooth.of_le (by simp),add_nonneg (le_max_left _ _) fee,?_⟩
-  intro d hd x hx
-  by_cases dz : d = 0
-  · subst d
-    rw [pow_zero,one_mul,norm_iteratedFDeriv_zero,← joined (raw.sample hx)]
-    exact ((value x hx).trans (le_max_right _ _)).trans (le_add_of_nonneg_right fee)
+  refine ⟨smooth.congr joined,?_⟩
+  intro d pos hd x hx
+  rw [((joined.eventuallyEq_of_mem (raw.openDomain.mem_nhds (raw.sample hx))).iteratedFDeriv ℝ d).eq_of_nhds]
   have rt : ContDiffAt ℝ d H x := (reg.contDiffAt (raw.openDomain.mem_nhds (raw.sample hx))).of_le (by simp)
   have all : ‖iteratedFDeriv ℝ d H x‖ ≤ ∑ i, ‖iteratedFDeriv ℝ d (row i) x‖ := by
     apply ContinuousMultilinearMap.opNorm_le_bound (by positivity)
@@ -1153,9 +1386,28 @@ theorem MixedIntegerWord.Raw.forcingRowJet_of_value {D : MixedIntegerWord κ ι 
       mul_le_mul_of_nonneg_left ((A.norm_compContinuousMultilinearMap_le _).trans
         (mul_le_mul_of_nonneg_left all (norm_nonneg A))) (pow_nonneg (Real.sqrt_nonneg _) _)
     _ = ‖A‖*∑ i, δ^d*‖iteratedFDeriv ℝ d (row i) x‖ := by rw [← Finset.mul_sum]; ring
-    _ ≤ ‖A‖*(R₀*D.determinant) := mul_le_mul_of_nonneg_left (raw.rowJet d (by omega) hd x hx) (norm_nonneg A)
+    _ ≤ ‖A‖*(R₀*D.determinant) := mul_le_mul_of_nonneg_left (raw.rowJet d pos hd x hx) (norm_nonneg A)
     _ ≤ ‖A‖*R₀ := mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hR raw.determinant_le_one) (norm_nonneg A)
-    _ ≤ _ := le_add_of_nonneg_left (le_max_left _ _)
+
+/-- A separate value cap adds order zero to the original word's row jet. -/
+theorem MixedIntegerWord.Raw.forcingRowJet_of_value {D : MixedIntegerWord κ ι S F n q}
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {β₀ : Module.Basis J ℝ (StrongDual ℝ (E n))}
+    {u₀ : Module.Basis J ℝ F} {e : OpenPartialHomeomorph M (E n)} {G : M → E (criticalDim n)}
+    {μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ B₀ : ℝ} {N : ℕ}
+    (raw : D.Raw j₀ β₀ u₀ e G μ h P₀ P₁ R₀ V₀ R_B F₀ E₀ cG G₀ N)
+    (hpos : 0 < h) (hR : 0 ≤ R₀) (value : ∀ x ∈ D.samples, ‖D.B x‖ ≤ B₀) :
+    ForcingJet N ⟨Real.sqrt (h^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hpos _)⟩ D.domain D.samples D.B
+      (max 0 B₀ + ‖Coefficients.ReachedShape.assembleShapeRows q j₀‖*R₀) := by
+  obtain ⟨smooth,paid⟩ := raw.positive_row_jets hR
+  have nonneg := mul_nonneg (norm_nonneg (Coefficients.ReachedShape.assembleShapeRows q j₀)) hR
+  refine ⟨smooth,smooth.of_le (by simp),add_nonneg (le_max_left _ _) nonneg,?_⟩
+  intro d hd x hx
+  cases d with
+  | zero =>
+    rw [pow_zero,one_mul,norm_iteratedFDeriv_zero]
+    exact ((value x hx).trans (le_max_right _ _)).trans (le_add_of_nonneg_right nonneg)
+  | succ d =>
+    exact (paid _ (by omega) hd x hx).trans (le_add_of_nonneg_left (le_max_left _ _))
 
 end SampledRowFloor
 
@@ -1260,6 +1512,61 @@ theorem MixedIntegerWord.RestoredGridHermiteJets.metricProjectedTests_of_rows
   exact restore.metricProjectedTests opened inside met row
     (ForcingJet.metricKernelProjection_of_rows met row opened inside rowPaid inversePaid)
 
+private theorem exists_projection_composition_price
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (N : ℕ) (A Mrow : ℝ) (hA : 0 ≤ A) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (D : MixedIntegerWord κ ι S F n q) (ell : Pos),
+    IsOpen D.domain → D.samples ⊆ D.domain → (∀ x ∈ D.domain, Surjective (D.B x)) →
+    ContDiffOn ℝ ∞ D.B D.domain →
+    (∀ i, 1 ≤ i → i ≤ N → ∀ x ∈ D.samples, (ell : ℝ)^i * ‖iteratedFDeriv ℝ i D.B x‖ ≤ Mrow) →
+    (∀ x ∈ D.samples, ContDiffAt ℝ ∞ (metricKernelProjection met : (S →L[ℝ] E q) → (S →L[ℝ] S)) (D.B x) ∧
+      ∀ i ≤ N, ‖iteratedFDeriv ℝ i (metricKernelProjection met : (S →L[ℝ] E q) → (S →L[ℝ] S)) (D.B x)‖ ≤ A) →
+    ForcingJet N ell D.domain D.samples (fun x ↦ metricKernelProjection met (D.B x)) fee := by
+  classical
+  let m₀ := max 1 Mrow
+  have one : (1 : ℝ) ≤ m₀ := le_max_left _ _
+  have nonneg : 0 ≤ m₀ := zero_le_one.trans one
+  let price := ∑ k ∈ Finset.range (N+1), (k.factorial : ℝ)*A*m₀^k
+  have debit (k : ℕ) : 0 ≤ (k.factorial : ℝ)*A*m₀^k :=
+    mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hA) (pow_nonneg nonneg _)
+  refine ⟨price,Finset.sum_nonneg (fun k _ ↦ debit k),?_⟩
+  intro D ell opened inside onto smoothRow inner operator
+  have smooth := contDiffOn_metricKernelProjection (fun _ ↦ met) D.B contDiffOn_const smoothRow
+    (fun _ _ ↦ positive) onto
+  refine ⟨smooth,smooth.of_le (by simp),Finset.sum_nonneg (fun k _ ↦ debit k),?_⟩
+  intro k hk x hx
+  have inDomain := inside hx
+  obtain ⟨regular,outer⟩ := operator x hx
+  obtain ⟨nbhd,near,reg⟩ := regular.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
+  obtain ⟨O,hO,openO,pointO⟩ := mem_nhds_iff.mp near
+  have nearU : D.domain ∩ D.B ⁻¹' O ∈ 𝓝 x := inter_mem (opened.mem_nhds inDomain)
+    ((smoothRow.continuousOn.continuousAt (opened.mem_nhds inDomain)).preimage_mem_nhds
+      (openO.mem_nhds pointO))
+  obtain ⟨U,hU,openU,pointU⟩ := mem_nhds_iff.mp nearU
+  have smoothU : ContDiffOn ℝ (k : ℕ∞ω) D.B U :=
+    (smoothRow.mono (fun z hz ↦ (hU hz).1)).of_le (by simp)
+  have maps : MapsTo D.B U O := fun z hz ↦ (hU hz).2
+  have chain := norm_iteratedFDerivWithin_comp_le (reg.mono hO)
+    smoothU (n := k) le_rfl openO.uniqueDiffOn openU.uniqueDiffOn maps pointU
+    (C := A) (D := m₀/(ell:ℝ))
+    (fun i hi ↦ by
+      rw [iteratedFDerivWithin_of_isOpen i openO pointO]
+      exact outer i (hi.trans hk))
+    (fun i hi hik ↦ by
+      rw [iteratedFDerivWithin_of_isOpen i openU pointU,div_pow]
+      apply (le_div_iff₀ (pow_pos ell.property i)).2
+      rw [mul_comm]
+      have power : m₀ ≤ m₀^i := by simpa only [pow_one] using pow_le_pow_right₀ one hi
+      exact (inner i hi (hik.trans hk) x hx).trans ((le_max_right 1 Mrow).trans power))
+  rw [iteratedFDerivWithin_of_isOpen k openU pointU] at chain
+  calc
+    _ ≤ (ell:ℝ)^k*((k.factorial:ℝ)*A*(m₀/(ell:ℝ))^k) :=
+      mul_le_mul_of_nonneg_left chain (pow_nonneg ell.property.le _)
+    _ = (k.factorial:ℝ)*A*m₀^k := by
+      rw [div_pow]
+      field_simp [ell.property.ne'] <;> ring
+    _ ≤ price := Finset.single_le_sum (fun l _ ↦ debit l) (Finset.mem_range.mpr (by omega))
+
 /-- Buy a projection price before the word and its normal row are selected.
 The chosen word supplies the adjoint floor from its original right-inverse cap.
 The weighted chain rule uses the row derivatives at its own slow width. -/
@@ -1280,57 +1587,19 @@ theorem exists_raw_metricProjectedTests
   have floor : 0 < ρ := inv_pos.2 (add_pos_of_pos_of_nonneg one_pos (le_max_left _ _))
   obtain ⟨A,hA,operator⟩ := exists_metricKernelProjection_derivative_price
     (W := E q) met positive Mrow ρ floor N
-  let m₀ := max 1 Mrow
-  have one : (1 : ℝ) ≤ m₀ := le_max_left _ _
-  have nonneg : 0 ≤ m₀ := zero_le_one.trans one
-  let price := ∑ k ∈ Finset.range (N+1), (k.factorial : ℝ)*A*m₀^k
-  have debit (k : ℕ) : 0 ≤ (k.factorial : ℝ)*A*m₀^k :=
-    mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hA) (pow_nonneg nonneg _)
-  refine ⟨price,Finset.sum_nonneg (fun k _ ↦ debit k),?_⟩
+  obtain ⟨fee,hfee,pay⟩ := exists_projection_composition_price
+    (κ := κ) (ι := ι) (F := F) (n := n) (q := q) met positive N A Mrow hA
+  refine ⟨fee,hfee,?_⟩
   intro D T R outOrder K C L o b cell e G μ P₀ P₁ R₀ V₀ F₀ E₀ cG G₀ ell raw restore row
   apply restore.metricProjectedTests raw.openDomain raw.sample met D.B
-  let proj := (metricKernelProjection met : (S →L[ℝ] E q) → (S →L[ℝ] S))
-  have smooth : ContDiffOn ℝ ∞ (proj ∘ D.B) D.domain :=
-    contDiffOn_metricKernelProjection (fun _ ↦ met) D.B contDiffOn_const row.smooth
-      (fun _ _ ↦ positive) raw.surj
-  refine ⟨smooth,smooth.of_le (by simp),Finset.sum_nonneg (fun k _ ↦ debit k),?_⟩
-  intro k hk x hx
-  have inDomain := raw.sample hx
+  apply pay D ell raw.openDomain raw.sample raw.surj row.smooth (fun i _ hi ↦ row.budget.2.2 i hi)
+  intro x hx
   have cap : ‖D.B x‖ ≤ Mrow := by
     simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using row.budget.2.2 0 (Nat.zero_le _) x hx
   have rb : 0 ≤ R_B := (norm_nonneg _).trans (raw.inverseValue x hx)
-  have lower (v : E q) : ρ*‖v‖ ≤ ‖(D.B x).adjoint v‖ := by
-    simpa only [ρ,max_eq_right rb] using raw.adjoint_floor x hx v
-  obtain ⟨regular,outer⟩ := operator (D.B x) cap lower
-  obtain ⟨nbhd,near,reg⟩ := regular.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
-  obtain ⟨O,hO,openO,pointO⟩ := mem_nhds_iff.mp near
-  have nearU : D.domain ∩ D.B ⁻¹' O ∈ 𝓝 x := inter_mem (raw.openDomain.mem_nhds inDomain)
-    ((row.smooth.continuousOn.continuousAt (raw.openDomain.mem_nhds inDomain)).preimage_mem_nhds
-      (openO.mem_nhds pointO))
-  obtain ⟨U,hU,openU,pointU⟩ := mem_nhds_iff.mp nearU
-  have smoothU : ContDiffOn ℝ (k : ℕ∞ω) D.B U :=
-    (row.smooth.mono (fun z hz ↦ (hU hz).1)).of_le (by simp)
-  have maps : MapsTo D.B U O := fun z hz ↦ (hU hz).2
-  have chain := norm_iteratedFDerivWithin_comp_le (reg.mono hO)
-    smoothU (n := k) le_rfl openO.uniqueDiffOn openU.uniqueDiffOn maps pointU
-    (C := A) (D := m₀/(ell:ℝ))
-    (fun i hi ↦ by
-      rw [iteratedFDerivWithin_of_isOpen i openO pointO]
-      exact outer i (hi.trans hk))
-    (fun i hi hik ↦ by
-      rw [iteratedFDerivWithin_of_isOpen i openU pointU,div_pow]
-      apply (le_div_iff₀ (pow_pos ell.property i)).2
-      rw [mul_comm]
-      have power : m₀ ≤ m₀^i := by simpa only [pow_one] using pow_le_pow_right₀ one hi
-      exact (row.budget.2.2 i (hik.trans hk) x hx).trans ((le_max_right 1 Mrow).trans power))
-  rw [iteratedFDerivWithin_of_isOpen k openU pointU] at chain
-  calc
-    _ ≤ (ell:ℝ)^k*((k.factorial:ℝ)*A*(m₀/(ell:ℝ))^k) :=
-      mul_le_mul_of_nonneg_left chain (pow_nonneg ell.property.le _)
-    _ = (k.factorial:ℝ)*A*m₀^k := by
-      rw [div_pow]
-      field_simp [ell.property.ne'] <;> ring
-    _ ≤ price := Finset.single_le_sum (fun l _ ↦ debit l) (Finset.mem_range.mpr (by omega))
+  apply operator (D.B x) cap
+  intro v
+  simpa only [ρ,max_eq_right rb] using raw.adjoint_floor x hx v
 
 /-- The original inverse-rate book pays every positive row order of the
 selected word. A sampled zeroth-order cap then pays the moving kernel
@@ -1356,10 +1625,61 @@ theorem exists_raw_metricProjectedTests_of_row_value
     rates.kernel rates.frame rates.strength rates.immersion rates.position raw receipt
     (MixedIntegerWord.Raw.forcingRowJet_of_value raw L.positive rates.shapeJet.2 value)
 
-/-- Once the physical site and its inverse rates are fixed, its original
-position ticket at order one bounds the divided Hessian on every stage
-word. The price retains the loss from the inverse slope and from the
-reciprocal square root of the site's minimum squared width. -/
+/-- For a fixed stress metric, the original right-inverse and positive-order
+row prices pay for all projected tests before the physical site is selected.
+Both real source rows and their restoration receipt belong to this word. -/
+theorem exists_raw_metricProjectedTests_of_rates
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (rates : MixedInverseRates) (N : ℕ) :
+    ∃ projectionFee : ℝ, 0 ≤ projectionFee ∧
+    ∀ (D : MixedIntegerWord κ ι S F n q) (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ)
+      (R : ℝ) (outOrder K : ℕ) (C : ℝ) (L : Site) (o : ι → X) (b : Pos) (cell : Fin n → ℤ)
+      (e : OpenPartialHomeomorph M X) (G : M → Y) (μ : ℝ),
+    rates.words j β u D e G μ L.amplitude N →
+    D.RestoredGridHermiteJets T R outOrder K N C L o b cell →
+    D.RestoredProjectedGridHermiteJets T R outOrder K N C L o b cell met D.B projectionFee := by
+  obtain ⟨A,hA,outer⟩ := exists_metricKernelProjection_derivative_price_of_rightInverse
+    (W := E q) met positive rates.rightInverse N
+  let Mrow := ‖Coefficients.ReachedShape.assembleShapeRows q j‖*(rates.shapeJet : ℝ)
+  obtain ⟨fee,hfee,pay⟩ := exists_projection_composition_price
+    (κ := κ) (ι := ι) (F := F) (n := n) (q := q) met positive N A Mrow hA
+  refine ⟨fee,hfee,?_⟩
+  intro D T R outOrder K C L o b cell e G μ raw restore
+  let ell : Pos := ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+  obtain ⟨smooth,inner⟩ := MixedIntegerWord.Raw.positive_row_jets raw rates.shapeJet.2
+  apply restore.metricProjectedTests raw.openDomain raw.sample met D.B
+  apply pay D ell raw.openDomain raw.sample raw.surj smooth inner
+  intro x hx
+  let sectionAt := metricRowRightInverse (D.H x) (D.B x)
+  refine outer (D.B x) sectionAt ?_ (raw.inverseValue x hx)
+  apply ContinuousLinearMap.ext
+  intro v
+  exact metricRowRightInverse_rightInverse (D.H x) (raw.positive x (raw.sample hx))
+    (D.B x) (raw.surj x (raw.sample hx)) v
+
+/-- The original inverse rates buy projected tests before the physical site,
+its selected stage and every word in that stage are chosen. -/
+theorem exists_uniform_stage_metricProjectedTests {Cut : Type*} [DecidableEq Cut]
+    (rates : MixedInverseRates) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (N : ℕ) :
+    ∃ projectionFee : ℝ, 0 ≤ projectionFee ∧
+    ∀ (L : Site) (stageRates : MixedStageRates) (grade depth : ℕ) (U V Z : Weight) (i : Fin 3)
+      (cover : MixedPrimaryCover L U)
+      (stage : MixedStageInput (Cut := Cut) (q := q) j β u L rates stageRates grade depth U V Z i cover),
+    N ≤ grade+3+depth → ∀ (a : Fin stage.count)
+      (T : SchwartzMap X ℂ →L[ℝ] SchwartzMap X ℂ) (R : ℝ) (outOrder K : ℕ) (C : ℝ)
+      (o : ι → X) (b : Pos) (cell : Fin n → ℤ),
+    let W := stage.words a
+    W.RestoredGridHermiteJets T R outOrder K N C L o b cell →
+    W.RestoredProjectedGridHermiteJets T R outOrder K N C L o b cell met W.B projectionFee := by
+  obtain ⟨fee,hfee,buy⟩ := exists_raw_metricProjectedTests_of_rates
+    (κ := κ) (ι := ι) (q := q) (M := M) j β u met positive rates N
+  refine ⟨fee,hfee,?_⟩
+  intro L stageRates grade depth U V Z i cover stage reserve a T R outOrder K C o b cell W receipt
+  exact buy W T R outOrder K C L o b cell (L.chart W.source) L.G L.slope
+    (MixedIntegerWord.Raw.forcingOrder (stage.geometry a) reserve) receipt
+
+/-- Specialize the price chosen before the physical site to its actual stage. -/
 theorem exists_stage_metricProjectedTests {Cut : Type*} [DecidableEq Cut]
     (L : Site) (rates : MixedInverseRates) (met : S ≃L[ℝ] StrongDual ℝ S)
     (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (N : ℕ) :
@@ -1373,31 +1693,9 @@ theorem exists_stage_metricProjectedTests {Cut : Type*} [DecidableEq Cut]
     let W := stage.words a
     W.RestoredGridHermiteJets T R outOrder K N C L o b cell →
     W.RestoredProjectedGridHermiteJets T R outOrder K N C L o b cell met W.B projectionFee := by
-  let Hcap := |L.slope|⁻¹ * ((rates.position : ℝ)/Real.sqrt L.δ)
-  let B₀ := ‖Coefficients.ReachedShape.assembleShapeRows q j‖*
-    ((rates.frame : ℝ)*(rates.strength : ℝ)*Hcap)
-  obtain ⟨fee,hfee,buy⟩ := exists_raw_metricProjectedTests_of_row_value
-    (κ := κ) (ι := ι) (q := q) (M := M) j β u met positive B₀ rates N
-  refine ⟨fee,hfee,?_⟩
-  intro stageRates grade depth U V Z i cover stage reserve a T R outOrder K C o b cell W receipt
-  have raw := stage.geometry a
-  apply buy W T R outOrder K C L o b cell (L.chart W.source) L.G L.slope
-    (MixedIntegerWord.Raw.forcingOrder raw reserve) receipt
-  intro x hx
-  let G := L.G ∘ ((L.chart W.source).symm : X → M)
-  have position : Real.sqrt (L.amplitude^W.exponent)*‖iteratedFDeriv ℝ 2 G x‖ ≤ rates.position := by
-    simpa only [pow_one] using raw.position 1 (by omega) x hx
-  have width := Real.sqrt_le_sqrt (stage.band a).1
-  have smallest : 0 < Real.sqrt L.δ := Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)
-  have hessian : ‖Installation.ShapeResponse.rawHessian G x‖ ≤ (rates.position : ℝ)/Real.sqrt L.δ := by
-    rw [(Installation.ShapeResponse.raw_jet_norms G x).1]
-    apply (le_div_iff₀ smallest).2
-    rw [mul_comm]
-    exact (mul_le_mul_of_nonneg_right width (norm_nonneg _)).trans position
-  apply MixedIntegerWord.Raw.rowValue_of_dividedHessian raw x hx
-    (Hcap := Hcap)
-  rw [norm_smul,Real.norm_eq_abs,abs_inv]
-  exact mul_le_mul_of_nonneg_left hessian (inv_nonneg.mpr (abs_nonneg _))
+  obtain ⟨fee,hfee,pay⟩ := exists_uniform_stage_metricProjectedTests
+    (κ := κ) (ι := ι) (q := q) (M := M) (Cut := Cut) j β u rates met positive N
+  exact ⟨fee,hfee,pay L⟩
 
 end ProjectedTests
 end HermiteSource
@@ -1639,8 +1937,14 @@ end ReservedMaterialQuartic
 
 
 #print axioms exists_metricKernelProjection_derivative_price
+#print axioms exists_metricKernelProjection_value_price
+#print axioms exists_metricRowRightInverse_transfer_price
+#print axioms exists_raw_metricRowRightInverse_value_price
+#print axioms exists_row_left_normalization
+#print axioms exists_metricKernelProjection_derivative_price_of_rightInverse
 #print axioms MixedIntegerWord.Raw.adjoint_floor
 #print axioms MixedIntegerWord.Raw.forcingRowJet_of_value
+#print axioms MixedIntegerWord.Raw.positive_row_jets
 #print axioms MixedIntegerWord.Raw.eq_materialShapeRow
 #print axioms MixedIntegerWord.Raw.rowValue_of_dividedHessian
 #print axioms ForcingJet.metricKernelProjection_of_rows
@@ -1648,7 +1952,9 @@ end ReservedMaterialQuartic
 #print axioms MixedIntegerWord.RestoredGridHermiteJets.metricProjectedTests_of_rows
 #print axioms exists_raw_metricProjectedTests
 #print axioms exists_raw_metricProjectedTests_of_row_value
+#print axioms exists_raw_metricProjectedTests_of_rates
 #print axioms exists_stage_metricProjectedTests
+#print axioms exists_uniform_stage_metricProjectedTests
 #print axioms exists_grid_word_untransport_L2_price
 #print axioms exists_grid_word_untransport_rectangle_price
 #print axioms exists_grid_word_untransport_jet_price
