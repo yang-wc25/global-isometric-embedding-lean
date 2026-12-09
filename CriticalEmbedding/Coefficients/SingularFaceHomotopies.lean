@@ -72,7 +72,7 @@ private def pointEnd (p : Prism d) : D d :=
 
 private theorem timeEnd_cont : Continuous (timeEnd (d := d)) :=
   ((((continuous_const.mul den_cont).sub continuous_const).add (continuous_subtype_val.comp continuous_fst)).div
-    den_cont (fun p => (den_pos p).ne')).subtype_mk _
+    den_cont (fun p => (den_pos p).ne')).subtype_mk (fun p : Prism d => (timeEnd p).property)
 
 private theorem pointEnd_cont : Continuous (pointEnd (d := d)) := by
   apply (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (d+1))).isInducing.continuous_iff.mpr
@@ -113,7 +113,7 @@ private theorem den_eq_one (p : Prism d) (hp : p∈prismShell d) : den p=1 := by
 /-- An explicit retraction of the whole prism onto its base and sides;
 it fixes a boundary point even when several simplex weights vanish. -/
 def prismRetraction (d : ℕ) : C(Prism d,prismShell d) :=
-  ⟨fun p => ⟨(timeEnd p,pointEnd p),ends_in_shell p⟩,(timeEnd_cont.prodMk pointEnd_cont).subtype_mk _⟩
+  ⟨fun p => ⟨(timeEnd p,pointEnd p),ends_in_shell p⟩,(timeEnd_cont.prodMk pointEnd_cont).subtype_mk ends_in_shell⟩
 
 theorem prismRetraction_fixed (p : prismShell d) : prismRetraction d p.val=p := by
   have h := den_eq_one p.val p.property
