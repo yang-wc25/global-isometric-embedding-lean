@@ -31,6 +31,11 @@ local instance (priority := 2100) runResidualFormSeminorm {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] : SeminormedAddCommGroup (ChartForm X) :=
   inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
 
+local instance (priority := 2300) (d : ℕ) : NormedAddCommGroup (ChartForm (E d)) :=
+  inferInstanceAs (NormedAddCommGroup (E d →L[ℝ] E d →L[ℝ] ℝ))
+local instance (priority := 2300) (d : ℕ) : NormedSpace ℝ (ChartForm (E d)) :=
+  inferInstanceAs (NormedSpace ℝ (E d →L[ℝ] E d →L[ℝ] ℝ))
+
 private theorem runResidual_real_jet_norm_smul {U Z : Type*}
     [NormedAddCommGroup U] [NormedSpace ℝ U]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] {k : ℕ}
@@ -66,11 +71,9 @@ theorem originalResidual_jet_norm_eq (g : MetricData) (F : M → Y)
   rw [same,runResidual_real_jet_norm_smul,abs_of_nonneg (inv_nonneg.mpr (sq_nonneg μ)),
     ← mul_assoc,mul_inv_cancel₀ (pow_ne_zero 2 hμ),one_mul]
 
-variable (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {t : ℝ // 0 < t})
-  (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock) (g : MetricData) (Fstar : M → Y)
-  (μ : ℝ)
-
-local notation "G" => TransferAtlas.ofBufferedScalarAtlas A c s hs
+variable (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {t : ℝ // 0 < t})
+  (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
+  (Fstar : M → E (criticalDim n)) (μ : ℝ)
 
 /-- At an observable order, the true current class pays the entire divided
 native residual. Its derivative bound is uniform over all sampling points. -/
@@ -84,6 +87,7 @@ theorem PhysicalIterationStandard.native_history_jet_le
     ‖iteratedFDeriv ℝ k
       (chartHistoryTensor g ((s : ℝ)*μ) (installedPosition Fstar p.position ((s : ℝ)*μ))
         (A.nativeCharts c s i)) y‖ ≤ p.amplitude^(1/2 : ℝ) := by
+  let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
   have order : k ≤ (B r).grade := by
     rw [grades]
     exact hk.trans (observedGrade_le_output r)
@@ -117,6 +121,7 @@ theorem PhysicalIterationStandard.original_residual_jet_le
     ‖iteratedFDeriv ℝ k
       (chartTensorField (A.chart i) (originalResidual g (installedPosition Fstar p.position ((s : ℝ)*μ))))
       (c i + (s : ℝ) • y)‖ ≤ (μ^2 / (s : ℝ)^k) * p.amplitude^(1/2 : ℝ) := by
+  let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
   let F := installedPosition Fstar p.position ((s : ℝ)*μ)
   have smooth : ContMDiff IM IY ∞ F :=
     hstar.add (contMDiff_const_rescale p.position p.smooth ((s : ℝ)*μ))
@@ -138,10 +143,10 @@ theorem PhysicalIterationStandard.original_residual_jet_le
       mul_le_mul_of_nonneg_left divided (sq_nonneg μ)
     _ = _ := by ring
 
-variable (hstar : ContMDiff IM IY ∞ Fstar) (hμ : 0 < μ)
+variable (hstar : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar) (hμ : 0 < μ)
   (grades : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r))
   (β threshold : ℕ → ℝ) (ρ : ℝ) (entry : ℕ → ℕ) (strict : StrictMono entry)
-  (state : ℕ → State)
+  (state : ℕ → PhysicalIterationState (n := n) (M := M))
   (legal : ∀ j, PhysicalFiniteStep A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ
     (stageIndex entry j) (state j) (state (j+1)))
 
@@ -292,6 +297,7 @@ theorem physical_run_original_residual_jet_series_uniform (k : ℕ) :
   intro q hq
   simpa only [norm_norm] using bound q hq
 
+#print axioms originalResidual_jet_norm_eq
 #print axioms PhysicalIterationStandard.native_history_jet_le
 #print axioms PhysicalIterationStandard.original_residual_jet_le
 #print axioms physical_run_original_residual_jet_bound
