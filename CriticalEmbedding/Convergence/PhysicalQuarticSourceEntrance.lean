@@ -395,7 +395,13 @@ theorem lastWave_native_row (w : AppliedLastWaveform (W := «W») (Donor := Dono
   obtain ⟨_,_,array⟩ := lastWave_native_arrays w
   obtain ⟨first,second⟩ := array x hx
   dsimp only [normalizedNormalShapeRow,nativeSecondFormArray,f,b]
-  rw [first,second]
+  have hcong : ∀ (a₁ a₂ : X →L[ℝ] Y) (b₁ b₂ : X →L[ℝ] X →L[ℝ] Y), a₁ = a₂ → b₁ = b₂ →
+      w.window.μ⁻¹ • normalHessianPair (col (lastWaveOffset w.window.center c s + x))
+        ((ContinuousLinearMap.compL ℝ X Y Y) (firstJetNormal a₁).starProjection ∘L b₁) =
+      w.window.μ⁻¹ • normalHessianPair (col (lastWaveOffset w.window.center c s + x))
+        ((ContinuousLinearMap.compL ℝ X Y Y) (firstJetNormal a₂).starProjection ∘L b₂) := by
+    rintro _ _ _ _ rfl rfl; rfl
+  exact hcong _ _ _ _ first second
 
 /-- The model error and its reader are taken from C's actual last-stage
 receipt. Its previous error, width and terminal ratio remain those in this
