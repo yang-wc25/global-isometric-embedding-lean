@@ -455,6 +455,35 @@ local notation "vel₃" => (fun (V : Weight) (i old : Fin 3) ↦ ∀ y : ℝ, ba
   let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
   let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β u m d₃ buffered K₃ (nativeGridCountRate ι n)
   (L₃).observedVelocityWindow V a (order₃ i) w (book.2 old) ((P₃).β+(P₃).η) old.val z)
+local notation "supports₃" => (fun (i : Fin 3) (V Z : Weight) (s : stage₃ i V Z) ↦ ∀ a,
+  let W := s.words a
+  let cell := (s.cut a).val
+  let mode := (s.piece j β u a).paid.mode
+  let mask := physicalGridMask site.atlas site.center site.scale o b cell.1 cell.2
+  W.body ⊆ W.samples ∧ W.samples = physicalGridSourceBody site.atlas site.center site.scale o b cell.1 cell.2 ∧
+    ((L₃).chart W.source).symm '' W.samples = tsupport mask ∧
+    tsupport mode.realField ∪ tsupport mode.imagField ⊆ tsupport mask)
+
+/-- Both placed branches live on the sampled mask of this word's original
+purchase. The chart image of the sample is the entire physical mask support. -/
+theorem CommonGridMaterialData.purchased_stage_support (i : Fin 3) (V Z : Weight)
+    (D : raw₃ V Z i) (s : stage₃ i V Z) (located : SelectedGridWordLocations site o b box s.cut s.words)
+    (rows : ∀ a, D.PurchasedRow j β u inverse kernel cost site phase wave r m o b box U cover V Z i
+      (s.cut a) (s.words a).label (s.words a).B (s.words a).samples (s.words a).H) : supports₃ i V Z s := by
+  intro a W cell mode mask
+  obtain ⟨_,_,original,receipt,_,samplesEq,_⟩ := rows a
+  have geometry := s.geometry a
+  have body : W.body ⊆ W.samples :=
+    (mixedWordBody_subset W.forcing geometry.compact.isClosed geometry.input.2.2.1).trans geometry.sampledBody
+  have sampled : W.samples = physicalGridSourceBody site.atlas site.center site.scale o b cell.1 cell.2 :=
+    samplesEq.trans receipt.samples
+  have physical : ((L₃).chart W.source).symm '' W.samples = tsupport mask := by
+    rw [(located a).1,samplesEq,← receipt.outer]
+    exact receipt.physicalSupport
+  have carried : ((L₃).chart W.source).symm '' W.body ⊆ tsupport mask :=
+    (Set.image_mono body).trans physical.le
+  exact ⟨body,sampled,physical,union_subset ((s.piece j β u a).paid.realSupport.trans carried)
+    ((s.piece j β u a).paid.imagSupport.trans carried)⟩
 
 /-- All three primitive material suppliers retain their purchased rows and
 sampling sets on the same history. The second source uses the zero cubic mean
@@ -473,8 +502,8 @@ theorem CommonGridPrimitiveStages.exists_history_with_purchased_rows
     (primary : ∀ i : Fin 3, vel₃ U i 0) (primaryZero : U.weight.mean = 0) :
     let rows := fun (i : Fin 3) (V Z : Weight) (D : raw₃ V Z i) (s : stage₃ i V Z) ↦
       SelectedGridWordLocations site o b box s.cut s.words ∧
-      ∀ a, D.PurchasedRow j β u inverse kernel cost site phase wave r m o b box U cover V Z i
-        (s.cut a) (s.words a).label (s.words a).B (s.words a).samples (s.words a).H
+      (∀ a, D.PurchasedRow j β u inverse kernel cost site phase wave r m o b box U cover V Z i
+        (s.cut a) (s.words a).label (s.words a).B (s.words a).samples (s.words a).H) ∧ supports₃ i V Z s
     ∃ (s : stage₃ 0 U U) (hs : receipt₃ s) (t : stage₃ 1 (s.output j β u) U) (ht : receipt₃ t),
       ∃ v : stage₃ 2 (s.output j β u) (t.output j β u), receipt₃ v ∧ (t.output j β u).weight.mean = 0 ∧
         rows 0 U U data.first s ∧ rows 1 (s.output j β u) U (data.second s hs).some t ∧
@@ -508,7 +537,10 @@ theorem CommonGridPrimitiveStages.exists_history_with_purchased_rows
   obtain ⟨v,_,hv,_,gv,rv,_⟩ := build 2 B C (data.third s t hs ht).some (fun _ ↦ useB)
     (fun _ ↦ t.uses_source j β u) small fits width cap loss carry (primary 2)
     (fun _ ↦ readB 2 (by decide)) (fun _ ↦ readC)
-  exact ⟨s,hs,t,ht,v,hv,zero,⟨gs,rs⟩,⟨gt,rt⟩,⟨gv,rv⟩⟩
+  have supports := CommonGridMaterialData.purchased_stage_support j β u inverse kernel cost site phase wave r m
+    o b box U cover
+  exact ⟨s,hs,t,ht,v,hv,zero,⟨gs,rs,supports 0 U U data.first s gs rs⟩,
+    ⟨gt,rt,supports 1 B U second t gt rt⟩,⟨gv,rv,supports 2 B C (data.third s t hs ht).some v gv rv⟩⟩
 
 /-- The middle solve supplies its selected words. The final material
 solver sees the realized cubic mean and the unit jets of the same global

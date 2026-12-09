@@ -50,13 +50,13 @@ variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (Str
 /-- The gain and the slow velocity rate belong to the same preselected
 unit inverse. They do not depend on any cell, material phase or h. -/
 def prepaidGridReturn (R : MixedInverseRates) (m d : ℕ) (det : ℝ≥0) : ℝ × ForcingSeedRate :=
-  let buy := exists_purchasedWord_seed_rate (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m d det
+  let buy := exists_purchasedWord_velocity_proportional (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m d det
   (buy.choose,buy.choose_spec.choose)
 
 theorem prepaidGridReturn_spec (R : MixedInverseRates) (m d : ℕ) (det : ℝ≥0) :
     let offer := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m d det
     1 ≤ offer.1 ∧ offer.2.loss = (m+2:ℕ) := by
-  let buy := exists_purchasedWord_seed_rate (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m d det
+  let buy := exists_purchasedWord_velocity_proportional (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m d det
   exact ⟨buy.choose_spec.choose_spec.1,buy.choose_spec.choose_spec.2.1⟩
 
 /-- Prices of the sources and of the three earlier-velocity lists.
@@ -295,6 +295,41 @@ theorem nativeGridFeedbackParameters_spectral_gap (r m : ℕ) (R : Fin 3 → Mix
 /-- The preselected slow return used in the recursive rates is the
 one actually available for the purchased word at any block amplitude
 under the common cap. -/
+theorem prepaidGridReturn_at_cell_proportional (r m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
+    (i : Fin 3) (P : PhysicalFeedbackParameters n r) (L : Site) (width : L.exponent = blockExponent r+2*P.β)
+    (amplitudeCap : L.amplitude ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K)
+    (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) (y : ℝ)
+    (oldKind : D.exponent = blockExponent r ∨ D.exponent = blockExponent r+2*P.β)
+    (baseWidth spread reserve : ℝ) (hs : 0 ≤ spread) (hr : 0 ≤ reserve)
+    (oldWidth : D.exponent = baseWidth ∨ D.exponent = baseWidth+2*spread)
+    (newWidth : y = baseWidth ∨ y = baseWidth+2*spread)
+    (floor : L.amplitude^P.detLoss ≤ (K.det i:ℝ)*D.determinant) :
+    let g := quarticFeedbackBase m d i
+    let offer := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d (K.det i)
+    ∀ raw : (R i).words j β basis D e L.G L.slope L.amplitude (g+3+d),
+    ∀ C K' (paid : D.sourcePlaced j e L.G g d L.slope L.amplitude C K'),
+    let piece := D.purchasedPiece j e L.G g d L.slope L.amplitude C K' raw.openDomain raw.inChart paid
+    ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (a : Fin W.count),
+    W.realField a = piece.paid.mode.realField → W.imagField a = piece.paid.mode.imagField →
+    tab.phase a = materialIntegerPhase D.label D.phase D.wavelength →
+    ∃ fee : ℝ, let v : {t : ℝ // 0 < t} := ⟨Real.sqrt (L.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+    ForcingJet (g+2) v D.domain D.samples (fun x ↦ (fullIntegerVelocityOperators tab e x (some a)).1) fee ∧
+      ForcingJet (g+2) v D.domain D.samples (fun x ↦ (fullIntegerVelocityOperators tab e x (some a)).2) fee ∧
+      fee ≤ D.seed*offer.2.value L.amplitude L.δ (spread+reserve) 1 := by
+  intro g offer
+  let buy := exists_purchasedWord_velocity_proportional (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d (K.det i)
+  have band := prepaid_nativeGrid_band P L.positive L.small (K.determinant i).property floor oldKind
+  have hδ : L.δ = L.amplitude^(blockExponent r+2*P.β) := congrArg (fun t : ℝ ↦ L.amplitude^t) width
+  have bound := (prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K).2.2
+    i L.amplitude L.positive amplitudeCap
+  have gain : offer.1*((L.amplitude^D.exponent)/(Real.sqrt (L.amplitude^D.exponent)*D.determinant)) ≤ 1 :=
+    (mul_le_mul_of_nonneg_left band.2.2.2.2 (zero_le_one.trans buy.choose_spec.choose_spec.1)).trans bound.2
+  exact buy.choose_spec.choose_spec.2.2 D e he L.G
+    (contMDiff_const_rescale L.reference L.smooth (L.scale:ℝ)⁻¹) L.slope L.amplitude L.δ baseWidth
+    spread reserve y L.slope_le L.positive L.small (Real.rpow_pos_of_pos L.positive _) hs hr oldWidth newWidth
+    (hδ.trans_le band.1) band.2.1 band.2.2.1 (by rw [hδ]; exact band.2.2.2.1) gain
+
+/-- Use the original seed receipt with the cell's preselected velocity multiplier. -/
 theorem prepaidGridReturn_at_cell (r m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
     (i : Fin 3) (P : PhysicalFeedbackParameters n r) (L : Site) (width : L.exponent = blockExponent r+2*P.β)
     (amplitudeCap : L.amplitude ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K)
@@ -315,18 +350,11 @@ theorem prepaidGridReturn_at_cell (r m d : ℕ) (R : Fin 3 → MixedInverseRates
     ForcingJet (g+2) v D.domain D.samples (fun x ↦ (fullIntegerVelocityOperators tab e x (some a)).1) fee ∧
       ForcingJet (g+2) v D.domain D.samples (fun x ↦ (fullIntegerVelocityOperators tab e x (some a)).2) fee ∧
       (seed.times offer.2).Pays L.amplitude L.δ (P.β+P.η) (degree+1) fee := by
-  intro g offer
-  let buy := exists_purchasedWord_seed_rate (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d (K.det i)
-  have band := prepaid_nativeGrid_band P L.positive L.small (K.determinant i).property floor oldKind
-  have hδ : L.δ = L.amplitude^(blockExponent r+2*P.β) := congrArg (fun t : ℝ ↦ L.amplitude^t) width
-  have bound := (prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K).2.2
-    i L.amplitude L.positive amplitudeCap
-  have gain : offer.1*((L.amplitude^D.exponent)/(Real.sqrt (L.amplitude^D.exponent)*D.determinant)) ≤ 1 :=
-    (mul_le_mul_of_nonneg_left band.2.2.2.2 (zero_le_one.trans buy.choose_spec.choose_spec.1)).trans bound.2
-  exact buy.choose_spec.choose_spec.2.2 D e he L.G
-    (contMDiff_const_rescale L.reference L.smooth (L.scale:ℝ)⁻¹) L.slope L.amplitude L.δ (blockExponent r)
-    P.β P.η y L.slope_le L.positive L.small (Real.rpow_pos_of_pos L.positive _) P.beta_pos.le P.eta_pos.le oldKind newKind
-    (hδ.trans_le band.1) band.2.1 band.2.2.1 (by rw [hδ]; exact band.2.2.2.1) gain
+  intro g offer raw C K' paid piece W tab a realField imagField phase seed degree seedPaid
+  obtain ⟨fee,re,im,bound⟩ := prepaidGridReturn_at_cell_proportional j β basis r m d R K i P L
+    width amplitudeCap D e he y oldKind (blockExponent r) P.β P.η P.beta_pos.le P.eta_pos.le
+    oldKind newKind floor raw C K' paid W tab a realField imagField phase
+  exact ⟨fee,re,im,seedPaid.mul_slot L.positive (Real.rpow_pos_of_pos L.positive _) re.budget.2.1 bound⟩
 
 /-- Lower the number of derivative rows at exactly the same observation
 width, with the same real field and the same purchased fee. -/
@@ -670,6 +698,7 @@ end ReservedOrder
 #print axioms quarticPacketPrices_of_reserved_components
 #print axioms quarticPacketPrices_of_reserved_grid_stages
 #print axioms prepaidGridReturn_at_cell
+#print axioms prepaidGridReturn_at_cell_proportional
 #print axioms prepaidGridCap_spec
 end CriticalEmbedding.Convergence
 end

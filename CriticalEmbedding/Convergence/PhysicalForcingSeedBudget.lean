@@ -63,6 +63,14 @@ theorem Pays.mul {A B : ForcingSeedRate} {h δ τ x y : ℝ} {a b : ℕ} (hh : 0
   rw [value_times A B hh hδ]
   exact mul_le_mul p.bound q.bound q.nonneg (A.value_nonneg hh.le hδ.le _ _)
 
+theorem Pays.mul_slot {A slot : ForcingSeedRate} {h δ τ seed fee : ℝ} {d : ℕ}
+    (p : A.Pays h δ τ d seed) (hh : 0 < h) (hδ : 0 < δ) (fee0 : 0 ≤ fee)
+    (proportional : fee ≤ seed*slot.value h δ τ 1) :
+    (A.times slot).Pays h δ τ (d+1) fee := by
+  have unit : slot.Pays h δ τ 1 (slot.value h δ τ 1) :=
+    ⟨slot.value_nonneg hh.le hδ.le _ _,le_rfl⟩
+  exact (p.mul hh hδ unit).down fee0 proportional
+
 theorem Pays.add {A B : ForcingSeedRate} {h δ τ x y : ℝ} {d : ℕ}
     (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ)
     (p : A.Pays h δ τ d x) (q : B.Pays h δ τ d y) : (A.plus B).Pays h δ τ d (x+y) := by
@@ -428,21 +436,20 @@ four material derivatives and the measured determinant rate. -/
 def mixedVelocitySeedRate (N depth : ℕ) (phase Ct Cn det : ℝ≥0) : ForcingSeedRate :=
   ⟨(1+(2:ℝ≥0)^N*(4*phase))*((depth+1:ℕ):ℝ≥0)*((Ct+Cn)*det), N⟩
 
-private theorem returned_fee_seed_rate (N depth : ℕ) (phase Ct Cn det : ℝ≥0)
+private theorem returned_fee_seed_bound (N depth : ℕ) (phase Ct Cn det : ℝ≥0)
     {h δ β η x y a μ Δ seed gain phaseSum : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ)
     (hβ : 0 ≤ β) (hη : 0 ≤ η) (old : x = a ∨ x = a+2*β) (next : y = a ∨ y = a+2*β)
     (dw : δ ≤ h^x) (w1 : h^x ≤ 1) (hΔ : 0 < Δ) (floor : δ^(1/2:ℝ) ≤ (det:ℝ)*Δ)
     (hμ : |μ| ≤ 1) (phase0 : 0 ≤ phaseSum) (phasePaid : phaseSum ≤ 4*(phase:ℝ))
-    (gain0 : 0 ≤ gain) (gain1 : gain ≤ 1) {R : ForcingSeedRate} {r : ℕ}
-    (oldSeed : R.Pays h δ (β+η) r seed) :
+    (gain0 : 0 ≤ gain) (gain1 : gain ≤ 1) (seed0 : 0 ≤ seed) :
     let w := h^x
     let p := fun d : Fin (depth+1) ↦ gain^d.val*seed*((|μ| *w*(Ct:ℝ)+(Cn:ℝ))/Δ)
     let fee := (∑ d, (Real.sqrt w)⁻¹*p d)+(2:ℝ)^N*phaseSum*(∑ d, w⁻¹*p d)
     let moved := (max 1 (Real.sqrt (h^y)/Real.sqrt w))^N*fee
-    (R.times (mixedVelocitySeedRate N depth phase Ct Cn det)).Pays h δ (β+η) (r+1) moved := by
+    moved ≤ seed*(mixedVelocitySeedRate N depth phase Ct Cn det).value h δ (β+η) 1 := by
   intro w p fee moved
   have base := forcingSeed_return_velocity_sum N depth hδ dw w1 hΔ det.2 floor Ct.2 Cn.2 hμ phase0
-    oldSeed.nonneg gain gain0 gain1
+    seed0 gain gain0 gain1
   let step := mixedVelocitySeedRate N depth phase Ct Cn det
   have coeff : (1+(2:ℝ)^N*phaseSum)*((depth+1:ℕ):ℝ)*(((Ct:ℝ)+(Cn:ℝ))*(det:ℝ)) ≤ step.coefficient := by
     change _ ≤ (((1+(2:ℝ≥0)^N*(4*phase))*((depth+1:ℕ):ℝ≥0)*((Ct+Cn)*det):ℝ≥0):ℝ)
@@ -452,21 +459,17 @@ private theorem returned_fee_seed_rate (N depth : ℕ) (phase Ct Cn det : ℝ≥
     have hw := Real.rpow_nonneg hh.le x
     have ep : 0 ≤ (|μ| *w*(Ct:ℝ)+(Cn:ℝ))/Δ := div_nonneg
       (add_nonneg (mul_nonneg (mul_nonneg (abs_nonneg _) hw) Ct.2) Cn.2) hΔ.le
-    have p0 (d : Fin (depth+1)) : 0 ≤ p d := mul_nonneg (mul_nonneg (pow_nonneg gain0 _) oldSeed.nonneg) ep
+    have p0 (d : Fin (depth+1)) : 0 ≤ p d := mul_nonneg (mul_nonneg (pow_nonneg gain0 _) seed0) ep
     exact add_nonneg (Finset.sum_nonneg fun d _ ↦ mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)) (p0 d))
       (mul_nonneg (mul_nonneg (by positivity) phase0)
         (Finset.sum_nonneg fun d _ ↦ mul_nonneg (inv_nonneg.mpr hw) (p0 d)))
   have normed : fee ≤ (step.coefficient:ℝ)*δ^(-3/2:ℝ)*seed := base.trans
-    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right coeff (Real.rpow_nonneg hδ.le _)) oldSeed.nonneg)
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right coeff (Real.rpow_nonneg hδ.le _)) seed0)
   have ratio := forcingSeed_width_ratio hh small hβ hη old next N
-  have pay : moved ≤ seed*step.value h δ (β+η) 1 := by
-    apply (mul_le_mul ratio normed fee0 (Real.rpow_nonneg hh.le _)).trans_eq
-    simp only [ForcingSeedRate.value,step,mixedVelocitySeedRate,NNReal.coe_natCast,Nat.cast_one,mul_one]
-    ring
-  have allowance : step.Pays h δ (β+η) 1 (step.value h δ (β+η) 1) :=
-    ⟨step.value_nonneg hh.le hδ.le _ _,le_rfl⟩
-  exact (oldSeed.mul hh hδ allowance).down
-    (mul_nonneg (pow_nonneg (zero_le_one.trans (le_max_left _ _)) _) fee0) pay
+  change moved ≤ seed*step.value h δ (β+η) 1
+  apply (mul_le_mul ratio normed fee0 (Real.rpow_nonneg hh.le _)).trans_eq
+  simp only [ForcingSeedRate.value,step,mixedVelocitySeedRate,NNReal.coe_natCast,Nat.cast_one,mul_one]
+  ring
 
 section Returned
 open CriticalEmbedding.Phase1
@@ -480,7 +483,7 @@ local notation "IM" => 𝓘(ℝ,X)
 /-- From a purchased physical word to a slow jet receipt for each of
 its actual velocity quadratures. All shape, Gram and feedback constants
 are selected before h, the two physical exponents and the incoming seed. -/
-theorem exists_purchasedWord_seed_rate
+theorem exists_purchasedWord_velocity_proportional
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
     (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
     ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
@@ -497,11 +500,10 @@ theorem exists_purchasedWord_seed_rate
       ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
       W.realField i = piece.paid.mode.realField → W.imagField i = piece.paid.mode.imagField →
       tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
-      ∀ (old : ForcingSeedRate) (degree : ℕ), old.Pays h δ (β+η) degree D.seed →
       ∃ fee : ℝ, let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
-      (old.times slot).Pays h δ (β+η) (degree+1) fee := by
+      fee ≤ D.seed*slot.value h δ (β+η) 1 := by
   obtain ⟨gain,Ct,Cn,hgain,hCt,hCn,select⟩ := exists_mixedWord_feedback_forcing_envelopes
     (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis m L R.phase R.phaseJet R.shapeJet R.kernel
     R.rightInverse R.frame R.strength R.immersion R.position R.phase.2 R.phaseJet.2 R.shapeJet.2
@@ -511,7 +513,7 @@ theorem exists_purchasedWord_seed_rate
   let c : ℝ≥0 := ⟨Cn,hCn⟩
   refine ⟨gain,mixedVelocitySeedRate (m+2) L P t c det,hgain,rfl,?_⟩
   intro D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 hΔ floor small
-    raw C K paid piece W tab i hr hi same old degree seed
+    raw C K paid piece W tab i hr hi same
   let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
   let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
   let ratio := gain*(w/((ell:ℝ)*D.determinant))
@@ -543,8 +545,40 @@ theorem exists_purchasedWord_seed_rate
   have gain0 : 0 ≤ ratio := mul_nonneg (zero_le_one.trans hgain) (div_nonneg hw.le (mul_nonneg ell.property.le hΔ.le))
   refine ⟨(max 1 ((v:ℝ)/(ell:ℝ)))^N*fee,re.change_width le_rfl Subset.rfl Subset.rfl,
     im.change_width le_rfl Subset.rfl Subset.rfl,?_⟩
-  exact returned_fee_seed_rate N L P t c det hh h1 hδ hβ hη oldWidth nextWidth dw w1 hΔ floor hμ
-    zero pBound gain0 small seed
+  exact returned_fee_seed_bound N L P t c det hh h1 hδ hβ hη oldWidth nextWidth dw w1 hΔ floor hμ
+    zero pBound gain0 small raw.seed_pos.le
+
+/-- Charge the proportional velocity quote to the incoming seed at its original degree. -/
+theorem exists_purchasedWord_seed_rate
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
+    (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
+    ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
+      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ a β η y : ℝ), |μ| ≤ 1 →
+      ∀ (hh : 0 < h), h ≤ 1 → 0 < δ → 0 ≤ β → 0 ≤ η →
+      (D.exponent = a ∨ D.exponent = a+2*β) → (y = a ∨ y = a+2*β) →
+      let w := h^D.exponent
+      δ ≤ w → w ≤ 1 → 0 < D.determinant → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
+      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
+      ∀ C K (paid : D.sourcePlaced j e G m L μ h C K),
+      let piece := D.purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
+      ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
+      W.realField i = piece.paid.mode.realField → W.imagField i = piece.paid.mode.imagField →
+      tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
+      ∀ (old : ForcingSeedRate) (degree : ℕ), old.Pays h δ (β+η) degree D.seed →
+      ∃ fee : ℝ, let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
+      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
+      (old.times slot).Pays h δ (β+η) (degree+1) fee := by
+  obtain ⟨gain,slot,hgain,loss,velocity⟩ := exists_purchasedWord_velocity_proportional
+    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
+  refine ⟨gain,slot,hgain,loss,?_⟩
+  intro D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 hΔ floor small
+    raw C K paid piece W tab i hr hi phase old degree seed
+  obtain ⟨fee,re,im,bound⟩ := velocity D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth
+    dw w1 hΔ floor small raw C K paid W tab i hr hi phase
+  exact ⟨fee,re,im,seed.mul_slot hh hδ re.budget.2.1 bound⟩
 
 end Returned
 
@@ -1115,6 +1149,7 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
 #print axioms forcingSeed_observed_selected_grid_weight_mass
 #print axioms quarticFoldedSourceRows_prepaid_seed
 #print axioms exists_purchasedWord_seed_rate
+#print axioms exists_purchasedWord_velocity_proportional
 #print axioms forcingSeed_mixed_slot_mass
 #print axioms MixedIntegerWord.withFoldedSeed_input
 #print axioms exists_seed_feedback_parameters

@@ -548,32 +548,14 @@ private theorem MixedStageInput.purchased_native_velocity_between_widths
   have buy := (mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i.castSucc) g₀ d).2.2
   have paid := buy D e he Lₚ.G smooth Lₚ.slope Lₚ.amplitude Lₚ.slope_ne Lₚ.positive
     (S₀.band a).2.2.1 (S₀.band a).2.1 raw
-  let offer := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M)
-    j β basis (R i.castSucc) g₀ d (K.det i.castSucc)
-  let slow := exists_purchasedWord_seed_rate (κ := κ) (ι := ι) (q := q) (M := M)
-    j β basis (R i.castSucc) g₀ d (K.det i.castSucc)
-  have band := prepaid_nativeGrid_band P Lₚ.positive Lₚ.small (K.determinant i.castSucc).property floor oldKind
-  have hδ : Lₚ.δ = Lₚ.amplitude^(blockExponent r+2*P.β) :=
-    congrArg (fun t : ℝ ↦ Lₚ.amplitude^t) width
-  have bound := (prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K).2.2
-    i.castSucc Lₚ.amplitude Lₚ.positive small
-  have gain : offer.1*((Lₚ.amplitude^D.exponent)/(Real.sqrt (Lₚ.amplitude^D.exponent)*D.determinant)) ≤ 1 :=
-    (mul_le_mul_of_nonneg_left band.2.2.2.2 (zero_le_one.trans slow.choose_spec.choose_spec.1)).trans bound.2
-  let fixed := ForcingSeedRate.fixed ⟨D.seed,raw.seed_pos.le⟩
-  have receipt : fixed.Pays Lₚ.amplitude Lₚ.δ (spread+reserve) 0 D.seed :=
-    ForcingSeedRate.fixed_pays raw.seed_pos.le le_rfl
-  obtain ⟨fee,fr,fi,rated⟩ := slow.choose_spec.choose_spec.2.2 D e he Lₚ.G smooth
-    Lₚ.slope Lₚ.amplitude Lₚ.δ baseWidth spread reserve y Lₚ.slope_le Lₚ.positive Lₚ.small
-    (Real.rpow_pos_of_pos Lₚ.positive _) hs hr oldWidth newWidth (hδ.trans_le band.1) band.2.1
-    band.2.2.1 (by rw [hδ]; exact band.2.2.2.1) gain raw rawFee.1 rawFee.2 paid
-    out.weight (tab D.source) a rfl rfl symbol fixed 0 receipt
+  obtain ⟨fee,fr,fi,proportional⟩ := prepaidGridReturn_at_cell_proportional j β basis r m d R K
+    i.castSucc P Lₚ width small D e he y oldKind baseWidth spread reserve hs hr oldWidth newWidth
+    floor raw rawFee.1 rawFee.2 paid out.weight (tab D.source) a rfl rfl symbol
   have hn := quarticFeedback_earlier_order m d i.castSucc k earlier
   have lower {f : X → Op} (b : ForcingJet (g₀+2) v D.domain D.samples f fee) :
       ForcingJet Nₖ v D.domain D.samples f fee :=
     ⟨b.smooth,b.smooth.of_le (by simp),b.budget.2.1,fun t ht ↦ b.budget.2.2 t (ht.trans hn)⟩
-  refine ⟨fee,⟨lower fr,lower fi⟩,rated.bound.trans_eq ?_⟩
-  rw [ForcingSeedRate.value_times fixed slotRate Lₚ.positive (Real.rpow_pos_of_pos Lₚ.positive _) (spread+reserve) 0 1]
-  simp [fixed,ForcingSeedRate.fixed,ForcingSeedRate.value]
+  exact ⟨fee,⟨lower fr,lower fi⟩,proportional⟩
 
 /-- Actual chosen fields of the stage at the next receiving width.
 The source-dependent unit multiplier charges each word proportionally
