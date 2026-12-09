@@ -687,6 +687,30 @@ theorem quarticFoldedSourceRows_neg {S : Type*} [NormedAddCommGroup S] [NormedSp
     simp only [T, quarticFoldedSourceRows, neg_neg, Pi.neg_apply]
     rw [reverse, map_neg, smul_neg]
 
+/-- The opposite orientation keeps the full source price and its actual
+support at every purchased derivative order. -/
+theorem quarticFoldedSourceRows_neg_input {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
+    {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
+    (kc : LiftedWeightCarriers pc Label) (e ob : OpenPartialHomeomorph M X) (m : Label) (i : Fin 3) (mask : X → ℝ)
+    {Ω Z K : Set X} {ell u : ℝ} {N : ℕ}
+    (input : IntegerReturnInput Ω Z K ell N u (quarticFoldedSourceRows j ka kb kc e ob m i mask)) :
+    IntegerReturnInput Ω Z K ell N u (quarticFoldedSourceRows j ka kb kc e ob (-m) i mask) := by
+  let T := quarticFoldedSourceRows j ka kb kc e ob m i mask
+  change IntegerReturnInput Ω Z K ell N u T at input
+  rw [quarticFoldedSourceRows_neg]
+  change IntegerReturnInput Ω Z K ell N u (T.1, -T.2)
+  obtain ⟨sr,si,off,table⟩ := input
+  refine ⟨sr,si.neg,?_,?_⟩
+  · intro y hy outside
+    refine ⟨(off y hy outside).1,?_⟩
+    change -(T.2 y) = 0
+    rw [(off y hy outside).2,neg_zero]
+  · intro p hp z hz
+    refine ⟨(table p hp z hz).1,?_⟩
+    change ell^p * ‖iteratedFDeriv ℝ p (-T.2) z‖ ≤ u
+    simpa only [iteratedFDeriv_neg_apply,norm_neg] using (table p hp z hz).2
+
 /-- Exact binary products of the actual dual input. The trace of the
 symmetric-square quotient is the average of the two ordered readings;
 a source vanishing in every pair of slots therefore kills both rows. -/
@@ -804,6 +828,7 @@ end QuarticReturn
 #print axioms actualWordWeight_uses_source
 #print axioms foldedIntegerSource_neg
 #print axioms quarticFoldedSourceRows_neg
+#print axioms quarticFoldedSourceRows_neg_input
 #print axioms quarticFoldedSourceRows_principal
 #print axioms quartic_actual_feedback_uses_source
 #print axioms quartic_return_preserves_prefix
