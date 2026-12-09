@@ -244,8 +244,9 @@ theorem isClosed_of_energy_chart_closed (S : Set (Sphere×P))
   have coord : pull (a,p)∈{v : EnergyTangentProduct a.val×P | (e v.1,v.2)∈S}ᶜ := by
     change (e (e.symm a),p)∉S
     rwa [e.right_inv inT]
-  have near := cont ((closed a).isOpen_compl.mem_nhds coord)
-  have dom : ∀ᶠ q : Sphere×P in 𝓝 (a,p),q.1∈e.target := continuous_fst.continuousAt (e.open_target.mem_nhds inT)
+  have near : ∀ᶠ q : Sphere×P in 𝓝 (a,p), (e (pull q).1, (pull q).2) ∉ S :=
+    cont ((closed a).isOpen_compl.mem_nhds coord)
+  have dom : ∀ᶠ q : Sphere×P in 𝓝 (a,p),q.1∈e.target := fstAt (e.open_target.mem_nhds inT)
   filter_upwards [near,dom] with q hq hd
   change (e (e.symm q.1),q.2)∉S at hq
   rwa [e.right_inv hd] at hq
