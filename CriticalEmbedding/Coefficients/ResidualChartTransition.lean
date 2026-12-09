@@ -103,7 +103,7 @@ theorem tangent_derivative_zero (same : SameZero F G a) (t : Tangent F a) :
       (R.comp ((totalD H J).comp L)) 0 :=
     R.hasFDerivAt.comp 0 ((derivative H J).comp 0 L.hasFDerivAt)
   have z : HasFDerivAt (fun v : Tangent F a => (transition H J (v,0)).2) 0 0 :=
-    (hasFDerivAt_const 0 (0:Z)).congr_of_eventuallyEq (zero_horizontal H J same)
+    (hasFDerivAt_const (0 : Z) (0 : Tangent F a)).congr_of_eventuallyEq (zero_horizontal H J same)
   exact DFunLike.congr_fun (d.unique z) t
 
 def part : Y →L[ℝ] Z := (normalRead (G := G) (a := a)).comp
