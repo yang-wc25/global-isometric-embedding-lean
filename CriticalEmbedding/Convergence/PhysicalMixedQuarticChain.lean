@@ -12,14 +12,14 @@ open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Correction.IntegerCarriers Smoothing
 
-variable {κ ι J S F Cut M : Type*} {n q : ℕ} [DecidableEq κ] [DecidableEq Cut]
+variable {κ «ι» J S F Cut M : Type*} {n q : ℕ} [DecidableEq κ] [DecidableEq Cut]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,E n)
 local notation "IY" => 𝓘(ℝ,E (criticalDim n))
-local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Word" => MixedIntegerWord κ «ι» S F n q
 local notation "Tensor" => TensorSection (I := IM) (M := M)
 local notation "Row" => κ →₀ ℤ
 
@@ -40,25 +40,25 @@ variable [Fintype J] [DecidableEq J]
 variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
   (basis : Module.Basis J ℝ F)
 
-abbrev MixedInverseRates.words (R : MixedInverseRates) (D : Word) (e : OpenPartialHomeomorph M X)
-    (G : M → Y) (μ h : ℝ) (N : ℕ) := D.Raw j β basis e G μ h R.phase R.phaseJet R.shapeJet R.kernel
+abbrev MixedInverseRates.words (R : MixedInverseRates) («D» : Word) (e : OpenPartialHomeomorph M X)
+    (G : M → Y) (μ h : ℝ) (N : ℕ) := «D».Raw j β basis e G μ h R.phase R.phaseJet R.shapeJet R.kernel
   R.rightInverse R.frame R.strength R.immersion R.position N
 
 /-- This pair is elected from the actual integer inverse at unit source.
 It does not read the physical atlas, the state or the number of words. -/
 def mixedUnitFees [T2Space M] (R : MixedInverseRates) (m L : ℕ) : ℝ × ℝ :=
-  let buy := exists_mixedWord_supplier (κ := κ) (ι := ι) (q := q) (M := M) j β basis m L
+  let buy := exists_mixedWord_supplier (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis m L
     R.phase R.phaseJet R.shapeJet R.kernel R.rightInverse R.frame R.strength R.immersion R.position
     R.phase.2 R.phaseJet.2 R.shapeJet.2 R.kernel.2 R.rightInverse.2 R.frame.2 R.strength.2 R.immersion.2 R.position.2
   (buy.choose,buy.choose_spec.choose)
 
 theorem mixedUnitFees_spec [T2Space M] (R : MixedInverseRates) (m L : ℕ) :
-    let P := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m L
-    1 ≤ P.1 ∧ 0 ≤ P.2 ∧ ∀ (D : Word) (e : OpenPartialHomeomorph M X)
+    let P := mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m L
+    1 ≤ P.1 ∧ 0 ≤ P.2 ∧ ∀ («D» : Word) (e : OpenPartialHomeomorph M X)
       (he : e ∈ maximalAtlas IM ∞ M) (G : M → Y), ContMDiff IM IY ∞ G →
-      ∀ μ h, μ ≠ 0 → 0 < h → 0 < D.determinant → h^D.exponent ≤ 1 →
-      R.words j β basis D e G μ h (m+3+L) → D.sourcePlaced j e G m L μ h P.1 P.2 := by
-  let buy := exists_mixedWord_supplier (κ := κ) (ι := ι) (q := q) (M := M) j β basis m L
+      ∀ μ h, μ ≠ 0 → 0 < h → 0 < «D».determinant → h^«D».exponent ≤ 1 →
+      R.words j β basis «D» e G μ h (m+3+L) → «D».sourcePlaced j e G m L μ h P.1 P.2 := by
+  let buy := exists_mixedWord_supplier (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis m L
     R.phase R.phaseJet R.shapeJet R.kernel R.rightInverse R.frame R.strength R.immersion R.position
     R.phase.2 R.phaseJet.2 R.shapeJet.2 R.kernel.2 R.rightInverse.2 R.frame.2 R.strength.2 R.immersion.2 R.position.2
   exact buy.choose_spec.choose_spec
@@ -77,7 +77,7 @@ def MixedPhysicalWeight.carriers (U : Weight) (φ : κ → X → ℝ) («λ₀»
   LiftedWeightCarriers.integer U.weight U.label φ «λ₀»
 
 def mixedChartSelection (T : SymmetricTensorSection (I := IM) (M := M)) (U V Z : Weight)
-    (φ : ι → κ → X → ℝ) («λ₀» : ι → κ → ℝ) : Fin 3 → SelectedMeanForcing n M ι
+    (φ : «ι» → κ → X → ℝ) («λ₀» : «ι» → κ → ℝ) : Fin 3 → SelectedMeanForcing n M «ι»
   | 0 => .second T U.weight (fun b ↦ WeightCarrierTable.integer U.weight U.label (φ b) («λ₀» b))
   | 1 => .third U.weight V.weight (fun b ↦ WeightCarrierTable.integer U.weight U.label (φ b) («λ₀» b))
       (fun b ↦ WeightCarrierTable.integer V.weight V.label (φ b) («λ₀» b))
@@ -86,23 +86,23 @@ def mixedChartSelection (T : SymmetricTensorSection (I := IM) (M := M)) (U V Z :
       (fun b ↦ WeightCarrierTable.integer Z.weight Z.label (φ b) («λ₀» b))
 
 theorem mixedChartSelection_tensor (T : SymmetricTensorSection (I := IM) (M := M)) (U V Z : Weight)
-    (φ : ι → κ → X → ℝ) («λ₀» : ι → κ → ℝ) (i : Fin 3) :
+    (φ : «ι» → κ → X → ℝ) («λ₀» : «ι» → κ → ℝ) (i : Fin 3) :
     (mixedChartSelection T U V Z φ «λ₀» i).tensor = mixedLowerForcing T U.weight V.weight Z.weight i := by
   fin_cases i <;> rfl
 
 /-- The two quadratures paid by the actual observer. No estimate of
 a demodulated slow amplitude is inferred from these oscillatory bounds. -/
-structure MixedPhysicalWeight.Native (U : Weight) (chart : ι → OpenPartialHomeomorph M X)
-    (obs : ι → Set X) (grade : ℕ) (δ : ℝ) where
-  meanPrice : ι → X → ℝ
-  wordPrice : ι → X → Fin U.weight.count → ℝ
+structure MixedPhysicalWeight.Native (U : Weight) (chart : «ι» → OpenPartialHomeomorph M X)
+    (obs : «ι» → Set X) (grade : ℕ) (δ : ℝ) where
+  meanPrice : «ι» → X → ℝ
+  wordPrice : «ι» → X → Fin U.weight.count → ℝ
   mean : ∀ b z, z ∈ obs b → NativePacketBound (chart b) z grade δ U.weight.mean (meanPrice b z)
   both : ∀ b z, z ∈ obs b → ∀ a,
     NativePacketBound (chart b) z grade δ (U.weight.realField a) (wordPrice b z a) ∧
     NativePacketBound (chart b) z grade δ (U.weight.imagField a) (wordPrice b z a)
 
-def MixedPhysicalWeight.Native.lower {U : Weight} {chart : ι → OpenPartialHomeomorph M X}
-    {obs : ι → Set X} {N d : ℕ} {δ : ℝ} (v : U.Native chart obs N δ) (hd : d ≤ N) :
+def MixedPhysicalWeight.Native.lower {U : Weight} {chart : «ι» → OpenPartialHomeomorph M X}
+    {obs : «ι» → Set X} {N d : ℕ} {δ : ℝ} (v : U.Native chart obs N δ) (hd : d ≤ N) :
     U.Native chart obs d δ where
   meanPrice := v.meanPrice
   wordPrice := v.wordPrice
@@ -111,28 +111,28 @@ def MixedPhysicalWeight.Native.lower {U : Weight} {chart : ι → OpenPartialHom
 
 /-- Folded tests of the two initial covectors, with the actual Jacobians
 in both slots. This is the identity of the physical source of each word. -/
-def MixedIntegerWord.reads (D : Word) (e ob : OpenPartialHomeomorph M X) (mask : X → ℝ)
+def MixedIntegerWord.reads («D» : Word) (e ob : OpenPartialHomeomorph M X) (mask : X → ℝ)
     (source : X → X → X → (Row →₀ ℝ) × (Row →₀ ℝ)) : Prop :=
-  ∀ y ∈ D.domain, e.symm y ∈ ob.source → ∀ a b : X,
+  ∀ y ∈ «D».domain, e.symm y ∈ ob.source → ∀ a b : X,
     let R := (ob : M → X) ∘ (e.symm : X → M)
-    let f := fun u v ↦ foldedIntegerSource (source (fderiv ℝ R y u) (fderiv ℝ R y v) (R y)) D.label
-    integerReturnPrincipal j D.forcing a b y = (mask y : ℂ)*(f a b+f b a)/2
+    let f := fun u v ↦ foldedIntegerSource (source (fderiv ℝ R y u) (fderiv ℝ R y v) (R y)) «D».label
+    integerReturnPrincipal j «D».forcing a b y = (mask y : ℂ)*(f a b+f b a)/2
 
-theorem MixedIntegerWord.reads_of_folded_rows (D : Word) {U V Z : Weight} (e ob : OpenPartialHomeomorph M X)
+theorem MixedIntegerWord.reads_of_folded_rows («D» : Word) {U V Z : Weight} (e ob : OpenPartialHomeomorph M X)
     (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (i : Fin 3) (mask : X → ℝ)
-    (source : D.forcing = quarticFoldedSourceRows j (U.carriers φ «λ₀») (V.carriers φ «λ₀») (Z.carriers φ «λ₀»)
-      e ob D.label i mask) :
-    D.reads j e ob mask (fun u v y ↦ integerQuarticForcingTable (U.carriers φ «λ₀») (V.carriers φ «λ₀»)
+    (source : «D».forcing = quarticFoldedSourceRows j (U.carriers φ «λ₀») (V.carriers φ «λ₀») (Z.carriers φ «λ₀»)
+      e ob «D».label i mask) :
+    «D».reads j e ob mask (fun u v y ↦ integerQuarticForcingTable (U.carriers φ «λ₀») (V.carriers φ «λ₀»)
       (Z.carriers φ «λ₀») ob u v y i) := by
   intro y hy inside u v
   rw [source]
-  exact quarticFoldedSourceRows_principal j _ _ _ e ob D.label i mask y u v
+  exact quarticFoldedSourceRows_principal j _ _ _ e ob «D».label i mask y u v
 
 /-- The support of either returned quadrature meets the first source
 in every sufficiently small observation neighborhood, also at a boundary
 where the value of that source vanishes. -/
-theorem mixedReturn_uses_forcing {N : ℕ} (W : Fin N → Word) (chart : ι → OpenPartialHomeomorph M X)
-    (b : ι) (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (P : QuarticMeanField n M) (modes : Fin N → QuarticModeField n M)
+theorem mixedReturn_uses_forcing {N : ℕ} (W : Fin N → Word) (chart : «ι» → OpenPartialHomeomorph M X)
+    (b : «ι») (φ : κ → X → ℝ) («λ₀» : κ → ℝ) (P : QuarticMeanField n M) (modes : Fin N → QuarticModeField n M)
     (h : ℝ) (source : X → X → X → (Row →₀ ℝ) × (Row →₀ ℝ)) (mask : Fin N → X → ℝ)
     (domainIn : ∀ a, (W a).domain ⊆ (chart (W a).source).target)
     (bodyIn : ∀ a, (W a).body ⊆ (chart (W a).source).target)
@@ -163,13 +163,13 @@ theorem mixedReturn_uses_forcing {N : ℕ} (W : Fin N → Word) (chart : ι → 
 /-- Fix the chart normalization and the physical state once for the
 three nonlinear weights. Each chart has its own reading of every
 material phase of this one state. -/
-structure MixedPhysicalSite (κ ι : Type*) (n : ℕ) (M : Type*) [TopologicalSpace M] [ChartedSpace (E n) M]
+structure MixedPhysicalSite (κ «ι» : Type*) (n : ℕ) (M : Type*) [TopologicalSpace M] [ChartedSpace (E n) M]
     [IsManifold 𝓘(ℝ,E n) ∞ M] where
-  atlas : BufferedScalarAtlas ι n M
-  window : ι → Set M
+  atlas : BufferedScalarAtlas «ι» n M
+  window : «ι» → Set M
   closed : ∀ b, IsClosed (window b)
   inside : ∀ b, window b ⊆ (atlas.chart b).source
-  center : ι → E n
+  center : «ι» → E n
   scale : {r : ℝ // 0 < r}
   smallScale : (scale : ℝ) ≤ 1
   reference : M → E (criticalDim n)
@@ -184,29 +184,29 @@ structure MixedPhysicalSite (κ ι : Type*) (n : ℕ) (M : Type*) [TopologicalSp
   small : amplitude ≤ 1
   exponent_nonneg : 0 ≤ exponent
   exponent_small : exponent ≤ 1/100
-  phase : ι → κ → E n → ℝ
-  wavelength : ι → κ → ℝ
+  phase : «ι» → κ → E n → ℝ
+  wavelength : «ι» → κ → ℝ
 
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 abbrev MixedPhysicalSite.chart (L : Site) := L.atlas.nativeCharts L.center L.scale
 abbrev MixedPhysicalSite.obs (L : Site) := L.atlas.observationSet L.center L.scale
 abbrev MixedPhysicalSite.δ (L : Site) := L.amplitude^L.exponent
 abbrev MixedPhysicalSite.G (L : Site) := (L.scale:ℝ)⁻¹ • L.reference
 abbrev MixedPhysicalSite.σ (L : Site) := (L.scale:ℝ)*L.slope
-abbrev MixedPhysicalSite.transition [Fintype ι] (L : Site) (m : ℕ) :=
+abbrev MixedPhysicalSite.transition [Fintype «ι»] (L : Site) (m : ℕ) :=
   L.atlas.integerPacketTransitionCost L.window L.closed L.inside m
 
-def MixedPhysicalSite.forcing (L : Site) (U V Z : Weight) (i : Fin 3) (b : ι) (u v y : X) :=
+def MixedPhysicalSite.forcing (L : Site) (U V Z : Weight) (i : Fin 3) (b : «ι») (u v y : X) :=
   integerQuarticForcingTable (U.carriers (L.phase b) (L.wavelength b)) (V.carriers (L.phase b) (L.wavelength b))
     (Z.carriers (L.phase b) (L.wavelength b)) (L.chart b) u v y i
 
 def MixedPhysicalSite.uses (L : Site) (U : Weight)
-    (f : ι → X → X → X → (Row →₀ ℝ) × (Row →₀ ℝ)) : Prop :=
+    (f : «ι» → X → X → X → (Row →₀ ℝ) × (Row →₀ ℝ)) : Prop :=
   ∀ b (O : Set X), IsOpen O → O ⊆ (L.chart b).target →
     PhysicalReturnUsesSource (U.carriers (L.phase b) (L.wavelength b)) (L.chart b) O (f b)
 
 structure MixedPrimaryCover (L : Site) (U : Weight) where
-  source : Fin U.weight.count → ι
+  source : Fin U.weight.count → «ι»
   body : Fin U.weight.count → Set X
   primary : Fin U.weight.count → κ
   closed : ∀ a, IsClosed ((L.chart (source a)).symm '' body a)
@@ -230,7 +230,7 @@ structure MixedStageRates where
   meanMovement : ℝ≥0
   meanError : ℝ≥0
 
-variable [Fintype ι] [T2Space M]
+variable [Fintype «ι»] [T2Space M]
 
 /-- Raw inputs for one weight. The last source estimate is at sqrt(w)
 and order m+3+depth, before solving this weight. The two Fourier mean
@@ -250,7 +250,7 @@ structure MixedStageInput (L : Site) (R : MixedInverseRates) (c : MixedStageRate
     L.δ ≤ w ∧ w ≤ 1 ∧ 0 < (words a).determinant ∧ L.δ^(1/2:ℝ) ≤ c.determinant*(words a).determinant ∧
       w/(Real.sqrt w*(words a).determinant) ≤ c.determinant*L.amplitude^c.gap
   depthGain : 3 ≤ c.gap*((depth+1:ℕ):ℝ)
-  smallGain : (mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth).1*
+  smallGain : (mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth).1*
     ((c.determinant:ℝ)*L.amplitude^c.gap) ≤ 1
   reserve : c.cutLoss+((i.val+2:ℕ):ℝ)*cover.loss+c.seedLoss ≤ 1/40
   seedBound : ∀ a, (words a).seed ≤ (c.seed:ℝ)*L.amplitude^(-c.seedLoss)*L.δ^(-3*(i.val:ℝ)/2)
@@ -259,14 +259,14 @@ structure MixedStageInput (L : Site) (R : MixedInverseRates) (c : MixedStageRate
       (c.cut:ℝ)*L.amplitude^(-c.cutLoss)
   meanCount : ℕ
   summands : Fin meanCount → QuarticMeanField n M
-  meanValue : ι → X → ℝ
-  meanError : ι → X → ℕ → ℝ
+  meanValue : «ι» → X → ℝ
+  meanError : «ι» → X → ℕ → ℝ
   meanPosition : ∀ b z, z ∈ L.obs b →
     meanObservationPrice ((finiteNormalMean Finset.univ summands).field ∘ ((L.chart b).symm : X → M)) z m L.δ ≤ meanValue b z
-  meanBook : let fees := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
-    let D := mixedComponentData words j L.chart depth m L.slope L.amplitude fees.1 fees.2 (L.transition m) L.δ meanValue meanError
+  meanBook : let fees := mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
+    let «D» := mixedComponentData words j L.chart depth m L.slope L.amplitude fees.1 fees.2 (L.transition m) L.δ meanValue meanError
     FourierMeanErrorBounds (mixedChartSelection L.demand U V Z L.phase L.wavelength i)
-      D L.chart L.obs L.G L.slope L.δ m Finset.univ summands
+      «D» L.chart L.obs L.G L.slope L.δ m Finset.univ summands
   meanMovement : ∀ b z, z ∈ L.obs b → (Real.sqrt L.amplitude)^(i.succ.val+1)*meanValue b z ≤
     c.meanMovement*(L.amplitude^(((i.succ.val:ℝ)+1)/2-1/40)*L.δ^(-3*(i.succ.val:ℝ)/2))
   meanLast : ∀ b z, z ∈ L.obs b → ∀ k ≤ m, (Real.sqrt L.amplitude)^(i.succ.val+1)*meanError b z k ≤
@@ -274,7 +274,7 @@ structure MixedStageInput (L : Site) (R : MixedInverseRates) (c : MixedStageRate
 
 def mixedChainPrices (L : Site) (R : MixedInverseRates) (c : MixedStageRates) (m depth : ℕ)
     (degree : ℕ) (primaryRate : ℝ) : ℝ × ℝ :=
-  let f := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+  let f := mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
   let B := (c.cut:ℝ)*(1+2*primaryRate)^degree*c.seed
   (c.meanMovement+mixedMovementPrice (L.transition m) c.determinant f.2 m depth*B,
     c.meanError+mixedLastPrice (L.transition m) f.1 c.determinant f.2 m depth*B)
@@ -310,81 +310,81 @@ structure PaidQuarticStage (L : Site) (m : ℕ) (U V Z : Weight) (i : Fin 3) (pr
       (Real.sqrt L.amplitude) L.σ L.amplitude L.δ price.1 price.2)
 
 /-- Native estimates for a fixed mean and both quadratures of each labeled mode. -/
-def MixedPhysicalWeight.nativeOfComponents {N grade : ℕ} {chart : ι → OpenPartialHomeomorph M X}
-    {obs : ι → Set X} {δ : ℝ} (D : QuarticComponentData n ι N) (P : QuarticMeanField n M)
+def MixedPhysicalWeight.nativeOfComponents {N grade : ℕ} {chart : «ι» → OpenPartialHomeomorph M X}
+    {obs : «ι» → Set X} {δ : ℝ} («D» : QuarticComponentData n «ι» N) (P : QuarticMeanField n M)
     (modes : Fin N → QuarticModeField n M) (label : Fin N → Row)
-    (mean : ∀ b z, z ∈ obs b → NativePacketBound (chart b) z grade δ P.field (D.meanValue b z))
+    (mean : ∀ b z, z ∈ obs b → NativePacketBound (chart b) z grade δ P.field («D».meanValue b z))
     (both : ∀ b z, z ∈ obs b → ∀ a,
-      NativePacketBound (chart b) z grade δ (modes a).realField (D.packetValue b z a) ∧
-      NativePacketBound (chart b) z grade δ (modes a).imagField (D.packetValue b z a)) :
-    (⟨QuarticWeight.fromComponents D.wavelength P modes,label⟩ : Weight).Native chart obs grade δ where
-  meanPrice := D.meanValue
-  wordPrice := D.packetValue
+      NativePacketBound (chart b) z grade δ (modes a).realField («D».packetValue b z a) ∧
+      NativePacketBound (chart b) z grade δ (modes a).imagField («D».packetValue b z a)) :
+    (⟨QuarticWeight.fromComponents «D».wavelength P modes,label⟩ : Weight).Native chart obs grade δ where
+  meanPrice := «D».meanValue
+  wordPrice := «D».packetValue
   mean := mean
   both := both
 
 /-- The paid finite sums and component germs give the price of their fixed weight at any quartic slot. -/
 def QuarticComponentData.weightPricesOfComponents {N m : ℕ} {i : Fin 4}
-    {chart : ι → OpenPartialHomeomorph M X} {obs : ι → Set X} {H : Tensor} {Fstar : M → Y}
-    {t σ h δ K E₀ : ℝ} (D : QuarticComponentData n ι N) (P : QuarticMeanField n M)
-    (modes : Fin N → QuarticModeField n M) (mean : D.MeanReady chart obs H Fstar σ δ m P)
-    (mode : ∀ a, D.ModeReady chart obs Fstar σ δ m a (modes a))
+    {chart : «ι» → OpenPartialHomeomorph M X} {obs : «ι» → Set X} {H : Tensor} {Fstar : M → Y}
+    {t σ h δ K E₀ : ℝ} («D» : QuarticComponentData n «ι» N) (P : QuarticMeanField n M)
+    (modes : Fin N → QuarticModeField n M) (mean : «D».MeanReady chart obs H Fstar σ δ m P)
+    (mode : ∀ a, «D».ModeReady chart obs Fstar σ δ m a (modes a))
     (sums : ∀ b z, z ∈ obs b →
-      |t|^(i.val+1)*(D.meanValue b z+∑ a, D.packetValue b z a) ≤
+      |t|^(i.val+1)*(«D».meanValue b z+∑ a, «D».packetValue b z a) ≤
         K*(h^(((i.val:ℝ)+1)/2-1/40)*δ^(-3*(i.val:ℝ)/2)) ∧
-      ∀ k ≤ m, |t|^(i.val+1)*(D.meanError b z k+∑ a, D.packetError b z k a) ≤ E₀*h^(2+1/8:ℝ))
-    (b : ι) (z : X) (hz : z ∈ obs b) :
-    QuarticWeightPrices i H (QuarticWeight.fromComponents D.wavelength P modes) Fstar (chart b) z m t σ h δ K E₀ where
-  meanPrice := D.meanValue b z
-  packetPrice := D.packetValue b z
-  errorPrice := fun k ↦ D.meanError b z k+∑ a, D.packetError b z k a
+      ∀ k ≤ m, |t|^(i.val+1)*(«D».meanError b z k+∑ a, «D».packetError b z k a) ≤ E₀*h^(2+1/8:ℝ))
+    (b : «ι») (z : X) (hz : z ∈ obs b) :
+    QuarticWeightPrices i H (QuarticWeight.fromComponents «D».wavelength P modes) Fstar (chart b) z m t σ h δ K E₀ where
+  meanPrice := «D».meanValue b z
+  packetPrice := «D».packetValue b z
+  errorPrice := fun k ↦ «D».meanError b z k+∑ a, «D».packetError b z k a
   mean := (mean b z hz).1
   packet := fun a ↦ (mode a b z hz).1
   degree := (sums b z hz).1
   error := (sums b z hz).2
-  slot := fun k hk u v ↦ ⟨quarticWeightSlot_of_componentGerms D b H Fstar (chart b) σ δ u v z k P modes
+  slot := fun k hk u v ↦ ⟨quarticWeightSlot_of_componentGerms «D» b H Fstar (chart b) σ δ u v z k P modes
     ((mean b z hz).2 k hk u v).some (fun a ↦ ((mode a b z hz).2 k hk u v).some)⟩
 
 /-- Assemble a fixed mean and labeled modes using their actual germs and the
 two finite price sums. The imaginary estimate is on the same mode as the real one. -/
 def PaidQuarticStage.ofComponents {L : Site} {m N : ℕ} {U V Z : Weight} {i : Fin 3} {price : ℝ × ℝ}
-    (D : QuarticComponentData n ι N) (P : QuarticMeanField n M) (modes : Fin N → QuarticModeField n M)
+    («D» : QuarticComponentData n «ι» N) (P : QuarticMeanField n M) (modes : Fin N → QuarticModeField n M)
     (label : Fin N → Row)
-    (mean : D.MeanReady L.chart L.obs (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
+    (mean : «D».MeanReady L.chart L.obs (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
       L.reference L.σ L.δ m P)
-    (mode : ∀ a, D.ModeReady L.chart L.obs L.reference L.σ L.δ m a (modes a))
+    (mode : ∀ a, «D».ModeReady L.chart L.obs L.reference L.σ L.δ m a (modes a))
     (imag : ∀ a b z, z ∈ L.obs b →
-      NativePacketBound (L.chart b) z (m+2) L.δ (modes a).imagField (D.packetValue b z a))
-    (uses : L.uses ⟨QuarticWeight.fromComponents D.wavelength P modes,label⟩ (L.forcing U V Z i))
+      NativePacketBound (L.chart b) z (m+2) L.δ (modes a).imagField («D».packetValue b z a))
+    (uses : L.uses ⟨QuarticWeight.fromComponents «D».wavelength P modes,label⟩ (L.forcing U V Z i))
     (sums : (1 ≤ i.val → L.uses V (L.forcing U U U 0)) →
       (2 ≤ i.val → L.uses Z (L.forcing U V U 1)) → ∀ b z, z ∈ L.obs b →
-      |Real.sqrt L.amplitude|^(i.succ.val+1)*(D.meanValue b z+∑ a, D.packetValue b z a) ≤
+      |Real.sqrt L.amplitude|^(i.succ.val+1)*(«D».meanValue b z+∑ a, «D».packetValue b z a) ≤
         price.1*(L.amplitude^(((i.succ.val:ℝ)+1)/2-1/40)*L.δ^(-3*(i.succ.val:ℝ)/2)) ∧
-      ∀ k ≤ m, |Real.sqrt L.amplitude|^(i.succ.val+1)*(D.meanError b z k+∑ a, D.packetError b z k a) ≤
+      ∀ k ≤ m, |Real.sqrt L.amplitude|^(i.succ.val+1)*(«D».meanError b z k+∑ a, «D».packetError b z k a) ≤
         price.2*L.amplitude^(2+1/8:ℝ)) : PaidQuarticStage L m U V Z i price where
-  output := ⟨QuarticWeight.fromComponents D.wavelength P modes,label⟩
-  native := MixedPhysicalWeight.nativeOfComponents D P modes label (fun b z hz ↦ (mean b z hz).1)
+  output := ⟨QuarticWeight.fromComponents «D».wavelength P modes,label⟩
+  native := MixedPhysicalWeight.nativeOfComponents «D» P modes label (fun b z hz ↦ (mean b z hz).1)
     (fun b z hz a ↦ ⟨(mode a b z hz).1,imag a b z hz⟩)
   usesSource := uses
   weightPrices := fun priorB priorC b z hz ↦
-    ⟨D.weightPricesOfComponents (i := i.succ) P modes mean mode (sums priorB priorC) b z hz⟩
+    ⟨«D».weightPricesOfComponents (i := i.succ) P modes mean mode (sums priorB priorC) b z hz⟩
 
 namespace MixedStageInput
-variable {L : MixedPhysicalSite κ ι n M} {R : MixedInverseRates} {c : MixedStageRates} {m depth : ℕ}
+variable {L : MixedPhysicalSite κ «ι» n M} {R : MixedInverseRates} {c : MixedStageRates} {m depth : ℕ}
   {U V Z : MixedPhysicalWeight κ n M}
   {i : Fin 3} {cover : MixedPrimaryCover L U}
 variable (S₀ : MixedStageInput (Cut := Cut) (q := q) j β basis L R c m depth U V Z i cover)
-local notation "fees" => mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+local notation "fees" => mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
 
 def piece (a : Fin S₀.count) : PhysicalReturnWordPiece S q L.G (L.chart (S₀.words a).source)
     (S₀.words a).label (S₀.words a).phase (S₀.words a).wavelength :=
-  let D := S₀.words a
+  let «D» := S₀.words a
   let geom := S₀.geometry a
-  let buy := (mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth).2.2
-  let paid := buy D (L.chart D.source) (nativeChart_mem_maximalAtlas (L.atlas.smoothChart _) _ _) L.G
+  let buy := (mixedUnitFees_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth).2.2
+  let paid := buy «D» (L.chart «D».source) (nativeChart_mem_maximalAtlas (L.atlas.smoothChart _) _ _) L.G
     (contMDiff_const_rescale L.reference L.smooth (L.scale:ℝ)⁻¹) L.slope L.amplitude L.slope_ne L.positive
     (S₀.band a).2.2.1 (S₀.band a).2.1 geom
-  D.purchasedPiece j (L.chart D.source) L.G m depth L.slope L.amplitude fees.1 fees.2 geom.openDomain geom.inChart paid
+  «D».purchasedPiece j (L.chart «D».source) L.G m depth L.slope L.amplitude fees.1 fees.2 geom.openDomain geom.inChart paid
 
 def output : Weight :=
   ⟨QuarticWeight.fromComponents (fun a ↦ L.amplitude^(S₀.words a).exponent) (finiteNormalMean Finset.univ S₀.summands)
@@ -419,23 +419,23 @@ theorem paidMean :
     L.slope_ne (Real.rpow_nonneg L.positive.le _) m Finset.univ S₀.summands S₀.meanPosition S₀.meanBook
 
 theorem paidModes (a : Fin S₀.count) :
-    let D := S₀.data j β basis
+    let «D» := S₀.data j β basis
     let word := S₀.piece j β basis a
-    D.ModeReady L.chart L.obs L.reference L.σ L.δ m a word.paid.mode ∧ ∀ b z, z ∈ L.obs b →
-      NativePacketBound (L.chart b) z (m+2) L.δ word.paid.mode.realField (D.packetValue b z a) ∧
-      NativePacketBound (L.chart b) z (m+2) L.δ word.paid.mode.imagField (D.packetValue b z a) := by
-  let D := S₀.words a
-  have E := mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+    «D».ModeReady L.chart L.obs L.reference L.σ L.δ m a word.paid.mode ∧ ∀ b z, z ∈ L.obs b →
+      NativePacketBound (L.chart b) z (m+2) L.δ word.paid.mode.realField («D».packetValue b z a) ∧
+      NativePacketBound (L.chart b) z (m+2) L.δ word.paid.mode.imagField («D».packetValue b z a) := by
+  let «D» := S₀.words a
+  have E := mixedUnitFees_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
   have cc : 0 ≤ fees.1 := zero_le_one.trans E.1
   have kk : 0 ≤ fees.2 := E.2.1
-  have hw : 0 < L.amplitude^D.exponent := Real.rpow_pos_of_pos L.positive _
-  have hd : 0 < D.determinant := (S₀.band a).2.2.1
-  have hs : 0 ≤ D.seed := (S₀.geometry a).seed_pos.le
-  have hvel : 0 ≤ D.velocity depth L.slope L.amplitude fees.1 fees.2 := by
+  have hw : 0 < L.amplitude^«D».exponent := Real.rpow_pos_of_pos L.positive _
+  have hd : 0 < «D».determinant := (S₀.band a).2.2.1
+  have hs : 0 ≤ «D».seed := (S₀.geometry a).seed_pos.le
+  have hvel : 0 ≤ «D».velocity depth L.slope L.amplitude fees.1 fees.2 := by
     dsimp [MixedIntegerWord.velocity,integerReturnRawVelocity]; positivity
-  have herr : 0 ≤ D.error depth L.amplitude fees.1 fees.2 := by
+  have herr : 0 ≤ «D».error depth L.amplitude fees.1 fees.2 := by
     dsimp [MixedIntegerWord.error,integerReturnRawError]; positivity
-  have paid := E.2.2 D (L.chart D.source) (nativeChart_mem_maximalAtlas (L.atlas.smoothChart _) _ _) L.G
+  have paid := E.2.2 «D» (L.chart «D».source) (nativeChart_mem_maximalAtlas (L.atlas.smoothChart _) _ _) L.G
     (contMDiff_const_rescale L.reference L.smooth (L.scale:ℝ)⁻¹) L.slope L.amplitude L.slope_ne L.positive hd
     (S₀.band a).2.1 (S₀.geometry a)
   exact mixedPurchasedPiece_ready S₀.words j L.atlas L.window L.closed L.inside L.center L.scale L.smallScale
@@ -452,7 +452,7 @@ def native : (S₀.output j β basis).Native L.chart L.obs (m+2) L.δ where
   mean := fun b z hz ↦ (S₀.paidMean j β basis b z hz).1
   both := fun b z hz a ↦ (S₀.paidModes j β basis a).2 b z hz
 
-theorem seedSum (b : ι) (z : X) (hz : z ∈ L.obs b)
+theorem seedSum (b : «ι») (z : X) (hz : z ∈ L.obs b)
     (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
     (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1)) :
     let active := activeIntegerPacketModes L.chart (fun a ↦ (S₀.words a).source) (fun a ↦ (S₀.words a).body) b z
@@ -502,18 +502,18 @@ theorem seedSum (b : ι) (z : X) (hz : z ∈ L.obs b)
 def paidStage : PaidQuarticStage L m U V Z i
     (mixedChainPrices (q := q) j β basis L R c m depth (i.val+2) cover.countRate) := by
   classical
-  let D := S₀.data j β basis
+  let «D» := S₀.data j β basis
   let H := mixedLowerForcing L.demand U.weight V.weight Z.weight i
   let P := finiteNormalMean Finset.univ S₀.summands
   let modes := fun a ↦ (S₀.piece j β basis a).paid.mode
-  have physicalMean := QuarticComponentData.MeanReady.of_normalized_reference D L.chart L.obs H L.scale L.reference
+  have physicalMean := QuarticComponentData.MeanReady.of_normalized_reference «D» L.chart L.obs H L.scale L.reference
     L.smooth L.slope L.δ m P (S₀.paidMean j β basis)
   refine PaidQuarticStage.ofComponents (L := L) (U := U) (V := V) (Z := Z) (i := i)
-    D P modes (fun a ↦ (S₀.words a).label) physicalMean
+    «D» P modes (fun a ↦ (S₀.words a).label) physicalMean
     (fun a ↦ (S₀.paidModes j β basis a).1) (fun a b z hz ↦ ((S₀.paidModes j β basis a).2 b z hz).2)
     (S₀.uses_source j β basis) ?_
   intro priorB priorC b z hz
-  have E := mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+  have E := mixedUnitFees_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
   have C₀ : 0 ≤ fees.1 := zero_le_one.trans E.1
   have K₀ : 0 ≤ fees.2 := E.2.1
   have hT : 0 ≤ L.transition m := zero_le_one.trans (L.atlas.integerPacketTransitionCost_spec L.window L.closed L.inside m).1
@@ -539,7 +539,7 @@ def paidStage : PaidQuarticStage L m U V Z i
 weight, including the physical reference rescaling. Only previously
 realized source-use statements occur on the right of the recursion. -/
 theorem weightPrices (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
-    (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1)) (b : ι) (z : X) (hz : z ∈ L.obs b) :
+    (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1)) (b : «ι») (z : X) (hz : z ∈ L.obs b) :
     let prices := mixedChainPrices (q := q) j β basis L R c m depth (i.val+2) cover.countRate
     Nonempty (QuarticWeightPrices i.succ (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
       (S₀.output j β basis).weight L.reference (L.chart b) z m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ prices.1 prices.2) :=
@@ -621,55 +621,55 @@ theorem exists_quarticPackets_of_mixedStages (L : Site) (m d : ℕ) (block : Tra
   obtain ⟨fourth⟩ := fourthData second third (previous 2)
     (B.native.lower (quarticFeedback_earlier_order m d 0 2 (by decide)))
     (C.native.lower (quarticFeedback_earlier_order m d 1 2 (by decide)))
-  let D := fourth.paidStage j β basis
+  let «D» := fourth.paidStage j β basis
   let price := fun i : Fin 3 ↦ mixedChainPrices (q := q) j β basis L (R i) (rates i)
     (quarticFeedbackBase m d i) d (i.val+2) cover.countRate
-  refine ⟨QuarticPacketFamily.ofWeights ![U.weight,B.output.weight,C.output.weight,D.output.weight],rfl,?_⟩
-  exact quarticPacketPrices_of_paidStages L m d block U price B C D K₀ E₀ primaryPrice
+  refine ⟨QuarticPacketFamily.ofWeights ![U.weight,B.output.weight,C.output.weight,«D».output.weight],rfl,?_⟩
+  exact quarticPacketPrices_of_paidStages L m d block U price B C «D» K₀ E₀ primaryPrice
     K E₀' pos baseK baseE budget mixedCap
 
 /-- Reuse geometry that was priced before the incoming rows were
 selected. The zero input in this copy is the canonical zero test of
 that geometry and contributes no cost to the actual solve. -/
-def MixedIntegerWord.blank (D : Word) : Word := {D with forcing := (0,0)}
+def MixedIntegerWord.blank («D» : Word) : Word := {«D» with forcing := (0,0)}
 
 /-- The raw geometry and the actual folded slow velocity tables imply
 the complete input for the integer inverse on the very same word.
 The scalar allowance checks the finite resonance sum for both signs. -/
-theorem MixedInverseRates.words_of_folded_tables (R : MixedInverseRates) (D : Word) (L : Site)
-    (ob : ι) (U V Z : Weight) (stage : Fin 3) (N : ℕ) (mask : X → ℝ) (patch : Set X)
-    (openPatch : IsOpen patch) (hwidth : L.amplitude^D.exponent ≤ 1)
-    (geom : R.words j β basis D.blank (L.chart D.source) L.G L.slope L.amplitude N)
-    (source : D.forcing = quarticFoldedSourceRows j (U.carriers (L.phase ob) (L.wavelength ob))
+theorem MixedInverseRates.words_of_folded_tables (R : MixedInverseRates) («D» : Word) (L : Site)
+    (ob : «ι») (U V Z : Weight) (stage : Fin 3) (N : ℕ) (mask : X → ℝ) (patch : Set X)
+    (openPatch : IsOpen patch) (hwidth : L.amplitude^«D».exponent ≤ 1)
+    (geom : R.words j β basis «D».blank (L.chart «D».source) L.G L.slope L.amplitude N)
+    (source : «D».forcing = quarticFoldedSourceRows j (U.carriers (L.phase ob) (L.wavelength ob))
       (V.carriers (L.phase ob) (L.wavelength ob)) (Z.carriers (L.phase ob) (L.wavelength ob))
-      (L.chart D.source) (L.chart ob) D.label stage mask)
+      (L.chart «D».source) (L.chart ob) «D».label stage mask)
     (a : Option (Fin U.weight.count) → ℝ) (b : Option (Fin V.weight.count) → ℝ) (c : Option (Fin Z.weight.count) → ℝ)
     (T P : ℝ) (hT : 0 ≤ T) :
-    let ell : {t : ℝ // 0 < t} := ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
-    let transition := (L.chart ob : M → X) ∘ ((L.chart D.source).symm : X → M)
+    let ell : {t : ℝ // 0 < t} := ⟨Real.sqrt (L.amplitude^«D».exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+    let transition := (L.chart ob : M → X) ∘ ((L.chart «D».source).symm : X → M)
     let ku := U.carriers (L.phase ob) (L.wavelength ob)
     let kv := V.carriers (L.phase ob) (L.wavelength ob)
     let kz := Z.carriers (L.phase ob) (L.wavelength ob)
     let Q := quarticSourcePrice ku kv kz N a b c
-    ForcingJet N ell D.domain D.samples mask P → (∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) →
-    ContDiffOn ℝ ∞ transition D.domain → MapsTo transition D.domain patch →
-    (∀ y ∈ D.samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k transition y‖ ≤ T^k) →
+    ForcingJet N ell «D».domain «D».samples mask P → (∀ y ∈ «D».domain, y ∉ «D».outerBody → mask y = 0) →
+    ContDiffOn ℝ ∞ transition «D».domain → MapsTo transition «D».domain patch →
+    (∀ y ∈ «D».samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k transition y‖ ≤ T^k) →
     FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label (L.phase ob) (L.wavelength ob))
-      (L.chart ob) N ell patch (transition '' D.samples) a →
+      (L.chart ob) N ell patch (transition '' «D».samples) a →
     (1 ≤ stage.val → FullVelocityJetTable (WeightCarrierTable.integer V.weight V.label (L.phase ob) (L.wavelength ob))
-      (L.chart ob) N ell patch (transition '' D.samples) b) →
+      (L.chart ob) N ell patch (transition '' «D».samples) b) →
     (2 ≤ stage.val → FullVelocityJetTable (WeightCarrierTable.integer Z.weight Z.label (L.phase ob) (L.wavelength ob))
-      (L.chart ob) N ell patch (transition '' D.samples) c) →
-    2^N*P*(‖integerFeedbackStressRead j‖*(forcingTransitionPrice T N*(Q D.label stage+Q (-D.label) stage))) ≤ D.seed →
-    R.words j β basis D (L.chart D.source) L.G L.slope L.amplitude N := by
+      (L.chart ob) N ell patch (transition '' «D».samples) c) →
+    2^N*P*(‖integerFeedbackStressRead j‖*(forcingTransitionPrice T N*(Q «D».label stage+Q (-«D».label) stage))) ≤ «D».seed →
+    R.words j β basis «D» (L.chart «D».source) L.G L.slope L.amplitude N := by
   intro ell transition ku kv kz Q cut off reg maps jets first second third canPay
   have one : (ell:ℝ) ≤ 1 := by
-    change Real.sqrt (L.amplitude^D.exponent) ≤ 1
+    change Real.sqrt (L.amplitude^«D».exponent) ≤ 1
     simpa using Real.sqrt_le_sqrt hwidth
-  have raw := quarticFoldedSourceRows_input j ku kv kz (L.chart D.source) (L.chart ob) D.label stage mask
-    N ell one patch D.domain D.samples D.outerBody openPatch geom.openDomain geom.sample a b c T P hT cut off
+  have raw := quarticFoldedSourceRows_input j ku kv kz (L.chart «D».source) (L.chart ob) «D».label stage mask
+    N ell one patch «D».domain «D».samples «D».outerBody openPatch geom.openDomain geom.sample a b c T P hT cut off
     reg maps jets first second third
-  have incoming : IntegerReturnInput D.domain D.samples D.outerBody ell N D.seed D.forcing := by
+  have incoming : IntegerReturnInput «D».domain «D».samples «D».outerBody ell N «D».seed «D».forcing := by
     rw [source]
     exact ⟨raw.1,raw.2.1,raw.2.2.1,fun k hk y hy ↦
       ⟨(raw.2.2.2 k hk y hy).1.trans canPay,(raw.2.2.2 k hk y hy).2.trans canPay⟩⟩
@@ -687,7 +687,7 @@ theorem mixedChain_uniform_prices (L : Site) (m d : ℕ) (rates : Fin 3 → Mixe
   intro prices K E₀'
   have pos (i : Fin 3) : 0 ≤ (prices i).1 ∧ 0 ≤ (prices i).2 := by
     let grade := quarticFeedbackBase m d i
-    have params := mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) grade d
+    have params := mixedUnitFees_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis (R i) grade d
     have C₀ := zero_le_one.trans params.1
     have K₁ := params.2.1
     have atlas : 0 ≤ L.transition grade := zero_le_one.trans
@@ -705,9 +705,9 @@ theorem mixedChain_uniform_prices (L : Site) (m d : ℕ) (rates : Fin 3 → Mixe
     (Finset.single_le_sum (fun a _ ↦ (pos a).2) (Finset.mem_univ i)).trans
     (le_add_of_nonneg_left (le_max_left _ _))⟩
 
-theorem MixedInverseRates.words_lower (R : MixedInverseRates) {D : Word} {e : OpenPartialHomeomorph M X}
-    {G : M → Y} {μ h : ℝ} {g N : ℕ} (below : g ≤ N) (raw : R.words j β basis D e G μ h N) :
-    R.words j β basis D e G μ h g :=
+theorem MixedInverseRates.words_lower (R : MixedInverseRates) {«D» : Word} {e : OpenPartialHomeomorph M X}
+    {G : M → Y} {μ h : ℝ} {g N : ℕ} (below : g ≤ N) (raw : R.words j β basis «D» e G μ h N) :
+    R.words j β basis «D» e G μ h g :=
   MixedIntegerWord.Raw.forcingOrder raw below
 
 /-- Elect all feedback and slow-envelope coefficients before the physical
@@ -715,19 +715,19 @@ word and its forcing. The genuine finite row recursion supplies every
 incoming stress. The result exposes the two separate costs for each
 actual envelope, down through the last pass, at the full output order. -/
 theorem exists_mixed_feedback_envelope_table (R : MixedInverseRates) (m d : ℕ) :
-    ∃ C Ct Cn : ℝ, 1 ≤ C ∧ 0 ≤ Ct ∧ 0 ≤ Cn ∧ ∀ (D : Word) (e : OpenPartialHomeomorph M X),
+    ∃ C Ct Cn : ℝ, 1 ≤ C ∧ 0 ≤ Ct ∧ 0 ≤ Cn ∧ ∀ («D» : Word) (e : OpenPartialHomeomorph M X),
       e ∈ maximalAtlas IM ∞ M → ∀ G : M → Y, ContMDiff IM IY ∞ G →
-      ∀ (μ h : ℝ) (hh : 0 < h), 0 < D.determinant → h^D.exponent ≤ 1 →
-      R.words j β basis D e G μ h (m+3+d) →
-      let w := h^D.exponent
-      let ell : {t : ℝ // 0 < t} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh D.exponent)⟩
-      let geo := D.geometry j e G μ h
-      let gain := C*(w/((ell:ℝ)*D.determinant))
+      ∀ (μ h : ℝ) (hh : 0 < h), 0 < «D».determinant → h^«D».exponent ≤ 1 →
+      R.words j β basis «D» e G μ h (m+3+d) →
+      let w := h^«D».exponent
+      let ell : {t : ℝ // 0 < t} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh «D».exponent)⟩
+      let geo := «D».geometry j e G μ h
+      let gain := C*(w/((ell:ℝ)*«D».determinant))
       ∀ a : Fin (d+1),
-        let pq := geo.envelopes D.forcing a.val
-        let E₀ := (gain^a.val*D.seed)*((|μ| *w*Ct+Cn)/D.determinant)
-        ForcingEnvelopePrices (m+2) ell D.domain D.samples w pq.1 pq.2 (w⁻¹*E₀) ((ell:ℝ)⁻¹*E₀) := by
-  exact exists_mixedWord_feedback_forcing_envelopes (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d
+        let pq := geo.envelopes «D».forcing a.val
+        let E₀ := (gain^a.val*«D».seed)*((|μ| *w*Ct+Cn)/«D».determinant)
+        ForcingEnvelopePrices (m+2) ell «D».domain «D».samples w pq.1 pq.2 (w⁻¹*E₀) ((ell:ℝ)⁻¹*E₀) := by
+  exact exists_mixedWord_feedback_forcing_envelopes (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis m d
     R.phase R.phaseJet R.shapeJet R.kernel R.rightInverse R.frame R.strength R.immersion R.position
     R.phase.2 R.phaseJet.2 R.shapeJet.2 R.kernel.2 R.rightInverse.2 R.frame.2 R.strength.2 R.immersion.2 R.position.2
 
