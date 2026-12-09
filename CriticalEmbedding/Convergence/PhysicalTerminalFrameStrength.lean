@@ -15,7 +15,14 @@ open Installation.DonorGramJets (nativeScale)
 open Smoothing NewBatch09 CriticalEmbedding.Phase1 Correction.Phase1
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 120000
+set_option backward.isDefEq.respectTransparency false
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance ptfsFirstNorm {n k : ℕ} : NormedAddCommGroup (E n →L[ℝ] E k) := inferInstance
+private local instance ptfsFirstSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E k) := inferInstance
+private local instance ptfsSecondNorm {n k : ℕ} : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance ptfsSecondSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E k) := inferInstance
 
 variable {n k q : ℕ}
 local notation "X" => E n
@@ -268,12 +275,13 @@ theorem terminal_model_jet_of_full_normal {J : ℕ} {K U : Set X} {p : ShapePric
   have raw := ((history.nativeOldSmooth.add disp).fderiv_of_isOpen history.valid.openDomain
     (m := ∞) (by simp)).fderiv_of_isOpen history.valid.openDomain (m := ∞) (by simp)
   have regular : ContDiffOn ℝ J (fun y ↦ readTensor (terminalCarrierReader w f y)
-      (fderiv ℝ (fderiv ℝ (w.old+w.Z)) y)) w.domain :=
-    ((ContinuousLinearMap.compL ℝ X Y Q).contDiff.comp_contDiffOn reader.1).clm_comp
-      (raw.of_le (by simp))
+      (fderiv ℝ (fderiv ℝ (w.old+w.Z)) y)) w.domain := by
+    have raw' : ContDiffOn ℝ J (fderiv ℝ (fderiv ℝ (w.old + w.Z))) w.domain := raw.of_le (by simp)
+    exact ((ContinuousLinearMap.compL ℝ X Y Q).contDiff.comp_contDiffOn reader.1).clm_comp raw'
   refine ⟨((regular.const_smul w.μ⁻¹).sub residual.1).congr ?_,localModel.2⟩
   intro y _
   change terminalShapeModel w f y = _ - (_ - terminalShapeModel w f y)
+  ext a b
   exact (sub_sub_cancel _ _).symm
 
 /-- Physical fields from the preceding stage, at its actual width and on the
@@ -297,7 +305,7 @@ theorem TerminalOldOperatorMaterials.of_performed_fields {J : ℕ} {K Ω : Set X
   have width : (w.scale : ℝ) ≤ history.previousWidth := (div_le_one history.previousWidth.property).mp (by
     rw [← history.ratio]
     exact history.valid.t_le)
-  have pull {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {value : X → V} {price : ℝ≥0}
+  have pull {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {value : X → V} {price : ℝ≥0}
       (receipt : PerformedTerminalField J Ω w history.previousWidth value price) :
       ContDiffOn ℝ ∞ value w.domain ∧ JetBudget J nativeScale w.domain w.observations value price := by
     obtain ⟨field,smooth,same,paid⟩ := receipt
@@ -765,7 +773,8 @@ private theorem exists_source_geometry_of_smoothed_rows
     (hessian := fun k hk x hx ↦ hess k (hk.trans order) x hx)
   have fits : (K₀/w.C ^ 2+KC*(w.eOld+w.t+w.μ))+Smodel ≤ Rold := by
     rw [sameC]
-    exact add_le_add_right (add_le_add_left (mul_le_mul_of_nonneg_left budget hKC.le) _) _
+    dsimp only [Rold]
+    linarith [mul_le_mul_of_nonneg_left budget hKC.le]
   have inputs : PhysicalReferenceRowMaterials b w.μ (native F) (terminalCarrierFrame w f) strength Ω N
       Hf F₀ E₀ V Rold := by
     dsimp only [native]
@@ -931,16 +940,19 @@ theorem terminal_native_normal_eq_of_installed_position (atlas : BufferedScalarA
     EqOn (nativeSecondFormArray (nativeReferenceMap atlas c s F i)) (nativeSecondFormArray u) O := by
   let ref := nativeReferenceMap atlas c s F i
   let fc := nativePosition (F ∘ ((atlas.chart i).symm : X → M)) (c i) s
-  have centered : fc = ref - fun _ ↦ (s:ℝ)⁻¹ • F ((atlas.chart i).symm (c i)) := by
+  have centered : fc = fun y ↦ ref y - (s:ℝ)⁻¹ • F ((atlas.chart i).symm (c i)) := by
     funext y
     exact smul_sub (s:ℝ)⁻¹ _ _
   have df : fderiv ℝ fc = fderiv ℝ ref := by funext y; rw [centered,fderiv_sub_const]
   have du : fderiv ℝ (fun y ↦ u y-offset) = fderiv ℝ u := by funext y; rw [fderiv_sub_const]
   intro y hy
   have germ : fc =ᶠ[𝓝 y] (fun t ↦ u t-offset) := installed.eventuallyEq_of_mem (opened.mem_nhds hy)
-  have d₁ : fderiv ℝ ref y = fderiv ℝ u y := by simpa only [df,du] using germ.fderiv_eq
+  have d₁ : fderiv ℝ ref y = fderiv ℝ u y := by
+    have h := germ.fderiv_eq (𝕜 := ℝ)
+    simpa only [df,du] using h
   have d₂ : fderiv ℝ (fderiv ℝ ref) y = fderiv ℝ (fderiv ℝ u) y := by
-    simpa only [df,du] using ((germ.fderiv (𝕜 := ℝ)).fderiv_eq)
+    have h := (germ.fderiv (𝕜 := ℝ)).fderiv_eq (𝕜 := ℝ)
+    simpa only [df,du] using h
   change nativeSecondFormArray ref y = nativeSecondFormArray u y
   simp only [nativeSecondFormArray,d₁,d₂]
 
