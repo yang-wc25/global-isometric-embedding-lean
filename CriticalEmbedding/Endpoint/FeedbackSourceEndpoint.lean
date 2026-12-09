@@ -330,6 +330,26 @@ private theorem feedback_component_supply_of_readers
     reference.at_amplitude (r:=r) (p:=p) rows amplitude entry
   exact component r p reached standard entry below source incoming
 
+/-- The component solver supplies the prices for its selected fields at the
+same reached state and with the same source rows. -/
+theorem FeedbackPricedSourcePreparation.recorded
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
+    {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
+    {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
+    (prepared : FeedbackPricedSourcePreparation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α) :
+    FeedbackSourcePreparation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α := by
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  have seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+  obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,finish⟩ := prepared
+  refine ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,?_⟩
+  intro component
+  have supply := feedback_component_supply_of_readers (A:=A) (B:=B) (orders:=orders) (c:=c) (s:=s)
+    (hs:=hs) (g:=g) (Fstar:=Fstar) (μ:=μ) (ρ:=ρ) (hρ:=hρ) (h:=h) (hp:=seed.1)
+    (hsmall:=seed.2.1) (K:=K) (fee:=fee) (analytic:=analytic) (β:=β) (L:=L) (α:=α)
+    (rowPrice:=rowPrice) reader reference rows component
+  exact finish (ReachableQuarticComponentSupply.priced A c s hs B.block g Fstar ((s : ℝ)*μ) supply)
+
 private theorem feedback_series_of_recorded_result
     {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
     {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s:ℝ)≤1} {g : MetricData} {Fstar : M → V}
@@ -449,12 +469,13 @@ variable {«W» : CriticalEmbedding.E n → Type*}
 /-- A finite return count is fixed at each block before the installation.
 All later material windows use the same prepaid first order, while the
 recorded source retains the complete table of future feedback orders. -/
-def FeedbackSourceInstallationPlan (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
-    (B : PhysicalTransferBlocks A) (returns : ℕ → ℕ) (R : V →L[ℝ] E a) (cb db L α : ℝ)
-    (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r) (ρ : ℝ) (hρ : 0 < ρ)
+def FeedbackSourceInstallationPlanWith (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (B : PhysicalTransferBlocks A) (returns : ℕ → ℕ) (R : V →L[ℝ] E a) (cb db : ℝ)
+    (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
-    (m : ℕ) (rFinal : ℝ) (ratio : ℕ → ℝ) : Prop :=
+    (m : ℕ) (rFinal : ℝ) (ratio : ℕ → ℝ)
+    (prepare : ∀ (c : ι → X) (s : Scale), (s : ℝ) ≤ 1 → (M → V) → ℝ → Prop) : Prop :=
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   let distance := fun x y : M ↦ (riemannianEDist IM x y).toReal
   let h := installedQuarticAmplitude A B initial ρ hρ
@@ -485,13 +506,69 @@ def FeedbackSourceInstallationPlan (g auxiliary : MetricData) (A : BufferedScala
             nativeInstallationDebit (D i) (A.chart j) (c j) s) z‖ ≤ (a'*rFinal)^2*((h/4)/((m:ℝ)+1))) →
       FiniteInstallationNativeSteps A F m (fun _ ↦ ⟨1,zero_lt_one⟩) slope (fun _ ↦ price) ∧
       WaveformInstalledHeight auxiliary R F P m s slope (a'*rFinal) cb db ∧
-      FeedbackSourcePreparation A B orders g (F m) (a'*rFinal) c s hs K fee initial β positive ρ hρ L α
+      prepare c s hs (F m) (a'*rFinal)
+
+/-- The component evaluator uses the measured source from the selected installation. -/
+def FeedbackSourceInstallationPlan (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (B : PhysicalTransferBlocks A) (returns : ℕ → ℕ) (R : V →L[ℝ] E a) (cb db L α : ℝ)
+    (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r) (ρ : ℝ) (hρ : 0 < ρ)
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
+    (m : ℕ) (rFinal : ℝ) (ratio : ℕ → ℝ) : Prop :=
+  FeedbackSourceInstallationPlanWith
+    (Donor:=Donor) (Copy:=Copy) (Leaves:=Leaves) (Harm:=Harm) (Channel:=Channel)
+    g auxiliary A B returns R cb db initial ρ hρ T data S m rFinal ratio fun c s hs F μ ↦
+      FeedbackSourcePreparation A B (fun r ↦ (B.block (r+1)).grade+3+returns r)
+        g F μ c s hs K fee initial β positive ρ hρ L α
+
+/-- The price evaluator consumes four weights on the actual reached prefixes. -/
+def FeedbackPricedSourceInstallationPlan (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (B : PhysicalTransferBlocks A) (returns : ℕ → ℕ) (R : V →L[ℝ] E a) (cb db L α : ℝ)
+    (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r) (ρ : ℝ) (hρ : 0 < ρ)
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+    (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
+    (m : ℕ) (rFinal : ℝ) (ratio : ℕ → ℝ) : Prop :=
+  FeedbackSourceInstallationPlanWith
+    (Donor:=Donor) (Copy:=Copy) (Leaves:=Leaves) (Harm:=Harm) (Channel:=Channel)
+    g auxiliary A B returns R cb db initial ρ hρ T data S m rFinal ratio fun c s hs F μ ↦
+      FeedbackPricedSourcePreparation A B (fun r ↦ (B.block (r+1)).grade+3+returns r)
+        g F μ c s hs K fee initial β positive ρ hρ L α
+
+/-- Keep the amplitude cap, stage price and performed maps when using the
+component interface. -/
+theorem FeedbackPricedSourceInstallationPlan.recorded
+    {g auxiliary : MetricData} {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {returns : ℕ → ℕ} {R : V →L[ℝ] E a} {cb db L α : ℝ} {K fee : ℕ → Fin 4 → ℝ≥0}
+    {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r} {ρ : ℝ} {hρ : 0 < ρ}
+    {T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
+    {data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X}
+    {S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l)}
+    {m : ℕ} {rFinal : ℝ} {ratio : ℕ → ℝ}
+    (plan : FeedbackPricedSourceInstallationPlan
+      (Donor:=Donor) (Copy:=Copy) (Leaves:=Leaves) (Harm:=Harm) (Channel:=Channel)
+      g auxiliary A B returns R cb db L α K fee initial β positive ρ hρ T data S m rFinal ratio) :
+    FeedbackSourceInstallationPlan
+      (Donor:=Donor) (Copy:=Copy) (Leaves:=Leaves) (Harm:=Harm) (Channel:=Channel)
+      g auxiliary A B returns R cb db L α K fee initial β positive ρ hρ T data S m rFinal ratio := by
+  obtain ⟨C,hC,buy⟩ := plan
+  refine ⟨C,hC,?_⟩
+  intro hist
+  obtain ⟨δ,hδ,h1,windows⟩ := buy hist
+  refine ⟨δ,hδ,h1,?_⟩
+  intro strong anchorFee
+  obtain ⟨price,a₀,hprice,ha₀,run⟩ := windows strong anchorFee
+  refine ⟨price,a₀,hprice,ha₀,?_⟩
+  intro a' ha bound hn g' b δgraph f fRef u H Cgraph aGraph η src c s hs graph F P D slope
+    start rawHeight prices step split regular debits operations
+  obtain ⟨steps,height,prepared⟩ := run a' ha bound hn g' b δgraph f fRef u H Cgraph aGraph η src
+    c s hs graph F P D slope start rawHeight prices step split regular debits operations
+  exact ⟨steps,height,FeedbackPricedSourcePreparation.recorded prepared⟩
 
 /-- The actual installed endpoint pays every first finite feedback row.
 The number of returns, atlas prices and first allowance are fixed before
 the material amplitude; no new source or height witness is postulated
 after the waveform operation has been chosen. -/
-theorem exists_anchored_feedback_source_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_anchored_feedback_priced_source_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
       ∀ {a : ℕ} (R : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
@@ -508,10 +585,10 @@ theorem exists_anchored_feedback_source_endpoint (g auxiliary : MetricData) (A :
           (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
           (m : ℕ) (rFinal : ℝ), 0 < rFinal → (∀ l, 0 < (data l).terminalRatio) →
           ∀ ratio : ℕ → ℝ, (∀ i < m, 0 < ratio i) →
-            ∃ positive : ∀ r, 0 < initial r, FeedbackSourceInstallationPlan
+            ∃ positive : ∀ r, 0 < initial r, FeedbackPricedSourceInstallationPlan
               (Donor := Donor) (Copy := Copy) (Leaves := Leaves) (Harm := Harm) (Channel := Channel)
               g auxiliary A B returns R cb db L α K fee initial β positive ρ hρ T data S m rFinal ratio := by
-  obtain ⟨price,hprice,reserveFor⟩ := exists_uniform_waveform_recorded_evaluator g auxiliary A hA
+  obtain ⟨price,hprice,reserveFor⟩ := exists_uniform_waveform_priced_evaluator g auxiliary A hA
   obtain ⟨L,α,sourceRad,hL,hα,sourcePos,_,sources⟩ := exists_feedback_finite_source_quote A hA g
   obtain ⟨metricCap,metricPos,_,metric,guards⟩ := exists_prepaid_weight_geometry g A
   obtain ⟨LW,αW,weightRad,_,_,weightPos,_,guard⟩ := guards (1/2)
@@ -578,8 +655,51 @@ theorem exists_anchored_feedback_source_endpoint (g auxiliary : MetricData) (A :
   have rawJets : NativeSourcePositiveJets A (F 0) (a'*rFinal) h (orders 0+1) s := by
     rw [start]
     exact graph.graphJets
-  exact ⟨steps,height,feedback_source_preparation_of_installation serve lowReserve quoteSource positive paidFirst
-    hβ₀ hβ F P m slope c s hs (a'*rFinal) (mul_pos ha hf) μsmall raw regular step height entered low rawJets quarters⟩
+  have prepared := feedback_source_preparation_of_installation (WaveformPricedEvaluator.recorded serve)
+    lowReserve quoteSource positive paidFirst hβ₀ hβ F P m slope c s hs (a'*rFinal)
+    (mul_pos ha hf) μsmall raw regular step height entered low rawJets quarters
+  have smooth := installed_maps_smooth F P m s slope raw regular step m le_rfl
+  exact ⟨steps,height,FeedbackSourcePreparation.with_reachable_prices prepared serve lowReserve hβ₀ hβ
+    (mul_pos ha hf) μsmall smooth height entered⟩
+
+/-- The component endpoint is obtained on the same blocks and performed waveform. -/
+theorem exists_anchored_feedback_source_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
+      ∀ {a : ℕ} (R : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
+      ∃ radius : ℝ, 0 < radius ∧ (‖R‖*price)*radius < cb/2 ∧ 2*((‖R‖*price)*radius) < db/2 ∧
+      ∀ (returns : ℕ → ℕ) (K fee : ℕ → Fin 4 → ℝ≥0), ∃ B : PhysicalTransferBlocks A,
+        QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
+          (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+        (∀ r, CorrectionSourceObservation A (B.block r) ((B.block (r+1)).grade+3+returns r)) ∧
+        ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ radius → ∃ firstCap : ℝ, 0 < firstCap ∧
+        ∀ (request β : ℕ → ℝ) (requestPos : ∀ r, 0 < request r), (∀ r, 0 ≤ β r) →
+          (∀ r, 2*β r ≤ blockExponent r/4096) →
+        let initial := weightInitialAllowance request firstCap
+        ∀ (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+          (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (data l))
+          (m : ℕ) (rFinal : ℝ), 0 < rFinal → (∀ l, 0 < (data l).terminalRatio) →
+          ∀ ratio : ℕ → ℝ, (∀ i < m, 0 < ratio i) →
+            ∃ positive : ∀ r, 0 < initial r, FeedbackSourceInstallationPlan
+              (Donor := Donor) (Copy := Copy) (Leaves := Leaves) (Harm := Harm) (Channel := Channel)
+              g auxiliary A B returns R cb db L α K fee initial β positive ρ hρ T data S m rFinal ratio := by
+  obtain ⟨price,L,α,hprice,hL,hα,reserves⟩ := exists_anchored_feedback_priced_source_endpoint
+    (W:=«W») (Ord:=Ord) (Res:=Res) (Ax:=Ax) (Mode:=Mode) (Site:=Site) (Reg:=Reg)
+    (Donor:=Donor) (Copy:=Copy) (Labels:=Labels) (Harm:=Harm) (Channel:=Channel) (Leaves:=Leaves)
+    g auxiliary A hA
+  refine ⟨price,L,α,hprice,hL,hα,?_⟩
+  intro a R cb db hcb hdb
+  obtain ⟨radius,hr,chord,value,blocks⟩ := reserves R hcb hdb
+  refine ⟨radius,hr,chord,value,?_⟩
+  intro returns K fee
+  obtain ⟨B,shape,observed,caps⟩ := blocks returns K fee
+  refine ⟨B,shape,observed,?_⟩
+  intro ρ hρ small
+  obtain ⟨firstCap,positiveCap,plans⟩ := caps ρ hρ small
+  refine ⟨firstCap,positiveCap,?_⟩
+  intro request β hrequest hβ₀ hβ initial T data S m rFinal hf ht ratio hr
+  obtain ⟨positive,plan⟩ := plans request β hrequest hβ₀ hβ T data S m rFinal hf ht ratio hr
+  exact ⟨positive,FeedbackPricedSourceInstallationPlan.recorded plan⟩
 
 end Waveforms
 

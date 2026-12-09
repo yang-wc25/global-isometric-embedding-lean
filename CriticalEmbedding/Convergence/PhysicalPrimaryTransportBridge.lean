@@ -1,5 +1,7 @@
 import CriticalEmbedding.Convergence.PhysicalSpatialPrimaryBudgets
 import CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+import CriticalEmbedding.Endpoint.PhysicalPrimaryMetricSum
+import CriticalEmbedding.Endpoint.ReconstructedGaussianPlacement
 import GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric
 import Mathlib.Analysis.Calculus.Taylor
 
@@ -214,6 +216,189 @@ theorem normalized_primary_projection_of_local_variations (S : FixedGaussianSite
     iUnion_subset target, by simp [row, smul_smul, pos.ne'], regular, regular.of_le (by simp), nonneg, ?_⟩
   intro i hi x hx
   exact (localPrice ⟨x,hx⟩).2.budget.2.2 i hi x (mem_singleton x)
+
+section CutNode
+open PrimaryGaussianTransport CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
+open scoped Matrix ComplexOrder
+variable {H₀ : Type*} [NormedAddCommGroup H₀] [InnerProductSpace ℝ H₀] [FiniteDimensional ℝ H₀]
+
+private theorem fixedMaterial_eq_of_data {ι : Type*} [Fintype ι]
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} (B D : FixedGaussianMaterial site)
+    (source : B.source = D.source) (center : B.center = D.center) (width : B.width = D.width)
+    (frequency : B.frequency = D.frequency) (cut : B.cutoff = D.cutoff)
+    (cosine : B.cosine = D.cosine) (sine : B.sine = D.sine) : B = D := by
+  cases B
+  cases D
+  dsimp only at source center width frequency cut cosine sine
+  subst_vars <;> rfl
+
+/-- Identify the originally supplied node with the forward constructor from
+its two actual profiles. Both reconstructed channels then belong to that
+same material, with its original chart, width, covector and outer cutoff. -/
+theorem fixedMaterial_cut_positions_of_forward_profiles {ι : Type*} [Fintype ι] {k : ℕ}
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} (B : FixedGaussianMaterial site)
+    (j : H₀ ≃ₗ[ℝ] SymmetricSquare X) (σ α : ℝ) (nz : σ ≠ 0) (G : X → Y)
+    (frame : X → E k →L[ℝ] Y) (str : X → E k →L[ℝ] E k)
+    (O : Set X) (op : IsOpen O) (shape : PhysicalShapeRowSource σ α G frame str O)
+    (imm : ∀ x ∈ O, Injective (fderiv ℝ G x)) (hf : ContDiffOn ℝ ∞ frame O)
+    (hs : ContDiffOn ℝ ∞ str O)
+    (normal : ∀ x ∈ O, ∀ v : E k, frame x (str x v) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ)
+    (H : Matrix (Fin n) (Fin n) ℂ) (symm : H.transpose = H) (positive : (phaseImaginaryWeight H).PosDef)
+    (vs : List (Fin n → MvPolynomial (Fin n) ℂ)) (χ η : X → ℝ) (hχ : ContDiff ℝ ∞ χ)
+    (hη : ContDiff ℝ ∞ η) (compactη : HasCompactSupport η) (plateau : ∀ y ∈ tsupport χ, η y = 1)
+    (ρ : ℝ) (hρ : ρ ≠ 0) (guard : primaryCutoffBody (fun y ↦ χ (ρ • y)) B.center B.width ⊆ O)
+    (outer : B.cutoff = fun y ↦ η (ρ • y)) :
+    let AB := finitePrimaryCovectorAmplitudes H symm positive (fun _ ↦ 1) ρ B.width vs
+    let v := primaryReconstructedAmplitudes j σ G frame str B.frequency
+      (fun y ↦ χ (ρ • y) • AB.1 y) (fun y ↦ χ (ρ • y) • AB.2 y) B.center B.width
+    B.cosine = (fun y ↦ (v y).1) → B.sine = (fun y ↦ (v y).2) →
+    B.spatialSite.localReal = reconstructedPosition j σ G
+      (physicalCutChannel χ H symm positive B.frequency B.center B.width ρ vs false) frame str ∧
+    B.spatialSite.localImag = reconstructedPosition j σ G
+      (physicalCutChannel χ H symm positive B.frequency B.center B.width ρ vs true) frame str := by
+  intro AB v cosine sine
+  obtain ⟨D,src,ctr,width,freq,cut,re,im,realField,imagField⟩ := exists_finitePrimary_reconstructed_material
+    site B.source j σ α nz G frame str O op shape imm hf hs normal H symm positive B.frequency vs χ η
+    hχ hη compactη plateau ρ hρ B.center B.width guard (outer ▸ B.target) (outer ▸ B.window)
+  have same := fixedMaterial_eq_of_data D B src ctr width freq (cut.trans outer.symm)
+    (re.trans cosine.symm) (im.trans sine.symm)
+  rw [same] at realField imagField
+  exact ⟨realField,imagField⟩
+
+/-- Both occurrences of the slope in the actual cut price have the same
+absolute linear factor. The shape constants can therefore be bought at unit slope. -/
+theorem cutSiteMetricFee_slope (J s L D len : ℕ) (j : H₀ ≃ₗ[ℝ] SymmetricSquare X)
+    (σ : ℝ) (W : X ≃L[ℝ] X) (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDual ℝ X)
+    (z x : X) (v d b : Pos) (ρ C B c cut C₀ P Q A : ℝ) (im : Bool) (u w : X) (number : ℕ) :
+    cutSiteMetricFee J s L D len j σ W H ξ z x v d b ρ C B c cut C₀ P Q A im u w number =
+      |σ| * cutSiteMetricFee J s L D len j 1 W H ξ z x v d b ρ C B c cut C₀ P Q A im u w number := by
+  unfold cutSiteMetricFee
+  simp only [abs_mul,abs_one,mul_one]
+  ring
+
+/-- Read the singleton cut-metric theorem on an already specified material
+node. The active branch spends its own transported columns and section.
+Outside the actual cutoff the same position has zero linear strain. -/
+theorem exists_placed_cut_projection_prices {k : ℕ} {κ P : Type*} [Fintype κ] [TopologicalSpace P]
+    (S : FixedGaussianSite n M) (F : M → Y) (smoothF : ContMDiff IM IY ∞ F) (σ α : ℝ)
+    (nz : σ ≠ 0) (D₀ : NormalMeanChart H₀ k F S.chart σ) (J s L : ℕ)
+    (K : Set P) (compactK : IsCompact K) (H : P → Matrix (Fin n) (Fin n) ℂ)
+    (ξ : P → StrongDual ℝ X) (hH : ∀ i j, ContinuousOn (fun p ↦ H p i j) K)
+    (hξ : ContinuousOn ξ K) (symm : ∀ p ∈ K, (H p).transpose = H p)
+    (positive : ∀ p ∈ K, (phaseImaginaryWeight (H p)).PosDef)
+    (χ : X → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ)
+    (plateau : ∀ y : X, ‖y‖ < 1 → χ y = 1) :
+    let G := F ∘ (S.chart.symm : X → M)
+    let str := fun _ : X ↦ ContinuousLinearMap.id ℝ (E k)
+    PhysicalShapeRowSource σ α G D₀.frame str D₀.domain →
+    (∀ y ∈ D₀.domain, Injective (fderiv ℝ G y)) →
+    ∃ C > (0:ℝ), ∃ c > (0:ℝ), ∃ B > (0:ℝ), ∃ cut ≥ (0:ℝ),
+    ∀ p (hp : p ∈ K), S.center ∈ D₀.domain → ∀ basis : Module.Basis κ ℝ (D₀.row S.center).ker,
+    let W := physicalCoframe (H p) (symm p hp) (positive p hp)
+    let H' := whitenedHessian (H p)
+    let ξ' := (ξ p).comp W.symm.toContinuousLinearMap
+    let T := (physicalStressArrays D₀.stress G (materialKernelRows D₀ S.center basis) (ξ p)).inCoframe W (nativeRoot (H p))
+    ∃ O : Set X, IsOpen O ∧ S.center ∈ O ∧ O ⊆ D₀.domain ∧
+    ∀ A ⊆ O, IsCompact A → ∃ C₀ P₀ Q : ℝ, 0 ≤ C₀ ∧ 0 ≤ P₀ ∧ 0 ≤ Q ∧
+    ∀ (v b : Pos), (b:ℝ) ≤ 1 → (S.width:ℝ) ≤ b → (v:ℝ) ≤ (S.width:ℝ)^2 →
+    ∀ x ∈ D₀.domain, ∀ ρ ∈ Icc (0:ℝ) 1, ∀ vs : List (Fin n → MvPolynomial (Fin n) ℂ),
+    ∀ amp : ℝ, 0 ≤ amp →
+    let live := ρ • primaryOffset S.center S.width x ∈ tsupport χ
+    let Y₀ := primaryNormalized 1 (W S.center) S.width (W x)
+    (live → (∀ τ ∈ Icc (0:ℝ) 1, S.center + τ • (x-S.center) ∈ A) ∧ vs.length = s+1 ∧
+      CoefficientsVanish (T.operators 1 H' (W S.center)) vs ∧
+      PrimaryColumnJets J 1 H' Y₀ b vs (amp*(1+‖Y₀‖)^(3*s+1))) →
+    let V := reconstructedPosition D₀.stress σ G
+      (physicalCutChannel χ (H p) (symm p hp) (positive p hp) (ξ p) S.center S.width ρ vs false) D₀.frame str
+    EqOn S.localReal V D₀.domain → ∀ u w : X,
+    let fee := cutSiteMetricFee J s L (3*s+1) (s+1) D₀.stress 1 W H' ξ' S.center x v S.width b ρ
+      C B c cut C₀ P₀ Q amp false u w (Fintype.card κ)
+    ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ S.chart.target ∧
+      ForcingJet J v U {x} (S.sourceProjection F σ u w) (if live then fee else 0) := by
+  classical
+  intro G str shape imm
+  obtain ⟨C,hC,c,hc,B,hB,cut,hcut,buy⟩ := exists_material_cut_metric_native_price
+    (κ := κ) D₀ J s L (3*s+1) K compactK H ξ hH hξ symm positive χ compactχ smoothχ plateau α nz shape imm
+  refine ⟨C,hC,c,hc,B,hB,cut,hcut,?_⟩
+  intro p hp hz basis W H' ξ' T
+  obtain ⟨O,op,here,inside,room⟩ := buy p hp S.center hz basis
+  refine ⟨O,op,here,inside,?_⟩
+  intro A sub compactA
+  obtain ⟨C₀,P₀,Q,h₀,hP,hQ,read⟩ := room A sub compactA
+  refine ⟨C₀,P₀,Q,h₀,hP,hQ,?_⟩
+  intro v b b1 db fast x hx ρ hr vs amp hAmp live Y₀ source V placed u w fee
+  by_cases hl : live
+  · obtain ⟨track,length,cancel,jets⟩ := source hl
+    have hxA : x ∈ A := by
+      have endpoint := track 1 (by simp)
+      rwa [one_smul,show S.center+(x-S.center) = x by abel] at endpoint
+    have raw := (read x v S.width b b1 db fast track ρ hr vs length cancel amp hAmp jets false).2 u w
+    have metric : ForcingJet J v O {x} (primaryMetricVariation G V u w)
+        (cutSiteMetricFee J s L (3*s+1) (s+1) D₀.stress σ W H' ξ' S.center x v S.width b ρ
+          C B c cut C₀ P₀ Q amp false u w (Fintype.card κ)) := by
+      simpa only [cutSiteMetricFee,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,length,mul_assoc] using raw
+    have out := primaryGaussianProjection_jet_of_variation S F smoothF σ V u w op
+      (singleton_subset_iff.mpr (sub hxA)) (inside.trans D₀.inside) (placed.mono inside) metric
+    refine ⟨O,op,sub hxA,inside.trans D₀.inside,?_⟩
+    rw [if_pos hl]
+    rw [cutSiteMetricFee_slope J s L (3*s+1) (s+1) D₀.stress σ W H' ξ' S.center x v S.width b ρ
+      C B c cut C₀ P₀ Q amp false u w (Fintype.card κ)] at out
+    simpa only [abs_inv,← mul_assoc,inv_mul_cancel₀ (abs_pos.mpr nz).ne',one_mul] using out
+  · have zero := inactive_cut_metric_jet D₀.stress σ α nz G D₀.frame str D₀.domain D₀.openDomain
+      shape imm D₀.frameSmooth contDiffOn_const (fun y hy a ↦ D₀.normal y hy a) χ smoothχ
+      (H p) (symm p hp) (positive p hp) (ξ p) S.center x hx v S.width ρ vs false u w J hl
+    have out := primaryGaussianProjection_jet_of_variation S F smoothF σ V u w D₀.openDomain
+      (singleton_subset_iff.mpr hx) D₀.inside placed zero
+    exact ⟨D₀.domain,D₀.openDomain,hx,D₀.inside,by simpa only [if_neg hl,mul_zero] using out⟩
+
+/-- Buy one normalized projection price before the coframes and widths
+are selected. The tail must be paid at the actual cutoff scale. -/
+theorem exists_uniform_divided_cut_price (J s L : ℕ) (j : H₀ ≃ₗ[ℝ] SymmetricSquare X)
+    (g C B c cut C₀ P Q A V wCap : ℝ) (hg : 0 < g) (hC : 0 ≤ C) (hB : 0 ≤ B)
+    (hc : 0 < c) (hcut : 0 ≤ cut) (h₀ : 0 ≤ C₀) (hP : 0 ≤ P) (hQ : 0 ≤ Q)
+    (hA : 0 ≤ A) (hV : 1 ≤ V) (number : ℕ) (pair : ℝ≥0)
+    (slots : ∀ u w : X, ‖j.symm (symmetricSquareProduct X u w)‖ ≤ (pair:ℝ)*‖u‖*‖w‖) :
+    ∃ E₀ : ℝ≥0, ∀ (H : Matrix (Fin n) (Fin n) ℂ) (symm : H.transpose = H)
+      (positive : (phaseImaginaryWeight H).PosDef) (ξ : StrongDual ℝ X),
+      (∀ y : X, g*‖y‖^2 ≤ primaryDamping H y) →
+      let W := physicalCoframe H symm positive
+      let H' := whitenedHessian H
+      let ξ' := ξ.comp W.symm.toContinuousLinearMap
+      1+‖ξ'‖+2*‖primaryHessian H'‖ ≤ V → ‖W.toContinuousLinearMap‖ ≤ wCap →
+      ∀ C₁ ∈ Icc (0:ℝ) C₀, ∀ P₁ ∈ Icc (0:ℝ) P, ∀ Q₁ ∈ Icc (0:ℝ) Q, ∀ A₁ ∈ Icc (0:ℝ) A,
+      ∀ z x : X, ∀ v d b : Pos, (d:ℝ) ≤ 1 → (v:ℝ) ≤ (d:ℝ)^2 → ∀ ρ ∈ Icc (0:ℝ) 1,
+      ρ^(L+1) ≤ ((d:ℝ)/(b:ℝ))^s → ∀ u w : X,
+      cutSiteMetricFee J s L (3*s+1) (s+1) j 1 W H' ξ' z x v d b ρ C B c cut C₁ P₁ Q₁ A₁
+        false u w number ≤ ((d:ℝ)^2*((d:ℝ)/(b:ℝ))^s)*((E₀:ℝ)*‖u‖*‖w‖) := by
+  obtain ⟨U,hU,buy⟩ := exists_uniform_cutSiteMetricFee_gaussian J s L j 1 g C B c cut C₀ P Q A V wCap
+    hg hC hB hc hcut h₀ hP hQ hA hV number
+  refine ⟨⟨2*U*(pair:ℝ),by positivity⟩,?_⟩
+  intro H symm positive ξ damp W H' ξ' freq coframe C₁ c1 P₁ p1 Q₁ q1 A₁ a1 z x v d b d1 fast ρ hr tail u w
+  have fixed := cutSiteMetricFee_mono J s L (3*s+1) (s+1) j 1 W H' ξ' z x v d b ρ C B c cut
+    hr.1 hC hB hcut c1.1 p1.1 q1.1 a1.1 c1.2 p1.2 q1.2 a1.2 false u w number
+  have gauss := buy H symm positive ξ damp freq coframe z x v d b d1 fast ρ hr false u w
+  let p := ((d:ℝ)/(b:ℝ))^s
+  have hp : 0 ≤ p := pow_nonneg (div_nonneg d.property.le b.property.le) _
+  have decay : Real.exp (-(min (g/2) c)*‖siteOffset d x z‖^2) ≤ 1 := by
+    rw [← Real.exp_zero]
+    exact Real.exp_le_exp.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (le_min (by positivity) hc.le)) (sq_nonneg _))
+  have cube : (d:ℝ)^3 ≤ (d:ℝ)^2 := by
+    rw [pow_succ (d:ℝ) 2]
+    exact mul_le_of_le_one_right (sq_nonneg _) d1
+  have radius : 0 ≤ ρ^(L+1) := pow_nonneg hr.1 _
+  have gain : (d:ℝ)^3*(p+ρ^(L+1)) ≤ (d:ℝ)^2*(p+p) :=
+    mul_le_mul cube (add_le_add_left tail p) (add_nonneg hp radius) (sq_nonneg _)
+  apply (fixed.trans gauss).trans
+  calc
+    _ ≤ U*‖j.symm (symmetricSquareProduct X u w)‖*((d:ℝ)^3*(p+ρ^(L+1))) :=
+      mul_le_of_le_one_right (mul_nonneg (mul_nonneg hU.le (norm_nonneg _))
+        (mul_nonneg (pow_nonneg d.property.le _) (add_nonneg hp radius))) decay
+    _ ≤ (U*((pair:ℝ)*‖u‖*‖w‖))*((d:ℝ)^2*(p+p)) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left (slots u w) hU.le) gain
+        (mul_nonneg (pow_nonneg d.property.le _) (add_nonneg hp radius)) (by positivity)
+    _ = _ := by change _ = (d:ℝ)^2*p*((2*U*(pair:ℝ))*‖u‖*‖w‖); ring
+
+end CutNode
 
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =

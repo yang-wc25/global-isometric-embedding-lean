@@ -496,6 +496,104 @@ def spatialPrimaryReconstruction_of_local_variations (steps : ℕ) (buffer : Pos
   · intro a z hz k hk v w
     exact (paid a v w).budget.2.2 k hk z hz
 
+open Endpoint.PrimaryGaussianTransport CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 in
+open scoped Matrix ComplexOrder Classical in
+/-- Assemble the actual nodes' unit-slope singleton prices. The raw shape
+budgets, the angular bounds and the number of equations determine the price
+before any coframe or observer is supplied. -/
+theorem exists_spatialPrimaryReconstruction_of_cut_prices (steps L : ℕ) (buffer : Pos)
+    (g C₁ B₁ c cut C₀ P Q amp V wCap : ℝ) (hg : 0 < g) (hC : 0 ≤ C₁) (hB : 0 ≤ B₁)
+    (hc : 0 < c) (hcut : 0 ≤ cut) (h₀ : 0 ≤ C₀) (hP : 0 ≤ P) (hQ : 0 ≤ Q)
+    (hAmp : 0 ≤ amp) (hV : 1 ≤ V) (number : ℕ) (pair : ℝ≥0)
+    (slots : ∀ v w : X, ‖j.symm (symmetricSquareProduct X v w)‖ ≤ (pair:ℝ)*‖v‖*‖w‖) :
+    ∃ E₀ : ℝ≥0, ∀ (H : slot → Matrix (Fin n) (Fin n) ℂ) (ξ : slot → StrongDual ℝ X)
+      (symm : ∀ a, (H a).transpose = H a) (pos : ∀ a, (phaseImaginaryWeight (H a)).PosDef)
+      (innerCut : slot → X → ℝ) (C₂ P₂ Q₂ A₂ : slot → ℝ),
+      let W := fun a ↦ physicalCoframe (H a) (symm a) (pos a)
+      let H' := fun a ↦ whitenedHessian (H a)
+      let ξ' := fun a ↦ (ξ a).comp (W a).symm.toContinuousLinearMap
+      let scale : Pos := ⟨site.δ,Real.rpow_pos_of_pos site.positive _⟩
+      let ρ := site.amplitude^ν
+      (∀ a y, g*‖y‖^2 ≤ primaryDamping (H a) y) →
+      (∀ a, 1+‖ξ' a‖+2*‖primaryHessian (H' a)‖ ≤ V ∧ ‖(W a).toContinuousLinearMap‖ ≤ wCap) →
+      (∀ a, C₂ a ∈ Icc 0 C₀ ∧ P₂ a ∈ Icc 0 P ∧ Q₂ a ∈ Icc 0 Q ∧ A₂ a ∈ Icc 0 amp) →
+      ρ ∈ Icc (0:ℝ) 1 →
+      (∀ a, (dₛ a:ℝ) ≤ 1 ∧ site.δ ≤ (dₛ a:ℝ)^2 ∧ ρ^(L+1) ≤ ((dₛ a:ℝ)/buffer)^steps) →
+      (∀ a : slot, ∀ z ∈ (Bnode a).body, ∀ v w : X, ∃ O : Set X, IsOpen O ∧ z ∈ O ∧
+        let live := ρ • primaryOffset (Bnode a).center (dₛ a) z ∈ tsupport (innerCut a)
+        let fee := cutSiteMetricFee m steps L (3*steps+1) (steps+1) j 1 (W a) (H' a) (ξ' a)
+          (Bnode a).center z scale (dₛ a) buffer ρ C₁ B₁ c cut (C₂ a) (P₂ a) (Q₂ a) (A₂ a)
+          false v w number
+        ForcingJet m scale O {z} ((Bnode a).spatialSite.sourceProjection site.reference site.σ v w)
+          (if live then fee else 0)) →
+      rebuild steps buffer E₀ := by
+  classical
+  obtain ⟨E₀,price⟩ := exists_uniform_divided_cut_price m steps L j g C₁ B₁ c cut C₀ P Q amp V wCap
+    hg hC hB hc hcut h₀ hP hQ hAmp hV number pair slots
+  refine ⟨E₀,?_⟩
+  intro H ξ symm pos innerCut C₂ P₂ Q₂ A₂ W H' ξ' scale ρ damp geometry raw hr widths leaf
+  let gain := fun a : slot ↦ (dₛ a:ℝ)^2*((dₛ a:ℝ)/buffer)^steps
+  let row := fun (a : slot) (v w : X) ↦
+    (gain a)⁻¹ • (Bnode a).spatialSite.sourceProjection site.reference site.σ v w
+  have gainPos (a : slot) : 0 < gain a :=
+    mul_pos (pow_pos (dₛ a).property _) (pow_pos (div_pos (dₛ a).property buffer.property) _)
+  have paid (a : slot) (z : X) (hz : z ∈ (Bnode a).body) (v w : X) :
+      ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ ForcingJet m scale O {z} (row a v w) ((E₀:ℝ)*‖v‖*‖w‖) := by
+    obtain ⟨O,op,mem,jet⟩ := leaf a z hz v w
+    let limit := (E₀:ℝ)*‖v‖*‖w‖
+    have bound := price (H a) (symm a) (pos a) (ξ a) (damp a) (geometry a).1 (geometry a).2
+      (C₂ a) (raw a).1 (P₂ a) (raw a).2.1 (Q₂ a) (raw a).2.2.1 (A₂ a) (raw a).2.2.2
+      (Bnode a).center z scale (dₛ a) buffer (widths a).1 (widths a).2.1 ρ hr (widths a).2.2 v w
+    have normalized : ForcingJet m scale O {z}
+        ((Bnode a).spatialSite.sourceProjection site.reference site.σ v w) (gain a*limit) := by
+      apply jet.increase
+      split
+      · exact bound
+      · exact mul_nonneg (gainPos a).le (mul_nonneg (mul_nonneg E₀.property (norm_nonneg _)) (norm_nonneg _))
+    refine ⟨O,op,mem,?_⟩
+    have h := ForcingJet.scale op (singleton_subset_iff.mpr mem) (gain a)⁻¹ normalized
+    simpa only [row,abs_of_pos (inv_pos.mpr (gainPos a)),← mul_assoc,inv_mul_cancel₀ (gainPos a).ne',one_mul] using h
+  refine ⟨row,?_,?_,?_⟩
+  · intro a z hz v w
+    have eqn : (Bnode a).spatialSite.sourceProjection site.reference site.σ v w = gain a • row a v w := by
+      simp [row,smul_smul,(gainPos a).ne']
+    exact Filter.Eventually.of_forall (congrFun eqn)
+  · intro a z hz v w
+    obtain ⟨O,op,mem,jet⟩ := paid a z hz v w
+    exact (jet.smooth.contDiffAt (op.mem_nhds mem)).of_le (by simp)
+  · intro a z hz k hk v w
+    obtain ⟨_,_,_,jet⟩ := paid a z hz v w
+    exact jet.budget.2.2 k hk z (mem_singleton z)
+
+/-- At both installed bands the elected positive cutoff exponent pays one
+order for every node and every subsequent buffer of size at most one. -/
+theorem spatialCollared_cutoff_order (sampling : PhysicalFeedbackParameters n r) (steps : ℕ) :
+    ∃ L : ℕ, ∀ x : C → ℝ,
+      (∀ c, (radius c:ℝ) = Real.sqrt (site.amplitude^(x c))) →
+      (∀ c, x c = blockExponent r ∨ x c = blockExponent r+2*sampling.β) →
+      site.exponent = blockExponent r+2*sampling.β →
+      site.amplitude^sampling.β ∈ Icc (0:ℝ) 1 ∧ ∀ b : Pos, (b:ℝ) ≤ 1 →
+      ∀ c, (radius c:ℝ) ≤ 1 ∧ site.δ ≤ (radius c:ℝ)^2 ∧
+        (site.amplitude^sampling.β)^(L+1) ≤ ((radius c:ℝ)/b)^steps := by
+  obtain ⟨L,paid⟩ := exists_fixedGaussian_cutoff_order (blockExponent r) sampling.β sampling.β
+    sampling.beta_pos steps
+  refine ⟨L,?_⟩
+  intro x radii bands width
+  refine ⟨⟨(Real.rpow_pos_of_pos site.positive _).le,
+    Real.rpow_le_one site.positive.le site.small sampling.beta_pos.le⟩,?_⟩
+  intro b hb c
+  have lower : blockExponent r ≤ x c := by
+    rcases bands c with eq | eq <;> rw [eq] <;> linarith only [sampling.beta_pos]
+  have upper : x c ≤ blockExponent r+2*sampling.β := by
+    rcases bands c with eq | eq <;> rw [eq] <;> linarith only [sampling.beta_pos]
+  rw [radii]
+  refine ⟨(Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small
+    ((blockExponent_pos r).le.trans lower))).trans (by norm_num),?_,
+    paid site.positive site.small upper b.property hb⟩
+  change site.amplitude^site.exponent ≤ (Real.sqrt (site.amplitude^(x c)))^2
+  rw [width,Real.sq_sqrt (Real.rpow_nonneg site.positive.le _)]
+  exact Real.rpow_le_rpow_of_exponent_ge site.positive site.small upper
+
 open Endpoint.PrimaryGaussianTransport CriticalEmbedding.Phase1 in
 /-- Reconstruct the primary row on each selected spatial and angular node
 from its finite covector expansion. The common price only charges the
