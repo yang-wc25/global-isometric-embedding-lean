@@ -104,8 +104,9 @@ theorem polynomialChange_derivative_inverse (p : EnergyTangentProduct a.val × Z
     (((polynomialChange_smooth (Z := Z) R hR a b).contDiffAt nbh).differentiableAt (by simp)).hasFDerivAt
   have ds : HasFDerivAt back (fderiv ℝ back t) (forward p) :=
     (((polynomialChange_smooth (Z := Z) R hR b a).contDiffAt nbh').differentiableAt (by simp)).hasFDerivAt
-  have same : back ∘ forward =ᶠ[𝓝 p] id :=
-    nbh.mono fun q hq => polynomialChange_triangle R hR a b q hq
+  have same : back ∘ forward =ᶠ[𝓝 p] id := by
+    filter_upwards [nbh] with q hq
+    exact polynomialChange_triangle R hR a b q hq
   have did : HasFDerivAt (back ∘ forward) (ContinuousLinearMap.id ℝ (EnergyTangentProduct a.val × Z)) p :=
     (hasFDerivAt_id (𝕜 := ℝ) p).congr_of_eventuallyEq same
   exact (ds.comp p dt).unique did
