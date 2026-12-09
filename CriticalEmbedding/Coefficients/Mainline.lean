@@ -19,6 +19,7 @@ import CriticalEmbedding.Coefficients.InstalledReferenceFourier
 import CriticalEmbedding.Coefficients.OriginalPrimitiveFrames
 import CriticalEmbedding.Coefficients.NativeProbeRetraction
 import CriticalEmbedding.Coefficients.NativeEnlargedEndpoint
+import CriticalEmbedding.Coefficients.NativePolynomialEndpoint
 
 /-!
 # Incidence and coefficient mainline
