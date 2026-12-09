@@ -503,11 +503,11 @@ private theorem chartAmplitude_congr_scale {J : Type*} [Fintype J] {n : ℕ}
 private theorem eventually_plateau_offset {n : ℕ} {d ρ : ℝ} {x y : E n}
     (hd : 0 < d) (small : ‖ρ • y‖ < 1) :
     ∀ᶠ w in 𝓝 (x + d • y), ‖ρ • GaussianPrimary.offset x d w‖ < 1 := by
-  have cg : Continuous (GaussianPrimary.offset x d) := by
-    show Continuous (fun w : E n ↦ d⁻¹ • (w - x))
-    exact continuous_const.smul ((continuous_id : Continuous (fun w : E n ↦ w)).sub continuous_const)
+  have hsub : Continuous (fun w : E n ↦ w - x) :=
+    (continuous_id : Continuous (fun w : E n ↦ w)).sub continuous_const
+  have cg : Continuous (GaussianPrimary.offset x d) := hsub.const_smul d⁻¹
   have scaled : Continuous (fun w : E n ↦ ‖ρ • GaussianPrimary.offset x d w‖) :=
-    (continuous_const.smul cg).norm
+    (cg.const_smul ρ).norm
   have here : ‖ρ • GaussianPrimary.offset x d (x + d • y)‖ < 1 := by
     rw [GaussianPrimary.offset_centered hd.ne']
     exact small
