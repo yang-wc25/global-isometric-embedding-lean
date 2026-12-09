@@ -469,7 +469,7 @@ theorem ae_originalPath_surjective (large : 4≤n)
   by_cases zero : timeClock τ=0
   · simpa only [originalPath,zero,blend_zero] using onto mark
   by_cases one : timeClock τ=1
-  · simpa only [originalPath,one,blend_one,ref] using onto ref
+  · simpa only [originalPath,one,blend_one,ref,heldReferenceMark] using onto ref
   let v := fun j => (angle j).toReal
   have angle_eq : (fun j => (v j : Real.Angle))=angle := funext fun _ => Real.Angle.coe_toReal _
   obtain ⟨c,hx,_⟩ := D.atlas.covers x
