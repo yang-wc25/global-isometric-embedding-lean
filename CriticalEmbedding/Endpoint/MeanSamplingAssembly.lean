@@ -798,8 +798,11 @@ theorem exists_registered_native_angular_jet_price {Axis Par : Type*} [Fintype A
   have localSmooth : ContDiff ℝ (P+1) ang :=
     ((nativeAngularJet_smooth f smooth k).comp (contDiff_const.prodMk contDiff_id)).of_le (by simp)
   let j : Fin (m+1) := ⟨k, by omega⟩
+  have segment (θ : Θ) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      ((a,z), x + t • (ρ • angularVector coords θ)) ∈ tube :=
+    angularMaterialTube_segment (show (a,z) ∈ K ×ˢ W from ⟨ha,hz⟩) hx hρ θ ht
   have error := R.angular_taylor_error cc ang localSmooth x ρ size B hρ.1 hB.le sizes
-    (fun θ t ht ↦ (held j _ (angularMaterialTube_segment ⟨ha,hz⟩ hx hρ θ ht)).trans (covers j))
+    (fun θ t ht ↦ (held j _ (segment θ t ht)).trans (covers j))
   have read (θ : Θ) : obs.jet k z θ = ang (x + ρ • angularVector coords θ) :=
     ((same θ).iteratedFDeriv ℝ k).eq_of_nhds
   let sampled := fun y ↦ ∑ i, R.weight i • obs.field (R.node i) y
@@ -816,8 +819,10 @@ theorem exists_registered_native_angular_jet_price {Axis Par : Type*} [Fintype A
   unfold sampled
   rw [iteratedFDeriv_fun_sum_apply (fun i _ ↦ (rs i).const_smul (R.weight i))]
   have jets (i : Fin N) : iteratedFDeriv ℝ k (fun y ↦ R.weight i • obs.field (R.node i) y) z =
-      R.weight i • ang (x + ρ • angularVector coords (R.node i)) :=
-    (iteratedFDeriv_const_smul_apply' (rs i)).trans (congrArg (R.weight i • ·) (read (R.node i)))
+      R.weight i • ang (x + ρ • angularVector coords (R.node i)) := by
+    calc
+      _ = R.weight i • obs.jet k z (R.node i) := iteratedFDeriv_const_smul_apply' (rs i)
+      _ = _ := by rw [read]
   simp_rw [jets, read]
   exact error.trans_eq (by dsimp only [C]; rw [mul_pow]; ring)
 
