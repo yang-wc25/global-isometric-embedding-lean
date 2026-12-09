@@ -142,7 +142,7 @@ theorem retained_energy_generator_cover :
     let basis : Module.Basis (Fin (n-1)) ℝ (Nrm x) := Module.finBasisOfFinrankEq ℝ (Nrm x)
       (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
     let μ : Disc → Mk := markAt basis
-    let S : Atlas (ι := Mk) Orientation := full
+    let S : @Atlas Mk Mk _ Orientation (fun m₀ : Mk => AddSubgroup.toAddCommGroup (Orientation m₀)) := full
     let op : IsOpen remaining := (isClosed_energyExceptional (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R metric
       hn inj η frames hR hf hs).isOpen_compl
     ∃ (patch : ∀ t : Disc,Patch (centerAt t) (polAt t))
