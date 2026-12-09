@@ -169,6 +169,7 @@ theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
       hcΨ.eventually hΨW] with t ht he hw
     have hh := ((hpts v₀ hvU _ hw).2.2 _ he).mp ⟨ht,rfl⟩
     exact congrArg (fun v : P => chart (1,v)) hh
+  have hcenterAngle : ξ (v₀,Ψ (x t₀)) = chart (1,x t₀) := hsame.self_of_nhds
   have ho : (v₀,Ψ (x t₀)) ∈ U ×ˢ W := ⟨hvU,hbaseΨ.symm ▸ hzW⟩
   have hξ (w : Raw × Z) (hw : w ∈ U ×ˢ W) : ContDiffAt ℝ ∞ ξ w ∧ rank w.1 (ψ w) = 2 := by
     exact ⟨chart.contDiff.contDiffAt.comp w (contDiffAt_const.prodMk
@@ -192,9 +193,8 @@ theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
     continuousAt_const.mul (((ContinuousAt.comp (f := ξ) (g := ⇑(ambientMixedAngularPencil j))
       (ambientMixedAngularPencil j).continuous.continuousAt hξc).clm_apply hξc).clm_apply hσ)
   have hp₀ : 0 < sign * mixedStressCovector j (ξ center) (ξ center) (stress center) := by
-    change 0 < sign * mixedStressCovector j (ξ (v₀,Ψ (x t₀))) (ξ (v₀,Ψ (x t₀))) (rankQKernelGraph C₀ C₀ σ)
-    rw [hsame.self_of_nhds]
-    exact hsg
+    exact (congrArg (fun u : StrongDual ℝ V =>
+      0 < sign * mixedStressCovector j u u (rankQKernelGraph C₀ C₀ σ)) hcenterAngle).mpr hsg
   have hdomain : ∀ᶠ w in 𝓝 center, w ∈ U ×ˢ W := (hU.prod hW).mem_nhds ho
   obtain ⟨V',hV',hoV,hcenter⟩ := mem_nhds_iff.mp
     (hdomain.and (hσK.and (hsigned.eventually (isOpen_Ioi.mem_nhds hp₀))))
@@ -205,7 +205,8 @@ theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
     smooth_full_jet_native_sampling_reserve μ j metric hm e C₀ d₀ hon hdim p₀ Ψ x t₀
       (hx.differentiableAt (by simp)) hΨ.differentiableAt q ξ V' hoV hcenter (fun w hw => hξ w (hV' hw).1)
       (b ∘ y) (Q ∘ y) (H ∘ y) (trace.congr_angle hsame)
-      (by rw [hsame.self_of_nhds]; exact hit)
+      ((congrArg (fun u : StrongDual ℝ V =>
+        nativePhysicalRatio j metric e C₀ d₀ u (b (y t₀)) (Q (y t₀)) (H (y t₀))) hcenterAngle).trans hit)
   refine ⟨b',Q',H',z,G,ρ',hr,hG,hbaseΨ ▸ hoG,(fun w hw => (hV' (hsub hw)).1),hz₀.trans hbaseΨ,hphase,hbSmooth,hQSmooth,hHSmooth,hbaseΨ ▸ hHaar,?_⟩
   intro p hp C hC D hD
   obtain ⟨hg,hreg,hq,hb,hQ,hcorrection⟩ := hmarks p hp C hC D hD
