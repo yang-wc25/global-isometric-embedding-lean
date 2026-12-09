@@ -470,10 +470,60 @@ section NormalZeroParity
 open Function
 open scoped Manifold
 
-/-- The actual normal zeros of a self-transverse immersion have even cardinality.
+private theorem finite_even_zeros_on_clopen
+    {E₀ F H X : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀]
+    [FiniteDimensional ℝ E₀] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F] [TopologicalSpace H] {J : ModelWithCorners ℝ E₀ H}
+    [J.Boundaryless] [TopologicalSpace X] [ChartedSpace H X]
+    [T2Space X] [CompactSpace X] [IsManifold J ∞ X]
+    (hdim : Module.finrank ℝ E₀ = Module.finrank ℝ F)
+    (hF : 0 < Module.finrank ℝ F) (s : X → F)
+    (hs : ContMDiff J 𝓘(ℝ, F) ∞ s)
+    (hreg : ∀ x, s x = 0 → Surjective (mvfderiv J s x))
+    (C : Set X) (hC : IsClopen C) :
+    {x : X | x ∈ C ∧ s x = 0}.Finite ∧ Even {x : X | x ∈ C ∧ s x = 0}.ncard := by
+  classical
+  obtain ⟨v,hv⟩ := (Module.finrank_pos_iff_exists_ne_zero (R := ℝ) (M := F)).mp hF
+  let g (x : X) := if x ∈ C then s x else v
+  have hgerm (x : X) (hx : x ∈ C) : g =ᶠ[𝓝 x] s := by
+    filter_upwards [hC.isOpen.mem_nhds hx] with y hy
+    exact if_pos hy
+  have hg : ContMDiff J 𝓘(ℝ, F) ∞ g := by
+    intro x
+    by_cases hx : x ∈ C
+    · exact (hs x).congr_of_eventuallyEq (hgerm x hx)
+    · refine contMDiffAt_const.congr_of_eventuallyEq ?_
+      filter_upwards [hC.isClosed.isOpen_compl.mem_nhds hx] with y hy
+      exact if_neg hy
+  have hset : {x : X | g x = 0} = {x : X | x ∈ C ∧ s x = 0} := by
+    ext x
+    constructor
+    · intro hx
+      by_cases hc : x ∈ C
+      · exact ⟨hc, by simpa only [g, if_pos hc] using hx⟩
+      · exact (hv (by simpa only [g, if_neg hc] using hx)).elim
+    · rintro ⟨hc,hx⟩
+      simpa only [g, if_pos hc] using hx
+  have hr (x : X) (hx : g x = 0) : Surjective (mvfderiv J g x) := by
+    have hxC : x ∈ C ∧ s x = 0 := by
+      have hx' : x ∈ {x : X | g x = 0} := hx
+      rw [hset] at hx'
+      exact hx'
+    have hd : mvfderiv J g x = mvfderiv J s x := by
+      ext u
+      exact congrArg
+        (fun L : TangentSpace J x →L[ℝ] TangentSpace 𝓘(ℝ, F) (g x) ↦
+          (NormedSpace.fromTangentSpace (𝕜 := ℝ) (g x)) (L u))
+        ((hgerm x hxC.1).mfderiv_eq (I := J) (I' := 𝓘(ℝ, F)))
+    rw [hd]
+    exact hreg x hxC.2
+  simpa only [hset] using
+    NewBatch10.finite_even_zero_set_of_compact_transverse_map (I := J) hdim hF g hg hr
+
+/-- On each clopen part, the actual normal zeros of a self-transverse immersion have even cardinality.
 The proof counts the zeros of one small normal push-off, whose off-diagonal
 intersections continue the paired ordered double points of the same immersion. -/
-theorem even_normal_zeros_of_selfTransverse_immersion
+theorem even_normal_zeros_on_clopen_of_selfTransverse_immersion
     {n : ℕ} (hn : 0 < n) {M : Type*}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
@@ -488,8 +538,8 @@ theorem even_normal_zeros_of_selfTransverse_immersion
     (hzero : ∀ x, s x = 0 →
       (mvfderiv 𝓘(ℝ, E n) s x).toLinearMap.range =
         GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x)
-    (hfinite : {x : M | s x = 0}.Finite) :
-    Even {x : M | s x = 0}.ncard := by
+    (hfinite : {x : M | s x = 0}.Finite) (C : Set M) (hC : IsClopen C) :
+    Even {x : M | x ∈ C ∧ s x = 0}.ncard := by
   classical
   let I := 𝓘(ℝ, E n)
   have hreverse (x y : M) (hxy : x ≠ y) (he : f y = f x) :
@@ -510,7 +560,7 @@ theorem even_normal_zeros_of_selfTransverse_immersion
       (by simpa only [add_zero] using he.symm)
     exact same.1.symm
   obtain ⟨V,hV,hdiagV,hVU,ε₂,hε₂,hoff⟩ :=
-    exists_even_offDiagonal_pushOff f hf hi hself s hs hU hdiag hsep
+    exists_even_offDiagonal_pushOff_on_clopen f hf hi hself s hs C hC hU hdiag hsep
   let t := min ε₁ ε₂ / 2
   have ht : 0 < t := half_pos (lt_min hε₁ hε₂)
   have ht₁ : t < ε₁ := (half_lt_self (lt_min hε₁ hε₂)).trans_le (min_le_left _ _)
@@ -522,35 +572,42 @@ theorem even_normal_zeros_of_selfTransverse_immersion
     simp [Module.finrank_prod, two_mul]
   have htarget : 0 < Module.finrank ℝ (E (2*n)) := by
     simpa using Nat.mul_pos (by decide : 0 < 2) hn
-  obtain ⟨hAllFinite,hAllEven⟩ :=
-    NewBatch10.finite_even_zero_set_of_compact_transverse_map (I := I.prod I)
-      hdim htarget G hG (htrans t ht ht₁)
+  have hCC : IsClopen (C ×ˢ C) :=
+    ⟨hC.isClosed.prod hC.isClosed, hC.isOpen.prod hC.isOpen⟩
+  have hcount := finite_even_zeros_on_clopen (J := I.prod I)
+    hdim htarget G hG (htrans t ht ht₁) (C ×ˢ C) hCC
+  have hAllFinite : {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ G z = 0}.Finite := by
+    simpa only [Set.mem_prod, and_assoc] using hcount.1
+  have hAllEven : Even {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ G z = 0}.ncard := by
+    simpa only [Set.mem_prod, and_assoc] using hcount.2
   obtain ⟨hOutFinite,_,hOutEven⟩ := hoff t ht ht₂
-  let Z := {x : M | s x=0}
+  let Z := {x : M | x ∈ C ∧ s x=0}
+  have hZfinite : Z.Finite := hfinite.subset (fun _ hx ↦ hx.2)
   let diag : M → M × M := fun x ↦ (x,x)
-  let A := {z : M × M | z ∉ V ∧ f z.2-f z.1-t • s z.1=0}
-  have hparts : {z : M × M | G z=0} = diag '' Z ∪ A := by
+  let A := {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ z ∉ V ∧ f z.2-f z.1-t • s z.1=0}
+  have hparts : {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ G z=0} = diag '' Z ∪ A := by
     ext z
     constructor
-    · intro hz
+    · rintro ⟨hcx,hcy,hz⟩
       by_cases hv : z ∈ V
       · have hu : z ∈ U := hVU (subset_closure hv)
         have he : f z.2=f z.1+t • s z.1 := sub_eq_zero.mp hz
         obtain ⟨hyx,hsz⟩ := (hisolate z.1 z.2 hu (t • s z.1)
           ((GlobalEmbedding.Paper.normalSpace (I := I) f z.1).smul_mem t (hnormal z.1))).mp he
         have hs0 : s z.1=0 := (smul_eq_zero.mp hsz).resolve_left ht.ne'
-        exact Or.inl ⟨z.1,hs0,by ext <;> simp only [diag,hyx]⟩
-      · exact Or.inr ⟨hv,by simpa only [G,sub_add_eq_sub_sub] using hz⟩
+        exact Or.inl ⟨z.1,⟨hcx,hs0⟩,by ext <;> simp only [diag,hyx]⟩
+      · exact Or.inr ⟨hcx,hcy,hv,by simpa only [G,sub_add_eq_sub_sub] using hz⟩
     · rintro (⟨x,hx,rfl⟩ | hz)
-      · change f x-(f x+t • s x)=0
-        rw [show s x=0 from hx,smul_zero,add_zero,sub_self]
-      · simpa only [G,sub_add_eq_sub_sub] using hz.2
+      · refine ⟨hx.1,hx.1,?_⟩
+        change f x-(f x+t • s x)=0
+        rw [show s x=0 from hx.2,smul_zero,add_zero,sub_self]
+      · exact ⟨hz.1,hz.2.1,by simpa only [G,sub_add_eq_sub_sub] using hz.2.2.2⟩
   have hdisjoint : Disjoint (diag '' Z) A := by
     rw [Set.disjoint_left]
     rintro _ ⟨x,hx,rfl⟩ ha
-    exact ha.1 (hdiagV rfl)
-  have hcard : {z : M × M | G z=0}.ncard = Z.ncard+A.ncard := by
-    rw [hparts,Set.ncard_union_eq hdisjoint (hfinite.image diag) hOutFinite,
+    exact ha.2.2.1 (hdiagV rfl)
+  have hcard : {z : M × M | z.1 ∈ C ∧ z.2 ∈ C ∧ G z=0}.ncard = Z.ncard+A.ncard := by
+    rw [hparts,Set.ncard_union_eq hdisjoint (hZfinite.image diag) hOutFinite,
       Set.ncard_image_of_injective Z (show Injective diag from fun _ _ h ↦ congrArg Prod.fst h)]
   change Even Z.ncard
   change Even A.ncard at hOutEven
@@ -558,6 +615,28 @@ theorem even_normal_zeros_of_selfTransverse_immersion
   rcases hOutEven with ⟨b,hb⟩
   refine ⟨a-b,?_⟩
   omega
+
+/-- The total normal-zero parity is the clopen statement for the whole manifold. -/
+theorem even_normal_zeros_of_selfTransverse_immersion
+    {n : ℕ} (hn : 0 < n) {M : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (f s : M → E (2*n))
+    (hf : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) ∞ f)
+    (hi : ∀ x, Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) f x))
+    (hself : ∀ x y, x ≠ y → f x = f y →
+      Bijective (mvfderiv ((𝓘(ℝ, E n)).prod 𝓘(ℝ, E n))
+        (fun z : M × M ↦ f z.1 - f z.2) (x,y)))
+    (hs : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) ∞ s)
+    (hnormal : ∀ x, s x ∈ GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x)
+    (hzero : ∀ x, s x = 0 →
+      (mvfderiv 𝓘(ℝ, E n) s x).toLinearMap.range =
+        GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x)
+    (hfinite : {x : M | s x = 0}.Finite) :
+    Even {x : M | s x = 0}.ncard := by
+  simpa only [Set.mem_univ, true_and] using
+    even_normal_zeros_on_clopen_of_selfTransverse_immersion hn f s hf hi hself hs hnormal
+      hzero hfinite (Set.univ : Set M) isClopen_univ
 
 /-- A closed manifold admits one self-transverse immersion in twice its dimension
 and an actual transverse normal section with a finite even zero set. No immersion,
@@ -584,6 +663,34 @@ theorem exists_selfTransverse_immersion_with_even_normal_zeros
       (I := 𝓘(ℝ, E n)) (by simp) f hf hi
   exact ⟨f,hf,hi,hself,s,hs,hnormal,hzero,hfinite,
     even_normal_zeros_of_selfTransverse_immersion hn f s hf hi hself hs hnormal hzero hfinite⟩
+
+/-- One and the same immersion and transverse normal section have even zero
+count on every connected component. Components are clopen in a manifold;
+no separate immersion or separately chosen section is used on them. -/
+theorem exists_selfTransverse_immersion_with_componentwise_even_normal_zeros
+    {n : ℕ} (hn : 0 < n) {M : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] :
+    ∃ f : M → E (2*n),
+      ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) ∞ f ∧
+      (∀ x, Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) f x)) ∧
+      (∀ x y, x ≠ y → f x=f y →
+        Bijective (mvfderiv ((𝓘(ℝ, E n)).prod 𝓘(ℝ, E n))
+          (fun z : M × M ↦ f z.1-f z.2) (x,y))) ∧
+      ∃ s : M → E (2*n),
+        ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) ∞ s ∧
+        (∀ x, s x ∈ GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x) ∧
+        (∀ x, s x=0 → (mvfderiv 𝓘(ℝ, E n) s x).toLinearMap.range =
+          GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x) ∧
+        {x : M | s x=0}.Finite ∧
+        ∀ x : M, Even {y : M | y ∈ connectedComponent x ∧ s y=0}.ncard := by
+  letI : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace (E n) M
+  obtain ⟨f,hf,hi,hself,s,hs,hnormal,hzero,hfinite,_⟩ :=
+    exists_selfTransverse_immersion_with_even_normal_zeros (n := n) hn (M := M)
+  refine ⟨f,hf,hi,hself,s,hs,hnormal,hzero,hfinite,?_⟩
+  intro x
+  exact even_normal_zeros_on_clopen_of_selfTransverse_immersion hn f s hf hi hself
+    hs hnormal hzero hfinite (connectedComponent x) isClopen_connectedComponent
 
 end NormalZeroParity
 

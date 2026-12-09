@@ -3,6 +3,7 @@ import CriticalEmbedding.Reference.Checks.Estimates
 import GlobalEmbedding.Paper.PositiveRootOrthonormalization
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import Mathlib.Geometry.Manifold.SmoothApprox
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
@@ -220,10 +221,12 @@ def stableNormalBubbleCoordinates {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n) (x : E 
 theorem stableNormalBubbleCoordinates_smooth {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n) :
     ContDiff ℝ ∞ (stableNormalBubbleCoordinates Q) := by
   have hc : ContDiff ℝ ∞ (fun x => stableNormalCutoff n x) := (stableNormalCutoff n).contDiff
-  have hd := contDiff_norm_sq (E := E n) (n := ∞) |>.add (hc.pow 2)
-  exact ((((contDiff_const.mul hc).div hd fun x => (stableNormalDen_pos x).ne').smul
-    Q.toContinuousLinearEquiv.toContinuousLinearMap.contDiff).prodMk
-    ((contDiff_norm_sq.sub (hc.pow 2)).div hd fun x => (stableNormalDen_pos x).ne')
+  have hs : ContDiff ℝ ∞ (fun x : E n => ‖x‖ ^ 2) := contDiff_norm_sq ℝ
+  have hd := hs.add (hc.pow 2)
+  have ht : ContDiff ℝ ∞ (fun x : E n => 2 * stableNormalCutoff n x) := contDiff_const.mul hc
+  have hh := (ht.div hd (fun x => (stableNormalDen_pos x).ne')).smul
+    (Q.toContinuousLinearEquiv.toContinuousLinearMap.contDiff (n := ∞))
+  exact hh.prodMk ((hs.sub (hc.pow 2)).div hd (fun x => (stableNormalDen_pos x).ne'))
 
 theorem stableNormalBubbleCoordinates_unit {n : ℕ} (Q : E n ≃ₗᵢ[ℝ] E n) (x : E n) :
     ‖(stableNormalBubbleCoordinates Q x).1‖ ^ 2 +
@@ -324,10 +327,15 @@ theorem normal_projection_pole_jets {X Y : Type*}
     (a : Y) (ha : ‖a‖ = 1) {N : X → Y} {x : X} {L : X →L[ℝ] Y}
     (hN : HasFDerivAt N L x) (hunit : ∀ᶠ y in 𝓝 x, ‖N y‖ = 1) :
     let w (y : X) := a - inner ℝ a (N y) • N y
-    (w x = 0 ↔ N x = a ∨ N x = -a) ∧
+    (∀ᶠ y in 𝓝 x, ((ℝ ∙ N y)ᗮ).starProjection a = w y) ∧
+      (w x = 0 ↔ N x = a ∨ N x = -a) ∧
       (N x = a → HasFDerivAt w (-L) x) ∧
       (N x = -a → HasFDerivAt w L x) := by
   intro w
+  have hproj : ∀ᶠ y in 𝓝 x, ((ℝ ∙ N y)ᗮ).starProjection a = w y := by
+    filter_upwards [hunit] with y hy
+    rw [Submodule.starProjection_orthogonal_val, Submodule.starProjection_unit_singleton ℝ hy,
+      real_inner_comm (N y) a]
   have hnx := hunit.self_of_nhds
   have hzeros : w x = 0 ↔ N x = a ∨ N x = -a := by
     constructor
@@ -360,7 +368,7 @@ theorem normal_projection_pole_jets {X Y : Type*}
       have h := horth u
       rw [hx, real_inner_smul_left] at h
       exact (mul_eq_zero.mp h).resolve_left ht
-    have hφ : HasFDerivAt (fun y ↦ inner ℝ a (N y)) 0 x := by
+    have hφ : HasFDerivAt (fun y ↦ inner ℝ a (N y)) (0 : X →L[ℝ] ℝ) x := by
       rw [← hmap]
       exact (innerSL ℝ a).hasFDerivAt.comp x hN
     have hvalue : inner ℝ a (N x) = t := by
@@ -368,10 +376,92 @@ theorem normal_projection_pole_jets {X Y : Type*}
       ring
     simpa only [w, Pi.smul_apply, hvalue, ContinuousLinearMap.zero_smulRight, add_zero]
       using (hφ.smul hN).const_sub a
-  refine ⟨hzeros, ?_, ?_⟩
+  refine ⟨hproj, hzeros, ?_, ?_⟩
   · intro hx
     simpa only [one_smul] using hpole 1 one_ne_zero (by simpa using hx)
   · intro hx
     simpa only [neg_one_smul, neg_neg] using hpole (-1) (by norm_num) (by simpa using hx)
+
+end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+open Filter Metric
+open scoped ContDiff Topology
+
+private def normalPairAxisCutoff : ContDiffBump (0 : ℝ) := ⟨2, 3, by norm_num, by norm_num⟩
+
+/-- Relative cancellation of the standard pair on the tube. The transverse
+coordinates stay fixed, and the deformation is supported in a bounded box. -/
+def normalPairDeformation {r : ℕ} (s : ℝ) (p : ℝ × E r) : ℝ × E r :=
+  (p.1^2 - 1 + 2*s*normalPairAxisCutoff p.1*stableNormalCutoff r p.2, p.2)
+
+theorem normalPairDeformation_smooth {r : ℕ} :
+    ContDiff ℝ ∞ (fun z : ℝ × (ℝ × E r) => normalPairDeformation z.1 z.2) := by
+  have haxis : ContDiff ℝ ∞ (fun p : ℝ => normalPairAxisCutoff p) := normalPairAxisCutoff.contDiff
+  have hcross : ContDiff ℝ ∞ (fun p : E r => stableNormalCutoff r p) := (stableNormalCutoff r).contDiff
+  unfold normalPairDeformation
+  fun_prop
+
+theorem normalPairDeformation_exterior {r : ℕ} (s : ℝ) {p : ℝ × E r}
+    (outside : 3 ≤ ‖p.1‖ ∨ 3 ≤ ‖p.2‖) :
+    normalPairDeformation s p = normalPairDeformation 0 p := by
+  rcases outside with hx | hy
+  · have h : normalPairAxisCutoff p.1 = 0 := normalPairAxisCutoff.zero_of_le_dist
+      (by simpa [normalPairAxisCutoff] using hx)
+    simp [normalPairDeformation, h]
+  · have h : stableNormalCutoff r p.2 = 0 := (stableNormalCutoff r).zero_of_le_dist
+      (by simpa [stableNormalCutoff] using hy)
+    simp [normalPairDeformation, h]
+
+theorem normalPairDeformation_initial_zeros {r : ℕ} (p : ℝ × E r) :
+    normalPairDeformation 0 p = 0 ↔ p = (-1, 0) ∨ p = (1, 0) := by
+  rcases p with ⟨u,v⟩
+  constructor
+  · intro h
+    have h₁ := congrArg Prod.fst h
+    have h₂ := congrArg Prod.snd h
+    change v = 0 at h₂
+    simp [normalPairDeformation] at h₁
+    have hr : (u-1)*(u+1)=0 := by nlinarith
+    rcases mul_eq_zero.mp hr with hpos | hneg
+    · exact Or.inr (Prod.ext (by linarith) h₂)
+    · exact Or.inl (Prod.ext (by linarith) h₂)
+  · rintro (h | h) <;> rw [h] <;> norm_num [normalPairDeformation, Prod.ext_iff]
+
+theorem normalPairDeformation_final_ne_zero {r : ℕ} (p : ℝ × E r) :
+    normalPairDeformation 1 p ≠ 0 := by
+  rcases p with ⟨u,v⟩
+  intro h
+  have h₂ := congrArg Prod.snd h
+  change v = 0 at h₂
+  subst v
+  have h₁ := congrArg Prod.fst h
+  change u^2 - 1 + 2*1*normalPairAxisCutoff u*stableNormalCutoff r 0 = 0 at h₁
+  rw [stableNormalCutoff_one (by simp)] at h₁
+  by_cases near : ‖u‖ ≤ 2
+  · have haxis : normalPairAxisCutoff u = 1 := normalPairAxisCutoff.one_of_mem_closedBall
+      (by simpa only [mem_closedBall, dist_zero_right, normalPairAxisCutoff] using near)
+    rw [haxis] at h₁
+    nlinarith [sq_nonneg u]
+  · have hfar : 2 < |u| := lt_of_not_ge near
+    have hsq : (2:ℝ)^2 < |u|^2 := by
+      simpa only [pow_two] using mul_self_lt_mul_self (by norm_num : (0:ℝ) ≤ 2) hfar
+    rw [sq_abs] at hsq
+    nlinarith [normalPairAxisCutoff.nonneg' u]
+
+/-- Relative smoothing of an actual nowhere-zero collar extension, with an
+explicit radius preserving nonvanishing. The original values on the closed
+collar are unchanged. -/
+theorem smoothNonzeroExtension_eqOn {n q : ℕ} {f : E n → E q}
+    (hf : Continuous f) (away : ∀ x, f x ≠ 0) {S U : Set (E n)}
+    (closed : IsClosed S) (collar : U ∈ 𝓝ˢ S) (smooth : ContDiffOn ℝ ∞ f U) :
+    ∃ g : E n → E q, ContDiff ℝ ∞ g ∧ EqOn g f S ∧ ∀ x, g x ≠ 0 := by
+  obtain ⟨g, hg, close, agree, _⟩ := hf.exists_contDiff_approx_and_eqOn ∞ hf.norm
+    (fun x => norm_pos_iff.mpr (away x)) closed collar smooth
+  refine ⟨g, hg, agree, ?_⟩
+  intro x hx
+  have bad := close x
+  rw [hx, dist_zero_left] at bad
+  exact (lt_irrefl _) bad
 
 end CriticalEmbedding.Reference
