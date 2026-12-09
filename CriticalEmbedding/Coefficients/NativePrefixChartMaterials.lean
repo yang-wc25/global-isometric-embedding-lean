@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeCappedHorizontalResponse
+import CriticalEmbedding.Installation.FiniteInstallationFamily
+import CriticalEmbedding.Convergence.ManifoldScalarSmoothing
 
 /-! The same buffered atlas carries the native prefix and the raw
 horizontal table. Its actual partition supplies the covering property.
