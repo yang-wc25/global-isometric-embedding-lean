@@ -103,6 +103,7 @@ theorem MixedPhysicalWeight.realVelocity_chart_transition (U : Weight) (L : Site
           (fun h ↦ onBody (Or.inr h))
         have goneR := (same (U.weight.realField k)).symm.trans zeroR
         have goneI := (same (U.weight.imagField k)).symm.trans zeroI
+        dsimp only [Function.comp_apply] at goneR goneI
         funext c
         simp [R,weightFourierVelocity,weightRealSlot,weightImagSlot,demodulatedVelocity,zeroR,zeroI,goneR,goneI]
   unfold realVelocityCoefficients
