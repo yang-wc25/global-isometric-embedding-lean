@@ -1508,6 +1508,47 @@ theorem physicalSchwartzUntransport_centered_uniform_prices
       ((SchwartzMap.le_seminorm ℝ k n g (e.symm x)).trans chirpPrice) (pow_nonneg hRp _)
     _ = _ := by change R^(k+n)*(A*Q) = R^(k+n)*A*Q; ring
 
+/-- Price the source of the centred Hermite inverse from its physical jets.
+The mask is supported within radius `b` of `c`, so the scaled source can
+occupy a ball of radius `b/d` in the oscillator variable. -/
+theorem physicalSchwartzRescaledSource_rectangle (k n : ℕ) (c : X) (d b : ℝ)
+    (hd : 0 < d) (source : X → ℂ) (f : SchwartzMap X ℂ)
+    (read : ∀ y, f y = source (c+d • y)) (support : tsupport source ⊆ Metric.closedBall c b)
+    (M : ℝ) (hM : 0 ≤ M)
+    (jets : ∀ j ≤ n, ∀ x ∈ tsupport source, d^j*‖iteratedFDeriv ℝ j source x‖ ≤ M) :
+    ((Finset.Iic (k,n)).sup (schwartzSeminormFamily ℝ X ℂ)) f ≤
+      (max 1 (b/d))^k*M := by
+  let shifted := fun x : X => source (c+x)
+  let L := GlobalEmbedding.Continuation.slowDilation (D := X) d hd.ne'
+  have eqn : (f : X → ℂ) = shifted ∘ L := funext read
+  have scale (j : ℕ) (y : X) :
+      ‖iteratedFDeriv ℝ j (f : X → ℂ) y‖ = d^j*‖iteratedFDeriv ℝ j source (c+d • y)‖ := by
+    rw [eqn,GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation shifted d hd.ne' j y]
+    change ‖d^j • iteratedFDeriv ℝ j (fun x => source (c+x)) (d • y)‖ = _
+    rw [norm_smul,Real.norm_of_nonneg (pow_nonneg hd.le j),
+      iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := source) j c (d • y)]
+  have large : 1 ≤ max 1 (b/d) := le_max_left _ _
+  have paid : 0 ≤ (max 1 (b/d))^k*M := mul_nonneg (pow_nonneg (zero_le_one.trans large) _) hM
+  apply Seminorm.finset_sup_apply_le paid
+  rintro ⟨w,j⟩ ij
+  have orders := Finset.mem_Iic.mp ij
+  change SchwartzMap.seminorm ℝ w j f ≤ _
+  apply SchwartzMap.seminorm_le_bound ℝ w j f paid
+  intro y
+  rw [scale]
+  by_cases inside : c+d • y ∈ tsupport source
+  · have fit := Metric.mem_closedBall.mp (support inside)
+    rw [dist_eq_norm,show c+d • y-c=d • y by abel,norm_smul,Real.norm_of_nonneg hd.le] at fit
+    have radial : ‖y‖ ≤ b/d := (le_div_iff₀ hd).2 (by simpa only [mul_comm] using fit)
+    have weight := (pow_le_pow_left₀ (norm_nonneg _) (radial.trans (le_max_right _ _)) w).trans
+      (pow_le_pow_right₀ large orders.1)
+    exact mul_le_mul weight (jets j orders.2 _ inside)
+      (mul_nonneg (pow_nonneg hd.le _) (norm_nonneg _)) (pow_nonneg (zero_le_one.trans large) _)
+  · have gone : iteratedFDeriv ℝ j source (c+d • y) = 0 := by
+      simpa only [iteratedFDeriv_zero,Pi.zero_apply] using
+        ((notMem_tsupport_iff_eventuallyEq.mp inside).iteratedFDeriv ℝ j).eq_of_nhds
+    simpa only [gone,norm_zero,mul_zero] using paid
+
 /-- The negative harmonic uses the very same budget and original positive
 amplitude. No second parameter purchase is made after conjugation. -/
 theorem physicalSchwartzTransport_uniform_signed_prices (R : ℝ) (hR : 1 ≤ R) (k n : ℕ) :
@@ -1561,6 +1602,7 @@ theorem physicalSchwartzTransport_uniform_scaled_prices (R : ℝ) (hR : 1 ≤ R)
 #print axioms physicalSchwartzChirp_uniform_growth
 #print axioms physicalSchwartzTransport_uniform_prices
 #print axioms physicalSchwartzUntransport_centered_uniform_prices
+#print axioms physicalSchwartzRescaledSource_rectangle
 #print axioms physicalSchwartzTransport_uniform_signed_prices
 #print axioms physicalSchwartzTransport_uniform_scaled_prices
 
