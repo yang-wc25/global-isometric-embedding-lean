@@ -56,7 +56,8 @@ theorem native_spectral_section [CompleteSpace A] (R : A × Z → ℝ) (p₀ : A
       field_simp [ha]
     rw [hL] at h
     exact h
-  have hin := (hasFDerivAt_const (𝕜 := ℝ) p₀ (0:ℝ)).prodMk (hasFDerivAt_id (0:ℝ))
+  have hin : HasFDerivAt (fun t : ℝ => (p₀,t)) (ContinuousLinearMap.inr ℝ A ℝ) 0 :=
+    hasFDerivAt_prodMk_right (𝕜 := ℝ) p₀ (0 : ℝ)
   have hiv : (fderiv ℝ K o' ∘L ContinuousLinearMap.inr ℝ A ℝ).IsInvertible := by
     rw [((hK.self_of_nhds.differentiableAt (by simp)).hasFDerivAt.comp 0 hin).unique hpart]
     exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
@@ -112,7 +113,8 @@ theorem native_gaussian_correction_at_surd
     (hh : let Z := sqrtWeightedColumns (phaseImaginaryWeight H) X
       spectralRatio (gramCross Z) (gramDet Z) = quadraticSurd q) :
     OpenedScalarCorrection e u H X F :=
-  native_gaussian_correction_at_irrational e u X F H hs hF hp hG (hh.symm ▸ quadraticSurd_irrational q)
+  native_gaussian_correction_at_irrational e u X F H hs hF hp hG
+    ((congrArg Irrational hh).mpr (quadraticSurd_irrational q))
 
 variable {S N E : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
@@ -129,6 +131,16 @@ def NativePhysicalSampleAt (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃
     H.transpose = H ∧ H * T.1 = T.2 ∧ (phaseImaginaryWeight H).PosDef ∧
     phaseCompatibilityMatrix T.1 T.2 = 0 ∧ (phaseRowGram T.1 T.2).PosDef ∧
     (Irrational (nativePhysicalRatio j metric e C D u b Q H) → OpenedScalarCorrection e u H T.1 T.2)
+
+private theorem haarSampling_of_positive_partial [FiniteDimensional ℝ Z] [MeasurableSpace Z]
+    [BorelSpace Z] (m : Measure Z) [m.IsAddHaarMeasure] (rate : A × Z → ℝ)
+    (p : A) (z d : Z) (U : Set (A × Z)) (hU : IsOpen U) (ho : (p,z) ∈ U)
+    (hs : ContDiffAt ℝ ∞ rate (p,z)) (hd : 0 < fderiv ℝ rate (p,z) (0,d)) :
+    ∀ K : Set Z, IsCompact K → NativeHaarSampling m rate p z U K := by
+  intro K hK
+  have hc : ContDiffAt ℝ 1 rate (p,z) := hs.of_le (by simp)
+  exact CriticalEmbedding.Correction.SpectralSampling.exists_local_haar_sampling_window
+    (P := A) (E := Z) (U := U) (K₀ := K) m rate p z d hU ho hc hd hK
 
 /-- A single operator-norm reserve allows *both* components of the actual
 jet to differ from their nominal values. All points in the reserve use
@@ -176,7 +188,9 @@ theorem smooth_full_jet_native_sampling_reserve [CompleteSpace A] [FiniteDimensi
   have hd : ContDiff ℝ ∞ (fun w : P × Z => D w.1) := (contDiff_snd.comp contDiff_snd).comp contDiff_fst
   obtain ⟨b',Q',H',W,hW,hw,hb,hQ,hH,hws,hslope,_,hbSmooth,hQSmooth,hHSmooth⟩ :=
     smooth_joint_native_haar_of_physical_crossing j metric hm e C D pstar hon hdim m ξ Ψ x t₀ hx hΨ
-      ((hG.mem_nhds ho).mono fun w h => ⟨hc.contDiffAt,hd.contDiffAt,(hgeom w h).1,(hgeom w h).2⟩) b Q H trace
+      (by
+        filter_upwards [hG.mem_nhds ho] with w hw
+        exact ⟨hc.contDiffAt,hd.contDiffAt,(hgeom w hw).1,(hgeom w hw).2⟩) b Q H trace
   let rate := fun w : P × Z => nativePhysicalRatio j metric e (C w.1) (D w.1) (ξ w) (b' w) (Q' w) (H' w)
   let U := W ∩ G
   have hu : IsOpen U := hW.inter hG
@@ -187,7 +201,9 @@ theorem smooth_full_jet_native_sampling_reserve [CompleteSpace A] [FiniteDimensi
     rw [hb,hQ,hH]
     exact hit
   obtain ⟨z,hz,he⟩ := native_spectral_section rate pstar z₀ (fderiv ℝ Ψ (x t₀) (deriv x t₀))
-    ((hu.mem_nhds hcenter).mono fun w hw => hs w hw) hslope
+    (by
+      filter_upwards [hu.mem_nhds hcenter] with w hw
+      exact hs w hw) hslope
   have hpath : Tendsto (fun p : P => (p,z p)) (𝓝 pstar) (𝓝 (pstar,z₀)) := by
     rw [← hz]
     exact (continuousAt_id.prodMk he.self_of_nhds.1.continuousAt).tendsto
@@ -202,9 +218,8 @@ theorem smooth_full_jet_native_sampling_reserve [CompleteSpace A] [FiniteDimensi
   · intro i
     exact (hQSmooth i).mono inter_subset_left
   · exact hHSmooth.mono inter_subset_left
-  · intro K hK
-    exact CriticalEmbedding.Correction.SpectralSampling.exists_local_haar_sampling_window m rate pstar z₀
-      (fderiv ℝ Ψ (x t₀) (deriv x t₀)) hu hcenter ((hs _ hcenter).of_le (by simp)) hslope hK
+  · exact haarSampling_of_positive_partial m rate pstar z₀
+      (fderiv ℝ Ψ (x t₀) (deriv x t₀)) U hu hcenter (hs (pstar,z₀) hcenter) hslope
   · intro p hp C' hC' d' hd'
     let v : P := (p,(C',d'))
     have hv : v ∈ Metric.ball pstar η := by
