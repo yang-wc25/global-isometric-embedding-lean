@@ -33,6 +33,15 @@ def commonMaterialSpectralFraction (f : Fin 3 → Pos) : Pos :=
 def commonMaterialDeterminantPrice (p : Fin 3 → Pos) : Pos :=
   ⟨max (p 0:ℝ) (max (p 1:ℝ) (p 2:ℝ)),(p 0).2.trans_le (le_max_left _ _)⟩
 
+/-- Reserve the fourth movement before choosing the block and its mesh.
+The coefficient comes from the first normal rate of this same book. -/
+def NativeGridSeedCosts.reserveFourthNormalMovement (K : NativeGridSeedCosts) (n r m : ℕ) :
+    NativeGridSeedCosts :=
+  let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0
+  { K with meanMovement := fun i ↦ if i = 2 then
+      max (K.meanMovement 2) (((grade+3 : ℕ) : ℝ≥0)*(K.mean 0).coefficient)
+    else K.meanMovement i }
+
 theorem commonMaterialSpectralFraction_le (f : Fin 3 → Pos) (i : Fin 3) :
     (commonMaterialSpectralFraction f:ℝ) ≤ f i := by
   fin_cases i
@@ -883,6 +892,151 @@ def CommonGridTerminalWordGeometry.with_sampled_fourth_tensor (V Z : Weight) (ro
           exact component.budget.2.2 k hk z (mem_singleton _) }
   exact words.withMean j β u inverse kernel cost site phase wave r m o b box U cover V Z 2 rowPrice
     (normal.materialMean (q := q) j β u inverse cost site phase wave r m U V Z)
+
+section PrepaidFourthNormalMeans
+
+local notation "K₄" => cost.reserveFourthNormalMovement n r m
+local notation "P₄" => pricedGridParameters (κ := κ) (q := q) j β u site.atlas w₃ r m raw K₄
+local notation "grade₄" => quarticFeedbackBase m d₃
+
+/-- The earlier normal velocity contributes to the two mixed products of
+the cubic source. Its loss is paid by stage one of the chosen seed book. -/
+private theorem firstNormalRate_loss_paid :
+    (((K₄).mean 0).loss:ℝ)*((P₄).β+(P₄).η) ≤ 1/160 := by
+  let K := (K₄).physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+  let cuts := nativeGridCountRate ι n
+  let B := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β u m d₃ buffered K cuts
+  let g := quarticGramSeedRate (quarticFeedbackSourceOrder m d₃ 1) (B.2 0) (B.2 1) (B.2 2) 1
+  have first : (K.mean 0).loss ≤ (B.2 1).loss := le_max_left _ _
+  have product : (B.2 1).loss ≤ g.loss := by
+    change _ ≤ max (0+(B.2 0).loss+(B.2 1).loss) (0+(B.2 1).loss+(B.2 0).loss)
+    exact (le_add_of_nonneg_left (zero_le _)).trans (le_max_left _ _)
+  have stage : B.1 1 = foldedPhysicalSeedRate j (quarticFeedbackSourceOrder m d₃ 1) 1
+      (K.mask 1) (B.2 0) (B.2 1) (B.2 2) 1 :=
+    prepaidGridBook_stage (κ := κ) (ι := ι) (q := q) (M := M) j β u m d₃ buffered K cuts 1
+  have folded : g.loss ≤ (B.1 1).loss := by
+    rw [stage]
+    change g.loss ≤ (0+(K.mask 1).loss)+max g.loss g.loss
+    rw [max_self]
+    exact le_add_of_nonneg_left (zero_le _)
+  have included : ((K.mean 0).loss:ℝ) ≤ 3*(K.primaryCount.loss:ℝ)+((B.1 1).loss:ℝ) :=
+    (show ((K.mean 0).loss:ℝ) ≤ ((B.1 1).loss:ℝ) from first.trans (product.trans folded)).trans
+      (le_add_of_nonneg_left (mul_nonneg (by norm_num) K.primaryCount.loss.property))
+  let inventory := nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β u r m buffered K cuts
+  have fee := physicalSamplingParameters_fee n r Finset.univ inventory (Finset.mem_univ (1 : Fin 3))
+  change (3*(K.primaryCount.loss:ℝ)+((B.1 1).loss:ℝ))*((P₄).β+(P₄).η) ≤ 1/160 at fee
+  exact (mul_le_mul_of_nonneg_right included (add_nonneg (P₄).beta_pos.le (P₄).eta_pos.le)).trans fee
+
+/-- Pay the fourth movement from the original finite normal positions
+and their first-stage velocity table at the coarse width. -/
+theorem prepaid_fourth_normal_movement {count : ℕ} (means : Fin count → QuarticMeanField n M)
+    (width : site.exponent = blockExponent r+2*(P₄).β)
+    (jets : MaterialGridMeanJets (q := q) j β u site phase wave r m raw K₄ 0 means)
+    (position : ∀ x : M, (∑ l, ‖(means l).field x‖) ≤ (((K₄).mean 0).coefficient:ℝ)*
+      site.amplitude^(-(((K₄).mean 0).loss:ℝ)*((P₄).β+(P₄).η))*(L₃).δ^(-1:ℝ)) :
+    ∀ a z, z ∈ (L₃).obs a →
+      meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ (((L₃).chart a).symm : X → M))
+        z (grade₄ 2) (L₃).δ ≤ ((K₄).meanMovement 2:ℝ)*site.amplitude^(-(1/40:ℝ))*(L₃).δ^(-9/2:ℝ) := by
+  classical
+  intro a z hz
+  let f := (finiteNormalMean Finset.univ means).field ∘ (((L₃).chart a).symm : X → M)
+  let w := Real.sqrt (site.amplitude^(blockExponent r))
+  let c : ℝ := ((K₄).mean 0).coefficient
+  let gain := site.amplitude^(-(((K₄).mean 0).loss:ℝ)*((P₄).β+(P₄).η))
+  let perOrder := c*gain*(L₃).δ^(-3/2:ℝ)
+  have δpos : 0 < (L₃).δ := Real.rpow_pos_of_pos site.positive _
+  have δone : (L₃).δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
+  have cpos : 0 ≤ c := ((K₄).mean 0).coefficient.property
+  have gainPos : 0 ≤ gain := Real.rpow_nonneg site.positive.le _
+  have perPos : 0 ≤ perOrder := mul_nonneg (mul_nonneg cpos gainPos) (Real.rpow_nonneg δpos.le _)
+  have grades : grade₄ 2 ≤ grade₄ 0 := (quarticFeedbackBase_values m d₃).2.2.le.trans (quarticFeedbackBase_ge m d₃ 0)
+  have wider : (L₃).δ ≤ w := by
+    calc
+      (L₃).δ = (L₃).δ ^ (1:ℝ) := (Real.rpow_one _).symm
+      _ ≤ Real.sqrt (L₃).δ := by
+        rw [Real.sqrt_eq_rpow]
+        exact Real.rpow_le_rpow_of_exponent_ge δpos δone (by norm_num)
+      _ ≤ w := by
+        apply Real.sqrt_le_sqrt
+        apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+        change blockExponent r ≤ site.exponent
+        rw [width]
+        linarith only [(P₄).beta_pos]
+  have value : ‖f z‖ ≤ perOrder := calc
+    _ = ‖∑ l, (means l).field (((L₃).chart a).symm z)‖ := by
+      simp only [f,Function.comp_apply,finiteNormalMean,Finset.sum_apply]
+    _ ≤ _ := norm_sum_le _ _
+    _ ≤ c*gain*(L₃).δ^(-1:ℝ) := position _
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_ge δpos δone (by norm_num : (-3/2:ℝ) ≤ -1)) (mul_nonneg cpos gainPos)
+  obtain ⟨fees,paid,each⟩ := jets 0 rfl a z hz
+  have total : (∑ l, fees l) ≤ perOrder := by
+    have exp : -3*(((0 : Fin 2).val+1:ℕ):ℝ)/2 = (-3/2:ℝ) := by norm_num
+    have bound := paid.bound
+    rw [ForcingSeedRate.value,exp] at bound
+    exact bound
+  have readOrder (k : Fin (grade₄ 2+3)) :
+      (L₃).δ^k.val*‖iteratedFDeriv ℝ k.val (fderiv ℝ f) z‖ ≤ perOrder := by
+    have hk := k.isLt
+    rw [norm_iteratedFDeriv_fderiv]
+    exact (finiteNormalMean_observed_jet L₃ means a z hz k.val (L₃).δ w δpos.le wider fees
+      (fun l ↦ each l k.val (by omega))).trans total
+  have budget : meanObservationPrice f z (grade₄ 2) (L₃).δ ≤ ((grade₄ 0+3:ℕ):ℝ)*perOrder := by
+    change max ‖f z‖ (∑ k : Fin (grade₄ 2+3), (L₃).δ^k.val*‖iteratedFDeriv ℝ k.val (fderiv ℝ f) z‖) ≤ _
+    apply max_le
+    · have one : (1:ℝ) ≤ ((grade₄ 0+3:ℕ):ℝ) := by exact_mod_cast (by omega : 1 ≤ grade₄ 0+3)
+      exact value.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right one perPos)
+    · calc
+        _ ≤ ∑ _k : Fin (grade₄ 2+3), perOrder := Finset.sum_le_sum fun k _ ↦ readOrder k
+        _ = ((grade₄ 2+3:ℕ):ℝ)*perOrder := by simp [nsmul_eq_mul]
+        _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.add_le_add_right grades 3) perPos
+  have reserve : ((grade₄ 0+3:ℕ):ℝ)*c ≤ ((K₄).meanMovement 2:ℝ) := by
+    have bought : ((grade₄ 0+3:ℕ):ℝ≥0)*((K₄).mean 0).coefficient ≤ (K₄).meanMovement 2 :=
+      le_max_right (cost.meanMovement 2) _
+    exact_mod_cast bought
+  have loss := firstNormalRate_loss_paid (κ := κ) (q := q) j β u inverse cost site r m
+  have hg : gain ≤ site.amplitude^(-(1/40:ℝ)) :=
+    Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [loss])
+  have scale : (L₃).δ^(-3/2:ℝ) ≤ (L₃).δ^(-9/2:ℝ) :=
+    Real.rpow_le_rpow_of_exponent_ge δpos δone (by norm_num)
+  apply budget.trans
+  calc
+    ((grade₄ 0+3:ℕ):ℝ)*perOrder = (((grade₄ 0+3:ℕ):ℝ)*c)*gain*(L₃).δ^(-3/2:ℝ) := by
+      dsimp only [perOrder]
+      ring
+    _ ≤ _ := mul_le_mul (mul_le_mul reserve hg gainPos ((K₄).meanMovement 2).property) scale
+      (Real.rpow_nonneg δpos.le _) (mul_nonneg ((K₄).meanMovement 2).property (Real.rpow_nonneg site.positive.le _))
+
+/-- The exact strain and the paid broad normal fields determine the fourth
+mean on the words selected with the reserved book. -/
+def CommonGridTerminalWordGeometry.with_prepaid_exact_fourth_tensor (V Z : Weight) (rowPrice : ℝ≥0)
+    (words : CommonGridTerminalWordGeometry (q := q) j β u inverse kernel K₄
+      site phase wave r m o b box U cover V Z 2 rowPrice)
+    {count : ℕ} (means : Fin count → QuarticMeanField n M)
+    (width : site.exponent = blockExponent r+2*(P₄).β)
+    (jets : MaterialGridMeanJets (q := q) j β u site phase wave r m raw K₄ 0 means)
+    (position : ∀ x : M, (∑ l, ‖(means l).field x‖) ≤ (((K₄).mean 0).coefficient:ℝ)*
+      site.amplitude^(-(((K₄).mean 0).loss:ℝ)*((P₄).β+(P₄).η))*(L₃).δ^(-1:ℝ))
+    (reading : ∀ a z, z ∈ (L₃).obs a → ∃ (O : Set X) (read : Fin count → X → X → X → ℝ),
+      IsOpen O ∧ z ∈ O ∧ ∀ l, NormalMeanReading (L₃).G ((L₃).chart a) (L₃).slope (means l) O (read l))
+    (strain : ∀ a, EqOn (chartTensorField ((L₃).chart a) (linearStrain (I := IM) (L₃).slope (L₃).G
+      (finiteNormalMean Finset.univ means).field))
+      (chartTensorField ((L₃).chart a) (mixedFourthZeroTensor L₃ U V Z).val) ((L₃).chart a).target) :
+    CommonGridTerminalMeanGeometry (q := q) j β u inverse kernel K₄ site phase wave r m
+      o b box U cover V Z 2 rowPrice := by
+  have move := prepaid_fourth_normal_movement (κ := κ) (q := q) j β u inverse cost site phase wave r m
+    means width jets position
+  apply words.with_sampled_fourth_tensor j β u inverse kernel K₄ site phase wave r m o b box U cover V Z
+    rowPrice means move reading
+  intro a z hz
+  have hit : z ∈ ((L₃).chart a).target := nativeOuterCutoff_support_in_chart ((L₃).atlas.supportCutoff a) _ _ hz
+  refine ⟨((L₃).chart a).target,((L₃).chart a).open_target,hit,?_⟩
+  apply ForcingJet.congr ((L₃).chart a).open_target (singleton_subset_iff.mpr hit)
+    (ForcingJet.zero.increase (mul_nonneg ((K₄).meanError 2).property (Real.rpow_nonneg site.positive.le _)))
+  intro y hy
+  exact sub_eq_zero.mpr ((strain a) hy).symm
+
+end PrepaidFourthNormalMeans
 
 /-- Use the actual fourth placements and their strain error after the
 second return. The nonzero words, their tensor and their grid all come
@@ -4959,6 +5113,9 @@ end PrepaidPhysicalRun
 #print axioms CommonGridTerminalHistory.of_fourth_source_geometry
 #print axioms CommonGridFourthNormalMeans.materialMean
 #print axioms CommonGridTerminalWordGeometry.with_sampled_fourth_tensor
+#print axioms NativeGridSeedCosts.reserveFourthNormalMovement
+#print axioms prepaid_fourth_normal_movement
+#print axioms CommonGridTerminalWordGeometry.with_prepaid_exact_fourth_tensor
 #print axioms CommonGridTerminalFourthSourceGeometry.of_fourth_normal_means
 #print axioms PhysicalIterationStandard.TerminalRunSupply.of_fourth_source_geometry
 #print axioms exists_short_seed_chart_priced_terminal_run_with_fourth_source
