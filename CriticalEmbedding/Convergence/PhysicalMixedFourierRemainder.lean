@@ -7,10 +7,13 @@ the remaining mean is kept as the separate normal-mean input. -/
 
 noncomputable section
 set_option quotPrecheck false
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 120000
 open Set Filter Function Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {κ «ι» M : Type*} {n : ℕ} [DecidableEq κ] [TopologicalSpace M] [ChartedSpace (E n) M]
     [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -37,7 +40,7 @@ private theorem gridGram_zero_slots {A B : QuarticWeight n M} {pa : WeightCarrie
   classical
   intro x y
   have eq := physicalGramCoefficients_mean ka kb e z u v
-  simpa [formalTrigMean,Fintype.sum_sum_type,jointVelocityLabels,jointLeftVelocity,jointRightVelocity,x,y] using eq
+  simpa only [formalTrigMean,Fintype.sum_sum_type,jointVelocityLabels,jointLeftVelocity,jointRightVelocity,x,y] using eq
 
 theorem physicalGram_zero_transpose {A B : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
     (ka : LiftedWeightCarriers pa Row) (kb : LiftedWeightCarriers pb Row) (e : OpenPartialHomeomorph M X)
@@ -453,7 +456,7 @@ def MixedFourierCells.of_previous (L : Site) (U V Z : Weight) (i : Fin 3) (P : M
       tsupport (U.weight.realField a) ∪ tsupport (U.weight.imagField a)) :
       U.label a ∈ integerPrimaryWords (palette c) 1 := by
     have body : (L.chart (origin c)).symm y ∈ (L.chart (P.source a)).symm '' P.body a :=
-      active.elim (P.realBody a) (P.imagBody a)
+      active.elim (fun h ↦ P.realBody a h) (fun h ↦ P.imagBody a h)
     have mem : P.primary a ∈ palette c :=
       Finset.mem_image.mpr ⟨a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,y,hy,body⟩,rfl⟩
     exact integerPrimaryWords_of_letter ((mem_integerPrimaryLetters (palette c) _).2
@@ -544,7 +547,7 @@ theorem principal_remainder_derivatives (b : «ι») (z u v : X) (hz : z ∈ ((L
     calc
       _ = iteratedFDerivWithin ℝ k (0 : X → ℝ) ((Lₚ).chart b).target z :=
         eq.iteratedFDerivWithin (𝕜 := ℝ) k hz
-      _ = 0 := by rw [iteratedFDerivWithin_zero]
+      _ = 0 := by simp only [iteratedFDerivWithin_zero, Pi.zero_apply]
   refine ⟨?_,withinJet⟩
   rwa [← iteratedFDerivWithin_of_isOpen k ((Lₚ).chart b).open_target hz]
 
@@ -610,7 +613,7 @@ theorem fourth_remaining_of_normal_sampling
   refine ⟨O,read,continuum,0,meanError b z k * (‖u‖ * ‖v‖),openO,here,normal,(zero_add _).le,?_,err⟩
   refine ⟨⟨((Lₚ).chart b).target,((Lₚ).chart b).open_target,ht,?_,?_⟩⟩
   · exact (show ContDiffOn ℝ k (0 : X → ℝ) ((Lₚ).chart b).target from contDiffOn_const).congr eq z ht
-  · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k ht,iteratedFDerivWithin_zero,norm_zero,mul_zero]
+  · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k ht,iteratedFDerivWithin_zero,Pi.zero_apply,norm_zero,mul_zero]
 
 theorem fourierMeanErrorBounds {α : Type*} (σ : ℝ) (I : Finset α) (means : α → QuarticMeanField n M)
     (paid : G.RemainingMeanErrors site phase wave U V Z i j d m gain price T δ meanValue meanError σ I means) :
