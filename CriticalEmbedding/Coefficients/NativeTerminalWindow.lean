@@ -77,9 +77,10 @@ theorem terminalFieldsAt_of_same_candidate (seed : UnitReferenceSeed (E := Criti
   refine ⟨fun i => ws i.castSucc,wm,winv,fun i x => mulw i.castSucc x,?_,sep,h₀,h₁,he⟩
   intro i x
   refine ⟨rank i x,?_⟩
-  have energy := referenceNormalSphereSpray_energy (I := Iₘ) f id (fun _ => 1) (fun _ => 1)
-    seed.columns (a i) 1 x zero_lt_one (by simpa only [one_pow] using seed.energy x)
-  exact (true_pair_energy (P i x)).trans (by simpa only [one_pow] using energy)
+  have energy := nativeFourierTable.preserves_slice_energy D
+    (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) z seed (id : M → M) pulse a i x
+  exact (congrArg (fun s : ℝ ↦ (1/2 : ℝ)*s) energy).trans
+    ((true_pair_energy (seed.normalColumn x)).trans (seed.energy x))
 
 /-- For a fixed elected integer and raw field both neighborhoods are
 uniform over the material manifold. The terminal debit uses the actual
