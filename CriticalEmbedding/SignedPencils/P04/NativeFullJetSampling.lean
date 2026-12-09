@@ -40,7 +40,9 @@ theorem NativePhysicalCrossingTrace.congr_angle
     (congrArg (fun s : ℝ => 0 < s) hr.deriv_eq).mpr hd
   refine ⟨hc,hslope,?_⟩
   filter_upwards [he,hg] with t ht hg
-  simpa only [ht] using hg
+  refine ⟨(congrArg (fun u : StrongDual ℝ V => finrank ℝ (mixedStressPencil j C u).ker = 2)
+    ht).mpr hg.1, ?_⟩
+  simpa only [ht] using hg.2
 
 /-- Positive full-jet radius and one measured source for an entire
 neighborhood of actual tensors. The native angular right/left inverse
@@ -103,6 +105,11 @@ theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
             (∀ i, Q w i ∈ C.ker ∧ ∀ y, mixedStressCovector j (ξ w) y (Q w i) = 0) ∧
             OpenedScalarCorrection e (ξ w) (H w) T.1 T.2 := by
   intro J Raw v₀ rank
+  letI : NormedAddCommGroup (S →L[ℝ] N) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedAddCommGroup (V →L[ℝ] S →L[ℝ] N) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedAddCommGroup J :=
+    @Prod.normedAddCommGroup (S →L[ℝ] N) (V →L[ℝ] S →L[ℝ] N) _ _
+  letI : NormedAddCommGroup Raw := @Prod.normedAddCommGroup A J _ _
   letI : CompleteSpace J := FiniteDimensional.complete ℝ J
   let B := fun v : Raw => v.2.1
   let u := chart (1,0)
@@ -115,8 +122,11 @@ theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
   obtain ⟨d,U₀,hOp,h₀,_,hsiz,hosts⟩ := exists_native_ordinary_family_at_elected_mixedStress_angle
     (M := M) hr j B v₀ isOpen_univ (mem_univ _) hB.contDiffOn hon hdim chart hcor hfull
   let guard := (fun v : StrongDual ℝ V => (chart.symm v).2) ⁻¹' U₀
-  have hguard : guard ∈ 𝓝 u := (hOp.preimage (continuous_snd.comp chart.symm.continuous)).mem_nhds
-    (by simpa only [guard,u,mem_preimage,ContinuousLinearEquiv.symm_apply_apply] using h₀)
+  have hguardOpen : IsOpen guard := hOp.preimage (continuous_snd.comp chart.symm.continuous)
+  have hguardMem : u ∈ guard := by
+    change (chart.symm (chart (1,0))).2 ∈ U₀
+    simpa only [ContinuousLinearEquiv.symm_apply_apply] using h₀
+  have hguard := hguardOpen.mem_nhds hguardMem
   obtain ⟨b₀,_,win⟩ := exists_full_shape_spectral_time_of_rank_and_readings_in j metric hm e C₀ d₀ hon hdim u cut
     σ sign hsign hn b₁ b₂ target hgood zero_lt_one guard hguard
   obtain ⟨ρ,k,q,τ,X,b,Q,H,hρ,_,witness⟩ := physical_crossing_traces_in_full_jet_reserve
@@ -125,12 +135,19 @@ theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
   let t₀ := τ o
   let y := fun t : ℝ => (o,t)
   let x := X ∘ y
-  obtain ⟨_,_,hx,hxU,hsg,trace,hit,_,_⟩ := witness o (by simp [o,hρ.le])
+  have hoDist : dist o o ≤ ρ := by
+    calc
+      dist o o = 0 := @dist_self J (@Prod.pseudoMetricSpaceMax (S →L[ℝ] N)
+        (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toPseudoMetricSpace ContinuousLinearMap.toPseudoMetricSpace) o
+      _ ≤ ρ := hρ.le
+  obtain ⟨_,_,hx,hxU,hsg,trace,hit,_,_⟩ := witness o hoDist
   have hnode := trace.2.2.mono fun t ht => ht.1
   obtain ⟨Φ,Ψ,z₀,hzΦ,hΦ,hΨ,host⟩ := hosts (x t₀) hxU hnode.self_of_nhds
   let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
   let material := fun v : Raw => base v.1
-  have hbases : ContMDiff 𝓘(ℝ,Raw) 𝓘(ℝ,V) ∞ material := hbase.comp contMDiff_fst
+  have hpr : ContDiff ℝ ∞ (fun v : Raw => v.1) := contDiff_fst
+  have hprM : ContMDiff 𝓘(ℝ,Raw) 𝓘(ℝ,A) ∞ (fun v : Raw => v.1) := hpr.contMDiff
+  have hbases : ContMDiff 𝓘(ℝ,Raw) 𝓘(ℝ,V) ∞ material := hbase.comp hprM
   obtain ⟨U,W,E,ψ,_,hU,hvU,_,hW,hzW,hWΦ,hE,hxE,_,_,_,hψ,href,hpts,_,hunit,_⟩ :=
     host g material univ isOpen_univ (mem_univ _) hbases.contMDiffOn
   have hexact (v) (hv : v ∈ U) (z) (hz : z ∈ W) : rank v (ψ (v,z)) = 2 := by
