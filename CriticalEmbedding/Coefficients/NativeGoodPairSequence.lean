@@ -145,7 +145,7 @@ def nativeGoodPairArrow :
     (SupportedSingular.embed (X := TopCat.of LargeG) ZeroG) (by
       apply ConcreteCategory.hom_ext
       intro q
-      exact Subtype.ext (Prod.ext rfl q.property.symm))
+      exact Subtype.ext (Prod.ext rfl q.property))
 
 local notation "Fpair" => nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
