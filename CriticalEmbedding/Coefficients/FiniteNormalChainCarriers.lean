@@ -111,6 +111,7 @@ structure Rectangle (i : I) where
       (original (H i) U (good i) τ p χ pfix opp c pos (dims i) (h₀ i) r_pos box))
       (original J U other τ q χ qfix opp c pos dim h hu targetBox))
 
+include ht in
 theorem rectangles (N : Set P) (atN : N∈𝓝 a) (i : I) :
     ∃ b : Rectangle Y H J U good other c pos dims dim hu targetBox h i,patch (H i) b.s b.r⊆N := by
   obtain ⟨s,r,hs,hr,box,sub,inside,all⟩ :=

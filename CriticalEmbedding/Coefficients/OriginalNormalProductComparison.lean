@@ -120,7 +120,7 @@ theorem signed_overlap (ht : 0<t) (hu : 0<u) (box' : Box J t u)
   let j := overlapMap H J U sub
   let put := NormalPatchChainComparison.placeDisk J U other ht hu box'
   have place : put ≫ read J U other t u=diskRetraction Z u hu ≫ diskInclusion Z u := by
-    unfold NormalPatchChainComparison.placeDisk
+    unfold put NormalPatchChainComparison.placeDisk
     rw [Category.assoc,← NormalPatchChainComparison.diskRead_original J U other box']
     have one : testDisk J U other ht box' ≫ NormalPatchChainComparison.diskRead J U other box'=𝟙 _ := by
       unfold testDisk NormalPatchChainComparison.diskRead
