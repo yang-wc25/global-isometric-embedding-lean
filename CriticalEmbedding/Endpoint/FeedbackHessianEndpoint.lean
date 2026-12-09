@@ -117,6 +117,49 @@ theorem PerformedWaveformSource.divided_rawHessian_jet {A : BufferedScalarAtlas 
   obtain ⟨inside,jet⟩ := source.divided_rawHessian_target_jet smooth paid nonneg order j ell unit
   exact ⟨jet.smooth.mono inside,jet.budget.1.mono inside,jet.budget.2⟩
 
+/-- The original partition plateau gives an observed native ball around
+every point of its support. Its radius is fixed by the atlas, before the
+terminal map or the installation slope is chosen. -/
+theorem native_partition_ball_observed (A : BufferedScalarAtlas ι n M)
+    (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (j : ι) (x : M)
+    (live : x ∈ tsupport (A.part j)) :
+    Metric.ball (A.nativeCharts c s j x) (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius ⊆
+      A.observationSet c s j := by
+  let B := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  intro y hy
+  have one : B.cutoff j y = 1 := B.plateau j x live hy
+  exact subset_tsupport _ (one.trans_ne one_ne_zero)
+
+/-- Both ends of a local Taylor segment may move inside the same original
+partition ball. Every intermediate point remains an actual observation. -/
+theorem native_partition_segment_observed (A : BufferedScalarAtlas ι n M)
+    (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (j : ι) (x : M)
+    (live : x ∈ tsupport (A.part j)) (y z : X)
+    (hy : y ∈ Metric.ball (A.nativeCharts c s j x) (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius)
+    (hz : z ∈ Metric.ball (A.nativeCharts c s j x) (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius) :
+    segment ℝ y z ⊆ A.observationSet c s j :=
+  ((convex_ball _ _).segment_subset hy hz).trans (native_partition_ball_observed A c s hs j x live)
+
+/-- The paid divided Hessian has an open observation domain of the atlas's
+preselected radius at a live partition point, with no increase in price. -/
+theorem PerformedWaveformSource.divided_rawHessian_partition_jet {A : BufferedScalarAtlas ι n M}
+    {c : ι → X} {s : Scale} {F P : ℕ → M → V} {m J N : ℕ} {μ h price : ℝ}
+    (source : PerformedWaveformSource A F P m J s μ h)
+    (smooth : ContMDiff IM IV ∞ (F m))
+    (paid : TerminalReferenceSlopeJets A c s (F m) μ J price) (nonneg : 0 ≤ price)
+    (order : N+1 ≤ J) (hs : (s : ℝ) ≤ 1) (j : ι) (x : M) (live : x ∈ tsupport (A.part j))
+    (ell : Scale) (unit : (ell : ℝ) ≤ 1) :
+    let U := Metric.ball (A.nativeCharts c s j x) (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius
+    IsOpen U ∧ ForcingJet N ell U U
+      (μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s (F m) j)) price := by
+  intro U
+  obtain ⟨inside,jet⟩ := source.divided_rawHessian_target_jet smooth paid nonneg order j ell unit
+  have observed : U ⊆ A.observationSet c s j := native_partition_ball_observed A c s hs j x live
+  have target : U ⊆ (A.nativeCharts c s j).target := observed.trans inside
+  refine ⟨Metric.isOpen_ball,jet.smooth.mono target,jet.budget.1.mono target,jet.budget.2.1,?_⟩
+  intro k hk y hy
+  exact jet.budget.2.2 k hk y (observed hy)
+
 /-- The change of the full tangent map between two receivers costs their
 separation times the terminal price, after division by the actual slope. -/
 theorem TerminalReferenceSlopeJets.divided_tangent_sub_le {A : BufferedScalarAtlas ι n M}
@@ -142,6 +185,9 @@ theorem TerminalReferenceSlopeJets.divided_tangent_sub_le {A : BufferedScalarAtl
 #print axioms nativeReferenceMap_contDiffOn_target
 #print axioms PerformedWaveformSource.divided_rawHessian_target_jet
 #print axioms PerformedWaveformSource.divided_rawHessian_jet
+#print axioms native_partition_ball_observed
+#print axioms native_partition_segment_observed
+#print axioms PerformedWaveformSource.divided_rawHessian_partition_jet
 #print axioms TerminalReferenceSlopeJets.divided_tangent_sub_le
 
 /-- The same positive position table pays the first array and the
