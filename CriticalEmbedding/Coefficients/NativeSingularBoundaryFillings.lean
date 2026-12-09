@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeAmbientSphereConnectivity
+import CriticalEmbedding.Coefficients.NativeSphereFillings
 import CriticalEmbedding.Coefficients.SingularSubdivisionRealization
 import Mathlib.Data.Fin.Tuple.Basic
 
@@ -156,7 +156,7 @@ structure ConePair (X : Type*) [TopologicalSpace X] (n : ℕ) where
   previous : C(Dom n,X) → C(Dom (n+1),X)
   next : C(Dom (n+1),X) → C(Dom (n+2),X)
   opposite : ∀ f v,next f (faceMap 0 v)=f v
-  radial : ∀ f (i : Fin (n+1)) (v : Dom n),next f (faceMap i.succ v)=previous (f.comp (faceMap i)) v
+  radial : ∀ f (i : Fin (n+1)) (v : Dom (n+1)),next f (faceMap i.succ v)=previous (f.comp (faceMap i)) v
 
 theorem conePair_zero {d : ℕ} (fill : DiskExtensions d X) (fee : 1≤d) (o : X) :
     ∃ P : ConePair X 0,∀ σ v,P.previous σ v=o := by
