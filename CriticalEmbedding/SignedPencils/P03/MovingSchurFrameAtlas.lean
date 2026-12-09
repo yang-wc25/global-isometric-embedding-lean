@@ -73,6 +73,7 @@ private theorem chartTest_range (s₀ : S) (ht : Function.Injective (τ s₀)) (
     exact congrArg (τ s) ((testDomainEquiv τ s₀ ht).symm_apply_apply y)
 
 section Charts
+set_option maxHeartbeats 600000
 
 variable {G r J : ℕ} (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O) (hτ : ContDiffOn ℝ ∞ τ O)
   (hZ : finrank ℝ Z = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
@@ -117,8 +118,7 @@ theorem movingSchurFailure_local (s₀ : S) (hs₀ : s₀ ∈ O) (T₀ : K →�
     (ContinuousLinearEquiv.refl ℝ (Fin G → CubicKernelCoordinates X)))
   have ha (s : S) (T : K →ₗ[ℝ] Z) (v : Fin G → X) :
       E (markTuple s T v) = (s,cubicKernelCoordinatesEquiv _ (row T),fun i => cubicKernelCoordinatesEquiv X (v i)) := by
-    apply Prod.ext rfl
-    apply Prod.ext _ rfl
+    refine Prod.ext rfl (Prod.ext ?_ rfl)
     change cubicKernelCoordinatesEquiv _ (row ((cubicKernelCoordinatesEquiv _).symm (cubicKernelCoordinatesEquiv _ T))) = _
     rw [LinearEquiv.symm_apply_apply]
   have hframe (s : S) (T : K →ₗ[ℝ] Z) : materialFrameAtMark M s₀ hM₀ C s (row T) =
@@ -170,10 +170,8 @@ theorem movingSchurFailure_global :
   let axis (b : B) (i : Fin G) := (cubicKernelCoordinatesEquiv X).symm (b.val.2.2 i)
   have hb (b : B) : markTuple b.val.1 (frame b) (axis b) = b.val := by
     dsimp only [markTuple]
-    apply Prod.ext rfl
-    apply Prod.ext ((cubicKernelCoordinatesEquiv _).apply_symm_apply _)
-    funext i
-    exact (cubicKernelCoordinatesEquiv X).apply_symm_apply _
+    exact Prod.ext rfl (Prod.ext ((cubicKernelCoordinatesEquiv _).apply_symm_apply _)
+      (funext fun i => (cubicKernelCoordinatesEquiv X).apply_symm_apply _))
   choose A I hI m U γ hA hc hγ hcover using fun b : B =>
     movingSchurFailure_local M τ O hO hM hτ hZ hn b.val.1 b.property.1 (frame b) (axis b) b.property.2
   obtain ⟨T,hT,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable A hA
