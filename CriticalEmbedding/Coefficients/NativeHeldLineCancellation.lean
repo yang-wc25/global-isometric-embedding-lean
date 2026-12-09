@@ -339,6 +339,26 @@ theorem cancelAlong_original (e : (W × ℝ) ≃L[ℝ] V) (f : (W' × ℝ) ≃L[
     ((splitNormal f).apply_symm_apply y)
   exact eq
 
+private theorem cancel_close_splits (a : (W × ℝ) ≃L[ℝ] V) (f : (W' × ℝ) ≃L[ℝ] V) :
+    let u := normalUnit (splitRow a)
+    let v := normalUnit (splitRow f)
+    ‖u‖=1 ∧ ‖v‖=1 ∧ (‖u-v‖<1 → ∃ c : W ≃L[ℝ] W',
+      ∀ w, f (c w,0) = rotation u v (a (w,0))) := by
+  intro u v
+  have hu : ‖u‖=1 := normalUnit_norm _ (splitRow_surjective a)
+  have hv : ‖v‖=1 := normalUnit_norm _ (splitRow_surjective f)
+  refine ⟨hu,hv,?_⟩
+  intro close
+  have hd := (denominator_pos u v hu hv (close_not_antipodal hu close)).ne'
+  let Q := lineRotation u v
+  have eq := rotation_eq_lineRotation u v hu hv hd
+  have rotate_apply (p : V) : rotation u v p = Q p :=
+    congrArg (fun T : V →L[ℝ] V => T p) eq
+  have send : Q u=v := (rotate_apply u).symm.trans (rotation_sends_held u v hu hv hd)
+  refine ⟨cancelAlong a f Q send,?_⟩
+  intro w
+  exact (cancelAlong_original a f Q send w).trans (rotate_apply (a (w,0))).symm
+
 end Readings
 
 section MetricCoordinates
@@ -500,29 +520,12 @@ theorem originalLastSplit_close (mark : PaidMark n M lo hi)
       (‖u-v‖<1 → ∃ c : ((Hold mark).ker × Small) ≃L[ℝ] ((Hold ref).ker × Small),
         ∀ w, f (c w,0) = Installation.PulseRotation.rotation u v (a (w,0))) := by
   letI : RiemannianBundle Native := nativeMetric b g
-  dsimp only
   let ref := heldReferenceMark n (mark.2.2.property.1.trans mark.2.2.property.2) mark.1
   let a := originalLastSplit b g D raw z m ρ θ d ds δ C code ε mark (onto mark)
   let f : (((Hold ref).ker × Small) × ℝ) ≃L[ℝ] Native (0,mark.1) :=
     originalLastSplit b g D raw z m ρ θ d ds δ C code ε ref (onto ref)
-  let u := HeldLine.normalUnit (HeldLine.splitRow a)
-  let v := HeldLine.normalUnit (HeldLine.splitRow f)
-  have hu : ‖u‖=1 := HeldLine.normalUnit_norm _ (HeldLine.splitRow_surjective a)
-  have hv : ‖v‖=1 := HeldLine.normalUnit_norm _ (HeldLine.splitRow_surjective f)
-  refine ⟨hu,hv,?_⟩
-  intro close
-  have hd := (Installation.PulseRotation.denominator_pos u v hu hv (HeldLine.close_not_antipodal hu close)).ne'
-  let Q := Installation.PulseRotation.lineRotation u v
-  have eq := Installation.PulseRotation.rotation_eq_lineRotation u v hu hv hd
-  have rotate_apply (p : Native (0,mark.1)) : Installation.PulseRotation.rotation u v p = Q p :=
-    congrArg (fun T : Native (0,mark.1) →L[ℝ] Native (0,mark.1) => T p) eq
-  have send : Q u=v := (rotate_apply u).symm.trans (Installation.PulseRotation.rotation_sends_held u v hu hv hd)
-  refine ⟨HeldLine.cancelAlong a f Q send,?_⟩
-  intro w
-  let p : Native (0,mark.1) := a (w,0)
-  calc
-    f (HeldLine.cancelAlong a f Q send w,0) = Q p := HeldLine.cancelAlong_original a f Q send w
-    _ = Installation.PulseRotation.rotation u v p := (rotate_apply p).symm
+  exact HeldLine.cancel_close_splits (V := Native (0,mark.1))
+    (W := (Hold mark).ker × Small) (W' := (Hold ref).ker × Small) a f
 
 #print axioms HeldLine.transport_unit_homotopy
 #print axioms HeldLine.displayChain_original

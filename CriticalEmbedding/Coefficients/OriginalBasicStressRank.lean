@@ -49,7 +49,9 @@ theorem original_columns_complex_independent (f : κ → «ι» → ℝ) (hi : L
   have ha : A.col = f := rfl
   have hc : (A.map Complex.ofReal).col = (fun j i => (f j i : ℂ)) := rfl
   apply linearIndependent_iff_card_eq_finrank_span.mpr
-  rw [← hc,← Matrix.rank_eq_finrank_span_cols,real_matrix_complexification_rank,Matrix.rank_eq_finrank_span_cols,ha]
+  rw [← hc]
+  change Fintype.card κ = Module.finrank ℂ (span ℂ (range (A.map Complex.ofReal).col))
+  rw [← Matrix.rank_eq_finrank_span_cols,real_matrix_complexification_rank,Matrix.rank_eq_finrank_span_cols,ha]
   exact linearIndependent_iff_card_eq_finrank_span.mp hi
 
 private def matrixAsCoordinates (𝕜 : Type*) [Field 𝕜] (n : ℕ) :
@@ -92,7 +94,8 @@ theorem coframe_bilinear_expansion (B : Basis (Fin n) 𝕜 X) (F : LinearMap.Bil
     (∑ i, ∑ j, B.repr ξ i * F (B i) (B j) * B.repr η j) = F ξ η := by
   let A := LinearMap.BilinForm.toMatrix B F
   calc
-    _ = Matrix.toBilin B A ξ η := (Matrix.toBilin_apply B A ξ η).symm
+    (∑ i, ∑ j, B.repr ξ i * F (B i) (B j) * B.repr η j) = Matrix.toBilin B A ξ η := by
+      simp only [Matrix.toBilin_apply,A,LinearMap.BilinForm.toMatrix_apply]
     _ = _ := by rw [show A = LinearMap.BilinForm.toMatrix B F from rfl, Matrix.toBilin_toMatrix]
 
 /-- Use the algebraic dual basis for the codomain, so the formula
@@ -236,7 +239,8 @@ theorem original_held_pairing (b : Basis (Fin n) ℝ E) {c x : M} (hx : x∈(ext
   have hr := congrArg (fun z : Old x => L z j) (stress_eq_sum_material_products b hx v)
   change L (∑ i, ∑ l, F (B i) (B l) • stressProductProbe x (β i) (β l)) j = L v j at hr
   simp only [map_sum,map_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,hprod] at hr
-  change (∑ i, ∑ l, (Γ j (β i) (β l) : ℂ) * (F (B i) (B l) : ℂ)) = (L v j : ℂ)
+  simp only [pairing,complexHeldCoordinates,bilinearCoordinates,Matrix.map_apply,
+    LinearMap.BilinForm.toMatrix_apply]
   simpa only [Complex.ofReal_sum,Complex.ofReal_mul,mul_comm] using congrArg Complex.ofReal hr
 
 theorem original_form_matrix_held (b : Basis (Fin n) ℝ E) {c x : M} (hx : x∈(extChartAt I c).source)
@@ -288,6 +292,10 @@ theorem native_original_products {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → 
     let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε y
     let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε y
     ∀ u v j, L (stressProductProbe y.1 u v) j = Γ j u v := by
+  letI : CompactSpace Real.Angle := by
+    letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+    change CompactSpace (AddCircle (2*Real.pi))
+    infer_instance
   intro L Γ u v j
   let axis := fundedTorusAxis n
   let foot : PaidMark n M lo hi → M := Prod.fst
@@ -322,6 +330,7 @@ theorem original_basic_rank_of_rows (raw : «D».Inputs → M → ℝ) (b : Basi
   have hP := originalBasicCoordinates «D» raw b hx a
   have hdim : P.rank = finrank ℝ U := basicCovectorMatrix_rank B f
   have h := hr c hx a
+  dsimp only at h
   rw [← hP] at h
   refine ⟨by simpa only [← hdim] using h.1,?_⟩
   intro w hw
@@ -458,9 +467,10 @@ theorem original_complex_basic_rank (raw : «D».Inputs → M → ℝ) (b : Basi
     apply Finset.sum_congr rfl
     intro j _
     have he : F (B j) (B i) = F (B i) (B j) := by
-      change LinearMap.BilinForm.toMatrix B F j i = LinearMap.BilinForm.toMatrix B F i j
-      rw [hmat]
-      exact ((held_iff _ _ _).mp hh).1.apply i j
+      have hentry : (LinearMap.BilinForm.toMatrix B F) j i = (LinearMap.BilinForm.toMatrix B F) i j := by
+        rw [hmat]
+        exact ((held_iff _ _ _).mp hh).1.apply i j
+      simpa only [LinearMap.BilinForm.toMatrix_apply] using hentry
     rw [he]
     ring
   have hle := basic_image_gram_rank_le P.col F hsym B
@@ -488,7 +498,7 @@ private theorem original_direction_radical {X : Type*} [AddCommGroup X] [Module 
   change A.map Complex.ofReal *ᵥ originalComplexCovector B u = 0
   funext i
   simpa only [originalComplexCovector,Matrix.mulVec,dotProduct,Complex.ofReal_sum,
-    Complex.ofReal_mul,Complex.ofReal_zero,Matrix.map_apply] using congrArg Complex.ofReal (h i)
+    Complex.ofReal_mul,Complex.ofReal_zero,Matrix.map_apply,Pi.zero_apply] using congrArg Complex.ofReal (h i)
 
 /-- Compare the actual directional kernel to its complexification in
 the very same frame. The domain includes the original real held rows
@@ -506,7 +516,8 @@ theorem original_direction_finrank_le (b : Basis (Fin n) ℝ E) {c x : M} (hx : 
   let mat := (LinearMap.BilinForm.toMatrix B).toLinearMap.comp (W.subtype.comp T.subtype)
   have hi : Injective mat := (LinearMap.BilinForm.toMatrix B).injective.comp
     (Subtype.val_injective.comp Subtype.val_injective)
-  apply original_matrix_space_dimension mat hi
+  refine original_matrix_space_dimension (V := ↥T) (n := n) mat hi
+    (held (span ℂ (originalComplexCovector B '' U)) (complexHeldCoordinates (materialChartBasis b hx) Γ)) ?_
   intro w
   have hw := (held_iff _ _ _).mp (original_form_matrix_held b hx L Γ hprod w.val)
   apply (held_iff _ _ _).mpr
@@ -528,7 +539,7 @@ theorem original_direction_bounds (b : Basis (Fin n) ℝ E) {x : M}
   obtain ⟨c,hx,hp⟩ := «D».atlas.covers x
   let B := materialCoframe b hx
   let coord := originalComplexCovector B
-  obtain ⟨h₁,h₂⟩ := direction c hp hx
+  obtain ⟨h₁,h₂⟩ := direction c hp.eq_of_nhds hx
   constructor
   · intro u hu
     have hn : coord u ≠ 0 := by
@@ -538,15 +549,18 @@ theorem original_direction_bounds (b : Basis (Fin n) ℝ E) {x : M}
       rw [map_zero]
       exact funext fun i => congrArg Complex.re (congrFun h i)
     have h := original_direction_finrank_le b hx L Γ hprod ({u} : Set _)
-    simpa only [Set.image_singleton] using h.trans (by simpa only [Set.image_singleton] using h₁ (coord u) hn)
+    change finrank ℝ (HeldPencil.directions W {u}).ker ≤
+      finrank ℂ (held (span ℂ (coord '' {u})) (complexHeldCoordinates (materialChartBasis b hx) Γ)) at h
+    rw [Set.image_singleton] at h
+    exact h.trans (h₁ (coord u) hn)
   · intro u hu
     have hi : LinearIndependent ℂ (coord ∘ u) :=
       original_columns_complex_independent (fun i => B.equivFun (u i))
         (hu.map' B.equivFun.toLinearMap (LinearMap.ker_eq_bot.mpr B.equivFun.injective))
     have h := original_direction_finrank_le b hx L Γ hprod (range u)
-    have hg : originalComplexCovector B '' range u = range (coord ∘ u) := by
-      exact (Set.range_comp coord u).symm
-    rw [hg] at h
+    change finrank ℝ (HeldPencil.directions W (range u)).ker ≤
+      finrank ℂ (held (span ℂ (coord '' range u)) (complexHeldCoordinates (materialChartBasis b hx) Γ)) at h
+    rw [← Set.range_comp] at h
     exact h.trans (h₂ _ hi)
 
 /-- Ranks and direction kernels on the original cotangent pencil.
@@ -593,3 +607,4 @@ end Native
 #print axioms native_original_pencil_ranks
 
 end CriticalEmbedding.Coefficients.NativeStress
+

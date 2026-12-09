@@ -257,10 +257,104 @@ theorem NativeInventory.elect_mixed_angular (f : M → ReferenceAmbient n)
   intro region hreg
   exact NativeExactHeldFiber.mixed_angular D seed Cdrop Nmin f₀ hf t b g old bank w region lo hi C (hit region hreg)
 
+/-- The inherited mainline election, with mixed angular and kernel data at
+one coupling below each prescribed bound on the same Fourier candidate. -/
+def NativeMainlineMixedFiber (seed : UnitReferenceSeed (E := E) f) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)) (lo hi : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) : Prop :=
+  let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
+  let base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n) := ((w,fun _ => 1),initialMasterChoices n)
+  ∃ ρ ∈ old, ∃ sf ∈ old, ∃ θ ∈ bank, ∃ sw ∈ bank,
+    MaterialFlagProgram (I := 𝓘(ℝ,E)) (pointShift base.1.2) (originalFields (characterPhysicalFields w (fun j => raw (.inl j)))) ρ sf ∧
+    NestedBankTubes (intrinsicBankLoss (I := 𝓘(ℝ,E)) pos raw) (fun _ => univ) θ sw ∧
+    rewrittenRowsGood (I := 𝓘(ℝ,E)) (rewrittenList pos D.name raw ρ θ base) D.name (fun a => tsupport (sw a)) ∧
+    ∃ K O d ds η, InstalledRewrittenSites (I := 𝓘(ℝ,E)) pos D.name raw base ρ sf θ sw K O d ds η ∧
+    ClosedCopyPrograms D.name K d ds ∧ ∃ code ∈ region,
+      DetectsScalarRows 𝓘(ℝ,E) (rewrittenList pos D.name raw ρ θ base) (fundedReceiver D.name) (Fin.last D.beforePulse)
+        (siteAmplitude upperSiteLabel d) (rowCode code) ∧
+      ∀ δ : ℝ, 0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)), IsOpen J → base ∈ J →
+        ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
+          ((z.normalized (fundedTorusAxis n),z.normalizedShift),m) ∈ J ∧
+          NativeFourierCandidate D 35 f₀ t b g ρ sf θ sw d ds lo hi C code z m ∧
+          NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code ∧
+          (∀ upper : ℝ, 0 < upper → ∃ ε ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
+            NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε κ ∧
+            (∀ mark : PaidMark n M lo hi,
+              NativeExactHeldAt D raw z m ρ θ d ds b g δ C code ε mark ∧
+              NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+              RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark)) ∧
+            InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+            KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε) ∧
+          let held := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw
+          RewrittenPrefix.plateauInitialBound pos D.name D.reserve D.atlas b held ∧
+          RewrittenPrefix.RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
+
+theorem NativeMainlineFiber.mixed_kernel (seed : UnitReferenceSeed (E := E) f) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+    (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)) (lo hi : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (full : NativeMainlineFiber D Nmin f₀ t b g old bank w region lo hi C) :
+    NativeMainlineMixedFiber D seed Nmin f₀ t b g old bank w region lo hi C := by
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,choose⟩ := full
+  unfold NativeMainlineMixedFiber
+  intro raw base
+  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,?_⟩
+  intro δ hδ J hJ hbase
+  obtain ⟨z,m,hm,cand,paid,initial,prefixPass⟩ := choose δ hδ J hJ hbase
+  obtain ⟨hn,_⟩ := cand.2.2.2.2.2
+  have hr : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i) :=
+    fun i => (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i)
+  refine ⟨z,m,hm,cand,paid,?_,initial,prefixPass⟩
+  intro upper hu
+  exact NativeMainlineWindow.choose_mixed_kernel D raw z sf ds b m ρ θ d g lo hi δ C code
+    seed (by omega : 4 ≤ n) hr sites.layout.donor_smooth paid upper hu
+
+/-- A single mainline election supplies the code, parameters and every region
+for one normal seed of the prescribed reference immersion. -/
+theorem NativeInventory.elect_mainline_mixed_kernel (f : M → ReferenceAmbient n)
+    (hfRef : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : nativeBasicRankThreshold ≤ n)
+    (hd : Module.finrank ℝ E = n) (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
+    (f₀ : D.Inputs → M → ℝ) (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (f₀ i)) (Nmin : Fin 2 → ℕ)
+    (lo hi : ℝ) (hl : 0<lo)
+    (W : Set (CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))) (hW : IsOpen W)
+    (hw : W.Nonempty) :
+    let b := (Module.finBasis ℝ E).reindex (finCongr hd)
+    ∃ seed : UnitReferenceSeed (E := E) f, ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
+      (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
+    ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
+    ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := 𝓘(ℝ,E)) bank ∧
+    ∃ w ∈ W, ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ,
+      NativeRewrittenSeed D 35 Nmin f₀ t b old bank w ∧
+      NativeBasicSeed D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) b ∧
+      ∀ region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ), 0 < volume region →
+        NativeMainlineMixedFiber D seed Nmin f₀ t b g old bank w region lo hi C := by
+  intro b
+  have hcoef : nativeCoefficientThreshold 35 ≤ n :=
+    (le_max_left _ _).trans ((le_max_right _ _).trans hn)
+  have hseed : 11 ≤ n := by
+    dsimp only [nativeCoefficientThreshold] at hcoef
+    omega
+  obtain ⟨seed⟩ := exists_unitReferenceSeed hseed hd f hfRef hinj
+  obtain ⟨C,hC,dist,old,ho,bank,hbank,lib,w,hw',t,rewritten,basic,hit⟩ :=
+    NativeInventory.elect_mainline D hn hd g f₀ hf Nmin lo hi hl W hW hw
+  refine ⟨seed,C,hC,dist,old,ho,bank,hbank,lib,w,hw',t,rewritten,basic,?_⟩
+  intro region hreg
+  exact NativeMainlineFiber.mixed_kernel D seed Nmin f₀ hf t b g old bank w region lo hi C (hit region hreg)
+
 #print axioms NativeExactHeldWindow.mixed_angular_frame
 #print axioms NativeBasicRankWindow.mixed_angular_kernel_frame
 #print axioms NativeMainlineWindow.choose_mixed_kernel
 #print axioms NativeMainlineWindow.choose_reference_mixed_kernel
 #print axioms NativeInventory.elect_mixed_angular
+#print axioms NativeMainlineFiber.mixed_kernel
+#print axioms NativeInventory.elect_mainline_mixed_kernel
 
 end CriticalEmbedding.Coefficients.FlagStarRows
