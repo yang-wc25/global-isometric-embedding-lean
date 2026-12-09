@@ -3056,3 +3056,124 @@ end PurchasedProjection
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 
 
+namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+
+section PhysicalNormalVariation
+
+open GlobalEmbedding.Paper GlobalEmbedding.NormalPolar CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation CriticalEmbedding.NewBatch09
+open CriticalEmbedding.Installation.FirstJetClass CriticalEmbedding.Installation.NativeAccelerationJets
+
+variable {n q : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+local notation "X" => E n
+local notation "Y₀" => E (criticalDim n)
+local notation "Q" => E q
+local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
+local notation "Width" => {s : ℝ // 0 < s}
+
+/-- The actual component rows carry an extra factor of Δ at every positive
+order. Use it in the row difference inside the cut normal column, while
+pricing the moving projection before the geometry or the profile is given. -/
+theorem exists_physicalHermite_geometry_normal_row_variation_price
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (Rrows R_B : ℝ) (N : ℕ) (first : 1 ≤ N) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (b : Width) (Ω K : Set X) (Δ : ℝ), 0 ≤ Δ → Δ ≤ 1 →
+      IsOpen Ω → Convex ℝ K → K ⊆ Ω → ∀ (μ cG G₀ F₀ E₀ : ℝ) (G : X → Y₀)
+        (frame : X → Q →L[ℝ] Y₀) (strength : X → Q →L[ℝ] Q),
+      PhysicalSourceRowGeometry tensor μ G frame strength Ω K b Δ N cG G₀ Rrows R_B F₀ E₀ →
+      ∀ c ∈ K, ∀ d : ℝ, 0 < d → d ≤ (b:ℝ) →
+      ∀ (χ : X → ℝ) (bχ : Width) (Cχ : ℝ), ForcingJet N bχ univ univ χ Cχ → tsupport χ ⊆ K →
+      ∀ (m : ℝ) (p : SchwartzMap X ℝ) (L : StrongDual ℝ S) (w : ℕ),
+        let B := physicalMaterialShapeRow tensor μ G frame strength
+        let P := fun z => metricKernelProjection met (B z)
+        let R₀ := metricRowRightInverse met (B c)
+        let x := fun Y : X => c + d • Y
+        let rectangle := ∑ i ∈ Finset.range (N+1),
+          (SchwartzMap.seminorm ℝ w i p + 2 * SchwartzMap.seminorm ℝ (w+1) i p +
+            SchwartzMap.seminorm ℝ (w+2) i p)
+        ∀ (t : S) (Y : X) (k : ℕ), k ≤ N →
+          ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z =>
+            χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
+            ((max 1 (d/(bχ:ℝ)))^N * Cχ) * |m| * ‖L‖ * C * (Δ*d/(b:ℝ)^2) * ‖t‖ * rectangle := by
+  classical
+  let reads : (Fin q → Form) →L[ℝ] (Fin q → StrongDual ℝ S) :=
+    ContinuousLinearMap.pi fun i => (integerFeedbackStressRead tensor).comp (ContinuousLinearMap.proj i)
+  let A : (Fin q → Form) →L[ℝ] (S →L[ℝ] Q) :=
+    ((ContinuousLinearMap.compL ℝ S (Fin q → ℝ) Q)
+      (EuclideanSpace.equiv (Fin q) ℝ).symm.toContinuousLinearMap).comp
+        ((ContinuousLinearMap.piEquivL ℝ S (fun _ : Fin q => ℝ)).toContinuousLinearMap.comp reads)
+  let MB := ‖A‖ * max 0 Rrows
+  have hMB : 0 ≤ MB := mul_nonneg (norm_nonneg _) (le_max_left _ _)
+  obtain ⟨MP,hP,buy⟩ := exists_metricKernelProjection_field_jet_price (n := n) (W := Q)
+    met positive R_B MB N
+  obtain ⟨MR,hR,transfer⟩ := exists_metricRowRightInverse_transfer_price (W := Q) met positive
+  let cap := (1+MR)*max 0 R_B
+  have capNN : 0 ≤ cap := mul_nonneg (add_nonneg zero_le_one hR) (le_max_left _ _)
+  refine ⟨((2:ℝ)^N)^4 * cap * MP^2 * MB, by positivity, ?_⟩
+  intro b Ω K Δ hΔ Δone op convex inside μ cG G₀ F₀ E₀ G frame strength geo c hc d hd fit
+    χ bχ Cχ cut supp m p L w B P R₀ x rectangle t Y k hk
+  let row := fun i : Fin q => normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)
+  let H := fun z (i : Fin q) => row i z
+  have reg : ContDiffOn ℝ ∞ H Ω := contDiffOn_pi.mpr geo.components
+  have localBill (j : ℕ) (hp : 1 ≤ j) (hj : j ≤ N) (z : X) (hz : z ∈ K) :
+      (b:ℝ)^j * ‖iteratedFDeriv ℝ j B z‖ ≤ MB*Δ := by
+    have atZ : ContDiffAt ℝ j H z := (reg.contDiffAt (op.mem_nhds (inside hz))).of_le (by simp)
+    have all : ‖iteratedFDeriv ℝ j H z‖ ≤ ∑ i, ‖iteratedFDeriv ℝ j (row i) z‖ := by
+      apply ContinuousMultilinearMap.opNorm_le_bound (by positivity)
+      intro u
+      apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
+      intro i
+      let pr : (Fin q → Form) →L[ℝ] Form := ContinuousLinearMap.proj i
+      have slot : (iteratedFDeriv ℝ j H z u) i = iteratedFDeriv ℝ j (row i) z u := by
+        change pr.compContinuousMultilinearMap (iteratedFDeriv ℝ j H z) u =
+          iteratedFDeriv ℝ j (pr ∘ H) z u
+        rw [pr.iteratedFDeriv_comp_left atZ le_rfl]
+      rw [slot]
+      exact ((iteratedFDeriv ℝ j (row i) z).le_opNorm u).trans
+        (mul_le_mul_of_nonneg_right (Finset.single_le_sum (f := fun l => ‖iteratedFDeriv ℝ j (row l) z‖)
+          (fun _ _ => norm_nonneg _) (Finset.mem_univ i)) (by positivity))
+    change (b:ℝ)^j * ‖iteratedFDeriv ℝ j (A ∘ H) z‖ ≤ _
+    rw [A.iteratedFDeriv_comp_left atZ le_rfl]
+    calc
+      _ ≤ (b:ℝ)^j * (‖A‖ * ∑ i, ‖iteratedFDeriv ℝ j (row i) z‖) :=
+        mul_le_mul_of_nonneg_left ((A.norm_compContinuousMultilinearMap_le _).trans
+          (mul_le_mul_of_nonneg_left all (norm_nonneg A))) (pow_nonneg b.property.le _)
+      _ = ‖A‖ * (∑ i, (b:ℝ)^j * ‖iteratedFDeriv ℝ j (row i) z‖) := by rw [← Finset.mul_sum]; ring
+      _ ≤ ‖A‖ * (Rrows*Δ) := mul_le_mul_of_nonneg_left (geo.rows j hp hj z hz) (norm_nonneg A)
+      _ ≤ MB*Δ := by
+        dsimp only [MB]
+        rw [mul_assoc]
+        exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (le_max_right _ _) hΔ) (norm_nonneg A)
+  let h := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  let R := fun z => metricRowRightInverse h (B z)
+  have right (z : X) (hz : z ∈ K) : Function.RightInverse (R z) (B z) :=
+    metricRowRightInverse_rightInverse h (fun v hv => real_inner_self_pos.mpr hv) (B z) (geo.onto z (inside hz))
+  have proj := buy b Ω K B op inside geo.onto geo.rowSmooth
+    (fun j hp hj z hz => (localBill j hp hj z hz).trans (mul_le_of_le_one_right hMB Δone))
+    (fun z hz => ⟨R z, ContinuousLinearMap.ext (right z hz), geo.inverse z hz⟩)
+  have center : ‖R₀‖ ≤ cap := ((transfer (B c) (R c) (right c hc)).2.2).trans
+    (mul_le_mul_of_nonneg_left ((geo.inverse c hc).trans (le_max_right _ _)) (add_nonneg zero_le_one hR))
+  have paid := physicalHermite_cut_normal_row_variation_price met B c op convex inside hc b bχ
+    first hd fit geo.rowSmooth localBill proj χ cut supp m p L w t Y k hk
+  apply paid.trans
+  let pre := ((2:ℝ)^N)^4 * ((max 1 (d/(bχ:ℝ)))^N * Cχ) * |m| * ‖L‖
+  have preNN : 0 ≤ pre := by
+    have hχ := cut.budget.2.1
+    have hwide : 0 ≤ max 1 (d/(bχ:ℝ)) := zero_le_one.trans (le_max_left _ _)
+    dsimp only [pre]
+    positivity
+  have rectNN : 0 ≤ rectangle := Finset.sum_nonneg fun i _ =>
+    add_nonneg (add_nonneg (apply_nonneg _ _) (mul_nonneg (by norm_num) (apply_nonneg _ _))) (apply_nonneg _ _)
+  calc
+    _ ≤ pre * cap * MP^2 * (MB*Δ) * (d/(b:ℝ)^2) * ‖t‖ * rectangle := by
+      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left center preNN) (sq_nonneg MP))
+          (mul_nonneg hMB hΔ)) (div_nonneg hd.le (sq_nonneg _))) (norm_nonneg t)) rectNN
+    _ = _ := by dsimp only [pre]; ring
+
+#print axioms exists_physicalHermite_geometry_normal_row_variation_price
+
+end PhysicalNormalVariation
+
+end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
