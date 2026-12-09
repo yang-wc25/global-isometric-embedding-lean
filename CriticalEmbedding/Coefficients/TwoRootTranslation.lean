@@ -100,14 +100,62 @@ theorem fixedSlowRoot.frame_zero (a : Par) (v : Ang) (l : Nrm x) (fr : Fin (2*n-
     _ = ∑ i, inner ℝ l (coefficient i • column i) :=
       Finset.sum_congr rfl fun i _ => (real_inner_smul_right l (column i) (coefficient i)).symm
     _ = 0 := hz
-  simpa only [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply,frameOptionalRow,rowInFrame_apply,
-    coefficient,column,u,q,y] using scalar
+  have reading (i : OldLine n) : frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i y u = coefficient i :=
+    rowInFrame_apply fr (chartOptionalRow (I := Iₘ) D raw z sf ds b x i) y u
+  simp only [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply]
+  change (∑ i : OldLine n, frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i y u * inner ℝ l (column i)) = (0 : ℝ)
+  simpa only [reading] using scalar
 
 def distinctRootMarks (u v : Ang×Nrm x) : Prop :=
   u.2 ≠ 0 ∧ v.2∉Submodule.span ℝ {u.2}
 
 def sharedRootMarks (u v : Ang×Nrm x) : Prop :=
   u.2≠0 ∧ v.2=u.2 ∧ (fun j => (u.1 j : Real.Angle))≠(fun j => (v.1 j : Real.Angle))
+
+private theorem translated_mark_profile_smooth (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+    (R : OldLine n → Ang → Frm →L[ℝ] ℝ) (U : Set Ang) (hR : ∀ i, ContDiffOn ℝ ∞ (R i) U)
+    (off : X → Par) (mark : X → Ang × Nrm x) (hoff : ContDiff ℝ ∞ off) (hm : ContDiff ℝ ∞ mark) :
+    ContDiffOn ℝ ∞ (fun t : (Fin k → ℝ) × X =>
+      fixedMarkProfile seed x (coord t.1 + off t.2) (fun i => (R i (mark t.2).1).toLinearMap)
+        (mark t.2).2 (integerEnergyValue A (fun j => ((mark t.2).1 j : Real.Angle))))
+      {t | (mark t.2).1 ∈ U} := by
+  let base (t : (Fin k → ℝ) × X) := (t.1 + coord.symm (off t.2), mark t.2)
+  have hb : ContDiff ℝ ∞ base :=
+    (contDiff_fst.add (coord.symm.contDiff.comp (hoff.comp contDiff_snd))).prodMk (hm.comp contDiff_snd)
+  have maps : MapsTo base {t | (mark t.2).1 ∈ U} (univ ×ˢ (U ×ˢ univ)) :=
+    fun t ht => ⟨mem_univ _,ht,mem_univ _⟩
+  apply ((fixedSlowEquation_smooth seed x coord A R U hR).comp hb.contDiffOn maps).congr
+  intro t _
+  funext j
+  simp only [Function.comp_apply,fixedSlowEquation,base,map_add,coord.apply_symm_apply,
+    fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply,ContinuousLinearMap.coe_coe] <;> rfl
+
+private theorem two_mark_translation_rank (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+    (tests : ElectedOldRowTests n A) (a : Par)
+    (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range) (u v : Ang × Nrm x)
+    (row₀ row₁ : OldLine n → Module.Dual ℝ Frm)
+    (detect₀ : ∀ w : Frm,(∀ i,row₀ i w=0) → w=0) (detect₁ : ∀ w : Frm,(∀ i,row₁ i w=0) → w=0)
+    (small : ∀ S : Finset (OldLine n),S.card=7*n/5 → 2*(n/20)+8 < Module.finrank ℝ (markedRowSpan row₁ S))
+    (shared : Bool) (mode : if shared then sharedRootMarks x u v else distinctRootMarks x u v)
+    (p : ℕ) (cost : p < if shared then 2*n-1+2*(n/20)+9 else 2*(2*n-1)) :
+    let F (l : Nrm x) := seed.movedReading a x row₀ l (integerEnergyValue A (fun j => (u.1 j : Real.Angle)))
+    let G (l : Nrm x) := seed.movedReading a x row₁ l (integerEnergyValue A (fun j => (v.1 j : Real.Angle)))
+    p < Module.finrank ℝ ((F u.2).prod (G v.2)).range := by
+  intro F G
+  have both := moved_two_readings (n := n) (M := M) (f := f) seed a x rank A tests
+    (fun j => (u.1 j : Real.Angle)) (fun j => (v.1 j : Real.Angle)) row₀ row₁ detect₀ detect₁ small
+  cases shared with
+  | false =>
+    obtain ⟨hl,hm⟩ := mode
+    have onto : Surjective ((F u.2).prod (G v.2)) := both.1 u.2 v.2 hl hm
+    rw [LinearMap.range_eq_top.mpr onto,finrank_top,Module.finrank_prod,Subspace.dual_finrank_eq,Module.finrank_fin_fun]
+    simpa only [Bool.false_eq_true,if_false,two_mul] using cost
+  | true =>
+    obtain ⟨hl,same,ne⟩ := mode
+    have h : 2*n-1+2*(n/20)+8 < Module.finrank ℝ ((F u.2).prod (G u.2)).range := both.2 ne u.2 hl
+    rw [show v.2=u.2 from same]
+    simp at cost
+    omega
 
 include g in
 theorem twoRoot_translation_projection_null (hn : 100≤n) (r κ : ℝ)
@@ -150,16 +198,9 @@ theorem twoRoot_translation_projection_null (hn : 100≤n) (r κ : ℝ)
   have hsW : s∈W := ⟨hy₀,hy₁⟩
   have smooth (U : Set Host) (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (m : X → Ang×Nrm x)
       (hm : ContDiff ℝ ∞ m) (hr : ∀ i,ContDiffOn ℝ ∞ (frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i) U) :
-      ContDiffOn ℝ ∞ (fun s => eqn s fr m) (O U m) := by
-    let base (s : (Fin k → ℝ)×X) := (s.1+coord.symm (off s.2),m s.2)
-    have hb : ContDiff ℝ ∞ base := (contDiff_fst.add (coord.symm.contDiff.comp (hoff.comp contDiff_snd))).prodMk (hm.comp contDiff_snd)
-    have hr' (i) : ContDiffOn ℝ ∞ (rj fr i) (y ⁻¹' U) := (hr i).comp cy.contDiffOn (fun _ h => h)
-    have hh := (fixedSlowEquation_smooth seed x coord z.oldRows (rj fr) (y ⁻¹' U) hr').comp hb.contDiffOn
-      (show MapsTo base (O U m) (univ ×ˢ ((y ⁻¹' U) ×ˢ univ)) from fun t ht => ⟨mem_univ _,ht,mem_univ _⟩)
-    have agree (t) : fixedSlowEquation seed x coord z.oldRows (rj fr) (base t)=eqn t fr m := by
-      funext j
-      simp only [fixedSlowEquation,base,map_add,coord.apply_symm_apply,eqn,fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply]
-    exact hh.congr (fun t _ => (agree t).symm)
+      ContDiffOn ℝ ∞ (fun s => eqn s fr m) (O U m) :=
+    translated_mark_profile_smooth seed x coord z.oldRows (rj fr) (y ⁻¹' U)
+      (fun i => (hr i).comp cy.contDiffOn (fun _ h => h)) off m hoff hm
   have hj : ContDiffOn ℝ ∞ joint W :=
     ((smooth U₀ fr₀ mark₀ hm₀ hr₀).mono inter_subset_left).prodMk ((smooth U₁ fr₁ mark₁ hm₁ hr₁).mono inter_subset_right)
   have zeros (t) (hw : t∈W) (hr : t∈R) : joint t=0 :=
@@ -179,25 +220,12 @@ theorem twoRoot_translation_projection_null (hn : 100≤n) (r κ : ℝ)
     (affine_profile_ray seed x coord s.1 (off s.2) u row₁ y₁.2 (integerEnergyValue z.oldRows ζ₁))
   have lead := affine_joint_profile_rank (n := n) coord s joint ((hj.contDiffAt (hW.mem_nhds hsW)).differentiableAt (by simp)) L pay
   have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
-    simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]; omega
-  have both := moved_two_readings seed a x (rank _ ha) z.oldRows z.primeTests ζ₀ ζ₁ row₀ row₁
-    (fun w hw => detect_of_span _ _ (span₀ _ count) w (fun i => hw i.val))
-    (fun w hw => detect_of_span _ _ (span₁ _ count) w (fun i => hw i.val)) small
-  have lower : Module.finrank ℝ X < Module.finrank ℝ L.range := by
-    cases shared with
-    | false =>
-      obtain ⟨hl,hm⟩ := mode
-      have onto := both.1 y₀.2 y₁.2 hl hm
-      rw [LinearMap.range_eq_top.mpr onto,finrank_top,Module.finrank_prod,Subspace.dual_finrank_eq,Module.finrank_fin_fun]
-      simpa only [Bool.false_eq_true,if_false,two_mul] using cost
-    | true =>
-      obtain ⟨hl,eq,ne⟩ := mode
-      have h := both.2 ne y₀.2 hl
-      change Module.finrank ℝ X < Module.finrank ℝ ((F y₀.2).prod (G y₁.2)).range
-      change y₁.2=y₀.2 at eq
-      rw [eq]
-      simp at cost
-      omega
+    simp only [Finset.card_univ,OldLine,Fintype.card_sum,Fintype.card_fin]
+    omega
+  have lower : Module.finrank ℝ X < Module.finrank ℝ L.range :=
+    two_mark_translation_rank (n := n) (M := M) (f := f) seed x z.oldRows z.primeTests a (rank _ ha) y₀ y₁ row₀ row₁
+      (fun w hw => detect_of_span row₀ Finset.univ (span₀ _ count) w (fun i => hw i.val))
+      (fun w hw => detect_of_span row₁ Finset.univ (span₁ _ count) w (fun i => hw i.val)) small shared mode _ cost
   have dim : Module.finrank ℝ ((Fin k → ℝ)×X) < k+Module.finrank ℝ (fderiv ℝ joint s).toLinearMap.range := by
     rw [Module.finrank_prod,Module.finrank_fin_fun]
     exact Nat.add_lt_add_left (lower.trans_le lead) k
@@ -256,15 +284,14 @@ theorem fixedSlowRoot.rescale_left {a : Par} {v : Ang} {l : Nrm x} {c : ℝ} (hc
       seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a (v,c•l) ↔
       fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
         seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a (v,l) := by
+  have scaled (w : Nrm x) : inner ℝ (c • l) w = c * inner ℝ l w := real_inner_smul_left l w c
   constructor
   · intro h Q
-    have hz := h Q
-    change inner ℝ (c•l) (Compression a v Q)=0 at hz
-    rw [real_inner_smul_left] at hz
+    have hz : c * inner ℝ l (Compression a v Q) = 0 :=
+      (scaled (Compression a v Q)).symm.trans (h Q)
     exact (mul_eq_zero.mp hz).resolve_left hc
   · intro h Q
-    change inner ℝ (c•l) (Compression a v Q)=0
-    rw [real_inner_smul_left,h Q,mul_zero]
+    exact (scaled (Compression a v Q)).trans ((congrArg (fun t : ℝ => c*t) (h Q)).trans (mul_zero c))
 
 include g in
 theorem finiteTest_unique_projective_root (hn : 100≤n) (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))

@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeEquatorialFibers
+import CriticalEmbedding.Coefficients.OriginalSlowCompression
 
 /-!
 # One global polynomial endpoint in the original indexed coefficient space
@@ -364,6 +365,68 @@ theorem choose_mixed_uniform_endpoint (hn : 11≤n)
     endpoint e ⟨he.1,he.2.le.trans (min_le_right _ _)⟩⟩
 
 #print axioms choose_mixed_uniform_endpoint
+
+open MeasureTheory in
+include g in
+/-- One coupling and one finite polynomial endpoint work for all slow points.
+At each point and pulse the parameter selected for a test family has both
+full-angle original surjectivity and uniqueness along its in-ball translations. -/
+theorem choose_uniform_endpoint_with_projective_translations (hn : 100≤n)
+    (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hflag : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hcut : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (d i))
+    (hfRef : ContMDiff I₀ 𝓘(ℝ,Amb) ∞ f)
+    (inj : ∀ x, Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x))
+    (full : NativeMainlineWindow (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) :
+    let k := Module.finrank ℝ (NormalCoefficientParameters n)
+    let coord : (Fin k → ℝ) ≃L[ℝ] NormalCoefficientParameters n :=
+      (Module.finBasis ℝ (NormalCoefficientParameters n)).equivFun.symm.toContinuousLinearEquiv
+    ∃ r : ℝ, 0<r ∧
+      (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r, ∀ i x,
+        3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range ∧
+        (1/2 : ℝ)*∑ j : Fin 4, ‖accelerationColumn (seed.deformed a i x).toLinearMap j‖^2/(residualFrequency j)^2=1) ∧
+      ∀ upper : ℝ, 0<upper → ∃ ε∈Ioo 0 upper, ∃ κ : ℝ, 0<κ ∧
+        NativeMainlineGeometry (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+        InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+        KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+        ∃ endpoint : UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi),
+          ∀ (x : M) (pulse : Icc lo hi) (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+            [FiniteDimensional ℝ X] (test : X → NormalCoefficientParameters n),
+            ContDiff ℝ ∞ test → Module.finrank ℝ X ≤ n+5 →
+            let root := fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+              seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+            let uniqueAt (p : Fin k → ℝ) := ∀ t : X, let a := coord p+test t
+              a∈Metric.closedBall (0 : NormalCoefficientParameters n) r →
+              ∀ u v : (Fin (n/20) → ℝ) × Nrm x, u.2≠0 → v.2≠0 → root a u → root a v →
+                (fun j => (u.1 j : Real.Angle))=(fun j => (v.1 j : Real.Angle)) ∧
+                Submodule.span ℝ {u.2}=Submodule.span ℝ {v.2}
+            (∀ᵐ p : Fin k → ℝ, uniqueAt p) ∧
+            ∃ p : Fin k → ℝ, coord p∈Metric.ball (0 : NormalCoefficientParameters n) r ∧ uniqueAt p ∧
+              ∀ ζ : Angles,
+                Surjective (originalSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+                  seed D raw z m ρ sf θ d ds lo hi ε δ C (coord p) (x,ζ,pulse)) ∧
+                ∀ scale : ℝ, endpoint.threshold ≤ scale →
+                  Surjective (UniformEndpoint.indexedOperator D raw z sf ds m ρ θ d δ C code ε endpoint.fourier x pulse
+                    (fun _ => (seed.normalColumn x).toLinearMap) (endpoint.coefficientsAt scale x pulse) ζ) := by
+  intro k coord
+  obtain ⟨r,hr,rankEnergy,η,_,hη,_,translations⟩ := NativeMainlineWindow.fixedSlow_projective_in_ball
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b g lo hi δ C hn hfRef inj hf full
+  refine ⟨r,hr,rankEnergy,?_⟩
+  intro upper hu
+  obtain ⟨ε,hε,κ,hκ,geometry,_,mixed,kernel,⟨endpoint⟩⟩ := choose_mixed_uniform_endpoint
+    b D raw z sf ds seed m ρ θ d δ C code g (by omega : 11≤n) hf hflag hsite hcut hfRef inj full
+    (min upper η) (lt_min hu hη)
+  have window : ε∈Ioc 0 η := ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩
+  refine ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,mixed,kernel,endpoint,?_⟩
+  intro x pulse X _ _ _ test smooth dim root uniqueAt
+  obtain ⟨aeUnique,p,hp,unique,onto⟩ := (translations ε window).2 x pulse X test smooth dim
+  exact ⟨aeUnique,p,hp,unique,fun ζ => ⟨onto ζ,fun scale hscale => endpoint.endpoint_onto scale hscale x pulse ζ⟩⟩
+
+#print axioms choose_uniform_endpoint_with_projective_translations
 
 include g in
 /-- Elect the original normal sphere seed and then a uniform enlarged

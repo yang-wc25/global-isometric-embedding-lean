@@ -83,7 +83,8 @@ def columnCoordinates : (FourEnergy →L[ℝ] V) →L[ℝ] EnergyColumnSpace V :
     columnCoordinates B=fourEnergyColumns B.toLinearMap := rfl
 
 @[simp] theorem operator_coordinates (B : FourEnergy →L[ℝ] V) : energyColumnOperator (columnCoordinates B)=B := by
-  ext v
+  apply ContinuousLinearMap.ext
+  intro v
   exact energyColumnOperator_apply B.toLinearMap v
 
 @[simp] theorem coordinates_operator (a : EnergyColumnSpace V) : columnCoordinates (energyColumnOperator a)=a :=
@@ -114,7 +115,8 @@ theorem normalized_norm (r : ℝ) (hr : 0≤r) (P : V →L[ℝ] V) (a : EnergyCo
 theorem projectColumns_fixed (N : Submodule ℝ V) (a : EnergyColumnSpace V) (h : ∀ v,energyColumnOperator a v∈N) :
     projectColumns N.starProjection a=a := by
   have eq : N.starProjection.comp (energyColumnOperator a)=energyColumnOperator a := by
-    ext v
+    apply ContinuousLinearMap.ext
+    intro v
     exact N.starProjection_eq_self_iff.mpr (h v)
   rw [projectColumns,eq,coordinates_operator]
 
@@ -171,9 +173,12 @@ local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
 local notation "G" => Probe D.atlas → ℝ
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "Proj" => heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
+local notation "KP" => kernelProbe (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
 local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
 
 /-- Read the original optional scalar on the fixed probe representation. -/
@@ -195,7 +200,8 @@ theorem continuous_probeRow (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) 
     have row := ((heldChartSquare_smooth b c _ (installedOptionalScalar_smooth D raw z hf i)).contDiffAt near).comp y contDiffAt_fst
     exact ((mask.smul row).clm_comp ((displayed_smoothAt b D c _ hy).comp y contDiffAt_fst)).continuousAt
   · intro c x hx v s
-    ext u
+    apply ContinuousLinearMap.ext
+    intro u
     let y : HeldChartMark Model (n/20) := (extChartAt IM c x,v,s.val)
     change chartOptionalRow D raw z sf ds b c i y (displayed b D c (extChartAt IM c x) u)=_
     change _=originalMaskedOptional D raw z sf ds x i (ProbeRetraction.original D x u)
@@ -290,7 +296,8 @@ theorem bare_of_normal_family (R : OldLine n → M × ℝ → ℝ)
     let y : Slo := (k.1,k.2.2)
     have eq (i : OldLine n) : (Nrm k.1).orthogonalProjectionOnto.comp
         (energyColumnOperator (includeNormal f P y i))=P y i := by
-      ext v
+      apply ContinuousLinearMap.ext
+      intro v
       change (Nrm k.1).orthogonalProjectionOnto (energyColumnOperator
         (columnCoordinates ((Nrm k.1).subtypeL.comp (P y i))) v)=_
       rw [operator_coordinates]
@@ -306,7 +313,8 @@ theorem bare_of_normal_family (R : OldLine n → M × ℝ → ℝ)
 def normalized (R : OldLine n → M × ℝ → ℝ) (A : Slo → Array) (u : Array) (y : Slo) : Array :=
   fun i => normalizeColumns (R i (y.1,y.2.val)) (Nrm y.1).starProjection (A y i+u i)
 
-variable (R : OldLine n → M × ℝ → ℝ) (A : Slo → Array)
+variable (R : OldLine n → M × ℝ → ℝ)
+  (A : M × Icc lo hi → FourColumnFamily n (ReferenceAmbient n))
 local notation "N" => normalized f R A
 
 include b in

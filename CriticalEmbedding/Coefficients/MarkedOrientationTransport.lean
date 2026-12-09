@@ -127,7 +127,7 @@ theorem intrinsicEquation_zero_iff (k : Mk) (a : Coeffs) (u : Polys) :
     apply (root_lift_iff A row c θ l a u Q).2
     have h := congrArg (fun F : equationFiber A kernel (markOf A θ l) =>
       F ⟨l,hl⟩ ⟨Q,hQ⟩) hz
-    simpa only [intrinsicEquation_apply,LinearMap.zero_apply] using h
+    simpa only [intrinsicEquation_apply,LinearMap.zero_apply,markOf,record] using h
   · intro hz
     apply LinearMap.ext
     intro m
@@ -136,8 +136,9 @@ theorem intrinsicEquation_zero_iff (k : Mk) (a : Coeffs) (u : Polys) :
     have hm : (m:E)∈Submodule.span ℝ {(l:E)} := by rw [← markLine_record A θ l]; exact m.property
     obtain ⟨t,ht⟩ := Submodule.mem_span_singleton.mp hm
     have h := (root_lift_iff A row c θ l a u Q.val).1 (hz Q.val Q.property)
-    rw [intrinsicEquation_apply,← ht,real_inner_smul_left,h,mul_zero]
-    rfl
+    rw [intrinsicEquation_apply]
+    change inner ℝ (m:E) (sectionValue A row c θ a u (Q:V)) = 0
+    rw [← ht,real_inner_smul_left,h,mul_zero]
 
 /-- Integral orientation coefficients of det D tensor the dual of
 det TB, expressed directly in the intrinsic fibers. -/
@@ -174,8 +175,9 @@ def orbitPath (x : Inc) : Path (homotopy A kernel row c radius 0 x) x where
 theorem mark_orbitPath (x : Inc) :
     (orbitPath A kernel row c radius x).map (markProjection A kernel row c radius).continuous=
       Path.refl x.val.1 := by
-  ext t
-  rfl
+  apply Path.ext
+  funext t
+  exact homotopy_over_mark A kernel row c radius t x
 
 /-- In the fundamental groupoid the whole projected deformation path is
 the identity arrow at the actual mark. No global orientability of the
@@ -186,7 +188,8 @@ theorem orbit_map_id (x : Inc) :
       𝟙 (FundamentalGroupoid.mk x.val.1) := by
   change Path.Homotopic.Quotient.mk ((orbitPath A kernel row c radius x).map
     (markProjection A kernel row c radius).continuous)=Path.Homotopic.Quotient.mk (Path.refl x.val.1)
-  rw [mark_orbitPath]
+  exact congrArg (fun p : Path x.val.1 x.val.1 => Path.Homotopic.Quotient.mk p)
+    (mark_orbitPath A kernel row c radius x)
 
 /-- Parallel transport of any system on the mark, in particular an
 integral orientation system, is the identity along the actual orbit. -/
@@ -195,8 +198,9 @@ theorem orbit_local_transport {C : Type*} [Category C] (L : FundamentalGroupoid 
     ((FundamentalGroupoid.map (markProjection A kernel row c radius)) ⋙ L).map
       (FundamentalGroupoid.fromPath (Path.Homotopic.Quotient.mk (orbitPath A kernel row c radius x)))=
       𝟙 (L.obj (FundamentalGroupoid.mk x.val.1)) := by
-  change L.map _=_
-  rw [orbit_map_id,L.map_id]
+  let pt : FundamentalGroupoid Mk := FundamentalGroupoid.mk x.val.1
+  have hid := orbit_map_id A kernel row c radius x
+  exact (congrArg (fun p : pt ⟶ pt => L.map p) hid).trans (L.map_id pt)
 
 /-- Equality of pullbacks includes every path in the incidence, not
 just the vertical paths or the objectwise identification. -/
@@ -208,9 +212,8 @@ theorem same_pullback_at_time {C : Type*} [Category C] (L : FundamentalGroupoid 
       FundamentalGroupoid.map (markProjection A kernel row c radius) ⋙ L := by
   intro h
   rw [← FundamentalGroupoid.map_comp]
-  have fixed : (markProjection A kernel row c radius).comp h=markProjection A kernel row c radius := by
-    ext x
-    rfl
+  have fixed : (markProjection A kernel row c radius).comp h=markProjection A kernel row c radius :=
+    ContinuousMap.ext fun x => homotopy_over_mark A kernel row c radius τ x
   rw [fixed]
 
 /-- Both maps of the homotopy equivalence commute with the actual
@@ -229,3 +232,4 @@ theorem small_equivalence_over_mark :
 #print axioms small_equivalence_over_mark
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+

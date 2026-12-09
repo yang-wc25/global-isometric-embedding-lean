@@ -110,8 +110,10 @@ theorem isOpen_admissible (op : IsOpen good) : IsOpen {h : Vars | e.Admissible g
 private theorem realized_continuous : Continuous (fun z : Raw × I₁ => e.realize z.2 z.1.val) := by
   apply continuous_iff_continuousAt.mpr
   intro z
-  exact (realize_at e z.1.val z.2 (z.1.property z.2).1).comp
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousAt
+  let arg (w : Raw × I₁) : Vars × I₁ := (w.1.val,w.2)
+  have harg : Continuous arg := (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+  exact ContinuousAt.comp (f := arg) (g := fun w : Vars × I₁ => e.realize w.2 w.1) (x := z)
+    (realize_at e z.1.val z.2 (z.1.property z.2).1) harg.continuousAt
 
 private theorem final_vector (h : Vars) (i : ι) : e.vector 1 h i=e.value i := by
   simp only [vector,h.property.1,Prod.fst_zero,Pi.zero_apply,map_zero,add_zero]
@@ -212,8 +214,12 @@ private theorem blend_cont : Continuous (fun x : I₁ × (Vars × Vars) => blend
   apply ContinuousMap.continuous_of_continuous_uncurry
   let t : (I₁ × (Vars × Vars)) × I₁ → ℝ := fun z => z.1.1.val
   have scal : Continuous t := continuous_subtype_val.comp (continuous_fst.comp continuous_fst)
-  have p := eval_vars.comp (((continuous_fst.comp continuous_snd).comp continuous_fst).prodMk continuous_snd)
-  have q := eval_vars.comp (((continuous_snd.comp continuous_snd).comp continuous_fst).prodMk continuous_snd)
+  have p : Continuous (fun z : (I₁ × (Vars × Vars)) × I₁ => z.1.2.1.val z.2) :=
+    (eval_vars (ι := ι) (F := F) (U := U)).comp
+      (((continuous_fst.comp continuous_snd).comp continuous_fst).prodMk continuous_snd)
+  have q : Continuous (fun z : (I₁ × (Vars × Vars)) × I₁ => z.1.2.2.val z.2) :=
+    (eval_vars (ι := ι) (F := F) (U := U)).comp
+      (((continuous_snd.comp continuous_snd).comp continuous_fst).prodMk continuous_snd)
   exact ((continuous_const.sub scal).smul p).add (scal.smul q)
 
 private theorem blend_vector (τ : I₁) (p q : Vars) (t : I₁) (i : ι) :

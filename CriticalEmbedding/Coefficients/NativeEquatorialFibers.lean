@@ -97,7 +97,7 @@ variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : F
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
-local notation "K" => (fun a : Torus (n/20) => (Hold (x,a,s)).ker)
+local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
 local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 local notation "Inc" => NonpolarIncidence (n := n) (E := Nrm x) (V := Old x) (J := J) z.oldRows K Rows c (fun _ => 1)
 
@@ -149,8 +149,16 @@ theorem sampledPolynomial_on_original (F : ∀ k : PaidMark n M lo hi, Old k.1 �
       trial D raw z m ρ θ d ds δ C code ε f (polynomial D F t c₁) (x,a,s) Q := by
   change (∑ i : t,realPolynomial (c₁ i) a • sampledCoefficients x s F t i) Q.val =
     (Nrm x).orthogonalProjectionOnto (polynomial D F t c₁ (x,a,s) (originalProbes D.atlas x Q.val))
-  simp only [polynomial,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,map_sum,map_smul,shadow_probes,
-    Submodule.orthogonalProjectionOnto_mem_subspace_eq_self] <;> rfl
+  simp only [polynomial,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,map_sum,map_smul]
+  apply Finset.sum_congr rfl
+  intro i _
+  change realPolynomial (c₁ i) a • F (x,i.val,s) Q.val =
+    realPolynomial (c₁ i) a • (Nrm x).orthogonalProjectionOnto
+      (shadow D f F (x,i.val,s) (originalProbes D.atlas x Q.val))
+  have shadowValue : shadow D f F (x,i.val,s) (originalProbes D.atlas x Q.val) =
+      (F (x,i.val,s) Q.val : Amb) :=
+    shadow_probes (I := I₀) D f F (x,i.val,s) Q.val
+  rw [shadowValue,Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
 
 private theorem uniform_root_free_of_installed (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
     (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
