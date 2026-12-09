@@ -180,6 +180,50 @@ theorem NativeMainlineWindow.fixedSlow (hn : 100≤n) (hinj : ∀ x, Injective (
     (hinj x) r κ (fun a ha i => rank a ha i x) geom.2.1 s hf
     (solve ε (by rw [abs_of_pos hε.1]; exact hε.2)).1 coord P hP hsub
 
+include g in
+/-- A single rank neighborhood works for every coupling in the mainline
+window. At each material point and pulse, one parameter in its open ball
+makes the original compression surjective at every angle. -/
+theorem NativeMainlineWindow.fixedSlow_in_ball (hn : 100≤n)
+    (hfRef : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hf : ∀ i, ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (win : NativeMainlineWindow (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) :
+    ∃ r : ℝ, 0<r ∧
+      (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r, ∀ i x,
+        3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range ∧
+        (1/2 : ℝ)*∑ j : Fin 4, ‖accelerationColumn (seed.deformed a i x).toLinearMap j‖^2/(residualFrequency j)^2=1) ∧
+      ∃ e κ : ℝ, 0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
+        NativeMainlineGeometry (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+        ∀ (x : M) (s : Icc lo hi), ∃ a∈Metric.ball (0 : NormalCoefficientParameters n) r,
+          ∀ ζ : Fin (n/20) → Real.Angle, Surjective (originalSlowCompression (n := n) (M := M)
+            (pos := pos) (Nmin := Nmin) (code := code) seed D raw z m ρ sf θ d ds lo hi ε δ C a (x,ζ,s)) := by
+  obtain ⟨r,hr,rank⟩ := seed.rank_neighborhood hfRef hinj
+  obtain ⟨e,κ,he,hκ,works⟩ := NativeMainlineWindow.fixedSlow (n := n) (M := M) (pos := pos)
+    (Nmin := Nmin) (code := code) seed D raw z m ρ sf θ d ds b g lo hi δ C hn hinj r rank hf win
+  let k := Module.finrank ℝ (NormalCoefficientParameters n)
+  let coord : (Fin k → ℝ) ≃L[ℝ] NormalCoefficientParameters n :=
+    (Module.finBasis ℝ (NormalCoefficientParameters n)).equivFun.symm.toContinuousLinearEquiv
+  let P : Set (Fin k → ℝ) := coord ⁻¹' Metric.ball (0 : NormalCoefficientParameters n) r
+  have hOpen : IsOpen P := Metric.isOpen_ball.preimage coord.continuous
+  have hzero : (0 : Fin k → ℝ) ∈ P := by
+    change coord 0 ∈ Metric.ball (0 : NormalCoefficientParameters n) r
+    rw [map_zero]
+    exact Metric.mem_ball_self hr
+  have hP : 0<volume P := hOpen.measure_pos volume ⟨0,hzero⟩
+  have hsub (p : Fin k → ℝ) (hp : p∈P) : coord p∈Metric.closedBall (0 : NormalCoefficientParameters n) r :=
+    Metric.ball_subset_closedBall (show coord p ∈ Metric.ball (0 : NormalCoefficientParameters n) r from hp)
+  refine ⟨r,hr,fun a ha i x => ⟨rank a ha i x,seed.deformed_energy a i x⟩,e,κ,he,hκ,?_⟩
+  intro ε hε
+  obtain ⟨geometry,elect⟩ := works ε hε
+  refine ⟨geometry,?_⟩
+  intro x s
+  obtain ⟨p,hp,onto⟩ := elect x s coord P hP hsub
+  exact ⟨coord p,hp,onto⟩
+
+#print axioms NativeMainlineWindow.fixedSlow_in_ball
 #print axioms NativeMainlineWindow.fixedSlow
 #print axioms fixedSlowCompression_original_iff
 #print axioms elect_originalSlowCompression
