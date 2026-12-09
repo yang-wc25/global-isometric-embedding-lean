@@ -31,8 +31,11 @@ private theorem equal_nullity_iff_schur_zero (B F : V →L[ℝ] Y)
   refine ⟨schur_zero_of_same_kernel_finrank B F hp, ?_⟩
   intro hz
   have he := (rankQSchurKernelEquiv B F hp).finrank_eq
-  rw [hz] at he
-  simpa using he.symm
+  have hk : (0 : B.ker →L[ℝ] B.rangeᗮ).ker = ⊤ := by
+    ext v
+    exact iff_of_true rfl trivial
+  rw [hz, hk, finrank_top] at he
+  exact he.symm
 
 /-- A normalized exact-nullity locus for two different analytic families. -/
 theorem normalized_simultaneous_nullity_branches {n : ℕ}
@@ -128,7 +131,11 @@ theorem schurFailureCone_smul_iff (A : X →L[ℝ] (V →L[ℝ] W)) (D : P →L[
   rw [map_smul]
   apply not_congr
   refine ⟨fun h => ?_,angular_onto_smul _ D t ht⟩
-  simpa [smul_smul,ht] using angular_onto_smul (t • A x) D t⁻¹ (inv_ne_zero ht) h
+  have scaled := angular_onto_smul (t • A x) D t⁻¹ (inv_ne_zero ht) h
+  have unscale : t⁻¹ • (t • A x) = A x := by
+    rw [smul_smul, inv_mul_cancel₀ ht, one_smul]
+  rw [unscale] at scaled
+  exact scaled
 
 private theorem nonsurj_iff_nullity_cost {S H : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
     [FiniteDimensional ℝ S] [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
@@ -146,32 +153,29 @@ private theorem nonsurj_iff_nullity_cost {S H : Type*} [NormedAddCommGroup S] [N
   change finrank ℝ F.range + finrank ℝ F.ker = finrank ℝ S at hnull
   omega
 
-/-- Every point of a branch has the original normalized direction, the given
-kernel dimension, and a genuinely nonsurjective angular Schur map. -/
-theorem schurFailureCone_normalized_branches {n : ℕ}
-    (A : RealChartSpace n →L[ℝ] (V →L[ℝ] W)) (D : P →L[ℝ] (V →L[ℝ] W))
+private theorem normalized_nonsurjective_family_branches {n : ℕ} {S T : Type*}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
+    (A : RealChartSpace n →L[ℝ] (V →L[ℝ] W))
+    (G : RealChartSpace n → (S →L[ℝ] T)) (hG : ContDiff ℝ ω G)
     (j : Fin n) (k : ℕ) :
     ∃ (I : Type) (_ : Countable I) (b : I → RealAnalyticBranch n),
-      {x | x j = 1 ∧ finrank ℝ (A x).ker = k ∧ x ∈ schurFailureCone A D} =
+      {x | x j = 1 ∧ finrank ℝ (A x).ker = k ∧ ¬ Function.Surjective (G x)} =
         ⋃ i, (b i).image := by
   classical
-  let Dom := P × ((W →L[ℝ] W) × (V →L[ℝ] V))
-  let Cod := CubicKernelCoordinates (V →L[ℝ] W)
-  let e := (cubicKernelCoordinatesEquiv (V →L[ℝ] W)).toContinuousLinearEquiv
-  let F := fun x : RealChartSpace n => e.toContinuousLinearMap.comp (orbitPacket (A x) D)
-  have horb : ContDiff ℝ ω (fun B : V →L[ℝ] W => orbitPacket B D) :=
-    (contDiff_const.add ((ContinuousLinearMap.compL ℝ V W W).flip.contDiff.clm_comp
-      contDiff_const)).add ((ContinuousLinearMap.compL ℝ V V W).contDiff.clm_comp contDiff_const)
-  have hF : ContDiff ℝ ω F := contDiff_const.clm_comp (horb.comp A.contDiff)
+  let e := (cubicKernelCoordinatesEquiv T).toContinuousLinearEquiv
+  let F (x : RealChartSpace n) : S →L[ℝ] CubicKernelCoordinates T :=
+    e.toContinuousLinearMap.comp (G x)
+  have hF : ContDiff ℝ ω F := contDiff_const.clm_comp hG
   have he (x : RealChartSpace n) :
-      x ∈ schurFailureCone A D ↔ finrank ℝ Dom < finrank ℝ Cod + finrank ℝ (F x).ker := by
-    change ¬ Function.Surjective ((rankQNormalBlock (A x)).comp D) ↔ _
-    rw [normal_surjective_iff_orbitPacket,← nonsurj_iff_nullity_cost (F x)]
+      ¬ Function.Surjective (G x) ↔
+        finrank ℝ S < finrank ℝ (CubicKernelCoordinates T) + finrank ℝ (F x).ker := by
+    rw [← nonsurj_iff_nullity_cost (F x)]
     apply not_congr
     exact ⟨fun h => e.surjective.comp h,fun h y => by
       obtain ⟨p,hp⟩ := h (e y)
       exact ⟨p,e.injective hp⟩⟩
-  let L := {l : ℕ // finrank ℝ Dom < finrank ℝ Cod + l}
+  let L := {l : ℕ // finrank ℝ S < finrank ℝ (CubicKernelCoordinates T) + l}
   choose I hI b hb using fun l : L => normalized_simultaneous_nullity_branches A F hF j k l.val
   letI (l : L) : Countable (I l) := hI l
   refine ⟨(l : L) × I l,inferInstance,fun i => b i.1 i.2,?_⟩
@@ -188,6 +192,26 @@ theorem schurFailureCone_normalized_branches {n : ℕ}
     have hm : x ∈ {z | z j = 1 ∧ finrank ℝ (A z).ker = k ∧ finrank ℝ (F z).ker = l.val} :=
       (hb l).symm ▸ (mem_iUnion.mpr ⟨s,hs⟩)
     exact ⟨hm.1,hm.2.1,(he x).mpr (hm.2.2.symm ▸ l.property)⟩
+
+/-- Every point of a branch has the original normalized direction, the given
+kernel dimension, and a genuinely nonsurjective angular Schur map. -/
+theorem schurFailureCone_normalized_branches {n : ℕ}
+    (A : RealChartSpace n →L[ℝ] (V →L[ℝ] W)) (D : P →L[ℝ] (V →L[ℝ] W))
+    (j : Fin n) (k : ℕ) :
+    ∃ (I : Type) (_ : Countable I) (b : I → RealAnalyticBranch n),
+      {x | x j = 1 ∧ finrank ℝ (A x).ker = k ∧ x ∈ schurFailureCone A D} =
+        ⋃ i, (b i).image := by
+  have horb : ContDiff ℝ ω (fun B : V →L[ℝ] W => orbitPacket B D) :=
+    (contDiff_const.add ((ContinuousLinearMap.compL ℝ V W W).flip.contDiff.clm_comp
+      contDiff_const)).add ((ContinuousLinearMap.compL ℝ V V W).contDiff.clm_comp contDiff_const)
+  have hsets :
+      {x | x j = 1 ∧ finrank ℝ (A x).ker = k ∧ x ∈ schurFailureCone A D} =
+      {x | x j = 1 ∧ finrank ℝ (A x).ker = k ∧ ¬ Function.Surjective (orbitPacket (A x) D)} := by
+    ext x
+    simp only [schurFailureCone, mem_setOf_eq, normal_surjective_iff_orbitPacket]
+  rw [hsets]
+  exact normalized_nonsurjective_family_branches A (fun x => orbitPacket (A x) D)
+    (horb.comp A.contDiff) j k
 
 /-- A square pencil takes invertible values densely as soon as its actual
 angular failure cone has empty interior. The displacement is obtained
@@ -212,7 +236,10 @@ theorem dense_invertible_of_schurFailureCone_interior_empty
     hf.eventually (hU.mem_nhds (hf₀.symm ▸ hx))
   obtain ⟨t,ht,hk⟩ := (hnear.filter_mono nhdsWithin_le_nhds |>.and hcor).exists
   let B := A (f t)
-  have hker : finrank ℝ B.ker = 0 := by simpa only [B,f,map_add,ContinuousLinearMap.comp_apply] using hk
+  have hBt : B = A x + (A.comp L) (γ t) := A.map_add x (L (γ t))
+  have hker : finrank ℝ B.ker = 0 := by
+    rw [hBt]
+    exact hk
   have hnull : finrank ℝ B.range + finrank ℝ B.ker = finrank ℝ V :=
     B.toLinearMap.finrank_range_add_finrank_ker
   have hinj : Function.Injective B := LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp hker)
@@ -223,3 +250,4 @@ theorem dense_invertible_of_schurFailureCone_interior_empty
   rfl
 
 end CriticalEmbedding.SignedPencils.P03
+

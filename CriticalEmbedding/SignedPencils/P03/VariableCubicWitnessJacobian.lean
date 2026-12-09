@@ -184,7 +184,8 @@ private theorem fourFrozenRowCoordinates_recovers (s : S) (A V : Fin 4 → Submo
       (∑ j, (B i).equivFun y j • frame i s j) = (y : W)
   rw [map_sum]
   simp only [map_smul,← hB,Basis.equivFun_apply]
-  simpa only [map_sum,map_smul] using he
+  simp only [map_sum,map_smul] at he
+  simpa only [Submodule.subtype_apply] using he
 
 private def fourCubicBlock {V : Fin 4 → Submodule ℝ W}
     (L : ∀ i, (Fin r → V i) →ₗ[ℝ] (J → ℝ)) :

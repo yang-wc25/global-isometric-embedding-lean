@@ -31,6 +31,7 @@ private theorem direction_mem_radical_of_parallel
   rw [LinearIndependent.pair_iff' hu] at h
   push_neg at h
   obtain ⟨t,ht⟩ := h
+  change t • u = b at ht
   have ht0 : t ≠ 0 := fun e => hb0 (by simpa [e] using ht.symm)
   have hm := (earlierRight W C S u).smul_mem t⁻¹ hb
   rw [← ht] at hm
@@ -61,7 +62,7 @@ theorem parallel_quadratic_branch_dimension
       filter_upwards [hpar] with y hy
       exact (mem_earlierRight_iff W C S _ _).mp hy q.val q.property
     have h₁ := Q.hasFDerivAt_of_bilinear hu.hasFDerivAt hu.hasFDerivAt
-    have h₂ := (hasFDerivAt_const (𝕜 := ℝ) z (0:ℝ)).congr_of_eventuallyEq hzero
+    have h₂ := (hasFDerivAt_const (𝕜 := ℝ) (0:ℝ) z).congr_of_eventuallyEq hzero
     have he := DFunLike.congr_fun (h₁.unique h₂) v
     change (q.val : LinearMap.BilinForm ℝ X) (u z) (D v) +
       (q.val : LinearMap.BilinForm ℝ X) (D v) (u z) = 0 at he
@@ -81,7 +82,9 @@ theorem parallel_quadratic_branch_dimension
   have ha := Subspace.finrank_add_finrank_dualCoannihilator_eq F.range
   have hd : finrank ℝ D.range = d := by
     simpa using (LinearEquiv.ofInjective D hinj).symm.finrank_eq
-  change finrank ℝ F.range + finrank ℝ F.ker = finrank ℝ (earlierHeld W C S) at hF
+  let rangeDim : ℕ := finrank ℝ F.range
+  change rangeDim + finrank ℝ F.ker = finrank ℝ (earlierHeld W C S) at hF
+  change rangeDim + finrank ℝ F.range.dualCoannihilator = finrank ℝ X at ha
   omega
 
 /-- The dimension bound on a normalized branch on which the original
@@ -173,7 +176,11 @@ theorem directionReading_projective_cover
       (B i).map z i.1.1 = 1 ∧ finrank ℝ (earlierRight W C L (γ i z)) = i.1.2.val := by
     have hm : (B i).map z ∈ ⋃ j, (b i.1 j).image := mem_iUnion.mpr ⟨i.2.val,mem_image_of_mem _ hz⟩
     rw [← heq i.1] at hm
-    exact ⟨hm.1,by simpa only [A,ContinuousLinearMap.comp_apply,earlierCoordinatePencil_ker] using hm.2⟩
+    have hker : (A ((B i).map z)).ker = earlierRight W C L (γ i z) :=
+      earlierCoordinatePencil_ker W C L (γ i z)
+    refine ⟨hm.1,?_⟩
+    rw [← hker]
+    exact hm.2
   have hs (i : Idx) : ContDiffOn ℝ ∞ (γ i) (B i).domain := fun z hz =>
     ((e.symm.analyticAt _).comp ((B i).analytic z hz)).contDiffAt.contDiffWithinAt
   refine ⟨Idx,inferInstance,fun i => (B i).dim,fun i => (B i).domain,γ,?_,?_⟩
@@ -245,3 +252,4 @@ theorem fullStressEvaluation_failure_projective_cover
 
 end Readings
 end CriticalEmbedding.SignedPencils.P03
+
