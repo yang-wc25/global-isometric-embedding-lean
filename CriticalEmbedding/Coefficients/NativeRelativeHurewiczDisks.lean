@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeReducedAmbientChains
 import CriticalEmbedding.Coefficients.RelativeExcisionNaturality
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Normed.Module.RCLike.Real
 
 /-! # Relative disk representatives and their finite integral boundaries
 
@@ -12,6 +13,222 @@ integral relative cycle, and vanishing of its class supplies a finite
 integral bounding chain with an explicit error in the subspace.
 -/
 noncomputable section
+
+section
+open Set Function Filter Metric
+open scoped Classical Topology BigOperators
+
+namespace CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks
+
+abbrev Cylinder (m : ℕ) := unitInterval × Disk m
+def onCylinderRim {m : ℕ} (p : Cylinder m) : Prop := p.1=0 ∨ ‖p.2.val‖=1 ∨ p.1=1
+abbrev CylinderRim (m : ℕ) := {p : Cylinder m // onCylinderRim p}
+
+private abbrev V (m : ℕ) := ℝ × CriticalEmbedding.E m
+private abbrev Cell (m : ℕ) := ↥(closedBall (0 : V m) 1)
+
+private theorem cell_bounds {m : ℕ} (v : Cell m) : |v.val.1|≤1 ∧ ‖v.val.2‖≤1 := by
+  have b := v.property
+  rw [Metric.mem_closedBall,dist_zero_right,Prod.norm_def,Real.norm_eq_abs,max_le_iff] at b
+  exact b
+
+private def centerTime (t : unitInterval) : ℝ := 2*(t:ℝ)-1
+
+private theorem centerTime_abs (t : unitInterval) : |centerTime t|≤1 := by
+  rw [abs_le]
+  unfold centerTime
+  constructor <;> linarith [t.property.1,t.property.2]
+
+private def stretch {m : ℕ} (p : Cylinder m) : Cell m := ⟨(centerTime p.1,p.2.val),by
+  rw [Metric.mem_closedBall,dist_zero_right,Prod.norm_def,Real.norm_eq_abs,max_le_iff]
+  exact ⟨centerTime_abs _,by simpa only [Metric.mem_closedBall,dist_zero_right] using p.2.property⟩⟩
+
+private def compress {m : ℕ} (v : Cell m) : Cylinder m :=
+  (⟨(v.val.1+1)/2,by have b := abs_le.mp (cell_bounds v).1; constructor <;> linarith⟩,
+   ⟨v.val.2,by simpa only [Metric.mem_closedBall,dist_zero_right] using (cell_bounds v).2⟩)
+
+private def stretched (m : ℕ) : Cylinder m ≃ₜ Cell m where
+  toFun := stretch
+  invFun := compress
+  left_inv p := by
+    apply Prod.ext
+    · apply Subtype.ext
+      change ((2*(p.1:ℝ)-1)+1)/2=p.1
+      ring
+    · rfl
+  right_inv v := by
+    apply Subtype.ext
+    apply Prod.ext
+    · change 2*((v.val.1+1)/2)-1=v.val.1
+      ring
+    · rfl
+  continuous_toFun := (((continuous_const.mul (continuous_subtype_val.comp continuous_fst)).sub continuous_const).prodMk
+    (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+  continuous_invFun := (((((continuous_fst.comp continuous_subtype_val).add continuous_const).div_const 2)).subtype_mk _).prodMk
+    ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
+
+private theorem stretch_boundary {m : ℕ} (p : Cylinder m) : ‖(stretch p).val‖=1 ↔ onCylinderRim p := by
+  have bound : ‖p.2.val‖≤1 := by simpa only [Metric.mem_closedBall,dist_zero_right] using p.2.property
+  change max |centerTime p.1| ‖p.2.val‖=1 ↔ _
+  have ends : |centerTime p.1|=1 ↔ p.1=0 ∨ p.1=1 := by
+    constructor
+    · intro h
+      by_cases nonneg : 0≤centerTime p.1
+      · right
+        rw [abs_of_nonneg nonneg] at h
+        apply Subtype.ext
+        change 2*(p.1:ℝ)-1=1 at h
+        change (p.1:ℝ)=1
+        linarith
+      · left
+        rw [abs_of_neg (lt_of_not_ge nonneg)] at h
+        apply Subtype.ext
+        change -(2*(p.1:ℝ)-1)=1 at h
+        change (p.1:ℝ)=0
+        linarith
+    · rintro (e|e) <;> rw [e] <;> norm_num [centerTime]
+  constructor
+  · intro h
+    rcases le_total |centerTime p.1| ‖p.2.val‖ with le|le
+    · exact Or.inr (Or.inl ((max_eq_right le).symm.trans h))
+    · rcases ends.mp ((max_eq_left le).symm.trans h) with t|t
+      · exact Or.inl t
+      · exact Or.inr (Or.inr t)
+  · rintro (t|norm|t)
+    · rw [ends.mpr (Or.inl t),max_eq_left bound]
+    · rw [norm,max_eq_right (centerTime_abs _)]
+    · rw [ends.mpr (Or.inr t),max_eq_left bound]
+
+/-- The complete cylinder with its two caps and side is a Euclidean
+disk with its ordinary unit sphere in exactly the next dimension. -/
+theorem cylinder_coordinates (m : ℕ) :
+    ∃ e : Cylinder m ≃ₜ Disk (m+1),∀ p,(e p).val∈sphere 0 1 ↔ onCylinderRim p := by
+  let S := closedBall (0 : V m) 1
+  let L : V m ≃L[ℝ] CriticalEmbedding.E (m+1) :=
+    ContinuousLinearEquiv.ofFinrankEq (by simp [V,CriticalEmbedding.E,Module.finrank_prod,Nat.add_comm])
+  let h := L.toHomeomorph
+  let D := h '' S
+  have comp : IsCompact D := (isCompact_closedBall _ _).image h.continuous
+  have conv : Convex ℝ D := (convex_closedBall (𝕜 := ℝ) _ _).linear_image L.toLinearMap
+  have inside : (interior S).Nonempty := by
+    rw [show interior S=ball 0 1 from interior_closedBall 0 one_ne_zero]
+    exact ⟨0,mem_ball_self zero_lt_one⟩
+  have nonempty : (interior D).Nonempty := by
+    rw [show interior D=h '' interior S from (h.image_interior S).symm]
+    exact inside.image h
+  obtain ⟨g,_,dg,eg⟩ := exists_homeomorph_image_interior_closure_frontier_eq_unitBall conv nonempty comp.isBounded
+  rw [comp.isClosed.closure_eq] at dg
+  let T := h.trans g
+  have disk (z : V m) : T z∈closedBall 0 1 ↔ z∈S := by
+    change g (h z)∈closedBall 0 1 ↔ z∈S
+    rw [← dg,g.injective.mem_set_image,h.injective.mem_set_image]
+  have rim (z : V m) : T z∈sphere 0 1 ↔ ‖z‖=1 := by
+    change g (h z)∈sphere 0 1 ↔ ‖z‖=1
+    rw [← eg,g.injective.mem_set_image,show frontier D=h '' frontier S from (h.image_frontier S).symm,
+      h.injective.mem_set_image,show frontier S=sphere 0 1 from frontier_closedBall 0 one_ne_zero,mem_sphere_zero_iff_norm]
+  let toDisk : Cell m ≃ₜ Disk (m+1) :=
+    { toFun := fun v => ⟨T v.val,(disk _).mpr v.property⟩
+      invFun := fun w => ⟨T.symm w.val,(disk _).mp (by simpa only [T.apply_symm_apply] using w.property)⟩
+      left_inv := fun v => Subtype.ext (T.symm_apply_apply _)
+      right_inv := fun w => Subtype.ext (T.apply_symm_apply _)
+      continuous_toFun := (T.continuous.comp continuous_subtype_val).subtype_mk _
+      continuous_invFun := (T.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+  exact ⟨(stretched m).trans toDisk,fun p => (rim (stretch p).val).trans (stretch_boundary p)⟩
+
+variable {X : Type*} [TopologicalSpace X] {m : ℕ}
+
+/-- Glue two prescribed caps that have the same boundary. On the whole
+side of the cylinder, use the original map constantly in time. -/
+theorem cap_map (f g : C(Disk m,X)) (same : ∀ s : Sphere m,f (diskPoint s)=g (diskPoint s)) :
+    ∃ B : C(CylinderRim m,X),
+      (∀ p : CylinderRim m,p.val.1=0 ∨ ‖p.val.2.val‖=1 → B p=f p.val.2) ∧
+      ∀ p : CylinderRim m,p.val.1=1 → B p=g p.val.2 := by
+  let U : Bool → Set (CylinderRim m) := fun i => if i then {p | p.val.1=1} else {p | p.val.1=0 ∨ ‖p.val.2.val‖=1}
+  have tm : Continuous (fun p : CylinderRim m => p.val.1) := continuous_fst.comp continuous_subtype_val
+  have pos : Continuous (fun p : CylinderRim m => p.val.2) := continuous_snd.comp continuous_subtype_val
+  have closed : ∀ i,IsClosed (U i) := by
+    intro i
+    cases i
+    · exact (isClosed_eq tm continuous_const).union (isClosed_eq (continuous_subtype_val.comp pos).norm continuous_const)
+    · exact isClosed_eq tm continuous_const
+  have covers (p : CylinderRim m) : ∃ i,p∈U i := by
+    rcases p.property with t|n|t
+    · exact ⟨false,Or.inl t⟩
+    · exact ⟨false,Or.inr n⟩
+    · exact ⟨true,t⟩
+  let F (i : Bool) : C(U i,X) := (if i then g else f).comp
+    ⟨fun p : U i => p.val.val.2,pos.comp continuous_subtype_val⟩
+  have agree (p : CylinderRim m) (a : p∈U false) (b : p∈U true) : f p.val.2=g p.val.2 := by
+    rcases a with t|n
+    · exact (zero_ne_one (t.symm.trans b)).elim
+    · exact same ⟨p.val.2.val,mem_sphere_zero_iff_norm.mpr n⟩
+  obtain ⟨B,eq⟩ := paste_closed U closed covers F (by
+    intro p i j a b
+    cases i <;> cases j
+    · rfl
+    · exact agree p a b
+    · exact (agree p b a).symm
+    · rfl)
+  exact ⟨B,fun p h => eq p false h,fun p h => eq p true h⟩
+
+/-- Extension across the cylinder is performed by the large disk
+extension in dimension m+1. All three traces hold pointwise. -/
+theorem homotopy_caps {d : ℕ} (large : DiskExtensions d X) (room : m+1≤d)
+    (f g : C(Disk m,X)) (same : ∀ s : Sphere m,f (diskPoint s)=g (diskPoint s)) :
+    ∃ H : C(unitInterval × Disk m,X),(∀ v,H (0,v)=f v) ∧ (∀ v,H (1,v)=g v) ∧
+      ∀ t s,H (t,diskPoint s)=f (diskPoint s) := by
+  obtain ⟨e,edge⟩ := cylinder_coordinates m
+  obtain ⟨B,fixed,top⟩ := cap_map f g same
+  let atRim (s : Sphere (m+1)) : CylinderRim m := ⟨e.symm (diskPoint s),(edge _).mp (by
+    rw [e.apply_symm_apply]; exact s.property)⟩
+  have cont : Continuous atRim := (e.symm.continuous.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _
+  obtain ⟨G,extends⟩ := large (m+1) room (B.comp ⟨atRim,cont⟩)
+  let H := G.comp e.toContinuousMap
+  have value (p : CylinderRim m) : H p.val=B p := by
+    let s : Sphere (m+1) := ⟨(e p.val).val,(edge _).mpr p.property⟩
+    have e' : atRim s=p := Subtype.ext (e.symm_apply_apply p.val)
+    exact (extends s).trans (congrArg B e')
+  refine ⟨H,fun v => (value ⟨(0,v),Or.inl rfl⟩).trans (fixed _ (Or.inl rfl)),
+    fun v => (value ⟨(1,v),Or.inr (Or.inr rfl)⟩).trans (top _ rfl),?_⟩
+  intro t s
+  have len : ‖(diskPoint s).val‖=1 := mem_sphere_zero_iff_norm.mp s.property
+  exact (value ⟨(t,diskPoint s),Or.inr (Or.inl len)⟩).trans (fixed _ (Or.inr len))
+
+/-- The small extension fills the original boundary. The large extension
+then gives the relative homotopy of this same disk into the small space. -/
+theorem relative_of_disk_extensions (A : Set X) {d : ℕ} (small : DiskExtensions d A) (large : DiskExtensions (d+1) X) :
+    RelativeDiskContractions d A := by
+  intro m room f side
+  let rim : C(Sphere m,A) := ⟨fun s => ⟨f (diskPoint s),side s⟩,(f.continuous.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _⟩
+  obtain ⟨g,boundary⟩ := small m room rim
+  let cap : C(Disk m,X) := ⟨fun v => (g v).val,continuous_subtype_val.comp g.continuous⟩
+  obtain ⟨H,start,stop,trace⟩ := homotopy_caps large (by omega : m+1≤d+1) f cap
+    (fun s => (congrArg Subtype.val (boundary s)).symm)
+  refine ⟨H,start,?_,?_⟩
+  · intro v
+    rw [stop v]
+    exact (g v).property
+  · intro t s
+    rw [trace t s]
+    exact side s
+
+/-- The polynomial-zero locus inside the enlarged space has the genuine
+small topology, with no choice of representatives. -/
+def zeroSlice {U P : Type*} [TopologicalSpace U] [TopologicalSpace P] [Zero P] (good : Set (U×P)) :
+    {u : U // (u,0)∈good} ≃ₜ {q : good // q.val.2=0} where
+  toFun u := ⟨⟨(u.val,0),u.property⟩,rfl⟩
+  invFun q := ⟨q.val.val.1,by
+    have eq : (q.val.val.1,0)=q.val.val := Prod.ext rfl q.property.symm
+    exact eq.symm ▸ q.val.property⟩
+  left_inv _ := rfl
+  right_inv q := Subtype.ext (Subtype.ext (Prod.ext rfl q.property.symm))
+  continuous_toFun := ((continuous_subtype_val.prodMk continuous_const).subtype_mk _).subtype_mk _
+  continuous_invFun := (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
+
+end CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks
+
+end
+
 open Set Metric Function Filter Convexity CategoryTheory CategoryTheory.Limits
 open scoped Classical BigOperators Topology Simplicial
 
@@ -121,7 +338,7 @@ theorem contractions_through_one [SimplyConnectedSpace X] (A : Set X) [PathConne
   interval_cases m
   · let a : A := Classical.choice (inferInstance : Nonempty A)
     obtain ⟨p⟩ := PathConnectedSpace.joined (f (origin 0)) a.val
-    refine ⟨p.toContinuousMap.comp (ContinuousMap.fst _ _),fun v => p.source.trans (congrArg f (Subsingleton.elim _ _)),?_,?_⟩
+    refine ⟨p.toContinuousMap.comp (ContinuousMap.fst : C(unitInterval × Disk 0, unitInterval)),fun v => p.source.trans (congrArg f (Subsingleton.elim _ _)),?_,?_⟩
     · intro v
       change p 1∈A
       rw [p.target]
