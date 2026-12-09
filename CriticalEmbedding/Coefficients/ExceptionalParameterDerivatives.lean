@@ -27,13 +27,14 @@ local notation "Host" => HeldChartMark (CriticalEmbedding.E n) (n/20)
 local notation "Nrm" => normalSpace (I := Iₘ) f
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
-  (x : M) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] Par) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+  (x : M) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] NormalCoefficientParameters n) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
 
 def dualEntries (k : ℕ) : Module.Dual ℝ (Fin k → ℝ) ≃ₗ[ℝ] (Fin k → ℝ) :=
   ((Pi.basisFun ℝ (Fin k)).constr ℝ).symm
 
 theorem dualEntries_apply (k : ℕ) (l : Module.Dual ℝ (Fin k → ℝ)) (i : Fin k) :
-    dualEntries k l i=l (Pi.single i 1) := rfl
+    dualEntries k l i=l (Pi.single i 1) := by
+  simp only [dualEntries,Module.Basis.constr_symm_apply,Pi.basisFun_apply]
 
 def fixedMarkProfile (a : Par) (row : OldLine n → Module.Dual ℝ Frm) (l : Nrm x) (r : OldLine n → FourEnergy) : Frm :=
   dualEntries _ (scalarIncidenceVariation row l r (fun i => seed.parameterNormal x (a i)))
@@ -43,22 +44,27 @@ theorem fixedMarkProfile_ray (a u : Par) (row : OldLine n → Module.Dual ℝ Fr
       (dualEntries _ (seed.movedReading a x row l r u)) 0 := by
   apply hasDerivAt_pi.mpr
   intro i
-  simpa only [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply] using
-    seed.movedReading_hasDerivAt a u x row l r (Pi.single i 1)
+  have same (t : ℝ) : fixedMarkProfile seed x (a+t•u) row l r i =
+      ∑ j, row j (Pi.single i 1) * inner ℝ l.val (seed.deformed (a+t•u) j x (r j)) := by
+    rw [fixedMarkProfile,dualEntries_apply,scalarIncidenceVariation_apply] <;> rfl
+  have reading := seed.movedReading_hasDerivAt a u x row l r (Pi.single i 1)
+  rw [dualEntries_apply]
+  with_unfolding_all
+    exact reading.congr_of_eventuallyEq (Filter.Eventually.of_forall same)
 
 def mixedMarkProfile (a : Par) (row dr : OldLine n → Module.Dual ℝ Frm)
-    (l dl : Nrm x) (ζ : Fin (n/20) → Real.Angle) (ω : Ang) : Frm :=
+    (l dl : Nrm x) (ζ : Fin (n/20) → Real.Angle) («ω» : Ang) : Frm :=
   fixedMarkProfile seed x a dr l (integerEnergyValue A ζ) +
     fixedMarkProfile seed x a row dl (integerEnergyValue A ζ) +
-    fixedMarkProfile seed x a row l (integerEnergyVelocity A ζ ω)
+    fixedMarkProfile seed x a row l (integerEnergyVelocity A ζ «ω»)
 
 theorem mixedMarkProfile_ray (a u : Par) (row dr : OldLine n → Module.Dual ℝ Frm)
-    (l dl : Nrm x) (ζ : Fin (n/20) → Real.Angle) (ω : Ang) :
-    HasDerivAt (fun t : ℝ => mixedMarkProfile seed x A (a+t•u) row dr l dl ζ ω)
-      (dualEntries _ (seed.movedMixed a x row dr l dl A ζ ω u)) 0 := by
+    (l dl : Nrm x) (ζ : Fin (n/20) → Real.Angle) («ω» : Ang) :
+    HasDerivAt (fun t : ℝ => mixedMarkProfile seed x A (a+t•u) row dr l dl ζ «ω»)
+      (dualEntries _ (seed.movedMixed a x row dr l dl A ζ «ω» u)) 0 := by
   have h₀ := fixedMarkProfile_ray seed x a u dr l (integerEnergyValue A ζ)
   have h₁ := fixedMarkProfile_ray seed x a u row dl (integerEnergyValue A ζ)
-  have h₂ := fixedMarkProfile_ray seed x a u row l (integerEnergyVelocity A ζ ω)
+  have h₂ := fixedMarkProfile_ray seed x a u row l (integerEnergyVelocity A ζ «ω»)
   simpa only [mixedMarkProfile,UnitReferenceSeed.movedMixed,LinearMap.add_apply,map_add] using (h₀.add h₁).add h₂
 
 variable {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
@@ -77,14 +83,20 @@ theorem affine_joint_profile_rank (s : (Fin k → ℝ) × B)
     rintro _ ⟨_,⟨u,rfl⟩,rfl⟩
     let v : (Fin k → ℝ) × B := (coord.symm u,0)
     have hr : HasDerivAt (fun t : ℝ => s+t•v) v 0 := by
-      simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const v).const_add s
+      rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
+      refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+      change (0 : (Fin k → ℝ) × B) = (s+t•v) - (s+(0:ℝ)•v) - (t-0)•v
+      simp
     have hbase : HasFDerivAt eqn (fderiv ℝ eqn s) (s+(0:ℝ)•v) := by simpa only [zero_smul,add_zero] using hd.hasFDerivAt
     have hs : (fun t : ℝ => eqn (s+t•v))=(fun t => eqn (s.1+t•coord.symm u,s.2)) := by
       funext t
       congr 1
       exact Prod.ext rfl (by change s.2+t•(0:B)=s.2; rw [smul_zero,add_zero])
     refine ⟨v,?_⟩
-    exact (hbase.comp_hasDerivAt 0 hr).unique (by rw [hs]; exact ray u)
+    apply (hbase.comp_hasDerivAt 0 hr).unique
+    change HasDerivAt (fun t : ℝ => eqn (s+t•v)) (dualEntries _ (L u).1,dualEntries _ (L u).2) 0
+    rw [hs]
+    exact ray u
   have eq := (L.range.equivMapOfInjective e.toLinearMap e.injective).finrank_eq
   exact eq.trans_le (Submodule.finrank_mono incl)
 
@@ -98,13 +110,14 @@ theorem affine_profile_ray (p : Fin k → ℝ) (off : Par) (u : Par)
   simpa only [eq] using fixedMarkProfile_ray seed x (coord p+off) u row l r
 
 theorem affine_mixed_profile_ray (p : Fin k → ℝ) (off : Par) (u : Par)
-    (row dr : OldLine n → Module.Dual ℝ Frm) (l dl : Nrm x) (ζ : Fin (n/20) → Real.Angle) (ω : Ang) :
-    HasDerivAt (fun t : ℝ => mixedMarkProfile seed x A (coord (p+t•coord.symm u)+off) row dr l dl ζ ω)
-      (dualEntries _ (seed.movedMixed (coord p+off) x row dr l dl A ζ ω u)) 0 := by
+    (row dr : OldLine n → Module.Dual ℝ Frm) (l dl : Nrm x) (ζ : Fin (n/20) → Real.Angle) («ω» : Ang) :
+    HasDerivAt (fun t : ℝ => mixedMarkProfile seed x A (coord (p+t•coord.symm u)+off) row dr l dl ζ «ω»)
+      (dualEntries _ (seed.movedMixed (coord p+off) x row dr l dl A ζ «ω» u)) 0 := by
   have eq (t : ℝ) : coord (p+t•coord.symm u)+off=(coord p+off)+t•u := by rw [map_add,map_smul,coord.apply_symm_apply]; abel
-  simpa only [eq] using mixedMarkProfile_ray seed x A (coord p+off) u row dr l dl ζ ω
+  simpa only [eq] using mixedMarkProfile_ray seed x A (coord p+off) u row dr l dl ζ «ω»
 
 #print axioms affine_joint_profile_rank
 #print axioms affine_mixed_profile_ray
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+
