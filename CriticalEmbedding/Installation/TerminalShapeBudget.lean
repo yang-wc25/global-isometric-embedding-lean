@@ -219,11 +219,76 @@ theorem reciprocalReader_norm {p : ℕ} (f : OldFrame n p q) (C : ℝ) (hC : 1 �
       simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
       ring
 
+/-- The compact interval belongs to the held coefficient before any terminal
+waveform is selected.  The same price applies to every admissible gain field. -/
+theorem exists_gain_inverse_jet_price (J : ℕ) (C B : ℝ) (large : 1 ≤ C) :
+    ∃ R : ℝ, 0 ≤ R ∧ ∀ (O S : Set (E n)) (g : E n → ℝ), IsOpen O → S ⊆ O →
+      (∀ y ∈ O, C⁻¹ ≤ g y) → JetBudget J nativeScale O S g B →
+      JetBudget J nativeScale O S (fun y => (g y)⁻¹) R := by
+  classical
+  let interval := Set.Icc C⁻¹ B
+  let U := Set.Ioi (0:ℝ)
+  have hc : 0 < C⁻¹ := inv_pos.mpr (zero_lt_one.trans_le large)
+  have smooth (x : ℝ) (hx : x ∈ interval) : ContDiffAt ℝ ∞ (fun v : ℝ => v⁻¹) x :=
+    contDiffAt_inv (hc.trans_le hx.1).ne'
+  have orderPrice (k : ℕ) : ∃ T : ℝ, ∀ x ∈ interval,
+      ‖iteratedFDeriv ℝ k (fun v : ℝ => v⁻¹) x‖ ≤ T :=
+    (show IsCompact interval from isCompact_Icc).exists_bound_of_continuousOn
+      (f := iteratedFDeriv ℝ k (fun v : ℝ => v⁻¹))
+      (fun x hx => ((smooth x hx).continuousAt_iteratedFDeriv (k:=k) (by simp)).continuousWithinAt)
+  let P := ∑ k ∈ Finset.range (J+1), max 0 (orderPrice k).choose
+  have hP : 0 ≤ P := Finset.sum_nonneg fun _ _ => le_max_left _ _
+  have price (k : ℕ) (hk : k ≤ J) (x : ℝ) (hx : x ∈ interval) :
+      ‖iteratedFDeriv ℝ k (fun v : ℝ => v⁻¹) x‖ ≤ P :=
+    ((orderPrice k).choose_spec x hx).trans ((le_max_right _ _).trans
+      (Finset.single_le_sum (s:=Finset.range (J+1)) (f:=fun i => max 0 (orderPrice i).choose)
+        (fun i _ => le_max_left _ _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hk))))
+  let growth := max (1:ℝ) B
+  have oneD : 1 ≤ growth := le_max_left _ _
+  have nnD := zero_le_one.trans oneD
+  refine ⟨(J.factorial:ℝ)*P*growth^J,by positivity,?_⟩
+  intro O S g opened subset lower jets
+  have positive (y : E n) (hy : y ∈ O) := hc.trans_le (lower y hy)
+  have mapped : MapsTo g O U := fun y hy => positive y hy
+  have invSmooth : ContDiffOn ℝ (J:ℕ∞ω) (fun v : ℝ => v⁻¹) U :=
+    fun _ hx => (contDiffAt_inv (ne_of_gt hx)).contDiffWithinAt
+  refine ⟨jets.1.inv (fun y hy => (positive y hy).ne'),by positivity,?_⟩
+  intro k hk y hy
+  have place : g y ∈ interval := by
+    refine ⟨lower y (subset hy),?_⟩
+    have top : ‖g y‖ ≤ B := by simpa only [DonorGramJets.nativeScale,one_pow,one_mul,norm_iteratedFDeriv_zero] using
+      jets.2.2 0 (Nat.zero_le _) y hy
+    simpa only [Real.norm_eq_abs,abs_of_pos (positive y (subset hy))] using top
+  have outer (i : ℕ) (hi : i ≤ k) : ‖iteratedFDerivWithin ℝ i (fun v : ℝ => v⁻¹) U (g y)‖ ≤ P := by
+    rw [iteratedFDerivWithin_of_isOpen i isOpen_Ioi (mapped (subset hy))]
+    exact price i (hi.trans hk) (g y) place
+  have inner (i : ℕ) (one : 1 ≤ i) (hi : i ≤ k) : ‖iteratedFDerivWithin ℝ i g O y‖ ≤ growth^i := by
+    rw [iteratedFDerivWithin_of_isOpen i opened (subset hy)]
+    have b : ‖iteratedFDeriv ℝ i g y‖ ≤ B := by simpa only [DonorGramJets.nativeScale,one_pow,one_mul] using
+      jets.2.2 i (hi.trans hk) y hy
+    exact ((b.trans (le_max_right _ _)).trans_eq (pow_one growth).symm).trans (pow_le_pow_right₀ oneD one)
+  have bound := norm_iteratedFDerivWithin_comp_le (𝕜:=ℝ) (N:=(J:ℕ∞ω)) (n:=k) (s:=O) (t:=U)
+    (x:=y) (g:=fun v : ℝ => v⁻¹) (f:=g) (C:=P) («D»:=growth) invSmooth jets.1 (by exact_mod_cast hk)
+    isOpen_Ioi.uniqueDiffOn opened.uniqueDiffOn mapped (subset hy) outer inner
+  rw [iteratedFDerivWithin_of_isOpen k opened (subset hy)] at bound
+  simp only [DonorGramJets.nativeScale,one_pow,one_mul]
+  have fac : (k.factorial:ℝ) ≤ (J.factorial:ℝ) := by exact_mod_cast Nat.factorial_le hk
+  exact bound.trans (mul_le_mul (mul_le_mul_of_nonneg_right fac hP) (pow_le_pow_right₀ oneD hk)
+    (pow_nonneg nnD _) (mul_nonneg (Nat.cast_nonneg _) hP))
+
+/-- The synthesis bill is fixed by the order, the held strength and the two
+material ceilings. Its formula contains no realized window or label type. -/
+noncomputable def synthesisJetPrice (n k q J : ℕ) (C cut read : ℝ) (large : 1 ≤ C) : ℝ :=
+  let R := (exists_gain_inverse_jet_price (n:=n) J C (1+cut) large).choose
+  ∑ i : Fin q, ‖ContinuousLinearMap.smulRightL ℝ (E q) (E k) (EuclideanSpace.proj i)‖ *
+    ((2:ℝ)^J*R*((2:ℝ)^J*R*read))
+
 end OldFrame
 
 #print axioms OldFrame.gain_lower
 #print axioms OldFrame.reciprocalReader_basis
 #print axioms OldFrame.reciprocalReader_norm
+#print axioms OldFrame.exists_gain_inverse_jet_price
 
 section PacketHessian
 
