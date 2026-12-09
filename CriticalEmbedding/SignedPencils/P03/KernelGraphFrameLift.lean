@@ -25,10 +25,10 @@ def joinKernelFrame :
   LinearEquiv.toContinuousLinearEquiv {
     toFun := fun z => z.1.prod z.2
     invFun := fun F => ((ContinuousLinearMap.fst ℝ K Y).comp F,(ContinuousLinearMap.snd ℝ K Y).comp F)
-    left_inv := fun z => Prod.ext (by ext; rfl) (by ext; rfl)
-    right_inv := fun F => by ext; rfl
-    map_add' := fun f g => by ext; rfl
-    map_smul' := fun c f => by ext; rfl }
+    left_inv := fun z => Prod.ext (ContinuousLinearMap.ext fun _ => rfl) (ContinuousLinearMap.ext fun _ => rfl)
+    right_inv := fun F => ContinuousLinearMap.ext (fun _ => Prod.ext rfl rfl)
+    map_add' := fun f g => ContinuousLinearMap.ext (fun _ => Prod.ext rfl rfl)
+    map_smul' := fun c f => ContinuousLinearMap.ext (fun _ => Prod.ext rfl rfl) }
 
 def liftedKernelGraphFrame (T : K →L[ℝ] Y) (g : K →L[ℝ] K) : K →L[ℝ] (K × Y) :=
   g.prod (T.comp g)
@@ -56,7 +56,8 @@ theorem liftedKernelGraphFrame_parameter_submersion (f : Q → (K →L[ℝ] Y))
   have h := S.hasFDerivAt.prodMk ((hf.hasFDerivAt.comp (q,g) F.hasFDerivAt).clm_comp S.hasFDerivAt)
   let j := joinKernelFrame (K := K) (Y := Y)
   have hd := j.hasFDerivAt.comp (q,g) h
-  change Function.Surjective (fderiv ℝ (j ∘ (fun z : Q × (K →L[ℝ] K) => (z.2,(f z.1).comp z.2))) (q,g))
+  change Function.Surjective (fderiv ℝ
+    (j ∘ (fun z : Q × (K →L[ℝ] K) => (S z,((f ∘ F) z).comp (S z)))) (q,g))
   rw [hd.fderiv]
   intro T
   let a := (j.symm T).1
@@ -108,6 +109,8 @@ theorem ae_kernelGraph_after_removing_gauge {Raw M : Type*} [MeasurableSpace Raw
   obtain ⟨A,hA⟩ := hg
   have hs : Function.Surjective (e.symm z) := by rw [← hA]; exact A.surjective
   intro m
-  simpa only [liftedKernelGraphFrame_range _ _ hs] using hmark hz m
+  have measured : good q m (liftedKernelGraphFrame (T q m) (e.symm z)).range := hmark hz m
+  rw [liftedKernelGraphFrame_range _ _ hs] at measured
+  exact measured
 
 end CriticalEmbedding.SignedPencils.P03
