@@ -121,24 +121,6 @@ namespace CriticalEmbedding.SignedPencils
 
 open Module
 
-universe u
-
-/-- Fix the threshold before any vector space, matrix pencil or test plane.
-The prescribed ninth-dimensional subspace can already have been chosen
-for the sign of a stress. -/
-theorem absolute_realPencil_corank96 :
-    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
-      ∀ (V : Type u) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V],
-        ∀ A : V →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ,
-          ∀ D : Submodule ℝ V, finrank ℝ D = n / 9 →
-            ∃ v : D, v ≠ 0 ∧ (A (v : V)).rank + 96 ≤ n := by
-  obtain ⟨N,hN⟩ := P02.absolutePencilDimension96
-  refine ⟨N,?_⟩
-  intro n hn V _ _ _ A D hD
-  obtain ⟨hc,hd⟩ := hN n hn
-  exact P02.exists_highCorank_of_parameter_dimension (by norm_num) hc
-    (A.comp D.subtype) (by simpa only [hD] using hd)
-
 /-- All signed-pencil dimension tails are selected together, before any
 manifold, metric, material chart, coefficient family or subsequent order.
 The only datum is the absolute constant in the upstream sqrt(n) bound. -/
