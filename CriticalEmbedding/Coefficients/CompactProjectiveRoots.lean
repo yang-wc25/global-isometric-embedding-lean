@@ -42,34 +42,48 @@ private local instance compactProjectiveRootsCompactAngle : CompactSpace Real.An
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory Iₘ M n pos)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
-variable (x : M) (pulse : Icc lo hi) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] Par)
+variable (x : M) (pulse : Icc lo hi) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] NormalCoefficientParameters n)
   {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
-local notation "Compression" => fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+local notation "Compression" => fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (code := code) seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
 
 open NativeStress
 
-variable {a : Par} {v : Ang} {l : Nrm x}
-local notation "Root" => fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "Hchart" => nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε
+variable {a : NormalCoefficientParameters n} {v : Fin (n/20) → ℝ}
+  {l : normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x}
+local notation "Root" => fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (code := code) seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "Hchart" => nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos)
+  (Nmin := Nmin) (code := code) b x D raw z m ρ θ d ds δ C ε
 
 theorem fixedSlowRoot_ambient_iff :
     Root a (v,l) ↔ ∀ Q : StressCoordinateModel n,Hchart (extChartAt Iₘ x x,v,pulse.val) Q=0 →
       (∑ i,chartOptionalRow D raw z sf ds b x i (extChartAt Iₘ x x,v,pulse.val) Q *
         inner ℝ l (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (fun j => (v j : Real.Angle)) i)))=0 := by
+  let y : Host := (extChartAt Iₘ x x,v,pulse.val)
+  have reading (Q : (Hchart y).ker) : inner ℝ l (Compression a v Q) =
+      ∑ i : OldLine n, chartOptionalRow (I := Iₘ) D raw z sf ds b x i y Q.val *
+        inner ℝ l (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (fun j => (v j : Real.Angle)) i)) := by
+    rw [fixedSlowCompression_apply,inner_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    exact real_inner_smul_right l _ _
   constructor
   · intro h Q hQ
-    have hz := h ⟨Q,hQ⟩
-    simpa only [fixedSlowCompression_apply,inner_sum,real_inner_smul_right] using hz
+    let q : (Hchart y).ker := ⟨Q,hQ⟩
+    exact (reading q).symm.trans (h q)
   · intro h Q
-    simpa only [fixedSlowCompression_apply,inner_sum,real_inner_smul_right] using h Q.val Q.property
+    exact (reading Q).trans (h Q.val Q.property)
 
 theorem fixedSlowRoot_iff_markedFrameSection {fr : Fin (2*n-1) → Host → StressCoordinateModel n}
     (span : let y : Host := (extChartAt Iₘ x x,v,pulse.val)
@@ -79,18 +93,24 @@ theorem fixedSlowRoot_iff_markedFrameSection {fr : Fin (2*n-1) → Host → Stre
   intro hz
   rw [fixedSlowRoot_ambient_iff]
   let y : Host := (extChartAt Iₘ x x,v,pulse.val)
-  let row (i : OldLine n) := (frameOptionalRow D raw z sf ds b x fr i y).toLinearMap
-  let L := scalarIncidenceVariation row l (integerEnergyValue z.oldRows (fun j => (v j : Real.Angle))) (fun i => seed.parameterNormal x (a i))
+  let row (i : OldLine n) : Module.Dual ℝ Frm := (frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i y).toLinearMap
+  let L : Module.Dual ℝ Frm := scalarIncidenceVariation row l
+    (integerEnergyValue z.oldRows (fun j => (v j : Real.Angle))) (fun i => seed.parameterNormal x (a i))
   have hL : L=0 := (dualEntries (2*n-1)).injective (hz.trans (map_zero _).symm)
   intro Q hQ
   have hm : Q∈(finiteFrameOperator (fun j => fr j y)).toLinearMap.range := by
     rw [finiteFrameOperator_range,span]
     exact hQ
   obtain ⟨w,hew⟩ := hm
-  have eq := DFunLike.congr_fun hL w
+  have eq : (∑ i, row i w * inner ℝ l (seed.parameterNormal x (a i)
+      (integerEnergyValue z.oldRows (fun j => (v j : Real.Angle)) i)))=0 := by
+    simpa only [L,scalarIncidenceVariation_apply,LinearMap.zero_apply] using DFunLike.congr_fun hL w
   change finiteFrameOperator (fun j => fr j y) w=Q at hew
   rw [finiteFrameOperator_apply] at hew
-  simpa only [L,row,scalarIncidenceVariation_apply,frameOptionalRow,rowInFrame_apply,hew,LinearMap.zero_apply,y] using eq
+  have evalRow (i : OldLine n) : row i w = chartOptionalRow (I := Iₘ) D raw z sf ds b x i y Q := by
+    change frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i y w = _
+    rw [frameOptionalRow,rowInFrame_apply,hew]
+  simpa only [evalRow,y] using eq
 
 theorem fixedSlowRoot_congr_lift (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
@@ -98,20 +118,27 @@ theorem fixedSlowRoot_congr_lift (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (r
     Root a (v,l) ↔ Root a (w,l) := by
   let hx := mem_extChartAt_source (I := Iₘ) x
   have held : Hchart (extChartAt Iₘ x x,v,pulse.val)=Hchart (extChartAt Iₘ x x,w,pulse.val) := by
-    ext Q j
-    rw [nativeIntegerHeldChart_original b x D raw z m ρ θ d ds δ C code ε hf hs x hx v pulse,
-        nativeIntegerHeldChart_original b x D raw z m ρ θ d ds δ C code ε hf hs x hx w pulse,same]
+    apply ContinuousLinearMap.ext
+    intro Q
+    apply PiLp.ext
+    intro j
+    rw [nativeIntegerHeldChart_original (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (code := code) b x D raw z m ρ θ d ds δ C ε hf hs x hx v pulse Q j,
+        nativeIntegerHeldChart_original (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (code := code) b x D raw z m ρ θ d ds δ C ε hf hs x hx w pulse Q j,same]
   rw [fixedSlowRoot_ambient_iff,fixedSlowRoot_ambient_iff,held,same]
   rfl
 
-theorem isClosed_fixedSlowRoot_graph (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ) :
+include g in
+theorem isClosed_fixedSlowRoot_graph (κ : ℝ) (frames : NativeOptionalFramesOn (I := Iₘ) (M := M) (n := n)
+    (pos := pos) (Nmin := Nmin) (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ) :
     IsClosed {s : Par×(Ang×Nrm x) | Root s.1 s.2} := by
   apply isOpen_compl_iff.mp
   apply isOpen_iff_forall_mem_open.mpr
   rintro ⟨a,v,l⟩ hbad
   obtain ⟨U,ho,hy,_,fr,_,ker,hr,_,_,_,_,_⟩ := frames x x (mem_extChartAt_source (I := Iₘ) x) v pulse
   let y (q : Par×(Ang×Nrm x)) : Host := (extChartAt Iₘ x x,q.2.1,pulse.val)
-  let S (q : Par×(Ang×Nrm x)) := markedFrameSection seed D raw z sf ds b lo hi x pulse q.1 fr q.2
+  let S (q : Par×(Ang×Nrm x)) : Frm := markedFrameSection seed D raw z sf ds b lo hi x pulse q.1 fr q.2
   let O := y ⁻¹' U
   have hY : ContDiff ℝ ∞ y := contDiff_const.prodMk ((contDiff_fst.comp contDiff_snd).prodMk contDiff_const)
   have op : IsOpen O := ho.preimage hY.continuous
@@ -136,11 +163,13 @@ theorem continuous_angleUnitRepresentative {p : ℕ} {V : Type*} [NormedAddCommG
   (continuous_pi fun j => continuous_subtype_val.comp ((continuous_apply j).comp continuous_fst)).prodMk
     (continuous_subtype_val.comp continuous_snd)
 
+include g in
 /-- All normalized roots over sufficiently nearby parameters lie in any
 chosen open neighborhood of the roots over the given parameter. The
 angle box includes both representatives at its cut, and the normal
 sphere retains both signs. -/
-theorem normalizedRoots_concentrate (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+theorem normalizedRoots_concentrate (κ : ℝ) (frames : NativeOptionalFramesOn (I := Iₘ) (M := M) (n := n)
+    (pos := pos) (Nmin := Nmin) (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
     (a₀ : Par) (V : Set (Par×AngleUnitMarks (n/20) (Nrm x))) (openV : IsOpen V)
     (covers : ∀ q,Root a₀ (angleUnitRepresentative q) → (a₀,q)∈V) :
     ∃ U : Set Par,IsOpen U ∧ a₀∈U ∧ ∀ a∈U,∀ q,Root a (angleUnitRepresentative q) → (a,q)∈V := by
@@ -161,41 +190,49 @@ theorem normalizedRoots_concentrate (κ : ℝ) (frames : NativeOptionalFramesOn 
 scalar preserves the zero derivative along every actual moving-kernel curve. -/
 theorem heldRootDirection.change_representative (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
-    (v w ω : Ang) (l dl : Nrm x) (scale : ℝ)
+    (v w «ω» : Ang) (l dl : Nrm x) (scale : ℝ)
     (angles : (fun j => (v j : Real.Angle))=(fun j => (w j : Real.Angle)))
-    (hit : heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (v,l) (ω,dl)) :
-    heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (w,scale•l) (ω,scale•dl) := by
-  let path (v : Ang) (t : ℝ) := kernelFrameAngleLine (extChartAt Iₘ x x,v,pulse.val) ω t
+    (hit : heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (v,l) («ω»,dl)) :
+    heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (w,scale•l) («ω»,scale•dl) := by
+  let path (v : Ang) (t : ℝ) : Host := kernelFrameAngleLine (extChartAt Iₘ x x,v,pulse.val) «ω» t
   let star (v : Ang) := fun j => (v j : Real.Angle)
   let hx := mem_extChartAt_source (I := Iₘ) x
-  have path_eq (u : Ang) (t : ℝ) : path u t=(extChartAt Iₘ x x,u+t•ω,pulse.val) := by
-    apply Prod.ext (by simp [path,kernelFrameAngleLine])
-    apply Prod.ext rfl (by simp [path,kernelFrameAngleLine])
-  have same (t : ℝ) : star (v+t•ω)=star (w+t•ω) := by
+  have path_eq (u : Ang) (t : ℝ) : path u t=(extChartAt Iₘ x x,u+t•«ω»,pulse.val) := by
+    refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp [path,kernelFrameAngleLine]
+  have same (t : ℝ) : star (v+t•«ω»)=star (w+t•«ω») := by
     funext j
-    change ((v j+t*ω j : ℝ) : Real.Angle)=((w j+t*ω j : ℝ) : Real.Angle)
+    change ((v j+t*«ω» j : ℝ) : Real.Angle)=((w j+t*«ω» j : ℝ) : Real.Angle)
     rw [Real.Angle.coe_add,Real.Angle.coe_add,congrFun angles j]
   have H (t : ℝ) : Hchart (path v t)=Hchart (path w t) := by
-    ext Q j
-    rw [path_eq,path_eq,nativeIntegerHeldChart_original b x D raw z m ρ θ d ds δ C code ε hf hs x hx (v+t•ω) pulse,
-      nativeIntegerHeldChart_original b x D raw z m ρ θ d ds δ C code ε hf hs x hx (w+t•ω) pulse]
-    exact congrArg (fun angles₀ => originalIntegerHeld D raw z m ρ θ d ds δ C code ε (x,angles₀,pulse) (originalStressFrame b x x hx Q) j) (same t)
+    apply ContinuousLinearMap.ext
+    intro Q
+    apply PiLp.ext
+    intro j
+    rw [path_eq v t,path_eq w t,nativeIntegerHeldChart_original (I := Iₘ) (M := M) (n := n) (pos := pos)
+      (Nmin := Nmin) (code := code) b x D raw z m ρ θ d ds δ C ε hf hs x hx (v+t•«ω») pulse Q j,
+      nativeIntegerHeldChart_original (I := Iₘ) (M := M) (n := n) (pos := pos)
+        (Nmin := Nmin) (code := code) b x D raw z m ρ θ d ds δ C ε hf hs x hx (w+t•«ω») pulse Q j]
+    exact congrArg (fun angles₀ : Fin (n/20) → Real.Angle => originalIntegerHeld (I := Iₘ) (M := M)
+      (n := n) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code)
+      D raw z m ρ θ d ds δ C ε (x,angles₀,pulse) (originalStressFrame (I := Iₘ) b x x hx Q) j) (same t)
   intro q hq kernel
   have old : ∀ᶠ t in 𝓝 (0:ℝ),q t∈(Hchart (path v t)).ker := by
     filter_upwards [kernel] with t ht
     rw [H]
     exact ht
   have hz := hit q hq old
-  let obs (u : Ang) (λ dλ : Nrm x) (t : ℝ) := ∑ i,chartOptionalRow D raw z sf ds b x i (path u t) (q t) *
-    inner ℝ (λ+t•dλ) (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (torusLine (star u) ω t) i))
+  let obs (u : Ang) («λ» dλ : Nrm x) (t : ℝ) := ∑ i,chartOptionalRow (I := Iₘ) D raw z sf ds b x i (path u t) (q t) *
+    inner ℝ («λ»+t•dλ) (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (torusLine (star u) «ω» t) i))
   change deriv (obs v l dl) 0=0 at hz
   change deriv (obs w (scale•l) (scale•dl)) 0=0
   have eq (t : ℝ) : obs w (scale•l) (scale•dl) t=scale*obs v l dl t := by
     have linear : scale•l+t•(scale•dl)=scale•(l+t•dl) := by rw [smul_add,smul_comm t scale]
+    have scaled (u : Nrm x) : inner ℝ (scale • (l+t•dl)) u = scale * inner ℝ (l+t•dl) u :=
+      real_inner_smul_left (l+t•dl) u scale
     have periodic (i : OldLine n) : chartOptionalRow D raw z sf ds b x i (path w t)=chartOptionalRow D raw z sf ds b x i (path v t) := by
-      rw [path_eq,path_eq]; rfl
+      rw [path_eq w t,path_eq v t] <;> rfl
     change star v=star w at angles
-    simp only [obs,linear,real_inner_smul_left,periodic,angles,Finset.mul_sum]
+    simp only [obs,linear,scaled,periodic,angles,Finset.mul_sum]
     exact Finset.sum_congr rfl fun _ _ => by ring
   simp_rw [eq]
   rw [deriv_const_mul_field,hz,mul_zero]
@@ -230,3 +267,4 @@ theorem compact_mark_eventually {P Z : Type*} [TopologicalSpace P] [TopologicalS
 #print axioms normalizedRoots_concentrate
 #print axioms heldRootDirection.change_representative
 end CriticalEmbedding.Coefficients.FlagStarRows
+

@@ -34,21 +34,23 @@ local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ}
+  (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi)
+  {J : Type*} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
@@ -62,7 +64,7 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
@@ -75,8 +77,10 @@ local notation "Mark" => (Ang × Nrm x)
 local notation "FullMark" => (Mark × Pol)
 
 
-local notation "root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "direction" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "root" => originalNominatedRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
+local notation "direction" => originalNominatedDirection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
 
 /-- Countably many smooth Euclidean charts of the requested dimensions.
 The image of every chart must actually lie in the indicated target. -/
@@ -134,8 +138,8 @@ theorem isOpen_allFourRankThree (n : ℕ) : IsOpen {a : FourColumnFamily n V | a
   let coord : EnergyColumnSpace V →L[ℝ] Matrix (Fin (Module.finrank ℝ V)) (Fin 4) ℝ :=
     ((LinearMap.toMatrix D.toBasis b).toLinearMap.comp energyColumnEquiv.symm.toLinearMap).toContinuousLinearMap
   have eq (a : FourColumnFamily n V) (i) : (coord (a i)).rank=Module.finrank ℝ ((energyColumnEquiv (V := V)).symm (a i)).range := by
-    change (LinearMap.toMatrix D.toBasis b _).rank=_
-    rw [Matrix.rank_eq_finrank_range_toLin _ D.toBasis b,Matrix.toLin_toMatrix]
+    change (LinearMap.toMatrix D.toBasis b ((energyColumnEquiv (V := V)).symm (a i))).rank=_
+    rw [Matrix.rank_eq_finrank_range_toLin _ b D.toBasis,Matrix.toLin_toMatrix]
   rw [show {a : FourColumnFamily n V | allFourRankThree a} = ⋂ i,{a | 3≤(coord (a i)).rank} by ext a; simp [allFourRankThree,eq]]
   exact isOpen_iInter_of_finite fun i => openRealLowerRank _ (coord.continuous.comp (continuous_apply i)) 3
 
@@ -230,8 +234,10 @@ end Cases
 section Physical
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-  (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
-  (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (pol : P →L[ℝ] Pol) (R : OldLine n → ℝ)
+  (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  (basis : Module.Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
+  (pol : P →L[ℝ] (J → Old x →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) (R : OldLine n → ℝ)
 
 local notation "Case" => RootChartCase (n/20) (n-1)
 
@@ -261,7 +267,8 @@ the retained first incidence its codimension drops exactly by the first
 incidence codimension n+1−p. The radius and the finite polynomial space
 are common to all pivot charts and all three types of exceptional mark. -/
 theorem original_exceptional_chart_covers (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     let full := Module.finrank ℝ HostCoeffs+Module.finrank ℝ P
     let cod := n+1-n/20
@@ -297,7 +304,8 @@ theorem original_exceptional_chart_covers (hn : 100≤n) (hR : ∀ i,0<R i) (κ 
         rcases j with ⟨j,k⟩ | (j | ⟨j,k⟩) <;> simp_all only [markCase_isMixed,markCase_shared,Bool.false_eq_true]
       rw [notshared] at pay
       simp only [Bool.false_eq_true,if_false] at pay
-      obtain ⟨t,ht,dim,W,g,hdata,hcover⟩ := original_mixed_root_charts D raw z m ρ sf θ d ds δ C code ε x s c b metric hn R hR κ
+      obtain ⟨t,ht,dim,W,g,hdata,hcover⟩ := original_mixed_root_charts (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b metric hn R hR κ
         frames hf hsol v₀ v₁ l₀ l₁ u hv₀ hv₁ hl₀ hl₁ hu
       letI : Countable t := ht.to_subtype
       let S := Cases j
@@ -312,7 +320,8 @@ theorem original_exceptional_chart_covers (hn : 100≤n) (hR : ∀ i,0<R i) (κ 
       refine ⟨?_,hW,sm,image⟩
       dsimp only [fee,full]
       omega
-    · obtain ⟨t,ht,dim,W,g,hdata,hcover⟩ := original_two_root_charts D raw z m ρ sf θ d ds δ C code ε x s c b metric hn R hR κ
+    · obtain ⟨t,ht,dim,W,g,hdata,hcover⟩ := original_two_root_charts (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b metric hn R hR κ
         frames hf hsol v₀ v₁ l₀ l₁ u hv₀ hv₁ hl₀ hl₁ hu (markCase_shared j)
       letI : Countable t := ht.to_subtype
       let S := Cases j
@@ -338,8 +347,11 @@ theorem original_exceptional_chart_covers (hn : 100≤n) (hR : ∀ i,0<R i) (κ 
 
 theorem record_scale_left (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (v : Ang) (r : ℝ) (hr : r≠0)
     (l : Nrm x) (hl : l≠0) : record A (AngleLift v) (r•l)=record A (AngleLift v) l := by
-  apply Prod.ext rfl
-  exact Prod.ext (lineMap_scale r hr l hl) (funext fun i => physicalAxis_scale l _ r hr hl (angular_column_nonzero A _ i))
+  unfold record
+  refine Prod.ext ?_ (Prod.ext ?_ ?_)
+  · rfl
+  · exact lineMap_scale r hr l hl
+  · exact funext fun i => physicalAxis_scale l _ r hr hl (angular_column_nonzero A _ i)
 
 local notation "Himages" => exceptionalParameterImages D raw z m ρ sf θ d ds δ C code ε x s c basis pol R
 local notation "Jimages" => exceptionalFirstMarkImages D raw z m ρ sf θ d ds δ C code ε x s c basis pol R
@@ -355,7 +367,8 @@ theorem original_two_roots_in_cover {a : HostCoeffs} {p : P} {v w : Ang} {l m' :
   obtain ⟨j,L,α,hα,eqL⟩ := exists_projectiveLeftChart basis hl
   have new₀ : root v (projectiveLeftChart basis j L) (pol p) a := by
     rw [eqL]
-    exact (originalRoot_rescale D raw z m ρ sf θ d ds δ C code ε x s c hα).mpr first
+    exact (originalRoot_rescale (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+      (code := code) D raw z m ρ sf θ d ds δ C ε x s c hα).mpr first
   have live : projectiveLeftChart basis j L≠0 := by rw [eqL]; exact smul_ne_zero hα hl
   have elected (c₀ : Case) (k : RootChartCoordinates c₀) (h : (a,p,k)∈Cases c₀)
       (one : firstRootChart basis c₀ k=(v,projectiveLeftChart basis j L)) :
@@ -369,13 +382,15 @@ theorem original_two_roots_in_cover {a : HostCoeffs} {p : P} {v w : Ang} {l m' :
     have lines : Submodule.span ℝ {l}=Submodule.span ℝ {m'} := by
       rw [← hr,Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.mpr nr)]
     have moved : AngleLift v≠AngleLift w := distinct.resolve_right (not_not.mpr lines)
-    have orig := (originalRoot_rescale D raw z m ρ sf θ d ds δ C code ε x s c nr).mp (hr.symm ▸ second)
+    have orig := (originalRoot_rescale (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+      (code := code) D raw z m ρ sf θ d ds δ C ε x s c nr).mp (hr.symm ▸ second)
     let case₀ : Case := Sum.inr (Sum.inl j)
     let k : RootChartCoordinates case₀ := ((v,w),L)
     refine elected case₀ k ?_ rfl
     refine ⟨en,rank,live,⟨rfl,moved⟩,new₀,?_⟩
     rw [eqL]
-    exact (originalRoot_rescale D raw z m ρ sf θ d ds δ C code ε x s c hα).mpr orig
+    exact (originalRoot_rescale (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+      (code := code) D raw z m ρ sf θ d ds δ C ε x s c hα).mpr orig
   · obtain ⟨j',L',β,hβ,eq'⟩ := exists_projectiveLeftChart basis hm
     let case₀ : Case := Sum.inl (j,j')
     let k : RootChartCoordinates case₀ := ((v,L),(w,L'))
@@ -386,24 +401,27 @@ theorem original_two_roots_in_cover {a : HostCoeffs} {p : P} {v w : Ang} {l m' :
       have h' := (Submodule.span ℝ {l}).smul_mem β⁻¹ h
       exact independent (by simpa only [smul_smul,inv_mul_cancel₀ hβ,one_smul] using h')
     · rw [eq']
-      exact (originalRoot_rescale D raw z m ρ sf θ d ds δ C code ε x s c hβ).mpr second
+      exact (originalRoot_rescale (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+        (code := code) D raw z m ρ sf θ d ds δ C ε x s c hβ).mpr second
 
-theorem original_singular_root_in_cover {a : HostCoeffs} {p : P} {v ω : Ang} {l dl : Nrm x}
+theorem original_singular_root_in_cover {a : HostCoeffs} {p : P} {v «ω» : Ang} {l dl : Nrm x}
     (en : ∀ i,‖a i‖^2=(R i)^2) (rank : allFourRankThree a) (hl : l≠0) (hit : root v l (pol p) a)
-    (dir : direction v ω l dl (pol p) a) (nonradial : ω≠0 ∨ dl∉Submodule.span ℝ {l}) :
+    (dir : direction v «ω» l dl (pol p) a) (nonradial : «ω»≠0 ∨ dl∉Submodule.span ℝ {l}) :
     (a,p)∈Himages ∧ ∃ l₀,((a,p),v,l₀)∈Jimages ∧ record z.oldRows (AngleLift v) l₀=record z.oldRows (AngleLift v) l := by
-  by_cases zero : ω=0
-  · subst ω
+  by_cases zero : «ω»=0
+  · subst «ω»
     have nd : dl∉Submodule.span ℝ {l} := nonradial.resolve_left (not_not.mpr rfl)
     have nz : dl≠0 := fun h => nd (h ▸ Submodule.zero_mem _)
     have diff : Submodule.span ℝ {l}≠Submodule.span ℝ {dl} :=
       fun eq => nd (eq.symm ▸ Submodule.mem_span_singleton_self dl)
     exact original_two_roots_in_cover D raw z m ρ sf θ d ds δ C code ε x s c basis pol R en rank hl nz hit
-      (originalDirection_pure_left D raw z m ρ sf θ d ds δ C code ε x s c dir) (Or.inr diff)
-  · obtain ⟨j,k,L,dL,ω',left,speed,hleft,hspeed,eqL,eqV,newRoot,newDir⟩ :=
-      originalDirection_projective_chart D raw z m ρ sf θ d ds δ C code ε x s c basis hl zero hit dir
+      (originalDirection_pure_left (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+        (code := code) D raw z m ρ sf θ d ds δ C ε x s c dir) (Or.inr diff)
+  · obtain ⟨j,k,L,dL,«ω'»,left,speed,hleft,hspeed,eqL,eqV,newRoot,newDir⟩ :=
+      originalDirection_projective_chart (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+        (code := code) D raw z m ρ sf θ d ds δ C ε x s c basis hl zero hit dir
     let case₀ : Case := Sum.inr (Sum.inr (j,k))
-    let coords : RootChartCoordinates case₀ := ((v,L),(ω',dL))
+    let coords : RootChartCoordinates case₀ := ((v,L),(«ω'»,dL))
     have member : (a,p,coords)∈Cases case₀ :=
       ⟨en,rank,by rw [eqL]; exact smul_ne_zero hleft hl,by rw [eqV]; exact smul_ne_zero hspeed zero,newRoot,newDir⟩
     refine ⟨mem_iUnion.mpr ⟨case₀,(a,p,coords),member,rfl⟩,projectiveLeftChart basis j L,
@@ -419,12 +437,12 @@ theorem every_original_root_over_exceptional_in_cover {a : HostCoeffs} {p : P}
     (bad : ∃ v l,l≠0 ∧ root v l (pol p) a ∧
       ((∃ w m',m'≠0 ∧ root w m' (pol p) a ∧
         (AngleLift v≠AngleLift w ∨ Submodule.span ℝ {l}≠Submodule.span ℝ {m'})) ∨
-       ∃ ω dl,direction v ω l dl (pol p) a ∧ (ω≠0 ∨ dl∉Submodule.span ℝ {l}))) :
+       ∃ «ω» dl,direction v «ω» l dl (pol p) a ∧ («ω»≠0 ∨ dl∉Submodule.span ℝ {l}))) :
     (a,p)∈Himages ∧ ∀ w L,L≠0 → root w L (pol p) a →
       ∃ v₀ l₀,((a,p),v₀,l₀)∈Jimages ∧ record z.oldRows (AngleLift v₀) l₀=record z.oldRows (AngleLift w) L := by
   obtain ⟨v,l,hl,first,hbad⟩ := bad
   have atFirst : (a,p)∈Himages ∧ ∃ l₀,((a,p),v,l₀)∈Jimages ∧ record z.oldRows (AngleLift v) l₀=record z.oldRows (AngleLift v) l := by
-    rcases hbad with ⟨w,m',hm,hroot,diff⟩ | ⟨ω,dl,dir,nonrad⟩
+    rcases hbad with ⟨w,m',hm,hroot,diff⟩ | ⟨«ω»,dl,dir,nonrad⟩
     · exact original_two_roots_in_cover D raw z m ρ sf θ d ds δ C code ε x s c basis pol R en rank hl hm first hroot diff
     · exact original_singular_root_in_cover D raw z m ρ sf θ d ds δ C code ε x s c basis pol R en rank hl first dir nonrad
   refine ⟨atFirst.1,?_⟩
@@ -448,3 +466,4 @@ end Physical
 #print axioms original_singular_root_in_cover
 #print axioms original_exceptional_chart_covers
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+
