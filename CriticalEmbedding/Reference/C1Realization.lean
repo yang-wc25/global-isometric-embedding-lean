@@ -1304,6 +1304,176 @@ theorem exists_stable_normal_opposite_pair_of_even (hn : Even n)
     rw [hix,hiy,mul_neg]
     exact neg_neg_of_pos hpos⟩
 
+open GlobalEmbedding.Paper
+
+private theorem residual_regular_zero_stable_det_ne_zero (b S N : M → Y)
+    (hb : ContMDiff IM 𝓘(ℝ,Y) ∞ b) (hi : ∀ z, Injective (mfderiv IM 𝓘(ℝ,Y) b z))
+    (hN : ContMDiff IM 𝓘(ℝ,Y) ∞ N) (hn : ∀ z, N z ∈ normalSpace (I := IM) b z)
+    (hunit : ∀ z, ‖N z‖=1) (x : M)
+    (hr : (mvfderiv IM S x).toLinearMap.range=residualNormalSpace b N x) :
+    stableNormalZeroDet b S N x ≠ 0 := by
+  let e := (tangentSpaceCastModel IM x).symm
+  let db := mvfderiv IM b x
+  let ds := mvfderiv IM S x
+  have dimR := (residualNormalSpace_smooth_rank b N hb hi hN hn hunit).2 x
+  have dimT : Module.finrank ℝ (TangentSpace IM x)=n :=
+    (tangentSpaceCastModel IM x).toLinearEquiv.finrank_eq.trans finrank_euclideanSpace_fin
+  have hdi : Injective ds := by
+    apply LinearMap.ker_eq_bot.mp
+    apply Submodule.finrank_eq_zero.mp
+    have h := ds.toLinearMap.finrank_range_add_finrank_ker
+    change ds.toLinearMap.range = residualNormalSpace b N x at hr
+    rw [hr,dimR,dimT] at h
+    omega
+  have hdB : Injective db := (NormedSpace.fromTangentSpace (b x)).injective.comp (hi x)
+  have hm (v : E n) : ds (e v) ∈ residualNormalSpace b N x := hr.le ⟨e v,rfl⟩
+  apply stableNormalBlockDet_frame_ne_zero _ _ _ (hdB.comp e.injective) (hdi.comp e.injective) (hunit x)
+  · intro u v
+    exact (hm v).1 (db (e u)) ⟨e u,rfl⟩
+  · intro u
+    exact hn x (db (e u)) ⟨e u,rfl⟩
+  · intro v
+    exact Submodule.mem_orthogonal_singleton_iff_inner_left.mp (hm v).2
+
+private theorem zero_count_removing_two {F : Type*} [Zero F] (S H : M → F)
+    (hf : {p : M | S p=0}.Finite) {x y : M} (hx : S x=0) (hy : S y=0) (hne : x≠y)
+    (heq : ∀ p, H p=0 ↔ S p=0 ∧ p≠x ∧ p≠y)
+    (D : Set M) (hxD : x∈D) (hyD : y∈D) :
+    {p : M | p∈D ∧ S p=0}.ncard = {p : M | p∈D ∧ H p=0}.ncard + 2 := by
+  classical
+  let A := {p : M | p∈D ∧ H p=0}
+  let B := {p : M | p∈D ∧ S p=0}
+  have ha : A.Finite := hf.subset (fun p hp ↦ ((heq p).mp hp.2).1)
+  have ax : x∉A := fun h ↦ ((heq x).mp h.2).2.1 rfl
+  have ay : y∉A := fun h ↦ ((heq y).mp h.2).2.2 rfl
+  have hBA : B = insert x (insert y A) := by
+    ext p
+    by_cases hp : p=x
+    · subst p
+      simp [B,hxD,hx]
+    by_cases hp' : p=y
+    · subst p
+      simp [B,hyD,hy]
+    simp [B,A,heq,hp,hp']
+  change B.ncard = A.ncard+2
+  rw [hBA,Set.ncard_insert_of_notMem (by simpa [hne] using ax) (ha.insert y),
+    Set.ncard_insert_of_notMem ay ha]
+  omega
+
+/-- From even counts of the original regular zeros on each component, obtain
+two actual everywhere independent normal columns. Each induction step uses
+a sign reversal when necessary and a smooth relative cancellation in a tube. -/
+theorem exists_nowhere_zero_residual_section_of_even_normal_counts (hn : 2<n) (he : Even n)
+    (b S N : M → Y) (hb : ContMDiff IM 𝓘(ℝ,Y) ∞ b)
+    (hi : ∀ z, Injective (mfderiv IM 𝓘(ℝ,Y) b z))
+    (hN : ContMDiff IM 𝓘(ℝ,Y) ∞ N) (hnormal : ∀ z, N z ∈ normalSpace (I := IM) b z)
+    (hunit : ∀ z, ‖N z‖=1) (hS : ContMDiff IM 𝓘(ℝ,Y) ∞ S)
+    (hmem : ∀ z, S z ∈ residualNormalSpace b N z)
+    (hreg : ∀ z, S z=0 → (mvfderiv IM S z).toLinearMap.range = residualNormalSpace b N z)
+    (hfin : {z : M | S z=0}.Finite)
+    (heven : ∀ p : M, Even {z : M | z∈connectedComponent p ∧ S z=0}.ncard) :
+    ∃ F G : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ F ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ G ∧
+      ∀ z, F z ∈ normalSpace (I := IM) b z ∧ ‖F z‖=1 ∧ G z∈residualNormalSpace b F z ∧ G z≠0 := by
+  classical
+  let Goal := ∃ F G : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ F ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ G ∧
+    ∀ z, F z ∈ normalSpace (I := IM) b z ∧ ‖F z‖=1 ∧ G z∈residualNormalSpace b F z ∧ G z≠0
+  have der {F G : M → Y} {z : M} (h : F =ᶠ[𝓝 z] G) : mvfderiv IM F z=mvfderiv IM G z := by
+    ext v
+    exact congrArg (fun D : TangentSpace IM z →L[ℝ] TangentSpace 𝓘(ℝ,Y) (F z) ↦
+      NormedSpace.fromTangentSpace (𝕜 := ℝ) (F z) (D v)) (h.mfderiv_eq (I := IM) (I' := 𝓘(ℝ,Y)))
+  have solve (k : ℕ) : ∀ S N : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ N →
+      (∀ z, N z∈normalSpace (I := IM) b z) → (∀ z, ‖N z‖=1) → ContMDiff IM 𝓘(ℝ,Y) ∞ S →
+      (∀ z, S z∈residualNormalSpace b N z) →
+      (∀ z, S z=0 → (mvfderiv IM S z).toLinearMap.range = residualNormalSpace b N z) →
+      {z : M | S z=0}.Finite → (∀ p : M, Even {z : M | z∈connectedComponent p ∧ S z=0}.ncard) →
+      {z : M | S z=0}.ncard=k → Goal := by
+    induction k using Nat.strong_induction_on with
+    | h k ih =>
+      intro S N hN hnN hu hS hSN hreg hfin hpar hk
+      by_cases h : ∃ x : M, S x=0
+      · obtain ⟨x,hx⟩ := h
+        obtain ⟨y,F,G,hxy,hy,hne,hF,hG,hFG,hgerm,hjet,hopp⟩ :=
+          exists_stable_normal_opposite_pair_of_even he b S N (normalSpace (I := IM) b) hN hS
+            hnN (fun z ↦ (hSN z).1) hu
+            (fun z ↦ Submodule.mem_orthogonal_singleton_iff_inner_right.mp (hSN z).2) hfin
+            (fun z hz ↦ residual_regular_zero_stable_det_ne_zero b S N hb hi hN hnN hu z (hreg z hz))
+            x hx (hpar x)
+        have hsame (z : M) : G z=0 ↔ S z=0 := by
+          calc
+            G z=0 ↔ ‖G z‖=0 := norm_eq_zero.symm
+            _ ↔ ‖S z‖=0 := by rw [(hFG z).2.2.2.2]
+            _ ↔ S z=0 := norm_eq_zero
+        have hgm (z : M) : G z ∈ residualNormalSpace b F z :=
+          ⟨(hFG z).2.1,Submodule.mem_orthogonal_singleton_iff_inner_right.mpr (hFG z).2.2.2.1⟩
+        have hgr (z : M) (hz : G z=0) :
+            (mvfderiv IM G z).toLinearMap.range=residualNormalSpace b F z := by
+          have h0 := (hsame z).mp hz
+          by_cases hzy : z=y
+          · subst z
+            rcases hjet with ⟨hfy,hgy⟩ | ⟨hfy,hgy⟩
+            · simpa only [residualNormalSpace,hgy,hfy] using hreg y h0
+            · have hR : residualNormalSpace b F y = residualNormalSpace b N y := by
+                ext w
+                simp only [residualNormalSpace,Submodule.mem_inf,
+                  Submodule.mem_orthogonal_singleton_iff_inner_right,hfy,inner_neg_left,neg_eq_zero]
+              rw [hR,← hreg y h0,hgy]
+              ext w
+              constructor
+              · rintro ⟨v,rfl⟩
+                exact ⟨-v,map_neg _ v⟩
+              · rintro ⟨v,rfl⟩
+                refine ⟨-v,?_⟩
+                change -(mvfderiv IM S y (-v)) = _
+                rw [map_neg,neg_neg]
+          · obtain ⟨hFN,hGS⟩ := hgerm z h0 hzy
+            simpa only [residualNormalSpace,der hGS,hFN.self_of_nhds] using hreg z h0
+        have hgf : {z : M | G z=0}.Finite := by simpa only [hsame] using hfin
+        obtain ⟨H,hH,hmH,hzeros,hHlocal⟩ := cancel_residual_normal_zero_pair hn b G F hb hi hF
+          (fun z ↦ (hFG z).1) (fun z ↦ (hFG z).2.2.1) hG hgm hgr hgf
+          ((hsame x).mpr hx) ((hsame y).mpr hy) hne hxy hopp
+        have hreplace (z : M) : H z=0 ↔ S z=0 ∧ z≠x ∧ z≠y := by rw [hzeros,hsame]
+        have hfH : {z : M | H z=0}.Finite := hfin.subset (fun z hz ↦ ((hreplace z).mp hz).1)
+        have hregH (z : M) (hz : H z=0) :
+            (mvfderiv IM H z).toLinearMap.range=residualNormalSpace b F z := by
+          rw [der (hHlocal z hz)]
+          exact hgr z ((hzeros z).mp hz).1
+        have hparH (p : M) : Even {z : M | z∈connectedComponent p ∧ H z=0}.ncard := by
+          let D := connectedComponent p
+          by_cases hxD : x∈D
+          · have hyD : y∈D := by
+              change y∈connectedComponent p
+              rw [connectedComponent_eq hxD]
+              exact hxy
+            have hdrop := zero_count_removing_two S H hfin hx hy hne hreplace D hxD hyD
+            obtain ⟨a,ha⟩ := hpar p
+            change Even {z : M | z∈D ∧ H z=0}.ncard
+            change {z : M | z∈D ∧ S z=0}.ncard = a+a at ha
+            refine ⟨a-1,?_⟩
+            omega
+          · have hyD : y∉D := by
+              intro h
+              apply hxD
+              rw [show D = connectedComponent y from connectedComponent_eq h,← connectedComponent_eq hxy]
+              exact mem_connectedComponent
+            have heq : {z : M | z∈D ∧ H z=0} = {z : M | z∈D ∧ S z=0} := by
+              ext z
+              change (z∈D ∧ H z=0) ↔ z∈D ∧ S z=0
+              rw [hreplace]
+              constructor
+              · exact fun hz ↦ ⟨hz.1,hz.2.1⟩
+              · exact fun hz ↦ ⟨hz.1,hz.2,fun e ↦ hxD (e ▸ hz.1),fun e ↦ hyD (e ▸ hz.1)⟩
+            change Even {z : M | z∈D ∧ H z=0}.ncard
+            rw [heq]
+            exact hpar p
+        have drop := zero_count_removing_two S H hfin hx hy hne hreplace Set.univ
+          (Set.mem_univ x) (Set.mem_univ y)
+        simp only [Set.mem_univ,true_and] at drop
+        have hsmall : {z : M | H z=0}.ncard<k := by omega
+        exact ih _ hsmall H F hF (fun z ↦ (hFG z).1) (fun z ↦ (hFG z).2.2.1)
+          hH hmH hregH hfH hparH rfl
+      · exact ⟨N,S,hN,hS,fun z ↦ ⟨hnN z,hu z,hSN z,fun hz ↦ h ⟨z,hz⟩⟩⟩
+  exact solve _ S N hN hnormal hunit hS hmem hreg hfin heven rfl
+
 end StableIndexPairing
 
 end CriticalEmbedding.Reference
