@@ -135,7 +135,7 @@ theorem native_finite_exact_registered_rotation
     (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T)
     (primal : T.ids → Basis (Fin n) ℝ (Eu n))
     (term : ∀ i a (ha : a∈T.K i), nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i a ha (primal i))
-    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
     (hR : ∀ i y, 0<R i y) (hRs : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (R i))
     (hχ : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A i))
     (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2)=R i y^2)
@@ -163,7 +163,7 @@ theorem native_finite_exact_registered_rotation
       ∀ᵐ q : Raw, q∈Metric.closedBall 0 r → good i t q := by
     obtain ⟨r,hr',hw⟩ := ae_native_exact_columns D raw z b m ρ θ d ds δ C code lo hi ε sf hr
       f R χ A hnA hΩ τ hτ hn hJ hp hL sw choices K₀ O₀ dw sites T i (T.K i) (T.compactK i) Subset.rfl
-      H (primal i) (term i) hf hi hR hRs hχ hA henergy (frame i) (hframe i) (plateau i) (rank i) (seed i)
+      H (primal i) (term i) hf hinj hR hRs hχ hA henergy (frame i) (hframe i) (plateau i) (rank i) (seed i)
     refine ⟨r,hr',1,zero_lt_one,?_⟩
     intro t _ _
     filter_upwards [hw] with q hq
@@ -201,7 +201,7 @@ theorem native_basic_window_exact_registered_election
     (sites : InstalledRewrittenSites (I := I) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
     (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
-    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
     (hR : ∀ i y, 0<R i y) (hRs : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (R i))
     (hχ : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A i))
     (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2)=R i y^2) :
@@ -233,7 +233,7 @@ theorem native_basic_window_exact_registered_election
     b metric δ C code hd hr choices K₀ O₀ dw sites hw
   have hex := nativeExact_of_basic_window D raw z m ρ sf θ d ds b metric δ C code hw
   obtain ⟨s,hs,hfull⟩ := native_window_finite_held_normal_atlas D raw z b m ρ θ d ds δ C code lo hi f
-    sf metric hr sites.layout.donor_smooth hex hf hi hnormal
+    sf metric hr sites.layout.donor_smooth hex hf hinj hnormal
   refine ⟨min r s,κ,lt_min hr' hs,hκ,?_⟩
   intro ε hε
   obtain ⟨floor,terms⟩ := hterm ε ⟨hε.1,hε.2.trans (min_le_left _ _)⟩
@@ -242,7 +242,7 @@ theorem native_basic_window_exact_registered_election
   intro primal frame hframe plateau rank seed
   exact native_finite_exact_registered_rotation D raw z b m ρ θ d ds δ C code lo hi ε sf hr
     f R χ A hnA hΩ 27206 (by norm_num) hn (funded_direction_fee_bound pos) hp hL sw choices K₀ O₀ dw sites
-    T H primal (fun i a ha => terms T i a ha (primal i)) hf hi hR hRs hχ hA henergy frame hframe
+    T H primal (fun i a ha => terms T i a ha (primal i)) hf hinj hR hRs hχ hA henergy frame hframe
     (fun i a _ => plateau (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
     (fun i a _ => rank (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
     (fun i a _ => seed (T.decode i a))

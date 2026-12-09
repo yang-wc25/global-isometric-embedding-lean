@@ -107,7 +107,7 @@ theorem ae_native_exact_columns
     (H : NativeHeldNormalAtlas (V := Eu L) D raw z b m ρ θ d ds δ C code lo hi ε f T)
     (primal : Basis (Fin n) ℝ (Eu n))
     (term : ∀ a (ha : a∈T.K i), nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i a ha primal)
-    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
     (hR : ∀ i y, 0<R i y) (hRs : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (R i))
     (hχ : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A i))
     (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2)=R i y^2)
@@ -163,7 +163,7 @@ theorem ae_native_exact_columns
   have hseed (a : Marks) (ha : a∈K) := native_original_compression_seed D raw z b m ρ θ d ds δ C code
     lo hi ε sf hr T i primal slow F a (hKT ha) (by simpa only [same a ha] using seed a ha)
   have hr₀ := native_finite_acceleration_chart D z T i
-  apply ae_original_spray_exact_columns (IY := ISlow) τ hτ hn hJ K hK f Prod.fst R χ A hf hi
+  apply ae_original_spray_exact_columns (IY := ISlow) τ hτ hn hJ K hK f Prod.fst R χ A hf hinj
     contMDiff_fst hR hRs hχ hA hnA henergy slow (nativeFiniteAccelerationRows z) (nativeFiniteMarkedAngle z)
     (fun _ => fourHarmonicAccelerationColumn) (fun a ha => hr₀.1 a (hKT ha)) sm
     (fun j k => (hr₀.2.1 j k).mono hKT) (fun a ha => hr₀.2.2.1 a (hKT ha))
@@ -175,7 +175,7 @@ theorem ae_native_exact_columns
     (H.frame_smooth i) hβ hm hseed hΩ
   intro k
   have h := nativeFrameFourierRead_smooth z f R χ A hΩ c frame k (T.U i) (H.contained i)
-    (nativePhysicalFrameWindow (I := I) f (H.anchor i)) (H.foot_polar i) hframe hf hi hR hRs hχ hA
+    (nativePhysicalFrameWindow (I := I) f (H.anchor i)) (H.foot_polar i) hframe hf hinj hR hRs hχ hA
   exact h.comp (contDiff_const.prodMk contDiff_id).contDiffOn (fun _ hw => ⟨mem_univ _,hw⟩)
 
 end Actual

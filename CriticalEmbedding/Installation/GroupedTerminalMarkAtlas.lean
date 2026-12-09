@@ -2,7 +2,7 @@ import CriticalEmbedding.SignedPencils.P03.NativeBufferedRotatedEpimorphism
 import CriticalEmbedding.Coefficients.OriginalPacketRankWindows
 import CriticalEmbedding.SignedPencils.P03.NativeExactRotationAtlas
 import CriticalEmbedding.SignedPencils.P04.RegisteredPhysicalPaidMark
-import CriticalEmbedding.SignedPencils.P04.RegisteredCarriedGraphSeed
+import CriticalEmbedding.Endpoint.CarriedTerminalPacket
 import CriticalEmbedding.Convergence.ManifoldScalarSmoothing
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Compactness.LocallyCompact
@@ -302,7 +302,7 @@ theorem exists_grouped_registered_window_with_inputs
     (sites : InstalledRewrittenSites (I := I) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
     (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
-    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x)) :
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x)) :
     ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
       nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
       ∃ (base : Finset M) (center : M → D.atlas.centers) (groups : M → Set M) (T : Atlas)
@@ -340,7 +340,7 @@ theorem exists_grouped_registered_window_with_inputs
   have hnormal : finrank ℝ (Eu L)=N-finrank ℝ E := by rw [finrank_euclideanSpace_fin]; omega
   obtain ⟨r,κ,hr',hκ,hterm⟩ := native_every_finite_terminal_atlas D raw z m ρ sf θ sw d ds b metric δ C code hd hr choices K₀ O₀ dw sites hw
   have hex := nativeExact_of_basic_window D raw z m ρ sf θ d ds b metric δ C code hw
-  obtain ⟨s,hs,hfull⟩ := native_window_grouped_held_normal_atlas D raw z b m ρ θ d ds δ C code lo hi f sf metric hr sites.layout.donor_smooth hex hf hi hnormal
+  obtain ⟨s,hs,hfull⟩ := native_window_grouped_held_normal_atlas D raw z b m ρ θ d ds δ C code lo hi f sf metric hr sites.layout.donor_smooth hex hf hinj hnormal
   refine ⟨min r s,κ,lt_min hr' hs,hκ,?_⟩
   intro ε hε
   obtain ⟨floor,terms⟩ := hterm ε ⟨hε.1,hε.2.trans (min_le_left _ _)⟩
@@ -350,7 +350,7 @@ theorem exists_grouped_registered_window_with_inputs
   intro R χ A hnA hΩ hR hRs hχ hA henergy primal frame hframe plateau rank seed
   exact native_finite_exact_registered_rotation D raw z b m ρ θ d ds δ C code lo hi ε sf hr f R χ A hnA hΩ
     27206 (by norm_num) hn (funded_direction_fee_bound pos) hp hL sw choices K₀ O₀ dw sites T H primal
-    (fun i a ha => terms T i a ha (primal i)) hf hi hR hRs hχ hA henergy frame hframe
+    (fun i a ha => terms T i a ha (primal i)) hf hinj hR hRs hχ hA henergy frame hframe
     (fun i a _ => plateau (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
     (fun i a _ => rank (nativeFiniteSlowPoint D T i a) (T.decode i a).2.2.property)
     (fun i a _ => seed (T.decode i a))
@@ -364,7 +364,7 @@ theorem exists_grouped_registered_window
     (sites : InstalledRewrittenSites (I := I) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
     (metric : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
-    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x)) :
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x)) :
     ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
       nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
       ∃ (base : Finset M) (center : M → D.atlas.centers) (groups : M → Set M) (T : Atlas)
@@ -395,7 +395,7 @@ theorem exists_grouped_registered_window
   obtain ⟨η,κ,hη,hκ,atε⟩ := exists_grouped_registered_window_with_inputs
     (Reg:=Reg) (Lab:=Lab) (Donor:=Donor) (Copy:=Copy) (S:=S) (F:=F)
     (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
-    D raw z b m ρ θ d ds δ C code lo hi f sf hr hlarge hL hN sw choices K₀ O₀ dw sites metric hw hf hi
+    D raw z b m ρ θ d ds δ C code lo hi f sf hr hlarge hL hN sw choices K₀ O₀ dw sites metric hw hf hinj
   refine ⟨η,κ,hη,hκ,?_⟩
   intro ε hε
   obtain ⟨floor,base,center,groups,T,H,op,covers,anchors,sectors,_terms,elect⟩ := atε ε hε
@@ -1203,3 +1203,4 @@ end ObservationMarks
 
 end CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
 end
+
