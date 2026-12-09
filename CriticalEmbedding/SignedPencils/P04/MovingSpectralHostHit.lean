@@ -99,17 +99,16 @@ theorem exists_moving_gaussian_mark_with_guard (good : P → Prop) (j : S ≃ₗ
       have h : ContDiffAt ℝ ∞ (fun v => (chart.symm (θ (tick v))).2) y :=
         contDiff_snd.contDiffAt.comp y (chart.symm.contDiff.contDiffAt.comp y hc)
       simpa only [hang,ContinuousLinearEquiv.symm_apply_apply] using h
-    refine ⟨hτ,hx,fun i => ⟨(hb i).comp y htick,(hQ i).comp y htick⟩,hgs.comp y htick,hHs.comp y htick,
-      ?_,?_,?_,hg,?_,?_,?_,?_,?_⟩
-    all_goals first
-      | simpa only [← hang (tick y)] using h₂
-      | simpa only [← hang (tick y)] using hr
-      | simpa only [← hang (tick y)] using hl
-      | simpa only [← hang (tick y)] using hΩ
-      | simpa only [← hang (tick y)] using hgram
-      | simpa only [← hang (tick y)] using hhit
-      | simpa only [← hang (tick y)] using hdiv
-      | simpa only [← hang (tick y)] using hgauss
+    have frames (i : Fin 2) : ContDiffAt ℝ ∞ (fun w => b (tick w) i) y ∧
+        ContDiffAt ℝ ∞ (fun w => Q (tick w) i) y :=
+      ⟨ContDiffAt.comp (f := tick) (g := fun z => b z i) y (hb i) htick,
+       ContDiffAt.comp (f := tick) (g := fun z => Q z i) y (hQ i) htick⟩
+    have mark : ActualGaussianSpectralMark j metric e y.1 (θ (tick y)) q k
+        (b (tick y)) (Q (tick y)) (g (tick y)) (H (tick y)) :=
+      ⟨h₂,hr,hl,hg,hΩ,hgram,hhit,hdiv,hgauss⟩
+    have angle : θ (tick y) = chart (1,x y) := hang (tick y)
+    exact ⟨hτ,hx,frames,ContDiffAt.comp (f := tick) (g := g) y hgs htick,
+      ContDiffAt.comp (f := tick) (g := H) y hHs htick,angle ▸ mark⟩
   obtain ⟨_,_,_,_,_,_,point,ht,_⟩ := hwork o hparam.self_of_nhds
   obtain ⟨_,_,_,h₂,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hn,_,hguard⟩ := point (τ o) ⟨ht.1.le,ht.2.le⟩
   have hU : x o ∈ U := by
