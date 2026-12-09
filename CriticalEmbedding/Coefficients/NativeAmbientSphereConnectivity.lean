@@ -43,7 +43,8 @@ theorem sphereNullhomotopies_of_diskExtensions {X : Type*} [TopologicalSpace X] 
     SphereNullhomotopies d X := by
   intro m dm f
   obtain ⟨F,eq⟩ := fill m dm f
-  have h : Continuous (diskPoint (m := m)) := continuous_subtype_val.subtype_mk _
+  have h : Continuous (diskPoint (m := m)) :=
+    (show Continuous (fun s : Sphere m => s.val) from continuous_subtype_val).subtype_mk _
   refine ⟨F (origin m),⟨fun p => F (ray p.2 p.1),F.continuous.comp (scalarDisk_continuous.comp
     ((revI_cont.comp continuous_fst).prodMk (h.comp continuous_snd)))⟩,?_,?_⟩
   · intro s
@@ -198,7 +199,7 @@ theorem fourColumnNormal_dimension (hiRef : Injective (mfderiv I₀ 𝓘(ℝ,Amb
       (WithLp.linearEquiv 2 ℝ (Fin 4 → Nrm x)).finrank_eq
     _ = ∑ _i : Fin 4, Module.finrank ℝ (Nrm x) :=
       Module.finrank_pi_fintype ℝ (M := fun _ : Fin 4 => Nrm x)
-    _ = 4*(n-1) := by simp [normalRank]
+    _ = 4*(n-1) := by simp [normalRank,nsmul_eq_mul]
 
 /-- Both uncut energy spaces extend all true sphere maps of dimension at
 most `n+2`. The chosen polynomial labels act on the same old stress fiber.
