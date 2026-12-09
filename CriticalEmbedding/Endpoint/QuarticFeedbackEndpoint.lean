@@ -32,7 +32,15 @@ local notation "Scale" => {r : ℝ // 0 < r}
 local notation "MetricData" => Reference.Draft.Metric n M
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
+set_option synthInstance.maxHeartbeats 120000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance qfeFirstNorm {n k : ℕ} : NormedAddCommGroup (E n →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance qfeFirstSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E k) := inferInstance
+private local instance qfeSecondNorm {n k : ℕ} : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance qfeSecondSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E k) := inferInstance
 
 /-- Extra rows above the generic block request of next grade plus three. -/
 def quarticAdditionalRows (depth : ℕ) : ℕ := 2+3*depth
@@ -79,8 +87,8 @@ section Waveform
 variable [CompactSpace M] [T2Space M]
 variable {Ord Res Ax Mode Site Reg Donor Copy Labels Harm Channel Leaves Pulses : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype Labels] [Fintype Leaves] [Fintype Pulses]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+variable {W : CriticalEmbedding.E n → Type*} [∀ x : CriticalEmbedding.E n, NormedAddCommGroup (W x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ (W x)] [∀ x : CriticalEmbedding.E n, CompleteSpace (W x)]
 
 /-- At each attained site the block observation can be restricted to
 the source order of each weight and to the rows of each actual pass. -/
