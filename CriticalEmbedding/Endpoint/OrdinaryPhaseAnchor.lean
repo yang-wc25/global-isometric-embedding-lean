@@ -348,22 +348,31 @@ theorem frameFromOrdinaryRecipe_model (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
     simp only [each,Finset.sum_add_distrib,add_assoc] <;> rfl
   rw [all,map_add] <;> rfl
 
-private theorem jetDistance_of_common_background {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (a b a₀ b₀ : X → Y) (x : X)
-    (same : (fun z => a z-b z) =ᶠ[𝓝 x] fun z => a₀ z-b₀ z)
-    (ha₀ : DifferentiableAt ℝ a₀ x) (hb₀ : DifferentiableAt ℝ b₀ x) (hb : DifferentiableAt ℝ b x) :
-    DifferentiableAt ℝ a x ∧
-      dist ((a x,fderiv ℝ a x) : Y × (X →L[ℝ] Y)) (b x,fderiv ℝ b x) =
-        dist ((a₀ x,fderiv ℝ a₀ x) : Y × (X →L[ℝ] Y)) (b₀ x,fderiv ℝ b₀ x) := by
-  have germ : a =ᶠ[𝓝 x] fun z => (a₀ z-b₀ z)+b z := by
-    filter_upwards [same] with z hz
-    exact (sub_eq_iff_eq_add.mp hz)
-  have ha : DifferentiableAt ℝ a x :=
-    (((ha₀.sub hb₀).add hb).hasFDerivAt.congr_of_eventuallyEq germ).differentiableAt
-  have derEq : fderiv ℝ a x-fderiv ℝ b x = fderiv ℝ a₀ x-fderiv ℝ b₀ x :=
-    ((ha.hasFDerivAt.sub hb.hasFDerivAt).fderiv.symm.trans same.fderiv_eq).trans (ha₀.hasFDerivAt.sub hb₀.hasFDerivAt).fderiv
-  refine ⟨ha,?_⟩
-  simp only [Prod.dist_eq,dist_eq_norm,same.eq_of_nhds,derEq]
+private theorem jet_dist_le_of_sub {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (a b : X → Y) (y : X)
+    (regular : DifferentiableAt ℝ (fun x => a x-b x) y) :
+    (DifferentiableAt ℝ a y ↔ DifferentiableAt ℝ b y) ∧
+      dist ((a y,fderiv ℝ a y) : Y × (X →L[ℝ] Y)) (b y,fderiv ℝ b y) ≤
+        max ‖a y-b y‖ ‖fderiv ℝ (fun x => a x-b x) y‖ := by
+  have reg : DifferentiableAt ℝ a y ↔ DifferentiableAt ℝ b y := by
+    constructor
+    · intro ha
+      have same : b = fun x => a x-(a x-b x) := funext fun x => by abel
+      rw [same]
+      exact ha.sub regular
+    · intro hb
+      have same : a = fun x => (a x-b x)+b x := funext fun x => (sub_add_cancel _ _).symm
+      rw [same]
+      exact regular.add hb
+  refine ⟨reg,?_⟩
+  change max (dist (a y) (b y)) (dist (fderiv ℝ a y) (fderiv ℝ b y)) ≤ _
+  simp only [dist_eq_norm]
+  apply max_le_max le_rfl
+  by_cases hb : DifferentiableAt ℝ b y
+  · rw [((reg.mpr hb).hasFDerivAt.sub hb.hasFDerivAt).fderiv]
+  · have ha : ¬ DifferentiableAt ℝ a y := fun h => hb (reg.mp h)
+    rw [fderiv_zero_of_not_differentiableAt ha,fderiv_zero_of_not_differentiableAt hb,sub_zero,norm_zero]
+    exact norm_nonneg _
 
 /-- The common background cancels on the original open window, so the model difference
 has its paid first jet even where the separate model fields lack derivatives. -/
@@ -380,8 +389,7 @@ theorem fullOrdinaryRecipe_uniform_with_difference {s : ℕ} {Site Color : Type*
     let installed := fun ε => terminalModelShape j w (frameFromOrdinaryRecipe f rows (recipe ε) e)
     ∃ r>0, ∀ ε : ℝ, |ε| ≤ r → ∀ y ∈ K,
       ((DifferentiableAt ℝ (installed ε) y ↔ DifferentiableAt ℝ (installed 0) y) ∧
-      (DifferentiableAt ℝ (installed ε) y →
-        dist (physicalShapeJetAt (installed ε) y) (physicalShapeJetAt (installed 0) y) < δ)) ∧
+        dist (physicalShapeJetAt (installed ε) y) (physicalShapeJetAt (installed 0) y) < δ) ∧
       let diff := fun x => installed ε x-installed 0 x
       DifferentiableAt ℝ diff y ∧ max ‖diff y‖ ‖fderiv ℝ diff y‖ < δ := by
   intro recipe installed
@@ -407,27 +415,18 @@ theorem fullOrdinaryRecipe_uniform_with_difference {s : ℕ} {Site Color : Type*
     filter_upwards [domain.mem_nhds (within hy)] with x hx
     rw [on ε x hx,on 0 x hx]
     abel
-  have reverse : (fun z => installed 0 z-installed ε z) =ᶠ[𝓝 y] fun z => ord 0 z-ord ε z := by
-    filter_upwards [difference] with z hz
-    simpa only [neg_sub] using congrArg Neg.neg hz
-  have backward (real : DifferentiableAt ℝ (installed ε) y) :=
-    (jetDistance_of_common_background (installed 0) (installed ε) (ord 0) (ord ε) y
-      reverse checks.2.1 checks.1 real).1
-  have forward (baseline : DifferentiableAt ℝ (installed 0) y) :=
-    jetDistance_of_common_background (installed ε) (installed 0) (ord ε) (ord 0) y
-      difference checks.1 checks.2.1 baseline
-  refine ⟨⟨⟨backward,fun h => (forward h).1⟩,fun real => (forward (backward real)).2.trans_lt checks.2.2⟩,?_⟩
   let diff := fun x => installed ε x-installed 0 x
   have localDer := checks.1.hasFDerivAt.sub checks.2.1.hasFDerivAt
   have der : HasFDerivAt diff (fderiv ℝ (ord ε) y - fderiv ℝ (ord 0) y) y :=
     localDer.congr_of_eventuallyEq difference
   have val : diff y = ord ε y-ord 0 y := difference.eq_of_nhds
-  change DifferentiableAt ℝ diff y ∧ max ‖diff y‖ ‖fderiv ℝ diff y‖ < δ
-  refine ⟨der.differentiableAt,?_⟩
-  rw [val,der.fderiv]
-  have smallJet : max (dist (ord ε y) (ord 0 y))
-      (dist (fderiv ℝ (ord ε) y) (fderiv ℝ (ord 0) y)) < δ := checks.2.2
-  simpa only [dist_eq_norm] using smallJet
+  have error : max ‖diff y‖ ‖fderiv ℝ diff y‖ < δ := by
+    rw [val,der.fderiv]
+    have smallJet : max (dist (ord ε y) (ord 0 y))
+        (dist (fderiv ℝ (ord ε) y) (fderiv ℝ (ord 0) y)) < δ := checks.2.2
+    simpa only [dist_eq_norm] using smallJet
+  obtain ⟨equiv,bound⟩ := jet_dist_le_of_sub (installed ε) (installed 0) y der.differentiableAt
+  exact ⟨⟨equiv,bound.trans_lt error⟩,der.differentiableAt,error⟩
 
 /-- A joint small coupling over a compact chart buys the same spatial
 jet tolerance for the full terminal operator, without summing independently
@@ -452,7 +451,10 @@ theorem fullOrdinaryRecipe_uniform {s : ℕ} {Site Color : Type*} [Fintype Site]
   intro recipe installed
   obtain ⟨r,hr,paid⟩ := fullOrdinaryRecipe_uniform_with_difference j w f rows base slots
     layout η F e U K openU compact into sel fields domain within hC cutoff δ positive
-  exact ⟨r,hr,fun ε small y hy => (paid ε small y hy).1⟩
+  refine ⟨r,hr,?_⟩
+  intro ε small y hy
+  obtain ⟨equiv,bound⟩ := (paid ε small y hy).1
+  exact ⟨equiv,fun _ => bound⟩
 
 end Model
 
@@ -478,27 +480,13 @@ private theorem postcomp_jet_dist_of_sub {X Y Z : Type*}
   have linearized : HasFDerivAt (fun x => A x-B x) (L.comp (fderiv ℝ diff y)) y := by
     rw [same]
     exact L.hasFDerivAt.comp y regular.hasFDerivAt
-  change max (dist (A y) (B y)) (dist (fderiv ℝ A y) (fderiv ℝ B y)) ≤ _
-  simp only [dist_eq_norm]
+  apply (jet_dist_le_of_sub A B y linearized.differentiableAt).2.trans
   apply max_le
   · change ‖L (a y)-L (b y)‖ ≤ _
     rw [←map_sub]
     exact (L.le_opNorm _).trans (mul_le_mul_of_nonneg_left ((le_max_left _ _).trans bound) (norm_nonneg _))
-  · by_cases hb : DifferentiableAt ℝ B y
-    · have ha : DifferentiableAt ℝ A y := by
-        have recover : A = fun x => (A x-B x)+B x := funext fun x => (sub_add_cancel _ _).symm
-        rw [recover]
-        exact linearized.differentiableAt.add hb
-      rw [(ha.hasFDerivAt.sub hb.hasFDerivAt).unique linearized]
-      exact (L.opNorm_comp_le _).trans (mul_le_mul_of_nonneg_left ((le_max_right _ _).trans bound) (norm_nonneg _))
-    · have ha : ¬ DifferentiableAt ℝ A y := by
-        intro h
-        apply hb
-        have recover : B = fun x => A x-(A x-B x) := funext fun x => by abel
-        rw [recover]
-        exact h.sub linearized.differentiableAt
-      rw [fderiv_zero_of_not_differentiableAt ha,fderiv_zero_of_not_differentiableAt hb,sub_zero,norm_zero]
-      exact mul_nonneg (norm_nonneg _) ((norm_nonneg (a y-b y)).trans ((le_max_left _ _).trans bound))
+  · rw [linearized.fderiv]
+    exact (L.opNorm_comp_le _).trans (mul_le_mul_of_nonneg_left ((le_max_right _ _).trans bound) (norm_nonneg _))
 
 /-- The residual budget and the registered model difference control the physical jet
 in the requested target coordinates at the same observation. -/
@@ -719,7 +707,7 @@ theorem registeredOrdinaryModel_uniform_with_difference {pos : 0<n} (j : S ≃�
     ∃ r>0, ∀ y ∈ K, physicalShapeJetAt (total 0) y = physicalShapeJetAt raw y ∧
       ∀ ε : ℝ, |ε|≤r →
         ((DifferentiableAt ℝ (total ε) y ↔ DifferentiableAt ℝ raw y) ∧
-        (DifferentiableAt ℝ (total ε) y → dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ) ∧
+        dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ ∧
         (∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
           ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ price : ℝ,
           JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price →
@@ -768,8 +756,7 @@ theorem registeredOrdinaryModel_uniform_with_difference {pos : 0<n} (j : S ≃�
   have rawSmooth : DifferentiableAt ℝ (total 0) y ↔ DifferentiableAt ℝ raw y :=
     ⟨fun h => (h.hasFDerivAt.congr_of_eventuallyEq near.symm).differentiableAt,
      fun h => (h.hasFDerivAt.congr_of_eventuallyEq near).differentiableAt⟩
-  have modelDiff (der : DifferentiableAt ℝ (total ε) y) :
-      dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ := eqJet ▸ bound der
+  have modelDiff : dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ := eqJet ▸ bound
   refine ⟨smoothEq.trans rawSmooth,modelDiff,?_⟩
   intro J Ω₀ Ω₁ initial history hist hJ bill budget seen Hout instG instV T real anchor
   exact terminalPhysicalShape_jetDistance_of_model_difference j w (frame ε) hist hJ budget raw y seen
@@ -826,7 +813,7 @@ theorem registeredOrdinaryModel_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] Symmetric
   refine ⟨anchor,?_⟩
   intro ε inside
   obtain ⟨⟨regular,bound,physical⟩,_⟩ := small ε inside
-  refine ⟨regular,bound,?_⟩
+  refine ⟨regular,fun _ => bound,?_⟩
   intro J Ω₀ Ω₁ initial history hist hJ _R price _reader
   exact physical J Ω₀ Ω₁ initial history hist hJ price
 
