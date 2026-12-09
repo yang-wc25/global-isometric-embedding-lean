@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport
+import CriticalEmbedding.Installation.FiniteInstallationFamily
 import NormalPolar.Smooth
 
 /-! A strict gap makes the two actual normal spaces isometric. Thus
@@ -73,7 +73,7 @@ private theorem circle_on_smooth (a b v : M → V) (θ : M → ℝ)
 def HistoryReadsSmooth (st : State M N) : Prop :=
   ∀ v : M → V,ContMDiff IM IV ∞ v → ContMDiff IM IV ∞ (st.read v)
 
-variable (data : Recipe M m k) (cols : InitialColumns M N m k) (F : M → V)
+variable (data : Recipe M m k) (cols : InitialColumns M N m k) (F : M → CriticalEmbedding.E N)
   (r : Fin m → Scale) (slope : Fin m → ℝ) (rp : Scale) (up : ℝ)
 local notation "run" => realize (n := n) data cols F r slope rp up
 
