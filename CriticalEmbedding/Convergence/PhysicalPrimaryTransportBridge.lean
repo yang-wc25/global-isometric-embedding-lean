@@ -1979,8 +1979,12 @@ private def marked_stress_read {S : Type*} [NormedAddCommGroup S] [InnerProductS
     (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDual ℝ X)
     (col : Fin n → MvPolynomial (Fin n) ℂ) (x : X) (s : Fin 3) :
     S →ₗ[ℝ] MvPolynomial (Fin n) ℂ where
-  toFun v := receiverPolynomial (physicalStressArrays j G (fun _ (_ : Unit) => v) ξ) H
-    (fun _ _ _ => 0) x () col s
+  toFun v :=
+    let T := physicalStressArrays j G (fun _ (_ : Unit) => v) ξ
+    ![MvPolynomial.C Complex.I * ∑ i, MvPolynomial.C (T.carrier x () i)*col i,
+      ∑ l, ∑ i, MvPolynomial.C (directionChange (nativeRoot H) (fun t => T.direction t x) l () i)*
+        envelopeRow 1 (whitenedHessian H) l (col i),
+      ∑ i, MvPolynomial.C (T.connection x () i)*col i] s
   map_add' u v := by
     fin_cases s <;> simp [receiverPolynomial,physicalStressArrays,physicalKernelSymbol,
       physicalConnectionMatrix,directionChange,add_mul,mul_add,Finset.sum_add_distrib]
@@ -2774,9 +2778,9 @@ theorem nativeTaylor_material_error_jets
       (boundedMomentExponent cap t) (primaryQuadrature ri) (primaryQuadrature ci) contract b d v db b1 vd
       Q J order (z p) O Z₀ op inside sg inj normal A.cutoff A.compactCutoff A.smoothCutoff ρ
       (mass u) hm₀ (A₀ t) P (W u t) (hA t) hP (hW u t) sr
-      (fun x hx => by simpa [boundedMomentExponent,kernel,off] using carrier t x hx)
+      (fun x hx => by simpa only [boundedMomentExponent_apply,kernel,off] using carrier t x hx)
       (fun x hx live => ⟨(table x hx live).1,(table x hx live).2.2 u t ri,(table x hx live).2.1⟩)
-    simpa only [term,nativeMarkedProductTerm,C,L,h,wb,boundedMomentExponent] using f
+    simpa only [term,nativeMarkedProductTerm,C,L,h,wb,boundedMomentExponent_apply] using f
   have jets := nativeMarked_quadrature_sum G term err expansion J v O Z₀ op inside C L parts
   have cp : (∑ u : U, ∑ t : Bx, C u t+C u t)=cost := by
     simp only [cost,Finset.sum_mul]
@@ -2940,6 +2944,228 @@ theorem markedReceiverRow_actual_coefficient_jet
   apply ForcingJet.congr op inside (ForcingJet.add op inside lift tangential)
   intro x _
   exact markedReceiverRow_coefficient_lifts basis j μ G frame strength H ξ col D p slot e read x
+
+private theorem marked_material_inputs_smooth {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    (Ω : Set P) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (H : P → Matrix (Fin n) (Fin n) ℂ) (ξ : P → StrongDual ℝ X)
+    (col : P → Fin n → MvPolynomial (Fin n) ℂ) (D : ℕ) (slot : Fin 3) (e : Fin n →₀ ℕ)
+    (read : ℂ →L[ℝ] ℝ) (sH : ∀ a l, ContDiffOn ℝ ∞ (fun p => H p a l) Ω)
+    (sξ : ContDiffOn ℝ ∞ ξ Ω) (sc : SmoothColumnOn Ω col)
+    (symm : ∀ p ∈ Ω,(H p).transpose=H p) (pos : ∀ p ∈ Ω,(phaseImaginaryWeight (H p)).PosDef) :
+    let rebase := fun p => marked_rebase_linear (D+1) (normalizedPhysicalMatrix (H p))
+    let extract := fun p => read.toLinearMap.comp (((MvPolynomial.lcoeff ℂ e).comp (rebase p)).restrictScalars ℝ)
+    (∀ i, ContDiffOn ℝ ∞ (fun p => extract p (col p i)) Ω) ∧
+      ContDiffOn ℝ ∞ (fun p => ((extract p).comp
+        (marked_stress_read j (fun _ => (0:Y)) (H p) (ξ p) (col p) 0 slot)).toContinuousLinearMap) Ω := by
+  intro rebase extract
+  have root := (nativeRoot_material_entries H Ω sH symm pos).1
+  have wh := whitenedHessian_material_entries H Ω sH symm pos
+  have take {f : P → MvPolynomial (Fin n) ℂ} (reg : SmoothCoefficientsOn Ω f) :
+      ContDiffOn ℝ ∞ (fun p => extract p (f p)) Ω :=
+    read.contDiff.comp_contDiffOn ((rebasePolynomial_smooth Ω (D+1) (fun p => normalizedPhysicalMatrix (H p)) f
+      (fun l i => contDiffOn_const.mul (root l i)) reg) e)
+  refine ⟨fun i => take (sc i),?_⟩
+  apply contDiffOn_clm_apply.mpr
+  intro t
+  apply take
+  have pc {g : P → ℂ} (reg : ContDiffOn ℝ ∞ g Ω) :
+      SmoothCoefficientsOn Ω (fun p => MvPolynomial.C (g p)) := by
+    simpa only [smul_eq_C_mul,mul_one] using SmoothCoefficientsOn.scale reg
+      (SmoothCoefficientsOn.const (1:MvPolynomial (Fin n) ℂ))
+  let E₀ := EuclideanSpace.basisFun (Fin n) ℝ
+  let row := fun (_ : X) (_ : Unit) => t
+  have car (i : Fin n) : ContDiffOn ℝ ∞ (fun p => physicalKernelSymbol j row (ξ p) 0 () i) Ω :=
+    Complex.ofRealCLM.contDiff.comp_contDiffOn (sξ.clm_apply contDiffOn_const)
+  have dir (i l : Fin n) : ContDiffOn ℝ ∞ (fun p => directionChange (nativeRoot (H p))
+      (fun v => physicalKernelSymbol j row (InnerProductSpace.toDual ℝ X (E₀ v)) 0) l () i) Ω :=
+    ContDiffOn.sum fun v _ => (Complex.ofRealCLM.contDiff.comp_contDiffOn (root l v)).mul contDiffOn_const
+  fin_cases slot
+  · exact (SmoothCoefficientsOn.const (MvPolynomial.C Complex.I)).mul
+      (SmoothCoefficientsOn.sum Finset.univ _ fun i _ => (pc (car i)).mul (sc i))
+  · exact SmoothCoefficientsOn.sum Finset.univ _ fun l _ =>
+      SmoothCoefficientsOn.sum Finset.univ _ fun i _ => (pc (dir i l)).mul
+        (materialEnvelope_regular Ω (fun p => whitenedHessian (H p)) _ wh (sc i) l)
+  · exact SmoothCoefficientsOn.sum Finset.univ _ fun i _ =>
+      (SmoothCoefficientsOn.const _).mul (sc i)
+
+/-- Purchase one bound for all real and imaginary marked coefficients on the
+fixed compact material menu. The purchase precedes the reference, slope,
+buffer width, transported normal frame and observing set. -/
+theorem exists_marked_material_buffer_jet_price
+    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [Fintype τ]
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X) (N D : ℕ)
+    (K Ω : Set P) (ck : IsCompact K) (opΩ : IsOpen Ω) (within : K⊆Ω)
+    (H : P → Matrix (Fin n) (Fin n) ℂ) (ξ : P → StrongDual ℝ X) (fs : List (P → Fin n → MvPolynomial (Fin n) ℂ))
+    (sH : ∀ a l, ContDiffOn ℝ ∞ (fun p => H p a l) Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
+    (sc : ∀ f∈fs,SmoothColumnOn Ω f) (symm : ∀ p ∈ Ω,(H p).transpose=H p)
+    (pos : ∀ p ∈ Ω,(phaseImaginaryWeight (H p)).PosDef)
+    (cG G₀ H₀ E₀ : ℝ) (cg : 0<cG) (gg : 0≤G₀) (hh : 0≤H₀) (ee : 0≤E₀) :
+    let cap := n*(D+1)
+    ∃ W≥(0:ℝ), ∀ (b : Pos) (μ : ℝ), 0<μ → μ≤1 → ∀ (G : X → Y)
+      (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k) (O Z : Set X), IsOpen O → Z⊆O →
+      ∀ R₀ R_B F₀ E₁ : ℝ, PhysicalSourceRowGeometry j μ G frame strength O Z b b N cG G₀ R₀ R_B F₀ E₁ →
+      ForcingJet N b O Z (μ⁻¹ • ShapeResponse.rawHessian G) H₀ →
+      ForcingJet N b O Z (normalSynthesisMap j μ G frame strength) E₀ →
+      ∀ p∈K, ∀ u : Fin fs.length × Fin 3, ∀ t : Fin n → Fin (cap+1), ∀ ri : Bool, ForcingJet N b O Z
+        (fun y => (WithLp.toLp 2 (fun a => primaryQuadrature ri
+          ((markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2 (p,y)).coeff
+            (boundedMomentExponent cap t))) : Y)) W := by
+  classical
+  intro cap
+  let U := Fin fs.length × Fin 3
+  let T := Fin n → Fin (cap+1)
+  let I := U × T × Bool
+  let rebase := fun p => marked_rebase_linear (D+1) (normalizedPhysicalMatrix (H p))
+  let extract (a : I) (p : P) := (primaryQuadrature a.2.2).toLinearMap.comp
+    (((MvPolynomial.lcoeff ℂ (boundedMomentExponent cap a.2.1)).comp (rebase p)).restrictScalars ℝ)
+  let val (a : I) (i : Fin n) (p : P) := extract a p (fs.get a.1.1 p i)
+  let fixed (a : I) (p : P) := ((extract a p).comp (marked_stress_read j (fun _ => (0:Y))
+    (H p) (ξ p) (fs.get a.1.1 p) 0 a.1.2)).toContinuousLinearMap
+  have reg (a : I) := marked_material_inputs_smooth Ω j H ξ (fs.get a.1.1) D a.1.2
+    (boundedMomentExponent cap a.2.1) (primaryQuadrature a.2.2) sH sξ (sc _ (fs.get_mem a.1.1)) symm pos
+  obtain ⟨V,hV,vals⟩ := exists_compact_coefficient_jet_price (fun _ : I × Fin n => K) (fun _ => ck)
+    (fun i p => val i.1 i.2 p) (fun i p hp => ((reg i.1).1 i.2).contDiffAt (opΩ.mem_nhds (within hp))) 0 0
+  obtain ⟨B,hB,fix⟩ := exists_compact_coefficient_jet_price (fun _ : I => K) (fun _ => ck) fixed
+    (fun i p hp => (reg i).2.contDiffAt (opΩ.mem_nhds (within hp))) 0 0
+  obtain ⟨R,C,hr,hc,geometry⟩ := PhysicalSourceRowGeometry.tangent_and_constant_stress_jets
+    (k:=k) j N cG G₀ H₀ cg gg hh
+  let basis₀ := EuclideanSpace.basisFun (Fin n) ℝ
+  let amount := ∑ i : Fin n, V*‖basis₀ i‖
+  have ha : 0≤amount := Finset.sum_nonneg (fun i _ => mul_nonneg hV (norm_nonneg _))
+  refine ⟨(2:ℝ)^N*E₀*max B (C*amount)+amount*R,by positivity,?_⟩
+  intro b μ hm h1 G frame strength O Z op inside R₀ R_B F₀ E₁ geo hess synthesis p hp u t ri
+  let i : I := (u,t,ri)
+  have price (a : Fin n) : |val i a p| ≤ V := by
+    simpa only [Nat.add_zero,norm_iteratedFDeriv_zero,Real.norm_eq_abs] using vals (i,a) 0 le_rfl p hp
+  have constPrice : ‖fixed i p‖≤B := by
+    simpa only [Nat.add_zero,norm_iteratedFDeriv_zero] using fix i 0 le_rfl p hp
+  have sumCost : (∑ a : Fin n, |val i a p|*‖basis₀ a‖) ≤ amount :=
+    Finset.sum_le_sum fun a _ => mul_le_mul_of_nonneg_right (price a) (norm_nonneg _)
+  have tCost : ‖(if u.2.val=2 then ∑ a, val i a p • basis₀ a else 0 : X)‖ ≤ amount := by
+    split_ifs
+    · exact (norm_sum_le ..).trans (by simpa only [norm_smul,Real.norm_eq_abs] using sumCost)
+    · simpa only [norm_zero] using ha
+  have nCost : (if u.2.val=2 then ∑ a, |val i a p|*(C*‖basis₀ a‖) else ‖fixed i p‖) ≤ max B (C*amount) := by
+    split_ifs
+    · apply le_trans _ (le_max_right _ _)
+      calc
+        _ = C*∑ a, |val i a p|*‖basis₀ a‖ := by rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro a _; ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left sumCost hc
+    · exact constPrice.trans (le_max_left _ _)
+  obtain ⟨right,stress⟩ := geometry b μ hm h1 G frame strength O Z op inside R₀ R_B F₀ E₁ geo hess
+  apply (markedReceiverRow_actual_coefficient_jet basis j μ G frame strength H ξ (fs.get u.1) D p u.2
+    (boundedMomentExponent cap t) (primaryQuadrature ri) N b O Z op inside R C E₀ right stress synthesis).increase
+  apply add_le_add (mul_le_mul_of_nonneg_left nCost (by positivity))
+  exact (mul_le_of_le_one_left (mul_nonneg (norm_nonneg _) hr) (by rwa [abs_of_pos hm])).trans
+    (mul_le_mul_of_nonneg_right tCost hr)
+
+/-- Pay the actual frozen material error from the installed geometry on a set
+containing its live segments. All Taylor coefficients and Gaussian moments
+are purchased on the original compact menu before choosing the buffer or
+the smoothed reference. -/
+theorem exists_nativeTaylor_material_lowered_price
+    {P ι : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [Fintype τ] [Fintype ι]
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X) (D Q J : ℕ) (order : J≤Q)
+    (K Ω : Set P) (ck : IsCompact K) (opΩ : IsOpen Ω) (within : K⊆Ω)
+    (H : P → Matrix (Fin n) (Fin n) ℂ) (ξ : P → StrongDual ℝ X) (fs : List (P → Fin n → MvPolynomial (Fin n) ℂ))
+    (sH : ∀ a l, ContDiffOn ℝ ∞ (fun p => H p a l) Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
+    (sc : ∀ f∈fs,SmoothColumnOn Ω f) (symm : ∀ p ∈ Ω,(H p).transpose=H p)
+    (pos : ∀ p ∈ Ω,(phaseImaginaryWeight (H p)).PosDef) (χ : X → ℝ)
+    (bounded : HasCompactSupport χ) (sχ : ContDiff ℝ ∞ χ)
+    (cG G₀ H₀ E₀ : ℝ) (cg : 0<cG) (gg : 0≤G₀) (hh : 0≤H₀) (ee : 0≤E₀) :
+    ∃ fee≥(0:ℝ), ∀ (b : Pos) (μ : ℝ), 0<μ → μ≤1 → ∀ (G : X → Y)
+      (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k) (O Z : Set X), IsOpen O → Z⊆O →
+      ∀ R₀ R_B F₀ E₁ : ℝ, PhysicalSourceRowGeometry j μ G frame strength O Z b b (Q+1) cG G₀ R₀ R_B F₀ E₁ →
+      ForcingJet (Q+1) b O Z (μ⁻¹ • ShapeResponse.rawHessian G) H₀ →
+      ForcingJet (Q+1) b O Z (normalSynthesisMap j μ G frame strength) E₀ →
+      ∀ (T : NativeMaterialBuffer K Ω) (z : P → X) (buf weight : P → ℝ) (p : P) (hp : p∈K),
+      z p ∈ O → ∀ (d ρ v : Pos), buf p=(b:ℝ) → (d:ℝ)≤b → (b:ℝ)≤1 → (v:ℝ)≤(d:ℝ)^2 → (ρ:ℝ)≤1 →
+      ∀ vs : List (Fin n → MvPolynomial (Fin n) ℂ), fs.map (fun f => f p)=normalizeHistory (buf p:ℂ) vs →
+      (∀ u : Fin vs.length, ∀ a, (vs.get u a).totalDegree≤D) →
+      ∀ (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (i : ι) (Z₀ : Set X), Z₀⊆O →
+      let U := Fin fs.length × Fin 3
+      let cap := n*(D+1)
+      let h := (d:ℝ)/buf p
+      let rows := fun (u : Fin fs.length × Fin 3) a => markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2
+      let grade := fun u : Fin fs.length × Fin 3 => positiveGrade fs u.1
+      let shift := fun u : Fin fs.length × Fin 3 => u.2.val
+      let mark := globalNativeTaylorMark Q cap T rows z grade buf weight ξ H
+      ∀ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot U n cap Q))) (ℝ × P) n,
+      A.mark=mark → A.cutoff=χ → A.coordinate=frozenCoordinate → A.grade=nativeSlotGrade (n:=n) cap Q shift →
+      A.powers=nativeSlotPowers (J:=U) cap Q →
+      ∀ target : primaryCutoffBody (fun y => A.cutoff ((ρ:ℝ) • y)) (z p) d ⊆ (site.chart i).target,
+      ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => A.cutoff ((ρ:ℝ) • y)) (z p) d ⊆ site.window i,
+      let B := (A.material site i (h,p) (z p) d ρ target window).spatialSite
+      let off := primaryOffset (z p) d
+      let θ := fun x => A.cutoff ((ρ:ℝ) • off x)
+      let V := fun im => reconstructedPosition j μ G
+        (covectorChannel im (pulledPrimary (H p) (symm p (within hp)) (pos p (within hp)) (ξ p) (z p) d vs)) frame strength
+      let err := fun im => (if im then B.localImag else B.localReal)-(fun y => θ y • V im y)
+      (∀ x∈Z₀,(ρ:ℝ) • off x∈tsupport A.cutoff → segment ℝ (z p) x⊆Z) →
+      let E := fee*((d:ℝ)^2*h^(Q+1))
+      ∀ im, ForcingJet J v O Z₀ (err im) E ∧
+        ForcingJet J v O Z₀ (primaryLowered G (err im)) (μ*((2^(Q+1)+2^Q)*H₀*E)) := by
+  classical
+  let U := Fin fs.length × Fin 3
+  let cap := n*(D+1)
+  let Bx := Fin n → Fin (cap+1)
+  obtain ⟨W,hW,rowsPaid⟩ := exists_marked_material_buffer_jet_price (k:=k) basis j (Q+1) D K Ω ck opΩ within
+    H ξ fs sH sξ sc symm pos cG G₀ H₀ E₀ cg gg hh ee
+  choose A₀ hA carrier using fun t : Bx => exists_primaryTaylor_cut_carrier_moment K ck H ξ
+    (fun a l => (sH a l).continuousOn.mono within) (sξ.continuousOn.mono within)
+    (fun p hp => symm p (within hp)) (fun p hp => pos p (within hp)) χ bounded sχ (fun i => (t i).val) J (Q+2)
+  let fee := ∑ _u : U, ∑ t : Bx, 2*((2:ℝ)^J*A₀ t*W)
+  have nn : 0≤fee := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun t _ => by positivity
+  refine ⟨fee,nn,?_⟩
+  intro b μ hm h1 G frame strength O Z op seen R₀ R_B F₀ E₁ geo hess synth T z buf weight p hp center
+    d ρ v wb db b1 fast small vs same degree site i Z₀ inside _ _ h rows grade shift mark
+    A eqMark eqCut eqCoord eqGrade eqPowers target window B off θ V err segments E im
+  let coeff := fun (u : U) (t : Bx) a y => (rows u a (p,y)).coeff (boundedMomentExponent cap t)
+  let row := fun u t ri y => (WithLp.toLp 2 (fun a => primaryQuadrature ri (coeff u t a y)) : Y)
+  have table (u : U) (t : Bx) (ri : Bool) : ForcingJet (Q+1) b O Z (row u t ri) W :=
+    rowsPaid b μ hm h1 G frame strength O Z op seen R₀ R_B F₀ E₁ geo hess synth p hp u t ri
+  have reg (u : U) (t : Bx) (a : Fin (criticalDim n)) : ContDiffOn ℝ ∞ (coeff u t a) O := by
+    let pr : Y →L[ℝ] ℝ := EuclideanSpace.proj a
+    have re := Complex.ofRealCLM.contDiff.comp_contDiffOn (pr.contDiff.comp_contDiffOn (table u t false).smooth)
+    have im := Complex.ofRealCLM.contDiff.comp_contDiffOn (pr.contDiff.comp_contDiffOn (table u t true).smooth)
+    apply (re.add ((contDiffOn_const (c:=Complex.I)).mul im)).congr
+    intro y _
+    change coeff u t a y=((coeff u t a y).re:ℂ)+Complex.I*((coeff u t a y).im:ℂ)
+    rw [mul_comm Complex.I,Complex.re_add_im]
+  have smallD : (d:ℝ)≤1 := db.trans b1
+  have vd : (v:ℝ)≤d := fast.trans (by nlinarith [mul_nonneg d.property.le (sub_nonneg.mpr smallD)])
+  have priced := nativeTaylor_material_error_jets basis j μ hm G frame strength H ξ fs D Q T z buf weight p hp
+    (symm p (within hp)) (pos p (within hp)) b d ρ v wb db b1 vd vs same degree site i J order O Z₀ op inside center
+    geo.smooth geo.immersion geo.normal reg A eqMark eqCoord eqGrade eqPowers target window A₀ (fun _ _ => W) H₀
+    hA (fun _ _ => hW) hh (fun t x _ => by
+      simpa only [eqCut] using carrier t p hp (z p) x d v smallD fast ρ ⟨ρ.property.le,small⟩)
+    (fun x hx live => ⟨(segments x hx live).trans seen,
+      fun y hy k hk => hess.budget.2.2 k (by omega) y (segments x hx live hy),
+      fun u t ri => ⟨hW,fun k hk y hy => (table u t ri).budget.2.2 k hk y (segments x hx live hy)⟩⟩) im
+  let mass := fun u : U => (d:ℝ)^2*(h^grade u*(d:ℝ)^shift u)
+  let cost := (∑ u : U, ∑ t : Bx, 2*mass u*((2:ℝ)^J*A₀ t*W))*h^(Q+1)
+  have ratio : 0≤h ∧ h≤1 := by
+    change 0≤(d:ℝ)/buf p ∧ (d:ℝ)/buf p≤1
+    rw [wb]
+    exact ⟨div_nonneg d.property.le b.property.le,(div_le_one b.property).mpr db⟩
+  have massPaid (u : U) : mass u≤(d:ℝ)^2 := mul_le_of_le_one_right (sq_nonneg _)
+    (mul_le_one₀ (pow_le_one₀ ratio.1 ratio.2) (pow_nonneg d.property.le _) (pow_le_one₀ d.property.le smallD))
+  have cash : cost≤E := by
+    change _ ≤ fee*((d:ℝ)^2*h^(Q+1))
+    rw [←mul_assoc]
+    apply mul_le_mul_of_nonneg_right _ (pow_nonneg ratio.1 _)
+    dsimp only [fee]
+    simp only [Finset.sum_mul]
+    apply Finset.sum_le_sum
+    intro u _
+    apply Finset.sum_le_sum
+    intro t _
+    calc
+      _ ≤ 2*(d:ℝ)^2*((2:ℝ)^J*A₀ t*W) := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (massPaid u) (by norm_num)) (by positivity)
+      _ = _ := by ring
+  exact ⟨priced.1.increase cash,priced.2.increase (mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_left cash (by positivity)) hm.le)⟩
 
 end MarkedCoefficientGeometry
 

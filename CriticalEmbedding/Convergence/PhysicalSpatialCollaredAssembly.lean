@@ -819,17 +819,11 @@ theorem spatialCollared_primary_double_velocity_grams (ob : ι) (a : Fin Uᴾ.we
         · simp only [Complex.re_sum,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im,
             Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,zero_mul,one_mul,
             mul_zero,mul_one,sub_zero,zero_sub,zero_add,add_zero,diagonal,PiLp.inner_apply,Real.inner_apply,
-            ← Finset.sum_sub_distrib]
-          apply Finset.sum_congr rfl
-          intro k _
-          ring
+            ← Finset.sum_sub_distrib] <;> exact Finset.sum_congr rfl (fun k _ ↦ by ring)
         · simp only [Complex.im_sum,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im,
             Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,zero_mul,one_mul,
             mul_zero,mul_one,sub_zero,zero_sub,zero_add,add_zero,cross,PiLp.inner_apply,Real.inner_apply,
-            ← Finset.sum_add_distrib]
-          apply Finset.sum_congr rfl
-          intro k _
-          ring
+            ← Finset.sum_add_distrib] <;> exact Finset.sum_congr rfl (fun k _ ↦ by ring)
   refine ⟨gram,?_,?_⟩
   · have read := congrArg (fun z : ℂ ↦ z.re/2) gram
     simpa only [fourierDoublePair,doubled,Finset.mul_sum,Complex.re_sum,Finset.sum_div] using read
