@@ -84,7 +84,9 @@ theorem exists_projective_direction_independent_of_spans
   have hnull (i : Option I) : volume (bad i) = 0 := by
     cases i with
     | none => exact earlier_left_radicals_readout_null Q H hR hleft read 0
-    | some i => exact avoidance_differentiable_image_null (by simpa using ((hcharts i).2.2.trans_lt hright)) (hβ i)
+    | some i =>
+      exact avoidance_differentiable_image_null (E := RealChartSpace (m i)) (p := d)
+        (by simpa using ((hcharts i).2.2.trans_lt hright)) (Z' i) (β i) (hβ i)
   obtain ⟨a,ha,havoid⟩ := Coefficients.Continuation.existsAvoidingCountableNull V
     (hVo.measure_pos volume ⟨g z₀,hzV⟩) bad hnull
   obtain ⟨z,hz,he⟩ := hVU ha
@@ -154,8 +156,8 @@ theorem exists_independent_projective_direction_tuple
     | succ g ih =>
       intro hg
       obtain ⟨old,hl,hr⟩ := ih (Nat.le_of_succ_le hg)
-      let H := span ℝ (range (fun z : Fin g × Fin r => (old z.1).leftStress z.2))
-      let L := span ℝ (range (fun z : Fin g × Fin r => (old z.1).rightReading z.2))
+      let H := Submodule.span ℝ (range (fun z : Fin g × Fin r => (old z.1).leftStress z.2))
+      let L := Submodule.span ℝ (range (fun z : Fin g × Fin r => (old z.1).rightReading z.2))
       have hH : finrank ℝ H = r*g := by simpa [H,Nat.mul_comm] using finrank_span_eq_card hl
       have hL : finrank ℝ L = r*g := by simpa [L,Nat.mul_comm] using finrank_span_eq_card hr
       have hrg := Nat.mul_le_mul_left r (Nat.le_of_succ_le hg)
