@@ -22,6 +22,17 @@ variable {C E Z : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
+private theorem continuousOn_angular_diagonal {f : C × Z → ℝ} {U : Set (C × Z)}
+    {a : ℕ} (hU : IsOpen U) (hf : ContDiffOn ℝ a f U) (v : Z) :
+    ContinuousOn (fun z : C × Z => iteratedFDeriv ℝ a (fun w => f (z.1,w)) z.2 (fun _ => v)) U := by
+  apply (continuousOn_angular_iteratedDeriv_of_contDiffOn hU hf v).congr
+  intro z hz
+  let cut := fun x : Z => (z.1,x)
+  have hc : ContDiff ℝ ∞ cut := contDiff_const.prodMk contDiff_id
+  have hopen : IsOpen (cut ⁻¹' U) := hU.preimage hc.continuous
+  have hs := hf.comp (hc.of_le (by simp)).contDiffOn (mapsTo_preimage cut U)
+  exact (iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn hopen hs hz v).symm
+
 /-- The finite list and strict constant already obtained on one angular
 fiber persist simultaneously for every normalized quadratic and every
 point of the compact guard. -/
@@ -53,15 +64,8 @@ theorem eventually_same_homogeneous_angular_menu (p₀ : C) (ψ : C × Z → E)
     exact (((contDiff_fst.comp contDiff_fst).contDiffAt).clm_apply hfeat).contDiffWithinAt
   let read := fun (k : ℕ × Z) (z : (Coeff × C) × Z) =>
     iteratedFDeriv ℝ k.1 (fun w => f (z.1,w)) z.2 (fun _ => k.2)
-  have hread (k : ℕ × Z) : ContinuousOn (read k) U := by
-    have hfin : ContDiffOn ℝ k.1 f U := hf.of_le (by simp)
-    apply (continuousOn_angular_iteratedDeriv_of_contDiffOn hU hfin k.2).congr
-    intro z hz
-    let cut := fun x : Z => (z.1,x)
-    have hc : ContDiff ℝ ∞ cut := contDiff_const.prodMk contDiff_id
-    have hopen : IsOpen (cut ⁻¹' U) := hU.preimage hc.continuous
-    have hs := hfin.comp (hc.of_le (by simp)).contDiffOn (mapsTo_preimage cut U)
-    exact (iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn hopen hs hz k.2).symm
+  have hread (k : ℕ × Z) : ContinuousOn (read k) U :=
+    continuousOn_angular_diagonal (a := k.1) hU (hf.of_le (by simp)) k.2
   let swap := fun z : C × (Coeff × Z) => ((z.2.1,z.1),z.2.2)
   have hswap : Continuous swap := ((continuous_fst.comp continuous_snd).prodMk continuous_fst).prodMk
     (continuous_snd.comp continuous_snd)
@@ -69,11 +73,10 @@ theorem eventually_same_homogeneous_angular_menu (p₀ : C) (ψ : C × Z → E)
   have hval (q : QuadraticForm ℝ (Fin m → ℝ)) (p : C) (w : Z) :
       f ((quadraticCoefficientFunctional q,p),w) = q (χ (1,ψ (p,w))) :=
     quadraticCoefficientFunctional_apply_outer _ _
-  have hnear : good ∈ 𝓝ˢ (({p₀} : Set C) ×ˢ (quadraticCoefficientSphere m ×ˢ K)) := by
-    apply mem_nhdsSet_iff_forall.mpr
-    rintro ⟨p,ℓ,x⟩ ⟨hp,⟨hn,q,rfl⟩,hx⟩
-    change p = p₀ at hp
-    subst p
+  let T : Set (Coeff × Z) := quadraticCoefficientSphere m ×ˢ K
+  have hT : IsCompact T := (isCompact_quadraticCoefficientSphere m).prod hK
+  have hnear : ∀ y ∈ T, ∀ᶠ a : C × (Coeff × Z) in 𝓝 (p₀,y), a ∈ good := by
+    rintro ⟨ℓ,x⟩ ⟨⟨hn,q,rfl⟩,hx⟩
     let Q := q.comp χ.toLinearEquiv.toLinearMap
     have hQ : homogeneousCoefficientNorm Q = 1 := by
       have hid : Q.comp χ.symm.toLinearEquiv.toLinearMap = q := by ext w; simp [Q]
@@ -92,16 +95,16 @@ theorem eventually_same_homogeneous_angular_menu (p₀ : C) (ψ : C × Z → E)
     have hcomp : ContinuousAt (fun a => read k (swap a)) (p₀,quadraticCoefficientFunctional q,x) :=
       hread₀.comp hswap.continuousAt
     exact (hcomp.abs.eventually (Ioi_mem_nhds hgood)).mono fun z hz => ⟨k,hk,hle,hz⟩
-  rw [isCompact_singleton.nhdsSet_prod_eq ((isCompact_quadraticCoefficientSphere m).prod hK),nhdsSet_singleton] at hnear
-  obtain ⟨A,hA,B,hB,hAB⟩ := Filter.mem_prod_iff.mp hnear
-  filter_upwards [hA] with p hp
+  have huniform := hT.eventually_forall_of_forall_eventually
+    (P := fun p y => (p,y) ∈ good) hnear
+  filter_upwards [huniform] with p hp
   intro Q hQ x hx
   let q := Q.comp χ.symm.toLinearEquiv.toLinearMap
   have hqnorm : ‖quadraticCoefficientFunctional q‖ = 1 := by
     simpa only [q,χ,m,homogeneousCoefficientNorm] using hQ
   have hq : quadraticCoefficientFunctional q ∈ quadraticCoefficientSphere m :=
     ⟨by simpa using hqnorm,⟨q,rfl⟩⟩
-  obtain ⟨k,hk,hle,hc⟩ := hAB (mk_mem_prod hp (subset_of_mem_nhdsSet hB ⟨hq,hx⟩))
+  obtain ⟨k,hk,hle,hc⟩ := hp (quadraticCoefficientFunctional q,x) ⟨hq,hx⟩
   have he (w : Z) : f ((quadraticCoefficientFunctional q,p),w) = Q (1,ψ (p,w)) := by
     rw [hval]
     exact congrArg Q (χ.symm_apply_apply _)
@@ -155,14 +158,18 @@ theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[
   obtain ⟨θ,hθ₀,hθ⟩ := exists_moving_angular_host j C₀ hC chart p₀ hn
   let ψ := fun a : (S →L[ℝ] N) × Z => θ (a.1,src a.2)
   have hsrc : ContinuousAt src z := (ha z hz).continuousAt
-  have href := hsrc.tendsto.eventually (hmark.symm ▸ hθ₀)
+  have href : ∀ᶠ w in 𝓝 z, θ (C₀,src w) = src w :=
+    hsrc.tendsto.eventually (hmark.symm ▸ hθ₀)
   have hcen : ψ (C₀,z) = p₀ := href.self_of_nhds.trans hmark
   let lift := fun a : (S →L[ℝ] N) × Z => (a.1,src a.2)
   have hlift : Tendsto lift (𝓝 (C₀,z)) (𝓝 (C₀,p₀)) := by
-    have hcont : ContinuousAt lift (C₀,z) :=
-      continuous_fst.continuousAt.prodMk (hsrc.comp (continuous_snd.continuousAt (x := (C₀,z))))
-    have hcenter : lift (C₀,z) = (C₀,p₀) := Prod.ext rfl hmark
-    exact hcenter ▸ hcont.tendsto
+    have hsnd : Tendsto (Prod.snd : (S →L[ℝ] N) × Z → Z) (𝓝 (C₀,z)) (𝓝 z) :=
+      continuous_snd.tendsto _
+    have hfst : Tendsto (Prod.fst : (S →L[ℝ] N) × Z → (S →L[ℝ] N)) (𝓝 (C₀,z)) (𝓝 C₀) :=
+      continuous_fst.tendsto _
+    have hs := hsrc.tendsto.comp hsnd
+    rw [← show src z = p₀ from hmark]
+    exact hfst.prodMk_nhds hs
   have hG := hlift.eventually hθ
   have hzsrc : ∀ᶠ a : (S →L[ℝ] N) × Z in 𝓝 (C₀,z), a.2 ∈ H.source :=
     continuous_snd.continuousAt.eventually (H.open_source.mem_nhds hz)
@@ -182,12 +189,16 @@ theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[
       hξ.continuousAt).clm_apply hτ.continuousAt)
   have hpos := hscore.eventually (Ioi_mem_nhds (show 0 < sign * mixedStressCovector j
     (ξ (C₀,z)) (ξ (C₀,z)) (rankQKernelGraph C₀ C₀ σ) by
-      simpa only [ξ,hcen,openedKernelGraph_self,← hmark] using hsign z (Metric.mem_closedBall_self hrad.le)))
+      simpa only [ξ,hcen,openedKernelGraph_self,← hmark,mixedStressPencil_apply,mixedStressCovector_apply]
+        using hsign z (Metric.mem_closedBall_self hrad.le)))
   have hgood := hG.and (hψ.and hpos)
   rw [nhds_prod_eq] at hgood
   obtain ⟨A,hA,B,hB,hAB⟩ := Filter.mem_prod_iff.mp hgood
   obtain ⟨ε,hε,hεA⟩ := Metric.mem_nhds_iff.mp hA
-  obtain ⟨δ,hδ,hδB⟩ := Metric.mem_nhds_iff.mp (hB.and (eventually_eventually_nhds.mpr href))
+  let same := {w : Z | ∀ᶠ t in 𝓝 w, θ (C₀,src t) = src t}
+  have hsame : same ∈ 𝓝 z := eventually_eventually_nhds.mpr href
+  have hBsame : B ∩ same ∈ 𝓝 z := inter_mem hB hsame
+  obtain ⟨δ,hδ,hδB⟩ := Metric.mem_nhds_iff.mp hBsame
   let rad' := min δ rad / 2
   have hrad' : 0 < rad' := half_pos (lt_min hδ hrad)
   have hlt : rad' < δ := (half_lt_self (lt_min hδ hrad)).trans_le (min_le_left _ _)
@@ -205,7 +216,8 @@ theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[
     obtain ⟨k,hk,hn,hl⟩ := hfloor q (by simpa only [hq] using hQ)
       w (Metric.closedBall_subset_closedBall hle hw)
     have he : (fun t => Q (1,ψ (C₀,t))) =ᶠ[𝓝 w] (fun t => q (chart (1,src t))) := by
-      filter_upwards [(hδB (hKball w hw)).2] with t ht
+      have hrefw : ∀ᶠ t in 𝓝 w, θ (C₀,src t) = src t := (hδB (hKball w hw)).2
+      filter_upwards [hrefw] with t ht
       change Q (1,θ (C₀,src t)) = Q (chart.symm (chart (1,src t)))
       rw [ht,chart.symm_apply_apply]
     exact ⟨k,hk,hn,by rw [(he.iteratedFDeriv (𝕜 := ℝ) k.1).self_of_nhds]; exact hl⟩
@@ -223,7 +235,7 @@ theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[
     have hh := moving_host_continuous_coordinates θ nodes C₀ H z hz (by simpa only [hmark] using hθ₀)
       (by simpa only [hmark] using hθ.self_of_nhds.2.1)
       (by simpa only [hmark] using hnode)
-    simpa only [hmark] using hh
+    simpa only [hmark,nodes,Set.mem_setOf_eq,ψ,src] using hh
   refine ⟨d,ψ,z,rad',menu,n,c,⟨hsize,hcen,hrad',hc,?_⟩,hcover⟩
   filter_upwards [Metric.ball_mem_nhds C₀ hε,hmenu,hpiv] with C hCb hmenu hpiv
   have hg (w : Z) (hw : w ∈ K) := hAB ⟨hεA hCb,(hδB (hKball w hw)).1⟩

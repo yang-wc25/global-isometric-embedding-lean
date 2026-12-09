@@ -128,4 +128,30 @@ theorem exists_uniform_range_section_of_constant_rank
 
 #print axioms exists_uniform_range_section_of_constant_rank
 
+/-- Row and right-inverse norm bounds determine one compact set of surjective rows. -/
+theorem exists_compact_surjective_set_of_bounded_rightInverses
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] (M R : ℝ) :
+    ∃ K : Set (E →L[ℝ] F), IsCompact K ∧ (∀ A ∈ K, Function.Surjective A) ∧
+      ∀ (A : E →L[ℝ] F) (U : F →L[ℝ] E), ‖A‖ ≤ M → ‖U‖ ≤ R →
+        A.comp U = ContinuousLinearMap.id ℝ F → A ∈ K := by
+  let pairs : Set ((E →L[ℝ] F) × (F →L[ℝ] E)) :=
+    (Metric.closedBall 0 M).prod (Metric.closedBall 0 R) ∩
+      {p | p.1.comp p.2 = ContinuousLinearMap.id ℝ F}
+  have closed : IsClosed {p : (E →L[ℝ] F) × (F →L[ℝ] E) |
+      p.1.comp p.2 = ContinuousLinearMap.id ℝ F} :=
+    isClosed_eq (continuous_fst.clm_comp continuous_snd) continuous_const
+  have compact : IsCompact pairs :=
+    ((isCompact_closedBall _ M).prod (isCompact_closedBall _ R)).inter_right closed
+  refine ⟨Set.image Prod.fst pairs, compact.image continuous_fst, ?_, ?_⟩
+  · rintro A ⟨p,hp,he⟩ y
+    have right : p.1.comp p.2 = ContinuousLinearMap.id ℝ F := hp.2
+    refine ⟨p.2 y, ?_⟩
+    rw [← he]
+    exact DFunLike.congr_fun right y
+  · intro A U hA hU right
+    refine ⟨(A,U), ⟨⟨?_, ?_⟩, right⟩, rfl⟩
+    · simpa only [Metric.mem_closedBall, dist_zero_right] using hA
+    · simpa only [Metric.mem_closedBall, dist_zero_right] using hU
+
 end CriticalEmbedding.SignedPencils.P02

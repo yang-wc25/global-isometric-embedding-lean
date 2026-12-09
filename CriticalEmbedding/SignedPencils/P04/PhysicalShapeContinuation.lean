@@ -242,6 +242,45 @@ section UniformMixedSection
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+/-- For a fixed positive metric, all row derivatives of the weighted kernel projection
+through the specified order admit one bound on a compact set of surjective rows. -/
+theorem exists_uniform_metricKernelProjection_row_jet_bound
+    (met : S ≃L[ℝ] StrongDual ℝ S) (hmet : ∀ u : S, u ≠ 0 → 0 < met u u)
+    {K : Set (S →L[ℝ] N)} (hK : IsCompact K) (onto : ∀ C ∈ K, Function.Surjective C)
+    (r : ℕ) :
+    ∃ P : ℝ, 0 < P ∧ ∀ k ≤ r, ∀ C ∈ K,
+      ‖iteratedFDeriv ℝ k (fun B : S →L[ℝ] N => metricKernelProjection met B) C‖ ≤ P := by
+  let Ω : Set (S →L[ℝ] N) := {B | Function.Surjective B}
+  let proj := fun B : S →L[ℝ] N => metricKernelProjection met B
+  have openΩ : IsOpen Ω := CriticalEmbedding.Stress.isOpen_surjective_finite_target
+  have smooth : ContDiffOn ℝ ∞ proj Ω := contDiffOn_metricKernelProjection
+    (fun _ : S →L[ℝ] N => met) id contDiffOn_const contDiffOn_id (fun _ _ => hmet) (fun _ h => h)
+  have each (k : ℕ) : ∃ b : ℝ, ∀ C ∈ K, ‖iteratedFDeriv ℝ k proj C‖ ≤ b := by
+    apply hK.exists_bound_of_continuousOn
+    intro C hC
+    exact ((smooth.contDiffAt (openΩ.mem_nhds (onto C hC))).continuousAt_iteratedFDeriv
+      (by simp)).continuousWithinAt
+  choose b hb using each
+  obtain ⟨p, hp⟩ := (Set.finite_range (fun i : Fin (r+1) => b i.val)).bddAbove
+  refine ⟨max 1 p, zero_lt_one.trans_le (le_max_left _ _), ?_⟩
+  intro k hk C hC
+  have hkp : b k ≤ p := hp ⟨⟨k, Nat.lt_succ_of_le hk⟩, rfl⟩
+  exact (hb k C hC).trans (hkp.trans (le_max_right _ _))
+
+/-- Bounds on a row and one of its right inverses suffice to bound every specified
+row derivative of the kernel projection for the chosen metric. -/
+theorem exists_uniform_metricKernelProjection_jets_of_bounded_rightInverses
+    (met : S ≃L[ℝ] StrongDual ℝ S) (hmet : ∀ u : S, u ≠ 0 → 0 < met u u)
+    (M R : ℝ) (r : ℕ) :
+    ∃ P : ℝ, 0 < P ∧ ∀ (C : S →L[ℝ] N) (U : N →L[ℝ] S),
+      ‖C‖ ≤ M → ‖U‖ ≤ R → C.comp U = ContinuousLinearMap.id ℝ N →
+      ∀ k ≤ r, ‖iteratedFDeriv ℝ k (fun B : S →L[ℝ] N => metricKernelProjection met B) C‖ ≤ P := by
+  obtain ⟨K, hK, onto, mem⟩ :=
+    CriticalEmbedding.SignedPencils.P02.exists_compact_surjective_set_of_bounded_rightInverses
+      (E := S) (F := N) M R
+  obtain ⟨P, hP, bound⟩ := exists_uniform_metricKernelProjection_row_jet_bound met hmet hK onto r
+  exact ⟨P, hP, fun C U hC hU hCU k hk => bound k hk C (mem C U hC hU hCU)⟩
+
 private abbrev rieszDualInnerProduct (D : Type*) [NormedAddCommGroup D] [InnerProductSpace ℝ D]
     [FiniteDimensional ℝ D] : InnerProductSpace ℝ (StrongDual ℝ D) := by
   let e : StrongDual ℝ D ≃ₗᵢ[ℝ] D := (InnerProductSpace.toDual ℝ D).symm
@@ -697,6 +736,8 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_ordinary_angular_pivot
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_ordinary_mark_for_nearby_shapes
 #print axioms CriticalEmbedding.SignedPencils.P04.projectedMixedStressPencil_continuousOn
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_metricKernelProjection_row_jet_bound
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_metricKernelProjection_jets_of_bounded_rightInverses
 #print axioms CriticalEmbedding.SignedPencils.P04.projectedMixedStressPencil_finrank_range
 #print axioms CriticalEmbedding.SignedPencils.P04.extend_mem_projectedMixedStressPencil_range_iff
 #print axioms CriticalEmbedding.SignedPencils.P04.norm_extend_shapeKernelCovector
