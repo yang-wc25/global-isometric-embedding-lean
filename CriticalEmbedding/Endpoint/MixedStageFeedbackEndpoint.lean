@@ -18,8 +18,8 @@ namespace CriticalEmbedding.Endpoint
 open Convergence Convergence.Smoothing Installation Correction.Phase1 Correction.IntegerCarriers
 
 universe u v
-variable {n q : ℕ} {M : Type u} {ι : Type v} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+variable {n q : ℕ} {M : Type u} {«ι» : Type v} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,E n)
@@ -38,17 +38,17 @@ section Fields
 solver can depend on its own high-order mean test. Choose the mean
 and its modes at the higher order before restricting either test. -/
 theorem quarticComponentSolve_retain_field
-    {chart : ι → OpenPartialHomeomorph M X} {obs : ι → Set X} {i : Fin 4} {H : Tensor} {F : M → Y}
+    {chart : «ι» → OpenPartialHomeomorph M X} {obs : «ι» → Set X} {i : Fin 4} {H : Tensor} {F : M → Y}
     {m N : ℕ} {t σ h δ K fee K' fee' : ℝ} {W : QuarticWeight n M} {out : Set (QuarticWeight n M)}
     (raw : QuarticComponentSolve chart obs i H F N t σ h δ K fee {W})
     (hm : m ≤ N) (h₀ : 0 ≤ h) (hd : 0 ≤ δ) (kp : K ≤ K') (ep : fee ≤ fee') (member : W ∈ out) :
     QuarticComponentSolve chart obs i H F m t σ h δ K' fee' out := by
   classical
-  obtain ⟨count,D,means,modes,same,degree,error,⟨U,hu,uReady⟩,modal⟩ := raw
+  obtain ⟨count,«D»,means,modes,same,degree,error,⟨U,hu,uReady⟩,modal⟩ := raw
   choose V chosen vReady using modal U hu uReady
-  have actual : QuarticWeight.fromComponents D.wavelength U V = W :=
+  have actual : QuarticWeight.fromComponents «D».wavelength U V = W :=
     same ⟨U,hu,V,chosen,rfl⟩
-  refine ⟨count,D,{U},fun _ a ↦ {V a},?_,?_,?_,?_,?_⟩
+  refine ⟨count,«D»,{U},fun _ a ↦ {V a},?_,?_,?_,?_,?_⟩
   · rintro Z ⟨U',hU,V',hV,eq⟩
     have eqU : U' = U := hU
     have eqV : V' = V := funext fun a ↦ hV a
@@ -69,7 +69,7 @@ theorem quarticComponentSolve_retain_field
     exact ⟨(vReady a b z hz).1.lower_order (by omega),fun k hk ↦ (vReady a b z hz).2 k (hk.trans hm)⟩
 
 variable {κ : Type*} [DecidableEq κ]
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
 
 /-- The first weight is given by the actual continuous mean and the
@@ -78,7 +78,7 @@ The native envelope needed for the later quadratic sources is a
 separate input and also observes the imaginary field. -/
 structure PrimaryFeedbackComponents (site : Site) (m : ℕ) (K fee : ℝ) where
   count : ℕ
-  data : QuarticComponentData n ι count
+  data : QuarticComponentData n «ι» count
   mean : QuarticMeanField n M
   modes : Fin count → QuarticModeField n M
   label : Fin count → κ →₀ ℤ
@@ -114,7 +114,7 @@ mode germs. Each forcing is evaluated on these same four global weights.
 The finite sums retain the individual block fees. -/
 structure FeedbackComponentWeights (site : Site) (m : ℕ) (K fee : Fin 4 → ℝ≥0) where
   count : Fin 4 → ℕ
-  data : (i : Fin 4) → QuarticComponentData n ι (count i)
+  data : (i : Fin 4) → QuarticComponentData n «ι» (count i)
   mean : Fin 4 → QuarticMeanField n M
   modes : (i : Fin 4) → Fin (count i) → QuarticModeField n M
   meanReady : ∀ i,
@@ -134,7 +134,7 @@ def FeedbackComponentWeights.weights {site : Site} {m : ℕ} {K fee : Fin 4 → 
   fun i ↦ QuarticWeight.fromComponents (components.data i).wavelength (components.mean i) (components.modes i)
 
 theorem FeedbackComponentWeights.prices {site : Site} {m : ℕ} {K fee : Fin 4 → ℝ≥0}
-    (components : FeedbackComponentWeights site m K fee) (i : Fin 4) (b : ι) (z : X)
+    (components : FeedbackComponentWeights site m K fee) (i : Fin 4) (b : «ι») (z : X)
     (hz : z ∈ site.obs b) :
     Nonempty (QuarticWeightPrices i ((QuarticPacketFamily.ofWeights components.weights).forcing site.demand i)
       (components.weights i) site.reference (site.chart b) z m (Real.sqrt site.amplitude)
@@ -148,18 +148,18 @@ end Fields
 section ActualSite
 
 variable {κ : Type*} [DecidableEq κ]
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 
 /-- Phases may be read late on a fixed family of physical material buffers. -/
-structure FeedbackMaterialWindows (A : BufferedScalarAtlas ι n M) (κ : Type*) where
+structure FeedbackMaterialWindows (A : BufferedScalarAtlas «ι» n M) (κ : Type*) where
   geometry : MixedPriceGeometry A
-  phase : ι → κ → X → ℝ
-  wavelength : ι → κ → ℝ
+  phase : «ι» → κ → X → ℝ
+  wavelength : «ι» → κ → ℝ
 
 /-- Instantiate the physical mixed site with the actual elected block
 and the native sampling exponent used in its reached continuation. -/
-abbrev reachedMixedPhysicalSite [T2Space M] (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (g : MetricData) (F : M → Y)
+abbrev reachedMixedPhysicalSite [T2Space M] (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (g : MetricData) (F : M → Y)
     (smooth : ContMDiff IM IY ∞ F) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
     (r : ℕ) (sampling : PhysicalFeedbackParameters n r) (p : State) (windows : FeedbackMaterialWindows A κ) :
     Site :=
@@ -169,7 +169,7 @@ abbrev reachedMixedPhysicalSite [T2Space M] (A : BufferedScalarAtlas ι n M) (B 
 /-- Read the component germs and their finite sums at the attained physical
 site. The resulting record retains the exact same four weights. -/
 theorem reached_priced_quartic_weights_of_components [T2Space M]
-    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (c : ι → X) (s : Scale) (hs : (s:ℝ) ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A) (c : «ι» → X) (s : Scale) (hs : (s:ℝ) ≤ 1)
     (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
     (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (sampling : PhysicalFeedbackParameters n r) (p : State)
     (K fee : Fin 4 → ℝ≥0) (windows : FeedbackMaterialWindows A κ)
@@ -188,21 +188,21 @@ variable {κ J S F Cut : Type*} [DecidableEq κ] [DecidableEq Cut] [Fintype J] [
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [T2Space M]
 variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
 
 /-- Choose both complete four-slot block books before the installed
 reference, chart centers, material phases, and state amplitudes. The
 grade in the book is the next output grade, with the appropriate
 additional derivatives for this particular mixed weight. -/
-theorem exists_prepaid_mixed_stage_books (A : BufferedScalarAtlas ι n M) (geometry : MixedPriceGeometry A)
+theorem exists_prepaid_mixed_stage_books (A : BufferedScalarAtlas «ι» n M) (geometry : MixedPriceGeometry A)
     (depth : ℕ → ℕ) (inverse : ℕ → Fin 3 → MixedInverseRates) (rates : ℕ → Fin 3 → MixedStageRates)
     (countRate primaryK primaryFee : ℕ → ℝ≥0) :
     ∃ K fee : ℕ → Fin 4 → ℝ≥0, (∀ r, K r 0 = primaryK r ∧ fee r 0 = primaryFee r) ∧
       ∀ (B : PhysicalTransferBlocks A) (grades : ∀ r, (B.block r).grade = Convergence.Checks.outputGrade (blockExponent r))
-        (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (g : MetricData) (Fstar : M → Y)
+        (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (g : MetricData) (Fstar : M → Y)
         (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ)
-        (sampling : PhysicalFeedbackParameters n r) (p : State) (phase : ι → κ → X → ℝ) (wavelength : ι → κ → ℝ),
+        (sampling : PhysicalFeedbackParameters n r) (p : State) (phase : «ι» → κ → X → ℝ) (wavelength : «ι» → κ → ℝ),
       let windows : FeedbackMaterialWindows A κ := ⟨geometry,phase,wavelength⟩
       let site := reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows
       ∀ i : Fin 3,
@@ -225,7 +225,7 @@ theorem exists_prepaid_mixed_stage_books (A : BufferedScalarAtlas ι n M) (geome
 /-- Intersect the numerical feedback caps with the requested allowances
 before installing the source. The subsequent tightening of future caps
 preserves both numerical return tests on every reached operation. -/
-theorem exists_prepaid_mixed_stage_request (A : BufferedScalarAtlas ι n M)
+theorem exists_prepaid_mixed_stage_request (A : BufferedScalarAtlas «ι» n M)
     (depth : ℕ → ℕ) (inverse : ℕ → Fin 3 → MixedInverseRates) (rates : ℕ → Fin 3 → MixedStageRates)
     (request : ℕ → ℝ) (positive : ∀ r, 0 < request r)
     (deep : ∀ r, 3 ≤ physicalFeedbackGain r*((depth r+1 : ℕ) : ℝ))
@@ -235,13 +235,13 @@ theorem exists_prepaid_mixed_stage_request (A : BufferedScalarAtlas ι n M)
         (firstCap : ℝ) (analytic : ℕ → ℝ), (∀ r, analytic r ≤ weightInitialAllowance tuned firstCap r) →
       ∀ (ρ : ℝ) (hρ : 0 < ρ) (r : ℕ) (p : State), p.amplitude ≤ finiteExitCap A B analytic ρ hρ r →
       ∀ i : Fin 3, let m := quarticFeedbackBase (B.block (r+1)).grade (depth r) i
-        let fees := mixedUnitFees (κ:=κ) (ι:=ι) (q:=q) (M:=M) j dual basis (inverse r i) m (depth r)
+        let fees := mixedUnitFees (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j dual basis (inverse r i) m (depth r)
         3 ≤ (rates r i).gap*((depth r+1 : ℕ) : ℝ) ∧
         fees.1*((rates r i).determinant*p.amplitude^(rates r i).gap) ≤ 1 := by
   classical
   let output (r : ℕ) := Convergence.Checks.outputGrade (blockExponent (r+1))
   choose tuned valid prior _ use using fun r ↦
-    earlyMixedAmplitudeCap_with_initial (κ:=κ) (ι:=ι) (q:=q) (M:=M) j dual basis r (output r) (depth r)
+    earlyMixedAmplitudeCap_with_initial (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j dual basis r (output r) (depth r)
       (inverse r) (rates r) (positive r)
   refine ⟨tuned,fun r ↦ ⟨valid r,prior r⟩,?_⟩
   intro B grades firstCap analytic tighten ρ hρ r p entry i m fees
@@ -369,7 +369,7 @@ def MixedFeedbackHistory.paidStages {site : Site} {m d : ℕ} {K fee : Fin 4 →
 /-- At the attained physical site, the fees apply to each actual weight
 with the forcing of this same four-weight family. -/
 theorem reached_priced_quartic_weights_of_paid_stages
-    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
     (r depth : ℕ) (sampling : PhysicalFeedbackParameters n r) (p : State)
     (K fee : Fin 4 → ℝ≥0) (windows : FeedbackMaterialWindows A κ)
@@ -397,16 +397,16 @@ theorem reached_priced_quartic_weights_of_paid_stages
 /-- Supply the recorded continuation from realized stages on reachable
 prefixes. Its physical step uses the displacement of their four outputs. -/
 theorem reachablePricedQuarticWeights_of_paid_stages
-    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
     (depth : ℕ → ℕ) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
     (K fee : ℕ → Fin 4 → ℝ≥0) (cap : ℕ → ℝ) (ρ : ℝ) (start : State)
     (supply :
       let β := fun r ↦ (sampling r).β
       let σ := (s:ℝ)*μ
-      let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
+      let «D» := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
       let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee β
-      ∀ r p, D.Reached record start r p → D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+      ∀ r p, «D».Reached record start r p → «D».standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
         ∃ windows : FeedbackMaterialWindows A κ, Nonempty (PaidFeedbackStages
           (reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows)
           (B.block (r+1)).grade (depth r) (K r) (fee r))) :
@@ -431,11 +431,11 @@ theorem componentSolve_of_mixed_stage {site : Site} {R : MixedInverseRates} {rat
       {(stage.output j dual basis).weight} := by
   intro prices
   let H := mixedLowerForcing site.demand U.weight V.weight Z.weight i
-  let D := stage.data j dual basis
+  let «D» := stage.data j dual basis
   let P := finiteNormalMean Finset.univ stage.summands
   let modes := fun a ↦ (stage.piece j dual basis a).paid.mode
-  let inverse := mixedUnitFees (κ:=κ) (ι:=ι) (q:=q) (M:=M) j dual basis R m d
-  have fees := mixedUnitFees_spec (κ:=κ) (ι:=ι) (q:=q) (M:=M) j dual basis R m d
+  let inverse := mixedUnitFees (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j dual basis R m d
+  have fees := mixedUnitFees_spec (κ:=κ) («ι»:=«ι») (q:=q) (M:=M) j dual basis R m d
   have positiveC : 0 ≤ inverse.1 := zero_le_one.trans fees.1
   have positiveK : 0 ≤ inverse.2 := fees.2.1
   have transition : 0 ≤ site.transition m := zero_le_one.trans
@@ -445,7 +445,7 @@ theorem componentSolve_of_mixed_stage {site : Site} {R : MixedInverseRates} {rat
     dsimp only [mixedMovementPrice,packetTransitionPrice]; positivity
   have lastPos : 0 ≤ mixedLastPrice (site.transition m) inverse.1 rate.determinant inverse.2 m d := by
     dsimp only [mixedLastPrice,packetTransportPrice]; positivity
-  have sums (b : ι) (z : X) (hz : z ∈ site.obs b) (k : ℕ) (hk : k ≤ m) := by
+  have sums (b : «ι») (z : X) (hz : z ∈ site.obs b) (k : ℕ) (hk : k ≤ m) := by
     have charge := mixedComponentData_charges stage.words j site.chart d m site.positive site.slope_le width fees.1 positiveK
       rate.determinant.2 transition stage.smallGain (fun a ↦ (stage.geometry a).seed_pos.le)
       stage.band stage.meanValue stage.meanError b z
@@ -453,9 +453,9 @@ theorem componentSolve_of_mixed_stage {site : Site} {R : MixedInverseRates} {rat
       (by omega) (show 0 ≤ (rate.cut:ℝ)*(1+2*(cover.countRate:ℝ))^(i.val+2)*rate.seed by positivity)
       movePos lastPos stage.reserve stage.depthGain (stage.seedSum j dual basis b z hz priorB priorC)
       charge.1 (charge.2 k hk)
-  have mean := QuarticComponentData.MeanReady.of_normalized_reference D site.chart site.obs H site.scale site.reference
+  have mean := QuarticComponentData.MeanReady.of_normalized_reference «D» site.chart site.obs H site.scale site.reference
     site.smooth site.slope site.δ m P (stage.paidMean j dual basis)
-  refine ⟨stage.count,D,{P},fun _ a ↦ {modes a},?_,?_,?_,⟨P,rfl,mean⟩,?_⟩
+  refine ⟨stage.count,«D»,{P},fun _ a ↦ {modes a},?_,?_,?_,⟨P,rfl,mean⟩,?_⟩
   · rintro W ⟨P',hp,V',hv,eq⟩
     have ep : P' = P := hp
     have ev : V' = modes := funext fun a ↦ hv a
@@ -478,11 +478,11 @@ theorem MixedFeedbackHistory.component_fields {site : Site} {m d : ℕ} {K fee :
     let solve := fun (i : Fin 4) (H : Tensor) (out : Set (QuarticWeight n M)) ↦
       QuarticComponentSolve site.chart site.obs i H site.reference m (Real.sqrt site.amplitude)
         site.σ site.amplitude site.δ (K i) (fee i) out
-    ∃ B C D : Weight,
+    ∃ B C «D» : Weight,
       solve 0 0 {history.primary.selected.weight} ∧
       solve 1 (quarticSecondForcing site.demand history.primary.selected.weight) {B.weight} ∧
       solve 2 (quarticThirdForcing history.primary.selected.weight B.weight) {C.weight} ∧
-      solve 3 (quarticFourthForcing history.primary.selected.weight B.weight C.weight) {D.weight} := by
+      solve 3 (quarticFourthForcing history.primary.selected.weight B.weight C.weight) {«D».weight} := by
   intro solve
   let b := history.second
   let c := history.third
@@ -506,18 +506,18 @@ theorem MixedFeedbackOperations.component_fields {site : Site} {m d : ℕ} {K fe
     let solve := fun (i : Fin 4) (H : Tensor) (out : Set (QuarticWeight n M)) ↦
       QuarticComponentSolve site.chart site.obs i H site.reference m (Real.sqrt site.amplitude)
         site.σ site.amplitude site.δ (K i) (fee i) out
-    ∃ B C D : Weight,
+    ∃ B C «D» : Weight,
       solve 0 0 {ops.primary.selected.weight} ∧
       solve 1 (quarticSecondForcing site.demand ops.primary.selected.weight) {B.weight} ∧
       solve 2 (quarticThirdForcing ops.primary.selected.weight B.weight) {C.weight} ∧
-      solve 3 (quarticFourthForcing ops.primary.selected.weight B.weight C.weight) {D.weight} :=
+      solve 3 (quarticFourthForcing ops.primary.selected.weight B.weight C.weight) {«D».weight} :=
   (ops.history j dual basis).component_fields j dual basis
 
 /-- The same normalized chart family and smoothed pair now instantiate
 the actual recorded component predicate. There is no choice of any new
 position, reference, slope, demand, width or displacement at this step. -/
 theorem reached_quartic_components_of_history
-    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
     (r : ℕ) (depth : ℕ) (sampling : PhysicalFeedbackParameters n r) (p : State)
     (K fee : Fin 4 → ℝ≥0) (windows : FeedbackMaterialWindows A κ)
@@ -548,7 +548,7 @@ theorem reached_quartic_components_of_history
       (Real.rpow_nonneg p.positive.le _) le_rfl le_rfl (Set.mem_univ _)
 
 theorem reached_quartic_components_of_mixed_stages
-    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
     (r : ℕ) (depth : ℕ) (sampling : PhysicalFeedbackParameters n r) (p : State)
     (K fee : Fin 4 → ℝ≥0) (windows : FeedbackMaterialWindows A κ)
@@ -566,18 +566,18 @@ receives both the original order source and all its per-pass readings.
 The smooth reference and its native slope are fixed by the installation;
 the local word material and its valid closed windows can depend on the
 observed prefix. -/
-def ReachedMixedFeedbackOperations (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+def ReachedMixedFeedbackOperations (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
     (depth : ℕ → ℕ) (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
-    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (analytic : ℕ → ℝ) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
     (ρ : ℝ) (hρ : 0 < ρ) (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
   let κβ := fun r ↦ (sampling r).β
   let σ := (s : ℝ)*μ
   let cap := finiteExitCap A B analytic ρ hρ
-  let D := finiteExitSystem A c s hs B.block g Fstar σ κβ cap ρ
+  let «D» := finiteExitSystem A c s hs B.block g Fstar σ κβ cap ρ
   let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee κβ
-  ∀ r p, D.Reached record (PhysicalIterationState.first h hp hsmall) r p →
-    D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+  ∀ r p, «D».Reached record (PhysicalIterationState.first h hp hsmall) r p →
+    «D».standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
     PhysicalCorrectionOrderAt A c s B.block g Fstar μ L α ρ r (allQuarticOrders B depth r) p →
     QuarticFeedbackPassRows A B depth c s hs g Fstar μ ρ r p →
     IncomingReferenceRows A B.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
@@ -591,9 +591,9 @@ def ReachedMixedFeedbackOperations (A : BufferedScalarAtlas ι n M) (B : Physica
 provider of the existing continuation. The incoming material rows are
 derived from its measured source at the same state. -/
 theorem finiteFeedbackQuarticProvider_of_mixed_stages
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
     {g : MetricData} {Fstar : M → Y} {smooth : ContMDiff IM IY ∞ Fstar}
-    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {analytic : ℕ → ℝ} {sampling : (r : ℕ) → PhysicalFeedbackParameters n r}
     {ρ : ℝ} {hρ : 0 < ρ} {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
     (supply : ReachedMixedFeedbackOperations (κ:=κ) (Cut:=Cut) (q:=q) j dual basis A B depth g Fstar smooth
@@ -608,18 +608,18 @@ theorem finiteFeedbackQuarticProvider_of_mixed_stages
 
 /-- Each reached state may choose its windows, then a single chain of
 priced mixed stages on those windows. -/
-def ReachedMixedFeedbackHistory (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+def ReachedMixedFeedbackHistory (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
     (depth : ℕ → ℕ) (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
-    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (analytic : ℕ → ℝ) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
     (ρ : ℝ) (hρ : 0 < ρ) (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
   let κβ := fun r ↦ (sampling r).β
   let σ := (s : ℝ)*μ
   let cap := finiteExitCap A B analytic ρ hρ
-  let D := finiteExitSystem A c s hs B.block g Fstar σ κβ cap ρ
+  let «D» := finiteExitSystem A c s hs B.block g Fstar σ κβ cap ρ
   let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee κβ
-  ∀ r p, D.Reached record (PhysicalIterationState.first h hp hsmall) r p →
-    D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+  ∀ r p, «D».Reached record (PhysicalIterationState.first h hp hsmall) r p →
+    «D».standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
     PhysicalCorrectionOrderAt A c s B.block g Fstar μ L α ρ r (allQuarticOrders B depth r) p →
     QuarticFeedbackPassRows A B depth c s hs g Fstar μ ρ r p →
     IncomingReferenceRows A B.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
@@ -630,9 +630,9 @@ def ReachedMixedFeedbackHistory (A : BufferedScalarAtlas ι n M) (B : PhysicalTr
         (B.block (r+1)).grade (depth r) (K r) (fee r))
 
 theorem finiteFeedbackQuarticProvider_of_histories
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
     {g : MetricData} {Fstar : M → Y} {smooth : ContMDiff IM IY ∞ Fstar}
-    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {analytic : ℕ → ℝ} {sampling : (r : ℕ) → PhysicalFeedbackParameters n r}
     {ρ : ℝ} {hρ : 0 < ρ} {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
     (supply : ReachedMixedFeedbackHistory (κ:=κ) (Cut:=Cut) (q:=q) j dual basis A B depth g Fstar smooth
@@ -650,9 +650,9 @@ raw solver sees its reference tables and may use its measured constants.
 The initialized first amplitude and the four-field physical series are
 those of the same attained continuation. -/
 theorem UniformFeedbackContinuation.execute_mixed_stages
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
     {g : MetricData} {Fstar : M → Y} (smooth : ContMDiff IM IY ∞ Fstar)
-    {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1) {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1) {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {sampling : (r : ℕ) → PhysicalFeedbackParameters n r} {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (installed : UniformFeedbackContinuation A B (allQuarticOrders B depth) g Fstar μ c s hs K fee
@@ -686,18 +686,18 @@ variable {κ : Type*} [DecidableEq κ] [T2Space M] [CompactSpace M]
 
 /-- At each reached state the source, pass rows and first-block Hessian
 are read before choosing its windows and the three paid returns. -/
-def ReachedPaidFeedbackStages (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+def ReachedPaidFeedbackStages (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
     (depth : ℕ → ℕ) (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
-    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (analytic : ℕ → ℝ) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
     (ρ : ℝ) (hρ : 0 < ρ) (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
   let κβ := fun r ↦ (sampling r).β
   let σ := (s : ℝ)*μ
   let cap := finiteExitCap A B analytic ρ hρ
-  let D := finiteExitSystem A c s hs B.block g Fstar σ κβ cap ρ
+  let «D» := finiteExitSystem A c s hs B.block g Fstar σ κβ cap ρ
   let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee κβ
-  ∀ r p, D.Reached record (PhysicalIterationState.first h hp hsmall) r p →
-    D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+  ∀ r p, «D».Reached record (PhysicalIterationState.first h hp hsmall) r p →
+    «D».standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
     PhysicalCorrectionOrderAt A c s B.block g Fstar μ L α ρ r (allQuarticOrders B depth r) p →
     QuarticFeedbackPassRows A B depth c s hs g Fstar μ ρ r p →
     IncomingReferenceRows A B.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
@@ -709,9 +709,9 @@ def ReachedPaidFeedbackStages (A : BufferedScalarAtlas ι n M) (B : PhysicalTran
 
 /-- Use the four prices of the stages selected on this reached prefix. -/
 theorem finiteFeedbackPricedQuarticProvider_of_paid_stages
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
     {g : MetricData} {Fstar : M → Y} {smooth : ContMDiff IM IY ∞ Fstar}
-    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {analytic : ℕ → ℝ} {sampling : (r : ℕ) → PhysicalFeedbackParameters n r}
     {ρ : ℝ} {hρ : 0 < ρ} {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
     (supply : ReachedPaidFeedbackStages (κ:=κ) A B depth g Fstar smooth
@@ -727,9 +727,9 @@ theorem finiteFeedbackPricedQuarticProvider_of_paid_stages
 /-- Expose the cap and measured rows chosen by the installation before asking
 for a paid stage supply. The recorded series starts at its original amplitude. -/
 theorem UniformFeedbackPricedContinuation.with_paid_stages
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
     {g : MetricData} {Fstar : M → Y} (smooth : ContMDiff IM IY ∞ Fstar)
-    {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1) {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1) {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {sampling : (r : ℕ) → PhysicalFeedbackParameters n r} {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (installed : UniformFeedbackPricedContinuation A B (allQuarticOrders B depth) g Fstar μ c s hs K fee
@@ -763,18 +763,18 @@ variable {κ : Type*} [DecidableEq κ] [T2Space M] [CompactSpace M]
 
 /-- At a reached prefix the source and its measured rows are available
 before the actual component families and their finite prices are chosen. -/
-def ReachedFeedbackComponents (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+def ReachedFeedbackComponents (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
     (depth : ℕ → ℕ) (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
-    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : ι → X) (s : Scale) (hs : (s:ℝ) ≤ 1)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : «ι» → X) (s : Scale) (hs : (s:ℝ) ≤ 1)
     (K fee : ℕ → Fin 4 → ℝ≥0) (analytic : ℕ → ℝ) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
     (ρ : ℝ) (hρ : 0 < ρ) (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
   let β := fun r ↦ (sampling r).β
   let σ := (s:ℝ)*μ
   let cap := finiteExitCap A B analytic ρ hρ
-  let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
+  let «D» := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
   let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee β
-  ∀ r p, D.Reached record (PhysicalIterationState.first h hp hsmall) r p →
-    D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+  ∀ r p, «D».Reached record (PhysicalIterationState.first h hp hsmall) r p →
+    «D».standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
     PhysicalCorrectionOrderAt A c s B.block g Fstar μ L α ρ r (allQuarticOrders B depth r) p →
     QuarticFeedbackPassRows A B depth c s hs g Fstar μ ρ r p →
     IncomingReferenceRows A B.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
@@ -787,9 +787,9 @@ def ReachedFeedbackComponents (A : BufferedScalarAtlas ι n M) (B : PhysicalTran
 /-- The original component equations suffice for the continuation's
 individual weight prices, including for pure returns. -/
 theorem finiteFeedbackPricedQuarticProvider_of_components
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
     {g : MetricData} {Fstar : M → Y} {smooth : ContMDiff IM IY ∞ Fstar}
-    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : ι → X} {s : Scale} {hs : (s:ℝ) ≤ 1}
+    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : «ι» → X} {s : Scale} {hs : (s:ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {analytic : ℕ → ℝ} {sampling : (r : ℕ) → PhysicalFeedbackParameters n r}
     {ρ : ℝ} {hρ : 0 < ρ} {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
     (supply : ReachedFeedbackComponents (κ:=κ) A B depth g Fstar smooth
@@ -805,9 +805,9 @@ theorem finiteFeedbackPricedQuarticProvider_of_components
 /-- Expose this installation's cap, reference rows and source reader
 before requesting the actual mean and modal component families. -/
 theorem UniformFeedbackPricedContinuation.with_components
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
     {g : MetricData} {Fstar : M → Y} (smooth : ContMDiff IM IY ∞ Fstar)
-    {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1) {c : ι → X} {s : Scale} {hs : (s:ℝ) ≤ 1}
+    {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1) {c : «ι» → X} {s : Scale} {hs : (s:ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {sampling : (r : ℕ) → PhysicalFeedbackParameters n r} {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (installed : UniformFeedbackPricedContinuation A B (allQuarticOrders B depth) g Fstar μ c s hs K fee
