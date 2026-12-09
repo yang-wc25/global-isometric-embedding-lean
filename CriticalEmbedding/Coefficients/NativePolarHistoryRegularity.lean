@@ -110,7 +110,7 @@ theorem ordinary_history_smooth_readers (base : ContMDiff IM IV ∞ F)
     let i : Fin m := ⟨j,by omega⟩
     let st := (run) j
     obtain ⟨hF,read⟩ := ih (by omega)
-    have hs := realize_ordinary data cols F r slope rp up i
+    have hs := realize_ordinary (n := n) data cols F r slope rp up i
     have next : ContMDiff IM IV ∞ ((run) (j+1)).F := by
       rw [hs]
       exact ordinaryStep_smooth_of_support data cols st i (r i) (slope i) hF
@@ -149,7 +149,8 @@ theorem realized_history_maps_smooth (base : ContMDiff IM IV ∞ F)
   obtain ⟨hF,read⟩ := ordinary m le_rfl
   have weighted (i : Fin k) : ContMDiff IM IV ∞ (fun x => data.weight i x • st.read (cols.weak i) x) := by
     have original := read (fun x => data.weight i x • cols.weak i x) (weak i)
-    simpa only [State.read,map_smul] using original
+    change ContMDiff IM IV ∞ (fun x => st.G x (data.weight i x • cols.weak i x)) at original
+    simpa only [map_smul] using original
   rw [realize_pulse]
   exact pulseStep_smooth data cols st rp up hF (immersive m (by omega)) (read _ spare) weight weighted pulseAmp pulsePhase
 

@@ -88,7 +88,8 @@ theorem post_pulse_smooth_readers (base : ContMDiff IM IV ∞ F)
   have here := realize_carries data cols F r slope rp up valid gap m
   have moved (i : Fin k) : ContMDiff IM IV ∞ (fun x => data.weight i x • prev.read (cols.weak i) x) := by
     have h := test (fun x => data.weight i x • cols.weak i x) (weak i)
-    simpa only [State.read,map_smul] using h
+    change ContMDiff IM IV ∞ (fun x => prev.G x (data.weight i x • cols.weak i x)) at h
+    simpa only [map_smul] using h
   have turn := (incoming_rotation_smooth data cols F prev valid here rp
     (test _ spare) weight moved pulsePhase).2
   intro v hv
