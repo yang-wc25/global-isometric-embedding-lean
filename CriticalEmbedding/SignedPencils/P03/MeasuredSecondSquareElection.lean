@@ -80,7 +80,13 @@ theorem moving_square_frame_charts :
     have hi := ((hasFDerivAt_const (𝕜 := ℝ) s F).prodMk (hasFDerivAt_id (𝕜 := ℝ) F)).prodMk (hasFDerivAt_const (𝕜 := ℝ) u F)
     rw [hins] at hi
     have hv := ((hs.contDiffAt (hopen.mem_nhds hw.1)).differentiableAt (by simp)).hasFDerivAt
-    have hd : (fderiv ℝ vals ((s,F),u)).comp ins = L := (hv.comp F hi).unique L.hasFDerivAt
+    have hval : (vals ∘ fun x : V => ((s, id x), u)) = L := by
+      funext G a i
+      simp [vals, L, E, lam', materialSquarePair]
+    have hd : (fderiv ℝ vals ((s,F),u)).comp ins = L := by
+      have h1 := hv.comp F hi
+      rw [hval] at h1
+      exact h1.unique L.hasFDerivAt
     have hsur : Function.Surjective (fderiv ℝ vals ((s,F),u)) := fun y => by
       obtain ⟨a,ha⟩ := honto y
       exact ⟨ins a,(DFunLike.congr_fun hd a).trans ha⟩
@@ -93,7 +99,7 @@ theorem moving_square_frame_charts :
   have hdim : finrank ℝ S=finrank ℝ A+finrank ℝ (K →ₗ[ℝ] Z)+2*finrank ℝ X := by
     simp [S,Module.finrank_prod,Module.finrank_pi_fintype,hf]
   letI : Countable I := hI.to_subtype
-  let c : I ≃ Shrink.{0} I := equivShrink I
+  let c : I ≃ Shrink.{0} I := equivShrink.{0} I
   letI : Countable (Shrink.{0} I) := c.symm.injective.countable
   refine ⟨Shrink.{0} I,inferInstance,fun i => m (c.symm i),fun i => U (c.symm i),fun i => g (c.symm i),
     fun i => ⟨(hg (c.symm i)).1,(hg (c.symm i)).2.1,hdim ▸ (hg (c.symm i)).2.2⟩,?_⟩

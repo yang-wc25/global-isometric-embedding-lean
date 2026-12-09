@@ -118,7 +118,11 @@ variable {X Z E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimen
     (b : Basis (Fin n) ℝ X) (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (J : Z →L[ℝ] PencilStressCoordinates n) (hJ : J.range=B.ker)
 
-local notation "T" => measuredStressMaterialOperator J b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
+private def basisCoordMap {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    {n : ℕ} (b : Basis (Fin n) ℝ X) : X →L[ℝ] (Fin n → ℝ) :=
+  b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
+
+local notation "T" => measuredStressMaterialOperator J (basisCoordMap b)
 
 theorem measuredStressMaterialOperator_original (q : Z) :
     materialCubicForm T q=pencilStressReading b (J q) := by ext x y; rfl
@@ -148,18 +152,14 @@ theorem measuredStressCoefficientFrame_val (hi : Function.Injective J) (z : Z) :
 The result equals the actual residual on the complete measured table.
 The equality of the two full rows is proved on every ambient input. -/
 theorem supportedMaterialResidual_to_measured (hi : Function.Injective J) (D : B.ker →ₗ[ℝ] E) :
-    let L := b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
-    let M₀ := measuredStressMaterialOperator J L
     let j := measuredStressCoefficientFrame B J hJ hi
     let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
-    let hT := measuredStressMaterialOperator_injective J L hi b.equivFun.surjective
+    let hT := measuredStressMaterialOperator_injective J (basisCoordMap b) hi b.equivFun.surjective
     let C := (D.comp j.toLinearMap).toContinuousLinearMap
-    (supportedMaterialResidual M₀ hT C).comp e.symm.toLinearMap=measuredHeldResidual b B D := by
-  let L := b.equivFun.toContinuousLinearEquiv.toContinuousLinearMap
-  let M₀ := measuredStressMaterialOperator J L
+    (supportedMaterialResidual T hT C).comp e.symm.toLinearMap=measuredHeldResidual b B D := by
   let j := measuredStressCoefficientFrame B J hJ hi
   let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
-  let hT := measuredStressMaterialOperator_injective J L hi b.equivFun.surjective
+  let hT := measuredStressMaterialOperator_injective J (basisCoordMap b) hi b.equivFun.surjective
   let C := (D.comp j.toLinearMap).toContinuousLinearMap
   apply LinearMap.ext
   intro q
