@@ -87,7 +87,7 @@ theorem retained_fourKernelPlane_onto
   intro F target
   obtain ⟨H,paid⟩ := fourKernelPlaneRead_tangent_onto b e T (B j) nonzero kernel target
   obtain ⟨u,eq⟩ := retained_nonpolar_coefficient_onto B row l r j k hk κ hκ floor nonpolar H.val H.property
-  exact ⟨u,by rw [eq]; exact paid⟩
+  exact ⟨u,(congrArg (fourKernelPlaneRead b e T) eq).trans paid⟩
 
 theorem fourKernel_normal_dimension (h : ℕ) :
     Module.finrank ℝ (Matrix (Fin h) (Fin 2) ℝ)=2*h ∧ Module.finrank ℝ FourKernelGraph=4 := by
@@ -169,9 +169,11 @@ theorem fourGraphEquations_smooth (R : OldLine n → ℝ) (row : X → OldLine n
     refine ContDiffOn.add ?_ ((contDiffOn_pi.mp hd a).comp hx.contDiffOn (mapsTo_preimage _ _))
     apply ContDiffOn.sum
     intro i _
+    have hop : ContDiff ℝ ∞ (fun z : FourGraphSource n V X => energyColumnOperator (z.1 i)) :=
+      (energyColumnOperator : EnergyColumnSpace V →L[ℝ] (FourEnergy →L[ℝ] V)).contDiff.comp (ha i)
     exact ((hrow i a).comp hx.contDiffOn (mapsTo_preimage _ _)).mul
       ((hl.comp hx.contDiffOn (mapsTo_preimage _ _)).inner ℝ
-        ((energyColumnOperator.contDiff.comp (ha i)).contDiffOn.clm_apply
+        (hop.contDiffOn.clm_apply
           ((hr i).comp hx.contDiffOn (mapsTo_preimage _ _))))
   · apply contDiffOn_pi.mpr
     intro a
@@ -223,7 +225,10 @@ theorem fourGraphEquations_vertical (R : OldLine n → ℝ) (row : X → OldLine
        columnGraphRead j b e z.2.2 D) := by
   let γ (t : ℝ) : FourGraphSource n V X := (z.1+t•D,z.2)
   have coeff : HasDerivAt (fun t : ℝ => z.1+t•D) D 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const D).const_add z.1
+    apply hasDerivAt_pi.mpr
+    intro i
+    change HasDerivAt (fun t : ℝ => z.1 i + t • D i) (D i) 0
+    simpa only [id_eq, one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const (D i)).const_add (z.1 i)
   have ray : HasDerivAt γ (D,0,0) 0 := coeff.prodMk (hasDerivAt_const _ z.2)
   have γ0 : γ 0=z := by simp [γ]
   have actual : HasDerivAt (fun t => fourGraphEquations R row l r add j b e (γ t))
@@ -237,13 +242,15 @@ theorem fourGraphEquations_vertical (R : OldLine n → ℝ) (row : X → OldLine
     intro i
     have hi := hasDerivAt_pi.mp coeff i
     convert (hi.inner ℝ hi).sub_const ((R i)^2) using 1
-    all_goals simp only [γ,Pi.add_apply,Pi.smul_apply,zero_smul,add_zero,real_inner_comm (D i) (z.1 i),two_mul]
+    all_goals simp only [γ,Pi.add_apply,Pi.smul_apply,Pi.zero_apply,zero_smul,add_zero,real_inner_comm (D i) (z.1 i),two_mul]
   apply HasDerivAt.prodMk
   · have heq : (fun t : ℝ => (fourGraphEquations R row l r add j b e (γ t)).2.1) =
         fun t => columnFirstRead (row z.2.1) (l z.2.1) (r z.2.1) (z.1+t•D) + add z.2.1 := by
       funext t a
       rw [Pi.add_apply,columnFirstRead_eval]
       rfl
+    change HasDerivAt (fun t => (fourGraphEquations R row l r add j b e (γ t)).2.1)
+      (columnFirstRead (row z.2.1) (l z.2.1) (r z.2.1) D) 0
     rw [heq]
     exact ((columnFirstRead (row z.2.1) (l z.2.1) (r z.2.1)).hasFDerivAt.comp_hasDerivAt 0 coeff).add_const (add z.2.1)
   · exact (columnGraphRead j b e z.2.2).hasFDerivAt.comp_hasDerivAt 0 coeff
@@ -281,7 +288,9 @@ theorem fourGraphEquations_onto (R : OldLine n → ℝ) (row : X → OldLine n �
       · intro i
         by_cases hi : i=j
         · subst i
-          simpa only [H,if_pos rfl] using Y.property
+          change L j (if j=j then Y.val else 0)=0
+          rw [if_pos rfl]
+          exact Y.property
         · simp [H,hi]
       · apply LinearMap.ext
         intro v
@@ -289,7 +298,12 @@ theorem fourGraphEquations_onto (R : OldLine n → ℝ) (row : X → OldLine n �
         simp only [hv,map_zero]
     · obtain ⟨H,hj,ht,he⟩ := exists_nonpolar_readings_with_fixed_coefficient
         (row x) j k hk κ hκ floor B (l x) (r x) nonpolar Y.val Y.property remain
-      exact ⟨H,hj,ht,LinearMap.ext he⟩
+      refine ⟨H,hj,ht,?_⟩
+      apply LinearMap.ext
+      intro v
+      change scalarIncidenceVariation (row x) (l x) (r x) H v = remain v
+      rw [scalarIncidenceVariation_apply]
+      exact he v
   obtain ⟨H,hj,htan,hH⟩ := solve
   let Δ i := fourEnergyColumns ((D+H) i)
   refine ⟨(Δ,0,0),?_⟩
@@ -467,10 +481,17 @@ theorem countable_low_rank_energy_charts (R : OldLine n → ℝ) (hR : ∀ i,0<R
       refine ⟨c.symm v,?_,?_⟩
       · change c (c.symm v)∈W'
         rw [c.apply_symm_apply]
-        exact ⟨hv,eq.symm ▸ good.2.2.1⟩
-      · rw [c.apply_symm_apply,eq]
+        refine ⟨hv,?_⟩
+        change proj (g v) ∈ Q
+        rw [eq]
+        exact good.2.2.1
+      · change proj (g (c (c.symm v))) = proj s'
+        rw [c.apply_symm_apply,eq]
   choose U hU hu W g hW hg hEq hCover using localCharts
   have cover : S⊆⋃ a : S,U a := fun s hs => mem_iUnion.mpr ⟨⟨s,hs⟩,hu ⟨s,hs⟩⟩
+  let euclid : FourGraphSource n V X ≃L[ℝ] (Fin (Module.finrank ℝ (FourGraphSource n V X)) → ℝ) :=
+    ContinuousLinearEquiv.ofFinrankEq (by rw [Module.finrank_fin_fun])
+  letI : SecondCountableTopology (FourGraphSource n V X) := euclid.toHomeomorph.secondCountableTopology
   obtain ⟨t,ht,hsub⟩ := (HereditarilyLindelofSpace.isLindelof S).elim_countable_subcover U hU cover
   refine ⟨t,ht,fun i => W i.val,fun i => g i.val,fun i => ⟨hW _,hg _,hEq _⟩,?_⟩
   rintro _ ⟨s,hs,rfl⟩
