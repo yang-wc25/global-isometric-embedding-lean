@@ -46,7 +46,7 @@ theorem lineMap_scale (c : ℝ) (hc : c≠0) (u : V) (hu : u≠0) : lineMap (c �
 
 theorem lineMap_neg (u : V) : lineMap (-u)=lineMap u := by
   ext v
-  simp [lineMap_apply,inner_neg_left,inner_neg_right,neg_smul,smul_neg]
+  simp [lineMap_apply,inner_neg_left,neg_div,neg_smul,smul_neg]
 
 theorem lineMap_orthogonal (u v : V) (hu : u≠0) : inner ℝ (lineMap u v) (v-lineMap u v)=0 := by
   nth_rw 1 [lineMap_apply]
