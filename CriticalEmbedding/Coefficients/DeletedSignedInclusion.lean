@@ -18,6 +18,7 @@ variable {X Y : TopCat.{0}} (σ : X ⟶ X) (τ : Y ⟶ Y) (f : X ⟶ Y) (hf : σ
 def retainedMap : TopCat.of A ⟶ TopCat.of B :=
   TopCat.ofHom ⟨fun x => ⟨f x.val,keep x.property⟩,(f.hom.continuous.comp continuous_subtype_val).subtype_mk _⟩
 
+include hf in
 theorem retainedMap_deck :
     deck σ A iA ≫ retainedMap f A B keep = retainedMap f A B keep ≫ deck τ B iB := by
   ext x
