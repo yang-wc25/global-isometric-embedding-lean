@@ -717,6 +717,70 @@ theorem exists_height_preserving_installation_guarded_quartic_run_with_metric {a
   obtain ⟨s,scap,hs,atCenter⟩ := install F debit slope m J μ grade smooth hμ hμ1 slopes source errors I cap positive
   exact ⟨s,scap,hs,fun c ↦ atCenter c (observe c s hs)⟩
 
+/-- A smooth map with the prescribed height and the purchased residual
+tolerance enters the iteration directly. The constant finite path has
+length zero, so it uses no debit, stage error or height allowance. -/
+theorem exists_small_residual_guarded_quartic_run_with_metric {a : ℕ}
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) (project : Y →L[ℝ] E a) (H : M → E a)
+    (hH : ContMDiff IM 𝓘(ℝ,E a) 1 H) (injective : Function.Injective H)
+    (immersion : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E a) H x)) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins H d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ comparison velocity : ℕ → ℝ≥0, ∃ B : ℕ → TransferBlock,
+        (∀ r, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
+          (B r).comparisonPrice = comparison r ∧ (B r).velocityPrice = velocity r) ∧
+        ∀ (β analytic : ℕ → ℝ) (ha : ∀ r, 0 < analytic r) (hβ0 : ∀ r, 0 ≤ β r)
+        (hβ : ∀ r, 2*β r ≤ blockExponent r/4096),
+        let threshold := physicalUniformThreshold A B analytic ρ hρ
+        let h := physicalInitialAmplitude A B analytic ρ hρ
+        let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
+        let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+        ∃ η : ℝ, 0 < η ∧ ∀ Fstar : M → Y, ContMDiff IM IY ∞ Fstar → project ∘ Fstar = H →
+          (∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v) →
+          ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+            ∀ c : ι → X,
+            GuardedPhysicalQuarticPackets A c s hs B g Fstar 1 β threshold ρ upper floor project d
+              ((cb/2)/2) ((db/2)/2) →
+            let σ := (s : ℝ)
+            ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧
+              state 0 = PhysicalIterationState.first h hp hsmall ∧
+              (∀ j, PhysicalFiniteStep A c s hs B g Fstar σ β threshold ρ
+                (stageIndex entry j) (state j) (state (j+1))) ∧
+              (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
+              let maps := fun j ↦ installedPosition Fstar (state j).position σ
+              let moves := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+              let P := fun x ↦ maps 0 x + ∑' j, moves j x
+              let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
+              let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+              let price := physicalRunMetricPrice A auxiliary
+              Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence maps moves t tail ∧
+                PhysicalRunHeightConvergence (fun j ↦ project ∘ maps j) (project ∘ P) d tail
+                  (‖project‖*price) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  obtain ⟨cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
+    exists_height_preserving_installation_guarded_quartic_run_with_metric A hA g auxiliary project H hH injective immersion
+  refine ⟨cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  intro comparison velocity
+  obtain ⟨B,prices,buy⟩ := run comparison velocity
+  refine ⟨B,prices,?_⟩
+  intro β analytic ha hβ0 hβ threshold h hp hsmall
+  obtain ⟨η,hη,install⟩ := buy β analytic ha hβ0 hβ
+  refine ⟨η,hη,?_⟩
+  intro Fstar smooth height accurate
+  let F : ℕ → M → Y := fun _ ↦ Fstar
+  let debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M := fun _ _ ↦ 0
+  obtain ⟨_,_,_,_,_,_,scales⟩ :=
+    install F debit (fun _ ↦ 1) 0 (B 0).grade 1 le_rfl smooth zero_lt_one le_rfl
+      (fun j hj ↦ (Nat.not_lt_zero j hj).elim)
+      (fun x v ↦ by simpa only [F,Finset.range_zero,Finset.sum_empty,sub_zero,one_pow,div_one] using accurate x v)
+      (fun j hj ↦ (Nat.not_lt_zero j hj).elim)
+      (fun _ _ ↦ height)
+  intro cap pos
+  simpa only [F,mul_one] using scales cap pos
+
 /-- The finite height account and the entrance come from the same installed
 prefix. The finite displacement germs and their total derivative cost pay
 for its projected height, and the original tensor errors pay for its metric
@@ -1266,6 +1330,7 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
 #print axioms exists_physicalInstallationTo_of_preserved_height
 #print axioms exists_criticalGraph_height_installation
 #print axioms exists_height_preserving_installation_guarded_quartic_run_with_metric
+#print axioms exists_small_residual_guarded_quartic_run_with_metric
 #print axioms physicalInstallationNativeCost_le_of_chart_bounds
 #print axioms physicalInstallationDerivativeCost_le_of_chart_bounds
 #print axioms exists_physicalInstallation_chart_amplitude
