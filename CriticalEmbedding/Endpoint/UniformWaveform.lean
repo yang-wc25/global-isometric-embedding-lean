@@ -162,7 +162,7 @@ private theorem common_response_radius {L : Type*} [Fintype L] (r : L → ℝ) (
 ratio and amplitude. The returned divided residual and ordered debit
 reading use the same terminal window as the optional physical shape
 reading. The latter uses the independently measured old frame. -/
-def UniformTerminalReceipt.{shapeU} (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+def UniformTerminalReceipt.{shapeU,debitU} (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ)
     (C δ η shapeTolerance gainPrice gainTolerance : ℝ)
@@ -174,7 +174,7 @@ def UniformTerminalReceipt.{shapeU} (T : Labels → TerminalFourierData Reg Res 
       FourPartEntryWindow (terminalMaterialWithBackground (S l) (p l) rFinal) J C (hist l) w a →
       w.eOld ≤ δ → w.t ≤ δ →
       JetBudget J nativeScale w.domain w.observations w.residual (η/((m : ℝ)+1)) ∧
-      w.ReadsDebit (terminalDebit (T l) data a) ∧
+      Window.ReadsDebit.{_,_,_,_,debitU} w (terminalDebit (T l) data a) ∧
       ∀ (frame : OldFrame n (criticalDim n) q)
         (h : ShapeInputs J (S l).compact (S l).openSet (S l).initial (shapeHist l) w frame),
         TerminalShapeReadingAt frame h C shapeTolerance gainPrice gainTolerance (modelLevel:=modelLevel)
@@ -182,7 +182,7 @@ def UniformTerminalReceipt.{shapeU} (T : Labels → TerminalFourierData Reg Res 
 /-- The common leading strength is fixed ahead of both history classes,
 the background and all three ratios. The positive cutoff includes the
 physical shape response radius as well as both slow remainder prices. -/
-theorem exists_uniform_terminal_receipt.{shapeU} (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
+theorem exists_uniform_terminal_receipt.{shapeU,debitU} (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ)
     (η shapeTolerance gainPrice gainTolerance : ℝ)
@@ -190,7 +190,7 @@ theorem exists_uniform_terminal_receipt.{shapeU} (T : Labels → TerminalFourier
     (modelLevel : Type shapeU := PUnit.{shapeU+1}) :
     ∃ C : ℝ, 1 ≤ C ∧ gainPrice/C ≤ gainTolerance ∧
       ∀ (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices), ∃ δ : ℝ,
-        0 < δ ∧ δ ≤ 1 ∧ UniformTerminalReceipt (Donor:=Donor) (Copy:=Copy) T base S J q m
+        0 < δ ∧ δ ≤ 1 ∧ UniformTerminalReceipt.{shapeU,debitU} (Donor:=Donor) (Copy:=Copy) T base S J q m
           C δ η shapeTolerance gainPrice gainTolerance hist shapeHist (modelLevel:=modelLevel) := by
   classical
   choose M hM metric using fun l ↦ exists_four_part_terminal_metric_budget_uniform_ratios
@@ -257,7 +257,7 @@ dilation at positive derivative order can only improve this row. -/
 theorem UniformTerminalReceipt.last_stage.{shapeU} {J q m Jpos : ℕ} {C δ η shapeTol gainPrice gainTol : ℝ}
     {hist : Labels → HistoryPrices} {shapeHist : Labels → ShapePrices}
     {modelLevel : Type shapeU}
-    (read : UniformTerminalReceipt (Donor:=Donor) (Copy:=Copy) T base S J q m C δ η
+    (read : UniformTerminalReceipt.{shapeU,u} (Donor:=Donor) (Copy:=Copy) T base S J q m C δ η
       shapeTol gainPrice gainTol hist shapeHist (modelLevel:=modelLevel))
     (p : Labels → TerminalBackground Ord X) {rFinal a : ℝ} (hr : 0 < rFinal) (ha : 0 < a)
     (small : a*rFinal ≤ δ) (hη : 0 ≤ η) {F : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ} {i : ℕ}
@@ -517,7 +517,7 @@ theorem exists_late_background_waveform_entrance (g auxiliary : MetricData) (A :
   let h := physicalInitialAmplitude A b analytic ρ hρ
   have bounds := physicalInitialAmplitude_spec A b analytic ρ hρ positive
   have hp : 0 < h := bounds.1
-  obtain ⟨C,hC,gain,quote⟩ := exists_uniform_terminal_receipt (modelLevel:=PUnit.{u+1}) (Donor:=Donor) (Copy:=Copy)
+  obtain ⟨C,hC,gain,quote⟩ := exists_uniform_terminal_receipt.{u,u} (modelLevel:=PUnit.{u+1}) (Donor:=Donor) (Copy:=Copy)
     T base S J q (m+1) (h/2) shapeTol gainPrice gainTol (half_pos hp) hshape hgain
   refine ⟨C,hC,gain,?_⟩
   intro hist shapeHist
