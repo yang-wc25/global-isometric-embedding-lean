@@ -437,6 +437,57 @@ private def graphEvaluationChange (B : Z →ₗ[ℝ] Module.Dual ℝ X) (inc : H
   map_add' f g := by ext k x; simp
   map_smul' c f := by ext k x; simp
 
+/-- If the complementary evaluations land in the original image, that image
+and hence the left nullity persist near the center of the graph chart. -/
+private theorem graphLeftKernel_finrank_near (B : Z →ₗ[ℝ] Module.Dual ℝ X)
+    (base : K →ₗ[ℝ] Z) (inc : H →ₗ[ℝ] Z)
+    (hinc : (B.comp inc).range ≤ (B.comp base).range) :
+    ∀ᶠ z in 𝓝 (0 : RealRowCoordinates (K →ₗ[ℝ] H)),
+      finrank ℝ (B.comp (base + inc.comp ((realRowCoordinates (K →ₗ[ℝ] H)).symm z))).ker =
+        finrank ℝ (B.comp base).ker := by
+  classical
+  let S := realRowCoordinates (K →ₗ[ℝ] H)
+  let E := realRowCoordinates (Module.Dual ℝ X)
+  let F₀ := B.comp base
+  let F := fun z => B.comp (base + inc.comp (S.symm z))
+  let b := finBasis ℝ F₀.range
+  choose k hk using fun i : Fin (finrank ℝ F₀.range) => (b i).property
+  let y (z : RealRowCoordinates (K →ₗ[ℝ] H)) (i : Fin (finrank ℝ F₀.range)) := E (F z (k i))
+  let T (i : Fin (finrank ℝ F₀.range)) :=
+    ((E.toLinearMap.comp ((graphEvaluationChange B inc).flip (k i))).comp
+      S.symm.toLinearMap).toContinuousLinearMap
+  have he (z i) : y z i = E (F₀ (k i)) + T i z := by
+    change E (B (base (k i) + inc (S.symm z (k i)))) =
+      E (B (base (k i))) + E (B (inc (S.symm z (k i))))
+    rw [map_add, map_add]
+  have hy : Continuous y := by
+    apply continuous_pi
+    intro i
+    simp_rw [he]
+    exact continuous_const.add (T i).continuous
+  have hzero : y 0 = fun i => E (b i : Module.Dual ℝ X) := by
+    funext i
+    rw [he, map_zero, add_zero, hk i]
+  have hlin : LinearIndependent ℝ (y 0) := by
+    rw [hzero]
+    exact (b.linearIndependent.map' F₀.range.subtype
+      (LinearMap.ker_eq_bot.mpr F₀.range.subtype_injective)).map' E.toLinearMap
+        (LinearMap.ker_eq_bot.mpr E.injective)
+  filter_upwards [hy.continuousAt.eventually
+    (isOpen_setOfPred_linearIndependent.mem_nhds hlin)] with z hz
+  let v (i : Fin (finrank ℝ F₀.range)) : (F z).range := ⟨F z (k i), ⟨k i, rfl⟩⟩
+  have hv : LinearIndependent ℝ v :=
+    LinearIndependent.of_comp (E.toLinearMap.comp (F z).range.subtype) hz
+  have hle : (F z).range ≤ F₀.range := by
+    rintro _ ⟨j, rfl⟩
+    change B (base j + inc (S.symm z j)) ∈ F₀.range
+    rw [map_add]
+    exact F₀.range.add_mem ⟨j, rfl⟩ (hinc ⟨S.symm z j, rfl⟩)
+  have hrange := Submodule.eq_of_le_of_finrank_le hle (by simpa using hv.fintype_card_le_finrank)
+  have hdim := (F z).finrank_range_add_finrank_ker
+  rw [hrange] at hdim
+  exact Nat.add_left_cancel (hdim.trans F₀.finrank_range_add_finrank_ker.symm)
+
 /-- The pulled-back left kernel is measured on the original kernel
 space. Under the graph its Schur-continued basis is an actual basis,
 and its coordinates vary continuously at the original graph. -/
@@ -606,6 +657,45 @@ theorem fourGrassmann_rightAt_le (C' : W →ₗ[ℝ] E) (g : FourGrassmannMap W 
     exact (mem_fourRightAnnihilator W C u R w).mp (hX w.property) i j
   exact DFunLike.congr_fun hz (⟨x,hx⟩ : rightAt W C (u i))
 
+private theorem fourComplement_evaluation_range_le (i : Fin 4) :
+    ((W.subtype.flip (u i)).comp (fourComplementInclusion W C u R)).range ≤
+      ((W.subtype.flip (u i)).comp C.ker.subtype).range := by
+  let F := (W.subtype.flip (u i)).comp C.ker.subtype
+  have hright : F.range.dualCoannihilator = rightAt W C (u i) :=
+    LinearMap.dualCoannihilator_range_eq_ker_flip F
+  rintro _ ⟨v, rfl⟩
+  let f := (W.subtype.flip (u i)) (fourComplementInclusion W C u R v)
+  change f ∈ F.range
+  rw [← Subspace.dualCoannihilator_dualAnnihilator_eq (W := F.range), hright,
+    Submodule.mem_dualAnnihilator]
+  intro x hx
+  have hz : f.comp (rightAt W C (u i)).subtype = 0 := by
+    apply (R i).ext
+    intro j
+    exact (mem_fourRightAnnihilator W C u R (fourComplementInclusion W C u R v)).mp v.val.property i j
+  exact DFunLike.congr_fun hz (⟨x, hx⟩ : rightAt W C (u i))
+
+/-- All four left nullities are constant on one open neighborhood of the
+original graph in its actual parameter space. -/
+theorem fourGrassmann_left_finrank_near :
+    ∃ U : Set (RealRowCoordinates (FourGrassmannMap W C u R)), IsOpen U ∧ 0 ∈ U ∧
+      ∀ g : FourGrassmannMap W C u R, realRowCoordinates _ g ∈ U → ∀ i : Fin 4,
+        finrank ℝ (fourGrassmannLeft W C u R g i) = finrank ℝ (leftAt W C (u i)) := by
+  let S := realRowCoordinates (FourGrassmannMap W C u R)
+  have each (i : Fin 4) : ∀ᶠ z in 𝓝 (0 : RealRowCoordinates (FourGrassmannMap W C u R)),
+      finrank ℝ (fourGrassmannLeft W C u R (S.symm z) i) = finrank ℝ (leftAt W C (u i)) :=
+    graphLeftKernel_finrank_near (W.subtype.flip (u i)) C.ker.subtype (fourComplementInclusion W C u R)
+      (fourComplement_evaluation_range_le W C u R i)
+  have hall : ∀ᶠ z in 𝓝 (0 : RealRowCoordinates (FourGrassmannMap W C u R)), ∀ i : Fin 4,
+      finrank ℝ (fourGrassmannLeft W C u R (S.symm z) i) = finrank ℝ (leftAt W C (u i)) :=
+    Filter.eventually_all.mpr each
+  obtain ⟨U, hU, hopen, hzero⟩ := mem_nhds_iff.mp hall
+  refine ⟨U, hopen, hzero, ?_⟩
+  intro g hg i
+  have h := hU hg i
+  change finrank ℝ (fourGrassmannLeft W C u R (S.symm (S g)) i) = _ at h
+  simpa only [S.symm_apply_apply] using h
+
 private theorem four_recovered_differences (g : FourGrassmannMap W C u R)
     (frame : (i : Fin 4) → Basis (Fin r) ℝ (fourGrassmannLeft W C u R g i))
     (hz : Function.Bijective (recoveredFrameMap a (fun k => (frame k.1 k.2 : C.ker)))) :
@@ -682,6 +772,25 @@ theorem fourPoint_recover_nearby_grassmann (a : MarkedKernelCoordinates (fourMar
     (H := ↥(fourFreeDirections W C u R)) (Z := ↥W) (X := X) (r := r)
     eval base inc frames coord (fourRecoveredAt W C u R L a) (fourRecoveredAt_of_frame W C u R L a)
 
+
+/-- The actual graph keeps the four left dimensions on a common neighborhood,
+so its complete marked reconstruction needs no independent dimension data. -/
+theorem fourPoint_recover_nearby_grassmann_of_graph
+    (a : MarkedKernelCoordinates (fourMarkedLeft W C u L) ℝ) :
+    ∃ U : Set (RealRowCoordinates (FourGrassmannMap W C u R)), IsOpen U ∧ 0 ∈ U ∧
+      ∀ g : FourGrassmannMap W C u R, realRowCoordinates _ g ∈ U →
+        ∃ (L' : (i : Fin 4) → Basis (Fin r) ℝ (fourGrassmannLeft W C u R g i))
+          (v : (k : FourCubicIndex r) → fourUnfrozenRows W C u R k.1),
+          (∀ k : FourCubicIndex r, fourGrassmannLift W C u R g (L' k.1 k.2 : C.ker) =
+            ((L k.1 k.2 : C.ker) : W) + (v k : W)) ∧
+          (C.ker.subtype + a.displacement (fun k => (v k : W))
+            ((fourComplementInclusion W C u R).comp (g.comp a.read.ker.subtype))).range =
+              (fourGrassmannLift W C u R g).range := by
+  obtain ⟨U,hU,hzeroU,hrecover⟩ := fourPoint_recover_nearby_grassmann W C u R L a
+  obtain ⟨V,hV,hzeroV,hdim⟩ := fourGrassmann_left_finrank_near W C u R
+  refine ⟨U ∩ V,hU.inter hV,⟨hzeroU,hzeroV⟩,?_⟩
+  intro g hg
+  exact hrecover g hg.1 (hdim g hg.2)
 
 /-- The graph variable ranges over every actual held plane in this
 Grassmann chart. In particular, supplying a plane here does not require

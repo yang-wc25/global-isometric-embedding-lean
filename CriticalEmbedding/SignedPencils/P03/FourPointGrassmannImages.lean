@@ -771,6 +771,41 @@ theorem actual_four_cubic_bad_grassmann_charts_of_left_dimensions (p e : ℕ)
     (fourGrassmann_rightAt_eq_of_left_finrank W C u R L C' g he hdim)
     hdim hschur hbad
 
+/-- Near the original kernel, the graph determines the four left dimensions
+and right spaces used by the bad-kernel charts. -/
+theorem actual_four_cubic_bad_grassmann_charts_of_graph (p e : ℕ)
+    (hgeneral : ∀ T : Finset J, T.card = p → span ℝ (β '' (T : Set J)) = ⊤)
+    (hbudget : e+p ≤ (Finset.univ.filter (fun j => mask j ≠ 0)).card+1)
+    (herase : ∀ T : Finset J, T.card = e → (∀ j ∈ T, mask j ≠ 0) →
+      span ℝ (heldCubicSquare W P β mask '' (T : Set J)) = ⊤) :
+    let I := FourRealCubicPivots W C u R P pick β mask
+    let G := FourGrassmannMap W C u R
+    ∃ (U : Set (RealRowCoordinates G)) (m : I → ℕ) (O : (k : I) → Set (Fin (m k) → ℝ))
+      (f : (k : I) → (Fin (m k) → ℝ) → RealRowCoordinates G),
+      IsOpen U ∧ 0 ∈ U ∧
+      (∀ k, IsOpen (O k) ∧ ContDiffOn ℝ ∞ (f k) (O k) ∧
+        m k + (∑ i, finrank ℝ (fourFrozenRows W C u R P pick i)) + 4 =
+          4*(2*r*r) + finrank ℝ (FullFourKernelParameter W C u R L a)) ∧
+      ∀ (C' : W →ₗ[ℝ] E) (g : G), (fourGrassmannLift W C u R g).range = C'.ker →
+        realRowCoordinates G g ∈ U →
+        (∀ i, Function.Surjective (intrinsicTerminalSchur W P C' (u i))) →
+        (∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) →
+        ∃ k, realRowCoordinates G g ∈ f k '' O k := by
+  classical
+  obtain ⟨U,m,O,f,hU,hzeroU,hcost,hcover⟩ :=
+    actual_four_cubic_bad_grassmann_charts_of_left_dimensions W C u R L P pick a β mask
+      p e hgeneral hbudget herase
+  obtain ⟨V,hV,hzeroV,hdim⟩ := fourGrassmann_left_finrank_near W C u R
+  refine ⟨U ∩ V,m,O,f,hU.inter hV,⟨hzeroU,hzeroV⟩,hcost,?_⟩
+  intro C' g he hg hschur hbad
+  refine hcover C' g he hg.1 ?_ hschur hbad
+  intro i
+  calc
+    finrank ℝ (leftAt W C' (u i)) = finrank ℝ (fourGrassmannLeft W C u R g i) :=
+      (fourGraphLeftEquiv W C u R C' g he i).finrank_eq.symm
+    _ = finrank ℝ (leftAt W C (u i)) := hdim g hg.2 i
+    _ = r := by simpa using Module.finrank_eq_card_basis (L i)
+
 end ActualGrassmannFailure
 
 end CriticalEmbedding.SignedPencils.P03
