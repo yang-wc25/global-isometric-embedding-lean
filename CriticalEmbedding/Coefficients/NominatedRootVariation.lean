@@ -48,6 +48,9 @@ end Rank
 
 section Spheres
 
+open Incidence.FundedGraph (OldLine)
+open Continuation (ElectedOldRowTests)
+
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
   (B : OldLine n → FourEnergy →ₗ[ℝ] V) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
@@ -252,8 +255,10 @@ theorem NativeOptionalFramesOn.retained_root_variations (hn : 100≤n) (κ : ℝ
       let θ₀ : Fin (n/20) → Real.Angle := fun j => (v j : Real.Angle)
       let θ₁ : Fin (n/20) → Real.Angle := fun j => (w j : Real.Angle)
       ∀ B : OldLine n → FourEnergy →ₗ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x,(∀ i,3≤Module.finrank ℝ (B i).range) →
-        let F (l : Nrm x) := energySphereReading B R₀ l (integerEnergyValue z.oldRows θ₀)
-        let G (l : Nrm x) := energySphereReading B R₁ l (integerEnergyValue z.oldRows θ₁)
+        let F (l : Nrm x) : sphereCoefficientTangents B →ₗ[ℝ] Module.Dual ℝ FC :=
+          energySphereReading B R₀ l (integerEnergyValue z.oldRows θ₀)
+        let G (l : Nrm x) : sphereCoefficientTangents B →ₗ[ℝ] Module.Dual ℝ FC :=
+          energySphereReading B R₁ l (integerEnergyValue z.oldRows θ₁)
         (∀ l l' : Nrm x,l≠0 → l'∉Submodule.span ℝ {l} → Surjective ((G l').domRestrict (F l).ker)) ∧
         (θ₀≠θ₁ → ∀ l : Nrm x,l≠0 → 2*(n/20)+8 < Module.finrank ℝ ((G l).domRestrict (F l).ker).range) ∧
         ∀ «ω» : Fin (n/20) → ℝ,«ω»≠0 → ∀ l dl : Nrm x,l≠0 →

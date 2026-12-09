@@ -221,8 +221,8 @@ theorem heldRootDirection.change_representative (hf : ∀ i,ContMDiff Iₘ 𝓘(
     rw [H]
     exact ht
   have hz := hit q hq old
-  let obs (u : Ang) («λ» dλ : Nrm x) (t : ℝ) := ∑ i,chartOptionalRow (I := Iₘ) D raw z sf ds b x i (path u t) (q t) *
-    inner ℝ («λ»+t•dλ) (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (torusLine (star u) «ω» t) i))
+  let obs (u : Ang) (left leftDot : Nrm x) (t : ℝ) := ∑ i,chartOptionalRow (I := Iₘ) D raw z sf ds b x i (path u t) (q t) *
+    inner ℝ (left+t•leftDot) (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (torusLine (star u) «ω» t) i))
   change deriv (obs v l dl) 0=0 at hz
   change deriv (obs w (scale•l) (scale•dl)) 0=0
   have eq (t : ℝ) : obs w (scale•l) (scale•dl) t=scale*obs v l dl t := by
@@ -246,7 +246,10 @@ theorem exists_angleUnitRepresentative (v : Ang) (l : Nrm x) (hn : l≠0) :
   have unit : ‖l‖⁻¹•l∈Metric.sphere (0:Nrm x) 1 := by
     rw [Metric.mem_sphere,dist_zero_right,norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr hn)]
-  exact ⟨(s,⟨_,unit⟩),funext fun _ => Real.Angle.coe_toReal _,rfl⟩
+  refine ⟨(s,⟨_,unit⟩),?_,rfl⟩
+  funext j
+  change ((v j : Real.Angle).toReal : Real.Angle) = (v j : Real.Angle)
+  exact Real.Angle.coe_toReal (v j : Real.Angle)
 
 local notation "OriginalCompression" => originalSlowCompression (n := n) (M := M) (pos := pos)
   (Nmin := Nmin) (code := code) seed D raw z m ρ sf θ d ds lo hi ε δ C

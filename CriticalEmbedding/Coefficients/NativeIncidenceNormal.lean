@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.SimpleRootNeighborhood
 import CriticalEmbedding.Coefficients.IncidenceNormalQuotient
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
 
 /-!
 # Normal quotients of the original held incidence
@@ -71,15 +72,9 @@ theorem fixedMarkProfile_parameter_derivative (a v : Par)
       (fun _ => contDiffOn_const) (fun _ => contDiffOn_const)
   have ds : DifferentiableAt ℝ S a :=
     (smooth.contDiffAt (isOpen_univ.mem_nhds (mem_univ a))).differentiableAt (by simp)
-  have path : HasDerivAt (fun t : ℝ => a+t•v) v 0 := by
-    rw [hasDerivAt_iff_hasFDerivAt,hasFDerivAt_iff_isLittleOTVS]
-    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
-    change (0 : Par)=(a+t•v)-(a+(0:ℝ)•v)-(t-0)•v
-    simp
-  have base : HasFDerivAt S (fderiv ℝ S a) (a+(0:ℝ)•v) := by
-    simpa only [zero_smul,add_zero] using ds.hasFDerivAt
-  exact (base.comp_hasDerivAt 0 path).unique
-    (fixedMarkProfile_ray seed x a v (fun i => (row i).toLinearMap) l r)
+  have along : HasDerivAt (fun t : ℝ => S (a+t•v)) (fderiv ℝ S a v) 0 :=
+    ds.hasFDerivAt.hasLineDerivAt v
+  exact along.unique (fixedMarkProfile_ray seed x a v (fun i => (row i).toLinearMap) l r)
 
 theorem fixedMarkProfile_parameter_onto (a : Par)
     (row : OldLine n → Frm →L[ℝ] ℝ) (l : Nrm x) (hl : l≠0)
@@ -149,10 +144,13 @@ theorem original_joint_derivative (a : Par)
   let S (q : Par×(Ang×Nrm x)) : Frm := markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       seed D raw z sf ds b lo hi x pulse q.1 fr q.2
   let L : Par×(Ang×Nrm x) →L[ℝ] Frm := fderiv ℝ S (a,u)
-  have left : fderiv ℝ (fun p : Par => S (p,u)) a=L.comp (ContinuousLinearMap.inl ℝ Par (Ang×Nrm x)) :=
-    (smooth.hasFDerivAt.comp a (hasFDerivAt_prodMk_left (𝕜 := ℝ) a u)).fderiv
-  have right : fderiv ℝ (fun v : Ang×Nrm x => S (a,v)) u=L.comp (ContinuousLinearMap.inr ℝ Par (Ang×Nrm x)) :=
-    (smooth.hasFDerivAt.comp u (hasFDerivAt_prodMk_right (𝕜 := ℝ) a u)).fderiv
+  have joint : HasFDerivAt S L (a,u) := smooth.hasFDerivAt
+  have left : fderiv ℝ (fun p : Par => S (p,u)) a=L.comp (ContinuousLinearMap.inl ℝ Par (Ang×Nrm x)) := by
+    simpa only [Function.comp_def] using
+      (joint.comp (f := fun p : Par => (p,u)) a (hasFDerivAt_prodMk_left (𝕜 := ℝ) a u)).fderiv
+  have right : fderiv ℝ (fun v : Ang×Nrm x => S (a,v)) u=L.comp (ContinuousLinearMap.inr ℝ Par (Ang×Nrm x)) := by
+    simpa only [Function.comp_def] using
+      (joint.comp (f := fun v : Ang×Nrm x => (a,v)) u (hasFDerivAt_prodMk_right (𝕜 := ℝ) a u)).fderiv
   apply LinearMap.ext
   intro q
   change L q=(fderiv ℝ (fun p : Par => S (p,u)) a) q.1+(fderiv ℝ (fun v : Ang×Nrm x => S (a,v)) u) q.2

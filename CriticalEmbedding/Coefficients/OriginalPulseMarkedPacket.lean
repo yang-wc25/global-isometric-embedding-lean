@@ -80,7 +80,7 @@ theorem incomingPulse_bounds (data : Recipe M m k) (cols : InitialColumns M N m 
 was available before the ordinary widths or the terminal radius. -/
 def incomingPulseMark (data : Recipe M m k) (cols : InitialColumns M N m k)
     (F : M → CriticalEmbedding.E N) (st : State M N)
-    (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st) (rp : Scale) (x : M) :
+    (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st) (rp : FiniteInstallationFamily.Scale) (x : M) :
     Icc (materialPulseLower k) (materialPulseUpper k) :=
   let t := (rp:ℝ)⁻¹ * data.pulsePhase x
   let h := incomingPulse_bounds data cols F st valid carry x t
@@ -88,7 +88,7 @@ def incomingPulseMark (data : Recipe M m k) (cols : InitialColumns M N m k)
 
 theorem incomingPulseMark_interior (data : Recipe M m k) (cols : InitialColumns M N m k)
     (F : M → CriticalEmbedding.E N) (st : State M N)
-    (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st) (rp : Scale) (x : M) :
+    (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F st) (rp : FiniteInstallationFamily.Scale) (x : M) :
     let t := (rp:ℝ)⁻¹ * data.pulsePhase x
     let p := incomingPulseMark data cols F st valid carry rp x
     p.val ∈ Ioo (materialPulseLower k) (materialPulseUpper k) ∧
@@ -101,7 +101,7 @@ theorem incomingPulseMark_interior (data : Recipe M m k) (cols : InitialColumns 
 recursive sequence of maps. The mean can be computed before the
 ordinary rotations using the initial angular curve. -/
 theorem realizedPulse_measurements (data : Recipe M m k) (cols : InitialColumns M N m k)
-    (F : M → CriticalEmbedding.E N) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ)
+    (F : M → CriticalEmbedding.E N) (r : Fin m → FiniteInstallationFamily.Scale) (μ : Fin m → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
     (valid : cols.Valid (n := n) data F)
     (doors : ∀ j ≤ m, ProjectionDoor (n := n) (realize (n := n) data cols F r μ rp up j).F
       (realize (n := n) data cols F r μ rp up (j+1)).F) (x : M) :
@@ -125,11 +125,11 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -155,70 +155,73 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) :=
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 
-local notation "target₀" => upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))
-local notation "layout₀" => CoupledQuint.measuring pos D.name target₀ (paidSiteColor (n := n))
-local notation "base₀" => fun (x : M) (i : Fin (D.beforePulse+1)) =>
-  restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x
-local notation "angles₀" s x => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
+local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
+local notation "layout₀" => CoupledQuint.measuring pos «D».name target₀ (paidSiteColor (n := n))
+local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
+  restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
+local notation "angles₀" s:max x:max => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 /-- All paid phases and amplitudes used in the recursive installation.
 The spare's unit amplitude is prescribed directly in this recipe. -/
-def originalPulseRecipe {k : ℕ} (strength : ℝ) (weight : Fin k → M → ℝ) : Recipe M D.beforePulse k where
+def originalPulseRecipe {k : ℕ} (strength : ℝ) (weight : Fin k → M → ℝ) : Recipe M «D».beforePulse k where
   amplitude i := physicalDonorWeight ds target₀ strength i.castSucc
   phase i x := solvedScalarFamily layout₀ ds base₀ ε x i.castSucc
   pulseAmplitude _ := 1
-  pulsePhase x := solvedScalarFamily layout₀ ds base₀ ε x (Fin.last D.beforePulse)
+  pulsePhase x := solvedScalarFamily layout₀ ds base₀ ε x (Fin.last «D».beforePulse)
   weight := weight
 
 variable {N k : ℕ} (strength : ℝ) (weight : Fin k → M → ℝ)
-local notation "data₀" => originalPulseRecipe D raw z m ρ θ ds ε strength weight
+local notation "data₀" => originalPulseRecipe «D» raw z m ρ θ ds ε strength weight
 
 /-- The radial factor used by the physical `OldFrame.modelWeight`
 at the actual incoming angle; its spare amplitude and its independent
 terminal scale are determined by different stages. -/
-theorem originalPulseRecipe_radial (cols : InitialColumns M N D.beforePulse k)
+theorem originalPulseRecipe_radial (cols : InitialColumns M N «D».beforePulse k)
     (F : M → CriticalEmbedding.E N) (st : State M N) (valid : cols.Valid (n := n) data₀ F)
-    (carry : Carries (n := n) F st) (rp : Scale) (x : M) :
-    let phase := solvedScalarFamily layout₀ ds base₀ ε x (Fin.last D.beforePulse)
+    (carry : Carries (n := n) F st) (rp : FiniteInstallationFamily.Scale) (x : M) :
+    let phase := solvedScalarFamily layout₀ ds base₀ ε x (Fin.last «D».beforePulse)
     let p := incomingPulseMark data₀ cols F st valid carry rp x
-    data₀.pulseAmplitude x * ‖pulseK data₀ cols st (x,(rp:ℝ)⁻¹*phase)‖ = p.val ∧
+    (data₀).pulseAmplitude x * ‖pulseK data₀ cols st (x,(rp:ℝ)⁻¹*phase)‖ = p.val ∧
       p.val ∈ Ioo (materialPulseLower k) (materialPulseUpper k) := by
   intro phase p
   exact ⟨one_mul _,(incomingPulseMark_interior data₀ cols F st valid carry rp x).1⟩
 
 /-- Use the ordinary weights and the spare amplitude from the applied
 recipe itself. The angular mean is transported from the initial graph. -/
-def originalHistoryDebit (cols : InitialColumns M N D.beforePulse k)
-    (F : M → CriticalEmbedding.E N) (ordinaryRatio : Fin D.beforePulse → ℝ)
+def originalHistoryDebit (cols : InitialColumns M N «D».beforePulse k)
+    (F : M → CriticalEmbedding.E N) (ordinaryRatio : Fin «D».beforePulse → ℝ)
     (pulseRatio terminalRatio : ℝ) :=
-  nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code ordinaryRatio pulseRatio terminalRatio
-    data₀.amplitude data₀.pulseAmplitude (fun x =>
+  nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code ordinaryRatio pulseRatio terminalRatio
+    (data₀).amplitude (data₀).pulseAmplitude (fun x =>
       PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₀ cols (start F) (x,t)))
 
-variable (cols : InitialColumns M N D.beforePulse k) (F : M → CriticalEmbedding.E N)
-  (radii : Fin D.beforePulse → Scale) (slopes : Fin D.beforePulse → ℝ) (rp : Scale) (up : ℝ)
-  (valid : cols.Valid (n := n) data₀ F)
+variable (cols : InitialColumns M N «D».beforePulse k) (F : M → CriticalEmbedding.E N)
+  (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
+  (valid : cols.Valid (n := n) (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) F)
 
 local notation "steps₀" => realize (n := n) data₀ cols F radii slopes rp up
 
-variable (doors : ∀ j ≤ D.beforePulse, ProjectionDoor (n := n) (steps₀ j).F (steps₀ (j+1)).F)
+variable (doors : ∀ j ≤ «D».beforePulse,
+  let history := realize (n := n) (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
+    cols F radii slopes rp up
+  ProjectionDoor (n := n) (history j).F (history (j+1)).F)
 
-local notation "prior₀" => steps₀ D.beforePulse
-local notation "carry₀" => realize_carries data₀ cols F radii slopes rp up valid doors D.beforePulse
+local notation "prior₀" => steps₀ «D».beforePulse
+local notation "carry₀" => realize_carries data₀ cols F radii slopes rp up valid doors «D».beforePulse
 local notation "pulse₀" => incomingPulseMark data₀ cols F prior₀ valid carry₀ rp
 
-variable (ordinaryRatio : Fin D.beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
+variable (ordinaryRatio : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
 
-local notation "debit₀" => originalHistoryDebit D raw z m ρ sf θ d ds ε δ C code strength weight
+local notation "debit₀" => originalHistoryDebit «D» raw z m ρ sf θ d ds ε δ C code strength weight
   cols F ordinaryRatio pulseRatio terminalRatio
 
 include valid doors in
 /-- Both coefficients entering the debit at the pulse stage are read
 from the same physical recipe and the same angular curve. -/
 theorem originalHistoryDebit_pulse (x : M) :
-    debit₀.pulseAmplitude x = 1 ∧
-    debit₀.pulsePhase x = data₀.pulsePhase x ∧
-    debit₀.pulseEnergy x =
+    (debit₀).pulseAmplitude x = 1 ∧
+    (debit₀).pulsePhase x = (data₀).pulsePhase x ∧
+    (debit₀).pulseEnergy x =
       PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₀ cols prior₀ (x,t)) := by
   exact ⟨rfl,rfl,(pulseEnergy_from_initial data₀ cols F prior₀ valid carry₀ x (2*Real.pi)).symm⟩
 
@@ -226,10 +229,10 @@ theorem originalHistoryDebit_pulse (x : M) :
 coordinate. The first phase uses the terminal width for the torus.
 The last diagonal uses the angular speed of the previously performed pulse. -/
 theorem realizedPulse_installedAcceleration (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (a : NormalCoefficientParameters n) (c : M) (center : Model) (s : Scale) (y v w : Model)
+    (a : NormalCoefficientParameters n) (c : M) (center : Model) (s : FiniteInstallationFamily.Scale) (y v w : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target)
     (place : (r : Model) → Nrm ((extChartAt IM c).symm r) →ₗᵢ[ℝ] CriticalEmbedding.E N)
-    (axis : Fin (D.beforePulse+1) → Model → CriticalEmbedding.E N) :
+    (axis : Fin («D».beforePulse+1) → Model → CriticalEmbedding.E N) :
     let inv := (extChartAt IM c).symm
     let r := center+(s:ℝ) • y
     let x := inv r
@@ -238,20 +241,20 @@ theorem realizedPulse_installedAcceleration (hf : ∀ i, ContMDiff IM 𝓘(ℝ,�
     let Q := stressProductProbe x (tangent v) (tangent w)
     let pulse := pulse₀
     let mark : PaidMark n M (materialPulseLower k) (materialPulseUpper k) := (x,angles₀ s x,pulse x)
-    let G := nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark
+    let G := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε mark
     let B := fun l => (terminalSpray seed inv (pulse ∘ inv) a l r).toLinearMap
-    let R := originalFourierResidual D raw z sf ds x B mark.2.1
-    let T := selectedPacketTable D raw z seed inv (pulse ∘ inv) a
+    let R := originalFourierResidual «D» raw z sf ds x B mark.2.1
+    let T := selectedPacketTable «D» raw z seed inv (pulse ∘ inv) a
     let H := materialChartDebit debit₀ inv
-    let p := data₀.pulseAmplitude x * ‖pulseK data₀ cols prior₀ (x,(rp:ℝ)⁻¹*data₀.pulsePhase x)‖
-    let solved (i : Fin (D.beforePulse+1)) (u : M) := solvedScalarFamily layout₀ ds base₀ ε u i
-    let diag (i : Fin (D.beforePulse+1)) := pulseDiagonal (Fin.last D.beforePulse) p i *
+    let p := (data₀).pulseAmplitude x * ‖pulseK data₀ cols prior₀ (x,(rp:ℝ)⁻¹*(data₀).pulsePhase x)‖
+    let solved (i : Fin («D».beforePulse+1)) (u : M) := solvedScalarFamily layout₀ ds base₀ ε u i
+    let diag (i : Fin («D».beforePulse+1)) := pulseDiagonal (Fin.last «D».beforePulse) p i *
       originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
     installedAcceleration T H place axis center s y v w + (∑ i, diag i • axis i r) =
       place r (R Q) + ∑ i, G i (tangent v) (tangent w) • axis i r := by
   intro inv r x hx tangent Q pulse mark G B R T H p solved diag
-  have h := installedAcceleration_gamma D raw z seed sf ds pulse a m ρ θ d δ C code ε
-    ordinaryRatio pulseRatio terminalRatio data₀.amplitude data₀.pulseAmplitude
+  have h := installedAcceleration_gamma «D» raw z seed sf ds pulse a m ρ θ d δ C code ε
+    ordinaryRatio pulseRatio terminalRatio (data₀).amplitude (data₀).pulseAmplitude
     (fun x => PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₀ cols (start F) (x,t)))
     hf c center s y v w hy (pulse x) place axis
   have hp : p = (pulse x).val := one_mul _
@@ -262,23 +265,23 @@ at the physical coordinate read by this history. The statement keeps
 the same metric, genuine tangent spaces, raw tuple and receiver code. -/
 theorem realizedPulse_originalRanks (b : Basis (Fin n) ℝ Model)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _)) (κ : ℝ)
-    (geom : NativeMainlineGeometry D raw z m ρ sf θ d ds b g
-      (materialPulseLower k) (materialPulseUpper k) δ C code ε κ) (s : Scale) (x : M) :
+    (geom : NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g
+      (materialPulseLower k) (materialPulseUpper k) δ C code ε κ) (s : FiniteInstallationFamily.Scale) (x : M) :
     let mark : PaidMark n M (materialPulseLower k) (materialPulseUpper k) :=
       (x,angles₀ s x,pulse₀ x)
-    let L := nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark
+    let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
     Module.finrank ℝ (TangentSpace IM x →L[ℝ] ℝ) = n ∧
-      Module.finrank ℝ (originalHeldForms x L) = 2*n-1 ∧ OriginalPencilRanks D raw b x L :=
+      Module.finrank ℝ (originalHeldForms x L) = 2*n-1 ∧ OriginalPencilRanks «D» raw b x L :=
   geom.2.2 _
 
 section HeightGraph
 
-variable (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E (D.beforePulse+1)) (h₀ : ℝ)
+variable (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E («D».beforePulse+1)) (h₀ : ℝ)
   (hu : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ u)
-  (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (D.beforePulse+1)) ∞ height)
+  (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
   (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) u x))
   (door : ProjectionDoor (n := n) f u) (weak : Fin k → M → ReferenceAmbient n)
-  (hw : ∀ i x, weight i x ≠ 0 → weak i x ∈ Nrm x) (hw₁ : ∀ i x, |weight i x| ≤ 1)
+  (hw : ∀ i x, weight i x ≠ 0 → weak i x ∈ normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (hw₁ : ∀ i x, |weight i x| ≤ 1)
   (hunit : ∀ i x, weight i x ≠ 0 → inner ℝ (weak i x) (weak i x) = 1)
 
 local notation "graph₀" => Reference.referenceGraph u height h₀
@@ -286,13 +289,17 @@ local notation "graphCols" => actualGraphColumns data₀ f u height h₀ hi door
 local notation "graphValid" => actualGraphColumns_valid data₀ f u height h₀ hu hh hi door weak hw hw₁ hunit
 local notation "graphSteps" => realize (n := n) data₀ graphCols graph₀ radii slopes rp up
 
-variable (gap : ∀ j ≤ D.beforePulse, ProjectionDoor (n := n) (graphSteps j).F (graphSteps (j+1)).F)
+variable (gap : ∀ j ≤ «D».beforePulse,
+  let recipe := originalPulseRecipe «D» raw z m ρ θ ds ε strength weight
+  let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
+  let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
+  ProjectionDoor (n := n) (history j).F (history (j+1)).F)
 
-local notation "graphPulse" => incomingPulseMark data₀ graphCols graph₀ (graphSteps D.beforePulse)
-  graphValid (realize_carries data₀ graphCols graph₀ radii slopes rp up graphValid gap D.beforePulse) rp
-local notation "endState" => graphSteps (D.beforePulse+1)
-local notation "endCarry" => realize_carries data₀ graphCols graph₀ radii slopes rp up graphValid gap (D.beforePulse+1)
-local notation "graphDebit" => originalHistoryDebit D raw z m ρ sf θ d ds ε δ C code strength weight
+local notation "graphPulse" => incomingPulseMark data₀ graphCols graph₀ (graphSteps «D».beforePulse)
+  graphValid (realize_carries data₀ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
+local notation "endState" => graphSteps («D».beforePulse+1)
+local notation "endCarry" => realize_carries data₀ graphCols graph₀ radii slopes rp up graphValid gap («D».beforePulse+1)
+local notation "graphDebit" => originalHistoryDebit «D» raw z m ρ sf θ d ds ε δ C code strength weight
   graphCols graph₀ ordinaryRatio pulseRatio terminalRatio
 
 /-- First insert the horizontal reference normal in the very graph
@@ -301,11 +308,11 @@ ordinary maps and the working pulse before the terminal installation. -/
 def originalGraphWeakColumn (x : M) : Nrm x →ₗᵢ[ℝ] normalSpace (I := IM) graph₀ x :=
   let T := actualGraphSlope u height h₀ hi x
   let P := horizontalPolarReader f u door x
-  let H := graphHorizontalReader (D.beforePulse+1) P
+  let H := graphHorizontalReader («D».beforePulse+1) P
   let S := normalSpace (I := IM) graph₀ x
   let h : ∀ v : Nrm x, H v ∈ S := by
     intro v
-    have hv := graphSplitReader_mem T P (WithLp.toLp 2 ((0 : CriticalEmbedding.E (D.beforePulse+1)),v))
+    have hv := graphSplitReader_mem T P (WithLp.toLp 2 ((0 : CriticalEmbedding.E («D».beforePulse+1)),v))
     rw [graphSplitReader_parts,map_zero,zero_add] at hv
     change H v ∈ normalSpace (I := IM) (Reference.referenceGraph u height h₀) x
     rw [actualGraphNormal_eq u height h₀ hu hh hi x]
@@ -317,7 +324,7 @@ The target columns are fixed by both blocks of its actual normal. The
 weak placement comes through the horizontal graph polar. Each named
 slot, including the last spare, is read from the same post-pulse state. -/
 theorem graphPulse_installedAcceleration (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
-    (a : NormalCoefficientParameters n) (c : M) (center : Model) (s : Scale) (y v w : Model)
+    (a : NormalCoefficientParameters n) (c : M) (center : Model) (s : FiniteInstallationFamily.Scale) (y v w : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
     let inv := (extChartAt IM c).symm
     let r := center+(s:ℝ) • y
@@ -327,24 +334,24 @@ theorem graphPulse_installedAcceleration (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ)
     let Q := stressProductProbe x (tangent v) (tangent w)
     let pulse := graphPulse
     let mark : PaidMark n M (materialPulseLower k) (materialPulseUpper k) := (x,angles₀ s x,pulse x)
-    let G := nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark
+    let G := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε mark
     let B := fun l => (terminalSpray seed inv (pulse ∘ inv) a l r).toLinearMap
-    let R := originalFourierResidual D raw z sf ds x B mark.2.1
-    let T := selectedPacketTable D raw z seed inv (pulse ∘ inv) a
+    let R := originalFourierResidual «D» raw z sf ds x B mark.2.1
+    let T := selectedPacketTable «D» raw z seed inv (pulse ∘ inv) a
     let H := materialChartDebit graphDebit inv
-    let place (b : Model) := (endCarry.normalIsometry (inv b)).comp
-      (originalGraphWeakColumn D u height h₀ hu hh hi door (inv b))
-    let axis (i : Fin (D.beforePulse+1)) (b : Model) :=
-      endState.read (Fin.lastCases graphCols.spare graphCols.measured i) (inv b)
-    let p := data₀.pulseAmplitude x *
-      ‖pulseK data₀ graphCols (graphSteps D.beforePulse) (x,(rp:ℝ)⁻¹*data₀.pulsePhase x)‖
-    let solved (i : Fin (D.beforePulse+1)) (u : M) := solvedScalarFamily layout₀ ds base₀ ε u i
-    let diag (i : Fin (D.beforePulse+1)) := pulseDiagonal (Fin.last D.beforePulse) p i *
+    let place (b : Model) := ((endCarry).normalIsometry (inv b)).comp
+      (originalGraphWeakColumn «D» u height h₀ hu hh hi door (inv b))
+    let axis (i : Fin («D».beforePulse+1)) (b : Model) :=
+      (endState).read (Fin.lastCases (graphCols).spare (graphCols).measured i) (inv b)
+    let p := (data₀).pulseAmplitude x *
+      ‖pulseK data₀ graphCols (graphSteps «D».beforePulse) (x,(rp:ℝ)⁻¹*(data₀).pulsePhase x)‖
+    let solved (i : Fin («D».beforePulse+1)) (u : M) := solvedScalarFamily layout₀ ds base₀ ε u i
+    let diag (i : Fin («D».beforePulse+1)) := pulseDiagonal (Fin.last «D».beforePulse) p i *
       originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
     installedAcceleration T H place axis center s y v w + (∑ i, diag i • axis i r) =
       place r (R Q) + ∑ i, G i (tangent v) (tangent w) • axis i r := by
   intro inv r x hx tangent Q pulse mark G B R T H place axis p solved diag
-  exact realizedPulse_installedAcceleration D raw z seed m ρ sf θ d ds ε δ C code strength weight
+  exact realizedPulse_installedAcceleration «D» raw z seed m ρ sf θ d ds ε δ C code strength weight
     graphCols graph₀ radii slopes rp up graphValid gap ordinaryRatio pulseRatio terminalRatio hf a
     c center s y v w hy place axis
 
@@ -414,21 +421,21 @@ The finite reference construction uses precisely four local modes. -/
 theorem exists_original_pulse_mainline (hn : nativeBasicRankThreshold ≤ n)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
     (U : M → Set M) (hU : ∀ x, U x ∈ 𝓝 x) (Nmin : Fin 2 → ℕ) :
-    ∃ hpos : 0<n, ∃ D : NativeInventory IM M n hpos,
-      (∀ c, tsupport (D.atlas.bump c : M → ℝ) ⊆ U c) ∧
+    ∃ hpos : 0<n, ∃ «D» : NativeInventory IM M n hpos,
+      (∀ c, tsupport («D».atlas.bump c : M → ℝ) ⊆ U c) ∧
       let hd : Module.finrank ℝ Model = n := finrank_euclideanSpace_fin
       let b := (Module.finBasis ℝ Model).reindex (finCongr hd)
-      let f₀ : D.Inputs → M → ℝ := fun _ _ => 0
+      let f₀ : «D».Inputs → M → ℝ := fun _ _ => 0
       ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
         (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
       ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
       ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := IM) bank ∧
       ∃ w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n),
-      ∃ t : Fin (Module.finrank ℝ (Incidence.FiniteJetParameters D.atlas D.Inputs)) → ℝ,
-        NativeRewrittenSeed D 35 Nmin f₀ t b old bank w ∧
-        NativeBasicSeed D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) b ∧
-        ∀ region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ), 0<volume region →
-          NativeMainlineFiber D Nmin f₀ t b g old bank w region (materialPulseLower 4) (materialPulseUpper 4) C := by
+      ∃ t : Fin (Module.finrank ℝ (Incidence.FiniteJetParameters «D».atlas «D».Inputs)) → ℝ,
+        NativeRewrittenSeed «D» 35 Nmin f₀ t b old bank w ∧
+        NativeBasicSeed «D» (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) b ∧
+        ∀ region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ), 0<volume region →
+          NativeMainlineFiber «D» Nmin f₀ t b g old bank w region (materialPulseLower 4) (materialPulseUpper 4) C := by
   exact exists_native_mainline hn finrank_euclideanSpace_fin g U hU Nmin (materialPulseLower 4) (materialPulseUpper 4)
     (materialPulseInterval 4).1
 
