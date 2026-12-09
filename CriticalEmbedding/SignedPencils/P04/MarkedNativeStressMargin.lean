@@ -57,13 +57,20 @@ theorem exists_smooth_native_marked_stress_ball {r : ℕ} (hr : 4 ≤ r)
   have h₀ := hworks o (Metric.mem_ball_self hρ)
   obtain ⟨_,hz,_,_,_,hs,_,_,_,_,ha,_,_,_⟩ := h₀
   let u := fun v : Raw => s.chart (1,c.angle (v,c.sectionPoint v))
-  have hu : ContinuousAt u o := s.chart.continuous.continuousAt.comp
-    (continuousAt_const.prodMk (ha.continuousAt.comp (continuousAt_id.prodMk hz.continuousAt)))
+  have hangle : ContinuousAt (fun v : Raw => c.angle (v,c.sectionPoint v)) o :=
+    ContinuousAt.comp (f := fun v : Raw => (v,c.sectionPoint v)) (g := c.angle)
+      ha.continuousAt (continuousAt_id.prodMk hz.continuousAt)
+  have hu : ContinuousAt u o :=
+    ContinuousAt.comp (f := fun v : Raw => ((1 : ℝ),c.angle (v,c.sectionPoint v))) (g := ⇑s.chart)
+      s.chart.continuous.continuousAt (continuousAt_const.prodMk hangle)
   let f := fun y : Raw × (S × ℝ) => c.stressValue j s.chart y.1 y.2.1 y.2.2
-  have hsrc : ContinuousAt (fun y : Raw × (S × ℝ) => u y.1) y₀ := hu.comp continuous_fst.continuousAt
+  have hsrc : ContinuousAt (fun y : Raw × (S × ℝ) => u y.1) y₀ :=
+    ContinuousAt.comp (f := (Prod.fst : Raw × (S × ℝ) → Raw)) (g := u)
+      hu (continuous_fst.continuousAt (x := y₀))
   have hf : ContinuousAt f y₀ :=
     (continuous_snd.comp continuous_snd).continuousAt.mul
-      ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hsrc).clm_apply hsrc).clm_apply
+      (((ContinuousAt.comp (f := fun y : Raw × (S × ℝ) => u y.1) (g := ⇑(ambientMixedAngularPencil j))
+        (ambientMixedAngularPencil j).continuous.continuousAt hsrc).clm_apply hsrc).clm_apply
         (continuous_fst.comp continuous_snd).continuousAt)
   have hpos : 0 < f y₀ := by
     change 0 < s.sign * mixedStressCovector j (u o) (u o) (s.stress:S)
