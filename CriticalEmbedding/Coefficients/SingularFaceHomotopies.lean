@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.OriginalIncidenceAvoidance
+import CriticalEmbedding.Coefficients.RelativeManifoldAvoidance
 import CriticalEmbedding.Coefficients.NativeSingularBoundaryFillings
 import CriticalEmbedding.Coefficients.SingularChartAvoidance
 
