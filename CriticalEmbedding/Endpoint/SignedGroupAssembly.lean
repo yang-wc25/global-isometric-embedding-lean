@@ -508,10 +508,10 @@ structure InstalledGroupFrames (a : InstalledPencilRows j C b B R) (hC : Functio
     (fun ν => (reframe (mark g).rightPair (frame g) ν).val) (β i))) = ⊤
 
 private theorem group_independent_after_equiv {A V K : Type*}
-    [AddCommGroup A] [Module ℝ A] [AddCommGroup V] [Module ℝ V]
+    [AddCommMonoid A] [Module ℝ A] [AddCommMonoid V] [Module ℝ V]
     (e : A ≃ₗ[ℝ] V) (f : K → A) (independent : LinearIndependent ℝ f) :
     LinearIndependent ℝ (fun i ↦ e (f i)) :=
-  independent.map' e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
+  independent.map_injOn e.toLinearMap e.injective.injOn
 
 private theorem installed_reframed_cubic (a : InstalledPencilRows j C b B R)
     (q : C.ker) (s : ℝ) (sheet : Set Cov) (β : I → Cov) (mask : I → ℝ)
@@ -566,12 +566,25 @@ private def normalizedFrames :
     Fin (installedGroupCount n) → (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 → ℝ) :=
   Classical.choose (Classical.choose_spec data).2
 
+private theorem normalizedMarks_independent :
+    LinearIndependent ℝ (fun i : Fin (installedGroupCount n) × Fin 96 ↦
+      ((normalizedMarks data) i.1).leftVector i.2) :=
+  (Classical.choose_spec data).1
+
+private theorem installed_group_left_independent
+    (v : Fin (installedGroupCount n) → SignedGroupMark W₀ C₀ (a.groupKernel q) s sheet β mask 96)
+    (independent : LinearIndependent ℝ (fun i : Fin (installedGroupCount n) × Fin 96 ↦
+      (v i.1).leftVector i.2)) :
+    LinearIndependent ℝ (fun i : Fin (installedGroupCount n) × Fin 96 ↦
+      a.groupKernel.symm ((v i.1).leftVector i.2)) :=
+  group_independent_after_equiv (A := (C₀).ker) (V := C.ker) (K := Fin (installedGroupCount n) × Fin 96)
+    a.groupKernel.symm (fun i ↦ (v i.1).leftVector i.2) independent
+
 private theorem normalizedMarks_left :
     LinearIndependent ℝ (fun i : Fin (installedGroupCount n) × Fin 96 ↦
       a.groupKernel.symm (((normalizedMarks data) i.1).leftVector i.2)) :=
-  group_independent_after_equiv a.groupKernel.symm
-    (fun i : Fin (installedGroupCount n) × Fin 96 ↦ ((normalizedMarks data) i.1).leftVector i.2)
-    (Classical.choose_spec data).1
+  installed_group_left_independent (a := a) (q := q) (s := s) (sheet := sheet) (β := β) (mask := mask)
+    (normalizedMarks data) (normalizedMarks_independent data)
 
 private theorem normalizedFrames_orthonormal (g : Fin (installedGroupCount n)) :
     Orthonormal ℝ (a.groupNormal hC ((normalizedMarks data) g).u ∘

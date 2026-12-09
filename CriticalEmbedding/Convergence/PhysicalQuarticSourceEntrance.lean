@@ -663,6 +663,162 @@ theorem exists_uniformWaveform_quarticSource (A : BufferedScalarAtlas ι n M)
       hμ hμ1 graph rows run.1.1
   exact ⟨analytic,fees,zero,threshold,amplitude,entry,source,by simpa only [grade] using table⟩
 
+/-- Read all source and step hypotheses from the performed installation at its own order. -/
+theorem exists_performed_waveform_quartic_source (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i w, |A.cutoff i w| ≤ 1) (g : Mt) :
+    ∃ L γ lowCap : ℝ, 0 < L ∧ 0 < γ ∧ 0 < lowCap ∧ lowCap ≤ 1 ∧
+    ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ lowCap → ∀ (first : TransferBlock) (nextGrade : ℕ) (returns : ℕ → ℕ),
+    let N := quarticFeedbackOrder nextGrade (returns 0)
+    ∃ firstCap : ℝ, 0 < firstCap ∧
+    ∀ (initial : ℕ → ℝ) (hi : ∀ r, 0 < initial r), initial 0 ≤ firstCap → ∀ B : ℕ → TransferBlock,
+    B 0 = first → (B 1).grade = nextGrade → (∀ r, (B r).grade ≤ (B (r+1)).grade) →
+    (∀ r, CorrectionSourceObservation A (B r) (quarticFeedbackOrder (B (r+1)).grade (returns r))) →
+    ∀ (J m : ℕ), N+1 ≤ J → ∀ (aux : Mt) (R : Y →L[ℝ] E d) (cb db C δ shapeTol gainPrice gainTol : ℝ)
+      (history : Labels → HistoryPrices) (sh : Labels → ShapePrices) (bg : Labels → TerminalBackground Ord X)
+      (rFinal a err oldWidth : ℝ) (fee : Labels → ℝ≥0) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+      (F P : ℕ → M → Y) (D : ℕ → Debit) (sl : ℕ → ℝ),
+    let μ := a*rFinal
+    let h₀ := physicalInitialAmplitude A B initial ρ hρ
+    UniformInstalledWaveform (W := «W») (T := T₁) (base := base) (S := mat) (Donor := Donor) (Copy := Copy)
+      A B initial ρ hρ hi g aux R cb db J q m C δ shapeTol gainPrice gainTol history sh bg rFinal a err oldWidth fee
+      c s hs F P D sl ∧ PerformedWaveformSource A F P (m+1) J s μ h₀ →
+    QuarticSourceEntrance A B initial ρ hρ hi returns g (F (m+1)) μ L γ c s hs := by
+  obtain ⟨L,γ,lowCap,hL,hγ,hLow,hOne,buy⟩ :=
+    exists_uniformWaveform_quarticSource (Donor:=Donor) (Copy:=Copy) (q:=q) (d:=d) T₁ base mat A hA g
+  refine ⟨L,γ,lowCap,hL,hγ,hLow,hOne,?_⟩
+  intro ρ hρ low first nextGrade returns N
+  obtain ⟨firstCap,hCap,prepare⟩ := buy ρ hρ low first nextGrade returns
+  refine ⟨firstCap,hCap,?_⟩
+  intro initial hi capped B same grade grow observe J m order aux R cb db C δ shapeTol gainPrice gainTol
+    hist shapeHist p rFinal a err oldWidth fee c s hs F P D sl μ h₀ performed
+  obtain ⟨run,source⟩ := performed
+  have steps (i : ℕ) (inside : i < m+1) : F (i+1) = F i+((s : ℝ)*sl i) • P i := by
+    obtain ⟨I,_,_,difference,applied,_⟩ := run.2.1
+    have step := applied i inside
+    rw [difference] at step
+    exact (sub_eq_iff_eq_add.mp step).trans (add_comm _ _)
+  have jet : NativeSourcePositiveJets A (F 0) μ h₀ (N+2) s :=
+    fun j z t small y hy k hk top ↦ source.initial_jets j z t small y hy k hk (by omega)
+  exact prepare initial hi capped B same grade grow observe J m order aux R cb db C δ shapeTol gainPrice gainTol
+    hist shapeHist p rFinal a err oldWidth fee c s hs F P D sl source.amplitude_pos source.amplitude_le_one steps
+    source.initial_smooth source.increment_smooth jet run
+
+#print axioms exists_performed_waveform_quartic_source
+
+variable {Harm Channel Leaves Pulses : Type*} [Fintype Leaves] [Fintype Pulses]
+
+/-- Prepay the first quartic cap, then perform the actual late background waveform
+on the finite exit cap. Its terminal slope price precedes the common amplitude. -/
+theorem exists_late_quartic_source_with_slope_jets (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i w, |A.cutoff i w| ≤ 1) (g aux : Mt) :
+    ∃ L γ lowCap : ℝ, 0 < L ∧ 0 < γ ∧ 0 < lowCap ∧ lowCap ≤ 1 ∧
+    ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ lowCap → ∀ (first : TransferBlock) (nextGrade : ℕ) (returns : ℕ → ℕ),
+    let N := quarticFeedbackOrder nextGrade (returns 0)
+    ∃ firstCap : ℝ, 0 < firstCap ∧ ∀ (initial : ℕ → ℝ) (hi : ∀ r, 0 < initial r), initial 0 ≤ firstCap →
+    ∀ B : PhysicalTransferBlocks A, B.block 0 = first → (B.block 1).grade = nextGrade →
+    (∀ r, (B.block r).grade ≤ (B.block (r+1)).grade) →
+    (∀ r, CorrectionSourceObservation A (B.block r) ((B.block (r+1)).grade+3+(2+3*returns r))) →
+    let b := B.block
+    let cap := finiteExitCap A B initial ρ hρ
+    let capPos := fun r ↦ (finiteExitCap_spec A B (fun _ ↦ 0) ⟨1,zero_lt_one⟩ le_rfl initial hi ρ hρ r).1
+    let h := installedQuarticAmplitude A B initial ρ hρ
+    let J := N+1
+    ∀ (R : Y →L[ℝ] E d) (cb db : ℝ), 0 < cb → 0 < db → ∀ (m : ℕ) (shapeTol gainPrice gainTol : ℝ),
+    0 < shapeTol → 0 < gainTol →
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨aux.toRiemannianMetric⟩
+    let dist := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    ∃ C : ℝ, 1 ≤ C ∧ gainPrice/C ≤ gainTol ∧
+    ∀ (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices), ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧
+    ∀ (pulse : Pulses → FinitePulseMaterial n) (other : ℝ), ∃ K : ℝ, 0 < K ∧ other ≤ K ∧
+    ∃ τ : ℝ, 0 < τ ∧ τ ≤ 1 ∧ τ ≤ δ ∧
+    let d := (h/4)/(((m : ℝ)+1)*(max 1 K)^m*(1+2*(m : ℝ)))
+    ∃ t : Fin m → ℝ, (∀ i, 0 < t i ∧ t i ≤ 1 ∧ t i ≤ d*(tailRatio τ t i)^2) ∧
+    let rFinal := totalRatio τ t
+    0 < rFinal ∧ ∀ (p : Labels → TerminalBackground Ord X) (anchorFee : Labels → ℝ≥0)
+      (strong : Leaves → StrongPositionMaterial n Harm Channel),
+    ∃ jetPrice : ℝ, 0 ≤ jetPrice ∧ ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ r₀ : Scale, (r₀ : ℝ) ≤ 1 →
+    ∃ (width : Fin m → Scale) (s : Scale) (hs : (s : ℝ) ≤ 1),
+      (∀ i, (width i : ℝ) = (r₀ : ℝ)*prefixRatio t i) ∧ (s : ℝ) = (r₀ : ℝ)*rFinal ∧
+      ∀ (hn : 7 ≤ n) (g' : Mt) (b₀ : M → E (2*n+1)) (δgraph : ℝ)
+        (f fRef u : M → E (2*n-1)) (debit : Debit) (Cs sprayAmplitude ηs : ℝ),
+      PhysicalSpraySource hn g g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs →
+      RealizedSprayNativeClass A g' debit fRef u (initialCriticalGraph hn δgraph u b₀) (a*rFinal) h (J+1) s →
+      ∀ (c : ι → X) (F P : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (e : ℕ → ℝ≥0),
+        F 0 = initialCriticalGraph hn δgraph u b₀ → (∀ i < m+1, slope i = a*fullTerminalRatio τ t i) →
+        (∀ i < m+1, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
+        (∀ i < m+1, ContMDiff IM IY ∞ (P i)) →
+        (∀ i < m+1, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+        (∀ x v w, (∑ i ∈ Finset.range (m+1), D i x v w) = debit x v w) →
+        Reference.Draft.heightMargins (R ∘ F 0) dist cb db →
+        (e 0 : ℝ) ≤ d*rFinal^2 → (∀ i : Fin m, (e (i.val+1) : ℝ) ≤ K*((e i.val : ℝ)+t i+slope i.val)) →
+        (∀ i : Fin m, ∀ j, ∀ z ∈ A.observationSet c s j,
+          (∃ (l : Pulses) (oldWidth : Scale), (oldWidth : ℝ) = (r₀ : ℝ)*stagePrecedingRatio t i ∧
+            Nonempty (FinitePulseChart (pulse l) J F D slope i.val (A.chart j) (c j) s (width i) oldWidth z
+              (a/(r₀ : ℝ)) (e i.val))) ∨
+          Nonempty (NativeStageMetricWindow (b 0).grade F D slope i.val (A.chart j) (c j) s (width i) z
+            (other*((e i.val : ℝ)+t i+slope i.val))) ∧
+          StrongPositionObservation strong J (F i.val) (F (i.val+1)) (slope i.val) (A.chart j) (c j) s z) →
+        (∀ j, ∀ z ∈ A.observationSet c s j, ∃ l, Nonempty
+          (AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) (T₁ l) ((p l).install (base l) rFinal)
+            (terminalMaterialWithBackground (mat l) (p l) rFinal) (hist l) (shapeHist l)
+            J q m C a (anchorFee l) (e m) ((r₀ : ℝ)*(∏ i, t i)) F D slope (A.chart j) (c j) z s)) →
+        (UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (W:=«W») (T:=T₁) (base:=base) (S:=mat)
+          A b cap ρ hρ capPos g aux R cb db J q m C δ shapeTol gainPrice gainTol
+          hist shapeHist p rFinal a (e m) ((r₀ : ℝ)*(∏ i, t i)) anchorFee c s hs F P D slope ∧
+          PerformedWaveformSource A F P (m+1) J s (a*rFinal) h) ∧
+        TerminalReferenceSlopeJets A c s (F (m+1)) (a*rFinal) J jetPrice ∧
+        QuarticSourceEntrance A b cap ρ hρ capPos returns g (F (m+1)) (a*rFinal) L γ c s hs := by
+  classical
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨aux.toRiemannianMetric⟩
+  obtain ⟨L,γ,lowCap,hL,hγ,hLow,hOne,buy⟩ :=
+    exists_performed_waveform_quartic_source (Donor:=Donor) (Copy:=Copy) (q:=q) (d:=d) T₁ base mat A hA g
+  refine ⟨L,γ,lowCap,hL,hγ,hLow,hOne,?_⟩
+  intro ρ hρ low first nextGrade returns N
+  obtain ⟨firstCap,hFirst,source⟩ := buy ρ hρ low first nextGrade returns
+  refine ⟨firstCap,hFirst,?_⟩
+  intro initial hi firstSmall B same grade grow observed b cap capPos h J R cb db hcb hdb m
+    shapeTol gainPrice gainTol hshape hgain
+  have legacy (r : ℕ) : (B.block (r+1)).grade+3+(2+3*returns r) =
+      quarticFeedbackOrder (B.block (r+1)).grade (returns r) := by unfold quarticFeedbackOrder; omega
+  have obs (r : ℕ) : CorrectionSourceObservation A (b r) (quarticFeedbackOrder (b (r+1)).grade (returns r)) :=
+    by simpa only [legacy r] using observed r
+  have capSmall : cap 0 ≤ firstCap := ((finiteExitCap_le_uniform A B initial ρ hρ 0).trans
+    (min_le_left _ _)).trans firstSmall
+  have high : nextGrade ≤ N := by dsimp only [N,quarticFeedbackOrder]; omega
+  have enough : (b 1).grade ≤ J := grade.trans_le (high.trans (Nat.le_succ _))
+  have two : 2 ≤ J := by dsimp only [J,N,quarticFeedbackOrder]; omega
+  let actual := exists_late_background_waveform_source_with_slope_jets
+    (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel) (Leaves:=Leaves) (Pulses:=Pulses)
+    g aux A b cap ρ hρ capPos R cb db hcb hdb T₁ base mat J q m two
+    ((grow 0).trans (Nat.le_succ _)) ((grow 0).trans enough) enough shapeTol gainPrice gainTol hshape hgain
+  obtain ⟨C,hC,gain,background⟩ := actual
+  refine ⟨C,hC,gain,?_⟩
+  intro hist shapeHist
+  obtain ⟨δ,hδ,unitδ,stages⟩ := background hist shapeHist
+  refine ⟨δ,hδ,unitδ,?_⟩
+  intro pulse other
+  obtain ⟨K,hK,above,τ,hτ,unitτ,smallτ,t,ratios,positive,late⟩ := stages pulse other
+  refine ⟨K,hK,above,τ,hτ,unitτ,smallτ,?_⟩
+  intro epsilon
+  refine ⟨t,ratios,?_⟩
+  intro rFinal
+  refine ⟨positive,?_⟩
+  intro p fee strong
+  obtain ⟨jetPrice,hJet,a₀,ha₀,purchase⟩ := late p fee strong
+  refine ⟨jetPrice,hJet,a₀,ha₀,?_⟩
+  intro a ha bound r₀ unit
+  obtain ⟨width,s,hs,widths,finalWidth,build⟩ := purchase a ha bound r₀ unit
+  refine ⟨width,s,hs,widths,finalWidth,?_⟩
+  intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+    start strengths step smooth tensors split height e₀ recur earlier last
+  obtain ⟨performed,terminalJets⟩ := build hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native
+    c F P D slope e start strengths step smooth tensors split height e₀ recur earlier last
+  refine ⟨performed,terminalJets,?_⟩
+  exact source cap capPos capSmall b same grade grow obs J m le_rfl aux R cb db C δ shapeTol gainPrice gainTol
+    hist shapeHist p rFinal a (e m) ((r₀ : ℝ)*(∏ i, t i)) fee c s hs F P D slope performed
+
+#print axioms exists_late_quartic_source_with_slope_jets
+
 /-- The terminal receipt and the high reference table belong to the same finite
 history. All row and inverse prices are chosen before its common amplitude and
 last chart. Numerical bounds on the material apply on the translated patch

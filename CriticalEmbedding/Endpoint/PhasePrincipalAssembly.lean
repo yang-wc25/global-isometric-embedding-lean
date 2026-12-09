@@ -500,6 +500,22 @@ def sampledSecondSites (φ : (Fin S.count ⊕ J) → X → ℝ) («λ₀» : (Fi
     (e : OpenPartialHomeomorph M X) (domain : Set X) (sites : Finset (Fin S.count ⊕ J)) (budget : ℕ) :=
   integerPatchActive sites budget {t : X × X × X | t.1 ∈ domain} (sampledSecondTable S μ pick G w φ «λ₀» e)
 
+private theorem sampledSecondTable_phaseOn
+    (φ : (Fin S.count ⊕ J) → X → ℝ) (width : (Fin S.count ⊕ J) → ℝ)
+    (e : OpenPartialHomeomorph M X) (t : X × X × X) :
+    PhaseTableOn 2 (sampledSecondTable S μ pick G w φ width e t) := by
+  let W := S.weightField μ pick G w
+  let T : WeightCarrierTable W := WeightCarrierTable.integer W
+    (fun i ↦ Finsupp.single (Sum.inl i : Fin S.count ⊕ J) (1 : ℤ)) φ width
+  let P : PhysicalPhaseLabels (Fin S.count) J W 1 := S.oldPhaseLabels μ pick G w
+  let K : LiftedWeightCarriers T ((Fin S.count ⊕ J) →₀ ℤ) :=
+    sampledIntegerLift S μ pick G w φ width
+  have pk : K.oldFine.label = P.label := sampledIntegerLift_labels S μ pick G w φ width
+  change PhaseTableOn 2 (-(physicalGramCoefficients K K e t.1 t.2.1 t.2.2))
+  exact (physicalGram_phaseTable (O := Fin S.count) (J := J) (n := n) (M := M)
+    (A := W) (B := W) (T := T) (U := T) (a := 1) (b := 1)
+    P P K K pk pk e t.1 t.2.1 t.2.2).neg
+
 /-- Full physical second forcing, less each of the chosen nonzero
 principal symbols at its rephased primitive carrier. The actual target,
 selected primary, repeated returns and original positions all remain in
@@ -531,6 +547,20 @@ private theorem phaseAverage_second_sub_principal {W : QuarticWeight n M} {a : �
     (fun d ↦ quarticPacketComponent e u v (inducedMetric (I := IM) (P.rephase d).field) y)) - principal) = _
   rw [map_sub,map_sub,quarticPhaseAverage_const,gram,principalMean,sub_zero]
 
+private theorem sampledPhaseAverage_second_sub
+    (T : Demand) (e : OpenPartialHomeomorph M X) (u v y : X)
+    (principal : QuarticPhaseGrid (Fin S.count) J → ℝ)
+    (neutral : quarticPhaseAverage (Fin S.count) J principal = 0) :
+    quarticPhaseAverage (Fin S.count) J (fun d ↦
+      quarticPacketComponent e u v
+        (quarticSecondForcing T ((S.oldPhaseLabels (J := J) μ pick G w).rephase d)) y
+      - principal d) = quarticPacketComponent e u v T.val y
+        - ∑ j, (S.positions μ pick G).chartMean e j y u v :=
+  phaseAverage_second_sub_principal (O := Fin S.count) (J := J)
+    (n := n) (M := M) (W := S.weightField μ pick G w) (a := 1)
+    (S.oldPhaseLabels μ pick G w) T e u v y principal _
+    (selected_primary_phase_diagonal (J := J) S μ pick G w e y u v) neutral
+
 /-- Every principal is selected from a nonzero folded coefficient of
 this very primary Gram. Exact finite averaging removes those principal
 terms and retains the Hermitian diagonal, with its original minus sign. -/
@@ -543,18 +573,15 @@ theorem sampled_second_principal_neutral (T : Demand) (e : OpenPartialHomeomorph
     quarticPhaseAverage (Fin S.count) J (selectedPhasePrincipalRow S μ pick G w T e
       (fun j ↦ (pieces j).val) φ «λ₀» principal u v y) =
     quarticPacketComponent e u v T.val y - ∑ j, (S.positions μ pick G).chartMean e j y u v := by
-  let P := S.oldPhaseLabels (J := J) μ pick G w
-  let K := sampledIntegerLift S μ pick G w originalPhase originalWidth
-  have pk := sampledIntegerLift_labels S μ pick G w originalPhase originalWidth
-  have degree (t : X × X × X) : PhaseTableOn 2 (sampledSecondTable S μ pick G w originalPhase originalWidth e t) :=
-    (physicalGram_phaseTable P P K K pk pk e t.1 t.2.1 t.2.2).neg
-  have hprin := selected_principal_phase_average sites {t : X × X × X | t.1 ∈ domain}
-    (sampledSecondTable S μ pick G w originalPhase originalWidth e) (show 2 ≤ 4 by decide)
-    (fun t _ ↦ degree t) pieces φ «λ₀» y (fun j ↦ principal j u v y)
-  have diagonal := selected_primary_phase_diagonal (J := J) S μ pick G w e y u v
-  exact phaseAverage_second_sub_principal P T e u v y
-    (fun d ↦ ∑ j, (phasePrincipalCarrier d (pieces j).val (φ j) («λ₀» j) y * principal j u v y).re)
-    (∑ j, (S.positions μ pick G).chartMean e j y u v) diagonal hprin
+  unfold selectedPhasePrincipalRow
+  apply sampledPhaseAverage_second_sub (J := J) S μ pick G w T e u v y
+    (fun d ↦ ∑ i, (phasePrincipalCarrier d (pieces i).val (φ i) («λ₀» i) y * principal i u v y).re)
+  exact selected_principal_phase_average
+    (O := Fin S.count) (J := J) (Z := X × X × X) (N := N) (n := n)
+    (order := 2) (budget := budget) sites {t : X × X × X | t.1 ∈ domain}
+    (sampledSecondTable S μ pick G w originalPhase originalWidth e) (by decide)
+    (fun t _ ↦ sampledSecondTable_phaseOn S μ pick G w originalPhase originalWidth e t)
+    pieces φ «λ₀» y (fun i ↦ principal i u v y)
 
 variable {m : ℕ} (A : GlobalPrimaryObservations Γ ι Θ n M m)
 
@@ -618,22 +645,21 @@ theorem mixed_sampled_second_principal_neutral (target : Demand) (chart : ι →
         quarticPacketComponent (chart b) u v target.val z - ∑ j, (S.positions μ pick G).chartMean (chart b) j z u v := by
   intro D P test
   let tab := sampledSecondTable S μ pick G w old width (chart b)
-  let K₀ := sampledIntegerLift S μ pick G w old width
-  have pk := sampledIntegerLift_labels S μ pick G w old width
-  have degree (t : X × X × X) : PhaseTableOn 2 (tab t) :=
-    (physicalGram_phaseTable P P K₀ K₀ pk pk (chart b) t.1 t.2.1 t.2.2).neg
-  obtain ⟨atZero,neutral⟩ := mixed_component_principals_phase_mean sites {t : X × X × X | t.1 ∈ dom}
-    tab (fun t _ ↦ degree t) (show 2 ≤ 4 by decide) W selected stress chart L m μ₀ h C K T₀ δ value error b u v z
+  obtain ⟨atZero,neutral⟩ := mixed_component_principals_phase_mean
+    (O := Fin S.count) (J := J) (Z := X × X × X) (n := n) (M := M)
+    (ι := ι) (H := H) (F := F') (q := q) (N := N) (budget := budget) (order := 2)
+    sites {t : X × X × X | t.1 ∈ dom} tab
+    (fun t _ ↦ sampledSecondTable_phaseOn S μ pick G w old width (chart b) t)
+    (by decide) W selected stress chart L m μ₀ h C K T₀ δ value error b u v z
   constructor
   · dsimp only [test]
-    rw [P.rephase_zero]
-    exact congrArg (fun s ↦ quarticPacketComponent (chart b) u v (quarticSecondForcing target (S.weightField μ pick G w)) z - s)
-      (Finset.sum_congr rfl (fun j _ ↦ atZero j))
-  · have diagonal := selected_primary_phase_diagonal (J := J) S μ pick G w (chart b) z u v
-    exact phaseAverage_second_sub_principal P target (chart b) u v z
-      (fun d ↦ ∑ j, (observedIntegerCarrier (chart (W j).source) (chart b) (W j).domain
-        (phasePrincipalCarrier d (W j).label (W j).phase (W j).wavelength) z * D.principal b j u v z).re)
-      (∑ j, (S.positions μ pick G).chartMean (chart b) j z u v) diagonal neutral
+    exact congrArg₂ (fun x y : ℝ ↦ x - y)
+      (congrArg (fun weight : QuarticWeight n M ↦
+        quarticPacketComponent (chart b) u v (quarticSecondForcing target weight) z) P.rephase_zero)
+      (Finset.sum_congr rfl (fun i _ ↦ atZero i))
+  · exact sampledPhaseAverage_second_sub (J := J) S μ pick G w target (chart b) u v z
+      (fun d ↦ ∑ i, (observedIntegerCarrier (chart (W i).source) (chart b) (W i).domain
+        (phasePrincipalCarrier d (W i).label (W i).phase (W i).wavelength) z * D.principal b i u v z).re) neutral
 
 end MixedPrimary
 

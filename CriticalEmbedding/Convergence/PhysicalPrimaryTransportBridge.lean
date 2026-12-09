@@ -3963,6 +3963,106 @@ theorem exists_transported_pivot_joint_projection {ι P₀ : Type*} [Fintype ι]
   exact ForcingJet.congr opU (singleton_subset_iff.mpr xU) original
     (fun y hy => joint shape geo.immersion geo.normal forward.realField y (uO hy) u w)
 
+open GlobalEmbedding.Upgrade NewBatch01 Coefficients.Continuation Metric in
+/-- On the elected ordinary sheet one fixed minor serves the full angular
+body. The finite transport denominators are separated first at its marked
+surd and then on a single neighborhood, before the affine scale is set. -/
+theorem exists_marked_cell_transport_window {r : ℕ} {P K₁ : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup K₁] [NormedSpace ℝ K₁] [FiniteDimensional ℝ K₁]
+    (D : NormalMeanChart S k F e μ) (x₀ : E n) (hx : x₀∈D.domain)
+    (s : NativeCubicCenter r D.stress (D.metric x₀) e₀.toBasis (D.row x₀) (fderiv ℝ D.row x₀) P K₁ κ₀)
+    (c : NativeMarkedCell r (E n) P (E n) S (E k) (Fin n)) (opened : IsOpen c.guard)
+    (smooth : c.smoothOnGuard) {law : Measure (NativeMarkSource r c.d)} {support : Set (NativeMarkSource r c.d)}
+    (works : c.works D.stress (D.metric x₀) e₀.toBasis s law support (D.nativeChartJet x₀))
+    (basis : Module.Basis κ ℝ (D.row x₀).ker) (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
+    (order : ℕ) :
+    let inc := D.nativeCellPoint c
+    let ξ := fun p => s.chart (1,c.angle (inc p))
+    let o := (x₀,c.sectionPoint (D.nativeChartJet x₀))
+    ∃ graph : KernelAtlasChart D.row (D.row x₀).ker x₀, graph.domain⊆D.domain ∧ ∃ rank : ℕ, rank+2=n ∧
+    ∃ (probe : Matrix (Fin rank) κ ℂ) (cols : Matrix (Fin n) (Fin rank) ℂ)
+      (U : Set (E n × NativeMarkSource r c.d)), IsOpen U ∧ o∈U ∧
+      (∀ p∈U, let a := inc p
+        let pair := nativePhysicalPair D.stress (D.metric p.1) e₀.toBasis (D.row p.1) (fderiv ℝ D.row p.1)
+          (ξ p) (c.right a) (c.left a)
+        let Z := sqrtWeightedColumns (phaseImaginaryWeight (c.hessian a)) pair.1
+        let rows := nativeGraphRows D graph basis p.1
+        p.1∈graph.domain ∧ a∈c.guard ∧
+        NativePhysicalSampleAt D.stress (D.metric p.1) e₀.toBasis (D.row p.1) (fderiv ℝ D.row p.1)
+          (ξ p) (c.right a) (c.left a) (c.hessian a) ∧
+        Module.finrank ℝ (mixedStressPencil D.stress (D.row p.1) (ξ p)).ker=2 ∧
+        (probe*(Complex.I • physicalKernelSymbol D.stress rows (ξ p) p.1)*cols).det≠0 ∧
+        ∀ u≤3*order+n, ∀ v≤3*order+n, ((u:ℝ)+1)*spectralPlus (gramCross Z) (gramDet Z)+
+          ((v:ℝ)+1)*spectralMinus (gramCross Z) (gramDet Z)≠0) ∧
+      ∀ body : Set (NativeMarkSource r c.d), IsCompact body → ∃ ε>0, ∃ a₀>0,
+        ∀ x∈ball x₀ ε, ∀ a∈Ioc (0:ℝ) a₀, MapsTo (fun θ => (x,c.sectionPoint (D.nativeChartJet x)+a • θ)) body U := by
+  classical
+  intro inc ξ o
+  let field := markedCellAngularField D e₀.toBasis x₀ hx s c opened smooth works
+  obtain ⟨graph,inD⟩ := exists_native_kernel_graph D x₀ hx
+  let dom := field.guard ∩ Prod.fst ⁻¹' graph.domain
+  have opDom : IsOpen dom := field.isOpen_guard.inter (graph.isOpen_domain.preimage continuous_fst)
+  have hDom : o∈dom := ⟨field.anchor,graph.center_mem⟩
+  obtain ⟨hw,sectionReg,_,_,_,_,surd,_,_,_,_,onGuard,onSheet,_⟩ := works
+  have cell {p} (hp : p∈dom) : inc p∈c.guard := hp.1.2
+  have ordinary (p) (hp : p∈dom) : Module.finrank ℝ (mixedStressPencil D.stress (D.row p.1) (ξ p)).ker=2 := by
+    obtain ⟨hit,_,sheet⟩ := onSheet (inc p) (cell hp)
+    exact ((sheet _ hit).2 rfl).1
+  obtain ⟨rankEq,probe,cols,W,opW,oW,wD,pivot,_,_⟩ := exists_ordinary_material_pivot D graph basis inD balance
+    dom opDom Prod.fst ξ contDiffOn_fst (fun _ hp => hp.2) (field.face.mono inter_subset_left)
+    field.right field.left field.hessian (fun p hp => field.physical p hp.1) ordinary o hDom
+  let rate := fun t : (E n × ((S →L[ℝ] E k) × (E n →L[ℝ] S →L[ℝ] E k))) × NativeMarkSource r c.d =>
+    nativePhysicalRatio D.stress (D.metric x₀) e₀.toBasis t.1.2.1 t.1.2.2
+      (s.chart (1,c.angle t)) (c.right t) (c.left t) (c.hessian t)
+  let rr := fun p => rate (inc p)
+  have regInc := (D.nativeCellPoint_smooth c).contDiffAt
+    ((D.openDomain.preimage continuous_fst).mem_nhds (show o.1∈D.domain from hx))
+  have rrCont : ContinuousAt rr o := ((onGuard (inc o) hw).2.comp o regInc).continuousAt
+  have irr : Irrational (rr o) := surd.symm ▸ quadraticSurd_irrational c.surd
+  let rat := fun q : Fin (3*order+n+1) × Fin (3*order+n+1) => ((q.2.val:ℝ)+1)/((q.1.val:ℝ)+1)
+  have avoid : rr o∉range rat := by
+    rintro ⟨⟨u,v⟩,eq⟩
+    apply irr
+    refine ⟨((v.val:ℚ)+1)/((u.val:ℚ)+1),?_⟩
+    push_cast
+    exact eq
+  have near : W ∩ rr ⁻¹' (range rat)ᶜ ∈ 𝓝 o :=
+    inter_mem (opW.mem_nhds oW) (rrCont.preimage_mem_nhds ((finite_range rat).isClosed.isOpen_compl.mem_nhds avoid))
+  obtain ⟨δ,δpos,hit⟩ := Metric.mem_nhds_iff.mp near
+  refine ⟨graph,inD,_,rankEq,probe,cols,ball o δ,isOpen_ball,mem_ball_self δpos,?_,?_⟩
+  · intro p hp a pair Z rows
+    have wp := (hit hp).1
+    have dp := wD wp
+    have hZ := field.physical p dp.1
+    refine ⟨dp.2,cell dp,hZ,ordinary p dp,pivot p wp,?_⟩
+    have ratio : rr p=spectralRatio (gramCross Z) (gramDet Z) :=
+      native_ground_ratio_metric D.stress (D.row p.1) (D.onto p.1 (inD dp.2)) (D.metric x₀) (D.metric p.1)
+        (D.positive x₀ hx) (D.positive p.1 (inD dp.2)) e₀.toBasis _ _ _ _ hZ.1 _
+    have pos : (twoColumnGram Z).PosDef := by
+      rw [show twoColumnGram Z=phaseRowGram pair.1 pair.2 from sqrtWeightedColumns_gram_eq_phaseRowGram
+        (c.hessian a) pair.1 pair.2 hZ.2.2.1 hZ.2.2.2.1 hZ.2.2.2.2.1.posSemidef]
+      exact hZ.2.2.2.2.2.2.1
+    intro u hu v hv cancel
+    have neg := (signed_gram_eigenvalues Z pos).2.1
+    apply (hit hp).2
+    refine ⟨(⟨u,by omega⟩,⟨v,by omega⟩),?_⟩
+    rw [ratio]
+    change ((v:ℝ)+1)/((u:ℝ)+1)=spectralPlus (gramCross Z) (gramDet Z)/|spectralMinus (gramCross Z) (gramDet Z)|
+    rw [abs_of_neg neg]
+    apply (div_eq_div_iff (by positivity) (neg_ne_zero.mpr neg.ne)).mpr
+    nlinarith only [cancel]
+  · intro body compact
+    obtain ⟨a₀,ap,tube⟩ := exists_native_affine_body_scale body compact o δ δpos
+    have jetCont := (D.nativeChartJet_smooth.contDiffAt (D.openDomain.mem_nhds hx)).continuousAt
+    have rawCont := sectionReg.continuousAt.comp jetCont
+    have nearX : ∀ᶠ x in 𝓝 x₀, x∈ball x₀ (δ/4) ∧ c.sectionPoint (D.nativeChartJet x)∈ball o.2 (δ/4) :=
+      (ball_mem_nhds _ (by positivity)).and (rawCont.preimage_mem_nhds (ball_mem_nhds _ (by positivity)))
+    obtain ⟨ε,ep,small⟩ := Metric.mem_nhds_iff.mp nearX
+    exact ⟨ε,ep,a₀,ap,fun x hx a ha => tube x (small hx).1 _ (small hx).2 a ha.1 ha.2⟩
+
+#print axioms exists_marked_cell_transport_window
+
 end OrdinaryPivot
 
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
