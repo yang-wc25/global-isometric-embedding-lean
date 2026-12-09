@@ -9592,6 +9592,79 @@ private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     ⟨rows,rfl,rfl,rfl⟩
   And.intro seed (And.intro spatial (And.intro forcing original))
 
+/-- The smooth position in the original normal frame realizes the part of the
+forcing left by the funded angular columns. All derivatives are taken on the
+same open window as those columns. -/
+private theorem native_spatial_remainder_normal_position
+    (W : Set Model) (opened : IsOpen W) (inside : W ⊆ N.domain)
+    (H : Model → StrongDual ℝ Fibre) (smoothH : ContDiffOn ℝ ∞ H W)
+    (recovered : ∀ x ∈ W, ∀ q : Fibre,
+      metricRowCoefficient (N.metric x) (N.row x) (N.forcing x - H x) (N.row x q) +
+        H x q = N.forcing x q) :
+    let rem := fun x => N.forcing x - H x
+    let coeff := fun x => (-1/2 : ℝ) • metricRowCoefficient (N.metric x) (N.row x) (rem x)
+    let position := fun x => N.frame x ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E k)).symm (coeff x))
+    let Fc := Fbar ∘ (ep.symm : Model → M)
+    ContDiffOn ℝ ∞ coeff W ∧ ContDiffOn ℝ ∞ position W ∧
+    (∀ x ∈ W, position x ∈ (LinearMap.range (fderiv ℝ Fc x).toLinearMap)ᗮ) ∧
+    (∀ K : Set Model, IsCompact K → K ⊆ W → ∀ J : ℕ, ∃ P ≥ (0 : ℝ),
+      ∀ j ≤ J, ∀ x ∈ K, ‖iteratedFDeriv ℝ j position x‖ ≤ P ∧
+        ‖iteratedFDeriv ℝ j (fderiv ℝ position) x‖ ≤ P) ∧
+    ∀ x ∈ W, ContDiffAt ℝ 2 Fc x → ∀ u v : Model,
+      let q := N.stress.symm (symmetricSquareProduct Model u v)
+      scale⁻¹ * (inner ℝ (fderiv ℝ Fc x u) (fderiv ℝ position x v) +
+        inner ℝ (fderiv ℝ position x u) (fderiv ℝ Fc x v)) + H x q = N.forcing x q := by
+  intro rem coeff position Fc
+  have smoothRem : ContDiffOn ℝ ∞ rem W := (N.forcingSmooth.mono inside).sub smoothH
+  have right : ContDiffOn ℝ ∞ (fun x => metricRowRightInverse (N.metric x) (N.row x)) N.domain :=
+    (contMDiffOn_metricRowRightInverse N.metric N.row N.metricSmooth.contMDiffOn N.rowSmooth.contMDiffOn
+      N.positive N.onto).contDiffOn
+  have sc : ContDiffOn ℝ ∞ coeff W := (smoothRem.clm_comp (right.mono inside)).const_smul (-1/2 : ℝ)
+  let sharp := (InnerProductSpace.toDual ℝ (CriticalEmbedding.E k)).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have sp : ContDiffOn ℝ ∞ position W :=
+    (N.frameSmooth.mono inside).clm_apply (sharp.contDiff.comp_contDiffOn sc)
+  have normal (x : Model) (hx : x ∈ W) :
+      position x ∈ (LinearMap.range (fderiv ℝ Fc x).toLinearMap)ᗮ := N.normal x (inside hx) _
+  refine ⟨sc,sp,normal,?_,?_⟩
+  · intro K compact sub J
+    obtain ⟨P,hP,paid⟩ := CriticalEmbedding.Convergence.exists_compact_coefficient_jet_price
+      (fun _ : Unit => K) (fun _ => compact) (fun _ => position)
+      (fun _ x hx => sp.contDiffAt (opened.mem_nhds (sub hx))) 0 (J+1)
+    refine ⟨P,hP,?_⟩
+    intro j hj x hx
+    constructor
+    · simpa only [Nat.add_zero] using paid () j (by omega) x hx
+    · rw [norm_iteratedFDeriv_fderiv]
+      simpa only [Nat.add_zero] using paid () (j+1) (by omega) x hx
+  · intro x hx regular u v q
+    let B2 := fderiv ℝ (fderiv ℝ Fc) x u v
+    let II := (LinearMap.range (fderiv ℝ Fc x).toLinearMap)ᗮ.starProjection B2
+    have nearNormal : ∀ᶠ z in 𝓝 x, position z ∈ (LinearMap.range (fderiv ℝ Fc z).toLinearMap)ᗮ := by
+      filter_upwards [opened.mem_nhds hx] with z hz
+      exact normal z hz
+    have mixed := CriticalEmbedding.Installation.NormalStrain.mixed_terms_hessian Fc position x u v
+      regular ((sp.contDiffAt (opened.mem_nhds hx)).differentiableAt (by simp)) nearNormal
+    have swap : inner ℝ B2 (position x) = inner ℝ II (position x) := by
+      have eq := Submodule.starProjection_inner_eq_zero B2 (position x) (normal x hx)
+      rwa [inner_sub_left,sub_eq_zero] at eq
+    have pair : inner ℝ II (position x) = coeff x ((N.frame x).adjoint II) := by
+      calc
+        _ = inner ℝ ((N.frame x).adjoint II) ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E k)).symm (coeff x)) :=
+          ((N.frame x).adjoint_inner_left _ II).symm
+        _ = _ := (real_inner_comm _ _).trans InnerProductSpace.toDual_symm_apply
+    have shape : N.row x q = scale⁻¹ • (N.frame x).adjoint II := N.shape x (inside hx) u v
+    have scaled : scale⁻¹ * inner ℝ II (position x) = coeff x (N.row x q) := by
+      rw [shape,map_smul,smul_eq_mul,pair]
+    calc
+      _ = (-2 : ℝ) * (scale⁻¹ * inner ℝ II (position x)) + H x q := by
+        rw [mixed, show inner ℝ (fderiv ℝ (fderiv ℝ Fc) x u v) (position x) = _ from swap]
+        ring
+      _ = (-2 : ℝ) * coeff x (N.row x q) + H x q := by rw [scaled]
+      _ = metricRowCoefficient (N.metric x) (N.row x) (rem x) (N.row x q) + H x q := by
+        simp only [coeff,ContinuousLinearMap.smul_apply,smul_eq_mul]
+        ring
+      _ = _ := recovered x hx q
+
 end AngularEnergy
 
 private abbrev native_prepaid_template_columns
@@ -9863,7 +9936,14 @@ private abbrev native_prepaid_template_columns
     (And.intro initial.2.2.2.1 initial.2.2.2.2.1))
   let supported := And.intro fund (And.intro opened (And.intro centerIn (And.intro subWindow
     (And.intro activeSquares (And.intro full correction)))))
-  And.intro initial.1 (And.intro original (And.intro amount (And.intro supported commonPositive)))
+  let aggregate := And.intro initial.1 (And.intro original (And.intro amount (And.intro supported commonPositive)))
+  let positions := fun (regular : ∀ z ∈ V, ContDiffAt ℝ 2 (F₀ ∘ (ep.symm : Model → M)) z)
+      (C : ↥participants → ℝ) =>
+    let pos := native_spatial_remainder_normal_position upd neighborhood opened
+      (fun _ hx => onD hx.1.1) (total C) (full C).1 (correction C)
+    And.intro pos.1 (And.intro pos.2.1 (And.intro pos.2.2.1 (And.intro pos.2.2.2.1
+      (fun x (hx : x ∈ neighborhood) => pos.2.2.2.2 x hx (regular x hx.1.1)))))
+  And.intro aggregate positions
 
 open scoped ENNReal in
 /-- The elected owner supplies the angular field on its original guard, with the
@@ -10105,9 +10185,9 @@ theorem native_funded_room_signed_primary_column
 
 #print axioms native_funded_room_signed_primary_column
 
-/-- One baseline and one neighborhood realize every supported named intensity by
-a smooth positive square root and recover the full forcing on the moving kernel. -/
-abbrev native_funded_room_positive_supported_forcing
+/-- The supported angular forcing and its normal-frame position share the original
+update, the same neighborhood and the same complete covector decomposition. -/
+abbrev native_funded_room_supported_normal_position
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (cW : ∀ i l,IsCompact (W i l))
     (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
@@ -10200,9 +10280,50 @@ abbrev native_funded_room_positive_supported_forcing
     (fun y hy=>⟨(named y).symm.toContinuousLinearEquiv,(jet y hy).2.1,(jet y hy).2.2⟩)
     sameStress haar compactBody mass x hx recorded.2.1
   fun a ha har {dim} (coordinates:(upd.row x).ker≃L[ℝ]CriticalEmbedding.E dim) =>
-    let pickedColumns := paid a ha har coordinates
-    And.intro (pickedColumns.1.trans within) (And.intro pickedColumns.2.1
+    let augmented := paid a ha har coordinates
+    let pickedColumns := augmented.1
+    let supported := And.intro (pickedColumns.1.trans within) (And.intro pickedColumns.2.1
       (And.intro (pickedColumns.2.2.1.trans within) pickedColumns.2.2.2))
+    let normal := fun (entry : ℝ)
+        (stage : native_installed_stage_data (Tg:=Tg) (ag:=ag) (entry:=entry)
+          (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+          (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+          (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+          (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)) =>
+      let smoothNow := physicalComparison_contMDiff ag terminalWidth αt mOrd b₀ Fout state.position
+        stage.2.2.2.1 state.smooth D₀
+      let chart := nativeChart_mem_maximalAtlas (ag.smoothChart i) (centers i) terminalWidth
+      augmented.2 (fun z hz => ((smoothNow.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas chart
+        (upd.inside (atState.choose_spec.1 hz)))).contDiffAt).of_le (by simp))
+    And.intro supported normal
+
+#print axioms native_funded_room_supported_normal_position
+
+/-- One baseline and one neighborhood realize every supported named intensity by
+a smooth positive square root and recover the full forcing on the moving kernel. -/
+abbrev native_funded_room_positive_supported_forcing
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_supported_normal_position
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    data.1
 
 #print axioms native_funded_room_positive_supported_forcing
 
