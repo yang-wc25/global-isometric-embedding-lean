@@ -634,6 +634,54 @@ theorem exists_buffered_angular_menu (centers : Set X) (compact : IsCompact cent
   simp only [L,diff,ContinuousLinearMap.sub_apply] at h
   linarith
 
+/-- The resolved angular integral of the original source has a Gaussian
+bound for every joint width, center and offset derivative on the same
+positive-width slab. The integral retains the source's center-dependent
+law and intensity. The growing spatial cutoff is priced separately. -/
+theorem exists_buffered_angular_jet_price (centers : Set X) (compact : IsCompact centers)
+    (inside : centers ⊆ D.domain) :
+    let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
+      (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ K : Set X, IsCompact K ∧ centers ⊆ interior K ∧
+      Icc (-r) r ×ˢ K ⊆ E.buffer ∧ ∃ c > 0,
+      (∀ z ∈ Icc (-r) r ×ˢ K, ∀ y : X, ContDiffAt ℝ ∞ F₀ (z,y)) ∧
+      ∀ N : ℕ, ∃ C ≥ 0,
+        ∀ z ∈ Icc (-r) r ×ˢ K, ∀ y : X, ∀ j ≤ N,
+          ‖iteratedFDeriv ℝ j F₀ (z,y)‖ ≤
+            (C * G.law₀.real univ) * Real.exp (-(c/2)*‖y‖^2) := by
+  intro F₀
+  letI : CompactSpace Kθ := isCompact_iff_compactSpace.mp G.compactAngle
+  letI := G.law₀_finite
+  obtain ⟨r,hr,cap,K,hK,cover,buffer,c,hc,floor⟩ :=
+    E.exists_buffered_angular_menu centers compact inside
+  let body := Kθ ×ˢ (Icc (-r) r ×ˢ K)
+  have closedBody : IsCompact body := G.compactAngle.prod (isCompact_Icc.prod hK)
+  let menu := GaussianSourcePlan.angularMenu (G.menu a) E.raw E.smooth E.density E.smoothDensity
+    body closedBody c hc floor
+  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let F := gaussianTensorRead T menu
+  let H := angularIntegral G.law₀ ((↑) : Kθ → P) F
+  have read (w : Phase × X) (hw : w.1 ∈ E.buffer) : F₀ w = H w :=
+    GaussianSourcePlan.materialAngularIntegrand_eq E.smooth E.smoothDensity body closedBody c hc floor
+      (E.realization (pol := pol)) w.1 hw w.2
+  have germ (z : Phase) (hz : z ∈ Icc (-r) r ×ˢ K) (y : X) : F₀ =ᶠ[𝓝 (z,y)] H :=
+    (continuous_fst.continuousAt.preimage_mem_nhds (E.openBuffer.mem_nhds (buffer hz))).mono read
+  have smoothH := angularIntegral_smooth G.law₀ ((↑) : Kθ → P) continuous_subtype_val F
+    (gaussianTensorRead_smooth T menu)
+  refine ⟨r,hr,cap,K,hK,cover,buffer,c,hc,
+    fun z hz y ↦ smoothH.contDiffAt.congr_of_eventuallyEq (germ z hz y),?_⟩
+  intro N
+  obtain ⟨C,hC,paid⟩ := gaussianTensorRead_price T menu (G.menu a).plateau N
+  refine ⟨C,hC,?_⟩
+  intro z hz y j hj
+  rw [((germ z hz y).iteratedFDeriv ℝ j).eq_of_nhds]
+  have allAngles (θ : Kθ) : ‖iteratedFDeriv ℝ j F ((θ.val,z),y)‖ ≤
+      C * Real.exp (-(c/2)*‖y‖^2) :=
+    paid (θ.val,z) ⟨θ.property,hz⟩ y j hj
+  have estimate := angularIntegral_jet_price G.law₀ ((↑) : Kθ → P) continuous_subtype_val F
+    (gaussianTensorRead_smooth T menu) (z,y) j (ae_of_all _ allAngles)
+  simpa only [H,mul_right_comm] using estimate
+
 end Coefficients
 
 /-- The native term of the source whose evaluation center is z. This
