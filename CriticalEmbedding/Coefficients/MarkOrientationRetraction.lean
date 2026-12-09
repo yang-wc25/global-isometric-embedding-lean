@@ -1,4 +1,3 @@
-import CriticalEmbedding.Coefficients.NativeMarkOrientationCover
 import CriticalEmbedding.Coefficients.EquatorialSignedHomology
 import CriticalEmbedding.Coefficients.SignedOrientationFiber
 
