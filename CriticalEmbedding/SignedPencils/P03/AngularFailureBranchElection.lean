@@ -21,7 +21,8 @@ section Labels
 variable {X K E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K] [AddCommGroup E] [Module ℝ E]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (P : Submodule ℝ X)
-
+private local instance afbeLabelsSubBilinAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance afbeLabelsKerAddCommGroup : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
 
 theorem orderedFailure_of_original_bases {G r : ℕ} (u : Fin G → X)
     (e : K ≃ₗ[ℝ] C.ker) (F : K →ₗ[ℝ] W) (he : ∀ k, F k = (e k : W))
@@ -53,6 +54,8 @@ variable {X Z K E : Type*}
   [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
   [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
   (M : MaterialCubicOperator Z X)
+private local instance afbePatchSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
 local notation "W₀" => materialCubicHeld M
 variable (C : W₀ →ₗ[ℝ] E) (P : Submodule ℝ X)
 
@@ -67,7 +70,7 @@ theorem angular_failure_branch_eligible_product
     (hsym : ∀ q : W₀, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
     (J R : ℕ) (hsingle : ∀ u : X, u ≠ 0 → finrank ℝ ((W₀).subtype.flip u).ker ≤ finrank ℝ X-1+J)
     (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (doubleStressKernel W₀ v w) ≤ J)
-    (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm W₀ C q).range)
+    (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm _ C q).range)
     (U : Set (RealChartSpace d)) (hU : IsOpen U) (hne : U.Nonempty)
     (φ : RealChartSpace d → X) (hφ : ContDiffOn ℝ ∞ φ U)
     (hi : ∀ z ∈ U, Function.Injective (fderiv ℝ φ z)) (ell : StrongDual ℝ X) (hn : ∀ z ∈ U, ell (φ z) = 1)
@@ -135,7 +138,7 @@ variable {X S K H Z Y : Type*}
   (D : Set (RealChartSpace p × S)) (hD : IsOpen D)
   (T : RealChartSpace p × S → K →L[ℝ] H) (hT : ContDiffOn ℝ ∞ T D)
   (ht : ∀ x ∈ D, Function.Surjective (fderiv ℝ (fun q => T (q,x.2)) x.1))
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance afbeBoundsSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Failure of the actual restricted normal on a normalized immersed branch

@@ -25,6 +25,8 @@ open scoped ContDiff
 
 section Family
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 variable {X Z S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup S] [NormedSpace ℝ S] {n : ℕ}
 
@@ -49,7 +51,6 @@ def measuredStressMaterialOperator (J : Z →L[ℝ] PencilStressCoordinates n)
     measuredStressMaterialOperator J L v x y = materialStress n (J v) (L x) (L y) := rfl
 
 section Smooth
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option backward.isDefEq.respectTransparency false
 
 private theorem pullStressInputs_smooth : ContDiff ℝ ∞ (pullStressInputs (X := X) (n := n)) := by
@@ -132,11 +133,13 @@ theorem measuredStressCoefficientFrame_val (hi : Function.Injective J) (z : Z) :
 The result equals the actual residual on the complete measured table.
 The equality of the two full rows is proved on every ambient input. -/
 theorem supportedMaterialResidual_to_measured (hi : Function.Injective J) (D : B.ker →ₗ[ℝ] E) :
+    let T₀ := measuredStressMaterialOperator J (basisCoordMap b)
     let j := measuredStressCoefficientFrame B J hJ hi
     let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
     let hT := measuredStressMaterialOperator_injective J (basisCoordMap b) hi (basisCoordMap_surjective b)
     let C := (D.comp j.toLinearMap).toContinuousLinearMap
-    (supportedMaterialResidual T hT C).comp e.symm.toLinearMap=measuredHeldResidual b B D := by
+    (supportedMaterialResidual T₀ hT C).comp e.symm.toLinearMap=measuredHeldResidual b B D := by
+  let T₀ := measuredStressMaterialOperator J (basisCoordMap b)
   let j := measuredStressCoefficientFrame B J hJ hi
   let e := LinearEquiv.ofEq _ _ (measuredStressMaterialOperator_held b B J hJ)
   let hT := measuredStressMaterialOperator_injective J (basisCoordMap b) hi (basisCoordMap_surjective b)
