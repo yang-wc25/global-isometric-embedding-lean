@@ -50,23 +50,32 @@ local notation "G" => (Probe D.atlas → ℝ)
 /-- A global left inverse to the physical probe vector, with values in
 the genuine stress fiber. It fixes the representation of every stress. -/
 def original (x : M) : G →L[ℝ] Old x :=
-  retract (pairing _) (originalProbes D.atlas x)
+  retract (V := Old x) («G» := G) (pairing (Probe D.atlas)) (originalProbes D.atlas x)
 
-theorem original_left (x : M) (Q : Old x) : original D x (originalProbes D.atlas x Q)=Q :=
-  retract_left (pairing _) (pairing_pos _) _ (originalProbes_injective D.atlas x) Q
+theorem original_left (x : M) (Q : Old x) : original D x (originalProbes D.atlas x Q)=Q := by
+  unfold original
+  exact retract_left (V := Old x) («G» := G) (pairing (Probe D.atlas)) (pairing_pos (Probe D.atlas))
+    (originalProbes D.atlas x) (originalProbes_injective D.atlas x) Q
 
 def displayed (c : M) (y : E) : G →L[ℝ] Y :=
-  retract (pairing _) (chartProbes D.atlas b c y)
+  retract (V := Y) («G» := G) (pairing (Probe D.atlas)) (chartProbes D.atlas b c y)
 
 theorem displayed_original (c x : M) (hx : x∈(extChartAt I c).source) (v : G) :
-    originalStressFrame b c x hx (displayed b D c (extChartAt I c x) v)=original D x v :=
-  retract_natural (pairing _) (pairing_pos _) _ _ (originalStressFrame b c x hx)
+    originalStressFrame b c x hx (displayed b D c (extChartAt I c x) v)=original D x v := by
+  unfold displayed original
+  exact retract_natural (V := Old x) (V' := Y) («G» := G)
+    (pairing (Probe D.atlas)) (pairing_pos (Probe D.atlas))
+    (originalProbes D.atlas x) (chartProbes D.atlas b c (extChartAt I c x)) (originalStressFrame b c x hx)
     (chartProbes_original D.atlas b c x hx) (originalProbes_injective D.atlas x) v
 
 theorem displayed_smoothAt (c : M) (y : E) (hy : y∈(extChartAt I c).target) :
-    ContDiffAt ℝ ∞ (displayed b D c) y :=
-  retract_smoothAt (pairing _) (pairing_pos _) _ _ ((chartProbes_smooth D.atlas b c).contDiffAt
-    ((isOpen_extChartAt_target (I := I) c).mem_nhds hy)) (chartProbes_injective D.atlas b c y hy)
+    ContDiffAt ℝ ∞ (displayed b D c) y := by
+  have hs : ContDiffAt ℝ ∞ (chartProbes D.atlas b c) y :=
+    (chartProbes_smooth D.atlas b c).contDiffAt ((isOpen_extChartAt_target (I := I) c).mem_nhds hy)
+  unfold displayed
+  exact retract_smoothAt (V := Y) («G» := G) (Z := E)
+    (pairing (Probe D.atlas)) (pairing_pos (Probe D.atlas))
+    (chartProbes D.atlas b c) y hs (chartProbes_injective D.atlas b c y hy)
 
 section Descent
 
@@ -82,12 +91,13 @@ theorem continuous_of_chart (F : Marks → X) (charts : M → Lifts → X)
       ContinuousAt (charts c) (extChartAt I c c,v,s.val))
     (equal : ∀ (c x : M), x∈(extChartAt I c).source → ∀ (v : Fin (n/20) → ℝ) (s : Icc lo hi),
       charts c (extChartAt I c x,v,s.val)=F (x,(fun i => (v i:Real.Angle)),s)) : Continuous F := by
-  let π : K → Marks := toMark
+  let markMap : K → Marks := toMark
   have angle : Continuous (fun k : K => fun i => (((k.2.1 i:ℝ)):Real.Angle)) :=
     continuous_pi fun i => Real.Angle.continuous_coe.comp
       (continuous_subtype_val.comp ((continuous_apply i).comp (continuous_fst.comp continuous_snd)))
-  have hπ : Continuous π := continuous_fst.prodMk (angle.prodMk (continuous_snd.comp continuous_snd))
-  apply (Topology.IsQuotientMap.of_surjective_continuous (toMark_surjective (n := n) (M := M) (lo := lo) (hi := hi)) hπ).continuous_iff.mpr
+  have hmarkMap : Continuous markMap := continuous_fst.prodMk (angle.prodMk (continuous_snd.comp continuous_snd))
+  apply (Topology.IsQuotientMap.of_surjective_continuous
+    (toMark_surjective (n := n) (M := M) (lo := lo) (hi := hi)) hmarkMap).continuous_iff.mpr
   apply continuous_iff_continuousAt.mpr
   intro k
   let c := k.1
@@ -146,9 +156,10 @@ theorem kernelProbe_fixes (k : Marks) (w : (Hold k).ker) :
   change originalProbes D.atlas k.1 (Proj k (original D k.1 (originalProbes D.atlas k.1 w)))=_
   rw [original_left,heldProjection_fixed D raw z m ρ θ d ds δ C code ε g k w w.property]
 
+include b in
 theorem kernelProbe_continuous (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (hd : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d j)) (hs : ContMDiff I 𝓘(ℝ,Values) ∞ Sols)
-    (onto : ∀ k : Marks, Surjective (Hold k)) : Continuous (KP (lo := lo) (hi := hi)) := by
+    (onto : ∀ k : Marks, Surjective (Hold k)) : Continuous (fun k : PaidMark n M lo hi => KP k) := by
   let chart (c : M) (y : Lifts) := (chartProbes D.atlas b c y.1).comp ((CP c y).comp (displayed b D c y.1))
   apply continuous_of_chart (I := I) _ chart
   · intro c v s
@@ -159,7 +170,8 @@ theorem kernelProbe_continuous (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i
     exact (hp.clm_comp ((chartProjection_smooth b D raw z m ρ θ d ds δ C code ε g hf hd hs onto c v s).clm_comp
       ((displayed_smoothAt b D c _ mem).comp y contDiffAt_fst))).continuousAt
   · intro c x hx v s
-    ext u
+    apply ContinuousLinearMap.ext
+    intro u
     let y : Lifts := (extChartAt I c x,v,s.val)
     let k : Marks := (x,(fun i => (v i:Real.Angle)),s)
     let a := displayed b D c y.1 u
@@ -184,9 +196,10 @@ theorem shadow_charts (F : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1) (A : M → 
     (c x : M) (hx : x∈(extChartAt I c).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi) :
     (A c (extChartAt I c x,v,s.val)).comp (displayed b D c (extChartAt I c x)) =
       shadow D f F (x,(fun i => (v i:Real.Angle)),s) := by
-  ext a
+  apply ContinuousLinearMap.ext
+  intro a
   change A c _ (displayed b D c (extChartAt I c x) a)=_
-  rw [agree,displayed_original b D c x hx]
+  rw [agree c x hx v s,displayed_original b D c x hx]
 
 theorem shadow_continuous (F : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1) (A : M → Lifts → Y →L[ℝ] H₀)
     (smooth : ∀ (c : M) (v : Fin (n/20) → ℝ) (s : Icc lo hi),
@@ -207,3 +220,4 @@ theorem shadow_continuous (F : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1) (A : M 
 #print axioms shadow_continuous
 
 end CriticalEmbedding.Coefficients.FlagStarRows.ProbeRetraction
+

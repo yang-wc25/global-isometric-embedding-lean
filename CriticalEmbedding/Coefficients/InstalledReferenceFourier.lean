@@ -86,7 +86,7 @@ theorem nativeFourierTable_public_phase {X : Type*} (point : X → M) (l : Publi
   fin_cases i <;>
     change dotProduct (fun j => ((extendRegister (S := ℤ) _ _ j : ℤ) : ℝ))
       (masterSlowMap (fundedTorusAxis n) raw (point x)) = _ <;>
-    rw [dot_extend,publicScalar_eq] <;> simp only [hr,firstPublic,secondPublic]
+    rw [dot_extend,publicScalar_eq] <;> simp only [hr,firstPublic,secondPublic] <;> rfl
 
 /-- Only the earlier pulse energy and slow amplitudes of the installation
 enter as adjustable scalar inputs. Held phases are the solved fields,
