@@ -139,8 +139,7 @@ theorem NativeBasicRankWindow.mixed_angular_kernel_frame (seed : UnitReferenceSe
 /-- Choose a coupling below the prescribed bound where the mainline geometry
 and its marked ranks also carry the mixed frame and original kernel comparison. -/
 theorem NativeMainlineWindow.choose_mixed_kernel (seed : UnitReferenceSeed (E := E) f)
-    (hn : 100 ≤ n) (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i))
-    (hsf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hn : 4 ≤ n) (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i))
     (hd : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (d i))
     (full : NativeMainlineWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) (upper : ℝ) (hu : 0 < upper) :
     ∃ ε ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
@@ -154,7 +153,7 @@ theorem NativeMainlineWindow.choose_mixed_kernel (seed : UnitReferenceSeed (E :=
   have basic := NativeMainlineWindow.basic D raw z m ρ sf θ d ds b metric lo hi δ C code full
   have held := NativeBasicRankWindow.exact_held D raw z m ρ sf θ d ds b metric lo hi δ C code basic
   obtain ⟨ak,hak,kernels⟩ := KernelTransport.original_kernel_comparison b metric D raw z m ρ θ d ds δ C code
-    (lo := lo) (hi := hi) sf (by omega : 4 ≤ n) hf hd held
+    (lo := lo) (hi := hi) sf hn hf hd held
   obtain ⟨ε,hε,κ,hκ,geometry,marks⟩ := NativeMainlineWindow.choose D raw z m ρ sf θ d ds b
     metric lo hi δ C code full (min upper ak) (lt_min hu hak)
   have hk : ε ∈ Ioc 0 ak := ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩
