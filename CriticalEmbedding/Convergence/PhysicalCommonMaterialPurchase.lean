@@ -232,6 +232,83 @@ theorem CommonGridMaterialData.words_with_receipt
   · rw [row.origin]
     exact row.raw
 
+section TerminalMeanPurchase
+open CriticalEmbedding.Phase1 Correction.IntegerCarriers
+local notation "ballₜ" => (fun c : Iₐ ↦ closedBall (centerₐ c) (materialGridRadius n b))
+local notation "mapₜ" => (fun c : Iₐ ↦ (siteₐ).G ∘ (((siteₐ).chart c.val.1).symm : X → M))
+local notation "vₜ" => Real.sqrt (site.amplitude^blockExponent r)
+
+/-- Install the observed words of the common mesh from the terminal geometry
+at the original coarse width. The actual affine phases and center pencils
+determine the selected rows. The output retains the mean and the purchase
+receipt of each word selected from that same geometry. -/
+def CommonGridMaterialData.of_terminal_mean_geometry
+    (exponent determinant : Iₐ → Row → ℝ)
+    (band : ∀ c (l : ↥(labelsₐ c)), exponent c l = blockExponent r ∨ exponent c l = blockExponent r+2*(Pₐ).β)
+    (detBudget : ∀ c (l : ↥(labelsₐ c)), determinant c l ≤ 1 ∧
+      site.amplitude^(Pₐ).detLoss ≤ (cost.det i:ℝ)*determinant c l)
+    (mean : MaterialGridMeanData (q := q) j β u site phase wave r m raw cost U V Z i)
+    (block : TransferBlock) (book : CorrectionSourceObservation site.atlas block Nₐ)
+    (rowPrice price : ℝ≥0) (rowCap : rowPrice ≤ (inverse i).shapeJet) (slopeCap : rowPrice ≤ (kernel i).rowSlope)
+    (src : κ → ι) (letter : κ → StrongDual ℝ X) (offset : κ → ℝ)
+    (phaseCap : (price:ℝ)*max 1 (block.transitionPrice:ℝ) ≤ (inverse i).phase)
+    (jetCap : (price:ℝ)*(max 1 (block.transitionPrice:ℝ))^(Nₐ+1) ≤ (inverse i).phaseJet)
+    (hessianCap : (price:ℝ)*(block.transitionPrice:ℝ)^2 ≤ (kernel i).hessian)
+    (domain : ∀ c : Iₐ, ↥(labelsₐ c) → Set X)
+    (frame : ∀ c : Iₐ, ↥(labelsₐ c) → X → E q →L[ℝ] Y)
+    (strength : ∀ c : Iₐ, ↥(labelsₐ c) → X → E q →L[ℝ] E q)
+    (centerKernel : ∀ c (l : ↥(labelsₐ c)),
+      (physicalMaterialShapeRow j (siteₐ).slope (mapₜ c) (frame c l) (strength c l) (centerₐ c)).ker ≃ₗᵢ[ℝ] F)
+    (nominal : ∀ c : Iₐ, ↥(labelsₐ c) → StrongDual ℝ X)
+    (measured : ∀ c (l : ↥(labelsₐ c)), ballₜ c ⊆ (siteₐ).obs c.val.1 →
+      let w := site.amplitude^exponent c l
+      let row := physicalMaterialShapeRow j (siteₐ).slope (mapₜ c) (frame c l) (strength c l) (centerₐ c)
+      let ξ := ∑ k ∈ l.val.support, ((l.val k:ℝ)*(w/(siteₐ).wavelength c.val.1 k)) •
+        fderiv ℝ ((siteₐ).phase c.val.1 k) (centerₐ c)
+      IsOpen (domain c l) ∧ ballₜ c ⊆ domain c l ∧ Real.sqrt w ≤ determinant c l ∧
+      (∀ k ∈ l.val.support, w ≤ (siteₐ).wavelength c.val.1 k ∧ ‖letter k‖ ≤ price ∧
+        ContDiffOn ℝ ∞ ((siteₐ).phase c.val.1 k) (domain c l)) ∧
+      (∀ z ∈ ballₜ c, ∀ k ∈ l.val.support,
+        src k ∈ site.atlas.part.fintsupport (((siteₐ).chart c.val.1).symm z) ∧
+        (siteₐ).phase c.val.1 k =ᶠ[𝓝 z] materialAffinePhase site.atlas site.center site.scale
+          (src k) (letter k) (offset k) ∘ (((siteₐ).chart c.val.1).symm : X → M)) ∧
+      ‖Complex.ofRealCLM.comp (nominal c l)‖+1 ≤ (kernel i).angles ∧
+      dist ξ (nominal c l) ≤ ((kernel i).spectralFraction j β u (inverse i):ℝ)*determinant c l ∧
+      2*determinant c l ≤ |Matrix.det (fun k t ↦
+        normedMixedStressPencil j row (nominal c l) (β t) ((centerKernel c l).symm (u k)))| ∧
+      PhysicalSourceRowGeometry j (siteₐ).slope (mapₜ c) (frame c l) (strength c l) (domain c l) (ballₜ c)
+        vₜ vₜ Nₐ (inverse i).immersion (inverse i).position rowPrice (inverse i).rightInverse
+        (inverse i).frame (inverse i).strength)
+    (enough : ∀ a z, z ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box)
+    (purchase : PhysicalGridSelectedPurchase (q := q) siteₐ o b box j β u (inverse i) (kernel i) Nₐ
+      (site.amplitude^(Pₐ).detLoss) (cost.det i) enough) :
+    {D : CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover V Z i //
+      D.mean = mean ∧ D.exponent = exponent ∧ D.determinant = determinant ∧
+      ∀ c (l : ↥(labelsₐ c)), ∃ seen : ballₜ c ⊆ (siteₐ).obs c.val.1, ∃ W : MixedIntegerWord κ ι S F n q,
+        SelectedGridWordInput j β u site phase wave r m raw cost o b box U cover V Z i c l W ∧
+        W.exponent = D.exponent c l ∧ MaterialGridWordReceipt siteₐ j β u (inverse i) (kernel i) Nₐ o b
+          c.val.1 c.val.2 l (D.exponent c l) (D.determinant c l) (D.material c l seen) W} := by
+  have order : 1 ≤ Nₐ := by unfold quarticFeedbackSourceOrder; omega
+  let D : CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover V Z i := {
+    exponent := exponent, determinant := determinant, band := band, determinantBudget := detBudget, mean := mean
+    material := fun c l seen ↦ by
+      obtain ⟨opened,inside,fits,letters,phases,angle,near,spectrum,coarse⟩ := measured c l seen
+      have lower : blockExponent r ≤ exponent c l := by
+        rcases band c l with h | h
+        · exact h.ge
+        · rw [h]; linarith only [(Pₐ).beta_pos]
+      exact MaterialGridCarrierSource.of_terminal_mean_geometry siteₐ j β u (inverse i) (kernel i) Nₐ order
+        rowPrice rowCap slopeCap r c.val.1 l (centerₐ c) (materialGridRadius n b) (exponent c l) (determinant c l)
+        (materialGridRadius_pos n b).le lower (domain c l) opened inside seen (frame c l) (strength c l)
+        block book src letter offset price (fun k hk ↦ (letters k hk).2.1)
+        (fun z hz k hk ↦ (phases z hz k hk).1) (fun z hz k hk ↦ (phases z hz k hk).2)
+        (fun k hk ↦ (letters k hk).2.2) phaseCap jetCap hessianCap fits (fun k hk ↦ (letters k hk).1)
+        (centerKernel c l) (nominal c l) angle near spectrum coarse }
+  exact ⟨D,rfl,rfl,rfl,D.words_with_receipt j β u inverse kernel cost site phase wave r m o b box
+    U cover V Z i enough purchase⟩
+
+end TerminalMeanPurchase
+
 /-- Each purchased word retains its material exponent together with its
 selected chart, frequency, phase and determinant debit. -/
 theorem CommonGridMaterialData.words_with_exponent
@@ -2701,10 +2778,120 @@ theorem exists_short_seed_prepaid_material_run_with_metric (hn : 7 ≤ n)
   intro later debit width slope cost m J₀ μ F₀
   exact continueRun F₀ debit width slope cost m J₀ μ read smoothSeed
 
+/-- Measure each smooth finite-prefix displacement on the actual atlas and
+use those costs in the prepaid material run for the same short seed.
+The derivative allowance and both metric error bounds are tested on
+that finite path before the three successive material stages are used. -/
+theorem exists_short_seed_prepaid_material_run_of_smooth_prefix (hn : 7 ≤ n)
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    let project := Reference.criticalHeightReadout n hn
+    ∃ seed : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ seed ∧ Topology.IsClosedEmbedding seed ∧
+      (∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,Y) seed x)) ∧
+      (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ (windows : MixedPriceGeometry A) (demand : ℕ → ℕ) (rows : ℕ → Fin 3 → MixedInverseRates)
+        (costs : ℕ → NativeGridSeedCosts) (count primaryCount : ℕ → ℝ≥0)
+        (primaryMove primaryError : ℕ → ℝ),
+        let output := fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1))
+        let top := fun r ↦ max (output r) (demand r)
+        let depth := nativeGridFeedbackDepth n
+        let params := fun r ↦ nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M)
+          j β u r (top r) (rows r) (costs r) (count r)
+        let rates := fun r ↦ prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M)
+          j β u r (top r) (depth r) (rows r) (costs r) (count r) (params r)
+        let analytic := fun r ↦ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M)
+          j β u r (top r) (depth r) (rows r) (costs r)
+        let ha : ∀ r, 0 < analytic r := fun r ↦ (prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M)
+          j β u r (top r) (depth r) (rows r) (costs r)).1
+        ∃ B : ℕ → TransferBlock,
+          (∀ r, (B r).grade = Checks.outputGrade (blockExponent r) ∧ (B r).ε = blockExponent r/2048 ∧
+            CorrectionSourceObservation A (B r) (quarticFeedbackOrder (top r) (depth r))) ∧
+          let threshold := physicalUniformThreshold A B analytic ρ hρ
+          let h := physicalInitialAmplitude A B analytic ρ hρ
+          let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
+          let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+          ∃ η allowance : ℝ, 0 < η ∧ 0 < allowance ∧
+            ∀ (later : ℕ → M → Y) (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
+              (width : ℕ → Pos) (slope : ℕ → ℝ) (m J₀ : ℕ) (μ : ℝ),
+              let F₀ : ℕ → M → Y := fun | 0 => seed | k+1 => later k
+              let cost := fun i ↦ physicalInstallationNativeCost A (F₀ (i+1)-F₀ i) (width i) (slope i)
+              (∀ i < m, ContMDiff IM 𝓘(ℝ,Y) ∞ (later i)) → (B 0).grade ≤ J₀ →
+              ∀ (hμ : 0 < μ) (hμ1 : μ ≤ 1), (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
+              Endpoint.installationDerivativeCost slope cost m ≤ allowance →
+              (∀ x v, |(originalResidual g (F₀ 0) x v v - ∑ i ∈ Finset.range m, debit i x v v)/μ^2| ≤
+                η*g.inner x v v) →
+              (∀ i < m, ∀ x v, |ActualMetricHistory.stageError F₀ debit slope i x v v| ≤
+                initialStageTolerance μ slope m η i*g.inner x v v) →
+              ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F₀ 0) project (F₀ m) (cb/2) (db/4),
+                I.K = m ∧ I.F = F₀ ∧ I.U = (fun i ↦ F₀ (i+1) - F₀ i) ∧
+                ∃ smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ m),
+                ∀ cap : ℝ, 0 < cap → ∃ s : Pos, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+                ∀ c : ι → X,
+                let σ := (s : ℝ)*μ
+                (∀ r (p : PhysicalIterationState (n := n) (M := M)),
+                  PhysicalIterationStandard A c s hs B g (F₀ m) σ r p →
+                  p.amplitude ≤ threshold r → p.amplitude ≤ analytic r → ‖p.low A c s‖ < ρ →
+                  let D := originalTransferDemand g (installedPosition (F₀ m) p.position σ) σ p.amplitude
+                  let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
+                  let pair := smoothedCorrectionPair (B r).grade (p.width*p.amplitude^(B r).ε)
+                    G.part G.chart G.cutoff p.position D
+                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) p.position →
+                  PhysicalImmersionGuard A c s μ upper floor (F₀ m) pair.1 →
+                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) p.position σ) d ((cb/2)/2) ((db/2)/2) →
+                  Reference.Draft.heightMargins (project ∘ installedPosition (F₀ m) pair.1 σ) d ((cb/2)/2) ((db/2)/2) →
+                  ∃ (phase : ι → κ → X → ℝ) (wave : ι → κ → ℝ),
+                    let L := physicalMixedSite A windows c s hs (B r) g (F₀ m) smooth μ hμ hμ1
+                      r (params r).β (params r).beta_pos.le (params r).fine_width p phase wave
+                    let grade := quarticFeedbackBase (top r) (depth r)
+                    let fee := fun i : Fin 3 ↦ mixedChainPrices (q := q) j β u L (rows r i) (rates r i)
+                      (grade i) (depth r) (i.val+2) (primaryCount r)
+                    ∃ (U : Weight) (second : PaidQuarticStage L (grade 0) U U U 0 (fee 0))
+                      (third : PaidQuarticStage L (grade 1) U second.output U 1 (fee 1))
+                      (_fourth : PaidQuarticStage L (grade 2) U second.output third.output 2 (fee 2)),
+                      ∀ a z, z ∈ L.obs a → Nonempty (QuarticWeightPrices 0 0 U.weight L.reference (L.chart a) z
+                        (output r) (Real.sqrt p.amplitude) L.σ p.amplitude L.δ (primaryMove r) (primaryError r))) →
+                ∃ (entry : ℕ → ℕ) (state : ℕ → PhysicalIterationState (n := n) (M := M)),
+                  entry 0 = 0 ∧ StrictMono entry ∧ state 0 = PhysicalIterationState.first h hp hsmall ∧
+                  (∀ i, PhysicalFiniteStep A c s hs B g (F₀ m) σ (fun r ↦ (params r).β) threshold ρ
+                    (stageIndex entry i) (state i) (state (i+1))) ∧
+                  (∀ i, ‖(state i).low A c s‖ < ρ/4) ∧
+                  let maps := fun i ↦ installedPosition (F₀ m) (state i).position σ
+                  let moves := fun i ↦ σ • PhysicalIterationState.move (state i) (state (i+1))
+                  let P := fun x ↦ maps 0 x + ∑' i, moves i x
+                  let t := fun i ↦ ((B (stageIndex entry i)).velocityPrice : ℝ)*(state i).amplitude^(1/3 : ℝ)
+                  let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+                  let price := physicalRunMetricPrice A auxiliary
+                  Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence maps moves t tail ∧
+                    PhysicalRunHeightConvergence (fun i ↦ project ∘ maps i) (project ∘ P) d tail
+                      (‖project‖*(price*μ)) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  obtain ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
+    exists_short_seed_prepaid_material_run_with_metric (κ := κ) (q := q) j β u hn A hA g auxiliary
+  refine ⟨seed,smoothSeed,embedded,seedRank,reserve,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  intro windows demand rows costs count primaryCount primaryMove primaryError output top depth params rates analytic ha
+  obtain ⟨B,shape,install⟩ := run windows demand rows costs count primaryCount primaryMove primaryError
+  refine ⟨B,shape,?_⟩
+  intro threshold h hp hsmall
+  obtain ⟨η,allowance,hη,positive,continueRun⟩ := install
+  refine ⟨η,allowance,hη,positive,?_⟩
+  intro later debit width slope m J₀ μ F₀ cost regular grade hμ hμ1 slopes widths
+  have prefix (j : ℕ) (hj : j ≤ m) : ContMDiff IM 𝓘(ℝ,Y) ∞ (F₀ j) := by
+    cases j with
+    | zero => exact smoothSeed
+    | succ j => exact regular j (by omega)
+  have steps := physicalInstallationNativeSteps_of_smooth_prefix A F₀ m width slope prefix
+    (fun i hi ↦ (slopes i hi).ne')
+  exact continueRun later debit width slope cost m J₀ μ grade hμ hμ1 slopes widths steps
+
 end PrepaidPhysicalRun
 
 #print axioms exists_prepaid_material_installation_run_with_metric
 #print axioms exists_short_seed_prepaid_material_run_with_metric
+#print axioms exists_short_seed_prepaid_material_run_of_smooth_prefix
 
 #print axioms exists_raw_metricRowRightInverse_value_price
 #print axioms MixedIntegerWord.Raw.adjoint_floor
@@ -2742,6 +2929,7 @@ end PrepaidPhysicalRun
 #print axioms PhysicalIterationStandard.exists_common_material_quartic_with_restored_jets
 #print axioms CommonGridMaterialData.exists_stage_preserving_geometry
 #print axioms CommonGridMaterialData.words_with_receipt
+#print axioms CommonGridMaterialData.of_terminal_mean_geometry
 #print axioms MaterialGridWordReceipt.row_of_composed_frame
 #print axioms CommonGridMaterialData.exists_stage_with_material_rows
 #print axioms commonMaterialGridCap_spec
