@@ -386,13 +386,13 @@ theorem FiniteInstallationTo.heightMargins [CompactSpace M] [T2Space M] {a : ℕ
     exact (norm_sum_le _ _).trans ((Finset.sum_le_sum fun j hj ↦
       I.valueBound j (Finset.mem_range.mp hj) x).trans I.valueBudget)
 
-/-- From a horizontal start, produce the strictly short critical reference,
+/-- Produce the strictly short critical reference on the compact manifold,
 its fixed readout and positive reserves before the first installation.
 At these reserves the same canonical physical series has all four target
 properties, for any finite installation and continuation meeting their
 operation estimates. The prescribed metric supplies the auxiliary distance. -/
 theorem exists_critical_reference_with_physical_assembly [CompactSpace M] [T2Space M]
-    (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) (horizontal : Reference.Draft.horizontalStart n M) :
+    (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let project := Reference.criticalHeightReadout n hn
     let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -411,7 +411,7 @@ theorem exists_critical_reference_with_physical_assembly [CompactSpace M] [T2Spa
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro project d
   obtain ⟨raw, hreg, hemb, himm, hshort, cb, db, hheight, _⟩ :=
-    Reference.exists_strictly_short_critical_embedding_of_horizontalStart hn g horizontal
+    Reference.exists_strictly_short_critical_embedding hn g
   obtain ⟨allowance, hpos, hL, hη⟩ := exists_projected_height_allowance (norm_nonneg project)
     (show 0 < cb / 2 by linarith [hheight.1]) (show 0 < db / 2 by linarith [hheight.2.1])
   refine ⟨raw, hreg, hemb, himm, hshort, cb, db, allowance, hheight, hpos, hL, hη, ?_⟩
