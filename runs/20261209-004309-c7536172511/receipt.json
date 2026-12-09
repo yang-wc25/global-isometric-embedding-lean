@@ -1,0 +1,75 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796777026641",
+  "timestamp_utc": "2026-12-09T01:06:25Z",
+  "commit_sha": "567acafbe1e56f1fb89a9d1114a0a0b53f46568a",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 0,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalTerminalFrameStrength",
+    "CriticalEmbedding.Convergence.PhysicalTerminalShapeRows",
+    "CriticalEmbedding.Convergence.PhysicalForcingSeedBudget"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_terminal_material_sourceRowGeometry",
+    "CriticalEmbedding.Convergence.exists_terminal_frame_strength_budget",
+    "CriticalEmbedding.Convergence.exists_compact_oldOperatorMaterials",
+    "CriticalEmbedding.Convergence.exists_four_part_terminal_row_floor",
+    "CriticalEmbedding.Convergence.exists_terminal_smoothed_shape_floor",
+    "CriticalEmbedding.Convergence.elected_folded_word_from_velocity_tables",
+    "CriticalEmbedding.Convergence.exists_purchasedWord_seed_rate",
+    "CriticalEmbedding.Convergence.exists_seed_feedback_parameters"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalTerminalFrameStrength.lean": {
+      "bytes": 28033,
+      "git_blob_sha": "44e184000674f9625fb1339fcbc6bae301bb4935"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalShapeRows.lean": {
+      "bytes": 38640,
+      "git_blob_sha": "4d1b5ced1a57a395445cd4d854d3c8e669b653f5"
+    },
+    "CriticalEmbedding/Convergence/PhysicalForcingSeedBudget.lean": {
+      "bytes": 43628,
+      "git_blob_sha": "e9c694f377d091bba1316a5a95dbf3085c30eb97"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalTerminalFrameStrength CriticalEmbedding.Convergence.PhysicalTerminalShapeRows CriticalEmbedding.Convergence.PhysicalForcingSeedBudget",
+      "exit_code": 1,
+      "duration_sec": 1327.29,
+      "output_bytes": 713186
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1472.57
+}
