@@ -128,6 +128,41 @@ theorem elect_registered_smooth_native_anchor {pos : 0<n}
   exact elect_shared_smooth_signed_native_haar_cover j metric hm b hdim K hK C D center hs τ sign ht hmark count coord prior hprior
     ε hε g base hbase μ haar support hsupp
 
+/-- Elect the registered anchor and its material derivative with one section price
+for all radial frequencies on the selected sampling cells. -/
+theorem elect_registered_smooth_native_anchor_with_radial_section_bound {pos : 0<n}
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ σ : S, σ ≠ 0 → 0 < metric σ σ) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ (Eu n))
+    (w : Raw → Window Reg Lab Donor Copy n d p) (f : Raw → OldFrame n p q)
+    (rows : ∀ u, OrdinaryFramePosition (f u) ≃ Fin m) (slots : Fin m ↪ Fin s)
+    (ord : Fin v ≃ PhysicalRegisterNames n W) (numbers : PhysicalNumericWeights n U L R)
+    (input : PhysicalRegister.RawNames n W L R U ↪ N) (A : FiniteJetAtlas IM M)
+    (params : (Fin h → ℝ) ≃L[ℝ] FiniteJetParameters A N) (f₀ : N → M → ℝ) (t : Fin h → ℝ)
+    (mark : PhysicalRegister.Mark n s pos W) (banks : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
+    (b : Basis (Fin n) ℝ (Eu n)) (e : OpenPartialHomeomorph M (Eu n)) (T : Eu q →L[ℝ] F)
+    (K : Set Z) (hK : IsCompact K) (atMark : Z → Eu n)
+    (ref : M → Eu a) (π : Y → M) (rad χ : I → Y → ℝ) (cols : I → Y → (Eu 4) →L[ℝ] Eu a)
+    {uDim : ℕ} (coord : (Fin uDim → ℝ) ≃L[ℝ] Raw) (prior : Set (Fin uDim → ℝ)) (hprior : volume prior = 0)
+    (ε : ℝ) (hε : 0 < ε) (count : finrank ℝ Z < installedGroupCount n * 3916)
+    (g : ContMDiffRiemannianMetric IM ∞ (Eu n) (TangentSpace IM : M → Type _))
+    (base : Z → M) (hbase : ContMDiff 𝓘(ℝ,Z) IM ∞ base)
+    (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (haar : ∀ x d, (μ x d).IsAddHaarMeasure)
+    (support : K → ∀ d, Set (NativeMarkSource 96 d)) (hsupp : ∀ x d, IsCompact (support x d)) :
+    let anchor := fun u => registeredNativeAnchor j (w u) (f u) (rows u) slots ord numbers input A params f₀ t mark banks b e T
+    let C := fun z : Raw × Z => anchor z.1 (atMark z.2)
+    let D := fun z : Raw × Z => fderiv ℝ (anchor z.1) (atMark z.2)
+    ∀ center : ∀ x : K, ReferenceCubicMarkRows (IM:=IM) n ref π rad χ cols j C D x,
+    (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z) →
+    ∀ (τ : ∀ z, (C z).ker) (sign : Z → ℝ),
+    (∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContinuousAt (fun z => (τ z : S)) z) →
+    (∀ x : K, ContinuousAt sign (x:Z) ∧ (τ (0,(x:Z)) : S) = ((center x).stress : S) ∧ sign x = (center x).sign) →
+    ∃ u ∈ Metric.ball (0:Raw) ε, coord.symm u ∉ prior ∧
+      PricedSmoothNativeSignedSamplingCover j metric b K (fun x => C (u,x)) (fun x => D (u,x)) (fun x => τ (u,x)) sign μ support := by
+  intro anchor C D center hs τ sign ht hmark
+  exact elect_shared_smooth_signed_native_haar_cover_with_radial_section_bound (W := Eu n)
+    j metric hm b hdim K hK C D center hs τ sign ht hmark count coord prior hprior ε hε
+    g base hbase μ haar support hsupp
+
 end Elected
 
 /-- A single positive ordinary-coupling allowance and a single positive
@@ -418,5 +453,6 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_native_installed_sampling
 
 #print axioms CriticalEmbedding.SignedPencils.P04.elect_registered_smooth_native_anchor
+#print axioms CriticalEmbedding.SignedPencils.P04.elect_registered_smooth_native_anchor_with_radial_section_bound
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_smooth_native_installed_sampling_of_reference_error
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_smooth_native_installed_sampling
