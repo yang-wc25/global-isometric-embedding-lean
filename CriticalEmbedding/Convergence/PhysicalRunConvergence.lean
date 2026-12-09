@@ -746,6 +746,73 @@ theorem exists_priced_native_installation_guarded_quartic_run_with_metric {a : �
   obtain ⟨s,scap,hs,atCenter⟩ := scales cap hcap
   exact ⟨s,scap,hs,fun c ↦ atCenter c (observe c s hs)⟩
 
+/-- The first-derivative cost of an actual finite installation increment,
+measured at its own width and slope over the fixed compact chart buffers. -/
+def physicalInstallationNativeCost (A : BufferedScalarAtlas ι n M) (f : M → Y)
+    (s : {r : ℝ // 0 < r}) (slope : ℝ) : ℝ :=
+  let u := fun i ↦ Endpoint.nativeInstallationDisplacement f (A.chart i) 0 s slope
+  let charge := fun i z ↦ max ‖u i ((s : ℝ)⁻¹ • z)‖ ‖fderiv ℝ (u i) ((s : ℝ)⁻¹ • z)‖
+  sSup (insert 0 (⋃ i : ι, charge i '' tsupport (A.cutoff i)))
+
+/-- Smoothness of the actual finite path supplies its native displacement
+germs at the measured costs. Every germ uses the chart of a positive
+partition summand and the very same increment as the finite history. -/
+theorem physicalInstallationNativeSteps_of_smooth_prefix (A : BufferedScalarAtlas ι n M)
+    (F : ℕ → M → Y) (m : ℕ) (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ)
+    (smooth : ∀ i ≤ m, ContMDiff IM IY ∞ (F i)) (nonzero : ∀ i < m, slope i ≠ 0) :
+    Endpoint.FiniteInstallationNativeSteps A F m width slope
+      (fun i ↦ physicalInstallationNativeCost A (F (i+1)-F i) (width i) (slope i)) := by
+  classical
+  intro j hj
+  let f := F (j+1)-F j
+  let s := width j
+  let u := fun i ↦ Endpoint.nativeInstallationDisplacement f (A.chart i) 0 s (slope j)
+  let scale := fun z : X ↦ (s:ℝ) • z
+  let rescale := fun z : X ↦ (s:ℝ)⁻¹ • z
+  let charge := fun i z ↦ max ‖u i (rescale z)‖ ‖fderiv ℝ (u i) (rescale z)‖
+  let prices : Set ℝ := insert 0 (⋃ i : ι, charge i '' tsupport (A.cutoff i))
+  have hf : ContMDiff IM IY ∞ f := (smooth (j+1) (by omega)).sub (smooth j hj.le)
+  have ds : ContDiff ℝ ∞ scale := ContDiff.const_smul (s:ℝ) contDiff_id
+  have dr : Continuous rescale := (ContDiff.const_smul (s:ℝ)⁻¹ (contDiff_id : ContDiff ℝ ∞ (id : X → X))).continuous
+  have compact : IsCompact prices := by
+    apply IsCompact.insert
+    apply isCompact_iUnion
+    intro i
+    let domain := scale ⁻¹' (A.chart i).target
+    have op : IsOpen domain := (A.chart i).open_target.preimage ds.continuous
+    have chart : ContDiffOn ℝ ∞ (f ∘ ((A.chart i).symm : X → M)) (A.chart i).target :=
+      (hf.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (A.smoothChart i))).contDiffOn
+    have composed : ContDiffOn ℝ ∞ ((f ∘ ((A.chart i).symm : X → M)) ∘ scale) domain :=
+      chart.comp ds.contDiffOn (fun _ h ↦ h)
+    have hu : ContDiffOn ℝ ∞ (u i) domain := by
+      simpa only [u,Endpoint.nativeInstallationDisplacement,zero_add,scale,Function.comp_def] using
+        (ContDiffOn.const_smul (((s:ℝ)*slope j)⁻¹) composed)
+    have hd : ContDiffOn ℝ ∞ (fderiv ℝ (u i)) domain := hu.fderiv_of_isOpen op (by simp)
+    have lands : MapsTo rescale (tsupport (A.cutoff i)) domain := by
+      intro z hz
+      change (s:ℝ) • ((s:ℝ)⁻¹ • z) ∈ (A.chart i).target
+      simpa only [smul_smul,mul_inv_cancel₀ s.property.ne',one_smul] using A.supportCutoff i hz
+    exact (A.compactCutoff i).image_of_continuousOn
+      ((hu.continuousOn.comp dr.continuousOn lands).norm.max (hd.continuousOn.comp dr.continuousOn lands).norm)
+  have paid : ∀ v ∈ prices, v ≤ sSup prices := fun _ hv ↦ le_csSup compact.bddAbove hv
+  refine ⟨paid 0 (Set.mem_insert _ _),?_⟩
+  intro x
+  obtain ⟨i,hi⟩ := A.part.exists_pos_of_mem (Set.mem_univ x)
+  have active : x ∈ tsupport (A.part i) := subset_tsupport _ hi.ne'
+  have measured : A.chart i x ∈ tsupport (A.cutoff i) := by
+    apply subset_tsupport
+    change A.cutoff i (A.chart i x) ≠ 0
+    have on : A.cutoff i (A.chart i x) = 1 := A.plateau i x active (Metric.mem_ball_self A.radius_pos)
+    rw [on]
+    exact one_ne_zero
+  have member : x ∈ A.observationBody i := ⟨_,measured,(A.chart i).left_inv (A.subordinate i active)⟩
+  have bound : charge i (A.chart i x) ≤ sSup prices :=
+    paid _ (Set.mem_insert_of_mem _ (Set.mem_iUnion.mpr ⟨i,⟨_,measured,rfl⟩⟩))
+  refine ⟨Endpoint.installationDisplacementGerm_of_coordinates A f hf s (slope j) (sSup prices)
+    (nonzero j hj) x i member 0 ?_ ?_⟩
+  · simpa only [sub_zero] using (le_max_left _ _).trans bound
+  · simpa only [sub_zero] using (le_max_right _ _).trans bound
+
 /-- Construct a short embedding in the critical target with a fixed vertical
 height. Both maps have injective differentials and the fixed readout of the
 embedding agrees with that height at every point. -/
@@ -788,6 +855,87 @@ theorem exists_short_critical_seed_with_height (hn : 7 ≤ n) (g : Reference.Dra
   exact ⟨seed,height,read,smoothSeed,smoothSeed.continuous.isClosedEmbedding (ambient.injective.comp inject),
     seedRank,reserve,smoothHeight,vertical.injective.comp inject,heightRank⟩
 
+/-- Run the guarded iteration from the actual short critical seed. The
+finite path supplies only its later smooth maps, and the measured costs
+of their actual differences supply every native displacement germ. -/
+theorem exists_short_seed_native_installation_run_with_metric (hn : 7 ≤ n)
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    let project := Reference.criticalHeightReadout n hn
+    ∃ seed : M → Y, ContMDiff IM IY ∞ seed ∧ Topology.IsClosedEmbedding seed ∧
+      (∀ x, Function.Injective (mfderiv IM IY seed x)) ∧
+      (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins (project ∘ seed) d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ (B : ℕ → TransferBlock) (grades : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r))
+        (heps : ∀ r, (B r).ε = blockExponent r/2048)
+        (β analytic : ℕ → ℝ) (ha : ∀ r, 0 < analytic r) (hβ0 : ∀ r, 0 ≤ β r)
+        (hβ : ∀ r, 2*β r ≤ blockExponent r/4096),
+        let threshold := physicalUniformThreshold A B analytic ρ hρ
+        let h := physicalInitialAmplitude A B analytic ρ hρ
+        let hp : 0 < h := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).1
+        let hsmall : h < 1 := (physicalInitialAmplitude_spec A B analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+        ∃ η allowance : ℝ, 0 < η ∧ 0 < allowance ∧ ∀ (later : ℕ → M → Y)
+          (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
+          (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ) (m J : ℕ) (μ : ℝ),
+          let F : ℕ → M → Y := fun | 0 => seed | i+1 => later i
+          let cost := fun i ↦ physicalInstallationNativeCost A (F (i+1)-F i) (width i) (slope i)
+          (∀ i < m, ContMDiff IM IY ∞ (later i)) → (B 0).grade ≤ J →
+          0 < μ → μ ≤ 1 → (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
+          Endpoint.installationDerivativeCost slope cost m ≤ allowance →
+          (∀ x p, |(originalResidual g (F 0) x p p - ∑ i ∈ Finset.range m, debit i x p p)/μ^2| ≤
+            η*g.inner x p p) →
+          (∀ i < m, ∀ x p, |ActualMetricHistory.stageError F debit slope i x p p| ≤
+            initialStageTolerance μ slope m η i*g.inner x p p) →
+          ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F 0) project (F m) (cb/2) (db/4),
+            I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1) - F j) ∧
+            ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+              ∀ c : ι → X,
+              (∀ r i z, z ∈ A.observationSet c s i → ExitObservation
+                (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z) →
+              GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
+                ((cb/2)/2) ((db/2)/2) →
+              let σ := (s : ℝ)*μ
+              ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧
+                state 0 = PhysicalIterationState.first h hp hsmall ∧
+                (∀ j, PhysicalFiniteStep A c s hs B g (F m) σ β threshold ρ
+                  (stageIndex entry j) (state j) (state (j+1))) ∧
+                (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
+                let maps := fun j ↦ installedPosition (F m) (state j).position σ
+                let moves := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+                let P := fun x ↦ maps 0 x + ∑' j, moves j x
+                let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
+                let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+                let price := physicalRunMetricPrice A auxiliary
+                Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence maps moves t tail ∧
+                  PhysicalRunHeightConvergence (fun j ↦ project ∘ maps j) (project ∘ P) d tail
+                    (‖project‖*(price*μ)) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  let project := Reference.criticalHeightReadout n hn
+  obtain ⟨seed,height,read,smoothSeed,embedded,rank,short,smoothHeight,injective,immersion⟩ :=
+    exists_short_critical_seed_with_height hn g
+  obtain ⟨cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
+    exists_native_installation_guarded_quartic_run_with_metric A hA g auxiliary project height
+      (smoothHeight.of_le (by simp)) injective immersion
+  refine ⟨seed,smoothSeed,embedded,rank,short,cb,db,upper,floor,ρ,?_,hu,hf,hρ,hρ1,?_⟩
+  · rw [read]
+    exact margins
+  intro B grades heps β analytic ha hβ0 hβ threshold h hp hsmall
+  obtain ⟨η,allowance,hη,allow,install⟩ := run B grades heps β analytic ha hβ0 hβ
+  refine ⟨η,allowance,hη,allow,?_⟩
+  intro later debit width slope m J μ F cost regular grade hμ hμ1 slopes widths
+  have prefix (i : ℕ) (hi : i ≤ m) : ContMDiff IM IY ∞ (F i) := by
+    cases i with
+    | zero => exact smoothSeed
+    | succ i => exact regular i (by omega)
+  have steps := physicalInstallationNativeSteps_of_smooth_prefix A F m width slope prefix
+    (fun j hj ↦ (slopes j hj).ne')
+  exact install F debit width slope cost m J μ read smoothSeed grade hμ hμ1 slopes widths steps
+
+#print axioms physicalInstallationNativeSteps_of_smooth_prefix
+#print axioms exists_short_seed_native_installation_run_with_metric
 #print axioms exists_short_critical_seed_with_height
 #print axioms physicalRunTail_le_dyadic
 #print axioms physical_chart_prefix_series
