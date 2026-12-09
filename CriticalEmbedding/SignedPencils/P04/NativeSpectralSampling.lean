@@ -47,7 +47,7 @@ def NativeHaarSampling [MeasurableSpace Z] (m : Measure Z) (R : A × Z → ℝ)
     IsOpen Op ∧ p₀ ∈ Op ∧ IsOpen W ∧ z₀ ∈ W ∧ 0 < a₀ ∧ 0 < C ∧
     ∀ p ∈ Op, ∀ b ∈ W, ∀ a : ℝ, 0 < a → a ≤ a₀ →
       MapsTo (fun v : Z => (p,b + a • v)) support U ∧
-      ∀ K : Set Z, MeasurableSet K → K ⊆ support → ∀ (w : Z → ℝ≥0∞) (D : ℝ≥0),
+      ∀ K : Set Z, MeasurableSet K → K ⊆ support → ∀ (w : Z → ℝ≥0∞) (D : NNReal),
         (w ≤ᵐ[m.restrict K] fun _ => (D : ℝ≥0∞)) →
         let μ := (m.restrict K).withDensity w
         let Φ := fun v : Z => R (p,b + a • v)
@@ -98,17 +98,23 @@ theorem ambient_spectral_direction_native_haar {r : ℕ}
   obtain ⟨b,Q,g₀,g,H,q,c,hphase,hx,hnode,hr,_⟩ := dir
   let x := fun t => slice (path t)
   let R := ambientFrameRatio j metric C dC e chart b Q g₀ g H
-  have heq : Ψ (x t₀) = z₀ := hmark ▸ (hinv z₀ hzW).1
+  have hmark' : ψ z₀ = x t₀ := hmark
+  have heq : Ψ (x t₀) = z₀ := (congrArg Ψ hmark').symm.trans (hinv z₀ hzW).1
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,hReg⟩ :=
     hphase.2.2.2.2.2.self_of_nhds hnode.self_of_nhds
   have hsR : ContDiffAt ℝ ∞ R (x t₀) := hReg
-  have hγ : ContinuousAt (fun t => Ψ (x t)) t₀ := hΨ.continuousAt.comp hx.continuousAt
+  have hγ : ContinuousAt (fun t => Ψ (x t)) t₀ :=
+    ContinuousAt.comp (f := x) (g := Ψ) hΨ.continuousAt hx.continuousAt
   have hloc : ∀ᶠ t in 𝓝 t₀, ψ (Ψ (x t)) = x t := by
     filter_upwards [hnode,hx.continuousAt.eventually (hX.mem_nhds hbase),
       hγ.eventually (heq.symm ▸ hW.mem_nhds hzW)] with t hn ht hw
     exact ((hinv _ hw).2 _ ht).mp ⟨hn,rfl⟩
+  have hRψ : ContDiffAt ℝ ∞ R (ψ z₀) := by
+    rw [hmark']
+    exact hsR
   have hC' : ContDiffAt ℝ ∞ (fun z : ℝ × Z => R (ψ z.2)) (0,z₀) :=
-    (hmark.symm ▸ hsR).comp (0,z₀) ((hψ.contDiffAt (hW.mem_nhds hzW)).comp (0,z₀) contDiffAt_snd)
+    ContDiffAt.comp (f := fun z : ℝ × Z => ψ z.2) (g := R) (0,z₀) hRψ
+      (ContDiffAt.comp (f := Prod.snd) (g := ψ) (0,z₀) (hψ.contDiffAt (hW.mem_nhds hzW)) contDiffAt_snd)
   refine ⟨b,Q,g₀,g,H,q,c,hphase,?_⟩
   intro support hsupport
   rw [← heq]
@@ -186,7 +192,10 @@ theorem smooth_joint_native_haar_of_physical_crossing
   have hn := htrace.and ht
   have hcomp := actual_ordinary_curve_ratio_deriv_eq j metric (C p₀) (D p₀) e hon hdim
     (ξ ∘ c) b (b' ∘ c) Q (Q' ∘ c) H (H' ∘ c) t₀ hb' hQ'
-    (fun i => ⟨(hcont i).1,(hcc i).1.continuousAt.comp hco,(hcont i).2,(hcc i).2.continuousAt.comp hco⟩)
+    (fun i => ⟨(hcont i).1,
+      ContinuousAt.comp (f := c) (g := fun y : A × Z => b' y i) (hcc i).1.continuousAt hco,
+      (hcont i).2,
+      ContinuousAt.comp (f := c) (g := fun y : A × Z => Q' y i) (hcc i).2.continuousAt hco⟩)
     (hn.mono fun t h => ⟨h.1.1,fun i => ⟨h.1.2.1 i,h.2.2.1 i⟩,h.1.2.2.1,h.2.2.2.1⟩)
     ⟨hseed.2.2.1,by
       filter_upwards [hn] with t h
