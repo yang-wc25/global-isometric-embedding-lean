@@ -39,12 +39,12 @@ depend on L. All these coefficients are supplied before β and η are selected. 
 theorem exists_physicalFeedback_parameters (n r : ℕ) :
     ∃ L : ℕ, 4 < ((L+1 : ℕ) : ℝ)*physicalFeedbackMargin r ∧
       3 ≤ physicalFeedbackGain r*((L+1 : ℕ) : ℝ) ∧
-      ∀ {D : Type*} (I : Finset D) (loss : D → ℝ), ∃ P : PhysicalFeedbackParameters n r,
+      ∀ {«D» : Type*} (I : Finset «D») (loss : «D» → ℝ), ∃ P : PhysicalFeedbackParameters n r,
         ∀ i ∈ I, loss i*(P.β+P.η) ≤ 1/160 := by
   classical
   obtain ⟨L,depth,gain⟩ := exists_integerReturn_depth (physicalFeedbackMargin_pos r)
   refine ⟨L,depth,gain _ le_rfl,?_⟩
-  intro D I loss
+  intro «D» I loss
   let K : ℝ := ∑ i ∈ I, max 0 (loss i)
   have hK : 0 ≤ K := Finset.sum_nonneg (fun _ _ ↦ le_max_left _ _)
   have hn : 0 < 4*(1+2*(n : ℝ)) := by positivity
@@ -66,19 +66,19 @@ theorem exists_physicalFeedback_parameters (n r : ℕ) :
   have major := mul_le_mul_of_nonneg_right bound (show 0 ≤ t+t by linarith only [ht])
   nlinarith only [major,fee,ht]
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "MetricData" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
 
-variable {A : BufferedScalarAtlas ι n M} {s : {v : ℝ // 0 < v}} {hs : (s : ℝ) ≤ 1}
+variable {A : BufferedScalarAtlas «ι» n M} {s : {v : ℝ // 0 < v}} {hs : (s : ℝ) ≤ 1}
   {B : ℕ → TransferBlock} {σ : ℝ} {r : ℕ}
 
 /-- Margin left after paying the actual incoming and smoothing exponents. -/
 theorem PhysicalIterationStandard.feedback_margin
-    {c : ι → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
+    {c : «ι» → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
     {p : PhysicalIterationState (n := n) (M := M)}
     (std : PhysicalIterationStandard A c s hs B metric Fstar σ r p)
     (exp : (B r).ε = blockExponent r/2048) :
@@ -93,7 +93,7 @@ theorem PhysicalIterationStandard.feedback_margin
 width ratios, the exit velocity reserve and the smoothing band are consequences
 for the very same block, independently of the label's derivative order. -/
 theorem PhysicalIterationStandard.feedback_windows
-    {c : ι → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
+    {c : «ι» → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
     {p : PhysicalIterationState (n := n) (M := M)}
     (std : PhysicalIterationStandard A c s hs B metric Fstar σ r p)
     (exp : (B r).ε = blockExponent r/2048) (P : PhysicalFeedbackParameters n r)
@@ -153,25 +153,25 @@ theorem PhysicalIterationStandard.feedback_windows
 /-- A finite chart and order table fixed before the active label set. It bounds
 both the bare transport in the last error and the stress read of each internal
 transport, including the case of a vanishing stress read. -/
-def physicalFeedbackTransportPrice {D V : Type*} [Fintype D] [SeminormedAddCommGroup V]
-    (transport : D → ℝ) (read : D → V) : ℝ :=
-  1+∑ i : D, max 0 (transport i)*(1+‖read i‖)
+def physicalFeedbackTransportPrice {«D» V : Type*} [Fintype «D»] [SeminormedAddCommGroup V]
+    (transport : «D» → ℝ) (read : «D» → V) : ℝ :=
+  1+∑ i : «D», max 0 (transport i)*(1+‖read i‖)
 
-theorem physicalFeedbackTransportPrice_spec {D V : Type*} [Fintype D] [SeminormedAddCommGroup V]
-    (transport : D → ℝ) (read : D → V) :
+theorem physicalFeedbackTransportPrice_spec {«D» V : Type*} [Fintype «D»] [SeminormedAddCommGroup V]
+    (transport : «D» → ℝ) (read : «D» → V) :
     1 ≤ physicalFeedbackTransportPrice transport read ∧
       ∀ i, transport i ≤ physicalFeedbackTransportPrice transport read ∧
         ‖read i‖*transport i ≤ physicalFeedbackTransportPrice transport read := by
   classical
   let f := fun i ↦ max 0 (transport i)*(1+‖read i‖)
-  have hf (i : D) : 0 ≤ f i := mul_nonneg (le_max_left _ _) (by positivity)
-  have sum0 : 0 ≤ ∑ j : D, f j := Finset.sum_nonneg (fun i _ ↦ hf i)
-  change 1 ≤ 1+∑ j : D, f j ∧ _
+  have hf (i : «D») : 0 ≤ f i := mul_nonneg (le_max_left _ _) (by positivity)
+  have sum0 : 0 ≤ ∑ j : «D», f j := Finset.sum_nonneg (fun i _ ↦ hf i)
+  change 1 ≤ 1+∑ j : «D», f j ∧ _
   refine ⟨by linarith only [sum0],?_⟩
   intro i
-  have bound : f i ≤ ∑ j : D, f j := Finset.single_le_sum (fun j _ ↦ hf j) (Finset.mem_univ i)
+  have bound : f i ≤ ∑ j : «D», f j := Finset.single_le_sum (fun j _ ↦ hf j) (Finset.mem_univ i)
   have big : f i ≤ physicalFeedbackTransportPrice transport read := by
-    change f i ≤ 1+∑ j : D, f j
+    change f i ≤ 1+∑ j : «D», f j
     linarith only [bound]
   have price := le_max_right 0 (transport i)
   have pos := le_max_left 0 (transport i)
@@ -207,7 +207,7 @@ theorem physicalFeedbackEntryCap_spec {r : ℕ} {C Ct : ℝ} (hC : 0 < C) (hCt :
 /-- At the same entry threshold the source cutoff also fits inside the
 sampled determinant reserve, as required by the transported shape rows. -/
 theorem PhysicalIterationStandard.feedback_cutoff_le_det
-    {c : ι → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
+    {c : «ι» → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
     {p : PhysicalIterationState (n := n) (M := M)}
     (std : PhysicalIterationStandard A c s hs B metric Fstar σ r p)
     (exp : (B r).ε = blockExponent r/2048) (P : PhysicalFeedbackParameters n r)
@@ -259,7 +259,7 @@ local notation "Rows" => (X → StrongDual ℝ S) × (X → StrongDual ℝ S)
 unit-source solver. The scalar sequence appearing here is the one summed
 in the component fees below. -/
 theorem PhysicalIterationStandard.feedback_rows
-    {c : ι → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
+    {c : «ι» → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
     {p : PhysicalIterationState (n := n) (M := M)}
     (std : PhysicalIterationStandard A c s hs B metric Fstar σ r p)
     (exp : (B r).ε = blockExponent r/2048) (P : PhysicalFeedbackParameters n r)
@@ -288,13 +288,13 @@ theorem PhysicalIterationStandard.feedback_rows
 /-- Sum the fees using the actual repeated-row budgets. A label selects
 one of the fixed source readings and its transport price for this finite
 order. The amplitude threshold does not use the number of active labels. -/
-theorem PhysicalIterationStandard.integerReturn_fees {D J : Type*} [Fintype D]
-    {c : ι → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
+theorem PhysicalIterationStandard.integerReturn_fees {«D» J : Type*} [Fintype «D»]
+    {c : «ι» → E n} {metric : MetricData} {Fstar : M → E (criticalDim n)}
     {p : PhysicalIterationState (n := n) (M := M)}
     (std : PhysicalIterationStandard A c s hs B metric Fstar σ r p)
     (exp : (B r).ε = blockExponent r/2048) (P : PhysicalFeedbackParameters n r)
-    (ident : D → S ≃ₗ[ℝ] SymmetricSquare X) (transport : D → ℝ)
-    (I : Finset J) (kind : J → D) (x Δ seed : J → ℝ) (L m k : ℕ) (grade : J → ℕ → ℕ)
+    (ident : «D» → S ≃ₗ[ℝ] SymmetricSquare X) (transport : «D» → ℝ)
+    (I : Finset J) (kind : J → «D») (x Δ seed : J → ℝ) (L m k : ℕ) (grade : J → ℕ → ℕ)
     {C T μ fast CT Cnor modulated : ℝ} (hC : 0 < C)
     (cap : p.amplitude ≤ physicalFeedbackEntryCap r C
       (physicalFeedbackTransportPrice transport (fun d ↦ integerFeedbackStressRead (ident d))))
