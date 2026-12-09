@@ -1,0 +1,60 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796785660373",
+  "timestamp_utc": "2026-12-09T03:08:09Z",
+  "commit_sha": "8b372a573e98c06539a79fe4a1feb1b55fc4f4c0",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 35,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.TransverseProjectiveSlice"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.normalizedPlaneZero_countable_images",
+    "CriticalEmbedding.SignedPencils.P03.intrinsicCubicBadCharts_of_transverse_conic_equations",
+    "CriticalEmbedding.SignedPencils.P03.exists_linearFrame_with_normalized_level_atlases"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/TransverseProjectiveSlice.lean": {
+      "bytes": 11530,
+      "git_blob_sha": "e9a2e42a6afa6145cc6b746e3646ca4aae86724d"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.TransverseProjectiveSlice",
+      "exit_code": 1,
+      "duration_sec": 8.9,
+      "output_bytes": 255909
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 262,
+      "git_blob_sha": "fdaa13e1ace002eb9dba74d69e0e4c006d23ebc1"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 75.66
+}
