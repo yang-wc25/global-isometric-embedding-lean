@@ -688,9 +688,14 @@ theorem comoving_growing_tail (G : (ℝ × X) → PolynomialMark J n N) (sg : Po
   let base : Z := ((ρ,(0,x)),y)
   let vec : Z := ((0,(1,-y)),0)
   let path := fun t : ℝ ↦ base+t • vec
-  have path_eq (t : ℝ) : path t = ((ρ,(t,x+t • (-y))),y) := by
-    change ((ρ, (0, x)), y) + t • ((0, (1, -y)), (0 : X)) = ((ρ, (t, x + t • (-y))), y)
-    simp only [Prod.smul_mk, Prod.mk_add_mk, smul_zero, add_zero, zero_add, smul_eq_mul, mul_one]
+  have path_eq (t : ℝ) : path t = ((ρ,(t,x+t • (-y))),y) :=
+    Prod.ext
+      (Prod.ext
+        (by change ρ + t * 0 = ρ; ring)
+        (Prod.ext
+          (by change (0 : ℝ) + t * 1 = t; ring)
+          (by change x + t • (-y) = x + t • (-y); rfl)))
+      (by change y + t • (0 : X) = y; rw [smul_zero, add_zero])
   have cp : ContDiff ℝ ∞ path := contDiff_const.add (contDiff_id.smul contDiff_const)
   have eqLine : line ρ x y = E ∘ path := funext fun t ↦ (congrArg E (path_eq t)).symm
   have loc : E =ᶠ[𝓝 (path s)] f := by rw [path_eq]; exact coincide ρ _ hit y
