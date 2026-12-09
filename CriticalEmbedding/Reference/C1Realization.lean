@@ -692,6 +692,97 @@ theorem exists_selfTransverse_immersion_with_componentwise_even_normal_zeros
   exact even_normal_zeros_on_clopen_of_selfTransverse_immersion hn f s hf hi hself
     hs hnormal hzero hfinite (connectedComponent x) isClopen_connectedComponent
 
+/-- The two material blocks use the same tangent basis. Changes of this
+basis multiply the determinant by a square, also on a nonorientable manifold. -/
+noncomputable def normalZeroIndex
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    (f s : M → E (2*n)) (x : M) : ℤ :=
+  NewBatch10.relativeZeroIndex
+    ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
+      (tangentSpaceCastModel 𝓘(ℝ, E n) x).symm.toLinearEquiv)
+    (mvfderiv 𝓘(ℝ, E n) f x).toLinearMap (mvfderiv 𝓘(ℝ, E n) s x).toLinearMap
+
+theorem normalZeroIndex_sign
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    (f s : M → E (2*n)) (x : M)
+    (hzero : (mvfderiv 𝓘(ℝ, E n) s x).toLinearMap.range =
+      GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x) :
+    normalZeroIndex f s x = 1 ∨ normalZeroIndex f s x = -1 := by
+  apply (NewBatch10.relativeZeroIndex_properties
+    ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
+      (tangentSpaceCastModel 𝓘(ℝ, E n) x).symm.toLinearEquiv)
+    (mvfderiv 𝓘(ℝ, E n) f x).toLinearMap (mvfderiv 𝓘(ℝ, E n) s x).toLinearMap ?_).2.1
+  exact hzero
+
+/-- The signed obstruction computed from this section's actual finite zero set. -/
+noncomputable def normalEulerNumberOn
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    (f s : M → E (2*n)) (C : Set M) (hfinite : {x : M | s x=0}.Finite) : ℤ :=
+  let Z := {x : M | x ∈ C ∧ s x=0}
+  let hZ : Z.Finite := hfinite.subset (fun _ hx ↦ hx.2)
+  ∑ x ∈ hZ.toFinset, normalZeroIndex f s x
+
+private theorem even_finset_sum_of_signs {X : Type*} (S : Finset X) (a : X → ℤ)
+    (hsign : ∀ x ∈ S, a x=1 ∨ a x= -1) (heven : Even S.card) :
+    Even (∑ x ∈ S, a x) := by
+  classical
+  have correction (T : Finset X) :
+      (∀ x ∈ T, a x=1 ∨ a x= -1) →
+        ∃ k : ℤ, (∑ x ∈ T, a x) = (T.card : ℤ)+2*k := by
+    induction T using Finset.induction_on with
+    | empty =>
+      intro _
+      exact ⟨0,by simp⟩
+    | @insert x T hx ih =>
+      intro ht
+      obtain ⟨k,hk⟩ := ih (fun y hy ↦ ht y (Finset.mem_insert_of_mem hy))
+      rcases ht x (Finset.mem_insert_self x T) with h | h
+      · refine ⟨k,?_⟩
+        rw [Finset.sum_insert hx,Finset.card_insert_of_not_mem hx,h,hk]
+        push_cast
+        ring
+      · refine ⟨k-1,?_⟩
+        rw [Finset.sum_insert hx,Finset.card_insert_of_not_mem hx,h,hk]
+        push_cast
+        ring
+  obtain ⟨k,hk⟩ := correction S hsign
+  obtain ⟨j,hj⟩ := heven
+  have hj' : (S.card : ℤ) = (j : ℤ)+(j : ℤ) := by exact_mod_cast hj
+  refine ⟨(j : ℤ)+k,?_⟩
+  rw [hk,hj']
+  ring
+
+/-- The integer signed normal-zero obstruction is even on every clopen
+component of this immersion. The counted points and both derivative blocks
+belong to the original chosen immersion and normal section. -/
+theorem even_normalEulerNumberOn_of_selfTransverse_immersion
+    {n : ℕ} (hn : 0 < n) {M : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (f s : M → E (2*n))
+    (hf : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) ∞ f)
+    (hi : ∀ x, Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) f x))
+    (hself : ∀ x y, x ≠ y → f x = f y →
+      Bijective (mvfderiv ((𝓘(ℝ, E n)).prod 𝓘(ℝ, E n))
+        (fun z : M × M ↦ f z.1-f z.2) (x,y)))
+    (hs : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n)) ∞ s)
+    (hnormal : ∀ x, s x ∈ GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x)
+    (hzero : ∀ x, s x=0 →
+      (mvfderiv 𝓘(ℝ, E n) s x).toLinearMap.range =
+        GlobalEmbedding.Paper.normalSpace (I := 𝓘(ℝ, E n)) f x)
+    (hfinite : {x : M | s x=0}.Finite) (C : Set M) (hC : IsClopen C) :
+    Even (normalEulerNumberOn f s C hfinite) := by
+  let Z := {x : M | x ∈ C ∧ s x=0}
+  have hZ : Z.Finite := hfinite.subset (fun _ hx ↦ hx.2)
+  change Even (∑ x ∈ hZ.toFinset, normalZeroIndex f s x)
+  refine even_finset_sum_of_signs hZ.toFinset (normalZeroIndex f s) ?_ ?_
+  · intro x hx
+    have hx' : x ∈ Z := by simpa only [Set.Finite.mem_toFinset] using hx
+    exact normalZeroIndex_sign f s x (hzero x hx'.2)
+  · rw [← Set.ncard_eq_toFinset_card Z hZ]
+    exact even_normal_zeros_on_clopen_of_selfTransverse_immersion hn f s hf hi hself
+      hs hnormal hzero hfinite C hC
+
 end NormalZeroParity
 
 end CriticalEmbedding.Reference
