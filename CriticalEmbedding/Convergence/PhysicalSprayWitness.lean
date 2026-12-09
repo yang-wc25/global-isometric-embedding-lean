@@ -23,8 +23,8 @@ open scoped ContDiff Topology BigOperators
 namespace CriticalEmbedding.Convergence
 open Installation Smoothing
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype ι]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
 
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -71,23 +71,23 @@ theorem PhysicalSpraySource.normal_gap_lt_one {hn : 7 ≤ n} {g g' : MetricData}
 /-- The selected source supplies both the actual first-block entrance and
 the first-array reserve on its very own completed installation. The finite
 operations remain explicit in both estimates. -/
-theorem PhysicalSpraySource.install_at_scale (hn : 7 ≤ n) (A : BufferedScalarAtlas ι n M)
+theorem PhysicalSpraySource.install_at_scale (hn : 7 ≤ n) (A : BufferedScalarAtlas «ι» n M)
     (blocks : ℕ → TransferBlock) (g g' : MetricData) (analytic : ℕ → ℝ) (ρ : ℝ)
     (hρ : 0 < ρ) (ha : ∀ r, 0 < analytic r) (b : M → V) (δ : ℝ)
     (f fRef u : M → U) (H : Debit) (C a η : ℝ)
     (source : PhysicalSpraySource hn g g' b δ f fRef u H C a η)
     (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1) (grade : (blocks 0).grade ≤ (blocks 1).grade+1)
-    (c : ι → X) (s : {t : ℝ // 0 < t}) (hs : (s : ℝ) ≤ 1)
+    (c : «ι» → X) (s : {t : ℝ // 0 < t}) (hs : (s : ℝ) ≤ 1)
     (native : RealizedSprayNativeClass A g' H fRef u (initialCriticalGraph hn δ u b)
       μ (physicalInitialAmplitude A blocks analytic ρ hρ) ((blocks 1).grade+1) s)
-    (F P : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (m : ℕ)
+    (F P : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ) (m : ℕ)
     (start : F 0 = initialCriticalGraph hn δ u b)
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i)
-    (split : ∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w)
+    (split : ∀ x v w, (∑ i ∈ Finset.range m, «D» i x v w) = H x v w)
     (hslope : ∀ i < m, 0 < slope i) (hP : ∀ i < m, ContMDiff IM IY ∞ (P i))
-    (hD : ∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i))
+    (hD : ∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor («D» i))
     (metricRows : ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k ≤ (blocks 0).grade,
-      ‖iteratedFDeriv ℝ k (nativeInstallationStage F D slope i (A.chart j) (c j) s) z‖ ≤
+      ‖iteratedFDeriv ℝ k (nativeInstallationStage F «D» slope i (A.chart j) (c j) s) z‖ ≤
         initialStageTolerance μ slope m (physicalInitialAmplitude A blocks analytic ρ hρ/2) i)
     (positionRows : ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 2 ≤ k → k ≤ (blocks 1).grade →
       ((physicalInitialAmplitude A blocks analytic ρ hρ)^(blocks 0).ε)^(k-1) *
@@ -104,14 +104,14 @@ theorem PhysicalSpraySource.install_at_scale (hn : 7 ≤ n) (A : BufferedScalarA
         (width*h^(blocks 0).ε)^(k-1) *
           ‖iteratedFDeriv ℝ k (fderiv ℝ (nativeReferenceMap A c s (F m) j)) z‖ ≤ 1/2 :=
   RealizedSprayNativeClass.blockEntrance_and_referenceJets_half A c s hn blocks g g' analytic ρ hρ ha
-    b δ f fRef u H C a η source.raw μ hμ hμ1 hs grade native F P D slope m start step split
+    b δ f fRef u H C a η source.raw μ hμ hμ1 hs grade native F P «D» slope m start step split
     hslope hP hD metricRows positionRows
 
 /-- Select B from the prescribed reduced metric and h₀ from the analytic
 block family first. TB01 then gives fRef followed by one u at the requested
 accuracy. All source tables and the true normal gap hold for that very u,
 at one native radius small enough for the elected output grade. -/
-theorem exists_physicalSprayWitness [CompactSpace M] (hn : 7 ≤ n) (A : BufferedScalarAtlas ι n M)
+theorem exists_physicalSprayWitness [CompactSpace M] (hn : 7 ≤ n) (A : BufferedScalarAtlas «ι» n M)
     (blocks : ℕ → TransferBlock) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ r, 0 < analytic r)
     (g g' : MetricData) (b : M → V) {δ : ℝ} (hδ : 0 < δ) (hb : ContMDiff IM IV ∞ b)
     (bInjective : Function.Injective b)
