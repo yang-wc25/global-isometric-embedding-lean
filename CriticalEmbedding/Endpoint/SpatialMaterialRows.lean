@@ -1443,6 +1443,74 @@ theorem exists_mother_mean_jet_remainder (a : I) (t : MeanIntensityField A) (E :
   exact (read.norm_compContinuousMultilinearMap_le _).trans
     ((mul_le_mul_of_nonneg_left (bound j hj) (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm)
 
+/-- The signed error on the full material table. All original sources use
+the same physical width and keep their own cutoff radii. The leading
+term is the grade-zero operator of precisely the table producing them. -/
+theorem exists_table_mean_jet_remainder (t : MeanIntensityField A) (E : ∀ a : I, G.Coefficients a t)
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let stress := normalMeanStressReader D.stress
+    let leading := fun x : X ↦ if hx : x ∈ D.domain then (G.table pol).operator 0 t ⟨x,hx⟩ else 0
+    let physical := fun (d : ℝ) (a : I) (x : X) ↦
+      let L := G.mother pol a
+      (stress.comp (G.transport a).toContinuousLinearMap)
+        (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure)
+    ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∃ flight > 0,
+      ∀ m N : ℕ, ∃ C ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+        (∀ a, G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d/G.radius a d| ≤ flight) →
+        let difference := fun x ↦ stress (leading x) - ∑ a, physical d a x
+        ∀ z ∈ centers, ContDiffAt ℝ ∞ difference z ∧
+          ∀ j ≤ m, ‖iteratedFDeriv ℝ j difference z‖ ≤ C*(d+∑ a, (G.radius a d)^N) := by
+  classical
+  intro stress leading physical
+  let column := fun (a : I) (x : X) ↦ if hx : x ∈ D.domain then
+    let z : D.domain := ⟨x,hx⟩
+    let label := G.labels z a
+    t z label.1 label.2 • ((A z).menu label.1).column label.2 else 0
+  have sumColumns (x : X) (hx : x ∈ D.domain) : leading x = ∑ a, column a x := by
+    let z : D.domain := ⟨x,hx⟩
+    let term := fun u : Slots z ↦ t z u.1 u.2 • ((A z).menu u.1).column u.2
+    calc
+      _ = (G.table pol).operator 0 t z := dif_pos hx
+      _ = (A z).leading (t z) := (G.table pol).operator_zero t z
+      _ = ∑ u, term u := (Fintype.sum_sigma term).symm
+      _ = ∑ a : I, term (G.labels z a) := ((G.labels z).sum_comp term).symm
+      _ = _ := by simp only [column,dif_pos hx,z,term]
+  choose rad hr cap travel ht buy using fun a : I ↦
+    G.exists_mother_mean_jet_remainder pol a t (E a) centers compact inside
+  have common (b : I → ℝ) (positive : ∀ a, 0 < b a) : ∃ s > 0, ∀ a, s ≤ b a := by
+    have small : ∀ᶠ s in 𝓝[>] (0:ℝ), ∀ a, s < b a :=
+      eventually_all.2 fun a ↦ (eventually_lt_nhds (positive a)).filter_mono nhdsWithin_le_nhds
+    obtain ⟨s,hs,each⟩ := ((self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and small).exists
+    exact ⟨s,hs,fun a ↦ (each a).le⟩
+  obtain ⟨r,hr₀,fit⟩ := common rad hr
+  obtain ⟨s,hs,flight⟩ := common travel ht
+  refine ⟨r,hr₀,fun a ↦ (fit a).trans (cap a),s,hs,?_⟩
+  intro m N
+  choose fee pos price using fun a : I ↦ buy a m N
+  refine ⟨∑ a, fee a,Finset.sum_nonneg (fun a _ ↦ pos a),?_⟩
+  intro d hd active difference z hz
+  let atom := fun (a : I) (x : X) ↦ physical d a x - stress (column a x)
+  have atAtom (a : I) : ContDiffAt ℝ ∞ (atom a) z ∧
+      ∀ j ≤ m, ‖iteratedFDeriv ℝ j (atom a) z‖ ≤ fee a*(d+(G.radius a d)^N) :=
+    price a d ⟨hd.1,hd.2.trans (fit a)⟩ (active a).1 ((active a).2.trans (flight a)) z hz
+  have germ : difference =ᶠ[𝓝 z] fun x ↦ -(∑ a, atom a x) := by
+    filter_upwards [D.openDomain.mem_nhds (inside hz)] with x hx
+    simp only [difference,atom,sumColumns x hx,map_sum,Finset.sum_sub_distrib,neg_sub]
+  have smooth : ContDiffAt ℝ ∞ (fun x ↦ ∑ a, atom a x) z :=
+    ContDiffAt.sum (fun a _ ↦ (atAtom a).1)
+  refine ⟨smooth.neg.congr_of_eventuallyEq germ,?_⟩
+  intro j hj
+  rw [((germ.iteratedFDeriv ℝ j).eq_of_nhds),iteratedFDeriv_neg_apply,norm_neg,
+    iteratedFDeriv_fun_sum_apply (fun a _ ↦ (atAtom a).1.of_le (by simp))]
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro a _
+  apply ((atAtom a).2 j hj).trans
+  apply mul_le_mul_of_nonneg_left _ (pos a)
+  apply add_le_add_left
+  exact Finset.single_le_sum (fun b _ ↦ pow_nonneg (active b).1.1.le N) (Finset.mem_univ a)
+
 theorem exists_nativeReading_rows (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t) (j r N : ℕ) :
     ∃ fee ≥ 0, ∀ v : Pos, (v:ℝ) ≤ 1 →
       ∃ rows : MaterialIntegralRows N v D.domain volume (G.nativeReading pol a t j r), rows.price = fee := by
