@@ -427,7 +427,9 @@ theorem exists_smooth_disk_insertion_chart {n : ℕ} {M Y : Type*} [TopologicalS
     refine ⟨subset_closure (show φ.symm y ∈ support (χ : M → ℝ) from ?_),hy⟩
     have hχ' : χ (φ.symm y) = 1 :=
       χ.one_of_dist_le (φ.map_target ht) (by rw [hy]; exact hd')
-    exact hχ' ▸ one_ne_zero
+    change χ (φ.symm y) ≠ 0
+    rw [hχ']
+    exact one_ne_zero
 
 open Filter Function Set Topology Manifold in
 open scoped ContDiff in
@@ -570,7 +572,7 @@ have both distinguished columns reversed. All other zero jets agree with
 the original ones. Every local change is confined to the given open set. -/
 theorem exists_normal_finite_zero_flips {n : ℕ} {M Y : Type*} [TopologicalSpace M]
     [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
-    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [DecidableEq M]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
     (P : M → Submodule ℝ Y) (N S : M → Y)
     (hN : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ N) (hS : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Y) ∞ S)
     (hNP : ∀ y, N y ∈ P y) (hSP : ∀ y, S y ∈ P y)
