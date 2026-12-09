@@ -4538,6 +4538,91 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
     · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k memW]
       exact rightJet.restrict_bound openW memW
 
+/-- Affine approximation of the actual angular observation jets pays the angular
+part of the broad registered mean. The same positive rule supplies the original
+positions and their moment identity at each active center of positive spatial mass.
+The actual angular readings outside the active set agree on an observation germ. -/
+open scoped NNReal in
+def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_moment_approximations
+    {n q cnt N J : ℕ} {ι M BIdx F C Γ Θ V₀ : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx] [Fintype C]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [PseudoMetricSpace Γ] [CompactSpace Γ]
+    [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
+    [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (phase : (ℕ ⊕ ℕ) → M → ℝ)
+    (wave : (ℕ ⊕ ℕ) → ℝ) (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (means : Fin cnt → QuarticMeanField n M)
+    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw
+      (0 : Fin 2).castSucc cnt means 0)
+    {μ : C → Measure Θ} {moments : C → Θ → V₀}
+    (rule : ∀ c, PositiveMomentRule (μ c) (moments c) N)
+    (space : C → ℝ) (nonneg : ∀ c, 0 ≤ space c)
+    (active : ι → E n → Finset C)
+    (obs : GlobalPrimaryObservations Γ ι Θ n M J) (param : C → Γ)
+    (chart : ∀ i, obs.chart i = site.chart i) (window : ∀ i, site.obs i ⊆ obs.window i)
+    (carrierWave : C → Fin N → ℝ) (leading A : ι → E n → ChartForm (E n)) :
+    let L := site.withMaterialPhases phase wave
+    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+    let params := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) stress βbasis basis site.atlas win r m rates raw
+    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc
+    let movement : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient
+    let error := (raw.meanError 0 : ℝ) * site.amplitude ^ (1 + 1 / 8 : ℝ)
+    let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=
+      ⟨spatialPrimaryWeight rule space (fun c ↦ obs.primary (param c)) carrierWave, sampledPrimaryLabel⟩
+    let cellMean := fun (i : ι) c ↦ obs.continuum (μ c) (param c) i
+    let sample := fun (i : ι) c (y : E n) ↦ ∑ h, (rule c).weight h •
+      (obs.primary (param c)).chartMean (L.chart i) ((rule c).node h) y
+    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →
+    movement ≤ raw.meanMovement 0 → grade ≤ J →
+    (∀ i, EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -
+      chartTensorField (L.chart i) (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G
+        (finiteNormalMean Finset.univ means).field) y) (leading i) (L.chart i).target) →
+    (∀ i z, z ∈ L.obs i → ∀ k ≤ grade, ∀ u v : E n,
+      ∃ spatialFee right : ℝ, ∃ η : C → ℝ,
+        (spatialFee + ∑ c ∈ active i z, space c * ((L.δ^k * (2 * η c)) * (‖u‖ * ‖v‖))) + right ≤
+          error * (‖u‖ * ‖v‖) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ A i y u v - (∑ c, space c • cellMean i c y) u v)
+          z k L.δ spatialFee) ∧
+        (∀ c ∉ active i z, 0 < space c →
+          (fun y ↦ sample i c y u v) =ᶠ[𝓝 z] (fun y ↦ cellMean i c y u v)) ∧
+        (∀ c ∈ active i z, 0 < space c → IsProbabilityMeasure (μ c) ∧
+          Integrable (moments c) (μ c) ∧ 0 ≤ η c ∧
+          ∃ T : V₀ →L[ℝ] ((E n) [×k]→L[ℝ] (ChartForm (E n))), ∃ b : (E n) [×k]→L[ℝ] (ChartForm (E n)),
+            ∀ θ, ‖(obs.family.atInput (param c) i).jet k z θ - (b + T (moments c θ))‖ ≤ η c) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ leading i y u v - A i y u v) z k L.δ right)) →
+    MaterialGridMeanData (q := q) stress βbasis basis site phase wave r m rates raw U U U
+      (0 : Fin 2).castSucc := by
+  classical
+  intro L win params grade movement error U cellMean sample width loss reserve fits read costs
+  apply MaterialGridMeanData.of_broad_registered_cell_error_jets (q := q) stress βbasis basis
+    site phase wave r m rates raw means source rule space nonneg (fun c ↦ obs.primary (param c))
+    carrierWave leading A width loss reserve read
+  intro i z hz k hk u v
+  obtain ⟨spatialFee,right,η,paid,spatial,off,approx,rightJet⟩ := costs i z hz k hk u v
+  let fee := fun c ↦ (L.δ^k * (2 * η c)) * (‖u‖ * ‖v‖)
+  have hδ : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
+  refine ⟨spatialFee + ∑ c ∈ active i z, space c * fee c,right,paid,?_,rightJet⟩
+  apply registered_active_cell_quadrature_jet (active i z) space nonneg (A i) (cellMean i) (sample i)
+    u v z k hδ fee spatial off
+  intro c hit hc
+  obtain ⟨probability,momentsInt,hη,T,b,close⟩ := approx c hit hc
+  letI := probability
+  have bound := (rule c).diagonal_error_jet obs momentsInt (param c) i
+    (window i hz) (hk.trans fits) hδ hη T b close u v
+  have diagonal : (rule c).diagonal obs (param c) i = sample i c := by
+    rw [(rule c).diagonal_eq]
+    change (fun y ↦ ∑ h, (rule c).weight h • (obs.primary (param c)).chartMean
+      (obs.chart i) ((rule c).node h) y) = _
+    rw [chart i] <;> rfl
+  rw [diagonal] at bound
+  exact bound
+
 /-- The registered spatial primary and the placed broad mean use the same observed
 Hermitian integral in both quadrature errors. -/
 open scoped NNReal in

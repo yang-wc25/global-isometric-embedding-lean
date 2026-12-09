@@ -708,6 +708,41 @@ theorem registered_cell_quadrature_jet {Cell : Type*} [Fintype Cell]
   rw [split]
   exact subtract_component_jets hδ (Classical.choice spatial) combined
 
+/-- At a fixed observer only the active spatial centers contribute to the
+angular error price. The sampled tensor itself still uses every center. -/
+theorem registered_active_cell_quadrature_jet {Cell : Type*} [Fintype Cell]
+    (active : Finset Cell) (mass : Cell → ℝ) (hm : ∀ c, 0 ≤ mass c)
+    (A : X₀ → ChartForm X₀) (mean sample : Cell → X₀ → ChartForm X₀)
+    (u v z : X₀) (k : ℕ) {δ spatialFee : ℝ} (hδ : 0 ≤ δ) (fee : Cell → ℝ)
+    (spatial : Nonempty (QuarticComponentJet
+      (fun y ↦ A y u v - (∑ c, mass c • mean c y) u v) z k δ spatialFee))
+    (off : ∀ c ∉ active, 0 < mass c →
+      (fun y ↦ sample c y u v) =ᶠ[𝓝 z] (fun y ↦ mean c y u v))
+    (angular : ∀ c ∈ active, 0 < mass c → Nonempty (QuarticComponentJet
+      (fun y ↦ sample c y u v - mean c y u v) z k δ (fee c))) :
+    Nonempty (QuarticComponentJet (fun y ↦ A y u v - (∑ c, mass c • sample c y) u v)
+      z k δ (spatialFee + ∑ c ∈ active, mass c * fee c)) := by
+  classical
+  let localFee (c : Cell) := if c ∈ active then fee c else 0
+  have priced (c : Cell) (hc : 0 < mass c) : Nonempty (QuarticComponentJet
+      (fun y ↦ sample c y u v - mean c y u v) z k δ (localFee c)) := by
+    by_cases hit : c ∈ active
+    · simpa only [localFee, if_pos hit] using angular c hit hc
+    · have zero : (fun y ↦ sample c y u v - mean c y u v) =ᶠ[𝓝 z] (0 : X₀ → ℝ) := by
+        filter_upwards [off c hit hc] with y hy
+        exact sub_eq_zero.mpr hy
+      have reg : ContDiffAt ℝ k (0 : X₀ → ℝ) z := contDiffAt_const
+      refine ⟨⟨univ, isOpen_univ, mem_univ z, (reg.congr_of_eventuallyEq zero).contDiffWithinAt, ?_⟩⟩
+      rw [iteratedFDerivWithin_of_isOpen k isOpen_univ (mem_univ z), (zero.iteratedFDeriv ℝ k).eq_of_nhds]
+      simp [localFee, hit, iteratedFDeriv_zero]
+  have price : ∑ c, mass c * localFee c = ∑ c ∈ active, mass c * fee c := by
+    calc
+      _ = ∑ c ∈ active, mass c * localFee c :=
+        (Finset.sum_subset (Finset.subset_univ active) (fun c _ hc ↦ by simp [localFee, hc])).symm
+      _ = _ := Finset.sum_congr rfl (fun c hc ↦ by simp [localFee, hc])
+  rw [← price]
+  exact registered_cell_quadrature_jet mass hm A mean sample u v z k hδ localFee spatial priced
+
 /-- A common position/velocity price for an actual, already constructed
 global normal mean. The finite compact atlas is fixed before choosing
 the common price. It includes position degree zero and the native
