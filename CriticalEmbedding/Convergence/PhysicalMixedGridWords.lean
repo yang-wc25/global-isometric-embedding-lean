@@ -236,36 +236,36 @@ theorem mixedGridIndex_fourier_sum {n : ℕ} (P : Cut → Finset κ) (k : ℕ) (
 end Index
 
 section Geometry
-variable {n : ℕ} {Cut ι M V F : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {Cut «ι» M V F : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
     [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {q : ℕ}
 local notation "X" => E n
 local notation "IM" => 𝓘(ℝ,E n)
-local notation "Word" => MixedIntegerWord κ ι V F n q
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Word" => MixedIntegerWord κ «ι» V F n q
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
 
 /-- At a point in the closure of the nonzero incoming rows, continuity
 of the inverse chart moves every complement neighborhood back to the
 solving chart. This retains the true closed support of its cutoff. -/
-theorem mixedWordBody_subset_material_support (e : OpenPartialHomeomorph M X) (D : Word) (mask : M → ℝ)
-    (inside : D.body ⊆ e.target)
-    (zero : ∀ y ∈ D.domain, mask (e.symm y) = 0 → D.forcing.1 y = 0 ∧ D.forcing.2 y = 0) :
-    e.symm '' D.body ⊆ tsupport mask := by
+theorem mixedWordBody_subset_material_support (e : OpenPartialHomeomorph M X) («D» : Word) (mask : M → ℝ)
+    (inside : «D».body ⊆ e.target)
+    (zero : ∀ y ∈ «D».domain, mask (e.symm y) = 0 → «D».forcing.1 y = 0 ∧ «D».forcing.2 y = 0) :
+    e.symm '' «D».body ⊆ tsupport mask := by
   rintro _ ⟨y,hy,rfl⟩
   by_contra outside
-  have near : ∀ᶠ z in 𝓝 y, e.symm z ∉ tsupport mask :=
+  have hnear : ∀ᶠ z in 𝓝 y, e.symm z ∉ tsupport mask :=
     (e.continuousAt_symm (inside hy)) ((isClosed_tsupport mask).isOpen_compl.mem_nhds outside)
-  have often : ∃ᶠ z in 𝓝 y, z ∈ D.domain ∧ (D.forcing.1 z ≠ 0 ∨ D.forcing.2 z ≠ 0) :=
+  have often : ∃ᶠ z in 𝓝 y, z ∈ «D».domain ∧ («D».forcing.1 z ≠ 0 ∨ «D».forcing.2 z ≠ 0) :=
     mem_closure_iff_frequently.mp hy
-  obtain ⟨z,⟨hd,nonzero⟩,off⟩ := (often.and_eventually near).exists
+  obtain ⟨z,⟨hd,nonzero⟩,off⟩ := (often.and_eventually hnear).exists
   have fixed := zero z hd (notMem_tsupport_iff_eventuallyEq.mp off).eq_of_nhds
   exact nonzero.elim (fun bad ↦ bad fixed.1) (fun bad ↦ bad fixed.2)
 
-theorem mixedFoldedBody_subset_partition (D : Word) (j : V ≃ₗ[ℝ] SymmetricSquare X) (L : Site)
+theorem mixedFoldedBody_subset_partition («D» : Word) (j : V ≃ₗ[ℝ] SymmetricSquare X) (L : Site)
     (U B C : Weight) (i : Fin 3) (π : SmoothPartitionOfUnity Cut IM M univ) (c : Cut)
-    (mask : X → ℝ) (vanishes : ∀ y ∈ D.domain, π c ((L.chart D.source).symm y) = 0 → mask y = 0) :
-    let W := D.withFoldedSource j L U B C i mask
+    (mask : X → ℝ) (vanishes : ∀ y ∈ «D».domain, π c ((L.chart «D».source).symm y) = 0 → mask y = 0) :
+    let W := «D».withFoldedSource j L U B C i mask
     W.body ⊆ (L.chart W.source).target → (L.chart W.source).symm '' W.body ⊆ tsupport (π c) := by
   intro W inside
   apply mixedWordBody_subset_material_support (L.chart W.source) W (π c) inside
@@ -273,9 +273,9 @@ theorem mixedFoldedBody_subset_partition (D : Word) (j : V ≃ₗ[ℝ] Symmetric
   have killed := vanishes y hy zero
   simp [W,MixedIntegerWord.withFoldedSource,quarticFoldedSourceRows,killed]
 
-theorem mixedGrid_active_cuts {N : ℕ} [DecidableEq Cut] (chart : ι → OpenPartialHomeomorph M X)
+theorem mixedGrid_active_cuts {N : ℕ} [DecidableEq Cut] (chart : «ι» → OpenPartialHomeomorph M X)
     (W : Fin N → Word) (cut : Fin N → Cut) (π : SmoothPartitionOfUnity Cut IM M univ)
-    (carried : ∀ a, (chart (W a).source).symm '' (W a).body ⊆ tsupport (π (cut a))) (b : ι) (z : X) :
+    (carried : ∀ a, (chart (W a).source).symm '' (W a).body ⊆ tsupport (π (cut a))) (b : «ι») (z : X) :
     (activeIntegerPacketModes chart (fun a ↦ (W a).source) (fun a ↦ (W a).body) b z).image cut ⊆
       π.fintsupport ((chart b).symm z) := by
   intro c hc
@@ -306,29 +306,29 @@ theorem mixedGrid_cutCount_of_partition {P : Type*} [Fintype P] [DecidableEq P] 
 end Geometry
 
 section Installed
-variable {n : ℕ} {Cut ι M V F : Type*} [Fintype Cut] [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {Cut «ι» M V F : Type*} [Fintype Cut] [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {q : ℕ}
 local notation "X" => E n
 local notation "IM" => 𝓘(ℝ,E n)
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
-local notation "Word" => MixedIntegerWord κ ι V F n q
+local notation "Word" => MixedIntegerWord κ «ι» V F n q
 
 /-- Use the selected label and its native chart in the geometric record.
 Its integer carrier uses these same material phases and wavelengths. -/
-def mixedGridWord (L : Site) (S : Cut → Finset Row) (origin : Cut → ι) (geometry : Cut → Row → Word)
+def mixedGridWord (L : Site) (S : Cut → Finset Row) (origin : Cut → «ι») (geometry : Cut → Row → Word)
     (a : Fin (Fintype.card (MixedGridEntries S))) : Word :=
   let c := mixedGridCell S a
   let m := mixedGridLabel S a
   {geometry c m with source := origin c,label := m,phase := L.phase (origin c),wavelength := L.wavelength (origin c)}
 
-theorem mixedGridWord_unique (L : Site) (S : Cut → Finset Row) (origin : Cut → ι) (geometry : Cut → Row → Word) :
+theorem mixedGridWord_unique (L : Site) (S : Cut → Finset Row) (origin : Cut → «ι») (geometry : Cut → Row → Word) :
     Injective (fun a ↦ (mixedGridCell S a,(mixedGridWord L S origin geometry a).label)) :=
   mixedGridCell_label_injective S
 
 private theorem materialAngle_same (site : Site) (phase : κ → M → ℝ) (wavelength : κ → ℝ)
-    (a b : ι) (z : X) (hit : (site.chart a).symm z ∈ (site.chart b).source) :
+    (a b : «ι») (z : X) (hit : (site.chart a).symm z ∈ (site.chart b).source) :
     let L := site.withMaterialPhases phase wavelength
     materialIntegerAngle (L.phase a) (L.wavelength a) z =
       materialIntegerAngle (L.phase b) (L.wavelength b) (L.chart b ((L.chart a).symm z)) := by
@@ -348,14 +348,14 @@ private theorem materialIntegerPhase_value (m : Row) (φ : κ → X → ℝ) (wa
 actual partition of unity and the material chart of each selected word.
 Its zero coefficient is the unique mean term at this observation. -/
 theorem mixedGrid_physical_fourier_sum (site : Site) (phase : κ → M → ℝ) (wavelength : κ → ℝ)
-    (U B C : Weight) (i : Fin 3) (origin : Cut → ι) (P : Cut → Finset κ) (O : Cut → Set X)
+    (U B C : Weight) (i : Fin 3) (origin : Cut → «ι») (P : Cut → Finset κ) (O : Cut → Set X)
     (π : SmoothPartitionOfUnity Cut IM M univ) :
     let L := site.withMaterialPhases phase wavelength
     let f := fun c ↦ L.forcing U B C i (origin c)
     let S := fun c ↦ selectedReturnWordSet (P c) (i.val+2) (O c) (f c)
     (∀ c y, y ∈ O c → ∀ u v, IntegerTableOn (P c) (i.val+2) (f c u v y)) →
     (∀ c x, π c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ O c) →
-    ∀ (b : ι) (z u v : X), z ∈ (L.chart b).target →
+    ∀ (b : «ι») (z u v : X), z ∈ (L.chart b).target →
     let x := (L.chart b).symm z
     let center := fun c ↦ L.chart (origin c) x
     let J := fun c ↦ fderiv ℝ ((L.chart (origin c) : M → X) ∘ ((L.chart b).symm : X → M)) z
@@ -405,14 +405,14 @@ theorem mixedGrid_physical_fourier_sum (site : Site) (phase : κ → M → ℝ) 
 end Installed
 
 section Symbols
-variable {n q : ℕ} {M Cut ι V F : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n q : ℕ} {M Cut «ι» V F : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype Cut] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F]
 local notation "X" => E n
 local notation "IM" => 𝓘(ℝ,E n)
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
-local notation "Word" => MixedIntegerWord κ ι V F n q
+local notation "Word" => MixedIntegerWord κ «ι» V F n q
 
 private theorem grid_real_principal (a b c : ℂ) (t : ℝ) :
     (a*((t:ℂ)*(b+c)/2)).re = (t*(a*b).re+t*(a*c).re)/2 := by
@@ -426,7 +426,7 @@ is exactly the same partition weight times the symmetric folded source.
 The branch outside the solving chart or domain charges zero. -/
 theorem mixedGrid_observed_principal (L : Site) (j : V ≃ₗ[ℝ] SymmetricSquare X) (U B C : Weight)
     (i : Fin 3) (π : SmoothPartitionOfUnity Cut IM M univ) (S : Cut → Finset Row)
-    (origin : Cut → ι) (geometry : Cut → Row → Word) (a : Fin (Fintype.card (MixedGridEntries S))) :
+    (origin : Cut → «ι») (geometry : Cut → Row → Word) (a : Fin (Fintype.card (MixedGridEntries S))) :
     let c := mixedGridCell S a
     let m := mixedGridLabel S a
     let raw := mixedGridWord L S origin geometry a
@@ -434,7 +434,7 @@ theorem mixedGrid_observed_principal (L : Site) (j : V ≃ₗ[ℝ] SymmetricSqua
     let mask := fun y : X ↦ π c (e.symm y)
     let W := raw.withFoldedSource j L U B C i mask
     (∀ x, π c x ≠ 0 → x ∈ e.source ∧ e x ∈ raw.domain) →
-    ∀ (b : ι) (z u v : X), z ∈ (L.chart b).target →
+    ∀ (b : «ι») (z u v : X), z ∈ (L.chart b).target →
     let ob := L.chart b
     let x := ob.symm z
     let y := e x
@@ -474,7 +474,7 @@ theorem mixedGrid_observed_principal (L : Site) (j : V ≃ₗ[ℝ] SymmetricSqua
 mean of the two tangent-slot orders. All three quantities use the same
 observing chart, the same old fields and the same spatial partition. -/
 theorem mixedGrid_physical_principal_sum (site : Site) (phase : κ → M → ℝ) (wavelength : κ → ℝ)
-    (U B C : Weight) (i : Fin 3) (origin : Cut → ι) (P : Cut → Finset κ) (O : Cut → Set X)
+    (U B C : Weight) (i : Fin 3) (origin : Cut → «ι») (P : Cut → Finset κ) (O : Cut → Set X)
     (π : SmoothPartitionOfUnity Cut IM M univ) (j : V ≃ₗ[ℝ] SymmetricSquare X) (geometry : Cut → Row → Word) :
     let L := site.withMaterialPhases phase wavelength
     let f := fun c ↦ L.forcing U B C i (origin c)
@@ -482,7 +482,7 @@ theorem mixedGrid_physical_principal_sum (site : Site) (phase : κ → M → ℝ
     (∀ c y, y ∈ O c → ∀ u v, IntegerTableOn (P c) (i.val+2) (f c u v y)) →
     (∀ c x, π c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ O c) →
     (∀ c m, m ∈ S c → O c ⊆ (geometry c m).domain) →
-    ∀ (b : ι) (z u v : X), z ∈ (L.chart b).target →
+    ∀ (b : «ι») (z u v : X), z ∈ (L.chart b).target →
     let θ := materialIntegerAngle (L.phase b) (L.wavelength b) z
     let obs := fun u v ↦ L.forcing U B C i b u v z
     let W := fun a : Fin (Fintype.card (MixedGridEntries S)) ↦
@@ -521,11 +521,11 @@ theorem mixedGrid_physical_principal_sum (site : Site) (phase : κ → M → ℝ
 end Symbols
 
 section Palette
-variable {n : ℕ} {M ι Cut : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {M «ι» Cut : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
     [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype Cut]
 local notation "X" => E n
 local notation "Weight" => MixedPhysicalWeight κ n M
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 
 theorem integerPrimaryWords_mono_palette {P Q : Finset κ} (subset : P ⊆ Q) (k : ℕ) :
     integerPrimaryWords P k ⊆ integerPrimaryWords Q k := by
@@ -553,7 +553,7 @@ on the native cell. Its global size is not used for the price estimate. -/
 theorem mixedForcing_supported_by_prior_words (L : Site) (U B C : Weight) (i : Fin 3) (P : Finset κ)
     (one : ∀ a, U.label a ∈ integerPrimaryWords P 1)
     (two : 1 ≤ i.val → ∀ a, B.label a ∈ integerPrimaryWords P 2)
-    (three : 2 ≤ i.val → ∀ a, C.label a ∈ integerPrimaryWords P 3) (b : ι) (z u v : X) :
+    (three : 2 ≤ i.val → ∀ a, C.label a ∈ integerPrimaryWords P 3) (b : «ι») (z u v : X) :
     IntegerTableOn P (i.val+2) (L.forcing U B C i b u v z) := by
   have support (W : Weight) (r : ℕ) (labels : ∀ a, W.label a ∈ integerPrimaryWords P r) (t : X) :
       IntegerVelocityWordsAt (W.carriers (L.phase b) (L.wavelength b)) P r (L.chart b) z t := by
@@ -573,32 +573,32 @@ theorem mixedForcing_supported_by_prior_words (L : Site) (U B C : Weight) (i : F
 end Palette
 
 section Stage
-variable {n q : ℕ} {Base ι M V F : Type*} [DecidableEq Base] [Fintype Base] [Fintype ι]
+variable {n q : ℕ} {Base «ι» M V F : Type*} [DecidableEq Base] [Fintype Base] [Fintype «ι»]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [Fintype J] [DecidableEq J]
 local notation "X" => E n
 local notation "IM" => 𝓘(ℝ,E n)
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
-local notation "Word" => MixedIntegerWord κ ι V F n q
+local notation "Word" => MixedIntegerWord κ «ι» V F n q
 
 variable (j : V ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
 variable (base : Base → OpenPartialHomeomorph M (E n)) (window : Base → Set M) (o : Base → E n)
   (s : {a : ℝ // 0 < a}) (I : Finset (Base × (Fin n → ℤ)))
   (π : SmoothPartitionOfUnity I 𝓘(ℝ,E n) M univ)
   (subordinate : π.IsSubordinate (fun c ↦ nativeGridWindow (base c.val.1) (window c.val.1) (o c.val.1) s c.val.2))
-  (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wavelength : κ → ℝ) (R : MixedInverseRates) (c : MixedStageRates)
+  (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wavelength : κ → ℝ) (R : MixedInverseRates) (c : MixedStageRates)
   (m d : ℕ) (U B C : MixedPhysicalWeight κ n M) (i : Fin 3)
   (cover : MixedPrimaryCover (site.withMaterialPhases phase wavelength) U)
-  (origin : I → ι) (P : I → Finset κ) (O : I → Set (E n)) (geometry : I → (κ →₀ ℤ) → MixedIntegerWord κ ι V F n q)
+  (origin : I → «ι») (P : I → Finset κ) (O : I → Set (E n)) (geometry : I → (κ →₀ ℤ) → MixedIntegerWord κ «ι» V F n q)
 local notation "Lₘ" => site.withMaterialPhases phase wavelength
 local notation "labels" => (fun cut : I ↦ selectedReturnWordSet (P cut) (i.val+2) (O cut) (Lₘ.forcing U B C i (origin cut)))
 local notation "Nₘ" => Fintype.card (MixedGridEntries labels)
 local notation "cell" => mixedGridCell labels
 local notation "word" => mixedGridWord Lₘ labels origin geometry
 local notation "mask" => (fun (a : Fin Nₘ) (y : X) ↦ π (cell a) ((Lₘ.chart (word a).source).symm y))
-local notation "fees" => mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m d
+local notation "fees" => mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m d
 
 /-- Feed the elected finite grid directly to the stage constructor.
 Only raw per-cell geometry, slow signed source charges and the mean
@@ -625,7 +625,7 @@ def mixedStageInput_of_native_grid
     exact contains.trans ((raw a).sampledBody.trans ((raw a).sample.trans (raw a).inChart))
   have count := mixedGrid_cutCount_of_partition base window o s I π subordinate Lₘ j U B C i word cell mask
     (fun _ _ _ h ↦ h) target
-  have bound (b : ι) (z : X) (_ : z ∈ Lₘ.obs b) :
+  have bound (b : «ι») (z : X) (_ : z ∈ Lₘ.obs b) :
       (((activeIntegerPacketModes Lₘ.chart (fun a ↦ (W a).source) (fun a ↦ (W a).body) b z).image cell).card:ℝ) ≤
         (c.cut:ℝ)*Lₘ.amplitude^(-c.cutLoss) := by
     have large : (1:ℝ) ≤ Lₘ.amplitude^(-c.cutLoss) := by
