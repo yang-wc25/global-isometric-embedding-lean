@@ -214,6 +214,8 @@ theorem materialDoubleTable_mem (b : Basis (Fin n) ℝ (StrongDual ℝ X))
     · exact double_row_vanishes b B z.1 j (b i)
     · exact double_row_vanishes b B z.2 j (b i)
   · intro i
+    let P : ComplexRectBlock n n := fun i j => ordinaryComplexMatrix b f g i j
+    change value P (realCoefficientSlice n (b.equivFun (ord i))) = 0
     rw [value_real]
     exact (ordinaryComplexSquare_zero b f g (ord i)).mpr
       ⟨(squares i).vanishes z.1.val,(squares i).vanishes z.2.val⟩
@@ -237,7 +239,10 @@ theorem coefficientDoubleKernel_le_directional (b : Basis (Fin n) ℝ (StrongDua
   have bound := (LinearEquiv.ofInjective lift inject).finrank_eq.trans_le (Submodule.finrank_le _)
   change finrank ℝ (coefficientDoubleKernel b B u v × coefficientDoubleKernel b B u v) ≤ finrank ℝ dir at bound
   have dim : finrank ℝ dir = 2*finrank ℂ dir := by rw [finrank_real_of_complex] <;> ring
+  letI : Module.Free ℝ ↥(coefficientDoubleKernel b B u v) :=
+    Module.Free.of_divisionRing ℝ ↥(coefficientDoubleKernel b B u v)
   rw [Module.finrank_prod,dim] at bound
+  change finrank ℝ (coefficientDoubleKernel b B u v) ≤ finrank ℂ dir
   omega
 
 end DoubleKernel
