@@ -23,7 +23,7 @@ open scoped ContDiff Topology
 namespace CriticalEmbedding.Convergence
 open Installation Correction.Phase1 Smoothing
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
 
 local notation "X" => E n
@@ -106,12 +106,12 @@ def QuarticModeGerm.reference_rescale {V : QuarticModeField n M} {F : M → Y}
 in both components. Their native packet budget is independent of which
 reference units describe the linearized metric equation. -/
 theorem QuarticComponentData.ModeReady.reference_rescale {N : ℕ}
-    (D : QuarticComponentData n ι N) (chart : ι → OpenPartialHomeomorph M X)
-    (observe : ι → Set X) (F : M → Y) (hF : ContMDiff IM IY ∞ F)
+    («D» : QuarticComponentData n «ι» N) (chart : «ι» → OpenPartialHomeomorph M X)
+    (observe : «ι» → Set X) (F : M → Y) (hF : ContMDiff IM IY ∞ F)
     (μ δ : ℝ) (m : ℕ) (j : Fin N) (V : QuarticModeField n M)
     (hI : ContMDiff IM IY ∞ V.imagField)
-    (ready : D.ModeReady chart observe F μ δ m j V) (a : ℝ) :
-    D.ModeReady chart observe (a • F) (a*μ) δ m j V := by
+    (ready : «D».ModeReady chart observe F μ δ m j V) (a : ℝ) :
+    «D».ModeReady chart observe (a • F) (a*μ) δ m j V := by
   intro b z hz
   obtain ⟨position,modes⟩ := ready b z hz
   refine ⟨position,?_⟩
@@ -121,11 +121,11 @@ theorem QuarticComponentData.ModeReady.reference_rescale {N : ℕ}
 /-- The full mean residual is literally unchanged. This also applies to
 the later quartic forcings built from the same already selected fields. -/
 theorem QuarticComponentData.MeanReady.reference_rescale {N : ℕ}
-    (D : QuarticComponentData n ι N) (chart : ι → OpenPartialHomeomorph M X)
-    (observe : ι → Set X) (H : Tensor) (F : M → Y) (hF : ContMDiff IM IY ∞ F)
+    («D» : QuarticComponentData n «ι» N) (chart : «ι» → OpenPartialHomeomorph M X)
+    (observe : «ι» → Set X) (H : Tensor) (F : M → Y) (hF : ContMDiff IM IY ∞ F)
     (μ δ : ℝ) (m : ℕ) (P : QuarticMeanField n M)
-    (ready : D.MeanReady chart observe H F μ δ m P) (a : ℝ) (ha : a ≠ 0) :
-    D.MeanReady chart observe H (a • F) (a*μ) δ m P := by
+    (ready : «D».MeanReady chart observe H F μ δ m P) (a : ℝ) (ha : a ≠ 0) :
+    «D».MeanReady chart observe H (a • F) (a*μ) δ m P := by
   intro b z hz
   obtain ⟨position,errors⟩ := ready b z hz
   refine ⟨position,?_⟩
@@ -141,27 +141,27 @@ theorem physical_reference_restore (s : {r : ℝ // 0 < r}) (F : M → Y) :
 /-- A same-field nonzero-mode certificate for Ghat and mu is therefore
 the physical certificate for Fbar and sigma=s mu. -/
 theorem QuarticComponentData.ModeReady.of_normalized_reference {N : ℕ}
-    (D : QuarticComponentData n ι N) (chart : ι → OpenPartialHomeomorph M X)
-    (observe : ι → Set X) (s : {r : ℝ // 0 < r}) (F : M → Y) (hF : ContMDiff IM IY ∞ F)
+    («D» : QuarticComponentData n «ι» N) (chart : «ι» → OpenPartialHomeomorph M X)
+    (observe : «ι» → Set X) (s : {r : ℝ // 0 < r}) (F : M → Y) (hF : ContMDiff IM IY ∞ F)
     (μ δ : ℝ) (m : ℕ) (j : Fin N) (V : QuarticModeField n M)
     (hI : ContMDiff IM IY ∞ V.imagField)
-    (ready : D.ModeReady chart observe ((s : ℝ)⁻¹ • F) μ δ m j V) :
-    D.ModeReady chart observe F ((s : ℝ)*μ) δ m j V := by
+    (ready : «D».ModeReady chart observe ((s : ℝ)⁻¹ • F) μ δ m j V) :
+    «D».ModeReady chart observe F ((s : ℝ)*μ) δ m j V := by
   have nativeSmooth := contMDiff_const_rescale F hF (s : ℝ)⁻¹
   simpa only [physical_reference_restore s F] using
-    QuarticComponentData.ModeReady.reference_rescale D chart observe _ nativeSmooth μ δ m j V hI ready (s : ℝ)
+    QuarticComponentData.ModeReady.reference_rescale «D» chart observe _ nativeSmooth μ δ m j V hI ready (s : ℝ)
 
 /-- The continuous mean equation uses the same normalization as the
 nonzero modes. The already installed lower-weight fields remain fixed. -/
 theorem QuarticComponentData.MeanReady.of_normalized_reference {N : ℕ}
-    (D : QuarticComponentData n ι N) (chart : ι → OpenPartialHomeomorph M X)
-    (observe : ι → Set X) (H : Tensor) (s : {r : ℝ // 0 < r}) (F : M → Y)
+    («D» : QuarticComponentData n «ι» N) (chart : «ι» → OpenPartialHomeomorph M X)
+    (observe : «ι» → Set X) (H : Tensor) (s : {r : ℝ // 0 < r}) (F : M → Y)
     (hF : ContMDiff IM IY ∞ F) (μ δ : ℝ) (m : ℕ) (P : QuarticMeanField n M)
-    (ready : D.MeanReady chart observe H ((s : ℝ)⁻¹ • F) μ δ m P) :
-    D.MeanReady chart observe H F ((s : ℝ)*μ) δ m P := by
+    (ready : «D».MeanReady chart observe H ((s : ℝ)⁻¹ • F) μ δ m P) :
+    «D».MeanReady chart observe H F ((s : ℝ)*μ) δ m P := by
   have nativeSmooth := contMDiff_const_rescale F hF (s : ℝ)⁻¹
   simpa only [physical_reference_restore s F] using
-    QuarticComponentData.MeanReady.reference_rescale D chart observe H _ nativeSmooth μ δ m P ready
+    QuarticComponentData.MeanReady.reference_rescale «D» chart observe H _ nativeSmooth μ δ m P ready
       (s : ℝ) s.property.ne'
 
 #print axioms linearStrain_reference_smul
