@@ -140,7 +140,7 @@ def lastTime (t : unitInterval) : unitInterval := ⟨max 0 (2*(t:ℝ)-1),le_max_
 theorem firstTime_cont : Continuous firstTime := (continuous_const.min (continuous_const.mul continuous_subtype_val)).subtype_mk _
 theorem lastTime_cont : Continuous lastTime := (continuous_const.max ((continuous_const.mul continuous_subtype_val).sub continuous_const)).subtype_mk _
 
-theorem firstTime_mid {t : unitInterval} (h : (t:ℝ)=1/2) : firstTime t=1 := Subtype.ext (by simp [firstTime,h])
+theorem firstTime_mid {t : unitInterval} (h : (t:ℝ)=1/2) : firstTime t=1 := Subtype.ext (by norm_num [firstTime,h])
 theorem lastTime_before {t : unitInterval} (h : (t:ℝ)≤1/2) : lastTime t=0 := Subtype.ext (max_eq_left (by linarith))
 @[simp] theorem firstTime_zero : firstTime 0=0 := Subtype.ext (by norm_num [firstTime])
 @[simp] theorem lastTime_one : lastTime 1=1 := Subtype.ext (by norm_num [lastTime])
@@ -157,11 +157,11 @@ def stitch (u v : C(Z×unitInterval,X)) (meet : ∀ z,u (z,1)=v (z,0)) : C(Z×un
 
 @[simp] theorem stitch_zero (u v : C(Z×unitInterval,X)) (meet) (z : Z) : stitch u v meet (z,0)=u (z,0) := by
   change (if ((0:unitInterval):ℝ)≤1/2 then _ else _)=_
-  rw [if_pos (by norm_num),firstTime_zero]
+  rw [if_pos (by norm_num : ((0:unitInterval):ℝ)≤1/2),firstTime_zero]
 
 @[simp] theorem stitch_one (u v : C(Z×unitInterval,X)) (meet) (z : Z) : stitch u v meet (z,1)=v (z,1) := by
   change (if ((1:unitInterval):ℝ)≤1/2 then _ else _)=_
-  rw [if_neg (by norm_num),lastTime_one]
+  rw [if_neg (by norm_num : ¬((1:unitInterval):ℝ)≤1/2),lastTime_one]
 
 def pathFamily {A : Set X} {b : X} (p : C(Z×unitInterval,X)) (start : ∀ z,p (z,0)∈A)
     (stop : ∀ z,p (z,1)=b) : C(Z,PathFiber A b) :=
@@ -218,7 +218,8 @@ def blendTime (r u v : unitInterval) : unitInterval :=
 
 theorem blendTime_cont : Continuous (fun p : unitInterval × unitInterval × unitInterval => blendTime p.1 p.2.1 p.2.2) := by
   apply Continuous.subtype_mk
-  unfold blendTime
+  change Continuous (fun p : unitInterval × unitInterval × unitInterval =>
+    (1-(p.1:ℝ))*(p.2.1:ℝ)+(p.1:ℝ)*(p.2.2:ℝ))
   fun_prop
 
 @[simp] theorem blendTime_zero (u v : unitInterval) : blendTime 0 u v=u := Subtype.ext (by simp [blendTime])
@@ -247,11 +248,17 @@ theorem pathFiber_of_relative_disks {A : Set X} (b : X) {d : ℕ} (rel : Relativ
   have cd : Continuous (diskPoint (m := m)) := continuous_subtype_val.subtype_mk _
   let diskPath : C(Disk m,PathFiber A b) := pathFamily
     (P.comp ⟨fun u : Disk m × unitInterval => ((1,u.1),u.2),(continuous_const.prodMk continuous_fst).prodMk continuous_snd⟩)
-    (fun v => (begins 1 v).symm ▸ last v) (ends 1)
+    (fun v => by
+      change P ((1,v),0)∈A
+      rw [begins]
+      exact last v) (ends 1)
   let rim : C(unitInterval × Sphere m,PathFiber A b) := pathFamily
     (P.comp ⟨fun u : (unitInterval × Sphere m) × unitInterval => ((u.1.1,diskPoint u.1.2),u.2),
       ((continuous_fst.comp continuous_fst).prodMk (cd.comp (continuous_snd.comp continuous_fst))).prodMk continuous_snd⟩)
-    (fun u => (begins u.1 (diskPoint u.2)).symm ▸ boundary u.1 u.2)
+    (fun u => by
+      change P ((u.1,diskPoint u.2),0)∈A
+      rw [begins]
+      exact boundary u.1 u.2)
     (fun u => ends u.1 (diskPoint u.2))
   let rimStart : C(Sphere m,PathFiber A b) := rim.comp ⟨fun s => (0,s),continuous_const.prodMk continuous_id⟩
   let rimEnd : C(Sphere m,PathFiber A b) := diskPath.comp ⟨diskPoint,cd⟩
