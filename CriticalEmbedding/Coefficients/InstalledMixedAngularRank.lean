@@ -3,6 +3,7 @@ import CriticalEmbedding.Coefficients.MovedAngularVariation
 import CriticalEmbedding.Coefficients.NativeOptionalKernelCharts
 import CriticalEmbedding.Coefficients.NativeMainlineElection
 import CriticalEmbedding.Coefficients.NativeHeldKernelTransport
+import CriticalEmbedding.Coefficients.NativeFrozenNormalEpi
 import CriticalEmbedding.Coefficients.NativeKernelJetWindows
 
 /-! The genuine optional rows in an installed moving kernel frame give
@@ -376,6 +377,36 @@ theorem NativeMainlineWindow.choose_mixed_kernel_complex (seed : UnitReferenceSe
   obtain ⟨exactHeld,basic,directions⟩ := marks mark
   exact ⟨exactHeld,basic,directions,NativeStress.original_complex_direction_bounds D b _ _
     (NativeStress.native_original_products D raw hf z m ρ θ d ds δ C code ε mark) directions⟩
+
+/-- The moving normal epimorphism and the mixed kernel data use the same
+coupling, metric and reference immersion. -/
+theorem NativeMainlineWindow.choose_mixed_normal_epimorphism (seed : UnitReferenceSeed (E := E) f)
+    (hfRef : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : 4 ≤ n) (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hd : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (d i))
+    (full : NativeMainlineWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) (upper : ℝ) (hu : 0 < upper) :
+    ∃ ε ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
+      NativeMainlineGeometry D raw z m ρ sf θ d ds b metric lo hi δ C code ε κ ∧
+      (∀ mark : PaidMark n M lo hi,
+        NativeExactHeldAt D raw z m ρ θ d ds b metric δ C code ε mark ∧
+        NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        NativeStress.OriginalComplexDirections D b mark.1
+          (NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark)) ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b metric D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      FrozenNormal.MovingNormalEpimorphism b D raw z m ρ θ d ds δ C code ε f metric (lo := lo) (hi := hi) := by
+  have basic := NativeMainlineWindow.basic D raw z m ρ sf θ d ds b metric lo hi δ C code full
+  have held := NativeBasicRankWindow.exact_held D raw z m ρ sf θ d ds b metric lo hi δ C code basic
+  obtain ⟨a,ha,normal⟩ := FrozenNormal.original_normal_epimorphism b D raw z m ρ θ d ds δ C code f metric
+    sf hn hf hd hfRef hinj held
+  obtain ⟨ε,hε,κ,hκ,geometry,marks,mixed,kernel⟩ := NativeMainlineWindow.choose_mixed_kernel_complex
+    D raw z sf ds b m ρ θ d metric lo hi δ C code seed hn hf hd full (min upper a) (lt_min hu ha)
+  exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,marks,mixed,kernel,
+    normal ε ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩⟩
+
+#print axioms NativeMainlineWindow.choose_mixed_normal_epimorphism
 
 /-- The complex directions and the finite chart frames use one coupling.
 Each compact buffer controls all finite derivative orders of its frame and
@@ -792,5 +823,73 @@ theorem exists_native_mainline_mixed_kernel (f : M → ReferenceAmbient n)
 #print axioms NativeMainlineFiber.mixed_kernel
 #print axioms NativeInventory.elect_mainline_mixed_kernel
 #print axioms exists_native_mainline_mixed_kernel
+
+section ParameterWindow
+
+/-- The elected candidate's angular parameter tests, returns and mainline
+kernel comparison hold at one positive coupling of the fixed reference seed. -/
+theorem NativeFourierCandidate.choose_parameter_mixed_kernel (f : M → ReferenceAmbient n)
+    (seed : UnitReferenceSeed (E := E) f) {pos : 0<n} (D : NativeInventory 𝓘(ℝ,E) M n pos)
+    (Cdrop : ℕ) {Nmin : Fin 2 → ℕ} (f₀ : D.Inputs → M → ℝ)
+    (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
+    (ρ sf : OldLine n → M → ℝ) (θ sw : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (hd : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (d i))
+    (lo hi δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (z : NativeInteger n pos Nmin) (m : MasterChoices n)
+    (cand : NativeFourierCandidate D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C code z m)
+    (full : NativeMainlineWindow D (affineGlobalField D.atlas f₀ (D.jetCoordinates t))
+      z m ρ sf θ d ds b g lo hi δ C code) (upper : ℝ) (hu : 0 < upper) :
+    let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
+    ∃ ε ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
+      NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε κ ∧
+      (∀ mark : PaidMark n M lo hi,
+        NativeExactHeldAt D raw z m ρ θ d ds b g δ C code ε mark ∧
+        NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        NativeStress.OriginalComplexDirections D b mark.1
+          (NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark)) ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      let foot : PaidMark n M lo hi → M := Prod.fst
+      letI : RiemannianBundle (NativeStress.core (I := 𝓘(ℝ,E)) b foot continuous_fst).Fiber :=
+        ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
+      let σ := NativeStress.reading (I := 𝓘(ℝ,E)) b foot continuous_fst
+      let axis := fundedTorusAxis n
+      let recv := fundedReceiver D.name
+      let detector := restoredMasterCode z D.name recv (rowCode code)
+      let G := characterPhysicalFields (Iso := Fin D.ordinaryCount) (z.integerRead axis) (fun j => raw (.inl j))
+      let A := CoupledQuint.measuring pos D.name (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+        (paidSiteColor (n := n))
+      let base (x : M) (i : Fin (D.beforePulse+1)) := restoredScalarList pos axis z m D.name ρ θ raw i x
+      let ren := D.name.trans expandName
+      let tag (s : RetainedSite n (D.beforePulse+1)) := boundedOldTag (.inl ⟨0,by omega⟩ : OldLine n) (ren (upperSiteLabel s))
+      let angles (a l i) (mark : PaidMark n M lo hi) := publicAngle axis z.elementary a l i mark.2.1
+      let harm := publicHarmonic (n := n) foot σ angles (publicScalar axis z raw)
+      CoupledQuint.Returns (I := 𝓘(ℝ,E)) pos D.name (layout m) G θ upperSiteLabel (paidSiteColor (n := n)) d ε
+        (solvedScalarFamily A ds base ε) ∧
+      ParameterAngularTests seed z.oldRows
+        (coupledPhysicalHeld (n := n) foot σ A ds d base recv (paidPulse (Fin.last D.beforePulse)) δ C detector harm)
+        (physicalOptionalReading (n := n) foot σ (fun l => G (.inl (.inl l))))
+        (fun v j => oldOptionalMask (retainedPointStar pos) tag sf (oldDonorSelectors ren upperSiteLabel ds) j (foot v.2)) ε := by
+  intro raw
+  let foot : PaidMark n M lo hi → M := Prod.fst
+  letI : RiemannianBundle (NativeStress.core (I := 𝓘(ℝ,E)) b foot continuous_fst).Fiber :=
+    ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
+  obtain ⟨a,ha,returns,tests⟩ := NativeFourierCandidate.normal_parameter_window f seed D Cdrop f₀ t b g
+    ρ sf θ sw d ds lo hi C code z m cand δ
+  obtain ⟨hn,_⟩ := cand.2.2.2.2.2
+  have hraw : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i) :=
+    fun i => (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i)
+  obtain ⟨ε,hε,κ,hκ,geometry,marks,mixed,kernel⟩ := NativeMainlineWindow.choose_mixed_kernel_complex
+    D raw z sf ds b m ρ θ d g lo hi δ C code seed (by omega : 4 ≤ n) hraw hd full (min upper a) (lt_min hu ha)
+  have he : ε ∈ Ioc 0 a := ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩
+  refine ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,marks,mixed,kernel,?_⟩
+  exact ⟨returns ε he,tests ε (by rw [abs_of_pos he.1]; exact he.2)⟩
+
+#print axioms NativeFourierCandidate.choose_parameter_mixed_kernel
+
+end ParameterWindow
 
 end CriticalEmbedding.Coefficients.FlagStarRows
