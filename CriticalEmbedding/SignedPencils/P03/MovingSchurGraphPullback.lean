@@ -216,6 +216,7 @@ private theorem surjective_fderiv_fst {E F G : Type*}
   obtain ⟨v, hv⟩ := hs (y, 0)
   exact ⟨v, congrArg Prod.fst hv⟩
 
+set_option maxHeartbeats 800000 in
 theorem ae_measured_movingSchur_kernel_frames
     (M : S → MaterialCubicOperator Z X) (τ : S → Y →L[ℝ] X)
     (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O) (hτ : ContDiffOn ℝ ∞ τ O)
@@ -284,7 +285,8 @@ theorem liftedKernelGraphFrame_joint_submersion (f : Q → (K →L[ℝ] H) × V)
     change (f q).1 (a k) + ((b-(f q).1.comp a) (e.symm (e k))) = b k
     rw [e.symm_apply_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.comp_apply]
     abel
-  · exact congrArg Prod.snd hx
+  · change ((fderiv ℝ f q) x).2 = v
+    exact congrArg Prod.snd hx
 
 end JointReadout
 
