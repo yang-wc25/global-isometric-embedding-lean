@@ -44,7 +44,8 @@ private theorem normalizeCubicTuple_smoothAt (p : Fin 4 → CubicWitnessPivot X 
     (hu : ∀ i, (p i).read (u i) ≠ 0) : ContDiffAt ℝ ∞ (normalizeCubicTuple p) u := by
   apply contDiffAt_pi.mpr
   intro i
-  have hi := (ContinuousLinearMap.proj i : (Fin 4 → X) →L[ℝ] X).contDiff.contDiffAt (x := u)
+  have hi : ContDiffAt ℝ ∞ (fun w : Fin 4 → X => w i) u :=
+    (ContinuousLinearMap.proj i : (Fin 4 → X) →L[ℝ] X).contDiff.contDiffAt
   exact (realRowCoordinates X).toContinuousLinearEquiv.contDiff.contDiffAt.comp u
     ((((p i).read.toContinuousLinearMap.contDiff.contDiffAt.comp u hi).inv (hu i)).smul hi)
 
@@ -59,8 +60,9 @@ private theorem restoreCubicTuple_smoothAt (ell : StrongDual ℝ X) (v : Fin 4 �
     (hv : ∀ i, ell ((realRowCoordinates X).symm (v i)) ≠ 0) : ContDiffAt ℝ ∞ (restoreCubicTuple ell) v := by
   apply contDiffAt_pi.mpr
   intro i
-  have hi := ((realRowCoordinates X).symm.toContinuousLinearEquiv.contDiff.comp
-    (ContinuousLinearMap.proj i : (Fin 4 → RealRowCoordinates X) →L[ℝ] RealRowCoordinates X).contDiff).contDiffAt (x := v)
+  have hi : ContDiffAt ℝ ∞ (fun w : Fin 4 → RealRowCoordinates X => (realRowCoordinates X).symm (w i)) v :=
+    ((realRowCoordinates X).symm.toContinuousLinearEquiv.contDiff.comp
+      (ContinuousLinearMap.proj i : (Fin 4 → RealRowCoordinates X) →L[ℝ] RealRowCoordinates X).contDiff).contDiffAt
   exact ((ell.contDiff.contDiffAt.comp v hi).inv (hv i)).smul hi
 
 /-- An arbitrary affine normalization of the actual sheet immerses in
@@ -79,7 +81,9 @@ theorem normalizeCubicTuple_preserves_immersion {T : Type*}
   have hn (i : Fin 4) : ∀ᶠ w in 𝓝 z, (p i).read (F w i) ≠ 0 :=
     ((p i).read.toContinuousLinearMap.continuous.continuousAt.comp
       ((continuous_apply i).continuousAt.comp hFz.continuousAt)).eventually_ne (hp i)
-  obtain ⟨V',hsub,hopen,hcenter⟩ := mem_nhds_iff.mp ((hU.mem_nhds hz).and (Filter.eventually_all.mpr hn))
+  have hnear : U ∩ {w : T | ∀ i, (p i).read (F w i) ≠ 0} ∈ 𝓝 z :=
+    inter_mem (hU.mem_nhds hz) (Filter.eventually_all.mpr hn)
+  obtain ⟨V',hsub,hopen,hcenter⟩ := mem_nhds_iff.mp hnear
   have hnorm := (normalizeCubicTuple_smoothAt p _ hp).comp z hFz
   let N := normalizeCubicTuple p ∘ F
   let R := restoreCubicTuple ell
@@ -110,7 +114,7 @@ variable {X E J : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimen
     [AddCommGroup E] [Module ℝ E] (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
     (P : Submodule ℝ X) (C : W →ₗ[ℝ] E)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance finiteCubicProjectiveHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 private theorem scaleDirection_left (u : X) {c : ℝ} (hc : c ≠ 0) :
     leftAt W C (c • u) = leftAt W C u := by
@@ -135,7 +139,8 @@ theorem intrinsicTerminalSchur_smul_onto (u : X) {c : ℝ} (hc : c ≠ 0) :
     Function.Surjective (intrinsicTerminalSchur W P C (c • u)) ↔
       Function.Surjective (intrinsicTerminalSchur W P C u) := by
   let F := fun (L : Submodule ℝ C.ker) (R : Submodule ℝ X) =>
-    ∀ T : L →ₗ[ℝ] Module.Dual ℝ R, ∃ p : P, ∀ q v, kernelForm W C (q : C.ker) (p : X) (v : X) = T q v
+    ∀ T : L →ₗ[ℝ] Module.Dual ℝ R, ∃ p : P, ∀ (q : L) (v : R),
+      kernelForm W C (q : C.ker) (p : X) (v : X) = T q v
   have he (w : X) : Function.Surjective (intrinsicTerminalSchur W P C w) ↔ F (leftAt W C w) (rightAt W C w) := by
     constructor
     · intro h T
@@ -181,10 +186,11 @@ variable {X E J K H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteD
     [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
     (β : J → P) (mask : J → ℝ) {n k : ℕ} (pick : Fin 2 ↪ Fin 96)
-    (axes : (K × H) ≃L[ℝ] CubicKernelCoordinates W)
-    (coord : (FourCompletionSlots 96 k → ℝ) ≃L[ℝ] K)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance finiteCubicAtlasHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+variable (axes : (K × H) ≃L[ℝ] CubicKernelCoordinates W)
+    (coord : (FourCompletionSlots 96 k → ℝ) ≃L[ℝ] K)
 
 private theorem normalized_tuple_in_original_charts
     (piv : Fin 4 → CubicWitnessPivot X ℝ) (C : W →ₗ[ℝ] E) (g : K →L[ℝ] H)
@@ -209,14 +215,15 @@ private theorem normalized_tuple_in_original_charts
   have he (i) : originalRightFrameDirections piv z i = v i := by
     change (piv i).chart ((realRowCoordinates _).symm (realRowCoordinates _ (t i))) = _
     rw [LinearEquiv.symm_apply_apply,ht]
+  have hdirs : originalRightFrameDirections piv z = v := funext he
   have hr : originalFourFrameSample W piv axes coord C g z := by
     refine ⟨hG,?_,?_⟩
-    · simp only [he]
+    · rw [hdirs]
       exact ⟨B,fun _ _ => rfl⟩
-    · simp only [he]
+    · rw [hdirs]
       exact hB
   refine ⟨z,hr,funext fun i => congrArg (realRowCoordinates X) (he i).symm,?_,?_,?_⟩
-  · simp only [he]
+  · rw [hdirs]
     exact ⟨L,hL⟩
   · intro i
     rw [he]
@@ -224,6 +231,7 @@ private theorem normalized_tuple_in_original_charts
   · intro i
     simpa only [he] using hfail i
 
+include pick in
 /-- At almost every measured graph value every full-dimensional
 immersed constant-corank patch with surjective restricted Schur map
 has a point admitting a complex pair with full masked cubic span.

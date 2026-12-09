@@ -193,8 +193,11 @@ theorem jointSchurJacobian_rank_lower {Z : Type*} [AddCommGroup Z] [Module ℝ Z
       _ = ∑ _ : Fin G, finrank ℝ (Matrix (Fin r) (Fin r) ℝ) :=
         Module.finrank_pi_fintype ℝ (M := fun _ : Fin G => Matrix (Fin r) (Fin r) ℝ)
       _ = _ := by simp [hmatrix,Nat.mul_assoc]
-  have hvertical : finrank ℝ ((i : Fin G) → ↥(V i)) = ∑ i, finrank ℝ (V i) :=
-    Module.finrank_pi_fintype ℝ (M := fun i : Fin G => ↥(V i))
+  have hvertical : finrank ℝ ((i : Fin G) → ↥(V i)) = ∑ i, finrank ℝ (V i) := by
+    letI : ∀ i : Fin G, Module.Free ℝ ↥(V i) := fun i => by
+      letI : AddCommGroup ↥(V i) := Module.addCommMonoidToAddCommGroup ℝ
+      exact Module.Free.of_divisionRing ℝ ↥(V i)
+    exact Module.finrank_pi_fintype ℝ (M := fun i : Fin G => ↥(V i))
   calc
     _ = finrank ℝ (SchurNormalArray G r) + finrank ℝ ((i : Fin G) → ↥(V i)) :=
       congrArg₂ Nat.add hnormal.symm hvertical.symm

@@ -57,16 +57,25 @@ theorem same_mark_matching_direction_charts
   let B := domain ∩ eqn ⁻¹' {0}
   have hr (z : E) (hz : z ∈ B) : finrank ℝ A ≤ finrank ℝ (fderiv ℝ eqn z).range := by
     let insert := ContinuousLinearMap.inl ℝ (RealChartSpace p) (RealChartSpace a)
-    have hdiff := ((he.contDiffAt (hopen.mem_nhds hz.1)).differentiableAt (by simp)).hasFDerivAt
-    have hi : HasFDerivAt (fun q : RealChartSpace p => (q,z.2)) insert z.1 :=
+    let j (q : RealChartSpace p) : E := (q,z.2)
+    let read (q : RealChartSpace p) := F (q,mark z.2)
+    let slice (q : RealChartSpace p) := read q - γ z.2
+    have hdiff : HasFDerivAt eqn (fderiv ℝ eqn z) z :=
+      ((he.contDiffAt (hopen.mem_nhds hz.1)).differentiableAt (by simp)).hasFDerivAt
+    have hi : HasFDerivAt j insert z.1 :=
       (hasFDerivAt_id z.1).prodMk (hasFDerivAt_const z.2 z.1)
-    have hFz : DifferentiableAt ℝ (fun q : RealChartSpace p => F (q,mark z.2)) z.1 :=
+    have hleft : HasFDerivAt (eqn ∘ j) ((fderiv ℝ eqn z).comp insert) z.1 :=
+      hdiff.comp z.1 hi
+    change HasFDerivAt slice ((fderiv ℝ eqn z).comp insert) z.1 at hleft
+    have hmap : DifferentiableAt ℝ (fun q : RealChartSpace p => (q,mark z.2)) z.1 :=
+      differentiableAt_id.prodMk (differentiableAt_const (mark z.2))
+    have hFz : DifferentiableAt ℝ read z.1 :=
       ((hF.contDiffAt (hD.mem_nhds hz.1.2)).differentiableAt (by simp)).comp z.1
-        (differentiableAt_id.prodMk differentiableAt_const)
+        hmap
     have hj := hFz.hasFDerivAt.sub (hasFDerivAt_const (γ z.2) z.1)
     rw [sub_zero] at hj
-    have hs : (fderiv ℝ eqn z).comp insert = fderiv ℝ (fun q => F (q,mark z.2)) z.1 :=
-      (hdiff.comp z.1 hi).unique hj
+    change HasFDerivAt slice (fderiv ℝ read z.1) z.1 at hj
+    have hs : (fderiv ℝ eqn z).comp insert = fderiv ℝ read z.1 := hleft.unique hj
     have hsub : Function.Surjective (fderiv ℝ eqn z) := by
       intro y
       obtain ⟨q,hq⟩ := hraw (x z) hz.1.2 y
