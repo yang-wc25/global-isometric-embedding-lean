@@ -1111,10 +1111,21 @@ theorem residualNormalSpace_projection {n : ℕ} {M : Type*} [TopologicalSpace M
         InnerProductSpace.rankOne ℝ (N x) (N x) := by
   have line : (ℝ ∙ N x) ≤ normalSpace (I := 𝓘(ℝ,E n)) b x :=
     Submodule.span_le.mpr (Set.singleton_subset_iff.mpr hv)
-  rw [residualNormalSpace,starProjection_inf_orthogonal_of_le line]
-  congr 1
-  ext w
-  exact Submodule.starProjection_unit_singleton ℝ h1 w
+  have proj : (ℝ ∙ N x).starProjection = InnerProductSpace.rankOne ℝ (N x) (N x) := by
+    apply ContinuousLinearMap.ext
+    intro w
+    exact Submodule.starProjection_unit_singleton ℝ h1 w
+  rw [residualNormalSpace,starProjection_inf_orthogonal_of_le line,proj]
+
+set_option synthInstance.maxHeartbeats 200000 in
+private theorem contMDiff_real_rankOne_self {F D M : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [NormedAddCommGroup D] [NormedSpace ℝ D]
+    [TopologicalSpace M] [ChartedSpace D M] {N : M → F}
+    (hN : ContMDiff 𝓘(ℝ,D) 𝓘(ℝ,F) ∞ N) :
+    ContMDiff 𝓘(ℝ,D) 𝓘(ℝ,F →L[ℝ] F) ∞ (fun x ↦ InnerProductSpace.rankOne ℝ (N x) (N x)) := by
+  let B : F →L[ℝ] (F →L[ℝ] (F →L[ℝ] F)) := InnerProductSpace.rankOne ℝ
+  have hB : ContMDiff 𝓘(ℝ,F) 𝓘(ℝ,F →L[ℝ] (F →L[ℝ] F)) ∞ B := B.contDiff.contMDiff
+  exact (hB.comp hN).clm_apply hN
 
 theorem residualNormalSpace_smooth_rank {n : ℕ} {M : Type*} [TopologicalSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
@@ -1127,17 +1138,12 @@ theorem residualNormalSpace_smooth_rank {n : ℕ} {M : Type*} [TopologicalSpace 
       (fun x ↦ (residualNormalSpace b N x).starProjection) ∧
       ∀ x, Module.finrank ℝ (residualNormalSpace b N x) = n := by
   constructor
-  · let F := E (2*n+1)
-    let B : F →L[ℝ] (F →L[ℝ] (F →L[ℝ] F)) := InnerProductSpace.rankOne ℝ
-    have hB : ContMDiff 𝓘(ℝ,F) 𝓘(ℝ,F →L[ℝ] (F →L[ℝ] F)) ∞ B :=
-      B.contDiff.contMDiff
-    have hNN : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,F →L[ℝ] F) ∞ (fun x ↦ B (N x) (N x)) :=
-      (hB.comp hN).clm_apply hN
-    have eq : (fun x ↦ (residualNormalSpace b N x).starProjection) =
-        (fun x ↦ (normalSpace (I := 𝓘(ℝ,E n)) b x).starProjection - B (N x) (N x)) :=
+  · have eq : (fun x ↦ (residualNormalSpace b N x).starProjection) =
+        (fun x ↦ (normalSpace (I := 𝓘(ℝ,E n)) b x).starProjection -
+          InnerProductSpace.rankOne ℝ (N x) (N x)) :=
       funext fun x ↦ residualNormalSpace_projection b N x (hn x) (h1 x)
     rw [eq]
-    exact (smooth_immersion_normal_projection b hb hi).sub hNN
+    exact (smooth_immersion_normal_projection b hb hi).sub (contMDiff_real_rankOne_self hN)
   · intro x
     have hν := immersion_normal_rank (I := 𝓘(ℝ,E n)) b x (hi x)
     change Module.finrank ℝ (normalSpace (I := 𝓘(ℝ,E n)) b x) =
@@ -1146,9 +1152,11 @@ theorem residualNormalSpace_smooth_rank {n : ℕ} {M : Type*} [TopologicalSpace 
     have he : N x ≠ 0 := fun hz ↦ by simpa [hz] using h1 x
     have line : (ℝ ∙ N x) ≤ normalSpace (I := 𝓘(ℝ,E n)) b x :=
       Submodule.span_le.mpr (Set.singleton_subset_iff.mpr (hn x))
-    have hr := Submodule.finrank_add_inf_finrank_orthogonal line
-    rw [finrank_span_singleton he,inf_comm] at hr
-    unfold residualNormalSpace
+    have rankν : Module.finrank ℝ (normalSpace (I := 𝓘(ℝ,E n)) b x) = n+1 :=
+      hν.trans (by omega)
+    rw [residualNormalSpace,inf_comm]
+    apply Submodule.finrank_add_inf_finrank_orthogonal' line
+    rw [finrank_span_singleton he,rankν]
     omega
 
 /-- A complete smooth orthonormal frame on a disk in the actual residual

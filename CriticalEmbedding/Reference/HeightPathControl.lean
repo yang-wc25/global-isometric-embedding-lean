@@ -408,6 +408,7 @@ private theorem eventually_euclidean_compact_move (a : E n) :
   let l := ContinuousLinearEquiv.refl ℝ (E n)
   have hap : ApproximatesLinearOn f (l : E n →L[ℝ] E n) univ k := by
     intro x _ y _
+    change ‖f x - f y - l (x - y)‖ ≤ (k : ℝ) * ‖x - y‖
     have he : f x - f y - l (x - y) = g x - g y := by change (x + g x) - (y + g y) - (x - y) = _; abel
     rw [he]
     exact (lipschitzWith_iff_norm_sub_le.mp hgl) x y
@@ -419,7 +420,7 @@ private theorem eventually_euclidean_compact_move (a : E n) :
       right
       change k < ‖ContinuousLinearMap.id ℝ (E n)‖₊⁻¹
       simpa using hk
-  let h := hap.toHomeomorph f hthreshold
+  let h := ApproximatesLinearOn.toHomeomorph (f' := l) f hap hthreshold
   have hgs : ContDiff ℝ ∞ g := hη.smul contDiff_const
   have hfs : ContDiff ℝ ∞ f := contDiff_id.add hgs
   let Df := fun z ↦ ContinuousLinearMap.id ℝ (E n) + fderiv ℝ g z
