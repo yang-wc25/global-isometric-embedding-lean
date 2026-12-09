@@ -30,36 +30,87 @@ local notation "F₀" => (F ∘ (chart.symm : X → M))
 local notation "actual" => realize (n := n) data bank F width slopes pulse pSlope
 local notation "old" => ordinaryPrefix (n := n) d₀ b₀ F₀ width slopes m
 local notation "post" => pulseStep (n := n) d₀ b₀ old pulse pSlope
-local notation "menu" => ordinaryInventory b₀ (fun j x => Recipe.weight d₀ j x • InitialColumns.weak b₀ j x)
+local notation "menu" => ordinaryInventory b₀ (fun (j : Fin k) (x : X) => Recipe.weight d₀ j x • InitialColumns.weak b₀ j x)
 
+set_option Elab.async false in
+set_option trace.Elab.inductive true in
+set_option trace.Elab.structure true in
 set_option autoImplicit false in
 /-- These bounds use the unnormalized slope L and error cap of the
 original pulse. The first two fields identify both constitutive maps
 and all transported ambient vectors over the same open chart set. -/
-structure _root_.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PrefixChartReadings
-    (data : Recipe M m k) (bank : InitialColumns M N m k) (F : M → Y)
-    (chart : OpenPartialHomeomorph M X) (O : Set X) (J : ℕ)
+structure PrefixChartReadings
+    (data : Recipe M m k) (bank : InitialColumns M N m k) (F : M → CriticalEmbedding.E N)
+    (chart : OpenPartialHomeomorph M (CriticalEmbedding.E n)) (O : Set (CriticalEmbedding.E n)) (J : ℕ)
     (width : Fin m → Installation.FiniteInstallationFamily.Scale) (pulse : Installation.FiniteInstallationFamily.Scale)
     (slopes : Fin m → ℝ) (pSlope L B a C cap : ℝ) : Prop where
-  before : (actual m).InChart old chart O
-  after : (actual (m+1)).InChart post chart O
-  old_smooth : ContDiffOn ℝ ∞ (old).F O
-  post_smooth : ContDiffOn ℝ ∞ (post).F O
-  shape : JetBudget (J+1) pulse O O (oldError (post).F L (pulseFittedArray d₀ b₀ old pulse pSlope)) cap
-  first_bound : WeightedJetBound (J+2) pulse O (fderiv ℝ (post).F) C
-  derivative_gap : ∀ y∈O, ‖fderiv ℝ (post).F y-fderiv ℝ (old).F y‖ < (ordinaryReserves B a m).2/6
-  floor : ∀ y∈O,fderiv ℝ (post).F y∈FirstJetClass.firstJets
-    (ordinaryReserves B a (m+1)).1 (ordinaryReserves B a (m+1)).2
-  materials : ∀ j,ContDiffOn ℝ ∞ ((post).read (menu j)) O ∧
-    WeightedJetBound (J+1) pulse O ((post).read (menu j)) C ∧
-    ∀ y∈O, (post).read (menu j) y∈firstJetNormal (fderiv ℝ (post).F y)
-
-run_cmd do
-  let env ← Lean.getEnv
-  let fresh := env.constants.foldStage2 (fun (names : List Lean.Name) name _ => name :: names) []
-  Lean.logInfo m!"Local declarations: {fresh.take 100}"
-
-#check @_root_.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PrefixChartReadings
+  before :
+    let localData := data.inChart chart
+    let localBank := bank.inChart chart
+    let previous := ordinaryPrefix (n := n) localData localBank
+      (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+    (realize (n := n) data bank F width slopes pulse pSlope m).InChart previous chart O
+  after :
+    let localData := data.inChart chart
+    let localBank := bank.inChart chart
+    let previous := ordinaryPrefix (n := n) localData localBank
+      (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+    let following := pulseStep (n := n) localData localBank previous pulse pSlope
+    (realize (n := n) data bank F width slopes pulse pSlope (m+1)).InChart following chart O
+  old_smooth :
+    let localData := data.inChart chart
+    let localBank := bank.inChart chart
+    let previous := ordinaryPrefix (n := n) localData localBank
+      (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+    ContDiffOn ℝ ∞ previous.F O
+  post_smooth :
+    let localData := data.inChart chart
+    let localBank := bank.inChart chart
+    let previous := ordinaryPrefix (n := n) localData localBank
+      (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+    let following := pulseStep (n := n) localData localBank previous pulse pSlope
+    ContDiffOn ℝ ∞ following.F O
+  shape :
+    let localData := data.inChart chart
+    let localBank := bank.inChart chart
+    let previous := ordinaryPrefix (n := n) localData localBank
+      (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+    let following := pulseStep (n := n) localData localBank previous pulse pSlope
+    JetBudget (J+1) pulse O O (oldError following.F L
+      (pulseFittedArray localData localBank previous pulse pSlope)) cap
+  first_bound :
+    let localData := data.inChart chart
+    let localBank := bank.inChart chart
+    let previous := ordinaryPrefix (n := n) localData localBank
+      (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+    let following := pulseStep (n := n) localData localBank previous pulse pSlope
+    WeightedJetBound (J+2) pulse O (fderiv ℝ following.F) C
+  derivative_gap :
+    let localData := data.inChart chart
+    let localBank := bank.inChart chart
+    let previous := ordinaryPrefix (n := n) localData localBank
+      (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+    let following := pulseStep (n := n) localData localBank previous pulse pSlope
+    ∀ y∈O, ‖fderiv ℝ following.F y-fderiv ℝ previous.F y‖ < (ordinaryReserves B a m).2/6
+  floor :
+    let localData := data.inChart chart
+    let localBank := bank.inChart chart
+    let previous := ordinaryPrefix (n := n) localData localBank
+      (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+    let following := pulseStep (n := n) localData localBank previous pulse pSlope
+    ∀ y∈O, fderiv ℝ following.F y∈FirstJetClass.firstJets
+      (ordinaryReserves B a (m+1)).1 (ordinaryReserves B a (m+1)).2
+  materials :
+    let localData := data.inChart chart
+    let localBank := bank.inChart chart
+    let previous := ordinaryPrefix (n := n) localData localBank
+      (F ∘ (chart.symm : CriticalEmbedding.E n → M)) width slopes m
+    let following := pulseStep (n := n) localData localBank previous pulse pSlope
+    let inventory := ordinaryInventory localBank
+      (fun (j : Fin k) (x : CriticalEmbedding.E n) => localData.weight j x • localBank.weak j x)
+    ∀ j : Fin m ⊕ (Unit ⊕ Fin k),ContDiffOn ℝ ∞ (following.read (inventory j)) O ∧
+      WeightedJetBound (J+1) pulse O (following.read (inventory j)) C ∧
+      ∀ y∈O, following.read (inventory j) y∈firstJetNormal (fderiv ℝ following.F y)
 
 /-- Restrict an original before/after chart to its last open patch
 without having to compare unrelated choices of pulse representative. -/
@@ -84,7 +135,7 @@ theorem prefixChartReadings_of_realization {P e₀ : ℝ} {r₀ : Installation.F
     (hgap : ∀ y∈O, ‖fderiv ℝ (post).F y-fderiv ℝ (old).F y‖ < (ordinaryReserves B a m).2/6)
     (hf : ∀ y∈O,fderiv ℝ (post).F y∈FirstJetClass.firstJets
       (ordinaryReserves B a (m+1)).1 (ordinaryReserves B a (m+1)).2)
-    (hm : ∀ j,ContDiffOn ℝ ∞ ((post).read (menu j)) O ∧ WeightedJetBound (J+1) pulse O ((post).read (menu j)) C ∧
+    (hm : ∀ j : Fin m ⊕ (Unit ⊕ Fin k),ContDiffOn ℝ ∞ ((post).read (menu j)) O ∧ WeightedJetBound (J+1) pulse O ((post).read (menu j)) C ∧
       ∀ y∈O, (post).read (menu j) y∈firstJetNormal (fderiv ℝ (post).F y)) :
     _root_.CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.PrefixChartReadings
       data bank F chart O J width pulse slopes pSlope L B a C cap := by
