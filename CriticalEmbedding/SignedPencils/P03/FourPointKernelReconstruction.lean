@@ -293,11 +293,13 @@ theorem exists_pos_coercivity_of_metric_on_compact
   exact ⟨c, hc, fun t ht => metric_lower_bound_of_sphere (A t)
     (fun v hv => hunit (t,v) ⟨ht,hv⟩)⟩
 
-private theorem inverse_riesz_block_norm_bound_of_coercivity
+/-- A specified quadratic lower bound controls the inverse Riesz block
+for every surjective row with this metric. -/
+theorem inverse_riesz_block_norm_bound_of_coercivity
     {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
-    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v)
-    {c : ℝ} (hc : 0 < c) (hA : ∀ v : V, c * ‖v‖ ^ 2 ≤ A v v)
+    (A : V ≃L[ℝ] StrongDual ℝ V) {c : ℝ}
+    (hc : 0 < c) (hA : ∀ v : V, c * ‖v‖ ^ 2 ≤ A v v)
     (B : V →L[ℝ] W) (hs : Function.Surjective B) :
     let J : V ≃L[ℝ] StrongDual ℝ V := (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv
     let P := Phase1.metricKernelProjection J B
@@ -308,6 +310,8 @@ private theorem inverse_riesz_block_norm_bound_of_coercivity
   have hd : 0 < d := lt_min hc zero_lt_one
   intro J P L H
   change ‖H.inverse‖ ≤ d⁻¹
+  have hp (v : V) (hv : v ≠ 0) : 0 < A v v :=
+    (mul_pos hc (pow_pos (norm_pos_iff.mpr hv) 2)).trans_le (hA v)
   have hI : H.IsInvertible := (metricKernelProjection_eq_inverse_riesz_block A hp B hs).1
   have hstar : P = B.ker.starProjection :=
     Phase1.metricKernelProjection_eq_starProjection J (fun _ _ => rfl) B hs
@@ -359,7 +363,7 @@ theorem exists_uniform_inverse_riesz_block_norm_bound
       ‖H.inverse‖ ≤ D := by
   obtain ⟨c, hc, hA⟩ := exists_pos_coercivity_of_metric A hp
   exact ⟨(min c 1)⁻¹, inv_pos.mpr (lt_min hc zero_lt_one),
-    fun B hs => inverse_riesz_block_norm_bound_of_coercivity A hp hc hA B hs⟩
+    fun B hs => inverse_riesz_block_norm_bound_of_coercivity A hc hA B hs⟩
 
 /-- The same inverse bound holds for every metric in the compact family and
 every surjective row, with the Riesz projection formed from that row. -/
@@ -377,7 +381,7 @@ theorem exists_uniform_inverse_riesz_block_norm_bound_on_compact
       ‖H.inverse‖ ≤ D := by
   obtain ⟨c, hc, hlow⟩ := exists_pos_coercivity_of_metric_on_compact hK A hA hp
   exact ⟨(min c 1)⁻¹, inv_pos.mpr (lt_min hc zero_lt_one),
-    fun t ht B hs => inverse_riesz_block_norm_bound_of_coercivity (A t) (hp t ht) hc (hlow t ht) B hs⟩
+    fun t ht B hs => inverse_riesz_block_norm_bound_of_coercivity (A t) hc (hlow t ht) B hs⟩
 
 /-- On one neighborhood within the parameter domain, the weighted kernel projection
 and its inverse on the moving kernel have operator norm at most two. -/
