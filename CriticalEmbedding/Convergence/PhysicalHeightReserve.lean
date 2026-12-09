@@ -57,8 +57,19 @@ def normalizedHeightLow (c : ι → X) (s : {r : ℝ // 0 < r}) (W : M → V)
 theorem norm_normalizedHeightLow (c : ι → X) (s : {r : ℝ // 0 < r}) (W : M → V)
     (hW : ContMDiff IM IV ∞ W) :
     ‖A.normalizedHeightLow c s W hW‖ = ‖A.lowPosition c s W hW‖ / (s : ℝ) := by
+  let Row (k : Fin 4) := ContinuousMultilinearMap ℝ (fun _ : Fin (k.val+0) => X) V
+  let Cell (i : ι) (k : Fin 4) := BoundedContinuousFunction (A.observationSet c s i) (Row k)
+  letI rowSpace (k : Fin 4) : NormedSpace ℝ (Row k) := ContinuousMultilinearMap.normedSpace'
+  letI cellSpace (i : ι) (k : Fin 4) : NormedSpace ℝ (Cell i k) := BoundedContinuousFunction.instNormedSpace
+  letI chartSpace (i : ι) : NormedSpace ℝ ((k : Fin 4) → Cell i k) := Pi.normedSpace
+  letI : NormedSpace ℝ (A.JetSpace c s 0 3 V) :=
+    Pi.normedSpace (E := fun i => (k : Fin 4) → Cell i k)
+  letI : NormSMulClass ℝ (A.JetSpace c s 0 3 V) := NormedSpace.toNormSMulClass
+  have hscaled : ContMDiff IM IV ∞ ((s : ℝ)⁻¹ • W) :=
+    (show ContDiff ℝ ∞ (fun v : V => (s : ℝ)⁻¹ • v) from contDiff_id.const_smul _).contMDiff.comp hW
   unfold normalizedHeightLow
-  rw [A.lowPosition_const_smul, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr s.property.le)]
+  rw [A.lowPosition_const_smul c s (s : ℝ)⁻¹ W hW hscaled, norm_smul,
+    Real.norm_of_nonneg (inv_nonneg.mpr s.property.le)]
   ring
 
 /-- The physical increment and its amplitude-normalized representation
@@ -97,9 +108,12 @@ theorem exists_lowPosition_height_price [CompactSpace M] (auxiliary : Reference.
   have hK : p ∈ tsupport (A.part i) := subset_tsupport (A.part i) hi.ne'
   let ob := A.nativeCharts c s i
   let y := ob p
+  have hcoord : (s : ℝ)⁻¹ • ((A.chart i) p - c i) = y :=
+    (nativeChart_apply (A.chart i) (c i) s p).symm
   have hsrc : p ∈ ob.source := A.subordinate i hK
-  have hwindow : y ∈ atlasTaylorWindow A.part (A.nativeCharts c s) i A.radius :=
-    mem_thickening_iff.mpr ⟨_,⟨p,hK,rfl⟩,by simpa only [dist_self] using A.radius_pos⟩
+  have hwindow : y ∈ atlasTaylorWindow A.part (A.nativeCharts c s) i A.radius := by
+    refine mem_thickening_iff.mpr ⟨y,⟨p,hK,rfl⟩,?_⟩
+    simpa only [dist_self] using A.radius_pos
   have hy := A.native_window_subset_cutoff c s hs i (subset_closure hwindow)
   let u := W ∘ (ob.symm : X → M)
   have hreg : ContDiffAt ℝ ∞ u y :=
@@ -111,8 +125,12 @@ theorem exists_lowPosition_height_price [CompactSpace M] (auxiliary : Reference.
     filter_upwards [hc.preimage_mem_nhds (ob.open_source.mem_nhds hsrc)] with z' hz'
     change ((s : ℝ)*μ) • W (back z') = ((s : ℝ)*μ) • W (ob.symm (ob (back z')))
     rw [ob.left_inv hz']
-  · simpa only [one_mul,norm_iteratedFDeriv_zero] using low i 0 (by omega) y hy
-  · simpa only [one_mul,norm_iteratedFDeriv_one] using low i 1 (by omega) y hy
+  · change ‖u ((s : ℝ)⁻¹ • ((A.chart i) p - c i))‖ ≤ 1*t
+    rw [hcoord,one_mul]
+    simpa only [u,ob,norm_iteratedFDeriv_zero] using low i 0 (by omega) y hy
+  · change ‖fderiv ℝ u ((s : ℝ)⁻¹ • ((A.chart i) p - c i))‖ ≤ 1*t
+    rw [hcoord,one_mul]
+    simpa only [u,ob,norm_iteratedFDeriv_one] using low i 1 (by omega) y hy
 
 /-- A common low radius preserves the chord and separation margins of both
 actual placements. We measure the discrepancy from the same reference
@@ -146,7 +164,9 @@ theorem exists_raw_smoothed_height_reserve [CompactSpace M] [RegularSpace M]
     let t := ‖A.lowPosition c s U hU‖
     have ht : 0 ≤ t := norm_nonneg _
     have paid : K*t ≤ min (cb/2) (db/4) := by
-      simpa only [mul_comm t] using (le_div_iff₀ hK).mp small.le
+      change t < min (cb/2) (db/4) / K at small
+      rw [mul_comm K t]
+      exact (le_div_iff₀ hK).mp small.le
     let move := ((s : ℝ)*μ) • U
     have hmove : ContMDiff IM IV 1 move :=
       ((show ContDiff ℝ ∞ (fun v : V => ((s : ℝ)*μ) • v) from contDiff_id.const_smul _).contMDiff.comp hU).of_le (by simp)
@@ -154,7 +174,8 @@ theorem exists_raw_smoothed_height_reserve [CompactSpace M] [RegularSpace M]
     have hder (x : M) (v : TangentSpace IM x) :
         ‖mfderiv IM IV move x v‖ₑ ≤ (L : ℝ≥0∞)*‖v‖ₑ := by
       have hv := (price c s hs μ hμ U hU x).2.2 v
-      simpa only [show C*(μ*t) = (L : ℝ) from rfl, ENNReal.ofReal_coe_nnreal] using hv
+      change ‖mfderiv IM IV move x v‖ₑ ≤ ENNReal.ofReal (L : ℝ)*‖v‖ₑ at hv
+      simpa only [ENNReal.ofReal_coe_nnreal] using hv
     have hand : μ*t ≤ t := by simpa using mul_le_mul_of_nonneg_right hμ1 ht
     have hvhand : ((s : ℝ)*μ)*t ≤ t := by
       rw [mul_assoc]
@@ -188,6 +209,10 @@ theorem exists_raw_smoothed_height_reserve [CompactSpace M] [RegularSpace M]
     change Reference.Draft.heightMargins H d (cb/2) (db/2)
     rwa [show cb-cb/2 = cb/2 by ring,show db-2*(db/4) = db/2 by ring] at margins
   exact ⟨preserve W hW hl.1, preserve _ (A.smoothMap_contMDiff c s m b hW) hl.2⟩
+
+#print axioms norm_normalizedHeightLow
+#print axioms exists_lowPosition_height_price
+#print axioms exists_raw_smoothed_height_reserve
 
 end CriticalEmbedding.Convergence.Smoothing.BufferedScalarAtlas
 end
