@@ -151,10 +151,10 @@ theorem elected_incoming_harmonic_coordinates {ι : Type*} [Finite ι] (k J : �
   have hp (y : Model) (_ : y∈V) : inner ℝ (spare y) (spare y)=1 := by
     let x := (e l).symm y
     exact (carry.inner_eq x _ _ (valid.spare_mem x) (valid.spare_mem x)).trans (valid.spare_inner x)
-  have hv (y : Model) (_ : y∈V) (i : Fin k) (on : w l y i≠0) :
+  have hv (y : Model) (_ : y∈V) (i : Fin k) (weightActive : w l y i≠0) :
       inner ℝ (spare y) (weak i y)=0 ∧ inner ℝ (weak i y) (weak i y)=1 := by
     let x := (e l).symm y
-    have nz : data.weight i x ≠ 0 := by rw [hw]; exact on
+    have nz : data.weight i x ≠ 0 := by rw [hw]; exact weightActive
     exact ⟨(carry.inner_eq x _ _ (valid.spare_mem x) (valid.weak_mem i x nz)).trans (valid.spare_weak i x nz),
       (carry.inner_eq x _ _ (valid.weak_mem i x nz) (valid.weak_mem i x nz)).trans (valid.weak_inner i x nz)⟩
   let speed (y : Model) := ‖acceleration (spare y) (w l y) (fun i => weak i y) (φ ((e l).symm y)/(rp:ℝ))‖
