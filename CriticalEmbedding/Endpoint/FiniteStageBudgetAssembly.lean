@@ -27,7 +27,7 @@ open Installation.FiniteStageMetricBudget Installation.NativeAccelerationJets In
 universe u v
 
 variable {n : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] {ι : Type v} [Fintype ι]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
 
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
@@ -103,7 +103,7 @@ structure NativeStageMetricWindow (J : ℕ) (F : ℕ → M → V) (H : ℕ → D
 
 /-- The finite stage table in the final observation coordinates carries
 both individual rows and the norm of the actual signed tensor sum. -/
-structure InstalledStageMetricRows (A : BufferedScalarAtlas ι n M) (J m : ℕ) (c : ι → X) (s : Scale)
+structure InstalledStageMetricRows (A : BufferedScalarAtlas «ι» n M) (J m : ℕ) (c : «ι» → X) (s : Scale)
     (F : ℕ → M → V) (H : ℕ → Debit) (slope : ℕ → ℝ) (μ η : ℝ) : Prop where
   stage : ∀ i < m, ∀ a, ∀ z ∈ A.observationSet c s a, ∀ k ≤ J,
     ‖iteratedFDeriv ℝ k (nativeInstallationStage F H slope i (A.chart a) (c a) s) z‖ ≤
@@ -116,7 +116,7 @@ structure InstalledStageMetricRows (A : BufferedScalarAtlas ι n M) (J m : ℕ) 
 producer needs a material window at the observed sample for each performed
 stage, rather than a separately synchronized open domain or a terminal
 metric hypothesis. -/
-theorem exists_finite_stage_metric_rows (A : BufferedScalarAtlas ι n M) (J m : ℕ) (K η τ : ℝ)
+theorem exists_finite_stage_metric_rows (A : BufferedScalarAtlas «ι» n M) (J m : ℕ) (K η τ : ℝ)
     (hK : 0 ≤ K) (hη : 0 < η) (hτ : 0 < τ) (hτ₁ : τ ≤ 1) :
     let δ := η/(((m : ℝ)+1)*(max 1 K)^m*(1+2*(m : ℝ)))
     ∃ t : Fin m → ℝ, (∀ i, 0 < t i ∧ t i ≤ 1 ∧ t i ≤ δ*(tailRatio τ t i)^2) ∧
@@ -126,7 +126,7 @@ theorem exists_finite_stage_metric_rows (A : BufferedScalarAtlas ι n M) (J m : 
         let μ := amplitude*totalRatio τ t
         0 < μ ∧ μ = (amplitude/(r₀ : ℝ))*(s : ℝ) ∧
         (∀ i, (s : ℝ)/(width i : ℝ) = tailRatio τ t i ∧ (s : ℝ) ≤ width i) ∧
-        ∀ (c : ι → X) (F : ℕ → M → V) (H : ℕ → Debit) (slope e : ℕ → ℝ),
+        ∀ (c : «ι» → X) (F : ℕ → M → V) (H : ℕ → Debit) (slope e : ℕ → ℝ),
         (∀ i : Fin m, slope i.val = amplitude*prefixRatio t i) →
         0 ≤ e 0 → e 0 ≤ δ*(totalRatio τ t)^2 →
         (∀ i : Fin m, e (i.val+1) ≤ K*(e i.val+t i+slope i.val)) →
@@ -142,7 +142,7 @@ theorem exists_finite_stage_metric_rows (A : BufferedScalarAtlas ι n M) (J m : 
   obtain ⟨width,s,own,finalWidth,muPos,units,sizes,compute⟩ := plan amplitude positive unit r₀
   refine ⟨width,s,own,finalWidth,muPos,units,sizes,?_⟩
   intro c F H slope e sameSlope ePos first next windows
-  have atSample (a : ι) (z : X) (hz : z ∈ A.observationSet c s a) :
+  have atSample (a : «ι») (z : X) (hz : z ∈ A.observationSet c s a) :
       (∀ i : Fin m, ∀ k ≤ J, ‖iteratedFDeriv ℝ k
         (nativeInstallationStage F H slope i.val (A.chart a) (c a) s) z‖ ≤
           initialStageTolerance (amplitude*totalRatio τ t) slope m η i.val) ∧
@@ -304,12 +304,12 @@ end Pulse
 /-- The weighted signed tensor controls the normalized original residual
 on the attained map. The raw slow remainder of the debit is the only raw
 metric quantity on the right. -/
-theorem InstalledStageMetricRows.originalResidual_jet {A : BufferedScalarAtlas ι n M} {J m : ℕ}
-    {c : ι → X} {s : Scale} {F : ℕ → M → V} {H : ℕ → Debit} {slope : ℕ → ℝ} {μ η : ℝ}
+theorem InstalledStageMetricRows.originalResidual_jet {A : BufferedScalarAtlas «ι» n M} {J m : ℕ}
+    {c : «ι» → X} {s : Scale} {F : ℕ → M → V} {H : ℕ → Debit} {slope : ℕ → ℝ} {μ η : ℝ}
     (rows : InstalledStageMetricRows A J m c s F H slope μ η)
     (g : MetricData) (hμ : 0 < μ) (hslope : ∀ i < m, 0 < slope i)
     (hF : ∀ i ≤ m, ContMDiff IM IV ∞ (F i)) (hH : ∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (H i))
-    (a : ι) (z : X) (seen : z ∈ A.observationSet c s a) (k : ℕ) (hk : k ≤ J)
+    (a : «ι») (z : X) (seen : z ∈ A.observationSet c s a) (k : ℕ) (hk : k ≤ J)
     (rawPrice : ℝ) (slow : ‖iteratedFDeriv ℝ k (nativeInstallationRemainder g (F 0) H m μ (A.chart a) (c a) s) z‖ ≤ rawPrice) :
     ‖iteratedFDeriv ℝ k (chartHistoryTensor g ((s : ℝ)*μ) (F m) (nativeChart (A.chart a) (c a) s)) z‖ ≤ rawPrice+η := by
   have nonnegative : 0 ≤ η := (norm_nonneg _).trans (rows.total a z seen k hk)
@@ -322,11 +322,11 @@ theorem InstalledStageMetricRows.originalResidual_jet {A : BufferedScalarAtlas �
 /-- If the debit is the actual sum of this finite installation, its slow
 remainder is the observed raw horizontal defect on the same chart. The
 complete output therefore needs no independent terminal residual. -/
-theorem InstalledStageMetricRows.spray_entrance {A : BufferedScalarAtlas ι n M} (hn : 7 ≤ n)
+theorem InstalledStageMetricRows.spray_entrance {A : BufferedScalarAtlas «ι» n M} (hn : 7 ≤ n)
     (b : ℕ → TransferBlock) (g g' : MetricData) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (positive : ∀ r, 0 < analytic r) (base : M → E (2*n+1)) (δgraph : ℝ) (f fRef u : M → E (2*n-1))
     (debit : Debit) (C a η : ℝ) (spray : PhysicalSpraySource hn g g' base δgraph f fRef u debit C a η)
-    (J m : ℕ) (grade : (b 0).grade ≤ J) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (μ : ℝ) (hμ : 0 < μ)
+    (J m : ℕ) (grade : (b 0).grade ≤ J) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1) (μ : ℝ) (hμ : 0 < μ)
     (F : ℕ → M → V) (H : ℕ → Debit) (slope : ℕ → ℝ)
     (raw : F 0 = initialCriticalGraph hn δgraph u base)
     (split : ∀ x v w, (∑ i ∈ Finset.range m, H i x v w) = debit x v w)
@@ -371,7 +371,7 @@ map are used to construct the stage table. Other stages use their own
 true local table at their performed radius. The one debit decomposition
 and the initial spray identify the slow part of the final residual. -/
 theorem exists_mixed_installation_metric_entrance {Labels : Type*} [Fintype Labels]
-    (A : BufferedScalarAtlas ι n M) (b : ℕ → TransferBlock) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
+    (A : BufferedScalarAtlas «ι» n M) (b : ℕ → TransferBlock) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (positive : ∀ r, 0 < analytic r) (J m : ℕ) (grade : (b 0).grade ≤ J)
     (materials : Labels → FinitePulseMaterial n) (other : ℝ) (τ : ℝ) (hτ : 0 < τ) (hτ₁ : τ ≤ 1) :
     let h := physicalInitialAmplitude A b analytic ρ hρ
@@ -390,7 +390,7 @@ theorem exists_mixed_installation_metric_entrance {Labels : Type*} [Fintype Labe
           (width i : ℝ)/(stagePrecedingWidth t positiveRatio r₀ i : ℝ) = t i) ∧
         ∀ (hn : 7 ≤ n) (g g' : MetricData) (base : M → E (2*n+1)) (δgraph : ℝ) (f fRef u : M → E (2*n-1))
           (debit : Debit) (C a η : ℝ), PhysicalSpraySource hn g g' base δgraph f fRef u debit C a η →
-        ∀ (c : ι → X) (F : ℕ → M → V) (H : ℕ → Debit) (slope : ℕ → ℝ) (err : ℕ → ℝ≥0),
+        ∀ (c : «ι» → X) (F : ℕ → M → V) (H : ℕ → Debit) (slope : ℕ → ℝ) (err : ℕ → ℝ≥0),
           F 0 = initialCriticalGraph hn δgraph u base →
           (∀ x v w, (∑ i ∈ Finset.range m, H i x v w) = debit x v w) →
           (∀ i : Fin m, slope i.val = amplitude*prefixRatio t i) →

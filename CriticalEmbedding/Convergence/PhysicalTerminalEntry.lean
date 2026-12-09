@@ -41,7 +41,7 @@ attribute [local instance 2300] terminalEntryFormSeminorm
 
 universe uTerminalM
 
-variable {n d : ℕ} {M : Type uTerminalM} {ι L : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n d : ℕ} {M : Type uTerminalM} {«ι» L : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ, E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -376,13 +376,13 @@ def nativeStagePairing (F Z : M → Y) (e : OpenPartialHomeomorph M X)
 retains the signed old-position cross term independently of the discrepancy
 between the self Gram and its purchased debit. -/
 theorem nativeInstallationStage_pairing (g : Reference.Draft.Metric n M)
-    (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ) (Z : M → Y)
+    (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ) (Z : M → Y)
     (step : F (i+1) = F i + Z) (hF : ContMDiff IM IY ∞ (F i)) (hZ : ContMDiff IM IY ∞ Z)
     (e : OpenPartialHomeomorph M X) (c : X) (s : {r : ℝ // 0 < r}) :
-    nativeInstallationStage F D slope i e c s =
+    nativeInstallationStage F «D» slope i e c s =
       ((slope i)^2)⁻¹ • (nativeStagePairing (F i) Z e c s +
-        ((1/2 : ℝ) • nativeStagePairing Z Z e c s - nativeInstallationDebit (D i) e c s)) := by
-  rw [nativeInstallationStage_eq g F D slope i e c s]
+        ((1/2 : ℝ) • nativeStagePairing Z Z e c s - nativeInstallationDebit («D» i) e c s)) := by
+  rw [nativeInstallationStage_eq g F «D» slope i e c s]
   congr 1
   have gram : nativeInstallationMetric g (F i) e c s - nativeInstallationMetric g (F (i+1)) e c s =
       nativeStagePairing (F i) Z e c s + (1/2 : ℝ) • nativeStagePairing Z Z e c s := by
@@ -405,7 +405,7 @@ open TerminalMetricBudget.InstalledPacket
 variable {Ord Res Ax Mode Site Reg Donor Copy : Type*} [Fintype Reg] [Fintype Donor] [Fintype Copy]
 variable {W : CriticalEmbedding.E n → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-variable [Fintype ι] [Fintype L]
+variable [Fintype «ι»] [Fintype L]
 
 /-- One chart observation is covered by an actual small window of the family.
 The family member, its center and its scale may all change with the point. -/
@@ -425,37 +425,37 @@ by its own ceiling. The property P records any other conclusions of the
 physical construction on precisely the maps and the scale that are selected.
 A ceiling fitted only after picking the final history does not supply
 the selection hypothesis here. -/
-theorem exists_paid_terminal_observations (A : BufferedScalarAtlas ι n M)
+theorem exists_paid_terminal_observations (A : BufferedScalarAtlas «ι» n M)
     (T : L → TerminalFourierData Reg Res Mode X W)
     (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (S : ∀ l, FourPartEntryMaterial (T l) (data l))
     (J m : ℕ) {rFinal η : ℝ} (hf : 0 < rFinal) (hr : ∀ l, 0 < (data l).terminalRatio) (hη : 0 < η)
-    (P : ℝ → (ι → X) → {r : ℝ // 0 < r} → (ℕ → M → Y) → (ℕ → Debit) → (ℕ → ℝ) → Prop)
+    (P : ℝ → («ι» → X) → {r : ℝ // 0 < r} → (ℕ → M → Y) → (ℕ → Debit) → (ℕ → ℝ) → Prop)
     (select : ∀ C ≥ (1 : ℝ), ∃ h : L → HistoryPrices, ∀ δ : ℝ, 0 < δ → ∀ cap : ℝ, 0 < cap →
-      ∃ a : ℝ, 0 < a ∧ a ≤ cap ∧ ∃ (c : ι → X) (s : {r : ℝ // 0 < r})
-      (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ), P a c s F D slope ∧
+      ∃ a : ℝ, 0 < a ∧ a ≤ cap ∧ ∃ (c : «ι» → X) (s : {r : ℝ // 0 < r})
+      (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ), P a c s F «D» slope ∧
         ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
           FourPartObservationCovered (Donor := Donor) (Copy := Copy) T data S J C h δ a
-            F D slope i (A.chart j) (c j) s z) :
-    ∃ a : ℝ, 0 < a ∧ ∃ (c : ι → X) (s : {r : ℝ // 0 < r})
-      (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ), P a c s F D slope ∧
+            F «D» slope i (A.chart j) (c j) s z) :
+    ∃ a : ℝ, 0 < a ∧ ∃ (c : «ι» → X) (s : {r : ℝ // 0 < r})
+      (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ), P a c s F «D» slope ∧
       ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k ≤ J,
-        ‖iteratedFDeriv ℝ k (nativeInstallationStage F D slope i (A.chart j) (c j) s) z‖ ≤
+        ‖iteratedFDeriv ℝ k (nativeInstallationStage F «D» slope i (A.chart j) (c j) s) z‖ ≤
           initialStageTolerance (a*rFinal) slope m η i := by
   obtain ⟨C,hC,prices⟩ := exists_fourPart_terminal_entry_plan (M := M) (Donor := Donor) (Copy := Copy)
     T data S J m hf hr hη
   obtain ⟨h,build⟩ := select C hC
   obtain ⟨δ,hδ,_,cap,hcap,priced⟩ := prices h
-  obtain ⟨a,ha,hac,c,s,F,D,slope,physical,cover⟩ := build δ hδ cap hcap
-  refine ⟨a,ha,c,s,F,D,slope,physical,?_⟩
+  obtain ⟨a,ha,hac,c,s,F,«D»,slope,physical,cover⟩ := build δ hδ cap hcap
+  refine ⟨a,ha,c,s,F,«D»,slope,physical,?_⟩
   intro i hi j z hz k hk
   obtain ⟨l,w,⟨geo⟩,he,ht,actual,scale,seen⟩ := cover i hi j z hz
-  exact priced a ha hac l w geo he ht F D slope i (A.chart j) actual (c j) s scale z seen k hk
+  exact priced a ha hac l w geo he ht F «D» slope i (A.chart j) actual (c j) s scale z seen k hk
 
 /-- The actual first entrance and the reserve on the reference derivative. -/
-def TerminalInstallationEntrance (A : BufferedScalarAtlas ι n M) (blocks : ℕ → TransferBlock)
+def TerminalInstallationEntrance (A : BufferedScalarAtlas «ι» n M) (blocks : ℕ → TransferBlock)
     (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ j, 0 < analytic j) (g : Reference.Draft.Metric n M)
-    (Fstar : M → Y) (μ : ℝ) (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) : Prop :=
+    (Fstar : M → Y) (μ : ℝ) (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) : Prop :=
   let h₀ := physicalInitialAmplitude A blocks analytic ρ hρ
   let hp := (physicalInitialAmplitude_spec A blocks analytic ρ hρ ha).1
   let hsmall : h₀ < 1 := (physicalInitialAmplitude_spec A blocks analytic ρ hρ ha).2.1.trans_lt (by norm_num)
@@ -488,22 +488,22 @@ private theorem terminal_pair_jet_price {V : Type*} [NormedAddCommGroup V] [Norm
 /-- Convert the old-map cross estimate and the self-Gram debit estimate
 at this chart point into its stage allowance, at the original scale. -/
 private theorem terminal_prior_stage_price (g : Reference.Draft.Metric n M)
-    (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (m i k : ℕ) (Z : M → Y)
+    (F : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ) (m i k : ℕ) (Z : M → Y)
     (step : F (i+1) = F i + Z) (smoothF : ContMDiff IM IY ∞ (F i)) (smoothZ : ContMDiff IM IY ∞ Z)
-    (smoothD : CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) (pos : 0 < slope i)
+    (smoothD : CriticalEmbedding.Phase1.IsSmoothSymmetricTensor («D» i)) (pos : 0 < slope i)
     (e : OpenPartialHomeomorph M X) (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
     (c : X) (s : {r : ℝ // 0 < r}) (z : X) (inside : c + (s : ℝ) • z ∈ e.target)
     (μ h₀ : ℝ)
     (crossPrice : ‖iteratedFDeriv ℝ k (nativeStagePairing (F i) Z e c s) z‖ ≤
         μ^2 * ((h₀/4)/((m : ℝ)+1)))
     (debitPrice : ‖iteratedFDeriv ℝ k
-        ((1/2 : ℝ) • nativeStagePairing Z Z e c s - nativeInstallationDebit (D i) e c s) z‖ ≤
+        ((1/2 : ℝ) • nativeStagePairing Z Z e c s - nativeInstallationDebit («D» i) e c s) z‖ ≤
         μ^2 * ((h₀/4)/((m : ℝ)+1))) :
-    ‖iteratedFDeriv ℝ k (nativeInstallationStage F D slope i e c s) z‖ ≤
+    ‖iteratedFDeriv ℝ k (nativeInstallationStage F «D» slope i e c s) z‖ ≤
       initialStageTolerance μ slope m (h₀/2) i := by
   let cross := nativeStagePairing (F i) Z e c s
   let self := nativeStagePairing Z Z e c s
-  let debit := nativeInstallationDebit (D i) e c s
+  let debit := nativeInstallationDebit («D» i) e c s
   have affine : ContDiffAt ℝ ∞ (fun y : X ↦ c + (s : ℝ) • y) z :=
     (contDiff_const.add (contDiff_id.const_smul (s : ℝ))).contDiffAt
   have regular (U V : M → Y) (hu : ContMDiff IM IY ∞ U) (hv : ContMDiff IM IY ∞ V) :
@@ -513,7 +513,7 @@ private theorem terminal_prior_stage_price (g : Reference.Draft.Metric n M)
   have hb : ContDiffAt ℝ k debit z :=
     (((maximalTensorCoordinates_contDiffOn he smoothD.2).contDiffAt
       (e.open_target.mem_nhds inside)).comp z affine).of_le (by simp)
-  rw [nativeInstallationStage_pairing g F D slope i Z step smoothF smoothZ e c s]
+  rw [nativeInstallationStage_pairing g F «D» slope i Z step smoothF smoothZ e c s]
   apply (terminal_pair_jet_price cross self debit k z (slope i) _
     (regular (F i) Z smoothF smoothZ) (regular Z Z smoothZ smoothZ) hb crossPrice debitPrice).trans_eq
   unfold initialStageTolerance
@@ -524,7 +524,7 @@ Every observation represented by terminal packets uses the physical estimator.
 A preceding elementary operation may instead supply the separate estimates
 for its old-increment cross term and for its self Gram minus its purchased
 debit. These estimates apply to ordinary and pulse operations as well. -/
-theorem exists_physicalTerminalEntry (A : BufferedScalarAtlas ι n M) (blocks : ℕ → TransferBlock)
+theorem exists_physicalTerminalEntry (A : BufferedScalarAtlas «ι» n M) (blocks : ℕ → TransferBlock)
     (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ j, 0 < analytic j)
     (T : L → TerminalFourierData Reg Res Mode X W)
     (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X)
@@ -537,24 +537,24 @@ theorem exists_physicalTerminalEntry (A : BufferedScalarAtlas ι n M) (blocks : 
       (f fRef u : M → E (2*n-1)) (H : Debit) (Cgraph aGraph ηgraph : ℝ),
       PhysicalSpraySource hn g g' b δgraph f fRef u H Cgraph aGraph ηgraph →
       (blocks 0).grade ≤ (blocks 1).grade+1 →
-      ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1),
+      ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1),
       RealizedSprayNativeClass A g' H fRef u (initialCriticalGraph hn δgraph u b)
         (a*rFinal) h₀ ((blocks 1).grade+1) s →
-      ∀ (F P : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ),
+      ∀ (F P : ℕ → M → Y) («D» : ℕ → Debit) (slope : ℕ → ℝ),
       F 0 = initialCriticalGraph hn δgraph u b →
       (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
-      (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
+      (∀ x v w, (∑ i ∈ Finset.range m, «D» i x v w) = H x v w) →
       (∀ i < m, 0 < slope i) → (∀ i < m, ContMDiff IM IY ∞ (P i)) →
-      (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+      (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor («D» i)) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
         FourPartObservationCovered (Donor := Donor) (Copy := Copy) T data S (blocks 0).grade C histories δ a
-          F D slope i (A.chart j) (c j) s z ∨
+          F «D» slope i (A.chart j) (c j) s z ∨
         let Z := ((s : ℝ)*slope i) • P i
         ∀ k ≤ (blocks 0).grade,
           ‖iteratedFDeriv ℝ k (nativeStagePairing (F i) Z (A.chart j) (c j) s) z‖ ≤
               (a*rFinal)^2 * ((h₀/4)/((m:ℝ)+1)) ∧
           ‖iteratedFDeriv ℝ k ((1/2 : ℝ) • nativeStagePairing Z Z (A.chart j) (c j) s -
-            nativeInstallationDebit (D i) (A.chart j) (c j) s) z‖ ≤
+            nativeInstallationDebit («D» i) (A.chart j) (c j) s) z‖ ≤
               (a*rFinal)^2 * ((h₀/4)/((m:ℝ)+1))) →
       (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 2 ≤ k → k ≤ (blocks 1).grade →
         (h₀^(blocks 0).ε)^(k-1) * ‖iteratedFDeriv ℝ (k+1)
@@ -569,7 +569,7 @@ theorem exists_physicalTerminalEntry (A : BufferedScalarAtlas ι n M) (blocks : 
   obtain ⟨δ,hδ,hδ1,a₀,ha₀,price⟩ := plan histories
   refine ⟨δ,hδ,hδ1,min a₀ (1/rFinal),lt_min ha₀ (one_div_pos.mpr hf),?_⟩
   intro a apos acap hn g g' b δgraph f fRef u H Cgraph aGraph ηgraph source grade c s hs native
-    F P D slope start step split slopes smooth smoothDebit covered position
+    F P «D» slope start step split slopes smooth smoothDebit covered position
   have ham : a*rFinal ≤ 1 := (le_div_iff₀ hf).mp (acap.trans (min_le_right _ _))
   have smoothF (i : ℕ) (hi : i ≤ m) : ContMDiff IM IY ∞ (F i) := by
     induction i with
@@ -580,12 +580,12 @@ theorem exists_physicalTerminalEntry (A : BufferedScalarAtlas ι n M) (blocks : 
       exact (ih him.le).add ((show ContDiff ℝ ∞ (fun v : Y ↦ ((s : ℝ)*slope i) • v) from
         contDiff_id.const_smul _).contMDiff.comp (smooth i him))
   refine PhysicalSpraySource.install_at_scale hn A blocks g g' analytic ρ hρ ha b δgraph f fRef u H Cgraph aGraph ηgraph
-    source (a*rFinal) (mul_pos apos hf) ham grade c s hs native F P D slope m start step split slopes smooth
+    source (a*rFinal) (mul_pos apos hf) ham grade c s hs native F P «D» slope m start step split slopes smooth
     smoothDebit ?_ position
   intro i hi j z hz k hk
   rcases covered i hi j z hz with window | earlier
   · obtain ⟨l,w,⟨geo⟩,he,ht,actual,size,seen⟩ := window
-    exact price a apos (acap.trans (min_le_left _ _)) l w geo he ht F D slope i (A.chart j) actual
+    exact price a apos (acap.trans (min_le_left _ _)) l w geo he ht F «D» slope i (A.chart j) actual
       (c j) s size z seen k hk
   · let Z := ((s : ℝ)*slope i) • P i
     have hZ : ContMDiff IM IY ∞ Z :=
@@ -593,7 +593,7 @@ theorem exists_physicalTerminalEntry (A : BufferedScalarAtlas ι n M) (blocks : 
         contDiff_id.const_smul _).contMDiff.comp (smooth i hi)
     have inside := nativeOuterCutoff_support_in_chart (A.supportCutoff j) (c j) s hz
     obtain ⟨cross,debit⟩ := earlier k hk
-    exact terminal_prior_stage_price g F D slope m i k Z (step i hi) (smoothF i hi.le) hZ
+    exact terminal_prior_stage_price g F «D» slope m i k Z (step i hi) (smoothF i hi.le) hZ
       (smoothDebit i hi) (slopes i hi) (A.chart j) (A.smoothChart j) (c j) s z inside
       (a*rFinal) h₀ cross debit
 
