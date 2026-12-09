@@ -52,4 +52,4 @@ Native validation of this entry and validation of every downstream
 module are separate build obligations. The final project gate remains
 the whole lake build and the unconditional prescribed-metric theorem.
 -/
-
+import CriticalEmbedding.Coefficients.NativeTerminalElection
