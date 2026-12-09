@@ -87,7 +87,7 @@ def tangentProbe (k : Mk) : tangentFiber A k →ₗ[ℝ] (Ang×(Fin h → Fin h 
 
 theorem tangentProbe_injective (k : Mk) : Injective (tangentProbe A b k) := by
   intro u v eq
-  refine Prod.ext (congrArg Prod.fst eq) ?_
+  refine Prod.ext (congrArg (fun p : Ang × (Fin h → Fin h → ℝ) => p.1) eq) ?_
   have seen : (quotientLift A k).comp (u.2.comp (projectedLine A k))=
       (quotientLift A k).comp (v.2.comp (projectedLine A k)) := by
     apply b.ext
@@ -124,12 +124,14 @@ theorem markLine_dimension (k : Mk) : Module.finrank ℝ (Line k)=1 := by
   rw [markLine_record]
   exact finrank_span_singleton (left_ne_zero l)
 
+include b in
 theorem tangent_dimension (k : Mk) : Module.finrank ℝ (tangentFiber A k)=n/20+(h-1) := by
   have ambient : Module.finrank ℝ E=h := (Module.finrank_eq_card_basis b).trans (Fintype.card_fin _)
   have split := (Line k).finrank_quotient_add_finrank
   have line := markLine_dimension A k
   have q : Module.finrank ℝ (E ⧸ Line k)=h-1 := by omega
-  rw [tangentFiber,Module.finrank_prod,Module.finrank_fin_fun,Module.finrank_linearMap,line,one_mul,q]
+  change Module.finrank ℝ (Ang × ((Line k) →ₗ[ℝ] (E ⧸ Line k))) = _
+  rw [Module.finrank_prod,Module.finrank_fin_fun,Module.finrank_linearMap,line,one_mul,q]
 
 def tangentGenerators : Family (Fin (n/20+(h-1))) (Ang×(E →L[ℝ] E)) (Ang×(Fin h → Fin h → ℝ))
     (tangentFiber (E := E) A) where
