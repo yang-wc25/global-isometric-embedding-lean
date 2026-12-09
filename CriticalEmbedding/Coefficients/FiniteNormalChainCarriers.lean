@@ -132,8 +132,10 @@ theorem rectangles (N : Set P) (atN : N∈𝓝 a) (i : I) :
     m (classOf _ c (atVertex A σ))) (all c)
   change (fullIso J U other t u ht hu targetBox c).hom ((integral c).map j (classOf _ c (atVertex A σ)))=
     (integral c).map (normalLinear (D i)) ((fullIso (H i) U (good i) s r hs hr box c).hom (classOf _ c (atVertex A σ))) at equal
-  rw [equal,fullIso_hom,fullIso_hom,read_vertex (H i) U (good i) τ p χ pf opp c pos (dims i) (h₀ i) hr box,
-    map_smul,sourceClass_read Y H J U good other c h i]
+  rw [fullIso_hom (H i) U (good i) s r hs hr box c,
+    read_vertex (H i) U (good i) τ p χ pf opp c pos (dims i) (h₀ i) hr box σ,
+    map_smul,sourceClass_read Y H J U good other c h i] at equal
+  rw [equal,fullIso_hom J U other t u ht hu targetBox c]
   exact (read_vertex J U other τ q χ qf opp c pos dim h hu targetBox σ).symm
 
 variable (N : Set P) (atN : N∈𝓝 a)

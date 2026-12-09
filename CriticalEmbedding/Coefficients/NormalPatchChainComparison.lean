@@ -128,10 +128,12 @@ theorem cofinal_carrier (ht : 0<t) (hu : 0<u) (box' : Box J t u) (N : Set P) (nh
   have tangent := post (contract_base H U hU hs box) (whole ≫ rd)
   have fromSource : Related (src ≫ disk ≫ whole ≫ rd) (whole ≫ rd) := by
     simpa only [Category.assoc,Category.id_comp] using tangent
-  have toTarget : Related (whole ≫ rd ≫ put) whole := by
-    simpa only [Category.comp_id] using pre whole (contract_target J U jU ht hu box')
-  have total := join (post (join (pre src localMove) fromSource) put)
-    (show Related ((whole ≫ rd) ≫ put) whole by simpa only [Category.assoc] using toTarget)
+  have readComparison : Related (src ≫ linearMapOfDisk r D) (whole ≫ rd) :=
+    join (pre src localMove) fromSource
+  have retract : Related ((whole ≫ rd) ≫ put) whole := by
+    simpa only [Category.assoc,Category.comp_id] using pre whole (contract_target J U jU ht hu box')
+  have total : Related ((src ≫ linearMapOfDisk r D) ≫ put) whole :=
+    join (post readComparison put) retract
   refine ⟨s,r,hs,hr,box,sub,fun _ h => (sub₀ (small h)).2,?_⟩
   rw [← diskRead_original H U hU box]
   change Related ((src ≫ diskInclusion Y r) ≫ normalLinear D ≫ put) whole

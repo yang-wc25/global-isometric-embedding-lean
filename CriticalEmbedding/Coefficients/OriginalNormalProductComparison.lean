@@ -126,22 +126,24 @@ theorem signed_overlap (ht : 0<t) (hu : 0<u) (box' : Box J t u)
       unfold testDisk NormalPatchChainComparison.diskRead
       simp only [Category.assoc,Iso.inv_hom_id_assoc,insert_project]
     rw [← Category.assoc (testDisk J U other ht box'),one,Category.id_comp]
-  have after : (integral c).map (put ≫ read J U other t u)=𝟙 _ := by
-    rw [place,normal_homotopy_eq (normal_roundtrip u hu) IntObject c,(integral c).map_id]
+  have after : (integral c).map put ≫ (integral c).map (read J U other t u)=𝟙 _ := by
+    rw [← (integral c).map_comp,place,normal_homotopy_eq (normal_roundtrip u hu) IntObject c,
+      (integral c).map_id]
   let f := read H U good s r ≫ normalLinear D ≫ put
   have hom : (integral c).map f=(integral c).map j := by
     apply (cancel_epi (relativeHomologyIso (originalPair H U s r) c).hom).mp
     rw [← relativeHomology_natural f c,← relativeHomology_natural j c]
     exact congrArg (fun m => m ≫ (relativeHomologyIso (originalPair J U t u) c).hom)
       (related.some.homologyMap_eq c)
+  have reads : (integral c).map j ≫ (integral c).map (read J U other t u)=
+      (integral c).map (read H U good s r) ≫ (integral c).map (normalLinear D) := by
+    rw [← hom]
+    simp only [f,(integral c).map_comp,Category.assoc,after,Category.comp_id]
   refine ⟨on_rectangle J U other c pos dim' t u ht hu box' square free (move j left) right ?_⟩
   intro σ
-  rw [fullIso_hom,move_vertex]
+  rw [fullIso_hom J U other t u ht hu box' c,move_vertex]
   change ((integral c).map j ≫ (integral c).map (read J U other t u)) (classOf _ c (atVertex left σ))=_
-  rw [← hom,← (integral c).map_comp]
-  change (integral c).map ((read H U good s r ≫ normalLinear D ≫ put) ≫ read J U other t u) _=_
-  simp only [Category.assoc,(integral c).map_comp] at after ⊢
-  rw [after,Category.comp_id]
+  rw [reads]
   change (integral c).map (normalLinear D) ((integral c).map (read H U good s r) (classOf _ c (atVertex left σ)))=_
   rw [read_vertex H U good τ p χ overP opp c pos dim h hr box,map_smul]
   exact (read_vertex J U other τ q χ overQ opp c pos dim' h' hu box' σ).symm
