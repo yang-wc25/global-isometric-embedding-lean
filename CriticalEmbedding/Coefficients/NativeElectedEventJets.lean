@@ -117,10 +117,10 @@ private theorem uniform_finite_values {I : Type*} [Fintype I] (v : I → ℝ) :
   linarith
 
 
-private theorem uniform_chart_prices {ι A : Type*} [Fintype A] (J : ℕ)
-    (K U : ι → Set Model) (hc : ∀ l,IsCompact (K l)) (ho : ∀ l,IsOpen (U l)) (sub : ∀ l,K l⊆U l)
-    (f : ι → A → Model → ℝ) (sm : ∀ l i,ContDiffOn ℝ ∞ (f l i) (U l)) :
-    ∃ fee : ι → ℝ,(∀ l,0<fee l) ∧ ∀ (r : Installation.FiniteInstallationFamily.Scale),(r:ℝ)≤1 → ∀ l i,
+private theorem uniform_chart_prices {«ι» A : Type*} [Fintype A] (J : ℕ)
+    (K U : «ι» → Set Model) (hc : ∀ l,IsCompact (K l)) (ho : ∀ l,IsOpen (U l)) (sub : ∀ l,K l⊆U l)
+    (f : «ι» → A → Model → ℝ) (sm : ∀ l i,ContDiffOn ℝ ∞ (f l i) (U l)) :
+    ∃ fee : «ι» → ℝ,(∀ l,0<fee l) ∧ ∀ (r : Installation.FiniteInstallationFamily.Scale),(r:ℝ)≤1 → ∀ l i,
       JetBudget J r (U l) (K l) (f l i) (fee l) := by
   choose price nn bound using fun l => fixed_packet_field_prices (f l) (K l) (U l) (hc l) (ho l) (sub l) (sm l) J
   choose fee pos upper using fun l => uniform_finite_values (price l)
@@ -136,24 +136,24 @@ private theorem scalar_zero_jet (J : ℕ) (r : Installation.FiniteInstallationFa
   | succ i => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero i)]
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q}
-variable {ι : Type*} [Finite ι]
+variable {«ι» : Type*} [Finite «ι»]
 
 /-- A single common fee for the complete normalized amplitude jet in
 each chart, on the original registered placements and all signed
 pair and receiver events. -/
-theorem elected_event_jet_prices (J : ℕ) (e : ι → OpenPartialHomeomorph M Model)
+theorem elected_event_jet_prices (J : ℕ) (e : «ι» → OpenPartialHomeomorph M Model)
     (he : ∀ l,e l∈IsManifold.maximalAtlas IM ∞ M)
-    (K U : ι → Set Model) (hc : ∀ l,IsCompact (K l)) (ho : ∀ l,IsOpen (U l))
+    (K U : «ι» → Set Model) (hc : ∀ l,IsCompact (K l)) (ho : ∀ l,IsOpen (U l))
     (sub : ∀ l,K l⊆U l) (chart : ∀ l,U l⊆(e l).target)
     (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ)
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (marked : ∀ j,tsupport (d j)⊆interior {x | σ j x=1}) :
-    ∃ fee : ι → ℝ,(∀ l,0<fee l) ∧ ∃ limit>(0:ℝ),limit≤1 ∧
+    ∃ fee : «ι» → ℝ,(∀ l,0<fee l) ∧ ∃ limit>(0:ℝ),limit≤1 ∧
     ∀ (base rp : Installation.FiniteInstallationFamily.Scale),(base:ℝ)≤limit → (rp:ℝ)≤base →
     ∀ {N m' : ℕ} (data : Recipe M m' 4),data.weight=weight → data.pulsePhase=φ →
     ∀ (cols : InitialColumns M N m' 4) (F : M → CriticalEmbedding.E N) (st : State M N)
       (valid : cols.Valid (n:=n) data F) (carry : Carries (n:=n) F st)
-      (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (L : Split) (l : ι),
+      (o : Fin «D».beforePulse → ℝ) (up rt strength : ℝ) (L : Split) (l : «ι»),
     let p := incomingPulseMark data cols F st valid carry rp
     let pull := ((e l).symm : Model → M)
     let T := terminalFourierChartData (Table (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (p x))) pull
@@ -163,13 +163,13 @@ theorem elected_event_jet_prices (J : ℕ) (e : ι → OpenPartialHomeomorph M M
     let packet₀ := carriedMainPacket T H (fun y => L (pull y)) id
     ∀ evt : Ev,JetBudget J rp (U l) (K l) (packet₀.amplitude (receivingScale H axes size) evt) (fee l) := by
   classical
-  let masks (l : ι) : OldLine n ⊕ Site → Model → ℝ := Sum.elim
+  let masks (l : «ι») : OldLine n ⊕ Site → Model → ℝ := Sum.elim
     (fun i => installedOptionalMask «D» sf ds i ∘ ((e l).symm : Model → M))
     (fun j => d j ∘ ((e l).symm : Model → M))
-  have pull (l : ι) (g : M → ℝ) (hg : ContMDiff IM 𝓘(ℝ,ℝ) ∞ g) :
+  have pull (l : «ι») (g : M → ℝ) (hg : ContMDiff IM 𝓘(ℝ,ℝ) ∞ g) :
       ContDiffOn ℝ ∞ (g ∘ ((e l).symm : Model → M)) (U l) :=
     (hg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (he l))).contDiffOn.mono (chart l)
-  have reg (l : ι) (i : OldLine n ⊕ Site) : ContDiffOn ℝ ∞ (masks l i) (U l) := by
+  have reg (l : «ι») (i : OldLine n ⊕ Site) : ContDiffOn ℝ ∞ (masks l i) (U l) := by
     cases i with
     | inl j => exact pull l _ (installedOptionalMask_smooth «D» sf ds hsf hds j)
     | inr j => exact pull l _ (hd j)
@@ -182,14 +182,14 @@ theorem elected_event_jet_prices (J : ℕ) (e : ι → OpenPartialHomeomorph M M
   have bounds (i : Fin 4) (x : M) : |weight i x|≤1 := (fields.2.1 i x).2
   obtain ⟨rH,hH,hH₁,harmonics⟩ := buyH weight fields.1 bounds
   obtain ⟨rR,hR,hR₁,radial⟩ := buyR weight fields.1 bounds
-  let atom (l : ι) := max ((2:ℝ)^J*Msk l*harm) (slot*Msk l)
-  let recv (l : ι) := (2*slot)*max (Msk l) ((2:ℝ)^J*Msk l*rad)
-  have nnA (l : ι) : 0≤atom l :=
+  let atom (l : «ι») := max ((2:ℝ)^J*Msk l*harm) (slot*Msk l)
+  let recv (l : «ι») := (2*slot)*max (Msk l) ((2:ℝ)^J*Msk l*rad)
+  have nnA (l : «ι») : 0≤atom l :=
     (mul_nonneg (mul_nonneg (by positivity) (maskPos l).le) harmPos.le).trans (le_max_left _ _)
-  have nnV (l : ι) : 0≤recv l :=
+  have nnV (l : «ι») : 0≤recv l :=
     mul_nonneg (mul_nonneg (by norm_num) slotPos.le) ((maskPos l).le.trans (le_max_left _ _))
-  let fee (l : ι) := 1+max ((2:ℝ)^J*atom l*atom l) (recv l)
-  have nnFee (l : ι) : 0≤max ((2:ℝ)^J*atom l*atom l) (recv l) := (nnV l).trans (le_max_right _ _)
+  let fee (l : «ι») := 1+max ((2:ℝ)^J*atom l*atom l) (recv l)
+  have nnFee (l : «ι») : 0≤max ((2:ℝ)^J*atom l*atom l) (recv l) := (nnV l).trans (le_max_right _ _)
   refine ⟨fee,fun l => add_pos_of_pos_of_nonneg zero_lt_one (nnFee l),
     min rH rR,lt_min hH hR,(min_le_left _ _).trans hH₁,?_⟩
   intro base rp narrow below N m' data hw ph cols F st valid carry o up rt strength L l p foot T H axes size packet₀ evt
