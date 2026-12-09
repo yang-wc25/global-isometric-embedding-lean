@@ -51,13 +51,15 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
@@ -78,7 +80,7 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
@@ -126,7 +128,7 @@ theorem sprayMark_onto (ord : lo≤hi) : Surjective (sprayMark (M := M) (n := n)
   exact ⟨((x,t),a),rfl⟩
 
 theorem spraySlow_smooth (ord : lo≤hi) :
-    ContMDiff UnitModel (IM.prod 𝓘(ℝ,ℝ)) ∞
+    ContMDiff UnitModel (ModelWithCorners.prod IM 𝓘(ℝ,ℝ)) ∞
       (fun y : UnitSlow => (y.1,(sprayPulse lo hi ord y.2).val)) := by
   have cv : ContMDiff (𝓡∂ 1) 𝓘(ℝ,ℝ) ∞ (fun s : Pulse => s.val) := contMDiff_subtypeVal_Icc
   exact contMDiff_fst.prodMk (contMDiff_const.add (contMDiff_const.mul (cv.comp contMDiff_snd)))
@@ -134,7 +136,7 @@ theorem spraySlow_smooth (ord : lo≤hi) :
 /-- Integer extension by zero on every register outside its designated
 master batch. The potential and the angle have the identical integer row. -/
 def sprayMasterRow (a : Fin 2) (l : Fin (count n)) (i : Fin 2) (j : Fin (n/20)) : ℤ :=
-  match axis.symm j with
+  match (axis).symm j with
   | .inl r => if a=0 then z.elementary a (.inr (l,i),r) else 0
   | .inr (.inl r) => if a=0 then 0 else z.elementary a (.inr (l,i),r)
   | .inr (.inr _) => 0
@@ -143,12 +145,12 @@ local notation "Brow" => sprayMasterRow z
 
 theorem sprayMaster_scalar (a : Fin 2) (l : Fin (count n)) (i : Fin 2) (x : M) :
     dotProduct (fun j => (Brow a l i j : ℝ)) (masterSlowMap axis raw x)=publicScalar axis z raw a l i x := by
-  rw [publicScalar_eq,dotProduct,←axis.sum_comp (fun j => (Brow a l i j : ℝ)*masterSlowMap axis raw x j)]
+  rw [publicScalar_eq,dotProduct,←(axis).sum_comp (fun j => (Brow a l i j : ℝ)*masterSlowMap axis raw x j)]
   fin_cases a <;> simp [sprayMasterRow,masterSlowMap,basicInput,Fintype.sum_sum_type]
 
 theorem sprayMaster_angle (a : Fin 2) (l : Fin (count n)) (i : Fin 2) (v : Angles) :
     integerRowCharacter (Brow a l i) v=publicAngle axis z.elementary a l i v := by
-  rw [integerRowCharacter_apply,←axis.sum_comp (fun j => Brow a l i j • v j)]
+  rw [integerRowCharacter_apply,←(axis).sum_comp (fun j => Brow a l i j • v j)]
   fin_cases a <;> simp [sprayMasterRow,publicAngle,integerRowCharacter_apply,Fintype.sum_sum_type] <;> rfl
 
 private theorem char_add (a b : Fin (n/20) → ℤ) (v : Angles) :
@@ -170,7 +172,7 @@ def sprayRow (v : UnitMark) (i : Label) : Old v.1.1 →L[ℝ] ℝ :=
 
 local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
 local notation "Row" => sprayRow «D» raw z sf ds
-local notation "Slow" r => (fun x => dotProduct (fun j => ((r j : ℤ) : ℝ)) (masterSlowMap axis raw x))
+local notation "Slow" r:max => (fun x => dotProduct (fun j => ((r j : ℤ) : ℝ)) (masterSlowMap axis raw x))
 
 theorem sprayHeld_surjective (ord : lo≤hi) (onto : ∀ k : Marks,Surjective (Hold k)) (v : UnitMark) :
     Surjective (Held ord v) := by
