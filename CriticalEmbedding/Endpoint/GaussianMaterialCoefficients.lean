@@ -13,6 +13,8 @@ use the signed intensity, Jacobian and angular law of that same source.
 -/
 
 noncomputable section
+set_option maxHeartbeats 1200000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped Topology ContDiff BigOperators Classical TensorProduct
@@ -123,7 +125,7 @@ theorem chartAmplitude_joint (G : P → Data) (sg : PolynomialMarkSmooth G)
     unfold PolynomialMark.polynomial
     apply ContDiff.sum
     intro j _
-    have w := (sg.width.comp contDiff_fst).pow (grade j)
+    have w : ContDiff ℝ ∞ (fun t : P × X ↦ (G t.1).width ^ grade j) := (sg.width.comp (contDiff_fst (𝕜 := ℝ))).pow (grade j)
     have m : ContDiff ℝ ∞ (fun t : P × X ↦ ∏ i, (coordinate i t.2)^(multi j i)) := by fun_prop
     exact (w.mul m).smul ((hc j).comp contDiff_fst)
   have a := poly _ sg.realCoeff
@@ -133,7 +135,7 @@ theorem chartAmplitude_joint (G : P → Data) (sg : PolynomialMarkSmooth G)
   have angle : ContDiff ℝ ∞ (fun t : P × X ↦ (G t.1).chirp t.2 t.2 / 2) := h.div_const 2
   have relative : ContDiff ℝ ∞ (fun t : P × X ↦ relativeFactor (fun y ↦ (G t.1).damping y y) t.2) := by
     unfold relativeFactor
-    exact (contDiff_const.mul (contDiff_snd.norm_sq.sub q)).exp
+    exact (contDiff_const.mul ((contDiff_snd.norm_sq (𝕜 := ℝ)).sub q)).exp
   have cutoff : ContDiff ℝ ∞ (fun t : P × X ↦ χ (ρ t.1 • t.2)) := hs.comp ((hρ.comp contDiff_fst).smul contDiff_snd)
   cases imag
   · exact relative.smul (cutoff.smul ((angle.cos.smul a).sub (angle.sin.smul b)))
@@ -243,7 +245,7 @@ theorem extension_right (x : X) (hx : x ∈ P.buffer) (y : X) :
     ∀ᵐ θ ∂L.siteLaw x, (fun d ↦ P.extension y θ (d,x)) =ᶠ[𝓝[>] (0:ℝ)] L.resolved x y θ := by
   filter_upwards [P.placement x hx y] with θ placed
   have right : (fun d ↦ P.extension y θ (d,x)) =ᶠ[𝓝[>] (0:ℝ)] L.physicalKernel x y θ := by
-    filter_upwards [placed,self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)] with d p hd
+    filter_upwards [placed,(self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ))] with d p hd
     exact P.extension_positive hd x y θ p
   exact right.trans (L.physical x y θ).symm
 
@@ -335,7 +337,8 @@ theorem kernelCoefficient_slots (j : ℕ) (x y : X) (θ : Ω) :
     rw [B.iteratedFDeriv_comp_left sg.contDiffAt (by simp)] <;> rfl
   change ((j.factorial : ℝ)⁻¹) • iteratedDeriv j (fun d ↦ H (g d)) 0 =
     H (fun i ↦ ((j.factorial : ℝ)⁻¹) * iteratedDeriv j (fun d ↦ g d i) 0)
-  rw [linear H,← H.map_smul]
+  have hH : iteratedDeriv j (fun d ↦ H (g d)) 0 = H (iteratedDeriv j g 0) := linear H
+  rw [hH, ← H.map_smul]
   apply congrArg H
   funext i
   have projected := linear (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n × Fin n ↦ ℝ) i)
@@ -350,7 +353,7 @@ theorem shiftedCenter_germ (t : MeanIntensityField A) {j : ℕ} (hj : j ≤ L.or
       fun d ↦ L.toTaylor.centerAmplitude t j y (L.shiftedCenter y d) := by
   have c : Continuous (L.shiftedCenter y) := continuous_const.add (continuous_id.smul continuous_const)
   have h : Tendsto (L.shiftedCenter y) (𝓝 (0:ℝ)) (𝓝 L.center) := by
-    simpa only [MaterialPrimarySource.shiftedCenter,zero_smul,add_zero] using c.continuousAt (x := 0)
+    simpa only [MaterialPrimarySource.shiftedCenter,zero_smul,add_zero,sub_zero] using (c.continuousAt (x := (0:ℝ))).tendsto
   exact h.eventually (P.centerAmplitude_germ t hj y)
 
 /-- Local line restriction on the actual open center buffer. Only the
@@ -431,7 +434,7 @@ theorem physical_integral_remainder (t : MeanIntensityField A) (q : ℕ) (hq : q
     let angularPrice := ‖L.toTaylor.observe‖ * ((∫ y, envelope y ∂L.nativeMeasure)/(q.factorial : ℝ))
     let centerPrice := ∑ j ∈ Finset.range (q+1), ‖L.toTaylor.observe‖ *
       ((∫ y, major j y ∂L.nativeMeasure)/((q-j).factorial : ℝ))
-    ∀ d, 0 < d → d ≤ cap, ‖L.transport (∫ y, L.physicalAmplitude t y d ∂L.nativeMeasure) -
+    ∀ d, 0 < d → d ≤ cap → ‖L.transport (∫ y, L.physicalAmplitude t y d ∂L.nativeMeasure) -
       ∑ a ∈ Finset.range (q+1), d^a • P.toTaylor.coefficient t a‖ ≤ (angularPrice+centerPrice)*d^(q+1) := by
   intro angularPrice centerPrice d hd small
   rw [P.polynomial_eq t hq d]
@@ -451,7 +454,9 @@ theorem GrowingGaussianPlacement.zeroScale_of_plateau {L : MaterialPrimarySource
     (plateau : ∀ z : X, ‖z‖ < 1 → χ z = 1) (small : ‖ρ • y‖ < 1) :
     GrowingGaussianPlacement L m χ coordinate grade multi d 0 x y θ := by
   let g := GaussianPrimary.offset x d
-  have cg : Continuous g := continuous_const.smul (continuous_id.sub continuous_const)
+  have cg : Continuous g := by
+    unfold g GaussianPrimary.offset
+    exact continuous_const.smul (continuous_id.sub continuous_const)
   have scaled : Continuous (fun w ↦ ‖ρ • g w‖) := (continuous_const.smul cg).norm
   have here : ‖ρ • g (x+d • y)‖ < 1 := by
     simpa only [g,GaussianPrimary.offset_centered hd.ne'] using small
@@ -508,7 +513,7 @@ def BufferedGaussianMaterial.ofVanishingRadius (L : MaterialPrimarySource A)
     have normlim : Tendsto (fun d ↦ ‖radius y θ (d,x) • y‖) (𝓝[>] (0:ℝ)) (𝓝 0) := by
       simpa only [zero_smul,norm_zero] using (h.smul (tendsto_const_nhds (x := y))).norm
     filter_upwards [small,normlim.eventually_lt_const (by norm_num : (0:ℝ)<1),
-      self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)] with d p hsmall hd
+      (self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ))] with d p hsmall hd
     exact p.zeroScale_of_plateau hd plateau hsmall
 
 /-- In particular the physical inverse radius h^ν on positive widths
@@ -555,7 +560,8 @@ theorem constructed_stages (T : «D».domain → Cov) (C : ℝ) (a : ℕ)
     have targets : (constructedMeanGrade A T C G.operator a).1 =
         (constructedMeanGrade A T C table.operator a).1 := by
       cases a with
-      | zero => exact (constructedMeanGrade_initial A T C G.operator).1.trans
+      | zero =>
+        exact (constructedMeanGrade_initial A T C G.operator).1.trans
           (constructedMeanGrade_initial A T C table.operator).1.symm
       | succ b =>
         funext z
