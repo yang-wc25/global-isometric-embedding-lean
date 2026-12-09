@@ -223,6 +223,7 @@ theorem root_frame_iff (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
   have eq := originalNominated_zero_iff (n := n) (M := M) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b hf hsol fr v l B u ker
   rwa [hB] at eq
 
+set_option maxHeartbeats 2000000 in
 /-- A pair of roots for the original held kernel has a countable smooth
 image cover. Every image consists of original first roots, including the
 same polynomial at the retained mark. The mark space may use real lifts
@@ -282,11 +283,14 @@ theorem original_two_root_charts (hn : 100≤n) (R : OldLine n → ℝ) (hR : �
     have hG := smooth v₁ l₁ f₁ U₁ hv₁ hl₁ sm₁ rows₁ (fun _ h => h.2)
     have one := (rootFrame f₀ (v₀ a₀.2) (l₀ a₀.2) (u a₀.2) a₀.1 (ker₀ _ in₀).2).mpr first
     have two := (rootFrame f₁ (v₁ a₀.2) (l₁ a₀.2) (u a₀.2) a₀.1 (ker₁ _ in₁).2).mpr second
-    let row i := (Row f₀ i (meet v₀ a₀)).toLinearMap
-    let row' i := (Row f₁ i (meet v₁ a₀)).toLinearMap
-    have ranks := nominated_physical_chart_ranks z.oldRows z.primeTests B rank row row'
-      (fun y h => detect_of_span _ _ (sp₀ Finset.univ count) y (fun i => h i.val))
-      (fun y h => detect_of_span _ _ (sp₁ Finset.univ count) y (fun i => h i.val))
+    let row (i : OldLine n) : Module.Dual ℝ FC := (Row f₀ i (meet v₀ a₀)).toLinearMap
+    let row' (i : OldLine n) : Module.Dual ℝ FC := (Row f₁ i (meet v₁ a₀)).toLinearMap
+    have det₀ (y : FC) (hy : ∀ i, row i y=0) : y=0 :=
+      detect_of_span row Finset.univ (sp₀ Finset.univ count) y (fun i => hy i.val)
+    have det₁ (y : FC) (hy : ∀ i, row' i y=0) : y=0 :=
+      detect_of_span row' Finset.univ (sp₁ Finset.univ count) y (fun i => hy i.val)
+    have ranks := nominated_physical_chart_ranks (n := n) (V := Nrm x) (w := 2*n-1)
+      z.oldRows z.primeTests B rank row row' det₀ det₁
       (2*(n/20)+9) (fun t ht => small t ht) (AngleLift (v₀ a₀.2)) (AngleLift (v₁ a₀.2)) (l₀ a₀.2) hnz
     let A := sphereSectionDerivative B (F a₀.2)
     let S := (sphereSectionDerivative B (G a₀.2)).domRestrict A.ker
