@@ -128,6 +128,77 @@ theorem registered_signed_groups_from_local_residual
     rwa [a.groupForm] at h
   exact ⟨hgroups τ 1 (by rw [hindex]; exact hp),hgroups τ (-1) (by rw [hindex]; exact hn)⟩
 
+open scoped MeasureTheory in
+/-- One raw sample gives both signed sheets for every qualifying material mark.
+Covering the held kernel determines the frame injection at that mark. The labels
+and the residual stress estimates are those of the registered sample itself. -/
+theorem ae_registered_signed_groups_from_local_residual {raw J b e l : ℕ} {Z V M : Type*}
+    [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
+    (c : ℝ) (hc : 0 ≤ c) (hn : measuredSignedGroupThreshold c hc ≤ n)
+    (hJ : (J : ℝ) ≤ c * Real.sqrt (n : ℝ)) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (anchor : Z →L[ℝ] Y) (hanchor : Function.Surjective anchor)
+    (A : RealChartSpace raw × M → Data) (frame : M × V → Z →L[ℝ] PencilStressCoordinates n)
+    (read : M × V → Cov →L[ℝ] (Fin n → ℝ))
+    (β : M × V → Label → Cov) (mask : M × V → Label → ℝ) (second : RealChartSpace raw × M → V)
+    (hZ : finrank ℝ Z = n+(n-1)) (hY : finrank ℝ Y = n-1) (hmarks : finrank ℝ M ≤ n+1+n/20)
+    (O : Set (M × V)) (hO : IsOpen O) (hf : ContDiffOn ℝ ∞ frame O) (hr : ContDiffOn ℝ ∞ read O)
+    (hβ : ∀ i, ContDiffOn ℝ ∞ (fun s => β s i) O) (hmask : ∀ i, ContDiffOn ℝ ∞ (fun s => mask s i) O)
+    (Ω : Set (RealChartSpace raw × M)) (hΩ : IsOpen Ω) (hl : l ≤ n/20) :
+    let C := fun z : RealChartSpace raw × M => registeredResidualCompression (A z) (frame (z.2,second z))
+    (∀ z ∈ Ω, (supportedKernelRightBlock (supportedRankKernelChartOperator anchor hanchor (C z))).IsInvertible) →
+    ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph anchor hanchor (C z), second z)) Ω →
+    (∀ z ∈ Ω, Function.Surjective (fderiv ℝ
+      (fun q => (supportedRankKernelGraph anchor hanchor (C (q,z.2)), second (q,z.2))) z.1)) →
+    ∀ᵐ t : RealChartSpace raw, ∀ m₀ : M, (t,m₀) ∈ Ω →
+      let z := (t,m₀)
+      let s₀ := (m₀,second z)
+      let row := A z
+      let basis := terminalCovectorBasis row.primal
+      let W := measuredHeldForms basis row.held
+      let D := measuredHeldResidual basis row.held (row.residual.domRestrict row.held.ker)
+      let H := span ℝ (range (β s₀))
+      s₀ ∈ O → read s₀ = basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
+      (frame s₀).range = row.held.ker →
+      n/20-1 ≤ finrank ℝ H → finrank ℝ H ≤ l →
+      (∀ L : Finset Label, L.card=b → span ℝ (measuredTerminalLabel (β s₀) '' (L : Set Label))=⊤) →
+      e+b ≤ (Finset.univ.filter (fun i => mask s₀ i ≠ 0)).card+1 →
+      (∀ L : Finset Label, L.card=e → (∀ i ∈ L, mask s₀ i ≠ 0) →
+        span ℝ (heldCubicSquare W H (measuredTerminalLabel (β s₀)) (mask s₀) '' (L : Set Label))=⊤) →
+      (∀ x y : Cov, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y) ≤ J) →
+      (∀ w : D.ker, w ≠ 0 → 97*n/100 ≤ finrank ℝ (kernelForm W D w).range) →
+      (∀ w : D.ker, w ≠ 0 → n/9 ≤ signedInertiaIndex (materialStressQuadratic W D w) 1 ∧
+        n/9 ≤ signedInertiaIndex (materialStressQuadratic W D w) (-1)) →
+      ∃ a : InstalledPencilRows j (row.full j) basis row.held row.residual,
+        a.source=registeredStressCoordinates row.primal j ∧ a.target=row.split ∧ a.heldTensorEntries ∧
+        ∃ hC : Function.Surjective (row.full j), ∀ τ : (row.full j).ker, τ ≠ 0 →
+          RegisteredSignedSheet row j a hC τ 1 (β s₀) (mask s₀) ∧
+          RegisteredSignedSheet row j a hC τ (-1) (β s₀) (mask s₀) := by
+  classical
+  intro C hpivot hΨ hraw
+  have hlarge := (Classical.choose_spec (absolute_measured_group_costs c hc) n hn J hJ).1
+  have hall := ae_registered_material_group_patches (b := b) (e := e) c hc hn hJ j anchor hanchor
+    A frame read β mask second hZ hY hmarks O hO hf hr hβ hmask Ω hΩ hl hpivot hΨ hraw
+  filter_upwards [hall] with t hselected
+  intro m₀ hm
+  let z := (t,m₀)
+  let s₀ := (m₀,second z)
+  let row := A z
+  let basis := terminalCovectorBasis row.primal
+  change s₀ ∈ O → _
+  intro hs hread hframe hlo hup hlabels hcount hsquares htwo hrank hindices
+  have hinj := measured_frame_injective_of_range (n := n) (by omega) hZ row.held (frame s₀) hframe
+  have hchosen := hselected m₀ hm hs hread hframe hinj
+  have hlabels_eq : (fun i => pencilBasisCoordinates basis (terminalCovectorBasis row.primal) (β s₀ i)) =
+      β s₀ := by
+    funext i
+    exact basis.equivFun.symm_apply_apply (β s₀ i)
+  have h := registered_signed_groups_from_local_residual row j basis row.held rfl
+    (β s₀) (mask s₀) J b e l hlo hup hlabels hcount hsquares htwo hrank hindices
+    (by rw [hlabels_eq]; exact hchosen)
+  rwa [hlabels_eq] at h
+
 /-- Consume the original pointwise native estimates in its own cotangent
 basis. The equality of held tables is a full operator equality; its
 primitive columns are supplied by the physical registered-row comparison.
