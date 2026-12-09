@@ -12,7 +12,7 @@ that pair to the Euclidean disk and its ordinary unit sphere.
 
 noncomputable section
 open Set Function Metric Filter Manifold
-open scoped Classical BigOperators Topology
+open scoped Classical BigOperators Topology ContDiff
 
 namespace CriticalEmbedding.Coefficients.ColorCarrier
 
@@ -112,7 +112,7 @@ section Coordinates
 
 variable (s : Finset ι) (a : ι) (ha : a∈s)
 
-local notation "J" => ↥(s.erase a)
+local notation "J" => Subtype (fun i : ι => i ∈ s.erase a)
 
 def «omit» (w : face s) (j : J) := weight w.val j.val
 
@@ -368,9 +368,10 @@ theorem diskExtensions_of_nullhomotopies {d : ℕ} (null : SphereNullhomotopies 
   have ct : Continuous radius := (continuous_const.mul (continuous_const.sub outer_cont)).subtype_mk _
   have cd : Continuous direction := ((outer_cont.inv₀ (fun u => (outer_pos u).ne')).smul
       (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
-  let piece : ∀ i : Bool,C(U i,X) := fun i => match i with
-    | false => ContinuousMap.const _ x
-    | true => H.comp ⟨fun u => (radius u,direction u),ct.prodMk cd⟩
+  let piece (i : Bool) : C(↥(U i), X) :=
+    Bool.rec (motive := fun j => C(↥(U j), X))
+      (ContinuousMap.const (↥(U false)) x)
+      (H.comp ⟨fun u : ↥(U true) => (radius u,direction u),ct.prodMk cd⟩) i
   have meet (u : Disk m) (hl : u∈U false) (hr : u∈U true) : piece true ⟨u,hr⟩=x := by
     have eq : radius ⟨u,hr⟩=1 := Subtype.ext (by change 2*(1-r u)=1; linarith [show r u≤1/2 from hl,show 1/2≤r u from hr])
     change H (radius _,direction _)=x
