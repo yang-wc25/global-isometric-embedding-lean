@@ -428,7 +428,7 @@ private theorem immersed_weight_from_paid_geometry (g auxiliary : MetricData) (A
     ImmersedWeightEndpoint g auxiliary A cap R L α radius price hcap := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   intro a P raw hs cb db height
-  obtain ⟨reserve,hr,chord,value,family⟩ := endpoint P raw hs cb db height
+  obtain ⟨reserve,hr,chord,value,family⟩ := endpoint P raw hs cb db (by with_unfolding_all exact height)
   have cost : 0 ≤ ‖P‖*price := mul_nonneg (norm_nonneg _) hprice.le
   have shrink : (‖P‖*price)*min reserve radius ≤ (‖P‖*price)*reserve :=
     mul_le_mul_of_nonneg_left (min_le_left _ _) cost
@@ -602,7 +602,7 @@ theorem reachable_weight_native_tables {A : BufferedScalarAtlas «ι» n M} {B :
           (fun y ↦ chartComparisonDemand p.amplitude (G.chart i) pair.2 y) z‖ ≤
           p.amplitude*exitGainPrice (n := n) (B.block r) (B.block (r+1)).grade ρ := by
   let «D» := finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β (finiteExitCap A B analytic ρ hρ) ρ
-  obtain ⟨j,_,power⟩ := LocalCorrectionSystem.Reached.amplitude_power (D := «D»)
+  obtain ⟨j,_,power⟩ := LocalCorrectionSystem.Reached.amplitude_power
     (start := PhysicalIterationState.first h hp hsmall) hp.le
     (fun r p q op ↦ (show PhysicalFiniteStep A c s hs B.block g Fstar ((s : ℝ)*μ) β
       (finiteExitCap A B analytic ρ hρ) ρ r p q from op).amplitude) chain
