@@ -329,6 +329,50 @@ theorem feedback_series_with_first_reference_hessian {A : BufferedScalarAtlas ι
   exact ⟨analytic,rowPrice,positiveCaps,atZero,same,run,W,paid,moves,
     feedback_reference_on_first_block_run reference run,witness⟩
 
+/-- Issue the actual analytic cap and its measured rows before accepting the
+four priced weights. The first-block Hessian is read on the resulting run. -/
+theorem FeedbackPricedSourcePreparation.series_with_first_reference_hessian {A : BufferedScalarAtlas ι n M}
+    {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ} {g : MetricData} {F : M → V} {μ : ℝ}
+    {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {K fee : ℕ → Fin 4 → ℝ≥0}
+    {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r} {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
+    (prepared : FeedbackPricedSourcePreparation A B orders g F μ c s hs K fee initial β positive ρ hρ L α)
+    (reference : FeedbackReferenceTables A c s F (installedQuarticAmplitude A B initial ρ hρ)
+      (B.block 0).ε (orders 0)) :
+    let h := installedQuarticAmplitude A B initial ρ hρ
+    let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+    ∃ (analytic : ℕ → ℝ) (rowPrice : ℝ),
+      (∀ r, 0 < analytic r ∧ analytic r ≤ initial r) ∧ analytic 0 = initial 0 ∧
+      installedQuarticAmplitude A B analytic ρ hρ = h ∧ 0 ≤ rowPrice ∧
+      EndpointReferenceTable A B c s F analytic ρ hρ ∧
+      InstalledReferenceRows A B.block c s F h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
+      EndpointCorrectionOrderReader A B orders c s hs g F μ L α h analytic ρ hρ ∧
+      (ReachablePricedQuarticWeights A c s hs B.block g F ((s : ℝ)*μ) K fee β
+        (finiteExitCap A B analytic ρ hρ) ρ (PhysicalIterationState.first h seed.1 seed.2.1) →
+      ∃ (run : AttainedLocalRun (finiteExitSystem A c s hs B.block g F ((s : ℝ)*μ) β
+        (finiteExitCap A B analytic ρ hρ) ρ) (finiteExitCap A B analytic ρ hρ) ρ
+        (PhysicalIterationState.first h seed.1 seed.2.1))
+        (W : ℕ → Fin 4 → QuarticWeight n M),
+        (∀ j, let r := stageIndex run.entry j
+          PhysicalCorrectionOrderAt A c s B.block g F μ L α ρ r (orders r) (run.state j) ∧
+          IncomingReferenceRows A B.block c s F (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r (run.state j) ∧
+          PricedQuarticWeights A c s hs B.block g F ((s : ℝ)*μ) r (β r) (run.state j) (K r) (fee r) (W j)) ∧
+        (∀ j, (run.state j).move (run.state (j+1)) =
+          (QuarticPacketFamily.ofWeights (W j)).displacement (Real.sqrt (run.state j).amplitude)) ∧
+        (∀ j, stageIndex run.entry j = 0 → ∀ b, ∀ z ∈ A.observationSet c s b, ∀ k ≤ orders 0,
+          let p := run.state j
+          let width := p.width*p.amplitude^(B.block (stageIndex run.entry j)).ε
+          (2 ≤ k → width^(k-1)*‖iteratedFDeriv ℝ k (fderiv ℝ (nativeReferenceMap A c s F b)) z‖ ≤ 1/2) ∧
+          width^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
+            (nativePosition (F ∘ ((A.chart b).symm : X → M)) (c b) s)) z‖ ≤ 1/2) ∧
+        PrescribedMetricWitness g (fun x ↦ F x + ∑' j, ((s : ℝ)*μ) •
+          (QuarticPacketFamily.ofWeights (W j)).displacement (Real.sqrt (run.state j).amplitude) x)) := by
+  intro h seed
+  obtain ⟨analytic,rowPrice,caps,atZero,same,priced,source,rows,reader,finish⟩ := prepared
+  refine ⟨analytic,rowPrice,caps,atZero,same,priced,source,rows,reader,?_⟩
+  intro supply
+  obtain ⟨run,W,paid,moves,witness⟩ := finish supply
+  exact ⟨run,W,paid,moves,feedback_reference_on_first_block_run reference run,witness⟩
+
 end Executed
 
 end CriticalEmbedding.Endpoint
