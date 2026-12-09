@@ -15,15 +15,13 @@ namespace CriticalEmbedding.SignedPencils.P03
 open Module Set Submodule Filter Topology MeasureTheory GlobalEmbedding.Paper SignedPencilScratch
 open scoped ContDiff MeasureTheory
 set_option maxHeartbeats 1200000
-set_option backward.isDefEq.respectTransparency false
 
 section Labels
 
 variable {X K E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K] [AddCommGroup E] [Module ℝ E]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (P : Submodule ℝ X)
-private local instance afbeLabelsSubBilinAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-private local instance afbeLabelsKerAddCommGroup : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+
 
 theorem orderedFailure_of_original_bases {G r : ℕ} (u : Fin G → X)
     (e : K ≃ₗ[ℝ] C.ker) (F : K →ₗ[ℝ] W) (he : ∀ k, F k = (e k : W))
@@ -56,9 +54,7 @@ variable {X Z K E : Type*}
   [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
   (M : MaterialCubicOperator Z X)
 local notation "W₀" => materialCubicHeld M
-private local instance afbePatchHeldAddCommGroup : AddCommGroup W₀ := Module.addCommMonoidToAddCommGroup ℝ
 variable (C : W₀ →ₗ[ℝ] E) (P : Submodule ℝ X)
-private local instance afbePatchKerAddCommGroup : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- A normalized branch of actual failed angular normals provides a
 nonempty open product of eligible tuples in the original frame, including

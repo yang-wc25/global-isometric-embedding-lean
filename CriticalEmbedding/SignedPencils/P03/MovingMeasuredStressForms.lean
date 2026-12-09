@@ -20,19 +20,8 @@ open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation 
 open SignedPencilScratch
 open GlobalEmbedding.Paper (supportedKernelRightBlock supportedRankKernelGraph supportedRankKernelChartOperator)
 set_option maxHeartbeats 1200000
-set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 120000
 open scoped ContDiff
-
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance mmsfDualXNormTop {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
-    NormedAddCommGroup (X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfDualXSpaceTop {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
-    NormedSpace ℝ (X →L[ℝ] ℝ) := inferInstance
-private local instance mmsfBilinXNormTop {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
-    NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfBilinXSpaceTop {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
-    NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
 
 section Family
 
@@ -41,34 +30,6 @@ variable {X Z S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 private abbrev D (n : ℕ) := Fin n → ℝ
 
-private local instance mmsfDualDNorm : NormedAddCommGroup (D n →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfDualDSpace : NormedSpace ℝ (D n →L[ℝ] ℝ) := inferInstance
-private local instance mmsfDualXNorm : NormedAddCommGroup (X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfDualXSpace : NormedSpace ℝ (X →L[ℝ] ℝ) := inferInstance
-private local instance mmsfBilinDNorm : NormedAddCommGroup (D n →L[ℝ] D n →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfBilinDSpace : NormedSpace ℝ (D n →L[ℝ] D n →L[ℝ] ℝ) := inferInstance
-private local instance mmsfBilinXDNorm : NormedAddCommGroup (X →L[ℝ] D n →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfBilinXDSpace : NormedSpace ℝ (X →L[ℝ] D n →L[ℝ] ℝ) := inferInstance
-private local instance mmsfBilinXNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfBilinXSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
-private local instance mmsfPullDualNorm : NormedAddCommGroup ((D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfPullDualSpace : NormedSpace ℝ ((D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ)) := inferInstance
-private local instance mmsfPostBilinNorm : NormedAddCommGroup ((X →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfPostBilinSpace : NormedSpace ℝ ((X →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) := inferInstance
-private local instance mmsfPreBilinNorm : NormedAddCommGroup ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] D n →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfPreBilinSpace : NormedSpace ℝ ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] D n →L[ℝ] ℝ)) := inferInstance
-private local instance mmsfPullNorm : NormedAddCommGroup ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance mmsfPullSpace : NormedSpace ℝ ((D n →L[ℝ] D n →L[ℝ] ℝ) →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
-
 /-- Pull a coordinate bilinear form back by one changing map on both
 inputs. The operation stays linear in the original form. -/
 private def pullStressInputs (L : X →L[ℝ] D n) :
@@ -76,11 +37,6 @@ private def pullStressInputs (L : X →L[ℝ] D n) :
   let pull := (ContinuousLinearMap.compL ℝ X (D n) ℝ).flip L
   ((ContinuousLinearMap.compL ℝ X (D n →L[ℝ] ℝ) (X →L[ℝ] ℝ)) pull).comp
     ((ContinuousLinearMap.compL ℝ X (D n) (D n →L[ℝ] ℝ)).flip L)
-
-private theorem pullStressInputs_smooth : ContDiff ℝ ∞ (pullStressInputs (X := X) (n := n)) := by
-  let pull := (ContinuousLinearMap.compL ℝ X (D n) ℝ).flip
-  exact ((ContinuousLinearMap.compL ℝ X (D n →L[ℝ] ℝ) (X →L[ℝ] ℝ)).contDiff.comp pull.contDiff).clm_comp
-    (ContinuousLinearMap.compL ℝ X (D n) (D n →L[ℝ] ℝ)).flip.contDiff
 
 /-- The stress table from the coefficient frame and a covector frame.
 The two inputs may vary with the same material mark and second reading. -/
@@ -92,11 +48,22 @@ def measuredStressMaterialOperator (J : Z →L[ℝ] PencilStressCoordinates n)
     (L : X →L[ℝ] (Fin n → ℝ)) (v : Z) (x y : X) :
     measuredStressMaterialOperator J L v x y = materialStress n (J v) (L x) (L y) := rfl
 
+section Smooth
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option backward.isDefEq.respectTransparency false
+
+private theorem pullStressInputs_smooth : ContDiff ℝ ∞ (pullStressInputs (X := X) (n := n)) := by
+  let pull := (ContinuousLinearMap.compL ℝ X (D n) ℝ).flip
+  exact ((ContinuousLinearMap.compL ℝ X (D n →L[ℝ] ℝ) (X →L[ℝ] ℝ)).contDiff.comp pull.contDiff).clm_comp
+    (ContinuousLinearMap.compL ℝ X (D n) (D n →L[ℝ] ℝ)).flip.contDiff
+
 theorem measuredStressMaterialOperator_smooth (O : Set S)
     (J : S → Z →L[ℝ] PencilStressCoordinates n) (L : S → X →L[ℝ] (Fin n → ℝ))
     (hJ : ContDiffOn ℝ ∞ J O) (hL : ContDiffOn ℝ ∞ L O) :
     ContDiffOn ℝ ∞ (fun s => measuredStressMaterialOperator (J s) (L s)) O :=
   (pullStressInputs_smooth.comp_contDiffOn hL).clm_comp (contDiffOn_const.clm_comp hJ)
+
+end Smooth
 
 theorem measuredStressMaterialOperator_injective (J : Z →L[ℝ] PencilStressCoordinates n)
     (L : X →L[ℝ] (Fin n → ℝ)) (hJ : Function.Injective J) (hL : Function.Surjective L) :
@@ -217,8 +184,6 @@ variable {M V X Z N J : Type*}
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
     [Fintype J] {n p : ℕ}
 
-private local instance mmsfSubBilinAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
-  Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The held free-direction bounds and active label assumptions, followed
 by the equation atlas on exactly the same residual pencil. -/

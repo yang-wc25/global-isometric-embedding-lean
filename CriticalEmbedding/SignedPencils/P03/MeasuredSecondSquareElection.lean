@@ -107,7 +107,10 @@ theorem moving_square_frame_charts :
   intro s F u hw
   obtain ⟨i,hi⟩ := mem_iUnion.mp (hcov ⟨((s,F.toContinuousLinearMap),u),hw,rfl⟩)
   refine ⟨c i,?_⟩
-  simpa only [c.symm_apply_apply] using hi
+  have hmem : ∀ j, j = i → ∃ y ∈ U j, g j y = (s, (cubicKernelCoordinatesEquiv (K →ₗ[ℝ] Z)) F, u) := by
+    rintro _ rfl
+    exact hi
+  exact hmem (c.symm (c i)) (c.symm_apply_apply i)
 
 end Charts
 
