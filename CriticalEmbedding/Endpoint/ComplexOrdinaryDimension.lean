@@ -724,10 +724,8 @@ theorem InstalledPencilRows.wholeRank_of_released (A : FiniteJetAtlas I M)
   let u := (a.kernelEquiv q).val
   have hu : u ≠ 0 := by
     intro he
-    apply hq
-    apply a.kernelEquiv.injective
-    rw [map_zero]
-    exact Subtype.ext he
+    have hq' : a.kernelEquiv q = 0 := Subtype.ext he
+    exact hq (a.kernelEquiv.map_eq_zero_iff.mp hq')
   have h := good.held_rank A coords f₀ hf b₀ count names t x d b b B hrow u 0 (Or.inl hu)
   change 98*n/100 < (ordinaryComplexMatrix b (pencilStressReading b (a.source q.val))
     (pencilStressReading b 0)).rank at h
