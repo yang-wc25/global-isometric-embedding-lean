@@ -5243,6 +5243,165 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_broad_r
     exact rightJet
   exact ⟨continuum, left, right, pay, leftEq.symm ▸ leftJet, ⟨jet⟩⟩
 
+section PrescribedPlacedGrid
+
+open IsManifold
+
+variable (g : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _))
+  (anchor : ι → M) (parent : ∀ h, (site.atlas.chart h).source ⊆ (chartAt (E n) (anchor h)).source)
+  (α : Fin 2 → Pos) (Czero R₀ F₀ E₀ sourceUnit sourceLoss : Fin 2 → ℝ≥0) (components : Fin 2 → ℕ)
+local notation "terminalPrices" => PhysicalNormalMeanPrices.of_prescribedSourceRows j r m site.atlas g anchor parent
+  α Czero R₀ F₀ E₀ sourceUnit sourceLoss components
+local notation "purchasedCosts" => raw.withGridNormalMeans site.atlas win r m terminalPrices
+local notation "purchasedParameters" => pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) j β basis site.atlas win r m rates purchasedCosts
+local notation "purchasedLossScale" => ((purchasedParameters).β+(purchasedParameters).η)
+local notation "terminalFloor" => ((α 0 : ℝ)/4)
+local notation "terminalInverse" => (physicalShapeRieszPrice j/terminalFloor)
+local notation "sourceTariff" => ((sourceUnit 0 : ℝ)*site.amplitude^(-(sourceLoss 0:ℝ)*purchasedLossScale))
+
+include enough in
+/-- Use the prescribed metric, the terminal row at the mean width and the original material
+table to form a placed mean record. The right error is priced on the explicit observed
+material tensor, including the uncovered target. -/
+theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid_prescribed_material_rowPart
+    (width : site.exponent = blockExponent r+2*(purchasedParameters).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
+    (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target) (buffered : ∀ a, cellSet a ⊆ Ω a)
+    (frame : (a : Fin count) → X → E (rank a) →L[ℝ] E (criticalDim n))
+    (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
+    (cG G₀ : Fin count → ℝ)
+    (terminal : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+        (Ω a) (cellSet a) v (v:ℝ) (J+1) (cG a) (G₀ a) (R₀ 0) terminalInverse (F₀ 0) (E₀ 0) ∧
+      (∀ t : Fin (rank a), ∀ z ∈ Ω a,
+        ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ Czero 0) ∧
+      ∀ z ∈ Ω a, ∀ t : E (rank a), terminalFloor*‖t‖ ≤
+        ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ components 0)
+    (Angles : Fin count → Type*) [∀ a, MeasurableSpace (Angles a)] :
+    let charts := fun a : Fin count ↦ (physicalSourceRowPrescribedMeanChart L o b (own a) (idx a)
+      g (fun _ : ι ↦ j) anchor parent (Ω a) (openDomain a) (inside a) (buffered a)
+      (frame a) (strength a) (terminal a).1).1
+    ∀ (cover : ∀ a (z : (charts a).domain), PhysicalMeanCover (charts a) z.1 z.2 (Angles a))
+      (table : ∀ a, MaterialPrimaryTable (cover a)) (scalar : ℝ),
+    let w := fun a ↦ (charts a).materialMeanDifference (cover a) (table a) (L).demand scalar 0
+    ∀ (paid : ∀ a, ForcingJet (J+1) v (Ω a) (Ω a ∩ (L).obs (own a)) (w a) sourceTariff),
+    let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (Ω a) (openDomain a) (inside a)
+    let outside := fun a z (hz : z ∈ Ω a) (out : z ∉ cellSet a) ↦
+      (physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hz) out).eq_of_nhds
+    let C := fun a ↦ physicalGridNormalMean L o b (own a) (idx a) (charts a)
+      (w a) (paid a).smooth (cuts a).smooth (outside a)
+    let read := fun (a : Fin count) (u t y : X) ↦
+      -(ownerCut a y * w a y (j.symm (symmetricSquareProduct X u t)))
+    let residual := fun (i : ι) (y : X) ↦
+      let x := ((L).chart i).symm y
+      let R := fun a : Fin count ↦ ((L).chart (own a) : M → X) ∘ (((L).chart i).symm : X → M)
+      let mass := fun a : Fin count ↦ if x ∈ ((L).chart (own a)).source ∧ R a y ∈ (charts a).domain then
+        physicalGridMask (L).atlas (L).center (L).scale o b (own a) (idx a) x else 0
+      let lead := fun a : Fin count ↦ (normalMeanStressForm (charts a).stress
+        ((charts a).primaryMeanLeadingOnChart (cover a) (table a) (L).demand scalar (R a y))).bilinearComp
+          (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)
+      (1 - ∑ a, mass a) • chartTensorField ((L).chart i) (L).demand.val y + ∑ a, mass a • lead a
+    let error := ((purchasedCosts).meanError 0 : ℝ) * site.amplitude^(1+1/8:ℝ)
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' cellSet a ∧
+        (∀ y ∈ Ω a, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (Ω a) (read a)) ∧
+      (∀ i, EqOn (fun y ↦ chartTensorField ((L).chart i) (L).demand.val y -
+          chartTensorField ((L).chart i) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G
+            (finiteNormalMean Finset.univ means).field) y) (residual i) ((L).chart i).target) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates purchasedCosts (0 : Fin 2).castSucc means ∧
+      (∀ x : M, (∑ a, ‖(means a).field x‖) ≤ (((purchasedCosts).mean 0).coefficient:ℝ) *
+        site.amplitude^(-(((purchasedCosts).mean 0).loss:ℝ)*purchasedLossScale) * (L).δ^(-1:ℝ)) ∧
+      ∀ U V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M,
+        (∀ i z, z ∈ (L).obs i → ∀ k ≤ gridGrade, ∀ u t : X,
+          ∃ (continuum : X → ℝ) (left right : ℝ), left + right ≤ error * (‖u‖ * ‖t‖) ∧
+            Nonempty (QuarticComponentJet (fun y ↦
+              (mixedChartLift L U V Z (0 : Fin 2).castSucc).formalMean i ((L).chart i) u t y -
+                continuum y) z k (L).δ left) ∧
+            Nonempty (QuarticComponentJet (fun y ↦ continuum y -
+                quarticPacketComponent ((L).chart i) u t (L).demand.val y + residual i y u t)
+              z k (L).δ right)) →
+        ∃ record : MaterialGridMeanData (q := q) j β basis site phase wave r m rates purchasedCosts U V Z
+          (0 : Fin 2).castSucc, record.count = count ∧ HEq record.summands means := by
+  classical
+  intro charts cover table scalar w paid cuts outside C read residual error
+  let unit : ℝ≥0 := ⟨sourceTariff, mul_nonneg (sourceUnit 0).property (Real.rpow_nonneg site.positive.le _)⟩
+  have bill (a : Fin count) := physicalGrid_zeroMean_material_source L o b (own a) (idx a) (charts a)
+    (cover a) (table a) (L).demand scalar (J+1) v unit (buffered a) (paid a)
+  have expo : (1 - 3 * (((0 : Fin 2).val+1 : ℕ) : ℝ)) / 2 = (-1 : ℝ) := by norm_num
+  obtain ⟨means, placed, jets, rawPosition⟩ := exists_placed_prepaid_prescribedSourceRow_meanJets
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (o := o) (b := b) (box := box) (enough := enough)
+    (l := (0 : Fin 2)) (count := count) (slot := slot) (rank := rank) (small := small) (fit := fit)
+    (g := g) (anchor := anchor) (parent := parent) (α := α) (Czero := Czero) (R₀ := R₀)
+    (F₀ := F₀) (E₀ := E₀) (sourceUnit := sourceUnit) (sourceLoss := sourceLoss) (components := components)
+    width carry Ω openDomain inside buffered frame strength (fun _ ↦ (v:ℝ)) cG G₀
+    (fun a ↦ (terminal a).1) (fun _ ↦ fit.trans small) w (fun a ↦ (bill a).1)
+    (fun a t z hz ↦ (terminal a).2.1 t z (buffered a hz)) (fun a ↦ (terminal a).2.2)
+    (fun a ↦ by simpa only [expo] using (bill a).2) many
+  let menu := (BufferedScalarAtlas.prescribedStressMetricMenu (L).atlas g (fun _ : ι ↦ j) anchor parent).1
+  let rawRead := fun (a : Fin count) (u t y : X) ↦
+    let ξ := j.symm (symmetricSquareProduct X u t)
+    -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection
+      (menu.metric (own a) ((L).center (own a) + ((L).scale:ℝ) • y))
+      (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) y) ξ)))
+  have readEq (a : Fin count) : rawRead a = read a :=
+    physicalSourceRowPrescribed_material_read L o b (own a) (idx a) g (fun _ : ι ↦ j)
+      anchor parent (Ω a) (openDomain a) (inside a) (buffered a) (frame a) (strength a)
+      (terminal a).1 (cover a) (table a) (L).demand scalar 0
+  have owner (a : Fin count) (y : X) (hy : y ∈ Ω a) (u t : X) :
+      quarticPacketComponent ((L).chart (own a)) u t
+        (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G (means a).field) y = read a u t y :=
+    ((placed a).2.2.2 y hy u t).trans (congrFun (congrFun (congrFun (readEq a) u) t) y)
+  have same (i : ι) : EqOn (fun y ↦ chartTensorField ((L).chart i) (L).demand.val y -
+      chartTensorField ((L).chart i) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G
+        (finiteNormalMean Finset.univ means).field) y) (residual i) ((L).chart i).target :=
+    CriticalEmbedding.Endpoint.broad_material_target_sub_placed_read_eqOn L o b own idx rank charts
+      Angles cover table scalar means (fun a ↦ (placed a).1) owner i
+  have position (x : M) : (∑ a, ‖(means a).field x‖) ≤ (((purchasedCosts).mean 0).coefficient:ℝ) *
+      site.amplitude^(-(((purchasedCosts).mean 0).loss:ℝ)*purchasedLossScale) * (L).δ^(-1:ℝ) := by
+    simpa only [expo] using rawPosition x
+  refine ⟨means, ?_, same, jets, position, ?_⟩
+  · intro a
+    refine ⟨(placed a).1, (placed a).2.1, ?_⟩
+    rw [← readEq a]
+    exact (placed a).2.2.1
+  · intro U V Z costs
+    have support (a : Fin count) : tsupport (means a).field ⊆ ((L).chart (own a)).symm '' (C a).support :=
+      (placed a).1.trans (Set.image_mono (by
+        change cellSet a ⊆ cellSet a ∩ cellSet a
+        exact fun _ hx ↦ ⟨hx, hx⟩))
+    refine ⟨MaterialGridMeanData.of_broad_placed_jets (q := q) (j := j) (β := β) (basis := basis)
+      (site := site) (phase := phase) (wave := wave) (r := r) (m := m) (rates := rates)
+      (raw := raw) (prices := terminalPrices) (count := count) (rank := rank) width means own C
+      support (fun a ↦ (placed a).2.1) jets position U V Z ?_, rfl, HEq.rfl⟩
+    intro i z hz k hk u t
+    obtain ⟨continuum, left, right, pay, leftJet, ⟨rightJet⟩⟩ := costs i z hz k hk u t
+    refine ⟨continuum, left, right, pay, leftJet, ?_⟩
+    let W := rightJet.window ∩ ((L).chart i).target
+    have openW : IsOpen W := rightJet.isOpen.inter ((L).chart i).open_target
+    have memW : z ∈ W := ⟨rightJet.mem,
+      nativeOuterCutoff_support_in_chart ((L).atlas.supportCutoff i) ((L).center i) (L).scale hz⟩
+    let strain := fun y ↦ quarticPacketComponent ((L).chart i) u t
+      (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G (finiteNormalMean Finset.univ means).field) y
+    have concord : EqOn (fun y ↦ continuum y - strain y)
+        (fun y ↦ continuum y - quarticPacketComponent ((L).chart i) u t (L).demand.val y + residual i y u t) W := by
+      intro y hy
+      have point := congrArg (fun Q : ChartForm X ↦ Q u t) (same i hy.2)
+      change quarticPacketComponent ((L).chart i) u t (L).demand.val y - strain y = residual i y u t at point
+      rw [← point]
+      ring
+    change Nonempty (QuarticComponentJet (fun y ↦ continuum y - strain y) z k (L).δ right)
+    refine ⟨⟨W, openW, memW, ?_, ?_⟩⟩
+    · exact (rightJet.reg.mono (show W ⊆ rightJet.window from Set.inter_subset_left)).congr_of_mem
+        (fun _ hy ↦ concord hy) memW
+    · rw [concord.iteratedFDerivWithin (𝕜 := ℝ) k memW]
+      exact rightJet.restrict_bound openW memW
+
+end PrescribedPlacedGrid
+
 end RegisteredPlacedGrid
 
 /-- The same positive-width primary gives its full cutoff tensor in every observer,
