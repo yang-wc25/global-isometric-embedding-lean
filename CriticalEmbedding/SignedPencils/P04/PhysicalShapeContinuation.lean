@@ -2,6 +2,7 @@ import CriticalEmbedding.Foundations.Phase1.MetricProjection
 import CriticalEmbedding.SignedPencils.P02.SingularAdjoint
 import CriticalEmbedding.SignedPencils.P04.ActualCubicShapeDerivative
 import CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 
 /-! # Continuation of an ordinary mark when the entire shape changes
 
@@ -307,6 +308,57 @@ theorem exists_uniform_mixedStressPencil_section {W : Type*} [NormedAddCommGroup
       _ = ‖U x‖ * ‖f‖ := by rw [show ‖extend x f‖ = ‖f‖ from norm_extend_shapeKernelCovector _ _]
       _ ≤ price * ‖f‖ := mul_le_mul_of_nonneg_right bound (norm_nonneg _)
 
+/-- Postcomposition by a fixed operator costs its norm at each Schwartz seminorm, with
+the same weight and the same derivative order on both sides. -/
+theorem schwartz_seminorm_postcompCLM_le {D F G : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] (T : F →L[ℝ] G) (f : SchwartzMap D F)
+    (k n : ℕ) : SchwartzMap.seminorm ℝ k n (SchwartzMap.postcompCLM T f) ≤
+      ‖T‖ * SchwartzMap.seminorm ℝ k n f := by
+  apply SchwartzMap.seminorm_le_bound ℝ k n _ (mul_nonneg (norm_nonneg T) (apply_nonneg _ _))
+  intro y
+  change ‖y‖ ^ k * ‖iteratedFDeriv ℝ n (T ∘ (f : D → F)) y‖ ≤ _
+  rw [T.iteratedFDeriv_comp_left f.smooth'.contDiffAt (by simp : (n : ℕ∞ω) ≤ ∞)]
+  calc
+    _ ≤ ‖y‖ ^ k * (‖T‖ * ‖iteratedFDeriv ℝ n f y‖) :=
+      mul_le_mul_of_nonneg_left (T.norm_compContinuousMultilinearMap_le _)
+        (pow_nonneg (norm_nonneg y) k)
+    _ = ‖T‖ * (‖y‖ ^ k * ‖iteratedFDeriv ℝ n f y‖) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (SchwartzMap.le_seminorm ℝ k n f y) (norm_nonneg T)
+
+/-- The fixed section solves the two original compatible residuals at a nonzero harmonic.
+Every Schwartz seminorm of the resulting amplitudes uses the same section bound. -/
+theorem mixedStressPencil_schwartz_section_estimates (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (C : S →L[ℝ] N) (ξ : StrongDual ℝ V) (T : StrongDual ℝ C.ker →L[ℝ] StrongDual ℝ V)
+    (right : ∀ f ∈ (mixedStressPencil j C ξ).range, mixedStressPencil j C ξ (T f) = f)
+    {price : ℝ} (bound : ContinuousLinearMap.opNorm (E := StrongDual ℝ C.ker)
+      (F := StrongDual ℝ V) (σ₁₂ := RingHom.id ℝ) T ≤ price) {m : ℝ} (hm : m ≠ 0)
+    (er ei : SchwartzMap V (StrongDual ℝ C.ker))
+    (her : ∀ y, er y ∈ (mixedStressPencil j C ξ).range)
+    (hei : ∀ y, ei y ∈ (mixedStressPencil j C ξ).range) :
+    let a := m⁻¹ • SchwartzMap.postcompCLM T ei
+    let b := (-m⁻¹) • SchwartzMap.postcompCLM T er
+    (∀ y, (-m) • mixedStressPencil j C ξ (b y) = er y ∧
+      m • mixedStressPencil j C ξ (a y) = ei y) ∧ ∀ k n : ℕ,
+      SchwartzMap.seminorm ℝ k n a ≤ |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n ei ∧
+      SchwartzMap.seminorm ℝ k n b ≤ |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n er := by
+  have estimate (c : ℝ) (f : SchwartzMap V (StrongDual ℝ C.ker)) (k n : ℕ) :
+      SchwartzMap.seminorm ℝ k n (c • SchwartzMap.postcompCLM T f) ≤
+        ‖c‖ * price * SchwartzMap.seminorm ℝ k n f := by
+    rw [map_smul_eq_mul, mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ (norm_nonneg c)
+    exact (schwartz_seminorm_postcompCLM_le T f k n).trans
+      (mul_le_mul_of_nonneg_right bound (apply_nonneg _ _))
+  constructor
+  · intro y
+    constructor <;> simp [SchwartzMap.postcompCLM_apply, map_smul, smul_smul, hm,
+      right _ (her y), right _ (hei y)]
+  · intro k n
+    have hn : ‖m⁻¹‖ = |m|⁻¹ := by rw [norm_inv, Real.norm_eq_abs]
+    have hneg : ‖-m⁻¹‖ = |m|⁻¹ := (norm_neg _).trans hn
+    exact ⟨by simpa only [hn] using estimate m⁻¹ ei k n,
+      by simpa only [hneg] using estimate (-m⁻¹) er k n⟩
+
 end UniformMixedSection
 
 /-- Pull the moving stress kernel back to its reference fiber by the *actual*
@@ -523,3 +575,5 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.extend_mem_projectedMixedStressPencil_range_iff
 #print axioms CriticalEmbedding.SignedPencils.P04.norm_extend_shapeKernelCovector
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_mixedStressPencil_section
+#print axioms CriticalEmbedding.SignedPencils.P04.schwartz_seminorm_postcompCLM_le
+#print axioms CriticalEmbedding.SignedPencils.P04.mixedStressPencil_schwartz_section_estimates

@@ -12,7 +12,7 @@ quadratic. Compactness keeps the directions, orders and strict floor fixed.
 
 noncomputable section
 open Set Filter Module Topology GlobalEmbedding.Upgrade GlobalEmbedding.Paper
-open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch07.Sublevel CriticalEmbedding.Phase1
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch07.Sublevel CriticalEmbedding.Phase1
 open CriticalEmbedding.Coefficients.Continuation
 open scoped ContDiff InnerProductSpace
 
@@ -71,26 +71,36 @@ theorem eventually_same_homogeneous_angular_menu (p₀ : C) (ψ : C × Z → E)
     quadraticCoefficientFunctional_apply_outer _ _
   have hnear : good ∈ 𝓝ˢ (({p₀} : Set C) ×ˢ (quadraticCoefficientSphere m ×ˢ K)) := by
     apply mem_nhdsSet_iff_forall.mpr
-    rintro ⟨p,ℓ,x⟩ ⟨(rfl : p = p₀),⟨hn,q,rfl⟩,hx⟩
+    rintro ⟨p,ℓ,x⟩ ⟨hp,⟨hn,q,rfl⟩,hx⟩
+    change p = p₀ at hp
+    subst p
     let Q := q.comp χ.toLinearEquiv.toLinearMap
     have hQ : homogeneousCoefficientNorm Q = 1 := by
       have hid : Q.comp χ.symm.toLinearEquiv.toLinearMap = q := by ext w; simp [Q]
       change ‖quadraticCoefficientFunctional (Q.comp χ.symm.toLinearEquiv.toLinearMap)‖ = 1
       rw [hid]
-      simpa using hn
+      have hnorm : ‖quadraticCoefficientLinearMap m q‖ = 1 := by simpa using hn
+      rw [show quadraticCoefficientLinearMap m q = quadraticCoefficientFunctional q from rfl] at hnorm
+      exact hnorm
     obtain ⟨k,hk,hle,hc⟩ := hfloor Q hQ x hx
+    have heval (w : Z) : f ((quadraticCoefficientFunctional q,p₀),w) = Q (1,ψ (p₀,w)) :=
+      hval q p₀ w
     have hgood : c < |read k (swap (p₀,quadraticCoefficientFunctional q,x))| := by
-      simpa only [read,swap,hval] using hc
-    have hc := ((hread k).continuousAt (hU.mem_nhds (hKO _ hx))).comp
-      (hswap.continuousAt (x := (p₀,quadraticCoefficientFunctional q,x)))
-    exact (hc.abs.eventually (Ioi_mem_nhds hgood)).mono fun z hz => ⟨k,hk,hle,hz⟩
+      simpa only [read,swap,heval] using hc
+    have hread₀ : ContinuousAt (read k) (swap (p₀,quadraticCoefficientFunctional q,x)) :=
+      (hread k).continuousAt (hU.mem_nhds (hKO x hx))
+    have hcomp : ContinuousAt (fun a => read k (swap a)) (p₀,quadraticCoefficientFunctional q,x) :=
+      hread₀.comp hswap.continuousAt
+    exact (hcomp.abs.eventually (Ioi_mem_nhds hgood)).mono fun z hz => ⟨k,hk,hle,hz⟩
   rw [isCompact_singleton.nhdsSet_prod_eq ((isCompact_quadraticCoefficientSphere m).prod hK),nhdsSet_singleton] at hnear
   obtain ⟨A,hA,B,hB,hAB⟩ := Filter.mem_prod_iff.mp hnear
   filter_upwards [hA] with p hp
   intro Q hQ x hx
   let q := Q.comp χ.symm.toLinearEquiv.toLinearMap
+  have hqnorm : ‖quadraticCoefficientFunctional q‖ = 1 := by
+    simpa only [q,χ,m,homogeneousCoefficientNorm] using hQ
   have hq : quadraticCoefficientFunctional q ∈ quadraticCoefficientSphere m :=
-    ⟨by simpa using hQ,⟨q,rfl⟩⟩
+    ⟨by simpa using hqnorm,⟨q,rfl⟩⟩
   obtain ⟨k,hk,hle,hc⟩ := hAB (mk_mem_prod hp (subset_of_mem_nhdsSet hB ⟨hq,hx⟩))
   have he (w : Z) : f ((quadraticCoefficientFunctional q,p),w) = Q (1,ψ (p,w)) := by
     rw [hval]
@@ -111,7 +121,7 @@ def MovingOrdinaryQuadraticFloorOn (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ :
     {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
     (ψ : (S →L[ℝ] N) × Z → P) (z : Z) (rad : ℝ) (menu : Finset (ℕ × Z)) (n : ℕ) (c : ℝ) : Prop :=
         finrank ℝ Z + 5 = finrank ℝ V ∧ ψ (C₀,z) = p₀ ∧ 0 < rad ∧ 0 < c ∧
-        ∀ᶠ C in 𝓝 C₀, Function.Surjective C ∧ rankQKernelGraph C₀ C σ ∈ C.ker ∧
+        ∀ᶠ C : S →L[ℝ] N in 𝓝 C₀, Function.Surjective C ∧ rankQKernelGraph C₀ C σ ∈ C.ker ∧
           (∀ w ∈ Metric.closedBall z rad, ContDiffAt ℝ ∞ ψ (C,w) ∧
             let ξ := chart (1,ψ (C,w))
             finrank ℝ (mixedStressPencil j C ξ).ker = 2 ∧
@@ -149,8 +159,10 @@ theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[
   have hcen : ψ (C₀,z) = p₀ := href.self_of_nhds.trans hmark
   let lift := fun a : (S →L[ℝ] N) × Z => (a.1,src a.2)
   have hlift : Tendsto lift (𝓝 (C₀,z)) (𝓝 (C₀,p₀)) := by
-    simpa only [hmark] using (continuous_fst.continuousAt.prodMk
-      (hsrc.comp (continuous_snd.continuousAt (x := (C₀,z))))).tendsto
+    have hcont : ContinuousAt lift (C₀,z) :=
+      continuous_fst.continuousAt.prodMk (hsrc.comp (continuous_snd.continuousAt (x := (C₀,z))))
+    have hcenter : lift (C₀,z) = (C₀,p₀) := Prod.ext rfl hmark
+    exact hcenter ▸ hcont.tendsto
   have hG := hlift.eventually hθ
   have hzsrc : ∀ᶠ a : (S →L[ℝ] N) × Z in 𝓝 (C₀,z), a.2 ∈ H.source :=
     continuous_snd.continuousAt.eventually (H.open_source.mem_nhds hz)
@@ -162,7 +174,8 @@ theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[
   have hτ₀ : ContDiffAt ℝ ∞ (fun C => rankQKernelGraph C₀ C σ) C₀ :=
     (schur_graphs_smooth_at_pivot C₀ C₀ hi₀).1.clm_apply contDiffAt_const
   have hτ : ContDiffAt ℝ ∞ (fun a : (S →L[ℝ] N) × Z => rankQKernelGraph C₀ a.1 σ) (C₀,z) :=
-    hτ₀.comp (C₀,z) contDiffAt_fst
+    ContDiffAt.comp (f := (Prod.fst : (S →L[ℝ] N) × Z → (S →L[ℝ] N)))
+      (g := fun C : S →L[ℝ] N => rankQKernelGraph C₀ C σ) (C₀,z) hτ₀ contDiffAt_fst
   have hscore : ContinuousAt (fun a : (S →L[ℝ] N) × Z =>
       sign * mixedStressCovector j (ξ a) (ξ a) (rankQKernelGraph C₀ a.1 σ)) (C₀,z) :=
     continuousAt_const.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hξ.continuousAt).clm_apply
