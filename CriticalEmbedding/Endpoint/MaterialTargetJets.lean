@@ -125,7 +125,7 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, X)
 local notation "Pos" => {r : ℝ // 0 < r}
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
   {D : NormalMeanChart S k F e σ}
 local notation "Fc" => (F ∘ (e.symm : X → M))
 variable {Ω : Type*} [MeasurableSpace Ω]
@@ -196,7 +196,8 @@ local notation "V" => E (criticalDim n)
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
 local notation "Pos" => {r : ℝ // 0 < r}
 local notation "IM" => 𝓘(ℝ, X)
-variable {Kθ : Set P} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
+  {F : M → E (criticalDim n)}
   {D : NormalMeanChart S k F (site.chart i) σ}
   {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
 
@@ -204,7 +205,7 @@ namespace SpatialGaussianFamily
 
 variable (G : SpatialGaussianFamily A I)
   (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
-  (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ)
+  (T : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)) (C : ℝ)
 local notation "table" => (G.table pol)
 local notation "history" => constructedMeanGrade A (fun z ↦ D.readGlobalMeanTensor T z.1) C table.operator
 
@@ -344,7 +345,7 @@ local notation "Y" => E (criticalDim n)
 local notation "Cov" => StrongDual ℝ S
 local notation "IM" => 𝓘(ℝ, X)
 local notation "Pos" => {r : ℝ // 0 < r}
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
   {D : NormalMeanChart S k F e σ}
 variable {Ω : Type*} [MeasurableSpace Ω]
   {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
@@ -391,7 +392,8 @@ local notation "V" => E (criticalDim n)
 local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
 local notation "Pos" => {r : ℝ // 0 < r}
 local notation "IM" => 𝓘(ℝ, X)
-variable {Kθ : Set P} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
+variable {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι} {σ : ℝ}
+  {F : M → E (criticalDim n)}
   {D : NormalMeanChart S k F (site.chart i) σ}
   {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
 
