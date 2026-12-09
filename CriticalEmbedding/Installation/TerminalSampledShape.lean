@@ -9353,6 +9353,53 @@ private theorem native_fixed_body_spatial_column {Z : Type*}
       (G.unitColumn_smooth.comp (pSmooth.mono inter_subset_left) (fun _ h=>h.2))
       ((↑):body→Z) continuous_subtype_val (fun x hx θ=>⟨hx,inside x hx θ.property⟩)
 
+/-- A fixed positive baseline for every original label on one open neighborhood.
+The same neighborhood works for larger baselines and keeps the original reading. -/
+private theorem native_positive_spatial_intensity_near {T : Type*} [Fintype T]
+    {U : Set Model} (opened : IsOpen U) {y : Model} (here : y ∈ U)
+    {weight offset : T → Model → ℝ}
+    (smooth : ∀ t : T, ∀ C : ℝ, ContDiffOn ℝ ∞ (fun x => C * weight t x + offset t x) U)
+    (weightPos : ∀ (t : T) (x : Model), 0 < weight t x)
+    {Reading : ∀ x : Model, x ∈ U → ℝ → Prop}
+    (reading : ∀ x (hx : x ∈ U) C, Reading x hx C) :
+    ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ W : Set Model, IsOpen W ∧ y ∈ W ∧ ∃ sub : W ⊆ U,
+      ∀ C : ℝ, C₀ ≤ C →
+        (∀ x ∈ W, ∀ t : T, 1 < C * weight t x + offset t x) ∧
+        (∀ x (hx : x ∈ W), Reading x (sub hx) C) ∧
+        ∀ K : Set Model, IsCompact K → K ⊆ W → ∀ J : ℕ, ∃ P : ℝ, 0 ≤ P ∧
+          ∀ (t : T) (k : ℕ), k ≤ J → ∀ x ∈ K,
+            ‖iteratedFDeriv ℝ k (fun z => C * weight t z + offset t z) x‖ ≤ P := by
+  classical
+  let threshold := fun t : T => (2 + |offset t y|) / weight t y
+  have nonneg (t : T) : 0 ≤ threshold t :=
+    div_nonneg (by positivity) (weightPos t y).le
+  let C₀ : ℝ := 1 + ∑ t : T, threshold t
+  have sumNonneg : 0 ≤ ∑ t : T, threshold t := Finset.sum_nonneg (fun t _ => nonneg t)
+  have pos : 0 < C₀ := add_pos_of_pos_of_nonneg zero_lt_one sumNonneg
+  have atCenter (t : T) : 1 < C₀ * weight t y + offset t y := by
+    have below : threshold t ≤ C₀ :=
+      (Finset.single_le_sum (s:=Finset.univ) (f:=threshold) (fun i _ => nonneg i)
+        (Finset.mem_univ t)).trans (by dsimp only [C₀]; linarith)
+    have bound : 2 + |offset t y| ≤ C₀ * weight t y := (div_le_iff₀ (weightPos t y)).mp below
+    linarith [neg_abs_le (offset t y)]
+  let room := fun t : T => U ∩ (fun x => C₀ * weight t x + offset t x) ⁻¹' Ioi (1 : ℝ)
+  have openRoom (t : T) : IsOpen (room t) :=
+    (smooth t C₀).continuousOn.isOpen_inter_preimage opened isOpen_Ioi
+  let W := U ∩ ⋂ t : T, room t
+  have atW : y ∈ W := ⟨here, mem_iInter.mpr (fun t => ⟨here,atCenter t⟩)⟩
+  have sub : W ⊆ U := inter_subset_left
+  refine ⟨C₀,pos,W,opened.inter (isOpen_iInter_of_finite openRoom),atW,sub,?_⟩
+  intro C hC
+  refine ⟨?_,fun x hx => reading x (sub hx) C,?_⟩
+  · intro x hx t
+    have hit : x ∈ room t := mem_iInter.mp hx.2 t
+    have first : 1 < C₀ * weight t x + offset t x := hit.2
+    exact first.trans_le (add_le_add_right (mul_le_mul_of_nonneg_right hC (weightPos t x).le) _)
+  · intro K compact inside J
+    simpa only [Nat.add_zero] using CriticalEmbedding.Convergence.exists_compact_coefficient_jet_price
+      (fun _ : T => K) (fun _ => compact) (fun (t : T) (z : Model) => C * weight t z + offset t z)
+      (fun t x hx => (smooth t C).contDiffAt (opened.mem_nhds (sub (inside hx)))) 0 J
+
 /-- A site's named smooth columns and the performed intensity on its original kernel. -/
 structure NativeSiteForcing (T:Type*) [Fintype T] (y:Model) (mask:Model→ℝ) where
   window : Set Model
@@ -9364,6 +9411,9 @@ structure NativeSiteForcing (T:Type*) [Fintype T] (y:Model) (mask:Model→ℝ) w
   intensity_smooth : ∀ C t,ContDiffOn ℝ ∞ (fun x=>intensity C x t) window
   reading : ∀ x∈window,∀ C,∀ v∈(N.row x).ker,
     (∑ t,intensity C x t • column x t) v=(mask x)^2*N.forcing x v
+  positive : ∃ C₀>0,∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆window ∧ ∀ C≥C₀,
+    (∀ x∈W,∀ t,1<intensity C x t) ∧ ∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ P≥0,
+      ∀ t k,k≤J → ∀ x∈K,‖iteratedFDeriv ℝ k (fun z=>intensity C z t) x‖≤P
 
 private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     {basis : Module.Basis (Fin n) ℝ Model} (O:Set Model) (op:IsOpen O) (onD:O⊆N.domain)
@@ -9522,6 +9572,10 @@ private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
       intro v hv
       rw [←sumRead]
       exact applied.2 v hv
+  let positiveAt := native_positive_spatial_intensity_near spatial.choose_spec.1 spatial.choose_spec.2.1
+    (fun t C => (forcing.1 t).2.2 C) (fun t z => by
+      change 0 < (1:ℝ)^2*Real.exp _
+      simp only [one_pow,one_mul,Real.exp_pos]) forcing.2
   let rows : NativeSiteForcing N T y mask :=
     { window := patch
       opened := spatial.choose_spec.1
@@ -9530,7 +9584,10 @@ private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
       intensity := intensity
       column_smooth := fun t=>(covered.1 t).1
       intensity_smooth := fun C t=>(forcing.1 t).2.2 C
-      reading := fun x hx C=>(forcing.2 x hx C).2 }
+      reading := fun x hx C=>(forcing.2 x hx C).2
+      positive := by
+        obtain ⟨C₀,pc,W,wOpen,here,sub,paid⟩ := positiveAt
+        exact ⟨C₀,pc,W,wOpen,here,sub,fun C hc=>⟨(paid C hc).1,(paid C hc).2.2⟩⟩ }
   let original : ∃ R:NativeSiteForcing N T y mask,R.window=patch ∧ R.column=H ∧ R.intensity=intensity :=
     ⟨rows,rfl,rfl,rfl⟩
   And.intro seed (And.intro spatial (And.intro forcing original))
@@ -9760,14 +9817,53 @@ private abbrev native_prepaid_template_columns
     have atQ := congrArg (fun F:StrongDual ℝ S=>F q) read
     change metricRowCoefficient (upd.metric x) (upd.row x) rem (upd.row x q)=upd.forcing x q-total C x q at atQ
     exact (eq_sub_iff_add_eq.mp atQ)
+  let commonPositive : ∃ C₀>0,∃ B:Set Model,IsOpen B ∧ y∈B ∧ B⊆neighborhood ∧ ∀ C≥C₀,
+      (∀ s:↥participants,∀ t,∀ x∈B,1<(rows s).intensity C x t) ∧
+      (∀ s:↥participants,∀ t,ContDiffOn ℝ ∞ (fun x=>Real.sqrt ((rows s).intensity C x t)) B) ∧
+      (∀ K:Set Model,IsCompact K → K⊆B → ∀ J:ℕ,∃ P≥0,∀ s:↥participants,∀ t k,k≤J →
+        ∀ x∈K,‖iteratedFDeriv ℝ k (fun z=>(rows s).intensity C z t) x‖≤P) ∧
+      ∀ x∈B,∀ v∈(upd.row x).ker,
+        (∑ s:↥participants,∑ t,(Real.sqrt ((rows s).intensity C x t))^2 • (rows s).column x t) v=upd.forcing x v := by
+    let threshold := fun s:↥participants => (rows s).positive.choose
+    let localRoom := fun s:↥participants => (rows s).positive.choose_spec.2
+    let C₀ := 1+∑ s:↥participants,threshold s
+    have pc (s:↥participants) : 0<threshold s := (rows s).positive.choose_spec.1
+    have nn : 0≤∑ s:↥participants,threshold s := Finset.sum_nonneg (fun s _=>(pc s).le)
+    have below (s:↥participants) : threshold s≤C₀ :=
+      (Finset.single_le_sum (s:=Finset.univ) (f:=threshold) (fun i _=>(pc i).le) (Finset.mem_univ s)).trans
+        (le_add_of_nonneg_left zero_le_one)
+    let B := neighborhood∩(⋂ s:↥participants,(localRoom s).choose)
+    have sub (s:↥participants) : B⊆(localRoom s).choose := fun _ h=>mem_iInter.mp h.2 s
+    have opB : IsOpen B := opened.inter (isOpen_iInter_of_finite fun s=>(localRoom s).choose_spec.1)
+    refine ⟨C₀,add_pos_of_pos_of_nonneg zero_lt_one nn,B,opB,
+      ⟨centerIn,mem_iInter.mpr fun s=>(localRoom s).choose_spec.2.1⟩,inter_subset_left,?_⟩
+    intro C hC
+    let spent := fun s:↥participants => (localRoom s).choose_spec.2.2.2 C ((below s).trans hC)
+    have pos (s:↥participants) (t:↥(tags s.val)) (x:Model) (hx:x∈B) :
+        1<(rows s).intensity C x t := (spent s).1 x (sub s hx) t
+    refine ⟨pos,?_,?_,?_⟩
+    · intro s t x hx
+      have base := (rows s).intensity_smooth C t
+      exact ((Real.contDiffAt_sqrt (zero_lt_one.trans (pos s t x hx)).ne').comp x
+        (base.contDiffAt ((rows s).opened.mem_nhds (subWindow s hx.1)))).contDiffWithinAt
+    · intro K compactK inK J
+      choose P nonneg price using fun s:↥participants=>(spent s).2 K compactK (inK.trans (sub s)) J
+      exact ⟨∑ s,P s,Finset.sum_nonneg (fun s _=>nonneg s),fun s t k hk x hx=>
+        (price s t k hk x hx).trans (Finset.single_le_sum (fun i _=>nonneg i) (Finset.mem_univ s))⟩
+    · intro x hx v hv
+      have sq (s:↥participants) (t:↥(tags s.val)) :
+          (Real.sqrt ((rows s).intensity C x t))^2=(rows s).intensity C x t :=
+        Real.sq_sqrt (zero_lt_one.trans (pos s t x hx)).le
+      simp_rw [sq]
+      exact (full (fun _=>C)).2 x hx.1 v hv
   let amount : (∑ s:↥participants,(tags s.val).card)≤∑ s:↥sites,(tags s).card := by
     rw [Finset.sum_coe_sort participants (fun s=>(tags s).card)]
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _=>Nat.zero_le _)
   let original := And.intro initial.2.1 (And.intro initial.2.2.1
     (And.intro initial.2.2.2.1 initial.2.2.2.2.1))
-  And.intro initial.1 (And.intro original (And.intro amount (And.intro fund
-    (And.intro opened (And.intro centerIn (And.intro subWindow (And.intro activeSquares
-      (And.intro full correction))))))))
+  let supported := And.intro fund (And.intro opened (And.intro centerIn (And.intro subWindow
+    (And.intro activeSquares (And.intro full correction)))))
+  And.intro initial.1 (And.intro original (And.intro amount (And.intro supported commonPositive)))
 
 open scoped ENNReal in
 /-- The elected owner supplies the angular field on its original guard, with the
@@ -10009,9 +10105,9 @@ theorem native_funded_room_signed_primary_column
 
 #print axioms native_funded_room_signed_primary_column
 
-/-- The sites whose support meets the central parameter give smooth full covectors
-on one neighborhood, with the complete forcing on the moving kernel. -/
-abbrev native_funded_room_supported_forcing
+/-- One baseline and one neighborhood realize every supported named intensity by
+a smooth positive square root and recover the full forcing on the moving kernel. -/
+abbrev native_funded_room_positive_supported_forcing
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (cW : ∀ i l,IsCompact (W i l))
     (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
@@ -10108,6 +10204,33 @@ abbrev native_funded_room_supported_forcing
     And.intro (pickedColumns.1.trans within) (And.intro pickedColumns.2.1
       (And.intro (pickedColumns.2.2.1.trans within) pickedColumns.2.2.2))
 
+#print axioms native_funded_room_positive_supported_forcing
+
+/-- Sum all original supported sites on one common neighborhood. -/
+abbrev native_funded_room_supported_forcing
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_positive_supported_forcing
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    And.intro data.1 (And.intro data.2.1 (And.intro data.2.2.1 data.2.2.2.1))
+
 #print axioms native_funded_room_supported_forcing
 
 /-- The normalized mask of the elected site reads the forcing on the moving kernel. -/
@@ -10136,6 +10259,42 @@ abbrev native_funded_room_spatial_forcing
     And.intro data.1 data.2.1
 
 #print axioms native_funded_room_spatial_forcing
+
+/-- After fixing the update, a common baseline gives all original labelled intensities
+on the spatial forcing window a uniform positive lower bound. -/
+abbrev native_funded_room_positive_spatial_forcing
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_spatial_forcing
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    let spatial := data.2.2.1
+    let forcing := data.2.2.2.2
+    let positive := native_positive_spatial_intensity_near spatial.choose_spec.1 spatial.choose_spec.2.1
+      (fun t C => (forcing.1 t).2.2 C)
+      (fun t z => by
+        change 0 < (1 : ℝ)^2 * Real.exp _
+        simp only [one_pow, one_mul, Real.exp_pos])
+      forcing.2
+    And.intro data positive
+
+#print axioms native_funded_room_positive_spatial_forcing
 
 /-- On an open neighborhood of the observation the same tags and measures give
 smooth columns and a common positive radius in their moving kernel coordinates. -/
