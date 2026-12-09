@@ -1,0 +1,1129 @@
+$ lake build CriticalEmbedding.Reference.NormalGraphBounds
+[exit=1 duration=40.19s]
+⚠ [2564/2576] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2777] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2607/2777] Replayed CriticalEmbedding.Reference.GraphSeed
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Analysis.InnerProductSpace.ProdL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2881/2995] Replayed CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
+info: CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean:80:0: 'CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2882/2995] Replayed GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2884/2995] Replayed GlobalEmbedding.Paper.NormalSpace
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2885/2995] Replayed GlobalEmbedding.Paper.GeneralChartPushforward
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2893/2995] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2895/2995] Replayed GlobalEmbedding.Paper.SmoothFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2896/2995] Replayed GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean: imports `Mathlib.Analysis.InnerProductSpace.EuclideanDist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2897/2995] Replayed GlobalEmbedding.Paper.FixedChartSmoothNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2899/2995] Replayed GlobalEmbedding.Paper.ImmersionNormalRank
+warning: src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2900/2995] Replayed CriticalEmbedding.Reference.Checks.Estimates
+warning: CriticalEmbedding/Reference/Checks/Estimates.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/Checks/Estimates.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Reference/Checks/Estimates.lean:54:0: 'CriticalEmbedding.Reference.Phase1Check.stable_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/Estimates.lean:55:0: 'CriticalEmbedding.Reference.Phase1Check.endpoint_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/Estimates.lean:56:0: 'CriticalEmbedding.Reference.Phase1Check.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3110/3171] Replayed GlobalEmbedding.Paper.PositiveRootOrthonormalization
+warning: src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean: imports `Mathlib.Analysis.InnerProductSpace.GramMatrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean:77:0: 'GlobalEmbedding.Paper.positive_root_orthonormalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3133/3171] Replayed GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3134/3171] Replayed GlobalEmbedding.Paper.PlanarPeriodOneCalculus
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.Analysis.Calculus.Deriv.Shift` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean:79:0: 'GlobalEmbedding.Paper.orbitDeriv_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean:80:0: 'GlobalEmbedding.Paper.orbitMap_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3135/3171] Replayed GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean:101:0: 'GlobalEmbedding.Paper.contDiffOn_compact_parameter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3137/3171] Replayed GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean: imports `Mathlib.Geometry.Manifold.Instances.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean:69:0: 'GlobalEmbedding.Paper.contMDiff_compact_parameter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3168/3171] Replayed GlobalEmbedding.Paper.PlanarOrbitPrimitive
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean: imports `Mathlib.Geometry.Manifold.Algebra.SMul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:161:0: 'GlobalEmbedding.Paper.planarOrbitPrimitive_orbitDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:162:0: 'GlobalEmbedding.Paper.planarOrbitPrimitive_average_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:163:0: 'GlobalEmbedding.Paper.planarOrbitPrimitive_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean:164:0: 'GlobalEmbedding.Paper.planarPeriodicPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3170/3180] Replayed CriticalEmbedding.Installation.PulsePrimitive
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:162:0: 'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:163:0: 'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:164:0: 'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:165:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:166:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_secondDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:167:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:168:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulsePrimitive.lean:169:0: 'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3174/3180] Replayed CriticalEmbedding.Installation.PulseWindows
+warning: CriticalEmbedding/Installation/PulseWindows.lean: imports `Mathlib.Analysis.SpecialFunctions.SmoothTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PulseWindows.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PulseWindows.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/PulseWindows.lean:136:0: 'CriticalEmbedding.Installation.PulseWindows.profile_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:137:0: 'CriticalEmbedding.Installation.PulseWindows.profile_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:138:0: 'CriticalEmbedding.Installation.PulseWindows.profile_half_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:139:0: 'CriticalEmbedding.Installation.PulseWindows.profile_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:140:0: 'CriticalEmbedding.Installation.PulseWindows.disjoint_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:141:0: 'CriticalEmbedding.Installation.PulseWindows.exists_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindows.lean:142:0: 'CriticalEmbedding.Installation.PulseWindows.square_mean_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3175/3180] Replayed CriticalEmbedding.Installation.PulseWindowAcceleration
+warning: CriticalEmbedding/Installation/PulseWindowAcceleration.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:134:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:135:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:136:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_of_no_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:137:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_of_active_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:138:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.only_held_point_on_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:139:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.misses_nonpositive_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowAcceleration.lean:140:0: 'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3176/3180] Replayed CriticalEmbedding.Installation.PulseWindowReserve
+info: CriticalEmbedding/Installation/PulseWindowReserve.lean:152:0: 'CriticalEmbedding.Installation.PulseWindowReserve.abs_profile_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowReserve.lean:153:0: 'CriticalEmbedding.Installation.PulseWindowReserve.normalized_rotation_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseWindowReserve.lean:154:0: 'CriticalEmbedding.Installation.PulseWindowReserve.exists_uniform_reserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3177/3180] Replayed CriticalEmbedding.Installation.PulseRotation
+warning: CriticalEmbedding/Installation/PulseRotation.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Reflection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PulseRotation.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PulseRotation.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/PulseRotation.lean:141:0: 'CriticalEmbedding.Installation.PulseRotation.denominator_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseRotation.lean:142:0: 'CriticalEmbedding.Installation.PulseRotation.rotation_eq_lineRotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseRotation.lean:143:0: 'CriticalEmbedding.Installation.PulseRotation.rotation_sends_held' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseRotation.lean:144:0: 'CriticalEmbedding.Installation.PulseRotation.rotation_image_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseRotation.lean:145:0: 'CriticalEmbedding.Installation.PulseRotation.rotation_fixes_common_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PulseRotation.lean:146:0: 'CriticalEmbedding.Installation.PulseRotation.rotation_contDiffAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3178/3180] Replayed CriticalEmbedding.NewBatch10.SectionZeroDerivative
+info: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:89:0: 'CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:158:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:193:58: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LinearMap.toMatrix_apply, LinearMap.comp_apply, LinearMap.prodMap_apply, Module.Basis.prod_apply,
+    LinearMap.inr_apply, C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:194:8: This simp argument is unused:
+  LinearMap.inr_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LinearMap.toMatrix_apply, LinearMap.comp_apply, LinearMap.prodMap_apply, Module.Basis.prod_apply,
+    LinearMap.inl_apply, C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:268:70: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [M, time, LinearMap.toMatrix_apply, Module.Basis.prod_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:272:70: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [M, time, LinearMap.toMatrix_apply, Module.Basis.prod_apply, hD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:276:64: This simp argument is unused:
+  LinearMap.inr_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [M, LinearMap.toMatrix_apply, Module.Basis.prod_apply, hD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:304:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:348:60: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:348:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:533:50: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:541:46: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:541:50: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:548:46: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:548:50: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:541:50: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:548:50: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:533:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:612:51: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [src', src, T, Module.Basis.prod_apply, LinearMap.inr_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:613:8: This simp argument is unused:
+  LinearMap.inr_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [src', src, T, Module.Basis.prod_apply, LinearMap.inl_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:613:29: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:613:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3179/3180] Built CriticalEmbedding.Reference.NearbyPlanePolar (10s)
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Geometry.Manifold.Algebra.LieGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Geometry.Manifold.Algebra.Structures` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Geometry.Manifold.BumpFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:30:6: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:198:58: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:198:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:280:67: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:280:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:353:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [hz, inner_zero_right, lt_self_iff_false] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:360:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [h, inner_zero_right, lt_self_iff_false] at hpos'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:466:36: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:492:23: This simp argument is unused:
+  χ.eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, a, hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:536:61: This simp argument is unused:
+  mul_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [S', inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hNN, hSS, hperp,
+    hSN, mul_zero, mul_one, zero_sub, sub_zero, sub_neg_eq_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:541:41: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [N', S', inner_add_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hNN, hSS,
+    hperp, hSN, mul_zero, mul_one, sub_zero, mul_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:541:50: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [N', S', inner_add_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hNN, hSS,
+    hperp, hSN, mul_zero, mul_one, zero_sub, mul_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:541:59: This simp argument is unused:
+  mul_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [N', S', inner_add_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hNN, hSS,
+    hperp, hSN, mul_zero, mul_one, zero_sub, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:578:15: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:578:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✖ [3180/3180] Building CriticalEmbedding.Reference.NormalGraphBounds (27s)
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.LinearAlgebra.Determinant` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.InnerProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Geometry.Manifold.SmoothApprox` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Analysis.Normed.Module.Normalize` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Topology.Homotopy.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Topology.Instances.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Reference/NormalGraphBounds.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/NormalGraphBounds.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/NormalGraphBounds.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Reference/NormalGraphBounds.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Reference/NormalGraphBounds.setup.json --json
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:246:43: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:246:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:284:49: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [stableNormalBubbleCoordinates, hc, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:285:4: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:285:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:298:15: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:298:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:367:40: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, hx, ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:422:30: Application type mismatch: The argument
+  h
+has type
+  (v, t • e) = (w, u • e)
+but is expected to have type
+  (v, t) = (w, u)
+in the application
+  congrArg Prod.fst h
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:457:14: Unknown constant `differentiableAt_const.sub`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:458:10: No goals to be solved
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:476:18: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  (hjet x).left
+has type
+  (𝓝 x).1 {x | (fun y => (ℝ ∙ N y)ᗮ.starProjection A = (fun y => A - inner ℝ A (N y) • N y) y) x}
+which does not have the necessary form.
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:481:18: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  (hjet x).left
+has type
+  (𝓝 x).1 {x | (fun y => (ℝ ∙ N y)ᗮ.starProjection A = (fun y => A - inner ℝ A (N y) • N y) y) x}
+which does not have the necessary form.
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:542:35: Type mismatch
+  neg_one_smul ?m.1075 ?m.1080
+has type
+  -1 • ?m.1080 = -?m.1080
+but is expected to have type
+  R x = -x
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:631:29: Type mismatch: After simplification, term
+  hlin
+ has type
+  @Eq (E (n + 1)) (-L v) 0
+but is expected to have type
+  @Eq (E (n + 1)) ((-L) v) 0
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:686:49: Unknown constant `LinearIsometryEquiv.refl_apply`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:681:35: unsolved goals
+n : ℕ
+Q : E n ≃ₗᵢ[ℝ] E n
+e : E 1
+he : ‖e‖ = 1
+a : E n
+ha : ‖a‖ = 1
+J : E n ≃ₗᵢ[ℝ] E n := LinearIsometryEquiv.refl ℝ (E n)
+p : E n := Q.symm a
+C : E (n + 1) ≃L[ℝ] E n × E 1 := (graphConcat n 1).symm
+A : E (n + 1) := (graphLeft n 1) a
+N : (E n ≃ₗᵢ[ℝ] E n) → E n → E (n + 1) := fun T => stableNormalBubble T e
+W : (E n ≃ₗᵢ[ℝ] E n) → E n → E n × E 1 := fun T x => C ((ℝ ∙ N T x)ᗮ.starProjection A)
+D : (E n ≃ₗᵢ[ℝ] E n) → E n → E n × E 1 →ₗ[ℝ] E n × E 1 :=
+  fun T x => (↑(fderiv ℝ (W T) x)).coprod ↑(((innerSL ℝ) e).smulRight (C (N T x)))
+hp : ‖p‖ < 2
+hbase : Q p = a
+x : E n
+hx : ‖x‖ < 2
+hQx : ‖Q x‖ ≤ 2
+⊢ (graphConcat n 1) ((2 * 1 / (‖x‖ ^ 2 + 1 ^ 2)) • Q x, ((‖x‖ ^ 2 - 1 ^ 2) / (‖x‖ ^ 2 + 1 ^ 2)) • e) =
+    (graphConcat n 1)
+      ((2 * 1 / (‖x‖ ^ 2 + 1 ^ 2)) • (LinearIsometryEquiv.refl ℝ (E n)) (Q x),
+        ((‖x‖ ^ 2 - 1 ^ 2) / (‖x‖ ^ 2 + 1 ^ 2)) • e)
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:693:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (W J ∘ ⇑↑↑Q) p
+in the target expression
+  fderiv ℝ (W Q) p = fderiv ℝ (W J ∘ ⇑Q) p
+
+n : ℕ
+Q : E n ≃ₗᵢ[ℝ] E n
+e : E 1
+he : ‖e‖ = 1
+a : E n
+ha : ‖a‖ = 1
+J : E n ≃ₗᵢ[ℝ] E n := LinearIsometryEquiv.refl ℝ (E n)
+p : E n := Q.symm a
+C : E (n + 1) ≃L[ℝ] E n × E 1 := (graphConcat n 1).symm
+A : E (n + 1) := (graphLeft n 1) a
+N : (E n ≃ₗᵢ[ℝ] E n) → E n → E (n + 1) := fun T => stableNormalBubble T e
+W : (E n ≃ₗᵢ[ℝ] E n) → E n → E n × E 1 := fun T x => C ((ℝ ∙ N T x)ᗮ.starProjection A)
+D : (E n ≃ₗᵢ[ℝ] E n) → E n → E n × E 1 →ₗ[ℝ] E n × E 1 :=
+  fun T x => (↑(fderiv ℝ (W T) x)).coprod ↑(((innerSL ℝ) e).smulRight (C (N T x)))
+hp : ‖p‖ < 2
+hbase : Q p = a
+hg : N Q =ᶠ[𝓝 p] N J ∘ ⇑Q
+hN : N Q p = N J a
+hgW : W Q =ᶠ[𝓝 p] W J ∘ ⇑Q
+hs : ContDiff ℝ ∞ (W J)
+hd : fderiv ℝ (W Q) p = fderiv ℝ (W J ∘ ⇑Q) p
+⊢ stableNormalBubblePoleDet Q e a (Q.symm a) =
+    stableNormalBubblePoleDet (LinearIsometryEquiv.refl ℝ (E n)) e a a * LinearMap.det ↑Q.toLinearEquiv
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:716:30: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:716:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:757:26: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:757:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:832:53: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun y => W y - (c • N) y) x
+in the target expression
+  fderiv ℝ (fun y => W y - c y • N y) x = fderiv ℝ W x - (fderiv ℝ c x).smulRight (N x)
+
+n k : ℕ
+Q : E n ≃ₗᵢ[ℝ] E n
+e : E 1
+he : ‖e‖ = 1
+a : E n
+ha : ‖a‖ = 1
+T : E n → E (n + 1) →L[ℝ] E k
+x : E n
+hT : ContDiffAt ℝ ∞ T x
+hinj : Function.Injective ⇑(T x)
+N : E n → E (n + 1) := stableNormalBubble Q e
+W : E n → E (n + 1) := fun y => (ℝ ∙ N y)ᗮ.starProjection ((graphLeft n 1) a)
+F : E n → E k := fun y => (T y) (N y)
+V : E n → E k := fun y => (ℝ ∙ F y)ᗮ.starProjection ((T y) (W y))
+A : E (n + 1) := (graphLeft n 1) a
+H : E n → E k := fun y => (T y) (W y)
+c : E n → ℝ := fun y => inner ℝ (F y) (H y) / ‖F y‖ ^ 2
+U : E n → E (n + 1) := fun y => W y - c y • N y
+hunit : ∀ (y : E n), ‖N y‖ = 1
+hn : N x ≠ 0
+hFne : F x ≠ 0
+hb : ContDiff ℝ ∞ (stableNormalBubbleCoordinates Q)
+hN : ContDiff ℝ ∞ N
+hW : ContDiff ℝ ∞ W
+hF : ContDiffAt ℝ ∞ F x
+hH : ContDiffAt ℝ ∞ H x
+hc : ContDiffAt ℝ ∞ c x
+hU : ContDiffAt ℝ ∞ U x
+hV : ∀ (y : E n), V y = (T y) (U y)
+hVs : ContDiffAt ℝ ∞ V x
+horth : ∀ (y : E n), inner ℝ (N y) (W y) = 0
+hVW : V x = 0 ↔ W x = 0
+hmodel :
+  have N := stableNormalBubble Q e;
+  have A := (graphLeft n 1) a;
+  have W := fun x => (ℝ ∙ N x)ᗮ.starProjection A;
+  (∀ (x : E n), W x = 0 ↔ x = Q.symm a ∨ x = Q.symm (-a)) ∧ ∀ (x : E n), W x = 0 → Function.Injective ⇑(fderiv ℝ W x)
+hz : V x = 0
+hw : W x = 0
+hu : U x = 0
+hcx : c x = 0
+hwder : Function.Injective ⇑(fderiv ℝ W x)
+dN : DifferentiableAt ℝ N x
+dW : DifferentiableAt ℝ W x
+dT : DifferentiableAt ℝ T x
+dU : DifferentiableAt ℝ U x
+dc : DifferentiableAt ℝ c x
+hVU : fderiv ℝ V x = T x ∘SL fderiv ℝ U x
+⊢ fderiv ℝ (fun y => W y - c y • N y) x = fderiv ℝ W x - (fderiv ℝ c x).smulRight (N x)
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:869:26: Type mismatch: After simplification, term
+  ht
+ has type
+  @Eq (E 1) t 0
+but is expected to have type
+  @Eq (E 1) t 0.2
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:879:4: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.389 = ?m.389
+with the goal
+  (D ∘ₗ L) (v, t) = (L ∘ₗ L ∘ₗ D) (v, t)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.389.2 = ?m.389.2 → ?m.389 = ?m.389
+
+n : ℕ
+A : E n →ₗ[ℝ] E 1
+L : E n × E 1 →ₗ[ℝ] E n × E 1 := stableNormalColumnShear A
+D : E n × E 1 →ₗ[ℝ] E n × E 1 := LinearMap.id.prodMap (2 • LinearMap.id)
+hi : L.ker = ⊥
+hn : LinearMap.det L ≠ 0
+hd : LinearMap.det D ≠ 0
+v : E n
+t : E 1
+⊢ (D ∘ₗ L) (v, t) = (L ∘ₗ L ∘ₗ D) (v, t)
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:916:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (⇑C ∘ (W - c • N)) x
+in the target expression
+  fderiv ℝ (⇑C ∘ fun y => W y - c y • N y) x = ↑C ∘SL (fderiv ℝ W x - d.smulRight (N x))
+
+n : ℕ
+Q : E n ≃ₗᵢ[ℝ] E n
+e : E 1
+he : ‖e‖ = 1
+a x : E n
+c : E n → ℝ
+hc : DifferentiableAt ℝ c x
+hcx : c x = 0
+N : E n → E (n + 1) := stableNormalBubble Q e
+W : E n → E (n + 1) := fun y => (ℝ ∙ N y)ᗮ.starProjection ((graphLeft n 1) a)
+C : E (n + 1) ≃L[ℝ] E n × E 1 := (graphConcat n 1).symm
+U : E n → E n × E 1 := fun y => C (W y - c y • N y)
+d : E n →L[ℝ] ℝ := fderiv ℝ c x
+T : E n →ₗ[ℝ] E 1 := ↑(-d.smulRight e)
+D : E n × E 1 →ₗ[ℝ] E n × E 1 := (↑(fderiv ℝ (⇑C ∘ W) x)).coprod ↑(((innerSL ℝ) e).smulRight (C (N x)))
+hb : ContDiff ℝ ∞ (stableNormalBubbleCoordinates Q)
+hn : ContDiff ℝ ∞ N
+hw : ContDiff ℝ ∞ W
+dN : DifferentiableAt ℝ N x
+dW : DifferentiableAt ℝ W x
+⊢ fderiv ℝ (⇑C ∘ fun y => W y - c y • N y) x = ↑C ∘SL (fderiv ℝ W x - d.smulRight (N x))
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:919:44: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ⇑↑C ?m.750
+in the target expression
+  fderiv ℝ (⇑C) (W x) ∘SL fderiv ℝ W x = ↑C ∘SL fderiv ℝ W x
+
+n : ℕ
+Q : E n ≃ₗᵢ[ℝ] E n
+e : E 1
+he : ‖e‖ = 1
+a x : E n
+c : E n → ℝ
+hc : DifferentiableAt ℝ c x
+hcx : c x = 0
+N : E n → E (n + 1) := stableNormalBubble Q e
+W : E n → E (n + 1) := fun y => (ℝ ∙ N y)ᗮ.starProjection ((graphLeft n 1) a)
+C : E (n + 1) ≃L[ℝ] E n × E 1 := (graphConcat n 1).symm
+U : E n → E n × E 1 := fun y => C (W y - c y • N y)
+d : E n →L[ℝ] ℝ := fderiv ℝ c x
+T : E n →ₗ[ℝ] E 1 := ↑(-d.smulRight e)
+D : E n × E 1 →ₗ[ℝ] E n × E 1 := (↑(fderiv ℝ (⇑C ∘ W) x)).coprod ↑(((innerSL ℝ) e).smulRight (C (N x)))
+hb : ContDiff ℝ ∞ (stableNormalBubbleCoordinates Q)
+hn : ContDiff ℝ ∞ N
+hw : ContDiff ℝ ∞ W
+dN : DifferentiableAt ℝ N x
+dW : DifferentiableAt ℝ W x
+hU : fderiv ℝ U x = ↑C ∘SL (fderiv ℝ W x - d.smulRight (N x))
+⊢ fderiv ℝ (⇑C) (W x) ∘SL fderiv ℝ W x = ↑C ∘SL fderiv ℝ W x
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:934:4: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:890:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:941:8: (kernel) unknown constant 'CriticalEmbedding.Reference.stableNormalBubble_poleDet_column_correction'
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1025:35: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz] at ha
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:1045:4: Application type mismatch: The argument
+  ContDiff.smul contDiff_const (ContDiff.sub hB contDiff_const)
+has type
+  ContDiff ℝ ∞ ((fun x => ?m.1260) • fun x => B x - ?m.1298)
+but is expected to have type
+  ContDiff ℝ ∞ fun y => c • (B y - A₀)
+in the application
+  ContDiff.prodMk (ContDiff.sub hN contDiff_const) (ContDiff.smul contDiff_const (ContDiff.sub hB contDiff_const))
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1289:22: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1296:10: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1322:18: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1352:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1353:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1354:58: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1513:58: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1513:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1572:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1573:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1574:58: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:1687:4: Function expected at
+  transvection i j c * transvection j i (-c⁻¹) * transvection i j c * transvection i j (-1) * transvection j i 1 *
+    transvection i j (-1)
+but this term has type
+  ?m.191
+
+Note: Expected a function because this term is being applied to the argument
+  k
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1717:12: This simp argument is unused:
+  Matrix.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hk, hl, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:1717:38: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.single_apply, hk, hl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:1763:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p 1
+in the target expression
+  (fun t => ↑(p t) * (D t * B)) 1 = A
+
+case refine_2
+ι : Type u_1
+inst✝² : Fintype ι
+inst✝¹ : DecidableEq ι
+inst✝ : Nontrivial ι
+i₀ : ι
+A B : Matrix ι ι ℝ
+nA : A.det ≠ 0
+nB : B.det ≠ 0
+orient : 0 < A.det / B.det
+c : ℝ := A.det / B.det
+D : ℝ → Matrix ι ι ℝ := fun t => Matrix.diagonal fun i => if i = i₀ then 1 - t + t * c else 1
+detD : ∀ (t : ℝ), (D t).det = 1 - t + t * c
+cD : Continuous D
+D₀ : D 0 = 1
+B' : Matrix ι ι ℝ := D 1 * B
+db : B'.det = A.det
+unit : IsUnit B'.det
+S : SpecialLinearGroup ι ℝ := ⟨A * B'⁻¹, ⋯⟩
+hS : ↑S * B' = A
+p : ℝ → SpecialLinearGroup ι ℝ
+cp : Continuous fun t => ↑(p t)
+p₀ : p 0 = 1
+p₁ : p 1 = S
+⊢ (fun t => ↑(p t) * (D t * B)) 1 = A
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p t
+  has type
+    SpecialLinearGroup ι ℝ
+  but is expected to have type
+    { A // A.det = 1 }
+  in the application
+    ↑(p t)
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:1835:59: Invalid field `exists`: The environment does not contain `Eq.exists`, so it is not possible to project the field `exists` from an expression
+  compl_mem_ae_iff.mpr
+    (GlobalEmbedding.Paper.avoidance_differentiable_image_null dim univ cone
+      (Differentiable.differentiableOn (ContDiff.differentiable smooth ?m.213)))
+of type `volume (cone '' univ)ᶜᶜ = 0`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:1833:9: Tactic `rcases` failed: `x✝ : ?m.226` is not an inductive datatype
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:1857:19: Application type mismatch: The argument
+  ContinuousAt.prodMk (Continuous.continuousAt ca) (Continuous.continuousAt cb)
+has type
+  ContinuousAt.{u_1, 0} (fun x => (a x, b x)) ?m.133
+but is expected to have type
+  ContinuousAt.{0, 0} (Prod.mk (a t)) (b t)
+in the application
+  ContinuousAt.comp hc_at (ContinuousAt.prodMk (Continuous.continuousAt ca) (Continuous.continuousAt cb))
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:1895:45: Invalid field `insert`: The environment does not contain `IsClosed.insert`, so it is not possible to project the field `insert` from an expression
+  isClosed_singleton
+of type `IsClosed[?m.386] {?m.388}`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:1961:4: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2016:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  J.toFun (0, ?x)
+in the target expression
+  len (0, x) • ↑(J (0, x)) = ↑(f x)
+
+case refine_1
+q : ℕ
+hq : 2 < q
+X : Type u_1
+inst✝¹ : TopologicalSpace X
+inst✝ : LocallyCompactSpace X
+x₀ : X
+f g : C(X, { v // v ≠ 0 })
+base : f x₀ = g x₀
+H : f.Homotopy g
+d : C({ v // v ≠ 0 }, ↑(sphere 0 1)) := normalFiberDirection
+J : (d.comp f).Homotopy (d.comp g)
+hJ : ∀ (t : ↑(Icc 0 1)), J (t, x₀) = (d.comp f) x₀
+len : ↑(Icc 0 1) × X → ℝ := fun p => (1 - ↑p.1) * ‖↑(f p.2)‖ + ↑p.1 * ‖↑(g p.2)‖
+lc : Continuous[instTopologicalSpaceProd, _] len
+positive : ∀ (p : ↑(Icc 0 1) × X), 0 < len p
+K : C(↑(Icc 0 1) × X, { v // v ≠ 0 }) := { toFun := fun p => ⟨len p • ↑(J p), ⋯⟩, continuous_toFun := ⋯ }
+x : X
+⊢ len (0, x) • ↑(J (0, x)) = ↑(f x)
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2021:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  J.toFun (1, ?x)
+in the target expression
+  len (1, x) • ↑(J (1, x)) = ↑(g x)
+
+case refine_2
+q : ℕ
+hq : 2 < q
+X : Type u_1
+inst✝¹ : TopologicalSpace X
+inst✝ : LocallyCompactSpace X
+x₀ : X
+f g : C(X, { v // v ≠ 0 })
+base : f x₀ = g x₀
+H : f.Homotopy g
+d : C({ v // v ≠ 0 }, ↑(sphere 0 1)) := normalFiberDirection
+J : (d.comp f).Homotopy (d.comp g)
+hJ : ∀ (t : ↑(Icc 0 1)), J (t, x₀) = (d.comp f) x₀
+len : ↑(Icc 0 1) × X → ℝ := fun p => (1 - ↑p.1) * ‖↑(f p.2)‖ + ↑p.1 * ‖↑(g p.2)‖
+lc : Continuous[instTopologicalSpaceProd, _] len
+positive : ∀ (p : ↑(Icc 0 1) × X), 0 < len p
+K : C(↑(Icc 0 1) × X, { v // v ≠ 0 }) := { toFun := fun p => ⟨len p • ↑(J p), ⋯⟩, continuous_toFun := ⋯ }
+x : X
+⊢ len (1, x) • ↑(J (1, x)) = ↑(g x)
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2044:29: Application type mismatch: The argument
+  Continuous.smul continuous_const (Continuous.snd p)
+has type
+  Continuous ((fun x => ?m.118) • fun x => (normalTubePinch 1 ↑x).2)
+but is expected to have type
+  Continuous fun x => 2 • (normalTubePinch 1 ↑x).2
+in the application
+  Continuous.prodMk
+    (Continuous.sub
+      (Continuous.mul continuous_const
+        (Continuous.comp continuous_abs (Continuous.comp continuous_fst continuous_subtype_val)))
+      continuous_const)
+    (Continuous.smul continuous_const (Continuous.snd p))
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2068:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2081:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  normalCapDirection p.2
+in the target expression
+  (⇑K ∘ fun x => (x.1, (normalCapDirection ∘ Prod.snd) x)) p = (⇑R ∘ normalCapDirection ∘ Prod.snd) p
+
+r q : ℕ
+hq : 2 < q
+L R P : C(normalTubeSphere r, { v // v ≠ 0 })
+base : L (normalCapSouth r) = R (normalCapSouth r)
+H : L.Homotopy R
+left : ∀ (p : normalTubeSphere r), (↑p).1 ≤ 0 → P p = L (normalCapDirection p)
+right : ∀ (p : normalTubeSphere r), 0 ≤ (↑p).1 → P p = R (normalCapDirection p)
+this : LocallyCompactSpace (normalTubeSphere r) :=
+  IsClosed.locallyCompactSpace
+    (isClosed_eq (Continuous.add (Continuous.pow continuous_fst 2) (Continuous.pow (Continuous.norm continuous_snd) 2))
+      continuous_const)
+K : L.Homotopy R
+neck : ∀ (t : ↑(Icc 0 1)), K (t, normalCapSouth r) = L (normalCapSouth r)
+D : C(normalTubeSphere r, { v // v ≠ 0 }) := R.comp { toFun := normalCapDirection, continuous_toFun := ⋯ }
+h : ↑(Icc 0 1) × normalTubeSphere r → { v // v ≠ 0 } :=
+  fun p => if (↑p.2).1 ≤ 0 then K (p.1, normalCapDirection p.2) else R (normalCapDirection p.2)
+p : ↑unitInterval × { p // p.1 ^ 2 + ‖p.2‖ ^ 2 = 1 }
+hp : (Prod.fst ∘ Subtype.val ∘ Prod.snd) p = 0
+⊢ (⇑K ∘ fun x => (x.1, (normalCapDirection ∘ Prod.snd) x)) p = (⇑R ∘ normalCapDirection ∘ Prod.snd) p
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2142:29: Unknown identifier `z`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2180:28: Type mismatch
+  Continuous.smul continuous_const continuous_subtype_val
+has type
+  Continuous[instTopologicalSpaceSubtype, ?m.1149] ((fun x => ?m.1137) • Subtype.val)
+but is expected to have type
+  Continuous y
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2288:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2292:48: Type mismatch: After simplification, term
+  zeroL
+ has type
+  f (-1 / 2, 0) = 0
+but is expected to have type
+  f (-2⁻¹, 0) = 0
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2299:8: Type mismatch: After simplification, term
+  oppositeIndex
+ has type
+  0 < LinearMap.det ↑((↑AL).symm ≪≫ₗ ↑AR)
+but is expected to have type
+  0 < LinearMap.det ↑((↑AL).symm ≪≫ₗ ↑AR) / LinearMap.det ↑↑(ContinuousLinearEquiv.refl ℝ (E q))
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2366:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2373:22: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2376:10: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2378:15: don't know how to synthesize implicit argument `f`
+  @Continuous.comp { u // u ≠ 0 } (ℝ × normalTubeSphere r) Y instTopologicalSpaceSubtype instTopologicalSpaceProd inst✝
+    (fun x => (((fun x => ?m.201) * normalTubeRadiusSq ∘ Subtype.val - fun x => ?m.234) x, normalTubeDirection x))
+    (⇑H.extend.uncurry) (ContinuousMap.continuous H.extend.uncurry)
+    (Continuous.prodMk
+      (Continuous.sub
+        (Continuous.mul continuous_const (Continuous.comp normalTubeRadiusSq_continuous continuous_subtype_val))
+        continuous_const)
+      normalTubeDirection_continuous)
+context:
+r : ℕ
+Y : Type u_1
+inst✝ : TopologicalSpace Y
+b : Y
+B : C(normalTubeSphere r, Y)
+H : (ContinuousMap.const (normalTubeSphere r) b).Homotopy B
+this : LocallyCompactSpace (normalTubeSphere r) := ⋯
+fill : ℝ × E r → Y := ⋯
+core : ∀ (x : ℝ × E r), normalTubeRadiusSq x ≤ 1 / 2 → fill x = b
+⊢ { u // u ≠ 0 } → ℝ × normalTubeSphere r
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2379:7: don't know how to synthesize implicit argument `f`
+  @Continuous.prodMk ℝ (normalTubeSphere r) { u // u ≠ 0 } PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    instTopologicalSpaceSubtype instTopologicalSpaceSubtype
+    ((fun x => ?m.201) * normalTubeRadiusSq ∘ Subtype.val - fun x => ?m.234) normalTubeDirection
+    (Continuous.sub
+      (Continuous.mul continuous_const (Continuous.comp normalTubeRadiusSq_continuous continuous_subtype_val))
+      continuous_const)
+    normalTubeDirection_continuous
+context:
+r : ℕ
+Y : Type u_1
+inst✝ : TopologicalSpace Y
+b : Y
+B : C(normalTubeSphere r, Y)
+H : (ContinuousMap.const (normalTubeSphere r) b).Homotopy B
+this : LocallyCompactSpace (normalTubeSphere r) := ⋯
+fill : ℝ × E r → Y := ⋯
+core : ∀ (x : ℝ × E r), normalTubeRadiusSq x ≤ 1 / 2 → fill x = b
+⊢ { u // u ≠ 0 } → ℝ
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2379:8: don't know how to synthesize implicit argument `g`
+  @Continuous.sub ℝ { u // u ≠ 0 } instTopologicalSpaceSubtype PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    Real.instSub IsTopologicalAddGroup.to_continuousSub ((fun x => ?m.201) * normalTubeRadiusSq ∘ Subtype.val)
+    (fun x => ?m.234)
+    (Continuous.mul continuous_const (Continuous.comp normalTubeRadiusSq_continuous continuous_subtype_val))
+    continuous_const
+context:
+r : ℕ
+Y : Type u_1
+inst✝ : TopologicalSpace Y
+b : Y
+B : C(normalTubeSphere r, Y)
+H : (ContinuousMap.const (normalTubeSphere r) b).Homotopy B
+this : LocallyCompactSpace (normalTubeSphere r) := ⋯
+fill : ℝ × E r → Y := ⋯
+core : ∀ (x : ℝ × E r), normalTubeRadiusSq x ≤ 1 / 2 → fill x = b
+⊢ { u // u ≠ 0 } → ℝ
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2379:8: don't know how to synthesize implicit argument `f`
+  @Continuous.sub ℝ { u // u ≠ 0 } instTopologicalSpaceSubtype PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    Real.instSub IsTopologicalAddGroup.to_continuousSub ((fun x => ?m.201) * normalTubeRadiusSq ∘ Subtype.val)
+    (fun x => ?m.234)
+    (Continuous.mul continuous_const (Continuous.comp normalTubeRadiusSq_continuous continuous_subtype_val))
+    continuous_const
+context:
+r : ℕ
+Y : Type u_1
+inst✝ : TopologicalSpace Y
+b : Y
+B : C(normalTubeSphere r, Y)
+H : (ContinuousMap.const (normalTubeSphere r) b).Homotopy B
+this : LocallyCompactSpace (normalTubeSphere r) := ⋯
+fill : ℝ × E r → Y := ⋯
+core : ∀ (x : ℝ × E r), normalTubeRadiusSq x ≤ 1 / 2 → fill x = b
+⊢ { u // u ≠ 0 } → ℝ
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2380:8: don't know how to synthesize implicit argument `y`
+  @continuous_const { u // u ≠ 0 } ℝ instTopologicalSpaceSubtype PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ?m.234
+context:
+r : ℕ
+Y : Type u_1
+inst✝ : TopologicalSpace Y
+b : Y
+B : C(normalTubeSphere r, Y)
+H : (ContinuousMap.const (normalTubeSphere r) b).Homotopy B
+this : LocallyCompactSpace (normalTubeSphere r) := ⋯
+fill : ℝ × E r → Y := ⋯
+core : ∀ (x : ℝ × E r), normalTubeRadiusSq x ≤ 1 / 2 → fill x = b
+⊢ ℝ
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2379:9: don't know how to synthesize implicit argument `f`
+  @Continuous.mul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instMul
+    instIsTopologicalRingReal.toContinuousMul { u // u ≠ 0 } instTopologicalSpaceSubtype (fun x => ?m.201)
+    (normalTubeRadiusSq ∘ Subtype.val) continuous_const
+    (Continuous.comp normalTubeRadiusSq_continuous continuous_subtype_val)
+context:
+r : ℕ
+Y : Type u_1
+inst✝ : TopologicalSpace Y
+b : Y
+B : C(normalTubeSphere r, Y)
+H : (ContinuousMap.const (normalTubeSphere r) b).Homotopy B
+this : LocallyCompactSpace (normalTubeSphere r) := ⋯
+fill : ℝ × E r → Y := ⋯
+core : ∀ (x : ℝ × E r), normalTubeRadiusSq x ≤ 1 / 2 → fill x = b
+⊢ { u // u ≠ 0 } → ℝ
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2379:26: don't know how to synthesize placeholder
+context:
+r : ℕ
+Y : Type u_1
+inst✝ : TopologicalSpace Y
+b : Y
+B : C(normalTubeSphere r, Y)
+H : (ContinuousMap.const (normalTubeSphere r) b).Homotopy B
+this : LocallyCompactSpace (normalTubeSphere r) := ⋯
+fill : ℝ × E r → Y := ⋯
+core : ∀ (x : ℝ × E r), normalTubeRadiusSq x ≤ 1 / 2 → fill x = b
+⊢ ℝ
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2378:9: failed to infer `have` declaration type
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2401:18: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2432:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2433:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2434:75: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2480:55: unexpected token '₋'; expected ')'
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2503:6: unexpected token '₋'; expected ')'
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2582:67: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean:2582:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2675:4: 'change' tactic failed, pattern
+  ContinuousOn (fun z => (e.coord i) ((stableNormalBlockMap (T z) (B z) (N z)) (e j))) U
+is not definitionally equal to target
+  ContinuousOn (fun y => M y i j) U
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2679:2: Type mismatch: After simplification, term
+  Continuous.comp_continuousOn (Continuous.matrix_det continuous_id) cm
+ has type
+  @ContinuousOn X ℝ inst✝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace ((fun x => (id x).det) ∘ M) U
+but is expected to have type
+  @ContinuousOn X ℝ inst✝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun z => (M z).det) U
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2701:6: unexpected token '₋'; expected ')'
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2751:4: Tactic `apply` failed: could not unify the type of `Function.Injective.comp ?m.519 (LinearEquiv.injective r.symm)`
+  Function.Injective (?m.517 ∘ ⇑r.symm)
+with the goal
+  Function.Injective ⇑((↑W).prodMap l ∘ₗ ↑r.symm)
+
+n : ℕ
+e : E 1
+he : e ≠ 0
+b : Module.Basis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)) := ⋯
+order : Fin n ⊕ Fin n ≃ Fin (2 * n) := ⋯
+amb : Module.Basis (Fin n ⊕ Fin n) ℝ (EuclideanSpace ℝ (Fin (2 * n))) := ⋯
+mat : Module.Basis (Fin n ⊕ Fin n) ℝ (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) := ⋯
+W : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)) := ⋯
+r : ((E n × E n) × ℝ) ≃ₗ[ℝ] E n × E n × ℝ := ⋯
+l : ℝ →ₗ[ℝ] E 1 := ⋯
+pack : E n × E n × ℝ →ₗ[ℝ] E n × E n × ℝ := ⋯
+⊢ Function.Injective ⇑((↑W).prodMap l ∘ₗ ↑r.symm)
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2764:66: unsolved goals
+n : ℕ
+e : E 1
+he : e ≠ 0
+b : Module.Basis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)) := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+order : Fin n ⊕ Fin n ≃ Fin (2 * n) := finSumFinEquiv.trans (finCongr ⋯)
+amb : Module.Basis (Fin n ⊕ Fin n) ℝ (EuclideanSpace ℝ (Fin (2 * n))) :=
+  (EuclideanSpace.basisFun (Fin (2 * n)) ℝ).toBasis.reindex order.symm
+mat : Module.Basis (Fin n ⊕ Fin n) ℝ (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) := b.prod b
+W : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)) :=
+  mat.equiv amb (Equiv.refl (Fin n ⊕ Fin n))
+r : ((E n × E n) × ℝ) ≃ₗ[ℝ] E n × E n × ℝ := LinearEquiv.prodAssoc ℝ (E n) (E n) ℝ
+l : ℝ →ₗ[ℝ] E 1 := LinearMap.id.smulRight e
+pack : E n × E n × ℝ →ₗ[ℝ] E n × E n × ℝ :=
+  ↑↑(stableNormalBlockCoordinates n).symm ∘ₗ ↑↑(graphConcat (2 * n) 1) ∘ₗ (↑W).prodMap l ∘ₗ ↑r.symm
+packInj : Function.Injective ⇑pack
+T D : E n →ₗ[ℝ] E (2 * n)
+A : E n × E n →ₗ[ℝ] E (2 * n) := T.coprod D
+C : E n × E n →ₗ[ℝ] EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) := ↑W.symm ∘ₗ A
+i j : Fin n ⊕ Fin n
+⊢ ((b.prod b).repr (Sum.elim ((fun x => (x, 0)) ∘ ⇑b) (Prod.mk 0 ∘ ⇑b) j)) i = if i = j then 1 else 0
+error: CriticalEmbedding/Reference/NormalGraphBounds.lean:2802:2: No goals to be solved
+Some required targets logged failures:
+- CriticalEmbedding.Reference.NormalGraphBounds
+error: build failed
