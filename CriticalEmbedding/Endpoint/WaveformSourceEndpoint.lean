@@ -349,7 +349,7 @@ theorem waveform_source_preparation_of_installation {A : BufferedScalarAtlas «�
   let start := PhysicalIterationState.first (n := n) (M := M) h seed.1 seed.2.1
   have supply : ReachableQuarticComponentSupply A c s hs B.block g (F m) σ K fee β cap ρ start := by
     apply reachable_weight_supply_of_correction_source reader K fee
-    intro cap' «D»' record' r p reached standard entry «near» source
+    intro cap' D' record' r p reached standard entry «near» source
     exact component r p reached standard entry «near» source (reference.before_step rows reached entry)
   have entrance := (entered.2 analytic sameStart (fun r ↦ (priceTail r).2)).2.1
   obtain ⟨_,_,_,_,_,projected⟩ := height
