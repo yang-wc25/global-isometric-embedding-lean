@@ -1076,6 +1076,105 @@ theorem ae_absoluteMeasured_registered_released_both_signs {p : ℕ}
 
 #print axioms ae_absoluteMeasured_registered_released_both_signs
 
+/-- The affine field supplying the original inertia inventory and all label derivatives
+comes from the same raw parameter as the released squares and the measured residual. -/
+theorem ae_absoluteMeasured_registered_affine_both_signs {p : ℕ}
+    (hn : absoluteMeasuredEndpointThreshold ≤ n)
+    (anchor : Z →L[ℝ] N) (onto : Function.Surjective anchor)
+    (frame : S × V → Z →L[ℝ] PencilStressCoordinates n)
+    (read : S × V → X →L[ℝ] (Fin n → ℝ))
+    (β : S × V → I → X) (mask : S × V → I → ℝ)
+    (hX : finrank ℝ X = n) (hZ : finrank ℝ Z = n+(n-1)) (hN : finrank ℝ N = n-1)
+    (hmarks : finrank ℝ S ≤ n+1+n/20)
+    (O : Set (S × V)) (hO : IsOpen O)
+    (hf : ContDiffOn ℝ ∞ frame O) (hr : ContDiffOn ℝ ∞ read O)
+    (hβ : ∀ i, ContDiffOn ℝ ∞ (fun s => β s i) O)
+    (hmask : ∀ i, ContDiffOn ℝ ∞ (fun s => mask s i) O)
+    (Ω : Set (RealChartSpace p × S)) (hΩ : IsOpen Ω)
+    (C : RealChartSpace p × S → Z →L[ℝ] N) (second : RealChartSpace p × S → V)
+    (hpivot : ∀ z ∈ Ω,
+      (supportedKernelRightBlock (supportedRankKernelChartOperator anchor onto (C z))).IsInvertible)
+    (hΨ : ContDiffOn ℝ ∞ (fun z => (supportedRankKernelGraph anchor onto (C z),second z)) Ω)
+    (hraw : ∀ z ∈ Ω, Function.Surjective (fderiv ℝ
+      (fun q => (supportedRankKernelGraph anchor onto (C (q,z.2)),second (q,z.2))) z.1))
+    (atlas : FiniteJetAtlas IM M)
+    (parameters : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas Name)
+    (f₀ : Name → M → ℝ) (hf₀ : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (b₀ : Basis (Fin n) ℝ E₁)
+    (siteColor : Site → Fin (fundedColors n))
+    (independentColors : ∀ d, Set.InjOn siteColor (↑(active d) : Set Site))
+    (oldInventory : ∀ d, verticalSlotCount n ≤ count d + inertiaBatchSlots n + 13603*(n*ceilSqrt n))
+    (supports : ∀ d s, s ∈ (active d).image name → s.card ≤ 2)
+    (releasedCount : Deletion → ℕ) (releasedNames : ∀ d, Fin (releasedCount d) ↪ Name)
+    (released : ∀ d, releasedOrdinaryInventory n (releasedCount d))
+    (reg : Matrix I (Fin (n/20)) ℤ)
+    (hdet : ∀ e : Fin (n/20) ↪ I, ((reg.submatrix e id).map (Int.cast : ℤ → ℝ)).det ≠ 0)
+    (hcard : Fintype.card I = 4*n) (coords : U ≃ₗ[ℝ] PencilStressCoordinates n)
+    (loss cost : ℕ) (hsize : 6400*(cost+1) ≤ n) (hcost : loss^2 ≤ cost*n) :
+    ∀ᵐ q : RealChartSpace p, ∀ a : S, (q,a) ∈ Ω →
+      let s := (a,second (q,a))
+      s ∈ O → ∀ (basis : Basis (Fin n) ℝ X)
+        (A : Fin (verticalSlotCount n) → Matrix (Fin n) (Fin n) ℝ),
+      let B := recordedMaterialTable A
+      read s = basis.equivFun.toContinuousLinearEquiv.toContinuousLinearMap →
+      (frame s).range = B.ker → ∃ j : Z ≃ₗ[ℝ] B.ker,
+      (∀ z, (j z : PencilStressCoordinates n) = frame s z) ∧
+      let W := measuredHeldForms basis B
+      let D := measuredHeldResidual basis B ((C (q,a)).toLinearMap.comp j.symm.toLinearMap)
+      (∀ u : Fin 2 → Fin n → ℂ, LinearIndependent ℂ u →
+        finrank ℂ (MaterialDirection.held (span ℂ (range u)) (fun i => (A i).map Complex.ofReal))
+          ≤ 13603*(Nat.sqrt n+1)) →
+      ∀ (center : atlas.centers) (y : E₁), y ∈ (extChartAt IM (center : M)).target →
+      ∀ omitted : Deletion,
+      let first := releasedMaterialFirsts atlas parameters f₀ b₀ (releasedNames omitted) center (q,y)
+      ∀ (slot : Fin (releasedCount omitted) → Fin (verticalSlotCount n))
+        (weight : Fin (releasedCount omitted) → ℝ),
+      (∀ i, weight i ≠ 0) → (∀ a i j, A (slot a) i j = weight a*(first a i*first a j)) →
+      let field := affineGlobalField atlas f₀ (parameters q)
+      ∀ (x : M) (d : Deletion) (σ : StrongDual ℝ (TangentSpace IM x) ≃ₗ[ℝ] X),
+      β s = (fun i => σ (mvfderiv IM
+        (fun y => dotProduct (fun k => (reg i k : ℝ)) (fun k => field (basic k) y)) x)) →
+      (Finset.univ.filter (fun i => mask s i = 0)).card ≤ loss → ∀ κ : ℝ, 0 < κ →
+      (let jet := fun i => (field (basic i) x,basis.equivFun (σ (mvfderiv IM (field (basic i)) x)))
+       ∀ L : Finset I, L.card = (31*n+9)/10 → ∀ v : U, B (coords v) = 0 →
+         κ*‖v‖^2 ≤ ∑ i ∈ L, (mask s i*dotProduct (optionalCharacterRows reg id jet i) (coords v))^2) →
+      (∀ i, IsMeasuredSquare basis B (σ (mvfderiv IM (field (live d i)) x))) →
+      (∀ i, ({i} : Finset _) ∉ (active d).image name →
+        IsMeasuredSquare basis B (σ (mvfderiv IM (field (joint i)) x))) →
+      (∀ i j, i ≠ j → color i = color j → ({i,j} : Finset _) ∉ (active d).image name →
+        IsMeasuredSquare basis B (σ (mvfderiv IM (field (joint i)) x)+σ (mvfderiv IM (field (joint j)) x))) →
+      ∃ hD : Function.Surjective D, ∀ τ : D.ker, τ ≠ 0 →
+        let P := span ℝ (range (β s))
+        let bad := materialAngularFailureCone W D ⊤ ∪ materialAngularFailureCone W D P
+        Nonempty (MaterialSignedGroupPatch W D hD τ 1 bad (β s) (mask s) 96 (n/(17*96)) (n/9)) ∧
+        Nonempty (MaterialSignedGroupPatch W D hD τ (-1) bad (β s) (mask s) 96 (n/(17*96)) (n/9)) := by
+  have dim : finrank ℝ E₁ = n := by simpa using Module.finrank_eq_card_basis b₀
+  have groups := ae_absoluteMeasured_registered_released_both_signs
+    (joint := joint) (basic := basic) (color := color) (count := count) (live := live)
+    (active := active) (name := name)
+    hn anchor onto frame read β mask hX hZ hN hmarks O hO hf hr hβ hmask Ω hΩ C second hpivot hΨ hraw
+    atlas parameters f₀ hf₀ b₀ releasedCount releasedNames released reg hdet hcard coords loss cost hsize hcost
+  have inertia := ae_realSliceRankInertia (absoluteEndpointThreshold_realSlice (absoluteMeasuredEndpoint_base hn))
+    atlas parameters f₀ hf₀ b₀ dim joint basic color count live active name siteColor independentColors oldInventory supports
+  filter_upwards [groups, inertia] with q elected material
+  let field := affineGlobalField atlas f₀ (parameters q)
+  have smooth (i : Name) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (field i) :=
+    (hf₀ i).add (finiteJetField_contMDiff atlas (parameters q) i)
+  intro a ha
+  dsimp only
+  intro hs basis A hread hframe
+  obtain ⟨j,hj,available⟩ := elected a ha hs basis A hread hframe
+  refine ⟨j,hj,?_⟩
+  intro two center y hy omitted
+  try dsimp only
+  intro slot weight hw hrow
+  try dsimp only
+  intro x d σ
+  exact available two center y hy omitted slot weight hw hrow field material x d σ
+    (fun i => (smooth (basic i)).mdifferentiableAt (by simp))
+
+#print axioms ae_absoluteMeasured_registered_affine_both_signs
+
 end RegisteredSigns
 
 end MeasuredDimension
