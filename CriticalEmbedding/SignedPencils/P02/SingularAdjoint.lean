@@ -66,7 +66,11 @@ theorem norm_orthogonalRangeSection_le_of_singularValue_floor (A : E →ₗ[ℝ]
   intro f
   by_cases hz : finrank ℝ A.range = 0
   · have hbot : A.range = ⊥ := Submodule.finrank_eq_zero.mp hz
-    have hu (u : A.range) : u = 0 := Subtype.ext (Submodule.mem_bot.mp (hbot.le u.property))
+    have hu (u : A.range) : u = 0 := by
+      apply Subtype.ext
+      have h : (u : F) ∈ (⊥ : Submodule ℝ F) := hbot.le u.property
+      change (u : F) = 0 at h
+      exact h
     have hzero : orthogonalRangeSection A f = 0 := by
       change A.kerᗮ.starProjection
         ((exists_rangeRestrict_section A).choose (A.range.orthogonalProjectionOnto f)) = 0
