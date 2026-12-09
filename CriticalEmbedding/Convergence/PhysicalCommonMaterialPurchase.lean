@@ -1608,14 +1608,14 @@ theorem exists_stage_metricProjectedTests {Cut : Type*} [DecidableEq Cut]
     (κ := κ) (ι := ι) (q := q) (M := M) (Cut := Cut) j β u rates met positive N
   exact ⟨fee,hfee,pay L⟩
 
-/-- The two physical rows of this word tested on a projected stress, with
+/-- The two physical rows of this word tested on a stress projected in the actual metric field, with
 the original observation width and degree in the seed book. -/
-def MixedIntegerWord.ProjectedSourcePrice (D : MixedIntegerWord κ ι S F n q)
-    (met : S ≃L[ℝ] StrongDual ℝ S) (L : Site) (book : ForcingSeedRate) (τ : ℝ)
+def MixedIntegerWord.VaryingProjectedSourcePrice (D : MixedIntegerWord κ ι S F n q)
+    (met : X → S ≃L[ℝ] StrongDual ℝ S) (L : Site) (book : ForcingSeedRate) (τ : ℝ)
     (i : Fin 3) (N : ℕ) (fee : ℝ≥0) : Prop :=
     ∀ v : S,
     let ell : Pos := ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
-    let test := fun x ↦ metricKernelProjection met (D.B x) v
+    let test := fun x ↦ metricKernelProjection (met x) (D.B x) v
     let source := D.domain.indicator (fun x ↦
       ((D.forcing.1 x (test x) : ℂ) + Complex.I*(D.forcing.2 x (test x) : ℂ))/2)
     let rate := (ForcingSeedRate.fixed fee).times book.positiveRate
@@ -1625,26 +1625,32 @@ def MixedIntegerWord.ProjectedSourcePrice (D : MixedIntegerWord κ ι S F n q)
           ((d:ℝ)/(ell:ℝ))^k*(‖v‖*((fee:ℝ)*D.seed))) ∧
         (‖v‖ ≤ 1 → rate.Pays L.amplitude L.δ τ i.val ((ell:ℝ)^k*‖iteratedFDeriv ℝ k source z‖))
 
-/-- The price precedes the finite truncation that determines the cut type. -/
-theorem exists_prepaid_projected_source_price_before_cuts {Index : Type*} (cuts : Index → Type*)
-    [∀ s, DecidableEq (cuts s)] (met : S ≃L[ℝ] StrongDual ℝ S)
-    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (rates : MixedInverseRates) (N : ℕ) :
-    ∃ fee : ℝ≥0, ∀ (s : Index) (L : Site) (book : ForcingSeedRate) (base : MixedStageRates) (τ : ℝ)
-      (grade depth : ℕ) (U V Z : Weight) (i : Fin 3) (cover : MixedPrimaryCover L U)
-      (stage : MixedStageInput (Cut := cuts s) (q := q) j β u L rates (book.stageRates base τ)
+/-- The two physical rows of this word tested on a projected stress, with
+the original observation width and degree in the seed book. -/
+def MixedIntegerWord.ProjectedSourcePrice (D : MixedIntegerWord κ ι S F n q)
+    (met : S ≃L[ℝ] StrongDual ℝ S) (L : Site) (book : ForcingSeedRate) (τ : ℝ)
+    (i : Fin 3) (N : ℕ) (fee : ℝ≥0) : Prop :=
+  D.VaryingProjectedSourcePrice (fun _ ↦ met) L book τ i N fee
+
+private theorem exists_prepaid_source_price_of_projected_jet
+    (rates : MixedInverseRates) (N : ℕ) (projectionFee : ℝ) (hfee : 0 ≤ projectionFee) :
+    ∃ fee : ℝ≥0, ∀ (Cut : Type*) [DecidableEq Cut] (L : Site) (book : ForcingSeedRate)
+      (base : MixedStageRates) (τ : ℝ) (grade depth : ℕ) (U V Z : Weight) (i : Fin 3)
+      (cover : MixedPrimaryCover L U)
+      (stage : MixedStageInput (Cut := Cut) (q := q) j β u L rates (book.stageRates base τ)
         grade depth U V Z i cover), N ≤ grade+3+depth → ∀ a : Fin stage.count,
-        (stage.words a).ProjectedSourcePrice met L book τ i N fee := by
-  obtain ⟨projectionFee,hfee,projection⟩ := exists_raw_metricKernelProjection_jet_price
-    (κ := κ) (ι := ι) (q := q) (M := M) j β u met positive rates N
+      let D := stage.words a
+      ∀ met : X → S ≃L[ℝ] StrongDual ℝ S,
+      let ell : Pos := ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+      ForcingJet N ell D.domain D.samples (fun x ↦ metricKernelProjection (met x) (D.B x)) projectionFee →
+      D.VaryingProjectedSourcePrice met L book τ i N fee := by
   let re : ℝ →L[ℝ] ℂ := (1/2 : ℂ) • Complex.ofRealCLM
   let im : ℝ →L[ℝ] ℂ := (Complex.I/2) • Complex.ofRealCLM
   let fee : ℝ≥0 := (‖re‖₊+‖im‖₊)*(2:ℝ≥0)^N*projectionFee.toNNReal
   have feeEq : (fee:ℝ) = (‖re‖+‖im‖)*(2:ℝ)^N*projectionFee := by
     simp [fee,Real.coe_toNNReal _ hfee]
   refine ⟨fee,?_⟩
-  intro s L book base τ grade depth U V Z i cover stage reserve a
-  let D := stage.words a
-  change D.ProjectedSourcePrice met L book τ i N fee
+  intro Cut _ L book base τ grade depth U V Z i cover stage reserve a D met wordWidth projection
   intro v ell test source rate
   let raw := MixedIntegerWord.Raw.forcingOrder (stage.geometry a) reserve
   let ev : (S →L[ℝ] S) →L[ℝ] S := ContinuousLinearMap.apply ℝ S v
@@ -1653,8 +1659,7 @@ theorem exists_prepaid_projected_source_price_before_cuts {Index : Type*} (cuts 
     intro A
     exact (A.le_opNorm v).trans_eq (mul_comm _ _)
   have jp : ForcingJet N ell D.domain D.samples test (‖v‖*projectionFee) :=
-    (ForcingJet.linear raw.openDomain raw.sample ev
-      (projection D (L.chart D.source) L.G L.slope L.amplitude L.positive raw)).increase
+    (ForcingJet.linear raw.openDomain raw.sample ev projection).increase
       (mul_le_mul_of_nonneg_right evBound hfee)
   have tested := integerReturnInput_tested_source_jets D.domain D.samples D.outerBody raw.openDomain
     raw.sample raw.compact.isClosed raw.sampledBody ell ell N D.seed raw.seed_pos.le D.forcing raw.input
@@ -1693,6 +1698,62 @@ theorem exists_prepaid_projected_source_price_before_cuts {Index : Type*} (cuts 
     exact ForcingSeedRate.Pays.chart L.positive (Real.rpow_pos_of_pos L.positive _) old fee
       (mul_nonneg (pow_nonneg ell.property.le _) (norm_nonneg _))
       (bound.trans (mul_le_of_le_one_left (mul_nonneg fee.2 raw.seed_pos.le) unit))
+
+/-- Buy the physical projected-source rate before choosing the cuts, site, word,
+or stress metric field. The selected word pays its own row derivatives and right
+inverse. The metric jet uses that same word's width and samples. -/
+theorem exists_prepaid_varying_projected_source_price
+    (rates : MixedInverseRates) (Mmetric c : ℝ) (hc : 0 < c) (N : ℕ) :
+    ∃ fee : ℝ≥0, ∀ (Cut : Type*) [DecidableEq Cut] (L : Site) (book : ForcingSeedRate)
+      (base : MixedStageRates) (τ : ℝ) (grade depth : ℕ) (U V Z : Weight) (i : Fin 3)
+      (cover : MixedPrimaryCover L U)
+      (stage : MixedStageInput (Cut := Cut) (q := q) j β u L rates (book.stageRates base τ)
+        grade depth U V Z i cover), N ≤ grade+3+depth → ∀ a : Fin stage.count,
+      let D := stage.words a
+      ∀ met : X → S ≃L[ℝ] StrongDual ℝ S,
+      let ell : Pos := ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+      (∀ x ∈ D.domain, ∀ v : S, v ≠ 0 → 0 < met x v v) →
+      (∀ x ∈ D.samples, ∀ v : S, c * ‖v‖^2 ≤ met x v v) →
+      ForcingJet N ell D.domain D.samples (fun x ↦ (met x).toContinuousLinearMap) Mmetric →
+      D.VaryingProjectedSourcePrice met L book τ i N fee := by
+  let Mrow := ‖Coefficients.ReachedShape.assembleShapeRows q j‖*(rates.shapeJet : ℝ)
+  obtain ⟨projectionFee,hfee,projection⟩ := exists_varying_metricKernelProjection_field_jet_price
+    (S := S) (W := E q) (n := n) rates.rightInverse Mrow Mmetric c hc N
+  obtain ⟨fee,pay⟩ := exists_prepaid_source_price_of_projected_jet
+    (κ := κ) (ι := ι) (q := q) (M := M) j β u rates N projectionFee hfee
+  refine ⟨fee,?_⟩
+  intro Cut _ L book base τ grade depth U V Z i cover stage reserve a D met ell positive coercive metric
+  let raw := MixedIntegerWord.Raw.forcingOrder (stage.geometry a) reserve
+  obtain ⟨smooth,inner⟩ := MixedIntegerWord.Raw.positive_row_jets raw rates.shapeJet.2
+  apply pay Cut L book base τ grade depth U V Z i cover stage reserve a met
+  refine projection ell D.domain D.samples met D.B raw.openDomain raw.sample positive raw.surj smooth inner
+    ?_ coercive metric
+  intro x hx
+  refine ⟨metricRowRightInverse (D.H x) (D.B x),?_,raw.inverseValue x hx⟩
+  apply ContinuousLinearMap.ext
+  intro v
+  exact metricRowRightInverse_rightInverse (D.H x) (raw.positive x (raw.sample hx)) (D.B x)
+    (raw.surj x (raw.sample hx)) v
+
+/-- The price precedes the finite truncation that determines the cut type. -/
+theorem exists_prepaid_projected_source_price_before_cuts {Index : Type*} (cuts : Index → Type*)
+    [∀ s, DecidableEq (cuts s)] (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (rates : MixedInverseRates) (N : ℕ) :
+    ∃ fee : ℝ≥0, ∀ (s : Index) (L : Site) (book : ForcingSeedRate) (base : MixedStageRates) (τ : ℝ)
+      (grade depth : ℕ) (U V Z : Weight) (i : Fin 3) (cover : MixedPrimaryCover L U)
+      (stage : MixedStageInput (Cut := cuts s) (q := q) j β u L rates (book.stageRates base τ)
+        grade depth U V Z i cover), N ≤ grade+3+depth → ∀ a : Fin stage.count,
+        (stage.words a).ProjectedSourcePrice met L book τ i N fee := by
+  obtain ⟨projectionFee,hfee,projection⟩ := exists_raw_metricKernelProjection_jet_price
+    (κ := κ) (ι := ι) (q := q) (M := M) j β u met positive rates N
+  obtain ⟨fee,pay⟩ := exists_prepaid_source_price_of_projected_jet
+    (κ := κ) (ι := ι) (q := q) (M := M) j β u rates N projectionFee hfee
+  refine ⟨fee,?_⟩
+  intro s L book base τ grade depth U V Z i cover stage reserve a
+  let D := stage.words a
+  exact pay (cuts s) L book base τ grade depth U V Z i cover stage reserve a (fun _ ↦ met)
+    (projection D (L.chart D.source) L.G L.slope L.amplitude L.positive
+      (MixedIntegerWord.Raw.forcingOrder (stage.geometry a) reserve))
 
 /-- Specialize the purchased tariff to one selected stage. -/
 theorem exists_prepaid_stage_projected_source_price {Cut : Type*} [DecidableEq Cut]
@@ -2061,6 +2122,7 @@ end ReservedMaterialQuartic
 #print axioms exists_raw_metricKernelProjection_jet_price
 #print axioms exists_prepaid_stage_projected_source_price
 #print axioms exists_prepaid_projected_source_price_before_cuts
+#print axioms exists_prepaid_varying_projected_source_price
 #print axioms PhysicalIterationStandard.exists_common_material_quartic_with_projected_source_prices
 #print axioms CommonGridPrimitiveStages.exists_history_with_purchased_rows
 #print axioms exists_stage_metricProjectedTests
