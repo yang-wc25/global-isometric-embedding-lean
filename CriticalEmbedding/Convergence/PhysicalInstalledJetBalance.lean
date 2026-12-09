@@ -277,7 +277,7 @@ theorem installed_chartHistoryTensor_le (A : BufferedScalarAtlas ι n M) (g : Me
   have half : 0 ≤ h / 2 := div_nonneg hh (by norm_num)
   have charge := initialStageTolerance_charge slope m half hμ hslope
   change ‖chartHistoryTensor g ((s : ℝ) * μ) (F m) (nativeChart (A.chart i) (c i) s) y‖ ≤ h
-  exact estimate.trans ((add_le_add_left charge (h / 2)).trans_eq (add_halves h))
+  exact estimate.trans (by linarith only [charge])
 
 /-- The fixed installed chart may already have been selected to satisfy
 geometric shape margins. Its actual finite debit and error jets at orders
@@ -340,6 +340,7 @@ theorem uniform_physicalBlockEntrance_of_installed_jets (A : BufferedScalarAtlas
     c s hs (fun _ _ ↦ h/2) (fun _ _ ↦ initialStageTolerance μ slope m (h/2))
     (fun _ _ _ ↦ by linarith only [cost]) slow stages
 
+#print axioms installed_chartHistoryTensor_le
 #print axioms nativeInstallationStage_of_normal
 #print axioms nativeInstallation_balance_jet
 #print axioms nativeInstallation_jet_le
