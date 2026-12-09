@@ -120,6 +120,25 @@ def sourceMode_of_placedIntegerMode (packet : PlacedIntegerMode (n:=n) G e Ω Z 
   QuarticSourceMode.of_leviCivita e Ω G packet.mode μ w CR CI carrier (fun y a b ↦ principal a b y)
     packet.transportRegular (fun y hy ↦ (packet.metric y hy 0 0).1) (fun y hy a b ↦ (packet.metric y hy a b).2)
 
+/-- The order-`k` source error reads the jet of the actual placed mode
+at the observation width and retains its order-`k` width price. -/
+theorem placedIntegerMode_source_error_at_order (packet : PlacedIntegerMode (n:=n) G e Ω Z K μ w grade value velocity errorFee
+      carrier principal (integerPacketLC (n:=n) G e CR CI) UR UI) (openΩ : IsOpen Ω) (sample : Z ⊆ Ω)
+    {z : X} (hz : z ∈ Z) {δ : ℝ} (hδ : 0 ≤ δ) (a b : X) (k : ℕ) (hk : k ≤ grade) :
+    δ^k * ‖iteratedFDeriv ℝ k (fun y : CriticalEmbedding.E n ↦
+      (sourceMode_of_placedIntegerMode (n:=n) packet).error y a b) z‖ ≤
+      (integerModeWidthCost w δ k * errorFee) * ‖a‖ * ‖b‖ := by
+  let Q := sourceMode_of_placedIntegerMode (n:=n) packet
+  have same : (fun y ↦ Q.error y a b) =ᶠ[𝓝 z] fun y ↦ w * (carrier y * integerPacketLC G e CR CI a b y).re :=
+    Filter.eventuallyEq_of_mem (openΩ.mem_nhds (sample hz)) (fun y hy ↦ Q.error_apply y hy a b)
+  change δ^k * ‖iteratedFDeriv ℝ k (fun y ↦ Q.error y a b) z‖ ≤ _
+  rw [(same.iteratedFDeriv ℝ k).eq_of_nhds]
+  have bound := (packet.germAtOrder openΩ sample hz a b k hk hδ).jet.bound
+  change δ^k * ‖iteratedFDerivWithin ℝ k (fun y ↦ w * (carrier y * integerPacketLC G e CR CI a b y).re) Ω z‖ ≤
+    (integerModeWidthCost w δ k * errorFee) * (‖a‖*‖b‖) at bound
+  rw [iteratedFDerivWithin_of_isOpen k openΩ (sample hz)] at bound
+  simpa only [mul_assoc] using bound
+
 /-- The actual source-operator jet is the ER already paid by the integer
 solver at this observation width. Both its regularity and this equality
 come from that one packet. -/
@@ -159,6 +178,32 @@ theorem placedIntegerMode_observed_positions (packet : PlacedIntegerMode (n:=n) 
 
 /-- Both slot transformations and their scalar error estimate in an arbitrary
 active observation are obtained from the placed packet. -/
+theorem placedIntegerMode_observed_metric_at_order (packet : PlacedIntegerMode (n:=n) G e Ω Z K μ w grade value velocity errorFee
+      carrier principal (integerPacketLC (n:=n) G e CR CI) UR UI)
+    (d : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) (hd : d ∈ maximalAtlas IM ∞ M)
+    (openΩ : IsOpen Ω) (sample : Z ⊆ Ω) {m : ℕ} (order : m+2 ≤ grade)
+    {δ T : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hT : 1 ≤ T) (hE : 0 ≤ errorFee)
+    (z : X) (hz : z ∈ d.target) (inside : d.symm z ∈ e.source) (sampled : e (d.symm z) ∈ Z)
+    (transitions : ∀ p : ℕ, 1 ≤ p → p ≤ m+3 → ‖iteratedFDeriv ℝ p
+      (fun y : CriticalEmbedding.E n => e (d.symm y)) z‖ ≤ T^p)
+    (a b : X) (k : ℕ) (hk : k ≤ m) {fee : ℝ}
+    (paid : packetTransportPrice T k * (integerModeWidthCost w δ k * errorFee) ≤ fee) :
+    Nonempty (QuarticModeGerm packet.mode G d a b z k μ δ w (fee*(‖a‖*‖b‖))
+      (observedIntegerCarrier e d Ω carrier) (observedIntegerPrincipal e d Ω principal a b)) := by
+  let Q := sourceMode_of_placedIntegerMode (n:=n) packet
+  have width : 0 ≤ integerModeWidthCost w δ k :=
+    pow_nonneg (zero_le_one.trans (le_max_left _ _)) _
+  refine Q.observed_germ he hd openΩ hδ hδ1 (zero_le_one.trans hT) (mul_nonneg width hE) z a b k
+    hz inside (sample sampled) _ _ (fun p h1 hp ↦ transitions p h1 (by omega)) ?_ paid ?_
+  · intro q hq u t
+    have price : integerModeWidthCost w δ q * errorFee ≤ integerModeWidthCost w δ k * errorFee :=
+      mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (le_max_left 1 (δ/w)) hq) hE
+    exact (placedIntegerMode_source_error_at_order packet openΩ sample sampled hδ.le u t q (by omega)).trans
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right price (norm_nonneg u)) (norm_nonneg t))
+  · exact observedIntegerSymbols_germ e d he hd openΩ carrier principal z a b ⟨⟨hz,inside⟩,sample sampled⟩
+
+/-- A table charging the full construction grade also covers the observed
+germ at every lower derivative order. -/
 theorem placedIntegerMode_observed_metric (packet : PlacedIntegerMode (n:=n) G e Ω Z K μ w grade value velocity errorFee
       carrier principal (integerPacketLC (n:=n) G e CR CI) UR UI)
     (d : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) (hd : d ∈ maximalAtlas IM ∞ M)
@@ -171,14 +216,13 @@ theorem placedIntegerMode_observed_metric (packet : PlacedIntegerMode (n:=n) G e
     (paid : packetTransportPrice T k * (integerModeWidthCost w δ grade * errorFee) ≤ fee) :
     Nonempty (QuarticModeGerm packet.mode G d a b z k μ δ w (fee*(‖a‖*‖b‖))
       (observedIntegerCarrier e d Ω carrier) (observedIntegerPrincipal e d Ω principal a b)) := by
-  let Q := sourceMode_of_placedIntegerMode (n:=n) packet
-  have width : 0 ≤ integerModeWidthCost w δ grade :=
-    pow_nonneg (zero_le_one.trans (le_max_left _ _)) _
-  refine Q.observed_germ he hd openΩ hδ hδ1 (zero_le_one.trans hT) (mul_nonneg width hE) z a b k
-    hz inside (sample sampled) _ _ (fun p h1 hp ↦ transitions p h1 (by omega)) ?_ paid ?_
-  · intro q hq u t
-    exact placedIntegerMode_source_error packet openΩ sample sampled hδ.le u t q (by omega)
-  · exact observedIntegerSymbols_germ e d he hd openΩ carrier principal z a b ⟨⟨hz,inside⟩,sample sampled⟩
+  apply placedIntegerMode_observed_metric_at_order packet d he hd openΩ sample order hδ hδ1 hT hE
+    z hz inside sampled transitions a b k hk
+  have kg : k ≤ grade := by omega
+  have price : integerModeWidthCost w δ k * errorFee ≤ integerModeWidthCost w δ grade * errorFee :=
+    mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (le_max_left 1 (δ/w)) kg) hE
+  have transition : 0 ≤ packetTransportPrice T k := by unfold packetTransportPrice; positivity
+  exact (mul_le_mul_of_nonneg_left price transition).trans paid
 
 end Source
 
