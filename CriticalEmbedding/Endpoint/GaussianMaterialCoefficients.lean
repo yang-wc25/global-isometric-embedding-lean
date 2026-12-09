@@ -13,7 +13,9 @@ use the signed intensity, Jacobian and angular law of that same source.
 -/
 
 noncomputable section
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 120000
+set_option backward.isDefEq.respectTransparency false
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
