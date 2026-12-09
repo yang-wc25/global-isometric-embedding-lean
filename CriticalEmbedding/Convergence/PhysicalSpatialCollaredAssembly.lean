@@ -133,9 +133,156 @@ theorem PhysicalIterationStandard.spatialCollared_taylor_square {M ι : Type*}
     _ ≤ d^2*(θ^steps*d^2) := mul_le_mul_of_nonneg_left gain (sq_nonneg d)
     _ = d^4*θ^steps := by ring
 
+/-- The physical Taylor degree fixed before the mark at stage `r`. -/
+def spatialCollaredNativeTaylorOrder (n r m : ℕ) : ℕ :=
+  m+2*nativeGridFeedbackDepth n r+2
+
+theorem spatialCollaredNativeTaylorOrder_spec {n r : ℕ}
+    (sampling : PhysicalFeedbackParameters n r) (m : ℕ) :
+    let d := nativeGridFeedbackDepth n r
+    let Q := spatialCollaredNativeTaylorOrder n r m
+    m+1 ≤ Q ∧ d+2 ≤ Q ∧ d+1+spatialTaylorSquareReserve sampling ≤ Q+1 ∧
+      Q+1 ≤ quarticFeedbackOrder m d := by
+  intro d Q
+  have fine := sampling.fine_width
+  have bounded : blockExponent r+2*sampling.β ≤ 2 := by linarith only [fine,blockExponent_le r]
+  have bought : 4 < ((d+1:ℕ):ℝ)*physicalFeedbackMargin r :=
+    (nativeGridFeedbackDepth_spec n r).1
+  have reserve : spatialTaylorSquareReserve sampling ≤ d+1 := by
+    unfold spatialTaylorSquareReserve
+    apply Nat.ceil_le.mpr
+    apply (div_le_iff₀ (physicalFeedbackMargin_pos r)).mpr
+    linarith only [bounded,bought]
+  change m+1 ≤ m+2*d+2 ∧ d+2 ≤ m+2*d+2 ∧ d+1+spatialTaylorSquareReserve sampling ≤ m+2*d+2+1 ∧
+    m+2*d+2+1 ≤ m+5+3*d
+  omega
+
 #print axioms spatialTaylorSquareReserve_spec
+#print axioms spatialCollaredNativeTaylorOrder_spec
 #print axioms exists_spatialCollared_taylor_orders
 #print axioms PhysicalIterationStandard.spatialCollared_taylor_square
+
+open scoped Matrix ComplexOrder in
+open CriticalEmbedding.Phase1 Endpoint.PrimaryGaussianTransport SignedPencils.P04 NewBatch06 Matrix MvPolynomial
+  Installation.NativeAccelerationJets in
+/-- Buy the carrier for the finite Taylor mark at the stage degree before
+choosing its center, slope or either physical width. Both readouts of the
+actual material use the same mark and the original stage row geometry. -/
+theorem PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets
+    {M Z S τ ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold IM ∞ M] [T2Space M] [Fintype ι] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [FiniteDimensional ℝ Z] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [Fintype τ] {r m k : ℕ} (sampling : PhysicalFeedbackParameters n r)
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (K Ω : Set Z) (ck : IsCompact K) (ko : K ⊆ Ω) (opΩ : IsOpen Ω)
+    (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ X)
+    (sH : ∀ i l, ContDiffOn ℝ ∞ (fun p ↦ H p i l) Ω) (sξ : ContDiffOn ℝ ∞ ξ Ω)
+    (symm : ∀ p ∈ K, (H p).transpose = H p) (pd : ∀ p ∈ K, (phaseImaginaryWeight (H p)).PosDef)
+    (fs : List (Z → Fin n → MvPolynomial (Fin n) ℂ)) (D : ℕ)
+    (χ : X → ℝ) (compact : HasCompactSupport χ) (smooth : ContDiff ℝ ∞ χ)
+    (z : Z → X) (buf weight : Z → ℝ) (sz : ContDiffOn ℝ ∞ z Ω)
+    (sb : ContDiffOn ℝ ∞ buf Ω) (sw : ContDiffOn ℝ ∞ weight Ω) :
+    let depth := nativeGridFeedbackDepth n r
+    let Q := spatialCollaredNativeTaylorOrder n r m
+    let U := Fin fs.length × Fin 3
+    let cap := n*(D+1)
+    let Bx := Fin n → Fin (cap+1)
+    ∃ A₀ : Bx → ℝ, (∀ t, 0 ≤ A₀ t) ∧
+    ∀ (site : MixedPhysicalSite Key ι n M) (i : ι),
+    let μ := site.slope
+    let G := site.G ∘ ((site.chart i).symm : X → M)
+    0 < μ → ∀ (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k) (O : Set X),
+    IsOpen O → MapsTo z Ω O →
+    let rows := fun (u : Fin fs.length × Fin 3) a ↦ markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2
+    let grade := fun u : Fin fs.length × Fin 3 ↦ positiveGrade fs u.1
+    let shift := fun u : Fin fs.length × Fin 3 ↦ u.2.val
+    (∀ u a, SmoothCoefficientsOn (Ω ×ˢ O) (rows u a)) →
+    ∃ (T : NativeMaterialBuffer K Ω)
+      (A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot U n cap Q))) (ℝ × Z) n),
+      A.mark=globalNativeTaylorMark Q cap T rows z grade buf weight ξ H ∧ A.parameters=Icc (0:ℝ) 1 ×ˢ K ∧
+      A.cutoff=χ ∧ A.coordinate=frozenCoordinate ∧ A.grade=nativeSlotGrade (n:=n) cap Q shift ∧
+      A.powers=nativeSlotPowers (J:=U) cap Q ∧
+    ∀ (blocks : ℕ → TransferBlock)
+      (g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+      (Fstar : M → Y) (σ : ℝ) (state : PhysicalIterationState (n:=n) (M:=M)),
+      PhysicalIterationStandard site.atlas site.center site.scale site.smallScale blocks g Fstar σ r state →
+      (blocks r).ε = blockExponent r/2048 → ∀ x : ℝ, x = blockExponent r ∨ x = blockExponent r+2*sampling.β →
+      let b : Pos := ⟨state.width*state.amplitude^(blocks r).ε,mul_pos state.width_pos (Real.rpow_pos_of_pos state.positive _)⟩
+      let d : Pos := ⟨Real.sqrt (state.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
+      ∀ (p : Z) (hp : p ∈ K), buf p = (b:ℝ) → ∀ (ρ v : Pos),
+      (ρ:ℝ) ≤ 1 → (v:ℝ) ≤ (d:ℝ)^2 →
+      ∀ (Z₀ Zg : Set X) (cG G₀ R₀ R_B F₀ E₀ : ℝ), Z₀ ⊆ O → Zg ⊆ O →
+      PhysicalSourceRowGeometry j μ G frame strength O Zg b b (quarticFeedbackOrder m depth) cG G₀ R₀ R_B F₀ E₀ →
+      ∀ (vs : List (Fin n → MvPolynomial (Fin n) ℂ)), fs.map (fun f ↦ f p) = normalizeHistory (buf p:ℂ) vs →
+      (∀ u : Fin vs.length, ∀ a, (vs.get u a).totalDegree ≤ D) →
+      let h := (d:ℝ)/buf p
+      let coefficient := fun (u : U) (t : Bx) a y ↦ (rows u a (p,y)).coeff (boundedMomentExponent cap t)
+      let row := fun u t ri y ↦ (WithLp.toLp 2 (fun a ↦ primaryQuadrature ri (coefficient u t a y)) : Y)
+      ∀ target : primaryCutoffBody (fun y ↦ A.cutoff ((ρ:ℝ) • y)) (z p) d ⊆ (site.chart i).target,
+      ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y ↦ A.cutoff ((ρ:ℝ) • y)) (z p) d ⊆ site.window i,
+      let B := (A.material site i (h,p) (z p) d ρ target window).spatialSite
+      let off := primaryOffset (z p) d
+      let V := fun im ↦ reconstructedPosition j μ G (covectorChannel im
+        (pulledPrimary (H p) (symm p hp) (pd p hp) (ξ p) (z p) d vs)) frame strength
+      let err := fun im ↦ (if im then B.localImag else B.localReal) - fun y ↦ A.cutoff ((ρ:ℝ) • off y) • V im y
+      ∀ (W : U → Bx → ℝ) (P : ℝ), (∀ u t, 0 ≤ W u t) → 0 ≤ P →
+      (∀ y ∈ Z₀, (ρ:ℝ) • off y ∈ tsupport A.cutoff → segment ℝ (z p) y ⊆ Zg ∧
+        (∀ t ∈ segment ℝ (z p) y, ∀ l ≤ Q, (b:ℝ)^l*‖iteratedFDeriv ℝ l (μ⁻¹ • ShapeResponse.rawHessian G) t‖ ≤ P) ∧
+        ∀ u t ri, WeightedJetBound (Q+1) b (segment ℝ (z p) y) (row u t ri) (W u t)) →
+      let mass := fun u : U ↦ (d:ℝ)^2*(h^grade u*(d:ℝ)^shift u)
+      let price := (∑ u : U, ∑ t : Bx, 2*mass u*((2:ℝ)^(m+1)*A₀ t*W u t))*(h^(depth+1)*(d:ℝ)^2)
+      ∀ im, ForcingJet (m+1) v O Z₀ (err im) price ∧
+        ForcingJet (m+1) v O Z₀ (primaryLowered G (err im)) (μ*((2^(Q+1)+2^Q)*P*price)) := by
+  classical
+  intro depth Q U cap Bx
+  have orders := spatialCollaredNativeTaylorOrder_spec sampling m
+  choose A₀ hA kernel using fun t : Bx ↦ exists_primaryTaylor_cut_carrier_moment K ck H ξ
+    (fun i l ↦ (sH i l).continuousOn.mono ko) (sξ.continuousOn.mono ko) symm pd
+    χ compact smooth (fun a ↦ (t a).val) (m+1) (Q+2)
+  refine ⟨A₀,hA,?_⟩
+  intro site i μ G hm frame strength O op fits rows grade shift joint
+  obtain ⟨T,A,mEq,params,cut,coord,gEq,pEq⟩ := exists_globalNativeTaylorMenu
+    Q cap K Ω O ck ko opΩ op rows joint z sz fits grade shift buf weight ξ H sb sw sξ sH symm pd χ smooth compact
+  refine ⟨T,A,mEq,params,cut,coord,gEq,pEq,?_⟩
+  intro blocks g Fstar σ state std exp x band b d p hp wb ρ v ρ1 fast Z₀ Zg
+    cG G₀ R₀ R_B F₀ E₀ inside within geo vs same degree h coefficient row target window
+    B off V err W P hW hP live mass price im
+  have regular (u : U) (t : Bx) (a : Fin (criticalDim n)) : ContDiffOn ℝ ∞ (coefficient u t a) O :=
+    (joint u a (boundedMomentExponent cap t)).comp (contDiffOn_const.prodMk contDiffOn_id)
+      (fun y hy ↦ ⟨ko hp,hy⟩)
+  have expo : blockExponent r ≤ x := by
+    rcases band with eq | eq <;> rw [eq] <;> linarith only [sampling.beta_pos]
+  have db : (d:ℝ) ≤ b := (div_le_one b.property).mp
+    ((std.spatialPrimary_ratio exp expo).1.trans
+      (Real.rpow_le_one state.positive.le state.small.le (physicalFeedbackMargin_pos r).le))
+  have b1 : (b:ℝ) ≤ 1 := (mul_le_of_le_one_left
+    (Real.rpow_nonneg state.positive.le _) state.width_le_one).trans
+    (Real.rpow_le_one state.positive.le state.small.le (blocks r).ε_pos.le)
+  have small := db.trans b1
+  have vd : (v:ℝ) ≤ d := fast.trans (by simpa only [pow_two,mul_one] using
+    mul_le_mul_of_nonneg_left small d.property.le)
+  have rowGeo := geo.lower orders.2.2.2
+  have paid := nativeTaylor_material_error_jets basis j μ hm G frame strength H ξ fs D Q T z buf weight
+    p hp (symm p hp) (pd p hp) b d ρ v wb db b1 vd vs same degree site i (m+1) orders.1 O Z₀ op inside
+    (fits (ko hp)) rowGeo.smooth rowGeo.immersion rowGeo.normal regular A mEq coord gEq pEq target window
+    A₀ W P hA hW hP (fun t y _ ↦ by
+      simpa only [cut] using kernel t p hp (z p) y d v small fast (ρ:ℝ) ⟨ρ.property.le,ρ1⟩)
+    (fun y hy active ↦ ⟨(live y hy active).1.trans within,(live y hy active).2⟩) im
+  have ratio : h^(Q+1) ≤ h^(depth+1)*(d:ℝ)^2 := by
+    dsimp only [h]; rw [wb]
+    exact (std.spatialCollared_taylor_square exp sampling (depth+1) Q orders.2.2.1 band).1
+  let sum := ∑ u : U, ∑ t : Bx, 2*mass u*((2:ℝ)^(m+1)*A₀ t*W u t)
+  have hsum : 0 ≤ sum := by
+    have h0 : 0 ≤ h := div_nonneg d.property.le (wb ▸ b.property.le)
+    have hm₀ (u : U) : 0 ≤ mass u := mul_nonneg (sq_nonneg _)
+      (mul_nonneg (pow_nonneg h0 _) (pow_nonneg d.property.le _))
+    exact Finset.sum_nonneg (fun u _ ↦ Finset.sum_nonneg (fun t _ ↦
+      mul_nonneg (mul_nonneg (by norm_num) (hm₀ u)) (mul_nonneg (mul_nonneg (by positivity) (hA t)) (hW u t))))
+  have grow : sum*h^(Q+1) ≤ price := mul_le_mul_of_nonneg_left ratio hsum
+  exact ⟨paid.1.increase grow,paid.2.increase
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left grow (mul_nonneg (by positivity) hP)) hm.le)⟩
+
+#print axioms PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets
 
 section GrowingLattice
 variable {ι S F M : Type*} {q : ℕ} [Fintype ι] [DecidableEq ι]
@@ -633,6 +780,66 @@ theorem PhysicalIterationStandard.exists_selected_spatial_collared_components
       comparison := fun a z hz k hk ↦ (sampled.comparison a z hz k hk).trans
         (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal _) (Real.rpow_nonneg site.positive.le _)) }
   exact ⟨H,zero,first,H.componentWeights j β u site phases₁ waves₁ r m inverse raw₁ box Uᴾ coverᴾ paid rfl le_rfl⟩
+
+
+/-- The doubled carrier of one actual sampled primary sees the bilinear Gram of
+both physical velocity quadratures. Its vanishing tests the difference of the
+two real Grams and the symmetrized cross term. -/
+theorem spatialCollared_primary_double_velocity_grams (ob : ι) (a : Fin Uᴾ.weight.count) (y v w : X) :
+    let W := Uᴾ.weight
+    let T := WeightCarrierTable.integer W Uᴾ.label ((Lᴾ).phase ob) ((Lᴾ).wavelength ob)
+    let phase := T.phase a y
+    let vel := fun t ↦ weightFourierVelocity W T.phase ((Lᴾ).chart ob) (some a) y t
+    let realV := fun t ↦ weightChartVelocity ((Lᴾ).chart ob) (W.realField a) y t
+    let imagV := fun t ↦ weightChartVelocity ((Lᴾ).chart ob) (W.imagField a) y t
+    let diagonal := inner ℝ (realV v) (realV w) - inner ℝ (imagV v) (imagV w)
+    let cross := inner ℝ (realV v) (imagV w) + inner ℝ (imagV v) (realV w)
+    let doubled := ∑ k, vel v k * vel w k
+    phase^2 * doubled = (⟨diagonal,cross⟩ : ℂ) ∧
+      fourierDoublePair phase (vel v) (vel w) = diagonal/2 ∧
+      (doubled = 0 ↔ diagonal = 0 ∧ cross = 0) := by
+  classical
+  intro W T phase vel realV imagV diagonal cross doubled
+  have nz : phase ≠ 0 := T.slot_ne_zero (some a) y
+  have recover (t : X) (k : Fin (criticalDim n)) :
+      phase * vel t k = (realV t k : ℂ) + Complex.I * (imagV t k : ℂ) :=
+    demodulatedVelocity_recovers nz (realV t) (imagV t) k
+  have gram : phase^2 * doubled = (⟨diagonal,cross⟩ : ℂ) := by
+    calc
+      phase^2 * doubled =
+          ∑ k, ((realV v k : ℂ) + Complex.I*(imagV v k : ℂ)) *
+            ((realV w k : ℂ) + Complex.I*(imagV w k : ℂ)) := by
+              rw [show doubled = ∑ k, vel v k*vel w k from rfl,Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro k _
+              rw [← recover v k,← recover w k]
+              ring
+      _ = _ := by
+        apply Complex.ext
+        · simp only [Complex.re_sum,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im,
+            Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,zero_mul,one_mul,
+            mul_zero,mul_one,sub_zero,zero_sub,zero_add,add_zero,diagonal,PiLp.inner_apply,Real.inner_apply,
+            ← Finset.sum_sub_distrib]
+          apply Finset.sum_congr rfl
+          intro k _
+          ring
+        · simp only [Complex.im_sum,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im,
+            Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,zero_mul,one_mul,
+            mul_zero,mul_one,sub_zero,zero_sub,zero_add,add_zero,cross,PiLp.inner_apply,Real.inner_apply,
+            ← Finset.sum_add_distrib]
+          apply Finset.sum_congr rfl
+          intro k _
+          ring
+  refine ⟨gram,?_,?_⟩
+  · have read := congrArg (fun z : ℂ ↦ z.re/2) gram
+    simpa only [fourierDoublePair,doubled,Finset.mul_sum,Complex.re_sum,Finset.sum_div] using read
+  · constructor
+    · intro zero
+      rw [zero,mul_zero] at gram
+      exact ⟨(congrArg Complex.re gram).symm,(congrArg Complex.im gram).symm⟩
+    · rintro ⟨hr,hi⟩
+      have zero : (⟨diagonal,cross⟩ : ℂ) = 0 := Complex.ext hr hi
+      exact (mul_eq_zero.mp (gram.trans zero)).resolve_left (pow_ne_zero _ nz)
 
 
 /-- Existing stage suppliers also provide the selected history on the
@@ -1311,5 +1518,6 @@ end GrowingLattice
 #print axioms PhysicalIterationStandard.spatialCollaredQuarticFromReconstruction
 #print axioms PhysicalIterationStandard.exists_selected_spatial_collared_components
 #print axioms PhysicalIterationStandard.spatialCollaredComponentsFromReconstruction
+#print axioms spatialCollared_primary_double_velocity_grams
 end CriticalEmbedding.Convergence
 end

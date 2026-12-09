@@ -79,6 +79,27 @@ theorem _root_.CriticalEmbedding.Endpoint.UniformFeedbackPhysicalSeries.exists_p
   obtain ⟨H,fields,_,_,witness⟩ := series
   exact ⟨_,witness⟩
 
+/-- The receiving geometry and both extra derivatives of the first Taylor
+mark fit the order requested of this same grouped terminal history. -/
+theorem _root_.CriticalEmbedding.Endpoint.spatialGrid_first_nativeTaylor_orders
+    {idx : Type*} [Fintype idx] {ag : BufferedScalarAtlas idx n M} {blocks : PhysicalTransferBlocks ag}
+    {comparison velocity : ℕ → ℝ≥0} (book : ObservedQuarticBlockPrices blocks comparison velocity)
+    (requestedJ : ℕ) :
+    let d := nativeGridFeedbackDepth n 0
+    let m := (blocks.block 1).grade
+    let Q := spatialCollaredNativeTaylorOrder n 0 m
+    let N := quarticFeedbackOrder m d
+    Q+2 ≤ N ∧ N+1 ≤ max 1 (max requestedJ (physicalQuarticFeedbackOrder 0 d+1)) := by
+  intro d m Q N
+  constructor
+  · change m+2*d+2+2 ≤ m+5+3*d
+    omega
+  · change quarticFeedbackOrder (blocks.block 1).grade d+1 ≤ _
+    rw [(book.prices 1).1]
+    exact (le_max_right requestedJ (physicalQuarticFeedbackOrder 0 d+1)).trans (le_max_right 1 _)
+
+#print axioms CriticalEmbedding.Endpoint.spatialGrid_first_nativeTaylor_orders
+
 /-- The component continuation of a grid installed with the width and caps
 computed from its own atlas, material collar and three inverse prices. -/
 def _root_.CriticalEmbedding.Endpoint.NativeSpatialGridInstallation
