@@ -353,12 +353,13 @@ theorem MixedIntegerWord.charges (D : Word) (L : ℕ) {μ h v C K c g : ℝ}
     have one (l : Fin (L+1)) : integerReturnRawVelocity μ w D.determinant 1 K K (sz l.val) ≤ a*D.seed := by
       have bound := integerReturn_raw_velocity_bound (μ := μ) hv vw w1 hd hc det zero_le_one hK hK (hsz l.val)
       apply (by simpa only [one_mul] using bound : _ ≤ a*sz l.val).trans
+      have attenuation : gain ^ l.val ≤ 1 := pow_le_one₀ hg hg₁
       exact mul_le_mul_of_nonneg_left
-        ((mul_le_mul_of_nonneg_right (pow_le_one₀ hg hg₁ _) hseed).trans_eq (one_mul _)) (by dsimp [a]; positivity)
+        ((mul_le_mul_of_nonneg_right attenuation hseed).trans_eq (one_mul _)) (by dsimp [a]; positivity)
     calc
       _ ≤ ∑ _l : Fin (L+1), a*D.seed := Finset.sum_le_sum fun l _ ↦ one l
       _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; dsimp [a]; ring
-  · simpa only [sz,pow_zero,one_mul] using last.2
+  · simpa only [MixedIntegerWord.error,sz,gain,ell,w,pow_zero,one_mul] using last.2
 
 end Pricing
 
@@ -417,6 +418,7 @@ theorem mixedComponentData_charges (W : Fin N → Word) (j : S ≃ₗ[ℝ] Symme
     (band a).2.1 (band a).2.2.1 (band a).2.2.2.1 (band a).2.2.2.2 small (μ := μ)
   have width (a : Fin N) := integerModeWidthCost_of_le (hv.trans_le (band a).1) (band a).1 (m+2)
   have unit : |μ| *K+K ≤ 2*K := by nlinarith [mul_le_mul_of_nonneg_right hμ hK]
+  dsimp only [D, I, mixedComponentData]
   constructor
   · rw [book.1,Finset.mul_sum]
     apply Finset.sum_le_sum
@@ -497,7 +499,7 @@ theorem mixedComponentData_source_sum {Cut : Type*} [DecidableEq Cut]
     · by_contra outside
       have opp : -kb.label a ∉ integerPrimaryWords P 2 :=
         fun yes ↦ outside (by simpa using integerPrimaryWords_neg yes)
-      have support := (physicalGram_integerTableOn ka ka P 1 1 (chart b) w u v (w₁ w hw u) (w₁ w hw v)).neg
+      have support := physicalGram_integerTableOn ka ka P 1 1 (chart b) w u v (w₁ w hw u) (w₁ w hw v)
       obtain ⟨p₁,q₁⟩ := support _ outside
       obtain ⟨p₂,q₂⟩ := support _ opp
       simp [p₁,q₁,p₂,q₂] at amp
@@ -782,3 +784,4 @@ end InstalledWord
 
 end CriticalEmbedding.Convergence
 end
+
