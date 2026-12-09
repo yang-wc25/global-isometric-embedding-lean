@@ -474,6 +474,87 @@ theorem compact_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r
     have hsmall : ρ ≤ δ i.val / 2 := hi.trans (min_le_left _ _)
     exact (dist_triangle (p,(C,D)) (nom z) (nom i.val)).trans_lt (by linarith)
 
+section RadialCover
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {W Y : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    [TopologicalSpace Y] [ChartedSpace W Y] [IsManifold 𝓘(ℝ,W) ∞ Y]
+
+local notation "JetW" => W →L[ℝ] Shape
+
+/-- Select the finite material cover after shrinking each original smooth cell to a
+ball with surjective rows and a bound for its fixed sections. One price covers all
+selected cells at their full sampling scales and at every radial frequency. -/
+theorem compact_smooth_native_full_jet_gaussian_sampling_with_radial_section_bound [FiniteDimensional ℝ A]
+    {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare W) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ W) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ W)
+    (B : Set A) (hB : IsCompact B) (C₀ : A → Shape) (D₀ : A → JetW)
+    (hC : ContinuousOn C₀ B) (hD : ContinuousOn D₀ B)
+    {P₁ K₁ : B → Type*} [∀ x, NormedAddCommGroup (P₁ x)] [∀ x, NormedSpace ℝ (P₁ x)] [∀ x, FiniteDimensional ℝ (P₁ x)]
+    [∀ x, NormedAddCommGroup (K₁ x)] [∀ x, NormedSpace ℝ (K₁ x)] [∀ x, FiniteDimensional ℝ (K₁ x)]
+    (s : ∀ x : B, NativeCubicCenter r j metric e (C₀ x) (D₀ x) (P₁ x) (K₁ x) κ)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,W) ∞ W (TangentSpace 𝓘(ℝ,W) : Y → Type _))
+    (base : A → Y) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,W) ∞ base)
+    (μ : B → ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ x d, (μ x d).IsAddHaarMeasure)
+    (L : B → ∀ d, Set (NativeMarkSource r d)) (hL : ∀ x d, IsCompact (L x d)) :
+    ∃ centers : Finset B, ∃ c : (i : centers) → NativeMarkedCell r A (P₁ i.val) W S N ι,
+    ∃ U : centers → Set B, ∃ ρ price : ℝ, 0 < ρ ∧ 0 < price ∧ (∀ z : B, ∃ i, z ∈ U i) ∧
+      ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
+      (c i).smoothOnGuard ∧ ∀ z ∈ U i, ∀ p : A, dist p (z:A) ≤ ρ → ∀ C : Shape, ‖C-C₀ z‖ ≤ ρ →
+        ∀ D : JetW, ‖D-D₀ z‖ ≤ ρ →
+        let v := (p,(C,D))
+        (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) v ∧ Function.Surjective C ∧
+          ∀ scale ∈ Icc (0 : ℝ) (c i).scale, ∀ t ∈ L i.val (c i).d, ∀ a : ℝ, 1 ≤ a →
+            ContinuousLinearMap.opNorm (E := StrongDual ℝ C.ker) (F := StrongDual ℝ W) (σ₁₂ := RingHom.id ℝ)
+              (mixedStressRangeSection j C (a • (s i.val).chart (1,(c i).angle (v,(c i).sectionPoint v + scale • t)))) ≤
+                a⁻¹ * price := by
+  classical
+  letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
+  choose cell hscale hconst hguard hsmooth δ hδ hworks using fun x : B =>
+    exists_smooth_native_marked_cell hr j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val base hbase (μ x) (haar x) (L x) (hL x)
+  choose rad fee hrad _shrink hfee closed using fun x : B =>
+    (cell x).exists_closedBall_radial_mixedStressRangeSection_bound j metric e (s x) x.val
+      (hL x (cell x).d) (hδ x) (hworks x) (hsmooth x) (hscale x)
+  let nom := fun x : B => ((x:A),(C₀ x,D₀ x))
+  have cont : Continuous nom := continuous_subtype_val.prodMk
+    ((continuousOn_iff_continuous_restrict.mp hC).prodMk (continuousOn_iff_continuous_restrict.mp hD))
+  let U := fun x : B => nom ⁻¹' Metric.ball (nom x) (rad x/2)
+  have opened (x : B) : IsOpen (U x) := Metric.isOpen_ball.preimage cont
+  have center (x : B) : x ∈ U x := Metric.mem_ball_self (half_pos (hrad x))
+  have cover : (univ : Set B) ⊆ ⋃ x : B, U x := fun x _ => mem_iUnion.mpr ⟨x,center x⟩
+  obtain ⟨centers, finiteCover⟩ := isCompact_univ.elim_finite_subcover U opened cover
+  obtain ⟨ρ, hρ, floor⟩ := positive_floor_on_finset (fun x => min (rad x/2) (cell x).scale)
+    (fun x => lt_min (half_pos (hrad x)) (hscale x)) centers
+  let price : ℝ := max 1 (centers.sum fee)
+  have fee_le (i : centers) : fee i.val ≤ price :=
+    (show fee i.val ≤ centers.sum fee from Finset.single_le_sum (fun x _ => (hfee x).le) i.property).trans
+      (le_max_right _ _)
+  refine ⟨centers,(fun i => cell i.val),(fun i => U i.val),ρ,price,hρ,zero_lt_one.trans_le (le_max_left _ _),?_,?_⟩
+  · intro z
+    obtain ⟨x,hx⟩ := mem_iUnion.mp (finiteCover (mem_univ z))
+    obtain ⟨hi,hz⟩ := mem_iUnion.mp hx
+    exact ⟨⟨x,hi⟩,hz⟩
+  · intro i
+    have hi := floor i.val i.property
+    refine ⟨opened _,center _,hi.trans (min_le_right _ _),hconst _,hguard _,hsmooth _,?_⟩
+    intro z hz p hp C hC' D hD' v
+    have distToMark : dist v (nom z) ≤ ρ := by
+      change max (dist p (z:A)) (max (dist C (C₀ z)) (dist D (D₀ z))) ≤ ρ
+      exact max_le hp (max_le (by simpa only [dist_eq_norm] using hC') (by simpa only [dist_eq_norm] using hD'))
+    have distToCenter : dist (nom z) (nom i.val) < rad i.val/2 := Metric.mem_ball.mp hz
+    have small : ρ ≤ rad i.val/2 := hi.trans (min_le_left _ _)
+    have inside : v ∈ Metric.closedBall (nom i.val) (rad i.val) := Metric.mem_closedBall.mpr
+      ((dist_triangle v (nom z) (nom i.val)).trans (by linarith only [distToMark,distToCenter,small]))
+    obtain ⟨works,onto,bound⟩ := closed i.val v inside
+    refine ⟨works,onto,?_⟩
+    intro scale hscale' t ht a ha
+    exact (bound scale hscale' t ht a ha).trans
+      (mul_le_mul_of_nonneg_left (fee_le i) (inv_nonneg.mpr (zero_le_one.trans ha)))
+
+end RadialCover
+
 /-- Forgetting the smoothness field retains precisely the nominated
 finite family and its common material and operator tolerances. -/
 theorem compact_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
@@ -513,3 +594,4 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStress_schwartz_section_on_tube
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_closedBall_radial_mixedStressRangeSection_bound
+#print axioms CriticalEmbedding.SignedPencils.P04.compact_smooth_native_full_jet_gaussian_sampling_with_radial_section_bound
