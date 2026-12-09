@@ -78,6 +78,36 @@ def FiniteFeedbackQuarticProvider (A : BufferedScalarAtlas ι n M) (B : Physical
     FirstBlockFeedbackHessianAt A B orders c s Fstar r p →
     ∃ fields, PhysicalQuarticComponentSolves A c s hs B.block g Fstar σ r (β r) p (K r) (fee r) fields
 
+/-- The reached operation returns four actual weights with their native prices
+after reading the incoming source, reference rows, and first-block Hessian. -/
+def FiniteFeedbackPricedQuarticProvider (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (K fee : ℕ → Fin 4 → ℝ≥0) (analytic β : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
+    (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
+  let σ := (s : ℝ)*μ
+  let cap := finiteExitCap A B analytic ρ hρ
+  let system := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
+  let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee β
+  ∀ r p, system.Reached record (PhysicalIterationState.first h hp hsmall) r p →
+    system.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+    PhysicalCorrectionOrderAt A c s B.block g Fstar μ L α ρ r (orders r) p →
+    IncomingReferenceRows A B.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
+    FirstBlockFeedbackHessianAt A B orders c s Fstar r p →
+    ∃ W, PricedQuarticWeights A c s hs B.block g Fstar σ r (β r) p (K r) (fee r) W
+
+/-- A component solve yields the prices of its four installed global weights. -/
+theorem FiniteFeedbackQuarticProvider.priced {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {analytic β : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ}
+    {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
+    (solve : FiniteFeedbackQuarticProvider A B orders g Fstar μ c s hs K fee analytic β ρ hρ h hp hsmall L α rowPrice) :
+    FiniteFeedbackPricedQuarticProvider A B orders g Fstar μ c s hs K fee analytic β ρ hρ h hp hsmall L α rowPrice := by
+  intro r p reached standard entry low source rows hessian
+  obtain ⟨selected,components⟩ := solve r p reached standard entry low source rows hessian
+  exact SuccessiveQuarticWeightSolvers.exists_weights
+    (physicalIndividualQuarticSolves_of_components A c s hs B.block g Fstar ((s : ℝ)*μ) r (β r) p
+      (K r) (fee r) components)
+
 /-- Supply the extra Hessian on the reached state to the finite
 component solver. The cap bound here is inherited from the reached
 chain starting at the installed first amplitude. -/
@@ -89,8 +119,12 @@ theorem feedback_component_solves_of_first_hessian {A : BufferedScalarAtlas ι n
     (solve : FiniteFeedbackQuarticProvider A B orders g Fstar μ c s hs K fee analytic β ρ hρ h hp hsmall L α rowPrice) :
     FeedbackSourceComponentSolves A B orders g Fstar μ c s hs K fee analytic β ρ hρ h hp hsmall L α rowPrice := by
   intro r p reached standard entry low source rows
+  have amplitude : p.amplitude ≤ h := reached_weight_amplitude_le_initial (A:=A) (B:=B)
+    (c:=c) (s:=s) (hs:=hs) (g:=g) (Fstar:=Fstar) (μ:=μ) (ρ:=ρ) (hρ:=hρ)
+    (h:=h) (hp:=hp) (hsmall:=hsmall) (analytic:=analytic) (β:=β)
+    (record:=ExecutedQuarticWeights A c s hs B.block g Fstar ((s : ℝ)*μ) K fee β) (r:=r) (p:=p) reached
   exact solve r p reached standard entry low source rows
-    (firstBlockFeedbackHessianAt_of_table reference r p (reached_weight_amplitude_le_initial reached))
+    (firstBlockFeedbackHessianAt_of_table reference r p amplitude)
 
 /-- An actual sequence of recorded component fields. The last clause
 identifies the single map in the critical Euclidean space on which
@@ -115,6 +149,22 @@ def UniformFeedbackPhysicalSeries (A : BufferedScalarAtlas ι n M) (B : Physical
     PrescribedMetricWitness g (fun x ↦ Fstar x + ∑' j, σ •
       (QuarticPacketFamily.ofWeights (fields j)).displacement (Real.sqrt (H.state j).amplitude) x)
 
+private theorem uniformFeedbackPhysicalSeries_of_source {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {analytic β : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ}
+    {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
+    (table : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0))
+    (series : FeedbackExecutedSourceSeries A B orders g Fstar μ c s hs K fee analytic β ρ hρ h hp hsmall L α rowPrice) :
+    UniformFeedbackPhysicalSeries A B orders g Fstar μ c s hs K fee analytic β ρ hρ h hp hsmall L α rowPrice := by
+  obtain ⟨H,fields,stages,moves,witness⟩ := series
+  refine ⟨H,fields,?_,moves,witness⟩
+  intro j
+  obtain ⟨source,rows,weights⟩ := stages j
+  have amplitude := attained_weight_amplitude_le_initial (A:=A) (B:=B) (c:=c) (s:=s) (hs:=hs)
+    (g:=g) (Fstar:=Fstar) (σ:=(s : ℝ)*μ) (ρ:=ρ) (h:=h) (hp:=hp) (hsmall:=hsmall)
+    (β:=β) (cap:=finiteExitCap A B analytic ρ hρ) H j
+  exact ⟨source,rows,firstBlockFeedbackHessianAt_of_table table _ _ amplitude,weights⟩
+
 /-- Choose one future analytic cap and the measured price on this
 installation. Only its own finite component provider is required by
 the execution clause. Its feedback reference is available before and
@@ -135,6 +185,37 @@ def UniformFeedbackContinuation (A : BufferedScalarAtlas ι n M) (B : PhysicalTr
     (FiniteFeedbackQuarticProvider A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice →
       UniformFeedbackPhysicalSeries A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice)
 
+/-- The continuation consumes the priced weights on the reached state and
+returns their physical series, with the same attained tail and source. -/
+def UniformFeedbackPricedContinuation (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+    (orders : ℕ → ℕ) (g : MetricData) (Fstar : M → V) (μ : ℝ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (K fee : ℕ → Fin 4 → ℝ≥0) (initial β : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
+    (ρ : ℝ) (hρ : 0 < ρ) (L α : ℝ) : Prop :=
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+  ∃ (analytic : ℕ → ℝ) (rowPrice : ℝ),
+    (∀ r, 0 < analytic r ∧ analytic r ≤ initial r) ∧ analytic 0 = initial 0 ∧
+    installedQuarticAmplitude A B analytic ρ hρ = h ∧ 0 ≤ rowPrice ∧
+    EndpointReferenceTable A B c s Fstar analytic ρ hρ ∧
+    InstalledReferenceRows A B.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
+    EndpointCorrectionOrderReader A B orders c s hs g Fstar μ L α h analytic ρ hρ ∧
+    FeedbackReferenceTables A c s Fstar (installedQuarticAmplitude A B analytic ρ hρ) (B.block 0).ε (orders 0) ∧
+    (FiniteFeedbackPricedQuarticProvider A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice →
+      UniformFeedbackPhysicalSeries A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice)
+
+/-- The component-solver interface runs on the same analytic tail as the
+priced continuation and retains its reader and measured tables. -/
+theorem UniformFeedbackPricedContinuation.components {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
+    {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
+    (receipt : UniformFeedbackPricedContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α) :
+    UniformFeedbackContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α := by
+  intro h seed
+  obtain ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,hessian,run⟩ := receipt
+  exact ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,hessian,
+    fun solve ↦ run (FiniteFeedbackQuarticProvider.priced solve)⟩
+
 theorem uniformFeedbackContinuation_of_preparation {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
     {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
@@ -148,11 +229,33 @@ theorem uniformFeedbackContinuation_of_preparation {A : BufferedScalarAtlas ι n
   refine ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,
     feedback_reference_preserved_at_initial same table,?_⟩
   intro solve
-  obtain ⟨H,fields,stages,moves,witness⟩ := run (feedback_component_solves_of_first_hessian table solve)
-  refine ⟨H,fields,?_,moves,witness⟩
-  intro j
-  obtain ⟨source,rows,weights⟩ := stages j
-  exact ⟨source,rows,firstBlockFeedbackHessianAt_of_table table _ _ (attained_weight_amplitude_le_initial H j),weights⟩
+  exact uniformFeedbackPhysicalSeries_of_source table (run (feedback_component_solves_of_first_hessian table solve))
+
+/-- Supply all three tables at the actual reached state and execute the
+priced preparation on its own analytic cap and measured row price. -/
+theorem uniformFeedbackPricedContinuation_of_preparation {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
+    {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
+    (prepared : FeedbackPricedSourcePreparation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α)
+    (table : FeedbackReferenceTables A c s Fstar (installedQuarticAmplitude A B initial ρ hρ)
+      (B.block 0).ε (orders 0)) :
+    UniformFeedbackPricedContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α := by
+  intro h seed
+  obtain ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,run⟩ := prepared
+  refine ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,
+    feedback_reference_preserved_at_initial same table,?_⟩
+  intro provide
+  apply uniformFeedbackPhysicalSeries_of_source table
+  apply run
+  intro r p reached standard entry low
+  have amplitude : p.amplitude ≤ h := reached_weight_amplitude_le_initial (A:=A) (B:=B)
+    (c:=c) (s:=s) (hs:=hs) (g:=g) (Fstar:=Fstar) (μ:=μ) (ρ:=ρ) (hρ:=hρ)
+    (h:=h) (hp:=seed.1) (hsmall:=seed.2.1) (analytic:=analytic) (β:=β)
+    (record:=ExecutedQuarticWeights A c s hs B.block g Fstar ((s : ℝ)*μ) K fee β) (r:=r) (p:=p) reached
+  exact provide r p reached standard entry low (reader r p standard amplitude entry low.le)
+    (reference.at_amplitude (r:=r) (p:=p) measured amplitude entry)
+    (firstBlockFeedbackHessianAt_of_table table r p amplitude)
 
 /-- An available family of finite component solvers can be applied to
 the *attained* tail. It receives the chosen analytic cap, measured row
@@ -173,6 +276,33 @@ theorem UniformFeedbackContinuation.execute {A : BufferedScalarAtlas ι n M} {B 
       EndpointCorrectionOrderReader A B orders c s hs g Fstar μ L α h analytic ρ hρ →
       FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0) →
       FiniteFeedbackQuarticProvider A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice) :
+    let h := installedQuarticAmplitude A B initial ρ hρ
+    let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+    ∃ (analytic : ℕ → ℝ) (rowPrice : ℝ), (∀ r, 0 < analytic r ∧ analytic r ≤ initial r) ∧
+      analytic 0 = initial 0 ∧ installedQuarticAmplitude A B analytic ρ hρ = h ∧
+      UniformFeedbackPhysicalSeries A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice := by
+  intro h seed
+  obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,measured,source,hessian,run⟩ := receipt
+  have held : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0) := by
+    rw [← same]
+    exact hessian
+  exact ⟨analytic,rowPrice,caps,atZero,same,run (provide analytic rowPrice caps atZero priced reference measured source held)⟩
+/-- Run the installed continuation with the four weights returned after reading
+the actual reached-state source, incoming rows, and first-block Hessian. -/
+theorem UniformFeedbackPricedContinuation.execute {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
+    {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
+    (receipt : UniformFeedbackPricedContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α)
+    (provide : ∀ (analytic : ℕ → ℝ) (rowPrice : ℝ),
+      (∀ r, 0 < analytic r ∧ analytic r ≤ initial r) → analytic 0 = initial 0 → 0 ≤ rowPrice →
+      let h := installedQuarticAmplitude A B initial ρ hρ
+      let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+      EndpointReferenceTable A B c s Fstar analytic ρ hρ →
+      InstalledReferenceRows A B.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) →
+      EndpointCorrectionOrderReader A B orders c s hs g Fstar μ L α h analytic ρ hρ →
+      FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0) →
+      FiniteFeedbackPricedQuarticProvider A B orders g Fstar μ c s hs K fee analytic β ρ hρ h seed.1 seed.2.1 L α rowPrice) :
     let h := installedQuarticAmplitude A B initial ρ hρ
     let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
     ∃ (analytic : ℕ → ℝ) (rowPrice : ℝ), (∀ r, 0 < analytic r ∧ analytic r ≤ initial r) ∧
@@ -232,6 +362,50 @@ theorem uniformFeedbackContinuation_of_performed_waveform
     (orders 0) step source.initial_smooth source.increment_smooth (a*rFinal) source.amplitude_pos
     source.amplitude_le_one source.initial_jets installed.2.2.1 installed.2.2.2.1
   exact uniformFeedbackContinuation_of_preparation prepared table
+
+/-- The same performed terminal map supplies the entrance, height margins,
+position rows, and first-block Hessian for the priced series. -/
+theorem uniformFeedbackPricedContinuation_of_performed_waveform
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ}
+    {g auxiliary : MetricData} {R : V →L[ℝ] E aDim} {cb db reserve L α firstCap ρ : ℝ} {hρ : 0 < ρ}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {LW αW metricCap weightRad : ℝ}
+    (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) LW αW weightRad)
+    (within : ρ ≤ reserve) (near : ρ ≤ weightRad) (capped : ∀ r, initial r ≤ metricCap)
+    (useSeries : WaveformPricedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee)
+    (quoteSource : FeedbackFiniteSourceQuote A B orders g L α firstCap ρ hρ)
+    (positive : ∀ r, 0 < initial r) (firstSmall : initial 0 ≤ firstCap)
+    (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
+    {q m : ℕ} {C δ shapeTol gainPrice gainTol : ℝ}
+    {hist : Labels → HistoryPrices} {shapeHist : Labels → ShapePrices}
+    {p : Labels → TerminalBackground Ord X} {rFinal a err oldWidth : ℝ} {anchorFee : Labels → ℝ≥0}
+    {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1} {F P : ℕ → M → V}
+    {D : ℕ → Debit} {slope : ℕ → ℝ}
+    {capPos : ∀ r, 0 < finiteExitCap A B initial ρ hρ r}
+    (performed : UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
+      A B.block (finiteExitCap A B initial ρ hρ) ρ hρ capPos g auxiliary R cb db (orders 0+1) q m C δ
+      shapeTol gainPrice gainTol hist shapeHist p rFinal a err oldWidth anchorFee c s hs F P D slope ∧
+      PerformedWaveformSource A F P (m+1) (orders 0+1) s (a*rFinal) (installedQuarticAmplitude A B initial ρ hρ)) :
+    UniformFeedbackPricedContinuation A B orders g (F (m+1)) (a*rFinal) c s hs K fee initial β positive ρ hρ L α := by
+  have prepared := feedback_source_of_uniform_waveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
+    (WaveformPricedEvaluator.recorded useSeries) within quoteSource metric guard near positive capped firstSmall hβ₀ hβ
+    (Nat.le_succ (orders 0)) performed
+  obtain ⟨installed,source⟩ := performed
+  obtain ⟨terminal,height,low,rows,_⟩ := installed
+  have step (i : ℕ) (hi : i < m+1) : F (i+1) = F i + ((s : ℝ)*slope i) • P i := by
+    obtain ⟨I,_,_,differences,applied,_⟩ := height
+    have difference := applied i hi
+    rw [differences] at difference
+    exact (sub_eq_iff_eq_add.mp difference).trans (add_comm _ _)
+  have smooth := installed_maps_smooth F P (m+1) s slope source.initial_smooth source.increment_smooth
+    step (m+1) le_rfl
+  have entered := waveform_weight_entrance_of_terminal metric guard near positive capped (F (m+1)) smooth
+    (a*rFinal) source.amplitude_pos source.amplitude_le_one c s hs capPos terminal low
+  have paid := FeedbackSourcePreparation.with_reachable_prices prepared useSeries within hβ₀ hβ
+    source.amplitude_pos source.amplitude_le_one smooth height entered
+  have table := installed_feedback_reference_of_position_rows A B initial positive ρ hρ c s F P slope (m+1)
+    (orders 0) step source.initial_smooth source.increment_smooth (a*rFinal) source.amplitude_pos
+    source.amplitude_le_one source.initial_jets low rows
+  exact uniformFeedbackPricedContinuation_of_preparation paid table
 
 /-- Recover the continuation from separately supplied installation readings. -/
 theorem uniformFeedbackContinuation_of_installed_waveform
