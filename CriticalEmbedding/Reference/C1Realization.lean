@@ -1196,9 +1196,9 @@ theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [Compac
       (Subsingleton.elim _ _)
   rw [← hl,← hr]
   exact (decideSum (fun z : ↥(T ⁻¹' ({0} : Set ℝ)) ↦ label z.val)
-    (fun z ↦ o ⟨z.val,u₀ z⟩)).trans ((hbalance u₀ u₁ hu₀ hu₁ true).trans
+    (fun z : ↥(T ⁻¹' ({0} : Set ℝ)) ↦ o ⟨z.val,u₀ z⟩)).trans ((hbalance u₀ u₁ hu₀ hu₁ true).trans
       (decideSum (fun z : ↥(T ⁻¹' ({1} : Set ℝ)) ↦ label z.val)
-        (fun z ↦ o ⟨z.val,u₁ z⟩)).symm)
+        (fun z : ↥(T ⁻¹' ({1} : Set ℝ)) ↦ o ⟨z.val,u₁ z⟩)).symm)
 
 /-- In odd dimension every transverse section of the normal bundle of a compact
 immersion has signed count zero on each clopen part, including each component. -/
