@@ -102,6 +102,7 @@ variable {Z Y Z' Y' : Type}
   (mGood : ∀ p∈M.chart.source,p∈G ↔ (M.chart p).2≠0)
   (nGood : ∀ p∈N.chart.source,p∈G ↔ (N.chart p).2≠0)
 
+include comm in
 /-- Comparison of two costalk elements, both constructed from a
 marked coefficient. Neither chart needs to be centered at the point
 of comparison. The two splittings are allowed arbitrary complements. -/
