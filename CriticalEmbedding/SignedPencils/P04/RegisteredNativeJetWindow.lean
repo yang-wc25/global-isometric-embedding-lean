@@ -242,7 +242,7 @@ theorem registered_native_installed_sampling_of_reference_error {pos : 0<n}
   refine ⟨ho,hi,hscale,hconstant,hguard,?_⟩
   intro z hz hgap ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small absorb y v σ hσ a ha
   have hy : y ∈ atMark '' K := ⟨(z:Z),z.property,rfl⟩
-  have h := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual absorb
+  have h := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual
     (observed z.property) F T)
   have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y) ≤ ρ/2 := h.trans (hprice price small)
   have hdist : dist (physicalShapeJetAt (actual ε) y) (nominal z,nominalJet z) ≤ ρ := by
@@ -374,7 +374,7 @@ theorem registered_smooth_native_installed_sampling_of_reference_error {pos : 0<
   refine ⟨ho,hi,hscale,hconstant,hguard,hsmooth,?_⟩
   intro z hz hgap ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small absorb y v σ hσ a ha
   have hy : y ∈ atMark '' K := ⟨(z:Z),z.property,rfl⟩
-  have h := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual absorb
+  have h := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual
     (observed z.property) F T)
   have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y) ≤ ρ/2 := h.trans (hprice price small)
   have hdist : dist (physicalShapeJetAt (actual ε) y) (nominal z,nominalJet z) ≤ ρ := by
@@ -541,7 +541,7 @@ theorem elect_registered_smooth_native_installed_sampling_with_radial_section_bo
     intro i z hz κ hκ J Ω₀ Ω₁ initial history hist hJ Rbudget price hreader hresidual small absorb y point
     have hy : y ∈ atMark '' K := ⟨(z:Z),z.property,rfl⟩
     have physical := (((hreal y hy).2 κ hκ).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price
-      hreader hresidual absorb (observed z.property) F T)
+      hreader hresidual (observed z.property) F T)
     have distJet : dist (physicalShapeJetAt (actual κ) y) (physicalShapeJetAt (anchor u) y) ≤ ρ :=
       (physical.trans (terminal price small)).trans (half_le_self hρ.le)
     change max (dist (actual κ y) (C (u,z))) (dist (fderiv ℝ (actual κ) y) (D (u,z))) ≤ ρ at distJet

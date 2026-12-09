@@ -208,7 +208,7 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
         (a z) (A₁ z) ηcol hηcol.le values derivatives).trans hcolumn
     have hy : y∈atMark '' K := ⟨(z:Z),z.property,rfl⟩
     have physical := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price
-      hreader hresidual absorb (observed z.property) F T)
+      hreader hresidual (observed z.property) F T)
     have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y)≤ρ/2 :=
       physical.trans (hprice price small)
     obtain ⟨hvalue,hjet⟩ := prepaid_jet_component_bounds hphysical hgap
@@ -318,7 +318,7 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
         (a z) (A₁ z) ηcol hηcol.le values derivatives).trans hcolumn
     have hy : y∈atMark '' K := ⟨(z:Z),z.property,rfl⟩
     have physical := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price
-      hreader hresidual absorb (observed z.property) F T)
+      hreader hresidual (observed z.property) F T)
     have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y)≤ρ/2 :=
       physical.trans (hprice price small)
     obtain ⟨hvalue,hjet⟩ := prepaid_jet_component_bounds hphysical hgap
