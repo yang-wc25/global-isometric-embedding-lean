@@ -41,6 +41,51 @@ local instance (priority := 2100) sourceEndpointFormNorm {Z : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] : SeminormedAddCommGroup (ChartForm Z) :=
   inferInstanceAs (SeminormedAddCommGroup (Z →L[ℝ] (Z →L[ℝ] ℝ)))
 
+/-- The native Hessian and higher position derivatives retain the terminal slope.
+The stage ratios and the common price of the divided waveforms determine the
+coefficient before the amplitude, the atlas centers and the installed maps. -/
+theorem installed_reference_jets_at_terminal_slope (A : BufferedScalarAtlas ι n M)
+    (m J : ℕ) (ratio : ℕ → ℝ) (rFinal h B : ℝ) (hr : 0 < rFinal)
+    (hh : 0 ≤ h) (hB : 0 ≤ B) :
+    let price := h/2 + (∑ i ∈ Finset.range m, |ratio i|*B)/rFinal
+    0 ≤ price ∧ ∀ a : ℝ, 0 < a →
+      ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (F P : ℕ → M → V) (slope : ℕ → ℝ),
+      (∀ i < m, slope i = a*ratio i) →
+      (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
+      ContMDiff IM IV ∞ (F 0) → (∀ i < m, ContMDiff IM IV ∞ (P i)) →
+      NativeSourcePositiveJets A (F 0) (a*rFinal) h (J+1) s →
+      (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k ≤ J,
+        ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤ B) →
+      ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 1 ≤ k → k ≤ J →
+        ‖iteratedFDeriv ℝ (k+1) (nativeReferenceMap A c s (F m) j) z‖ ≤ (a*rFinal)*price := by
+  classical
+  intro price
+  have sum_nonneg : 0 ≤ ∑ i ∈ Finset.range m, |ratio i|*B :=
+    Finset.sum_nonneg fun i _ ↦ mul_nonneg (abs_nonneg _) hB
+  refine ⟨add_nonneg (div_nonneg hh (by norm_num)) (div_nonneg sum_nonneg hr.le),?_⟩
+  intro a ha c s F P slope strengths step raw smooth graph stages j z hz k hk order
+  have base := raw_firstArray_jet_share A c s (F 0) raw (a*rFinal) h (mul_pos ha hr)
+    (J+1) graph j z hz k hk (Nat.add_le_add_right order 1) 1 zero_le_one le_rfl
+  have total := installed_firstArray_jet_budget A c s F P slope m step raw smooth j z hz k
+    1 ((h/2)*(a*rFinal)) zero_le_one (fun _ ↦ B)
+    (by simpa only [one_pow] using base)
+    (fun i hi ↦ by simpa only [one_mul] using stages i hi j z hz k order)
+  have sum_eq : (∑ i ∈ Finset.range m, |slope i|*B) =
+      a*(∑ i ∈ Finset.range m, |ratio i|*B) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [strengths i (Finset.mem_range.mp hi),abs_mul,abs_of_pos ha,mul_assoc]
+  calc
+    _ ≤ (h/2)*(a*rFinal) + ∑ i ∈ Finset.range m, |slope i|*B := by
+      simpa only [one_mul,norm_iteratedFDeriv_fderiv] using total
+    _ = (a*rFinal)*price := by
+      dsimp only [price]
+      rw [sum_eq]
+      field_simp [hr.ne'] <;> ring
+
+#print axioms installed_reference_jets_at_terminal_slope
+
 /-- Reuse the source block itself for the actual transfer. No second
 block election changes its partition prices, moments or first amplitude. -/
 def PhysicalTransferBlocks.of_correction_source (A : BufferedScalarAtlas ι n M)
