@@ -205,10 +205,13 @@ private theorem liftedGood_iff (y : Slo) (p : Intr y) :
       ∀ k,Surjective (fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 e.fourier p.1 p.2 k) := by
   have B (i) : ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator ((liftY y p).1 i))).toLinearMap =
       energyColumnEquiv.symm (p.1 i) := by
-    have eq := congrArg (fun a : EnergyColumnSpace (Nrm y.1) => (energyColumnOperator a).toLinearMap)
-      (normal_columns_read_back (Nrm y.1) (p.1 i))
-    rw [changeColumns_operator] at eq
-    exact eq
+    calc
+      _ = (energyColumnOperator (changeColumns (Nrm y.1).orthogonalProjectionOnto
+          ((liftY y p).1 i))).toLinearMap :=
+        congrArg ContinuousLinearMap.toLinearMap
+          (changeColumns_operator (Nrm y.1).orthogonalProjectionOnto ((liftY y p).1 i)).symm
+      _ = _ := congrArg (fun a : EnergyColumnSpace (Nrm y.1) => (energyColumnOperator a).toLinearMap)
+        (normal_columns_read_back (Nrm y.1) (p.1 i))
   have U : (fun j => compressPoly «D» y.1 ((liftY y p).2 j))=p.2 := funext fun j => compress_liftPoly «D» y.1 (p.2 j)
   change ((∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Amb)).symm (changeColumns (Nrm y.1).subtypeL (p.1 i))).range) ∧
     ∀ k,Surjective (indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f)
@@ -232,7 +235,10 @@ def materialGoodCoordinates (y : Slo) : Sect y ≃ₜ IntGood y := by
     right_inv := ?_
     continuous_toFun := ?_
     continuous_invFun := ?_}
-  · exact (liftedGood_iff (e := e) y (r p)).mp ((lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p).symm ▸ p.property.2.2)
+  · apply (liftedGood_iff (e := e) y (r p)).mp
+    change liftY y (readY y p.val) ∈ Good y
+    rw [lift_read (e := e) («λ₀» := «λ₀») (R := R) (hR := hR) y p]
+    exact p.property.2.2
   · let u := forget q
     refine ⟨fun i => ⟨?_,(normal_column_norm (Nrm y.1) (u.1 i)).trans (q.val.1.property i)⟩,?_,?_⟩
     · change projectColumns (Nrm y.1).starProjection (changeColumns (Nrm y.1).subtypeL (u.1 i))=_

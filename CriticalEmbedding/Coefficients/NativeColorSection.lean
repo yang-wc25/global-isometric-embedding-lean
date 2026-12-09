@@ -140,7 +140,8 @@ theorem material_section_of_face_fillings (ord : lo≤hi) (O : Set (Slab×X)) (o
     obtain ⟨a,ha,hy⟩ := mem_iUnion₂.mp (covers (mem_univ y))
     let key : H := ⟨a,ha⟩
     exact ⟨enum.symm key,by simpa only [U,Equiv.apply_symm_apply] using hy⟩
-  obtain ⟨W,cW,nW,one,sub,unique⟩ := ColorRefinement.material_slab_colored_weights ord U (fun i => vo _) all
+  obtain ⟨W,cW,nW,one,sub,unique⟩ :=
+    ColorRefinement.material_slab_colored_weights (n := n) ord U (fun i => vo _) all
   let anchor (s : UpperSite H.card (n+2)) := (enum (upperSiteLabel s)).val
   let l (s : UpperSite H.card (n+2)) := pick (upperSiteColor s) (anchor s)
   apply section_of_weights A l (fun s => (info _ _).1) W cW nW one
