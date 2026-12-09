@@ -2511,6 +2511,293 @@ theorem markedReceiverRow_carrier_lowered_jets
 
 end LoweredCarrier
 
+section NativeMarkedSum
+
+open PrimaryGaussianTransport SignedPencils.P04 NewBatch06 Matrix MvPolynomial
+
+def primaryQuadrature (im : Bool) : ℂ →L[ℝ] ℝ := if im then Complex.imCLM else Complex.reCLM
+
+/-- One real product in the original complex carrier and marked coefficient. -/
+def nativeMarkedProductTerm (coefficient : Fin (criticalDim n) → X → ℂ) (kernel : X → ℂ)
+    (mass : ℝ) (Q : ℕ) (z : X) (carrierIm rowIm : Bool) (x : X) : Y :=
+  let row := fun y => (WithLp.toLp 2 (fun a => primaryQuadrature rowIm (coefficient a y)) : Y)
+  mass • (primaryQuadrature carrierIm (kernel x) • (row x-frechetTaylor row Q z (x-z)))
+
+private theorem nativeMarkedProductTerm_coordinate (coefficient : Fin (criticalDim n) → X → ℂ)
+    (kernel : X → ℂ) (mass : ℝ) (Q : ℕ) (z x : X) (smooth : ∀ a, ContDiffAt ℝ ∞ (coefficient a) z)
+    (ci ri : Bool) (a : Fin (criticalDim n)) :
+    nativeMarkedProductTerm coefficient kernel mass Q z ci ri x a =
+      mass*(primaryQuadrature ci (kernel x)*primaryQuadrature ri
+        (coefficient a x-frechetTaylor (coefficient a) Q z (x-z))) := by
+  let read := primaryQuadrature ri
+  let row := fun y => (WithLp.toLp 2 (fun h => read (coefficient h y)) : Y)
+  let proj : Y →L[ℝ] ℝ := EuclideanSpace.proj a
+  have sr : ContDiffAt ℝ ∞ row z :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (criticalDim n) => ℝ)).symm.contDiff.contDiffAt.comp z
+      (contDiffAt_pi.mpr (fun h => read.contDiff.contDiffAt.comp z (smooth h)))
+  have readTaylor : proj (frechetTaylor row Q z (x-z)) = read (frechetTaylor (coefficient a) Q z (x-z)) := by
+    rw [primaryTaylor_map proj row Q z (x-z) sr,primaryTaylor_map read (coefficient a) Q z (x-z) (smooth a)]
+      <;> rfl
+  change proj (mass • (primaryQuadrature ci (kernel x) • (row x-frechetTaylor row Q z (x-z)))) = _
+  rw [map_smul,map_smul,map_sub,readTaylor,map_sub] <;> rfl
+
+/-- Expand the signed position error at the material key that produced the
+node. Both quadratures contain the same finite columns, Taylor order, masses,
+carrier and center. No other Gaussian menu occurs in this identity. -/
+theorem nativeTaylor_material_error_expansion
+    {Z S τ ι : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ] [Fintype ι] {k : ℕ}
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ : ℝ)
+    (G : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ X)
+    (fs : List (Z → Fin n → MvPolynomial (Fin n) ℂ)) (D Q : ℕ) {K Ω : Set Z}
+    (T : NativeMaterialBuffer K Ω) (z : Z → X) (buf weight : Z → ℝ)
+    (p : Z) (hp : p ∈ K) (hs : (H p).transpose = H p) (pd : (phaseImaginaryWeight (H p)).PosDef)
+    (bp : 0 < buf p) (d ρ : Pos) (vs : List (Fin n → MvPolynomial (Fin n) ℂ))
+    (same : fs.map (fun f => f p) = normalizeHistory (buf p:ℂ) vs)
+    (degree : ∀ u : Fin vs.length, ∀ i, (vs.get u i).totalDegree ≤ D)
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (i : ι) :
+    let U := Fin fs.length × Fin 3
+    let rows := fun (u : Fin fs.length × Fin 3) a =>
+      markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2
+    let cap := n*(D+1)
+    let Bx := Fin n → Fin (cap+1)
+    let grade := fun u : Fin fs.length × Fin 3 => positiveGrade fs u.1
+    let shift := fun u : Fin fs.length × Fin 3 => u.2.val
+    let h := (d:ℝ)/buf p
+    let mark := globalNativeTaylorMark Q cap T rows z grade buf weight ξ H
+    let coefficient := fun (u : U) (b : Bx) a x => (rows u a (p,x)).coeff (boundedMomentExponent cap b)
+    (∀ u b a, ContDiffAt ℝ ∞ (coefficient u b a) (z p)) →
+    ∀ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot U n cap Q))) (ℝ × Z) n,
+      A.mark=mark → A.coordinate=frozenCoordinate → A.grade=nativeSlotGrade (n:=n) cap Q shift →
+      A.powers=nativeSlotPowers (J:=U) cap Q →
+      ∀ target : primaryCutoffBody (fun y => A.cutoff ((ρ:ℝ) • y)) (z p) d ⊆ (site.chart i).target,
+      ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => A.cutoff ((ρ:ℝ) • y)) (z p) d ⊆ site.window i,
+      let B := (A.material site i (h,p) (z p) d ρ target window).spatialSite
+      let off := primaryOffset (z p) d
+      let θ := fun x => A.cutoff ((ρ:ℝ) • off x)
+      let V := fun im => reconstructedPosition j μ G
+        (covectorChannel im (pulledPrimary (H p) hs pd (ξ p) (z p) d vs)) frame strength
+      let mass := fun u : U => (d:ℝ)^2*(h^grade u*(d:ℝ)^shift u)
+      let kernel := fun (b : Bx) x => primaryCarrier (H p) (ξ p) (z p) d x *
+        primaryTaylor_cutMonomial A.cutoff (fun i => (b i).val) ((ρ:ℝ),off x)
+      let term := fun u b => nativeMarkedProductTerm (coefficient u b) (kernel b) (mass u) Q (z p)
+      ∀ im : Bool, (if im then B.localImag else B.localReal) - (fun x => θ x • V im x) =
+        fun x => -(∑ u : U, ∑ b : Bx, if im then term u b false true x + term u b true false x
+          else term u b false false x - term u b true true x) := by
+  classical
+  intro U rows cap Bx grade shift h mark coefficient reg A markEq coord gradeEq powersEq target window
+    B off θ V mass kernel term im
+  have atP {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : Z → E) :
+      T.extend f p=f p := (T.extend_germ f (T.includes hp)).eq_of_nhds
+  have freq : (A.mark (h,p)).frequency=ξ p := by rw [markEq]; exact atP ξ
+  have damp (v : X) : (A.mark (h,p)).damping v v=(primaryHessian (H p) v v).im := by
+    rw [markEq]
+    change T.extend (materialHessianPart H Complex.imCLM) p v v=_
+    rw [atP]; rfl
+  have chirp (v : X) : (A.mark (h,p)).chirp v v=(primaryHessian (H p) v v).re := by
+    rw [markEq]
+    change T.extend (materialHessianPart H Complex.reCLM) p v v=_
+    rw [atP]; rfl
+  have read := material_column_physical_read basis j μ G frame strength H ξ fs vs p hs pd D
+    (buf p) d bp d.property (z p) same degree
+  funext x
+  ext a
+  let Y₀ := off x
+  let P := primaryCarrier (H p) (ξ p) (z p) d x
+  let amp := receiverAmplitude grade shift d h (fun u a x => rows u a (p,x)) a
+  let frozen := complexMarkReading (mark (h,p)) (nativeSlotGrade (n:=n) cap Q shift)
+    (nativeSlotPowers (J:=U) cap Q) Y₀ a
+  let E (u : U) (b : Bx) := coefficient u b a x-frechetTaylor (coefficient u b a) Q (z p) (x-z p)
+  let C (u : U) (b : Bx) := (mass u:ℂ)*kernel b x*E u b
+  have pack : (d:ℂ)^2*P*(θ x:ℂ)*(amp (x,Y₀)-frozen) = ∑ u : U, ∑ b : Bx, C u b := by
+    have forward := (nativeTaylorMark_forward Q cap T rows z grade shift buf weight ξ H p
+      (T.includes hp) h Y₀ a).2.2.2.2.2
+    change frozen = _ at forward
+    rw [show h*buf p=(d:ℝ) from div_mul_cancel₀ _ bp.ne'] at forward
+    have travel : (d:ℝ) • Y₀=x-z p := by simp [Y₀,off,primaryOffset,smul_smul,d.property.ne']
+    rw [forward]
+    simp only [amp,receiverAmplitude,←Finset.sum_sub_distrib,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro u _
+    rw [eval_physical_box cap _ (show (rows u a (p,x)).totalDegree ≤ cap from rebasePolynomial_degree ..),
+      frozenRead_eq_taylor,travel]
+    simp only [Finset.mul_sum,←Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro b _
+    simp only [C,E,coefficient,kernel,P,θ,primaryTaylor_cutMonomial,mass,Complex.ofReal_mul,Complex.ofReal_pow]
+    ring
+  have node := growingPrimary_material_native_pair A site i (h,p) (z p) d ρ target window coord
+    (H p) damp chirp x a
+  rw [freq,markEq,gradeEq,powersEq] at node
+  change (B.localReal x a:ℂ)+Complex.I*(B.localImag x a:ℂ) = (d:ℂ)^2*P*(θ x:ℂ)*frozen at node
+  have both : (V false x a:ℂ)+Complex.I*(V true x a:ℂ)=(d:ℂ)^2*P*amp (x,Y₀) := by
+    rw [show V false x a=_ from read false a x,show V true x a=_ from read true a x]
+    rw [mul_comm Complex.I,Complex.re_add_im]
+  have combined : ((B.localReal x a-θ x*V false x a:ℝ):ℂ)+
+      Complex.I*((B.localImag x a-θ x*V true x a:ℝ):ℂ) = -(∑ u : U, ∑ b : Bx, C u b) := by
+    calc
+      _ = ((B.localReal x a:ℂ)+Complex.I*(B.localImag x a:ℂ))-
+        (θ x:ℂ)*((V false x a:ℂ)+Complex.I*(V true x a:ℂ)) := by push_cast; ring
+      _ = _ := by rw [node,both,←pack]; ring
+  let pr : Y →L[ℝ] ℝ := EuclideanSpace.proj a
+  have entry (u : U) (b : Bx) (ci ri : Bool) :
+      pr (term u b ci ri x) = mass u*(primaryQuadrature ci (kernel b x)*primaryQuadrature ri (E u b)) :=
+    nativeMarkedProductTerm_coordinate _ _ _ _ _ _ (reg u b) _ _ _
+  cases im
+  · change B.localReal x a-θ x*V false x a = pr (-(∑ u : U, ∑ b : Bx, _))
+    rw [map_neg,map_sum]
+    simp only [map_sum,map_sub,entry,primaryQuadrature,Bool.false_eq_true,if_false,if_true]
+    have q := congrArg Complex.re combined
+    simp only [Complex.add_re,Complex.mul_re,Complex.I_re,Complex.I_im,Complex.ofReal_re,Complex.ofReal_im,
+      zero_mul,mul_zero,sub_zero,zero_sub,neg_zero,add_zero,Complex.neg_re] at q
+    rw [q]
+    congr 1
+    simp [C,Complex.mul_re,Complex.mul_im,Finset.mul_sum,mul_sub,mul_assoc]
+  · change B.localImag x a-θ x*V true x a = pr (-(∑ u : U, ∑ b : Bx, _))
+    rw [map_neg,map_sum]
+    simp only [map_sum,map_add,entry,primaryQuadrature,Bool.false_eq_true,if_false,if_true]
+    have q := congrArg Complex.im combined
+    simp only [Complex.add_im,Complex.mul_im,Complex.I_re,Complex.I_im,Complex.ofReal_im,Complex.ofReal_re,
+      zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,Complex.neg_im] at q
+    rw [q]
+    congr 1
+    simp [C,Complex.mul_re,Complex.mul_im,Finset.mul_sum,mul_add,mul_assoc]
+
+private theorem nativeMarked_quadrature_sum {U B : Type*} [Fintype U] [Fintype B]
+    (G : X → Y) (term : U → B → Bool → Bool → X → Y) (field : Bool → X → Y)
+    (same : ∀ im, field im=fun x => -(∑ u : U, ∑ b : B, if im then
+      term u b false true x+term u b true false x else term u b false false x-term u b true true x))
+    (J : ℕ) (v : Pos) (O Z : Set X) (op : IsOpen O) (inside : Z ⊆ O)
+    (P L : U → B → ℝ) (parts : ∀ u b ci ri, ForcingJet J v O Z (term u b ci ri) (P u b) ∧
+      ForcingJet J v O Z (primaryLowered G (term u b ci ri)) (L u b)) :
+    ∀ im, ForcingJet J v O Z (field im) (∑ u : U, ∑ b : B, (P u b+P u b)) ∧
+      ForcingJet J v O Z (primaryLowered G (field im)) (∑ u : U, ∑ b : B, (L u b+L u b)) := by
+  classical
+  intro im
+  have assemble {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      (t : U → B → Bool → Bool → X → V) (c : U → B → ℝ)
+      (data : ∀ u b i j, ForcingJet J v O Z (t u b i j) (c u b)) :
+      ForcingJet J v O Z (fun x => -(∑ u : U, ∑ b : B, if im then
+        t u b false true x+t u b true false x else t u b false false x-t u b true true x))
+        (∑ u : U, ∑ b : B, c u b+c u b) := by
+    apply ForcingJet.neg op inside
+    apply ForcingJet.sum op inside Finset.univ
+    intro u _
+    apply ForcingJet.sum op inside Finset.univ
+    intro b _
+    cases im
+    · exact ForcingJet.sub op inside (data u b false false) (data u b true true)
+    · exact ForcingJet.add op inside (data u b false true) (data u b true false)
+  rw [same im]
+  refine ⟨assemble term P (fun u b i j => (parts u b i j).1),?_⟩
+  apply ForcingJet.congr op inside
+    (assemble (fun u b i j => primaryLowered G (term u b i j)) L (fun u b i j => (parts u b i j).2))
+  intro x _
+  cases im <;> simp [primaryLowered,map_sum]
+
+/-- Charge the finite marked expansion at both readouts of the very same
+installed node. The kernel purchase is shared across all columns. Only the
+coefficient and Hessian prices on actual live segments enter the Taylor part. -/
+theorem nativeTaylor_material_error_jets
+    {Z S τ ι : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ] [Fintype ι] {k : ℕ}
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ : ℝ) (hm : 0<μ)
+    (G : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ X)
+    (fs : List (Z → Fin n → MvPolynomial (Fin n) ℂ)) (D Q : ℕ) {K Ω : Set Z}
+    (T : NativeMaterialBuffer K Ω) (z : Z → X) (buf weight : Z → ℝ)
+    (p : Z) (hp : p ∈ K) (hs : (H p).transpose = H p) (pd : (phaseImaginaryWeight (H p)).PosDef)
+    (b d ρ v : Pos) (wb : buf p=(b:ℝ)) (db : (d:ℝ)≤b) (b1 : (b:ℝ)≤1) (vd : (v:ℝ)≤d)
+    (vs : List (Fin n → MvPolynomial (Fin n) ℂ)) (same : fs.map (fun f => f p)=normalizeHistory (buf p:ℂ) vs)
+    (degree : ∀ u : Fin vs.length, ∀ a, (vs.get u a).totalDegree ≤ D) (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M)
+    (i : ι) (J : ℕ) (order : J≤Q) (O Z₀ : Set X) (op : IsOpen O) (inside : Z₀⊆O)
+    (center : z p ∈ O) (sg : ContDiffOn ℝ ∞ G O) (inj : ∀ x ∈ O, Injective (fderiv ℝ G x))
+    (normal : ∀ x ∈ O, ∀ a, frame x (strength x a) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ) :
+    let U := Fin fs.length × Fin 3
+    let cap := n*(D+1)
+    let Bx := Fin n → Fin (cap+1)
+    let rows := fun (u : Fin fs.length × Fin 3) a => markedReceiverRow basis j μ G frame strength H ξ (fs.get u.1) D a u.2
+    let grade := fun u : Fin fs.length × Fin 3 => positiveGrade fs u.1
+    let shift := fun u : Fin fs.length × Fin 3 => u.2.val
+    let h := (d:ℝ)/buf p
+    let mark := globalNativeTaylorMark Q cap T rows z grade buf weight ξ H
+    let coeff := fun (u : U) (t : Bx) a y => (rows u a (p,y)).coeff (boundedMomentExponent cap t)
+    let row := fun u t ri y => (WithLp.toLp 2 (fun a => primaryQuadrature ri (coeff u t a y)) : Y)
+    (∀ u t a, ContDiffOn ℝ ∞ (coeff u t a) O) →
+    ∀ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot U n cap Q))) (ℝ × Z) n,
+      A.mark=mark → A.coordinate=frozenCoordinate → A.grade=nativeSlotGrade (n:=n) cap Q shift →
+      A.powers=nativeSlotPowers (J:=U) cap Q →
+      ∀ target : primaryCutoffBody (fun y => A.cutoff ((ρ:ℝ) • y)) (z p) d ⊆ (site.chart i).target,
+      ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => A.cutoff ((ρ:ℝ) • y)) (z p) d ⊆ site.window i,
+      let B := (A.material site i (h,p) (z p) d ρ target window).spatialSite
+      let off := primaryOffset (z p) d
+      let θ := fun x => A.cutoff ((ρ:ℝ) • off x)
+      let V := fun im => reconstructedPosition j μ G
+        (covectorChannel im (pulledPrimary (H p) hs pd (ξ p) (z p) d vs)) frame strength
+      let err := fun im => (if im then B.localImag else B.localReal) - (fun y => θ y • V im y)
+      let mass := fun u : U => (d:ℝ)^2*(h^grade u*(d:ℝ)^shift u)
+      let kernel := fun (t : Bx) x => primaryCarrier (H p) (ξ p) (z p) d x *
+        primaryTaylor_cutMonomial A.cutoff (fun a => (t a).val) ((ρ:ℝ),off x)
+      ∀ (A₀ : Bx → ℝ) (W : U → Bx → ℝ) (P : ℝ), (∀ t,0≤A₀ t) → (∀ u t,0≤W u t) → 0≤P →
+      (∀ t x, x ∈ Z₀ → ForcingJet J v univ {x} (kernel t) (A₀ t/(1+‖off x‖)^(Q+2))) →
+      (∀ x ∈ Z₀, (ρ:ℝ) • off x ∈ tsupport A.cutoff → segment ℝ (z p) x⊆O ∧
+        (∀ y ∈ segment ℝ (z p) x, ∀ k≤Q, (b:ℝ)^k*‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian G) y‖≤P) ∧
+        ∀ u t ri, WeightedJetBound (Q+1) b (segment ℝ (z p) x) (row u t ri) (W u t)) →
+      let cost := (∑ u : U, ∑ t : Bx, 2*mass u*((2:ℝ)^J*A₀ t*W u t))*h^(Q+1)
+      ∀ im, ForcingJet J v O Z₀ (err im) cost ∧
+        ForcingJet J v O Z₀ (primaryLowered G (err im)) (μ*((2^(Q+1)+2^Q)*P*cost)) := by
+  classical
+  intro U cap Bx rows grade shift h mark coeff row regular A mEq coord gEq pEq target window
+    B off θ V err mass kernel A₀ W P hA hW hP carrier table cost
+  have bp : 0<buf p := by rw [wb]; exact b.property
+  let term (u : U) (t : Bx) := nativeMarkedProductTerm (coeff u t) (kernel t) (mass u) Q (z p)
+  have expansion := nativeTaylor_material_error_expansion basis j μ G frame strength H ξ fs D Q T z buf weight
+    p hp hs pd bp d ρ vs same degree site i (fun u t a => (regular u t a).contDiffAt (op.mem_nhds center))
+    A mEq coord gEq pEq target window
+  let C (u : U) (t : Bx) := mass u*((2:ℝ)^J*A₀ t*(W u t*h^(Q+1)))
+  let L (u : U) (t : Bx) := mass u*((2:ℝ)^J*A₀ t*((2^(Q+1)+2^Q)*(μ*P)*(W u t*h^(Q+1))))
+  have parts (u : U) (t : Bx) (ci ri : Bool) :
+      ForcingJet J v O Z₀ (term u t ci ri) (C u t) ∧ ForcingJet J v O Z₀ (primaryLowered G (term u t ci ri)) (L u t) := by
+    have sr : ContDiffOn ℝ ∞ (row u t ri) O :=
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (criticalDim n) => ℝ)).symm.contDiff.comp_contDiffOn
+        (contDiffOn_pi.mpr (fun a => (primaryQuadrature ri).contDiff.comp_contDiffOn (regular u t a)))
+    have contract : ‖primaryQuadrature ci‖ ≤ 1 := by
+      apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+      intro t
+      rw [one_mul]
+      cases ci
+      · exact Complex.abs_re_le_norm t
+      · exact Complex.abs_im_le_norm t
+    have hm₀ : 0≤mass u := by dsimp [mass,h]; positivity
+    have f := markedReceiverRow_carrier_lowered_jets basis j μ hm G frame strength H ξ (fs.get u.1) D p u.2
+      (boundedMomentExponent cap t) (primaryQuadrature ri) (primaryQuadrature ci) contract b d v db b1 vd
+      Q J order (z p) O Z₀ op inside sg inj normal A.cutoff A.compactCutoff A.smoothCutoff ρ
+      (mass u) hm₀ (A₀ t) P (W u t) (hA t) hP (hW u t) sr
+      (fun x hx => by simpa [boundedMomentExponent,kernel,off] using carrier t x hx)
+      (fun x hx live => ⟨(table x hx live).1,(table x hx live).2.2 u t ri,(table x hx live).2.1⟩)
+    simpa only [term,nativeMarkedProductTerm,C,L,h,wb,boundedMomentExponent] using f
+  have jets := nativeMarked_quadrature_sum G term err expansion J v O Z₀ op inside C L parts
+  have cp : (∑ u : U, ∑ t : Bx, C u t+C u t)=cost := by
+    simp only [cost,Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro u _
+    apply Finset.sum_congr rfl
+    intro t _
+    dsimp only [C]
+    ring
+  have lp : (∑ u : U, ∑ t : Bx, L u t+L u t)=μ*((2^(Q+1)+2^Q)*P*cost) := by
+    simp only [cost,Finset.sum_mul,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro u _
+    apply Finset.sum_congr rfl
+    intro t _
+    dsimp only [L]
+    ring
+  simpa only [cp,lp] using jets
+
+end NativeMarkedSum
+
 /-- The actual frozen node is projected in the native coordinates of its
 forward node. Only the lowered Taylor error loses a wavelength. The undifferentiated
 position pairs with the divided Hessian of the same reference. The annular
