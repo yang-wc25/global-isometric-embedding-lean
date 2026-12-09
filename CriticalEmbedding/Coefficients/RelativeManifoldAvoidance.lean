@@ -132,8 +132,11 @@ theorem supported_chart_avoidance {b : ℕ} (K : Set X) (S : Set Y) (closed : Is
       rw [held _ _ (nearB (show y∈pin from hx))]
       exact e.left_inv (hin y)
     · exact dif_neg mem
-  refine ⟨last,⟨{ toContinuousMap := ⟨run,cRun⟩,map_zero_left := atZero,
-    map_one_left := fun _ => rfl,prop' := onB }⟩,?_,?_⟩
+  refine ⟨last,⟨{
+    toContinuousMap := ⟨run,cRun⟩
+    map_zero_left := atZero
+    map_one_left := fun _ => rfl
+    prop' := onB }⟩,?_,?_⟩
   · intro x
     by_cases h : x.val∈L
     · let y : L := ⟨x.val,h⟩
