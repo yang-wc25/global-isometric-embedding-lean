@@ -2,6 +2,7 @@ import CriticalEmbedding.Convergence.PhysicalRunMetricSeries
 import CriticalEmbedding.Convergence.PhysicalGuardedEndpoint
 import CriticalEmbedding.Endpoint.FiniteInstallationAssembly
 import CriticalEmbedding.Endpoint.InstalledHeight
+import CriticalEmbedding.Reference.CriticalSeed
 import GlobalEmbedding.Offline.ChartSeriesLimit
 
 /-! All-order convergence and remaining height margins on a specified
@@ -745,6 +746,49 @@ theorem exists_priced_native_installation_guarded_quartic_run_with_metric {a : �
   obtain ⟨s,scap,hs,atCenter⟩ := scales cap hcap
   exact ⟨s,scap,hs,fun c ↦ atCenter c (observe c s hs)⟩
 
+/-- Construct a short embedding in the critical target with a fixed vertical
+height. Both maps have injective differentials and the fixed readout of the
+embedding agrees with that height at every point. -/
+theorem exists_short_critical_seed_with_height (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    ∃ (seed : M → Y) (height : M → E ((n-2)*(n-1)/2)),
+      Reference.criticalHeightReadout n hn ∘ seed = height ∧
+      ContMDiff IM IY ∞ seed ∧ Topology.IsClosedEmbedding seed ∧
+      (∀ x, Function.Injective (mfderiv IM IY seed x)) ∧
+      (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
+      ContMDiff IM 𝓘(ℝ,E ((n-2)*(n-1)/2)) ∞ height ∧ Function.Injective height ∧
+      ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E ((n-2)*(n-1)/2)) height x) := by
+  let project := Reference.criticalHeightReadout n hn
+  obtain ⟨b,hb,embed,rank⟩ := Reference.heightExists_of_compact (n := n) (M := M)
+  obtain ⟨t,ht,scaledSmooth,scaledRank,short⟩ := Reference.exists_scaled_short_immersion g b hb rank
+  let scaled : M → E (2*n+1) := fun x ↦ t • b x
+  let vertical := Reference.verticalHeightInclusion (Reference.Phase1Check.reference_inventory n hn).2.2.1
+  let ambient := (Reference.criticalGraphCoordinates n hn).toLinearIsometry.comp
+    ((Reference.graphRight (2*n-1) ((n-2)*(n-1)/2)).comp vertical)
+  let seed := ambient ∘ scaled
+  let height := vertical ∘ scaled
+  have inject : Function.Injective scaled := fun x y h ↦ embed.injective ((smul_right_inj ht.ne').mp h)
+  have smoothSeed : ContMDiff IM 𝓘(ℝ,Y) ∞ seed :=
+    ambient.toContinuousLinearMap.contMDiff.comp scaledSmooth
+  have smoothHeight : ContMDiff IM 𝓘(ℝ,E ((n-2)*(n-1)/2)) ∞ height :=
+    vertical.toContinuousLinearMap.contMDiff.comp scaledSmooth
+  have heightRank (x : M) : Function.Injective (mfderiv IM 𝓘(ℝ,E ((n-2)*(n-1)/2)) height x) :=
+    Reference.injective_mfderiv_linear_isometry vertical (scaledSmooth.mdifferentiableAt (by simp)) (scaledRank x)
+  have seedRank (x : M) : Function.Injective (mfderiv IM 𝓘(ℝ,Y) seed x) :=
+    Reference.injective_mfderiv_linear_isometry ambient (scaledSmooth.mdifferentiableAt (by simp)) (scaledRank x)
+  have reserve (x : M) (v : TangentSpace IM x) :
+      (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v := by
+    change (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) (ambient ∘ scaled) x v v
+    rw [Reference.inducedMetric_linear_isometry ambient (scaledSmooth.mdifferentiableAt (by simp))]
+    exact short x v
+  have read : project ∘ seed = height := by
+    funext x
+    change Reference.criticalHeightReadout n hn (Reference.criticalGraphCoordinates n hn
+      (Reference.graphRight (2*n-1) ((n-2)*(n-1)/2) (vertical (scaled x)))) = vertical (scaled x)
+    simp [Reference.criticalHeightReadout]
+  exact ⟨seed,height,read,smoothSeed,smoothSeed.continuous.isClosedEmbedding (ambient.injective.comp inject),
+    seedRank,reserve,smoothHeight,vertical.injective.comp inject,heightRank⟩
+
+#print axioms exists_short_critical_seed_with_height
 #print axioms physicalRunTail_le_dyadic
 #print axioms physical_chart_prefix_series
 #print axioms physicalRunConvergence_of_physical_run
