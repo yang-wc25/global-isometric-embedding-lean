@@ -152,13 +152,15 @@ theorem NativeMainlineWindow.choose_mixed_kernel (seed : UnitReferenceSeed (E :=
       InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
       KernelTransport.ActualKernelComparison b metric D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε := by
   have basic := NativeMainlineWindow.basic D raw z m ρ sf θ d ds b metric lo hi δ C code full
-  obtain ⟨am,_,ham,_,mixed⟩ := NativeBasicRankWindow.mixed_angular_kernel_frame D raw z sf ds b m ρ θ d
-    metric lo hi δ C code seed hn hf hsf hds hd basic
+  have held := NativeBasicRankWindow.exact_held D raw z m ρ sf θ d ds b metric lo hi δ C code basic
+  obtain ⟨ak,hak,kernels⟩ := KernelTransport.original_kernel_comparison b metric D raw z m ρ θ d ds δ C code
+    (lo := lo) (hi := hi) sf (by omega : 4 ≤ n) hf hd held
   obtain ⟨ε,hε,κ,hκ,geometry,marks⟩ := NativeMainlineWindow.choose D raw z m ρ sf θ d ds b
-    metric lo hi δ C code full (min upper am) (lt_min hu ham)
-  have hm : ε ∈ Ioc 0 am := ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩
-  obtain ⟨_,frame,kernel,_⟩ := mixed ε hm
-  exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,marks,frame,kernel⟩
+    metric lo hi δ C code full (min upper ak) (lt_min hu hak)
+  have hk : ε ∈ Ioc 0 ak := ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩
+  have frame := NativeOptionalFramesOn.mixed D raw z sf ds b m ρ θ d metric lo hi δ C code
+    seed ε κ geometry.2.1
+  exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,marks,frame,kernels ε hk⟩
 
 def NativeMixedAngularFiber (seed : UnitReferenceSeed (E := E) f) (Cdrop : ℕ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
