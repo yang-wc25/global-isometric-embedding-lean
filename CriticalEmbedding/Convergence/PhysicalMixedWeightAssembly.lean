@@ -186,6 +186,9 @@ private abbrev mixedWordFormSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →
 
 attribute [local instance 2300] mixedWordFormSeminorm
 
+set_option pp.sorrySource true
+
+set_option trace.addDecl true in
 /-- All raw inputs in the window that are read by the mixed inverse. The
 source norm is the full dual norm on its actual sampling set. -/
 structure MixedIntegerWord.Raw (D : Word) (e : OpenPartialHomeomorph M X) (Fᵣ : M → Y)
@@ -231,6 +234,8 @@ structure MixedIntegerWord.Raw (D : Word) (e : OpenPartialHomeomorph M X) (Fᵣ 
   frameJet : ∀ i ≤ N, ∀ x ∈ D.samples, (Real.sqrt (h^D.exponent))^i*‖iteratedFDeriv ℝ i D.frame x‖ ≤ F₀ ∧
     (Real.sqrt (h^D.exponent))^i*‖iteratedFDeriv ℝ i D.strength x‖ ≤ E₀
   input : IntegerReturnInput D.domain D.samples D.outerBody (Real.sqrt (h^D.exponent)) N D.seed D.forcing
+
+#print MixedIntegerWord.Raw
 
 /-- Fees of the actual whole word given by the finite mixed inverse. The
 two native position fees coincide after its finitely many velocities are
