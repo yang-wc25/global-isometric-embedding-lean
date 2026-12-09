@@ -62,9 +62,11 @@ theorem norm_normalizedHeightLow (c : ι → X) (s : {r : ℝ // 0 < r}) (W : M 
   letI rowSpace (k : Fin 4) : NormedSpace ℝ (Row k) := ContinuousMultilinearMap.normedSpace'
   letI cellSpace (i : ι) (k : Fin 4) : NormedSpace ℝ (Cell i k) := BoundedContinuousFunction.instNormedSpace
   letI chartSpace (i : ι) : NormedSpace ℝ ((k : Fin 4) → Cell i k) := Pi.normedSpace
-  letI : NormedSpace ℝ (A.JetSpace c s 0 3 V) :=
+  letI jetSpace : NormedSpace ℝ (A.JetSpace c s 0 3 V) :=
     Pi.normedSpace (E := fun i => (k : Fin 4) → Cell i k)
-  letI : NormSMulClass ℝ (A.JetSpace c s 0 3 V) := NormedSpace.toNormSMulClass
+  letI : NormSMulClass ℝ (A.JetSpace c s 0 3 V) := by
+    with_unfolding_all
+      exact @NormedSpace.toNormSMulClass ℝ (A.JetSpace c s 0 3 V) _ _ jetSpace
   have hscaled : ContMDiff IM IV ∞ ((s : ℝ)⁻¹ • W) :=
     (show ContDiff ℝ ∞ (fun v : V => (s : ℝ)⁻¹ • v) from contDiff_id.const_smul _).contMDiff.comp hW
   unfold normalizedHeightLow
