@@ -536,6 +536,68 @@ theorem terminalInstalledAcceleration_apply (T : TerminalFourierData Reg Res Mod
 /-- Apply the terminal budget to the very four-part installation. The
 algebraic test is on the held old model plus the installed four-slot
 acceleration. The lower bound is charged once against both together. -/
+theorem exists_four_part_terminal_row_floor_with_reader (J : ℕ) (T : TerminalFourierData Reg Res Mode X Fib)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label data) (criticalDim n) → ℝ) (K Ω : Set X)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T data i) Ω)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T data e) Ω) (hi : ∀ e, 0 ≤ initial e)
+    (models : Set Tensor) (compact : IsCompact models)
+    (span : ∀ H ∈ models, Submodule.span ℝ (Set.range (fun t : X×X ↦ H t.1 t.2)) = ⊤) :
+    ∃ α : ℝ, 0 < α ∧ (∀ H ∈ models, ∀ v : E q, α*‖v‖ ≤ ‖normalHessianPair v H‖) ∧
+      ∃ K₀ : ℝ, 0 < K₀ ∧ ∃ Cmin : ℝ, 1 ≤ Cmin ∧
+      ∀ C ≥ Cmin, ∀ history : ShapePrices, ∃ η : ℝ, 0 < η ∧ ∃ K_C : ℝ, 0 < K_C ∧ ∃ δ : ℝ, 0 < δ ∧ ∃ readerPrice : ℝ, 0 < readerPrice ∧
+      ∀ (w : Window Reg (Installation.TerminalMetricBudget.InstalledPacket.Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (f : OldFrame n (criticalDim n) q) (A : ℝ)
+      (a b : Res → (x : X) → Fin 2 → Fib x) (Q₁ : (x : X) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → X → E (criticalDim n)) (ρ : Ax → X → ℝ) (phase : Ax → X → ℝ),
+      let Tact := {T with cosAccel := a,sinAccel := b}
+      T.PreservesEnergy a b → w.main = packet Tact data Q₁ axis → w.receiverSize = receivingScale data axis ρ →
+      w.receiverFirst = receivingFirst data (fun i ↦ fderiv ℝ (phase i)) → w.C = C →
+      w.μ = A*data.terminalRatio → w.μ ≤ η → (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+      ShapeInputs J K Ω initial history w f → w.eOld+w.t+w.μ ≤ δ →
+      (∀ y ∈ w.observations, f.model C w.point y+readTensor (f.reader C y)
+        (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y) ∈ models) →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
+      (∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) ∧
+      ∀ y ∈ w.observations, ∀ v : E q, (α/2)*‖v‖ ≤
+        ‖normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y v‖ := by
+  obtain ⟨α,ha,modelFloor⟩ := exists_shape_model_family_floor models compact span
+  obtain ⟨K₀,hK₀,buy⟩ := Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_with_reader.{_,_,_,_,_,_,_,_,_,0}
+    (q := q) (κ := Donor) (G := Copy) J T data initial K Ω hK hΩ hKΩ hφ hψ hi
+  obtain ⟨Cmin,hmin,after⟩ := exists_terminal_shape_error_reserve hK₀ ha
+  refine ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,?_⟩
+  intro C hC history
+  obtain ⟨η,hη,K_C,hKC,readerPrice,hreader,actual⟩ := buy C (hmin.trans hC) history
+  obtain ⟨δ,hδ,pay⟩ := after C hC K_C hKC
+  refine ⟨η,hη,K_C,hKC,δ,hδ,readerPrice,hreader,?_⟩
+  intro w f A a b Q₁ axis ρ phase Tact energy realized sizes first sameC amplitude small unit inputs budget modeled
+  obtain ⟨reader,residual,accel,_,_,_⟩ := actual w f A a b Q₁ axis ρ phase energy realized sizes first sameC
+    amplitude small unit inputs
+  have resid : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
+      (K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)) := by rwa [sameC]
+  have contains (y : X) (hy : y ∈ w.observations) : terminalShapeModel w f y ∈ models := by
+    have same : packetAcceleration w.main w.center w.scale y = terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y := by
+      apply ContinuousLinearMap.ext
+      intro v
+      apply ContinuousLinearMap.ext
+      intro z
+      exact (accel y (inputs.valid.observed hy) v z).trans
+        (terminalInstalledAcceleration_apply Tact data Q₁ axis w.center w.scale y v z).symm
+    simpa only [terminalShapeModel,sameC,same] using modeled y hy
+  have floor := terminal_shape_floor_of_model w f J inputs.valid.μ_pos K₀ K_C α resid
+    (absorbs := fun y _ ↦ terminalCarrierReader_comp_normalProjection w f inputs.valid.μ_pos y)
+    (observed := inputs.valid.observed) (model := fun y hy ↦ modelFloor _ (contains y hy))
+  refine ⟨reader,residual,fun y _ ↦ terminalCarrierReader_comp_normalProjection w f inputs.valid.μ_pos y,?_⟩
+  intro y hy v
+  have paid := pay w.eOld w.t w.μ budget
+  rw [← sameC] at paid
+  exact (mul_le_mul_of_nonneg_right (by linarith only [paid] : α/2 ≤ α-(K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)))
+    (norm_nonneg _)).trans (floor y hy v)
+
+/-- The row estimate obtained by projecting the same terminal purchase. -/
 theorem exists_four_part_terminal_row_floor (J : ℕ) (T : TerminalFourierData Reg Res Mode X Fib)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label data) (criticalDim n) → ℝ) (K Ω : Set X)
@@ -563,38 +625,15 @@ theorem exists_four_part_terminal_row_floor (J : ℕ) (T : TerminalFourierData R
         (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) ∧
       ∀ y ∈ w.observations, ∀ v : E q, (α/2)*‖v‖ ≤
         ‖normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y v‖ := by
-  obtain ⟨α,ha,modelFloor⟩ := exists_shape_model_family_floor models compact span
-  obtain ⟨K₀,hK₀,buy⟩ := Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget.{_,_,_,_,_,_,_,_,_,0}
-    (q := q) (κ := Donor) (G := Copy) J T data initial K Ω hK hΩ hKΩ hφ hψ hi
-  obtain ⟨Cmin,hmin,after⟩ := exists_terminal_shape_error_reserve hK₀ ha
+  obtain ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,purchase⟩ :=
+    exists_four_part_terminal_row_floor_with_reader (q := q) (Donor := Donor) (Copy := Copy)
+      J T data initial K Ω hK hΩ hKΩ hφ hψ hi models compact span
   refine ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,?_⟩
   intro C hC history
-  obtain ⟨η,hη,K_C,hKC,actual⟩ := buy C (hmin.trans hC) history
-  obtain ⟨δ,hδ,pay⟩ := after C hC K_C hKC
+  obtain ⟨η,hη,K_C,hKC,δ,hδ,_,_,actual⟩ := purchase C hC history
   refine ⟨η,hη,K_C,hKC,δ,hδ,?_⟩
   intro w f A a b Q₁ axis ρ phase Tact energy realized sizes first sameC amplitude small unit inputs budget modeled
-  obtain ⟨residual,accel,_,_,_⟩ := actual w f A a b Q₁ axis ρ phase energy realized sizes first sameC
-    amplitude small unit inputs
-  have resid : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
-      (K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)) := by rwa [sameC]
-  have contains (y : X) (hy : y ∈ w.observations) : terminalShapeModel w f y ∈ models := by
-    have same : packetAcceleration w.main w.center w.scale y = terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y := by
-      apply ContinuousLinearMap.ext
-      intro v
-      apply ContinuousLinearMap.ext
-      intro z
-      exact (accel y (inputs.valid.observed hy) v z).trans
-        (terminalInstalledAcceleration_apply Tact data Q₁ axis w.center w.scale y v z).symm
-    simpa only [terminalShapeModel,sameC,same] using modeled y hy
-  have floor := terminal_shape_floor_of_model w f J inputs.valid.μ_pos K₀ K_C α resid
-    (absorbs := fun y _ ↦ terminalCarrierReader_comp_normalProjection w f inputs.valid.μ_pos y)
-    (observed := inputs.valid.observed) (model := fun y hy ↦ modelFloor _ (contains y hy))
-  refine ⟨residual,fun y _ ↦ terminalCarrierReader_comp_normalProjection w f inputs.valid.μ_pos y,?_⟩
-  intro y hy v
-  have paid := pay w.eOld w.t w.μ budget
-  rw [← sameC] at paid
-  exact (mul_le_mul_of_nonneg_right (by linarith only [paid] : α/2 ≤ α-(K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)))
-    (norm_nonneg _)).trans (floor y hy v)
+  exact (actual w f A a b Q₁ axis ρ phase energy realized sizes first sameC amplitude small unit inputs budget modeled).2
 
 end FourPart
 
@@ -606,9 +645,72 @@ local notation "Amb" => E (criticalDim n)
 local notation "Iₐ" => 𝓘(ℝ,Amb)
 local notation "Wₜ" => Window Reg Label Donor Copy n d (criticalDim n)
 
-/-- The actual TB07 window supplies the previous reference of TB09 at
-its chosen center, scale and native amplitude. Half the model margin
-pays the terminal residual; half of the remainder pays smoothing. -/
+/-- The comparison estimate on one chart of the smoothed physical graph. -/
+abbrev TerminalSmoothedRowObservation (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (w : Wₜ) (f : OldFrame n (criticalDim n) q) (α ρ R : ℝ) (i : ι) (c : ι → X)
+    (O : Set X) (oldChart : X → Amb) : Prop :=
+  ∀ (Fstar W : M → Amb) (hF : ContMDiff Iₘ Iₐ ∞ Fstar) (hW : ContMDiff Iₘ Iₐ ∞ W),
+  (∀ y ∈ O, Fstar ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
+    NativeShapePhysicalization.physicalUpdate oldChart (w.μ⁻¹ • w.Z) w.center w.scale w.μ) →
+  (∀ x v, |originalResidual g Fstar x v v| ≤ (1/2 : ℝ)*g.inner x v v) →
+  ‖A.lowPosition c w.scale W hW‖ ≤ ρ →
+  (∀ y ∈ O, let U := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
+    ‖iteratedFDeriv ℝ 2 U y‖ ≤ R ∧ ‖iteratedFDeriv ℝ 3 U y‖ ≤ R) →
+  ∀ (m : ℕ) (b : ℝ), 0 < b → 2*b ≤ A.radius → ∀ D : SymmetricTensorSection (I := Iₘ) (M := M),
+  let pair := smoothedCorrectionPair m ((w.scale : ℝ)*b) A.part A.chart A.cutoff W D
+  let Fbar := installedPosition Fstar pair.1 ((w.scale : ℝ)*w.μ)
+  let B := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
+  let N := comparisonNormalColumns (A.chart i) (c i) w.scale w.μ Fstar Fbar (terminalCarrierColumn w f)
+  (∀ x, Function.Injective (mfderiv Iₘ Iₐ Fbar x)) ∧ ∀ y ∈ O,
+    (∀ v : E q, (α/4)*‖v‖ ≤ ‖normalRowSynthesis w.μ B N y v‖) ∧
+      Function.Injective (normalRowEntryMap w.μ B N y)
+
+/-- Transport the measured row lower bound and its reader jets to the same smoothed comparison. -/
+theorem exists_terminal_smoothed_shape_floor_of_rows (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (R α : ℝ) (ha : 0 < α) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧ ∀ (w : Wₜ) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J →
+      IsOpen w.domain → w.observations ⊆ w.domain → (w.scale : ℝ) ≤ 1 → ∀ hμ : 0 < w.μ, w.μ ≤ 1 →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) R →
+      (∀ y ∈ w.observations, ∀ v : E q, (α/2)*‖v‖ ≤
+        ‖normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y v‖) →
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (O : Set X), IsOpen O →
+      O ⊆ w.observations → O ⊆ A.observationSet c w.scale i → ∀ (oldChart : X → Amb),
+      EqOn w.old (nativePosition oldChart w.center w.scale) O →
+      TerminalSmoothedRowObservation A g w f α ρ R i c O oldChart := by
+  obtain ⟨ρ,hρ,hρ1,guard⟩ := exists_physical_comparison_row_floor A g q R (α/2) (half_pos ha)
+  refine ⟨ρ,hρ,hρ1,?_⟩
+  intro w f J order openO obs hs hp hp1 reader terminal i c center O hopen
+    inside buffered oldChart source Fstar W hF hW installed half low high m b hb radius D pair Fbar B N
+  let U := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
+  have native := terminal_native_shape_identity w f oldChart (Fstar ∘ ((A.chart i).symm : X → M))
+    hopen hp source installed
+  have df (y : X) (hy : y ∈ O) : fderiv ℝ U y = fderiv ℝ (w.old+w.Z) y := by
+    simpa only [U,center] using native.1 y hy
+  have lower (y : X) (hy : y ∈ O) (v : E q) : (α/2)*‖v‖ ≤
+      ‖normalRowSynthesis w.μ U (terminalCarrierColumn w f) y v‖ := by
+    have htrue : normalRowSynthesis w.μ U (terminalCarrierColumn w f) y =
+        normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y := by
+      simpa only [U,center] using native.2.2 y hy
+    rw [htrue]
+    exact terminal y (inside hy) v
+  have column (j : Fin q) (y : X) (hy : y ∈ O) :
+      DifferentiableAt ℝ (terminalCarrierColumn w f j) y ∧
+        terminalCarrierColumn w f j y ∈ firstJetNormal (fderiv ℝ U y) ∧
+        ‖terminalCarrierColumn w f j y‖ ≤ R ∧ ‖fderiv ℝ (terminalCarrierColumn w f j) y‖ ≤ R := by
+    have h := terminal_carrier_column_budget w f J hp openO obs reader j
+    have hd := ((h.1.contDiffAt (openO.mem_nhds (obs (inside hy)))).of_le
+      (show (1 : ℕ∞ω) ≤ J by exact_mod_cast order)).differentiableAt (by norm_num)
+    rw [df y hy]
+    exact ⟨hd,terminal_carrier_column_normal w f hp y (terminalCarrierReader_comp_normalProjection w f hp y) j,
+      by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using h.2.2 0 (Nat.zero_le _) y (inside hy),
+      by simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one] using h.2.2 1 order y (inside hy)⟩
+  have bound := guard c w.scale hs w.μ hp hp1 Fstar W hF hW half low m b hb radius D
+  refine ⟨bound.1,?_⟩
+  intro y hy
+  simpa only [show α/2/2 = α/4 by ring] using
+    bound.2 i O hopen buffered high (terminalCarrierColumn w f) column lower y hy
+
+/-- Obtain the measured row lower bound from the model and the terminal residual. -/
 theorem exists_terminal_smoothed_shape_floor (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
     (R α : ℝ) (ha : 0 < α) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧ ∀ (w : Wₜ) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J →
@@ -638,44 +740,88 @@ theorem exists_terminal_smoothed_shape_floor (A : BufferedScalarAtlas ι n M) (g
       (∀ x, Function.Injective (mfderiv Iₘ Iₐ Fbar x)) ∧ ∀ y ∈ O,
         (∀ v : E q, (α/4)*‖v‖ ≤ ‖normalRowSynthesis w.μ B N y v‖) ∧
           Function.Injective (normalRowEntryMap w.μ B N y) := by
-  obtain ⟨ρ,hρ,hρ1,guard⟩ := exists_physical_comparison_row_floor A g q R (α/2) (half_pos ha)
+  obtain ⟨ρ,hρ,hρ1,guard⟩ := exists_terminal_smoothed_shape_floor_of_rows (q := q)
+    (Reg := Reg) (Label := Label) (Donor := Donor) (Copy := Copy) (d := d) A g R α ha
   refine ⟨ρ,hρ,hρ1,?_⟩
-  intro w f J order openO obs hs hp hp1 K₀ K_C paid res reader absorb model i c center O hopen
-    inside buffered oldChart source Fstar W hF hW installed half low high m b hb radius D pair Fbar B N
-  let U := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
-  have native := terminal_native_shape_identity w f oldChart (Fstar ∘ ((A.chart i).symm : X → M))
-    hopen hp source installed
-  have df (y : X) (hy : y ∈ O) : fderiv ℝ U y = fderiv ℝ (w.old+w.Z) y := by
-    simpa only [U,center] using native.1 y hy
-  have terminal := terminal_shape_floor_of_model w f J hp K₀ K_C α res absorb obs model
-  have lower (y : X) (hy : y ∈ O) (v : E q) : (α/2)*‖v‖ ≤
-      ‖normalRowSynthesis w.μ U (terminalCarrierColumn w f) y v‖ := by
-    have htrue : normalRowSynthesis w.μ U (terminalCarrierColumn w f) y =
-        normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y := by
-      simpa only [U,center] using native.2.2 y hy
-    rw [htrue]
-    exact (mul_le_mul_of_nonneg_right (by linarith only [paid] : α/2 ≤ α-(K₀/w.C ^ 2+K_C*(w.eOld+w.t+w.μ)))
-      (norm_nonneg _)).trans (terminal y (inside hy) v)
-  have column (j : Fin q) (y : X) (hy : y ∈ O) :
-      DifferentiableAt ℝ (terminalCarrierColumn w f j) y ∧
-        terminalCarrierColumn w f j y ∈ firstJetNormal (fderiv ℝ U y) ∧
-        ‖terminalCarrierColumn w f j y‖ ≤ R ∧ ‖fderiv ℝ (terminalCarrierColumn w f j) y‖ ≤ R := by
-    have h := terminal_carrier_column_budget w f J hp openO obs reader j
-    have hd := ((h.1.contDiffAt (openO.mem_nhds (obs (inside hy)))).of_le
-      (show (1 : ℕ∞ω) ≤ J by exact_mod_cast order)).differentiableAt (by norm_num)
-    rw [df y hy]
-    exact ⟨hd,terminal_carrier_column_normal w f hp y (absorb y (obs (inside hy))) j,
-      by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using h.2.2 0 (Nat.zero_le _) y (inside hy),
-      by simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one] using h.2.2 1 order y (inside hy)⟩
-  have bound := guard c w.scale hs w.μ hp hp1 Fstar W hF hW half low m b hb radius D
-  refine ⟨bound.1,?_⟩
-  intro y hy
-  simpa only [show α/2/2 = α/4 by ring] using
-    bound.2 i O hopen buffered high (terminalCarrierColumn w f) column lower y hy
+  intro w f J order openO obs hs hp hp1 K₀ K_C paid res reader absorb model
+  refine guard w f J order openO obs hs hp hp1 reader ?_
+  have lower := terminal_shape_floor_of_model w f J hp K₀ K_C α res absorb obs model
+  intro y hy v
+  exact (mul_le_mul_of_nonneg_right
+    (by linarith only [paid] : α/2 ≤ α-(K₀/w.C^2+K_C*(w.eOld+w.t+w.μ))) (norm_nonneg _)).trans (lower y hy v)
+
+section InstalledSmoothing
+
+open Reference CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open Installation.NativeCircleJets Installation.DonorGramJets
+open Installation.TerminalMetricBudget.InstalledPacket
+
+variable {Ord Res Ax Mode Site : Type*} [Fintype Reg]
+  {Fib : E n → Type*} [∀ y, NormedAddCommGroup (Fib y)] [∀ y, InnerProductSpace ℝ (Fib y)]
+  [∀ y, CompleteSpace (Fib y)]
+
+/-- The same four-part installation pays its reader and supplies the normal-row margin
+for the chosen physical smoothing. The comparison radius precedes the window. -/
+theorem exists_four_part_terminal_smoothed_shape_floor
+    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M) (Rref : ℝ)
+    (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label data) (criticalDim n) → ℝ) (K Ω : Set X)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T data i) Ω)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T data e) Ω) (hi : ∀ e, 0 ≤ initial e)
+    (models : Set Tensor) (compact : IsCompact models)
+    (span : ∀ H ∈ models, Submodule.span ℝ (Set.range (fun t : X×X ↦ H t.1 t.2)) = ⊤) :
+    ∃ α : ℝ, 0 < α ∧ (∀ H ∈ models, ∀ v : E q, α*‖v‖ ≤ ‖normalHessianPair v H‖) ∧
+      ∃ K₀ : ℝ, 0 < K₀ ∧ ∃ Cmin : ℝ, 1 ≤ Cmin ∧
+      ∀ C ≥ Cmin, ∀ history : ShapePrices, ∃ η : ℝ, 0 < η ∧ ∃ K_C : ℝ, 0 < K_C ∧ ∃ δ : ℝ, 0 < δ ∧ ∃ readerPrice : ℝ, 0 < readerPrice ∧
+      ∃ radius : ℝ, 0 < radius ∧ radius ≤ 1 ∧
+      ∀ (w : Window Reg (Installation.TerminalMetricBudget.InstalledPacket.Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (f : OldFrame n (criticalDim n) q) (A : ℝ)
+      (a b : Res → (x : X) → Fin 2 → Fib x) (Q₁ : (x : X) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → X → E (criticalDim n)) (ρ : Ax → X → ℝ) (phase : Ax → X → ℝ),
+      let Tact := {T with cosAccel := a,sinAccel := b}
+      T.PreservesEnergy a b → w.main = packet Tact data Q₁ axis → w.receiverSize = receivingScale data axis ρ →
+      w.receiverFirst = receivingFirst data (fun i ↦ fderiv ℝ (phase i)) → w.C = C →
+      w.μ = A*data.terminalRatio → w.μ ≤ η → (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+      ∀ inputs : ShapeInputs J K Ω initial history w f, w.eOld+w.t+w.μ ≤ δ →
+      (∀ y ∈ w.observations, f.model C w.point y+readTensor (f.reader C y)
+        (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y) ∈ models) →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+        O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
+        TerminalSmoothedRowObservation atlas g w f α radius Rref i c O inputs.physicalOld := by
+  obtain ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,purchase⟩ :=
+    exists_four_part_terminal_row_floor_with_reader (q := q) (Donor := Donor) (Copy := Copy)
+      J T data initial K Ω hK hΩ hKΩ hφ hψ hi models compact span
+  refine ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,?_⟩
+  intro C hC history
+  obtain ⟨η,hη,K_C,hKC,δ,hδ,readerPrice,hreader,actual⟩ := purchase C hC history
+  obtain ⟨radius,hr,hr1,guard⟩ := exists_terminal_smoothed_shape_floor_of_rows
+    (Reg := Reg) (Label := Installation.TerminalMetricBudget.InstalledPacket.Label data)
+    (Donor := Donor) (Copy := Copy) (q := q) (d := criticalDim n) atlas g (max Rref readerPrice) α ha
+  refine ⟨min η 1,lt_min hη zero_lt_one,K_C,hKC,δ,hδ,readerPrice,hreader,radius,hr,hr1,?_⟩
+  intro w f A a b Q₁ axis ratio phase Tact energy realized sizes first sameC amplitude small unit inputs budget modeled
+  obtain ⟨reader,residual,_,lower⟩ := actual w f A a b Q₁ axis ratio phase energy realized sizes first sameC
+    amplitude (small.trans (min_le_left ..)) unit inputs budget modeled
+  refine ⟨reader,residual,?_⟩
+  intro i c center O hopen inside buffered
+  have compared := guard w f J hJ inputs.valid.openDomain inputs.valid.observed inputs.valid.scale_le
+    inputs.valid.μ_pos (small.trans (min_le_right ..)) (reader.le (le_max_right ..)) lower
+    i c center O hopen inside buffered inputs.physicalOld (inputs.oldNative.mono (inside.trans inputs.valid.observed))
+  intro Fstar W hF hW installed half low high
+  exact compared Fstar W hF hW installed half low (fun y hy ↦
+    ⟨((high y hy).1).trans (le_max_left ..), ((high y hy).2).trans (le_max_left ..)⟩)
+
+end InstalledSmoothing
 
 end Smoothing
 
 #print axioms terminalCarrierReader_comp_normalProjection
+#print axioms exists_four_part_terminal_row_floor_with_reader
+#print axioms exists_terminal_smoothed_shape_floor_of_rows
+#print axioms exists_four_part_terminal_smoothed_shape_floor
 
 end CriticalEmbedding.Convergence
 end

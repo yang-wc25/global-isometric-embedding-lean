@@ -436,18 +436,15 @@ four material derivatives and the measured determinant rate. -/
 def mixedVelocitySeedRate (N depth : ℕ) (phase Ct Cn det : ℝ≥0) : ForcingSeedRate :=
   ⟨(1+(2:ℝ≥0)^N*(4*phase))*((depth+1:ℕ):ℝ≥0)*((Ct+Cn)*det), N⟩
 
-private theorem returned_fee_seed_bound (N depth : ℕ) (phase Ct Cn det : ℝ≥0)
-    {h δ β η x y a μ Δ seed gain phaseSum : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ)
-    (hβ : 0 ≤ β) (hη : 0 ≤ η) (old : x = a ∨ x = a+2*β) (next : y = a ∨ y = a+2*β)
-    (dw : δ ≤ h^x) (w1 : h^x ≤ 1) (hΔ : 0 < Δ) (floor : δ^(1/2:ℝ) ≤ (det:ℝ)*Δ)
+private theorem returned_native_fee_seed_bound (N depth : ℕ) (phase Ct Cn det : ℝ≥0)
+    {w δ μ Δ seed gain phaseSum : ℝ} (hδ : 0 < δ)
+    (dw : δ ≤ w) (w1 : w ≤ 1) (hΔ : 0 < Δ) (floor : δ^(1/2:ℝ) ≤ (det:ℝ)*Δ)
     (hμ : |μ| ≤ 1) (phase0 : 0 ≤ phaseSum) (phasePaid : phaseSum ≤ 4*(phase:ℝ))
     (gain0 : 0 ≤ gain) (gain1 : gain ≤ 1) (seed0 : 0 ≤ seed) :
-    let w := h^x
     let p := fun d : Fin (depth+1) ↦ gain^d.val*seed*((|μ| *w*(Ct:ℝ)+(Cn:ℝ))/Δ)
     let fee := (∑ d, (Real.sqrt w)⁻¹*p d)+(2:ℝ)^N*phaseSum*(∑ d, w⁻¹*p d)
-    let moved := (max 1 (Real.sqrt (h^y)/Real.sqrt w))^N*fee
-    moved ≤ seed*(mixedVelocitySeedRate N depth phase Ct Cn det).value h δ (β+η) 1 := by
-  intro w p fee moved
+    fee ≤ ((mixedVelocitySeedRate N depth phase Ct Cn det).coefficient:ℝ)*δ^(-3/2:ℝ)*seed := by
+  intro p fee
   have base := forcingSeed_return_velocity_sum N depth hδ dw w1 hΔ det.2 floor Ct.2 Cn.2 hμ phase0
     seed0 gain gain0 gain1
   let step := mixedVelocitySeedRate N depth phase Ct Cn det
@@ -455,21 +452,8 @@ private theorem returned_fee_seed_bound (N depth : ℕ) (phase Ct Cn det : ℝ�
     change _ ≤ (((1+(2:ℝ≥0)^N*(4*phase))*((depth+1:ℕ):ℝ≥0)*((Ct+Cn)*det):ℝ≥0):ℝ)
     push_cast
     gcongr <;> first | exact phasePaid | positivity
-  have fee0 : 0 ≤ fee := by
-    have hw := Real.rpow_nonneg hh.le x
-    have ep : 0 ≤ (|μ| *w*(Ct:ℝ)+(Cn:ℝ))/Δ := div_nonneg
-      (add_nonneg (mul_nonneg (mul_nonneg (abs_nonneg _) hw) Ct.2) Cn.2) hΔ.le
-    have p0 (d : Fin (depth+1)) : 0 ≤ p d := mul_nonneg (mul_nonneg (pow_nonneg gain0 _) seed0) ep
-    exact add_nonneg (Finset.sum_nonneg fun d _ ↦ mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)) (p0 d))
-      (mul_nonneg (mul_nonneg (by positivity) phase0)
-        (Finset.sum_nonneg fun d _ ↦ mul_nonneg (inv_nonneg.mpr hw) (p0 d)))
-  have normed : fee ≤ (step.coefficient:ℝ)*δ^(-3/2:ℝ)*seed := base.trans
+  exact base.trans
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right coeff (Real.rpow_nonneg hδ.le _)) seed0)
-  have ratio := forcingSeed_width_ratio hh small hβ hη old next N
-  change moved ≤ seed*step.value h δ (β+η) 1
-  apply (mul_le_mul ratio normed fee0 (Real.rpow_nonneg hh.le _)).trans_eq
-  simp only [ForcingSeedRate.value,step,mixedVelocitySeedRate,NNReal.coe_natCast,Nat.cast_one,mul_one]
-  ring
 
 section Returned
 open CriticalEmbedding.Phase1
@@ -480,19 +464,18 @@ local notation "Word" => MixedIntegerWord κ ι S V n q
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 
-/-- From a purchased physical word to a slow jet receipt for each of
-its actual velocity quadratures. All shape, Gram and feedback constants
-are selected before h, the two physical exponents and the incoming seed. -/
-theorem exists_purchasedWord_velocity_proportional
+/-- At a purchased word's own slow width the two velocity quadratures
+are paid by its seed and determinant scale. The quote precedes the
+choice of a receiving width. -/
+theorem exists_purchasedWord_native_velocity_proportional
     (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
     (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
     ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
       ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
-      (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ a β η y : ℝ), |μ| ≤ 1 →
-      ∀ (hh : 0 < h), h ≤ 1 → 0 < δ → 0 ≤ β → 0 ≤ η →
-      (D.exponent = a ∨ D.exponent = a+2*β) → (y = a ∨ y = a+2*β) →
+      (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ : ℝ), |μ| ≤ 1 →
+      ∀ (hh : 0 < h), 0 < δ →
       let w := h^D.exponent
-      δ ≤ w → w ≤ 1 → 0 < D.determinant → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
+      δ ≤ w → w ≤ 1 → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
       gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
       ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
       ∀ C K (paid : D.sourcePlaced j e G m L μ h C K),
@@ -500,10 +483,10 @@ theorem exists_purchasedWord_velocity_proportional
       ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
       W.realField i = piece.paid.mode.realField → W.imagField i = piece.paid.mode.imagField →
       tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
-      ∃ fee : ℝ, let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+      ∃ fee : ℝ, let v : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
       ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
-      fee ≤ D.seed*slot.value h δ (β+η) 1 := by
+      fee ≤ (slot.coefficient:ℝ)*δ^(-3/2:ℝ)*D.seed := by
   obtain ⟨gain,Ct,Cn,hgain,hCt,hCn,select⟩ := exists_mixedWord_feedback_forcing_envelopes
     (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis m L R.phase R.phaseJet R.shapeJet R.kernel
     R.rightInverse R.frame R.strength R.immersion R.position R.phase.2 R.phaseJet.2 R.shapeJet.2
@@ -512,10 +495,12 @@ theorem exists_purchasedWord_velocity_proportional
   let t : ℝ≥0 := ⟨Ct,hCt⟩
   let c : ℝ≥0 := ⟨Cn,hCn⟩
   refine ⟨gain,mixedVelocitySeedRate (m+2) L P t c det,hgain,rfl,?_⟩
-  intro D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 hΔ floor small
-    raw C K paid piece W tab i hr hi same
+  intro D e he G smooth μ h δ hμ hh hδ w dw w1 floor small raw C K paid piece W tab i hr hi same
+  have hΔ : 0 < D.determinant := by
+    by_contra! bad
+    exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos det.2 bad))
+      ((Real.rpow_pos_of_pos hδ (1/2:ℝ)).trans_le floor)
   let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
-  let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
   let ratio := gain*(w/((ell:ℝ)*D.determinant))
   let ep := (|μ| *w*Ct+Cn)/D.determinant
   let p (d : Fin (L+1)) := ratio^d.val*D.seed*ep
@@ -543,10 +528,48 @@ theorem exists_purchasedWord_velocity_proportional
   have zero : 0 ≤ phaseSum := Finset.sum_nonneg fun l _ ↦ mul_nonneg (abs_nonneg _) P.2
   have pBound := forcingSeed_phase_sum D.label D.wavelength hw P.2 raw.fastest raw.mass
   have gain0 : 0 ≤ ratio := mul_nonneg (zero_le_one.trans hgain) (div_nonneg hw.le (mul_nonneg ell.property.le hΔ.le))
-  refine ⟨(max 1 ((v:ℝ)/(ell:ℝ)))^N*fee,re.change_width le_rfl Subset.rfl Subset.rfl,
+  exact ⟨fee,re,im,returned_native_fee_seed_bound N L P t c det hδ dw w1 hΔ floor hμ
+    zero pBound gain0 small raw.seed_pos.le⟩
+
+/-- From a purchased physical word to a slow jet receipt for each of
+its actual velocity quadratures. All shape, Gram and feedback constants
+are selected before h, the two physical exponents and the incoming seed. -/
+theorem exists_purchasedWord_velocity_proportional
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
+    (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
+    ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
+      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ a β η y : ℝ), |μ| ≤ 1 →
+      ∀ (hh : 0 < h), h ≤ 1 → 0 < δ → 0 ≤ β → 0 ≤ η →
+      (D.exponent = a ∨ D.exponent = a+2*β) → (y = a ∨ y = a+2*β) →
+      let w := h^D.exponent
+      δ ≤ w → w ≤ 1 → 0 < D.determinant → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
+      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
+      ∀ C K (paid : D.sourcePlaced j e G m L μ h C K),
+      let piece := D.purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
+      ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
+      W.realField i = piece.paid.mode.realField → W.imagField i = piece.paid.mode.imagField →
+      tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
+      ∃ fee : ℝ, let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
+      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
+      fee ≤ D.seed*slot.value h δ (β+η) 1 := by
+  obtain ⟨gain,slot,hgain,loss,native⟩ := exists_purchasedWord_native_velocity_proportional
+    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis R m L det
+  refine ⟨gain,slot,hgain,loss,?_⟩
+  intro D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 _ floor small
+    raw C K paid piece W tab i hr hi same
+  obtain ⟨fee,re,im,bound⟩ := native D e he G smooth μ h δ hμ hh hδ dw w1 floor small raw C K paid
+    W tab i hr hi same
+  let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+  let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+  refine ⟨(max 1 ((v:ℝ)/(ell:ℝ)))^(m+2)*fee,re.change_width le_rfl Subset.rfl Subset.rfl,
     im.change_width le_rfl Subset.rfl Subset.rfl,?_⟩
-  exact returned_fee_seed_bound N L P t c det hh h1 hδ hβ hη oldWidth nextWidth dw w1 hΔ floor hμ
-    zero pBound gain0 small raw.seed_pos.le
+  have width := forcingSeed_width_ratio hh h1 hβ hη oldWidth nextWidth (m+2)
+  apply (mul_le_mul width bound re.budget.2.1 (Real.rpow_nonneg hh.le _)).trans_eq
+  simp only [ForcingSeedRate.value,loss,NNReal.coe_natCast,Nat.cast_one,mul_one]
+  ring
 
 /-- Charge the proportional velocity quote to the incoming seed at its original degree. -/
 theorem exists_purchasedWord_seed_rate
@@ -1149,6 +1172,7 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
 #print axioms forcingSeed_observed_selected_grid_weight_mass
 #print axioms quarticFoldedSourceRows_prepaid_seed
 #print axioms exists_purchasedWord_seed_rate
+#print axioms exists_purchasedWord_native_velocity_proportional
 #print axioms exists_purchasedWord_velocity_proportional
 #print axioms forcingSeed_mixed_slot_mass
 #print axioms MixedIntegerWord.withFoldedSeed_input
