@@ -334,12 +334,16 @@ theorem cross_continuous (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     continuous_subtype_val.comp (continuous_fst.comp continuous_fst)
   have hs₂ : Continuous (fun u : Pair => u.1.2.val) :=
     continuous_subtype_val.comp (continuous_snd.comp continuous_fst)
-  have h₀ : ContinuousAt (fun u : Pair => Display c lo (liftCoords (I := I) c u.2,u.1.2.val)) w :=
+  have hread : ContinuousAt (Display c lo) (liftCoords (I := I) c w.2,w.1.2.val) :=
     (display_smoothAt b g D raw z m ρ θ d ds δ C code ε P hf hd hs c v w.2.2.2 w.1.2
-      (onto _ _)).1.continuousAt.comp (hco.prodMk hs₂.continuousAt)
-  have h₁ : ContinuousAt (fun u : Pair => Solve c lo (liftCoords (I := I) c u.2,u.1.1.val)) w :=
+      (onto _ _)).1.continuousAt
+  have hsolve : ContinuousAt (Solve c lo) (liftCoords (I := I) c w.2,w.1.1.val) :=
     (display_smoothAt b g D raw z m ρ θ d ds δ C code ε P hf hd hs c v w.2.2.2 w.1.1
-      (onto _ _)).2.continuousAt.comp (hco.prodMk hs₁.continuousAt)
+      (onto _ _)).2.continuousAt
+  have h₀ := ContinuousAt.comp' (x := w) (g := Display c lo)
+    (f := fun u : Pair => (liftCoords (I := I) c u.2,u.1.2.val)) hread (hco.prodMk hs₂.continuousAt)
+  have h₁ := ContinuousAt.comp' (x := w) (g := Solve c lo)
+    (f := fun u : Pair => (liftCoords (I := I) c u.2,u.1.1.val)) hsolve (hco.prodMk hs₁.continuousAt)
   apply (h₀.clm_comp h₁).congr_of_eventuallyEq
   have hx : ∀ᶠ u : Pair in 𝓝 w, u.2.1∈(extChartAt I c).source :=
     ((isOpen_extChartAt_source (I := I) c).preimage (continuous_fst.comp continuous_snd)).mem_nhds

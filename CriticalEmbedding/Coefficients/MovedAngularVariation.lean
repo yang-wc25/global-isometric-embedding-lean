@@ -63,9 +63,16 @@ theorem UnitReferenceSeed.normalVelocity_hasDerivAt (a v : Param) (i : OldLine n
   have d := (seed.parameterColumns_contDiff x).differentiable (by simp) (a i)
   have base : HasFDerivAt (seed.parameterColumns x) (fderiv ℝ (seed.parameterColumns x) (a i)) (a i+(0:ℝ)•v i) := by
     simpa only [vz,add_zero] using d.hasFDerivAt
+  have columns : HasDerivAt (fun s : ℝ => seed.parameterColumns x (a i + s • v i))
+      (fderiv ℝ (seed.parameterColumns x) (a i) (v i)) 0 := by
+    simpa only [Function.comp_def] using
+      (HasFDerivAt.comp_hasDerivAt (l := seed.parameterColumns x) (l' := fderiv ℝ (seed.parameterColumns x) (a i))
+        (f := fun s : ℝ => a i + s • v i) (f' := v i) 0 base ray)
   have hv : HasDerivAt (fun s : ℝ => ev (seed.parameterColumns x (a i + s • v i)))
-      (ev (fderiv ℝ (seed.parameterColumns x) (a i) (v i))) 0 :=
-    ev.hasFDerivAt.comp_hasDerivAt 0 (base.comp_hasDerivAt 0 ray)
+      (ev (fderiv ℝ (seed.parameterColumns x) (a i) (v i))) 0 := by
+    simpa only [Function.comp_def] using
+      (HasFDerivAt.comp_hasDerivAt (l := ⇑ev) (l' := ev)
+        (f := fun s : ℝ => seed.parameterColumns x (a i + s • v i)) 0 ev.hasFDerivAt columns)
   have pathEq : (fun s : ℝ => ev (seed.parameterColumns x (a i + s • v i))) =
       (fun s : ℝ => seed.parameterNormal x ((a + s • v) i) u) :=
     funext fun s => he (a i + s • v i)
