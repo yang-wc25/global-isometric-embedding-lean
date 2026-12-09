@@ -40,7 +40,15 @@ theorem angular_column_continuous (i : OldLine n) : Continuous (fun θ : Angles 
     fun_prop
   have harmonic : Continuous fourHarmonicColumn := by
     let h (x : Real.Angle) : Fin 4 → ℝ := ![x.cos,x.sin,((2:ℕ) • x).cos,((2:ℕ) • x).sin]
-    have hc : Continuous h := continuous_pi fun j => by fin_cases j <;> dsimp [h] <;> fun_prop
+    have twice : Continuous (fun x : Real.Angle => (2 : ℕ) • x) := by
+      simpa only [two_nsmul] using
+        (continuous_id.add continuous_id : Continuous (fun x : Real.Angle => x + x))
+    have hc : Continuous h := continuous_pi fun j => by
+      fin_cases j
+      · exact Real.Angle.continuous_cos
+      · exact Real.Angle.continuous_sin
+      · exact Real.Angle.continuous_cos.comp twice
+      · exact Real.Angle.continuous_sin.comp twice
     let toColumn : (Fin 4 → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 4) :=
       (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm
     have same : fourHarmonicColumn = toColumn ∘ h := by
@@ -75,7 +83,7 @@ def record (θ : Angles) (l : E) : ProjectorData n E :=
   (θ,lineMap l,fun i => physicalAxis l (integerEnergyValue A θ i))
 
 def projectiveMarkSet : Set (ProjectorData n E) :=
-  range (fun x : Angles × UnitLeft E => record A x.1 x.2)
+  range (fun x : Angles × UnitLeft E => record A x.1 (x.2 : E))
 
 abbrev ProjectiveMark := projectiveMarkSet (E := E) A
 
@@ -83,7 +91,7 @@ theorem left_ne_zero (l : UnitLeft E) : (l:E)≠0 := by
   have h : ‖(l:E)‖=1 := by simpa only [Metric.mem_sphere,dist_zero_right] using l.property
   exact norm_ne_zero_iff.mp (h.trans_ne one_ne_zero)
 
-theorem mark_record_continuous : Continuous (fun x : Angles × UnitLeft E => record A x.1 x.2) := by
+theorem mark_record_continuous : Continuous (fun x : Angles × UnitLeft E => record A x.1 (x.2 : E)) := by
   let l (x : Angles × UnitLeft E) := (x.2:E)
   have hl : Continuous l := continuous_subtype_val.comp continuous_snd
   have first : Continuous (fun x : Angles × UnitLeft E => lineMap (l x)) :=
@@ -115,7 +123,9 @@ theorem lineMap_range (l : E) (hl : l≠0) : (lineMap l).range=Submodule.span �
   · rintro _ ⟨v,rfl⟩
     exact Submodule.mem_span_singleton.mpr ⟨_,(lineMap_apply l v).symm⟩
   · apply Submodule.span_le.mpr
-    rintro x (rfl : x=l)
+    intro x hx
+    have hx' : x=l := Set.mem_singleton_iff.mp hx
+    subst x
     exact ⟨l,by rw [lineMap_apply,div_self (real_inner_self_pos.mpr hl).ne',one_smul]⟩
 
 /-- The recorded topology is the projective one: its quotient identifies
@@ -135,8 +145,9 @@ theorem mark_eq_iff (θ η : Angles) (l l' : UnitLeft E) :
     apply Subtype.ext
     change record A θ (l:E)=record A θ (l':E)
     rw [← hc]
-    apply Prod.ext rfl
-    apply Prod.ext
+    unfold record
+    refine Prod.ext ?_ (Prod.ext ?_ ?_)
+    · rfl
     · exact (lineMap_scale c cn _ (left_ne_zero l)).symm
     · funext i
       exact (physicalAxis_scale _ _ c cn (left_ne_zero l) (angular_column_nonzero A θ i)).symm
@@ -148,7 +159,7 @@ theorem chart_projected_height (l : E) (r : FourEnergy) (hl : l≠0) (hr : r≠0
   congr 1
   ring
 
-variable (kernel : Angles → Submodule ℝ V) (row : Angles → OldLine n → V →L[ℝ] ℝ)
+variable (kernel : Torus (n/20) → Submodule ℝ V) (row : Torus (n/20) → OldLine n → V →L[ℝ] ℝ)
   (c : J → Frequency (n/20) →₀ ℂ) (radius : OldLine n → ℝ)
 
 def angularPolynomialValue (u : Polys) (θ : Angles) : V →L[ℝ] E :=
@@ -231,7 +242,12 @@ def homotopy (τ : unitInterval) (x : Inc) : Inc := by
     exact ⟨(energy_sphere_preserved _ _ (left_ne_zero l) (angular_column_nonzero A θ i) τ _ hn).trans h.1,
       flatten_nonpolar τ _ _ (lineMap_idem _ _ nz) hn⟩
   · intro Q hQ
-    exact (sectionValue_scales A row c τ k a u Q).trans (by rw [x.property.2 Q hQ,smul_zero])
+    change Q ∈ kernel k.val.1 at hQ
+    have zeroAt : k.val.2.1 (sectionValue A row c k.val.1 a u Q)=0 := x.property.2 Q hQ
+    calc
+      _ = (τ:ℝ) • k.val.2.1 (sectionValue A row c k.val.1 a u Q) := sectionValue_scales A row c τ k a u Q
+      _ = (τ:ℝ) • (0:E) := congrArg (fun w : E => (τ:ℝ) • w) zeroAt
+      _ = 0 := by simp
 
 def Equator (x : Inc) : Prop := (∀ i, x.val.1.val.2.2 i (x.val.2.1 i)=0) ∧ x.val.2.2=0
 def Small (x : Inc) : Prop := x.val.2.2=0
@@ -255,8 +271,10 @@ theorem continuous_homotopy : Continuous (fun z : unitInterval × Inc => homotop
 
 theorem homotopy_one (x : Inc) : homotopy A kernel row c radius 1 x=x := by
   apply Subtype.ext
-  apply Prod.ext rfl
-  apply Prod.ext
+  change (x.val.1,changeColumns A (1:ℝ) x.val.1 x.val.2.1,(1:ℝ) • x.val.2.2) =
+    (x.val.1,x.val.2.1,x.val.2.2)
+  refine Prod.ext ?_ (Prod.ext ?_ ?_)
+  · rfl
   · exact funext fun _ => flatten_one _ _
   · exact one_smul _ _
 
@@ -274,8 +292,10 @@ theorem homotopy_zero (x : Inc) : Equator A kernel row c radius (homotopy A kern
 theorem homotopy_fixes (τ : unitInterval) (x : Inc) (hx : Equator A kernel row c radius x) :
     homotopy A kernel row c radius τ x=x := by
   apply Subtype.ext
-  apply Prod.ext rfl
-  apply Prod.ext
+  change (x.val.1,changeColumns A (τ:ℝ) x.val.1 x.val.2.1,(τ:ℝ) • x.val.2.2) =
+    (x.val.1,x.val.2.1,x.val.2.2)
+  refine Prod.ext ?_ (Prod.ext ?_ ?_)
+  · rfl
   · exact funext fun i => flatten_fixed _ _ _ (hx.1 i)
   · change (τ:ℝ) • x.val.2.2=x.val.2.2
     rw [hx.2,smul_zero]

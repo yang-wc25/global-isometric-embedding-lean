@@ -65,7 +65,14 @@ theorem mixedMarkProfile_ray (a u : Par) (row dr : OldLine n → Module.Dual ℝ
   have h₀ := fixedMarkProfile_ray seed x a u dr l (integerEnergyValue A ζ)
   have h₁ := fixedMarkProfile_ray seed x a u row dl (integerEnergyValue A ζ)
   have h₂ := fixedMarkProfile_ray seed x a u row l (integerEnergyVelocity A ζ «ω»)
-  simpa only [mixedMarkProfile,UnitReferenceSeed.movedMixed,LinearMap.add_apply,map_add] using (h₀.add h₁).add h₂
+  apply hasDerivAt_pi.mpr
+  intro i
+  have d₀ := hasDerivAt_pi.mp h₀ i
+  have d₁ := hasDerivAt_pi.mp h₁ i
+  have d₂ := hasDerivAt_pi.mp h₂ i
+  simp only [mixedMarkProfile,UnitReferenceSeed.movedMixed,LinearMap.add_apply,map_add,Pi.add_apply]
+  with_unfolding_all
+    exact (d₀.add d₁).add d₂
 
 variable {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
 

@@ -23,6 +23,8 @@ import CriticalEmbedding.Coefficients.NativePolynomialEndpoint
 import CriticalEmbedding.Coefficients.NativeTerminalElection
 import CriticalEmbedding.Coefficients.FixedSlowCompression
 import CriticalEmbedding.Coefficients.MovedTwoMarkRank
+import CriticalEmbedding.Coefficients.OriginalSlowCompression
+import CriticalEmbedding.Coefficients.ExceptionalParameterDerivatives
 
 /-!
 # Incidence and coefficient mainline
