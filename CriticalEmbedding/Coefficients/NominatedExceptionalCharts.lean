@@ -17,7 +17,7 @@ variable {V X T : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Finit
 
 private def sphereColumnInclusion (B : OldLine n → FourEnergy →ₗ[ℝ] V) :
     sphereCoefficientTangents B →ₗ[ℝ] FourColumnFamily n V :=
-  (LinearEquiv.piCongrRight fun _ : OldLine n => energyColumnEquiv).toLinearMap.comp
+  (LinearEquiv.piCongrRight fun _ : OldLine n => (energyColumnEquiv (V := V))).toLinearMap.comp
     (sphereCoefficientTangents B).subtype
 
 def sphereSectionDerivative (B : OldLine n → FourEnergy →ₗ[ℝ] V)
@@ -127,8 +127,11 @@ theorem nominated_second_local_chart (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
     rw [marked_sphere_vertical R F G off add p z a hdiff]
     apply Prod.ext
     · ext i
-      have tu : inner ℝ (fourEnergyColumns (B i)) (col u i)=0 := u.property i (Set.mem_univ _)
-      have tv : inner ℝ (fourEnergyColumns (B i)) (col v.val i)=0 := v.val.property i (Set.mem_univ _)
+      have tangent (H : sphereCoefficientTangents B) : inner ℝ (fourEnergyColumns (B i)) (col H i)=0 := by
+        change coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (B i) (H.val i) = 0
+        exact H.property i (Set.mem_univ i)
+      have tu := tangent u
+      have tv := tangent v.val
       change 2*inner ℝ (fourEnergyColumns (B i)) (rad i+col u i+col v.val i)=y.1 i
       rw [inner_add_right,inner_add_right,tu,tv,add_zero,add_zero]
       change 2*inner ℝ (fourEnergyColumns (B i)) (t i • fourEnergyColumns (B i))=_
@@ -158,8 +161,14 @@ theorem nominated_second_local_chart (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
     simpa only [Module.finrank_prod,Module.finrank_fintype_fun_eq_card,Fintype.card_fin,Nat.add_assoc] using dim
   · rw [image]
     rintro y ⟨hy,zero⟩
-    exact ⟨hy,Prod.ext (congrArg Prod.fst zero) (Prod.ext (congrArg (fun z => z.2.1) zero)
-      (by change p (G y.2 y.1+add y.2)=0; rw [show G y.2 y.1+add y.2=0 from congrArg (fun z => z.2.2) zero,map_zero]))⟩
+    change full y = 0 at zero
+    have radial := congrArg (fun v : (OldLine n → ℝ) × (Fin w → ℝ) × (Fin w → ℝ) => v.1) zero
+    have hfirst := congrArg (fun v : (OldLine n → ℝ) × (Fin w → ℝ) × (Fin w → ℝ) => v.2.1) zero
+    have hsecond : G y.2 y.1 + add y.2 = 0 :=
+      congrArg (fun v : (OldLine n → ℝ) × (Fin w → ℝ) × (Fin w → ℝ) => v.2.2) zero
+    refine ⟨hy,Prod.ext radial (Prod.ext hfirst ?_)⟩
+    change p (G y.2 y.1 + add y.2) = 0
+    rw [hsecond,map_zero]
   · rw [image]
     rintro y ⟨hy,eq⟩
     refine ⟨hUO hy,?_,congrArg (fun z => z.2.1) eq⟩
@@ -202,7 +211,10 @@ theorem countable_nominated_second_charts (R : OldLine n → ℝ) (hR : ∀ i,0<
       nominated_second_local_chart R hR F G off add O hO hF hG B z.2 (by rw [coeff]; exact ho)
         (fun i => by simpa only [congrFun coeff i] using energy i)
         (by rw [coeff]; exact first) (by rw [coeff]; exact second) onto
-    refine ⟨U,hU,by rw [coeff] at hzU; exact hzU,d,W,g,by omega,hW,hg,hout,?_⟩
+    have rank' : q ≤ Module.finrank ℝ ((sphereSectionDerivative B (G z.2)).domRestrict
+        (sphereSectionDerivative B (F z.2)).ker).range := rank
+    have paid := (Nat.add_le_add_left rank' (d+Fintype.card (OldLine n)+w)).trans dim.le
+    refine ⟨U,hU,by rw [coeff] at hzU; exact hzU,d,W,g,paid,hW,hg,hout,?_⟩
     intro y hy
     obtain ⟨_,en,f,g',_⟩ := hy.1
     apply hin
@@ -240,6 +252,7 @@ theorem retained_dual_entries_rank {Z : Type*} [AddCommGroup Z] [Module ℝ Z] [
   rw [eq]
   exact (P.equivMapOfInjective e (dualEntries w).injective).finrank_eq.symm
 
+omit [FiniteDimensional ℝ X] in
 theorem smooth_columnFirstRead {O : Set X} (a : X → FourColumnFamily n V)
     (row : OldLine n → X → (Fin w → ℝ) →L[ℝ] ℝ) (l : X → V) (r : OldLine n → X → FourEnergy)
     (ha : ContDiffOn ℝ ∞ a O) (hrow : ∀ i,ContDiffOn ℝ ∞ (row i) O) (hl : ContDiffOn ℝ ∞ l O)
