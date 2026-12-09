@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeEnlargedEndpoint
 import CriticalEmbedding.Coefficients.AngularPolynomialApproximation
-import CriticalEmbedding.Coefficients.FixedSlowCompression
+import CriticalEmbedding.Coefficients.ActualMixedAngularVariation
 
 /-! # The enlarged polynomial endpoint with the physical energy columns
 
@@ -78,12 +78,33 @@ theorem chartResidual_smooth (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw 
   have hy := e.map_source (mem_extChartAt_source (I := I₀) c)
   have near := (isOpen_extChartAt_target (I := I₀) c).mem_nhds hy
   have col := ((seed.smooth.comp_contMDiffOn (contMDiffOn_extChartAt_symm (I := I₀) c)).contDiffOn.contDiffAt near).comp y contDiffAt_fst
+  have harmonics : ContDiff ℝ ∞ (fun t : ℝ => fourHarmonicColumn (t : Real.Angle)) := by
+    let coordinates (t : ℝ) : Fin 4 → ℝ := ![Real.cos t, Real.sin t, Real.cos (2*t), Real.sin (2*t)]
+    have hcoordinates : ContDiff ℝ ∞ coordinates := by
+      apply contDiff_pi.mpr
+      intro j
+      fin_cases j <;> dsimp [coordinates] <;> fun_prop
+    have twice (t : ℝ) : (2 : ℕ) • (t : Real.Angle) = ((2*t : ℝ) : Real.Angle) := by
+      rw [← Real.Angle.coe_nsmul, two_nsmul, two_mul]
+    simpa only [fourHarmonicColumn, twice, Real.Angle.cos_coe, Real.Angle.sin_coe,
+      coordinates, Function.comp_def] using
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.comp hcoordinates
   apply ContDiffAt.sum
   intro i _
   have mask := ((((installedOptionalMask_smooth D sf ds hflag hsite i).comp_contMDiffOn
     (contMDiffOn_extChartAt_symm (I := I₀) c)).contDiffOn).contDiffAt near).comp y contDiffAt_fst
   have row := ((heldChartSquare_smooth b c _ (installedOptionalScalar_smooth D raw z hf i)).contDiffAt near).comp y contDiffAt_fst
-  have phase := (integerEnergyValue_lift_smooth z.oldRows i).contDiffAt.comp y (contDiffAt_fst.comp y contDiffAt_snd)
+  have rate : ContDiff ℝ ∞ (markedIntegerRate (z.oldRows i)) := by
+    change ContDiff ℝ ∞ (fun v : Fin (n/20) → ℝ => ∑ j, (z.oldRows i j : ℝ) * v j)
+    exact ContDiff.sum fun j _ => contDiff_const.mul (contDiff_apply ℝ _ j)
+  have angle (v : Fin (n/20) → ℝ) : markedIntegerAngle (z.oldRows i) (fun j => (v j : Real.Angle)) =
+      (markedIntegerRate (z.oldRows i) v : Real.Angle) := by
+    simpa [markedIntegerAngle] using markedIntegerAngle_line (z.oldRows i) 0 v 1
+  have lifted : ContDiff ℝ ∞
+      (fun v : Fin (n/20) → ℝ => integerEnergyValue z.oldRows (fun j => (v j : Real.Angle)) i) := by
+    simp only [integerEnergyValue, angle]
+    exact accelerationEnergyCoordinates.toContinuousLinearEquiv.contDiff.comp (harmonics.comp rate)
+  have phase := lifted.contDiffAt.comp y (contDiffAt_fst.comp y contDiffAt_snd)
   exact (mask.smul row).smulRight (col.clm_apply phase)
 
 theorem chartResidual_original (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (c x : M)
