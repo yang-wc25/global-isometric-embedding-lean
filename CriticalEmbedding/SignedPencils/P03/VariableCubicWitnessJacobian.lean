@@ -49,7 +49,7 @@ variable {X S J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ 
     [NormedAddCommGroup S] [NormedSpace ℝ S] [Fintype J]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance varCubicWitJacWAddCommGroup1 : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 abbrev RealCubicWitnessCLM (r : ℕ) :=
   ((Fin 2 × Fin r) → ℝ) →L[ℝ] (Fin r → ℝ)
@@ -150,8 +150,8 @@ variable {X S J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ 
     {r : ℕ} {a : Fin 4 → ℕ}
     (β : J → P) (mask : J → ℝ)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance (H : Submodule ℝ W) : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
+private local instance varCubicWitJacWAddCommGroup2 : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance varCubicWitJacHAddCommGroup1 (H : Submodule ℝ W) : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
 
 variable (frame : (i : Fin 4) → S → Fin (a i) → CubicKernelCoordinates W)
 
@@ -286,7 +286,7 @@ variable {S X J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ 
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X) {r : ℕ}
     (β : J → P) (mask : J → ℝ)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance varCubicWitJacWAddCommGroup3 : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Four independent normalizations of the four matrix witnesses on the
 common left-row model. Each has its exact projective dimension. -/
@@ -374,8 +374,8 @@ variable {S : Type u} {X J Y : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDim
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
     (β : J → P) (mask : J → ℝ) {r : ℕ} (a : Fin 4 → ℕ)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-local instance (H : Submodule ℝ W) : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
+private local instance varCubicWitJacWAddCommGroup4 : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance varCubicWitJacHAddCommGroup2 (H : Submodule ℝ W) : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- A sample supplies its genuine full-row frame and Schur surjections.
 The dimension in the fee refers to the original frozen subspaces. -/

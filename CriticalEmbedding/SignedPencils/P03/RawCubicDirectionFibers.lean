@@ -156,7 +156,7 @@ variable {M V X Z K H E J : Type*}
     (R : (i : Fin 4) → Basis (Fin 96) ℝ (D i)) (pick : Fin 2 ↪ Fin 96)
     (split : (K × H) ≃L[ℝ] Z) (coord : (FourCompletionSlots 96 k → ℝ) ≃L[ℝ] K)
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance rawCubicDirFibersWAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
 abbrev MarkedMaterialCubicAxes (M V : Type*) := (M × V) × FourCubicAxes piv D
