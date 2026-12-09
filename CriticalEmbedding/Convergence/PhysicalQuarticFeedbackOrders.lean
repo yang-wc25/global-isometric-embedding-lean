@@ -99,19 +99,19 @@ table before the sampling exponents are chosen. -/
 theorem exists_quarticFeedback_parameters (n r m : ℕ) :
     ∃ L : ℕ, 4 < ((L+1 : ℕ) : ℝ)*physicalFeedbackMargin r ∧
       3 ≤ physicalFeedbackGain r*((L+1 : ℕ) : ℝ) ∧
-      ∀ {D : Type*} (I : Finset D) (loss : Fin 3 → ℕ → D → ℝ),
+      ∀ {«D» : Type*} (I : Finset «D») (loss : Fin 3 → ℕ → «D» → ℝ),
         ∃ P : PhysicalFeedbackParameters n r, ∀ i d, d ∈ I →
           loss i (quarticFeedbackSourceOrder m L i) d*(P.β+P.η) ≤ 1/160 := by
   classical
   obtain ⟨L,depth,gain,buy⟩ := exists_physicalFeedback_parameters n r
   refine ⟨L,depth,gain,?_⟩
-  intro D I loss
+  intro «D» I loss
   obtain ⟨P,paid⟩ := buy (Finset.univ ×ˢ I)
-    (fun id : Fin 3 × D ↦ loss id.1 (quarticFeedbackSourceOrder m L id.1) id.2)
+    (fun id : Fin 3 × «D» ↦ loss id.1 (quarticFeedbackSourceOrder m L id.1) id.2)
   exact ⟨P,fun i d hd ↦ paid (i,d) (Finset.mem_product.mpr ⟨Finset.mem_univ _,hd⟩)⟩
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
@@ -136,7 +136,7 @@ The kernel moment order remains the present block's original grade. -/
 def physicalQuarticFeedbackOrder (r L : ℕ) : ℕ :=
   quarticFeedbackOrder (Checks.outputGrade (blockExponent (r+1))) L
 
-theorem exists_quarticFeedback_first_block (A : BufferedScalarAtlas ι n M) (L : ℕ)
+theorem exists_quarticFeedback_first_block (A : BufferedScalarAtlas «ι» n M) (L : ℕ)
     (comparison velocity : ℝ≥0) :
     ∃ first : TransferBlock, first.grade = Checks.outputGrade (blockExponent 0) ∧
       first.ε = blockExponent 0/2048 ∧ first.comparisonPrice = comparison ∧
@@ -146,7 +146,7 @@ theorem exists_quarticFeedback_first_block (A : BufferedScalarAtlas ι n M) (L :
 
 /-- Keep the first paid block while constructing all later chart prices.
 The prices at the largest order pay every stage with the same charts. -/
-theorem exists_quarticFeedback_blockFamily_with_first (A : BufferedScalarAtlas ι n M)
+theorem exists_quarticFeedback_blockFamily_with_first (A : BufferedScalarAtlas «ι» n M)
     (returns : ℕ → ℕ) (first : TransferBlock) (comparison velocity : ℕ → ℝ≥0)
     (firstGrade : first.grade = Checks.outputGrade (blockExponent 0))
     (firstExp : first.ε = blockExponent 0/2048)
@@ -172,15 +172,15 @@ theorem exists_quarticFeedback_blockFamily_with_first (A : BufferedScalarAtlas �
 /-- The larger source table restricts to every pass of every successive
 weight. Its demand fee stays the one actually prepaid at the common N. -/
 theorem PhysicalCorrectionOrderAt.quartic_feedback_rows
-    {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : {r : ℝ // 0 < r}}
+    {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X} {s : {r : ℝ // 0 < r}}
     (hs : (s : ℝ) ≤ 1) {B : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
     {F : M → Y} {μ R α ρ : ℝ} {r m L : ℕ} {p : State}
     (source : PhysicalCorrectionOrderAt A c s B g F μ R α ρ r (quarticFeedbackOrder m L) p) :
     let b := p.width*p.amplitude^(B r).ε
     let σ := (s : ℝ)*μ
-    let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+    let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
     let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
-    let Q := smoothedCorrectionPair (B r).grade b G.part G.chart G.cutoff p.position D
+    let Q := smoothedCorrectionPair (B r).grade b G.part G.chart G.cutoff p.position «D»
     let Fbar := installedPosition F Q.1 σ
     ∀ i : Fin 3, ∀ a z, z ∈ A.observationSet c s a → ∀ q : Fin (L+1),
       let grade := integerReturnGrade (quarticFeedbackBase m L i) L q
@@ -190,7 +190,7 @@ theorem PhysicalCorrectionOrderAt.quartic_feedback_rows
       ∀ k ≤ grade+1, b^k*‖iteratedFDeriv ℝ k
         (fun y ↦ chartComparisonDemand p.amplitude (G.chart a) Q.2 y) z‖ ≤
         p.amplitude*exitGainPrice (n := n) (B r) (quarticFeedbackOrder m L) ρ := by
-  intro b σ D G Q Fbar i a z hz q
+  intro b σ «D» G Q Fbar i a z hz q
   exact source.feedback_source_rows hs (quarticFeedbackBase m L i) L
     (quarticFeedbackSourceOrder_le m L i) a z hz q
 
@@ -244,7 +244,7 @@ theorem QuarticWeightPrices.next_source_rows {H : TensorSection (I := IM) (M := 
 quartic source order. The already chosen installation pays its extra
 Hessian row through the original stage quarter table, and h₀ is retained
 when the later block caps are chosen. -/
-theorem exists_prepaid_quarticCorrectionOrderClass (A : BufferedScalarAtlas ι n M)
+theorem exists_prepaid_quarticCorrectionOrderClass (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i w, |A.cutoff i w| ≤ 1) (g : Reference.Draft.Metric n M) :
     ∃ R α lowCap : ℝ, 0 < R ∧ 0 < α ∧ 0 < lowCap ∧ lowCap ≤ 1 ∧
       ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ lowCap →
@@ -255,7 +255,7 @@ theorem exists_prepaid_quarticCorrectionOrderClass (A : BufferedScalarAtlas ι n
           ∀ (B : ℕ → TransferBlock), B 0 = first → (B 1).grade = nextGrade →
           (∀ r, (B r).grade ≤ (B (r+1)).grade) →
           (∀ r, CorrectionSourceObservation A (B r) (quarticFeedbackOrder (B (r+1)).grade (returns r))) →
-          ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+          ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
             (F V : ℕ → M → Y) (slope : ℕ → ℝ) (t : ℕ),
           (∀ i < t, F (i+1) = F i + ((s : ℝ)*slope i) • V i) →
           ContMDiff IM IY ∞ (F 0) → (∀ i < t, ContMDiff IM IY ∞ (V i)) →
