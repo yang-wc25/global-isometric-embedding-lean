@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NestedCarrierSubdivision
+import CriticalEmbedding.Coefficients.NestedNormalFlagFiltration
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 
 /-!

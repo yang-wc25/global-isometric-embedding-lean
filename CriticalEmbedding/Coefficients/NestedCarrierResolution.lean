@@ -1,5 +1,6 @@
-import CriticalEmbedding.Coefficients.NestedNormalFlagFiltration
+import CriticalEmbedding.Coefficients.SignedSubspaceChains
 import CriticalEmbedding.Coefficients.SingularSmallChains
+import Mathlib.Order.Fin.Basic
 
 /-!
 # Integral chains with nested original carrier labels
@@ -13,6 +14,54 @@ and preserves both differentials.
 
 noncomputable section
 set_option autoImplicit false
+
+namespace CriticalEmbedding.Coefficients.NestedNormalFlags
+
+open Set Function CategoryTheory CategoryTheory.Limits HomologicalComplex
+open SingularSubdivision.Realization SignedSingular SignedSubspaceChains SignedExcision
+open SingularChainComparison
+open scoped Classical BigOperators Topology
+
+section Flags
+
+variable {I : Type*} [Preorder I] {B : Type*} [AddCommGroup B] {n : ℕ}
+
+abbrev Flag (I : Type*) [Preorder I] (n : ℕ) := Fin (n+1) →o I
+
+def omit (v : Flag I (n+1)) (i : Fin (n+2)) : Flag I n :=
+  ⟨fun j => v (i.succAbove j),v.monotone.comp (Fin.strictMono_succAbove i).monotone⟩
+
+theorem first_le_omit (v : Flag I (n+1)) (i : Fin (n+2)) : v 0≤omit v i 0 :=
+  v.monotone (Fin.zero_le _)
+
+theorem omit_le_last (v : Flag I (n+1)) (i : Fin (n+2)) : omit v i (Fin.last n)≤v (Fin.last (n+1)) :=
+  v.monotone (Fin.le_last _)
+
+def alternation (g : Flag I n → B) (v : Flag I (n+1)) : B :=
+  ∑ i : Fin (n+2),((-1:ℤ)^i.val) • g (omit v i)
+
+theorem alternating_square (g : Flag I n → B) (v : Flag I (n+2)) :
+    alternation (alternation g) v=0 := by
+  let read (t : Fin (n+1) → I) : B := if h : Monotone t then g ⟨t,h⟩ else 0
+  have hit (w : Flag I n) : read w=g w := by simp only [read,dif_pos w.monotone] <;> rfl
+  have twice := congrArg (SingularSubdivision.AffineChains.extend read)
+    (SingularSubdivision.AffineChains.boundary_boundary (n+1) (SingularSubdivision.AffineChains.generator (v : Fin (n+3) → I)))
+  simp only [SingularSubdivision.AffineChains.boundary_generator,map_sum,map_smul,
+    SingularSubdivision.AffineChains.extend_generator,map_zero] at twice
+  change (∑ i : Fin (n+3),((-1:ℤ)^i.val) •
+    (∑ j : Fin (n+2),((-1:ℤ)^j.val) • read (omit (omit v i) j)))=0 at twice
+  simpa only [hit,alternation] using twice
+
+end Flags
+
+variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M)
+
+/-- The left support is invariant under the actual deck transformation;
+the right support is an ordinary region of the physical parameter space. -/
+abbrev Carrier (τ : X ⟶ X) (M : TopCat.{0}) :=
+  {p : Set X × Set M // Invariant τ p.1}
+
+end CriticalEmbedding.Coefficients.NestedNormalFlags
 
 namespace CriticalEmbedding.Coefficients.NestedCarrierResolution
 
