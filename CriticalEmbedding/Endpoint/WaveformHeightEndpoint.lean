@@ -43,6 +43,13 @@ private abbrev waveformHeightDualSeminorm (d : ℕ) : SeminormedAddCommGroup (E 
 
 attribute [local instance 2300] waveformHeightDualSeminorm
 
+@[reducible] private local instance (priority := 2500) waveformHeightRiemannianENorm
+    [RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    ENorm (TangentSpace IM x) :=
+  letI : NormedAddCommGroup (TangentSpace IM x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
 private abbrev waveformHeightFormSeminorm (d : ℕ) : SeminormedAddCommGroup (ChartForm (E d)) :=
   ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E d) (F := E d →L[ℝ] ℝ)
 
