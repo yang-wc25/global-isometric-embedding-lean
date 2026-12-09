@@ -812,12 +812,104 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_compact_materials
   exact geometry K U initial w f history small sameC (budget.trans (min_le_left ..)) oldMaterials
     modelTable.2 reader residual guard
 
+/-- Only the old model is pulled back from the stored smooth sheet. The actual
+four-part packet pays for all derivatives of its oscillatory addition.
+Membership of the assembled values supplies the independent span condition. -/
+theorem exists_four_part_terminal_sourceRowGeometry_of_old_model_sheets
+    {H : Type*} [Fintype H] (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (L a : ℝ) (ha : 0 < a)
+    (T : TerminalFourierData Reg Res Mode X Fib) (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ)
+    (K U : Set X) (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T base i) U)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T base e) U) (hi : ∀ e, 0 ≤ initial e)
+    (patch core : H → Set X) (opened : ∀ h, IsOpen (patch h)) (compact : ∀ h, IsCompact (core h))
+    (buffered : ∀ h, core h ⊆ patch h)
+    (basis : H → Fin q → X → Target) (cutoff : H → Fin q → X → ℝ)
+    (basisSmooth : ∀ h l, ContDiffOn ℝ ∞ (basis h l) (patch h))
+    (cutoffSmooth : ∀ h l, ContDiffOn ℝ ∞ (cutoff h l) (patch h))
+    (models : Set Model) (compactModels : IsCompact models)
+    (rank : ∀ B ∈ models, Submodule.span ℝ (Set.range (fun t : X×X ↦ B t.1 t.2)) = ⊤) :
+    ∃ α > (0 : ℝ), ∃ Cmin ≥ (1 : ℝ), ∀ C ≥ Cmin, ∀ (hist : ShapePrices) (oldSheet : H → X → Model),
+    (∀ h, ContDiffOn ℝ ∞ (oldSheet h) (patch h)) →
+    ∃ δ radius R₀ framePrice strengthPrice Czero : ℝ, 0 < δ ∧ 0 < radius ∧ radius ≤ 1 ∧
+      0 ≤ R₀ ∧ 0 ≤ framePrice ∧ 0 ≤ strengthPrice ∧ 0 ≤ Czero ∧
+      ∀ (weight : Ord → X → ℝ) (pulseAmp pulseE : X → ℝ) (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
+      let data := terminalObservationData base weight pulseAmp pulseE rOrd rPulse rTerm
+      ∀ (w : Window Reg (Installation.TerminalMetricBudget.InstalledPacket.Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (f : OldFrame n (criticalDim n) q) (A : ℝ)
+      (ar ai : Res → (x : X) → Fin 2 → Fib x) (read : (x : X) → Fib x →ₗᵢ[ℝ] Target)
+      (axis : Ax → X → Target) (ratio phase : Ax → X → ℝ),
+      let Tact := {T with cosAccel := ar, sinAccel := ai}
+      T.PreservesEnergy ar ai → w.main = packet Tact data read axis → w.receiverSize = receivingScale data axis ratio →
+      w.receiverFirst = receivingFirst data (fun i ↦ fderiv ℝ (phase i)) → w.C = C →
+      w.μ = A*data.terminalRatio → (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+      ∀ history : ShapeInputs J K U initial hist w f, w.eOld+w.t+w.μ ≤ δ →
+      ∀ (leaf : Fin q → H) (modelLeaf : H),
+      (∀ l, MapsTo w.point w.domain (patch (leaf l))) →
+      (∀ l, MapsTo w.point w.observations (core (leaf l))) →
+      (∀ l, EqOn (fun y ↦ f.frame y (EuclideanSpace.single l (1 : ℝ))) (basis (leaf l) l ∘ w.point) w.domain) →
+      (∀ l, f.kind l = .ordinary → EqOn (f.cutoff l) (cutoff (leaf l) l ∘ w.point) w.domain) →
+      MapsTo w.point w.domain (patch modelLeaf) → MapsTo w.point w.observations (core modelLeaf) →
+      EqOn (f.model C w.point) (oldSheet modelLeaf ∘ w.point) w.domain →
+      (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
+      TerminalSourceRowGeometryObservation atlas g m N L a α radius R₀ framePrice strengthPrice Czero
+        w f history.physicalOld := by
+  classical
+  obtain ⟨B,Cut,operators⟩ := exists_compact_oldOperatorMaterials J patch core opened compact buffered
+    basis cutoff basisSmooth cutoffSmooth
+  obtain ⟨α,hα,_,K₀,_,Cmin,hmin,purchase⟩ := exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
+    (q := q) (Donor := Donor) (Copy := Copy) atlas g J hJ T base initial K U
+    hK hU hKU hφ hψ hi models compactModels rank
+  refine ⟨α,hα,Cmin,hmin,?_⟩
+  intro C hC hist oldSheet modelSmooth
+  obtain ⟨Sold,hOld,modelPrice⟩ := exists_compact_coefficient_jet_price core compact oldSheet
+    (fun h y hy ↦ (modelSmooth h).contDiffAt ((opened h).mem_nhds (buffered h hy))) 0 J
+  obtain ⟨packetFee,_,modelOfHistory⟩ := exists_terminal_packet_model_jet_price
+    (Reg := Reg) (Donor := Donor) (Copy := Copy) (d := criticalDim n) (p := criticalDim n) (q := q)
+    J (materialPhase T base) K U hK hU hKU hφ hist
+  obtain ⟨KC,hKC,δ,hδ,V,_,rs,hrs,_,actual⟩ := purchase C hC hist
+  obtain ⟨cap,radius,R₀,P,E₀,Czero,hcap,hr,hr1,hR₀,hP,hE₀,hzero,geometry⟩ :=
+    exists_source_geometry_of_smoothed_rows (Reg := Reg) (Id := Installation.TerminalMetricBudget.InstalledPacket.Label base)
+      (Donor := Donor) (Copy := Copy) (d := criticalDim n) atlas g m N J order L a ha hist
+      (fun _ ↦ B) (fun _ ↦ Cut) C K₀ KC δ (Sold+packetFee) V α rs hKC hα hrs
+  refine ⟨min δ cap,radius,R₀,P,E₀,Czero,lt_min hδ hcap,hr,hr1,hR₀,hP,hE₀,hzero,?_⟩
+  intro weight pulseAmp pulseE rOrd rPulse rTerm data w f A ar ai read axis ratio phase Tact energy realized
+    sizes first sameC amplitude unit history budget leaf modelLeaf domain sample cols masks modelDomain modelSample sameOld member
+  have valid := history.valid
+  have oldMaterials := operators w.domain w.observations valid.openDomain valid.observed f leaf w.center w.scale
+    valid.scale_le (fun l y hy ↦ domain l hy) (fun l y hy ↦ sample l hy) cols masks
+  have modelBound : ∀ j ≤ J, ∀ y ∈ core modelLeaf, ‖iteratedFDeriv ℝ j (oldSheet modelLeaf) y‖ ≤ Sold := by
+    intro j hj y hy
+    simpa only [Nat.add_zero] using modelPrice modelLeaf j hj y hy
+  have oldTable := native_operator_material valid.openDomain valid.observed w.center w.scale valid.scale_le
+    (fun y hy ↦ modelDomain hy) (fun y hy ↦ modelSample hy) (modelSmooth modelLeaf)
+    (C := ⟨Sold,hOld⟩) modelBound sameOld
+  have packetPhase : w.main.phase = materialPhase T base := by
+    rw [realized]
+    funext l x
+    cases l <;> rfl
+  have oldJet : JetBudget J nativeScale w.domain w.observations (f.model w.C w.point) Sold := by
+    rw [sameC]
+    exact oldTable.2
+  have modelTable := modelOfHistory initial w f history packetPhase Sold oldJet
+  have small : w.μ ≤ cap := (le_add_of_nonneg_left (add_nonneg valid.oldError_nonneg valid.t_nonneg)).trans
+    (budget.trans (min_le_right ..))
+  have paid := actual weight pulseAmp pulseE rOrd rPulse rTerm w f A ar ai read axis ratio phase energy realized sizes first
+    sameC amplitude unit history (budget.trans (min_le_left ..))
+  obtain ⟨reader,residual,guard⟩ := paid (by
+    intro accel y hy
+    simpa only [terminalShapeModel,sameC,accel y (valid.observed hy)] using member y hy)
+  exact geometry K U initial w f history small sameC (budget.trans (min_le_left ..)) oldMaterials
+    modelTable reader residual guard
+
 end FourPartSource
 
 end Source
 
 #print axioms exists_four_part_terminal_sourceRowGeometry_of_history
 #print axioms exists_four_part_terminal_sourceRowGeometry_of_compact_materials
+#print axioms exists_four_part_terminal_sourceRowGeometry_of_old_model_sheets
 
 #print axioms terminal_installed_hessian_of_history
 #print axioms exists_terminal_material_sourceRowGeometry_of_history

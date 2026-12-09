@@ -289,6 +289,45 @@ private theorem terminal_basis_row_reading (w : Win) (f : OldFrame n p q) (hμ :
   simp only [e,EuclideanSpace.basisFun_apply]
   exact congrArg (fun z : Q ↦ w.μ⁻¹*inner ℝ (EuclideanSpace.single i (1:ℝ)) z) absorb
 
+/-- The bought main-packet Hessian and its error have the same price before
+the window is chosen. Their difference is the actual oscillatory acceleration. -/
+theorem exists_terminal_packet_model_jet_price (J : ℕ) (φ : Label → X → ℝ)
+    (K U : Set X) (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) U) (hist : ShapePrices) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (initial : MainPacket.Event Label d → ℝ) (w : Win) (f : OldFrame n p q),
+      ∀ history : ShapeInputs J K U initial hist w f, w.main.phase = φ → ∀ oldPrice : ℝ,
+      JetBudget J nativeScale w.domain w.observations (f.model w.C w.point) oldPrice →
+      JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) (oldPrice+fee) := by
+  obtain ⟨B,hB,buy⟩ := exists_packet_hessian_prices (pReg := Reg) (pF := d) (pD := p)
+    J φ K U hK hU hKU hφ hist.mainMask hist.mainTransport hist.mainAccel
+    hist.mainMask.coe_nonneg hist.mainTransport.coe_nonneg hist.mainAccel.coe_nonneg
+  refine ⟨(2:ℝ)^J*(hist.reader:ℝ)*(2*B),by positivity,?_⟩
+  intro initial w f history phase oldPrice old
+  have valid := history.valid
+  have width : (w.scale:ℝ) ≤ w.t := by
+    rw [history.ratio]
+    exact (le_div_iff₀ history.previousWidth.property).2
+      (mul_le_of_le_one_right w.scale.property.le history.width_le_one)
+  obtain ⟨error,hessian,_⟩ := buy w.main w.mainPrices w.center w.scale w.domain w.observations w.t
+    phase valid.openDomain valid.observed valid.material valid.compactMaterial width
+    valid.t_nonneg valid.t_le valid.regularMain history.mainBound
+  let H := fun y ↦ fderiv ℝ (fderiv ℝ (w.main.position w.center w.scale)) y
+  let A := packetAcceleration w.main w.center w.scale
+  have diff : JetBudget J nativeScale w.domain w.observations (H-A) B :=
+    error.le (mul_le_of_le_one_right hB.le valid.t_le)
+  have raw := JetBudget.add valid.openDomain valid.observed hessian
+    (JetBudget.const_smul valid.openDomain valid.observed (-1:ℝ) diff)
+  have accel : JetBudget J nativeScale w.domain w.observations A (2*B) := by
+    change JetBudget J nativeScale w.domain w.observations (H+(-1:ℝ) • (H-A)) (B+|(-1:ℝ)|*B) at raw
+    simpa only [neg_one_smul,add_neg_eq_sub,sub_sub_cancel,abs_neg,abs_one,one_mul,two_mul] using raw
+  let first := ContinuousLinearMap.compL ℝ X Y Q
+  let second := ContinuousLinearMap.compL ℝ X (X →L[ℝ] Y) (X →L[ℝ] Q)
+  have normOne : ‖second.comp first‖ ≤ 1 := (second.opNorm_comp_le first).trans <|
+    (mul_le_mul (ContinuousLinearMap.norm_compL_le ℝ X (X →L[ℝ] Y) (X →L[ℝ] Q))
+      (ContinuousLinearMap.norm_compL_le ℝ X Y Q) first.opNorm_nonneg zero_le_one).trans_eq (one_mul _)
+  have read := JetBudget.bilinear valid.openDomain valid.observed (second.comp first) normOne history.oldReading accel
+  exact JetBudget.add valid.openDomain valid.observed old read
+
 /-- A normal reader sends the projected Hessian to its raw reading.
 The synthesis of its adjoint columns is the contraction of this same
 vector tensor in arbitrary coefficient direction v. -/
@@ -1043,6 +1082,7 @@ end Smoothing
 #print axioms exists_four_part_terminal_smoothed_shape_floor_of_history
 #print axioms exists_four_part_terminal_row_floor_uniform_ratios
 #print axioms exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
+#print axioms exists_terminal_packet_model_jet_price
 
 end CriticalEmbedding.Convergence
 end
