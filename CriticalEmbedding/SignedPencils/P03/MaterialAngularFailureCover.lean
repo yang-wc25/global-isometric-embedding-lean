@@ -8,6 +8,7 @@ exceptional set of the full material evaluation after the measured
 compression election. Both parts are covered projectively. -/
 
 noncomputable section
+set_option maxHeartbeats 1200000
 
 namespace CriticalEmbedding.SignedPencils.P03
 
