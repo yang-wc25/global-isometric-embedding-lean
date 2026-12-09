@@ -35,8 +35,16 @@ theorem fourHarmonic_real_smooth : ContDiff ℝ ∞ (fun t : ℝ => fourHarmonic
     fin_cases j <;> dsimp [g] <;> fun_prop
   have two (s : ℝ) : (2 : ℕ) • (s : Real.Angle)=((2*s : ℝ) : Real.Angle) := by
     rw [← Real.Angle.coe_nsmul,two_nsmul,two_mul]
-  simpa only [fourHarmonicColumn,two,Real.Angle.cos_coe,Real.Angle.sin_coe,g,Function.comp_def] using
-    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.comp hg
+  let toColumn : (Fin 4 → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 4) :=
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm
+  have same : (fun t : ℝ => fourHarmonicColumn (t : Real.Angle)) = toColumn ∘ g := by
+    funext t
+    apply PiLp.ext
+    intro j
+    fin_cases j <;> simp only [Function.comp_apply,toColumn,g,fourHarmonicColumn,
+      two,Real.Angle.cos_coe,Real.Angle.sin_coe,PiLp.coe_symm_continuousLinearEquiv] <;> rfl
+  rw [same]
+  exact toColumn.contDiff.comp hg
 
 theorem integerEnergyValue_lift_smooth (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (i : OldLine n) :
     ContDiff ℝ ∞ (fun v : Ang => integerEnergyValue A (fun j => (v j : Real.Angle)) i) := by
@@ -56,38 +64,51 @@ theorem energyColumnOperator_apply {V : Type*} [NormedAddCommGroup V] [InnerProd
   congrArg (fun B : FourEnergy →ₗ[ℝ] V => B u) (energyColumnEquiv.symm_apply_apply H)
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (x : M)
-  {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] Par) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+  {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] NormalCoefficientParameters n) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
 
 local notation "Src" => (Fin k → ℝ) × (Ang × Nrm x)
 
-def fixedSlowEquation (R : OldLine n → Ang → Frm →L[ℝ] ℝ) (z : Src) : Frm :=
-  fun w => ∑ i, R i z.2.1 (Pi.single w 1) * inner ℝ z.2.2
+def fixedSlowEquation (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (x : M) {k : ℕ}
+    (coord : (Fin k → ℝ) ≃L[ℝ] NormalCoefficientParameters n) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+    (R : OldLine n → (Fin (n/20) → ℝ) → (Fin (2*n-1) → ℝ) →L[ℝ] ℝ)
+    (z : (Fin k → ℝ) × ((Fin (n/20) → ℝ) × normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) :
+    Fin (2*n-1) → ℝ :=
+  fun w => ∑ i : OldLine n, R i z.2.1 (Pi.single w 1) * inner ℝ z.2.2
     (seed.parameterNormal x (coord z.1 i) (integerEnergyValue A (fun j => (z.2.1 j : Real.Angle)) i))
 
+include seed x coord A in
 theorem fixedSlowEquation_smooth (R : OldLine n → Ang → Frm →L[ℝ] ℝ) (U : Set Ang)
     (hR : ∀ i,ContDiffOn ℝ ∞ (R i) U) :
-    ContDiffOn ℝ ∞ (fixedSlowEquation seed x coord A R) ((univ : Set (Fin k → ℝ)) ×ˢ (U ×ˢ univ)) := by
+    ContDiffOn ℝ ∞ (fixedSlowEquation seed x coord A R : Src → Frm)
+      ((univ : Set (Fin k → ℝ)) ×ˢ (U ×ˢ (univ : Set (Nrm x)))) := by
+  letI : NormedSpace ℝ (EnergyColumnSpace (Nrm x)) :=
+    PiLp.normedSpace (p := 2) (𝕜 := ℝ) (β := fun _ : Fin 4 => Nrm x)
   let v : Src → Ang := fun z => z.2.1
   have hv : ContDiff ℝ ∞ v := contDiff_fst.comp contDiff_snd
   have hl : ContDiff ℝ ∞ (fun z : Src => z.2.2) := contDiff_snd.comp contDiff_snd
   apply contDiffOn_pi.mpr
   intro w
+  change ContDiffOn ℝ ∞ (fun z : Src => ∑ i : OldLine n, R i z.2.1 (Pi.single w 1) *
+    inner ℝ z.2.2 (seed.parameterNormal x (coord z.1 i) (integerEnergyValue A (fun j => (z.2.1 j : Real.Angle)) i)))
+    ((univ : Set (Fin k → ℝ)) ×ˢ (U ×ˢ (univ : Set (Nrm x))))
   apply ContDiffOn.sum
   intro i _
   have hcoef : ContDiff ℝ ∞ (fun z : Src => energyColumnOperator (seed.parameterColumns x (coord z.1 i))) :=
-    energyColumnOperator.contDiff.comp ((seed.parameterColumns_contDiff x).comp
+    (energyColumnOperator (V := Nrm x)).contDiff.comp ((seed.parameterColumns_contDiff x).comp
       ((contDiff_apply ℝ _ i).comp (coord.contDiff.comp contDiff_fst)))
   have hval := hcoef.clm_apply ((integerEnergyValue_lift_smooth A i).comp hv)
-  have hpair := (hl.inner ℝ hval).contDiffOn
-  have hfac := ((hR i).comp hv.contDiffOn (fun z hz => hz.2.1)).clm_apply
+  have maps : MapsTo v ((univ : Set (Fin k → ℝ)) ×ˢ (U ×ˢ (univ : Set (Nrm x)))) U := fun _ hz => hz.2.1
+  have hfac := ((hR i).comp hv.contDiffOn maps).clm_apply
     (contDiffOn_const (c := (Pi.single w 1 : Frm)))
-  simpa only [v,UnitReferenceSeed.parameterColumns,energyColumnOperator_apply] using hfac.mul hpair
+  simpa only [v,Function.comp_apply,UnitReferenceSeed.parameterColumns,energyColumnOperator_apply] using
+    hfac.mul (hl.inner ℝ hval).contDiffOn
 
+include seed x coord A in
 theorem fixedSlowEquation_submersive (R : OldLine n → Ang → Frm →L[ℝ] ℝ) (z : Src)
-    (hd : DifferentiableAt ℝ (fixedSlowEquation seed x coord A R) z)
+    (hd : DifferentiableAt ℝ (fixedSlowEquation seed x coord A R : Src → Frm) z)
     (rank : ∀ i,3 ≤ Module.finrank ℝ (seed.deformed (coord z.1) i x).toLinearMap.range)
     (hn : z.2.2 ≠ 0) (detect : ∀ w : Frm,(∀ i,R i z.2.1 w=0) → w=0) :
-    Surjective (fderiv ℝ (fixedSlowEquation seed x coord A R) z) := by
+    Surjective (fderiv ℝ (fixedSlowEquation seed x coord A R : Src → Frm) z) := by
   intro t
   let F : Module.Dual ℝ Frm := (Pi.basisFun ℝ (Fin (2*n-1))).constr ℝ t
   let row (i : OldLine n) := (R i z.2.1).toLinearMap
@@ -112,7 +133,8 @@ theorem fixedSlowEquation_submersive (R : OldLine n → Ang → Frm →L[ℝ] �
     simpa only [h0] using hd.hasFDerivAt
   have jac := hj.comp_hasDerivAt 0 dr
   refine ⟨direction,funext fun w => ?_⟩
-  have eval := (ContinuousLinearMap.proj (R := ℝ) w).hasFDerivAt.comp_hasDerivAt 0 jac
+  let ev : Frm →L[ℝ] ℝ := ContinuousLinearMap.proj w
+  have eval := ev.hasFDerivAt.comp_hasDerivAt 0 jac
   have obs := seed.movedReading_hasDerivAt (coord z.1) u x row z.2.2 read (Pi.single w 1)
   have eq (s : ℝ) : fixedSlowEquation seed x coord A R (ray s) w =
       ∑ i,row i (Pi.single w 1) * inner ℝ z.2.2.val (seed.deformed (coord z.1+s•u) i x (read i)) := by
@@ -130,37 +152,54 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 local notation "Y" => StressCoordinateModel n
-variable (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
   (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
 /-- Original compression in the material chart at x, restricted to the
 actual kernel of the measured held map at this specific old torus lift. -/
-def fixedSlowCompression (pulse : Icc lo hi) (a : Par) (v : Ang) :
+def fixedSlowCompression (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (x : M)
+    (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (raw : D.Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ)
+    (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) (lo hi ε δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+    (pulse : Icc lo hi) (a : NormalCoefficientParameters n) (v : Fin (n/20) → ℝ) :
     let y : Host := (extChartAt Iₘ x x,v,pulse.val)
-    let H := nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε
+    let H := nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) b x D raw z m ρ θ d ds δ C ε
     (H y).ker →ₗ[ℝ] Nrm x :=
   let y : Host := (extChartAt Iₘ x x,v,pulse.val)
-  let H := nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε
-  (∑ i, (chartOptionalRow D raw z sf ds b x i y).toLinearMap.smulRight
+  let H := nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (code := code) b x D raw z m ρ θ d ds δ C ε
+  (∑ i : OldLine n, (chartOptionalRow (I := Iₘ) D raw z sf ds b x i y).toLinearMap.smulRight
     (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (fun j => (v j : Real.Angle)) i))).domRestrict (H y).ker
 
-theorem fixedSlowCompression_apply (pulse : Icc lo hi) (a : Par) (v : Ang) (Q) :
-    fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse a v Q =
-      ∑ i, (chartOptionalRow D raw z sf ds b x i (extChartAt Iₘ x x,v,pulse.val) Q.val) •
+theorem fixedSlowCompression_apply (pulse : Icc lo hi) (a : Par) (v : Ang)
+    (Q : ((nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) b x D raw z m ρ θ d ds δ C ε) (extChartAt Iₘ x x,v,pulse.val)).ker) :
+    fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse a v Q =
+      ∑ i, (chartOptionalRow (I := Iₘ) D raw z sf ds b x i (extChartAt Iₘ x x,v,pulse.val) Q.val) •
         seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (fun j => (v j : Real.Angle)) i) := by
   simp only [fixedSlowCompression,LinearMap.domRestrict_apply,LinearMap.sum_apply,LinearMap.smulRight_apply] <;> rfl
 
 theorem fixedSlowCompression_bad_null (hn : 100≤n) (hinj : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
     (r κ : ℝ) (rank : ∀ a∈Metric.closedBall (0 : Par) r, ∀ i, 3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ) (pulse : Icc lo hi) :
+    (frames : NativeOptionalFramesOn (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ) (pulse : Icc lo hi) :
     volume {p : Fin k → ℝ | coord p∈Metric.closedBall (0 : Par) r ∧ ∃ v : Ang,
-      ¬Surjective (fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse (coord p) v)}=0 := by
+      ¬Surjective (fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+        seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse (coord p) v)}=0 := by
   let slow (v : Ang) : Host := (extChartAt Iₘ x x,v,pulse.val)
-  let H := nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε
-  let T (p : Fin k → ℝ) (v : Ang) := fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse (coord p) v
+  let H := nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (code := code) b x D raw z m ρ θ d ds δ C ε
+  let T (p : Fin k → ℝ) (v : Ang) : (H (slow v)).ker →ₗ[ℝ] Nrm x :=
+    fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse (coord p) v
   let bad : Set Src := {s | coord s.1∈Metric.closedBall (0 : Par) r ∧ s.2.2≠0 ∧ ∀ Q, inner ℝ s.2.2 (T s.1 s.2.1 Q)=0}
   apply measure_mono_null (t := Prod.fst '' bad)
   · rintro p ⟨hp,v,fail⟩
@@ -176,14 +215,14 @@ theorem fixedSlowCompression_bad_null (hn : 100≤n) (hinj : Injective (mfderiv 
   intro s hs
   obtain ⟨hp,hl,hzero⟩ := hs
   obtain ⟨U,ho,hy,_,fr,_,ker,hr,_,span,_,_,_⟩ := frames x x (mem_extChartAt_source (I := Iₘ) x) s.2.1 pulse
-  let R (i : OldLine n) (v : Ang) := frameOptionalRow D raw z sf ds b x fr i (slow v)
+  let R (i : OldLine n) (v : Ang) : Frm →L[ℝ] ℝ := frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i (slow v)
   let O := slow ⁻¹' U
   have hc : ContDiff ℝ ∞ slow := contDiff_const.prodMk (contDiff_id.prodMk contDiff_const)
   have hopen : IsOpen O := ho.preimage hc.continuous
   let W := (univ : Set (Fin k → ℝ)) ×ˢ (O ×ˢ (univ : Set (Nrm x)))
   have hW : IsOpen W := isOpen_univ.prod (hopen.prod isOpen_univ)
   have hsW : s∈W := ⟨mem_univ _,hy,mem_univ _⟩
-  let eqn := fixedSlowEquation seed x coord z.oldRows R
+  let eqn : Src → Frm := fixedSlowEquation seed x coord z.oldRows R
   have smooth : ContDiffOn ℝ ∞ eqn W := fixedSlowEquation_smooth seed x coord z.oldRows R O
     (fun i => (hr i).comp hc.contDiffOn (fun _ h => h))
   have eq0 (t : Src) (ht : t∈W) (hbad : t∈bad) : eqn t=0 := by
@@ -195,7 +234,8 @@ theorem fixedSlowCompression_bad_null (hn : 100≤n) (hinj : Injective (mfderiv 
       rw [← (ker y ht.2.1).2]
       exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i,rfl⟩)
     have hz := hbad.2.2 (⟨q,hker⟩ : (H y).ker)
-    change inner ℝ t.2.2 (fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse (coord t.1) t.2.1 ⟨q,hker⟩)=0 at hz
+    change inner ℝ t.2.2 (fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse (coord t.1) t.2.1 ⟨q,hker⟩)=0 at hz
     rw [fixedSlowCompression_apply,inner_sum] at hz
     simp only [real_inner_smul_right] at hz
     simpa only [eqn,fixedSlowEquation,R,frameOptionalRow,rowInFrame_apply,u,q,y,slow] using hz
@@ -211,8 +251,9 @@ theorem fixedSlowCompression_bad_null (hn : 100≤n) (hinj : Injective (mfderiv 
     rw [LinearMap.range_eq_top.mpr sur,finrank_top]
     simp only [Module.finrank_prod,Module.finrank_fin_fun,hdimN]
     omega
-  obtain ⟨V₀,hV,hsv,_,null⟩ := GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null hW smooth
-    contDiff_fst.contDiffOn hsW (eq0 s hsW ⟨hp,hl,hzero⟩) dim
+  obtain ⟨V₀,hV,hsv,_,null⟩ := GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null
+    (A := Src) (F := Frm) (p := k) (f := eqn) (α := (Prod.fst : Src → Fin k → ℝ)) (x := s)
+    hW smooth contDiff_fst.contDiffOn hsW (eq0 s hsW ⟨hp,hl,hzero⟩) dim
   refine ⟨V₀∩W,hV.inter hW,⟨hsv,hsW⟩,measure_mono_null ?_ null⟩
   rintro _ ⟨t,⟨hb,ht⟩,rfl⟩
   exact ⟨t,⟨ht.1,eq0 t ht.2 hb⟩,rfl⟩
@@ -221,14 +262,18 @@ theorem fixedSlowCompression_bad_null (hn : 100≤n) (hinj : Injective (mfderiv 
 works at all old angles for this fixed slow material-pulse point. -/
 theorem elect_fixedSlowCompression (hn : 100≤n) (hinj : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
     (r κ : ℝ) (rank : ∀ a∈Metric.closedBall (0 : Par) r, ∀ i, 3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ) (pulse : Icc lo hi)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ) (pulse : Icc lo hi)
     (P : Set (Fin k → ℝ)) (hP : 0<volume P) (hsub : ∀ p∈P,coord p∈Metric.closedBall (0 : Par) r) :
-    ∃ p∈P,∀ v : Ang,Surjective (fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse (coord p) v) := by
+    ∃ p∈P,∀ v : Ang,Surjective (fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse (coord p) v) := by
   by_contra! h
-  have hz := fixedSlowCompression_bad_null seed x coord D raw z m ρ sf θ d ds b g lo hi ε δ C code hn hinj r κ rank frames pulse
+  have hz := fixedSlowCompression_bad_null (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed x coord D raw z m ρ sf θ d ds b g lo hi ε δ C hn hinj r κ rank frames pulse
   exact (ne_of_gt hP) (measure_mono_null (fun p hp => ⟨hsub p hp,h p hp⟩) hz)
 
 #print axioms fixedSlowCompression_bad_null
 #print axioms elect_fixedSlowCompression
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+
