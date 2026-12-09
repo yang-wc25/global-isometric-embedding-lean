@@ -199,9 +199,11 @@ private theorem angular_transport_geometry (j : S ≃ₗ[ℝ] SymmetricSquare V)
   have hpos := hscore.eventually (Ioi_mem_nhds (show 0 < sign * mixedStressCovector j
     (ξ (C₀,z)) (ξ (C₀,z)) (rankQKernelGraph C₀ C₀ σ) by
       simpa only [ξ,hcen,openedKernelGraph_self] using positive))
-  have pivot := ((rankQBlockA_contDiff C₀).continuous.continuousAt (x := C₀)).eventually hi₀.eventually_nhds
+  have pivot : ∀ᶠ C : S →L[ℝ] N in 𝓝 C₀, (rankQBlockA C₀ C).IsInvertible :=
+    ((rankQBlockA_contDiff C₀).continuous.continuousAt (x := C₀)).eventually hi₀.eventually_nhds
   have hpiv : ∀ᶠ a : (S →L[ℝ] N) × Z in 𝓝 (C₀,z), (rankQBlockA C₀ a.1).IsInvertible :=
-    continuous_fst.continuousAt.eventually pivot
+    (show Tendsto (Prod.fst : (S →L[ℝ] N) × Z → (S →L[ℝ] N))
+      (𝓝 (C₀,z)) (𝓝 C₀) from continuous_fst.tendsto _).eventually pivot
   refine ⟨href,hcen,?_⟩
   filter_upwards [hG,hψ,hpos,hpiv] with a hg hψa hpa hia
   refine ⟨hg.1,?_,hψa,hg.2.2.trans (node a.2),hpa⟩
@@ -304,8 +306,9 @@ private theorem transported_angular_floor_at_chart [FiniteDimensional ℝ Z]
           ψ (v.1,coord v) = v.2 := by
   intro ψ
   let src := fun w : Z => (H w).val
-  have hs : ∀ᶠ w in 𝓝 z, ContDiffAt ℝ ∞ src w :=
-    (H.open_source.mem_nhds hz).mono fun w hw => (ha w hw).contDiffAt
+  have hs : ∀ᶠ w in 𝓝 z, ContDiffAt ℝ ∞ src w := by
+    filter_upwards [H.open_source.mem_nhds hz] with w hw
+    exact (ha w hw).contDiffAt
   have positive : 0 < sign * mixedStressCovector j (chart (1,p₀)) (chart (1,p₀)) (σ : S) := by
     simpa only [hmark,mixedStressPencil_apply,mixedStressCovector_apply] using hsign
   obtain ⟨href,hcen,hgeo⟩ := angular_transport_geometry j C₀ hC chart σ sign p₀ src z hmark hs
