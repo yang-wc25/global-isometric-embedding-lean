@@ -42,14 +42,16 @@ private local instance openRegularRootsCompactAngle : CompactSpace Real.Angle :=
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory Iₘ M n pos)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
-variable (x : M) (pulse : Icc lo hi) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] Par)
+variable (x : M) (pulse : Icc lo hi) {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] NormalCoefficientParameters n)
   {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 
 local notation "Compression" => fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
@@ -94,7 +96,10 @@ private theorem fixed_parameter_augmented_injective {P A Y : Type*}
 /-- A single chart controls nearby moving parameters, roots and directions.
 At every root in it the genuine vertical derivative still has only the
 radial kernel. Zeros with the same fixed left height agree. -/
-theorem simpleRoot_stable_chart (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+theorem simpleRoot_stable_chart (κ : ℝ) (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ)
     (a : Par) (u : Mark) (hu : u.2≠0) (root : Root a u)
     (reg : ∀ du : Mark,Dir a u du → du.1=0 ∧ du.2∈Submodule.span ℝ {u.2}) :
     ∃ V : Set (Par×Mark),IsOpen V ∧ (a,u)∈V ∧
@@ -149,7 +154,10 @@ private theorem inner_scale_to_height {V : Type*} [NormedAddCommGroup V] [InnerP
   have eq : inner ℝ u u/(c*inner ℝ u u)*c=1 := by field_simp
   rw [eq,one_smul]
 
-private theorem regular_pair_near (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+private theorem regular_pair_near (κ : ℝ) (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
     (a₀ : Par) (reg : regularProjectiveRoots seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a₀)
@@ -220,7 +228,10 @@ private theorem regular_pair_near (κ : ℝ) (frames : NativeOptionalFramesOn D 
   · exact (congrArg (fun s : Mark => fun j => (s.1 j : Real.Angle)) ident).trans (equals v.1).symm
   · exact (congrArg (fun s : Mark => Submodule.span ℝ {s.2}) ident).trans (span_rescale v.2 (c t) cn)
 
-theorem isOpen_regularProjectiveRoots (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+theorem isOpen_regularProjectiveRoots (κ : ℝ) (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ)
     (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε)) :
     IsOpen {a : Par | regularProjectiveRoots seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a} := by
@@ -274,6 +285,7 @@ theorem isOpen_regularProjectiveRoots (κ : ℝ) (frames : NativeOptionalFramesO
     rw [lines] at hline
     exact ⟨hw,(Submodule.smul_mem_iff _ cn).mp hline⟩
 
+include coord in
 /-- Relative exceptional-set avoidance now fixes any compact boundary of
 regular parameters, including parameters that already have a simple root.
 A whole neighborhood of each prescribed face is fixed. -/
@@ -281,7 +293,10 @@ theorem fixed_regular_boundary_translation (hn : 100≤n) (hiRef : Injective (mf
     (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
     (r κ : ℝ) (rank : ∀ a∈Metric.closedBall (0 : Par) r,∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ)
     (K B : Set X) (hK : IsCompact K) (hB : IsCompact B) (test : X → Par)
     (smooth : ContDiff ℝ ∞ test) (dim : Module.finrank ℝ X≤n+5) (ball : MapsTo test K (Metric.ball 0 r))
     (boundary : ∀ t∈B,regularProjectiveRoots seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse (test t))
