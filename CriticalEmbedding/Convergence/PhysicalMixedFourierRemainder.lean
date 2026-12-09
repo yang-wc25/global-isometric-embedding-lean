@@ -213,6 +213,33 @@ def mixedFourthZeroTensor (L : Site) (A B C : Weight) :
   exact mixedFourthZeroForm_symm L A B C (owner x) (L.chart (owner x) x)
     (forwardChartFrame (L.chart (owner x)) x v) (forwardChartFrame (L.chart (owner x)) x w)
 
+/-- The global fourth tensor can be sampled before choosing the third
+normal mean. Its modes, both ordered cross terms and the second self
+term use the original weights. -/
+theorem mixed_fourth_zero_tensor_independent_of_third_mean (L : Site) (A B C : Weight)
+    (cover : MixedPrimaryCover L A) (primaryMean : A.weight.mean = 0)
+    (mean : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ mean) :
+    let C' : Weight := ⟨{C.weight with mean := mean, meanSmooth := smooth}, C.label⟩
+    (mixedFourthZeroTensor L A B C).val = (mixedFourthZeroTensor L A B C').val := by
+  intro C'
+  have nonzero (i : Fin A.weight.count) : A.label i ≠ 0 := by
+    intro zero
+    have read := DFunLike.congr_fun zero (cover.primary i)
+    rcases cover.label i with plus | minus
+    · simpa only [plus,Finsupp.single_eq_same,Finsupp.zero_apply,one_ne_zero] using read
+    · simpa [minus] using read
+  funext x
+  let o := (mixedFourth_chart_cover L x).choose
+  let e := L.chart o
+  have hx : x ∈ e.source := (mixedFourth_chart_cover L x).choose_spec
+  have he := nativeChart_mem_maximalAtlas (L.atlas.smoothChart o) (L.center o) L.scale
+  let k := fun W : Weight ↦ W.carriers (L.phase o) (L.wavelength o)
+  have same : mixedFourthZeroForm L A B C o (e x) = mixedFourthZeroForm L A B C' o (e x) :=
+    quarticFourth_zero_mean_independent (k A) (k B) (k C) e he (e x) (e.map_source hx)
+      primaryMean nonzero mean smooth
+  exact congrArg (fun Q : ChartForm X ↦
+    (maximalTensorReconstruct e (fun _ ↦ Q) x).toLinearMap₁₂) same
+
 /-- Every material observer reads its own full zero coefficient from the
 single section, even when the partition chose a different chart at that point. -/
 theorem mixed_fourth_zero_tensor_chart (site : Site) (phase : κ → M → ℝ)
@@ -624,6 +651,36 @@ theorem meanReady_of_remaining_errors {α : Type*} (hδ : 0 ≤ δ) (I : Finset 
     Lₚ.slope_ne hδ m I means value
     (G.fourierMeanErrorBounds site phase wave U V Z i j d m gain price T δ meanValue meanError Lₚ.slope I means paid)
 
+/-- A normal sampler purchased from the third weight's modes supplies
+mean readiness for the full fourth Fourier data, with the original
+third mean restored in every principal component. -/
+theorem meanReady_of_fourth_mode_sampling
+    (G₄ : MixedFourierCells (Cut := Cut) (S := S) (F := F) (q := q) Lₚ U V Z 2)
+    (cover : MixedPrimaryCover Lₚ U) (primaryMean : U.weight.mean = 0)
+    {α : Type*} (hδ : 0 ≤ δ) (I : Finset α) (means : α → QuarticMeanField n M) :
+    let Z₀ : Weight := ⟨{Z.weight with mean := 0, meanSmooth := contMDiff_const}, Z.label⟩
+    let Q := mixedChartSelection Lₚ.demand U V Z Lₚ.phase Lₚ.wavelength 2
+    let D := mixedComponentData (G₄.words site phase wave U V Z 2 j) j Lₚ.chart d m Lₚ.slope
+      Lₚ.amplitude gain price T δ meanValue meanError
+    (∀ b, ∀ z ∈ Lₚ.obs b,
+      meanObservationPrice ((finiteNormalMean I means).field ∘ ((Lₚ.chart b).symm : X → M)) z m δ ≤ D.meanValue b z) →
+    (∀ b, ∀ z ∈ Lₚ.obs b, ∀ k ≤ m, ∀ u v : X,
+      ∃ (O : Set X) (read : α → X → X → X → ℝ), IsOpen O ∧ z ∈ O ∧
+        (∀ a ∈ I, NormalMeanReading Lₚ.G (Lₚ.chart b) Lₚ.slope (means a) O (read a)) ∧
+        Nonempty (QuarticComponentJet (fun y ↦
+          chartBilinCoefficient (Lₚ.chart b) (mixedFourthZeroTensor Lₚ U V Z₀).val u v y -
+            ∑ a ∈ I, read a u v y) z k δ (meanError b z k * (‖u‖ * ‖v‖)))) →
+    D.MeanReady Lₚ.chart Lₚ.obs Q.tensor Lₚ.G Lₚ.slope δ m (finiteNormalMean I means) := by
+  intro Z₀ Q D value sampled
+  apply G₄.meanReady_of_remaining_errors site phase wave U V Z 2 j d m gain price T δ meanValue meanError
+    hδ I means value
+  apply fourth_remaining_of_normal_sampling site phase wave U V Z j d m gain price T δ meanValue meanError
+    G₄ Lₚ.slope I means
+  have same : (mixedFourthZeroTensor Lₚ U V Z).val = (mixedFourthZeroTensor Lₚ U V Z₀).val :=
+    mixed_fourth_zero_tensor_independent_of_third_mean Lₚ U V Z cover primaryMean 0 contMDiff_const
+  rw [same]
+  exact sampled
+
 end MixedFourierCells
 
 #print axioms physicalGram_zero_transpose
@@ -635,6 +692,8 @@ end MixedFourierCells
 #print axioms MixedFourierCells.two_remaining_errors
 #print axioms MixedFourierCells.fourierMeanErrorBounds
 #print axioms MixedFourierCells.meanReady_of_remaining_errors
+#print axioms mixed_fourth_zero_tensor_independent_of_third_mean
+#print axioms MixedFourierCells.meanReady_of_fourth_mode_sampling
 
 end CriticalEmbedding.Convergence
 end

@@ -317,6 +317,19 @@ theorem MixedPhysicalWeight.returned_velocity_mode_window_of_occupied_seeds {Cut
   rw [seedMass_chart_slot primary incoming slot wordDegree cuts chart] at paid
   exact ⟨O,fees,opened,hit,inside,rows,paid⟩
 
+private theorem MixedPhysicalWeight.returned_velocity_slots_with_mean
+    (N : ℕ) (v : Pos) (b : ι) (z : X) (meanFee : ℝ) (nonneg : 0 ≤ meanFee)
+    (meanJet : ∀ t ≤ N, (v:ℝ)^t*‖iteratedFDeriv ℝ (t+1) (W.weight.mean ∘ ((Lᵣ.chart b).symm : X → M)) z‖ ≤ meanFee)
+    (O : Set X) (f : Fin W.weight.count → ℝ) (opened : IsOpen O) (hit : z ∈ O) (target : O ⊆ (Lᵣ.chart b).target)
+    (rows : ∀ a, ForcingJet N v O {z} (fun x ↦ (fullIntegerVelocityOperators (tabᵣ b) (Lᵣ.chart b) x (some a)).1) (f a) ∧
+      ForcingJet N v O {z} (fun x ↦ (fullIntegerVelocityOperators (tabᵣ b) (Lᵣ.chart b) x (some a)).2) (f a)) :
+    FullVelocityJetTable (tabᵣ b) (Lᵣ.chart b) N v O {z} (Option.elim' meanFee f) := by
+  have mean := fullIntegerVelocityOperators_mean (tabᵣ b) (Lᵣ.chart b)
+    (nativeChart_mem_maximalAtlas (Lᵣ.atlas.smoothChart b) _ _) N v O {z}
+    opened (Set.singleton_subset_iff.2 hit) target meanFee nonneg
+    (fun t ht w hw ↦ by rcases Set.mem_singleton_iff.mp hw with rfl; exact meanJet t ht)
+  exact fullVelocityJetTable_of_slots (tabᵣ b) (Lᵣ.chart b) N v O {z} meanFee f mean rows
+
 /-- Adjoin the derivative budget of this very output's mean to the observed
 slow modes. The mean and mode fees retain their separate amplitude exponents. -/
 theorem MixedPhysicalWeight.returned_velocity_window_of_modes
@@ -329,11 +342,8 @@ theorem MixedPhysicalWeight.returned_velocity_window_of_modes
     (pay : modeRate.Pays Lᵣ.amplitude Lᵣ.δ τ degree (∑ a,f a)) :
     ∃ fees : Option (Fin W.weight.count) → ℝ, FullVelocityJetTable (tabᵣ b) (Lᵣ.chart b) N v O {z} fees ∧
       (meanRate.plus modeRate).Pays Lᵣ.amplitude Lᵣ.δ τ degree (∑ a,fees a) := by
-  have mean := fullIntegerVelocityOperators_mean (tabᵣ b) (Lᵣ.chart b)
-    (nativeChart_mem_maximalAtlas (Lᵣ.atlas.smoothChart b) _ _) N v O {z}
-    opened (Set.singleton_subset_iff.2 hit) target meanFee meanPaid.nonneg
-    (fun t ht w hw ↦ by rcases Set.mem_singleton_iff.mp hw with rfl; exact meanJet t ht)
-  refine ⟨Option.elim' meanFee f,fullVelocityJetTable_of_slots (tabᵣ b) (Lᵣ.chart b) N v O {z} meanFee f mean rows,?_⟩
+  refine ⟨Option.elim' meanFee f,MixedPhysicalWeight.returned_velocity_slots_with_mean W site phase wave N v b z
+    meanFee meanPaid.nonneg meanJet O f opened hit target rows,?_⟩
   have total := meanPaid.add Lᵣ.positive Lᵣ.small (Real.rpow_pos_of_pos Lᵣ.positive _) hτ pay
   simpa only [Fintype.sum_option,Option.elim',add_comm] using total
 
@@ -494,6 +504,61 @@ theorem PaidQuarticStage.returned_velocity_window_of_modes
       (meanRate.plus modeRate).Pays Lᵣ.amplitude Lᵣ.δ τ degree (∑ a,fees a) :=
   MixedPhysicalWeight.returned_velocity_window_of_modes s.output site phase wave N v meanRate modeRate hτ
     degree b z meanFee meanPaid meanJet O f opened hit target rows pay
+
+/-- Observe the mean of this paid return using the same certificate that prices
+its weights. Its native width is δ. Reading it at v charges the width ratio
+at order N, in addition to the original stage loss and the observed mode fees. -/
+theorem PaidQuarticStage.returned_velocity_window_of_weight_prices
+    (earlierB : 1 ≤ i.val → Lᵣ.uses V (Lᵣ.forcing U U U 0))
+    (earlierZ : 2 ≤ i.val → Lᵣ.uses Z (Lᵣ.forcing U V U 1))
+    (N : ℕ) (grade : N ≤ g+2) (v : Pos) (modeRate : ForcingSeedRate) (τ : ℝ)
+    (b : ι) (z : X) (hz : z ∈ Lᵣ.obs b)
+    (O : Set X) (f : Fin outᵣ.weight.count → ℝ) (opened : IsOpen O) (hit : z ∈ O)
+    (target : O ⊆ (Lᵣ.chart b).target)
+    (rows : ∀ a, ForcingJet N v O {z} (fun x ↦ (fullIntegerVelocityOperators (tabᵣ b) (Lᵣ.chart b) x (some a)).1) (f a) ∧
+      ForcingJet N v O {z} (fun x ↦ (fullIntegerVelocityOperators (tabᵣ b) (Lᵣ.chart b) x (some a)).2) (f a))
+    (pay : modeRate.Pays Lᵣ.amplitude Lᵣ.δ τ i.succ.val (∑ a,f a)) :
+    let gain := |Real.sqrt Lᵣ.amplitude|^(i.succ.val+1)
+    let allowance := prices.1*(Lᵣ.amplitude^(((i.succ.val:ℝ)+1)/2-1/40)*Lᵣ.δ^(-3*(i.succ.val:ℝ)/2))
+    let factor := (max 1 ((v:ℝ)/Lᵣ.δ))^N
+    ∃ fees : Option (Fin outᵣ.weight.count) → ℝ, FullVelocityJetTable (tabᵣ b) (Lᵣ.chart b) N v O {z} fees ∧
+      (∀ a, fees (some a) = f a) ∧ gain*fees none ≤ factor*allowance ∧
+      gain*(∑ a,fees a) ≤ factor*allowance+gain*modeRate.value Lᵣ.amplitude Lᵣ.δ τ i.succ.val := by
+  classical
+  intro gain allowance factor
+  obtain ⟨cert⟩ := s.weightPrices earlierB earlierZ b z hz
+  have hδ : 0 < Lᵣ.δ := Real.rpow_pos_of_pos Lᵣ.positive _
+  have hg : 0 ≤ gain := pow_nonneg (abs_nonneg _) _
+  have h1 : (1 : ℝ) ≤ max 1 ((v:ℝ)/Lᵣ.δ) := le_max_left _ _
+  have hf : 0 ≤ factor := pow_nonneg (zero_le_one.trans h1) _
+  have hm : 0 ≤ cert.meanPrice := (norm_nonneg _).trans cert.mean.1
+  have price : gain*cert.meanPrice ≤ allowance := by
+    have packet : 0 ≤ ∑ a,cert.packetPrice a :=
+      Finset.sum_nonneg fun a _ ↦ (norm_nonneg _).trans (cert.packet a).1
+    exact (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right packet) hg).trans cert.degree
+  let meanFee := factor*cert.meanPrice
+  have jet (k : ℕ) (hk : k ≤ N) :
+      (v:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (outᵣ.weight.mean ∘ ((Lᵣ.chart b).symm : X → M)) z‖ ≤ meanFee := by
+    have old := cert.mean.2 k (hk.trans grade)
+    rw [iteratedFDerivWithin_of_isOpen (k+1) (Lᵣ.chart b).open_target (target hit)] at old
+    have ratio : ((v:ℝ)/Lᵣ.δ)^k ≤ factor :=
+      (pow_le_pow_left₀ (div_nonneg v.property.le hδ.le) (le_max_right _ _) k).trans
+        (pow_le_pow_right₀ h1 hk)
+    calc
+      _ = ((v:ℝ)/Lᵣ.δ)^k*(Lᵣ.δ^k*‖iteratedFDeriv ℝ (k+1)
+          (outᵣ.weight.mean ∘ ((Lᵣ.chart b).symm : X → M)) z‖) := by
+        rw [div_pow]; field_simp [hδ.ne'] <;> ring
+      _ ≤ meanFee := mul_le_mul ratio old (mul_nonneg (pow_nonneg hδ.le _) (norm_nonneg _)) hf
+  have charge : gain*meanFee ≤ factor*allowance := by
+    calc
+      _ = factor*(gain*cert.meanPrice) := by dsimp only [meanFee]; ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left price hf
+  refine ⟨Option.elim' meanFee f,MixedPhysicalWeight.returned_velocity_slots_with_mean s.output site phase wave
+    N v b z meanFee (mul_nonneg hf hm) jet O f opened hit target rows,fun _ ↦ rfl,charge,?_⟩
+  have total : (∑ a, Option.elim' meanFee f a) = meanFee + ∑ a,f a := by
+    simp only [Fintype.sum_option,Option.elim',add_comm]
+  rw [total,mul_add]
+  exact add_le_add charge (mul_le_mul_of_nonneg_left pay.bound hg)
 
 end PaidReturns
 
@@ -825,6 +890,7 @@ end Returned
 #print axioms MixedPhysicalWeight.returned_velocity_window_of_modes
 #print axioms PaidQuarticStage.returned_velocity_mode_window
 #print axioms PaidQuarticStage.returned_velocity_window_of_modes
+#print axioms PaidQuarticStage.returned_velocity_window_of_weight_prices
 #print axioms MixedStageInput.returned_velocity_mode_window
 #print axioms MixedStageInput.returned_velocity_window
 #print axioms MixedStageInput.purchased_native_velocity_at_same_width

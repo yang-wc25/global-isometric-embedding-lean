@@ -507,6 +507,30 @@ private theorem sampledPrimary_window_of_width_ratio
   · simpa only [price] using rr.increase bound
   · simpa only [price] using ii.increase bound
 
+private theorem sampledPrimary_window_within_material_width
+    (cover : MixedPrimaryCover Lₚ (cost.components cells law pick G₀ wave).selected)
+    (order N : ℕ) (grade : N ≤ order)
+    (raw : ∀ i : Fin cells.count, SampledGaussianMaterial (Lₚ.chart (cover.source i)) (cover.body i)
+      (G.realPosition (pick i)) (G.imagPosition (pick i))
+      (Lₚ.phase (cover.source i) (.inl i.val)) («λ₀» (.inl i.val)) order)
+    (inWindow : ∀ i, (Lₚ.chart (cover.source i)).symm '' cover.body i ⊆ site.window (cover.source i))
+    (v : Pos) (vSmall : (v:ℝ) ≤ 1) (smallSource : ∀ i, ((raw i).spatial:ℝ) ≤ 1)
+    (within : ∀ i, (v:ℝ) ≤ ((raw i).spatial:ℝ)) (τ : ℝ)
+    (count : ForcingSeedRate) (sample shape freq chart : ℝ≥0)
+    (countBound : cover.countRate ≤ count.coefficient) (lossBound : (cover.loss:ℝ) ≤ (count.loss:ℝ)*τ)
+    (sampled : ∀ i, Real.sqrt (cells.weight law i)*Real.sqrt (intensity (pick i)) ≤ sample)
+    (profile : ∀ i, (raw i).profile ≤ shape) (frequency : ∀ i, ‖(raw i).frequency‖ ≤ freq)
+    (chartBound : returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N ≤ chart)
+    (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) :
+    Lₚ.observedVelocityWindow (cost.components cells law pick G₀ wave).selected b N v
+      (count.times (ForcingSeedRate.fixed (chart*(sample*shape*(1+(2:ℝ≥0)^order*freq))))) τ 0 z := by
+  refine sampledPrimary_window_of_width_ratio cells law pick G intensity wave site phase «λ₀» cost cover
+    order N grade raw inWindow v vSmall smallSource τ 0 ?_ count sample shape freq chart countBound lossBound
+    sampled profile frequency chartBound b z hz
+  intro i
+  have ratio : (v:ℝ)/((raw i).spatial:ℝ) ≤ 1 := (div_le_one (raw i).spatial.property).2 (within i)
+  simp [max_eq_left ratio]
+
 /-- At the material radius of the selected Gaussian, the affine wavelength is
 its square and the width conversion costs one at every derivative order. Only
 the overlap count contributes an amplitude loss. -/
@@ -526,11 +550,47 @@ theorem sampledPrimary_observed_velocity_at_material_width
     (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) :
     Lₚ.observedVelocityWindow (cost.components cells law pick G₀ wave).selected b N v
       (count.times (ForcingSeedRate.fixed (chart*(sample*shape*(1+(2:ℝ≥0)^order*freq))))) τ 0 z := by
-  refine sampledPrimary_window_of_width_ratio cells law pick G intensity wave site phase «λ₀» cost cover
+  exact sampledPrimary_window_within_material_width cells law pick G intensity wave site phase «λ₀» cost cover
     order N grade raw inWindow v vSmall (fun i ↦ by rw [sameWidth i]; exact vSmall)
-    τ 0 ?_ count sample shape freq chart countBound lossBound sampled profile frequency chartBound b z hz
-  intro i
-  simp [sameWidth i,v.property.ne']
+    (fun i ↦ by simp only [sameWidth i,le_refl]) τ count sample shape freq chart countBound lossBound
+    sampled profile frequency chartBound b z hz
+
+/-- A fine-band observer lies inside the paid spatial radius of every selected
+Gaussian from either band. Only the original count loss enters its velocity price. -/
+theorem sampledPrimary_observed_velocity_at_fine_band
+    (cover : MixedPrimaryCover Lₚ (cost.components cells law pick G₀ wave).selected)
+    (order N : ℕ) (grade : N ≤ order)
+    (raw : ∀ i : Fin cells.count, SampledGaussianMaterial (Lₚ.chart (cover.source i)) (cover.body i)
+      (G.realPosition (pick i)) (G.imagPosition (pick i))
+      (Lₚ.phase (cover.source i) (.inl i.val)) («λ₀» (.inl i.val)) order)
+    (inWindow : ∀ i, (Lₚ.chart (cover.source i)).symm '' cover.body i ⊆ site.window (cover.source i))
+    (a β : ℝ) (ha : 0 ≤ a) (hβ : 0 ≤ β) (x : Fin cells.count → ℝ)
+    (radii : ∀ i, ((raw i).spatial:ℝ) = Real.sqrt (site.amplitude^(x i)))
+    (bands : ∀ i, x i = a ∨ x i = a+2*β) (τ : ℝ)
+    (count : ForcingSeedRate) (sample shape freq chart : ℝ≥0)
+    (countBound : cover.countRate ≤ count.coefficient) (lossBound : (cover.loss:ℝ) ≤ (count.loss:ℝ)*τ)
+    (sampled : ∀ i, Real.sqrt (cells.weight law i)*Real.sqrt (intensity (pick i)) ≤ sample)
+    (profile : ∀ i, (raw i).profile ≤ shape) (frequency : ∀ i, ‖(raw i).frequency‖ ≤ freq)
+    (chartBound : returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N ≤ chart)
+    (b : ι) (z : X) (hz : z ∈ Lₚ.obs b) :
+    let v : Pos := ⟨Real.sqrt (site.amplitude^(a+2*β)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    Lₚ.observedVelocityWindow (cost.components cells law pick G₀ wave).selected b N v
+      (count.times (ForcingSeedRate.fixed (chart*(sample*shape*(1+(2:ℝ≥0)^order*freq))))) τ 0 z := by
+  intro v
+  have fineNonneg : 0 ≤ a+2*β := by linarith
+  have small : (v:ℝ) ≤ 1 :=
+    (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small fineNonneg)).trans_eq Real.sqrt_one
+  have sourceSmall (i : Fin cells.count) : ((raw i).spatial:ℝ) ≤ 1 := by
+    have nonneg : 0 ≤ x i := by rcases bands i with h | h <;> rw [h] <;> assumption
+    rw [radii i]
+    exact (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small nonneg)).trans_eq Real.sqrt_one
+  have within (i : Fin cells.count) : (v:ℝ) ≤ ((raw i).spatial:ℝ) := by
+    have le : x i ≤ a+2*β := by rcases bands i with h | h <;> rw [h] <;> linarith
+    rw [radii i]
+    exact Real.sqrt_le_sqrt (Real.rpow_le_rpow_of_exponent_ge site.positive site.small le)
+  exact sampledPrimary_window_within_material_width cells law pick G intensity wave site phase «λ₀» cost cover
+    order N grade raw inWindow v small sourceSmall within τ count sample shape freq chart countBound lossBound
+    sampled profile frequency chartBound b z hz
 
 /-- Produce the primary window at the receiver's spatial width. The
 mode, its material register and its body all belong to the actual
@@ -560,11 +620,18 @@ theorem sampledPrimary_observed_velocity_window
     have q0 : 0 ≤ q := by rcases hq with rfl | rfl <;> linarith
     exact (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small q0)).trans_eq Real.sqrt_one
   classical
-  by_cases same : ∀ i, (raw i).spatial = v
-  · obtain ⟨O,prices,opened,here,target,table,paid⟩ :=
-      sampledPrimary_observed_velocity_at_material_width cells law pick G intensity wave site phase «λ₀» cost
-        cover order N grade raw inWindow v (smallRadius y receiver) same (β+η) count sample shape freq chart
-        countBound lossBound sampled profile frequency chartBound b z hz
+  by_cases sharp : y = a+2*β ∨ ∀ i, (raw i).spatial = v
+  · have window : Lₚ.observedVelocityWindow (cost.components cells law pick G₀ wave).selected b N v
+        (count.times (ForcingSeedRate.fixed (chart*(sample*shape*(1+(2:ℝ≥0)^order*freq))))) (β+η) 0 z := by
+      rcases sharp with fine | same
+      · subst y
+        exact sampledPrimary_observed_velocity_at_fine_band cells law pick G intensity wave site phase «λ₀» cost
+          cover order N grade raw inWindow a β ha hβ x radii bands (β+η) count sample shape freq chart
+          countBound lossBound sampled profile frequency chartBound b z hz
+      · exact sampledPrimary_observed_velocity_at_material_width cells law pick G intensity wave site phase «λ₀» cost
+          cover order N grade raw inWindow v (smallRadius y receiver) same (β+η) count sample shape freq chart
+          countBound lossBound sampled profile frequency chartBound b z hz
+    obtain ⟨O,prices,opened,here,target,table,paid⟩ := window
     refine ⟨O,prices,opened,here,target,table,paid.1,paid.2.trans ?_⟩
     apply mul_le_mul_of_nonneg_right _ (Real.rpow_nonneg (Real.rpow_pos_of_pos site.positive _).le _)
     apply mul_le_mul_of_nonneg_left _ (count.coefficient*(chart*(sample*shape*(1+(2:ℝ≥0)^order*freq)))).property
@@ -592,6 +659,7 @@ end Chosen
 #print axioms sampled_gaussian_native_velocity
 #print axioms primary_observed_velocity_of_native_jets
 #print axioms sampledPrimary_observed_velocity_at_material_width
+#print axioms sampledPrimary_observed_velocity_at_fine_band
 #print axioms sampledPrimary_observed_velocity_window
 
 end CriticalEmbedding.Convergence
