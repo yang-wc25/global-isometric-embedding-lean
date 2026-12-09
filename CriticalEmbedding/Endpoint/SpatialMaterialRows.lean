@@ -588,6 +588,52 @@ theorem floor : ∃ c > 0, ∀ p ∈ Kθ ×ˢ ({(0:ℝ)} ×ˢ E.compactCenters),
   subst d
   exact E.definite θ hθ x hx y hy
 
+/-- On a compact set of observing centers, a common positive width keeps
+the actual angular marks in their placement buffer and their damping
+uniformly coercive on a compact neighborhood of those centers. -/
+theorem exists_buffered_angular_menu (centers : Set X) (compact : IsCompact centers)
+    (inside : centers ⊆ D.domain) :
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ K : Set X, IsCompact K ∧ centers ⊆ interior K ∧
+      Icc (-r) r ×ˢ K ⊆ E.buffer ∧ ∃ c > 0, ∀ p ∈ Kθ ×ˢ (Icc (-r) r ×ˢ K), ∀ y : X,
+        c * ‖y‖^2 ≤ (E.raw p).damping y y := by
+  obtain ⟨c,hc,base⟩ := E.floor
+  let diff := fun p : Par ↦ (E.raw p).damping - (E.raw (p.1,(0,p.2.2))).damping
+  let U : Set Par := {p | ‖diff p‖ < c/2}
+  have smooth₀ : Continuous (fun p : Par ↦ (E.raw (p.1,(0,p.2.2))).damping) :=
+    E.smooth.damping.continuous.comp
+      (continuous_fst.prodMk (continuous_const.prodMk (continuous_snd.comp continuous_snd)))
+  have openU : IsOpen U := isOpen_lt (E.smooth.damping.continuous.sub smooth₀).norm continuous_const
+  have atZero : Kθ ×ˢ ({(0:ℝ)} ×ˢ centers) ⊆ U := by
+    rintro ⟨θ,d,x⟩ ⟨_,hd,_⟩
+    have hd' : d = 0 := hd
+    subst d
+    simpa [U,diff] using half_pos hc
+  obtain ⟨angles,W,_,openW,anglesIn,centersIn,uniform⟩ :=
+    generalized_tube_lemma G.compactAngle (isCompact_singleton.prod compact) openU atZero
+  obtain ⟨s,hs,V,openV,memV,tube⟩ :=
+    exists_material_width_tube centers compact (W ∩ E.buffer) (openW.inter E.openBuffer)
+      (fun x hx ↦ ⟨centersIn ⟨rfl,hx⟩, E.centers x (inside hx)⟩)
+  obtain ⟨K,hK,memK,inV⟩ := exists_compact_between compact openV memV
+  let r := min s (G.plan a).cap
+  have fit (d : ℝ) (hd : d ∈ Icc (-r) r) (x : X) (hx : x ∈ K) : (d,x) ∈ W ∩ E.buffer :=
+    tube d ((abs_le.mpr hd).trans (min_le_left _ _)) x (inV hx)
+  refine ⟨r,lt_min hs (G.plan a).positive,min_le_right _ _,K,hK,memK,
+    fun p hp ↦ (fit p.1 hp.1 p.2 hp.2).2,c/2,half_pos hc,?_⟩
+  rintro ⟨θ,d,x⟩ ⟨hθ,hd,hx⟩ y
+  have near := fit d hd x hx
+  have perturb : ‖diff (θ,(d,x))‖ < c/2 := uniform ⟨anglesIn hθ,near.1⟩
+  have lower := base (θ,(0,x)) ⟨hθ,rfl,E.contains (E.inside _ near.2)⟩ y
+  let L := diff (θ,(d,x))
+  have bound : |L y y| ≤ (c/2) * ‖y‖^2 := calc
+    |L y y| = ‖L y y‖ := (Real.norm_eq_abs _).symm
+    _ ≤ ‖L y‖ * ‖y‖ := (L y).le_opNorm y
+    _ ≤ (‖L‖ * ‖y‖) * ‖y‖ := mul_le_mul_of_nonneg_right (L.le_opNorm y) (norm_nonneg _)
+    _ = ‖L‖ * ‖y‖^2 := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right perturb.le (sq_nonneg _)
+  have h := (abs_le.mp bound).1
+  simp only [L,diff,ContinuousLinearMap.sub_apply] at h
+  linarith
+
 end Coefficients
 
 /-- The native term of the source whose evaluation center is z. This
