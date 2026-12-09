@@ -572,6 +572,88 @@ theorem terminalReferenceRowMaterials (w : Win) (f : OldFrame n (criticalDim n) 
     rw [eq]
     exact weighted (row i) hk hx
 
+/-- The common zero-order row price is fixed before the terminal window,
+state and sampling scale. The same transported frame realizes the synthesis floor. -/
+theorem exists_terminal_sourceRowGeometry_with_values (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (m N : ℕ) (L a R Hf F₀ E₀ Smodel Emax : ℝ) (ha : 0 < a) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀)
+    (models : Set Model) (compact : IsCompact models)
+    (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun ab : X×X ↦ T ab.1 ab.2)) = ⊤) :
+    ∃ α radius R₀ framePrice Czero : ℝ, 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ framePrice ∧ 0 ≤ Czero ∧
+    ∀ (w : Win) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J → N ≤ J →
+      IsOpen w.domain → w.observations ⊆ w.domain → ∀ hs : (w.scale : ℝ) ≤ 1,
+      ∀ hμ : 0 < w.μ, w.μ ≤ 1 → ∀ (K₀ KC : ℝ),
+      let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
+      fee ≤ α/2 → fee ≤ Emax →
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
+      JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) R →
+      ∀ (absorbs : ∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y :=
+        fun y _ ↦ terminalCarrierReader_absorbs w f hμ y),
+      (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω →
+      Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i → ∀ oldChart : X → Y,
+      EqOn w.old (nativePosition oldChart w.center w.scale) Ω →
+      ∀ (F : M → Y), ContMDiff IM IY ∞ F →
+      (∀ y ∈ Ω, F ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
+        NativeShapePhysicalization.physicalUpdate oldChart (w.μ⁻¹ • w.Z) w.center w.scale w.μ) →
+      (∀ x v, |originalResidual g F x v v| ≤ (1/2 : ℝ)*g.inner x v v) →
+      NativeReferenceSecondThird A c w.scale R F →
+      ContDiffOn ℝ ∞ (terminalCarrierFrame w f) Ω → ContDiffOn ℝ ∞ (terminalHeldStrength f w.C) Ω →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierFrame w f) F₀ →
+      JetBudget J nativeScale w.domain w.observations (terminalHeldStrength f w.C) E₀ →
+      ∀ (blocks : ℕ → TransferBlock) (r : ℕ) (p : State) (ρ : ℝ), (blocks r).grade = m →
+      PhysicalCorrectionOrderAt A c w.scale blocks g F w.μ L a ρ r N p → ‖p.low A c w.scale‖ ≤ radius →
+      let b := p.width*p.amplitude^(blocks r).ε
+      2*b ≤ A.radius → ∀ (ell : {t : ℝ // 0 < t}) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
+      (∀ k ≤ N, ∀ x ∈ Ω, b^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
+        (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) w.scale)) x‖ ≤ Hf) →
+      let Fbar := physicalSourceComparison A w.scale (blocks r) g F w.μ p
+      let G := nativeReferenceMap A c w.scale Fbar i
+      let frame := carrierTransportedFrame (nativeReferenceMap A c w.scale F i) G (terminalCarrierFrame w f)
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X),
+      PhysicalSourceRowGeometry j w.μ G frame (terminalHeldStrength f w.C) Ω Z ell Δ N (a^2) (max L 1)
+        R₀ (physicalShapeRieszPrice j/(α/4)) framePrice E₀ ∧
+      (∀ l : Fin q, ∀ x ∈ Ω, ‖normalizedNormalShapeRow w.μ G
+        (physicalShapeColumns frame (terminalHeldStrength f w.C) l) x‖ ≤ Czero) ∧
+      (∀ x ∈ Ω, ∀ z : Q, (α/4)*‖z‖ ≤ ‖normalRowSynthesis w.μ G
+        (physicalShapeColumns frame (terminalHeldStrength f w.C)) x z‖) := by
+  obtain ⟨α,ρshape,hα,hρs,_,install⟩ := exists_terminal_material_row_source
+    (Reg := Reg) (Label := Label) (Donor := Donor) (Copy := Copy) (d := d₀) A g R models compact span
+  obtain ⟨ρmap,R₀,Fprice,Czero,hρm,hρm1,hR₀,hFp,hC,build⟩ :=
+    exists_physicalSourceRow_prices_with_values (q := q) A m N L a Hf F₀ E₀ R (Emax+Smodel) ha hF₀ hE₀
+  refine ⟨α,min ρmap ρshape,R₀,Fprice,Czero,hα,lt_min hρm hρs,(min_le_left ..).trans hρm1,hR₀,hFp,hC,?_⟩
+  intro w f J hJ order domain obs hs hμ hμ1 K₀ KC fee small budget residual model reader _ contains
+    i c center Ω Z hopen sampled inside observed oldChart old F hF installed relative lowRef frameReg strengthReg
+    frameTab strengthTab blocks r p ρ hm source low b hbuf ell Δ eb ed hess Fbar G frame S _ _ _ j
+  have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have hb1 : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
+    (Real.rpow_le_one p.positive.le p.small.le (blocks r).ε_pos.le)
+  let σ := (w.scale : ℝ)*w.μ
+  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  have sh := install w f J hJ domain obs hs hμ hμ1 K₀ KC small residual reader
+    (fun y _ ↦ terminalCarrierReader_absorbs w f hμ y) contains i c center Ω
+    hopen inside observed oldChart old F p.position hF p.smooth installed relative (low.trans (min_le_right ..))
+    (fun y hy ↦ lowRef i y (observed hy)) (blocks r).grade b hb hbuf D
+  have hess' : ∀ k ≤ N, ∀ x ∈ Ω, b^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
+      (nativePosition (F ∘ ((A.chart i).symm : X → M)) w.center w.scale)) x‖ ≤ Hf := by
+    simpa only [center] using hess
+  have base := terminalReferenceRowMaterials w f J N order hopen inside domain obs hμ hb.le hb1 oldChart
+    (F ∘ ((A.chart i).symm : X → M)) old installed K₀ KC Smodel R F₀ E₀ Hf residual model reader
+    (frameReg := frameReg) (strengthReg := strengthReg) (frameTable := frameTab)
+    (strengthTable := strengthTab) (hessian := hess')
+  let oldG := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) w.scale
+  have inputs : PhysicalReferenceRowMaterials b w.μ oldG (terminalCarrierFrame w f) (terminalHeldStrength f w.C)
+      Ω N Hf F₀ E₀ R (Emax+Smodel) := by
+    dsimp only [oldG]
+    rw [center]
+    exact {base with columns := fun l k hk x hx ↦
+      ⟨(base.columns l k hk x hx).1,((base.columns l k hk x hx).2).trans (add_le_add budget (le_refl Smodel))⟩}
+  exact build c w.scale hs blocks g F hF w.μ ρ hμ hμ1 r p hm source (low.trans (min_le_left ..)) hbuf
+    ell Δ eb ed i Ω Z hopen observed sampled (terminalCarrierFrame w f) (terminalHeldStrength f w.C) inputs
+    (α/4) sh.2.2 j
+
 /-- The sole source and its domain are fixed by the terminal observer. The
 four-part model, residual and reader bind the previous row to the same
 installation that occurs in the analytic correction state. -/
@@ -616,40 +698,17 @@ theorem exists_terminal_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : 
         (j : S ≃ₗ[ℝ] SymmetricSquare X),
       PhysicalSourceRowGeometry j w.μ G frame (terminalHeldStrength f w.C) Ω Z ell Δ N (a^2) (max L 1)
         R₀ (physicalShapeRieszPrice j/(α/4)) framePrice E₀ := by
-  obtain ⟨α,ρshape,hα,hρs,_,install⟩ := exists_terminal_material_row_source
-    (Reg := Reg) (Label := Label) (Donor := Donor) (Copy := Copy) (d := d₀) A g R models compact span
-  obtain ⟨ρmap,R₀,Fprice,hρm,hρm1,hR₀,hFp,build⟩ :=
-    exists_physicalSourceRow_prices (q := q) A m N L a Hf F₀ E₀ R (Emax+Smodel) ha hF₀ hE₀
-  refine ⟨α,min ρmap ρshape,R₀,Fprice,hα,lt_min hρm hρs,(min_le_left ..).trans hρm1,hR₀,hFp,?_⟩
+  obtain ⟨α,radius,R₀,framePrice,_,hα,hr,hr1,hR,hF,_,buy⟩ :=
+    exists_terminal_sourceRowGeometry_with_values (Reg := Reg) (Label := Label) (Donor := Donor)
+      (Copy := Copy) (d₀ := d₀) A g m N L a R Hf F₀ E₀ Smodel Emax ha hF₀ hE₀ models compact span
+  refine ⟨α,radius,R₀,framePrice,hα,hr,hr1,hR,hF,?_⟩
   intro w f J hJ order domain obs hs hμ hμ1 K₀ KC fee small budget residual model reader _ contains
     i c center Ω Z hopen sampled inside observed oldChart old F hF installed relative lowRef frameReg strengthReg
     frameTab strengthTab blocks r p ρ hm source low b hbuf ell Δ eb ed hess Fbar G frame S _ _ _ j
-  have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
-  have hb1 : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
-    (Real.rpow_le_one p.positive.le p.small.le (blocks r).ε_pos.le)
-  let σ := (w.scale : ℝ)*w.μ
-  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
-  have sh := install w f J hJ domain obs hs hμ hμ1 K₀ KC small residual reader
-    (fun y _ ↦ terminalCarrierReader_absorbs w f hμ y) contains i c center Ω
-    hopen inside observed oldChart old F p.position hF p.smooth installed relative (low.trans (min_le_right ..))
-    (fun y hy ↦ lowRef i y (observed hy)) (blocks r).grade b hb hbuf D
-  have hess' : ∀ k ≤ N, ∀ x ∈ Ω, b^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
-      (nativePosition (F ∘ ((A.chart i).symm : X → M)) w.center w.scale)) x‖ ≤ Hf := by
-    simpa only [center] using hess
-  have base := terminalReferenceRowMaterials w f J N order hopen inside domain obs hμ hb.le hb1 oldChart
-    (F ∘ ((A.chart i).symm : X → M)) old installed K₀ KC Smodel R F₀ E₀ Hf residual model reader
-    (frameReg := frameReg) (strengthReg := strengthReg) (frameTable := frameTab)
-    (strengthTable := strengthTab) (hessian := hess')
-  let oldG := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) w.scale
-  have inputs : PhysicalReferenceRowMaterials b w.μ oldG (terminalCarrierFrame w f) (terminalHeldStrength f w.C)
-      Ω N Hf F₀ E₀ R (Emax+Smodel) := by
-    dsimp only [oldG]
-    rw [center]
-    exact {base with columns := fun l k hk x hx ↦
-      ⟨(base.columns l k hk x hx).1,((base.columns l k hk x hx).2).trans (add_le_add budget (le_refl Smodel))⟩}
-  exact build c w.scale hs blocks g F hF w.μ ρ hμ hμ1 r p hm source (low.trans (min_le_left ..)) hbuf
-    ell Δ eb ed i Ω Z hopen observed sampled (terminalCarrierFrame w f) (terminalHeldStrength f w.C) inputs
-    (α/4) sh.2.2 j
+  exact (buy w f J hJ order domain obs hs hμ hμ1 K₀ KC small budget residual model reader
+    (fun y _ ↦ terminalCarrierReader_absorbs w f hμ y) contains i c center Ω Z hopen sampled inside observed
+    oldChart old F hF installed relative lowRef frameReg strengthReg frameTab strengthTab
+    blocks r p ρ hm source low hbuf ell Δ eb ed hess j).1
 
 end Terminal
 end CriticalEmbedding.Convergence
