@@ -12,6 +12,7 @@ import CriticalEmbedding.Endpoint.MeanModeAssembly
 import CriticalEmbedding.Endpoint.NativeAngularGround
 import CriticalEmbedding.Endpoint.TerminalShapeCoordinates
 import GlobalEmbedding.Paper.FinitePositiveSpanStability
+import Mathlib.Data.Set.Sigma
 import Upgrade.RankQSchurRank
 
 /-!
@@ -9026,6 +9027,70 @@ private theorem native_kernel_metric_test {y : Model} (hy : y∈N.domain)
   rw [zero,map_zero,coordinates.apply_symm_apply] at e
   exact (real_inner_self_pos.mpr ha).ne e
 
+private theorem native_tagged_source_embedding {T : Type*} {B : T→Type*}
+    [∀ t,MeasurableSpace (B t)] (t:T) : MeasurableEmbedding (@Sigma.mk T B t) := by
+  classical
+  refine ⟨sigma_mk_injective,Measurable.of_le_map (iInf_le _ t),?_⟩
+  intro s hs
+  apply MeasurableSpace.measurableSet_iInf.mpr
+  intro i
+  change MeasurableSet ((Sigma.mk i) ⁻¹' (Sigma.mk t '' s))
+  by_cases eq : i=t
+  · subst i
+    simpa only [sigma_mk_injective.preimage_image] using hs
+  · rw [Set.preimage_image_sigmaMk_of_ne eq s]
+    exact MeasurableSet.empty
+
+/-- On the tagged union, every selected component retains its original measure,
+mark and integrated column. All coefficients refer to that common-source menu. -/
+abbrev NativeTaggedMeanMenu {T : Type*} [Fintype T] {B : T→Type*}
+    [∀ t,MeasurableSpace (B t)] {y:Model} (hy:y∈N.domain) {dim:ℕ}
+    (coordinates:(N.row y).ker≃L[ℝ]CriticalEmbedding.E dim)
+    (menu:∀ t,PhysicalMeanMenu N y hy (B t)) (slot:∀ t,Fin (menu t).count) : Prop :=
+  ∃ Q : PhysicalMeanMenu N y hy (Σ t,B t),Q.count=Fintype.card T ∧
+    Q.dim=dim ∧ HEq Q.coordinates coordinates ∧ ∃ index : Fin Q.count ≃ T,
+      (∀ j,Q.law j=Measure.map (Sigma.mk (index j)) ((menu (index j)).law (slot (index j)))) ∧
+      (∀ j (s:Set (B (index j))),Q.law j (Sigma.mk (index j) '' s)=(menu (index j)).law (slot (index j)) s) ∧
+      (∀ j (θ:B (index j)),Q.mark j ⟨index j,θ⟩=(menu (index j)).mark (slot (index j)) θ) ∧
+      (∀ j,Q.column j=(menu (index j)).column (slot (index j))) ∧ Q.Signed ∧
+      (∑ j,Q.positiveWeight j • Q.vector j=0) ∧
+      ∀ v:CriticalEmbedding.E Q.dim,∑ j,Q.gramCoefficient v j • Q.vector j=v
+
+private theorem native_tagged_menu_of_signed_columns {T : Type*} [Fintype T] [Nonempty T]
+    {B:T→Type*} [∀ t,MeasurableSpace (B t)] {y:Model} (hy:y∈N.domain)
+    {dim:ℕ} (coordinates:(N.row y).ker≃L[ℝ]CriticalEmbedding.E dim)
+    (menu:∀ t,PhysicalMeanMenu N y hy (B t)) (slot:∀ t,Fin (menu t).count)
+    (signed:∀ x:CriticalEmbedding.E dim,x≠0 → ∃ t,
+      0<inner ℝ x (coordinates (N.projectMean y hy ((menu t).column (slot t))))) :
+    NativeTaggedMeanMenu N hy coordinates menu slot := by
+  classical
+  let index := (Fintype.equivFin T).symm
+  let mark := fun p:Σ t,B t => (menu p.1).mark (slot p.1) p.2
+  let Q : PhysicalMeanMenu N y hy (Σ t,B t) :=
+    { count := Fintype.card T
+      count_pos := Fintype.card_pos
+      dim := dim
+      coordinates := coordinates
+      law := fun j=>Measure.map (Sigma.mk (index j)) ((menu (index j)).law (slot (index j)))
+      mark := fun _=>mark
+      integrable := fun j=>(native_tagged_source_embedding (index j)).integrable_map_iff.mpr
+        ((menu (index j)).integrable (slot (index j))) }
+  have same (j:Fin Q.count) : Q.column j=(menu (index j)).column (slot (index j)) :=
+    (native_tagged_source_embedding (index j)).integral_map (fun p=>N.primaryIntegrand y (mark p))
+  have measureRead (j:Fin Q.count) (s:Set (B (index j))) :
+      Q.law j (Sigma.mk (index j) '' s)=(menu (index j)).law (slot (index j)) s := by
+    change (Measure.map (Sigma.mk (index j)) _) (Sigma.mk (index j) '' s)=_
+    rw [(native_tagged_source_embedding (index j)).map_apply,sigma_mk_injective.preimage_image]
+  have sign : Q.Signed := by
+    intro x nx
+    obtain ⟨t,hit⟩ := signed x nx
+    refine ⟨index.symm t,?_⟩
+    change 0<inner ℝ (coordinates (N.projectMean y hy (Q.column (index.symm t)))) x
+    rw [same,index.apply_symm_apply,real_inner_comm]
+    exact hit
+  exact ⟨Q,rfl,rfl,HEq.rfl,index,fun _=>rfl,measureRead,fun _ _=>rfl,same,sign,
+    Q.positiveWeight_moment sign,Q.gramCoefficient_moment sign⟩
+
 open scoped ENNReal in
 private theorem native_angular_columns_positive_span {T : Type*} [Fintype T] [Nonempty T]
     {basis : Module.Basis (Fin n) ℝ Model} {y : Model} (hy : y∈N.domain)
@@ -9050,9 +9115,9 @@ private theorem native_angular_columns_positive_span {T : Type*} [Fintype T] [No
     (∀ t (θ : body t),let p := (y,offset t+a • θ.val)
       (menu t).mark (z t) θ=N.complexColumnMark y (ξ t p) ((G t).right p 0) ((G t).right p 1)
         (nativeGaussianMass (markHessianForm ((G t).hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM))) ∧
-    ∃ ε r : ℝ,0<ε ∧ 0<r ∧ ∀ V : T→CriticalEmbedding.E dim,(∀ t,‖V t-column t‖≤ε) →
+    (∃ ε r : ℝ,0<ε ∧ 0<r ∧ ∀ V : T→CriticalEmbedding.E dim,(∀ t,‖V t-column t‖≤ε) →
       (∀ x : CriticalEmbedding.E dim,‖x‖=1 → ∃ t,r≤inner ℝ x (V t)) ∧
-      closedBall 0 r⊆convexHull ℝ (range V) := by
+      closedBall 0 r⊆convexHull ℝ (range V)) ∧ NativeTaggedMeanMenu N hy coords menu z := by
   classical
   intro menu z column
   have reading (t:T) := (G t).fiberMenu_column (μ:=law t) (body t) (compact t) y hy (offset t) a
@@ -9063,47 +9128,47 @@ private theorem native_angular_columns_positive_span {T : Type*} [Fintype T] [No
   have sameMark (t:T) (θ:body t) := (reading t).2.1 θ
   simp only [one_mul,mul_one] at sameMark
   refine ⟨sameLaw,sameMark,?_⟩
-  apply finite_positive_span_stable
-  intro x nx
-  obtain ⟨v,nv,eval⟩ := native_kernel_metric_test N hy coords x nx
-  obtain ⟨t,observed⟩ := signed v nv
-  let P := menu t
-  let H := P.column (z t)
-  let f := fun θ : body t => N.primaryIntegrand y (P.mark (z t) θ) v
-  have strict (θ : body t) : 0<f θ := by
-    let p := (y,offset t+a • θ.val)
-    have inside := maps t θ.property
-    have energy := native_angular_ground_energy_pos N (G t) p inside
-    have mass := nativeGaussianMass_pos _ ((G t).damping_definite (EuclideanSpace.equiv (Fin n) ℝ) inside)
-    change 0<N.primaryIntegrand y ((menu t).mark (z t) θ) v
-    rw [sameMark t θ,N.complexColumnMark_value,ContinuousLinearMap.smul_apply,smul_eq_mul]
-    exact (mul_pos (mul_pos (mul_pos mass (by norm_num : 0<(1/2:ℝ))) energy)
-      (observed θ.val θ.property)).trans_eq (by ring)
-  have lawPos : 0<P.law (z t) univ := by
-    rw [sameLaw]
-    have m := congrArg (fun ν : Measure (NativeMarkSource 96 (d t)) => ν univ)
-      (compactMaterialHaar_spec (body t) (law t) (compact t)).2
-    have e : (compactMaterialHaar (body t) (law t)) univ=law t (body t) := by
-      simpa only [Measure.map_apply measurable_subtype_coe MeasurableSet.univ,preimage_univ,
-        Measure.restrict_apply_univ] using m
-    rw [e]
-    exact positive t
-  have full : Function.support f=univ := by
-    ext θ
-    simp [Function.mem_support,(strict θ).ne']
-  have fi : Integrable f (P.law (z t)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (v:Fibre)).integrable_comp (P.integrable (z t))
-  have actual : 0<H v := by
-    change 0<((∫ θ,N.primaryIntegrand y (P.mark (z t) θ) ∂P.law (z t)) v)
-    rw [ContinuousLinearMap.integral_apply (P.integrable (z t))]
-    exact (integral_pos_iff_support_of_nonneg (fun θ => (strict θ).le) fi).mpr (by rw [full]; exact lawPos)
-  have orth := metricKernelProjection_orthogonal (N.metric y) (N.row y) ((N.metric y).symm H) v.val v.property
-  change N.metric y ((N.metric y).symm H-(N.projectMean y hy H : Fibre)) v=0 at orth
-  rw [map_sub,ContinuousLinearMap.sub_apply,ContinuousLinearEquiv.apply_symm_apply] at orth
-  refine ⟨t,?_⟩
-  change 0<inner ℝ x (coords (N.projectMean y hy H))
-  rw [←eval,←sub_eq_zero.mp orth]
-  exact actual
+  have signs (x:CriticalEmbedding.E dim) (nx:x≠0) : ∃ t,0<inner ℝ x (column t) := by
+    obtain ⟨v,nv,eval⟩ := native_kernel_metric_test N hy coords x nx
+    obtain ⟨t,observed⟩ := signed v nv
+    let P := menu t
+    let H := P.column (z t)
+    let f := fun θ : body t => N.primaryIntegrand y (P.mark (z t) θ) v
+    have strict (θ : body t) : 0<f θ := by
+      let p := (y,offset t+a • θ.val)
+      have inside := maps t θ.property
+      have energy := native_angular_ground_energy_pos N (G t) p inside
+      have mass := nativeGaussianMass_pos _ ((G t).damping_definite (EuclideanSpace.equiv (Fin n) ℝ) inside)
+      change 0<N.primaryIntegrand y ((menu t).mark (z t) θ) v
+      rw [sameMark t θ,N.complexColumnMark_value,ContinuousLinearMap.smul_apply,smul_eq_mul]
+      exact (mul_pos (mul_pos (mul_pos mass (by norm_num : 0<(1/2:ℝ))) energy)
+        (observed θ.val θ.property)).trans_eq (by ring)
+    have lawPos : 0<P.law (z t) univ := by
+      rw [sameLaw]
+      have m := congrArg (fun ν : Measure (NativeMarkSource 96 (d t)) => ν univ)
+        (compactMaterialHaar_spec (body t) (law t) (compact t)).2
+      have e : (compactMaterialHaar (body t) (law t)) univ=law t (body t) := by
+        simpa only [Measure.map_apply measurable_subtype_coe MeasurableSet.univ,preimage_univ,
+          Measure.restrict_apply_univ] using m
+      rw [e]
+      exact positive t
+    have full : Function.support f=univ := by
+      ext θ
+      simp [Function.mem_support,(strict θ).ne']
+    have fi : Integrable f (P.law (z t)) :=
+      (ContinuousLinearMap.apply ℝ ℝ (v:Fibre)).integrable_comp (P.integrable (z t))
+    have actual : 0<H v := by
+      change 0<((∫ θ,N.primaryIntegrand y (P.mark (z t) θ) ∂P.law (z t)) v)
+      rw [ContinuousLinearMap.integral_apply (P.integrable (z t))]
+      exact (integral_pos_iff_support_of_nonneg (fun θ => (strict θ).le) fi).mpr (by rw [full]; exact lawPos)
+    have orth := metricKernelProjection_orthogonal (N.metric y) (N.row y) ((N.metric y).symm H) v.val v.property
+    change N.metric y ((N.metric y).symm H-(N.projectMean y hy H : Fibre)) v=0 at orth
+    rw [map_sub,ContinuousLinearMap.sub_apply,ContinuousLinearEquiv.apply_symm_apply] at orth
+    refine ⟨t,?_⟩
+    change 0<inner ℝ x (coords (N.projectMean y hy H))
+    rw [←eval,←sub_eq_zero.mp orth]
+    exact actual
+  exact ⟨finite_positive_span_stable column signs,native_tagged_menu_of_signed_columns N hy coords menu z signs⟩
 
 end AngularEnergy
 
@@ -9476,7 +9541,7 @@ theorem native_funded_room_signed_primary_column
 /-- Sum the actual tag counts on the elected chart tiles before choosing the feedback
 price. At each updated observation their projected Haar columns contain a Euclidean
 ball in their convex hull, with a margin stable under perturbation of every column. -/
-abbrev native_funded_room_prepaid_positive_span
+abbrev native_funded_room_prepaid_physical_menu
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (cW : ∀ i l,IsCompact (W i l))
     (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
@@ -9571,6 +9636,33 @@ abbrev native_funded_room_prepaid_positive_span
   fun a ha har {dim} (coordinates:(upd.row x).ker≃L[ℝ]CriticalEmbedding.E dim) =>
     let pickedColumns := paid a ha har coordinates
     And.intro (pickedColumns.1.trans within) pickedColumns.2
+
+#print axioms native_funded_room_prepaid_physical_menu
+
+/-- The perturbation margin and the original Haar columns of the same finite menu. -/
+abbrev native_funded_room_prepaid_positive_span
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_prepaid_physical_menu
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    And.intro data.1 (And.intro data.2.1 (And.intro data.2.2.1 data.2.2.2.1))
 
 #print axioms native_funded_room_prepaid_positive_span
 
