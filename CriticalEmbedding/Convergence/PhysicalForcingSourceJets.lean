@@ -77,6 +77,7 @@ theorem const (v : V) : ForcingJet N ell U Z (fun _ : X ↦ v) ‖v‖ := by
     exact norm_nonneg v
 
 theorem zero : ForcingJet N ell U Z (0 : X → V) 0 := by
+  rw [show (0 : X → V) = fun _ : X ↦ (0 : V) by funext x; exact Pi.zero_apply x]
   simpa only [norm_zero] using (ForcingJet.const (N := N) (ell := ell) (U := U) (Z := Z) (0 : V))
 
 theorem increase (h : ForcingJet N ell U Z f C) (bound : C ≤ D) : ForcingJet N ell U Z f D :=
@@ -110,7 +111,9 @@ theorem sum {I : Type*} (ho : IsOpen U) (hz : Z ⊆ U) (s : Finset I) (F : I →
     ForcingJet N ell U Z (fun x ↦ ∑ i ∈ s, F i x) (∑ i ∈ s, p i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa only [Finset.sum_empty] using (zero (n := n) (N := N) (ell := ell) (U := U) (Z := Z) (V := V))
+  | empty =>
+    simpa only [Finset.sum_empty,norm_zero] using
+      (ForcingJet.const (N := N) (ell := ell) (U := U) (Z := Z) (0 : V))
   | insert a s off ih =>
     simp only [Finset.sum_insert off]
     exact add ho hz (paid a (Finset.mem_insert_self _ _)) (ih (fun i hi ↦ paid i (Finset.mem_insert_of_mem hi)))
@@ -232,14 +235,14 @@ theorem integerGramBinary_jet {A B : QuarticWeight n M} {pa : WeightCarrierTable
     cases j with
     | inl _ => exact ⟨ForcingJet.zero,ForcingJet.zero⟩
     | inr t => exact right t
-  let times (f g : X → Op) := fun y ↦ forcingGramReader (f y) (g y)
+  let times (f g : X → Op) : X → Form := fun y : X ↦ forcingGramReader (f y) (g y)
   let xR (i j : I) := times (fun y ↦ (L i y).1) (fun y ↦ (R j y).1)
   let yI (i j : I) := times (fun y ↦ (L i y).2) (fun y ↦ (R j y).2)
   let yR (i j : I) := times (fun y ↦ (L i y).2) (fun y ↦ (R j y).1)
   let xI (i j : I) := times (fun y ↦ (L i y).1) (fun y ↦ (R j y).2)
   let fee (i j : I) := (2:ℝ)^N*l i*r j
   let sumFee (i j : I) := (if label i-label j = m then fee i j else 0)+(if label i+label j = m then fee i j else 0)
-  let half (p : Prop) [Decidable p] (f : X → Form) := fun y ↦ if p then (1/2:ℝ) • f y else 0
+  let half (p : Prop) [Decidable p] (f : X → Form) : X → Form := fun y : X ↦ if p then (1/2:ℝ) • f y else 0
   let cosRow (i j : I) := half (label i-label j=m) (xR i j+yI i j)+half (label i+label j=m) (xR i j-yI i j)
   let sinRow (i j : I) := half (label i-label j=m) (yR i j-xI i j)+half (label i+label j=m) (yR i j+xI i j)
   have rows (i j : I) : ForcingJet N ell U Z (cosRow i j) (sumFee i j) ∧
@@ -380,9 +383,11 @@ theorem quarticFoldedSourceRows_input
   have left := pay _ _ (ForcingJet.add openU obs pos.1 neg.1)
   have right := pay _ _ (ForcingJet.sub openU obs neg.2 pos.2)
   let rows := quarticFoldedSourceRows j ka kb kc e ob m stage mask
-  have re : ForcingJet N ell Ω Z rows.1 seed := left
+  have re : ForcingJet N ell Ω Z rows.1 seed := by
+    simpa only [rows,quarticFoldedSourceRows,seed,Q,L,R,Function.comp_apply,Pi.add_apply] using left
   have im : ForcingJet N ell Ω Z rows.2 seed := by
-    simpa only [seed,Q,add_comm (quarticSourcePrice ka kb kc N a b c (-m) stage)
+    simpa only [rows,quarticFoldedSourceRows,seed,Q,L,R,Function.comp_apply,Pi.sub_apply,
+      add_comm (quarticSourcePrice ka kb kc N a b c (-m) stage)
       (quarticSourcePrice ka kb kc N a b c m stage)] using right
   refine ⟨re.smooth,im.smooth,?_,fun p hp z hz ↦ ⟨re.budget.2.2 p hp z hz,im.budget.2.2 p hp z hz⟩⟩
   intro y hy outside
@@ -434,7 +439,7 @@ private theorem forcingWord_log_derivative (m : Label) (φ : κ → X → ℝ) (
   have da := ca.differentiableAt (by simp)
   have comp : DifferentiableAt ℝ (fun z ↦ (angle z:ℂ)) y :=
     Complex.ofRealCLM.differentiableAt.comp y da
-  refine ⟨by rw [same]; exact (differentiableAt_const.mul comp).cexp,?_⟩
+  refine ⟨by rw [same]; exact ((differentiableAt_const Complex.I).mul comp).cexp,?_⟩
   intro u
   have cov := (Correction.IntegerCarriers.normalized_carrier_fderiv_and_jet_bound m φ «λ₀» hw fast 0 y
     (fun l hl ↦ (reg l hl).of_le (by simp))).1
@@ -542,12 +547,14 @@ theorem fullIntegerVelocityOperators_of_envelope
       apply base.trans
       change (weightFourierVelocity W T.phase ob (some i) y u c).re = _
       rw [read]
-      simp [integerComplexEnvelope,realOp,rank,div_eq_mul_inv,Complex.mul_re,Complex.mul_im] <;> ring
+      simp [integerComplexEnvelope,realOp,rank,div_eq_mul_inv,Complex.mul_re,Complex.mul_im] <;>
+        field_simp [hw.ne'] <;> ring
     · have base := congrArg (fun t : Y × Y ↦ t.2 c) (fullIntegerVelocityOperators_apply T ob y u (some i))
       apply base.trans
       change -(weightFourierVelocity W T.phase ob (some i) y u c).im = _
       rw [read]
-      simp [integerComplexEnvelope,imagOp,rank,div_eq_mul_inv,Complex.mul_re,Complex.mul_im] <;> ring
+      simp [integerComplexEnvelope,imagOp,rank,div_eq_mul_inv,Complex.mul_re,Complex.mul_im] <;>
+        field_simp [hw.ne'] <;> ring
   exact ⟨ForcingJet.congr openU inside re (fun y hy ↦ congrArg Prod.fst (eqs y hy)),
     ForcingJet.congr openU inside im (fun y hy ↦ congrArg Prod.snd (eqs y hy))⟩
 
@@ -592,14 +599,14 @@ theorem ForcingEnvelopePrices.sum {I : Type*} {N : ℕ} {ell : Pos} {U Z : Set X
       ∀ k ≤ N, ∀ z ∈ Z, (ell:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (∑ i ∈ s,F i) z‖ ≤ ∑ i ∈ s,D i := by
     have value := ForcingJet.sum openU inside s (fun i ↦ w⁻¹ • F i) A amp
     have sumReg : ContDiffOn ℝ ∞ (fun z ↦ ∑ i ∈ s,F i z) U := ContDiffOn.sum smooth
-    refine ⟨by simpa only [Finset.sum_apply] using sumReg,?_,?_⟩
+    have eq : (∑ i ∈ s,F i) = fun x ↦ ∑ i ∈ s,F i x := by funext x; simp only [Finset.sum_apply]
+    refine ⟨eq.symm ▸ sumReg,?_,?_⟩
     · apply ForcingJet.congr openU inside value
       intro z _
       simp only [Pi.smul_apply,Finset.sum_apply,Finset.smul_sum]
     · intro k hk z hz
       have atZ (i : I) (hi : i ∈ s) : ContDiffAt ℝ (k+1:ℕ) (F i) z :=
         ((smooth i hi).contDiffAt (openU.mem_nhds (inside hz))).of_le (by simp)
-      have eq : (∑ i ∈ s,F i) = fun x ↦ ∑ i ∈ s,F i x := by funext x; simp only [Finset.sum_apply]
       rw [eq,iteratedFDeriv_fun_sum_apply atZ]
       calc
         _ ≤ (ell:ℝ)^k*(∑ i ∈ s,‖iteratedFDeriv ℝ (k+1) (F i) z‖) :=
@@ -665,16 +672,20 @@ theorem fullIntegerVelocityOperators_mean {W : QuarticWeight n M} (tab : WeightC
       have eq := fderiv_chart_repr_apply (0 : M → Y) e he (target hy)
         (mdifferentiableAt_const : MDifferentiableAt IM 𝓘(ℝ,Y) (0 : M → Y) (e.symm y)) u
       change fderiv ℝ (fun _ : X ↦ (0:Y)) y u = _ at eq
-      rw [fderiv_const] at eq
+      rw [fderiv_const_apply] at eq
       exact congrArg (fun v : Y ↦ v c) eq.symm
     apply Prod.ext
-    · simp only [fullIntegerVelocityOperators,weightPhaseSlot,weightRealSlot,weightImagSlot,
-        inv_one,Complex.one_re,Complex.one_im,zero_smul,one_smul,neg_zero,sub_zero]
-      apply ContinuousLinearMap.ext
+    · apply ContinuousLinearMap.ext
       intro u
+      simp only [fullIntegerVelocityOperators,weightPhaseSlot,weightRealSlot,weightImagSlot,
+        inv_one,Complex.one_re,Complex.one_im,ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,
+        one_smul,zero_smul,neg_zero,sub_zero]
       exact (fderiv_chart_repr_apply W.mean e he (target hy) (W.meanSmooth.contMDiffAt.mdifferentiableAt (by simp)) u).symm
-    · simp only [fullIntegerVelocityOperators,weightPhaseSlot,weightRealSlot,weightImagSlot,
-        inv_one,Complex.one_re,Complex.one_im,zero_smul,one_smul,neg_zero,imZero,sub_self]
+    · apply ContinuousLinearMap.ext
+      intro u
+      simp only [fullIntegerVelocityOperators,weightPhaseSlot,weightRealSlot,weightImagSlot,
+        inv_one,Complex.one_re,Complex.one_im,imZero,ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,
+        ContinuousLinearMap.zero_apply,zero_smul,one_smul,neg_zero,smul_zero,sub_zero]
   exact ⟨ForcingJet.congr openU inside paid (fun y hy ↦ congrArg Prod.fst (same y hy)),
     ForcingJet.congr openU inside zero (fun y hy ↦ congrArg Prod.snd (same y hy))⟩
 
@@ -716,6 +727,7 @@ variable {ι J S V : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
 local notation "Word" => MixedIntegerWord κ ι S V n q
 local notation "Rows" => (X → StrongDual ℝ S) × (X → StrongDual ℝ S)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Prepay the unit source at the specified grade. Each subsequent actual
 feedback row is normalized on its own open guard, fed to the very physical
 mixed-carrier P/Q solver, then restored by homogeneity on that guard.
@@ -780,21 +792,25 @@ theorem exists_mixedWord_forcingEnvelope_prices
     intro k hk z hz
     exact (hjet k hk z hz).trans (div_le_div_of_nonneg_right (add_le_add
       (mul_le_mul_of_nonneg_left (le_abs_self ct) (mul_nonneg (abs_nonneg _) hw.le)) (le_abs_self nor)) hΔ.le)
+  have negativeRow (A : StrongDual ℝ S) : (-1 : ℝ) • A = -A := by
+    ext x
+    change (-1 : ℝ) * A x = -(A x)
+    ring
   have core : ForcingJet (g+1) ell D.domain D.samples unitPQ.1 (Epacket/D.determinant) ∧
       ForcingJet (g+1) ell D.domain D.samples unitPQ.2 (Epacket/D.determinant) := by
     constructor
     · apply env
       · simpa only [unitPQ,integerCarrierEnvelopes,integerCarrierEnvelopeAt,integerReturnCovectors,
-          LinearIsometryEquiv.apply_symm_apply,neg_one_smul,one_smul] using actual.1
+          MixedIntegerWord.xi,LinearIsometryEquiv.apply_symm_apply,negativeRow,one_smul] using actual.1
       · intro k hk z hz
         simpa only [unitPQ,integerCarrierEnvelopes,integerCarrierEnvelopeAt,integerReturnCovectors,
-          LinearIsometryEquiv.apply_symm_apply,neg_one_smul,one_smul] using (actual.2.2.2.2.1 k hk z hz).1
+          MixedIntegerWord.xi,LinearIsometryEquiv.apply_symm_apply,negativeRow,one_smul] using (actual.2.2.2.2.1 k hk z hz).1
     · apply env
       · simpa only [unitPQ,integerCarrierEnvelopes,integerCarrierEnvelopeAt,integerReturnCovectors,
-          LinearIsometryEquiv.apply_symm_apply,neg_one_smul,one_smul] using actual.2.1
+          MixedIntegerWord.xi,LinearIsometryEquiv.apply_symm_apply,negativeRow,one_smul] using actual.2.1
       · intro k hk z hz
         simpa only [unitPQ,integerCarrierEnvelopes,integerCarrierEnvelopeAt,integerReturnCovectors,
-          LinearIsometryEquiv.apply_symm_apply,neg_one_smul,one_smul] using (actual.2.2.2.2.1 k hk z hz).2.1
+          MixedIntegerWord.xi,LinearIsometryEquiv.apply_symm_apply,negativeRow,one_smul] using (actual.2.2.2.2.1 k hk z hz).2.1
   have invert (z : X) (hz : z ∈ D.domain) : Function.Bijective (geo.mixed z) := by
     apply integerFeedback_bijective_of_reading β basis (D.kernel.fiberEquiv z (raw.inKernel hz)) (geo.mixed z)
     have same : (fun i l ↦ geo.mixed z (β l) (D.kernel.fiberEquiv z (raw.inKernel hz) (basis i)) : Matrix J J ℝ) =
@@ -803,8 +819,8 @@ theorem exists_mixedWord_forcingEnvelope_prices
       change mixedStressCovector j (D.xi w z) (β l) (D.kernel.fiberEquiv z (raw.inKernel hz) (basis i) : S) =
         mixedStressCovector j (D.xi w z) (β l) (D.kernel.inclusion z (basis i))
       rw [D.kernel.inclusion_eq z (raw.inKernel hz) (basis i)]
-    rw [same]
-    exact abs_pos.mp (hΔ.trans_le (raw.det z hz))
+    have detEq := congrArg (fun A : Matrix J J ℝ ↦ A.det) same
+    exact fun zero ↦ (abs_pos.mp (hΔ.trans_le (raw.det z hz))) (detEq.symm.trans zero)
   have restore : s • unitT = T := by
     dsimp only [unitT]; rw [smul_smul,mul_inv_cancel₀ hs.ne',one_smul]
   have same (z : X) (hz : z ∈ D.domain) : pq.1 z = s • unitPQ.1 z ∧ pq.2 z = s • unitPQ.2 z := by
@@ -952,9 +968,9 @@ theorem forcingResonancePrice_le_count {I : Type*} [Fintype I] (N : ℕ) (k : I 
   rw [Finset.sum_add_distrib,add_mul]
   apply add_le_add
   · apply (Finset.sum_le_sum fun j _ ↦ one i j (k i-k j=m)).trans_eq
-    simp only [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul]
+    simp only [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,fee]
   · apply (Finset.sum_le_sum fun j _ ↦ one i j (k i+k j=m)).trans_eq
-    simp only [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul]
+    simp only [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,fee]
 
 /-- A genuinely active received pair has a positive seed. Entirely
 vanishing pairs can be omitted from the next finite inverse. -/
@@ -1117,7 +1133,8 @@ private theorem gramMean_slots {A B : QuarticWeight n M} {pa : WeightCarrierTabl
         (if ka.slotLabel i + kb.slotLabel j = 0 then (inner ℝ L.1 R.1 - inner ℝ L.2 R.2)/2 else 0) := by
   classical
   rw [physicalGramCoefficients_mean]
-  simp [Fintype.sum_sum_type, jointVelocityLabels, jointLeftVelocity, jointRightVelocity]
+  simp [Fintype.sum_sum_type,jointVelocityLabels,jointLeftVelocity,jointRightVelocity] <;>
+    congr! 24 <;> first | exact Subsingleton.elim _ _ | rfl
 
 /-- Changing the third mean preserves the real fourth zero coefficient.
 The primary mean has zero velocity and every primary mode has a nonzero label. -/
@@ -1138,7 +1155,7 @@ theorem quarticFourth_zero_mean_independent {A B C : QuarticWeight n M} {pa : We
       (mdifferentiableAt_const : MDifferentiableAt IM 𝓘(ℝ,Y) (0 : M → Y) (ob.symm z)) t
     change fderiv ℝ (fun _ : X ↦ (0 : Y)) z t = weightChartVelocity ob (0 : M → Y) z t at deriv
     have vanishes : weightChartVelocity ob (0 : M → Y) z t = 0 := by
-      simpa only [fderiv_const,ContinuousLinearMap.zero_apply] using deriv.symm
+      simpa only [fderiv_const_apply,ContinuousLinearMap.zero_apply] using deriv.symm
     apply Prod.ext <;> ext k <;>
       simp [realVelocityCoefficients,weightFourierVelocity,weightPhaseSlot,weightRealSlot,weightImagSlot,
         primaryMean,vanishes,demodulatedVelocity]
@@ -1183,6 +1200,20 @@ theorem quarticFourth_zero_mode_jet {A B C : QuarticWeight n M} {pa : WeightCarr
   let kc' : LiftedWeightCarriers pc' Label := ⟨kc.label,kc.angle,kc.reads⟩
   have paid := fullVelocityJetTable_of_zero_mean_modes pc' ob he N ell U Z ho hz inside rfl c
     (fun i ↦ modes i)
+  have ac : jointVelocityLabels ka kc' = jointVelocityLabels ka kc := by
+    funext i
+    cases i with
+    | inl j => rfl
+    | inr j => cases j <;> rfl
+  have ca : jointVelocityLabels kc' ka = jointVelocityLabels kc ka := by
+    funext i
+    cases i with
+    | inl j => cases j <;> rfl
+    | inr j => rfl
+  have fee : quarticSourcePrice ka kb kc' N a b (Option.elim' 0 c) 0 2 =
+      quarticSourcePrice ka kb kc N a b (Option.elim' 0 c) 0 2 := by
+    simp only [quarticSourcePrice,integerGramSourcePrice,ac,ca]
+  rw [← fee]
   apply ForcingJet.congr ho hz
     (quarticIntegerBinary_jet ka kb kc' ob N ell U Z ho hz a b (Option.elim' 0 c) 0 2
       first (fun _ ↦ second) (fun _ ↦ paid)).1
