@@ -74,8 +74,8 @@ theorem angular_failure_branch_eligible_product
     (U : Set (RealChartSpace d)) (hU : IsOpen U) (hne : U.Nonempty)
     (φ : RealChartSpace d → X) (hφ : ContDiffOn ℝ ∞ φ U)
     (hi : ∀ z ∈ U, Function.Injective (fderiv ℝ φ z)) (ell : StrongDual ℝ X) (hn : ∀ z ∈ U, ell (φ z) = 1)
-    (hlvl : ∀ z ∈ U, finrank ℝ (rightAt W₀ C (φ z)) = r)
-    (hbad : ∀ z ∈ U, ¬ Function.Surjective (intrinsicTerminalSchur W₀ P C (φ z)))
+    (hlvl : ∀ z ∈ U, finrank ℝ (rightAt _ C (φ z)) = r)
+    (hbad : ∀ z ∈ U, ¬ Function.Surjective (intrinsicTerminalSchur _ P C (φ z)))
     (hleft : r*G+finrank ℝ X < d+R) (hright : r*G+J < d) :
     ∃ (V : Set (Fin G → RealChartSpace d)) (z : Fin G → RealChartSpace d),
       IsOpen V ∧ z ∈ V ∧
@@ -91,7 +91,7 @@ theorem angular_failure_branch_eligible_product
     ((materialSquareZeroCone_closed M T).isOpen_compl.mem_nhds ha')
   obtain ⟨U',hu',ho',haU'⟩ := mem_nhds_iff.mp (inter_mem (hU.mem_nhds ha) hnear)
   have hsub : U' ⊆ U := fun _ h => (hu' h).1
-  obtain ⟨V,hV,⟨z,hz⟩,_,hpair⟩ := exists_open_independent_projective_direction_tuples W₀ C
+  obtain ⟨V,hV,⟨z,hz⟩,_,hpair⟩ := exists_open_independent_projective_direction_tuples _ C
     hW hsq hsym J R hsingle hdouble hrank U' ho' ⟨a,haU'⟩ φ (hφ.mono hsub) (fun y h => hi y (hsub h))
     ell (fun y h => hn y (hsub h)) (fun y h => hlvl y (hsub h)) G hleft hright
   let c := (cubicKernelCoordinatesEquiv X).toContinuousLinearEquiv
@@ -112,11 +112,11 @@ theorem angular_failure_branch_eligible_product
     exact fun x y h => funext fun i => hi (z i) (hzi i) (c.injective (congrFun h i))
   · intro y hy
     obtain ⟨hyU,_,L,B,hL,hR⟩ := hpair y hy
-    refine orderedFailure_of_original_bases W₀ C P _ e _ he L B hL hR ?_ (fun i => hbad _ (hsub (hyU i)))
+    refine orderedFailure_of_original_bases _ C P _ e _ he L B hL hR ?_ (fun i => hbad _ (hsub (hyU i)))
     intro i h
     apply (hu' (hyU i)).2
     intro k
-    have hread := DFunLike.congr_fun (show pencilAt W₀ C (φ (y i)) (φ (y i)) = 0 from h) (e k)
+    have hread := DFunLike.congr_fun (show pencilAt _ C (φ (y i)) (φ (y i)) = 0 from h) (e k)
     change ((e k : W₀) : LinearMap.BilinForm ℝ X) (φ (y i)) (φ (y i)) = 0 at hread
     rw [← he] at hread
     exact hread
