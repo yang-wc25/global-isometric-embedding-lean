@@ -12,7 +12,7 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
-open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology Matrix.Norms.Elementwise
 
 section Projection
 
