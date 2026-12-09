@@ -1,0 +1,75 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796791197732",
+  "timestamp_utc": "2026-12-09T04:40:54Z",
+  "commit_sha": "ad9c1f30342f249e8a83587dbd3d0af9ef3b7928",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 0,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P04.mixedStressRangeSection",
+    "CriticalEmbedding.SignedPencils.P04.apply_mixedStressRangeSection",
+    "CriticalEmbedding.SignedPencils.P04.exists_uniform_mixedStressRangeSection_bound",
+    "CriticalEmbedding.SignedPencils.P04.exists_uniform_mixedStressPencil_section",
+    "CriticalEmbedding.SignedPencils.P04.norm_extend_shapeKernelCovector",
+    "CriticalEmbedding.SignedPencils.P04.extend_mem_projectedMixedStressPencil_range_iff",
+    "CriticalEmbedding.SignedPencils.P04.schwartz_seminorm_postcompCLM_le",
+    "CriticalEmbedding.SignedPencils.P04.mixedStressPencil_schwartz_section_estimates",
+    "CriticalEmbedding.SignedPencils.P04.exists_uniform_metricKernelProjection_row_jet_bound",
+    "CriticalEmbedding.SignedPencils.P04.exists_uniform_metricKernelProjection_jets_of_bounded_rightInverses"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P04/PhysicalShapeContinuation.lean": {
+      "bytes": 45905,
+      "git_blob_sha": "ed66b4fb8904832941b51fb247989b2d3094c387"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/SignedPencils/P04/PhysicalShapeContinuation.lean:246: through the specified order admit one bound on a compact set of surjective rows. -/"
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation",
+      "exit_code": 0,
+      "duration_sec": 3.74,
+      "output_bytes": 161515
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.85,
+      "output_bytes": 10245
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 48810,
+      "git_blob_sha": "1307d62b712206ad51a63fa62e96d30857fbaf6c"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 93.18
+}
