@@ -855,6 +855,65 @@ theorem elected_fourth_word_rescaled_schwartz
   dsimp only [widthFactor]
   rw [max_eq_left ((div_le_one ell.property).2 smaller),one_pow]
 
+/-- Test the elected fourth rows at two fixed vectors. Their literal norms
+pay the tests at every order. On either physical band the uniform source
+estimate uses the original seed budget with width factor one. -/
+theorem elected_fourth_word_fixed_tests_rescaled_schwartz
+    (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
+    (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
+    (e ob : OpenPartialHomeomorph M X) (he : ob ∈ maximalAtlas (𝓘(ℝ,X)) ∞ M) (mask : X → ℝ)
+    (N : ℕ) (ell : {s : ℝ // 0 < s}) (one : (ell:ℝ) ≤ 1) (U : Set X)
+    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+    (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Fin C.count → ℝ)
+    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell D.domain D.samples mask P)
+    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0)
+    (cut R₁ R₂ R₃ : ForcingSeedRate) (base : MixedStageRates) {h δ τ : ℝ}
+    (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ) (maskPaid : cut.Pays h δ τ 0 P)
+    (mean : C.mean = 0) (compact : IsCompact D.outerBody) (body : D.outerBody ⊆ D.samples)
+    (center : X) (d : {s : ℝ // 0 < s}) (u v : S) (Lre Lim : ℝ →L[ℝ] ℂ) :
+    let R := (ob : M → X) ∘ (e.symm : X → M)
+    let rows := quarticFoldedSourceRows j ka kb kc e ob D.label 2 mask
+    let rate := foldedPhysicalSeedRate j N T cut R₁ R₂ R₃ 2
+    let out := D.withFoldedSeed rows rate h δ τ 2
+    let prices := rate.stageRates base τ
+    let seedBudget := (prices.seed:ℝ)*h^(-prices.seedLoss)*δ^(-3*(2:ℝ)/2)
+    let testCost := (2:ℝ)^N*(‖Lre‖*‖u‖+‖Lim‖*‖v‖)
+    let source := integerReturnTestedSource D.domain out.forcing (fun _ ↦ u) (fun _ ↦ v) Lre Lim
+    let widthFactor := (max 1 ((d:ℝ)/ell))^N
+    ContDiffOn ℝ ∞ R D.domain → MapsTo R D.domain U →
+    (∀ z ∈ D.samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
+    FullVelocityJetTable pa ob N ell U (R '' D.samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
+    FullVelocityJetTable pb ob N ell U (R '' D.samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
+    (∀ l, ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
+      ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
+    R₃.Pays h δ τ 2 (∑ l,c l) →
+    out.forcing = rows ∧ out.label = D.label ∧ 0 < out.seed ∧ out.seed ≤ seedBudget ∧
+      ∃ f : SchwartzMap X ℂ, (∀ y, f y = source (center+(d:ℝ) • y)) ∧
+        tsupport source ⊆ D.outerBody ∧ 0 ≤ widthFactor*(testCost*seedBudget) ∧
+        (∀ j ≤ N, ∀ z ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤
+          ((d:ℝ)/ell)^j*(testCost*seedBudget)) ∧
+        (∀ j ≤ N, ∀ z ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤
+          widthFactor*(testCost*seedBudget)) ∧
+        (∀ a β : ℝ, 0 ≤ β → (D.exponent = a ∨ D.exponent = a+2*β) →
+          (d:ℝ) = Real.sqrt (h^D.exponent) → (ell:ℝ) = Real.sqrt (h^a) →
+          widthFactor = 1 ∧ ∀ j ≤ N, ∀ z ∈ tsupport source,
+            (d:ℝ)^j*‖iteratedFDeriv ℝ j source z‖ ≤ testCost*seedBudget) := by
+  intro R rows rate out prices seedBudget testCost source widthFactor reg maps transition first firstPaid second secondPaid modes modePaid
+  obtain ⟨sameRows,sameLabel,positive,bound,f,read,supported,nonnegative,exactWidth,uniform,bandWidth⟩ :=
+    elected_fourth_word_rescaled_schwartz D j ka kb kc e ob he mask N ell one U openU target openΩ inside
+      a b c T P cutoff off cut R₁ R₂ R₃ base hh small hδ hτ maskPaid mean compact body center d
+      (fun _ ↦ u) (fun _ ↦ v) Lre Lim ‖u‖ ‖v‖ (ForcingJet.const u) (ForcingJet.const v)
+      reg maps transition first firstPaid second secondPaid modes modePaid
+  refine ⟨sameRows,sameLabel,positive,bound,f,read,supported,nonnegative,exactWidth,uniform,?_⟩
+  intro coarse gap nonnegGap band radius coarseRadius
+  have unit : widthFactor = 1 := bandWidth coarse gap nonnegGap band radius coarseRadius
+  refine ⟨unit,?_⟩
+  intro k hk z hz
+  have charged : (d:ℝ)^k*‖iteratedFDeriv ℝ k source z‖ ≤ widthFactor*(testCost*seedBudget) :=
+    uniform k hk z hz
+  simpa only [unit,one_mul] using charged
+
 end Elected
 
 /-- A cutoff selected on cells of size h to the power of its geometric
@@ -1048,6 +1107,7 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
 #print axioms elected_fourth_word_from_zero_mean_modes
 #print axioms elected_fourth_word_tested_source_jets
 #print axioms elected_fourth_word_rescaled_schwartz
+#print axioms elected_fourth_word_fixed_tests_rescaled_schwartz
 #print axioms normalized_fourth_seed_fee
 #print axioms forcingSeed_observed_mixed_weight_mass
 #print axioms selectedGrid_occupied_seed_geometry

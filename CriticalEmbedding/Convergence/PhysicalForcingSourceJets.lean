@@ -38,14 +38,19 @@ variable {V P Q : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
   {N : ℕ} {ell : Pos} {U Z : Set (E n)} {f g : (E n) → V} {C D : ℝ}
 
-theorem zero : ForcingJet N ell U Z (0 : X → V) 0 := by
-  refine ⟨contDiffOn_const,contDiffOn_const,le_rfl,?_⟩
+/-- A fixed stress direction costs its norm at order zero and has vanishing
+positive derivatives at every width. -/
+theorem const (v : V) : ForcingJet N ell U Z (fun _ : X ↦ v) ‖v‖ := by
+  refine ⟨contDiffOn_const,contDiffOn_const,norm_nonneg v,?_⟩
   intro k _ z _
   cases k with
-  | zero => simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Pi.zero_apply,norm_zero,le_rfl]
+  | zero => simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero,le_rfl]
   | succ k =>
-    change (ell : ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1) (fun _ : X ↦ (0 : V)) z‖ ≤ 0
-    rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0 : V),Pi.zero_apply,norm_zero,mul_zero]
+    rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) v,Pi.zero_apply,norm_zero,mul_zero]
+    exact norm_nonneg v
+
+theorem zero : ForcingJet N ell U Z (0 : X → V) 0 := by
+  simpa only [norm_zero] using (ForcingJet.const (N := N) (ell := ell) (U := U) (Z := Z) (0 : V))
 
 theorem increase (h : ForcingJet N ell U Z f C) (bound : C ≤ D) : ForcingJet N ell U Z f D :=
   ⟨h.smooth,h.budget.le bound⟩
@@ -1016,6 +1021,23 @@ theorem integerReturnInput_tested_source_jets {S : Type*} [NormedAddCommGroup S]
       charged.change_width le_rfl Subset.rfl Subset.rfl
     exact fun j hj x hx ↦ moved.budget.2.2 j hj x (body (supported hx))
 
+/-- Evaluate the two purchased dual rows on fixed stress directions before
+extending their complex reading by zero. -/
+theorem integerReturnInput_fixed_test_jets {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (Ω Z K : Set X) (opened : IsOpen Ω) (inside : Z ⊆ Ω) (closed : IsClosed K) (body : K ⊆ Z)
+    (ell d : Pos) (N : ℕ) (seed : ℝ) (positive : 0 ≤ seed)
+    (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)) (paid : IntegerReturnInput Ω Z K ell N seed T)
+    (u v : S) (R I : ℝ →L[ℝ] ℂ) :
+    let source := integerReturnTestedSource Ω T (fun _ ↦ u) (fun _ ↦ v) R I
+    let price := ‖R‖*((2:ℝ)^N*seed*‖u‖)+‖I‖*((2:ℝ)^N*seed*‖v‖)
+    ContDiff ℝ ∞ source ∧ tsupport source ⊆ K ∧
+      (∀ j ≤ N, ∀ x ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source x‖ ≤
+        ((d:ℝ)/(ell:ℝ))^j*price) ∧
+      (∀ j ≤ N, ∀ x ∈ tsupport source, (d:ℝ)^j*‖iteratedFDeriv ℝ j source x‖ ≤
+        (max 1 ((d:ℝ)/(ell:ℝ)))^N*price) :=
+  integerReturnInput_tested_source_jets Ω Z K opened inside closed body ell d N seed positive T paid
+    (fun _ ↦ u) (fun _ ↦ v) R I ‖u‖ ‖v‖ (ForcingJet.const u) (ForcingJet.const v)
+
 /-- The Schwartz function of the actual affine read of a smooth compact source.
 The read is pointwise, including outside the rescaled support. -/
 def rescaledSchwartzOfCompactSource (source : X → ℂ) (smooth : ContDiff ℝ ∞ source)
@@ -1044,6 +1066,17 @@ def integerReturnInput_rescaledSchwartz {S : Type*} [NormedAddCommGroup S] [Norm
   have supported : HasCompactSupport source :=
     compact.of_isClosed_subset (isClosed_tsupport _) receipt.2.1
   exact rescaledSchwartzOfCompactSource source receipt.1 supported c d
+
+/-- The Schwartz profile of the original real and imaginary rows evaluated
+on the two fixed directions, including points outside the physical body. -/
+def integerReturnInput_fixed_rescaledSchwartz {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    {Ω Z K : Set X} (opened : IsOpen Ω) (inside : Z ⊆ Ω) (compact : IsCompact K) (body : K ⊆ Z)
+    {ell : Pos} {N : ℕ} {seed : ℝ} (positive : 0 ≤ seed) {T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)}
+    (paid : IntegerReturnInput Ω Z K ell N seed T) (u v : S) (R I : ℝ →L[ℝ] ℂ) (c : X) (d : Pos) :
+    {f : SchwartzMap X ℂ // ∀ y, f y =
+      integerReturnTestedSource Ω T (fun _ ↦ u) (fun _ ↦ v) R I (c+(d:ℝ) • y)} :=
+  integerReturnInput_rescaledSchwartz opened inside compact body positive paid R I
+    (ForcingJet.const u) (ForcingJet.const v) c d
 
 /-- The zero coefficient of an ordered Gram on its original left and right slots. -/
 private theorem gramMean_slots {A B : QuarticWeight n M} {pa : WeightCarrierTable A}
@@ -1132,6 +1165,8 @@ theorem quarticFourth_zero_mode_jet {A B C : QuarticWeight n M} {pa : WeightCarr
 #print axioms exists_mixedWord_feedback_forcing_envelopes
 #print axioms integerReturnInput_tested_source_jets
 #print axioms integerReturnInput_rescaledSchwartz
+#print axioms integerReturnInput_fixed_test_jets
+#print axioms integerReturnInput_fixed_rescaledSchwartz
 #print axioms exists_mixedWord_forcingEnvelope_prices
 #print axioms fullVelocityJetTable_earlier_stage
 #print axioms forcingResonancePrice_le_count

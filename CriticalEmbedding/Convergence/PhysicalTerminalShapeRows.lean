@@ -220,8 +220,12 @@ theorem terminalCarrierReader_comp_normalProjection (w : Win) (f : OldFrame n p 
   rw [ContinuousLinearMap.adjoint_comp,self] at pull
   have update : w.old+w.μ • (w.μ⁻¹ • w.Z) = w.old+w.Z := by
     rw [smul_smul,mul_inv_cancel₀ hμ.ne',one_smul]
-  unfold terminalCarrierReader terminalReader
-  rw [update]
+  let read (G : X → Y) : Y →L[ℝ] Q :=
+    (f.reader w.C y).comp (GlobalEmbedding.NormalPolar.actualPolarOperator
+      (firstJetNormal (fderiv ℝ G y)).starProjection (firstJetNormal (fderiv ℝ w.old y)).starProjection).adjoint
+  have same : terminalCarrierReader w f y = (f.reader w.C y).comp T.adjoint :=
+    congrArg read update
+  rw [same]
   apply ContinuousLinearMap.ext
   intro z
   exact congrArg (f.reader w.C y) (congrArg (fun B : Y →L[ℝ] Y ↦ B z) pull)
