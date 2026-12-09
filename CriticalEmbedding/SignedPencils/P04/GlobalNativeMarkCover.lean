@@ -90,11 +90,11 @@ local notation "Cols" => EuclideanSpace ℝ (Fin 4) →L[ℝ] Amb
 local notation "Raw" => I → Cols
 
 private theorem elect_compact_smooth_cubic_marks
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
     (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → Jet)
-    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref π rad χ cols j C D x)
+    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref «π» rad χ cols j C D x)
     (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (hmark : ∀ x : K, ContinuousAt (fun z => ((τ z : (C z).ker) : S)) (0,(x:Z)) ∧ ContinuousAt sign (x:Z) ∧
@@ -124,11 +124,11 @@ produces real finite Gaussian/Haar charts on all original compact material
 marks. The source retains both actual operator tolerances after this raw
 coefficient has been chosen. -/
 theorem elect_compact_reference_native_sampling
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ V)
     (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → Jet)
-    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref π rad χ cols j C D x)
+    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref «π» rad χ cols j C D x)
     (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (hmark : ∀ x : K, ContinuousAt (fun z => ((τ z : (C z).ker) : S)) (0,(x:Z)) ∧ ContinuousAt sign (x:Z) ∧
@@ -202,11 +202,11 @@ theorem elected_native_cover_with_radial_section_bound_of_cubic_marks
 /-- Elect one raw coefficient outside the prior null set and price the canonical sections
 on the resulting native cover of its actual material marks. -/
 theorem elect_compact_reference_native_sampling_with_radial_section_bound
-    {ref : M → Amb} {π : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
+    {ref : M → Amb} {«π» : T → M} {rad χ : I → T → ℝ} {cols : I → T → Cols}
     (j : S ≃ₗ[ℝ] SymmetricSquare W) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ W) (hdim : finrank ℝ S = finrank ℝ F + finrank ℝ W)
     (K : Set Z) (hK : IsCompact K) (C : Raw × Z → Shape) (D : Raw × Z → JetW)
-    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref π rad χ cols j C D x)
+    (center : ∀ x : K, ReferenceCubicMarkRows (IM := IM) n ref «π» rad χ cols j C D x)
     (hs : ∀ x : K, ∀ᶠ z in 𝓝 (0,(x:Z)), ContDiffAt ℝ ∞ C z ∧ ContDiffAt ℝ ∞ D z)
     (τ : ∀ z, (C z).ker) (sign : Z → ℝ)
     (hmark : ∀ x : K, ContinuousAt (fun z => ((τ z : (C z).ker) : S)) (0,(x:Z)) ∧ ContinuousAt sign (x:Z) ∧
