@@ -1,0 +1,88 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796784201186",
+  "timestamp_utc": "2026-12-09T02:44:17Z",
+  "commit_sha": "131376bee95b51f628b132b6d2bf53b73eb65db3",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeStableHeld",
+    "CriticalEmbedding.Coefficients.NativeHeldKernelTransport",
+    "CriticalEmbedding.Coefficients.InstalledMixedAngularRank",
+    "CriticalEmbedding.Coefficients.FixedNormalParameterChart"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldSplitting.lift_smoothAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeExactHeldWindow.stable",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_basic_rank_directions",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeBasicRankWindow.rank_direction_interval",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldLine.transport_unit_homotopy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.originalLastSplit_read",
+    "CriticalEmbedding.Coefficients.FlagStarRows.originalLastSplit_close",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.table",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.chart_blend_ae",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.original_surjective_homotopy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport.original_kernel_comparison",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeBasicRankWindow.mixed_angular_kernel_frame",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_reference_mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_mixed_angular",
+    "CriticalEmbedding.Coefficients.FlagStarRows.UnitReferenceSeed.parameterColumns_lifts"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeStableHeld.lean": {
+      "bytes": 30814,
+      "git_blob_sha": "303d05f77fcde039da3c8af069ddcee7e7475473"
+    },
+    "CriticalEmbedding/Coefficients/NativeHeldKernelTransport.lean": {
+      "bytes": 27764,
+      "git_blob_sha": "c71a439e5df228be4c34fe9400231173adb7a9b3"
+    },
+    "CriticalEmbedding/Coefficients/InstalledMixedAngularRank.lean": {
+      "bytes": 19414,
+      "git_blob_sha": "2c0451bdb6c31ce467b6063e32da4ad9b1e6fa50"
+    },
+    "CriticalEmbedding/Coefficients/FixedNormalParameterChart.lean": {
+      "bytes": 12698,
+      "git_blob_sha": "f4be78561f14ab3755f1d54e7bb1005787c14a78"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeStableHeld CriticalEmbedding.Coefficients.NativeHeldKernelTransport CriticalEmbedding.Coefficients.InstalledMixedAngularRank CriticalEmbedding.Coefficients.FixedNormalParameterChart",
+      "exit_code": 1,
+      "duration_sec": 43.06,
+      "output_bytes": 905120
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 262,
+      "git_blob_sha": "fdaa13e1ace002eb9dba74d69e0e4c006d23ebc1"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 81.43
+}
