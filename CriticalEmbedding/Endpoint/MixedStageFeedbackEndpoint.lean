@@ -99,7 +99,7 @@ theorem PrimaryFeedbackComponents.componentSolve {site : Site} {m : ℕ} {K fee 
     (P : PrimaryFeedbackComponents site m K fee) :
     QuarticComponentSolve site.chart site.obs 0 0 site.reference m (Real.sqrt site.amplitude)
       site.σ site.amplitude site.δ K fee {P.selected.weight} := by
-  refine ⟨P.count,P.data,{P.mean},fun _ a ↦ {P.modes a},?_,P.movement,P.comparison,
+  refine ⟨P.count,P.data,{P.mean},fun _ a ↦ {P.modes a},?_,(by simpa using P.movement),(by simpa using P.comparison),
     ⟨P.mean,rfl,P.meanReady⟩,?_⟩
   · rintro Z ⟨U,hu,V,hv,eq⟩
     have ueq : U = P.mean := hu
@@ -187,7 +187,7 @@ section Stages
 variable {κ J S F Cut : Type*} [DecidableEq κ] [DecidableEq Cut] [Fintype J] [DecidableEq J]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [T2Space M]
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (dual : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
 local notation "Site" => MixedPhysicalSite κ «ι» n M
 local notation "Weight" => MixedPhysicalWeight κ n M
 
@@ -245,7 +245,7 @@ theorem exists_prepaid_mixed_stage_request (A : BufferedScalarAtlas «ι» n M)
       (inverse r) (rates r) (positive r)
   refine ⟨tuned,fun r ↦ ⟨valid r,prior r⟩,?_⟩
   intro B grades firstCap analytic tighten ρ hρ r p entry i m fees
-  have bounded := entry.trans ((finiteExitCap_le_weight_allowance A B analytic ρ hρ r).trans
+  have bounded := entry.trans (((finiteExitCap_le_uniform A B analytic ρ hρ r).trans (min_le_left _ _)).trans
     ((tighten r).trans (min_le_left _ _)))
   have multiplier : 0 ≤ ((depth r+1 : ℕ) : ℝ) := Nat.cast_nonneg _
   refine ⟨(deep r).trans (mul_le_mul_of_nonneg_right (gap r i) multiplier),?_⟩
@@ -749,6 +749,7 @@ theorem UniformFeedbackPricedContinuation.with_paid_stages
   intro h seed
   obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,hessian,run⟩ := installed
   have held : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (allQuarticOrders B depth 0) := by
+    dsimp only [h]
     rw [← same]
     exact hessian
   refine ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,held,?_⟩
@@ -827,6 +828,7 @@ theorem UniformFeedbackPricedContinuation.with_components
   intro h seed
   obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,hessian,run⟩ := installed
   have held : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (allQuarticOrders B depth 0) := by
+    dsimp only [h]
     rw [← same]
     exact hessian
   refine ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,held,?_⟩
