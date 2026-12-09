@@ -109,6 +109,40 @@ theorem PrimaryFeedbackComponents.componentSolve {site : Site} {m : ℕ} {K fee 
   · intro _ _ _ a
     exact ⟨P.modes a,rfl,P.modeReady a⟩
 
+/-- The four actual component families with their own mean equations and
+mode germs. Each forcing is evaluated on these same four global weights.
+The finite sums retain the individual block fees. -/
+structure FeedbackComponentWeights (site : Site) (m : ℕ) (K fee : Fin 4 → ℝ≥0) where
+  count : Fin 4 → ℕ
+  data : (i : Fin 4) → QuarticComponentData n ι (count i)
+  mean : Fin 4 → QuarticMeanField n M
+  modes : (i : Fin 4) → Fin (count i) → QuarticModeField n M
+  meanReady : ∀ i,
+    let W := fun j ↦ QuarticWeight.fromComponents (data j).wavelength (mean j) (modes j)
+    (data i).MeanReady site.chart site.obs ((QuarticPacketFamily.ofWeights W).forcing site.demand i)
+      site.reference site.σ site.δ m (mean i)
+  modeReady : ∀ i a, (data i).ModeReady site.chart site.obs site.reference site.σ site.δ m a (modes i a)
+  movement : ∀ i b z, z ∈ site.obs b →
+    |Real.sqrt site.amplitude|^(i.val+1) * ((data i).meanValue b z+∑ a, (data i).packetValue b z a) ≤
+      K i*(site.amplitude^(((i.val:ℝ)+1)/2-1/40)*site.δ^(-3*(i.val:ℝ)/2))
+  comparison : ∀ i b z, z ∈ site.obs b → ∀ k ≤ m,
+    |Real.sqrt site.amplitude|^(i.val+1) * ((data i).meanError b z k+∑ a, (data i).packetError b z k a) ≤
+      fee i*site.amplitude^(2+1/8:ℝ)
+
+def FeedbackComponentWeights.weights {site : Site} {m : ℕ} {K fee : Fin 4 → ℝ≥0}
+    (components : FeedbackComponentWeights site m K fee) : Fin 4 → QuarticWeight n M :=
+  fun i ↦ QuarticWeight.fromComponents (components.data i).wavelength (components.mean i) (components.modes i)
+
+theorem FeedbackComponentWeights.prices {site : Site} {m : ℕ} {K fee : Fin 4 → ℝ≥0}
+    (components : FeedbackComponentWeights site m K fee) (i : Fin 4) (b : ι) (z : X)
+    (hz : z ∈ site.obs b) :
+    Nonempty (QuarticWeightPrices i ((QuarticPacketFamily.ofWeights components.weights).forcing site.demand i)
+      (components.weights i) site.reference (site.chart b) z m (Real.sqrt site.amplitude)
+      site.σ site.amplitude site.δ (K i) (fee i)) := by
+  exact ⟨(components.data i).weightPricesOfComponents (i := i) (components.mean i) (components.modes i)
+    (components.meanReady i) (components.modeReady i)
+    (fun b z hz ↦ ⟨components.movement i b z hz,components.comparison i b z hz⟩) b z hz⟩
+
 end Fields
 
 section ActualSite
@@ -131,6 +165,20 @@ abbrev reachedMixedPhysicalSite [T2Space M] (A : BufferedScalarAtlas ι n M) (B 
     Site :=
   physicalMixedSite A windows.geometry c s hs (B.block r) g F smooth μ hμ hμ₁ r sampling.β
     sampling.beta_pos.le sampling.fine_width p windows.phase windows.wavelength
+
+/-- Read the component germs and their finite sums at the attained physical
+site. The resulting record retains the exact same four weights. -/
+theorem reached_priced_quartic_weights_of_components [T2Space M]
+    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (c : ι → X) (s : Scale) (hs : (s:ℝ) ≤ 1)
+    (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (sampling : PhysicalFeedbackParameters n r) (p : State)
+    (K fee : Fin 4 → ℝ≥0) (windows : FeedbackMaterialWindows A κ)
+    (components : FeedbackComponentWeights
+      (reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows)
+      (B.block (r+1)).grade K fee) :
+    PricedQuarticWeights A c s hs B.block g Fstar ((s:ℝ)*μ) r sampling.β p K fee components.weights := by
+  intro i b z hz
+  exact components.prices i b z hz
 
 end ActualSite
 
@@ -708,5 +756,83 @@ theorem UniformFeedbackPricedContinuation.with_paid_stages
   exact run (finiteFeedbackPricedQuarticProvider_of_paid_stages (κ:=κ) (sampling:=sampling) stages)
 
 end PaidStages
+
+section ComponentWeights
+
+variable {κ : Type*} [DecidableEq κ] [T2Space M] [CompactSpace M]
+
+/-- At a reached prefix the source and its measured rows are available
+before the actual component families and their finite prices are chosen. -/
+def ReachedFeedbackComponents (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+    (depth : ℕ → ℕ) (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : ι → X) (s : Scale) (hs : (s:ℝ) ≤ 1)
+    (K fee : ℕ → Fin 4 → ℝ≥0) (analytic : ℕ → ℝ) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
+    (ρ : ℝ) (hρ : 0 < ρ) (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
+  let β := fun r ↦ (sampling r).β
+  let σ := (s:ℝ)*μ
+  let cap := finiteExitCap A B analytic ρ hρ
+  let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
+  let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee β
+  ∀ r p, D.Reached record (PhysicalIterationState.first h hp hsmall) r p →
+    D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+    PhysicalCorrectionOrderAt A c s B.block g Fstar μ L α ρ r (allQuarticOrders B depth r) p →
+    QuarticFeedbackPassRows A B depth c s hs g Fstar μ ρ r p →
+    IncomingReferenceRows A B.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
+    FirstBlockFeedbackHessianAt A B (allQuarticOrders B depth) c s Fstar r p →
+    ∃ windows : FeedbackMaterialWindows A κ,
+      Nonempty (FeedbackComponentWeights
+        (reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows)
+        (B.block (r+1)).grade (K r) (fee r))
+
+/-- The original component equations suffice for the continuation's
+individual weight prices, including for pure returns. -/
+theorem finiteFeedbackPricedQuarticProvider_of_components
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {g : MetricData} {Fstar : M → Y} {smooth : ContMDiff IM IY ∞ Fstar}
+    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : ι → X} {s : Scale} {hs : (s:ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {analytic : ℕ → ℝ} {sampling : (r : ℕ) → PhysicalFeedbackParameters n r}
+    {ρ : ℝ} {hρ : 0 < ρ} {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
+    (supply : ReachedFeedbackComponents (κ:=κ) A B depth g Fstar smooth
+      μ hμ hμ₁ c s hs K fee analytic sampling ρ hρ h hp hsmall L α rowPrice) :
+    FiniteFeedbackPricedQuarticProvider A B (allQuarticOrders B depth) g Fstar μ c s hs K fee analytic
+      (fun r ↦ (sampling r).β) ρ hρ h hp hsmall L α rowPrice := by
+  intro r p reached standard entry low source rows hessian
+  obtain ⟨windows,⟨components⟩⟩ := supply r p reached standard entry low source
+    (quarticFeedbackPassRows_of_source hs source) rows hessian
+  exact ⟨components.weights,reached_priced_quartic_weights_of_components A B c s hs g Fstar smooth
+    μ hμ hμ₁ r (sampling r) p (K r) (fee r) windows components⟩
+
+/-- Expose this installation's cap, reference rows and source reader
+before requesting the actual mean and modal component families. -/
+theorem UniformFeedbackPricedContinuation.with_components
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {g : MetricData} {Fstar : M → Y} (smooth : ContMDiff IM IY ∞ Fstar)
+    {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1) {c : ι → X} {s : Scale} {hs : (s:ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {initial : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
+    {sampling : (r : ℕ) → PhysicalFeedbackParameters n r} {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
+    (installed : UniformFeedbackPricedContinuation A B (allQuarticOrders B depth) g Fstar μ c s hs K fee
+      initial (fun r ↦ (sampling r).β) positive ρ hρ L α) :
+    let h := installedQuarticAmplitude A B initial ρ hρ
+    let seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+    ∃ (analytic : ℕ → ℝ) (rowPrice : ℝ), (∀ r, 0 < analytic r ∧ analytic r ≤ initial r) ∧
+      analytic 0 = initial 0 ∧ installedQuarticAmplitude A B analytic ρ hρ = h ∧ 0 ≤ rowPrice ∧
+      EndpointReferenceTable A B c s Fstar analytic ρ hρ ∧
+      InstalledReferenceRows A B.block c s Fstar h (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) ∧
+      EndpointCorrectionOrderReader A B (allQuarticOrders B depth) c s hs g Fstar μ L α h analytic ρ hρ ∧
+      FeedbackReferenceTables A c s Fstar h (B.block 0).ε (allQuarticOrders B depth 0) ∧
+      (ReachedFeedbackComponents (κ:=κ) A B depth g Fstar smooth μ hμ hμ₁ c s hs K fee
+        analytic sampling ρ hρ h seed.1 seed.2.1 L α rowPrice →
+        UniformFeedbackPhysicalSeries A B (allQuarticOrders B depth) g Fstar μ c s hs K fee
+          analytic (fun r ↦ (sampling r).β) ρ hρ h seed.1 seed.2.1 L α rowPrice) := by
+  intro h seed
+  obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,hessian,run⟩ := installed
+  have held : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (allQuarticOrders B depth 0) := by
+    rw [← same]
+    exact hessian
+  refine ⟨analytic,rowPrice,caps,atZero,same,priced,reference,rows,reader,held,?_⟩
+  intro components
+  exact run (finiteFeedbackPricedQuarticProvider_of_components (κ:=κ) (sampling:=sampling) components)
+
+end ComponentWeights
 
 end CriticalEmbedding.Endpoint

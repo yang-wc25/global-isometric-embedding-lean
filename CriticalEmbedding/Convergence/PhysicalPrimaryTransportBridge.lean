@@ -2,8 +2,11 @@ import CriticalEmbedding.Convergence.PhysicalSpatialPrimaryBudgets
 import CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 import CriticalEmbedding.Endpoint.PhysicalPrimaryMetricSum
 import CriticalEmbedding.Endpoint.ReconstructedGaussianPlacement
+import CriticalEmbedding.Endpoint.NativePrimaryMaterialFamily
 import GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric
 import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import GlobalEmbedding.Offline.TaylorAlongLine
 
 /-! Source projection of the two original finite Gaussian position envelopes.
 The cutoff and quadratic chirp stay inside the real and imaginary amplitudes.
@@ -551,6 +554,194 @@ theorem frozen_position_remainder_of_cutoff {k : ℕ} (S T : FixedGaussianSite n
   abel
 
 end CutNode
+
+section FrozenTaylor
+
+universe uTaylor
+
+/-- In a diagonal derivative, the distinguished direction can be placed last.
+The swap uses the real second derivative on the original open coefficient tube. -/
+private theorem primaryTaylor_insert (k : ℕ) :
+    ∀ {F : Type uTaylor} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : X → F} {O : Set X},
+      IsOpen O → ContDiffOn ℝ ∞ f O → ∀ z ∈ O, ∀ v w : X, ∀ i : Fin (k+1),
+      iteratedFDeriv ℝ (k+1) f z (Function.update (fun _ ↦ v) i w) =
+        iteratedFDeriv ℝ k (fderiv ℝ f) z (fun _ ↦ v) w := by
+  induction k with
+  | zero =>
+    intro F _ _ f O op reg z hz v w i
+    fin_cases i
+    simp
+  | succ k ih =>
+    intro F _ _ f O op reg z hz v w i
+    refine Fin.lastCases ?_ (fun i ↦ ?_) i
+    · rw [iteratedFDeriv_succ_apply_right]
+      simp [Fin.init, Function.update, Fin.castSucc_ne_last]
+    · let a : Fin (k+1) → X := Function.update (fun _ ↦ v) i w
+      have init : Fin.init (Function.update (fun _ ↦ v) i.castSucc w) = a := by
+        funext l
+        by_cases h : l = i
+        · subst l
+          simp [Fin.init,a]
+        · simp [Fin.init,a,Function.update,h]
+      have last : Function.update (fun _ ↦ v) i.castSucc w (Fin.last (k+1)) = v :=
+        by simp [Function.update, (Fin.castSucc_ne_last i).symm]
+      have df : ContDiffOn ℝ ∞ (fderiv ℝ f) O := reg.fderiv_of_isOpen op (by simp)
+      let J := fderiv ℝ (fderiv ℝ f)
+      have ddf : ContDiffOn ℝ ∞ J O := df.fderiv_of_isOpen op (by simp)
+      let read (a b : X) : (X →L[ℝ] X →L[ℝ] F) →L[ℝ] F :=
+        (ContinuousLinearMap.apply ℝ F b).comp (ContinuousLinearMap.apply ℝ (X →L[ℝ] F) a)
+      have sym : (read w v ∘ J) =ᶠ[𝓝 z] (read v w ∘ J) := by
+        filter_upwards [op.mem_nhds hz] with y hy
+        exact ((reg.contDiffAt (op.mem_nhds hy)).isSymmSndFDerivAt (by simp)) w v
+      have jets := (sym.iteratedFDeriv ℝ k).eq_of_nhds
+      rw [(read w v).iteratedFDeriv_comp_left (ddf.contDiffAt (op.mem_nhds hz)) (by simp),
+        (read v w).iteratedFDeriv_comp_left (ddf.contDiffAt (op.mem_nhds hz)) (by simp)] at jets
+      rw [iteratedFDeriv_succ_apply_right,init,last,ih op df z hz v w i,
+        iteratedFDeriv_succ_apply_right]
+      exact DFunLike.congr_fun jets (fun _ ↦ v)
+
+/-- Differentiating the actual frozen polynomial in its increment gives the
+lower-order frozen polynomial of the derivative of the same coefficient. -/
+theorem primaryTaylor_hasFDerivAt {F : Type uTaylor} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : X → F} {O : Set X} (op : IsOpen O) (reg : ContDiffOn ℝ ∞ f O)
+    {z : X} (hz : z ∈ O) (q : ℕ) (v : X) :
+    HasFDerivAt (frechetTaylor f (q+1) z) (frechetTaylor (fderiv ℝ f) q z v) v := by
+  classical
+  have term (k : ℕ) :
+      HasFDerivAt (fun y : X ↦ ((k+1).factorial : ℝ)⁻¹ •
+        iteratedFDeriv ℝ (k+1) f z (fun _ ↦ y))
+        ((k.factorial : ℝ)⁻¹ • iteratedFDeriv ℝ k (fderiv ℝ f) z (fun _ ↦ v)) v := by
+    let diag : X →L[ℝ] (Fin (k+1) → X) := ContinuousLinearMap.pi fun _ ↦ ContinuousLinearMap.id ℝ X
+    let A := iteratedFDeriv ℝ (k+1) f z
+    have derivative := ((A.hasFDerivAt (diag v)).comp v diag.hasFDerivAt).const_smul
+      ((k+1).factorial : ℝ)⁻¹
+    have factor : ((k+1).factorial : ℝ)⁻¹ * ((k+1 : ℕ) : ℝ) = (k.factorial : ℝ)⁻¹ := by
+      rw [Nat.factorial_succ, Nat.cast_mul]
+      field_simp [show ((k+1 : ℕ) : ℝ) ≠ 0 by positivity,
+        show (k.factorial : ℝ) ≠ 0 by positivity]
+    convert derivative using 1
+    ext w
+    change (k.factorial : ℝ)⁻¹ • _ = ((k+1).factorial : ℝ)⁻¹ •
+      (A.linearDeriv (fun _ ↦ v) (fun _ ↦ w))
+    rw [ContinuousMultilinearMap.linearDeriv_apply]
+    simp only [A, primaryTaylor_insert k op reg z hz v w, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, factor]
+  have split (y : X) : frechetTaylor f (q+1) z y =
+      (∑ k ∈ Finset.range (q+1), ((k+1).factorial : ℝ)⁻¹ •
+        iteratedFDeriv ℝ (k+1) f z (fun _ ↦ y)) + f z := by
+    unfold frechetTaylor
+    rw [Finset.sum_range_succ']
+    simp
+  rw [show frechetTaylor f (q+1) z = _ from funext split]
+  exact (HasFDerivAt.fun_sum (u:=Finset.range (q+1)) (fun k _ ↦ term k)).add_const (f z)
+
+/-- The spatial jet of the actual frozen coefficient error on its segment.
+After taking j derivatives, q further Taylor orders remain. -/
+theorem primaryTaylor_remainder_jet (j : ℕ) :
+    ∀ {F : Type uTaylor} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+      {f : X → F} {O : Set X}, IsOpen O → ContDiffOn ℝ ∞ f O → ∀ (q : ℕ) (z v : X) (C : ℝ),
+      (∀ t ∈ Icc (0:ℝ) 1, z+t • v ∈ O) →
+      (∀ t ∈ Icc (0:ℝ) 1, ‖iteratedFDeriv ℝ (q+j+1) f (z+t • v)‖ ≤ C) →
+      ‖iteratedFDeriv ℝ j (fun y ↦ f (z+y)-frechetTaylor f (q+j) z y) v‖ ≤
+        C*‖v‖^(q+1)/(q.factorial:ℝ) := by
+  induction j with
+  | zero =>
+    intro F _ _ _ f O op reg q z v C track paid
+    simpa only [Nat.add_zero,norm_iteratedFDeriv_zero] using
+      norm_sub_frechetTaylor_le_of_contDiffAt (u:=f) (n:=q) z v C
+        (fun t ht ↦ (reg.contDiffAt (op.mem_nhds (track t ht))).of_le (by simp))
+        (fun t ht ↦ by simpa only [Nat.add_zero] using paid t ht)
+  | succ j ih =>
+    intro F _ _ _ f O op reg q z v C track paid
+    have hz : z ∈ O := by simpa using track 0 (by simp)
+    have hv : z+v ∈ O := by simpa using track 1 (by simp)
+    have near : ∀ᶠ y in 𝓝 v, z+y ∈ O :=
+      (continuous_const.add continuous_id).continuousAt.eventually (op.mem_nhds hv)
+    have gradient : fderiv ℝ (fun y ↦ f (z+y)-frechetTaylor f (q+(j+1)) z y) =ᶠ[𝓝 v]
+        (fun y ↦ fderiv ℝ f (z+y)-frechetTaylor (fderiv ℝ f) (q+j) z y) := by
+      filter_upwards [near] with y hy
+      have translate : HasFDerivAt (fun w ↦ f (z+w)) (fderiv ℝ f (z+y)) y := by
+        simpa using ((reg.contDiffAt (op.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt.comp y
+          ((hasFDerivAt_id y).const_add z)
+      exact (translate.sub (primaryTaylor_hasFDerivAt op reg hz (q+j) y)).fderiv
+    rw [← norm_iteratedFDeriv_fderiv, (gradient.iteratedFDeriv ℝ j).eq_of_nhds]
+    apply ih op (reg.fderiv_of_isOpen op (by simp)) q z v C track
+    intro t ht
+    rw [norm_iteratedFDeriv_fderiv]
+    exact paid t ht
+
+/-- A single preselected (Q+1)-st coefficient price pays every normalized
+spatial derivative through Q on the same physical center-to-observer segment. -/
+theorem primaryTaylor_scaled_coefficient {F : Type uTaylor} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [CompleteSpace F] {f : X → F} {O : Set X}
+    (op : IsOpen O) (reg : ContDiffOn ℝ ∞ f O) (Q j : ℕ) (hj : j ≤ Q)
+    (z Y₀ : X) (d C : ℝ) (hd : 0 ≤ d)
+    (track : ∀ t ∈ Icc (0:ℝ) 1, z+t • (d • Y₀) ∈ O)
+    (paid : ∀ t ∈ Icc (0:ℝ) 1, ‖iteratedFDeriv ℝ (Q+1) f (z+t • (d • Y₀))‖ ≤ C) :
+    d^j*‖iteratedFDeriv ℝ j (fun y ↦ f (z+y)-frechetTaylor f Q z y) (d • Y₀)‖ ≤
+      C*d^(Q+1)*‖Y₀‖^(Q-j+1)/((Q-j).factorial:ℝ) := by
+  have sum : Q-j+j = Q := Nat.sub_add_cancel hj
+  have jet := primaryTaylor_remainder_jet j op reg (Q-j) z (d • Y₀) C track
+    (fun t ht ↦ by simpa only [sum] using paid t ht)
+  rw [sum,norm_smul,Real.norm_eq_abs,abs_of_nonneg hd,mul_pow] at jet
+  apply (mul_le_mul_of_nonneg_left jet (pow_nonneg hd j)).trans_eq
+  have powers : d^j*d^(Q-j+1) = d^(Q+1) := by rw [← pow_add]; congr 1; omega
+  rw [← powers]
+  ring
+
+open Endpoint.PrimaryGaussianTransport Endpoint.GaussianPrimary SignedPencils.P04 NewBatch06
+  Matrix MvPolynomial in
+/-- The marked receiver itself pays all of its normalized coefficient jets from one
+early price on the original material and receiver compact sets. The monomial index
+and the two readings refer to the same normalized physical column. -/
+theorem exists_markedReceiverRow_taylor_jet_price
+    {Z S τ : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ] {k : ℕ}
+    (basis : Basis τ ℝ S) (σ : S ≃ₗ[ℝ] SymmetricSquare X) (μ α : ℝ)
+    (G : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    (K Ω : Set Z) (L O : Set X) (ck : IsCompact K) (cl : IsCompact L)
+    (opΩ : IsOpen Ω) (op : IsOpen O) (ko : K ⊆ Ω) (lo : L ⊆ O)
+    (phys : PhysicalShapeRowSource μ α G frame strength O)
+    (imm : ∀ x ∈ O, Injective (fderiv ℝ G x))
+    (hf : ContDiffOn ℝ ∞ frame O) (ht : ContDiffOn ℝ ∞ strength O)
+    (normal : ∀ x ∈ O, ∀ v : E k, frame x (strength x v) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ)
+    (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ X)
+    (fs : List (Z → Fin n → MvPolynomial (Fin n) ℂ)) (D Q : ℕ)
+    (sf : ∀ f ∈ fs, SmoothColumnOn Ω f) (sH : ∀ a l, ContDiffOn ℝ ∞ (fun p ↦ H p a l) Ω)
+    (sξ : ContDiffOn ℝ ∞ ξ Ω) (symm : ∀ p ∈ Ω, (H p).transpose = H p)
+    (pos : ∀ p ∈ Ω, (phaseImaginaryWeight (H p)).PosDef) :
+    let rows := fun (u : Fin fs.length × Fin 3) a ↦
+      markedReceiverRow basis σ μ G frame strength H ξ (fs.get u.1) D a u.2
+    let cap := n*(D+1)
+    ∃ C ≥ 0, ∀ p ∈ K, ∀ u a (b : Fin n → Fin (cap+1)) (j : ℕ), j ≤ Q →
+      ∀ (z Y₀ : X) (d : ℝ), 0 ≤ d → (∀ t ∈ Icc (0:ℝ) 1, z+t • (d • Y₀) ∈ L) →
+      let f := fun x ↦ (rows u a (p,x)).coeff (boundedMomentExponent cap b)
+      d^j*‖iteratedFDeriv ℝ j (fun y ↦ f (z+y)-frechetTaylor f Q z y) (d • Y₀)‖ ≤
+        C*d^(Q+1)*‖Y₀‖^(Q-j+1)/((Q-j).factorial:ℝ) := by
+  classical
+  intro rows cap
+  let I := (Fin fs.length × Fin 3) × Fin (criticalDim n) × (Fin n → Fin (cap+1))
+  let read (i : I) (w : Z × X) := (rows i.1 i.2.1 w).coeff (boundedMomentExponent cap i.2.2)
+  have regular (i : I) : ContDiffOn ℝ ∞ (read i) (Ω ×ˢ O) :=
+    markedReceiverRow_regular basis σ μ α G frame strength H ξ _ D Ω O op phys imm hf ht normal
+      sH symm pos sξ (sf _ (fs.get_mem i.1.1)) i.2.1 i.1.2 _
+  let jet (i : I) (w : Z × X) := iteratedFDeriv ℝ (Q+1) (fun x ↦ read i (w.1,x)) w.2
+  have regJet (i : I) : ContDiffOn ℝ ∞ (jet i) (Ω ×ˢ O) :=
+    spatial_slice_jet_smoothOn (read i) _ (opΩ.prod op) (regular i) (Q+1)
+  obtain ⟨C,nn,paid⟩ := exists_compact_coefficient_jet_price (fun _ : I ↦ K ×ˢ L)
+    (fun _ ↦ ck.prod cl) jet
+    (fun i w hw ↦ (regJet i).contDiffAt ((opΩ.prod op).mem_nhds ⟨ko hw.1,lo hw.2⟩)) 0 0
+  refine ⟨C,nn,?_⟩
+  intro p hp u a b j hj z Y₀ d hd track
+  let i : I := (u,a,b)
+  have sl : ContDiffOn ℝ ∞ (fun x ↦ read i (p,x)) O :=
+    (regular i).comp (contDiffOn_const.prodMk contDiffOn_id) (fun _ hx ↦ ⟨ko hp,hx⟩)
+  apply primaryTaylor_scaled_coefficient op sl Q j hj z Y₀ d C hd (fun t ht ↦ lo (track t ht))
+  intro t ht
+  simpa only [Nat.add_zero,norm_iteratedFDeriv_zero] using
+    paid i 0 le_rfl (p,z+t • (d • Y₀)) ⟨hp,track t ht⟩
+
+end FrozenTaylor
 
 /-- Transfer a forward-node projection estimate to the actual frozen node
 on its source chart. One more derivative of the position difference is
