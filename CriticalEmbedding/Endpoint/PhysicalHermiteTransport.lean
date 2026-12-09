@@ -2436,6 +2436,70 @@ theorem physicalHermite_projected_strain_residual
 
 #print axioms physicalHermite_projected_strain_residual
 
+/-- On the sampled collar, the variation of the physical row in Hermite
+coordinates gains one factor of the ratio of the two widths at every order.
+Only the value estimate uses the distance to the sampled center. -/
+theorem physical_centered_rescaling_jet_price
+    {X F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : X → F) {Ω K : Set X} (op : IsOpen Ω) (convex : Convex ℝ K)
+    (inside : K ⊆ Ω) {c : X} (hc : c ∈ K)
+    {N : ℕ} (first : 1 ≤ N) (smooth : ContDiffOn ℝ N f Ω)
+    {d b M : ℝ} (hd : 0 < d) (fit : d ≤ b) (hM : 0 ≤ M)
+    (jets : ∀ k, 1 ≤ k → k ≤ N → ∀ x ∈ K, b^k * ‖iteratedFDeriv ℝ k f x‖ ≤ M) :
+    ∀ Y : X, c + d • Y ∈ K → ∀ k ≤ N,
+      ‖iteratedFDeriv ℝ k (fun Z : X => f (c + d • Z) - f c) Y‖ ≤
+        M * (d / b) * (1 + ‖Y‖) := by
+  have hb : 0 < b := hd.trans_le fit
+  have ratio : 0 ≤ d / b := div_nonneg hd.le hb.le
+  have cap : d / b ≤ 1 := (div_le_one hb).2 fit
+  intro Y hY k hk
+  by_cases zero : k = 0
+  · subst k
+    rw [norm_iteratedFDeriv_zero]
+    have slope (x : X) (hx : x ∈ K) : ‖fderiv ℝ f x‖ ≤ M / b := by
+      apply (le_div_iff₀ hb).2
+      simpa only [pow_one, norm_iteratedFDeriv_one, mul_comm] using jets 1 le_rfl first x hx
+    have once : ContDiffOn ℝ 1 f Ω := smooth.of_le (by exact_mod_cast first)
+    have move := convex.norm_image_sub_le_of_norm_fderiv_le
+      (fun x hx => (once.contDiffAt (op.mem_nhds (inside hx))).differentiableAt (by simp))
+      slope hc hY
+    calc
+      ‖f (c + d • Y) - f c‖ ≤ (M/b) * ‖c + d • Y - c‖ := move
+      _ = M * (d/b) * ‖Y‖ := by
+        rw [show c + d • Y - c = d • Y by abel, norm_smul, Real.norm_of_nonneg hd.le]
+        ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg hM ratio)
+  · let centered := f - fun _ : X => f c
+    let shifted := fun x : X => centered (c + x)
+    have reg : ContDiffAt ℝ k f (c + d • Y) :=
+      (smooth.contDiffAt (op.mem_nhds (inside hY))).of_le (by exact_mod_cast hk)
+    have drop : iteratedFDeriv ℝ k centered (c + d • Y) =
+        iteratedFDeriv ℝ k f (c + d • Y) := by
+      rw [show centered = f - fun _ : X => f c from rfl, iteratedFDeriv_sub_apply reg
+        (contDiffAt_const : ContDiffAt ℝ k (fun _ : X => f c) (c + d • Y)),
+        iteratedFDeriv_const_of_ne zero (f c), Pi.zero_apply, sub_zero]
+    have shift : iteratedFDeriv ℝ k shifted (d • Y) =
+        iteratedFDeriv ℝ k centered (c + d • Y) :=
+      iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := centered) k c (d • Y)
+    change ‖iteratedFDeriv ℝ k
+      (shifted ∘ GlobalEmbedding.Continuation.slowDilation d hd.ne') Y‖ ≤ _
+    rw [GlobalEmbedding.Continuation.norm_iteratedFDeriv_slowDilation shifted d hd k Y, shift, drop]
+    have positive : 1 ≤ k := by omega
+    have power : (d/b)^k ≤ d/b := by
+      simpa only [pow_one] using pow_le_pow_of_le_one ratio cap positive
+    have scale : (d/b)^k * b^k = d^k := by rw [← mul_pow, div_mul_cancel₀ _ hb.ne']
+    calc
+      d^k * ‖iteratedFDeriv ℝ k f (c + d • Y)‖ =
+          (d/b)^k * (b^k * ‖iteratedFDeriv ℝ k f (c + d • Y)‖) := by rw [← mul_assoc, scale]
+      _ ≤ (d/b)^k * M := mul_le_mul_of_nonneg_left (jets k positive hk _ hY) (pow_nonneg ratio _)
+      _ ≤ (d/b) * M := mul_le_mul_of_nonneg_right power hM
+      _ ≤ _ := by
+        rw [mul_comm (d/b) M]
+        exact le_mul_of_one_le_right (mul_nonneg hM ratio) (by linarith [norm_nonneg Y])
+
+#print axioms physical_centered_rescaling_jet_price
+
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 
 
