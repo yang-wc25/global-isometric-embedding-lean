@@ -41,8 +41,13 @@ theorem angular_column_continuous (i : OldLine n) : Continuous (fun θ : Angles 
   have harmonic : Continuous fourHarmonicColumn := by
     let h (x : Real.Angle) : Fin 4 → ℝ := ![x.cos,x.sin,((2:ℕ) • x).cos,((2:ℕ) • x).sin]
     have twice : Continuous (fun x : Real.Angle => (2 : ℕ) • x) := by
-      simpa only [two_nsmul] using
-        (continuous_id.add continuous_id : Continuous (fun x : Real.Angle => x + x))
+      have diag : Continuous (fun x : Real.Angle => (x,x)) := continuous_id.prodMk continuous_id
+      have add : Continuous (fun p : Real.Angle × Real.Angle => p.1 + p.2) := continuous_add
+      have same : (fun x : Real.Angle => (2 : ℕ) • x) =
+          (fun p : Real.Angle × Real.Angle => p.1 + p.2) ∘ (fun x : Real.Angle => (x,x)) :=
+        funext fun x => two_nsmul x
+      rw [same]
+      exact add.comp diag
     have hc : Continuous h := continuous_pi fun j => by
       fin_cases j
       · exact Real.Angle.continuous_cos
@@ -126,7 +131,9 @@ theorem lineMap_range (l : E) (hl : l≠0) : (lineMap l).range=Submodule.span �
     intro x hx
     have hx' : x=l := Set.mem_singleton_iff.mp hx
     subst x
-    exact ⟨l,by rw [lineMap_apply,div_self (real_inner_self_pos.mpr hl).ne',one_smul]⟩
+    refine ⟨l,?_⟩
+    change lineMap l l = l
+    rw [lineMap_apply l l,div_self (real_inner_self_pos.mpr hl).ne',one_smul]
 
 /-- The recorded topology is the projective one: its quotient identifies
 precisely the two unit lifts of each line at one angle. -/
@@ -264,10 +271,15 @@ theorem continuous_homotopy : Continuous (fun z : unitInterval × Inc => homotop
   refine hk.prodMk ((continuous_pi fun i => ?_).prodMk (ht.smul hu))
   apply continuous_iff_continuousAt.mpr
   intro z
-  have hp := (continuous_apply i).comp (continuous_snd.comp (continuous_snd.comp (continuous_subtype_val.comp hk)))
-  have hv := (continuous_apply i).comp hf
-  exact (flatten_continuousAt (z.1:ℝ) ((K z).val.2.2 i) (F z i) (z.2.property.1 i).2).comp
-    (ht.continuousAt.prodMk (hp.continuousAt.prodMk hv.continuousAt))
+  have hp : Continuous (fun w : unitInterval × Inc => (K w).val.2.2 i) :=
+    (continuous_apply i).comp (continuous_snd.comp (continuous_snd.comp (continuous_subtype_val.comp hk)))
+  have hv : Continuous (fun w : unitInterval × Inc => F w i) := (continuous_apply i).comp hf
+  let arg (w : unitInterval × Inc) : ℝ × (EC →L[ℝ] EC) × EC :=
+    ((w.1:ℝ),(K w).val.2.2 i,F w i)
+  have harg : ContinuousAt arg z := ht.continuousAt.prodMk (hp.continuousAt.prodMk hv.continuousAt)
+  change ContinuousAt (fun w : unitInterval × Inc => flatten (w.1:ℝ) ((K w).val.2.2 i) (F w i)) z
+  exact ContinuousAt.comp (f := arg) (g := fun y : ℝ × (EC →L[ℝ] EC) × EC => flatten y.1 y.2.1 y.2.2)
+    (x := z) (flatten_continuousAt (z.1:ℝ) ((K z).val.2.2 i) (F z i) (z.2.property.1 i).2) harg
 
 theorem homotopy_one (x : Inc) : homotopy A kernel row c radius 1 x=x := by
   apply Subtype.ext
