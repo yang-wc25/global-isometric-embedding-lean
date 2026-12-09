@@ -30,6 +30,14 @@ private local instance pqseSecondNorm {n k : ℕ} : NormedAddCommGroup (E n →L
   ContinuousLinearMap.toNormedAddCommGroup
 private local instance pqseSecondSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E k) := inferInstance
 
+@[reducible] private local instance (priority := 2500) pqseRiemannianENorm
+    {n : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _)] (x : M) :
+    ENorm (TangentSpace 𝓘(ℝ, E n) x) :=
+  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E n) x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
 universe u v uMat
 variable {n : ℕ} {M : Type u} {«ι» : Type v} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
@@ -300,10 +308,10 @@ variable {«W» : CriticalEmbedding.E n → Type*}
   [∀ x : CriticalEmbedding.E n, NormedAddCommGroup («W» x)]
   [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ («W» x)] [∀ x : CriticalEmbedding.E n, CompleteSpace («W» x)]
 variable {q J m : ℕ}
-variable {T : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»} {data : SlowDebit.FourPartData Ord Res Ax Mode Site X}
+variable {T : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»} {data : SlowDebit.FourPartData Ord Res Ax Mode Site (CriticalEmbedding.E n)}
 variable {S₀ : FourPartEntryMaterial (W := «W») T data} {hist : HistoryPrices} {shapeHist : ShapePrices}
-variable {C a anchorFee error oldWidth : ℝ} {F : ℕ → M → Y} {«D» : ℕ → Debit} {slope : ℕ → ℝ}
-variable {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale}
+variable {C a anchorFee error oldWidth : ℝ} {F : ℕ → M → CriticalEmbedding.E (criticalDim n)} {«D» : ℕ → Debit} {slope : ℕ → ℝ}
+variable {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {c z : CriticalEmbedding.E n} {s : Scale}
 local notation "Q" => E q
 
 /-- Equal terminal widths make the change of center a translation in the
@@ -418,7 +426,7 @@ theorem lastWave_row_materials (w : AppliedLastWaveform (W := «W») (Donor := D
   have col := terminal_carrier_column_budget w.window w.frame J hμ domain seen ops.reader
   have smoothShift : ContDiff ℝ ∞ shift := contDiff_const.add contDiff_id
   have toDom : MapsTo shift Ω w.window.domain := fun y hy ↦ seen (inside hy)
-  have jets {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {g : X → V} {C₀ : ℝ}
+  have jets {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {g : X → V} {C₀ : ℝ}
       (h : JetBudget J nativeScale w.window.domain w.window.observations g C₀)
       (k : ℕ) (hk : k ≤ N) (x : X) (hx : x ∈ Ω) :
       b^(k-1)*‖iteratedFDeriv ℝ k (g ∘ shift) x‖ ≤ C₀ := by
@@ -994,7 +1002,7 @@ private theorem exists_uniformLastWave_sourceRowGeometry_of_prices (A : Buffered
   obtain ⟨hcap,zero,positive,hessian⟩ := exists_physicalSourceRow_reference_caps A c s B orders Fstar
     smoothF (1/2) lowRef h₀ (physicalInitialAmplitude_spec A B initial ρ hρ hi).1 table
   let cap := fun r ↦ min (hcap r) (physicalUniformThreshold A B analytics ρ hρ r)
-  refine ⟨cap,by simp only [cap,zero,threshold,min_self],fun r ↦ lt_min (positive r)
+  refine ⟨cap,by simp only [cap,zero,threshold,h₀,min_self],fun r ↦ lt_min (positive r)
     (physicalUniformThreshold_spec A B analytics ρ hρ (fun k ↦ (prices k).1) r).1,?_⟩
   intro i z w raw τ elected
   have same : w.window.μ = a*rFinal := w.geometry.amplitude
