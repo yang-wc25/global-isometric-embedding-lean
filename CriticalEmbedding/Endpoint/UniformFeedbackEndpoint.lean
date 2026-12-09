@@ -45,6 +45,13 @@ private local instance ufeSecondNorm {n k : ℕ} : NormedAddCommGroup (E n →L[
   ContinuousLinearMap.toNormedAddCommGroup
 private local instance ufeSecondSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E k) := inferInstance
 
+@[reducible] private local instance (priority := 2500) ufeRiemannianENorm
+    [RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    ENorm (TangentSpace IM x) :=
+  letI : NormedAddCommGroup (TangentSpace IM x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
 /-- Every point in the first block is read at its *actual* state width
 and amplitude. The installed table is independent of the number of
 returns to that block. -/
@@ -645,7 +652,7 @@ private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackI
   intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P «D» slope e
     start strengths step smooth tensors split height e₀ recur earlier last
   obtain ⟨performed,terminalJets⟩ := install hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native
-    c F P «D» slope e start strengths step smooth tensors split (by simpa only [dist] using height) e₀ recur earlier last
+    c F P «D» slope e start strengths step smooth tensors split height e₀ recur earlier last
   refine ⟨performed.1,?_⟩
   have fromPrices (evaluator : WaveformPricedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee) :=
     And.intro (And.intro performed.2 (installed_maps_smooth F P (m+1) s slope
