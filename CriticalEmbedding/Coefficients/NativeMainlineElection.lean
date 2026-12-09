@@ -107,10 +107,8 @@ theorem NativeBasicRankWindow.exact_held {Nmin : Fin 2 → ℕ} (raw : «D».Inp
     (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
     (h : NativeBasicRankWindow «D» raw z m ρ sf θ d ds b metric lo hi δ C code) :
     NativeExactHeldWindow «D» raw z m ρ sf θ d ds b metric lo hi δ C code := by
-  unfold NativeExactHeldWindow
-  apply PaidPhysicalWindow.weaken _ _ _ _ _ _ _ _ h
-  intro ε hε
-  exact hε.1.1
+  obtain ⟨t,K,a,κ,ha,hκ,hK,hsrc,hcover,hjet,hsolve,hpaid⟩ := h
+  exact ⟨t,K,a,κ,ha,hκ,hK,hsrc,hcover,hjet,hsolve,fun ε he => (hpaid ε he).1.1⟩
 
 /-- Geometry of the same original stress kernel and its same optional
 rows, at one coupling and all material, angle and pulse marks. -/
@@ -199,7 +197,16 @@ theorem NativeBasicRankWindow.mainline (hn : 100≤n) {Nmin : Fin 2 → ℕ}
       NativeStress.native_original_pencil_ranks «D» raw hf z m ρ θ d ds b δ C code ε mark (basic.2 mark) (basic.1.2 mark)⟩
   unfold NativeMainlineWindow
   refine ⟨κ,hκ,?_⟩
-  exact PaidPhysicalWindow.add_positive _ _ _ _ _ _ _ _ paid extra
+  obtain ⟨t,K,a,σ,ha,hσ,hK,hsrc,hcover,hjet,hsolve,hpaid⟩ := paid
+  obtain ⟨r,hr,hnew⟩ := extra
+  refine ⟨t,K,min a r,σ,lt_min ha hr,hσ,hK,hsrc,hcover,?_,?_,?_⟩
+  · intro k
+    obtain ⟨B,hB,hj⟩ := hjet k
+    exact ⟨B,hB,fun ε he => hj ε (he.trans (min_le_left _ _))⟩
+  · exact fun ε he => hsolve ε (he.trans (min_le_left _ _))
+  · intro ε he
+    exact ⟨hpaid ε ⟨he.1,he.2.trans (min_le_left _ _)⟩,
+      hnew ε ⟨he.1,he.2.trans (min_le_right _ _)⟩⟩
 
 /-- The common window can be consumed directly by all earlier native
 rank interfaces; its geometry is additional information. -/
@@ -211,8 +218,8 @@ theorem NativeMainlineWindow.basic {Nmin : Fin 2 → ℕ} (raw : «D».Inputs �
     (full : NativeMainlineWindow «D» raw z m ρ sf θ d ds b metric lo hi δ C code) :
     NativeBasicRankWindow «D» raw z m ρ sf θ d ds b metric lo hi δ C code := by
   obtain ⟨κ,hκ,paid⟩ := full
-  unfold NativeBasicRankWindow
-  exact PaidPhysicalWindow.weaken _ _ _ _ _ _ _ _ paid (fun _ h => h.1)
+  obtain ⟨t,K,a,σ,ha,hσ,hK,hsrc,hcover,hjet,hsolve,hpaid⟩ := paid
+  exact ⟨t,K,a,σ,ha,hσ,hK,hsrc,hcover,hjet,hsolve,fun ε he => (hpaid ε he).1⟩
 
 /-- Any later positive upper bound may be imposed on the same coupling;
 all angle and pulse marks still use the same original stress pencil. -/
@@ -484,3 +491,4 @@ theorem exists_native_complex_directions (hn : nativeComplexDirectionThreshold �
 end FlagStarRows
 
 end CriticalEmbedding.Coefficients
+
