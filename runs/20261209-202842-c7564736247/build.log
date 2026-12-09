@@ -1,0 +1,20 @@
+$ lake build CriticalEmbedding.Foundations.Target
+[exit=0 duration=3.56s]
+⚠ [2565/2606] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2606] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2606 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=1 duration=4.67s]
+/content/axiom_query.lean:2:8: error(lean.unknownIdentifier): Unknown identifier `CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.originalNominated_zero_iff`
+/content/axiom_query.lean:3:14: error(lean.unknownIdentifier): Unknown constant `CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.originalNominated_zero_iff`
+/content/axiom_query.lean:4:8: error(lean.unknownIdentifier): Unknown identifier `CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_two_root_charts`
+/content/axiom_query.lean:5:14: error(lean.unknownIdentifier): Unknown constant `CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_two_root_charts`
