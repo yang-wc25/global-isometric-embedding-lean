@@ -35,11 +35,7 @@ theorem exists_strictly_short_critical_embedding_of_tangent_monomorphism {n : �
           (fun x y ↦ (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb db ∧
         Reference.Draft.heightMargins F
           (fun x y ↦ (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb db := by
-  have hdim : Module.finrank ℝ (E n) < Module.finrank ℝ (E (2 * n - 1)) := by
-    simpa using (show n < 2 * n - 1 by omega)
-  have hstart : Reference.Draft.horizontalStart n M :=
-    exists_immersion_of_tangent_monomorphism (I := 𝓘(ℝ, E n)) hdim A hA hinj
-  exact Reference.exists_strictly_short_critical_embedding_of_horizontalStart hn g hstart
+  exact Reference.exists_strictly_short_critical_embedding_of_horizontalStart hn g
 
 #print axioms exists_strictly_short_critical_embedding_of_tangent_monomorphism
 

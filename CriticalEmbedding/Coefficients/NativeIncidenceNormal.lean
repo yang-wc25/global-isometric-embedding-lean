@@ -1,6 +1,5 @@
 import CriticalEmbedding.Coefficients.SimpleRootNeighborhood
 import CriticalEmbedding.Coefficients.IncidenceNormalQuotient
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
 
 /-!
 # Normal quotients of the original held incidence
@@ -58,6 +57,7 @@ theorem UnitReferenceSeed.movedReading_onto (a : Par)
   rw [hv',scalarIncidenceVariation_apply]
   exact (Finset.sum_congr rfl fun i _ => congrArg (fun q : ℝ => row i w*q) (hv i)).trans (hc w)
 
+set_option synthInstance.maxHeartbeats 80000 in
 /-- The derivative with only the coefficient parameter varied, expressed
 in the fixed coordinates of the same equation space. -/
 theorem fixedMarkProfile_parameter_derivative (a v : Par)
@@ -72,9 +72,15 @@ theorem fixedMarkProfile_parameter_derivative (a v : Par)
       (fun _ => contDiffOn_const) (fun _ => contDiffOn_const)
   have ds : DifferentiableAt ℝ S a :=
     (smooth.contDiffAt (isOpen_univ.mem_nhds (mem_univ a))).differentiableAt (by simp)
-  have along : HasDerivAt (fun t : ℝ => S (a+t•v)) (fderiv ℝ S a v) 0 :=
-    ds.hasFDerivAt.hasLineDerivAt v
-  exact along.unique (fixedMarkProfile_ray seed x a v (fun i => (row i).toLinearMap) l r)
+  have path : HasDerivAt (fun t : ℝ => a + t • v) v 0 := by
+    simpa only [one_smul, id_eq] using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add a
+  have base : HasFDerivAt S (fderiv ℝ S a) (a + (0 : ℝ) • v) := by
+    have h0 : a + (0 : ℝ) • v = a := by ext i w; simp
+    rw [h0]
+    exact ds.hasFDerivAt
+  have hcomp : HasDerivAt (S ∘ fun t : ℝ => a + t • v) (fderiv ℝ S a v) 0 :=
+    base.comp_hasDerivAt 0 path
+  exact hcomp.unique (fixedMarkProfile_ray seed x a v (fun i => (row i).toLinearMap) l r)
 
 theorem fixedMarkProfile_parameter_onto (a : Par)
     (row : OldLine n → Frm →L[ℝ] ℝ) (l : Nrm x) (hl : l≠0)
@@ -125,6 +131,7 @@ theorem originalParameterDerivative_onto (a : Par)
     u.2 hu (integerEnergyValue z.oldRows (fun j => (u.1 j : Real.Angle)))
     (fun _ => (fourHarmonic_energy_coordinates accelerationEnergyCoordinates).1 _) rank detect
 
+set_option synthInstance.maxHeartbeats 80000 in
 /-- The joint equation derivative splits into these exact parameter and
 mark derivatives. Thus the kernel used in IncidenceNormal is the actual
 tangent equation, not a dimensionally similar surrogate. -/
@@ -144,13 +151,13 @@ theorem original_joint_derivative (a : Par)
   let S (q : Par×(Ang×Nrm x)) : Frm := markedFrameSection (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       seed D raw z sf ds b lo hi x pulse q.1 fr q.2
   let L : Par×(Ang×Nrm x) →L[ℝ] Frm := fderiv ℝ S (a,u)
-  have joint : HasFDerivAt S L (a,u) := smooth.hasFDerivAt
-  have left : fderiv ℝ (fun p : Par => S (p,u)) a=L.comp (ContinuousLinearMap.inl ℝ Par (Ang×Nrm x)) := by
-    simpa only [Function.comp_def] using
-      (joint.comp (f := fun p : Par => (p,u)) a (hasFDerivAt_prodMk_left (𝕜 := ℝ) a u)).fderiv
-  have right : fderiv ℝ (fun v : Ang×Nrm x => S (a,v)) u=L.comp (ContinuousLinearMap.inr ℝ Par (Ang×Nrm x)) := by
-    simpa only [Function.comp_def] using
-      (joint.comp (f := fun v : Ang×Nrm x => (a,v)) u (hasFDerivAt_prodMk_right (𝕜 := ℝ) a u)).fderiv
+  have hS : HasFDerivAt S L (a, u) := smooth.hasFDerivAt
+  have hleft := HasFDerivAt.comp a hS (hasFDerivAt_prodMk_left (𝕜 := ℝ) a u)
+  have left : fderiv ℝ (fun p : Par => S (p, u)) a = L.comp (ContinuousLinearMap.inl ℝ Par (Ang × Nrm x)) :=
+    hleft.fderiv
+  have hright := HasFDerivAt.comp u hS (hasFDerivAt_prodMk_right (𝕜 := ℝ) a u)
+  have right : fderiv ℝ (fun v : Ang × Nrm x => S (a, v)) u = L.comp (ContinuousLinearMap.inr ℝ Par (Ang × Nrm x)) :=
+    hright.fderiv
   apply LinearMap.ext
   intro q
   change L q=(fderiv ℝ (fun p : Par => S (p,u)) a) q.1+(fderiv ℝ (fun v : Ang×Nrm x => S (a,v)) u) q.2
