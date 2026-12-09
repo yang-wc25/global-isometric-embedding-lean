@@ -71,8 +71,8 @@ theorem RespondingGraph.placement {debit : ℝ → Phase1.CovariantTwoTensorFiel
 end ReadPlacement
 
 section Charts
-variable {ι : Type*} [Finite ι] (chart : ι → OpenPartialHomeomorph M X)
-  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : ι → Set X)
+variable {«ι» : Type*} [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M X)
+  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : «ι» → Set X)
   (compact : ∀ i,IsCompact (K i)) (within : ∀ i,K i⊆(chart i).target)
   (μ tol : ℝ) (F : M → Target)
 
