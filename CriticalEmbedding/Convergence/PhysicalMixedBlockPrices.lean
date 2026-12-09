@@ -40,7 +40,7 @@ structure MixedPriceGeometry (A : BufferedScalarAtlas ι n M) where
   closed : ∀ b, IsClosed (window b)
   inside : ∀ b, window b ⊆ (A.chart b).source
 
-variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X))
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n)))
   (basis : Module.Basis J ℝ F)
 
 /-- This expression contains no operation, incoming map or amplitude.
