@@ -486,18 +486,29 @@ theorem GrowingGaussianPlacement.zeroScale_of_plateau {L : MaterialPrimarySource
   have hnear : ∀ᶠ w in 𝓝 (x+d • y), ‖ρ • g w‖ < 1 :=
     (isOpen_lt scaled continuous_const).mem_nhds here
   have zero : χ 0 = 1 := plateau 0 (by simp)
-  let c := m.chartAmplitude χ coordinate grade multi
+  have hχ (w : X) (hw : ‖ρ • g w‖ < 1) : χ (ρ • g w) = χ ((0 : ℝ) • g w) := by
+    rw [zero_smul, zero, plateau _ hw]
+  have hamp (w : X) (hw : ‖ρ • g w‖ < 1) (imag : Bool) :
+      m.chartAmplitude χ coordinate grade multi true imag ρ (g w) =
+        m.chartAmplitude χ coordinate grade multi true imag 0 (g w) := by
+    change relativeFactor (fun t ↦ m.damping t t) (g w) •
+        (χ (ρ • g w) • m.chirped coordinate grade multi imag (g w)) =
+      relativeFactor (fun t ↦ m.damping t t) (g w) •
+        (χ ((0 : ℝ) • g w) • m.chirped coordinate grade multi imag (g w))
+    rw [hχ w hw]
   have env (w : X) (hw : ‖ρ • g w‖ < 1) (imag : Bool) :
-      GaussianPrimary.positionAmplitude (c true imag ρ) x d w =
-        GaussianPrimary.positionAmplitude (c true imag 0) x d w := by
-    simp only [GaussianPrimary.positionAmplitude,c,PolynomialMark.chartAmplitude,ite_true,
-      zero_smul,zero,plateau _ hw,g]
+      GaussianPrimary.positionAmplitude (m.chartAmplitude χ coordinate grade multi true imag ρ) x d w =
+        GaussianPrimary.positionAmplitude (m.chartAmplitude χ coordinate grade multi true imag 0) x d w := by
+    unfold GaussianPrimary.positionAmplitude
+    exact congrArg (fun v : V ↦ d^2 • (GaussianPrimary.envelope (g w) • v)) (hamp w hw imag)
   refine ⟨placed.width,placed.inside,placed.observation,placed.scalar,placed.real.trans ?_,placed.imag.trans ?_⟩
   · filter_upwards [hnear] with w hw
     unfold GaussianPrimary.realPosition
+    congr 1; funext i
     rw [env w hw false,env w hw true]
   · filter_upwards [hnear] with w hw
     unfold GaussianPrimary.imagPosition
+    congr 1; funext i
     rw [env w hw false,env w hw true]
 
 /-- Use a vanishing inverse window radius with no differentiability
