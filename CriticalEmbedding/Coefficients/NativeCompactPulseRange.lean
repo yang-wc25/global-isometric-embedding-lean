@@ -1,5 +1,4 @@
 import CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed
-import CriticalEmbedding.Coefficients.NativeElectedPulseMean
 import Mathlib.Algebra.Field.Periodic
 import Mathlib.Geometry.Manifold.Instances.Icc
 
@@ -81,6 +80,12 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Manifold Installation.FiniteInstallationFamily NativeStress
 open scoped ContDiff Topology
+
+/-- The normalized slab coordinate of the physical incoming acceleration.
+The formula uses the same two strict bounds for all histories. -/
+def physicalPulseCoordinate {u v : ℝ} (width : u<v) (p : Icc u v) : Icc (0 : ℝ) 1 :=
+  ⟨(p.val-u)/(v-u),div_nonneg (sub_nonneg.mpr p.property.1) (sub_nonneg.mpr width.le),
+    (div_le_one (sub_pos.mpr width)).mpr (sub_le_sub_right p.property.2 _)⟩
 
 /-- A representative on the real line for use in derivative estimates.
 The field only needs smoothness on the open slab containing every
