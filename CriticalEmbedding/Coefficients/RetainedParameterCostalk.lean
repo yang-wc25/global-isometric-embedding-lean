@@ -43,22 +43,23 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
 local notation "Y₀" => StressCoordinateModel n
 local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
-local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
 local notation "layout" => CoupledQuint.measuring pos D.name
@@ -66,7 +67,7 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
@@ -79,8 +80,10 @@ local notation "Mark" => (Ang × Nrm x)
 local notation "FullMark" => (Mark × Pol)
 
 local notation "Model" => ProjectorModel n (n-1)
-local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Root" => originalNominatedRoot (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
+local notation "Dir" => originalNominatedDirection (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
@@ -89,36 +92,52 @@ local notation "Mod" => ProjectorModel n (n-1)
 local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "A₀" => z.oldRows
-local notation "compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
 local notation "good" a => {p : EnergyTangentProduct (a : Sphere).val × Pol |
   ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
-local notation "except" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (q.1.val,q.2)∉except} : Set (Sphere×Pol))
-local notation "ambientGood" => prescribedEnergyGood D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
 local notation "hemi" a => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
-local notation "atMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
 
-variable (a : Sphere) (p : EnergyTangentProduct a.val × Pol) (q : remaining) (eq : hemi a p=q.val)
+variable (a : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R)
+  (p : EnergyTangentProduct a.val × (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x
+    →L[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
+  (q : {q : Sphere×Pol // (q.1.val,q.2)∉exceptionalOriginalSet (f := f) (lo := lo) (hi := hi)
+    (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)})
+  (eq : ((energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)) p=q.val)
 
+include eq in
 theorem chart_to_physical_germ :
     ∃ g : Germ (good a) ambientGood p q.val,g.f=(hemi a) ∧ ∀ k,Bijective (g.push k) := by
-  have rank := (not_exceptional_energy D raw z m ρ sf θ d ds δ C code ε x s c R q.val.1 q.val.2 q.property).1
+  have rank : allFourRankThree q.val.1.val := (not_exceptional_energy (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c R q.val.1 q.val.2 q.property).1
   have here : allFourRankThree (energyHemisphereFamily R a.val p.1) := by
     change allFourRankThree ((hemi a) p).1.val
-    rwa [eq]
+    rw [eq]
+    exact rank
+  have chartContinuous : Continuous (fun t : EnergyTangentProduct a.val × Pol =>
+      energyHemisphereFamily R a.val t.1) :=
+    (energyHemisphere_smooth R hR a.val).continuous.comp continuous_fst
   have near : ∀ᶠ t : EnergyTangentProduct a.val × Pol in 𝓝 p,allFourRankThree (energyHemisphereFamily R a.val t.1) :=
-    ((energyHemisphere_smooth R hR a.val).continuous.comp continuous_fst).continuousAt
-      ((isOpen_allFourRankThree n).mem_nhds here)
+    chartContinuous.continuousAt.tendsto ((isOpen_allFourRankThree n).mem_nhds here)
   have agree : ∀ᶠ t in 𝓝 p,t∈good a ↔ (hemi a) t∈ambientGood := by
     filter_upwards [near] with t ht
     change (∀ α,Surjective (compression (energyHemisphereFamily R a.val t.1) t.2 α)) ↔
       allFourRankThree (energyHemisphereFamily R a.val t.1) ∧ _
     exact ⟨fun h => ⟨ht,h⟩,And.right⟩
-  obtain ⟨g,_,acts,_,iso,_⟩ := chart_germs (hemi a) (show p∈(hemi a).source from ⟨mem_univ _,mem_univ _⟩) eq agree
+  have source : p∈(hemi a).source := ⟨mem_univ _,mem_univ _⟩
+  obtain ⟨g,_,acts,_,iso,_⟩ := chart_germs (hemi a) source eq agree
   exact ⟨g,acts,iso⟩
 
-local notation "chG" => chart_to_physical_germ D raw z m ρ sf θ d ds δ C code ε x s c R hR a p q eq
+local notation "chG" => chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R hR a p q eq
 
 def physicalChart (k : ℕ) : costalk (good a) p k ≃+ costalk ambientGood q.val k :=
   AddEquiv.ofBijective ((chG).choose.push k) ((chG).choose_spec.2 k)
@@ -126,44 +145,62 @@ def physicalChart (k : ℕ) : costalk (good a) p k ≃+ costalk ambientGood q.va
 variable (opened : IsOpen remaining)
 
 def retainedChart (k : ℕ) : costalk (good a) p k ≃+ costalk trueGood q k :=
-  (physicalChart D raw z m ρ sf θ d ds δ C code ε x s c R hR a p q eq k).trans
+  (physicalChart (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c R hR a p q eq k).trans
     (AddEquiv.ofBijective ((retainedInclusion remaining ambientGood q).push k)
       (retained_bijective remaining ambientGood q (opened.mem_nhds q.property) k)).symm
 
 section Overlap
 
-variable (a₁ a₂ : Sphere)
+variable (a₁ a₂ : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R)
 local notation "φ" => polynomialChartChange (Z := Pol) R a₁ a₂
 local notation "dom" => polynomialOverlap (Z := Pol) R a₁ a₂
-local notation "changeG" => energyCostalkChange D raw z m ρ sf θ d ds δ C code ε x s c R hR a₁ a₂
-local notation "pc" a p e => physicalChart D raw z m ρ sf θ d ds δ C code ε x s c R hR a p q e
-local notation "rc" a p e => retainedChart D raw z m ρ sf θ d ds δ C code ε x s c R hR a p q e opened
+local notation "changeG" => energyCostalkChange (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R hR a₁ a₂
+local notation "pc" a p e => physicalChart (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R hR a p q e
+local notation "rc" a p e => retainedChart (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R hR a p q e opened
 
 theorem chart_change_same_point (y : EnergyTangentProduct a₁.val × Pol) (hy : y∈dom) :
-    (hemi a₂) (φ y)=(hemi a₁) y :=
-  Prod.ext (Subtype.ext (hemisphereChange_same R hR a₁ a₂ hy)) rfl
+    (hemi a₂) (φ y)=(hemi a₁) y := by
+  have columns : energyHemisphereFamily R a₂.val (hemisphereChange R a₁ a₂ y.1) =
+      energyHemisphereFamily R a₁.val y.1 := hemisphereChange_same R hR a₁ a₂ hy
+  exact Prod.ext (Subtype.ext columns) rfl
 
 theorem retained_chart_change (y : EnergyTangentProduct a₁.val × Pol) (hy : y∈dom)
     (e₁ : (hemi a₁) y=q.val) (e₂ : (hemi a₂) (φ y)=q.val) (k : ℕ) (v : costalk (good a₁) y k) :
     rc a₂ (φ y) e₂ k ((changeG y hy).push k v)=rc a₁ y e₁ k v := by
-  let L := chart_to_physical_germ D raw z m ρ sf θ d ds δ C code ε x s c R hR a₁ y q e₁
-  let R' := chart_to_physical_germ D raw z m ρ sf θ d ds δ C code ε x s c R hR a₂ (φ y) q e₂
-  let h := changeG y hy
-  have same : (h.trans R'.choose).f =ᶠ[𝓝 y] L.choose.f := by
-    filter_upwards [(polynomialOverlap_open R hR a₁ a₂).mem_nhds hy] with w hw
-    change R'.choose.f (φ w)=L.choose.f w
-    rw [R'.choose_spec.1,L.choose_spec.1]
-    exact chart_change_same_point (J := J) (x := x) R hR a₁ a₂ w hw
-  have corr := ((h.push_trans R'.choose k v).symm).trans ((h.trans R'.choose).equal_on L.choose same k v)
-  let inv := (AddEquiv.ofBijective ((retainedInclusion remaining ambientGood q).push k)
-    (retained_bijective remaining ambientGood q (opened.mem_nhds q.property) k)).symm
-  exact congrArg inv corr
+  let first := chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c R hR a₁ y q e₁
+  let second := chart_to_physical_germ (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c R hR a₂ (φ y) q e₂
+  let g₁ : Germ (good a₁) ambientGood y q.val := first.choose
+  let g₂ : Germ (good a₂) ambientGood (φ y) q.val := second.choose
+  let h : Germ (good a₁) (good a₂) y (φ y) := changeG y hy
+  have same : (h.trans g₂).f =ᶠ[𝓝 y] g₁.f := by
+    filter_upwards [(polynomialOverlap_open (Z := Pol) R hR a₁ a₂).mem_nhds hy] with w hw
+    change g₂.f (φ w)=g₁.f w
+    have firstActs : g₁.f=(hemi a₁) := first.choose_spec.1
+    have secondActs : g₂.f=(hemi a₂) := second.choose_spec.1
+    rw [secondActs,firstActs]
+    exact chart_change_same_point (n := n) (M := M) (f := f) (J := J) (x := x) R hR a₁ a₂ w hw
+  let inclusion : costalk trueGood q k ≃+ costalk ambientGood q.val k :=
+    AddEquiv.ofBijective ((retainedInclusion remaining ambientGood q).push k)
+      (retained_bijective remaining ambientGood q (opened.mem_nhds q.property) k)
+  change inclusion.symm (g₂.push k (h.push k v))=inclusion.symm (g₁.push k v)
+  apply congrArg (fun w : costalk ambientGood q.val k => inclusion.symm w)
+  calc
+    g₂.push k (h.push k v) = (h.trans g₂).push k v := (h.push_trans g₂ k v).symm
+    _ = g₁.push k v := (h.trans g₂).equal_on g₁ same k v
 
 variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
 
-local notation "patch" a u => EnergyOrientationPatch D raw z m ρ sf θ d ds δ C code ε x s c b R a u
-local notation "coef" a u => EnergyOrientationPatch.coefficient D raw z m ρ sf θ d ds δ C code ε x s c b R a u hf hs
+local notation "patch" a u => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c b R a u
+local notation "coef" a u => EnergyOrientationPatch.coefficient (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
 
@@ -173,17 +210,23 @@ theorem retained_marked_coefficient_same (u₁ u₂ : Pol) (H : patch a₁ u₁)
     (y : EnergyTangentProduct a₁.val × Pol) (hy : y∈dom) (h₁ : y∈H.domain) (h₂ : φ y∈J₀.domain)
     (at₁ : (hemi a₁) y=q.val) (at₂ : (hemi a₂) (φ y)=q.val)
     (μ : Mk) (hit : atMark (energyHemisphereFamily R a₁.val y.1) y.2 μ) :
-    let hit' := hemisphere_hit D raw z m ρ sf θ d ds δ C code ε x s c R hR a₁ a₂ y hy μ hit
+    let hit' := hemisphere_hit (f := f) (lo := lo) (hi := hi) (code := code)
+      D raw z m ρ sf θ d ds δ C ε x s c R hR a₁ a₂ y hy μ hit
     ∃ (bad : y∉good a₁) (bad' : φ y∉good a₂),∀ w : markOrientation A₀ K (Fin mDim) (Fin cDim) μ,
       rc a₁ y at₁ cDim (coef a₁ u₁ H y h₁ μ hit bad w)=
       rc a₂ (φ y) at₂ cDim (coef a₂ u₂ J₀ (φ y) h₂ μ hit' bad' w) := by
   intro hit'
-  obtain ⟨bad,bad',eqv⟩ := energy_patch_costalk_change D raw z m ρ sf θ d ds δ C code ε x s c b R hR a₁ a₂
+  obtain ⟨bad,bad',eqv⟩ := energy_patch_costalk_change (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c b R hR a₁ a₂
     hf hs u₁ u₂ H J₀ y hy h₁ h₂ μ hit
   refine ⟨bad,bad',?_⟩
   intro w
-  exact (retained_chart_change D raw z m ρ sf θ d ds δ C code ε x s c R hR q opened a₁ a₂ y hy
-    at₁ at₂ cDim _).symm.trans (congrArg (rc a₂ (φ y) at₂ cDim) (eqv w))
+  let v : costalk (good a₁) y cDim := coef a₁ u₁ H y h₁ μ hit bad w
+  let v' : costalk (good a₂) (φ y) cDim := coef a₂ u₂ J₀ (φ y) h₂ μ hit' bad' w
+  have pushed : (changeG y hy).push cDim v=v' := eqv w
+  have same := retained_chart_change (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c R hR q opened a₁ a₂ y hy at₁ at₂ cDim v
+  exact same.symm.trans (congrArg (fun u : costalk (good a₂) (φ y) cDim => rc a₂ (φ y) at₂ cDim u) pushed)
 
 end Overlap
 
@@ -191,3 +234,4 @@ end Overlap
 #print axioms retained_marked_coefficient_same
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+

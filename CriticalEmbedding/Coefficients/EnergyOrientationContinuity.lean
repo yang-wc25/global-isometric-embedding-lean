@@ -42,22 +42,23 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
 local notation "Y₀" => StressCoordinateModel n
 local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
-local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
 local notation "layout" => CoupledQuint.measuring pos D.name
@@ -65,21 +66,23 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
 local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
 local notation "Row" => frameOptionalRow D raw z sf ds b x
-local notation "Read" => originalNominatedRead D raw z sf ds x s b
-local notation "Offset" => originalNominatedOffset x s c b
+local notation "Read" => originalNominatedRead (f := f) (lo := lo) (hi := hi) D raw z sf ds x s b
+local notation "Offset" => originalNominatedOffset (f := f) (lo := lo) (hi := hi) x s c b
 local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
 local notation "Mark" => (Ang × Nrm x)
 local notation "FullMark" => (Mark × Pol)
 
 local notation "Model" => ProjectorModel n (n-1)
-local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Root" => originalNominatedRoot (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
+local notation "Dir" => originalNominatedDirection (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
@@ -89,22 +92,28 @@ local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
 
 open ResidualMarkedGerm ResidualMarkedSplitting IncidenceOrientation
 open DiscriminantCostalkTransport NormalHomologyCostalk ResidualOrientationCover
-variable (a : Sphere) (u : Pol)
+variable (a : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R)
+  (u : J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
+    normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
 
 local notation "Par" => (EnergyTangentProduct a.val × Pol)
 local notation "cent" => ((0,u) : Par)
-local notation "Good" => ({p : Par | ∀ angle : Angles,Surjective (fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Good" => ({p : Par | ∀ angle : Angles,Surjective (fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
   (energyHemisphereFamily R a.val p.1) p.2 angle)} : Set Par)
-local notation "exceptional" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "AtMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Eqs" basis idx fr => spherePolynomialEquation D raw z sf ds x s c b R a basis idx fr
+local notation "exceptional" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "AtMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
+local notation "Eqs" basis idx fr => spherePolynomialEquation (f := f) (lo := lo) (hi := hi) D raw z sf ds x s c b R a basis idx fr
 local notation "win" => heldWindow x D raw z m ρ θ d ds b lo hi ε δ C code s
 local notation "atRow" => originalReadAt x b lo hi s
 local notation "mDim" => (n/20+(n-1-1))
 local notation "cDim" => (n+1-n/20)
 
 
-local notation "Patch" => EnergyOrientationPatch D raw z m ρ sf θ d ds δ C code ε x s c b R a u
+local notation "Patch" => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c b R a u
 
 namespace EnergyOrientationPatch
 
@@ -118,7 +127,9 @@ theorem graph_mark_derivative_continuous (p : Par) (hp : p∈H.domain) :
   let gr := fun v : Par => (v,H.germ.mark v)
   have mg : ContinuousAt H.germ.mark p := H.mark_smooth.continuousOn.continuousAt (H.opens.mem_nhds hp)
   have g : ContinuousAt gr p := continuousAt_id.prodMk mg
-  have c := ((H.section_C1 p hp).continuousAt_fderiv (by simp)).comp g
+  have cs : ContinuousAt (fderiv ℝ S) (gr p) :=
+    (H.section_C1 p hp).continuousAt_fderiv (by simp)
+  have c : ContinuousAt (fun v : Par => fderiv ℝ S (gr v)) p := cs.comp g
   have joint : ContinuousAt (fun v : Par => (fderiv ℝ S (gr v)).comp (ContinuousLinearMap.inr ℝ Par Mod)) p :=
     c.clm_comp continuousAt_const
   apply joint.congr_of_eventuallyEq
@@ -129,13 +140,17 @@ theorem graph_mark_derivative_continuous (p : Par) (hp : p∈H.domain) :
 variable {X : Type} [TopologicalSpace X] (y : X → Par) (p : X)
   (inside : ∀ v,y v∈H.domain) (bad : ∀ v,y v∉Good) (cy : ContinuousAt y p)
   (μ : X → Mk) (hits : ∀ v,AtMark (energyHemisphereFamily R a.val (y v).1) (y v).2 (μ v))
-  (b₀ : Basis (Fin (n-1)) ℝ (Nrm x)) (localFrames : ∀ m₀ : Mk,HeldFrameAt z.oldRows K m₀ (2*n-1))
+  (b₀ : Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
+  (localFrames : ∀ m₀ : Mk,HeldFrameAt z.oldRows K m₀ (2*n-1))
   (size : mDim+cDim=2*n-1)
 
 local notation "full" => markOrientationAtlas z.oldRows K b₀ localFrames cDim size
-local notation "ch" => normChart D raw z m ρ sf θ d ds δ C code ε x s c b R a u H
-local notation "coef" => coefficient D raw z m ρ sf θ d ds δ C code ε x s c b R a u hf hs H
-local notation "chosen" => held_basis D raw z m ρ sf θ d ds δ C code ε x s c b R a u hf hs H
+local notation "ch" => normChart (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c b R a u H
+local notation "coef" => coefficient (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs H
+local notation "chosen" => held_basis (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs H
 
 include cy in
 theorem sign_locally_constant (i : Mk) (loc : μ p∈(full).domain i) :
@@ -150,12 +165,13 @@ theorem sign_locally_constant (i : Mk) (loc : μ p∈(full).domain i) :
   let B (v : X) := markD H.germ (y v)
   let T := H.germ.read
   let ok (v : X) := H.reg (y v) (inside v)
-  let zT := (Module.finBasis ℝ Mod).reindex (finCongr (projector_model_dimension n (n-1)))
-  let qT := (Module.finBasis ℝ T.ker).reindex (finCongr H.dim)
+  let zT := (Module.finBasis ℝ (ProjectorModel n (n-1))).reindex (finCongr (projector_model_dimension n (n-1)))
+  let qT := (Module.finBasis ℝ (LinearMap.ker T.toLinearMap)).reindex (finCongr H.dim)
   have ck : ContinuousAt k p := (H.mark_smooth.continuousOn.continuousAt (H.opens.mem_nhds (inside p))).comp cy
   have cm : ContinuousAt μ p := ((chartMark_continuous z.oldRows H.basis H.idx.pivot).continuousAt.comp ck).congr_of_eventuallyEq
     (Eventually.of_forall fun v => (eq v).symm)
-  have cb : ContinuousAt B p := (graph_mark_derivative_continuous D raw z m ρ sf θ d ds δ C code ε x s c b R a u
+  have cb : ContinuousAt B p := (graph_mark_derivative_continuous (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c b R a u
     H (y p) (inside p)).comp cy
   have cr := (heldWindow_reads x D raw z m ρ θ d ds b lo hi ε δ C code s H.fr (k p).1 (H.material _ (inside p))).1
   have cw (j : Fin (2*n-1)) : ContinuousAt (fun v => (W v j : Old x)) p :=
@@ -181,3 +197,4 @@ end EnergyOrientationPatch
 #print axioms EnergyOrientationPatch.sign_locally_constant
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+

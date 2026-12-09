@@ -50,12 +50,13 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (x : M)
-  (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ}
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ}
   (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
   (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
   (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (pulse : Icc lo hi)
 
@@ -63,16 +64,19 @@ local notation "layout" => CoupledQuint.measuring pos D.name
   (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
 local notation "base" => fun (y : M) (i : Fin (D.beforePulse+1)) =>
   restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i y
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun v : AngularPolynomial.Torus (n/20) => (Hold (x,v,pulse)).ker)
+local notation "Hold" => originalIntegerHeld (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun v : AngularPolynomial.Torus (n/20) =>
+  LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,v,pulse))))
 
 local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
 
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 
-local notation "ephys" => originalStressFrame b x x (mem_extChartAt_source (I := Iₘ) x)
-local notation "Hchart" => nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε
+local notation "ephys" => originalStressFrame (I := Iₘ) b x x (mem_extChartAt_source (I := Iₘ) x)
+local notation "Hchart" => nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (code := code) b x D raw z m ρ θ d ds δ C ε
 local notation "ω₀" α => (fun i => (α i : Real.Angle))
 local notation "host₀" α => ((extChartAt Iₘ x x,α,pulse.val) : Host)
 
@@ -86,9 +90,11 @@ local notation "rows" r fr lift => markedFrameSection seed D raw z sf ds b lo hi
 variable (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε))
 
-def originalReadAt (fr : Frame) (u : Ang) (i : Fin (2*n-1)) : Old x := ephys (fr i (host₀ u))
+def originalReadAt (fr : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n)
+    (u : Fin (n/20) → ℝ) (i : Fin (2*n-1)) : Old x := ephys (fr i (host₀ u))
 
-def heldWindow (fr : Frame) (u : Ang) : Prop := ∃ U : Set Host,IsOpen U ∧ (host₀ u)∈U ∧
+def heldWindow (fr : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n)
+    (u : Fin (n/20) → ℝ) : Prop := ∃ U : Set Host,IsOpen U ∧ (host₀ u)∈U ∧
   (∀ i,ContDiffOn ℝ ∞ (fr i) U) ∧ ∀ y∈U,LinearIndependent ℝ (fun i => fr i y) ∧
     Submodule.span ℝ (range fun i => fr i y)=(Hchart y).ker
 
@@ -104,9 +110,14 @@ theorem heldWindow_reads (fr : Frame) (u : Ang) (valid : win fr u) :
   have foot : Continuous (fun v : Ang => host₀ v) := continuous_const.prodMk (continuous_id.prodMk continuous_const)
   constructor
   · intro i
-    exact ephys.continuous.continuousAt.comp (((sm i).continuousOn.continuousAt (op.mem_nhds atU)).comp foot.continuousAt)
+    have inChart : ContinuousAt (fun v : Ang => fr i (host₀ v)) u :=
+      ContinuousAt.comp (f := fun v : Ang => host₀ v) (g := fr i) (x := u)
+        ((sm i).continuousOn.continuousAt (op.mem_nhds atU)) foot.continuousAt
+    exact ContinuousAt.comp (f := fun v : Ang => fr i (host₀ v)) (g := ⇑ephys) (x := u)
+      ephys.continuous.continuousAt inChart
   · exact (foot.continuousAt.preimage_mem_nhds (op.mem_nhds atU)).mono fun v hv => ker _ hv
 
+include hf hs in
 theorem physical_equation_at_record (fr : Frame) (bN : Basis (Fin (n-1)) ℝ (Nrm x)) (j : Fin (n-1))
     (u : Mod) (k : Marks) (eq : chartMark z.oldRows bN j u=k)
     (ind : LinearIndependent ℝ (fun i => fr i (host₀ u.1)))
@@ -125,6 +136,7 @@ theorem physical_equation_at_record (fr : Frame) (bN : Basis (Fin (n-1)) ℝ (Nr
   exact original_marked_section_coordinates seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
     hf hs fr bN j u ind sp r
 
+include hf hs in
 theorem physical_basis_at_record (fr : Frame) (bN : Basis (Fin (n-1)) ℝ (Nrm x)) (j : Fin (n-1))
     (u : Mod) (k : Marks) (eq : chartMark z.oldRows bN j u=k)
     (ind : LinearIndependent ℝ (fun i => fr i (host₀ u.1)))
@@ -134,8 +146,9 @@ theorem physical_basis_at_record (fr : Frame) (bN : Basis (Fin (n-1)) ℝ (Nrm x
   exact ⟨wb fr u.1 ind sp,
     physicalHeldBasis_apply x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs fr u.1 ind sp⟩
 
-variable (b₁ b₂ : Basis (Fin (n-1)) ℝ (Nrm x)) (j : Fin (n-1))
-  (d₂ : ProjectorChartIndex n (n-1) (Nrm x)) (fr₁ fr₂ : Frame)
+variable (b₁ b₂ : Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) (j : Fin (n-1))
+  (d₂ : ProjectorChartIndex n (n-1) (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
+  (fr₁ fr₂ : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n)
 
 local notation "A₀" => z.oldRows
 local notation "sw" => switchChart A₀ b₁ j b₂ d₂
@@ -146,9 +159,10 @@ local notation "left₂" k => normalizedMarkLift b₂ d₂.pivot k
 local notation "S₁" => (fun v : Par×Mod => rows v.1 fr₁ (left₁ v.2))
 local notation "S₂" => (fun v : Par×Mod => rows v.1 fr₂ (left₂ v.2))
 local notation "readEq" => physical_equation_at_record seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse hf hs
-local notation "actualBasis" => physical_basis_at_record x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs
+local notation "actualBasis" => physical_basis_at_record (f := f) x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs
 local notation "windowRead" => heldWindow_reads x D raw z m ρ θ d ds b lo hi ε δ C code pulse
 
+include hf hs in
 /-- The same output equivalence works for the original parameter map,
 its derivative in every parameter direction and its derivative in every
 mark direction. The exact two held bases are retained in the result. -/
@@ -169,8 +183,8 @@ theorem physical_marked_chart_change (k : Mod) (target : mark₁ k∈chartMarkTa
   obtain ⟨c₁,v₁⟩ := windowRead fr₁ k.1 w₁
   obtain ⟨c₂,v₂⟩ := windowRead fr₂ (sw k).1 w₂
   have smooth := switchChart_smoothAt A₀ b₁ j b₂ d₂ k target
-  let u₁ (s : Mod) (i : Fin (2*n-1)) := atRow fr₁ s.1 i
-  let u₂ (s : Mod) (i : Fin (2*n-1)) := atRow fr₂ (sw s).1 i
+  let u₁ (s : Mod) (i : Fin (2*n-1)) : Old x := atRow fr₁ s.1 i
+  let u₂ (s : Mod) (i : Fin (2*n-1)) : Old x := atRow fr₂ (sw s).1 i
   have fstCont : ContinuousAt (Prod.fst : Mod → Ang) k := continuousAt_fst
   have live₁ := fstCont.preimage_mem_nhds v₁
   have live₂ := smooth.continuousAt.fst.preimage_mem_nhds v₂
@@ -181,13 +195,16 @@ theorem physical_marked_chart_change (k : Mod) (target : mark₁ k∈chartMarkTa
     obtain ⟨a',ha'⟩ := actualBasis fr₂ b₂ d₂.pivot (sw w) (mark₁ w) ew l₂.1 l₂.2
     exact ⟨a,a',ha,ha'⟩
   obtain ⟨B,cont,reads⟩ := exists_equation_change A₀ K b₁ j b₂ d₂ k target u₁ u₂
-    (fun i => (c₁ i).comp continuousAt_fst) (fun i => (c₂ i).comp smooth.continuousAt.fst) bases
+    (fun i => ContinuousAt.comp (f := Prod.fst) (g := fun v => atRow fr₁ v i) (x := k) (c₁ i) fstCont)
+    (fun i => ContinuousAt.comp (f := fun z : Mod => (sw z).1) (g := fun v => atRow fr₂ v i)
+      (x := k) (c₂ i) smooth.continuousAt.fst) bases
   obtain ⟨_,a,a',ha,ha',compare⟩ := mem_of_mem_nhds reads
   let e₁ := chartEquationEquiv A₀ b₁ j k K a
   let e₂ := equationAtRecord A₀ K b₂ d₂.pivot (sw k) m₀ eq a'
-  let d₀ := (e₁.symm.trans e₂).toContinuousLinearEquiv
+  let d₀ : Frm ≃L[ℝ] Frm := (e₁.symm.trans e₂).toContinuousLinearEquiv
   have atPt : B k=d₀.toContinuousLinearMap := by
-    ext v
+    apply ContinuousLinearMap.ext
+    intro v
     obtain ⟨y,rfl⟩ := e₁.surjective v
     exact (compare y).trans (congrArg e₂ (e₁.symm_apply_apply y).symm)
   have physicalEq : ∀ᶠ u in 𝓝 k, ∀ r,B u (S₁ (r,u))=S₂ (r,sw u) := by
@@ -202,15 +219,15 @@ theorem physical_marked_chart_change (k : Mod) (target : mark₁ k∈chartMarkTa
   · intro r
     exact (DFunLike.congr_fun atPt (S₁ (r,k))).symm.trans (fixed r)
   · intro h
-    have d1 := h₁.comp p (hasFDerivAt_prodMk_left (𝕜 := ℝ) p k).differentiableAt
-    have d2 := h₂.comp p (hasFDerivAt_prodMk_left (𝕜 := ℝ) p (sw k)).differentiableAt
+    have d1 : DifferentiableAt ℝ (fun r : Par => S₁ (r,k)) p := h₁.comp p (hasFDerivAt_prodMk_left (𝕜 := ℝ) p k).differentiableAt
+    have d2 : DifferentiableAt ℝ (fun r : Par => S₂ (r,sw k)) p := h₂.comp p (hasFDerivAt_prodMk_left (𝕜 := ℝ) p (sw k)).differentiableAt
     have cmp := (d₀.toContinuousLinearMap.hasFDerivAt.comp p d1.hasFDerivAt).unique
       (d2.hasFDerivAt.congr_of_eventuallyEq (Filter.Eventually.of_forall fun r =>
         (DFunLike.congr_fun atPt (S₁ (r,k))).symm.trans (fixed r)))
     exact DFunLike.congr_fun cmp h
   · intro v
-    have d1 := h₁.comp k (hasFDerivAt_prodMk_right (𝕜 := ℝ) p k).differentiableAt
-    have d2 := h₂.comp (sw k) (hasFDerivAt_prodMk_right (𝕜 := ℝ) p (sw k)).differentiableAt
+    have d1 : DifferentiableAt ℝ (fun u : Mod => S₁ (p,u)) k := h₁.comp k (hasFDerivAt_prodMk_right (𝕜 := ℝ) p k).differentiableAt
+    have d2 : DifferentiableAt ℝ (fun u : Mod => S₂ (p,u)) (sw k) := h₂.comp (sw k) (hasFDerivAt_prodMk_right (𝕜 := ℝ) p (sw k)).differentiableAt
     have cmp := chart_change (fun u => S₁ (p,u)) (fun u => S₂ (p,u)) sw k d1 d2
       (smooth.differentiableAt (by simp)) zero B cont (physicalEq.mono fun u h => (h p).symm)
     have atV := (DFunLike.congr_fun cmp v).symm
@@ -222,3 +239,4 @@ theorem physical_marked_chart_change (k : Mod) (target : mark₁ k∈chartMarkTa
 #print axioms physical_marked_chart_change
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+

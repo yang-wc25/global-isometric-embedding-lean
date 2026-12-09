@@ -8,27 +8,30 @@ noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
 open Set Function Filter Module Manifold Stress Incidence Incidence.OldRows
-open scoped Topology ContDiff Classical InnerProductSpace
+open scoped Topology ContDiff Classical InnerProductSpace BigOperators
 
 section IndependentCharts
 
 variable {I V : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 abbrev EnergySphereProduct (R : I → ℝ) := {A : I → V // ∀ i,‖A i‖=R i}
-abbrev EnergyTangentProduct (a : I → V) := (i : I) → (innerSL ℝ (a i)).ker
+abbrev EnergyTangentProduct (a : I → V) := (i : I) → (innerSL ℝ (a i)).toLinearMap.ker
 
 def energyHemisphereFamily (R : I → ℝ) (a : I → V) (t : EnergyTangentProduct a) : I → V :=
   fun i => hemispherePoint (R i) (a i) (t i).val
 
 def energyProductInclusion (a : I → V) : EnergyTangentProduct a →L[ℝ] (I → V) :=
-  ContinuousLinearMap.pi fun i => ((innerSL ℝ (a i)).ker.subtypeL).comp (ContinuousLinearMap.proj (R := ℝ) i)
+  ContinuousLinearMap.pi fun i =>
+    (innerSL ℝ (a i)).toLinearMap.ker.subtypeL.comp
+      (ContinuousLinearMap.proj (R := ℝ) (φ := fun j : I => (innerSL ℝ (a j)).toLinearMap.ker) i)
 
 theorem energyHemisphere_smooth (R : I → ℝ) (hR : ∀ i,0<R i) (a : I → V) :
     ContDiff ℝ ∞ (energyHemisphereFamily R a) := by
   apply contDiff_pi.mpr
   intro i
-  exact (hemispherePoint_contDiff (hR i) (a i) ∞).comp
-    (((innerSL ℝ (a i)).ker.subtypeL).contDiff.comp (contDiff_apply ℝ _ i))
+  let L : EnergyTangentProduct a →L[ℝ] V :=
+    (innerSL ℝ (a i)).toLinearMap.ker.subtypeL.comp (ContinuousLinearMap.proj (R := ℝ) i)
+  exact (hemispherePoint_contDiff (hR i) (a i) ∞).comp L.contDiff
 
 theorem energyHemisphere_zero (R : I → ℝ) (hR : ∀ i,0<R i) (a : I → V) : energyHemisphereFamily R a 0=a :=
   funext fun i => hemispherePoint_zero (hR i) (a i)
@@ -37,10 +40,12 @@ theorem energyHemisphere_derivative (R : I → ℝ) (hR : ∀ i,0<R i) (a : I �
     HasFDerivAt (energyHemisphereFamily R a) (energyProductInclusion a) 0 := by
   apply hasFDerivAt_pi.mpr
   intro i
-  let L := ((innerSL ℝ (a i)).ker.subtypeL).comp (ContinuousLinearMap.proj (R := ℝ) i)
-  have h : HasFDerivAt (hemispherePoint (R i) (a i)) (ContinuousLinearMap.id ℝ V) (L 0) := by
-    simpa only [map_zero] using hemispherePoint_hasFDerivAt_zero (hR i) (a i)
-  simpa only [ContinuousLinearMap.id_comp] using h.comp 0 L.hasFDerivAt
+  let ev : EnergyTangentProduct a →L[ℝ] (innerSL ℝ (a i)).toLinearMap.ker :=
+    ContinuousLinearMap.proj (R := ℝ) i
+  have hi : HasFDerivAt (fun v : (innerSL ℝ (a i)).toLinearMap.ker => hemispherePoint (R i) (a i) v)
+      (innerSL ℝ (a i)).toLinearMap.ker.subtypeL (ev 0) := by
+    simpa only [map_zero] using hemispherePoint_tangent_hasFDerivAt_zero (hR i) (a i)
+  exact hi.comp 0 ev.hasFDerivAt
 
 def hemispherePositive (a : I → V) : Set (I → V) := {B | ∀ i,0<inner ℝ (a i) (B i)}
 
@@ -50,22 +55,27 @@ theorem isOpen_hemispherePositive (a : I → V) : IsOpen (hemispherePositive a) 
   exact isOpen_iInter_of_finite fun i => (isOpen_hemisphereHalfSpace (a i)).preimage (continuous_apply i)
 
 def energyProductCoordinates (R : I → ℝ) (a : I → V) (B : I → V) : EnergyTangentProduct a :=
-  fun i => ((innerSL ℝ (a i)).ker).orthogonalProjectionOnto (hemisphereCoordinates (R i) (a i) (B i))
+  fun i => (innerSL ℝ (a i)).toLinearMap.ker.orthogonalProjectionOnto (hemisphereCoordinates (R i) (a i) (B i))
 
 theorem energyProductCoordinates_smooth (R : I → ℝ) (a : I → V) :
     ContDiffOn ℝ ∞ (energyProductCoordinates R a) (hemispherePositive a) := by
   apply contDiffOn_pi.mpr
   intro i
-  exact ((innerSL ℝ (a i)).ker).orthogonalProjectionOnto.contDiff.contDiffOn.comp
-    ((hemisphereCoordinates_contDiffOn (R i) (a i) ∞).comp (contDiff_apply ℝ _ i).contDiffOn
-      (fun _ h => h i)) (mapsTo_univ _ _)
+  let ev : (I → V) → V := fun B => B i
+  have he : ContDiff ℝ ∞ ev := contDiff_apply ℝ (fun _ : I => V) i
+  have hp : MapsTo ev (hemispherePositive a) {v : V | 0 < inner ℝ (a i) v} :=
+    fun _ h => h i
+  have hc := (hemisphereCoordinates_contDiffOn (R i) (a i) ∞).comp he.contDiffOn hp
+  exact (innerSL ℝ (a i)).toLinearMap.ker.orthogonalProjectionOnto.contDiff.comp_contDiffOn hc
 
 theorem energyProductCoordinates_eq (R : I → ℝ) (a : EnergySphereProduct (V := V) R)
     (B : I → V) (good : B∈hemispherePositive a.val) (i : I) :
     (energyProductCoordinates R a.val B i).val=hemisphereCoordinates (R i) (a.val i) (B i) := by
-  have mem : hemisphereCoordinates (R i) (a.val i) (B i)∈(innerSL ℝ (a.val i)).ker :=
+  let T : Submodule ℝ V := (innerSL ℝ (a.val i)).toLinearMap.ker
+  have mem : hemisphereCoordinates (R i) (a.val i) (B i)∈T :=
     hemisphereCoordinates_tangent (a.property i) (good i)
-  exact congrArg Subtype.val (((innerSL ℝ (a.val i)).ker).orthogonalProjectionOnto_mem_subspace_eq_self ⟨_,mem⟩)
+  let t : T := ⟨hemisphereCoordinates (R i) (a.val i) (B i),mem⟩
+  exact congrArg (fun h : T => (h : V)) (T.orthogonalProjectionOnto_mem_subspace_eq_self t)
 
 /-- A full open chart on the actual product of all energy spheres. Its
 derivative realizes each independent tangent velocity by the identity
@@ -84,13 +94,14 @@ def energyProductHemisphere (R : I → ℝ) (hR : ∀ i,0<R i) (a : EnergySphere
       fun i => (hemispherePoint_mem (hR i) (a.property i) (t i).property).2
     funext i
     apply Subtype.ext
-    rw [energyProductCoordinates_eq R a _ pos]
-    exact hemisphereCoordinates_point (hR i) (a.property i) (t i).property
+    change (energyProductCoordinates R a.val (energyHemisphereFamily R a.val t) i).val=(t i).val
+    exact (energyProductCoordinates_eq R a _ pos i).trans
+      (hemisphereCoordinates_point (hR i) (a.property i) (t i).property)
   right_inv' B h := by
     apply Subtype.ext
     funext i
     change hemispherePoint (R i) (a.val i) (energyProductCoordinates R a.val B.val i).val=B.val i
-    rw [energyProductCoordinates_eq R a _ h]
+    rw [energyProductCoordinates_eq R a B.val h i]
     exact hemispherePoint_coordinates (hR i) (a.property i) (B.property i) (h i)
   open_source := isOpen_univ
   open_target := (isOpen_hemispherePositive a.val).preimage continuous_subtype_val
@@ -112,18 +123,24 @@ all labels and with one radial dimension removed for each. -/
 theorem energyTangentProduct_finrank {I V : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] (a : I → V) (live : ∀ i,a i≠0) :
     Module.finrank ℝ (EnergyTangentProduct a)=Fintype.card I*(Module.finrank ℝ V-1) := by
-  have dim (i : I) : Module.finrank ℝ (innerSL ℝ (a i)).ker=Module.finrank ℝ V-1 := by
-    let L := innerSL ℝ (a i)
+  have dim (i : I) : Module.finrank ℝ (innerSL ℝ (a i)).toLinearMap.ker=Module.finrank ℝ V-1 := by
+    let L : V →L[ℝ] ℝ := innerSL ℝ (a i)
     have on : Surjective L := by
       intro c
       refine ⟨(c/inner ℝ (a i) (a i)) • a i,?_⟩
-      change inner ℝ (a i) ((c/inner ℝ (a i) (a i)) • a i)=c
-      rw [real_inner_smul_right,div_mul_cancel₀ _ (real_inner_self_pos.mpr (live i)).ne']
+      calc
+        L ((c / inner ℝ (a i) (a i)) • a i) =
+            (c / inner ℝ (a i) (a i)) * inner ℝ (a i) (a i) := real_inner_smul_right _ _ _
+        _ = c := div_mul_cancel₀ _ (real_inner_self_pos.mpr (live i)).ne'
     have rk := L.toLinearMap.finrank_range_add_finrank_ker
     rw [LinearMap.range_eq_top.mpr on,finrank_top,Module.finrank_self] at rk
-    change Module.finrank ℝ L.ker=_
+    change Module.finrank ℝ L.toLinearMap.ker=_
     omega
-  simp only [EnergyTangentProduct,Module.finrank_pi_fintype,dim,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+  calc
+    Module.finrank ℝ (EnergyTangentProduct a) = ∑ i : I, Module.finrank ℝ (innerSL ℝ (a i)).toLinearMap.ker :=
+      Module.finrank_pi_fintype ℝ
+    _ = ∑ _ : I, (Module.finrank ℝ V - 1) := Finset.sum_congr rfl (fun i _ => dim i)
+    _ = _ := by simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
 
 /-- Holding the entire polynomial fixed, the marked section derivative
 on the product-sphere variables is onto. It uses the same four-column
@@ -135,28 +152,46 @@ theorem energyProduct_read_onto (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
     (detect : ∀ u : Fin w → ℝ,(∀ i,row i u=0) → u=0)
     (rank : ∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := V)).symm (a.val i)).range) :
     Surjective (fderiv ℝ (fun t => columnFirstRead row l r (energyHemisphereFamily R a.val t)+offset) 0) := by
-  let B i := (energyColumnEquiv (V := V)).symm (a.val i)
+  let B (i : OldLine n) : FourEnergy →ₗ[ℝ] V := (energyColumnEquiv (V := V)).symm (a.val i)
   have hB (i) : fourEnergyColumns (B i)=a.val i := (energyColumnEquiv (V := V)).apply_symm_apply _
-  have de := (((columnFirstRead row l r).hasFDerivAt.comp 0 (energyHemisphere_derivative R hR a.val)).add_const offset).fderiv
+  let read : FourColumnFamily n V →L[ℝ] (Fin w → ℝ) := columnFirstRead row l r
+  have derivative : HasFDerivAt (fun t : EnergyTangentProduct a.val => read (energyHemisphereFamily R a.val t))
+      (read.comp (energyProductInclusion a.val)) 0 :=
+    read.hasFDerivAt.comp 0 (energyHemisphere_derivative R hR a.val)
+  have de : fderiv ℝ (fun t : EnergyTangentProduct a.val => read (energyHemisphereFamily R a.val t)+offset) 0 =
+      read.comp (energyProductInclusion a.val) := (derivative.add_const offset).fderiv
   intro y
   obtain ⟨v,hv⟩ := energySphereReading_onto B row l hl r hr detect rank ((dualEntries w).symm y)
   let t : EnergyTangentProduct a.val := fun i => ⟨fourEnergyColumns (v.val i),by
     change inner ℝ (a.val i) (fourEnergyColumns (v.val i))=0
     rw [← hB i]
     exact v.property i (Finset.mem_univ _)⟩
-  have iden (i) : (energyColumnEquiv (V := V)).symm (energyProductInclusion a.val t i)=v.val i :=
-    (energyColumnEquiv (V := V)).symm_apply_apply _
+  have embedded : energyProductInclusion a.val t = fun i => fourEnergyColumns (v.val i) :=
+    funext fun _ => rfl
   refine ⟨t,?_⟩
-  rw [de]
-  change dualEntries w (scalarIncidenceVariation row l r
-    (fun i => (energyColumnEquiv (V := V)).symm (energyProductInclusion a.val t i)))=y
-  rw [show (fun i => (energyColumnEquiv (V := V)).symm (energyProductInclusion a.val t i))=v.val from funext iden]
-  change dualEntries w (energySphereReading B row l r v)=y
-  rw [hv,(dualEntries w).apply_symm_apply]
+  calc
+    _ = read (energyProductInclusion a.val t) := DFunLike.congr_fun de t
+    _ = read (fun i => fourEnergyColumns (v.val i)) := congrArg read embedded
+    _ = dualEntries w (energySphereReading B row l r v) := columnFirstRead_on_columns row l r v.val
+    _ = y := (congrArg (dualEntries w) hv).trans ((dualEntries w).apply_symm_apply y)
 
 end Rank
 
-#print axioms energyProductHemisphere
+#print axioms EnergySphereProduct
+#print axioms EnergyTangentProduct
+#print axioms energyHemisphereFamily
+#print axioms energyProductInclusion
+#print axioms energyHemisphere_smooth
+#print axioms energyHemisphere_zero
 #print axioms energyHemisphere_derivative
+#print axioms hemispherePositive
+#print axioms isOpen_hemispherePositive
+#print axioms energyProductCoordinates
+#print axioms energyProductCoordinates_smooth
+#print axioms energyProductCoordinates_eq
+#print axioms energyProductHemisphere
+#print axioms energyChart_center
+#print axioms energyTangentProduct_finrank
 #print axioms energyProduct_read_onto
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+

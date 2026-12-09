@@ -40,27 +40,27 @@ local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
 local notation "Y₀" => StressCoordinateModel n
 local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
-local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
 local notation "layout" => CoupledQuint.measuring pos D.name
@@ -68,7 +68,7 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
@@ -81,8 +81,10 @@ local notation "Mark" => (Ang × Nrm x)
 local notation "FullMark" => (Mark × Pol)
 
 local notation "Model" => ProjectorModel n (n-1)
-local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Root" => originalNominatedRoot (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
+local notation "Dir" => originalNominatedDirection (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
@@ -91,15 +93,19 @@ local notation "Mod" => ProjectorModel n (n-1)
 local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "A₀" => z.oldRows
-local notation "compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "compression" => fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
 local notation "good" a => {p : EnergyTangentProduct (a : Sphere).val × Pol |
   ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
-local notation "except" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "except" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "remaining" => ({q : Sphere×Pol | (q.1.val,q.2)∉except} : Set (Sphere×Pol))
-local notation "ambientGood" => prescribedEnergyGood D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "ambientGood" => prescribedEnergyGood (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
 local notation "hemi" a => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
-local notation "atMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "atMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c
 
 open IntegralOrientationCover ResidualOrientationCover
 local notation "Disc" => ((trueGood)ᶜ : Set remaining)
@@ -107,40 +113,45 @@ local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
 local notation "Orientation" => markOrientation z.oldRows K (Fin mDim) (Fin cDim)
 local notation "Tangent" a => (EnergyTangentProduct (a : Sphere).val × Pol)
-local notation "Patch" a u => EnergyOrientationPatch D raw z m ρ sf θ d ds δ C code ε x s c b R a u
-local notation "normalChart" a u H => EnergyOrientationPatch.normChart D raw z m ρ sf θ d ds δ C code ε x s c b R a u H
+local notation "Patch" a u => EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c b R a u
+local notation "normalChart" a u H => EnergyOrientationPatch.normChart (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c b R a u H
 
 variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
-  (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
-  (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (η : ℝ)
-  (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε η)
+  (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  (hn : 100≤n) (inj : Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
+  (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε η)
 
-local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas x D raw z m ρ sf θ d ds b metric
-  lo hi ε δ C code s hn inj η frames hf hs
-local notation "coordinate" a u H => EnergyOrientationPatch.coefficient D raw z m ρ sf θ d ds δ C code ε x s c b R a u hf hs H
-local notation "ambient" a p q eq op => retainedChart D raw z m ρ sf θ d ds δ C code ε x s c R hR a p q eq op cDim
+local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos)
+  (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code)
+  x D raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
+local notation "coordinate" a u H => EnergyOrientationPatch.coefficient (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R a u hf hs H
+local notation "ambient" a p q eq op => retainedChart (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R hR a p q eq op cDim
 local notation "qAt" => (fun t : Disc => t.val.val)
 local notation "centerAt" => (fun t : Disc => t.val.val.1)
 local notation "polAt" => (fun t : Disc => t.val.val.2)
-local notation "markAt" basis => discriminantMark D raw z m ρ sf θ d ds δ C code ε x s c R basis
+local notation "markAt" basis => discriminantMark (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis
 
 /-- A coordinate-free statement of the true change of normal generator
 chart. The retained mark is chosen by the original discriminant graph. -/
 theorem retained_energy_generator_cover :
-    let basis := Module.finBasisOfFinrankEq ℝ (Nrm x)
+    let basis : Module.Basis (Fin (n-1)) ℝ (Nrm x) := Module.finBasisOfFinrankEq ℝ (Nrm x)
       (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
-    let μ := markAt basis
-    let S := full
-    let op := (isClosed_energyExceptional D raw z m ρ sf θ d ds δ C code ε x s c b R metric
+    let μ : Disc → Mk := markAt basis
+    let S : Atlas (ι := Mk) Orientation := full
+    let op : IsOpen remaining := (isClosed_energyExceptional (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R metric
       hn inj η frames hR hf hs).isOpen_compl
     ∃ (patch : ∀ t : Disc,Patch (centerAt t) (polAt t))
       (T : Atlas (ι := Disc) (fun t : Disc => costalk trueGood t.val cDim))
       (ξ : ∀ t : Disc,Orientation (μ t) ≃+ costalk trueGood t.val cDim)
       (e : Atlas.PullbackTotal S μ ≃ₜ T.Total),
-      IsCoveringMap T.proj ∧ (∀ a,T.proj (e a)=a.val.1) ∧
-      (∀ a,e (Atlas.pullbackNeg S μ a)=T.deck (e a)) ∧
-      (∀ a,(⟨T.proj (e a),(T.primitive (e a)).val⟩ : Σ t : Disc,costalk trueGood t.val cDim)=
+      IsCoveringMap T.proj ∧ (∀ a : Atlas.PullbackTotal S μ,T.proj (e a)=a.val.1) ∧
+      (∀ a : Atlas.PullbackTotal S μ,e (Atlas.pullbackNeg S μ a)=T.deck (e a)) ∧
+      (∀ a : Atlas.PullbackTotal S μ,(⟨T.proj (e a),(T.primitive (e a)).val⟩ : Σ t : Disc,costalk trueGood t.val cDim)=
         ⟨a.val.1,ξ a.val.1 (a.property.symm ▸ (S.primitive a.val.2).val)⟩) ∧
       ∀ i t : Disc,
         let E := hemi (centerAt i)
@@ -155,23 +166,26 @@ theorem retained_energy_generator_cover :
           T.read i t v=(normalChart (centerAt i) (polAt i) (patch i)).reading (by omega)
             p ((patch i).inside hp) bad ((ambient (centerAt i) p t.val (E.right_inv ht) op).symm v) := by
   intro basis μ S op
-  let Fm (v : Mk) := (NativeOptionalFramesOn.held_mark_frame x D raw z m ρ sf θ d ds b metric
-    lo hi ε δ C code s inj η frames hf hs v).some
-  have closed := energyMarkGraph_closed D raw z m ρ sf θ d ds δ C code ε x s c b R metric η frames hR hf hs basis
-  have cm : Continuous μ := mark_continuous D raw z m ρ sf θ d ds δ C code ε x s c R basis closed
+  let Fm (v : Mk) : HeldFrameAt z.oldRows K v (2*n-1) :=
+    (NativeOptionalFramesOn.held_mark_frame (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code) x D raw z m ρ sf θ d ds b metric
+      ε δ C s inj η frames hf hs v).some
+  have closed : IsClosed {q : (Sphere × Pol) × Mk | atMark q.1.1.val q.1.2 q.2} :=
+    energyMarkGraph_closed (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R metric η frames hR hf hs basis
+  have cm : Continuous μ := mark_continuous (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis closed
   have root (t : Disc) : atMark (centerAt t).val (polAt t) (μ t) :=
-    mark_is_root D raw z m ρ sf θ d ds δ C code ε x s c R basis t
+    mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R basis t
   let patch (i : Disc) : Patch (centerAt i) (polAt i) :=
-    (energy_orientation_patches D raw z m ρ sf θ d ds δ C code ε x s c b R hR (centerAt i) (polAt i)
+    (energy_orientation_patches (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR (centerAt i) (polAt i)
       hf hs metric hn inj η frames i.val.property (μ i) (root i)).some
-  let E (i : Disc) := hemi (centerAt i)
-  let p (i t : Disc) := (E i).symm (qAt t)
+  let E (i : Disc) : OpenPartialHomeomorph (Tangent (centerAt i)) (Sphere × Pol) := hemi (centerAt i)
+  let p (i t : Disc) : Tangent (centerAt i) := (E i).symm (qAt t)
   let V (i : Disc) := {t : Disc | qAt t∈(E i).target ∧ p i t∈(patch i).domain}
   have qcont : Continuous qAt := continuous_subtype_val.comp continuous_subtype_val
   have opens (i : Disc) : IsOpen (V i) :=
     ((E i).symm.continuousOn.isOpen_inter_preimage (E i).open_target (patch i).opens).preimage qcont
   have pc (i t : Disc) (ht : t∈V i) : ContinuousAt (p i) t :=
-    ((E i).symm.continuousAt ht.1).comp qcont.continuousAt
+    ContinuousAt.comp (f := qAt) (g := ⇑(E i).symm) (x := t) ((E i).symm.continuousAt ht.1) qcont.continuousAt
   have centers (i : Disc) : i∈V i := by
     let p₀ : Tangent (centerAt i) := (0,polAt i)
     have eq : E i p₀=qAt i := Prod.ext (energyChart_center R hR _) rfl
@@ -183,15 +197,17 @@ theorem retained_energy_generator_cover :
   have point (i t : Disc) (h : t∈V i) : E i (p i t)=qAt t := (E i).right_inv h.1
   have hit (i t : Disc) (h : t∈V i) :
       atMark (energyHemisphereFamily R (centerAt i).val (p i t).1) (p i t).2 (μ t) := by
-    have same := congrArg (fun q : Sphere × Pol => (q.1.val,q.2)) (point i t h)
-    exact (congrArg (fun v => atMark v.1 v.2 (μ t)) same).mpr (root t)
+    have same := congrArg (fun q : Sphere × Pol => atMark q.1.val q.2 (μ t)) (point i t h)
+    exact same.mpr (root t)
   have bad (i t : Disc) (h : t∈V i) : p i t∉good (centerAt i) := by
-    obtain ⟨a,ha⟩ := (fullEnergy_failure_iff D raw z m ρ sf θ d ds δ C code ε x s c basis _ _).mp ⟨μ t,hit i t h⟩
+    obtain ⟨a,ha⟩ := (fullEnergy_failure_iff (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c basis _ _).mp ⟨μ t,hit i t h⟩
     exact fun all => ha (all a)
-  let res (i t : Disc) (h : t∈V i) :=
+  let res (i t : Disc) (h : t∈V i) : Orientation (μ t) ≃+ costalk (good (centerAt i)) (p i t) cDim :=
     coordinate (centerAt i) (polAt i) (patch i) (p i t) h.2 (μ t) (hit i t h) (bad i t h)
-  let A (i t : Disc) (h : t∈V i) := ambient (centerAt i) (p i t) t.val (point i t h) op
-  let ξ (t : Disc) := (res t t (centers t)).trans (A t t (centers t))
+  let A (i t : Disc) (h : t∈V i) : costalk (good (centerAt i)) (p i t) cDim ≃+ costalk trueGood t.val cDim :=
+    ambient (centerAt i) (p i t) t.val (point i t h) op
+  let ξ (t : Disc) : Orientation (μ t) ≃+ costalk trueGood t.val cDim :=
+    (res t t (centers t)).trans (A t t (centers t))
   have local_ξ (i t : Disc) (h : t∈V i) : ξ t=(res i t h).trans (A i t h) := by
     let φ := polynomialChartChange (Z := Pol) R (centerAt i) (centerAt t)
     have dom : p i t∈polynomialOverlap R (centerAt i) (centerAt t) := by
@@ -208,16 +224,17 @@ theorem retained_energy_generator_cover :
           (coordinate (centerAt t) (polAt t) (patch t) v hv (μ t) hitv badv w)=
         A i t h (res i t h w) := by
       subst v
-      obtain ⟨_,_,agrees⟩ := retained_marked_coefficient_same D raw z m ρ sf θ d ds δ C code ε x s c b R hR
+      obtain ⟨_,_,agrees⟩ := retained_marked_coefficient_same (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR
         t.val op (centerAt i) (centerAt t) hf hs (polAt i) (polAt t) (patch i) (patch t) (p i t) dom h.2 hv
         (point i t h) here (μ t) (hit i t h)
       exact (agrees w).symm
     exact AddEquiv.ext (transfer (p t t) eφ (centers t).2 (point t t (centers t))
       (hit t t (centers t)) (bad t t (centers t)))
-  let cr (i t : Disc) (h : t∈V i) :=
+  let cr (i t : Disc) (h : t∈V i) : costalk (good (centerAt i)) (p i t) cDim ≃+ ℤ :=
     (normalChart (centerAt i) (polAt i) (patch i)).reading (show 0<cDim by omega)
       (p i t) ((patch i).inside h.2) (bad i t h)
-  let r (i t : Disc) := if h : t∈V i then (A i t h).symm.trans (cr i t h)
+  let r (i t : Disc) : costalk trueGood t.val cDim ≃+ ℤ :=
+    if h : t∈V i then (A i t h).symm.trans (cr i t h)
     else (ξ t).symm.trans (S.read (S.atPoint (μ t)) (μ t))
   have onRead (i t : Disc) (h : t∈V i) : (ξ t).trans (r i t)=(res i t h).trans (cr i t h) := by
     rw [local_ξ i t h,show r i t=(A i t h).symm.trans (cr i t h) from dif_pos h]
@@ -227,19 +244,22 @@ theorem retained_energy_generator_cover :
   have signs (j : Mk) (i t : Disc) (markDom : μ t∈S.domain j) (ht : t∈V i) :
       ∀ᶠ u in 𝓝 t,Atlas.readIn S μ ξ r j i u=Atlas.readIn S μ ξ r j i t := by
     let t' : V i := ⟨t,ht⟩
-    let π : V i → Disc := Subtype.val
-    have ap : ContinuousAt (fun v : V i => p i (π v)) t' := (pc i t ht).comp continuous_subtype_val.continuousAt
-    have same := EnergyOrientationPatch.sign_locally_constant D raw z m ρ sf θ d ds δ C code ε x s c b R
-      (centerAt i) (polAt i) hf hs (patch i) (fun v : V i => p i (π v)) t'
-      (fun v => v.property.2) (fun v => bad i (π v) v.property) ap (fun v => μ (π v))
-      (fun v => hit i (π v) v.property) basis Fm (by omega) j markDom
-    rw [← map_nhds_subtype_coe_eq_nhds ht ((opens i).mem_nhds ht)]
-    change ∀ᶠ v : V i in 𝓝 t',Atlas.readIn S μ ξ r j i (π v)=Atlas.readIn S μ ξ r j i t
+    let basePoint : V i → Disc := Subtype.val
+    have ap : ContinuousAt (fun v : V i => p i (basePoint v)) t' :=
+      ContinuousAt.comp (f := basePoint) (g := p i) (x := t') (pc i t ht) continuous_subtype_val.continuousAt
+    have same := EnergyOrientationPatch.sign_locally_constant (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
+      (centerAt i) (polAt i) hf hs (patch i) (fun v : V i => p i (basePoint v)) t'
+      (fun v => v.property.2) (fun v => bad i (basePoint v) v.property) ap (fun v => μ (basePoint v))
+      (fun v => hit i (basePoint v) v.property) basis Fm (by omega) j markDom
+    have baseNeighborhood : Filter.map basePoint (𝓝 t') = 𝓝 t :=
+      map_nhds_subtype_coe_eq_nhds ht ((opens i).mem_nhds ht)
+    rw [← baseNeighborhood]
+    change ∀ᶠ v : V i in 𝓝 t',Atlas.readIn S μ ξ r j i (basePoint v)=Atlas.readIn S μ ξ r j i t
     filter_upwards [same] with v hv
     unfold Atlas.readIn
-    rw [onRead i (π v) v.property,onRead i t ht]
+    rw [onRead i (basePoint v) v.property,onRead i t ht]
     exact hv
-  let T := Atlas.refined S μ ξ V opens id centers r signs
+  let T : Atlas (ι := Disc) (fun t : Disc => costalk trueGood t.val cDim) := Atlas.refined S μ ξ V opens id centers r signs
   obtain ⟨e,proj,deck,generator⟩ := Atlas.realized_refinement S μ cm ξ V opens id centers r signs
   refine ⟨patch,T,ξ,e,T.isCoveringMap,proj,deck,?_,?_⟩
   · intro a
@@ -247,14 +267,14 @@ theorem retained_energy_generator_cover :
     change μ t=v at eq
     subst v
     exact generator ⟨(t,⟨μ t,sheet⟩),rfl⟩
-  · intro i t E₀ p₀ tar hp
+  · intro i t actualChart actualPoint tar hp
     let h : t∈V i := ⟨tar,hp⟩
     refine ⟨h,fun _ _ w => congrArg (fun F : Orientation (μ t) ≃+ costalk trueGood t.val cDim => F w) (local_ξ i t h),?_⟩
-    intro _ v
-    change r i t v=_
-    rw [show r i t=(A i t h).symm.trans (cr i t h) from dif_pos h]
-    rfl
+    intro badAtPoint v
+    have onChart : r i t = (A i t h).symm.trans (cr i t h) := dif_pos h
+    exact congrArg (fun read : costalk trueGood t.val cDim ≃+ ℤ => read v) onChart
 
 #print axioms retained_energy_generator_cover
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+
