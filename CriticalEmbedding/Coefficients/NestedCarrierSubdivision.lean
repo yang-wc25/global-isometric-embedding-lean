@@ -55,12 +55,12 @@ theorem equal_on_labels {B : Type*} [AddCommGroup B] (f g : Raw τ nodes r k →
   rw [ha,map_smul,map_smul,← attach_lift τ nodes s,h]
 
 def facetMap (v : Flag I (r+1)) (i : Fin (r+2)) :
-    SheetAt τ nodes v ⟶ SheetAt τ nodes (omit v i) :=
+    SheetAt τ nodes v ⟶ SheetAt τ nodes («omit» v i) :=
   nested (nodes.monotone (first_le_omit v i)).1
 
 def sideSum (v : Flag I (r+1)) (k : ℕ) :
     SingularChain (SheetAt τ nodes v) k →ₗ[ℤ] Raw τ nodes r k :=
-  ∑ i : Fin (r+2),((-1:ℤ)^i.val) • ((attach τ nodes (omit v i) k).comp (push (facetMap τ nodes v i) k))
+  ∑ i : Fin (r+2),((-1:ℤ)^i.val) • ((attach τ nodes («omit» v i) k).comp (push (facetMap τ nodes v i) k))
 
 theorem attach_horizontal (v : Flag I (r+1)) (z : SingularChain (SheetAt τ nodes v) k) :
     horizontal τ nodes r k (attach τ nodes v k z)=sideSum τ nodes v k z := by

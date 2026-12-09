@@ -75,7 +75,7 @@ abbrev Array (n k m : ℕ) := (v : Flag I n) →
   Entry τ G k m (nodes (v 0)) (nodes (v (Fin.last n)))
 
 def faceEntry (A : Array τ G nodes n k m) (v : Flag I (n+1)) (i : Fin (n+2)) :=
-  includeEntry τ G (nodes.monotone (first_le_omit v i)) (nodes.monotone (omit_le_last v i)) (A (omit v i))
+  includeEntry τ G (nodes.monotone (first_le_omit v i)) (nodes.monotone (omit_le_last v i)) (A («omit» v i))
 
 def coboundary (A : Array τ G nodes n k m) : Array τ G nodes (n+1) k m := fun v =>
   ∑ i : Fin (n+2),((-1:ℤ)^i.val) • faceEntry τ G nodes A v i
@@ -99,7 +99,7 @@ theorem readIn_coboundary (A : Array τ G nodes n k m) {a b : I} (v : Flag I (n+
   apply Finset.sum_congr rfl
   intro i _
   apply congrArg (fun q : Entry τ G k m (nodes a) (nodes b) => ((-1:ℤ)^i.val) • q)
-  rw [readIn_of_bounds τ G nodes A (omit v i) (lo.trans (first_le_omit v i)) ((omit_le_last v i).trans hi)]
+  rw [readIn_of_bounds τ G nodes A («omit» v i) (lo.trans (first_le_omit v i)) ((omit_le_last v i).trans hi)]
   exact include_twice τ G (nodes.monotone lo) (nodes.monotone (first_le_omit v i))
     (nodes.monotone (omit_le_last v i)) (nodes.monotone hi) _
 
@@ -115,7 +115,7 @@ theorem coboundary_squared (A : Array τ G nodes n k m) (v : Flag I (n+2)) :
   apply Finset.sum_congr rfl
   intro i _
   exact congrArg (fun q : Entry τ G k m (nodes a) (nodes b) => ((-1:ℤ)^i.val) • q)
-    (readIn_coboundary τ G nodes A (omit v i) (first_le_omit v i) (omit_le_last v i))
+    (readIn_coboundary τ G nodes A («omit» v i) (first_le_omit v i) (omit_le_last v i))
 
 def targetBoundary (j : ℕ) (A : Array τ G nodes n k m) : Array τ G nodes n k j := fun v =>
   A v ≫ (relative (region τ G (nodes (v (Fin.last n))))).d m j
