@@ -130,9 +130,9 @@ theorem threeRanks_of_numericalPivotWindow {K : ℕ} {w : Cells → ℝ}
   let cO : O × U ↪ Cells := Function.Embedding.inl
   let cL : A₁ × Lf ↪ Cells := Function.Embedding.inl.trans Function.Embedding.inr
   let cR : B₁ × Rt ↪ Cells := Function.Embedding.inr.trans Function.Embedding.inr
-  exact ⟨rowRank_of_numericalPivotWindow hw cO (Function.Embedding.subtype _) ((selectedRegister_card S old).trans hS) h₀,
-    rowRank_of_numericalPivotWindow hw cL (Function.Embedding.subtype _) ((selectedRegister_card S lef).trans hS) h₁,
-    rowRank_of_numericalPivotWindow hw cR (Function.Embedding.subtype _) ((selectedRegister_card S rig).trans hS) h₂⟩
+  exact ⟨rowRank_of_numericalPivotWindow hw cO (Function.Embedding.subtype _) (by simpa only [← Nat.card_eq_fintype_card] using (selectedRegister_card S old).trans hS) h₀,
+    rowRank_of_numericalPivotWindow hw cL (Function.Embedding.subtype _) (by simpa only [← Nat.card_eq_fintype_card] using (selectedRegister_card S lef).trans hS) h₁,
+    rowRank_of_numericalPivotWindow hw cR (Function.Embedding.subtype _) (by simpa only [← Nat.card_eq_fintype_card] using (selectedRegister_card S rig).trans hS) h₂⟩
 
 theorem smallRegisterRanks_of_materialPivots {n : ℕ} (hn : realSliceDimensionThreshold ≤ n)
     (h₀ : n/20-2*((n/20)/5) ≤ Fintype.card U)
@@ -187,7 +187,7 @@ theorem MaterialRegisteredPlane.avoidsFull_iff (T : Plane) (A : FiniteJetAtlas I
     refine ⟨fun y hy D hs hz hstar lo _ => hf y hy D hs hz hstar lo,?_⟩
     rintro ⟨y,hy,D,hs,hz,hstar,rank,zero⟩
     exact hf y hy D hs hz hstar (by omega) zero
-  · rintro ⟨hl,hh⟩ y hy D hs hz hstar lo zero
+  · rintro ⟨hl,hh⟩ y hy D hs hz hstar lo _P zero
     by_cases hr : D.rank ≤ 10000
     · exact hl y hy D hs hz hstar lo hr zero
     · exact hh ⟨y,hy,D,hs,hz,hstar,by omega,zero⟩
@@ -360,7 +360,7 @@ theorem MaterialRegisteredPlane.ae_avoids_of_numericalPivots (T : Plane)
     ((le_max_left _ _).trans htail) (le_refl (n-2)) (materialProvider_degree n)
     (le_refl (materialPivotCapacity n)) T.star T.degree A coords f₀ hf T.basis T.names T.plane T.center
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp hnull] with t ht
-  intro y hy D hs hz supp lo hi hzero
+  intro y hy D hs hz supp lo hi _P hzero
   exact ht ⟨(t,y),⟨⟨mem_univ _,hy⟩,D,hs,hz,supp,lo,hi,hzero⟩,rfl⟩
 
 /-- A countable family of actual high-rank projections can be localized
@@ -533,7 +533,7 @@ theorem MaterialScoreChart.sparse_of_avoidsFull (Q : MaterialScoreChart n E K L)
     (all : ∀ γ, (T γ).avoidsFull A coords f₀ w t)
     (rows : Q.registeredRows A coords f₀ w T t c protectedNames names) :
     Q.sparse protectedNames names (extChartAt I c).target (fun y => materialScoreJets A coords f₀ c (t,y)) v := by
-  intro y hy hu e he s hs
+  intro y hy _u hu e he s hs
   obtain ⟨γ,hc,⟨r⟩⟩ := rows y hy hu e he s hs
   exact r.sparse_of_full (T γ).degree (all γ y (by rw [hc]; exact hy))
 
