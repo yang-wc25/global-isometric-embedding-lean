@@ -69,13 +69,14 @@ theorem liftedKernelGraphFrame_parameter_submersion (f : Q → (K →L[ℝ] Y))
   apply j.symm.injective
   change j.symm (j (a, (f q).comp a + (d x).comp g)) = j.symm T
   rw [j.symm_apply_apply]
-  apply Prod.ext rfl
-  change (f q).comp a + (d x).comp g = b
-  rw [show d x = _ from hx,← hg']
-  ext v
-  change f q (a v) + ((b-(f q).comp a) (e.symm (e v))) = b v
-  rw [e.symm_apply_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.comp_apply]
-  abel
+  apply Prod.ext
+  · rfl
+  · change (f q).comp a + (d x).comp g = b
+    rw [show d x = _ from hx,← hg']
+    ext v
+    change f q (a v) + ((b-(f q).comp a) (e.symm (e v))) = b v
+    rw [e.symm_apply_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.comp_apply]
+    abel
 
 /-- Only the added base-change coordinates carry the square-dimensional
 cost of passing from a kernel graph to ordered frames. -/
