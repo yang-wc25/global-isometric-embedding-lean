@@ -370,9 +370,16 @@ local notation "gridLabels" => (fun c : I ↦ selectedReturnWordSet
   (Lᵣ.forcing U V Z i (origin c)))
 local notation "GridSlot" => Fin (Fintype.card (MixedGridEntries gridLabels))
 local notation "gridCut" => mixedGridCell gridLabels
-variable (countEq : W.weight.count = Fintype.card (MixedGridEntries gridLabels))
+variable (countEq : W.weight.count = Fintype.card (MixedGridEntries (fun c : I ↦
+  selectedReturnWordSet (fourierCellPrimaryPalette (site.withMaterialPhases phase wave) U cover (origin c) (window c))
+    (i.val+2) (cell c) ((site.withMaterialPhases phase wave).forcing U V Z i (origin c)))))
 local notation "gridSlot" => Fin.cast countEq
-variable (source : GridSlot → ι) (domain samples body : GridSlot → Set (E n))
+variable (source : Fin (Fintype.card (MixedGridEntries (fun c : I ↦
+  selectedReturnWordSet (fourierCellPrimaryPalette (site.withMaterialPhases phase wave) U cover (origin c) (window c))
+    (i.val+2) (cell c) ((site.withMaterialPhases phase wave).forcing U V Z i (origin c))))) → ι)
+  (domain samples body : Fin (Fintype.card (MixedGridEntries (fun c : I ↦
+    selectedReturnWordSet (fourierCellPrimaryPalette (site.withMaterialPhases phase wave) U cover (origin c) (window c))
+      (i.val+2) (cell c) ((site.withMaterialPhases phase wave).forcing U V Z i (origin c))))) → Set (E n))
 local notation "originalSlots" => activeIntegerPacketModes Lᵣ.chart
   (fun a : Fin W.weight.count ↦ source (gridSlot a)) (fun a ↦ body (gridSlot a))
 local notation "cutRate" => ForcingSeedRate.fixed ((Fintype.card Base : ℝ≥0)*2^n)
@@ -527,7 +534,9 @@ local notation "slotRate" => (prepaidGridReturn (κ := κ) (ι := ι) (q := q) (
 local notation "cap" => prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K
 local notation "atlasT" => Lₚ.atlas.returnedVelocityTransition Lₚ.window Lₚ.closed Lₚ.inside Nₖ
 variable {cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U} (S₀ : MixedStageInput (Cut := Cut) (q := q)
-  j β basis (site.withMaterialPhases phase wave) (R i.castSucc) rates g₀ d U V Z i.castSucc cover)
+  j β basis (site.withMaterialPhases phase wave) (R i.castSucc)
+  (prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K count P i.castSucc)
+  (quarticFeedbackBase m d i.castSucc) d U V Z i.castSucc cover)
 local notation "out" => S₀.output j β basis
 local notation "tab" => (fun b ↦ WeightCarrierTable.integer out.weight out.label (Lₚ.phase b) (Lₚ.wavelength b))
 local notation "rawFee" => mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i.castSucc) g₀ d

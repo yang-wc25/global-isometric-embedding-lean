@@ -434,7 +434,7 @@ include enough in
 surviving spectrum. A chart containing only a zero mode requires no
 word at all. The sum of the two normal-mean errors handles exactly the
 same special case. -/
-theorem exists_selected_material_grid_stage_with_exponent (ex : Cuts → Row → ℝ)
+theorem exists_selected_material_grid_stage_with_geometry (ex : Cuts → Row → ℝ)
     (supply : ∀ c l, ∃ W : Word, entry c l W ∧ W.exponent = ex c l)
     (priorV : 1 ≤ i.val → L.uses V (L.forcing U U U 0)) (priorZ : 2 ≤ i.val → L.uses Z (L.forcing U V U 1))
     (small : (b:ℝ) ≤ 1) (fits : ∀ y, y = coarse ∨ y = fine → Real.sqrt (site.amplitude^y) ≤ b)
@@ -443,8 +443,11 @@ theorem exists_selected_material_grid_stage_with_exponent (ex : Cuts → Row →
     (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
     (primary : velocity U 0) (second : 1 ≤ i.val → velocity V 1) (third : 2 ≤ i.val → velocity Z 2) :
     ∃ s : stage, (finiteNormalMean Finset.univ s.summands).field = (finiteNormalMean Finset.univ meanData.summands).field ∧
-      receipt s ∧ ∀ a, (s.words a).label ∈ labels (s.cut a) ∧
-        (s.words a).exponent = ex (s.cut a) (s.words a).label := by
+      receipt s ∧ (∀ a, (s.words a).label ∈ labels (s.cut a) ∧
+        (s.words a).exponent = ex (s.cut a) (s.words a).label) ∧
+      ∀ a, (s.words a).source = (s.cut a).val.1 ∧
+        (s.words a).outerBody = physicalGridSourceBody site.atlas site.center site.scale o b
+          (s.cut a).val.1 (s.cut a).val.2 := by
   classical
   choose geometry owns exponent using supply
   let word := selectedGridWord L labels base geometry
@@ -538,7 +541,8 @@ theorem exists_selected_material_grid_stage_with_exponent (ex : Cuts → Row →
     meanMovement := meanData.paidPosition
     meanLast := meanData.paidError }
   refine ⟨s,rfl,⟨fun a ↦ ⟨(actual a).band,(actual a).floor,rfl,rfl⟩,?_⟩,
-    fun a ↦ ⟨(mixedGridIndex labels a).2.property,exponent (cell a) (mixedGridIndex labels a).2⟩⟩
+    (fun a ↦ ⟨(mixedGridIndex labels a).2.property,exponent (cell a) (mixedGridIndex labels a).2⟩),
+    fun a ↦ ⟨(actual a).source,(actual a).outer⟩⟩
   intro l il k hk y shape a z hz
   obtain ⟨fee,paid,rows⟩ := meanData.jets l il a z hz
   refine ⟨∑ u,fee u,paid,?_⟩
@@ -551,6 +555,26 @@ theorem exists_selected_material_grid_stage_with_exponent (ex : Cuts → Row →
     · rw [h]; linarith only [P.beta_pos]
   exact finiteNormalMean_observed_jet L meanData.summands a z hz t _ _ (Real.sqrt_nonneg _) smaller fee
     (fun u ↦ rows u t (ht.trans (quarticFeedback_earlier_order m d i k hk)))
+
+include enough in
+/-- Retain the selected labels and their material exponents from the
+same stage construction. -/
+theorem exists_selected_material_grid_stage_with_exponent (ex : Cuts → Row → ℝ)
+    (supply : ∀ c l, ∃ W : Word, entry c l W ∧ W.exponent = ex c l)
+    (priorV : 1 ≤ i.val → L.uses V (L.forcing U U U 0)) (priorZ : 2 ≤ i.val → L.uses Z (L.forcing U V U 1))
+    (small : (b:ℝ) ≤ 1) (fits : ∀ y, y = coarse ∨ y = fine → Real.sqrt (site.amplitude^y) ≤ b)
+    (width : site.exponent = fine) (amplitudeCap : site.amplitude ≤ cap)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (primary : velocity U 0) (second : 1 ≤ i.val → velocity V 1) (third : 2 ≤ i.val → velocity Z 2) :
+    ∃ s : stage, (finiteNormalMean Finset.univ s.summands).field = (finiteNormalMean Finset.univ meanData.summands).field ∧
+      receipt s ∧ ∀ a, (s.words a).label ∈ labels (s.cut a) ∧
+        (s.words a).exponent = ex (s.cut a) (s.words a).label := by
+  obtain ⟨s,same,stored,selected,_⟩ :=
+    exists_selected_material_grid_stage_with_geometry j β basis site phase wave r m rawRates rawCost
+      o b box enough U cover V Z i meanData ex supply priorV priorZ small fits width amplitudeCap
+      loss carry primary second third
+  exact ⟨s,same,stored,selected⟩
 
 include enough in
 /-- The stage and its original receipt, for callers that need only the two-band
@@ -1362,6 +1386,7 @@ end FiniteMenu
 
 #print axioms selectedGrid_physical_principal_sum
 #print axioms selectedGridInputs_of_material
+#print axioms exists_selected_material_grid_stage_with_geometry
 #print axioms exists_selected_material_grid_stage_with_exponent
 #print axioms exists_selected_material_grid_stage
 #print axioms exists_selected_history_with_zero_cubic_mean
