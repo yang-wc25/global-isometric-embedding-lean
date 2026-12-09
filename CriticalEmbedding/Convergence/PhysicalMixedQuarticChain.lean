@@ -286,6 +286,18 @@ private theorem mixed_source_word_jets {U : Weight} {p : WeightCarrierTable U.we
     obtain ⟨p₂,q₂⟩ := supported w hw d v _ opposite
     simp [p₁,p₂,q₁,q₂] at nonzero
 
+/-- One realized quartic stage, with the two native quadratures, the source
+of its active characters, and the prices of the same output weight. -/
+structure PaidQuarticStage (L : Site) (m : ℕ) (U V Z : Weight) (i : Fin 3) (price : ℝ × ℝ) where
+  output : Weight
+  native : output.Native L.chart L.obs (m+2) L.δ
+  usesSource : L.uses output (L.forcing U V Z i)
+  weightPrices : (1 ≤ i.val → L.uses V (L.forcing U U U 0)) →
+    (2 ≤ i.val → L.uses Z (L.forcing U V U 1)) →
+    ∀ b z, z ∈ L.obs b → Nonempty (QuarticWeightPrices i.succ
+      (mixedLowerForcing L.demand U.weight V.weight Z.weight i) output.weight L.reference (L.chart b) z m
+      (Real.sqrt L.amplitude) L.σ L.amplitude L.δ price.1 price.2)
+
 namespace MixedStageInput
 variable {L : Site} {R : MixedInverseRates} {c : MixedStageRates} {m depth : ℕ} {U V Z : Weight}
   {i : Fin 3} {cover : MixedPrimaryCover L U}
@@ -459,7 +471,46 @@ theorem weightPrices (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
     exact ⟨quarticWeightSlot_of_componentGerms D b H L.reference (L.chart b) L.σ L.δ u v z k P modes
       ((physicalMean b z hz).2 k hk u v).some (fun a ↦ ((mode a b z hz).2 k hk u v).some)⟩
 
+/-- Keep the chosen output and both estimates obtained from its placed modes. -/
+def paidStage : PaidQuarticStage L m U V Z i
+    (mixedChainPrices (q := q) j β basis L R c m depth (i.val+2) cover.countRate) where
+  output := S₀.output j β basis
+  native := S₀.native j β basis
+  usesSource := S₀.uses_source j β basis
+  weightPrices := S₀.weightPrices j β basis
+
 end MixedStageInput
+
+/-- Assemble three realized stages in order. Each later forcing reads the
+very weights whose estimates supply the preceding slots of the packet. -/
+theorem quarticPacketPrices_of_paidStages (L : Site) (m d : ℕ) (block : TransferBlock)
+    (U : Weight) (price : Fin 3 → ℝ × ℝ)
+    (second : PaidQuarticStage L (quarticFeedbackBase m d 0) U U U 0 (price 0))
+    (third : PaidQuarticStage L (quarticFeedbackBase m d 1) U second.output U 1 (price 1))
+    (fourth : PaidQuarticStage L (quarticFeedbackBase m d 2) U second.output third.output 2 (price 2))
+    (K₀ E₀ : ℝ) (primaryPrice : ∀ b z, z ∈ L.obs b →
+      Nonempty (QuarticWeightPrices 0 0 U.weight L.reference (L.chart b) z m
+        (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K₀ E₀))
+    (K E₁ : ℝ) (pos : 0 ≤ K) (baseK : K₀ ≤ K) (baseE : E₀ ≤ E₁)
+    (budget : 4*K ≤ block.velocityPrice ∧ 4*E₁+2^m*(10*K^2) ≤ block.comparisonPrice)
+    (caps : ∀ i, (price i).1 ≤ K ∧ (price i).2 ≤ E₁) :
+    let ws : Fin 4 → QuarticWeight n M := ![U.weight,second.output.weight,third.output.weight,fourth.output.weight]
+    ∀ b z, z ∈ L.obs b → Nonempty (QuarticPacketPrices (QuarticPacketFamily.ofWeights ws) L.demand
+      L.reference (L.chart b) z block m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ) := by
+  classical
+  intro ws b z hz
+  refine ⟨quarticPacketPrices_of_weightPrices ws L.demand L.reference (L.chart b) z block m
+    (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K E₁ pos budget.1 budget.2 ?_⟩
+  intro r
+  have hv : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
+  fin_cases r
+  · exact (primaryPrice b z hz).some.enlarge L.positive.le hv baseK baseE
+  · have w := (second.weightPrices (fun no ↦ by omega) (fun no ↦ by omega) b z hz).some
+    exact (w.lower_order (quarticFeedbackBase_ge m d 0)).enlarge L.positive.le hv (caps 0).1 (caps 0).2
+  · have w := (third.weightPrices (fun _ ↦ second.usesSource) (fun no ↦ by omega) b z hz).some
+    exact (w.lower_order (quarticFeedbackBase_ge m d 1)).enlarge L.positive.le hv (caps 1).1 (caps 1).2
+  · have w := (fourth.weightPrices (fun _ ↦ second.usesSource) (fun _ ↦ third.usesSource) b z hz).some
+    exact (w.lower_order (quarticFeedbackBase_ge m d 2)).enlarge L.positive.le hv (caps 2).1 (caps 2).2
 
 /-- Assemble the physical primary and the three sequential graded
 integer returns. Each new raw producer sees the already installed word
@@ -498,33 +549,18 @@ theorem exists_quarticPackets_of_mixedStages (L : Site) (m d : ℕ) (block : Tra
   intro stage secondData thirdData fourthData
   have previous (i : Fin 3) := primaryNative.lower (quarticFeedbackSourceOrder_le m d i)
   obtain ⟨second⟩ := secondData (previous 0)
-  let B := second.output j β basis
-  have Bnative := second.native j β basis
-  obtain ⟨third⟩ := thirdData second (previous 1) (Bnative.lower (quarticFeedback_earlier_order m d 0 1 (by decide)))
-  let C := third.output j β basis
-  have Cnative := third.native j β basis
+  let B := second.paidStage j β basis
+  obtain ⟨third⟩ := thirdData second (previous 1) (B.native.lower (quarticFeedback_earlier_order m d 0 1 (by decide)))
+  let C := third.paidStage j β basis
   obtain ⟨fourth⟩ := fourthData second third (previous 2)
-    (Bnative.lower (quarticFeedback_earlier_order m d 0 2 (by decide)))
-    (Cnative.lower (quarticFeedback_earlier_order m d 1 2 (by decide)))
-  let D := fourth.output j β basis
-  let ws : Fin 4 → QuarticWeight n M := ![U.weight,B.weight,C.weight,D.weight]
-  have Buses := second.uses_source j β basis
-  have Cuses := third.uses_source j β basis
-  refine ⟨QuarticPacketFamily.ofWeights ws,rfl,?_⟩
-  intro b z hz
-  apply Nonempty.intro
-  apply quarticPacketPrices_of_weightPrices ws L.demand L.reference (L.chart b) z block m
-    (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K E₀' pos budget.1 budget.2
-  intro r
-  have hv : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
-  fin_cases r
-  · exact (primaryPrice b z hz).some.enlarge L.positive.le hv baseK baseE
-  · have w := (second.weightPrices j β basis (fun no ↦ by omega) (fun no ↦ by omega) b z hz).some
-    exact (w.lower_order (quarticFeedbackBase_ge m d 0)).enlarge L.positive.le hv (mixedCap 0).1 (mixedCap 0).2
-  · have w := (third.weightPrices j β basis (fun _ ↦ Buses) (fun no ↦ by omega) b z hz).some
-    exact (w.lower_order (quarticFeedbackBase_ge m d 1)).enlarge L.positive.le hv (mixedCap 1).1 (mixedCap 1).2
-  · have w := (fourth.weightPrices j β basis (fun _ ↦ Buses) (fun _ ↦ Cuses) b z hz).some
-    exact (w.lower_order (quarticFeedbackBase_ge m d 2)).enlarge L.positive.le hv (mixedCap 2).1 (mixedCap 2).2
+    (B.native.lower (quarticFeedback_earlier_order m d 0 2 (by decide)))
+    (C.native.lower (quarticFeedback_earlier_order m d 1 2 (by decide)))
+  let D := fourth.paidStage j β basis
+  let price := fun i : Fin 3 ↦ mixedChainPrices (q := q) j β basis L (R i) (rates i)
+    (quarticFeedbackBase m d i) d (i.val+2) cover.countRate
+  refine ⟨QuarticPacketFamily.ofWeights ![U.weight,B.output.weight,C.output.weight,D.output.weight],rfl,?_⟩
+  exact quarticPacketPrices_of_paidStages L m d block U price B C D K₀ E₀ primaryPrice
+    K E₀' pos baseK baseE budget mixedCap
 
 /-- Reuse geometry that was priced before the incoming rows were
 selected. The zero input in this copy is the canonical zero test of
@@ -651,6 +687,8 @@ theorem ForcingJet.change_width_of_le_mul {V : Type*} [NormedAddCommGroup V] [No
 #print axioms MixedStageInput.uses_source
 #print axioms MixedStageInput.native
 #print axioms MixedStageInput.weightPrices
+#print axioms MixedStageInput.paidStage
+#print axioms quarticPacketPrices_of_paidStages
 #print axioms exists_quarticPackets_of_mixedStages
 #print axioms mixedChain_uniform_prices
 
