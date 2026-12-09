@@ -28,11 +28,11 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -100,14 +100,14 @@ theorem weakNormalCovector_unique (G : V →ₗ[ℝ] (Fin (m+1) → ℝ)) (R : V
     (onto : Surjective (R.domRestrict G.ker)) (L : V →ₗ[ℝ] ℝ) (a : Fin q → ℝ)
     (rep : ∀ Q,∑ i,a i*completePacketOperator names basis G R Q i=L Q) :
     (∀ Q : G.ker,weakNormalCovector names basis a (R Q.val)=L Q.val) ∧
-    ∀ λ₀ : W →ₗ[ℝ] ℝ,(∀ Q : G.ker,λ₀ (R Q.val)=L Q.val) →
-      λ₀=weakNormalCovector names basis a := by
+    ∀ «λ₀» : W →ₗ[ℝ] ℝ,(∀ Q : G.ker,«λ₀» (R Q.val)=L Q.val) →
+      «λ₀»=weakNormalCovector names basis a := by
   have fact (Q : G.ker) : weakNormalCovector names basis a (R Q.val)=L Q.val := by
     have h := (completeNormalCoefficient_split names basis G R a Q.val).symm.trans (rep Q.val)
     rw [show G Q.val=0 from Q.property,map_zero,zero_add] at h
     exact h
   refine ⟨fact,?_⟩
-  intro λ₀ test
+  intro «λ₀» test
   ext v
   obtain ⟨Q,rfl⟩ := onto v
   exact (test Q).trans (fact Q).symm
