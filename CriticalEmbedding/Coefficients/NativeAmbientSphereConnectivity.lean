@@ -81,8 +81,9 @@ theorem remove_zero_on_disk {m : ℕ} (dim : m<Module.finrank ℝ V) (F : C(Disk
     ⟨mem_univ _,fun eq => edge ⟨u.val,hu⟩ eq⟩
   have src : smoothImagesIn K univ (fun i => i<Module.finrank ℝ V) :=
     smoothImagesIn.of_domain_dimension K (by simpa [CriticalEmbedding.E] using dim)
-  obtain ⟨H,W,ch,_,all,initial,fixed,_,apart⟩ := zeroImageCover.relative_compact_test
-    (T := (univ:Set V)) isOpen_univ (isOpen_univ.sdiff isClosed_singleton)
+  obtain ⟨H,W,ch,_,all,_,fixed,_,apart⟩ := smoothImagesIn.relative_compact_test
+    (X := CriticalEmbedding.E m) (Y := V) (S := ({0} : Set V)) (T := univ) (V := univ)
+    (b := Module.finrank ℝ V) (zeroImageCover (V := V)) isOpen_univ (isOpen_univ.sdiff isClosed_singleton)
     K hK src B hB F F.continuous (fun _ => mem_univ _) fit 1 zero_lt_one
   exact ⟨⟨fun u => H (1,u),ch.comp (continuous_const.prodMk continuous_id)⟩,fun u => apart u,
     fun z => fixed 1 _ (all z.property)⟩
@@ -129,7 +130,8 @@ theorem ambient_energy_product_extensions (R : L → ℝ) (positive : ∀ i,0<R 
     intro m dm f
     let read (i : L) : C(Sphere m,NormLevel F (R i)) :=
       ⟨fun z => ⟨(f z).val i,(f z).property i⟩,((continuous_apply i).comp (continuous_subtype_val.comp f.continuous)).subtype_mk _⟩
-    choose G fixed using fun i => normLevel_diskExtensions dim (positive i) m dm (read i)
+    choose G fixed using fun i => normLevel_diskExtensions (V := F) (d := d) (r := R i)
+      dim (positive i) m dm (read i)
     let T : C(Disk m,EnergySphereProduct (V := F) R) :=
       ⟨fun u => ⟨fun i => (G i u).val,fun i => (G i u).property⟩,
         (continuous_pi fun i => continuous_subtype_val.comp (G i).continuous).subtype_mk _⟩
@@ -180,7 +182,7 @@ private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := infe
 
 open ColorCarrier
 
-variable {f : M → Amb} (x : M) {J : Type*} [Fintype J]
+variable {f : M → ReferenceAmbient n} (x : M) {J : Type*} [Fintype J]
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Small" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x))
 local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
@@ -189,9 +191,14 @@ local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
 reference immersion. -/
 theorem fourColumnNormal_dimension (hiRef : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) :
     Module.finrank ℝ (EnergyColumnSpace (Nrm x))=4*(n-1) := by
-  have eq := (energyColumnEquiv (V := Nrm x)).finrank_eq
-  rw [← eq,Module.finrank_linearMap,referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x hiRef]
-  simp [FourEnergy]
+  have normalRank : Module.finrank ℝ (Nrm x)=n-1 :=
+    referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x hiRef
+  calc
+    Module.finrank ℝ (EnergyColumnSpace (Nrm x)) = Module.finrank ℝ (Fin 4 → Nrm x) :=
+      (WithLp.linearEquiv 2 ℝ (Fin 4 → Nrm x)).finrank_eq
+    _ = ∑ _i : Fin 4, Module.finrank ℝ (Nrm x) :=
+      Module.finrank_pi_fintype ℝ (M := fun _ : Fin 4 => Nrm x)
+    _ = 4*(n-1) := by simp [normalRank]
 
 /-- Both uncut energy spaces extend all true sphere maps of dimension at
 most `n+2`. The chosen polynomial labels act on the same old stress fiber.
@@ -205,7 +212,8 @@ theorem original_ambient_extensions (hn : 3≤n) (hiRef : Injective (mfderiv I�
   have fee : n+3<Module.finrank ℝ (EnergyColumnSpace (Nrm x)) := by
     rw [fourColumnNormal_dimension x hiRef]
     omega
-  obtain ⟨small,large⟩ := ambient_energy_product_extensions (P := Pol) R positive fee
+  obtain ⟨small,large⟩ := ambient_energy_product_extensions (L := OldLine n)
+    (F := EnergyColumnSpace (Nrm x)) (P := Pol) (d := n+3) R positive fee
   refine ⟨small,large,?_⟩
   intro m hm u
   obtain ⟨v,fixed⟩ := small m hm u
@@ -214,7 +222,8 @@ theorem original_ambient_extensions (hn : 3≤n) (hiRef : Injective (mfderiv I�
 theorem original_ambient_spheres (hn : 3≤n) (hiRef : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x))
     (R : OldLine n → ℝ) (positive : ∀ i,0<R i) :
     SphereNullhomotopies (n+3) (Small R) ∧ SphereNullhomotopies (n+3) ((Small R) × Pol) := by
-  obtain ⟨small,large,_⟩ := original_ambient_extensions (J := J) x hn hiRef R positive
+  obtain ⟨small,large,_⟩ := original_ambient_extensions (n := n) (M := M) (f := f) (J := J)
+    x hn hiRef R positive
   exact ⟨sphereNullhomotopies_of_diskExtensions small,sphereNullhomotopies_of_diskExtensions large⟩
 
 #print axioms CriticalEmbedding.Coefficients.ColorCarrier.remove_zero_on_disk
@@ -223,3 +232,4 @@ theorem original_ambient_spheres (hn : 3≤n) (hiRef : Injective (mfderiv I₀ �
 #print axioms original_ambient_extensions
 #print axioms original_ambient_spheres
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+

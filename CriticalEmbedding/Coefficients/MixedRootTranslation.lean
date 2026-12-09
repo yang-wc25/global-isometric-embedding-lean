@@ -125,7 +125,8 @@ theorem heldRootDirection.frame_zero {a : Par} {u du : Ang×Nrm x}
       u.2 du.2 (fun j => (u.1 j : Real.Angle)) du.1=0 := by
   intro y R
   let line := kernelFrameAngleLine y du.1
-  have hd : HasDerivAt line (0,du.1,0) 0 := mixedMark_line_derivative y (0,du.1,0 : Host)
+  let velocity : Host := (0,du.1,0)
+  have hd : HasDerivAt line velocity 0 := mixedMark_line_derivative y velocity
   have h0 : line 0=y := kernelFrameAngleLine_zero _ _
   have near : ∀ᶠ t in 𝓝 (0:ℝ),line t∈U := hd.continuousAt (by rw [h0]; exact ho.mem_nhds hy)
   let rd (i : OldLine n) := (fderiv ℝ (R i) y (0,du.1,0)).toLinearMap
@@ -340,14 +341,18 @@ theorem heldRootDirection.pure_left {a : Par} {v : Ang} {l dl : Nrm x}
       (nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
         (code := code) b x D raw z m ρ θ d ds δ C ε (kernelFrameAngleLine y 0 t))) :=
     Filter.Eventually.of_forall fun t => by rw [straight]; exact Q.property
-  have hz := dir (fun _ => Q.val) differentiableAt_const hk
+  have hz := dir (fun _ => Q.val) (differentiableAt_const Q.val) hk
   change deriv (fun t => ∑ i,chartOptionalRow (I := Iₘ) D raw z sf ds b x i (kernelFrameAngleLine y 0 t) Q.val *
     inner ℝ (l+t•dl) (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (torusLine ζ 0 t) i))) 0=0 at hz
   have eq (t : ℝ) : (∑ i,chartOptionalRow (I := Iₘ) D raw z sf ds b x i (kernelFrameAngleLine y 0 t) Q.val *
       inner ℝ (l+t•dl) (seed.parameterNormal x (a i) (integerEnergyValue z.oldRows (torusLine ζ 0 t) i))) =
       inner ℝ (l+t•dl) (Compression a v Q) := by
     rw [straight,flat,fixedSlowCompression_apply,inner_sum]
-    simp only [real_inner_smul_right,y,ζ]
+    apply Finset.sum_congr rfl
+    intro i _
+    let coefficient := chartOptionalRow (I := Iₘ) D raw z sf ds b x i y Q.val
+    let column : Nrm x := seed.parameterNormal x (a i) (integerEnergyValue z.oldRows ζ i)
+    exact (real_inner_smul_right (l+t•dl) column coefficient).symm
   simp_rw [eq] at hz
   have hl := mixedMark_line_derivative l dl
   have hq : HasDerivAt (fun _ : ℝ => Compression a v Q) 0 0 := hasDerivAt_const _ _

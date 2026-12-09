@@ -143,16 +143,20 @@ private theorem triangle_homotopy {X : Type*} [TopologicalSpace X] (fill : Fills
 path connectivity and homotopies of all paths fixing both endpoints. -/
 theorem simplyConnected_of_diskExtensions {X : Type*} [TopologicalSpace X] (fill : DiskExtensions 2 X) :
     SimplyConnectedSpace X := by
-  have two := fillsFaces_of_diskExtensions (X := X) (k := 3) (by decide) fill
-  have one := fillsFaces_of_diskExtensions (X := X) (k := 2) (by decide) (fun j hj => fill j (by omega))
+  have two : FillsFaces (Fin 3) X := fillsFaces_of_diskExtensions (X := X) (k := 3) (by decide) fill
+  have oneDisk : DiskExtensions 1 X := fun j hj => fill j (hj.trans (by decide : 1≤2))
+  have one : FillsFaces (Fin 2) X := fillsFaces_of_diskExtensions (X := X) (k := 2) (by decide) oneDisk
   have empty (v : Sphere 0) : False := by
     have eq : v.val=0 := Subsingleton.elim _ _
-    have h := v.property
-    simpa [eq] using h
+    have unit : ‖v.val‖=(1 : ℝ) := by simpa only [Metric.mem_sphere,dist_zero_right] using v.property
+    rw [eq,norm_zero] at unit
+    exact zero_ne_one unit
   let vac : C(Sphere 0,X) := ⟨fun v => (empty v).elim,continuous_iff_continuousAt.mpr fun v => (empty v).elim⟩
   obtain ⟨u,_⟩ := fill 0 (by decide) vac
-  apply simply_connected_iff_paths_homotopic'.mpr
-  exact ⟨⟨⟨u (origin 0)⟩,segment_fill one⟩,fun p q => triangle_homotopy two p q⟩
+  have connected : PathConnectedSpace X := ⟨⟨u (origin 0)⟩,fun x y => segment_fill one x y⟩
+  refine simply_connected_iff_paths_homotopic'.mpr ⟨connected,?_⟩
+  intro x y p q
+  exact triangle_homotopy two p q
 
 end CriticalEmbedding.Coefficients.ColorCarrier
 
@@ -193,22 +197,25 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ}
+  (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi)
+  {J : Type*} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (n := n) (M := M) (pos := pos)
+  (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun a : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Host" => HeldChartMark E₀ (n/20)
 local notation "Y₀" => StressCoordinateModel n
 local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
-local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
 local notation "FC" => (Fin (2*n-1) → ℝ)
 local notation "axis" => fundedTorusAxis n
 local notation "layout" => CoupledQuint.measuring pos D.name
@@ -216,7 +223,7 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
@@ -237,25 +244,32 @@ variable (R : OldLine n → ℝ)
 local notation "SphereFamily" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
 
-local notation "Small" => prescribedSmallGood D raw z m ρ sf θ d ds δ C code ε x s c R
-local notation "Large" => prescribedEnergyGood D raw z m ρ sf θ d ds δ C code ε x s c R (ContinuousLinearMap.id ℝ Pol)
+local notation "Small" => prescribedSmallGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
+local notation "Large" => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 
 /-- Every two paths between the same endpoints in either of the two
 original good fibers are homotopic relative to their endpoints. -/
 theorem original_good_fibers_simplyConnected
-    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     SimplyConnectedSpace Small ∧ SimplyConnectedSpace Large := by
-  obtain ⟨small,large,_,_⟩ := original_good_fiber_disk_extensions D raw z m ρ sf θ d ds δ C code
+  obtain ⟨small,large,_,_⟩ := original_good_fiber_disk_extensions (n := n) (M := M) (pos := pos)
+    (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C
     ε x s c b R metric hn inj κ frames hR hf hsol
   have dim : 2≤n-n/20 := by omega
-  exact ⟨simplyConnected_of_diskExtensions (fun j hj => small j (hj.trans dim)),
-    simplyConnected_of_diskExtensions (fun j hj => large j (hj.trans dim))⟩
+  have smallTwo : DiskExtensions 2 Small := fun j hj => small j (hj.trans dim)
+  have largeTwo : DiskExtensions 2 Large := fun j hj => large j (hj.trans dim)
+  exact ⟨simplyConnected_of_diskExtensions smallTwo,simplyConnected_of_diskExtensions largeTwo⟩
 
 #print axioms ColorCarrier.simplyConnected_of_diskExtensions
 #print axioms original_good_fibers_simplyConnected
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+

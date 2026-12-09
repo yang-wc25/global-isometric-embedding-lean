@@ -19,16 +19,16 @@ theorem retained_disk_extensions {Y : Type*} [TopologicalSpace Y] {S : Set Y} {d
   let ambient : C(Sphere k,Y) := ⟨fun x => (f x).val,continuous_subtype_val.comp f.continuous⟩
   obtain ⟨F,boundary⟩ := fill k hk ambient
   obtain ⟨e,edge⟩ := disk_simplex_coordinates k
-  let p := F.comp e.toContinuousMap
+  let p : C(Dom (k+1),Y) := F.comp e.toContinuousMap
   have face (z : Dom (k+1)) (hz : z∈boundarySet k) : p z∉S := by
     let v : Sphere k := ⟨(e z).val,(edge z).mpr hz⟩
     change F (diskPoint v)∉S
-    rw [boundary]
+    rw [boundary v]
     exact (f v).property
   obtain ⟨g,⟨H⟩,good⟩ := remove k (hk.trans_lt cost) p face
   let v : C(Disk k,Sᶜ) := ⟨fun x => ⟨g (e.symm x),good _⟩,(g.continuous.comp e.symm.continuous).subtype_mk _⟩
   refine ⟨v,fun s => Subtype.ext ?_⟩
-  let z := e.symm (diskPoint s)
+  let z : Dom (k+1) := e.symm (diskPoint s)
   have ez : e z=diskPoint s := e.apply_symm_apply _
   have hz : z∈boundarySet k := (edge z).mp (by rw [ez]; exact s.property)
   change g z=(f s).val
@@ -52,6 +52,8 @@ theorem map_isIso_of_disk_extensions {X Y : TopCat.{0}} (f : X ⟶ Y) {d : ℕ}
     have y := singularHomology_zero_of_disks Y hy k fee
     exact ⟨⟨0,x.eq_of_src _ _,y.eq_of_src _ _⟩⟩
 
+#print axioms retained_disk_extensions
+#print axioms map_isIso_of_disk_extensions
 end CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
@@ -90,21 +92,22 @@ local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi)
+  {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun α : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,α,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
 local notation "axis" => fundedTorusAxis n
@@ -113,14 +116,15 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 variable (R : OldLine n → ℝ)
 local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
 local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
-local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "Bad" => exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 
@@ -131,19 +135,26 @@ local notation "LargeBad" => ({p : SphereFam×Pol | (p.1.val,p.2)∈Bad IdP})
 integer tail. Every disk in this range avoids the original exceptional
 set after a change fixing its own boundary. -/
 theorem original_deleted_ambient_extensions
-    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     DiskExtensions (n+5) SmallBadᶜ ∧ DiskExtensions (n+5) LargeBadᶜ := by
   have dim : n+5<Module.finrank ℝ (EnergyColumnSpace (Nrm x)) := by
-    rw [fourColumnNormal_dimension x inj]
+    rw [fourColumnNormal_dimension (n := n) (M := M) (f := f) x inj]
     omega
-  obtain ⟨small,large⟩ := ambient_energy_product_extensions (F := EnergyColumnSpace (Nrm x)) (P := Pol) R hR dim
-  obtain ⟨sremove,lremove,_,_⟩ := original_four_simplex_removals D raw z m ρ sf θ d ds δ C code ε x s c b R
+  obtain ⟨small,large⟩ := ambient_energy_product_extensions (F := EnergyColumnSpace (Nrm x)) (P := Pol) (d := n+5) R hR dim
+  have removals := original_four_simplex_removals (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
-  exact ⟨retained_disk_extensions small sremove (by omega),retained_disk_extensions large lremove (by omega)⟩
+  have smallRemoval : SimplexRemoval SmallBad (n+6) := removals.1
+  have largeRemoval : SimplexRemoval LargeBad (n+6) := removals.2.1
+  have cost : n+5 < n+6 := by omega
+  exact ⟨retained_disk_extensions (S := SmallBad) small smallRemoval cost,
+    retained_disk_extensions (S := LargeBad) large largeRemoval cost⟩
 
 /-- This is the original zero-polynomial map between complements of T. -/
 def deletedAmbientInclusion : TopCat.of SmallBadᶜ ⟶ TopCat.of LargeBadᶜ :=
@@ -153,20 +164,24 @@ def deletedAmbientInclusion : TopCat.of SmallBadᶜ ⟶ TopCat.of LargeBadᶜ :=
 In positive degrees the groups vanish in the library's singular homology
 functor. The displayed isomorphism is induced by the original inclusion. -/
 theorem original_deleted_ambient_homology
-    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     let S := TopCat.of SmallBadᶜ
     let L := TopCat.of LargeBadᶜ
-    let F := deletedAmbientInclusion D raw z m ρ sf θ d ds δ C code ε x s c R
+    let F : S ⟶ L := deletedAmbientInclusion (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
     ((differential S 0).range=(augment S).ker ∧ (differential L 0).range=(augment L).ker) ∧
       (∀ k,1≤k → k≤n+2 → IsZero ((TopCat.toSSet.obj S).homology IntObject k) ∧
         IsZero ((TopCat.toSSet.obj L).homology IntObject k)) ∧
       ∀ k,k+1<n+6 → IsIso (SSet.homologyMap (TopCat.toSSet.map F) IntObject k) := by
   intro S L F
-  obtain ⟨hs,hl⟩ := original_deleted_ambient_extensions D raw z m ρ sf θ d ds δ C code ε x s c b R
+  obtain ⟨hs,hl⟩ := original_deleted_ambient_extensions (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
   refine ⟨⟨augmentation_exact S hs (by omega),augmentation_exact L hl (by omega)⟩,?_,
     fun k hk => map_isIso_of_disk_extensions F hs hl k (by omega)⟩
@@ -175,6 +190,8 @@ theorem original_deleted_ambient_homology
   · exact ⟨singularHomology_zero_of_disks S hs k (by omega),singularHomology_zero_of_disks L hl k (by omega)⟩
 
 #print axioms original_deleted_ambient_extensions
+#print axioms deletedAmbientInclusion
 #print axioms original_deleted_ambient_homology
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+
