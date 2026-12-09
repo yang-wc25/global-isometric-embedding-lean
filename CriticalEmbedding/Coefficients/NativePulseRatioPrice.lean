@@ -42,7 +42,8 @@ private theorem speed_derivative_periodic {k : ℕ} (w : Fin k → ℝ) :
     funext z
     rcases z with ⟨v,t⟩
     change Real.sqrt (pulseWeightSquare (v+0,t+2*Real.pi))=Real.sqrt (pulseWeightSquare (v,t))
-    rw [add_zero,pulseWeightSquare_periodic v t]
+    rw [add_zero]
+    exact congrArg Real.sqrt (pulseWeightSquare_periodic v t)
   intro t
   have move := fderiv_comp_add_right (𝕜 := ℝ) (f := waveformSpeed (k := k)) (x := (w,t)) shift
   rw [same] at move
@@ -70,11 +71,14 @@ theorem waveformSpeed_uniform_derivative (k : ℕ) :
   have repr : t=a+(j:ℝ)*(2*Real.pi) := by rw [mul_comm (j:ℝ) (2*Real.pi)]; linarith only [hj]
   have equal := (speed_derivative_periodic w).int_mul j a
   have bounded : (w,a)∈box := by
-    refine ⟨?_,(Real.Angle.neg_pi_lt_toReal _).le,Real.Angle.toReal_le_pi _⟩
+    refine ⟨?_,(Real.Angle.neg_pi_lt_toReal (t : Real.Angle)).le,
+      Real.Angle.toReal_le_pi (t : Real.Angle)⟩
     rw [Metric.mem_closedBall,dist_zero_right]
     exact (pi_norm_le_iff_of_nonneg zero_le_one).mpr hw
   change ‖fderiv ℝ waveformSpeed (w,t)‖≤_
-  rw [repr,equal]
+  have shifted : fderiv ℝ waveformSpeed (w,t) = fderiv ℝ waveformSpeed (w,a) :=
+    (congrArg (fun q : ℝ => fderiv ℝ waveformSpeed (w,q)) repr).trans equal
+  rw [shifted]
   exact (hL ⟨(w,a),bounded,rfl⟩).trans (le_max_right _ _)
 
 section Material
@@ -147,9 +151,13 @@ theorem incomingPulseMark_ratio_price (data : Recipe M m k)
     rw [Prod.norm_def,max_le_iff]
     have base : 0≤J*‖v‖ := mul_nonneg jpos.le (norm_nonneg v)
     exact ⟨wv.trans (le_add_of_nonneg_right (mul_nonneg dpos base)),pvd.trans (le_add_of_nonneg_left base)⟩
-  rw [dpulse,chain]
   let reader := fderiv ℝ waveformSpeed (W u,t)
-  change s * ‖reader (fderiv ℝ W u v,d • fderiv ℝ ψ u v)‖≤_
+  have applied : fderiv ℝ (waveformSpeed ∘ z) u v =
+      reader (fderiv ℝ W u v,d • fderiv ℝ ψ u v) :=
+    congrArg (fun A : Model →L[ℝ] ℝ => A v) chain
+  rw [dpulse]
+  change s * ‖fderiv ℝ (waveformSpeed ∘ z) u v‖ ≤ _
+  rw [applied]
   calc
     _ ≤ s*(L*(J*‖v‖+d*(J*‖v‖))) := by
       apply mul_le_mul_of_nonneg_left _ spos
