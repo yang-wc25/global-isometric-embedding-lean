@@ -35,18 +35,24 @@ theorem reference_projection_estimate (g : Draft.Metric n M) (f P u : M → Amb)
   letI metricNorm (y : M) : NormedAddCommGroup (TangentSpace IM y) :=
     (g.toRiemannianMetric.toCore y).toNormedAddCommGroupOfTopology
       (g.toRiemannianMetric.continuousAt y) (g.toRiemannianMetric.isVonNBounded y)
+  letI metricInner (y : M) : InnerProductSpace ℝ (TangentSpace IM y) :=
+    .ofCoreOfTopology (g.toRiemannianMetric.toCore y)
+      (g.toRiemannianMetric.continuousAt y) (g.toRiemannianMetric.isVonNBounded y)
+  have metric_sq (v : TangentSpace IM x) : g.inner x v v = ‖v‖^2 := by
+    change inner ℝ v v = ‖v‖^2
+    exact real_inner_self_eq_norm_sq v
   let A := mvfderiv IM f x
   let B := mvfderiv IM P x
   let C := mvfderiv IM u x
   have exactNorm (v : TangentSpace IM x) : ‖A v‖=‖v‖ := by
     have e := congrArg (fun q : Draft.Form n M => q x v v) hf.2.2
-    change inner ℝ (A v) (A v)=inner ℝ v v at e
-    rw [real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq] at e
+    change inner ℝ (A v) (A v)=g.inner x v v at e
+    rw [real_inner_self_eq_norm_sq,metric_sq v] at e
     exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp e
   have lift {e : ℝ} (positive : 0≤e) (v : TangentSpace IM x) (y : Amb)
       (small : ‖y‖^2≤e^2*g.inner x v v) : ‖y‖≤e*‖v‖ := by
     apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg positive (norm_nonneg _))).mp
-    rw [mul_pow,←real_inner_self_eq_norm_sq v]
+    rw [mul_pow,←metric_sq v]
     exact small
   have dB (v : TangentSpace IM x) : ‖B v-A v‖≤a*‖v‖ := lift ha v _ (p x v)
   have dC (v : TangentSpace IM x) : ‖C v-A v‖≤b*‖v‖ := lift hb v _ (h x v)
@@ -61,7 +67,8 @@ theorem reference_projection_estimate (g : Draft.Metric n M) (f P u : M → Amb)
     have t := norm_sub_le_norm_sub_add_norm_sub (B v) (A v) (C v)
     rw [norm_sub_rev (A v) (C v)] at t
     exact t.trans ((add_le_add (dB v) (dC v)).trans_eq (add_mul _ _ _).symm))
-  have gap := frame_normal_projection_gap B C (1/2) (1/2) (by norm_num) (by norm_num)
+  have gap := frame_normal_projection_gap (E := TangentSpace IM x) (F := Amb)
+    B C (1/2) (1/2) (by norm_num) (by norm_num)
     (lower B ca dB) (lower C cb dC)
   change ‖(LinearMap.range C.toLinearMap)ᗮ.starProjection-(LinearMap.range B.toLinearMap)ᗮ.starProjection‖≤_
   calc
