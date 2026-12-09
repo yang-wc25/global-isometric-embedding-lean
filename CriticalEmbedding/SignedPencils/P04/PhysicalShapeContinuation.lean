@@ -302,11 +302,14 @@ theorem exists_uniform_metricKernelProjection_joint_jet_bound
       (regular.comp contDiffOn_fst (fun _ hz => hz.1)) contDiffOn_snd
       (fun z hz => positive z.1 hz.1) (fun _ hz => hz.2)
   have each (k : ℕ) : ∃ b : ℝ, ∀ z ∈ H ×ˢ K, ‖iteratedFDeriv ℝ k proj z‖ ≤ b := by
-    apply (hH.prod hK).exists_bound_of_continuousOn
-    intro z hz
-    have hz' : z ∈ U ×ˢ rows := ⟨inside hz.1, onto z.2 hz.2⟩
-    exact ((smooth.contDiffAt ((hU.prod openRows).mem_nhds hz')).continuousAt_iteratedFDeriv
-      (by simp)).continuousWithinAt
+    have hc : ContinuousOn (iteratedFDeriv ℝ k proj) (H ×ˢ K) := by
+      intro z hz
+      have hz' : z ∈ U ×ˢ rows := ⟨inside hz.1, onto z.2 hz.2⟩
+      exact ((smooth.contDiffAt ((hU.prod openRows).mem_nhds hz')).continuousAt_iteratedFDeriv
+        (by simp)).continuousWithinAt
+    obtain ⟨b, hb⟩ := (hH.prod hK).bddAbove_image
+      (f := fun z => ‖iteratedFDeriv ℝ k proj z‖) hc.norm
+    exact ⟨b, fun z hz => hb ⟨z, hz, rfl⟩⟩
   choose b hb using each
   obtain ⟨p, hp⟩ := (Set.finite_range (fun i : Fin (r+1) => b i.val)).bddAbove
   refine ⟨max 1 p, zero_lt_one.trans_le (le_max_left _ _), ?_⟩
