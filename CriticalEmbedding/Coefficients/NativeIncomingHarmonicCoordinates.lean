@@ -115,9 +115,9 @@ private theorem coordinate_paid {J d : ℕ} {r : Installation.FiniteInstallation
 recipe the four true fields and all their Euclidean coordinates use
 this price at every admissible pulse width, even when the carrying
 state and the responding map vary. -/
-theorem elected_incoming_harmonic_coordinates {ι : Type*} [Finite ι] (k J : ℕ)
-    (e : ι → OpenPartialHomeomorph M Model) (he : ∀ l,e l∈IsManifold.maximalAtlas IM ∞ M)
-    (Kpar : Set Raw) (hpar : IsCompact Kpar) (K U : ι → Set Model)
+theorem elected_incoming_harmonic_coordinates {«ι» : Type*} [Finite «ι»] (k J : ℕ)
+    (e : «ι» → OpenPartialHomeomorph M Model) (he : ∀ l,e l∈IsManifold.maximalAtlas IM ∞ M)
+    (Kpar : Set Raw) (hpar : IsCompact Kpar) (K U : «ι» → Set Model)
     (compact : ∀ l, IsCompact (K l)) (opened : ∀ l, IsOpen (U l)) (seen : ∀ l, K l⊆U l)
     (chart : ∀ l,U l⊆(e l).target) (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ) :
     ∃ Q > (0:ℝ), ∀ weight : Fin k → M → ℝ,
@@ -126,7 +126,7 @@ theorem elected_incoming_harmonic_coordinates {ι : Type*} [Finite ι] (k J : �
       ∀ {N m' : ℕ} (data : Recipe M m' k),data.weight=weight → data.pulsePhase=φ →
       ∀ (cols : InitialColumns M N m' k) (F : M → CriticalEmbedding.E N) (prior : State M N)
         (valid : cols.Valid (n := n) data F) (carry : Carries (n := n) F prior),
-      ∀ q∈Kpar,∀ (l : ι) (V S : Set Model),IsOpen V → V⊆U l → S⊆V∩K l →
+      ∀ q∈Kpar,∀ (l : «ι») (V S : Set Model),IsOpen V → V⊆U l → S⊆V∩K l →
       let p := incomingPulseMark data cols F prior valid carry rp
       let table := T q (fun x => physicalPulseCoordinate (materialPulseInterval k).2.1 (p x))
       ∀ (j : OldLine n) (tag : Bool × Fin 2),
@@ -138,8 +138,8 @@ theorem elected_incoming_harmonic_coordinates {ι : Type*} [Finite ι] (k J : �
     seed ord radius B spray k J e he Kpar hpar K U compact opened seen chart φ hφ
   refine ⟨Q,pos,?_⟩
   intro weight reg bound
-  let w (l : ι) (y : Model) (i : Fin k) := weight i ((e l).symm y)
-  have ws (l : ι) : ContDiffOn ℝ ∞ (w l) (U l) := by
+  let w (l : «ι») (y : Model) (i : Fin k) := weight i ((e l).symm y)
+  have ws (l : «ι») : ContDiffOn ℝ ∞ (w l) (U l) := by
     apply contDiffOn_pi.mpr
     intro i
     exact ((reg i).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas (he l))).contDiffOn.mono (chart l)
