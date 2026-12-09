@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeSphereFillings
+import CriticalEmbedding.Coefficients.NativeSmallPathOpen
 
 /-! # Material section of genuine small-to-enlarged paths
 

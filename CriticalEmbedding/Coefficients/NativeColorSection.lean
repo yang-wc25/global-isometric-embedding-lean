@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeColorCores
+import CriticalEmbedding.Coefficients.NativeColorRefinement
 
 /-! # Evaluation of the material section on the closed pulse slab
 

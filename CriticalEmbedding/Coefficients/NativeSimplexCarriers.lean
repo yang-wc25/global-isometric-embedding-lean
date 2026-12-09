@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeColorRefinement
+import CriticalEmbedding.Coefficients.CompactProjectiveRoots
 
 /-! # Compatible simplices over intersecting material cores
 

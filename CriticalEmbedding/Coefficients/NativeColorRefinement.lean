@@ -1,7 +1,8 @@
-import CriticalEmbedding.Coefficients.NativeSmallPathOpen
+import CriticalEmbedding.Coefficients.CompactProjectiveRoots
 import CriticalEmbedding.Coefficients.Continuation.CommonElection
 import CriticalEmbedding.Coefficients.ColoredSiteElection
 import Mathlib.Topology.Order.Lattice
+import Mathlib.Topology.Order.ProjIcc
 
 /-! # Cover multiplicity on the actual slow material slab
 
@@ -300,11 +301,11 @@ theorem material_slab_colored_weights (ord : lo≤hi) (U : Fin p → Set Slo)
         ∀ y s t,0<W s y → 0<W t y → upperSiteColor s=upperSiteColor t → s=t := by
   classical
   let K : Set Full := (univ : Set M) ×ˢ Icc lo hi
-  let ret (x : Full) : Slo := (x.1,SmallEndpoint.clampPulse ord x.2)
+  let ret (x : Full) : Slo := (x.1,Set.projIcc lo hi ord x.2)
   let emb (y : Slo) : Full := (y.1,y.2.val)
-  have cr : Continuous ret := continuous_fst.prodMk ((SmallEndpoint.clampPulse_continuous ord).comp continuous_snd)
+  have cr : Continuous ret := continuous_fst.prodMk ((continuous_projIcc (h := ord)).comp continuous_snd)
   have ce : Continuous emb := continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
-  have fix (y : Slo) : ret (emb y)=y := Prod.ext rfl (SmallEndpoint.clampPulse_on ord y.2)
+  have fix (y : Slo) : ret (emb y)=y := Prod.ext rfl (Set.projIcc_val ord y.2)
   have mem (y : Slo) : emb y∈K := ⟨mem_univ _,y.2.property⟩
   let V (i : Fin p) := ret ⁻¹' U i
   have all : K ⊆ ⋃ i,V i := fun x _ => mem_iUnion.mpr (cover (ret x))
