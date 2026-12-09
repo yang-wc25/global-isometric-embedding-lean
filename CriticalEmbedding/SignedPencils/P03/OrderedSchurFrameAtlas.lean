@@ -19,7 +19,7 @@ variable {X K H : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ 
   [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
   [AddCommGroup H] [Module ℝ H] [FiniteDimensional ℝ H]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance orderedSchurFrameAtlasWAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 section ChangeFrame
 
@@ -61,7 +61,14 @@ theorem framedSchurNormal_reindex_onto :
       Function.Surjective (framedSchurNormal W P T v) := by
   let l := reindexFrameLeft W e T v
   let r := reindexFrameRight W e T v
-  let f := l.arrowCongr (r.arrowCongr (LinearEquiv.refl ℝ ℝ))
+  let f : ((framedSchurForm W T v).ker →ₗ[ℝ] (framedSchurForm W T v).flip.ker →ₗ[ℝ] ℝ) ≃ₗ[ℝ]
+      ((framedSchurForm W (newFrame W e T) v).ker →ₗ[ℝ] (framedSchurForm W (newFrame W e T) v).flip.ker →ₗ[ℝ] ℝ) :=
+    { toFun := fun φ => (LinearMap.lcomp ℝ ℝ r.symm.toLinearMap).comp (φ.comp l.symm.toLinearMap)
+      invFun := fun ψ => (LinearMap.lcomp ℝ ℝ r.toLinearMap).comp (ψ.comp l.toLinearMap)
+      left_inv := fun φ => by ext a b; simp
+      right_inv := fun ψ => by ext a b; simp
+      map_add' := fun _ _ => by ext a b; simp
+      map_smul' := fun _ _ => by ext a b; simp }
   have hf (p : P) : f (framedSchurNormal W P T v p) = framedSchurNormal W P (newFrame W e T) v p := by
     ext a b
     rfl
@@ -130,6 +137,7 @@ variable {G r : ℕ}
   (hW : finrank ℝ W = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
   (J : ℕ) (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (schurDoubleStressKernel W v w) ≤ J)
 
+set_option maxHeartbeats 800000 in
 include hsym hW hn hdouble in
 /-- Recenter the true incidence charts at any injective ordered frame
 by using the canonical quotient of the material row space by its
@@ -201,7 +209,7 @@ include hsym hW hn hdouble in
 set of any fixed corank, with the identical ordered-frame parameter
 space for every choice of reference materials and directions. -/
 theorem orderedSchurFailure_global_charts :
-    ∃ (I : Type _) (_ : Countable I) (m : I → ℕ) (U : ∀ i, Set (Fin (m i) → ℝ))
+    ∃ (I : Type) (_ : Countable I) (m : I → ℕ) (U : ∀ i, Set (Fin (m i) → ℝ))
       (γ : ∀ i, (Fin (m i) → ℝ) → OrderedFrameTupleSpace W K G),
       (∀ i, IsOpen (U i) ∧ ContDiffOn ℝ ∞ (γ i) (U i) ∧
         m i + G*(finrank ℝ P-(J+G*r+1)) ≤ finrank ℝ (K →ₗ[ℝ] W) + G*finrank ℝ X) ∧
@@ -225,13 +233,14 @@ theorem orderedSchurFailure_global_charts :
     fun i => γ i.1.val i.2,fun i => hγ i.1.val i.2,?_⟩
   intro x hx
   let b : B := ⟨x,hx⟩
+  have hxb : frameTupleCoordinates W (frame b) (axis b) = x := hb b
   have hcov : x ∈ ⋃ i ∈ T, A i := by
     rw [hunion]
-    exact mem_iUnion.mpr ⟨b,hb b ▸ hc b⟩
+    exact mem_iUnion.mpr ⟨b, hxb ▸ hc b⟩
   obtain ⟨a,ha⟩ := mem_iUnion.mp hcov
   obtain ⟨haT,hxa⟩ := mem_iUnion.mp ha
   obtain ⟨i,hi⟩ := mem_iUnion.mp
-    (hcover a (frame b) (axis b) ((hb b).symm ▸ hxa) b.property)
+    (hcover a (frame b) (axis b) (hxb.symm ▸ hxa) b.property)
   obtain ⟨z,hz,he⟩ := hi
   exact mem_iUnion.mpr ⟨⟨⟨a,haT⟩,i⟩,z,hz,he.trans (hb b)⟩
 
