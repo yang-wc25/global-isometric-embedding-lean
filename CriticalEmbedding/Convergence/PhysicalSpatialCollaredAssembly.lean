@@ -213,6 +213,63 @@ structure CollaredSpatialStageSources where
 local notation "src" => CollaredSpatialStageSources (q := q) R A site ν δ source center radius param target window
   intensity other oldWave j β u r m inverse cost haloPrice overlapLoss atom freq primary tag owner owners gridOrigin mesh latticeIndex unique halo
   P kernels det H₀ Q₀ o b box
+
+/-- For the fourth weight the continuum is the zero Fourier coefficient of the
+two actual returns and the primary. Sampling this tensor supplies the full
+mean remainder on the same chart. -/
+def CollaredSpatialStageSources.of_fourth_tensor_sampling
+    (first : centers Uᴾ Uᴾ 0) (meanFirst : mean Uᴾ Uᴾ 0)
+    (second : ∀ s : stage 0 Uᴾ Uᴾ, receipt s → centers (s.output j β u) Uᴾ 1)
+    (third : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
+      centers (s.output j β u) (t.output j β u) 2)
+    (sample : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
+      let H := mixedFourthZeroTensor Lᴾ Uᴾ (s.output j β u) (t.output j β u)
+      let grade := quarticFeedbackBase m d₁ 2
+      ∃ (count : ℕ) (means : Fin count → QuarticMeanField n M) (value : ι → X → ℝ)
+        (error : ι → X → ℕ → ℝ),
+        (∀ a z, z ∈ (Lᴾ).obs a →
+          meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ (((Lᴾ).chart a).symm : X → M))
+            z grade (Lᴾ).δ ≤ value a z) ∧
+        (∀ a z, z ∈ (Lᴾ).obs a → (Real.sqrt site.amplitude)^4 * value a z ≤
+          ((raw₁).meanMovement 2 : ℝ) * (site.amplitude^(((3:ℝ)+1)/2-1/40)*(Lᴾ).δ^(-3*(3:ℝ)/2))) ∧
+        (∀ a z, z ∈ (Lᴾ).obs a → ∀ k ≤ grade, (Real.sqrt site.amplitude)^4 * error a z k ≤
+          ((raw₁).meanError 2 : ℝ)*site.amplitude^(2+1/8:ℝ)) ∧
+        ∀ a z, z ∈ (Lᴾ).obs a → ∀ k ≤ grade, ∀ v w : X,
+          ∃ (O : Set X) (read : Fin count → X → X → X → ℝ), IsOpen O ∧ z ∈ O ∧
+            (∀ l, NormalMeanReading (Lᴾ).G ((Lᴾ).chart a) (Lᴾ).slope (means l) O (read l)) ∧
+            Nonempty (QuarticComponentJet (fun y ↦
+              chartBilinCoefficient ((Lᴾ).chart a) H.val v w y - ∑ l,read l v w y)
+              z k (Lᴾ).δ (error a z k * (‖v‖*‖w‖)))) : src where
+  first := first
+  meanFirst := meanFirst
+  second := second
+  third := third
+  meanThird := by
+    intro s t hs ht
+    obtain ⟨count,means,value,error,movement,position,comparison,sampled⟩ := sample s t hs ht
+    refine ⟨⟨count,means,value,error,movement,?_,position,comparison,?_⟩⟩
+    · intro a z hz k hk v w
+      obtain ⟨O,read,openO,here,normal,err⟩ := sampled a z hz k hk v w
+      let H := mixedFourthZeroTensor Lᴾ Uᴾ (s.output j β u) (t.output j β u)
+      let continuum := chartBilinCoefficient ((Lᴾ).chart a) H.val v w
+      let rem := fun y ↦ (mixedChartLift Lᴾ Uᴾ (s.output j β u) (t.output j β u) 2).formalMean
+        a ((Lᴾ).chart a) v w y - continuum y
+      have eq : EqOn rem (0 : X → ℝ) ((Lᴾ).chart a).target := fun y hy ↦
+        sub_eq_zero.mpr (mixed_fourth_zero_tensor_mean site phases₁ waves₁ Uᴾ
+          (s.output j β u) (t.output j β u) a y v w hy).symm
+      have target : z ∈ ((Lᴾ).chart a).target :=
+        nativeOuterCutoff_support_in_chart ((Lᴾ).atlas.supportCutoff a) ((Lᴾ).center a) (Lᴾ).scale hz
+      refine ⟨O,read,continuum,0,error a z k * (‖v‖*‖w‖),openO,here,
+        fun l _ ↦ normal l,(zero_add _).le,?_,err⟩
+      refine ⟨⟨((Lᴾ).chart a).target,((Lᴾ).chart a).open_target,target,?_,?_⟩⟩
+      · exact (show ContDiffOn ℝ k (0 : X → ℝ) ((Lᴾ).chart a).target from contDiffOn_const).congr eq z target
+      · rw [eq.iteratedFDerivWithin (𝕜 := ℝ) k target,iteratedFDerivWithin_zero,norm_zero,mul_zero]
+    · intro l hl
+      have bad := congrArg Fin.val hl
+      change l.val = 2 at bad
+      have bound := l.isLt
+      omega
+
 local notation "tr₀" => (fun s : Fin 3 ↦ P.phaseOrderPrice (ord s))
 
 /-- Convert raw center observations into a material stage on this

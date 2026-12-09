@@ -620,7 +620,8 @@ theorem absoluteEndpoint_finiteEntrance {n : ℕ} (hn : absoluteEndpointThreshol
     have order : g₂.inner x v v ≤ g.inner x v v := by
       rw [second,first]
       linarith [mul_nonneg (sq_nonneg δ) gramNonneg,mul_nonneg (sq_nonneg t) gramNonneg]
-    have err := error x v
+    have err := (error x v).trans
+      (mul_le_mul_of_nonneg_left order (mul_nonneg hη.le (sq_nonneg μ)))
     rw [one_pow,one_mul,gramP x v,second x v v,first x v v] at err
     change |(g.inner x v v - inducedMetric (I := 𝓘(ℝ,E n)) (L ∘ G) x v v) / μ^2| ≤ η*g.inner x v v
     rw [inducedMetric_linear_isometry L (smoothG.mdifferentiableAt (by simp))]
@@ -629,8 +630,7 @@ theorem absoluteEndpoint_finiteEntrance {n : ℕ} (hn : absoluteEndpointThreshol
     rw [abs_div,abs_of_pos (sq_pos_of_pos hμ)]
     apply (div_le_iff₀ (sq_pos_of_pos hμ)).mpr
     rw [abs_le] at err ⊢
-    have paid := mul_le_mul_of_nonneg_left order (mul_nonneg hη.le (sq_nonneg μ))
-    constructor <;> linarith only [err.1,err.2,paid]
+    constructor <;> linarith only [err.1,err.2]
   · have same : R ∘ (L ∘ G) = graphHeight k k ∘ G := funext fun x ↦ read (G x)
     rw [same]
     exact (heightMargins_referenceGraph Q margins hδ).1

@@ -134,6 +134,57 @@ theorem primaryGaussianProjection_metric (S : FixedGaussianSite n M) (F : M → 
     (fderiv_chart_repr_apply _ S.chart S.maximal hx (smooth.contMDiffAt.mdifferentiableAt (by simp)) a).symm
   rw [vr u,vr v,vf u,vf v]
 
+/-- Transfer the jet of the combined metric variation on the placed
+position. The physical linear strain is divided by the original slope. -/
+theorem primaryGaussianProjection_jet_of_variation (S : FixedGaussianSite n M) (F : M → Y)
+    (smooth : ContMDiff IM IY ∞ F) (σ : ℝ) (V : X → Y) (u v : X) {m : ℕ} {δ : Pos}
+    {Ω Z : Set X} (op : IsOpen Ω) (seen : Z ⊆ Ω) (target : Ω ⊆ S.chart.target)
+    (placed : EqOn S.localReal V Ω) {C : ℝ}
+    (jet : ForcingJet m δ Ω Z (fun x ↦ incrementsCoordinateMetricVariation
+      (F ∘ (S.chart.symm : X → M)) V x u v) C) :
+    ForcingJet m δ Ω Z (S.sourceProjection F σ u v) (|σ⁻¹|*C) := by
+  apply ForcingJet.congr op seen (ForcingJet.scale op seen σ⁻¹ jet)
+  intro x hx
+  let G := F ∘ (S.chart.symm : X → M)
+  have hG : DifferentiableAt ℝ G x :=
+    (((smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas S.maximal)).contDiffOn x
+      (target hx)).contDiffAt (S.chart.open_target.mem_nhds (target hx))).differentiableAt (by simp)
+  have same := placed.eventuallyEq_of_mem (op.mem_nhds hx)
+  have hS := S.local_smooth.1.differentiable (by simp) x
+  have hV := hS.congr_of_eventuallyEq same.symm
+  have h := (increments_inducedMetric_hasDerivAt G S.localReal x u v hG hS).deriv
+  have h' := (increments_inducedMetric_hasDerivAt G V x u v hG hV).deriv
+  change incrementsCoordinateMetricVariation G S.localReal x u v = _ at h
+  change incrementsCoordinateMetricVariation G V x u v = _ at h'
+  rw [primaryGaussianProjection_metric S F smooth σ x u v (target hx)]
+  change σ⁻¹ * incrementsCoordinateMetricVariation G S.localReal x u v =
+    σ⁻¹ * incrementsCoordinateMetricVariation G V x u v
+  rw [h, h', same.fderiv_eq]
+
+/-- Normalize the combined source after its native variation has paid
+the squared wavelength scale and the Taylor gain. The price applies to
+the chosen angular node at every point of its footprint. -/
+theorem normalized_primary_projection_of_variation (S : FixedGaussianSite n M) (F : M → Y)
+    (smooth : ContMDiff IM IY ∞ F) (σ : ℝ) (nz : σ ≠ 0) (V : X → Y) (u v : X)
+    (steps : ℕ) (buffer : Pos) {m : ℕ} {δ : Pos} {Ω : Set X} (op : IsOpen Ω)
+    (seen : S.footprint ⊆ Ω) (target : Ω ⊆ S.chart.target) (placed : EqOn S.localReal V Ω)
+    {C E₀ : ℝ} (jet : ForcingJet m δ Ω S.footprint (fun x ↦ incrementsCoordinateMetricVariation
+      (F ∘ (S.chart.symm : X → M)) V x u v) C) :
+    let gain := (S.width : ℝ)^2 * ((S.width : ℝ)/buffer)^steps
+    C ≤ |σ|*gain*E₀ →
+    let row := gain⁻¹ • S.sourceProjection F σ u v
+    S.sourceProjection F σ u v = gain • row ∧ ForcingJet m δ Ω S.footprint row E₀ := by
+  intro gain paid row
+  have pos : 0 < gain := mul_pos (pow_pos S.width.property _) (pow_pos (div_pos S.width.property buffer.property) _)
+  have sourced := primaryGaussianProjection_jet_of_variation S F smooth σ V u v op seen target placed jet
+  refine ⟨?_, (ForcingJet.scale op seen gain⁻¹ sourced).increase ?_⟩
+  · simp [row, smul_smul, pos.ne']
+  · simp only [abs_inv, abs_of_pos pos]
+    calc
+      gain⁻¹ * (|σ|⁻¹ * C) ≤ gain⁻¹ * (|σ|⁻¹ * (|σ|*gain*E₀)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left paid (by positivity)) (inv_nonneg.mpr pos.le)
+      _ = E₀ := by field_simp [pos.ne', (abs_pos.mpr nz).ne'] <;> ring
+
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
       (p:ℂ)+Complex.I*(q:ℂ)+Complex.I*((g:ℂ)+Complex.I*(h:ℂ))) :
