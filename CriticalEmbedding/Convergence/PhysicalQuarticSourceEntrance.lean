@@ -310,7 +310,7 @@ variable {«W» : CriticalEmbedding.E n → Type*}
 variable {q J m : ℕ}
 variable {T : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»} {data : SlowDebit.FourPartData Ord Res Ax Mode Site (CriticalEmbedding.E n)}
 variable {S₀ : FourPartEntryMaterial (W := «W») T data} {hist : HistoryPrices} {shapeHist : ShapePrices}
-variable {C a anchorFee error oldWidth : ℝ} {F : ℕ → M → CriticalEmbedding.E (criticalDim n)} {«D» : ℕ → Debit} {slope : ℕ → ℝ}
+variable {C a anchorFee error oldWidth : ℝ} {F : ℕ → M → CriticalEmbedding.E (criticalDim n)} {«D» : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M} {slope : ℕ → ℝ}
 variable {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {c z : CriticalEmbedding.E n} {s : Scale}
 local notation "Q" => E q
 
@@ -925,6 +925,7 @@ history. All row and inverse prices are chosen before its common amplitude and
 last chart. Numerical bounds on the material apply on the translated patch
 covered by that receipt. The inherited error, slope and terminal width ratio
 are retained in the output. -/
+set_option maxHeartbeats 4000000 in
 private theorem exists_uniformLastWave_sourceRowGeometry_of_prices (A : BufferedScalarAtlas «ι» n M) (g : Mt)
     (J N grade m : ℕ) (hN : 1 ≤ N) (hNJ : N ≤ J)
     (L γ : ℝ) (hγ : 0 < γ) (history : Labels → HistoryPrices) (sh : Labels → ShapePrices)
