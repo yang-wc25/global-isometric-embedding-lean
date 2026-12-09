@@ -64,6 +64,15 @@ private theorem h1_coordinate_c1_limit {X V : Type*}
           (𝓝 (fderiv ℝ (a 0) z + ∑' j, dw j z)))
 
 
+section HOneRiemannianNorm
+
+/-- The limit estimates use the fiber norm of the prescribed metric. -/
+local instance (priority := 2000) h1RiemannianTangentNorm
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [h : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _)] (x : M) :
+    NormedAddCommGroup (TangentSpace 𝓘(ℝ,E n) x) := fast_instance%
+  (h.g.toCore x).toNormedAddCommGroupOfTopology (h.g.continuousAt x) (h.g.isVonNBounded x)
+
 section HOneFirstDerivativeLimit
 
 local notation "HOneI" k:arg => 𝓘(ℝ, E k)
@@ -466,6 +475,8 @@ theorem exists_c1_reference_of_horizontalStart [T2Space M] [CompactSpace M]
 
 end HOneRepair
 
+end HOneRiemannianNorm
+
 
 section NormalZeroParity
 
@@ -802,7 +813,7 @@ variable {n : ℕ} {M W : Type*}
 
 local notation "IM" => 𝓘(ℝ, E n)
 local notation "IW" => 𝓘(ℝ, E 1)
-local notation "IT" => (𝓘(ℝ, ℝ)).prod IM
+local notation "IT" => ModelWithCorners.prod 𝓘(ℝ,ℝ) 𝓘(ℝ,E n)
 
 /-- Orient a tangent vector to the homotopy's regular zero curve using the actual
 immersion derivative and the actual derivative of the homotopy. -/
@@ -826,7 +837,7 @@ theorem normalHomotopyOrientation_sign_scale (f : M → E (2*n)) (G : ℝ × M �
   let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
     (tangentSpaceCastModel IM (j w).2).symm.toLinearEquiv
   have hk : mfderiv IW IT j w v ∈ (mvfderiv IT G (j w)).toLinearMap.ker :=
-    (hj w).2.le ⟨v,rfl⟩
+    by rw [← (hj w).2]; exact ⟨v,rfl⟩
   have hne : mfderiv IW IT j w v ≠ 0 := fun h ↦ hv ((hj w).1 (h.trans (map_zero _).symm))
   have h := NewBatch10.relativeKernelOrientation_properties b _ _ _ (hr w) hk hne
   refine ⟨h.1,fun a ↦ ?_⟩
@@ -861,7 +872,7 @@ theorem continuousOn_normalHomotopyOrientation (f : M → E (2*n)) (G : ℝ × M
   intro p hp
   let e := trivializationAt (E n) (TangentSpace IM) (m p)
   let U := m ⁻¹' e.baseSet
-  have hpU : p ∈ U := FiberBundle.mem_baseSet_trivializationAt' _
+  have hpU : p ∈ U := FiberBundle.mem_baseSet_trivializationAt (E n) (TangentSpace IM) (m p)
   have hU : IsOpen U := e.open_baseSet.preimage hm
   apply (continuousWithinAt_inter (s := S) (t := U) (hU.mem_nhds hpU)).mp
   suffices hloc : ContinuousOn (normalHomotopyOrientation f G j) (S ∩ U) from hloc p ⟨hp,hpU⟩
@@ -962,7 +973,8 @@ theorem normalHomotopyOrientation_at_collar (f s : M → E (2*n)) (G : ℝ × M 
   have hL (z : ℝ × TangentSpace IM (j w).2) : L z = B z.2 := by
     change mvfderiv IT G (j w) z = mvfderiv IM s (j w).2 z.2
     have heq : mvfderiv IT G (j w) = mvfderiv IT (s ∘ Prod.snd) (j w) := by
-      ext u
+      apply ContinuousLinearMap.ext
+      intro u
       exact congrArg
         (fun H : TangentSpace IT (j w) →L[ℝ] TangentSpace 𝓘(ℝ,E (2*n)) (G (j w)) ↦
           (NormedSpace.fromTangentSpace (𝕜 := ℝ) (G (j w))) (H u))
@@ -1039,11 +1051,11 @@ theorem normalEulerNumberOn_eq_of_transverse_normal_sections [T2Space M] [Compac
     s₀ s₁ hs₀ hs₁ hν₀ hν₁ hr₀ hr₁
   let S (t : ℝ) (x : M) : ν x := ⟨G (t,x),hν t x⟩
   let σ (q : ℝ × M) : TotalSpace K ν := TotalSpace.mk' K q.2 (S q.1 q.2)
-  have hσ : ContMDiff IT (IM.prod 𝓘(ℝ,K)) ∞ σ :=
+  have hσ : ContMDiff IT (ModelWithCorners.prod IM 𝓘(ℝ,K)) ∞ σ :=
     contMDiff_normalLift_of_contMDiff (n := n) (J := IT) f hf hi Prod.snd contMDiff_snd
       G hG (fun q ↦ hν q.1 q.2)
   have htInc := contMDiff_normalTotalInclusion (n := n) f hf hi
-  have hinc : ContMDiff (IM.prod 𝓘(ℝ,K)) 𝓘(ℝ,Y) ∞ (fun z : TotalSpace K ν ↦ (z.2 : Y)) :=
+  have hinc : ContMDiff (ModelWithCorners.prod IM 𝓘(ℝ,K)) 𝓘(ℝ,Y) ∞ (fun z : TotalSpace K ν ↦ (z.2 : Y)) :=
     fun z ↦ (Bundle.contMDiffAt_totalSpace.mp (htInc z)).2
   have hrS (t : ℝ) (x : M) (hz : S t x = 0)
       (e : Trivialization K (TotalSpace.proj : TotalSpace K ν → M))
@@ -1215,8 +1227,8 @@ theorem normalZeroIndex_matching_of_zero_Euler (f s : M → E (2*n))
       _ = _ := by simp
   rw [hP,hN] at hsplit
   have hcard : P.card = N.card := by omega
-  exact ⟨(Equiv.setCongr (Set.ext hp)).symm.trans
-    ((Finset.equivOfCardEq hcard).trans (Equiv.setCongr (Set.ext hn)))⟩
+  exact ⟨(Set.equivOfEq (Set.ext hp)).symm.trans
+    ((Finset.equivOfCardEq hcard).trans (Set.equivOfEq (Set.ext hn)))⟩
 
 end NormalHomotopyOrientation
 
@@ -1282,7 +1294,8 @@ theorem exists_stable_normal_opposite_pair_of_even (hn : Even n)
     hN hS hNP hSP hunit hperp hfin y hsy Set.univ Filter.univ_mem
   obtain ⟨hfax,hgsx⟩ := hgerm x hx hxy
   have hdx : mvfderiv IM G x=mvfderiv IM S x := by
-    ext v
+    apply ContinuousLinearMap.ext
+    intro v
     exact congrArg (fun «D» : TangentSpace IM x →L[ℝ] TangentSpace 𝓘(ℝ,Y) (G x) ↦
       NormedSpace.fromTangentSpace (𝕜 := ℝ) (G x) («D» v)) (hgsx.mfderiv_eq (I := IM) (I' := 𝓘(ℝ,Y)))
   have hix : stableNormalZeroDet b G F x=stableNormalZeroDet b S N x := by
@@ -1350,11 +1363,10 @@ private theorem zero_count_removing_two {F : Type*} [Zero F] (S H : M → F)
     by_cases hp' : p=y
     · subst p
       simp [B,hyD,hy]
-    simp [B,A,heq,hp,hp']
+    simp [B,A,heq,hp,hp'] <;> tauto
   change B.ncard = A.ncard+2
   rw [hBA,Set.ncard_insert_of_notMem (by simpa [hne] using ax) (ha.insert y),
-    Set.ncard_insert_of_notMem ay ha]
-  omega
+    Set.ncard_insert_of_notMem ay ha] <;> omega
 
 /-- From even counts of the original regular zeros on each component, obtain
 two actual everywhere independent normal columns. Each induction step uses
@@ -1374,7 +1386,8 @@ theorem exists_nowhere_zero_residual_section_of_even_normal_counts (hn : 2<n) (h
   let Goal := ∃ F G : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ F ∧ ContMDiff IM 𝓘(ℝ,Y) ∞ G ∧
     ∀ z, F z ∈ normalSpace (I := IM) b z ∧ ‖F z‖=1 ∧ G z∈residualNormalSpace b F z ∧ G z≠0
   have der {F G : M → Y} {z : M} (h : F =ᶠ[𝓝 z] G) : mvfderiv IM F z=mvfderiv IM G z := by
-    ext v
+    apply ContinuousLinearMap.ext
+    intro v
     exact congrArg (fun «D» : TangentSpace IM z →L[ℝ] TangentSpace 𝓘(ℝ,Y) (F z) ↦
       NormedSpace.fromTangentSpace (𝕜 := ℝ) (F z) («D» v)) (h.mfderiv_eq (I := IM) (I' := 𝓘(ℝ,Y)))
   have solve (k : ℕ) : ∀ S N : M → Y, ContMDiff IM 𝓘(ℝ,Y) ∞ N →
@@ -1570,7 +1583,7 @@ theorem exists_nowhere_zero_residual_of_signed_component_sums (hn : 2 < n)
         rw [stableNormalZeroDet_of_eventuallyEq b N (germs x hx),
           stableNormalZeroDet_of_eventuallyEq b N (germs y hy)]
         exact opposite x y (orig x hx) (orig y hy) hyx
-      obtain ⟨g,hg,hm',zg,near⟩ := cancel_residual_normal_zero_pair hn b s N hb hi hN hν hu smooth mem regular
+      obtain ⟨g,hg,hm',zg,germ⟩ := cancel_residual_normal_zero_pair hn b s N hb hi hN hν hu smooth mem regular
         fin ((zeros x).mpr hx) ((zeros y).mpr hy) hne hc hops
       have count : W.card < k := by
         change ((Z.erase x).erase y).card < _
@@ -1585,13 +1598,13 @@ theorem exists_nowhere_zero_residual_of_signed_component_sums (hn : 2 < n)
       apply ih W.card count W rfl (fun z hz => orig z (sub z hz))
         (component_sums_after_pair hx hy hne hc hyx sums) g hg hm'
       · intro z hz
-        rw [normal_section_jet_of_eventuallyEq (near z hz)]
+        rw [normal_section_jet_of_eventuallyEq (germ z hz)]
         exact regular z ((zg z).mp hz).1
       · exact newRead
       · intro z hz
-        exact (near z ((newRead z).mpr hz)).trans (germs z (sub z hz))
-  exact loop hfin.toFinset.card hfin.toFinset rfl (fun z hz => hfin.mem_toFinset.mp hz) balance S
-    hS hm hr (fun z => hfin.mem_toFinset.symm) (fun _ _ => Filter.EventuallyEq.rfl)
+        exact (germ z ((newRead z).mpr hz)).trans (germs z (sub z hz))
+  exact loop hfin.toFinset.card hfin.toFinset rfl (fun z hz => Set.Finite.mem_toFinset.mp hz) balance S
+    hS hm hr (fun _ => Set.Finite.mem_toFinset.symm) (fun _ _ => Filter.EventuallyEq.rfl)
 
 end StableFiniteCancellation
 end CriticalEmbedding.Reference
@@ -1654,6 +1667,7 @@ private theorem initial_stable_normal_fields (f s : M → Z₀)
     exact fun a c he => mon (congrArg (NormedSpace.fromTangentSpace (b x)) he)
   have vert (x : M) : v ∈ normalSpace (I:=IM) b x := by
     rintro _ ⟨w,rfl⟩
+    change inner ℝ (mvfderiv IM b x w) v = 0
     rw [db]
     change inner ℝ (graphConcat (2*n) 1 (mvfderiv IM f x w,0)) (graphConcat (2*n) 1 (0,e)) = 0
     simp [graphConcat_inner]
@@ -1671,6 +1685,7 @@ private theorem initial_stable_normal_fields (f s : M → Z₀)
         simpa [e,heq,EuclideanSpace.inner_single_left] using hh
       refine ⟨u,?_,by rw [tz]; rfl⟩
       rintro _ ⟨w,rfl⟩
+      change inner ℝ (mvfderiv IM f x w) u = 0
       have read := hz.1 (mvfderiv IM b x w) ⟨w,rfl⟩
       rw [db] at read
       change inner ℝ (graphConcat (2*n) 1 (mvfderiv IM f x w,0)) (graphConcat (2*n) 1 (u,t)) = 0 at read
@@ -1679,9 +1694,11 @@ private theorem initial_stable_normal_fields (f s : M → Z₀)
       rw [hz]
       constructor
       · rintro _ ⟨w,rfl⟩
+        change inner ℝ (mvfderiv IM b x w) (L u') = 0
         rw [db]
         change inner ℝ (graphConcat (2*n) 1 (mvfderiv IM f x w,0)) (graphConcat (2*n) 1 (u',0)) = 0
-        simpa only [graphConcat_inner,inner_zero_right,add_zero] using hu _ ⟨w,rfl⟩
+        have hread : inner ℝ (mvfderiv IM f x w) u' = 0 := hu _ ⟨w,rfl⟩
+        simpa only [graphConcat_inner,inner_zero_right,add_zero] using hread
       · apply Submodule.mem_orthogonal_singleton_iff_inner_right.mpr
         change inner ℝ (graphConcat (2*n) 1 (0,e)) (graphConcat (2*n) 1 (u',0)) = 0
         simp [graphConcat_inner]
@@ -1707,8 +1724,10 @@ private theorem initial_stable_normal_fields (f s : M → Z₀)
     rw [db,ds]
     change stableNormalBlockDet (L.toLinearMap.comp ((mvfderiv IM f x).toLinearMap.comp (U x).toLinearMap))
       (L.toLinearMap.comp ((mvfderiv IM s x).toLinearMap.comp (U x).toLinearMap)) (graphRight (2*n) 1 e) = _
-    rw [det]
-    exact congrArg (c*·) (relativeZeroDet_push_basis (U x) _ _).symm
+    exact (det ((mvfderiv IM f x).toLinearMap.comp (U x).toLinearMap)
+      ((mvfderiv IM s x).toLinearMap.comp (U x).toLinearMap)).trans
+      (congrArg (c*·) (relativeZeroDet_push_basis (U x)
+        (mvfderiv IM f x).toLinearMap (mvfderiv IM s x).toLinearMap).symm)
   have nonzero (x : M) (hx : s x=0) : d x ≠ 0 :=
     (NewBatch10.relativeZeroIndex_properties (basis.map (U x)) _ _ (hr x hx)).1
   intro x y hx hy neg
@@ -1779,7 +1798,7 @@ theorem exists_immersion_with_two_actual_normal_fields (hn : 2 < n) :
   let k := fun x => NormedSpace.normalize (G x)
   have smooth (x : M) : ContMDiffAt IM 𝓘(ℝ,Y) ∞ k x := by
     have normC : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun y => ‖G y‖) x :=
-      (contDiffAt_norm (n:=∞) (read x).2.2.2).contMDiffAt.comp x (hG x)
+      (contDiffAt_norm ℝ (n:=∞) (read x).2.2.2).contMDiffAt.comp x (hG x)
     have invC : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun y => (‖G y‖)⁻¹) x :=
       ((contDiffAt_id (𝕜:=ℝ) (n:=∞) (x:=‖G x‖)).inv
         (norm_ne_zero_iff.mpr (read x).2.2.2)).contMDiffAt.comp x normC
