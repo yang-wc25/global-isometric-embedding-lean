@@ -1147,6 +1147,143 @@ end OriginalAngularProduct
 
 end OriginalAngularLaws
 
+section KernelMetricReadings
+
+variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  {F F' : M → E (criticalDim n)} {e e' : OpenPartialHomeomorph M (E n)} {σ σ' : ℝ}
+  (D : NormalMeanChart S k F e σ) {z : E n}
+
+/-- The projected physical covector represents its restriction in the metric on the row kernel. -/
+theorem NormalMeanChart.projectMean_pair_kernel (hz : z ∈ D.domain) (H : StrongDual ℝ S)
+    (q : (D.row z).ker) : D.metric z (D.projectMean z hz H : S) (q : S) = H (q : S) := by
+  have orth := metricKernelProjection_orthogonal (D.metric z) (D.row z)
+    ((D.metric z).symm H) (q : S) q.property
+  change D.metric z ((D.metric z).symm H - (D.projectMean z hz H : S)) (q : S) = 0 at orth
+  rw [map_sub, _root_.sub_apply, ContinuousLinearEquiv.apply_symm_apply] at orth
+  exact (sub_eq_zero.mp orth).symm
+
+private theorem kernel_vector_eq_of_metric_pairs (hz : z ∈ D.domain) {u v : (D.row z).ker}
+    (pairs : ∀ q : (D.row z).ker, D.metric z (u : S) (q : S) = D.metric z (v : S) (q : S)) : u = v := by
+  apply Subtype.ext
+  by_contra distinct
+  have pos := D.positive z hz ((u : S) - (v : S)) (sub_ne_zero.mpr distinct)
+  have test := pairs (u-v)
+  change D.metric z (u : S) ((u : S)-(v : S)) = D.metric z (v : S) ((u : S)-(v : S)) at test
+  rw [(D.metric z).map_sub (u : S) (v : S), _root_.sub_apply, test, sub_self] at pos
+  exact (lt_irrefl _ pos)
+
+/-- A change of positive metric on a fixed kernel changes its Riesz representative.
+One new coordinate map gives the old reading for every physical covector. -/
+theorem NormalMeanChart.exists_projectMean_coordinates_of_same_kernel
+    (D' : NormalMeanChart S k F' e' σ') (hz : z ∈ D.domain) (hz' : z ∈ D'.domain)
+    (kernel : (D'.row z).ker = (D.row z).ker) {d : ℕ}
+    (coordinates : (D.row z).ker ≃L[ℝ] E d) :
+    ∃ coordinates' : (D'.row z).ker ≃L[ℝ] E d, ∀ H : StrongDual ℝ S,
+      coordinates' (D'.projectMean z hz' H) = coordinates (D.projectMean z hz H) := by
+  let toOld := (D.projectMean z hz).comp ((D'.metric z).toLinearMap.comp (D'.row z).ker.subtype)
+  let toNew := (D'.projectMean z hz').comp ((D.metric z).toLinearMap.comp (D.row z).ker.subtype)
+  let changeMetric : (D'.row z).ker ≃ₗ[ℝ] (D.row z).ker := {
+    toFun := toOld
+    invFun := toNew
+    map_add' := toOld.map_add
+    map_smul' := toOld.map_smul
+    left_inv := by
+      intro u
+      apply kernel_vector_eq_of_metric_pairs D' hz'
+      intro q
+      change D'.metric z (D'.projectMean z hz' (D.metric z (toOld u : S)) : S) (q : S) = _
+      rw [D'.projectMean_pair_kernel hz']
+      exact D.projectMean_pair_kernel hz (D'.metric z (u : S)) ⟨q, kernel.le q.property⟩
+    right_inv := by
+      intro u
+      apply kernel_vector_eq_of_metric_pairs D hz
+      intro q
+      change D.metric z (D.projectMean z hz (D'.metric z (toNew u : S)) : S) (q : S) = _
+      rw [D.projectMean_pair_kernel hz]
+      exact D'.projectMean_pair_kernel hz' (D.metric z (u : S)) ⟨q, kernel.ge q.property⟩ }
+  refine ⟨changeMetric.toContinuousLinearEquiv.trans coordinates, ?_⟩
+  intro H
+  change coordinates (toOld (D'.projectMean z hz' H)) = coordinates (D.projectMean z hz H)
+  apply congrArg coordinates
+  apply kernel_vector_eq_of_metric_pairs D hz
+  intro q
+  change D.metric z (D.projectMean z hz (D'.metric z (D'.projectMean z hz' H : S)) : S) (q : S) = _
+  rw [D.projectMean_pair_kernel hz, D.projectMean_pair_kernel hz]
+  exact D'.projectMean_pair_kernel hz' H ⟨q, kernel.ge q.property⟩
+
+end KernelMetricReadings
+
+section GroundMetricReadings
+
+open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
+
+variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  {F F' : M → E (criticalDim n)} {e e' : OpenPartialHomeomorph M (E n)} {σ σ' : ℝ}
+  (D : NormalMeanChart S k F e σ) (D' : NormalMeanChart S k F' e' σ')
+  {z : E n} (hz : z ∈ D.domain) (hz' : z ∈ D'.domain)
+  (stress : D'.stress = D.stress) (row : D'.row z = D.row z) (frame : D'.frame z = D.frame z)
+
+include hz hz' stress row frame in
+/-- Both original ground vectors, their physical mark and the full unprojected integrand
+are preserved by a change of stress metric at this row. -/
+theorem NormalMeanChart.ground_mark_eq_of_same_row
+    (ξ : StrongDual ℝ (E n)) (polar : Fin 2 → StrongDual ℝ (E n)) (mass : ℝ)
+    (null : ∀ t, polar t ∈ (normedMixedStressPencil D.stress (D.row z) ξ).ker) :
+    (∀ t, D'.groundVector z ξ (polar t) = D.groundVector z ξ (polar t)) ∧
+    D'.complexColumnMark z ξ (polar 0) (polar 1) mass = D.complexColumnMark z ξ (polar 0) (polar 1) mass ∧
+    D'.primaryIntegrand z (D.complexColumnMark z ξ (polar 0) (polar 1) mass) =
+      D.primaryIntegrand z (D.complexColumnMark z ξ (polar 0) (polar 1) mass) := by
+  have vectors (t : Fin 2) : D'.groundVector z ξ (polar t) = D.groundVector z ξ (polar t) := by
+    have pencil : mixedStressPencil D.stress (D.row z) ξ (polar t) = 0 :=
+      (mem_mixedStressPencil_ker_iff _ _ _ _).mpr ((mem_normedMixedStressPencil_ker_iff _ _ _ _).mp (null t))
+    have coeff := native_ground_row_metric D.stress (D.row z) (D.onto z hz)
+      (D'.metric z) (D.metric z) (D'.positive z hz') (D.positive z hz) ξ (polar t) pencil
+    simp only [NormalMeanChart.groundVector, NormalMeanChart.primaryVector, stress, row, frame, coeff]
+  have energy : D'.groundEnergy z ξ (polar 0) (polar 1) = D.groundEnergy z ξ (polar 0) (polar 1) := by
+    simp only [NormalMeanChart.groundEnergy, vectors]
+  have sameMark : D'.complexColumnMark z ξ (polar 0) (polar 1) mass =
+      D.complexColumnMark z ξ (polar 0) (polar 1) mass := by
+    simp only [NormalMeanChart.complexColumnMark, NormalMeanChart.columnPolarization, energy, vectors]
+  refine ⟨vectors, sameMark, ?_⟩
+  calc
+    D'.primaryIntegrand z (D.complexColumnMark z ξ (polar 0) (polar 1) mass) =
+        D'.primaryIntegrand z (D'.complexColumnMark z ξ (polar 0) (polar 1) mass) :=
+      congrArg (D'.primaryIntegrand z) sameMark.symm
+    _ = _ := by rw [D'.complexColumnMark_value, D.complexColumnMark_value, stress, energy]
+
+end GroundMetricReadings
+
+open CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04 in
+/-- At the same physical row and strength-bearing frame, the actual null polarizations
+retain every original angular column under a change of stress metric. The coordinate
+map reads all covectors in the elected template coordinates. -/
+theorem NormalMeanChart.exists_ground_column_template_readings
+    {n k d : ℕ} {M A : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F F' : M → E (criticalDim n)} {e e' : OpenPartialHomeomorph M (E n)} {σ σ' : ℝ}
+    (D : NormalMeanChart S k F e σ) (D' : NormalMeanChart S k F' e' σ')
+    {z : E n} (hz : z ∈ D.domain) (hz' : z ∈ D'.domain)
+    (stress : D'.stress = D.stress) (row : D'.row z = D.row z) (frame : D'.frame z = D.frame z)
+    (coordinates : (D.row z).ker ≃L[ℝ] E d)
+    (Θ : A → Type*) [∀ a, MeasurableSpace (Θ a)] (law : ∀ a, Measure (Θ a))
+    (ξ : ∀ a, Θ a → StrongDual ℝ (E n)) (polar : ∀ a, Θ a → Fin 2 → StrongDual ℝ (E n))
+    (mass : ∀ a, Θ a → ℝ)
+    (null : ∀ a, ∀ᵐ θ ∂law a, ∀ t, polar a θ t ∈ (normedMixedStressPencil D.stress (D.row z) (ξ a θ)).ker) :
+    let mark := fun (a : A) (θ : Θ a) ↦ D.complexColumnMark z (ξ a θ) (polar a θ 0) (polar a θ 1) (mass a θ)
+    ∃ coordinates' : (D'.row z).ker ≃L[ℝ] E d,
+      (∀ H : StrongDual ℝ S, coordinates' (D'.projectMean z hz' H) = coordinates (D.projectMean z hz H)) ∧
+      ∀ a, D'.primaryColumn z (law a) (mark a) = D.primaryColumn z (law a) (mark a) := by
+  intro mark
+  obtain ⟨coordinates', read⟩ := D.exists_projectMean_coordinates_of_same_kernel D' hz hz'
+    (congrArg (fun B : S →L[ℝ] E k ↦ B.ker) row) coordinates
+  refine ⟨coordinates', read, ?_⟩
+  intro a
+  apply integral_congr_ae
+  filter_upwards [null a] with θ hθ
+  exact (D.ground_mark_eq_of_same_row D' hz hz' stress row frame (ξ a θ) (polar a θ) (mass a θ) hθ).2.2
+
 /-- Intrinsic stress tests for the same physical menu in arbitrary kernel coordinates. -/
 theorem PhysicalMeanMenu.signed_iff_kernel_column
     {n k : ℕ} {M Ω : Type*} {S : Type}
@@ -1188,17 +1325,10 @@ theorem PhysicalMeanMenu.signed_iff_kernel_column
   have pull (τ : (D.row z).ker) : L (P.coordinates τ) = (τ : S) := by
     change ((P.coordinates.symm (P.coordinates τ) : (D.row z).ker) : S) = (τ : S)
     rw [P.coordinates.symm_apply_apply]
-  have proj (H : StrongDual ℝ S) (τ : (D.row z).ker) :
-      D.metric z (D.projectMean z hz H : S) (τ : S) = H (τ : S) := by
-    have orth := metricKernelProjection_orthogonal (D.metric z) (D.row z)
-      ((D.metric z).symm H) (τ : S) τ.property
-    change D.metric z ((D.metric z).symm H - (D.projectMean z hz H : S)) (τ : S) = 0 at orth
-    rw [map_sub, _root_.sub_apply, ContinuousLinearEquiv.apply_symm_apply] at orth
-    exact (sub_eq_zero.mp orth).symm
   have read (i : Fin P.count) (y : E P.dim) :
       inner ℝ (P.vector i) (A y) = P.column i (L y) := by
     rw [pair, show L (P.vector i) = (D.projectMean z hz (P.column i) : S) from pull _]
-    exact proj (P.column i) (P.coordinates.symm y)
+    exact D.projectMean_pair_kernel hz (P.column i) (P.coordinates.symm y)
   constructor
   · intro signed τ hτ
     have hu : P.coordinates τ ≠ 0 := fun h ↦
