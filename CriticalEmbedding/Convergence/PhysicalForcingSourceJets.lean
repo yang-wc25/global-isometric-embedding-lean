@@ -43,6 +43,17 @@ private abbrev forcingMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace
 
 attribute [local instance 2300] forcingMapNorm forcingMapSeminorm forcingMapSpace
 
+private abbrev forcingMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev forcingMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := forcingMapNorm A B
+  infer_instance
+
+attribute [local instance 2300] forcingMapOpNorm forcingMapTopology
+
 /-- Smoothness on the buffer and a weighted finite price on its sampling set. -/
 structure ForcingJet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (N : ℕ) (ell : Pos) (U Z : Set X) (f : X → V) (C : ℝ) : Prop where
