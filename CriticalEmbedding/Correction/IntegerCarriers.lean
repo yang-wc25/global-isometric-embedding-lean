@@ -879,6 +879,58 @@ theorem mixed_integer_carrier_global_packet
   exact ⟨(hgR y (hΩd hy)).symm.trans (hraw y hy).1,
     (hgI y (hΩd hy)).symm.trans (hraw y hy).2⟩
 
+/-- The smooth supported correction fields and the derivatives of the two induced metrics
+of the actual perturbed map in the tangent slots of the supplied chart. -/
+abbrev GlobalCarrierMetricIdentity
+    {S : Type*} {X : Type*} {n p k : ℕ} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [TopologicalSpace X] [T2Space X] [ChartedSpace (Eu n) X] [IsManifold 𝓘(ℝ, Eu n) ∞ X]
+    (G : X → Eu p) (d : OpenPartialHomeomorph X (Eu n)) (Ω K : Set (Eu n)) (w μ : ℝ)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+    (B : Eu n → S →L[ℝ] Eu k) (TR TI : Eu n → StrongDual ℝ S)
+    (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+    (a : Eu n → ℂ) (ξ : Eu n → StrongDual ℝ (Eu n)) : Prop :=
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (normedMixedStressPencil j (B y) (ξ y)) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ (G ∘ (d.symm : Eu n → X)) y) ((μ * w) • CR y) + νR y
+    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ (G ∘ (d.symm : Eu n → X)) y) ((μ * w) • CI y) + νI y
+    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
+    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
+    let ZR := Ω.indicator UR
+    let ZI := Ω.indicator UI
+    let WR := d.source.indicator (ZR ∘ (d : X → Eu n))
+    let WI := d.source.indicator (ZI ∘ (d : X → Eu n))
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WR ∧ ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WI ∧
+      tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
+      HasCompactSupport WR ∧ HasCompactSupport WI ∧
+      ∀ x ∈ Ω, ∀ v z : Eu n,
+        let push := fun u : Eu n => mfderiv 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu n) (d.symm : Eu n → X) x
+          ((tangentSpaceCastModel 𝓘(ℝ, Eu n) x).symm u)
+        let γ := fun (W : X → Eu p) (t : ℝ) =>
+          inducedMetric (I := 𝓘(ℝ, Eu n)) (fun y => G y + t • W y) (d.symm x) (push v) (push z)
+        let A := fderiv ℝ (G ∘ (d.symm : Eu n → X)) x
+        let Γ := (A.adjoint.comp A).inverse (A.adjoint (fderiv ℝ (fderiv ℝ (G ∘ (d.symm : Eu n → X))) x v z))
+        let L := fun C : Eu n → Eu n =>
+          inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
+        let q := j.symm (symmetricSquareProduct (Eu n) v z)
+        DifferentiableAt ℝ (γ WR) 0 ∧ DifferentiableAt ℝ (γ WI) 0 ∧
+          (a x)⁻¹ * (((deriv (γ WR) (0 : ℝ) : ℝ) : ℂ) + Complex.I * ((deriv (γ WI) (0 : ℝ) : ℝ) : ℂ)) =
+            (μ : ℂ) * (((TR x q + w * L CR : ℝ) : ℂ) +
+              Complex.I * ((TI x q + w * L CI : ℝ) : ℂ))
+
 /-- In the true tangent slots of the same global comparison map, the two induced
 metric curves of the placed packet have the frozen forcing and covariant envelope derivative. -/
 theorem mixed_integer_carrier_global_metric_identity
@@ -920,49 +972,11 @@ theorem mixed_integer_carrier_global_metric_identity
       ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
     let M := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
     (∀ y ∈ Ω, Function.Bijective (M y)) →
-    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
-      Function.invFun (M y) ((T y).comp (B y).ker.subtypeL)
-    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
-    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
-    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
-      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
-    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
-      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
-    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
-    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
-    let νR := fun y : Eu n => frame y (strength y
-      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
-    let νI := fun y : Eu n => frame y (strength y
-      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
-    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CR y) + νR y
-    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CI y) + νI y
-    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
-      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
-    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
-      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
-    let ZR := Ω.indicator UR
-    let ZI := Ω.indicator UI
-    let WR := d.source.indicator (ZR ∘ (d : X → Eu n))
-    let WI := d.source.indicator (ZI ∘ (d : X → Eu n))
-    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WR ∧ ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WI ∧
-      tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
-      HasCompactSupport WR ∧ HasCompactSupport WI ∧
-      ∀ x ∈ Ω, ∀ v z : Eu n,
-        let push := fun u : Eu n => mfderiv 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu n) (d.symm : Eu n → X) x
-          ((tangentSpaceCastModel 𝓘(ℝ, Eu n) x).symm u)
-        let γ := fun (W : X → Eu p) (t : ℝ) =>
-          inducedMetric (I := 𝓘(ℝ, Eu n)) (fun y => G y + t • W y) (d.symm x) (push v) (push z)
-        let A := fderiv ℝ F x
-        let Γ := (A.adjoint.comp A).inverse (A.adjoint (fderiv ℝ (fderiv ℝ F) x v z))
-        let L := fun C : Eu n → Eu n =>
-          inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
-        let q := j.symm (symmetricSquareProduct (Eu n) v z)
-        DifferentiableAt ℝ (γ WR) 0 ∧ DifferentiableAt ℝ (γ WI) 0 ∧
-          (a x)⁻¹ * (((deriv (γ WR) (0 : ℝ) : ℝ) : ℂ) + Complex.I * ((deriv (γ WI) (0 : ℝ) : ℝ) : ℂ)) =
-            (μ : ℂ) * (((TR x q + w * L CR : ℝ) : ℂ) +
-              Complex.I * ((TI x q + w * L CI : ℝ) : ℂ)) := by
+    GlobalCarrierMetricIdentity G d Ω K w μ j H B TR TI frame strength a ξ := by
   classical
-  intro F hn hshape a ξ M hM solve cR cI eR eI CR CI νR νI P Q UR UI ZR ZI WR WI
+  intro F hn hshape a ξ M hM
+  delta GlobalCarrierMetricIdentity
+  intro solve cR cI eR eI CR CI νR νI P Q UR UI ZR ZI WR WI
   obtain ⟨hWR, hWI, hsR, hsI, hcR, hcI, hgerm⟩ := mixed_integer_carrier_global_packet
     G hG d hd hΩ hK hKΩ hΩd himm m φ wavelength w μ hφ j H hH B hB hs
     TR TI hTR hTI hzero frame strength hframe hstrength hM
@@ -1092,47 +1106,7 @@ theorem mixed_integer_carrier_guarded_global_metric_identity
     let ξ := fun y : Eu n => ∑ l ∈ m.support,
       ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
     let M := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
-    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
-      Function.invFun (M y) ((T y).comp (B y).ker.subtypeL)
-    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
-    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
-    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
-      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
-    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
-      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
-    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
-    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
-    let νR := fun y : Eu n => frame y (strength y
-      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
-    let νI := fun y : Eu n => frame y (strength y
-      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
-    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CR y) + νR y
-    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CI y) + νI y
-    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
-      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
-    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
-      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
-    let ZR := (Metric.ball o r).indicator UR
-    let ZI := (Metric.ball o r).indicator UI
-    let WR := d.source.indicator (ZR ∘ (d : X → Eu n))
-    let WI := d.source.indicator (ZI ∘ (d : X → Eu n))
-    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WR ∧ ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WI ∧
-      tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
-      HasCompactSupport WR ∧ HasCompactSupport WI ∧
-      ∀ x ∈ Metric.ball o r, ∀ v z : Eu n,
-        let push := fun u : Eu n => mfderiv 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu n) (d.symm : Eu n → X) x
-          ((tangentSpaceCastModel 𝓘(ℝ, Eu n) x).symm u)
-        let γ := fun (W : X → Eu p) (t : ℝ) =>
-          inducedMetric (I := 𝓘(ℝ, Eu n)) (fun y => G y + t • W y) (d.symm x) (push v) (push z)
-        let A := fderiv ℝ F x
-        let Γ := (A.adjoint.comp A).inverse (A.adjoint (fderiv ℝ (fderiv ℝ F) x v z))
-        let L := fun C : Eu n → Eu n =>
-          inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
-        let q := j.symm (symmetricSquareProduct (Eu n) v z)
-        DifferentiableAt ℝ (γ WR) 0 ∧ DifferentiableAt ℝ (γ WI) 0 ∧
-          (a x)⁻¹ * (((deriv (γ WR) (0 : ℝ) : ℝ) : ℂ) + Complex.I * ((deriv (γ WI) (0 : ℝ) : ℝ) : ℂ)) =
-            (μ : ℂ) * (((TR x q + w * L CR : ℝ) : ℂ) +
-              Complex.I * ((TI x q + w * L CI : ℝ) : ℂ)) := by
+    GlobalCarrierMetricIdentity G d (Metric.ball o r) K w μ j H B TR TI frame strength a ξ := by
   classical
   intro F hn hshape a κ q₀ mat hcenter hmove hangle hreserve ξ M
   let aE := fun z : Eu n => Complex.exp (Complex.I *
@@ -4571,12 +4545,12 @@ that enters the nominal determinant of the integer carrier. -/
 theorem exists_normalized_kernel_chart_of_physical_row_floor
     {n : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
-    ∃ Krow : ℝ, 0 < Krow ∧ ∀ {p k : ℕ} {F J : Type*} [NormedAddCommGroup F]
+    ∃ Krow : ℝ, 0 < Krow ∧ ∀ {p k : ℕ} {F : Type*} {J : Type*} [NormedAddCommGroup F]
       [NormedSpace ℝ F] [Fintype J] (u : Module.Basis J ℝ F)
       (μ : ℝ) (G : Eu n → Eu p) (frame : Eu n → Eu k →L[ℝ] Eu p)
       (strength : Eu n → Eu k →L[ℝ] Eu k) (B : Eu n → S →L[ℝ] Eu k)
       (o : Eu n) (r α ε : ℝ), 0 < r → 0 < α →
-      ContDiffOn ℝ ∞ B (Metric.ball o r) → Function.Surjective (B o) →
+      ContDiffOn ℝ ∞ B (Metric.ball o r) →
       (∀ v t : Eu n, B o (j.symm (symmetricSquareProduct (Eu n) v t)) =
         μ⁻¹ • ((frame o).comp (strength o)).adjoint
           ((LinearMap.range (fderiv ℝ G o).toLinearMap)ᗮ.starProjection
@@ -4597,13 +4571,31 @@ theorem exists_normalized_kernel_chart_of_physical_row_floor
           ∀ y ∈ Metric.ball o r, ∀ i, ‖c.inclusion y (u i) - c.inclusion o (u i)‖ ≤ ε * V / γ := by
   obtain ⟨Krow, hKrow, transfer⟩ := mixed_carrier_shape_row_conorm_transfer j
   refine ⟨Krow, hKrow, ?_⟩
-  intro p k F J _ _ _ u μ G frame strength B o r α ε hr hα hB hs hshape hfloor hdrift e
+  intro p k F J _ _ _ u μ G frame strength B o r α ε hr hα hB hshape hfloor hdrift e
     R R_B γ V hεγ
   have hadj (z : Eu k) : (α / Krow) * ‖z‖ ≤ ‖(B o).adjoint z‖ := by
     calc
       _ = (α * ‖z‖) / Krow := by ring
       _ ≤ _ := (div_le_iff₀ hKrow).mpr
         ((hfloor z).trans ((transfer p k μ G frame strength B o hshape z).trans_eq (mul_comm _ _)))
+  have hs : Function.Surjective (B o) := by
+    let L := (B o).comp (B o).adjoint
+    have ker (z : Eu k) (hz : L z = 0) : z = 0 := by
+      have adjZero : (B o).adjoint z = 0 := by
+        by_contra hn
+        have pos : 0 < inner ℝ ((B o).adjoint z) ((B o).adjoint z) := real_inner_self_pos.mpr hn
+        rw [(B o).adjoint_inner_left, show B o ((B o).adjoint z) = 0 from hz, inner_zero_right] at pos
+        exact (lt_irrefl _ pos)
+      have h := hadj z
+      rw [adjZero, norm_zero] at h
+      by_contra hn
+      exact (not_lt_of_ge h) (mul_pos (div_pos hα hKrow) (norm_pos_iff.mpr hn))
+    have hinj : Function.Injective L := by
+      intro x y h
+      exact sub_eq_zero.mp (ker (x - y) (by rw [map_sub, h, sub_self]))
+    intro w
+    obtain ⟨z, hz⟩ := ((LinearMap.injective_iff_surjective (f := L.toLinearMap)).mp hinj) w
+    exact ⟨(B o).adjoint z, hz⟩
   have hR : Function.RightInverse R (B o) := metricRowRightInverse_rightInverse
     (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
     (fun z hz => real_inner_self_pos.mpr hz) (B o) hs
@@ -4636,6 +4628,108 @@ theorem exists_normalized_kernel_chart_of_physical_row_floor
   have hcols := mixed_carrier_kernel_columns_of_row_drift c u o r
     hchart γ ε hγ hε hεγ (fun _ => hanchor) hdrift
   exact ⟨hR, hnorm, c, hdom, hcenter, onto, hanchor, hcols.1, hcols.2⟩
+
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.Installation in
+/-- A physical row floor at the center and a nominal determinant reserve on the prescribed
+ball produce the global metric variation for the actual integer carrier. Both perturbed
+maps use the original chart, phase, metric and forcing. -/
+theorem mixed_integer_carrier_global_metric_identity_of_physical_row_floor
+    {n : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
+    ∃ Krow : ℝ, 0 < Krow ∧
+    ∀ {ι : Type*} {J : Type*} {F : Type*} {X : Type*} {p k : ℕ}
+      [Fintype J] [DecidableEq J] [NormedAddCommGroup F] [NormedSpace ℝ F]
+      [TopologicalSpace X] [T2Space X] [ChartedSpace (Eu n) X] [IsManifold 𝓘(ℝ, Eu n) ∞ X]
+      (G : X → Eu p) (d : OpenPartialHomeomorph X (Eu n)) (o : Eu n) (r : ℝ) (K : Set (Eu n))
+      (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w μ : ℝ)
+      (H : Eu n → S ≃L[ℝ] StrongDual ℝ S) (B : Eu n → S →L[ℝ] Eu k)
+      (TR TI : Eu n → StrongDual ℝ S)
+      (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+      (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
+      (e : (B o).ker ≃ₗᵢ[ℝ] F) (α ε : ℝ),
+    let Ω := Metric.ball o r
+    let f := G ∘ (d.symm : Eu n → X)
+    0 < r → 0 < w → μ ≠ 0 → 0 < α →
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ G → d ∈ IsManifold.maximalAtlas 𝓘(ℝ, Eu n) ∞ X →
+    IsCompact K → K ⊆ Ω → Ω ⊆ d.target → (∀ y ∈ Ω, Function.Injective (fderiv ℝ f y)) →
+    (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
+    (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
+    (∀ y ∈ Ω, ∀ t : S, t ≠ 0 → 0 < H y t t) →
+    ContDiffOn ℝ ∞ B Ω → ContDiffOn ℝ ∞ TR Ω → ContDiffOn ℝ ∞ TI Ω →
+    (∀ y ∈ Ω, y ∉ K → TR y = 0 ∧ TI y = 0) →
+    ContDiffOn ℝ ∞ frame Ω → ContDiffOn ℝ ∞ strength Ω →
+    (∀ y ∈ Ω, ∀ b : Eu k, frame y (strength y b) ∈ (LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ) →
+    (∀ y ∈ Ω, ∀ v z : Eu n, B y (j.symm (symmetricSquareProduct (Eu n) v z)) =
+      μ⁻¹ • ((frame y).comp (strength y)).adjoint
+        ((LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ.starProjection (fderiv ℝ (fderiv ℝ f) y v z))) →
+    (∀ z : Eu k, α * ‖z‖ ≤ ‖normalRowSynthesis μ f
+      (fun (i : Fin k) y => frame y (strength y (EuclideanSpace.single i 1))) o z‖) →
+    (∀ y ∈ Ω, ‖B y - B o‖ ≤ ε) →
+    let γ := 1 / max 1 (Krow / α)
+    let V := (∑ i, ‖u i‖) / (γ - ε)
+    let Dcol := Real.toNNReal (ε * V / γ)
+    let kcol := ‖contractionKernelCovectorOperator j.toLinearMap‖ * ∑ l, ‖β l‖
+    ε < γ → ∀ Qbar : ℝ≥0, ∃ Kdet : ℝ≥0,
+      LipschitzOnWith Kdet (fun N : J → J → ℝ => Matrix.det (N : Matrix J J ℝ))
+        (Metric.closedBall 0 (kcol * V * (Qbar : ℝ))) ∧
+      let Lip := Kdet * Real.toNNReal (kcol * V)
+      let eF := (Kdet : ℝ) * kcol * (Qbar : ℝ) * (Dcol : ℝ)
+      let a := fun y : Eu n => ∏ l ∈ m.support, Complex.exp (Complex.I *
+        ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+      let ξ := fun y : Eu n => ∑ l ∈ m.support,
+        ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+      ∀ (ξ₀ : StrongDual ℝ (Eu n)) (e₀ H₂ Δ : ℝ), 0 ≤ H₂ → 0 < Δ →
+        (∀ y ∈ Ω, ∀ l ∈ m.support, ‖iteratedFDeriv ℝ 2 (φ l) y‖ ≤ H₂) →
+        let q₀ := Complex.ofRealCLM.comp ξ₀
+        let width := e₀ + 4 * H₂ * r
+        let center := (B o).ker.subtypeL.comp e.symm.toContinuousLinearEquiv.toContinuousLinearMap
+        let nominal : Matrix J J ℝ := fun i l =>
+          coordinatePencilOperator j (Complex.reCLM.comp q₀) center (β l) (u i)
+        ‖q₀‖ + max 0 width ≤ (Qbar : ℝ) →
+        dist ((-Complex.I * (w : ℂ) * (a o)⁻¹) • fderiv ℝ a o) q₀ ≤ e₀ →
+        Δ + eF + (Lip : ℝ) * width ≤ |nominal.det| →
+        GlobalCarrierMetricIdentity G d Ω K w μ j H B TR TI frame strength a ξ := by
+  classical
+  obtain ⟨Krow, hKrow, chart⟩ := exists_normalized_kernel_chart_of_physical_row_floor j
+  refine ⟨Krow, hKrow, ?_⟩
+  intro ι J F X p k _ _ _ _ _ _ _ _ G d o r K m φ wavelength w μ H B TR TI frame strength
+    β u e α ε Ω f hr hw hμ hα hG hd hK hKΩ hΩd himm hfast hm hφ hH hB hTR hTI hzero
+    hframe hstrength hn hshape hfloor hdrift γ V Dcol kcol hεγ Qbar
+  have ho : o ∈ Ω := Metric.mem_ball_self hr
+  obtain ⟨_, _, c, hdom, hcenter, hs, _, hcols, hdiff⟩ :=
+    chart u μ f frame strength B o r α ε hr hα hB (hshape o ho) hfloor hdrift e hεγ
+  have hchart : Ω ⊆ c.domain := hdom.ge
+  have hε : 0 ≤ ε := (norm_nonneg _).trans (hdrift o ho)
+  have hγ : 0 < γ := hε.trans_lt hεγ
+  have hV : 0 ≤ V := div_nonneg (Finset.sum_nonneg fun i _ => norm_nonneg (u i)) (sub_pos.mpr hεγ).le
+  have hD : (Dcol : ℝ) = ε * V / γ := Real.coe_toNNReal _ (div_nonneg (mul_nonneg hε hV) hγ.le)
+  obtain ⟨Kdet, hbox, prices⟩ := mixed_carrier_determinant_prices_of_kernel_columns j β u V hV Qbar
+  refine ⟨Kdet, hbox, ?_⟩
+  intro Lip eF a ξ ξ₀ e₀ H₂ Δ hH₂ hΔ hjet q₀ width center nominal hcap hbase hmargin
+  obtain ⟨hmove, hangle⟩ := prices Dcol o r c.inclusion q₀ width hcap hcols
+    (fun y hy i => (hdiff y hy i).trans_eq hD.symm)
+  obtain ⟨_, hκ, reading⟩ := mixed_carrier_actual_pencil_coordinate c j β u m φ wavelength hw hfast
+  let aE := fun y : Eu n => Complex.exp (Complex.I *
+    ((∑ l ∈ m.support, (m l : ℝ) * φ l y / wavelength l : ℝ) : ℂ))
+  let κE := fun y : Eu n => (-Complex.I * (w : ℂ) * (aE y)⁻¹) • fderiv ℝ aE y
+  have hbaseE : dist (κE o) q₀ ≤ e₀ := calc
+    dist (κE o) q₀ = dist ((-Complex.I * (w : ℂ) * (a o)⁻¹) • fderiv ℝ a o) q₀ :=
+      congrArg (fun q : Eu n →L[ℝ] ℂ => dist q q₀) (congrFun hκ o).symm
+    _ ≤ e₀ := hbase
+  have hgap := mixed_carrier_nominal_gap_on_open_ball c j β u o r hchart m φ wavelength
+    hw hH₂ hΔ hfast hm hφ hjet ξ₀ Lip e₀ eF hbaseE hmove hangle
+    (by simpa only [hcenter] using hmargin)
+  have hsolve (y : Eu n) (hy : y ∈ Ω) :
+      Function.Bijective (normedMixedStressPencil j (B y) (ξ y)) := by
+    have hreg (l : ι) (hl : l ∈ m.support) : ContDiffAt ℝ 2 (φ l) y :=
+      (contDiffOn_infty.mp (hφ l hl) 2).contDiffAt (Metric.isOpen_ball.mem_nhds hy)
+    have gap := hgap y hy
+    rw [(reading y (hchart hy) hreg).1] at gap
+    exact bijective_of_full_reading_det_ne_zero β u (c.fiberEquiv y (hchart hy))
+      (normedMixedStressPencil j (B y) (ξ y)) (abs_pos.mp (hΔ.trans_le gap))
+  exact mixed_integer_carrier_global_metric_identity G hG d hd Metric.isOpen_ball hK hKΩ hΩd
+    himm m φ wavelength hw hμ hfast hφ j H hH B hB hs TR TI hTR hTI hzero
+    frame strength hframe hstrength hn hshape hsolve
 
 end CriticalEmbedding.Correction.IntegerCarriers
 
