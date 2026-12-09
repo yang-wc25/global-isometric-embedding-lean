@@ -55,22 +55,37 @@ theorem signedForm_apply (z v w : X) :
 theorem signedForm_smooth : ContDiffOn ℝ ∞ (signedForm D) D.domain :=
   ((normalMeanStressReader D.stress).contDiff.comp_contDiffOn D.forcingSmooth).neg
 
+private theorem row_component_eq (z : X) (hz : z ∈ D.domain) (v t : X) (i : Fin k) :
+    (D.row z (D.stress.symm (symmetricSquareProduct X v t))) i =
+      normalizedNormalShapeRow σ Fc (cols i) z v t := by
+  let ident := fun _ : X ↦ ContinuousLinearMap.id ℝ V
+  have value := normalizedNormalShapeRow_frame_apply σ Fc D.frame ident i z v t
+  change normalizedNormalShapeRow σ Fc (cols i) z v t =
+    (((ContinuousLinearMap.id ℝ V).adjoint) ((D.frame z).adjoint (nativeSecondFormArray Fc z v t))) i / σ at value
+  rw [D.shape z hz v t,value]
+  simp only [ContinuousLinearMap.adjoint_id]
+  change σ⁻¹*(((D.frame z).adjoint (nativeSecondFormArray Fc z v t)) i) = _
+  rw [div_eq_mul_inv,mul_comm]
+
+/-- Each bilinear shape row is smooth on the chart's domain because its
+values on fixed tangent directions are components of the smooth stress row. -/
+theorem normalizedShapeRow_smooth (i : Fin k) :
+    ContDiffOn ℝ ∞ (normalizedNormalShapeRow σ Fc (cols i)) D.domain := by
+  apply contDiffOn_clm_apply.mpr
+  intro u
+  apply contDiffOn_clm_apply.mpr
+  intro t
+  let q := D.stress.symm (symmetricSquareProduct X u t)
+  have read : ContDiffOn ℝ ∞ (fun z ↦ D.row z q) D.domain :=
+    D.rowSmooth.clm_apply contDiffOn_const
+  exact ((EuclideanSpace.proj i : V →L[ℝ] ℝ).contDiff.comp_contDiffOn read).congr
+    (fun z hz ↦ (row_component_eq D z hz u t i).symm)
 
 theorem synthesis_pair (z : X) (hz : z ∈ D.domain) (b : V) (v t : X) :
     normalRowSynthesis σ Fc cols z b v t = inner ℝ b (D.row z (D.stress.symm (symmetricSquareProduct X v t))) := by
-  let ident := fun _ : X ↦ ContinuousLinearMap.id ℝ V
-  have coord (i : Fin k) : (D.row z (D.stress.symm (symmetricSquareProduct X v t))) i =
-      normalizedNormalShapeRow σ Fc (cols i) z v t := by
-    have value := normalizedNormalShapeRow_frame_apply σ Fc D.frame ident i z v t
-    change normalizedNormalShapeRow σ Fc (cols i) z v t =
-      (((ContinuousLinearMap.id ℝ V).adjoint) ((D.frame z).adjoint (nativeSecondFormArray Fc z v t))) i / σ at value
-    rw [D.shape z hz v t,value]
-    simp only [ContinuousLinearMap.adjoint_id]
-    change σ⁻¹*(((D.frame z).adjoint (nativeSecondFormArray Fc z v t)) i) = _
-    rw [div_eq_mul_inv,mul_comm]
   rw [normalRowSynthesis_apply,PiLp.inner_apply]
   simp only [_root_.sum_apply,_root_.smul_apply,smul_eq_mul,Real.inner_apply]
-  exact Finset.sum_congr rfl fun i _ ↦ congrArg (fun t : ℝ ↦ b i*t) (coord i).symm
+  exact Finset.sum_congr rfl fun i _ ↦ congrArg (fun t : ℝ ↦ b i*t) (row_component_eq D z hz v t i).symm
 
 /-- Identify the actual Riesz coefficient using its two-slot equation
 and the true entry-map lower bound. This identity does not divide a
@@ -115,7 +130,8 @@ structure SourcePrices (J : ℕ) (v : Pos) where
   frame : ℝ
   row : Fin k → ℝ
   positive : 0 < lower
-  shape : ∀ i, ContDiffOn ℝ ∞ (normalizedNormalShapeRow σ Fc (cols i)) D.domain
+  shape : ∀ i, ContDiffOn ℝ ∞ (normalizedNormalShapeRow σ Fc (cols i)) D.domain :=
+    normalizedShapeRow_smooth D
   classBound : ∀ x ∈ D.domain, entry x ∈ FirstJetClass.firstJets upper lower
   rowJets : ∀ i, WeightedJetBound (J+1) v D.domain (normalizedNormalShapeRow σ Fc (cols i)) (row i)
   forcingJets : WeightedJetBound (J+1) v D.domain (signedForm D) forcing
@@ -149,7 +165,7 @@ theorem placed_native_velocity {J : ℕ} {v : Pos} (cost : SourcePrices D J v) (
   let ident := fun _ : X ↦ ContinuousLinearMap.id ℝ V
   have tables := inImage_frame_velocity_selfGram_jetBudgets σ Fc D.frame ident (signedForm D)
     D.openDomain J v cost.upper cost.lower cost.forcing cost.frame 1 cost.row cost.positive
-    cost.shape (signedForm_smooth D) cost.classBound cost.rowJets cost.forcingJets cost.frameJets
+    (normalizedShapeRow_smooth D) (signedForm_smooth D) cost.classBound cost.rowJets cost.forcingJets cost.frameJets
     (id_strength_budget (k := k) D.domain (J+1) v)
   have same (z : X) (hz : z ∈ D.domain) : P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] N :=
     (germ z hz).trans ((D.openDomain.mem_nhds hz).mono fun y hy ↦
@@ -213,7 +229,7 @@ def normalMeanSourcePrices_of_primaryDifference {J : ℕ} {v : Pos}
     (hc : ContDiffOn ℝ ∞ cut D.domain) (outside : ∀ z ∈ D.domain, z ∉ D.support → cut z = 0)
     (upper lower A B frame : ℝ) (row : Fin k → ℝ) (positive : 0 < lower)
     (shape : ∀ i : Fin k, ContDiffOn ℝ ∞ (normalizedNormalShapeRow σ (F ∘ (e.symm : X → M))
-      (fun x ↦ D.frame x (EuclideanSpace.single i 1))) D.domain)
+      (fun x ↦ D.frame x (EuclideanSpace.single i 1))) D.domain := RealizedNormalMean.normalizedShapeRow_smooth D)
     (guard : ∀ z ∈ D.domain, normalRowEntryMap σ (F ∘ (e.symm : X → M))
       (fun i x ↦ D.frame x (EuclideanSpace.single i 1)) z ∈ FirstJetClass.firstJets upper lower)
     (rows : ∀ i : Fin k, WeightedJetBound (J+1) v D.domain (normalizedNormalShapeRow σ
@@ -228,7 +244,7 @@ def normalMeanSourcePrices_of_primaryDifference {J : ℕ} {v : Pos}
   frame := frame
   row := row
   positive := positive
-  shape := shape
+  shape := RealizedNormalMean.normalizedShapeRow_smooth D
   classBound := guard
   rowJets := rows
   forcingJets := normalMean_cut_difference_budget D w cut hw hc outside mask difference
