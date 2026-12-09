@@ -222,6 +222,40 @@ theorem NativeMarkedCell.exists_uniform_mixedStressRangeSection_bound_on_tube {r
     exact bound (tube (v,a,t)) ⟨(v,a,t),⟨hv,ha,ht⟩,rfl⟩
   · exact ⟨1,zero_lt_one,fun v hv => (nonempty ⟨v,hv⟩).elim⟩
 
+private theorem nonneg_smul_opNorm_le {D G : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] (T : D →L[ℝ] G) {p a : ℝ} (ha : 0 ≤ a)
+    (bound : ContinuousLinearMap.opNorm (E := D) (F := G) (σ₁₂ := RingHom.id ℝ) T ≤ p) :
+    ContinuousLinearMap.opNorm (E := D) (F := G) (σ₁₂ := RingHom.id ℝ) (a • T) ≤ a * p := by
+  change ‖a • T‖ ≤ a * p
+  rw [norm_smul, Real.norm_of_nonneg ha]
+  exact mul_le_mul_of_nonneg_left bound ha
+
+/-- On the same closed tube, multiplying the physical frequency by a radial factor
+of at least one divides the bound for its fixed section by that factor. -/
+theorem NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube {r : ℕ}
+    (c : NativeMarkedCell r A P W S N ι) (j : S ≃ₗ[ℝ] SymmetricSquare W)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ W)
+    {C₀ : Shape} {D₀ : W →L[ℝ] Shape} (s : NativeCubicCenter r j metric e C₀ D₀ P K κ)
+    {μ : Measure (NativeMarkSource r c.d)} {L : Set (NativeMarkSource r c.d)} {H : Set CellRaw}
+    (hH : IsCompact H) (hL : IsCompact L) (works : ∀ v ∈ H, c.works j metric e s μ L v)
+    (smooth : c.smoothOnGuard) (onto : ∀ v ∈ H, Function.Surjective v.2.1)
+    {ρ : ℝ} (hρ : ρ ∈ Icc 0 c.scale) :
+    ∃ price : ℝ, 0 < price ∧ ∀ v ∈ H, ∀ scale ∈ Icc (0 : ℝ) ρ, ∀ t ∈ L,
+      ∀ a : ℝ, 1 ≤ a →
+        ContinuousLinearMap.opNorm (E := StrongDual ℝ (v.2.1).ker) (F := StrongDual ℝ W)
+          (σ₁₂ := RingHom.id ℝ)
+          (mixedStressRangeSection j v.2.1 (a • s.chart (1,c.angle (v,c.sectionPoint v + scale • t)))) ≤
+            a⁻¹ * price := by
+  obtain ⟨price, hp, bound⟩ := c.exists_uniform_mixedStressRangeSection_bound_on_tube
+    j metric e s hH hL works smooth onto hρ
+  refine ⟨price, hp, ?_⟩
+  intro v hv scale hscale t ht a ha
+  let ξ := s.chart (1,c.angle (v,c.sectionPoint v + scale • t))
+  have hpos : 0 < a := zero_lt_one.trans_le ha
+  rw [mixedStressRangeSection_smul j v.2.1 ξ hpos.ne']
+  exact nonneg_smul_opNorm_le (D := StrongDual ℝ (v.2.1).ker) (G := StrongDual ℝ W)
+    (mixedStressRangeSection j v.2.1 ξ) (inv_nonneg.mpr hpos.le) (bound v hv scale hscale t ht)
+
 /-- The fixed section at each translated point of the closed tube solves both compatible
 Schwartz residuals. One price bounds all seminorms before the point and harmonic are chosen. -/
 theorem NativeMarkedCell.exists_uniform_mixedStress_schwartz_section_on_tube {r : ℕ}
@@ -408,3 +442,4 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.compact_smooth_native_full_jet_gaussian_sampling
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStressPencil_section
 #print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStress_schwartz_section_on_tube
+#print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube

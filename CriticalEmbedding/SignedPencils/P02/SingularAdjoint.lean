@@ -59,6 +59,42 @@ theorem apply_orthogonalRangeSection (A : E →ₗ[ℝ] F) (f : F) :
   rw [Submodule.starProjection_orthogonal_val, map_sub, hker, sub_zero]
   exact congrArg Subtype.val hback
 
+private theorem orthogonalRangeSection_eq_of_lift (A : E →ₗ[ℝ] F) (f : F) (u : E)
+    (hu : u ∈ A.kerᗮ) (hback : A u = A.range.starProjection f) :
+    orthogonalRangeSection A f = u := by
+  have hker : orthogonalRangeSection A f - u ∈ A.ker :=
+    LinearMap.mem_ker.mpr (by rw [map_sub, apply_orthogonalRangeSection, hback, sub_self])
+  have horth := A.kerᗮ.sub_mem (orthogonalRangeSection_mem_ker_orthogonal A f) hu
+  exact sub_eq_zero.mp ((inner_self_eq_zero (𝕜 := ℝ)).mp
+    ((A.ker.mem_orthogonal _).mp horth _ hker))
+
+/-- Scaling the row by a nonzero real scalar scales its orthogonal range section
+by the inverse scalar. -/
+theorem orthogonalRangeSection_smul (A : E →ₗ[ℝ] F) {a : ℝ} (ha : a ≠ 0) :
+    orthogonalRangeSection (a • A) = a⁻¹ • orthogonalRangeSection A := by
+  have hker : (a • A).ker = A.ker := by
+    ext x
+    change a • A x = 0 ↔ A x = 0
+    simp [ha]
+  have hrange : (a • A).range = A.range := by
+    ext y
+    constructor
+    · rintro ⟨x,rfl⟩
+      exact A.range.smul_mem a ⟨x,rfl⟩
+    · rintro ⟨x,rfl⟩
+      refine ⟨a⁻¹ • x, ?_⟩
+      change a • A (a⁻¹ • x) = A x
+      rw [map_smul, smul_smul, mul_inv_cancel₀ ha, one_smul]
+  apply ContinuousLinearMap.ext
+  intro f
+  change orthogonalRangeSection (a • A) f = a⁻¹ • orthogonalRangeSection A f
+  apply orthogonalRangeSection_eq_of_lift (a • A) f
+  · rw [hker]
+    exact A.kerᗮ.smul_mem _ (orthogonalRangeSection_mem_ker_orthogonal A f)
+  · rw [hrange]
+    change a • A (a⁻¹ • orthogonalRangeSection A f) = A.range.starProjection f
+    rw [map_smul, smul_smul, mul_inv_cancel₀ ha, one_smul, apply_orthogonalRangeSection]
+
 theorem norm_orthogonalRangeSection_le_of_singularValue_floor (A : E →ₗ[ℝ] F) {γ : ℝ}
     (hγ : 0 < γ) (hfloor : ∀ i < finrank ℝ A.range, γ ≤ A.singularValues i) :
     ‖orthogonalRangeSection A‖ ≤ γ⁻¹ := by

@@ -327,6 +327,13 @@ private def dualRangeSection {W : Type*} [NormedAddCommGroup W] [InnerProductSpa
   letI := rieszDualInnerProduct S
   exact CriticalEmbedding.SignedPencils.P02.orthogonalRangeSection A.toLinearMap
 
+private theorem dualRangeSection_smul {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [FiniteDimensional ℝ W] (A : StrongDual ℝ W →L[ℝ] StrongDual ℝ S) {a : ℝ} (ha : a ≠ 0) :
+    dualRangeSection (a • A) = a⁻¹ • dualRangeSection A := by
+  letI := rieszDualInnerProduct W
+  letI := rieszDualInnerProduct S
+  exact CriticalEmbedding.SignedPencils.P02.orthogonalRangeSection_smul A.toLinearMap ha
+
 private theorem apply_dualRangeSection {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
     [FiniteDimensional ℝ W] (A : StrongDual ℝ W →L[ℝ] StrongDual ℝ S)
     (f : StrongDual ℝ S) (hf : f ∈ A.range) : A (dualRangeSection A f) = f := by
@@ -355,6 +362,18 @@ def mixedStressRangeSection {W : Type*} [NormedAddCommGroup W] [InnerProductSpac
     [FiniteDimensional ℝ W] (j : S ≃ₗ[ℝ] SymmetricSquare W) (C : S →L[ℝ] N)
     (ξ : StrongDual ℝ W) : StrongDual ℝ C.ker →L[ℝ] StrongDual ℝ W :=
   (dualRangeSection (projectedMixedStressPencil j C ξ)).comp (shapeKernelCovectorExtension C)
+
+/-- A nonzero real rescaling of the physical frequency rescales the fixed section
+by its reciprocal, on the same stress kernel. -/
+theorem mixedStressRangeSection_smul {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [FiniteDimensional ℝ W] (j : S ≃ₗ[ℝ] SymmetricSquare W) (C : S →L[ℝ] N)
+    (ξ : StrongDual ℝ W) {a : ℝ} (ha : a ≠ 0) :
+    mixedStressRangeSection j C (a • ξ) = a⁻¹ • mixedStressRangeSection j C ξ := by
+  have pencil : projectedMixedStressPencil j C (a • ξ) = a • projectedMixedStressPencil j C ξ := by
+    unfold projectedMixedStressPencil
+    rw [(ambientMixedAngularPencil j).map_smul a ξ] <;> exact ContinuousLinearMap.comp_smul _ _ _
+  unfold mixedStressRangeSection
+  rw [pencil, dualRangeSection_smul (projectedMixedStressPencil j C ξ) ha] <;> rfl
 
 theorem apply_mixedStressRangeSection {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
     [FiniteDimensional ℝ W] (j : S ≃ₗ[ℝ] SymmetricSquare W) (C : S →L[ℝ] N)
@@ -743,6 +762,7 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.norm_extend_shapeKernelCovector
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_mixedStressPencil_section
 #print axioms CriticalEmbedding.SignedPencils.P04.apply_mixedStressRangeSection
+#print axioms CriticalEmbedding.SignedPencils.P04.mixedStressRangeSection_smul
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_mixedStressRangeSection_bound
 #print axioms CriticalEmbedding.SignedPencils.P04.schwartz_seminorm_postcompCLM_le
 #print axioms CriticalEmbedding.SignedPencils.P04.mixedStressPencil_schwartz_section_estimates
