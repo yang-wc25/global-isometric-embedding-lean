@@ -14,7 +14,7 @@ noncomputable section
 namespace CriticalEmbedding.Coefficients.NativeStress
 
 open Set Matrix Function Bundle Manifold GlobalEmbedding.Paper Module Submodule
-open FlagStarRows Continuation Incidence.OldRows Incidence.FundedInventory Incidence.FundedGraph Incidence.PhysicalRegister
+open FlagStarRows Continuation Incidence Incidence.OldRows Incidence.FundedInventory Incidence.FundedGraph Incidence.PhysicalRegister
   Incidence.SharpBaseline Incidence.MasterGroup Incidence.DetectorElection Incidence.FundedBaseline
   DenseFundedCharacters DenseRewrittenFunding Stress
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow Installation.TerminalShapeBudget
@@ -33,8 +33,9 @@ private theorem harmonic_single_expansion (t : ℝ) :
     fourHarmonicColumn (t : Real.Angle) =
       (Real.cos t • EuclideanSpace.single 0 (1:ℝ) + Real.sin t • EuclideanSpace.single 1 (1:ℝ)) +
       (Real.cos (2*t) • EuclideanSpace.single 2 (1:ℝ) + Real.sin (2*t) • EuclideanSpace.single 3 (1:ℝ)) := by
-  ext j
-  fin_cases j <;> simp [fourHarmonicColumn,double_physical_angle,EuclideanSpace.single_apply]
+  apply PiLp.ext
+  intro j
+  fin_cases j <;> simp [fourHarmonicColumn,double_physical_angle,EuclideanSpace.single,PiLp.single_apply]
 
 /-- Both frequencies with their physical acceleration coefficients.
 In particular the second one uses the factor two of the stored
@@ -64,8 +65,8 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -93,11 +94,16 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
 
 /-- These are the literal updated fields occurring in the selected
 terminal four-part installation, at its chosen pulse and parameter. -/
-def selectedPacketTable {X Pulse : Type*} (point : X → M) (pulse : X → Pulse)
+def selectedPacketTable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+    (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) {X Pulse : Type*} (point : X → M) (pulse : X → Pulse)
     (a : NormalCoefficientParameters n) :
-    TerminalFourierData (Register n) (OldLabel n) (PublicMode n) X (fun u => Nrm (point u)) :=
-  let P := terminalSpray seed point pulse a
-  {nativeFourierTable D raw z seed point with
+    TerminalFourierData (Register n) (OldLabel n) (PublicMode n) X
+      (fun u => normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f (point u)) :=
+  let P : OldLine n → (u : X) → FourEnergy →L[ℝ] normalSpace (I := IM) f (point u) :=
+    terminalSpray (n := n) (M := M) (f := f) seed point pulse a
+  let T := nativeFourierTable (n := n) (M := M) (pos := pos) (Nmin := Nmin) (f := f) D raw z seed point
+  {T with
     cosAccel := fun l x => pairCos (P l x)
     sinAccel := fun l x => pairSin (P l x)}
 
@@ -145,7 +151,7 @@ theorem packet_native_phase {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ 
   exact inv_mul_eq_div _ _
 
 variable (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
-  (b : Basis (Fin n) ℝ Model)
+  (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 /-- Every original primitive receives the two actual physical modes of
 each selected label, with its mask and chart square coefficient. -/
@@ -154,10 +160,10 @@ theorem original_residual_packet_columns {X Pulse : Type*} (point : X → M) (pu
     (hx : point u ∈ (extChartAt IM c).source) (h : Fin ((n+1).choose 2)) :
     let x := point u
     let angles := physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
-    let B := fun l => (terminalSpray seed point pulse a l u).toLinearMap
-    originalFourierResidual D raw z sf ds x B angles (originalPrimitiveStress b hx h) =
+    let B : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (terminalSpray seed point pulse a l u).toLinearMap
+    originalFourierResidual (I := IM) D raw z sf ds x B angles (originalPrimitiveStress (I := IM) b hx h) =
       ∑ l, (installedOptionalMask D sf ds l x *
-        materialSquareRow ((materialCoframe b hx).equivFun (terminalCovector D raw z x l)) h) •
+        materialSquareRow ((materialCoframe (I := IM) b hx).equivFun (terminalCovector D raw z x l)) h) •
           packetResidualWave D raw z seed point pulse a u s l := by
   intro x angles B
   rw [originalPrimitive_residual]
@@ -169,8 +175,8 @@ theorem original_residual_packet_product {X Pulse : Type*} (point : X → M) (pu
     (a : NormalCoefficientParameters n) (y : X) (s : ℝ) (v w : TangentSpace IM (point y)) :
     let x := point y
     let angles := physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
-    let B := fun l => (terminalSpray seed point pulse a l y).toLinearMap
-    originalFourierResidual D raw z sf ds x B angles (stressProductProbe x v w) =
+    let B : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (terminalSpray seed point pulse a l y).toLinearMap
+    originalFourierResidual (I := IM) D raw z sf ds x B angles (stressProductProbe (I := IM) x v w) =
       ∑ l, ((terminalCovector D raw z x l v * terminalCovector D raw z x l w) *
         installedOptionalMask D sf ds l x) • packetResidualWave D raw z seed point pulse a y s l := by
   intro x angles B
@@ -205,14 +211,14 @@ theorem packet_three_master_phases {X Pulse : Type*} (point : X → M) (pulse : 
 
 variable {Pulse : Type*} (pulse : M → Pulse) (a : NormalCoefficientParameters n)
 local notation "Tphys" => selectedPacketTable D raw z seed (id : M → M) pulse a
-local notation "physicalAngles" s x => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
+local notation "physicalAngles" s:max x:max => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 local notation "sourceFields" => publicScalar (fundedTorusAxis n) z raw
 
 /-- Each of the three physical master labels makes one signed
 contribution to the original stress, with its own true differential. -/
 def packetMasterStress (s : ℝ) (x : M) (l : PublicMode n) (k : Fin 3) (Q : Old x) : ℝ :=
-  let φ := Tphys.read (Tphys.masterRow (l,k))
-  -Real.cos (φ x / s) * originalSquare (I := IM) x (mvfderiv IM φ x) Q
+  let φ : M → ℝ := (Tphys).read ((Tphys).masterRow (l,k))
+  (-(Real.cos (φ x / s))) * originalSquare (I := IM) x (mvfderiv IM φ x) Q
 
 theorem packetMasterStress_group (s : ℝ) (x : M) (l : PublicMode n) (Q : Old x) :
     let angles (e g i) (u : M) := publicAngle (fundedTorusAxis n) z.elementary e g i (physicalAngles s u)
@@ -221,7 +227,7 @@ theorem packetMasterStress_group (s : ℝ) (x : M) (l : PublicMode n) (Q : Old x
   intro angles
   let u := sourceFields l.1 l.2 0
   let v := sourceFields l.1 l.2 1
-  have h (k : Fin 3) : Tphys.read (Tphys.masterRow (l,k)) = ![u,v,u+v] k := by
+  have h (k : Fin 3) : (Tphys).read ((Tphys).masterRow (l,k)) = ![u,v,u+v] k := by
     simpa only [Function.comp_id] using packet_three_master_phases D raw z seed (id : M → M) pulse a l k
   have ha : angles l.1 l.2 0 x = ((u x/s : ℝ) : Real.Angle) :=
     publicAngle_physical (fundedTorusAxis n) z raw l.1 l.2 0 s x
@@ -235,11 +241,11 @@ theorem packetMasterStress_group (s : ℝ) (x : M) (l : PublicMode n) (Q : Old x
 square of the signed physical covector. -/
 theorem packetMasterStress_primitive (s : ℝ) {c x : M} (hx : x ∈ (extChartAt IM c).source)
     (l : PublicMode n) (k : Fin 3) (h : Fin ((n+1).choose 2)) :
-    let φ := Tphys.read (Tphys.masterRow (l,k))
-    packetMasterStress D raw z seed pulse a s x l k (originalPrimitiveStress b hx h) =
-      -Real.cos (φ x/s) * materialSquareRow ((materialCoframe b hx).equivFun (mvfderiv IM φ x)) h := by
+    let φ := (Tphys).read ((Tphys).masterRow (l,k))
+    packetMasterStress D raw z seed pulse a s x l k (originalPrimitiveStress (I := IM) b hx h) =
+      -Real.cos (φ x/s) * materialSquareRow ((materialCoframe (I := IM) b hx).equivFun (mvfderiv IM φ x)) h := by
   intro φ
-  exact congrArg (fun t => -Real.cos (φ x/s) * t) (originalPrimitiveStress_square b hx (mvfderiv IM φ x) h)
+  exact congrArg (fun t => -Real.cos (φ x/s) * t) (originalPrimitiveStress_square (I := IM) b hx (mvfderiv IM φ x) h)
 
 variable (m : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
@@ -266,7 +272,12 @@ private theorem physical_master_entries {J K Site L : Type*} [DecidableEq J] [De
   have amp : Incidence.siteAmplitude target d i x =
       ∑ site ∈ Finset.univ.filter (fun t => target t=i), d site x := by
     simp only [Incidence.siteAmplitude,Finset.sum_filter]
-  rw [amp,Finset.mul_sum,Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro site _
+    by_cases h : target site = i <;> simp [h]
+  have scale : δ * (∑ site ∈ Finset.univ.filter (fun t => target t=i), d site x) =
+      ∑ site ∈ Finset.univ.filter (fun t => target t=i), δ * d site x := by rw [Finset.mul_sum]
+  rw [amp,scale,Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro site _
   rw [Fintype.sum_prod_type]
@@ -352,8 +363,11 @@ theorem material_chart_read (c : M) {y : Model} (hy : y∈(extChartAt IM c).targ
     let hx : x∈e.source := e.map_target hy
     fderiv ℝ (φ ∘ e.symm) y v = mvfderiv IM φ x ((chart_tangent_equiv hx).choose.symm v) := by
   intro e x hx
-  rw [Incidence.mvfderiv_eq_chart_first hx (hφ.mdifferentiableAt (by simp)),← (chart_tangent_equiv hx).choose_spec]
-  simp only [ContinuousLinearMap.comp_apply,ContinuousLinearEquiv.coe_coe,ContinuousLinearEquiv.apply_symm_apply]
+  let T := (chart_tangent_equiv hx).choose
+  have he : mvfderiv IM (extChartAt IM c) x (T.symm v) = T (T.symm v) :=
+    DFunLike.congr_fun (chart_tangent_equiv hx).choose_spec.symm (T.symm v)
+  have tangentRead : mvfderiv IM (extChartAt IM c) x (T.symm v) = v := he.trans (T.apply_symm_apply v)
+  rw [Incidence.mvfderiv_eq_chart_first hx (hφ.mdifferentiableAt (by simp)),ContinuousLinearMap.comp_apply,tangentRead]
   rw [show extChartAt IM c x = y from e.right_inv hy]
 
 theorem sum_master_entries {O R Ax L Site : Type*} {Y : Type*} [AddCommMonoid Y]
@@ -361,10 +375,21 @@ theorem sum_master_entries {O R Ax L Site : Type*} {Y : Type*} [AddCommMonoid Y]
     (∑ entry : InstalledPacket.MasterEntry H, g entry.1 entry.2.1 entry.2.2.1 entry.2.2.2) =
       ∑ i ∈ H.axes, ∑ site ∈ H.sites i, ∑ l ∈ H.modes, ∑ k, g i site l k := by
   classical
-  simp only [InstalledPacket.MasterEntry,Fintype.sum_sigma,Fintype.sum_prod_type,Finset.sum_coe_sort]
+  simp only [InstalledPacket.MasterEntry,Fintype.sum_sigma,Fintype.sum_prod_type]
+  calc
+    _ = ∑ i : ↥H.axes, ∑ site ∈ H.sites i.val, ∑ l ∈ H.modes, ∑ k, g i.val site l k := by
+      apply Finset.sum_congr rfl
+      intro i _
+      calc
+        _ = ∑ site : ↥(H.sites i.val), ∑ l ∈ H.modes, ∑ k, g i.val site.val l k := by
+          apply Finset.sum_congr rfl
+          intro site _
+          exact Finset.sum_coe_sort H.modes (fun l => ∑ k, g i.val site.val l k)
+        _ = _ := Finset.sum_coe_sort (H.sites i.val) (fun site => ∑ l ∈ H.modes, ∑ k, g i.val site l k)
+    _ = _ := Finset.sum_coe_sort H.axes (fun i => ∑ site ∈ H.sites i, ∑ l ∈ H.modes, ∑ k, g i site l k)
 
 theorem primitive_master_provider_smooth (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (e : PublicMode n) (k : Fin 3) :
-    ContMDiff IM 𝓘(ℝ,ℝ) ∞ (Tphys.read (Tphys.masterRow (e,k))) := by
+    ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((Tphys).read ((Tphys).masterRow (e,k))) := by
   rw [packet_three_master_phases]
   have hs (j : Fin 2) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sourceFields e.1 e.2 j) :=
     linearMaterialPotential_smooth _ _ (fun _ => hf _)
@@ -394,13 +419,13 @@ theorem installedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff
     let x := point r
     let hx : x∈(extChartAt IM c).source := (extChartAt IM c).map_target hy
     let tangent := (chart_tangent_equiv hx).choose.symm
-    let Q := stressProductProbe x (tangent v) (tangent w)
+    let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
     let T := selectedPacketTable D raw z seed point (pulse ∘ point) a
     let H := materialChartDebit fourParts point
     let mark : PaidMark n M lo hi := (x,physicalAngles s x,p)
     let L := nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark
-    let B := fun l => (terminalSpray seed point (pulse ∘ point) a l r).toLinearMap
-    let R := originalFourierResidual D raw z sf ds x B mark.2.1
+    let B : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (terminalSpray seed point (pulse ∘ point) a l r).toLinearMap
+    let R := originalFourierResidual (I := IM) D raw z sf ds x B mark.2.1
     let solved (i : Fin (D.beforePulse+1)) (u : M) := solvedScalarFamily layout₀ ds base₀ ε u i
     installedAcceleration T H place axis center s y v w = place r (R Q) +
       ∑ i, (L Q i - pulseDiagonal (Fin.last D.beforePulse) p.val i *
@@ -408,13 +433,13 @@ theorem installedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff
   classical
   intro point r x hx tangent Q T H mark L B R solved
   let α (l : OldLine n) := installedOptionalScalar D raw z l
-  let φ (e : PublicMode n) (k : Fin 3) := Tphys.read (Tphys.masterRow (e,k))
+  let φ (e : PublicMode n) (k : Fin 3) := (Tphys).read ((Tphys).masterRow (e,k))
   have oldPhase (l : OldLine n) : T.read (T.residualRow l) = α l ∘ point :=
     funext fun u => nativeFourierTable_old_phase D raw z seed point l u
   have masterPhase (e : PublicMode n) (k : Fin 3) : T.read (T.masterRow (e,k)) = φ e k ∘ point := by
     have hc := packet_three_master_phases D raw z seed point (pulse ∘ point) a e k
     have ho := packet_three_master_phases D raw z seed (id : M → M) pulse a e k
-    change _ = (Tphys.read (Tphys.masterRow (e,k))) ∘ point
+    change _ = ((Tphys).read ((Tphys).masterRow (e,k))) ∘ point
     rw [ho,Function.comp_id]
     exact hc
   have oldRead (l : OldLine n) (u : Model) : fderiv ℝ (T.read (T.residualRow l)) r u =
@@ -466,7 +491,7 @@ theorem installedAcceleration_original_products {N : ℕ} (hf : ∀ i, ContMDiff
         rw [masterRead,masterRead,masterPhase]
         change _ = d site x * (δ*(if recv i=mode.1 then C.mulVec (detector i) mode.2 else 0)) *
           (-Real.cos (φ mode k x/(s:ℝ)) * originalSquare (I := IM) x (mvfderiv IM (φ mode k) x)
-            (stressProductProbe x (tangent v) (tangent w)))
+            (stressProductProbe (I := IM) x (tangent v) (tangent w)))
         rw [originalSquare_product]
         dsimp only [Function.comp_apply]
         ring
@@ -492,13 +517,13 @@ theorem installedAcceleration_gamma {N : ℕ} (hf : ∀ i, ContMDiff IM 𝓘(ℝ
     let x := point r
     let hx : x∈(extChartAt IM c).source := (extChartAt IM c).map_target hy
     let tangent := (chart_tangent_equiv hx).choose.symm
-    let Q := stressProductProbe x (tangent v) (tangent w)
+    let Q := stressProductProbe (I := IM) x (tangent v) (tangent w)
     let T := selectedPacketTable D raw z seed point (pulse ∘ point) a
     let H := materialChartDebit fourParts point
     let mark : PaidMark n M lo hi := (x,physicalAngles s x,p)
     let Γ := nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark
-    let B := fun l => (terminalSpray seed point (pulse ∘ point) a l r).toLinearMap
-    let R := originalFourierResidual D raw z sf ds x B mark.2.1
+    let B : OldLine n → FourEnergy →ₗ[ℝ] Nrm x := fun l => (terminalSpray seed point (pulse ∘ point) a l r).toLinearMap
+    let R := originalFourierResidual (I := IM) D raw z sf ds x B mark.2.1
     let solved (i : Fin (D.beforePulse+1)) (u : M) := solvedScalarFamily layout₀ ds base₀ ε u i
     let diagonal (i : Fin (D.beforePulse+1)) := pulseDiagonal (Fin.last D.beforePulse) p.val i *
       originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
@@ -525,3 +550,4 @@ theorem installedAcceleration_gamma {N : ℕ} (hf : ∀ i, ContMDiff IM 𝓘(ℝ
 #print axioms installedAcceleration_gamma
 
 end CriticalEmbedding.Coefficients.NativeStress
+
