@@ -175,7 +175,7 @@ theorem kernel_frame_original_rows (hn : 100≤n)
       κ*stressMetricForm g x Q Q≤∑ j∈S, (R j y u)^2) ∧
     (∀ S : Finset (OldLine n), (31*n+9)/10≤S.card →
       Submodule.span ℝ (range fun i : S => (R i.val y).toLinearMap)=⊤) ∧
-    (∀ ω : Fin (n/20) → ℝ, ω≠0 → let S := varyingTorusRows z.oldRows ω
+    (∀ «ω» : Fin (n/20) → ℝ, «ω»≠0 → let S := varyingTorusRows z.oldRows «ω»
       Submodule.span ℝ (range fun i : S => (R i.val y).toLinearMap)=⊤) ∧
     (∀ S : Finset (OldLine n), S.card≤(31*n+9)/10 →
       2*n-1+S.card-(31*n+9)/10≤Module.finrank ℝ (Stress.markedRowSpan (fun j => (R j y).toLinearMap) S)) ∧
@@ -214,7 +214,7 @@ theorem kernel_frame_original_rows (hn : 100≤n)
   obtain ⟨full,lower⟩ := subtable_spans_of_positive_floor (fun j => (R j y).toLinearMap)
     (fun u => stressMetricForm g x (e (build u)) (e (build u))) positive κ hκ _ total rowFloor
   refine ⟨rowFloor,fun S hS => (full S hS).1,
-    fun ω hω => (full _ (varying_torus_count z.oldRows z.primeTests ω hω)).1,lower,?_⟩
+    fun «ω» hω => (full _ (varying_torus_count z.oldRows z.primeTests «ω» hω)).1,lower,?_⟩
   intro S hS
   have dim := distinguishingScoreDimension hn
   have h := lower S (by omega)
@@ -323,3 +323,4 @@ theorem NativeMainlineWindow.kernel_jet_buffers
 #print axioms NativeMainlineWindow.kernel_jet_buffers
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+

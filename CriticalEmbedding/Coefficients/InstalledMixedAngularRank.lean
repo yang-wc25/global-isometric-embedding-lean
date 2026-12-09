@@ -335,6 +335,30 @@ theorem NativeMainlineMixedFiber.mainline {seed : UnitReferenceSeed (E := E) f} 
   obtain ⟨z,m,hm,cand,paid,_,initial,prefixPass⟩ := choose δ hδ J hJ hbase
   exact ⟨z,m,hm,cand,paid,initial,prefixPass⟩
 
+/-- Extract the original complex-direction window at the coupling of the
+mixed frame, retaining the election and the material prefix bounds. -/
+theorem NativeMainlineMixedFiber.complex_directions {seed : UnitReferenceSeed (E := E) f} {Nmin : Fin 2 → ℕ}
+    {f₀ : D.Inputs → M → ℝ} {t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ}
+    {b : Module.Basis (Fin n) ℝ E} {g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _)}
+    {old : Set (OldLine n → M → ℝ)} {bank : Set (Fin 2 → M → ℝ)}
+    {w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n)}
+    {region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)} {lo hi : ℝ} {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
+    (mixed : NativeMainlineMixedFiber D seed Nmin f₀ t b g old bank w region lo hi C) :
+    NativeComplexDirectionFiber D Nmin f₀ t b g old bank w region lo hi C := by
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,choose⟩ := mixed
+  unfold NativeComplexDirectionFiber
+  intro raw base
+  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,?_⟩
+  intro δ hδ J hJ hbase
+  obtain ⟨z,m,hm,cand,paid,bounds,initial,prefixPass⟩ := choose δ hδ J hJ hbase
+  refine ⟨z,m,hm,cand,paid,?_,initial,prefixPass⟩
+  intro upper hu
+  obtain ⟨ε,hε,κ,hκ,geometry,marks,_,_⟩ := bounds upper hu
+  refine ⟨ε,hε,κ,hκ,geometry,?_⟩
+  intro mark
+  obtain ⟨exactHeld,_,_,complex⟩ := marks mark
+  exact ⟨exactHeld,complex⟩
+
 theorem NativeMainlineFiber.mixed_kernel (seed : UnitReferenceSeed (E := E) f) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
     (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (f₀ i))
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
@@ -437,6 +461,7 @@ theorem exists_native_mainline_mixed_kernel (f : M → ReferenceAmbient n)
 #print axioms NativeMainlineWindow.choose_reference_mixed_kernel
 #print axioms NativeInventory.elect_mixed_angular
 #print axioms NativeMainlineMixedFiber.mainline
+#print axioms NativeMainlineMixedFiber.complex_directions
 #print axioms NativeMainlineFiber.mixed_kernel
 #print axioms NativeInventory.elect_mainline_mixed_kernel
 #print axioms exists_native_mainline_mixed_kernel
