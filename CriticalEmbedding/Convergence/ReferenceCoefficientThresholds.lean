@@ -25,30 +25,30 @@ open Smoothing
 
 section CompactCoefficients
 
-variable {X Z ι : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [Fintype ι]
+variable {X Z «ι» : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [Fintype «ι»]
 
 /-- The price is derived from the actual finite collection of smooth
 coefficient functions, including an empty collection or empty supports. -/
-theorem exists_compact_coefficient_jet_price (T : ι → Set X) (compact : ∀ a, IsCompact (T a))
-    (f : ι → X → Z) (smooth : ∀ a z, z ∈ T a → ContDiffAt ℝ ∞ (f a) z)
+theorem exists_compact_coefficient_jet_price (T : «ι» → Set X) (compact : ∀ a, IsCompact (T a))
+    (f : «ι» → X → Z) (smooth : ∀ a z, z ∈ T a → ContDiffAt ℝ ∞ (f a) z)
     (offset m : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ a k, k ≤ m → ∀ z ∈ T a,
       ‖iteratedFDeriv ℝ (k + offset) (f a) z‖ ≤ K := by
   classical
-  have each (a : ι) (k : Fin (m + 1)) :
+  have each (a : «ι») (k : Fin (m + 1)) :
       ∃ C : ℝ, ∀ z ∈ T a, ‖iteratedFDeriv ℝ (k.val + offset) (f a) z‖ ≤ C := by
     apply (compact a).exists_bound_of_continuousOn
     intro z hz
     exact ((smooth a z hz).iteratedFDeriv_right (m := 0) (by simp)).continuousAt.continuousWithinAt
   choose C cost using each
-  let K : ℝ := ∑ p : ι × Fin (m + 1), max 0 (C p.1 p.2)
+  let K : ℝ := ∑ p : «ι» × Fin (m + 1), max 0 (C p.1 p.2)
   have hK : 0 ≤ K := Finset.sum_nonneg (fun p _ ↦ le_max_left _ _)
   refine ⟨K, hK, ?_⟩
   intro a k hk z hz
   let i : Fin (m + 1) := ⟨k, by omega⟩
   exact ((cost a i z hz).trans (le_max_right _ _)).trans
-    (Finset.single_le_sum (s := Finset.univ) (f := fun p : ι × Fin (m + 1) ↦ max 0 (C p.1 p.2))
+    (Finset.single_le_sum (s := Finset.univ) (f := fun p : «ι» × Fin (m + 1) ↦ max 0 (C p.1 p.2))
       (fun p _ ↦ le_max_left _ _) (Finset.mem_univ (a, i)))
 
 /-- An explicit price for a fixed source. The added one makes this allowance
@@ -83,13 +83,13 @@ theorem fixedSourceThreshold_spec {K ε target : ℝ} (hK : 0 ≤ K) (hε : 0 < 
 
 /-- One actual source price yields all positive-weight entries. `loss` is
 arbitrary: the norm of the jet is derived before this loss is selected. -/
-theorem exists_fixed_source_weighted_table (T : ι → Set X) (compact : ∀ a, IsCompact (T a))
-    (f : ι → X → Z) (smooth : ∀ a z, z ∈ T a → ContDiffAt ℝ ∞ (f a) z)
+theorem exists_fixed_source_weighted_table (T : «ι» → Set X) (compact : ∀ a, IsCompact (T a))
+    (f : «ι» → X → Z) (smooth : ∀ a z, z ∈ T a → ContDiffAt ℝ ∞ (f a) z)
     (offset m : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (ε target : ℝ), 0 < ε → 0 < target →
       0 < fixedSourceThreshold K ε target ∧ fixedSourceThreshold K ε target < 1 ∧
       ∀ (h u : ℝ), 0 < h → h ≤ fixedSourceThreshold K ε target → 0 < u → u ≤ 1 →
-      ∀ (loss : ℕ) (a : ι) (k : ℕ), loss < k → k ≤ m → ∀ z ∈ T a,
+      ∀ (loss : ℕ) (a : «ι») (k : ℕ), loss < k → k ≤ m → ∀ z ∈ T a,
         (u * h ^ ε) ^ (k - loss) * ‖iteratedFDeriv ℝ (k + offset) (f a) z‖ ≤ target := by
   obtain ⟨K, hK, jets⟩ := exists_compact_coefficient_jet_price T compact f smooth offset m
   refine ⟨K, hK, ?_⟩
@@ -101,7 +101,7 @@ theorem exists_fixed_source_weighted_table (T : ι → Set X) (compact : ∀ a, 
 
 /-- A separate low table is preserved verbatim. The amplitude only pays
 entries whose assigned width exponent is strictly positive. -/
-theorem fixed_source_full_table {T : ι → Set X} {f : ι → X → Z} {offset m loss : ℕ}
+theorem fixed_source_full_table {T : «ι» → Set X} {f : «ι» → X → Z} {offset m loss : ℕ}
     {K ε target h u : ℝ} (hK : 0 ≤ K) (hε : 0 < ε) (htarget : 0 < target)
     (hh : 0 < h) (ht : h ≤ fixedSourceThreshold K ε target) (hu : 0 < u) (hu1 : u ≤ 1)
     (low : ∀ a k, k ≤ loss → k ≤ m → ∀ z ∈ T a,
@@ -120,8 +120,8 @@ end CompactCoefficients
 
 section PhysicalReference
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype ι]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
 
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -130,13 +130,13 @@ local notation "IY" => 𝓘(ℝ, Y)
 
 /-- The reference in common native target units. A constant choice of target
 origin is immaterial to its first array and all its subsequent derivatives. -/
-def nativeReferenceMap (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {v : ℝ // 0 < v})
-    (Fstar : M → Y) (a : ι) : X → Y :=
+def nativeReferenceMap (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X) (s : {v : ℝ // 0 < v})
+    (Fstar : M → Y) (a : «ι») : X → Y :=
   (s : ℝ)⁻¹ • (Fstar ∘ (A.nativeCharts c s a).symm)
 
-theorem nativeReferenceMap_smooth (A : BufferedScalarAtlas ι n M) (c : ι → X)
+theorem nativeReferenceMap_smooth (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar)
-    (a : ι) (z : X) (hz : z ∈ A.observationSet c s a) :
+    (a : «ι») (z : X) (hz : z ∈ A.observationSet c s a) :
     ContDiffAt ℝ ∞ (nativeReferenceMap A c s Fstar a) z := by
   have target := nativeOuterCutoff_support_in_chart (A.supportCutoff a) (c a) s hz
   have coordinate := contMDiffAt_symm_of_mem_maximalAtlas
@@ -148,7 +148,7 @@ theorem nativeReferenceMap_smooth (A : BufferedScalarAtlas ι n M) (c : ι → X
 /-- Book the later block's first-array coefficient table on this same fixed
 reference and fixed physical scale. The low first-array entries are not
 inputs to this high-only conclusion. -/
-theorem exists_fixed_reference_first_array_cap (A : BufferedScalarAtlas ι n M) (c : ι → X)
+theorem exists_fixed_reference_first_array_cap (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar)
     (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∃ cap : ℝ, 0 < cap ∧ cap < 1 ∧ ∀ (h u : ℝ), 0 < h → h ≤ cap → 0 < u → u ≤ 1 →
@@ -167,7 +167,7 @@ theorem exists_fixed_reference_first_array_cap (A : BufferedScalarAtlas ι n M) 
 /-- All later grades of the same attained source have their own positive
 allowances. The entire sequence of allowances precedes every future incoming
 map and every finite duration of the blocks. -/
-theorem exists_fixed_reference_block_caps (A : BufferedScalarAtlas ι n M) (c : ι → X)
+theorem exists_fixed_reference_block_caps (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar)
     (m : ℕ → ℕ) (ε : ℕ → ℝ) (hε : ∀ r, 0 < ε r) :
     ∃ cap : ℕ → ℝ, (∀ r, 0 < cap r ∧ cap r < 1) ∧
@@ -182,7 +182,7 @@ theorem exists_fixed_reference_block_caps (A : BufferedScalarAtlas ι n M) (c : 
 /-- Reserve the original block-zero allowance and only price the later
 source tables from the now attained reference. This is the order of choices
 needed when the initial reference itself was built after h₀ was fixed. -/
-theorem exists_reference_tail_caps (A : BufferedScalarAtlas ι n M) (c : ι → X)
+theorem exists_reference_tail_caps (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar)
     (m : ℕ → ℕ) (ε : ℕ → ℝ) (hε : ∀ r, 0 < ε r) (first : ℝ) (hfirst : 0 < first) :
     ∃ analytic : ℕ → ℝ, analytic 0 = first ∧ (∀ r, 0 < analytic r) ∧
@@ -204,7 +204,7 @@ theorem exists_reference_tail_caps (A : BufferedScalarAtlas ι n M) (c : ι → 
 /-- The high coefficients of the later source can be paid without changing
 the initial amplitude already required of the installed map. -/
 theorem exists_reference_caps_preserving_initial_amplitude
-    (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {v : ℝ // 0 < v})
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X) (s : {v : ℝ // 0 < v})
     (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar) (b : ℕ → TransferBlock)
     (initial : ℕ → ℝ) (hi : 0 < initial 0) (ρ : ℝ) (hρ : 0 < ρ) :
     ∃ analytic : ℕ → ℝ, (∀ r, 0 < analytic r) ∧
