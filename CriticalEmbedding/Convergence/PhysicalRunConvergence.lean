@@ -754,6 +754,124 @@ def physicalInstallationNativeCost (A : BufferedScalarAtlas ι n M) (f : M → Y
   let charge := fun i z ↦ max ‖u i ((s : ℝ)⁻¹ • z)‖ ‖fderiv ℝ (u i) ((s : ℝ)⁻¹ • z)‖
   sSup (insert 0 (⋃ i : ι, charge i '' tsupport (A.cutoff i)))
 
+/-- Original chart values pay the inverse width once. In the derivative
+the affine change of variables cancels that width before the supremum
+over the cutoff supports is taken. -/
+theorem physicalInstallationNativeCost_le_of_chart_bounds (A : BufferedScalarAtlas ι n M)
+    (f : M → Y) (smooth : ContMDiff IM IY ∞ f) (s : {r : ℝ // 0 < r})
+    {slope : ℝ} (positive : 0 < slope) (value deriv : ℝ≥0)
+    (measured : ∀ i z, z ∈ tsupport (A.cutoff i) →
+      ‖f ((A.chart i).symm z)‖ ≤ value ∧
+      ‖fderiv ℝ (f ∘ ((A.chart i).symm : X → M)) z‖ ≤ deriv) :
+    physicalInstallationNativeCost A f s slope ≤ max ((value:ℝ) / (s:ℝ)) (deriv:ℝ) / slope := by
+  let fee := max ((value:ℝ) / (s:ℝ)) (deriv:ℝ)
+  have nonneg : 0 ≤ fee := deriv.property.trans (le_max_right _ _)
+  unfold physicalInstallationNativeCost
+  apply csSup_le ⟨0,Set.mem_insert _ _⟩
+  intro r hr
+  rcases Set.mem_insert_iff.mp hr with h | h
+  · subst r
+    exact div_nonneg nonneg positive.le
+  obtain ⟨i,z,hz,rfl⟩ := Set.mem_iUnion.mp h
+  let e := A.chart i
+  let G := f ∘ (e.symm : X → M)
+  let w := (s:ℝ)⁻¹ • z
+  let scale : X →L[ℝ] X := (s:ℝ) • ContinuousLinearMap.id ℝ X
+  have back : scale w = z := by
+    change (s:ℝ) • ((s:ℝ)⁻¹ • z) = z
+    rw [smul_smul,mul_inv_cancel₀ s.property.ne',one_smul]
+  have chart : ContDiffAt ℝ ∞ G z :=
+    (smooth.contMDiffAt.comp _ (contMDiffAt_symm_of_mem_maximalAtlas
+      (A.smoothChart i) (A.supportCutoff i hz))).contDiffAt
+  have outer : HasFDerivAt G (fderiv ℝ G z) (scale w) := by
+    rw [back]
+    exact (chart.differentiableAt (by simp)).hasFDerivAt
+  have chain := ((outer.comp w scale.hasFDerivAt).const_smul (((s:ℝ)*slope)⁻¹)).fderiv
+  have derivative : fderiv ℝ (Endpoint.nativeInstallationDisplacement f e 0 s slope) w =
+      slope⁻¹ • fderiv ℝ G z := by
+    calc
+      _ = ((s:ℝ)*slope)⁻¹ • (fderiv ℝ G z).comp scale := by
+        simpa only [Endpoint.nativeInstallationDisplacement,zero_add] using chain
+      _ = _ := by
+        apply ContinuousLinearMap.ext
+        intro v
+        change ((s:ℝ)*slope)⁻¹ • (fderiv ℝ G z ((s:ℝ) • v)) = slope⁻¹ • (fderiv ℝ G z v)
+        rw [map_smul,smul_smul,show ((s:ℝ)*slope)⁻¹*(s:ℝ) = slope⁻¹ by
+          field_simp [s.property.ne',positive.ne'] <;> ring]
+  have position : Endpoint.nativeInstallationDisplacement f e 0 s slope w =
+      ((s:ℝ)*slope)⁻¹ • f (e.symm z) := by
+    unfold Endpoint.nativeInstallationDisplacement
+    rw [zero_add,show (s:ℝ) • w = z from back]
+  have hp := mul_pos s.property positive
+  change max ‖Endpoint.nativeInstallationDisplacement f e 0 s slope w‖
+    ‖fderiv ℝ (Endpoint.nativeInstallationDisplacement f e 0 s slope) w‖ ≤ fee / slope
+  simp only [position,derivative,norm_smul,Real.norm_eq_abs,
+    abs_of_pos (inv_pos.mpr hp),abs_of_pos (inv_pos.mpr positive)]
+  apply max_le
+  · calc
+      _ ≤ ((s:ℝ)*slope)⁻¹ * (value:ℝ) :=
+        mul_le_mul_of_nonneg_left (measured i z hz).1 (inv_pos.mpr hp).le
+      _ = ((value:ℝ)/(s:ℝ)) / slope := by field_simp [s.property.ne',positive.ne'] <;> ring
+      _ ≤ _ := div_le_div_of_nonneg_right (le_max_left _ _) positive.le
+  · calc
+      _ ≤ slope⁻¹ * (deriv:ℝ) := mul_le_mul_of_nonneg_left (measured i z hz).2 (inv_pos.mpr positive).le
+      _ = (deriv:ℝ) / slope := by rw [div_eq_mul_inv,mul_comm]
+      _ ≤ _ := div_le_div_of_nonneg_right (le_max_right _ _) positive.le
+
+/-- An original value and first-derivative price schedule pays the
+canonical derivative account of the very same finite installation.
+The stage slopes cancel separately, including on an empty prefix. -/
+theorem physicalInstallationDerivativeCost_le_of_chart_bounds (A : BufferedScalarAtlas ι n M)
+    (F : ℕ → M → Y) (m : ℕ) (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ)
+    (value deriv : ℕ → ℝ≥0) (smooth : ∀ j ≤ m, ContMDiff IM IY ∞ (F j))
+    (positive : ∀ j < m, 0 < slope j)
+    (measured : ∀ j < m, ∀ i z, z ∈ tsupport (A.cutoff i) →
+      ‖(F (j+1)-F j) ((A.chart i).symm z)‖ ≤ value j ∧
+      ‖fderiv ℝ ((F (j+1)-F j) ∘ ((A.chart i).symm : X → M)) z‖ ≤ deriv j) :
+    Endpoint.installationDerivativeCost slope
+      (fun j ↦ physicalInstallationNativeCost A (F (j+1)-F j) (width j) (slope j)) m ≤
+      ∑ j ∈ Finset.range m, max ((value j:ℝ)/(width j:ℝ)) (deriv j:ℝ) := by
+  apply Finset.sum_le_sum
+  intro j hj
+  have inPrefix := Finset.mem_range.mp hj
+  have cost := physicalInstallationNativeCost_le_of_chart_bounds A (F (j+1)-F j)
+    ((smooth (j+1) (by omega)).sub (smooth j inPrefix.le)) (width j) (positive j inPrefix)
+    (value j) (deriv j) (measured j inPrefix)
+  rw [mul_comm]
+  exact (le_div_iff₀ (positive j inPrefix)).mp cost
+
+/-- Buy an amplitude from the finite raw chart rates and the height
+allowance before seeing the physical path, its widths or its slopes. -/
+theorem exists_physicalInstallation_chart_amplitude (A : BufferedScalarAtlas ι n M)
+    (m : ℕ) (rate : ℕ → ℝ≥0) {allowance : ℝ} (allow : 0 < allowance) :
+    ∃ cap : ℝ, 0 < cap ∧ ∀ a : ℝ≥0, (a:ℝ) ≤ cap →
+      ∀ (F : ℕ → M → Y) (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ),
+        (∀ j ≤ m, ContMDiff IM IY ∞ (F j)) → (∀ j < m, 0 < slope j) →
+        (∀ j < m, ∀ i z, z ∈ tsupport (A.cutoff i) →
+          ‖(F (j+1)-F j) ((A.chart i).symm z)‖ ≤ (width j:ℝ) * ((a:ℝ) * rate j) ∧
+          ‖fderiv ℝ ((F (j+1)-F j) ∘ ((A.chart i).symm : X → M)) z‖ ≤ (a:ℝ) * rate j) →
+        Endpoint.installationDerivativeCost slope
+          (fun j ↦ physicalInstallationNativeCost A (F (j+1)-F j) (width j) (slope j)) m ≤ allowance := by
+  let total := ∑ j ∈ Finset.range m, (rate j:ℝ)
+  have nonneg : 0 ≤ total := Finset.sum_nonneg (fun j _ ↦ (rate j).property)
+  have den : 0 < 1+total := by linarith
+  refine ⟨allowance/(1+total),div_pos allow den,?_⟩
+  intro a small F width slope smooth pos raw
+  let deriv := fun j ↦ a * rate j
+  let value := fun j ↦ (⟨(width j:ℝ),(width j).property.le⟩ : ℝ≥0) * deriv j
+  have estimate := physicalInstallationDerivativeCost_le_of_chart_bounds A F m width slope value deriv
+    smooth pos raw
+  have cancel (j : ℕ) : max ((value j:ℝ)/(width j:ℝ)) (deriv j:ℝ) = (a:ℝ) * rate j := by
+    change max (((width j:ℝ)*((a:ℝ)*rate j))/(width j:ℝ)) ((a:ℝ)*rate j) = (a:ℝ)*rate j
+    rw [show ((width j:ℝ)*((a:ℝ)*rate j))/(width j:ℝ) = (a:ℝ)*rate j by
+      field_simp [(width j).property.ne'] <;> ring,max_self]
+  calc
+    _ ≤ _ := estimate
+    _ = (a:ℝ)*total := by
+      simp only [cancel,total,Finset.mul_sum]
+    _ ≤ (a:ℝ)*(1+total) := mul_le_mul_of_nonneg_left (by linarith) a.property
+    _ ≤ allowance := (le_div_iff₀ den).mp small
+
 /-- Smoothness of the actual finite path supplies its native displacement
 germs at the measured costs. Every germ uses the chart of a positive
 partition summand and the very same increment as the finite history. -/
@@ -934,6 +1052,9 @@ theorem exists_short_seed_native_installation_run_with_metric (hn : 7 ≤ n)
     (fun j hj ↦ (slopes j hj).ne')
   exact install F debit width slope cost m J μ read smoothSeed grade hμ hμ1 slopes widths steps
 
+#print axioms physicalInstallationNativeCost_le_of_chart_bounds
+#print axioms physicalInstallationDerivativeCost_le_of_chart_bounds
+#print axioms exists_physicalInstallation_chart_amplitude
 #print axioms physicalInstallationNativeSteps_of_smooth_prefix
 #print axioms exists_short_seed_native_installation_run_with_metric
 #print axioms exists_short_critical_seed_with_height

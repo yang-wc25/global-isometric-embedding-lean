@@ -48,6 +48,7 @@ theorem le_commonMaterialDeterminantPrice (p : Fin 3 → Pos) (i : Fin 3) :
 
 variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (u : Module.Basis J ℝ F)
 variable (inverse : Fin 3 → MixedInverseRates) (kernel : Fin 3 → MaterialGridKernelCosts) (cost : NativeGridSeedCosts)
+variable (terminalRow : Fin 3 → ℝ≥0)
 local notation "frac" => commonMaterialSpectralFraction (fun i ↦ (kernel i).spectralFraction j β u (inverse i))
 local notation "price" => commonMaterialDeterminantPrice cost.determinant
 local notation "raw" => (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates u (inverse i))
@@ -237,6 +238,49 @@ open CriticalEmbedding.Phase1 Correction.IntegerCarriers
 local notation "ballₜ" => (fun c : Iₐ ↦ closedBall (centerₐ c) (materialGridRadius n b))
 local notation "mapₜ" => (fun c : Iₐ ↦ (siteₐ).G ∘ (((siteₐ).chart c.val.1).symm : X → M))
 local notation "vₜ" => Real.sqrt (site.amplitude^blockExponent r)
+
+/-- Coarse terminal data for the surviving material words on one purchased grid. -/
+structure CommonGridTerminalMeanGeometry (rowPrice : ℝ≥0) where
+  exponent : Iₐ → Row → ℝ
+  determinant : Iₐ → Row → ℝ
+  band : ∀ c (l : ↥(labelsₐ c)), exponent c l = blockExponent r ∨ exponent c l = blockExponent r+2*(Pₐ).β
+  detBudget : ∀ c (l : ↥(labelsₐ c)), determinant c l ≤ 1 ∧
+      site.amplitude^(Pₐ).detLoss ≤ (cost.det i:ℝ)*determinant c l
+  mean : MaterialGridMeanData (q := q) j β u site phase wave r m raw cost U V Z i
+  block : TransferBlock
+  book : CorrectionSourceObservation site.atlas block Nₐ
+  phasePrice : ℝ≥0
+  src : κ → ι
+  letter : κ → StrongDual ℝ X
+  offset : κ → ℝ
+  phaseCap : (phasePrice:ℝ)*max 1 (block.transitionPrice:ℝ) ≤ (inverse i).phase
+  jetCap : (phasePrice:ℝ)*(max 1 (block.transitionPrice:ℝ))^(Nₐ+1) ≤ (inverse i).phaseJet
+  hessianCap : (phasePrice:ℝ)*(block.transitionPrice:ℝ)^2 ≤ (kernel i).hessian
+  domain : ∀ c : Iₐ, ↥(labelsₐ c) → Set X
+  frame : ∀ c : Iₐ, ↥(labelsₐ c) → X → E q →L[ℝ] Y
+  strength : ∀ c : Iₐ, ↥(labelsₐ c) → X → E q →L[ℝ] E q
+  centerKernel : ∀ c (l : ↥(labelsₐ c)),
+      (physicalMaterialShapeRow j (siteₐ).slope (mapₜ c) (frame c l) (strength c l) (centerₐ c)).ker ≃ₗᵢ[ℝ] F
+  nominal : ∀ c : Iₐ, ↥(labelsₐ c) → StrongDual ℝ X
+  measured : ∀ c (l : ↥(labelsₐ c)), ballₜ c ⊆ (siteₐ).obs c.val.1 →
+      let w := site.amplitude^exponent c l
+      let row := physicalMaterialShapeRow j (siteₐ).slope (mapₜ c) (frame c l) (strength c l) (centerₐ c)
+      let ξ := ∑ k ∈ l.val.support, ((l.val k:ℝ)*(w/(siteₐ).wavelength c.val.1 k)) •
+        fderiv ℝ ((siteₐ).phase c.val.1 k) (centerₐ c)
+      IsOpen (domain c l) ∧ ballₜ c ⊆ domain c l ∧ Real.sqrt w ≤ determinant c l ∧
+      (∀ k ∈ l.val.support, w ≤ (siteₐ).wavelength c.val.1 k ∧ ‖letter k‖ ≤ phasePrice ∧
+        ContDiffOn ℝ ∞ ((siteₐ).phase c.val.1 k) (domain c l)) ∧
+      (∀ z ∈ ballₜ c, ∀ k ∈ l.val.support,
+        src k ∈ site.atlas.part.fintsupport (((siteₐ).chart c.val.1).symm z) ∧
+        (siteₐ).phase c.val.1 k =ᶠ[𝓝 z] materialAffinePhase site.atlas site.center site.scale
+          (src k) (letter k) (offset k) ∘ (((siteₐ).chart c.val.1).symm : X → M)) ∧
+      ‖Complex.ofRealCLM.comp (nominal c l)‖+1 ≤ (kernel i).angles ∧
+      dist ξ (nominal c l) ≤ ((kernel i).spectralFraction j β u (inverse i):ℝ)*determinant c l ∧
+      2*determinant c l ≤ |Matrix.det (fun k t ↦
+        normedMixedStressPencil j row (nominal c l) (β t) ((centerKernel c l).symm (u k)))| ∧
+      PhysicalSourceRowGeometry j (siteₐ).slope (mapₜ c) (frame c l) (strength c l) (domain c l) (ballₜ c)
+        vₜ vₜ Nₐ (inverse i).immersion (inverse i).position rowPrice (inverse i).rightInverse
+        (inverse i).frame (inverse i).strength
 
 /-- Install the observed words of the common mesh from the terminal geometry
 at the original coarse width. The actual affine phases and center pencils
@@ -465,6 +509,76 @@ theorem CommonGridMaterialData.exists_stage_preserving_exponent
     D.exists_stage_preserving_geometry j β u inverse kernel cost site phase wave r m o b box U cover V Z i
       enough purchase priorV priorZ small fits width cap loss carry primary second third
   exact ⟨s,mean,returned,selected,sameWidth⟩
+
+/-- On a purchased mesh the selected material rows and their mean belong to
+the same stage. The row receipt uses that stage word's metric and samples. -/
+def TerminalMaterialGridStage (rowPrice : ℝ≥0) : Prop :=
+  ∀ G : CommonGridTerminalMeanGeometry (q := q) j β u inverse kernel cost
+      site phase wave r m o b box U cover V Z i rowPrice,
+    (1 ≤ i.val → (siteₐ).uses V ((siteₐ).forcing U U U 0)) →
+    (2 ≤ i.val → (siteₐ).uses Z ((siteₐ).forcing U V U 1)) →
+    (cover.loss:ℝ) ≤ (cost.primaryCount.loss:ℝ)*((Pₐ).β+(Pₐ).η) →
+    velₐ U 0 → (1 ≤ i.val → velₐ V 1) → (2 ≤ i.val → velₐ Z 2) →
+    ∃ D : CommonGridMaterialData (q := q) j β u inverse kernel cost site phase wave r m o b box U cover V Z i,
+      D.mean = G.mean ∧ D.exponent = G.exponent ∧ D.determinant = G.determinant ∧
+      ∃ s : MixedStageInput (Cut := Iₐ) (q := q) j β u siteₐ (buffered i) (ratesₐ i)
+          (quarticFeedbackBase m depthₐ i) depthₐ U V Z i cover,
+        (finiteNormalMean Finset.univ s.summands).field = (finiteNormalMean Finset.univ G.mean.summands).field ∧
+        MaterialGridReturn j β u site phase wave r m raw cost box U cover s ∧
+        (∀ a, (s.words a).label ∈ labelsₐ (s.cut a) ∧
+          (s.words a).exponent = G.exponent (s.cut a) (s.words a).label) ∧
+        (∀ a, (s.words a).source = (s.cut a).val.1 ∧
+          (s.words a).outerBody = physicalGridSourceBody site.atlas site.center site.scale o b
+            (s.cut a).val.1 (s.cut a).val.2) ∧
+        ∀ a, D.PurchasedRow j β u inverse kernel cost site phase wave r m o b box U cover V Z i
+          (s.cut a) (s.words a).label (s.words a).B (s.words a).samples (s.words a).H
+
+section PrepaidTerminalRows
+local notation "Rₜ" => (fun i : Fin 3 ↦ (terminalMaterialRowBooks (inverse i) (kernel i) (terminalRow i)).1)
+local notation "Cₜ" => (fun i : Fin 3 ↦ (terminalMaterialRowBooks (inverse i) (kernel i) (terminalRow i)).2)
+local notation "Pᵣ" => pricedGridParameters (κ := κ) (q := q) j β u site.atlas winₐ r m
+  (fun i ↦ MaterialGridKernelCosts.rates u (Rₜ i)) cost
+
+/-- Reserve the three coarse row prices before selecting the feedback parameters
+and the common grid. The material on each subsequent selected label produces
+the stage and the receipt of the very row installed on that label. -/
+theorem PhysicalIterationStandard.exists_prepaid_terminal_material_stages
+    (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
+    (same : site.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
+    (cap : site.amplitude ≤ commonMaterialGridCap (κ := κ) (q := q) j β u Rₜ Cₜ cost site.atlas winₐ r m)
+    (width : site.exponent = blockExponent r+2*(Pᵣ).β)
+    (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a) :
+    let f := commonMaterialMeshFraction j β u Rₜ Cₜ cost site.atlas
+    ∃ mesh : Pos, (mesh:ℝ) = physicalGridSpacing site.amplitude p.width (B r).ε (Pᵣ).detLoss f ∧
+      (mesh:ℝ) ≤ 1 ∧
+      (∀ y, y = blockExponent r ∨ y = blockExponent r+2*(Pᵣ).β → Real.sqrt (site.amplitude^y) ≤ mesh) ∧
+      ∀ origin : ι → X, ∃ tile : Finset (Fin n → ℤ), ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+        gridCardinalStencil (nativeChart (site.chart a) (origin a) mesh z) ⊆ tile,
+        (∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) siteₐ origin mesh tile j β u (Rₜ i) (Cₜ i)
+          (quarticFeedbackSourceOrder m depthₐ i) (site.amplitude^(Pᵣ).detLoss) (cost.det i) stencil) ∧
+        ∀ (U : Weight) (cover : MixedPrimaryCover siteₐ U) (V Z : Weight) (i : Fin 3),
+          TerminalMaterialGridStage (q := q) j β u Rₜ Cₜ cost site phase wave r m origin mesh tile
+            U cover V Z i (terminalRow i) := by
+  intro f
+  have bounds := commonMaterialGridCap_spec (κ := κ) (q := q) j β u Rₜ Cₜ cost site.atlas winₐ r m
+  obtain ⟨mesh,equal,small,fit,boxes⟩ := std.exists_common_material_grid j β u Rₜ Cₜ cost siteₐ m same exp cap
+  refine ⟨mesh,equal,small,fit,?_⟩
+  intro origin
+  obtain ⟨tile,stencil,purchase⟩ := boxes origin
+  refine ⟨tile,stencil,purchase,?_⟩
+  intro U cover V Z i G priorV priorZ loss primary second third
+  obtain ⟨D,hm,he,hd,_⟩ := CommonGridMaterialData.of_terminal_mean_geometry (q := q)
+    j β u Rₜ Cₜ cost site phase wave r m origin mesh tile U cover V Z i
+    G.exponent G.determinant G.band G.detBudget G.mean G.block G.book (terminalRow i) G.phasePrice
+    (le_max_right (inverse i).shapeJet (terminalRow i)) (le_max_right (kernel i).rowSlope (terminalRow i))
+    G.src G.letter G.offset G.phaseCap G.jetCap G.hessianCap G.domain G.frame G.strength
+    G.centerKernel G.nominal G.measured stencil (purchase i)
+  obtain ⟨s,ms,returned,selected,geometry,rows,_⟩ := D.exists_stage_with_material_rows
+    j β u Rₜ Cₜ cost site phase wave r m origin mesh tile U cover V Z i stencil (purchase i)
+    priorV priorZ small fit width (cap.trans bounds.2.2.2) loss carry primary second third
+  exact ⟨D,hm,he,hd,s,by simpa only [hm] using ms,returned,by simpa only [he] using selected,geometry,rows⟩
+
+end PrepaidTerminalRows
 
 end ActualStage
 
@@ -2930,6 +3044,7 @@ end PrepaidPhysicalRun
 #print axioms CommonGridMaterialData.exists_stage_preserving_geometry
 #print axioms CommonGridMaterialData.words_with_receipt
 #print axioms CommonGridMaterialData.of_terminal_mean_geometry
+#print axioms PhysicalIterationStandard.exists_prepaid_terminal_material_stages
 #print axioms MaterialGridWordReceipt.row_of_composed_frame
 #print axioms CommonGridMaterialData.exists_stage_with_material_rows
 #print axioms commonMaterialGridCap_spec
