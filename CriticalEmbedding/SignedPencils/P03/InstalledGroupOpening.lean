@@ -45,16 +45,22 @@ private def installedOpeningRightEquiv :
     (mixedStressRieszPencil_ker j C (f.mark g).u).symm)
 
 private def transportIndependentFrame
-    {V W Z : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    {V W Z : Type*} [AddCommMonoid V] [Module ℝ V] [AddCommMonoid W] [Module ℝ W]
     [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
     {v : Fin 2 → V} {L : V →ₗ[ℝ] Z} (h : Orthonormal ℝ (L ∘ v)) (e : V ≃ₗ[ℝ] W) :
-    {w : Fin 2 → W // LinearIndependent ℝ w} :=
-  ⟨e.toLinearMap ∘ v, (LinearIndependent.of_comp (v := v) L h.linearIndependent).map'
-    e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)⟩
+    {w : Fin 2 → W // LinearIndependent ℝ w} := by
+    refine ⟨e.toLinearMap ∘ v, LinearIndependent.of_comp e.symm.toLinearMap ?_⟩
+    have he : e.symm.toLinearMap ∘ (e.toLinearMap ∘ v) = v := by
+      funext i
+      exact e.symm_apply_apply (v i)
+    rw [he]
+    exact LinearIndependent.of_comp L h.linearIndependent
 
 set_option maxHeartbeats 800000 in
 private def installedOpeningFrame :=
   transportIndependentFrame
+    (V := ↥(rightAt W₀ C₀ (f.mark g).u))
+    (W := ↥((mixedStressRieszPencil j C (f.mark g).u).ker)) (Z := F)
     (v := reframe (f.mark g).rightPair (f.frame g))
     (L := a.groupNormal hC (f.mark g).u)
     (f.normal g) (installedOpeningRightEquiv f g)
