@@ -486,6 +486,35 @@ def AppliedLastWaveform.of_physical_stage
   exact AppliedLastWaveform.of_applied_displacement fee w frame geometry position shape previousError
     previousWidth finalWidth reading sample displacement
 
+/-- The performed physical stage already contains the terminal position
+inputs in its valid material geometry. Construct that record from the
+same window before reading its actual new position and absolute anchor. -/
+def AppliedLastWaveform.of_valid_physical_stage
+    {T₀ : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
+    {data : SlowDebit.FourPartData Ord Res Ax Mode Site X} {S₀ : FourPartEntryMaterial (W := «W») T₀ data}
+    {hist : HistoryPrices} {shapeHist : ShapePrices} {J q m : ℕ} {C a oldError oldWidth : ℝ}
+    {F : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ}
+    {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale} (fee : ℝ≥0)
+    (w : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n))
+    (frame : OldFrame n (criticalDim n) q) (geometry : FourPartEntryWindow S₀ J C hist w a)
+    (shape : ShapeInputs J S₀.compact S₀.openSet S₀.initial shapeHist w frame)
+    (previousError : w.eOld ≤ oldError) (previousWidth : (shape.previousWidth : ℝ) = oldWidth)
+    (finalWidth : w.scale = s) (strength : slope m = w.μ)
+    (smoothOld : ContMDiff IM IV ∞ (F m)) (smoothNew : ContMDiff IM IV ∞ (F (m+1)))
+    (maximal : e ∈ IsManifold.maximalAtlas IM ∞ M) (insideChart : MapsTo w.point w.domain e.target)
+    (old : EqOn (nativePosition (F m ∘ (e.symm : X → M)) w.center w.scale) w.old w.domain)
+    (purchased : ∀ y ∈ w.domain, ∀ v t : X, D m (e.symm (w.point y))
+      (inverseChartTangent e (w.point y) v) (inverseChartTangent e (w.point y) t) =
+        terminalDebit T₀ data a (w.point y) v t)
+    (sample : terminalObservation w.center w.scale c s z ∈ w.observations)
+    (displacement : ∀ y ∈ w.domain, (F (m+1)-F m) (e.symm (w.point y)) = (w.scale : ℝ) • w.Z y) :
+    AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) T₀ data S₀ hist shapeHist J q m C a fee oldError oldWidth
+      F D slope e c z s := by
+  exact AppliedLastWaveform.of_physical_stage fee w frame geometry
+    (TerminalPositionInputs.of_valid geometry.valid) shape previousError previousWidth finalWidth
+    strength smoothOld smoothNew maximal insideChart old purchased sample displacement
+
+
 /-- Reading the final-to-previous radius from the actual shape input
 recovers the elected terminal ratio, before applying either estimator. -/
 theorem AppliedLastWaveform.width_ratio {T₀ : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
