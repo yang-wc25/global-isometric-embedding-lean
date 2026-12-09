@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NestedCarrierSubdivision
+import CriticalEmbedding.Coefficients.NestedCarrierRefinements
 
 /-!
 # Horizontal exactness after vertical subdivision on the original rectangles

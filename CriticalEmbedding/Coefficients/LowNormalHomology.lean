@@ -100,9 +100,12 @@ def fan (U : Set X) (a : X) (join : ∀ x∈U,JoinedIn U a x) : SingularChain X 
 
 theorem fan_inside (U : Set X) (a : X) (join : ∀ x∈U,JoinedIn U a x) (z : SingularChain X 0)
     (hz : z∈inside X U 0) : fan U a join z∈inside X U 1 := by
-  refine map_supported {σ : Simplex X 0 | range (TopCat.toSSetObjEquiv X _ σ)⊆U} _ _ ?_ z hz
+  let S : Set (Simplex X 0) := fun σ => range (TopCat.toSSetObjEquiv X _ σ) ⊆ U
+  refine map_supported S (inside X U 1) (fan U a join) ?_ z hz
   intro σ hσ
-  rw [fan_atom,fanTerm,dif_pos (hσ ⟨.single 0,rfl⟩)]
+  change fan U a join (atom σ) ∈ inside X U 1
+  have hmem : vertex σ ∈ U := hσ ⟨.single 0,rfl⟩
+  rw [fan_atom,fanTerm,dif_pos hmem]
   apply Finsupp.single_mem_supported
   rintro _ ⟨t,rfl⟩
   rw [pathEdge_apply]
@@ -115,7 +118,8 @@ theorem fan_boundary (U : Set X) (a : X) (join : ∀ x∈U,JoinedIn U a x) (z : 
     rw [inside,Finsupp.supported_eq_span_single,Submodule.span_le]
     rintro _ ⟨σ,hσ,rfl⟩
     change differential X 0 (fan U a join (atom σ))-(atom σ-concentrated a (atom σ))=0
-    rw [fan_atom,fanTerm,dif_pos (hσ ⟨.single 0,rfl⟩),path_boundary,point_vertex]
+    have hmem : vertex σ ∈ U := hσ ⟨.single 0,rfl⟩
+    rw [fan_atom,fanTerm,dif_pos hmem,path_boundary,point_vertex]
     simp [concentrated,atom,mass]
   exact sub_eq_zero.mp (show L z=0 from ker hz)
 
@@ -134,7 +138,7 @@ theorem zero_if_boundaries (U : Set X) (k : ℕ)
 theorem degree_zero (U : Set X) (ambient : IsPathConnected (univ : Set X)) (u : U.Nonempty) :
     IsZero ((integral 0).obj (TopPair.ofSubset U)) := by
   obtain ⟨a,ha⟩ := u
-  let join (x : X) (_ : x∈(univ : Set X)) := ambient.joinedIn (mem_univ a) (mem_univ x)
+  let join (x : X) (_ : x∈(univ : Set X)) := ambient.joinedIn a (mem_univ a) x (mem_univ x)
   apply zero_if_boundaries
   intro c
   have h := fan_boundary univ a join c.val (in_univ _ _ _)

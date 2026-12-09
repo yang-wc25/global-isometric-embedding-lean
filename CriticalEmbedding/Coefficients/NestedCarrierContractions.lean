@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NestedCarrierRefinements
+import CriticalEmbedding.Coefficients.NestedCarrierResolution
 
 /-!
 # Horizontal fillings after a common original rectangle has been selected

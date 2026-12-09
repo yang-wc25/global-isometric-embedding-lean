@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NestedCarrierResolution
 import CriticalEmbedding.Coefficients.NormalThomCoverCone
 import CriticalEmbedding.Coefficients.HigherNormalChainFillings
 import CriticalEmbedding.Coefficients.SingularSubdivisionChains
@@ -22,44 +23,7 @@ open SingularSubdivision.Realization SignedSingular SignedSubspaceChains SignedE
 open SingularChainComparison NormalChains SignedNormalChainComparison
 open scoped Classical BigOperators Topology
 
-section Flags
-
-variable {I : Type*} [Preorder I] {B : Type*} [AddCommGroup B] {n : ℕ}
-
-abbrev Flag (I : Type*) [Preorder I] (n : ℕ) := Fin (n+1) →o I
-
-def omit (v : Flag I (n+1)) (i : Fin (n+2)) : Flag I n :=
-  ⟨fun j => v (i.succAbove j),v.monotone.comp (Fin.strictMono_succAbove i).monotone⟩
-
-theorem first_le_omit (v : Flag I (n+1)) (i : Fin (n+2)) : v 0≤omit v i 0 :=
-  v.monotone (Fin.zero_le _)
-
-theorem omit_le_last (v : Flag I (n+1)) (i : Fin (n+2)) : omit v i (Fin.last n)≤v (Fin.last (n+1)) :=
-  v.monotone (Fin.le_last _)
-
-def alternation (g : Flag I n → B) (v : Flag I (n+1)) : B :=
-  ∑ i : Fin (n+2),((-1:ℤ)^i.val) • g (omit v i)
-
-theorem alternating_square (g : Flag I n → B) (v : Flag I (n+2)) :
-    alternation (alternation g) v=0 := by
-  let read (t : Fin (n+1) → I) : B := if h : Monotone t then g ⟨t,h⟩ else 0
-  have hit (w : Flag I n) : read w=g w := by simp only [read,dif_pos w.monotone] <;> rfl
-  have twice := congrArg (SingularSubdivision.AffineChains.extend read)
-    (SingularSubdivision.AffineChains.boundary_boundary (n+1) (SingularSubdivision.AffineChains.generator (v : Fin (n+3) → I)))
-  simp only [SingularSubdivision.AffineChains.boundary_generator,map_sum,map_smul,
-    SingularSubdivision.AffineChains.extend_generator,map_zero] at twice
-  change (∑ i : Fin (n+3),((-1:ℤ)^i.val) •
-    (∑ j : Fin (n+2),((-1:ℤ)^j.val) • read (omit (omit v i) j)))=0 at twice
-  simpa only [hit,alternation] using twice
-
-end Flags
-
 variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M)
-
-/-- The left support is invariant under the actual deck transformation;
-the right support is an ordinary region of the physical parameter space. -/
-abbrev Carrier (τ : X ⟶ X) (M : TopCat.{0}) :=
-  {p : Set X × Set M // Invariant τ p.1}
 
 abbrev source (a : Carrier τ M) := SignedChainComplex.complex (deck τ a.val.1 a.property)
 
@@ -111,7 +75,7 @@ abbrev Array (n k m : ℕ) := (v : Flag I n) →
   Entry τ G k m (nodes (v 0)) (nodes (v (Fin.last n)))
 
 def faceEntry (A : Array τ G nodes n k m) (v : Flag I (n+1)) (i : Fin (n+2)) :=
-  includeEntry τ G (nodes.monotone (first_le_omit v i)) (nodes.monotone (omit_le_last v i)) (A (omit v i))
+  includeEntry τ G (nodes.monotone (first_le_omit v i)) (nodes.monotone (omit_le_last v i)) (A («omit» v i))
 
 def coboundary (A : Array τ G nodes n k m) : Array τ G nodes (n+1) k m := fun v =>
   ∑ i : Fin (n+2),((-1:ℤ)^i.val) • faceEntry τ G nodes A v i
@@ -135,7 +99,7 @@ theorem readIn_coboundary (A : Array τ G nodes n k m) {a b : I} (v : Flag I (n+
   apply Finset.sum_congr rfl
   intro i _
   apply congrArg (fun q : Entry τ G k m (nodes a) (nodes b) => ((-1:ℤ)^i.val) • q)
-  rw [readIn_of_bounds τ G nodes A (omit v i) (lo.trans (first_le_omit v i)) ((omit_le_last v i).trans hi)]
+  rw [readIn_of_bounds τ G nodes A («omit» v i) (lo.trans (first_le_omit v i)) ((omit_le_last v i).trans hi)]
   exact include_twice τ G (nodes.monotone lo) (nodes.monotone (first_le_omit v i))
     (nodes.monotone (omit_le_last v i)) (nodes.monotone hi) _
 
@@ -151,7 +115,7 @@ theorem coboundary_squared (A : Array τ G nodes n k m) (v : Flag I (n+2)) :
   apply Finset.sum_congr rfl
   intro i _
   exact congrArg (fun q : Entry τ G k m (nodes a) (nodes b) => ((-1:ℤ)^i.val) • q)
-    (readIn_coboundary τ G nodes A (omit v i) (first_le_omit v i) (omit_le_last v i))
+    (readIn_coboundary τ G nodes A («omit» v i) (first_le_omit v i) (omit_le_last v i))
 
 def targetBoundary (j : ℕ) (A : Array τ G nodes n k m) : Array τ G nodes n k j := fun v =>
   A v ≫ (relative (region τ G (nodes (v (Fin.last n))))).d m j

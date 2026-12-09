@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NestedCarrierSubdivision
+import CriticalEmbedding.Coefficients.NestedNormalFlagFiltration
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 
 /-!
@@ -158,7 +159,7 @@ theorem evaluate_faces (A : Array τ G nodes r k m) (q : Signed τ nodes (r+1) k
     change (relativeMap (regionInto τ G (nodes (v (Fin.last (r+1)))))).f m
       (∑ i : Fin (r+2),((-1:ℤ)^i.val) •
         (relativeMap (regionMap τ G (nodes.monotone (omit_le_last v i)))).f m
-          (A (omit v i) ((sourceMap τ (nodes.monotone (first_le_omit v i))).f k
+          (A («omit» v i) ((sourceMap τ (nodes.monotone (first_le_omit v i))).f k
             (projection (sideDeck τ nodes v) k z))))= _
     rw [map_sum]
     apply Finset.sum_congr rfl

@@ -55,12 +55,12 @@ theorem equal_on_labels {B : Type*} [AddCommGroup B] (f g : Raw τ nodes r k →
   rw [ha,map_smul,map_smul,← attach_lift τ nodes s,h]
 
 def facetMap (v : Flag I (r+1)) (i : Fin (r+2)) :
-    SheetAt τ nodes v ⟶ SheetAt τ nodes (omit v i) :=
+    SheetAt τ nodes v ⟶ SheetAt τ nodes («omit» v i) :=
   nested (nodes.monotone (first_le_omit v i)).1
 
 def sideSum (v : Flag I (r+1)) (k : ℕ) :
     SingularChain (SheetAt τ nodes v) k →ₗ[ℤ] Raw τ nodes r k :=
-  ∑ i : Fin (r+2),((-1:ℤ)^i.val) • ((attach τ nodes (omit v i) k).comp (push (facetMap τ nodes v i) k))
+  ∑ i : Fin (r+2),((-1:ℤ)^i.val) • ((attach τ nodes («omit» v i) k).comp (push (facetMap τ nodes v i) k))
 
 theorem attach_horizontal (v : Flag I (r+1)) (z : SingularChain (SheetAt τ nodes v) k) :
     horizontal τ nodes r k (attach τ nodes v k z)=sideSum τ nodes v k z := by
@@ -185,7 +185,7 @@ theorem prism_vertical_zero (N r : ℕ) (q : Signed τ nodes r 0) :
     apply equal_on_labels
     intro v z
     simp only [f,g,LinearMap.comp_apply,onSheets_attach,attach_vertical,LinearMap.sub_apply,LinearMap.id_apply,
-      deformation_zero,map_sub]
+      SingularSubdivision.SmallChains.deformation_zero,map_sub]
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
   exact (congrArg (project τ nodes r 0) (DFunLike.congr_fun eq z)).trans (map_sub _ _ _)
 
@@ -199,7 +199,7 @@ theorem prism_vertical_succ (N r k : ℕ) (q : Signed τ nodes r (k+1)) :
     apply equal_on_labels
     intro v z
     simp only [f,g,LinearMap.add_apply,LinearMap.comp_apply,onSheets_attach,attach_vertical,LinearMap.sub_apply,
-      LinearMap.id_apply,← map_add,deformation_succ,map_sub]
+      LinearMap.id_apply,← map_add,SingularSubdivision.SmallChains.deformation_succ,map_sub]
   obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
   exact ((project τ nodes r (k+1)).map_add _ _).symm.trans
     ((congrArg (project τ nodes r (k+1)) (DFunLike.congr_fun eq z)).trans (map_sub _ _ _))

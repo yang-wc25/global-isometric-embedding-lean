@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NestedCarrierResolution
+import CriticalEmbedding.Coefficients.NestedNormalFlagFiltration
 
 /-!
 # Simultaneous lower rectangles for subdivided singular simplices
