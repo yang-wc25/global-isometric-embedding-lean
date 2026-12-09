@@ -49,18 +49,31 @@ structure Step (k : ℕ) where
   corrected : ∀ x,(K).d (c+k+1) (c+k) (term x)=A.value k x-B.value k x-correction x
   cycles : ∀ x,correction (SignedSingular.boundary τ k x)=0
 
+/-- Apply the signed filling to the chosen integer actions on its two chain groups. -/
+private def liftFilling {M N : Type*} [AddCommGroup M] [AddCommGroup N]
+    [mM : Module ℤ M] [mN : Module ℤ N] {k : ℕ}
+    (d : M →ₗ[ℤ] N) (z : ChainGroup τ k →ₗ[ℤ] N)
+    (fill : ∀ σ : Simplex X k, ∃ a : M, d a = z (projection τ k (atom σ))) :
+    {t : ChainGroup τ k →ₗ[ℤ] M // ∀ x, d (t x) = z x} := by
+  have hm : mM = AddCommGroup.toIntModule M := Subsingleton.elim _ _
+  have hn : mN = AddCommGroup.toIntModule N := Subsingleton.elim _ _
+  subst mM
+  subst mN
+  exact ⟨SignedSimplexFillings.lifted τ square free d z fill,
+    SignedSimplexFillings.lifted_boundary τ square free d z fill⟩
+
 variable (reads : ∀ σ : Simplex X 0,classOf P c (atVertex A σ)=classOf P c (atVertex B σ))
 
 def start : Step A B 0 := by
   let z := A.value 0-B.value 0
   have fill (σ : Simplex X 0) : ∃ v : (K).X (c+1),(K).d (c+1) c v=z (projection τ 0 (atom σ)) :=
     (classOf_eq P c (atVertex A σ) (atVertex B σ)).mp (reads σ)
-  let t := SignedSimplexFillings.lifted τ square free ((K).d (c+1) c).hom z fill
-  refine ⟨t,0,?_,fun _ => rfl⟩
+  let t := liftFilling (τ := τ) (square := square) (free := free) ((K).d (c+1) c).hom z fill
+  refine ⟨t.val,0,?_,fun _ => rfl⟩
   intro x
-  change (K).d (c+1) c (t x)=A.value 0 x-B.value 0 x-0
+  change (K).d (c+1) c (t.val x)=A.value 0 x-B.value 0 x-0
   rw [sub_zero]
-  exact SignedSimplexFillings.lifted_boundary τ square free _ z fill x
+  exact t.property x
 
 variable (off : ∀ k,IsZero (Group P (c+k+1)))
 
@@ -78,8 +91,9 @@ def step (k : ℕ) (s : Step A B k) : Step A B (k+1) := by
       change (K).d (c+k+1) (c+k+1-1) (z x)=0
       simpa only [Nat.add_sub_cancel] using closed x⟩
     exact fill_of_vanishing P (c+k+1) (off k) cycle
-  let t := SignedSimplexFillings.lifted τ square free ((K).d (c+k+2) (c+k+1)).hom z fill
-  refine ⟨t,corr,fun x => SignedSimplexFillings.lifted_boundary τ square free _ z fill x,?_⟩
+  let t := liftFilling (τ := τ) (square := square) (free := free)
+    ((K).d (c+k+2) (c+k+1)).hom z fill
+  refine ⟨t.val,corr,t.property,?_⟩
   intro x
   change s.term (SignedSingular.boundary τ k (SignedSingular.boundary τ (k+1) x))=0
   rw [SignedSingular.boundary_squared,map_zero]
