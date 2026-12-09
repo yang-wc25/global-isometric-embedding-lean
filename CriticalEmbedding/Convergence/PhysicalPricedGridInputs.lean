@@ -595,10 +595,85 @@ theorem sampledPrimary_priced_grid_window_at_material_width (cover : MixedPrimar
     order N grade material carried ell small (fun i ↦ Subtype.ext (radiusEq i)) ((nativeP).β+(nativeP).η)
     K.primaryCount (mass*mark) shape freq chart countBound lossBound massCap shapeCap freqCap chartBound a z hz
 
+section FineBand
+variable (cover : MixedPrimaryCover Lₛ Uₛ)
+  (material : ∀ a : Fin cells.count, SampledGaussianMaterial ((Lₛ).chart (cover.source a)) (cover.body a)
+    (G.realPosition (pick a)) (G.imagPosition (pick a)) ((Lₛ).phase (cover.source a) (.inl a.val))
+    (wave (.inl a.val)) order)
+  (carried : ∀ a, ((Lₛ).chart (cover.source a)).symm '' cover.body a ⊆ site.window (cover.source a))
+  (x : Fin cells.count → ℝ) (radii : ∀ a, ((material a).spatial:ℝ) = Real.sqrt (site.amplitude^(x a)))
+  (bands : ∀ a, x a = blockExponent r ∨ x a = blockExponent r+2*(nativeP).β)
+  (countBound : cover.countRate ≤ K.primaryCount.coefficient)
+  (lossBound : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*((nativeP).β+(nativeP).η))
+  (lawCap : law.real univ ≤ (mass:ℝ)^2) (markCap : ∀ a, intensity (pick a) ≤ (mark:ℝ)^2)
+  (shapeCap : ∀ a, (material a).profile ≤ shape) (freqCap : ∀ a, ‖(material a).frequency‖ ≤ freq)
+include material carried radii bands countBound lossBound lawCap markCap shapeCap freqCap
+local notation "fineExp" => (blockExponent r+2*(nativeP).β)
+local notation "fineWidth" => (⟨Real.sqrt (site.amplitude^fineExp),
+  Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩ : Pos)
+
+/-- The fine observer buys both material bands from the original primary
+entry. Its chart tariff uses the reserved derivative order, while its
+amplitude loss is exactly the loss of the observed count. -/
+theorem sampledPrimary_priced_grid_window_at_fine_band
+    (N : ℕ) (grade : N ≤ order) (a : ι) (z : X) (hz : z ∈ (Lₛ).obs a) :
+    (Lₛ).observedVelocityWindow Uₛ a N fineWidth ((nativeBook).2 0) ((nativeP).β+(nativeP).η) 0 z := by
+  let chart := sampledPrimaryMaterialChartBudget site.atlas site.window site.closed site.inside order
+  have chartBound : returnedVelocityChartPrice
+      (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N ≤ chart :=
+    Finset.single_le_sum (fun _ _ ↦ zero_le _) (Finset.mem_range.2 (Nat.lt_succ_of_le grade))
+  have massCap (k : Fin cells.count) : Real.sqrt (cells.weight law k)*Real.sqrt (intensity (pick k)) ≤ (mass*mark:ℝ≥0) :=
+    sampledPrimary_mass_bound cells law pick intensity k mass mark lawCap (markCap k)
+  exact sampledPrimary_observed_velocity_at_fine_band cells law pick G intensity waves site phase wave cost cover
+    order N grade material carried (blockExponent r) (nativeP).β (blockExponent_pos r).le (nativeP).beta_pos.le
+    x radii bands ((nativeP).β+(nativeP).η) K.primaryCount (mass*mark) shape freq chart countBound lossBound
+    massCap shapeCap freqCap chartBound a z hz
+
+/-- An actual fine-band word receives its primary and grid-mask tables at
+the same sample. Its later two slots retain their original stage orders,
+observed fields and prices. -/
+theorem sampledPrimary_fine_grid_point_tables (stage : Fin 3)
+    (grade : quarticFeedbackSourceOrder m dₛ stage ≤ order)
+    (D : MixedIntegerWord Key ι S F n q) (fine : D.exponent = fineExp)
+    (o : ι → X) (b : Pos) (cell : Fin n → ℤ) (small : (b:ℝ) ≤ 1)
+    (fit : Real.sqrt (site.amplitude^D.exponent) ≤ b)
+    (opened : IsOpen D.domain) (inside : D.domain ⊆ ((Lₛ).chart D.source).target)
+    (z : X) (here : z ∈ D.domain)
+    (body : z ∈ physicalGridSourceBody site.atlas site.center site.scale o b D.source cell)
+    (V W : MixedPhysicalWeight Key n M) :
+    let N := quarticFeedbackSourceOrder m dₛ stage
+    let τ := (nativeP).β+(nativeP).η
+    let cut := ForcingSeedRate.fixed (carrierObservationCutoffPrice site.atlas N)
+    let mask := physicalGridMask site.atlas site.center site.scale o b D.source cell ∘
+      (((Lₛ).chart D.source).symm : X → M)
+    (1 ≤ stage.val → (Lₛ).observedVelocityWindow V D.source N fineWidth ((nativeBook).2 1) τ 1 z) →
+    (2 ≤ stage.val → (Lₛ).observedVelocityWindow W D.source N fineWidth ((nativeBook).2 2) τ 2 z) →
+    Nonempty (MixedCellPointTables D Lₛ Uₛ V W stage N mask cut
+      ((nativeBook).2 0) ((nativeBook).2 1) ((nativeBook).2 2) τ z) := by
+  intro N τ cut mask second third
+  have seen : z ∈ (Lₛ).obs D.source :=
+    (physicalGridSourceBody_spec site.atlas site.center site.scale o b D.source cell site.smallScale).2.1 body
+  have primary := sampledPrimary_priced_grid_window_at_fine_band (j := j) (β := β) (basis := basis)
+    (cells := cells) (law := law) (pick := pick) (G := G) (intensity := intensity) (waves := waves)
+    (site := site) (phase := phase) (wave := wave) (cost := cost) (r := r) (m := m) (R := R) (K := K)
+    (mass := mass) (mark := mark) (shape := shape) (freq := freq) (order := order)
+    (cover := cover) (material := material) (carried := carried) (x := x) (radii := radii)
+    (bands := bands) (countBound := countBound) (lossBound := lossBound) (lawCap := lawCap)
+    (markCap := markCap) (shapeCap := shapeCap) (freqCap := freqCap)
+    (N := N) (grade := grade) (a := D.source) (z := z) (hz := seen)
+  apply D.observedGridPointTable Lₛ o b cell N small fit opened inside z here body
+    Uₛ V W stage ((nativeBook).2 0) ((nativeBook).2 1) ((nativeBook).2 2) τ
+  · simpa only [fine] using primary
+  · simpa only [fine] using second
+  · simpa only [fine] using third
+
+end FineBand
 end Sampled
 
 #print axioms sampledPrimary_priced_grid_window
 #print axioms sampledPrimary_priced_grid_window_at_material_width
+#print axioms sampledPrimary_priced_grid_window_at_fine_band
+#print axioms sampledPrimary_fine_grid_point_tables
 #print axioms pricedGridParameters_material_width_eq
 #print axioms sampledPrimary_material_book_loss
 #print axioms NativeGridSeedCosts.physicalAtlasPrices_spec
