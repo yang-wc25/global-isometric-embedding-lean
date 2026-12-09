@@ -92,7 +92,7 @@ theorem exists_smooth_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
     exact hs'.continuousAt.mul (((ContinuousAt.comp (f := u) (g := ⇑(ambientMixedAngularPencil j))
       (ambientMixedAngularPencil j).continuous.continuousAt hu).clm_apply hu).clm_apply hσ.continuousAt)
   have good₀ (t : L c.d) : good ∈ 𝓝 ((y₀,0),(t:Z)) :=
-    (hreg t).eventually (isOpen_Ioi.mem_nhds (by simpa only [F,NativeMarkedCell.sampledStress,NativeMarkedCell.stressValue,
+    (hreg t).eventually (isOpen_Ioi.mem_nhds (by simpa only [Set.mem_Ioi,F,NativeMarkedCell.sampledStress,NativeMarkedCell.stressValue,
       v,σ,sg,a,y₀,zero_smul,add_zero] using h₀))
   have hnb := uniform_state_on_compact_marks (y₀,(0:ℝ)) (L c.d) (hL c.d) good good₀
   let states : Set (Y × ℝ) := {p | ∀ t : L c.d, (p,(t:Z)) ∈ good}
