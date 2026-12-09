@@ -33,14 +33,40 @@ def commonMaterialSpectralFraction (f : Fin 3 → Pos) : Pos :=
 def commonMaterialDeterminantPrice (p : Fin 3 → Pos) : Pos :=
   ⟨max (p 0:ℝ) (max (p 1:ℝ) (p 2:ℝ)),(p 0).2.trans_le (le_max_left _ _)⟩
 
+/-- Reserve the fourth movement from the first normal rate that will be
+installed. This update touches only the fourth movement entry. -/
+def NativeGridSeedCosts.reserveFourthNormalMovementFor (K : NativeGridSeedCosts) (n r m : ℕ)
+    (firstNormalRate : ForcingSeedRate) :
+    NativeGridSeedCosts :=
+  let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0
+  { K with meanMovement := fun i ↦ if i = 2 then
+      max (K.meanMovement 2) (((grade+3 : ℕ) : ℝ≥0)*firstNormalRate.coefficient)
+    else K.meanMovement i }
+
 /-- Reserve the fourth movement before choosing the block and its mesh.
 The coefficient comes from the first normal rate of this same book. -/
 def NativeGridSeedCosts.reserveFourthNormalMovement (K : NativeGridSeedCosts) (n r m : ℕ) :
     NativeGridSeedCosts :=
-  let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0
-  { K with meanMovement := fun i ↦ if i = 2 then
-      max (K.meanMovement 2) (((grade+3 : ℕ) : ℝ≥0)*(K.mean 0).coefficient)
-    else K.meanMovement i }
+  K.reserveFourthNormalMovementFor n r m (K.mean 0)
+
+/-- The fourth reserve may be purchased before installing both normal
+rates. The purchase uses the first of those actual rates and gives the
+same book in every field, including both movement entries. -/
+theorem NativeGridSeedCosts.reserveFourthNormalMovement_install_mean_rates (K : NativeGridSeedCosts)
+    (n r m : ℕ) (rates : Fin 2 → ForcingSeedRate) :
+    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0
+    let install := fun (base : NativeGridSeedCosts) ↦
+      { base with mean := rates
+                  meanMovement := fun i ↦ if i = 0 then
+                    max (base.meanMovement 0) (((grade+3 : ℕ) : ℝ≥0)*(rates 0).coefficient)
+                  else base.meanMovement i }
+    install (K.reserveFourthNormalMovementFor n r m (rates 0)) =
+      (install K).reserveFourthNormalMovement n r m := by
+  intro grade install
+  dsimp only [install,reserveFourthNormalMovement,reserveFourthNormalMovementFor]
+  congr 1
+  funext i
+  fin_cases i <;> rfl
 
 theorem commonMaterialSpectralFraction_le (f : Fin 3 → Pos) (i : Fin 3) :
     (commonMaterialSpectralFraction f:ℝ) ≤ f i := by
@@ -5114,6 +5140,8 @@ end PrepaidPhysicalRun
 #print axioms CommonGridFourthNormalMeans.materialMean
 #print axioms CommonGridTerminalWordGeometry.with_sampled_fourth_tensor
 #print axioms NativeGridSeedCosts.reserveFourthNormalMovement
+#print axioms NativeGridSeedCosts.reserveFourthNormalMovementFor
+#print axioms NativeGridSeedCosts.reserveFourthNormalMovement_install_mean_rates
 #print axioms prepaid_fourth_normal_movement
 #print axioms CommonGridTerminalWordGeometry.with_prepaid_exact_fourth_tensor
 #print axioms CommonGridTerminalFourthSourceGeometry.of_fourth_normal_means
