@@ -572,13 +572,20 @@ structure PerformedWaveformSource (A : BufferedScalarAtlas ι n M) (F P : ℕ �
   increment_smooth : ∀ i < count, ContMDiff IM IV ∞ (P i)
   initial_jets : NativeSourcePositiveJets A (F 0) μ h (J+1) s
 
+/-- Unweighted positive derivatives of the installed reference on its native
+chart, with the terminal slope retained in their common price. -/
+def TerminalReferenceSlopeJets (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : Scale)
+    (F : M → V) (μ : ℝ) (J : ℕ) (price : ℝ) : Prop :=
+  ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 1 ≤ k → k ≤ J →
+    ‖iteratedFDeriv ℝ (k+1) (nativeReferenceMap A c s F j) z‖ ≤ μ*price
+
 /-- Select the strength, histories, cutoff, H6 prices and backward ratios,
 then fill in the ordinary weights, pulse energy and all strength ratios.
 Only after this selection are the common amplitude and initial geometric
 radius used. The earlier metric inputs are material-priced local stage
 errors and their H6 recurrence. The last input is the actually applied
 terminal chart with the immediately preceding shape and width. -/
-theorem exists_late_background_waveform_source (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_late_background_waveform_source_with_slope_jets (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (b : ℕ → TransferBlock) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (positive : ∀ i, 0 < analytic i)
     (R : V →L[ℝ] E aDim) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
     (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W») (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
@@ -597,7 +604,7 @@ theorem exists_late_background_waveform_source (g auxiliary : MetricData) (A : B
     let rFinal := totalRatio τ t
     0 < rFinal ∧ ∀ (p : Labels → TerminalBackground Ord X) (anchorFee : Labels → ℝ≥0)
       (strong : Leaves → StrongPositionMaterial n Harm Channel),
-    ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ r₀ : Scale, (r₀ : ℝ) ≤ 1 →
+    ∃ jetPrice : ℝ, 0 ≤ jetPrice ∧ ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ r₀ : Scale, (r₀ : ℝ) ≤ 1 →
     ∃ (width : Fin m → Scale) (s : Scale) (hs : (s : ℝ) ≤ 1),
       (∀ i, (width i : ℝ) = (r₀ : ℝ)*prefixRatio t i) ∧ (s : ℝ) = (r₀ : ℝ)*rFinal ∧
       ∀ (hn : 7 ≤ n) (g' : MetricData) (b₀ : M → E (2*n+1)) (δgraph : ℝ)
@@ -623,10 +630,11 @@ theorem exists_late_background_waveform_source (g auxiliary : MetricData) (A : B
           (AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) (T l) ((p l).install (base l) rFinal)
             (terminalMaterialWithBackground (S l) (p l) rFinal) (hist l) (shapeHist l)
             J q m C a (anchorFee l) (e m) ((r₀ : ℝ)*(∏ i, t i)) F D slope (A.chart j) (c j) z s)) →
-        UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
+        (UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
           A b analytic ρ hρ positive g auxiliary R cb db J q m C δ shapeTol gainPrice gainTol
           hist shapeHist p rFinal a (e m) ((r₀ : ℝ)*(∏ i, t i)) anchorFee c s hs F P D slope ∧
-        PerformedWaveformSource A F P (m+1) J s (a*rFinal) h := by
+          PerformedWaveformSource A F P (m+1) J s (a*rFinal) h) ∧
+        TerminalReferenceSlopeJets A c s (F (m+1)) (a*rFinal) J jetPrice := by
   classical
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   let dist := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -654,19 +662,23 @@ theorem exists_late_background_waveform_source (g auxiliary : MetricData) (A : B
   intro p anchorFee strong
   let actual := fun l ↦ (p l).install (base l) rFinal
   let material := fun l ↦ terminalMaterialWithBackground (S l) (p l) rFinal
-  obtain ⟨_,_,heightPrice⟩ := exists_mixed_pulse_waveform_height_source (Donor:=Donor) (Copy:=Copy)
-    auxiliary A R cb db hcb hdb T actual material pulse J hJ J C hist δ anchorFee strong
+  obtain ⟨allowance,hallow,assembleHeight⟩ := exists_waveform_height_allowance auxiliary A R cb db hcb hdb
+  obtain ⟨positionPrice,hB,readPosition⟩ := exists_mixed_waveform_position_price
+    (M:=M) (W:=«W») (Donor:=Donor) (Copy:=Copy) T actual material hist anchorFee strong pulse J
   let ratio := fullTerminalRatio τ t
   have ratios₁ (i : ℕ) := fullTerminalRatio_positive_unit hτ unit t (fun i ↦ (ratios i).1)
     (fun i ↦ (ratios i).2.1) i
   have rUnit : rFinal ≤ 1 := by
     simpa only [fullTerminalRatio,dif_neg (Nat.lt_irrefl m)] using (ratios₁ m).2
-  obtain ⟨a₀,apos,acap,finish⟩ := heightPrice (m+1) ratio (fun i _ ↦ ratios₁ i) (δ/rFinal) (div_pos hδ hr)
-  refine ⟨min 1 a₀,lt_min zero_lt_one apos,?_⟩
+  have paidJets := installed_reference_jets_at_terminal_slope A (m+1) J ratio rFinal h positionPrice hr hp.le hB.le
+  obtain ⟨a₀,apos,acap,readSamples⟩ := exists_waveform_source_cap_of_position_samples
+    A J (m+1) hJ ratio (fun i _ ↦ (ratios₁ i).1) positionPrice (min (δ/rFinal) 1) allowance
+    hB.le (lt_min (div_pos hδ hr) zero_lt_one) hallow
+  refine ⟨_,paidJets.1,min 1 a₀,lt_min zero_lt_one apos,?_⟩
   intro a ha cap r₀ oldUnit
   have ha₁ : a ≤ 1 := cap.trans (min_le_left _ _)
   have hμ : 0 < a*rFinal := mul_pos ha hr
-  have paidμ : a*rFinal ≤ δ := (le_div_iff₀ hr).mp ((cap.trans (min_le_right _ _)).trans acap)
+  have paidμ : a*rFinal ≤ δ := (le_div_iff₀ hr).mp ((cap.trans (min_le_right _ _)).trans (acap.trans (min_le_left _ _)))
   obtain ⟨width,s,own,finalSize,sizes,read⟩ := plan a ha ha₁ r₀
   have hs : (s : ℝ) ≤ 1 := by
     rw [finalSize]
@@ -724,16 +736,31 @@ theorem exists_late_background_waveform_source (g auxiliary : MetricData) (A : B
       (w.width_ratio τ scale).le.trans small,w.applied,w.finalWidth.ge,w.sample,w.anchor⟩
   have raw : ContMDiff IM IV ∞ (F 0) := by rw [start]; exact spray.raw.graphSmooth
   have graph : NativeSourcePositiveJets A (F 0) (a*rFinal) h (J+1) s := by rw [start]; exact native.graphJets
-  obtain ⟨_,height,rows,low⟩ := finish a ha (cap.trans (min_le_right _ _)) c s F P D slope (a*rFinal) h strengths
-    step raw smooth hμ (paidμ.trans hδ₁) hp.le bounds.2.1 graph rawHeight (by
-      intro i hi j z hz
-      by_cases hprev : i < m
-      · rcases (previous ⟨i,hprev⟩ j z hz).2 with pulse | strong
-        · exact Or.inl pulse
-        · exact Or.inr (Or.inr strong)
-      · have eq : i = m := by omega
-        subst i
-        exact Or.inr (Or.inl (terminal j z hz)))
+  have slopeRange (i : ℕ) (hi : i < m+1) : 0 < slope i ∧ slope i ≤ 1 := by
+    rw [strengths i hi]
+    exact ⟨mul_pos ha (ratios₁ i).1,(mul_le_of_le_one_right ha.le (ratios₁ i).2).trans ha₁⟩
+  have samples (i : ℕ) (hi : i < m+1) (j : ι) (z : X) (hz : z ∈ A.observationSet c s j) :
+      Nonempty (WaveformPositionSample J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z positionPrice) := by
+    apply readPosition J C δ a F D slope i (A.chart j) (c j) s z (slopeRange i hi).1 (slopeRange i hi).2
+    by_cases hprev : i < m
+    · rcases (previous ⟨i,hprev⟩ j z hz).2 with pulse | strong
+      · exact Or.inl pulse
+      · exact Or.inr (Or.inr strong)
+    · have eq : i = m := by omega
+      subst i
+      exact Or.inr (Or.inl (terminal j z hz))
+  obtain ⟨steps,derivative,value,rows,lowTable⟩ := readSamples a ha (cap.trans (min_le_right _ _))
+    c s F P slope strengths step raw smooth samples
+  have height := assembleHeight F P (m+1) s (a*rFinal) slope positionPrice rawHeight
+    (fun i hi ↦ (slopeRange i hi).1.le) step steps derivative value
+  have low := lowTable (a*rFinal) h hμ (paidμ.trans hδ₁) hp.le bounds.2.1 graph
+  have terminalJets := paidJets.2 a ha c s F P slope strengths step raw smooth graph (by
+    intro i hi j z hz k hk
+    obtain ⟨w⟩ := samples i hi j z hz
+    have factor : ((s : ℝ)/(w.width : ℝ))^k ≤ 1 :=
+      pow_le_one₀ (div_nonneg s.property.le w.width.property.le) ((div_le_one w.width.property).2 w.receiving)
+    exact (w.receiving_jet (P i) (slopeRange i hi).1.ne' (step i hi) k hk).trans
+      (mul_le_of_le_one_left hB.le factor))
   have nativeLow : RealizedSprayNativeClass A g' debit fRef u (initialCriticalGraph hn δgraph u b₀)
       (a*rFinal) h ((b 1).grade+1) s := by
     have le := Nat.add_le_add_right hnext 1
@@ -741,7 +768,7 @@ theorem exists_late_background_waveform_source (g auxiliary : MetricData) (A : B
       fun j d r size z hz k hk hi ↦ native.horizontal.horizontal j d r size z hz k hk (hi.trans le)⟩,
       fun j d r size z hz k hk hi ↦ native.referenceJets j d r size z hz k hk (hi.trans le),
       fun j d r size z hz k hk hi ↦ native.graphJets j d r size z hz k hk (hi.trans le)⟩
-  refine ⟨?_,hμ,paidμ.trans hδ₁,raw,smooth,graph⟩
+  refine ⟨⟨?_,hμ,paidμ.trans hδ₁,raw,smooth,graph⟩,terminalJets⟩
   refine ⟨PhysicalSpraySource.install_at_scale hn A b g g' analytic ρ hρ positive b₀ δgraph f fRef u debit
     Cs sprayAmplitude ηs spray (a*rFinal) hμ (paidμ.trans hδ₁) grade c s hs nativeLow F P D slope (m+1) start step split
     (fun i hi ↦ by rw [strengths i hi]; exact mul_pos ha (ratios₁ i).1) smooth tensors ?_ ?_,height,low,rows,?_⟩
@@ -759,6 +786,85 @@ theorem exists_late_background_waveform_source (g auxiliary : MetricData) (A : B
     have old := w.previousError.trans lastError
     have sized := (w.width_ratio τ scale).le.trans small
     exact ⟨old,sized,(receipt p rFinal a hr ha paidμ l w.window w.geometry old sized).2.2 w.frame w.shape⟩
+
+/-- Forget the slope price and retain the installation and its source
+at the same strength, amplitude cap, scale and terminal map. -/
+theorem exists_late_background_waveform_source (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (b : ℕ → TransferBlock) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (positive : ∀ i, 0 < analytic i)
+    (R : V →L[ℝ] E aDim) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W») (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ) (hJ : 2 ≤ J)
+    (grade : (b 0).grade ≤ (b 1).grade+1) (hfirst : (b 0).grade ≤ J) (hnext : (b 1).grade ≤ J)
+    (shapeTol gainPrice gainTol : ℝ) (hshape : 0 < shapeTol) (hgain : 0 < gainTol) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let dist := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    let h := physicalInitialAmplitude A b analytic ρ hρ
+    ∃ C : ℝ, 1 ≤ C ∧ gainPrice/C ≤ gainTol ∧
+    ∀ (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices), ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧
+    ∀ (pulse : Pulses → FinitePulseMaterial n) (other : ℝ), ∃ K : ℝ, 0 < K ∧ other ≤ K ∧
+    ∃ τ : ℝ, 0 < τ ∧ τ ≤ 1 ∧ τ ≤ δ ∧
+    let d := (h/4)/(((m : ℝ)+1)*(max 1 K)^m*(1+2*(m : ℝ)))
+    ∃ t : Fin m → ℝ, (∀ i, 0 < t i ∧ t i ≤ 1 ∧ t i ≤ d*(tailRatio τ t i)^2) ∧
+    let rFinal := totalRatio τ t
+    0 < rFinal ∧ ∀ (p : Labels → TerminalBackground Ord X) (anchorFee : Labels → ℝ≥0)
+      (strong : Leaves → StrongPositionMaterial n Harm Channel),
+    ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ r₀ : Scale, (r₀ : ℝ) ≤ 1 →
+    ∃ (width : Fin m → Scale) (s : Scale) (hs : (s : ℝ) ≤ 1),
+      (∀ i, (width i : ℝ) = (r₀ : ℝ)*prefixRatio t i) ∧ (s : ℝ) = (r₀ : ℝ)*rFinal ∧
+      ∀ (hn : 7 ≤ n) (g' : MetricData) (b₀ : M → E (2*n+1)) (δgraph : ℝ)
+        (f fRef u : M → E (2*n-1)) (debit : Debit) (Cs sprayAmplitude ηs : ℝ),
+      PhysicalSpraySource hn g g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs →
+      RealizedSprayNativeClass A g' debit fRef u (initialCriticalGraph hn δgraph u b₀) (a*rFinal) h (J+1) s →
+      ∀ (c : ι → X) (F P : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ) (e : ℕ → ℝ≥0),
+        F 0 = initialCriticalGraph hn δgraph u b₀ → (∀ i < m+1, slope i = a*fullTerminalRatio τ t i) →
+        (∀ i < m+1, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
+        (∀ i < m+1, ContMDiff IM IV ∞ (P i)) →
+        (∀ i < m+1, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+        (∀ x v w, (∑ i ∈ Finset.range (m+1), D i x v w) = debit x v w) →
+        Reference.Draft.heightMargins (R ∘ F 0) dist cb db →
+        (e 0 : ℝ) ≤ d*rFinal^2 → (∀ i : Fin m, (e (i.val+1) : ℝ) ≤ K*((e i.val : ℝ)+t i+slope i.val)) →
+        (∀ i : Fin m, ∀ j, ∀ z ∈ A.observationSet c s j,
+          (∃ (l : Pulses) (oldWidth : Scale), (oldWidth : ℝ) = (r₀ : ℝ)*stagePrecedingRatio t i ∧
+            Nonempty (FinitePulseChart (pulse l) J F D slope i.val (A.chart j) (c j) s (width i) oldWidth z
+              (a/(r₀ : ℝ)) (e i.val))) ∨
+          Nonempty (NativeStageMetricWindow (b 0).grade F D slope i.val (A.chart j) (c j) s (width i) z
+            (other*((e i.val : ℝ)+t i+slope i.val))) ∧
+          StrongPositionObservation strong J (F i.val) (F (i.val+1)) (slope i.val) (A.chart j) (c j) s z) →
+        (∀ j, ∀ z ∈ A.observationSet c s j, ∃ l, Nonempty
+          (AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) (T l) ((p l).install (base l) rFinal)
+            (terminalMaterialWithBackground (S l) (p l) rFinal) (hist l) (shapeHist l)
+            J q m C a (anchorFee l) (e m) ((r₀ : ℝ)*(∏ i, t i)) F D slope (A.chart j) (c j) z s)) →
+        UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
+          A b analytic ρ hρ positive g auxiliary R cb db J q m C δ shapeTol gainPrice gainTol
+          hist shapeHist p rFinal a (e m) ((r₀ : ℝ)*(∏ i, t i)) anchorFee c s hs F P D slope ∧
+        PerformedWaveformSource A F P (m+1) J s (a*rFinal) h := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  obtain ⟨C,hC,gain,quote⟩ := exists_late_background_waveform_source_with_slope_jets
+    (Donor:=Donor) (Copy:=Copy) (Leaves:=Leaves) (Pulses:=Pulses) (Harm:=Harm) (Channel:=Channel)
+    g auxiliary A b analytic ρ hρ positive R cb db hcb hdb T base S J q m hJ grade hfirst hnext
+    shapeTol gainPrice gainTol hshape hgain
+  refine ⟨C,hC,gain,?_⟩
+  intro hist shapeHist
+  obtain ⟨δ,hδ,unit,chooseK⟩ := quote hist shapeHist
+  refine ⟨δ,hδ,unit,?_⟩
+  intro pulse other
+  obtain ⟨K,hK,big,τ,hτ,τunit,τsmall,chooseRatios⟩ := chooseK pulse other
+  refine ⟨K,hK,big,τ,hτ,τunit,τsmall,?_⟩
+  intro d
+  obtain ⟨t,ratios,hr,chooseAmplitude⟩ := chooseRatios
+  refine ⟨t,ratios,?_⟩
+  intro rFinal
+  refine ⟨hr,?_⟩
+  intro p anchorFee strong
+  obtain ⟨_,_,a₀,ha₀,chooseWidth⟩ := chooseAmplitude p anchorFee strong
+  refine ⟨a₀,ha₀,?_⟩
+  intro a ha small r₀ unit₀
+  obtain ⟨width,s,hs,own,terminal,install⟩ := chooseWidth a ha small r₀ unit₀
+  refine ⟨width,s,hs,own,terminal,?_⟩
+  intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+    start strengths step smooth tensors split height init recur preterm last
+  exact (install hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+    start strengths step smooth tensors split height init recur preterm last).1
 
 /-- The waveform entrance with its original choice of strength, cutoff, radii and
 amplitude. Project the installation at the same finite path. -/
