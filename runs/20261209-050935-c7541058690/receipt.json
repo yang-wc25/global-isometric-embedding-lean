@@ -1,0 +1,74 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796792983208",
+  "timestamp_utc": "2026-12-09T05:10:17Z",
+  "commit_sha": "c7bcef3a68b1ecf6540ed494cc56c4fce68a037e",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 14,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.LowJetWorkspace",
+    "CriticalEmbedding.Endpoint.JointRegisterEndpoint"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.exists_lowJetTransitionPrice",
+    "CriticalEmbedding.Endpoint.lowPosition_norm_of_moving_velocity",
+    "CriticalEmbedding.Endpoint.lowPosition_dist_le_iff_physical_jets",
+    "CriticalEmbedding.Endpoint.physical_jet_step_of_moving_velocity",
+    "CriticalEmbedding.Endpoint.continuing_priced_of_moving_velocity",
+    "CriticalEmbedding.Endpoint.exists_moving_lowJet_guard",
+    "CriticalEmbedding.Endpoint.threeRanks_of_numericalPivotWindow",
+    "CriticalEmbedding.Endpoint.smallRegisterRanks_of_materialPivots",
+    "CriticalEmbedding.Endpoint.elect_jointRegisteredPlanes",
+    "CriticalEmbedding.Endpoint.ae_jointRegisterMaterial",
+    "CriticalEmbedding.Endpoint.elect_jointRegisterMaterial",
+    "CriticalEmbedding.Endpoint.rawDeletion_of_jointRegisterMaterial"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/LowJetWorkspace.lean": {
+      "bytes": 23996,
+      "git_blob_sha": "4a432207c9010aecc724037d03fa391560b0222d"
+    },
+    "CriticalEmbedding/Endpoint/JointRegisterEndpoint.lean": {
+      "bytes": 44477,
+      "git_blob_sha": "59e355d0810ce4f3d7d183435ddddd6a4eea5c2f"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.LowJetWorkspace CriticalEmbedding.Endpoint.JointRegisterEndpoint",
+      "exit_code": 1,
+      "duration_sec": 18.98,
+      "output_bytes": 495374
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 195.91
+}
