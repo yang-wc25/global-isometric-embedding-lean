@@ -198,13 +198,15 @@ theorem fourCubicAxes_cover (u : Fin 4 → X) (hu : ∀ i, (p i).read (u i) = 1)
   let s : FourCubicAxes p D := (fun i => realRowCoordinates _ (d i),fun i => realRowCoordinates _ (g i))
   refine ⟨s,fun i => ?_,fun i => ?_⟩
   · change (p i).chart ((realRowCoordinates _).symm (realRowCoordinates _ (d i))) = _
-    rwa [LinearEquiv.symm_apply_apply]
+    rw [LinearEquiv.symm_apply_apply]
+    exact hd i
   · let f := algebraicGraphLift (D i) (fourRightPlaneComplement D i) (g i)
     have h : range (movingCubicRight p D R s i) = f '' range (R i) := by
       rw [← range_comp]
       congr 1
       funext j
-      change algebraicGraphLift _ _ ((realRowCoordinates _).symm (realRowCoordinates _ (g i))) _ = _
+      change algebraicGraphLift _ _ ((realRowCoordinates _).symm (realRowCoordinates _ (g i))) ((R i) j) =
+        algebraicGraphLift _ _ (g i) ((R i) j)
       rw [LinearEquiv.symm_apply_apply]
     rw [h,← Submodule.map_span,(R i).span_eq,Submodule.map_top]
     exact congrFun hg i
@@ -317,7 +319,7 @@ theorem movingCommonCoordinateOperator_smooth :
 theorem movingCommonCoordinateOperator_apply (s : FourCubicAxes p D) (w : W) :
     movingCommonCoordinateOperator W p D R s (cubicKernelCoordinatesEquiv W w) =
       (WithLp.linearEquiv 2 ℝ (FourCubicIndex r → ℝ)).symm (movingCommonReadings W p D R s w) := by
-  change _ ((movingCommonReadings W p D R s)
+  change (WithLp.linearEquiv 2 ℝ (FourCubicIndex r → ℝ)).symm ((movingCommonReadings W p D R s)
     ((cubicKernelCoordinatesEquiv W).symm (cubicKernelCoordinatesEquiv W w))) = _
   rw [LinearEquiv.symm_apply_apply]
 
@@ -340,15 +342,18 @@ private theorem unfrozenEntries_smooth (i : Fin 4) (w : W) (j) :
     ContDiff ℝ ∞ (fun s => movingUnfrozenConstraint W p D R s i w j) := by
   cases j with
   | inl k => exact commonEntries_smooth W p D R w k
-  | inr l => exact matrixReading_smooth w (fun s => movingCubicDirection p D s i) (fun _ => finBasis ℝ X l)
-      (movingCubicDirection_smooth p D i) contDiff_const
+  | inr l =>
+    exact matrixReading_smooth (S := FourCubicAxes p D) w (fun s => movingCubicDirection p D s i)
+      (fun _ => finBasis ℝ X l) (movingCubicDirection_smooth p D i) contDiff_const
 
 private theorem frozenEntries_smooth (i : Fin 4) (w : W) (j) :
     ContDiff ℝ ∞ (fun s => movingFrozenConstraint W P p D R pick s i w j) := by
   cases j with
   | inl k => exact unfrozenEntries_smooth W p D R i w k
-  | inr l => exact matrixReading_smooth w (fun _ => ((finBasis ℝ P l.2 : P) : X))
-      (fun s => movingCubicRight p D R s i (pick l.1)) contDiff_const (movingCubicRight_smooth p D R i (pick l.1))
+  | inr l =>
+    exact matrixReading_smooth (S := FourCubicAxes p D) w (fun _ => ((finBasis ℝ P l.2 : P) : X))
+      (fun s => movingCubicRight p D R s i (pick l.1)) contDiff_const
+      (movingCubicRight_smooth p D R i (pick l.1))
 
 /-- The matrix kernels are the original linear readings, including zero
 rows, in the original held stress space. -/

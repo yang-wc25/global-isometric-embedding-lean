@@ -105,7 +105,7 @@ dimensions, and the common transverse definite slice used to find it.
 No extra direction is chosen after the pencil theorem. -/
 theorem exists_unit_signed_transverse_mixedStress_highNode
     {ι κ : Type*} [Countable ι] [Countable κ]
-    (j : S ≃ₗ[ℝ] SymmetricSquare X) (C : S →L[ℝ] F) (hC : Function.Surjective C)
+    (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare X) (C : S →L[ℝ] F) (hC : Function.Surjective C)
     (hsquare : finrank ℝ S = finrank ℝ F + finrank ℝ X) (τ : C.ker) (s : ℝ)
     {r : ℕ} (hr : 1 ≤ r) (hrn : r ≤ finrank ℝ X)
     (hk : SignedPencilScratch.pencilTestDim r (finrank ℝ X)+1 ≤
@@ -134,7 +134,8 @@ theorem exists_unit_signed_transverse_mixedStress_highNode
         Function.Surjective ((fderiv ℝ (ρ i) x).comp D.subtypeL)) ∧
       ∃ u : D, ‖u‖ = 1 ∧ 0 < s * mixedStressPencil j C u u τ ∧
         r ≤ finrank ℝ (mixedStressPencil j C u).ker ∧
-        finrank ℝ (mixedStressPencil j C u).ker = finrank ℝ (mixedStressRieszPencil j C u).rangeᗮ ∧
+        finrank ℝ (mixedStressPencil j C u).ker =
+          finrank ℝ (mixedStressRieszPencil j C (u : StrongDual ℝ X)).rangeᗮ ∧
         (u : StrongDual ℝ X) ∉ A := by
   obtain ⟨D,hD,hsign,havoid,hreg⟩ := exists_definite_plane_transverse_conic_charts
     (physicalStressQuadratic j C τ) s hk A hA hconeA a Z hZ γ hγ hdim hcover

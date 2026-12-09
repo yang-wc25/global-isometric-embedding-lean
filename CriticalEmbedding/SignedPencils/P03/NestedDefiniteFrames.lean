@@ -112,7 +112,8 @@ theorem exists_open_nested_definite_frames {ι : Type*} [Countable ι] {t k : �
   classical
   obtain ⟨D,hD,hsg⟩ := exists_definite_testPlane_of_index Q s hk
   let V := Fin k → ℝ
-  let e : V ≃L[ℝ] D := ContinuousLinearEquiv.ofFinrankEq (by simpa using hD.symm)
+  let e : V ≃L[ℝ] D := ContinuousLinearEquiv.ofFinrankEq (by
+    simpa only [V, Module.finrank_pi, Fintype.card_fin] using hD.symm)
   let T₀ := D.subtypeL.comp e.toContinuousLinearMap
   let T₁ := T₀.comp inc
   have hT₀ : SignedFrameAvoids Q s ∅ T₀ := by
@@ -133,7 +134,9 @@ theorem exists_open_nested_definite_frames {ι : Type*} [Countable ι] {t k : �
     (fun _ _ _ h => h.elim)
   have hz : F 0 = T₀ := by ext y; simp [F]
   obtain ⟨L,hL,havoid⟩ := exists_graph_plane_avoiding_images E W hEW (F ⁻¹' positive)
-    (hop.preimage hcont) ⟨0,by simpa only [mem_preimage,hz] using hT₀⟩ a Z hZ γ hγ
+    (hop.preimage hcont) ⟨0,by
+      change SignedFrameAvoids Q s ∅ (F 0)
+      simpa only [hz] using hT₀⟩ a Z hZ γ hγ
     (fun i => by simpa only [hE] using hdim i)
   have hsgL : SignedFrameAvoids Q s ∅ (F L) := hL
   have hr : SignedFrameAvoids Q s A ((F L).comp inc) := by
