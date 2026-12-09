@@ -542,6 +542,41 @@ private def fourGraphLeftEquiv (C' : W →ₗ[ℝ] E) (g : FourGrassmannMap W C 
     rw [← hv,e.apply_symm_apply]
     exact y.property
 
+private theorem pencil_kernel_finrank_balance (x : X) :
+    finrank ℝ (leftAt W C x) + finrank ℝ X =
+      finrank ℝ (rightAt W C x) + finrank ℝ C.ker := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  let F := (kernelForm W C).flip x
+  have hr : finrank ℝ F.flip.range = finrank ℝ F.range := by
+    change finrank ℝ (F.dualMap.comp (Module.evalEquiv ℝ X).toLinearMap).range = _
+    rw [LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _),
+      LinearMap.finrank_range_dualMap_eq_finrank_range]
+  have hleft := F.finrank_range_add_finrank_ker
+  have hright := F.flip.finrank_range_add_finrank_ker
+  change finrank ℝ F.ker + finrank ℝ X = finrank ℝ F.flip.ker + finrank ℝ C.ker
+  omega
+
+include L in
+/-- If the four left nullities retain their original value, the graph preserves
+each original right kernel as a subspace of the direction space. -/
+theorem fourGrassmann_rightAt_eq_of_left_finrank (C' : W →ₗ[ℝ] E) (g : FourGrassmannMap W C u R)
+    (he : (fourGrassmannLift W C u R g).range = C'.ker)
+    (hdim : ∀ i, finrank ℝ (leftAt W C' (u i)) = r) :
+    ∀ i, rightAt W C' (u i) = rightAt W C (u i) := by
+  have hold (i : Fin 4) : finrank ℝ (rightAt W C (u i)) = r := by
+    simpa using Module.finrank_eq_card_basis (R i)
+  have hleft : finrank ℝ (leftAt W C (u 0)) = r := by
+    simpa using Module.finrank_eq_card_basis (L 0)
+  have hbase := pencil_kernel_finrank_balance W C (u 0)
+  rw [hleft, hold 0] at hbase
+  have hker : finrank ℝ C'.ker = finrank ℝ X :=
+    (fourGraphKernelEquiv W C u R C' g he).symm.finrank_eq.trans (Nat.add_left_cancel hbase).symm
+  intro i
+  have hbalance := pencil_kernel_finrank_balance W C' (u i)
+  rw [hdim i, hker] at hbalance
+  exact (Submodule.eq_of_le_of_finrank_eq (fourGrassmann_rightAt_le W C u R C' g he i)
+    ((hold i).trans (Nat.add_right_cancel hbalance))).symm
+
 private theorem actual_reconstructed_rows_bad (C' : W →ₗ[ℝ] E) (g : FourGrassmannMap W C u R)
     (he : (fourGrassmannLift W C u R g).range = C'.ker)
     (hR : ∀ i,rightAt W C' (u i)=rightAt W C (u i))
@@ -706,6 +741,37 @@ theorem actual_four_cubic_bad_grassmann_charts (p e : ℕ)
     (four_full_bad_grassmann_images W C u R L P pick a β mask p e hgeneral hbudget herase)
     (image_bad_window W C u R L P pick a β mask)
 
+/-- The left dimensions of an actual graph kernel determine its four right
+spaces, so the same charts cover the bad kernels with these left dimensions. -/
+theorem actual_four_cubic_bad_grassmann_charts_of_left_dimensions (p e : ℕ)
+    (hgeneral : ∀ T : Finset J, T.card = p → span ℝ (β '' (T : Set J)) = ⊤)
+    (hbudget : e+p ≤ (Finset.univ.filter (fun j => mask j ≠ 0)).card+1)
+    (herase : ∀ T : Finset J, T.card = e → (∀ j ∈ T, mask j ≠ 0) →
+      span ℝ (heldCubicSquare W P β mask '' (T : Set J)) = ⊤) :
+    let I := FourRealCubicPivots W C u R P pick β mask
+    let G := FourGrassmannMap W C u R
+    ∃ (U : Set (RealRowCoordinates G)) (m : I → ℕ) (O : (k : I) → Set (Fin (m k) → ℝ))
+      (f : (k : I) → (Fin (m k) → ℝ) → RealRowCoordinates G),
+      IsOpen U ∧ 0 ∈ U ∧
+      (∀ k, IsOpen (O k) ∧ ContDiffOn ℝ ∞ (f k) (O k) ∧
+        m k + (∑ i, finrank ℝ (fourFrozenRows W C u R P pick i)) + 4 =
+          4*(2*r*r) + finrank ℝ (FullFourKernelParameter W C u R L a)) ∧
+      ∀ (C' : W →ₗ[ℝ] E) (g : G), (fourGrassmannLift W C u R g).range = C'.ker →
+        realRowCoordinates G g ∈ U →
+        (∀ i, finrank ℝ (leftAt W C' (u i)) = r) →
+        (∀ i, Function.Surjective (intrinsicTerminalSchur W P C' (u i))) →
+        (∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) →
+        ∃ k, realRowCoordinates G g ∈ f k '' O k := by
+  classical
+  obtain ⟨U,m,O,f,hU,hzero,hcost,hcover⟩ :=
+    actual_four_cubic_bad_grassmann_charts W C u R L P pick a β mask p e hgeneral hbudget herase
+  refine ⟨U,m,O,f,hU,hzero,hcost,?_⟩
+  intro C' g he hg hdim hschur hbad
+  exact hcover C' g he hg
+    (fourGrassmann_rightAt_eq_of_left_finrank W C u R L C' g he hdim)
+    hdim hschur hbad
+
 end ActualGrassmannFailure
 
 end CriticalEmbedding.SignedPencils.P03
+

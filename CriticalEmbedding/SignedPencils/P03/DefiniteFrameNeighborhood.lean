@@ -14,6 +14,7 @@ noncomputable section
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Set Module Metric Filter Topology
+open scoped ContDiff
 
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
@@ -85,7 +86,7 @@ theorem isOpen_signed_frames_avoiding_closed_cone (Q : QuadraticForm ℝ X) (s :
   intro L hL
   apply (signedFrameAvoids_iff_unit Q s A hcone L).mpr
   intro y hy
-  exact hgood ⟨hL,hSO hy⟩
+  exact hgood (show (L,y) ∈ V ×ˢ O from ⟨hL,hSO hy⟩)
 
 /-- A concrete avoiding definite plane gives an open family on any
 source of the same finite dimension. All members remain injective and

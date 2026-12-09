@@ -94,7 +94,7 @@ theorem eventuallyWithin_kernel_equiv_norm_le_two {T : Type*} [TopologicalSpace 
     have hn := ContinuousWithinAt.norm (E := K →L[ℝ] X) hsub
     with_unfolding_all exact hn
   have hcenter : ‖P c - K.subtypeL‖ < (1/2 : ℝ) := by
-    rw [hc, sub_self, norm_zero]
+    rw [hc, sub_self, ContinuousLinearMap.opNorm_zero]
     norm_num
   have hnear : ∀ᶠ x in 𝓝[U] c, ‖P x - K.subtypeL‖ < (1/2 : ℝ) :=
     hnorm.tendsto.eventually (Iio_mem_nhds hcenter)
@@ -115,7 +115,7 @@ theorem eventually_kernel_codRestrict_bijective {T : Type*} [TopologicalSpace T]
     have hn := ContinuousAt.norm (E := K →L[ℝ] X) hsub
     with_unfolding_all exact hn
   have hcenter : ‖P c - K.subtypeL‖ < (1 : ℝ) := by
-    rw [hc, sub_self, norm_zero]
+    rw [hc, sub_self, ContinuousLinearMap.opNorm_zero]
     exact zero_lt_one
   have hnear : ∀ᶠ x in 𝓝 c, ‖P x - K.subtypeL‖ < (1 : ℝ) :=
     hnorm.tendsto.eventually (Iio_mem_nhds hcenter)
@@ -586,6 +586,25 @@ def fourUnfrozenRows (i : Fin 4) : Submodule ℝ W :=
 private theorem fourGrassmannLift_mem (g : FourGrassmannMap W C u R) (k : C.ker) :
     fourGrassmannLift W C u R g k ∈ fourRightAnnihilator W C u R :=
   add_mem (fourRightAnnihilator_contains_kernel W C u R k.property) (g k).val.property
+
+/-- The original right kernels persist along any graph whose range is the
+new measurement kernel, since all its forms kill the original right bases. -/
+theorem fourGrassmann_rightAt_le (C' : W →ₗ[ℝ] E) (g : FourGrassmannMap W C u R)
+    (he : (fourGrassmannLift W C u R g).range = C'.ker) (i : Fin 4) :
+    rightAt W C (u i) ≤ rightAt W C' (u i) := by
+  have hX : C'.ker ≤ fourRightAnnihilator W C u R := by
+    rw [← he]
+    rintro _ ⟨k, rfl⟩
+    exact fourGrassmannLift_mem W C u R g k
+  intro x hx
+  apply LinearMap.ext
+  intro w
+  let f := ((w : W) : LinearMap.BilinForm ℝ X) (u i)
+  have hz : f.comp (rightAt W C (u i)).subtype = 0 := by
+    apply (R i).ext
+    intro j
+    exact (mem_fourRightAnnihilator W C u R w).mp (hX w.property) i j
+  exact DFunLike.congr_fun hz (⟨x,hx⟩ : rightAt W C (u i))
 
 private theorem four_recovered_differences (g : FourGrassmannMap W C u R)
     (frame : (i : Fin 4) → Basis (Fin r) ℝ (fourGrassmannLeft W C u R g i))
