@@ -1,0 +1,87 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796796949595",
+  "timestamp_utc": "2026-12-09T06:18:30Z",
+  "commit_sha": "cf009961268bcbcacb99660697464d21fc24ed53",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P04.RegisteredCanonicalHeldRows",
+    "CriticalEmbedding.SignedPencils.P04.RegisteredCarriedPulsedResidual",
+    "CriticalEmbedding.SignedPencils.P04.RegisteredLeadingSlice",
+    "CriticalEmbedding.SignedPencils.P04.RegisteredPacketColumnFirstJet",
+    "CriticalEmbedding.SignedPencils.P04.RegisteredPrepaidSampling"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P04.registered_canonical_ordinary_jet_gap",
+    "CriticalEmbedding.SignedPencils.P04.registered_carried_pulsed_residual_jet",
+    "CriticalEmbedding.SignedPencils.P04.coordinated_cubic_pair_of_registered_primitive",
+    "CriticalEmbedding.SignedPencils.P04.registered_material_entry_velocity_jet",
+    "CriticalEmbedding.SignedPencils.P04.registered_prepaid_smooth_installed_sampling",
+    "CriticalEmbedding.SignedPencils.P04.registered_named_columns_prepaid_budget",
+    "CriticalEmbedding.SignedPencils.P04.registered_prepaid_smooth_installed_sampling_with_radial_section_bound",
+    "CriticalEmbedding.SignedPencils.P04.elect_registered_smooth_native_anchor",
+    "CriticalEmbedding.SignedPencils.P04.elect_registered_smooth_native_anchor_with_radial_section_bound",
+    "CriticalEmbedding.SignedPencils.P04.elect_registered_smooth_native_installed_sampling_with_radial_section_bound"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P04/RegisteredCanonicalHeldRows.lean": {
+      "bytes": 7370,
+      "git_blob_sha": "3dd15060ade71accc569893d53951ccf773a7b03"
+    },
+    "CriticalEmbedding/SignedPencils/P04/RegisteredCarriedPulsedResidual.lean": {
+      "bytes": 11954,
+      "git_blob_sha": "aa20d6e652a9f3b383046cfae0b00092c648bf99"
+    },
+    "CriticalEmbedding/SignedPencils/P04/RegisteredLeadingSlice.lean": {
+      "bytes": 16136,
+      "git_blob_sha": "2553ae8689ed04fa4888e65186c581e387bd9926"
+    },
+    "CriticalEmbedding/SignedPencils/P04/RegisteredPacketColumnFirstJet.lean": {
+      "bytes": 11833,
+      "git_blob_sha": "5fe68ec0948de16d23d246e572b41b4516d37668"
+    },
+    "CriticalEmbedding/SignedPencils/P04/RegisteredPrepaidSampling.lean": {
+      "bytes": 27014,
+      "git_blob_sha": "e8cdd138599edbde5623fc0ce717b306ba2349eb"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P04.RegisteredCanonicalHeldRows CriticalEmbedding.SignedPencils.P04.RegisteredCarriedPulsedResidual CriticalEmbedding.SignedPencils.P04.RegisteredLeadingSlice CriticalEmbedding.SignedPencils.P04.RegisteredPacketColumnFirstJet CriticalEmbedding.SignedPencils.P04.RegisteredPrepaidSampling",
+      "exit_code": 1,
+      "duration_sec": 126.21,
+      "output_bytes": 2069764
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 181.04
+}
