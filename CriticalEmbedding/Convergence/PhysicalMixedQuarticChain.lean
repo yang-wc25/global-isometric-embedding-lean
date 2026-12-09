@@ -298,6 +298,42 @@ structure PaidQuarticStage (L : Site) (m : ℕ) (U V Z : Weight) (i : Fin 3) (pr
       (mixedLowerForcing L.demand U.weight V.weight Z.weight i) output.weight L.reference (L.chart b) z m
       (Real.sqrt L.amplitude) L.σ L.amplitude L.δ price.1 price.2)
 
+/-- Native estimates for a fixed mean and both quadratures of each labeled mode. -/
+def MixedPhysicalWeight.nativeOfComponents {N grade : ℕ} {chart : ι → OpenPartialHomeomorph M X}
+    {obs : ι → Set X} {δ : ℝ} (D : QuarticComponentData n ι N) (P : QuarticMeanField n M)
+    (modes : Fin N → QuarticModeField n M) (label : Fin N → Row)
+    (mean : ∀ b z, z ∈ obs b → NativePacketBound (chart b) z grade δ P.field (D.meanValue b z))
+    (both : ∀ b z, z ∈ obs b → ∀ a,
+      NativePacketBound (chart b) z grade δ (modes a).realField (D.packetValue b z a) ∧
+      NativePacketBound (chart b) z grade δ (modes a).imagField (D.packetValue b z a)) :
+    (⟨QuarticWeight.fromComponents D.wavelength P modes,label⟩ : Weight).Native chart obs grade δ where
+  meanPrice := D.meanValue
+  wordPrice := D.packetValue
+  mean := mean
+  both := both
+
+/-- The paid finite sums and component germs give the price of their fixed weight at any quartic slot. -/
+def QuarticComponentData.weightPricesOfComponents {N m : ℕ} {i : Fin 4}
+    {chart : ι → OpenPartialHomeomorph M X} {obs : ι → Set X} {H : Tensor} {Fstar : M → Y}
+    {t σ h δ K E₀ : ℝ} (D : QuarticComponentData n ι N) (P : QuarticMeanField n M)
+    (modes : Fin N → QuarticModeField n M) (mean : D.MeanReady chart obs H Fstar σ δ m P)
+    (mode : ∀ a, D.ModeReady chart obs Fstar σ δ m a (modes a))
+    (sums : ∀ b z, z ∈ obs b →
+      |t|^(i.val+1)*(D.meanValue b z+∑ a, D.packetValue b z a) ≤
+        K*(h^(((i.val:ℝ)+1)/2-1/40)*δ^(-3*(i.val:ℝ)/2)) ∧
+      ∀ k ≤ m, |t|^(i.val+1)*(D.meanError b z k+∑ a, D.packetError b z k a) ≤ E₀*h^(2+1/8:ℝ))
+    (b : ι) (z : X) (hz : z ∈ obs b) :
+    QuarticWeightPrices i H (QuarticWeight.fromComponents D.wavelength P modes) Fstar (chart b) z m t σ h δ K E₀ where
+  meanPrice := D.meanValue b z
+  packetPrice := D.packetValue b z
+  errorPrice := fun k ↦ D.meanError b z k+∑ a, D.packetError b z k a
+  mean := (mean b z hz).1
+  packet := fun a ↦ (mode a b z hz).1
+  degree := (sums b z hz).1
+  error := (sums b z hz).2
+  slot := fun k hk u v ↦ ⟨quarticWeightSlot_of_componentGerms D b H Fstar (chart b) σ δ u v z k P modes
+    ((mean b z hz).2 k hk u v).some (fun a ↦ ((mode a b z hz).2 k hk u v).some)⟩
+
 /-- Assemble a fixed mean and labeled modes using their actual germs and the
 two finite price sums. The imaginary estimate is on the same mode as the real one. -/
 def PaidQuarticStage.ofComponents {L : Site} {m N : ℕ} {U V Z : Weight} {i : Fin 3} {price : ℝ × ℝ}
@@ -316,21 +352,11 @@ def PaidQuarticStage.ofComponents {L : Site} {m N : ℕ} {U V Z : Weight} {i : F
       ∀ k ≤ m, |Real.sqrt L.amplitude|^(i.succ.val+1)*(D.meanError b z k+∑ a, D.packetError b z k a) ≤
         price.2*L.amplitude^(2+1/8:ℝ)) : PaidQuarticStage L m U V Z i price where
   output := ⟨QuarticWeight.fromComponents D.wavelength P modes,label⟩
-  native := {
-    meanPrice := D.meanValue
-    wordPrice := D.packetValue
-    mean := fun b z hz ↦ (mean b z hz).1
-    both := fun b z hz a ↦ ⟨(mode a b z hz).1,imag a b z hz⟩ }
+  native := MixedPhysicalWeight.nativeOfComponents D P modes label (fun b z hz ↦ (mean b z hz).1)
+    (fun b z hz a ↦ ⟨(mode a b z hz).1,imag a b z hz⟩)
   usesSource := uses
-  weightPrices := by
-    intro priorB priorC b z hz
-    obtain ⟨move,last⟩ := sums priorB priorC b z hz
-    refine ⟨⟨D.meanValue b z,D.packetValue b z,fun k ↦ D.meanError b z k+∑ a, D.packetError b z k a,
-      (mean b z hz).1,fun a ↦ (mode a b z hz).1,move,last,?_⟩⟩
-    intro k hk u v
-    exact ⟨quarticWeightSlot_of_componentGerms D b (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
-      L.reference (L.chart b) L.σ L.δ u v z k P modes
-      ((mean b z hz).2 k hk u v).some (fun a ↦ ((mode a b z hz).2 k hk u v).some)⟩
+  weightPrices := fun priorB priorC b z hz ↦
+    ⟨D.weightPricesOfComponents (i := i.succ) P modes mean mode (sums priorB priorC) b z hz⟩
 
 namespace MixedStageInput
 variable {L : Site} {R : MixedInverseRates} {c : MixedStageRates} {m depth : ℕ} {U V Z : Weight}
@@ -717,6 +743,8 @@ theorem ForcingJet.change_width_of_le_mul {V : Type*} [NormedAddCommGroup V] [No
 #print axioms MixedStageInput.uses_source
 #print axioms MixedStageInput.native
 #print axioms MixedStageInput.weightPrices
+#print axioms MixedPhysicalWeight.nativeOfComponents
+#print axioms QuarticComponentData.weightPricesOfComponents
 #print axioms PaidQuarticStage.ofComponents
 #print axioms MixedStageInput.paidStage
 #print axioms quarticPacketPrices_of_paidStages
