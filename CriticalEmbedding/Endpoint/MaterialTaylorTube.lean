@@ -16,6 +16,15 @@ class, including all prescribed native observation rows.
 
 noncomputable section
 
+local instance (priority := 2000) materialTaylorStrongDualNorm
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (StrongDual ℝ V) := ContinuousLinearMap.toNormedAddCommGroup
+
+local instance (priority := 2000) materialTaylorDualOperatorNorm
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (StrongDual ℝ V →L[ℝ] StrongDual ℝ V) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
 open Set Filter Metric MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped Topology ContDiff BigOperators Classical
 
@@ -225,7 +234,8 @@ theorem physicalRepresentative_reading [MetricSpace Ω] [CompactSpace Ω] [Borel
   have represented (θ : Ω) := L.physicalRepresentative_at d hd x y θ
   apply GlobalSamplingPrimary.material_source_mean_reading L.physicalRepresentative hd x y u v mass
   · exact .of_forall represented
-  · simpa only [represented,MaterialPrimarySource.physicalRepresentative] using hi
+  · change Integrable (fun θ ↦ L.physicalExtension x y θ d) (L.siteLaw x)
+    exact hi.congr (.of_forall fun θ ↦ (show L.physicalExtension x y θ d = L.physicalKernel x y θ d from if_pos hd).symm)
 
 /-- Scalar observation in the native chart. The two velocities are
 derivatives of the actual whole fields at the transported observation. -/
@@ -504,11 +514,13 @@ theorem PrimaryTaylorSource.triangular_center_polynomial (t : Θ) (q : ℕ) (d :
   rw [Finset.smul_sum]
   change (∑ j ∈ Finset.range (a+1), d^(j+(a-j)) • L.moment t j (a-j)) =
     ∑ j : Fin (a+1), (fun j : ℕ ↦ d^a • L.moment t j (a-j)) j
-  rw [Fin.sum_univ_eq_sum_range]
-  apply Finset.sum_congr rfl
-  intro j hj
-  have le : j ≤ a := by have := Finset.mem_range.mp hj; omega
-  simp [Nat.add_sub_of_le le]
+  calc
+    _ = ∑ j ∈ Finset.range (a+1), d^a • L.moment t j (a-j) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      have le : j ≤ a := by have := Finset.mem_range.mp hj; omega
+      simp [Nat.add_sub_of_le le]
+    _ = _ := (Fin.sum_univ_eq_sum_range _ _).symm
 
 /-- A single spatial price for all rows of the original coefficient
 operator through q. The measure is the native measure of L, and the
@@ -660,7 +672,15 @@ theorem MaterialPrimarySource.continuumTaylor_remainder (t : MeanIntensityField 
       intro j _
       exact smul_comm _ _ _
     change ‖w • phys - ∑ j ∈ s, d^j • term j y‖ ≤ _
-    rw [combine,← smul_sub,norm_smul,Real.norm_eq_abs]
+    rw [combine]
+    have distribute : w • phys - w • (∑ j ∈ s, d^j • kernels j) =
+        w • (phys - ∑ j ∈ s, d^j • kernels j) := by
+      apply ContinuousLinearMap.ext
+      intro v
+      change w * phys v - w * ((∑ j ∈ s, d^j • kernels j) v) =
+        w * (phys v - (∑ j ∈ s, d^j • kernels j) v)
+      ring
+    rw [distribute,norm_smul,Real.norm_eq_abs]
     calc
       _ ≤ |w| * (scale * ∫ θ, (angles d hd small y).majorant θ ∂L.siteLaw x) :=
         mul_le_mul_of_nonneg_left priced (abs_nonneg _)
