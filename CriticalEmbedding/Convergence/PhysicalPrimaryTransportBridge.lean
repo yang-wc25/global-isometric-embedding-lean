@@ -1,9 +1,11 @@
 import CriticalEmbedding.Convergence.PhysicalSpatialPrimaryBudgets
+import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
 import CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 import CriticalEmbedding.Endpoint.PhysicalPrimaryMetricSum
 import CriticalEmbedding.Endpoint.ReconstructedGaussianPlacement
 import CriticalEmbedding.Endpoint.NativePrimaryMaterialFamily
 import CriticalEmbedding.Endpoint.UniformWaveform
+import CriticalEmbedding.Convergence.PhysicalTerminalSourceBuffers
 import CriticalEmbedding.Installation.NativeTangentialLeakageJets
 import CriticalEmbedding.Installation.PulseStageMetricBudget
 import GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric
@@ -1961,6 +1963,414 @@ theorem terminal_slope_moving_normal_taylor_jets (A : BufferedScalarAtlas ι n M
 
 end TerminalSlopeTaylor
 
+section MarkedReceiverSplit
+
+open PrimaryGaussianTransport SignedPencils.P04 NewBatch06 Matrix MvPolynomial
+
+private def marked_rebase_linear (D : ℕ) (H : Matrix (Fin n) (Fin n) ℝ) :
+    MvPolynomial (Fin n) ℂ →ₗ[ℂ] MvPolynomial (Fin n) ℂ where
+  toFun := rebasePolynomial D H
+  map_add' u v := by
+    simp only [rebasePolynomial,coeff_add,map_add,add_mul,Finset.sum_add_distrib]
+  map_smul' r f := rebasePolynomial_scale D H r f
+
+private def marked_stress_read {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
+    (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDual ℝ X)
+    (col : Fin n → MvPolynomial (Fin n) ℂ) (x : X) (s : Fin 3) :
+    S →ₗ[ℝ] MvPolynomial (Fin n) ℂ where
+  toFun v := receiverPolynomial (physicalStressArrays j G (fun _ (_ : Unit) => v) ξ) H
+    (fun _ _ _ => 0) x () col s
+  map_add' u v := by
+    fin_cases s <;> simp [receiverPolynomial,physicalStressArrays,physicalKernelSymbol,
+      physicalConnectionMatrix,directionChange,add_mul,mul_add,Finset.sum_add_distrib]
+  map_smul' r v := by
+    have push (a : ℝ) (w : MvPolynomial (Fin n) ℂ) : a • w = C (a : ℂ)*w := by
+      rw [← IsScalarTower.algebraMap_smul ℂ a w,smul_eq_C_mul] <;> rfl
+    fin_cases s <;> simp [receiverPolynomial,physicalStressArrays,physicalKernelSymbol,
+      physicalConnectionMatrix,directionChange,map_smul,smul_eq_mul,Complex.ofReal_mul,
+      push,Finset.mul_sum,mul_assoc,mul_left_comm,mul_comm]
+
+/-- A single real or imaginary coefficient of the actual marked receiver
+has one normal Riesz lift and one tangential lift. The latter is supported
+only in the quadratic slot. Its covector is fixed by this same material
+column and the rebase before the spatial receiving point is chosen. -/
+theorem markedReceiverRow_coefficient_lifts
+    {Z S τ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [Fintype τ] {k : ℕ} (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (μ : ℝ) (G : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ X)
+    (col : Z → Fin n → MvPolynomial (Fin n) ℂ) (D : ℕ) (p : Z) (s : Fin 3)
+    (b : Fin n →₀ ℕ) (read : ℂ →L[ℝ] ℝ) :
+    let mark := fun a x => (markedReceiverRow basis j μ G frame strength H ξ col D a s (p,x)).coeff b
+    let rebase := marked_rebase_linear (D+1) (normalizedPhysicalMatrix (H p))
+    let tangent := if s.val=2 then ∑ i, read ((rebase (col p i)).coeff b) •
+      (EuclideanSpace.basisFun (Fin n) ℝ i) else 0
+    let normal := fun x => (read.toLinearMap.comp
+      (((MvPolynomial.lcoeff ℂ b).comp rebase).restrictScalars ℝ)).comp
+      (marked_stress_read j G (H p) (ξ p) (col p) x s)
+    ∀ x, (WithLp.toLp 2 (fun a => read (mark a x)) : Y) =
+      normalSynthesisMap j μ G frame strength x ((normal x).toContinuousLinearMap) +
+        μ • freeGramRightInverse (fderiv ℝ G x) tangent := by
+  classical
+  intro mark rebase tangent normal x
+  let N := normalSynthesisMap j μ G frame strength x
+  let R := freeGramRightInverse (fderiv ℝ G x)
+  let e := EuclideanSpace.basisFun (Fin n) ℝ
+  let T := physicalStressArrays j G (nativeAmbientRows basis j μ G frame strength) (ξ p)
+  let word := marked_stress_read j G (H p) (ξ p) (col p) x s
+  let extra (a : Fin (criticalDim n)) : MvPolynomial (Fin n) ℂ :=
+    if s.val=2 then ∑ i, (tangentialReceiver μ G x a i : ℂ) • col p i else 0
+  have decomp (a : Fin (criticalDim n)) :
+      nativeReceiverPolynomial basis j μ G frame strength (H p) (ξ p) x a (col p) s =
+        word (nativeAmbientRows basis j μ G frame strength x a)+extra a := by
+    fin_cases s <;> simp [nativeReceiverPolynomial,word,marked_stress_read,receiverPolynomial,
+      T,physicalStressArrays,physicalKernelSymbol,physicalConnectionMatrix,directionChange,extra,
+      smul_eq_C_mul,add_mul,Finset.sum_add_distrib]
+  have tangentRead (a : Fin (criticalDim n)) :
+      read ((rebase (extra a)).coeff b) = (μ • R tangent) a := by
+    by_cases last : s.val = 2
+    · have swap (r : ℝ) (z : ℂ) : read ((r:ℂ)*z) = r*read z := by
+        simpa only [Complex.real_smul,smul_eq_mul] using read.map_smul r z
+      have entry (i : Fin n) : tangentialReceiver μ G x a i = μ*(R (e i) a) := by
+        simp [tangentialReceiver,R,e,map_smul,PiLp.smul_apply,smul_eq_mul]
+      simp [extra,tangent,last,entry,map_sum,map_smul,coeff_sum,coeff_smul,Finset.smul_sum,
+        PiLp.smul_apply,Finset.sum_apply,smul_eq_mul,swap,Finset.mul_sum,mul_assoc,mul_left_comm,mul_comm]
+    · simp [extra,tangent,last]
+  ext a
+  change read ((rebase (nativeReceiverPolynomial basis j μ G frame strength (H p) (ξ p) x a (col p) s)).coeff b) =
+    N ((normal x).toContinuousLinearMap) a + (μ • R tangent) a
+  rw [decomp,map_add,coeff_add,map_add,tangentRead]
+  exact congrArg (fun v : ℝ => v+(μ • R tangent) a)
+    (ambientStressRow_read basis N a ((normal x).toContinuousLinearMap))
+
+/-- Lowering the entire live coefficient removes the original normal lift.
+The quadratic slot is the only surviving covector, and it has no spatial
+dependence. This identity is valid for either original quadrature. -/
+theorem markedReceiverRow_lowered_coeff
+    {Z S τ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [Fintype τ] {k : ℕ} (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (μ : ℝ) (G : X → Y) (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ X)
+    (col : Z → Fin n → MvPolynomial (Fin n) ℂ) (D : ℕ) (p : Z) (s : Fin 3)
+    (b : Fin n →₀ ℕ) (read : ℂ →L[ℝ] ℝ) (x : X) (inj : Injective (fderiv ℝ G x))
+    (normal : ∀ v, frame x (strength x v) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ) :
+    let f := fun y => (WithLp.toLp 2 (fun a =>
+      read ((markedReceiverRow basis j μ G frame strength H ξ col D a s (p,y)).coeff b)) : Y)
+    primaryLowered G f x = μ • (if s.val=2 then ∑ i,
+      read ((rebasePolynomial (D+1) (normalizedPhysicalMatrix (H p)) (col p i)).coeff b) •
+        (EuclideanSpace.basisFun (Fin n) ℝ i) else 0) := by
+  intro f
+  let A := fderiv ℝ G x
+  let N := normalSynthesisMap j μ G frame strength x
+  have cancel (l : StrongDual ℝ S) : A.adjoint (N l) = 0 := by
+    have ortho : N l ∈ (LinearMap.range A.toLinearMap)ᗮ := normal _
+    rwa [ContinuousLinearMap.orthogonal_range] at ortho
+  have right (c : X) : A.adjoint (freeGramRightInverse A c) = c :=
+    (frame_gram_positive_invertible A inj).2.2.self_apply_inverse _
+  change A.adjoint (f x) = _
+  rw [show f x = _ from markedReceiverRow_coefficient_lifts basis j μ G frame strength H ξ col D p s b read x,
+    map_add,map_smul,cancel,right,zero_add]
+
+end MarkedReceiverSplit
+
+section SmoothedReferenceSlope
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+  {ι : Type*} [Fintype ι]
+
+/-- Transport the installed slope receipt to the smoothed comparison
+at the attained width. Both the chart and the physical slope stay fixed.
+The high derivatives of the smoothed correction retain their buffer powers. -/
+theorem exists_smoothed_terminal_slope_hessian_jets (A : BufferedScalarAtlas ι n M)
+    (m N : ℕ) (t : ℝ) (ht : 0 < t) :
+    ∃ ρ Hu : ℝ, 0 < ρ ∧ 0 ≤ Hu ∧ ∀ (c : ι → X) (s : Pos), (s:ℝ) ≤ 1 →
+      ∀ (μ b : ℝ), 0 < μ → 0 < b → b ≤ 1 → 2*b ≤ A.radius →
+      ∀ (F W : M → Y) (sf : ContMDiff IM IY ∞ F) (sw : ContMDiff IM IY ∞ W),
+      ‖A.lowPosition c s W sw‖ ≤ ρ → ∀ P : ℝ, TerminalReferenceSlopeJets A c s F μ (N+1) P →
+      ∀ (D : SymmetricTensorSection (I:=IM) (M:=M)) (i : ι),
+      let pair := smoothedCorrectionPair m ((s:ℝ)*b) A.part A.chart A.cutoff W D
+      let Fbar := installedPosition F pair.1 ((s:ℝ)*μ)
+      let G := nativeReferenceMap A c s Fbar i
+      ∀ y ∈ A.observationSet c s i, ∀ k ≤ N,
+        b^k*‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian G) y‖ ≤ P+Hu := by
+  obtain ⟨ρ,Hu,hρ,hHu,displacement⟩ := exists_terminal_sampled_displacement A m N t ht
+  refine ⟨ρ,Hu,hρ,hHu,?_⟩
+  intro c s hs μ b hμ hb hb₁ room F W sf sw low P price D i pair Fbar G y hy k hk
+  let f := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s
+  let fbar := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) s
+  let u := μ⁻¹ • (fbar-f)
+  have paid := (displacement c s hs μ b hμ hb hb₁ room F W sw low D i y hy).2 k hk
+  have centered (H : M → Y) : nativePosition (H ∘ ((A.chart i).symm : X → M)) (c i) s =
+      nativeReferenceMap A c s H i - fun _ => (s:ℝ)⁻¹ • H ((A.chart i).symm (c i)) := by
+    funext z
+    exact smul_sub (s:ℝ)⁻¹ _ _
+  have pairSame : pair.1 = A.smoothMap c s m b W := (A.smoothMap_eq_physical c s m hb W).symm
+  have sbar : ContMDiff IM IY ∞ Fbar := by
+    change ContMDiff IM IY ∞ (F+((s:ℝ)*μ) • pair.1)
+    rw [pairSame]
+    exact sf.add (contMDiff_const_rescale _ (A.smoothMap_contMDiff c s m b sw) _)
+  have centerReg (H : M → Y) (rH : ContMDiff IM IY ∞ H) :
+      ContDiffAt ℝ ∞ (nativePosition (H ∘ ((A.chart i).symm : X → M)) (c i) s) y := by
+    rw [centered]
+    exact (nativeReferenceMap_smooth A c s H rH i y hy).sub contDiffAt_const
+  have sameJet (H : M → Y) (rH : ContMDiff IM IY ∞ H) :
+      iteratedFDeriv ℝ (k+1+1) (nativePosition (H ∘ ((A.chart i).symm : X → M)) (c i) s) y =
+      iteratedFDeriv ℝ (k+1+1) (nativeReferenceMap A c s H i) y := by
+    rw [centered,iteratedFDeriv_sub_apply ((nativeReferenceMap_smooth A c s H rH i y hy).of_le (by simp))
+      contDiffAt_const,iteratedFDeriv_const_of_ne (by omega : k+1+1≠0),Pi.zero_apply,sub_zero]
+  have su : ContDiffAt ℝ ∞ u y := ((centerReg Fbar sbar).sub (centerReg F sf)).const_smul μ⁻¹
+  have update : fbar = f+μ • u := by
+    dsimp only [u]
+    rw [smul_smul,mul_inv_cancel₀ hμ.ne',one_smul]
+    abel
+  have old : ‖iteratedFDeriv ℝ (k+1+1) f y‖ ≤ μ*P := by
+    change ‖iteratedFDeriv ℝ (k+1+1) (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s) y‖ ≤ μ*P
+    rw [sameJet F sf]
+    exact price i y hy (k+1) (by omega) (by omega)
+  have inc : b^k*‖iteratedFDeriv ℝ (k+1+1) u y‖ ≤ Hu := by
+    change b^(k-1)*‖iteratedFDeriv ℝ k (fderiv ℝ (fderiv ℝ u)) y‖ ≤ Hu at paid
+    rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv] at paid
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hb.le hb₁ (Nat.sub_le k 1)) (norm_nonneg _)).trans paid
+  have prior : b^k*‖iteratedFDeriv ℝ (k+1+1) f y‖ ≤ μ*P :=
+    (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hb.le hb₁)).trans old
+  have actualReg := nativeReferenceMap_smooth A c s Fbar sbar i y hy
+  have rawReg : ContDiffAt ℝ ∞ (ShapeResponse.rawHessian G) y :=
+    (actualReg.fderiv_right (m:=∞) (by simp)).fderiv_right (by simp)
+  rw [iteratedFDeriv_const_smul_apply (rawReg.of_le (by simp)),norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr hμ.le)]
+  change b^k*(μ⁻¹*‖iteratedFDeriv ℝ k (fderiv ℝ (fderiv ℝ G)) y‖) ≤ _
+  rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv,←sameJet Fbar sbar]
+  change b^k*(μ⁻¹*‖iteratedFDeriv ℝ (k+1+1) fbar y‖) ≤ _
+  rw [update,iteratedFDeriv_add_apply ((centerReg F sf).of_le (by simp)) ((su.const_smul μ).of_le (by simp)),
+    iteratedFDeriv_const_smul_apply (su.of_le (by simp))]
+  have triangle := norm_add_le (iteratedFDeriv ℝ (k+1+1) f y) (μ • iteratedFDeriv ℝ (k+1+1) u y)
+  rw [norm_smul,Real.norm_of_nonneg hμ.le] at triangle
+  apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left triangle (inv_nonneg.mpr hμ.le)) (pow_nonneg hb.le _)).trans
+  calc
+    _ = μ⁻¹*(b^k*‖iteratedFDeriv ℝ (k+1+1) f y‖+μ*(b^k*‖iteratedFDeriv ℝ (k+1+1) u y‖)) := by ring
+    _ ≤ μ⁻¹*(μ*P+μ*Hu) := mul_le_mul_of_nonneg_left
+      (add_le_add prior (mul_le_mul_of_nonneg_left inc hμ.le)) (inv_nonneg.mpr hμ.le)
+    _ = P+Hu := by rw [←mul_add,←mul_assoc,inv_mul_cancel₀ hμ.ne',one_mul]
+
+end SmoothedReferenceSlope
+
+section WeightedMarkedTaylor
+
+open Installation.NativeAccelerationJets
+
+private def primary_adjoint_eval : (X →L[ℝ] Y) →L[ℝ] Y →L[ℝ] X :=
+  (ContinuousLinearMap.adjoint : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X)).toContinuousLinearEquiv.toContinuousLinearMap
+
+private theorem primary_adjoint_eval_norm : ‖primary_adjoint_eval (n:=n)‖ ≤ 1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro T
+  let A : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
+  change ‖A T‖ ≤ 1*‖T‖
+  rw [A.norm_map,one_mul]
+
+private theorem primary_segment_param (z v : X) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
+    z+t • v ∈ segment ℝ z (z+v) := by
+  refine ⟨1-t,t,sub_nonneg.mpr ht.2,ht.1,sub_add_cancel 1 t,?_⟩
+  rw [sub_smul,one_smul,smul_add]
+  abel
+
+/-- A divided Hessian at the real smoothing width controls the difference
+of the tangent matrices through one additional order. The observation is
+fixed, while the matrix under the Taylor polynomial varies on the segment. -/
+private theorem primary_weighted_tangent_difference (G : X → Y) (μ : ℝ) (hμ : 0 < μ)
+    (P : ℝ) (hP : 0 ≤ P) (b : Pos) (Q : ℕ) {O : Set X} (op : IsOpen O)
+    (reg : ContDiffOn ℝ ∞ G O) (z x : X) (inside : segment ℝ z x ⊆ O)
+    (paid : ∀ y ∈ segment ℝ z x, ∀ k ≤ Q,
+      (b:ℝ)^k*‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian G) y‖ ≤ P) :
+    let D := fderiv ℝ G
+    JetBudget (Q+1) b O (segment ℝ z x) (fun y => D x-D y) ((μ*P)*max (b:ℝ) ‖x-z‖) := by
+  intro D
+  have dg : ContDiffOn ℝ ∞ D O := reg.fderiv_of_isOpen op (by simp)
+  have H (k : ℕ) (hk : k ≤ Q) (y : X) (hy : y ∈ segment ℝ z x) :
+      (b:ℝ)^k*‖iteratedFDeriv ℝ k (fderiv ℝ D) y‖ ≤ μ*P := by
+    have rh := (dg.fderiv_of_isOpen op (m:=∞) (by simp)).contDiffAt (op.mem_nhds (inside hy))
+    have cost := paid y hy k hk
+    change (b:ℝ)^k*‖iteratedFDeriv ℝ k (μ⁻¹ • fderiv ℝ D) y‖ ≤ P at cost
+    rw [iteratedFDeriv_const_smul_apply (rh.of_le (by simp)),norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr hμ.le)] at cost
+    calc
+      _ = μ*((b:ℝ)^k*(μ⁻¹*‖iteratedFDeriv ℝ k (fderiv ℝ D) y‖)) := by field_simp [hμ.ne'] <;> ring
+      _ ≤ μ*P := mul_le_mul_of_nonneg_left cost hμ.le
+  have ball : segment ℝ z x ⊆ Metric.closedBall x ‖x-z‖ := by
+    apply (convex_closedBall x _).segment_subset
+    · rw [Metric.mem_closedBall,dist_eq_norm,norm_sub_rev]
+    · simp
+  have C₀ := mul_nonneg hμ.le hP
+  refine ⟨(contDiffOn_const.sub dg).of_le (by simp),mul_nonneg C₀ (b.property.le.trans (le_max_left _ _)),?_⟩
+  intro k hk y hy
+  cases k with
+  | zero =>
+    simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero]
+    have dif := (convex_segment z x).norm_image_sub_le_of_norm_fderiv_le
+      (fun a ha => (dg.contDiffAt (op.mem_nhds (inside ha))).differentiableAt (by simp))
+      (fun a ha => by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using H 0 (Nat.zero_le _) a ha)
+      hy (right_mem_segment ℝ z x)
+    have sep := ball hy
+    rw [Metric.mem_closedBall,dist_eq_norm,norm_sub_rev y x] at sep
+    exact dif.trans (mul_le_mul_of_nonneg_left (sep.trans (le_max_right _ _)) C₀)
+  | succ k =>
+    have h := (dg.contDiffAt (op.mem_nhds (inside hy))).of_le (by simp : ((k+1:ℕ):ℕ∞ω) ≤ ∞)
+    rw [iteratedFDeriv_sub_apply contDiffAt_const h,iteratedFDeriv_const_of_ne (by omega : k+1≠0),
+      Pi.zero_apply,zero_sub,norm_neg,← norm_iteratedFDeriv_fderiv]
+    calc
+      _ = ((b:ℝ)^k*‖iteratedFDeriv ℝ k (fderiv ℝ D) y‖)*b := by rw [pow_succ]; ring
+      _ ≤ (μ*P)*(b:ℝ) := mul_le_mul_of_nonneg_right (H k (by omega) y hy) b.property.le
+      _ ≤ _ := mul_le_mul_of_nonneg_left (le_max_left _ _) C₀
+
+/-- The finite Taylor error of a coefficient with constant lowered covector.
+The spent derivative is the one on the divided Hessian. The coefficient
+is measured at the actual buffer width, giving the ratio d/b in the result. -/
+theorem primary_constant_lowered_taylor_read (G f : X → Y) (c : X) (μ : ℝ) (hμ : 0 < μ)
+    (P : ℝ) (hP : 0 ≤ P) (b d : Pos) (Q : ℕ) {O : Set X} (op : IsOpen O)
+    (sG : ContDiffOn ℝ ∞ G O) (sf : ContDiffOn ℝ ∞ f O)
+    (constant : ∀ y ∈ O, primaryLowered G f y = c) (z V : X) (W : ℝ) :
+    let x := z+(d:ℝ) • V
+    let seg := segment ℝ z x
+    seg ⊆ O → (∀ y ∈ seg, ∀ k ≤ Q,
+      (b:ℝ)^k*‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian G) y‖ ≤ P) →
+    WeightedJetBound (Q+1) b seg f W → ∀ j ≤ Q,
+      (d:ℝ)^j*‖iteratedFDeriv ℝ j (fun v => (fderiv ℝ G x).adjoint
+        (f (z+v)-frechetTaylor f Q z v)) ((d:ℝ) • V)‖ ≤
+      (2^(Q+1)*((μ*P)*max (b:ℝ) ‖x-z‖)*W)*((d:ℝ)/b)^(Q+1)*‖V‖^(Q-j+1)/((Q-j).factorial:ℝ) := by
+  intro x seg inside hess costs j hj
+  let D := fderiv ℝ G
+  let test := fun y => (D x).adjoint (f y)
+  let pair := fun y => primary_adjoint_eval (D x-D y) (f y)
+  have delta := primary_weighted_tangent_difference G μ hμ P hP b Q op sG z x inside hess
+  have book := JetBudget.bilinear op inside primary_adjoint_eval primary_adjoint_eval_norm delta
+    (show JetBudget (Q+1) b O seg f W from ⟨sf.of_le (by simp),costs⟩)
+  have htest : ContDiffOn ℝ ∞ test O := (D x).adjoint.contDiff.comp_contDiffOn sf
+  have eqn : EqOn test (fun y => pair y+c) O := by
+    intro y hy
+    let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
+    change (D x).adjoint (f y) = adj (D x-D y) (f y)+c
+    rw [map_sub,ContinuousLinearMap.sub_apply,←constant y hy]
+    change _ = ((D x).adjoint (f y)-(D y).adjoint (f y))+(D y).adjoint (f y)
+    abel
+  let B := (2:ℝ)^(Q+1)*((μ*P)*max (b:ℝ) ‖x-z‖)*W
+  have track (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : z+t • ((d:ℝ) • V) ∈ seg :=
+    primary_segment_param z _ ht
+  have fee (t) (ht : t ∈ Icc (0:ℝ) 1) :
+      ‖iteratedFDeriv ℝ (Q+1) test (z+t • ((d:ℝ) • V))‖ ≤ B/(b:ℝ)^(Q+1) := by
+    let y := z+t • ((d:ℝ) • V)
+    have near := eqn.eventuallyEq_of_mem (op.mem_nhds (inside (track t ht)))
+    rw [(near.iteratedFDeriv ℝ (Q+1)).eq_of_nhds,
+      iteratedFDeriv_add_apply (book.1.contDiffAt (op.mem_nhds (inside (track t ht)))) contDiffAt_const,
+      iteratedFDeriv_const_of_ne (by omega : Q+1 ≠ 0),Pi.zero_apply,add_zero]
+    exact (le_div_iff₀ (pow_pos b.property _)).mpr
+      ((mul_comm _ _).le.trans (book.2.2 (Q+1) le_rfl y (track t ht)))
+  have result := primaryTaylor_scaled_coefficient op htest Q j hj z V (d:ℝ)
+    (B/(b:ℝ)^(Q+1)) d.property.le
+    (fun t ht => inside (track t ht)) fee
+  have hz : z ∈ O := inside (left_mem_segment ℝ z x)
+  have same : (fun v => (D x).adjoint (f (z+v)-frechetTaylor f Q z v)) =
+      (fun v => test (z+v)-frechetTaylor test Q z v) := by
+    funext v
+    rw [map_sub,primaryTaylor_map (D x).adjoint f Q z v (sf.contDiffAt (op.mem_nhds hz))] <;> rfl
+  rw [show (fun v => (fderiv ℝ G x).adjoint (f (z+v)-frechetTaylor f Q z v)) = _ from same]
+  apply result.trans_eq
+  dsimp only [B]
+  rw [div_pow]
+  ring
+
+open PrimaryGaussianTransport SignedPencils.P04 Matrix MvPolynomial in
+/-- Read the complete marked coefficient at the moving physical observer. The
+same Taylor error is measured in position and after lowering. Each of the two
+original quadratures is allowed. The lowering earns the physical slope while
+the position estimate only uses the coefficient table at the buffer width. -/
+theorem markedReceiverRow_moving_lowered_taylor_jets
+    {Z S τ : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [Fintype τ] {k : ℕ} (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (μ : ℝ) (hμ : 0 < μ) (G : X → Y) (frame : X → E k →L[ℝ] Y)
+    (strength : X → E k →L[ℝ] E k) (H : Z → Matrix (Fin n) (Fin n) ℂ)
+    (ξ : Z → StrongDual ℝ X) (col : Z → Fin n → MvPolynomial (Fin n) ℂ)
+    (D : ℕ) (p : Z) (slot : Fin 3) (e : Fin n →₀ ℕ) (read : ℂ →L[ℝ] ℝ)
+    (b d : Pos) (db : (d:ℝ) ≤ b) (Q : ℕ) (z V : X) {O : Set X} (op : IsOpen O)
+    (sG : ContDiffOn ℝ ∞ G O) (inj : ∀ y ∈ O, Injective (fderiv ℝ G y))
+    (normal : ∀ y ∈ O, ∀ v, frame y (strength y v) ∈ (LinearMap.range (fderiv ℝ G y).toLinearMap)ᗮ)
+    (P W : ℝ) (hP : 0 ≤ P) :
+    let f := fun y => (WithLp.toLp 2 (fun a =>
+      read ((markedReceiverRow basis j μ G frame strength H ξ col D a slot (p,y)).coeff e)) : Y)
+    let x := z+(d:ℝ) • V
+    let seg := segment ℝ z x
+    let err := fun y => f y-frechetTaylor f Q z (y-z)
+    let C := μ*P*max (b:ℝ) ‖x-z‖
+    let R := ((d:ℝ)/b)^(Q+1)*(max 1 ‖V‖)^(Q+1)
+    seg ⊆ O → ContDiffOn ℝ ∞ f O → WeightedJetBound (Q+1) b seg f W →
+    (∀ y ∈ seg, ∀ k ≤ Q, (b:ℝ)^k*‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian G) y‖ ≤ P) →
+    ForcingJet Q d O {x} err (W*R) ∧
+    ForcingJet Q d O {x} (primaryLowered G err) ((2^(Q+1)*C*W)*R+2^Q*C*(W*R)) := by
+  intro f x seg err C R inside sf cost hess
+  let A := fderiv ℝ G
+  let cov := μ • (if slot.val=2 then ∑ i,
+    read ((rebasePolynomial (D+1) (normalizedPhysicalMatrix (H p)) (col p i)).coeff e) •
+      (EuclideanSpace.basisFun (Fin n) ℝ i) else 0)
+  have constant (y : X) (hy : y ∈ O) : primaryLowered G f y = cov :=
+    markedReceiverRow_lowered_coeff basis j μ G frame strength H ξ col D p slot e read y (inj y hy) (normal y hy)
+  have single : ({x}:Set X) ⊆ O := singleton_subset_iff.mpr (inside (right_mem_segment ℝ z x))
+  have w0 := cost.1
+  have r0 : 0 ≤ R := by dsimp [R]; positivity
+  have c0 : 0 ≤ C := mul_nonneg (mul_nonneg hμ.le hP) (b.property.le.trans (le_max_left _ _))
+  have poly : ContDiff ℝ ∞ (frechetTaylor f Q z) := by
+    unfold frechetTaylor
+    apply ContDiff.sum
+    intro k _
+    exact ((iteratedFDeriv ℝ k f z).contDiff.comp (contDiff_pi.mpr (fun _ => contDiff_id))).const_smul _
+  have se : ContDiffOn ℝ ∞ err O := sf.sub (poly.comp (contDiff_id.sub contDiff_const)).contDiffOn
+  let E₀ := fun v => f (z+v)-frechetTaylor f Q z v
+  have tr : err = fun y => E₀ (-z+y) := by
+    funext y
+    simp only [err,E₀,show z+(-z+y)=y by abel,show -z+y=y-z by abel]
+  have spot : -z+x=(d:ℝ) • V := by dsimp only [x]; abel
+  have relax (B : ℝ) (hb : 0 ≤ B) (k : ℕ) (hk : k ≤ Q) :
+      B*((d:ℝ)/b)^(Q+1)*‖V‖^(Q-k+1)/((Q-k).factorial:ℝ) ≤ B*R := by
+    apply (div_le_self (by positivity) (by exact_mod_cast Nat.factorial_pos (Q-k))).trans
+    change _ ≤ B*(((d:ℝ)/b)^(Q+1)*(max 1 ‖V‖)^(Q+1))
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_left
+      ((pow_le_pow_left₀ (norm_nonneg _) (le_max_right 1 _) _).trans
+        (pow_le_pow_right₀ (le_max_left 1 ‖V‖) (by omega))) (by positivity)
+  have pos := primaryTaylor_point Q d O x err (W*R) se (mul_nonneg w0 r0) (by
+    intro k hk
+    rw [tr,iteratedFDeriv_comp_add_left k (-z) x,spot]
+    have paid := primaryTaylor_scaled_coefficient op sf Q k hk z V (d:ℝ) (W/(b:ℝ)^(Q+1))
+      d.property.le (fun t ht => inside (primary_segment_param z _ ht)) (fun t ht =>
+        (le_div_iff₀ (pow_pos b.property _)).mpr ((mul_comm _ _).le.trans
+          (cost.2 (Q+1) le_rfl _ (primary_segment_param z _ ht))))
+    apply paid.trans
+    rw [show W/(b:ℝ)^(Q+1)*(d:ℝ)^(Q+1)=W*((d:ℝ)/b)^(Q+1) by rw [div_pow]; ring]
+    exact relax W w0 k hk)
+  refine ⟨pos,?_⟩
+  have anchor := primaryTaylor_point Q d O x (fun y => (A x).adjoint (err y))
+    ((2^(Q+1)*C*W)*R) ((A x).adjoint.contDiff.comp_contDiffOn se) (by positivity) (by
+      intro k hk
+      have tr₂ : (fun y => (A x).adjoint (err y)) = fun y => (fun v => (A x).adjoint (E₀ v)) (-z+y) :=
+        congrArg (fun g y => (A x).adjoint (g y)) tr
+      rw [tr₂,iteratedFDeriv_comp_add_left k (-z) x,spot]
+      exact (primary_constant_lowered_taylor_read G f cov μ hμ P hP b d Q op sG sf constant z V W
+        inside hess cost k hk).trans (relax _ (by positivity) k hk))
+  let diff := fun y => A x-A y
+  have sd : ContDiffOn ℝ ∞ diff O := contDiffOn_const.sub (sG.fderiv_of_isOpen op (by simp))
+  have delta := primary_weighted_tangent_difference G μ hμ P hP b Q op sG z x inside hess
+  have diffPrice := primaryTaylor_point Q d O x diff C sd c0 (by
+    intro k hk
+    exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ d.property.le db k) (norm_nonneg _)).trans
+      (delta.2.2 k (by omega) x (right_mem_segment ℝ z x)))
+  have prod := ForcingJet.bilinear op single primary_adjoint_eval primary_adjoint_eval_norm diffPrice pos
+  apply ForcingJet.congr op single (ForcingJet.sub op single anchor prod)
+  intro y _
+  let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
+  change (A y).adjoint (err y) = (A x).adjoint (err y)-adj (A x-A y) (err y)
+  rw [map_sub,ContinuousLinearMap.sub_apply]
+  change (A y).adjoint (err y) = (A x).adjoint (err y)-((A x).adjoint (err y)-(A y).adjoint (err y))
+  abel
+
+end WeightedMarkedTaylor
+
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
       (p:ℂ)+Complex.I*(q:ℂ)+Complex.I*((g:ℂ)+Complex.I*(h:ℂ))) :
@@ -3115,6 +3525,160 @@ theorem divided_native_normal_projection_sub_le (G : X → Y) {Ω : Set X} (op :
   exact (convex_segment x y).norm_image_sub_le_of_norm_fderiv_le
     (fun z hz ↦ (dp z hz).const_smul μ⁻¹) bound (left_mem_segment ℝ x y) (right_mem_segment ℝ x y)
 
+private theorem primary_riesz_adjoint_left (B : S →L[ℝ] Nm) (surj : Surjective B) :
+    let R := metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv B
+    LeftInverse R.adjoint B.adjoint := by
+  intro R
+  have right : B.comp R = ContinuousLinearMap.id ℝ Nm := by
+    apply ContinuousLinearMap.ext
+    intro x
+    exact metricRowRightInverse_rightInverse _ (fun _ h ↦ real_inner_self_pos.mpr h) B surj x
+  have left := congrArg (fun T : Nm →L[ℝ] Nm ↦ T.adjoint) right
+  rw [ContinuousLinearMap.adjoint_comp,ContinuousLinearMap.adjoint_id] at left
+  exact fun x ↦ DFunLike.congr_fun left x
+
+/-- With the Riesz metric the material section is the Gram section of the
+adjoint of that very row. Both have values in the range of the adjoint. -/
+theorem metricRowRightInverse_riesz_eq_freeGram (B : S →L[ℝ] Nm) (surj : Surjective B) :
+    metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv B =
+      freeGramRightInverse B.adjoint := by
+  let H := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  let R := metricRowRightInverse H B
+  have inj := (primary_riesz_adjoint_left B surj).injective
+  let A := B.adjoint
+  let gram := A.adjoint.comp A
+  have unit : gram.IsInvertible := (frame_gram_positive_invertible A inj).2.2
+  apply ContinuousLinearMap.ext
+  intro u
+  let η := (metricRowGram H B).inverse u
+  let v := (InnerProductSpace.toDual ℝ Nm).symm η
+  have value : R u = A v := by
+    apply (InnerProductSpace.toDual ℝ S).injective
+    apply ContinuousLinearMap.ext
+    intro w
+    change inner ℝ (H.symm (metricRowTranspose B η)) w = inner ℝ (B.adjoint v) w
+    calc
+      _ = (metricRowTranspose B η) w := InnerProductSpace.toDual_symm_apply
+      _ = η (B w) := rfl
+      _ = inner ℝ v (B w) := InnerProductSpace.toDual_symm_apply.symm
+      _ = inner ℝ (B.adjoint v) w := (B.adjoint_inner_left w v).symm
+  have right : B (R u) = u :=
+    metricRowRightInverse_rightInverse H (fun _ h ↦ real_inner_self_pos.mpr h) B surj u
+  have gv : gram v = u := by
+    change B.adjoint.adjoint (A v) = u
+    rw [ContinuousLinearMap.adjoint_adjoint,← value,right]
+  change R u = A (gram.inverse u)
+  rw [value]
+  exact congrArg A (unit.bijective.1 (gv.trans (unit.self_apply_inverse u).symm))
+
+private theorem primary_material_row_jet (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    {μ cG G₀ R₀ R_B F₀ E₀ B₀ : ℝ} {N : ℕ} {b : Pos} {G : X → Y}
+    {frame : X → Nm →L[ℝ] Y} {strength : X → Nm →L[ℝ] Nm} {Ω Z : Set X}
+    (geo : PhysicalSourceRowGeometry j μ G frame strength Ω Z b b N cG G₀ R₀ R_B F₀ E₀)
+    (op : IsOpen Ω) (inside : Z ⊆ Ω) (b1 : (b : ℝ) ≤ 1)
+    (hR : 0 ≤ R₀) (hB : 0 ≤ B₀)
+    (zero : ∀ x ∈ Z, ‖physicalMaterialShapeRow j μ G frame strength x‖ ≤ B₀) :
+    ForcingJet N b Ω Z (physicalMaterialShapeRow j μ G frame strength)
+      (B₀ + ‖Coefficients.ReachedShape.assembleShapeRows k j‖ * R₀) := by
+  classical
+  let A := Coefficients.ReachedShape.assembleShapeRows k j
+  let row := fun i : Fin k ↦ normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)
+  let H := fun y (i : Fin k) ↦ row i y
+  have reg : ContDiffOn ℝ ∞ H Ω := contDiffOn_pi.mpr geo.components
+  refine ⟨geo.rowSmooth,geo.rowSmooth.of_le (by simp),add_nonneg hB (mul_nonneg (norm_nonneg _) hR),?_⟩
+  intro d hd x hx
+  by_cases dz : d = 0
+  · subst d
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      (zero x hx).trans (le_add_of_nonneg_right (mul_nonneg (norm_nonneg A) hR))
+  have rt : ContDiffAt ℝ d H x := (reg.contDiffAt (op.mem_nhds (inside hx))).of_le (by simp)
+  have all : ‖iteratedFDeriv ℝ d H x‖ ≤ ∑ i, ‖iteratedFDeriv ℝ d (row i) x‖ := by
+    apply ContinuousMultilinearMap.opNorm_le_bound (by positivity)
+    intro v
+    apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
+    intro i
+    let pr : (Fin k → (X →L[ℝ] X →L[ℝ] ℝ)) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ) := ContinuousLinearMap.proj i
+    have read : (iteratedFDeriv ℝ d H x v) i = iteratedFDeriv ℝ d (row i) x v := by
+      change pr.compContinuousMultilinearMap (iteratedFDeriv ℝ d H x) v =
+        iteratedFDeriv ℝ d (pr ∘ H) x v
+      rw [pr.iteratedFDeriv_comp_left rt le_rfl]
+    rw [read]
+    exact ((iteratedFDeriv ℝ d (row i) x).le_opNorm v).trans
+      (mul_le_mul_of_nonneg_right (Finset.single_le_sum (f := fun l ↦ ‖iteratedFDeriv ℝ d (row l) x‖)
+        (fun _ _ ↦ norm_nonneg _) (Finset.mem_univ i)) (by positivity))
+  change (b : ℝ)^d * ‖iteratedFDeriv ℝ d (A ∘ H) x‖ ≤ B₀ + ‖A‖ * R₀
+  rw [A.iteratedFDeriv_comp_left rt le_rfl]
+  calc
+    _ ≤ (b : ℝ)^d * (‖A‖ * ∑ i, ‖iteratedFDeriv ℝ d (row i) x‖) :=
+      mul_le_mul_of_nonneg_left ((A.norm_compContinuousMultilinearMap_le _).trans
+        (mul_le_mul_of_nonneg_left all (norm_nonneg A))) (pow_nonneg b.property.le _)
+    _ = ‖A‖ * ∑ i, (b : ℝ)^d * ‖iteratedFDeriv ℝ d (row i) x‖ := by rw [← Finset.mul_sum]; ring
+    _ ≤ ‖A‖ * (R₀ * (b : ℝ)) := mul_le_mul_of_nonneg_left (geo.rows d (by omega) hd x hx) (norm_nonneg A)
+    _ ≤ ‖A‖ * R₀ := mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hR b1) (norm_nonneg A)
+    _ ≤ _ := le_add_of_nonneg_left hB
+
+/-- Buy a jet of the actual material normal synthesis before the width and
+comparison are selected. The extra price `B₀` is only for the undifferentiated
+material row. The installed geometry supplies all its positive orders and the
+zeroth order of its canonical Riesz section. -/
+theorem PhysicalSourceRowGeometry.normalSynthesisMap_jet (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (N : ℕ) (B₀ R₀ R_B F₀ E₀ : ℝ) (hB : 0 ≤ B₀) (hR : 0 ≤ R₀) (hright : 0 ≤ R_B)
+    (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (b : Pos), (b : ℝ) ≤ 1 → ∀ (μ cG G₀ : ℝ) (G : X → Y)
+      (frame : X → Nm →L[ℝ] Y) (strength : X → Nm →L[ℝ] Nm) (Ω Z : Set X),
+      IsOpen Ω → Z ⊆ Ω → PhysicalSourceRowGeometry j μ G frame strength Ω Z b b N cG G₀ R₀ R_B F₀ E₀ →
+      (∀ x ∈ Z, ‖physicalMaterialShapeRow j μ G frame strength x‖ ≤ B₀) →
+      ForcingJet N b Ω Z (normalSynthesisMap j μ G frame strength) C := by
+  let M := B₀ + ‖Coefficients.ReachedShape.assembleShapeRows k j‖ * R₀
+  let c := ((1+R_B)⁻¹)^2
+  let P := (2:ℝ)^N*M*GlobalEmbedding.Continuation.slowInverseMajorant c⁻¹ ((2:ℝ)^N*M^2) N
+  let sharp := (InnerProductSpace.toDual ℝ Nm).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  let L : (Nm →L[ℝ] S) →L[ℝ] (StrongDual ℝ S →L[ℝ] Nm) :=
+    ((ContinuousLinearMap.compL ℝ (StrongDual ℝ S) (StrongDual ℝ Nm) Nm) sharp).comp
+      (ContinuousLinearMap.compL ℝ Nm S ℝ).flip
+  have hm : 0 ≤ M := add_nonneg hB (mul_nonneg (norm_nonneg _) hR)
+  have hc₀ : 0 < 1+R_B := by linarith
+  have hc : 0 < c := sq_pos_of_pos (inv_pos.mpr hc₀)
+  have hp : 0 ≤ P := mul_nonneg (mul_nonneg (by positivity) hm)
+    (GlobalEmbedding.Continuation.slowInverseMajorant_nonneg (inv_nonneg.mpr hc.le) (by positivity) N)
+  refine ⟨(2:ℝ)^N*F₀*((2:ℝ)^N*E₀*(‖L‖*P)),by positivity,?_⟩
+  intro b hb μ cG G₀ G frame strength Ω Z op inside geo hzero
+  let B := physicalMaterialShapeRow j μ G frame strength
+  let A := fun x ↦ (B x).adjoint
+  let R := fun x ↦ metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (B x)
+  have row : ForcingJet N b Ω Z B M := primary_material_row_jet j geo op inside hb hR hB hzero
+  let adj : (S →L[ℝ] Nm) →L[ℝ] (Nm →L[ℝ] S) :=
+    (ContinuousLinearMap.adjoint (𝕜 := ℝ) (E := S) (F := Nm)).toContinuousLinearEquiv.toContinuousLinearMap
+  have sa : ContDiffOn ℝ ∞ A Ω := adj.contDiff.comp_contDiffOn row.smooth
+  have inj (x : X) (hx : x ∈ Ω) : Injective (A x) := (primary_riesz_adjoint_left (B x) (geo.onto x hx)).injective
+  have floor (x : X) (hx : x ∈ Z) (v : Nm) : c*‖v‖^2 ≤ ‖A x v‖^2 := by
+    have left := primary_riesz_adjoint_left (B x) (geo.onto x (inside hx)) v
+    have rb : ‖(R x).adjoint‖ ≤ R_B := (ContinuousLinearMap.adjoint.norm_map (R x)).le.trans (geo.inverse x hx)
+    have bound : ‖v‖ ≤ (1+R_B)*‖A x v‖ := calc
+      _ = ‖(R x).adjoint (A x v)‖ := (congrArg norm left).symm
+      _ ≤ ‖(R x).adjoint‖*‖A x v‖ := (R x).adjoint.le_opNorm _
+      _ ≤ _ := mul_le_mul_of_nonneg_right (rb.trans (by linarith)) (norm_nonneg _)
+    have lower : (1+R_B)⁻¹*‖v‖ ≤ ‖A x v‖ := (inv_mul_le_iff₀ hc₀).2 bound
+    calc
+      _ = ((1+R_B)⁻¹*‖v‖)^2 := by dsimp only [c]; ring
+      _ ≤ _ := pow_le_pow_left₀ (mul_nonneg (inv_nonneg.mpr hc₀.le) (norm_nonneg _)) lower 2
+  obtain ⟨sr,prices⟩ := GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets_on_samples
+    A Ω Z op inside sa inj N b c M b.property hc hm floor
+    (GlobalEmbedding.Continuation.actual_adjoint_slow_jets B N b M Z row.budget.2.2)
+  have gram : ForcingJet N b Ω Z (fun x ↦ freeGramRightInverse (A x)) P :=
+    ⟨sr,sr.of_le (by simp),hp,prices⟩
+  have inverse : ForcingJet N b Ω Z R P := ForcingJet.congr op inside gram
+    (fun x hx ↦ metricRowRightInverse_riesz_eq_freeGram (B x) (geo.onto x hx))
+  have frames : ForcingJet N b Ω Z frame F₀ :=
+    ⟨geo.frameSmooth,geo.frameSmooth.of_le (by simp),hF,fun d hd x hx ↦ (geo.frameJets d hd x hx).1⟩
+  have held : ForcingJet N b Ω Z strength E₀ :=
+    ⟨geo.strengthSmooth,geo.strengthSmooth.of_le (by simp),hE,fun d hd x hx ↦ (geo.frameJets d hd x hx).2⟩
+  have raised := ForcingJet.linear op inside L inverse
+  have packed := ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ (StrongDual ℝ S) Nm Nm)
+    (ContinuousLinearMap.norm_compL_le ℝ (StrongDual ℝ S) Nm Nm) held raised
+  exact ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ (StrongDual ℝ S) Nm Y)
+    (ContinuousLinearMap.norm_compL_le ℝ (StrongDual ℝ S) Nm Y) frames packed
+
 end PhysicalSlope
 
 #print axioms metricRowRightInverse_scalar
@@ -3129,6 +3693,8 @@ end PhysicalSlope
 #print axioms native_normal_projection_derivative_eq
 #print axioms norm_divided_native_normal_projection_derivative_le
 #print axioms divided_native_normal_projection_sub_le
+#print axioms metricRowRightInverse_riesz_eq_freeGram
+#print axioms PhysicalSourceRowGeometry.normalSynthesisMap_jet
 
 
 end CriticalEmbedding.Convergence
