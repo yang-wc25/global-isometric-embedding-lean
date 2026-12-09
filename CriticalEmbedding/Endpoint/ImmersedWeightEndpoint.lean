@@ -24,7 +24,7 @@ open Convergence Convergence.Smoothing Installation Correction.Phase1
 universe u v
 
 variable {n a : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] {ι : Type v} [Fintype ι]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
 
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
@@ -42,8 +42,8 @@ local instance (priority := 2100) immersedWeightFormNorm {Z : Type*}
 /-- The unsmoothed current physical map is elliptic below one common
 threshold in its true state amplitude. The multiplier in the standard
 class is exactly the multiplier in the asserted physical position. -/
-def WeightMetricAllowance (g : MetricData) (A : BufferedScalarAtlas ι n M) (metricCap : ℝ) : Prop :=
-  ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+def WeightMetricAllowance (g : MetricData) (A : BufferedScalarAtlas «ι» n M) (metricCap : ℝ) : Prop :=
+  ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (Fstar : M → V) (μ : ℝ), 0 < μ → μ ≤ 1 → ∀ r (p : State),
       PhysicalIterationStandard A c s hs b g Fstar ((s : ℝ)*μ) r p →
       p.amplitude ≤ metricCap → CurrentPhysicalEllipticity g (installedPosition Fstar p.position ((s : ℝ)*μ))
@@ -51,7 +51,7 @@ def WeightMetricAllowance (g : MetricData) (A : BufferedScalarAtlas ι n M) (met
 /-- The metric threshold precedes even the absolute derivative budget R.
 The three comparison constants precede the installation, the block family
 and the reference-weight prices. -/
-theorem exists_prepaid_weight_geometry (g : MetricData) (A : BufferedScalarAtlas ι n M) :
+theorem exists_prepaid_weight_geometry (g : MetricData) (A : BufferedScalarAtlas «ι» n M) :
     ∃ metricCap : ℝ, 0 < metricCap ∧ metricCap ≤ 1/2 ∧ WeightMetricAllowance g A metricCap ∧
       ∀ R : ℝ, ∃ L α radius : ℝ, 0 < L ∧ 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧
         UniformPhysicalComparisonLowJets g A R L α radius := by
@@ -69,7 +69,7 @@ theorem weightInitialAllowance_pos {request : ℕ → ℝ} {metricCap : ℝ}
     ∀ r, 0 < weightInitialAllowance request metricCap r :=
   fun r ↦ lt_min (requestPos r) metricPos
 
-private theorem finiteExitCap_le_weight_allowance (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+private theorem finiteExitCap_le_weight_allowance (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
     (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (r : ℕ) :
     finiteExitCap A B analytic ρ hρ r ≤ analytic r :=
   (finiteExitCap_le_uniform A B analytic ρ hρ r).trans (min_le_left _ _)
@@ -77,14 +77,14 @@ private theorem finiteExitCap_le_weight_allowance (A : BufferedScalarAtlas ι n 
 section Installation
 
 variable [CompactSpace M] [T2Space M]
-private theorem installed_prefix_smooth {A : BufferedScalarAtlas ι n M}
+private theorem installed_prefix_smooth {A : BufferedScalarAtlas «ι» n M}
     {g : Reference.Draft.Metric n M} {raw : M → V} {grade : ℕ} {h allowance : ℝ}
     (T : QuarticInstallationPath A g raw grade h allowance) (hraw : ContMDiff IM IV ∞ raw) :
     ∀ j ≤ T.m, ContMDiff IM IV ∞ (T.F j) :=
   FiniteInstallationNativeSteps.smooth_prefix T.steps
     ((congrArg (fun f : M → V ↦ ContMDiff IM IV ∞ f) T.first).mpr hraw)
 
-theorem QuarticInstallationPath.smooth_terminal {A : BufferedScalarAtlas ι n M}
+theorem QuarticInstallationPath.smooth_terminal {A : BufferedScalarAtlas «ι» n M}
     {g : Reference.Draft.Metric n M} {raw : M → V} {grade : ℕ} {h allowance : ℝ}
     (T : QuarticInstallationPath A g raw grade h allowance) (hraw : ContMDiff IM IV ∞ raw) :
     ContMDiff IM IV ∞ (T.F T.m) :=
@@ -95,7 +95,7 @@ initial amplitude. The finite balance uses only the original metric and
 the attained installation jets at the installation's own centers/scale.
 No projection, height, or subsequent solver is an input to this entrance. -/
 theorem QuarticInstallationPath.standard_entrance_of_jets
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {g : Reference.Draft.Metric n M}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {g : Reference.Draft.Metric n M}
     {raw : M → V} {initial : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ} {allowance : ℝ}
     (positive : ∀ r, 0 < initial r)
     (T : QuarticInstallationPath A g raw (B.block 0).grade (installedQuarticAmplitude A B initial ρ hρ) allowance)
@@ -117,7 +117,7 @@ theorem QuarticInstallationPath.standard_entrance_of_jets
 /-- Refining future allowances leaves the first physical state and its
 complete measured entrance valid at the already installed amplitude. -/
 theorem QuarticInstallationPath.refined_standard_entrance
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {g : Reference.Draft.Metric n M}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {g : Reference.Draft.Metric n M}
     {raw : M → V} {initial : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ} {allowance : ℝ}
     (positive : ∀ r, 0 < initial r)
     (T : QuarticInstallationPath A g raw (B.block 0).grade (installedQuarticAmplitude A B initial ρ hρ) allowance)
@@ -139,7 +139,7 @@ theorem QuarticInstallationPath.refined_standard_entrance
 metric and injective manifold differential. At grade zero the physical
 displacement is literally zero and the standard tensor belongs to F m. -/
 theorem QuarticInstallationPath.elliptic_terminal_of_jets
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {g : Reference.Draft.Metric n M}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {g : Reference.Draft.Metric n M}
     {raw : M → V} {initial : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ} {allowance metricCap : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (positive : ∀ r, 0 < initial r)
     (capped : initial 0 ≤ metricCap)
@@ -163,8 +163,8 @@ end Installation
 /-- The actual unsmoothed current map and the smoothed comparison have
 different displacements. Both below are calculated from this single
 state and the original transfer demand at multiplier s μ. -/
-structure IncomingImmersedWeightJets (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (Fstar : M → V) (g : MetricData)
+structure IncomingImmersedWeightJets (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (Fstar : M → V) (g : MetricData)
     (μ L α : ℝ) (r : ℕ) (p : State) : Prop where
   current : CurrentPhysicalEllipticity g (installedPosition Fstar p.position ((s : ℝ)*μ))
   comparison :
@@ -176,10 +176,10 @@ structure IncomingImmersedWeightJets (A : BufferedScalarAtlas ι n M) (B : Physi
 /-- The same source and state can be tested after any permitted shrink of
 the analytic allowance. A bound on the endpoint cap suffices separately
 for its unsmoothed ellipticity and its physical smoothing buffer. -/
-theorem incoming_immersed_weight_jets_of_state {g : MetricData} {A : BufferedScalarAtlas ι n M}
+theorem incoming_immersed_weight_jets_of_state {g : MetricData} {A : BufferedScalarAtlas «ι» n M}
     {metricCap R L α radius : ℝ} (metric : WeightMetricAllowance g A metricCap)
     (guard : UniformPhysicalComparisonLowJets g A R L α radius) (B : PhysicalTransferBlocks A)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
     (Fstar : M → V) (smooth : ContMDiff IM IV ∞ Fstar) (ref : CurrentPhysicalEllipticity g Fstar)
     (source : NativeReferenceSecondThird A c s R Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1)
     (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (within : ρ ≤ radius) (r : ℕ) (p : State)
@@ -194,8 +194,8 @@ theorem incoming_immersed_weight_jets_of_state {g : MetricData} {A : BufferedSca
 /-- Expose the same comparison in physical base coordinates, making the
 manifold map, normalized original demand and occupied native width explicit.
 The norm is on the genuine derivative array at orders zero through two. -/
-theorem IncomingImmersedWeightJets.physical_arrays {A : BufferedScalarAtlas ι n M}
-    {B : PhysicalTransferBlocks A} {c : ι → X} {s : {r : ℝ // 0 < r}} {g : MetricData} {Fstar : M → V}
+theorem IncomingImmersedWeightJets.physical_arrays {A : BufferedScalarAtlas «ι» n M}
+    {B : PhysicalTransferBlocks A} {c : «ι» → X} {s : {r : ℝ // 0 < r}} {g : MetricData} {Fstar : M → V}
     {μ L α : ℝ} {r : ℕ} {p : State} (jets : IncomingImmersedWeightJets A B c s Fstar g μ L α r p) :
     let width := p.width*p.amplitude^(B.block r).ε
     let σ := (s : ℝ)*μ
@@ -219,15 +219,15 @@ variable [CompactSpace M] [T2Space M]
 /-- A reader for every admissible incoming state of one particular refined
 schedule. Both recorded and still unfinished prefixes can use the reader:
 no successor is required to construct either current or comparison jets. -/
-def InstalledWeightJetReader (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (g : MetricData)
+def InstalledWeightJetReader (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (g : MetricData)
     (Fstar : M → V) (μ L α : ℝ) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) : Prop :=
   ∀ r (p : State), PhysicalIterationStandard A c s hs B.block g Fstar ((s : ℝ)*μ) r p →
     p.amplitude ≤ finiteExitCap A B analytic ρ hρ r → ‖p.low A c s‖ ≤ ρ →
     IncomingImmersedWeightJets A B c s Fstar g μ L α r p
 
 theorem QuarticInstallationPath.weight_jet_reader
-    {g : Reference.Draft.Metric n M} {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {g : Reference.Draft.Metric n M} {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {raw : M → V} {initial : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ} {allowance metricCap R L α guardRadius : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A R L α guardRadius)
     (within : ρ ≤ guardRadius) (capped : ∀ r, initial r ≤ metricCap)
@@ -245,8 +245,8 @@ theorem QuarticInstallationPath.weight_jet_reader
 /-- Access the very states on which the recorded displacements are charged.
 The raw finite edge already includes its entry amplitude and low norm. -/
 theorem InstalledWeightJetReader.on_run
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {g : Reference.Draft.Metric n M}
-    {β : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ} {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {g : Reference.Draft.Metric n M}
+    {β : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ} {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
     {Fstar : M → V} {μ L α : ℝ} {analytic : ℕ → ℝ} {start : State}
     (reader : InstalledWeightJetReader A B c s hs g Fstar μ L α analytic ρ hρ)
     (H : AttainedLocalRun (finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β
@@ -261,24 +261,24 @@ theorem InstalledWeightJetReader.on_run
 /-- The finite mode solver gets the immersed current and comparison maps
 together with the measured reference coefficients. Its domain is the same
 reachable physical prefix as the four successive component solves. -/
-def ImmersedWeightComponentSupply (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (g : MetricData) (Fstar : M → V)
+def ImmersedWeightComponentSupply (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (g : MetricData) (Fstar : M → V)
     (μ L α : ℝ) (K Vfee : ℕ → Fin 4 → ℝ≥0) (β analytic : ℕ → ℝ)
-    (ρ : ℝ) (hρ : 0 < ρ) (start : State) (low first : ι → ℕ → ℝ) : Prop :=
+    (ρ : ℝ) (hρ : 0 < ρ) (start : State) (low first : «ι» → ℕ → ℝ) : Prop :=
   let σ := (s : ℝ)*μ
   let cap := finiteExitCap A B analytic ρ hρ
-  let D := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
+  let «D» := finiteExitSystem A c s hs B.block g Fstar σ β cap ρ
   let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K Vfee β
-  ∀ r p, D.Reached record start r p → D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+  ∀ r p, «D».Reached record start r p → «D».standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
     IncomingReferenceRows A B.block c s Fstar low first r p →
     IncomingImmersedWeightJets A B c s Fstar g μ L α r p →
     ∃ selected, PhysicalQuarticComponentSolves A c s hs B.block g Fstar σ r (β r) p (K r) (Vfee r) selected
 
 private theorem immersed_supply_of_reader
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {g : Reference.Draft.Metric n M}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {g : Reference.Draft.Metric n M}
     {K Vfee : ℕ → Fin 4 → ℝ≥0} {β : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ}
-    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
-    {Fstar : M → V} {μ L α : ℝ} {analytic : ℕ → ℝ} {start : State} {low first : ι → ℕ → ℝ}
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+    {Fstar : M → V} {μ L α : ℝ} {analytic : ℕ → ℝ} {start : State} {low first : «ι» → ℕ → ℝ}
     (reader : InstalledWeightJetReader A B c s hs g Fstar μ L α analytic ρ hρ)
     (solve : ImmersedWeightComponentSupply A B c s hs g Fstar μ L α K Vfee β analytic ρ hρ
       start low first) :
@@ -292,7 +292,7 @@ install, passing the geometric guard to the finite solver before it
 produces its four weights. The returned series, per-edge prices and
 comparison jets refer to one and the same attained state sequence. -/
 theorem _root_.CriticalEmbedding.Endpoint.ReferenceWeightPreparation.immersed_run
-    {g auxiliary : Reference.Draft.Metric n M} {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {g auxiliary : Reference.Draft.Metric n M} {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {P : V →L[ℝ] E a} {raw : M → V} {cb db : ℝ} {K Vfee : ℕ → Fin 4 → ℝ≥0}
     {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r} {ρ : ℝ} {hρ : 0 < ρ} {allowance : ℝ}
     {T : QuarticInstallationPath A g raw (B.block 0).grade (installedQuarticAmplitude A B initial ρ hρ) allowance}
@@ -306,7 +306,7 @@ theorem _root_.CriticalEmbedding.Endpoint.ReferenceWeightPreparation.immersed_ru
       ∀ analytic : ℕ → ℝ, (∀ r, 0 < analytic r) → analytic 0 = initial 0 → (∀ r, analytic r ≤ initial r) →
         EndpointReferenceTable A B T.c T.s (T.F T.m) analytic ρ hρ →
         ∀ C : ℝ, 0 ≤ C → InstalledReferenceRows A B.block T.c T.s (T.F T.m) h (fun _ _ ↦ C) (fun _ _ ↦ C) →
-        ∃ low first : ι → ℕ → ℝ, InstalledReferenceRows A B.block T.c T.s (T.F T.m) h low first ∧
+        ∃ low first : «ι» → ℕ → ℝ, InstalledReferenceRows A B.block T.c T.s (T.F T.m) h low first ∧
           ImmersedWeightComponentSupply A B T.c T.s T.scale_le_one g (T.F T.m) T.μ L α K Vfee β analytic ρ hρ
             (PhysicalIterationState.first h seed.1 seed.2.1) low first) :
     let h := installedQuarticAmplitude A B initial ρ hρ
@@ -318,8 +318,8 @@ theorem _root_.CriticalEmbedding.Endpoint.ReferenceWeightPreparation.immersed_ru
       ∃ I : FiniteInstallationTo auxiliary (P ∘ T.F 0) P (T.F T.m) (cb/2) (db/4),
         I.K = T.m ∧ I.F = T.F ∧ I.U = (fun j ↦ T.F (j+1) - T.F j) ∧
         let cap := finiteExitCap A B analytic ρ hρ
-        let D := finiteExitSystem A T.c T.s T.scale_le_one B.block g (T.F T.m) σ β cap ρ
-        ∃ (low first : ι → ℕ → ℝ) (H : AttainedLocalRun D cap ρ (PhysicalIterationState.first h seed.1 seed.2.1))
+        let «D» := finiteExitSystem A T.c T.s T.scale_le_one B.block g (T.F T.m) σ β cap ρ
+        ∃ (low first : «ι» → ℕ → ℝ) (H : AttainedLocalRun «D» cap ρ (PhysicalIterationState.first h seed.1 seed.2.1))
           (W : ℕ → Fin 4 → QuarticWeight n M),
           (∀ j, let r := stageIndex H.entry j
             IncomingImmersedWeightJets A B T.c T.s (T.F T.m) g T.μ L α r (H.state j) ∧
@@ -354,7 +354,7 @@ variable [CompactSpace M] [T2Space M]
 /-- Reserve the true low radius together with the projected height budget.
 Choose the full sequence of metric-capped initial allowances before the
 initial amplitude, terminal scale, observed jets or installed map. -/
-def ImmersedWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+def ImmersedWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (metricCap R L α guardRadius price : ℝ) (metricPos : 0 < metricCap) : Prop :=
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   ∀ {a : ℕ} (P : V →L[ℝ] E a) (raw : M → V), ContMDiff IM IV ∞ raw →
@@ -376,7 +376,7 @@ def ImmersedWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas �
             InstalledWeightJetReader A B T.c T.s T.scale_le_one g (T.F T.m) T.μ L α analytic ρ hρ)
 
 private theorem immersed_weight_at_path
-    {g auxiliary : Reference.Draft.Metric n M} {A : BufferedScalarAtlas ι n M}
+    {g auxiliary : Reference.Draft.Metric n M} {A : BufferedScalarAtlas «ι» n M}
     {B : PhysicalTransferBlocks A} {P : V →L[ℝ] E a} {raw : M → V} {cb db : ℝ}
     {K Vfee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {ρ : ℝ} {hρ : 0 < ρ} {allowance cap R L α radius : ℝ}
@@ -394,7 +394,7 @@ private theorem immersed_weight_at_path
     QuarticInstallationPath.weight_jet_reader metric guard within capped T positive smooth⟩
 
 private theorem immersed_weight_at_block
-    {g auxiliary : Reference.Draft.Metric n M} {A : BufferedScalarAtlas ι n M}
+    {g auxiliary : Reference.Draft.Metric n M} {A : BufferedScalarAtlas «ι» n M}
     {B : PhysicalTransferBlocks A} {P : V →L[ℝ] E a} {raw : M → V} {cb db : ℝ}
     {K Vfee : ℕ → Fin 4 → ℝ≥0} {reserve cap R L α radius : ℝ} (hcap : 0 < cap)
     (smooth : ContMDiff IM IV ∞ raw) (metric : WeightMetricAllowance g A cap)
@@ -421,7 +421,7 @@ private theorem immersed_weight_at_block
   exact ⟨allowance,ha,fun T ↦ immersed_weight_at_path T (path T) smooth metric guard
     (hreserve.trans (min_le_right _ _)) (fun r ↦ min_le_right (request r) cap)⟩
 
-private theorem immersed_weight_from_paid_geometry (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+private theorem immersed_weight_from_paid_geometry (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (cap R L α radius price : ℝ) (hcap : 0 < cap) (hrad : 0 < radius) (hprice : 0 < price)
     (metric : WeightMetricAllowance g A cap) (guard : UniformPhysicalComparisonLowJets g A R L α radius)
     (endpoint : ReferenceWeightEndpoint g auxiliary A price) :
@@ -439,7 +439,7 @@ private theorem immersed_weight_from_paid_geometry (g auxiliary : MetricData) (A
   exact ⟨B,prices,immersed_weight_at_block (B := B) (P := P) (K := K) (Vfee := Vfee)
     hcap hs metric guard use⟩
 
-theorem exists_immersed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_immersed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ metricCap : ℝ, ∃ metricPos : 0 < metricCap, metricCap ≤ 1/2 ∧ WeightMetricAllowance g A metricCap ∧
       ∀ R : ℝ, ∃ L α guardRadius price : ℝ, 0 < L ∧ 0 < α ∧ 0 < guardRadius ∧ guardRadius ≤ 1 ∧
@@ -463,7 +463,7 @@ variable [CompactSpace M] [T2Space M]
 amplitude by the installed seed, including later repetitions of grade zero.
 This bound reconciles the coefficient producer's block-zero threshold h₀
 with the endpoint's unchanged block-zero allowance. -/
-theorem attained_weight_amplitude_le_initial {A : BufferedScalarAtlas ι n M} {c : ι → X}
+theorem attained_weight_amplitude_le_initial {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X}
     {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1} {B : PhysicalTransferBlocks A}
     {g : MetricData} {Fstar : M → V} {σ ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1}
     {β cap : ℕ → ℝ} (H : AttainedLocalRun (finiteExitSystem A c s hs B.block g Fstar σ β cap ρ)
@@ -480,7 +480,7 @@ theorem attained_weight_amplitude_le_initial {A : BufferedScalarAtlas ι n M} {c
 and the full physical low/high coefficient class at any admissible state.
 The high source table is the actual half-sized grade-zero table of the
 installation at h₀; R controls its two *unweighted* positive rows. -/
-theorem exists_analytic_tail_for_installed_weights (g : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_analytic_tail_for_installed_weights (g : MetricData) (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) (R : ℝ) :
     ∃ L α guardRadius : ℝ, 0 < L ∧ 0 < α ∧ 0 < guardRadius ∧ guardRadius ≤ 1 ∧
       ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ guardRadius → ∀ B : PhysicalTransferBlocks A,
@@ -556,8 +556,8 @@ theorem exists_analytic_tail_for_installed_weights (g : MetricData) (A : Buffere
 /-- Read B's native high and low tables on the same H.state j at its
 actual stage, even when a block repeats. The coefficient cap has already
 been intersected with the reference cap by the previous theorem. -/
-theorem attained_weight_physical_analytic_state {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1} {g : MetricData} {Fstar : M → V}
+theorem attained_weight_physical_analytic_state {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1} {g : MetricData} {Fstar : M → V}
     {μ L α ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1} {hρ : 0 < ρ} {analytic β : ℕ → ℝ}
     (classAt : ∀ r (p : State), PhysicalIterationStandard A c s hs B.block g Fstar ((s : ℝ)*μ) r p →
       p.amplitude ≤ h → p.amplitude ≤ finiteExitCap A B analytic ρ hρ r → ‖p.low A c s‖ ≤ ρ →
@@ -574,8 +574,8 @@ theorem attained_weight_physical_analytic_state {A : BufferedScalarAtlas ι n M}
 prefix fixes its true amplitude. Thus the common cap also supplies the
 low and high coefficient estimates at the solve's input. Both the
 array and the normalized original tensor below use one native pair. -/
-theorem reachable_weight_native_tables {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1} {g : MetricData} {Fstar : M → V}
+theorem reachable_weight_native_tables {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {c : «ι» → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1} {g : MetricData} {Fstar : M → V}
     {μ L α ρ h : ℝ} {hp : 0 < h} {hsmall : h < 1} {hρ : 0 < ρ} {analytic β : ℕ → ℝ}
     {record : ℕ → State → State → Prop} {r : ℕ} {p : State}
     (classAt : ∀ r (p : State), PhysicalIterationStandard A c s hs B.block g Fstar ((s : ℝ)*μ) r p →
@@ -587,9 +587,9 @@ theorem reachable_weight_native_tables {A : BufferedScalarAtlas ι n M} {B : Phy
     (entry : p.amplitude ≤ finiteExitCap A B analytic ρ hρ r) (low : ‖p.low A c s‖ ≤ ρ) :
     let width := p.width*p.amplitude^(B.block r).ε
     let σ := (s : ℝ)*μ
-    let D := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+    let «D» := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
     let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
-    let pair := smoothedCorrectionPair (B.block r).grade width G.part G.chart G.cutoff p.position D
+    let pair := smoothedCorrectionPair (B.block r).grade width G.part G.chart G.cutoff p.position «D»
     let Fbar := installedPosition Fstar pair.1 σ
     CurrentPhysicalEllipticity g (installedPosition Fstar p.position σ) ∧
       ContMDiff IM IV ∞ Fbar ∧ (∀ x, Function.Injective (mfderiv IM IV Fbar x)) ∧
@@ -601,8 +601,8 @@ theorem reachable_weight_native_tables {A : BufferedScalarAtlas ι n M} {B : Phy
         ∀ k ≤ (B.block (r+1)).grade, width^k*‖iteratedFDeriv ℝ k
           (fun y ↦ chartComparisonDemand p.amplitude (G.chart i) pair.2 y) z‖ ≤
           p.amplitude*exitGainPrice (n := n) (B.block r) (B.block (r+1)).grade ρ := by
-  let D := finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β (finiteExitCap A B analytic ρ hρ) ρ
-  obtain ⟨j,_,power⟩ := LocalCorrectionSystem.Reached.amplitude_power (D := D)
+  let «D» := finiteExitSystem A c s hs B.block g Fstar ((s : ℝ)*μ) β (finiteExitCap A B analytic ρ hρ) ρ
+  obtain ⟨j,_,power⟩ := LocalCorrectionSystem.Reached.amplitude_power (D := «D»)
     (start := PhysicalIterationState.first h hp hsmall) hp.le
     (fun r p q op ↦ (show PhysicalFiniteStep A c s hs B.block g Fstar ((s : ℝ)*μ) β
       (finiteExitCap A B analytic ρ hρ) ρ r p q from op).amplitude) chain
