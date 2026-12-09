@@ -212,7 +212,12 @@ def face_body_equiv : face s ≃ₜ simplexBody J where
     apply Subtype.ext
     funext j
     exact restore_kept s a v.val j
-  continuous_toFun := (continuous_pi fun j => (weight_continuous j.val).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := by
+    have coord (j : J) : Continuous (fun w : face s => «omit» s a w j) :=
+      (weight_continuous j.val).comp
+        (continuous_subtype_val : Continuous (fun w : face s => w.val))
+    have hc : Continuous (fun w : face s => «omit» s a w) := continuous_pi coord
+    exact hc.subtype_mk (fun w => omit_mem s a w)
   continuous_invFun := ((continuous_pi fun i => (restore_continuous s a i).subtype_mk _).subtype_mk _).subtype_mk _
 
 include ha in
