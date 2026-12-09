@@ -3177,3 +3177,69 @@ theorem exists_physicalHermite_geometry_normal_row_variation_price
 end PhysicalNormalVariation
 
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+
+namespace CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+
+section VaryingNormalDimension
+
+open GlobalEmbedding.Paper CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
+
+variable {n : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+local notation "X" => E n
+local notation "Y₀" => E (criticalDim n)
+local notation "Width" => {s : ℝ // 0 < s}
+
+/-- One fee covers all normal dimensions of rooms on the fixed stress space.
+Surjectivity of the actual center row places its dimension in the finite sum. -/
+theorem exists_physicalHermite_geometry_normal_row_variation_price_all_ranks
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ v : S, v ≠ 0 → 0 < met v v) (Rrows R_B : ℝ) (N : ℕ) (first : 1 ≤ N) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (q : ℕ) (b : Width) (Ω K : Set X) (Δ : ℝ), 0 ≤ Δ → Δ ≤ 1 →
+      IsOpen Ω → Convex ℝ K → K ⊆ Ω → ∀ (μ cG G₀ F₀ E₀ : ℝ) (G : X → Y₀)
+        (frame : X → E q →L[ℝ] Y₀) (strength : X → E q →L[ℝ] E q),
+      PhysicalSourceRowGeometry tensor μ G frame strength Ω K b Δ N cG G₀ Rrows R_B F₀ E₀ →
+      ∀ c ∈ K, ∀ d : ℝ, 0 < d → d ≤ (b:ℝ) →
+      ∀ (χ : X → ℝ) (bχ : Width) (Cχ : ℝ), ForcingJet N bχ univ univ χ Cχ → tsupport χ ⊆ K →
+      ∀ (m : ℝ) (p : SchwartzMap X ℝ) (L : StrongDual ℝ S) (w : ℕ),
+        let B := physicalMaterialShapeRow tensor μ G frame strength
+        let P := fun z => metricKernelProjection met (B z)
+        let R₀ := metricRowRightInverse met (B c)
+        let x := fun Y : X => c + d • Y
+        let rectangle := ∑ i ∈ Finset.range (N+1),
+          (SchwartzMap.seminorm ℝ w i p + 2 * SchwartzMap.seminorm ℝ (w+1) i p +
+            SchwartzMap.seminorm ℝ (w+2) i p)
+        ∀ (t : S) (Y : X) (k : ℕ), k ≤ N →
+          ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z =>
+            χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
+            ((max 1 (d/(bχ:ℝ)))^N * Cχ) * |m| * ‖L‖ * C * (Δ*d/(b:ℝ)^2) * ‖t‖ * rectangle := by
+  classical
+  choose fee feeNN buy using fun j : Fin (Module.finrank ℝ S + 1) =>
+    exists_physicalHermite_geometry_normal_row_variation_price (q := j.val)
+      tensor met positive Rrows R_B N first
+  refine ⟨∑ j, fee j, Finset.sum_nonneg (fun j _ => feeNN j), ?_⟩
+  intro q b Ω K Δ hΔ Δone op convex inside μ cG G₀ F₀ E₀ G frame strength geo c hc d hd fit
+    χ bχ Cχ cut supp m p L w B P R₀ x rectangle t Y k hk
+  have dimension : Module.finrank ℝ (EuclideanSpace ℝ (Fin q)) ≤ Module.finrank ℝ S :=
+    LinearMap.finrank_le_finrank_of_surjective (f := (B c).toLinearMap) (geo.onto c (inside hc))
+  rw [finrank_euclideanSpace_fin] at dimension
+  let j : Fin (Module.finrank ℝ S + 1) := ⟨q,Nat.lt_succ_of_le dimension⟩
+  have priced := buy j b Ω K Δ hΔ Δone op convex inside μ cG G₀ F₀ E₀ G frame strength geo c hc
+    d hd fit χ bχ Cχ cut supp m p L w t Y k hk
+  have covered : fee j ≤ ∑ i, fee i := Finset.single_le_sum (fun i _ => feeNN i) (Finset.mem_univ j)
+  have rectNN : 0 ≤ rectangle := Finset.sum_nonneg fun i _ =>
+    add_nonneg (add_nonneg (apply_nonneg _ _) (mul_nonneg (by norm_num) (apply_nonneg _ _))) (apply_nonneg _ _)
+  have preNN : 0 ≤ ((max 1 (d/(bχ:ℝ)))^N * Cχ) * |m| * ‖L‖ := by
+    have nonnegχ := cut.budget.2.1
+    have wide : 0 ≤ max 1 (d/(bχ:ℝ)) := zero_le_one.trans (le_max_left _ _)
+    positivity
+  apply priced.trans
+  apply mul_le_mul_of_nonneg_right _ rectNN
+  apply mul_le_mul_of_nonneg_right _ (norm_nonneg t)
+  apply mul_le_mul_of_nonneg_right _ (div_nonneg (mul_nonneg hΔ hd.le) (sq_nonneg _))
+  exact mul_le_mul_of_nonneg_left covered preNN
+
+#print axioms exists_physicalHermite_geometry_normal_row_variation_price_all_ranks
+
+end VaryingNormalDimension
+
+end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
