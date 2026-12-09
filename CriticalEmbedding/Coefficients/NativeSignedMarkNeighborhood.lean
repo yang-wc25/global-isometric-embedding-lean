@@ -81,10 +81,10 @@ theorem RegularSignedGroupFamily.signed_neighborhood
         ∀ i,ContDiffOn ℝ ∞ (fun w => l j w i) V) ∧
       ∀ w∈V,LinearIndependent ℝ (fun i : G×Fin 96 => l i.1 w i.2) ∧
         ∀ j,u j w∈D ∧ pivot.read (u j w)=1 ∧
-          0<sign*(DualEnc.symm (A w.1 (u j w) (u j w))) (Kenc.symm w.2) ∧
+          0<sign*((DualEnc).symm (A w.1 (u j w) (u j w))) ((Kenc).symm w.2) ∧
           finrank ℝ (A w.1 (u j w)).ker=96 ∧ (∀ i,r j w i∈(A w.1 (u j w)).ker) ∧
           ∃ b : Basis (Fin 96) ℝ (signedLeftReading (A w.1 (u j w))).ker,
-            ∀ i,(b i : C.ker)=Kenc.symm (l j w i) := by
+            ∀ i,(b i : C.ker)=(Kenc).symm (l j w i) := by
   intro c
   let H := Z×KCoord
   let O : Set H := U×ˢuniv
