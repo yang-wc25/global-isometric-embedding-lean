@@ -30,6 +30,19 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 abbrev HeldShapeTensor (n q : ℕ) := Eu n →L[ℝ] Eu n →L[ℝ] Eu q
 
+private local instance tscEuMapNorm {n q : ℕ} : NormedAddCommGroup (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance tscEuMapSpace {n q : ℕ} : NormedSpace ℝ (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance tscHeldShapeNorm {n q : ℕ} : NormedAddCommGroup (HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance tscHeldShapeSpace {n q : ℕ} : NormedSpace ℝ (HeldShapeTensor n q) := inferInstance
+private local instance tscStressMapNorm {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (S →L[ℝ] Eu q) := inferInstance
+private local instance tscStressMapSpace {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedSpace ℝ (S →L[ℝ] Eu q) := inferInstance
+private local instance tscReadOpNorm {n q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (HeldShapeTensor n q →L[ℝ] S →L[ℝ] Eu q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
 section Exact
 
 variable {n q p d : ℕ} {Reg Lab Donor Copy S : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
@@ -73,7 +86,7 @@ theorem terminalShapeCoordinate_identity (w : Window Reg Lab Donor Copy n d p) (
   let v := EuclideanSpace.basisFun (Fin q) ℝ i
   have hs := terminal_shape_synthesis_eq w f hμ y absorb v
   rw [normalRowSynthesis_apply,Finset.sum_eq_single i] at hs
-  · simpa only [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,if_pos rfl,one_smul] using hs
+  · simpa only [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,if_pos rfl,ite_true,one_smul] using hs
   · intro k _ hki
     simp [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,hki,Ne.symm hki]
   · simp
@@ -105,6 +118,7 @@ theorem terminalPhysicalShape_difference (j : S ≃ₗ[ℝ] SymmetricSquare (Eu 
     EqOn (fun y => terminalPhysicalShape j w f y-terminalModelShape j w f y)
       (fun y => terminalTensorStressRead j (shapeResidual w f y)) w.domain := by
   intro y hy
+  dsimp only
   rw [terminalPhysicalShape_eq j w f hμ y (absorb y hy),map_add]
   exact add_sub_cancel_right _ _
 
@@ -192,11 +206,11 @@ theorem terminalPhysicalShape_regular (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
   have cancel : w.μ • (w.μ⁻¹ • w.Z) = w.Z := by rw [smul_smul,mul_inv_cancel₀ hμ.ne',one_smul]
   have hz : ContDiffOn ℝ ∞ w.Z w.domain := by
     rw [← cancel]
-    exact hist.displacementSmooth.const_smul _
+    exact hist.displacementSmooth.const_smul w.μ
   have full : ContDiffOn ℝ ∞ (w.old+w.Z) w.domain := hist.nativeOldSmooth.add hz
   have openO := hist.valid.openDomain
   have second : ContDiffOn ℝ ∞ (fderiv ℝ (fderiv ℝ (w.old+w.Z))) w.domain :=
-    (full.fderiv_of_isOpen openO (by simp)).fderiv_of_isOpen openO (by simp)
+    (full.fderiv_of_isOpen (m := ∞) openO (by simp)).fderiv_of_isOpen (m := ∞) openO (by simp)
   let E := fun y => readTensor (L y) (fderiv ℝ (fderiv ℝ (w.old+w.Z)) y)
   have hE : ContDiffOn ℝ J E w.domain :=
     ((ContinuousLinearMap.compL ℝ (Eu n) (Eu p) (Eu q)).contDiff.comp_contDiffOn reader.1).clm_comp
@@ -290,7 +304,7 @@ theorem exists_fourPart_terminalPhysicalShape_budget
     ∃ K₀ > (0:ℝ), ∀ C ≥ (1:ℝ), ∀ history : ShapePrices, ∃ η > (0:ℝ), ∃ K_C > (0:ℝ),
     ∀ (weight : Ord → Dom → ℝ) (pulseAmp pulseE : Dom → ℝ)
       (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
-    let data : SlowDebit.FourPartData Ord Res Ax Mode Site D :=
+    let data : SlowDebit.FourPartData Ord Res Ax Mode Site Dom :=
       {base with ordinaryWeight := weight, pulseAmplitude := pulseAmp, pulseEnergy := pulseE,
         ordinaryRatio := rOrd, pulseRatio := rPulse, terminalRatio := rTerm}
     ∀ (w : Window Reg (Label data) κ G n (criticalDim n) (criticalDim n))
@@ -365,13 +379,15 @@ theorem terminalTargetChange_jet (T : Eu q →L[ℝ] N) (real model : Eu n → S
     rw [← dist_eq_norm]
     exact le_max_left _ _
   have hder : ‖fderiv ℝ real y-fderiv ℝ model y‖ ≤ cost := by
-    rw [← dist_eq_norm]
+    with_unfolding_all rw [← @dist_eq_norm (Eu n →L[ℝ] S →L[ℝ] Eu q) ContinuousLinearMap.toSeminormedAddCommGroup]
     exact le_max_right _ _
   change max (dist (L (real y)) (L (model y))) (dist (fderiv ℝ _ y) (fderiv ℝ _ y)) ≤ ‖L‖*cost
   apply max_le
   · rw [dist_eq_norm,← map_sub]
     exact (L.le_opNorm _).trans (mul_le_mul_of_nonneg_left hval (norm_nonneg L))
-  · rw [ar,am,dist_eq_norm,← ContinuousLinearMap.comp_sub]
+  · rw [ar,am]
+    with_unfolding_all rw [@dist_eq_norm (Eu n →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup]
+    rw [← ContinuousLinearMap.comp_sub]
     exact (L.opNorm_comp_le _).trans (mul_le_mul_of_nonneg_left hder (norm_nonneg L))
 
 end Split
@@ -461,13 +477,26 @@ theorem terminalPhysicalShape_signed_floors (j : S ≃ₗ[ℝ] SymmetricSquare (
   have bridge : dist A F ≤ ‖terminalTargetChange (S := S) target‖*(‖terminalTensorStressRead (q := q) j‖*price) :=
     (terminalTargetChange_jet target real model y hd hm).trans (mul_le_mul_of_nonneg_left actual (norm_nonneg _))
   have near : dist A (C₀,d₀) < min rs ra :=
-    lt_of_le_of_lt ((dist_triangle A F (C₀,d₀)).trans (add_le_add_right bridge _)) small
+    lt_of_le_of_lt ((dist_triangle A F (C₀,d₀)).trans (add_le_add bridge le_rfl)) small
   have fst : dist (C y) C₀ ≤ dist A (C₀,d₀) := le_max_left _ _
   exact ⟨branch A (near.le.trans (min_le_left _ _)),tests _ (lt_of_le_of_lt fst (lt_of_lt_of_le near (min_le_right _ _)))⟩
 
 end Stable
 
 section Reference
+
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+
+private local instance tscRelationsClosed {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) :=
+  Submodule.closed_of_finiteDimensional _
+
+private local instance tscSquareNormed {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] : NormedAddCommGroup (SymmetricSquare V) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
 
 variable {E H M S : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -513,7 +542,7 @@ explicit model-to-reference gap, including a nonzero gap. -/
 theorem exists_terminalShape_guard_prices {ρ gain K₀ : ℝ} (hρ : 0<ρ) (gainNonneg : 0≤gain) (leading : 0≤K₀) :
     ∃ Cmin : ℝ, 1 ≤ Cmin ∧ ∀ C ≥ Cmin, ∀ K_C ≥ (0:ℝ), ∃ δ : ℝ, 0<δ ∧
       ∀ late gap : ℝ, 0 ≤ late → late ≤ δ → gap ≤ ρ/2 →
-        gain*(K₀/C^2+K_C*late)+gap < ρ := by
+        gain * (K₀ / C ^ 2 + K_C * late) + gap < ρ := by
   let Cmin := max (1:ℝ) (4*gain*K₀/ρ)
   refine ⟨Cmin,le_max_left _ _,?_⟩
   intro C hC K_C hKC
