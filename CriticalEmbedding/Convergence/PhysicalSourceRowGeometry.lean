@@ -13,8 +13,9 @@ open Installation Installation.FirstJetClass Installation.PolarGap Installation.
 open Installation.TerminalMetricBudget Installation.TerminalShapeBudget
 open Installation.DonorGramJets (nativeScale)
 open Smoothing NewBatch09 CriticalEmbedding.Phase1 Correction.Phase1
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 120000
+set_option backward.isDefEq.respectTransparency false
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {n q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
@@ -22,6 +23,34 @@ variable {n q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Q" => E q
+
+private local instance psrgDualXNorm : NormedAddCommGroup (X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgDualXSpace : NormedSpace ℝ (X →L[ℝ] ℝ) := inferInstance
+private local instance psrgChartFormNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgChartFormSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) := inferInstance
+private local instance psrgBilinEntryNorm :
+    NormedAddCommGroup ((X →L[ℝ] X →L[ℝ] ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgBilinEntrySpace :
+    NormedSpace ℝ ((X →L[ℝ] X →L[ℝ] ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n)) := inferInstance
+private local instance psrgValMapNorm : NormedAddCommGroup (X →L[ℝ] Y) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgValMapSpace : NormedSpace ℝ (X →L[ℝ] Y) := inferInstance
+private local instance psrgValHessNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] Y) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgValHessSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] Y) := inferInstance
+private local instance psrgHessReadNorm :
+    NormedAddCommGroup ((X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgHessReadSpace :
+    NormedSpace ℝ ((X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) := inferInstance
+private local instance psrgHessPairNorm :
+    NormedAddCommGroup (Y →L[ℝ] (X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance psrgHessPairSpace :
+    NormedSpace ℝ (Y →L[ℝ] (X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] ℝ)) := inferInstance
 
 /-- Geometry of one physical carrier. The phases, kernel chart and sampled
 determinant are chosen on the same stress field after the geometry is priced. -/
@@ -86,7 +115,7 @@ theorem PhysicalSourceRowGeometry.shapeRow_jets {S : Type*}
   | succ k =>
     let fee := fun l : Fin q ↦ (ell:ℝ)^(k+1)*‖iteratedFDeriv ℝ (k+1)
       (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength l)) x‖
-    have single : fee i ≤ ∑ l, fee l := Finset.single_le_sum
+    have single : fee i ≤ ∑ l, fee l := Finset.single_le_sum (f := fee)
       (fun l _ ↦ mul_nonneg (pow_nonneg ell.2.le _) (norm_nonneg _)) (Finset.mem_univ i)
     exact (single.trans (geom.rows (k+1) (Nat.succ_le_succ (Nat.zero_le k)) hd x hx)).trans (le_max_right ..)
 
@@ -199,14 +228,14 @@ theorem PhysicalSourceRowGeometry.lower {S : Type*} [NormedAddCommGroup S] [Inne
 /-- Use the actual geometry directly at the highest source order, with the
 fixed Riesz metric. All lower orders of the same feedback are paid by the
 unit-source construction. -/
-theorem exists_physicalSourceRow_feedback {ι J S F : Type*} [Fintype J] [DecidableEq J]
+theorem exists_physicalSourceRow_feedback {«ι» J S F : Type*} [Fintype J] [DecidableEq J]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F) (grade depth : ℕ)
     (P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ : ℝ) (hP₀ : 0 ≤ P₀) (hP₁ : 0 ≤ P₁) (hR₀ : 0 ≤ R₀)
     (hV : 0 ≤ V) (hR : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) (hcG : 0 < cG) (hG : 0 ≤ G₀) :
     ∃ Ct : ℝ, 1 ≤ Ct ∧ ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
-      ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω → ∀ (m : ι →₀ ℤ) (φ : ι → X → ℝ) («λ₀» : ι → ℝ) (w : ℝ),
+      ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω → ∀ (m : «ι» →₀ ℤ) (φ : «ι» → X → ℝ) («λ₀» : «ι» → ℝ) (w : ℝ),
       0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ «λ₀» l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
       (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) → (∀ z ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) z‖ ≤ P₀) →
       (∀ d, 1 ≤ d → d ≤ grade+3+depth → ∀ z ∈ Z, ∀ l ∈ m.support,
@@ -224,7 +253,7 @@ theorem exists_physicalSourceRow_feedback {ι J S F : Type*} [Fintype J] [Decida
       IntegerReturnInput Ω Z K ell (grade+3+depth) t T →
       ∀ a ≤ depth, IntegerReturnInput Ω Z K ell (grade+3+(depth-a))
         ((Ct*(w/(ell*Δ)))^a*t) (integerReturnRows j w G B mixed T a) := by
-  obtain ⟨Ct,hCt,buy⟩ := exists_integerReturn_geometry_budget (ι := ι) (k := q) j β u grade depth
+  obtain ⟨Ct,hCt,buy⟩ := exists_integerReturn_geometry_budget («ι» := «ι») (k := q) j β u grade depth
     P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hR hF hE hcG hG
   refine ⟨Ct,hCt,?_⟩
   intro ell Δ he hd h1 Ω Z hopen body m φ «λ₀» w hw hwe speed wt reg first high G μ frame strength geom B o
@@ -235,7 +264,7 @@ theorem exists_physicalSourceRow_feedback {ι J S F : Type*} [Fintype J] [Decida
     geom.onto geom.reading geom.components geom.rows geom.frameSmooth geom.strengthSmooth o chart hchart det incl
     geom.inverse geom.frameJets K closed T t ht init
 
-variable {ι : Type*} [Fintype ι]
+variable {«ι» : Type*} [Fintype «ι»]
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 local notation "State" => PhysicalIterationState (n := n) (M := M)
@@ -243,8 +272,8 @@ local notation "State" => PhysicalIterationState (n := n) (M := M)
 /-- In the centered chart the divided displacement is exactly the smoothed
 map minus its value at the chosen origin. This also fixes the derivative used
 in the polar smallness bound. -/
-private theorem divided_comparison_eq (A : BufferedScalarAtlas ι n M) (c : ι → X)
-    (s : {u : ℝ // 0 < u}) {μ : ℝ} (hμ : 0 < μ) (F U : M → Y) (i : ι) :
+private theorem divided_comparison_eq (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
+    (s : {u : ℝ // 0 < u}) {μ : ℝ} (hμ : 0 < μ) (F U : M → Y) (i : «ι») :
     let e := A.chart i
     let u := U ∘ ((A.nativeCharts c s i).symm : X → M)
     let old := nativePosition (F ∘ (e.symm : X → M)) (c i) s
@@ -277,12 +306,12 @@ structure PhysicalReferenceRowMaterials (b μ : ℝ) (old : X → Y) (frame : X 
 
 /-- Current physical comparison. All the following fields use this original
 metric demand, this block kernel and this one position component. -/
-def physicalSourceComparison (A : BufferedScalarAtlas ι n M) (s : {u : ℝ // 0 < u})
+def physicalSourceComparison (A : BufferedScalarAtlas «ι» n M) (s : {u : ℝ // 0 < u})
     (B : TransferBlock) (g : Reference.Draft.Metric n M) (F : M → Y) (μ : ℝ) (p : State) : M → Y :=
   let b := p.width*p.amplitude^B.ε
   let σ := (s : ℝ)*μ
-  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
-  installedPosition F (smoothedCorrectionPair B.grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position D).1 σ
+  let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  installedPosition F (smoothedCorrectionPair B.grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position «D»).1 σ
 
 /-- The divided displacement changes the normalized row by two contractions with
 the true Hessians. Both use the original scale at the same base point. -/
@@ -331,16 +360,16 @@ private theorem transportedRow_value_le (μ : ℝ) (hμ : μ ≠ 0) (f u ν : X 
 /-- The constants are selected before the state, the smoothing width, and
 the sampled kernel chart. The full terminal frame and its original strength
 are the only inputs for the transported operators. -/
-theorem exists_physicalSourceRow_prices_with_values (A : BufferedScalarAtlas ι n M) (m N : ℕ)
+theorem exists_physicalSourceRow_prices_with_values (A : BufferedScalarAtlas «ι» n M) (m N : ℕ)
     (L α Hf F₀ E₀ V Rold : ℝ) (ha : 0 < α) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀) :
     ∃ radius R₀ framePrice Czero : ℝ, 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ framePrice ∧ 0 ≤ Czero ∧
-      ∀ (c : ι → X) (s : {u : ℝ // 0 < u}) (hs : (s : ℝ) ≤ 1) (blocks : ℕ → TransferBlock)
+      ∀ (c : «ι» → X) (s : {u : ℝ // 0 < u}) (hs : (s : ℝ) ≤ 1) (blocks : ℕ → TransferBlock)
       (g : Reference.Draft.Metric n M) (F : M → Y), ContMDiff IM IY ∞ F →
       ∀ (μ ρ : ℝ), 0 < μ → μ ≤ 1 → ∀ (r : ℕ) (p : State), (blocks r).grade = m →
       PhysicalCorrectionOrderAt A c s blocks g F μ L α ρ r N p → ‖p.low A c s‖ ≤ radius →
       let b := p.width*p.amplitude^(blocks r).ε
       2*b ≤ A.radius → ∀ (ell : {v : ℝ // 0 < v}) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
-      ∀ (i : ι) (Ω Z : Set X), IsOpen Ω → Ω ⊆ A.observationSet c s i → Z ⊆ Ω →
+      ∀ (i : «ι») (Ω Z : Set X), IsOpen Ω → Ω ⊆ A.observationSet c s i → Z ⊆ Ω →
       ∀ (oldFrame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q),
       let old := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s
       PhysicalReferenceRowMaterials b μ old oldFrame strength Ω N Hf F₀ E₀ V Rold →
@@ -367,14 +396,14 @@ theorem exists_physicalSourceRow_prices_with_values (A : BufferedScalarAtlas ι 
   intro c s hs blocks g F smoothF μ ρ hμ μ1 r p hm source low b buffer ell Δ eb ed i Ω Z
     hopen observed sample oldFrame strength old materials Fbar G frame arow shape S _ _ _ j
   let σ := (s : ℝ)*μ
-  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
-  let Qphys := smoothedCorrectionPair (blocks r).grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position D
+  let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  let Qphys := smoothedCorrectionPair (blocks r).grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position «D»
   let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
-  let Qnative := smoothedCorrectionPair (blocks r).grade b atlas.part atlas.chart atlas.cutoff p.position D
+  let Qnative := smoothedCorrectionPair (blocks r).grade b atlas.part atlas.chart atlas.cutoff p.position «D»
   have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
   have hb1 : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
     (Real.rpow_le_one p.positive.le p.small.le (blocks r).ε_pos.le)
-  have same : Qnative = Qphys := smoothedCorrectionPair_eq_physical A c s _ hb p.position D
+  have same : Qnative = Qphys := smoothedCorrectionPair_eq_physical A c s _ hb p.position «D»
   have mapPrice := source.carrier_map_prices hs ha i Ω Z sample observed ell ell.property.le eb
   let localN := fun (P : M → Y) ↦ nativeReferenceMap A c s P i
   change ContDiffOn ℝ ∞ (localN (installedPosition F Qnative.1 σ)) Ω ∧
@@ -421,7 +450,7 @@ theorem exists_physicalSourceRow_prices_with_values (A : BufferedScalarAtlas ι 
     exact ((reg.sub contDiffAt_const).const_smul ((s : ℝ)⁻¹ : ℝ)).contDiffWithinAt
   have first (x : X) (hx : x ∈ Ω) : fderiv ℝ old x ∈ firstJets L α :=
     source.1.2.1.referenceFirst i x (observed hx)
-  have hessDisp := displacement radius hr.le c s hs μ b hμ hb hb1 buffer F p.position p.smooth low D i Ω hopen observed
+  have hessDisp := displacement radius hr.le c s hs μ b hμ hb hb1 buffer F p.position p.smooth low «D» i Ω hopen observed
   have hess (d : ℕ) (hd : d ≤ N) (x : X) (hx : x ∈ Ω) :
       b^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian old) x‖ ≤ Hf ∧
       b^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian u) x‖ ≤ K := by
@@ -470,7 +499,7 @@ theorem exists_physicalSourceRow_prices_with_values (A : BufferedScalarAtlas ι 
     have du' : DifferentiableAt ℝ u x := (hu.contDiffAt (hopen.mem_nhds hx)).differentiableAt (by simp)
     have small₆ : ‖fderiv ℝ u x‖ ≤ α/6 := (du x hx).trans (by linarith only [ha])
     have estimate := (columnResponse old u Ω hopen (hf.of_le (by simp)) (hu.of_le (by simp)) x hx
-      (first x hx) μ hμ μ1 small₆ ν colReg ((hopen.mem_nhds hx).mono (fun y hy ↦ normalOld y hy))).2.1
+      (first x hx) μ hμ μ1 small₆ ν colReg (Filter.mem_of_superset (hopen.mem_nhds hx) (fun y hy ↦ normalOld y hy))).2.1
     have price : ‖response x‖ ≤ C₁*(α/12)*V := estimate.trans
       (mul_le_mul (mul_le_mul_of_nonneg_left (du x hx) hC₁.le) v₀.1 (norm_nonneg _) (by positivity))
     obtain ⟨iso,hiso⟩ := ShapeResponse.transportedColumn_eq_normal_isometry old u μ α L ν x
@@ -513,16 +542,16 @@ theorem exists_physicalSourceRow_prices_with_values (A : BufferedScalarAtlas ι 
     rwa [cfEqual] at entry
 
 /-- Geometry alone from the same early choice, for the integer feedback consumers. -/
-theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas ι n M) (m N : ℕ)
+theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas «ι» n M) (m N : ℕ)
     (L α Hf F₀ E₀ V Rold : ℝ) (ha : 0 < α) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀) :
     ∃ radius R₀ framePrice : ℝ, 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ framePrice ∧
-      ∀ (c : ι → X) (s : {u : ℝ // 0 < u}) (hs : (s : ℝ) ≤ 1) (blocks : ℕ → TransferBlock)
+      ∀ (c : «ι» → X) (s : {u : ℝ // 0 < u}) (hs : (s : ℝ) ≤ 1) (blocks : ℕ → TransferBlock)
       (g : Reference.Draft.Metric n M) (F : M → Y), ContMDiff IM IY ∞ F →
       ∀ (μ ρ : ℝ), 0 < μ → μ ≤ 1 → ∀ (r : ℕ) (p : State), (blocks r).grade = m →
       PhysicalCorrectionOrderAt A c s blocks g F μ L α ρ r N p → ‖p.low A c s‖ ≤ radius →
       let b := p.width*p.amplitude^(blocks r).ε
       2*b ≤ A.radius → ∀ (ell : {v : ℝ // 0 < v}) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
-      ∀ (i : ι) (Ω Z : Set X), IsOpen Ω → Ω ⊆ A.observationSet c s i → Z ⊆ Ω →
+      ∀ (i : «ι») (Ω Z : Set X), IsOpen Ω → Ω ⊆ A.observationSet c s i → Z ⊆ Ω →
       ∀ (oldFrame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q),
       let old := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s
       PhysicalReferenceRowMaterials b μ old oldFrame strength Ω N Hf F₀ E₀ V Rold →
@@ -546,7 +575,7 @@ theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas ι n M) (m N : 
 later allowances use that installation at the original material scale. The
 waveform tables and the later compact-reference purchase pay the extra two
 derivatives that are not in the ordinary analytic source. -/
-theorem exists_physicalSourceRow_reference_caps (A : BufferedScalarAtlas ι n M) (c : ι → X)
+theorem exists_physicalSourceRow_reference_caps (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {u : ℝ // 0 < u}) (blocks : ℕ → TransferBlock) (orders : ℕ → ℕ) (F : M → Y)
     (smooth : ContMDiff IM IY ∞ F) (R : ℝ) (low : NativeReferenceSecondThird A c s R F)
     (h₀ : ℝ) (hh₀ : 0 < h₀) (first : FeedbackReferenceTables A c s F h₀ (blocks 0).ε (orders 0)) :
@@ -597,7 +626,7 @@ theorem terminalReferenceRowMaterials (w : Win) (f : OldFrame n (criticalDim n) 
       NativeShapePhysicalization.physicalUpdate oldChart (w.μ⁻¹ • w.Z) w.center w.scale w.μ)
     (K₀ KC Smodel V F₀ E₀ Hf : ℝ)
     (residual : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
-      (K₀/w.C^2+KC*(w.eOld+w.t+w.μ)))
+      (K₀/w.C ^ 2+KC*(w.eOld+w.t+w.μ)))
     (model : JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel)
     (reader : JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) V)
     (absorbs : ∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
@@ -611,7 +640,7 @@ theorem terminalReferenceRowMaterials (w : Win) (f : OldFrame n (criticalDim n) 
       (ShapeResponse.rawHessian (nativePosition newChart w.center w.scale)) x‖ ≤ Hf) :
     PhysicalReferenceRowMaterials b w.μ (nativePosition newChart w.center w.scale)
       (terminalCarrierFrame w f) (terminalHeldStrength f w.C) Ω N Hf F₀ E₀ V
-      ((K₀/w.C^2+KC*(w.eOld+w.t+w.μ))+Smodel) := by
+      ((K₀/w.C ^ 2+KC*(w.eOld+w.t+w.μ))+Smodel) := by
   have bridge := terminal_native_shape_identity w f oldChart newChart hΩ hμ old installed
   have cols := terminal_carrier_column_budget w f J hμ domain observed reader
   have row := terminal_old_row_jets w f J hμ domain observed K₀ KC Smodel residual model absorbs
@@ -638,7 +667,7 @@ theorem terminalReferenceRowMaterials (w : Win) (f : OldFrame n (criticalDim n) 
 
 /-- The common zero-order row price is fixed before the terminal window,
 state and sampling scale. The same transported frame realizes the synthesis floor. -/
-theorem exists_terminal_sourceRowGeometry_with_values (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+theorem exists_terminal_sourceRowGeometry_with_values (A : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N : ℕ) (L a R Hf F₀ E₀ Smodel Emax : ℝ) (ha : 0 < a) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀)
     (models : Set Model) (compact : IsCompact models)
     (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun ab : X×X ↦ T ab.1 ab.2)) = ⊤) :
@@ -646,7 +675,7 @@ theorem exists_terminal_sourceRowGeometry_with_values (A : BufferedScalarAtlas �
     ∀ (w : Win) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J → N ≤ J →
       IsOpen w.domain → w.observations ⊆ w.domain → ∀ hs : (w.scale : ℝ) ≤ 1,
       ∀ hμ : 0 < w.μ, w.μ ≤ 1 → ∀ (K₀ KC : ℝ),
-      let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
+      let fee := K₀/w.C ^ 2+KC*(w.eOld+w.t+w.μ)
       fee ≤ α/2 → fee ≤ Emax →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
       JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
@@ -655,7 +684,7 @@ theorem exists_terminal_sourceRowGeometry_with_values (A : BufferedScalarAtlas �
         (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y :=
         fun y _ ↦ terminalCarrierReader_absorbs w f hμ y),
       (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω →
       Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i → ∀ oldChart : X → Y,
       EqOn w.old (nativePosition oldChart w.center w.scale) Ω →
       ∀ (F : M → Y), ContMDiff IM IY ∞ F →
@@ -695,11 +724,11 @@ theorem exists_terminal_sourceRowGeometry_with_values (A : BufferedScalarAtlas �
   have hb1 : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
     (Real.rpow_le_one p.positive.le p.small.le (blocks r).ε_pos.le)
   let σ := (w.scale : ℝ)*w.μ
-  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
   have sh := install w f J hJ domain obs hs hμ hμ1 K₀ KC small residual reader
     (fun y _ ↦ terminalCarrierReader_absorbs w f hμ y) contains i c center Ω
     hopen inside observed oldChart old F p.position hF p.smooth installed relative (low.trans (min_le_right ..))
-    (fun y hy ↦ lowRef i y (observed hy)) (blocks r).grade b hb hbuf D
+    (fun y hy ↦ lowRef i y (observed hy)) (blocks r).grade b hb hbuf «D»
   have hess' : ∀ k ≤ N, ∀ x ∈ Ω, b^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
       (nativePosition (F ∘ ((A.chart i).symm : X → M)) w.center w.scale)) x‖ ≤ Hf := by
     simpa only [center] using hess
@@ -721,7 +750,7 @@ theorem exists_terminal_sourceRowGeometry_with_values (A : BufferedScalarAtlas �
 /-- The sole source and its domain are fixed by the terminal observer. The
 four-part model, residual and reader bind the previous row to the same
 installation that occurs in the analytic correction state. -/
-theorem exists_terminal_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+theorem exists_terminal_sourceRowGeometry (A : BufferedScalarAtlas «ι» n M) (g : Reference.Draft.Metric n M)
     (m N : ℕ) (L a R Hf F₀ E₀ Smodel Emax : ℝ) (ha : 0 < a) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀)
     (models : Set Model) (compact : IsCompact models)
     (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun ab : X×X ↦ T ab.1 ab.2)) = ⊤) :
@@ -729,7 +758,7 @@ theorem exists_terminal_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : 
     ∀ (w : Win) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J → N ≤ J →
       IsOpen w.domain → w.observations ⊆ w.domain → ∀ hs : (w.scale : ℝ) ≤ 1,
       ∀ hμ : 0 < w.μ, w.μ ≤ 1 → ∀ (K₀ KC : ℝ),
-      let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
+      let fee := K₀/w.C ^ 2+KC*(w.eOld+w.t+w.μ)
       fee ≤ α/2 → fee ≤ Emax →
       JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
       JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
@@ -738,7 +767,7 @@ theorem exists_terminal_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : 
         (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y :=
         fun y _ ↦ terminalCarrierReader_absorbs w f hμ y),
       (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
-      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω →
+      ∀ (i : «ι») (c : «ι» → X), c i = w.center → ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω →
       Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i → ∀ oldChart : X → Y,
       EqOn w.old (nativePosition oldChart w.center w.scale) Ω →
       ∀ (F : M → Y), ContMDiff IM IY ∞ F →

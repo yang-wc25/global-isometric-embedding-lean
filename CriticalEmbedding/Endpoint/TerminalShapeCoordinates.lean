@@ -30,6 +30,19 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
 abbrev HeldShapeTensor (n q : ℕ) := Eu n →L[ℝ] Eu n →L[ℝ] Eu q
 
+private local instance tscEuMapNorm {n q : ℕ} : NormedAddCommGroup (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance tscEuMapSpace {n q : ℕ} : NormedSpace ℝ (Eu n →L[ℝ] Eu q) := inferInstance
+private local instance tscHeldShapeNorm {n q : ℕ} : NormedAddCommGroup (HeldShapeTensor n q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance tscHeldShapeSpace {n q : ℕ} : NormedSpace ℝ (HeldShapeTensor n q) := inferInstance
+private local instance tscStressMapNorm {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (S →L[ℝ] Eu q) := inferInstance
+private local instance tscStressMapSpace {q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedSpace ℝ (S →L[ℝ] Eu q) := inferInstance
+private local instance tscReadOpNorm {n q : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (HeldShapeTensor n q →L[ℝ] S →L[ℝ] Eu q) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
 section Exact
 
 variable {n q p d : ℕ} {Reg Lab Donor Copy S : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
@@ -73,9 +86,12 @@ theorem terminalShapeCoordinate_identity (w : Window Reg Lab Donor Copy n d p) (
   let v := EuclideanSpace.basisFun (Fin q) ℝ i
   have hs := terminal_shape_synthesis_eq w f hμ y absorb v
   rw [normalRowSynthesis_apply,Finset.sum_eq_single i] at hs
-  · simpa only [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,if_pos rfl,one_smul] using hs
+  · simpa only [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,if_pos rfl,ite_true,one_smul] using hs
   · intro k _ hki
-    simp [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,hki,Ne.symm hki]
+    have hvk : v.ofLp k = 0 := by simp [v, EuclideanSpace.basisFun_apply, hki]
+    rw [hvk]
+    ext a b
+    simp
   · simp
 
 /-- The full actual material operator is TB09's original held operator,
@@ -105,6 +121,7 @@ theorem terminalPhysicalShape_difference (j : S ≃ₗ[ℝ] SymmetricSquare (Eu 
     EqOn (fun y => terminalPhysicalShape j w f y-terminalModelShape j w f y)
       (fun y => terminalTensorStressRead j (shapeResidual w f y)) w.domain := by
   intro y hy
+  dsimp only
   rw [terminalPhysicalShape_eq j w f hμ y (absorb y hy),map_add]
   exact add_sub_cancel_right _ _
 
@@ -192,11 +209,11 @@ theorem terminalPhysicalShape_regular (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
   have cancel : w.μ • (w.μ⁻¹ • w.Z) = w.Z := by rw [smul_smul,mul_inv_cancel₀ hμ.ne',one_smul]
   have hz : ContDiffOn ℝ ∞ w.Z w.domain := by
     rw [← cancel]
-    exact hist.displacementSmooth.const_smul _
+    exact hist.displacementSmooth.const_smul w.μ
   have full : ContDiffOn ℝ ∞ (w.old+w.Z) w.domain := hist.nativeOldSmooth.add hz
   have openO := hist.valid.openDomain
   have second : ContDiffOn ℝ ∞ (fderiv ℝ (fderiv ℝ (w.old+w.Z))) w.domain :=
-    (full.fderiv_of_isOpen openO (by simp)).fderiv_of_isOpen openO (by simp)
+    (full.fderiv_of_isOpen (m := ∞) openO (by simp)).fderiv_of_isOpen (m := ∞) openO (by simp)
   let E := fun y => readTensor (L y) (fderiv ℝ (fderiv ℝ (w.old+w.Z)) y)
   have hE : ContDiffOn ℝ J E w.domain :=
     ((ContinuousLinearMap.compL ℝ (Eu n) (Eu p) (Eu q)).contDiff.comp_contDiffOn reader.1).clm_comp
@@ -275,28 +292,29 @@ variable {n q : ℕ} {Reg Ord Res Ax Mode Site κ G S : Type*}
   {Fib : Eu n → Type*} [∀ x, NormedAddCommGroup (Fib x)] [∀ x, InnerProductSpace ℝ (Fib x)]
   [∀ x, CompleteSpace (Fib x)]
 
-local notation "D" => Eu n
+local notation "Dom" => Eu n
 
 /-- The same four-part realization supplies the acceleration, the actual
 projected terminal shape, its normal reader and the complete stress error.
 The positive admissible size is chosen before late weights and ratios. -/
 theorem exists_fourPart_terminalPhysicalShape_budget
-    (J : ℕ) (hJ : 1 ≤ J) (j : S ≃ₗ[ℝ] SymmetricSquare D) (T : TerminalFourierData Reg Res Mode D Fib)
-    (base : SlowDebit.FourPartData Ord Res Ax Mode Site D)
-    (initial : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K Ω : Set D)
+    (J : ℕ) (hJ : 1 ≤ J) (j : S ≃ₗ[ℝ] SymmetricSquare Dom) (T : TerminalFourierData Reg Res Mode Dom Fib)
+    (base : SlowDebit.FourPartData Ord Res Ax Mode Site Dom)
+    (initial : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K Ω : Set Dom)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
     (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
     (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T base e) Ω) (hi : ∀ e, 0 ≤ initial e) :
     ∃ K₀ > (0:ℝ), ∀ C ≥ (1:ℝ), ∀ history : ShapePrices, ∃ η > (0:ℝ), ∃ K_C > (0:ℝ),
-    ∀ (weight : Ord → D → ℝ) (pulseAmp pulseE : D → ℝ)
+    ∀ (weight : Ord → Dom → ℝ) (pulseAmp pulseE : Dom → ℝ)
       (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
-    let data : SlowDebit.FourPartData Ord Res Ax Mode Site D :=
-      {base with ordinaryWeight := weight, pulseAmplitude := pulseAmp, pulseEnergy := pulseE,
-        ordinaryRatio := rOrd, pulseRatio := rPulse, terminalRatio := rTerm}
+    let data : SlowDebit.FourPartData Ord Res Ax Mode Site Dom :=
+      { base with
+        ordinaryWeight := weight, pulseAmplitude := pulseAmp, pulseEnergy := pulseE,
+        ordinaryRatio := rOrd, pulseRatio := rPulse, terminalRatio := rTerm }
     ∀ (w : Window Reg (Label data) κ G n (criticalDim n) (criticalDim n))
       (frame : OldFrame n (criticalDim n) q) (A : ℝ)
-      (a b : Res → (x : D) → Fin 2 → Fib x) (Q : (x : D) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
-      (axis : Ax → D → E (criticalDim n)) (ρ : Ax → D → ℝ) (phase : Ax → D → ℝ),
+      (a b : Res → (x : Dom) → Fin 2 → Fib x) (Q : (x : Dom) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → Dom → E (criticalDim n)) (ρ : Ax → Dom → ℝ) (phase : Ax → Dom → ℝ),
     let Tact := {T with cosAccel := a, sinAccel := b}
     T.PreservesEnergy a b → w.main = packet Tact data Q axis →
     w.receiverSize = receivingScale data axis ρ →
@@ -304,14 +322,14 @@ theorem exists_fourPart_terminalPhysicalShape_budget
     w.C = C → w.μ = A*data.terminalRatio → w.μ ≤ η →
     (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
     ∀ h : ShapeInputs J K Ω initial history w frame,
-      let bill := ‖terminalTensorStressRead (q := q) j‖*(K₀/C^2+K_C*(w.eOld+w.t+w.μ))
+      let bill := ‖terminalTensorStressRead (q := q) j‖*(K₀ / C ^ 2 + K_C*(w.eOld+w.t+w.μ))
       JetBudget J nativeScale w.domain w.observations
         (fun y => terminalPhysicalShape j w frame y-terminalModelShape j w frame y) bill ∧
       (∀ y ∈ w.observations, DifferentiableAt ℝ (terminalPhysicalShape j w frame) y ∧
         DifferentiableAt ℝ (terminalModelShape j w frame) y ∧
         dist (physicalShapeJetAt (terminalPhysicalShape j w frame) y)
           (physicalShapeJetAt (terminalModelShape j w frame) y) ≤ bill) ∧
-      (∀ y ∈ w.domain, ∀ u v : D, terminalShapeModel w frame y u v =
+      (∀ y ∈ w.domain, ∀ u v : Dom, terminalShapeModel w frame y u v =
         frame.model C w.point y u v+frame.reader C y (installedAcceleration Tact data Q axis w.center w.scale y u v)) ∧
       ReadsTrueShape h.physicalOld w.old (w.μ⁻¹ • w.Z) w.center w.scale w.μ h.stageSlope (frame.reader C) w.domain := by
   obtain ⟨K₀,positive,shape⟩ := Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios
@@ -329,7 +347,7 @@ theorem exists_fourPart_terminalPhysicalShape_budget
   obtain ⟨_,reader,_⟩ := read w.μ h.valid.μ_pos (small.trans (min_le_right _ _))
     w.domain w.observations h.valid.openDomain h.valid.observed w.old (w.μ⁻¹ • w.Z) (frame.reader w.C)
     h.nativeOldSmooth h.displacementSmooth h.lower h.firstOld h.firstDisplacement h.oldReading h.normalReading
-  have absorb (y : D) (hy : y ∈ w.domain) : (terminalCarrierReader w frame y).comp
+  have absorb (y : Dom) (hy : y ∈ w.domain) : (terminalCarrierReader w frame y).comp
       (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w frame y := by
     simpa only [terminalCarrierReader,sameC] using projection y hy
   refine ⟨terminalPhysicalShape_errorJets j w frame h.valid.μ_pos h.valid.openDomain h.valid.observed _ residual absorb,
@@ -365,13 +383,15 @@ theorem terminalTargetChange_jet (T : Eu q →L[ℝ] N) (real model : Eu n → S
     rw [← dist_eq_norm]
     exact le_max_left _ _
   have hder : ‖fderiv ℝ real y-fderiv ℝ model y‖ ≤ cost := by
-    rw [← dist_eq_norm]
+    with_unfolding_all rw [← @dist_eq_norm (Eu n →L[ℝ] S →L[ℝ] Eu q) ContinuousLinearMap.toSeminormedAddCommGroup]
     exact le_max_right _ _
   change max (dist (L (real y)) (L (model y))) (dist (fderiv ℝ _ y) (fderiv ℝ _ y)) ≤ ‖L‖*cost
   apply max_le
   · rw [dist_eq_norm,← map_sub]
     exact (L.le_opNorm _).trans (mul_le_mul_of_nonneg_left hval (norm_nonneg L))
-  · rw [ar,am,dist_eq_norm,← ContinuousLinearMap.comp_sub]
+  · rw [ar,am]
+    with_unfolding_all rw [@dist_eq_norm (Eu n →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup]
+    rw [← ContinuousLinearMap.comp_sub]
     exact (L.opNorm_comp_le _).trans (mul_le_mul_of_nonneg_left hder (norm_nonneg L))
 
 end Split
@@ -422,18 +442,18 @@ section Stable
 
 open CriticalEmbedding.NewBatch07.Sublevel
 
-variable {n q p d : ℕ} {Reg Lab Donor Copy S N P Z ι : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
+variable {n q p d : ℕ} {Reg Lab Donor Copy S N P Z «ι» : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Fintype ι] [DecidableEq ι]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Fintype «ι»] [DecidableEq «ι»]
 
 /-- The signed reference windows are chosen before any later terminal
 row price. Their radius applies to the complete physical stress operator
 in the fixed target coordinates, including its true first derivative.
 The remaining comparison is with the explicit four-part model. -/
 theorem terminalPhysicalShape_signed_floors (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
-    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ (Eu n)) (C₀ : S →L[ℝ] N)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis «ι» ℝ (Eu n)) (C₀ : S →L[ℝ] N)
     (d₀ : Eu n →L[ℝ] S →L[ℝ] N) (u : StrongDual ℝ (Eu n)) (direction : P →L[ℝ] StrongDual ℝ (Eu n))
     (σ : C₀.ker) (sign : ℝ) (frame : Fin 2 → StrongDual ℝ (Eu n)) (δ : ℝ) (guard : Set (StrongDual ℝ (Eu n)))
     (win : FullShapeSpectralWindow j metric e C₀ d₀ u direction σ sign frame δ guard)
@@ -459,15 +479,29 @@ theorem terminalPhysicalShape_signed_floors (j : S ≃ₗ[ℝ] SymmetricSquare (
   let A := physicalShapeJetAt C y
   let F := physicalShapeJetAt correctedModel y
   have bridge : dist A F ≤ ‖terminalTargetChange (S := S) target‖*(‖terminalTensorStressRead (q := q) j‖*price) :=
-    (terminalTargetChange_jet target real model y hd hm).trans (mul_le_mul_of_nonneg_left actual (norm_nonneg _))
-  have near : dist A (C₀,d₀) < min rs ra :=
-    lt_of_le_of_lt ((dist_triangle A F (C₀,d₀)).trans (add_le_add_right bridge _)) small
+    (terminalTargetChange_jet target real model y hd hm).trans
+      (mul_le_mul_of_nonneg_left actual (ContinuousLinearMap.opNorm_nonneg _))
+  have hnear : dist A (C₀,d₀) < min rs ra :=
+    lt_of_le_of_lt ((dist_triangle A F (C₀,d₀)).trans (add_le_add bridge le_rfl)) small
   have fst : dist (C y) C₀ ≤ dist A (C₀,d₀) := le_max_left _ _
-  exact ⟨branch A (near.le.trans (min_le_left _ _)),tests _ (lt_of_le_of_lt fst (lt_of_lt_of_le near (min_le_right _ _)))⟩
+  exact ⟨branch A (hnear.le.trans (min_le_left _ _)),tests _ (lt_of_le_of_lt fst (lt_of_lt_of_le hnear (min_le_right _ _)))⟩
 
 end Stable
 
 section Reference
+
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+
+private local instance tscRelationsClosed {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) :=
+  Submodule.closed_of_finiteDimensional _
+
+private local instance tscSquareNormed {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] : NormedAddCommGroup (SymmetricSquare V) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
 
 variable {E H M S : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -498,12 +532,22 @@ theorem terminalSquare_originalStress {V : Type*} [NormedAddCommGroup V] [Normed
 /-- In a chart the square read by the terminal reconstruction evaluates
 the reference normal spray on the actual tensor in the stress fiber.
 The spectral kernel stress is transported through its source map. -/
+private local instance tscTangentNormed (x : M) : NormedAddCommGroup (TangentSpace I x) :=
+  inferInstanceAs (NormedAddCommGroup E)
+
+private local instance tscTangentSpace (x : M) : NormedSpace ℝ (TangentSpace I x) :=
+  inferInstanceAs (NormedSpace ℝ E)
+
+private local instance tscTangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+
 theorem terminalSquare_referenceNormalSpray (x : M) (j : S ≃ₗ[ℝ] SymmetricSquare (TangentSpace I x))
     (stress : (stressBundleCore I M).Fiber x) (ξ : StrongDual ℝ (TangentSpace I x)) :
     integerFeedbackStressRead j (ξ.smulRight ξ) (j.symm (stressFiberEquiv I M x stress)) =
       Stress.referenceNormalSprayStressQuadratic I M x stress ξ := by
-  rw [terminalSquare_originalStress,j.apply_symm_apply]
-  exact ((Stress.referenceNormalSprayStressQuadratic_spec (I := I) x).2 stress ξ).symm
+  exact (terminalSquare_originalStress j ξ (j.symm (stressFiberEquiv I M x stress))).trans <| by
+    rw [j.apply_symm_apply]
+    exact ((Stress.referenceNormalSprayStressQuadratic_spec (I := I) x).2 stress ξ).symm
 
 end Reference
 
@@ -513,15 +557,15 @@ explicit model-to-reference gap, including a nonzero gap. -/
 theorem exists_terminalShape_guard_prices {ρ gain K₀ : ℝ} (hρ : 0<ρ) (gainNonneg : 0≤gain) (leading : 0≤K₀) :
     ∃ Cmin : ℝ, 1 ≤ Cmin ∧ ∀ C ≥ Cmin, ∀ K_C ≥ (0:ℝ), ∃ δ : ℝ, 0<δ ∧
       ∀ late gap : ℝ, 0 ≤ late → late ≤ δ → gap ≤ ρ/2 →
-        gain*(K₀/C^2+K_C*late)+gap < ρ := by
+        gain * (K₀ / C ^ 2 + K_C * late) + gap < ρ := by
   let Cmin := max (1:ℝ) (4*gain*K₀/ρ)
   refine ⟨Cmin,le_max_left _ _,?_⟩
   intro C hC K_C hKC
   have large : 1≤C := (le_max_left _ _).trans hC
   have cp : 0<C := zero_lt_one.trans_le large
   have buy : 4*gain*K₀ ≤ C*ρ := (div_le_iff₀ hρ).mp ((le_max_right _ _).trans hC)
-  have sq : C ≤ C^2 := by nlinarith only [mul_nonneg cp.le (sub_nonneg.mpr large)]
-  have old : gain*(K₀/C^2) ≤ ρ/4 := by
+  have sq : C ≤ C ^ 2 := by nlinarith only [mul_nonneg cp.le (sub_nonneg.mpr large)]
+  have old : gain * (K₀ / C ^ 2) ≤ ρ / 4 := by
     rw [← mul_div_assoc]
     apply (div_le_iff₀ (sq_pos_of_pos cp)).mpr
     nlinarith only [buy,mul_le_mul_of_nonneg_right sq hρ.le]
@@ -537,6 +581,6 @@ theorem exists_terminalShape_guard_prices {ρ gain K₀ : ℝ} (hρ : 0<ρ) (gai
     · have hlt : 0<late := lt_of_le_of_ne hp (Ne.symm hz)
       dsimp [L] at available
       nlinarith only [available,hlt]
-  linarith only [old,subleading,model,mul_add gain (K₀/C^2) (K_C*late)]
+  linarith only [old,subleading,model,mul_add gain (K₀ / C ^ 2) (K_C * late)]
 
 end CriticalEmbedding.Endpoint
