@@ -694,6 +694,39 @@ theorem Smoothing.exists_bufferedScalarAtlas_with_prescribedStressMetricMenu
   let menu := BufferedScalarAtlas.prescribedStressMetricMenu A g (fun _ ↦ j) anchor parent
   exact ⟨menu.1,rfl,menu.2⟩
 
+/-- The primary-table difference annihilates the menu metric's kernel term
+on the solving domain and vanishes outside it. -/
+theorem physicalSourceRowMenu_material_read {Θ : Type*} [MeasurableSpace Θ]
+    (menu : AtlasSourceMetricMenu L.atlas S) (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (Ω : Set X) (openDomain : IsOpen Ω) (inside : Ω ⊆ e.target) (buffered : K ⊆ Ω)
+    (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geom : PhysicalSourceRowGeometry j L.slope Fc frame strength
+      Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
+    let D := (physicalSourceRowMenuMeanChart L o b i m menu j
+      Ω openDomain inside buffered frame strength geom).1
+    ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
+      (T : SymmetricTensorSection (I := IM) (M := M)) (scalar : ℝ) (grade : ℕ),
+      let w := D.materialMeanDifference A primary T scalar grade
+      let cut := physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : X → M)
+      (fun (u t y : X) ↦
+        let ξ := j.symm (symmetricSquareProduct X u t)
+        -(cut y * (w y ξ - w y (metricKernelProjection
+          (menu.1.metric i (L.center i + (L.scale : ℝ) • y))
+          (physicalMaterialShapeRow j L.slope Fc frame strength y) ξ)))) =
+      fun (u t y : X) ↦ -(cut y * w y (j.symm (symmetricSquareProduct X u t))) := by
+  intro D A primary T scalar grade w cut
+  have zero (y : X) (ξ : S) : w y (metricKernelProjection
+      (menu.1.metric i (L.center i + (L.scale : ℝ) • y))
+      (physicalMaterialShapeRow j L.slope Fc frame strength y) ξ) = 0 := by
+    change w y (metricKernelProjection (D.metric y) (D.row y) ξ) = 0
+    by_cases hy : y ∈ D.domain
+    · exact D.materialMeanDifference_kills_kernel A primary T scalar grade y hy _
+        (metricKernelProjection_mem (D.metric y) (D.positive y hy) (D.row y) (D.onto y hy) ξ)
+    · simp [w, CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference, hy]
+  funext u t y
+  simp only [zero, sub_zero]
+
 /-- The actual primary-table difference reads its full signed stress on the
 prescribed chart. Both readings are functions on the entire native chart. -/
 theorem physicalSourceRowPrescribed_material_read {Θ : Type*} [MeasurableSpace Θ]
@@ -718,19 +751,36 @@ theorem physicalSourceRowPrescribed_material_read {Θ : Type*} [MeasurableSpace 
           (menu.metric i (L.center i + (L.scale : ℝ) • y))
           (physicalMaterialShapeRow (material i) L.slope Fc frame strength y) ξ)))) =
       fun (u t y : X) ↦ -(cut y * w y ((material i).symm (symmetricSquareProduct X u t))) := by
-  intro D menu A primary T scalar grade w cut
-  have project := (physicalSourceRowPrescribedMeanChart_read L o b i m g material anchor parent
-    Ω openDomain inside buffered frame strength geom).2
-  have zero (y : X) (ξ : S) : w y (metricKernelProjection
-      (menu.metric i (L.center i + (L.scale : ℝ) • y))
-      (physicalMaterialShapeRow (material i) L.slope Fc frame strength y) ξ) = 0 := by
-    rw [← project y]
-    by_cases hy : y ∈ D.domain
-    · exact D.materialMeanDifference_kills_kernel A primary T scalar grade y hy _
-        (metricKernelProjection_mem (D.metric y) (D.positive y hy) (D.row y) (D.onto y hy) ξ)
-    · simp [w, CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference, hy]
-  funext u t y
-  simp only [zero, sub_zero]
+  let solution := BufferedScalarAtlas.prescribedStressMetricMenu L.atlas g material anchor parent
+  exact physicalSourceRowMenu_material_read (Θ := Θ) L o b i m
+    ⟨solution.1,solution.2.1,solution.2.2.1⟩ (material i) Ω openDomain inside buffered frame strength geom
+
+/-- The primary-table difference on the actual inverse-chart metric reads
+the full signed material stress at every native point. -/
+theorem physicalSourceRowActual_material_read {Θ : Type*} [MeasurableSpace Θ]
+    (g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (material : ι → S ≃ₗ[ℝ] SymmetricSquare X)
+    (Ω : Set X) (openDomain : IsOpen Ω) (inside : Ω ⊆ e.target) (buffered : K ⊆ Ω)
+    (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geom : PhysicalSourceRowGeometry (material i) L.slope Fc frame strength
+      Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
+    let D := (physicalSourceRowActualMeanChart L o b i m g material
+      Ω openDomain inside buffered frame strength geom).1
+    let menu := (BufferedScalarAtlas.actualChartStressMetricMenu L.atlas g material).1
+    ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Θ) (primary : MaterialPrimaryTable A)
+      (T : SymmetricTensorSection (I := IM) (M := M)) (scalar : ℝ) (grade : ℕ),
+      let w := D.materialMeanDifference A primary T scalar grade
+      let cut := physicalGridMask L.atlas L.center L.scale o b i m ∘ ((L.chart i).symm : X → M)
+      (fun (u t y : X) ↦
+        let ξ := (material i).symm (symmetricSquareProduct X u t)
+        -(cut y * (w y ξ - w y (metricKernelProjection
+          (menu.metric i (L.center i + (L.scale : ℝ) • y))
+          (physicalMaterialShapeRow (material i) L.slope Fc frame strength y) ξ)))) =
+      fun (u t y : X) ↦ -(cut y * w y ((material i).symm (symmetricSquareProduct X u t))) := by
+  let solution := BufferedScalarAtlas.actualChartStressMetricMenu L.atlas g material
+  exact physicalSourceRowMenu_material_read (Θ := Θ) L o b i m
+    ⟨solution.1,solution.2.1,solution.2.2.1⟩ (material i) Ω openDomain inside buffered frame strength geom
 
 
 end PrescribedReading
@@ -2466,6 +2516,8 @@ end Consumer
 #print axioms physicalSourceRowActualMeanChart
 #print axioms physicalSourceRowPrescribedMeanChart_read
 #print axioms physicalSourceRowPrescribed_material_read
+#print axioms physicalSourceRowMenu_material_read
+#print axioms physicalSourceRowActual_material_read
 #print axioms physicalGrid_zeroMean_material_source
 #print axioms exists_placed_prescribedSourceRow_meanJets_with_position
 #print axioms exists_placed_prescribedSourceRow_meanJets_with_uniform_price
