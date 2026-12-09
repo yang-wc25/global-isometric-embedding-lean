@@ -10066,6 +10066,82 @@ private theorem native_fixed_body_spatial_column {Z : Type*}
       (G.unitColumn_smooth.comp (pSmooth.mono inter_subset_left) (fun _ h=>h.2))
       ((↑):body→Z) continuous_subtype_val (fun x hx θ=>⟨hx,inside x hx θ.property⟩)
 
+private theorem native_finite_ground_spectral_floor {Tag:Type*} [Fintype Tag] (mass fee:Tag→ℝ)
+    (positive:∀ t,0<mass t) (nonnegative:∀ t,0≤fee t) :
+    ∃ ε:ℝ,0<ε ∧ ε≤1 ∧ ∀ t,ε≤min 1 (mass t/(2*(fee t+1))) := by
+  classical
+  let cap := fun t=>min 1 (mass t/(2*(fee t+1)))
+  let candidates := insert 1 (Finset.univ.image cap)
+  let present : candidates.Nonempty := ⟨1,Finset.mem_insert_self _ _⟩
+  let ε := candidates.min' present
+  refine ⟨ε,?_,candidates.min'_le _ (Finset.mem_insert_self _ _),?_⟩
+  · rcases Finset.mem_insert.mp (candidates.min'_mem present) with h | h
+    · change 0<candidates.min' present
+      simpa only [h] using (zero_lt_one : (0:ℝ)<1)
+    · obtain ⟨t,_,ht⟩ := Finset.mem_image.mp h
+      change 0<candidates.min' present
+      rw [←ht]
+      exact lt_min zero_lt_one (div_pos (positive t) (mul_pos (by norm_num) (by linarith [nonnegative t])))
+  · intro t
+    exact candidates.min'_le _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ (Finset.mem_univ t)))
+
+open scoped ENNReal in
+/-- An exceptional-set fee for the native ratio retains the original compact
+Haar marginal and provides a good point in each positive-mass stratum. -/
+private theorem native_original_spectral_marginal {Z X:Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [MeasurableSpace Z] [BorelSpace Z]
+    (μ:Measure Z) [μ.IsAddHaarMeasure] (K:Set Z) (compact:IsCompact K)
+    {R:X×Z→ℝ} {x:X} {b:Z} {U:Set (X×Z)} {a₀ C:ℝ} {N:ℕ}
+    (fee:NativeFiberSampling μ R x b U K a₀ C N) (hc:0≤C) (a:ℝ) (ha:0<a) (small:a≤a₀) :
+    let law := compactMaterialHaar K μ
+    let rate := fun θ:K=>R (x,b+a • θ.val)
+    let price := C/a*(4*(2*(N:ℝ)+3))
+    (∀ ε:ℝ,0≤ε → ε≤1 → law (spectralFailure rate ε)≤ENNReal.ofReal (price*ε)) ∧
+      ∀ S:Set K,0<law S →
+        let margin := min 1 ((law S).toReal/(2*(price+1)))
+        0<margin ∧ margin≤1 ∧ ∀ ε:ℝ,0<ε → ε≤margin → ∃ θ∈S,SpectralSeparated (rate θ) ε := by
+  intro law rate price
+  letI : IsFiniteMeasure law := (compactMaterialHaar_spec K μ compact).1
+  let f := fun θ:Z=>R (x,b+a • θ)
+  let unitWeight : (fun _:Z=>(1:ℝ≥0∞)) ≤ᵐ[μ.restrict K] (fun _:Z=>(↑(1:ℝ≥0):ℝ≥0∞)) := by
+    exact ae_of_all _ fun _=>le_rfl
+  have paid := (fee a ha small).2 K compact.measurableSet Subset.rfl (fun _=>(1:ℝ≥0∞)) 1 unitWeight
+  have scale : 0≤C/a := div_nonneg hc ha.le
+  have pos : 0≤price := mul_nonneg scale (by positivity)
+  have bound (ε:ℝ) (hε:0≤ε) (h1:ε≤1) : law (spectralFailure rate ε)≤ENNReal.ofReal (price*ε) := by
+    have raw := paid.2.2 ε hε h1
+    have unitLaw : (μ.restrict K).withDensity (fun _:Z=>(1:ℝ≥0∞))=μ.restrict K := by
+      change (μ.restrict K).withDensity 1=μ.restrict K
+      simp
+    have ambient : μ.restrict K (spectralFailure f ε)≤
+        ENNReal.ofReal (C/a)*ENNReal.ofReal (4*(2*(N:ℝ)+3)*ε) := by
+      simpa only [unitLaw,ENNReal.coe_one,one_mul] using raw
+    have priced : ENNReal.ofReal (C/a)*ENNReal.ofReal (4*(2*(N:ℝ)+3)*ε)=ENNReal.ofReal (price*ε) := by
+      rw [←ENNReal.ofReal_mul scale]
+      exact congrArg ENNReal.ofReal (mul_assoc _ _ _).symm
+    exact spectral_failure_bound_of_source_law law (μ.restrict K) ((↑):K→Z) measurable_subtype_coe
+      (compactMaterialHaar_spec K μ compact).2 f ε _ (ambient.trans_eq priced)
+  refine ⟨bound,?_⟩
+  intro S mass margin
+  have finite := measure_ne_top law S
+  have realPos := ENNReal.toReal_pos mass.ne' finite
+  have denom : 0<price+1 := by positivity
+  have smallPos : 0<margin := lt_min zero_lt_one (div_pos realPos (mul_pos (by norm_num) denom))
+  refine ⟨smallPos,min_le_left _ _,?_⟩
+  intro ε hε cap
+  have low := (le_div_iff₀ (mul_pos (by norm_num : 0<(2:ℝ)) denom)).mp
+    (cap.trans (min_le_right _ _))
+  have strict : price*ε<(law S).toReal := by
+    exact (show price*ε<ε*(2*(price+1)) by nlinarith only [hε,mul_nonneg pos hε.le]).trans_le low
+  have less := (bound ε hε.le (cap.trans (min_le_left _ _))).trans_lt
+    ((ENNReal.ofReal_lt_iff_lt_toReal (mul_nonneg pos hε.le) finite).mpr strict)
+  by_contra none
+  have sub : S⊆spectralFailure rate ε := by
+    intro θ hθ
+    by_contra no
+    exact none ⟨θ,hθ,spectralSeparated_of_not_failure no⟩
+  exact (not_lt_of_ge (measure_mono sub)) less
+
 open CriticalEmbedding.Endpoint.GaussianPrimary in
 private theorem native_single_ground_profile {c:ℕ} (size:c=1)
     {p:PolynomialMark (Fin c) n (criticalDim n)} {q:PolynomialMark (Fin 1) n (criticalDim n)}
@@ -10826,11 +10902,35 @@ private abbrev native_prepaid_template_columns
           (ρ:ℝ) (hr:ρ≠0) (small:|(d:ℝ)/ρ|≤tube.cap) (θ:body t) =>
         native_fixed_ground_source P ep maximal K U ck inside tube saved x hx d ρ hr small θ
       And.intro menu placed
-    And.intro (And.intro (And.intro count (And.intro reached.1 (And.intro reached.2.1 (And.intro normalized reached.2.2)))) materials) centered
-  let initial := (perSite primary (subset_tsupport _ selected.choose_spec.ne')).1.1
+    let spectral := fun (x:Model) (hx:x∈rows.window) (t:T) =>
+      let openAt := inActive hx
+      let rad := tubes.choose_spec.choose index
+      let below := (tubes.choose_spec.choose_spec.2.2.1 index (lab t)).2.2.1
+      let original := native_original_physical_window_on_template upd jg gm gmPos coords (center t) (cell t)
+        (facts.2.1 index (lab t)).1 (law t) (body t) (prototype t) 1 rad below
+        (Metric.ball (prototype t) rad) (region site) (info.2.2 site).1 ((info.2.2 site).2.2.2.2 t false)
+        V openV onD liftY test rawOn onto undo x openAt.1.1 openAt.1.2
+      let ν := compactMaterialHaar (body t) (law t)
+      let ratio := fun θ:body t=>
+        let p := (x,shift t x+a • θ.val)
+        nativePhysicalRatio upd.stress (upd.metric x) coords (upd.row x) (fderiv ℝ upd.row x)
+          (ξ t p) ((G t).right p) ((G t).left p) ((G t).hessian p)
+      let cost := (cell t).constant/a*(4*(2*((cell t).cutoff:ℝ)+3))
+      let event := show (∀ ε:ℝ,0≤ε → ε≤1 → ν (spectralFailure ratio ε)≤ENNReal.ofReal (cost*ε)) ∧
+          ∀ U:Set (body t),0<ν U →
+            let margin := min 1 ((ν U).toReal/(2*(cost+1)))
+            0<margin ∧ margin≤1 ∧ ∀ ε:ℝ,0<ε → ε≤margin → ∃ θ∈U,SpectralSeparated (ratio θ) ε from by
+        dsimp only [ratio]
+        rw [sameStress]
+        exact native_original_spectral_marginal (law t) (body t) (compactBody _ _ _ _) original.2.2.2.2.2.2.1
+          (facts.2.1 index (lab t)).2.2.2.le a ha (har.trans below)
+      let physical := fun θ:body t => (G t).physical (x,shift t x+a • θ.val) (maps t x openAt θ.property)
+      And.intro event physical
+    And.intro (And.intro (And.intro (And.intro count (And.intro reached.1 (And.intro reached.2.1 (And.intro normalized reached.2.2)))) materials) centered) spectral
+  let initial := (perSite primary (subset_tsupport _ selected.choose_spec.ne')).1.1.1
   let participants := Finset.univ.filter (fun s:↥sites => par y∈tsupport (part s))
   let elected := fun s:↥participants => perSite s.val (Finset.mem_filter.mp s.property).2
-  let fund := fun s:↥participants => (elected s).1.1
+  let fund := fun s:↥participants => (elected s).1.1.1
   let rows := fun s:↥participants => (fund s).2.2.2.2.2.choose
   let off := Finset.univ \ participants
   let outside := fun s:↥off => V∩par ⁻¹' (tsupport (part s.val))ᶜ
@@ -11019,7 +11119,7 @@ private abbrev native_prepaid_template_columns
     (closedBall (0:Model) 1) (ball 0 2) (isCompact_closedBall _ _) isOpen_ball
     (closedBall_subset_ball (by norm_num : (1:ℝ)<2)))
   let materials := fun (s:↥participants) (t:↥(tags s.val)) =>
-    (elected s).1.2 K₀ (isCompact_closedBall _ _) (inW.trans (subWindow s))
+    (elected s).1.1.2 K₀ (isCompact_closedBall _ _) (inW.trans (subWindow s))
       cutoff.cutoff cutoff.smooth cutoff.compact t
   let damping := fun (s:↥participants) (t:↥(tags s.val)) => (materials s t).1.choose_spec.choose.dampingFloor
   let positiveDamping (s:↥participants) (t:↥(tags s.val)) : 0<damping s t := (materials s t).1.choose_spec.choose.positive
@@ -11044,7 +11144,7 @@ private abbrev native_prepaid_template_columns
     (isCompact_closedBall _ _) cutoff.compact coreRoom.choose_spec.1 buffered)
   let inside : coreRoom.choose⊆ep.target := fun _ hx=>upd.inside (onD (coreRoom.choose_spec.2.2.1 hx).1.1)
   let source := fun (s:↥participants) (t:↥(tags s.val)) =>
-    (elected s).2 K₀ (isCompact_closedBall _ _) (inW.trans (subWindow s)) cutoff.cutoff cutoff.smooth
+    (elected s).1.2 K₀ (isCompact_closedBall _ _) (inW.trans (subWindow s)) cutoff.cutoff cutoff.smooth
       cutoff.compact (fun u hu=>cutoff.plateau (cutoff.includes (by simpa only [mem_closedBall,dist_zero_right] using hu.le))) t
   let actual := fun (maximal:ep∈maximalAtlas IM ∞ M) =>
     let place := fun (x:Model) (hx:x∈K₀) (d:{b:ℝ // 0<b}) (ρ:ℝ) (hr:ρ≠0) (small:|(d:ℝ)/ρ|≤tube.cap)
@@ -11139,7 +11239,42 @@ private abbrev native_prepaid_template_columns
           sampled x hx p small (d^ν) (Real.rpow_pos_of_pos hd.1 ν) reached.1.2 reached.2.1 s t θ J
       And.intro original.1 realized
     let tables := And.intro bound (And.intro sampled power)
-    And.intro (And.intro (fun (s:↥participants) (t:↥(tags s.val))=>(source s t).1) (And.intro place (And.intro column (And.intro family schedule)))) tables
+    let Tag := Σ s:↥sites,↥(tags s)
+    let cellAt := fun k:Tag=>cells (addr false) (labelAt k.2.val.val false)
+    let feeAt := fun k:Tag=>(cellAt k).constant/a*(4*(2*((cellAt k).cutoff:ℝ)+3))
+    let bodyAt := fun k:Tag=>L i₀ 1 (labelAt k.2.val.val false).val.val (cellAt k).d
+    let sourceAt := fun k:Tag=>μ i₀ 1 (labelAt k.2.val.val false).val.val (cellAt k).d
+    let amountAt := fun k:Tag=>(sourceAt k (bodyAt k)).toReal
+    let positiveMass (k:Tag) : 0<amountAt k := by
+      letI : (sourceAt k).IsAddHaarMeasure := haar _ _ _ _
+      exact ENNReal.toReal_pos (mass _ _ _ _).ne' ((compactBody _ _ _ _).measure_lt_top).ne
+    let nonnegative (k:Tag) : 0≤feeAt k := mul_nonneg
+      (div_nonneg (facts.2.1 (addr false) (labelAt k.2.val.val false)).2.2.2.le ha.le) (by positivity)
+    let electedFloor := native_finite_ground_spectral_floor amountAt feeAt positiveMass nonnegative
+    let ε := electedFloor.choose
+    let event := fun (x:Model) (hx:x∈K₀) (s:↥participants) (t:↥(tags s.val)) =>
+      (elected s).2 x (subWindow s (inW hx)) t
+    let nodes := fun (x:Model) (hx:x∈K₀) (s:↥participants) (t:↥(tags s.val)) =>
+      let k : Tag := ⟨s.val,t⟩
+      let ν := compactMaterialHaar (bodyAt k) (sourceAt k)
+      letI : (sourceAt k).IsAddHaarMeasure := haar _ _ _ _
+      let marginal : ν univ=sourceAt k (bodyAt k) := by
+        have h := congrArg (fun law:Measure (NativeMarkSource 96 (cellAt k).d)=>law univ)
+          (compactMaterialHaar_spec (bodyAt k) (sourceAt k) (compactBody _ _ _ _)).2
+        simpa only [Measure.map_apply measurable_subtype_coe MeasurableSet.univ,preimage_univ,Measure.restrict_apply_univ] using h
+      let pos : 0<ν univ := by rw [marginal]; exact mass _ _ _ _
+      let data := event x hx s t
+      let whole := data.1.2 univ pos
+      let fits : ε≤min 1 ((ν univ).toReal/(2*(feeAt k+1))) := by
+        rw [marginal]
+        exact electedFloor.choose_spec.2.2 k
+      let point := whole.2.2 ε electedFloor.choose_spec.1 fits
+      let θ := point.choose
+      let real := fun (d:{b:ℝ // 0<b}) (short:(d:ℝ)≤1) (ρ:ℝ) (positive:0<ρ) (unit:ρ≤1)
+          (small:|(d:ℝ)/ρ|≤tube.cap) (J:ℕ) => sampled x hx d short ρ positive unit small s t θ J
+      And.intro data.1 (And.intro point (And.intro (data.2 θ) real))
+    let spectral := And.intro electedFloor.choose_spec.1 (And.intro electedFloor.choose_spec.2.1 nodes)
+    And.intro (And.intro (And.intro (fun (s:↥participants) (t:↥(tags s.val))=>(source s t).1) (And.intro place (And.intro column (And.intro family schedule)))) tables) spectral
   And.intro (And.intro (And.intro (And.intro aggregate positions) covers) ground) actual
 
 open scoped ENNReal in
@@ -11382,9 +11517,9 @@ theorem native_funded_room_signed_primary_column
 
 #print axioms native_funded_room_signed_primary_column
 
-/-- Each actual placed quadrature site carries its normalized sampled Gaussian
-profiles at every finite order, with one price across the paid finite labels. -/
-abbrev native_funded_room_sampled_ground_material
+/-- Each funded label admits a spectrally separated point of the original
+angular law. Its fixed position and sampled profiles use that same point. -/
+abbrev native_funded_room_spectral_ground_material
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (cW : ∀ i l,IsCompact (W i l))
     (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
@@ -11496,8 +11631,37 @@ abbrev native_funded_room_sampled_ground_material
       augmented.2 (fun z hz => ((smoothNow.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas chart
         (upd.inside (atState.choose_spec.1 hz)))).contDiffAt).of_le (by simp))
     let chart := nativeChart_mem_maximalAtlas (ag.smoothChart i) (centers i) terminalWidth
-    let actual := fixed.2 chart
-    And.intro (And.intro (And.intro (And.intro (And.intro supported normal) data.2) ground.2) actual.1) actual.2
+    let purchased := fixed.2 chart
+    let actual := purchased.1
+    And.intro (And.intro (And.intro (And.intro (And.intro (And.intro supported normal) data.2) ground.2) actual.1) actual.2) purchased.2
+
+#print axioms native_funded_room_spectral_ground_material
+
+/-- Each actual placed quadrature site carries its normalized sampled Gaussian
+profiles at every finite order, with one price across the paid finite labels. -/
+abbrev native_funded_room_sampled_ground_material
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_spectral_ground_material
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    data.1
 
 #print axioms native_funded_room_sampled_ground_material
 
