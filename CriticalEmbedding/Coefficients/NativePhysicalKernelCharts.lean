@@ -49,25 +49,27 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "G" => (Probe D.atlas → ℝ)
+local notation "G" => (Probe «D».atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
-local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
+local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Read" => ambientRead «D» raw z sf ds
+local notation "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -76,25 +78,25 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
-local notation "recv" => fundedReceiver D.name
-local notation "Sol" => terminalSolvedScalars D raw z m ρ θ ds ε
-local notation "Detector" => restoredMasterCode z D.name recv (rowCode code)
+local notation "recv" => fundedReceiver «D».name
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
+local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
-local notation "Held" => sprayHeld D raw z m ρ θ d ds ε δ C code
-local notation "Row" => sprayRow D raw z sf ds
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
+local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
+local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
-local notation "wk" => SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f
+local notation "wk" => SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε δ C code f
 
 local notation "SF" => SymmetricSquare Model
 local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M T) x)
@@ -149,21 +151,21 @@ private theorem sourceSquare_covector (x : M) (φ : M → ℝ) (Q : Old x) :
 for the actual integer table, including the pulse row and the third master mode. -/
 theorem spray_physical_rows_smooth (ord : lo≤hi) (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
     (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j)) (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) :
-    ContMDiff MarkModel (IM.prod 𝓘(ℝ,SF →L[ℝ] (HeldIndex → ℝ))) ∞
+    (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j)) (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) :
+    ContMDiff MarkModel (ModelWithCorners.prod IM 𝓘(ℝ,SF →L[ℝ] (HeldIndex → ℝ))) ∞
       (fun v : UnitMark => TotalSpace.mk' (SF →L[ℝ] (HeldIndex → ℝ)) (E := HomTo (HeldIndex → ℝ)) v.1.1 (Held ord v)) ∧
-    ∀ i,ContMDiff MarkModel (IM.prod 𝓘(ℝ,SF →L[ℝ] ℝ)) ∞
+    ∀ i,ContMDiff MarkModel (ModelWithCorners.prod IM 𝓘(ℝ,SF →L[ℝ] ℝ)) ∞
       (fun v : UnitMark => TotalSpace.mk' (SF →L[ℝ] ℝ) (E := HomTo ℝ) v.1.1 (Row v i)) := by
-  let φ (i : HeldIndex) (x : M) := Sol x (sprayHeldIndex D i)
+  let φ (i : HeldIndex) (x : M) := Sol x (sprayHeldIndex «D» i)
   let diagonal (i : HeldIndex) (v : UnitMark) :=
-    pulseDiagonal (Fin.last D.beforePulse) (sprayPulse lo hi ord v.1.2).val (sprayHeldIndex D i)
+    pulseDiagonal (Fin.last «D».beforePulse) (sprayPulse lo hi ord v.1.2).val (sprayHeldIndex «D» i)
   let amp (i : HeldIndex) (v : UnitMark) :=
-    siteAmplitude (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) d (sprayHeldIndex D i) v.1.1
-  let mask (i : Label) (v : UnitMark) := installedOptionalMask D sf ds (ℓ i) v.1.1
+    siteAmplitude (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))) d (sprayHeldIndex «D» i) v.1.1
+  let mask (i : Label) (v : UnitMark) := installedOptionalMask «D» sf ds (ℓ i) v.1.1
   have cm : ContMDiff MarkModel IM ∞ (fun v : UnitMark => v.1.1) := contMDiff_fst.fst
   have ca : ContMDiff MarkModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1)) ∞ (Prod.snd : UnitMark → Angles) := contMDiff_snd
   have cd (i) : ContMDiff MarkModel 𝓘(ℝ,ℝ) ∞ (diagonal i) := by
-    by_cases eq : sprayHeldIndex D i=Fin.last D.beforePulse
+    by_cases eq : sprayHeldIndex «D» i=Fin.last «D».beforePulse
     · simp only [diagonal,pulseDiagonal,if_pos eq]
       exact ((spraySlow_smooth (M := M) ord).snd.comp contMDiff_fst)
     · simp only [diagonal,pulseDiagonal,if_neg eq]
@@ -173,12 +175,12 @@ theorem spray_physical_rows_smooth (ord : lo≤hi) (hf : ∀ j,ContMDiff IM 𝓘
       (I := IM) (IX := MarkModel) (M := M) («Y» := UnitMark)
       (n/20) ((n-2)*(n-1)/2) (count n) (colors n) (4*n) univ _ cm.contMDiffOn _ ca.contMDiffOn
       (masterSlowMap axis raw) (masterSlowMap_smooth axis raw hf) φ
-      (fun i => (contMDiff_pi_module_iff.mp hsol) (sprayHeldIndex D i))
+      (fun i => (contMDiff_pi_module_iff.mp hsol) (sprayHeldIndex «D» i))
       (fun a l => sprayMasterRow z a l 0) (fun a l => sprayMasterRow z a l 1)
-      (fun i => z.oldRows (ℓ i)) (fun i => recv (sprayHeldIndex D i)) diagonal amp mask
+      (fun i => z.oldRows (ℓ i)) (fun i => recv (sprayHeldIndex «D» i)) diagonal amp mask
       (fun i => (cd i).contMDiffOn) (fun i => ((siteAmplitude_contMDiff upperSiteLabel d hinner _).comp cm).contMDiffOn)
-      (fun i => ((installedOptionalMask_smooth D sf ds hflag hsite _).comp cm).contMDiffOn)
-      δ C (fun i => Detector (sprayHeldIndex D i))
+      (fun i => ((installedOptionalMask_smooth «D» sf ds hflag hsite _).comp cm).contMDiffOn)
+      δ C (fun i => Detector (sprayHeldIndex «D» i))
   have heldEq : H=Held ord := by
     funext v
     apply ContinuousLinearMap.ext
@@ -186,19 +188,19 @@ theorem spray_physical_rows_smooth (ord : lo≤hi) (hf : ∀ j,ContMDiff IM 𝓘
     funext i
     apply (eqH v Q i).trans
     simpa only [sprayMode,sourceSquare_covector,amp,diagonal,φ] using
-      (sprayHeld_natural D raw z m ρ θ d ds ε δ C code ord v Q i).symm
+      (sprayHeld_natural «D» raw z m ρ θ d ds ε δ C code ord v Q i).symm
   have rowEq : R=Row := by
     funext v i
     apply ContinuousLinearMap.ext
     intro Q
     apply (eqR v Q i).trans
-    simpa only [sourceSquare_covector,mask] using (sprayRow_natural D raw z sf ds v Q i).symm
+    simpa only [sourceSquare_covector,mask] using (sprayRow_natural «D» raw z sf ds v Q i).symm
   exact ⟨heldEq ▸ contMDiffOn_univ.mp hH,fun i => rowEq ▸ contMDiffOn_univ.mp (hR i)⟩
 
 /-- The original metric floor makes the full batch of masked optional
 rows separate every point of the very same held kernel. -/
 theorem spray_held_kernel_detects (ord : lo≤hi) {κ : ℝ} (hκ : 0<κ)
-    (floor : OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε κ)
+    (floor : OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε κ)
     (v : UnitMark) (w : (Held ord v).ker) (hw : ∀ i,Row v i w.val=0) : w=0 := by
   by_contra hn
   have hn' : w.val≠0 := fun eq => hn (Subtype.ext eq)
@@ -206,19 +208,20 @@ theorem spray_held_kernel_detects (ord : lo≤hi) {κ : ℝ} (hκ : 0<κ)
     simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
     omega
   obtain ⟨s,_,hs⟩ := Finset.exists_subset_card_eq hsize
-  have eq (i : OldLine n) : originalMaskedOptional D raw z sf ds v.1.1 i w.val=0 := by
+  have eq (i : OldLine n) : originalMaskedOptional «D» raw z sf ds v.1.1 i w.val=0 := by
     simpa only [sprayRow,Equiv.apply_symm_apply] using hw ((sprayLabel n).symm i)
-  have ker : w.val∈(Hold (sprayMark ord v)).ker := (sprayHeld_ker D raw z m ρ θ d ds ε δ C code ord v) ▸ w.property
+  have ker : w.val∈(Hold (sprayMark ord v)).ker := (sprayHeld_ker «D» raw z m ρ θ d ds ε δ C code ord v) ▸ w.property
   have nonpos : κ * stressMetricForm g v.1.1 w.val w.val≤0 := by
     simpa only [sprayMark,eq,zero_pow (by decide : 2≠0),Finset.sum_const_zero] using floor (sprayMark ord v) s hs w.val ker
   exact (mul_pos hκ (stressMetricForm_pos g v.1.1 w.val hn')).not_ge nonpos
 
-local notation "Time" ord y => (((y : UnitSlow).1,(sprayPulse lo hi ord y.2).val) : M×ℝ)
-local notation "Coeffs" B ord => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
-local notation "Rads" radius ord => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
-local notation "Ωat" B radius ord => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
+local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd (y : UnitSlow)))) : M×ℝ)
+local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
+local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
+local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
   (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
-local notation "HW" ord v => EuclideanSpace ℝ (Fin (Module.finrank ℝ (Held ord v).ker))
+local notation "HW" ord:arg v:arg => EuclideanSpace ℝ (Fin (Module.finrank ℝ
+  (LinearMap.ker (ContinuousLinearMap.toLinearMap (Held ord v)))))
 
 /-- Euclidean coordinates for the held stresses at a fixed mark. The norm on
 the original symmetric-square quotient need not be Hilbertian. -/
@@ -226,7 +229,7 @@ def sprayHeldCoordinates (ord : lo≤hi) (v : UnitMark) : HW ord v ≃L[ℝ] (He
   ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (Module.finrank ℝ (Held ord v).ker) => ℝ))).trans
     ((Module.finBasis ℝ (Held ord v).ker).equivFun.toContinuousLinearEquiv).symm
 
-local notation "eHeld" => sprayHeldCoordinates D raw z m ρ θ d ds ε δ C code
+local notation "eHeld" => sprayHeldCoordinates «D» raw z m ρ θ d ds ε δ C code
 
 /-- Graph coordinates live on the kernel of the physical compression. Its
 image under the two actual changes of held coordinates is exactly the kernel
@@ -236,18 +239,18 @@ def NativeCurrentKernelGraph (ord : lo≤hi) (radius : OldLine n → M×ℝ → 
   let Ω := Ωat B radius ord
   let coord := eHeld ord v
   let oldCoord := coord.toLinearEquiv.trans (LinearEquiv.ofEq _ _
-    (sprayHeld_ker D raw z m ρ θ d ds ε δ C code ord v))
+    (sprayHeld_ker «D» raw z m ρ θ d ds ε δ C code ord v))
   let rows := fun i => ((Row v i).comp (Held ord v).ker.subtypeL).comp coord.toContinuousLinearMap
   ∃ hΩ : ∀ p i j,Ω p v.1 i (sprayTwoReads z v i j)∈Nrm v.1.1,
-    let G := fun (p : Raw) (i : Label) (j : Fin 2) =>
+    let «G» := fun (p : Raw) (i : Label) (j : Fin 2) =>
       (⟨Ω p v.1 i (sprayTwoReads z v i j),hΩ p i j⟩ : Nrm v.1.1)
-    let comp := fun p => ∑ i : Label,(rows i).smulRight (G p i 0)
+    let comp := fun p => ∑ i : Label,(rows i).smulRight («G» p i 0)
     ∃ onto : Surjective (comp q),
       (∀ p,(comp p).ker.map oldCoord.toLinearMap =
-        (wk (fun l => columnCoordinates (Ω p v.1 (ℓ.symm l))) (sprayMark ord v)).ker) ∧
+        (wk (fun l => columnCoordinates (Ω p v.1 ((sprayLabel n).symm l))) (sprayMark ord v)).ker) ∧
       Module.finrank ℝ (comp q).ker=n ∧
       Module.finrank ℝ ((comp q).ker →L[ℝ] (comp q).kerᗮ)=n*(n-1) ∧
-      let graph := fun p => (supportedRankKernelGraph (comp q) onto (comp p),fun i => G p i 1)
+      let graph := fun p => (supportedRankKernelGraph (comp q) onto (comp p),fun i => «G» p i 1)
       HasFDerivAt graph (fderiv ℝ graph q) q ∧ Surjective (fderiv ℝ graph q)
 
 /-- The graph submersion follows from the derivative on the same raw ball.
@@ -256,14 +259,14 @@ reference immersion, its masked old rows and the original compression. -/
 theorem current_kernel_graph_at (ord : lo≤hi) (hn : 2≤n) (radius : OldLine n → M×ℝ → ℝ)
     (B : M×ℝ → Arr) (q : Raw) (v : UnitMark) (imm : Injective (mfderiv IM 𝓘(ℝ,Amb) f v.1.1))
     (hh : Surjective (Hold (sprayMark ord v))) {κ : ℝ} (hκ : 0<κ)
-    (floor : OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε κ)
+    (floor : OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε κ)
     (normal : ∀ p i t,Ωat B radius ord p v.1 i t∈Nrm v.1.1)
-    (epi : Surjective (wk (fun l => columnCoordinates (Ωat B radius ord q v.1 (ℓ.symm l))) (sprayMark ord v))) :
-    let G := fun (p : Raw) (i : Label) (j : Fin 2) =>
+    (epi : Surjective (wk (fun l => columnCoordinates (Ωat B radius ord q v.1 ((sprayLabel n).symm l))) (sprayMark ord v))) :
+    let «G» := fun (p : Raw) (i : Label) (j : Fin 2) =>
       (Ωat B radius ord p v.1 i).codRestrict (Nrm v.1.1) (normal p i) (sprayTwoReads z v i j)
-    (HasFDerivAt G (fderiv ℝ G q) q ∧ Surjective (fderiv ℝ G q)) →
-    NativeCurrentKernelGraph D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B q v := by
-  intro G hG
+    (HasFDerivAt «G» (fderiv ℝ «G» q) q ∧ Surjective (fderiv ℝ «G» q)) →
+    NativeCurrentKernelGraph «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B q v := by
+  intro «G» hG
   intro Ω e old rows
   let hΩ (p i j) := normal p i (sprayTwoReads z v i j)
   refine ⟨hΩ,?_⟩
@@ -277,15 +280,15 @@ theorem current_kernel_graph_at (ord : lo≤hi) (hn : 2≤n) (radius : OldLine n
   have onto : Surjective (comp q) := by
     rw [same]
     have h : Surjective (native q) :=
-      (spray_compression_surjective_iff D raw z m ρ sf θ d ds ε δ C code ord v _
+      (spray_compression_surjective_iff «D» raw z m ρ sf θ d ds ε δ C code ord v _
         (normal q)).mpr epi
     exact h.comp e.surjective
   refine ⟨onto,?_,?_⟩
   · intro p
     have read (w : HW ord v) : comp p w =
-        wk (fun l => columnCoordinates (Ω p v.1 (ℓ.symm l))) (sprayMark ord v) (old w) := by
+        wk (fun l => columnCoordinates (Ω p v.1 ((sprayLabel n).symm l))) (sprayMark ord v) (old w) := by
       rw [same]
-      exact spray_compression_eq D raw z m ρ sf θ d ds ε δ C code ord v _ (normal p) (e w)
+      exact spray_compression_eq «D» raw z m ρ sf θ d ds ε δ C code ord v _ (normal p) (e w)
     ext t
     constructor
     · rintro ⟨w,hw,rfl⟩
@@ -297,9 +300,9 @@ theorem current_kernel_graph_at (ord : lo≤hi) (hn : 2≤n) (radius : OldLine n
       exact ht
   · have hHeld : Surjective (Held ord v) := by
       intro y
-      obtain ⟨Q,hQ⟩ := hh (fun i => y ((sprayHeldIndex D).symm i))
-      exact ⟨Q,funext fun i => (congrFun hQ ((sprayHeldIndex D) i)).trans
-        (congrArg y ((sprayHeldIndex D).symm_apply_apply i))⟩
+      obtain ⟨Q,hQ⟩ := hh (fun i => y ((sprayHeldIndex «D»).symm i))
+      exact ⟨Q,funext fun i => (congrFun hQ ((sprayHeldIndex «D») i)).trans
+        (congrArg y ((sprayHeldIndex «D»).symm_apply_apply i))⟩
     have dims := referenceNormalSpray_physical_signedKernel_chart_finranks n hn f v.1.1 imm
       (Held ord v).toLinearMap hHeld e.toLinearEquiv (comp q) onto
     refine ⟨dims.2.2.1,dims.2.2.2.1,?_⟩
@@ -307,7 +310,7 @@ theorem current_kernel_graph_at (ord : lo≤hi) (hn : 2≤n) (radius : OldLine n
     have detect (w : HW ord v) (h : ∀ i,rows i w=0) : w=0 := by
       apply e.injective
       rw [map_zero]
-      exact spray_held_kernel_detects D raw z m ρ sf θ d ds ε δ C code g ord hκ floor v (e w) h
+      exact spray_held_kernel_detects «D» raw z m ρ sf θ d ds ε δ C code g ord hκ floor v (e w) h
     exact referenceNormalSprayGlobalFamily_hasSurjectiveFDerivAt_currentKernelGraph_readings
       (I := IM) f (Prod.fst : UnitSlow → M) (Rads radius ord) (fun _ _ => (1:ℝ))
       (Coeffs B ord) v.1 (sprayTwoReads z v) rows detect q hΩ hG onto
@@ -317,14 +320,14 @@ spray that preserves the radii, ranks and the physical Fourier epimorphisms. -/
 theorem physical_spray_current_graphs (ord : lo≤hi) (hn : 2≤n) (radius : OldLine n → M×ℝ → ℝ)
     (B : M×ℝ → Arr) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hh : ∀ k : Marks,Surjective (Hold k)) {κ : ℝ} (hκ : 0<κ)
-    (floor : OriginalOptionalFloor D raw z sf ds m ρ θ d g lo hi δ C code ε κ)
-    (ball : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B) :
+    (floor : OriginalOptionalFloor «D» raw z sf ds m ρ θ d g lo hi δ C code ε κ)
+    (ball : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B) :
     let Ω := Ωat B radius ord
     ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
       (∀ i,seedColumnEnergy (Ω q v.1 i)=(Rads radius ord i v.1)^2) ∧
       (∀ i,3≤Module.finrank ℝ (Ω q v.1 i).toLinearMap.range) ∧
-      Surjective (wk (fun i => columnCoordinates (Ω q v.1 (ℓ.symm i))) (sprayMark ord v)) ∧
-      NativeCurrentKernelGraph D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B q v := by
+      Surjective (wk (fun i => columnCoordinates (Ω q v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
+      NativeCurrentKernelGraph «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B q v := by
   intro Ω
   obtain ⟨hΩ,_,_,energy,a,ha,all⟩ := ball
   refine ⟨a,ha,?_⟩
@@ -336,7 +339,7 @@ theorem physical_spray_current_graphs (ord : lo≤hi) (hn : 2≤n) (radius : Old
     have eq : (Ω q v.1 i).toLinearMap = (Nrm v.1.1).subtype.comp A.toLinearMap := rfl
     rw [eq,LinearMap.range_comp]
     exact (rank i).trans_eq (Submodule.finrank_map_subtype_eq (Nrm v.1.1) A.toLinearMap.range).symm
-  · exact current_kernel_graph_at D raw z m ρ sf θ d ds ε δ C code g ord hn radius B q v (imm _)
+  · exact current_kernel_graph_at «D» raw z m ρ sf θ d ds ε δ C code g ord hn radius B q v (imm _)
       (hh _) hκ floor (fun p i => hΩ p v.1 i) epi ⟨hG,dG⟩
 
 /-- The same original comparison and the same positive coupling elect one
@@ -346,25 +349,27 @@ theorem elect_current_graphs_from_original_comparison (ord : lo≤hi) (hn : 100�
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (win : NativeExactHeldWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
+    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code) :
     ∃ η : ℝ,0<η ∧ ∀ ε'∈Ioc 0 η,∃ E : Endp ε',
       ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
         (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
         (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-          (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
+          (nativeGoodPairArrow (f := f) «D» raw z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier (fun i => radius i (y.1,y.2.val))))) →
         ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
-          NativePhysicalSprayAt D raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B ∧
+          NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B ∧
           ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
             (∀ i,seedColumnEnergy (Ωat B radius ord q v.1 i)=(Rads radius ord i v.1)^2) ∧
             (∀ i,3≤Module.finrank ℝ (Ωat B radius ord q v.1 i).toLinearMap.range) ∧
-            Surjective (SmallEndpoint.weak D raw z m ρ sf θ d ds ε' δ C code f
-              (fun i => columnCoordinates (Ωat B radius ord q v.1 (ℓ.symm i))) (sprayMark ord v)) ∧
-            NativeCurrentKernelGraph D raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B q v := by
-  obtain ⟨η,hη,select⟩ := elect_physical_spray_from_original_comparison (seed := seed) (b := b) (g := g)
+            Surjective (SmallEndpoint.weak «D» raw z m ρ sf θ d ds ε' δ C code f
+              (fun i => columnCoordinates (Ωat B radius ord q v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
+            NativeCurrentKernelGraph «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord radius B q v := by
+  obtain ⟨η,hη,select⟩ := elect_physical_spray_from_original_comparison (b := b) («D» := «D»)
+    (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
+    (δ := δ) (C := C) (code := code) (f := f) (seed := seed) (g := g)
     ord hn href imm hf hflag hsite hinner win
-  obtain ⟨a,κ,ha,hκ,floor⟩ := NativeExactHeldWindow.original_optional_floor D raw z sf ds b m ρ θ d g lo hi δ C code win
+  obtain ⟨a,κ,ha,hκ,floor⟩ := NativeExactHeldWindow.original_optional_floor «D» raw z sf ds b m ρ θ d g lo hi δ C code win
   obtain ⟨_,_,a₀,_,ha₀,_,_,_,_,_,_,paid⟩ := win
   refine ⟨min η (min a a₀),lt_min hη (lt_min ha ha₀),?_⟩
   intro ε' he
@@ -375,7 +380,7 @@ theorem elect_current_graphs_from_original_comparison (ord : lo≤hi) (hn : 100�
   refine ⟨E,?_⟩
   intro radius rad hr comp
   obtain ⟨V,B,_,op,slab,_,sm,norm,_,_,ball⟩ := atE radius rad hr comp
-  exact ⟨V,B,op,slab,sm,norm,ball,physical_spray_current_graphs D raw z m ρ sf θ d ds ε' δ C code g
+  exact ⟨V,B,op,slab,sm,norm,ball,physical_spray_current_graphs «D» raw z m ρ sf θ d ds ε' δ C code g
     ord (by omega) radius B imm (fun v => (hpaid.2.2.2 v).1.1) hκ hflo ball⟩
 
 #print axioms sprayTwoReads_smooth

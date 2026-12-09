@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NominatedRootVariation
 import CriticalEmbedding.Coefficients.ComplexRectangularRank
+import Mathlib.Analysis.Matrix.Normed
 
 /-! Low-rank four-column coefficients on the actual spheres. A selected graph
 two-plane in the four-dimensional kernel costs four marking variables. -/
@@ -8,7 +9,8 @@ noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
 open Set Function Filter MeasureTheory Matrix Module Submodule GlobalEmbedding.Paper Stress Incidence Incidence.OldRows Incidence.OldClassification
-open scoped ContDiff Topology BigOperators Classical InnerProductSpace
+open Incidence.FundedGraph (OldLine)
+open scoped ContDiff Topology BigOperators Classical InnerProductSpace Matrix.Norms.Elementwise
 
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] {n h : ℕ}
@@ -24,7 +26,7 @@ def fourKernelPlaneRead (b : Basis (Fin h) ℝ V) (e : (Fin 2 ⊕ Fin 2) ≃ Fin
 theorem fourKernelPlaneRead_onto (b : Basis (Fin h) ℝ V) (e : (Fin 2 ⊕ Fin 2) ≃ Fin 4) (T : FourKernelGraph) :
     Surjective (fourKernelPlaneRead b e T) := by
   intro Z
-  obtain ⟨A,hA⟩ := graphKernelNormal_surjective e T Z
+  obtain ⟨A,hA⟩ := graphKernelNormal_surjective (K := ℝ) (a := h) (r := 4) (b := 2) e T Z
   obtain ⟨B,hB⟩ := (LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis b).surjective A
   refine ⟨B,?_⟩
   change LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis b B * (materialGraphPlane e T).transpose=Z
@@ -38,7 +40,9 @@ theorem rank_two_has_fourKernelPlane (b : Basis (Fin h) ℝ V) (B : FourEnergy �
     ∃ j : Fin 2 ↪ Fin 4,∃ T : FourKernelGraph,fourKernelPlaneRead b (completeFirstPivot j).choose T B=0 := by
   let d := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis
   let M := LinearMap.toMatrix d b B
-  have hr : M.rank=Module.finrank ℝ B.range := by rw [M,Matrix.rank_eq_finrank_range_toLin _ d b,Matrix.toLin_toMatrix]
+  have hr : M.rank=Module.finrank ℝ B.range := by
+    change (LinearMap.toMatrix d b B).rank=Module.finrank ℝ B.range
+    rw [Matrix.rank_eq_finrank_range_toLin _ b d,Matrix.toLin_toMatrix]
   have hn := M.mulVecLin.finrank_range_add_finrank_ker
   change M.rank+Module.finrank ℝ M.mulVecLin.ker=Module.finrank ℝ (Fin 4 → ℝ) at hn
   rw [Module.finrank_fin_fun] at hn
@@ -65,8 +69,8 @@ theorem fourKernelPlaneRead_tangent_onto (b : Basis (Fin h) ℝ V) (e : (Fin 2 �
     exact pow_ne_zero 2 (norm_ne_zero_iff.mpr nonzero)
   have tang : L D=0 := by simp only [D,map_sub,map_smul,smul_eq_mul,div_mul_cancel₀ _ n,sub_self]
   refine ⟨⟨D,tang⟩,?_⟩
-  change fourKernelPlaneRead b e T D=y
-  rw [D,map_sub,map_smul,kernel,smul_zero,sub_zero,hC]
+  change fourKernelPlaneRead b e T (C-(L C/L B)•B)=y
+  rw [map_sub,map_smul,kernel,smul_zero,sub_zero,hC]
 
 /-- On the actual nonpolar first incidence the graph equations are still
 surjective. Only the nominated coefficient pays its two normal columns;
@@ -87,7 +91,7 @@ theorem retained_fourKernelPlane_onto
 
 theorem fourKernel_normal_dimension (h : ℕ) :
     Module.finrank ℝ (Matrix (Fin h) (Fin 2) ℝ)=2*h ∧ Module.finrank ℝ FourKernelGraph=4 := by
-  constructor <;> simp [Matrix,FourKernelGraph,Module.finrank_pi_fintype,Module.finrank_fin_fun,Nat.mul_comm]
+  constructor <;> simp [FourKernelGraph,Module.finrank_matrix,Nat.mul_comm]
 
 /-- The four graph variables, after the 2h independent normal equations,
 give the stated absolute cap-two codimension at each nominated label. -/
@@ -261,7 +265,8 @@ theorem fourGraphEquations_onto (R : OldLine n → ℝ) (row : X → OldLine n �
   intro z hs y
   let L i := coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (B i)
   have hL i : L i (B i)≠0 := by
-    rw [L,energyRadial_self]
+    change coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (B i) (B i) ≠ 0
+    rw [energyRadial_self]
     exact pow_ne_zero 2 (norm_ne_zero_iff.mpr (positive i))
   let t i := y.1 i/(2*L i (B i))
   let D i := t i • B i
@@ -278,9 +283,10 @@ theorem fourGraphEquations_onto (R : OldLine n → ℝ) (row : X → OldLine n �
         · subst i
           simpa only [H,if_pos rfl] using Y.property
         · simp [H,hi]
-      · ext v
+      · apply LinearMap.ext
+        intro v
         have hv : v=0 := Subsingleton.elim _ _
-        simp [hv]
+        simp only [hv,map_zero]
     · obtain ⟨H,hj,ht,he⟩ := exists_nonpolar_readings_with_fixed_coefficient
         (row x) j k hk κ hκ floor B (l x) (r x) nonpolar Y.val Y.property remain
       exact ⟨H,hj,ht,LinearMap.ext he⟩
@@ -416,7 +422,7 @@ theorem countable_low_rank_energy_charts (R : OldLine n → ℝ) (hR : ∀ i,0<R
     obtain ⟨zero,hx,hQ,reg⟩ := a.property
     let B i := (energyColumnEquiv (V := V)).symm (s.1 i)
     have he (i) : fourEnergyColumns (B i)=s.1 i := (energyColumnEquiv (V := V)).apply_symm_apply (s.1 i)
-    have hs : ((fun i => fourEnergyColumns (B i)),s.2.1,s.2.2 : FourGraphSource n V X)=s :=
+    have hs : (((fun i => fourEnergyColumns (B i)),s.2.1,s.2.2) : FourGraphSource n V X)=s :=
       Prod.ext (funext he) rfl
     have energy i : ‖fourEnergyColumns (B i)‖^2=(R i)^2 := by
       have eq := congrFun (congrArg Prod.fst zero) i

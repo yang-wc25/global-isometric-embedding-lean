@@ -23,9 +23,9 @@ cotangent equivalence. Both quadratic readings are evaluated on the
 same vector. -/
 theorem signed_index_of_reindex (e : X ≃ₗ[ℝ] Y) (A : QuadraticForm ℝ X) (B : QuadraticForm ℝ Y)
     (agree : ∀ x,A x=B (e x)) (sign : ℝ) : signedInertiaIndex B sign≤signedInertiaIndex A sign := by
-  obtain ⟨D,dim,positive⟩ := exists_definite_testPlane_of_index B sign (le_refl (signedInertiaIndex B sign))
-  let H := D.map e.symm.toLinearMap
-  have dimH : finrank ℝ H=finrank ℝ D := (D.equivMapOfInjective e.symm.toLinearMap e.symm.injective).finrank_eq.symm
+  obtain ⟨«D»,dim,positive⟩ := exists_definite_testPlane_of_index B sign (le_refl (signedInertiaIndex B sign))
+  let H := «D».map e.symm.toLinearMap
+  have dimH : finrank ℝ H=finrank ℝ «D» := («D».equivMapOfInjective e.symm.toLinearMap e.symm.injective).finrank_eq.symm
   have good : ∀ x∈H,x≠0 → 0<sign*A x := by
     rintro x ⟨y,hy,rfl⟩ ne
     rw [agree,e.apply_symm_apply]
@@ -69,13 +69,15 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 
@@ -94,9 +96,9 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Patch" => MaterialKernelPatch D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
-local notation "Runtime" => NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε
+local notation "Runtime" => NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code ε
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
@@ -106,7 +108,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 
 local notation "Mark" => PaidMark n M lo hi
-local notation "OldHeld" e' y => nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code e' y
+local notation "OldHeld" e':arg y:arg => nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code e' y
 
 def originalMaterialSigns (e' : ℝ) : Prop :=
   ∀ y : Mark,∀ Q : originalHeldForms y.1 (OldHeld e' y),Q≠0 →
@@ -117,24 +119,24 @@ actual held pencil has both sign bounds at all material, angle and
 pulse marks. The output retains the original geometry at that same
 coupling. -/
 theorem original_material_signature_window
-    (window : NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
+    (window : NativeMainlineWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code) :
     ∃ a κ : ℝ,0<a ∧ 0<κ ∧ ∀ e'∈Ioc 0 a,
-      NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code e' κ ∧
-      originalMaterialSigns D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) e' := by
+      NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g lo hi δ C code e' κ ∧
+      originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) e' := by
   let foot : Mark → M := Prod.fst
   letI : RiemannianBundle (NativeStress.core (I := IM) b foot continuous_fst).Fiber :=
     ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
   let σ := NativeStress.reading (I := IM) b foot continuous_fst
   let axis := fundedTorusAxis n
-  let recv := fundedReceiver D.name
-  let det := restoredMasterCode z D.name recv (rowCode code)
-  let A := CoupledQuint.measuring pos D.name (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+  let recv := fundedReceiver «D».name
+  let det := restoredMasterCode z «D».name recv (rowCode code)
+  let A := CoupledQuint.measuring pos «D».name (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
     (paidSiteColor (n := n))
-  let base := fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+  let base := fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos axis z m «D».name ρ θ raw i x
   let angles (a l i) (mark : Mark) := publicAngle axis z.elementary a l i mark.2.1
   let pub := publicScalar axis z raw
   let orig := originalPublicHarmonic (I := IM) foot angles pub
-  let diag := paidPulse (Fin.last D.beforePulse) (lo := lo) (hi := hi) (M := M)
+  let diag := paidPulse (Fin.last «D».beforePulse) (lo := lo) (hi := hi) (M := M)
   have same : NativeStress.pullbackHarmonics b foot continuous_fst orig=publicHarmonic (n := n) foot σ angles pub :=
     funext fun w => funext fun a => funext fun l => (publicHarmonic_is_pullback foot angles pub b continuous_fst g w a l).symm
   obtain ⟨κ,hκ,paid⟩ := window
@@ -152,28 +154,30 @@ theorem original_material_signature_window
   exact originalHeldForms_inertia y.1 (OldHeld e' y) (n/8) (held y)
 
 section Patch
-variable {D raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
-variable (P : Patch ord radius B μ)
-local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
-local notation "Point" P => (ChartSpace×Velocities P)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
+local notation "Point" P:arg => (ChartSpace×Velocities P)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
-local notation "MC" => materialCompression D raw z m ρ sf θ d ds ε δ C code (f := f)
+local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
+local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
-local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) s))
 
 
 /-- Every nonzero nominated stress in the actual compression inherits
 both original definite subspaces in these same material coordinates. -/
 theorem MaterialKernelPatch.original_material_signed_indices
-    (signs : originalMaterialSigns D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
+    (signs : originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) :
     let W := Forms b P s
     let hs := P.within_support (materialRawDecode q,s.1) hq
@@ -202,7 +206,7 @@ submersions. Both incidences use the same original raw rotation. -/
 theorem MaterialKernelPatch.original_material_regular_groups
     (tail : 1000000000000≤n) (topology : signedHighNodeThreshold96≤n)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) {κ : ℝ} (geom : Runtime κ)
-    (signs : originalMaterialSigns D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
+    (signs : originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
     (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) (second : (P.rawRead (q,s.1)).2=s.2)
     (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
     (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
@@ -249,7 +253,7 @@ both signs and the high-node election are produced inside. -/
 theorem MaterialKernelPatch.original_material_signed_groups
     (tail : 1000000000000≤n) (topology : signedHighNodeThreshold96≤n)
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) {κ : ℝ} (geom : Runtime κ)
-    (signs : originalMaterialSigns D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
+    (signs : originalMaterialSigns «D» raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
     (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) (second : (P.rawRead (q,s.1)).2=s.2)
     (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
     (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))

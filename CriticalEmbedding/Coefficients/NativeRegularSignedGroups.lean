@@ -27,16 +27,16 @@ and independent readings. The stored parameter of each vector connects
 those algebraic witnesses to the genuine differential on the common
 analytic sheet. -/
 structure RegularSignedGroupFamily (hC : Surjective C) (τ : C.ker) (sign : ℝ)
-    (D P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (β : J → X) (mask : J → ℝ) (n : ℕ) where
-  sheet : ExactSignedProjectiveSheet W C τ sign (univ∩(D:Set X)∩{u | pivot.read u=1}) 96
+    («D» P : Submodule ℝ X) (pivot : CubicWitnessPivot X ℝ) (β : J → X) (mask : J → ℝ) (n : ℕ) where
+  sheet : ExactSignedProjectiveSheet W C τ sign (univ∩(«D»:Set X)∩{u | pivot.read u=1}) 96
   dim : sheet.d=n/9-1-96*96
   analytic : AnalyticOnNhd ℝ sheet.φ sheet.U
-  projective : ∀ y∈sheet.U,Surjective (intrinsicTerminalSchur W (D⊓pivot.read.ker) C (sheet.φ y))
+  projective : ∀ y∈sheet.U,Surjective (intrinsicTerminalSchur W («D»⊓pivot.read.ker) C (sheet.φ y))
   registered : ∀ y∈sheet.U,Surjective (intrinsicTerminalSchur W P C (sheet.φ y))
   Index : Type u
   countable : Countable Index
   bad : IntrinsicCubicBadCharts W C β mask sheet.φ sheet.U Index
-  mark : Fin (n/(17*96)) → SignedGroupMark W C τ sign (bad.goodPart (univ∩(D:Set X)∩{u | pivot.read u=1})) β mask 96
+  mark : Fin (n/(17*96)) → SignedGroupMark W C τ sign (bad.goodPart (univ∩(«D»:Set X)∩{u | pivot.read u=1})) β mask 96
   parameter : Fin (n/(17*96)) → Fin sheet.d → ℝ
   inside : ∀ j,parameter j ∈ sheet.U
   at_parameter : ∀ j,sheet.φ (parameter j)=(mark j).u
@@ -46,18 +46,18 @@ structure RegularSignedGroupFamily (hC : Surjective C) (τ : C.ker) (sign : ℝ)
 variable {W C}
 
 theorem RegularSignedGroupFamily.to_signed {hC : Surjective C} {τ : C.ker} {sign : ℝ}
-    {D P : Submodule ℝ X} {pivot : CubicWitnessPivot X ℝ} {β : J → X} {mask : J → ℝ} {n : ℕ}
-    (F : RegularSignedGroupFamily W C hC τ sign D P pivot β mask n) :
-    signedCubicGroups W C hC τ sign (univ∩(D:Set X)∩{u | pivot.read u=1}) β mask n :=
+    {«D» P : Submodule ℝ X} {pivot : CubicWitnessPivot X ℝ} {β : J → X} {mask : J → ℝ} {n : ℕ}
+    (F : RegularSignedGroupFamily W C hC τ sign «D» P pivot β mask n) :
+    signedCubicGroups W C hC τ sign (univ∩(«D»:Set X)∩{u | pivot.read u=1}) β mask n :=
   ⟨F.sheet,F.Index,F.countable,F.bad,F.dim,F.mark,F.left_independent,F.weak_independent⟩
 
 /-- Both normal maps are onto at exactly the directions whose cubic
 columns and weak readings are kept. -/
 theorem RegularSignedGroupFamily.at_mark {hC : Surjective C} {τ : C.ker} {sign : ℝ}
-    {D P : Submodule ℝ X} {pivot : CubicWitnessPivot X ℝ} {β : J → X} {mask : J → ℝ} {n : ℕ}
-    (F : RegularSignedGroupFamily W C hC τ sign D P pivot β mask n) (j : Fin (n/(17*96))) :
+    {«D» P : Submodule ℝ X} {pivot : CubicWitnessPivot X ℝ} {β : J → X} {mask : J → ℝ} {n : ℕ}
+    (F : RegularSignedGroupFamily W C hC τ sign «D» P pivot β mask n) (j : Fin (n/(17*96))) :
     finrank ℝ (rightAt W C (F.mark j).u)=96 ∧
-    Surjective (intrinsicTerminalSchur W (D⊓pivot.read.ker) C (F.mark j).u) ∧
+    Surjective (intrinsicTerminalSchur W («D»⊓pivot.read.ker) C (F.mark j).u) ∧
     Surjective (intrinsicTerminalSchur W P C (F.mark j).u) := by
   rw [←F.at_parameter j]
   exact ⟨F.sheet.rightDimension _ (F.inside j),F.projective _ (F.inside j),F.registered _ (F.inside j)⟩
@@ -112,9 +112,9 @@ theorem original_regular_groups_of_two_incidence_covers {n a : ℕ} (tail : 1000
     (cost : a+(pencilTestDim 96 n+1)≤n)
     (cubic : ∀ i : Fin (finrank ℝ X),differentiableImageCover
       (regularCubicFailures W C P (originalMaterialPivot i) 96 β mask) (n-1-96*96)) :
-    ∃ (D : Submodule ℝ X) (i : Fin (finrank ℝ X)),finrank ℝ D=n/9 ∧
-      Nonempty (RegularSignedGroupFamily W C hC τ sign D P (originalMaterialPivot i) β mask n) := by
-  obtain ⟨D,j,dk,Q,qd,an,proj,reg,ι,c,⟨Z⟩⟩ := original_signed_sheet_of_two_incidence_covers W C
+    ∃ («D» : Submodule ℝ X) (i : Fin (finrank ℝ X)),finrank ℝ «D»=n/9 ∧
+      Nonempty (RegularSignedGroupFamily W C hC τ sign «D» P (originalMaterialPivot i) β mask n) := by
+  obtain ⟨«D»,j,dk,Q,qd,an,proj,reg,ι,c,⟨Z⟩⟩ := original_signed_sheet_of_two_incidence_covers W C
     topology hn dimW dimE square hC P β mask τ sign definite high cost cubic
   letI : Countable ι := c
   let Q' := sheetOnItsImage Q
@@ -127,7 +127,7 @@ theorem original_regular_groups_of_two_incidence_covers {n a : ℕ} (tail : 1000
     β mask 96 (n/(17*96)) step
   have param (g : Fin (n/(17*96))) : ∃ y∈Q.U,Q.φ y=(v g).u := (v g).onSheet.1
   choose y hy hit using param
-  exact ⟨D,j,dk,⟨{
+  exact ⟨«D»,j,dk,⟨{
     sheet := Q
     dim := qd
     analytic := an

@@ -30,20 +30,20 @@ def FourDirectionData (f : M → Amb) (inj : ∀ x,Injective (mfderiv IM 𝓘(�
     (g : Draft.Metric n M) (U : M → Set M) (Nmin : Fin 2 → ℕ) (lo hi : ℝ) (ord : lo≤hi) : Prop :=
     let hd : Module.finrank ℝ (CriticalEmbedding.E n)=n := by simp [CriticalEmbedding.E]
     ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ r : ℝ, 0<r ∧
-    ∃ hpos : 0<n, ∃ D : NativeInventory IM M n hpos,
-      (∀ c, tsupport (D.atlas.bump c : M → ℝ) ⊆ U c) ∧
+    ∃ hpos : 0<n, ∃ «D» : NativeInventory IM M n hpos,
+      (∀ c, tsupport («D».atlas.bump c : M → ℝ) ⊆ U c) ∧
       let b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)
-      let f₀ : D.Inputs → M → ℝ := fun _ _ => 0
+      let f₀ : «D».Inputs → M → ℝ := fun _ _ => 0
       ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
         (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
       ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
       ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := IM) bank ∧
       ∃ w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n),
-      ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ,
-        NativeRewrittenSeed D 35 Nmin f₀ t b old bank w ∧
-        NativeBasicSeed D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) b ∧
-        ∀ region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ), 0<volume region →
-          NativeFourDirectionFiber D seed r Nmin f₀ t b g old bank w region lo hi C ord inj
+      ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ,
+        NativeRewrittenSeed «D» 35 Nmin f₀ t b old bank w ∧
+        NativeBasicSeed «D» (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) b ∧
+        ∀ region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ), 0<volume region →
+          NativeFourDirectionFiber «D» seed r Nmin f₀ t b g old bank w region lo hi C ord inj
 
 /-- Horizontal coordinates of the same point of the dimension-reindexed
 critical target. They take the short graph back to the exact map fed

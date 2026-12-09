@@ -272,14 +272,19 @@ n+1-floor(n/20). The chart vectors and physical basis elements agree
 individually. -/
 theorem NativeOptionalFramesOn.simple_root_orientation (hn : 100≤n)
     (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε η)
+    (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := Iₘ)
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε η)
     (hraw : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε))
     (a : Par) (α : Ang) (l : Equatorial.UnitLeft (Nrm x))
     (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (root : fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (α,l))
+    (root : fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a (α,l))
     (simple : ∀ v : Ang×Nrm x,
-      heldRootDirection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a (α,l) v →
+      heldRootDirection (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+        seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a (α,l) v →
       v.1=0 ∧ v.2∈Submodule.span ℝ {(l:Nrm x)}) :
     let «ω» : AngularPolynomial.Torus (n/20) := fun i => (α i : Real.Angle)
     let mark := Equatorial.markOf z.oldRows «ω» l
@@ -288,8 +293,10 @@ theorem NativeOptionalFramesOn.simple_root_orientation (hn : 100≤n)
     ∃ fr : Fin (2*n-1) → Host → StressCoordinateModel n,
       ∃ bW : Basis (Fin (2*n-1)) ℝ (K «ω»),
       (∀ i,(bW i : Old x)=originalStressFrame b x x (mem_extChartAt_source (I := Iₘ) x) (fr i y)) ∧
-      let A := originalParameterDerivative seed x D raw z sf ds b lo hi pulse a fr (α,l)
-      let B := originalMarkDerivative seed x D raw z sf ds b lo hi pulse a fr (α,l)
+      let A := originalParameterDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        seed x D raw z sf ds b lo hi pulse a fr (α,l)
+      let B := originalMarkDerivative (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        seed x D raw z sf ds b lo hi pulse a fr (α,l)
       Surjective A ∧ B.ker=Submodule.span ℝ {((0:Ang),(l:Nrm x))} ∧
         Nonempty (Equatorial.markOrientation (n := n) (E := Nrm x) (V := Old x)
           z.oldRows K (Fin (Module.finrank ℝ T)) (Fin (n+1-n/20)) mark
@@ -297,10 +304,13 @@ theorem NativeOptionalFramesOn.simple_root_orientation (hn : 100≤n)
   intro «ω» mark T y
   let hx := mem_extChartAt_source (I := Iₘ) x
   let e := (originalStressFrame b x x hx).toLinearEquiv
-  let H := nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y
+  let H := nativeIntegerHeldChart (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (code := code) b x D raw z m ρ θ d ds δ C ε y
   obtain ⟨U,ho,hy,_,fr,hs,ker,hr,_,span,_,_,_⟩ := frames x x hx α pulse
   have eqn (Q : StressCoordinateModel n) : Q∈H.ker ↔ e Q∈K «ω» := by
-    have coord (j) := nativeIntegerHeldChart_original b x D raw z m ρ θ d ds δ C code ε
+    have coord (j) := nativeIntegerHeldChart_original
+      (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      b x D raw z m ρ θ d ds δ C ε
       hraw hsol x hx α pulse Q j
     constructor
     · intro h
@@ -318,19 +328,29 @@ theorem NativeOptionalFramesOn.simple_root_orientation (hn : 100≤n)
   have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
     simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
     omega
-  have detect (w : Frm) (h : ∀ i,frameOptionalRow D raw z sf ds b x fr i y w=0) : w=0 :=
-    detect_of_span (fun i => (frameOptionalRow D raw z sf ds b x fr i y).toLinearMap)
+  have detect (w : Frm) (h : ∀ i,frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i y w=0) : w=0 :=
+    detect_of_span (fun i => (frameOptionalRow (I := Iₘ) D raw z sf ds b x fr i y).toLinearMap)
       Finset.univ (span _ count) w (fun i => h i.val)
   have nz := Equatorial.left_ne_zero l
-  have onto := originalParameterDerivative_onto seed x D raw z sf ds b lo hi pulse a fr (α,l) nz rank detect
-  have kerB := originalMarkDerivative_ker seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+  have onto : Surjective A := originalParameterDerivative_onto
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    seed x D raw z sf ds b lo hi pulse a fr (α,l) nz rank detect
+  have kerB : B.ker=Submodule.span ℝ {((0:Ang),(l:Nrm x))} := originalMarkDerivative_ker
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
     a (α,l) root simple U ho fr hs hy ker hr
-  have hdim := original_incidence_normal_dimension seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+  have hdim : Module.finrank ℝ (Par ⧸ IncidenceNormal.projectedTangent A B)=n+1-n/20 :=
+    original_incidence_normal_dimension
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
     (by omega) hiRef a (α,l) nz rank root simple U ho fr hs hy ker hr detect
   have dimQ : Module.finrank ℝ (Frm ⧸ B.range)=n+1-n/20 :=
     (IncidenceNormal.normalEquiv A B onto).finrank_eq.symm.trans hdim
   let q := (Module.finBasis ℝ (Frm ⧸ B.range)).reindex (finCongr dimQ)
-  exact ⟨onto,kerB,⟨simpleRootCoefficient (Equatorial.markLine z.oldRows mark) (l:Nrm x) nz
+  exact ⟨onto,kerB,⟨simpleRootCoefficient
+    (U := Ang) (E := Nrm x) (V := K «ω») (P := Par) (w := 2*n-1)
+    (ι := Fin (Module.finrank ℝ T)) (κ := Fin (n+1-n/20))
+    (Equatorial.markLine z.oldRows mark) (l:Nrm x) nz
     (Equatorial.markLine_record z.oldRows «ω» l) bW A B onto kerB (Module.finBasis ℝ T) q⟩⟩
 
 #print axioms NativeOptionalFramesOn.simple_root_orientation
