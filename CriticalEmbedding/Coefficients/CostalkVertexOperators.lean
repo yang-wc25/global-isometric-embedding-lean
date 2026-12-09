@@ -123,7 +123,7 @@ theorem continuous_number (v : X → Group P c) (near : ∀ x,∀ᶠ y in 𝓝 x
     (e : Group P c ≃+ ℤ) : Continuous fun x => e (v x) := by
   rw [continuous_iff_continuousAt]
   intro x
-  exact continuousAt_const.congr_of_eventuallyEq ((near x).mono fun y eq => congrArg e eq).symm
+  exact continuousAt_const.congr_of_eventuallyEq ((near x).mono fun y eq => congrArg e eq)
 
 #print axioms fromValues_read
 end CriticalEmbedding.Coefficients.CostalkVertexOperators
