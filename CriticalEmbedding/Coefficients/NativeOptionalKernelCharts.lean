@@ -327,9 +327,10 @@ theorem kernelFrameAngleLine_optional_derivative {A : Set X} (hA : IsOpen A) (y 
       ((fderiv ℝ (R j) y (0,direction,0)) u) 0 := by
   let v : X := (0,direction,0)
   have line : HasDerivAt (kernelFrameAngleLine y direction) v 0 := by
-    with_unfolding_all
-      simpa only [kernelFrameAngleLine,v,one_smul,id_eq] using
-        (((hasDerivAt_id (0:ℝ)).smul_const v).const_add y)
+    rw [hasDerivAt_iff_hasFDerivAt, hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+    change (0 : X) = (y + t • v) - (y + (0 : ℝ) • v) - (t - 0) • v
+    simp
   have chart : HasFDerivAt (R j) (fderiv ℝ (R j) y) (kernelFrameAngleLine y direction 0) := by
     rw [kernelFrameAngleLine_zero]
     exact ((hR j).contDiffAt (hA.mem_nhds hy)).differentiableAt (by simp) |>.hasFDerivAt

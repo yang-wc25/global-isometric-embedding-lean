@@ -59,10 +59,12 @@ private theorem prod_maps_smoothAt {A B C Z : Type*}
 private theorem system_smoothAt (G : X → V →L[ℝ] DV) (H : X → V →L[ℝ] F) (x : X)
     (hg : ContDiffAt ℝ ∞ G x) (hh : ContDiffAt ℝ ∞ H x) :
     ContDiffAt ℝ ∞ (fun t => system (G t) (H t)) x := by
+  letI : NormedAddCommGroup (DF →L[ℝ] DV) :=
+    ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := DF) (F := DV)
   let p := ContinuousLinearMap.fst ℝ V DF
   let l := ContinuousLinearMap.snd ℝ V DF
   let pre : (V →L[ℝ] F) →L[ℝ] (DF →L[ℝ] DV) := (ContinuousLinearMap.compL ℝ V F ℝ).flip
-  have dual : ContDiffAt ℝ ∞ (pre ∘ H) x := pre.contDiff.contDiffAt.comp x hh
+  have dual : ContDiffAt ℝ ∞ (pre ∘ H) x := hh.continuousLinearMap_comp pre
   have one : ContDiffAt ℝ ∞ (fun t => (G t).comp p + (pre (H t)).comp l) x :=
     (hg.clm_comp (contDiffAt_const (c := p))).add (dual.clm_comp (contDiffAt_const (c := l)))
   have two : ContDiffAt ℝ ∞ (fun t => (H t).comp p) x :=
@@ -156,6 +158,8 @@ theorem lift_smoothAt (G : X → V →L[ℝ] DV) (H : X → V →L[ℝ] F) (x : 
     (hg : ContDiffAt ℝ ∞ G x) (hh : ContDiffAt ℝ ∞ H x)
     (pos : ∀ v : V, v≠0 → 0<G x v v) (onto : Surjective (H x)) :
     ContDiffAt ℝ ∞ (fun y => lift (G y) (H y)) x := by
+  letI : NormedAddCommGroup ((DV × F) →L[ℝ] (V × DF)) :=
+    ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := DV × F) (F := V × DF)
   letI : CompleteSpace (V × DF) := FiniteDimensional.complete ℝ _
   have hsys : ContDiffAt ℝ ∞ (fun y => system (G y) (H y)) x :=
     system_smoothAt G H x hg hh
