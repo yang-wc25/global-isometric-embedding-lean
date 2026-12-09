@@ -549,6 +549,60 @@ theorem quarticPacketPrices_of_reserved_paid_stages (L : Site) (m N d : ℕ) (bl
     (s.lower_order (order 0)) (t.lower_order (order 1)) (u.lower_order (order 2))
     K₀ E₀ primary K E₁ pos baseK baseE budget caps
 
+/-- Assemble the fixed primary and the three installed component families
+from their mean and mode germs and their finite sums. The high-order
+two-quadrature tables and the final packet use the same labeled fields. -/
+theorem quarticPacketPrices_of_reserved_components (L : Site) (m N d : ℕ) (block : TransferBlock)
+    (U : Weight) (count : Fin 3 → ℕ) (D : ∀ i, QuarticComponentData n ι (count i))
+    (P : Fin 3 → QuarticMeanField n M) (modes : ∀ i, Fin (count i) → QuarticModeField n M)
+    (label : ∀ i, Fin (count i) → Row) (price : Fin 3 → ℝ × ℝ)
+    (K₀ E₀ : ℝ) (primary : ∀ b z, z ∈ L.obs b →
+      Nonempty (QuarticWeightPrices 0 0 U.weight L.reference (L.chart b) z m
+        (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K₀ E₀))
+    (K E₁ : ℝ) (pos : 0 ≤ K) (baseK : K₀ ≤ K) (baseE : E₀ ≤ E₁)
+    (budget : 4*K ≤ block.velocityPrice ∧ 4*E₁+2^m*(10*K^2) ≤ block.comparisonPrice)
+    (caps : ∀ i, (price i).1 ≤ K ∧ (price i).2 ≤ E₁) :
+    let W : Fin 3 → Weight := fun i ↦
+      ⟨QuarticWeight.fromComponents (D i).wavelength (P i) (modes i),label i⟩
+    let ws : Fin 4 → QuarticWeight n M := ![U.weight,(W 0).weight,(W 1).weight,(W 2).weight]
+    let pack := QuarticPacketFamily.ofWeights ws
+    let grade := quarticFeedbackBase (max m N) d
+    (∀ i : Fin 3, (D i).MeanReady L.chart L.obs (pack.forcing L.demand i.succ)
+      L.reference L.σ L.δ (grade i) (P i)) →
+    (∀ i a, (D i).ModeReady L.chart L.obs L.reference L.σ L.δ (grade i) a (modes i a)) →
+    (∀ i a b z, z ∈ L.obs b → NativePacketBound (L.chart b) z (grade i+2) L.δ
+      (modes i a).imagField ((D i).packetValue b z a)) →
+    (∀ i : Fin 3, ∀ b z, z ∈ L.obs b →
+      |Real.sqrt L.amplitude|^(i.succ.val+1)*((D i).meanValue b z+∑ a, (D i).packetValue b z a) ≤
+        (price i).1*(L.amplitude^(((i.succ.val:ℝ)+1)/2-1/40)*L.δ^(-3*(i.succ.val:ℝ)/2)) ∧
+      ∀ k ≤ grade i, |Real.sqrt L.amplitude|^(i.succ.val+1)*((D i).meanError b z k+∑ a, (D i).packetError b z k a) ≤
+        (price i).2*L.amplitude^(2+1/8:ℝ)) →
+    (∀ i, ∃ table : (W i).Native L.chart L.obs (grade i+2) L.δ,
+      table.meanPrice = (D i).meanValue ∧ table.wordPrice = (D i).packetValue) ∧
+      ∀ b z, z ∈ L.obs b → Nonempty (QuarticPacketPrices pack L.demand L.reference (L.chart b) z
+        block m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ) := by
+  classical
+  intro W ws pack grade mean mode imag sums
+  constructor
+  · intro i
+    exact ⟨MixedPhysicalWeight.nativeOfComponents (D i) (P i) (modes i) (label i)
+      (fun b z hz ↦ (mean i b z hz).1)
+      (fun b z hz a ↦ ⟨(mode i a b z hz).1,imag i a b z hz⟩),rfl,rfl⟩
+  · intro b z hz
+    have hv : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
+    have lower (i : Fin 3) : m ≤ grade i :=
+      (Nat.le_max_left m N).trans (quarticFeedbackBase_ge (max m N) d i)
+    have stage (i : Fin 3) := (D i).weightPricesOfComponents (i := i.succ) (P i) (modes i)
+      (mean i) (mode i) (sums i) b z hz
+    refine ⟨quarticPacketPrices_of_weightPrices ws L.demand L.reference (L.chart b) z block m
+      (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K E₁ pos budget.1 budget.2 ?_⟩
+    intro i
+    fin_cases i
+    · exact (primary b z hz).some.enlarge L.positive.le hv baseK baseE
+    · exact ((stage 0).lower_order (lower 0)).enlarge L.positive.le hv (caps 0).1 (caps 0).2
+    · exact ((stage 1).lower_order (lower 1)).enlarge L.positive.le hv (caps 1).1 (caps 1).2
+    · exact ((stage 2).lower_order (lower 2)).enlarge L.positive.le hv (caps 2).1 (caps 2).2
+
 section ReservedOrder
 
 variable {Cuts : Type*} [DecidableEq Cuts]
@@ -613,6 +667,7 @@ end ReservedOrder
 #print axioms prepaidGridWord_into_later_weight
 #print axioms PaidQuarticStage.lower_order
 #print axioms quarticPacketPrices_of_reserved_paid_stages
+#print axioms quarticPacketPrices_of_reserved_components
 #print axioms quarticPacketPrices_of_reserved_grid_stages
 #print axioms prepaidGridReturn_at_cell
 #print axioms prepaidGridCap_spec

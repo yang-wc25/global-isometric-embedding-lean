@@ -192,9 +192,21 @@ private theorem seedMass_pays {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hd
   exact mul_le_mul_of_nonneg_right (mul_le_mul c (Real.rpow_le_rpow_of_exponent_ge hh small ex)
     (Real.rpow_nonneg hh.le _) (by positivity)) (Real.rpow_nonneg hd.le _)
 
-private theorem seedMass_chart_slot (p s word : ForcingSeedRate) (degree : ℕ) (cut chart : ℝ≥0) :
-    (ForcingSeedRate.fixed chart).times ((mixedActiveSeedRate degree p (ForcingSeedRate.fixed cut) s).times word) =
-      mixedActiveSeedRate degree p (ForcingSeedRate.fixed cut) ((ForcingSeedRate.fixed chart).times (s.times word)) := by
+private theorem seedFees_pays {I : Type*} (active : Finset I) (seed fee : I → ℝ)
+    {h δ τ : ℝ} {r : ℕ} (hh : 0 < h) (hd : 0 < δ) (incoming slot : ForcingSeedRate)
+    (paid : incoming.Pays h δ τ r (∑ a ∈ active,seed a))
+    (nonneg : ∀ a ∈ active, 0 ≤ fee a)
+    (single : ∀ a ∈ active, fee a ≤ seed a*slot.value h δ τ 1) :
+    (incoming.times slot).Pays h δ τ (r+1) (∑ a ∈ active,fee a) := by
+  have unit : slot.Pays h δ τ 1 (slot.value h δ τ 1) :=
+    ⟨slot.value_nonneg hh.le hd.le _ _,le_rfl⟩
+  apply (paid.mul hh hd unit).down (Finset.sum_nonneg nonneg)
+  rw [Finset.sum_mul]
+  exact Finset.sum_le_sum single
+
+private theorem seedMass_chart_slot (p s word : ForcingSeedRate) (degree : ℕ) (cut : ForcingSeedRate) (chart : ℝ≥0) :
+    (ForcingSeedRate.fixed chart).times ((mixedActiveSeedRate degree p cut s).times word) =
+      mixedActiveSeedRate degree p cut ((ForcingSeedRate.fixed chart).times (s.times word)) := by
   unfold ForcingSeedRate.fixed ForcingSeedRate.times mixedActiveSeedRate
   congr 1 <;> ring
 
@@ -276,6 +288,52 @@ theorem MixedPhysicalWeight.returned_velocity_mode_window
     exact Finset.sum_congr rfl (fun a ha ↦ by simp [list,price,ha])
   exact ForcingSeedRate.Pays.chart Lᵣ.positive (Real.rpow_pos_of_pos Lᵣ.positive _) spend chart
     (by rw [total]; exact mul_nonneg chart.property spend.nonneg) total.le
+
+/-- The original seed on each occupied cut and label pays its native
+velocity fee at the receiving width. The chart multiplier and the bound
+on the number of those pairs then pay all observed mode slots. -/
+theorem MixedPhysicalWeight.returned_velocity_mode_window_of_occupied_seeds {Cut : Type*} [DecidableEq Cut]
+    (N : ℕ) (v : Pos) (hv : (v:ℝ) ≤ 1) (source : Fin W.weight.count → ι)
+    (domain samples body : Fin W.weight.count → Set X)
+    (geometry : ∀ a, IsOpen (domain a) ∧ body a ⊆ samples a ∧ samples a ⊆ domain a ∧
+      domain a ⊆ (Lᵣ.chart (source a)).target ∧ (Lᵣ.chart (source a)).symm '' body a ⊆ Lᵣ.window (source a))
+    (support : ∀ a, tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆
+      (Lᵣ.chart (source a)).symm '' body a)
+    (fee : Fin W.weight.count → ℝ)
+    (native : ∀ a, let e := Lᵣ.chart (source a)
+      ForcingJet N v (domain a) (samples a) (fun x ↦ (fullIntegerVelocityOperators (tabᵣ (source a)) e x (some a)).1) (fee a) ∧
+      ForcingJet N v (domain a) (samples a) (fun x ↦ (fullIntegerVelocityOperators (tabᵣ (source a)) e x (some a)).2) (fee a))
+    (chart : ℝ≥0) (chartBudget : returnedVelocityChartPrice
+      (Lᵣ.atlas.returnedVelocityTransition Lᵣ.window Lᵣ.closed Lᵣ.inside N) N ≤ chart)
+    (seed : Fin W.weight.count → ℝ) (cut : Fin W.weight.count → Cut) (P : Finset κ)
+    (wordDegree r : ℕ) (primary cuts incoming slot : ForcingSeedRate) (τ : ℝ) (hτ : 0 ≤ τ)
+    (b : ι) (z : X) (hz : z ∈ Lᵣ.obs b)
+    (many : primary.Pays Lᵣ.amplitude Lᵣ.δ τ 0 (P.card:ℝ)) :
+    let active := activeIntegerPacketModes Lᵣ.chart source body b z
+    cuts.Pays Lᵣ.amplitude Lᵣ.δ τ 0 ((active.image cut).card:ℝ) →
+    (∀ a ∈ active, W.label a ∈ integerPrimaryWords P wordDegree) →
+    Set.InjOn (fun a ↦ (cut a,W.label a)) (active : Set (Fin W.weight.count)) →
+    (∀ a ∈ active, incoming.Pays Lᵣ.amplitude Lᵣ.δ τ r (seed a)) →
+    (∀ a ∈ active, fee a ≤ seed a*slot.value Lᵣ.amplitude Lᵣ.δ τ 1) →
+    ∃ O : Set X, ∃ fees : Fin W.weight.count → ℝ, IsOpen O ∧ z ∈ O ∧ O ⊆ (Lᵣ.chart b).target ∧
+      (∀ a, ForcingJet N v O {z} (fun x ↦ (fullIntegerVelocityOperators (tabᵣ b) (Lᵣ.chart b) x (some a)).1) (fees a) ∧
+        ForcingJet N v O {z} (fun x ↦ (fullIntegerVelocityOperators (tabᵣ b) (Lᵣ.chart b) x (some a)).2) (fees a)) ∧
+      (mixedActiveSeedRate wordDegree primary cuts
+        ((ForcingSeedRate.fixed chart).times (incoming.times slot))).Pays Lᵣ.amplitude Lᵣ.δ τ (r+1) (∑ a,fees a) := by
+  classical
+  intro active held inPool unique seedPaid single
+  have dp : 0 < Lᵣ.δ := Real.rpow_pos_of_pos Lᵣ.positive _
+  have seeds := forcingSeed_mixed_slot_mass active (active.image cut) cut W.label P wordDegree r seed
+    Lᵣ.positive Lᵣ.small dp hτ primary cuts incoming many held
+    (fun a ha ↦ Finset.mem_image_of_mem _ ha) inPool unique seedPaid
+  have localFees := seedFees_pays active seed fee Lᵣ.positive dp
+    (mixedActiveSeedRate wordDegree primary cuts incoming) slot seeds
+    (fun a _ ↦ (native a).1.budget.2.1) single
+  obtain ⟨O,fees,opened,hit,inside,rows,paid⟩ :=
+    W.returned_velocity_mode_window site phase wave N v hv source domain samples body geometry support
+      fee native chart chartBudget _ τ (r+1) b z hz localFees
+  rw [seedMass_chart_slot primary incoming slot wordDegree cuts chart] at paid
+  exact ⟨O,fees,opened,hit,inside,rows,paid⟩
 
 /-- Adjoin the derivative budget of this very output's mean to the observed
 slow modes. The mean and mode fees retain their separate amplitude exponents. -/
@@ -519,12 +577,8 @@ private theorem MixedStageInput.returned_velocity_mode_window_of_native
     seedMass_pays Lₚ.positive Lₚ.small dp (i.val+2) i.val count K.primaryCount incoming cover.countRate
       cover.loss primary loss _ (Finset.sum_nonneg fun a _ ↦ (S₀.geometry a).seed_pos.le)
       (S₀.seedSum j β basis b z hz earlierB (fun h ↦ by have hi := i.isLt; change 2 ≤ i.val at h; omega))
-  have rawSum : (∑ a ∈ active,fee a) ≤ (∑ a ∈ active,(S₀.words a).seed)*slot.value Lₚ.amplitude δ τₚ 1 := by
-    rw [Finset.sum_mul]
-    exact Finset.sum_le_sum fun a _ ↦ single a
-  have factor : slot.Pays Lₚ.amplitude δ τₚ 1 (slot.value Lₚ.amplitude δ τₚ 1) :=
-    ⟨slot.value_nonneg Lₚ.positive.le dp.le _ _,le_rfl⟩
-  have native := (sumPaid.mul Lₚ.positive dp factor).down (Finset.sum_nonneg fun a _ ↦ fp a) rawSum
+  have native := seedFees_pays active (fun a ↦ (S₀.words a).seed) fee Lₚ.positive dp mass slot
+    sumPaid (fun a _ ↦ fp a) (fun a _ ↦ single a)
   have bodyOut (a : Fin S₀.count) : (S₀.words a).body ⊆ (S₀.words a).outerBody :=
     mixedWordBody_subset (S₀.words a).forcing (S₀.geometry a).compact.isClosed (S₀.geometry a).input.2.2.1
   obtain ⟨O,f,opened,hit,inChart,rows,spend⟩ :=
@@ -537,7 +591,7 @@ private theorem MixedStageInput.returned_velocity_mode_window_of_native
           exact S₀.inWindow a ⟨p,bodyOut a hp,eqp⟩⟩)
       (fun a _ h ↦ h.elim ((S₀.piece j β basis a).paid.realSupport) ((S₀.piece j β basis a).paid.imagSupport))
       fee jets (K.chart i) chartBudget (mass.times slot) τₚ (i.val+1) b z hz native
-  rw [seedMass_chart_slot K.primaryCount incoming slot (i.val+2) count (K.chart i)] at spend
+  rw [seedMass_chart_slot K.primaryCount incoming slot (i.val+2) (ForcingSeedRate.fixed count) (K.chart i)] at spend
   exact ⟨O,f,opened,hit,inChart,rows,spend⟩
 
 /-- The actual nonmean velocity slots share an observer window and a total
@@ -665,6 +719,7 @@ end Returned
 #print axioms returnedVelocityAtlasBudget_covers
 #print axioms MixedStageInput.purchased_native_velocity_at_later_grade
 #print axioms MixedPhysicalWeight.returned_velocity_mode_window
+#print axioms MixedPhysicalWeight.returned_velocity_mode_window_of_occupied_seeds
 #print axioms MixedPhysicalWeight.returned_velocity_window_of_modes
 #print axioms PaidQuarticStage.returned_velocity_mode_window
 #print axioms PaidQuarticStage.returned_velocity_window_of_modes
