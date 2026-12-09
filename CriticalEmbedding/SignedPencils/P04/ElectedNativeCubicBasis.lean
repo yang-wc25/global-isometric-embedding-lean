@@ -64,7 +64,7 @@ private theorem native_center_at_actual_rows
     (hb : ∀ i, mixedStressPencil j C u (b i) = 0)
     (hQ : ∀ k, Q k ∈ C.ker ∧ ∀ y, mixedStressCovector j u y (Q k) = 0) (hi : LinearIndependent ℝ Q)
     (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C u)).comp
-      ((mixedStressRieszPencil j C).comp (affineAngularSlice chart slice))))
+      ((mixedStressRieszPencil j C).comp (affineAngularSlice chart slice : l.ker →L[ℝ] Cov))))
     (hg :
       let T := fun i => fullShapeJetTableFor j metric e (C,D) u (b i) Q
       let X := columnsOfRealImag (T 0).1 (T 1).1
@@ -127,8 +127,10 @@ theorem InstalledCubicSuccess.exists_native_cubic_center
     obtain ⟨w,hw⟩ := hn y
     refine ⟨⟨w - l w • u,by change l (w-l w • u) = 0; simp [hl]⟩,?_⟩
     change F (w-l w • u) = y
-    rw [map_sub,map_smul,hz,smul_zero,sub_zero]
-    exact hw
+    have forget_radial {U W : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup W] [Module ℝ W]
+        (L : U →ₗ[ℝ] W) (p q : U) (c : ℝ) (hq : L q = 0) : L (p - c • q) = L p := by
+      simp only [map_sub,map_smul,hq,smul_zero,sub_zero]
+    exact (forget_radial F.toLinearMap w u (l w) hz).trans hw
   obtain ⟨s,he₁,he₂,he₃,he₄⟩ := native_center_at_actual_rows j metric e C D hon hdim σ sg u l chart hc slice
     b Q hr hs hb hQ hi hnormal hg
   refine ⟨l,s,he₁,he₂,he₄,?_⟩
