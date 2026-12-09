@@ -88,7 +88,7 @@ theorem terminalShapeCoordinate_identity (w : Window Reg Lab Donor Copy n d p) (
   rw [normalRowSynthesis_apply,Finset.sum_eq_single i] at hs
   · simpa only [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,if_pos rfl,ite_true,one_smul] using hs
   · intro k _ hki
-    simp [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,hki,Ne.symm hki]
+    simp [v,EuclideanSpace.basisFun_apply,hki,zero_smul]
   · simp
 
 /-- The full actual material operator is TB09's original held operator,
@@ -305,8 +305,9 @@ theorem exists_fourPart_terminalPhysicalShape_budget
     ∀ (weight : Ord → Dom → ℝ) (pulseAmp pulseE : Dom → ℝ)
       (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
     let data : SlowDebit.FourPartData Ord Res Ax Mode Site Dom :=
-      {base with ordinaryWeight := weight, pulseAmplitude := pulseAmp, pulseEnergy := pulseE,
-        ordinaryRatio := rOrd, pulseRatio := rPulse, terminalRatio := rTerm}
+      { base with
+        ordinaryWeight := weight, pulseAmplitude := pulseAmp, pulseEnergy := pulseE,
+        ordinaryRatio := rOrd, pulseRatio := rPulse, terminalRatio := rTerm }
     ∀ (w : Window Reg (Label data) κ G n (criticalDim n) (criticalDim n))
       (frame : OldFrame n (criticalDim n) q) (A : ℝ)
       (a b : Res → (x : Dom) → Fin 2 → Fib x) (Q : (x : Dom) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
@@ -475,11 +476,12 @@ theorem terminalPhysicalShape_signed_floors (j : S ≃ₗ[ℝ] SymmetricSquare (
   let A := physicalShapeJetAt C y
   let F := physicalShapeJetAt correctedModel y
   have bridge : dist A F ≤ ‖terminalTargetChange (S := S) target‖*(‖terminalTensorStressRead (q := q) j‖*price) :=
-    (terminalTargetChange_jet target real model y hd hm).trans (mul_le_mul_of_nonneg_left actual (norm_nonneg _))
-  have near : dist A (C₀,d₀) < min rs ra :=
+    (terminalTargetChange_jet target real model y hd hm).trans
+      (mul_le_mul_of_nonneg_left actual (ContinuousLinearMap.opNorm_nonneg _))
+  have hnear : dist A (C₀,d₀) < min rs ra :=
     lt_of_le_of_lt ((dist_triangle A F (C₀,d₀)).trans (add_le_add bridge le_rfl)) small
   have fst : dist (C y) C₀ ≤ dist A (C₀,d₀) := le_max_left _ _
-  exact ⟨branch A (near.le.trans (min_le_left _ _)),tests _ (lt_of_le_of_lt fst (lt_of_lt_of_le near (min_le_right _ _)))⟩
+  exact ⟨branch A (hnear.le.trans (min_le_left _ _)),tests _ (lt_of_le_of_lt fst (lt_of_lt_of_le hnear (min_le_right _ _)))⟩
 
 end Stable
 
@@ -527,6 +529,9 @@ theorem terminalSquare_originalStress {V : Type*} [NormedAddCommGroup V] [Normed
 /-- In a chart the square read by the terminal reconstruction evaluates
 the reference normal spray on the actual tensor in the stress fiber.
 The spectral kernel stress is transported through its source map. -/
+private local instance tscTangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+
 theorem terminalSquare_referenceNormalSpray (x : M) (j : S ≃ₗ[ℝ] SymmetricSquare (TangentSpace I x))
     (stress : (stressBundleCore I M).Fiber x) (ξ : StrongDual ℝ (TangentSpace I x)) :
     integerFeedbackStressRead j (ξ.smulRight ξ) (j.symm (stressFiberEquiv I M x stress)) =
@@ -549,8 +554,8 @@ theorem exists_terminalShape_guard_prices {ρ gain K₀ : ℝ} (hρ : 0<ρ) (gai
   have large : 1≤C := (le_max_left _ _).trans hC
   have cp : 0<C := zero_lt_one.trans_le large
   have buy : 4*gain*K₀ ≤ C*ρ := (div_le_iff₀ hρ).mp ((le_max_right _ _).trans hC)
-  have sq : C ≤ C^2 := by nlinarith only [mul_nonneg cp.le (sub_nonneg.mpr large)]
-  have old : gain*(K₀/C^2) ≤ ρ/4 := by
+  have sq : C ≤ C ^ 2 := by nlinarith only [mul_nonneg cp.le (sub_nonneg.mpr large)]
+  have old : gain * (K₀ / C ^ 2) ≤ ρ / 4 := by
     rw [← mul_div_assoc]
     apply (div_le_iff₀ (sq_pos_of_pos cp)).mpr
     nlinarith only [buy,mul_le_mul_of_nonneg_right sq hρ.le]
@@ -566,6 +571,6 @@ theorem exists_terminalShape_guard_prices {ρ gain K₀ : ℝ} (hρ : 0<ρ) (gai
     · have hlt : 0<late := lt_of_le_of_ne hp (Ne.symm hz)
       dsimp [L] at available
       nlinarith only [available,hlt]
-  linarith only [old,subleading,model,mul_add gain (K₀/C^2) (K_C*late)]
+  linarith only [old,subleading,model,mul_add gain (K₀ / C ^ 2) (K_C * late)]
 
 end CriticalEmbedding.Endpoint
