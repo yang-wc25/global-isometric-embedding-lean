@@ -56,6 +56,7 @@ theorem incoming_rotation_smooth
   let z : V × V := (st.read cols.spare x,unit x)
   have nonzero : 1+inner ℝ z.1 z.2 ≠ 0 := by
     have pos := (incomingPulseMark_interior data cols F st valid carry rp x).2
+    change 0 < 1 + inner ℝ (st.read cols.spare x) (Kval x) / ‖Kval x‖ at pos
     change 1+inner ℝ (st.read cols.spare x) (‖Kval x‖⁻¹ • Kval x) ≠ 0
     simpa only [real_inner_smul_right,div_eq_inv_mul] using pos.ne'
   have smooth : ContDiffAt ℝ ∞ (fun t : V × V => PulseRotation.rotation t.1 t.2) z :=
