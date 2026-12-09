@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeElectedPulseMean
+import CriticalEmbedding.Coefficients.NativeElectedFourierDebit
 
 /-! The terminal table is pulled to each actual material chart with the
 same coefficients and phase readings as its global version. The
