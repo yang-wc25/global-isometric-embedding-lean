@@ -1,0 +1,87 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796777045820",
+  "timestamp_utc": "2026-12-09T00:54:00Z",
+  "commit_sha": "567acafbe1e56f1fb89a9d1114a0a0b53f46568a",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 0,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P04.PhysicalRatioReframing",
+    "CriticalEmbedding.SignedPencils.P04.OrdinaryFrameRatio",
+    "CriticalEmbedding.SignedPencils.P04.AmbientOrdinaryPhase",
+    "CriticalEmbedding.SignedPencils.P02.HardyDivisibility"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P04.weighted_physical_spectrum_reframing",
+    "CriticalEmbedding.SignedPencils.P04.simple_physical_root_determines_line",
+    "CriticalEmbedding.SignedPencils.P04.physical_ratio_deriv_under_compatible_frames",
+    "CriticalEmbedding.SignedPencils.P04.exists_real_transition_on_two_planes",
+    "CriticalEmbedding.SignedPencils.P04.actual_ordinary_curve_ratio_deriv_eq",
+    "CriticalEmbedding.SignedPencils.P04.exists_ambient_ordinary_frames",
+    "CriticalEmbedding.SignedPencils.P04.exists_same_phase_on_ambient_ordinary_host",
+    "CriticalEmbedding.SignedPencils.P02.hardy_sign_symbol_character",
+    "CriticalEmbedding.SignedPencils.P02.oddSphere_line_divisibility"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P04/PhysicalRatioReframing.lean": {
+      "bytes": 12710,
+      "git_blob_sha": "b39f6a3918db212e1d2bb005f9af53ee1fc5a784"
+    },
+    "CriticalEmbedding/SignedPencils/P04/OrdinaryFrameRatio.lean": {
+      "bytes": 26534,
+      "git_blob_sha": "f14e84a35c9e5af5deffa33925075b197d0dd56c"
+    },
+    "CriticalEmbedding/SignedPencils/P04/AmbientOrdinaryPhase.lean": {
+      "bytes": 23634,
+      "git_blob_sha": "f0eb5cd0f5c1d9cc7d9e2c6706cf956647fa9b00"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyDivisibility.lean": {
+      "bytes": 15747,
+      "git_blob_sha": "2292b16ca6d9685e656bd05f04cabf03a1031ddb"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P04.PhysicalRatioReframing CriticalEmbedding.SignedPencils.P04.OrdinaryFrameRatio CriticalEmbedding.SignedPencils.P04.AmbientOrdinaryPhase CriticalEmbedding.SignedPencils.P02.HardyDivisibility",
+      "exit_code": 0,
+      "duration_sec": 571.14,
+      "output_bytes": 261513
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.83,
+      "output_bytes": 18471
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 650.36
+}
