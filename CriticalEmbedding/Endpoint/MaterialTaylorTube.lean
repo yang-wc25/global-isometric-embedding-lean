@@ -225,7 +225,7 @@ theorem physicalRepresentative_reading [MetricSpace Ω] [CompactSpace Ω] [Borel
   have represented (θ : Ω) := L.physicalRepresentative_at d hd x y θ
   apply GlobalSamplingPrimary.material_source_mean_reading L.physicalRepresentative hd x y u v mass
   · exact .of_forall represented
-  · simpa only [represented] using hi
+  · simpa only [represented,MaterialPrimarySource.physicalRepresentative] using hi
 
 /-- Scalar observation in the native chart. The two velocities are
 derivatives of the actual whole fields at the transported observation. -/
@@ -365,7 +365,8 @@ theorem MaterialPrimarySource.exists_angular_kernelTaylor (L : MaterialPrimarySo
     have c := (slice (j := j) (by have := Finset.mem_range.mp hj; omega) 0 (by simp [hr.le])).const_smul
       ((j.factorial : ℝ)⁻¹)
     have cs := c.const_smul (d^j)
-    simpa only [kg] using cs.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
+    simpa only [kg,Pi.smul_apply] using
+      cs.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
   have physical (θ : Ω) : L.physicalExtension x y θ d = L.physicalKernel x y θ d := if_pos hd
   have cont : Continuous (fun θ ↦ L.physicalKernel x y θ d) := by
     simpa only [iteratedDeriv_zero,physical] using slice (j := 0) (by omega) d (by rwa [abs_of_pos hd])
@@ -435,24 +436,24 @@ theorem PrimaryTaylorSource.centerLine_integralTaylor (t : Θ) (j q : ℕ) {r d 
   let line := fun (y : (E n)) (s : ℝ) ↦ L.centerAmplitude t j y (L.native+s • (-y))
   let cov := fun (a : ℕ) (y : (E n)) ↦ iteratedFDeriv ℝ a (L.centerAmplitude t j y) L.native (fun _ ↦ -y)
   let c := fun a : ℕ ↦ d^a * (a.factorial : ℝ)⁻¹
-  let n := Finset.range (q+1)
+  let orders := Finset.range (q+1)
   have along (y : (E n)) : ContDiff ℝ (q+1) (line y) :=
     (smooth y).comp (contDiff_const.add (contDiff_id.smul contDiff_const))
-  have coeff (a : ℕ) (ha : a ∈ n) (y : (E n)) : iteratedDeriv a (line y) 0 = cov a y :=
+  have coeff (a : ℕ) (ha : a ∈ orders) (y : (E n)) : iteratedDeriv a (line y) 0 = cov a y :=
     signedLine_jet _ _ _ _ ((smooth y).of_le (by exact_mod_cast (show a ≤ q+1 from by have := Finset.mem_range.mp ha; omega)))
-  have ci (a : ℕ) (ha : a ∈ n) : Integrable (fun y ↦ c a • cov a y) L.measure :=
+  have ci (a : ℕ) (ha : a ∈ orders) : Integrable (fun y ↦ c a • cov a y) L.measure :=
     (coefficientInt a (by have := Finset.mem_range.mp ha; omega)).smul (c a)
   have moment (a : ℕ) : d^a • L.moment t j a = L.observe (c a • ∫ y, cov a y ∂L.measure) := by
-    simp only [PrimaryTaylorSource.moment,PrimaryTaylorSource.centerAmplitude,cov,c,map_smul,smul_smul]
-  let tail : (E n) → (StrongDual ℝ S) := fun y ↦ line y d - ∑ a ∈ n, c a • cov a y
+    simp only [PrimaryTaylorSource.moment,cov,PrimaryTaylorSource.centerAmplitude,c,map_smul,smul_smul] <;> rfl
+  let tail : (E n) → (StrongDual ℝ S) := fun y ↦ line y d - ∑ a ∈ orders, c a • cov a y
   have identify : L.observe (∫ y, tail y ∂L.measure) =
-      L.observe (∫ y, line y d ∂L.measure) - ∑ a ∈ n, d^a • L.moment t j a := by
+      L.observe (∫ y, line y d ∂L.measure) - ∑ a ∈ orders, d^a • L.moment t j a := by
     simp only [tail,integral_sub actualInt (integrable_finsetSum _ ci),integral_finsetSum _ ci,
       integral_smul,map_sub,map_sum,moment]
   have hp : ∀ᵐ y ∂L.measure, ‖tail y‖ ≤ (d^(q+1)/(q.factorial : ℝ)) * majorant y := by
     filter_upwards [derivBound] with y h
     have h := materialTaylor_remainder (line y) hr (fun _ _ ↦ (along y).contDiffAt) h hd
-    have poly : materialTaylorPolynomial q (line y) d = ∑ a ∈ n, c a • cov a y := by
+    have poly : materialTaylorPolynomial q (line y) d = ∑ a ∈ orders, c a • cov a y := by
       unfold materialTaylorPolynomial
       apply Finset.sum_congr rfl
       intro a ha
@@ -500,7 +501,10 @@ theorem PrimaryTaylorSource.triangular_center_polynomial (t : Θ) (q : ℕ) (d :
   apply Finset.sum_congr rfl
   intro a ha
   unfold PrimaryTaylorSource.coefficient
-  rw [Finset.smul_sum,Fin.sum_univ_eq_sum_range]
+  rw [Finset.smul_sum]
+  change (∑ j ∈ Finset.range (a+1), d^(j+(a-j)) • L.moment t j (a-j)) =
+    ∑ j : Fin (a+1), (fun j : ℕ ↦ d^a • L.moment t j (a-j)) j
+  rw [Fin.sum_univ_eq_sum_range]
   apply Finset.sum_congr rfl
   intro j hj
   have le : j ≤ a := by have := Finset.mem_range.mp hj; omega
@@ -577,8 +581,9 @@ theorem MaterialAngularDerivativeTable.remainder {L : MaterialPrimarySource (n :
       ∑ j ∈ Finset.range (q+1), d^j • (∫ θ, L.kernelCoefficient j x y θ ∂L.siteLaw x)‖ ≤
       (d^(q+1)/(q.factorial : ℝ)) * (∫ θ, T.majorant θ ∂L.siteLaw x) := by
   let s := Finset.range (q+1)
-  have ci (j : ℕ) (hj : j ∈ s) : Integrable (fun θ ↦ d^j • L.kernelCoefficient j x y θ) (L.siteLaw x) :=
-    (T.coefficients j (by have := Finset.mem_range.mp hj; omega)).smul _
+  have ci (j : ℕ) (hj : j ∈ s) : Integrable (fun θ ↦ d^j • L.kernelCoefficient j x y θ) (L.siteLaw x) := by
+    simpa only [Pi.smul_apply] using
+      (T.coefficients j (by have := Finset.mem_range.mp hj; omega)).smul (d^j)
   let tail := fun θ ↦ L.physicalKernel x y θ d - ∑ j ∈ s, d^j • L.kernelCoefficient j x y θ
   have eq : (∫ θ, tail θ ∂L.siteLaw x) =
       (∫ θ, L.physicalKernel x y θ d ∂L.siteLaw x) - ∑ j ∈ s, d^j • (∫ θ, L.kernelCoefficient j x y θ ∂L.siteLaw x) := by
@@ -635,8 +640,9 @@ theorem MaterialPrimarySource.continuumTaylor_remainder (t : MeanIntensityField 
   let Taylor := ∑ a ∈ s, d^a • L.toTaylor.coefficient t a
   let full := L.transport (∫ y, L.physicalAmplitude t y d ∂L.nativeMeasure)
   let tail := fun y ↦ L.physicalAmplitude t y d - ∑ j ∈ s, d^j • term j y
-  have ci (j : ℕ) (hj : j ∈ s) : Integrable (fun y ↦ d^j • term j y) L.nativeMeasure :=
-    (centerInt j (by have := Finset.mem_range.mp hj; omega) d ⟨hd.le,small⟩).smul _
+  have ci (j : ℕ) (hj : j ∈ s) : Integrable (fun y ↦ d^j • term j y) L.nativeMeasure := by
+    simpa only [Pi.smul_apply,term] using
+      (centerInt j (by have := Finset.mem_range.mp hj; omega) d ⟨hd.le,small⟩).smul (d^j)
   have eq : L.toTaylor.observe (∫ y, tail y ∂L.nativeMeasure) = full - approx := by
     simp only [full,approx,tail,integral_sub (sourceInt d hd small) (integrable_finsetSum _ ci),
       integral_finsetSum _ ci,integral_smul,map_sub,map_sum,map_smul] <;> rfl
