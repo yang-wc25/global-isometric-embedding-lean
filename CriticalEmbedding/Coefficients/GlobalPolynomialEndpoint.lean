@@ -386,8 +386,77 @@ open MeasureTheory Matrix
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-/-- The paid mainline election together with its mixed global polynomial endpoint
-at one coupling below each positive bound. -/
+/-- The polynomial endpoint and the candidate's angular parameter tests use the same
+reference seed, solved scalar family and positive coupling. -/
+theorem choose_parameter_global_endpoint (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (f : M → ReferenceAmbient n) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+    (hfRef : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (Cdrop : ℕ) {Nmin : Fin 2 → ℕ} (f₀ : D.Inputs → M → ℝ)
+    (hf : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (ρ sf : OldLine n → M → ℝ) (θ sw : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (hsf : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hds : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (d i))
+    (lo hi δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (z : NativeInteger n pos Nmin) (m : MasterChoices n)
+    (cand : NativeFourierCandidate (n := n) (M := M) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (pos := pos) (Nmin := Nmin) (code := code) D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C z m)
+    (full : NativeMainlineWindow D (affineGlobalField D.atlas f₀ (D.jetCoordinates t))
+      z m ρ sf θ d ds b g lo hi δ C code) (upper : ℝ) (hu : 0 < upper) :
+    let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
+    ∃ ε ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
+      NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε κ ∧
+      (∀ mark : PaidMark n M lo hi,
+        NativeExactHeldAt D raw z m ρ θ d ds b g δ C code ε mark ∧
+        NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        NativeStress.OriginalComplexDirections D b mark.1
+          (NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark)) ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      Nonempty (UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi)) ∧
+      let foot : PaidMark n M lo hi → M := Prod.fst
+      letI : RiemannianBundle (NativeStress.core (I := 𝓘(ℝ,CriticalEmbedding.E n)) b foot continuous_fst).Fiber :=
+        ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
+      let σ := NativeStress.reading (I := 𝓘(ℝ,CriticalEmbedding.E n)) b foot continuous_fst
+      let axis := fundedTorusAxis n
+      let recv := fundedReceiver D.name
+      let detector := restoredMasterCode z D.name recv (rowCode code)
+      let «G» := characterPhysicalFields (Iso := Fin D.ordinaryCount) (z.integerRead axis) (fun j => raw (.inl j))
+      let A := CoupledQuint.measuring pos D.name (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+        (paidSiteColor (n := n))
+      let base (x : M) (i : Fin (D.beforePulse+1)) := restoredScalarList pos axis z m D.name ρ θ raw i x
+      let ren := D.name.trans expandName
+      let tag (s : RetainedSite n (D.beforePulse+1)) := boundedOldTag (.inl ⟨0,by omega⟩ : OldLine n) (ren (upperSiteLabel s))
+      let angles (a l i) (mark : PaidMark n M lo hi) := publicAngle axis z.elementary a l i mark.2.1
+      let harm := publicHarmonic (n := n) foot σ angles (publicScalar axis z raw)
+      CoupledQuint.Returns (I := 𝓘(ℝ,CriticalEmbedding.E n)) pos D.name (layout m) «G» θ upperSiteLabel (paidSiteColor (n := n)) d ε
+        (solvedScalarFamily A ds base ε) ∧
+      ParameterAngularTests seed z.oldRows
+        (coupledPhysicalHeld (n := n) foot σ A ds d base recv (paidPulse (Fin.last D.beforePulse)) δ C detector harm)
+        (physicalOptionalReading (n := n) foot σ (fun l => «G» (.inl (.inl l))))
+        (fun v j => oldOptionalMask (retainedPointStar pos) tag sf (oldDonorSelectors ren upperSiteLabel ds) j (foot v.2)) ε := by
+  intro raw
+  obtain ⟨hn,_⟩ := cand.2.2.2.2.2
+  have hraw : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i) :=
+    fun i => (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i)
+  have basic := NativeMainlineWindow.basic D raw z m ρ sf θ d ds b g lo hi δ C code full
+  have held := NativeBasicRankWindow.exact_held D raw z m ρ sf θ d ds b g lo hi δ C code basic
+  obtain ⟨a,ha,endpoint⟩ := elect_uniform_endpoint b D raw z sf ds seed m ρ θ d δ C code g
+    (by omega : 11 ≤ n) hraw hsf hds hd hfRef hinj held
+  obtain ⟨ε,hε,κ,hκ,geometry,marks,mixed,kernel,tests⟩ := NativeFourierCandidate.choose_parameter_mixed_kernel
+    f seed D Cdrop f₀ hf t b g ρ sf θ sw d ds hd lo hi δ C code z m cand full (min upper a) (lt_min hu ha)
+  exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,marks,mixed,kernel,
+    endpoint ε ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩,tests⟩
+
+#print axioms choose_parameter_global_endpoint
+
+/-- The paid mainline election, its global polynomial endpoint and its angular
+parameter tests at one coupling below each positive bound. -/
 def MainlineEndpointFiber (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {f : M → ReferenceAmbient n}
     (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
@@ -423,7 +492,28 @@ def MainlineEndpointFiber (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M
                 (NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark)) ∧
             InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
             KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
-            Nonempty (UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi))) ∧
+            Nonempty (UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi)) ∧
+            let foot : PaidMark n M lo hi → M := Prod.fst
+            letI : RiemannianBundle (NativeStress.core (I := 𝓘(ℝ,CriticalEmbedding.E n)) b foot continuous_fst).Fiber :=
+              ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
+            let σ := NativeStress.reading (I := 𝓘(ℝ,CriticalEmbedding.E n)) b foot continuous_fst
+            let axis := fundedTorusAxis n
+            let recv := fundedReceiver D.name
+            let detector := restoredMasterCode z D.name recv (rowCode code)
+            let «G» := characterPhysicalFields (Iso := Fin D.ordinaryCount) (z.integerRead axis) (fun j => raw (.inl j))
+            let A := CoupledQuint.measuring pos D.name (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+              (paidSiteColor (n := n))
+            let base (x : M) (i : Fin (D.beforePulse+1)) := restoredScalarList pos axis z m D.name ρ θ raw i x
+            let ren := D.name.trans expandName
+            let tag (s : RetainedSite n (D.beforePulse+1)) := boundedOldTag (.inl ⟨0,by omega⟩ : OldLine n) (ren (upperSiteLabel s))
+            let angles (a l i) (mark : PaidMark n M lo hi) := publicAngle axis z.elementary a l i mark.2.1
+            let harm := publicHarmonic (n := n) foot σ angles (publicScalar axis z raw)
+            CoupledQuint.Returns (I := 𝓘(ℝ,CriticalEmbedding.E n)) pos D.name (layout m) «G» θ upperSiteLabel (paidSiteColor (n := n)) d ε
+              (solvedScalarFamily A ds base ε) ∧
+            ParameterAngularTests seed z.oldRows
+              (coupledPhysicalHeld (n := n) foot σ A ds d base recv (paidPulse (Fin.last D.beforePulse)) δ C detector harm)
+              (physicalOptionalReading (n := n) foot σ (fun l => «G» (.inl (.inl l))))
+              (fun v j => oldOptionalMask (retainedPointStar pos) tag sf (oldDonorSelectors ren upperSiteLabel ds) j (foot v.2)) ε) ∧
           let held := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw
           RewrittenPrefix.plateauInitialBound pos D.name D.reserve D.atlas b held ∧
           RewrittenPrefix.RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
@@ -471,10 +561,8 @@ theorem elect_mainline_global_endpoint (D : NativeInventory 𝓘(ℝ,CriticalEmb
   obtain ⟨z,m,hm,cand,paid,initial,prefixPass⟩ := choose δ hδ J hJ hbase
   refine ⟨z,m,hm,cand,paid,?_,initial,prefixPass⟩
   intro upper hu
-  have hraw : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i) :=
-    fun i => (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i)
-  exact choose_mixed_uniform_endpoint b D raw z sf ds seed m ρ θ d δ C code g hseed hraw
-    prog.switch_smooth sites.layout.selector_smooth sites.layout.donor_smooth hfRef hinj paid upper hu
+  exact choose_parameter_global_endpoint D f seed hfRef hinj 35 f₀ hf t b g ρ sf θ sw d ds
+    prog.switch_smooth sites.layout.selector_smooth sites.layout.donor_smooth lo hi δ C code z m cand paid upper hu
 
 #print axioms elect_mainline_global_endpoint
 

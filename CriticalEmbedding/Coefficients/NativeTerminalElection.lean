@@ -20,9 +20,6 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [CompactSpace M] {pos : 0<n} {f : M → ReferenceAmbient n}
 
 local notation "Iₘ" => 𝓘(ℝ,CriticalEmbedding.E n)
-local notation "Host" => HeldChartMark (CriticalEmbedding.E n) (n/20)
-local notation "FC" => (Fin (2*n-1) → ℝ)
-local notation "Param" => NormalCoefficientParameters n
 
 private local instance nativeTerminalElectionCompactAngle : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
@@ -31,71 +28,70 @@ private local instance nativeTerminalElectionCompactAngle : CompactSpace Real.An
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-def MixedFrameAtParameter (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (a : Param)
-    (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (x : M) (y : Host) (R : OldLine n → Host → FC →L[ℝ] ℝ) : Prop :=
-  ∀ ω : Fin (n/20) → ℝ, ω≠0 →
+def MixedFrameAtParameter (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (a : NormalCoefficientParameters n)
+    (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (x : M) (y : HeldChartMark (CriticalEmbedding.E n) (n/20))
+    (R : OldLine n → HeldChartMark (CriticalEmbedding.E n) (n/20) → (Fin (2*n-1) → ℝ) →L[ℝ] ℝ) : Prop :=
+  ∀ «ω» : Fin (n/20) → ℝ, «ω»≠0 →
     let θ := fun j => (y.2.1 j : Real.Angle)
     let row := fun j => (R j y).toLinearMap
-    let rowDot := fun j => (fderiv ℝ (R j) y (0,ω,0)).toLinearMap
+    let rowDot := fun j => (fderiv ℝ (R j) y (0,«ω»,0)).toLinearMap
     ∀ l dl : normalSpace (I := Iₘ) f x, l≠0 →
       let F := seed.movedReading a x row l (integerEnergyValue A θ)
-      let G := seed.movedMixed a x row rowDot l dl A θ ω
+      let G := seed.movedMixed a x row rowDot l dl A θ «ω»
       Surjective (F.prod G) ∧ Module.finrank ℝ (F.prod G).range = 2*(2*n-1) ∧
-        (∀ v : Param, ∀ w : FC,
+        (∀ v : NormalCoefficientParameters n, ∀ w : Fin (2*n-1) → ℝ,
           HasDerivAt (fun s : ℝ => ∑ i, row i w * inner ℝ l.val
             (seed.deformed (a+s•v) i x (integerEnergyValue A θ i))) (F v w) 0) ∧
         ∀ line : ℝ → normalSpace (I := Iₘ) f x, line 0 = l → HasDerivAt line dl 0 →
-          ∀ v : Param, ∀ w : FC, HasDerivAt (fun s : ℝ => seed.movedReading a x
-              (fun i => (R i (kernelFrameAngleLine y ω s)).toLinearMap) (line s)
-              (integerEnergyValue A (fun j => ((kernelFrameAngleLine y ω s).2.1 j : Real.Angle))) v w) (G v w) 0
+          ∀ v : NormalCoefficientParameters n, ∀ w : Fin (2*n-1) → ℝ, HasDerivAt (fun s : ℝ => seed.movedReading a x
+              (fun i => (R i (kernelFrameAngleLine y «ω» s)).toLinearMap) (line s)
+              (integerEnergyValue A (fun j => ((kernelFrameAngleLine y «ω» s).2.1 j : Real.Angle))) v w) (G v w) 0
 
-theorem mixedFrameAtParameter_of_span (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (a : Param)
+theorem mixedFrameAtParameter_of_span (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (a : NormalCoefficientParameters n)
     (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (x : M) (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (y : Host) (R : OldLine n → Host → FC →L[ℝ] ℝ) (U : Set Host) (ho : IsOpen U) (hy : y∈U)
+    (y : HeldChartMark (CriticalEmbedding.E n) (n/20))
+    (R : OldLine n → HeldChartMark (CriticalEmbedding.E n) (n/20) → (Fin (2*n-1) → ℝ) →L[ℝ] ℝ)
+    (U : Set (HeldChartMark (CriticalEmbedding.E n) (n/20))) (ho : IsOpen U) (hy : y∈U)
     (hs : ∀ i, ContDiffOn ℝ ∞ (R i) U)
-    (span : ∀ ω : Fin (n/20) → ℝ, ω≠0 → Submodule.span ℝ (range fun i : varyingTorusRows A ω => (R i.val y).toLinearMap)=⊤) :
+    (span : ∀ «ω» : Fin (n/20) → ℝ, «ω»≠0 → Submodule.span ℝ (range fun i : varyingTorusRows A «ω» => (R i.val y).toLinearMap)=⊤) :
     MixedFrameAtParameter seed a A x y R := by
-  intro ω hω θ row rd l dl hl F G
-  have onto := seed.moved_mixed_onto a x rank row rd l dl hl A θ ω (span ω hω)
-  refine ⟨onto,?_,fun v w => seed.movedReading_hasDerivAt a v x row l (integerEnergyValue A θ) w,?_⟩
-  · rw [LinearMap.range_eq_top.mpr onto,finrank_top,Module.finrank_prod,Subspace.dual_finrank_eq,
-      Module.finrank_fin_fun,two_mul]
-  intro line hline hd v w
-  let rt (s : ℝ) (i : OldLine n) := (R i (kernelFrameAngleLine y ω s)).toLinearMap
-  have hrt (i : OldLine n) (u : FC) : HasDerivAt (fun s => rt s i u) (rd i u) 0 :=
-    kernelFrameAngleLine_optional_derivative ho y hy ω R hs i u
-  have angle (s : ℝ) : (fun j => ((kernelFrameAngleLine y ω s).2.1 j : Real.Angle))=torusLine θ ω s :=
-    funext (kernelFrameAngleLine_coe y ω s)
-  have read := seed.movedMixed_hasDerivAt a x rt rd line dl hrt hd A θ ω v w
-  simpa only [G,row,rt,kernelFrameAngleLine_zero,hline,angle] using read
+  have mixed := movedMixedOnFrame_of_span seed A a x y U ho hy R hs rank span
+  intro «ω» hnonzero θ row rd l dl hl F G
+  obtain ⟨onto,dimension,alongAngle⟩ := mixed «ω» hnonzero l dl hl
+  exact ⟨onto,dimension,fun v w => seed.movedReading_hasDerivAt a v x row l (integerEnergyValue A θ) w,
+    alongAngle⟩
 
-variable (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
   (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
 def TerminalMixedWindow (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) : Prop :=
   ∃ e κ : ℝ, 0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
-    NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε κ ∧
-    (∀ a∈Metric.closedBall (0 : Param) r, TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε) ∧
+    NativeMainlineGeometry (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
+      (pos := pos) (Nmin := Nmin) (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+    (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r, TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε) ∧
     ∀ (c x : M) (hx : x∈(extChartAt Iₘ c).source) (v : Fin (n/20) → ℝ) (p : Icc lo hi),
-      let y : Host := (extChartAt Iₘ c x,v,p.val)
+      let y : HeldChartMark (CriticalEmbedding.E n) (n/20) := (extChartAt Iₘ c x,v,p.val)
       let H := nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
-      ∃ U : Set Host, IsOpen U ∧ y∈U ∧ U⊆(extChartAt Iₘ c).target ×ˢ univ ∧
-        ∃ frame : Fin (2*n-1) → Host → StressCoordinateModel n,
+      ∃ U : Set (HeldChartMark (CriticalEmbedding.E n) (n/20)), IsOpen U ∧ y∈U ∧ U⊆(extChartAt Iₘ c).target ×ˢ univ ∧
+        ∃ frame : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n,
           (∀ i, ContDiffOn ℝ ∞ (frame i) U) ∧
           (∀ t∈U, LinearIndependent ℝ (fun i => frame i t) ∧ Submodule.span ℝ (range fun i => frame i t)=(H t).ker) ∧
-          ∀ a∈Metric.closedBall (0 : Param) r, MixedFrameAtParameter seed a z.oldRows x y
+          ∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r, MixedFrameAtParameter seed a z.oldRows x y
             (frameOptionalRow D raw z sf ds b c frame)
 
+include g in
 theorem NativeMainlineWindow.terminal (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ)
-    (rank : ∀ a∈Metric.closedBall (0 : Param) r, ∀ i x,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
+    (rank : ∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r, ∀ i x,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
     (Cdrop : ℕ) (f₀ : D.Inputs → M → ℝ) (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
     (sw : Fin 2 → M → ℝ) (base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
     (K O : RetainedSite n (D.beforePulse+1) → Set M) (η : ℝ)
     (sites : InstalledRewrittenSites (I := Iₘ) pos D.name (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) base ρ sf θ sw K O d ds η)
-    (cand : NativeFourierCandidate D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C code z m)
+    (cand : NativeFourierCandidate (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
+      (pos := pos) (Nmin := Nmin) (code := code) D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C z m)
     (win : NativeMainlineWindow D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) z m ρ sf θ d ds b g lo hi δ C code) :
     TerminalMixedWindow D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) z m ρ sf θ d ds b g lo hi δ C code seed r := by
   let G := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
@@ -111,9 +107,11 @@ theorem NativeMainlineWindow.terminal (seed : UnitReferenceSeed (E := CriticalEm
   exact ⟨U,ho,hy,sub,fr,hs,ker,fun a ha => mixedFrameAtParameter_of_span seed a z.oldRows x
     (fun i => rank a ha i x) y (frameOptionalRow D G z sf ds b c fr) U ho hy hrs span⟩
 
-def NativeTerminalFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+def NativeTerminalFiber (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-    (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
     (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
     (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)) (lo hi : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) : Prop :=
@@ -130,15 +128,17 @@ def NativeTerminalFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f
       ∀ δ : ℝ, 0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)), IsOpen J → base ∈ J →
         ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
           ((z.normalized (fundedTorusAxis n),z.normalizedShift),m) ∈ J ∧
-          NativeFourierCandidate D 35 f₀ t b g ρ sf θ sw d ds lo hi C code z m ∧
+          NativeFourierCandidate (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
+            (pos := pos) (Nmin := Nmin) (code := code) D 35 f₀ t b g ρ sf θ sw d ds lo hi C z m ∧
           NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code ∧
           TerminalMixedWindow D raw z m ρ sf θ d ds b g lo hi δ C code seed r ∧
           let held := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw
           plateauInitialBound pos D.name D.reserve D.atlas b held ∧
           RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
 
+include g in
 theorem NativeMainlineFiber.terminal (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ)
-    (rank : ∀ a∈Metric.closedBall (0 : Param) r, ∀ i x, 3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
+    (rank : ∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r, ∀ i x, 3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
     (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ) (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
     (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
     (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
@@ -150,9 +150,9 @@ theorem NativeMainlineFiber.terminal (seed : UnitReferenceSeed (E := CriticalEmb
   intro G base
   refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,?_⟩
   intro δ hδ J hJ hbase
-  obtain ⟨z,m,hm,cand,paid,initial,prefix⟩ := choose δ hδ J hJ hbase
+  obtain ⟨z,m,hm,cand,paid,initial,prefixPass⟩ := choose δ hδ J hJ hbase
   exact ⟨z,m,hm,cand,paid,NativeMainlineWindow.terminal D z m ρ sf θ d ds b g lo hi δ C code seed r rank
-    35 f₀ t sw base K O η sites cand paid,initial,prefix⟩
+    35 f₀ t sw base K O η sites cand paid,initial,prefixPass⟩
 
 /-- A normal ball is chosen on the given horizontal immersion before
 the raw tuple, cutoff program, receiver code, and later integer are read.
@@ -160,7 +160,8 @@ Every terminal conclusion is on that same tuple. -/
 theorem exists_native_terminal (hn : nativeBasicRankThreshold≤n)
     (f : M → ReferenceAmbient n) (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (hiF : ∀ x, Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
-    (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) (lo hi : ℝ) (hl : 0<lo) :
     let hd : Module.finrank ℝ (CriticalEmbedding.E n)=n := by simp [CriticalEmbedding.E]
     ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ r : ℝ, 0<r ∧
@@ -194,3 +195,4 @@ theorem exists_native_terminal (hn : nativeBasicRankThreshold≤n)
 #print axioms exists_native_terminal
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+
