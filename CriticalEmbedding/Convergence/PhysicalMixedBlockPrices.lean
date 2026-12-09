@@ -22,21 +22,21 @@ open scoped BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Endpoint Installation Correction.Phase1 Smoothing
 
-variable {κ ι J S F M : Type*} {n q : ℕ} [DecidableEq κ]
+variable {κ «ι» J S F M : Type*} {n q : ℕ} [DecidableEq κ]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
-  [Fintype ι] [T2Space M] [Fintype J] [DecidableEq J]
+  [Fintype «ι»] [T2Space M] [Fintype J] [DecidableEq J]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
-local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Site" => MixedPhysicalSite κ «ι» n M
 
 /-- Physical carrier buffers, independent of every late native origin
 and of the spatial normalization of that same physical chart. -/
-structure MixedPriceGeometry (A : BufferedScalarAtlas ι n M) where
-  window : ι → Set M
+structure MixedPriceGeometry (A : BufferedScalarAtlas «ι» n M) where
+  window : «ι» → Set M
   closed : ∀ b, IsClosed (window b)
   inside : ∀ b, window b ⊆ (A.chart b).source
 
@@ -45,19 +45,19 @@ variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (Str
 
 /-- This expression contains no operation, incoming map or amplitude.
 The factors are the same ones used by the actual mixed-weight theorem. -/
-def earlyMixedPrice (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
+def earlyMixedPrice (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
     (R : MixedInverseRates) (c : MixedStageRates) (m depth degree : ℕ) (primaryRate : ℝ) : ℝ × ℝ :=
   let T := A.integerPacketTransitionCost P.window P.closed P.inside m
-  let f := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+  let f := mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
   let C := (c.cut:ℝ)*(1+2*primaryRate)^degree*c.seed
   (c.meanMovement+mixedMovementPrice T c.determinant f.2 m depth*C,
     c.meanError+mixedLastPrice T f.1 c.determinant f.2 m depth*C)
 
-theorem earlyMixedPrice_nonneg (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
+theorem earlyMixedPrice_nonneg (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
     (R : MixedInverseRates) (c : MixedStageRates) (m depth degree : ℕ) {p : ℝ} (hp : 0 ≤ p) :
     0 ≤ (earlyMixedPrice (κ := κ) (q := q) j β basis A P R c m depth degree p).1 ∧
     0 ≤ (earlyMixedPrice (κ := κ) (q := q) j β basis A P R c m depth degree p).2 := by
-  have inverse := mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+  have inverse := mixedUnitFees_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
   have hC := zero_le_one.trans inverse.1
   have hK := inverse.2.1
   have hT : 0 ≤ A.integerPacketTransitionCost P.window P.closed P.inside m :=
@@ -68,13 +68,13 @@ theorem earlyMixedPrice_nonneg (A : BufferedScalarAtlas ι n M) (P : MixedPriceG
 
 /-- Equality of the actual physical buffers suffices. Proofs of their
 closedness and inclusion do not add any late dependence to the price. -/
-theorem mixedSite_transition_eq_early (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
+theorem mixedSite_transition_eq_early (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
     (L : Site) (atlas : L.atlas = A) (window : L.window = P.window) (m : ℕ) :
     L.transition m = A.integerPacketTransitionCost P.window P.closed P.inside m := by
   unfold MixedPhysicalSite.transition
   simp only [atlas,window]
 
-theorem mixedChainPrices_eq_early (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
+theorem mixedChainPrices_eq_early (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
     (L : Site) (atlas : L.atlas = A) (window : L.window = P.window)
     (R : MixedInverseRates) (c : MixedStageRates) (m depth degree : ℕ) (p : ℝ) :
     mixedChainPrices (q := q) j β basis L R c m depth degree p =
@@ -82,13 +82,13 @@ theorem mixedChainPrices_eq_early (A : BufferedScalarAtlas ι n M) (P : MixedPri
   unfold mixedChainPrices earlyMixedPrice
   rw [mixedSite_transition_eq_early A P L atlas window m]
 
-def earlyMixedWeightPrices (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
+def earlyMixedWeightPrices (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
     (m depth : ℕ) (R : Fin 3 → MixedInverseRates) (rates : Fin 3 → MixedStageRates)
     (p : ℝ) (i : Fin 3) : ℝ × ℝ :=
   earlyMixedPrice (κ := κ) (q := q) j β basis A P (R i) (rates i)
     (quarticFeedbackBase m depth i) depth (i.val+2) p
 
-def earlyMixedTotals (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
+def earlyMixedTotals (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
     (m depth : ℕ) (R : Fin 3 → MixedInverseRates) (rates : Fin 3 → MixedStageRates)
     (p primaryMovement primaryError : ℝ) : ℝ × ℝ :=
   let fees := earlyMixedWeightPrices (κ := κ) (q := q) j β basis A P m depth R rates p
@@ -96,7 +96,7 @@ def earlyMixedTotals (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
 
 /-- Finite sums are taken over the three weight prices, not the active
 word set. The latter remains a late geometric output of the operation. -/
-theorem earlyMixedTotals_spec (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
+theorem earlyMixedTotals_spec (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
     (m depth : ℕ) (R : Fin 3 → MixedInverseRates) (rates : Fin 3 → MixedStageRates)
     {p : ℝ} (hp : 0 ≤ p) (primaryMovement primaryError : ℝ) :
     let fees := earlyMixedWeightPrices (κ := κ) (q := q) j β basis A P m depth R rates p
@@ -124,15 +124,15 @@ fixed before this cap. Increasing a determinant price to one plus its
 value also covers the harmless case of a zero formal price. -/
 def earlyMixedStageCap (r m depth : ℕ) (R : MixedInverseRates) (c : MixedStageRates) : ℝ :=
   physicalFeedbackEntryCap r (1+(c.determinant:ℝ))
-    (mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth).1
+    (mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth).1
 
 theorem earlyMixedStageCap_spec (r m depth : ℕ) (R : MixedInverseRates) (c : MixedStageRates) :
-    let cap := earlyMixedStageCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m depth R c
-    let inverse := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth
+    let cap := earlyMixedStageCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m depth R c
+    let inverse := mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth
     0 < cap ∧ cap < 1 ∧ ∀ h : ℝ, 0 < h → h ≤ cap → physicalFeedbackGain r ≤ c.gap →
       inverse.1*((c.determinant:ℝ)*h^c.gap) ≤ 1 := by
   intro cap inverse
-  have coeff := (mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m depth).1
+  have coeff := (mixedUnitFees_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m depth).1
   have bound := physicalFeedbackEntryCap_spec (r := r) (by positivity : 0 < 1+(c.determinant:ℝ)) coeff
   refine ⟨bound.1,bound.2.1,?_⟩
   intro h hh small gap
@@ -144,21 +144,21 @@ theorem earlyMixedStageCap_spec (r m depth : ℕ) (R : MixedInverseRates) (c : M
 
 def earlyMixedAmplitudeCap (r m depth : ℕ) (R : Fin 3 → MixedInverseRates)
     (rates : Fin 3 → MixedStageRates) : ℝ :=
-  let cap := fun i : Fin 3 ↦ earlyMixedStageCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis
+  let cap := fun i : Fin 3 ↦ earlyMixedStageCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis
     r (quarticFeedbackBase m depth i) depth (R i) (rates i)
   min (cap 0) (min (cap 1) (cap 2))
 
 theorem earlyMixedAmplitudeCap_spec (r m depth : ℕ) (R : Fin 3 → MixedInverseRates)
     (rates : Fin 3 → MixedStageRates) :
-    let cap := earlyMixedAmplitudeCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m depth R rates
+    let cap := earlyMixedAmplitudeCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m depth R rates
     0 < cap ∧ cap < 1 ∧ ∀ i : Fin 3, ∀ h : ℝ, 0 < h → h ≤ cap →
       physicalFeedbackGain r ≤ (rates i).gap →
-      (mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i)
+      (mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis (R i)
         (quarticFeedbackBase m depth i) depth).1*((rates i).determinant*h^(rates i).gap) ≤ 1 := by
   intro cap
-  let each := fun i : Fin 3 ↦ earlyMixedStageCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis
+  let each := fun i : Fin 3 ↦ earlyMixedStageCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis
     r (quarticFeedbackBase m depth i) depth (R i) (rates i)
-  have paid (i : Fin 3) := earlyMixedStageCap_spec (κ := κ) (ι := ι) (q := q) (M := M)
+  have paid (i : Fin 3) := earlyMixedStageCap_spec (κ := κ) («ι» := «ι») (q := q) (M := M)
     j β basis r (quarticFeedbackBase m depth i) depth (R i) (rates i)
   have below (i : Fin 3) : cap ≤ each i := by
     change min (each 0) (min (each 1) (each 2)) ≤ each i
@@ -177,16 +177,16 @@ theorem earlyMixedAmplitudeCap_with_initial (r m depth : ℕ) (R : Fin 3 → Mix
     (rates : Fin 3 → MixedStageRates) {initial : ℝ} (positive : 0 < initial) :
     ∃ cap : ℝ, 0 < cap ∧ cap ≤ initial ∧ cap < 1 ∧ ∀ i : Fin 3, ∀ h : ℝ,
       0 < h → h ≤ cap → physicalFeedbackGain r ≤ (rates i).gap →
-      (mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i)
+      (mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis (R i)
         (quarticFeedbackBase m depth i) depth).1*((rates i).determinant*h^(rates i).gap) ≤ 1 := by
-  let paid := earlyMixedAmplitudeCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m depth R rates
-  let a := earlyMixedAmplitudeCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m depth R rates
+  let paid := earlyMixedAmplitudeCap_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m depth R rates
+  let a := earlyMixedAmplitudeCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m depth R rates
   exact ⟨min initial a,lt_min positive paid.1,min_le_left _ _,(min_le_right _ _).trans_lt paid.2.1,
     fun i h hh bound gap ↦ paid.2.2 i h hh (bound.trans (min_le_right _ _)) gap⟩
 
 /-- Buy the complete block before its late physical site exists. Its
 source order is the quartic cascade order, not the one-word order. -/
-theorem exists_early_mixedBlock (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
+theorem exists_early_mixedBlock (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
     (r depth : ℕ) (R : Fin 3 → MixedInverseRates) (rates : Fin 3 → MixedStageRates)
     {p : ℝ} (hp : 0 ≤ p) (primaryMovement primaryError : ℝ) :
     let m := Checks.outputGrade (blockExponent (r+1))
@@ -200,15 +200,15 @@ theorem exists_early_mixedBlock (A : BufferedScalarAtlas ι n M) (P : MixedPrice
           (quarticFeedbackBase m depth i) depth (i.val+2) p
           fee.1 ≤ K ∧ fee.2 ≤ E) ∧
         (L.amplitude ≤ cap → ∀ i : Fin 3, physicalFeedbackGain r ≤ (rates i).gap →
-          (mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i)
+          (mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis (R i)
             (quarticFeedbackBase m depth i) depth).1*((rates i).determinant*L.amplitude^(rates i).gap) ≤ 1) := by
   intro m
   let total := earlyMixedTotals (κ := κ) (q := q) j β basis A P m depth R rates p primaryMovement primaryError
   have totalSpec := earlyMixedTotals_spec (κ := κ) (q := q) j β basis A P m depth R rates hp primaryMovement primaryError
   have movementNonneg : 0 ≤ total.1 := totalSpec.1
   have errorNonneg : 0 ≤ total.2 := totalSpec.2.1
-  let cap := earlyMixedAmplitudeCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m depth R rates
-  have capSpec := earlyMixedAmplitudeCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m depth R rates
+  let cap := earlyMixedAmplitudeCap (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m depth R rates
+  have capSpec := earlyMixedAmplitudeCap_spec (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis r m depth R rates
   let velocity : ℝ≥0 := ⟨4*total.1,by positivity⟩
   let error : ℝ≥0 := ⟨4*total.2+2^m*(10*total.1^2),by positivity⟩
   obtain ⟨block,grade,exponent,comparison,movement,observation⟩ := exists_correctionOrder_block A r
@@ -227,25 +227,25 @@ theorem exists_early_mixedBlock (A : BufferedScalarAtlas ι n M) (P : MixedPrice
 
 /-- Both the native and physical pair use the very same smoothing
 output. This site is determined by an attained finite state. -/
-def physicalMixedSite (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
-    (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1)
+def physicalMixedSite (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
+    (c : «ι» → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1)
     (block : TransferBlock) (g : Reference.Draft.Metric n M) (Fstar : M → Y)
     (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (positive : 0 < μ) (unit : μ ≤ 1)
     (r : ℕ) (fine : ℝ) (hFine : 0 ≤ fine) (smallFine : 2*fine ≤ blockExponent r/4096)
     (p : PhysicalIterationState (n := n) (M := M))
-    (phase : ι → κ → X → ℝ) (wavelength : ι → κ → ℝ) : Site := by
+    (phase : «ι» → κ → X → ℝ) (wavelength : «ι» → κ → ℝ) : Site := by
   let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
   let σ := (s:ℝ)*μ
-  let D := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+  let «D» := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair block.grade (p.width*p.amplitude^block.ε)
-    atlas.part atlas.chart atlas.cutoff p.position D
+    atlas.part atlas.chart atlas.cutoff p.position «D»
   have actualSmooth : ContMDiff IM IY ∞ (installedPosition Fstar p.position σ) :=
     smooth.add (contMDiff_const_rescale _ p.smooth σ)
   have tensor := incoming_tensor_total_contMDiff g (installedPosition Fstar p.position σ)
-    actualSmooth p.positive.ne' D (originalTransferDemand_spec g _ σ p.amplitude p.positive)
+    actualSmooth p.positive.ne' «D» (originalTransferDemand_spec g _ σ p.amplitude p.positive)
   have paired := smoothedCorrectionPair_spec block.grade (p.width*p.amplitude^block.ε)
     atlas.part atlas.chart atlas.maximal atlas.subordinate atlas.cutoff (fun a ↦ (atlas.regular a).1)
-    (fun a ↦ (atlas.regular a).2.1) (fun a ↦ (atlas.regular a).2.2) p.position p.smooth D tensor
+    (fun a ↦ (atlas.regular a).2.1) (fun a ↦ (atlas.regular a).2.2) p.position p.smooth «D» tensor
   exact {
     atlas := A
     window := P.window
@@ -271,13 +271,13 @@ def physicalMixedSite (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A
 
 /-- Any actual family bought at this site solves the original finite
 packet problem, without changing the map, demand or physical multiplier. -/
-theorem physicalQuarticPacketSolve_of_mixedSite (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
-    (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1)
+theorem physicalQuarticPacketSolve_of_mixedSite (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
+    (c : «ι» → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1)
     (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M) (Fstar : M → Y)
     (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (positive : 0 < μ) (unit : μ ≤ 1)
     (r : ℕ) (fine : ℝ) (hFine : 0 ≤ fine) (smallFine : 2*fine ≤ blockExponent r/4096)
     (p : PhysicalIterationState (n := n) (M := M))
-    (phase : ι → κ → X → ℝ) (wavelength : ι → κ → ℝ) :
+    (phase : «ι» → κ → X → ℝ) (wavelength : «ι» → κ → ℝ) :
     let L := physicalMixedSite A P c s hs (blocks r) g Fstar smooth μ positive unit r fine hFine smallFine p phase wavelength
     (∃ Q : QuarticPacketFamily n M, ∀ b z, z ∈ L.obs b →
       Nonempty (QuarticPacketPrices Q L.demand L.reference (L.chart b) z (blocks r) (blocks (r+1)).grade
@@ -288,14 +288,14 @@ theorem physicalQuarticPacketSolve_of_mixedSite (A : BufferedScalarAtlas ι n M)
 
 /-- The correction consumed by the global continuation is the finite
 displacement of the family just supplied at this actual source site. -/
-theorem physicalCorrection_of_mixedSite (A : BufferedScalarAtlas ι n M) (P : MixedPriceGeometry A)
-    (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1)
+theorem physicalCorrection_of_mixedSite (A : BufferedScalarAtlas «ι» n M) (P : MixedPriceGeometry A)
+    (c : «ι» → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1)
     (blocks : ℕ → TransferBlock) (g : Reference.Draft.Metric n M) (Fstar : M → Y)
     (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (positive : 0 < μ) (unit : μ ≤ 1)
     (r : ℕ) (fine : ℝ) (hFine : 0 ≤ fine) (smallFine : 2*fine ≤ blockExponent r/4096)
     (order : (blocks r).grade ≤ (blocks (r+1)).grade)
     (p : PhysicalIterationState (n := n) (M := M))
-    (phase : ι → κ → X → ℝ) (wavelength : ι → κ → ℝ) :
+    (phase : «ι» → κ → X → ℝ) (wavelength : «ι» → κ → ℝ) :
     let L := physicalMixedSite A P c s hs (blocks r) g Fstar smooth μ positive unit r fine hFine smallFine p phase wavelength
     (∃ Q : QuarticPacketFamily n M, ∀ b z, z ∈ L.obs b →
       Nonempty (QuarticPacketPrices Q L.demand L.reference (L.chart b) z (blocks r) (blocks (r+1)).grade
