@@ -1,3 +1,4 @@
+import CriticalEmbedding.Endpoint.FeedbackSourceEndpoint
 import CriticalEmbedding.Endpoint.PulseWaveformSource
 import CriticalEmbedding.Installation.TerminalShapeBudget
 
@@ -457,13 +458,22 @@ def UniformInstalledWaveform (A : BufferedScalarAtlas ι n M) (b : ℕ → Trans
     F D slope (A.chart j) (c j) z s, w.window.eOld ≤ δ ∧ w.window.t ≤ δ ∧
     TerminalShapeReadingAt w.frame w.shape C shapeTol gainPrice gainTol (modelLevel:=PUnit.{u+1})
 
+/-- Source data already obtained on the performed path at the common amplitude. -/
+structure PerformedWaveformSource (A : BufferedScalarAtlas ι n M) (F P : ℕ → M → V)
+    (count J : ℕ) (s : Scale) (μ h : ℝ) : Prop where
+  amplitude_pos : 0 < μ
+  amplitude_le_one : μ ≤ 1
+  initial_smooth : ContMDiff IM IV ∞ (F 0)
+  increment_smooth : ∀ i < count, ContMDiff IM IV ∞ (P i)
+  initial_jets : NativeSourcePositiveJets A (F 0) μ h (J+1) s
+
 /-- Select the strength, histories, cutoff, H6 prices and backward ratios,
 then fill in the ordinary weights, pulse energy and all strength ratios.
 Only after this selection are the common amplitude and initial geometric
 radius used. The earlier metric inputs are material-priced local stage
 errors and their H6 recurrence. The last input is the actually applied
 terminal chart with the immediately preceding shape and width. -/
-theorem exists_late_background_waveform_entrance (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_late_background_waveform_source (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (b : ℕ → TransferBlock) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (positive : ∀ i, 0 < analytic i)
     (R : V →L[ℝ] E aDim) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
     (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W») (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
@@ -510,7 +520,8 @@ theorem exists_late_background_waveform_entrance (g auxiliary : MetricData) (A :
             J q m C a (anchorFee l) (e m) ((r₀ : ℝ)*(∏ i, t i)) F D slope (A.chart j) (c j) z s)) →
         UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
           A b analytic ρ hρ positive g auxiliary R cb db J q m C δ shapeTol gainPrice gainTol
-          hist shapeHist p rFinal a (e m) ((r₀ : ℝ)*(∏ i, t i)) anchorFee c s hs F P D slope := by
+          hist shapeHist p rFinal a (e m) ((r₀ : ℝ)*(∏ i, t i)) anchorFee c s hs F P D slope ∧
+        PerformedWaveformSource A F P (m+1) J s (a*rFinal) h := by
   classical
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   let dist := fun x y : M ↦ (riemannianEDist IM x y).toReal
@@ -625,6 +636,7 @@ theorem exists_late_background_waveform_entrance (g auxiliary : MetricData) (A :
       fun j d r size z hz k hk hi ↦ native.horizontal.horizontal j d r size z hz k hk (hi.trans le)⟩,
       fun j d r size z hz k hk hi ↦ native.referenceJets j d r size z hz k hk (hi.trans le),
       fun j d r size z hz k hk hi ↦ native.graphJets j d r size z hz k hk (hi.trans le)⟩
+  refine ⟨?_,hμ,paidμ.trans hδ₁,raw,smooth,graph⟩
   refine ⟨PhysicalSpraySource.install_at_scale hn A b g g' analytic ρ hρ positive b₀ δgraph f fRef u debit
     Cs sprayAmplitude ηs spray (a*rFinal) hμ (paidμ.trans hδ₁) grade c s hs nativeLow F P D slope (m+1) start step split
     (fun i hi ↦ by rw [strengths i hi]; exact mul_pos ha (ratios₁ i).1) smooth tensors ?_ ?_,height,low,rows,?_⟩
@@ -642,6 +654,131 @@ theorem exists_late_background_waveform_entrance (g auxiliary : MetricData) (A :
     have old := w.previousError.trans lastError
     have sized := (w.width_ratio τ scale).le.trans small
     exact ⟨old,sized,(receipt p rFinal a hr ha paidμ l w.window w.geometry old sized).2.2 w.frame w.shape⟩
+
+/-- The waveform entrance with its original choice of strength, cutoff, radii and
+amplitude. Project the installation at the same finite path. -/
+theorem exists_late_background_waveform_entrance (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (b : ℕ → TransferBlock) (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (positive : ∀ i, 0 < analytic i)
+    (R : V →L[ℝ] E aDim) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
+    (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W») (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (S : ∀ l, FourPartEntryMaterial (W := «W») (T l) (base l)) (J q m : ℕ) (hJ : 2 ≤ J)
+    (grade : (b 0).grade ≤ (b 1).grade+1) (hfirst : (b 0).grade ≤ J) (hnext : (b 1).grade ≤ J)
+    (shapeTol gainPrice gainTol : ℝ) (hshape : 0 < shapeTol) (hgain : 0 < gainTol) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let dist := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    let h := physicalInitialAmplitude A b analytic ρ hρ
+    ∃ C : ℝ, 1 ≤ C ∧ gainPrice/C ≤ gainTol ∧
+    ∀ (hist : Labels → HistoryPrices) (shapeHist : Labels → ShapePrices), ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧
+    ∀ (pulse : Pulses → FinitePulseMaterial n) (other : ℝ), ∃ K : ℝ, 0 < K ∧ other ≤ K ∧
+    ∃ τ : ℝ, 0 < τ ∧ τ ≤ 1 ∧ τ ≤ δ ∧
+    let d := (h/4)/(((m : ℝ)+1)*(max 1 K)^m*(1+2*(m : ℝ)))
+    ∃ t : Fin m → ℝ, (∀ i, 0 < t i ∧ t i ≤ 1 ∧ t i ≤ d*(tailRatio τ t i)^2) ∧
+    let rFinal := totalRatio τ t
+    0 < rFinal ∧ ∀ (p : Labels → TerminalBackground Ord X) (anchorFee : Labels → ℝ≥0)
+      (strong : Leaves → StrongPositionMaterial n Harm Channel),
+    ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ r₀ : Scale, (r₀ : ℝ) ≤ 1 →
+    ∃ (width : Fin m → Scale) (s : Scale) (hs : (s : ℝ) ≤ 1),
+      (∀ i, (width i : ℝ) = (r₀ : ℝ)*prefixRatio t i) ∧ (s : ℝ) = (r₀ : ℝ)*rFinal ∧
+      ∀ (hn : 7 ≤ n) (g' : MetricData) (b₀ : M → E (2*n+1)) (δgraph : ℝ)
+        (f fRef u : M → E (2*n-1)) (debit : Debit) (Cs sprayAmplitude ηs : ℝ),
+      PhysicalSpraySource hn g g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs →
+      RealizedSprayNativeClass A g' debit fRef u (initialCriticalGraph hn δgraph u b₀) (a*rFinal) h (J+1) s →
+      ∀ (c : ι → X) (F P : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ) (e : ℕ → ℝ≥0),
+        F 0 = initialCriticalGraph hn δgraph u b₀ → (∀ i < m+1, slope i = a*fullTerminalRatio τ t i) →
+        (∀ i < m+1, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
+        (∀ i < m+1, ContMDiff IM IV ∞ (P i)) →
+        (∀ i < m+1, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+        (∀ x v w, (∑ i ∈ Finset.range (m+1), D i x v w) = debit x v w) →
+        Reference.Draft.heightMargins (R ∘ F 0) dist cb db →
+        (e 0 : ℝ) ≤ d*rFinal^2 → (∀ i : Fin m, (e (i.val+1) : ℝ) ≤ K*((e i.val : ℝ)+t i+slope i.val)) →
+        (∀ i : Fin m, ∀ j, ∀ z ∈ A.observationSet c s j,
+          (∃ (l : Pulses) (oldWidth : Scale), (oldWidth : ℝ) = (r₀ : ℝ)*stagePrecedingRatio t i ∧
+            Nonempty (FinitePulseChart (pulse l) J F D slope i.val (A.chart j) (c j) s (width i) oldWidth z
+              (a/(r₀ : ℝ)) (e i.val))) ∨
+          Nonempty (NativeStageMetricWindow (b 0).grade F D slope i.val (A.chart j) (c j) s (width i) z
+            (other*((e i.val : ℝ)+t i+slope i.val))) ∧
+          StrongPositionObservation strong J (F i.val) (F (i.val+1)) (slope i.val) (A.chart j) (c j) s z) →
+        (∀ j, ∀ z ∈ A.observationSet c s j, ∃ l, Nonempty
+          (AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) (T l) ((p l).install (base l) rFinal)
+            (terminalMaterialWithBackground (S l) (p l) rFinal) (hist l) (shapeHist l)
+            J q m C a (anchorFee l) (e m) ((r₀ : ℝ)*(∏ i, t i)) F D slope (A.chart j) (c j) z s)) →
+        UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
+          A b analytic ρ hρ positive g auxiliary R cb db J q m C δ shapeTol gainPrice gainTol
+          hist shapeHist p rFinal a (e m) ((r₀ : ℝ)*(∏ i, t i)) anchorFee c s hs F P D slope := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  obtain ⟨C,hC,gain,quote⟩ := exists_late_background_waveform_source
+    (Donor:=Donor) (Copy:=Copy) (Leaves:=Leaves) (Pulses:=Pulses) (Harm:=Harm) (Channel:=Channel)
+    g auxiliary A b analytic ρ hρ positive R cb db hcb hdb T base S J q m hJ grade hfirst hnext
+    shapeTol gainPrice gainTol hshape hgain
+  refine ⟨C,hC,gain,?_⟩
+  intro hist shapeHist
+  obtain ⟨δ,hδ,unit,chooseK⟩ := quote hist shapeHist
+  refine ⟨δ,hδ,unit,?_⟩
+  intro pulse other
+  obtain ⟨K,hK,big,τ,hτ,τunit,τsmall,chooseRatios⟩ := chooseK pulse other
+  refine ⟨K,hK,big,τ,hτ,τunit,τsmall,?_⟩
+  intro d
+  obtain ⟨t,ratios,hr,chooseAmplitude⟩ := chooseRatios
+  refine ⟨t,ratios,?_⟩
+  intro rFinal
+  refine ⟨hr,?_⟩
+  intro p anchorFee strong
+  obtain ⟨a₀,ha₀,chooseWidth⟩ := chooseAmplitude p anchorFee strong
+  refine ⟨a₀,ha₀,?_⟩
+  intro a ha small r₀ unit₀
+  obtain ⟨width,s,hs,own,terminal,install⟩ := chooseWidth a ha small r₀ unit₀
+  refine ⟨width,s,hs,own,terminal,?_⟩
+  intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+    start strengths step smooth tensors split height init recur preterm last
+  exact (install hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+    start strengths step smooth tensors split height init recur preterm last).1
+
+open Correction.Phase1
+
+/-- Pass the installation and its source directly to the feedback schedule.
+The chosen history supplies the same terminal map, physical amplitude,
+chart centres and scale to the recorded series and its finite solves. -/
+theorem feedback_source_of_uniform_waveform
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {orders : ℕ → ℕ} {initial β : ℕ → ℝ}
+    {g auxiliary : MetricData} {R : V →L[ℝ] E aDim} {cb db ρ : ℝ} {hρ : 0 < ρ}
+    {reserve L α firstCap metricCap LW αW radius : ℝ} {K fee : ℕ → Fin 4 → ℝ≥0}
+    (useSeries : WaveformRecordedEvaluator A B g auxiliary R (cb/2) (db/2) reserve K fee)
+    (within : ρ ≤ reserve) (quoteSource : FeedbackFiniteSourceQuote A B orders g L α firstCap ρ hρ)
+    (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) LW αW radius)
+    (withinRadius : ρ ≤ radius) (positive : ∀ r, 0 < initial r) (capped : ∀ r, initial r ≤ metricCap)
+    (firstSmall : initial 0 ≤ firstCap) (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
+    {J q m : ℕ} (order : orders 0 ≤ J) {C δ shapeTol gainPrice gainTol rFinal a err oldWidth : ℝ}
+    {hist : Labels → HistoryPrices} {shapeHist : Labels → ShapePrices} {p : Labels → TerminalBackground Ord X}
+    {anchorFee : Labels → ℝ≥0} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {F P : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ}
+    (performed : UniformInstalledWaveform (Donor:=Donor) (Copy:=Copy) (T:=T) (base:=base) (S:=S)
+      A B.block (finiteExitCap A B initial ρ hρ) ρ hρ
+      (fun r ↦ (finiteExitCap_spec A B c s hs initial positive ρ hρ r).1)
+      g auxiliary R cb db J q m C δ shapeTol gainPrice gainTol hist shapeHist p rFinal a err oldWidth
+      anchorFee c s hs F P D slope ∧
+      PerformedWaveformSource A F P (m+1) J s (a*rFinal) (installedQuarticAmplitude A B initial ρ hρ)) :
+    FeedbackSourcePreparation A B orders g (F (m+1)) (a*rFinal) c s hs K fee initial β positive ρ hρ L α := by
+  obtain ⟨⟨terminal,height,low,rows,_⟩,source⟩ := performed
+  have step (i : ℕ) (hi : i < m+1) : F (i+1) = F i + ((s : ℝ)*slope i) • P i := by
+    obtain ⟨I,_,_,differences,applied,_⟩ := height
+    have difference := applied i hi
+    rw [differences] at difference
+    exact (sub_eq_iff_eq_add.mp difference).trans (add_comm _ _)
+  have smooth := installed_maps_smooth F P (m+1) s slope source.initial_smooth source.increment_smooth
+    step (m+1) le_rfl
+  have entered := waveform_weight_entrance_of_terminal metric guard withinRadius positive capped
+    (F (m+1)) smooth (a*rFinal) source.amplitude_pos source.amplitude_le_one c s hs
+    (fun r ↦ (finiteExitCap_spec A B c s hs initial positive ρ hρ r).1) terminal low
+  have seed := installedQuarticAmplitude_spec A B initial positive ρ hρ
+  have weight := Real.rpow_le_one seed.1.le seed.2.1.le (B.block 0).ε_pos.le
+  apply feedback_source_preparation_of_installation useSeries within quoteSource positive firstSmall hβ₀ hβ
+    F P (m+1) slope c s hs (a*rFinal) source.amplitude_pos source.amplitude_le_one source.initial_smooth
+    source.increment_smooth step height entered low
+  · intro j d r hr z hz k hk hk'
+    exact source.initial_jets j d r hr z hz k hk (hk'.trans (Nat.add_le_add_right order 1))
+  · intro i hi j z hz k _ hk
+    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (Real.rpow_nonneg seed.1.le _) weight)).trans
+      (rows i hi j z hz k (hk.trans order))
 
 end Output
 end CriticalEmbedding.Endpoint
