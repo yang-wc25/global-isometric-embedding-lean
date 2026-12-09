@@ -322,10 +322,10 @@ section Waveform
 variable [CompactSpace M] [T2Space M]
 variable {Ord Res Ax Mode Site Reg Donor Copy Labels Harm Channel Leaves Pulses : Type*}
   [Fintype Reg] [Fintype Donor] [Fintype Copy] [Fintype Labels] [Fintype Leaves] [Fintype Pulses]
-variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
-  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-variable {T : Labels → TerminalFourierData Reg Res Mode X W}
-  {base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X}
+variable {W : CriticalEmbedding.E n → Type*} [∀ x : CriticalEmbedding.E n, NormedAddCommGroup (W x)]
+  [∀ x : CriticalEmbedding.E n, InnerProductSpace ℝ (W x)] [∀ x : CriticalEmbedding.E n, CompleteSpace (W x)]
+variable {T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) W}
+  {base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site (CriticalEmbedding.E n)}
   {S : ∀ l, FourPartEntryMaterial (T l) (base l)}
 
 /-- Consume the actual late-ratio entrance directly. The analytic
