@@ -250,8 +250,9 @@ theorem _root_.CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_material_inst
 section SampledPureReturn
 
 open Module MeasureTheory Metric Filter IsManifold GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
-  CriticalEmbedding.NewBatch09 Endpoint.GaussianPrimary Endpoint.PrimaryGaussianTransport
+  CriticalEmbedding.NewBatch09 CriticalEmbedding.Phase1 Correction.IntegerCarriers Endpoint.GaussianPrimary Endpoint.PrimaryGaussianTransport
 open scoped BigOperators Classical
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 150000
 
@@ -454,6 +455,246 @@ theorem _root_.CriticalEmbedding.Endpoint.sampled_primary_double_ordinary_return
     simpa only [mul_add] using add_le_add plus minus
 
 #print axioms CriticalEmbedding.Endpoint.sampled_primary_double_ordinary_return
+
+/-- At a common material point the transported projected test belongs to the
+owner's stressed kernel. Its difference from the owner projection is the raw
+right inverse applied to the variation of the frozen-center row. -/
+private theorem projection_difference_of_kernel_transport
+    {S Q : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup Q] [InnerProductSpace ℝ Q] [FiniteDimensional ℝ Q]
+    (h h₁ : S ≃L[ℝ] StrongDual ℝ S) (B B₀ B₁ : S →L[ℝ] Q) (T : S →L[ℝ] S)
+    (positive : ∀ v : S, v ≠ 0 → 0 < h v v) (onto : Function.Surjective B)
+    (transport : ∀ v ∈ B.ker, T v ∈ B₁.ker) (q : B₀.ker) :
+    let P := metricKernelProjection h B
+    let P₁ := metricKernelProjection h₁ B₁
+    let inv := metricRowRightInverse h B
+    T (P q.val) - P₁ (T q.val) = -P₁ (T (inv ((B-B₀) q.val))) ∧
+      ‖T (P q.val) - P₁ (T q.val)‖ ≤
+        ‖P₁‖*‖T‖*‖inv‖*‖B-B₀‖*‖q.val‖ := by
+  intro P P₁ inv
+  have belongs := transport (P q.val) (metricKernelProjection_mem h positive B onto q.val)
+  have fixed : P₁ (T (P q.val)) = T (P q.val) := metricKernelProjection_of_mem h₁ B₁ _ belongs
+  have delta : (B-B₀) q.val = B q.val := by
+    rw [ContinuousLinearMap.sub_apply,show B₀ q.val = 0 from q.property,sub_zero]
+  have back : P q.val = q.val-inv (B q.val) := rfl
+  have exactError : T (P q.val)-P₁ (T q.val) = -P₁ (T (inv ((B-B₀) q.val))) := by
+    calc
+      _ = P₁ (T (P q.val))-P₁ (T q.val) := by rw [fixed]
+      _ = _ := by rw [back,map_sub,map_sub,delta]; abel
+  refine ⟨exactError,?_⟩
+  rw [exactError,norm_neg]
+  calc
+    _ ≤ ‖P₁‖*‖T (inv ((B-B₀) q.val))‖ := P₁.le_opNorm _
+    _ ≤ ‖P₁‖*(‖T‖*(‖inv‖*(‖B-B₀‖*‖q.val‖))) := by
+      apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+      exact (T.le_opNorm _).trans (mul_le_mul_of_nonneg_left
+        ((inv.le_opNorm _).trans (mul_le_mul_of_nonneg_left ((B-B₀).le_opNorm _) (norm_nonneg _))) (norm_nonneg _))
+    _ = _ := by ring
+
+private theorem normal_room_projection_germ
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {map₀ : M → Y} (reg : ContMDiff IM 𝓘(ℝ,Y) ∞ map₀) {σ : ℝ}
+    {ob own : OpenPartialHomeomorph M X} (hob : ob ∈ maximalAtlas IM ∞ M) (hown : own ∈ maximalAtlas IM ∞ M)
+    (B : NormalMeanChart S q map₀ ob σ) (C : NormalMeanChart S q map₀ own σ)
+    (h : X → S ≃L[ℝ] StrongDual ℝ S) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ z ∈ B.domain, ∀ a : S, a ≠ 0 → 0 < h z a a)
+    (dim : finrank ℝ Y = finrank ℝ X + finrank ℝ (CriticalEmbedding.E q))
+    (imm : ∀ x ∈ B.domain, Function.Injective (fderiv ℝ (map₀ ∘ (ob.symm : X → M)) x)) :
+    let back := (own : M → X) ∘ (ob.symm : X → M)
+    let T := fun x ↦ meanObserverStressMap B.stress C.stress (fderiv ℝ back x)
+    let P := fun x ↦ metricKernelProjection (h x) (B.row x)
+    let P₁ := fun x ↦ metricKernelProjection met (C.row (back x))
+    let inv := fun x ↦ metricRowRightInverse (h x) (B.row x)
+    ∀ z ∈ B.domain, ob.symm z ∈ own.source → back z ∈ C.domain → ∀ c (v : (B.row c).ker),
+      let error := fun x ↦ T x (P x v.val)-P₁ x (T x v.val)
+      (error =ᶠ[𝓝 z] fun x ↦ -P₁ x (T x (inv x ((B.row x-B.row c) v.val)))) ∧
+        ‖error z‖ ≤ ‖P₁ z‖*‖T z‖*‖inv z‖*‖B.row z-B.row c‖*‖v.val‖ := by
+  intro back T P P₁ inv z hz overlap reached c v error
+  have localError (y : X) (hy : y ∈ B.domain) (ho : ob.symm y ∈ own.source) (hc : back y ∈ C.domain) :=
+    projection_difference_of_kernel_transport (h y) met (B.row y) (B.row c) (C.row (back y)) (T y)
+      (positive y hy) (B.onto y hy)
+      (fun u hu ↦ ((material_normal_row_kernel_at_common_point map₀ reg σ ob own hob hown
+        B C y hy ho hc dim (imm y hy)).2.2 u).mp hu) v
+  have window : ob.target ∩ (ob.symm : X → M) ⁻¹' own.source ∈ 𝓝 z :=
+    (ob.isOpen_inter_preimage_symm own.open_source).mem_nhds ⟨B.inside hz,overlap⟩
+  have smoothBack := maximalTransition_contDiffOn hown hob
+  have inRoom : back ⁻¹' C.domain ∈ 𝓝 z :=
+    (smoothBack.continuousOn.continuousAt window).preimage_mem_nhds (C.openDomain.mem_nhds reached)
+  refine ⟨?_,(localError z hz overlap reached).2⟩
+  filter_upwards [B.openDomain.mem_nhds hz,window,inRoom] with y hy ho hc
+  exact (localError y hy ho.2 hc).1
+
+/-- The ordinary test at a charged room and the selected raw word may use
+different charts, frames and stress metrics. Their exact discrepancy on a
+common observation neighborhood only sees the raw row's spatial variation.
+All geometry on the observing side comes from the same raw word. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_room_raw_projection_germ
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F ι J : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι] [Fintype J] [DecidableEq J]
+    {site : MixedPhysicalSite Key ι n M} {owner : M → ι} {tensor : S ≃ₗ[ℝ] SymmetricSquare X}
+    {met : S ≃L[ℝ] StrongDual ℝ S} {H : ι → Type*}
+    {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)} {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)}
+    {r : ℝ} (R : ∀ x : M, OriginalSpatialSiteRoom (h:=q) site (owner x) tensor met (law (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R) (i : ↥E₀.labels)
+    (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
+    (D : MixedIntegerWord Key ι S F n q) (N : ℕ) (P₀ P₁ R₀ V₀ R_B F₀ E₀' cG G₀ : ℝ)
+    (raw : D.Raw tensor β basis (site.chart D.source) site.G site.slope site.amplitude P₀ P₁ R₀ V₀ R_B F₀ E₀' cG G₀ N)
+    (dim : finrank ℝ Y = finrank ℝ X + finrank ℝ (CriticalEmbedding.E q)) :
+    let ob := site.chart D.source
+    let own := site.chart (owner i.val)
+    let C := E₀.collarEquation R i
+    let back := (own : M → X) ∘ (ob.symm : X → M)
+    let transport := fun x ↦ meanObserverStressMap tensor tensor (fderiv ℝ back x)
+    let rawProj := fun x ↦ metricKernelProjection (D.H x) (D.B x)
+    let ownProj := fun x ↦ metricKernelProjection met ((R i.val).normal.row (back x))
+    let inv := fun x ↦ metricRowRightInverse (D.H x) (D.B x)
+    ∀ z ∈ D.domain, ob.symm z ∈ own.source → back z ∈ C.domain → ∀ v : (D.B D.center).ker,
+      let error := fun x ↦ transport x (rawProj x v.val)-ownProj x (transport x v.val)
+      (error =ᶠ[𝓝 z] fun x ↦ -ownProj x (transport x (inv x ((D.B x-D.B D.center) v.val)))) ∧
+        ‖error z‖ ≤ ‖ownProj z‖*‖transport z‖*‖inv z‖*‖D.B z-D.B D.center‖*‖v.val‖ := by
+  intro ob own C back transport rawProj ownProj inv z hz overlap reached v error
+  have hob : ob ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart _) (site.center _) site.scale
+  have hown : own ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart _) (site.center _) site.scale
+  have reg : ContMDiff IM 𝓘(ℝ,Y) ∞ site.G :=
+    (show ContDiff ℝ ∞ (fun v : Y ↦ (site.scale:ℝ)⁻¹ • v) from
+      contDiff_id.const_smul _).contMDiff.comp site.smooth
+  have physical := (reg.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hob)).contDiffOn
+  have rows : ContDiffOn ℝ ∞ D.B D.domain := by
+    apply (physicalMaterialShapeRow_smooth tensor site.slope (site.G ∘ (ob.symm : X → M))
+      D.frame D.strength raw.rowSmooth).congr
+    intro y hy
+    exact PhysicalRowReading.eq_material (j:=tensor) (μ:=site.slope) (G:=site.G ∘ (ob.symm : X → M))
+      (frame:=D.frame) (strength:=D.strength) (B:=D.B) (raw.shape y hy)
+      (physical.contDiffAt (ob.open_target.mem_nhds (raw.inChart hy)))
+  let actual : NormalMeanChart S q site.G ob site.slope :=
+    { domain := D.domain, openDomain := raw.openDomain, inside := raw.inChart,
+      support := ∅, compact := isCompact_empty, buffered := empty_subset _,
+      stress := tensor, metric := fun _ ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv,
+      row := D.B, frame := fun x ↦ (D.frame x).comp (D.strength x), forcing := 0,
+      metricSmooth := contDiffOn_const, rowSmooth := rows, frameSmooth := raw.frameSmooth.clm_comp raw.strengthSmooth,
+      forcingSmooth := contDiffOn_const, positive := fun _ _ _ hn ↦ real_inner_self_pos.mpr hn,
+      onto := raw.surj, vanishes := fun _ _ _ ↦ rfl, normal := raw.normal, shape := raw.shape }
+  have sameStress : C.stress = tensor := (R i.val).tensor_eq
+  have localError := normal_room_projection_germ reg hob hown actual C D.H met raw.positive dim
+    raw.immersion z hz overlap reached D.center v
+  simpa only [actual,sameStress] using localError
+
+#print axioms CriticalEmbedding.Endpoint.charged_room_raw_projection_germ
+
+/-- The physical column budget counts every row derivative on the same
+segment. Converting the coordinate readings to the material operator uses
+only the stress identification and the Euclidean coordinate equivalence. -/
+private theorem physical_row_variation_from_columns
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (μ : ℝ) (G : X → Y)
+    (frame : X → CriticalEmbedding.E q →L[ℝ] Y) (strength : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q)
+    {Ω Z : Set X} (op : IsOpen Ω) {ell Δ cG G₀ R₀ R_B F₀ E₁ : ℝ} {N : ℕ}
+    (geo : PhysicalSourceRowGeometry tensor μ G frame strength Ω Z ell Δ N cG G₀ R₀ R_B F₀ E₁)
+    (positive : 0 < ell) (first : 1 ≤ N) {K : Set X} (convex : Convex ℝ K)
+    (interior : K ⊆ Ω) (priced : K ⊆ Z) {c z : X} (hc : c ∈ K) (hz : z ∈ K) :
+    let row := physicalMaterialShapeRow tensor μ G frame strength
+    let coord := (EuclideanSpace.equiv (Fin q) ℝ).symm.toContinuousLinearMap
+    ‖row z-row c‖ ≤ ‖coord‖*‖integerFeedbackStressRead tensor‖*(R₀*Δ/ell)*‖z-c‖ := by
+  intro row coord
+  let read := integerFeedbackStressRead tensor
+  let col := fun k : Fin q ↦ normalizedNormalShapeRow μ G (physicalShapeColumns frame strength k)
+  have total (y : X) (hy : y ∈ K) :
+      (∑ k : Fin q, ell*‖fderiv ℝ (col k) y‖) ≤ R₀*Δ := by
+    simpa only [col,pow_one,norm_iteratedFDeriv_one] using geo.rows 1 le_rfl first y (priced hy)
+  have nn : 0 ≤ R₀*Δ :=
+    (Finset.sum_nonneg (fun k _ ↦ mul_nonneg positive.le (norm_nonneg (fderiv ℝ (col k) z)))).trans (total z hz)
+  have rateNN : 0 ≤ R₀*Δ/ell := div_nonneg nn positive.le
+  have varies (k : Fin q) : ‖col k z-col k c‖ ≤ (R₀*Δ/ell)*‖z-c‖ := by
+    apply convex.norm_image_sub_le_of_norm_fderiv_le _ _ hc hz
+    · intro y hy
+      exact ((geo.components k).contDiffAt (op.mem_nhds (interior hy))).differentiableAt (by simp)
+    · intro y hy
+      apply (le_div_iff₀ positive).2
+      rw [mul_comm]
+      exact (Finset.single_le_sum (fun k _ ↦ mul_nonneg positive.le (norm_nonneg (fderiv ℝ (col k) y)))
+        (Finset.mem_univ k)).trans (total y hy)
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  intro v
+  let tab := fun x : X ↦ fun k : Fin q ↦ read (col k x) v
+  have coords : ‖tab z-tab c‖ ≤ ‖read‖*((R₀*Δ/ell)*‖z-c‖)*‖v‖ := by
+    apply (pi_norm_le_iff_of_nonneg (by positivity)).2
+    intro k
+    change ‖read (col k z) v-read (col k c) v‖ ≤ _
+    rw [←ContinuousLinearMap.sub_apply,←map_sub]
+    exact ((read (col k z-col k c)).le_opNorm v).trans
+      (mul_le_mul_of_nonneg_right ((read.le_opNorm _).trans
+        (mul_le_mul_of_nonneg_left (varies k) (norm_nonneg _))) (norm_nonneg _))
+  change ‖coord (tab z)-coord (tab c)‖ ≤ _
+  rw [←map_sub]
+  calc
+    _ ≤ ‖coord‖*‖tab z-tab c‖ := coord.le_opNorm _
+    _ ≤ ‖coord‖*(‖read‖*((R₀*Δ/ell)*‖z-c‖)*‖v‖) := mul_le_mul_of_nonneg_left coords (norm_nonneg _)
+    _ = _ := by dsimp only [read]; ring
+
+/-- Before selecting any determinant or solving a word, the actual divided
+normal geometry of the observing cell already transports the same tests to a
+charged owner. The price of the discrepancy keeps the row difference explicit. -/
+theorem _root_.CriticalEmbedding.Endpoint.charged_room_carrier_projection_germ
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {ι : Type*} [Fintype ι] {site : MixedPhysicalSite Key ι n M} {owner : M → ι}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {H : ι → Type*}
+    {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)} {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)}
+    {r : ℝ} (R : ∀ x : M, OriginalSpatialSiteRoom (h:=q) site (owner x) tensor met (law (owner x)) (body (owner x)) r x)
+    (E₀ : ReachedGaussianPartition R) (i : ↥E₀.labels) (o : ι)
+    (frame : X → CriticalEmbedding.E q →L[ℝ] Y) (strength : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q)
+    {Ω Z : Set X} (openΩ : IsOpen Ω) (inside : Ω ⊆ (site.chart o).target)
+    {ell Δ cG G₀ R₀ R_B F₀ E₁ : ℝ} {N : ℕ}
+    (geo : PhysicalSourceRowGeometry tensor site.slope (site.G ∘ ((site.chart o).symm : X → M)) frame strength
+      Ω Z ell Δ N cG G₀ R₀ R_B F₀ E₁)
+    (dim : finrank ℝ Y = finrank ℝ X + finrank ℝ (CriticalEmbedding.E q)) :
+    let ob := site.chart o
+    let own := site.chart (owner i.val)
+    let C := E₀.collarEquation R i
+    let row := physicalMaterialShapeRow tensor site.slope (site.G ∘ (ob.symm : X → M)) frame strength
+    let back := (own : M → X) ∘ (ob.symm : X → M)
+    let transport := fun x ↦ meanObserverStressMap tensor tensor (fderiv ℝ back x)
+    let proj := fun x ↦ metricKernelProjection met (row x)
+    let ownProj := fun x ↦ metricKernelProjection met ((R i.val).normal.row (back x))
+    let inv := fun x ↦ metricRowRightInverse met (row x)
+    ∀ z ∈ Ω, ob.symm z ∈ own.source → back z ∈ C.domain → ∀ c (v : (row c).ker),
+      let error := fun x ↦ transport x (proj x v.val)-ownProj x (transport x v.val)
+      (error =ᶠ[𝓝 z] fun x ↦ -ownProj x (transport x (inv x ((row x-row c) v.val)))) ∧
+        ‖error z‖ ≤ ‖ownProj z‖*‖transport z‖*‖inv z‖*‖row z-row c‖*‖v.val‖ ∧
+        ∀ (hell : 0 < ell) (first : 1 ≤ N) (K : Set X), Convex ℝ K → K ⊆ Ω → K ⊆ Z → c ∈ K → z ∈ K →
+          ‖error z‖ ≤ ‖ownProj z‖*‖transport z‖*‖inv z‖*
+            (‖(EuclideanSpace.equiv (Fin q) ℝ).symm.toContinuousLinearMap‖*
+              ‖integerFeedbackStressRead tensor‖*(R₀*Δ/ell)*‖z-c‖)*‖v.val‖ := by
+  intro ob own C row back transport proj ownProj inv z hz overlap reached c v error
+  have hob : ob ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart _) (site.center _) site.scale
+  have hown : own ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart _) (site.center _) site.scale
+  have reg : ContMDiff IM 𝓘(ℝ,Y) ∞ site.G :=
+    (show ContDiff ℝ ∞ (fun a : Y ↦ (site.scale:ℝ)⁻¹ • a) from
+      contDiff_id.const_smul _).contMDiff.comp site.smooth
+  let actual : NormalMeanChart S q site.G ob site.slope :=
+    { domain := Ω, openDomain := openΩ, inside := inside, support := ∅, compact := isCompact_empty,
+      buffered := empty_subset _, stress := tensor, metric := fun _ ↦ met, row := row,
+      frame := fun x ↦ (frame x).comp (strength x), forcing := 0, metricSmooth := contDiffOn_const,
+      rowSmooth := geo.rowSmooth, frameSmooth := geo.frameSmooth.clm_comp geo.strengthSmooth, forcingSmooth := contDiffOn_const,
+      positive := fun _ _ a ha ↦ by simpa only [(R i.val).metric_eq] using (R i.val).normal.positive _ (R i.val).inside a ha,
+      onto := geo.onto, vanishes := fun _ _ _ ↦ rfl, normal := geo.normal, shape := geo.reading }
+  have sameStress : C.stress = tensor := (R i.val).tensor_eq
+  have result := normal_room_projection_germ reg hob hown actual C (fun _ ↦ met) met actual.positive dim
+    geo.immersion z hz overlap reached c v
+  refine ⟨by simpa only [actual,sameStress] using result.1,?_,?_⟩
+  · simpa only [actual,sameStress] using result.2
+  · intro hell first K convex interior priced hc hzK
+    have drift := physical_row_variation_from_columns tensor site.slope (site.G ∘ (ob.symm : X → M))
+      frame strength openΩ geo hell first convex interior priced hc hzK
+    have original : ‖error z‖ ≤ ‖ownProj z‖*‖transport z‖*‖inv z‖*‖row z-row c‖*‖v.val‖ := by
+      simpa only [actual,sameStress] using result.2
+    exact original.trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left drift (by positivity)) (norm_nonneg _))
+
+#print axioms CriticalEmbedding.Endpoint.charged_room_carrier_projection_germ
 
 end SampledPureReturn
 

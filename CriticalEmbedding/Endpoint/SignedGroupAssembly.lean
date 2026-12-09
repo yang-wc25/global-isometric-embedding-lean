@@ -552,15 +552,52 @@ private theorem InstalledPencilRows.normalizedGroupWitness_of_steps [Fintype I] 
     96 (installedGroupCount n) step (C.toLinearMap.comp a.groupHeldSource) (a.groupNormal hC)
     (fun u _ w t ↦ a.groupNormal_on_held hC hrows u w t)
 
+section NormalizedFrameFields
+variable {a : InstalledPencilRows j C b B R} {hC : Function.Surjective C}
+  {q : C.ker} {s : ℝ} {sheet : Set Cov} {β : I → Cov} {mask : I → ℝ}
+  (data : a.normalizedGroupWitness hC q s sheet β mask)
+
+private def normalizedMarks :
+    Fin (installedGroupCount n) → SignedGroupMark W₀ C₀ (a.groupKernel q) s sheet β mask 96 :=
+  Classical.choose data
+
+private def normalizedFrames :
+    Fin (installedGroupCount n) → (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 → ℝ) :=
+  Classical.choose (Classical.choose_spec data).2
+
+private theorem normalizedMarks_left :
+    LinearIndependent ℝ (fun i : Fin (installedGroupCount n) × Fin 96 ↦
+      a.groupKernel.symm (((normalizedMarks data) i.1).leftVector i.2)) :=
+  group_independent_after_equiv a.groupKernel.symm
+    (fun i : Fin (installedGroupCount n) × Fin 96 ↦ ((normalizedMarks data) i.1).leftVector i.2)
+    (Classical.choose_spec data).1
+
+private theorem normalizedFrames_orthonormal (g : Fin (installedGroupCount n)) :
+    Orthonormal ℝ (a.groupNormal hC ((normalizedMarks data) g).u ∘
+      reframe ((normalizedMarks data) g).rightPair (normalizedFrames data g)) :=
+  (Classical.choose_spec (Classical.choose_spec data).2).1 g
+
+private theorem normalizedFrames_weak :
+    LinearIndependent ℝ (fun i : Fin (installedGroupCount n) × Fin 2 ↦
+      weakReading W₀ C₀ (a.group_surjective hC) ((normalizedMarks data) i.1).u
+        (reframe ((normalizedMarks data) i.1).rightPair (normalizedFrames data i.1) i.2)) :=
+  (Classical.choose_spec (Classical.choose_spec data).2).2.1
+
+private theorem normalizedFrames_cubic (g : Fin (installedGroupCount n)) :
+    span ℝ (Set.range (fun i ↦ mask i • markedCubicColumn
+      (fun k ↦ physicalStressBilinear j C (a.groupKernel.symm (((normalizedMarks data) g).leftVector k)))
+      (fun ν ↦ (reframe ((normalizedMarks data) g).rightPair (normalizedFrames data g) ν).val) (β i))) = ⊤ :=
+  installed_reframed_cubic a q s sheet β mask (normalizedMarks data g) (normalizedFrames data g)
+    ((Classical.choose_spec (Classical.choose_spec data).2).2.2 g)
+
+end NormalizedFrameFields
+
 private theorem InstalledPencilRows.frames_of_normalizedGroupWitness (a : InstalledPencilRows j C b B R)
     (hC : Function.Surjective C) (q : C.ker) (s : ℝ) (sheet : Set Cov) (β : I → Cov) (mask : I → ℝ)
-    (data : a.normalizedGroupWitness hC q s sheet β mask) : Nonempty (InstalledGroupFrames a hC q s sheet β mask) := by
-  obtain ⟨v,independent,A,normal,weak,cubic⟩ := data
-  let left := fun i : Fin (installedGroupCount n) × Fin 96 ↦ (v i.1).leftVector i.2
-  have transported := group_independent_after_equiv a.groupKernel.symm left independent
-  exact ⟨InstalledGroupFrames.mk (a := a) (hC := hC) (q := q) (s := s) (sheet := sheet)
-    (β := β) (mask := mask) v transported A normal weak
-    (fun g ↦ installed_reframed_cubic a q s sheet β mask (v g) (A g) (cubic g))⟩
+    (data : a.normalizedGroupWitness hC q s sheet β mask) : Nonempty (InstalledGroupFrames a hC q s sheet β mask) :=
+  ⟨InstalledGroupFrames.mk (a := a) (hC := hC) (q := q) (s := s) (sheet := sheet) (β := β) (mask := mask)
+    (normalizedMarks data) (normalizedMarks_left data) (normalizedFrames data) (normalizedFrames_orthonormal data)
+    (normalizedFrames_weak data) (normalizedFrames_cubic data)⟩
 
 theorem InstalledPencilRows.frames_of_steps [Fintype I] (a : InstalledPencilRows j C b B R)
     (hC : Function.Surjective C) (hrows : a.heldTensorEntries)
