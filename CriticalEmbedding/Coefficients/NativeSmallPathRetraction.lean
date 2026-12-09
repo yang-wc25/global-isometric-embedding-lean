@@ -591,6 +591,107 @@ theorem bare_of_path_section (radius : OldLine n → M × ℝ → ℝ) (rad : �
     rw [indexedOperator_apply] at hQ
     simpa [angularPolynomialValue,compressPoly] using hQ
 
+/-- A continuous admissible section for the elected endpoint supplies the bare
+coefficient family to be smoothed. One such family works for every requested
+accuracy, with bounded solves on the same original held kernels. -/
+theorem smooth_small_endpoint_of_path_section
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (ord : lo≤hi) (radius : OldLine n → M × ℝ → ℝ)
+    (rad : ∀ i, ContMDiff ((𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)) 𝓘(ℝ,ℝ) ∞ (radius i))
+    (positive : ∀ i (y : Slo), 0<radius i (y.1,y.2.val))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
+    (paid : ∀ k : PaidMark n M lo hi, Surjective (originalIntegerHeld (I := IM) (M := M) (n := n)
+      (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε k))
+    (h : Slo → Variables (OldLine n) EC (e.samples → G →L[ℝ] Amb)) (cont : Continuous h)
+    (section' : ∀ y : Slo,
+      (materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
+        (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f)
+        (seed := seed) (e := e) («λ₀» := e.threshold) (fun i (w : Slo) => radius i (w.1,w.2.val)) positive y).Admissible
+        (Good e.fourier y) (h y)) :
+    ∃ A : Slo → Arr, SmallEndpoint.Bare (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+      (code := code) D raw z m ρ sf θ d ds ε δ C f radius A ∧
+      ∀ η : ℝ, 0<η → ∃ (O : Set (M × ℝ)) (B : M × ℝ → Arr) (L : ℝ),
+        IsOpen O ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ O ∧ 0<L ∧
+        ContMDiffOn ((𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)) 𝓘(ℝ,Arr) ∞ B O ∧
+        (∀ y∈O, ∀ i, (∀ v, energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+        (∀ y : Slo, ‖B (y.1,y.2.val)-A y‖<η ∧ allFourRankThree (B (y.1,y.2.val))) ∧
+        (∀ (k : PaidMark n M lo hi) (v : Nrm k.1), ∃ t : G, ‖t‖≤L*‖v‖ ∧
+          ∃ Q : (originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+            (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε k).ker,
+          (Q : Old k.1)=heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+            (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g k (ProbeRetraction.original D k.1 t) ∧
+          Wk (B (k.1,k.2.2.val)) k Q=v) := by
+  let restricted (i : OldLine n) (y : Slo) := radius i (y.1,y.2.val)
+  have restricted_cont (i : OldLine n) : Continuous (restricted i) :=
+    (rad i).continuous.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  obtain ⟨A,hA⟩ := bare_of_path_section (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
+    (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (seed := seed) (e := e) («λ₀» := e.threshold) (R := restricted)
+    (hR := positive) radius restricted_cont (fun _ _ => rfl) href imm h cont section'
+  refine ⟨A,hA,?_⟩
+  intro η hη
+  exact SmallEndpoint.smooth_small_endpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+    (code := code) b D raw z m ρ sf θ d ds ε δ C g f radius A ord hA href imm rad (fun y i => positive i y)
+    hf hflag hsite hinner hs paid hη
+
+/-- Elect a smooth measuring solution and its polynomial endpoint before the
+radius and path section are given. Each admissible continuous section then
+supplies a single bare family and its smooth approximations at all accuracies. -/
+theorem choose_smooth_small_endpoint_of_path_section
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (hn : 11≤n) (ord : lo≤hi)
+    (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hcut : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (full : NativeMainlineWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) (upper : ℝ) (hu : 0<upper) :
+    ∃ ε∈Ioo 0 upper, ∃ κ : ℝ, 0<κ ∧
+      NativeMainlineGeometry (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      ∃ endpoint : GlobalPolynomialEndpoint.UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (f := f) (code := code) b D raw z sf ds seed m ρ θ d δ C ε,
+        let good := materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+          (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C endpoint.fourier
+        let held := originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+        let proj := heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
+        ∀ (radius : OldLine n → M × ℝ → ℝ)
+          (rad : ∀ i, ContMDiff ((𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)) 𝓘(ℝ,ℝ) ∞ (radius i))
+          (positive : ∀ i (y : Slo), 0<radius i (y.1,y.2.val))
+          (h : Slo → Variables (OldLine n) EC (endpoint.samples → G →L[ℝ] Amb)),
+          Continuous h → (∀ y : Slo,
+            (materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
+              (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f)
+              (seed := seed) (e := endpoint) («λ₀» := endpoint.threshold)
+              (fun i (w : Slo) => radius i (w.1,w.2.val)) positive y).Admissible (good y) (h y)) →
+          ∃ A : Slo → Arr, SmallEndpoint.Bare (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+            (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds ε δ C f radius A ∧
+            ∀ η : ℝ, 0<η → ∃ (O : Set (M × ℝ)) (B : M × ℝ → Arr) (L : ℝ),
+              IsOpen O ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ O ∧ 0<L ∧
+              ContMDiffOn ((𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)) 𝓘(ℝ,Arr) ∞ B O ∧
+              (∀ y∈O, ∀ i, (∀ v, energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+              (∀ y : Slo, ‖B (y.1,y.2.val)-A y‖<η ∧ allFourRankThree (B (y.1,y.2.val))) ∧
+              (∀ (k : PaidMark n M lo hi) (v : Nrm k.1), ∃ t : G, ‖t‖≤L*‖v‖ ∧ ∃ Q : (held k).ker,
+                (Q : Old k.1)=proj k (ProbeRetraction.original D k.1 t) ∧
+                (weak D raw z m ρ sf θ d ds ε δ C code f) (B (k.1,k.2.2.val)) k Q=v) := by
+  obtain ⟨ε,hε,κ,hκ,geometry,mixed,kernel,hs,paid,⟨endpoint⟩⟩ :=
+    GlobalPolynomialEndpoint.choose_mixed_uniform_endpoint_with_smooth_solution
+      b D raw z sf ds seed m ρ θ d δ C code g hn hf hflag hsite hcut href imm full upper hu
+  refine ⟨ε,hε,κ,hκ,geometry,mixed,kernel,endpoint,?_⟩
+  intro good held proj radius rad positive h cont admissible
+  exact smooth_small_endpoint_of_path_section (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
+    (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (seed := seed) (e := endpoint) g ord radius rad positive href imm
+    hf hflag hsite hcut hs paid h cont admissible
+
 end Material
 
 #print axioms Endpoint.fiberEquiv
@@ -598,6 +699,8 @@ end Material
 #print axioms materialPathEquiv
 #print axioms choose_material_path_equivalences
 #print axioms bare_of_path_section
+#print axioms smooth_small_endpoint_of_path_section
+#print axioms choose_smooth_small_endpoint_of_path_section
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 

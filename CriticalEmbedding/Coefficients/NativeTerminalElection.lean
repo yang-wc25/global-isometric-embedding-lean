@@ -238,6 +238,73 @@ theorem exists_native_terminal (hn : nativeBasicRankThreshold≤n)
   intro region hreg
   exact NativeMainlineFiber.terminal D _ g lo hi C seed r rank Nmin _ t old bank w region (full region hreg)
 
+/-- At the elected terminal candidate, all original marked rank tests hold at
+the same coupling as the terminal fields and the mixed kernel frames. The
+normal ball and the Gram floor are fixed before the upper bound is specified. -/
+theorem NativeTerminalFiber.choose_terminal
+    {D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos}
+    {seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f} {r : ℝ} {Nmin : Fin 2 → ℕ}
+    {f₀ : D.Inputs → M → ℝ} {t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ}
+    {b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)}
+    {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
+    {old : Set (OldLine n → M → ℝ)} {bank : Set (Fin 2 → M → ℝ)}
+    {w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n)}
+    {region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)} {lo hi : ℝ}
+    {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
+    (fiber : NativeTerminalFiber D seed r Nmin f₀ t b g old bank w region lo hi C) :
+    let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
+    let base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n) := ((w,fun _ => 1),initialMasterChoices n)
+    ∃ ρ ∈ old, ∃ sf ∈ old, ∃ θ ∈ bank, ∃ sw ∈ bank,
+      MaterialFlagProgram (I := Iₘ) (pointShift base.1.2) (originalFields (characterPhysicalFields w (fun j => raw (.inl j)))) ρ sf ∧
+      NestedBankTubes (intrinsicBankLoss (I := Iₘ) pos raw) (fun _ => univ) θ sw ∧
+      rewrittenRowsGood (I := Iₘ) (rewrittenList pos D.name raw ρ θ base) D.name (fun a => tsupport (sw a)) ∧
+      ∃ K O d ds η, InstalledRewrittenSites (I := Iₘ) pos D.name raw base ρ sf θ sw K O d ds η ∧
+      ClosedCopyPrograms D.name K d ds ∧ ∃ code ∈ region,
+        DetectsScalarRows Iₘ (rewrittenList pos D.name raw ρ θ base) (fundedReceiver D.name) (Fin.last D.beforePulse)
+          (siteAmplitude upperSiteLabel d) (rowCode code) ∧
+        ∀ δ : ℝ, 0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)), IsOpen J → base∈J →
+          ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
+            ((z.normalized (fundedTorusAxis n),z.normalizedShift),m)∈J ∧
+            NativeFourierCandidate (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin) (code := code)
+              D 35 f₀ t b g ρ sf θ sw d ds lo hi C z m ∧
+            NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code ∧
+            TerminalMixedWindow D raw z m ρ sf θ d ds b g lo hi δ C code seed r ∧
+            let held := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw
+            RewrittenPrefix.plateauInitialBound pos D.name D.reserve D.atlas b held ∧
+            RewrittenPrefix.RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held ∧
+            ∃ κ : ℝ, 0<κ ∧ ∀ upper : ℝ, 0<upper → ∃ ε∈Ioo 0 upper,
+              NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε κ ∧
+              (∀ mark : PaidMark n M lo hi,
+                NativeExactHeldAt D raw z m ρ θ d ds b g δ C code ε mark ∧
+                NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+                RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark)) ∧
+              (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r,
+                TerminalFieldsAt D raw z m ρ sf θ d ds lo hi δ C code seed a ε) ∧
+              ∀ (c x : M) (hx : x∈(extChartAt Iₘ c).source) (v : Fin (n/20) → ℝ) (p : Icc lo hi),
+                let y : HeldChartMark (CriticalEmbedding.E n) (n/20) := (extChartAt Iₘ c x,v,p.val)
+                let H := nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
+                ∃ U : Set (HeldChartMark (CriticalEmbedding.E n) (n/20)), IsOpen U ∧ y∈U ∧ U⊆(extChartAt Iₘ c).target ×ˢ univ ∧
+                  ∃ frame : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n,
+                    (∀ i, ContDiffOn ℝ ∞ (frame i) U) ∧
+                    (∀ q∈U, LinearIndependent ℝ (fun i => frame i q) ∧ Submodule.span ℝ (range fun i => frame i q)=(H q).ker) ∧
+                    ∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r,
+                      MixedFrameAtParameter seed a z.oldRows x y (frameOptionalRow D raw z sf ds b c frame) := by
+  intro raw base
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,detect,election⟩ := fiber
+  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,detect,?_⟩
+  intro δ hδ J hJ hbase
+  obtain ⟨z,m,hm,cand,paid,terminal,initial,prefixPass⟩ := election δ hδ J hJ hbase
+  refine ⟨z,m,hm,cand,paid,terminal,initial,prefixPass,?_⟩
+  obtain ⟨e,κ,he,hκ,works⟩ := terminal
+  refine ⟨κ,hκ,?_⟩
+  intro upper hu
+  obtain ⟨ε,hε,_,_,_,marks⟩ := NativeMainlineWindow.choose (I := Iₘ) (M := M) (n := n) (pos := pos)
+    (Nmin := Nmin) (code := code) D raw z m ρ sf θ d ds b g lo hi δ C paid (min upper e) (lt_min hu he)
+  obtain ⟨geometry,fields,frames⟩ := works ε ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩
+  exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,geometry,marks,fields,frames⟩
+
+#print axioms NativeTerminalFiber.choose_terminal
 #print axioms NativeMainlineWindow.terminal
 #print axioms NativeMainlineWindow.choose_terminal
 #print axioms exists_native_terminal

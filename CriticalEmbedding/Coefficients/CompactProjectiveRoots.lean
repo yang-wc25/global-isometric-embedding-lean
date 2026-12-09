@@ -248,6 +248,83 @@ theorem exists_angleUnitRepresentative (v : Ang) (l : Nrm x) (hn : l≠0) :
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr hn)]
   exact ⟨(s,⟨_,unit⟩),funext fun _ => Real.Angle.coe_toReal _,rfl⟩
 
+local notation "OriginalCompression" => originalSlowCompression (n := n) (M := M) (pos := pos)
+  (Nmin := Nmin) (code := code) seed D raw z m ρ sf θ d ds lo hi ε δ C
+
+/-- A failure of surjectivity on the original kernel gives a root in the compact
+angle box and unit normal sphere at the same parameter, point, and pulse. -/
+theorem originalSlowCompression_surjective_iff_no_unit_root
+    (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
+    (a : NormalCoefficientParameters n) :
+    (∀ ζ : Fin (n/20) → Real.Angle,Surjective (OriginalCompression a (x,ζ,pulse))) ↔
+      ∀ q : AngleUnitMarks (n/20) (Nrm x),¬Root a (angleUnitRepresentative q) := by
+  have charts (v : Ang) := fixedSlowCompression_original_iff (n := n) (M := M) (pos := pos)
+    (Nmin := Nmin) (code := code) seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse v a hf hs
+  constructor
+  · intro all q hit
+    let v : Ang := (angleUnitRepresentative q).1
+    let l : Nrm x := q.2.val
+    have onto : Surjective (Compression a v) := (charts v).mpr (all _)
+    obtain ⟨Q,hQ⟩ := onto l
+    have zero : inner ℝ l (Compression a v Q)=0 := hit Q
+    have unit : ‖l‖=1 := by simpa only [Metric.mem_sphere,dist_zero_right] using q.2.property
+    rw [hQ,real_inner_self_eq_norm_sq,unit] at zero
+    norm_num at zero
+  · intro none ζ
+    let angles (j : Fin (n/20)) : Icc (-Real.pi) Real.pi :=
+      ⟨(ζ j).toReal,(ζ j).neg_pi_lt_toReal.le,(ζ j).toReal_le_pi⟩
+    let v : Ang := fun j => (angles j).val
+    have lift : (fun j => (v j : Real.Angle))=ζ := funext fun j => Real.Angle.coe_toReal (ζ j)
+    suffices onto : Surjective (Compression a v) by
+      have h := (charts v).mp onto
+      rwa [lift] at h
+    by_contra fail
+    let L := (Compression a v).range
+    obtain ⟨y,hy⟩ : ∃ y : Nrm x,y∉L := by
+      by_contra! full
+      exact fail (fun u => full u)
+    let l := y-L.starProjection y
+    have hl : l≠0 := fun h => hy (L.starProjection_eq_self_iff.mp (sub_eq_zero.mp h).symm)
+    have orth : l∈Lᗮ := Submodule.sub_starProjection_mem_orthogonal (K := L) y
+    have hit : Root a (v,l) := fun Q => (L.mem_orthogonal' l).mp orth _ ⟨Q,rfl⟩
+    have unit : ‖l‖⁻¹•l∈Metric.sphere (0 : Nrm x) 1 := by
+      rw [Metric.mem_sphere,dist_zero_right,norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
+        inv_mul_cancel₀ (norm_ne_zero_iff.mpr hl)]
+    apply none (angles,⟨_,unit⟩)
+    exact (fixedSlowRoot.rescale_left (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse (inv_ne_zero (norm_ne_zero_iff.mpr hl))).mpr hit
+
+include g in
+/-- Elect one parameter from the prescribed positive-measure set. A common open
+neighborhood of that parameter keeps the original compression onto at every angle
+and excludes every unit root at the fixed material point and pulse. -/
+theorem elect_originalSlowCompression_root_free_neighborhood
+    (hn : 100≤n) (hinj : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (r κ : ℝ)
+    (rank : ∀ a∈Metric.closedBall (0 : Par) r,∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
+    (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
+    (P : Set (Fin k → ℝ)) (hP : 0<volume P) (hsub : ∀ p∈P,coord p∈Metric.closedBall (0 : Par) r) :
+    ∃ p∈P,∃ U : Set (NormalCoefficientParameters n),IsOpen U ∧ coord p∈U ∧ ∀ a∈U,
+      (∀ ζ : Fin (n/20) → Real.Angle,Surjective (OriginalCompression a (x,ζ,pulse))) ∧
+        ∀ q : AngleUnitMarks (n/20) (Nrm x),¬Root a (angleUnitRepresentative q) := by
+  obtain ⟨p,hp,onto⟩ := elect_originalSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (code := code) seed D raw z m ρ sf θ d ds b g lo hi ε δ C x hn hinj r κ rank frames pulse hf hs coord P hP hsub
+  have criterion (a : NormalCoefficientParameters n) := originalSlowCompression_surjective_iff_no_unit_root
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse hf hs a
+  have none := (criterion (coord p)).mp onto
+  obtain ⟨U,hU,mem,excludes⟩ := normalizedRoots_concentrate (n := n) (M := M) (pos := pos)
+    (Nmin := Nmin) (code := code) seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse κ frames
+    (coord p) ∅ isOpen_empty (fun q hit => (none q hit).elim)
+  refine ⟨p,hp,U,hU,mem,?_⟩
+  intro a ha
+  have noRoot (q : AngleUnitMarks (n/20) (Nrm x)) : ¬Root a (angleUnitRepresentative q) :=
+    fun hit => excludes a ha q hit
+  exact ⟨(criterion a).mpr noRoot,noRoot⟩
+
 /-- Compactness in every mark and every pair of marks turns local
 exclusion at the reference parameter into a common parameter neighborhood. -/
 theorem compact_mark_eventually {P Z : Type*} [TopologicalSpace P] [TopologicalSpace Z] [CompactSpace Z]
@@ -266,5 +343,7 @@ theorem compact_mark_eventually {P Z : Type*} [TopologicalSpace P] [TopologicalS
 #print axioms isClosed_fixedSlowRoot_graph
 #print axioms normalizedRoots_concentrate
 #print axioms heldRootDirection.change_representative
+#print axioms originalSlowCompression_surjective_iff_no_unit_root
+#print axioms elect_originalSlowCompression_root_free_neighborhood
 end CriticalEmbedding.Coefficients.FlagStarRows
 

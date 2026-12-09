@@ -366,6 +366,41 @@ theorem choose_mixed_uniform_endpoint (hn : 11≤n)
 
 #print axioms choose_mixed_uniform_endpoint
 
+include g in
+/-- Keep the smooth measuring solution on the same coupling as the elected
+polynomial endpoint. The original held maps are onto at every paid mark. -/
+theorem choose_mixed_uniform_endpoint_with_smooth_solution (hn : 11≤n)
+    (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hflag : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hcut : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (d i))
+    (hfRef : ContMDiff I₀ 𝓘(ℝ,Amb) ∞ f)
+    (inj : ∀ x,Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x))
+    (full : NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code) (upper : ℝ) (hu : 0<upper) :
+    ∃ ε∈Ioo 0 upper, ∃ κ : ℝ, 0<κ ∧
+      NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε κ ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε) ∧
+      (∀ mark : Marks, Surjective (originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos)
+        (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε mark)) ∧
+      Nonempty (UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi)) := by
+  have solutionWindow : ∃ a : ℝ, 0<a ∧ ∀ ε∈Ioc 0 a,
+      ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε) := by
+    obtain ⟨_,_,paid⟩ := full
+    obtain ⟨_,_,a,_,ha,_,_,_,_,_,hsolve,_⟩ := paid
+    refine ⟨a,ha,?_⟩
+    intro ε hε
+    exact (hsolve ε (by rw [abs_of_pos hε.1]; exact hε.2)).1
+  obtain ⟨a,ha,solved⟩ := solutionWindow
+  obtain ⟨ε,hε,κ,hκ,geometry,_,mixed,kernel,endpoint⟩ := choose_mixed_uniform_endpoint
+    b D raw z sf ds seed m ρ θ d δ C code g hn hf hflag hsite hcut hfRef inj full
+    (min upper a) (lt_min hu ha)
+  exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,mixed,kernel,
+    solved ε ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩,geometry.1.1,endpoint⟩
+
+#print axioms choose_mixed_uniform_endpoint_with_smooth_solution
+
 open MeasureTheory in
 include g in
 /-- One coupling and one finite polynomial endpoint work for all slow points.
