@@ -1,0 +1,70 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-t4-1-1796777020961",
+  "timestamp_utc": "2026-12-09T01:25:36Z",
+  "commit_sha": "567acafbe1e56f1fb89a9d1114a0a0b53f46568a",
+  "worker_session": "lean-t4-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 0,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas",
+    "CriticalEmbedding.Installation.TerminalSampledShape",
+    "CriticalEmbedding.Reference.CriticalSeed"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.grouped_full_packet_core_open",
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.grouped_physical_mark_at_observation",
+    "CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.exists_grouped_registered_window_with_inputs"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Installation/GroupedTerminalMarkAtlas.lean": {
+      "bytes": 81661,
+      "git_blob_sha": "6e6f2a39cba2dfd3d7e1ce9c314c3f748d3c42c4"
+    },
+    "CriticalEmbedding/Installation/TerminalSampledShape.lean": {
+      "bytes": 561989,
+      "git_blob_sha": "0aadfd991925d85ff210d174ede4b5b9e97657cb"
+    },
+    "CriticalEmbedding/Reference/CriticalSeed.lean": {
+      "bytes": 6910,
+      "git_blob_sha": "084f8617de1b8f2c59991488bc188a5de1175c8a"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Installation.GroupedTerminalMarkAtlas CriticalEmbedding.Installation.TerminalSampledShape CriticalEmbedding.Reference.CriticalSeed",
+      "exit_code": 124,
+      "duration_sec": 2500.11,
+      "output_bytes": 1962965
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 2606.16
+}
