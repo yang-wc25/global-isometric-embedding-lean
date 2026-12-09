@@ -1,0 +1,81 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796790610753",
+  "timestamp_utc": "2026-12-09T04:59:24Z",
+  "commit_sha": "d7b66635fd8d411ab77f035c74d64dd94165554b",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.charged_grid_ordinary_address",
+    "CriticalEmbedding.Endpoint.sampled_primary_double_ordinary_return",
+    "CriticalEmbedding.Convergence.fixedGaussian_sourceProjection_at_square_reserve",
+    "CriticalEmbedding.Convergence.exists_installed_collared_nativeTaylor_projection",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_material_installation",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_spatial_grid_installation",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_original_metric_atlas_schedules",
+    "CriticalEmbedding.Endpoint.spatialGrid_first_nativeTaylor_orders",
+    "CriticalEmbedding.Endpoint.UniformFeedbackPhysicalSeries.exists_prescribed_metric",
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.frames_of_steps",
+    "CriticalEmbedding.Endpoint.MaterialRankInertia.signedGroupFamilies",
+    "CriticalEmbedding.Endpoint.PerformedWaveformSource.divided_rawHessian_partition_jet",
+    "CriticalEmbedding.Convergence.exists_first_installed_projection_derivative_jet",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.spatialCollared_nativeTaylor_material_jets",
+    "CriticalEmbedding.Convergence.exists_uniformLastWave_sourceRowGeometry",
+    "CriticalEmbedding.Convergence.fixedGaussian_annular_strain_from_synthesis",
+    "CriticalEmbedding.Convergence.exists_compact_native_cut_stress_price",
+    "CriticalEmbedding.Convergence.exists_installed_collared_nativeTaylor_projections",
+    "CriticalEmbedding.Endpoint.charged_room_raw_projection_germ",
+    "CriticalEmbedding.Endpoint.charged_room_carrier_projection_germ",
+    "CriticalEmbedding.Endpoint.folded_rows_in_owner_chart",
+    "CriticalEmbedding.Endpoint.charged_folded_half_source_germ",
+    "CriticalEmbedding.Convergence.exists_funded_marked_material_lowered_taylor_jets",
+    "CriticalEmbedding.Endpoint.funded_terminal_marked_material_taylor_jets"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding.lean": {
+      "bytes": 57382,
+      "git_blob_sha": "b2e92cc2e62da5f801dfe0d0fc73e99734dafd28"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding",
+      "exit_code": 1,
+      "duration_sec": 1741.67,
+      "output_bytes": 47454611
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 57382,
+      "git_blob_sha": "b2e92cc2e62da5f801dfe0d0fc73e99734dafd28"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1797.67
+}
