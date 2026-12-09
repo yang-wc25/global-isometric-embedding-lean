@@ -1,0 +1,166 @@
+$ lake build CriticalEmbedding.Coefficients.SignedSimplexFillings
+[exit=0 duration=17.57s]
+⚠ [3271/3276] Built CriticalEmbedding.Coefficients.SingularBarycentricMesh (2.2s)
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Geometry.Convex.ConvexSpace.Barycenter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.AlgebraicTopology.SingularSet` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:55:8: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:164:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [a, he]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:284:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.blend_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:285:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.center_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:286:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.child_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:287:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.cell_diameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:288:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.small_finite_singular_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3272/3276] Built CriticalEmbedding.Coefficients.SingularSubdivisionChains (2.8s)
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean: imports `Mathlib.LinearAlgebra.Finsupp.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean: imports `Mathlib.LinearAlgebra.Finsupp.Supported` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean: imports `Mathlib.Data.Fin.Tuple.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:58:65: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:58:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:73:90: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:73:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:104:15: This simp argument is unused:
+  Fin.succ_succAbove_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [face]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:111:38: This simp argument is unused:
+  Fin.sum_univ_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [face_cone_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:351:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.boundary_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:352:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.boundary_subdivide' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:353:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.boundary_prism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:354:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.push_prism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:355:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.subdivided_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3273/3276] Built CriticalEmbedding.Coefficients.SingularSubdivisionRealization (2.7s)
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean: imports `Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:46:10: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+info: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:314:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.Realization.singular_coface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:315:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.Realization.subdivision_is_chain_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:316:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.Realization.homotopy_at_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:317:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.Realization.library_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3274/3276] Built CriticalEmbedding.Coefficients.SingularSmallChains (2.4s)
+info: CriticalEmbedding/Coefficients/SingularSmallChains.lean:286:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.SmallChains.subdivided_standard_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSmallChains.lean:287:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.SmallChains.small_at_common_depth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSmallChains.lean:288:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.SmallChains.small_cycle_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSmallChains.lean:289:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.SmallChains.small_filling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3275/3276] Built CriticalEmbedding.Coefficients.SignedCoinvariantChains (3.3s)
+warning: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean:415:0: 'CriticalEmbedding.Coefficients.SignedSingular.atom_deck_changes_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean:416:0: 'CriticalEmbedding.Coefficients.SignedSingular.boundary_squared' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean:417:0: 'CriticalEmbedding.Coefficients.SignedSingular.subdivide_is_chain_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean:418:0: 'CriticalEmbedding.Coefficients.SignedSingular.prism_at_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean:419:0: 'CriticalEmbedding.Coefficients.SignedSingular.map_prism' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean:420:0: 'CriticalEmbedding.Coefficients.SignedSingular.prism_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean:421:0: 'CriticalEmbedding.Coefficients.SignedSingular.subdivided_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean:422:0: 'CriticalEmbedding.Coefficients.SignedSingular.small_at_common_depth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean:423:0: 'CriticalEmbedding.Coefficients.SignedSingular.small_cycle_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean:424:0: 'CriticalEmbedding.Coefficients.SignedSingular.small_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3276/3276] Built CriticalEmbedding.Coefficients.SignedSimplexFillings (2.3s)
+warning: CriticalEmbedding/Coefficients/SignedSimplexFillings.lean:72:53: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/SignedSimplexFillings.lean:72:63: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/SignedSimplexFillings.lean:74:53: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/SignedSimplexFillings.lean:74:62: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/SignedSimplexFillings.lean:79:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/SignedSimplexFillings.lean:80:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: CriticalEmbedding/Coefficients/SignedSimplexFillings.lean:118:0: 'CriticalEmbedding.Coefficients.SignedSimplexFillings.simplex_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SignedSimplexFillings.lean:119:0: 'CriticalEmbedding.Coefficients.SignedSimplexFillings.lifted_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3276 jobs).
