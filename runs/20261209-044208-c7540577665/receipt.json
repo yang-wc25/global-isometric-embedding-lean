@@ -1,0 +1,121 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796791332000",
+  "timestamp_utc": "2026-12-09T04:42:43Z",
+  "commit_sha": "c3c292c02b564b2f8df3514b6203d38a2bd82638",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.MeasuredSignedGroupElection",
+    "CriticalEmbedding.SignedPencils.P03.FourPointFrameDimension",
+    "CriticalEmbedding.SignedPencils.P03.TransverseDefiniteElection",
+    "CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames",
+    "CriticalEmbedding.SignedPencils.P03.VariableCubicFrameAxes",
+    "CriticalEmbedding.SignedPencils.P03.VariableCubicWitnessJacobian",
+    "CriticalEmbedding.SignedPencils.P03.WeakRadicalStratification"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.single_stress_kernel_bound_of_double_all_dimensions",
+    "CriticalEmbedding.SignedPencils.P03.ae_supported_material_signed_patches_of_double",
+    "CriticalEmbedding.SignedPencils.P03.fourUnfrozenRows_exact_dimension",
+    "CriticalEmbedding.SignedPencils.P03.normalized_four_row_dimension",
+    "CriticalEmbedding.SignedPencils.P03.four_ordered_frames_and_right_planes_dimension",
+    "CriticalEmbedding.SignedPencils.P03.four_normalized_frames_and_right_planes_dimension",
+    "CriticalEmbedding.SignedPencils.P03.exists_definite_plane_transverse_conic_charts",
+    "CriticalEmbedding.SignedPencils.P03.exists_signed_transverse_highCorank_outside_bad",
+    "CriticalEmbedding.SignedPencils.P03.exists_unit_signed_transverse_mixedStress_highNode",
+    "CriticalEmbedding.SignedPencils.P03.euclidean_surjection_quasiMeasurePreserving",
+    "CriticalEmbedding.SignedPencils.P03.ae_nested_frame_restriction",
+    "CriticalEmbedding.SignedPencils.P03.exists_open_nested_definite_frames",
+    "CriticalEmbedding.SignedPencils.P03.exists_nested_definite_transverse_frames",
+    "CriticalEmbedding.SignedPencils.P03.smooth_constraint_kernel_basis",
+    "CriticalEmbedding.SignedPencils.P03.fourCubicAxes_dimension",
+    "CriticalEmbedding.SignedPencils.P03.fourCubicAxes_cover",
+    "CriticalEmbedding.SignedPencils.P03.movingCommonCoordinateOperator_apply",
+    "CriticalEmbedding.SignedPencils.P03.movingCommonCoordinateOperator_surjective",
+    "CriticalEmbedding.SignedPencils.P03.four_variable_cubic_kernel_frames",
+    "CriticalEmbedding.SignedPencils.P03.exists_variable_cubic_actual_spaces",
+    "CriticalEmbedding.SignedPencils.P03.fourMovingCubicEquations_smooth",
+    "CriticalEmbedding.SignedPencils.P03.fourMovingCubicEquations_derivative_rank",
+    "CriticalEmbedding.SignedPencils.P03.projectiveCubicWitnessCLM_smooth",
+    "CriticalEmbedding.SignedPencils.P03.projectiveCubicWitnessCLM_ne_zero",
+    "CriticalEmbedding.SignedPencils.P03.fourProjectiveCubicWitness_dimension",
+    "CriticalEmbedding.SignedPencils.P03.four_bad_tables_have_normalized_witnesses",
+    "CriticalEmbedding.SignedPencils.P03.moving_four_cubic_bad_row_charts",
+    "CriticalEmbedding.SignedPencils.P03.analytic_vector_zero_branches",
+    "CriticalEmbedding.SignedPencils.P03.normalized_pencil_kernel_stratum_branches",
+    "CriticalEmbedding.SignedPencils.P03.earlierRadicalBadCone_closed",
+    "CriticalEmbedding.SignedPencils.P03.earlierRight_smul_ne_zero",
+    "CriticalEmbedding.SignedPencils.P03.earlierRadicalBadCone_smul",
+    "CriticalEmbedding.SignedPencils.P03.earlierRadicalBadCone_projective_cover",
+    "CriticalEmbedding.SignedPencils.P03.exists_nested_frames_avoiding_earlier_radical"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/MeasuredSignedGroupElection.lean": {
+      "bytes": 17234,
+      "git_blob_sha": "a45ce0abf252a6cc1ce29c53585ba531895f7b1d"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FourPointFrameDimension.lean": {
+      "bytes": 16063,
+      "git_blob_sha": "f666fed4b422c064d0f4922b079ab741d77ef9fb"
+    },
+    "CriticalEmbedding/SignedPencils/P03/TransverseDefiniteElection.lean": {
+      "bytes": 9195,
+      "git_blob_sha": "e119ba6f249d2c3a68805784b18727ef82a3cf99"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NestedDefiniteFrames.lean": {
+      "bytes": 12083,
+      "git_blob_sha": "7119d91c5535671ff0d3c8ee532d621c2aeaa136"
+    },
+    "CriticalEmbedding/SignedPencils/P03/VariableCubicFrameAxes.lean": {
+      "bytes": 25705,
+      "git_blob_sha": "49d06e455473004a8c5c47c7f783928762ea0474"
+    },
+    "CriticalEmbedding/SignedPencils/P03/VariableCubicWitnessJacobian.lean": {
+      "bytes": 25832,
+      "git_blob_sha": "256c89edaefdce03ba85d8a98ef8f4d75f81cb84"
+    },
+    "CriticalEmbedding/SignedPencils/P03/WeakRadicalStratification.lean": {
+      "bytes": 13767,
+      "git_blob_sha": "a82e0ca974e1e2b1d04312087a77a3c3c0055f6b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.MeasuredSignedGroupElection CriticalEmbedding.SignedPencils.P03.FourPointFrameDimension CriticalEmbedding.SignedPencils.P03.TransverseDefiniteElection CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames CriticalEmbedding.SignedPencils.P03.VariableCubicFrameAxes CriticalEmbedding.SignedPencils.P03.VariableCubicWitnessJacobian CriticalEmbedding.SignedPencils.P03.WeakRadicalStratification",
+      "exit_code": 1,
+      "duration_sec": 18.41,
+      "output_bytes": 572893
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 67038,
+      "git_blob_sha": "370f43a584f8a173097666537e3ab4480175ae2f"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 61.65
+}
