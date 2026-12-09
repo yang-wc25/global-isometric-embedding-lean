@@ -140,7 +140,9 @@ theorem exists_guarded_quartic_physical_endpoint [CompactSpace M] [T2Space M]
       (cb/2) (db/4) installed.rawHeight installed.step installed.regular installed.derivativeBound
       installed.valueBound installed.derivativeBudget installed.valueBudget
       (show cb/2 < cb from half_lt_self raw.1) (show 2*(db/4) < db by linarith [raw.2.1])
-    simpa only [installed.installed,show cb-cb/2 = cb/2 by ring,show db-2*(db/4) = db/2 by ring] using table
+    simp only [installed.installed,show cb-cb/2 = cb/2 by ring,show db-2*(db/4) = db/2 by ring] at table
+    dsimp only [d,Function.comp_def]
+    with_unfolding_all exact table
   have budget : ‖project‖*(price*(ρ/4)) ≤ (‖project‖*price)*x := by
     rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_left ((show ρ/4 ≤ ρ by linarith).trans (allowed.trans (min_le_left ..)))
@@ -176,3 +178,4 @@ theorem exists_guarded_quartic_physical_endpoint [CompactSpace M] [T2Space M]
 
 end CriticalEmbedding.Convergence
 end
+
