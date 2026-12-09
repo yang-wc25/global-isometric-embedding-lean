@@ -48,12 +48,13 @@ private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (x : M)
-  (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ}
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ}
   (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
   (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
   (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (pulse : Icc lo hi)
 
@@ -61,8 +62,10 @@ local notation "layout" => CoupledQuint.measuring pos D.name
   (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
 local notation "base" => fun (y : M) (i : Fin (D.beforePulse+1)) =>
   restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i y
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun v : AngularPolynomial.Torus (n/20) => (Hold (x,v,pulse)).ker)
+local notation "Hold" => originalIntegerHeld (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun v : AngularPolynomial.Torus (n/20) =>
+  LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,v,pulse))))
 
 local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
 
@@ -70,13 +73,16 @@ private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 
 theorem NativeOptionalFramesOn.held_mark_frame (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε η)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε η)
     (hraw : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε))
     (p : Marks) : Nonempty (Equatorial.HeldFrameAt z.oldRows K p (2*n-1)) := by
   let hx := mem_extChartAt_source (I := Iₘ) x
   let e := originalStressFrame b x x hx
-  let H := nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε
+  let H : HeldChartMark (CriticalEmbedding.E n) (n/20) →
+      StressCoordinateModel n →L[ℝ] EuclideanSpace ℝ (Fin (D.beforePulse+1)) :=
+    nativeIntegerHeldChart (I := Iₘ) (n := n) (M := M) b x D raw z m ρ θ d ds δ C code ε
   have dim := referenceHorizontalNormal_finrank (I := Iₘ) f (by simp [CriticalEmbedding.E]) x hiRef
   let normBasis := Module.finBasisOfFinrankEq ℝ (Nrm x) dim
   obtain ⟨i,hip⟩ := Equatorial.originalProjectorChart_covers z.oldRows normBasis p
@@ -91,14 +97,16 @@ theorem NativeOptionalFramesOn.held_mark_frame (hiRef : Injective (mfderiv Iₘ 
   let valid (k : Marks) := k∈chart.target ∧ host k∈U
   have hp : valid p := ⟨hip,atP⟩
   have near : ∀ᶠ k in 𝓝 p,valid k := (chart.open_target.mem_nhds hip).and (smooth.preimage_mem_nhds (op.mem_nhds atP))
-  have eqn (k : Marks) (hk : valid k) (Q : StressCoordinateModel n) : Q∈(H (host k)).ker ↔ e Q∈K k.val.1 := by
+  have eqn (k : Marks) (hk : valid k) (Q : StressCoordinateModel n) : Q∈(H (host k)).toLinearMap.ker ↔ e Q∈K k.val.1 := by
     rw [← angle_eq k hk.1]
-    let ω := fun t => (angle k t : Real.Angle)
-    have co (j) := nativeIntegerHeldChart_original b x D raw z m ρ θ d ds δ C code ε
-      hraw hsol x hx (angle k) pulse Q j
+    let «ω» : AngularPolynomial.Torus (n/20) := fun t => (angle k t : Real.Angle)
+    have co (j : Fin (D.beforePulse+1)) :
+        H (host k) Q j = Hold (x,«ω»,pulse) (e Q) j :=
+      nativeIntegerHeldChart_original (I := Iₘ) (n := n) (M := M)
+        b x D raw z m ρ θ d ds δ C code ε hraw hsol x hx (angle k) pulse Q j
     constructor
     · intro h
-      change Hold (x,ω,pulse) (e Q)=0
+      change Hold (x,«ω»,pulse) (e Q)=0
       funext j
       exact (co j).symm.trans (congrArg (fun u : EuclideanSpace ℝ (Fin (D.beforePulse+1)) => u j)
         (show H (host k) Q=0 from h))
@@ -106,35 +114,41 @@ theorem NativeOptionalFramesOn.held_mark_frame (hiRef : Injective (mfderiv Iₘ 
       change H (host k) Q=0
       apply PiLp.ext
       intro j
-      exact (co j).trans (congrFun (show Hold (x,ω,pulse) (e Q)=0 from h) j)
+      exact (co j).trans (congrFun (show Hold (x,«ω»,pulse) (e Q)=0 from h) j)
   let frame (k : Marks) (hk : valid k) : Basis (Fin (2*n-1)) ℝ (K k.val.1) :=
-    materialBasis (H (host k)).ker (K k.val.1) e.toLinearEquiv (eqn k hk)
+    materialBasis (H (host k)).toLinearMap.ker (K k.val.1) e.toLinearEquiv (eqn k hk)
       (fun j => fr j (host k)) (ker _ hk.2).1 (ker _ hk.2).2
   let vectors (k : Marks) (j : Fin (2*n-1)) : K k.val.1 := if h : valid k then frame k h j else 0
   refine ⟨⟨vectors,frame p hp,fun _ => dif_pos hp,?_⟩⟩
   intro j
-  have co : ContinuousAt (fun k => e (fr j (host k))) p :=
-    e.continuous.continuousAt.comp (((smo j).continuousOn.continuousAt (op.mem_nhds atP)).comp smooth)
+  have col : ContinuousAt (fun k : Marks => fr j (host k)) p :=
+    ((smo j).continuousOn.continuousAt (op.mem_nhds atP)).comp smooth
+  have co : ContinuousAt (fun k : Marks => e (fr j (host k))) p :=
+    ContinuousAt.comp (f := fun k : Marks => fr j (host k)) (g := ⇑e) (x := p)
+      e.continuous.continuousAt col
   apply co.congr_of_eventuallyEq
   filter_upwards [near] with k hk
   change ((if h : valid k then frame k h j else 0 : K k.val.1) : Old x)=_
   rw [dif_pos hk]
-  exact materialBasis_apply (H (host k)).ker (K k.val.1) e.toLinearEquiv (eqn k hk) _ _ _ j
+  exact materialBasis_apply (H (host k)).toLinearMap.ker (K k.val.1) e.toLinearEquiv (eqn k hk) _ _ _ j
 
 /-- This bundle is over the complete space of marks, including all
 marks of nonregular or absent roots. Its fiber is the actual relative
 determinant system of the projective tangent and held equations. -/
 def NativeOptionalFramesOn.mark_orientation_atlas (hn : 100≤n)
     (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε η)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε η)
     (hraw : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε)) :
     IntegralOrientationCover.Atlas (ι := Marks)
       (fun p => Equatorial.markOrientation z.oldRows K (Fin (n/20+(n-1-1))) (Fin (n+1-n/20)) p) :=
   let dim := referenceHorizontalNormal_finrank (I := Iₘ) f (by simp [CriticalEmbedding.E]) x hiRef
   let bN := Module.finBasisOfFinrankEq ℝ (Nrm x) dim
-  let F := fun p => (NativeOptionalFramesOn.held_mark_frame x D raw z m ρ sf θ d ds b g lo hi ε δ C code pulse
-    hiRef η frames hraw hsol p).some
+  let F (p : Marks) : Equatorial.HeldFrameAt z.oldRows K p (2*n-1) :=
+    (NativeOptionalFramesOn.held_mark_frame (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (f := f) (lo := lo) (hi := hi) (code := code)
+      x D raw z m ρ sf θ d ds b g ε δ C pulse hiRef η frames hraw hsol p).some
   Equatorial.markOrientationAtlas z.oldRows K bN F (n+1-n/20) (by omega)
 
 #print axioms NativeOptionalFramesOn.held_mark_frame
