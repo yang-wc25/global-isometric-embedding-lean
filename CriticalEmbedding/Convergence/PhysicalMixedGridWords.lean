@@ -179,7 +179,7 @@ theorem mixedGridIndex_sum (S : Cut → Finset Row) (f : Cut → Row → ℝ) :
   classical
   calc
     _ = ∑ q : MixedGridEntries S, f q.1 q.2 := (mixedGridIndex S).sum_comp (fun q ↦ f q.1 q.2)
-    _ = _ := by rw [Fintype.sum_sigma]; simp
+    _ = _ := by rw [Fintype.sum_sigma]; simp [Finset.sum_attach]
 
 theorem mixedGridIndex_covers {n : ℕ} (P : Cut → Finset κ) (k : ℕ) (O : Cut → Set (E n))
     (f : Cut → E n → E n → E n → Coeffs)
@@ -197,8 +197,12 @@ theorem mixedGridIndex_covers {n : ℕ} (P : Cut → Finset κ) (k : ℕ) (O : C
   · intro c y hy u v m nz active
     obtain ⟨r,⟨hr,rep⟩,unique⟩ := selectedReturnWordSet_complete (support c) hy u v nz active
     let a := (mixedGridIndex S).symm ⟨c,⟨r,hr⟩⟩
-    have ca : mixedGridCell S a = c := by simp [a,mixedGridCell]
-    have la : mixedGridLabel S a = r := by simp [a,mixedGridLabel]
+    have ca : mixedGridCell S a = c := by
+      change ((mixedGridIndex S) ((mixedGridIndex S).symm ⟨c,⟨r,hr⟩⟩)).1 = c
+      rw [Equiv.apply_symm_apply]
+    have la : mixedGridLabel S a = r := by
+      change ((mixedGridIndex S) ((mixedGridIndex S).symm ⟨c,⟨r,hr⟩⟩)).2.1 = r
+      rw [Equiv.apply_symm_apply]
     refine ⟨a,⟨ca,by simpa only [la] using rep⟩,?_⟩
     intro b hb
     apply mixedGridCell_label_injective S
@@ -263,24 +267,24 @@ theorem mixedWordBody_subset_material_support (e : OpenPartialHomeomorph M X) (�
   exact nonzero.elim (fun bad ↦ bad fixed.1) (fun bad ↦ bad fixed.2)
 
 theorem mixedFoldedBody_subset_partition («D» : Word) (j : V ≃ₗ[ℝ] SymmetricSquare X) (L : Site)
-    (U B C : Weight) (i : Fin 3) (π : SmoothPartitionOfUnity Cut IM M univ) (c : Cut)
-    (mask : X → ℝ) (vanishes : ∀ y ∈ «D».domain, π c ((L.chart «D».source).symm y) = 0 → mask y = 0) :
+    (U B C : Weight) (i : Fin 3) («π» : SmoothPartitionOfUnity Cut IM M univ) (c : Cut)
+    (mask : X → ℝ) (vanishes : ∀ y ∈ «D».domain, «π» c ((L.chart «D».source).symm y) = 0 → mask y = 0) :
     let W := «D».withFoldedSource j L U B C i mask
-    W.body ⊆ (L.chart W.source).target → (L.chart W.source).symm '' W.body ⊆ tsupport (π c) := by
+    W.body ⊆ (L.chart W.source).target → (L.chart W.source).symm '' W.body ⊆ tsupport («π» c) := by
   intro W inside
-  apply mixedWordBody_subset_material_support (L.chart W.source) W (π c) inside
+  apply mixedWordBody_subset_material_support (L.chart W.source) W («π» c) inside
   intro y hy zero
   have killed := vanishes y hy zero
   simp [W,MixedIntegerWord.withFoldedSource,quarticFoldedSourceRows,killed]
 
 theorem mixedGrid_active_cuts {N : ℕ} [DecidableEq Cut] (chart : «ι» → OpenPartialHomeomorph M X)
-    (W : Fin N → Word) (cut : Fin N → Cut) (π : SmoothPartitionOfUnity Cut IM M univ)
-    (carried : ∀ a, (chart (W a).source).symm '' (W a).body ⊆ tsupport (π (cut a))) (b : «ι») (z : X) :
+    (W : Fin N → Word) (cut : Fin N → Cut) («π» : SmoothPartitionOfUnity Cut IM M univ)
+    (carried : ∀ a, (chart (W a).source).symm '' (W a).body ⊆ tsupport («π» (cut a))) (b : «ι») (z : X) :
     (activeIntegerPacketModes chart (fun a ↦ (W a).source) (fun a ↦ (W a).body) b z).image cut ⊆
-      π.fintsupport ((chart b).symm z) := by
+      «π».fintsupport ((chart b).symm z) := by
   intro c hc
   obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hc
-  exact (π.mem_fintsupport_iff _ _).mpr (carried a (Finset.mem_filter.mp ha).2)
+  exact («π».mem_fintsupport_iff _ _).mpr (carried a (Finset.mem_filter.mp ha).2)
 
 /-- The physical grid pays the possible cutoff multiplicity without
 counting all the words allocated on the grid. No dependence on the
@@ -288,20 +292,20 @@ native spacing or on the number of surviving signed frequencies arises. -/
 theorem mixedGrid_cutCount_of_partition {P : Type*} [Fintype P] [DecidableEq P] {N : ℕ}
     (base : P → OpenPartialHomeomorph M X) (window : P → Set M) (origin : P → X)
     (spacing : {a : ℝ // 0 < a}) (I : Finset (P × (Fin n → ℤ)))
-    (π : SmoothPartitionOfUnity I IM M univ)
-    (subordinate : π.IsSubordinate (fun a ↦ nativeGridWindow (base a.val.1) (window a.val.1) (origin a.val.1) spacing a.val.2))
+    («π» : SmoothPartitionOfUnity I IM M univ)
+    (subordinate : «π».IsSubordinate (fun a ↦ nativeGridWindow (base a.val.1) (window a.val.1) (origin a.val.1) spacing a.val.2))
     (L : Site) (j : V ≃ₗ[ℝ] SymmetricSquare X) (U B C : Weight) (i : Fin 3)
     (cells : Fin N → Word) (cut : Fin N → I) (mask : Fin N → X → ℝ)
-    (vanishes : ∀ a y, y ∈ (cells a).domain → π (cut a) ((L.chart (cells a).source).symm y) = 0 → mask a y = 0) :
+    (vanishes : ∀ a y, y ∈ (cells a).domain → «π» (cut a) ((L.chart (cells a).source).symm y) = 0 → mask a y = 0) :
     let W := fun a ↦ (cells a).withFoldedSource j L U B C i (mask a)
     (∀ a, (W a).body ⊆ (L.chart (W a).source).target) →
     ∀ b z, (((activeIntegerPacketModes L.chart (fun a ↦ (W a).source) (fun a ↦ (W a).body) b z).image cut).card:ℝ) ≤
       (Fintype.card P:ℝ)*2^n := by
   classical
   intro W inside b z
-  exact_mod_cast (Finset.card_le_card (mixedGrid_active_cuts L.chart W cut π
-    (fun a ↦ mixedFoldedBody_subset_partition (cells a) j L U B C i π (cut a) (mask a) (vanishes a) (inside a)) b z)).trans
-      (nativeGrid_partition_overlap base window origin spacing I π subordinate _)
+  exact_mod_cast (Finset.card_le_card (mixedGrid_active_cuts L.chart W cut «π»
+    (fun a ↦ mixedFoldedBody_subset_partition (cells a) j L U B C i «π» (cut a) (mask a) (vanishes a) (inside a)) b z)).trans
+      (nativeGrid_partition_overlap base window origin spacing I «π» subordinate _)
 
 end Geometry
 
@@ -349,12 +353,12 @@ actual partition of unity and the material chart of each selected word.
 Its zero coefficient is the unique mean term at this observation. -/
 theorem mixedGrid_physical_fourier_sum (site : Site) (phase : κ → M → ℝ) (wavelength : κ → ℝ)
     (U B C : Weight) (i : Fin 3) (origin : Cut → «ι») (P : Cut → Finset κ) (O : Cut → Set X)
-    (π : SmoothPartitionOfUnity Cut IM M univ) :
+    («π» : SmoothPartitionOfUnity Cut IM M univ) :
     let L := site.withMaterialPhases phase wavelength
     let f := fun c ↦ L.forcing U B C i (origin c)
     let S := fun c ↦ selectedReturnWordSet (P c) (i.val+2) (O c) (f c)
     (∀ c y, y ∈ O c → ∀ u v, IntegerTableOn (P c) (i.val+2) (f c u v y)) →
-    (∀ c x, π c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ O c) →
+    (∀ c x, «π» c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ O c) →
     ∀ (b : «ι») (z u v : X), z ∈ (L.chart b).target →
     let x := (L.chart b).symm z
     let center := fun c ↦ L.chart (origin c) x
@@ -365,34 +369,34 @@ theorem mixedGrid_physical_fourier_sum (site : Site) (phase : κ → M → ℝ) 
       ∑ a : Fin (Fintype.card (MixedGridEntries S)),
         let c := mixedGridCell S a
         let m := mixedGridLabel S a
-        π c x*(materialIntegerPhase m (L.phase (origin c)) (L.wavelength (origin c)) (center c)*
+        «π» c x*(materialIntegerPhase m (L.phase (origin c)) (L.wavelength (origin c)) (center c)*
           foldedIntegerSource (f c (J c u) (J c v) (center c)) m).re := by
   classical
   intro L f S support hit b z u v hz x center J table θ
   let angles := fun c ↦ materialIntegerAngle (L.phase (origin c)) (L.wavelength (origin c)) (center c)
   let rows := fun c ↦ f c (J c u) (J c v) (center c)
-  have total : ∑ c, π c x = 1 := by
-    simpa only [finsum_eq_sum_of_fintype] using π.sum_eq_one (Set.mem_univ x)
-  have compare (c : Cut) (paid : π c x ≠ 0) : table = rows c ∧ θ = angles c := by
+  have total : ∑ c, «π» c x = 1 := by
+    simpa only [finsum_eq_sum_of_fintype] using «π».sum_eq_one (Set.mem_univ x)
+  have compare (c : Cut) (paid : «π» c x ≠ 0) : table = rows c ∧ θ = angles c := by
     have inside := (hit c x paid).1
     exact ⟨L.forcing_chart_transition U B C i b (origin c) z u v hz inside
       (U.materialAgreement_of_pullback site phase wavelength hz inside)
       (fun _ ↦ B.materialAgreement_of_pullback site phase wavelength hz inside)
       (fun _ ↦ C.materialAgreement_of_pullback site phase wavelength hz inside),
       materialAngle_same site phase wavelength b (origin c) z inside⟩
-  have purchase := mixedGridIndex_fourier_sum P (i.val+2) O f support (fun c ↦ π c x) angles center (fun c ↦ J c u)
+  have purchase := mixedGridIndex_fourier_sum P (i.val+2) O f support (fun c ↦ «π» c x) angles center (fun c ↦ J c u)
     (fun c ↦ J c v) (fun c paid ↦ (hit c x paid).2)
-  have value : (∑ c, π c x*trigRealize (angles c) (rows c)) = trigRealize θ table := by
+  have value : (∑ c, «π» c x*trigRealize (angles c) (rows c)) = trigRealize θ table := by
     calc
-      _ = ∑ c, π c x*trigRealize θ table := Finset.sum_congr rfl (fun c _ ↦ by
-        by_cases paid : π c x = 0
+      _ = ∑ c, «π» c x*trigRealize θ table := Finset.sum_congr rfl (fun c _ ↦ by
+        by_cases paid : «π» c x = 0
         · simp only [paid,zero_mul]
         · rw [(compare c paid).1,(compare c paid).2])
       _ = _ := by rw [← Finset.sum_mul,total,one_mul]
-  have zero : (∑ c, π c x*(rows c).1 0) = table.1 0 := by
+  have zero : (∑ c, «π» c x*(rows c).1 0) = table.1 0 := by
     calc
-      _ = ∑ c, π c x*table.1 0 := Finset.sum_congr rfl (fun c _ ↦ by
-        by_cases paid : π c x = 0
+      _ = ∑ c, «π» c x*table.1 0 := Finset.sum_congr rfl (fun c _ ↦ by
+        by_cases paid : «π» c x = 0
         · simp only [paid,zero_mul]
         · rw [(compare c paid).1])
       _ = _ := by rw [← Finset.sum_mul,total,one_mul]
@@ -425,15 +429,15 @@ private theorem grid_real_principal (a b c : ℂ) (t : ℝ) :
 is exactly the same partition weight times the symmetric folded source.
 The branch outside the solving chart or domain charges zero. -/
 theorem mixedGrid_observed_principal (L : Site) (j : V ≃ₗ[ℝ] SymmetricSquare X) (U B C : Weight)
-    (i : Fin 3) (π : SmoothPartitionOfUnity Cut IM M univ) (S : Cut → Finset Row)
+    (i : Fin 3) («π» : SmoothPartitionOfUnity Cut IM M univ) (S : Cut → Finset Row)
     (origin : Cut → «ι») (geometry : Cut → Row → Word) (a : Fin (Fintype.card (MixedGridEntries S))) :
     let c := mixedGridCell S a
     let m := mixedGridLabel S a
     let raw := mixedGridWord L S origin geometry a
     let e := L.chart (origin c)
-    let mask := fun y : X ↦ π c (e.symm y)
+    let mask := fun y : X ↦ «π» c (e.symm y)
     let W := raw.withFoldedSource j L U B C i mask
-    (∀ x, π c x ≠ 0 → x ∈ e.source ∧ e x ∈ raw.domain) →
+    (∀ x, «π» c x ≠ 0 → x ∈ e.source ∧ e x ∈ raw.domain) →
     ∀ (b : «ι») (z u v : X), z ∈ (L.chart b).target →
     let ob := L.chart b
     let x := ob.symm z
@@ -443,7 +447,7 @@ theorem mixedGrid_observed_principal (L : Site) (j : V ≃ₗ[ℝ] SymmetricSqua
     let f := fun u v ↦ foldedIntegerSource (L.forcing U B C i (origin c) (J u) (J v) y) m
     (observedIntegerCarrier e ob W.domain W.carrier z*
       observedIntegerPrincipal e ob W.domain (integerReturnPrincipal j W.forcing) u v z).re =
-      (π c x*(p*f u v).re+π c x*(p*f v u).re)/2 := by
+      («π» c x*(p*f u v).re+«π» c x*(p*f v u).re)/2 := by
   classical
   intro c m raw e mask W covers b z u v hz ob x y J p f
   by_cases h : z ∈ integerModeSolveOverlap e ob W.domain
@@ -458,13 +462,13 @@ theorem mixedGrid_observed_principal (L : Site) (j : V ≃ₗ[ℝ] SymmetricSqua
       (B.carriers (L.phase (origin c)) (L.wavelength (origin c))) (C.carriers (L.phase (origin c)) (L.wavelength (origin c)))
       e e m i mask y (J u) (J v)
     change integerReturnPrincipal j W.forcing (J u) (J v) y = _ at read
-    have same : mask y = π c x := congrArg (π c) (e.left_inv hit)
-    have principal : integerReturnPrincipal j W.forcing (J u) (J v) y = ((π c x:ℝ):ℂ)*(f u v+f v u)/2 := by
+    have same : mask y = «π» c x := congrArg («π» c) (e.left_inv hit)
+    have principal : integerReturnPrincipal j W.forcing (J u) (J v) y = ((«π» c x:ℝ):ℂ)*(f u v+f v u)/2 := by
       simpa only [idJ,Function.comp_apply,e.right_inv target,same] using read
     simp only [observedIntegerCarrier,observedIntegerPrincipal,if_pos h]
     change (p*integerReturnPrincipal j W.forcing (J u) (J v) y).re = _
     rw [principal,grid_real_principal]
-  · have noPay : π c x = 0 := by
+  · have noPay : «π» c x = 0 := by
       by_contra nonzero
       obtain ⟨hit,inside⟩ := covers x nonzero
       exact h ⟨⟨hz,hit⟩,inside⟩
@@ -475,12 +479,12 @@ mean of the two tangent-slot orders. All three quantities use the same
 observing chart, the same old fields and the same spatial partition. -/
 theorem mixedGrid_physical_principal_sum (site : Site) (phase : κ → M → ℝ) (wavelength : κ → ℝ)
     (U B C : Weight) (i : Fin 3) (origin : Cut → «ι») (P : Cut → Finset κ) (O : Cut → Set X)
-    (π : SmoothPartitionOfUnity Cut IM M univ) (j : V ≃ₗ[ℝ] SymmetricSquare X) (geometry : Cut → Row → Word) :
+    («π» : SmoothPartitionOfUnity Cut IM M univ) (j : V ≃ₗ[ℝ] SymmetricSquare X) (geometry : Cut → Row → Word) :
     let L := site.withMaterialPhases phase wavelength
     let f := fun c ↦ L.forcing U B C i (origin c)
     let S := fun c ↦ selectedReturnWordSet (P c) (i.val+2) (O c) (f c)
     (∀ c y, y ∈ O c → ∀ u v, IntegerTableOn (P c) (i.val+2) (f c u v y)) →
-    (∀ c x, π c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ O c) →
+    (∀ c x, «π» c x ≠ 0 → x ∈ (L.chart (origin c)).source ∧ L.chart (origin c) x ∈ O c) →
     (∀ c m, m ∈ S c → O c ⊆ (geometry c m).domain) →
     ∀ (b : «ι») (z u v : X), z ∈ (L.chart b).target →
     let θ := materialIntegerAngle (L.phase b) (L.wavelength b) z
@@ -488,7 +492,7 @@ theorem mixedGrid_physical_principal_sum (site : Site) (phase : κ → M → ℝ
     let W := fun a : Fin (Fintype.card (MixedGridEntries S)) ↦
       let c := mixedGridCell S a
       let raw := mixedGridWord L S origin geometry a
-      raw.withFoldedSource j L U B C i (fun y ↦ π c ((L.chart (origin c)).symm y))
+      raw.withFoldedSource j L U B C i (fun y ↦ «π» c ((L.chart (origin c)).symm y))
     (trigRealize θ (obs u v)+trigRealize θ (obs v u))/2-
       (∑ a, (observedIntegerCarrier (L.chart (W a).source) (L.chart b) (W a).domain (W a).carrier z*
         observedIntegerPrincipal (L.chart (W a).source) (L.chart b) (W a).domain
@@ -501,14 +505,14 @@ theorem mixedGrid_physical_principal_sum (site : Site) (phase : κ → M → ℝ
   let t := fun (u v : X) (a : Fin (Fintype.card (MixedGridEntries S))) ↦
     let c := mixedGridCell S a
     let m := mixedGridLabel S a
-    π c x*(materialIntegerPhase m (L.phase (origin c)) (L.wavelength (origin c)) (center c)*
+    «π» c x*(materialIntegerPhase m (L.phase (origin c)) (L.wavelength (origin c)) (center c)*
       foldedIntegerSource (f c (J c u) (J c v) (center c)) m).re
   have each (u v : X) : trigRealize θ (obs u v) = (obs u v).1 0+∑ a, t u v a :=
-    mixedGrid_physical_fourier_sum site phase wavelength U B C i origin P O π words covered b z u v hz
+    mixedGrid_physical_fourier_sum site phase wavelength U B C i origin P O «π» words covered b z u v hz
   let term := fun a ↦ (observedIntegerCarrier (L.chart (W a).source) (L.chart b) (W a).domain (W a).carrier z*
     observedIntegerPrincipal (L.chart (W a).source) (L.chart b) (W a).domain (integerReturnPrincipal j (W a).forcing) u v z).re
   have sym (a) : term a = (t u v a+t v u a)/2 := by
-    exact mixedGrid_observed_principal L j U B C i π S origin geometry a (fun x active ↦
+    exact mixedGrid_observed_principal L j U B C i «π» S origin geometry a (fun x active ↦
       ⟨(covered _ x active).1,domains _ _ (mixedGridIndex S a).2.property (covered _ x active).2⟩) b z u v hz
   have ledger : (∑ a, term a) = ((∑ a, t u v a)+(∑ a, t v u a))/2 := by
     calc
@@ -544,6 +548,7 @@ theorem mixedGridLabel_ancestry (P : Cut → Finset κ) (k : ℕ) (O : Cut → S
     (f : Cut → X → X → X → Coeffs) (all : Finset κ) (incl : ∀ c, P c ⊆ all) :
     let S := fun c ↦ selectedReturnWordSet (P c) k (O c) (f c)
     ∀ a, mixedGridLabel S a ∈ integerPrimaryWords all k := by
+  classical
   intro S a
   apply integerPrimaryWords_mono_palette (incl (mixedGridCell S a)) k
   exact (Finset.mem_filter.mp (orientIntegerRows_subset _ (mixedGridIndex S a).2.property)).1
@@ -586,8 +591,8 @@ local notation "Word" => MixedIntegerWord κ «ι» V F n q
 variable (j : V ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (basis : Module.Basis J ℝ F)
 variable (base : Base → OpenPartialHomeomorph M (E n)) (window : Base → Set M) (o : Base → E n)
   (s : {a : ℝ // 0 < a}) (I : Finset (Base × (Fin n → ℤ)))
-  (π : SmoothPartitionOfUnity I 𝓘(ℝ,E n) M univ)
-  (subordinate : π.IsSubordinate (fun c ↦ nativeGridWindow (base c.val.1) (window c.val.1) (o c.val.1) s c.val.2))
+  («π» : SmoothPartitionOfUnity I 𝓘(ℝ,E n) M univ)
+  (subordinate : «π».IsSubordinate (fun c ↦ nativeGridWindow (base c.val.1) (window c.val.1) (o c.val.1) s c.val.2))
   (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wavelength : κ → ℝ) (R : MixedInverseRates) (c : MixedStageRates)
   (m d : ℕ) (U B C : MixedPhysicalWeight κ n M) (i : Fin 3)
   (cover : MixedPrimaryCover (site.withMaterialPhases phase wavelength) U)
@@ -597,7 +602,7 @@ local notation "labels" => (fun cut : I ↦ selectedReturnWordSet (P cut) (i.val
 local notation "Nₘ" => Fintype.card (MixedGridEntries labels)
 local notation "cell" => mixedGridCell labels
 local notation "word" => mixedGridWord Lₘ labels origin geometry
-local notation "mask" => (fun (a : Fin Nₘ) (y : X) ↦ π (cell a) ((Lₘ.chart (word a).source).symm y))
+local notation "mask" => (fun (a : Fin Nₘ) (y : X) ↦ «π» (cell a) ((Lₘ.chart (word a).source).symm y))
 local notation "fees" => mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m d
 
 /-- Feed the elected finite grid directly to the stage constructor.
@@ -623,7 +628,7 @@ def mixedStageInput_of_native_grid
       have dead := (slow a).bounds.2.1 y hy outside
       simp [W,MixedIntegerWord.withFoldedSource,quarticFoldedSourceRows,dead]
     exact contains.trans ((raw a).sampledBody.trans ((raw a).sample.trans (raw a).inChart))
-  have count := mixedGrid_cutCount_of_partition base window o s I π subordinate Lₘ j U B C i word cell mask
+  have count := mixedGrid_cutCount_of_partition base window o s I «π» subordinate Lₘ j U B C i word cell mask
     (fun _ _ _ h ↦ h) target
   have bound (b : «ι») (z : X) (_ : z ∈ Lₘ.obs b) :
       (((activeIntegerPacketModes Lₘ.chart (fun a ↦ (W a).source) (fun a ↦ (W a).body) b z).image cell).card:ℝ) ≤
