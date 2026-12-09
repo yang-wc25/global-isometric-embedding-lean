@@ -32,7 +32,7 @@ theorem section_of_weights {J : Type*} [Fintype J] (l : J → CoreName k Y) (nam
     intro j _
     by_cases eq : (l j).1=c
     · simpa [eq] using cont j
-    · simp [eq]
+    · simpa only [if_neg eq] using (continuous_const : Continuous (fun _ : Y => (0 : ℝ)))
   have nonneg (c : Fin k) (y : Y) : 0≤score c y := Finset.sum_nonneg
     (fun j _ => by split_ifs <;> first | exact positive j y | exact le_rfl)
   have one (y : Y) : ∑ c,score c y=1 := by
@@ -152,7 +152,7 @@ theorem material_section_of_face_fillings (ord : lo≤hi) (O : Set (Slab×X)) (o
     have col : upperSiteColor s=upperSiteColor t := ((info _ _).2.1).symm.trans (eq.trans (info _ _).2.1)
     exact congrArg l (unique y s t hs ht col)
 
-end Slab
+end «Slab»
 
 #print axioms section_of_weights
 #print axioms material_section_of_face_fillings
