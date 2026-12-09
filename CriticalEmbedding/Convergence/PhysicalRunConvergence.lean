@@ -678,7 +678,10 @@ theorem exists_physicalInstallationTo_of_preserved_height {a : ℕ}
       exact contMDiff_const
     derivativeBound := by
       intro j hj x
-      simp only [zero j hj,mfderiv_const,norm_zero,Pi.zero_apply,le_refl]
+      change ‖mfderiv IM 𝓘(ℝ,E a) (project ∘ U j) x‖ ≤ ((0 : ℕ → ℝ≥0) j : ℝ)
+      rw [zero j hj]
+      simp only [mfderiv_const,Pi.zero_apply,NNReal.coe_zero]
+      exact le_of_eq ContinuousLinearMap.opNorm_zero
     valueBound := by
       intro j hj x
       have eq : project (U j x) = 0 := congrFun (zero j hj) x
@@ -1039,7 +1042,8 @@ theorem physicalInstallationNativeCost_le_of_chart_bounds (A : BufferedScalarAtl
         have same : Endpoint.nativeInstallationDisplacement f e 0 s slope =
             ((s:ℝ)*slope)⁻¹ • (G ∘ (scale : X → X)) := by
           funext y
-          change _ • f (e.symm ((0:X)+(s:ℝ) • y)) = _ • f (e.symm ((s:ℝ) • y))
+          change ((s:ℝ)*slope)⁻¹ • f (e.symm ((0:X)+(s:ℝ) • y)) =
+            ((s:ℝ)*slope)⁻¹ • f (e.symm ((s:ℝ) • y))
           rw [zero_add]
         rw [same]
         exact chain
@@ -1155,12 +1159,13 @@ theorem physicalInstallationNativeSteps_of_smooth_prefix (A : BufferedScalarAtla
     have composed : ContDiffOn ℝ ∞ ((f ∘ ((A.chart i).symm : X → M)) ∘ scale) domain :=
       chart.comp ds.contDiffOn (fun _ h ↦ h)
     have hu : ContDiffOn ℝ ∞ (u i) domain := by
-      have same : u i = ((s:ℝ)*slope j)⁻¹ • ((f ∘ ((A.chart i).symm : X → M)) ∘ scale) := by
+      have same : u i = fun y ↦ ((s:ℝ)*slope j)⁻¹ • ((f ∘ ((A.chart i).symm : X → M)) ∘ scale) y := by
         funext y
-        change _ • f ((A.chart i).symm ((0:X)+(s:ℝ) • y)) = _ • f ((A.chart i).symm ((s:ℝ) • y))
+        change ((s:ℝ)*slope j)⁻¹ • f ((A.chart i).symm ((0:X)+(s:ℝ) • y)) =
+          ((s:ℝ)*slope j)⁻¹ • f ((A.chart i).symm ((s:ℝ) • y))
         rw [zero_add]
       rw [same]
-      exact ContDiffOn.const_smul _ composed
+      exact composed.const_smul (((s:ℝ)*slope j)⁻¹)
     have hd : ContDiffOn ℝ ∞ (fderiv ℝ (u i)) domain := hu.fderiv_of_isOpen op (by simp)
     have lands : MapsTo rescale (tsupport (A.cutoff i)) domain := by
       intro z hz
@@ -1282,6 +1287,8 @@ theorem exists_small_residual_graph_with_metric_bounds (hn : 7 ≤ n) (g : Refer
   have smoothGraph := Reference.contMDiff_referenceGraph hu heightSmooth (1:ℝ)
   refine ⟨Fstar,coordinates.toContinuousLinearMap.contMDiff.comp smoothGraph,?_,?_⟩
   · funext x
+    change (Reference.criticalHeightReadout n hn)
+      ((Reference.criticalGraphCoordinates n hn) (Reference.referenceGraph u H 1 x)) = H x
     simpa only [one_smul] using Reference.criticalHeightReadout_graph hn u H 1 x
   · intro x v
     have added : inducedMetric (I := IM) Fstar x v v =
@@ -1659,6 +1666,10 @@ theorem exists_short_seed_small_residual_guarded_quartic_run_with_metric (hn : 7
   obtain ⟨s,hcap',hs,atCenter⟩ := run (B 0).grade cap hcap
   exact ⟨s,hcap',hs,fun c ↦ (atCenter c).2⟩
 
+private def seededInstallationPath {V : Type*} (seed : M → V) (later : ℕ → M → V) : ℕ → M → V
+  | 0 => seed
+  | i + 1 => later i
+
 /-- Run the guarded iteration from the actual short critical seed. The
 finite path supplies only its later smooth maps, and the measured costs
 of their actual differences supply every native displacement germ. -/
@@ -1684,30 +1695,33 @@ theorem exists_short_seed_native_installation_run_with_metric (hn : 7 ≤ n)
         ∃ η allowance : ℝ, 0 < η ∧ 0 < allowance ∧ ∀ (later : ℕ → M → Y)
           (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
           (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ) (m J : ℕ) (μ : ℝ),
-          let F : ℕ → M → Y := fun i ↦ Nat.casesOn i seed later
-          let cost := fun i ↦ physicalInstallationNativeCost A (F (i+1)-F i) (width i) (slope i)
           (∀ i < m, ContMDiff IM IY ∞ (later i)) → (B 0).grade ≤ J →
           0 < μ → μ ≤ 1 → (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
-          Endpoint.installationDerivativeCost slope cost m ≤ allowance →
-          (∀ x p, |(originalResidual g (F 0) x p p - ∑ i ∈ Finset.range m, debit i x p p)/μ^2| ≤
-            η*g.inner x p p) →
-          (∀ i < m, ∀ x p, |ActualMetricHistory.stageError F debit slope i x p p| ≤
+          Endpoint.installationDerivativeCost slope
+            (fun i ↦ physicalInstallationNativeCost A
+              (seededInstallationPath seed later (i+1) - seededInstallationPath seed later i) (width i) (slope i))
+            m ≤ allowance →
+          (∀ x p, |(originalResidual g (seededInstallationPath seed later 0) x p p -
+              ∑ i ∈ Finset.range m, debit i x p p)/μ^2| ≤ η*g.inner x p p) →
+          (∀ i < m, ∀ x p, |ActualMetricHistory.stageError (seededInstallationPath seed later) debit slope i x p p| ≤
             initialStageTolerance μ slope m η i*g.inner x p p) →
-          ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F 0) project (F m) (cb/2) (db/4),
-            I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1) - F j) ∧
+          ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ seededInstallationPath seed later 0)
+              project (seededInstallationPath seed later m) (cb/2) (db/4),
+            I.K = m ∧ I.F = seededInstallationPath seed later ∧
+            I.U = (fun j ↦ seededInstallationPath seed later (j+1) - seededInstallationPath seed later j) ∧
             ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
               ∀ c : «ι» → X,
               (∀ r i z, z ∈ A.observationSet c s i → ExitObservation
                 (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z) →
-              GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
-                ((cb/2)/2) ((db/2)/2) →
+              GuardedPhysicalQuarticPackets A c s hs B g (seededInstallationPath seed later m)
+                μ β threshold ρ upper floor project d ((cb/2)/2) ((db/2)/2) →
               let σ := (s : ℝ)*μ
               ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧
                 state 0 = PhysicalIterationState.first h hp hsmall ∧
-                (∀ j, PhysicalFiniteStep A c s hs B g (F m) σ β threshold ρ
+                (∀ j, PhysicalFiniteStep A c s hs B g (seededInstallationPath seed later m) σ β threshold ρ
                   (stageIndex entry j) (state j) (state (j+1))) ∧
                 (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
-                let maps := fun j ↦ installedPosition (F m) (state j).position σ
+                let maps := fun j ↦ installedPosition (seededInstallationPath seed later m) (state j).position σ
                 let moves := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
                 let P := fun x ↦ maps 0 x + ∑' j, moves j x
                 let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
@@ -1729,14 +1743,17 @@ theorem exists_short_seed_native_installation_run_with_metric (hn : 7 ≤ n)
   intro B grades heps β analytic ha hβ0 hβ threshold h hp hsmall
   obtain ⟨η,allowance,hη,allow,install⟩ := run B grades heps β analytic ha hβ0 hβ
   refine ⟨η,allowance,hη,allow,?_⟩
-  intro later debit width slope m J μ F cost regular grade hμ hμ1 slopes widths
-  have prefixSmooth (i : ℕ) (hi : i ≤ m) : ContMDiff IM IY ∞ (F i) := by
-    cases i with
-    | zero => exact smoothSeed
-    | succ i => exact regular i (by omega)
+  intro later debit width slope m J μ
+  dsimp only
+  intro regular grade hμ hμ1 slopes widths paid source errors
+  let F : ℕ → M → Y := seededInstallationPath seed later
+  let cost := fun i ↦ physicalInstallationNativeCost A (F (i+1)-F i) (width i) (slope i)
+  have prefixSmooth : ∀ i ≤ m, ContMDiff IM IY ∞ (F i) := fun i hi ↦
+    Nat.casesOn (motive := fun i ↦ i ≤ m → ContMDiff IM IY ∞ (F i)) i
+      (fun _ ↦ smoothSeed) (fun k hk ↦ regular k (Nat.lt_of_succ_le hk)) hi
   have steps := physicalInstallationNativeSteps_of_smooth_prefix A F m width slope prefixSmooth
     (fun j hj ↦ (slopes j hj).ne')
-  exact install F debit width slope cost m J μ read smoothSeed grade hμ hμ1 slopes widths steps
+  exact install F debit width slope cost m J μ read smoothSeed grade hμ hμ1 slopes widths steps paid source errors
 
 /-- Choose the blocks from their two prices and the installation amplitude
 from the finite chart rates. The physical increments then pay the short
@@ -1766,28 +1783,31 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
           ∀ a : ℝ≥0, (a:ℝ) ≤ ampCap → ∀ (later : ℕ → M → Y)
           (debit : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M)
           (width : ℕ → {r : ℝ // 0 < r}) (slope : ℕ → ℝ) (J : ℕ) (μ : ℝ),
-          let F : ℕ → M → Y := fun i ↦ Nat.casesOn i seed later
           (∀ i < m, ContMDiff IM IY ∞ (later i)) → (B 0).grade ≤ J →
           0 < μ → μ ≤ 1 → (∀ i < m, 0 < slope i) → (∀ i < m, (width i : ℝ) ≤ 1) →
           (∀ j < m, ∀ i z, z ∈ tsupport (A.cutoff i) →
-            ‖(F (j+1)-F j) ((A.chart i).symm z)‖ ≤ (width j:ℝ) * ((a:ℝ) * rate j) ∧
-            ‖fderiv ℝ ((F (j+1)-F j) ∘ ((A.chart i).symm : X → M)) z‖ ≤ (a:ℝ) * rate j) →
-          (∀ x p, |(originalResidual g (F 0) x p p - ∑ i ∈ Finset.range m, debit i x p p)/μ^2| ≤
-            η*g.inner x p p) →
-          (∀ i < m, ∀ x p, |ActualMetricHistory.stageError F debit slope i x p p| ≤
+            ‖(seededInstallationPath seed later (j+1) - seededInstallationPath seed later j) ((A.chart i).symm z)‖ ≤
+              (width j:ℝ) * ((a:ℝ) * rate j) ∧
+            ‖fderiv ℝ ((seededInstallationPath seed later (j+1) - seededInstallationPath seed later j) ∘
+              ((A.chart i).symm : X → M)) z‖ ≤ (a:ℝ) * rate j) →
+          (∀ x p, |(originalResidual g (seededInstallationPath seed later 0) x p p -
+              ∑ i ∈ Finset.range m, debit i x p p)/μ^2| ≤ η*g.inner x p p) →
+          (∀ i < m, ∀ x p, |ActualMetricHistory.stageError (seededInstallationPath seed later) debit slope i x p p| ≤
             initialStageTolerance μ slope m η i*g.inner x p p) →
-          ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ F 0) project (F m) (cb/2) (db/4),
-            I.K = m ∧ I.F = F ∧ I.U = (fun j ↦ F (j+1) - F j) ∧
+          ∃ I : Endpoint.FiniteInstallationTo auxiliary (project ∘ seededInstallationPath seed later 0)
+              project (seededInstallationPath seed later m) (cb/2) (db/4),
+            I.K = m ∧ I.F = seededInstallationPath seed later ∧
+            I.U = (fun j ↦ seededInstallationPath seed later (j+1) - seededInstallationPath seed later j) ∧
             ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
-              ∀ c : «ι» → X, GuardedPhysicalQuarticPackets A c s hs B g (F m) μ β threshold ρ upper floor project d
-                ((cb/2)/2) ((db/2)/2) →
+              ∀ c : «ι» → X, GuardedPhysicalQuarticPackets A c s hs B g (seededInstallationPath seed later m)
+                μ β threshold ρ upper floor project d ((cb/2)/2) ((db/2)/2) →
               let σ := (s : ℝ)*μ
               ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧
                 state 0 = PhysicalIterationState.first h hp hsmall ∧
-                (∀ j, PhysicalFiniteStep A c s hs B g (F m) σ β threshold ρ
+                (∀ j, PhysicalFiniteStep A c s hs B g (seededInstallationPath seed later m) σ β threshold ρ
                   (stageIndex entry j) (state j) (state (j+1))) ∧
                 (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
-                let maps := fun j ↦ installedPosition (F m) (state j).position σ
+                let maps := fun j ↦ installedPosition (seededInstallationPath seed later m) (state j).position σ
                 let moves := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
                 let P := fun x ↦ maps 0 x + ∑' j, moves j x
                 let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
@@ -1810,11 +1830,13 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
   intro m rate
   obtain ⟨ampCap,hcap,buy⟩ := exists_physicalInstallation_chart_amplitude A m rate allow
   refine ⟨ampCap,hcap,?_⟩
-  intro a small later debit width slope J μ F regular grade hμ hμ1 slopes widths measured source errors
-  have prefixSmooth (i : ℕ) (hi : i ≤ m) : ContMDiff IM IY ∞ (F i) := by
-    cases i with
-    | zero => exact smooth
-    | succ i => exact regular i (by omega)
+  intro a small later debit width slope J μ
+  dsimp only
+  intro regular grade hμ hμ1 slopes widths measured source errors
+  let F : ℕ → M → Y := seededInstallationPath seed later
+  have prefixSmooth : ∀ i ≤ m, ContMDiff IM IY ∞ (F i) := fun i hi ↦
+    Nat.casesOn (motive := fun i ↦ i ≤ m → ContMDiff IM IY ∞ (F i)) i
+      (fun _ ↦ smooth) (fun k hk ↦ regular k (Nat.lt_of_succ_le hk)) hi
   have paid := buy a small F width slope prefixSmooth slopes measured
   obtain ⟨I,length,path,moves,scales⟩ :=
     install later debit width slope m J μ regular grade hμ hμ1 slopes widths paid source errors
