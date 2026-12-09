@@ -1,0 +1,80 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796791283124",
+  "timestamp_utc": "2026-12-09T04:41:46Z",
+  "commit_sha": "0056e1a8974320ca9d0fbbf2cbb7c0a5ef83a8a2",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 18,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P04.MovingAngularJetFloor",
+    "CriticalEmbedding.SignedPencils.P04.MovingHostSublevel",
+    "CriticalEmbedding.SignedPencils.P04.CompactNativeJetSampling"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P04.eventually_same_homogeneous_angular_menu",
+    "CriticalEmbedding.SignedPencils.P04.exists_covering_moving_ordinary_quadratic_floor",
+    "CriticalEmbedding.SignedPencils.P04.exists_moving_ordinary_quadratic_floor",
+    "CriticalEmbedding.SignedPencils.P04.exists_ambient_spectral_direction_with_moving_quadratic_floor",
+    "CriticalEmbedding.SignedPencils.P04.uniform_sublevel_from_finite_angular_readings",
+    "CriticalEmbedding.SignedPencils.P04.uniform_homogeneous_sublevel_from_angular_readings",
+    "CriticalEmbedding.SignedPencils.P04.exists_ambient_spectral_direction_with_moving_sublevel",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStressRangeSection_bound",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStressRangeSection_bound_on_tube",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStressPencil_section",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStress_schwartz_section_on_tube",
+    "CriticalEmbedding.SignedPencils.P04.compact_smooth_native_full_jet_gaussian_sampling",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P04/MovingAngularJetFloor.lean": {
+      "bytes": 26510,
+      "git_blob_sha": "1ababb1e4cd64639ea56e3d71a20ba067130b74e"
+    },
+    "CriticalEmbedding/SignedPencils/P04/MovingHostSublevel.lean": {
+      "bytes": 15931,
+      "git_blob_sha": "fec61a4ad28890330d11a67b5357e225e4345151"
+    },
+    "CriticalEmbedding/SignedPencils/P04/CompactNativeJetSampling.lean": {
+      "bytes": 29683,
+      "git_blob_sha": "3227503f73bff67bd72a5ea9973aa20a453a7d56"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P04.MovingAngularJetFloor CriticalEmbedding.SignedPencils.P04.MovingHostSublevel CriticalEmbedding.SignedPencils.P04.CompactNativeJetSampling",
+      "exit_code": 1,
+      "duration_sec": 9.86,
+      "output_bytes": 197018
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 67038,
+      "git_blob_sha": "370f43a584f8a173097666537e3ab4480175ae2f"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 36.93
+}
