@@ -449,6 +449,69 @@ theorem exists_uniform_haar_spectral_mean_sample
     (fun i ↦ Φ i ∘ source) price hprice actual
   exact ⟨ε,he,he₁,pick,close,good,zero,quadrature pick close⟩
 
+/-- The original Haar-law construction also retains a late property
+holding almost everywhere for that same law. The material and centre
+windows and the quadrature cells are unchanged; only representatives in
+positive-mass cells are chosen in the full-measure set. -/
+theorem exists_uniform_haar_spectral_mean_sample_ae
+    (m : Measure E) [m.IsAddHaarMeasure] (R : I → P × E → ℝ)
+    (p₀ : P) (x₀ : E) (d : I → E) (U : I → Set (P × E))
+    (openU : ∀ i, IsOpen (U i)) (inside : ∀ i, (p₀,x₀) ∈ U i)
+    (regular : ∀ i, ContDiffAt ℝ 1 (R i) (p₀,x₀))
+    (direction : ∀ i, 0 < fderiv ℝ (R i) (p₀,x₀) (0,d i))
+    {K₀ : Set E} (compact : IsCompact K₀) :
+    ∃ (Op : Set P) (W : Set E) (a₀ : ℝ),
+      IsOpen Op ∧ p₀ ∈ Op ∧ IsOpen W ∧ x₀ ∈ W ∧ 0 < a₀ ∧
+      ∀ K : Set E, MeasurableSet K → K ⊆ K₀ →
+      ∀ (w : E → ℝ≥0∞) (D : ℝ≥0), (w ≤ᵐ[m.restrict K] fun _ ↦ (D : ℝ≥0∞)) →
+      ∀ (μ : Measure Θ) [IsFiniteMeasure μ] (source : Θ → E), Measurable source →
+      μ.map source = (m.restrict K).withDensity w →
+      ∀ (A : MaterialObservationFamily Γ ι Θ X B order) (δ tol : ℝ), 0 ≤ δ → 0 < tol →
+      ∃ r > 0, ∃ cells : MeanSamplingCells Θ r,
+      ∀ p ∈ Op, ∀ b ∈ W, ∀ a : ℝ, 0 < a → a ≤ a₀ →
+        (∀ i, MapsTo (fun v : E ↦ (p,b+a • v)) K₀ (U i)) ∧
+        ∀ (good : Θ → Prop), (∀ᵐ θ ∂μ, good θ) →
+        ∃ ε > 0, ε ≤ 1 ∧ ∃ pick : Fin cells.count → Θ,
+          (∀ j, dist (pick j) (cells.origin j) < r) ∧
+          (∀ j, μ (cells.cell j) ≠ 0 → pick j ∈ cells.cell j ∧
+            ∀ i, SpectralSeparated (R i (p,b+a • source (pick j))) ε) ∧
+          (∀ j, μ (cells.cell j) ≠ 0 → good (pick j)) ∧
+          (∀ j, μ (cells.cell j) = 0 → pick j = cells.origin j) ∧
+          ∀ input chart, ∀ z ∈ A.window chart, ∀ k ≤ order,
+            δ^k*‖iteratedFDeriv ℝ k
+              (cells.sampled μ pick (A.atInput input chart)-(A.atInput input chart).mean μ) z‖ ≤ tol := by
+  classical
+  obtain ⟨Op,W,a₀,C,N,openP,baseP,openW,baseW,positive,prices,window⟩ :=
+    exists_common_haar_sampling_windows m R p₀ x₀ d U openU inside regular direction compact
+  refine ⟨Op,W,a₀,openP,baseP,openW,baseW,positive,?_⟩
+  intro K hK hKK w D hw μ finite source measurable law A δ tol hδ htol
+  letI : IsFiniteMeasure μ := finite
+  obtain ⟨r,hr,cells,quadrature⟩ := exists_simultaneous_mean_sample A μ δ tol hδ htol
+  refine ⟨r,hr,cells,?_⟩
+  intro p hp b hb a ha haa
+  obtain ⟨placement,read⟩ := window p hp b hb a ha haa
+  refine ⟨placement,?_⟩
+  intro good full
+  let Φ : I → E → ℝ := fun i v ↦ R i (p,b+a • v)
+  let factor : I → ℝ := fun i ↦ 4*(2*(N i : ℝ)+3)
+  let price : I → ℝ := fun i ↦ (D : ℝ)*(C i/a)*factor i
+  have hf (i : I) : 0 ≤ factor i := by dsimp [factor]; positivity
+  have hc (i : I) : 0 ≤ C i/a := div_nonneg (prices i).le ha.le
+  have hprice (i : I) : 0 ≤ price i := mul_nonneg (mul_nonneg D.coe_nonneg (hc i)) (hf i)
+  have actual (ε : ℝ) (he : 0 ≤ ε) (he₁ : ε ≤ 1) (i : I) :
+      μ (spectralFailure (Φ i ∘ source) ε) ≤ ENNReal.ofReal (price i*ε) := by
+    have event := (read K hK hKK w D hw i).2.2 ε he he₁
+    have cost : (D : ℝ≥0∞)*ENNReal.ofReal (C i/a)*ENNReal.ofReal (factor i*ε) =
+        ENNReal.ofReal (price i*ε) := by
+      rw [show price i*ε = ((D : ℝ)*(C i/a))*(factor i*ε) by dsimp only [price]; ring,
+        ENNReal.ofReal_mul (mul_nonneg D.coe_nonneg (hc i)),
+        ENNReal.ofReal_mul D.coe_nonneg,ENNReal.ofReal_coe_nnreal]
+    exact spectral_failure_bound_of_source_law μ _ source measurable law (Φ i) ε _
+      (event.trans_eq cost)
+  obtain ⟨ε,he,he₁,pick,close,separated,kept,zero⟩ := cells.exists_spectral_nodes_ae hr μ
+    (fun i ↦ Φ i ∘ source) price hprice actual good full
+  exact ⟨ε,he,he₁,pick,close,separated,kept,zero,quadrature pick close⟩
+
 end ActualHaarSource
 
 end CriticalEmbedding.Endpoint
