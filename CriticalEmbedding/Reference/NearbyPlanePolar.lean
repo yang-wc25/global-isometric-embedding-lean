@@ -1,5 +1,6 @@
 import CriticalEmbedding.Reference.GraphSeed
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
 import GlobalEmbedding.Paper.SmoothImmersionNormalProjection
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
@@ -191,7 +192,7 @@ private theorem isOpen_injective_slice_derivative {V H X F : Type*}
     unfold C inTangentCoordinates
     rw [ContinuousLinearMap.inCoordinates_eq hq hq']
     simp only [ContinuousLinearMap.coe_comp, ContinuousLinearEquiv.coe_coe,
-      EquivLike.comp_injective, EquivLike.injective_comp]
+      EquivLike.comp_injective, EquivLike.injective_comp] <;> rfl
   have hin : Function.Injective (C a) := (hc a hx hy).mpr ha
   filter_upwards [hC.preimage_mem_nhds ((ContinuousLinearMap.isOpen_injective
     (𝕜 := ℝ) (E := V) (F := F)).mem_nhds hin),
@@ -273,7 +274,7 @@ theorem exists_transverse_pushoff_scale {n : ℕ} {M : Type*}
       · rintro ⟨v, rfl⟩
         refine ⟨t⁻¹ • v, ?_⟩
         change t • (mvfderiv I s x (t⁻¹ • v)) = _
-        rw [map_smul, smul_smul, mul_inv_cancel₀ ht.ne', one_smul]
+        rw [map_smul, smul_smul, mul_inv_cancel₀ ht.ne', one_smul] <;> rfl
     exact normal_pushoff_mvfderiv_surjective_on_diagonal f (t • s) hf
       (contMDiff_const.smul hs) x hscaled
   · have htV : t ∈ V := hball (by simpa [Real.dist_eq, abs_of_pos ht] using hte)
