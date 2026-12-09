@@ -16,12 +16,13 @@ embedding. Its complement is exactly the all-angle epimorphism set.
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.ClosedIncidence
 
-open Set Function Filter MeasureTheory Matrix Bundle Manifold Stress GlobalEmbedding.Paper Continuation
+open Set Function Filter MeasureTheory Matrix Bundle Manifold Stress GlobalEmbedding.Paper CriticalEmbedding.Phase1 Continuation
   Incidence Incidence.OldRows Incidence.OldClassification Incidence.FundedBaseline Incidence.MasterGroup
   Incidence.FundedGraph Incidence.FundedInventory Incidence.PhysicalRegister Incidence.BaselineBlocks
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding
+open GlobalEmbedding.Paper.SymmetricSquareNorms
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
-open scoped Topology ContDiff InnerProductSpace BigOperators Classical AtlasParameterInstances
+open scoped Topology ContDiff InnerProductSpace BigOperators Classical AtlasParameterInstances TensorProduct Bundle
 
 section CompactMarks
 
@@ -68,6 +69,12 @@ theorem unitMark_product_closed {P : Type*} [TopologicalSpace P] :
 
 end CompactMarks
 
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+    IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+    NormedAddCommGroup (SymmetricSquare E) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -77,21 +84,36 @@ local notation "Iₘ" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Ang" => (Fin (n/20) → ℝ)
 local notation "Par" => NormalCoefficientParameters n
 local notation "Nrm" => normalSpace (I := Iₘ) f
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore Iₘ M)
+private local instance originalNorm (x : M) : NormedAddCommGroup (Old x) :=
+  inferInstanceAs (NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E n)))
+private local instance originalSpace (x : M) : NormedSpace ℝ (Old x) :=
+  inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
+
+private local instance closedProjectiveIncidenceCompactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
-  (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ}
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ}
   (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
   (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
   (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (x : M) (pulse : Icc lo hi)
 
 local notation "Mk" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
 local notation "Units" => AngleUnitMarks (n/20) (Nrm x)
-local notation "Root" => fixedSlowRoot seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
-local notation "Compression" => fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+local notation "Root" => fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+  seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+local notation "Compression" => fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+  seed x D raw z m ρ sf θ d ds b lo hi ε δ C pulse
 
 /-- The genuine projective root set, defined through all compact lifts.
 No choice of angle or sign is made in the topology of this set. -/
@@ -113,16 +135,21 @@ theorem mem_rootSet_iff (a : Par) (k : Mk) :
 /-- The full projective root graph is closed before deleting exceptions.
 Local kernel frames pay continuity on the true moving kernel. -/
 theorem rootSet_closed (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ) :
+    (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ) :
     IsClosed (rootSet seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse) := by
   apply unitMark_product_closed z.oldRows
-  exact (isClosed_fixedSlowRoot_graph seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse κ frames).preimage
+  exact (isClosed_fixedSlowRoot_graph (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse κ frames).preimage
     (continuous_fst.prodMk (continuous_angleUnitRepresentative.comp continuous_snd))
 
 /-- The parameter space remaining after the multiple and nonsimple
 projective root exceptions are deleted. -/
 abbrev Regular :=
-  {a : Par // regularProjectiveRoots seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a}
+  {a : Par // regularProjectiveRoots (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse a}
 
 local notation "Reg" => Regular seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
 
@@ -136,7 +163,10 @@ local notation "Inc" => Incidence seed D raw z m ρ sf θ d ds b lo hi ε δ C c
 def projection (q : Inc) : Reg := q.val.1
 
 theorem remainingRoots_closed (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ) :
+    (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ) :
     IsClosed (remainingRoots seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse) :=
   (rootSet_closed seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse κ frames).preimage
     ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
@@ -144,7 +174,10 @@ theorem remainingRoots_closed (κ : ℝ)
 /-- Compact marking makes the actual root projection proper on the
 remaining parameter space, even though that space is noncompact. -/
 theorem projection_proper (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ) :
+    (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ) :
     IsProperMap (projection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse) :=
   isProperMap_fst_of_compactSpace.restrict
     (remainingRoots_closed seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse κ frames)
@@ -166,7 +199,10 @@ theorem projection_injective :
 root incidence as a closed embedded subspace. Smoothness and the normal
 quotient are supplied separately by the native derivative calculation. -/
 theorem projection_closedEmbedding (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ) :
+    (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ) :
     Topology.IsClosedEmbedding (projection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse) :=
   Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
     (projection_proper seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse κ frames).continuous
@@ -177,12 +213,18 @@ def discriminant : Set Reg :=
   range (projection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse)
 
 theorem discriminant_closed (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ) :
+    (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ) :
     IsClosed (discriminant seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse) :=
   (projection_proper seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse κ frames).isClosed_range
 
 theorem compact_root_preimage (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ)
     (K : Set Reg) (hK : IsCompact K) :
     IsCompact ((projection seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse) ⁻¹' K) :=
   (projection_proper seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse κ frames).isCompact_preimage hK
@@ -191,11 +233,10 @@ theorem compact_root_preimage (κ : ℝ)
 reference normal space, using its inherited Euclidean inner product. -/
 theorem nononto_has_left_root (a : Par) (v : Ang) (bad : ¬Surjective (Compression a v)) :
     ∃ l : Nrm x,l≠0 ∧ Root a (v,l) := by
-  let T := Compression a v
-  obtain ⟨y,hy⟩ : ∃ y : Nrm x,y∉T.range := by
+  let L := (Compression a v).range
+  obtain ⟨y,hy⟩ : ∃ y : Nrm x,y∉L := by
     by_contra! full
     exact bad (fun u => full u)
-  let L := T.range
   let l := y-L.starProjection y
   have hl : l≠0 := fun h => hy (L.starProjection_eq_self_iff.mp (sub_eq_zero.mp h).symm)
   have ho : l∈Lᗮ := Submodule.sub_starProjection_mem_orthogonal (K := L) y
@@ -209,13 +250,15 @@ theorem normalized_root (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     ∃ q : Units,Root a (angleUnitRepresentative q) := by
   obtain ⟨q,hangle,hscale⟩ := exists_angleUnitRepresentative (f := f) x v l hl
   have lift : Root a ((angleUnitRepresentative q).1,l) :=
-    (fixedSlowRoot_congr_lift seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse hf hs
+    (fixedSlowRoot_congr_lift (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse hf hs
       (angleUnitRepresentative q).1 hangle.symm).mp hit
-  have scaled : Root a ((angleUnitRepresentative q).1,‖l‖⁻¹•l) := by
-    intro Q
-    change inner ℝ (‖l‖⁻¹•l) (Compression a (angleUnitRepresentative q).1 Q)=0
-    rw [real_inner_smul_left,lift Q,mul_zero]
-  exact ⟨q,by simpa only [← hscale,Prod.mk.eta] using scaled⟩
+  refine ⟨q,?_⟩
+  change Root a ((angleUnitRepresentative q).1,(angleUnitRepresentative q).2)
+  rw [hscale]
+  exact (fixedSlowRoot.rescale_left (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse
+    (inv_ne_zero (norm_ne_zero_iff.mpr hl))).mpr lift
 
 /-- The descended projective equation detects precisely failure of the
 original compression at an original angle. -/
@@ -253,7 +296,10 @@ theorem not_mem_discriminant_iff (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (r
     · rintro ⟨q,hq⟩
       refine ⟨q.val.2,?_⟩
       have first : q.val.1=a := hq
-      simpa only [← first] using q.property
+      have hroot := q.property
+      change (q.val.1.val,q.val.2)∈rootSet seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse at hroot
+      rw [first] at hroot
+      exact hroot
     · rintro ⟨k,hk⟩
       exact ⟨⟨(a,k),hk⟩,rfl⟩
   rw [mem,rootSet_nonempty_iff seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse hf hs]
@@ -287,7 +333,10 @@ theorem uniqueMark_unique (a : discriminant seed D raw z m ρ sf θ d ds b lo hi
   exact congrArg (fun s : Inc => s.val.2) qr
 
 theorem uniqueMark_continuous (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ) :
+    (frames : NativeOptionalFramesOn
+      (E := CriticalEmbedding.E n) (H := CriticalEmbedding.E n) (I := 𝓘(ℝ,CriticalEmbedding.E n))
+      (M := M) (n := n) (pos := pos) (Nmin := Nmin) (D := D) (metric := g) (code := code)
+      raw z sf ds b m ρ θ d lo hi δ C ε κ) :
     Continuous (uniqueMark seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse) := by
   apply continuous_of_isClosed_graph
   have equal : (uniqueMark seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse).graph =
@@ -297,6 +346,7 @@ theorem uniqueMark_continuous (κ : ℝ)
     constructor
     · intro h
       change uniqueMark seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse t.1=t.2 at h
+      change (t.1.val.val,t.2)∈rootSet seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse
       rw [← h]
       exact uniqueMark_graph seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse t.1
     · intro h
