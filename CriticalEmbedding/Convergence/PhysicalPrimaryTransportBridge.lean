@@ -4231,6 +4231,96 @@ theorem exists_marked_cell_native_taylor_menu {r : ℕ} {P K₁ τ : Type*} [Fin
 
 end OrdinaryPivot
 
+open Metric PrimaryGaussianTransport in
+/-- Both physical bands put the entire dilated cutoff inside a purchased
+ball. The smaller radius retains the determinant loss of the elected cell.
+The last implication gives the travel condition on any room containing the
+larger ball without assuming that the room is convex. -/
+theorem PhysicalIterationStandard.exists_native_cutoff_segment_room {ι : Type*} [Fintype ι] {r : ℕ}
+    (sampling : PhysicalFeedbackParameters n r) (χ : E n → ℝ) (compact : HasCompactSupport χ)
+    (room : ℝ) (positive : 0<room) :
+    ∃ cap>0, ∀ (atlas : BufferedScalarAtlas ι n M) (c : ι → E n) (s : Pos) (hs : (s:ℝ)≤1)
+      (B : ℕ → TransferBlock) (g : ContMDiffRiemannianMetric IM ∞ (E n) (TangentSpace IM : M → Type _))
+      (F : M → E (criticalDim n)) (σ : ℝ) (state : PhysicalIterationState (n:=n) (M:=M)),
+      PhysicalIterationStandard atlas c s hs B g F σ r state → (B r).ε=blockExponent r/2048 →
+      state.amplitude≤cap → ∀ exponent : ℝ, blockExponent r≤exponent →
+      let h := state.amplitude
+      let d : Pos := ⟨Real.sqrt (h^exponent),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
+      let b := state.width*h^(B r).ε
+      let ρ := h^sampling.β
+      ∀ z : E n, let inner := ball z (b*room*h^sampling.detLoss)
+        primaryCutoffBody (fun y => χ (ρ • y)) z d⊆inner ∧
+        (∀ x : E n, ρ • primaryOffset z d x∈tsupport χ → segment ℝ z x⊆inner) ∧
+        ∀ O : Set (E n), ball z (b*room)⊆O →
+          ∀ x : E n, ρ • primaryOffset z d x∈tsupport χ → x∈O ∧ segment ℝ z x⊆O := by
+  have cutCompact : IsCompact (tsupport χ) := compact
+  obtain ⟨Mχ,bound⟩ := cutCompact.exists_bound_of_continuousOn (f:=id) continuous_id.continuousOn
+  let A := |Mχ|+1
+  have aPos : 0<A := by dsimp [A]; positivity
+  have loss : 0≤sampling.detLoss := add_nonneg sampling.eta_pos.le (mul_nonneg (by positivity) sampling.beta_pos.le)
+  let gap := physicalFeedbackMargin r-sampling.β-sampling.detLoss
+  have gPos : 0<gap := by dsimp only [gap]; linarith only [sampling.sampling_ratio_gap,sampling.beta_pos]
+  let charge := room/(2*A)
+  have chPos : 0<charge := div_pos positive (by positivity)
+  let cap := charge^gap⁻¹
+  have cp : 0<cap := Real.rpow_pos_of_pos chPos _
+  have paid : cap^gap=charge := by
+    rw [show cap=charge^gap⁻¹ from rfl,←Real.rpow_mul chPos.le,inv_mul_cancel₀ gPos.ne',Real.rpow_one]
+  refine ⟨cap,cp,?_⟩
+  intro atlas c s hs B g F σ state std reserve small exponent lower h d b ρ z inner
+  have hh : 0<h := state.positive
+  have hb : 0<b := mul_pos state.width_pos (Real.rpow_pos_of_pos hh _)
+  have hρ : 0<ρ := Real.rpow_pos_of_pos hh _
+  have hd : 0<(d:ℝ) := d.property
+  have budget : A*h^gap<room := by
+    have roomCharge : A*charge=room/2 := by dsimp [charge]; field_simp [aPos.ne'] <;> ring
+    calc
+      _ ≤ A*cap^gap := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hh.le small gPos.le) aPos.le
+      _ = room/2 := by rw [paid,roomCharge]
+      _ < room := by linarith
+  have hL := Real.rpow_pos_of_pos hh sampling.detLoss
+  have oneL := Real.rpow_le_one hh.le state.small.le loss
+  have size : (d:ℝ)/ρ ≤ b*(h^gap*h^sampling.detLoss) := by
+    have ratio : (d:ℝ)/b≤h^(physicalFeedbackMargin r) := (std.spatialPrimary_ratio reserve lower).1
+    have product : h^gap*h^sampling.detLoss*h^sampling.β=h^(physicalFeedbackMargin r) := by
+      rw [←Real.rpow_add hh,←Real.rpow_add hh]
+      congr 1
+      dsimp only [gap]
+      ring
+    apply (div_le_iff₀ hρ).mpr
+    calc
+      _ ≤ h^(physicalFeedbackMargin r)*b := (div_le_iff₀ hb).mp ratio
+      _ = _ := by dsimp only [ρ]; rw [←product]; ring
+  have live (x : E n) (hx : ρ • primaryOffset z d x∈tsupport χ) : x∈inner := by
+    have measured := bound (ρ • primaryOffset z d x) hx
+    change ‖ρ • primaryOffset z d x‖≤Mχ at measured
+    have normCap : ‖ρ • primaryOffset z d x‖≤A := measured.trans (by dsimp [A]; linarith only [le_abs_self Mχ])
+    have distEq : ((d:ℝ)/ρ) • (ρ • primaryOffset z d x)=x-z := by
+      rw [smul_smul,div_mul_cancel₀ _ hρ.ne']
+      simp [primaryOffset,smul_smul,hd.ne']
+    apply mem_ball.mpr
+    rw [dist_eq_norm]
+    calc
+      _ = ((d:ℝ)/ρ)*‖ρ • primaryOffset z d x‖ := by
+        conv_lhs => rw [←distEq]
+        rw [norm_smul,Real.norm_eq_abs,abs_of_pos (div_pos hd hρ)]
+      _ ≤ (b*(h^gap*h^sampling.detLoss))*A := mul_le_mul size normCap (norm_nonneg _) (by positivity)
+      _ = (b*h^sampling.detLoss)*(A*h^gap) := by ring
+      _ < (b*h^sampling.detLoss)*room := mul_lt_mul_of_pos_left budget (mul_pos hb hL)
+      _ = _ := by ring
+  have center : z∈inner := mem_ball_self (mul_pos (mul_pos hb positive) hL)
+  have convex : Convex ℝ inner := convex_ball _ _
+  have outer : inner⊆ball z (b*room) := Metric.ball_subset_ball
+    (mul_le_of_le_one_right (mul_nonneg hb.le positive.le) oneL)
+  refine ⟨?_,fun x hx => convex.segment_subset center (live x hx),?_⟩
+  · intro x hx
+    exact live x ((tsupport_comp_subset_preimage χ (continuous_const.smul continuous_id))
+      ((primaryCutoffBody_offset (fun y => χ (ρ • y)) z d x).1 hx))
+  · intro O roomFits x hx
+    exact ⟨roomFits (outer (live x hx)),(convex.segment_subset center (live x hx)).trans (outer.trans roomFits)⟩
+
+#print axioms PhysicalIterationStandard.exists_native_cutoff_segment_room
+
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
       (p:ℂ)+Complex.I*(q:ℂ)+Complex.I*((g:ℂ)+Complex.I*(h:ℂ))) :

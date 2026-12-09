@@ -964,6 +964,538 @@ theorem _root_.CriticalEmbedding.Endpoint.charged_folded_normal_positions
 
 #print axioms CriticalEmbedding.Endpoint.charged_folded_normal_positions
 
+/-- Evaluating the original row metric through a Riesz reconstruction only
+changes the covector by its moving kernel component. This identity holds at
+each physical point for any covector of the selected material. -/
+private theorem material_normal_position_eq
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
+    (met : S ≃L[ℝ] StrongDual ℝ S) (μ : ℝ) (G : X → Y)
+    (frame : X → CriticalEmbedding.E q →L[ℝ] Y)
+    (strength : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q) (x : X)
+    (surj : Function.Surjective (physicalMaterialShapeRow tensor μ G frame strength x))
+    (σ : StrongDual ℝ S) :
+    let B := physicalMaterialShapeRow tensor μ G frame strength x
+    let P := metricKernelProjection met B
+    frame x (strength x ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm
+      ((-1/2 : ℝ) • metricRowCoefficient met B σ))) =
+      normalSynthesisMap tensor μ G frame strength x ((-1/2 : ℝ) • (σ-σ.comp P)) := by
+  intro B P
+  let h := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  let R := metricRowRightInverse h B
+  have own (w : CriticalEmbedding.E q) : B (R w) = w := metricRowRightInverse_rightInverse h
+    (fun t ht ↦ real_inner_self_pos.mpr ht) B surj w
+  have same : (-1/2 : ℝ) • metricRowCoefficient met B σ =
+      ((-1/2 : ℝ) • (σ-σ.comp P)).comp R := by
+    apply ContinuousLinearMap.ext
+    intro w
+    change (-1/2:ℝ)*σ (metricRowRightInverse met B w) =
+      (-1/2:ℝ)*(σ (R w)-σ (R w-metricRowRightInverse met B (B (R w))))
+    rw [own,map_sub]
+    ring
+  rw [same]
+  rfl
+
+private theorem normal_position_jet_from_synthesis
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (μ : ℝ) (G : X → Y) (frame : X → CriticalEmbedding.E q →L[ℝ] Y)
+    (strength : X → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q) (σ : X → StrongDual ℝ S)
+    {O Z : Set X} (op : IsOpen O) (inside : Z ⊆ O) {b : {r : ℝ // 0 < r}} {N : ℕ}
+    {projectionCost liftCost fee : ℝ} :
+    let B := physicalMaterialShapeRow tensor μ G frame strength
+    (∀ x ∈ O, Function.Surjective (B x)) →
+    ForcingJet N b O Z (fun x ↦ metricKernelProjection met (B x)) projectionCost →
+    ForcingJet N b O Z (normalSynthesisMap tensor μ G frame strength) liftCost →
+    ForcingJet N b O Z σ fee →
+    ForcingJet N b O Z (fun x ↦ frame x (strength x ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm
+      ((-1/2:ℝ) • metricRowCoefficient met (B x) (σ x)))))
+      ((2:ℝ)^N*liftCost*(1/2*(fee+(2:ℝ)^N*fee*projectionCost))) := by
+  intro B onto proj synth cov
+  have restricted := ForcingJet.bilinear op inside (ContinuousLinearMap.compL ℝ S S ℝ)
+    (ContinuousLinearMap.norm_compL_le ℝ S S ℝ) cov proj
+  have corrected := ForcingJet.scale op inside (-1/2:ℝ) (ForcingJet.sub op inside cov restricted)
+  rw [show |(-1/2:ℝ)|=1/2 by norm_num] at corrected
+  have read := ForcingJet.bilinear op inside (ContinuousLinearMap.id ℝ (StrongDual ℝ S →L[ℝ] Y))
+    ContinuousLinearMap.norm_id_le synth corrected
+  exact ForcingJet.congr op inside read (fun x hx ↦ material_normal_position_eq tensor met μ G frame strength x (onto x hx) (σ x))
+
+
+private theorem folded_position_modulation
+    {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (met : S ≃L[ℝ] StrongDual ℝ S) (B : S →L[ℝ] CriticalEmbedding.E q)
+    (frame : CriticalEmbedding.E q →L[ℝ] Y) (strength : CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q)
+    (R I : StrongDual ℝ S) (a : ℂ) :
+    let T := fun (σ : StrongDual ℝ S) ↦ frame (strength
+      ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm ((-1/2:ℝ) • metricRowCoefficient met B σ)))
+    T (a.re • R-a.im • I) = WithLp.toLp 2 (fun k : Fin (criticalDim n) ↦
+      (a*((T R k:ℂ)+Complex.I*(T I k:ℂ))).re) ∧
+    T (a.im • R+a.re • I) = WithLp.toLp 2 (fun k : Fin (criticalDim n) ↦
+      (a*((T R k:ℂ)+Complex.I*(T I k:ℂ))).im) := by
+  let lift := (ContinuousLinearMap.compL ℝ (CriticalEmbedding.E q) S ℝ).flip (metricRowRightInverse met B)
+  let sharp := (InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  let T' := frame.comp (strength.comp (sharp.comp ((-1/2:ℝ) • lift)))
+  change T' (a.re • R-a.im • I) = _ ∧ T' (a.im • R+a.re • I) = _
+  rw [map_sub,map_add,map_smul,map_smul,map_smul,map_smul]
+  constructor <;> ext k <;> simp [T',lift,sharp,Complex.mul_re,Complex.mul_im] <;> ring
+
+private theorem indicator_eq_of_normal_position
+    (e : OpenPartialHomeomorph M X) (Ω K : Set X) (inside : Ω ⊆ e.target) (buffer : K ⊆ Ω)
+    (f : M → Y) (localField : X → Y) (supp : tsupport f ⊆ e.symm '' K)
+    (germ : ∀ y ∈ Ω, f ∘ (e.symm : X → M) =ᶠ[𝓝 y] localField) :
+    f = e.source.indicator (Ω.indicator localField ∘ (e : M → X)) := by
+  classical
+  funext x
+  have outside (off : x ∉ e.symm '' K) : f x = 0 :=
+    image_eq_zero_of_notMem_tsupport (fun h ↦ off (supp h))
+  by_cases hx : x ∈ e.source
+  · rw [Set.indicator_of_mem hx,Function.comp_apply]
+    by_cases h : e x ∈ Ω
+    · rw [Set.indicator_of_mem h]
+      have eq := (germ (e x) h).eq_of_nhds
+      simpa only [Function.comp_apply,e.left_inv hx] using eq
+    · rw [Set.indicator_of_notMem h]
+      apply outside
+      rintro ⟨y,hy,rfl⟩
+      exact h (by rw [e.right_inv (inside (buffer hy))]; exact buffer hy)
+  · rw [Set.indicator_of_notMem hx]
+    apply outside
+    rintro ⟨y,hy,rfl⟩
+    exact hx (e.map_target (inside (buffer hy)))
+
+private theorem placed_normal_component
+    {ι : Type*} [Fintype ι]
+    (site : MixedPhysicalSite Key ι n M) (e : OpenPartialHomeomorph M X)
+    (Ω Z K : Set X) (op : IsOpen Ω) (inside : Ω ⊆ e.target) (sample : Z ⊆ Ω) (buffer : K ⊆ Ω)
+    (w : {s : ℝ // 0 < s}) (m : ℕ) (value : ℝ) (a : X → ℂ) (unit : ∀ x ∈ Ω, a x ≠ 0)
+    (principal : X → X → X → ℂ) (ν : Bool → X → Y) (mode : QuarticModeField n M)
+    (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ mode.imagField)
+    (rs : tsupport mode.realField ⊆ e.symm '' K) (isupp : tsupport mode.imagField ⊆ e.symm '' K)
+    (germs : ∀ y ∈ Ω, mode.realField ∘ (e.symm : X → M) =ᶠ[𝓝 y] ν false ∧
+      mode.imagField ∘ (e.symm : X → M) =ᶠ[𝓝 y] ν true)
+    (jets : ∀ im, ForcingJet (m+1) w Ω Z (ν im) value)
+    (metric : ∀ y ∈ Ω, ∀ u v : X,
+      let strain := fun (f : M → Y) ↦ quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G f) y
+      ((strain mode.realField : ℝ):ℂ) + Complex.I*((strain mode.imagField : ℝ):ℂ) = a y*principal u v y) :
+    Nonempty (PlacedIntegerMode site.G e Ω Z K site.slope w m value (value/(w:ℝ)) 0 a principal
+      (fun _ _ _ ↦ 0) (ν false) (ν true)) := by
+  have sreg : ContMDiff IM 𝓘(ℝ,Y) ∞ site.G :=
+    (show ContDiff ℝ ∞ (fun y : Y ↦ (site.scale:ℝ)⁻¹ • y) from contDiff_id.const_smul _).contMDiff.comp site.smooth
+  have price (im : Bool) (z : X) (hz : z ∈ Z) :
+      ‖ν im z‖ ≤ value ∧ ∀ k ≤ m, (w:ℝ)^k*‖iteratedFDeriv ℝ k (fderiv ℝ (ν im)) z‖ ≤ value/(w:ℝ) := by
+    refine ⟨by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      (jets im).budget.2.2 0 (Nat.zero_le _) z hz,?_⟩
+    intro k hk
+    apply (le_div_iff₀ w.property).2
+    rw [norm_iteratedFDeriv_fderiv,mul_right_comm,←pow_succ]
+    exact (jets im).budget.2.2 (k+1) (Nat.succ_le_succ hk) z hz
+  refine ⟨⟨mode,indicator_eq_of_normal_position e Ω K inside buffer _ _ rs (fun y hy ↦ (germs y hy).1),
+    indicator_eq_of_normal_position e Ω K inside buffer _ _ isupp (fun y hy ↦ (germs y hy).2),
+    smooth,rs,isupp,?_,?_,?_,?_⟩⟩
+  · intro δ hδ y hy
+    exact ⟨nativePacketBound_of_integer_mode e y (inside (sample hy)) _ _ (germs y (sample hy)).1
+      w.property hδ m (price false y hy).1 (price false y hy).2,
+      nativePacketBound_of_integer_mode e y (inside (sample hy)) _ _ (germs y (sample hy)).2
+      w.property hδ m (price true y hy).1 (price true y hy).2⟩
+  · intro u v
+    simpa only [mul_zero,Complex.zero_re,mul_zero] using (contDiffOn_const (c := (0:ℝ)) : ContDiffOn ℝ ∞ (fun _ : X ↦ (0:ℝ)) Ω)
+  · intro δ hδ u v k hk y hy
+    simp
+  · intro y hy u v
+    refine ⟨unit y hy,?_⟩
+    let s := site.slope
+    let strain := fun f ↦ quarticPacketComponent e u v (linearStrain (I:=IM) s site.G f) y
+    have restore (f : M → Y) (hf : ContMDiff IM 𝓘(ℝ,Y) ∞ f) :
+        primaryMetricSpeed site.G f e u v y = s*strain f := by
+      have h := primaryMetricSpeed_divided site.G f sreg hf e u v y s
+      calc
+        _ = s*(s⁻¹*primaryMetricSpeed site.G f e u v y) := by rw [←mul_assoc,mul_inv_cancel₀ site.slope_ne,one_mul]
+        _ = _ := congrArg (fun t : ℝ ↦ s*t) h
+    change (a y)⁻¹*(((primaryMetricSpeed site.G mode.realField e u v y:ℝ):ℂ)+
+      Complex.I*((primaryMetricSpeed site.G mode.imagField e u v y:ℝ):ℂ)) = _
+    rw [restore _ mode.realSmooth,restore _ smooth]
+    have read := metric y hy u v
+    calc
+      _ = (s:ℂ)*((a y)⁻¹*(((strain mode.realField:ℝ):ℂ)+Complex.I*((strain mode.imagField:ℝ):ℂ))) := by push_cast; ring
+      _ = _ := by
+        rw [read,←mul_assoc (a y)⁻¹ (a y) (principal u v y),inv_mul_cancel₀ (unit y hy),one_mul]
+        simp only [mul_zero,add_zero]
+
+
+/-- Every letter of a charged first Gram word is actually in its primary
+support at a point of the closed folded body. Closure causes no loss since
+the registered primary support is closed on the manifold. -/
+theorem _root_.CriticalEmbedding.Endpoint.folded_primary_body_in_registered_support
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (site : MixedPhysicalSite Key ι n M)
+    (D : MixedIntegerWord Key ι S F n q) (phase : Key → M → ℝ) (wave : Key → ℝ)
+    (U : MixedPhysicalWeight Key n M) (mask : X → ℝ)
+    (named : ∀ a, U.label a=Finsupp.single (Sum.inl a.val) 1)
+    (inside : D.domain ⊆ (site.chart D.source).target) :
+    let L := site.withMaterialPhases phase wave
+    let W := D.withFoldedSource tensor L U U U 0 mask
+    let e := site.chart D.source
+    ∀ cover : MixedPrimaryCover L U, ∀ x ∈ W.body, x ∈ e.target →
+      ∀ a : Fin U.weight.count, Sum.inl a.val ∈ D.label.support →
+        e.symm x ∈ (site.chart (cover.source a)).symm '' cover.body a := by
+  classical
+  intro L W e cover x body target a letter
+  by_contra off
+  let K := (site.chart (cover.source a)).symm '' cover.body a
+  let O := e.target ∩ (e.symm : X → M) ⁻¹' Kᶜ
+  have openO : IsOpen O := e.isOpen_inter_preimage_symm (cover.closed a).isOpen_compl
+  have atX : O ∈ 𝓝 x := openO.mem_nhds ⟨target,off⟩
+  change x ∈ closure {y | y ∈ D.domain ∧ (W.forcing.1 y ≠ 0 ∨ W.forcing.2 y ≠ 0)} at body
+  obtain ⟨y,here,solve,nonzero⟩ := (mem_closure_iff_nhds.mp body) O atX
+  have vanish (u v : X) : foldedIntegerSource (L.forcing U U U 0 D.source u v y) D.label = 0 := by
+    by_contra nz
+    have active := (charged_first_gram_word_support cover named D.source y u v D.label
+      ((foldedIntegerSource_ne_zero_iff _ _).1 nz)).1 a letter
+    exact here.2 active
+  have all (u v : X) : integerReturnPrincipal tensor W.forcing u v y = 0 := by
+    have read := D.withFoldedSource_reads tensor site phase wave U U U 0 mask inside D.source y solve
+      (e.map_target (inside solve)) u v
+    let T := (e : M → X) ∘ (e.symm : X → M)
+    change integerReturnPrincipal tensor W.forcing u v y = (mask y : ℂ)*
+      (foldedIntegerSource (L.forcing U U U 0 D.source (fderiv ℝ T y u) (fderiv ℝ T y v) (T y)) D.label+
+       foldedIntegerSource (L.forcing U U U 0 D.source (fderiv ℝ T y v) (fderiv ℝ T y u) (T y)) D.label)/2 at read
+    have self : T y = y := e.right_inv (inside solve)
+    simpa only [self,vanish,add_zero,mul_zero,zero_div] using read
+  have zero := integerReturnPrincipal_zero_at tensor W.forcing y all
+  exact nonzero.elim (fun h ↦ h zero.1) (fun h ↦ h zero.2)
+
+#print axioms CriticalEmbedding.Endpoint.folded_primary_body_in_registered_support
+
+/-- The registered chart and the true body of the primary return determine
+its complete axial jet at the sample. The held atlas price is measured at
+the original covector, also when the word is read in another chart. -/
+theorem _root_.CriticalEmbedding.Endpoint.folded_primary_phase_on_body
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (site : MixedPhysicalSite Key ι n M)
+    (D : MixedIntegerWord Key ι S F n q) (U : MixedPhysicalWeight Key n M)
+    (src : Fin U.weight.count → FixedGaussianMaterial site) (other : Key → M → ℝ) (wave : Key → ℝ)
+    (mask : X → ℝ) (named : ∀ a, U.label a=Finsupp.single (Sum.inl a.val) 1)
+    (inside : D.domain ⊆ (site.chart D.source).target) :
+    let L := site.withMaterialPhases (chargedPhaseRegister src other) wave
+    let W := D.withFoldedSource tensor L U U U 0 mask
+    let e := site.chart D.source
+    ∀ (cover : MixedPrimaryCover L U) (geometry : Fin U.weight.count → ι × X × StrongDual ℝ X),
+      ChargedPhaseLayout cover src geometry → ∀ a : Fin U.weight.count, Sum.inl a.val ∈ D.label.support →
+      ∀ x ∈ W.body, x ∈ site.obs D.source →
+      let φ := L.phase D.source (Sum.inl a.val)
+      let cov := (geometry a).2.2
+      (φ =ᶠ[𝓝 x] fun y ↦ cov ((site.chart (cover.source a)) (e.symm y)-(geometry a).2.1)) ∧
+      ∀ N k : ℕ, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k φ x‖ ≤
+          ‖cov‖*(site.atlas.integerPacketTransitionCost site.window site.closed site.inside N)^k := by
+  classical
+  intro L W e cover geometry layout a letter x used observed φ cov
+  have target : x ∈ e.target :=
+    nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff D.source) _ _ observed
+  have support := Endpoint.folded_primary_body_in_registered_support tensor site D
+    (chargedPhaseRegister src other) wave U mask named inside cover x used target a letter
+  have hit : e.symm x ∈ (src a).chart.symm '' (src a).body := by
+    obtain ⟨y,hy,back⟩ := support
+    exact ⟨y,(layout a).2.2.2.2 hy,by simpa only [FixedGaussianMaterial.chart,(layout a).2.1] using back⟩
+  refine ⟨layout.observer_germ other a e target support,?_⟩
+  intro N k first high
+  exact (layout.phase_price_of_source_body other a D.source x observed hit N).2 k first high
+
+#print axioms CriticalEmbedding.Endpoint.folded_primary_phase_on_body
+
+
+theorem _root_.CriticalEmbedding.Endpoint.exists_physical_projection_positive_jet_price
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (Mrow R_B : ℝ) (N : ℕ) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (b : {s : ℝ // 0 < s}) (Ω Z : Set X) (row : X → S →L[ℝ] CriticalEmbedding.E q),
+      IsOpen Ω → Z ⊆ Ω → (∀ x ∈ Ω, Function.Surjective (row x)) →
+      ContDiffOn ℝ ∞ row Ω →
+      (∀ k, 1 ≤ k → k ≤ N → ∀ x ∈ Z, (b:ℝ)^k*‖iteratedFDeriv ℝ k row x‖ ≤ Mrow) →
+      (∀ x ∈ Z, ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (row x)‖ ≤ R_B) →
+      ForcingJet N b Ω Z (fun x ↦ metricKernelProjection met (row x)) fee := by
+  obtain ⟨A,hA,operator⟩ := exists_metricKernelProjection_derivative_price_of_rightInverse
+    (W := CriticalEmbedding.E q) met positive R_B N
+  let m₀ := max 1 Mrow
+  have one : 1 ≤ m₀ := le_max_left _ _
+  let cost := fun k : ℕ ↦ (k.factorial:ℝ)*A*m₀^k
+  have nonneg (k : ℕ) : 0 ≤ cost k := mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hA) (pow_nonneg (zero_le_one.trans one) _)
+  refine ⟨∑ k ∈ Finset.range (N+1), cost k,Finset.sum_nonneg (fun k _ ↦ nonneg k),?_⟩
+  intro b Ω Z row op inside onto regRow inner inverse
+  let proj := (metricKernelProjection met : (S →L[ℝ] CriticalEmbedding.E q) → (S →L[ℝ] S))
+  have smooth := contDiffOn_metricKernelProjection (fun _ ↦ met) row contDiffOn_const regRow
+    (fun _ _ ↦ positive) onto
+  refine ⟨smooth,smooth.of_le (by simp),Finset.sum_nonneg (fun k _ ↦ nonneg k),?_⟩
+  intro k hk x hx
+  let h := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  let R := metricRowRightInverse h (row x)
+  have right : (row x).comp R = ContinuousLinearMap.id ℝ (CriticalEmbedding.E q) := by
+    apply ContinuousLinearMap.ext
+    exact metricRowRightInverse_rightInverse h (fun v hv ↦ real_inner_self_pos.mpr hv) (row x) (onto x (inside hx))
+  obtain ⟨regular,outer⟩ := operator (row x) R right (inverse x hx)
+  obtain ⟨nbhd,near,reg⟩ := regular.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
+  obtain ⟨O,hO,openO,pointO⟩ := mem_nhds_iff.mp near
+  have nearU : Ω ∩ row ⁻¹' O ∈ 𝓝 x := inter_mem (op.mem_nhds (inside hx))
+    ((regRow.continuousOn.continuousAt (op.mem_nhds (inside hx))).preimage_mem_nhds (openO.mem_nhds pointO))
+  obtain ⟨U,hU,openU,pointU⟩ := mem_nhds_iff.mp nearU
+  have smoothU : ContDiffOn ℝ (k : ℕ∞ω) row U := (regRow.mono (fun _ hz ↦ (hU hz).1)).of_le (by simp)
+  have maps : MapsTo row U O := fun _ hy ↦ (hU hy).2
+  have chain := norm_iteratedFDerivWithin_comp_le (reg.mono hO) smoothU (n := k) le_rfl
+    openO.uniqueDiffOn openU.uniqueDiffOn maps pointU (C := A) (D := m₀/(b:ℝ))
+    (fun i hi ↦ by rw [iteratedFDerivWithin_of_isOpen i openO pointO]; exact outer i (hi.trans hk))
+    (fun i hi hik ↦ by
+      rw [iteratedFDerivWithin_of_isOpen i openU pointU,div_pow]
+      apply (le_div_iff₀ (pow_pos b.property i)).2
+      rw [mul_comm]
+      have power : m₀ ≤ m₀^i := by simpa only [pow_one] using pow_le_pow_right₀ one hi
+      exact (inner i hi (hik.trans hk) x hx).trans ((le_max_right 1 Mrow).trans power))
+  rw [iteratedFDerivWithin_of_isOpen k openU pointU] at chain
+  calc
+    _ ≤ (b:ℝ)^k*((k.factorial:ℝ)*A*(m₀/(b:ℝ))^k) := mul_le_mul_of_nonneg_left chain (pow_nonneg b.property.le _)
+    _ = cost k := by dsimp only [cost]; rw [div_pow]; field_simp [b.property.ne'] <;> ring
+    _ ≤ _ := Finset.single_le_sum (fun l _ ↦ nonneg l) (Finset.mem_range.mpr (by omega))
+
+#print axioms CriticalEmbedding.Endpoint.exists_physical_projection_positive_jet_price
+
+/-- The early constant is shared by both unmodulated normal envelopes of the
+actual folded word. The price of the selected source enters linearly; the
+zeroth material row comes from the divided full second form of the same map. -/
+theorem _root_.CriticalEmbedding.Endpoint.exists_folded_normal_envelope_price
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ u : S, u ≠ 0 → 0 < met u u) (N : ℕ)
+    (H₀ R₀ R_B F₀ E₀ : ℝ) (hH : 0 ≤ H₀) (hR : 0 ≤ R₀) (hinv : 0 ≤ R_B)
+    (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
+      (site : MixedPhysicalSite Key ι n M) (D : MixedIntegerWord Key ι S F n q)
+      (U V Z : MixedPhysicalWeight Key n M) (grade : Fin 3) (mask : X → ℝ),
+      let W := D.withFoldedSource tensor site U V Z grade mask
+      let e := site.chart D.source
+      let G := site.G ∘ (e.symm : X → M)
+      let b : {s : ℝ // 0 < s} := ⟨Real.sqrt (site.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+      let B := physicalMaterialShapeRow tensor site.slope G D.frame D.strength
+      let source := fun im : Bool ↦ if im then W.forcing.2 else W.forcing.1
+      let ν := fun (im : Bool) (y : X) ↦ D.frame y (D.strength y
+        ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm
+          ((-1/2:ℝ) • metricRowCoefficient met (B y) (source im y))))
+      MixedWordNativeSource tensor D site U V Z grade N mask →
+      IsOpen D.domain → D.domain ⊆ e.target → D.samples ⊆ D.domain → site.amplitude^D.exponent ≤ 1 →
+      ∀ (cG G₀ : ℝ), PhysicalSourceRowGeometry tensor site.slope G D.frame D.strength D.domain D.samples b b N
+        cG G₀ R₀ R_B F₀ E₀ →
+      (∀ x ∈ D.samples, ‖site.slope⁻¹ • nativeSecondFormArray G x‖ ≤ H₀) →
+      ∀ im, ForcingJet N b D.domain D.samples (ν im) (fee*max 0 D.seed) := by
+  let B₀ := ‖Coefficients.ReachedShape.assembleShapeRows q tensor‖*(F₀*E₀*H₀)
+  have hB : 0 ≤ B₀ := mul_nonneg (norm_nonneg _) (mul_nonneg (mul_nonneg hF hE) hH)
+  let Mrow := B₀+‖Coefficients.ReachedShape.assembleShapeRows q tensor‖*R₀
+  obtain ⟨liftFee,liftNonneg,buyLift⟩ :=
+    PhysicalSourceRowGeometry.normalSynthesisMap_jet (k:=q) tensor N B₀ R₀ R_B F₀ E₀ hB hR hinv hF hE
+  obtain ⟨projectionFee,hProj,buyProjection⟩ := Endpoint.exists_physical_projection_positive_jet_price
+    (n:=n) (q:=q) met positive Mrow R_B N
+  let price := (2:ℝ)^N*liftFee*(1/2*(1+(2:ℝ)^N*projectionFee))
+  have priceNonneg : 0 ≤ price := by dsimp only [price]; positivity
+  refine ⟨price,priceNonneg,?_⟩
+  intro F ι _ _ _ site D U V Z grade mask W e G b B source ν native op inside sample small cG G₀ geo full im
+  have narrow : (b:ℝ) ≤ 1 := by simpa only [b,Real.sqrt_one] using Real.sqrt_le_sqrt small
+  have zero (x : X) (hx : x ∈ D.samples) : ‖B x‖ ≤ B₀ :=
+    PhysicalSourceRowGeometry.material_row_norm_of_full_normal tensor geo hF hE hH x hx (full x hx)
+  have rows : ForcingJet N b D.domain D.samples B Mrow :=
+    primary_material_row_jet tensor geo op sample narrow hR hB zero
+  have lift := buyLift b narrow site.slope cG G₀ G D.frame D.strength D.domain D.samples op sample geo zero
+  have projection := buyProjection b D.domain D.samples B op sample geo.onto geo.rowSmooth
+    (fun k _ hk x hx ↦ rows.budget.2.2 k hk x hx) geo.inverse
+  have input := native.folded_input op inside sample small
+  change IntegerReturnInput D.domain D.samples D.outerBody b N D.seed W.forcing at input
+  have cov : ForcingJet N b D.domain D.samples (source im) (max 0 D.seed) := by
+    cases im
+    · exact ⟨input.1,input.1.of_le (by simp),le_max_left _ _,
+        fun k hk x hx ↦ ((input.2.2.2 k hk x hx).1).trans (le_max_right _ _)⟩
+    · exact ⟨input.2.1,input.2.1.of_le (by simp),le_max_left _ _,
+        fun k hk x hx ↦ ((input.2.2.2 k hk x hx).2).trans (le_max_right _ _)⟩
+  have result := normal_position_jet_from_synthesis tensor met site.slope G D.frame D.strength
+    (source im) op sample geo.onto projection lift cov
+  convert result using 1 <;> dsimp only [price] <;> ring
+
+#print axioms CriticalEmbedding.Endpoint.exists_folded_normal_envelope_price
+
+
+private theorem folded_normal_trig_jet (im : Bool) (N : ℕ) (Ω Z : Set X)
+    (op : IsOpen Ω) (sample : Z ⊆ Ω) (w b : {s : ℝ // 0 < s}) (wb : (w:ℝ) ≤ b) (b1 : (b:ℝ) ≤ 1)
+    (ψ : X → ℝ) (R : X → Y) (reg : ContDiffOn ℝ ∞ ψ Ω) {M K : ℝ}
+    (phase : ∀ k < N, ∀ x ∈ Z, (b:ℝ)^k*‖iteratedFDeriv ℝ (k+1) ψ x‖ ≤ M)
+    (paid : ForcingJet N b Ω Z R K) :
+    let C := GlobalEmbedding.Continuation.euclideanTargetCoordinateCost (criticalDim n)*
+      GlobalEmbedding.Paper.incrementsFastMultiplierConstant N M
+    ForcingJet N w Ω Z (GlobalEmbedding.Continuation.actualTrigModulation im ψ w R) (max 0 C*K) := by
+  intro C
+  have smooth := GlobalEmbedding.Continuation.actualTrigModulation_contDiffOn im ψ w R Ω reg paid.smooth
+  refine ⟨smooth,smooth.of_le (by simp),mul_nonneg (le_max_left _ _) paid.budget.2.1,?_⟩
+  intro k hk x hx
+  exact (GlobalEmbedding.Continuation.actualTrigModulation_weighted_jet_bound im N k hk Ω op
+    ψ R reg paid.smooth x (sample hx) w b M K w.property wb b1 paid.budget.2.1
+    (fun l hl ↦ phase l hl x hx) (fun l hl ↦ paid.budget.2.2 l hl x hx)).trans
+    (mul_le_mul_of_nonneg_right (le_max_right _ C) paid.budget.2.1)
+
+
+/-- The doubled charged primary has a placed normal component at its true
+wavelength. The carrier and its transition price are read on the closed
+folded body of the same registered material. The remaining principal is
+exactly the projection tested by the ordinary tangential inverse. -/
+theorem _root_.CriticalEmbedding.Endpoint.exists_priced_charged_double_normal_mode
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (tensor : S ≃ₗ[ℝ] SymmetricSquare X) (met : S ≃L[ℝ] StrongDual ℝ S)
+    (positive : ∀ u : S, u ≠ 0 → 0 < met u u) (m : ℕ)
+    (H₀ R₀ R_B F₀ E₀ V T : ℝ) (hH : 0 ≤ H₀) (hR : 0 ≤ R₀) (hinv : 0 ≤ R_B)
+    (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) (hV : 0 ≤ V) (hT : 1 ≤ T) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι]
+      (site : MixedPhysicalSite Key ι n M) (owner : M → ι) {H : ι → Type*}
+      {law : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)} {body : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)}
+      {r : ℝ} (R : ∀ x : M, OriginalSpatialSiteRoom (h:=q) site (owner x) tensor met (law (owner x)) (body (owner x)) r x)
+      (E : ReachedGaussianPartition R) (i : ↥E.labels) (D : MixedIntegerWord Key ι S F n q)
+      (U : MixedPhysicalWeight Key n M) (src : Fin U.weight.count → FixedGaussianMaterial site)
+      (other : Key → M → ℝ) (later : Key → ℝ) (mask : X → ℝ) (slot : Fin U.weight.count),
+      let e := site.chart D.source
+      let w : {s : ℝ // 0 < s} := ⟨site.amplitude^D.exponent,Real.rpow_pos_of_pos site.positive _⟩
+      let b : {s : ℝ // 0 < s} := ⟨Real.sqrt (w:ℝ),Real.sqrt_pos.2 w.property⟩
+      let phase := chargedPhaseRegister src other
+      let wave := chargedWaveRegister U.weight.count b later
+      let L := site.withMaterialPhases phase wave
+      let W := D.withFoldedSource tensor L U U U 0 mask
+      let G := site.G ∘ (e.symm : X → M)
+      let B := physicalMaterialShapeRow tensor site.slope G D.frame D.strength
+      let P := fun x ↦ metricKernelProjection met (B x)
+      let a := materialIntegerPhase D.label (L.phase D.source) (L.wavelength D.source)
+      let rhs := fun (im : Bool) (y : X) ↦ if im then
+        (a y).im • W.forcing.1 y+(a y).re • W.forcing.2 y else
+        (a y).re • W.forcing.1 y-(a y).im • W.forcing.2 y
+      let ν := fun (im : Bool) (y : X) ↦ D.frame y (D.strength y
+        ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm ((-1/2:ℝ) • metricRowCoefficient met (B y) (rhs im y))))
+      let principal := fun u v x ↦
+        let t := tensor.symm (symmetricSquareProduct X u v)
+        (W.forcing.1 x t : ℂ)+Complex.I*(W.forcing.2 x t:ℂ)-
+          ((W.forcing.1 x (P x t):ℂ)+Complex.I*(W.forcing.2 x (P x t):ℂ))
+      let value := K*max 0 D.seed
+      D.label = Finsupp.single (.inl slot.val : Key) (2:ℤ) →
+      (∀ l, U.label l=Finsupp.single (.inl l.val : Key) 1) →
+      ∀ (cover : MixedPrimaryCover L U) (geometry : Fin U.weight.count → ι × X × StrongDual ℝ X),
+      ChargedPhaseLayout cover src geometry → ‖(geometry slot).2.2‖ ≤ V → site.transition (m+1) ≤ T →
+      MixedWordNativeSource tensor D L U U U 0 (m+1) mask → IsOpen D.domain → D.domain ⊆ e.target →
+      D.samples ⊆ D.domain → IsCompact D.outerBody → D.outerBody ⊆ D.domain →
+      D.samples ∩ W.body ⊆ site.obs D.source → (w:ℝ) ≤ 1 → ∀ cG G₀ : ℝ,
+      PhysicalSourceRowGeometry tensor site.slope G D.frame D.strength D.domain D.samples b b (m+1) cG G₀ R₀ R_B F₀ E₀ →
+      (∀ x ∈ D.samples, ‖site.slope⁻¹ • nativeSecondFormArray G x‖ ≤ H₀) →
+      Nonempty (PlacedIntegerMode site.G e D.domain D.samples W.body site.slope w m value (value/(w:ℝ)) 0
+        a principal (fun _ _ _ ↦ 0) (ν false) (ν true)) := by
+  classical
+  obtain ⟨slowFee,hs,buy⟩ := Endpoint.exists_folded_normal_envelope_price (n:=n) (q:=q) (M:=M)
+    tensor met positive (m+1) H₀ R₀ R_B F₀ E₀ hH hR hinv hF hE
+  let Mφ := 2*(V*T^(m+2))
+  let C := GlobalEmbedding.Continuation.euclideanTargetCoordinateCost (criticalDim n)*
+    GlobalEmbedding.Paper.incrementsFastMultiplierConstant (m+1) Mφ
+  let fee := 2*(max 0 C*slowFee)
+  have nn : 0 ≤ fee := mul_nonneg (by norm_num) (mul_nonneg (le_max_left _ _) hs)
+  refine ⟨fee,nn,?_⟩
+  intro F ι _ _ _ site owner H law body r R E i D U src other later mask slot e w b phase wave
+    L W G B P a rhs ν principal value label named cover geometry layout bounded transition native op inside sample
+    compact buffer seen small cG G₀ geo full
+  let key := (Sum.inl slot.val : Key)
+  let φ := L.phase D.source key
+  let ψ := fun y : X ↦ (2:ℝ) • φ y
+  let live := D.samples ∩ W.body
+  have liveIn : live ⊆ D.domain := fun _ hx ↦ sample hx.1
+  have sq : (b:ℝ)^2 = w := Real.sq_sqrt w.property.le
+  have wb : (w:ℝ) ≤ b := by nlinarith [b.property,w.property,small,mul_nonneg w.property.le (sub_nonneg.mpr small)]
+  have b1 : (b:ℝ) ≤ 1 := by simpa only [b,Real.sqrt_one] using Real.sqrt_le_sqrt small
+  have atlas : e ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart _) (site.center _) site.scale
+  have fReg : ContDiffOn ℝ ∞ φ D.domain := by
+    intro y hy
+    change ContDiffWithinAt ℝ ∞ (chargedPhaseRegister src other (.inl slot.val) ∘ (e.symm : X → M)) D.domain y
+    simp only [chargedPhaseRegister,dif_pos slot.isLt]
+    exact ((((src slot).extension.smooth _).comp y (contMDiffAt_symm_of_mem_maximalAtlas atlas (inside hy))).contDiffAt).contDiffWithinAt
+  have ψreg : ContDiffOn ℝ ∞ ψ D.domain := fReg.const_smul 2
+  have mark : key ∈ D.label.support := by simp [label,key]
+  have phasePrice (k : ℕ) (hk : k < m+1) (x : X) (hx : x ∈ live) :
+      (b:ℝ)^k*‖iteratedFDeriv ℝ (k+1) ψ x‖ ≤ Mφ := by
+    have actual := (Endpoint.folded_primary_phase_on_body tensor site D U src other wave mask named inside
+      cover geometry layout slot mark x hx.2 (seen hx)).2 (m+1) (k+1) (by omega) (by omega)
+    have ζ : 0 ≤ site.transition (m+1) := zero_le_one.trans
+      (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside (m+1)).1
+    have scale : site.transition (m+1)^(k+1) ≤ T^(m+2) :=
+      (pow_le_pow_left₀ ζ transition _).trans (pow_le_pow_right₀ hT (by omega))
+    have read : ‖iteratedFDeriv ℝ (k+1) φ x‖ ≤ V*T^(m+2) :=
+      actual.trans (mul_le_mul bounded scale (pow_nonneg ζ _) hV)
+    have atX : ContDiffAt ℝ (k+1) φ x := (fReg.contDiffAt (op.mem_nhds (liveIn hx))).of_le (by simp)
+    change (b:ℝ)^k*‖iteratedFDeriv ℝ (k+1) ((2:ℝ) • φ) x‖ ≤ _
+    rw [iteratedFDeriv_const_smul_apply atX,norm_smul,Real.norm_eq_abs,abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
+    exact (mul_le_mul_of_nonneg_right (pow_le_one₀ b.property.le b1) (mul_nonneg (by norm_num) (norm_nonneg _))).trans
+      (by simpa only [one_mul,Mφ] using mul_le_mul_of_nonneg_left read (by norm_num : (0:ℝ) ≤ 2))
+  have angle (y : X) : a y = Complex.exp (((ψ y/(w:ℝ):ℝ):ℂ)*Complex.I) := by
+    have atKey : L.wavelength D.source (.inl slot.val) = (w:ℝ) := by
+      change chargedWaveRegister U.weight.count (b:ℝ) later (.inl slot.val) = (w:ℝ)
+      simpa only [chargedWaveRegister,if_pos slot.isLt] using sq
+    have addAngles : (∑ l ∈ D.label.support, (D.label l:ℝ)*L.phase D.source l y/L.wavelength D.source l) =
+        ψ y/(w:ℝ) := by
+      rw [label]
+      simp [atKey,ψ,φ,key,smul_eq_mul]
+    rw [mul_comm _ Complex.I,←addAngles]
+    exact congrFun (integer_carrier_product_eq_exp D.label (L.phase D.source) (L.wavelength D.source)) y
+  have areg : ContDiffOn ℝ ∞ a D.domain := by
+    have f : a = fun y ↦ Complex.exp (((ψ y/(w:ℝ):ℝ):ℂ)*Complex.I) := funext angle
+    rw [f]
+    exact ((Complex.ofRealCLM.contDiff.comp_contDiffOn (ψreg.div_const _)).mul contDiffOn_const).cexp
+  have unit (x : X) (_ : x ∈ D.domain) : a x ≠ 0 := by rw [angle]; exact Complex.exp_ne_zero _
+  let slow := fun (im : Bool) (y : X) ↦ D.frame y (D.strength y
+    ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E q)).symm ((-1/2:ℝ) •
+      metricRowCoefficient met (B y) ((if im then W.forcing.2 else W.forcing.1) y))))
+  have paid (im : Bool) : ForcingJet (m+1) b D.domain D.samples (slow im) (slowFee*max 0 D.seed) :=
+    buy L D U U U 0 mask native op inside sample small cG G₀ geo full im
+  have localPaid (im : Bool) : ForcingJet (m+1) b D.domain live (slow im) (slowFee*max 0 D.seed) :=
+    ⟨(paid im).smooth,(paid im).budget.1,(paid im).budget.2.1,fun k hk y hy ↦ (paid im).budget.2.2 k hk y hy.1⟩
+  let trig := fun (s im : Bool) ↦ GlobalEmbedding.Continuation.actualTrigModulation s ψ w (slow im)
+  have priced (s im : Bool) : ForcingJet (m+1) w D.domain live (trig s im) (max 0 C*(slowFee*max 0 D.seed)) :=
+    folded_normal_trig_jet s (m+1) D.domain live op liveIn w b wb b1 ψ (slow im) ψreg phasePrice (localPaid im)
+  have realPart (y : X) : ν false y = (trig false false-trig true true) y := by
+    rw [(folded_position_modulation met (B y) (D.frame y) (D.strength y) (W.forcing.1 y) (W.forcing.2 y) (a y)).1]
+    ext k
+    change (a y*(((slow false y k:ℝ):ℂ)+Complex.I*((slow true y k:ℝ):ℂ))).re = _
+    simp [trig,GlobalEmbedding.Continuation.actualTrigModulation,angle,Complex.exp_ofReal_mul_I_re,
+      Complex.exp_ofReal_mul_I_im,Complex.mul_re,Complex.mul_im]
+  have imagPart (y : X) : ν true y = (trig true false+trig false true) y := by
+    rw [(folded_position_modulation met (B y) (D.frame y) (D.strength y) (W.forcing.1 y) (W.forcing.2 y) (a y)).2]
+    ext k
+    change (a y*(((slow false y k:ℝ):ℂ)+Complex.I*((slow true y k:ℝ):ℂ))).im = _
+    simp [trig,GlobalEmbedding.Continuation.actualTrigModulation,angle,Complex.exp_ofReal_mul_I_re,
+      Complex.exp_ofReal_mul_I_im,Complex.mul_re,Complex.mul_im,add_comm]
+  have jetsLive (im : Bool) : ForcingJet (m+1) w D.domain live (ν im) value := by
+    have cost : max 0 C*(slowFee*max 0 D.seed) + max 0 C*(slowFee*max 0 D.seed) = value := by
+      dsimp only [value,fee]; ring
+    cases im
+    · rw [←cost,funext realPart]
+      exact ForcingJet.sub op liveIn (priced false false) (priced true true)
+    · rw [←cost,funext imagPart]
+      exact ForcingJet.add op liveIn (priced true false) (priced false true)
+  have jets (im : Bool) : ForcingJet (m+1) w D.domain D.samples (ν im) value := by
+    refine ⟨(jetsLive im).smooth,(jetsLive im).budget.1,(jetsLive im).budget.2.1,?_⟩
+    intro k hk y hy
+    by_cases h : y ∈ W.body
+    · exact (jetsLive im).budget.2.2 k hk y ⟨hy,h⟩
+    · have closed : IsClosed W.body := isClosed_closure
+      have zero : ν im =ᶠ[𝓝 y] (fun _ ↦ (0 : Y)) := by
+        filter_upwards [op.mem_nhds (sample hy),closed.compl_mem_nhds h] with z hz out
+        obtain ⟨re,imag⟩ := mixedWordBody_exterior W.forcing hz out
+        cases im <;> simp [ν,rhs,re,imag,metricRowCoefficient]
+      rw [(zero.iteratedFDeriv ℝ k).eq_of_nhds]
+      simpa using (jetsLive im).budget.2.1
+  obtain ⟨mode,smoo,rs,isupp,germs,reading⟩ := Endpoint.charged_folded_normal_positions R E i D
+    phase wave U U U 0 mask (m+1) native op inside sample compact buffer small geo areg
+  have raw := native.folded_input op inside sample small
+  have sub : W.body ⊆ D.outerBody := mixedWordBody_subset W.forcing compact.isClosed raw.2.2.1
+  exact placed_normal_component site e D.domain D.samples W.body op inside sample (sub.trans buffer) w m value
+    a unit principal ν mode smoo rs isupp germs jets reading
+
+#print axioms CriticalEmbedding.Endpoint.exists_priced_charged_double_normal_mode
+
 end SampledPureReturn
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
