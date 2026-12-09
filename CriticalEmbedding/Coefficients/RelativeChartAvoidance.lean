@@ -1,4 +1,3 @@
-import CriticalEmbedding.Coefficients.NonpolarIncidenceCharts
 import CriticalEmbedding.Coefficients.RelativeRootTranslations
 import CriticalEmbedding.Coefficients.NativeSmoothSmallEndpoint
 

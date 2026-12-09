@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.EnergyProductHemisphere
+import CriticalEmbedding.Coefficients.NativeDiscriminantSlice
 
 /-! The small and large physical incidence in a chart of the same
 sphere-product. The constant-polynomial slice inherits the actual

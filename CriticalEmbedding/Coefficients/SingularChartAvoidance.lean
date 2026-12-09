@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.RelativeChartAvoidance
+import CriticalEmbedding.Coefficients.NonpolarIncidenceCharts
 import CriticalEmbedding.Coefficients.SingularSubdivisionRealization
 import Mathlib.Topology.TietzeExtension
 

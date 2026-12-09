@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeDiscriminantSlice
+import CriticalEmbedding.Coefficients.LowRankEnergyCharts
+import CriticalEmbedding.Stress.SphereHemisphereChart
 
 /-! Independent charts of the prescribed energy spheres before and
 after adjoining the finite polynomial coefficients. The coordinates

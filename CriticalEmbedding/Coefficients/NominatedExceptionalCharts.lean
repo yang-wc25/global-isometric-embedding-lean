@@ -7,6 +7,8 @@ noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
 open Set Function Filter Matrix Module Submodule GlobalEmbedding.Paper Stress Incidence Incidence.OldRows Incidence.OldClassification
+open Incidence.FundedGraph (OldLine)
+open Continuation (ElectedOldRowTests)
 open scoped ContDiff Topology BigOperators Classical InnerProductSpace
 
 variable {V X T : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -15,7 +17,7 @@ variable {V X T : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Finit
 
 private def sphereColumnInclusion (B : OldLine n → FourEnergy →ₗ[ℝ] V) :
     sphereCoefficientTangents B →ₗ[ℝ] FourColumnFamily n V :=
-  (LinearEquiv.piCongrRight fun _ : OldLine n => energyColumnEquiv).toLinearMap.comp
+  (LinearEquiv.piCongrRight fun _ : OldLine n => (energyColumnEquiv (V := V))).toLinearMap.comp
     (sphereCoefficientTangents B).subtype
 
 def sphereSectionDerivative (B : OldLine n → FourEnergy →ₗ[ℝ] V)
@@ -43,7 +45,7 @@ private theorem marked_sphere_smooth (R : OldLine n → ℝ)
   apply contDiffOn_pi.mpr
   intro i
   have height : ContDiff ℝ ∞ (fun z : FourColumnFamily n V × X => z.1 i) :=
-    (contDiff_apply ℝ _ i).comp contDiff_fst
+    (contDiff_pi.mp (contDiff_id : ContDiff ℝ ∞ (id : FourColumnFamily n V → FourColumnFamily n V)) i).comp contDiff_fst
   exact ((height.inner ℝ height).sub contDiff_const).contDiffOn
 
 private theorem marked_sphere_vertical (R : OldLine n → ℝ)
@@ -54,7 +56,10 @@ private theorem marked_sphere_vertical (R : OldLine n → ℝ)
       (fun i => 2*inner ℝ (z.1 i) (a i),F z.2 a,p (G z.2 a)) := by
   let γ (s : ℝ) : FourColumnFamily n V × X := (z.1+s•a,z.2)
   have curve : HasDerivAt (fun s : ℝ => z.1+s•a) a 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const a).const_add z.1
+    rw [hasDerivAt_iff_hasFDerivAt, hasFDerivAt_iff_isLittleOTVS]
+    refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left fun t => ?_
+    change (0 : FourColumnFamily n V) = (z.1 + t • a) - (z.1 + (0:ℝ) • a) - (t-0) • a
+    simp
   have ray : HasDerivAt γ (a,0) 0 := curve.prodMk (hasDerivAt_const _ z.2)
   have hd : HasFDerivAt (nominatedSphereEquations R F G off add p)
       (fderiv ℝ (nominatedSphereEquations R F G off add p) z) (γ 0) := by
@@ -67,7 +72,7 @@ private theorem marked_sphere_vertical (R : OldLine n → ℝ)
     intro i
     have hi := hasDerivAt_pi.mp curve i
     convert (hi.inner ℝ hi).sub_const ((R i)^2) using 1
-    all_goals simp only [γ,Pi.add_apply,Pi.smul_apply,zero_smul,add_zero,real_inner_comm (a i) (z.1 i),two_mul]
+    all_goals simp only [γ,Pi.add_apply,Pi.smul_apply,zero_smul,Pi.zero_apply,add_zero,real_inner_comm (a i) (z.1 i),two_mul]
   apply HasDerivAt.prodMk
   · exact ((F z.2).hasFDerivAt.comp_hasDerivAt 0 curve).add_const (off z.2)
   · exact p.hasFDerivAt.comp_hasDerivAt 0 (((G z.2).hasFDerivAt.comp_hasDerivAt 0 curve).add_const (add z.2))
@@ -116,14 +121,17 @@ theorem nominated_second_local_chart (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
     let col := sphereColumnInclusion B
     let rem : C := y.2.2-p (G x (rad+col u))
     obtain ⟨v,hv⟩ := rem.property
-    have hp : p (S v)=rem := (congrArg p hv).trans (C.projectionOnto_apply_left hN rem)
+    have hp : p (S v)=rem := (congrArg p hv).trans (Submodule.projectionOnto_apply_left hN rem)
     let a := rad+col u+col v.val
     refine ⟨(a,0),?_⟩
     rw [marked_sphere_vertical R F G off add p z a hdiff]
     apply Prod.ext
     · ext i
-      have tu : inner ℝ (fourEnergyColumns (B i)) (col u i)=0 := u.property i (Finset.mem_univ _)
-      have tv : inner ℝ (fourEnergyColumns (B i)) (col v.val i)=0 := v.val.property i (Finset.mem_univ _)
+      have tangent (H : sphereCoefficientTangents B) : inner ℝ (fourEnergyColumns (B i)) (col H i)=0 := by
+        change coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (B i) (H.val i) = 0
+        exact H.property i (Set.mem_univ i)
+      have tu := tangent u
+      have tv := tangent v.val
       change 2*inner ℝ (fourEnergyColumns (B i)) (rad i+col u i+col v.val i)=y.1 i
       rw [inner_add_right,inner_add_right,tu,tv,add_zero,add_zero]
       change 2*inner ℝ (fourEnergyColumns (B i)) (t i • fourEnergyColumns (B i))=_
@@ -153,8 +161,14 @@ theorem nominated_second_local_chart (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
     simpa only [Module.finrank_prod,Module.finrank_fintype_fun_eq_card,Fintype.card_fin,Nat.add_assoc] using dim
   · rw [image]
     rintro y ⟨hy,zero⟩
-    exact ⟨hy,Prod.ext (congrArg Prod.fst zero) (Prod.ext (congrArg (fun z => z.2.1) zero)
-      (by change p (G y.2 y.1+add y.2)=0; rw [show G y.2 y.1+add y.2=0 from congrArg (fun z => z.2.2) zero,map_zero]))⟩
+    change full y = 0 at zero
+    have radial := congrArg (fun v : (OldLine n → ℝ) × (Fin w → ℝ) × (Fin w → ℝ) => v.1) zero
+    have hfirst := congrArg (fun v : (OldLine n → ℝ) × (Fin w → ℝ) × (Fin w → ℝ) => v.2.1) zero
+    have hsecond : G y.2 y.1 + add y.2 = 0 :=
+      congrArg (fun v : (OldLine n → ℝ) × (Fin w → ℝ) × (Fin w → ℝ) => v.2.2) zero
+    refine ⟨hy,Prod.ext radial (Prod.ext hfirst ?_)⟩
+    change p (G y.2 y.1 + add y.2) = 0
+    rw [hsecond,map_zero]
   · rw [image]
     rintro y ⟨hy,eq⟩
     refine ⟨hUO hy,?_,congrArg (fun z => z.2.1) eq⟩
@@ -197,7 +211,10 @@ theorem countable_nominated_second_charts (R : OldLine n → ℝ) (hR : ∀ i,0<
       nominated_second_local_chart R hR F G off add O hO hF hG B z.2 (by rw [coeff]; exact ho)
         (fun i => by simpa only [congrFun coeff i] using energy i)
         (by rw [coeff]; exact first) (by rw [coeff]; exact second) onto
-    refine ⟨U,hU,by rw [coeff] at hzU; exact hzU,d,W,g,by omega,hW,hg,hout,?_⟩
+    have rank' : q ≤ Module.finrank ℝ ((sphereSectionDerivative B (G z.2)).domRestrict
+        (sphereSectionDerivative B (F z.2)).ker).range := rank
+    have paid := (Nat.add_le_add_left rank' (d+Fintype.card (OldLine n)+w)).trans dim.le
+    refine ⟨U,hU,by rw [coeff] at hzU; exact hzU,d,W,g,paid,hW,hg,hout,?_⟩
     intro y hy
     obtain ⟨_,en,f,g',_⟩ := hy.1
     apply hin
@@ -207,6 +224,9 @@ theorem countable_nominated_second_charts (R : OldLine n → ℝ) (hR : ∀ i,0<
     rw [real_inner_self_eq_norm_sq,en i,sub_self]
   choose U hU hu d W g hdim hW hg hout hsub using localChart
   have cover : S⊆⋃ a : S,U a := fun s hs => mem_iUnion.mpr ⟨⟨s,hs⟩,hu ⟨s,hs⟩⟩
+  let euclid : (FourColumnFamily n V × X) ≃L[ℝ] (Fin (Module.finrank ℝ (FourColumnFamily n V × X)) → ℝ) :=
+    ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℝ).symm
+  letI : SecondCountableTopology (FourColumnFamily n V × X) := euclid.toHomeomorph.secondCountableTopology
   obtain ⟨t,ht,hcov⟩ := (HereditarilyLindelofSpace.isLindelof S).elim_countable_subcover U hU cover
   refine ⟨t,ht,fun i => d i.val,fun i => W i.val,fun i => g i.val,fun i => ⟨hdim _,hW _,hg _,hout _⟩,?_⟩
   intro s hs
@@ -232,6 +252,7 @@ theorem retained_dual_entries_rank {Z : Type*} [AddCommGroup Z] [Module ℝ Z] [
   rw [eq]
   exact (P.equivMapOfInjective e (dualEntries w).injective).finrank_eq.symm
 
+omit [FiniteDimensional ℝ X] in
 theorem smooth_columnFirstRead {O : Set X} (a : X → FourColumnFamily n V)
     (row : OldLine n → X → (Fin w → ℝ) →L[ℝ] ℝ) (l : X → V) (r : OldLine n → X → FourEnergy)
     (ha : ContDiffOn ℝ ∞ a O) (hrow : ∀ i,ContDiffOn ℝ ∞ (row i) O) (hl : ContDiffOn ℝ ∞ l O)
@@ -242,7 +263,9 @@ theorem smooth_columnFirstRead {O : Set X} (a : X → FourColumnFamily n V)
   simp_rw [columnFirstRead_eval]
   apply ContDiffOn.sum
   intro i _
-  have clm := energyColumnOperator.contDiff.comp_contDiffOn ((contDiff_apply ℝ _ i).comp_contDiffOn ha)
+  let op : EnergyColumnSpace V →L[ℝ] (FourEnergy →L[ℝ] V) := energyColumnOperator
+  have clm : ContDiffOn ℝ ∞ (fun z => op (a z i)) O :=
+    op.contDiff.comp_contDiffOn (contDiffOn_pi.mp ha i)
   exact ((hrow i).clm_apply (contDiffOn_const (c := (Pi.single j 1 : Fin w → ℝ)))).mul
     (hl.inner ℝ (clm.clm_apply (hr i)))
 
@@ -251,25 +274,26 @@ mixed angular and projective direction, using the very same matrices at
 the nominated first root. -/
 def columnMixedRead (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
     (row dr : OldLine n → Module.Dual ℝ (Fin w → ℝ)) (l dl : V)
-    (θ : Fin (n/20) → Real.Angle) (ω : Fin (n/20) → ℝ) :
+    (θ : Fin (n/20) → Real.Angle) («ω» : Fin (n/20) → ℝ) :
     FourColumnFamily n V →L[ℝ] (Fin w → ℝ) :=
   columnFirstRead dr l (integerEnergyValue A θ)+columnFirstRead row dl (integerEnergyValue A θ)+
-    columnFirstRead row l (integerEnergyVelocity A θ ω)
+    columnFirstRead row l (integerEnergyVelocity A θ «ω»)
 
 theorem sphereSectionDerivative_mixed (B : OldLine n → FourEnergy →ₗ[ℝ] V)
     (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (row dr : OldLine n → Module.Dual ℝ (Fin w → ℝ)) (l dl : V)
-    (θ : Fin (n/20) → Real.Angle) (ω : Fin (n/20) → ℝ) :
-    sphereSectionDerivative B (columnMixedRead A row dr l dl θ ω)=
-      (dualEntries w).toLinearMap.comp (energySphereMixed B A row dr l dl θ ω) := by
-  ext u j
-  have one := congrFun (columnFirstRead_on_columns dr l (integerEnergyValue A θ) u.val) j
-  have two := congrFun (columnFirstRead_on_columns row dl (integerEnergyValue A θ) u.val) j
-  have three := congrFun (columnFirstRead_on_columns row l (integerEnergyVelocity A θ ω) u.val) j
-  change columnFirstRead dr l _ _ j + columnFirstRead row dl _ _ j + columnFirstRead row l _ _ j=_
-  rw [one,two,three]
-  simp only [energySphereMixed,energySphereReading,LinearMap.comp_apply,LinearMap.add_apply,LinearMap.domRestrict_apply,
-    LinearEquiv.coe_toLinearMap,map_add,Pi.add_apply]
-  rfl
+    (θ : Fin (n/20) → Real.Angle) («ω» : Fin (n/20) → ℝ) :
+    sphereSectionDerivative B (columnMixedRead A row dr l dl θ «ω»)=
+      (dualEntries w).toLinearMap.comp (energySphereMixed B A row dr l dl θ «ω») := by
+  apply LinearMap.ext
+  intro u
+  change
+    columnFirstRead dr l (integerEnergyValue A θ) (fun i => fourEnergyColumns (u.val i)) +
+        columnFirstRead row dl (integerEnergyValue A θ) (fun i => fourEnergyColumns (u.val i)) +
+        columnFirstRead row l (integerEnergyVelocity A θ «ω») (fun i => fourEnergyColumns (u.val i)) =
+      dualEntries w (scalarIncidenceVariation dr l (integerEnergyValue A θ) u.val +
+        scalarIncidenceVariation row dl (integerEnergyValue A θ) u.val +
+        scalarIncidenceVariation row l (integerEnergyVelocity A θ «ω») u.val)
+  simp only [columnFirstRead_on_columns,map_add]
 
 /-- The actual small second-row span is paid at the second mark. Distinct
 lines and nontrivial angular velocities contribute the full remaining
@@ -286,8 +310,8 @@ theorem nominated_physical_chart_ranks (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
     Surjective F ∧
       (∀ l'∉Submodule.span ℝ {l},Module.finrank ℝ ((G l').domRestrict F.ker).range=w) ∧
       (θ≠φ → q≤Module.finrank ℝ ((G l).domRestrict F.ker).range) ∧
-      ∀ ω : Fin (n/20) → ℝ,Submodule.span ℝ (range fun i : varyingTorusRows A ω => row i.val)=⊤ →
-        ∀ dr dl,Module.finrank ℝ ((sphereSectionDerivative B (columnMixedRead A row dr l dl θ ω)).domRestrict F.ker).range=w := by
+      ∀ «ω» : Fin (n/20) → ℝ,Submodule.span ℝ (range fun i : varyingTorusRows A «ω» => row i.val)=⊤ →
+        ∀ dr dl,Module.finrank ℝ ((sphereSectionDerivative B (columnMixedRead A row dr l dl θ «ω»)).domRestrict F.ker).range=w := by
   intro F G
   have first := energySphereReading_onto B row l hl (integerEnergyValue A θ)
     (fun i => (fourHarmonic_energy_coordinates accelerationEnergyCoordinates).1 _) detect rank
@@ -308,11 +332,11 @@ theorem nominated_physical_chart_ranks (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
     obtain ⟨s,hs,sub⟩ := a.2 ne
     rw [eq]
     exact (reserve s hs).trans (Submodule.finrank_mono (sub l hl))
-  · intro ω sp dr dl
-    change Module.finrank ℝ ((sphereSectionDerivative B (columnMixedRead A row dr l dl θ ω)).domRestrict
+  · intro «ω» sp dr dl
+    change Module.finrank ℝ ((sphereSectionDerivative B (columnMixedRead A row dr l dl θ «ω»)).domRestrict
       (sphereSectionDerivative B (columnFirstRead row l _)).ker).range=_
     rw [sphereSectionDerivative_mixed,sphereSectionDerivative_physical,retained_dual_entries_rank,
-      LinearMap.range_eq_top.mpr (energySphere_retained_mixed B A row dr l dl hl θ ω sp rank),
+      LinearMap.range_eq_top.mpr (energySphere_retained_mixed B A row dr l dl hl θ «ω» sp rank),
       finrank_top,Subspace.dual_finrank_eq,Module.finrank_fin_fun]
 
 #print axioms countable_nominated_second_charts
