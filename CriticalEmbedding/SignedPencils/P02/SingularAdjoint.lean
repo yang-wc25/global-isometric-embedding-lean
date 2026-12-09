@@ -91,9 +91,12 @@ theorem orthogonalRangeSection_smul (A : E →ₗ[ℝ] F) {a : ℝ} (ha : a ≠ 
   apply orthogonalRangeSection_eq_of_lift (a • A) f
   · rw [hker]
     exact A.kerᗮ.smul_mem _ (orthogonalRangeSection_mem_ker_orthogonal A f)
-  · rw [hrange]
-    change a • A (a⁻¹ • orthogonalRangeSection A f) = A.range.starProjection f
-    rw [map_smul, smul_smul, mul_inv_cancel₀ ha, one_smul, apply_orthogonalRangeSection]
+  · calc
+      (a • A) (a⁻¹ • orthogonalRangeSection A f) = A.range.starProjection f := by
+        change a • A (a⁻¹ • orthogonalRangeSection A f) = A.range.starProjection f
+        rw [map_smul, smul_smul, mul_inv_cancel₀ ha, one_smul, apply_orthogonalRangeSection]
+      _ = (a • A).range.starProjection f :=
+        (congrArg (fun K : Submodule ℝ F => K.starProjection f) hrange).symm
 
 theorem norm_orthogonalRangeSection_le_of_singularValue_floor (A : E →ₗ[ℝ] F) {γ : ℝ}
     (hγ : 0 < γ) (hfloor : ∀ i < finrank ℝ A.range, γ ≤ A.singularValues i) :
