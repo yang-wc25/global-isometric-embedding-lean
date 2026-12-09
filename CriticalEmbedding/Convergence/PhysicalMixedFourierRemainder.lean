@@ -43,7 +43,11 @@ private theorem gridGram_zero_slots {A B : QuarticWeight n M} {pa : WeightCarrie
   simp only [formalTrigMean,Fintype.sum_sum_type,jointVelocityLabels,jointLeftVelocity,jointRightVelocity,
     Sum.elim_inl,Sum.elim_inr,Prod.fst_zero,Prod.snd_zero,inner_zero_left,inner_zero_right,
     add_zero,zero_add,sub_zero,zero_div,ite_self,Finset.sum_const_zero] at eq
-  convert eq
+  rw [eq]
+  apply Finset.sum_congr rfl; intro i _
+  apply Finset.sum_congr rfl; intro j _
+  dsimp only [x, y]
+  congr 1 <;> (split_ifs <;> rfl)
 
 theorem physicalGram_zero_transpose {A B : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
     (ka : LiftedWeightCarriers pa Row) (kb : LiftedWeightCarriers pb Row) (e : OpenPartialHomeomorph M X)
@@ -56,8 +60,18 @@ theorem physicalGram_zero_transpose {A B : QuarticWeight n M} {pa : WeightCarrie
   intro l _
   let x := realVelocityCoefficients pa e z u l
   let y := realVelocityCoefficients pb e z v i
-  simp only [(show ka.slotLabel l = kb.slotLabel i ↔ kb.slotLabel i = ka.slotLabel l from eq_comm),add_comm (ka.slotLabel l) (kb.slotLabel i),
-    real_inner_comm (x.1) (y.1),real_inner_comm (x.2) (y.2)]
+  dsimp only [x, y]
+  congr 1
+  · split_ifs with h1 h2
+    · rw [real_inner_comm, real_inner_comm (realVelocityCoefficients pa e z u l).2]
+    · exact absurd h1.symm h2
+    · exact absurd h2.symm h1
+    · rfl
+  · split_ifs with h1 h2
+    · rw [real_inner_comm, real_inner_comm (realVelocityCoefficients pa e z u l).2]
+    · exact absurd (by rwa [add_comm] at h1) h2
+    · exact absurd (by rwa [add_comm] at h2) h1
+    · rfl
 
 private theorem gridGram_realize_transpose (L : Site) (U V : Weight) (b : «ι») (z u v : X) :
     let φ := L.phase b
@@ -159,10 +173,10 @@ theorem mixed_fourth_zero_chart_transition (site : Site) (phase : κ → M → �
 section FourthMeanJets
 private abbrev pmfrMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
 private abbrev pmfrMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
 private abbrev pmfrMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
   ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
