@@ -9177,6 +9177,63 @@ private theorem native_tagged_menu_of_signed_columns {T : Type*} [Fintype T] [No
   exact ⟨Q,rfl,rfl,HEq.rfl,index,fun _=>rfl,measureRead,fun _ _=>rfl,same,sign,
     Q.positiveWeight_moment sign,Q.gramCoefficient_moment sign⟩
 
+private theorem native_named_intensity {T : Type*} [Fintype T] [Nonempty T] {Θ : Type*}
+    [MeasurableSpace Θ] {x:Model} (hx:x∈N.domain) (Q:PhysicalMeanMenu N x hx Θ)
+    {dim:ℕ} (frame:(N.row x).ker≃L[ℝ]CriticalEmbedding.E dim) (index:Fin Q.count≃T)
+    (dimEq:Q.dim=dim) (coordsEq:HEq Q.coordinates frame)
+    (H:T→StrongDual ℝ Fibre) (columns:∀ j,Q.column j=H (index j)) (signed:Q.Signed)
+    (b m:ℝ) (target:StrongDual ℝ Fibre) :
+    let v := fun t=>frame (N.projectMean x hx (H t))
+    let u := frame (N.projectMean x hx target)
+    (∀ j,Q.intensity b m target j=b*Real.exp (inner ℝ (v (index j)) (matrixExponentialMomentInverse v 0)) +
+      m^2*inner ℝ (v (index j)) ((matrixExponentialHessian v 0).inverse u)) ∧
+    ∀ q∈(N.row x).ker,Q.fullMean (Q.intensity b m target) q=m^2*target q := by
+  subst dim
+  have coord : Q.coordinates=frame := eq_of_heq coordsEq
+  intro v u
+  have vectors : Q.vector=fun j=>v (index j) := by
+    funext j
+    change Q.coordinates (N.projectMean x hx (Q.column j))=_
+    rw [coord,columns]
+  have signs (p:CriticalEmbedding.E Q.dim) (nz:p≠0) : ∃ t,0<inner ℝ (v t) p := by
+    obtain ⟨j,hit⟩ := signed p nz
+    exact ⟨index j,by simpa only [vectors] using hit⟩
+  letI : Nonempty (Fin Q.count) := ⟨⟨0,Q.count_pos⟩⟩
+  refine ⟨?_,?_⟩
+  · intro j
+    have w : Q.positiveWeight j=Real.exp (inner ℝ (v (index j)) (matrixExponentialMomentInverse v 0)) := by
+      rw [PhysicalMeanMenu.positiveWeight,vectors]
+      exact mean_positive_weight_isometric_reindex v (LinearIsometryEquiv.refl ℝ _) index signs j
+    have g : Q.gramCoefficient u j=inner ℝ (v (index j)) ((matrixExponentialHessian v 0).inverse u) := by
+      rw [PhysicalMeanMenu.gramCoefficient,vectors]
+      exact mean_gram_coefficient_isometric_reindex v (LinearIsometryEquiv.refl ℝ _) index signs u j
+    rw [PhysicalMeanMenu.intensity,coord,w,g]
+  · have zero : N.projectMean x hx (Q.fullMean (Q.intensity b m target)-m^2 • target)=0 := by
+      rw [map_sub,Q.projected_intensity signed,map_smul,sub_self]
+    intro q hq
+    simpa only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,sub_eq_zero] using
+      N.annihilates_of_projectMean_zero x hx _ zero q hq
+
+/-- Match every intensity on the tagged union to its original label and evaluate
+its full angular integral on the actual comparison kernel. -/
+theorem NativeTaggedMeanMenu.intensity_and_reading {T : Type*} [Fintype T] [Nonempty T]
+    {B:T→Type*} [∀ t,MeasurableSpace (B t)] {x:Model} {hx:x∈N.domain}
+    {dim:ℕ} {frame:(N.row x).ker≃L[ℝ]CriticalEmbedding.E dim}
+    {menu:∀ t,PhysicalMeanMenu N x hx (B t)} {slot:∀ t,Fin (menu t).count}
+    (tagged:NativeTaggedMeanMenu N hx frame menu slot) (b m:ℝ) (target:StrongDual ℝ Fibre) :
+    let Q := tagged.choose
+    let index := tagged.choose_spec.2.2.2.choose
+    let v := fun t=>frame (N.projectMean x hx ((menu t).column (slot t)))
+    let u := frame (N.projectMean x hx target)
+    (∀ j,Q.intensity b m target j=b*Real.exp (inner ℝ (v (index j)) (matrixExponentialMomentInverse v 0)) +
+      m^2*inner ℝ (v (index j)) ((matrixExponentialHessian v 0).inverse u)) ∧
+    ∀ q∈(N.row x).ker,Q.fullMean (Q.intensity b m target) q=m^2*target q := by
+  obtain ⟨_,_,_,columns,signed,_,_⟩ := tagged.choose_spec.2.2.2.choose_spec
+  exact native_named_intensity N hx tagged.choose frame tagged.choose_spec.2.2.2.choose
+    tagged.choose_spec.2.1 tagged.choose_spec.2.2.1 _ columns signed b m target
+
+#print axioms NativeTaggedMeanMenu.intensity_and_reading
+
 open scoped ENNReal in
 private theorem native_angular_columns_positive_span {T : Type*} [Fintype T] [Nonempty T]
     {basis : Module.Basis (Fin n) ℝ Model} {y : Model} (hy : y∈N.domain)
@@ -9308,6 +9365,7 @@ private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     (offset : ∀ t,Model→NativeMarkSource 96 (d t)) (a:ℝ)
     (reg : ∀ t,ContDiffOn ℝ ∞ (offset t) O)
     (maps : ∀ t x, x∈O → MapsTo (fun θ=>(x,offset t x+a • θ)) (body t) (G t).guard)
+    (mask:Model→ℝ) (maskReg:ContDiffOn ℝ ∞ mask O)
     (signed : ∀ v : (N.row y).ker,(v:Fibre)≠0 → ∃ t,∀ θ∈body t,
       let p := (y,offset t y+a • θ)
       0<mixedStressCovector N.stress (ξ t p) (ξ t p) v) :=
@@ -9383,7 +9441,76 @@ private abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     refine ⟨t,?_⟩
     rw [real_inner_comm,←same t,←read t]
     exact hit
-  And.intro seed spatial
+  let patch := spatial.choose
+  let subPatch := spatial.choose_spec.2.2.1
+  let radius := spatial.choose_spec.2.2.2
+  let covered := radius.choose_spec.2
+  let menus := covered.2.2.2.2
+  let read := nativeMeanGraphRead N c model
+  let weight := nativeMeanOffset vector (fun _=>1)
+  let response := nativeMeanResponse vector mask read
+  let intensity := fun (C:ℝ) (x:Model) (t:T) => C*weight t x+response t x (N.forcing x)
+  let forcing :
+      (∀ t,ContDiffOn ℝ ∞ (weight t) patch ∧ ContDiffOn ℝ ∞ (response t) patch ∧
+        ∀ C,ContDiffOn ℝ ∞ (fun x=>intensity C x t) patch) ∧
+      ∀ x (hx:x∈patch) (C:ℝ),
+        let ticket := menus x hx
+        let tagged := ticket.choose_spec.2.2
+        let Q := tagged.choose
+        let index := tagged.choose_spec.2.2.2.choose
+        (∀ j,Q.intensity C (mask x) (N.forcing x) j=intensity C x (index j)) ∧
+        ∀ v∈(N.row x).ker,(∑ t,intensity C x t • H x t) v=(mask x)^2*N.forcing x v := by
+    have subO : patch⊆O := subPatch.trans inter_subset_left
+    have sign (x:Model) (hx:x∈patch) (u:CriticalEmbedding.E dim) (nu:u≠0) : ∃ t,0<inner ℝ (vector x t) u := by
+      have hn := norm_pos_iff.mpr nu
+      let v := ‖u‖⁻¹ • u
+      have unit : ‖v‖=1 := by simp [v,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hn),hn.ne']
+      obtain ⟨t,hit⟩ := covered.2.1 x hx v unit
+      refine ⟨t,?_⟩
+      have pos : 0<‖u‖⁻¹*inner ℝ (vector x t) u := by
+        simpa only [v,real_inner_smul_right] using radius.choose_spec.1.trans_le hit
+      by_contra! no
+      exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr (norm_nonneg u)) no)) pos
+    refine ⟨?_,?_⟩
+    · intro t
+      have sw := nativeMeanOffset_smoothOn patch spatial.choose_spec.1 vector (fun _=>1)
+        (fun j=>(covered.1 j).2) contDiffOn_const sign t
+      have sr := nativeMeanResponse_smoothOn patch spatial.choose_spec.1 vector mask read
+        (fun j=>(covered.1 j).2) (maskReg.mono subO)
+        ((nativeMeanGraphRead_smooth N c model).mono (subO.trans onD)) sign t
+      exact ⟨sw,sr,fun C=>(contDiffOn_const.mul sw).add
+        (sr.clm_apply (N.forcingSmooth.mono (subO.trans onD)))⟩
+    · intro x hx C ticket tagged Q index
+      let hit := ticket.choose
+      let original := fun t:T => moving x hit.2 (N.projectMean x (onD hit.1)
+        ((localMenu x hit t).column (slot x hit t)))
+      have values : original=vector x := by
+        funext t
+        change moving x hit.2 (N.projectMean x (onD hit.1) _) = _
+        rw [←ticket.choose_spec.1 t]
+        exact (ticket.choose_spec.2.1 t).symm
+      have target := (nativeMeanGraphRead_same N c model x (onD hit.1) hit.2 (N.forcing x)).symm
+      let applied := NativeTaggedMeanMenu.intensity_and_reading N tagged C (mask x) (N.forcing x)
+      have eq (j:Fin Q.count) : Q.intensity C (mask x) (N.forcing x) j=intensity C x (index j) := by
+        have value := applied.1 j
+        change _=C*Real.exp (inner ℝ (original (index j)) (matrixExponentialMomentInverse original 0))+
+          (mask x)^2*inner ℝ (original (index j)) ((matrixExponentialHessian original 0).inverse
+            (moving x hit.2 (N.projectMean x (onD hit.1) (N.forcing x)))) at value
+        rw [values,target] at value
+        simpa only [intensity,weight,response,nativeMeanOffset,nativeMeanResponse_apply,one_pow,one_mul] using value
+      refine ⟨eq,?_⟩
+      have sumRead : Q.fullMean (Q.intensity C (mask x) (N.forcing x))=∑ t,intensity C x t • H x t := by
+        change (∑ j,Q.intensity C (mask x) (N.forcing x) j • Q.column j)=_
+        calc
+          _ = ∑ j,intensity C x (index j) • H x (index j) := by
+            apply Finset.sum_congr rfl
+            intro j _
+            rw [eq j,tagged.choose_spec.2.2.2.choose_spec.2.2.2.1 j,←ticket.choose_spec.1 (index j)]
+          _ = _ := index.sum_comp (fun t=>intensity C x t • H x t)
+      intro v hv
+      rw [←sumRead]
+      exact applied.2 v hv
+  And.intro seed (And.intro spatial forcing)
 
 end AngularEnergy
 
@@ -9509,6 +9636,30 @@ private abbrev native_prepaid_template_columns
   let openActive : IsOpen active := (rawOn.continuousOn.mono (show O⊆V from inter_subset_left)).isOpen_inter_preimage
     openO (isOpen_lt continuous_const (part site).contMDiff.continuous)
   let atActive : y∈active := ⟨⟨hy,info.1 site atSite⟩,selected.choose_spec⟩
+  let den := fun x:Model => ∑ s:↥sites,(part s (par x))^2
+  let amps := fun (s:↥sites) (x:Model) => part s (par x)/Real.sqrt (den x)
+  let denominator (x:Model) (hx:x∈active) : 0<den x := (sq_pos_of_pos hx.2).trans_le
+    (Finset.single_le_sum (s:=Finset.univ) (f:=fun s:↥sites=>(part s (par x))^2)
+      (fun s _=>sq_nonneg _) (Finset.mem_univ site))
+  let normalized (x:Model) (hx:x∈active) : (∑ s:↥sites,(amps s x)^2)=1 := by
+    have hd := denominator x hx
+    calc
+      _ = (∑ s:↥sites,(part s (par x))^2)/den x := by
+        simp only [amps,div_pow,Real.sq_sqrt hd.le,Finset.sum_div]
+      _ = 1 := div_self hd.ne'
+  let maskReg : ContDiffOn ℝ ∞ (amps site) active := by
+    have inV : active⊆V := fun _ h=>h.1.1
+    have each (s:↥sites) : ContDiffOn ℝ ∞ (fun z=>part s (par z)) active :=
+      (part s).contMDiff.contDiff.comp_contDiffOn (rawOn.mono inV)
+    have regDen : ContDiffOn ℝ ∞ den active := by
+      apply ContDiffOn.sum
+      intro s _
+      exact (each s).pow 2
+    intro x hx
+    have hd := denominator x hx
+    exact (((each site).contDiffAt (openActive.mem_nhds hx)).div
+      ((Real.contDiffAt_sqrt hd.ne').comp x (regDen.contDiffAt (openActive.mem_nhds hx)))
+      (Real.sqrt_pos.mpr hd).ne').contDiffWithinAt
   let shift := fun (t:T) (x:Model) => (cell t).sectionPoint (rawAt t x)
   let smooth (t:T) : ContDiffOn ℝ ∞ (shift t) active := by
     obtain ⟨_,_,_,_,_,_,_,regular,_,_⟩ := family.1 t false
@@ -9520,8 +9671,10 @@ private abbrev native_prepaid_template_columns
   let count : Fintype.card T ≤ ∑ q : ↥sites,(tags q).card := by
     simpa only [Fintype.card_coe] using Finset.single_le_sum
       (s:=Finset.univ) (f:=fun q:↥sites=>(tags q).card) (fun q _ => Nat.zero_le _) (Finset.mem_univ site)
-  And.intro count (native_angular_menu_on_room upd active openActive (fun _ hx=>onD hx.1.1) y atActive
-    frame deg body law (fun _ => compactBody _ _ _ _) (fun _ => mass _ _ _ _) G shift a smooth maps signed)
+  let reached := native_angular_menu_on_room upd active openActive (fun _ hx=>onD hx.1.1) y atActive
+    frame deg body law (fun _ => compactBody _ _ _ _) (fun _ => mass _ _ _ _) G shift a smooth maps
+    (amps site) maskReg signed
+  And.intro count (And.intro reached.1 (And.intro reached.2.1 (And.intro normalized reached.2.2)))
 
 open scoped ENNReal in
 /-- The elected owner supplies the angular field on its original guard, with the
@@ -9763,10 +9916,9 @@ theorem native_funded_room_signed_primary_column
 
 #print axioms native_funded_room_signed_primary_column
 
-/-- Elect the tag counts before choosing the feedback price. On an open neighborhood
-of each observation the same tags and measures give smooth columns and a common
-positive radius in their moving kernel coordinates. -/
-abbrev native_funded_room_spatial_physical_menu
+/-- The normalized mask of the elected site reads the actual forcing on the moving
+kernel through the smooth intensities of its original funded angular columns. -/
+abbrev native_funded_room_spatial_forcing
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (cW : ∀ i l,IsCompact (W i l))
     (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
@@ -9861,6 +10013,34 @@ abbrev native_funded_room_spatial_physical_menu
   fun a ha har {dim} (coordinates:(upd.row x).ker≃L[ℝ]CriticalEmbedding.E dim) =>
     let pickedColumns := paid a ha har coordinates
     And.intro (pickedColumns.1.trans within) pickedColumns.2
+
+#print axioms native_funded_room_spatial_forcing
+
+/-- On an open neighborhood of the observation the same tags and measures give
+smooth columns and a common positive radius in their moving kernel coordinates. -/
+abbrev native_funded_room_spatial_physical_menu
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_spatial_forcing
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    And.intro data.1 (And.intro data.2.1 data.2.2.1)
 
 #print axioms native_funded_room_spatial_physical_menu
 
@@ -10230,6 +10410,69 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
     firsts hn hz solved debits
 
 #print axioms native_grouped_cell_book_and_funded_history_with_entrance
+
+include b rawSmooth hh in
+/-- Purchase the first correction order before the transfer blocks and their installation
+are selected. The resulting endpoint data use the grade of `first_quartic_at_preordered`. -/
+abbrev native_grouped_cell_book_and_funded_history_for_quartic
+    (hlarge : exactNativeGroupThreshold≤n)
+    (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K₀ O₀ : Site → Set M) (dw : ℝ)
+    (sites : InstalledRewrittenSites (I:=IM) pos «D».name raw choices ρ sf θ sw K₀ O₀ d ds dw)
+    (H₀ : NativeHeldNormalAtlas (V:=CriticalEmbedding.E ((2*n-1)-n))
+      «D» raw z b m ρ θ d ds δ C code lowerₚ upperₚ ε f Tg)
+    (primal : Tg.ids → Module.Basis (Fin n) ℝ Model)
+    (terms : ∀ i a (ha : a∈Tg.K i),nativeFiniteTerminalInputsAt «D» raw z m ρ sf θ d ds
+      b δ C code ε Tg i a ha (primal i))
+    (baseRows : Finset M) (centG : M → «D».atlas.centers)
+    (anchors : ∀ i:Tg.ids, i.val.1∈baseRows ∧ Tg.center i=centG i.val.1 ∧ H₀.anchor i=i.val.1)
+    (chartDesc : ∀ j : Tg.ids, ag.chart j = (chartAt Model (Tg.center j:M)).restr
+      (nativePhysicalFrameWindow (I:=IM) f j.val.1))
+    (sectors : ∀ (i : Tg.ids) x, x∈ag.observationBody i →
+      ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lowerₚ upperₚ,
+        ∃ j : Tg.ids, j.val.1=i.val.1 ∧ ag.chart j=ag.chart i ∧ (x,v)∈interior (Tg.core j))
+    (ord : Tg.ids → Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+    (frame : Tg.ids → ∀ x : M, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
+    (frameOn : ∀ j k,ContMDiffOn IM 𝓘(ℝ,Amb) ∞
+      (fun x => (frame j x (EuclideanSpace.basisFun Rnormal ℝ k)).val)
+      (nativePhysicalFrameWindow (I:=IM) f j.val.1))
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (padM : M→Set Model) (compactPad : ∀ i:Tg.ids,IsCompact (padM i.val.1))
+    (inChartPad : ∀ i:Tg.ids,padM i.val.1⊆(ag.chart i).target)
+    (seenPad : ∀ i:Tg.ids,tsupport (ag.cutoff i)⊆padM i.val.1)
+    (requestedJ : ℕ)
+    (gain gainTol : ℝ) (hGain : 0<gainTol) (unitCut : ∀ i y,|ag.cutoff i y|≤1)
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε
+      (solvedScalarFamily (nativeMeasuring «D») ds
+        (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (debits : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
+      g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields refImm) :=
+  native_grouped_cell_book_and_funded_history_with_entrance
+    (GReg:=GReg) (GLab:=GLab) (GDon:=GDon) (GCopy:=GCopy) (GS:=GS) (GF:=GF)
+    (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+    (names:=names) (refSmooth:=refSmooth) (refImm:=refImm)
+    (Tg:=Tg) (ag:=ag) (jg:=jg) (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth)
+    (core:=core) (copies:=copies)
+    (hlarge:=hlarge) (sw:=sw) (choices:=choices) (K₀:=K₀) (O₀:=O₀) (dw:=dw) (sites:=sites)
+    (H₀:=H₀) (primal:=primal) (terms:=terms) (baseRows:=baseRows) (centG:=centG) (anchors:=anchors)
+    (chartDesc:=chartDesc) (sectors:=sectors) (ord:=ord) (frame:=frame) (frameOn:=frameOn)
+    (padM:=padM) (compactPad:=compactPad) (inChartPad:=inChartPad) (seenPad:=seenPad)
+    (requestedJ:=max requestedJ (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1))
+    (gain:=gain) (gainTol:=gainTol) (hGain:=hGain) (unitCut:=unitCut)
+    (regular:=regular) (ranged:=ranged) (hsf:=hsf) (hds:=hds) (hd:=hd)
+    (outer:=outer) (layer:=layer) (firsts:=firsts) (hn:=hn) (hz:=hz) (solved:=solved)
+    (debits:=debits) (program:=program)
+
+#print axioms native_grouped_cell_book_and_funded_history_for_quartic
+
 
 /-- Transport a pointwise projection through the original order of purchases. -/
 private theorem native_project_funded_forall {α : Sort*} {P Q : α→Prop}
