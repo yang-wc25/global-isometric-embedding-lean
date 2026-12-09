@@ -1027,9 +1027,9 @@ end GlobalPrimary
 their signed region. A compact set of joint parameters can contain the entire
 product of the allowed node bodies, so one bound covers all node choices. -/
 theorem registered_exact_moment_weights_with_jet_price
-    {ι V : Type*} [Fintype ι] [Nonempty ι]
+    {«ι» V : Type*} [Fintype «ι»] [Nonempty «ι»]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-    (O : Set X) (hO : IsOpen O) (v : X → ι → V) (target : X → V)
+    (O : Set X) (hO : IsOpen O) (v : X → «ι» → V) (target : X → V)
     (hv : ∀ i, ContDiffOn ℝ ∞ (fun x ↦ v x i) O) (ht : ContDiffOn ℝ ∞ target O) :
     let G := {x ∈ O | ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v x i) u}
     let aim := fun x ↦ target x - ∑ i, v x i
@@ -1049,7 +1049,7 @@ theorem registered_exact_moment_weights_with_jet_price
       intro u hu
       simpa only [real_inner_comm] using signed o ho u hu
     obtain ⟨ε, r, hε, hr, stable⟩ := finite_positive_span_stable (v o) sign
-    let W := O ∩ (fun z ↦ v z - v o) ⁻¹' ball (0 : ι → V) ε
+    let W := O ∩ (fun z ↦ v z - v o) ⁻¹' ball (0 : «ι» → V) ε
     have reg : ContDiffOn ℝ ∞ v O := contDiffOn_pi.mpr hv
     have opened : IsOpen W :=
       (reg.sub contDiffOn_const).continuousOn.isOpen_inter_preimage hO isOpen_ball
@@ -1057,7 +1057,7 @@ theorem registered_exact_moment_weights_with_jet_price
     apply Filter.mem_of_superset (opened.mem_nhds here)
     intro z hz
     refine ⟨hz.1, ?_⟩
-    have located : v z - v o ∈ ball (0 : ι → V) ε := hz.2
+    have located : v z - v o ∈ ball (0 : «ι» → V) ε := hz.2
     have small : ‖v z - v o‖ < ε := by simpa only [mem_ball, dist_zero_right] using located
     have margin := (stable (v z) (fun i ↦ (norm_le_pi_norm (v z - v o) i).trans small.le)).1
     intro u hu
@@ -1068,12 +1068,12 @@ theorem registered_exact_moment_weights_with_jet_price
     have hit : 0 < ‖u‖⁻¹ * inner ℝ u (v z i) := by
       simpa only [real_inner_smul_left] using hr.trans_le hi
     exact ⟨i, by simpa only [real_inner_comm] using (mul_pos_iff_of_pos_left (inv_pos.mpr hn)).mp hit⟩
-  have cols (i : ι) := (hv i).mono inside
+  have cols (i : «ι») := (hv i).mono inside
   have sumReg : ContDiffOn ℝ ∞ (fun x ↦ ∑ i, v x i) G :=
     ContDiffOn.sum (s := Finset.univ) (fun i _ ↦ cols i)
   have root := matrixExponentialMomentInverse_contDiffOn G openG v aim cols
     ((ht.mono inside).sub sumReg) signed
-  have smooth (i : ι) : ContDiffOn ℝ ∞ (fun x ↦ w x i) G :=
+  have smooth (i : «ι») : ContDiffOn ℝ ∞ (fun x ↦ w x i) G :=
     contDiffOn_const.add (((cols i).inner ℝ root).exp)
   refine ⟨openG, fun x i ↦ lt_add_of_pos_right _ (Real.exp_pos _), ?_, smooth, ?_⟩
   · intro x hx
@@ -1082,18 +1082,18 @@ theorem registered_exact_moment_weights_with_jet_price
     simp only [w, add_smul, one_smul, Finset.sum_add_distrib, full, aim]
     abel
   · intro K compact subset J
-    obtain ⟨C, hC, bound⟩ := exists_compact_coefficient_jet_price (fun _ : ι ↦ K) (fun _ ↦ compact)
+    obtain ⟨C, hC, bound⟩ := exists_compact_coefficient_jet_price (fun _ : «ι» ↦ K) (fun _ ↦ compact)
       (fun i x ↦ w x i) (fun i x hx ↦ (smooth i).contDiffAt (openG.mem_nhds (subset hx))) 0 J
     exact ⟨C, hC, fun i k hk x hx ↦ by simpa only [Nat.add_zero] using bound i k hk x hx⟩
 
 /-- A change of linear coordinates preserves each registered exponential weight.
 The inverse moment variable pulls back by the adjoint of the change of coordinates. -/
 theorem registered_exact_moment_weight_change_coordinates
-    {ι V W : Type*} [Fintype ι] [Nonempty ι]
+    {«ι» V W : Type*} [Fintype «ι»] [Nonempty «ι»]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
-    (v : ι → V) (signed : ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u)
-    (target : V) (L : V ≃L[ℝ] W) (i : ι) :
+    (v : «ι» → V) (signed : ∀ u : V, u ≠ 0 → ∃ i, 0 < inner ℝ (v i) u)
+    (target : V) (L : V ≃L[ℝ] W) (i : «ι») :
     1 + Real.exp (inner ℝ (v i) (matrixExponentialMomentInverse v (target - ∑ j, v j))) =
       1 + Real.exp (inner ℝ (L (v i)) (matrixExponentialMomentInverse (fun j ↦ L (v j))
         (L target - ∑ j, L (v j)))) := by
@@ -1130,10 +1130,10 @@ theorem registered_exact_moment_weight_change_coordinates
 /-- The joint compact price also bounds the spatial derivatives with any one
 allowed node tuple held fixed. The body only restricts node values. -/
 theorem registered_exact_moment_weights_spatial_jet_price
-    {P ι V : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-    [Fintype ι] [Nonempty ι]
+    {P «ι» V : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [Fintype «ι»] [Nonempty «ι»]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-    (O : Set (X × P)) (hO : IsOpen O) (v : X × P → ι → V) (target : X × P → V)
+    (O : Set (X × P)) (hO : IsOpen O) (v : X × P → «ι» → V) (target : X × P → V)
     (hv : ∀ i, ContDiffOn ℝ ∞ (fun p ↦ v p i) O) (ht : ContDiffOn ℝ ∞ target O)
     (K : Set X) (body : Set P) (hK : IsCompact K) (hbody : IsCompact body)
     (inside : K ×ˢ body ⊆ O)
