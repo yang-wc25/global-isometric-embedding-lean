@@ -93,15 +93,19 @@ theorem fixedSlowEquation_smooth (R : OldLine n → Ang → Frm →L[ℝ] ℝ) (
     ((univ : Set (Fin k → ℝ)) ×ˢ (U ×ˢ (univ : Set (Nrm x))))
   apply ContDiffOn.sum
   intro i _
+  letI : NormedAddCommGroup (FourEnergy →L[ℝ] Nrm x) :=
+    ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := FourEnergy) (F := Nrm x)
   let op : EnergyColumnSpace (Nrm x) →L[ℝ] (FourEnergy →L[ℝ] Nrm x) := energyColumnOperator
+  have hop : ContDiff ℝ ∞ (fun h : EnergyColumnSpace (Nrm x) => op h) :=
+    ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := EnergyColumnSpace (Nrm x))
+      (F := FourEnergy →L[ℝ] Nrm x) (n := ∞) op
   have hparam : ContDiff ℝ ∞ (fun y : Src => coord y.1 i) :=
     (contDiff_apply ℝ (fun _ : OldLine n => FourEnergy →L[ℝ] ReferenceAmbient n) i).fun_comp
       (coord.contDiff.fun_comp (contDiff_fst : ContDiff ℝ ∞ (Prod.fst : Src → (Fin k → ℝ))))
   have hcolumns : ContDiff ℝ ∞ (fun y : Src => seed.parameterColumns x (coord y.1 i)) :=
     (seed.parameterColumns_contDiff x).fun_comp hparam
   have hcoef : ContDiff ℝ ∞ (fun y : Src => op (seed.parameterColumns x (coord y.1 i))) :=
-    ContDiff.fun_comp (g := ⇑op) (f := fun y : Src => seed.parameterColumns x (coord y.1 i))
-      (ContinuousLinearMap.contDiff op) hcolumns
+    hop.fun_comp hcolumns
   have hval := hcoef.clm_apply ((integerEnergyValue_lift_smooth A i).comp hv)
   have maps : MapsTo v ((univ : Set (Fin k → ℝ)) ×ˢ (U ×ˢ (univ : Set (Nrm x)))) U := fun _ hz => hz.2.1
   have hfac := ((hR i).comp hv.contDiffOn maps).clm_apply

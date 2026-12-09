@@ -69,7 +69,8 @@ theorem moved_two_readings (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a
     choose H hrad he using fun i => exists_rank_three_scalar_reading (B i) l hl (r i 0) (hr i 0) (hB i) (d i)
     obtain ⟨v,hv⟩ := seed.normalVelocity_lifts a x H (fun i _ => hrad i)
     refine ⟨v,?_⟩
-    ext w
+    apply LinearMap.ext
+    intro w
     change scalarIncidenceVariation row₀ l (fun i => r i 0) (seed.normalVelocity a x v) w=u w
     rw [hv,scalarIncidenceVariation_apply]
     simpa only [he,smul_eq_mul] using hd w
@@ -103,6 +104,32 @@ variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : F
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
 include g in
+private theorem frame_for_two_moved_marks (hn : 100≤n) (κ : ℝ)
+    (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
+      (pos := pos) (Nmin := Nmin) (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
+    (s : Icc lo hi) (v : Fin (n/20) → ℝ) :
+    let y : Host := (extChartAt Iₘ x x,v,s.val)
+    let hh := nativeIntegerHeldChart (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
+      (pos := pos) (Nmin := Nmin) (code := code) b x D raw z m ρ θ d ds δ C ε
+    ∃ fr : Fin (2*n-1) → Host → StressCoordinateModel n,
+      (∃ U : Set Host, IsOpen U ∧ y∈U ∧ (∀ i, ContDiffOn ℝ ∞ (fr i) U) ∧
+        ∀ h∈U, LinearIndependent ℝ (fun i => fr i h) ∧ Submodule.span ℝ (range fun i => fr i h)=(hh h).ker) ∧
+      let row (i : OldLine n) : Module.Dual ℝ FC :=
+        (frameOptionalRow (I := 𝓘(ℝ,CriticalEmbedding.E n)) D raw z sf ds b x fr i y).toLinearMap
+      (∀ w : FC,(∀ i,row i w=0) → w=0) ∧
+        ∀ S : Finset (OldLine n), S.card=7*n/5 → 2*(n/20)+8 < Module.finrank ℝ (markedRowSpan row S) := by
+  intro y hh
+  obtain ⟨U,hU,hy,_,fr,hs,hk,_,_,span,_,_,lower⟩ := frames x x (mem_extChartAt_source (I := Iₘ) x) v s
+  refine ⟨fr,⟨U,hU,hy,hs,hk⟩,?_⟩
+  intro row
+  have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
+    simp only [Finset.card_univ,OldLine,Fintype.card_sum,Fintype.card_fin]
+    omega
+  have spanning : Submodule.span ℝ (range fun i : (Finset.univ : Finset (OldLine n)) => row i.val)=⊤ :=
+    span Finset.univ count
+  exact ⟨fun w hw => detect_of_span row Finset.univ spanning w (fun i => hw i.val),lower⟩
+
+include g in
 theorem NativeOptionalFramesOn.two_moved_marks (hn : 100≤n) (κ : ℝ)
     (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
       (pos := pos) (Nmin := Nmin) (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ)
@@ -123,16 +150,14 @@ theorem NativeOptionalFramesOn.two_moved_marks (hn : 100≤n) (κ : ℝ)
         (∀ l m : Nrm x,l≠0 → m∉Submodule.span ℝ {l} → Surjective ((F l).prod (G m))) ∧
         (angle v₀ ≠ angle v₁ → ∀ l : Nrm x,l≠0 → 2*n-1+2*(n/20)+8 < Module.finrank ℝ ((F l).prod (G l)).range) := by
   intro y hh frameAt
-  let hx := mem_extChartAt_source (I := Iₘ) x
-  obtain ⟨U₀,hU₀,hy₀,_,f₀,hs₀,hk₀,_,_,span₀,_⟩ := frames x x hx v₀ s
-  obtain ⟨U₁,hU₁,hy₁,_,f₁,hs₁,hk₁,_,_,span₁,_,_,lower⟩ := frames x x hx v₁ s
-  refine ⟨f₀,f₁,⟨U₀,hU₀,hy₀,hs₀,hk₀⟩,⟨U₁,hU₁,hy₁,hs₁,hk₁⟩,?_⟩
+  have one := frame_for_two_moved_marks (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    x D raw z m ρ sf θ d ds b g lo hi ε δ C hn κ frames s
+  obtain ⟨f₀,hf₀,det₀,_⟩ := one v₀
+  obtain ⟨f₁,hf₁,det₁,lower⟩ := one v₁
+  refine ⟨f₀,f₁,hf₀,hf₁,?_⟩
   intro R angle a rank
-  have count : (31*n+9)/10≤(Finset.univ : Finset (OldLine n)).card := by
-    simp only [Finset.card_univ,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]; omega
-  exact moved_two_readings seed a x rank z.oldRows z.primeTests (angle v₀) (angle v₁) (R v₀ f₀) (R v₁ f₁)
-    (fun w hw => detect_of_span _ _ (span₀ _ count) w (fun i => hw i.val))
-    (fun w hw => detect_of_span _ _ (span₁ _ count) w (fun i => hw i.val)) lower
+  exact moved_two_readings (n := n) (M := M) (f := f) seed a x rank z.oldRows z.primeTests
+    (angle v₀) (angle v₁) (R v₀ f₀) (R v₁ f₁) det₀ det₁ lower
 
 #print axioms moved_two_readings
 #print axioms NativeOptionalFramesOn.two_moved_marks
