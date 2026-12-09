@@ -140,24 +140,33 @@ def MovingOrdinaryQuadraticFloor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V)
       ∃ ψ : (S →L[ℝ] N) × Z → P, ∃ z : Z, ∃ rad : ℝ, ∃ menu : Finset (ℕ × Z), ∃ n : ℕ, ∃ c : ℝ,
         MovingOrdinaryQuadraticFloorOn j C₀ chart σ sign p₀ ψ z rad menu n c
 
-theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
-    (hC : Function.Surjective C₀) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
-    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ (chart (1,p₀)))).comp
-      ((mixedStressRieszPencil j C₀).comp (chart.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ ℝ P)))))
-    (hhost : AmbientOrdinaryJetHost r j C₀ chart σ sign p₀) :
-    ∃ d : ℕ,
-      let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
-      ∃ ψ : (S →L[ℝ] N) × Z → P, ∃ z : Z, ∃ rad : ℝ, ∃ menu : Finset (ℕ × Z), ∃ n : ℕ, ∃ c : ℝ,
-        MovingOrdinaryQuadraticFloorOn j C₀ chart σ sign p₀ ψ z rad menu n c ∧
-        ∃ coord : (S →L[ℝ] N) × P → Z, coord (C₀,p₀) = z ∧ ContinuousAt coord (C₀,p₀) ∧
-          ∀ᶠ v in 𝓝 (C₀,p₀), finrank ℝ (mixedStressPencil j v.1 (chart (1,v.2))).ker = 2 →
-            ψ (v.1,coord v) = v.2 := by
-  obtain ⟨d,H,z,rad,menu,n,c,hsize,hrad,hz,hmark,hcompact,hsub,ha,hsign,hc,hfloor⟩ := hhost
-  let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
-  let src := fun w : Z => (H w).val
-  obtain ⟨θ,hθ₀,hθ⟩ := exists_moving_angular_host j C₀ hC chart p₀ hn
-  let ψ := fun a : (S →L[ℝ] N) × Z => θ (a.1,src a.2)
-  have hsrc : ContinuousAt src z := (ha z hz).continuousAt
+private abbrev angularTransportAt (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (θ : (S →L[ℝ] N) × P → P)
+    (v : (S →L[ℝ] N) × P) : Prop :=
+  Function.Surjective v.1 ∧ ContDiffAt ℝ ∞ θ v ∧
+    finrank ℝ (mixedStressPencil j v.1 (chart (1,θ v))).ker =
+      finrank ℝ (mixedStressPencil j C₀ (chart (1,v.2))).ker
+
+private abbrev angularFloorPoint (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ)
+    (ψ : (S →L[ℝ] N) × Z → P) (a : (S →L[ℝ] N) × Z) : Prop :=
+  Function.Surjective a.1 ∧ rankQKernelGraph C₀ a.1 σ ∈ a.1.ker ∧ ContDiffAt ℝ ∞ ψ a ∧
+    finrank ℝ (mixedStressPencil j a.1 (chart (1,ψ a))).ker = 2 ∧
+    0 < sign * mixedStressCovector j (chart (1,ψ a)) (chart (1,ψ a)) (rankQKernelGraph C₀ a.1 σ)
+
+private theorem angular_transport_geometry (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (hC : Function.Surjective C₀) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker)
+    (sign : ℝ) (p₀ : P) (src : Z → P) (z : Z) (hmark : src z = p₀)
+    (hs : ∀ᶠ w in 𝓝 z, ContDiffAt ℝ ∞ src w)
+    (node : ∀ w, finrank ℝ (mixedStressPencil j C₀ (chart (1,src w))).ker = 2)
+    (positive : 0 < sign * mixedStressCovector j (chart (1,p₀)) (chart (1,p₀)) (σ : S))
+    (θ : (S →L[ℝ] N) × P → P) (hθ₀ : (fun p => θ (C₀,p)) =ᶠ[𝓝 p₀] id)
+    (hθ : ∀ᶠ v in 𝓝 (C₀,p₀), angularTransportAt j C₀ chart θ v) :
+    let ψ := fun a : (S →L[ℝ] N) × Z => θ (a.1,src a.2)
+    (fun w => ψ (C₀,w)) =ᶠ[𝓝 z] src ∧ ψ (C₀,z) = p₀ ∧
+      ∀ᶠ a in 𝓝 (C₀,z), angularFloorPoint j C₀ chart σ sign ψ a := by
+  intro ψ
+  have hsrc : ContinuousAt src z := hs.self_of_nhds.continuousAt
   have href : ∀ᶠ w in 𝓝 z, θ (C₀,src w) = src w :=
     hsrc.tendsto.eventually (hmark.symm ▸ hθ₀)
   have hcen : ψ (C₀,z) = p₀ := href.self_of_nhds.trans hmark
@@ -167,14 +176,14 @@ theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[
       continuous_snd.tendsto _
     have hfst : Tendsto (Prod.fst : (S →L[ℝ] N) × Z → (S →L[ℝ] N)) (𝓝 (C₀,z)) (𝓝 C₀) :=
       continuous_fst.tendsto _
-    have hs := hsrc.tendsto.comp hsnd
-    rw [← show src z = p₀ from hmark]
-    exact hfst.prodMk_nhds hs
+    have comp := hsrc.tendsto.comp hsnd
+    rw [← hmark]
+    exact hfst.prodMk_nhds comp
   have hG := hlift.eventually hθ
-  have hzsrc : ∀ᶠ a : (S →L[ℝ] N) × Z in 𝓝 (C₀,z), a.2 ∈ H.source :=
-    continuous_snd.continuousAt.eventually (H.open_source.mem_nhds hz)
-  have hψ := (hG.and hzsrc).mono fun a h => (show ContDiffAt ℝ ∞ ψ a from
-    h.1.2.1.comp a (contDiffAt_fst.prodMk ((ha a.2 h.2).contDiffAt.comp a contDiffAt_snd)))
+  have hsm : ∀ᶠ a : (S →L[ℝ] N) × Z in 𝓝 (C₀,z), ContDiffAt ℝ ∞ src a.2 :=
+    continuous_snd.continuousAt.eventually hs
+  have hψ : ∀ᶠ a in 𝓝 (C₀,z), ContDiffAt ℝ ∞ ψ a :=
+    (hG.and hsm).mono fun a h => h.1.2.1.comp a (contDiffAt_fst.prodMk (h.2.comp a contDiffAt_snd))
   let ξ := fun a : (S →L[ℝ] N) × Z => chart (1,ψ a)
   have hξ : ContDiffAt ℝ ∞ ξ (C₀,z) := chart.contDiff.contDiffAt.comp _ (contDiffAt_const.prodMk hψ.self_of_nhds)
   have hi₀ : (rankQBlockA C₀ C₀).IsInvertible := by rw [rankQBlockA_self]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
@@ -189,13 +198,31 @@ theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[
       hξ.continuousAt).clm_apply hτ.continuousAt)
   have hpos := hscore.eventually (Ioi_mem_nhds (show 0 < sign * mixedStressCovector j
     (ξ (C₀,z)) (ξ (C₀,z)) (rankQKernelGraph C₀ C₀ σ) by
-      simpa only [ξ,hcen,openedKernelGraph_self,← hmark,mixedStressPencil_apply,mixedStressCovector_apply]
-        using hsign z (Metric.mem_closedBall_self hrad.le)))
-  have hgood := hG.and (hψ.and hpos)
+      simpa only [ξ,hcen,openedKernelGraph_self] using positive))
+  have pivot := ((rankQBlockA_contDiff C₀).continuous.continuousAt (x := C₀)).eventually hi₀.eventually_nhds
+  have hpiv : ∀ᶠ a : (S →L[ℝ] N) × Z in 𝓝 (C₀,z), (rankQBlockA C₀ a.1).IsInvertible :=
+    continuous_fst.continuousAt.eventually pivot
+  refine ⟨href,hcen,?_⟩
+  filter_upwards [hG,hψ,hpos,hpiv] with a hg hψa hpa hia
+  refine ⟨hg.1,?_,hψa,hg.2.2.trans (node a.2),hpa⟩
+  rw [← shape_kernel_graph_range C₀ a.1 hC hia]
+  exact ⟨σ,rfl⟩
+
+private theorem angular_floor_on_smaller_ball [FiniteDimensional ℝ Z]
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+    (σ : C₀.ker) (sign : ℝ) (p₀ : P) (src : Z → P) (ψ : (S →L[ℝ] N) × Z → P)
+    (z : Z) (rad : ℝ) (menu : Finset (ℕ × Z)) (n : ℕ) (c : ℝ)
+    (hsize : finrank ℝ Z + 5 = finrank ℝ V) (hrad : 0 < rad) (hc : 0 < c)
+    (href : (fun w => ψ (C₀,w)) =ᶠ[𝓝 z] src) (hcen : ψ (C₀,z) = p₀)
+    (hgood : ∀ᶠ a in 𝓝 (C₀,z), angularFloorPoint j C₀ chart σ sign ψ a)
+    (hfloor : ∀ Q : QuadraticForm ℝ (StrongDual ℝ V), homogeneousCoefficientNorm (Q.comp chart.toLinearMap) = 1 →
+      ∀ w ∈ Metric.closedBall z rad, ∃ k ∈ menu, k.1 ≤ n ∧
+        c < |iteratedFDeriv ℝ k.1 (fun t => Q (chart (1,src t))) w (fun _ => k.2)|) :
+    ∃ δ : ℝ, MovingOrdinaryQuadraticFloorOn j C₀ chart σ sign p₀ ψ z δ menu n c := by
   rw [nhds_prod_eq] at hgood
   obtain ⟨A,hA,B,hB,hAB⟩ := Filter.mem_prod_iff.mp hgood
   obtain ⟨ε,hε,hεA⟩ := Metric.mem_nhds_iff.mp hA
-  let same := {w : Z | ∀ᶠ t in 𝓝 w, θ (C₀,src t) = src t}
+  let same := {w : Z | (fun t => ψ (C₀,t)) =ᶠ[𝓝 w] src}
   have hsame : same ∈ 𝓝 z := eventually_eventually_nhds.mpr href
   have hBsame : B ∩ same ∈ 𝓝 z := inter_mem hB hsame
   obtain ⟨δ,hδ,hδB⟩ := Metric.mem_nhds_iff.mp hBsame
@@ -208,44 +235,101 @@ theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[
   have hKball (w : Z) (hw : w ∈ K) : w ∈ Metric.ball z δ :=
     Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hw).trans_lt hlt)
   have hO : IsOpen O := Metric.isOpen_ball.prod Metric.isOpen_ball
-  have hψO : ContDiffOn ℝ ∞ ψ O := fun a ha => (hAB ⟨hεA ha.1,(hδB ha.2).1⟩).2.1.contDiffWithinAt
-  have hfloor' (Q : QuadraticForm ℝ (ℝ × P)) (hQ : homogeneousCoefficientNorm Q = 1) (w : Z) (hw : w ∈ K) :
+  have hψO : ContDiffOn ℝ ∞ ψ O := fun a ha => (hAB ⟨hεA ha.1,(hδB ha.2).1⟩).2.2.1.contDiffWithinAt
+  have hbase (Q : QuadraticForm ℝ (ℝ × P)) (hQ : homogeneousCoefficientNorm Q = 1) (w : Z) (hw : w ∈ K) :
       ∃ k ∈ menu, k.1 ≤ n ∧ c < |iteratedFDeriv ℝ k.1 (fun t => Q (1,ψ (C₀,t))) w (fun _ => k.2)| := by
     let q := Q.comp chart.symm.toLinearMap
     have hq : q.comp chart.toLinearMap = Q := by ext v; simp [q]
     obtain ⟨k,hk,hn,hl⟩ := hfloor q (by simpa only [hq] using hQ)
       w (Metric.closedBall_subset_closedBall hle hw)
     have he : (fun t => Q (1,ψ (C₀,t))) =ᶠ[𝓝 w] (fun t => q (chart (1,src t))) := by
-      have hrefw : ∀ᶠ t in 𝓝 w, θ (C₀,src t) = src t := (hδB (hKball w hw)).2
+      have hrefw : ∀ᶠ t in 𝓝 w, ψ (C₀,t) = src t := (hδB (hKball w hw)).2
       filter_upwards [hrefw] with t ht
-      change Q (1,θ (C₀,src t)) = Q (chart.symm (chart (1,src t)))
+      change Q (1,ψ (C₀,t)) = Q (chart.symm (chart (1,src t)))
       rw [ht,chart.symm_apply_apply]
     exact ⟨k,hk,hn,by rw [(he.iteratedFDeriv (𝕜 := ℝ) k.1).self_of_nhds]; exact hl⟩
   have hmenu := eventually_same_homogeneous_angular_menu C₀ ψ K (isCompact_closedBall _ _) O hO
-    (fun w hw => ⟨Metric.mem_ball_self hε,hKball w hw⟩) hψO menu n c hfloor'
-  have hpiv := ((rankQBlockA_contDiff C₀).continuous.continuousAt (x := C₀)).eventually hi₀.eventually_nhds
-  have hcover : ∃ coord : (S →L[ℝ] N) × P → Z, coord (C₀,p₀) = z ∧ ContinuousAt coord (C₀,p₀) ∧
-      ∀ᶠ v in 𝓝 (C₀,p₀), finrank ℝ (mixedStressPencil j v.1 (chart (1,v.2))).ker = 2 →
-        ψ (v.1,coord v) = v.2 := by
-    let nodes := fun C : S →L[ℝ] N => {p : P | finrank ℝ (mixedStressPencil j C (chart (1,p))).ker = 2}
-    have hnode : ∀ᶠ v in 𝓝 (C₀,p₀), θ v ∈ nodes v.1 ↔ v.2 ∈ nodes C₀ := by
-      filter_upwards [hθ] with v hv
-      change (_ = 2 ↔ _ = 2)
-      rw [hv.2.2.2]
-    have hh := moving_host_continuous_coordinates θ nodes C₀ H z hz (by simpa only [hmark] using hθ₀)
-      (by simpa only [hmark] using hθ.self_of_nhds.2.1)
-      (by simpa only [hmark] using hnode)
-    simpa only [hmark,nodes,Set.mem_setOf_eq,ψ,src] using hh
-  refine ⟨d,ψ,z,rad',menu,n,c,⟨hsize,hcen,hrad',hc,?_⟩,hcover⟩
-  filter_upwards [Metric.ball_mem_nhds C₀ hε,hmenu,hpiv] with C hCb hmenu hpiv
-  have hg (w : Z) (hw : w ∈ K) := hAB ⟨hεA hCb,(hδB (hKball w hw)).1⟩
+    (fun w hw => ⟨Metric.mem_ball_self hε,hKball w hw⟩) hψO menu n c hbase
+  refine ⟨rad',hsize,hcen,hrad',hc,?_⟩
+  filter_upwards [Metric.ball_mem_nhds C₀ hε,hmenu] with C hCb bound
+  have hg (w : Z) (hw : w ∈ K) : angularFloorPoint j C₀ chart σ sign ψ (C,w) :=
+    hAB ⟨hεA hCb,(hδB (hKball w hw)).1⟩
   have hzK : z ∈ K := Metric.mem_closedBall_self hrad'.le
-  refine ⟨(hg z hzK).1.1,?_,?_,?_⟩
-  · rw [← shape_kernel_graph_range C₀ C hC hpiv]; exact ⟨σ,rfl⟩
-  · intro w hw
-    exact ⟨(hg w hw).2.1,(hg w hw).1.2.2.2.trans (H w).property,(hg w hw).2.2⟩
-  · intro Q hQ w hw
-    exact hmenu (Q.comp chart.toLinearMap) hQ w hw
+  exact ⟨(hg z hzK).1,(hg z hzK).2.1,fun w hw => (hg w hw).2.2,
+    fun Q hQ w hw => bound (Q.comp chart.toLinearMap) hQ w hw⟩
+
+private abbrev ordinaryAngularNodes (j : S ≃ₗ[ℝ] SymmetricSquare V) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+    (C : S →L[ℝ] N) := {p : P | finrank ℝ (mixedStressPencil j C (chart (1,p))).ker = 2}
+
+private theorem transported_angular_cover
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+    (p₀ : P) (H : OpenPartialHomeomorph Z (ordinaryAngularNodes j chart C₀))
+    (z : Z) (hz : z ∈ H.source) (hmark : (H z).val = p₀)
+    (θ : (S →L[ℝ] N) × P → P) (hθ₀ : (fun p => θ (C₀,p)) =ᶠ[𝓝 p₀] id)
+    (hθ : ∀ᶠ v in 𝓝 (C₀,p₀), angularTransportAt j C₀ chart θ v) :
+    ∃ coord : (S →L[ℝ] N) × P → Z, coord (C₀,p₀) = z ∧ ContinuousAt coord (C₀,p₀) ∧
+      ∀ᶠ v in 𝓝 (C₀,p₀), finrank ℝ (mixedStressPencil j v.1 (chart (1,v.2))).ker = 2 →
+        θ (v.1,(H (coord v)).val) = v.2 := by
+  have hnode : ∀ᶠ v in 𝓝 (C₀,p₀), θ v ∈ ordinaryAngularNodes j chart v.1 ↔ v.2 ∈ ordinaryAngularNodes j chart C₀ := by
+    filter_upwards [hθ] with v hv
+    change (_ = 2 ↔ _ = 2)
+    rw [hv.2.2]
+  have hh := moving_host_continuous_coordinates θ (ordinaryAngularNodes j chart) C₀ H z hz
+    (by simpa only [hmark] using hθ₀) (by simpa only [hmark] using hθ.self_of_nhds.2.1)
+    (by simpa only [hmark] using hnode)
+  simpa only [hmark,ordinaryAngularNodes,Set.mem_setOf_eq] using hh
+
+private theorem transported_angular_floor_at_chart [FiniteDimensional ℝ Z]
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N) (hC : Function.Surjective C₀)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
+    (H : OpenPartialHomeomorph Z (ordinaryAngularNodes j chart C₀)) (z : Z) (rad : ℝ)
+    (menu : Finset (ℕ × Z)) (n : ℕ) (c : ℝ) (hsize : finrank ℝ Z + 5 = finrank ℝ V)
+    (hrad : 0 < rad) (hz : z ∈ H.source) (hmark : (H z).val = p₀)
+    (ha : AnalyticOnNhd ℝ (fun w => (H w).val) H.source)
+    (hsign : 0 < sign * mixedStressPencil j C₀ (chart (1,(H z).val)) (chart (1,(H z).val)) σ)
+    (hc : 0 < c)
+    (hfloor : ∀ Q : QuadraticForm ℝ (StrongDual ℝ V), homogeneousCoefficientNorm (Q.comp chart.toLinearMap) = 1 →
+      ∀ w ∈ Metric.closedBall z rad, ∃ k ∈ menu, k.1 ≤ n ∧
+        c < |iteratedFDeriv ℝ k.1 (fun t => Q (chart (1,(H t).val))) w (fun _ => k.2)|)
+    (θ : (S →L[ℝ] N) × P → P) (hθ₀ : (fun p => θ (C₀,p)) =ᶠ[𝓝 p₀] id)
+    (hθ : ∀ᶠ v in 𝓝 (C₀,p₀), angularTransportAt j C₀ chart θ v) :
+    let ψ := fun a : (S →L[ℝ] N) × Z => θ (a.1,(H a.2).val)
+    ∃ δ : ℝ, MovingOrdinaryQuadraticFloorOn j C₀ chart σ sign p₀ ψ z δ menu n c ∧
+      ∃ coord : (S →L[ℝ] N) × P → Z, coord (C₀,p₀) = z ∧ ContinuousAt coord (C₀,p₀) ∧
+        ∀ᶠ v in 𝓝 (C₀,p₀), finrank ℝ (mixedStressPencil j v.1 (chart (1,v.2))).ker = 2 →
+          ψ (v.1,coord v) = v.2 := by
+  intro ψ
+  let src := fun w : Z => (H w).val
+  have hs : ∀ᶠ w in 𝓝 z, ContDiffAt ℝ ∞ src w :=
+    (H.open_source.mem_nhds hz).mono fun w hw => (ha w hw).contDiffAt
+  have positive : 0 < sign * mixedStressCovector j (chart (1,p₀)) (chart (1,p₀)) (σ : S) := by
+    simpa only [hmark,mixedStressPencil_apply,mixedStressCovector_apply] using hsign
+  obtain ⟨href,hcen,hgeo⟩ := angular_transport_geometry j C₀ hC chart σ sign p₀ src z hmark hs
+    (fun w => (H w).property) positive θ hθ₀ hθ
+  obtain ⟨δ,hδ⟩ := angular_floor_on_smaller_ball j C₀ chart σ sign p₀ src ψ z rad menu n c
+    hsize hrad hc href hcen hgeo hfloor
+  exact ⟨δ,hδ,transported_angular_cover j C₀ chart p₀ H z hz hmark θ hθ₀ hθ⟩
+
+theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (hC : Function.Surjective C₀) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ (chart (1,p₀)))).comp
+      ((mixedStressRieszPencil j C₀).comp (chart.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ ℝ P)))))
+    (hhost : AmbientOrdinaryJetHost r j C₀ chart σ sign p₀) :
+    ∃ d : ℕ,
+      let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+      ∃ ψ : (S →L[ℝ] N) × Z → P, ∃ z : Z, ∃ rad : ℝ, ∃ menu : Finset (ℕ × Z), ∃ n : ℕ, ∃ c : ℝ,
+        MovingOrdinaryQuadraticFloorOn j C₀ chart σ sign p₀ ψ z rad menu n c ∧
+        ∃ coord : (S →L[ℝ] N) × P → Z, coord (C₀,p₀) = z ∧ ContinuousAt coord (C₀,p₀) ∧
+          ∀ᶠ v in 𝓝 (C₀,p₀), finrank ℝ (mixedStressPencil j v.1 (chart (1,v.2))).ker = 2 →
+            ψ (v.1,coord v) = v.2 := by
+  obtain ⟨d,H,z,rad,menu,n,c,hsize,hrad,hz,hmark,_,_,ha,hsign,hc,hfloor⟩ := hhost
+  obtain ⟨θ,hθ₀,hθ⟩ := exists_moving_angular_host j C₀ hC chart p₀ hn
+  have transport : ∀ᶠ v in 𝓝 (C₀,p₀), angularTransportAt j C₀ chart θ v :=
+    hθ.mono fun v hv => ⟨hv.1,hv.2.1,hv.2.2.2⟩
+  obtain ⟨δ,floor,cover⟩ := transported_angular_floor_at_chart j C₀ hC chart σ sign p₀
+    H z rad menu n c hsize hrad hz hmark ha (hsign z (Metric.mem_closedBall_self hrad.le))
+    hc hfloor θ hθ₀ transport
+  exact ⟨d,fun a => θ (a.1,(H a.2).val),z,δ,menu,n,c,floor,cover⟩
 
 theorem exists_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
     (hC : Function.Surjective C₀) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
