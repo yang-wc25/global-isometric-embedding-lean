@@ -2636,6 +2636,146 @@ theorem physicalHermite_complement_projection_row
 
 #print axioms physicalHermite_complement_projection_row
 
+open CriticalEmbedding.Phase1 in
+/-- The cutoff of the projected complementary column has a global jet price.
+The coordinate and the center-kernel test enter through bounded evaluation
+of the original covector profile. -/
+theorem physicalHermite_cut_complement_projection_row
+    {X S Q : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    (H : X → S ≃L[ℝ] StrongDual ℝ S) (B : X → S →L[ℝ] Q) (c : X)
+    (L : StrongDual ℝ S) (e : X) (a : SchwartzMap X (StrongDual ℝ X))
+    {Ω K : Set X} (op : IsOpen Ω) (convex : Convex ℝ K) (inside : K ⊆ Ω) (hc : c ∈ K)
+    {N : ℕ} (first : 1 ≤ N) {d b M : ℝ} (hd : 0 < d) (fit : d ≤ b) (hM : 0 ≤ M)
+    (χ : X → ℝ) (cutSmooth : ContDiff ℝ N χ) (support : tsupport χ ⊆ K)
+    {bχ Cχ : ℝ} (hbχ : 0 < bχ)
+    (cutJets : ∀ i ≤ N, ∀ z ∈ K, bχ^i * ‖iteratedFDeriv ℝ i χ z‖ ≤ Cχ) (w : ℕ) :
+    let x := fun Y : X => c + d • Y
+    let P := fun z => metricKernelProjection (H z) (B z)
+    ContDiffOn ℝ N P Ω →
+    (∀ i, 1 ≤ i → i ≤ N → ∀ z ∈ K, b^i * ‖iteratedFDeriv ℝ i P z‖ ≤ M) →
+    let cost := (2:ℝ)^N * ((max 1 (d/bχ))^N * Cχ) *
+      (‖L‖ * ((2:ℝ)^N * M * (d/b) * ‖e‖ * ∑ i ∈ Finset.range (N+1),
+        (SchwartzMap.seminorm ℝ w i a + SchwartzMap.seminorm ℝ (w+1) i a)))
+    ∀ (q : (B c).ker) (Y : X) (k : ℕ), k ≤ N →
+      ‖Y‖^w * ‖iteratedFDeriv ℝ k
+        (fun Z => χ (x Z) * (L (P (x Z) q.val - q.val) * (a Z e))) Y‖ ≤ cost * ‖q.val‖ := by
+  intro x P reg jets cost q Y k hk
+  let ev : StrongDual ℝ (StrongDual ℝ X) := ContinuousLinearMap.apply ℝ ℝ e
+  let T := ev.smulRight q.val
+  let f := SchwartzMap.postcompCLM T a
+  let drift := fun Z : X => L (P (x Z) q.val - q.val) * (a Z e)
+  let size := ∑ i ∈ Finset.range (N+1),
+    (SchwartzMap.seminorm ℝ w i a + SchwartzMap.seminorm ℝ (w+1) i a)
+  let rowFee := (2:ℝ)^N * M * (d/b)
+  let columnFee := ‖L‖ * (rowFee * ‖e‖ * size)
+  let ratio := max 1 (d/bχ)
+  let cutFee := ratio^N * Cχ
+  have one : 1 ≤ ratio := le_max_left _ _
+  have ratioNN := zero_le_one.trans one
+  have hC : 0 ≤ Cχ := (norm_nonneg (χ c)).trans
+    (by simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using cutJets 0 (Nat.zero_le N) c hc)
+  have cutNN : 0 ≤ cutFee := mul_nonneg (pow_nonneg ratioNN _) hC
+  have rowNN : 0 ≤ rowFee :=
+    mul_nonneg (mul_nonneg (by positivity) hM) (div_nonneg hd.le (hd.le.trans fit))
+  have sizeNN : 0 ≤ size := Finset.sum_nonneg fun _ _ => add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)
+  have colNN : 0 ≤ columnFee := mul_nonneg (norm_nonneg _) (mul_nonneg (mul_nonneg rowNN (norm_nonneg _)) sizeNN)
+  have affine : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul d)
+  change ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z => χ (x Z) * drift Z) Y‖ ≤
+    ((2:ℝ)^N * cutFee * columnFee) * ‖q.val‖
+  by_cases hit : x Y ∈ K
+  · have evNorm : ‖ev‖ ≤ ‖e‖ := by
+      apply ev.opNorm_le_bound (norm_nonneg _)
+      intro p
+      change ‖p e‖ ≤ ‖e‖ * ‖p‖
+      simpa only [mul_comm ‖e‖ ‖p‖] using p.le_opNorm e
+    have normT : ‖T‖ ≤ ‖e‖ * ‖q.val‖ := (ev.norm_smulRight_apply q.val).le.trans
+      (mul_le_mul_of_nonneg_right evNorm (norm_nonneg _))
+    have slot (p i : ℕ) : SchwartzMap.seminorm ℝ p i f ≤
+        (‖e‖ * ‖q.val‖) * SchwartzMap.seminorm ℝ p i a := by
+      apply SchwartzMap.seminorm_le_bound ℝ p i f
+        (mul_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (apply_nonneg _ _))
+      intro Z
+      have read := T.norm_iteratedFDeriv_comp_left (a.smooth'.contDiffAt (x := Z)) (n := i) (by simp)
+      calc
+        _ ≤ ‖Z‖^p * (‖T‖ * ‖iteratedFDeriv ℝ i (a : X → StrongDual ℝ X) Z‖) :=
+          mul_le_mul_of_nonneg_left read (pow_nonneg (norm_nonneg _) _)
+        _ = ‖T‖ * (‖Z‖^p * ‖iteratedFDeriv ℝ i (a : X → StrongDual ℝ X) Z‖) := by ring
+        _ ≤ _ := mul_le_mul normT (SchwartzMap.le_seminorm ℝ p i a Z)
+          (mul_nonneg (pow_nonneg (norm_nonneg _) _) (norm_nonneg _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    have profile : (∑ i ∈ Finset.range (N+1),
+        (SchwartzMap.seminorm ℝ w i f + SchwartzMap.seminorm ℝ (w+1) i f)) ≤
+        (‖e‖ * ‖q.val‖) * size := by
+      dsimp only [size]
+      rw [Finset.mul_sum]
+      exact Finset.sum_le_sum fun i _ => by simpa only [mul_add] using add_le_add (slot w i) (slot (w+1) i)
+    have uncut (i : ℕ) (hi : i ≤ N) :
+        ‖Y‖^w * ‖iteratedFDeriv ℝ i drift Y‖ ≤ columnFee * ‖q.val‖ := by
+      have h := (physicalHermite_complement_projection_row H B c q L e a op convex inside hc
+        first hd fit hM w).2 reg jets Y hit i hi
+      exact h.trans ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left profile rowNN)
+        (norm_nonneg L)).trans_eq (by dsimp only [columnFee]; ring))
+    let O := x ⁻¹' Ω
+    have opened : IsOpen O := op.preimage affine.continuous
+    have here : Y ∈ O := inside hit
+    have base : ContDiffOn ℝ N (P ∘ x) O := reg.comp (affine.of_le (by simp)).contDiffOn (fun _ hz => hz)
+    have v : ContDiffOn ℝ N (fun Z => P (x Z) q.val - q.val) O :=
+      (base.clm_apply contDiffOn_const).sub contDiffOn_const
+    have coord : ContDiffOn ℝ N (fun Z => a Z e) O :=
+      (ev.contDiff.comp (a.smooth'.of_le (by simp))).contDiffOn
+    have regular : ContDiffOn ℝ N drift O := (L.contDiff.comp_contDiffOn v).mul coord
+    have cutReg : ContDiffOn ℝ N (χ ∘ x) O := (cutSmooth.comp (affine.of_le (by simp))).contDiffOn
+    have cutPrice (i : ℕ) (hi : i ≤ N) : ‖iteratedFDeriv ℝ i (χ ∘ x) Y‖ ≤ cutFee := by
+      let shifted := fun z : X => χ (c + z)
+      have move : iteratedFDeriv ℝ i shifted (d • Y) = iteratedFDeriv ℝ i χ (x Y) :=
+        iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := χ) i c (d • Y)
+      change ‖iteratedFDeriv ℝ i (shifted ∘ GlobalEmbedding.Continuation.slowDilation d hd.ne') Y‖ ≤ _
+      rw [GlobalEmbedding.Continuation.norm_iteratedFDeriv_slowDilation shifted d hd i Y, move]
+      have scale : (d/bχ)^i * bχ^i = d^i := by rw [← mul_pow, div_mul_cancel₀ _ hbχ.ne']
+      have powers : (d/bχ)^i ≤ ratio^N :=
+        (pow_le_pow_left₀ (div_nonneg hd.le hbχ.le) (le_max_right 1 _) i).trans (pow_le_pow_right₀ one hi)
+      calc
+        _ = (d/bχ)^i * (bχ^i * ‖iteratedFDeriv ℝ i χ (x Y)‖) := by rw [← mul_assoc, scale]
+        _ ≤ cutFee := mul_le_mul powers (cutJets i hi _ hit)
+          (mul_nonneg (pow_nonneg hbχ.le _) (norm_nonneg _)) (pow_nonneg ratioNN _)
+    have product := norm_iteratedFDerivWithin_mul_le cutReg regular opened.uniqueDiffOn here
+      (n := k) (by exact_mod_cast hk)
+    rw [iteratedFDerivWithin_of_isOpen k opened here] at product
+    apply (mul_le_mul_of_nonneg_left product (pow_nonneg (norm_nonneg Y) w)).trans
+    rw [Finset.mul_sum]
+    calc
+      _ ≤ ∑ i ∈ Finset.range (k+1), (k.choose i : ℝ) * (cutFee * (columnFee * ‖q.val‖)) := by
+        apply Finset.sum_le_sum
+        intro i hi
+        rw [iteratedFDerivWithin_of_isOpen i opened here, iteratedFDerivWithin_of_isOpen (k-i) opened here]
+        calc
+          _ = (k.choose i : ℝ) * (‖iteratedFDeriv ℝ i (χ ∘ x) Y‖ *
+              (‖Y‖^w * ‖iteratedFDeriv ℝ (k-i) drift Y‖)) := by ring
+          _ ≤ _ := mul_le_mul_of_nonneg_left
+            (mul_le_mul (cutPrice i ((Finset.mem_range_succ_iff.mp hi).trans hk))
+              (uncut (k-i) ((Nat.sub_le k i).trans hk))
+              (mul_nonneg (pow_nonneg (norm_nonneg _) _) (norm_nonneg _)) cutNN) (Nat.cast_nonneg _)
+      _ = (2:ℝ)^k * (cutFee * (columnFee * ‖q.val‖)) := by
+        have binomial : (∑ i ∈ Finset.range (k+1), (k.choose i : ℝ)) = 2^k := by
+          exact_mod_cast Nat.sum_range_choose k
+        rw [← Finset.sum_mul, binomial]
+      _ ≤ (2:ℝ)^N * (cutFee * (columnFee * ‖q.val‖)) := mul_le_mul_of_nonneg_right
+        (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hk) (mul_nonneg cutNN (mul_nonneg colNN (norm_nonneg _)))
+      _ = _ := by ring
+  · have off : x Y ∉ tsupport χ := fun h => hit (support h)
+    have zeroCut : (χ ∘ x) =ᶠ[𝓝 Y] (0 : X → ℝ) :=
+      (notMem_tsupport_iff_eventuallyEq.mp off).comp_tendsto affine.continuous.continuousAt
+    have zeroProduct : (fun Z => χ (x Z) * drift Z) =ᶠ[𝓝 Y] (0 : X → ℝ) := by
+      filter_upwards [zeroCut] with Z hz
+      change χ (x Z) = 0 at hz
+      simp only [hz, zero_mul, Pi.zero_apply]
+    have zeroJet : iteratedFDeriv ℝ k (fun Z => χ (x Z) * drift Z) Y = 0 := by
+      simpa only [iteratedFDeriv_zero, Pi.zero_apply] using (zeroProduct.iteratedFDeriv ℝ k).eq_of_nhds
+    rw [zeroJet, norm_zero, mul_zero]
+    exact mul_nonneg (mul_nonneg (mul_nonneg (by positivity) cutNN) colNN) (norm_nonneg _)
+
+#print axioms physicalHermite_cut_complement_projection_row
+
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 
 
