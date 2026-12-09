@@ -41,60 +41,85 @@ private local instance originalSlowCompressionCompactAngle : CompactSpace Real.A
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (D : NativeInventory Iₘ M n pos)
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
 
-def terminalSolvedScalars : M → Fin (D.beforePulse+1) → ℝ :=
+def terminalSolvedScalars (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin) (m : MasterChoices n)
+    (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+    (ε : ℝ) : M → Fin (D.beforePulse+1) → ℝ :=
   let A := CoupledQuint.measuring pos D.name (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
     (paidSiteColor (n := n))
   solvedScalarFamily A ds (fun x i => restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x) ε
 
-def originalSlowCompression (a : Par) (mark : PaidMark n M lo hi) :
-    (originalIntegerHeld D raw z m ρ θ d ds δ C code ε mark).ker →ₗ[ℝ] Nrm mark.1 :=
-  (∑ i,(originalMaskedOptional D raw z sf ds mark.1 i).toLinearMap.smulRight
-    (seed.parameterNormal mark.1 (a i) (integerEnergyValue z.oldRows mark.2.1 i))).domRestrict _
+def originalSlowCompression (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+    (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) (raw : D.Inputs → M → ℝ)
+    (z : NativeInteger n pos Nmin) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ)
+    (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (lo hi ε δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+    (a : NormalCoefficientParameters n) (mark : PaidMark n M lo hi) :
+    let O := originalIntegerHeld (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε mark
+    O.ker →ₗ[ℝ] normalSpace (I := Iₘ) f mark.1 :=
+  let O := originalIntegerHeld (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε mark
+  (∑ i : OldLine n,(originalMaskedOptional (I := Iₘ) D raw z sf ds mark.1 i).toLinearMap.smulRight
+    (seed.parameterNormal mark.1 (a i) (integerEnergyValue z.oldRows mark.2.1 i))).domRestrict O.ker
 
 theorem fixedSlowCompression_original_iff (x : M) (p : Icc lo hi) (v : Ang) (a : Par)
     (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε)) :
-    Surjective (fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code p a v) ↔
-    Surjective (originalSlowCompression seed D raw z m ρ sf θ d ds lo hi ε δ C code a (x,(fun j => (v j : Real.Angle)),p)) := by
+    Surjective (fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed x D raw z m ρ sf θ d ds b lo hi ε δ C p a v) ↔
+    Surjective (originalSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed D raw z m ρ sf θ d ds lo hi ε δ C a (x,(fun j => (v j : Real.Angle)),p)) := by
   let hx := mem_extChartAt_source (I := Iₘ) x
-  let h := (extChartAt Iₘ x x,v,p.val)
+  let h : HeldChartMark (CriticalEmbedding.E n) (n/20) := (extChartAt Iₘ x x,v,p.val)
   let mark : PaidMark n M lo hi := (x,(fun j => (v j : Real.Angle)),p)
-  let B := nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε h
-  let O := originalIntegerHeld D raw z m ρ θ d ds δ C code ε mark
-  let e := originalStressFrame b x x hx
-  have ker (Q) : Q∈B.ker ↔ e Q∈O.ker := by
+  let B : StressCoordinateModel n →L[ℝ] EuclideanSpace ℝ (Fin (D.beforePulse+1)) :=
+    nativeIntegerHeldChart (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) b x D raw z m ρ θ d ds δ C ε h
+  let O : Old x →L[ℝ] (Fin (D.beforePulse+1) → ℝ) :=
+    originalIntegerHeld (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε mark
+  let e : StressCoordinateModel n ≃L[ℝ] Old x := originalStressFrame (I := Iₘ) b x x hx
+  have ker (Q : StressCoordinateModel n) : Q∈B.ker ↔ e Q∈O.ker := by
     change B Q = 0 ↔ O (e Q)=0
     constructor
     · intro hQ
       funext i
-      exact (nativeIntegerHeldChart_original b x D raw z m ρ θ d ds δ C code ε hf hs x hx v p Q i).symm.trans
+      exact (nativeIntegerHeldChart_original (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) b x D raw z m ρ θ d ds δ C ε hf hs x hx v p Q i).symm.trans
         (congrArg (fun t : EuclideanSpace ℝ (Fin (D.beforePulse+1)) => t i) hQ)
     · intro hQ
       apply PiLp.ext
       intro i
-      exact (nativeIntegerHeldChart_original b x D raw z m ρ θ d ds δ C code ε hf hs x hx v p Q i).trans (congrFun hQ i)
+      exact (nativeIntegerHeldChart_original (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) b x D raw z m ρ θ d ds δ C ε hf hs x hx v p Q i).trans (congrFun hQ i)
   let eK : B.ker ≃ O.ker := {
     toFun Q := ⟨e Q.val,(ker _).mp Q.property⟩
     invFun Q := ⟨e.symm Q.val,(ker _).mpr (by simpa only [e.apply_symm_apply] using Q.property)⟩
     left_inv Q := Subtype.ext (e.symm_apply_apply _)
     right_inv Q := Subtype.ext (e.apply_symm_apply _) }
-  let F := fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code p a v
-  let G := originalSlowCompression seed D raw z m ρ sf θ d ds lo hi ε δ C code a mark
-  have row (j : OldLine n) (Q : StressCoordinateModel n) : chartOptionalRow D raw z sf ds b x j h Q =
-      originalMaskedOptional D raw z sf ds x j (e Q) := by
+  let F : B.ker →ₗ[ℝ] Nrm x := fixedSlowCompression (n := n) (M := M) (Nmin := Nmin) (pos := pos)
+    (code := code) seed x D raw z m ρ sf θ d ds b lo hi ε δ C p a v
+  let G : O.ker →ₗ[ℝ] Nrm x := originalSlowCompression (n := n) (M := M) (Nmin := Nmin) (pos := pos)
+    (code := code) seed D raw z m ρ sf θ d ds lo hi ε δ C a mark
+  have row (j : OldLine n) (Q : StressCoordinateModel n) : chartOptionalRow (I := Iₘ) D raw z sf ds b x j h Q =
+      originalMaskedOptional (I := Iₘ) D raw z sf ds x j (e Q) := by
     simp only [chartOptionalRow,originalMaskedOptional,h,ContinuousLinearMap.smul_apply,(extChartAt Iₘ x).left_inv hx]
-    rw [heldChartSquare_original b x _ (installedOptionalScalar_smooth D raw z hf j) x hx Q]
+    rw [heldChartSquare_original (I := Iₘ) b x _ (installedOptionalScalar_smooth (I := Iₘ) D raw z hf j) x hx Q]
   have eq (Q : B.ker) : F Q=G (eK Q) := by
-    change fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code p a v Q = _
+    change fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+      seed x D raw z m ρ sf θ d ds b lo hi ε δ C p a v Q = _
     rw [fixedSlowCompression_apply]
-    change (∑ i,(chartOptionalRow D raw z sf ds b x i h Q.val) • _) = _
+    change (∑ i : OldLine n,(chartOptionalRow (I := Iₘ) D raw z sf ds b x i h Q.val) • _) = _
     simp only [row,G,originalSlowCompression,LinearMap.domRestrict_apply,LinearMap.sum_apply,LinearMap.smulRight_apply] <;> rfl
   constructor
   · intro onto y
@@ -104,36 +129,45 @@ theorem fixedSlowCompression_original_iff (x : M) (p : Icc lo hi) (v : Ang) (a :
     obtain ⟨Q,hQ⟩ := onto y
     exact ⟨eK.symm Q,(eq (eK.symm Q)).trans (by simpa only [eK.apply_symm_apply] using hQ)⟩
 
+include g in
 theorem elect_originalSlowCompression (x : M) (hn : 100≤n)
     (hinj : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (r κ : ℝ)
     (rank : ∀ a∈Metric.closedBall (0 : Par) r, ∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ) (pulse : Icc lo hi)
+    (frames : NativeOptionalFramesOn (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d g lo hi δ C ε κ) (pulse : Icc lo hi)
     (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
     {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] Par) (P : Set (Fin k → ℝ)) (hP : 0<volume P)
     (hsub : ∀ p∈P,coord p∈Metric.closedBall (0 : Par) r) :
     ∃ p∈P, ∀ ζ : Fin (n/20) → Real.Angle,
-      Surjective (originalSlowCompression seed D raw z m ρ sf θ d ds lo hi ε δ C code (coord p) (x,ζ,pulse)) := by
-  obtain ⟨p,hp,all⟩ := elect_fixedSlowCompression seed x coord D raw z m ρ sf θ d ds b g lo hi ε δ C code
+      Surjective (originalSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+        seed D raw z m ρ sf θ d ds lo hi ε δ C (coord p) (x,ζ,pulse)) := by
+  obtain ⟨p,hp,all⟩ := elect_fixedSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed x coord D raw z m ρ sf θ d ds b g lo hi ε δ C
     hn hinj r κ rank frames pulse P hP hsub
   refine ⟨p,hp,?_⟩
   intro ζ
   let v : Ang := fun j => (ζ j).toReal
   have eq : (fun j => (v j : Real.Angle))=ζ := funext fun j => Real.Angle.coe_toReal (ζ j)
-  have onto := (fixedSlowCompression_original_iff seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse v (coord p) hf hs).mp (all v)
+  have onto := (fixedSlowCompression_original_iff (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse v (coord p) hf hs).mp (all v)
   rwa [eq] at onto
 
+include g in
 /-- The smooth measuring solution, the kernel floor, and the full torus
 all come from the same positive mainline window. -/
 theorem NativeMainlineWindow.fixedSlow (hn : 100≤n) (hinj : ∀ x, Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
     (r : ℝ) (rank : ∀ a∈Metric.closedBall (0 : Par) r, ∀ i x,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
     (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
-    (win : NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
+    (win : NativeMainlineWindow (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) :
     ∃ e κ : ℝ,0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
-      NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε κ ∧ ∀ (x : M) (s : Icc lo hi)
+      NativeMainlineGeometry (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧ ∀ (x : M) (s : Icc lo hi)
         {k : ℕ} (coord : (Fin k → ℝ) ≃L[ℝ] Par) (P : Set (Fin k → ℝ)), 0<volume P →
         (∀ p∈P, coord p∈Metric.closedBall (0 : Par) r) → ∃ p∈P,∀ ζ : Fin (n/20) → Real.Angle,
-          Surjective (originalSlowCompression seed D raw z m ρ sf θ d ds lo hi ε δ C code (coord p) (x,ζ,s)) := by
+          Surjective (originalSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+            seed D raw z m ρ sf θ d ds lo hi ε δ C (coord p) (x,ζ,s)) := by
   obtain ⟨κ,hκ,paid⟩ := win
   obtain ⟨_,_,e,_,he,_,_,_,_,_,solve,works⟩ := paid
   refine ⟨e,κ,he,hκ,?_⟩
@@ -141,7 +175,8 @@ theorem NativeMainlineWindow.fixedSlow (hn : 100≤n) (hinj : ∀ x, Injective (
   have geom := (works ε hε).2
   refine ⟨geom,?_⟩
   intro x s k coord P hP hsub
-  exact elect_originalSlowCompression seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x hn
+  exact elect_originalSlowCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b g lo hi ε δ C x hn
     (hinj x) r κ (fun a ha i => rank a ha i x) geom.2.1 s hf
     (solve ε (by rw [abs_of_pos hε.1]; exact hε.2)).1 coord P hP hsub
 
@@ -150,3 +185,4 @@ theorem NativeMainlineWindow.fixedSlow (hn : 100≤n) (hinj : ∀ x, Injective (
 #print axioms elect_originalSlowCompression
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+
