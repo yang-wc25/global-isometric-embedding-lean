@@ -305,6 +305,61 @@ theorem exists_integerUnitPlacement_prices_of_shape_floor {D ι J S F Nₘ : Typ
     (k := k) j β u grade P₀ P₁ R₀ V (fun _ ↦ R) F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV (fun _ ↦ hR) hF hE hcG hG₀
   exact ⟨R,price,hR,actual,positive,place⟩
 
+open scoped ComplexConjugate in
+/-- Reverse a placed Fourier character. Both quadratures use the original
+reference metric, support and prices. -/
+def conjugatePlacedIntegerMode {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+    [IsManifold 𝓘(ℝ,Eu n) ∞ M] {G : M → Eu (criticalDim n)}
+    (smooth : ContMDiff 𝓘(ℝ,Eu n) 𝓘(ℝ,Eu (criticalDim n)) ∞ G)
+    {e : OpenPartialHomeomorph M (Eu n)} (he : e ∈ maximalAtlas 𝓘(ℝ,Eu n) ∞ M)
+    {Ω Z K : Set (Eu n)} (openΩ : IsOpen Ω) (sample : Z ⊆ Ω) (inside : Ω ⊆ e.target)
+    {μ w value velocity errorFee : ℝ} {g : ℕ}
+    {carrier : Eu n → ℂ} {principal transport : Eu n → Eu n → Eu n → ℂ}
+    {UR UI : Eu n → Eu (criticalDim n)}
+    (Q : PlacedIntegerMode G e Ω Z K μ w g value velocity errorFee carrier principal transport UR UI) :
+    PlacedIntegerMode G e Ω Z K μ w g value velocity errorFee (fun y ↦ conj (carrier y))
+      (fun a b y ↦ conj (principal a b y)) (fun a b y ↦ conj (transport a b y)) UR (-UI) := by
+  let flipped := scaledPlacedIntegerMode smooth he openΩ sample inside Q (-1)
+  have field : flipped.mode.imagField = -Q.mode.imagField := by
+    change (-1 : ℝ) • Q.mode.imagField = -Q.mode.imagField
+    exact neg_one_smul ℝ _
+  have placed := flipped.imagPlacement
+  rw [field,neg_one_smul] at placed
+  have regular := flipped.imagSmooth
+  have support := flipped.imagSupport
+  rw [field] at regular support
+  have transportEq (a b : Eu n) :
+      (fun y ↦ w * (conj (carrier y) * conj (transport a b y)).re) =
+        fun y ↦ w * (carrier y * transport a b y).re := by
+    funext y
+    rw [← map_mul (starRingEnd ℂ) (carrier y) (transport a b y),Complex.conj_re]
+  refine ⟨⟨Q.mode.realField,-Q.mode.imagField,Q.mode.realSmooth⟩,
+    Q.realPlacement,placed,regular,Q.realSupport,support,?_,?_,?_,?_⟩
+  · intro δ hδ z hz
+    have paid := (flipped.sampled δ hδ z hz).2
+    rw [field] at paid
+    exact ⟨(Q.sampled δ hδ z hz).1,by simpa only [abs_neg,abs_one,one_mul] using paid⟩
+  · intro a b
+    rw [transportEq]
+    exact Q.transportRegular a b
+  · intro δ hδ a b i hi z hz
+    rw [transportEq]
+    exact Q.transportBound δ hδ a b i hi z hz
+  · intro z hz a b
+    obtain ⟨nonzero,identity⟩ := Q.metric z hz a b
+    refine ⟨fun h ↦ nonzero (by simpa using congrArg (starRingEnd ℂ) h),?_⟩
+    intro γ
+    have sign : deriv (γ (-Q.mode.imagField)) (0 : ℝ) = -deriv (γ Q.mode.imagField) 0 := by
+      simpa only [neg_one_smul,neg_one_mul] using
+        quartic_path_deriv_source_smul G Q.mode.imagField smooth Q.imagSmooth (-1) e a b z
+    change (conj (carrier z))⁻¹ * (Complex.ofReal (deriv (γ Q.mode.realField) (0 : ℝ)) +
+      Complex.I * Complex.ofReal (deriv (γ (-Q.mode.imagField)) (0 : ℝ))) = _
+    change (carrier z)⁻¹ * (Complex.ofReal (deriv (γ Q.mode.realField) (0 : ℝ)) +
+      Complex.I * Complex.ofReal (deriv (γ Q.mode.imagField) (0 : ℝ))) = _ at identity
+    rw [sign]
+    simpa only [map_inv₀,map_mul,map_add,Complex.conj_ofReal,Complex.conj_I,
+      Complex.ofReal_neg,neg_mul,mul_neg] using congrArg (starRingEnd ℂ) identity
+
 /-- Scaling the prepriced unit pair puts its actual sampled/transport fees
 in the common raw-price form used in the finite return ledger. The
 principal and the two global placements come from the supplied unit pair. -/
@@ -504,6 +559,7 @@ theorem exists_combinedIntegerWord_of_geometry {ι J S F Nₘ : Type*} {n k : �
 
 #print axioms exists_integerUnitPlacement_finite_prices
 #print axioms exists_integerUnitPlacement_prices_of_shape_floor
+#print axioms conjugatePlacedIntegerMode
 #print axioms integerUnitPlacement_restore
 #print axioms exists_combinedIntegerWord_of_geometry
 
