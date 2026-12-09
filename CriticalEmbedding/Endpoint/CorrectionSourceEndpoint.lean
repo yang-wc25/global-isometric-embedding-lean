@@ -80,9 +80,11 @@ theorem installed_reference_jets_at_terminal_slope (A : BufferedScalarAtlas ι n
     _ ≤ (h/2)*(a*rFinal) + ∑ i ∈ Finset.range m, |slope i| * B := by
       simpa only [one_mul,norm_iteratedFDeriv_fderiv] using total
     _ = (a*rFinal)*price := by
-      dsimp only [price]
+      have scale (q : ℝ) :
+          (h/2)*(a*rFinal) + a*q = (a*rFinal)*(h/2 + q/rFinal) := by
+        field_simp [hr.ne'] <;> ring
       rw [sum_eq]
-      field_simp [hr.ne'] <;> ring
+      exact scale (∑ i ∈ Finset.range m, |ratio i| * B)
 
 #print axioms installed_reference_jets_at_terminal_slope
 
