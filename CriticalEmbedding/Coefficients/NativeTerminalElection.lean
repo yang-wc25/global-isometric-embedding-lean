@@ -107,6 +107,53 @@ theorem NativeMainlineWindow.terminal (seed : UnitReferenceSeed (E := CriticalEm
   exact ⟨U,ho,hy,sub,fr,hs,ker,fun a ha => mixedFrameAtParameter_of_span seed a z.oldRows x
     (fun i => rank a ha i x) y (frameOptionalRow D G z sf ds b c fr) U ho hy hrs span⟩
 
+include g in
+/-- For this elected candidate choose one normal seed, parameter ball, and Gram floor.
+Every positive upper bound then admits a coupling at which the terminal fields
+and the mixed angular readings use the same paid kernel frames. -/
+theorem NativeMainlineWindow.choose_terminal
+    (f : M → ReferenceAmbient n) (hf : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (himm : ∀ x, Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
+    (Cdrop : ℕ) (f₀ : D.Inputs → M → ℝ) (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
+    (sw : Fin 2 → M → ℝ) (base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K O : RetainedSite n (D.beforePulse+1) → Set M) (η : ℝ)
+    (sites : InstalledRewrittenSites (I := Iₘ) pos D.name (affineGlobalField D.atlas f₀ (D.jetCoordinates t))
+      base ρ sf θ sw K O d ds η)
+    (cand : NativeFourierCandidate (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
+      (pos := pos) (Nmin := Nmin) (code := code) D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C z m)
+    (win : NativeMainlineWindow D (affineGlobalField D.atlas f₀ (D.jetCoordinates t))
+      z m ρ sf θ d ds b g lo hi δ C code) :
+    let G : D.Inputs → M → ℝ := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
+    ∃ (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r κ : ℝ), 0<r ∧ 0<κ ∧
+      (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r, ∀ i x,
+        3 ≤ Module.finrank ℝ (seed.deformed a i x).toLinearMap.range ∧
+        (1/2 : ℝ)*(∑ j : Fin 4, ‖accelerationColumn (seed.deformed a i x).toLinearMap j‖^2/(residualFrequency j)^2) = 1) ∧
+      ∀ upper : ℝ, 0<upper → ∃ ε∈Ioo 0 upper,
+        NativeMainlineGeometry (I := 𝓘(ℝ,CriticalEmbedding.E n)) (M := M) (n := n)
+          (pos := pos) (Nmin := Nmin) (code := code) D G z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+        (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r,
+          TerminalFieldsAt D G z m ρ sf θ d ds lo hi δ C code seed a ε) ∧
+        ∀ (c x : M) (hx : x∈(extChartAt Iₘ c).source) (v : Fin (n/20) → ℝ) (p : Icc lo hi),
+          let y : HeldChartMark (CriticalEmbedding.E n) (n/20) := (extChartAt Iₘ c x,v,p.val)
+          let H := nativeIntegerHeldChart b c D G z m ρ θ d ds δ C code ε
+          ∃ U : Set (HeldChartMark (CriticalEmbedding.E n) (n/20)), IsOpen U ∧ y∈U ∧
+            U⊆(extChartAt Iₘ c).target ×ˢ univ ∧
+            ∃ frame : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n,
+              (∀ i, ContDiffOn ℝ ∞ (frame i) U) ∧
+              (∀ t∈U, LinearIndependent ℝ (fun i => frame i t) ∧ Submodule.span ℝ (range fun i => frame i t)=(H t).ker) ∧
+              ∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r,
+                MixedFrameAtParameter seed a z.oldRows x y (frameOptionalRow D G z sf ds b c frame) := by
+  intro G
+  obtain ⟨seed,r,hr,rankEnergy,_⟩ := NativeFourierCandidate.exists_normal_parameter_window
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    f hf himm D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C z m cand
+  obtain ⟨e,κ,he,hκ,works⟩ := NativeMainlineWindow.terminal D z m ρ sf θ d ds b g lo hi δ C code
+    seed r (fun a ha i x => (rankEnergy a ha i x).1) Cdrop f₀ t sw base K O η sites cand win
+  refine ⟨seed,r,κ,hr,hκ,rankEnergy,?_⟩
+  intro upper hupper
+  obtain ⟨ε,hε,hmin⟩ := exists_between (lt_min hupper he)
+  exact ⟨ε,⟨hε,hmin.trans_le (min_le_left _ _)⟩,works ε ⟨hε,hmin.le.trans (min_le_right _ _)⟩⟩
+
 def NativeTerminalFiber (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
     (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
@@ -192,6 +239,7 @@ theorem exists_native_terminal (hn : nativeBasicRankThreshold≤n)
   exact NativeMainlineFiber.terminal D _ g lo hi C seed r rank Nmin _ t old bank w region (full region hreg)
 
 #print axioms NativeMainlineWindow.terminal
+#print axioms NativeMainlineWindow.choose_terminal
 #print axioms exists_native_terminal
 
 end CriticalEmbedding.Coefficients.FlagStarRows

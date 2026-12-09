@@ -87,11 +87,11 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
@@ -150,23 +150,21 @@ theorem sampledPolynomial_on_original (F : ∀ k : PaidMark n M lo hi, Old k.1 �
   simp only [polynomial,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,map_sum,map_smul,shadow_probes,
     Submodule.orthogonalProjectionOnto_mem_subspace_eq_self] <;> rfl
 
-/-- The actual enlarged endpoint has no marked root even in the entire
-finite polynomial coefficient space used by the small inclusion.
-The compression identities are proved on the same held stresses. -/
-theorem installed_endpoint_root_free (b : Module.Basis (Fin n) ℝ E₀) (seed : UnitReferenceSeed (E := E₀) f)
+private theorem uniform_root_free_of_installed (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
     (endpoint : Installed b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi)) :
-    ∃ (t : Finset Angles) (c₁ : t → Freq →₀ ℂ) (u : t → Old x →L[ℝ] Nrm x),
-      ∀ (a : Angles) (l : UnitLeft (Nrm x)), ∃ Q∈(Hold (x,a,s)).ker,
+    ∃ (t : Finset Angles) (c₁ : t → Freq →₀ ℂ) (u : ∀ x : M, Icc lo hi → t → Old x →L[ℝ] Nrm x),
+      ∀ (x : M) (s : Icc lo hi) (a : Angles) (l : UnitLeft (Nrm x)), ∃ Q∈(Hold (x,a,s)).ker,
         inner ℝ (l:Nrm x) (originalFourierResidual D raw z sf ds x (fun _ => (seed.normalColumn x).toLinearMap) a Q+
-          angularPolynomialValue c₁ u a Q)≠0 := by
+          angularPolynomialValue c₁ (u x s) a Q)≠0 := by
   obtain ⟨F,_,t,c₁,«λ₀»,_,_,_,_,onto⟩ := endpoint
   let P := polynomial D F t c₁
-  let u := sampledCoefficients x s F t
-  refine ⟨t,c₁,«λ₀» • u,?_⟩
-  intro a l
+  let u (x : M) (s : Icc lo hi) := sampledCoefficients x s F t
+  refine ⟨t,c₁,(fun x s => «λ₀» • u x s),?_⟩
+  intro x s a l
   let k : PaidMark n M lo hi := (x,a,s)
   obtain ⟨Q,hit⟩ := onto «λ₀» le_rfl k l.val
-  have poly : angularPolynomialValue c₁ («λ₀» • u) a Q =
+  have poly : angularPolynomialValue c₁ («λ₀» • u x s) a Q =
       «λ₀» • trial D raw z m ρ θ d ds δ C code ε f P k Q := by
     rw [← sampledPolynomial_on_original D raw z m ρ θ d ds δ C code ε x s F t c₁ a Q]
     simp only [angularPolynomialValue,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
@@ -183,10 +181,56 @@ theorem installed_endpoint_root_free (b : Module.Basis (Fin n) ℝ E₀) (seed :
     «λ₀» • trial D raw z m ρ θ d ds δ C code ε f P k Q=l.val from hit]
   exact (real_inner_self_pos.mpr (left_ne_zero l)).ne'
 
+/-- The actual enlarged endpoint has no marked root even in the entire
+finite polynomial coefficient space used by the small inclusion.
+The compression identities are proved on the same held stresses. -/
+theorem installed_endpoint_root_free (b : Module.Basis (Fin n) ℝ E₀) (seed : UnitReferenceSeed (E := E₀) f)
+    (endpoint : Installed b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi)) :
+    ∃ (t : Finset Angles) (c₁ : t → Freq →₀ ℂ) (u : t → Old x →L[ℝ] Nrm x),
+      ∀ (a : Angles) (l : UnitLeft (Nrm x)), ∃ Q∈(Hold (x,a,s)).ker,
+        inner ℝ (l:Nrm x) (originalFourierResidual D raw z sf ds x (fun _ => (seed.normalColumn x).toLinearMap) a Q+
+          angularPolynomialValue c₁ u a Q)≠0 := by
+  obtain ⟨t,c₁,u,works⟩ := uniform_root_free_of_installed D raw z m ρ sf θ d ds δ C code ε b seed endpoint
+  exact ⟨t,c₁,u x s,works x s⟩
+
+/-- One mainline coupling installs the endpoint and supplies a common finite
+angular polynomial on every material and pulse fiber of the original held kernel. -/
+theorem choose_mixed_endpoint_root_free (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (hn : 11≤n) (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hflag : ∀ j, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (sf j)) (hsite : ∀ j, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (ds j))
+    (hcut : ∀ j, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (d j))
+    (hfRef : ContMDiff I₀ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (inj : ∀ x, Injective (mfderiv I₀ 𝓘(ℝ,ReferenceAmbient n) f x))
+    (full : NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code) (upper : ℝ) (hu : 0<upper) :
+    ∃ e ∈ Ioo 0 upper, ∃ κ : ℝ, 0<κ ∧
+      NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code e κ ∧
+      (∀ mark : PaidMark n M lo hi,
+        NativeExactHeldAt D raw z m ρ θ d ds b g δ C code e mark ∧
+        NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code e mark) ∧
+        RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code e mark) ∧
+        NativeStress.OriginalComplexDirections D b mark.1
+          (NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code e mark)) ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed e ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) e ∧
+      Installed b D raw z sf ds seed m ρ θ d δ C code e (lo := lo) (hi := hi) ∧
+      ∃ (t : Finset Angles) (c₁ : t → Freq →₀ ℂ) (u : ∀ x : M, Icc lo hi → t → Old x →L[ℝ] Nrm x),
+        ∀ (x : M) (s : Icc lo hi) (a : Angles) (l : UnitLeft (Nrm x)),
+          ∃ Q∈(originalIntegerHeld D raw z m ρ θ d ds δ C code e (x,a,s)).ker,
+            inner ℝ (l:Nrm x) (originalFourierResidual D raw z sf ds x (fun _ => (seed.normalColumn x).toLinearMap) a Q+
+              angularPolynomialValue c₁ (u x s) a Q)≠0 := by
+  obtain ⟨e,he,κ,hκ,geometry,marks,mixed,kernel,endpoint⟩ := PolynomialEndpoint.choose_mixed_endpoint
+    b D raw z sf ds seed m ρ θ d δ C code g hn hf hflag hsite hcut hfRef inj full upper hu
+  exact ⟨e,he,κ,hκ,geometry,marks,mixed,kernel,endpoint,
+    uniform_root_free_of_installed D raw z m ρ sf θ d ds δ C code e b seed endpoint⟩
+
 #print axioms nonpolar_of_rank
 #print axioms original_root_admissible
 #print axioms original_small_inclusion
 #print axioms installed_endpoint_root_free
+#print axioms choose_mixed_endpoint_root_free
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
