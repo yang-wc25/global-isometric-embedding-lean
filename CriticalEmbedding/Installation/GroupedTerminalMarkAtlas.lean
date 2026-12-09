@@ -178,18 +178,18 @@ private theorem native_grouped_reader_buffers
 
 section Election
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+private local instance groupedStressRelationsClosed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     IsClosed (symmetricSquareRelations E : Set (E ⊗[ℝ] E)) := Submodule.closed_of_finiteDimensional _
-private local instance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+private local instance groupedStressNorm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     NormedAddCommGroup (SymmetricSquare E) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations E)
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {n : ℕ} {pos : 0<n}
 local notation "Vold" => (stressBundleCore I M).Fiber
-private local instance (x : M) : NormedAddCommGroup (Vold x) :=
+private local instance groupedFiberNorm (x : M) : NormedAddCommGroup (Vold x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
-private local instance (x : M) : NormedSpace ℝ (Vold x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E))
-private local instance (x : M) : FiniteDimensional ℝ (Vold x) := Module.Finite.equiv (stressFiberEquiv I M x).symm
+private local instance groupedFiberSpace (x : M) : NormedSpace ℝ (Vold x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E))
+private local instance groupedFiberFinite (x : M) : FiniteDimensional ℝ (Vold x) := Module.Finite.equiv (stressFiberEquiv I M x).symm
 local instance : CompactSpace Real.Angle := by
   letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
@@ -882,6 +882,113 @@ theorem grouped_reader_geometry (A : FiniteJetAtlas (IM n) M) {lo hi : ℝ}
 
 #print axioms grouped_reader_geometry_unit_cutoff
 end PhysicalReaders
+
+section RegisteredPhysicalReaders
+variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+  [CompactSpace M] [T2Space M] [IsManifold (IM n) ∞ M] [BoundarylessManifold (IM n) M] {pos : 0<n}
+local notation "I₀" => IM n
+local notation "E₀" => Eu n
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+attribute [local instance] groupedStressRelationsClosed groupedStressNorm groupedFiberNorm groupedFiberSpace groupedFiberFinite
+private local instance readerAngleCompact : CompactSpace Real.Angle := by
+  letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+private local instance readerPlaneFintype (k : ℕ) : Fintype (RetainedPlanePoint k) := Fintype.ofFinite _
+private local instance readerFlagFintype (k : ℕ) (hk : 0<k) : Fintype (RetainedFlag (RetainedPlanePoint k) (oldRetainedLines k hk)) :=
+  Fintype.ofFinite _
+
+variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (b : Basis (Fin n) ℝ E₀) (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ)
+  (θ : Fin 2 → M → ℝ) (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (lo hi : ℝ) (f : M → Eu N)
+variable {Reg Lab Donor Copy S F : Type*} [Fintype Lab] [Fintype Donor] [Fintype Copy]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  {q₁ m₁ s₁ v₁ d₁ p₁ : ℕ}
+local notation "Marks" => HeldChartMark E₀ (n/20)
+local notation "Atlas" => NativeCompactMarkAtlas D.atlas n lo hi
+local notation "Col" => (Eu 4 →L[ℝ] Eu N)
+local notation "Raw" => RealChartSpace (finrank ℝ (OldLine n → Col))
+local notation "ISlow" => (IM n).prod 𝓘(ℝ,ℝ)
+local notation "Accepted" eps:arg T:arg i:arg => nativeExactRegisteredAt (Reg := Reg) (Lab := Lab)
+  (Donor := Donor) (Copy := Copy) (S := S) (F := F) (q₁ := q₁) (m₁ := m₁) (s₁ := s₁) (v₁ := v₁)
+  (d₁ := d₁) (p₁ := p₁) D raw z b m ρ θ d ds δ C code lo hi eps sf T i
+
+/-- The elected sectors and their registered rotations use the same unit cutoffs, compact
+reader pads, and physical normal frame over each base point. -/
+theorem exists_grouped_registered_window_with_physical_readers
+    (hr : ∀ j, ContMDiff I₀ 𝓘(ℝ) ∞ (raw j)) (bandOrdered : lo≤hi)
+    (hlarge : exactNativeGroupThreshold≤n) (hN : N=n+(n-1))
+    (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K₀ O₀ : RetainedSite n (D.beforePulse+1) → Set M) (dw : ℝ)
+    (sites : InstalledRewrittenSites (I := I₀) pos D.name raw choices ρ sf θ sw K₀ O₀ d ds dw)
+    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
+    (hf : ContMDiff I₀ 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I₀ 𝓘(ℝ,Eu N) f x)) :
+    ∃ η κ : ℝ, 0<η ∧ 0<κ ∧ ∀ ε∈Ioc 0 η,
+      nativeTerminalScoreFloor D raw z m ρ sf θ d ds b metric δ C code ε κ ∧
+      ∃ (base : Finset M) (center : M → D.atlas.centers) (groups : M → Set M) (T : Atlas)
+        (H : NativeHeldNormalAtlas (V := Eu (N-n)) D raw z b m ρ θ d ds δ C code lo hi ε f T),
+      (∀ x₀, IsOpen (groups x₀) ∧ x₀∈groups x₀) ∧ (∀ x, ∃ x₀∈base, x∈groups x₀) ∧
+      (∀ i : T.ids, i.val.1∈base ∧ T.center i=center i.val.1 ∧ H.anchor i=i.val.1) ∧
+      (∀ x₀∈base, ∀ x∈groups x₀, ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ i : T.ids, i.val.1=x₀ ∧ (x,v)∈interior (T.core i)) ∧
+      (∀ (primal : T.ids → Basis (Fin n) ℝ (Eu n)) (i : T.ids) (a : Marks)
+          (ha : a ∈ T.K i),
+        nativeFiniteTerminalInputsAt D raw z m ρ sf θ d ds b δ C code ε T i a ha (primal i)) ∧
+      ∃ (atlas : BufferedScalarAtlas T.ids n M) (pad : M → Set (Eu n))
+        (frameAt : M → ∀ x, Eu (N-n) ≃ₗᵢ[ℝ] normalSpace (I:=I₀) f x),
+      (∀ i y, |atlas.cutoff i y| ≤ 1) ∧
+      (∀ x₀ j, ContMDiffOn I₀ (IM N) ∞
+        (fun x => (frameAt x₀ x (EuclideanSpace.basisFun (Fin (N-n)) ℝ j)).val)
+        (nativePhysicalFrameWindow (I:=I₀) f x₀)) ∧
+      (∀ i:T.ids, atlas.chart i=(chartAt (Eu n) (T.center i:M)).restr (nativePhysicalFrameWindow (I:=I₀) f i.val.1) ∧
+        IsCompact (pad i.val.1) ∧ tsupport (atlas.cutoff i) ∪ (Prod.fst '' T.K i) ⊆ interior (pad i.val.1) ∧
+        pad i.val.1 ⊆ (atlas.chart i).target ∧ atlas.observationBody i ⊆ groups i.val.1) ∧
+      (∀ (i:T.ids) x, x∈atlas.observationBody i → ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lo hi,
+        ∃ j:T.ids, j.val.1=i.val.1 ∧ atlas.chart j=atlas.chart i ∧ frameAt j.val.1=frameAt i.val.1 ∧
+          pad j.val.1=pad i.val.1 ∧ (x,v)∈interior (T.core j)) ∧
+      ∀ (R χ : OldLine n → M × ℝ → ℝ) (A : OldLine n → M × ℝ → Col)
+        (hnA : ∀ y j v, A j y v ∈ normalSpace (I := I₀) f y.1)
+        (hΩ : ∀ q y j v, referenceNormalSprayGlobalFamily (I := I₀) f Prod.fst R χ A q y j v ∈ normalSpace (I := I₀) f y.1)
+        (hR : ∀ i y, 0 < R i y) (hRs : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (R i))
+        (hχ : ∀ i, ContMDiff ISlow 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff ISlow 𝓘(ℝ,Col) ∞ (A i))
+        (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2) = R i y^2),
+      ∀ (primal : T.ids → Basis (Fin n) ℝ (Eu n)),
+      (∀ y : M × ℝ, y.2∈Icc lo hi → ∀ j, χ j y=1) →
+      (∀ y : M × ℝ, y.2∈Icc lo hi → ∀ j,3≤finrank ℝ (((A j y).codRestrict (normalSpace (I := I₀) f y.1) (hnA y j)).toLinearMap.range)) →
+      (∀ p : PaidMark n M lo hi, let B := NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε p
+        let y : M × ℝ := (p.1,p.2.2.val)
+        let cols := fun j => ((A j y).codRestrict (normalSpace (I := I₀) f y.1) (hnA y j)).toLinearMap
+        Function.Surjective ((NativeStress.originalFourierResidual D raw z sf ds p.1 cols p.2.1).domRestrict B.ker)) →
+      let G := fun (q : Raw) (i : T.ids) (a : Marks) => nativeFrameFourierRead z f R χ A hΩ (T.center i:M) (frameAt i.val.1) 0 (0,q,a)
+      ∃ r>0, ∀ᵐ q : Raw, q∈Metric.closedBall 0 r →
+        (∀ i a, a∈T.K i → Accepted ε T i (primal i) (G q i a) a) ∧
+          ∀ p : PaidMark n M lo hi, ∃ i a, a∈T.K i ∧ T.decode i a=p ∧ Accepted ε T i (primal i) (G q i a) a := by
+  have hL : N-n=n-1 := by omega
+  obtain ⟨η,κ,hη,hκ,atε⟩ := exists_grouped_registered_window_with_inputs
+    (Reg:=Reg) (Lab:=Lab) (Donor:=Donor) (Copy:=Copy) (S:=S) (F:=F)
+    (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+    D raw z b m ρ θ d ds δ C code lo hi f sf hr hlarge hL hN sw choices K₀ O₀ dw sites metric hw hf hinj
+  refine ⟨η,κ,hη,hκ,?_⟩
+  intro ε hε
+  obtain ⟨floor,base,center,groups,T,H,op,cover,anchors,sectors,inputs,rotate⟩ := atε ε hε
+  obtain ⟨atlas,pad,frameAt,cut,smooth,geometry,readers⟩ :=
+    grouped_reader_geometry_unit_cutoff D.atlas bandOrdered f hf hinj base center groups T
+      (fun x₀ => (op x₀).1) cover (fun i => ⟨(anchors i).1,(anchors i).2.1⟩) sectors
+      (fun i a ha => (anchors i).2.2 ▸ H.foot_polar i a ha)
+  refine ⟨floor,base,center,groups,T,H,op,cover,anchors,sectors,inputs,
+    atlas,pad,frameAt,cut,smooth,geometry,readers,?_⟩
+  intro R χ A hnA hΩ hR hRs hχ hA henergy primal
+  exact rotate R χ A hnA hΩ hR hRs hχ hA henergy primal (fun i => frameAt i.val.1) (fun i j => by
+    rw [(anchors i).2.2]
+    exact smooth i.val.1 j)
+
+#print axioms exists_grouped_registered_window_with_physical_readers
+end RegisteredPhysicalReaders
 
 section GraphSeeds
 variable {n d m k q : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Eu n) M]
