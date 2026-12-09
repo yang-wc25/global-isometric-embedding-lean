@@ -9,6 +9,7 @@ set_option autoImplicit false
 namespace CriticalEmbedding.Coefficients.RelativeCarrierResolution
 open CategoryTheory Function Set SingularSubdivision SingularSubdivision.Realization
 open SingularSubdivision.SmallChains SignedSingular SupportedSingular NestedNormalFlags
+open TwoOpenExcision (inside)
 open scoped Classical Simplicial BigOperators
 
 variable {M : TopCat.{0}} (G : Set M) {I : Type} [Preorder I] (room : I →o Set M)
@@ -126,7 +127,7 @@ theorem prism_vertical_zero (N r : ℕ) (q : Group G room r 0) :
     apply NestedCarrierResolution.equal_on_labels
     intro v z
     simp only [f,g,LinearMap.comp_apply,NestedCarrierResolution.onSheets_attach,NestedCarrierResolution.attach_vertical,LinearMap.sub_apply,LinearMap.id_apply,
-      deformation_zero,map_sub]
+      SingularSubdivision.SmallChains.deformation_zero,map_sub]
   obtain ⟨z,rfl⟩ := project_surjective G room r _ q
   exact (congrArg (project G room r 0) (DFunLike.congr_fun eq z)).trans (map_sub _ _ _)
 
@@ -140,7 +141,7 @@ theorem prism_vertical_succ (N r k : ℕ) (q : Group G room r (k+1)) :
     apply NestedCarrierResolution.equal_on_labels
     intro v z
     simp only [f,g,LinearMap.add_apply,LinearMap.comp_apply,NestedCarrierResolution.onSheets_attach,NestedCarrierResolution.attach_vertical,LinearMap.sub_apply,
-      LinearMap.id_apply,← map_add,deformation_succ,map_sub]
+      LinearMap.id_apply,← map_add,SingularSubdivision.SmallChains.deformation_succ,map_sub]
   obtain ⟨z,rfl⟩ := project_surjective G room r _ q
   exact ((project G room r (k+1)).map_add _ _).symm.trans
     ((congrArg (project G room r (k+1)) (DFunLike.congr_fun eq z)).trans (map_sub _ _ _))
