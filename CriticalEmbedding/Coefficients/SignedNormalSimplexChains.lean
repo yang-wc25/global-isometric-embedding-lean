@@ -34,11 +34,11 @@ theorem coordinates_apply (i : ι) (x : Sheets T i) :
 
 def base (i : ι) : Sheets T i ⟶ Patch T i :=
   TopCat.ofHom ⟨fun x => ⟨T.proj x.val,x.property⟩,
-    (T.isCoveringMap.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (T.isCoveringMap.continuous.comp continuous_subtype_val).subtype_mk (fun x : Sheets T i => x.property)⟩
 
 def deck (i : ι) : Sheets T i ⟶ Sheets T i :=
   TopCat.ofHom ⟨fun x => ⟨T.deck x.val,x.property⟩,
-    (T.continuous_deck.comp continuous_subtype_val).subtype_mk _⟩
+    (T.continuous_deck.comp continuous_subtype_val).subtype_mk (fun x : Sheets T i => x.property)⟩
 
 def sign (i : ι) : C(Sheets T i,Sheet) :=
   ⟨fun x => (coordinates T i x).2,continuous_snd.comp (coordinates T i).continuous⟩
