@@ -128,7 +128,8 @@ theorem InstalledPencilRows.groupRank (a : InstalledPencilRows j C b B R)
   intro t ht
   obtain ⟨q, rfl⟩ := a.groupKernel.surjective t
   rw [a.groupForm q]
-  exact h q (fun hz => ht (by rw [hz,map_zero]))
+  exact h q (fun hz => ht ((congrArg (fun v : C.ker => a.groupKernel v) hz).trans
+    a.groupKernel.toLinearMap.map_zero))
 
 /-- Double annihilation in the original held coefficient rows. The map
 also works for distinct coordinates representing the same covector. -/
@@ -400,7 +401,11 @@ theorem InstalledGroupChart.step_avoiding (a : InstalledPencilRows j C b B R)
   exact signedGroupStep_outside_cubic_bad_charts W₀ C₀ (a.group_surjective hC) (a.groupKernel q) s
     P.carrier β mask 96 ((97*n)/100) (installedGroupCount n) (13603*ceilSqrt n) (P.exactSheet a) A
     (by rwa [installed_cotangent_finrank b]) (a.groupSquare hn hC hY) (installedHeld_symm (b := b) (B := B)) (by decide)
-    (a.groupRank h.whole) h.heldDouble (by simpa only [installed_cotangent_finrank b] using hl) hw
+    (a.groupRank h.whole) h.heldDouble (by
+      change 96*installedGroupCount n + finrank ℝ Cov < P.d + (97*n)/100
+      rwa [installed_cotangent_finrank b]) (by
+      change 2*installedGroupCount n + 13603*ceilSqrt n < P.d
+      exact hw)
 
 /-- Read any original stress tensor, including off the residual kernel,
 with the nominated pair of material covectors. -/
@@ -500,7 +505,7 @@ structure InstalledGroupFrames (a : InstalledPencilRows j C b B R) (hC : Functio
     weakReading W₀ C₀ (a.group_surjective hC) (mark i.1).u (reframe (mark i.1).rightPair (frame i.1) i.2))
   cubic : ∀ g, span ℝ (Set.range (fun i => mask i • markedCubicColumn
     (fun k => physicalStressBilinear j C (a.groupKernel.symm ((mark g).leftVector k)))
-    (fun ν => (reframe (mark g).rightPair (frame g) ν : Cov)) (β i))) = ⊤
+    (fun ν => (reframe (mark g).rightPair (frame g) ν).val) (β i))) = ⊤
 
 theorem InstalledPencilRows.frames_of_steps [Fintype I] (a : InstalledPencilRows j C b B R)
     (hC : Function.Surjective C) (hrows : a.heldTensorEntries)
@@ -534,7 +539,7 @@ theorem InstalledGroupFrames.left_mem {a : InstalledPencilRows j C b B R} {hC : 
 theorem InstalledGroupFrames.right_mem {a : InstalledPencilRows j C b B R} {hC : Function.Surjective C}
     {q : C.ker} {s : ℝ} {sheet : Set Cov} {β : I → Cov} {mask : I → ℝ}
     (f : InstalledGroupFrames a hC q s sheet β mask) (g : Fin (installedGroupCount n)) (i : Fin 2) :
-    (reframe (f.mark g).rightPair (f.frame g) i : Cov) ∈ (mixedStressPencil j C (f.mark g).u).ker := by
+    (reframe (f.mark g).rightPair (f.frame g) i).val ∈ (mixedStressPencil j C (f.mark g).u).ker := by
   rw [a.groupRight]
   exact (reframe (f.mark g).rightPair (f.frame g) i).property
 
@@ -659,19 +664,6 @@ variable {n : ℕ} {V H M N D Site S F J : Type*}
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-private abbrev groupTangentNorm (x : M) : NormedAddCommGroup (TangentSpace I x) := by
-  change NormedAddCommGroup V
-  infer_instance
-
-private abbrev groupTangentNormedSpace (x : M) :
-    letI : NormedAddCommGroup (TangentSpace I x) := groupTangentNorm (I := I) x
-    NormedSpace ℝ (TangentSpace I x) := by
-  letI : NormedAddCommGroup (TangentSpace I x) := groupTangentNorm (I := I) x
-  change NormedSpace ℝ V
-  infer_instance
-
-attribute [local instance 2200] groupTangentNorm groupTangentNormedSpace
-
 /-- Both signs arise from the already elected material scalar field. For
 each chosen signed plane its genuine Schur transversality produces the
 physical group chart; its intrinsic cubic failure cover or one physical
@@ -684,17 +676,17 @@ theorem MaterialRankInertia.signedGroupFamilies
     (hn : realSliceDimensionThreshold ≤ n) (hdim : finrank ℝ V = n)
     (x : M) (d : D) (ref : M → EuclideanSpace ℝ (Fin (2*n-1)))
     (href : Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin (2*n-1))) ref x))
-    (j : S ≃ₗ[ℝ] SymmetricSquare (TangentSpace I x)) (C : S →L[ℝ] F)
-    (b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x)))
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] F)
+    (b : Basis (Fin n) ℝ (StrongDual ℝ V))
     (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (R : PencilStressCoordinates n →ₗ[ℝ] (normalSpace (I := I) ref x))
-    (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C) (q : C.ker) (hq : q ≠ 0)
+    (a : InstalledPencilRows (X := V) j C b B R) (hC : Function.Surjective C) (q : C.ker) (hq : q ≠ 0)
     (hord : ∀ i, IsMeasuredSquare b B (mvfderiv I (g (live d i)) x))
     (hsingle : ∀ i, ({i} : Finset _) ∉ (active d).image name → IsMeasuredSquare b B (mvfderiv I (g (joint i)) x))
     (hpair : ∀ i k, i ≠ k → color i = color k → ({i,k} : Finset _) ∉ (active d).image name →
       IsMeasuredSquare b B (mvfderiv I (g (joint i)) x + mvfderiv I (g (joint k)) x))
     (h : InstalledGroupRankBounds a) (hrows : a.heldTensorEntries)
-    (β : J → StrongDual ℝ (TangentSpace I x)) (mask : J → ℝ) :
+    (β : J → StrongDual ℝ V) (mask : J → ℝ) :
     InstalledSignedGroupFamily a hC q 1 β mask ∧ InstalledSignedGroupFamily a hC q (-1) β mask := by
   have fixed := realSlice_fixed hn
   have hY := pencil_referenceNormal_finrank fixed hdim ref x href
