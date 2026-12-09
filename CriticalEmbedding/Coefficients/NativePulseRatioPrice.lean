@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeTransportedTranspose
+import CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed
 
 /-! A uniform first-derivative price for the actual incoming pulse.
 Both pulse and terminal radii are free after the material weights,
@@ -16,7 +16,19 @@ private def waveformSpeed {k : ℕ} (z : (Fin k → ℝ)×ℝ) : ℝ :=
 
 private theorem speed_smooth_at {k : ℕ} (w : Fin k → ℝ) (hw : ∀ i,|w i|≤1) (t : ℝ) :
     ContDiffAt ℝ ∞ waveformSpeed (w,t) := by
-  have pos := (materialPulseInterval k).1.trans (weight_speed_between w hw t).1
+  have pos : 0 < Real.sqrt (pulseWeightSquare (w,t)) := by
+    let b := EuclideanSpace.basisFun (Fin 2) ℝ
+    let p := b 0
+    let v (_ : Fin k) := b 1
+    have gram := orthonormal_iff_ite.mp b.orthonormal
+    have hp : inner ℝ p p = 1 := by simpa [p] using gram (0 : Fin 2) 0
+    have hv (i : Fin k) (_ : w i ≠ 0) :
+        inner ℝ p (v i) = 0 ∧ inner ℝ (v i) (v i) = 1 := by
+      exact ⟨by simpa [p,v] using gram (0 : Fin 2) 1,
+        by simpa [v] using gram (1 : Fin 2) 1⟩
+    have price := (exists_waveform_prices k).choose_spec.2.2.2 2 p w v hp hw hv t
+    rw [← square_for_profile p w v t hp hv, Real.sqrt_sq (norm_nonneg _)]
+    exact (materialPulseInterval k).1.trans price.1
   have nz : pulseWeightSquare (w,t)≠0 := by
     intro hz
     rw [hz,Real.sqrt_zero] at pos
@@ -112,8 +124,11 @@ theorem incomingPulseMark_ratio_price (data : Recipe M m k)
   let z (y : Model) := (W y,d*ψ y)
   have dpulse : p=waveformSpeed ∘ z := by
     funext y
-    have eq := congrFun (incomingPulseMark_eq_weights data cols F st valid carry rp valid.weight_abs) (chart.symm y)
-    exact congrArg Subtype.val eq
+    let x := chart.symm y
+    let angle := (rp : ℝ)⁻¹ * data.pulsePhase x
+    change ‖pulseK data cols st (x,angle)‖ =
+      Real.sqrt (pulseWeightSquare (fun i => data.weight i x,angle))
+    rw [← incomingPulse_square data cols F st valid carry x angle, Real.sqrt_sq (norm_nonneg _)]
   have feasible (i : Fin k) : |W u i|≤1 := valid.weight_abs i _
   have hu : u∈chart.target := chart.map_source (hc hx)
   have wd := ((wsm.contDiffAt (openC.mem_nhds hu)).differentiableAt (by simp)).hasFDerivAt
