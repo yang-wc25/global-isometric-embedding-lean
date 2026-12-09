@@ -62,7 +62,7 @@ def NativeFiberSampling {Raw Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ 
     (a₀ C : ℝ) (n : ℕ) : Prop :=
   ∀ a : ℝ, 0 < a → a ≤ a₀ →
     MapsTo (fun v : Z => (p,b + a • v)) support G ∧
-    ∀ L : Set Z, MeasurableSet L → L ⊆ support → ∀ (w : Z → ℝ≥0∞) (D : ℝ≥0),
+    ∀ L : Set Z, MeasurableSet L → L ⊆ support → ∀ (w : Z → ℝ≥0∞) (D : NNReal),
       (w ≤ᵐ[μ.restrict L] fun _ => (D : ℝ≥0∞)) →
       let ν := (μ.restrict L).withDensity w
       let f := fun v : Z => R (p,b + a • v)
