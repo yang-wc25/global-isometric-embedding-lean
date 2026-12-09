@@ -392,6 +392,44 @@ theorem NativeInventory.elect_mainline_mixed_kernel (f : M → ReferenceAmbient 
   intro region hreg
   exact NativeMainlineFiber.mixed_kernel D seed Nmin f₀ hf t b g old bank w region lo hi C (hit region hreg)
 
+/-- A smooth reference immersion and the absolute mainline threshold supply
+one normal seed and one inventory with the prescribed atlas supports. Every
+positive-measure code region uses the resulting raw tuple and its mixed fiber. -/
+theorem exists_native_mainline_mixed_kernel (f : M → ReferenceAmbient n)
+    (hfRef : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : nativeBasicRankThreshold ≤ n) (hd : Module.finrank ℝ E = n)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
+    (U : M → Set M) (hU : ∀ x, U x ∈ 𝓝 x) (Nmin : Fin 2 → ℕ) (lo hi : ℝ) (hl : 0 < lo) :
+    ∃ seed : UnitReferenceSeed (E := E) f, ∃ hpos : 0 < n, ∃ D : NativeInventory 𝓘(ℝ,E) M n hpos,
+      (∀ c, tsupport (D.atlas.bump c : M → ℝ) ⊆ U c) ∧
+      let b := (Module.finBasis ℝ E).reindex (finCongr hd)
+      let f₀ : D.Inputs → M → ℝ := fun _ _ => 0
+      ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
+        (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
+      ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
+      ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := 𝓘(ℝ,E)) bank ∧
+      ∃ w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n),
+      ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ,
+        NativeRewrittenSeed D 35 Nmin f₀ t b old bank w ∧
+        NativeBasicSeed D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) b ∧
+        ∀ region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ), 0 < volume region →
+          NativeMainlineMixedFiber D seed Nmin f₀ t b g old bank w region lo hi C := by
+  have hcoef : nativeCoefficientThreshold 35 ≤ n :=
+    (le_max_left _ _).trans ((le_max_right _ _).trans hn)
+  have hseed : 11 ≤ n := by
+    dsimp only [nativeCoefficientThreshold] at hcoef
+    omega
+  obtain ⟨seed⟩ := exists_unitReferenceSeed hseed hd f hfRef hinj
+  obtain ⟨hpos,D,hsupp,C,hC,dist,old,ho,bank,hbank,lib,w,t,rewritten,basic,hit⟩ :=
+    exists_native_mainline (I := 𝓘(ℝ,E)) hn hd g U hU Nmin lo hi hl
+  let b := (Module.finBasis ℝ E).reindex (finCongr hd)
+  let f₀ : D.Inputs → M → ℝ := fun _ _ => 0
+  refine ⟨seed,hpos,D,hsupp,C,hC,dist,old,ho,bank,hbank,lib,w,t,rewritten,basic,?_⟩
+  intro region hreg
+  exact NativeMainlineFiber.mixed_kernel D seed Nmin f₀ (fun _ => contMDiff_const) t b g old bank w
+    region lo hi C (hit region hreg)
+
 #print axioms NativeExactHeldWindow.mixed_angular_frame
 #print axioms NativeBasicRankWindow.mixed_angular_kernel_frame
 #print axioms NativeMainlineWindow.choose_mixed_kernel
@@ -401,5 +439,6 @@ theorem NativeInventory.elect_mainline_mixed_kernel (f : M → ReferenceAmbient 
 #print axioms NativeMainlineMixedFiber.mainline
 #print axioms NativeMainlineFiber.mixed_kernel
 #print axioms NativeInventory.elect_mainline_mixed_kernel
+#print axioms exists_native_mainline_mixed_kernel
 
 end CriticalEmbedding.Coefficients.FlagStarRows
