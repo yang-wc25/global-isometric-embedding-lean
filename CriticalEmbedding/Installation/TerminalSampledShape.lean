@@ -9716,6 +9716,81 @@ private theorem native_fixed_body_spatial_column {Z : Type*}
       (G.unitColumn_smooth.comp (pSmooth.mono inter_subset_left) (fun _ h=>h.2))
       ((↑):body→Z) continuous_subtype_val (fun x hx θ=>⟨hx,inside x hx θ.property⟩)
 
+open CriticalEmbedding.Endpoint.GaussianPrimary in
+/-- Localize the real and imaginary ground fields on the image of the entire
+selected angular body. All subsequent source widths use that same image. -/
+private theorem native_compact_affine_ground_menu {Z:Type*} [NormedAddCommGroup Z]
+    [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [MeasurableSpace Z] [BorelSpace Z]
+    {basis:Module.Basis (Fin n) ℝ Model} {ξ:Model×Z→StrongDual ℝ Model} {o:Model×Z}
+    (G:NativeAngularField N basis (fderiv ℝ N.row) ξ o)
+    (body:Set Z) (compact:IsCompact body) (law:Measure Z) [law.IsAddHaarMeasure]
+    (O:Set Model) (offset:Model→Z) (a:ℝ) (smooth:ContDiffOn ℝ ∞ offset O)
+    (maps:∀ x∈O,MapsTo (fun θ=>(x,offset x+a • θ)) body G.guard)
+    (K:Set Model) (ck:IsCompact K) (inK:K⊆O)
+    (χ:Model→ℝ) (sc:ContDiff ℝ ∞ χ) (cc:HasCompactSupport χ) :
+    let track := fun p:Model×Z => (p.1,offset p.1+a • p.2)
+    let core := track '' (K ×ˢ body)
+    ∃ B:PrimaryGaussianTransport.NativeMaterialBuffer core G.guard,
+    ∃ T:GrowingPrimaryMenu (Fin 1) (ℝ×(Model×Z)) n,
+      T.parameters=Icc (0:ℝ) 1 ×ˢ core ∧ T.cutoff=χ ∧
+      (∀ j,T.grade j=0 ∧ ∀ l,T.powers j l=0) ∧
+      (∀ p∈B.body,∀ d:ℝ,T.mark (d,p)=
+        ⟨d,1,ξ p,markHessianForm (G.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM,
+          markHessianForm (G.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM,
+          fun _=>G.realGround 0 p,fun _=>G.realGround 1 p⟩) ∧
+      (∀ x∈K,∀ θ∈body,∀ d∈Icc (0:ℝ) 1,(d,track (x,θ))∈T.parameters) ∧
+      ∀ x∈K,∀ d:ℝ,
+        (∫ θ:body,let m := T.mark (d,track (x,θ.val))
+          (nativeGaussianMass m.damping*(1/2:ℝ)*(‖m.realCoeff 0‖^2+‖m.imagCoeff 0‖^2)) •
+            mixedStressCovector N.stress m.frequency m.frequency ∂compactMaterialHaar body law)=
+          ∫ θ:body,G.unitColumn (track (x,θ.val)) ∂compactMaterialHaar body law := by
+  classical
+  intro track core
+  have continuous : ContinuousOn track (K ×ˢ body) := continuousOn_fst.prodMk
+    ((smooth.continuousOn.comp continuousOn_fst (fun _ h=>inK h.1)).add (continuousOn_const.smul continuousOn_snd))
+  have kc : IsCompact core := (ck.prod compact).image_of_continuousOn continuous
+  have guard : core⊆G.guard := by
+    rintro _ ⟨p,hp,rfl⟩
+    exact maps p.1 (inK hp.1) hp.2
+  obtain ⟨B⟩ := PrimaryGaussianTransport.exists_nativeMaterialBuffer core G.guard kc G.isOpen_guard guard
+  let coord := EuclideanSpace.equiv (Fin n) ℝ
+  let damp := fun p=>markHessianForm (G.hessian p) coord Complex.imCLM
+  let chirp := fun p=>markHessianForm (G.hessian p) coord Complex.reCLM
+  let raw := fun t:ℝ×(Model×Z) =>
+    (⟨t.1,B.extend (fun _=>1) t.2,B.extend ξ t.2,B.extend damp t.2,B.extend chirp t.2,
+      fun _=>B.extend (G.realGround 0) t.2,fun _=>B.extend (G.realGround 1) t.2⟩ :
+      PolynomialMark (Fin 1) n (criticalDim n))
+  have extension {V:Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (f:Model×Z→V)
+      (sf:ContDiffOn ℝ ∞ f G.guard) : ContDiff ℝ ∞ (fun t:ℝ×(Model×Z)=>B.extend f t.2) :=
+    (B.extend_smooth G.isOpen_guard f sf).comp contDiff_snd
+  have sm : PolynomialMarkSmooth raw := ⟨contDiff_fst,extension _ contDiffOn_const,extension _ G.face,
+    extension _ (G.hessianForm_smooth coord Complex.imCLM),extension _ (G.hessianForm_smooth coord Complex.reCLM),
+    fun _=>extension _ (G.realGround_smooth 0),fun _=>extension _ (G.realGround_smooth 1)⟩
+  have same (p:Model×Z) (hp:p∈B.body) (d:ℝ) : raw (d,p)=
+      ⟨d,1,ξ p,damp p,chirp p,fun _=>G.realGround 0 p,fun _=>G.realGround 1 p⟩ := by
+    simp only [raw,PrimaryGaussianTransport.NativeMaterialBuffer.extend,B.plateau hp,one_smul]
+  let params := Icc (0:ℝ) 1 ×ˢ core
+  have cParams : IsCompact params := isCompact_Icc.prod kc
+  obtain ⟨λ₀,pos,floor⟩ := exists_spatialGaussian_floor raw sm params cParams (by
+    intro t ht v hv
+    change 0<(raw (t.1,t.2)).damping v v
+    rw [same t.2 (B.includes ht.2) t.1]
+    exact G.damping_definite coord (guard ht.2) v hv)
+  let T : GrowingPrimaryMenu (Fin 1) (ℝ×(Model×Z)) n :=
+    ⟨raw,sm,χ,cc,sc,fun i=>(ContinuousLinearMap.proj i).comp coord.toContinuousLinearMap,
+      fun _=>0,fun _ _=>0,params,cParams,λ₀,pos,floor⟩
+  have member (x:Model) (hx:x∈K) (θ:Z) (hθ:θ∈body) : track (x,θ)∈core :=
+    ⟨(x,θ),⟨hx,hθ⟩,rfl⟩
+  refine ⟨B,T,rfl,rfl,fun _=>⟨rfl,fun _=>rfl⟩,same,fun x hx θ hθ d hd=>⟨hd,member x hx θ hθ⟩,?_⟩
+  intro x hx d
+  apply integral_congr_ae
+  apply ae_of_all
+  intro θ
+  change (nativeGaussianMass (raw (d,track (x,θ.val))).damping*(1/2:ℝ)*
+      (‖(raw (d,track (x,θ.val))).realCoeff 0‖^2+‖(raw (d,track (x,θ.val))).imagCoeff 0‖^2)) •
+        mixedStressCovector N.stress (raw (d,track (x,θ.val))).frequency (raw (d,track (x,θ.val))).frequency=_
+  rw [same _ (B.includes (member x hx θ.val θ.property)) d] <;> rfl
+
 /-- A fixed positive baseline for every original label on one open neighborhood.
 The same neighborhood works for larger baselines and keeps the original reading. -/
 private theorem native_positive_spatial_intensity_near {T : Type*} [Fintype T]
@@ -10195,10 +10270,38 @@ private abbrev native_prepaid_template_columns
     let reached := native_angular_menu_on_room upd active openActive (fun _ hx=>onD hx.1.1) y atActive
       frame deg body law (fun _ => compactBody _ _ _ _) (fun _ => mass _ _ _ _) G shift a smooth maps
       (amps site) maskReg signed
-    And.intro count (And.intro reached.1 (And.intro reached.2.1 (And.intro normalized reached.2.2)))
-  let initial := perSite primary (subset_tsupport _ selected.choose_spec.ne')
+    let rows := reached.2.2.2.choose
+    let inActive : rows.window⊆active := fun _ hx=>
+      (reached.2.1.choose_spec.2.2.1 (reached.2.2.2.choose_spec.1 ▸ hx)).1
+    let materials := fun (K:Set Model) (ck:IsCompact K) (inK:K⊆rows.window)
+        (χ:Model→ℝ) (sc:ContDiff ℝ ∞ χ) (cc:HasCompactSupport χ) (t:T) =>
+      let made := native_compact_affine_ground_menu upd (G t) (body t) (compactBody _ _ _ _) (law t)
+        active (shift t) a (smooth t) (maps t) K ck (inK.trans inActive) χ sc cc
+      let T₀ := made.choose_spec.choose
+      let paid := made.choose_spec.choose_spec
+      let track := fun (x:Model) (θ:Z t)=>(x,shift t x+a • θ)
+      let read (x:Model) (hx:x∈K) (d:ℝ) :
+          (∫ θ:body t,let m := T₀.mark (d,track x θ.val)
+            (nativeGaussianMass m.damping*(1/2:ℝ)*(‖m.realCoeff 0‖^2+‖m.imagCoeff 0‖^2)) •
+              mixedStressCovector upd.stress m.frequency m.frequency ∂compactMaterialHaar (body t) (law t))=
+            rows.column x t := by
+        rw [reached.2.2.2.choose_spec.2.1]
+        exact paid.2.2.2.2.2 x hx d
+      let lower (x:Model) (hx:x∈K) (θ:Z t) (ht:θ∈body t) (d:ℝ) (hd:d∈Icc (0:ℝ) 1) (v:Model) :
+          T₀.dampingFloor*‖v‖^2≤
+            markHessianForm ((G t).hessian (track x θ)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM v v := by
+        have coercive := T₀.coercive (d,track x θ) (paid.2.2.2.2.1 x hx θ ht d hd) v
+        have onBody := made.choose.includes (show track x θ ∈ _ from ⟨(x,θ),⟨hx,ht⟩,rfl⟩)
+        simpa only [paid.2.2.2.1 _ onBody d] using coercive
+      let jets := fun (x:Model) (hx:x∈K) (θ:Z t) (ht:θ∈body t) (d:ℝ) (hd:d∈Icc (0:ℝ) 1)
+          (J:ℕ) (ρ:ℝ) (small:ρ∈Icc (0:ℝ) 1) (Y:Set Model) =>
+        T₀.paid J small (paid.2.2.2.2.1 x hx θ ht d hd) Y
+      And.intro made (And.intro read (And.intro lower jets))
+    And.intro (And.intro count (And.intro reached.1 (And.intro reached.2.1 (And.intro normalized reached.2.2)))) materials
+  let initial := (perSite primary (subset_tsupport _ selected.choose_spec.ne')).1
   let participants := Finset.univ.filter (fun s:↥sites => par y∈tsupport (part s))
-  let fund := fun s:↥participants => perSite s.val (Finset.mem_filter.mp s.property).2
+  let elected := fun s:↥participants => perSite s.val (Finset.mem_filter.mp s.property).2
+  let fund := fun s:↥participants => (elected s).1
   let rows := fun s:↥participants => (fund s).2.2.2.2.2.choose
   let off := Finset.univ \ participants
   let outside := fun s:↥off => V∩par ⁻¹' (tsupport (part s.val))ᶜ
@@ -10375,7 +10478,40 @@ private abbrev native_prepaid_template_columns
       exact (commonPositive.choose_spec.2.choose_spec.2.2.2 C paid).1 (index i) (label (index i) k) x inside
     And.intro count (And.intro labels (And.intro (fun gate=>And.intro (cover gate)
       (And.intro (size gate) (same gate))) positive))
-  And.intro (And.intro aggregate positions) covers
+  let coreRoom := commonPositive.choose_spec.2
+  let radial := Metric.isOpen_iff.mp coreRoom.choose_spec.1 y coreRoom.choose_spec.2.1
+  let radius := radial.choose/2
+  let positiveRadius : 0<radius := half_pos radial.choose_spec.1
+  let K₀ := closedBall y radius
+  let buffered : K₀⊆coreRoom.choose :=
+    (closedBall_subset_ball (half_lt_self radial.choose_spec.1)).trans radial.choose_spec.2
+  let inW : K₀⊆neighborhood := buffered.trans coreRoom.choose_spec.2.2.1
+  let cutoff := Classical.choice (PrimaryGaussianTransport.exists_nativeMaterialBuffer
+    (closedBall (0:Model) 1) (ball 0 2) (isCompact_closedBall _ _) isOpen_ball
+    (closedBall_subset_ball (by norm_num : (1:ℝ)<2)))
+  let materials := fun (s:↥participants) (t:↥(tags s.val)) =>
+    (elected s).2 K₀ (isCompact_closedBall _ _) (inW.trans (subWindow s))
+      cutoff.cutoff cutoff.smooth cutoff.compact t
+  let damping := fun (s:↥participants) (t:↥(tags s.val)) => (materials s t).1.choose_spec.choose.dampingFloor
+  let positiveDamping (s:↥participants) (t:↥(tags s.val)) : 0<damping s t := (materials s t).1.choose_spec.choose.positive
+  let cost := fun s:↥participants => ∑ t:↥(tags s.val),(damping s t)⁻¹
+  let costNonneg (s:↥participants) : 0≤cost s := Finset.sum_nonneg (fun t _=>(inv_pos.mpr (positiveDamping s t)).le)
+  let price := 1+∑ s:↥participants,cost s
+  let floor := price⁻¹
+  let floorPos : 0<floor := inv_pos.mpr (add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg (fun s _=>costNonneg s)))
+  let below (s:↥participants) (t:↥(tags s.val)) : floor≤damping s t := by
+    have slotBound : (damping s t)⁻¹≤cost s := Finset.single_le_sum
+      (s:=Finset.univ) (f:=fun t=>(damping s t)⁻¹) (fun t _=>(inv_pos.mpr (positiveDamping s t)).le) (Finset.mem_univ t)
+    have budget : (damping s t)⁻¹≤price := (slotBound.trans (Finset.single_le_sum
+      (s:=Finset.univ) (f:=cost) (fun s _=>costNonneg s) (Finset.mem_univ s))).trans (le_add_of_nonneg_left zero_le_one)
+    simpa only [one_div,inv_inv] using one_div_le_one_div_of_le (inv_pos.mpr (positiveDamping s t)) budget
+  let common := fun (s:↥participants) (t:↥(tags s.val)) (x:Model) (hx:x∈K₀)
+      (θ:NativeMarkSource 96 (cells (addr false) (labelAt t.val.val false)).d) (ht:θ∈srcBody s t) (d:ℝ) (hd:d∈Icc (0:ℝ) 1) (v:Model) =>
+    (mul_le_mul_of_nonneg_right (below s t) (sq_nonneg ‖v‖)).trans ((materials s t).2.2.1 x hx θ ht d hd v)
+  let buffer := And.intro positiveRadius (And.intro buffered (And.intro cutoff.compact
+    (And.intro cutoff.smooth (fun x (hx:x∈closedBall (0:Model) 1)=>cutoff.plateau (cutoff.includes hx)))))
+  let ground := And.intro buffer (And.intro materials (And.intro floorPos common))
+  And.intro (And.intro (And.intro aggregate positions) covers) ground
 
 open scoped ENNReal in
 /-- The elected owner supplies the angular field on its original guard, with the
@@ -10617,9 +10753,9 @@ theorem native_funded_room_signed_primary_column
 
 #print axioms native_funded_room_signed_primary_column
 
-/-- Over the supported sites on the common spatial neighborhood, use the actual
-pushed-forward laws and original columns in a physical mean cover. -/
-abbrev native_funded_room_physical_mean_cover
+/-- On one buffered ball, the growing real and imaginary ground menus integrate
+to the original supported columns on their complete selected angular bodies. -/
+abbrev native_funded_room_ground_primary
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (cW : ∀ i l,IsCompact (W i l))
     (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
@@ -10712,7 +10848,8 @@ abbrev native_funded_room_physical_mean_cover
     (fun y hy=>⟨(named y).symm.toContinuousLinearEquiv,(jet y hy).2.1,(jet y hy).2.2⟩)
     sameStress haar compactBody mass x hx recorded.2.1
   fun a ha har {dim} (coordinates:(upd.row x).ker≃L[ℝ]CriticalEmbedding.E dim) =>
-    let data := paid a ha har coordinates
+    let ground := paid a ha har coordinates
+    let data := ground.1
     let augmented := data.1
     let pickedColumns := augmented.1
     let supported := And.intro (pickedColumns.1.trans within) (And.intro pickedColumns.2.1
@@ -10728,7 +10865,35 @@ abbrev native_funded_room_physical_mean_cover
       let chart := nativeChart_mem_maximalAtlas (ag.smoothChart i) (centers i) terminalWidth
       augmented.2 (fun z hz => ((smoothNow.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas chart
         (upd.inside (atState.choose_spec.1 hz)))).contDiffAt).of_le (by simp))
-    And.intro (And.intro supported normal) data.2
+    And.intro (And.intro (And.intro supported normal) data.2) ground.2
+
+#print axioms native_funded_room_ground_primary
+
+/-- Over the supported sites on the common spatial neighborhood, use the actual
+pushed-forward laws and original columns in a physical mean cover. -/
+abbrev native_funded_room_physical_mean_cover
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_ground_primary
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    data.1
 
 #print axioms native_funded_room_physical_mean_cover
 
