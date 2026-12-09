@@ -81,10 +81,10 @@ theorem parallelSquare_graph_derivative_onto
     change R (k,T v k) = R (k,0) + R (0,T v k)
     rw [← map_add]
     simp
-  have hder : HasFDerivAt (fun v => RK + post (T v)) (post.comp (fderiv ℝ T q)) q := by
-    simpa only [zero_add] using (hasFDerivAt_const (𝕜 := ℝ) RK q).fun_add (post.hasFDerivAt.comp q hT.hasFDerivAt)
+  have hder := (hasFDerivAt_const (𝕜 := ℝ) RK q).fun_add (post.hasFDerivAt.comp q hT.hasFDerivAt)
+  simp only [zero_add] at hder
   simp_rw [he]
-  rw [hder.fderiv]
+  rw [show (fun v => RK + post (T v)) = (fun i => RK + (post ∘ T) i) from rfl, hder.fderiv]
   exact (postcompose_onto RH hrH).comp ht
 
 end Readings
@@ -168,8 +168,8 @@ theorem ae_parallelSquare_original_kernelGraph
     have hins : ((ContinuousLinearMap.id ℝ (RealChartSpace p)).prod (0 : RealChartSpace p →L[ℝ] S)).prod
         (0 : RealChartSpace p →L[ℝ] (Fin 2 → X)) = ins :=
       ContinuousLinearMap.ext fun v => by simp [ins]
-    have hslice : HasFDerivAt (fun v : RealChartSpace p => ((v,s),u)) ins q := by
-      simpa only [hins] using ((hasFDerivAt_id (𝕜 := ℝ) q).prodMk (hasFDerivAt_const (𝕜 := ℝ) s q)).prodMk (hasFDerivAt_const (𝕜 := ℝ) u q)
+    have hslice := ((hasFDerivAt_id (𝕜 := ℝ) q).prodMk (hasFDerivAt_const (𝕜 := ℝ) s q)).prodMk (hasFDerivAt_const (𝕜 := ℝ) u q)
+    rw [hins] at hslice
     have hdiff := ((hf.contDiffAt (ho.mem_nhds hw.1)).differentiableAt (by simp)).hasFDerivAt
     have hd := (hdiff.comp q hslice).fderiv
     have hTq : DifferentiableAt ℝ (fun v => T (v,s)) q :=

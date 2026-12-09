@@ -18,6 +18,8 @@ namespace CriticalEmbedding.SignedPencils.P03
 open Module Set Submodule Filter Topology CriticalEmbedding.Endpoint
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Incidence
 open SignedPencilScratch
+open GlobalEmbedding.Paper (supportedKernelRightBlock supportedRankKernelGraph)
+set_option maxHeartbeats 1200000
 open scoped ContDiff
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -122,6 +124,7 @@ theorem measuredStressMaterialOperator_original (q : Z) :
 
 /-- A complete actual coefficient frame recovers the whole held stress
 space, including when the frame changes between material marks. -/
+include hJ in
 theorem measuredStressMaterialOperator_held : materialCubicHeld T=measuredHeldForms b B := by
   ext q
   constructor
