@@ -94,7 +94,7 @@ theorem chartResidual_original (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (ra
   have row (i : OldLine n) : chartOptionalRow D raw z sf ds b c i y Q =
       originalMaskedOptional D raw z sf ds x i (originalStressFrame b c x hx Q) := by
     simp only [chartOptionalRow,originalMaskedOptional,ContinuousLinearMap.smul_apply,y,(extChartAt I₀ c).left_inv hx]
-    rw [heldChartSquare_original b c _ (installedOptionalScalar_smooth D raw z hf i)]
+    rw [heldChartSquare_original b c _ (installedOptionalScalar_smooth D raw z hf i) x hx Q]
   change (∑ i : OldLine n, (chartOptionalRow D raw z sf ds b c i y).smulRight
     (seed.columns ((extChartAt I₀ c).symm (extChartAt I₀ c x)) (integerEnergyValue z.oldRows (fun j => (v j:Real.Angle)) i))) Q =
     (Nrm x).subtypeL (originalFourierResidual D raw z sf ds x (fun _ => (seed.normalColumn x).toLinearMap)
@@ -103,6 +103,7 @@ theorem chartResidual_original (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (ra
     originalFourierResidual,LinearMap.sum_apply,LinearMap.smulRight_apply,map_sum,map_smul,row]
   rfl
 
+include b in
 theorem residual_shadow_continuous (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hflag : ∀ j, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (sf j)) (hsite : ∀ j, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (ds j)) :
     Continuous (shadow D f (residual D raw z sf ds seed (lo := lo) (hi := hi))) :=
@@ -178,8 +179,8 @@ def Installed : Prop :=
     (∀ (c₀ x : M) (hx : x∈(extChartAt I₀ c₀).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi),
       chartPolynomial b D A c₀ t c (extChartAt I₀ c₀ x,v,s.val)=
         polynomial D F t c (x,(fun j => (v j:Real.Angle)),s)) ∧
-    ∀ λ≥a, ∀ k : Marks, Surjective
-      ((Res k).comp (Hold k).ker.subtypeL + λ • Test (polynomial D F t c) k)
+    ∀ «λ»≥a, ∀ k : Marks, Surjective
+      ((Res k).comp (Hold k).ker.subtypeL + «λ» • Test (polynomial D F t c) k)
 
 /-- The same coefficient seed has the prescribed unit energy and three
 independent columns throughout the slow base. Its physical Fourier
@@ -231,3 +232,4 @@ theorem elect_original_enlarged_endpoint (hn : 11≤n) (hf : ∀ i, ContMDiff I�
 #print axioms elect_original_enlarged_endpoint
 
 end CriticalEmbedding.Coefficients.FlagStarRows.PolynomialEndpoint
+

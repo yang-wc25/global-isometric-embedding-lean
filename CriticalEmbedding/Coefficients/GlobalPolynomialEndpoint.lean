@@ -103,7 +103,7 @@ theorem common_column_not_onto (hn : 6≤n) (x : M)
   have bound := common_column_restricted_rank D raw z sf ds x U a K
   have dim : Module.finrank ℝ (Nrm x)=n-1 :=
     referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj
-  rw [LinearMap.range_eq_top.mpr onto,Submodule.finrank_top,dim] at bound
+  rw [LinearMap.range_eq_top.mpr onto,finrank_top,dim] at bound
   omega
 
 variable (m : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
@@ -131,8 +131,8 @@ structure UniformEndpoint where
     (v : Fin (n/20) → ℝ) (s : Icc lo hi) (Q : Y),
     chart c (extChartAt I₀ c x,v,s.val) Q =
       (field (x,(fun j => (v j : Real.Angle)),s) (originalStressFrame b c x hx Q) : Amb)
-  onto : ∀ λ≥threshold, ∀ k : Marks, Surjective
-    ((Res k).comp (Hold k).ker.subtypeL + λ • Test (polynomial D field samples fourier) k)
+  onto : ∀ «λ»≥threshold, ∀ k : Marks, Surjective
+    ((Res k).comp (Hold k).ker.subtypeL + «λ» • Test (polynomial D field samples fourier) k)
 
 local notation "Endpoint" => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi)
 
@@ -142,60 +142,60 @@ variable (e : Endpoint)
 
 /-- Every coefficient of the common finite polynomial lives in the
 same original normal fiber and is independent of the current angle. -/
-def coefficientsAt (λ : ℝ) (x : M) (s : Icc lo hi) (i : e.samples) : Old x →L[ℝ] Nrm x :=
-  λ • e.field (x,i.val,s)
+def coefficientsAt («λ» : ℝ) (x : M) (s : Icc lo hi) (i : e.samples) : Old x →L[ℝ] Nrm x :=
+  «λ» • e.field (x,i.val,s)
 
 /-- The actual chart of one sampled coefficient, with the sample fixed
 once for the whole slow base. -/
-def coefficientChart (λ : ℝ) (i : e.samples) (c : M) (y : Lifts) : Y →L[ℝ] Amb :=
-  λ • e.chart c (y.1,(fun j => (i.val j).toReal),y.2.2)
+def coefficientChart («λ» : ℝ) (i : e.samples) (c : M) (y : Lifts) : Y →L[ℝ] Amb :=
+  «λ» • e.chart c (y.1,(fun j => (i.val j).toReal),y.2.2)
 
-theorem coefficientChart_smooth (λ : ℝ) (i : e.samples) (x : M)
+theorem coefficientChart_smooth («λ» : ℝ) (i : e.samples) (x : M)
     (v : Fin (n/20) → ℝ) (s : Icc lo hi) :
-    ContDiffAt ℝ ∞ (e.coefficientChart λ i x) (extChartAt I₀ x x,v,s.val) := by
+    ContDiffAt ℝ ∞ (e.coefficientChart «λ» i x) (extChartAt I₀ x x,v,s.val) := by
   let move (y : Lifts) : Lifts := (y.1,(fun j => (i.val j).toReal),y.2.2)
   have sm : ContDiff ℝ ∞ move :=
     contDiff_fst.prodMk (contDiff_const.prodMk (contDiff_snd.comp contDiff_snd))
   exact ((e.smooth x (fun j => (i.val j).toReal) s).comp
-    (extChartAt I₀ x x,v,s.val) sm.contDiffAt).const_smul λ
+    (extChartAt I₀ x x,v,s.val) sm.contDiffAt).const_smul «λ»
 
-theorem coefficientChart_original (λ : ℝ) (i : e.samples) (c x : M)
+theorem coefficientChart_original («λ» : ℝ) (i : e.samples) (c x : M)
     (hx : x∈(extChartAt I₀ c).source) (v : Fin (n/20) → ℝ) (s : Icc lo hi) (Q : Y) :
-    e.coefficientChart λ i c (extChartAt I₀ c x,v,s.val) Q =
-      (e.coefficientsAt λ x s i (originalStressFrame b c x hx Q) : Amb) := by
+    e.coefficientChart «λ» i c (extChartAt I₀ c x,v,s.val) Q =
+      (e.coefficientsAt «λ» x s i (originalStressFrame b c x hx Q) : Amb) := by
   have angle : (fun j => (((i.val j).toReal) : Real.Angle))=i.val :=
     funext fun _ => Real.Angle.coe_toReal _
   have eq := e.original c x hx (fun j => (i.val j).toReal) s Q
   rw [angle] at eq
-  change λ • e.chart c (extChartAt I₀ c x,(fun j => (i.val j).toReal),s.val) Q =
-    (λ • e.field (x,i.val,s) (originalStressFrame b c x hx Q) : Amb)
-  exact congrArg (fun u : Amb => λ • u) eq
+  change «λ» • e.chart c (extChartAt I₀ c x,(fun j => (i.val j).toReal),s.val) Q =
+    («λ» • e.field (x,i.val,s) (originalStressFrame b c x hx Q) : Amb)
+  exact congrArg (fun u : Amb => «λ» • u) eq
 
 /-- A chart for the full polynomial, formed from the same globally fixed
 finite angular data and the just-proved smooth coefficient charts. -/
-def polynomialChart (λ : ℝ) (c : M) (y : Lifts) : Y →L[ℝ] Amb :=
+def polynomialChart («λ» : ℝ) (c : M) (y : Lifts) : Y →L[ℝ] Amb :=
   ∑ i : e.samples, realPolynomial (e.fourier i) (fun j => (y.2.1 j : Real.Angle)) •
-    e.coefficientChart λ i c y
+    e.coefficientChart «λ» i c y
 
-theorem polynomialChart_smooth (λ : ℝ) (x : M) (v : Fin (n/20) → ℝ) (s : Icc lo hi) :
-    ContDiffAt ℝ ∞ (e.polynomialChart λ x) (extChartAt I₀ x x,v,s.val) := by
+theorem polynomialChart_smooth («λ» : ℝ) (x : M) (v : Fin (n/20) → ℝ) (s : Icc lo hi) :
+    ContDiffAt ℝ ∞ (e.polynomialChart «λ» x) (extChartAt I₀ x x,v,s.val) := by
   apply ContDiffAt.sum
   intro i _
   have phase := (realPolynomial_lift_smooth (e.fourier i)).contDiffAt.comp
     (extChartAt I₀ x x,v,s.val) (contDiffAt_fst.comp _ contDiffAt_snd)
-  exact phase.smul (e.coefficientChart_smooth λ i x v s)
+  exact phase.smul (e.coefficientChart_smooth «λ» i x v s)
 
-theorem polynomialChart_original (λ : ℝ) (c x : M) (hx : x∈(extChartAt I₀ c).source)
+theorem polynomialChart_original («λ» : ℝ) (c x : M) (hx : x∈(extChartAt I₀ c).source)
     (v : Fin (n/20) → ℝ) (s : Icc lo hi) (Q : Y) :
-    e.polynomialChart λ c (extChartAt I₀ c x,v,s.val) Q =
-      (angularPolynomialValue e.fourier (e.coefficientsAt λ x s)
+    e.polynomialChart «λ» c (extChartAt I₀ c x,v,s.val) Q =
+      (angularPolynomialValue e.fourier (e.coefficientsAt «λ» x s)
         (fun j => (v j : Real.Angle)) (originalStressFrame b c x hx Q) : Amb) := by
   simp only [polynomialChart,angularPolynomialValue,ContinuousLinearMap.sum_apply,
     ContinuousLinearMap.smul_apply,Submodule.coe_sum,Submodule.coe_smul]
   apply Finset.sum_congr rfl
   intro i _
   exact congrArg (fun u : Amb => realPolynomial (e.fourier i)
-    (fun j => (v j : Real.Angle)) • u) (e.coefficientChart_original λ i c x hx v s Q)
+    (fun j => (v j : Real.Angle)) • u) (e.coefficientChart_original «λ» i c x hx v s Q)
 
 /-- The exact original compression, with independent coefficient matrices
 available for every label. The particular enlarged endpoint below is one
@@ -213,10 +213,10 @@ theorem indexedOperator_apply {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ
     indexedOperator D raw z sf ds m ρ θ d δ C code ε c x s B u a Q =
       originalFourierResidual D raw z sf ds x B a Q.val+angularPolynomialValue c u a Q.val := rfl
 
-theorem coefficient_polynomial_original (λ : ℝ) (x : M) (s : Icc lo hi)
+theorem coefficient_polynomial_original («λ» : ℝ) (x : M) (s : Icc lo hi)
     (a : Angles) (Q : (Hold (x,a,s)).ker) :
-    angularPolynomialValue e.fourier (e.coefficientsAt λ x s) a Q =
-      λ • Test (polynomial D e.field e.samples e.fourier) (x,a,s) Q := by
+    angularPolynomialValue e.fourier (e.coefficientsAt «λ» x s) a Q =
+      «λ» • Test (polynomial D e.field e.samples e.fourier) (x,a,s) Q := by
   rw [← sampledPolynomial_on_original D raw z m ρ θ d ds δ C code ε x s
     e.field e.samples e.fourier a Q]
   simp only [angularPolynomialValue,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
@@ -227,31 +227,31 @@ theorem coefficient_polynomial_original (λ : ℝ) (x : M) (s : Icc lo hi)
 
 /-- The total enlarged endpoint is surjective simultaneously for every
 slow point, every pulse and every angle, with one common multiplier. -/
-theorem endpoint_onto (λ : ℝ) (hλ : e.threshold≤λ) (x : M) (s : Icc lo hi) (a : Angles) :
+theorem endpoint_onto («λ» : ℝ) (hλ : e.threshold≤«λ») (x : M) (s : Icc lo hi) (a : Angles) :
     Surjective (indexedOperator D raw z sf ds m ρ θ d δ C code ε e.fourier x s
-      (fun _ => (seed.normalColumn x).toLinearMap) (e.coefficientsAt λ x s) a) := by
+      (fun _ => (seed.normalColumn x).toLinearMap) (e.coefficientsAt «λ» x s) a) := by
   have eq : indexedOperator D raw z sf ds m ρ θ d δ C code ε e.fourier x s
-      (fun _ => (seed.normalColumn x).toLinearMap) (e.coefficientsAt λ x s) a =
+      (fun _ => (seed.normalColumn x).toLinearMap) (e.coefficientsAt «λ» x s) a =
       (Res (x,a,s)).comp (Hold (x,a,s)).ker.subtypeL +
-        λ • Test (polynomial D e.field e.samples e.fourier) (x,a,s) := by
+        «λ» • Test (polynomial D e.field e.samples e.fourier) (x,a,s) := by
     ext Q
     exact congrArg (fun u : Nrm x => Res (x,a,s) Q+u)
-      (e.coefficient_polynomial_original λ x s a Q)
+      (e.coefficient_polynomial_original «λ» x s a Q)
   rw [eq]
-  exact e.onto λ hλ (x,a,s)
+  exact e.onto «λ» hλ (x,a,s)
 
 /-- A direct root-free certificate on the original projective incidence,
 without choosing a separate finite polynomial space at each slow point. -/
-theorem endpoint_root_free (λ : ℝ) (hλ : e.threshold≤λ) (x : M) (s : Icc lo hi)
+theorem endpoint_root_free («λ» : ℝ) (hλ : e.threshold≤«λ») (x : M) (s : Icc lo hi)
     (a : Angles) (l : UnitLeft (Nrm x)) :
     ∃ Q∈(Hold (x,a,s)).ker, inner ℝ (l:Nrm x)
       (originalFourierResidual D raw z sf ds x (fun _ => (seed.normalColumn x).toLinearMap) a Q+
-        angularPolynomialValue e.fourier (e.coefficientsAt λ x s) a Q)≠0 := by
-  obtain ⟨Q,hQ⟩ := e.endpoint_onto λ hλ x s a l.val
+        angularPolynomialValue e.fourier (e.coefficientsAt «λ» x s) a Q)≠0 := by
+  obtain ⟨Q,hQ⟩ := e.endpoint_onto «λ» hλ x s a l.val
   refine ⟨Q.val,Q.property,?_⟩
   change inner ℝ l.val
     (indexedOperator D raw z sf ds m ρ θ d δ C code ε e.fourier x s
-      (fun _ => (seed.normalColumn x).toLinearMap) (e.coefficientsAt λ x s) a Q)≠0
+      (fun _ => (seed.normalColumn x).toLinearMap) (e.coefficientsAt «λ» x s) a Q)≠0
   rw [hQ]
   exact (real_inner_self_pos.mpr (left_ne_zero l)).ne'
 
@@ -344,4 +344,5 @@ theorem elect_original_global_endpoint (hn : 11≤n)
 #print axioms elect_original_global_endpoint
 
 end CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint
+
 
