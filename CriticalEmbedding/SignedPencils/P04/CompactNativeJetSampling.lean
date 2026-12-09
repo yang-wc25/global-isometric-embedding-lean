@@ -277,10 +277,10 @@ theorem NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_
     (mixedStressRangeSection j v.2.1 ξ) (mixedStressRangeSection j v.2.1 (a • ξ))
     (mixedStressRangeSection_smul j v.2.1 ξ pos.ne') (inv_nonneg.mpr pos.le) (bound v hv scale hscale t ht)
 
-/-- Shrink the material ball of the given cell around its surjective center. A single
-price then controls its fixed sections at every original scale and radial frequency. -/
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 100000 in
+/-- Shrink the material ball of the given cell around its surjective center. A single
+price then controls its fixed sections at every original scale and radial frequency. -/
 theorem NativeMarkedCell.exists_closedBall_radial_mixedStressRangeSection_bound {r : ℕ}
     [FiniteDimensional ℝ A] (c : NativeMarkedCell r A P W S N ι) (j : S ≃ₗ[ℝ] SymmetricSquare W)
     (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ W)
