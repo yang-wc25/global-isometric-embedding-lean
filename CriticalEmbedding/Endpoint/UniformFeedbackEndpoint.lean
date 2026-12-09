@@ -35,7 +35,15 @@ local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 local notation "MetricData" => Reference.Draft.Metric n M
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
+set_option synthInstance.maxHeartbeats 120000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance ufeFirstNorm {n k : ℕ} : NormedAddCommGroup (E n →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance ufeFirstSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E k) := inferInstance
+private local instance ufeSecondNorm {n k : ℕ} : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance ufeSecondSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E k) := inferInstance
 
 /-- Every point in the first block is read at its *actual* state width
 and amplitude. The installed table is independent of the number of
@@ -211,6 +219,7 @@ theorem UniformFeedbackPricedContinuation.components {A : BufferedScalarAtlas «
     {ρ : ℝ} {hρ : 0 < ρ} {L α : ℝ}
     (receipt : UniformFeedbackPricedContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α) :
     UniformFeedbackContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α := by
+  unfold UniformFeedbackContinuation
   intro h seed
   obtain ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,hessian,run⟩ := receipt
   exact ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,hessian,
@@ -224,6 +233,7 @@ theorem uniformFeedbackContinuation_of_preparation {A : BufferedScalarAtlas «ι
     (table : FeedbackReferenceTables A c s Fstar (installedQuarticAmplitude A B initial ρ hρ)
       (B.block 0).ε (orders 0)) :
     UniformFeedbackContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α := by
+  unfold UniformFeedbackContinuation
   intro h seed
   obtain ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,run⟩ := prepared
   refine ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,
@@ -241,6 +251,7 @@ theorem uniformFeedbackPricedContinuation_of_preparation {A : BufferedScalarAtla
     (table : FeedbackReferenceTables A c s Fstar (installedQuarticAmplitude A B initial ρ hρ)
       (B.block 0).ε (orders 0)) :
     UniformFeedbackPricedContinuation A B orders g Fstar μ c s hs K fee initial β positive ρ hρ L α := by
+  unfold UniformFeedbackPricedContinuation
   intro h seed
   obtain ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,run⟩ := prepared
   refine ⟨analytic,rowPrice,prices,atZero,same,nonnegative,reference,measured,reader,
@@ -284,6 +295,7 @@ theorem UniformFeedbackContinuation.execute {A : BufferedScalarAtlas «ι» n M}
   intro h seed
   obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,measured,source,hessian,run⟩ := receipt
   have held : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0) := by
+    dsimp only [h]
     rw [← same]
     exact hessian
   exact ⟨analytic,rowPrice,caps,atZero,same,run (provide analytic rowPrice caps atZero priced reference measured source held)⟩
@@ -311,6 +323,7 @@ theorem UniformFeedbackPricedContinuation.execute {A : BufferedScalarAtlas «ι�
   intro h seed
   obtain ⟨analytic,rowPrice,caps,atZero,same,priced,reference,measured,source,hessian,run⟩ := receipt
   have held : FeedbackReferenceTables A c s Fstar h (B.block 0).ε (orders 0) := by
+    dsimp only [h]
     rw [← same]
     exact hessian
   exact ⟨analytic,rowPrice,caps,atZero,same,run (provide analytic rowPrice caps atZero priced reference measured source held)⟩
@@ -601,6 +614,7 @@ private theorem uniformFeedbackInstallation_for_early_prices (output : FeedbackI
       (Leaves:=Leaves) (Pulses:=Pulses) output g auxiliary A B orders R cb db L α K fee initial β positive ρ hρ
       T base S q m shapeTol gainPrice gainTol := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  unfold uniformFeedbackInstallationFor
   intro dist b cap capPositive h J
   have orderJ : 2 ≤ J := by dsimp only [J]; omega
   have next : (b 1).grade ≤ J := by dsimp only [J,b]; omega
