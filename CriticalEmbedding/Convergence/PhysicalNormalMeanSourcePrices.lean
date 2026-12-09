@@ -275,7 +275,7 @@ def NormalGridMeanMaterial.sourcePrices : RealizedNormalMean.SourcePrices chart�
   frame := M₀.framePrice
   row := M₀.rowPrice
   positive := M₀.lower_pos
-  shape := M₀.shape
+  shape := normalGridMean_shape_smooth (L := L) (i := i) (D := D)
   classBound := M₀.classBound
   rowJets := M₀.rows
   forcingJets := physicalGridNormalMean_forcing L o b i m D (J+1) v small fit M₀.difference M₀.smooth
@@ -337,7 +337,7 @@ def NormalGridMeanMaterial.of_continuousPrimary {Ω : Type*} [MeasurableSpace Ω
   rowPrice := row
   lower_pos := positive
   frame := columns
-  shape := shape
+  shape := normalGridMean_shape_smooth (L := L) (i := i) (D := D)
   classBound := bounds
   rows := rows
   differenceJets := forcing
