@@ -88,7 +88,9 @@ theorem normalizeSchurWitnesses_mem {G r : ℕ} (Λ : SchurNormalArray G r) (h :
     (fun i => ‖Λ i‖⁻¹ • Λ i) ∈ normalizedSchurWitnesses G r := by
   intro i _
   change dist (‖Λ i‖⁻¹ • Λ i) 0 = 1
-  rw [dist_zero_right,norm_smul_inv_norm (h i)]
+  rw [dist_zero_right,norm_smul,
+    Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg (Λ i))),
+    inv_mul_cancel₀ (norm_ne_zero_iff.mpr (h i))]
 
 section Material
 
@@ -182,7 +184,7 @@ theorem failed_tuple_solves_movingJointSchur (T : C.ker →ₗ[ℝ] W) (v : Fin 
   · ext i a t
     change continuedSchurFrameReading (Q i) (F i) (F i) (L i a) (R i t) = 0
     rw [hval]
-    exact DFunLike.congr_fun (L' i a).property (R' i t)
+    exact DFunLike.congr_fun (L' i a).property (R' i t : X)
   · ext i k
     let p := finBasis ℝ P k
     change (∑ a, ∑ t, (Λ' i a t) *
@@ -201,6 +203,7 @@ theorem failed_tuple_solves_movingJointSchur (T : C.ker →ₗ[ℝ] W) (v : Fin 
 abbrev OrderedSchurParameters :=
   CubicKernelCoordinates (C.ker →ₗ[ℝ] W) × (Fin G → CubicKernelCoordinates X)
 
+set_option maxHeartbeats 800000 in
 /-- A single open neighborhood of the frame and every direction, uniform
 over the entire product of projective witnesses. True failures on the
 equal-corank locus are covered by countably many smooth images of the
