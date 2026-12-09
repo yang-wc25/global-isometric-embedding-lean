@@ -32,12 +32,12 @@ private theorem derivative_comp_of_affine_slice (f : Z → Y) (z : Z)
     (h : ∀ v, f (z + i v) = f z + A v) :
     (fderiv ℝ f z).comp i = A := by
   have h₁ : HasFDerivAt (fun v : V => z + i v) i 0 := by
-    simpa only [zero_add] using ((hasFDerivAt_const (𝕜 := ℝ) (0 : V) z).add i.hasFDerivAt)
+    simpa only [zero_add] using ((hasFDerivAt_const (𝕜 := ℝ) z (0 : V)).add i.hasFDerivAt)
   have h₂ : HasFDerivAt f (fderiv ℝ f z) (z+i 0) := by
     simpa only [map_zero,add_zero] using hf.hasFDerivAt
   have h₃ : HasFDerivAt (fun v : V => f (z+i v)) ((fderiv ℝ f z).comp i) 0 := h₂.comp 0 h₁
   have h₄ : HasFDerivAt (fun v : V => f z+A v) A 0 := by
-    simpa only [zero_add] using ((hasFDerivAt_const (𝕜 := ℝ) (0 : V) (f z)).add A.hasFDerivAt)
+    simpa only [zero_add] using ((hasFDerivAt_const (𝕜 := ℝ) (f z) (0 : V)).add A.hasFDerivAt)
   rw [funext h] at h₃
   exact h₃.unique h₄
 
@@ -69,7 +69,7 @@ private def heldSquareCoordinateCLM (β : J → P) (mask : J → ℝ) (j : J) :
   ((heldCubicSquare W P β mask j).comp (cubicKernelCoordinatesEquiv W).symm.toLinearMap).toContinuousLinearMap
 
 abbrev FourFullLeftRowCoordinates (r : ℕ) (a : Fin 4 → ℕ) :=
-  (i : Fin 4) → Fin r → RealChartSpace (a i)
+  (i : Fin 4) → Fin r → Fin (a i) → ℝ
 
 /-- The coefficients synthesize all left vectors in the moving unfrozen
 row frame. No frozen rows are chosen independently of this frame. -/
@@ -144,10 +144,11 @@ variable {X S J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ 
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
     {r : ℕ} {a : Fin 4 → ℕ}
     (β : J → P) (mask : J → ℝ)
-    (frame : (i : Fin 4) → S → Fin (a i) → CubicKernelCoordinates W)
 
 local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 local instance (H : Submodule ℝ W) : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℝ
+
+variable (frame : (i : Fin 4) → S → Fin (a i) → CubicKernelCoordinates W)
 
 private theorem fourMovingLeftRows_add (s : S) (x y : FourFullLeftRowCoordinates r a)
     (i : Fin 4) (l : Fin r) :
@@ -311,7 +312,7 @@ theorem fourProjectiveCubicWitness_dimension (piv : Fin 4 → CubicWitnessPivot 
   have he (i : Fin 4) : finrank ℝ (ScalarRowCoordinates (piv i).read.ker ℝ) + 1 = 2*r*r := by
     rw [← (scalarRowCoordinates (piv i).read.ker ℝ).finrank_eq]
     exact (piv i).finrank_kernel_add_one.trans (realWitnessSpace_finrank r)
-  have hs := Finset.sum_congr (s := (Finset.univ : Finset (Fin 4))) rfl (fun i _ => he i)
+  have hs := Finset.sum_congr (s₁ := (Finset.univ : Finset (Fin 4))) rfl (fun i _ => he i)
   change finrank ℝ ((i : Fin 4) → ScalarRowCoordinates (piv i).read.ker ℝ) + 4 = _
   rw [Module.finrank_pi_fintype]
   simpa only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
@@ -341,7 +342,8 @@ theorem four_bad_tables_have_normalized_witnesses
     choose v hv _ using fun i => (piv i).chart_unique _ ((piv i).normalize_read _ (hj i))
     exact ⟨fun i => scalarRowCoordinates (piv i).read.ker ℝ (v i),fun i => by
       change (piv i).chart ((scalarRowCoordinates _ ℝ).symm (scalarRowCoordinates _ ℝ (v i))) = _
-      rwa [LinearEquiv.symm_apply_apply]⟩
+      rw [LinearEquiv.symm_apply_apply]
+      exact hv i⟩
   refine ⟨j,t,?_⟩
   intro i
   funext k
@@ -402,8 +404,8 @@ theorem moving_four_cubic_bad_row_charts
       span ℝ (heldCubicSquare W P β mask '' (T : Set J)) = ⊤)
     (projection : S × FourFullLeftRowCoordinates r a → Y)
     (hprojection : ContDiffOn ℝ ∞ projection (U ×ˢ univ)) :
-    ∃ (I : Type u) (_ : Countable I) (m : I → ℕ) (V : ∀ i, Set (RealChartSpace (m i)))
-      (g : ∀ i, RealChartSpace (m i) → Y),
+    ∃ (I : Type u) (_ : Countable I) (m : I → ℕ) (V : ∀ i, Set (Fin (m i) → ℝ))
+      (g : ∀ i, (Fin (m i) → ℝ) → Y),
       (∀ i, IsOpen (V i) ∧ ContDiffOn ℝ ∞ (g i) (V i) ∧
         m i+d+4 ≤ finrank ℝ S + (∑ i, r*a i) + 4*(2*r*r)) ∧
       ∀ x : S × FourFullLeftRowCoordinates r a, x.1 ∈ U →
@@ -428,7 +430,7 @@ theorem moving_four_cubic_bad_row_charts
   have hA (k : K) : IsOpen (A k) := (hU.prod isOpen_univ).prod isOpen_univ
   have haxes (k : K) : ContDiff ℝ ∞ (axes k) := contDiff_fst.fst.prodMk contDiff_snd
   have hs (k : K) : ContDiffOn ℝ ∞ (F k) (A k) := by
-    apply fourMovingCubicEquations_smooth
+    apply fourMovingCubicEquations_smooth W P β mask (fr k) (b k) (L k) (base k)
     · intro i j
       exact (hf i j).comp contDiff_fst.contDiffOn (fun x hx => hx.1)
     · intro i ν
@@ -450,7 +452,7 @@ theorem moving_four_cubic_bad_row_charts
   letI : ∀ k : K, Countable (T k) := fun k => (hT k).to_subtype
   let I := (k : K) × T k
   have hN : finrank ℝ N = ∑ i, r*a i := by
-    simp [N,FourFullLeftRowCoordinates,RealChartSpace,Module.finrank_pi_fintype]
+    simp [N,FourFullLeftRowCoordinates,Module.finrank_pi_fintype]
   refine ⟨I,inferInstance,fun i => m i.1 i.2,fun i => V i.1 i.2,fun i => g i.1 i.2,?_,?_⟩
   · rintro ⟨k,i⟩
     have h := (hg k i).2.2

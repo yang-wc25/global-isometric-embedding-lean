@@ -25,8 +25,11 @@ theorem analytic_vector_zero_branches {n : ℕ} {F : Type*}
       U ∩ f ⁻¹' {0} = ⋃ i, (b i).image := by
   let c := (finBasis ℝ F).equivFun.toContinuousLinearEquiv
   let eqn := fun i (z : RealChartSpace n) => c (f z) i
-  have hq (i) : AnalyticOnNhd ℝ (eqn i) U := fun z hz =>
-    ((ContinuousLinearMap.proj i).analyticAt _).comp ((c.analyticAt _).comp (hf z hz))
+  have hq (i : Fin (finrank ℝ F)) : AnalyticOnNhd ℝ (eqn i) U := by
+    let p : (Fin (finrank ℝ F) → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj i
+    intro z hz
+    change AnalyticAt ℝ (p ∘ c ∘ f) z
+    exact (p.analyticAt _).comp ((c.analyticAt _).comp (hf z hz))
   obtain ⟨I,hI,b,hb⟩ := realAnalytic_system_countable_branches U hU eqn hq
   refine ⟨I,hI,b,(?_ : U ∩ f ⁻¹' {0} = U ∩ {x | ∀ i,eqn i x = 0}).trans hb⟩
   ext x
@@ -85,8 +88,11 @@ theorem normalized_pencil_kernel_stratum_branches {n : ℕ}
     have hq : f i z = 0 := hi.2
     have hzero : rankQSchur (B i) (A z) = 0 := congrArg Prod.snd hq
     have hr := (rankQSchurKernelEquiv (B i) (A z) hi.1).finrank_eq
-    rw [hzero] at hr
-    have hh : finrank ℝ (A z).ker = finrank ℝ (B i).ker := by simpa using hr.symm
+    have hk0 : (0 : (B i).ker →L[ℝ] (B i).rangeᗮ).ker = ⊤ := by
+      ext v
+      exact iff_of_true rfl trivial
+    rw [hzero,hk0,finrank_top] at hr
+    have hh : finrank ℝ (A z).ker = finrank ℝ (B i).ker := hr.symm
     exact ⟨sub_eq_zero.mp (congrArg Prod.fst hq),hh.trans i.val.property.2⟩
 
 end ConstantRank
@@ -106,13 +112,16 @@ theorem earlierRadicalBadCone_closed
   apply isOpen_compl_iff.mp
   apply isOpen_iff_mem_nhds.mpr
   intro x hx
-  have hn : ¬ 2 ≤ finrank ℝ (A x).ker := by simpa only [A,earlierCoordinatePencil_ker] using hx
+  change ¬ 2 ≤ finrank ℝ (earlierRight W C S x) at hx
+  have hker (v : X) : (A v).ker = earlierRight W C S v :=
+    earlierCoordinatePencil_ker W C S v
+  have hn : ¬ 2 ≤ finrank ℝ (A x).ker := by rwa [hker x]
   filter_upwards [(pencilSchurDomain_isOpen A x).mem_nhds (pencilSchurDomain_self A x)] with y hy
   have he := (rankQSchurKernelEquiv (A x) (A y) hy).finrank_eq
   have hle : finrank ℝ (A y).ker ≤ finrank ℝ (A x).ker :=
     he ▸ Submodule.finrank_le (rankQSchur (A x) (A y)).ker
   change ¬ 2 ≤ finrank ℝ (earlierRight W C S y)
-  rw [← earlierCoordinatePencil_ker]
+  rw [← hker y]
   exact fun h => hn (h.trans hle)
 
 theorem earlierRight_smul_ne_zero
@@ -128,7 +137,7 @@ theorem earlierRadicalBadCone_smul
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
     (S : Submodule ℝ (Module.Dual ℝ E)) (t : ℝ) (ht : t ≠ 0) (x : X) :
     t • x ∈ earlierRadicalBadCone W C S ↔ x ∈ earlierRadicalBadCone W C S := by
-  change 2 ≤ finrank ℝ (earlierRight W C S (t • x)) ↔ _
+  change 2 ≤ finrank ℝ (earlierRight W C S (t • x)) ↔ 2 ≤ finrank ℝ (earlierRight W C S x)
   rw [earlierRight_smul_ne_zero W C S ht]
 
 /-- Every bad ray has a normalized representative on an actual smooth
@@ -160,7 +169,11 @@ theorem earlierRadicalBadCone_projective_cover
       (B i).map z i.1.1 = 1 ∧ finrank ℝ (earlierRight W C S (γ i z)) = i.1.2.val := by
     have hm : (B i).map z ∈ ⋃ j, (b i.1 j).image := mem_iUnion.mpr ⟨i.2.val,mem_image_of_mem _ hz⟩
     rw [← hcover i.1] at hm
-    exact ⟨hm.1,by simpa only [A,ContinuousLinearMap.comp_apply,earlierCoordinatePencil_ker] using hm.2⟩
+    have hker : (A ((B i).map z)).ker = earlierRight W C S (γ i z) :=
+      earlierCoordinatePencil_ker W C S (γ i z)
+    refine ⟨hm.1,?_⟩
+    rw [← hker]
+    exact hm.2
   have hana (i : Idx) (z) (hz : z ∈ (B i).domain) : AnalyticAt ℝ (γ i) z :=
     (e.symm.analyticAt _).comp ((B i).analytic z hz)
   refine ⟨Idx,inferInstance,fun i => (B i).dim,fun i => (B i).domain,γ,?_,?_⟩
