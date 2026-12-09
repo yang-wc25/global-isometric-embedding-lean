@@ -505,11 +505,12 @@ private theorem eventually_plateau_offset {n : ℕ} {d ρ : ℝ} {x y : E n}
     ∀ᶠ w in 𝓝 (x + d • y), ‖ρ • GaussianPrimary.offset x d w‖ < 1 := by
   have cg : Continuous (GaussianPrimary.offset x d) := by
     show Continuous (fun w : E n ↦ d⁻¹ • (w - x))
-    exact continuous_const.smul (continuous_id.sub continuous_const)
+    exact continuous_const.smul ((continuous_id : Continuous (fun w : E n ↦ w)).sub continuous_const)
   have scaled : Continuous (fun w : E n ↦ ‖ρ • GaussianPrimary.offset x d w‖) :=
     (continuous_const.smul cg).norm
   have here : ‖ρ • GaussianPrimary.offset x d (x + d • y)‖ < 1 := by
-    simpa only [GaussianPrimary.offset_centered hd.ne'] using small
+    rw [GaussianPrimary.offset_centered hd.ne']
+    exact small
   exact (isOpen_lt scaled continuous_const).mem_nhds here
 
 private theorem eventuallyEq_realPosition_zeroScale {J : Type*} [Fintype J] {n : ℕ}
