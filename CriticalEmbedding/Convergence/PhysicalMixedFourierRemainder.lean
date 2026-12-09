@@ -40,9 +40,10 @@ private theorem gridGram_zero_slots {A B : QuarticWeight n M} {pa : WeightCarrie
   classical
   intro x y
   have eq := physicalGramCoefficients_mean ka kb e z u v
-  simpa only [formalTrigMean,Fintype.sum_sum_type,jointVelocityLabels,jointLeftVelocity,jointRightVelocity,
+  simp only [formalTrigMean,Fintype.sum_sum_type,jointVelocityLabels,jointLeftVelocity,jointRightVelocity,
     Sum.elim_inl,Sum.elim_inr,Prod.fst_zero,Prod.snd_zero,inner_zero_left,inner_zero_right,
-    add_zero,zero_add,sub_zero,zero_div,ite_self,Finset.sum_const_zero,x,y] using eq
+    add_zero,zero_add,sub_zero,zero_div,ite_self,Finset.sum_const_zero] at eq
+  convert eq
 
 theorem physicalGram_zero_transpose {A B : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
     (ka : LiftedWeightCarriers pa Row) (kb : LiftedWeightCarriers pb Row) (e : OpenPartialHomeomorph M X)
@@ -156,13 +157,19 @@ theorem mixed_fourth_zero_chart_transition (site : Site) (phase : κ → M → �
     (read b (R z) (fderiv ℝ R z u) (fderiv ℝ R z v)).symm)
 
 section FourthMeanJets
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-@[reducible] private local instance pmfrDualXNorm : NormedAddCommGroup (X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-@[reducible] private local instance pmfrBilinXNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-@[reducible] private local instance pmfrBilinDualNorm : NormedAddCommGroup ((X →L[ℝ] X →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
+private abbrev pmfrMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+private abbrev pmfrMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+private abbrev pmfrMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+private abbrev pmfrMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+attribute [local instance 2300] pmfrMapNorm pmfrMapSeminorm pmfrMapSpace pmfrMapOpNorm
 
 /-- A paid jet of the normalized fourth source controls the actual selected
 mean at the same normalization and observation width. The two tangent
