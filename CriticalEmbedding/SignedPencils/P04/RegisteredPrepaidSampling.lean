@@ -163,8 +163,7 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
         (∀ h, HasFDerivAt (fun y => columns y h) (D h) (atMark z)) →
         (∀ h, ‖columns (atMark z) h-a z h‖≤ηcol) → (∀ h, ‖D h-A₁ z h‖≤ηcol) →
         ∀ ε : ℝ, |ε|≤r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
-        ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ Rbudget price : ℝ,
-        JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
+        ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ price : ℝ,
         JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price≤δ →
         let y := atMark z
         let point := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
@@ -198,15 +197,21 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
       mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos)
       domain hsub into hC cutoff δ hδ
     refine ⟨r,hr,?_⟩
-    intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price
-      hreader hresidual small y point σ hσ sign' hsign
+    intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ price
+      hresidual small y point σ hσ sign' hsign
     let anchor := fun x => T.comp (registeredReferenceShape j w f rows slots b P first x)
     have hgap : dist (physicalShapeJetAt anchor y) (nominal z,nominalJet z)≤ρ/2 :=
       (registeredReferenceShape_column_jet_error j w f rows slots b P first y T D diff
         (a z) (A₁ z) ηcol hηcol.le values derivatives).trans hcolumn
     have hy : y∈atMark '' K := ⟨(z:Z),z.property,rfl⟩
-    have physical := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price
-      hreader hresidual (observed z.property) F T)
+    let reference := registeredReferenceShape j w f rows slots b P first
+    have hreference : DifferentiableAt ℝ reference y := by
+      simpa only [reference, ContinuousLinearMap.id_comp] using
+        (registeredReferenceShape_hasFDerivAt_columns j w f rows slots b P first y
+          (ContinuousLinearMap.id ℝ (Eu q)) D diff).differentiableAt
+    have coupling := (hreal y hy).2 ε hε
+    have physical := (terminalPhysicalShape_reference_jet_of_model j w (frame ε) hist hJ
+      hresidual reference y (observed z.property) hreference ⟨coupling.1,coupling.2.1⟩ T).2.2
     have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y)≤ρ/2 :=
       physical.trans (hprice price small)
     obtain ⟨hvalue,hjet⟩ := prepaid_jet_component_bounds hphysical hgap
@@ -263,8 +268,7 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
         (∀ h, HasFDerivAt (fun y => columns y h) (D h) (atMark z)) →
         (∀ h, ‖columns (atMark z) h-a z h‖≤ηcol) → (∀ h, ‖D h-A₁ z h‖≤ηcol) →
         ∀ ε : ℝ, |ε|≤r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
-        ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ Rbudget price : ℝ,
-        JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
+        ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ price : ℝ,
         JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price≤δ →
         let y := atMark z
         let point := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
@@ -306,15 +310,21 @@ theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {
       mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos)
       domain hsub into hC cutoff δ hδ
     refine ⟨r,hr,?_⟩
-    intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price
-      hreader hresidual small y point
+    intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ price
+      hresidual small y point
     let anchor := fun x => T.comp (registeredReferenceShape j w f rows slots b P first x)
     have hgap : dist (physicalShapeJetAt anchor y) (nominal z,nominalJet z)≤ρ/2 :=
       (registeredReferenceShape_column_jet_error j w f rows slots b P first y T D diff
         (a z) (A₁ z) ηcol hηcol.le values derivatives).trans hcolumn
     have hy : y∈atMark '' K := ⟨(z:Z),z.property,rfl⟩
-    have physical := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price
-      hreader hresidual (observed z.property) F T)
+    let reference := registeredReferenceShape j w f rows slots b P first
+    have hreference : DifferentiableAt ℝ reference y := by
+      simpa only [reference, ContinuousLinearMap.id_comp] using
+        (registeredReferenceShape_hasFDerivAt_columns j w f rows slots b P first y
+          (ContinuousLinearMap.id ℝ (Eu q)) D diff).differentiableAt
+    have coupling := (hreal y hy).2 ε hε
+    have physical := (terminalPhysicalShape_reference_jet_of_model j w (frame ε) hist hJ
+      hresidual reference y (observed z.property) hreference ⟨coupling.1,coupling.2.1⟩ T).2.2
     have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y)≤ρ/2 :=
       physical.trans (hprice price small)
     obtain ⟨hvalue,hjet⟩ := prepaid_jet_component_bounds hphysical hgap
