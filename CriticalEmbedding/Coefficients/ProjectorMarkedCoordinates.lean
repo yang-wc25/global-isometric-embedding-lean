@@ -25,7 +25,7 @@ variable {n h w : ℕ} {E V : Type} [NormedAddCommGroup E] [InnerProductSpace �
   (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (b : Basis (Fin h) ℝ E) (j : Fin h) (k : ProjectorModel n h)
 local notation "M₀" => chartMark A b j k
 local notation "L₀" => markLine A M₀
-local notation "left₀" => chartLeft b j k.2
+local notation "left₀" => chartLeft b j (Prod.snd k)
 local notation "Angle₀" => (Fin (n/20) → ℝ)
 local notation "K₀" => tangentFiber A M₀
 
@@ -56,7 +56,7 @@ theorem chartTangent_coordinates (v : ProjectorModel n h) :
       modLine L₀ (fderiv ℝ (normalizedMarkLift (n := n) b j) k v) :=
   (homogeneousTangent A b j k).apply_symm_apply _
 
-variable (K : AngularPolynomial.Torus (n/20) → Submodule ℝ V) (frame : Basis (Fin w) ℝ (K M₀.val.1))
+variable (K : AngularPolynomial.Torus (n/20) → Submodule ℝ V) (frame : Basis (Fin w) ℝ (K (M₀).val.1))
 
 def chartEquationEquiv : equationFiber A K M₀ ≃ₗ[ℝ] (Fin w → ℝ) :=
   equationCoordinates L₀ left₀ (chartLeft_ne b j k.2) (chartMark_line A b j k) frame
