@@ -86,7 +86,7 @@ theorem projectedFrame_onto_iff (c anchor x : M) (hx : x∈(extChartAt Iₘ c).s
     (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (a : Par) (v : Ang) (s : Icc lo hi)
     (hf : ∀ i, ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i)) (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
     (hker : let y : Host := (extChartAt Iₘ c x,v,s.val)
-      Submodule.span ℝ (range fun i => fr i y) = (Hchart b c D raw z m ρ θ d ds δ C ε y).ker) :
+      Submodule.span ℝ (range fun i => fr i y) = (Hchart b c raw z m ρ θ d ds δ C ε y).ker) :
     let mark : PaidMark n M lo hi := (x,(fun j => (v j : Real.Angle)),s)
     let L : Nrm x →ₗ[ℝ] Nrm anchor := (Nrm anchor).orthogonalProjectionOnto.toLinearMap.comp (Nrm x).subtype
     Surjective (frameProjectedCompression seed D raw z sf ds b lo hi c anchor x fr a v s) ↔ Surjective (L.comp (Comp a mark)) := by
@@ -96,7 +96,7 @@ theorem projectedFrame_onto_iff (c anchor x : M) (hx : x∈(extChartAt Iₘ c).s
   let comb : FC →ₗ[ℝ] StressCoordinateModel n := Fintype.linearCombination ℝ (fun i => fr i y)
   let O : Old x →L[ℝ] (Fin (D.beforePulse+1) → ℝ) := Holds mark
   let B : StressCoordinateModel n →L[ℝ] EuclideanSpace ℝ (Fin (D.beforePulse+1)) :=
-    Hchart b c D raw z m ρ θ d ds δ C ε y
+    Hchart b c raw z m ρ θ d ds δ C ε y
   have rng : comb.range=B.ker := by rw [← hker]; exact Fintype.range_linearCombination _ _
   have mem (u : StressCoordinateModel n) : u∈B.ker ↔ e u∈O.ker := by
     change B u=0 ↔ O (e u)=0
@@ -162,14 +162,29 @@ theorem isOpen_lifted_originalCompression
     let term (i : OldLine n) (q : Marks) : Nrm c := (frameOptionalRow (I := Iₘ) D raw z sf ds b c fr i (loc q) u) •
       (Nrm c).orthogonalProjectionOnto (seed.deformed q.1.1 i q.1.2.1 (integerEnergyValue z.oldRows (fun j => (q.2 j : Real.Angle)) i))
     have each (i : OldLine n) : ContinuousAt (term i) t := by
-      have cr := ((rows i).continuousOn.continuousAt (hU.mem_nhds htU)).comp cloc
+      let scalar := fun q : Marks ↦ frameOptionalRow (I := Iₘ) D raw z sf ds b c fr i (loc q) u
+      let vector := fun q : Marks ↦ (Nrm c).orthogonalProjectionOnto (seed.deformed q.1.1 i q.1.2.1
+        (integerEnergyValue z.oldRows (fun j ↦ (q.2 j : Real.Angle)) i))
+      have rowAt : ContinuousAt (frameOptionalRow (I := Iₘ) D raw z sf ds b c fr i) (loc t) :=
+        (rows i).continuousOn.continuousAt (hU.mem_nhds htU)
+      have scalarAt : ContinuousAt scalar t :=
+        (rowAt.comp (f := loc) cloc).clm_apply (continuousAt_const (x := t) (y := u))
       have coeff := (seed.deformed_smooth hfRef hiRef i).continuous.comp (ca.prodMk cx)
       have ev := coeff.clm_apply ((integerEnergyValue_lift_smooth z.oldRows i).continuous.comp continuous_snd)
-      exact (cr.clm_apply continuousAt_const).smul ((Nrm c).orthogonalProjectionOnto.continuous.comp ev).continuousAt
+      have vectorAt : ContinuousAt vector t := ((Nrm c).orthogonalProjectionOnto.continuous.comp ev).continuousAt
+      have eq : term i = scalar • vector := by funext q; rfl
+      rw [eq]
+      exact scalarAt.smul vectorAt
     have finite (s : Finset (OldLine n)) : ContinuousAt (fun q => ∑ i∈s,term i q) t := by
       induction s using Finset.induction_on with
       | empty => simpa only [Finset.sum_empty] using (continuousAt_const (y := (0 : Nrm c)) (x := t))
-      | @insert i s hi ih => simpa only [Finset.sum_insert hi] using (each i).add ih
+      | @insert i s fresh ih =>
+        have eq : (fun q : Marks ↦ ∑ j ∈ insert i s, term j q) =
+            (term i + fun q : Marks ↦ ∑ j ∈ s, term j q) := by
+          funext q
+          exact Finset.sum_insert fresh
+        rw [eq]
+        exact (each i).add ih
     simpa only [F,frameProjectedCompression,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,term,loc] using finite Finset.univ
   have center := projectedFrame_onto_iff (M := M) (n := n) (pos := pos) (Nmin := Nmin) (code := code)
     seed D raw z m ρ sf θ d ds b lo hi ε δ C c c c hx fr t.1.1 t.2 t.1.2.2 hf hs (ker _ htU).2
