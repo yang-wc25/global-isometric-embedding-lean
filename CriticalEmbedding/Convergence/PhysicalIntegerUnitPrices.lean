@@ -131,7 +131,7 @@ theorem integerUnit_raw_prices {μ w ell Δ fast CT Cnor modulated Ct P : ℝ}
 /-- The exact unit-source call on the actual chart. The coefficient is
 fixed before ell, Δ, the word, its reference map and its stress-dual input.
 The frame and right inverse are evaluated using the same supplied metric H. -/
-def IntegerPricedPlacement {ι J S F Nₘ : Type*} {n k : ℕ}
+def IntegerPricedPlacement {«ι» J S F Nₘ : Type*} {n k : ℕ}
     [TopologicalSpace Nₘ] [T2Space Nₘ] [ChartedSpace (Eu n) Nₘ] [IsManifold 𝓘(ℝ,Eu n) ∞ Nₘ]
     [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -140,7 +140,7 @@ def IntegerPricedPlacement {ι J S F Nₘ : Type*} {n k : ℕ}
     let N := g+1
     ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
     ∀ (Ω Z : Set (Eu n)), IsOpen Ω → Z ⊆ Ω →
-    ∀ (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w : ℝ),
+    ∀ (m : «ι» →₀ ℤ) (φ : «ι» → Eu n → ℝ) (wavelength : «ι» → ℝ) (w : ℝ),
     0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
     (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
     (∀ x ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) x‖ ≤ P₀) →
@@ -192,19 +192,19 @@ def IntegerPricedPlacement {ι J S F Nₘ : Type*} {n k : ℕ}
       (integerReturnRawVelocity μ w Δ 1 price price sourceSize) (integerReturnRawError w ell Δ 1 price sourceSize)
       carrier (integerReturnPrincipal j T) (integerPacketLC Fstar e C.1 C.2) positions.1 positions.2)
 
-abbrev IntegerUnitPlacement {ι J S F Nₘ : Type*} {n k : ℕ}
+abbrev IntegerUnitPlacement {«ι» J S F Nₘ : Type*} {n k : ℕ}
     [TopologicalSpace Nₘ] [T2Space Nₘ] [ChartedSpace (Eu n) Nₘ] [IsManifold 𝓘(ℝ,Eu n) ∞ Nₘ]
     [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
     (g : ℕ) (P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price : ℝ) : Prop :=
-  IntegerPricedPlacement (ι := ι) (Nₘ := Nₘ) (k := k) j β u g P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price 1
+  IntegerPricedPlacement («ι» := «ι») (Nₘ := Nₘ) (k := k) j β u g P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price 1
 
 set_option maxHeartbeats 1500000 in
 /-- All coefficients for a fixed grade are selected by the mixed solver
 at T₀ = 1. The same adjugate prices therefore work for every normalized
 source in every later physical window satisfying the displayed raw bounds. -/
-theorem exists_integerUnitPlacement_price {ι J S F Nₘ : Type*} {n k : ℕ}
+theorem exists_integerUnitPlacement_price {«ι» J S F Nₘ : Type*} {n k : ℕ}
     [TopologicalSpace Nₘ] [T2Space Nₘ] [ChartedSpace (Eu n) Nₘ] [IsManifold 𝓘(ℝ,Eu n) ∞ Nₘ]
     [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -213,10 +213,10 @@ theorem exists_integerUnitPlacement_price {ι J S F Nₘ : Type*} {n k : ℕ}
     (hP₀ : 0 ≤ P₀) (hP₁ : 0 ≤ P₁) (hR₀ : 0 ≤ R₀) (hV : 0 ≤ V) (hR : 0 ≤ R_B)
     (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) :
     ∃ base : ℝ, 0 ≤ base ∧ ∀ price ≥ base,
-      IntegerUnitPlacement (ι := ι) (Nₘ := Nₘ) (k := k) j β u g P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price := by
+      IntegerUnitPlacement («ι» := «ι») (Nₘ := Nₘ) (k := k) j β u g P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price := by
   classical
   obtain ⟨shape,errShape,_,_,select⟩ :=
-    exists_priced_placed_integer_mode (ι := ι) (J := J) (F := F) (k := k) (Nₘ := Nₘ) j
+    exists_priced_placed_integer_mode («ι» := «ι») (J := J) (F := F) (k := k) (Nₘ := Nₘ) j
   obtain ⟨adj,errAdj,_,_,_,book⟩ := select β u g P₀ P₁ R₀ V R_B 1 F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hR
     zero_le_one hF hE hcG hG₀
   let N := g+1
@@ -300,19 +300,19 @@ theorem exists_integerUnitPlacement_price {ι J S F Nₘ : Type*} {n k : ℕ}
 /-- A finite menu may have its own grade and source-independent coefficient
 bounds in each entry. The single resulting price precedes all the carriers,
 physical widths and unit source fields. Empty menus are included. -/
-theorem exists_integerUnitPlacement_finite_prices {D ι J S F Nₘ : Type*} {n k : ℕ} [Fintype D]
+theorem exists_integerUnitPlacement_finite_prices {«D» «ι» J S F Nₘ : Type*} {n k : ℕ} [Fintype «D»]
     [TopologicalSpace Nₘ] [T2Space Nₘ] [ChartedSpace (Eu n) Nₘ] [IsManifold 𝓘(ℝ,Eu n) ∞ Nₘ]
     [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
-    (grade : D → ℕ) (P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ : D → ℝ)
+    (grade : «D» → ℕ) (P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ : «D» → ℝ)
     (hP₀ : ∀ d, 0 ≤ P₀ d) (hP₁ : ∀ d, 0 ≤ P₁ d) (hR₀ : ∀ d, 0 ≤ R₀ d)
     (hV : ∀ d, 0 ≤ V d) (hR : ∀ d, 0 ≤ R_B d) (hF : ∀ d, 0 ≤ F₀ d) (hE : ∀ d, 0 ≤ E₀ d)
     (hcG : ∀ d, 0 < cG d) (hG₀ : ∀ d, 0 ≤ G₀ d) :
-    ∃ price : ℝ, 0 ≤ price ∧ ∀ d, IntegerUnitPlacement (ι := ι) (Nₘ := Nₘ) (k := k) j β u
+    ∃ price : ℝ, 0 ≤ price ∧ ∀ d, IntegerUnitPlacement («ι» := «ι») (Nₘ := Nₘ) (k := k) j β u
       (grade d) (P₀ d) (P₁ d) (R₀ d) (V d) (R_B d) (F₀ d) (E₀ d) (cG d) (G₀ d) price := by
   classical
-  choose C positive place using fun d ↦ exists_integerUnitPlacement_price (ι := ι) (Nₘ := Nₘ) (k := k) j β u
+  choose C positive place using fun d ↦ exists_integerUnitPlacement_price («ι» := «ι») (Nₘ := Nₘ) (k := k) j β u
     (grade d) (P₀ d) (P₁ d) (R₀ d) (V d) (R_B d) (F₀ d) (E₀ d) (cG d) (G₀ d)
     (hP₀ d) (hP₁ d) (hR₀ d) (hV d) (hR d) (hF d) (hE d) (hcG d) (hG₀ d)
   exact ⟨∑ d, C d, Finset.sum_nonneg (fun d _ ↦ positive d),fun d ↦
@@ -348,20 +348,20 @@ theorem exists_integerRieszRowBudget {S : Type*} [NormedAddCommGroup S] [InnerPr
 
 /-- The same genuine Riesz row cost pays for every grade of a word. This
 version buys the common packet price directly from the positive tensor floor. -/
-theorem exists_integerUnitPlacement_prices_of_shape_floor {D ι J S F Nₘ : Type*} {n k : ℕ} [Fintype D]
+theorem exists_integerUnitPlacement_prices_of_shape_floor {«D» «ι» J S F Nₘ : Type*} {n k : ℕ} [Fintype «D»]
     [TopologicalSpace Nₘ] [T2Space Nₘ] [ChartedSpace (Eu n) Nₘ] [IsManifold 𝓘(ℝ,Eu n) ∞ Nₘ]
     [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
-    (grade : D → ℕ) (P₀ P₁ R₀ V F₀ E₀ cG G₀ : D → ℝ) {α : ℝ} (hα : 0 < α)
+    (grade : «D» → ℕ) (P₀ P₁ R₀ V F₀ E₀ cG G₀ : «D» → ℝ) {α : ℝ} (hα : 0 < α)
     (hP₀ : ∀ d, 0 ≤ P₀ d) (hP₁ : ∀ d, 0 ≤ P₁ d) (hR₀ : ∀ d, 0 ≤ R₀ d)
     (hV : ∀ d, 0 ≤ V d) (hF : ∀ d, 0 ≤ F₀ d) (hE : ∀ d, 0 ≤ E₀ d)
     (hcG : ∀ d, 0 < cG d) (hG₀ : ∀ d, 0 ≤ G₀ d) :
     ∃ R price : ℝ, 0 ≤ R ∧ IntegerRieszRowBudget (k := k) j α R ∧ 0 ≤ price ∧
-      ∀ d, IntegerUnitPlacement (ι := ι) (Nₘ := Nₘ) (k := k) j β u (grade d) (P₀ d) (P₁ d)
+      ∀ d, IntegerUnitPlacement («ι» := «ι») (Nₘ := Nₘ) (k := k) j β u (grade d) (P₀ d) (P₁ d)
         (R₀ d) (V d) R (F₀ d) (E₀ d) (cG d) (G₀ d) price := by
   obtain ⟨R,hR,actual⟩ := exists_integerRieszRowBudget (k := k) j hα
-  obtain ⟨price,positive,place⟩ := exists_integerUnitPlacement_finite_prices (ι := ι) (Nₘ := Nₘ)
+  obtain ⟨price,positive,place⟩ := exists_integerUnitPlacement_finite_prices («ι» := «ι») (Nₘ := Nₘ)
     (k := k) j β u grade P₀ P₁ R₀ V (fun _ ↦ R) F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV (fun _ ↦ hR) hF hE hcG hG₀
   exact ⟨R,price,hR,actual,positive,place⟩
 
@@ -447,15 +447,15 @@ set_option maxHeartbeats 1200000 in
 /-- Pass from the prepriced unit solve to a solve on any positive source
 majorant. Its principal, slow transport and both global positions belong
 to the actual recursively supplied source. -/
-theorem integerUnitPlacement_restore {ι J S F Nₘ : Type*} {n k : ℕ}
+theorem integerUnitPlacement_restore {«ι» J S F Nₘ : Type*} {n k : ℕ}
     [TopologicalSpace Nₘ] [T2Space Nₘ] [ChartedSpace (Eu n) Nₘ] [IsManifold 𝓘(ℝ,Eu n) ∞ Nₘ]
     [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)} {β : Module.Basis J ℝ (StrongDual ℝ (Eu n))} {u : Module.Basis J ℝ F}
     {g : ℕ} {P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price sz : ℝ}
-    (unit : IntegerUnitPlacement (ι := ι) (Nₘ := Nₘ) (k := k) j β u g P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price)
+    (unit : IntegerUnitPlacement («ι» := «ι») (Nₘ := Nₘ) (k := k) j β u g P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price)
     (positive : 0 < sz) :
-    IntegerPricedPlacement (ι := ι) (Nₘ := Nₘ) (k := k) j β u g P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price sz := by
+    IntegerPricedPlacement («ι» := «ι») (Nₘ := Nₘ) (k := k) j β u g P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ price sz := by
   classical
   intro ell Δ hell hΔ hΔ₁ Ω Z openΩ sample m φ wavelength w hw hwℓ hfast hm hφ hφ₀ hφ₁ Fstar e smooth
     he hΩe G μ H B frame strength hμ himm reserve hGj hH hs hshape hn row hrow hrowj hframe hstrength
@@ -486,7 +486,7 @@ set_option maxHeartbeats 1600000 in
 raw geometric data and the two initial source fields produce one placed
 finite sum. Every intermediate principal cancels before the final price
 is taken; only the last transport is charged in its scalar remainder. -/
-theorem exists_combinedIntegerWord_of_geometry {ι J S F Nₘ : Type*} {n k : ℕ}
+theorem exists_combinedIntegerWord_of_geometry {«ι» J S F Nₘ : Type*} {n k : ℕ}
     [TopologicalSpace Nₘ] [T2Space Nₘ] [ChartedSpace (Eu n) Nₘ] [IsManifold 𝓘(ℝ,Eu n) ∞ Nₘ]
     [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -498,7 +498,7 @@ theorem exists_combinedIntegerWord_of_geometry {ι J S F Nₘ : Type*} {n k : �
     let N := grade+3+depth
     ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
     ∀ (Ω Z : Set (Eu n)), IsOpen Ω → Z ⊆ Ω →
-    ∀ (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w : ℝ),
+    ∀ (m : «ι» →₀ ℤ) (φ : «ι» → Eu n → ℝ) (wavelength : «ι» → ℝ) (w : ℝ),
     0 < w → w ≤ 1 → w ≤ ell → (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
     (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
     (∀ x ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) x‖ ≤ P₀) →
@@ -558,10 +558,10 @@ theorem exists_combinedIntegerWord_of_geometry {ι J S F Nₘ : Type*} {n k : �
       (integerPacketLC Fstar e (C last).1 (C last).2)
       (∑ a, (position a).1) (∑ a, (position a).2)) := by
   classical
-  obtain ⟨κ,hκ,payRows⟩ := exists_integerReturn_geometry_budget (ι := ι) (k := k) j β u grade depth
+  obtain ⟨κ,hκ,payRows⟩ := exists_integerReturn_geometry_budget («ι» := «ι») (k := k) j β u grade depth
     P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hR hF hE hcG hG₀
   let g := integerReturnGrade grade depth
-  obtain ⟨price,hprice,units⟩ := exists_integerUnitPlacement_finite_prices (ι := ι) (Nₘ := Nₘ) (k := k)
+  obtain ⟨price,hprice,units⟩ := exists_integerUnitPlacement_finite_prices («ι» := «ι») (Nₘ := Nₘ) (k := k)
     j β u g (fun _ ↦ P₀) (fun _ ↦ P₁) (fun _ ↦ R₀) (fun _ ↦ V) (fun _ ↦ R_B)
     (fun _ ↦ F₀) (fun _ ↦ E₀) (fun _ ↦ cG) (fun _ ↦ G₀) (fun _ ↦ hP₀) (fun _ ↦ hP₁)
     (fun _ ↦ hR₀) (fun _ ↦ hV) (fun _ ↦ hR) (fun _ ↦ hF) (fun _ ↦ hE) (fun _ ↦ hcG) (fun _ ↦ hG₀)
