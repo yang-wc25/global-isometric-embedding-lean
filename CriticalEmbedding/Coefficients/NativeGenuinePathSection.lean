@@ -211,10 +211,84 @@ theorem choose_smooth_small_endpoint_of_genuine_path_spheres
     (lo := lo) (hi := hi) (f := f) (seed := seed) (e := endpoint) g ord radius rad positive href imm
     hf hflag hsite hcut hs paid H H.continuous admissible
 
+/-- Choose one finite polynomial before prescribing the radii. At every
+multiplier beyond the resulting radius-dependent threshold, its endpoint is
+good throughout the slab. Genuine sphere fillings at that multiplier supply
+the continuous path section and the small coefficients at every accuracy. -/
+theorem choose_prescribed_radii_smooth_endpoint_of_genuine_path_spheres
+    (hn : 11≤n) (ord : lo≤hi)
+    (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hcut : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (full : NativeMainlineWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) (upper : ℝ) (hu : 0<upper) :
+    ∃ ε∈Ioo 0 upper, ∃ κ : ℝ, 0<κ ∧
+      NativeMainlineGeometry (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      ∃ endpoint : Endp ε,
+        let good := materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi)
+          (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C endpoint.fourier
+        let held := originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+        let project := heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
+        ∀ (radius : OldLine n → M × ℝ → ℝ) (rad : ∀ i, ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i))
+          (positive : ∀ i (y : Slo), 0<radius i (y.1,y.2.val)),
+          ∃ μ ηR : ℝ, 0<μ ∧ 0<ηR ∧ (∀ i (y : Slo),ηR<radius i (y.1,y.2.val)) ∧
+            ∀ scale≥μ,
+              let atPoint := materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf)
+                (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi)
+                (f := f) (seed := seed) (e := endpoint) («λ₀» := scale)
+                (fun i (w : Slo) => radius i (w.1,w.2.val)) positive
+              (∀ y : Slo, ((atPoint y).value,(atPoint y).poly) ∈ good y) ∧
+              ((∀ y : Slo, ColorCarrier.SphereNullhomotopies (n+1)
+                {p : C(unitInterval,Arr × (endpoint.samples → G →L[ℝ] Amb)) // (atPoint y).Genuine (good y) p}) →
+              ∃ H : C(Slo,Variables (OldLine n) EC (endpoint.samples → G →L[ℝ] Amb)),
+                (∀ y, (atPoint y).Admissible (good y) (H y)) ∧
+                ∃ A : Slo → Arr, SmallEndpoint.Bare (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+                  (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds ε δ C f radius A ∧
+                  ∀ η : ℝ, 0<η → ∃ (O : Set (M × ℝ)) (B : M × ℝ → Arr) (L : ℝ),
+                    IsOpen O ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ O ∧ 0<L ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B O ∧
+                    (∀ y∈O, ∀ i, (∀ v, energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+                    (∀ y : Slo, ‖B (y.1,y.2.val)-A y‖<η ∧ allFourRankThree (B (y.1,y.2.val))) ∧
+                    (∀ (k : Marks) (v : Nrm k.1), ∃ t : G, ‖t‖≤L*‖v‖ ∧ ∃ Q : (held k).ker,
+                      (Q : Old k.1)=project k (ProbeRetraction.original D k.1 t) ∧
+                      SmallEndpoint.weak D raw z m ρ sf θ d ds ε δ C code f (B (k.1,k.2.2.val)) k Q=v)) := by
+  obtain ⟨ε,hε,κ,hκ,geometry,mixed,kernel,hs,paid,endpoint,thresholds⟩ :=
+    choose_prescribed_radii_endpoint_with_solution (b := b) (D := D) (raw := raw) (z := z) (m := m)
+      (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
+      (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g) hn hf hflag hsite hcut href imm full upper hu
+  refine ⟨ε,hε,κ,hκ,geometry,mixed,kernel,endpoint,?_⟩
+  intro good held project radius rad positive
+  let restricted (i : OldLine n) (y : Slo) := radius i (y.1,y.2.val)
+  have rc (i : OldLine n) : Continuous (restricted i) :=
+    (rad i).continuous.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  obtain ⟨μ,ηR,hμ,hηR,floorRad,endpointGood⟩ := thresholds restricted rc positive
+  refine ⟨μ,ηR,hμ,hηR,floorRad,?_⟩
+  intro scale hscale atPoint
+  refine ⟨endpointGood scale hscale,?_⟩
+  intro spheres
+  obtain ⟨H,admissible⟩ := material_section_of_genuine_paths (b := b) (D := D) (raw := raw) (z := z)
+    (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g) (e := endpoint) («λ₀» := scale)
+    (R := restricted) (hR := positive) ord rc href imm hf hflag hsite hcut hs paid spheres
+  obtain ⟨A,hA⟩ := bare_of_path_section (b := b) (D := D) (raw := raw) (z := z) (m := m)
+    (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (seed := seed) (e := endpoint) («λ₀» := scale) (R := restricted)
+    (hR := positive) radius rc (fun _ _ => rfl) href imm H H.continuous admissible
+  refine ⟨H,admissible,A,hA,?_⟩
+  intro η hη
+  exact SmallEndpoint.smooth_small_endpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (code := code) b D raw z m ρ sf θ d ds ε δ C g f radius A ord hA
+    href imm rad (fun y i => positive i y) hf hflag hsite hcut hs paid hη
+
 #print axioms material_section_of_genuine_paths
 #print axioms bare_of_genuine_path_spheres
 #print axioms smooth_small_of_genuine_path_spheres
 #print axioms choose_smooth_small_endpoint_of_genuine_path_spheres
+#print axioms choose_prescribed_radii_smooth_endpoint_of_genuine_path_spheres
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 

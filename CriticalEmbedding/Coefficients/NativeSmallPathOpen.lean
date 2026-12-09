@@ -48,25 +48,30 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe D.atlas → ℝ)
 local notation "EC" => EnergyColumnSpace Amb
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "Hold" => originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
 local notation "KP" => kernelProbe D raw z m ρ θ d ds δ C code ε g
-local notation "Proj" => heldProjection D raw z m ρ θ d ds δ C code ε g
+local notation "Proj" => heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε g
 local notation "sol" => terminalSolvedScalars D raw z m ρ θ ds ε
 local notation "Read" => ambientRead D raw z sf ds
-local notation "Endp" ε' => UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) (f := f) b D raw z sf ds seed m ρ θ d δ C ε'
 
 /-- The unrestricted actual weak field for one family of projected slow
 matrices, prior to restricting it to the current held kernel. -/
@@ -85,6 +90,7 @@ theorem slowResidual_shadow (A : Slo → Arr) (k : Marks) :
     ContinuousLinearMap.smulRight_apply,originalFourierResidual,LinearMap.sum_apply,
     LinearMap.smulRight_apply,ContinuousLinearMap.coe_coe,terminalFourierVector,integerEnergyValue,map_sum,map_smul] <;> rfl
 
+include b in
 theorem slowResidual_shadow_continuous (A : Slo → Arr) (hA : Continuous A)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
@@ -99,11 +105,13 @@ theorem slowResidual_shadow_continuous (A : Slo → Arr) (hA : Continuous A)
 
 section Larger
 
-variable {J : Type*} [Fintype J] (a : J → Freq →₀ ℂ)
+variable {J : Type*} [Fintype J] (a : J → Frequency (n/20) →₀ ℂ)
 local notation "Pol" => (J → G →L[ℝ] Amb)
 local notation "State" => Arr × Pol
-local notation "Good" => materialGood D raw z m ρ sf θ d ds ε δ C code (f := f) a
-local notation "Idx" => indexedOperator D raw z sf ds m ρ θ d δ C code ε a
+local notation "Good" => materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C a
+local notation "Idx" => indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z sf ds m ρ θ d δ C ε a
 
 /-- Evaluation of a fixed probe polynomial against an original stress. -/
 theorem polynomial_read (p : Pol) (k : Marks) (Q : Old k.1) :
@@ -122,6 +130,7 @@ theorem totalRead_on_original (v : State) (k : Marks) (Q : (Hold k).ker) :
   rw [totalRead,ContinuousLinearMap.add_apply,map_add,ambientRead_weak D raw z m ρ sf θ d ds ε δ C code f,
     polynomial_read D a,indexedOperator_apply] <;> rfl
 
+include b in
 theorem totalRead_continuous (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) : Continuous (fun x : State × Marks => totalRead D raw z sf ds a x.1 x.2) := by
   apply Continuous.add
@@ -132,6 +141,7 @@ theorem totalRead_continuous (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
     have angle : Continuous (fun x : State × Marks => x.2.2.1) := continuous_fst.comp (continuous_snd.comp continuous_snd)
     exact ((realPolynomial (a j)).continuous.comp angle).smul (((continuous_apply j).comp continuous_snd).comp continuous_fst)
 
+include b g in
 theorem materialGood_open (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
@@ -182,6 +192,7 @@ end Larger
 probe readings of its own least-squares stress. -/
 def probeId (x : M) : G →L[ℝ] G := (originalProbes D.atlas x).comp (ProbeRetraction.original D x)
 
+include b in
 theorem probeId_continuous : Continuous (probeId D) := by
   apply continuous_iff_continuousAt.mpr
   intro c
@@ -204,16 +215,20 @@ private theorem polyProjector_eq {J : Type*} [Fintype J] (x : M) (p : J → G �
   ext v
   rfl
 
-variable (e : Endp ε) (λ₀ : ℝ) (R : OldLine n → Slo → ℝ) (hR : ∀ i y,0<R i y)
+variable (e : GlobalPolynomialEndpoint.UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (code := code) (f := f) b D raw z sf ds seed m ρ θ d δ C ε)
+  («λ₀» : ℝ) (R : OldLine n → M × Icc lo hi → ℝ) (hR : ∀ i y,0<R i y)
 
 local notation "Ept" => materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
   (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
-  (seed := seed) (e := e) (λ₀ := λ₀) R hR
+  (lo := lo) (hi := hi) (f := f) (seed := seed) (e := e) («λ₀» := «λ₀») R hR
 local notation "Pol" => (e.samples → G →L[ℝ] Amb)
 local notation "Vary" => Variables (OldLine n) EC Pol
 local notation "Point" => (Slo × Vary) × unitInterval
-local notation "Good" => materialGood D raw z m ρ sf θ d ds ε δ C code (f := f) e.fourier
+local notation "Good" => materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C e.fourier
 
+include g in
 /-- The admissible path variables form an actual open subset of slow point
 and uniform path space. Both time and every original angle are tested. -/
 theorem materialPathDomain_open (rc : ∀ i,Continuous (R i))
@@ -238,7 +253,7 @@ theorem materialPathDomain_open (rc : ∀ i,Continuous (R i))
   have cf := shadow_continuous b D f e.field e.chart e.smooth e.original
   have pe (j : e.samples) : Continuous (fun t : Point => (Ept (y t)).poly j) := by
     have k : Continuous (fun t : Point => ((y t).1,j.val,(y t).2)) := cx.prodMk (continuous_const.prodMk (continuous_snd.comp cy))
-    have eq (t : Point) : (Ept (y t)).poly j=λ₀ • shadow D f e.field ((y t).1,j.val,(y t).2) := by
+    have eq (t : Point) : (Ept (y t)).poly j=«λ₀» • shadow D f e.field ((y t).1,j.val,(y t).2) := by
       ext v
       rfl
     simp_rw [eq]
@@ -266,6 +281,7 @@ theorem materialPathDomain_open (rc : ∀ i,Continuous (R i))
     exact (((rc i).comp cy).continuousAt.div (cvec i).continuousAt.norm (norm_ne_zero_iff.mpr (nz i))).smul (cvec i).continuousAt
   exact live.and ((cy.continuousAt.prodMk ce) (openGood.mem_nhds ((hp s).2)))
 
+include hR in
 /-- A positive lower radius over the whole finite label set and compact slab,
 including the case where the slow space is empty. -/
 theorem positiveRadii_floor (rc : ∀ i,Continuous (R i)) :
@@ -310,11 +326,12 @@ theorem elect_prescribed_radii_endpoint (hn : 11≤n)
     (win : NativeExactHeldWindow D raw z m ρ sf θ d ds b g lo hi δ C code) :
     ∃ η : ℝ,0<η ∧ ∀ ε'∈Ioc 0 η,∃ E : Endp ε',
       ∀ (r : OldLine n → Slo → ℝ) (hc : ∀ i,Continuous (r i)) (hr : ∀ i y,0<r i y),
-      ∃ μ ηR : ℝ,0<μ ∧ 0<ηR ∧ (∀ i y,ηR<r i y) ∧ ∀ λ≥μ,∀ y : Slo,
+      ∃ μ ηR : ℝ,0<μ ∧ 0<ηR ∧ (∀ i y,ηR<r i y) ∧ ∀ «λ»≥μ,∀ y : Slo,
         let E₀ := materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
           (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε') (δ := δ) (C := C) (code := code)
-          (seed := seed) (e := E) (λ₀ := λ) r hr y
-        (E₀.value,E₀.poly) ∈ materialGood D raw z m ρ sf θ d ds ε' δ C code (f := f) E.fourier y := by
+          (seed := seed) (e := E) («λ₀» := «λ») r hr y
+        (E₀.value,E₀.poly) ∈ materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) (f := f) D raw z m ρ sf θ d ds ε' δ C E.fourier y := by
   obtain ⟨η,hη,all⟩ := paid_margin b D raw z m ρ θ d ds δ C code f g sf (by omega) hf hinner href imm win
   refine ⟨η,hη,?_⟩
   intro ε' hε
@@ -331,28 +348,72 @@ theorem elect_prescribed_radii_endpoint (hn : 11≤n)
   intro r hc hr
   let vals (y : Slo) : Arr := fun i => r i y • columnCoordinates (seed.columns y.1)
   have ch : Continuous vals := continuous_pi fun i => (hc i).smul ((columnCoordinates.continuous.comp seed.smooth.continuous).comp continuous_fst)
-  let res := slowResidual D raw z sf ds (f := f) vals
+  let res : ∀ k : Marks, Old k.1 →L[ℝ] Nrm k.1 := slowResidual D raw z sf ds (f := f) vals
   have cr := slowResidual_shadow_continuous b D raw z sf ds vals ch href imm hf hflag hsite
   obtain ⟨μ,hμ,onto⟩ := large_multiple D raw z m ρ θ d ds δ C code ε' f g
     (shadow D f F) (polynomial D F t c) r₀ L margin approx res cr
   obtain ⟨ηR,hηR,lower⟩ := positiveRadii_floor r hr hc
   refine ⟨μ,ηR,hμ,hηR,lower,?_⟩
-  intro λ hλ y E₀
+  intro scale hscale y E₀
   refine ⟨scaled_rank seed y.1 (fun i => r i y) (fun i => hr i y),?_⟩
   intro ξ v
   let k : Marks := (y.1,ξ,y.2)
-  obtain ⟨Q,hQ⟩ := onto λ hλ k v
+  obtain ⟨Q,hQ⟩ := onto scale hscale k v
   refine ⟨Q,?_⟩
-  change indexedOperator D raw z sf ds m ρ θ d δ C code ε' E.fourier y.1 y.2
+  change indexedOperator (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z sf ds m ρ θ d δ C ε' E.fourier y.1 y.2
     (fun i => ((Nrm y.1).orthogonalProjectionOnto.comp (energyColumnOperator (vals y i))).toLinearMap)
-    (fun j => compressPoly D y.1 (liftPoly D y.1 (E.coefficientsAt λ y.1 y.2 j))) ξ Q=v
+    (fun j => compressPoly D y.1 (liftPoly D y.1 (E.coefficientsAt scale y.1 y.2 j))) ξ Q=v
   simp only [compress_liftPoly,indexedOperator_apply]
-  rw [E.coefficient_polynomial_original λ y.1 y.2 ξ Q]
+  rw [E.coefficient_polynomial_original scale y.1 y.2 ξ Q]
   exact hQ
+
+/-- Choose a coupling below the requested upper bound and one finite
+polynomial for the entire slow slab. After a positive radius is prescribed
+at each label, all sufficiently large multipliers give actual good endpoints. -/
+theorem choose_prescribed_radii_endpoint_with_solution (hn : 11≤n)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (full : NativeMainlineWindow (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) (upper : ℝ) (hu : 0<upper) :
+    ∃ ε∈Ioo 0 upper, ∃ κ : ℝ, 0<κ ∧
+      NativeMainlineGeometry (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+        (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε) ∧
+      (∀ k : Marks, Surjective (originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos)
+        (Nmin := Nmin) (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε k)) ∧
+      ∃ endpoint : Endp ε,
+        ∀ (r : OldLine n → Slo → ℝ) (hc : ∀ i,Continuous (r i)) (hr : ∀ i y,0<r i y),
+          ∃ μ ηR : ℝ, 0<μ ∧ 0<ηR ∧ (∀ i y,ηR<r i y) ∧ ∀ scale≥μ, ∀ y : Slo,
+            let p := materialEndpoint (b := b) (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
+              (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+              (lo := lo) (hi := hi) (f := f) (seed := seed) (e := endpoint) («λ₀» := scale) r hr y
+            (p.value,p.poly) ∈ materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+              (lo := lo) (hi := hi) (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C endpoint.fourier y := by
+  have basic := NativeMainlineWindow.basic D raw z m ρ sf θ d ds b g lo hi δ C code full
+  have held := NativeBasicRankWindow.exact_held D raw z m ρ sf θ d ds b g lo hi δ C code basic
+  obtain ⟨a,ha,elect⟩ := elect_prescribed_radii_endpoint (b := b) (D := D) (raw := raw) (z := z)
+    (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
+    (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g) hn hf hflag hsite hinner href imm held
+  have windowSource := full
+  obtain ⟨_,_,window⟩ := windowSource
+  obtain ⟨_,_,s,_,hs,_,_,_,_,_,hsolve,_⟩ := window
+  obtain ⟨ε,hε,κ,hκ,geometry,_,mixed,kernel⟩ := NativeMainlineWindow.choose_mixed_kernel_complex
+    D raw z sf ds b m ρ θ d g lo hi δ C code seed (by omega : 4≤n) hf hinner full
+    (min upper (min a s)) (lt_min hu (lt_min ha hs))
+  have hin : ε ≤ min a s := hε.2.le.trans (min_le_right _ _)
+  have smooth := (hsolve ε (by rw [abs_of_pos hε.1]; exact hin.trans (min_le_right _ _))).1
+  exact ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,mixed,kernel,smooth,geometry.1.1,
+    elect ε ⟨hε.1,hin.trans (min_le_left _ _)⟩⟩
 
 #print axioms materialGood_open
 #print axioms materialPathDomain_open
 #print axioms positiveRadii_floor
 #print axioms elect_prescribed_radii_endpoint
+#print axioms choose_prescribed_radii_endpoint_with_solution
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+

@@ -325,6 +325,66 @@ theorem elect_originalSlowCompression_root_free_neighborhood
     fun hit => excludes a ha q hit
   exact ⟨(criterion a).mpr noRoot,noRoot⟩
 
+include g in
+/-- The original mainline supplies the rank ball, the parameter at each slow
+point, and an open neighborhood on which every original angular compression
+stays onto. No neighborhood or positive-measure test set is supplied. -/
+theorem NativeMainlineWindow.fixedSlow_open_in_ball (hn : 100≤n)
+    (href : ContMDiff Iₘ 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x,Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (full : NativeMainlineWindow (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z m ρ sf θ d ds b g lo hi δ C) :
+    ∃ r : ℝ,0<r ∧
+      (∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) r,∀ i x,
+        3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range ∧
+        (1/2 : ℝ)*∑ j : Fin 4,‖accelerationColumn (seed.deformed a i x).toLinearMap j‖^2/(residualFrequency j)^2=1) ∧
+      ∃ e κ : ℝ,0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
+        NativeMainlineGeometry (I := Iₘ) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (code := code) D raw z m ρ sf θ d ds b g lo hi δ C ε κ ∧
+        ∀ (x : M) (pulse : Icc lo hi),∃ a∈Metric.ball (0 : NormalCoefficientParameters n) r,
+          ∃ U : Set (NormalCoefficientParameters n),IsOpen U ∧ a∈U ∧ U⊆Metric.ball 0 r ∧
+            ∀ p∈U,
+              (∀ ζ : Fin (n/20) → Real.Angle,Surjective (originalSlowCompression (n := n) (M := M)
+                (pos := pos) (Nmin := Nmin) (code := code) seed D raw z m ρ sf θ d ds lo hi ε δ C p (x,ζ,pulse))) ∧
+              ∀ q : AngleUnitMarks (n/20) (normalSpace (I := Iₘ) f x),
+                ¬fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+                  seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse p (angleUnitRepresentative q) := by
+  have solveWindow : ∃ a₀ : ℝ,0<a₀ ∧ ∀ ε∈Ioc 0 a₀,
+      ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε) := by
+    obtain ⟨_,_,paid⟩ := full
+    obtain ⟨_,_,a₀,_,ha₀,_,_,_,_,_,solve,_⟩ := paid
+    refine ⟨a₀,ha₀,?_⟩
+    intro ε hε
+    exact (solve ε (by rw [abs_of_pos hε.1]; exact hε.2)).1
+  obtain ⟨a₀,ha₀,solve⟩ := solveWindow
+  obtain ⟨r,hr,rankEnergy,e,κ,he,hκ,works⟩ := NativeMainlineWindow.fixedSlow_in_ball
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b g lo hi δ C hn href hinj hf full
+  refine ⟨r,hr,rankEnergy,min e a₀,κ,lt_min he ha₀,hκ,?_⟩
+  intro ε hε
+  obtain ⟨geometry,elect⟩ := works ε ⟨hε.1,hε.2.trans (min_le_left _ _)⟩
+  have smooth := solve ε ⟨hε.1,hε.2.trans (min_le_right _ _)⟩
+  refine ⟨geometry,?_⟩
+  intro x pulse
+  obtain ⟨a,ha,onto⟩ := elect x pulse
+  have criterion (p : NormalCoefficientParameters n) := originalSlowCompression_surjective_iff_no_unit_root
+    (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+    seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse hf smooth p
+  have none := (criterion a).mp onto
+  obtain ⟨U,hU,mem,excludes⟩ := normalizedRoots_concentrate (n := n) (M := M) (pos := pos)
+    (Nmin := Nmin) (code := code) seed D raw z m ρ sf θ d ds b g lo hi ε δ C x pulse κ
+    geometry.2.1 a ∅ isOpen_empty (fun q hit => (none q hit).elim)
+  refine ⟨a,ha,U∩Metric.ball 0 r,hU.inter Metric.isOpen_ball,⟨mem,ha⟩,inter_subset_right,?_⟩
+  intro p hp
+  have noRoot (q : AngleUnitMarks (n/20) (normalSpace (I := Iₘ) f x)) :
+      ¬fixedSlowRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin) (code := code)
+        seed D raw z m ρ sf θ d ds b lo hi ε δ C x pulse p (angleUnitRepresentative q) :=
+    fun hit => excludes p hp.1 q hit
+  exact ⟨(criterion p).mpr noRoot,noRoot⟩
+
+#print axioms NativeMainlineWindow.fixedSlow_open_in_ball
+
 /-- Compactness in every mark and every pair of marks turns local
 exclusion at the reference parameter into a common parameter neighborhood. -/
 theorem compact_mark_eventually {P Z : Type*} [TopologicalSpace P] [TopologicalSpace Z] [CompactSpace Z]
