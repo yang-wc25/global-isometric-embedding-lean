@@ -82,6 +82,68 @@ theorem pricedGridAmplitudeCap_spec (A : BufferedScalarAtlas ι n M) (windows : 
   have word := prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d (fun i ↦ (rates i).buffered) Q
   exact ⟨lt_min grid.1 word.1,(min_le_left _ _).trans_lt grid.2.1,min_le_left _ _,min_le_right _ _⟩
 
+/-- A single early cap pays the normalized fourth source of any actual
+velocity tables carrying the three rates from this same physical book.
+The cap also retains the original grid and unit-inverse entry conditions. -/
+theorem exists_priced_normalized_fourth_source_cap
+    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
+    (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (fraction : Pos) (N : ℕ) (target : ℝ) (htarget : 0 < target) :
+    let cost := raw.physicalAtlasPrices A windows.window windows.closed windows.inside r m
+    let d := nativeGridFeedbackDepth n r
+    let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d
+      (fun i ↦ (rates i).buffered) cost (nativeGridCountRate ι n)
+    let P := pricedGridParameters (κ := κ) (q := q) j β basis A windows r m rates raw
+    ∃ cap : ℝ, 0 < cap ∧ cap < 1 ∧
+      cap ≤ pricedGridAmplitudeCap (κ := κ) (q := q) j β basis A windows r m rates raw fraction ∧
+      ∀ h : ℝ, 0 < h → h ≤ cap →
+      ∀ (W₀ W₁ W₂ : QuarticWeight n M)
+        (p₀ : WeightCarrierTable W₀) (p₁ : WeightCarrierTable W₁) (p₂ : WeightCarrierTable W₂)
+        (k₀ : LiftedWeightCarriers p₀ Row) (k₁ : LiftedWeightCarriers p₁ Row)
+        (k₂ : LiftedWeightCarriers p₂ Row) (ob : OpenPartialHomeomorph M X)
+        (ell : Pos) (O K : Set X), IsOpen O → K ⊆ O →
+      ∀ (a₀ : Option (Fin W₀.count) → ℝ) (a₁ : Option (Fin W₁.count) → ℝ)
+        (a₂ : Option (Fin W₂.count) → ℝ),
+        FullVelocityJetTable p₀ ob N ell O K a₀ →
+        FullVelocityJetTable p₁ ob N ell O K a₁ →
+        FullVelocityJetTable p₂ ob N ell O K a₂ →
+        (book.2 0).Pays h (h^(blockExponent r+2*P.β)) (P.β+P.η) 0 (∑ l, a₀ l) →
+        (book.2 1).Pays h (h^(blockExponent r+2*P.β)) (P.β+P.η) 1 (∑ l, a₁ l) →
+        (book.2 2).Pays h (h^(blockExponent r+2*P.β)) (P.β+P.η) 2 (∑ l, a₂ l) →
+        ForcingJet N ell O K
+          (((h^blockExponent r)^(-3:ℝ)*h^(-(blockExponent r/32)))⁻¹ •
+            fun z ↦ (quarticIntegerBinary k₀ k₁ k₂ ob z 0 2).1) target := by
+  intro cost d book P
+  let fee := quarticGramSeedRate N (book.2 0) (book.2 1) (book.2 2) 2
+  let gain := blockExponent r/32-(fee.loss:ℝ)*(P.β+P.η)-6*P.β
+  have reserve : (fee.loss:ℝ)*(P.β+P.η)+6*P.β < blockExponent r/64 :=
+    nativeGridFeedbackParameters_fourth_reserve (κ := κ) (ι := ι) (q := q) (M := M)
+      j β basis r m (fun i ↦ (rates i).buffered) cost (nativeGridCountRate ι n) N
+  have positive : 0 < gain := by
+    dsimp only [gain]
+    linarith only [reserve, blockExponent_pos r]
+  let entry := fixedSourceThreshold (fee.coefficient:ℝ) gain target
+  have numeric := fixedSourceThreshold_spec fee.coefficient.property positive htarget
+  have grid := pricedGridAmplitudeCap_spec (κ := κ) (q := q) j β basis
+    A windows r m rates raw fraction
+  refine ⟨min entry (pricedGridAmplitudeCap (κ := κ) (q := q) j β basis
+    A windows r m rates raw fraction), lt_min numeric.1 grid.1,
+    (min_le_left _ _).trans_lt numeric.2.1, min_le_right _ _, ?_⟩
+  intro h hh hc W₀ W₁ W₂ p₀ p₁ p₂ k₀ k₁ k₂ ob ell O K ho hk
+    a₀ a₁ a₂ j₀ j₁ j₂ paid₀ paid₁ paid₂
+  have entryBound : h ≤ entry := hc.trans (min_le_left _ _)
+  have small : h ≤ 1 := entryBound.trans numeric.2.1.le
+  have jet := normalized_fourth_seed_fee k₀ k₁ k₂ ob N ell O K ho hk a₀ a₁ a₂
+    (book.2 0) (book.2 1) (book.2 2) (e := blockExponent r)
+    (x := blockExponent r+2*P.β) hh small (add_nonneg P.beta_pos.le P.eta_pos.le)
+    j₀ j₁ j₂ paid₀ paid₁ paid₂
+  apply jet.increase
+  change (fee.coefficient:ℝ)*h^(blockExponent r/32-(fee.loss:ℝ)*(P.β+P.η)-
+    3*((blockExponent r+2*P.β)-blockExponent r)) ≤ target
+  rw [show blockExponent r/32-(fee.loss:ℝ)*(P.β+P.η)-
+    3*((blockExponent r+2*P.β)-blockExponent r) = gain by dsimp only [gain]; ring]
+  exact numeric.2.2 h hh entryBound
+
 /-- Use the same early P in the grid spacing of an attained standard
 state. The finite cardinal truncation is chosen only after that spacing,
 without changing the early prices. -/
@@ -415,9 +477,11 @@ end Sampled
 
 #print axioms sampledPrimary_priced_grid_window
 #print axioms NativeGridSeedCosts.physicalAtlasPrices_spec
+#print axioms exists_priced_normalized_fourth_source_cap
 #print axioms pricedGridAmplitudeCap_spec
 #print axioms exists_priced_grid_spacing
 #print axioms exists_priced_material_grid_stage
 #print axioms MixedStageInput.priced_grid_return_window
 end CriticalEmbedding.Convergence
 end
+

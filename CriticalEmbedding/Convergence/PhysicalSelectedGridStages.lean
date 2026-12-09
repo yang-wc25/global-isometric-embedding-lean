@@ -486,6 +486,57 @@ theorem exists_selected_material_grid_history
     loss carry (primary 2) (fun _ ↦ readB 2 (by decide)) (fun _ ↦ readC)
   exact ⟨s,hs,t,ht,v,hv⟩
 
+/-- On the coarse observation width, the two returned stages and their original
+primary give the normalized fourth source at the third solve's purchased order.
+The three full velocity tables are read on one neighborhood of the same point. -/
+theorem MaterialGridReturn.normalized_fourth_at_coarse_width
+    (s : stageₓ 0 U U) (t : stageₓ 1 (s.output j β basis) U)
+    (hs : retₓ s) (ht : retₓ t)
+    (width : site.exponent = fine) (small : site.amplitude ≤ cap)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (primary : velₓ U 2 0) (a : ι) (z : X) (hz : z ∈ L.obs a) :
+    let B := s.output j β basis
+    let C := t.output j β basis
+    let k := fun W : Weight ↦ W.carriers (L.phase a) (L.wavelength a)
+    let w : Pos := ⟨coarseRadius,Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    let A₀ := (site.amplitude^coarse)^(-3:ℝ)*site.amplitude^(-(coarse/32))
+    let rate := quarticGramSeedRate (order 2) (book.2 0) (book.2 1) (book.2 2) 2
+    ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ (L.chart a).target ∧
+      ForcingJet (order 2) w O {z}
+        (A₀⁻¹ • fun y ↦ (quarticIntegerBinary (k U) (k B) (k C) (L.chart a) y 0 2).1)
+        ((rate.coefficient:ℝ)*site.amplitude^(coarse/64)) := by
+  intro B C k w A₀ rate
+  have readB : velₓ B 2 1 :=
+    MaterialGridReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
+      (0 : Fin 2) 2 s hs width small (by decide) (fun bad ↦ by omega) many loss
+  have readC : velₓ C 2 2 :=
+    MaterialGridReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
+      (1 : Fin 2) 2 t ht width small (by decide) (fun _ ↦ s.uses_source j β basis) many loss
+  obtain ⟨O₁,f₁,open₁,in₁,target₁,j₁,p₁⟩ := primary coarse (Or.inl rfl) a z hz
+  obtain ⟨O₂,f₂,open₂,in₂,_,j₂,p₂⟩ := readB coarse (Or.inl rfl) a z hz
+  obtain ⟨O₃,f₃,open₃,in₃,_,j₃,p₃⟩ := readC coarse (Or.inl rfl) a z hz
+  let O := (O₁ ∩ O₂) ∩ O₃
+  have opened : IsOpen O := (open₁.inter open₂).inter open₃
+  have inside : z ∈ O := ⟨⟨in₁,in₂⟩,in₃⟩
+  have sub₁ : O ⊆ O₁ := fun _ hy ↦ hy.1.1
+  have sub₂ : O ⊆ O₂ := fun _ hy ↦ hy.1.2
+  have sub₃ : O ⊆ O₃ := fun _ hy ↦ hy.2
+  have sourceWidth : L.δ = site.amplitude^fine := congrArg (fun y : ℝ ↦ site.amplitude^y) width
+  rw [sourceWidth] at p₁ p₂ p₃
+  have jet := normalized_fourth_seed_fee (e := coarse) (x := fine) (k U) (k B) (k C) (L.chart a)
+    (order 2) w O {z} opened (Set.singleton_subset_iff.2 inside) f₁ f₂ f₃
+    (book.2 0) (book.2 1) (book.2 2) site.positive site.small (add_nonneg P.beta_pos.le P.eta_pos.le)
+    (fullVelocityJetTable_restrict_domain j₁ sub₁) (fullVelocityJetTable_restrict_domain j₂ sub₂)
+    (fullVelocityJetTable_restrict_domain j₃ sub₃) p₁ p₂ p₃
+  have reserve : (rate.loss:ℝ)*τ+6*P.β < coarse/64 :=
+    nativeGridFeedbackParameters_fourth_reserve (κ := κ) (ι := ι) (q := q) (M := M)
+      j β basis r m R Q (nativeGridCountRate ι n) (order 2)
+  refine ⟨O,opened,inside,sub₁.trans target₁,jet.increase ?_⟩
+  change (rate.coefficient:ℝ)*site.amplitude^(coarse/32-(rate.loss:ℝ)*τ-3*(fine-coarse)) ≤ _
+  apply mul_le_mul_of_nonneg_left _ rate.coefficient.property
+  exact Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [reserve])
+
 
 end SelectedAssembly
 
@@ -658,6 +709,7 @@ end FiniteMenu
 #print axioms selectedGrid_physical_principal_sum
 #print axioms selectedGridInputs_of_material
 #print axioms exists_selected_material_grid_stage
+#print axioms MaterialGridReturn.normalized_fourth_at_coarse_width
 #print axioms exists_fixedMoment_selected_quartic
 end CriticalEmbedding.Convergence
 end

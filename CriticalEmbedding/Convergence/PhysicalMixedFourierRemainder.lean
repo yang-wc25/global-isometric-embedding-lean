@@ -120,6 +120,35 @@ theorem mixed_fourth_zero_read (L : Site) (A B C : Weight) (o : ι) (z u v : X) 
         -(formalTrigMean (gram A C) + formalTrigMean (gram C A) + formalTrigMean (gram B B))
       simp only [formalTrigMean, Prod.fst_neg, Prod.fst_add, Finsupp.neg_apply, Finsupp.add_apply]
 
+/-- On an overlap of two observation charts the two fourth zero forms
+are related by pullback in both tangent slots. All three weights use the
+same global material phases and wavelengths. -/
+theorem mixed_fourth_zero_chart_transition (site : Site) (phase : κ → M → ℝ)
+    (wave : κ → ℝ) (A B C : Weight) (a b : ι) (z : X) (hz : z ∈ (site.chart a).target)
+    (hit : (site.chart a).symm z ∈ (site.chart b).source) :
+    let L := site.withMaterialPhases phase wave
+    let form (o : ι) (y : X) :=
+      let k := fun T : Weight ↦ T.carriers (L.phase o) (L.wavelength o)
+      (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) y 0 2).1
+    let R := (L.chart b : M → X) ∘ ((L.chart a).symm : X → M)
+    form a z = (form b (R z)).bilinearComp (fderiv ℝ R z) (fderiv ℝ R z) := by
+  intro L form R
+  have read (o : ι) (y u v : X) : form o y u v = (L.forcing A B C 2 o u v y).1 0 :=
+    (quarticIntegerBinary_apply (A.carriers (L.phase o) (L.wavelength o))
+      (B.carriers (L.phase o) (L.wavelength o)) (C.carriers (L.phase o) (L.wavelength o))
+      (L.chart o) y u v 0 2).1
+  apply ContinuousLinearMap.ext
+  intro u
+  apply ContinuousLinearMap.ext
+  intro v
+  change form a z u v = form b (R z) (fderiv ℝ R z u) (fderiv ℝ R z v)
+  have tables := L.forcing_chart_transition A B C 2 a b z u v hz hit
+    (A.materialAgreement_of_pullback site phase wave hz hit)
+    (fun _ ↦ B.materialAgreement_of_pullback site phase wave hz hit)
+    (fun _ ↦ C.materialAgreement_of_pullback site phase wave hz hit)
+  exact (read a z u v).trans ((congrArg (fun f : (Row →₀ ℝ) × (Row →₀ ℝ) ↦ f.1 0) tables).trans
+    (read b (R z) (fderiv ℝ R z u) (fderiv ℝ R z v)).symm)
+
 section FourthMeanJets
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
@@ -447,4 +476,3 @@ end MixedFourierCells
 
 end CriticalEmbedding.Convergence
 end
-
