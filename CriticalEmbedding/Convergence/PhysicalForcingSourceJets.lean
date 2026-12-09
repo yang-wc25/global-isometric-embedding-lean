@@ -1,6 +1,7 @@
 import CriticalEmbedding.Convergence.PhysicalMixedWeightAssembly
 import CriticalEmbedding.Convergence.PhysicalCarrierGeometry
 import CriticalEmbedding.Convergence.PhysicalQuarticFeedbackOrders
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 
 /-! Full stress-dual inputs of the three nonlinear weight solves. The
 price is accumulated over the actual velocity slots, including means.
@@ -1015,6 +1016,35 @@ theorem integerReturnInput_tested_source_jets {S : Type*} [NormedAddCommGroup S]
       charged.change_width le_rfl Subset.rfl Subset.rfl
     exact fun j hj x hx ↦ moved.budget.2.2 j hj x (body (supported hx))
 
+/-- The Schwartz function of the actual affine read of a smooth compact source.
+The read is pointwise, including outside the rescaled support. -/
+def rescaledSchwartzOfCompactSource (source : X → ℂ) (smooth : ContDiff ℝ ∞ source)
+    (compact : HasCompactSupport source) (c : X) (d : Pos) :
+    {f : SchwartzMap X ℂ // ∀ y, f y = source (c+(d:ℝ) • y)} := by
+  let affine : X ≃ₜ X :=
+    (Homeomorph.smulOfNeZero (d:ℝ) d.property.ne').trans (Homeomorph.addLeft c)
+  have comp : HasCompactSupport (fun y : X ↦ source (c+(d:ℝ) • y)) :=
+    compact.comp_homeomorph affine
+  have reg : ContDiff ℝ ∞ (fun y : X ↦ source (c+(d:ℝ) • y)) :=
+    smooth.comp (contDiff_const.add (contDiff_id.const_smul (d:ℝ)))
+  exact ⟨comp.toSchwartzMap reg,fun _ ↦ rfl⟩
+
+/-- Construct the oscillator source from the two paid physical rows and their
+actual compact outer body, with no independent rescaled function to select. -/
+def integerReturnInput_rescaledSchwartz {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    {Ω Z K : Set X} (opened : IsOpen Ω) (inside : Z ⊆ Ω) (compact : IsCompact K) (body : K ⊆ Z)
+    {ell : Pos} {N : ℕ} {u : ℝ} (hu : 0 ≤ u) {T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)}
+    (paid : IntegerReturnInput Ω Z K ell N u T)
+    {p q : X → S} (R I : ℝ →L[ℝ] ℂ) {P Q : ℝ}
+    (jp : ForcingJet N ell Ω Z p P) (jq : ForcingJet N ell Ω Z q Q) (c : X) (d : Pos) :
+    {f : SchwartzMap X ℂ // ∀ y, f y = integerReturnTestedSource Ω T p q R I (c+(d:ℝ) • y)} := by
+  let source := integerReturnTestedSource Ω T p q R I
+  have receipt := integerReturnInput_tested_source_jets Ω Z K opened inside compact.isClosed body
+    ell d N u hu T paid p q R I P Q jp jq
+  have supported : HasCompactSupport source :=
+    compact.of_isClosed_subset (isClosed_tsupport _) receipt.2.1
+  exact rescaledSchwartzOfCompactSource source receipt.1 supported c d
+
 /-- The zero coefficient of an ordered Gram on its original left and right slots. -/
 private theorem gramMean_slots {A B : QuarticWeight n M} {pa : WeightCarrierTable A}
     {pb : WeightCarrierTable B} (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
@@ -1101,6 +1131,7 @@ theorem quarticFourth_zero_mode_jet {A B C : QuarticWeight n M} {pa : WeightCarr
 
 #print axioms exists_mixedWord_feedback_forcing_envelopes
 #print axioms integerReturnInput_tested_source_jets
+#print axioms integerReturnInput_rescaledSchwartz
 #print axioms exists_mixedWord_forcingEnvelope_prices
 #print axioms fullVelocityJetTable_earlier_stage
 #print axioms forcingResonancePrice_le_count

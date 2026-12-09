@@ -317,6 +317,24 @@ structure CommonGridPrimitiveStages where
   third : ∀ (s : stage₃ 0 U U) (t : stage₃ 1 (s.output j β u) U), receipt₃ s → receipt₃ t →
     Nonempty (raw₃ (s.output j β u) (t.output j β u) 2)
 
+/-- The middle solve supplies its selected words. The final material
+solver sees the realized cubic mean and the unit jets of the same global
+fourth source that it reads in its normal sampling charts. -/
+structure CommonGridFourthSourceStages where
+  first : raw₃ U U 0
+  secondWords : ∀ s : stage₃ 0 U U, receipt₃ s → SelectedMaterialGridWords
+    j β u site phase wave r m raw cost o b box U cover (s.output j β u) U 1
+  third : ∀ (s : stage₃ 0 U U) (t : stage₃ 1 (s.output j β u) U),
+    receipt₃ s → receipt₃ t → (t.output j β u).weight.mean = 0 →
+    let T := mixedFourthZeroTensor L₃ U (s.output j β u) (t.output j β u)
+    let A₀ := (site.amplitude^(blockExponent r))^(-3:ℝ)*site.amplitude^(-(blockExponent r/32))
+    let w : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    (∀ a z, z ∈ (L₃).obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ ((L₃).chart a).target ∧
+      ForcingJet (quarticFeedbackSourceOrder m d₃ 2) w O {z} (A₀⁻¹ • chartTensorField ((L₃).chart a) T.val) 1) →
+    (∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+      ContDiffOn ℝ ∞ (A₀⁻¹ • chartTensorField ob T.val) ob.target) →
+    Nonempty (raw₃ (s.output j β u) (t.output j β u) 2)
+
 end ThreeWeights
 
 section FixedMenu
@@ -353,10 +371,58 @@ variable (primary : SampledPrimaryCosts cellsₘ rule.indexMass id marksₘ wₘ
 local notation "chosenₘ" => (primary.components cellsₘ rule.indexMass id marksₘ wₘ).selected
 local notation "coverₘ" => fixedGaussianMaterial_primaryCover site materialₘ rule other oldWave primary
 
-/-- Move from a reached standard state to the actual fixed-rule
-quartic. The same late mesh and the same finite box support every
-successive source in the conclusion. The position at weight one is
-precisely the original positive-rule quadrature. -/
+/-- On the reached mesh the cubic stage needs only its selected words.
+The fourth material solver receives the normalized tensor at unit price,
+and the quartic packet retains the cubic stage's zero mean. -/
+theorem PhysicalIterationStandard.exists_common_material_quartic_with_unit_fourth_source
+    (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
+    (same : site.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
+    (cap : site.amplitude ≤ tₘ) (width : site.exponent = blockExponent r+2*(Pₘ).β)
+    (carried : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (x : Fin N → ℝ) (radius : ∀ t, (spatial (rule.node t):ℝ) = Real.sqrt (site.amplitude^(x t)))
+    (bands : ∀ t, x t = blockExponent r ∨ x t = blockExponent r+2*(Pₘ).β)
+    (membership : ∀ t, coordinate (rule.node t) ∈ menu.parameters)
+    (sizes : ∀ t, (spatial (rule.node t):ℝ) ∈ menu.kernelWidth)
+    (factors : ∀ t, |factor (rule.node t)| ≤ 1) (frequency : ∀ t, ‖ξ (rule.node t)‖ ≤ freq)
+    (block : TransferBlock) :
+    let total := earlyMixedTotals (κ := Key) (q := q) j β u site.atlas winₘ m dₘ buffered cₘ N K₀ E₀
+    (4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice) →
+    ∃ b : Pos, (b:ℝ) = physicalGridSpacing site.amplitude p.width (B r).ε (Pₘ).detLoss fₘ ∧
+      ∀ o : ι → X, ∃ box : Finset (Fin n → ℤ), ∃ stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+        gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box,
+      (∀ z, ((physicalGridPartition site.atlas site.center site.scale o b box stencil).fintsupport z).card ≤ Fintype.card ι*2^n) ∧
+      (∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) Lₘ o b box j β u (inverse i) (kernel i)
+        (quarticFeedbackSourceOrder m dₘ i) (site.amplitude^(Pₘ).detLoss) ((rawₘ).det i) stencil) ∧
+      (CommonGridFourthSourceStages (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ →
+        ∃ pack : QuarticPacketFamily n M, pack.field 0 = (rule.weightField (FixedGaussianMaterial.family materialₘ) wₘ).field ∧
+          pack.mean 2 = 0 ∧ ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
+            (Real.sqrt site.amplitude) (Lₘ).σ site.amplitude (Lₘ).δ)) := by
+  intro total budget
+  have bound := commonMaterialGridCap_spec (κ := Key) (q := q) j β u inverse kernel rawₘ site.atlas winₘ r m
+  have fourth := commonMaterialGridCap_fourth_price (κ := Key) (q := q)
+    j β u inverse kernel rawₘ site.atlas winₘ r m site.positive cap
+  obtain ⟨b,equal,small,fit,chooseBox⟩ := std.exists_common_material_grid j β u inverse kernel rawₘ Lₘ m same exp cap
+  refine ⟨b,equal,?_⟩
+  intro o
+  obtain ⟨box,stencil,purchase⟩ := chooseBox o
+  refine ⟨box,stencil,(physicalGridPartition_spec site.atlas site.center site.scale o b box stencil).2.2.1,purchase,?_⟩
+  intro D
+  have build (V Z : MixedPhysicalWeight Key n M) (i : Fin 3)
+      (M₀ : CommonGridMaterialData (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ V Z i) :=
+    CommonGridMaterialData.install j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ V Z i M₀ stencil (purchase i)
+  refine PrimaryChirpedMenu.exists_selected_quartic_with_zero_cubic_mean (q := q)
+    (j := j) (β := β) (basis := u) (r := r) (m := m) (rawRates := raw)
+    (o := o) (b := b) (box := box) (menu := menu) (base := site) (origin := origin) (center := center) (ξ := ξ)
+    (spatial := spatial) (target := target) (windows := windows) (coordinate := coordinate) (factor := factor)
+    (rule := rule) (other := other) (oldWave := oldWave) (freq₀ := freq) (rawFee := cost) (prim := primary)
+    stencil small fit width (cap.trans bound.2.2.2) carried x radius bands membership sizes factors frequency
+    (build _ _ _ D.first) D.secondWords (fun s t hs ht zero priced regular ↦ ?_) block budget
+  refine (D.third s t hs ht zero (fun a z hz ↦ ?_) regular).map (build _ _ _)
+  obtain ⟨O,opened,hit,targetO,jet⟩ := priced a z hz
+  exact ⟨O,opened,hit,targetO,jet.increase fourth⟩
+
+/-- Realize the original three full material suppliers on the same
+purchased mesh and finite stencil. -/
 theorem PhysicalIterationStandard.exists_common_material_quartic
     (std : PhysicalIterationStandard site.atlas site.center site.scale site.smallScale B metric Fstar σ r p)
     (same : site.amplitude = p.amplitude) (exp : (B r).ε = blockExponent r/2048)
@@ -379,23 +445,23 @@ theorem PhysicalIterationStandard.exists_common_material_quartic
           ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
             (Real.sqrt site.amplitude) (Lₘ).σ site.amplitude (Lₘ).δ)) := by
   intro total budget
-  have bound := commonMaterialGridCap_spec (κ := Key) (q := q) j β u inverse kernel rawₘ site.atlas winₘ r m
-  obtain ⟨b,equal,small,fit,chooseBox⟩ := std.exists_common_material_grid j β u inverse kernel rawₘ Lₘ m same exp cap
+  obtain ⟨b,equal,chooseBox⟩ :=
+    PhysicalIterationStandard.exists_common_material_quartic_with_unit_fourth_source (q := q)
+      (j := j) (β := β) (u := u) (inverse := inverse) (kernel := kernel) (cost := cost)
+      (m := m) (menu := menu) (site := site) (origin := origin) (center := center) (ξ := ξ)
+      (spatial := spatial) (target := target) (windows := windows) (coordinate := coordinate)
+      (factor := factor) (rule := rule) (other := other) (oldWave := oldWave) (freq := freq) (primary := primary)
+      std same exp cap width carried x radius bands membership sizes factors frequency block budget
   refine ⟨b,equal,?_⟩
   intro o
-  obtain ⟨box,stencil,purchase⟩ := chooseBox o
-  refine ⟨box,stencil,(physicalGridPartition_spec site.atlas site.center site.scale o b box stencil).2.2.1,?_⟩
+  obtain ⟨box,stencil,count,purchase,assemble⟩ := chooseBox o
+  refine ⟨box,stencil,count,?_⟩
   intro D
-  have build (V Z : MixedPhysicalWeight Key n M) (i : Fin 3)
-      (M₀ : CommonGridMaterialData (q := q) j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ V Z i) :=
-    CommonGridMaterialData.install j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ V Z i M₀ stencil (purchase i)
-  exact PrimaryChirpedMenu.exists_selected_quartic (j := j) (β := β) (basis := u) (r := r) (m := m) (rawRates := raw)
-    (o := o) (b := b) (box := box) (menu := menu) (base := site) (origin := origin) (center := center) (ξ := ξ)
-    (spatial := spatial) (target := target) (windows := windows) (coordinate := coordinate) (factor := factor)
-    (rule := rule) (other := other) (oldWave := oldWave) (freq₀ := freq) (rawFee := cost) (prim := primary)
-    stencil small fit width (cap.trans bound.2.2.2) carried x radius bands membership sizes factors frequency
-    (build _ _ _ D.first) (fun s hs ↦ (D.second s hs).map (build _ _ _))
-    (fun s t hs ht ↦ (D.third s t hs ht).map (build _ _ _)) block budget
+  obtain ⟨pack,first,_,prices⟩ := assemble ⟨D.first,fun s hs ↦
+    (CommonGridMaterialData.install j β u inverse kernel rawₘ site φₘ λₘ r m o b box chosenₘ coverₘ
+      (s.output j β u) chosenₘ 1 (D.second s hs).some stencil (purchase 1)).word,
+    fun s t hs ht _ _ _ ↦ D.third s t hs ht⟩
+  exact ⟨pack,first,prices⟩
 
 end FixedMenu
 
@@ -405,6 +471,7 @@ end FixedMenu
 #print axioms PhysicalIterationStandard.exists_common_material_grid
 #print axioms CommonGridMaterialData.install
 #print axioms CommonGridMaterialData.exists_stage_preserving_exponent
+#print axioms PhysicalIterationStandard.exists_common_material_quartic_with_unit_fourth_source
 #print axioms PhysicalIterationStandard.exists_common_material_quartic
 end CriticalEmbedding.Convergence
 end
