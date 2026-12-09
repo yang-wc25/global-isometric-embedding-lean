@@ -925,6 +925,94 @@ theorem integerReturnInput_zero_or_positive {S : Type*} [NormedAddCommGroup S] [
       norm_le_zero_iff.mp (lower.2.trans (le_of_not_gt positive))⟩
   · exact paid.2.2.1 y hy hit
 
+/-- The zero coefficient of an ordered Gram on its original left and right slots. -/
+private theorem gramMean_slots {A B : QuarticWeight n M} {pa : WeightCarrierTable A}
+    {pb : WeightCarrierTable B} (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
+    (ob : OpenPartialHomeomorph M X) (z u v : X) :
+    formalTrigMean (physicalGramCoefficients ka kb ob z u v) =
+      ∑ i, ∑ j,
+        let L := realVelocityCoefficients pa ob z u i
+        let R := realVelocityCoefficients pb ob z v j
+        (if ka.slotLabel i = kb.slotLabel j then (inner ℝ L.1 R.1 + inner ℝ L.2 R.2)/2 else 0) +
+        (if ka.slotLabel i + kb.slotLabel j = 0 then (inner ℝ L.1 R.1 - inner ℝ L.2 R.2)/2 else 0) := by
+  classical
+  rw [physicalGramCoefficients_mean]
+  simp [Fintype.sum_sum_type, jointVelocityLabels, jointLeftVelocity, jointRightVelocity]
+
+/-- Changing the third mean preserves the real fourth zero coefficient.
+The primary mean has zero velocity and every primary mode has a nonzero label. -/
+theorem quarticFourth_zero_mean_independent {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
+    (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
+    (ob : OpenPartialHomeomorph M X) (he : ob ∈ maximalAtlas IM ∞ M) (z : X) (hz : z ∈ ob.target)
+    (primaryMean : A.mean = 0) (nonzero : ∀ i, ka.label i ≠ 0)
+    (mean : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ mean) :
+    let C' : QuarticWeight n M := {C with mean := mean, meanSmooth := smooth}
+    let pc' : WeightCarrierTable C' := ⟨pc.phase,pc.unit⟩
+    let kc' : LiftedWeightCarriers pc' Label := ⟨kc.label,kc.angle,kc.reads⟩
+    (quarticIntegerBinary ka kb kc ob z 0 2).1 = (quarticIntegerBinary ka kb kc' ob z 0 2).1 := by
+  classical
+  intro C' pc' kc'
+  have primaryZero (t : X) : realVelocityCoefficients pa ob z t none = (0,0) := by
+    have deriv := fderiv_chart_repr_apply (0 : M → Y) ob he hz
+      (mdifferentiableAt_const : MDifferentiableAt IM 𝓘(ℝ,Y) (0 : M → Y) (ob.symm z)) t
+    change fderiv ℝ (fun _ : X ↦ (0 : Y)) z t = weightChartVelocity ob (0 : M → Y) z t at deriv
+    have vanishes : weightChartVelocity ob (0 : M → Y) z t = 0 := by
+      simpa only [fderiv_const,ContinuousLinearMap.zero_apply] using deriv.symm
+    apply Prod.ext <;> ext k <;>
+      simp [realVelocityCoefficients,weightFourierVelocity,weightPhaseSlot,weightRealSlot,weightImagSlot,
+        primaryMean,vanishes,demodulatedVelocity]
+  apply ContinuousLinearMap.ext
+  intro u
+  apply ContinuousLinearMap.ext
+  intro v
+  let gAC := physicalGramCoefficients ka kc ob z u v
+  let gCA := physicalGramCoefficients kc ka ob z u v
+  let gAC' := physicalGramCoefficients ka kc' ob z u v
+  let gCA' := physicalGramCoefficients kc' ka ob z u v
+  have fromZero (i : Fin A.count) : (0 : Label) ≠ ka.label i := (nonzero i).symm
+  have cross : formalTrigMean gAC = formalTrigMean gAC' ∧ formalTrigMean gCA = formalTrigMean gCA' := by
+    dsimp only [gAC,gCA,gAC',gCA']
+    constructor <;> rw [gramMean_slots,gramMean_slots] <;>
+      apply Finset.sum_congr rfl <;> intro i _ <;> apply Finset.sum_congr rfl <;> intro j _ <;>
+      cases i <;> cases j <;> first | rfl | simp [LiftedWeightCarriers.slotLabel,primaryZero,nonzero,fromZero]
+  rw [(quarticIntegerBinary_apply ka kb kc ob z u v 0 2).1,
+    (quarticIntegerBinary_apply ka kb kc' ob z u v 0 2).1]
+  let gBB := physicalGramCoefficients kb kb ob z u v
+  change (-(gAC+gCA+gBB)).1 0 = (-(gAC'+gCA'+gBB)).1 0
+  simp only [Prod.fst_neg,Prod.fst_add,Finsupp.neg_apply,Finsupp.add_apply]
+  change -(formalTrigMean gAC + formalTrigMean gCA + formalTrigMean gBB) =
+    -(formalTrigMean gAC' + formalTrigMean gCA' + formalTrigMean gBB)
+  rw [cross.1,cross.2]
+
+/-- The original fourth source with the third velocity priced on the installed modes alone. -/
+theorem quarticFourth_zero_mode_jet {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
+    (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
+    (ob : OpenPartialHomeomorph M X) (he : ob ∈ maximalAtlas IM ∞ M) (N : ℕ) (ell : Pos)
+    (U Z : Set X) (ho : IsOpen U) (hz : Z ⊆ U) (inside : U ⊆ ob.target)
+    (primaryMean : A.mean = 0) (nonzero : ∀ i, ka.label i ≠ 0)
+    (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Fin C.count → ℝ)
+    (first : FullVelocityJetTable pa ob N ell U Z a) (second : FullVelocityJetTable pb ob N ell U Z b)
+    (modes : ∀ i, ForcingJet N ell U Z (fun z ↦ (fullIntegerVelocityOperators pc ob z (some i)).1) (c i) ∧
+      ForcingJet N ell U Z (fun z ↦ (fullIntegerVelocityOperators pc ob z (some i)).2) (c i)) :
+    ForcingJet N ell U Z (fun z ↦ (quarticIntegerBinary ka kb kc ob z 0 2).1)
+      (quarticSourcePrice ka kb kc N a b (Option.elim' 0 c) 0 2) := by
+  let C' : QuarticWeight n M := {C with mean := 0, meanSmooth := contMDiff_const}
+  let pc' : WeightCarrierTable C' := ⟨pc.phase,pc.unit⟩
+  let kc' : LiftedWeightCarriers pc' Label := ⟨kc.label,kc.angle,kc.reads⟩
+  have paid : FullVelocityJetTable pc' ob N ell U Z (Option.elim' 0 c) := by
+    refine fullVelocityJetTable_of_slots pc' ob N ell U Z 0 c ?_ (fun i ↦ modes i)
+    apply fullIntegerVelocityOperators_mean pc' ob he N ell U Z ho hz inside 0 le_rfl
+    intro k _ z _
+    change (ell:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (fun _ : X ↦ (0 : Y)) z‖ ≤ 0
+    rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0 : Y),Pi.zero_apply,norm_zero,mul_zero]
+  apply ForcingJet.congr ho hz
+    (quarticIntegerBinary_jet ka kb kc' ob N ell U Z ho hz a b (Option.elim' 0 c) 0 2
+      first (fun _ ↦ second) (fun _ ↦ paid)).1
+  intro z h
+  exact quarticFourth_zero_mean_independent ka kb kc ob he z (inside h) primaryMean nonzero 0 contMDiff_const
+
 #print axioms exists_mixedWord_feedback_forcing_envelopes
 #print axioms exists_mixedWord_forcingEnvelope_prices
 #print axioms fullVelocityJetTable_earlier_stage

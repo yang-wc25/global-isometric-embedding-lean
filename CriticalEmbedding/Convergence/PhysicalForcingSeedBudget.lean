@@ -162,6 +162,39 @@ theorem quarticSourcePrice_pays {A B C : QuarticWeight n M} {pa : WeightCarrierT
       (integerGramSourcePrice_pays kc ka N m c a c'.1 ua.1 hh hδ c'.2 ua.2)).add hh small hδ hτ
       (integerGramSourcePrice_pays kb kb N m b b b'.1 b'.1 hh hδ b'.2 b'.2)
 
+private theorem normalize_fourth_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {N : ℕ} {ell : {s : ℝ // 0 < s}} {U Z : Set X}
+    {f : X → V} {price : ℝ} (fee : ForcingSeedRate) {h e x τ : ℝ}
+    (hh : 0 < h) (ho : IsOpen U) (hz : Z ⊆ U) (jet : ForcingJet N ell U Z f price)
+    (paid : price ≤ fee.value h (h^x) τ 2) :
+    let A₀ := (h^e)^(-3:ℝ)*h^(-(e/32))
+    ForcingJet N ell U Z (A₀⁻¹ • f)
+      ((fee.coefficient:ℝ)*h^(e/32-(fee.loss:ℝ)*τ-3*(x-e))) := by
+  intro A₀
+  have amp : A₀ = h^(e*(-3:ℝ)+(-(e/32))) := by
+    change (h^e)^(-3:ℝ)*h^(-(e/32)) = _
+    rw [← Real.rpow_mul hh.le, ← Real.rpow_add hh]
+  have ampPos : 0 < A₀ := by
+    rw [amp]
+    exact Real.rpow_pos_of_pos hh _
+  have inverse : A₀⁻¹ = h^(-(e*(-3:ℝ)+(-(e/32)))) :=
+    (congrArg Inv.inv amp).trans (Real.rpow_neg hh.le _).symm
+  have width : (h^x)^(-3*(2:ℝ)/2) = h^(x*(-3:ℝ)) := by
+    rw [show (-3*(2:ℝ)/2) = -3 by norm_num, ← Real.rpow_mul hh.le]
+  apply (ForcingJet.scale ho hz A₀⁻¹ jet).increase
+  rw [abs_of_pos (inv_pos.mpr ampPos)]
+  apply (mul_le_mul_of_nonneg_left paid (inv_nonneg.mpr ampPos.le)).trans_eq
+  change A₀⁻¹*((fee.coefficient:ℝ)*h^(-(fee.loss:ℝ)*τ)*(h^x)^(-3*(2:ℝ)/2)) = _
+  calc
+    _ = (fee.coefficient:ℝ) *
+          ((h^(-(e*(-3:ℝ)+(-(e/32)))) * h^(-(fee.loss:ℝ)*τ)) * h^(x*(-3:ℝ))) := by
+          rw [inverse,width]
+          ring
+    _ = _ := by
+      rw [← Real.rpow_add hh, ← Real.rpow_add hh]
+      apply congrArg (fun t : ℝ ↦ (fee.coefficient:ℝ)*h^t)
+      ring
+
 /-- The normalized fourth-order zero Fourier coefficient of the original
 three velocity tables. The real component includes the negative of the
 two ordered first–third Grams and the second self-Gram. -/
@@ -188,29 +221,56 @@ theorem normalized_fourth_seed_fee
     (quarticSourcePrice_pays ka kb kc N 2 0 a b c hh h1 (Real.rpow_pos_of_pos hh x) hτ
       ⟨fun l ↦ (ja l).1.budget.2.1,ma⟩ (fun _ ↦ ⟨fun l ↦ (jb l).1.budget.2.1,mb⟩)
       (fun _ ↦ ⟨fun l ↦ (jc l).1.budget.2.1,mc⟩)).bound
-  have amp : A₀ = h^(e*(-3:ℝ)+(-(e/32))) := by
-    change (h^e)^(-3:ℝ)*h^(-(e/32)) = _
-    rw [← Real.rpow_mul hh.le, ← Real.rpow_add hh]
-  have ampPos : 0 < A₀ := by
-    rw [amp]
-    exact Real.rpow_pos_of_pos hh _
-  have inverse : A₀⁻¹ = h^(-(e*(-3:ℝ)+(-(e/32)))) :=
-    (congrArg Inv.inv amp).trans (Real.rpow_neg hh.le _).symm
-  have width : (h^x)^(-3*(2:ℝ)/2) = h^(x*(-3:ℝ)) := by
-    rw [show (-3*(2:ℝ)/2) = -3 by norm_num, ← Real.rpow_mul hh.le]
-  apply (ForcingJet.scale ho hz A₀⁻¹ jet).increase
-  rw [abs_of_pos (inv_pos.mpr ampPos)]
-  apply (mul_le_mul_of_nonneg_left paid (inv_nonneg.mpr ampPos.le)).trans_eq
-  change A₀⁻¹*((fee.coefficient:ℝ)*h^(-(fee.loss:ℝ)*τ)*(h^x)^(-3*(2:ℝ)/2)) = _
-  calc
-    _ = (fee.coefficient:ℝ) *
-          ((h^(-(e*(-3:ℝ)+(-(e/32)))) * h^(-(fee.loss:ℝ)*τ)) * h^(x*(-3:ℝ))) := by
-          rw [inverse,width]
-          ring
-    _ = _ := by
-      rw [← Real.rpow_add hh, ← Real.rpow_add hh]
-      apply congrArg (fun t : ℝ ↦ (fee.coefficient:ℝ)*h^t)
-      ring
+  exact normalize_fourth_jet (e := e) fee hh ho hz jet paid
+
+section PrimaryFourth
+variable {ι : Type*} [Fintype ι] (L : MixedPhysicalSite κ ι n M)
+  (A B C : MixedPhysicalWeight κ n M) (o : ι)
+local notation "primaryLift" => A.carriers (L.phase o) (L.wavelength o)
+local notation "secondLift" => B.carriers (L.phase o) (L.wavelength o)
+local notation "thirdLift" => C.carriers (L.phase o) (L.wavelength o)
+local notation "velocityTable" W => WeightCarrierTable.integer
+  (MixedPhysicalWeight.weight W) (MixedPhysicalWeight.label W) (L.phase o) (L.wavelength o)
+
+/-- On the actual primary cover, the third weight pays only its installed
+modes in the normalized fourth zero row. The second mean retains its full cost. -/
+theorem normalized_fourth_seed_fee_of_modes (cover : MixedPrimaryCover L A)
+    (N : ℕ) (ell : {s : ℝ // 0 < s}) (U Z : Set X) (ho : IsOpen U) (hz : Z ⊆ U) (inside : U ⊆ (L.chart o).target)
+    (primaryMean : A.weight.mean = 0)
+    (a : Option (Fin A.weight.count) → ℝ) (b : Option (Fin B.weight.count) → ℝ) (c : Fin C.weight.count → ℝ)
+    (P₁ P₂ P₃ : ForcingSeedRate) {h e x τ : ℝ} (hh : 0 < h) (h1 : h ≤ 1) (hτ : 0 ≤ τ)
+    (ja : FullVelocityJetTable (velocityTable A) (L.chart o) N ell U Z a) (jb : FullVelocityJetTable (velocityTable B) (L.chart o) N ell U Z b)
+    (modes : ∀ i, ForcingJet N ell U Z (fun z ↦ (fullIntegerVelocityOperators (velocityTable C) (L.chart o) z (some i)).1) (c i) ∧
+      ForcingJet N ell U Z (fun z ↦ (fullIntegerVelocityOperators (velocityTable C) (L.chart o) z (some i)).2) (c i))
+    (ma : P₁.Pays h (h^x) τ 0 (∑ l,a l)) (mb : P₂.Pays h (h^x) τ 1 (∑ l,b l))
+    (mc : P₃.Pays h (h^x) τ 2 (∑ l,c l)) :
+    let fee := quarticGramSeedRate N P₁ P₂ P₃ 2
+    let A₀ := (h^e)^(-3:ℝ)*h^(-(e/32))
+    ForcingJet N ell U Z (A₀⁻¹ • fun z ↦ (quarticIntegerBinary primaryLift secondLift thirdLift (L.chart o) z 0 2).1)
+      ((fee.coefficient:ℝ)*h^(e/32-(fee.loss:ℝ)*τ-3*(x-e))) := by
+  intro fee A₀
+  let costs := Option.elim' (0:ℝ) c
+  have nonneg (i) : 0 ≤ costs i := by
+    cases i with
+    | none => exact le_rfl
+    | some i => exact (modes i).1.budget.2.1
+  have mass : P₃.Pays h (h^x) τ 2 (∑ l,costs l) := by
+    simpa only [Fintype.sum_option,costs,Option.elim',zero_add,add_zero] using mc
+  have nonzero (i : Fin A.weight.count) : A.label i ≠ 0 := by
+    intro zero
+    have read := DFunLike.congr_fun zero (cover.primary i)
+    rcases cover.label i with plus | minus
+    · simpa only [plus,Finsupp.single_eq_same,Finsupp.zero_apply,one_ne_zero] using read
+    · simpa [minus] using read
+  have he := nativeChart_mem_maximalAtlas (L.atlas.smoothChart o) (L.center o) L.scale
+  have jet := quarticFourth_zero_mode_jet primaryLift secondLift thirdLift (L.chart o) he N ell U Z ho hz inside
+    primaryMean nonzero a b c ja jb modes
+  have paid := quarticSourcePrice_pays primaryLift secondLift thirdLift N 2 0 a b costs hh h1 (Real.rpow_pos_of_pos hh x) hτ
+    ⟨fun i ↦ (ja i).1.budget.2.1,ma⟩ (fun _ ↦ ⟨fun i ↦ (jb i).1.budget.2.1,mb⟩)
+    (fun _ ↦ ⟨nonneg,mass⟩)
+  exact normalize_fourth_jet (e := e) fee hh ho hz jet paid.bound
+
+end PrimaryFourth
 
 /-- Rates of the two-chart tensor reader, the cutoff product, both signs
 of the selected character and each actual ordered lower-weight Gram. -/
