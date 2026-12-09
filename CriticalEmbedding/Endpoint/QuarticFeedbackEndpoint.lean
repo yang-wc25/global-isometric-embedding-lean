@@ -101,6 +101,103 @@ theorem observed_quartic_feedback_passes {A : BufferedScalarAtlas ι n M} {B : P
 terminal strength, histories, backward ratios and first amplitude. The
 performed source, smooth terminal map and priced continuation all refer
 to the installation at this common order and its original amplitude. -/
+theorem exists_full_quartic_feedback_endpoint_with_slope_jets (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) (D : Type w) :
+    ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
+      ∀ {aDim : ℕ} (projection : V →L[ℝ] E aDim) {cb db : ℝ}, 0 < cb → 0 < db →
+      ∃ radius : ℝ, 0 < radius ∧ (‖projection‖*price)*radius < cb/2 ∧
+        2*((‖projection‖*price)*radius) < db/2 ∧
+      ∃ depth : ℕ → ℕ, (∀ r, 4 < ((depth r+1 : ℕ) : ℝ)*physicalFeedbackMargin r ∧
+        3 ≤ physicalFeedbackGain r*((depth r+1 : ℕ) : ℝ)) ∧
+      ∀ (pieces : ℕ → Finset D) (loss : ℕ → Fin 3 → ℕ → D → ℝ),
+      ∃ P : (r : ℕ) → PhysicalFeedbackParameters n r,
+      ∀ (K fee : ℕ → Fin 4 → ℝ≥0), ∃ B : PhysicalTransferBlocks A,
+        QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
+          (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r))
+          (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+        (∀ r i d, d ∈ pieces r → loss r i (quarticFeedbackSourceOrder (B.block (r+1)).grade (depth r) i) d*
+          ((P r).β+(P r).η) ≤ 1/160) ∧
+        (∀ r, CorrectionSourceObservation A (B.block r) (allQuarticOrders B depth r)) ∧
+        (∀ r (i : Fin 3), CorrectionSourceObservation A (B.block r)
+          (quarticFeedbackSourceOrder (B.block (r+1)).grade (depth r) i) ∧
+          ∀ q : Fin (depth r+1), CorrectionSourceObservation A (B.block r)
+            (integerReturnGrade (quarticFeedbackBase (B.block (r+1)).grade (depth r) i) (depth r) q+1)) ∧
+        ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ radius → ∃ firstCap : ℝ, 0 < firstCap ∧
+        ∀ (request : ℕ → ℝ) (requestPos : ∀ r, 0 < request r),
+        let initial := weightInitialAllowance request firstCap
+        ∃ positive : ∀ r, 0 < initial r,
+          ∀ (T : Labels → TerminalFourierData Reg Res Mode X W)
+            (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+            (S : ∀ l, FourPartEntryMaterial (T l) (base l)) (q m : ℕ) (shapeTol gainPrice gainTol : ℝ),
+            0 < shapeTol → 0 < gainTol →
+            UniformFeedbackPricedInstallationWithSlopeJets (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
+              (Leaves:=Leaves) (Pulses:=Pulses) g auxiliary A B (allQuarticOrders B depth) projection cb db L α
+              K fee initial (fun r ↦ (P r).β) positive ρ hρ T base S q m shapeTol gainPrice gainTol := by
+  obtain ⟨price,L,α,hprice,hL,hα,serve⟩ :=
+    exists_uniform_priced_feedback_endpoint_with_slope_jets (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
+      (Leaves:=Leaves) (Pulses:=Pulses) (Labels:=Labels) (Reg:=Reg) (Res:=Res) (Mode:=Mode)
+      (W:=W) (Ord:=Ord) (Ax:=Ax) (Site:=Site) g auxiliary A hA
+  refine ⟨price,L,α,hprice,hL,hα,?_⟩
+  intro aDim projection cb db hcb hdb
+  obtain ⟨radius,hradius,chord,value,blocks⟩ := serve projection hcb hdb
+  obtain ⟨depth,deep,exponents⟩ := exists_full_quartic_sampling_parameters n D
+  refine ⟨radius,hradius,chord,value,depth,deep,?_⟩
+  intro pieces loss
+  obtain ⟨P,paid⟩ := exponents pieces loss
+  refine ⟨P,?_⟩
+  intro K fee
+  obtain ⟨B,shape,obs,use⟩ := blocks (fun r ↦ quarticAdditionalRows (depth r)) K fee
+  simp only [quarticAdditionalRows_spec] at use
+  have observed : ∀ r, CorrectionSourceObservation A (B.block r) (allQuarticOrders B depth r) := by
+    intro r
+    simpa only [allQuarticOrders,quarticAdditionalRows_spec] using obs r
+  refine ⟨B,shape,?_,observed,observed_quartic_feedback_passes observed,?_⟩
+  · intro r i d hd
+    rw [(shape (r+1)).1]
+    exact paid r i d hd
+  intro ρ hρ allowed
+  obtain ⟨firstCap,hfirst,install⟩ := use ρ hρ allowed
+  refine ⟨firstCap,hfirst,?_⟩
+  intro request pos
+  exact install request (fun r ↦ (P r).β) pos (fun r ↦ (P r).beta_pos.le) (fun r ↦ (P r).fine_width)
+
+/-- Drop the derivative price after following the same material election,
+widths and performed terminal stage. -/
+theorem UniformFeedbackPricedInstallationWithSlopeJets.withSource
+    {g auxiliary : MetricData} {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {orders : ℕ → ℕ} {projection : V →L[ℝ] E aDim} {cb db L α : ℝ}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
+    {ρ : ℝ} {hρ : 0 < ρ} {T : Labels → TerminalFourierData Reg Res Mode X W}
+    {base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X}
+    {S : ∀ l, FourPartEntryMaterial (T l) (base l)} {q m : ℕ} {shapeTol gainPrice gainTol : ℝ}
+    (held : UniformFeedbackPricedInstallationWithSlopeJets (Donor:=Donor) (Copy:=Copy) (Harm:=Harm)
+      (Channel:=Channel) (Leaves:=Leaves) (Pulses:=Pulses) g auxiliary A B orders projection cb db L α
+      K fee initial β positive ρ hρ T base S q m shapeTol gainPrice gainTol) :
+    UniformFeedbackPricedInstallationWithSource (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
+      (Leaves:=Leaves) (Pulses:=Pulses) g auxiliary A B orders projection cb db L α
+      K fee initial β positive ρ hρ T base S q m shapeTol gainPrice gainTol := by
+  obtain ⟨C,hC,gain,quote⟩ := held
+  refine ⟨C,hC,gain,?_⟩
+  intro hist shapeHist
+  obtain ⟨δ,hδ,small,late⟩ := quote hist shapeHist
+  refine ⟨δ,hδ,small,?_⟩
+  intro pulse other
+  obtain ⟨stagePrice,priced,ordinary,τ,hτ,unit,below,t,ratios,hr,book⟩ := late pulse other
+  refine ⟨stagePrice,priced,ordinary,τ,hτ,unit,below,t,ratios,hr,?_⟩
+  intro p anchorFee strong
+  obtain ⟨jetPrice,nonnegative,a₀,ha₀,scales⟩ := book p anchorFee strong
+  refine ⟨a₀,ha₀,?_⟩
+  intro a ha size r₀ hr₀
+  obtain ⟨width,s,hs,own,finalWidth,read⟩ := scales a ha size r₀ hr₀
+  refine ⟨width,s,hs,own,finalWidth,?_⟩
+  intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+    start strengths step smooth tensors split height first recur earlier last
+  have result := read hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+    start strengths step smooth tensors split height first recur earlier last
+  exact ⟨result.1,result.2.1⟩
+
+/-- Project the performed source and priced continuation of the same
+four-weight installation and the same sampling exponents. -/
 theorem exists_full_quartic_feedback_endpoint_with_source (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) (D : Type w) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
@@ -134,32 +231,28 @@ theorem exists_full_quartic_feedback_endpoint_with_source (g auxiliary : MetricD
               (Leaves:=Leaves) (Pulses:=Pulses) g auxiliary A B (allQuarticOrders B depth) projection cb db L α
               K fee initial (fun r ↦ (P r).β) positive ρ hρ T base S q m shapeTol gainPrice gainTol := by
   obtain ⟨price,L,α,hprice,hL,hα,serve⟩ :=
-    exists_uniform_priced_feedback_endpoint_with_source (Donor:=Donor) (Copy:=Copy) (Harm:=Harm) (Channel:=Channel)
-      (Leaves:=Leaves) (Pulses:=Pulses) (Labels:=Labels) (Reg:=Reg) (Res:=Res) (Mode:=Mode)
-      (W:=W) (Ord:=Ord) (Ax:=Ax) (Site:=Site) g auxiliary A hA
+    exists_full_quartic_feedback_endpoint_with_slope_jets (Donor:=Donor) (Copy:=Copy) (Harm:=Harm)
+      (Channel:=Channel) (Leaves:=Leaves) (Pulses:=Pulses) (Labels:=Labels) (Reg:=Reg) (Res:=Res)
+      (Mode:=Mode) (W:=W) (Ord:=Ord) (Ax:=Ax) (Site:=Site) g auxiliary A hA D
   refine ⟨price,L,α,hprice,hL,hα,?_⟩
   intro aDim projection cb db hcb hdb
-  obtain ⟨radius,hradius,chord,value,blocks⟩ := serve projection hcb hdb
-  obtain ⟨depth,deep,exponents⟩ := exists_full_quartic_sampling_parameters n D
+  obtain ⟨radius,hradius,chord,value,depth,deep,chooseSampling⟩ := serve projection hcb hdb
   refine ⟨radius,hradius,chord,value,depth,deep,?_⟩
   intro pieces loss
-  obtain ⟨P,paid⟩ := exponents pieces loss
+  obtain ⟨P,blocks⟩ := chooseSampling pieces loss
   refine ⟨P,?_⟩
   intro K fee
-  obtain ⟨B,shape,obs,use⟩ := blocks (fun r ↦ quarticAdditionalRows (depth r)) K fee
-  simp only [quarticAdditionalRows_spec] at use
-  have observed : ∀ r, CorrectionSourceObservation A (B.block r) (allQuarticOrders B depth r) := by
-    intro r
-    simpa only [allQuarticOrders,quarticAdditionalRows_spec] using obs r
-  refine ⟨B,shape,?_,observed,observed_quartic_feedback_passes observed,?_⟩
-  · intro r i d hd
-    rw [(shape (r+1)).1]
-    exact paid r i d hd
+  obtain ⟨B,shape,losses,observed,passes,use⟩ := blocks K fee
+  refine ⟨B,shape,losses,observed,passes,?_⟩
   intro ρ hρ allowed
   obtain ⟨firstCap,hfirst,install⟩ := use ρ hρ allowed
   refine ⟨firstCap,hfirst,?_⟩
   intro request pos
-  exact install request (fun r ↦ (P r).β) pos (fun r ↦ (P r).beta_pos.le) (fun r ↦ (P r).fine_width)
+  obtain ⟨positive,material⟩ := install request pos
+  refine ⟨positive,?_⟩
+  intro T base S q m shapeTol gainPrice gainTol hshape hgain
+  exact UniformFeedbackPricedInstallationWithSlopeJets.withSource
+    (material T base S q m shapeTol gainPrice gainTol hshape hgain)
 
 /-- Keep the individual material choices of a performed installation and
 use its priced continuation to serve the component-solve interface. -/
@@ -253,6 +346,9 @@ theorem exists_full_quartic_feedback_endpoint (g auxiliary : MetricData) (A : Bu
   intro T base S q m shapeTol gainPrice gainTol hshape hgain
   exact UniformFeedbackPricedInstallationWithSource.components
     (material T base S q m shapeTol gainPrice gainTol hshape hgain)
+
+#print axioms exists_full_quartic_feedback_endpoint_with_slope_jets
+#print axioms UniformFeedbackPricedInstallationWithSlopeJets.withSource
 
 end Waveform
 
