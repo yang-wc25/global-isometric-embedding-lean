@@ -234,6 +234,90 @@ theorem metricKernelProjection_eq_inverse_riesz_block
   change p = H.inverse (P (L v))
   rw [heq, ← onKernel p hmem, hH.inverse_apply_self]
 
+/-- A fixed positive metric has one quadratic lower bound in every direction. -/
+theorem exists_pos_coercivity_of_metric
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v) :
+    ∃ c : ℝ, 0 < c ∧ ∀ v : V, c * ‖v‖ ^ 2 ≤ A v v := by
+  have hf : Continuous (fun v : V => A v v) := A.continuous.clm_apply continuous_id
+  obtain ⟨c, hc, hunit⟩ := (isCompact_sphere (0 : V) (1 : ℝ)).exists_forall_le'
+    hf.continuousOn (fun x hx => hp x (by rintro rfl; simpa using hx))
+  refine ⟨c, hc, ?_⟩
+  intro v
+  by_cases hv : v = 0
+  · simp [hv]
+  have hn : ‖v‖ ≠ 0 := (norm_pos_iff.mpr hv).ne'
+  let u : V := ‖v‖⁻¹ • v
+  have hu : u ∈ Metric.sphere (0 : V) 1 := by
+    change dist (‖v‖⁻¹ • v) 0 = 1
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs,
+      abs_of_nonneg (inv_nonneg.mpr (norm_nonneg v)), inv_mul_cancel₀ hn]
+  have hr : ‖v‖ • u = v := by
+    change ‖v‖ • (‖v‖⁻¹ • v) = v
+    rw [smul_smul, mul_inv_cancel₀ hn, one_smul]
+  have hscale (s : ℝ) (z : V) : A (s • z) (s • z) = s ^ 2 * A z z := by
+    simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul, pow_two, mul_assoc]
+  calc
+    c * ‖v‖ ^ 2 ≤ A u u * ‖v‖ ^ 2 :=
+      mul_le_mul_of_nonneg_right (hunit u hu) (sq_nonneg _)
+    _ = ‖v‖ ^ 2 * A u u := mul_comm _ _
+    _ = A (‖v‖ • u) (‖v‖ • u) := (hscale _ _).symm
+    _ = A v v := by rw [hr]
+
+/-- The inverses of the Riesz blocks for a fixed metric admit one operator
+norm bound as the surjective row and its kernel vary. -/
+theorem exists_uniform_inverse_riesz_block_norm_bound
+    {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    (A : V ≃L[ℝ] StrongDual ℝ V) (hp : ∀ v : V, v ≠ 0 → 0 < A v v) :
+    ∃ D : ℝ, 0 < D ∧ ∀ B : V →L[ℝ] W, Function.Surjective B →
+      let J : V ≃L[ℝ] StrongDual ℝ V := (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv
+      let P := Phase1.metricKernelProjection J B
+      let L := J.symm.toContinuousLinearMap.comp A.toContinuousLinearMap
+      let H := P.comp (L.comp P) + (ContinuousLinearMap.id ℝ V - P)
+      ‖H.inverse‖ ≤ D := by
+  obtain ⟨c, hc, hA⟩ := exists_pos_coercivity_of_metric A hp
+  let d : ℝ := min c 1
+  have hd : 0 < d := lt_min hc zero_lt_one
+  refine ⟨d⁻¹, inv_pos.mpr hd, ?_⟩
+  intro B hs J P L H
+  have hI : H.IsInvertible := (metricKernelProjection_eq_inverse_riesz_block A hp B hs).1
+  have hstar : P = B.ker.starProjection :=
+    Phase1.metricKernelProjection_eq_starProjection J (fun _ _ => rfl) B hs
+  have hmain (v : V) : inner ℝ (P (L (P v))) v = A (P v) (P v) := by
+    calc
+      _ = inner ℝ (L (P v)) (P v) := by
+        rw [hstar, Submodule.inner_starProjection_left_eq_right]
+      _ = _ := DFunLike.congr_fun (J.apply_symm_apply (A (P v))) (P v)
+  have hrem (v : V) : inner ℝ (v - P v) v = ‖B.ker.orthogonal.starProjection v‖ ^ 2 := by
+    rw [hstar, ← Submodule.starProjection_orthogonal_val]
+    exact B.ker.orthogonal.re_inner_starProjection_eq_normSq v
+  have henergy (v : V) : d * ‖v‖ ^ 2 ≤ inner ℝ (H v) v := by
+    have hsum : ‖v‖ ^ 2 = ‖P v‖ ^ 2 + ‖B.ker.orthogonal.starProjection v‖ ^ 2 := by
+      rw [hstar]
+      exact B.ker.norm_sq_eq_add_norm_sq_starProjection v
+    change d * ‖v‖ ^ 2 ≤ inner ℝ (P (L (P v)) + (v - P v)) v
+    rw [inner_add_left, hmain, hrem, hsum, mul_add]
+    apply add_le_add
+    · exact (mul_le_mul_of_nonneg_right (min_le_left c 1) (sq_nonneg _)).trans (hA _)
+    · simpa only [one_mul] using
+        mul_le_mul_of_nonneg_right (min_le_right c (1 : ℝ))
+          (sq_nonneg ‖B.ker.orthogonal.starProjection v‖)
+  have hbelow (v : V) : d * ‖v‖ ≤ ‖H v‖ := by
+    by_cases hv : v = 0
+    · simp [hv]
+    apply (mul_le_mul_iff_left₀ (norm_pos_iff.mpr hv)).mp
+    calc
+      d * ‖v‖ * ‖v‖ ≤ inner ℝ (H v) v := by simpa only [pow_two, mul_assoc] using henergy v
+      _ ≤ ‖H v‖ * ‖v‖ := real_inner_le_norm _ _
+  apply H.inverse.opNorm_le_bound (inv_nonneg.mpr hd.le)
+  intro w
+  calc
+    ‖H.inverse w‖ = d⁻¹ * (d * ‖H.inverse w‖) := by
+      rw [← mul_assoc, inv_mul_cancel₀ hd.ne', one_mul]
+    _ ≤ d⁻¹ * ‖w‖ := mul_le_mul_of_nonneg_left
+      (by simpa only [hI.self_apply_inverse] using hbelow (H.inverse w)) (inv_nonneg.mpr hd.le)
+
 /-- On one neighborhood within the parameter domain, the weighted kernel projection
 and its inverse on the moving kernel have operator norm at most two. -/
 theorem eventuallyWithin_metricKernelProjection_equiv_norm_le_two
