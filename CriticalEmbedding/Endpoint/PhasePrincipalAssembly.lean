@@ -581,7 +581,9 @@ theorem sampled_second_principal_neutral (T : Demand) (e : OpenPartialHomeomorph
     (order := 2) (budget := budget) sites {t : X × X × X | t.1 ∈ domain}
     (sampledSecondTable S μ pick G w originalPhase originalWidth e) (by decide)
     (fun t _ ↦ sampledSecondTable_phaseOn S μ pick G w originalPhase originalWidth e t)
-    pieces φ «λ₀» y (fun i ↦ principal i u v y)
+    (fun i ↦ ⟨(pieces i).val, by
+      simpa only [sampledSecondSites] using (pieces i).property⟩)
+    φ «λ₀» y (fun i ↦ principal i u v y)
 
 variable {m : ℕ} (A : GlobalPrimaryObservations Γ ι Θ n M m)
 
@@ -650,7 +652,8 @@ theorem mixed_sampled_second_principal_neutral (target : Demand) (chart : ι →
     (ι := ι) (H := H) (F := F') (q := q) (N := N) (budget := budget) (order := 2)
     sites {t : X × X × X | t.1 ∈ dom} tab
     (fun t _ ↦ sampledSecondTable_phaseOn S μ pick G w old width (chart b) t)
-    (by decide) W selected stress chart L m μ₀ h C K T₀ δ value error b u v z
+    (by decide) W (fun i ↦ by simpa only [sampledSecondSites, tab] using selected i)
+    stress chart L m μ₀ h C K T₀ δ value error b u v z
   constructor
   · dsimp only [test]
     exact congrArg₂ (fun x y : ℝ ↦ x - y)
