@@ -236,6 +236,57 @@ theorem NativeOptionalFramesOn.finite_moved_mixed_jets (seed : UnitReferenceSeed
 
 #print axioms NativeOptionalFramesOn.finite_moved_mixed_jets
 
+/-- The parameter radius is uniform over all chart centers and all compact buffers. -/
+theorem NativeOptionalFramesOn.finite_moved_mixed_jet_family (seed : UnitReferenceSeed (E := E) f)
+    (hfRef : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : 100 ≤ n) (hraw : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (ε κ κoriginal : ℝ) (hκoriginal : 0 < κoriginal)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hsol : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
+      (nativeWindowSolution D raw z m ρ θ ds ε))
+    (floor : OriginalOptionalFloor D raw z sf ds m ρ θ d metric lo hi δ C code ε κoriginal) :
+    ∃ radius : ℝ, 0 < radius ∧ ∀ (center : M) (K : Set X), IsCompact K →
+      (∀ y∈K, y.1∈(extChartAt 𝓘(ℝ,E) center).target ∧ y.2.2∈Icc lo hi) →
+      let H₀ := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε
+      ∃ (t : Finset K) (U B : t → Set X) (frame : t → Fin (2*n-1) → X → Y),
+        (K ⊆ ⋃ c : t, interior (B c)) ∧
+        (∀ c, IsOpen (U c) ∧ IsCompact (B c) ∧ B c ⊆ U c) ∧
+        (∀ c i, ContDiffOn ℝ ∞ (frame c i) (U c)) ∧
+        (∀ c y, y∈U c → LinearIndependent ℝ (fun i => frame c i y) ∧
+          Submodule.span ℝ (range fun i => frame c i y) = (H₀ y).ker) ∧
+        (∀ c j, ContDiffOn ℝ ∞ (frameOptionalRow D raw z sf ds b center (frame c) j) (U c)) ∧
+        (∀ r : ℕ, ∃ C₀ : ℝ, 0<C₀ ∧
+          (∀ c i a, a≤r → ∀ y∈B c, ‖iteratedFDeriv ℝ a (frame c i) y‖≤C₀) ∧
+          ∀ c j a, a≤r → ∀ y∈B c,
+            ‖iteratedFDeriv ℝ a (frameOptionalRow D raw z sf ds b center (frame c) j) y‖≤C₀) ∧
+        ∀ a ∈ Metric.closedBall (0 : NormalCoefficientParameters n) radius, ∀ c y, y∈K ∩ B c →
+          MovedMixedOnFrame seed z.oldRows a ((extChartAt 𝓘(ℝ,E) center).symm y.1) y
+            (frameOptionalRow D raw z sf ds b center (frame c)) := by
+  obtain ⟨radius,hr,rank⟩ := seed.rank_neighborhood hfRef hinj
+  refine ⟨radius,hr,?_⟩
+  intro center K hK inside H₀
+  obtain ⟨t,U,B,frame,cover,buffer,smoothFrame,kernel,smoothRows,prices⟩ :=
+    NativeOptionalFramesOn.finite_jets D raw z m ρ sf θ d ds b metric lo hi δ C code
+      ε κ frames center K hK inside
+  refine ⟨t,U,B,frame,cover,buffer,smoothFrame,kernel,smoothRows,prices,?_⟩
+  intro a ha c y hy
+  have hyU := (buffer c).2.2 hy.2
+  obtain ⟨htarget,hpulse⟩ := inside y hy.1
+  let x := (extChartAt 𝓘(ℝ,E) center).symm y.1
+  have hx : x ∈ (extChartAt 𝓘(ℝ,E) center).source := (extChartAt 𝓘(ℝ,E) center).map_target htarget
+  have he : (extChartAt 𝓘(ℝ,E) center x,y.2.1,y.2.2) = y :=
+    congrArg (fun q : E => (q,y.2)) ((extChartAt 𝓘(ℝ,E) center).right_inv htarget)
+  have rows := kernel_frame_original_rows D raw z m ρ sf θ d ds b metric lo hi δ C code
+    hn hraw ε κoriginal hκoriginal hsol floor center x hx y.2.1 ⟨y.2.2,hpulse⟩ (frame c)
+    (by simpa only [he] using (kernel c y hyU).1)
+    (by simpa only [he] using (kernel c y hyU).2)
+  apply movedMixedOnFrame_of_span seed z.oldRows a x y (U c) (buffer c).1 hyU
+    (frameOptionalRow D raw z sf ds b center (frame c)) (smoothRows c) (fun i => rank a ha i x)
+  simpa only [he] using rows.2.2.1
+
+#print axioms NativeOptionalFramesOn.finite_moved_mixed_jet_family
+
 theorem NativeExactHeldWindow.mixed_angular_frame (seed : UnitReferenceSeed (E := E) f) (hn : 100≤n)
     (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i)) (hsf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (sf i))
     (hds : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (ds i)) (hd : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (d i))
@@ -413,6 +464,53 @@ theorem NativeMainlineWindow.choose_mixed_kernel_complex_jet_family (seed : Unit
     ε κ κoriginal hκoriginal geometry.2.1 solve floor center K hK inside
 
 #print axioms NativeMainlineWindow.choose_mixed_kernel_complex_jet_family
+
+/-- The elected coupling and a positive parameter radius work for every compact
+set of displayed marks, with one frame family per set for the entire ball. -/
+theorem NativeMainlineWindow.choose_moved_mixed_kernel_jet_family (seed : UnitReferenceSeed (E := E) f)
+    (hfRef : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : 100 ≤ n) (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hd : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (d i))
+    (full : NativeMainlineWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) (upper : ℝ) (hu : 0 < upper) :
+    ∃ ε ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
+      NativeMainlineGeometry D raw z m ρ sf θ d ds b metric lo hi δ C code ε κ ∧
+      (∀ mark : PaidMark n M lo hi,
+        NativeExactHeldAt D raw z m ρ θ d ds b metric δ C code ε mark ∧
+        NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+        NativeStress.OriginalComplexDirections D b mark.1
+          (NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark)) ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+      KernelTransport.ActualKernelComparison b metric D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+      ∃ radius : ℝ, 0 < radius ∧ ∀ (center : M) (K : Set X), IsCompact K →
+        (∀ y∈K, y.1∈(extChartAt 𝓘(ℝ,E) center).target ∧ y.2.2∈Icc lo hi) →
+        let H₀ := nativeIntegerHeldChart b center D raw z m ρ θ d ds δ C code ε
+        ∃ (t : Finset K) (U B : t → Set X) (frame : t → Fin (2*n-1) → X → Y),
+          (K ⊆ ⋃ c : t, interior (B c)) ∧
+          (∀ c, IsOpen (U c) ∧ IsCompact (B c) ∧ B c ⊆ U c) ∧
+          (∀ c i, ContDiffOn ℝ ∞ (frame c i) (U c)) ∧
+          (∀ c y, y∈U c → LinearIndependent ℝ (fun i => frame c i y) ∧
+            Submodule.span ℝ (range fun i => frame c i y) = (H₀ y).ker) ∧
+          (∀ c j, ContDiffOn ℝ ∞ (frameOptionalRow D raw z sf ds b center (frame c) j) (U c)) ∧
+          (∀ r : ℕ, ∃ C₀ : ℝ, 0<C₀ ∧
+            (∀ c i a, a≤r → ∀ y∈B c, ‖iteratedFDeriv ℝ a (frame c i) y‖≤C₀) ∧
+            ∀ c j a, a≤r → ∀ y∈B c,
+              ‖iteratedFDeriv ℝ a (frameOptionalRow D raw z sf ds b center (frame c) j) y‖≤C₀) ∧
+          ∀ a ∈ Metric.closedBall (0 : NormalCoefficientParameters n) radius, ∀ c y, y∈K ∩ B c →
+            MovedMixedOnFrame seed z.oldRows a ((extChartAt 𝓘(ℝ,E) center).symm y.1) y
+              (frameOptionalRow D raw z sf ds b center (frame c)) := by
+  obtain ⟨a,_,κoriginal,ha,_,hκoriginal,works⟩ :=
+    NativeMainlineWindow.original_floor_and_geometry D raw z m ρ sf θ d ds b metric lo hi δ C code full
+  obtain ⟨ε,hε,κ,hκ,geometry,marks,mixed,kernel⟩ := NativeMainlineWindow.choose_mixed_kernel_complex
+    D raw z sf ds b m ρ θ d metric lo hi δ C code seed (by omega : 4 ≤ n) hf hd full (min upper a) (lt_min hu ha)
+  have he : ε ∈ Ioc 0 a := ⟨hε.1,hε.2.le.trans (min_le_right _ _)⟩
+  obtain ⟨_,floor,solve⟩ := works ε he
+  refine ⟨ε,⟨hε.1,hε.2.trans_le (min_le_left _ _)⟩,κ,hκ,geometry,marks,mixed,kernel,?_⟩
+  exact NativeOptionalFramesOn.finite_moved_mixed_jet_family D raw z sf ds b m ρ θ d metric lo hi δ C code
+    seed hfRef hinj hn hf ε κ κoriginal hκoriginal geometry.2.1 solve floor
+
+#print axioms NativeMainlineWindow.choose_moved_mixed_kernel_jet_family
 
 /-- A smooth reference immersion supplies the normal seed for the mixed
 frame on the already elected mainline window. -/

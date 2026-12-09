@@ -195,9 +195,10 @@ theorem terminalCovector_span (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i)
   rw [show originalBasicCovectors D raw x .full =
     (fun j : Fin (n/20) => mvfderiv I (fun y => masterSlowMap (fundedTorusAxis n) raw y j) x) from rfl]
   simp only [terminalCovector_formula]
-  with_unfolding_all exact materialCharacterSpan (I := I) (p := n/20) z.oldRows a
-    (z.primeTests.fullMinor a) (masterSlowMap (fundedTorusAxis n) raw) x
-    ((masterSlowMap_smooth _ raw hf).mdifferentiable (by simp) x)
+  with_unfolding_all
+    exact materialCharacterSpan (M := M) (I := I) (p := n/20) z.oldRows a
+      (z.primeTests.fullMinor a) (masterSlowMap (fundedTorusAxis n) raw) x
+      ((masterSlowMap_smooth _ raw hf).mdifferentiable (by simp) x)
 
 theorem terminalCovector_finset_span (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (x : M) (s : Finset (OldLine n)) (hs : s.card=n/20) :
