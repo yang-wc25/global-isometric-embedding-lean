@@ -123,11 +123,7 @@ section Sources
 variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   {Ω : Type*} [MeasurableSpace Ω]
-local notation "X" => E n
-local notation "Y" => E (criticalDim n)
-local notation "IM" => 𝓘(ℝ,X)
-local notation "Cov" => StrongDual ℝ S
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ} {«D» : NormalMeanChart (n := n) S k F e σ}
+variable {F : M → (E (criticalDim n))} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} {«D» : NormalMeanChart (n := n) S k F e σ}
 variable {A : (z : «D».domain) → PhysicalMeanCover (n := n) «D» z.1 z.2 Ω}
 
 namespace MaterialPrimarySource
@@ -136,14 +132,14 @@ variable (L : MaterialPrimarySource (n := n) A)
 
 /-- A positive-width reading of the actual global positions in the
 native stress fiber of the source. -/
-def physicalKernel (x y : X) (θ : Ω) (d : ℝ) : Cov :=
+def physicalKernel (x y : (E n)) (θ : Ω) (d : ℝ) : (StrongDual ℝ S) :=
   L.transport.symm (L.scalar d x y θ • «D».readGlobalMeanTensor
     (physicalHermitianMeanTensor (L.realPosition d x θ) (L.imagPosition d x θ)) (L.observation d x y))
 
-def physicalExtension (x y : X) (θ : Ω) (d : ℝ) : Cov :=
+def physicalExtension (x y : (E n)) (θ : Ω) (d : ℝ) : (StrongDual ℝ S) :=
   if 0 < d then L.physicalKernel x y θ d else L.resolved x y θ d
 
-theorem physicalExtension_germ (x y : X) (θ : Ω) :
+theorem physicalExtension_germ (x y : (E n)) (θ : Ω) :
     L.physicalExtension x y θ =ᶠ[𝓝 (0:ℝ)] L.resolved x y θ := by
   have right : ∀ᶠ d in 𝓝 (0:ℝ), 0 < d → L.resolved x y θ d = L.physicalKernel x y θ d :=
     eventually_nhdsWithin_iff.mp (L.physical x y θ)
@@ -162,7 +158,7 @@ def physicalRepresentative : MaterialPrimarySource (n := n) A :=
       filter_upwards [(self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ))] with d hd
       exact if_pos hd }
 
-theorem physicalRepresentative_at (d : ℝ) (hd : 0 < d) (x y : X) (θ : Ω) :
+theorem physicalRepresentative_at (d : ℝ) (hd : 0 < d) (x y : (E n)) (θ : Ω) :
     L.physicalRepresentative.resolved x y θ d = L.physicalKernel x y θ d := if_pos hd
 
 theorem physicalRepresentative_kernel : L.physicalRepresentative.kernelCoefficient = L.kernelCoefficient := by
@@ -173,7 +169,7 @@ theorem physicalRepresentative_kernel : L.physicalRepresentative.kernelCoefficie
     simpa only [iteratedFDerivWithin_univ,nhdsWithin_univ] using germ.iteratedFDerivWithin ℝ j
   have h : iteratedDeriv j (L.physicalExtension x y θ) 0 = iteratedDeriv j (L.resolved x y θ) 0 :=
     congrArg (fun f ↦ f (fun _ ↦ (1:ℝ))) jets.self_of_nhds
-  exact congrArg (fun a : Cov ↦ ((j.factorial : ℝ)⁻¹) • a) h
+  exact congrArg (fun a : (StrongDual ℝ S) ↦ ((j.factorial : ℝ)⁻¹) • a) h
 
 theorem physicalRepresentative_toTaylor : L.physicalRepresentative.toTaylor = L.toTaylor := by
   unfold toTaylor
@@ -205,7 +201,7 @@ theorem MaterialPrimaryTable.physicalRepresentatives_operator (table : MaterialP
 same function of the observation point for each grade. -/
 theorem NormalMeanChart.physicalRepresentatives_difference («D» : NormalMeanChart (n := n) S k F e σ)
     (A : (z : «D».domain) → PhysicalMeanCover (n := n) «D» z.1 z.2 Ω) (table : MaterialPrimaryTable (n := n) A)
-    (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) (a : ℕ) :
+    (T : SymmetricTensorSection (I := 𝓘(ℝ,E n)) (M := M)) (C : ℝ) (a : ℕ) :
     «D».materialMeanDifference A table.withPhysicalRepresentatives T C a =
       «D».materialMeanDifference A table T C a := by
   funext z
@@ -219,12 +215,12 @@ variable (L : MaterialPrimarySource (n := n) A)
 same before and after replacing the germ. Unlike pointwise right germs,
 this representative can be used at one width for all chosen marks. -/
 theorem physicalRepresentative_reading [MetricSpace Ω] [CompactSpace Ω] [BorelSpace Ω]
-    {d : ℝ} (hd : 0 < d) (x y u v : X) (mass : ∀ θ, 0 ≤ L.scalar d x y θ)
+    {d : ℝ} (hd : 0 < d) (x y u v : (E n)) (mass : ∀ θ, 0 ≤ L.scalar d x y θ)
     (hi : Integrable (fun θ ↦ L.physicalKernel x y θ d) (L.siteLaw x)) :
     let G := (GlobalSamplingPrimary.ofMaterialSource L hd (fun _ : Ω ↦ x) id).reweight (fun θ ↦ L.scalar d x y θ)
     (∫ θ, G.chartMean e θ (L.observation d x y) u v ∂L.siteLaw x) =
       L.transport (∫ θ, L.physicalRepresentative.resolved x y θ d ∂L.siteLaw x)
-        («D».stress.symm (symmetricSquareProduct X u v)) := by
+        («D».stress.symm (symmetricSquareProduct (E n) u v)) := by
   intro G
   have represented (θ : Ω) := L.physicalRepresentative_at d hd x y θ
   apply GlobalSamplingPrimary.material_source_mean_reading L.physicalRepresentative hd x y u v mass
@@ -233,18 +229,18 @@ theorem physicalRepresentative_reading [MetricSpace Ω] [CompactSpace Ω] [Borel
 
 /-- Scalar observation in the native chart. The two velocities are
 derivatives of the actual whole fields at the transported observation. -/
-def nativeKernelSlot (x y : X) (θ : Ω) (u v : X) (d : ℝ) : ℝ :=
+def nativeKernelSlot (x y : (E n)) (θ : Ω) (u v : (E n)) (d : ℝ) : ℝ :=
   let z := L.observation d x y
-  let R := fderiv ℝ (L.realPosition d x θ ∘ (e.symm : X → M)) z
-  let I := fderiv ℝ (L.imagPosition d x θ ∘ (e.symm : X → M)) z
+  let R := fderiv ℝ (L.realPosition d x θ ∘ (e.symm : (E n) → M)) z
+  let I := fderiv ℝ (L.imagPosition d x θ ∘ (e.symm : (E n) → M)) z
   L.scalar d x y θ * ((1/2 : ℝ) * (inner ℝ (R u) (R v) + inner ℝ (I u) (I v)))
 
-theorem physicalRepresentative_native {d : ℝ} (hd : 0 < d) (x y : X) (θ : Ω)
-    (chart : e ∈ IsManifold.maximalAtlas IM ∞ M) (site : L.observation d x y ∈ e.target) (u v : X) :
-    L.transport (L.physicalRepresentative.resolved x y θ d) («D».stress.symm (symmetricSquareProduct X u v)) =
+theorem physicalRepresentative_native {d : ℝ} (hd : 0 < d) (x y : (E n)) (θ : Ω)
+    (chart : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) (site : L.observation d x y ∈ e.target) (u v : (E n)) :
+    L.transport (L.physicalRepresentative.resolved x y θ d) («D».stress.symm (symmetricSquareProduct (E n) u v)) =
       L.nativeKernelSlot x y θ u v d := by
   rw [L.physicalRepresentative_at d hd,physicalKernel,L.transport.apply_symm_apply]
-  change L.scalar d x y θ * «D».readGlobalMeanTensor _ _ («D».stress.symm (symmetricSquareProduct X u v)) = _
+  change L.scalar d x y θ * «D».readGlobalMeanTensor _ _ («D».stress.symm (symmetricSquareProduct (E n) u v)) = _
   rw [«D».readGlobalMeanTensor_slot]
   unfold nativeKernelSlot
   simp only [fderiv_chart_repr_apply _ e chart site ((L.realSmooth d hd x θ).contMDiffAt.mdifferentiableAt (by simp)),
@@ -255,28 +251,28 @@ class, the physical representative and its chart calculation have the
 same jets. A single positive tube is chosen before the material and
 the observation. The sampled angular mark does not depend on the
 spatial variable in which those derivatives are taken. -/
-theorem exists_native_observation_tube {Γ : Type*} [TopologicalSpace Γ] (K : Set (Γ × X)) (hK : IsCompact K)
-    (center : Γ → X) (offset : Γ → X → X) (angle : Γ → Ω)
-    (chart : e ∈ IsManifold.maximalAtlas IM ∞ M)
+theorem exists_native_observation_tube {Γ : Type*} [TopologicalSpace Γ] (K : Set (Γ × (E n))) (hK : IsCompact K)
+    (center : Γ → (E n)) (offset : Γ → (E n) → (E n)) (angle : Γ → Ω)
+    (chart : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
     (track : ∀ p ∈ K, ContinuousAt
-      (fun t : ℝ × (Γ × X) ↦ L.observation t.1 (center t.2.1) (offset t.2.1 t.2.2)) (0,p))
+      (fun t : ℝ × (Γ × (E n)) ↦ L.observation t.1 (center t.2.1) (offset t.2.1 t.2.2)) (0,p))
     (entry : ∀ p ∈ K, L.observation 0 (center p.1) (offset p.1 p.2) ∈ e.target) :
-    ∃ r > 0, ∃ V : Set (Γ × X), IsOpen V ∧ K ⊆ V ∧ ∀ d, 0 < d → d ≤ r → ∀ p z, (p,z) ∈ V →
-      L.observation d (center p) (offset p z) ∈ e.target ∧ ∀ (u v : X) (j : ℕ),
+    ∃ r > 0, ∃ V : Set (Γ × (E n)), IsOpen V ∧ K ⊆ V ∧ ∀ d, 0 < d → d ≤ r → ∀ p z, (p,z) ∈ V →
+      L.observation d (center p) (offset p z) ∈ e.target ∧ ∀ (u v : (E n)) (j : ℕ),
       iteratedFDeriv ℝ j (fun y ↦ L.transport (L.physicalRepresentative.resolved (center p) (offset p y) (angle p) d)
-        («D».stress.symm (symmetricSquareProduct X u v))) z =
+        («D».stress.symm (symmetricSquareProduct (E n) u v))) z =
       iteratedFDeriv ℝ j (fun y ↦ L.nativeKernelSlot (center p) (offset p y) (angle p) u v d) z := by
   obtain ⟨r,hr,V,op,all,tube⟩ := exists_material_track_tube K hK e.target e.open_target
-    (fun t : ℝ × (Γ × X) ↦ L.observation t.1 (center t.2.1) (offset t.2.1 t.2.2)) track entry
+    (fun t : ℝ × (Γ × (E n)) ↦ L.observation t.1 (center t.2.1) (offset t.2.1 t.2.2)) track entry
   refine ⟨r,hr,V,op,all,?_⟩
   intro d hd small p z hz
-  have hit (y : X) (hy : (p,y) ∈ V) := tube d (by rwa [abs_of_pos hd]) (p,y) hy
+  have hit (y : (E n)) (hy : (p,y) ∈ V) := tube d (by rwa [abs_of_pos hd]) (p,y) hy
   refine ⟨hit z hz,?_⟩
   intro u v j
-  let O := (fun y : X ↦ (p,y)) ⁻¹' V
+  let O := (fun y : (E n) ↦ (p,y)) ⁻¹' V
   have openO : IsOpen O := op.preimage (continuous_const.prodMk continuous_id)
   have eq : EqOn (fun y ↦ L.transport (L.physicalRepresentative.resolved (center p) (offset p y) (angle p) d)
-        («D».stress.symm (symmetricSquareProduct X u v)))
+        («D».stress.symm (symmetricSquareProduct (E n) u v)))
       (fun y ↦ L.nativeKernelSlot (center p) (offset p y) (angle p) u v d) O :=
     fun y hy ↦ L.physicalRepresentative_native hd _ _ _ chart (hit y hy) u v
   have h := eq.iteratedFDerivWithin (𝕜 := ℝ) j (show z ∈ O from hz)
@@ -285,8 +281,8 @@ theorem exists_native_observation_tube {Γ : Type*} [TopologicalSpace Γ] (K : S
 /-- The slow observation derivatives and the width ratio are scaled
 on this very material input. The joint bound can therefore be taken
 before electing one member, including one member's slow scale. -/
-def scaledObservationRow {Γ : Type*} (center : Γ → X) (offset : Γ → X → X) (angle : Γ → Ω)
-    (slow : Γ → ℝ) (j : ℕ) (p : Γ × X) (t : ℝ) : ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ X) Cov :=
+def scaledObservationRow {Γ : Type*} (center : Γ → (E n)) (offset : Γ → (E n) → (E n)) (angle : Γ → Ω)
+    (slow : Γ → ℝ) (j : ℕ) (p : Γ × (E n)) (t : ℝ) : ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ (E n)) (StrongDual ℝ S) :=
   (slow p.1)^j • iteratedFDeriv ℝ j (fun y ↦ L.physicalRepresentative.resolved
     (center p.1) (offset p.1 y) (angle p.1) (slow p.1*t)) p.2
 
@@ -294,13 +290,13 @@ def scaledObservationRow {Γ : Type*} (center : Γ → X) (offset : Γ → X →
 observation degrees through m simultaneously. The inputs describe the
 joint *extended derivatives* at zero as well as at positive width.
 No power rate or uniform remainder is among the inputs. -/
-theorem exists_scaled_observationTaylor {Γ : Type*} [TopologicalSpace Γ] (K : Set (Γ × X)) (hK : IsCompact K)
-    (m q : ℕ) (center : Γ → X) (offset : Γ → X → X) (angle : Γ → Ω) (slow : Γ → ℝ)
-    (pos : ∀ p, 0 < slow p) (U : Set (ℝ × (Γ × X))) (op : IsOpen U) (zero : ∀ p ∈ K, ((0:ℝ),p) ∈ U)
+theorem exists_scaled_observationTaylor {Γ : Type*} [TopologicalSpace Γ] (K : Set (Γ × (E n))) (hK : IsCompact K)
+    (m q : ℕ) (center : Γ → (E n)) (offset : Γ → (E n) → (E n)) (angle : Γ → Ω) (slow : Γ → ℝ)
+    (pos : ∀ p, 0 < slow p) (U : Set (ℝ × (Γ × (E n)))) (op : IsOpen U) (zero : ∀ p ∈ K, ((0:ℝ),p) ∈ U)
     (regular : ∀ j ≤ m, ∀ t ∈ U, ContDiffAt ℝ (q+1) (L.scaledObservationRow center offset angle slow j t.2) t.1)
-    (joint : ∀ j ≤ m, ContinuousOn (fun t : ℝ × (Γ × X) ↦
+    (joint : ∀ j ≤ m, ContinuousOn (fun t : ℝ × (Γ × (E n)) ↦
       iteratedDeriv (q+1) (L.scaledObservationRow center offset angle slow j t.2) t.1) U) :
-    ∃ C > 0, ∃ r > 0, r ≤ 1 ∧ ∀ (p : Γ) (z : X), (p,z) ∈ K →
+    ∃ C > 0, ∃ r > 0, r ≤ 1 ∧ ∀ (p : Γ) (z : (E n)), (p,z) ∈ K →
       ∀ j ≤ m, ∀ d : ℝ, 0 < d → d ≤ r*slow p →
       ‖(slow p)^j • iteratedFDeriv ℝ j (fun y ↦ L.physicalKernel (center p) (offset p y) (angle p) d) z -
         materialTaylorPolynomial q (L.scaledObservationRow center offset angle slow j (p,z)) (d/slow p)‖ ≤
@@ -330,10 +326,7 @@ section AngularIntegral
 variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   {Ω : Type*} [MetricSpace Ω] [CompactSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]
-local notation "X" => E n
-local notation "Y" => E (criticalDim n)
-local notation "Cov" => StrongDual ℝ S
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ} {«D» : NormalMeanChart (n := n) S k F e σ}
+variable {F : M → (E (criticalDim n))} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} {«D» : NormalMeanChart (n := n) S k F e σ}
   {A : (z : «D».domain) → PhysicalMeanCover (n := n) «D» z.1 z.2 Ω}
 
 /-- The finite-width angular integral in the original native law has
@@ -342,10 +335,10 @@ coefficient or moment choices. The price includes the actual measure
 mass at the given center. It is uniform over the compact set of center
 and offset pairs, even when those angular laws differ. -/
 theorem MaterialPrimarySource.exists_angular_kernelTaylor (L : MaterialPrimarySource (n := n) A) (q : ℕ)
-    (K : Set (X × X)) (hK : IsCompact K) (U : Set (ℝ × ((X × X) × Ω))) (op : IsOpen U)
+    (K : Set ((E n) × (E n))) (hK : IsCompact K) (U : Set (ℝ × (((E n) × (E n)) × Ω))) (op : IsOpen U)
     (zero : ∀ p ∈ K, ∀ θ : Ω, ((0:ℝ),(p,θ)) ∈ U)
     (regular : ∀ t ∈ U, ContDiffAt ℝ (q+1) (L.physicalExtension t.2.1.1 t.2.1.2 t.2.2) t.1)
-    (joint : ∀ j ≤ q+1, ContinuousOn (fun t : ℝ × ((X × X) × Ω) ↦
+    (joint : ∀ j ≤ q+1, ContinuousOn (fun t : ℝ × (((E n) × (E n)) × Ω) ↦
       iteratedDeriv j (L.physicalExtension t.2.1.1 t.2.1.2 t.2.2) t.1) U)
     (finite : ∀ p ∈ K, IsFiniteMeasure (L.siteLaw p.1)) :
     ∃ C > 0, ∃ r > 0, ∀ x y, (x,y) ∈ K → ∀ d, 0 < d → d ≤ r →
@@ -353,7 +346,7 @@ theorem MaterialPrimarySource.exists_angular_kernelTaylor (L : MaterialPrimarySo
         ∑ j ∈ Finset.range (q+1), d^j • (∫ θ, L.kernelCoefficient j x y θ ∂L.siteLaw x)‖ ≤
         (C*d^(q+1)/(q.factorial : ℝ)) * (L.siteLaw x).real univ := by
   let W := K ×ˢ (univ : Set Ω)
-  let row := fun (_ : Unit) (p : (X × X) × Ω) ↦ L.physicalExtension p.1.1 p.1.2 p.2
+  let row := fun (_ : Unit) (p : ((E n) × (E n)) × Ω) ↦ L.physicalExtension p.1.1 p.1.2 p.2
   obtain ⟨C,hC,r,hr,_,V,_,all,tube,price⟩ := exists_uniform_materialTaylor q W (hK.prod isCompact_univ) U op
     (fun p hp ↦ zero _ hp.1 p.2) row (fun _ ↦ regular) (fun _ ↦ joint (q+1) le_rfl)
   refine ⟨C,hC,r,hr,?_⟩
@@ -395,18 +388,16 @@ section SignedCenter
 
 variable {Θ Ω : Type*} {n : ℕ} {S : Type} [MeasurableSpace Ω]
   [NormedAddCommGroup S] [NormedSpace ℝ S]
-local notation "X" => E n
-local notation "Cov" => StrongDual ℝ S
-variable (L : PrimaryTaylorSource Θ Ω S X)
+variable (L : PrimaryTaylorSource Θ Ω S (E n))
 
 /-- The center amplitude contains the original center-dependent law,
 Jacobian, and *signed* intensity. It is the actual expression
 differentiated in each row of PrimaryTaylorSource.moment. -/
-def PrimaryTaylorSource.centerAmplitude (t : Θ) (j : ℕ) (y x : X) : Cov :=
+def PrimaryTaylorSource.centerAmplitude (t : Θ) (j : ℕ) (y x : (E n)) : (StrongDual ℝ S) :=
   (L.intensity t x * L.jacobian x) • ∫ θ, L.kernel j x y θ ∂L.angularLaw x
 
 private theorem signedLine_jet {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
-    (f : X → B) (x y : X) (r : ℕ) (reg : ContDiff ℝ r f) :
+    (f : (E n) → B) (x y : (E n)) (r : ℕ) (reg : ContDiff ℝ r f) :
     iteratedDeriv r (fun d : ℝ ↦ f (x + d • (-y))) 0 = iteratedFDeriv ℝ r f x (fun _ ↦ -y) := by
   let T := (ContinuousLinearMap.id ℝ ℝ).smulRight (-y)
   let g := fun v ↦ f (x+v)
@@ -431,7 +422,7 @@ highest width derivative, and its integrability is charged in the final
 price. Compactness of the angular variable gives no such spatial tail
 estimate by itself. -/
 theorem PrimaryTaylorSource.centerLine_integralTaylor (t : Θ) (j q : ℕ) {r d : ℝ} (hr : 0 < r)
-    (hd : d ∈ Icc 0 r) (majorant : X → ℝ) (integrable : Integrable majorant L.measure)
+    (hd : d ∈ Icc 0 r) (majorant : (E n) → ℝ) (integrable : Integrable majorant L.measure)
     (smooth : ∀ y, ContDiff ℝ (q+1) (L.centerAmplitude t j y))
     (derivBound : ∀ᵐ y ∂L.measure, ∀ s ∈ Icc 0 r,
       ‖iteratedDeriv (q+1) (fun v : ℝ ↦ L.centerAmplitude t j y (L.native+v • (-y))) s‖ ≤ majorant y)
@@ -441,19 +432,19 @@ theorem PrimaryTaylorSource.centerLine_integralTaylor (t : Θ) (j q : ℕ) {r d 
     ‖L.observe (∫ y, L.centerAmplitude t j y (L.native+d • (-y)) ∂L.measure) -
       ∑ a ∈ Finset.range (q+1), d^a • L.moment t j a‖ ≤
       ‖L.observe‖ * ((d^(q+1)/(q.factorial : ℝ)) * ∫ y, majorant y ∂L.measure) := by
-  let line := fun (y : X) (s : ℝ) ↦ L.centerAmplitude t j y (L.native+s • (-y))
-  let cov := fun (a : ℕ) (y : X) ↦ iteratedFDeriv ℝ a (L.centerAmplitude t j y) L.native (fun _ ↦ -y)
+  let line := fun (y : (E n)) (s : ℝ) ↦ L.centerAmplitude t j y (L.native+s • (-y))
+  let cov := fun (a : ℕ) (y : (E n)) ↦ iteratedFDeriv ℝ a (L.centerAmplitude t j y) L.native (fun _ ↦ -y)
   let c := fun a : ℕ ↦ d^a * (a.factorial : ℝ)⁻¹
   let n := Finset.range (q+1)
-  have along (y : X) : ContDiff ℝ (q+1) (line y) :=
+  have along (y : (E n)) : ContDiff ℝ (q+1) (line y) :=
     (smooth y).comp (contDiff_const.add (contDiff_id.smul contDiff_const))
-  have coeff (a : ℕ) (ha : a ∈ n) (y : X) : iteratedDeriv a (line y) 0 = cov a y :=
+  have coeff (a : ℕ) (ha : a ∈ n) (y : (E n)) : iteratedDeriv a (line y) 0 = cov a y :=
     signedLine_jet _ _ _ _ ((smooth y).of_le (by exact_mod_cast (show a ≤ q+1 from by have := Finset.mem_range.mp ha; omega)))
   have ci (a : ℕ) (ha : a ∈ n) : Integrable (fun y ↦ c a • cov a y) L.measure :=
     (coefficientInt a (by have := Finset.mem_range.mp ha; omega)).smul (c a)
   have moment (a : ℕ) : d^a • L.moment t j a = L.observe (c a • ∫ y, cov a y ∂L.measure) := by
     simp only [PrimaryTaylorSource.moment,PrimaryTaylorSource.centerAmplitude,cov,c,map_smul,smul_smul]
-  let tail : X → Cov := fun y ↦ line y d - ∑ a ∈ n, c a • cov a y
+  let tail : (E n) → (StrongDual ℝ S) := fun y ↦ line y d - ∑ a ∈ n, c a • cov a y
   have identify : L.observe (∫ y, tail y ∂L.measure) =
       L.observe (∫ y, line y d ∂L.measure) - ∑ a ∈ n, d^a • L.moment t j a := by
     simp only [tail,integral_sub actualInt (integrable_finsetSum _ ci),integral_finsetSum _ ci,
@@ -521,7 +512,7 @@ majorants apply to the actual derivatives on the translated-center
 paths. Their integrals are taken before electing the evaluation width.
 The width multiplication supplies the missing power for each row. -/
 theorem PrimaryTaylorSource.centerOperator_remainder (t : Θ) (q : ℕ) {r : ℝ} (hr : 0 < r)
-    (majorant : ℕ → X → ℝ) (integrable : ∀ j ≤ q, Integrable (majorant j) L.measure)
+    (majorant : ℕ → (E n) → ℝ) (integrable : ∀ j ≤ q, Integrable (majorant j) L.measure)
     (smooth : ∀ j ≤ q, ∀ y, ContDiff ℝ (q-j+1) (L.centerAmplitude t j y))
     (derivBound : ∀ j ≤ q, ∀ᵐ y ∂L.measure, ∀ s ∈ Icc 0 r,
       ‖iteratedDeriv (q-j+1) (fun v : ℝ ↦ L.centerAmplitude t j y (L.native+v • (-y))) s‖ ≤ majorant j y)
@@ -565,17 +556,14 @@ section FullSource
 variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   {Ω : Type*} [MeasurableSpace Ω]
-local notation "X" => E n
-local notation "Y" => E (criticalDim n)
-local notation "Cov" => StrongDual ℝ S
-variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ} {«D» : NormalMeanChart (n := n) S k F e σ}
+variable {F : M → (E (criticalDim n))} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ} {«D» : NormalMeanChart (n := n) S k F e σ}
   {A : (z : «D».domain) → PhysicalMeanCover (n := n) «D» z.1 z.2 Ω} (L : MaterialPrimarySource (n := n) A)
 
 /-- Derivative data for an angular integral with the native law at this
 center. The law can be infinite. The data carry the dominating function
 of the actual highest derivative and the integrability of the actual
 term and the original coefficients, before estimating the remainder. -/
-structure MaterialAngularDerivativeTable (L : MaterialPrimarySource (n := n) A) (q : ℕ) (cap : ℝ) (x y : X) (d : ℝ) where
+structure MaterialAngularDerivativeTable (L : MaterialPrimarySource (n := n) A) (q : ℕ) (cap : ℝ) (x y : (E n)) (d : ℝ) where
   majorant : Ω → ℝ
   integrable : Integrable majorant (L.siteLaw x)
   regular : ∀ᵐ θ ∂L.siteLaw x, ∀ s ∈ Icc 0 cap, ContDiffAt ℝ (q+1) (L.physicalExtension x y θ) s
@@ -583,7 +571,7 @@ structure MaterialAngularDerivativeTable (L : MaterialPrimarySource (n := n) A) 
   actual : Integrable (fun θ ↦ L.physicalKernel x y θ d) (L.siteLaw x)
   coefficients : ∀ j ≤ q, Integrable (L.kernelCoefficient j x y) (L.siteLaw x)
 
-theorem MaterialAngularDerivativeTable.remainder {L : MaterialPrimarySource (n := n) A} {q : ℕ} {cap d : ℝ} {x y : X}
+theorem MaterialAngularDerivativeTable.remainder {L : MaterialPrimarySource (n := n) A} {q : ℕ} {cap d : ℝ} {x y : (E n)}
     (T : MaterialAngularDerivativeTable L q cap x y d) (hc : 0 < cap) (hd : 0 < d) (small : d ≤ cap) :
     ‖(∫ θ, L.physicalKernel x y θ d ∂L.siteLaw x) -
       ∑ j ∈ Finset.range (q+1), d^j • (∫ θ, L.kernelCoefficient j x y θ ∂L.siteLaw x)‖ ≤
@@ -609,9 +597,9 @@ theorem MaterialAngularDerivativeTable.remainder {L : MaterialPrimarySource (n :
   rw [← eq]
   simpa only [integral_const_mul] using norm_integral_le_of_norm_le (T.integrable.const_mul (d^(q+1)/(q.factorial : ℝ))) hrem
 
-def MaterialPrimarySource.shiftedCenter (y : X) (d : ℝ) := L.center + d • (-y)
+def MaterialPrimarySource.shiftedCenter (y : (E n)) (d : ℝ) := L.center + d • (-y)
 
-def MaterialPrimarySource.physicalAmplitude (t : MeanIntensityField A) (y : X) (d : ℝ) : Cov :=
+def MaterialPrimarySource.physicalAmplitude (t : MeanIntensityField A) (y : (E n)) (d : ℝ) : (StrongDual ℝ S) :=
   let x := L.shiftedCenter y d
   (L.siteIntensity t x * L.centerJacobian x) • ∫ θ, L.physicalKernel x y θ d ∂L.siteLaw x
 
@@ -622,12 +610,12 @@ the translated-center price is the sum of the signed moment row prices.
 Both bounds come from actual derivative integrals. -/
 theorem MaterialPrimarySource.continuumTaylor_remainder (t : MeanIntensityField A) (q : ℕ) {cap : ℝ} (hc : 0 < cap)
     (angles : ∀ d, 0 < d → d ≤ cap → ∀ y, MaterialAngularDerivativeTable L q cap (L.shiftedCenter y d) y d)
-    (envelope : X → ℝ) (envelopeInt : Integrable envelope L.nativeMeasure)
+    (envelope : (E n) → ℝ) (envelopeInt : Integrable envelope L.nativeMeasure)
     (density : ∀ d (hd : 0 < d) (small : d ≤ cap), ∀ᵐ y ∂L.nativeMeasure,
       let x := L.shiftedCenter y d
       |L.siteIntensity t x * L.centerJacobian x| * (∫ θ, (angles d hd small y).majorant θ ∂L.siteLaw x) ≤ envelope y)
     (sourceInt : ∀ d, 0 < d → d ≤ cap → Integrable (fun y ↦ L.physicalAmplitude t y d) L.nativeMeasure)
-    (major : ℕ → X → ℝ) (majorInt : ∀ j ≤ q, Integrable (major j) L.nativeMeasure)
+    (major : ℕ → (E n) → ℝ) (majorInt : ∀ j ≤ q, Integrable (major j) L.nativeMeasure)
     (smooth : ∀ j ≤ q, ∀ y, ContDiff ℝ (q-j+1) (L.toTaylor.centerAmplitude t j y))
     (centerBound : ∀ j ≤ q, ∀ᵐ y ∂L.nativeMeasure, ∀ s ∈ Icc 0 cap,
       ‖iteratedDeriv (q-j+1) (fun a ↦ L.toTaylor.centerAmplitude t j y (L.shiftedCenter y a)) s‖ ≤ major j y)
