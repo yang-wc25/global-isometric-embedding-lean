@@ -410,6 +410,34 @@ structure AppliedLastWaveform (T : TerminalFourierData Reg Res Mode (CriticalEmb
   sample : terminalObservation window.center window.scale c s z ∈ window.observations
   anchor : TerminalWaveformAnchor window F slope m e anchorFee
 
+/-- Assemble the final chart from the physical displacement on its native
+domain. The observed sample supplies a point of that domain, where the
+actual map difference gives a zero-price absolute position reading. -/
+def AppliedLastWaveform.of_applied_displacement
+    {T₀ : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
+    {data : SlowDebit.FourPartData Ord Res Ax Mode Site X} {S₀ : FourPartEntryMaterial (W := «W») T₀ data}
+    {hist : HistoryPrices} {shapeHist : ShapePrices} {J q m : ℕ} {C a oldError oldWidth : ℝ}
+    {F : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ}
+    {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale} (fee : ℝ≥0)
+    (w : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n))
+    (frame : OldFrame n (criticalDim n) q) (geometry : FourPartEntryWindow S₀ J C hist w a)
+    (position : TerminalPositionInputs w J S₀.compact S₀.openSet S₀.initial)
+    (shape : ShapeInputs J S₀.compact S₀.openSet S₀.initial shapeHist w frame)
+    (previousError : w.eOld ≤ oldError) (previousWidth : (shape.previousWidth : ℝ) = oldWidth)
+    (finalWidth : w.scale = s) (applied : TerminalStageReading w (terminalDebit T₀ data a) F D slope m e)
+    (sample : terminalObservation w.center w.scale c s z ∈ w.observations)
+    (displacement : ∀ y ∈ w.domain, (F (m+1)-F m) (e.symm (w.point y)) = (w.scale : ℝ) • w.Z y) :
+    AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) T₀ data S₀ hist shapeHist J q m C a fee oldError oldWidth
+      F D slope e c z s := by
+  refine ⟨w,frame,geometry,position,shape,previousError,previousWidth,finalWidth,applied,sample,?_⟩
+  let y := terminalObservation w.center w.scale c s z
+  have inside : y ∈ w.domain := geometry.valid.observed sample
+  have actual : F (m+1) (e.symm (w.point y)) = F m (e.symm (w.point y)) + (w.scale : ℝ) • w.Z y :=
+    (sub_eq_iff_eq_add.mp (displacement y inside)).trans (add_comm _ _)
+  obtain ⟨z₀,hz₀,paid⟩ := terminalWaveformAnchor_of_applied_position
+    (w:=w) (F:=F) (slope:=slope) (i:=m) (e:=e) applied.strength y inside actual
+  exact ⟨z₀,hz₀,paid.trans fee.property⟩
+
 /-- Reading the final-to-previous radius from the actual shape input
 recovers the elected terminal ratio, before applying either estimator. -/
 theorem AppliedLastWaveform.width_ratio {T₀ : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
