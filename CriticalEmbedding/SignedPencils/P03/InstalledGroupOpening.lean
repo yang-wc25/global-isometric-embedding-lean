@@ -37,28 +37,35 @@ local notation "Cov" => StrongDual ℝ X
 local notation "W₀" => measuredHeldForms b B
 local notation "C₀" => measuredHeldResidual b B (R.domRestrict B.ker)
 
+private def installedOpeningRightEquiv :
+    rightAt W₀ C₀ (f.mark g).u ≃ₗ[ℝ] (mixedStressRieszPencil j C (f.mark g).u).ker :=
+  LinearEquiv.ofEq _ _ ((a.groupRight (f.mark g).u).symm.trans
+    (mixedStressRieszPencil_ker j C (f.mark g).u).symm)
+
 /-- The same enclosed pair in the Riesz kernel of the full shape. -/
 def installedOpeningRight : Fin 2 → (mixedStressRieszPencil j C (f.mark g).u).ker :=
-  let u := (f.mark g).u
-  let e : rightAt W₀ C₀ u ≃ₗ[ℝ] (mixedStressRieszPencil j C u).ker :=
-    LinearEquiv.ofEq _ _ ((a.groupRight u).symm.trans (mixedStressRieszPencil_ker j C u).symm)
-  fun ν => e (reframe (f.mark g).rightPair (f.frame g) ν)
+  (installedOpeningRightEquiv f g).toLinearMap ∘ reframe (f.mark g).rightPair (f.frame g)
 
 /-- The original elected stress coordinates on the actual physical left
 space, with no second choice of basis. -/
 def installedOpeningLeft : Basis (Fin 96) ℝ (mixedStressRieszPencil j C (f.mark g).u).rangeᗮ :=
   (f.mark g).leftBasis.map (a.groupLeft (f.mark g).u).symm
 
+private theorem independent_transport_of_orthonormal_image
+    {V W Z : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
+    (e : V ≃ₗ[ℝ] W) (L : V →ₗ[ℝ] Z) (v : Fin 2 → V) (h : Orthonormal ℝ (L ∘ v)) :
+    LinearIndependent ℝ (e.toLinearMap ∘ v) :=
+  (LinearIndependent.of_comp (v := v) L h.linearIndependent).map'
+    e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
+
 set_option maxHeartbeats 800000 in
 /-- The full physical normal identity gives independence of the central
 right pair, even when the held target has smaller dimension. -/
 theorem installedOpeningRight_independent : LinearIndependent ℝ (installedOpeningRight f g) := by
-  let u := (f.mark g).u
-  let e : rightAt W₀ C₀ u ≃ₗ[ℝ] (mixedStressRieszPencil j C u).ker :=
-    LinearEquiv.ofEq _ _ ((a.groupRight u).symm.trans (mixedStressRieszPencil_ker j C u).symm)
-  let v := reframe (f.mark g).rightPair (f.frame g)
-  have hi : LinearIndependent ℝ v := LinearIndependent.of_comp (a.groupNormal hC u) (f.normal g).linearIndependent
-  exact hi.map' e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
+  unfold installedOpeningRight
+  exact independent_transport_of_orthonormal_image (installedOpeningRightEquiv f g)
+    (a.groupNormal hC (f.mark g).u) (reframe (f.mark g).rightPair (f.frame g)) (f.normal g)
 
 variable {D : Submodule ℝ Cov} {l : StrongDual ℝ Cov} {ξ : Cov}
     (P : InstalledGroupChart j C τ s D l ξ) (hsheet : sheet ⊆ P.carrier)
@@ -74,9 +81,10 @@ theorem installedGroup_signed_opening_frames (hn : fixedDimensionThreshold ≤ n
     let L := installedOpeningLeft f g
     let red := (mixedStressRieszPencil j C u).rangeᗮ.orthogonalProjectionOnto
     let row := fun z : Fin 96 → ℝ => (L.dualBasis.equivFun.symm z).toContinuousLinearMap.comp red
-    ∃ ψ : ℝ × ℝ → materialChartTangent D l, ∃ r : ℝ × ℝ → Fin 2 → Cov,
+    let T : Submodule ℝ Cov := materialChartTangent D l
+    ∃ ψ : ℝ × ℝ → T, ∃ r : ℝ × ℝ → Fin 2 → Cov,
       ∃ left : ℝ × ℝ → Fin 2 → StrongDual ℝ C.ker,
-        let θ := fun z => u + (materialChartTangent D l).subtypeL (ψ z)
+        let θ := fun z : ℝ × ℝ => u + (ψ z : Cov)
         (∀ t, θ (0,t) = u ∧ r (0,t) = fun ν => (installedOpeningRight f g ν : Cov)) ∧
         (∀ t, left (0,t) = ![row a₀,row (c₀+t • c₁)]) ∧
         ∀ᶠ z in 𝓝 ((0,0):ℝ × ℝ), ContDiffAt ℝ ∞ θ z ∧
@@ -86,7 +94,8 @@ theorem installedGroup_signed_opening_frames (hn : fixedDimensionThreshold ≤ n
           (∀ h w, left z h (mixedStressRieszPencil j C (θ z) w) = 0) ∧
           (z.1 ≠ 0 → finrank ℝ (mixedStressPencil j C (θ z)).ker = 2) := by
   have pt := P.materialPoint (hsheet (f.mark g).onSheet)
-  exact exists_signed_opened_material_frames j C hC (a.dimension hn hY) (f.mark g).u
+  exact exists_signed_opened_material_frames (P := ↥(materialChartTangent D l))
+    j C hC (a.dimension hn hY) (f.mark g).u
     (materialChartTangent D l).subtypeL τ s pt.sign pt.normal (installedOpeningRight f g)
     (installedOpeningRight_independent f g) (installedOpeningLeft f g) a₀ c₀ c₁ hrows
 
@@ -119,3 +128,4 @@ theorem installedGroup_opened_phase_of_rank_and_readings {ν : Type*} [Fintype �
     (installedOpeningRight f g 0) (installedOpeningRight f g 1) (installedOpeningLeft f g) hread hδ
 
 end CriticalEmbedding.SignedPencils.P03
+

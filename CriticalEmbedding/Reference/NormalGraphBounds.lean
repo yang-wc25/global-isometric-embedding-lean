@@ -1727,8 +1727,11 @@ private theorem normalDiag_six_shears {ι : Type*} [Fintype ι] [DecidableEq ι]
   all_goals try subst l
   all_goals try contradiction
   all_goals simp only [col, *, ↓reduceIte]
+  all_goals clear col
   all_goals simp only [Matrix.transvection, Matrix.add_apply, Matrix.single_apply, Matrix.one_apply]
-  all_goals (try split_ifs) <;> subst_vars <;> (try simp_all) <;> (try field_simp [nc]) <;> ring
+  all_goals (try split_ifs) <;> first
+    | solve | field_simp [nc] <;> ring
+    | exfalso; grind only
 
 /-- An explicit real-parameter path of determinant-one matrices from the
 identity to any prescribed matrix. Each transvection coefficient varies
