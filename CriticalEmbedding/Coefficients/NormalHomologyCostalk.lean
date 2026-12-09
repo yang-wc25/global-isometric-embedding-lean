@@ -29,9 +29,10 @@ def neighborhoodPair (G N : Set P) : TopPair.{0} :=
   TopPair.ofSubset (X := TopCat.of N) {p | p.val∈G}
 
 def includePair (G : Set P) {N M : Set P} (h : N⊆M) : neighborhoodPair G N ⟶ neighborhoodPair G M := by
-  let f : C(N,M) := ⟨Set.inclusion h,continuous_subtype_val.subtype_mk _⟩
+  let f : C(N,M) := ⟨Set.inclusion h,continuous_subtype_val.subtype_mk (fun x : N => h x.property)⟩
   exact TopPair.ofHom (TopCat.ofHom f) (TopCat.ofHom
-    ⟨fun x => ⟨f x.val,x.property⟩,(f.continuous.comp continuous_subtype_val).subtype_mk _⟩) rfl
+    ⟨fun x => ⟨f x.val,x.property⟩,(f.continuous.comp continuous_subtype_val).subtype_mk
+      (fun x : {p : N // p.val ∈ G} => x.property)⟩) rfl
 
 @[simp] theorem include_id (G N : Set P) : includePair G (Subset.rfl : N⊆N)=𝟙 (neighborhoodPair G N) := by
   apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro x <;> rfl
