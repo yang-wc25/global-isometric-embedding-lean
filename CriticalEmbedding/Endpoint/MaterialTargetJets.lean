@@ -4584,6 +4584,18 @@ theorem GlobalSamplingPrimary.chartMean_eventually_zero_off
   exact ⟨room.mono fun p hp ↦ image_eq_zero_of_notMem_tsupport (fun h ↦ hp ((supported θ).1 h)),
     room.mono fun p hp ↦ image_eq_zero_of_notMem_tsupport (fun h ↦ hp ((supported θ).2 h))⟩
 
+private theorem registered_sample_eq_mean_off
+    {n N : ℕ} {M Θ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [MeasurableSpace Θ] (B : GlobalSamplingPrimary Θ n M) (ob : OpenPartialHomeomorph M (E n))
+    (hob : ob ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) (μ : Measure Θ)
+    (weight : Fin N → ℝ) (node : Fin N → Θ) (body : Set M) (closed : IsClosed body)
+    (supported : ∀ θ, tsupport (B.realPosition θ) ⊆ body ∧ tsupport (B.imagPosition θ) ⊆ body)
+    {z : E n} (hz : z ∈ ob.target) (off : ob.symm z ∉ body) (u v : E n) :
+    (fun y ↦ (∑ h, weight h • B.chartMean ob (node h) y) u v) =ᶠ[𝓝 z]
+      (fun y ↦ (∫ θ, B.chartMean ob θ y ∂μ) u v) := by
+  filter_upwards [B.chartMean_eventually_zero_off ob hob body closed supported hz off] with y hy
+  simp only [hy,smul_zero,Finset.sum_const_zero,integral_zero]
+
 /-- Affine approximation of the actual angular observation jets pays the angular
 part of the broad registered mean. The same positive rule supplies the original
 positions and their moment identity at each active center of positive spatial mass.
@@ -4662,13 +4674,11 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
     have outside : (obs.chart i).symm z ∉ body c := by
       rw [chart i]
       exact fun hx ↦ miss (occupied i z hz c hc hx)
-    have zero := (obs.primary (param c)).chartMean_eventually_zero_off
-      (obs.chart i) (obs.maximal i) (body c) (closed c) (supported c hc)
-      (obs.inside i (window i hz)) outside
-    filter_upwards [zero] with y hy
-    change (∑ h, (rule c).weight h • (obs.primary (param c)).chartMean (L.chart i) ((rule c).node h) y) u v =
-      (∫ θ, (obs.primary (param c)).chartMean (obs.chart i) θ y ∂μ c) u v
-    simp only [sameChart,hy,smul_zero,Finset.sum_const_zero,integral_zero]
+    change (fun y ↦ (∑ h, (rule c).weight h •
+      (obs.primary (param c)).chartMean (L.chart i) ((rule c).node h) y) u v) =ᶠ[𝓝 z] _
+    rw [sameChart]
+    exact registered_sample_eq_mean_off _ _ (obs.maximal i) (μ c) (rule c).weight (rule c).node
+      (body c) (closed c) (supported c hc) (obs.inside i (window i hz)) outside u v
   have hδ : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
   refine ⟨spatialFee + ∑ c ∈ active i z, space c * fee c,right,paid,?_,rightJet⟩
   apply registered_active_cell_quadrature_jet (active i z) space nonneg (A i) (cellMean i) sample
@@ -4685,6 +4695,108 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registere
     rw [chart i] <;> rfl
   rw [diagonal] at bound
   exact bound
+
+/-- Fix a smooth material model and compact sets before the number of nodes, the
+cell laws and the registered primary are chosen. Its Taylor price is used only on
+cells where the actual primary fields have the stated local model. -/
+open scoped NNReal in
+theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_broad_registered_angular_taylor
+    {n q cnt P J : ℕ} {ι M BIdx F C Γ Θ Axis Par : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx] [Fintype C] [Fintype Axis]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [PseudoMetricSpace Γ] [CompactSpace Γ] [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
+    [NormedAddCommGroup Par] [NormedSpace ℝ Par]
+    (coords : Θ → Axis → ℝ) (continuousCoords : Continuous coords)
+    (f : (Par × E n) × EuclideanSpace ℝ Axis → ChartForm (E n)) (smooth : ContDiff ℝ ∞ f)
+    (K : Set Par) (W : Set (E n)) (centers : Set (EuclideanSpace ℝ Axis))
+    (compactK : IsCompact K) (compactW : IsCompact W) (compactCenters : IsCompact centers) (cap : ℝ) :
+    ∃ price > 0, ∀ (N : ℕ) (μ : C → Measure Θ)
+      (rule : ∀ c, PositiveMomentRule (μ c)
+        (polynomialMoments (polynomialMomentExponent (σ := Axis) P) coords) N)
+      (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+      (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)
+      (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (phase : (ℕ ⊕ ℕ) → M → ℝ)
+      (wave : (ℕ ⊕ ℕ) → ℝ) (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+      (means : Fin cnt → QuarticMeanField n M),
+      SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw
+        (0 : Fin 2).castSucc cnt means 0 →
+      ∀ (space : C → ℝ), (∀ c, 0 ≤ space c) →
+      ∀ (active : ι → E n → Finset C) (obs : GlobalPrimaryObservations Γ ι Θ n M J) (param : C → Γ)
+        (body : C → Set M), (∀ c, IsClosed (body c)) →
+      (∀ c, 0 < space c → ∀ θ, tsupport ((obs.primary (param c)).realPosition θ) ⊆ body c ∧
+        tsupport ((obs.primary (param c)).imagPosition θ) ⊆ body c) →
+      (∀ i z, z ∈ site.obs i → ∀ c, 0 < space c → (site.chart i).symm z ∈ body c → c ∈ active i z) →
+      (∀ i, obs.chart i = site.chart i) → (∀ i, site.obs i ⊆ obs.window i) →
+      ∀ (radius : C → ℝ) (carrierWave : C → Fin N → ℝ) (leading A : ι → E n → ChartForm (E n)),
+      let L := site.withMaterialPhases phase wave
+      let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+      let params := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) stress βbasis basis site.atlas win r m rates raw
+      let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc
+      let movement : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient
+      let error := (raw.meanError 0 : ℝ) * site.amplitude ^ (1 + 1 / 8 : ℝ)
+      let U : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=
+        ⟨spatialPrimaryWeight rule space (fun c ↦ obs.primary (param c)) carrierWave, sampledPrimaryLabel⟩
+      let cellMean := fun (i : ι) c ↦ obs.continuum (μ c) (param c) i
+      site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →
+      movement ≤ raw.meanMovement 0 → grade ≤ J →
+      (∀ i, EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -
+        chartTensorField (L.chart i) (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G
+          (finiteNormalMean Finset.univ means).field) y) (leading i) (L.chart i).target) →
+      (∀ i z, z ∈ L.obs i → ∀ c ∈ active i z, 0 < space c →
+        IsProbabilityMeasure (μ c) ∧ z ∈ W ∧ radius c ∈ Icc 0 cap ∧
+        ∃ a ∈ K, ∃ x ∈ centers, ∀ θ, (obs.primary (param c)).chartMean (obs.chart i) θ =ᶠ[𝓝 z]
+          fun y ↦ f ((a,y),x + radius c • angularVector coords θ)) →
+      (∀ i z, z ∈ L.obs i → ∀ k ≤ grade, ∀ u v : E n, ∃ spatialFee right : ℝ,
+        (spatialFee + ∑ c ∈ active i z, space c * ((L.δ^k * (price * (radius c)^(P+1))) *
+          (‖u‖ * ‖v‖))) + right ≤ error * (‖u‖ * ‖v‖) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ A i y u v - (∑ c, space c • cellMean i c y) u v)
+          z k L.δ spatialFee) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ leading i y u v - A i y u v) z k L.δ right)) →
+      Nonempty (MaterialGridMeanData (q := q) stress βbasis basis site phase wave r m rates raw U U U
+        (0 : Fin 2).castSucc) := by
+  classical
+  obtain ⟨price,pos,estimate⟩ := exists_registered_native_angular_jet_price coords continuousCoords f smooth
+    K W centers compactK compactW compactCenters cap P J
+  refine ⟨price,pos,?_⟩
+  intro N μ rule stress βbasis basis site phase wave r m rates raw means source space nonneg active obs param
+    body closed supported occupied chart window radius carrierWave leading A L win params grade movement
+    error U cellMean width loss reserve fits read model costs
+  refine ⟨MaterialGridMeanData.of_broad_registered_cell_error_jets (q := q) stress βbasis basis
+    site phase wave r m rates raw means source rule space nonneg (fun c ↦ obs.primary (param c))
+    carrierWave leading A width loss reserve read ?_⟩
+  intro i z hz k hk u v
+  obtain ⟨spatialFee,right,paid,spatial,rightJet⟩ := costs i z hz k hk u v
+  let sampled := fun c (y : E n) ↦ ∑ h, (rule c).weight h •
+    (obs.primary (param c)).chartMean (L.chart i) ((rule c).node h) y
+  let fee := fun c ↦ (L.δ^k * (price * (radius c)^(P+1))) * (‖u‖ * ‖v‖)
+  have hδ : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
+  have sameChart : L.chart i = obs.chart i := (chart i).symm
+  have seen := obs.inside i (window i hz)
+  refine ⟨spatialFee + ∑ c ∈ active i z, space c * fee c,right,paid,?_,rightJet⟩
+  apply registered_active_cell_quadrature_jet (active i z) space nonneg (A i) (cellMean i) sampled
+    u v z k hδ fee spatial
+  · intro c miss hc
+    have outside : (obs.chart i).symm z ∉ body c := by
+      rw [chart i]
+      exact fun hx ↦ miss (occupied i z hz c hc hx)
+    change (fun y ↦ (∑ h, (rule c).weight h •
+      (obs.primary (param c)).chartMean (L.chart i) ((rule c).node h) y) u v) =ᶠ[𝓝 z] _
+    rw [sameChart]
+    exact registered_sample_eq_mean_off _ _ (obs.maximal i) (μ c) (rule c).weight (rule c).node
+      (body c) (closed c) (supported c hc) seen outside u v
+  · intro c hit hc
+    obtain ⟨prob,member,range,a,ha,x,hx,germ⟩ := model i z hz c hit hc
+    letI := prob
+    have angular := estimate (μ c) N (rule c) (obs.family.atInput (param c) i)
+      a ha z member seen x hx (radius c) range germ k (hk.trans fits) L.δ hδ u v
+    change Nonempty (QuarticComponentJet (fun y ↦ (∑ h, (rule c).weight h •
+      (obs.primary (param c)).chartMean (L.chart i) ((rule c).node h) y) u v - cellMean i c y u v)
+      z k L.δ (fee c))
+    rw [sameChart]
+    exact angular
 
 /-- The registered spatial primary and the placed broad mean use the same observed
 Hermitian integral in both quadrature errors. -/

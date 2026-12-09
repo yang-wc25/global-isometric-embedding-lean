@@ -1,5 +1,6 @@
 import CriticalEmbedding.Endpoint.MeanKernelCompatibility
 import CriticalEmbedding.Endpoint.MeanFourierAssembly
+import CriticalEmbedding.Endpoint.AngularTaylorCubature
 import CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation
 import GlobalEmbedding.Offline.CompactParametricIntegral
 import Mathlib.Analysis.Calculus.ParametricIntegral
@@ -742,6 +743,73 @@ theorem registered_active_cell_quadrature_jet {Cell : Type*} [Fintype Cell]
       _ = _ := Finset.sum_congr rfl (fun c hc ↦ by simp [localFee, hc])
   rw [← price]
   exact registered_cell_quadrature_jet mass hm A mean sample u v z k hδ localFee spatial priced
+
+/-- Buy the angular Taylor price on the compact model before choosing the
+cell law or its positive rule. The original observation germ identifies
+all native derivatives, so the rule used in the sampled tensor pays its
+own angular row at every observation order. -/
+theorem exists_registered_native_angular_jet_price {Axis Par : Type*} [Fintype Axis]
+    [NormedAddCommGroup Par] [NormedSpace ℝ Par]
+    (coords : Θ → Axis → ℝ) (cc : Continuous coords)
+    (f : (Par × X₀) × EuclideanSpace ℝ Axis → ChartForm X₀) (smooth : ContDiff ℝ ∞ f)
+    (K : Set Par) (W : Set X₀) (S : Set (EuclideanSpace ℝ Axis))
+    (hK : IsCompact K) (hW : IsCompact W) (hS : IsCompact S) (cap : ℝ) (P m : ℕ) :
+    ∃ C > 0, ∀ (μ : Measure Θ) [IsProbabilityMeasure μ] (N : ℕ)
+      (R : PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := Axis) P) coords) N)
+      (obs : NativeMeanObservation Θ X₀ (ChartForm X₀) m),
+      ∀ a ∈ K, ∀ z ∈ W, z ∈ obs.domain → ∀ x ∈ S, ∀ ρ ∈ Icc (0 : ℝ) cap,
+      (∀ θ, obs.field θ =ᶠ[𝓝 z] fun y ↦ f ((a,y),x + ρ • angularVector coords θ)) →
+      ∀ k ≤ m, ∀ δ : ℝ, 0 ≤ δ → ∀ u v : X₀,
+      Nonempty (QuarticComponentJet (fun y ↦
+        (∑ i, R.weight i • obs.field (R.node i) y) u v - obs.mean μ y u v)
+        z k δ ((δ^k * (C * ρ^(P+1))) * (‖u‖ * ‖v‖))) := by
+  classical
+  obtain ⟨s₀, hs₀⟩ := isCompact_univ.exists_bound_of_continuousOn
+    (angularVector_continuous coords cc).continuousOn
+  let size := max 1 s₀
+  have hsize : 0 < size := zero_lt_one.trans_le (le_max_left _ _)
+  have sizes (θ : Θ) : ‖angularVector coords θ‖ ≤ size :=
+    (hs₀ θ (mem_univ θ)).trans (le_max_right _ _)
+  let tube := angularMaterialTube coords (K ×ˢ W) S cap
+  have compact : IsCompact tube := angularMaterialTube_compact cc (hK.prod hW) hS cap
+  have perOrder (j : Fin (m+1)) := compact.exists_bound_of_continuousOn
+    (spatial_slice_jet_continuous (nativeAngularJet f j.val) (nativeAngularJet_smooth f smooth j.val) (P+1)).continuousOn
+  choose H held using perOrder
+  let B := 1 + ∑ j, |H j|
+  have hB : 0 < B := add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg (fun _ _ ↦ abs_nonneg _))
+  have covers (j : Fin (m+1)) : H j ≤ B := by
+    have h := Finset.single_le_sum (f := fun i ↦ |H i|) (fun i _ ↦ abs_nonneg _) (Finset.mem_univ j)
+    dsimp only [B]
+    linarith [le_abs_self (H j)]
+  let C := 2*B*size^(P+1)/(P.factorial : ℝ)
+  refine ⟨C, by dsimp only [C]; positivity, ?_⟩
+  intro μ prob N R obs a ha z hz seen x hx ρ hρ same k hk δ hδ u v
+  let ang := fun p ↦ nativeAngularJet f k ((a,z),p)
+  have localSmooth : ContDiff ℝ (P+1) ang :=
+    ((nativeAngularJet_smooth f smooth k).comp (contDiff_const.prodMk contDiff_id)).of_le (by simp)
+  let j : Fin (m+1) := ⟨k, by omega⟩
+  have error := R.angular_taylor_error cc ang localSmooth x ρ size B hρ.1 hB.le sizes
+    (fun θ t ht ↦ (held j _ (angularMaterialTube_segment ⟨ha,hz⟩ hx hρ θ ht)).trans (covers j))
+  have read (θ : Θ) : obs.jet k z θ = ang (x + ρ • angularVector coords θ) :=
+    ((same θ).iteratedFDeriv ℝ k).eq_of_nhds
+  let sampled := fun y ↦ ∑ i, R.weight i • obs.field (R.node i) y
+  have rs (i : Fin N) : ContDiffAt ℝ k (obs.field (R.node i)) z :=
+    ((obs.regular _).contDiffAt (obs.openDomain.mem_nhds seen)).of_le (by simp)
+  have rsample : ContDiffAt ℝ k sampled z := ContDiffAt.sum (s := Finset.univ)
+    (fun i _ ↦ (rs i).const_smul (R.weight i))
+  have rmean : ContDiffAt ℝ k (obs.mean μ) z :=
+    ((obs.mean_regular μ).contDiffAt (obs.openDomain.mem_nhds seen)).of_le (by exact_mod_cast hk)
+  apply quadrature_bilinear_jet (f := sampled - obs.mean μ) obs.openDomain seen
+    (rsample.sub rmean).contDiffWithinAt hδ
+  rw [iteratedFDeriv_sub_apply rsample rmean, obs.mean_jet μ k (by omega) seen]
+  apply mul_le_mul_of_nonneg_left _ (pow_nonneg hδ k)
+  unfold sampled
+  rw [iteratedFDeriv_fun_sum_apply (fun i _ ↦ (rs i).const_smul (R.weight i))]
+  have jets (i : Fin N) : iteratedFDeriv ℝ k (fun y ↦ R.weight i • obs.field (R.node i) y) z =
+      R.weight i • ang (x + ρ • angularVector coords (R.node i)) :=
+    (iteratedFDeriv_const_smul_apply' (rs i)).trans (congrArg (R.weight i • ·) (read (R.node i)))
+  simp_rw [jets, read]
+  exact error.trans_eq (by dsimp only [C]; rw [mul_pow]; ring)
 
 /-- A common position/velocity price for an actual, already constructed
 global normal mean. The finite compact atlas is fixed before choosing
