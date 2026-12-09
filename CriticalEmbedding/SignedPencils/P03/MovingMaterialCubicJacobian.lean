@@ -61,7 +61,7 @@ theorem materialCubicRow_apply (T : MaterialCubicOperator Z X) (q : Z) (x y : X)
 
 end Forms
 
-private abbrev materialCubicOperatorNorm (Z X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+abbrev materialCubicOperatorNorm (Z X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] : NormedAddCommGroup (MaterialCubicOperator Z X) := by
   letI := materialCubicMapNorm X ℝ
   letI := materialCubicMapSpace X ℝ
@@ -69,9 +69,9 @@ private abbrev materialCubicOperatorNorm (Z X : Type*) [NormedAddCommGroup X] [N
   letI := materialCubicMapSpace X (X →L[ℝ] ℝ)
   exact materialCubicMapNorm Z (X →L[ℝ] X →L[ℝ] ℝ)
 
-attribute [local instance 2300] materialCubicOperatorNorm
+attribute [instance 2300] materialCubicOperatorNorm
 
-private abbrev materialCubicOperatorSpace (Z X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
+abbrev materialCubicOperatorSpace (Z X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] : NormedSpace ℝ (MaterialCubicOperator Z X) := by
   letI := materialCubicMapNorm X ℝ
   letI := materialCubicMapSpace X ℝ
@@ -79,7 +79,7 @@ private abbrev materialCubicOperatorSpace (Z X : Type*) [NormedAddCommGroup X] [
   letI := materialCubicMapSpace X (X →L[ℝ] ℝ)
   exact materialCubicMapSpace Z (X →L[ℝ] X →L[ℝ] ℝ)
 
-attribute [local instance 2300] materialCubicOperatorSpace
+attribute [instance 2300] materialCubicOperatorSpace
 
 section Readings
 

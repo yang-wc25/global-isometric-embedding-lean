@@ -62,13 +62,17 @@ private theorem represented_direction_smooth (U : Set S) (haxes : ContDiffOn ℝ
     ContDiffOn ℝ ∞ (fun s => movingCubicDirection piv D (axes s) i) U := by
   have h := ((realRowCoordinates X).symm.toContinuousLinearEquiv.contDiff.comp
     (movingCubicDirection_smooth piv D i)).comp_contDiffOn haxes
-  simpa only [Function.comp_def,LinearEquiv.symm_apply_apply,LinearEquiv.toContinuousLinearEquiv_apply] using h
+  change ContDiffOn ℝ ∞ (fun s => (realRowCoordinates X).symm
+    (realRowCoordinates X (movingCubicDirection piv D (axes s) i))) U at h
+  simpa only [LinearEquiv.symm_apply_apply] using h
 
 private theorem represented_right_smooth (U : Set S) (haxes : ContDiffOn ℝ ∞ axes U) (i : Fin 4) (j : Fin r) :
     ContDiffOn ℝ ∞ (fun s => movingCubicRight piv D B (axes s) i j) U := by
   have h := ((realRowCoordinates X).symm.toContinuousLinearEquiv.contDiff.comp
     (movingCubicRight_smooth piv D B i j)).comp_contDiffOn haxes
-  simpa only [Function.comp_def,LinearEquiv.symm_apply_apply,LinearEquiv.toContinuousLinearEquiv_apply] using h
+  change ContDiffOn ℝ ∞ (fun s => (realRowCoordinates X).symm
+    (realRowCoordinates X (movingCubicRight piv D B (axes s) i j))) U at h
+  simpa only [LinearEquiv.symm_apply_apply] using h
 
 theorem materialCommonMatrix_smooth (U : Set S) (hT : ContDiffOn ℝ ∞ T U)
     (haxes : ContDiffOn ℝ ∞ axes U) :
@@ -202,7 +206,9 @@ private theorem original_unfrozen_dimension (s : S) (hT : Function.Injective (ma
       (W.subtype.flip (movingCubicDirection piv D (axes s) j.1)).flip (B j.1 j.2 : X)) := by
     simpa only [hB] using hi
   have hr := fourUnfrozenRows_exact_dimension W C (movingCubicDirection piv D (axes s)) B i hn hW hdual
-  omega
+  calc
+    _ = finrank ℝ (fourUnfrozenRows W C (movingCubicDirection piv D (axes s)) B i) := he
+    _ = h - 3*r := by rw [← hr, Nat.add_sub_cancel]
 
 /-- All four unfrozen frames extend smoothly in the original material
 space, with their exact size paid by the independent readings. At
@@ -313,6 +319,8 @@ theorem moving_material_original_graph_completion
     ((hM.comp contDiff_fst.contDiffOn (fun _ hz => hz.1.1)).prodMk contDiff_snd.contDiffOn) (hsub l)
   have hN : finrank ℝ N+(4*r+k)+4*r=finrank ℝ Z := by
     have hp := hdim (fun j => (Sum.inr j : I))
+    change finrank ℝ N + finrank ℝ (I → ℝ) + finrank ℝ (FourCubicIndex r → ℝ) =
+      finrank ℝ Z at hp
     simpa [I,FourCompletionSlots,FourCubicIndex,Module.finrank_pi] using hp
   refine ⟨O,c,hO,⟨h₀,mem_iInter.mpr hV₀⟩,inter_subset_left,hc,hN,?_⟩
   intro s hs C G hρ hG hR v hv hLI
