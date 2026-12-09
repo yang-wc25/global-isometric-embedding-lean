@@ -136,10 +136,10 @@ theorem integerModulatedPositions_of_phase_extension («D» : κ → LocalMateri
   constructor
   · filter_upwards [same] with y hy
     simp only [integerModulatedPositions]
-    congr 1; funext i; rw [hy]
+    congr 1; funext i; dsimp only [old, new]; rw [hy]
   · filter_upwards [same] with y hy
     simp only [integerModulatedPositions]
-    congr 1; funext i; rw [hy]
+    congr 1; funext i; dsimp only [old, new]; rw [hy]
 
 theorem integerModulatedPositions_extension_jets («D» : κ → LocalMaterialPhase n M)
     (P : ∀ l, MaterialPhaseExtension («D» l)) (m : Row) («λ» : κ → ℝ)
