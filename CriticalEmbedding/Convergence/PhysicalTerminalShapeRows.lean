@@ -393,6 +393,118 @@ theorem exists_shape_model_family_floor (models : Set Tensor) (compact : IsCompa
     ∃ α : ℝ, 0 < α ∧ ∀ T ∈ models, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v T‖ := by
   exact abstractHessianFamilyFloor (V := X) (H₀ := Q) models compact span
 
+/-- Transport both the vector-valued form and its testing vector through
+the same output isometry. The resulting scalar bilinear form is unchanged. -/
+theorem normalHessianPair_output_isometry (U : Q ≃ₗᵢ[ℝ] Q) (v : Q) (T : Tensor) :
+    normalHessianPair (U v) (readTensor U.toContinuousLinearEquiv.toContinuousLinearMap T) =
+      normalHessianPair v T := by
+  apply ContinuousLinearMap.ext
+  intro x
+  apply ContinuousLinearMap.ext
+  intro y
+  exact U.inner_map_map v (T x y)
+
+section StressFits
+
+variable {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+
+/-- A compact set of surjective nominal stress operators pays a common
+lower bound for the dual test. The set can include every mark in the
+selected finite menu. -/
+private theorem exists_nominal_stress_dual_floor (rows : Set (S →L[ℝ] Q))
+    (compact : IsCompact rows) (onto : ∀ B ∈ rows, Surjective B) :
+    ∃ α > (0:ℝ), ∀ B ∈ rows, ∀ v : Q, α*‖v‖ ≤ ‖(innerSL ℝ v).comp B‖ := by
+  let test := fun z : (S →L[ℝ] Q) × Q ↦ ‖(innerSL ℝ z.2).comp z.1‖
+  have continuousTest : Continuous test :=
+    (((ContinuousLinearMap.compL ℝ S Q ℝ).continuous.comp
+      ((innerSL ℝ (E := Q)).continuous.comp continuous_snd)).clm_apply continuous_fst).norm
+  have positive : ∀ z ∈ rows ×ˢ Metric.sphere (0 : Q) 1, 0 < test z := by
+    rintro ⟨B,v⟩ hz
+    obtain ⟨s,hs⟩ := onto B hz.1 v
+    have unit : ‖v‖ = 1 := by simpa only [Metric.mem_sphere,dist_zero_right] using hz.2
+    apply norm_pos_iff.mpr
+    intro zero
+    have val := congrArg (fun L : StrongDual ℝ S ↦ L s) zero
+    change inner ℝ v (B s) = 0 at val
+    rw [hs,real_inner_self_eq_norm_sq,unit] at val
+    norm_num at val
+  obtain ⟨α,ha,lower⟩ := (compact.prod (isCompact_sphere (0 : Q) 1)).exists_forall_le'
+    continuousTest.continuousOn positive
+  refine ⟨α,ha,?_⟩
+  intro B hB v
+  by_cases hz : v = 0
+  · simpa only [hz,norm_zero,mul_zero] using (norm_nonneg ((innerSL ℝ (0 : Q)).comp B))
+  let u := ‖v‖⁻¹ • v
+  have unit : ‖u‖ = 1 := norm_smul_inv_norm hz
+  have bound := lower (B,u) ⟨hB,by simpa only [Metric.mem_sphere,dist_zero_right] using unit⟩
+  change α ≤ ‖(innerSL ℝ u).comp B‖ at bound
+  have scale : (innerSL ℝ u).comp B = ‖v‖⁻¹ • (innerSL ℝ v).comp B := by
+    apply ContinuousLinearMap.ext
+    intro s
+    exact real_inner_smul_left v (B s) _
+  have pos := norm_pos_iff.mpr hz
+  rw [scale,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr pos),← div_eq_inv_mul] at bound
+  exact (le_div_iff₀ pos).mp bound
+
+/-- Read a scalar bilinear form on a stress after pairing the original
+vector-valued tensor with its testing vector. Only the basis-coordinate
+identity of the actual stress reader is needed. -/
+private theorem normalHessianPair_stress_coordinates
+    (R : Form →L[ℝ] StrongDual ℝ S) (A : S →L[ℝ] Q) (T : Tensor)
+    (coordinate : ∀ s i, (A s) i =
+      R (normalHessianPair ((EuclideanSpace.basisFun (Fin q) ℝ) i) T) s) (v : Q) :
+    (innerSL ℝ v).comp A = R (normalHessianPair v T) := by
+  classical
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  have expand (z : Q) : inner ℝ v z = ∑ i, v i*z i := by
+    rw [PiLp.inner_apply]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [Real.inner_apply] <;> ring
+  have tensor : normalHessianPair v T = ∑ i, v i • normalHessianPair (e i) T := by
+    apply ContinuousLinearMap.ext
+    intro x
+    apply ContinuousLinearMap.ext
+    intro y
+    simp only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply]
+    change inner ℝ v (T x y) = ∑ i, v i*inner ℝ (e i) (T x y)
+    simpa only [e,EuclideanSpace.basisFun_inner] using expand (T x y)
+  apply ContinuousLinearMap.ext
+  intro s
+  change inner ℝ v (A s) = _
+  rw [expand,tensor,map_sum] <;>
+    simp only [map_smul,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+    e,coordinate,smul_eq_mul]
+
+/-- Price a full terminal tensor from its actual stress read, using the
+exact output isometry at the observed mark. All constants precede the
+tensor, the mark and the choice of isometry. -/
+theorem exists_terminal_shape_floor_of_isometric_stress_fit
+    (R : Form →L[ℝ] StrongDual ℝ S) (rows : Set (S →L[ℝ] Q))
+    (compact : IsCompact rows) (onto : ∀ B ∈ rows, Surjective B) :
+    ∃ α > (0:ℝ), 0 < α/(1+‖R‖) ∧ ∀ (T : Tensor) (A : S →L[ℝ] Q) (U : Q ≃ₗᵢ[ℝ] Q),
+      (∀ s i, (A s) i = R (normalHessianPair ((EuclideanSpace.basisFun (Fin q) ℝ) i) T) s) →
+      U.toContinuousLinearEquiv.toContinuousLinearMap.comp A ∈ rows →
+      ∀ v : Q, (α/(1+‖R‖))*‖v‖ ≤ ‖normalHessianPair v T‖ := by
+  obtain ⟨α,ha,floor⟩ := exists_nominal_stress_dual_floor rows compact onto
+  have pos : 0 < 1+‖R‖ := by positivity
+  refine ⟨α,ha,div_pos ha pos,?_⟩
+  intro T A U coord fit v
+  let L := U.toContinuousLinearEquiv.toContinuousLinearMap
+  have read : (innerSL ℝ (U v)).comp (L.comp A) = R (normalHessianPair (U v) (readTensor L T)) := by
+    rw [normalHessianPair_output_isometry U v T,← normalHessianPair_stress_coordinates R A T coord v]
+    apply ContinuousLinearMap.ext
+    intro s
+    exact U.inner_map_map v (A s)
+  have bound := floor (L.comp A) fit (U v)
+  rw [U.norm_map,read,normalHessianPair_output_isometry U v T] at bound
+  have paid := bound.trans (R.le_opNorm _)
+  calc
+    (α/(1+‖R‖))*‖v‖ = (α*‖v‖)/(1+‖R‖) := by ring
+    _ ≤ ‖normalHessianPair v T‖ := (div_le_iff₀ pos).mpr (by nlinarith only [paid,norm_nonneg (normalHessianPair v T)])
+
+end StressFits
+
 /-- Choose the held gain before the history-dependent coefficient.
 After K_C is known there is one reserve for the realized old discrepancy,
 the terminal width ratio and the terminal slope. -/
@@ -1015,6 +1127,70 @@ theorem exists_four_part_terminal_smoothed_shape_floor_of_model_floor
   simpa only [center] using And.intro (d2.trans (le_max_left (2*(history.firsts : ℝ)) readerPrice))
     (d3.trans (le_max_left (2*(history.firsts : ℝ)) readerPrice))
 
+/-- Use the compact nominal stress operators selected before the window.
+At an observed mark only the original tensor's read in its named output
+coordinates needs to land in the nominal family. -/
+theorem exists_four_part_terminal_smoothed_shape_floor_of_isometric_stress_fit
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    {Piece : Type*} [Finite Piece] {Mark : Piece → Type*} [∀ l, TopologicalSpace (Mark l)]
+    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (J : ℕ) (hJ : 1 ≤ J) (T : TerminalFourierData Reg Res Mode X Fib)
+    (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ) (K Ω : Set X)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T base e) Ω) (hi : ∀ e, 0 ≤ initial e)
+    (R : Form →L[ℝ] StrongDual ℝ S) (read : Tensor → S →L[ℝ] Q)
+    (coordinate : ∀ H s i, (read H s) i =
+      R (normalHessianPair ((EuclideanSpace.basisFun (Fin q) ℝ) i) H) s)
+    (core : ∀ l, Set (Mark l)) (compact : ∀ l, IsCompact (core l))
+    (nominal : ∀ l, Mark l → S →L[ℝ] Q) (regular : ∀ l, ContinuousOn (nominal l) (core l))
+    (onto : ∀ l x, x ∈ core l → Surjective (nominal l x)) :
+    ∃ α > (0:ℝ), let κ := α/(1+‖R‖)
+    0 < κ ∧
+    ∃ K₀ : ℝ, 0 < K₀ ∧ ∃ Cmin : ℝ, 1 ≤ Cmin ∧
+      ∀ C ≥ Cmin, ∀ history : ShapePrices, ∃ K_C : ℝ, 0 < K_C ∧ ∃ δ : ℝ, 0 < δ ∧ ∃ readerPrice : ℝ, 0 < readerPrice ∧
+      ∃ radius : ℝ, 0 < radius ∧ radius ≤ 1 ∧
+      ∀ (weight : Ord → X → ℝ) (pulseAmp pulseE : X → ℝ) (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
+      let data := terminalObservationData base weight pulseAmp pulseE rOrd rPulse rTerm
+      ∀ (w : Window Reg (Installation.TerminalMetricBudget.InstalledPacket.Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (f : OldFrame n (criticalDim n) q) (A : ℝ)
+      (a b : Res → (x : X) → Fin 2 → Fib x) (Q₁ : (x : X) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → X → E (criticalDim n)) (ρ : Ax → X → ℝ) (phase : Ax → X → ℝ),
+      let Tact := {T with cosAccel := a,sinAccel := b}
+      T.PreservesEnergy a b → w.main = packet Tact data Q₁ axis → w.receiverSize = receivingScale data axis ρ →
+      w.receiverFirst = receivingFirst data (fun i ↦ fderiv ℝ (phase i)) → w.C = C →
+      w.μ = A*data.terminalRatio → (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+      ∀ inputs : ShapeInputs J K Ω initial history w f, w.eOld+w.t+w.μ ≤ δ →
+      ((∀ y ∈ w.domain, packetAcceleration w.main w.center w.scale y =
+          terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y) →
+        ∀ y ∈ w.observations, ∃ (l : Piece) (x : Mark l) (U : Q ≃ₗᵢ[ℝ] Q),
+          x ∈ core l ∧ U.toContinuousLinearEquiv.toContinuousLinearMap.comp
+          (read (f.model C w.point y+readTensor (f.reader C y)
+            (terminalInstalledAcceleration Tact data Q₁ axis w.center w.scale y))) = nominal l x) →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerPrice ∧
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+K_C*(w.eOld+w.t+w.μ)) ∧
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ O : Set X, IsOpen O →
+        O ⊆ w.observations → O ⊆ atlas.observationSet c w.scale i →
+        TerminalHistorySmoothedRowObservation atlas g w f κ radius i c O inputs.physicalOld := by
+  classical
+  let rows : Set (S →L[ℝ] Q) := ⋃ l, (nominal l) '' core l
+  have compactRows : IsCompact rows := isCompact_iUnion fun l ↦ (compact l).image_of_continuousOn (regular l)
+  have ontoRows : ∀ B ∈ rows, Surjective B := by
+    intro B hB
+    obtain ⟨l,x,hx,rfl⟩ := Set.mem_iUnion.mp hB
+    exact onto l x hx
+  obtain ⟨α,ha,hκ,lower⟩ := exists_terminal_shape_floor_of_isometric_stress_fit R rows compactRows ontoRows
+  let κ := α/(1+‖R‖)
+  let fits := fun H : Tensor ↦ ∃ (l : Piece) (x : Mark l) (U : Q ≃ₗᵢ[ℝ] Q),
+    x ∈ core l ∧ U.toContinuousLinearEquiv.toContinuousLinearMap.comp (read H) = nominal l x
+  refine ⟨α,ha,hκ,?_⟩
+  apply exists_four_part_terminal_smoothed_shape_floor_of_model_floor (q := q) (Donor := Donor)
+    (Copy := Copy) atlas g J hJ T base initial K Ω hK hΩ hKΩ hφ hψ hi κ hκ fits
+  intro H matched
+  obtain ⟨l,x,U,hx,fit⟩ := matched
+  exact lower H (read H) U (coordinate H) (Set.mem_iUnion.mpr ⟨l,x,hx,fit.symm⟩)
+
 /-- Purchase the comparison radius from a compact spanning family of terminal tensors. -/
 theorem exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
     (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
@@ -1157,6 +1333,9 @@ end Smoothing
 #print axioms exists_four_part_terminal_smoothed_shape_floor_uniform_ratios
 #print axioms exists_four_part_terminal_smoothed_shape_floor_of_model_floor
 #print axioms exists_four_part_terminal_row_floor_of_model_floor
+#print axioms normalHessianPair_output_isometry
+#print axioms exists_terminal_shape_floor_of_isometric_stress_fit
+#print axioms exists_four_part_terminal_smoothed_shape_floor_of_isometric_stress_fit
 #print axioms exists_terminal_packet_model_jet_price
 
 end CriticalEmbedding.Convergence
