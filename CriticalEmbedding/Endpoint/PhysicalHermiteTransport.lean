@@ -2982,6 +2982,75 @@ theorem physicalHermite_cut_normal_row_variation_price
 
 #print axioms physicalHermite_cut_normal_row_variation_price
 
+/-- Buy the moving projection before the physical row is chosen. At the
+center the purchased right inverse pays for the actual metric section in
+the cut normal column, with its original profile and both row differences. -/
+theorem exists_physicalHermite_cut_normal_row_variation_price
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (R_B Mrow : ℝ) (N : ℕ) (first : 1 ≤ N) :
+    ∃ MP : ℝ, 0 ≤ MP ∧ ∀ (b : Width) (Ω K : Set X) (B : X → S →L[ℝ] Q),
+      IsOpen Ω → Convex ℝ K → K ⊆ Ω → (∀ x ∈ Ω, Function.Surjective (B x)) →
+      ContDiffOn ℝ ∞ B Ω →
+      (∀ i, 1 ≤ i → i ≤ N → ∀ z ∈ K, (b:ℝ)^i * ‖iteratedFDeriv ℝ i B z‖ ≤ Mrow) →
+      (∀ z ∈ K, ∃ R : Q →L[ℝ] S, (B z).comp R = ContinuousLinearMap.id ℝ Q ∧ ‖R‖ ≤ R_B) →
+      ∀ (c : X), c ∈ K → ∀ (d : ℝ), 0 < d → d ≤ (b:ℝ) →
+      ∀ (χ : X → ℝ) (bχ : Width) (Cχ : ℝ), ForcingJet N bχ univ univ χ Cχ → tsupport χ ⊆ K →
+      ∀ (m : ℝ) (p : SchwartzMap X ℝ) (L : StrongDual ℝ S) (w : ℕ),
+        let x := fun Y : X => c + d • Y
+        let P := fun z => metricKernelProjection met (B z)
+        let R₀ := metricRowRightInverse met (B c)
+        let price := ((2:ℝ)^N)^4 * ((max 1 (d/(bχ:ℝ)))^N * Cχ) *
+          |m| * ‖L‖ * ((1+MP)*R_B) * MP^2 * Mrow * (d/(b:ℝ)^2)
+        let rectangle := ∑ i ∈ Finset.range (N+1),
+          (SchwartzMap.seminorm ℝ w i p + 2 * SchwartzMap.seminorm ℝ (w+1) i p +
+            SchwartzMap.seminorm ℝ (w+2) i p)
+        ∀ (t : S) (Y : X) (k : ℕ), k ≤ N →
+          ‖Y‖^w * ‖iteratedFDeriv ℝ k (fun Z =>
+            χ (x Z) * ((m/d) * (p Z * L ((P (x Z)-P c) (R₀ ((B (x Z)-B c) (P (x Z) t))))))) Y‖ ≤
+            price * ‖t‖ * rectangle := by
+  obtain ⟨MP,hP,buy⟩ := exists_metricKernelProjection_field_jet_price (n := n) (W := Q)
+    met positive R_B Mrow N
+  refine ⟨MP,hP,?_⟩
+  intro b Ω K B op convex inside onto smooth row inverses c hc d hd fit χ bχ Cχ cut supp m p L w
+  intro x P R₀ price rectangle t Y k hk
+  have proj := buy b Ω K B op inside onto smooth row inverses
+  have center : ‖P c‖ ≤ MP := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using proj.budget.2.2 0 (Nat.zero_le N) c hc
+  obtain ⟨R,right,bound⟩ := inverses c hc
+  have transfer : R₀ = (ContinuousLinearMap.id ℝ S - P c).comp R := by
+    apply ContinuousLinearMap.ext
+    intro v
+    have restore : B c (R v) = v := DFunLike.congr_fun right v
+    change R₀ v = R v - (R v - R₀ (B c (R v)))
+    rw [restore,sub_sub_cancel]
+  have sectionBound : ‖R₀‖ ≤ (1+MP)*R_B := by
+    rw [transfer]
+    exact ((ContinuousLinearMap.id ℝ S - P c).opNorm_comp_le R).trans
+      (mul_le_mul ((norm_sub_le _ _).trans (add_le_add ContinuousLinearMap.norm_id_le center))
+        bound (norm_nonneg R) (add_nonneg zero_le_one hP))
+  have base := physicalHermite_cut_normal_row_variation_price met B c op convex inside hc b bχ
+    first hd fit smooth row proj χ cut supp m p L w t Y k hk
+  apply base.trans
+  let prefactor := ((2:ℝ)^N)^4 * ((max 1 (d/(bχ:ℝ)))^N * Cχ) * |m| * ‖L‖
+  change prefactor * ‖R₀‖ * MP^2 * Mrow * (d/(b:ℝ)^2) * ‖t‖ * rectangle ≤
+    prefactor * ((1+MP)*R_B) * MP^2 * Mrow * (d/(b:ℝ)^2) * ‖t‖ * rectangle
+  have rectNN : 0 ≤ rectangle := Finset.sum_nonneg fun i _ =>
+    add_nonneg (add_nonneg (apply_nonneg _ _) (mul_nonneg (by norm_num) (apply_nonneg _ _))) (apply_nonneg _ _)
+  have rowNN : 0 ≤ Mrow := (mul_nonneg (pow_nonneg b.property.le 1) (norm_nonneg _)).trans
+    (row 1 le_rfl first c hc)
+  have preNN : 0 ≤ prefactor := by
+    have cutNN := cut.budget.2.1
+    have wide : 0 ≤ max 1 (d/(bχ:ℝ)) := zero_le_one.trans (le_max_left _ _)
+    dsimp only [prefactor]
+    positivity
+  apply mul_le_mul_of_nonneg_right _ rectNN
+  apply mul_le_mul_of_nonneg_right _ (norm_nonneg t)
+  apply mul_le_mul_of_nonneg_right _ (div_nonneg hd.le (sq_nonneg _))
+  apply mul_le_mul_of_nonneg_right _ rowNN
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left sectionBound preNN) (sq_nonneg MP)
+
+#print axioms exists_physicalHermite_cut_normal_row_variation_price
+
 end PurchasedProjection
 
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
