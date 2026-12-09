@@ -1,4 +1,5 @@
 import CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly
+import GlobalEmbedding.Paper.SymmetricSquareLinearMap
 
 /-! Local prices for the same physical grid, signed mean and already
 placed global normal positions. A chart for a localized mean can
@@ -399,6 +400,163 @@ private local instance meanReadFiberNorm (x : M) :
 private local instance meanReadFiberSpace (x : M) :
     NormedSpace ℝ ((stressBundleCore 𝓘(ℝ,E n) M).Fiber x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (E n)))
+
+private theorem meanSquare_product_map {V W : Type*} [AddCommGroup V] [Module ℝ V]
+    [AddCommGroup W] [Module ℝ W] (f : V →ₗ[ℝ] W) (u v : V) :
+    symmetricSquareLinearMap f (symmetricSquareProduct V u v) =
+      symmetricSquareProduct W (f u) (f v) := by
+  unfold symmetricSquareLinearMap
+  rw [symmetricBilinearDescend_product] <;> rfl
+
+private theorem meanSquare_map_injective {V W : Type*} [AddCommGroup V] [Module ℝ V]
+    [AddCommGroup W] [Module ℝ W] (t : V ≃ₗ[ℝ] W) :
+    Function.Injective (symmetricSquareLinearMap t.toLinearMap) := by
+  have comp : (symmetricSquareLinearMap t.symm.toLinearMap).comp
+      (symmetricSquareLinearMap t.toLinearMap) = LinearMap.id := by
+    apply (symmetricSquareRelations V).linearMap_qext
+    apply TensorProduct.ext'
+    intro u v
+    change symmetricSquareLinearMap t.symm.toLinearMap
+      (symmetricSquareLinearMap t.toLinearMap (symmetricSquareProduct V u v)) = symmetricSquareProduct V u v
+    rw [meanSquare_product_map,meanSquare_product_map]
+    exact congrArg₂ (fun a b ↦ symmetricSquareProduct V a b)
+      (t.symm_apply_apply u) (t.symm_apply_apply v)
+  have left : Function.LeftInverse (symmetricSquareLinearMap t.symm.toLinearMap)
+      (symmetricSquareLinearMap t.toLinearMap) := fun z ↦ DFunLike.congr_fun comp z
+  exact left.injective
+
+private theorem meanSquare_induction {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (P : SymmetricSquare V → Prop)
+    (pure : ∀ u v, P (symmetricSquareProduct V u v)) (add : ∀ a b, P a → P b → P (a+b)) :
+    ∀ q, P q := by
+  intro q
+  induction q using Submodule.Quotient.induction_on with
+  | _ z =>
+    induction z using TensorProduct.inductionOn with
+    | tmul u v => exact pure u v
+    | add a b ha hb => exact add _ _ ha hb
+
+/-- Read the original stress metric in the differential of each supplied chart.
+The supporting sets and the material coordinates belong to this same atlas. -/
+def BufferedScalarAtlas.actualChartStressMetricMenu (A : BufferedScalarAtlas ι n M)
+    (g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (material : ι → S ≃ₗ[ℝ] SymmetricSquare X) :
+    {models : CompactSourceMetricMenu ι S n //
+      models.domain = (fun i ↦ (A.chart i).target) ∧
+      models.samples = (fun i ↦ tsupport (A.cutoff i)) ∧
+      ∀ i y, y ∈ (A.chart i).target → ∀ u v : S,
+        let x := (A.chart i).symm y
+        let lift := (stressFiberEquiv IM M x).symm.toLinearMap.comp
+          (symmetricSquareLinearMap (backwardChartFrame (A.chart i) y).toLinearMap)
+        models.metric i y u v = stressMetricForm g x (lift (material i u)) (lift (material i v))} := by
+  classical
+  let lift (i : ι) (y : X) := (stressFiberEquiv IM M ((A.chart i).symm y)).symm.toLinearMap.comp
+    (symmetricSquareLinearMap (backwardChartFrame (A.chart i) y).toLinearMap)
+  let B (i : ι) (y : X) := (stressMetricForm g ((A.chart i).symm y)).comp (lift i y) (lift i y)
+  let F (i : ι) (y : X) := (B i y).comp (material i).toLinearMap (material i).toLinearMap
+  have pos (i : ι) (y : X) (hy : y ∈ (A.chart i).target) (u : S) (hu : u ≠ 0) :
+      0 < F i y u u := by
+    let t := (NormedSpace.fromTangentSpace (𝕜 := ℝ) y).symm.trans
+      ((maximalChart_mdifferentiable (A.smoothChart i)).symm.mfderiv hy)
+    have hinj : Function.Injective (lift i y) :=
+      (stressFiberEquiv IM M ((A.chart i).symm y)).symm.injective.comp
+        (meanSquare_map_injective t.toLinearEquiv)
+    change 0 < stressMetricForm g ((A.chart i).symm y) (lift i y (material i u)) (lift i y (material i u))
+    apply stressMetricForm_pos g
+    intro h
+    apply hu
+    apply (material i).injective
+    apply hinj
+    simpa only [map_zero] using h
+  have nd (i : ι) (y : X) (hy : y ∈ (A.chart i).target) : (F i y).Nondegenerate := by
+    constructor <;> intro u vanish <;> by_contra hu
+    all_goals exact (ne_of_gt (pos i y hy u hu)) (vanish u)
+  let met (i : ι) (y : X) : S ≃L[ℝ] StrongDual ℝ S :=
+    if hy : y ∈ (A.chart i).target then
+      (((F i y).toDual (nd i y hy)).trans LinearMap.toContinuousLinearMap).toContinuousLinearEquiv
+    else (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  have read (i : ι) (y : X) (hy : y ∈ (A.chart i).target) (u v : S) :
+      met i y u v = B i y (material i u) (material i v) := by
+    simp only [met,dif_pos hy] <;> rfl
+  have smooth (i : ι) : ContDiffOn ℝ ∞ (fun y ↦ (met i y).toContinuousLinearMap) (A.chart i).target := by
+    let b := maximalTensorCoordinates (A.chart i) g.inner
+    have hb : ContDiffOn ℝ ∞ b (A.chart i).target :=
+      maximalTensorCoordinates_contDiffOn (A.smoothChart i) g.contMDiff
+    have pair (u v : X) : ContDiffOn ℝ ∞ (fun y ↦ b y u v) (A.chart i).target :=
+      (hb.clm_apply contDiffOn_const).clm_apply contDiffOn_const
+    have pure (u v s t : X) : ContDiffOn ℝ ∞
+        (fun y ↦ B i y (symmetricSquareProduct X u v) (symmetricSquareProduct X s t)) (A.chart i).target := by
+      have hs : ContDiffOn ℝ ∞ (fun y ↦ (1/2:ℝ) * (b y u s * b y v t + b y u t * b y v s))
+          (A.chart i).target := contDiffOn_const.mul (((pair u s).mul (pair v t)).add ((pair u t).mul (pair v s)))
+      apply hs.congr
+      intro y _
+      let T := (backwardChartFrame (A.chart i) y).toLinearMap
+      change stressMetricForm g ((A.chart i).symm y) ((stressFiberEquiv IM M _).symm
+        (symmetricSquareLinearMap T (symmetricSquareProduct X u v))) ((stressFiberEquiv IM M _).symm
+        (symmetricSquareLinearMap T (symmetricSquareProduct X s t))) = _
+      rw [meanSquare_product_map,meanSquare_product_map,stressMetricForm_product] <;> rfl
+    have rows : ∀ q r : SymmetricSquare X,
+        ContDiffOn ℝ ∞ (fun y ↦ B i y q r) (A.chart i).target := by
+      refine meanSquare_induction (fun q ↦ ∀ r, ContDiffOn ℝ ∞ (fun y ↦ B i y q r) (A.chart i).target) ?_ ?_
+      · intro u v
+        refine meanSquare_induction (fun r ↦ ContDiffOn ℝ ∞
+          (fun y ↦ B i y (symmetricSquareProduct X u v) r) (A.chart i).target) (pure u v) ?_
+        intro p q hp hq
+        simpa only [map_add] using hp.add hq
+      · intro p q hp hq r
+        simpa only [map_add,LinearMap.add_apply] using (hp r).add (hq r)
+    apply contDiffOn_clm_apply.mpr
+    intro u
+    apply contDiffOn_clm_apply.mpr
+    intro v
+    exact (rows (material i u) (material i v)).congr (fun y hy ↦ read i y hy u v)
+  refine ⟨⟨fun i ↦ (A.chart i).target,fun i ↦ tsupport (A.cutoff i),
+    fun i ↦ (A.chart i).open_target,A.compactCutoff,A.supportCutoff,met,smooth,?_⟩,rfl,rfl,?_⟩
+  · intro i y hy u hu
+    rw [read i y hy u u]
+    exact pos i y hy u hu
+  · exact read
+
+/-- Use the same installed chart for the material metric, its sampled domain
+and the terminal row. The stress is read through the original inverse-chart differential. -/
+def physicalSourceRowActualMeanChart
+    (g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (material : ι → S ≃ₗ[ℝ] SymmetricSquare X)
+    (Ω : Set X) (openDomain : IsOpen Ω) (inside : Ω ⊆ e.target) (buffered : K ⊆ Ω)
+    (frame : X → E k →L[ℝ] Y) (strength : X → E k →L[ℝ] E k)
+    {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geom : PhysicalSourceRowGeometry (material i) L.slope Fc frame strength
+      Ω K ell Δ N cG G₀ R₀ R_B F₀ E₀) :
+    let menu := L.atlas.actualChartStressMetricMenu g material
+    let affine := fun y : X ↦ L.center i + (L.scale:ℝ) • y
+    {chart : NormalMeanChart S k L.G e L.slope //
+      chart.metric = (fun y ↦ menu.1.metric i (affine y)) ∧
+      MapsTo affine chart.domain (menu.1.domain i) ∧ MapsTo affine chart.support (menu.1.samples i) ∧
+      (∀ y ∈ e.target, ∀ u v : S,
+        let x := (L.atlas.chart i).symm (affine y)
+        let lift := (stressFiberEquiv IM M x).symm.toLinearMap.comp
+          (symmetricSquareLinearMap (backwardChartFrame (L.atlas.chart i) (affine y)).toLinearMap)
+        chart.metric y u v = stressMetricForm g x (lift (material i u)) (lift (material i v))) ∧
+      ∀ y : X, metricKernelProjection (chart.metric y) (chart.row y) =
+        metricKernelProjection (menu.1.metric i (affine y))
+          (physicalMaterialShapeRow (material i) L.slope Fc frame strength y)} := by
+  intro menu affine
+  have domain : MapsTo affine Ω (menu.1.domain i) := by
+    rw [menu.2.1]
+    exact fun _ hy ↦ inside hy
+  have samples : MapsTo affine K (menu.1.samples i) := by
+    rw [menu.2.2.1]
+    intro y hy
+    have seen := (physicalGridSourceBody_spec L.atlas L.center L.scale o b i m L.smallScale).2.1 hy
+    change y ∈ tsupport (nativeOuterCutoff (L.atlas.cutoff i) (L.center i) L.scale) at seen
+    rw [nativeOuterCutoff_tsupport] at seen
+    exact seen
+  let H := fun y : X ↦ menu.1.metric i (affine y)
+  have regular : ContDiff ℝ ∞ affine := contDiff_const.add (contDiff_const.smul contDiff_id)
+  let chart := physicalSourceRowNormalMeanChartWithMetric L o b i m (material i) Ω openDomain inside
+    buffered frame strength geom H ((menu.1.smooth i).comp regular.contDiffOn domain)
+    (fun y hy u hu ↦ menu.1.positive i (affine y) (domain hy) u hu)
+  exact ⟨chart,rfl,domain,samples,(fun y hy u v ↦ menu.2.2.2 i (affine y) hy u v),fun _ ↦ rfl⟩
 
 /-- The native chart's metric reads the prescribed stress form in its
 original tangent frame. The kernel term in the strain uses this metric
@@ -1938,6 +2096,8 @@ end Consumer
 #print axioms Smoothing.exists_bufferedScalarAtlas_with_parents
 #print axioms physicalSourceRowNormalMeanChartWithMetric
 #print axioms physicalSourceRowPrescribedMeanChart
+#print axioms BufferedScalarAtlas.actualChartStressMetricMenu
+#print axioms physicalSourceRowActualMeanChart
 #print axioms physicalSourceRowPrescribedMeanChart_read
 #print axioms physicalSourceRowPrescribed_material_read
 #print axioms physicalGrid_zeroMean_material_source
