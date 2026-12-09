@@ -1,4 +1,5 @@
 import CriticalEmbedding.SignedPencils.P04.NativeFullJetSampling
+import CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation
 
 /-! # Compact material marks and the native source at the corrected center
 
@@ -117,6 +118,40 @@ def NativeMarkedCell.works {r : ℕ} (c : NativeMarkedCell r A P V S N ι)
     (∀ t ∈ c.guard, c.angle t ∈ c.angleDomain ∧ c.inverse (c.angle t) = t.2 ∧
       ∀ y ∈ c.angleDomain, (finrank ℝ (mixedStressPencil j t.1.2.1 (s.chart (1,y))).ker = 2 ∧ c.inverse y = t.2) ↔ c.angle t = y) ∧
     NativeFiberSampling μ rate v (c.sectionPoint v) c.guard L c.scale c.constant c.cutoff
+
+section CompactSections
+
+variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+
+local notation "CellRaw" => A × (Shape × (W →L[ℝ] Shape))
+
+/-- On a compact part of the purchased guard, every actual angle has a section
+of its own mixed pencil with the same norm bound. -/
+theorem NativeMarkedCell.exists_uniform_mixedStressPencil_section {r : ℕ}
+    (c : NativeMarkedCell r A P W S N ι) (j : S ≃ₗ[ℝ] SymmetricSquare W)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ W)
+    {C₀ : Shape} {D₀ : W →L[ℝ] Shape} (s : NativeCubicCenter r j metric e C₀ D₀ P K κ)
+    {μ : Measure (NativeMarkSource r c.d)} {L : Set (NativeMarkSource r c.d)} {v : CellRaw}
+    (works : c.works j metric e s μ L v) (smooth : c.smoothOnGuard)
+    {B : Set (CellRaw × NativeMarkSource r c.d)} (compact : IsCompact B) (inside : B ⊆ c.guard)
+    (onto : ∀ t ∈ B, Function.Surjective t.1.2.1) :
+    ∃ price : ℝ, 0 < price ∧ ∃ T : (t : CellRaw × NativeMarkSource r c.d) →
+        StrongDual ℝ (t.1.2.1).ker →L[ℝ] StrongDual ℝ W,
+      ∀ t ∈ B, (∀ f ∈ (mixedStressPencil j t.1.2.1 (s.chart (1,c.angle t))).range,
+        mixedStressPencil j t.1.2.1 (s.chart (1,c.angle t)) (T t f) = f) ∧ ‖T t‖ ≤ price := by
+  have row : Continuous (fun t : CellRaw × NativeMarkSource r c.d => t.1.2.1) :=
+    continuous_fst.comp (continuous_snd.comp continuous_fst)
+  have angle : ContinuousOn c.angle B := smooth.2.2.2.continuousOn.mono inside
+  have freq : ContinuousOn (fun t => s.chart (1,c.angle t)) B :=
+    s.chart.continuous.comp_continuousOn (continuousOn_const.prodMk angle)
+  apply CriticalEmbedding.SignedPencils.P04.exists_uniform_mixedStressPencil_section (k := 2)
+    compact j (fun t => t.1.2.1) (fun t => s.chart (1,c.angle t)) row.continuousOn freq onto
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,incidence,_⟩ := works
+  intro t ht
+  obtain ⟨domain, _, read⟩ := incidence t (inside ht)
+  exact ((read (c.angle t) domain).mpr rfl).1
+
+end CompactSections
 
 theorem exists_smooth_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
@@ -269,3 +304,4 @@ end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_smooth_native_marked_cell
 #print axioms CriticalEmbedding.SignedPencils.P04.compact_smooth_native_full_jet_gaussian_sampling
+#print axioms CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_mixedStressPencil_section
