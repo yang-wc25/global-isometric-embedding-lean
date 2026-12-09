@@ -26,7 +26,7 @@ private theorem liftAssignment_fixed {i : ℕ} {A : Set Y} (U : Assignment Y i) 
     (fixed : fixesIn A U) : fixesIn ((baseMap m π) ⁻¹' A) (liftAssignment m π cov U u) := by
   intro f hf t v
   let H := liftAssignment m π cov U u f
-  let stationary : C(unitInterval×Dom i,MarkFiber m π) := f.comp (ContinuousMap.snd _ _)
+  let stationary : C(unitInterval×Dom i,MarkFiber m π) := f.comp (ContinuousMap.snd : C(unitInterval×Dom i,Dom i))
   exact track_agrees m π cov H stationary v (fun s => fixed _ hf s v) (liftAssignment_start m π cov U u f v) t
 
 private theorem liftAssignment_deck {i : ℕ} (U : Assignment Y i) (u : beginAt U) :
@@ -88,12 +88,14 @@ def transportDeckTracks {X Z : TopCat.{0}} (e : X ≃ₜ Z) (σ : X ⟶ X) (τ :
     rw [e.apply_symm_apply]
     exact P.finish _ v
 
+include cov in
 private theorem deckTracksOfRemoval {A : Set Y} {b : ℕ} (remove : SimplexRemoval Aᶜ b) (k : ℕ) (fee : k<b) :
     Nonempty (DeckTracks (TopCat.ofHom (sheetAction m π δ overBase)) ((baseMap m π) ⁻¹' A) k) := by
   have trunc : SimplexRemoval Aᶜ (k+1) := fun j hj => remove j (by omega)
   obtain ⟨P,hP⟩ := coherent_skeleton_of_simplexRemoval A trunc k le_rfl
   exact ⟨liftedDeckTracks m π cov δ overBase P hP⟩
 
+include cov in
 /-- Signed homology after deletion on an actual pulled-back covering,
 or after any equivariant change in the order of taking the subspaces. -/
 theorem marked_deletion_isIso {X : TopCat.{0}} (e : X ≃ₜ MarkFiber m π) (σ : X ⟶ X)
