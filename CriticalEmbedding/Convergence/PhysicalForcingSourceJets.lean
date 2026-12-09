@@ -1334,8 +1334,8 @@ theorem exists_metricKernelProjection_value_price (met : V ≃L[ℝ] StrongDual 
     (positive : ∀ v : V, v ≠ 0 → 0 < met v v) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ B : V →L[ℝ] W, Surjective B → ‖metricKernelProjection met B‖ ≤ C := by
   obtain ⟨t,ht,bound⟩ := SignedPencils.P03.exists_uniform_inverse_riesz_block_norm_bound (W := W) met positive
-  let J := (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv
-  let L := J.symm.toContinuousLinearMap.comp met.toContinuousLinearMap
+  let J : V ≃L[ℝ] StrongDual ℝ V := (InnerProductSpace.toDual ℝ V).toContinuousLinearEquiv
+  let L : V →L[ℝ] V := J.symm.toContinuousLinearMap.comp met.toContinuousLinearMap
   refine ⟨t*‖L‖,mul_nonneg ht.le (norm_nonneg _),?_⟩
   intro B onto
   let P := metricKernelProjection J B
@@ -1576,7 +1576,10 @@ theorem exists_metricKernelProjection_derivative_price_of_rightInverse
     exact (T.toContinuousLinearMap.opNorm_comp_le S).trans (mul_le_mul_of_nonneg_right
       (changeCost.trans (paid.trans (le_max_right _ _))) (norm_nonneg _))
   let proj := (metricKernelProjection met : (V →L[ℝ] W) → (V →L[ℝ] V))
-  have known := buy (g B) normalized (fun w ↦ by simpa only [one_mul] using lower w)
+  have gB : g B = T.toContinuousLinearMap.comp B := rfl
+  have known := buy (g B) normalized (fun w ↦ by
+    rw [one_mul,gB]
+    exact lower w)
   have inv : (B.comp R).IsInvertible := by
     rw [right]
     exact ⟨ContinuousLinearEquiv.refl ℝ W,rfl⟩
@@ -1594,7 +1597,7 @@ theorem exists_metricKernelProjection_derivative_price_of_rightInverse
   refine ⟨(known.1.comp B g.contDiff.contDiffAt).congr_of_eventuallyEq same,?_⟩
   intro k hk
   obtain ⟨nbhd,nearby,reg⟩ := known.1.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
-  obtain ⟨O,hO,openO,pointO⟩ := mem_nhds_iff.mp nearby
+  obtain ⟨O,hO,openO,pointO⟩ := _root_.mem_nhds_iff.mp nearby
   have openU := openO.preimage g.continuous
   have pointU : B ∈ g ⁻¹' O := pointO
   have chain := g.iteratedFDerivWithin_comp_right (reg.mono hO) openO.uniqueDiffOn
@@ -1645,11 +1648,11 @@ theorem ForcingJet.exists_weighted_composition_price {V H : Type*}
   have inDomain := inside hx
   obtain ⟨regular,outer⟩ := operator x hx
   obtain ⟨nbhd,near,reg⟩ := regular.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
-  obtain ⟨O,hO,openO,pointO⟩ := mem_nhds_iff.mp near
+  obtain ⟨O,hO,openO,pointO⟩ := _root_.mem_nhds_iff.mp near
   have nearU : Ω ∩ row ⁻¹' O ∈ 𝓝 x := inter_mem (opened.mem_nhds inDomain)
     ((smoothRow.continuousOn.continuousAt (opened.mem_nhds inDomain)).preimage_mem_nhds
       (openO.mem_nhds pointO))
-  obtain ⟨U,hU,openU,pointU⟩ := mem_nhds_iff.mp nearU
+  obtain ⟨U,hU,openU,pointU⟩ := _root_.mem_nhds_iff.mp nearU
   have smoothU : ContDiffOn ℝ (k : ℕ∞ω) row U :=
     (smoothRow.mono (fun z hz ↦ (hU hz).1)).of_le (by simp)
   have maps : MapsTo row U O := fun z hz ↦ (hU hz).2
@@ -1720,7 +1723,7 @@ theorem exists_varying_metricKernelProjection_jet_price [FiniteDimensional ℝ W
     ContinuousLinearMap.compL ℝ S (StrongDual ℝ S) S J₀.symm.toContinuousLinearMap
   let left := ContinuousLinearMap.inl ℝ EndS EndS
   let right := ContinuousLinearMap.inr ℝ EndS EndS
-  let ML := ‖lowerMetric‖ * Mmetric
+  let ML := @Norm.norm _ (forcingMapOpNorm (S →L[ℝ] StrongDual ℝ S) EndS) lowerMetric * Mmetric
   let Mpair := ‖left‖ * Mproj + ‖right‖ * ML
   let H := fun z : EndS × EndS ↦ z.1.comp (z.2.comp z.1) + (ContinuousLinearMap.id ℝ S - z.1)
   let Fblock := fun z : EndS × EndS ↦ (H z).inverse.comp (z.1.comp z.2)
@@ -1732,7 +1735,11 @@ theorem exists_varying_metricKernelProjection_jet_price [FiniteDimensional ℝ W
   let P := fun x ↦ metricKernelProjection J₀ (row x)
   let L := fun x ↦ lowerMetric (met x).toContinuousLinearMap
   let pair := fun x ↦ (P x,L x)
-  have lj : ForcingJet N ell Ω Z L ML := ForcingJet.linear opened inside lowerMetric metric
+  have lj : ForcingJet N ell Ω Z L ML := by
+    dsimp only [L,ML]
+    with_unfolding_all
+      exact ForcingJet.linear (V := S →L[ℝ] StrongDual ℝ S) (P := EndS)
+        (f := fun x ↦ (met x).toContinuousLinearMap) opened inside lowerMetric metric
   have paired : ForcingJet N ell Ω Z pair Mpair := by
     apply ForcingJet.congr opened inside (ForcingJet.add opened inside
       (ForcingJet.linear opened inside left projection) (ForcingJet.linear opened inside right lj))
@@ -1819,6 +1826,11 @@ local notation "Pos" => {t : ℝ // 0 < t}
 local notation "MetricOp" => S →L[ℝ] StrongDual ℝ S
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private theorem metricMenu_jet_norm_smul {U V : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {k : ℕ} (r : ℝ) (T : U [×k]→L[ℝ] V) : ‖r • T‖ = |r|*‖T‖ := by
+  rw [norm_smul,Real.norm_eq_abs]
+
 /-- A finite menu of physical metric fields pays for every later affine
 observation. Smoothness uses the entire selected open chart, while the common
 coercivity and all derivative bounds use only the original compact samples. -/
@@ -1888,7 +1900,8 @@ theorem exists_compact_metric_menu_pullback_price (N : ℕ) (U K : H → Set X)
       (op h) center (inv_ne_zero s.property.ne') k x
     simp only [inv_inv] at scaling
     change (ell : ℝ)^k * ‖iteratedFDeriv ℝ k (fun y ↦ op h (center+(s : ℝ) • y)) x‖ ≤ Mmetric
-    rw [scaling,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg s.property.le _),
+    rw [scaling,metricMenu_jet_norm_smul (U := X) (V := MetricOp),
+      abs_of_nonneg (pow_nonneg s.property.le _),
       ← mul_assoc,← mul_pow]
     exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (mul_nonneg ell.property.le s.property.le) scale)).trans bound
   have read (x : X) (hx : x ∈ Ω) (v : S) : chosen x v v = met h (aff x) v v :=

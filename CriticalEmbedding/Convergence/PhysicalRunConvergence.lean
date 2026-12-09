@@ -40,7 +40,11 @@ theorem physicalRunTail_le_dyadic (entry : ℕ → ℕ) (strict : StrictMono ent
   let f (j : ℕ) := if N ≤ j then t j else 0
   let q (r : ℕ) := if R ≤ r then movementQuota ρ r else 0
   have qp (r : ℕ) : 0 ≤ movementQuota ρ r := by unfold movementQuota; positivity
-  have fp (j : ℕ) : 0 ≤ f j := by dsimp [f]; split <;> simp [ht j]
+  have fp (j : ℕ) : 0 ≤ f j := by
+    dsimp only [f]
+    split
+    · exact ht j
+    · exact le_rfl
   have q0 (j : ℕ) : 0 ≤ q j := by dsimp [q]; split <;> simp [qp]
   have qle (j : ℕ) : q j ≤ movementQuota ρ j := by dsimp [q]; split <;> simp [qp]
   have hq := (hasSum_movementQuota ρ).summable.of_nonneg_of_le q0 qle
@@ -51,7 +55,9 @@ theorem physicalRunTail_le_dyadic (entry : ℕ → ℕ) (strict : StrictMono ent
       apply Finset.sum_le_sum
       intro j _
       dsimp only [f]
-      split <;> simp [ht j]
+      split
+      · exact le_rfl
+      · exact ht j
     · rw [show q r = 0 from if_neg hr]
       apply le_of_eq
       apply Finset.sum_eq_zero
@@ -100,7 +106,7 @@ theorem physical_chart_prefix_series {O : Set Z} (hO : IsOpen O)
     (t : ℕ → ℝ) (ht : 0 ≤ t) (hs : Summable t)
     (est : ∀ k, ∃ C : ℝ, ∃ J : ℕ, ∀ j ≥ J, ∀ z ∈ O, ‖iteratedFDerivWithin ℝ k (U j) O z‖ ≤ C*t j) :
     PhysicalChartPrefixConvergence O F U t := by
-  intro P
+  let P := fun z ↦ F 0 z + ∑' j, U j z
   obtain ⟨smooth, identity, _⟩ := smooth_series_on_of_eventual_scaled_bound hO U t reg hs est
   refine ⟨first.add smooth, ?_⟩
   intro k
@@ -381,15 +387,23 @@ theorem physicalRunConvergence_of_physical_run_with_metric
   have cost (j : ℕ) : ((price*μ*t j).toNNReal : ℝ) = price*μ*t j :=
     Real.coe_toNNReal _ (mul_nonneg (mul_nonneg hprice.le hμ.le) (ht j))
   refine physical_height_prefix_and_tail (fun j ↦ project ∘ F j) (fun j ↦ project ∘ U j) (project ∘ P)
-    (fun j x ↦ by change project (F (j+1) x) = _; rw [step, map_add]) endMap t ht summable total tail
+    (fun j x ↦ by
+      change project (F (j+1) x) = project (F j x) + project (U j x)
+      rw [step, map_add]) endMap t ht summable total tail
     (physicalRunTail_le_dyadic entry strict hzero t ht summable hρ books) d (fun _ _ ↦ ENNReal.toReal_nonneg)
     hc hv ?_ ?_ ?_ reserve separation
   · intro j x y hy
     have pair := Endpoint.projectedIncrement_chord_of_derivative U project _
       (fun j ↦ (smooth j).of_le (by simp)) fees.derivativeStep j x y hy
+    change ‖project (U j x) - project (U j y)‖ ≤
+      ‖project‖ * ((price * μ * t j).toNNReal : ℝ) * d x y at pair
+    rw [cost] at pair
     calc
-      _ ≤ (‖project‖*(price*μ*t j))*d x y := by simpa only [cost] using pair
-      _ = _ := by dsimp [chord]; ring
+      _ ≤ (‖project‖*(price*μ*t j))*d x y := pair
+      _ = _ := by
+        change (‖project‖ * (price * μ * t j)) * d x y =
+          (‖project‖ * (price * μ)) * t j * d x y
+        ring
   · intro j x
     exact (project.le_opNorm _).trans
       ((mul_le_mul_of_nonneg_left (fees.valueStep j x) (norm_nonneg project)).trans_eq (by dsimp [value, σ]; ring))
