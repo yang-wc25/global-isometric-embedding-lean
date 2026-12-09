@@ -77,7 +77,7 @@ section Material
 variable {X K : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
   [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance markedSchurFiberWAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 variable {G r J k n d : ℕ}
   (hsym : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)

@@ -27,8 +27,12 @@ variable {S : Type s} {X : Type x} {Z : Type z} {K : Type k} {Y : Type t}
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
   (M : S → MaterialCubicOperator Z X) (τ : S → Y →L[ℝ] X)
 
-local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
+private local instance movingSchurFrameAtlasWAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
+private local instance movingSchurFrameAtlasBilinAddCommGroup : AddCommGroup (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+private local instance movingSchurFrameAtlasBilinFinite : FiniteDimensional ℝ (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (FiniteDimensional ℝ (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
 
 abbrev MovingSchurTupleSpace (S K Z X : Type*) [AddCommGroup K] [Module ℝ K]
     [AddCommGroup Z] [Module ℝ Z] [AddCommGroup X] [Module ℝ X] (G : ℕ) :=
@@ -69,10 +73,11 @@ private theorem chartTest_range (s₀ : S) (ht : Function.Injective (τ s₀)) (
     exact ⟨(testDomainEquiv τ s₀ ht).symm y,rfl⟩
   · rintro ⟨y,rfl⟩
     refine ⟨testDomainEquiv τ s₀ ht y,?_⟩
-    change τ s ((testDomainEquiv τ s₀ ht).symm (testDomainEquiv τ s₀ ht y)) = _
-    rw [ContinuousLinearEquiv.symm_apply_apply]
+    change τ s ((testDomainEquiv τ s₀ ht).symm (testDomainEquiv τ s₀ ht y)) = τ s y
+    exact congrArg (τ s) ((testDomainEquiv τ s₀ ht).symm_apply_apply y)
 
 section Charts
+set_option maxHeartbeats 1200000
 
 variable {G r J : ℕ} (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O) (hτ : ContDiffOn ℝ ∞ τ O)
   (hZ : finrank ℝ Z = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
@@ -93,9 +98,9 @@ theorem movingSchurFailure_local (s₀ : S) (hs₀ : s₀ ∈ O) (T₀ : K →�
   let w := materialCubicRowEquiv (M s₀) hM₀
   let f := (materialCubicRow (M s₀)).comp T₀
   let C := f.range.mkQ
-  let e := (LinearEquiv.ofInjective f hbad₀.1).trans
+  let e : K ≃ₗ[ℝ] C.ker := (LinearEquiv.ofInjective f hbad₀.1).trans
     (LinearEquiv.ofEq _ _ (Submodule.ker_mkQ f.range).symm)
-  let row := e.arrowCongr w
+  let row : (K →ₗ[ℝ] Z) ≃ₗ[ℝ] (C.ker →ₗ[ℝ] W) := e.arrowCongr w
   have hrow (T : K →ₗ[ℝ] Z) : row T = w.toLinearMap.comp (T.comp e.symm.toLinearMap) := rfl
   have hc : f.comp e.symm.toLinearMap = C.ker.subtype := by
     ext1 a
@@ -117,8 +122,7 @@ theorem movingSchurFailure_local (s₀ : S) (hs₀ : s₀ ∈ O) (T₀ : K →�
     (ContinuousLinearEquiv.refl ℝ (Fin G → CubicKernelCoordinates X)))
   have ha (s : S) (T : K →ₗ[ℝ] Z) (v : Fin G → X) :
       E (markTuple s T v) = (s,cubicKernelCoordinatesEquiv _ (row T),fun i => cubicKernelCoordinatesEquiv X (v i)) := by
-    apply Prod.ext rfl
-    apply Prod.ext _ rfl
+    refine Prod.ext rfl (Prod.ext ?_ rfl)
     change cubicKernelCoordinatesEquiv _ (row ((cubicKernelCoordinatesEquiv _).symm (cubicKernelCoordinatesEquiv _ T))) = _
     rw [LinearEquiv.symm_apply_apply]
   have hframe (s : S) (T : K →ₗ[ℝ] Z) : materialFrameAtMark M s₀ hM₀ C s (row T) =
@@ -145,8 +149,15 @@ theorem movingSchurFailure_local (s₀ : S) (hs₀ : s₀ ∈ O) (T₀ : K →�
     have hrr (i : Fin G) : finrank ℝ (framedSchurForm _ (materialFrameAtMark M s₀ hM₀ C s (row T)) (v i)).flip.ker =
         finrank ℝ (rightAt W C (u i)) :=
       (Module.finrank_eq_card_basis (R' i)).trans (Module.finrank_eq_card_basis (R i)).symm
-    have hbase := (ha s T v) ▸ hB'
-    obtain ⟨i,hi⟩ := mem_iUnion.mp (hcover s (row T) v hbase hsy hll hrr hf)
+    have hbase : E (markTuple s T v) ∈ B := hB'
+    rw [ha s T v] at hbase
+    have hcov1 := hcover s (row T) v
+    have hcov2 := hcov1 hbase
+    have hcov3 := hcov2 hsy
+    have hcov4 := hcov3 hll
+    have hcov5 := hcov4 hrr
+    have hcov6 := hcov5 hf
+    obtain ⟨i,hi⟩ := mem_iUnion.mp hcov6
     obtain ⟨t,ht,he⟩ := hi
     exact mem_iUnion.mpr ⟨i,t,ht,(congrArg E.symm (he.trans (ha s T v).symm)).trans (E.symm_apply_apply _)⟩
 
@@ -169,10 +180,9 @@ theorem movingSchurFailure_global :
   let frame (b : B) := (cubicKernelCoordinatesEquiv (K →ₗ[ℝ] Z)).symm b.val.2.1
   let axis (b : B) (i : Fin G) := (cubicKernelCoordinatesEquiv X).symm (b.val.2.2 i)
   have hb (b : B) : markTuple b.val.1 (frame b) (axis b) = b.val := by
-    apply Prod.ext rfl
-    apply Prod.ext ((cubicKernelCoordinatesEquiv _).apply_symm_apply _)
-    funext i
-    exact (cubicKernelCoordinatesEquiv X).apply_symm_apply _
+    dsimp only [markTuple]
+    exact Prod.ext rfl (Prod.ext ((cubicKernelCoordinatesEquiv _).apply_symm_apply _)
+      (funext fun i => (cubicKernelCoordinatesEquiv X).apply_symm_apply _))
   choose A I hI m U γ hA hc hγ hcover using fun b : B =>
     movingSchurFailure_local M τ O hO hM hτ hZ hn b.val.1 b.property.1 (frame b) (axis b) b.property.2
   obtain ⟨T,hT,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable A hA
@@ -185,7 +195,8 @@ theorem movingSchurFailure_global :
   let b : B := ⟨x,hx⟩
   have hcov : x ∈ ⋃ i ∈ T, A i := by
     rw [hunion]
-    exact mem_iUnion.mpr ⟨b,hb b ▸ hc b⟩
+    have hbx : markTuple b.val.1 (frame b) (axis b) = x := hb b
+    exact mem_iUnion.mpr ⟨b, hbx ▸ hc b⟩
   obtain ⟨a,ha⟩ := mem_iUnion.mp hcov
   obtain ⟨haT,hxa⟩ := mem_iUnion.mp ha
   obtain ⟨i,hi⟩ := mem_iUnion.mp
