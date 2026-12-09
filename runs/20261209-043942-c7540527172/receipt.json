@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-accel-1-1796791189982",
+  "timestamp_utc": "2026-12-09T04:40:39Z",
+  "commit_sha": "0d7ac957a45cea040d6417bf42d011c6d9b92c7b",
+  "worker_session": "lean-accel-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.MeanSamplingAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.registered_cell_quadrature_jet",
+    "CriticalEmbedding.Endpoint.registered_active_cell_quadrature_jet",
+    "CriticalEmbedding.Endpoint.exists_registered_native_angular_jet_price",
+    "CriticalEmbedding.Endpoint.GlobalPrimaryObservations.sampled_component_jet_of_operator_bound",
+    "CriticalEmbedding.Endpoint.secondMeanReady_of_sampled_quadrature",
+    "CriticalEmbedding.Endpoint.registered_exact_moment_weights_with_jet_price",
+    "CriticalEmbedding.Endpoint.registered_exact_moment_weight_change_coordinates"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/MeanSamplingAssembly.lean": {
+      "bytes": 67862,
+      "git_blob_sha": "60ac235961027ba1f7b45d5c582491a11b762a1c"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.MeanSamplingAssembly",
+      "exit_code": 1,
+      "duration_sec": 36.58,
+      "output_bytes": 507169
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 57382,
+      "git_blob_sha": "b2e92cc2e62da5f801dfe0d0fc73e99734dafd28"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 64.69
+}
