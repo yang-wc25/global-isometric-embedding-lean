@@ -30,8 +30,12 @@ private theorem imagesWithExtraVariables {X E Y : Type*} [NormedAddCommGroup X] 
   · rintro _ ⟨e,rfl⟩
     obtain ⟨pay,o,sm,_⟩ := charts e.val e.property
     refine ⟨size _ pay,(o.prod isOpen_univ).preimage (coord e).continuous,?_,subset_univ _⟩
-    exact smooth.comp_contDiffOn ((sm.comp (contDiff_fst.comp (coord e).contDiff).contDiffOn (fun _ h => h.1)).prodMk
-      (contDiff_snd.comp (coord e).contDiff).contDiffOn)
+    have fstSmooth : ContDiff ℝ ∞ (fun v : Fin (k e) → ℝ => (coord e v).1) :=
+      contDiff_fst.comp (coord e).contDiff
+    have sndSmooth : ContDiff ℝ ∞ (fun v : Fin (k e) → ℝ => (coord e v).2) :=
+      contDiff_snd.comp (coord e).contDiff
+    have lands : MapsTo (fun v => (coord e v).1) (W e) e.val.2.1 := fun _ hv => hv.1
+    exact smooth.comp_contDiffOn ((sm.comp fstSmooth.contDiffOn lands).prodMk sndSmooth.contDiffOn)
   · rintro _ ⟨⟨x,t⟩,⟨hx,_⟩,rfl⟩
     obtain ⟨e,he,u,hu,eq⟩ := mem_iUnion₂.mp (hits hx)
     let i : A := ⟨e,he⟩
@@ -69,7 +73,8 @@ def radialProjection (q : Live) : Sphere×P :=
 
 theorem radialProjection_continuous : Continuous (radialProjection (V := V) (P := P) R hR) := by
   refine Continuous.prodMk (Continuous.subtype_mk (continuous_pi fun i => ?_) _) (continuous_snd.comp continuous_subtype_val)
-  have c : Continuous (fun q : Live => q.val.1 i) := (continuous_apply i).comp (continuous_fst.comp continuous_subtype_val)
+  have eval : Continuous (fun u : I → V => u i) := continuous_apply i
+  have c : Continuous (fun q : Live => q.val.1 i) := eval.comp (continuous_fst.comp continuous_subtype_val)
   have factor : Continuous (fun q : Live => R i/‖q.val.1 i‖) :=
     continuous_const.div c.norm (fun q => norm_ne_zero_iff.mpr (q.property i))
   exact factor.smul c

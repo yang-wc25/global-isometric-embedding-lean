@@ -191,15 +191,12 @@ theorem physical_mark_injective (hR : ∀ i,0<R i)
     intro dv hd
     let ray (t : ℝ) : Mark := v+t•dv
     have path : HasDerivAt ray dv 0 := by
-      change HasDerivAt (fun t : ℝ => (v.1 + t • dv.1, v.2 + t • dv.2)) (dv.1, dv.2) 0
-      apply HasDerivAt.prodMk
-      · apply hasDerivAt_pi.mpr
-        intro j
-        change HasDerivAt (fun t : ℝ => v.1 j + t • dv.1 j) (dv.1 j) 0
-        simpa only [id_eq, one_smul] using
-          ((hasDerivAt_id (0 : ℝ)).smul_const (dv.1 j)).const_add (v.1 j)
-      · simpa only [id_eq, one_smul] using
-          ((hasDerivAt_id (0 : ℝ)).smul_const dv.2).const_add v.2
+      rw [hasDerivAt_iff_hasFDerivAt, hasFDerivAt_iff_isLittleOTVS]
+      apply (Asymptotics.IsLittleOTVS.zero _ _).congr_left
+      intro t
+      change (0 : Mark) = (v + t • dv) - (v + (0 : ℝ) • dv) - (t - 0) • dv
+      simp only [zero_smul, add_zero, sub_zero]
+      abel
     have at0 : HasFDerivAt F B (ray 0) := by simpa only [ray,zero_smul,add_zero] using dF
     have along : HasDerivAt (fun t : ℝ => F (ray t)) (B dv) 0 := at0.comp_hasDerivAt 0 path
     have direct := original_frame_mixed_ray (f := f) D raw z sf ds x s c b fr U hU hs sr
