@@ -320,27 +320,8 @@ local notation "Model" => X →L[ℝ] X →L[ℝ] Q
 the updated graph because the polar operator takes its values there. -/
 theorem terminalCarrierReader_absorbs (w : Win) (f : OldFrame n (criticalDim n) q)
     (hμ : 0 < w.μ) (y : X) : (terminalCarrierReader w f y).comp
-      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y := by
-  let N := firstJetNormal (fderiv ℝ (w.old+w.Z) y)
-  let T := actualPolarOperator N.starProjection (firstJetNormal (fderiv ℝ w.old y)).starProjection
-  have fixed : N.starProjection.comp T = T := by
-    apply ContinuousLinearMap.ext
-    intro z
-    apply Submodule.starProjection_eq_self_iff.mpr
-    dsimp only [T]
-    rw [actualPolarOperator_eq_compression_formula]
-    exact SetLike.coe_mem _
-  have self : N.starProjection.adjoint = N.starProjection :=
-    (isSelfAdjoint_starProjection N).adjoint_eq
-  have pull := congrArg (fun B : Y →L[ℝ] Y ↦ B.adjoint) fixed
-  rw [ContinuousLinearMap.adjoint_comp,self] at pull
-  have update : w.old+w.μ • (w.μ⁻¹ • w.Z) = w.old+w.Z := by
-    rw [smul_smul,mul_inv_cancel₀ hμ.ne',one_smul]
-  unfold terminalCarrierReader terminalReader
-  rw [update]
-  apply ContinuousLinearMap.ext
-  intro z
-  exact congrArg (f.reader w.C y) (congrArg (fun B : Y →L[ℝ] Y ↦ B z) pull)
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y :=
+  terminalCarrierReader_comp_normalProjection w f hμ y
 
 /-- Read the old shape table from the actual residual, model and terminal
 reader. The reference Hessian is the separate N+2 purchase, while the old
