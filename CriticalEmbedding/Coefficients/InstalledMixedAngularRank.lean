@@ -292,6 +292,23 @@ def NativeMainlineMixedFiber (seed : UnitReferenceSeed (E := E) f) (Nmin : Fin 2
           RewrittenPrefix.plateauInitialBound pos D.name D.reserve D.atlas b held ∧
           RewrittenPrefix.RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
 
+/-- Forget the mixed coupling estimates on the same mainline witnesses. -/
+theorem NativeMainlineMixedFiber.mainline {seed : UnitReferenceSeed (E := E) f} {Nmin : Fin 2 → ℕ}
+    {f₀ : D.Inputs → M → ℝ} {t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ}
+    {b : Module.Basis (Fin n) ℝ E} {g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _)}
+    {old : Set (OldLine n → M → ℝ)} {bank : Set (Fin 2 → M → ℝ)}
+    {w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n)}
+    {region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)} {lo hi : ℝ} {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
+    (mixed : NativeMainlineMixedFiber D seed Nmin f₀ t b g old bank w region lo hi C) :
+    NativeMainlineFiber D Nmin f₀ t b g old bank w region lo hi C := by
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,choose⟩ := mixed
+  unfold NativeMainlineFiber
+  intro raw base
+  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,?_⟩
+  intro δ hδ J hJ hbase
+  obtain ⟨z,m,hm,cand,paid,_,initial,prefixPass⟩ := choose δ hδ J hJ hbase
+  exact ⟨z,m,hm,cand,paid,initial,prefixPass⟩
+
 theorem NativeMainlineFiber.mixed_kernel (seed : UnitReferenceSeed (E := E) f) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
     (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (f₀ i))
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
@@ -354,6 +371,7 @@ theorem NativeInventory.elect_mainline_mixed_kernel (f : M → ReferenceAmbient 
 #print axioms NativeMainlineWindow.choose_mixed_kernel
 #print axioms NativeMainlineWindow.choose_reference_mixed_kernel
 #print axioms NativeInventory.elect_mixed_angular
+#print axioms NativeMainlineMixedFiber.mainline
 #print axioms NativeMainlineFiber.mixed_kernel
 #print axioms NativeInventory.elect_mainline_mixed_kernel
 
