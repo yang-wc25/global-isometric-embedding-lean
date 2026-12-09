@@ -1,0 +1,84 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796777819232",
+  "timestamp_utc": "2026-12-09T01:22:51Z",
+  "commit_sha": "970af1ce3cf31066294dc8e6960356bbb9fa3e7d",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 43,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Reference.H2Approximation",
+    "CriticalEmbedding.Endpoint.AbsoluteEndpointThreshold",
+    "CriticalEmbedding.Endpoint.MixedStageFeedbackEndpoint",
+    "CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly",
+    "CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Reference.exists_fixed_metric_correction_scheme_of_dimension",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_finiteEntrance",
+    "CriticalEmbedding.Endpoint.absoluteEndpoint_reference_orders",
+    "CriticalEmbedding.Endpoint.reached_quartic_components_of_history",
+    "CriticalEmbedding.Endpoint.finiteFeedbackQuarticProvider_of_histories",
+    "CriticalEmbedding.Convergence.SpatialQuarticHistory.feedbackHistory",
+    "CriticalEmbedding.Convergence.exists_fixedGaussian_feedback_operations"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Reference/H2Approximation.lean": {
+      "bytes": 44467,
+      "git_blob_sha": "85ecb8df59df6b70396358c065f2bdbd6a7ad5e7"
+    },
+    "CriticalEmbedding/Endpoint/AbsoluteEndpointThreshold.lean": {
+      "bytes": 43179,
+      "git_blob_sha": "290a31db4b6c995cb9dbe02ca3a1596cfc7d36f9"
+    },
+    "CriticalEmbedding/Endpoint/MixedStageFeedbackEndpoint.lean": {
+      "bytes": 34970,
+      "git_blob_sha": "f75bc5af35c68e48f2e33cc5b86d41f23df9699e"
+    },
+    "CriticalEmbedding/Convergence/PhysicalSpatialQuarticAssembly.lean": {
+      "bytes": 32766,
+      "git_blob_sha": "1a4d8886a3bd42b0052ef8be83dd51935988dc78"
+    },
+    "CriticalEmbedding/Convergence/PhysicalFixedMomentPrimary.lean": {
+      "bytes": 28360,
+      "git_blob_sha": "99d9d200cb89bee0bedb08abc3e4809ef59f4386"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Reference.H2Approximation CriticalEmbedding.Endpoint.AbsoluteEndpointThreshold CriticalEmbedding.Endpoint.MixedStageFeedbackEndpoint CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary",
+      "exit_code": 1,
+      "duration_sec": 1538.44,
+      "output_bytes": 1401139
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 61,
+      "git_blob_sha": "be4175093db687aba9133592a342e98e807ad2e1"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1573.68
+}
