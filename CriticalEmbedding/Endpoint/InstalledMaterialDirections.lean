@@ -82,6 +82,7 @@ theorem materialProductRow_read (b : Basis (Fin n) ℝ V) (v w : V) (f : LinearM
   conv_rhs => rw [← b.sum_repr v,← b.sum_repr w]
   simp only [materialRowReading,materialProductRow,Matrix.of_apply,Module.Basis.equivFun_apply,
     map_sum,LinearMap.sum_apply,map_smul,LinearMap.smul_apply,smul_eq_mul,Finset.mul_sum]
+  conv_rhs => rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
@@ -136,14 +137,14 @@ section DoubleKernel
 
 variable {n h m : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 local notation "Cov" => StrongDual ℝ X
-variable (b : Basis (Fin n) ℝ Cov) (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+
 
 /-- This is the complex span of the two original directions in the elected
 cotangent basis. Its dimension is exactly two for real independent inputs. -/
-def materialDirectionSpan (u v : Cov) : Submodule ℂ (Fin n → ℂ) :=
+def materialDirectionSpan (b : Basis (Fin n) ℝ (StrongDual ℝ X)) (u v : Cov) : Submodule ℂ (Fin n → ℂ) :=
   Submodule.span ℂ (range (fun i : Fin 2 => realCoefficientSlice n (b.equivFun (![u,v] i))))
 
-theorem materialDirectionSpan_finrank (u v : Cov) (huv : LinearIndependent ℝ ![u,v]) :
+theorem materialDirectionSpan_finrank (b : Basis (Fin n) ℝ (StrongDual ℝ X)) (u v : Cov) (huv : LinearIndependent ℝ ![u,v]) :
     finrank ℂ (materialDirectionSpan b u v) = 2 := by
   let P : Matrix (Fin n) (Fin 2) ℝ := Matrix.of fun i j => b.equivFun (![u,v] j) i
   have hcols : LinearIndependent ℝ P.col := huv.map' b.equivFun.toLinearMap
@@ -155,7 +156,8 @@ theorem materialDirectionSpan_finrank (u v : Cov) (huv : LinearIndependent ℝ !
   rw [Matrix.rank_eq_finrank_span_cols] at hc
   exact hc
 
-private theorem double_row_vanishes {u v : Cov} (q : coefficientDoubleKernel b B u v) (i : Fin 2) (w : Cov) :
+private theorem double_row_vanishes (b : Basis (Fin n) ℝ (StrongDual ℝ X))
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)) {u v : Cov} (q : coefficientDoubleKernel b B u v) (i : Fin 2) (w : Cov) :
     pencilStressReading b q.val.val w (![u,v] i) = 0 := by
   have hh := q.property
   change (pencilStressReading b q.val.val u,pencilStressReading b q.val.val v) = (0,0) at hh
@@ -167,7 +169,8 @@ private theorem double_row_vanishes {u v : Cov} (q : coefficientDoubleKernel b B
 /-- Send two real members into one complex ambient stress. Each restricted
 kernel and each test matrix in the codomain uses the given held basis and
 the given row coordinates. -/
-def materialDoubleTable (u v : Cov) :
+def materialDoubleTable (b : Basis (Fin n) ℝ (StrongDual ℝ X))
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)) (u v : Cov) :
     (coefficientDoubleKernel b B u v × coefficientDoubleKernel b B u v) →ₗ[ℝ] Ambient n where
   toFun z := ordinaryComplexMatrix b (pencilStressReading b z.1.val.val) (pencilStressReading b z.2.val.val)
   map_add' z w := by
@@ -177,7 +180,8 @@ def materialDoubleTable (u v : Cov) :
     funext i j
     apply Complex.ext <;> simp [ordinaryComplexMatrix,Complex.real_smul]
 
-theorem materialDoubleTable_injective (u v : Cov) : Function.Injective (materialDoubleTable b B u v) := by
+theorem materialDoubleTable_injective (b : Basis (Fin n) ℝ (StrongDual ℝ X))
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)) (u v : Cov) : Function.Injective (materialDoubleTable b B u v) := by
   intro z w eqn
   have forms {q r : B.ker} (he : ∀ i j, pencilStressReading b q.val (b i) (b j) =
       pencilStressReading b r.val (b i) (b j)) : q = r := by
@@ -190,7 +194,8 @@ theorem materialDoubleTable_injective (u v : Cov) : Function.Injective (material
   · exact Subtype.ext (forms fun i j => congrArg Complex.re (congrFun (congrFun eqn i) j))
   · exact Subtype.ext (forms fun i j => congrArg Complex.im (congrFun (congrFun eqn i) j))
 
-theorem materialDoubleTable_mem (u v : Cov) (rows : Fin h → Matrix (Fin n) (Fin n) ℝ)
+theorem materialDoubleTable_mem (b : Basis (Fin n) ℝ (StrongDual ℝ X))
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)) (u v : Cov) (rows : Fin h → Matrix (Fin n) (Fin n) ℝ)
     (ord : Fin m → Cov) (measured : ∀ i, IsMeasuredMaterialRow b B (rows i))
     (squares : ∀ i, IsMeasuredSquare b B (ord i))
     (z : coefficientDoubleKernel b B u v × coefficientDoubleKernel b B u v) :
@@ -216,7 +221,8 @@ theorem materialDoubleTable_mem (u v : Cov) (rows : Fin h → Matrix (Fin n) (Fi
 /-- The dimension bound is undoubled. The two real copies in the
 domain and the complex scalar extension on the right have the same
 factor of two in their real dimensions. -/
-theorem coefficientDoubleKernel_le_directional (u v : Cov)
+theorem coefficientDoubleKernel_le_directional (b : Basis (Fin n) ℝ (StrongDual ℝ X))
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)) (u v : Cov)
     (rows : Fin h → Matrix (Fin n) (Fin n) ℝ) (ord : Fin m → Cov)
     (measured : ∀ i, IsMeasuredMaterialRow b B (rows i)) (squares : ∀ i, IsMeasuredSquare b B (ord i)) :
     finrank ℝ (coefficientDoubleKernel b B u v) ≤ finrank ℂ (directional (materialDirectionSpan b u v)
@@ -267,13 +273,14 @@ section Funded
 
 variable {n h m v : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
 local notation "Cov" => StrongDual ℝ X
-variable (b : Basis (Fin n) ℝ Cov) (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
+
 
 /-- A factual identification of the retained table. The row identities
 specify the original held coordinate for each real matrix and each
 ordinary square. The congruence uses the same formal coefficients in the
 pre-elected real sample P. -/
-structure InstalledDirectionRows (p : Matrix (Fin n) (Fin v) ℝ) (star : Fin v → Finset (Fin v))
+structure InstalledDirectionRows (b : Basis (Fin n) ℝ (StrongDual ℝ X))
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)) (p : Matrix (Fin n) (Fin v) ℝ) (star : Fin v → Finset (Fin v))
     (h m : ℕ) where
   initial : Fin h → Matrix (Fin n) (Fin n) ℝ
   fresh : Fin m → Cov
@@ -289,7 +296,8 @@ structure InstalledDirectionRows (p : Matrix (Fin n) (Fin v) ℝ) (star : Fin v 
 /-- This is exactly the chronological exceptional event left to exclude.
 Every candidate graph uses the same ordered list of fresh ordinary rows
 and the same projected special rows. -/
-def InstalledDirectionRows.noMarkedStalls {p : Matrix (Fin n) (Fin v) ℝ} {star : Fin v → Finset (Fin v)}
+def InstalledDirectionRows.noMarkedStalls (b : Basis (Fin n) ℝ (StrongDual ℝ X))
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)) {p : Matrix (Fin n) (Fin v) ℝ} {star : Fin v → Finset (Fin v)}
     (r : InstalledDirectionRows b B p star h m) : Prop :=
   ∀ (j : Fin (n-2) ↪ Fin n) (A : Matrix (Fin (n-2)) (Fin (n-(n-2))) ℂ),
     let T := materialGraphPlane (completeFirstPivot j).choose A
@@ -302,7 +310,8 @@ def InstalledDirectionRows.noMarkedStalls {p : Matrix (Fin n) (Fin v) ℝ} {star
 funded closed star and the 32S prefix test. Formal rank 16 follows from
 the elected support menu; no additional rank hypothesis on those
 linear dependencies is needed. -/
-theorem InstalledDirectionRows.double_bound (hn : absoluteEndpointThreshold ≤ n)
+theorem InstalledDirectionRows.double_bound (b : Basis (Fin n) ℝ (StrongDual ℝ X))
+    (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)) (hn : absoluteEndpointThreshold ≤ n)
     {p : Matrix (Fin n) (Fin v) ℝ} {star : Fin v → Finset (Fin v)}
     (r : InstalledDirectionRows b B p star h m)
     (deg : ∀ i, (star i).card ≤ extendedDegree (oldDegree n)+1)
@@ -423,7 +432,7 @@ theorem MaterialNamedBasic.measured_held {Site Color : Type*} [Fintype Site]
     (good : MaterialNamedBasic A coords f₀ b₀ basic count names t) (reg : RetainedBasicRegister) (x : M) (d : D)
     (L : MeasuringLayout Site Color N) (η : Site → M → ℝ) (Φ : M → N → ℝ) (ε : ℝ)
     (solve : ∀ y, couplingOperator (L.operator η) (ε,y) (Φ y) = fun i => affineGlobalField A f₀ (coords t) i y)
-    (live : ∀ i, L.slot (names d i) = none) (b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x)))
+    (live : ∀ i, L.slot (names d i) = none) (b : Basis (Fin n) ℝ (StrongDual ℝ E))
     (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (rows : ∀ i, IsMeasuredSquare b B (mvfderiv I (fun y => Φ y (names d i)) x))
     (q w : B.ker) (nz : q ≠ 0 ∨ w ≠ 0) :
@@ -557,8 +566,8 @@ theorem PhysicalWeightRows.ae_good (hn : absoluteEndpointThreshold ≤ n)
       filter_upwards [measure_eq_zero_iff_ae_notMem.mp clean,reserveAE] with t ht hr
       intro z hz
       have reserve : Reserve S (reserveFirst saved (input (t,z))) := hr c d hd (base z) hz
-      by_contra! excess
-      exact ht ⟨(t,z),excess_is_pattern e graph (w.weights c d e) saved input jet U _ ⟨mem_univ _,hz⟩ reserve excess,rfl⟩
+      by_contra excess
+      exact ht ⟨(t,z),excess_is_pattern e graph (w.weights c d e) saved input jet U _ ⟨mem_univ _,hz⟩ reserve (le_of_not_gt excess),rfl⟩
     filter_upwards [hall] with t all
     exact fun _ e x y G hx => all e (x,(y,G)) hx
   · exact Filter.Eventually.of_forall fun _ hd' => (hd hd').elim
@@ -668,10 +677,12 @@ theorem complex_funded_faithful (A : Fin h → Matrix (Fin v) (Fin v) ℝ)
     apply linearIndependent_iff_injective_fintypeLinearCombination.mpr
     intro x y hxy
     apply faith
+    change (∑ i, x i • A i) = ∑ i, y i • A i
     simpa only [Fintype.linearCombination_apply] using hxy
   have complex := FundedRestricted.complexify_independent A independent
   intro x y equal
   apply linearIndependent_iff_injective_fintypeLinearCombination.mp complex
+  change (∑ i, x i • (A i).map (algebraMap ℝ ℂ)) = ∑ i, y i • (A i).map (algebraMap ℝ ℂ) at equal
   simpa only [Fintype.linearCombination_apply] using equal
 
 /-- Build the actual material table from the original real formal rows
@@ -734,14 +745,14 @@ theorem installedDirection_bound_at (hn : absoluteEndpointThreshold ≤ n)
     (sparse : EndpointSparseMaterial A coords f₀ b₀ inputs ord (extendedDegree (oldDegree n)) w t)
     (x : M) (c : A.centers) (hc : x ∈ (extChartAt I (c : M)).source)
     (graph : SparseStarMenu n v 6000000000 (extendedDegree (oldDegree n)))
-    (b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x)))
+    (b : Basis (Fin n) ℝ (StrongDual ℝ E))
     (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ)) :
     let y := extChartAt I (c : M) x
     let α := affineRestrictedElementaryReadings A f₀ b₀ inputs (Equiv.refl (Fin n)).toEmbedding (c : M) (coords t,y)
     let pmat := realSparseMaterialColumns ord w α
-    ∀ r : InstalledDirectionRows b B pmat graph.val h m, ∀ omitted : ℕ, omitted ≤ 35*(Nat.sqrt n+1) →
+    ∀ r : InstalledDirectionRows (X := E) b B pmat graph.val h m, ∀ omitted : ℕ, omitted ≤ 35*(Nat.sqrt n+1) →
       (n-1).choose 2 ≤ h+m+omitted → r.noMarkedStalls b B →
-      ∀ u z, LinearIndependent ℝ ![u,z] → finrank ℝ (coefficientDoubleKernel b B u z) ≤ 13603*ceilSqrt n := by
+      ∀ u z, LinearIndependent ℝ ![u,z] → finrank ℝ (coefficientDoubleKernel (X := E) b B u z) ≤ 13603*ceilSqrt n := by
   intro y α pmat r omitted drop inventory nostall
   have test := sparse c y ((extChartAt I (c : M)).map_source hc) graph
   exact r.double_bound b B hn graph.property.1 test omitted drop inventory nostall
