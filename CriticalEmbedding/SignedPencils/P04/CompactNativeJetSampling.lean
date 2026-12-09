@@ -30,7 +30,6 @@ variable {V S N P K A M ι κ : Type*}
 
 local notation "Shape" => S →L[ℝ] N
 local notation "Jet" => V →L[ℝ] S →L[ℝ] N
-local notation "Raw" => A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
 
 /-- Data read at the actual elected high point. The target row covectors
 are the coordinates on its physical left kernel. -/
@@ -77,17 +76,19 @@ structure NativeMarkedCell (r : ℕ) (A P V S N ι : Type*) [NormedAddCommGroup 
     [NormedAddCommGroup N] [NormedSpace ℝ N] where
   d : ℕ
   inverse : P → NativeMarkSource r d
-  angle : Raw × NativeMarkSource r d → P
-  sectionPoint : Raw → NativeMarkSource r d
-  guard : Set (Raw × NativeMarkSource r d)
+  angle : (A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))) × NativeMarkSource r d → P
+  sectionPoint : (A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))) → NativeMarkSource r d
+  guard : Set ((A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))) × NativeMarkSource r d)
   angleDomain : Set P
-  right : Raw × NativeMarkSource r d → Fin 2 → StrongDual ℝ V
-  left : Raw × NativeMarkSource r d → Fin 2 → S
-  hessian : Raw × NativeMarkSource r d → Matrix ι ι ℂ
+  right : (A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))) × NativeMarkSource r d → Fin 2 → StrongDual ℝ V
+  left : (A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))) × NativeMarkSource r d → Fin 2 → S
+  hessian : (A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))) × NativeMarkSource r d → Matrix ι ι ℂ
   surd : ℚ
   scale : ℝ
   constant : ℝ
   cutoff : ℕ
+
+local notation "Raw" => A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
 
 /-- The actual two kernel frames, Hessian and angular map are smooth
 on this cell's original joint material and angular guard. -/
@@ -379,11 +380,19 @@ theorem exists_smooth_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
       dist v.1 x < ρ)) v.2.1 (by
         have hh := lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
         simpa only [dist_eq_norm] using hh.le) v.2.2 (by
-        have hh := lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
-        simpa only [dist_eq_norm] using hh.le)
+        have near : dist v.2.2 D₀ < ρ :=
+          lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
+        with_unfolding_all
+          calc
+            ‖v.2.2-D₀‖ = dist v.2.2 D₀ :=
+              (@dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup v.2.2 D₀).symm
+            _ ≤ ρ := near.le)
   have hreg := (marks o (Metric.mem_ball_self hρ)).2.1
-  have hnb : ∀ᶠ v : Raw in 𝓝 o, v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb :=
-    (Metric.ball_mem_nhds o hρ).and ((ho.mem_nhds hp).and (hreg.continuousAt.eventually (hw.mem_nhds (hz.symm ▸ hb))))
+  have hnb : ∀ᶠ v : Raw in 𝓝 o, v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb := by
+    have center : z o ∈ Wb := by rw [hz]; exact hb
+    filter_upwards [Metric.ball_mem_nhds o hρ, ho.mem_nhds hp,
+      hreg.continuousAt.eventually (hw.mem_nhds center)] with v hv hop hzv
+    exact ⟨hv,hop,hzv⟩
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hnb
   have hsmooth : c.smoothOnGuard := ⟨hbSmooth,hQSmooth,hHSmooth,hψ.mono hsub⟩
   refine ⟨c,ha,hC,hG,hsmooth,δ,hδ,?_⟩
@@ -469,7 +478,13 @@ theorem compact_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r
     apply Metric.mem_ball.mpr
     have hdist : dist (p,(C,D)) (nom z) ≤ ρ := by
       change max (dist p (z:A)) (max (dist C (C₀ z)) (dist D (D₀ z))) ≤ ρ
-      exact max_le hp (max_le (by simpa only [dist_eq_norm] using hC') (by simpa only [dist_eq_norm] using hD'))
+      have jetDist : dist D (D₀ z) ≤ ρ := by
+        with_unfolding_all
+          calc
+            dist D (D₀ z) = ‖D-D₀ z‖ :=
+              @dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup D (D₀ z)
+            _ ≤ ρ := hD'
+      exact max_le hp (max_le (by simpa only [dist_eq_norm] using hC') jetDist)
     have hz' : dist (nom z) (nom i.val) < δ i.val / 2 := Metric.mem_ball.mp hz
     have hsmall : ρ ≤ δ i.val / 2 := hi.trans (min_le_left _ _)
     exact (dist_triangle (p,(C,D)) (nom z) (nom i.val)).trans_lt (by linarith)
@@ -542,7 +557,13 @@ theorem compact_smooth_native_full_jet_gaussian_sampling_with_radial_section_bou
     intro z hz p hp C hC' D hD' v
     have distToMark : dist v (nom z) ≤ ρ := by
       change max (dist p (z:A)) (max (dist C (C₀ z)) (dist D (D₀ z))) ≤ ρ
-      exact max_le hp (max_le (by simpa only [dist_eq_norm] using hC') (by simpa only [dist_eq_norm] using hD'))
+      have jetDist : dist D (D₀ z) ≤ ρ := by
+        with_unfolding_all
+          calc
+            dist D (D₀ z) = ‖D-D₀ z‖ :=
+              @dist_eq_norm (W →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup D (D₀ z)
+            _ ≤ ρ := hD'
+      exact max_le hp (max_le (by simpa only [dist_eq_norm] using hC') jetDist)
     have distToCenter : dist (nom z) (nom i.val) < rad i.val/2 := Metric.mem_ball.mp hz
     have small : ρ ≤ rad i.val/2 := hi.trans (min_le_left _ _)
     have inside : v ∈ Metric.closedBall (nom i.val) (rad i.val) := Metric.mem_closedBall.mpr

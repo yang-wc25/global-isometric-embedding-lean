@@ -69,14 +69,20 @@ theorem exists_smooth_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
     let o' : Dom := ((y₀,0),t)
     have hv : Continuous v := continuous_fst.comp (continuous_fst.comp continuous_fst)
     have he : zsample o' = (o,c.sectionPoint o) := by simp only [zsample,v,a,o',y₀,zero_smul,add_zero]
+    have hsection : ContinuousAt (fun z : Dom => c.sectionPoint (v z)) o' :=
+      ContinuousAt.comp (f := v) (g := c.sectionPoint) hz.continuousAt (hv.continuousAt (x := o'))
     have hsamp : ContinuousAt zsample o' := hv.continuousAt.prodMk
-      ((hz.continuousAt.comp hv.continuousAt).add
-        (((continuous_snd.comp continuous_fst).continuousAt).smul continuous_snd.continuousAt))
-    have hφ : ContinuousAt c.angle (zsample o') := he.symm ▸ ha.continuousAt
-    have hu : ContinuousAt u o' := s.chart.continuous.continuousAt.comp (continuousAt_const.prodMk (hφ.comp hsamp))
+      (hsection.add (((continuous_snd.comp continuous_fst).continuousAt).smul continuous_snd.continuousAt))
+    have hφ : ContinuousAt c.angle (zsample o') := by rw [he]; exact ha.continuousAt
+    have hangle : ContinuousAt (fun z : Dom => c.angle (zsample z)) o' :=
+      ContinuousAt.comp (f := zsample) (g := c.angle) hφ hsamp
+    have hu : ContinuousAt u o' :=
+      ContinuousAt.comp (f := fun z : Dom => ((1 : ℝ),c.angle (zsample z))) (g := ⇑s.chart)
+        s.chart.continuous.continuousAt (continuousAt_const.prodMk hangle)
     have hs' : Continuous sg := continuous_snd.comp (continuous_snd.comp (continuous_fst.comp continuous_fst))
     have hσ : Continuous σ := continuous_fst.comp (continuous_snd.comp (continuous_fst.comp continuous_fst))
-    exact hs'.continuousAt.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hu).clm_apply hu).clm_apply hσ.continuousAt)
+    exact hs'.continuousAt.mul (((ContinuousAt.comp (f := u) (g := ⇑(ambientMixedAngularPencil j))
+      (ambientMixedAngularPencil j).continuous.continuousAt hu).clm_apply hu).clm_apply hσ.continuousAt)
   have good₀ (t : L c.d) : good ∈ 𝓝 ((y₀,0),(t:Z)) :=
     (hreg t).eventually (isOpen_Ioi.mem_nhds (by simpa only [F,NativeMarkedCell.sampledStress,NativeMarkedCell.stressValue,
       v,σ,sg,a,y₀,zero_smul,add_zero] using h₀))
@@ -210,7 +216,13 @@ theorem compact_smooth_native_sampled_stress_cover
     let y : T := ((p,(C,D)),(σ,a))
     have hdist : dist y (nom z) ≤ ρ := by
       change max (max (dist p (z:A)) (max (dist C (C₀ z)) (dist D (D₀ z)))) (max (dist σ (τ z:S)) (dist a (sg z))) ≤ ρ
-      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) (by simpa only [dist_eq_norm] using hD)))
+      have jetDist : dist D (D₀ z) ≤ ρ := by
+        with_unfolding_all
+          calc
+            dist D (D₀ z) = ‖D-D₀ z‖ :=
+              @dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup D (D₀ z)
+            _ ≤ ρ := hD
+      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) jetDist))
         (max_le (by simpa only [dist_eq_norm] using hσ) (by simpa only [Real.dist_eq] using ha))
     have hz' : dist (nom z) (nom x) < δ x/2 := Metric.mem_ball.mp hz
     have hy : y ∈ Metric.ball (nom x) (δ x) := Metric.mem_ball.mpr
@@ -347,7 +359,13 @@ theorem compact_priced_smooth_native_sampled_stress_cover [FiniteDimensional ℝ
     let y : RawW × (S × ℝ) := ((p,(C,D)),(σ,a))
     have hdist : dist y (nom z) ≤ ρ := by
       change max (max (dist p (z:A)) (max (dist C (C₀ z)) (dist D (D₀ z)))) (max (dist σ (τ z:S)) (dist a (sg z))) ≤ ρ
-      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) (by simpa only [dist_eq_norm] using hD)))
+      have jetDist : dist D (D₀ z) ≤ ρ := by
+        with_unfolding_all
+          calc
+            dist D (D₀ z) = ‖D-D₀ z‖ :=
+              @dist_eq_norm (W →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup D (D₀ z)
+            _ ≤ ρ := hD
+      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) jetDist))
         (max_le (by simpa only [dist_eq_norm] using hσ) (by simpa only [Real.dist_eq] using ha))
     have hz' : dist (nom z) (nom x) < width x/2 := Metric.mem_ball.mp hz
     have near : dist y (nom x) < width x :=

@@ -36,7 +36,9 @@ theorem NativePhysicalCrossingTrace.congr_angle
   have hr : (fun t => nativePhysicalRatio j metric e C D (ξ' t) (b t) (Q t) (H t)) =ᶠ[𝓝 t₀]
       (fun t => nativePhysicalRatio j metric e C D (ξ t) (b t) (Q t) (H t)) :=
     he.mono fun t ht => congrArg (fun v => nativePhysicalRatio j metric e C D v (b t) (Q t) (H t)) ht
-  refine ⟨hc,hr.deriv_eq.symm ▸ hd,?_⟩
+  have hslope : 0 < deriv (fun t => nativePhysicalRatio j metric e C D (ξ' t) (b t) (Q t) (H t)) t₀ :=
+    (congrArg (fun s : ℝ => 0 < s) hr.deriv_eq).mpr hd
+  refine ⟨hc,hslope,?_⟩
   filter_upwards [he,hg] with t ht hg
   simpa only [ht] using hg
 
@@ -141,9 +143,13 @@ theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
   have hbaseΨ : Ψ (x t₀) = z₀ := (congrArg Ψ hchartCenter).symm.trans (hpts v₀ hvU z₀ hzW).2.1
   have hcΨ : ContinuousAt (Ψ ∘ x) t₀ :=
     ContinuousAt.comp (f := x) (g := Ψ) hΨ.continuousAt hx.continuousAt
+  have hΨW : W ∈ 𝓝 ((Ψ ∘ x) t₀) := by
+    change W ∈ 𝓝 (Ψ (x t₀))
+    rw [hbaseΨ]
+    exact hW.mem_nhds hzW
   have hsame : (fun t => ξ (v₀,Ψ (x t))) =ᶠ[𝓝 t₀] (fun t => chart (1,x t)) := by
     filter_upwards [hnode,hx.continuousAt.eventually (hE.mem_nhds hxE),
-      hcΨ.eventually (hbaseΨ.symm ▸ hW.mem_nhds hzW)] with t ht he hw
+      hcΨ.eventually hΨW] with t ht he hw
     have hh := ((hpts v₀ hvU _ hw).2.2 _ he).mp ⟨ht,rfl⟩
     exact congrArg (fun v : P => chart (1,v)) hh
   have ho : (v₀,Ψ (x t₀)) ∈ U ×ˢ W := ⟨hvU,hbaseΨ.symm ▸ hzW⟩
@@ -172,8 +178,9 @@ theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
     change 0 < sign * mixedStressCovector j (ξ (v₀,Ψ (x t₀))) (ξ (v₀,Ψ (x t₀))) (rankQKernelGraph C₀ C₀ σ)
     rw [hsame.self_of_nhds]
     exact hsg
+  have hdomain : ∀ᶠ w in 𝓝 center, w ∈ U ×ˢ W := (hU.prod hW).mem_nhds ho
   obtain ⟨V',hV',hoV,hcenter⟩ := mem_nhds_iff.mp
-    (((hU.prod hW).mem_nhds ho).and (hσK.and (hsigned.eventually (isOpen_Ioi.mem_nhds hp₀))))
+    (hdomain.and (hσK.and (hsigned.eventually (isOpen_Ioi.mem_nhds hp₀))))
   refine ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,hsiz,hzΦ,hU,hvU,hW,hzW,hWΦ,hE,hΦ.symm ▸ hxE,hψ,href,hpts,?_⟩
   intro μ hμ
   letI := hμ
