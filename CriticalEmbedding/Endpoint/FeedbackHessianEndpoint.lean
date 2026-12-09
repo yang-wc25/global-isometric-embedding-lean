@@ -232,9 +232,15 @@ theorem exists_mixed_feedback_reference_source {Donor Copy : Type*} [Fintype Don
         FeedbackStageJetQuarters A c s P slope m N (h^(B.block 0).ε) ∧
         FeedbackReferenceTables A c s (F m) h (B.block 0).ε N := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-  intro distance h g C hist δ anchorFee strong
-  obtain ⟨price,hprice,buy⟩ := exists_mixed_pulse_waveform_height_source (Donor:=Donor) (Copy:=Copy)
-    auxiliary A R cb db hcb hdb T data S pulse (N+1) (by omega) g C hist δ anchorFee strong
+  let h := installedQuarticAmplitude A B initial ρ hρ
+  dsimp only
+  intro g C hist δ anchorFee strong
+  have prices := exists_mixed_pulse_waveform_height_source (M:=M) (W:=W)
+    (Donor:=Donor) (Copy:=Copy) (Leaves:=Leaves) (Harm:=Harm) (Channel:=Channel)
+    auxiliary A R cb db hcb hdb T data S pulse (N+1) (by omega)
+  dsimp only at prices
+  specialize prices g C hist δ anchorFee strong
+  obtain ⟨price,hprice,buy⟩ := prices
   refine ⟨price,hprice,?_⟩
   intro m ratio ratios metricCap positiveCap
   obtain ⟨a₀,ha₀,below,read⟩ := buy m ratio ratios metricCap positiveCap

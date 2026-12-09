@@ -24,6 +24,11 @@ open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open SignedPencilScratch (kernelForm rightAt leftAt weakReading)
 open scoped Classical ContDiff Topology BigOperators AtlasParameterInstances InnerProductSpace Matrix TensorProduct
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev groupGraphOpen {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (D V : Submodule ℝ A) (U : Set (D →L[ℝ] V)) : Prop := IsOpen U
+
 /-- Number of groups on each of the two signed sheets at exact corank 96. -/
 def installedGroupCount (n : ℕ) : ℕ := n/(17*96)
 
@@ -67,7 +72,7 @@ local notation "Cov" => StrongDual ℝ X
 
 /-- Full shape stresses and stresses in the residual held map are related
 by the two original row identifications. -/
-def InstalledPencilRows.groupKernel (a : InstalledPencilRows j C b B R) : C.ker ≃ₗ[ℝ] C₀.ker :=
+def InstalledPencilRows.groupKernel (a : InstalledPencilRows j C b B R) : C.ker ≃ₗ[ℝ] (C₀).ker :=
   a.kernelEquiv.trans (measuredStressKernelEquiv b B (R.domRestrict B.ker))
 
 theorem InstalledPencilRows.groupForm (a : InstalledPencilRows j C b B R) (q : C.ker) :
@@ -87,14 +92,14 @@ def InstalledPencilRows.groupLeft (a : InstalledPencilRows j C b B R) (u : Cov) 
 
 @[simp] theorem InstalledPencilRows.groupLeft_val (a : InstalledPencilRows j C b B R) (u : Cov)
     (z : (mixedStressRieszPencil j C u).rangeᗮ) :
-    (a.groupLeft u z : C₀.ker) = a.groupKernel (z : C.ker) := rfl
+    (a.groupLeft u z : (C₀).ker) = a.groupKernel (z : C.ker) := rfl
 
 theorem InstalledPencilRows.group_surjective (a : InstalledPencilRows j C b B R)
     (hC : Function.Surjective C) : Function.Surjective C₀ :=
   measuredHeldResidual_surjective b B (R.domRestrict B.ker) (a.surjective_iff.mp hC).2
 
 theorem installedHeld_symm (q : W₀) (v w : Cov) :
-    (q : LinearMap.BilinForm ℝ Cov) v w = q w v := by
+    (q : LinearMap.BilinForm ℝ Cov) v w = (q : LinearMap.BilinForm ℝ Cov) w v := by
   obtain ⟨t, rfl⟩ := (measuredHeldEquiv b B).surjective q
   exact materialStress_symm t.val _ _
 
@@ -119,7 +124,7 @@ theorem InstalledPencilRows.groupHeldSource_target (a : InstalledPencilRows j C 
 kernel isomorphism. It is distinct from the ordinary inertia cutoff. -/
 theorem InstalledPencilRows.groupRank (a : InstalledPencilRows j C b B R)
     (h : ∀ q : C.ker, q ≠ 0 → (97*n)/100 ≤ finrank ℝ (physicalStressBilinear j C q).range) :
-    ∀ t : C₀.ker, t ≠ 0 → (97*n)/100 ≤ finrank ℝ (kernelForm W₀ C₀ t).range := by
+    ∀ t : (C₀).ker, t ≠ 0 → (97*n)/100 ≤ finrank ℝ (kernelForm W₀ C₀ t).range := by
   intro t ht
   obtain ⟨q, rfl⟩ := a.groupKernel.surjective t
   rw [a.groupForm q]
@@ -153,7 +158,8 @@ theorem PhysicalSheetPoint.groupWeakRank (a : InstalledPencilRows j C b B R)
     (he : finrank ℝ (earlierRight W₀ C₀ earlier u) ≤ 1) :
     95 ≤ finrank ℝ (earlier.mkQ.comp (weakReading W₀ C₀ (a.group_surjective hC) u)).range := by
   have hh := quotientWeakReading_finrank W₀ C₀ (a.group_surjective hC) earlier u
-  rw [← a.groupRight u,z.right] at hh
+  have right : finrank ℝ (rightAt W₀ C₀ u) = 96 :=
+    (congrArg (fun K : Submodule ℝ Cov => finrank ℝ K) (a.groupRight u).symm).trans z.right
   omega
 
 /-- Ambient coordinates on a single local exact-96 sheet, including the
@@ -220,10 +226,10 @@ theorem InstalledPencilRows.groupCubic (a : InstalledPencilRows j C b B R)
     ∃ L : Basis (Fin 96) ℝ (leftAt W₀ C₀ u),
       ∃ z : Fin 2 → ℂ ⊗[ℝ] rightAt W₀ C₀ u,
         span ℂ (Set.range (complexMaskedCubicColumn (rightAt W₀ C₀ u)
-          (fun k => kernelForm W₀ C₀ (L k : C₀.ker)) β mask z)) = ⊤ := by
+          (fun k => kernelForm W₀ C₀ (L k : (C₀).ker)) β mask z)) = ⊤ := by
   obtain ⟨L,hc⟩ := hc
   refine ⟨L.map (a.groupLeft u), ?_⟩
-  have hf (k : Fin 96) : kernelForm W₀ C₀ ((L.map (a.groupLeft u)) k : C₀.ker) =
+  have hf (k : Fin 96) : kernelForm W₀ C₀ ((L.map (a.groupLeft u)) k : (C₀).ker) =
       physicalStressBilinear j C (L k : C.ker) := a.groupForm _
   simp only [hf]
   rwa [← a.groupRight u]
@@ -243,7 +249,7 @@ theorem PhysicalSheetPoint.installedCubic_iff (a : InstalledPencilRows j C b B R
     let H := L.map (a.groupLeft u)
     have hp := (not_allPairsCubicFailure_iff_in_left_basis W₀ C₀ u β mask H).mp hh
     have he (k : Fin 96) :
-        kernelForm W₀ C₀ (H k : C₀.ker) = physicalStressBilinear j C (L k : C.ker) := a.groupForm _
+        kernelForm W₀ C₀ (H k : (C₀).ker) = physicalStressBilinear j C (L k : C.ker) := a.groupForm _
     simp only [he] at hp
     refine ⟨L,?_⟩
     rwa [a.groupRight u]
@@ -303,7 +309,7 @@ theorem installed_cotangent_finrank (b : Basis (Fin n) ℝ Cov) : finrank ℝ Co
 
 theorem InstalledPencilRows.groupSquare (a : InstalledPencilRows j C b B R)
     (hn : realSliceDimensionThreshold ≤ n) (hC : Function.Surjective C)
-    (hY : finrank ℝ Y = n-1) : finrank ℝ C₀.ker = finrank ℝ Cov := by
+    (hY : finrank ℝ Y = n-1) : finrank ℝ (C₀).ker = finrank ℝ Cov := by
   have hc := C.toLinearMap.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hC,finrank_top] at hc
   rw [← a.groupKernel.finrank_eq,installed_cotangent_finrank b]
@@ -335,9 +341,9 @@ theorem InstalledGroupChart.projective_of_one_cubic (a : InstalledPencilRows j C
     signed := fun y hy => A.signed y (hVU hy),
     rightDimension := fun y hy => A.rightDimension y (hVU hy), complexCubic := ?_ },rfl⟩
   intro y hy
-  have hleft : finrank ℝ (leftAt W₀ C₀ (P.φ y)) = 96 :=
-    (a.groupLeft (P.φ y)).finrank_eq.symm.trans (P.point y (hVU hy)).left
-  let L := finBasisOfFinrankEq ℝ _ hleft
+  let physical := finBasisOfFinrankEq ℝ (mixedStressRieszPencil j C (P.φ y)).rangeᗮ
+    (P.point y (hVU hy)).left
+  let L := physical.map (a.groupLeft (P.φ y))
   exact ⟨L,hcubic y hy L⟩
 
 /-- Two geometric range conditions on the installed table. The first is
@@ -371,7 +377,7 @@ theorem InstalledGroupChart.step_of_one_cubic (a : InstalledPencilRows j C b B R
   apply signedGroupStep_of_projective_sheet W₀ C₀ (a.group_surjective hC) (a.groupKernel q) s P.carrier
     β mask 96 ((97*n)/100) (installedGroupCount n) (13603*ceilSqrt n) A
   · rwa [installed_cotangent_finrank b]
-  · exact installedHeld_symm
+  · exact installedHeld_symm (b := b) (B := B)
   · decide
   · exact a.groupRank h.whole
   · exact h.heldDouble
@@ -393,7 +399,7 @@ theorem InstalledGroupChart.step_avoiding (a : InstalledPencilRows j C b B R)
   have hW := measuredHeldForms_finrank b B (realSlice_fixed hn) (a.surjective_iff.mp hC).1
   exact signedGroupStep_outside_cubic_bad_charts W₀ C₀ (a.group_surjective hC) (a.groupKernel q) s
     P.carrier β mask 96 ((97*n)/100) (installedGroupCount n) (13603*ceilSqrt n) (P.exactSheet a) A
-    (by rwa [installed_cotangent_finrank b]) (a.groupSquare hn hC hY) installedHeld_symm (by decide)
+    (by rwa [installed_cotangent_finrank b]) (a.groupSquare hn hC hY) (installedHeld_symm (b := b) (B := B)) (by decide)
     (a.groupRank h.whole) h.heldDouble (by simpa only [installed_cotangent_finrank b] using hl) hw
 
 /-- Read any original stress tensor, including off the residual kernel,
@@ -487,7 +493,7 @@ structure InstalledGroupFrames (a : InstalledPencilRows j C b B R) (hC : Functio
     (q : C.ker) (s : ℝ) (sheet : Set Cov) (β : I → Cov) (mask : I → ℝ) where
   mark : Fin (installedGroupCount n) → SignedGroupMark W₀ C₀ (a.groupKernel q) s sheet β mask 96
   left_independent : LinearIndependent ℝ (fun i : Fin (installedGroupCount n) × Fin 96 =>
-    a.groupKernel.symm ((mark i.1).leftVector i.2))
+    (a.groupKernel.symm ((mark i.1).leftVector i.2) : C.ker))
   frame : Fin (installedGroupCount n) → (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 → ℝ)
   normal : ∀ g, Orthonormal ℝ (a.groupNormal hC (mark g).u ∘ reframe (mark g).rightPair (frame g))
   weak_independent : LinearIndependent ℝ (fun i : Fin (installedGroupCount n) × Fin 2 =>
@@ -615,7 +621,7 @@ use the original residual map and the same nominated actual stress. -/
 def InstalledSignedGroupFamily (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C)
     (q : C.ker) (s : ℝ) (β : I → Cov) (mask : I → ℝ) : Prop :=
   ∃ D V : Submodule ℝ Cov, IsCompl D V ∧ finrank ℝ D = n/9 ∧
-    ∃ U : Set (D →L[ℝ] V), IsOpen U ∧ 0 ∈ U ∧ ∀ L ∈ U,
+    ∃ U : Set (D →L[ℝ] V), groupGraphOpen D V U ∧ 0 ∈ U ∧ ∀ L ∈ U,
       let P := testPlaneGraph D V L
       finrank ℝ P = n/9 ∧ StressDefiniteOn j C q s P ∧
       (∃ u : P, ‖u‖ = 1 ∧ 0 < s*mixedStressPencil j C u u q ∧
@@ -652,6 +658,19 @@ variable {n : ℕ} {V H M N D Site S F J : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M] [Fintype N] [Countable D] [Fintype J]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+
+private abbrev groupTangentNorm (x : M) : NormedAddCommGroup (TangentSpace I x) := by
+  change NormedAddCommGroup V
+  infer_instance
+
+private abbrev groupTangentNormedSpace (x : M) :
+    letI : NormedAddCommGroup (TangentSpace I x) := groupTangentNorm (I := I) x
+    NormedSpace ℝ (TangentSpace I x) := by
+  letI : NormedAddCommGroup (TangentSpace I x) := groupTangentNorm (I := I) x
+  change NormedSpace ℝ V
+  infer_instance
+
+attribute [local instance 2200] groupTangentNorm groupTangentNormedSpace
 
 /-- Both signs arise from the already elected material scalar field. For
 each chosen signed plane its genuine Schur transversality produces the

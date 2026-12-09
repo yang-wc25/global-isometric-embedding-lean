@@ -548,16 +548,19 @@ local instance (priority := 2100) {X : Type*} [NormedAddCommGroup X] [NormedSpac
     SeminormedAddCommGroup (ChartForm X) :=
   inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
 
-/-- Fix the protected height before the atlas, physical slope and first amplitude.
-The complementary coordinates absorb the remaining smooth positive metric by
-a finite primitive correction. The actual resulting map has both entrance bounds. -/
-theorem absoluteEndpoint_finiteEntrance {n : ℕ} (hn : absoluteEndpointThreshold ≤ n)
+/-- The protected height fixes a positive Gram lower bound before the atlas,
+physical slope and first amplitude. A finite primitive correction in the
+complementary coordinates gives the requested residual on the same closed embedding. -/
+theorem absoluteEndpoint_finiteEmbeddingEntrance {n : ℕ} (hn : absoluteEndpointThreshold ≤ n)
     {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] (g : Draft.Metric n M) :
     letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-    ∃ (R : E (criticalDim n) →L[ℝ] E (2*n+1)) (cb db : ℝ), 0 < cb ∧ 0 < db ∧
+    ∃ (R : E (criticalDim n) →L[ℝ] E (2*n+1)) (cb db κ : ℝ), 0 < cb ∧ 0 < db ∧ 0 < κ ∧
       ∀ {ι : Type v} [Fintype ι] (A : BufferedScalarAtlas ι n M) (μ h : ℝ), 0 < μ → 0 < h →
       ∃ F : M → E (criticalDim n), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧
+        IsClosedEmbedding F ∧
+        (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x)) ∧
+        (∀ x v, κ * g.inner x v v ≤ inducedMetric (I := 𝓘(ℝ,E n)) F x v v) ∧
         (∀ i, ∀ z ∈ tsupport (A.cutoff i), ‖chartHistoryTensor g μ F (A.chart i) z‖ ≤ h) ∧
         Draft.heightMargins (R ∘ F) (fun x y ↦ (riemannianEDist 𝓘(ℝ,E n) x y).toReal) cb db := by
   letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -576,6 +579,7 @@ theorem absoluteEndpoint_finiteEntrance {n : ℕ} (hn : absoluteEndpointThreshol
     change graphHeight k k (graphHorizontal (k+k) pad (J.symm (J (graphLeft (k+k) pad z)))) = _
     simp
   obtain ⟨b,hb,embed,imm⟩ := heightExists_of_compact (n := n) (M := M)
+  obtain ⟨κ,hκ,lower⟩ := exists_uniform_immersion_gram_lower g b hb imm
   obtain ⟨cb,db,margins⟩ := exists_heightMargins_of_injective_immersion g b (hb.of_le (by simp)) embed.injective imm
   obtain ⟨δ,hδ,g₁,first,_⟩ := exists_reserved_height_metric g b hb
   obtain ⟨t,ht,g₂,second,_⟩ := exists_reserved_height_metric g₁ b hb
@@ -601,16 +605,35 @@ theorem absoluteEndpoint_finiteEntrance {n : ℕ} (hn : absoluteEndpointThreshol
     by_cases hv : v = 0
     · simp [hv]
     · exact (g₂.pos x v hv).le
-  refine ⟨R,δ*cb,δ*db,mul_pos hδ margins.1,mul_pos hδ margins.2.1,?_⟩
+  refine ⟨R,δ*cb,δ*db,δ^2*κ,mul_pos hδ margins.1,mul_pos hδ margins.2.1,
+    mul_pos (sq_pos_of_pos hδ) hκ,?_⟩
   intro ι _ A μ h hμ hh
   obtain ⟨B,hB,price⟩ := exists_initial_physical_metric_price A g
   let η := h / B^2
   have hη : 0 < η := div_pos hh (sq_pos_of_pos hB)
-  obtain ⟨Q,hQ,_,_,error,_⟩ := correct g₂.inner ⟨fun x ↦ ⟨g₂.symm x⟩,g₂.contMDiff⟩ close
+  obtain ⟨Q,hQ,hQi,_,error,_⟩ := correct g₂.inner ⟨fun x ↦ ⟨g₂.symm x⟩,g₂.contMDiff⟩ close
     P smoothP immP 1 zero_le_one (η*μ^2) (mul_pos hη (sq_pos_of_pos hμ))
   let G := referenceGraph Q b δ
   have smoothG := contMDiff_referenceGraph hQ hb δ
-  refine ⟨L ∘ G,L.toContinuousLinearMap.contMDiff.comp smoothG,?_,?_⟩
+  have smoothF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (L ∘ G) :=
+    L.toContinuousLinearMap.contMDiff.comp smoothG
+  have fullGram (x : M) (v : TangentSpace 𝓘(ℝ,E n) x) :
+      inducedMetric (I := 𝓘(ℝ,E n)) (L ∘ G) x v v = inducedMetric (I := 𝓘(ℝ,E n)) Q x v v +
+        δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v v := by
+    rw [inducedMetric_linear_isometry L (smoothG.mdifferentiableAt (by simp))]
+    exact inducedMetric_referenceGraph (hQ.mdifferentiableAt (by simp)) (hb.mdifferentiableAt (by simp)) δ v v
+  refine ⟨L ∘ G,smoothF,smoothF.continuous.isClosedEmbedding
+    (L.injective.comp (injective_referenceGraph Q embed.injective hδ.ne')),?_,?_,?_,?_⟩
+  · intro x
+    exact injective_mfderiv_linear_isometry L (smoothG.mdifferentiableAt (by simp))
+      (injective_mfderiv_referenceGraph (hQ.mdifferentiableAt (by simp)) (hb.mdifferentiableAt (by simp)) (hQi x) δ)
+  · intro x v
+    rw [fullGram,mul_assoc]
+    have nonneg : 0 ≤ inducedMetric (I := 𝓘(ℝ,E n)) Q x v v := by
+      change 0 ≤ inner ℝ (mvfderiv 𝓘(ℝ,E n) Q x v) (mvfderiv 𝓘(ℝ,E n) Q x v)
+      rw [real_inner_self_eq_norm_sq]
+      exact sq_nonneg _
+    exact (mul_le_mul_of_nonneg_left (lower x v) (sq_nonneg δ)).trans (le_add_of_nonneg_left nonneg)
   · apply price _ μ η h hη.le hh.le (le_of_eq (div_mul_cancel₀ _ (sq_pos_of_pos hB).ne'))
     intro x v
     have gramNonneg : 0 ≤ inducedMetric (I := 𝓘(ℝ,E n)) b x v v := by
@@ -624,16 +647,31 @@ theorem absoluteEndpoint_finiteEntrance {n : ℕ} (hn : absoluteEndpointThreshol
       (mul_le_mul_of_nonneg_left order (mul_nonneg hη.le (sq_nonneg μ)))
     rw [one_pow,one_mul,gramP x v,second x v v,first x v v] at err
     change |(g.inner x v v - inducedMetric (I := 𝓘(ℝ,E n)) (L ∘ G) x v v) / μ^2| ≤ η*g.inner x v v
-    rw [inducedMetric_linear_isometry L (smoothG.mdifferentiableAt (by simp))]
-    rw [show inducedMetric (I := 𝓘(ℝ,E n)) G x v v = _ from
-      inducedMetric_referenceGraph (hQ.mdifferentiableAt (by simp)) (hb.mdifferentiableAt (by simp)) δ v v]
-    rw [abs_div,abs_of_pos (sq_pos_of_pos hμ)]
+    rw [fullGram,abs_div,abs_of_pos (sq_pos_of_pos hμ)]
     apply (div_le_iff₀ (sq_pos_of_pos hμ)).mpr
     rw [abs_le] at err ⊢
     constructor <;> linarith only [err.1,err.2]
   · have same : R ∘ (L ∘ G) = graphHeight k k ∘ G := funext fun x ↦ read (G x)
     rw [same]
     exact (heightMargins_referenceGraph Q margins hδ).1
+
+/-- Restrict the embedding entrance to the two measurements used by the
+fixed-scale quartic endpoint. -/
+theorem absoluteEndpoint_finiteEntrance {n : ℕ} (hn : absoluteEndpointThreshold ≤ n)
+    {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] (g : Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    ∃ (R : E (criticalDim n) →L[ℝ] E (2*n+1)) (cb db : ℝ), 0 < cb ∧ 0 < db ∧
+      ∀ {ι : Type v} [Fintype ι] (A : BufferedScalarAtlas ι n M) (μ h : ℝ), 0 < μ → 0 < h →
+      ∃ F : M → E (criticalDim n), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧
+        (∀ i, ∀ z ∈ tsupport (A.cutoff i), ‖chartHistoryTensor g μ F (A.chart i) z‖ ≤ h) ∧
+        Draft.heightMargins (R ∘ F) (fun x y ↦ (riemannianEDist 𝓘(ℝ,E n) x y).toReal) cb db := by
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨R,cb,db,κ,hcb,hdb,hκ,select⟩ := absoluteEndpoint_finiteEmbeddingEntrance.{u,v} hn g
+  refine ⟨R,cb,db,hcb,hdb,?_⟩
+  intro ι _ A μ h hμ hh
+  obtain ⟨F,hF,_,_,_,residual,height⟩ := select A μ h hμ hh
+  exact ⟨F,hF,residual,height⟩
 
 /-- The block prices and initial amplitude can be committed before the
 entrance map. At every sufficiently small scale the actual packet solves
