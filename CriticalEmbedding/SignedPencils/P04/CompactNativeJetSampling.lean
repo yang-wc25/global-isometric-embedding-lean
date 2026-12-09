@@ -121,6 +121,8 @@ def NativeMarkedCell.works {r : ℕ} (c : NativeMarkedCell r A P V S N ι)
 
 section CompactSections
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
 
 local notation "CellRaw" => A × (Shape × (W →L[ℝ] Shape))
@@ -138,7 +140,9 @@ theorem NativeMarkedCell.exists_uniform_mixedStressPencil_section {r : ℕ}
     ∃ price : ℝ, 0 < price ∧ ∃ T : (t : CellRaw × NativeMarkSource r c.d) →
         StrongDual ℝ (t.1.2.1).ker →L[ℝ] StrongDual ℝ W,
       ∀ t ∈ B, (∀ f ∈ (mixedStressPencil j t.1.2.1 (s.chart (1,c.angle t))).range,
-        mixedStressPencil j t.1.2.1 (s.chart (1,c.angle t)) (T t f) = f) ∧ ‖T t‖ ≤ price := by
+        mixedStressPencil j t.1.2.1 (s.chart (1,c.angle t)) (T t f) = f) ∧
+        ContinuousLinearMap.opNorm (E := StrongDual ℝ (t.1.2.1).ker) (F := StrongDual ℝ W)
+          (σ₁₂ := RingHom.id ℝ) (T t) ≤ price := by
   have row : Continuous (fun t : CellRaw × NativeMarkSource r c.d => t.1.2.1) :=
     continuous_fst.comp (continuous_snd.comp continuous_fst)
   have angle : ContinuousOn c.angle B := smooth.2.2.2.continuousOn.mono inside
