@@ -3585,6 +3585,60 @@ theorem exists_observer_normal_readings_of_placed
 end ObserverRechart
 
 
+private theorem placed_right_jet_in_observer
+    {n cnt : ℕ} {κ ι M : Type*} {S : Type}
+    [DecidableEq κ] [Fintype ι] [DecidableEq ι]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (L : MixedPhysicalSite κ ι n M) (owner : Fin cnt → ι) (rank : Fin cnt → ℕ)
+    (D : ∀ j, NormalMeanChart S (rank j) L.G (L.chart (owner j)) L.slope)
+    (means : Fin cnt → QuarticMeanField n M)
+    (support : ∀ j, tsupport (means j).field ⊆ (L.chart (owner j)).symm '' (D j).support)
+    (germ : ∀ j y, y ∈ (D j).domain →
+      (means j).field ∘ ((L.chart (owner j)).symm : E n → M) =ᶠ[𝓝 y] (D j).position)
+    (a : ι) {z : E n} (hz : z ∈ L.obs a) (u t : E n) (continuum : E n → ℝ)
+    {k : ℕ} {right : ℝ} (jet : QuarticComponentJet (fun y ↦ continuum y -
+      quarticPacketComponent (L.chart a) u t (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G
+        (finiteNormalMean Finset.univ means).field) y) z k L.δ right) :
+    ∃ (O : Set (E n)) (read : Fin cnt → E n → E n → E n → ℝ), IsOpen O ∧ z ∈ O ∧
+      (∀ j, NormalMeanReading L.G (L.chart a) L.slope (means j) O (read j)) ∧
+      Nonempty (QuarticComponentJet (fun y ↦ continuum y - ∑ j, read j u t y) z k L.δ right) := by
+  classical
+  let projected (j : Fin cnt) := RealizedNormalMean.rowPartChart (D j)
+  have placed (j : Fin cnt) (y : E n) (hy : y ∈ (D j).domain) :
+      (means j).field ∘ ((L.chart (owner j)).symm : E n → M) =ᶠ[𝓝 y] (projected j).position :=
+    (germ j y hy).trans (((D j).openDomain.mem_nhds hy).mono fun x hx ↦
+      (RealizedNormalMean.rowPartChart_position (D j) x hx).symm)
+  have maximal (b : ι) : L.chart b ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M :=
+    nativeChart_mem_maximalAtlas (L.atlas.smoothChart b) (L.center b) L.scale
+  have smoothG : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ L.G :=
+    (show ContDiff ℝ ∞ (fun w : E (criticalDim n) ↦ (L.scale : ℝ)⁻¹ • w) from
+      contDiff_id.const_smul ((L.scale : ℝ)⁻¹)).contMDiff.comp L.smooth
+  have hzChart : z ∈ (L.chart a).target :=
+    nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff a) (L.center a) L.scale hz
+  obtain ⟨O, read, openO, memO, _, readings⟩ := exists_observer_normal_readings_of_placed
+    (smoothG.of_le (by simp)) (fun j ↦ L.chart (owner j)) (fun j ↦ maximal (owner j))
+    rank projected means support placed
+    (fun j y _ q hq ↦ RealizedNormalMean.rowPartChart_annihilates (D j) (z := y) q hq)
+    (L.chart a) (maximal a) z hzChart
+  let W := jet.window ∩ O
+  have openW : IsOpen W := jet.isOpen.inter openO
+  have memW : z ∈ W := ⟨jet.mem, memO⟩
+  have same : EqOn (fun y ↦ continuum y - ∑ j, read j u t y)
+      (fun y ↦ continuum y - quarticPacketComponent (L.chart a) u t
+        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y) W := by
+    intro y hy
+    have terms (j : Fin cnt) (_ : j ∈ (Finset.univ : Finset (Fin cnt))) :=
+      (readings j).eq_strain smoothG (maximal a) L.slope_ne openO y hy.2 u t
+    have total := (finite_normal_mean_strain Finset.univ means L.G L.slope).2 ((L.chart a).symm y)
+      (inverseChartTangent (L.chart a) y u) (inverseChartTangent (L.chart a) y t)
+    exact congrArg (fun q : ℝ ↦ continuum y - q) (total.trans (Finset.sum_congr rfl terms)).symm
+  refine ⟨O, read, openO, memO, readings, ⟨⟨W, openW, memW, ?_, ?_⟩⟩⟩
+  · exact (jet.reg.mono (show W ⊆ jet.window from Set.inter_subset_left)).congr_of_mem
+      (fun _ hy ↦ same hy) memW
+  · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k memW]
+    exact jet.restrict_bound openW memW
+
 /-- The original broad normal sources and the two actual physical error jets
 fill the existing material mean record with the same fields and purchased prices. -/
 open scoped NNReal in
@@ -3627,13 +3681,6 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_
   intro L win params grade C value error width loss0 reserve physical
   have paid := SpatialNormalMeanSources.broad_movement_bound (q := q) stress βbasis basis
     site phase wave r m rates raw means source width loss0
-  have maximal (a : ι) : L.chart a ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M :=
-    nativeChart_mem_maximalAtlas (L.atlas.smoothChart a) (L.center a) L.scale
-  have smoothG : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ L.G :=
-    (show ContDiff ℝ ∞ (fun w : E (criticalDim n) ↦ (L.scale : ℝ)⁻¹ • w) from
-      contDiff_id.const_smul ((L.scale : ℝ)⁻¹)).contMDiff.comp L.smooth
-  have obsTarget (a : ι) {z : E n} (hz : z ∈ L.obs a) : z ∈ (L.chart a).target :=
-    nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff a) (L.center a) L.scale hz
   have sources (l : Fin 2) (hl : l.castSucc = (0 : Fin 2).castSucc) :
       Nonempty (SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave
         r m rates raw (0 : Fin 2).castSucc cnt means l) := by
@@ -3663,35 +3710,11 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_
           z k L.δ left) ∧
         Nonempty (QuarticComponentJet (fun y ↦ continuum y - ∑ j, read j u t y)
           z k L.δ right) := by
-    obtain ⟨O, read, openO, memO, _, readings⟩ :=
-      CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed
-        (smoothG.of_le (by simp)) (fun j ↦ L.chart (source.owner j))
-        (fun j ↦ maximal (source.owner j)) source.rank source.chart means source.support
-        source.germ source.kernel (L.chart a) (maximal a) z (obsTarget a hz)
-    obtain ⟨continuum, left, right, paid, leftJet, ⟨rightJet⟩⟩ := physical a z hz k hk u t
-    have actual (y : E n) (hy : y ∈ O) :
-        quarticPacketComponent (L.chart a) u t
-          (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y =
-          ∑ j, read j u t y := by
-      have term (j : Fin cnt) (_ : j ∈ (Finset.univ : Finset (Fin cnt))) :=
-        (readings j).eq_strain smoothG (maximal a) L.slope_ne openO y hy u t
-      have sum := (finite_normal_mean_strain Finset.univ means L.G L.slope).2 ((L.chart a).symm y)
-        (inverseChartTangent (L.chart a) y u) (inverseChartTangent (L.chart a) y t)
-      exact sum.trans (Finset.sum_congr rfl term)
-    let W := rightJet.window ∩ O
-    have openW : IsOpen W := rightJet.isOpen.inter openO
-    have memW : z ∈ W := ⟨rightJet.mem, memO⟩
-    have same : EqOn (fun y ↦ continuum y - ∑ j, read j u t y)
-        (fun y ↦ continuum y - quarticPacketComponent (L.chart a) u t
-          (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y) W := by
-      intro y hy
-      exact congrArg (fun q : ℝ ↦ continuum y - q) (actual y hy.2).symm
-    refine ⟨O, read, continuum, left, right, openO, memO, (fun j _ ↦ readings j),
-      paid, leftJet, ⟨⟨W, openW, memW, ?_, ?_⟩⟩⟩
-    · exact (rightJet.reg.mono (show W ⊆ rightJet.window from Set.inter_subset_left)).congr_of_mem
-        (fun _ hy ↦ same hy) memW
-    · rw [same.iteratedFDerivWithin (𝕜 := ℝ) k memW]
-      exact rightJet.restrict_bound openW memW
+    obtain ⟨continuum, left, right, budget, leftJet, ⟨rightJet⟩⟩ := physical a z hz k hk u t
+    obtain ⟨O, read, openO, memO, readings, observed⟩ :=
+      CriticalEmbedding.Endpoint.placed_right_jet_in_observer L source.owner source.rank source.chart
+        means source.support source.germ a hz u t continuum rightJet
+    exact ⟨O, read, continuum, left, right, openO, memO, (fun j _ ↦ readings j), budget, leftJet, observed⟩
   refine MaterialGridMeanData.of_spatialNormalSources (q := q) stress βbasis basis site phase wave
     r m rates raw U V Z (0 : Fin 2).castSucc cnt means width sources value error paid.1
     remaining ?_ comparison
