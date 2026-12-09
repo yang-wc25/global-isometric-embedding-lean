@@ -1,0 +1,73 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796802985477",
+  "timestamp_utc": "2026-12-09T07:57:20Z",
+  "commit_sha": "610d0cdfc3ede2aabe38f0d93cd17184b4e14882",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 0,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P04.NativeFullJetSampling"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P04.native_coordinates_of_ordinary_path",
+    "CriticalEmbedding.SignedPencils.P04.exists_native_gaussian_host_of_rank_and_readings",
+    "CriticalEmbedding.SignedPencils.P04.native_spectral_partial_positive",
+    "CriticalEmbedding.SignedPencils.P04.native_haar_sampling_of_physical_curve",
+    "CriticalEmbedding.SignedPencils.P04.ambient_spectral_direction_native_haar",
+    "CriticalEmbedding.SignedPencils.P04.joint_native_haar_of_physical_crossing",
+    "CriticalEmbedding.SignedPencils.P04.smooth_joint_native_haar_of_physical_crossing",
+    "CriticalEmbedding.SignedPencils.P04.physical_crossing_traces_in_full_jet_reserve",
+    "CriticalEmbedding.SignedPencils.P04.NativePhysicalCrossingTrace.congr_angle",
+    "CriticalEmbedding.SignedPencils.P04.exists_native_full_jet_gaussian_sampling",
+    "CriticalEmbedding.SignedPencils.P04.exists_smooth_native_full_jet_gaussian_sampling",
+    "CriticalEmbedding.SignedPencils.P04.native_spectral_section",
+    "CriticalEmbedding.SignedPencils.P04.native_gaussian_correction_at_irrational",
+    "CriticalEmbedding.SignedPencils.P04.native_gaussian_correction_at_surd",
+    "CriticalEmbedding.SignedPencils.P04.smooth_full_jet_native_sampling_reserve",
+    "CriticalEmbedding.SignedPencils.P04.full_jet_native_sampling_reserve"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P04/NativeFullJetSampling.lean": {
+      "bytes": 17870,
+      "git_blob_sha": "5a31e12834e199738aa8040158a10c6f59704e97"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P04.NativeFullJetSampling",
+      "exit_code": 1,
+      "duration_sec": 15.54,
+      "output_bytes": 242971
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 84.29
+}
