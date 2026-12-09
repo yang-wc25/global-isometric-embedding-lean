@@ -244,6 +244,7 @@ theorem orientation_natural (c : ℕ) (pos : 0<c) (dY : Module.finrank ℝ Y=c) 
   rw [change_chart H G good J other]
   exact NormalOrientationClass.positive_natural pos bY bZ A _
 
+include H good in
 theorem off_degree (c : ℕ) (pos : 0<c) (dim : Module.finrank ℝ Y=c) (k : ℕ) (hk : k≠c) :
     Subsingleton (costalk G a k) := by
   let W := (integral k).obj (normalPair Y)

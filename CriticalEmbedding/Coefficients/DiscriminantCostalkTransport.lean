@@ -83,6 +83,7 @@ theorem shift_normal (p q : Locus H) {v : P} (hv : v∈domain H p q) : F (shift 
     _=(H.chart v).2 := congrArg Prod.snd (shift_coordinates H p q hv)
     _=F v := H.normal_coordinate v
 
+include good in
 theorem shift_good (p q : Locus H) {v : P} (hv : v∈domain H p q) : shift H p q v∈G ↔ v∈G := by
   rw [good _ (shift_in H p q hv),good _ hv.1,shift_coordinates H p q hv] <;> rfl
 
