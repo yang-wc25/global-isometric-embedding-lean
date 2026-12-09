@@ -32,8 +32,8 @@ local instance (priority := 2100) nativeDemandFormNorm {Z : Type*} [NormedAddCom
     [NormedSpace ℝ Z] : SeminormedAddCommGroup (ChartForm Z) :=
   inferInstanceAs (SeminormedAddCommGroup (Z →L[ℝ] (Z →L[ℝ] ℝ)))
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
 
 local notation "X" => E n
 local instance nativeDemandChartFormNormedAddCommGroup : NormedAddCommGroup (ChartForm X) :=
@@ -77,18 +77,18 @@ theorem chartComparisonDemand_native_original_eq (g : Reference.Draft.Metric n M
 
 /-- The chart demand scales in its actual tangent fibers. -/
 theorem chartComparisonDemand_rescale (h t : ℝ) (e : OpenPartialHomeomorph M X)
-    (D : Demand) (z : X) :
-    chartComparisonDemand h e (rescaleDemand t D) z =
-      t • chartComparisonDemand h e D z := by
+    («D» : Demand) (z : X) :
+    chartComparisonDemand h e (rescaleDemand t «D») z =
+      t • chartComparisonDemand h e «D» z := by
   unfold chartComparisonDemand
-  change h • chartTensorField e (t • D.val) z = _
+  change h • chartTensorField e (t • «D».val) z = _
   rw [chartTensorField_smul]
   exact smul_comm h t _
 
 /-- The native pair and the pair using `s W` in physical slope units have
 the same placement. Their tensor demands differ by exactly `s²`. This is
 an equality of the two genuine pairs, including their position entries. -/
-theorem physicalNativeDemand_pair_units (A : BufferedScalarAtlas ι n M)
+theorem physicalNativeDemand_pair_units (A : BufferedScalarAtlas «ι» n M)
     (g : Reference.Draft.Metric n M) (F W : M → Y)
     (s : {r : ℝ // 0 < r}) {μ : ℝ} (hμ : μ ≠ 0) (h width : ℝ) (m : ℕ) :
     let current := installedPosition F W ((s : ℝ)*μ)
@@ -121,20 +121,20 @@ private theorem nativeDemand_jet_norm_smul {U V : Type*}
 
 /-- The amplitude factor is exact in every tensor jet. -/
 theorem chartComparisonDemand_jet_norm (h : ℝ) (hh : 0 ≤ h)
-    (D : Demand) (e : OpenPartialHomeomorph M X) (z : X) (k : ℕ)
-    (regular : ContDiffAt ℝ k (chartTensorField e D.val) z) :
-    ‖iteratedFDeriv ℝ k (fun y ↦ chartComparisonDemand h e D y) z‖ =
-      h * ‖iteratedFDeriv ℝ k (chartTensorField e D.val) z‖ := by
-  change ‖iteratedFDeriv ℝ k (h • chartTensorField e D.val) z‖ = _
+    («D» : Demand) (e : OpenPartialHomeomorph M X) (z : X) (k : ℕ)
+    (regular : ContDiffAt ℝ k (chartTensorField e «D».val) z) :
+    ‖iteratedFDeriv ℝ k (fun y ↦ chartComparisonDemand h e «D» y) z‖ =
+      h * ‖iteratedFDeriv ℝ k (chartTensorField e «D».val) z‖ := by
+  change ‖iteratedFDeriv ℝ k (h • chartTensorField e «D».val) z‖ = _
   rw [iteratedFDeriv_const_smul_apply regular, nativeDemand_jet_norm_smul, abs_of_nonneg hh]
 
 /-- The complete normalized native demand table is generated from the
 actual incoming class. The same finite price applies at every spatial
 scale and every chart origin; only the already fixed block prices and low
 radius occur in it. -/
-theorem nativeComparisonDemand_high_jets (A : BufferedScalarAtlas ι n M)
+theorem nativeComparisonDemand_high_jets (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i w, |A.cutoff i w| ≤ 1)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
     (B : TransferBlock) (m : ℕ) (hm : B.grade ≤ m)
     (g : Reference.Draft.Metric n M) (F W : M → Y)
     (hF : ContMDiff IM IY ∞ F) (hW : ContMDiff IM IY ∞ W)
@@ -143,16 +143,16 @@ theorem nativeComparisonDemand_high_jets (A : BufferedScalarAtlas ι n M)
     (standard : StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) B
       g F W ((s : ℝ)*μ) h u)
     (low : ‖A.lowPosition c s W hW‖ ≤ L)
-    (i : ι) (z : X) (hz : z ∈ A.observationSet c s i)
+    (i : «ι») (z : X) (hz : z ∈ A.observationSet c s i)
     (observe : ExitObservation (TransferAtlas.ofBufferedScalarAtlas A c s hs) B m
       (A.nativeCharts c s i) z) :
     let D := originalTransferDemand g (installedPosition F W ((s : ℝ)*μ)) ((s : ℝ)*μ) h
     let width := u * h^B.ε
-    let pair := smoothedCorrectionPair B.grade ((s : ℝ)*width) A.part A.chart A.cutoff W D
+    let pair := smoothedCorrectionPair B.grade ((s : ℝ)*width) A.part A.chart A.cutoff W «D»
     ∀ k ≤ m, width^k * ‖iteratedFDeriv ℝ k
       (fun y ↦ chartComparisonDemand h (A.nativeCharts c s i) pair.2 y) z‖ ≤
         h * exitGainPrice (n := n) B m L := by
-  intro D width pair
+  intro «D» width pair
   let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
   have cutoff := TransferAtlas.ofBufferedScalarAtlas_cutoff_le_one A hA c s hs
   have lowRows := (A.lowPosition_norm_le_iff c s W hW hL).mp low
@@ -165,23 +165,23 @@ theorem nativeComparisonDemand_high_jets (A : BufferedScalarAtlas ι n M)
     (show 0 < (1 : ℝ) by norm_num) hL (standard.sourceTables G B)
     (standard.exitLowClass G B lowWindow) (G.chart i) (G.maximal i) z target observe
   have hwidth : 0 < width := mul_pos hu (Real.rpow_pos_of_pos hh _)
-  have pair_eq : smoothedCorrectionPair B.grade width G.part G.chart G.cutoff W D = pair :=
-    smoothedCorrectionPair_eq_physical A c s B.grade hwidth W D
+  have pair_eq : smoothedCorrectionPair B.grade width G.part G.chart G.cutoff W «D» = pair :=
+    smoothedCorrectionPair_eq_physical A c s B.grade hwidth W «D»
   have paid : ∀ k ≤ m, width^k * ‖iteratedFDeriv ℝ k
       (chartTensorField (G.chart i) pair.2.val) z‖ ≤ exitGainPrice (n := n) B m L := by
     intro k hk
     have raw := estimates.2.1 k hk
     change width^k * ‖iteratedFDeriv ℝ k (chartTensorField (G.chart i)
-      (smoothedCorrectionPair B.grade width G.part G.chart G.cutoff W D).2.val) z‖ ≤
+      (smoothedCorrectionPair B.grade width G.part G.chart G.cutoff W «D»).2.val) z‖ ≤
         exitGainPrice (n := n) B m L at raw
     rwa [pair_eq] at raw
   have current : ContMDiff IM IY ∞ (installedPosition F W ((s : ℝ)*μ)) :=
     hF.add (contMDiff_const_rescale W hW ((s : ℝ)*μ))
-  have inputRegular := incoming_tensor_total_contMDiff g _ current hh.ne' D
+  have inputRegular := incoming_tensor_total_contMDiff g _ current hh.ne' «D»
     (fun x ↦ originalTransferDemand_spec g _ ((s : ℝ)*μ) h hh x)
   have outputRegular := (smoothedCorrectionPair_spec B.grade ((s : ℝ)*width)
     A.part A.chart A.smoothChart A.subordinate A.cutoff A.smoothCutoff A.compactCutoff
-    A.supportCutoff W hW D inputRegular).2.2.2
+    A.supportCutoff W hW «D» inputRegular).2.2.2
   have chartRegular := (chartTensorField_contDiffOn (G.chart i) (G.maximal i)
     pair.2.val outputRegular).contDiffAt ((G.chart i).open_target.mem_nhds target)
   intro k hk
