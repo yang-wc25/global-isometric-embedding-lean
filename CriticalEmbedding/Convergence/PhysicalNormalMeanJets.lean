@@ -38,6 +38,90 @@ def normalMeanStressReader (j : S ≃ₗ[ℝ] SymmetricSquare X) : StrongDual �
     map_add' := fun f g ↦ by ext x y; rfl
     map_smul' := fun r f ↦ by ext x y; rfl }
 
+/-- At the given physical width, positive derivatives of the actual shape rows
+and the sampled right inverse pay the projection for the constant Riesz metric. -/
+theorem exists_physical_riesz_projection_price {T : Type*} [NormedAddCommGroup T]
+    [InnerProductSpace ℝ T] [FiniteDimensional ℝ T] (j : T ≃ₗ[ℝ] SymmetricSquare X)
+    (N : ℕ) (R₀ R_B : ℝ) (hR₀ : 0 ≤ R₀) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (v : Pos) (Ω Z : Set X) (μ Δ cG G₀ F₀ E₀ : ℝ)
+      (G : X → Y) (frame : X → V →L[ℝ] Y) (strength : X → V →L[ℝ] V),
+      IsOpen Ω → Z ⊆ Ω → Δ ≤ 1 →
+      PhysicalSourceRowGeometry j μ G frame strength Ω Z v Δ N cG G₀ R₀ R_B F₀ E₀ →
+      WeightedJetBound N v Z (fun z ↦ metricKernelProjection
+        (InnerProductSpace.toDual ℝ T).toContinuousLinearEquiv
+        (physicalMaterialShapeRow j μ G frame strength z)) fee := by
+  classical
+  let met := (InnerProductSpace.toDual ℝ T).toContinuousLinearEquiv
+  have positive (t : T) (ht : t ≠ 0) : 0 < met t t := real_inner_self_pos.mpr ht
+  obtain ⟨K,hK,assemble⟩ := ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds j
+  obtain ⟨fee,hfee,buy⟩ := exists_metricKernelProjection_field_jet_price
+    (W := V) (n := n) met positive R_B (K*R₀) N
+  refine ⟨fee,hfee,?_⟩
+  intro v Ω Z μ Δ cG G₀ F₀ E₀ G frame strength opened inside cap geo
+  let B := physicalMaterialShapeRow j μ G frame strength
+  let row (i : Fin k) := normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)
+  have rowPaid (d : ℕ) (hd : 1 ≤ d) (hN : d ≤ N) (x : X) (hx : x ∈ Z) :
+      (v:ℝ)^d * ‖iteratedFDeriv ℝ d B x‖ ≤ K*R₀ := by
+    let size (i : Fin k) (y : X) := ‖iteratedFDeriv ℝ d (row i) y‖
+    have cont (i : Fin k) : ContinuousAt (size i) x :=
+      (((geo.components i).contDiffAt (opened.mem_nhds (inside hx))).continuousAt_iteratedFDeriv
+        (k := d) (by simp)).norm
+    have allowance (ε : ℝ) (hε : 0 < ε) : ‖iteratedFDeriv ℝ d B x‖ ≤ K*∑ i, (size i x + ε) := by
+      let U := {y : X | y ∈ Ω ∧ ∀ i, size i y < size i x + ε}
+      have near : ∀ᶠ y in 𝓝 x, ∀ i, size i y < size i x + ε :=
+        Filter.eventually_all.mpr fun i ↦ (cont i).eventually_lt continuousAt_const (lt_add_of_pos_right _ hε)
+      have mem : x ∈ interior U := by
+        apply mem_interior_iff_mem_nhds.mpr
+        filter_upwards [opened.mem_nhds (inside hx),near] with y hy h
+        exact ⟨hy,h⟩
+      have sub : interior U ⊆ Ω := fun y hy ↦ (interior_subset hy : y ∈ U).1
+      have bound := assemble k (criticalDim n) d 1 μ hd zero_le_one (interior U) isOpen_interior
+        G frame strength B (fun y hy ↦ geo.reading y (sub hy)) (fun i ↦ size i x+ε)
+        (fun i ↦ (contDiffOn_infty.mp (geo.components i) d).mono sub)
+        (fun i y hy ↦ by
+          simpa only [one_pow,one_mul] using ((interior_subset hy : y ∈ U).2 i).le)
+      simpa only [one_pow,one_mul] using bound.2 x mem
+    have lim : Tendsto (fun ε : ℝ ↦ K*∑ i, (size i x+ε)) (𝓝[>] (0:ℝ)) (𝓝 (K*∑ i, size i x)) := by
+      have hc : Continuous (fun ε : ℝ ↦ K*∑ i, (size i x+ε)) := by fun_prop
+      simpa only [add_zero] using (hc.continuousWithinAt (s := Set.Ioi (0:ℝ)) (x := (0:ℝ))).tendsto
+    have point : ‖iteratedFDeriv ℝ d B x‖ ≤ K*∑ i, size i x := by
+      apply le_of_tendsto_of_tendsto tendsto_const_nhds lim
+      filter_upwards [self_mem_nhdsWithin] with ε hε
+      exact allowance ε hε
+    calc
+      _ ≤ (v:ℝ)^d*(K*∑ i, size i x) := mul_le_mul_of_nonneg_left point (pow_nonneg v.property.le _)
+      _ = K*(∑ i, (v:ℝ)^d*size i x) := by rw [← Finset.mul_sum]; ring
+      _ ≤ K*(R₀*Δ) := mul_le_mul_of_nonneg_left (geo.rows d hd hN x hx) hK.le
+      _ ≤ K*R₀ := mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hR₀ cap) hK.le
+  have sectionPaid (x : X) (hx : x ∈ Z) :
+      ∃ R : V →L[ℝ] T, (B x).comp R = ContinuousLinearMap.id ℝ V ∧ ‖R‖ ≤ R_B := by
+    refine ⟨metricRowRightInverse met (B x),?_,geo.inverse x hx⟩
+    apply ContinuousLinearMap.ext
+    intro t
+    exact metricRowRightInverse_rightInverse met positive (B x) (geo.onto x (inside hx)) t
+  exact (buy v Ω Z B opened inside geo.onto geo.rowSmooth rowPaid sectionPaid).budget.2
+
+/-- The price for a fixed number of normal rows is chosen before the width,
+sampling set and chart of the physical mean are specified. -/
+def physicalRieszProjectionPrice {k : ℕ} {T : Type*} [NormedAddCommGroup T]
+    [InnerProductSpace ℝ T] [FiniteDimensional ℝ T] (j : T ≃ₗ[ℝ] SymmetricSquare X)
+    (N : ℕ) (R₀ : ℝ≥0) (R_B : ℝ) : ℝ≥0 :=
+  ⟨(exists_physical_riesz_projection_price (k := k) j N R₀ R_B R₀.2).choose,
+    (exists_physical_riesz_projection_price (k := k) j N R₀ R_B R₀.2).choose_spec.1⟩
+
+theorem physicalRieszProjectionPrice_spec {T : Type*} [NormedAddCommGroup T]
+    [InnerProductSpace ℝ T] [FiniteDimensional ℝ T] (j : T ≃ₗ[ℝ] SymmetricSquare X)
+    (N : ℕ) (R₀ : ℝ≥0) (R_B : ℝ) (v : Pos) (Ω Z : Set X) (μ Δ cG G₀ F₀ E₀ : ℝ)
+    (G : X → Y) (frame : X → V →L[ℝ] Y) (strength : X → V →L[ℝ] V)
+    (opened : IsOpen Ω) (inside : Z ⊆ Ω) (cap : Δ ≤ 1)
+    (geo : PhysicalSourceRowGeometry j μ G frame strength Ω Z v Δ N cG G₀ R₀ R_B F₀ E₀) :
+    WeightedJetBound N v Z (fun z ↦ metricKernelProjection
+      (InnerProductSpace.toDual ℝ T).toContinuousLinearEquiv
+      (physicalMaterialShapeRow j μ G frame strength z))
+      (physicalRieszProjectionPrice (k := k) j N R₀ R_B : ℝ) :=
+  (exists_physical_riesz_projection_price (k := k) j N R₀ R_B R₀.2).choose_spec.2
+    v Ω Z μ Δ cG G₀ F₀ E₀ G frame strength opened inside cap geo
+
 namespace RealizedNormalMean
 variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
 variable (D : NormalMeanChart S k F e σ)
@@ -255,9 +339,9 @@ private theorem sampledHalfJets {N : ℕ} {v : Pos} {O Z : Set X} (opened : IsOp
   rw [price] at half
   exact half.congr opened inside (fun z hz ↦ halfFrameCoefficient_eq_adjoint_freeGram (A z) (w z) (reg z hz))
 
-/-- Full regularity of the placed field on its chart, with the original
-NB09 velocity price charged only where the geometric and source rows are sampled. -/
-theorem placed_native_velocity_on_samples {J : ℕ} {v : Pos} {Z : Set X}
+/-- The position and velocity of this placed field use the same sampled
+coefficient table. Differentiating the position costs one inverse native scale. -/
+theorem placed_native_jets_on_samples {J : ℕ} {v : Pos} {Z : Set X}
     (inside : Z ⊆ D.domain) {upper lower forcing frame : ℝ} (row : Fin k → ℝ)
     (positive : 0 < lower) (guard : ∀ z ∈ Z, entry z ∈ FirstJetClass.firstJets upper lower)
     (rows : ∀ i, WeightedJetBound (J+1) v Z (normalizedNormalShapeRow σ Fc (cols i)) (row i))
@@ -265,9 +349,11 @@ theorem placed_native_velocity_on_samples {J : ℕ} {v : Pos} {Z : Set X}
     (columns : JetBudget (J+1) v D.domain Z D.frame frame) (P : QuarticMeanField n M)
     (ann : ∀ z ∈ D.domain, ∀ q ∈ (D.row z).ker, D.forcing z q = 0)
     (germ : ∀ z ∈ D.domain, P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] D.position) :
-    ForcingJet J v D.domain Z (fderiv ℝ (P.field ∘ (e.symm : X → M)))
-      ((2^(J+1)*(2^(J+1)*frame*1)*halfCoefficientJetBudget (J+1) lower
-        (‖bilinearEntries n‖*∑ i,row i) (‖bilinearEntries n‖*forcing))/(v:ℝ)) := by
+    let price := 2^(J+1)*(2^(J+1)*frame*1)*halfCoefficientJetBudget (J+1) lower
+      (‖bilinearEntries n‖*∑ i,row i) (‖bilinearEntries n‖*forcing)
+    ForcingJet (J+1) v D.domain Z (P.field ∘ (e.symm : X → M)) price ∧
+      ForcingJet J v D.domain Z (fderiv ℝ (P.field ∘ (e.symm : X → M))) (price/(v:ℝ)) := by
+  intro price
   have aj := sampledEntryJets D inside row rows
   let U := D.domain ∩ entry ⁻¹' {A | Injective A}
   have opened : IsOpen U :=
@@ -293,13 +379,34 @@ theorem placed_native_velocity_on_samples {J : ℕ} {v : Pos} {Z : Set X}
   have place : ContDiffOn ℝ ∞ (P.field ∘ (e.symm : X → M)) D.domain := D.smooth_position.congr
     (fun z hz ↦ (germ z hz).eq_of_nhds)
   have smoothVel := ((contDiffOn_infty_iff_fderiv_of_isOpen D.openDomain).mp place).2
-  refine ⟨smoothVel,smoothVel.of_le (by simp),velocity.2.1,?_⟩
-  intro t ht z hz
-  have same : P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] inImageNormalDisplacement σ Fc cols (signedForm D) :=
+  have same (z : X) (hz : z ∈ Z) :
+      P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] inImageNormalDisplacement σ Fc cols (signedForm D) :=
     (germ z (inside hz)).trans ((opened.mem_nhds (obs hz)).mono fun y hy ↦
       position_eq_inImage D y (inDomain hy) (ann y (inDomain hy)) hy.2)
-  rw [((same.fderiv (𝕜 := ℝ)).iteratedFDeriv ℝ t).eq_of_nhds]
-  exact velocity.2.2 t ht z hz
+  constructor
+  · refine ⟨place,place.of_le (by simp),pos.2.1,?_⟩
+    intro t ht z hz
+    rw [((same z hz).iteratedFDeriv ℝ t).eq_of_nhds]
+    exact pos.2.2 t ht z hz
+  · refine ⟨smoothVel,smoothVel.of_le (by simp),velocity.2.1,?_⟩
+    intro t ht z hz
+    rw [(((same z hz).fderiv (𝕜 := ℝ)).iteratedFDeriv ℝ t).eq_of_nhds]
+    exact velocity.2.2 t ht z hz
+
+/-- Full regularity of the placed field on its chart, with the original
+NB09 velocity price charged only where the geometric and source rows are sampled. -/
+theorem placed_native_velocity_on_samples {J : ℕ} {v : Pos} {Z : Set X}
+    (inside : Z ⊆ D.domain) {upper lower forcing frame : ℝ} (row : Fin k → ℝ)
+    (positive : 0 < lower) (guard : ∀ z ∈ Z, entry z ∈ FirstJetClass.firstJets upper lower)
+    (rows : ∀ i, WeightedJetBound (J+1) v Z (normalizedNormalShapeRow σ Fc (cols i)) (row i))
+    (source : WeightedJetBound (J+1) v Z (signedForm D) forcing)
+    (columns : JetBudget (J+1) v D.domain Z D.frame frame) (P : QuarticMeanField n M)
+    (ann : ∀ z ∈ D.domain, ∀ q ∈ (D.row z).ker, D.forcing z q = 0)
+    (germ : ∀ z ∈ D.domain, P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] D.position) :
+    ForcingJet J v D.domain Z (fderiv ℝ (P.field ∘ (e.symm : X → M)))
+      ((2^(J+1)*(2^(J+1)*frame*1)*halfCoefficientJetBudget (J+1) lower
+        (‖bilinearEntries n‖*∑ i,row i) (‖bilinearEntries n‖*forcing))/(v:ℝ)) := by
+  exact (placed_native_jets_on_samples D inside row positive guard rows source columns P ann germ).2
 
 /-- Outside the chart's compact forcing support the placed position has
 a zero germ. A sample containing this support therefore pays its velocity
@@ -407,6 +514,38 @@ theorem placed_rowPart_native_velocity {J : ℕ} {v : Pos} {upper lower frame A 
   intro z hz
   exact (germ z hz).trans ((D.openDomain.mem_nhds hz).mono fun y hy ↦ (rowPartChart_position D y hy).symm)
 
+/-- Projecting the actual covector onto the row gives both position and
+velocity estimates for the same placement, with one projection fee. -/
+theorem placed_rowPart_native_jets_on_samples {J : ℕ} {v : Pos} {Z : Set X}
+    (inside : Z ⊆ D.domain) {upper lower frame A B : ℝ} (row : Fin k → ℝ)
+    (positive : 0 < lower) (guard : ∀ z ∈ Z, entry z ∈ FirstJetClass.firstJets upper lower)
+    (rows : ∀ i, WeightedJetBound (J+1) v Z (normalizedNormalShapeRow σ Fc (cols i)) (row i))
+    (columns : JetBudget (J+1) v D.domain Z D.frame frame)
+    (source : WeightedJetBound (J+1) v Z D.forcing A)
+    (projection : WeightedJetBound (J+1) v Z (fun z ↦ metricKernelProjection (D.metric z) (D.row z)) B)
+    (P : QuarticMeanField n M)
+    (germ : ∀ z ∈ D.domain, P.field ∘ (e.symm : X → M) =ᶠ[𝓝 z] D.position) :
+    let fee := ‖normalMeanStressReader D.stress‖*(A+2^(J+1)*A*B)
+    let price := 2^(J+1)*(2^(J+1)*frame*1)*halfCoefficientJetBudget (J+1) lower
+      (‖bilinearEntries n‖*∑ i,row i) (‖bilinearEntries n‖*fee)
+    ForcingJet (J+1) v D.domain Z (P.field ∘ (e.symm : X → M)) price ∧
+      ForcingJet J v D.domain Z (fderiv ℝ (P.field ∘ (e.symm : X → M))) (price/(v:ℝ)) := by
+  intro fee price
+  have raw : ForcingJet (J+1) v D.domain Z D.forcing A :=
+    ⟨D.forcingSmooth,D.forcingSmooth.of_le (by simp),source⟩
+  have smooth := contDiffOn_metricKernelProjection D.metric D.row D.metricSmooth D.rowSmooth D.positive D.onto
+  have proj : ForcingJet (J+1) v D.domain Z (fun z ↦ metricKernelProjection (D.metric z) (D.row z)) B :=
+    ⟨smooth,smooth.of_le (by simp),projection⟩
+  have kernel := ForcingJet.bilinear D.openDomain inside (ContinuousLinearMap.compL ℝ S S ℝ)
+    (ContinuousLinearMap.norm_compL_le ℝ S S ℝ) raw proj
+  have signed : ForcingJet (J+1) v D.domain Z (signedForm (rowPartChart D)) fee :=
+    ForcingJet.neg D.openDomain inside (ForcingJet.linear D.openDomain inside (normalMeanStressReader D.stress)
+      (ForcingJet.sub D.openDomain inside raw kernel))
+  apply placed_native_jets_on_samples (rowPartChart D) inside row positive guard rows signed.budget.2
+    columns P (fun z _ s hs ↦ rowPartChart_annihilates D (z := z) s hs)
+  intro z hz
+  exact (germ z hz).trans ((D.openDomain.mem_nhds hz).mono fun y hy ↦ (rowPartChart_position D y hy).symm)
+
 /-- The row-space part gives the velocity of the original placed field at the
 sampled price even when the original covector sees the kernel. -/
 theorem placed_rowPart_native_velocity_on_samples {J : ℕ} {v : Pos} {Z : Set X}
@@ -422,21 +561,7 @@ theorem placed_rowPart_native_velocity_on_samples {J : ℕ} {v : Pos} {Z : Set X
     ForcingJet J v D.domain Z (fderiv ℝ (P.field ∘ (e.symm : X → M)))
       ((2^(J+1)*(2^(J+1)*frame*1)*halfCoefficientJetBudget (J+1) lower
         (‖bilinearEntries n‖*∑ i,row i) (‖bilinearEntries n‖*fee))/(v:ℝ)) := by
-  intro fee
-  have raw : ForcingJet (J+1) v D.domain Z D.forcing A :=
-    ⟨D.forcingSmooth,D.forcingSmooth.of_le (by simp),source⟩
-  have smooth := contDiffOn_metricKernelProjection D.metric D.row D.metricSmooth D.rowSmooth D.positive D.onto
-  have proj : ForcingJet (J+1) v D.domain Z (fun z ↦ metricKernelProjection (D.metric z) (D.row z)) B :=
-    ⟨smooth,smooth.of_le (by simp),projection⟩
-  have kernel := ForcingJet.bilinear D.openDomain inside (ContinuousLinearMap.compL ℝ S S ℝ)
-    (ContinuousLinearMap.norm_compL_le ℝ S S ℝ) raw proj
-  have signed : ForcingJet (J+1) v D.domain Z (signedForm (rowPartChart D)) fee :=
-    ForcingJet.neg D.openDomain inside (ForcingJet.linear D.openDomain inside (normalMeanStressReader D.stress)
-      (ForcingJet.sub D.openDomain inside raw kernel))
-  apply placed_native_velocity_on_samples (rowPartChart D) inside row positive guard rows signed.budget.2
-    columns P (fun z _ s hs ↦ rowPartChart_annihilates D (z := z) s hs)
-  intro z hz
-  exact (germ z hz).trans ((D.openDomain.mem_nhds hz).mono fun y hy ↦ (rowPartChart_position D y hy).symm)
+  exact (placed_rowPart_native_jets_on_samples D inside row positive guard rows columns source projection P germ).2
 
 end RealizedNormalMean
 
@@ -555,6 +680,23 @@ local notation "Site" => MixedPhysicalSite κ ι n M
 nonzero mode. It is fixed from the finite atlas before the summands. -/
 def normalMeanChartPrice (L : Site) (J : ℕ) : ℝ≥0 :=
   returnedVelocityChartPrice (L.atlas.returnedVelocityTransition L.window L.closed L.inside J) J
+
+/-- The order-zero transition term is one and the atlas transition bound
+is at least one, so the chart price covers an untransformed position. -/
+theorem one_le_normalMeanChartPrice (L : Site) (J : ℕ) : 1 ≤ (normalMeanChartPrice L J : ℝ) := by
+  let T := L.atlas.returnedVelocityTransition L.window L.closed L.inside J
+  have one : (1 : ℝ≥0) ≤ T := by
+    exact_mod_cast (L.atlas.integerPacketTransitionCost_spec L.window L.closed L.inside J).1
+  have term : (1 : ℝ≥0) ≤ ∑ k ∈ Finset.range (J+1), (k.factorial:ℝ≥0)*T^k := by
+    simpa only [Nat.factorial_zero,Nat.cast_one,pow_zero,mul_one] using
+      (Finset.single_le_sum (f := fun k : ℕ ↦ (k.factorial:ℝ≥0)*T^k)
+        (fun _ _ ↦ zero_le _) (Finset.mem_range.mpr (Nat.zero_lt_succ J)))
+  have total : (1 : ℝ≥0) ≤ returnedVelocityChartPrice T J := by
+    unfold returnedVelocityChartPrice
+    calc
+      (1:ℝ≥0) = 1^J*1*1^(J+1) := by simp
+      _ ≤ _ := by gcongr <;> first | exact term | exact one | norm_num
+  exact_mod_cast total
 
 /-- All positive derivatives of the placed field are zero off its
 closed physical body, including at unrelated observation charts. -/
