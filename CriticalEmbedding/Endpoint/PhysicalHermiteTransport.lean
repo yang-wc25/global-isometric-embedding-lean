@@ -2574,6 +2574,68 @@ theorem physical_centered_row_schwartz_jet_price
 
 #print axioms physical_centered_row_schwartz_jet_price
 
+open CriticalEmbedding.Phase1 in
+/-- The moving projection in one complementary column, read on the original
+covector profile and a test in the center kernel. Its variation is exactly the
+negative section applied to the physical row difference. The jet estimate uses
+the measured derivatives of that same projection on the collar. -/
+theorem physicalHermite_complement_projection_row
+    {X S Q : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    (H : X → S ≃L[ℝ] StrongDual ℝ S) (B : X → S →L[ℝ] Q) (c : X)
+    (q : (B c).ker) (L : StrongDual ℝ S) (e : X) (a : SchwartzMap X (StrongDual ℝ X))
+    {Ω K : Set X} (op : IsOpen Ω) (convex : Convex ℝ K) (inside : K ⊆ Ω) (hc : c ∈ K)
+    {N : ℕ} (first : 1 ≤ N) {d b M : ℝ} (hd : 0 < d) (fit : d ≤ b) (hM : 0 ≤ M) (w : ℕ) :
+    let x := fun Y : X => c + d • Y
+    let P := fun z => metricKernelProjection (H z) (B z)
+    let R := fun z => metricRowRightInverse (H z) (B z)
+    let f := SchwartzMap.postcompCLM ((ContinuousLinearMap.apply ℝ ℝ e).smulRight q.val) a
+    let drift := fun Y => L (P (x Y) q.val - q.val) * (a Y e)
+    (∀ Y, drift Y = -L (R (x Y) ((B (x Y) - B c) (f Y)))) ∧
+      (ContDiffOn ℝ N P Ω →
+        (∀ i, 1 ≤ i → i ≤ N → ∀ z ∈ K, b^i * ‖iteratedFDeriv ℝ i P z‖ ≤ M) →
+        ∀ Y, x Y ∈ K → ∀ k ≤ N, ‖Y‖^w * ‖iteratedFDeriv ℝ k drift Y‖ ≤
+          ‖L‖ * ((2:ℝ)^N * M * (d/b) * ∑ i ∈ Finset.range (N+1),
+            (SchwartzMap.seminorm ℝ w i f + SchwartzMap.seminorm ℝ (w+1) i f))) := by
+  intro x P R f drift
+  let G := fun Y => (P (x Y) - P c) (f Y)
+  have profile (Y : X) : f Y = (a Y e) • q.val := rfl
+  have frozen : P c q.val = q.val := metricKernelProjection_of_mem (H c) (B c) q.val q.property
+  have read (Y : X) : L (G Y) = drift Y := by
+    change L ((P (x Y) - P c) (f Y)) = L (P (x Y) q.val - q.val) * (a Y e)
+    rw [profile, map_smul, map_smul, ContinuousLinearMap.sub_apply, frozen, smul_eq_mul, mul_comm]
+  constructor
+  · intro Y
+    have kernel : B c (f Y) = 0 := by
+      rw [profile, map_smul, show B c q.val = 0 from q.property, smul_zero]
+    have fixed : P c (f Y) = f Y := metricKernelProjection_of_mem (H c) (B c) _ kernel
+    have projected : P (x Y) (f Y) = f Y - R (x Y) (B (x Y) (f Y)) := rfl
+    have value : G Y = -R (x Y) ((B (x Y) - B c) (f Y)) := by
+      change (P (x Y) - P c) (f Y) = _
+      rw [ContinuousLinearMap.sub_apply, fixed, projected, ContinuousLinearMap.sub_apply, kernel, sub_zero]
+      abel
+    exact (read Y).symm.trans ((congrArg L value).trans (map_neg L _))
+  · intro reg jets Y hY k hk
+    let O := x ⁻¹' Ω
+    have affine : ContDiff ℝ ∞ x := contDiff_const.add (contDiff_id.const_smul d)
+    have opened : IsOpen O := op.preimage affine.continuous
+    have base : ContDiffOn ℝ N (P ∘ x) O := reg.comp (affine.of_le (by simp)).contDiffOn (fun _ hz => hz)
+    have smooth : ContDiffOn ℝ N G O :=
+      (base.sub contDiffOn_const).clm_apply (f.smooth'.of_le (by simp)).contDiffOn
+    have here : Y ∈ O := inside hY
+    have readJet := L.norm_iteratedFDeriv_comp_left (smooth.contDiffAt (opened.mem_nhds here))
+      (n := k) (by exact_mod_cast hk)
+    have price := physical_centered_row_schwartz_jet_price P op convex inside hc first reg hd fit hM jets
+      f w Y hY k hk
+    rw [show drift = L ∘ G from funext (fun y => (read y).symm)]
+    calc
+      _ ≤ ‖Y‖^w * (‖L‖ * ‖iteratedFDeriv ℝ k G Y‖) :=
+        mul_le_mul_of_nonneg_left readJet (pow_nonneg (norm_nonneg Y) w)
+      _ = ‖L‖ * (‖Y‖^w * ‖iteratedFDeriv ℝ k G Y‖) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left price (norm_nonneg L)
+
+#print axioms physicalHermite_complement_projection_row
+
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 
 
