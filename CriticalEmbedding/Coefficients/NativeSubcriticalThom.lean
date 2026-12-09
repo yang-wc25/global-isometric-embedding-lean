@@ -104,7 +104,8 @@ local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
 local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
-local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "Bad" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 

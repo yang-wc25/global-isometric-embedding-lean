@@ -64,21 +64,25 @@ def radialProjection (q : Live) : Sphere×P :=
 
 theorem radialProjection_continuous : Continuous (radialProjection (V := V) (P := P) R hR) := by
   refine Continuous.prodMk (Continuous.subtype_mk (continuous_pi fun i => ?_) _) (continuous_snd.comp continuous_subtype_val)
-  let c : Continuous (fun q : Live => q.val.1 i) := (continuous_apply i).comp (continuous_fst.comp continuous_subtype_val)
-  exact (continuous_const.div c.norm (fun x => norm_ne_zero_iff.mpr (x.property i))).smul c
+  have c : Continuous (fun q : Live => q.val.1 i) := (continuous_apply i).comp (continuous_fst.comp continuous_subtype_val)
+  have factor : Continuous (fun q : Live => R i/‖q.val.1 i‖) :=
+    continuous_const.div c.norm (fun q => norm_ne_zero_iff.mpr (q.property i))
+  exact factor.smul c
 
 def sphereToRaw (q : Sphere×P) : Raw := (q.1.val,q.2)
 
-theorem sphereToRaw_live (q : Sphere×P) : sphereToRaw R q∈Live :=
-  fun i => norm_ne_zero_iff.mp ((q.1.property i).symm ▸ (hR i).ne')
+include hR in
+theorem sphereToRaw_live (q : Sphere×P) : sphereToRaw R q∈Live := by
+  intro i
+  exact norm_ne_zero_iff.mp ((q.1.property i).trans_ne (hR i).ne')
 
 theorem radialProjection_sphereToRaw (q : Sphere×P) :
     radialProjection R hR ⟨sphereToRaw R q,sphereToRaw_live R hR q⟩=q := by
-  apply Prod.ext _ rfl
+  refine Prod.ext ?_ rfl
   apply Subtype.ext
   funext i
   change (R i/‖q.1.val i‖) • q.1.val i=q.1.val i
-  rw [q.1.property,div_self (hR i).ne',one_smul]
+  rw [q.1.property i,div_self (hR i).ne',one_smul]
 
 def radialBad (S : Set (Sphere×P)) : Set Raw :=
   {q | ∃ h : q∈Live,radialProjection R hR ⟨q,h⟩∈S}
@@ -105,14 +109,20 @@ theorem energy_compact_hemisphere_cover :
     simp [Metric.mem_sphere,dist_zero_right,Set.mem_pi]
   letI : CompactSpace Sphere := isCompact_iff_compactSpace.mp compact
   let U (a : Sphere) := (energyProductHemisphere R hR a).target
-  have center (a : Sphere) : a∈U a := (energyChart_center R hR a) ▸ (energyProductHemisphere R hR a).map_source (mem_univ 0)
+  have center (a : Sphere) : a∈U a := by
+    let e := energyProductHemisphere R hR a
+    have hit : e 0∈e.target := e.map_source (show (0 : EnergyTangentProduct a.val)∈e.source from mem_univ _)
+    have centerEq : e 0=a := energyChart_center R hR a
+    rw [centerEq] at hit
+    exact hit
   obtain ⟨t,cover⟩ := (isCompact_univ : IsCompact (univ : Set Sphere)).elim_finite_subcover U
     (fun a => (energyProductHemisphere R hR a).open_target) (fun a _ => mem_iUnion.mpr ⟨a,center a⟩)
   exact ⟨t,fun a => mem_iUnion₂.mp (cover (mem_univ a))⟩
 
+include hR in
 theorem energy_projection_dimension (a : Sphere) :
     Module.finrank ℝ (EnergyTangentProduct a.val×P)+Module.finrank ℝ (I → ℝ)=Module.finrank ℝ Raw := by
-  have live (i : I) : a.val i≠0 := norm_ne_zero_iff.mp ((a.property i).symm ▸ (hR i).ne')
+  have live (i : I) : a.val i≠0 := norm_ne_zero_iff.mp ((a.property i).trans_ne (hR i).ne')
   have dr : Module.finrank ℝ (I → ℝ)=Fintype.card I := by simp
   have dv : Module.finrank ℝ (I → V)=Fintype.card I*Module.finrank ℝ V := by
     rw [Module.finrank_pi_fintype]
@@ -151,7 +161,7 @@ theorem radialBad_counted_cover (S : Set (Sphere×P)) (b : ℕ)
     intro k price
     have bill := energy_projection_dimension (P := P) R hR a.val
     omega
-  apply (smoothImagesIn.iUnion piece).mono _ subset_rfl (fun _ h => h)
+  refine (smoothImagesIn.iUnion piece).mono ?_ subset_rfl (fun _ h => h)
   rintro q ⟨live,bad⟩
   let y := radialProjection R hR ⟨q,live⟩
   obtain ⟨a,ha,mem⟩ := cover y.1
@@ -167,8 +177,9 @@ theorem radialBad_counted_cover (S : Set (Sphere×P)) (b : ℕ)
     have eq := congrFun (congrArg Subtype.val back) i
     change energyHemisphereFamily R a.val v i=(R i/‖q.1 i‖) • q.1 i at eq
     change (‖q.1 i‖/R i) • energyHemisphereFamily R a.val v i=q.1 i
-    rw [eq,smul_smul,show ‖q.1 i‖/R i*(R i/‖q.1 i‖)=1 by
-      field_simp [(hR i).ne',norm_ne_zero_iff.mpr (live i)],one_smul]
+    have invScale : ‖q.1 i‖/R i*(R i/‖q.1 i‖)=1 := by
+      field_simp [(hR i).ne',norm_ne_zero_iff.mpr (live i)] <;> ring
+    rw [eq,smul_smul,invScale,one_smul]
 
 /-- A deformation on an arbitrary compact test crosses any number of
 hemispheres. Its final image avoids the given bad set on every point;
@@ -181,19 +192,22 @@ theorem global_relative_energy_avoidance {X : Type*} [NormedAddCommGroup X] [Nor
     (B : Set K) (fixed : IsCompact B) (f : C(K,Sphere×P)) (clean : ∀ x∈B,f x∉S) :
     ∃ (out : C(unitInterval×K,Sphere×P)) (W : Set K),IsOpen W ∧ B⊆W ∧
       (∀ x,out (0,x)=f x) ∧ (∀ t,∀ x∈W,out (t,x)=f x) ∧ ∀ x,out (1,x)∉S := by
-  let raw (x : K) := sphereToRaw R (f x)
+  let raw (x : K) : Raw := sphereToRaw R (f x)
   have cr : Continuous raw := ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).comp f.continuous
   have boundary : MapsTo raw B (Live \ radialBad R hR S) := by
     intro x hx
     refine ⟨sphereToRaw_live R hR (f x),?_⟩
     rintro ⟨live,hb⟩
-    exact clean x hx (by simpa only [radialProjection_sphereToRaw] using hb)
+    have restore : radialProjection R hR ⟨raw x,live⟩=f x := radialProjection_sphereToRaw R hR (f x)
+    rw [restore] at hb
+    exact clean x hx hb
   obtain ⟨H,W,cH,opW,BW,start,held,inLive,endClean⟩ := (radialBad_counted_cover R hR S b charts).relative_compact_test
     isOpen_liveRadialParameters (radialBad_open_complement R hR closed) K compact source B fixed raw cr
     (fun x => sphereToRaw_live R hR _) boundary 1 zero_lt_one
   let lift (z : unitInterval×K) : Live := ⟨H z,(inLive z.1 z.2).1⟩
+  have lift_cont : Continuous lift := cH.subtype_mk (fun z => (inLive z.1 z.2).1)
   let out : C(unitInterval×K,Sphere×P) := ⟨radialProjection R hR ∘ lift,
-    (radialProjection_continuous R hR).comp (cH.subtype_mk _)⟩
+    (radialProjection_continuous (V := V) (P := P) R hR).comp lift_cont⟩
   have preserved (t : unitInterval) (x : K) (same : H (t,x)=raw x) : out (t,x)=f x := by
     have eq : lift (t,x)=⟨raw x,sphereToRaw_live R hR (f x)⟩ := Subtype.ext same
     exact (congrArg (radialProjection R hR) eq).trans (radialProjection_sphereToRaw R hR (f x))
@@ -210,9 +224,13 @@ theorem isClosed_of_energy_chart_closed (S : Set (Sphere×P))
   rintro ⟨a,p⟩ good
   let e := energyProductHemisphere R hR a
   have eq0 : e 0=a := energyChart_center R hR a
-  have inT : a∈e.target := eq0 ▸ e.map_source (show (0:EnergyTangentProduct a.val)∈e.source from mem_univ _)
-  let pull (q : Sphere×P) := (e.symm q.1,q.2)
-  have cont : ContinuousAt pull (a,p) := ((e.symm.continuousAt inT).comp continuous_fst.continuousAt).prodMk continuous_snd.continuousAt
+  have inT : a∈e.target := by
+    have hit : e 0∈e.target := e.map_source (show (0:EnergyTangentProduct a.val)∈e.source from mem_univ _)
+    rwa [eq0] at hit
+  let pull (q : Sphere×P) : EnergyTangentProduct a.val×P := (e.symm q.1,q.2)
+  have fstAt : ContinuousAt (Prod.fst : Sphere×P → Sphere) (a,p) := continuous_fst.continuousAt
+  have inverseAt : ContinuousAt (fun q : Sphere×P => e.symm q.1) (a,p) := (e.symm.continuousAt inT).comp fstAt
+  have cont : ContinuousAt pull (a,p) := inverseAt.prodMk continuous_snd.continuousAt
   have coord : pull (a,p)∈{v : EnergyTangentProduct a.val×P | (e v.1,v.2)∈S}ᶜ := by
     change (e (e.symm a),p)∉S
     rwa [e.right_inv inT]
@@ -227,3 +245,4 @@ theorem isClosed_of_energy_chart_closed (S : Set (Sphere×P))
 #print axioms isClosed_of_energy_chart_closed
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+

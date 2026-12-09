@@ -49,14 +49,18 @@ theorem signed_marked_inclusion_after_removal (bad : Set Inc) {b : ℕ} (cover :
   let mark : C(Inc,Mk) := ⟨fun v => v.val.1,continuous_fst.comp continuous_subtype_val⟩
   let smark : C(SInc,Mk) := ⟨fun v => v.val.val.1,mark.continuous.comp continuous_subtype_val⟩
   let core : Set Inc := {v | Small A kernel row c radius v}
+  let restricted : S ≃ₜ MarkFiber smark π := restrictMarkFiber mark π core
+  have equivSmall (v : S) : restricted (σ v) = sheetAction smark π flip overBase (restricted v) := rfl
+  let smallBad : Set SInc := (Subtype.val : SInc → Inc) ⁻¹' bad
   have hU : IsIso (signedEmbedding σ U iU k) :=
-    marked_deletion_isIso smark π cover flip overBase (restrictMarkFiber mark π core) σ (fun _ => rfl)
-      ((Subtype.val : SInc → Inc) ⁻¹' bad) small k fee
+    marked_deletion_isIso (X := TopCat.of S) smark π cover flip overBase restricted σ equivSmall
+      smallBad small k fee
   have hW : IsIso (signedEmbedding τ W iW k) :=
-    marked_deletion_isIso mark π cover flip overBase (Homeomorph.refl L) τ (fun _ => rfl) bad large k fee
+    marked_deletion_isIso (X := TopCat.of L) mark π cover flip overBase (Homeomorph.refl L) τ
+      (fun _ => rfl) bad large k fee
   have whole : IsIso (homologyMap (SignedChainComplex.mapComplex σ τ incl deckEq) k) := by
-    rw [←signedPullbackHomologyIso_hom A kernel row c radius π flip overBase k]
-    infer_instance
+    exact (signedPullbackHomologyIso_hom A kernel row c radius π flip overBase k) ▸
+      (inferInstance : IsIso (signedPullbackHomologyIso A kernel row c radius π flip overBase k).hom)
   exact ⟨hU,hW,retainedSigned_isIso σ τ incl deckEq U W iU iW keep k hU hW whole⟩
 
 end Marked
@@ -93,21 +97,22 @@ local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-local notation "Freq" => Frequency (n/20)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi)
+  {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun α : Torus (n/20) => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,α,s))))
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
 
 local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
 local notation "axis" => fundedTorusAxis n
@@ -116,14 +121,15 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 variable (R : OldLine n → ℝ)
 local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
 local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
-local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "Bad" => exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 
@@ -137,9 +143,11 @@ private theorem deletionAt_of_removal {Y : Type} [TopologicalSpace Y] (bad : Set
 /-- All four inclusions of the retained original spaces on integral homology,
 at their respective physical codimension thresholds. -/
 theorem original_four_integral_deletions
-    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) :
     let smallH : Set SphereFam := {a | (a.val,(0:Pol))∈Bad IdP}
@@ -149,21 +157,26 @@ theorem original_four_integral_deletions
     (∀ k,k+1<n+6 → integralDeletionIsIso smallH k ∧ integralDeletionIsIso largeH k) ∧
       (∀ k,k+1<n+6-(n+1-n/20) → integralDeletionIsIso smallJ k ∧ integralDeletionIsIso largeJ k) := by
   intro smallH largeH smallJ largeJ
-  obtain ⟨h₀,h₁,h₂,h₃⟩ := original_four_simplex_removals D raw z m ρ sf θ d ds δ C code ε x s c b R
+  obtain ⟨h₀,h₁,h₂,h₃⟩ := original_four_simplex_removals (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
-  exact ⟨fun k h => ⟨deletionAt_of_removal _ h₀ k h,deletionAt_of_removal _ h₁ k h⟩,
-    fun k h => ⟨deletionAt_of_removal _ h₂ k h,deletionAt_of_removal _ h₃ k h⟩⟩
+  exact ⟨fun k h => ⟨deletionAt_of_removal smallH (b := n+6) h₀ k h,
+      deletionAt_of_removal largeH (b := n+6) h₁ k h⟩,
+    fun k h => ⟨deletionAt_of_removal smallJ (b := n+6-(n+1-n/20)) h₂ k h,
+      deletionAt_of_removal largeJ (b := n+6-(n+1-n/20)) h₃ k h⟩⟩
 
 /-- The signed homology comparison uses the actual primitive flip over
 each mark, the same material and pulse, and the actual exceptional set. -/
 theorem original_retained_orientation_homology
-    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
-    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (frames : NativeOptionalFramesOn (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (code := code) D raw z sf ds b m ρ θ d metric lo hi δ C ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) (k : ℕ) (fee : k+1<n+6-(n+1-n/20)) :
-    let T := NativeOptionalFramesOn.mark_orientation_atlas x D raw z m ρ sf θ d ds b metric lo hi ε δ C code s
-      hn inj κ frames hf hsol
+    let T := NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) x D raw z m ρ sf θ d ds b metric ε δ C s hn inj κ frames hf hsol
     let π : C(T.Total,Marks) := ⟨T.proj,T.isCoveringMap.continuous⟩
     let flip : C(T.Total,T.Total) := ⟨T.deck,T.continuous_deck⟩
     let overBase : ∀ o,π (flip o)=π o := fun _ => rfl
@@ -181,11 +194,19 @@ theorem original_retained_orientation_homology
       IsIso (homologyMap (retainedSignedMap S L f₀ hf₀ U W iU iW keep) k) := by
   intro T π flip overBase S L f₀ hf₀ U W iU iW keep
   let bad : Set EnergyInc := {p | (p.val.2.1,p.val.2.2)∈Bad IdP}
-  obtain ⟨_,_,small,large⟩ := original_four_simplex_removals D raw z m ρ sf θ d ds δ C code ε x s c b R
+  have removals := original_four_simplex_removals (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
-  exact signed_marked_inclusion_after_removal z.oldRows K Rows c R π flip overBase bad T.isCoveringMap small large k fee
+  have small : SimplexRemoval ((Subtype.val : SmallInc → EnergyInc) ⁻¹' bad) (n+6-(n+1-n/20)) :=
+    removals.2.2.1
+  have large : SimplexRemoval bad (n+6-(n+1-n/20)) := removals.2.2.2
+  exact signed_marked_inclusion_after_removal (E := Nrm x) (V := Old x) (J := J) (O := T.Total)
+    z.oldRows K Rows c R π flip overBase bad T.isCoveringMap small large k fee
 
+#print axioms signed_marked_inclusion_after_removal
+#print axioms integralDeletionIsIso
 #print axioms original_four_integral_deletions
 #print axioms original_retained_orientation_homology
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+
