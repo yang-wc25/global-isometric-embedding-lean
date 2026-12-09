@@ -32,9 +32,12 @@ theorem residual_smooth : ContDiffOn ℝ ∞ F H.chart.source := by
 def readNeighborhood {N : Set P} (inside : N⊆H.chart.source) : neighborhoodPair G N ⟶ normalPair Y := by
   let v : C(N,Y) := ⟨fun p => F p.val,(residual_smooth H).continuousOn.comp_continuous
     continuous_subtype_val (fun p : N => inside p.property)⟩
+  have nonzero (p : {q : N // q.val ∈ G}) : v p.val ≠ 0 := by
+    change F p.val.val ≠ 0
+    simpa only [H.normal_coordinate] using (good p.val.val (inside p.val.property)).mp p.property
   exact TopPair.ofHom (TopCat.ofHom v) (TopCat.ofHom
-    ⟨fun p => ⟨v p.val,by simpa only [H.normal_coordinate] using (good p.val.val (inside p.val.property)).mp p.property⟩,
-      (v.continuous.comp continuous_subtype_val).subtype_mk _⟩) rfl
+    ⟨fun p => ⟨v p.val,nonzero p⟩,
+      (v.continuous.comp continuous_subtype_val).subtype_mk nonzero⟩) rfl
 
 theorem read_on_box (i : RadiusPair H) :
     readNeighborhood H G good (inter_subset_left : (neighborhood H i).val⊆H.chart.source)=read H G good i.s i.r := by
