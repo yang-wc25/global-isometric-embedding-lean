@@ -193,9 +193,9 @@ private theorem integerMetricCoefficient_source_smul (H : S ≃L[ℝ] StrongDual
 for the real normal coefficient and +1 for the imaginary coefficient. -/
 def integerCarrierEnvelopeAt (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (ξ : StrongDual ℝ X) (H : S ≃L[ℝ] StrongDual ℝ S) (B : S →L[ℝ] E q)
-    (frame : E q →L[ℝ] Y) (strength : E q →L[ℝ] E q) (D : X →L[ℝ] Y)
+    (frame : E q →L[ℝ] Y) (strength : E q →L[ℝ] E q) («D» : X →L[ℝ] Y)
     (μ w sign : ℝ) (tangent normal : X) (source : StrongDual ℝ S) : Y :=
-  freeGramRightInverse D ((μ*w) • tangent) + frame (strength
+  freeGramRightInverse «D» ((μ*w) • tangent) + frame (strength
     ((InnerProductSpace.toDual ℝ (E q)).symm (metricRowCoefficient H B
       (sign • mixedStressCovector j ξ ((InnerProductSpace.toDual ℝ X) normal) - (1/2 : ℝ) • source))))
 
@@ -203,11 +203,11 @@ def integerCarrierEnvelopeAt (j : S ≃ₗ[ℝ] SymmetricSquare X)
 The physical Gram inverse and the chosen metric right inverse are fixed. -/
 theorem integerCarrierEnvelopeAt_source_smul (j : S ≃ₗ[ℝ] SymmetricSquare X)
     (ξ : StrongDual ℝ X) (H : S ≃L[ℝ] StrongDual ℝ S) (B : S →L[ℝ] E q)
-    (frame : E q →L[ℝ] Y) (strength : E q →L[ℝ] E q) (D : X →L[ℝ] Y)
+    (frame : E q →L[ℝ] Y) (strength : E q →L[ℝ] E q) («D» : X →L[ℝ] Y)
     (μ w sign : ℝ) (tangent normal : X) (source : StrongDual ℝ S) (r : ℝ) :
-    integerCarrierEnvelopeAt j ξ H B frame strength D μ w sign
+    integerCarrierEnvelopeAt j ξ H B frame strength «D» μ w sign
       (r • tangent) (r • normal) (r • source) =
-      r • integerCarrierEnvelopeAt j ξ H B frame strength D μ w sign tangent normal source := by
+      r • integerCarrierEnvelopeAt j ξ H B frame strength «D» μ w sign tangent normal source := by
   have forcing (T : StrongDual ℝ S) :
       sign • (r • T) - (1/2 : ℝ) • (r • source) =
         r • (sign • T - (1/2 : ℝ) • source) := by
@@ -390,13 +390,13 @@ theorem integerPacketLC_source_smul_germ (G : M → Y) (e : OpenPartialHomeomorp
     (CR CI DR DI : X → X) (r : ℝ) {z : X}
     (real : DR =ᶠ[𝓝 z] r • CR) (imag : DI =ᶠ[𝓝 z] r • CI) (a b : X) :
     integerPacketLC G e DR DI a b z = (r : ℂ)*integerPacketLC G e CR CI a b z := by
-  have form (C D : X → X) (germ : D =ᶠ[𝓝 z] r • C) :
-      packetLeviCivitaForm (G ∘ (e.symm : X → M)) D z a b =
+  have form (C «D» : X → X) (germ : «D» =ᶠ[𝓝 z] r • C) :
+      packetLeviCivitaForm (G ∘ (e.symm : X → M)) «D» z a b =
         r*packetLeviCivitaForm (G ∘ (e.symm : X → M)) C z a b := by
-    have der : fderiv ℝ D z = r • fderiv ℝ C z := by
+    have der : fderiv ℝ «D» z = r • fderiv ℝ C z := by
       rw [germ.fderiv_eq,fderiv_const_smul_field] <;> rfl
-    have val : D z = r • C z := germ.eq_of_nhds
-    change inner ℝ (fderiv ℝ D z a) b + inner ℝ (fderiv ℝ D z b) a - 2*inner ℝ _ (D z) =
+    have val : «D» z = r • C z := germ.eq_of_nhds
+    change inner ℝ (fderiv ℝ «D» z a) b + inner ℝ (fderiv ℝ «D» z b) a - 2*inner ℝ _ («D» z) =
       r*(inner ℝ (fderiv ℝ C z a) b + inner ℝ (fderiv ℝ C z b) a - 2*inner ℝ _ (C z))
     rw [der,val]
     simp only [ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right]
