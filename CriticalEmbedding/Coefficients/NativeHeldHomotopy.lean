@@ -237,13 +237,13 @@ end Probes
 
 section MatrixCharts
 
-variable {X Y F G : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+variable {X V₀ F G : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [NormedAddCommGroup V₀] [NormedSpace ℝ V₀] [FiniteDimensional ℝ V₀]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   {d q p : ℕ}
 
 /-- A genuine matrix chart for arbitrary operators on the stress model. -/
-def table (b : Module.Basis (Fin d) ℝ Y) : (Y →L[ℝ] (Fin q → ℝ)) ≃L[ℝ] RectBlock q d := by
+def table (b : Module.Basis (Fin d) ℝ V₀) : (V₀ →L[ℝ] (Fin q → ℝ)) ≃L[ℝ] RectBlock q d := by
   let entries : Matrix (Fin q) (Fin d) ℝ ≃ₗ[ℝ] RectBlock q d :=
     { toFun := fun A i j => A i j
       invFun := Matrix.of
@@ -252,15 +252,15 @@ def table (b : Module.Basis (Fin d) ℝ Y) : (Y →L[ℝ] (Fin q → ℝ)) ≃L[
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
   let linear := (LinearMap.toContinuousLinearMap :
-    (Y →ₗ[ℝ] (Fin q → ℝ)) ≃ₗ[ℝ] (Y →L[ℝ] (Fin q → ℝ))).symm
+    (V₀ →ₗ[ℝ] (Fin q → ℝ)) ≃ₗ[ℝ] (V₀ →L[ℝ] (Fin q → ℝ))).symm
   exact ((linear.trans (LinearMap.toMatrix b (Pi.basisFun ℝ (Fin q)))).trans entries).toContinuousLinearEquiv
 
-theorem table_rank (b : Module.Basis (Fin d) ℝ Y) (L : Y →L[ℝ] (Fin q → ℝ)) :
+theorem table_rank (b : Module.Basis (Fin d) ℝ V₀) (L : V₀ →L[ℝ] (Fin q → ℝ)) :
     (Matrix.of (table b L)).rank = Module.finrank ℝ L.toLinearMap.range := by
   change (LinearMap.toMatrix b (Pi.basisFun ℝ (Fin q)) L.toLinearMap).rank = _
   rw [Matrix.rank_eq_finrank_range_toLin _ b (Pi.basisFun ℝ (Fin q)),Matrix.toLin_toMatrix]
 
-theorem table_onto (b : Module.Basis (Fin d) ℝ Y) (L : Y →L[ℝ] (Fin (q+1) → ℝ))
+theorem table_onto (b : Module.Basis (Fin d) ℝ V₀) (L : V₀ →L[ℝ] (Fin (q+1) → ℝ))
     (h : ¬ (Matrix.of (table b L)).rank≤q) : Surjective L := by
   apply LinearMap.range_eq_top.mp
   apply Submodule.eq_top_of_finrank_eq
@@ -272,10 +272,10 @@ theorem table_onto (b : Module.Basis (Fin d) ℝ Y) (L : Y →L[ℝ] (Fin (q+1) 
 /-- All simultaneous failures in an interior chart have null parameter
 projection. The vertical derivative comes from the global parameter
 on the full probe-value space. -/
-theorem chart_blend_ae (b : Module.Basis (Fin d) ℝ Y)
+theorem chart_blend_ae (b : Module.Basis (Fin d) ℝ V₀)
     (coords : (Fin p → ℝ) ≃L[ℝ] (G →L[ℝ] (Fin (q+1) → ℝ)))
-    (U : Set X) (hU : IsOpen U) (source frozen : X → Y →L[ℝ] (Fin (q+1) → ℝ))
-    (B : X → Y →L[ℝ] G) (s : X → ℝ)
+    (U : Set X) (hU : IsOpen U) (source frozen : X → V₀ →L[ℝ] (Fin (q+1) → ℝ))
+    (B : X → V₀ →L[ℝ] G) (s : X → ℝ)
     (h₀ : ContDiffOn ℝ ∞ source U) (h₁ : ContDiffOn ℝ ∞ frozen U)
     (hB : ContDiffOn ℝ ∞ B U) (hs : ContDiffOn ℝ ∞ s U)
     (inj : ∀ x∈U, Injective (B x)) (interior : ∀ x∈U, s x∈Ioo (0:ℝ) 1)
@@ -284,7 +284,7 @@ theorem chart_blend_ae (b : Module.Basis (Fin d) ℝ Y)
       Surjective (blend (source x) (frozen x) (B x) (coords t) (s x)) := by
   let L := fun (t : Fin p → ℝ) (x : X) => blend (source x) (frozen x) (B x) (coords t) (s x)
   let read := fun z : (Fin p → ℝ) × X => table b (L z.1 z.2)
-  have lift (g : X → Y →L[ℝ] (Fin (q+1) → ℝ)) (hg : ContDiffOn ℝ ∞ g U) :
+  have lift (g : X → V₀ →L[ℝ] (Fin (q+1) → ℝ)) (hg : ContDiffOn ℝ ∞ g U) :
       ContDiffOn ℝ ∞ (fun z : (Fin p → ℝ) × X => g z.2) (univ ×ˢ U) :=
     hg.comp contDiffOn_snd (fun _ hz => hz.2)
   have smooth : ContDiffOn ℝ ∞ read (univ ×ˢ U) := (table b).contDiff.comp_contDiffOn

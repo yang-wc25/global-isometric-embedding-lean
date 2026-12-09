@@ -210,7 +210,7 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (P : Param)
+variable (P : (Probe D.atlas → ℝ) →L[ℝ] (Fin (D.beforePulse+1) → ℝ))
 
 def pathSolve (τ : ℝ) (k : Marks) : Values →L[ℝ] Old k.1 :=
   HeldSplitting.lift (stressMetricCLM g k.1) (L P τ k)
