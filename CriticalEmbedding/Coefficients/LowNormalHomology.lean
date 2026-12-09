@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NormalOrientationClass
+import CriticalEmbedding.Coefficients.NormalProductSuspension
 import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
@@ -102,6 +102,7 @@ theorem fan_inside (U : Set X) (a : X) (join : ∀ x∈U,JoinedIn U a x) (z : Si
     (hz : z∈inside X U 0) : fan U a join z∈inside X U 1 := by
   refine map_supported {σ : Simplex X 0 | range (TopCat.toSSetObjEquiv X _ σ)⊆U} _ _ ?_ z hz
   intro σ hσ
+  change fan U a join (atom σ) ∈ inside X U 1
   rw [fan_atom,fanTerm,dif_pos (hσ ⟨.single 0,rfl⟩)]
   apply Finsupp.single_mem_supported
   rintro _ ⟨t,rfl⟩
