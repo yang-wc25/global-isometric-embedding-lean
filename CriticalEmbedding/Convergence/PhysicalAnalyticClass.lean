@@ -29,8 +29,8 @@ local instance (priority := 2100) analyticClassFormNorm {V : Type*} [NormedAddCo
     [NormedSpace ℝ V] : SeminormedAddCommGroup (ChartForm V) :=
   inferInstanceAs (SeminormedAddCommGroup (V →L[ℝ] (V →L[ℝ] ℝ)))
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
@@ -39,26 +39,26 @@ local notation "State" => PhysicalIterationState (n := n) (M := M)
 
 /-- The raw metric, smoothed comparison geometry, full demand table and
 weighted first-array table at a single admissible state. -/
-def PhysicalAnalyticState (A : BufferedScalarAtlas ι n M) (c : ι → X)
+def PhysicalAnalyticState (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {r : ℝ // 0 < r}) (B : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
     (F : M → Y) (μ L α ρ : ℝ) (r : ℕ) (p : State) : Prop :=
   let width := p.width*p.amplitude^(B r).ε
   let σ := (s : ℝ)*μ
   let current := installedPosition F p.position σ
-  let D := originalTransferDemand g current σ p.amplitude
-  let pair := smoothedCorrectionPair (B r).grade ((s : ℝ)*width) A.part A.chart A.cutoff p.position D
+  let «D» := originalTransferDemand g current σ p.amplitude
+  let pair := smoothedCorrectionPair (B r).grade ((s : ℝ)*width) A.part A.chart A.cutoff p.position «D»
   CurrentPhysicalEllipticity g current ∧
-    PhysicalComparisonLowJets A c s (B r).grade width μ L α F p.position D ∧
+    PhysicalComparisonLowJets A c s (B r).grade width μ L α F p.position «D» ∧
     ∀ i z, z ∈ A.observationSet c s i →
       (∀ k ≤ (B (r+1)).grade, width^k * ‖iteratedFDeriv ℝ k
         (fun y ↦ chartComparisonDemand p.amplitude (A.nativeCharts c s i) pair.2 y) z‖ ≤
         p.amplitude * exitGainPrice (n := n) (B r) (B (r+1)).grade ρ) ∧
       ∀ j : ℕ, 2 ≤ j → j ≤ (B (r+1)).grade → width^(j-1) * ‖iteratedFDeriv ℝ j
-        (physicalComparisonFirstArray A c s (B r).grade width μ F p.position D i) z‖ ≤ 1
+        (physicalComparisonFirstArray A c s (B r).grade width μ F p.position «D» i) z‖ ≤ 1
 
 /-- The same booked constants apply at every admissible repetition of
 each block, including repetitions before its first exit. -/
-def PhysicalAnalyticClass (A : BufferedScalarAtlas ι n M) (c : ι → X)
+def PhysicalAnalyticClass (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock)
     (g : Reference.Draft.Metric n M) (F : M → Y) (μ L α : ℝ) (analytic : ℕ → ℝ)
     (ρ : ℝ) (hρ : 0 < ρ) : Prop :=
@@ -76,7 +76,7 @@ The entrance and half-table are the paired output of
 `RealizedSprayNativeClass.blockEntrance_and_referenceJets_half`. Clamping
 the new block-zero threshold to the original first amplitude preserves the
 first state and its entrance after the later caps have been selected. -/
-theorem exists_prepaid_physicalAnalyticClass (A : BufferedScalarAtlas ι n M)
+theorem exists_prepaid_physicalAnalyticClass (A : BufferedScalarAtlas «ι» n M)
     (hA : ∀ i w, |A.cutoff i w| ≤ 1) (g : Reference.Draft.Metric n M) (R : ℝ) :
     ∃ L α lowCap : ℝ, 0 < L ∧ 0 < α ∧ 0 < lowCap ∧ lowCap ≤ 1 ∧
       ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ lowCap → ∀ (first : TransferBlock) (nextGrade : ℕ),
@@ -84,7 +84,7 @@ theorem exists_prepaid_physicalAnalyticClass (A : BufferedScalarAtlas ι n M)
           ∀ (hi : ∀ r, 0 < initial r), initial 0 ≤ firstCap →
           ∀ B : ℕ → TransferBlock, B 0 = first → (B 1).grade = nextGrade →
           (∀ r, (B r).grade ≤ (B (r+1)).grade) →
-          ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1),
+          ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1),
           (∀ r i z, z ∈ A.observationSet c s i → ExitObservation
             (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z) →
           ∀ (F : M → Y), ContMDiff IM IY ∞ F → NativeReferenceSecondThird A c s R F →
@@ -150,15 +150,15 @@ theorem exists_prepaid_physicalAnalyticClass (A : BufferedScalarAtlas ι n M)
 /-- Read the actual arrays on the native pair supplied to the finite
 correction. Its tensor and its installed position are identified together
 by the physical-to-native smoothing equality. -/
-theorem PhysicalAnalyticState.native_tables {A : BufferedScalarAtlas ι n M} {c : ι → X}
+theorem PhysicalAnalyticState.native_tables {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X}
     {s : {r : ℝ // 0 < r}} (hs : (s : ℝ) ≤ 1) {B : ℕ → TransferBlock}
     {g : Reference.Draft.Metric n M} {F : M → Y} {μ L α ρ : ℝ} {r : ℕ} {p : State}
     (data : PhysicalAnalyticState A c s B g F μ L α ρ r p) :
     let width := p.width*p.amplitude^(B r).ε
     let σ := (s : ℝ)*μ
-    let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+    let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
     let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
-    let Q := smoothedCorrectionPair (B r).grade width G.part G.chart G.cutoff p.position D
+    let Q := smoothedCorrectionPair (B r).grade width G.part G.chart G.cutoff p.position «D»
     let Fbar := installedPosition F Q.1 σ
     ContMDiff IM IY ∞ Fbar ∧ (∀ x, Function.Injective (mfderiv IM IY Fbar x)) ∧
       ∀ i z, z ∈ A.observationSet c s i →
@@ -168,10 +168,10 @@ theorem PhysicalAnalyticState.native_tables {A : BufferedScalarAtlas ι n M} {c 
           ∀ k ≤ (B (r+1)).grade, width^k * ‖iteratedFDeriv ℝ k
             (fun y ↦ chartComparisonDemand p.amplitude (G.chart i) Q.2 y) z‖ ≤
             p.amplitude * exitGainPrice (n := n) (B r) (B (r+1)).grade ρ := by
-  intro width σ D G Q Fbar
-  let physical := smoothedCorrectionPair (B r).grade ((s : ℝ)*width) A.part A.chart A.cutoff p.position D
+  intro width σ «D» G Q Fbar
+  let physical := smoothedCorrectionPair (B r).grade ((s : ℝ)*width) A.part A.chart A.cutoff p.position «D»
   have hw : 0 < width := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
-  have pair : Q = physical := smoothedCorrectionPair_eq_physical A c s (B r).grade hw p.position D
+  have pair : Q = physical := smoothedCorrectionPair_eq_physical A c s (B r).grade hw p.position «D»
   have placement : Fbar = installedPosition F physical.1 σ := by
     change installedPosition F Q.1 σ = _
     rw [pair]

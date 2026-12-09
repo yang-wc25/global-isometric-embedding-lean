@@ -320,6 +320,7 @@ def originalGraphWeakColumn (x : M) : Nrm x →ₗᵢ[ℝ] normalSpace (I := IM)
       H v ∈ U) space).mpr hv
   (H.toLinearMap.codRestrict S h).isometryOfInner (fun v w => H.inner_map_map v w)
 
+set_option maxRecDepth 4096 in
 /-- The exact original product identity on the realized finite graph.
 The target columns are fixed by both blocks of its actual normal. The
 weak placement comes through the horizontal graph polar. Each named
@@ -407,8 +408,9 @@ theorem referencePulse_materials :
       have hnorm : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun y => ‖v j y‖) x :=
         ContDiffAt.comp_contMDiffAt (f := v j) (g := (norm : ReferenceAmbient n → ℝ)) (x := x)
           (contDiffAt_norm ℝ (norm_pos_iff.mp hn)) (hs j x)
-      have hinv : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun y => ‖v j y‖⁻¹) x := by
-        simpa only [one_div] using (contMDiffAt_const (c := (1:ℝ))).div₀ hnorm hn.ne'
+      have hinv : ContMDiffAt IM 𝓘(ℝ,ℝ) ∞ (fun y => ‖v j y‖⁻¹) x :=
+        ((contMDiffAt_const (c := (1:ℝ))).div₀ hnorm hn.ne').congr_of_eventuallyEq
+          (Filter.Eventually.of_forall fun y => by simp [Pi.div_apply, one_div])
       exact ((χ j).contMDiff x).smul (hinv.smul (hs j x))
     · apply (contMDiffAt_const (c := (0 : ReferenceAmbient n))).congr_of_eventuallyEq
       filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hx] with y hy
