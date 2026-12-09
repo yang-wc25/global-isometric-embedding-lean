@@ -72,9 +72,12 @@ theorem kernel_equiv_of_norm_sub_lt_half (K Q : Submodule ℝ X)
     · linarith only [hu, norm_nonneg k]
     · linarith only [hl]
   refine ⟨e, fun _ => rfl, ContinuousLinearMap.opNorm_le_bound _ (by norm_num) (fun k => (bounds k).1), ?_⟩
-  apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+  apply ContinuousLinearMap.opNorm_le_bound e.symm.toContinuousLinearMap (by norm_num)
   intro q
-  simpa only [e.apply_symm_apply] using (bounds (e.symm q)).2
+  change ‖e.symm q‖ ≤ 2 * ‖q‖
+  calc
+    ‖e.symm q‖ ≤ 2 * ‖e (e.symm q)‖ := (bounds (e.symm q)).2
+    _ = 2 * ‖q‖ := by rw [e.apply_symm_apply]
 
 /-- Both norm bounds hold on the same parameter neighborhood as the
 identification by the original family of maps. -/
@@ -85,12 +88,15 @@ theorem eventuallyWithin_kernel_equiv_norm_le_two {T : Type*} [TopologicalSpace 
     (hmem : ∀ x ∈ U, ∀ k, P x k ∈ Q x) (hdim : ∀ x ∈ U, finrank ℝ K = finrank ℝ (Q x)) :
     ∀ᶠ x in 𝓝[U] c, ∃ e : K ≃L[ℝ] Q x, (∀ k : K, (e k : X) = P x k) ∧
       ‖e.toContinuousLinearMap‖ ≤ 2 ∧ ‖e.symm.toContinuousLinearMap‖ ≤ 2 := by
-  have hball : Metric.ball K.subtypeL (1/2) ∈ 𝓝 (P c) := by
-    rw [hc]
-    exact Metric.ball_mem_nhds _ (by norm_num)
-  filter_upwards [self_mem_nhdsWithin, hP.tendsto.eventually hball] with x hx hclose
-  apply kernel_equiv_of_norm_sub_lt_half K (Q x) (P x) (hmem x hx) (hdim x hx)
-  simpa only [Metric.mem_ball, dist_eq_norm] using hclose
+  have hnorm : ContinuousWithinAt (fun x => ‖P x - (K.subtypeL : K →L[ℝ] X)‖) U c :=
+    (hP.sub continuousWithinAt_const).norm
+  have hcenter : ‖P c - K.subtypeL‖ < (1/2 : ℝ) := by
+    rw [hc, sub_self, norm_zero]
+    norm_num
+  have hnear : ∀ᶠ x in 𝓝[U] c, ‖P x - K.subtypeL‖ < (1/2 : ℝ) :=
+    hnorm.tendsto.eventually (Iio_mem_nhds hcenter)
+  filter_upwards [self_mem_nhdsWithin, hnear] with x hx hclose
+  exact kernel_equiv_of_norm_sub_lt_half K (Q x) (P x) (hmem x hx) (hdim x hx) hclose
 
 /-- If the map is the fixed kernel inclusion at the center, its restriction
 onto the moving kernel is a bijection throughout the nearby equal-rank locus. -/
@@ -100,12 +106,15 @@ theorem eventually_kernel_codRestrict_bijective {T : Type*} [TopologicalSpace T]
     (hP : ContinuousAt P c) (hc : P c = K.subtypeL) (hmem : ∀ x k, P x k ∈ Q x)
     (hdim : ∀ᶠ x in 𝓝 c, finrank ℝ K = finrank ℝ (Q x)) :
     ∀ᶠ x in 𝓝 c, Function.Bijective ((P x).codRestrict (Q x) (hmem x)) := by
-  have hball : Metric.ball (K.subtypeL) 1 ∈ 𝓝 (P c) := by
-    rw [hc]
-    exact Metric.ball_mem_nhds _ zero_lt_one
-  filter_upwards [hP.tendsto.eventually hball, hdim] with x hx hdimx
-  apply kernel_codRestrict_bijective_of_norm_sub_lt_one K (Q x) (P x) (hmem x) hdimx
-  simpa only [Metric.mem_ball, dist_eq_norm] using hx
+  have hnorm : ContinuousAt (fun x => ‖P x - (K.subtypeL : K →L[ℝ] X)‖) c :=
+    (hP.sub continuousAt_const).norm
+  have hcenter : ‖P c - K.subtypeL‖ < (1 : ℝ) := by
+    rw [hc, sub_self, norm_zero]
+    exact zero_lt_one
+  have hnear : ∀ᶠ x in 𝓝 c, ‖P x - K.subtypeL‖ < (1 : ℝ) :=
+    hnorm.tendsto.eventually (Iio_mem_nhds hcenter)
+  filter_upwards [hnear, hdim] with x hclose hdimx
+  exact kernel_codRestrict_bijective_of_norm_sub_lt_one K (Q x) (P x) (hmem x) hdimx hclose
 
 /-- On a restricted parameter window, membership of the image in the
 moving kernel and the dimension identity are needed only on that window. -/
@@ -151,7 +160,7 @@ theorem eventuallyWithin_metricKernelProjection_equiv_norm_le_two
     ext k
     exact Phase1.metricKernelProjection_of_mem (A c) (B c) (k : V) k.property
   exact eventuallyWithin_kernel_equiv_norm_le_two (B c).ker (fun x => (B x).ker) P
-    (hP.continuousOn hc) hcenter
+    (hP.continuousOn c hc) hcenter
     (fun x hx k => Phase1.metricKernelProjection_mem (A x) (hp x hx) (B x) (hs x hx) (k : V))
     (fun x hx => (Phase1.kernelAtlasModel_finrank (B c) (hs c hc)).symm.trans
       (Phase1.kernelAtlasModel_finrank (B x) (hs x hx)))
@@ -235,7 +244,7 @@ theorem metricKernelProjection_smooth_inverse_on
   have heqv : ∀ᶠ x in 𝓝 c, ∃ e : (B c).ker ≃L[ℝ] (B x).ker,
       (∀ k : (B c).ker, (e k : V) = P x k) ∧
       ‖e.toContinuousLinearMap‖ ≤ 2 ∧ ‖e.symm.toContinuousLinearMap‖ ≤ 2 := by
-    simpa only [nhdsWithin_of_mem (hU.mem_nhds hc)] using
+    simpa only [hU.nhdsWithin_eq hc] using
       eventuallyWithin_metricKernelProjection_equiv_norm_le_two hc A B hA hB hp hs
   have hg : ∀ᶠ x in 𝓝 c, x ∈ G := hG.mem_nhds hcG
   obtain ⟨O, hsub, hO, hcO⟩ := mem_nhds_iff.mp (hg.and heqv)
