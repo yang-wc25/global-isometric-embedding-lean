@@ -284,8 +284,10 @@ theorem endpoint_frequencies :
 
 end UniformEndpoint
 
-variable (g : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+variable (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+  (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
+include g in
 /-- The stronger global endpoint is constructed directly from the
 original paid window. No fiberwise choice of finite Fourier degree,
 sample family or enlargement threshold appears in this construction. -/
@@ -316,6 +318,7 @@ theorem elect_uniform_endpoint (hn : 11≤n)
     (residual_shadow_continuous b D raw z sf ds seed hf hflag hsite)
   exact ⟨⟨F,A,t,c,μ,hμ,smooth,link,onto⟩⟩
 
+include g in
 /-- One coupling realizes the mixed kernel geometry and a global polynomial
 endpoint with its coefficient charts on the same reference seed. -/
 theorem choose_mixed_uniform_endpoint (hn : 11≤n)
@@ -348,6 +351,7 @@ theorem choose_mixed_uniform_endpoint (hn : 11≤n)
 
 #print axioms choose_mixed_uniform_endpoint
 
+include g in
 /-- Elect the original normal sphere seed and then a uniform enlarged
 endpoint for each sufficiently small positive coupling. The original
 reference map remains unchanged throughout. -/

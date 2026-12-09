@@ -100,9 +100,16 @@ theorem chartResidual_smooth (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw 
       fin_cases j <;> dsimp [coordinates] <;> fun_prop
     have twice (t : ℝ) : (2 : ℕ) • (t : Real.Angle) = ((2*t : ℝ) : Real.Angle) := by
       rw [← Real.Angle.coe_nsmul, two_nsmul, two_mul]
-    simpa only [fourHarmonicColumn, twice, Real.Angle.cos_coe, Real.Angle.sin_coe,
-      coordinates, Function.comp_def] using
-      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.comp hcoordinates
+    let toColumn : (Fin 4 → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 4) :=
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm
+    have same : (fun t : ℝ => fourHarmonicColumn (t : Real.Angle)) = toColumn ∘ coordinates := by
+      funext t
+      apply PiLp.ext
+      intro j
+      fin_cases j <;> simp only [Function.comp_apply, toColumn, coordinates, fourHarmonicColumn,
+        twice, Real.Angle.cos_coe, Real.Angle.sin_coe, PiLp.coe_symm_continuousLinearEquiv] <;> rfl
+    rw [same]
+    exact toColumn.contDiff.comp hcoordinates
   apply ContDiffAt.sum
   intro i _
   have mask := ((((installedOptionalMask_smooth D sf ds hflag hsite i).comp_contMDiffOn
@@ -149,7 +156,8 @@ variable (m : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M 
   (d : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
   (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (ε : ℝ)
-  (g : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
 local notation "Test" => trial D raw z m ρ θ d ds δ C code ε f
@@ -224,6 +232,7 @@ def Installed : Prop :=
     ∀ «λ»≥a, ∀ k : Marks, Surjective
       ((Res k).comp (Hold k).ker.subtypeL + «λ» • Test (polynomial D F t c) k)
 
+include g in
 /-- The same coefficient seed has the prescribed unit energy and three
 independent columns throughout the slow base. Its physical Fourier
 contribution is retained with coefficient one in the enlarged map. -/
@@ -251,6 +260,7 @@ theorem install (hn : 11≤n) (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw
   exact ⟨F,A,t,c,μ,hμ,polynomial_normal D F t c,(fun x v s => chartPolynomial_smooth b D A smooth x v s t c),
     (fun c₀ x hx v s => chartPolynomial_original b D F A link c₀ x hx v s t c),onto⟩
 
+include g in
 /-- The same positive coupling realizes the mixed kernel geometry at every
 mark and the polynomial endpoint for the specified normal seed. -/
 theorem choose_mixed_endpoint (hn : 11≤n) (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -279,6 +289,7 @@ theorem choose_mixed_endpoint (hn : 11≤n) (hf : ∀ i, ContMDiff I₀ 𝓘(ℝ
 
 #print axioms choose_mixed_endpoint
 
+include g in
 /-- From the original reference immersion and the original paid window,
 elect the actual coefficient matrices and the full-angle enlarged endpoint.
 The same seed works for all sufficiently small positive coupling values. -/
