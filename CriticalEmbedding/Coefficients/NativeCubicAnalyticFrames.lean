@@ -331,13 +331,15 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
-variable (b : Module.Basis (Fin n) ℝ Model) («D» : NativeInventory IM M n pos)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
-  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
 
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
@@ -358,7 +360,7 @@ open scoped Manifold
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
-local notation "UnitModel" => IM.prod (𝓡∂ 1)
+local notation "UnitModel" => ModelWithCorners.prod IM (𝓡∂ 1)
 local notation "HeldIndex" => Fin ((n-2)*(n-1)/2)
 local notation "Label" => Fin (4*n)
 local notation "axis" => fundedTorusAxis n
@@ -370,8 +372,8 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "MarkModel" => UnitModel.prod 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
-local notation "IS" => IM.prod 𝓘(ℝ,ℝ)
+local notation "MarkModel" => ModelWithCorners.prod UnitModel 𝓘(ℝ,Fin (n/20) → EuclideanSpace ℝ (Fin 1))
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 local notation "Held" => sprayHeld «D» raw z m ρ θ d ds ε δ C code
 local notation "Row" => sprayRow «D» raw z sf ds
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
@@ -383,9 +385,9 @@ local notation "HomTo" T:arg => (fun x : M => Old x →L[ℝ] (Bundle.Trivial M 
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "StressModel" => EuclideanSpace ℝ (Fin (Module.finrank ℝ SF))
-local notation "Primitives" => (Fin ((n+1).choose 2) → ℝ)
+local notation "Primitives" => (Fin (Nat.choose (n+1) 2) → ℝ)
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "Pressed" ord v => (Hold (sprayMark ord v)).ker
+local notation "Pressed" ord:arg v:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (sprayMark ord v)))
 local notation "Patch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 
@@ -404,24 +406,26 @@ local notation "NormalCoordinates" => (Fin (n-1) → ℝ)
 
 section Patch
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
-variable (P : Patch ord radius B μ)
-local notation "Velocities" P => (Label → Nrm (μ P.center.2).1.1)
-local notation "Point" P => (ChartSpace×Velocities P)
-local notation "BaseOp" P => (P.compression P.center)
-local notation "ModelKer" P:arg => (BaseOp P).ker
-local notation "Split" P => supportedRankKernelCoordinates (BaseOp P)
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) →
+    (M × Icc (0:ℝ) 1) × Torus (n/20)}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+local notation "Velocities" P:arg => (Label → Nrm (Prod.fst (Prod.fst (μ (Prod.snd (MaterialKernelPatch.center P))))))
+local notation "Point" P:arg => (ChartSpace×Velocities P)
+local notation "BaseOp" P:arg => MaterialKernelPatch.compression P (MaterialKernelPatch.center P)
+local notation "ModelKer" P:arg => LinearMap.ker (ContinuousLinearMap.toLinearMap (BaseOp P))
+local notation "Split" P:arg => supportedRankKernelCoordinates (BaseOp P)
 local notation "Slots" => FourCompletionSlots 96 (n-4*96)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (MaterialKernelPatch.cubicOperator (b := b) (P := P) s)
 
 private local instance formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 
 
-local notation "Kmark" s:arg => sprayMark ord (μ s.1)
-local notation "CotAt" s:arg => (TangentSpace IM (μ s.1).1.1 →L[ℝ] ℝ)
-local notation "Original" s:arg => originalHeldForms (μ s.1).1.1
+local notation "Kmark" s:arg => sprayMark ord (μ (Prod.fst s))
+local notation "CotAt" s:arg => (TangentSpace IM (Prod.fst (Prod.fst (μ (Prod.fst s)))) →L[ℝ] ℝ)
+local notation "Original" s:arg => originalHeldForms (Prod.fst (Prod.fst (μ (Prod.fst s))))
   (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (Kmark s))
 local notation "MC" => materialCompression «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 local notation "Charge" => (13603*(Nat.sqrt n+1))
@@ -429,7 +433,7 @@ local notation "Charge" => (13603*(Nat.sqrt n+1))
 
 local notation "Dim₄" => (n-1-96*96)
 local notation "Dirs" => (Fin 4 → RealRowCoordinates Cov)
-local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (P.cubicBeta s))
+local notation "RegSpace" P:arg s:arg => Submodule.span ℝ (Set.range (MaterialKernelPatch.cubicBeta (P := P) s))
 
 /-- The bad charts for the actual raw, actual marked compression, and
 actual registered integer mask. Every analytic subpatch is tested again
@@ -438,7 +442,7 @@ the local dimension drop. -/
 theorem MaterialKernelPatch.original_intrinsic_cubic_bad_charts
     (tail : 1000000000≤n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     {κ : ℝ} (geom : Runtime κ) (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource)
-    (second : (P.rawRead (q,s.1)).2=s.2) (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (second : (P.rawRead (q,s.1)).2=s.2) (onto : Surjective (MC radius B (materialRawDecode (n := n) q) (Kmark s)))
     (pivot : CubicWitnessPivot Cov ℝ)
     (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
       (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
@@ -448,7 +452,7 @@ theorem MaterialKernelPatch.original_intrinsic_cubic_bad_charts
     (φ : RealChartSpace Dim₄ → Cov) (analytic : AnalyticOnNhd ℝ φ U)
     (immersed : ∀ t∈U,Injective (fderiv ℝ φ t)) (normed : ∀ t∈U,pivot.read (φ t)=1) :
     let W := Forms b P s
-    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let hs := P.within_support (materialRawDecode (n := n) q,s.1) hq
     let C₀ := P.cubicCompression b q s hs imm
     (∀ t∈U,finrank ℝ (rightAt W C₀ (φ t))=96) →
     (∀ t∈U,Surjective (intrinsicTerminalSchur W (RegSpace P s) C₀ (φ t))) →

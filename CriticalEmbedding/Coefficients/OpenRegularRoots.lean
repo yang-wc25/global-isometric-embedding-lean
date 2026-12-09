@@ -132,11 +132,7 @@ theorem simpleRoot_stable_chart (κ : ℝ) (frames : NativeOptionalFramesOn
   have radial : H (0,v.2)=0 := markedFrameSection_radial seed D raw z sf ds b lo hi x pulse fr zero
     (diff.comp v (hasFDerivAt_prodMk_right (𝕜 := ℝ) q v).differentiableAt)
   have inj := fixed_parameter_augmented_injective S height q v diff (jac _ hv.1)
-  have nonzero : inner ℝ u.2 v.2 ≠ 0 := by
-    have h := hv.2.2
-    change height v ≠ 0 at h
-    exact h
-  exact simple_of_fixed_height (A := Ang) (V := Nrm x) u.2 v.2 nonzero H radial inj dz
+  exact simple_of_fixed_height u.2 v.2 (show inner ℝ u.2 v.2 ≠ 0 from hv.2.2) H radial inj dz
 
 private theorem span_rescale {V : Type*} [AddCommGroup V] [Module ℝ V] (l : V) (c : ℝ) (hc : c≠0) :
     Submodule.span ℝ {c•l}=Submodule.span ℝ {l} := by
@@ -215,17 +211,19 @@ private theorem regular_pair_near (κ : ℝ) (frames : NativeOptionalFramesOn
     change (w j : Real.Angle)=((w j+(u₀.1 j-v₀.1 j) : ℝ) : Real.Angle)
     rw [Real.Angle.coe_add,Real.Angle.coe_sub,congrFun angle j,sub_self,add_zero]
   filter_upwards [near₁,near₂,nearL,nearR] with t memL memR hNum hDen
-  intro a u v rootL rootR
+  dsimp only
+  intro rootL rootR
+  let u := left t
+  let v := right t
   have cn : c t≠0 := div_ne_zero hNum hDen
   have adjustedRoot : Root t.1 (adjusted t) :=
     (fixedSlowRoot.rescale_left seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse cn).mpr
       ((fixedSlowRoot_congr_lift seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse hf hs
         (alignAngle v.1) (equals v.1)).mp rootR)
   have heights : inner ℝ u₀.2 u.2=inner ℝ u₀.2 (adjusted t).2 := by
-    have denom : height v ≠ 0 := hDen
-    calc
-      height u = c t * height v := (div_mul_cancel₀ (height u) denom).symm
-      _ = inner ℝ u₀.2 (c t • v.2) := (real_inner_smul_right u₀.2 v.2 (c t)).symm
+    change height u=inner ℝ u₀.2 (c t•v.2)
+    rw [real_inner_smul_right u₀.2 v.2 (c t)]
+    exact (div_mul_cancel₀ (height u) hDen).symm
   have ident := unique t.1 u (adjusted t) memL memR heights rootL adjustedRoot
   refine ⟨⟨?_,?_⟩,simple t.1 u memL rootL⟩
   · exact (congrArg (fun s : Mark => fun j => (s.1 j : Real.Angle)) ident).trans (equals v.1).symm
@@ -256,12 +254,8 @@ theorem isOpen_regularProjectiveRoots (κ : ℝ) (frames : NativeOptionalFramesO
     let liftPair (q : Par×(Z×Z)) := (q.1,repr q.2.1,repr q.2.2)
     have cm : Continuous liftPair := continuous_fst.prodMk
       ((crep.comp (continuous_fst.comp continuous_snd)).prodMk (crep.comp (continuous_snd.comp continuous_snd)))
-    have hmap : Tendsto liftPair (𝓝 (a₀,w)) (𝓝 (a₀,repr w.1,repr w.2)) :=
-      cm.continuousAt (x := (a₀,w))
-    have near := regular_pair_near seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse
-      κ frames hf hs a₀ reg (repr w.1) (repr w.2) (nonzero _) (nonzero _)
-    have pulled := hmap.eventually near
-    exact pulled
+    exact (cm.continuousAt.eventually (regular_pair_near seed D raw z m ρ sf θ d ds b g lo hi ε δ C code x pulse
+      κ frames hf hs a₀ reg (repr w.1) (repr w.2) (nonzero _) (nonzero _))).mono fun t ht => ht
   filter_upwards [compact_mark_eventually a₀ test nearby] with a all
   have normalized (u : Mark) (hu : u.2≠0) (hroot : Root a u) :
       ∃ s : Z,(fun j => ((repr s).1 j : Real.Angle))=(fun j => (u.1 j : Real.Angle)) ∧
