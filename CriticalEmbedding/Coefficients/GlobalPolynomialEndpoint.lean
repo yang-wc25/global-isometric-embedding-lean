@@ -375,6 +375,107 @@ theorem elect_original_global_endpoint (hn : 11≤n)
 #print axioms elect_uniform_endpoint
 #print axioms elect_original_global_endpoint
 
+section MainlineElection
+
+open MeasureTheory Matrix
+
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+/-- The paid mainline election together with its mixed global polynomial endpoint
+at one coupling below each positive bound. -/
+def MainlineEndpointFiber (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {f : M → ReferenceAmbient n}
+    (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
+    (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)) (lo hi : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) : Prop :=
+  let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
+  let base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n) := ((w,fun _ => 1),initialMasterChoices n)
+  ∃ ρ ∈ old, ∃ sf ∈ old, ∃ θ ∈ bank, ∃ sw ∈ bank,
+    MaterialFlagProgram (I := 𝓘(ℝ,CriticalEmbedding.E n)) (pointShift base.1.2) (originalFields (characterPhysicalFields w (fun j => raw (.inl j)))) ρ sf ∧
+    NestedBankTubes (intrinsicBankLoss (I := 𝓘(ℝ,CriticalEmbedding.E n)) pos raw) (fun _ => univ) θ sw ∧
+    rewrittenRowsGood (I := 𝓘(ℝ,CriticalEmbedding.E n)) (rewrittenList pos D.name raw ρ θ base) D.name (fun a => tsupport (sw a)) ∧
+    ∃ K O d ds η, InstalledRewrittenSites (I := 𝓘(ℝ,CriticalEmbedding.E n)) pos D.name raw base ρ sf θ sw K O d ds η ∧
+    ClosedCopyPrograms D.name K d ds ∧ ∃ code ∈ region,
+      DetectsScalarRows 𝓘(ℝ,CriticalEmbedding.E n) (rewrittenList pos D.name raw ρ θ base) (fundedReceiver D.name) (Fin.last D.beforePulse)
+        (siteAmplitude upperSiteLabel d) (rowCode code) ∧
+      ∀ δ : ℝ, 0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)), IsOpen J → base ∈ J →
+        ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
+          ((z.normalized (fundedTorusAxis n),z.normalizedShift),m) ∈ J ∧
+          NativeFourierCandidate (n := n) (M := M) (I := 𝓘(ℝ,CriticalEmbedding.E n)) (pos := pos) (Nmin := Nmin)
+            (code := code) D 35 f₀ t b g ρ sf θ sw d ds lo hi C z m ∧
+          NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code ∧
+          (∀ upper : ℝ, 0 < upper → ∃ ε ∈ Ioo 0 upper, ∃ κ : ℝ, 0 < κ ∧
+            NativeMainlineGeometry D raw z m ρ sf θ d ds b g lo hi δ C code ε κ ∧
+            (∀ mark : PaidMark n M lo hi,
+              NativeExactHeldAt D raw z m ρ θ d ds b g δ C code ε mark ∧
+              NativeBasicRankAt D raw b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+              RewrittenPrefix.PlateauDirections D.atlas b mark.1 (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark) ∧
+              NativeStress.OriginalComplexDirections D b mark.1
+                (NativeStress.nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark)) ∧
+            InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε ∧
+            KernelTransport.ActualKernelComparison b g D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε ∧
+            Nonempty (UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε (lo := lo) (hi := hi))) ∧
+          let held := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw
+          RewrittenPrefix.plateauInitialBound pos D.name D.reserve D.atlas b held ∧
+          RewrittenPrefix.RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
+
+/-- Elect one normal seed, one raw tuple and one receiver code in each region.
+The elected candidate and the endpoint retain that code and the original prefix. -/
+theorem elect_mainline_global_endpoint (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (f : M → ReferenceAmbient n)
+    (hfRef : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (hn : nativeBasicRankThreshold ≤ n)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    (f₀ : D.Inputs → M → ℝ) (hf : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (f₀ i)) (Nmin : Fin 2 → ℕ)
+    (lo hi : ℝ) (hl : 0<lo)
+    (W : Set (CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))) (hW : IsOpen W)
+    (hw : W.Nonempty) :
+    let hd : Module.finrank ℝ (CriticalEmbedding.E n) = n := by simp [CriticalEmbedding.E]
+    let b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)
+    ∃ seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f, ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
+      (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
+    ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
+    ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := 𝓘(ℝ,CriticalEmbedding.E n)) bank ∧
+    ∃ w ∈ W, ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ,
+      NativeRewrittenSeed D 35 Nmin f₀ t b old bank w ∧
+      NativeBasicSeed D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) b ∧
+      ∀ region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ), 0 < volume region →
+        MainlineEndpointFiber D seed Nmin f₀ t b g old bank w region lo hi C := by
+  intro hd b
+  have hcoef : nativeCoefficientThreshold 35 ≤ n :=
+    (le_max_left _ _).trans ((le_max_right _ _).trans hn)
+  have hseed : 11 ≤ n := by
+    dsimp only [nativeCoefficientThreshold] at hcoef
+    omega
+  obtain ⟨seed⟩ := exists_unitReferenceSeed hseed hd f hfRef hinj
+  obtain ⟨C,hC,dist,old,ho,bank,hbank,lib,w,hw',t,rewritten,basic,hit⟩ :=
+    NativeInventory.elect_mainline D hn hd g f₀ hf Nmin lo hi hl W hW hw
+  refine ⟨seed,C,hC,dist,old,ho,bank,hbank,lib,w,hw',t,rewritten,basic,?_⟩
+  intro region hreg
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,choose⟩ := hit region hreg
+  unfold MainlineEndpointFiber
+  intro raw base
+  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,?_⟩
+  intro δ hδ J hJ hbase
+  obtain ⟨z,m,hm,cand,paid,initial,prefixPass⟩ := choose δ hδ J hJ hbase
+  refine ⟨z,m,hm,cand,paid,?_,initial,prefixPass⟩
+  intro upper hu
+  have hraw : ∀ i, ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i) :=
+    fun i => (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i)
+  exact choose_mixed_uniform_endpoint b D raw z sf ds seed m ρ θ d δ C code g hseed hraw
+    prog.switch_smooth sites.layout.selector_smooth sites.layout.donor_smooth hfRef hinj paid upper hu
+
+#print axioms elect_mainline_global_endpoint
+
+end MainlineElection
+
 end CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint
 
 
