@@ -82,6 +82,30 @@ theorem SpatialQuarticHistory.family_fields (history : History) :
     (history.family j β u site phase wave r m inverse rawCost box U cover).field 3 = (history.fourth.output j β u).weight.field :=
   ⟨rfl,rfl,rfl,rfl⟩
 
+/-- Register the chosen grid cells in a common cut type for all reached
+states. The three prices use the preselected occupancy bound, so they
+are independent of the late finite box and its representatives. -/
+def SpatialQuarticHistory.feedbackHistory (history : History) {K₀ E₀ : ℝ≥0}
+    (primary : PrimaryFeedbackComponents L m K₀ E₀) (same : primary.selected = U)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient) :
+    let book := earlyMixedWeightPrices (κ := Key) (q := q) j β u site.atlas win m d buf c
+      rawCost.primaryCount.coefficient
+    MixedFeedbackHistory (Cut := ι × (Fin n → ℤ)) (q := q) j β u L m d
+      (Fin.cases K₀ (fun i ↦ (book i).1.toNNReal))
+      (Fin.cases E₀ (fun i ↦ (book i).2.toNNReal)) := by
+  subst U
+  intro book
+  let embed : I ↪ ι × (Fin n → ℤ) := Function.Embedding.subtype _
+  refine ⟨primary, cover, buf, c, ?_, MixedStageInput.registerCuts history.second embed,
+    MixedStageInput.registerCuts history.third embed, MixedStageInput.registerCuts history.fourth embed⟩
+  intro i amount
+  have bound : amount.1 ≤ (book i).1 ∧ amount.2 ≤ (book i).2 := by
+    dsimp only [amount, book, earlyMixedWeightPrices]
+    rw [mixedChainPrices_eq_early j β u site.atlas win L rfl rfl]
+    exact earlyMixedPrice_monotone (κ := Key) (q := q) j β u site.atlas win
+      (buf i) (c i) (quarticFeedbackBase m d i) d (i.val+2) many
+  exact ⟨bound.1.trans (Real.le_coe_toNNReal _), bound.2.trans (Real.le_coe_toNNReal _)⟩
+
 end Stages
 
 section FiniteLaw

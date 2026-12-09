@@ -401,6 +401,62 @@ theorem fixedGaussianMaterial_primary_window (order k : ℕ) (grade : k ≤ orde
 
 end Rule
 
+/-- Buy the four component prices at the fixed moment count. The site,
+selected nodes and phases may be chosen after this purchase. Each later
+stage uses the output of its predecessor on that same Gaussian cover. -/
+theorem exists_fixedGaussian_feedback_operations
+    {H F J Cut : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype J] [DecidableEq J] [DecidableEq Cut]
+    [MeasurableSpace Θ] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {μ : Measure Θ} {φ : Θ → V} (q N m d : ℕ)
+    (j : H ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis J ℝ (StrongDual ℝ X))
+    (basis : Module.Basis J ℝ F) (A : BufferedScalarAtlas ι n M) (geometry : MixedPriceGeometry A)
+    (inverse : Fin 3 → MixedInverseRates) (rates : Fin 3 → MixedStageRates)
+    (primaryK primaryFee : ℝ≥0) :
+    ∃ K fee : Fin 4 → ℝ≥0, K 0 = primaryK ∧ fee 0 = primaryFee ∧
+      ∀ (site : Site) (D : Θ → FixedGaussianMaterial site) (R : PositiveMomentRule μ φ N)
+        (other : Key → M → ℝ) (wOther : Key → ℝ),
+      site.atlas = A → site.window = geometry.window →
+      let current := site.withMaterialPhases (fixedGaussianMaterial_phases site D R other)
+        (fixedGaussianMaterial_waves site D R wOther)
+      let G := (FixedGaussianMaterial.family D).select R.node
+      let wave := fun i : Fin N ↦ ((D (R.node i)).width : ℝ)^2
+      ∀ cost : SampledPrimaryCosts (fixedLabelCells N) R.indexMass id G wave current m d (K 0) (fee 0),
+      let U := (cost.components (fixedLabelCells N) R.indexMass id G wave).selected
+      let cover := fixedGaussianMaterial_primaryCover site D R other wOther cost
+      let stage := fun (i : Fin 3) (W Z : MixedPhysicalWeight Key n M) ↦
+        MixedStageInput (Cut:=Cut) (q:=q) j dual basis current (inverse i) (rates i)
+          (quarticFeedbackBase m d i) d U W Z i cover
+      stage 0 U U →
+      (∀ b : stage 0 U U, let W := b.output j dual basis
+        U.Native current.chart current.obs (quarticFeedbackSourceOrder m d 1) current.δ →
+        W.Native current.chart current.obs (quarticFeedbackSourceOrder m d 1) current.δ →
+        Nonempty (stage 1 W U)) →
+      (∀ (b : stage 0 U U) (c : stage 1 (b.output j dual basis) U),
+        let W := b.output j dual basis
+        let Z := c.output j dual basis
+        U.Native current.chart current.obs (quarticFeedbackSourceOrder m d 2) current.δ →
+        W.Native current.chart current.obs (quarticFeedbackSourceOrder m d 2) current.δ →
+        Z.Native current.chart current.obs (quarticFeedbackSourceOrder m d 2) current.δ →
+        Nonempty (stage 2 W Z)) →
+      Nonempty (MixedFeedbackOperations (Cut:=Cut) (q:=q) j dual basis current m d K fee) := by
+  let prices := earlyMixedWeightPrices (κ:=Key) (q:=q) j dual basis A geometry m d inverse rates (N : ℝ≥0)
+  let K : Fin 4 → ℝ≥0 := Fin.cases primaryK (fun i ↦ (prices i).1.toNNReal)
+  let fee : Fin 4 → ℝ≥0 := Fin.cases primaryFee (fun i ↦ (prices i).2.toNNReal)
+  refine ⟨K,fee,rfl,rfl,?_⟩
+  intro site D R other wOther atlas window current G wave cost U cover stage second third fourth
+  refine ⟨sampled_feedback_operations (Cut:=Cut) (q:=q) j dual basis current (fixedLabelCells N)
+    R.indexMass id G wave K fee inverse rates cost cover ?_ second third fourth⟩
+  intro i amount
+  have count : cover.countRate = (N : ℝ≥0) :=
+    (fixedGaussianMaterial_cover_rates site D R other wOther cost).1
+  have same : amount = prices i := by
+    simp only [amount,prices,earlyMixedWeightPrices,count]
+    exact mixedChainPrices_eq_early j dual basis A geometry current atlas window _ _ _ _ _ _
+  change amount.1 ≤ ((prices i).1.toNNReal : ℝ) ∧ amount.2 ≤ ((prices i).2.toNNReal : ℝ)
+  rw [same]
+  exact ⟨Real.le_coe_toNNReal _,Real.le_coe_toNNReal _⟩
+
 #print axioms FixedGaussianMaterial.family
 #print axioms fixedGaussianMaterial_primaryCover
 #print axioms fixedGaussianMaterial_slow_read

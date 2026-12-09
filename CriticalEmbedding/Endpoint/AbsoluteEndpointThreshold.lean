@@ -5,6 +5,8 @@ import CriticalEmbedding.Coefficients.CommonSparseSupports
 import CriticalEmbedding.Coefficients.BasicRestrictionElection
 import CriticalEmbedding.Coefficients.ComplexPrefixFrame
 import CriticalEmbedding.Reference.CriticalSeed
+import CriticalEmbedding.Reference.H2Approximation
+import CriticalEmbedding.Convergence.PhysicalInitialClass
 
 /-!
 # A single absolute threshold for the material, pencil and reference endpoints
@@ -535,6 +537,105 @@ section Reference
 
 open Convergence Convergence.Smoothing Installation Correction.Phase1 GlobalEmbedding.Offline Topology
 open scoped NNReal
+
+section FiniteEntrance
+
+open Reference
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+local instance (priority := 2100) {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    SeminormedAddCommGroup (ChartForm X) :=
+  inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
+
+/-- Fix the protected height before the atlas, physical slope and first amplitude.
+The complementary coordinates absorb the remaining smooth positive metric by
+a finite primitive correction. The actual resulting map has both entrance bounds. -/
+theorem absoluteEndpoint_finiteEntrance {n : ℕ} (hn : absoluteEndpointThreshold ≤ n)
+    {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] (g : Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    ∃ (R : E (criticalDim n) →L[ℝ] E (2*n+1)) (cb db : ℝ), 0 < cb ∧ 0 < db ∧
+      ∀ {ι : Type v} [Fintype ι] (A : BufferedScalarAtlas ι n M) (μ h : ℝ), 0 < μ → 0 < h →
+      ∃ F : M → E (criticalDim n), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧
+        (∀ i, ∀ z ∈ tsupport (A.cutoff i), ‖chartHistoryTensor g μ F (A.chart i) z‖ ≤ h) ∧
+        Draft.heightMargins (R ∘ F) (fun x y ↦ (riemannianEDist 𝓘(ℝ,E n) x y).toReal) cb db := by
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let k := 2*n+1
+  let pad := criticalDim n - (k+k)
+  have large := absoluteEndpointThreshold_source hn
+  have room : k+k ≤ criticalDim n := by
+    have hm := Nat.mul_le_mul_left n (show 9 ≤ n+1 by omega)
+    dsimp [k,criticalDim]
+    omega
+  let J : E ((k+k)+pad) ≃ₗᵢ[ℝ] E (criticalDim n) :=
+    LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr (show (k+k)+pad = criticalDim n by dsimp [pad]; omega))
+  let L := J.toLinearIsometry.comp (graphLeft (k+k) pad)
+  let R := (graphHeight k k).comp ((graphHorizontal (k+k) pad).comp J.symm.toContinuousLinearEquiv.toContinuousLinearMap)
+  have read (z : E (k+k)) : R (L z) = graphHeight k k z := by
+    change graphHeight k k (graphHorizontal (k+k) pad (J.symm (J (graphLeft (k+k) pad z)))) = _
+    simp
+  obtain ⟨b,hb,embed,imm⟩ := heightExists_of_compact (n := n) (M := M)
+  obtain ⟨cb,db,margins⟩ := exists_heightMargins_of_injective_immersion g b (hb.of_le (by simp)) embed.injective imm
+  obtain ⟨δ,hδ,g₁,first,_⟩ := exists_reserved_height_metric g b hb
+  obtain ⟨t,ht,g₂,second,_⟩ := exists_reserved_height_metric g₁ b hb
+  let P : M → E k := fun x ↦ t • b x
+  have smoothP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E k) ∞ P :=
+    ((t • ContinuousLinearMap.id ℝ (E k)).contMDiff (n := ∞)).comp hb
+  have immP (x : M) : Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E k) P x) := by
+    intro v w hvw
+    change mvfderiv 𝓘(ℝ,E n) (fun y ↦ t • b y) x v = mvfderiv 𝓘(ℝ,E n) (fun y ↦ t • b y) x w at hvw
+    rw [mvfderiv_const_scale b t hb x] at hvw
+    exact imm x ((smul_right_inj ht.ne').mp hvw)
+  have gramP (x : M) (v : TangentSpace 𝓘(ℝ,E n) x) :
+      inducedMetric (I := 𝓘(ℝ,E n)) P x v v = t^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v v := by
+    change inner ℝ (mvfderiv 𝓘(ℝ,E n) (fun y ↦ t • b y) x v) (mvfderiv 𝓘(ℝ,E n) (fun y ↦ t • b y) x v) =
+      t^2 * inner ℝ (mvfderiv 𝓘(ℝ,E n) b x v) (mvfderiv 𝓘(ℝ,E n) b x v)
+    rw [mvfderiv_const_scale b t hb x, smul_apply, real_inner_smul_left, real_inner_smul_right, ← mul_assoc, ← sq]
+  obtain ⟨ρ,C,hρ,_,correct⟩ := exists_fixed_metric_correction_scheme_of_dimension
+    (show n+2 ≤ k by dsimp [k]; omega) g₂
+  have close (x : M) (v : TangentSpace 𝓘(ℝ,E n) x) :
+      |g₂.inner x v v - g₂.inner x v v| ≤ ρ * g₂.inner x v v := by
+    rw [sub_self,abs_zero]
+    apply mul_nonneg hρ.le
+    by_cases hv : v = 0
+    · simp [hv]
+    · exact (g₂.pos x v hv).le
+  refine ⟨R,δ*cb,δ*db,mul_pos hδ margins.1,mul_pos hδ margins.2.1,?_⟩
+  intro ι _ A μ h hμ hh
+  obtain ⟨B,hB,price⟩ := exists_initial_physical_metric_price A g
+  let η := h / B^2
+  have hη : 0 < η := div_pos hh (sq_pos_of_pos hB)
+  obtain ⟨Q,hQ,_,_,error,_⟩ := correct g₂.inner ⟨fun x ↦ ⟨g₂.symm x⟩,g₂.contMDiff⟩ close
+    P smoothP immP 1 zero_le_one (η*μ^2) (mul_pos hη (sq_pos_of_pos hμ))
+  let G := referenceGraph Q b δ
+  have smoothG := contMDiff_referenceGraph hQ hb δ
+  refine ⟨L ∘ G,L.toContinuousLinearMap.contMDiff.comp smoothG,?_,?_⟩
+  · apply price _ μ η h hη.le hh.le (le_of_eq (div_mul_cancel₀ _ (sq_pos_of_pos hB).ne'))
+    intro x v
+    have gramNonneg : 0 ≤ inducedMetric (I := 𝓘(ℝ,E n)) b x v v := by
+      change 0 ≤ inner ℝ (mvfderiv 𝓘(ℝ,E n) b x v) (mvfderiv 𝓘(ℝ,E n) b x v)
+      rw [real_inner_self_eq_norm_sq]
+      exact sq_nonneg _
+    have order : g₂.inner x v v ≤ g.inner x v v := by
+      rw [second,first]
+      linarith [mul_nonneg (sq_nonneg δ) gramNonneg,mul_nonneg (sq_nonneg t) gramNonneg]
+    have err := error x v
+    rw [one_pow,one_mul,gramP x v,second x v v,first x v v] at err
+    change |(g.inner x v v - inducedMetric (I := 𝓘(ℝ,E n)) (L ∘ G) x v v) / μ^2| ≤ η*g.inner x v v
+    rw [inducedMetric_linear_isometry L (smoothG.mdifferentiableAt (by simp))]
+    rw [show inducedMetric (I := 𝓘(ℝ,E n)) G x v v = _ from
+      inducedMetric_referenceGraph (hQ.mdifferentiableAt (by simp)) (hb.mdifferentiableAt (by simp)) δ v v]
+    rw [abs_div,abs_of_pos (sq_pos_of_pos hμ)]
+    apply (div_le_iff₀ (sq_pos_of_pos hμ)).mpr
+    rw [abs_le] at err ⊢
+    have paid := mul_le_mul_of_nonneg_left order (mul_nonneg hη.le (sq_nonneg μ))
+    constructor <;> linarith only [err.1,err.2,paid]
+  · have same : R ∘ (L ∘ G) = graphHeight k k ∘ G := funext fun x ↦ read (G x)
+    rw [same]
+    exact (heightMargins_referenceGraph Q margins hδ).1
+
+end FiniteEntrance
 
 /-- Choose the dimension before the manifold, metric, finite atlas and
 arbitrary sequence of later feedback orders. Both the critical readout

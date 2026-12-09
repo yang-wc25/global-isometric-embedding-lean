@@ -255,6 +255,36 @@ structure MixedFeedbackOperations (site : Site) (m d : ℕ) (K fee : Fin 4 → �
     Nonempty (MixedStageInput (Cut:=Cut) (q:=q) j dual basis site (inverse 2) (rates 2) (quarticFeedbackBase m d 2)
       d U V Z 2 cover)
 
+/-- A chosen sequence of the three mixed solves. Each later stage uses the
+actual field returned by the preceding one. -/
+structure MixedFeedbackHistory (site : Site) (m d : ℕ) (K fee : Fin 4 → ℝ≥0) where
+  primary : PrimaryFeedbackComponents site m (K 0) (fee 0)
+  cover : MixedPrimaryCover site primary.selected
+  inverse : Fin 3 → MixedInverseRates
+  rates : Fin 3 → MixedStageRates
+  paid : ∀ i : Fin 3,
+    let amounts := mixedChainPrices (q:=q) j dual basis site (inverse i) (rates i)
+      (quarticFeedbackBase m d i) d (i.val+2) cover.countRate
+    amounts.1 ≤ K i.succ ∧ amounts.2 ≤ fee i.succ
+  second : MixedStageInput (Cut:=Cut) (q:=q) j dual basis site (inverse 0) (rates 0)
+    (quarticFeedbackBase m d 0) d primary.selected primary.selected primary.selected 0 cover
+  third : MixedStageInput (Cut:=Cut) (q:=q) j dual basis site (inverse 1) (rates 1)
+    (quarticFeedbackBase m d 1) d primary.selected (second.output j dual basis) primary.selected 1 cover
+  fourth : MixedStageInput (Cut:=Cut) (q:=q) j dual basis site (inverse 2) (rates 2)
+    (quarticFeedbackBase m d 2) d primary.selected (second.output j dual basis) (third.output j dual basis) 2 cover
+
+def MixedFeedbackOperations.history {site : Site} {m d : ℕ} {K fee : Fin 4 → ℝ≥0}
+    (ops : MixedFeedbackOperations (Cut:=Cut) (q:=q) j dual basis site m d K fee) :
+    MixedFeedbackHistory (Cut:=Cut) (q:=q) j dual basis site m d K fee := by
+  have rows (i : Fin 3) := ops.native.lower (quarticFeedbackSourceOrder_le m d i)
+  let b := Classical.choice (ops.second (rows 0))
+  have vb := b.native j dual basis
+  let c := Classical.choice (ops.third b (rows 1) (vb.lower (quarticFeedback_earlier_order m d 0 1 (by decide))))
+  have zc := c.native j dual basis
+  let e := Classical.choice (ops.fourth b c (rows 2) (vb.lower (quarticFeedback_earlier_order m d 0 2 (by decide)))
+    (zc.lower (quarticFeedback_earlier_order m d 1 2 (by decide))))
+  exact ⟨ops.primary,ops.cover,ops.inverse,ops.rates,ops.paid,b,c,e⟩
+
 /-- Keep the witnesses of a single mixed stage on its chosen output. The
 individual prices in the native ledger are evaluated on that very mean
 and those very modes. Only their finite sums are charged here. -/
@@ -311,6 +341,34 @@ theorem componentSolve_of_mixed_stage {site : Site} {R : MixedInverseRates} {rat
 /-- Keep the individually selected lower-order fields and their component
 witnesses. This uses the stage constructor, including its mean and actual
 modes, before the aggregate four-field energy estimate forgets them. -/
+theorem MixedFeedbackHistory.component_fields {site : Site} {m d : ℕ} {K fee : Fin 4 → ℝ≥0}
+    (history : MixedFeedbackHistory (Cut:=Cut) (q:=q) j dual basis site m d K fee) :
+    let solve := fun (i : Fin 4) (H : Tensor) (out : Set (QuarticWeight n M)) ↦
+      QuarticComponentSolve site.chart site.obs i H site.reference m (Real.sqrt site.amplitude)
+        site.σ site.amplitude site.δ (K i) (fee i) out
+    ∃ B C D : Weight,
+      solve 0 0 {history.primary.selected.weight} ∧
+      solve 1 (quarticSecondForcing site.demand history.primary.selected.weight) {B.weight} ∧
+      solve 2 (quarticThirdForcing history.primary.selected.weight B.weight) {C.weight} ∧
+      solve 3 (quarticFourthForcing history.primary.selected.weight B.weight C.weight) {D.weight} := by
+  intro solve
+  let b := history.second
+  let c := history.third
+  let e := history.fourth
+  have bSource := b.uses_source j dual basis
+  have cSource := c.uses_source j dual basis
+  have bSolve := componentSolve_of_mixed_stage j dual basis b (fun impossible ↦ by omega) (fun impossible ↦ by omega)
+  have cSolve := componentSolve_of_mixed_stage j dual basis c (fun _ ↦ bSource) (fun impossible ↦ by omega)
+  have eSolve := componentSolve_of_mixed_stage j dual basis e (fun _ ↦ bSource) (fun _ ↦ cSource)
+  have width : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+  refine ⟨b.output j dual basis,c.output j dual basis,e.output j dual basis,history.primary.componentSolve,?_,?_,?_⟩
+  · exact quarticComponentSolve_retain_field bSolve (quarticFeedbackBase_ge m d 0) site.positive.le width
+      (history.paid 0).1 (history.paid 0).2 rfl
+  · exact quarticComponentSolve_retain_field cSolve (quarticFeedbackBase_ge m d 1) site.positive.le width
+      (history.paid 1).1 (history.paid 1).2 rfl
+  · exact quarticComponentSolve_retain_field eSolve (quarticFeedbackBase_ge m d 2) site.positive.le width
+      (history.paid 2).1 (history.paid 2).2 rfl
+
 theorem MixedFeedbackOperations.component_fields {site : Site} {m d : ℕ} {K fee : Fin 4 → ℝ≥0}
     (ops : MixedFeedbackOperations (Cut:=Cut) (q:=q) j dual basis site m d K fee) :
     let solve := fun (i : Fin 4) (H : Tensor) (out : Set (QuarticWeight n M)) ↦
@@ -320,49 +378,24 @@ theorem MixedFeedbackOperations.component_fields {site : Site} {m d : ℕ} {K fe
       solve 0 0 {ops.primary.selected.weight} ∧
       solve 1 (quarticSecondForcing site.demand ops.primary.selected.weight) {B.weight} ∧
       solve 2 (quarticThirdForcing ops.primary.selected.weight B.weight) {C.weight} ∧
-      solve 3 (quarticFourthForcing ops.primary.selected.weight B.weight C.weight) {D.weight} := by
-  classical
-  intro solve
-  let U := ops.primary.selected
-  have uRows (i : Fin 3) := ops.native.lower (quarticFeedbackSourceOrder_le m d i)
-  obtain ⟨b⟩ := ops.second (uRows 0)
-  let V := b.output j dual basis
-  have vb := b.native j dual basis
-  obtain ⟨c⟩ := ops.third b (uRows 1) (vb.lower (quarticFeedback_earlier_order m d 0 1 (by decide)))
-  let Z := c.output j dual basis
-  have zc := c.native j dual basis
-  obtain ⟨e⟩ := ops.fourth b c (uRows 2) (vb.lower (quarticFeedback_earlier_order m d 0 2 (by decide)))
-    (zc.lower (quarticFeedback_earlier_order m d 1 2 (by decide)))
-  let T := e.output j dual basis
-  have bSource := b.uses_source j dual basis
-  have cSource := c.uses_source j dual basis
-  have bSolve := componentSolve_of_mixed_stage j dual basis b (fun impossible ↦ by omega) (fun impossible ↦ by omega)
-  have cSolve := componentSolve_of_mixed_stage j dual basis c (fun _ ↦ bSource) (fun impossible ↦ by omega)
-  have eSolve := componentSolve_of_mixed_stage j dual basis e (fun _ ↦ bSource) (fun _ ↦ cSource)
-  have width : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
-  refine ⟨V,Z,T,ops.primary.componentSolve,?_,?_,?_⟩
-  · exact quarticComponentSolve_retain_field bSolve (quarticFeedbackBase_ge m d 0) site.positive.le width
-      (ops.paid 0).1 (ops.paid 0).2 rfl
-  · exact quarticComponentSolve_retain_field cSolve (quarticFeedbackBase_ge m d 1) site.positive.le width
-      (ops.paid 1).1 (ops.paid 1).2 rfl
-  · exact quarticComponentSolve_retain_field eSolve (quarticFeedbackBase_ge m d 2) site.positive.le width
-      (ops.paid 2).1 (ops.paid 2).2 rfl
+      solve 3 (quarticFourthForcing ops.primary.selected.weight B.weight C.weight) {D.weight} :=
+  (ops.history j dual basis).component_fields j dual basis
 
 /-- The same normalized chart family and smoothed pair now instantiate
 the actual recorded component predicate. There is no choice of any new
 position, reference, slope, demand, width or displacement at this step. -/
-theorem reached_quartic_components_of_mixed_stages
+theorem reached_quartic_components_of_history
     (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
     (r : ℕ) (depth : ℕ) (sampling : PhysicalFeedbackParameters n r) (p : State)
     (K fee : Fin 4 → ℝ≥0) (windows : FeedbackMaterialWindows A κ)
-    (ops : MixedFeedbackOperations (Cut:=Cut) (q:=q) j dual basis
+    (history : MixedFeedbackHistory (Cut:=Cut) (q:=q) j dual basis
       (reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows)
       (B.block (r+1)).grade depth K fee) :
     ∃ selected, PhysicalQuarticComponentSolves A c s hs B.block g Fstar ((s : ℝ)*μ) r sampling.β p K fee selected := by
   let site := reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows
-  obtain ⟨V,Z,T,primary,second,third,fourth⟩ := ops.component_fields j dual basis
-  let U := ops.primary.selected
+  obtain ⟨V,Z,T,primary,second,third,fourth⟩ := history.component_fields j dual basis
+  let U := history.primary.selected
   let selected : QuarticWeightSelections (QuarticWeight n M) := ⟨{U.weight},fun _ ↦ {V.weight},fun _ _ ↦ {Z.weight}⟩
   refine ⟨selected,primary,?_,?_,?_⟩
   · intro P hp _
@@ -381,6 +414,18 @@ theorem reached_quartic_components_of_mixed_stages
     subst P Q R
     exact quarticComponentSolve_retain_field fourth le_rfl p.positive.le
       (Real.rpow_nonneg p.positive.le _) le_rfl le_rfl (Set.mem_univ _)
+
+theorem reached_quartic_components_of_mixed_stages
+    (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+    (r : ℕ) (depth : ℕ) (sampling : PhysicalFeedbackParameters n r) (p : State)
+    (K fee : Fin 4 → ℝ≥0) (windows : FeedbackMaterialWindows A κ)
+    (ops : MixedFeedbackOperations (Cut:=Cut) (q:=q) j dual basis
+      (reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r sampling p windows)
+      (B.block (r+1)).grade depth K fee) :
+    ∃ selected, PhysicalQuarticComponentSolves A c s hs B.block g Fstar ((s : ℝ)*μ) r sampling.β p K fee selected :=
+  reached_quartic_components_of_history j dual basis A B c s hs g Fstar smooth μ hμ hμ₁
+    r depth sampling p K fee windows (ops.history j dual basis)
 
 variable [CompactSpace M]
 
@@ -427,6 +472,45 @@ theorem finiteFeedbackQuarticProvider_of_mixed_stages
   obtain ⟨windows,⟨ops⟩⟩ := supply r p reached std entry low source
     (quarticFeedbackPassRows_of_source hs source) rows hessian
   exact reached_quartic_components_of_mixed_stages j dual basis A B c s hs g Fstar smooth μ hμ hμ₁ r (depth r)
+    (sampling r) p (K r) (fee r) windows ops
+
+/-- Each reached state may choose its windows, then a single chain of
+priced mixed stages on those windows. -/
+def ReachedMixedFeedbackHistory (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
+    (depth : ℕ → ℕ) (g : MetricData) (Fstar : M → Y) (smooth : ContMDiff IM IY ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+    (K fee : ℕ → Fin 4 → ℝ≥0) (analytic : ℕ → ℝ) (sampling : (r : ℕ) → PhysicalFeedbackParameters n r)
+    (ρ : ℝ) (hρ : 0 < ρ) (h : ℝ) (hp : 0 < h) (hsmall : h < 1) (L α rowPrice : ℝ) : Prop :=
+  let κβ := fun r ↦ (sampling r).β
+  let σ := (s : ℝ)*μ
+  let cap := finiteExitCap A B analytic ρ hρ
+  let D := finiteExitSystem A c s hs B.block g Fstar σ κβ cap ρ
+  let record := ExecutedQuarticWeights A c s hs B.block g Fstar σ K fee κβ
+  ∀ r p, D.Reached record (PhysicalIterationState.first h hp hsmall) r p →
+    D.standard r p → p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+    PhysicalCorrectionOrderAt A c s B.block g Fstar μ L α ρ r (allQuarticOrders B depth r) p →
+    QuarticFeedbackPassRows A B depth c s hs g Fstar μ ρ r p →
+    IncomingReferenceRows A B.block c s Fstar (fun _ _ ↦ rowPrice) (fun _ _ ↦ rowPrice) r p →
+    FirstBlockFeedbackHessianAt A B (allQuarticOrders B depth) c s Fstar r p →
+    ∃ windows : FeedbackMaterialWindows A κ,
+      Nonempty (MixedFeedbackHistory (Cut:=Cut) (q:=q) j dual basis
+        (reachedMixedPhysicalSite A B c s hs g Fstar smooth μ hμ hμ₁ r (sampling r) p windows)
+        (B.block (r+1)).grade (depth r) (K r) (fee r))
+
+theorem finiteFeedbackQuarticProvider_of_histories
+    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {g : MetricData} {Fstar : M → Y} {smooth : ContMDiff IM IY ∞ Fstar}
+    {μ : ℝ} {hμ : 0 < μ} {hμ₁ : μ ≤ 1} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {K fee : ℕ → Fin 4 → ℝ≥0} {analytic : ℕ → ℝ} {sampling : (r : ℕ) → PhysicalFeedbackParameters n r}
+    {ρ : ℝ} {hρ : 0 < ρ} {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
+    (supply : ReachedMixedFeedbackHistory (κ:=κ) (Cut:=Cut) (q:=q) j dual basis A B depth g Fstar smooth
+      μ hμ hμ₁ c s hs K fee analytic sampling ρ hρ h hp hsmall L α rowPrice) :
+    FiniteFeedbackQuarticProvider A B (allQuarticOrders B depth) g Fstar μ c s hs K fee analytic
+      (fun r ↦ (sampling r).β) ρ hρ h hp hsmall L α rowPrice := by
+  intro r p reached std entry low source rows hessian
+  obtain ⟨windows,⟨ops⟩⟩ := supply r p reached std entry low source
+    (quarticFeedbackPassRows_of_source hs source) rows hessian
+  exact reached_quartic_components_of_history j dual basis A B c s hs g Fstar smooth μ hμ hμ₁ r (depth r)
     (sampling r) p (K r) (fee r) windows ops
 
 /-- Execute on the tail already chosen by the installed waveform. The

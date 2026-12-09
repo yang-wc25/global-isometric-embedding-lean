@@ -516,18 +516,18 @@ private theorem correction_bound_from_unit_vectors {X : Type*}
 
 /-- A finite list of phases and supporting coordinate balls, chosen for the
 metric, corrects every nearby smooth symmetric tensor on each later immersion. -/
-theorem exists_fixed_metric_correction_scheme
-    {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+theorem exists_fixed_metric_correction_scheme_of_dimension
+    {n targetDim : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
-    (hn : 3 ≤ n) (g : Draft.Metric n M) :
+    (hdim : n + 2 ≤ targetDim) (g : Draft.Metric n M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧
       ∀ H : Phase1.CovariantTwoTensorField n M, Phase1.IsSmoothSymmetricTensor H →
         (∀ x v, |H x v v - g.inner x v v| ≤ ρ * g.inner x v v) →
-        ∀ P : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ P →
-          (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) P x)) →
+        ∀ P : M → E targetDim, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E targetDim) ∞ P →
+          (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E targetDim) P x)) →
           ∀ σ : ℝ, 0 ≤ σ → ∀ ε : ℝ, 0 < ε →
-          ∃ Q : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ Q ∧
-            (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) Q x)) ∧
+          ∃ Q : M → E targetDim, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E targetDim) ∞ Q ∧
+            (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E targetDim) Q x)) ∧
             (∀ x, ‖Q x-P x‖ ≤ ε) ∧
             (∀ x v, |inducedMetric (I := 𝓘(ℝ,E n)) Q x v v -
               inducedMetric (I := 𝓘(ℝ,E n)) P x v v - σ^2 * H x v v| ≤
@@ -564,7 +564,7 @@ theorem exists_fixed_metric_correction_scheme
   have hφ (j : Fin m) : ContMDiffOn 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (φ j) (V (c j)) :=
     (hchart j).2.2.mono Set.inter_subset_left
   obtain ⟨Q,hQ,hQi,hpos,hdQ,hmQ⟩ := exists_fixed_family_metric_correction g
-    (show n + 2 ≤ 2*n-1 by omega) (fun j : Fin m ↦ e (c j))
+    hdim (fun j : Fin m ↦ e (c j))
     (fun j ↦ IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ,E n)) (n := ∞) (c j))
     (fun j ↦ e (c j) (c j)) (fun j ↦ r (c j)/2) (fun j ↦ r (c j))
     (fun j ↦ ⟨half_pos (hr _), half_lt_self (hr _), hball _⟩)
@@ -636,6 +636,27 @@ theorem exists_fixed_metric_correction_scheme
       exact pow_le_pow_left₀ (norm_nonneg _) (hcost x w hw) _
     rw [hg]
     exact correction_bound_from_unit_vectors (fun w ↦ B w w) _ hsc hunit v
+
+/-- Specialize the correction to the horizontal reference space. -/
+theorem exists_fixed_metric_correction_scheme
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    (hn : 3 ≤ n) (g : Draft.Metric n M) :
+    ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧
+      ∀ H : Phase1.CovariantTwoTensorField n M, Phase1.IsSmoothSymmetricTensor H →
+        (∀ x v, |H x v v - g.inner x v v| ≤ ρ * g.inner x v v) →
+        ∀ P : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ P →
+          (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) P x)) →
+          ∀ σ : ℝ, 0 ≤ σ → ∀ ε : ℝ, 0 < ε →
+          ∃ Q : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ Q ∧
+            (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) Q x)) ∧
+            (∀ x, ‖Q x-P x‖ ≤ ε) ∧
+            (∀ x v, |inducedMetric (I := 𝓘(ℝ,E n)) Q x v v -
+              inducedMetric (I := 𝓘(ℝ,E n)) P x v v - σ^2 * H x v v| ≤
+              ε * g.inner x v v) ∧
+            ∀ x v, inducedMetric (I := 𝓘(ℝ,E n)) (Q-P) x v v ≤
+              (C*σ+ε)^2 * g.inner x v v :=
+  exists_fixed_metric_correction_scheme_of_dimension (by omega : n + 2 ≤ 2*n-1) g
 
 
 open CriticalEmbedding.Phase1
