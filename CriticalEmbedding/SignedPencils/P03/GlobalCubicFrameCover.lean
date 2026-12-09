@@ -256,6 +256,7 @@ private theorem rightBasis_span (D : Submodule ℝ X) (b : Basis (Fin 96) ℝ D)
   change span ℝ (range (D.subtype ∘ b)) = D
   rw [Set.range_comp,← Submodule.map_span,b.span_eq,Submodule.map_top,Submodule.range_subtype]
 
+include pick in
 private theorem local_original_frame_charts
     (hn : finrank ℝ X = n) (hW : finrank ℝ W = n+(n-1)) (hslots : 4*96+k=n)
     (hlarge : 100000 ≤ n) (hP : finrank ℝ P ≤ n/20)
@@ -317,6 +318,7 @@ private theorem local_original_frame_charts
       (by simpa only [hu] using hσ) (by simpa only [hu] using hbad)
     exact ⟨i,t,ht,hp,by simpa only [hu] using hd⟩
 
+include pick in
 /-- All original ordered right frames in this fixed affine direction
 chart are covered at once. The countable centers are chosen before
 taking the rotation fiber, so a single almost-everywhere set applies
