@@ -54,6 +54,40 @@ private abbrev forcingMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSp
 
 attribute [local instance 2300] forcingMapOpNorm forcingMapTopology
 
+private abbrev forcingDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2400] forcingDualSeminorm
+
+private abbrev forcingFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev forcingFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] forcingFormNorm forcingFormSeminorm
+
+private abbrev forcingFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] forcingFormSpace
+
+private abbrev forcingStressReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2400] forcingStressReaderNorm
+
+private abbrev forcingGramTargetTopology (n : ℕ) :
+    TopologicalSpace ((E n →L[ℝ] E (criticalDim n)) →L[ℝ] ChartForm (E n)) :=
+  forcingMapTopology (E n →L[ℝ] E (criticalDim n)) (ChartForm (E n))
+
+attribute [local instance 2400] forcingGramTargetTopology
+
 /-- Smoothness on the buffer and a weighted finite price on its sampling set. -/
 structure ForcingJet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (N : ℕ) (ell : Pos) (U Z : Set X) (f : X → V) (C : ℝ) : Prop where
@@ -151,14 +185,20 @@ theorem product (ho : IsOpen U) (hz : Z ⊆ U) {s : X → ℝ} (a : ForcingJet N
 
 end ForcingJet
 
-private def forcingGramReader : Op →L[ℝ] Op →L[ℝ] Form :=
-  (LinearMap.mk₂ ℝ (fun (A B : Op) ↦ (innerSL ℝ (E := Y)).bilinearComp A B)
+private def forcingGramReader {n : ℕ} :
+    (E n →L[ℝ] E (criticalDim n)) →L[ℝ] (E n →L[ℝ] E (criticalDim n)) →L[ℝ] ChartForm (E n) :=
+  (LinearMap.mk₂ ℝ (fun (A B : E n →L[ℝ] E (criticalDim n)) ↦
+    (innerSL ℝ (E := E (criticalDim n))).bilinearComp A B)
     (by intro A B D; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,inner_add_left])
     (by intro r A B; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,real_inner_smul_left])
     (by intro A B D; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,inner_add_right])
     (by intro r A B; ext u v; simp [ContinuousLinearMap.bilinearComp_apply,real_inner_smul_right])).toContinuousBilinearMap
 
-private theorem forcingGramReader_norm : ‖forcingGramReader (n := n)‖ ≤ 1 := by
+private theorem forcingGramReader_apply (A B : Op) (u v : X) :
+    forcingGramReader A B u v = inner ℝ (A u) (B v) := rfl
+
+private theorem forcingGramReader_norm :
+    @Norm.norm _ (forcingMapOpNorm Op (Op →L[ℝ] Form)) (forcingGramReader (n := n)) ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
   intro A
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
@@ -258,13 +298,37 @@ theorem integerGramBinary_jet {A B : QuarticWeight n M} {pa : WeightCarrierTable
   have collect (F : I → I → X → Form) (h : ∀ i j, ForcingJet N ell U Z (F i j) (sumFee i j)) :
       ForcingJet N ell U Z (fun y ↦ ∑ i, ∑ j, F i j y) cost :=
     ForcingJet.sum ho hz Finset.univ _ _ (fun i _ ↦ ForcingJet.sum ho hz Finset.univ _ _ (fun j _ ↦ h i j))
+  let gram (A B : Op) : Form := (innerSL ℝ (E := Y)).bilinearComp A B
+  have gram_eq (A B : Op) : gram A B = forcingGramReader A B := by
+    apply ContinuousLinearMap.ext
+    intro u
+    apply ContinuousLinearMap.ext
+    intro v
+    change inner ℝ (A u) (B v) = _
+    exact (forcingGramReader_apply A B u v).symm
   constructor
   · apply ForcingJet.congr ho hz (collect cosRow (fun i j ↦ (rows i j).1))
     intro x _
-    simp only [H,integerGramBinary,Prod.fst_sum] <;> rfl
+    ext u v
+    simp only [H,integerGramBinary,Prod.fst_sum,ContinuousLinearMap.sum_apply]
+    refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+    change ((if label i - label j = m then
+      (1/2 : ℝ) • (gram (L i x).1 (R j x).1 + gram (L i x).2 (R j x).2) else 0) +
+      (if label i + label j = m then
+      (1/2 : ℝ) • (gram (L i x).1 (R j x).1 - gram (L i x).2 (R j x).2) else 0)) u v = cosRow i j x u v
+    by_cases hd : label i - label j = m <;> by_cases hs : label i + label j = m <;>
+      simp only [cosRow,half,xR,yI,times,Pi.add_apply,Pi.sub_apply,gram_eq,hd,hs,if_true,if_false]
   · apply ForcingJet.congr ho hz (collect sinRow (fun i j ↦ (rows i j).2))
     intro x _
-    simp only [H,integerGramBinary,Prod.snd_sum] <;> rfl
+    ext u v
+    simp only [H,integerGramBinary,Prod.snd_sum,ContinuousLinearMap.sum_apply]
+    refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+    change ((if label i - label j = m then
+      (1/2 : ℝ) • (gram (L i x).2 (R j x).1 - gram (L i x).1 (R j x).2) else 0) +
+      (if label i + label j = m then
+      (1/2 : ℝ) • (gram (L i x).2 (R j x).1 + gram (L i x).1 (R j x).2) else 0)) u v = sinRow i j x u v
+    by_cases hd : label i - label j = m <;> by_cases hs : label i + label j = m <;>
+      simp only [sinRow,half,yR,xI,times,Pi.add_apply,Pi.sub_apply,gram_eq,hd,hs,if_true,if_false]
 
 /-- Price the actual lower weights selected by the quartic expansion:
 one ordered Gram at weight two, both orderings at weight three and
@@ -364,7 +428,7 @@ theorem quarticFoldedSourceRows_input
     (off : ∀ y ∈ Ω, y ∉ K → mask y = 0) :
     let R := (ob : M → X) ∘ (e.symm : X → M)
     let Q := quarticSourcePrice ka kb kc N a b c
-    let seed := (2:ℝ)^N*P*(‖integerFeedbackStressRead j‖*
+    let seed := (2:ℝ)^N*P*(@Norm.norm _ (forcingStressReaderNorm (E n) S) (integerFeedbackStressRead j)*
       (forcingTransitionPrice T N*(Q m stage+Q (-m) stage)))
     ContDiffOn ℝ ∞ R Ω → MapsTo R Ω U →
     (∀ z ∈ Z, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ T^k) →
@@ -468,7 +532,8 @@ private theorem forcingEnvelope_derivative (P Q : X → Y) (c : Fin (criticalDim
   exact ⟨h.differentiableAt,fun u ↦ congrArg (fun L : X →L[ℝ] ℂ ↦ L u) h.fderiv⟩
 
 private theorem forcingRankOne_norm :
-    ‖(ContinuousLinearMap.smulRightL ℝ X Y : StrongDual ℝ X →L[ℝ] Y →L[ℝ] Op)‖ ≤ 1 := by
+    @Norm.norm _ (forcingMapOpNorm (StrongDual ℝ X) (Y →L[ℝ] Op))
+      (ContinuousLinearMap.smulRightL ℝ X Y) ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
   intro A
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
@@ -1212,7 +1277,15 @@ theorem quarticFourth_zero_mode_jet {A B C : QuarticWeight n M} {pa : WeightCarr
     | inr j => rfl
   have fee : quarticSourcePrice ka kb kc' N a b (Option.elim' 0 c) 0 2 =
       quarticSourcePrice ka kb kc N a b (Option.elim' 0 c) 0 2 := by
-    simp only [quarticSourcePrice,integerGramSourcePrice,ac,ca]
+    let c₀ : Option (Fin C.count) → ℝ := Option.elim' 0 c
+    let priceAC (labels : (Option (Fin A.count) ⊕ Option (Fin C.count)) → Label) :=
+      forcingResonancePrice N labels (Sum.elim a (fun _ ↦ 0)) (Sum.elim (fun _ ↦ 0) c₀) 0
+    let priceCA (labels : (Option (Fin C.count) ⊕ Option (Fin A.count)) → Label) :=
+      forcingResonancePrice N labels (Sum.elim c₀ (fun _ ↦ 0)) (Sum.elim (fun _ ↦ 0) a) 0
+    let priceBB := integerGramSourcePrice kb kb N b b 0
+    dsimp only [quarticSourcePrice,integerGramSourcePrice]
+    have same := congrArg₂ (fun x y : ℝ ↦ x + y + priceBB) (congrArg priceAC ac) (congrArg priceCA ca)
+    convert same using 1 <;> rfl'
   rw [← fee]
   apply ForcingJet.congr ho hz
     (quarticIntegerBinary_jet ka kb kc' ob N ell U Z ho hz a b (Option.elim' 0 c) 0 2
