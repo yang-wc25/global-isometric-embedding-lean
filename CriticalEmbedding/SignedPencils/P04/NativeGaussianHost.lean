@@ -22,8 +22,9 @@ variable {Y P Z : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 /-- Compute the coordinate of a moving ordinary mark with the native
 inverse itself. Fiberwise uniqueness identifies its image, and
 differentiating the native inverse relation gives a left inverse.
-All three assertions hold for the same mark throughout a neighborhood. -/
-theorem native_coordinates_of_ordinary_path (θ : Y → P) (y₀ : Y) (κ : Y → P → ℕ)
+Completeness of the coordinate space allows the inverse power series to
+be recentered at nearby marks. -/
+theorem native_coordinates_of_ordinary_path [CompleteSpace Z] (θ : Y → P) (y₀ : Y) (κ : Y → P → ℕ)
     (ψ : Y × Z → P) (Ψ : P → Z) (z₀ : Z) (U : Set Y) (W : Set Z) (X : Set P)
     (hU : IsOpen U) (hyU : y₀ ∈ U) (hW : IsOpen W) (hzW : z₀ ∈ W)
     (hX : IsOpen X) (hθX : θ y₀ ∈ X) (hψ : ContDiffOn ℝ ∞ ψ (U ×ˢ W))
@@ -36,7 +37,10 @@ theorem native_coordinates_of_ordinary_path (θ : Y → P) (y₀ : Y) (κ : Y �
       ContDiffAt ℝ ∞ loc y ∧ (fderiv ℝ Ψ (θ y)).comp (fderiv ℝ (fun z => ψ (y,z)) (loc y)) =
         ContinuousLinearMap.id ℝ Z := by
   let loc := Ψ ∘ θ
-  have hloc : loc y₀ = z₀ := hcenter ▸ (hchart y₀ hyU z₀ hzW).2.1
+  have hloc : loc y₀ = z₀ := by
+    change Ψ (θ y₀) = z₀
+    rw [← hcenter]
+    exact (hchart y₀ hyU z₀ hzW).2.1
   have ht := hpath.self_of_nhds.1.continuousAt
   have hcont : ContinuousAt loc y₀ := hinv.continuousAt.comp ht
   have hw := hcont.eventually (hloc.symm ▸ hW.mem_nhds hzW)
@@ -44,10 +48,13 @@ theorem native_coordinates_of_ordinary_path (θ : Y → P) (y₀ : Y) (κ : Y �
   filter_upwards [hpath,hU.mem_nhds hyU,hw,ht.eventually (hX.mem_nhds hθX),
     ht.tendsto.eventually hinv.eventually_analyticAt] with y hp hy hz hx hΨ
   have he : ψ (y,loc y) = θ y := ((hchart y hy (loc y) hz).2.2 (θ y) hx).mp ⟨hp.2,rfl⟩
-  have hslice : ContDiffAt ℝ ∞ (fun z => ψ (y,z)) (loc y) :=
-    (hψ.contDiffAt ((hU.prod hW).mem_nhds ⟨hy,hz⟩)).comp (loc y) (contDiffAt_const.prodMk contDiffAt_id)
-  have hge : Ψ ∘ (fun z => ψ (y,z)) =ᶠ[𝓝 (loc y)] id :=
-    (hW.mem_nhds hz).mono fun z hzw => (hchart y hy z hzw).2.1
+  have hslice : ContDiffAt ℝ ∞ (fun z => ψ (y,z)) (loc y) := by
+    have atPair : ContDiffAt ℝ ∞ ψ (y,loc y) :=
+      hψ.contDiffAt ((hU.prod hW).mem_nhds (show (y,loc y) ∈ U ×ˢ W from ⟨hy,hz⟩))
+    exact atPair.comp (loc y) (contDiffAt_const.prodMk contDiffAt_id)
+  have hge : Ψ ∘ (fun z => ψ (y,z)) =ᶠ[𝓝 (loc y)] id := by
+    filter_upwards [hW.mem_nhds hz] with z hzw
+    exact (hchart y hy z hzw).2.1
   have hΨ' : DifferentiableAt ℝ Ψ (ψ (y,loc y)) := he.symm ▸ hΨ.differentiableAt
   have hD := hΨ'.hasFDerivAt.comp (loc y) (hslice.differentiableAt (by simp)).hasFDerivAt
   refine ⟨hy,hz,he,hΨ.contDiffAt.comp y hp.1,?_⟩
