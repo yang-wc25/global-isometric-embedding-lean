@@ -13,6 +13,8 @@ integer vectors on the full basic register as their material potentials. -/
 
 noncomputable section
 
+set_option backward.isDefEq.respectTransparency false
+
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
@@ -26,6 +28,10 @@ open Stress NativeStress AngularPolynomial
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+
+/-- Concatenate the two actual old batches in order. -/
+def sprayLabel (n : ℕ) : Fin (4*n) ≃ OldLine n :=
+  (finCongr (Nat.add_mul 2 2 n)).trans finSumFinEquiv.symm
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -80,10 +86,6 @@ local notation "axis" => fundedTorusAxis n
 local notation "recv" => fundedReceiver «D».name
 local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 local notation "Detector" => restoredMasterCode z «D».name recv (rowCode code)
-
-/-- Concatenate the two actual old batches in order. -/
-def sprayLabel (n : ℕ) : Fin (4*n) ≃ OldLine n :=
-  (finCongr (show 4*n=2*n+2*n by omega)).trans finSumFinEquiv.symm
 
 /-- The pulse is the distinguished final original held row. The
 bijection changes only its name in the TB01 index set. -/
@@ -208,9 +210,12 @@ theorem sprayHarmonic_value (ord : lo≤hi) (v : UnitMark) (a : Fin 2) (l : Fin 
         sprayMode «D» raw v (Brow a l 0+Brow a l 1) Q) := by
   have scalar (j : Fin 2) : Slow (Brow a l j)=publicScalar axis z raw a l j :=
     funext (sprayMaster_scalar «D» raw z a l j)
-  simp only [originalPublicHarmonic,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
-    smul_eq_mul,sprayMark,Prod.fst,sprayMode,char_add,slow_add «D» raw,sprayMaster_angle,scalar,square_eq]
-  ring
+  let phase (i : Fin 2) := publicAngle axis z.elementary a l i v.2
+  let potential (i : Fin 2) := publicScalar axis z raw a l i
+  let square (φ : M → ℝ) := NativeStress.originalSquare (I := IM) v.1.1 (mvfderiv IM φ v.1.1) Q
+  change -(phase 0).cos * square (potential 0) + -(phase 1).cos * square (potential 1) +
+    -(phase 0 + phase 1).cos * square (potential 0 + potential 1) = _
+  simp only [phase,potential,square,sprayMode,char_add,slow_add «D» raw,sprayMaster_angle,scalar,square_eq] <;> ring
 
 /-- The actual measuring potential is the scalar solved at ε. Its
 diagonal and detector are indexed through the original inventory. -/
@@ -223,18 +228,33 @@ theorem sprayHeld_natural (ord : lo≤hi) (v : UnitMark) (Q : Old v.1.1) (i : He
         (sprayMode «D» raw v (Brow (recv j) l 0) Q+sprayMode «D» raw v (Brow (recv j) l 1) Q+
          sprayMode «D» raw v (Brow (recv j) l 0+Brow (recv j) l 1) Q) := by
   intro j A D₀
-  change (Hold (sprayMark ord v)) Q j=_
-  simp only [originalIntegerHeld,NativeStress.originalHeld,ContinuousLinearMap.pi_apply,ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,smul_eq_mul,paidPulse,sprayHarmonic_value,
-    square_eq,mul_neg,Finset.sum_neg_distrib,←sub_eq_add_neg]
-  <;> rfl
+  let harmonic (l : Fin (count n)) : Old v.1.1 →L[ℝ] ℝ :=
+    originalPublicHarmonic (I := IM) (Prod.fst : Marks → M)
+      (fun a l i (k : Marks) => publicAngle axis z.elementary a l i k.2.1)
+      (publicScalar axis z raw) (ε,sprayMark ord v) (recv j) l
+  let weighted (l : Fin (count n)) := C.mulVec (Detector j) l • harmonic l
+  let modes (l : Fin (count n)) := sprayMode «D» raw v (Brow (recv j) l 0) Q +
+    sprayMode «D» raw v (Brow (recv j) l 1) Q +
+    sprayMode «D» raw v (Brow (recv j) l 0+Brow (recv j) l 1) Q
+  have harmonic_value (l : Fin (count n)) : harmonic l Q = -modes l :=
+    sprayHarmonic_value («D» := «D») (raw := raw) (z := z) (ε := ε) ord v (recv j) l Q
+  have eval_sum : (∑ l,weighted l) Q = ∑ l,weighted l Q := by
+    exact map_sum (ContinuousLinearMap.apply ℝ ℝ Q) weighted Finset.univ
+  let measure := NativeStress.originalSquare (I := IM) v.1.1 (mvfderiv IM (fun x => Sol x j) v.1.1) Q
+  change D₀ * measure + (δ*A) * ((∑ l,weighted l) Q) = _
+  rw [eval_sum]
+  change D₀ * measure + (δ*A) * (∑ l,C.mulVec (Detector j) l * harmonic l Q) = _
+  simp only [measure,square_eq,harmonic_value,mul_neg,Finset.sum_neg_distrib,modes] <;> ring
 
 theorem sprayRow_natural (v : UnitMark) (Q : Old v.1.1) (i : Label) :
     Row v i Q=installedOptionalMask «D» sf ds (sprayLabel n i) v.1.1 *
       sourceSquare v.1.1 (Slow (z.oldRows (sprayLabel n i))) Q := by
   have scalar : installedOptionalScalar «D» raw z (sprayLabel n i)=Slow (z.oldRows (sprayLabel n i)) :=
     funext (oldScalar_eq_integer_read axis z raw _)
-  simp only [sprayRow,originalMaskedOptional,ContinuousLinearMap.smul_apply,smul_eq_mul,scalar,square_eq]
+  change installedOptionalMask «D» sf ds (sprayLabel n i) v.1.1 *
+    NativeStress.originalSquare (I := IM) v.1.1
+      (mvfderiv IM (installedOptionalScalar «D» raw z (sprayLabel n i)) v.1.1) Q = _
+  rw [scalar,square_eq]
 
 #print axioms sprayHeld_ker
 #print axioms sprayHarmonic_value
