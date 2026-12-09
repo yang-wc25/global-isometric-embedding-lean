@@ -4960,6 +4960,117 @@ theorem SpatialGaussianFamily.fixedWidth_chartMean_eqOn_cutSlots
   exact ⟨fun θ ↦ ⟨angle θ, fun j _ hy ↦ (angle θ).iteratedFDerivWithin (𝕜 := ℝ) j hy⟩,
     mean, fun j _ hy ↦ mean.iteratedFDerivWithin (𝕜 := ℝ) j hy⟩
 
+private theorem centerIntegral_eqOn_of_source_sign
+    {n k : ℕ} {ι M I P : Type*} {S : Type}
+    [Fintype ι] [Fintype I] [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [MeasurableSpace P] [BorelSpace P]
+    {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}
+    {σ : ℝ} {F : M → E (criticalDim n)} {D : NormalMeanChart S k F (site.chart i) σ}
+    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (a : I) (t : MeanIntensityField A) (d : {v : ℝ // 0 < v}) (O : Set (E n)) :
+    let L := G.mother pol a
+    let τ := fun x : E n ↦ L.siteIntensity t x * L.centerJacobian x
+    let intensity := fun (x : E n) (θ : ↥Kθ) ↦ τ x * L.scalar (d : ℝ) x 0 θ
+    let family := fun x : E n ↦ ((G.plan a).family (d : ℝ) x).reweight (intensity x)
+    let ν : Measure (E n) := ENNReal.ofReal (((d : ℝ)^n)⁻¹) • volume
+    let read : StrongDual ℝ S →L[ℝ] ChartForm (E n) :=
+      (normalMeanStressReader D.stress).comp L.transport.toContinuousLinearMap
+    (∀ z ∈ O, ∀ᵐ x ∂ν, ∀ᵐ θ ∂(L.siteLaw x), 0 ≤ intensity x θ ∨
+      L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ) = 0) →
+      EqOn
+      (fun z : E n ↦ ∫ x : E n, ∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z
+        ∂(L.siteLaw x) ∂ν)
+      (fun z : E n ↦ read (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ)
+        ∂L.nativeMeasure)) O := by
+  classical
+  intro L τ intensity family ν read positive
+  have injective : Function.Injective read := by
+    intro p q same
+    apply L.transport.injective
+    apply D.nativeSlotMap_injective
+    funext j
+    exact congrArg (fun B : ChartForm (E n) ↦
+      B (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) same
+  obtain ⟨_, _, anti⟩ := read.toLinearMap.injective_iff_antilipschitz.mp injective
+  let H := fun p : E n × E n ↦ τ p.1 •
+    ∫ θ : ↥Kθ, L.physicalKernel p.1 p.2 θ (d : ℝ) ∂(L.siteLaw p.1)
+  have node (z x : E n) (θ : ↥Kθ) (allowed : 0 ≤ intensity x θ ∨
+      L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ) = 0) :
+      (family x).chartMean (site.chart i) θ z =
+        read (τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ)) := by
+    let offset := siteOffset (d : ℝ) z x
+    let B := (G.plan a).family (d : ℝ) x
+    by_cases neg : intensity x θ < 0
+    · rw [allowed.resolve_left (not_le_of_gt neg),smul_zero,map_zero]
+      calc
+        _ = (B.reweight (fun _ : ↥Kθ ↦ 0)).chartMean (site.chart i) θ z := by
+          simp only [family,B,GlobalSamplingPrimary.chartMean,GlobalSamplingPrimary.reweight,
+            Real.sqrt_eq_zero_of_nonpos neg.le,Real.sqrt_zero]
+        _ = 0 := by rw [B.chartMean_reweight _ (fun _ ↦ le_rfl),zero_smul]
+    have hθ : 0 ≤ intensity x θ := le_of_not_gt neg
+    let T := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)
+    have observed : L.observation (d : ℝ) x offset = z := by
+      change x + (d : ℝ) • ((d : ℝ)⁻¹ • (z - x)) = z
+      rw [smul_smul, mul_inv_cancel₀ d.property.ne', one_smul]
+      abel
+    have actual : B.chartMean (site.chart i) θ z =
+        normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
+      ext u v
+      exact (D.readGlobalMeanTensor_slot T z u v).symm
+    have kernel : read (L.physicalKernel x offset θ (d : ℝ)) =
+        L.scalar (d : ℝ) x 0 θ •
+          normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
+      change normalMeanStressReader D.stress (L.transport (L.transport.symm
+        (L.scalar (d : ℝ) x offset θ •
+          D.readGlobalMeanTensor T (L.observation (d : ℝ) x offset)))) = _
+      rw [L.transport.apply_symm_apply, observed, map_smul]
+    calc
+      _ = (B.reweight (fun _ : ↥Kθ ↦ intensity x θ)).chartMean (site.chart i) θ z := rfl
+      _ = intensity x θ • B.chartMean (site.chart i) θ z :=
+        B.chartMean_reweight (fun _ : ↥Kθ ↦ intensity x θ) (fun _ ↦ hθ) (site.chart i) θ z
+      _ = intensity x θ • normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
+        rw [actual]
+      _ = read (τ x • L.physicalKernel x offset θ (d : ℝ)) := by
+        rw [read.map_smul, kernel, smul_smul]
+  have angular (z x : E n) (hx : ∀ᵐ θ ∂(L.siteLaw x), 0 ≤ intensity x θ ∨
+      L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ) = 0) :
+      (∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z ∂(L.siteLaw x)) =
+        read (H (x, siteOffset (d : ℝ) z x)) := by
+    calc
+      _ = ∫ θ : ↥Kθ, read (τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ
+          (d : ℝ)) ∂(L.siteLaw x) := integral_congr_ae (hx.mono fun θ hθ ↦ node z x θ hθ)
+      _ = read (∫ θ : ↥Kθ, τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ
+          (d : ℝ) ∂(L.siteLaw x)) := read.integral_comp_comm' anti _
+      _ = read (H (x, siteOffset (d : ℝ) z x)) :=
+        congrArg read (integral_smul (τ x) (fun θ : ↥Kθ ↦
+          L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ)))
+  intro z hz
+  have native : (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ)
+      ∂L.nativeMeasure) = ∫ y : E n, shiftedBanachSource H (d : ℝ) z y := by
+    change (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ) ∂volume) = _
+    apply integral_congr_ae
+    filter_upwards with y
+    have moved : (L.atNativeCenter z).shiftedCenter y (d : ℝ) = z - (d : ℝ) • y := by
+      change z + (d : ℝ) • (-y) = z - (d : ℝ) • y
+      rw [smul_neg, sub_eq_add_neg]
+    simp only [MaterialPrimarySource.physicalAmplitude, moved, shiftedBanachSource, H] <;> rfl
+  calc
+    _ = ∫ x : E n, read (H (x, siteOffset (d : ℝ) z x)) ∂ν :=
+      integral_congr_ae ((positive z hz).mono fun x hx ↦ angular z x hx)
+    _ = read (∫ x : E n, H (x, siteOffset (d : ℝ) z x) ∂ν) :=
+      read.integral_comp_comm' anti _
+    _ = _ := by
+      apply congrArg read
+      rw [native, shiftedBanachSource_original_volume H d.property z]
+      change (∫ x : E n, H (x, siteOffset (d : ℝ) z x)
+        ∂(ENNReal.ofReal (((d : ℝ)^n)⁻¹) • (volume : Measure (E n)))) = _
+      rw [integral_smul_measure, ENNReal.toReal_ofReal (inv_nonneg.mpr (pow_nonneg d.property.le n))]
+
 /-- The original native physical amplitude is the same center integral of one fixed
 positive-width global family when the density is nonnegative almost everywhere for the
 original center measure and its angular laws. -/
@@ -4990,77 +5101,9 @@ theorem SpatialGaussianFamily.mother_centerIntegral_eq_native_physicalAmplitude_
         ∂L.nativeMeasure)) := by
   classical
   intro L τ intensity family ν read positive
-  have injective : Function.Injective read := by
-    intro p q same
-    apply L.transport.injective
-    apply D.nativeSlotMap_injective
-    funext j
-    exact congrArg (fun B : ChartForm (E n) ↦
-      B (nativeSlotBasis n j.1) (nativeSlotBasis n j.2)) same
-  obtain ⟨_, _, anti⟩ := read.toLinearMap.injective_iff_antilipschitz.mp injective
-  let H := fun p : E n × E n ↦ τ p.1 •
-    ∫ θ : ↥Kθ, L.physicalKernel p.1 p.2 θ (d : ℝ) ∂(L.siteLaw p.1)
-  have node (z x : E n) (θ : ↥Kθ) (hθ : 0 ≤ intensity x θ) :
-      (family x).chartMean (site.chart i) θ z =
-        read (τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ)) := by
-    let offset := siteOffset (d : ℝ) z x
-    let B := (G.plan a).family (d : ℝ) x
-    let T := physicalHermitianMeanTensor (B.realPosition θ) (B.imagPosition θ)
-    have observed : L.observation (d : ℝ) x offset = z := by
-      change x + (d : ℝ) • ((d : ℝ)⁻¹ • (z - x)) = z
-      rw [smul_smul, mul_inv_cancel₀ d.property.ne', one_smul]
-      abel
-    have actual : B.chartMean (site.chart i) θ z =
-        normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
-      ext u v
-      exact (D.readGlobalMeanTensor_slot T z u v).symm
-    have kernel : read (L.physicalKernel x offset θ (d : ℝ)) =
-        L.scalar (d : ℝ) x 0 θ •
-          normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
-      change normalMeanStressReader D.stress (L.transport (L.transport.symm
-        (L.scalar (d : ℝ) x offset θ •
-          D.readGlobalMeanTensor T (L.observation (d : ℝ) x offset)))) = _
-      rw [L.transport.apply_symm_apply, observed, map_smul]
-    calc
-      _ = (B.reweight (fun _ : ↥Kθ ↦ intensity x θ)).chartMean (site.chart i) θ z := rfl
-      _ = intensity x θ • B.chartMean (site.chart i) θ z :=
-        B.chartMean_reweight (fun _ : ↥Kθ ↦ intensity x θ) (fun _ ↦ hθ) (site.chart i) θ z
-      _ = intensity x θ • normalMeanStressReader D.stress (D.readGlobalMeanTensor T z) := by
-        rw [actual]
-      _ = read (τ x • L.physicalKernel x offset θ (d : ℝ)) := by
-        rw [read.map_smul, kernel, smul_smul]
-  have angular (z x : E n) (hx : ∀ᵐ θ ∂(L.siteLaw x), 0 ≤ intensity x θ) :
-      (∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z ∂(L.siteLaw x)) =
-        read (H (x, siteOffset (d : ℝ) z x)) := by
-    calc
-      _ = ∫ θ : ↥Kθ, read (τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ
-          (d : ℝ)) ∂(L.siteLaw x) := integral_congr_ae (hx.mono fun θ hθ ↦ node z x θ hθ)
-      _ = read (∫ θ : ↥Kθ, τ x • L.physicalKernel x (siteOffset (d : ℝ) z x) θ
-          (d : ℝ) ∂(L.siteLaw x)) := read.integral_comp_comm' anti _
-      _ = read (H (x, siteOffset (d : ℝ) z x)) :=
-        congrArg read (integral_smul (τ x) (fun θ : ↥Kθ ↦
-          L.physicalKernel x (siteOffset (d : ℝ) z x) θ (d : ℝ)))
-  funext z
-  have native : (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ)
-      ∂L.nativeMeasure) = ∫ y : E n, shiftedBanachSource H (d : ℝ) z y := by
-    change (∫ y : E n, (L.atNativeCenter z).physicalAmplitude t y (d : ℝ) ∂volume) = _
-    apply integral_congr_ae
-    filter_upwards with y
-    have moved : (L.atNativeCenter z).shiftedCenter y (d : ℝ) = z - (d : ℝ) • y := by
-      change z + (d : ℝ) • (-y) = z - (d : ℝ) • y
-      rw [smul_neg, sub_eq_add_neg]
-    simp only [MaterialPrimarySource.physicalAmplitude, moved, shiftedBanachSource, H] <;> rfl
-  calc
-    _ = ∫ x : E n, read (H (x, siteOffset (d : ℝ) z x)) ∂ν :=
-      integral_congr_ae (positive.mono fun x hx ↦ angular z x hx)
-    _ = read (∫ x : E n, H (x, siteOffset (d : ℝ) z x) ∂ν) :=
-      read.integral_comp_comm' anti _
-    _ = _ := by
-      apply congrArg read
-      rw [native, shiftedBanachSource_original_volume H d.property z]
-      change (∫ x : E n, H (x, siteOffset (d : ℝ) z x)
-        ∂(ENNReal.ofReal (((d : ℝ)^n)⁻¹) • (volume : Measure (E n)))) = _
-      rw [integral_smul_measure, ENNReal.toReal_ofReal (inv_nonneg.mpr (pow_nonneg d.property.le n))]
+  have same := centerIntegral_eqOn_of_source_sign G pol a t d Set.univ
+    (fun _ _ ↦ positive.mono fun _ all ↦ all.mono fun _ h ↦ Or.inl h)
+  exact funext fun z ↦ same (Set.mem_univ z)
 
 /-- The original native physical amplitude is the same center integral of one fixed
 positive-width global family, with the original angular laws and one volume factor. -/
@@ -5312,6 +5355,49 @@ theorem SpatialGaussianFamily.exists_registered_center_mean_right_jet
 
 variable (G)
 
+/-- Center change of variables on an observation domain. A sign is needed only for
+offsets in the support of the actual cutoff at the selected positive width. -/
+theorem SpatialGaussianFamily.mother_centerIntegral_eqOn_native_physicalAmplitude_of_cutoff_sign
+    (a : I) (t : MeanIntensityField A) (d : {s : ℝ // 0 < s}) (cap : (d : ℝ) ≤ (G.plan a).cap)
+    (O : Set X) (chart : O ⊆ (site.chart i).target) :
+    let L := G.mother pol a
+    let weight := fun (x : X) (θ : ↥Kθ) ↦
+      (L.siteIntensity t x * L.centerJacobian x) * L.scalar (d : ℝ) x 0 θ
+    let family := fun x : X ↦ ((G.plan a).family (d : ℝ) x).reweight (weight x)
+    let ν : Measure X := ENNReal.ofReal (((d : ℝ)^n)⁻¹) • volume
+    let read := (normalMeanStressReader D.stress).comp L.transport.toContinuousLinearMap
+    (∀ z ∈ O, ∀ᵐ x ∂ν, ∀ᵐ θ ∂(L.siteLaw x),
+      G.radius a d • siteOffset d z x ∈ tsupport (G.menu a).cutoff → 0 ≤ weight x θ) →
+    EqOn (fun z : X ↦ ∫ x : X, ∫ θ : ↥Kθ, (family x).chartMean (site.chart i) θ z ∂(L.siteLaw x) ∂ν)
+      (fun z : X ↦ read (∫ y, (L.atNativeCenter z).physicalAmplitude t y d ∂L.nativeMeasure)) O := by
+  classical
+  intro L weight family ν read sign
+  apply centerIntegral_eqOn_of_source_sign G pol a t d O
+  intro z hz
+  filter_upwards [sign z hz] with x h
+  filter_upwards [h] with θ paid
+  let y := siteOffset (d : ℝ) z x
+  by_cases active : G.radius a d • y ∈ tsupport (G.menu a).cutoff
+  · exact Or.inl (paid active)
+  right
+  have hit : x + (d : ℝ) • y ∈ (site.chart i).target := by
+    change x + (d : ℝ) • ((d : ℝ)⁻¹ • (z-x)) ∈ _
+    rw [smul_smul,mul_inv_cancel₀ d.2.ne',one_smul,show x + (z-x) = z by abel]
+    exact chart hz
+  apply L.transport.injective
+  rw [map_zero]
+  apply D.nativeSlotMap_injective
+  funext j
+  change L.transport (L.physicalKernel x y θ d)
+    (D.stress.symm (symmetricSquareProduct X (nativeSlotBasis n j.1) (nativeSlotBasis n j.2))) = 0
+  dsimp only [MaterialPrimarySource.physicalKernel]
+  rw [L.transport.apply_symm_apply]
+  change (if x ∈ (G.plan a).tube.centerWindow then _ else (0:ℝ)) * _ = 0
+  split_ifs with placed
+  · exact ((G.plan a).actual_slot (D := D) ⟨d.2,cap⟩ placed y (nativeSlotBasis n j.1)
+      (nativeSlotBasis n j.2) θ hit).trans (cutSlot_zero_off _ _ _ _ _ _ _ _ _ active)
+  · rw [zero_mul]
+
 /-- Realize the entire finite material history as one placed normal field at the
 evaluation width. The vanishing on the row kernel holds for every signed grade. -/
 theorem SpatialGaussianFamily.exists_placed_history_normal_reading
@@ -5421,6 +5507,101 @@ private theorem smooth_history_center_integral (degree : ℕ) (t : Fin (degree+1
 /-- On a plateau of the placed normal, the observed target minus its actual strain
 and the positive-width primary has the full finite-history remainder at observation
 order zero. The square root is taken only after summing the signed intensity grades. -/
+theorem SpatialGaussianFamily.exists_placed_history_center_mean_value_jet_of_cutoff_sign
+    (T : SymmetricTensorSection (I := 𝓘(ℝ,X)) (M := M)) (scalar : ℝ) (degree : ℕ)
+    (reg : ContDiffOn ℝ ∞ (chartTensorField (site.chart i) T.val) D.domain)
+    (chart : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M)
+    (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,E (criticalDim n)) ∞ F) (slope : σ ≠ 0)
+    (cut : X → ℝ) (hc : ContDiffOn ℝ ∞ cut D.domain)
+    (outside : ∀ x ∈ D.domain, x ∉ D.support → cut x = 0)
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain)
+    (O : Set X) (openO : IsOpen O) (inChart : O ⊆ (site.chart i).target) (observe : centers ⊆ O) :
+    let tab := G.table pol
+    let stages := constructedMeanGrade A (fun z ↦ D.readGlobalMeanTensor T z.1) scalar tab.operator
+    (∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (stages (degree-j.val)).2) →
+    let packet := fun (d : ℝ) z b l ↦ ∑ j : Fin (degree+1), d^j.val * (stages j.val).2 z b l
+    let L := G.mother pol
+    let weight := fun (a : I) (d : ℝ) (x : X) (θ : ↥Kθ) ↦
+      ((L a).siteIntensity (packet d) x * (L a).centerJacobian x) * (L a).scalar d x 0 θ
+    let family := fun (a : I) (d : ℝ) (x : X) ↦ ((G.plan a).family d x).reweight (weight a d x)
+    let ν := fun d : ℝ ↦ ENNReal.ofReal ((d^n)⁻¹) • (volume : Measure X)
+    let mean := fun (d : ℝ) (x : X) ↦ ∑ a : I, ∫ y : X, ∫ θ : ↥Kθ,
+      (family a d y).chartMean (site.chart i) θ x ∂((L a).siteLaw y) ∂(ν d)
+    ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∃ flight > 0,
+      ∀ N : ℕ, ∃ C ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+        (∀ a, G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d/G.radius a d| ≤ flight) →
+        (∀ a, ∀ z ∈ O, ∀ᵐ x ∂(ν d), ∀ᵐ θ ∂((L a).siteLaw x),
+          G.radius a d • siteOffset d z x ∈ tsupport (G.menu a).cutoff → 0 ≤ weight a d x θ) →
+        ∃ V : QuarticMeanField n M, tsupport V.field ⊆ (site.chart i).symm '' D.support ∧
+          ∀ z ∈ centers, cut =ᶠ[𝓝 z] (fun _ ↦ 1) → ∀ δ ≥ 0, ∀ u v : X,
+            Nonempty (QuarticComponentJet (fun y ↦ quarticPacketComponent (site.chart i) u v T.val y -
+              quarticPacketComponent (site.chart i) u v (linearStrain (I := 𝓘(ℝ,X)) σ F V.field) y -
+              mean d y u v) z 0 δ ((C*(d^(degree+1)+∑ a, (G.radius a d)^N))*(‖u‖*‖v‖))) := by
+  classical
+  intro tab stages coeff packet L weight family ν mean
+  obtain ⟨r,hr,cap,s,hs,buy⟩ :=
+    G.exists_constructed_history_continuum_remainder pol T scalar degree coeff centers compact inside
+  let t := fun j : Fin (degree+1) ↦ (stages j.val).2
+  have data (j : Fin (degree+1)) (a : I) : G.Coefficients a (t j) := by
+    let l : Fin (degree+1) := ⟨degree-j.val,by omega⟩
+    have index : degree-l.val = j.val := by dsimp [l]; omega
+    simpa only [t,index] using coeff l a
+  obtain ⟨r₀,hr₀,s₀,hs₀,realized⟩ :=
+    smooth_history_center_integral G pol degree t data centers compact inside
+  let read := normalMeanStressReader D.stress
+  refine ⟨min r r₀,lt_min hr hr₀,fun a ↦ (min_le_left ..).trans (cap a),min s s₀,lt_min hs hs₀,?_⟩
+  intro N
+  obtain ⟨C,hC,paid⟩ := buy N
+  refine ⟨‖read‖*C,mul_nonneg (norm_nonneg _) hC,?_⟩
+  intro d hd radii positive
+  let phys := fun x : X ↦ ∑ a : I, (G.transport a)
+    (∫ y, ((L a).atNativeCenter x).physicalAmplitude (packet d) y d ∂(L a).nativeMeasure)
+  let w := fun x : X ↦ ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A tab T scalar l x
+  obtain ⟨hw,V,support,reading⟩ := G.exists_placed_history_normal_reading pol T scalar degree reg chart cut
+    hc outside coeff d
+  refine ⟨V,support,?_⟩
+  have center (x : X) (hx : x ∈ O) : mean d x = read (phys x) := by
+    dsimp only [mean,phys]
+    rw [map_sum]
+    apply Finset.sum_congr rfl
+    intro a _
+    exact G.mother_centerIntegral_eqOn_native_physicalAmplitude_of_cutoff_sign pol a (packet d)
+      ⟨d,hd.1⟩ (hd.2.trans ((min_le_left ..).trans (cap a))) O inChart (positive a) hx
+  intro z hz plateau δ hδ u v
+  have regular : ContDiffAt ℝ ∞ phys z := realized d ⟨hd.1,hd.2.trans (min_le_right ..)⟩
+    (fun a ↦ ⟨(radii a).1, (radii a).2.trans (min_le_right ..)⟩) z hz
+  have target : ContDiffOn ℝ ∞ (D.readGlobalMeanTensor T) D.domain := by
+    rw [D.readGlobalMeanTensor_eq_fixedStressRead T]
+    exact (integerFeedbackStressRead D.stress).contDiff.comp_contDiffOn reg
+  let raw := fun x : X ↦ D.readGlobalMeanTensor T x + w x - phys x
+  let error := fun x : X ↦ chartTensorField (site.chart i) T.val x -
+    chartTensorField (site.chart i) (linearStrain (I := 𝓘(ℝ,X)) σ F V.field) x - mean d x
+  have hit := D.openDomain.mem_nhds (inside hz)
+  have germ : error =ᶠ[𝓝 z] fun x ↦ read (raw x) := by
+    filter_upwards [hit,plateau,openO.mem_nhds (observe hz)] with x hx hcut hxO
+    ext p q
+    change quarticPacketComponent (site.chart i) p q T.val x -
+      quarticPacketComponent (site.chart i) p q (linearStrain (I := 𝓘(ℝ,X)) σ F V.field) x -
+      mean d x p q = _
+    rw [center x hxO,reading.eq_strain smooth chart slope D.openDomain x hx p q,hcut,one_mul,
+      ← D.readGlobalMeanTensor_slot T x p q]
+    change _ - -_ - _ = (_ + _) - _
+    ring
+  have smoothError : ContDiffAt ℝ ∞ error z := (read.contDiff.comp_contDiffAt
+    (((target.contDiffAt hit).add (hw.contDiffAt hit)).sub regular)).congr_of_eventuallyEq germ
+  have bound := (paid d ⟨hd.1,hd.2.trans (min_le_left ..)⟩
+    (fun a ↦ ⟨(radii a).1,(radii a).2.trans (min_le_left ..)⟩) ⟨z,inside hz⟩ hz).2
+  have rawBound : ‖raw z‖ ≤ C*(d^(degree+1)+∑ a, (G.radius a d)^N) := by
+    change ‖(D.readGlobalMeanTensor T z + w z) - phys z‖ ≤ _
+    rw [norm_sub_rev]
+    exact bound
+  refine quadrature_bilinear_jet (O := Set.univ) (f := error) isOpen_univ (mem_univ z)
+    (smoothError.of_le (by simp)).contDiffWithinAt hδ ?_ u v
+  rw [pow_zero,one_mul,norm_iteratedFDeriv_zero,germ.eq_of_nhds,mul_assoc]
+  exact (read.le_opNorm _).trans (mul_le_mul_of_nonneg_left rawBound (norm_nonneg _))
+
+/-- The same placed history estimate for a primary whose full reweighting is
+nonnegative almost everywhere on the original center and angle laws. -/
 theorem SpatialGaussianFamily.exists_placed_history_center_mean_value_jet
     (T : SymmetricTensorSection (I := 𝓘(ℝ,X)) (M := M)) (scalar : ℝ) (degree : ℕ)
     (reg : ContDiffOn ℝ ∞ (chartTensorField (site.chart i) T.val) D.domain)
@@ -5451,66 +5632,15 @@ theorem SpatialGaussianFamily.exists_placed_history_center_mean_value_jet
               mean d y u v) z 0 δ ((C*(d^(degree+1)+∑ a, (G.radius a d)^N))*(‖u‖*‖v‖))) := by
   classical
   intro tab stages coeff packet L weight family ν mean
-  obtain ⟨r,hr,cap,s,hs,buy⟩ :=
-    G.exists_constructed_history_continuum_remainder pol T scalar degree coeff centers compact inside
-  let t := fun j : Fin (degree+1) ↦ (stages j.val).2
-  have data (j : Fin (degree+1)) (a : I) : G.Coefficients a (t j) := by
-    let l : Fin (degree+1) := ⟨degree-j.val,by omega⟩
-    have index : degree-l.val = j.val := by dsimp [l]; omega
-    simpa only [t,index] using coeff l a
-  obtain ⟨r₀,hr₀,s₀,hs₀,realized⟩ :=
-    smooth_history_center_integral G pol degree t data centers compact inside
-  let read := normalMeanStressReader D.stress
-  refine ⟨min r r₀,lt_min hr hr₀,fun a ↦ (min_le_left ..).trans (cap a),min s s₀,lt_min hs hs₀,?_⟩
+  obtain ⟨r,hr,cap,s,hs,buy⟩ := G.exists_placed_history_center_mean_value_jet_of_cutoff_sign pol T
+    scalar degree reg chart smooth slope cut hc outside centers compact inside (site.chart i).target
+    (site.chart i).open_target Subset.rfl (inside.trans D.inside) coeff
+  refine ⟨r,hr,cap,s,hs,?_⟩
   intro N
   obtain ⟨C,hC,paid⟩ := buy N
-  refine ⟨‖read‖*C,mul_nonneg (norm_nonneg _) hC,?_⟩
+  refine ⟨C,hC,?_⟩
   intro d hd radii positive
-  let phys := fun x : X ↦ ∑ a : I, (G.transport a)
-    (∫ y, ((L a).atNativeCenter x).physicalAmplitude (packet d) y d ∂(L a).nativeMeasure)
-  let w := fun x : X ↦ ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A tab T scalar l x
-  obtain ⟨hw,V,support,reading⟩ := G.exists_placed_history_normal_reading pol T scalar degree reg chart cut
-    hc outside coeff d
-  refine ⟨V,support,?_⟩
-  have center (x : X) : mean d x = read (phys x) := by
-    dsimp only [mean,phys]
-    rw [map_sum]
-    apply Finset.sum_congr rfl
-    intro a _
-    exact congrFun (G.mother_centerIntegral_eq_native_physicalAmplitude_of_ae_nonneg pol a
-      (packet d) ⟨d,hd.1⟩ (positive a)) x
-  intro z hz plateau δ hδ u v
-  have regular : ContDiffAt ℝ ∞ phys z := realized d ⟨hd.1,hd.2.trans (min_le_right ..)⟩
-    (fun a ↦ ⟨(radii a).1, (radii a).2.trans (min_le_right ..)⟩) z hz
-  have target : ContDiffOn ℝ ∞ (D.readGlobalMeanTensor T) D.domain := by
-    rw [D.readGlobalMeanTensor_eq_fixedStressRead T]
-    exact (integerFeedbackStressRead D.stress).contDiff.comp_contDiffOn reg
-  let raw := fun x : X ↦ D.readGlobalMeanTensor T x + w x - phys x
-  let error := fun x : X ↦ chartTensorField (site.chart i) T.val x -
-    chartTensorField (site.chart i) (linearStrain (I := 𝓘(ℝ,X)) σ F V.field) x - mean d x
-  have hit := D.openDomain.mem_nhds (inside hz)
-  have germ : error =ᶠ[𝓝 z] fun x ↦ read (raw x) := by
-    filter_upwards [hit,plateau] with x hx hcut
-    ext p q
-    change quarticPacketComponent (site.chart i) p q T.val x -
-      quarticPacketComponent (site.chart i) p q (linearStrain (I := 𝓘(ℝ,X)) σ F V.field) x -
-      mean d x p q = _
-    rw [center,reading.eq_strain smooth chart slope D.openDomain x hx p q,hcut,one_mul,
-      ← D.readGlobalMeanTensor_slot T x p q]
-    change _ - -_ - _ = (_ + _) - _
-    ring
-  have smoothError : ContDiffAt ℝ ∞ error z := (read.contDiff.comp_contDiffAt
-    (((target.contDiffAt hit).add (hw.contDiffAt hit)).sub regular)).congr_of_eventuallyEq germ
-  have bound := (paid d ⟨hd.1,hd.2.trans (min_le_left ..)⟩
-    (fun a ↦ ⟨(radii a).1,(radii a).2.trans (min_le_left ..)⟩) ⟨z,inside hz⟩ hz).2
-  have rawBound : ‖raw z‖ ≤ C*(d^(degree+1)+∑ a, (G.radius a d)^N) := by
-    change ‖(D.readGlobalMeanTensor T z + w z) - phys z‖ ≤ _
-    rw [norm_sub_rev]
-    exact bound
-  refine quadrature_bilinear_jet (O := Set.univ) (f := error) isOpen_univ (mem_univ z)
-    (smoothError.of_le (by simp)).contDiffWithinAt hδ ?_ u v
-  rw [pow_zero,one_mul,norm_iteratedFDeriv_zero,germ.eq_of_nhds,mul_assoc]
-  exact (read.le_opNorm _).trans (mul_le_mul_of_nonneg_left rawBound (norm_nonneg _))
+  exact paid d hd radii (fun a _ _ ↦ (positive a).mono fun _ hx ↦ hx.mono fun _ h _ ↦ h)
 
 end MovingCutHermitian
 
