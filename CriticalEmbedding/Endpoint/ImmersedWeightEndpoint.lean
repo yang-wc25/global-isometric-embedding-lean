@@ -349,7 +349,7 @@ end Preparation
 
 section Endpoint
 
-local attribute [-instance] NNNorm.toENorm
+open scoped Bundle
 
 variable [CompactSpace M] [T2Space M]
 
