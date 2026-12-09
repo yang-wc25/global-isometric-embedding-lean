@@ -456,6 +456,53 @@ theorem finite_placed_grade_sum_mem_normalSpace {I : Type*} [Fintype I] {p : ℕ
   intro j _
   exact Submodule.smul_mem _ _ (Submodule.sum_mem _ fun i _ ↦ each j i)
 
+/-- A room's signed stress covector gives the price of its placed strain in another
+chart. Both chart tangents are transported on the common open neighborhood of the samples. -/
+theorem NormalMeanReading.weighted_chart_strain_of_owner_covector {P : QuarticMeanField n M}
+    (s : S ≃ₗ[ℝ] SymmetricSquare (E n)) (H : E n → StrongDual ℝ S) {U : Set (E n)}
+    (reading : NormalMeanReading F e σ P U
+      (fun u t y ↦ H y (s.symm (symmetricSquareProduct (E n) u t))))
+    (smoothF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F) (slope : σ ≠ 0)
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (ob : OpenPartialHomeomorph M (E n)) (hob : ob ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (openU : IsOpen U) (Z : Set (E n)) (inTarget : Z ⊆ ob.target)
+    (land : ∀ z ∈ Z, ob.symm z ∈ e.source ∧ e (ob.symm z) ∈ U)
+    (N : ℕ) (v : {t : ℝ // 0 < t}) (small : (v:ℝ) ≤ 1) (A : ℝ) (hA : 0 ≤ A)
+    (transition : ∀ z ∈ Z, ∀ k, 1 ≤ k → k ≤ N+1 →
+      ‖iteratedFDeriv ℝ k ((e : M → E n) ∘ (ob.symm : E n → M)) z‖ ≤ A^k)
+    (gain B : ℝ) (paid : ForcingJet N v U U (fun z ↦ gain • H z) B) :
+    WeightedJetBound N v Z (fun y ↦ gain • chartTensorField ob
+      (linearStrain (I := 𝓘(ℝ,E n)) σ F P.field) y)
+      (forcingTransitionPrice A N * (‖normalMeanStressReader s‖ * B)) := by
+  let back := (e : M → E n) ∘ (ob.symm : E n → M)
+  let both := ob.target ∩ (ob.symm : E n → M) ⁻¹' e.source
+  have openBoth : IsOpen both := ob.isOpen_inter_preimage_symm e.open_source
+  have backSmooth : ContDiffOn ℝ ∞ back both := maximalTransition_contDiffOn he hob
+  let O := both ∩ back ⁻¹' U
+  have opened : IsOpen O := backSmooth.continuousOn.isOpen_inter_preimage openBoth openU
+  have samples : Z ⊆ O := fun z hz ↦ ⟨⟨inTarget hz, (land z hz).1⟩, (land z hz).2⟩
+  have maps : MapsTo back O U := fun _ hy ↦ hy.2
+  have mapped : back '' Z ⊆ U := by
+    rintro _ ⟨y,hy,rfl⟩
+    exact maps (samples hy)
+  have restricted : ForcingJet N v U (back '' Z) (fun z ↦ gain • H z) B :=
+    ⟨paid.smooth, paid.budget.1, paid.budget.2.1, fun k hk y hy ↦ paid.budget.2.2 k hk y (mapped hy)⟩
+  have form := ForcingJet.linear openU mapped (normalMeanStressReader s) restricted
+  have pull := ForcingJet.pullback openU opened samples back (backSmooth.mono Set.inter_subset_left)
+    maps small A hA transition form
+  let strain := linearStrain (I := 𝓘(ℝ,E n)) σ F P.field
+  have same : EqOn (fun y ↦ gain • chartTensorField ob strain y)
+      (fun y ↦ (normalMeanStressForm s (gain • H (back y))).bilinearComp
+        (fderiv ℝ back y) (fderiv ℝ back y)) O := by
+    intro y hy
+    ext u t
+    change gain * quarticPacketComponent ob u t strain y =
+      gain * H (back y) (s.symm (symmetricSquareProduct (E n) (fderiv ℝ back y u) (fderiv ℝ back y t)))
+    have slots := quarticPacketComponent_chart_transition e ob he hob strain y u t hy.1.1 hy.1.2
+    exact congrArg (fun a : ℝ ↦ gain * a) (slots.trans
+      (reading.eq_strain smoothF he slope openU (back y) hy.2 (fderiv ℝ back y u) (fderiv ℝ back y t)))
+  exact (ForcingJet.congr opened samples pull same).budget.2
+
 private theorem forcingJet_sum_on_active_rooms {Room : Type*} [Fintype Room]
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {N : ℕ} {v : {t : ℝ // 0 < t}}
     {U Z : Set (E n)} (opened : IsOpen U) (inside : Z ⊆ U)
@@ -7480,6 +7527,142 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
   exact CriticalEmbedding.Endpoint.placed_grade_strain_forcingJet (L).G smoothG (L).slope ((L).chart (own a))
     (nativeChart_mem_maximalAtlas (site.atlas.smoothChart (own a)) (site.center (own a)) site.scale)
     (openDomain a) (buffered a) (inside a) v roomWidth d dpos within fields K fee (overlap a) (per a)
+
+include enough in
+/-- Assemble the occupied grid from the signed forcing of its original placed room fields.
+The atlas transition and the fixed stress form determine the observation price before
+the amplitude entrance and the finite set of rooms. -/
+theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid_placed_grade_rowPart_of_room_covectors
+    (p K : ℕ) (roomFee : Fin (p+1) → ℝ≥0) (positiveTariff : 0 < (sourceUnit 0 : ℝ))
+    (entry : site.amplitude ≤ fixedSourceThreshold (max 0 (‖integerFeedbackStressRead j‖ * (∑ k, (K:ℝ) * (forcingTransitionPrice
+      (site.atlas.integerPacketTransitionCost site.window site.closed site.inside J) (J+1) *
+        (‖normalMeanStressReader j‖ * (roomFee k:ℝ))))))
+      (blockExponent r) (sourceUnit 0))
+    (width : site.exponent = blockExponent r+2*(purchasedParameters).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
+    (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target) (buffered : ∀ a, cellSet a ⊆ Ω a)
+    (frame : (a : Fin count) → X → E (rank a) →L[ℝ] E (criticalDim n))
+    (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
+    (Δ cG G₀ : Fin count → ℝ) (smallDelta : ∀ a, Δ a ≤ 1)
+    (terminal : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+        (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ 0) terminalInverse (F₀ 0) (E₀ 0) ∧
+      (∀ t : Fin (rank a), ∀ z ∈ cellSet a,
+        ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ Czero 0) ∧
+      ∀ z ∈ cellSet a, ∀ t : E (rank a), terminalFloor*‖t‖ ≤
+        ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (oneToOne : Function.Injective slot)
+    (covered : ∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),
+      (physicalGridSourceBody (L).atlas (L).center (L).scale o b c.val.1 c.val.2).Nonempty →
+      ∃ a : Fin count, slot a = c)
+    (capacity : 1 ≤ components 0)
+    (dim : ∀ a : Fin count, (cellSet a).Nonempty →
+      Module.finrank ℝ (E (criticalDim n)) = Module.finrank ℝ X + Module.finrank ℝ (E (rank a)))
+    (Room : Type*) [Fintype Room] (roomWidth : Pos) (d : ℝ) (dpos : 0 ≤ d) (within : d ≤ (roomWidth:ℝ))
+    (roomOwner : Room → ι) (roomRank : Room → ℕ)
+    (D₀ : ∀ i, NormalMeanChart S (roomRank i) (L).G ((L).chart (roomOwner i)) (L).slope)
+    (fields : Fin (p+1) → Room → QuarticMeanField n M)
+    (coeff : Fin (p+1) → (i : Room) → X → E (roomRank i))
+    (support : ∀ j i, tsupport (fields j i).field ⊆ (((L).chart (roomOwner i)).symm '' (D₀ i).domain) ∩ (L).window (roomOwner i))
+    (placed : ∀ j i z, z ∈ (D₀ i).domain →
+      (fields j i).field ∘ (((L).chart (roomOwner i)).symm : X → M) =ᶠ[𝓝 z]
+        fun y ↦ (D₀ i).frame y (coeff j i y))
+    (overlap : ∀ a j z, z ∈ cellSet a → (Finset.univ.filter
+      (fun i : Room ↦ ((L).chart (own a)).symm z ∈ tsupport (fields j i).field)).card ≤ K)
+    (H : Fin (p+1) → Room → X → StrongDual ℝ S)
+    (reading : ∀ k i, NormalMeanReading (L).G ((L).chart (roomOwner i)) (L).slope (fields k i)
+      (D₀ i).domain (fun u t y ↦ H k i y (j.symm (symmetricSquareProduct X u t))))
+    (roomPaid : ∀ k i, ForcingJet (J+1) v (D₀ i).domain (D₀ i).domain
+      (fun y ↦ (roomWidth:ℝ)^k.val • H k i y) (roomFee k)) :
+    let W := finiteNormalMean Finset.univ (fun j : Fin (p+1) ↦
+      let stage := finiteNormalMean Finset.univ (fields j)
+      (⟨d^j.val • stage.field, stage.smooth.const_smul (d^j.val)⟩ : QuarticMeanField n M))
+    let strain := linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G W.field
+    let charts := fun a : Fin count ↦ (physicalSourceRowActualMeanChart L o b (own a) (idx a)
+      g (fun _ : ι ↦ j) (Ω a) (openDomain a) (inside a) (buffered a)
+      (frame a) (strength a) (terminal a).1).1
+    let w := fun a : Fin count ↦ (-(integerFeedbackStressRead j)) ∘ chartTensorField ((L).chart (own a)) strain
+    let hG : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (L).G :=
+      (show ContDiff ℝ ∞ (fun x : E (criticalDim n) ↦ ((L).scale : ℝ)⁻¹ • x) from
+        contDiff_id.const_smul (((L).scale : ℝ)⁻¹)).contMDiff.comp (L).smooth
+    let smooth := fun a : Fin count ↦ (-(integerFeedbackStressRead j)).contDiff.comp_contDiffOn
+      ((CriticalEmbedding.Endpoint.chart_strain_contDiffOn (L).G hG (L).slope W ((L).chart (own a))
+        (nativeChart_mem_maximalAtlas (site.atlas.smoothChart (own a)) (site.center (own a)) site.scale)).mono (inside a))
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := j.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection ((charts a).metric y) ((charts a).row y) ξ)))
+    let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (Ω a) (openDomain a) (inside a)
+    let outside := fun a z (hz : z ∈ Ω a) (out : z ∉ cellSet a) ↦
+      (physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hz) out).eq_of_nhds
+    let C := fun a ↦ physicalGridNormalMean L o b (own a) (idx a) (charts a)
+      (w a) (smooth a) (cuts a).smooth (outside a)
+    let error := ((purchasedCosts).meanError 0 : ℝ) * site.amplitude^(1+1/8:ℝ)
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' cellSet a ∧
+        (∀ y ∈ Ω a, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (Ω a) (read a)) ∧
+      (∀ i, EqOn (chartTensorField ((L).chart i) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G
+          (finiteNormalMean Finset.univ means).field)) (chartTensorField ((L).chart i) strain) ((L).chart i).target) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates purchasedCosts (0 : Fin 2).castSucc means ∧
+      (∀ x : M, (∑ a, ‖(means a).field x‖) ≤ (((purchasedCosts).mean 0).coefficient:ℝ) *
+        site.amplitude^(-(((purchasedCosts).mean 0).loss:ℝ)*purchasedLossScale) * (L).δ^(-1:ℝ)) ∧
+      ∀ U V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M,
+        (∀ i z, z ∈ (L).obs i → ∀ k ≤ gridGrade, ∀ u t : X,
+          ∃ (continuum : X → ℝ) (left right : ℝ), left + right ≤ error * (‖u‖ * ‖t‖) ∧
+            Nonempty (QuarticComponentJet (fun y ↦
+              (mixedChartLift L U V Z (0 : Fin 2).castSucc).formalMean i ((L).chart i) u t y -
+                continuum y) z k (L).δ left) ∧
+            Nonempty (QuarticComponentJet (fun y ↦ continuum y -
+                quarticPacketComponent ((L).chart i) u t strain y)
+              z k (L).δ right)) →
+        ∃ record : MaterialGridMeanData (q := q) j β basis site phase wave r m rates purchasedCosts U V Z
+          (0 : Fin 2).castSucc, record.count = count ∧ HEq record.summands means := by
+  have smoothG : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (L).G :=
+    (show ContDiff ℝ ∞ (fun x : E (criticalDim n) ↦ ((L).scale : ℝ)⁻¹ • x) from
+      contDiff_id.const_smul (((L).scale : ℝ)⁻¹)).contMDiff.comp (L).smooth
+  let A := site.atlas.integerPacketTransitionCost site.window site.closed site.inside J
+  have atlasPrice := site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside J
+  have hA : 0 ≤ A := zero_le_one.trans atlasPrice.1
+  have hp : 0 ≤ forcingTransitionPrice A (J+1) := by
+    unfold forcingTransitionPrice
+    apply Finset.sum_nonneg
+    intro k _
+    unfold packetTransportPrice
+    positivity
+  let fee : Fin (p+1) → ℝ≥0 := fun k ↦ ⟨forcingTransitionPrice A (J+1) *
+    (‖normalMeanStressReader j‖ * (roomFee k:ℝ)), mul_nonneg hp (mul_nonneg (norm_nonneg _) (roomFee k).property)⟩
+  apply MaterialGridMeanData.exists_prepaid_placed_grade_rowPart_of_room_prices
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (o := o) (b := b) (box := box)
+    (enough := enough) (count := count) (slot := slot) (rank := rank) (small := small) (fit := fit)
+    (g := g) (α := α) (Czero := Czero) (R₀ := R₀) (F₀ := F₀) (E₀ := E₀)
+    (sourceUnit := sourceUnit) (sourceLoss := sourceLoss) (components := components)
+    p K fee positiveTariff entry width carry Ω openDomain inside buffered
+    frame strength Δ cG G₀ smallDelta terminal oneToOne covered capacity dim Room roomWidth d dpos within
+    roomOwner roomRank D₀ fields coeff (fun k i x hx ↦ (support k i hx).1) placed overlap
+  intro a k i
+  let ob := (L).chart (own a)
+  let e := (L).chart (roomOwner i)
+  let Z := cellSet a ∩ (ob.symm : X → M) ⁻¹' tsupport (fields k i).field
+  have landed (z : X) (hz : z ∈ Z) : ob.symm z ∈ e.source ∧ e (ob.symm z) ∈ (D₀ i).domain := by
+    obtain ⟨x, hx, same⟩ := (support k i hz.2).1
+    have observed : x ∈ e.target := (D₀ i).inside hx
+    change e.symm x = ob.symm z at same
+    rw [← same, e.right_inv observed]
+    exact ⟨e.map_target observed, hx⟩
+  have transPrice (z : X) (hz : z ∈ Z) (s : ℕ) (lo : 1 ≤ s) (hi : s ≤ (J+1)+1) :
+      ‖iteratedFDeriv ℝ s ((e : M → X) ∘ (ob.symm : X → M)) z‖ ≤ A^s := by
+    have zObs := (physicalGridSourceBody_spec site.atlas site.center site.scale o b
+      (own a) (idx a) site.smallScale).2.1 hz.1
+    exact atlasPrice.2 site.center site.scale site.smallScale (roomOwner i) (own a)
+      z zObs (support k i hz.2).2 s lo (by omega)
+  exact CriticalEmbedding.Endpoint.NormalMeanReading.weighted_chart_strain_of_owner_covector
+    j (H k i) (reading k i) smoothG (L).slope_ne
+    (nativeChart_mem_maximalAtlas (site.atlas.smoothChart (roomOwner i)) (site.center (roomOwner i)) site.scale)
+    ob (nativeChart_mem_maximalAtlas (site.atlas.smoothChart (own a)) (site.center (own a)) site.scale)
+    (D₀ i).openDomain Z (fun z hz ↦ inside a (buffered a hz.1)) landed (J+1) v (fit.trans small)
+    A hA transPrice ((roomWidth:ℝ)^k.val) (roomFee k) (roomPaid k i)
 
 end ActualPlacedGrid
 
