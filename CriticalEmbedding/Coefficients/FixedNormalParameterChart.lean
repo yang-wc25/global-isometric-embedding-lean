@@ -55,7 +55,10 @@ theorem fixedParameterHemisphere_lifts (A : F) (hA : ‖A‖=1) (L : P →L[ℝ]
     change HasDerivAt ((hemispherePoint 1 B) ∘ fun s : ℝ => s • K) ((ContinuousLinearMap.id ℝ F) K) 0
     exact hP.comp_hasDerivAt 0 ray
   have nh : {v : F | 0 < inner ℝ A v} ∈ 𝓝 (path 0) :=
-    (isOpen_hemisphereHalfSpace A).mem_nhds (by simpa only [hz] using hp)
+    (isOpen_hemisphereHalfSpace A).mem_nhds (by
+      change 0 < inner ℝ A (path 0)
+      rw [hz]
+      exact hp)
   have «near» : ∀ᶠ s in 𝓝 (0:ℝ), 0 < inner ℝ A (path s) := dpath.continuousAt.preimage_mem_nhds nh
   have hs : DifferentiableAt ℝ U (path 0) :=
     ((hemisphereCoordinates_contDiffOn 1 A 1).contDiffAt nh).differentiableAt (by simp)
@@ -73,7 +76,10 @@ theorem fixedParameterHemisphere_lifts (A : F) (hA : ‖A‖=1) (L : P →L[ℝ]
     have uk : inner ℝ A (u s)=0 := hemisphereCoordinates_tangent hA hpos
     have uk₀ : inner ℝ A (u 0)=0 := hemisphereCoordinates_tangent hA (by simpa only [hz] using hp)
     have tt : J (L (q s))=u s := by
-      simp only [q,map_add,right,map_sub]
+      simp only [q,map_add,map_sub]
+      rw [right (u s),right (u 0)]
+      change J (L p) +
+        (energyTangentProjection A (u s) - energyTangentProjection A (u 0)) = u s
       rw [energyTangentProjection_fixes A _ uk,energyTangentProjection_fixes A _ uk₀]
       have eq : u 0 = J (L p) := by simpa only [u,hz] using hU₀
       rw [eq]
@@ -141,6 +147,10 @@ attribute [local instance 2100] Submodule.innerProductSpace PiLp.innerProductSpa
 local instance (priority := 2101) normalColumnInner (x : M) :
     InnerProductSpace ℝ (EnergyColumnSpace (Sₓ x)) :=
   PiLp.innerProductSpace (𝕜 := ℝ) (fun _ : Fin 4 => Sₓ x)
+
+local instance (priority := 2102) normalColumnNormed (x : M) :
+    NormedSpace ℝ (EnergyColumnSpace (Sₓ x)) :=
+  PiLp.normedSpace (p := 2) (𝕜 := ℝ) (β := fun _ : Fin 4 => Sₓ x)
 
 /-- First project ambient coefficients into the same actual normal fiber. -/
 def referenceColumnProjection (x : M) : RawOp →L[ℝ] EnergyColumnSpace (Sₓ x) :=

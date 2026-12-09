@@ -124,8 +124,11 @@ theorem isOpen_directionBound (d loss : ℕ) :
   let V (j : Fin d ↪ Fin n) := {z : X × Cube | slots n-loss ≤ (table j z).rank}
   have hV (j : Fin d ↪ Fin n) : IsOpen (V j) := by
     apply rectangularRankLowerOpen
+    have hval : Continuous (fun z : X × Cube => z.2.val) :=
+      (continuous_subtype_val : Continuous (fun y : Cube => y.val)).comp
+        (continuous_snd : Continuous (Prod.snd : X × Cube → Cube))
     exact continuous_directionTable _ _ continuous_fst
-      ((contDiff_complexGraph (completeFirstPivot j).choose).continuous.comp (continuous_subtype_val.comp continuous_snd))
+      ((contDiff_complexGraph (completeFirstPivot j).choose).continuous.comp hval)
   let W (j : Fin d ↪ Fin n) : Set X := (Prod.fst '' (V j)ᶜ)ᶜ
   have hW j : IsOpen (W j) := (isClosedMap_fst_of_compactSpace _ (hV j).isClosed_compl).isOpen_compl
   have rank (A : X) (U : Matrix (Fin d) (Fin n) ℂ) :
@@ -439,6 +442,8 @@ theorem NativeExactHeldWindow.withDirections (hn : 9 ≤ n) {Nmin : Fin 2 → �
   let pulse := Fin.last D.beforePulse
   let X := PaidMark n M lo hi
   let foot : X → M := Prod.fst
+  letI : RiemannianBundle (NativeStress.core (I := I) b foot continuous_fst).Fiber :=
+    ⟨(NativeStress.continuousMetric g b foot continuous_fst).toRiemannianMetric⟩
   let diag := fun y : X => pulseDiagonal pulse y.2.2.val
   let A := CoupledQuint.measuring pos name (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
     (paidSiteColor (n := n))
@@ -473,7 +478,9 @@ theorem NativeExactHeldWindow.withDirections (hn : 9 ≤ n) {Nmin : Fin 2 → �
     apply plateau_held_one_two hn D.heldCount pos name D.reserve D.atlas b F initial «prefix» c y.1 hx hp del hdrop
       rows id sc
     · intro i _
-      exact_mod_cast (pulseDiagonal_pos pulse (hlo.trans_le y.2.2.property.1) i).ne'
+      change (↑(pulseDiagonal pulse y.2.2.val i) : ℂ) ≠ 0
+      intro hzero
+      exact (pulseDiagonal_pos pulse (hlo.trans_le y.2.2.property.1) i).ne' (congrArg Complex.re hzero)
     · intro i hi'
       have hzero := siteAmplitude_eq_zero_off_targets upperSiteLabel d y.1 i hi'
       have he (j : Fin n) : intrinsicScalarFirst (I := I) (F i) y.1 (β j) =
@@ -487,13 +494,20 @@ theorem NativeExactHeldWindow.withDirections (hn : 9 ≤ n) {Nmin : Fin 2 → �
         (δ*siteAmplitude upperSiteLabel d i y.1)*_ : ℝ) : ℂ) = _
       rw [hzero,mul_zero,zero_mul,add_zero,he,he]
       simp only [sc,Matrix.smul_apply,smul_eq_mul,ordinaryRow,Matrix.of_apply,Complex.ofReal_mul] <;> rfl
-  have keep := coupled_direction_interval D.atlas A ds hds base hb b foot continuous_fst (publicScalar axis z raw)
-    (fun a l i => hG _) recv diag hdiag (siteAmplitude upperSiteLabel d)
-    (fun i => (siteAmplitude_contMDiff upperSiteLabel d hd i).continuous) δ C detector angles ha
-    (fun y => by simpa only [solvedScalarFamily_zero] using seed y)
+  let dirs (ε : ℝ) := ∀ y : X, PlateauDirections D.atlas b y.1
+    (nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε y)
+  have first : dirs 0 := by
+    intro y
+    rw [nativeCoupledGammaRows_zero]
+    exact seed y
+  have keep : ∃ r : ℝ, 0 < r ∧ ∀ ε, |ε| ≤ r → dirs ε :=
+    coupled_direction_interval D.atlas A ds hds base hb b foot continuous_fst (publicScalar axis z raw)
+      (fun a l i => hG _) recv diag hdiag (siteAmplitude upperSiteLabel d)
+      (fun i => (siteAmplitude_contMDiff upperSiteLabel d hd i).continuous) δ C detector angles ha first
+  unfold NativeExactHeldWindow at paid
   unfold NativeDirectionalHeldWindow
-  apply paid_window_add_rank _ _ _ _ _ _ _ _ paid
-  exact keep
+  exact paid_window_add_rank (I := I) (V := (NativeStress.core (I := I) b foot continuous_fst).Fiber)
+    _ dirs A ds base _ _ _ paid keep
 
 def NativeDirectionalHeldFiber (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)

@@ -62,15 +62,18 @@ theorem UnitReferenceSeed.mixedParameterVariation_hasDerivAt (x : M) (row : ℝ 
   let S := normalSpace (I := 𝓘(ℝ,E)) f x
   have hl' : HasDerivAt (fun t => (l t : ReferenceAmbient n)) (leftDot : ReferenceAmbient n) 0 :=
     S.subtypeL.hasFDerivAt.comp_hasDerivAt 0 hl
-  have dv (i : OldLine n) := (H i).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0 (integerEnergyValue_hasDerivAt A θ direction i)
-  have h (i : OldLine n) := (hrow i w).mul (hl'.inner ℝ (dv i))
-  change HasDerivAt (fun t => ∑ i, row t i w * inner ℝ (l t).val (H i (integerEnergyValue A (torusLine θ direction t) i))) _ 0
-  convert HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => h i) using 1
-  simp only [torusLine_zero,UnitReferenceSeed.mixedParameterVariation,UnitReferenceSeed.scalarParameterVariation,
-    LinearMap.add_apply,LinearMap.comp_apply,scalarIncidenceVariation_apply,Finset.sum_add_distrib,
-    mul_add,H]
-  ring_nf
-  <;> abel
+  have dv (i : OldLine n) :
+      HasDerivAt (fun t => H i (integerEnergyValue A (torusLine θ direction t) i))
+        (H i (integerEnergyVelocity A θ direction i)) 0 :=
+    (H i).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0 (integerEnergyValue_hasDerivAt A θ direction i)
+  simp only [UnitReferenceSeed.mixedParameterVariation, UnitReferenceSeed.scalarParameterVariation,
+    LinearMap.add_apply, LinearMap.comp_apply, scalarIncidenceVariation_apply]
+  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  apply HasDerivAt.fun_sum
+  intro i _
+  apply ((hrow i w).mul (hl'.inner ℝ (dv i))).congr_deriv
+  simp only [torusLine_zero, H]
+  ring
 
 theorem detect_of_span (row : OldLine n → Module.Dual ℝ W) (s : Finset (OldLine n))
     (hs : Submodule.span ℝ (Set.range fun i : s => row i.val)=⊤) (w : W) (hw : ∀ i : s, row i.val w=0) : w=0 := by
@@ -116,7 +119,8 @@ theorem UnitReferenceSeed.vertical_mixed_lifts (x : M) (row rowDot : OldLine n �
   let b (i : OldLine n) := if h : i∈s then d ⟨i,h⟩ else 0
   let v (i : OldLine n) := (b i/‖l‖^2) • l
   have hv (i : OldLine n) : inner ℝ l (v i) = b i := by
-    rw [v,real_inner_smul_right,real_inner_self_eq_norm_sq,div_mul_cancel₀ _ (pow_ne_zero _ (norm_ne_zero_iff.mpr hl))]
+    dsimp only [v]
+    rw [real_inner_smul_right,real_inner_self_eq_norm_sq,div_mul_cancel₀ _ (pow_ne_zero _ (norm_ne_zero_iff.mpr hl))]
   obtain ⟨H,hrad,hfirst,hder⟩ := seed.angular_velocity A x θ direction v
   obtain ⟨a,ha⟩ := seed.variationAt_lifts x H hrad
   have first (i : OldLine n) : seed.variationAt x a i (integerEnergyValue A θ i) = 0 := by
@@ -138,7 +142,10 @@ theorem UnitReferenceSeed.vertical_mixed_lifts (x : M) (row rowDot : OldLine n �
     scalarIncidenceVariation row leftDot.val (integerEnergyValue A θ) (seed.variationAt x a) w +
     scalarIncidenceVariation row l.val (integerEnergyVelocity A θ direction) (seed.variationAt x a) w = D w
   simp only [scalarIncidenceVariation_apply,first,inner_zero_right,mul_zero,Finset.sum_const_zero,zero_add,second]
-  exact (weighted_extension s d (fun i => row i w)).trans (hd w)
+  refine Eq.trans ?_ ((weighted_extension s d (fun i => row i w)).trans (hd w))
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : i ∈ s <;> simp [b,hi]
 
 /-- At a nonzero detected angular direction the two scalar incidence
 equations have joint surjective parameter derivative on the actual finite
