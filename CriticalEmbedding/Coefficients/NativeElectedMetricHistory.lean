@@ -201,8 +201,8 @@ theorem placed_inner_history_reads (hμ : 0<μ) (read : priceRead) :
     rw [inventory_graph_tensor «D» h₇ u height s place.smooth hh]
     exact mean_original_coordinate_read (g := g) (h₇ := h₇) (height := height) (s := s) (u := u) (seed := seed) (spray := spray) (q := q) read τ e z v w
 
-variable {ι : Type*} [Finite ι] (chart : ι → OpenPartialHomeomorph M Model)
-  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : ι → Set Model)
+variable {«ι» : Type*} [Finite «ι»] (chart : «ι» → OpenPartialHomeomorph M Model)
+  (maximal : ∀ i,chart i∈IsManifold.maximalAtlas IM ∞ M) (K : «ι» → Set Model)
   (compact : ∀ i,IsCompact (K i)) (within : ∀ i,K i⊆(chart i).target)
 
 /-- A rotation is frozen first. The amplitude price has no dependency on
