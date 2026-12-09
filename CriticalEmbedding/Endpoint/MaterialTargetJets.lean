@@ -424,6 +424,38 @@ theorem NormalMeanChart.normal_strain_kills_row_kernel (D : NormalMeanChart S k 
   change integerFeedbackStressRead D.stress (chartTensorField e T.val z) Q = -2 * inner ℝ b (D.row z Q) at point
   simpa only [show D.row z Q = 0 from inKernel, inner_zero_right, mul_zero] using point
 
+/-- A finite graded sum of the original placed fields is normal to the same global
+comparison map. The pointwise statement uses only their owner-frame germs and supports. -/
+theorem finite_placed_grade_sum_mem_normalSpace {I : Type*} [Fintype I] {p : ℕ}
+    (smooth : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F)
+    (roomChart : I → OpenPartialHomeomorph M (E n))
+    (chart : ∀ i, roomChart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (rank : I → ℕ) (D : ∀ i, NormalMeanChart S (rank i) F (roomChart i) σ)
+    (fields : Fin (p+1) → I → QuarticMeanField n M)
+    (coeff : Fin (p+1) → (i : I) → E n → E (rank i))
+    (support : ∀ j i, tsupport (fields j i).field ⊆ (roomChart i).symm '' (D i).domain)
+    (placed : ∀ j i z, z ∈ (D i).domain →
+      (fields j i).field ∘ ((roomChart i).symm : E n → M) =ᶠ[𝓝 z]
+        fun y ↦ (D i).frame y (coeff j i y))
+    (d : ℝ) (x : M) :
+    (∑ j : Fin (p+1), d^j.val • ∑ i : I, (fields j i).field x) ∈ normalSpace (I := 𝓘(ℝ,E n)) F x := by
+  classical
+  have each (j : Fin (p+1)) (i : I) : (fields j i).field x ∈ normalSpace (I := 𝓘(ℝ,E n)) F x := by
+    by_cases hit : x ∈ tsupport (fields j i).field
+    · obtain ⟨z, hz, eq⟩ := support j i hit
+      rw [← eq, ← Installation.chart_firstJetNormal_eq F (roomChart i) (chart i) z ((D i).inside hz)
+        ((smooth ((roomChart i).symm z)).mdifferentiableAt (by simp))]
+      have value : (fields j i).field ((roomChart i).symm z) = (D i).frame z (coeff j i z) :=
+        (placed j i z hz).eq_of_nhds
+      rw [value]
+      exact (D i).normal z hz (coeff j i z)
+    · have zero : (fields j i).field x = 0 := (notMem_tsupport_iff_eventuallyEq.mp hit).eq_of_nhds
+      rw [zero]
+      exact Submodule.zero_mem _
+  apply Submodule.sum_mem
+  intro j _
+  exact Submodule.smul_mem _ _ (Submodule.sum_mem _ fun i _ ↦ each j i)
+
 /-- At Taylor degree zero the actual tensor price controls every observation order through N. -/
 theorem NormalMeanChart.zeroGrade_forcingJet_of_chartTensor
     (D : NormalMeanChart S k F e σ)
@@ -7097,6 +7129,104 @@ theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid
     exact orthogonal
   exact D.normal_strain_kills_row_kernel W chart smoothG active ((terminal a).1.immersion z active)
     (dim a ⟨z,hz⟩) germ Q inKernel
+
+include enough in
+/-- Use the actual width-power sum of the given room fields at every grade. Their original
+owner-frame germs establish the normality used by the occupied-grid constructor. -/
+theorem _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.exists_prepaid_placed_grade_rowPart_on_occupied
+    (tensorUnit : ℝ) (positiveTariff : 0 < (sourceUnit 0 : ℝ))
+    (entry : site.amplitude ≤ fixedSourceThreshold (max 0 (‖integerFeedbackStressRead j‖ * tensorUnit))
+      (blockExponent r) (sourceUnit 0))
+    (width : site.exponent = blockExponent r+2*(purchasedParameters).β)
+    (carry : ∀ i, tsupport (site.atlas.part i) ⊆ site.window i)
+    (Ω : Fin count → Set X) (openDomain : ∀ a, IsOpen (Ω a))
+    (inside : ∀ a, Ω a ⊆ ((L).chart (own a)).target) (buffered : ∀ a, cellSet a ⊆ Ω a)
+    (frame : (a : Fin count) → X → E (rank a) →L[ℝ] E (criticalDim n))
+    (strength : (a : Fin count) → X → E (rank a) →L[ℝ] E (rank a))
+    (Δ cG G₀ : Fin count → ℝ) (smallDelta : ∀ a, Δ a ≤ 1)
+    (terminal : ∀ a, PhysicalSourceRowGeometry j (L).slope (gridFc a) (frame a) (strength a)
+        (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ 0) terminalInverse (F₀ 0) (E₀ 0) ∧
+      (∀ t : Fin (rank a), ∀ z ∈ cellSet a,
+        ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ Czero 0) ∧
+      ∀ z ∈ cellSet a, ∀ t : E (rank a), terminalFloor*‖t‖ ≤
+        ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (oneToOne : Function.Injective slot)
+    (covered : ∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),
+      (physicalGridSourceBody (L).atlas (L).center (L).scale o b c.val.1 c.val.2).Nonempty →
+      ∃ a : Fin count, slot a = c)
+    (capacity : 1 ≤ components 0)
+    (dim : ∀ a : Fin count, (cellSet a).Nonempty →
+      Module.finrank ℝ (E (criticalDim n)) = Module.finrank ℝ X + Module.finrank ℝ (E (rank a)))
+    (Room : Type*) [Fintype Room] (p : ℕ) (d : ℝ)
+    (roomOwner : Room → ι) (roomRank : Room → ℕ)
+    (D₀ : ∀ i, NormalMeanChart S (roomRank i) (L).G ((L).chart (roomOwner i)) (L).slope)
+    (fields : Fin (p+1) → Room → QuarticMeanField n M)
+    (coeff : Fin (p+1) → (i : Room) → X → E (roomRank i))
+    (support : ∀ j i, tsupport (fields j i).field ⊆ ((L).chart (roomOwner i)).symm '' (D₀ i).domain)
+    (placed : ∀ j i z, z ∈ (D₀ i).domain →
+      (fields j i).field ∘ (((L).chart (roomOwner i)).symm : X → M) =ᶠ[𝓝 z]
+        fun y ↦ (D₀ i).frame y (coeff j i y)) :
+    let W := finiteNormalMean Finset.univ (fun j : Fin (p+1) ↦
+      let stage := finiteNormalMean Finset.univ (fields j)
+      (⟨d^j.val • stage.field, stage.smooth.const_smul (d^j.val)⟩ : QuarticMeanField n M))
+    ∀ (tensor : ∀ a, ForcingJet (J+1) v (Ω a) (cellSet a)
+      (chartTensorField ((L).chart (own a)) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G W.field)) tensorUnit),
+    let strain := linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G W.field
+    let charts := fun a : Fin count ↦ (physicalSourceRowActualMeanChart L o b (own a) (idx a)
+      g (fun _ : ι ↦ j) (Ω a) (openDomain a) (inside a) (buffered a)
+      (frame a) (strength a) (terminal a).1).1
+    let w := fun a : Fin count ↦ (-(integerFeedbackStressRead j)) ∘ chartTensorField ((L).chart (own a)) strain
+    let smooth := fun a : Fin count ↦ (-(integerFeedbackStressRead j)).contDiff.comp_contDiffOn (tensor a).smooth
+    let read := fun (a : Fin count) (u t y : X) ↦
+      let ξ := j.symm (symmetricSquareProduct X u t)
+      -(ownerCut a y * (w a y ξ - w a y (metricKernelProjection ((charts a).metric y) ((charts a).row y) ξ)))
+    let cuts := fun a ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (Ω a) (openDomain a) (inside a)
+    let outside := fun a z (hz : z ∈ Ω a) (out : z ∉ cellSet a) ↦
+      (physicalGridMask_native_germ_off L o b (own a) (idx a) (inside a hz) out).eq_of_nhds
+    let C := fun a ↦ physicalGridNormalMean L o b (own a) (idx a) (charts a)
+      (w a) (smooth a) (cuts a).smooth (outside a)
+    let error := ((purchasedCosts).meanError 0 : ℝ) * site.amplitude^(1+1/8:ℝ)
+    ∃ means : Fin count → QuarticMeanField n M,
+      (∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' cellSet a ∧
+        (∀ y ∈ Ω a, (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (C a).position) ∧
+        NormalMeanReading (L).G ((L).chart (own a)) (L).slope (means a) (Ω a) (read a)) ∧
+      (∀ i, EqOn (chartTensorField ((L).chart i) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G
+          (finiteNormalMean Finset.univ means).field)) (chartTensorField ((L).chart i) strain) ((L).chart i).target) ∧
+      MaterialGridMeanJets (q := q) j β basis site phase wave r m rates purchasedCosts (0 : Fin 2).castSucc means ∧
+      (∀ x : M, (∑ a, ‖(means a).field x‖) ≤ (((purchasedCosts).mean 0).coefficient:ℝ) *
+        site.amplitude^(-(((purchasedCosts).mean 0).loss:ℝ)*purchasedLossScale) * (L).δ^(-1:ℝ)) ∧
+      ∀ U V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M,
+        (∀ i z, z ∈ (L).obs i → ∀ k ≤ gridGrade, ∀ u t : X,
+          ∃ (continuum : X → ℝ) (left right : ℝ), left + right ≤ error * (‖u‖ * ‖t‖) ∧
+            Nonempty (QuarticComponentJet (fun y ↦
+              (mixedChartLift L U V Z (0 : Fin 2).castSucc).formalMean i ((L).chart i) u t y -
+                continuum y) z k (L).δ left) ∧
+            Nonempty (QuarticComponentJet (fun y ↦ continuum y -
+                quarticPacketComponent ((L).chart i) u t strain y)
+              z k (L).δ right)) →
+        ∃ record : MaterialGridMeanData (q := q) j β basis site phase wave r m rates purchasedCosts U V Z
+          (0 : Fin 2).castSucc, record.count = count ∧ HEq record.summands means := by
+  classical
+  intro W tensor
+  have smoothG : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (L).G :=
+    (show ContDiff ℝ ∞ (fun x : E (criticalDim n) ↦ ((L).scale : ℝ)⁻¹ • x) from
+      contDiff_id.const_smul (((L).scale : ℝ)⁻¹)).contMDiff.comp (L).smooth
+  have chart (i : Room) : (L).chart (roomOwner i) ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart (roomOwner i)) (site.center (roomOwner i)) site.scale
+  have normalW (x : M) : W.field x ∈ normalSpace (I := 𝓘(ℝ,E n)) (L).G x := by
+    simpa only [W, finiteNormalMean, Finset.sum_apply, Pi.smul_apply] using
+      CriticalEmbedding.Endpoint.finite_placed_grade_sum_mem_normalSpace smoothG
+        (fun i ↦ (L).chart (roomOwner i)) chart roomRank D₀ fields coeff support placed d x
+  exact MaterialGridMeanData.exists_prepaid_normal_field_rowPart_on_occupied
+    (q := q) (j := j) (β := β) (basis := basis) (site := site) (phase := phase) (wave := wave)
+    (r := r) (m := m) (rates := rates) (raw := raw) (o := o) (b := b) (box := box)
+    (enough := enough) (count := count) (slot := slot) (rank := rank) (small := small) (fit := fit)
+    (g := g) (α := α) (Czero := Czero) (R₀ := R₀) (F₀ := F₀) (E₀ := E₀)
+    (sourceUnit := sourceUnit) (sourceLoss := sourceLoss) (components := components)
+    tensorUnit positiveTariff entry width carry Ω openDomain inside buffered frame strength Δ cG G₀
+    smallDelta terminal oneToOne covered capacity W dim
+    (fun a _ _ ↦ Filter.Eventually.of_forall (fun y ↦ normalW (((L).chart (own a)).symm y))) tensor
 
 end ActualPlacedGrid
 
