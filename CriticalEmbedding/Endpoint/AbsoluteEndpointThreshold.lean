@@ -711,6 +711,53 @@ theorem absoluteEndpoint_fixedScale_of_packets {n : ℕ} (hn : absoluteEndpointT
   exact use ρ hρ within analytic β positive hβ₀ hβ F hF c s hs μ hμ hμ₁ h seed.1 seed.2.1
     (enter s hsδ c hs).entrance.1 seed.2.2 packets height
 
+/-- The protected initial embedding and every later displacement belong to
+the same recorded run. Only the prices of the four actual returned weights
+are requested on reachable prefixes; no component decomposition is recovered
+from those prices. The initial Gram floor is fixed before every block fee. -/
+theorem absoluteEndpoint_recordedEntrance {n : ℕ} (hn : absoluteEndpointThreshold ≤ n)
+    {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
+    (g : Draft.Metric n M) (A : BufferedScalarAtlas ι n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    ∃ reserve κ : ℝ, 0 < reserve ∧ 0 < κ ∧ ∀ K fee : ℕ → Fin 4 → ℝ≥0,
+      ∃ B : PhysicalTransferBlocks A,
+        QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
+          (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r))
+          (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+        ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ reserve →
+          ∀ (analytic β : ℕ → ℝ) (positive : ∀ r, 0 < analytic r), (∀ r, 0 ≤ β r) →
+            (∀ r, 2*β r ≤ blockExponent r/4096) → ∀ (μ : ℝ), 0 < μ → μ ≤ 1 →
+            let cap := finiteExitCap A B analytic ρ hρ
+            let h := installedQuarticAmplitude A B analytic ρ hρ
+            let seed := installedQuarticAmplitude_spec A B analytic positive ρ hρ
+            ∃ F : M → E (criticalDim n), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧
+              IsClosedEmbedding F ∧
+              (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x)) ∧
+              (∀ x v, κ * g.inner x v v ≤ inducedMetric (I := 𝓘(ℝ,E n)) F x v v) ∧
+              ∀ upper : ℝ, 0 < upper → ∃ δ : ℝ, 0 < δ ∧ δ ≤ upper ∧ δ ≤ 1 ∧
+                ∀ (s : {a : ℝ // 0 < a}), (s : ℝ) ≤ δ → ∀ (c : ι → E n) (hs : (s : ℝ) ≤ 1),
+                  ReachablePricedQuarticWeights A c s hs B.block g F ((s : ℝ)*μ) K fee β cap ρ
+                    (PhysicalIterationState.first h seed.1 seed.2.1) →
+                  RecordedWeightResult A c s hs B.block g F K fee β cap ρ μ h seed.1 seed.2.1 := by
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨R,cb,db,κ,hcb,hdb,hκ,select⟩ := absoluteEndpoint_finiteEmbeddingEntrance.{u,v} hn g
+  obtain ⟨price,_,fixed⟩ := exists_fixed_priced_weight_endpoint g g A hA
+  obtain ⟨reserve,hr,_,_,blocks⟩ := fixed R hcb hdb
+  refine ⟨reserve,κ,hr,hκ,?_⟩
+  intro K fee
+  obtain ⟨B,prices,use⟩ := blocks K fee
+  refine ⟨B,prices,?_⟩
+  intro ρ hρ within analytic β positive hβ₀ hβ μ hμ hμ₁ cap h seed
+  obtain ⟨F,hF,closed,immersed,gram,zeroOrder,height⟩ := select A μ h hμ seed.1
+  refine ⟨F,hF,closed,immersed,gram,?_⟩
+  intro upper hupper
+  obtain ⟨δ,hδ,hupper',hδ₁,enter⟩ := exists_radius_physicalBlockEntrance A B.block g F hF μ h
+    hμ seed.1 seed.2.1 cap ρ seed.2.2 (B.block 0).grade le_rfl zeroOrder upper hupper
+  refine ⟨δ,hδ,hupper',hδ₁,?_⟩
+  intro s hsδ c hs weights
+  exact use ρ hρ within analytic β positive hβ₀ hβ F hF c s hs μ hμ hμ₁ h seed.1 seed.2.1
+    (enter s hsδ c hs).entrance.1 seed.2.2 weights height
+
 end FiniteEntrance
 
 /-- Choose the dimension before the manifold, metric, finite atlas and

@@ -459,9 +459,32 @@ def FixedWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n
             Reference.Draft.heightMargins (P ∘ Fstar) (fun x y ↦ (riemannianEDist IM x y).toReal) cb db →
             RecordedWeightResult A c s hs B.block g Fstar K L β cap ρ μ h hp hsmall
 
-theorem exists_fixed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+/-- The fixed-scale series with an individual price for every weight
+selected at a reached prefix. Each recorded edge retains the displacement
+of those four fields on the installed reference. -/
+def FixedPricedWeightEndpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M) (price : ℝ) : Prop :=
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  ∀ {a : ℕ} (P : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
+    ∃ reserve : ℝ, 0 < reserve ∧ (‖P‖ * price) * reserve < cb ∧
+      2 * ((‖P‖ * price) * reserve) < db ∧
+      ∀ K L : ℕ → Fin 4 → ℝ≥0, ∃ B : PhysicalTransferBlocks A,
+        QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice (Convergence.Checks.outputGrade
+          (blockExponent (r + 1))) (K r) (L r)) (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+        ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ reserve → ∀ (analytic β : ℕ → ℝ),
+          (∀ r, 0 < analytic r) → (∀ r, 0 ≤ β r) → (∀ r, 2 * β r ≤ blockExponent r / 4096) →
+          ∀ (Fstar : M → V), ContMDiff IM IV ∞ Fstar → ∀ (c : ι → X) (s : {r : ℝ // 0 < r})
+            (hs : (s : ℝ) ≤ 1) (μ : ℝ), 0 < μ → μ ≤ 1 → ∀ (h : ℝ) (hp : 0 < h) (hsmall : h < 1),
+            let σ := (s : ℝ) * μ
+            let cap := finiteExitCap A B analytic ρ hρ
+            let start := PhysicalIterationState.first (n := n) (M := M) h hp hsmall
+            PhysicalIterationStandard A c s hs B.block g Fstar σ 0 start → h ≤ cap 0 →
+            ReachablePricedQuarticWeights A c s hs B.block g Fstar σ K L β cap ρ start →
+            Reference.Draft.heightMargins (P ∘ Fstar) (fun x y ↦ (riemannianEDist IM x y).toReal) cb db →
+            RecordedWeightResult A c s hs B.block g Fstar K L β cap ρ μ h hp hsmall
+
+theorem exists_fixed_priced_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
-    ∃ price : ℝ, 0 < price ∧ FixedWeightEndpoint g auxiliary A price := by
+    ∃ price : ℝ, 0 < price ∧ FixedPricedWeightEndpoint g auxiliary A price := by
   classical
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   obtain ⟨price, hprice, uniform⟩ := exists_uniform_local_physical_pair_series.{u,v} g auxiliary A
@@ -476,17 +499,17 @@ theorem exists_fixed_weight_endpoint (g auxiliary : MetricData) (A : BufferedSca
   let B := physicalTransferBlocksOfExitFamily A b grades (fun c s hs ↦ (blockUse c s hs).1)
   refine ⟨B, shape, ?_⟩
   intro ρ hρ hreserve analytic β hα hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall
-    σ cap start initial paid solvers height
+    σ cap start initial paid weights height
   let D := finiteExitSystem A c s hs b g Fstar σ β cap ρ
   let record := ExecutedQuarticWeights A c s hs b g Fstar σ K L β
   let E := D.withRecordedSteps record start
   have capBounds := finiteExitCap_spec A B c s hs analytic hα ρ hρ
   have comp (r : ℕ) : quarticBlockComparisonPrice (b (r + 1)).grade (K r) (L r) ≤ (b r).comparisonPrice := by
     exact le_of_eq (by rw [grades (r + 1), (shape r).2.2.1])
-  have cont : E.Continuation cap ρ := weightContinuation_of_reachable_solves A c s hs
+  have cont : E.Continuation cap ρ := weightContinuation_of_reachable_prices A c s hs
     b g Fstar σ hA smooth (mul_pos s.property hμ).ne' K L β cap ρ hρ start grades eps
     (fun r ↦ (shape r).2.2.2.symm.le) comp hβ₀ hβ (fun r ↦ (capBounds r).2.2.1)
-    (fun r ↦ (capBounds r).2.2.2) (blockUse c s hs).1 solvers
+    (fun r ↦ (capBounds r).2.2.2) (blockUse c s hs).1 weights
   have startClass : E.standard 0 start := ⟨initial, LocalCorrectionSystem.Reached.initial⟩
   have zero : E.position start = E.reference := PhysicalIterationState.first_low A c s h hp hsmall
   have startReg : ContMDiff IM IV ∞ ((s : ℝ) • start.position) := by
@@ -514,6 +537,23 @@ theorem exists_fixed_weight_endpoint (g auxiliary : MetricData) (A : BufferedSca
     (fun p ↦ (s : ℝ) • p.position) (fun _ p q ↦ (s : ℝ) • p.move q) smooth startReg edges firstHeight
   refine ⟨H.forgetStepRecords, fun j ↦ (H.edge j).2, ?_⟩
   rwa [physicalSeries_first_eq_installedQuarticSeries H Fstar s μ] at metric
+
+theorem exists_fixed_weight_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    ∃ price : ℝ, 0 < price ∧ FixedWeightEndpoint g auxiliary A price := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  obtain ⟨price, hprice, fixed⟩ := exists_fixed_priced_weight_endpoint g auxiliary A hA
+  refine ⟨price, hprice, ?_⟩
+  intro a P cb db hcb hdb
+  obtain ⟨reserve, hr, chord, value, family⟩ := fixed P hcb hdb
+  refine ⟨reserve, hr, chord, value, ?_⟩
+  intro K L
+  obtain ⟨B, shape, use⟩ := family K L
+  refine ⟨B, shape, ?_⟩
+  intro ρ hρ hreserve analytic β hα hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall
+    σ cap start initial paid components height
+  exact use ρ hρ hreserve analytic β hα hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall initial paid
+    (ReachableQuarticComponentSupply.priced A c s hs B.block g Fstar σ components) height
 
 /-- The high observations, normalized map, prices, native tensor, height
 and chosen packet displacement all refer to the actual selected installation.
