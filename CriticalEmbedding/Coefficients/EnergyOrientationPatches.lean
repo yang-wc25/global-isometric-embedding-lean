@@ -98,12 +98,12 @@ local notation "Par" => (EnergyTangentProduct a.val × Pol)
 local notation "cent" => ((0,u) : Par)
 local notation "Good" => ({p : Par | ∀ angle : Torus (n/20),Surjective (fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c
-  (energyHemisphereFamily R a.val p.1) p.2 angle)} : Set Par)
+  (energyHemisphereFamily R a.val (Prod.fst p)) (Prod.snd p) angle)} : Set Par)
 local notation "exceptional" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "AtMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c
-local notation "Eqs" basis idx fr => spherePolynomialEquation (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+local notation "Eqs" basis:max idx:max fr:max => spherePolynomialEquation (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) D raw z sf ds x s c b R a basis idx fr
 local notation "win" => heldWindow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) x D raw z m ρ θ d ds b ε δ C s

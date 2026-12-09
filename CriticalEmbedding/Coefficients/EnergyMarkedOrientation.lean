@@ -134,8 +134,12 @@ theorem energyEquationFiber_value (B : HostCoeffs) (u : Pol) (k : Marks) (l : L�
       (originalFourierResidual (I := I₀) (M := M) (n := n) D raw z sf ds x (fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)) k.val.1 Q.val+
         angularPolynomialValue c u k.val.1 Q.val) := rfl
 
-variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
+    (solvedScalarFamily (CoupledQuint.measuring pos D.name
+      (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin (D.beforePulse+1)) =>
+        restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i point) ε))
 
 include hf in
 theorem energy_equation_coordinates (fr : Fr) (t : Par) (k : Model) (m₀ : Marks)
@@ -157,7 +161,9 @@ theorem energy_equation_coordinates (fr : Fr) (t : Par) (k : Model) (m₀ : Mark
 variable (fr : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n)
   (u : J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
     normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (k : ProjectorModel n (n-1))
-  (G : RegularProjectionGerm (Eqn fr) (0,u) k)
+  (G : RegularProjectionGerm
+    (spherePolynomialEquation (f := f) (lo := lo) (hi := hi) D raw z sf ds x s c b R a basis pivot fr)
+    (0,u) k)
 
 def centerMarkDerivative := fderiv ℝ (fun z₀ => Eqn fr ((0,u),z₀)) k
 local notation "B₀" => centerMarkDerivative (f := f) (lo := lo) (hi := hi) D raw z sf ds x s c b R a basis pivot fr u k

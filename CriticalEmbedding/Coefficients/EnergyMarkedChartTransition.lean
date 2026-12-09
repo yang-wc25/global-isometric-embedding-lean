@@ -94,8 +94,12 @@ variable (a₁ a₂ : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (
   (b₁ b₂ : Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) (i₁ : Fin (n-1))
   (i₂ : ProjectorChartIndex n (n-1) (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
   (fr₁ fr₂ : Fin (2*n-1) → HeldChartMark (CriticalEmbedding.E n) (n/20) → StressCoordinateModel n)
-  (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+  (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞
+    (solvedScalarFamily (CoupledQuint.measuring pos D.name
+      (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n)))
+      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin (D.beforePulse+1)) =>
+        restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i point) ε))
 
 local notation "P₁" => (EnergyTangentProduct a₁.val × Pol)
 local notation "P₂" => (EnergyTangentProduct a₂.val × Pol)
@@ -107,7 +111,7 @@ local notation "S₂" => spherePolynomialEquation (n := n) (M := M) (pos := pos)
   (f := f) (lo := lo) (hi := hi) D raw z sf ds x s c b R a₂ b₂ i₂.pivot fr₂
 local notation "A₀" => z.oldRows
 local notation "sw" => switchChart A₀ b₁ i₁ b₂ i₂
-local notation "mk₁" k => chartMark A₀ b₁ i₁ k
+local notation "mk₁" k:max => chartMark A₀ b₁ i₁ k
 local notation "mk₂" k => chartMark A₀ b₂ i₂.pivot k
 local notation "readEq" => energy_equation_coordinates (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R

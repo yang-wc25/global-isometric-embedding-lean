@@ -100,12 +100,12 @@ local notation "Par" => (EnergyTangentProduct a.val × Pol)
 local notation "cent" => ((0,u) : Par)
 local notation "Good" => ({p : Par | ∀ angle : Angles,Surjective (fullEnergyCompression (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c
-  (energyHemisphereFamily R a.val p.1) p.2 angle)} : Set Par)
+  (energyHemisphereFamily R a.val (Prod.fst p)) (Prod.snd p) angle)} : Set Par)
 local notation "exceptional" => exceptionalOriginalSet (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "AtMark" => fullEnergyMarkedRoot (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c
-local notation "Eqs" basis idx fr => spherePolynomialEquation (f := f) (lo := lo) (hi := hi) D raw z sf ds x s c b R a basis idx fr
+local notation "Eqs" basis:max idx:max fr:max => spherePolynomialEquation (f := f) (lo := lo) (hi := hi) D raw z sf ds x s c b R a basis idx fr
 local notation "win" => heldWindow x D raw z m ρ θ d ds b lo hi ε δ C code s
 local notation "atRow" => originalReadAt x b lo hi s
 local notation "mDim" => (n/20+(n-1-1))
@@ -119,7 +119,8 @@ namespace EnergyOrientationPatch
 
 variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
-  (H : Patch)
+  (H : EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c b R a u)
 
 theorem graph_mark_derivative_continuous (p : Par) (hp : p∈H.domain) :
     ContinuousAt (markD H.germ) p := by
@@ -137,9 +138,13 @@ theorem graph_mark_derivative_continuous (p : Par) (hp : p∈H.domain) :
   exact ((H.sm v hv).hasFDerivAt.comp (H.germ.mark v)
     (hasFDerivAt_prodMk_right (𝕜 := ℝ) v (H.germ.mark v))).fderiv
 
-variable {X : Type} [TopologicalSpace X] (y : X → Par) (p : X)
+variable {X : Type} [TopologicalSpace X]
+  (y : X → EnergyTangentProduct a.val ×
+    (J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
+      normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) (p : X)
   (inside : ∀ v,y v∈H.domain) (bad : ∀ v,y v∉Good) (cy : ContinuousAt y p)
-  (μ : X → Mk) (hits : ∀ v,AtMark (energyHemisphereFamily R a.val (y v).1) (y v).2 (μ v))
+  (μ : X → ProjectiveMark (E := normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) z.oldRows)
+  (hits : ∀ v,AtMark (energyHemisphereFamily R a.val (y v).1) (y v).2 (μ v))
   (b₀ : Basis (Fin (n-1)) ℝ (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x))
   (localFrames : ∀ m₀ : Mk,HeldFrameAt z.oldRows K m₀ (2*n-1))
   (size : mDim+cDim=2*n-1)

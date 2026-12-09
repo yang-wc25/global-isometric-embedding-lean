@@ -44,15 +44,16 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
+local notation "K" => (fun a : Torus (n/20) =>
+  LinearMap.ker (ContinuousLinearMap.toLinearMap (Hold (x,a,s))))
 local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
 
 local notation "Ang" => (Fin (n/20) → ℝ)
@@ -67,7 +68,7 @@ local notation "layout" => CoupledQuint.measuring pos D.name
 local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
 local notation "Sols" => solvedScalarFamily layout ds base ε
 
-variable (b : Module.Basis (Fin n) ℝ E₀)
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 
 local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
@@ -88,7 +89,7 @@ variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Mod" => ProjectorModel n (n-1)
 local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
-variable (a₁ a₂ : Sphere)
+variable (a₁ a₂ : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R)
   (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
 local notation "P₁" => (EnergyTangentProduct a₁.val × Pol)
@@ -100,12 +101,12 @@ open MarkedSplittingChange ResidualMarkedSplitting
 
 local notation "compAt" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
 local notation "AtHit" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
-local notation "good" a => {p : EnergyTangentProduct (a : Sphere).val × Pol |
-  ∀ α : Angles,Surjective (compAt (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
-local notation "patch" a u => EnergyOrientationPatch D raw z m ρ sf θ d ds δ C code ε x s c b R a u
-local notation "ch" a u => EnergyOrientationPatch.normChart D raw z m ρ sf θ d ds δ C code ε x s c b R a u
+local notation "good" a => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+  ∀ α : Angles,Surjective (compAt (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
+local notation "patch" a:max u:max => EnergyOrientationPatch D raw z m ρ sf θ d ds δ C code ε x s c b R a u
+local notation "ch" a:max u:max => EnergyOrientationPatch.normChart D raw z m ρ sf θ d ds δ C code ε x s c b R a u
 local notation "mat" a u => EnergyOrientationPatch.held_basis D raw z m ρ sf θ d ds δ C code ε x s c b R a u hf hs
-local notation "coef" a u => EnergyOrientationPatch.coefficient D raw z m ρ sf θ d ds δ C code ε x s c b R a u hf hs
+local notation "coef" a:max u:max => EnergyOrientationPatch.coefficient D raw z m ρ sf θ d ds δ C code ε x s c b R a u hf hs
 local notation "cDim" => (n+1-n/20)
 local notation "mDim" => (n/20+(n-1-1))
 
@@ -118,7 +119,9 @@ local notation "centered" F p U O => NormalGermChainCarriers.Centered F p U O
 
 namespace EnergyOrientationPatch
 
-variable (a : Sphere) (u : Pol) (H : patch a u)
+variable (a : EnergySphereProduct (V := EnergyColumnSpace (normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)) R)
+  (u : J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
+    normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (H : patch a u)
 local notation "Par" => (EnergyTangentProduct a.val × Pol)
 
 def atParameter (p : Par) (inH : p∈H.domain) (bad : p∉good a) :=
@@ -162,26 +165,30 @@ end EnergyOrientationPatch
 
 open NormalSheetTransition SignedNormalCharts
 
-variable (u₁ u₂ : Pol) (H : patch a₁ u₁) (J₀ : patch a₂ u₂) (p : P₁) (hp : p∈dom)
+variable (u₁ u₂ : J → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x →L[ℝ]
+    normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
+  (H : patch a₁ u₁) (J₀ : patch a₂ u₂) (p : P₁) (hp : p∈dom)
   (h₁ : p∈H.domain) (h₂ : φ p∈J₀.domain) (μ : Mk) (hit : AtHit (energyHemisphereFamily R a₁.val p.1) p.2 μ)
 
 local notation "compatible" => energy_patch_costalk_change D raw z m ρ sf θ d ds δ C code ε x s c b R hR a₁ a₂
   hf hs u₁ u₂ H J₀ p hp h₁ h₂ μ hit
-local notation "bad₁" => (compatible).choose
-local notation "bad₂" => (compatible).choose_spec.choose
+local notation "bad₁" => Exists.choose compatible
+local notation "bad₂" => Exists.choose (Exists.choose_spec compatible)
 local notation "hit₂" => hemisphere_hit D raw z m ρ sf θ d ds δ C code ε x s c R hR a₁ a₂ p hp μ hit
 local notation "S" => EnergyOrientationPatch.atParameter D raw z m ρ sf θ d ds δ C code ε x s c b R a₁ u₁ H p h₁ bad₁
 local notation "T" => EnergyOrientationPatch.atParameter D raw z m ρ sf θ d ds δ C code ε x s c b R a₂ u₂ J₀ (φ p) h₂ bad₂
 local notation "φ₀" => changeG p hp
 
 variable (target : RadiusPair (T).coord) (N : Neighborhood p)
-local notation "idx" => carrier (S).coord (T).coord φ₀ target N
+local notation "idx" => carrier (NormalGermChainCarriers.Centered.coord S)
+  (NormalGermChainCarriers.Centered.coord T) φ₀ target N
 local notation "μ₀" => EnergyOrientationPatch.markOnBox D raw z m ρ sf θ d ds δ C code ε x s c b R a₁ u₁ H p h₁ bad₁ idx
 local notation "ctr" => EnergyOrientationPatch.centerInBox D raw z m ρ sf θ d ds δ C code ε x s c b R a₁ u₁ H p h₁ bad₁ idx
 local notation "ξ₁" => coef a₁ u₁ H p h₁ μ hit bad₁
 local notation "ξ₂" => coef a₂ u₂ J₀ (φ p) h₂ μ hit₂ bad₂
 
-variable (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+variable (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
   (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (η : ℝ)
   (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε η)
 local notation "orient" => NativeOptionalFramesOn.mark_orientation_atlas x D raw z m ρ sf θ d ds b metric
