@@ -54,21 +54,21 @@ variable (mark : C(Dt,B)) (c : ℕ) (pos : 0<c)
 
 local notation "fD" => locusArrow H J f target N reflects
 local notation "srcM" => mark.comp (fD).hom
-local notation "srcτ" => flipAt S i srcM
-local notation "tarτ" => flipAt S i mark
-local notation "Φ" => lift S i srcM mark fD (fun _ => rfl)
-local notation "cΦ" => lifted_deck S i srcM mark fD (fun _ => rfl)
+local notation "srcτ" => flipAt (X := Ds) S i srcM
+local notation "tarτ" => flipAt (X := Dt) S i mark
+local notation "Φ" => lift (X := Ds) (Y := Dt) S i srcM mark fD (fun _ => rfl)
+local notation "cΦ" => lifted_deck (X := Ds) (Y := Dt) S i srcM mark fD (fun _ => rfl)
 
 def tangentProjection (j : RadiusPair J) :
     TopCat.of {v : (neighborhood J j).val // v.val∉V} ⟶ TopCat.of (Base (F := D) (a := b) j.s) :=
   let e := productCoordinates J j.s j.r j.box
   let m : C(_,_) := ⟨e,e.continuous⟩
-  TopCat.ofHom ((ContinuousMap.fst _ _).comp (m.comp ⟨Subtype.val,continuous_subtype_val⟩))
+  TopCat.ofHom (ContinuousMap.fst.comp (m.comp ⟨Subtype.val,continuous_subtype_val⟩))
 
-local notation "π₁" => base S i srcM ≫ tangentProjection (V := U) H src
-local notation "π₂" => base S i mark ≫ tangentProjection (V := V) J target
-local notation "sOp" ξ => fromClass H good srcτ (sign S i srcM) (anti S i srcM) c pos dim src π₁ (fun _ => rfl) ξ
-local notation "tOp" ξ => fromClass J other tarτ (sign S i mark) (anti S i mark) c pos dim' target π₂ (fun _ => rfl) ξ
+local notation "π₁" => base (X := Ds) S i srcM ≫ tangentProjection (V := U) H src
+local notation "π₂" => base (X := Dt) S i mark ≫ tangentProjection (V := V) J target
+local notation "sOp" ξ => fromClass H good srcτ (sign (X := Ds) S i srcM) (anti (X := Ds) S i srcM) c pos dim src π₁ (fun _ => rfl) ξ
+local notation "tOp" ξ => fromClass J other tarτ (sign (X := Dt) S i mark) (anti (X := Dt) S i mark) c pos dim' target π₂ (fun _ => rfl) ξ
 
 /-- The horizontal map is a genuine map of the two domains of signed
 simplices. In each degree the two orders of applying the Thom product
@@ -76,7 +76,7 @@ are chain-homotopic in the chosen target rectangle. -/
 def compare_arrows (ξ : costalk U a c) :
     Comparison (move (actualMap H J f target N) (sOp ξ)) (NormalThomCoverCone.pull Φ cΦ (tOp (f.push c ξ))) := by
   apply on_rectangle J V other c pos dim' target.s target.r target.hs target.hr target.box
-    (twice S i srcM) (free S i srcM)
+    (twice (X := Ds) S i srcM) (free (X := Ds) S i srcM)
   intro σ
   apply congrArg (fullIso J V other target.s target.r target.hs target.hr target.box c).hom
   rw [move_vertex,NormalThomCoverCone.pull_vertex,vertex,vertex,map_smul,actualMap_on_class]
