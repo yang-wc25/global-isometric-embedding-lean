@@ -17,6 +17,32 @@ namespace CriticalEmbedding.SignedPencils.P03
 open Module Submodule Set Filter Topology SignedPencilScratch MeasureTheory
 open scoped ContDiff MeasureTheory
 
+section FrameOperators
+
+variable {A K X H : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup H] [NormedSpace ℝ H]
+
+private theorem framePostcomp_smooth (p : X →L[ℝ] H) (col : A →L[ℝ] (K →L[ℝ] X)) :
+    ContDiff ℝ ∞ (fun v => p.comp (col v)) :=
+  (((ContinuousLinearMap.compL ℝ K X H) p).comp col).contDiff
+
+private theorem frameSlopeField_smooth [FiniteDimensional ℝ K]
+    (p : X →L[ℝ] K) (q : X →L[ℝ] H) (col : A →L[ℝ] (K →L[ℝ] X)) :
+    ContDiffOn ℝ ∞ (fun v => (q.comp (col v)).comp (p.comp (col v)).inverse)
+      {v | (p.comp (col v)).IsInvertible} := by
+  let block (v : A) : K →L[ℝ] K := p.comp (col v)
+  have hb : ContDiff ℝ ∞ block := framePostcomp_smooth p col
+  intro v hv
+  have hinv : (block v).IsInvertible := hv
+  have outer : ContDiffAt ℝ ∞
+      (ContinuousLinearMap.inverse : (K →L[ℝ] K) → (K →L[ℝ] K)) (block v) :=
+    hinv.contDiffAt_map_inverse
+  have inner : ContDiffAt ℝ ∞ (fun w => (block w).inverse) v := outer.comp v hb.contDiffAt
+  exact ((framePostcomp_smooth q col).contDiffAt.clm_comp inner).contDiffWithinAt
+
+end FrameOperators
+
 section Plane
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -39,8 +65,10 @@ private theorem frameExpansion_center :
 private def framePivotBlock (v : Fin r → X) : D →L[ℝ] D :=
   (D.projectionOnto H h).toContinuousLinearMap.comp (frameExpansion D b v)
 
-private theorem framePivotBlock_smooth : ContDiff ℝ ∞ (framePivotBlock D H h b) :=
-  contDiff_const.clm_comp (frameExpansion D b).contDiff
+private theorem framePivotBlock_smooth : ContDiff ℝ ∞ (framePivotBlock D H h b) := by
+  unfold framePivotBlock
+  exact framePostcomp_smooth (D.projectionOnto H h).toContinuousLinearMap
+    (frameExpansion D b).toContinuousLinearMap
 
 def rightFramePivotDomain : Set (Fin r → X) :=
   {v | (framePivotBlock D H h b v).IsInvertible}
@@ -67,10 +95,9 @@ def rightFramePivotSlope (v : Fin r → X) : D →L[ℝ] H :=
 
 theorem rightFramePivotSlope_smooth :
     ContDiffOn ℝ ∞ (rightFramePivotSlope D H h b) (rightFramePivotDomain D H h b) := by
-  intro v hv
-  have hi := (show (framePivotBlock D H h b v).IsInvertible from hv).contDiffAt_map_inverse.comp v
-    (framePivotBlock_smooth D H h b).contDiffAt
-  exact ((contDiffAt_const.clm_comp (frameExpansion D b).contDiff.contDiffAt).clm_comp hi).contDiffWithinAt
+  unfold rightFramePivotSlope rightFramePivotDomain framePivotBlock
+  exact frameSlopeField_smooth (D.projectionOnto H h).toContinuousLinearMap
+    (H.projectionOnto D h.symm).toContinuousLinearMap (frameExpansion D b).toContinuousLinearMap
 
 theorem rightFramePivotSlope_center : rightFramePivotSlope D H h b (fun j => (b j : X)) = 0 := by
   unfold rightFramePivotSlope
@@ -155,10 +182,13 @@ private theorem decodeFrameAxes_continuousOn :
 
 private theorem decodeFrameAxes_center (t : (i : Fin 4) → RealRowCoordinates (piv i).read.ker) :
     decodeFrameAxes piv D b (t,fun i j => (b i j : X)) = (t,0) := by
-  apply Prod.ext rfl
-  funext i
-  change frameSlopeCoordinates _ _ (rightFramePivotSlope _ _ _ _ _) = 0
-  rw [rightFramePivotSlope_center,map_zero]
+  apply Prod.ext
+  · rfl
+  · funext i
+    change frameSlopeCoordinates (D i) (fourRightPlaneComplement D i)
+      (rightFramePivotSlope (D i) (fourRightPlaneComplement D i)
+        (fourRightPlaneComplement_isCompl D i) (b i) (fun j => (b i j : X))) = 0
+    rw [rightFramePivotSlope_center,map_zero]
 
 /-- A nominated open set of direction/Grassmann axes around the
 original frame center pulls back to an open neighborhood in the common
@@ -233,10 +263,11 @@ variable {X : Type u} {E J K H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ 
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
     (β : J → P) (mask : J → ℝ) {n k : ℕ}
     (piv : Fin 4 → CubicWitnessPivot X ℝ) (pick : Fin 2 ↪ Fin 96)
-    (axes : (K × H) ≃L[ℝ] CubicKernelCoordinates W)
-    (coord : (FourCompletionSlots 96 k → ℝ) ≃L[ℝ] K)
 
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance globalCubicFrameHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+variable (axes : (K × H) ≃L[ℝ] CubicKernelCoordinates W)
+    (coord : (FourCompletionSlots 96 k → ℝ) ≃L[ℝ] K)
 
 private abbrev Domain := AmbientRightFrameAxes piv 96
 private abbrev Dirs := Fin 4 → RealRowCoordinates X
@@ -273,7 +304,7 @@ private theorem local_original_frame_charts
       (dir : ∀ i, RealChartSpace (m i) → Dirs (X := X)),
       IsOpen N ∧ z₀ ∈ N ∧ (∀ i, IsOpen (O i) ∧ ContDiffOn ℝ ∞ (par i) (O i) ∧
         ContDiffOn ℝ ∞ (dir i) (O i) ∧ m i+(n+1+n/20)<n*(n-1)+4*(n-1-96*96)) ∧
-      ∀ z ∈ N, ∀ C g, originalFourFrameSample W piv axes coord C g z →
+      ∀ z ∈ N, ∀ (C : W →ₗ[ℝ] E) (g : K →L[ℝ] H), originalFourFrameSample W piv axes coord C g z →
         (∃ L : (i : Fin 4) → Basis (Fin 96) ℝ (leftAt W C (originalRightFrameDirections piv z i)),
           LinearIndependent ℝ (fun j : FourCubicIndex 96 => (L j.1 j.2 : C.ker))) →
         (∀ i, Function.Surjective (intrinsicTerminalSchur W P C (originalRightFrameDirections piv z i))) →

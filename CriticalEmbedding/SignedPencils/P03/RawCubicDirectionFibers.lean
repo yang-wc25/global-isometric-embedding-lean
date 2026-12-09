@@ -188,6 +188,7 @@ def movingMaterialCubicFailureAt
         span ℝ (heldCubicSquare W P v (mask s.1) '' (A : Set J))=⊤) ∧
       ∀ i, allPairsCubicFailure W C (u i) (β s.1) (mask s.1)
 
+include pick in
 /-- Local original-parameter election for four cubic failures. The
 input readout is precisely the pair consisting of the original
 measured graph slope and second readings. Its actual chart mark is

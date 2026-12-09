@@ -179,9 +179,12 @@ theorem jointSchurJacobian_rank_lower {Z : Type*} [AddCommGroup Z] [Module ℝ Z
       _ = witnessRowDisplacement W C P u L R Λ δ := hrows δ hr hl
       _ = fun i => (y i : Module.Dual ℝ P) := hw
       _ = v y := funext fun _ => rfl
-  have h := rank_pair_of_vertical_values F v hv (fun a => by
+  have hfirst (a : SchurNormalArray G r) : ∃ z : Z, (F z).1 = a := by
     obtain ⟨δ,hδ⟩ := normalRowDisplacement_onto W C u L R hL hR a
-    exact ⟨realize δ,(hnorm δ).trans hδ⟩) hsecond
+    exact ⟨realize δ,(hnorm δ).trans hδ⟩
+  have h := rank_pair_of_vertical_values (Z := Z) (A := SchurNormalArray G r)
+    (H := Fin G → Module.Dual ℝ P) (K := (i : Fin G) → ↥(V i))
+    (F := F) (v := v) hv hfirst hsecond
   simpa [SchurNormalArray,Matrix,Module.finrank_pi_fintype,V,Nat.mul_assoc] using h
 
 /-- The full angular cost for G simultaneous witnesses at one original

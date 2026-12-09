@@ -57,11 +57,12 @@ private theorem original_row_combination {s : S}
   let e := materialCubicRowEquiv (T s) hM
   apply e.injective
   rw [e.apply_symm_apply]
-  change materialCubicRow (T s) (∑ j, x i l j • f i s j)=Q i l
+  change materialCubicRow (T s) (∑ j, x i l j • f i s j) = (q i l : W T s)
   rw [map_sum]
   simp only [map_smul,← hB]
   have eq := congrArg (A i).subtype ((B i).sum_repr (q i l))
-  simpa only [x,Basis.equivFun_apply,map_sum,map_smul] using eq
+  simp only [map_sum,map_smul] at eq
+  simpa only [x,Basis.equivFun_apply,Submodule.subtype_apply] using eq
 
 private theorem row_combination_smooth {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     (f : Fin 4 → A → Fin (h-3*r) → Z) (U : Set A)
@@ -79,6 +80,7 @@ private theorem moving_rights_smooth (U : Set S) (haxes : ContDiffOn ℝ ∞ axe
   convert hc using 1
   exact funext fun s => (e.symm_apply_apply _).symm
 
+include pick in
 /-- Every qualifying nearby residual in the same original measured
 graph is covered, using its own moving held image and its true test
 plane. The dimension bound charges the common slow and direction
@@ -157,7 +159,10 @@ theorem actual_moving_material_cubic_incidence
   let J' := (c : Fin k → J₀) × I c
   let O' := fun j : J' => O j.1 j.2 ∩ (fun t => (g j.1 j.2 t).2) ⁻¹' sharedGrassmannFrameOpen ρ
   let out := fun (j : J') t => ((g j.1 j.2 t).1,sharedGrassmannSection ρ (g j.1 j.2 t).2)
-  have hdimN : finrank ℝ N=h-4*r := by omega
+  have hdimN : finrank ℝ N=h-4*r := by
+    change finrank ℝ N + (4*r+k) + 4*r = finrank ℝ Z at hN
+    rw [hslots,hZ] at hN
+    omega
   have hbase : finrank ℝ Base=finrank ℝ S+k*finrank ℝ N := by
     simp [Base,Module.finrank_prod,Module.finrank_pi_fintype]
   refine ⟨V,J',inferInstance,fun j => m j.1 j.2,O',out,hV,⟨hcenter₁,hcenter₂⟩,hsU,?_,?_⟩
@@ -168,7 +173,8 @@ theorem actual_moving_material_cubic_incidence
       (sharedGrassmannFrameOpen_open ρ)
     refine ⟨hO',(hh.fst.mono inter_subset_left).prodMk ((sharedGrassmannSection_smooth ρ).comp
       (hh.snd.mono inter_subset_left) (fun _ h => h.2)),?_⟩
-    simpa only [hbase,hdimN,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using hdim
+    simpa only [fee,hbase,hdimN,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
+      Nat.cast_id] using hdim
   · intro s hs C G hM hρ hG hR hi L hL P v hv hpdim hσ hgen hbudget herase hbad
     let Wₛ := W T s
     let u := dir piv D axes s
@@ -207,7 +213,7 @@ theorem actual_moving_material_cubic_incidence
         rw [hcommon]
         have h₁ := fourPoint_frozen_dimension Wₛ C u BR P i (b i ∘ pick)
         omega
-      simpa only [fee,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using
+      simpa only [fee,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_id] using
         Finset.sum_le_sum (s := (Finset.univ : Finset (Fin 4))) (fun i _ => hr i)
     have hel : eligibleMaterialCubicRows T' β' mask' F R' pick fee p e z := by
       refine ⟨P,v,X₀,u,B,hv,hB,?_,hgen,hbudget,herase,hfee⟩

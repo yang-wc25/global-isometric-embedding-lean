@@ -155,6 +155,7 @@ variable {M V X Z K H E J : Type*}
 local instance (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 
+include pick in
 /-- One original rotation supplies countably many regular homogeneous
 systems for each of its material pencils, simultaneously at all
 marks. No normalization, local rank chart or cubic witness appears
