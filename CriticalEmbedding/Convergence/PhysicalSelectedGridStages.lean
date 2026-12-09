@@ -147,6 +147,73 @@ theorem physicalGrid_source_spectrum (L : Site) (U V Z : Weight) (i : Fin 3) (P 
   · exact (quartic_physical_integer_word_tables ka kb kc p _ y u v one (two (by decide)) (three (by decide))).2.2
 
 end Spectrum
+
+private theorem primary_character_on_cover (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
+    (a : Fin U.weight.count) : primaryIntegerCharacter (U.label a) = 1 ∨
+      primaryIntegerCharacter (U.label a) = -1 := by
+  rcases cover.label a with pos | neg
+  · rw [pos]
+    simp
+  · rw [neg]
+    simp
+
+/-- A surviving quadratic label has a nonzero folded source somewhere on
+its original cell. Neither orientation of a single character can survive. -/
+theorem selected_quadratic_label_no_single_character (L : Site) (U : Weight) (cover : MixedPrimaryCover L U)
+    (zero : U.weight.mean = 0) (b : ι) (P : Finset κ) (O : Set X) (l : Row)
+    (selected : l ∈ selectedReturnWordSet P 2 O (L.forcing U U U 0 b)) :
+    ¬(primaryIntegerCharacter l = 1 ∨ primaryIntegerCharacter l = -1) := by
+  intro single
+  obtain ⟨_,_,_,z,_,u,v,active⟩ := selectedReturnWordSet_spec selected
+  let ka := U.carriers (L.phase b) (L.wavelength b)
+  change foldedIntegerSource (-physicalGramCoefficients ka ka (L.chart b) z u v) l ≠ 0 at active
+  have opposite : primaryIntegerCharacter (-l) = 1 ∨ primaryIntegerCharacter (-l) = -1 := by
+    rw [map_neg]
+    omega
+  have pos := primaryGram_no_single_character ka zero (primary_character_on_cover L U cover)
+    (L.chart b) z u v l single
+  have neg := primaryGram_no_single_character ka zero (primary_character_on_cover L U cover)
+    (L.chart b) z u v (-l) opposite
+  have present := (foldedIntegerSource_ne_zero_iff _ _).1 active
+  simp [pos.1,pos.2,neg.1,neg.2] at present
+
+/-- Global exclusion of the two primary characters in the installed label
+list kills the cubic mean, including the terms involving the smooth
+quadratic position. This comparison can be made in every observer. -/
+theorem cubic_formalMean_zero_of_quadratic_labels (L : Site) (U V Z : Weight) (cover : MixedPrimaryCover L U)
+    (zero : U.weight.mean = 0)
+    (labels : ∀ a, ¬(primaryIntegerCharacter (V.label a) = 1 ∨ primaryIntegerCharacter (V.label a) = -1))
+    (b : ι) (u v z : X) :
+    (mixedChartLift L U V Z 1).formalMean b (L.chart b) u v z = 0 := by
+  let ka := U.carriers (L.phase b) (L.wavelength b)
+  let kb := V.carriers (L.phase b) (L.wavelength b)
+  have cross (p q : X) : (physicalGramCoefficients ka kb (L.chart b) z p q).1 0 = 0 := by
+    refine (physicalGram_zero_of_no_resonance ka kb (L.chart b) z p q 0 ?_).1
+    intro a c active _
+    have first : primaryIntegerCharacter (ka.slotLabel a) = 1 ∨ primaryIntegerCharacter (ka.slotLabel a) = -1 := by
+      cases a with
+      | none => exact (active (realVelocityCoefficients_none_of_zero_mean _ zero (L.chart b) z p)).elim
+      | some a => exact primary_character_on_cover L U cover a
+    have second : ¬(primaryIntegerCharacter (kb.slotLabel c) = 1 ∨
+        primaryIntegerCharacter (kb.slotLabel c) = -1) := by
+      cases c with
+      | none => simp [LiftedWeightCarriers.slotLabel]
+      | some c => exact labels c
+    constructor
+    · intro same
+      have read := congrArg primaryIntegerCharacter same
+      rw [map_zero,map_sub] at read
+      omega
+    · intro same
+      have read := congrArg primaryIntegerCharacter same
+      rw [map_zero,map_add] at read
+      omega
+  have right := (physicalGram_zero_transpose kb ka (L.chart b) z u v).trans (cross v u)
+  change -((physicalGramCoefficients ka kb (L.chart b) z u v).1 0+
+    (physicalGramCoefficients kb ka (L.chart b) z u v).1 0) = 0
+  rw [cross u v,right]
+  simp
+
 variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ F)
   (site : Site) (phase : κ → M → ℝ) (wave : κ → ℝ) (r m : ℕ)
   (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
@@ -164,6 +231,81 @@ local notation "grade" => quarticFeedbackBase m d
 local notation "coarse" => (blockExponent r)
 local notation "fine" => (blockExponent r+2*P.β)
 local notation "coarseRadius" => Real.sqrt (site.amplitude^coarse)
+
+/-- A first output carrying the surviving quadratic labels supplies the
+empty cubic mean on the material grid, with its original field and
+carrier list. Its words can come from different charts and cells. -/
+def selectedQuadratic_cubicMeanData (U V Z : Weight) (cover : MixedPrimaryCover L U)
+    (zero : U.weight.mean = 0)
+    (selected : ∀ a, ∃ (b : ι) (P : Finset κ) (O : Set X),
+      V.label a ∈ selectedReturnWordSet P 2 O (L.forcing U U U 0 b)) :
+    MaterialGridMeanData (q := q) j β basis site phase wave r m rawRates rawCost U V Z 1 := by
+  let means : Fin 0 → QuarticMeanField n M := fun a ↦ Fin.elim0 a
+  have field : (finiteNormalMean Finset.univ means).field = (0 : M → Y) := by simp [finiteNormalMean]
+  have labels (a : Fin V.weight.count) :
+      ¬(primaryIntegerCharacter (V.label a) = 1 ∨ primaryIntegerCharacter (V.label a) = -1) := by
+    obtain ⟨b,P,O,hit⟩ := selected a
+    exact selected_quadratic_label_no_single_character L U cover zero b P O (V.label a) hit
+  have formal := cubic_formalMean_zero_of_quadratic_labels L U V Z cover zero labels
+  have zeroJet (z : X) (k : ℕ) :
+      Nonempty (QuarticComponentJet (fun _ : X ↦ (0:ℝ)) z k L.δ 0) := by
+    refine ⟨⟨univ,isOpen_univ,mem_univ _,contDiffWithinAt_const,?_⟩⟩
+    cases k with
+    | zero => simp [norm_iteratedFDerivWithin_zero]
+    | succ k => simp [iteratedFDerivWithin_const_of_ne (Nat.succ_ne_zero k)]
+  refine { count := 0, summands := means, value := fun _ _ ↦ 0, error := fun _ _ _ ↦ 0,
+           movement := ?_, remaining := ?_, paidPosition := ?_, paidError := ?_, jets := ?_ }
+  · intro a z hz
+    rw [field]
+    have jets (k : ℕ) : ‖iteratedFDeriv ℝ k (fun _ : X ↦ (0 : X →L[ℝ] Y)) z‖ = 0 := by
+      cases k with
+      | zero => simp [norm_iteratedFDeriv_zero]
+      | succ k => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k)]
+    have free : meanObservationPrice (fun _ : X ↦ (0:Y)) z (grade 1) L.δ = 0 := by
+      simp [meanObservationPrice,jets]
+    simpa only [Function.comp_def,Pi.zero_apply] using free.le
+  · intro a z hz k hk u v
+    refine ⟨univ,(fun t ↦ Fin.elim0 t),(fun _ ↦ (0:ℝ)),0,0,isOpen_univ,mem_univ _,?_,by simp,?_,?_⟩
+    · intro t
+      exact Fin.elim0 t
+    · simpa only [formal,sub_zero] using zeroJet z k
+    · simpa using zeroJet z k
+  · intro a z hz
+    simp only [mul_zero]
+    exact mul_nonneg (rawCost.meanMovement 1).property
+      (mul_nonneg (Real.rpow_nonneg site.positive.le _) (Real.rpow_nonneg (Real.rpow_nonneg site.positive.le _) _))
+  · intro a z hz k hk
+    simp only [mul_zero]
+    exact mul_nonneg (rawCost.meanError 1).property (Real.rpow_nonneg site.positive.le _)
+  · intro l hl a z hz
+    refine ⟨fun _ ↦ (0:ℝ),⟨by simp,?_⟩,?_⟩
+    · simpa using (rawCost.mean l).value_nonneg site.positive.le (Real.rpow_nonneg site.positive.le _) τ (l.val+1)
+    · intro t
+      exact Fin.elim0 t
+
+@[simp] theorem selectedQuadratic_cubicMeanData_count (U V Z : Weight) (cover : MixedPrimaryCover L U)
+    (zero : U.weight.mean = 0)
+    (selected : ∀ a, ∃ (b : ι) (P : Finset κ) (O : Set X),
+      V.label a ∈ selectedReturnWordSet P 2 O (L.forcing U U U 0 b)) :
+    (selectedQuadratic_cubicMeanData (q := q) j β basis site phase wave r m rawRates rawCost
+      U V Z cover zero selected).count = 0 := rfl
+
+/-- The component assembly indexed by the actual quadratic grid entries
+inherits each selected label from its own cell. The smooth mean and both
+quadratures of this first return remain the supplied components. -/
+def selectedGridComponents_cubicMeanData {Cut : Type*} [Fintype Cut]
+    (U Z : Weight) (cover : MixedPrimaryCover L U) (zero : U.weight.mean = 0)
+    (origin : Cut → ι) (palette : Cut → Finset κ) (cell : Cut → Set X) :
+    let labels := fun c ↦ selectedReturnWordSet (palette c) 2 (cell c) (L.forcing U U U 0 (origin c))
+    let count := Fintype.card (MixedGridEntries labels)
+    ∀ (D : QuarticComponentData n ι count) (mean : QuarticMeanField n M) (modes : Fin count → QuarticModeField n M),
+      MaterialGridMeanData (q := q) j β basis site phase wave r m rawRates rawCost U
+        ⟨QuarticWeight.fromComponents D.wavelength mean modes,mixedGridLabel labels⟩ Z 1 := by
+  intro labels count D mean modes
+  apply selectedQuadratic_cubicMeanData j β basis site phase wave r m rawRates rawCost U _ Z cover zero
+  intro a
+  let entry := mixedGridIndex labels a
+  exact ⟨origin entry.1,palette entry.1,cell entry.1,entry.2.property⟩
 
 variable (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
   (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) → gridCardinalStencil (nativeChart (site.chart a) (o a) b x) ⊆ box)
@@ -1193,6 +1335,11 @@ end FiniteMenu
 
 #print axioms PrimaryChirpedMenu.exists_selected_quartic_with_zero_cubic_mean
 #print axioms PrimaryChirpedMenu.exists_selected_quartic
+
+#print axioms selected_quadratic_label_no_single_character
+#print axioms cubic_formalMean_zero_of_quadratic_labels
+#print axioms selectedQuadratic_cubicMeanData
+#print axioms selectedGridComponents_cubicMeanData
 
 #print axioms selectedGrid_physical_principal_sum
 #print axioms selectedGridInputs_of_material
