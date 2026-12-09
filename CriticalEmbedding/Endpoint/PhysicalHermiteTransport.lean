@@ -2392,7 +2392,7 @@ theorem physicalHermite_projected_strain_residual
       W (P t) - T (P t) =
         (W.comp P - T) (R₀ ((B₀ - B) (P t))) - err (P₀ (P t)) ∧
       ‖W (P t) - T (P t)‖ ≤
-        (‖W.comp P - T‖ * ‖R₀‖ * ‖B - B₀‖ + ‖err‖ * ‖P₀‖) * ‖P‖ * ‖t‖ := by
+        (‖(W.comp P - T).comp R₀‖ * ‖B - B₀‖ + ‖err‖ * ‖P₀‖) * ‖P‖ * ‖t‖ := by
   intro P P₀ row t
   let u := P t
   let d := R₀ ((B₀ - B) u)
@@ -2419,18 +2419,19 @@ theorem physicalHermite_projected_strain_residual
     calc
       _ ≤ ‖B₀ - B‖ * ‖u‖ := (B₀ - B).le_opNorm u
       _ = _ := by rw [norm_sub_rev B₀ B]
-  have liftPrice : ‖d‖ ≤ ‖R₀‖ * (‖B - B₀‖ * ‖u‖) :=
-    (R₀.le_opNorm _).trans (mul_le_mul_of_nonneg_left rowPrice (norm_nonneg R₀))
+  have normalPrice : ‖N d‖ ≤ ‖N.comp R₀‖ * (‖B - B₀‖ * ‖u‖) := by
+    change ‖(N.comp R₀) ((B₀ - B) u)‖ ≤ _
+    exact ((N.comp R₀).le_opNorm _).trans
+      (mul_le_mul_of_nonneg_left rowPrice (norm_nonneg _))
   have errPrice : ‖err (P₀ u)‖ ≤ ‖err‖ * (‖P₀‖ * ‖u‖) :=
     (err.le_opNorm _).trans (mul_le_mul_of_nonneg_left (P₀.le_opNorm u) (norm_nonneg err))
   calc
     ‖W u - T u‖ = ‖N d - err (P₀ u)‖ := congrArg norm residual
     _ ≤ ‖N d‖ + ‖err (P₀ u)‖ := norm_sub_le _ _
-    _ ≤ ‖N‖ * (‖R₀‖ * (‖B - B₀‖ * ‖u‖)) + ‖err‖ * (‖P₀‖ * ‖u‖) :=
-      add_le_add ((N.le_opNorm d).trans
-        (mul_le_mul_of_nonneg_left liftPrice (norm_nonneg N))) errPrice
-    _ = (‖N‖ * ‖R₀‖ * ‖B - B₀‖ + ‖err‖ * ‖P₀‖) * ‖u‖ := by ring
-    _ ≤ (‖N‖ * ‖R₀‖ * ‖B - B₀‖ + ‖err‖ * ‖P₀‖) * (‖P‖ * ‖t‖) :=
+    _ ≤ ‖N.comp R₀‖ * (‖B - B₀‖ * ‖u‖) + ‖err‖ * (‖P₀‖ * ‖u‖) :=
+      add_le_add normalPrice errPrice
+    _ = (‖N.comp R₀‖ * ‖B - B₀‖ + ‖err‖ * ‖P₀‖) * ‖u‖ := by ring
+    _ ≤ (‖N.comp R₀‖ * ‖B - B₀‖ + ‖err‖ * ‖P₀‖) * (‖P‖ * ‖t‖) :=
       mul_le_mul_of_nonneg_left (P.le_opNorm t) (by positivity)
     _ = _ := (mul_assoc _ _ _).symm
 
