@@ -93,7 +93,8 @@ theorem exists_moving_gaussian_mark_with_guard (good : P → Prop) (j : S ≃ₗ
     obtain ⟨_,_,_,hτ,_,_,point,ht,hhit,_,_,hdiv,hgauss⟩ := hwork y hy
     obtain ⟨hθ,hb,hQ,h₂,_,hr,hl,hgs,hg,hΩ,_,_,hHs,_,_,_,hgram,_⟩ := point (τ y) ⟨ht.1.le,ht.2.le⟩
     have htick : ContDiffAt ℝ ∞ tick y := contDiffAt_id.prodMk hτ
-    have hc : ContDiffAt ℝ ∞ (fun v => θ (tick v)) y := hθ.comp y htick
+    have hc : ContDiffAt ℝ ∞ (fun v => θ (tick v)) y :=
+      ContDiffAt.comp (f := tick) (g := θ) y hθ htick
     have hx : ContDiffAt ℝ ∞ x y := by
       have h : ContDiffAt ℝ ∞ (fun v => (chart.symm (θ (tick v))).2) y :=
         contDiff_snd.contDiffAt.comp y (chart.symm.contDiff.contDiffAt.comp y hc)
@@ -191,8 +192,13 @@ theorem moving_gaussian_host_hit_of_window {r : ℕ} (hr : 4 ≤ r) (j : S ≃�
   let loc := fun y : J × ℝ => coord (y.1.1,x y)
   have hshape : ContinuousAt (fun y : J × ℝ => y.1.1) o := (continuous_fst.comp continuous_fst).continuousAt
   have hmap : ContinuousAt (fun y : J × ℝ => (y.1.1,x y)) o := hshape.prodMk hx.continuousAt
-  have hloc : ContinuousAt loc o := hcont.comp hmap
-  have hball := hloc.eventually (hcoord.symm ▸ Metric.ball_mem_nhds z hbound.2.2.2.1)
+  have hloc : ContinuousAt loc o :=
+    ContinuousAt.comp (f := fun y : J × ℝ => (y.1.1,x y)) (g := coord) hcont hmap
+  have hcenter : loc o = z := hcoord
+  have hball₀ : Metric.ball z δ ∈ 𝓝 (loc o) := by
+    rw [hcenter]
+    exact Metric.ball_mem_nhds z hbound.2.2.2.1
+  have hball : ∀ᶠ y in 𝓝 o, loc y ∈ Metric.ball z δ := hloc.eventually hball₀
   have hCb := hshape.eventually (Metric.closedBall_mem_nhds C hbound.2.2.1)
   refine ⟨d,ψ,z,ρ,δ,p,τ,s,k,q,loc,b,Q,g,H,hbound,hs,hk,hcoord,hloc,?_⟩
   filter_upwards [hnear,hball,hCb,hmap.tendsto.eventually hcovered] with y hh hw hCw hcv
