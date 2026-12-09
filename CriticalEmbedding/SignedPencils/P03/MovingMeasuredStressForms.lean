@@ -18,13 +18,14 @@ namespace CriticalEmbedding.SignedPencils.P03
 open Module Set Submodule Filter Topology CriticalEmbedding.Endpoint
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation CriticalEmbedding.Incidence
 open SignedPencilScratch
-open GlobalEmbedding.Paper (supportedKernelRightBlock supportedRankKernelGraph)
+open GlobalEmbedding.Paper (supportedKernelRightBlock supportedRankKernelGraph supportedRankKernelChartOperator)
 set_option maxHeartbeats 1200000
+set_option backward.isDefEq.respectTransparency false
 open scoped ContDiff
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 section Family
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {X Z S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup S] [NormedSpace ℝ S] {n : ℕ}

@@ -89,7 +89,8 @@ theorem exists_open_independent_squares
     apply continuousAt_pi.mpr
     intro k
     have hu : ContinuousAt (fun y : Fin 2 → RealChartSpace d => φ (y i)) z :=
-      (hφ.continuousOn.continuousAt (hU.mem_nhds (hz i))).comp ((continuous_apply i).continuousAt (x := z))
+      ContinuousAt.comp (g := φ) (f := fun y : Fin 2 → RealChartSpace d => y i) (x := z)
+        (hφ.continuousOn.continuousAt (hU.mem_nhds (hz i))) ((continuous_apply i).continuousAt (x := z))
     change ContinuousAt (fun y : Fin 2 → RealChartSpace d => M (base k) (φ (y i)) (φ (y i))) z
     exact ((M (base k)).continuous.continuousAt.comp hu).clm_apply hu
   have hl : ∀ᶠ y : Fin 2 → RealChartSpace d in 𝓝 z, ∀ i, y i ∈ U :=
@@ -158,7 +159,8 @@ theorem squareZeroCone_projective_cover {t : ℕ} (hbound : SquareZeroBranchBoun
     cases a with
     | inl a => exact ((ContinuousLinearMap.proj i : RealChartSpace n →L[ℝ] ℝ).analyticAt v).sub analyticAt_const
     | inr a =>
-      exact ((M (F (b a))).analyticAt_bilinear (e.symm v,e.symm v)).comp
+      exact AnalyticAt.comp (f := fun x : RealChartSpace n => (e.symm x, e.symm x))
+        ((M (F (b a))).analyticAt_bilinear (e.symm v, e.symm v))
         ((e.symm.analyticAt v).prod (e.symm.analyticAt v))
   have hz (i : Fin n) (v : RealChartSpace n) :
       (∀ a, eqn i a v = 0) ↔ v i=1 ∧ e.symm v ∈ materialSquareZeroCone M F := by
