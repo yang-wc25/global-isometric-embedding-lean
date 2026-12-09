@@ -95,8 +95,11 @@ theorem physical_crossing_traces_in_full_jet_reserve (j : S ≃ₗ[ℝ] Symmetri
   refine ⟨hon,hτ.comp jet (contDiffAt_id.prodMk contDiffAt_const),hθ,hmem,?_,?_,?_,?_,?_⟩
   · simpa only [hangj] using hsg
   · refine ⟨fun i => ⟨realRowsOfChart_continuousAt (r ∘ wj) (g ∘ wj) t₀
-      (fun k => (hrs k).continuousAt.comp hws.continuous.continuousAt) (hgs.continuousAt.comp hws.continuous.continuousAt) i,
-      (hQs i).continuousAt.comp hws.continuous.continuousAt⟩,hslope',?_⟩
+      (fun k => ContinuousAt.comp (f := wj) (g := fun z => r z k)
+        (hrs k).continuousAt hws.continuous.continuousAt)
+      (ContinuousAt.comp (f := wj) (g := g) hgs.continuousAt hws.continuous.continuousAt) i,
+      ContinuousAt.comp (f := wj) (g := fun z => Q z i)
+        (hQs i).continuousAt hws.continuous.continuousAt⟩,hslope',?_⟩
     filter_upwards [he] with t ht
     obtain ⟨_,_,_,hd,_,hr,hQ,_,_,hΩ,_,hdne,_,hH,hHU,hp,hG,_⟩ := point t ht
     have hb (i) : b (y t) i ∈ (mixedStressPencil j jet.1 (ξ (y t))).ker :=

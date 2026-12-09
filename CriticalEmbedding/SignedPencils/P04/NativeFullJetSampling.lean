@@ -137,8 +137,10 @@ theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
     rw [h.2.1] at hh
     exact hh
   let ξ := fun w : Raw × Z => chart (1,ψ w)
-  have hbaseΨ : Ψ (x t₀) = z₀ := ((href z₀ hzW).trans hΦ) ▸ (hpts v₀ hvU z₀ hzW).2.1
-  have hcΨ := hΨ.continuousAt.comp hx.continuousAt
+  have hchartCenter : ψ (v₀,z₀) = x t₀ := (href z₀ hzW).trans hΦ
+  have hbaseΨ : Ψ (x t₀) = z₀ := (congrArg Ψ hchartCenter).symm.trans (hpts v₀ hvU z₀ hzW).2.1
+  have hcΨ : ContinuousAt (Ψ ∘ x) t₀ :=
+    ContinuousAt.comp (f := x) (g := Ψ) hΨ.continuousAt hx.continuousAt
   have hsame : (fun t => ξ (v₀,Ψ (x t))) =ᶠ[𝓝 t₀] (fun t => chart (1,x t)) := by
     filter_upwards [hnode,hx.continuousAt.eventually (hE.mem_nhds hxE),
       hcΨ.eventually (hbaseΨ.symm ▸ hW.mem_nhds hzW)] with t ht he hw
@@ -156,14 +158,16 @@ theorem exists_smooth_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
   have hσ : ContinuousAt stress center :=
     (((schur_graphs_smooth_at_pivot C₀ C₀ hpivot).1.comp center hCs.contDiffAt).clm_apply contDiffAt_const).continuousAt
   have hσK : ∀ᶠ w in 𝓝 center, stress w ∈ (shape w).ker := by
-    have hpi := ((rankQBlockA_contDiff C₀).continuous.continuousAt.comp (hCs.continuous.continuousAt (x:=center))).eventually
+    have hpi := (ContinuousAt.comp (f := shape) (g := rankQBlockA C₀)
+      (rankQBlockA_contDiff C₀).continuous.continuousAt (hCs.continuous.continuousAt (x := center))).eventually
       (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hpivot)
     filter_upwards [hpi] with w hw
     rw [← shape_kernel_graph_range C₀ (shape w) hon hw]
     exact ⟨σ,rfl⟩
   have hξc := (hξ center ho).1.continuousAt
   have hsigned : ContinuousAt (fun w => sign * mixedStressCovector j (ξ w) (ξ w) (stress w)) center :=
-    continuousAt_const.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hξc).clm_apply hξc).clm_apply hσ)
+    continuousAt_const.mul (((ContinuousAt.comp (f := ξ) (g := ⇑(ambientMixedAngularPencil j))
+      (ambientMixedAngularPencil j).continuous.continuousAt hξc).clm_apply hξc).clm_apply hσ)
   have hp₀ : 0 < sign * mixedStressCovector j (ξ center) (ξ center) (stress center) := by
     change 0 < sign * mixedStressCovector j (ξ (v₀,Ψ (x t₀))) (ξ (v₀,Ψ (x t₀))) (rankQKernelGraph C₀ C₀ σ)
     rw [hsame.self_of_nhds]

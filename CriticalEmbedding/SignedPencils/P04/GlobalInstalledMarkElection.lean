@@ -137,13 +137,16 @@ theorem ReferenceCubicMarkRows.exists_submersive_patch
     intro g
     obtain ⟨hC,hξ,hr,hQ,_⟩ := (hO hz).1.2 g
     exact markedShapeJetColumns_smooth j metric hm e ξ r Q C dC z g (hO hz).1.1.1 (hO hz).1.1.2 hC hξ hr hQ
-  have H := ((hdiff (0,x) hx).differentiableAt (by simp)).hasFDerivAt.comp (0 : Raw)
-    ((hasFDerivAt_id (0 : Raw)).prodMk (hasFDerivAt_const (𝕜 := ℝ) x (0 : Raw)))
+  have hchain : fderiv ℝ (fun q : Raw => read (q,x)) 0 =
+      (fderiv ℝ read (0,x)).comp (ContinuousLinearMap.inl ℝ Raw Z) := by
+    have H := ((hdiff (0,x) hx).differentiableAt (by simp)).hasFDerivAt.comp (0 : Raw)
+      (hasFDerivAt_prodMk_left (0 : Raw) x)
+    with_unfolding_all exact H.fderiv
   have hsub : Function.Surjective (fderiv ℝ read (0,x)) := by
     intro t
     obtain ⟨q,hq⟩ := hon t
     change fderiv ℝ (fun q => moving (splitGlobalReadings (sample q))) 0 q = t at hq
-    rw [← hmatch.fderiv_eq,H.fderiv] at hq
+    rw [← hmatch.fderiv_eq,hchain] at hq
     exact ⟨(q,0),hq⟩
   refine ⟨ξ,r,Q,O,hopen,hx,fun z hz => (hdiff z hz).contDiffWithinAt,hsub,?_⟩
   intro z hz g
