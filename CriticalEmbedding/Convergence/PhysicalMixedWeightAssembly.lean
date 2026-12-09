@@ -790,6 +790,8 @@ end InstalledWord
 
 #print axioms MixedIntegerWord.purchasedPiece
 #print axioms mixedPurchasedPiece_ready
+#print axioms MixedIntegerWord.Raw
+#print axioms MixedIntegerWord.Raw.mk
 
 end CriticalEmbedding.Convergence
 end
