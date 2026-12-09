@@ -1,0 +1,62 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796783596440",
+  "timestamp_utc": "2026-12-09T02:34:45Z",
+  "commit_sha": "6b8d469706f19d1968aecdefddc5778d3f546a9e",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 9,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.MaterialTargetJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_power_placed_history_center_mean_jet",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_placed_history_center_mean_jet_of_cutoff_sign",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_placed_history_center_mean_jet_of_center_collar",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_placed_history_normal_reading",
+    "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_registered_cell_error_jets"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/MaterialTargetJets.lean": {
+      "bytes": 361420,
+      "git_blob_sha": "5c42cb7b5698396e913f3f527cee9517d1cc9dfb"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+      "exit_code": 1,
+      "duration_sec": 71.46,
+      "output_bytes": 1207702
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 262,
+      "git_blob_sha": "fdaa13e1ace002eb9dba74d69e0e4c006d23ebc1"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 142.14
+}
