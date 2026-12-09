@@ -826,16 +826,17 @@ theorem exists_placed_physicalSourceRow_meanJets
       (Ω a) (cellSet a) v (Δ a) (J+1) (cG a) (G₀ a) (R₀ a) (R_B a) (F₀ a) (E₀ a))
     (frameCap : ∀ a, (2:ℝ)^(J+1)*(F₀ a:ℝ)*(E₀ a:ℝ) ≤ (prices l).frame)
     (w : Fin count → X → StrongDual ℝ S) (hw : ∀ a, ContDiffOn ℝ ∞ (w a) (Ω a))
-    (upper A B : Fin count → ℝ) (row : (a : Fin count) → Fin (rank a) → ℝ)
-    (guards : ∀ a z, z ∈ cellSet a → normalRowEntryMap (L).slope (gridFc a)
-      (physicalShapeColumns (frame a) (strength a)) z ∈ FirstJetClass.firstJets (upper a) (prices l).reserve)
-    (rows : ∀ a t, WeightedJetBound (J+1) v (cellSet a)
-      (normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t)) (row a t))
+    (rowZero : Fin count → ℝ≥0)
+    (values : ∀ a t z, z ∈ cellSet a →
+      ‖normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t) z‖ ≤ rowZero a)
+    (floor : ∀ a z, z ∈ Ω a → ∀ t : E (rank a), (prices l).reserve*‖t‖ ≤
+      ‖normalRowSynthesis (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a)) z t‖)
+    (A B : Fin count → ℝ)
     (source : ∀ a, WeightedJetBound (J+1) v (cellSet a) (w a) (A a))
     (projection : ∀ a, WeightedJetBound (J+1) v (cellSet a)
       (fun z ↦ metricKernelProjection (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
         (physicalMaterialShapeRow j (L).slope (gridFc a) (frame a) (strength a) z)) (B a))
-    (rowCap : ∀ a, ∑ t,row a t ≤ (prices l).rows)
+    (rowCap : ∀ a, (rank a:ℝ)*max (rowZero a:ℝ) (R₀ a*Δ a) ≤ (prices l).rows)
     (stress : ‖normalMeanStressReader j‖ ≤ (prices l).stress)
     (many : ∀ c, (Finset.univ.filter (fun a ↦ slot a = c)).card ≤ (prices l).components)
     (primitive : ∀ a, A a+2^(J+1)*A a*B a ≤
@@ -862,6 +863,19 @@ theorem exists_placed_physicalSourceRow_meanJets
       MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ l.castSucc means := by
   classical
   intro charts cuts outside C read
+  let row := fun (a : Fin count) (_ : Fin (rank a)) ↦ max (rowZero a:ℝ) (R₀ a*Δ a)
+  let upper := fun a ↦ ‖bilinearEntries n‖*∑ _ : Fin (rank a),(rowZero a:ℝ)
+  have shapes (a) : PhysicalShapeRowSource (L).slope (prices l).reserve (gridFc a)
+      (frame a) (strength a) (Ω a) :=
+    ⟨(prices l).reserve.property,fun z hz ↦ (geometry a).smooth.contDiffAt ((openDomain a).mem_nhds hz),floor a⟩
+  have guards (a) (z) (hz : z ∈ cellSet a) : normalRowEntryMap (L).slope (gridFc a)
+      (physicalShapeColumns (frame a) (strength a)) z ∈ FirstJetClass.firstJets (upper a) (prices l).reserve :=
+    (shapes a).entryClass_of_row_values (buffered a hz) (fun _ ↦ (rowZero a:ℝ)) (fun t ↦ values a t z hz)
+  have rows (a) (t : Fin (rank a)) : WeightedJetBound (J+1) v (cellSet a)
+      (normalizedNormalShapeRow (L).slope (gridFc a) (physicalShapeColumns (frame a) (strength a) t)) (row a t) :=
+    (geometry a).shapeRow_jets (ell := v) (fun _ ↦ (rowZero a:ℝ)) (fun _ ↦ (rowZero a).2) (values a) t
+  have rowCap' (a) : ∑ t,row a t ≤ (prices l).rows := by
+    simpa only [row,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using rowCap a
   have columns (a) : JetBudget (J+1) v (charts a).domain
       ((charts a).support ∩ cellSet a) (charts a).frame (prices l).frame := by
     have paid := (geometry a).strengthenedFrame_jets (ell := v) (openDomain a) (buffered a) (F₀ a).2 (E₀ a).2
@@ -877,7 +891,7 @@ theorem exists_placed_physicalSourceRow_meanJets
     (fun a t ↦ ⟨(rows a t).1,fun d hd z hz ↦ (rows a t).2 d hd z hz.1⟩) columns
     (fun a ↦ ⟨(source a).1,fun d hd z hz ↦ (source a).2 d hd z hz.1⟩)
     (fun a ↦ ⟨(projection a).1,fun d hd z hz ↦ (projection a).2 d hd z hz.1⟩)
-    rowCap (fun _ ↦ stress) many primitive
+    rowCap' (fun _ ↦ stress) many primitive
   refine ⟨means,?_,paid⟩
   intro a
   exact ⟨((placed a).1).trans (image_mono Set.inter_subset_left),
