@@ -47,6 +47,25 @@ structure PhysicalSourceRowGeometry {S : Type*} [NormedAddCommGroup S] [InnerPro
   frameJets : ∀ d ≤ N, ∀ x ∈ Z, ell^d*‖iteratedFDeriv ℝ d frame x‖ ≤ F₀ ∧
     ell^d*‖iteratedFDeriv ℝ d strength x‖ ≤ E₀
 
+/-- The strengthened frame of this carrier inherits the product of its
+two sampled jet prices at the same scale. -/
+theorem PhysicalSourceRowGeometry.strengthenedFrame_jets {S : Type*}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {j : S ≃ₗ[ℝ] SymmetricSquare X} {μ : ℝ} {G : X → Y}
+    {frame : X → Q →L[ℝ] Y} {strength : X → Q →L[ℝ] Q} {Ω Z : Set X}
+    {ell : {s : ℝ // 0 < s}} {Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N : ℕ}
+    (geom : PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N cG G₀ R₀ R_B F₀ E₀)
+    (openDomain : IsOpen Ω) (samples : Z ⊆ Ω) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) :
+    ContDiffOn ℝ ∞ (fun x ↦ (frame x).comp (strength x)) Ω ∧
+      JetBudget N ell Ω Z (fun x ↦ (frame x).comp (strength x)) (2^N*F₀*E₀) := by
+  have frameBudget : JetBudget N ell Ω Z frame F₀ :=
+    ⟨geom.frameSmooth.of_le (by simp),hF,fun d hd x hx ↦ (geom.frameJets d hd x hx).1⟩
+  have strengthBudget : JetBudget N ell Ω Z strength E₀ :=
+    ⟨geom.strengthSmooth.of_le (by simp),hE,fun d hd x hx ↦ (geom.frameJets d hd x hx).2⟩
+  exact ⟨geom.frameSmooth.clm_comp geom.strengthSmooth,
+    JetBudget.bilinear (f := frame) (g := strength) openDomain samples (ContinuousLinearMap.compL ℝ Q Q Y)
+      (ContinuousLinearMap.norm_compL_le ℝ Q Q Y) frameBudget strengthBudget⟩
+
 /-- Discard high rows on this very same geometry when proceeding down a
 finite return word. -/
 theorem PhysicalSourceRowGeometry.lower {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
