@@ -40,10 +40,10 @@ theorem true_pair_energy {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] 
     Real.norm_eq_abs,sq_abs,Real.sq_sqrt (by norm_num : (0:ℝ)≤2)] <;> ring
 
 private theorem dot_extend {P Q : Type*} [Fintype P] [Fintype Q] (e : P ↪ Q) (a : P → ℤ) (v : Q → ℝ) :
-    dotProduct (fun j => (extendRegister e a j : ℝ)) v = ∑ i, (a i : ℝ)*v (e i) := by
+    dotProduct (fun j => ((extendRegister (S := ℤ) e a j : ℤ) : ℝ)) v = ∑ i, (a i : ℝ)*v (e i) := by
   classical
   unfold dotProduct
-  let g (j : Q) := (extendRegister e a j : ℝ)*v j
+  let g (j : Q) := ((extendRegister (S := ℤ) e a j : ℤ) : ℝ)*v j
   change (∑ j,g j)=_
   calc
     _ = ∑ j ∈ Finset.univ.map e,g j := (Finset.sum_subset (Finset.subset_univ _) (by
@@ -57,8 +57,11 @@ private theorem dot_extend {P Q : Type*} [Fintype P] [Fintype Q] (e : P ↪ Q) (
 variable (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
   (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
 
-def nativeFourierTable {X : Type*} (point : X → M) :
-    TerminalFourierData (Register n) (OldLabel n) (PublicMode n) X (fun x => Nrm (point x)) where
+def nativeFourierTable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+    (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) {X : Type*} (point : X → M) :
+    TerminalFourierData (Register n) (OldLabel n) (PublicMode n) X
+      (fun x => normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f (point x)) where
   slow x := masterSlowMap (fundedTorusAxis n) raw (point x)
   primaryU l := extendRegister (register l.1) (fun j => z.elementary l.1 (firstPublic l,j))
   primaryV l := extendRegister (register l.1) (fun j => z.elementary l.1 (secondPublic l,j))
@@ -81,13 +84,15 @@ theorem nativeFourierTable_public_phase {X : Type*} (point : X → M) (l : Publi
     rcases l with ⟨a,k⟩
     fin_cases a <;> simp [masterSlowMap,basicInput]
   fin_cases i <;>
-    change dotProduct (fun j => (extendRegister _ _ j : ℝ)) _ = _ <;>
+    change dotProduct (fun j => ((extendRegister (S := ℤ) _ _ j : ℤ) : ℝ)) _ = _ <;>
     rw [dot_extend,publicScalar_eq] <;> simp only [hr,firstPublic,secondPublic]
 
 /-- Only the earlier pulse energy and slow amplitudes of the installation
 enter as adjustable scalar inputs. Held phases are the solved fields,
 with the actual final slot reserved for the pulse. -/
-def nativeSlowDebit (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+def nativeSlowDebit (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+    (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+    (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
     (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
     (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (ordinaryRatio : Fin D.beforePulse → ℝ)
     (pulseRatio terminalRatio : ℝ) (weight : Fin D.beforePulse → M → ℝ) (pulseAmp pulseEnergy : M → ℝ) :
@@ -181,7 +186,7 @@ theorem NativeFourierCandidate.reference_fourier_mean (Cdrop : ℕ) (f₀ : D.In
     ∀ (a : NormalCoefficientParameters n) (pulse : M → Icc lo hi),
       let P := terminalSpray seed id pulse a
       let T' := {T with cosAccel := fun j x => pairCos (P j x), sinAccel := fun j x => pairSin (P j x)}
-      T'.install H=H ∧ ∀ λ₀ x (v w : TangentSpace Iₘ x), H.family λ₀ x v w = T'.meanValue H λ₀ x v w := by
+      T'.install H=H ∧ ∀ «λ₀» x (v w : TangentSpace Iₘ x), H.family «λ₀» x v w = T'.meanValue H «λ₀» x v w := by
   intro raw T H
   have sep : T.RowSeparation H :=
     NativeFourierCandidate.rowSeparation D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C code z m cand T H
@@ -193,10 +198,11 @@ theorem NativeFourierCandidate.reference_fourier_mean (Cdrop : ℕ) (f₀ : D.In
   have same' : T'.install H=H := (T.install_eq_of_preserved_energy H _ _ pay).trans same
   have sep' : T'.RowSeparation H := ⟨sep.master,sep.masterOpp,sep.residual,sep.residualOpp⟩
   refine ⟨same',?_⟩
-  intro λ₀ x v w
+  intro «λ₀» x v w
   rw [← T'.family_apply_eq_meanValue H sep',same']
 
 #print axioms nativeFourierTable.preserves_slice_energy
 #print axioms NativeFourierCandidate.reference_fourier_mean
 
 end CriticalEmbedding.Coefficients.FlagStarRows
+
