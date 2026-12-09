@@ -32,10 +32,9 @@ def move {P Q : TopPair.{0}} (f : P ⟶ Q) (A : Operator τ c P) : Operator τ c
       ((relativeMap f).comm c (c-1))
     change (SingularChainComparison.relative Q).d c (c-1) ((relativeMap f).f c (A.value 0 z))=_
     exact h.trans ((congrArg ((relativeMap f).f (c-1)) (A.zero_cycle z)).trans (map_zero _))
-  boundary k z := by
-    change (SingularChainComparison.relative Q).d (c+k+1) (c+k) ((relativeMap f).f (c+k+1) (A.value (k+1) z))=_
-    rw [relative_boundary,A.boundary]
-    rfl
+  boundary k z :=
+    (relative_boundary f (c+k) (A.value (k+1) z)).trans
+      (congrArg ((relativeMap f).f (c+k)) (A.boundary k z))
 
 theorem move_vertex {P Q : TopPair.{0}} (f : P ⟶ Q) (A : Operator τ c P) (σ : Simplex X 0) :
     classOf Q c (atVertex (move f A) σ)=(integral c).map f (classOf P c (atVertex A σ)) :=
@@ -55,7 +54,8 @@ local notation "WBase" => TopCat.of (Base (F := K) (a := a) t)
 
 def clampTube (B : TopCat.{0}) (r : ℝ) (hr : 0<r) :
     NormalTube Y B ⟶ tube B (X := TopCat.of (Disk Y r)) {v | (v:Y)≠0} :=
-  family B (deletedNormal Y) {v : Disk Y r | (v:Y)≠0} (ContinuousMap.id _)
+  family (X := TopCat.of Y) (D := B) (Y := TopCat.of (Disk Y r))
+    B (deletedNormal Y) {v : Disk Y r | (v:Y)≠0} (ContinuousMap.id B)
     ⟨fun p => ⟨clamp r p.2,clamp_disk hr p.2⟩,((clamp_continuous hr).comp continuous_snd).subtype_mk _⟩
     (fun _ _ h => clamp_ne_zero hr h)
 
@@ -130,9 +130,10 @@ theorem signed_overlap (ht : 0<t) (hu : 0<u) (box' : Box J t u)
     rw [place,normal_homotopy_eq (normal_roundtrip u hu) IntObject c,(integral c).map_id]
   let f := read H U good s r ≫ normalLinear D ≫ put
   have hom : (integral c).map f=(integral c).map j := by
-    apply (cancel_epi (relativeHomologyIso _ c).hom).mp
-    rw [← relativeHomology_natural,← relativeHomology_natural]
-    exact congrArg (fun m => m ≫ (relativeHomologyIso _ c).hom) (related.some.homologyMap_eq c)
+    apply (cancel_epi (relativeHomologyIso (originalPair H U s r) c).hom).mp
+    rw [← relativeHomology_natural f c,← relativeHomology_natural j c]
+    exact congrArg (fun m => m ≫ (relativeHomologyIso (originalPair J U t u) c).hom)
+      (related.some.homologyMap_eq c)
   refine ⟨on_rectangle J U other c pos dim' t u ht hu box' square free (move j left) right ?_⟩
   intro σ
   rw [fullIso_hom,move_vertex]

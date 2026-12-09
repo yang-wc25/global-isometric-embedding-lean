@@ -73,10 +73,11 @@ theorem contract_base (hs : 0<s) (box : Box H s r) :
   let A : Set (TopCat.of (Disk Y r)) := {v | (v:Y)≠0}
   let b : B := ⟨0,Metric.mem_ball_self hs⟩
   let slide := convexPatch (Base (F := F) (a := a) s) (convex_ball _ _) b
-  let p := projection B A
-  let i := insertion B A b
+  let p := projection B (X := TopCat.of (Disk Y r)) A
+  let i := insertion B (X := TopCat.of (Disk Y r)) A b
   let e := patchEquiv H U hU s r box
-  let track := baseSlide B A b slide
+  let track : TopPair.Homotopy (p ≫ i) (𝟙 (tube B A)) :=
+    baseSlide B (X := TopCat.of (Disk Y r)) A b slide
   have localMove : Related (p ≫ i) (𝟙 (tube B A)) :=
     ⟨RelativeNormalPrism.between (f := p ≫ i) (g := 𝟙 _) track.fst track.snd (fun _ _ => rfl)⟩
   have moved := post (pre e.hom localMove) e.inv
@@ -117,11 +118,12 @@ theorem cofinal_carrier (ht : 0<t) (hu : 0<u) (box' : Box J t u) (N : Set P) (nh
   let src := diskRead H U hU box
   let rd := read J U jU t u
   let put := placeDisk J U jU ht hu box'
-  have estimate (y) (hy : y∈Metric.closedBall (0:Y) r) := close y (inR hy)
+  have estimate (y : Y) (hy : y ∈ Metric.closedBall (0 : Y) r) :
+      ‖normalTransition H J y - D y‖ ≤ inverseMargin D / 2 * ‖y‖ := close y (inR hy)
   have localMove : Related (linearMapOfDisk r D) (disk ≫ whole ≫ rd) := by
     change Related _ (testDisk H U hU hs box ≫ overlapMap H J U sub ≫ read J U jU t u)
     rw [actual_nonlinear H J U hU jU hs box sub estimate]
-    exact ⟨RelativeNormalPrism.diskLinearization r hr _ D (normal_zero H J)
+    exact ⟨RelativeNormalPrism.diskLinearization r hr (normalTransition H J) D (normal_zero H J)
       (normal_derivative H J same) (slice_continuous H J hs box sub) estimate⟩
   have tangent := post (contract_base H U hU hs box) (whole ≫ rd)
   have fromSource : Related (src ≫ disk ≫ whole ≫ rd) (whole ≫ rd) := by

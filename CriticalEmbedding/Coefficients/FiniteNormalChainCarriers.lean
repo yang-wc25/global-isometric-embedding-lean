@@ -34,19 +34,23 @@ def between (i j : I) : Comparison (A i) (A j) where
   hom k := (legs i).hom k-(legs j).hom k
   at_zero := by
     intro x
-    change _ ((legs i).hom 0 x-(legs j).hom 0 x)=_
+    change (SingularChainComparison.relative P).d (c+1) c ((legs i).hom 0 x-(legs j).hom 0 x)=
+      (A i).value 0 x-(A j).value 0 x
     rw [map_sub,(legs i).at_zero,(legs j).at_zero]
     abel
   at_succ := by
     intro k x
-    change _ ((legs i).hom (k+1) x-(legs j).hom (k+1) x)=
-      _-_-((legs i).hom k (SignedSingular.boundary τ k x)-(legs j).hom k (SignedSingular.boundary τ k x))
+    change (SingularChainComparison.relative P).d (c+k+2) (c+k+1)
+      ((legs i).hom (k+1) x-(legs j).hom (k+1) x)=
+      (A i).value (k+1) x-(A j).value (k+1) x-
+        ((legs i).hom k (SignedSingular.boundary τ k x)-(legs j).hom k (SignedSingular.boundary τ k x))
     rw [map_sub,(legs i).at_succ,(legs j).at_succ]
     abel
 
 theorem triangle (i j l : I) (k : ℕ) (u : ChainGroup τ k) :
     (between legs i j).hom k u+(between legs j l).hom k u=(between legs i l).hom k u := by
-  change (_-_)+(_-_)=_-_
+  change ((legs i).hom k u-(legs j).hom k u)+((legs j).hom k u-(legs l).hom k u)=
+    (legs i).hom k u-(legs l).hom k u
   abel
 
 end Signs
