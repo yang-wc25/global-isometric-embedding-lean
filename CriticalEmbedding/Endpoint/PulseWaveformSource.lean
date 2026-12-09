@@ -31,7 +31,7 @@ open Installation.FiniteStageMetricBudget
 
 universe u v
 variable {n : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] {ι : Type v} [Fintype ι]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
 
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
@@ -40,12 +40,19 @@ local notation "IV" => 𝓘(ℝ, V)
 local notation "Scale" => {r : ℝ // 0 < r}
 local notation "Debit" => CriticalEmbedding.Phase1.CovariantTwoTensorField n M
 
+@[reducible] private local instance (priority := 2500) pulseWaveformRiemannianENorm
+    [RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    ENorm (TangentSpace IM x) :=
+  letI : NormedAddCommGroup (TangentSpace IM x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+
 section PulseChartPosition
 
 variable {mat : FinitePulseMaterial n} {J i : ℕ} {F : ℕ → M → CriticalEmbedding.E (criticalDim n)}
-  {D : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
+  {«D» : ℕ → CriticalEmbedding.Phase1.CovariantTwoTensorField n M}
   {slope : ℕ → ℝ} {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {c z : CriticalEmbedding.E n} {s r oldWidth : Scale} {L err : ℝ}
-  (w : FinitePulseChart mat J F D slope i e c s r oldWidth z L err)
+  (w : FinitePulseChart mat J F «D» slope i e c s r oldWidth z L err)
 
 def FinitePulseChart.physicalMaterials (x : X) : Materials V mat.modes :=
   ((w.reserveVector x,(fun j ↦ w.weights j x),(fun j ↦ w.weights j x • w.directions j x),w.amplitude x),
@@ -121,9 +128,9 @@ private theorem joint_succ_budget {J : ℕ} {O S : Set X} (openO : IsOpen O) (in
 The raw input is the same order-J pulse metric chart, with its measured
 weighted weak vectors and old first derivative at the preceding width. -/
 theorem exists_pulse_divided_position_price (mat : FinitePulseMaterial n) (J : ℕ) :
-    ∃ B : ℝ, 0 < B ∧ ∀ (F : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ)
+    ∃ B : ℝ, 0 < B ∧ ∀ (F : ℕ → M → V) («D» : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ)
       (e : OpenPartialHomeomorph M X) (c : X) (s r oldWidth : Scale) (z : X) (L err : ℝ)
-      (w : FinitePulseChart mat J F D slope i e c s r oldWidth z L err),
+      (w : FinitePulseChart mat J F «D» slope i e c s r oldWidth z L err),
       (r : ℝ) ≤ oldWidth → (oldWidth : ℝ) ≤ 1 → 0 ≤ slope i → slope i ≤ 1 →
       JetBudget (J+1) nativeScale w.domain w.observed w.dividedPosition B := by
   obtain ⟨C,hC,lift⟩ := exists_material_lift_price (n:=n) (N:=criticalDim n)
@@ -132,7 +139,7 @@ theorem exists_pulse_divided_position_price (mat : FinitePulseMaterial n) (J : �
   obtain ⟨H,hH,buy⟩ := exists_joint_prices (jD:=criticalDim n) J mat.modes mat.phase mat.body mat.region
     mat.compactBody mat.openRegion mat.enclosed mat.smoothPhase C hC.le
   refine ⟨4*H,by positivity,?_⟩
-  intro F D slope i e c s r oldWidth z L err w ordered oldUnit nonnegative unit
+  intro F «D» slope i e c s r oldWidth z L err w ordered oldUnit nonnegative unit
   let pt := fun y : X ↦ w.center + (r : ℝ) • y
   let raw : X → PulseProfileBudget.Raw V mat.modes := fun x ↦ (w.physicalMaterials x).1
   obtain ⟨smooth,weighted⟩ := lift w.old raw w.center r oldWidth w.observed w.onBody oldUnit
@@ -191,8 +198,8 @@ structure WaveformPositionSample (J : ℕ) (F G : M → V) (μ : ℝ) (e : OpenP
 /-- The physical map itself supplies the absolute anchor, with zero fee,
 regardless of the value of the primitive at the chosen centre. -/
 def FinitePulseChart.positionSample {mat : FinitePulseMaterial n} {J i : ℕ} {F : ℕ → M → V}
-    {D : ℕ → Debit} {slope : ℕ → ℝ} {e : OpenPartialHomeomorph M X} {c z : X}
-    {s r oldWidth : Scale} {L err B : ℝ} (w : FinitePulseChart mat J F D slope i e c s r oldWidth z L err)
+    {«D» : ℕ → Debit} {slope : ℕ → ℝ} {e : OpenPartialHomeomorph M X} {c z : X}
+    {s r oldWidth : Scale} {L err B : ℝ} (w : FinitePulseChart mat J F «D» slope i e c s r oldWidth z L err)
     (hμ : slope i ≠ 0) (hs : (s : ℝ) ≤ r) (hr : (r : ℝ) ≤ 1)
     (paid : JetBudget (J+1) nativeScale w.domain w.observed w.dividedPosition B) :
     WaveformPositionSample J (F i) (F (i+1)) (slope i) e c s z B :=
@@ -221,18 +228,18 @@ theorem exists_backward_pulse_position_price (mat : FinitePulseMaterial n) (J : 
     ∃ B : ℝ, 0 < B ∧ ∀ (m : ℕ) (t : Fin m → ℝ) (positive : ∀ i, 0 < t i) (unit : ∀ i, t i ≤ 1)
       (r₀ : Scale) (width : Fin m → Scale), (r₀ : ℝ) ≤ 1 →
       (∀ i, (width i : ℝ) = (r₀ : ℝ)*prefixRatio t i) →
-      ∀ (a : ℝ) (ha : 0 < a) (ha₁ : a ≤ 1) (F P : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ)
+      ∀ (a : ℝ) (ha : 0 < a) (ha₁ : a ≤ 1) (F P : ℕ → M → V) («D» : ℕ → Debit) (slope : ℕ → ℝ)
         (i : Fin m) (e : OpenPartialHomeomorph M X) (c z : X) (s : Scale) (err : ℝ),
         (s : ℝ) ≤ width i → slope i.val = a*prefixRatio t i →
         F (i.val+1) = F i.val + ((s : ℝ)*slope i.val) • P i.val →
-        ∀ w : FinitePulseChart mat J F D slope i.val e c s (width i) (stagePrecedingWidth t positive r₀ i)
+        ∀ w : FinitePulseChart mat J F «D» slope i.val e c s (width i) (stagePrecedingWidth t positive r₀ i)
           z (a/(r₀ : ℝ)) err,
         Nonempty (WaveformPositionSample J (F i.val) (F (i.val+1)) (slope i.val) e c s z B) ∧
         ∀ k ≤ J, ‖iteratedFDeriv ℝ (k+1) (P i.val ∘ ((nativeChart e c s).symm : X → M)) z‖ ≤
           (((a/(r₀ : ℝ))*(s : ℝ))/slope i.val)^k*B := by
   obtain ⟨B,hB,buy⟩ := exists_pulse_divided_position_price (M:=M) mat J
   refine ⟨B,hB,?_⟩
-  intro m t positive unit r₀ width oldUnit ofPrefix a ha ha₁ F P D slope i e c z s err size same step w
+  intro m t positive unit r₀ width oldUnit ofPrefix a ha ha₁ F P «D» slope i e c z s err size same step w
   have scales := backward_stage_physical_units t positive unit r₀ oldUnit a width ofPrefix i
   have strength : slope i.val = (a/(r₀ : ℝ))*(width i : ℝ) := same.trans scales.2.2.2
   have hμ : 0 < slope i.val := by
@@ -242,7 +249,7 @@ theorem exists_backward_pulse_position_price (mat : FinitePulseMaterial n) (J : 
     rw [same]
     exact (mul_le_of_le_one_right ha.le
       (Finset.prod_le_one₀ (fun j _ ↦ (positive j).le) (fun j _ ↦ unit j))).trans ha₁
-  let paid := buy F D slope i.val e c s (width i) (stagePrecedingWidth t positive r₀ i) z _ err w
+  let paid := buy F «D» slope i.val e c s (width i) (stagePrecedingWidth t positive r₀ i) z _ err w
     scales.2.1 scales.1 hμ.le small
   let reading := w.positionSample hμ.ne' size (scales.2.1.trans scales.1) paid
   refine ⟨⟨reading⟩,?_⟩
@@ -265,10 +272,10 @@ variable {«W» : CriticalEmbedding.E n → Type*}
 carries its own previous radius. It is independent of the combinatorial
 labels and harmonic supports used by the other two operations. -/
 def AppliedPulseObservation (materials : Pulses → FinitePulseMaterial n) (J : ℕ) (F : ℕ → M → V)
-    (D : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ) (e : OpenPartialHomeomorph M X)
+    («D» : ℕ → Debit) (slope : ℕ → ℝ) (i : ℕ) (e : OpenPartialHomeomorph M X)
     (c : X) (s : Scale) (z : X) : Prop :=
   ∃ (l : Pulses) (r oldWidth : Scale) (L err : ℝ), (s : ℝ) ≤ r ∧ (r : ℝ) ≤ oldWidth ∧
-    (oldWidth : ℝ) ≤ 1 ∧ Nonempty (FinitePulseChart (materials l) J F D slope i e c s r oldWidth z L err)
+    (oldWidth : ℝ) ≤ 1 ∧ Nonempty (FinitePulseChart (materials l) J F «D» slope i e c s r oldWidth z L err)
 
 private theorem add_anchor_budget {J : ℕ} {O S : Set X} (openO : IsOpen O) (inside : S ⊆ O)
     {f : X → V} {B fee : ℝ} (fBudget : JetBudget (J+1) nativeScale O S f B)
@@ -301,12 +308,12 @@ theorem exists_mixed_waveform_position_price
     (S : ∀ l, FourPartEntryMaterial (W:=«W») (T l) (data l)) (hist : Labels → HistoryPrices)
     (anchorFee : Labels → ℝ≥0) (strong : Leaves → StrongPositionMaterial n Harm Channel)
     (pulse : Pulses → FinitePulseMaterial n) (J : ℕ) :
-    ∃ B : ℝ, 0 < B ∧ ∀ (g : ℕ) (C δ a : ℝ) (F : ℕ → M → V) (D : ℕ → Debit)
+    ∃ B : ℝ, 0 < B ∧ ∀ (g : ℕ) (C δ a : ℝ) (F : ℕ → M → V) («D» : ℕ → Debit)
       (slope : ℕ → ℝ) (i : ℕ) (e : OpenPartialHomeomorph M X) (c : X) (s : Scale) (z : X),
       0 < slope i → slope i ≤ 1 →
-      (AppliedPulseObservation pulse J F D slope i e c s z ∨
+      (AppliedPulseObservation pulse J F «D» slope i e c s z ∨
         AnchoredTerminalObservation (W:=«W») (Donor:=Donor) (Copy:=Copy) T data S hist anchorFee
-          g J C δ a F D slope i e c s z ∨
+          g J C δ a F «D» slope i e c s z ∨
         StrongPositionObservation strong J (F i) (F (i+1)) (slope i) e c s z) →
       Nonempty (WaveformPositionSample J (F i) (F (i+1)) (slope i) e c s z B) := by
   classical
@@ -336,10 +343,10 @@ theorem exists_mixed_waveform_position_price
     dsimp only [B]
     linarith
   refine ⟨B,by dsimp only [B]; linarith,?_⟩
-  intro g C δ a F D slope i e c s z positive small alternatives
+  intro g C δ a F «D» slope i e c s z positive small alternatives
   rcases alternatives with spare | four | frame
   · obtain ⟨l,r,old,L,err,size,ordered,unit,⟨w⟩⟩ := spare
-    have jets := useP l F D slope i e c s r old z L err w ordered unit positive.le small
+    have jets := useP l F «D» slope i e c s r old z L err w ordered unit positive.le small
     exact ⟨w.positionSample positive.ne' size (ordered.trans unit) (jets.le (paidP l))⟩
   · obtain ⟨l,w,⟨geo⟩,high,_,_,applied,size,seen,anchor⟩ := four
     have ph : w.main.phase = materialPhase (T l) (data l) := by
@@ -364,11 +371,11 @@ end Mixed
 the actual finite list. The amplitude cap uses the prescribed prefix
 strengths. At a point different stages and charts can select different
 representatives of their performed operation. -/
-theorem exists_waveform_source_cap_of_position_samples (A : BufferedScalarAtlas ι n M)
+theorem exists_waveform_source_cap_of_position_samples (A : BufferedScalarAtlas «ι» n M)
     (J m : ℕ) (order : 2 ≤ J) (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i)
     (price metricCap allowance : ℝ) (hp : 0 ≤ price) (hm : 0 < metricCap) (ha : 0 < allowance) :
     ∃ a₀ : ℝ, 0 < a₀ ∧ a₀ ≤ metricCap ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ →
-      ∀ (c : ι → X) (s : Scale) (F P : ℕ → M → V) (slope : ℕ → ℝ),
+      ∀ (c : «ι» → X) (s : Scale) (F P : ℕ → M → V) (slope : ℕ → ℝ),
         (∀ i < m, slope i = a*ratio i) →
         (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
         ContMDiff IM IV ∞ (F 0) → (∀ i < m, ContMDiff IM IV ∞ (P i)) →
@@ -409,7 +416,7 @@ theorem exists_waveform_source_cap_of_position_samples (A : BufferedScalarAtlas 
     have low := nativeJetBudget_value_derivative w.budget (by omega) seen
     exact ⟨waveform_height_germ_of_native_packet A _ (increments i hi) j p body w.center ⟨1,zero_lt_one⟩
       w.width w.unit (slope i) (hn i hi).ne' w.field price same regular low.1 low.2⟩
-  have paid (i : ℕ) (hi : i < m) (j : ι) (z : X) (hz : z ∈ A.observationSet c s j) (k : ℕ) (hk : k ≤ J) :
+  have paid (i : ℕ) (hi : i < m) (j : «ι») (z : X) (hz : z ∈ A.observationSet c s j) (k : ℕ) (hk : k ≤ J) :
       ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤
         referenceJetStageQuarter m (slope i) := by
     obtain ⟨w⟩ := samples i hi j z hz
@@ -447,7 +454,7 @@ sequence, all positive source rows, and the absolute low reference price
 at the terminal width. The raw source and physical windows are supplied
 on the attained path. -/
 theorem exists_mixed_pulse_waveform_height_source (auxiliary : Reference.Draft.Metric n M)
-    (A : BufferedScalarAtlas ι n M) (R : V →L[ℝ] E a) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
+    (A : BufferedScalarAtlas «ι» n M) (R : V →L[ℝ] E a) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db)
     (T : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
     (data : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
     (S : ∀ l, FourPartEntryMaterial (W:=«W») (T l) (data l)) (pulse : Pulses → FinitePulseMaterial n)
@@ -459,7 +466,7 @@ theorem exists_mixed_pulse_waveform_height_source (auxiliary : Reference.Draft.M
     ∃ B : ℝ, 0 < B ∧ ∀ (m : ℕ) (ratio : ℕ → ℝ), (∀ i < m, 0 < ratio i ∧ ratio i ≤ 1) →
       ∀ metricCap : ℝ, 0 < metricCap → ∃ a₀ : ℝ, 0 < a₀ ∧ a₀ ≤ metricCap ∧ ∀ amplitude : ℝ,
         0 < amplitude → amplitude ≤ a₀ →
-        ∀ (c : ι → X) (s : Scale) (F P : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ) (μ h : ℝ),
+        ∀ (c : «ι» → X) (s : Scale) (F P : ℕ → M → V) («D» : ℕ → Debit) (slope : ℕ → ℝ) (μ h : ℝ),
           (∀ i < m, slope i = amplitude*ratio i) →
           (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
           ContMDiff IM IV ∞ (F 0) → (∀ i < m, ContMDiff IM IV ∞ (P i)) →
@@ -467,9 +474,9 @@ theorem exists_mixed_pulse_waveform_height_source (auxiliary : Reference.Draft.M
           NativeSourcePositiveJets A (F 0) μ h (J+1) s →
           Reference.Draft.heightMargins (R ∘ F 0) dist cb db →
           (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-            AppliedPulseObservation pulse J F D slope i (A.chart j) (c j) s z ∨
+            AppliedPulseObservation pulse J F «D» slope i (A.chart j) (c j) s z ∨
             AnchoredTerminalObservation (W:=«W») (Donor:=Donor) (Copy:=Copy) T data S hist anchorFee
-              g J C δ amplitude F D slope i (A.chart j) (c j) s z ∨
+              g J C δ amplitude F «D» slope i (A.chart j) (c j) s z ∨
             StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z) →
           FiniteInstallationNativeSteps A F m (fun _ ↦ ⟨1,zero_lt_one⟩) slope (fun _ ↦ B) ∧
           WaveformInstalledHeight auxiliary R F P m s slope μ cb db ∧
@@ -487,13 +494,13 @@ theorem exists_mixed_pulse_waveform_height_source (auxiliary : Reference.Draft.M
   obtain ⟨a₀,positive,small,read⟩ := exists_waveform_source_cap_of_position_samples A J m hJ ratio
     (fun i hi ↦ (ratios i hi).1) B (min metricCap 1) allowance hB.le (lt_min hcap zero_lt_one) hallow
   refine ⟨a₀,positive,small.trans (min_le_left _ _),?_⟩
-  intro amplitude ha below c s F P D slope μ h same step raw smooth hμ hμ₁ hh hhalf graph rawHeight windows
+  intro amplitude ha below c s F P «D» slope μ h same step raw smooth hμ hμ₁ hh hhalf graph rawHeight windows
   have h₁ : amplitude ≤ 1 := below.trans (small.trans (min_le_right _ _))
   have hs (i : ℕ) (hi : i < m) : 0 < slope i ∧ slope i ≤ 1 := by
     rw [same i hi]
     exact ⟨mul_pos ha (ratios i hi).1,(mul_le_of_le_one_right ha.le (ratios i hi).2).trans h₁⟩
   obtain ⟨steps,derivative,value,quarters,reference⟩ := read amplitude ha below c s F P slope same step raw smooth
-    (fun i hi j z hz ↦ buy g C δ amplitude F D slope i (A.chart j) (c j) s z (hs i hi).1 (hs i hi).2
+    (fun i hi j z hz ↦ buy g C δ amplitude F «D» slope i (A.chart j) (c j) s z (hs i hi).1 (hs i hi).2
       (windows i hi j z hz))
   exact ⟨steps,finish F P m s μ slope B rawHeight (fun i hi ↦ (hs i hi).1.le) step steps derivative value,
     quarters,reference μ h hμ hμ₁ hh hhalf graph⟩
@@ -505,20 +512,20 @@ as the actual width in the height account. The same witnesses give the
 signed metric windows at that radius, with exactly the backward ratio
 and the measured error of that stage. -/
 theorem exists_performed_pulse_height_and_metric_windows {Labels : Type*} [Fintype Labels]
-    (A : BufferedScalarAtlas ι n M) (materials : Labels → FinitePulseMaterial n) (J : ℕ) :
+    (A : BufferedScalarAtlas «ι» n M) (materials : Labels → FinitePulseMaterial n) (J : ℕ) :
     ∃ B K : ℝ, 0 < B ∧ 0 < K ∧ ∀ (m : ℕ) (t : Fin m → ℝ) (positive : ∀ i, 0 < t i)
       (unit : ∀ i, t i ≤ 1) (r₀ : Scale) (width : ℕ → Scale), (r₀ : ℝ) ≤ 1 →
       (∀ i : Fin m, (width i.val : ℝ) = (r₀ : ℝ)*prefixRatio t i) →
-      ∀ (amplitude : ℝ), 0 < amplitude → amplitude ≤ 1 → ∀ (c : ι → X) (s : Scale)
-        (F : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ) (err : ℕ → ℝ≥0),
+      ∀ (amplitude : ℝ), 0 < amplitude → amplitude ≤ 1 → ∀ (c : «ι» → X) (s : Scale)
+        (F : ℕ → M → V) («D» : ℕ → Debit) (slope : ℕ → ℝ) (err : ℕ → ℝ≥0),
         (∀ i : Fin m, slope i.val = amplitude*prefixRatio t i) →
         (∀ i ≤ m, ContMDiff IM IV ∞ (F i)) →
         (∀ (i : Fin m) j, ∀ z ∈ A.observationSet c s j, ∃ l : Labels, Nonempty
-          (FinitePulseChart (materials l) J F D slope i.val (A.chart j) (c j) s (width i.val)
+          (FinitePulseChart (materials l) J F «D» slope i.val (A.chart j) (c j) s (width i.val)
             (stagePrecedingWidth t positive r₀ i) z (amplitude/(r₀ : ℝ)) (err i.val))) →
         FiniteInstallationNativeSteps A F m width slope (fun _ ↦ B) ∧
         ∀ (i : Fin m) j, ∀ z ∈ A.observationSet c s j, Nonempty
-          (NativeStageMetricWindow J F D slope i.val (A.chart j) (c j) s (width i.val) z
+          (NativeStageMetricWindow J F «D» slope i.val (A.chart j) (c j) s (width i.val) z
             (K*((err i.val : ℝ)+t i+slope i.val))) := by
   classical
   obtain ⟨K,hK,meter⟩ := exists_finite_pulse_metric_price (M:=M) materials J
@@ -530,7 +537,7 @@ theorem exists_performed_pulse_height_and_metric_windows {Labels : Type*} [Finty
     (Finset.single_le_sum (fun l _ ↦ (positiveFee l).le) (Finset.mem_univ l)).trans
       (le_add_of_nonneg_left zero_le_one)
   refine ⟨B,K,hB,hK,?_⟩
-  intro m t positive unit r₀ width oldUnit ofPrefix amplitude ha ha₁ c s F D slope err strengths smooth windows
+  intro m t positive unit r₀ width oldUnit ofPrefix amplitude ha ha₁ c s F «D» slope err strengths smooth windows
   have scales := backward_stage_physical_units t positive unit r₀ oldUnit amplitude
     (fun i : Fin m ↦ width i.val) ofPrefix
   have strength (i : Fin m) : slope i.val = (amplitude/(r₀ : ℝ))*(width i.val : ℝ) :=
@@ -550,7 +557,7 @@ theorem exists_performed_pulse_height_and_metric_windows {Labels : Type*} [Finty
     obtain ⟨j,member,_,observed⟩ := exists_waveform_height_observation A c s p
     let z := (s : ℝ)⁻¹ • (A.chart j p-c j)
     obtain ⟨l,⟨w⟩⟩ := windows stage j z observed
-    have jets := buy l F D slope i (A.chart j) (c j) s (width i) (stagePrecedingWidth t positive r₀ stage) z
+    have jets := buy l F «D» slope i (A.chart j) (c j) s (width i) (stagePrecedingWidth t positive r₀ stage) z
       (amplitude/(r₀ : ℝ)) (err i) w (scales stage).2.1 (scales stage).1 (hμ stage).le (small stage)
     have sample := w.sample
     have point : terminalObservation w.center (width i) (c j) s z =
@@ -560,7 +567,7 @@ theorem exists_performed_pulse_height_and_metric_windows {Labels : Type*} [Finty
     exact (w.dividedPosition_eqOn (hμ stage).ne').eventuallyEq_of_mem (w.openDomain.mem_nhds (w.observedDomain sample))
   · intro i j z hz
     obtain ⟨l,⟨w⟩⟩ := windows i j z hz
-    have result := meter l F D slope i.val (A.chart j) (c j) s (width i.val) (stagePrecedingWidth t positive r₀ i)
+    have result := meter l F «D» slope i.val (A.chart j) (c j) s (width i.val) (stagePrecedingWidth t positive r₀ i)
       z (amplitude/(r₀ : ℝ)) (err i.val) (scales i).2.1 (scales i).1 (div_pos ha r₀.property) (strength i)
       (small i) (err i.val).property (smooth i.val i.isLt.le) (smooth (i.val+1) (by omega)) w
     rwa [(scales i).2.2.1] at result
