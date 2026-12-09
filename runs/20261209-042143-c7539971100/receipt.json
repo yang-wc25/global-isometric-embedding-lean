@@ -1,0 +1,123 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796790106641",
+  "timestamp_utc": "2026-12-09T04:22:23Z",
+  "commit_sha": "ff85ba5f962e1bf840cfe01b15e0f2556679d857",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.Mainline"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_coupled_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_exact_rewritten_seed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_basic_rank_directions",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_mainline",
+    "CriticalEmbedding.Coefficients.FlagStarRows.exists_native_mainline",
+    "CriticalEmbedding.Coefficients.FlagStarRows.exists_native_complex_directions",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.kernel_jet_buffers",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_fderiv_reader_transport",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.kernel_jet_nearby_bound",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeExactHeldWindow.stable",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeExactHeldWindow.optional_frames",
+    "CriticalEmbedding.Coefficients.FlagStarRows.UnitReferenceSeed.normalVelocity_lifts",
+    "CriticalEmbedding.Coefficients.FlagStarRows.UnitReferenceSeed.normalVelocity_hasDerivAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.UnitReferenceSeed.moved_normal_rank",
+    "CriticalEmbedding.Coefficients.FlagStarRows.UnitReferenceSeed.movedReading_hasDerivAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.UnitReferenceSeed.movedMixed_hasDerivAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.UnitReferenceSeed.moved_mixed_onto",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.vertical_onto",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.originalProbes_injective",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.chartProbes_original",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.chartProbes_injective",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.table_rank",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.chart_blend_ae",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.ae_originalPath_surjective",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.original_surjective_homotopy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport.kernelStep_apply",
+    "CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport.pathOperator_smoothAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport.diagonal_mesh",
+    "CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport.original_kernel_comparison",
+    "CriticalEmbedding.Coefficients.FlagStarRows.mixedOnFrame_of_span",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeExactHeldWindow.mixed_angular_frame",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeBasicRankWindow.mixed_angular_kernel_frame",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_mixed_kernel_complex",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_reference_mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_mixed_angular",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineMixedFiber.mainline",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineMixedFiber.complex_directions",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineFiber.mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeInventory.elect_mainline_mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.exists_native_mainline_mixed_kernel",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeOptionalFramesOn.finite_mixed_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_mixed_kernel_complex_jets",
+    "CriticalEmbedding.Coefficients.NativeStress.originalStressSynthesis_surjective",
+    "CriticalEmbedding.Coefficients.NativeStress.originalStressCoordinates_synthesis",
+    "CriticalEmbedding.Coefficients.NativeStress.originalStressCoordinates_square",
+    "CriticalEmbedding.Coefficients.NativeStress.originalStressCoordinates_mixed",
+    "CriticalEmbedding.Coefficients.NativeStress.terminalCovector_span",
+    "CriticalEmbedding.Coefficients.NativeStress.terminalCovector_finset_span",
+    "CriticalEmbedding.Coefficients.NativeStress.terminalCovector_full_image",
+    "CriticalEmbedding.Coefficients.NativeStress.native_original_primitive_pair",
+    "CriticalEmbedding.Coefficients.NativeStress.original_stack_of_primitive_pair",
+    "CriticalEmbedding.Coefficients.NativeStress.native_original_fourier_tangents",
+    "CriticalEmbedding.Coefficients.NativeStress.native_original_fourier_energy_path",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_mixed_kernel_complex_jet_family",
+    "CriticalEmbedding.Coefficients.FlagStarRows.UnitReferenceSeed.moved_mixed_neighborhood",
+    "CriticalEmbedding.Coefficients.FlagStarRows.movedMixedOnFrame_of_span",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeOptionalFramesOn.finite_moved_mixed_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeOptionalFramesOn.finite_moved_mixed_jet_family",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.choose_moved_mixed_kernel_jet_family"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/Mainline.lean": {
+      "bytes": 2627,
+      "git_blob_sha": "0c6ddabcab4de89f47f59956fbd7700c66beade4"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.Mainline",
+      "exit_code": 0,
+      "duration_sec": 17.62,
+      "output_bytes": 939810
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.96,
+      "output_bytes": 140550
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 18225,
+      "git_blob_sha": "c2600ac29b8f0d8cd096e7fdd0e394da81504abe"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 50.83
+}
