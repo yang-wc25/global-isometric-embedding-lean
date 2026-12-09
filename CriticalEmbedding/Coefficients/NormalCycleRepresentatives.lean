@@ -99,7 +99,7 @@ theorem classOf_send {P Q : TopPair.{0}} (f : P ⟶ Q) (k : ℕ) (z : Cycle P k)
 theorem fill_after_map {P Q : TopPair.{0}} (f : P ⟶ Q) (k : ℕ)
     (x : Cycle P k) (y : Cycle Q k)
     (agree : (LocalRelativeHomology.integral k).map f (classOf P k x)=classOf Q k y) :
-    ∃ w : (relative Q).X (k+1),(relative Q).d (k+1) k w=(relativeMap f).f k x.val-(y.val : (relative Q).X k) :=
+    ∃ w : (relative Q).X (k+1),(relative Q).d (k+1) k w=(fun u v : (relative Q).X k => u-v) ((relativeMap f).f k x.val) y.val :=
   (classOf_eq Q k (send f k x) y).mp ((classOf_send f k x).trans agree)
 
 /-- Both sheets use integer multiples of one chosen relative cycle. -/
@@ -113,10 +113,8 @@ theorem signed_read {P : TopPair.{0}} {k : ℕ} (h : Group P k) (s : ℤ) :
     classOf P k (s • representative h)=s • h := by
   calc
     _ = s • classOf P k (representative h) := by
-      first
-      | exact (classOf P k).map_smul s (representative h)
-      | exact map_zsmul (classOf P k).toAddMonoidHom (representative h) s
-      | simpa only [int_smul_eq_zsmul] using (classOf P k).map_smul s (representative h)
+      exact ((classOf P k).map_smul s (representative h)).trans
+        (int_smul_eq_zsmul (Group P k).isModule s (classOf P k (representative h)))
     _ = _ := congrArg (fun z : Group P k => s • z) (representative_read h)
 
 theorem relativeMap_id (P : TopPair.{0}) : relativeMap (𝟙 P)=𝟙 (relative P) := by
