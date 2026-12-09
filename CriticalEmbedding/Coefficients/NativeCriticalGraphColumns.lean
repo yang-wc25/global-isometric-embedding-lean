@@ -121,8 +121,11 @@ def inventoryNormalSplit (x : M) :
     WithLp 2 (Paid × sourceNormal x) ≃ₗᵢ[ℝ] targetNormal x := by
   let S := graphSplitReader (slope x) (polar x)
   have mem (v : WithLp 2 (Paid × sourceNormal x)) : S v∈targetNormal x := by
-    rw [actualGraphNormal_eq f height₀ s hf (inventoryHeight_smooth D hh) inj x]
-    exact graphSplitReader_mem (slope x) (polar x) v
+    have space : (targetNormal x) = (Reference.graphTangentPlane (slope x))ᗮ :=
+      actualGraphNormal_eq (n := n) (d := 2*n-1) (m := D.beforePulse)
+        f height₀ s hf (inventoryHeight_smooth D hh) inj x
+    exact (congrArg (fun U : Submodule ℝ Graph => S v ∈ U) space).mpr
+      (graphSplitReader_mem (slope x) (polar x) v)
   let A : WithLp 2 (Paid × sourceNormal x) →ₗᵢ[ℝ] targetNormal x :=
     (S.toLinearMap.codRestrict _ mem).isometryOfInner (fun v w => S.inner_map_map v w)
   have graphInj := injective_mfderiv_referenceGraph (hf.mdifferentiableAt (by simp))
@@ -224,7 +227,7 @@ theorem inventory_pulse_columns {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M →
     (same_horizontal_door f) weak member (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1,?_,?_⟩
   · intro i x
     rw [inventoryNormalSplit_read,map_zero,add_zero,graphVerticalReader_basis]
-    refine Fin.lastCases ?_ (fun j => ?_) i <;> rfl
+    induction i using Fin.lastCases <;> simp [cols, actualGraphColumns]
   · intro j x
     rw [inventoryNormalSplit_read,map_zero,zero_add]
     rfl
