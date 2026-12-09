@@ -19,7 +19,7 @@ open scoped ContDiff
 
 variable {X : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
-local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private local instance rawSchurGraphWAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 section Relabel
 
@@ -47,7 +47,7 @@ section Graph
 
 variable {K H : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
-  (j : K × H ≃ₗ[ℝ] W)
+  (j : (K × H) ≃ₗ[ℝ] W)
 
 private def graphCoordinates :
     (K →L[ℝ] (K × H)) ≃L[ℝ] CubicKernelCoordinates (K →ₗ[ℝ] W) :=
@@ -177,6 +177,7 @@ theorem ae_original_marked_kernelGraph_schur {G r J d : ℕ}
     (graphReadout_smooth W j D T hT) (graphReadout_submersive W j D hD T hT ht) hcost
   let μ : Measure (RealChartSpace k × GaugeCoordinates K) :=
     (volume : Measure (RealChartSpace k)).prod volume
+  haveI : (Measure.map e μ).IsAddHaarMeasure := e.isAddHaarMeasure_map μ
   have he : QuasiMeasurePreserving e μ volume :=
     ⟨e.continuous.measurable,absolutelyContinuous_of_isAddLeftInvariant
       (Measure.map e μ) volume (NeZero.ne _)⟩

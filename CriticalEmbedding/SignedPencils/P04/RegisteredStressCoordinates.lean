@@ -42,9 +42,11 @@ private theorem registeredStressTensor_diagonal (b : Basis (Fin n) ℝ (Eu n)) (
         LinearEquiv.apply_symm_apply,LinearMap.sum_apply,LinearMap.smulRight_apply,LinearMap.proj_apply,
         map_sum,map_smul,supportedRankCovectorSquare_product,smul_eq_mul] <;> rfl
     _ = pencilStressReading (terminalCovectorBasis b) t u u := by
-      change _ = coordinateStress n (materialStressEntries n t) ((terminalCovectorBasis b).equivFun u)
-        ((terminalCovectorBasis b).equivFun u)
-      simp only [coordinateStress_apply,terminalCovectorBasis_apply] <;> rfl
+      change _ = ∑ i, ∑ k, materialStressEntries n t i k *
+        ((terminalCovectorBasis b).equivFun u i * (terminalCovectorBasis b).equivFun u k)
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => ?_
+      rw [terminalCovectorBasis_apply, terminalCovectorBasis_apply]
+      rfl
 
 private theorem registeredStressTensor_form (b : Basis (Fin n) ℝ (Eu n)) (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
     (t : PencilStressCoordinates n) :
@@ -80,14 +82,14 @@ private theorem registeredStressTensor_bijective (b : Basis (Fin n) ℝ (Eu n)) 
     obtain ⟨t,ht⟩ := materialStress_represents entries symm
     have basisRead (i : Fin n) : d.equivFun (d i) = Pi.single i 1 := by
       ext k
-      simp
+      simp [Basis.equivFun_apply, Basis.repr_self, Finsupp.single_apply, Pi.single_apply, eq_comm]
     have eqn : pencilStressReading d t = A := by
       apply d.ext
       intro i
       apply d.ext
       intro k
       rw [pencilStressReading_apply,ht,basisRead,basisRead,coordinateStress_apply]
-      simpa [Pi.single_apply] using (rfl : entries i k = A (d i) (d k))
+      simp [Pi.single_apply, entries]
     let x := registeredStressTensor b j t - q
     have zero (u : StrongDual ℝ (Eu n)) : materialStressForm j x u u = 0 := by
       change groupTensorReading j u u (registeredStressTensor b j t - q) = 0
