@@ -191,8 +191,8 @@ def NativePhysicalSprayAt (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ
       let «G» := fun (v : UnitMark) (q : Raw) i j =>
         (Ω q v.1 i).codRestrict (Nrm v.1.1) (hnΩ q v.1 i) (sprayTwoReads z v i j)
       ContMDiff (𝓘(ℝ,Raw).prod UnitModel) 𝓘(ℝ,Raw) ∞ (fun t : Raw×UnitSlow => Ω t.1 t.2) ∧
-      (∀ y i,Ω 0 y i=Coeffs B ord i y) ∧
-      (∀ q y i,seedColumnEnergy (Ω q y i)=Rads radius ord i y ^ 2) ∧
+      (∀ y i,Ω 0 y i=(Coeffs B ord) i y) ∧
+      (∀ q y i,seedColumnEnergy (Ω q y i)=(Rads radius ord) i y ^ 2) ∧
       ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
         (∀ i,3≤Module.finrank ℝ ((Ω q v.1 i).codRestrict (Nrm v.1.1) (hnΩ q v.1 i)).toLinearMap.range) ∧
         Surjective (wk (fun i => columnCoordinates (Ω q v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
