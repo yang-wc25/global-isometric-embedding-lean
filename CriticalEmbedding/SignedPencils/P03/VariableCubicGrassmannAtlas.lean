@@ -42,10 +42,11 @@ private theorem exists_moving_left_row_coefficients
   refine ⟨x,?_⟩
   intro i j
   have h := congrArg (A i).subtype ((B i).sum_repr (w i j))
-  change (cubicKernelCoordinatesEquiv W).symm (∑ l, (B i).equivFun (w i j) l • f i s l) = _
+  change (cubicKernelCoordinatesEquiv W).symm (∑ l, (B i).equivFun (w i j) l • f i s l) = (w i j : W)
   rw [map_sum]
   simp only [map_smul,← hB,Basis.equivFun_apply]
-  simpa only [map_sum,map_smul] using h
+  simp only [map_sum,map_smul] at h
+  simpa only [Submodule.subtype_apply] using h
 
 private theorem fourMovingLeftCoordinates_smooth
     (f : (i : Fin 4) → S → Fin (a i) → CubicKernelCoordinates W)
@@ -158,7 +159,9 @@ private theorem joint_charts_with_completion
       simp [S,Module.finrank_prod,Module.finrank_pi_fintype]
     rw [hS] at hdim
     exact ⟨hU' z,hg' z,hdim⟩
-  · intro s hs x hel hbad q w hpiv
+  · intro s hs x hel hbad q w
+    dsimp only
+    intro hpiv
     let z : S × A := ((s,w),x)
     obtain ⟨l,t,ht,he⟩ := hcov q z ⟨hs,mem_univ _⟩ hel hbad
     let i : K := ⟨q,l⟩
@@ -212,7 +215,7 @@ private theorem actual_axes_dimensions
       have h' := fourPoint_frozen_dimension W C (movingCubicDirection piv D s) B P i
         (movingCubicRight piv D R s i ∘ pick)
       omega
-    simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using
+    simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_id] using
       (Finset.sum_le_sum (s := (Finset.univ : Finset (Fin 4))) (fun i _ => hf i))
 
 private theorem actual_section_common_zero (C : W →ₗ[ℝ] E) (s : Ax piv D)
@@ -246,6 +249,7 @@ private theorem moving_graph_cost {n h r k d w m : ℕ} (hn : 4*r+k=n) (hh : w+4
     ring
   omega
 
+include pick in
 /-- A countable family of smooth real images in the *original* full
 Grassmann chart covers every actual four-point cubic failure in a
 neighborhood of the moving axes. Both the direction tuple and the full
@@ -298,7 +302,7 @@ theorem actual_varying_four_cubic_grassmann_charts
     ρ U hU a f hframe complete hcomplete fee p e hgen hbudget herase
   have ha := (actual_axes_dimensions W P piv D R pick C₀ s₀ hR₀ hi₀ hn hW).1
   have hsum : (∑ i,r*a i)=4*(r*(h-3*r)) := by
-    simp only [a,ha,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+    simp only [a,ha,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_id]
   have hN : finrank ℝ N + 4*r = h := by
     change finrank ℝ N+(4*r+k)+4*r=finrank ℝ W at hdN
     omega
@@ -419,6 +423,7 @@ variable {X E J K H : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional 
 
 local instance variableCubicAtlasFiberHeldFormsAddCommGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
+include pick in
 /-- Read the original graph and the four directions on the same chart,
 then take the actual almost-everywhere four-direction fiber. The
 parameter is the slope of the measured kernel in its original splitting. -/

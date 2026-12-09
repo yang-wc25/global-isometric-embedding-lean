@@ -51,8 +51,14 @@ abbrev SchurNormalArray (G r : ℕ) := Fin G → Matrix (Fin r) (Fin r) ℝ
 /-- First variations in every exact-corank equation at fixed directions. -/
 def normalRowDisplacement : (C.ker →ₗ[ℝ] W) →ₗ[ℝ] SchurNormalArray G r where
   toFun δ i a t := (jointSchurReadings W C u R (δ (schurMarkedLeft W C u L (i,a)))) (i,t)
-  map_add' δ ε := by ext i a t; simp
-  map_smul' c δ := by ext i a t; simp
+  map_add' δ ε := by
+    ext i a t
+    exact congrFun (map_add (jointSchurReadings W C u R)
+      (δ (schurMarkedLeft W C u L (i,a))) (ε (schurMarkedLeft W C u L (i,a)))) (i,t)
+  map_smul' c δ := by
+    ext i a t
+    exact congrFun (map_smul (jointSchurReadings W C u R) c
+      (δ (schurMarkedLeft W C u L (i,a)))) (i,t)
 
 /-- The fixed physical axes and a single independent collection of left
 stresses allow arbitrary normal matrices at all of the directions. -/
@@ -165,11 +171,17 @@ theorem jointSchurJacobian_rank_lower {Z : Type*} [AddCommGroup Z] [Module ℝ Z
   let v : ((i : Fin G) → V i) →ₗ[ℝ] (Fin G → Module.Dual ℝ P) :=
     LinearMap.pi fun i => (V i).subtype.comp (LinearMap.proj i)
   have hv : Function.Injective v := fun x y h => funext fun i => Subtype.ext (congrFun h i)
+  have hsecond (y : (i : Fin G) → V i) : ∃ z, F z = (0,v y) := by
+    obtain ⟨δ,hr,hl,hf,hw⟩ := exists_schur_kernel_preserving_displacement W C P u L R Λ hL y
+    refine ⟨realize δ,Prod.ext ((hnorm δ).trans hf) ?_⟩
+    change (F (realize δ)).2 = v y
+    calc
+      _ = witnessRowDisplacement W C P u L R Λ δ := hrows δ hr hl
+      _ = fun i => (y i : Module.Dual ℝ P) := hw
+      _ = v y := funext fun _ => rfl
   have h := rank_pair_of_vertical_values F v hv (fun a => by
     obtain ⟨δ,hδ⟩ := normalRowDisplacement_onto W C u L R hL hR a
-    exact ⟨realize δ,(hnorm δ).trans hδ⟩) (fun y => by
-    obtain ⟨δ,hr,hl,hf,hw⟩ := exists_schur_kernel_preserving_displacement W C P u L R Λ hL y
-    exact ⟨realize δ,Prod.ext ((hnorm δ).trans hf) ((hrows δ hr hl).trans hw)⟩)
+    exact ⟨realize δ,(hnorm δ).trans hδ⟩) hsecond
   simpa [SchurNormalArray,Matrix,Module.finrank_pi_fintype,V,Nat.mul_assoc] using h
 
 /-- The full angular cost for G simultaneous witnesses at one original

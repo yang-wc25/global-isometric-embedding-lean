@@ -53,6 +53,22 @@ theorem normalFrameEntries_apply (L : Basis ι ℝ H) (R : Basis κ ℝ V)
   rw [d.apply_symm_apply] at h
   exact h.symm
 
+private theorem surjective_iff_normal_frame_readings {T : Type*}
+    (L : Basis ι ℝ H) (R : Basis κ ℝ V) (N : T → V →L[ℝ] H) (F : T → ι → κ → ℝ)
+    (h : ∀ p i t, ⟪N p (R t), L i⟫_ℝ = F p i t) :
+    Function.Surjective N ↔ Function.Surjective F := by
+  let e := normalFrameEntries L R
+  have he (p : T) : e (N p) = F p := by
+    funext i t
+    exact (normalFrameEntries_apply L R (N p) i t).trans (h p i t)
+  constructor
+  · intro hs y
+    obtain ⟨p,hp⟩ := hs (e.symm y)
+    exact ⟨p,(he p).symm.trans ((congrArg e hp).trans (e.apply_symm_apply y))⟩
+  · intro hs y
+    obtain ⟨p,hp⟩ := hs (e y)
+    exact ⟨p,e.injective ((he p).trans hp)⟩
+
 end Coordinates
 
 variable {n : ℕ} {X S F Y : Type*}
@@ -79,35 +95,27 @@ theorem installed_schur_onto_iff_framed {ι κ : Type*} [Fintype ι] [Fintype κ
     Function.Surjective ((rankQNormalBlock (M u)).comp ((M).comp P.subtypeL)) ↔
       Function.Surjective (restrictedCubicSchur W₀ P (fun i => ((L i : (C₀).ker) : W₀))
         (fun t => (R t : Cov))) := by
-  let Lh := L.map (installedGroupLeftEquiv a u).symm
-  let Rh := R.map (installedGroupRightEquiv a u)
-  let e := normalFrameEntries (V := ↥((M u).ker)) (H := ↥((M u).rangeᗮ)) Lh Rh
-  let N := (rankQNormalBlock (M u)).comp ((M).comp P.subtypeL)
-  let F₀ := restrictedCubicSchur W₀ P (fun i => ((L i : (C₀).ker) : W₀)) (fun t => (R t : Cov))
-  have h (p : P) : e (N p) = F₀ p := by
-    ext i t
-    rw [show e (N p) i t = ⟪N p (Rh t), Lh i⟫_ℝ from
-      normalFrameEntries_apply (V := ↥((M u).ker)) (H := ↥((M u).rangeᗮ)) Lh Rh (N p) i t]
-    change ⟪(M u).rangeᗮ.orthogonalProjectionOnto (M (p : Cov) (Rh t : Cov)),Lh i⟫_ℝ = _
-    rw [Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right]
-    let q : C.ker := (Lh i : (M u).rangeᗮ)
-    have hq : a.groupKernel q = (L i : (C₀).ker) := by
-      rw [← a.groupLeft_val u (Lh i)]
-      exact congrArg Subtype.val ((a.groupLeft u).apply_symm_apply (L i))
-    have hr : (Rh t : Cov) = (R t : Cov) := rfl
-    rw [hr]
-    change ⟪(InnerProductSpace.toDual ℝ C.ker).symm (mixedStressPencil j C (p : Cov) (R t)),q⟫_ℝ = _
-    rw [InnerProductSpace.toDual_symm_apply]
-    have hf := a.groupForm q
-    rw [hq] at hf
-    exact congrArg (fun Q : LinearMap.BilinForm ℝ Cov => Q (p : Cov) (R t)) hf.symm
-  constructor
-  · intro hs y
-    obtain ⟨p,hp⟩ := hs (e.symm y)
-    exact ⟨p,(h p).symm.trans ((congrArg e hp).trans (e.apply_symm_apply y))⟩
-  · intro hs y
-    obtain ⟨p,hp⟩ := hs (e y)
-    exact ⟨p,e.injective ((h p).trans hp)⟩
+  let Lh : Basis ι ℝ (M u).rangeᗮ := L.map (installedGroupLeftEquiv a u).symm
+  let Rh : Basis κ ℝ (M u).ker := R.map (installedGroupRightEquiv a u)
+  let N : P → (M u).ker →L[ℝ] (M u).rangeᗮ := (rankQNormalBlock (M u)).comp ((M).comp P.subtypeL)
+  let F₀ : P → ι → κ → ℝ :=
+    restrictedCubicSchur W₀ P (fun i => ((L i : (C₀).ker) : W₀)) (fun t => (R t : Cov))
+  refine surjective_iff_normal_frame_readings (V := ↥((M u).ker)) (H := ↥((M u).rangeᗮ))
+    Lh Rh N F₀ ?_
+  intro p i t
+  change ⟪(M u).rangeᗮ.orthogonalProjectionOnto (M (p : Cov) (Rh t : Cov)),Lh i⟫_ℝ = _
+  rw [Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right]
+  let q : C.ker := (Lh i : (M u).rangeᗮ)
+  have hq : a.groupKernel q = (L i : (C₀).ker) := by
+    rw [← a.groupLeft_val u (Lh i)]
+    exact congrArg Subtype.val ((a.groupLeft u).apply_symm_apply (L i))
+  have hr : (Rh t : Cov) = (R t : Cov) := rfl
+  rw [hr]
+  change ⟪(InnerProductSpace.toDual ℝ C.ker).symm (mixedStressPencil j C (p : Cov) (R t)),q⟫_ℝ = _
+  rw [InnerProductSpace.toDual_symm_apply]
+  have hf := a.groupForm q
+  rw [hq] at hf
+  exact congrArg (fun Q : LinearMap.BilinForm ℝ Cov => Q (p : Cov) (R t)) hf.symm
 
 include a in
 /-- A point of the actual Schur failure cone supplies a nonzero witness
