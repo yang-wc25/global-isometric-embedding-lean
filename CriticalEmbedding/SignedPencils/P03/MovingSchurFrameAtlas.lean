@@ -74,6 +74,7 @@ private theorem chartTest_range (s₀ : S) (ht : Function.Injective (τ s₀)) (
 
 section Charts
 set_option maxHeartbeats 600000
+set_option backward.isDefEq.respectTransparency false
 
 variable {G r J : ℕ} (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O) (hτ : ContDiffOn ℝ ∞ τ O)
   (hZ : finrank ℝ Z = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
@@ -145,10 +146,8 @@ theorem movingSchurFailure_local (s₀ : S) (hs₀ : s₀ ∈ O) (T₀ : K →�
     have hrr (i : Fin G) : finrank ℝ (framedSchurForm _ (materialFrameAtMark M s₀ hM₀ C s (row T)) (v i)).flip.ker =
         finrank ℝ (rightAt W C (u i)) :=
       (Module.finrank_eq_card_basis (R' i)).trans (Module.finrank_eq_card_basis (R i)).symm
-    have hbase : (s, cubicKernelCoordinatesEquiv (C.ker →ₗ[ℝ] W) (row T),
-        fun i => cubicKernelCoordinatesEquiv X (v i)) ∈ B := by
-      rw [← ha s T v]
-      exact hB'
+    have hbase : E (markTuple s T v) ∈ B := hB'
+    rw [ha s T v] at hbase
     obtain ⟨i,hi⟩ := mem_iUnion.mp (hcover s (row T) v hbase hsy hll hrr hf)
     obtain ⟨t,ht,he⟩ := hi
     exact mem_iUnion.mpr ⟨i,t,ht,(congrArg E.symm (he.trans (ha s T v).symm)).trans (E.symm_apply_apply _)⟩
