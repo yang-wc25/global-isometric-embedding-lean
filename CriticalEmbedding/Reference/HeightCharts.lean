@@ -464,6 +464,7 @@ private theorem eventually_immersion_slice [CompactSpace M]
     (P := fun t x ↦ Injective (mfderiv Iₙ 𝓘(ℝ, E d) (fun y ↦ F (t,y)) x))
     (fun x _ ↦ hloc x)
 
+set_option maxHeartbeats 800000 in
 /-- At every ordered double point away from the diagonal, the material
 derivative of the difference of the two sheets is bijective. The same smooth
 map is an immersion in the exact dimension `2*n`. -/
@@ -522,7 +523,7 @@ theorem exists_selfTransverse_immersion_two_mul_of_compact [CompactSpace M] [T2S
     obtain ⟨ξ, hξ⟩ := hsj w
     exact ⟨mfderiv 𝓘(ℝ, T) J j z.1 ξ, hξ⟩
   have hreg := NewBatch10.ae_bijective_mvfderiv_at_zero_of_total_submersion_of_finrank_eq
-    (I := Iₙ.prod Iₙ) hdim S hS diffMap hD.contMDiffOn (fun z hz _ _ ↦ hsur z hz)
+    (I := (Iₙ).prod Iₙ) hdim S hS diffMap hD.contMDiffOn (fun z hz _ _ ↦ hsur z hz)
   obtain ⟨V, hV, hVo, h0V⟩ := mem_nhds_iff.mp hsmall
   have hmeet : ∃ t ∈ V, ∀ z : M × M, (t,z) ∈ S → diffMap (t,z) = 0 →
       Bijective (mvfderiv ((Iₙ).prod Iₙ) (fun y ↦ diffMap (t,y)) z) := by
@@ -702,7 +703,7 @@ theorem exists_even_offDiagonal_pushOff_on_clopen [CompactSpace M] [T2Space M]
   have hd : Module.finrank ℝ (E n × E n) = Module.finrank ℝ (E (2*n)) := by
     simp [Module.finrank_prod, two_mul]
   obtain ⟨hf,ε,hε,β,_,hwin⟩ := NewBatch10.exists_smooth_zero_continuation_on_compact_set
-    (I := Iₙ.prod Iₙ) hd K hK G hG hreg
+    (I := (Iₙ).prod Iₙ) hd K hK G hG hreg
   refine ⟨V,hVo,hDV,hVU,ε,hε,?_⟩
   intro t ht htε
   have hbij := hwin t ⟨(neg_lt_zero.mpr hε).trans ht, htε⟩

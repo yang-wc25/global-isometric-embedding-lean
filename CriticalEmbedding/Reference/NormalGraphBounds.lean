@@ -4,6 +4,8 @@ import GlobalEmbedding.Paper.PositiveRootOrthonormalization
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Geometry.Manifold.SmoothApprox
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
@@ -382,6 +384,89 @@ theorem normal_projection_pole_jets {X Y : Type*}
   · intro hx
     simpa only [neg_one_smul, neg_neg] using hpole (-1) (by norm_num) (by simpa using hx)
 
+open Filter Topology in
+/-- The actual perpendicular projection for the compactly supported disk
+modification has exactly two simple zeros, at the two equatorial preimages. -/
+theorem stableNormalBubble_projection_two_regular_zeros {n : ℕ}
+    (Q : E n ≃ₗᵢ[ℝ] E n) (e : E 1) (he : ‖e‖ = 1) (a : E n) (ha : ‖a‖ = 1) :
+    let N := stableNormalBubble Q e
+    let A := graphLeft n 1 a
+    let W (x : E n) := ((ℝ ∙ N x)ᗮ).starProjection A
+    (∀ x, W x = 0 ↔ x = Q.symm a ∨ x = Q.symm (-a)) ∧
+      ∀ x, W x = 0 → Function.Injective (fderiv ℝ W x) := by
+  intro N A W
+  let b := stableNormalBubbleCoordinates Q
+  let T : (E n × ℝ) →L[ℝ] E (n + 1) :=
+    (graphConcat n 1).toContinuousLinearMap.comp
+      ((ContinuousLinearMap.fst ℝ (E n) ℝ).prod
+        ((ContinuousLinearMap.toSpanSingleton ℝ e).comp (ContinuousLinearMap.snd ℝ (E n) ℝ)))
+  have he0 : e ≠ 0 := by intro hz; simp [hz] at he
+  have hiT : Function.Injective T := by
+    rintro ⟨v, t⟩ ⟨w, u⟩ hvu
+    have h : (v, t • e) = (w, u • e) := (graphConcat n 1).injective hvu
+    apply Prod.ext (congrArg Prod.fst h)
+    apply sub_eq_zero.mp
+    exact (smul_eq_zero.mp ((sub_smul t u e).trans (sub_eq_zero.mpr (congrArg Prod.snd h)))).resolve_right he0
+  have hT0 (d : E n) : T (d, 0) = graphLeft n 1 d := by
+    change graphConcat n 1 (d, (0 : ℝ) • e) = graphConcat n 1 (d, 0)
+    rw [zero_smul]
+  have hN : N = T ∘ b := rfl
+  have hb : ContDiff ℝ ∞ b := stableNormalBubbleCoordinates_smooth Q
+  have hNs : ContDiff ℝ ∞ N := by
+    rw [hN]
+    exact T.contDiff.comp hb
+  have hunit (x : E n) : ‖N x‖ = 1 := stableNormalBubble_unit Q e he x
+  have hA : ‖A‖ = 1 := ((graphLeft n 1).norm_map a).trans ha
+  have hpole (d : E n) (hd : ‖d‖ = 1) (x : E n) :
+      N x = graphLeft n 1 d ↔ x = Q.symm d := by
+    rw [← hT0 d]
+    change T (b x) = T (d, 0) ↔ _
+    rw [hiT.eq_iff]
+    exact stableNormalBubbleCoordinates_equator Q hd
+  have hplus (x : E n) : N x = A ↔ x = Q.symm a := hpole a ha x
+  have hminus (x : E n) : N x = -A ↔ x = Q.symm (-a) := by
+    simpa only [map_neg] using hpole (-a) (by simpa only [norm_neg] using ha) x
+  let L (x : E n) := fderiv ℝ N x
+  have hjet (x : E n) := normal_projection_pole_jets A hA
+    ((hNs.differentiable (by simp)).differentiableAt (x := x)).hasFDerivAt
+    (Filter.Eventually.of_forall hunit)
+  have hzeros (x : E n) : W x = 0 ↔ x = Q.symm a ∨ x = Q.symm (-a) := by
+    change ((ℝ ∙ N x)ᗮ).starProjection A = 0 ↔ _
+    rw [(hjet x).1.self_of_nhds, (hjet x).2.1, hplus x, hminus x]
+  have hin (d : E n) (hd : ‖d‖ = 1) : Function.Injective (L (Q.symm d)) := by
+    let x := Q.symm d
+    have hbx : b x = (d, 0) := (stableNormalBubbleCoordinates_equator Q hd).mpr rfl
+    have hx : ‖x‖ < 2 := by rw [show ‖x‖ = ‖d‖ from Q.symm.norm_map d, hd]; norm_num
+    have hs : DifferentiableAt ℝ (stableNormalStereographicRead (n := n)) (b x) := by
+      change DifferentiableAt ℝ (fun p : E n × ℝ ↦ (1 - p.2)⁻¹ • p.1) (b x)
+      apply ((differentiableAt_const.sub differentiableAt_snd).inv ?_).smul differentiableAt_fst
+      rw [hbx]
+      norm_num
+    have hbc : DifferentiableAt ℝ b x := (hb.differentiable (by simp)).differentiableAt
+    have hchart := stableNormalBubble_chartDerivative Q hx
+    change fderiv ℝ (stableNormalStereographicRead ∘ b) x = Q.toContinuousLinearEquiv.toContinuousLinearMap at hchart
+    rw [fderiv_comp x hs hbc] at hchart
+    have hi : Function.Injective (fderiv ℝ b x) := by
+      intro u v huv
+      apply Q.injective
+      exact (DFunLike.congr_fun hchart u).symm.trans
+        ((congrArg (fderiv ℝ stableNormalStereographicRead (b x)) huv).trans
+          (DFunLike.congr_fun hchart v))
+    change Function.Injective (fderiv ℝ N x)
+    rw [hN, fderiv_comp x T.differentiableAt hbc, T.fderiv]
+    exact hiT.comp hi
+  refine ⟨hzeros, ?_⟩
+  intro x hx
+  obtain hp | hm := (hzeros x).mp hx
+  · have hder := ((hjet x).1.fderiv_eq (𝕜 := ℝ)).trans (((hjet x).2.2.1 ((hplus x).mpr hp)).fderiv)
+    rw [hder]
+    intro u v huv
+    apply (hp.symm ▸ hin a ha)
+    exact neg_injective huv
+  · have hder := ((hjet x).1.fderiv_eq (𝕜 := ℝ)).trans (((hjet x).2.2.2 ((hminus x).mpr hm)).fderiv)
+    rw [hder]
+    exact hm.symm ▸ hin (-a) (by simpa only [norm_neg] using ha)
+
 end CriticalEmbedding.Reference
 
 namespace CriticalEmbedding.Reference
@@ -463,5 +548,107 @@ theorem smoothNonzeroExtension_eqOn {n q : ℕ} {f : E n → E q}
   have bad := close x
   rw [hx, dist_zero_left] at bad
   exact (lt_irrefl _) bad
+
+end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+open Filter Metric
+open scoped ContDiff Topology
+
+private def normalDiskDirection {n : ℕ} (z : {x : E n // x ≠ 0}) :
+    sphere (0 : E n) 1 :=
+  ⟨NormedSpace.normalize z.1, by
+    simpa only [mem_sphere, dist_zero_right] using NormedSpace.norm_normalize_eq_one_iff.mpr z.2⟩
+
+/-- Extend a boundary nullhomotopy by a radial collar. The extension is
+constant on the half disk and agrees pointwise with the prescribed sphere map. -/
+theorem normalDiskExtension_of_nullhomotopy {n : ℕ} {Y : Type*} [TopologicalSpace Y]
+    (b : Y) (f : C(sphere (0 : E n) 1, Y))
+    (H : (ContinuousMap.const _ b).Homotopy f) :
+    ∃ fill : C(E n, Y), (∀ x : sphere (0 : E n) 1, fill x = f x) ∧
+      ∀ x : E n, ‖x‖ ≤ 1/2 → fill x = b := by
+  classical
+  let fill : E n → Y := fun x =>
+    if h : x = 0 then b else H.extend (2*‖x‖-1) (normalDiskDirection ⟨x,h⟩)
+  have core (x : E n) (hx : ‖x‖ ≤ 1/2) : fill x = b := by
+    by_cases z : x = 0
+    · simp [fill,z]
+    · simp only [fill,dif_neg z]
+      exact H.extend_apply_of_le_zero (by linarith) _
+  have dir : Continuous (normalDiskDirection (n:=n)) := by
+    apply Continuous.subtype_mk
+    exact (continuous_subtype_val.norm.inv₀ (fun x => norm_ne_zero_iff.mpr x.2)).smul
+      continuous_subtype_val
+  have punct : ContinuousOn fill {x | x ≠ 0} := by
+    apply continuousOn_iff_continuous_restrict.mpr
+    change Continuous (fun z : {x : E n // x ≠ 0} => fill z.1)
+    have hcomp : Continuous fun z : {x : E n // x ≠ 0} =>
+        H.extend.uncurry (2*‖z.1‖-1, normalDiskDirection z) :=
+      H.extend.uncurry.continuous.comp
+        (((continuous_const.mul continuous_subtype_val.norm).sub continuous_const).prodMk dir)
+    apply hcomp.congr
+    intro z
+    simp [fill,z.2,ContinuousMap.uncurry]
+  have all : Continuous fill := continuous_iff_continuousAt.mpr fun x => by
+    by_cases zero : x = 0
+    · subst x
+      apply continuousAt_const.congr_of_eventuallyEq
+      filter_upwards [continuous_norm.continuousAt.eventually_lt_const
+        (show ‖(0:E n)‖ < 1/2 by norm_num)] with y hy
+      exact core y hy.le
+    · have near := (isClosed_singleton : IsClosed ({0} : Set (E n))).isOpen_compl.mem_nhds
+          (show x ∈ ({0} : Set (E n))ᶜ from zero)
+      exact punct.continuousAt near
+  refine ⟨⟨fill,all⟩,?_,core⟩
+  intro x
+  have hnorm : ‖x.1‖ = 1 := by simpa only [mem_sphere,dist_zero_right] using x.2
+  have hx : x.1 ≠ 0 := by intro h; simp [h] at hnorm
+  have same : normalDiskDirection ⟨x.1,hx⟩ = x :=
+    Subtype.ext (NormedSpace.normalize_eq_self_of_norm_eq_one hnorm)
+  change fill x.1 = _
+  simp only [fill,dif_neg hx,same]
+  exact H.extend_apply_of_one_le (by linarith) x
+
+/-- The nonzero boundary trace of the section on a disk chart. -/
+def normalDiskBoundaryTrace {n q : ℕ} {f : E n → E q} (hf : Continuous f)
+    (outside : ∀ x : E n, 1 ≤ ‖x‖ → f x ≠ 0) :
+    C(sphere (0 : E n) 1, {v : E q // v ≠ 0}) :=
+  ⟨fun x => ⟨f x.1, outside x.1 (by
+      have h : ‖x.1‖ = 1 := by simpa only [mem_sphere, dist_zero_right] using x.2
+      exact h.ge)⟩,
+   (hf.comp continuous_subtype_val).subtype_mk _⟩
+
+/-- Fill the disk in the punctured fiber, glue it to the original section
+on the unit sphere, and smooth relatively. Every value on the exterior of
+the radius-two disk is the original value. -/
+theorem smoothNonzeroDiskReplacement {n q : ℕ} {f : E n → E q}
+    (hf : ContDiff ℝ ∞ f) (outside : ∀ x : E n, 1 ≤ ‖x‖ → f x ≠ 0)
+    (b : {v : E q // v ≠ 0})
+    (H : (ContinuousMap.const _ b).Homotopy (normalDiskBoundaryTrace hf.continuous outside)) :
+    ∃ g : E n → E q, ContDiff ℝ ∞ g ∧ EqOn g f {x | 2 ≤ ‖x‖} ∧ ∀ x, g x ≠ 0 := by
+  classical
+  obtain ⟨fill,boundary,_⟩ := normalDiskExtension_of_nullhomotopy b _ H
+  let joined := fun x : E n => if ‖x‖ ≤ 1 then (fill x).1 else f x
+  have cont : Continuous joined := by
+    apply continuous_if_le continuous_norm continuous_const
+        (continuous_subtype_val.comp fill.continuous).continuousOn hf.continuous.continuousOn
+    intro x hx
+    exact congrArg Subtype.val (boundary ⟨x,by simpa only [mem_sphere,dist_zero_right] using hx⟩)
+  have nz (x : E n) : joined x ≠ 0 := by
+    by_cases hin : ‖x‖ ≤ 1
+    · simpa only [joined,if_pos hin] using (fill x).2
+    · simpa only [joined,if_neg hin] using outside x (le_of_not_ge hin)
+  have agree : EqOn joined f {x | 1 < ‖x‖} := fun x hx => if_neg (not_le_of_gt hx)
+  have closed : IsClosed {x : E n | 2 ≤ ‖x‖} := isClosed_le continuous_const continuous_norm
+  have collar : {x : E n | 1 < ‖x‖} ∈ 𝓝ˢ {x : E n | 2 ≤ ‖x‖} := by
+    apply mem_nhdsSet_iff_forall.mpr
+    intro x hx
+    exact (isOpen_lt continuous_const continuous_norm).mem_nhds
+      ((by norm_num : (1:ℝ) < 2).trans_le hx)
+  obtain ⟨g,reg,same,avoid⟩ := smoothNonzeroExtension_eqOn cont nz closed collar
+    (hf.contDiffOn.congr agree)
+  refine ⟨g,reg,?_,avoid⟩
+  intro x hx
+  exact (same hx).trans (agree ((by norm_num : (1:ℝ)<2).trans_le hx))
 
 end CriticalEmbedding.Reference
