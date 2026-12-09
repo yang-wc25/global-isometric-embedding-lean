@@ -80,8 +80,8 @@ theorem reciprocalStressBasis_row {H : Type*} [NormedAddCommGroup H] [InnerProdu
   rw [L.dualBasis_repr,← readingRiesz_inner,LinearEquiv.apply_symm_apply]
   exact real_inner_comm _ _
 
-variable {hC : Function.Surjective C} {stress : C.ker} {sign : ℝ} {sheet : Set Cov}
-  {β : I → Cov} {mask : I → ℝ}
+variable {hC : Function.Surjective C} {stress : C.ker} {sign : ℝ} {sheet : Set (StrongDual ℝ X)}
+  {β : I → StrongDual ℝ X} {mask : I → ℝ}
 
 def installedCubicLeftBasis (f : InstalledGroupFrames a hC stress sign sheet β mask) (g : Fin (installedGroupCount n)) :
     Basis (Fin 96) ℝ (mixedStressRieszPencil j C (f.mark g).u).rangeᗮ :=
@@ -97,7 +97,7 @@ def installedCubicRows (f : InstalledGroupFrames a hC stress sign sheet β mask)
 
 theorem installedCubicRows_stress (f : InstalledGroupFrames a hC stress sign sheet β mask)
     (g : Fin (installedGroupCount n)) (k : Fin 96) :
-    (InnerProductSpace.toDual ℝ C.ker).symm (installedCubicRows a f g k) =
+    (InnerProductSpace.toDual ℝ C.ker).symm (CriticalEmbedding.SignedPencils.P04.installedCubicRows a f g k) =
       a.groupKernel.symm ((f.mark g).leftVector k) := by
   rw [show (InnerProductSpace.toDual ℝ C.ker).symm (installedCubicRows a f g k) =
     (installedCubicLeftBasis a f g k : C.ker) from reciprocalStressBasis_row _ _ _]
@@ -115,7 +115,7 @@ def installedMaterialCubicMinors (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Ba
 
 theorem isOpen_installed_material_cubic_minors (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ X)
     (f : InstalledGroupFrames a hC stress sign sheet β mask) (g : Fin (installedGroupCount n)) :
-    IsOpen {dC | installedMaterialCubicMinors a metric e f dC g} := by
+    IsOpen {dC | CriticalEmbedding.SignedPencils.P04.installedMaterialCubicMinors a metric e f dC g} := by
   let D := X →L[ℝ] S →L[ℝ] F
   let tab := fun (dC : D) ν => materialShapeTables j metric C dC e (f.mark g).u
     (installedCubicRight a f g ν) (installedCubicRows a f g)
@@ -165,7 +165,7 @@ theorem installedCubicObservation_submersive [Fintype I]
     (T : I → EuclideanSpace ℝ (Fin 4) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 4)) (θ : I → Real.Angle)
     (radius : I → ℝ) (hR : ∀ i, 0 < radius i) (henergy : ∀ i, ‖fourEnergyColumns (A i)‖ = radius i)
     (dHeld : (I → Y) → X →L[ℝ] S →L[ℝ] F) (hHeld : ContDiff ℝ ∞ dHeld) :
-    let obs := installedCubicObservation a metric e f A T θ radius dHeld
+    let obs := CriticalEmbedding.SignedPencils.P04.installedCubicObservation a metric e f A T θ radius dHeld
     ContDiff ℝ ∞ obs ∧ Function.Surjective (fderiv ℝ obs 0) := by
   classical
   dsimp only
@@ -229,7 +229,7 @@ theorem elect_installed_cubic_velocities [Fintype I]
     let lead := fun p => dHeld (value p) + residualShapeDerivative j β mask (installedResidualInclusion a) (velocity p)
     ∃ p ∈ U, value p = value 0 ∧ (∀ i, ‖cubicSphereFamily A radius p i‖ = radius i) ∧
       ∃ η : ℝ, 0 < η ∧ ∀ dC : X →L[ℝ] S →L[ℝ] F, ‖dC - lead p‖ < η →
-        ∀ g, installedMaterialCubicMinors a metric e f dC g := by
+        ∀ g, CriticalEmbedding.SignedPencils.P04.installedMaterialCubicMinors a metric e f dC g := by
   classical
   intro x dx value velocity lead
   let G := Fin (installedGroupCount n)
@@ -268,8 +268,11 @@ theorem elect_installed_cubic_velocities [Fintype I]
 and three covectors required by the high-node material phase producer. -/
 theorem installedMaterialCubicMinors.rank_and_readings (metric : S ≃L[ℝ] StrongDual ℝ S)
     (e : Basis ι ℝ X) (f : InstalledGroupFrames a hC stress sign sheet β mask)
-    (dC : X →L[ℝ] S →L[ℝ] F) (g : Fin (installedGroupCount n)) (h : installedMaterialCubicMinors a metric e f dC g) :
-    let tab := fun ν => materialShapeTables j metric C dC e (f.mark g).u (installedCubicRight a f g ν) (installedCubicRows a f g)
+    (dC : X →L[ℝ] S →L[ℝ] F) (g : Fin (installedGroupCount n))
+    (h : CriticalEmbedding.SignedPencils.P04.installedMaterialCubicMinors a metric e f dC g) :
+    let tab := fun ν => materialShapeTables j metric C dC e (f.mark g).u
+      (CriticalEmbedding.SignedPencils.P04.installedCubicRight a f g ν)
+      (CriticalEmbedding.SignedPencils.P04.installedCubicRows a f g)
     let X₀ := columnsOfRealImag (tab 0).1 (tab 1).1
     let F₀ := columnsOfRealImag (tab 0).2 (tab 1).2
     9 ≤ ((phaseRowGram X₀ F₀).map Complex.re).rank ∧
