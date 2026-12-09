@@ -90,7 +90,7 @@ theorem overlap_square (hs : 0<s) (hr : 0<r) (box : Box H s r) (ht : 0<t) (hu : 
   let cont := slice_continuous H J hs box sub
   have named : (integral k).map (testDisk H U hU hs box) ≫ (integral k).map (overlapMap H J U sub) ≫
       (integral k).map (read J U jU t u)=(integral k).map (nonlinearMapOfDisk r g A cont bound) := by
-    rw [← (integral k).map_comp,← (integral k).map_comp,actual_nonlinear]
+    rw [← (integral k).map_comp,← (integral k).map_comp,actual_nonlinear H J U hU jU hs box sub bound]
   have linear : (integral k).map (nonlinearMapOfDisk r g A cont bound)=(integral k).map (linearMapOfDisk r A) :=
     (linearized_relative_map r hr g A (normal_zero H J) (normal_derivative H J same) cont bound IntObject k).symm
   apply (cancel_epi e.inv).mp
