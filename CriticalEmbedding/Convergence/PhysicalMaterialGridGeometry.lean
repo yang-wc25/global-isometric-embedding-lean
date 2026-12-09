@@ -161,11 +161,13 @@ variable [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace �
 mesh or a signed label. The radial Lipschitz fee is the TB10 determinant
 fee for movement of the actual kernel columns. -/
 structure MaterialGridKernelCosts where
-  angles rowSlope hessian : ℝ≥0
+  angles : ℝ≥0
+  rowSlope : ℝ≥0
+  hessian : ℝ≥0
 
 namespace MaterialGridKernelCosts
-variable (C : MaterialGridKernelCosts) (j : S ≃ₗ[ℝ] SymmetricSquare X)
-  (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F) (R : MixedInverseRates)
+variable (C : MaterialGridKernelCosts) (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
+  (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (u : Module.Basis J ℝ F) (R : MixedInverseRates)
 
 def joint (R : MixedInverseRates) : Pos :=
   ⟨1/max 1 (R.rightInverse:ℝ),one_div_pos.mpr (zero_lt_one.trans_le (le_max_left _ _))⟩
@@ -454,9 +456,9 @@ theorem materialGridCarrier_measured (L : Site) (o : ι → X) (b : Pos) (i : ι
 end Material
 
 section PhysicalSpacing
-variable {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : Pos} {hs : (s:ℝ) ≤ 1}
-  {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,X) ∞ X (TangentSpace 𝓘(ℝ,X) : M → Type _)}
-  {Fstar : M → Y} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
+variable {A : BufferedScalarAtlas ι n M} {c : ι → E n} {s : Pos} {hs : (s:ℝ) ≤ 1}
+  {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _)}
+  {Fstar : M → E (criticalDim n)} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
 
 /-- The physical feedback and the radius conversion use a single mesh.
 Its amplitude cap precedes the state, and both carrier bands fit it. -/
@@ -550,7 +552,7 @@ theorem exists_materialGridWordReceipt (L : Site) (j : S ≃ₗ[ℝ] SymmetricSq
 #print axioms MaterialGridWordReceipt.mk
 #print axioms exists_materialGridWordReceipt
 
-variable (L : Site) (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+variable (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : Pos) (box : Finset (Fin n → ℤ))
   (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) → gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
 local notation "I" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
 local notation "π" => physicalGridPartition L.atlas L.center L.scale o b box enough
@@ -620,8 +622,8 @@ end Selected
 section Purchase
 variable [DecidableEq κ] [Fintype J] [DecidableEq J] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   [FiniteDimensional ℝ S] [NormedAddCommGroup F] [NormedSpace ℝ F]
-variable {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,X) ∞ X (TangentSpace 𝓘(ℝ,X) : M → Type _)}
-  {Fstar : M → Y} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
+variable {B : ℕ → TransferBlock} {metric : ContMDiffRiemannianMetric 𝓘(ℝ,E n) ∞ (E n) (TangentSpace 𝓘(ℝ,E n) : M → Type _)}
+  {Fstar : M → E (criticalDim n)} {σ : ℝ} {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)}
 
 /-- Select one positive native mesh from the preassigned coefficients
 and the physical feedback operation. The cutoff fit for the two bands

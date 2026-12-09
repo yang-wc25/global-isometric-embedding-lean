@@ -455,6 +455,67 @@ theorem PhysicalIterationStandard.common_material_mesh_bounds
   rw [same] at hb ⊢
   exact ⟨hb.trans_le small, fun y hy ↦ (fits y hy).trans_eq hb.symm⟩
 
+section TerminalFourthSource
+variable (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (β : Module.Basis J ℝ (StrongDual ℝ (E n))) (u : Module.Basis J ℝ F)
+  (inverse : Fin 3 → MixedInverseRates) (kernel : Fin 3 → MaterialGridKernelCosts) (row : Fin 3 → ℝ≥0)
+  (cost : NativeGridSeedCosts) (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+  (r m : ℕ) (o : ι → E n) (b : Pos) (box : Finset (Fin n → ℤ))
+local notation "invₚ" => (fun i : Fin 3 ↦ (terminalMaterialRowBooks (inverse i) (kernel i) (row i)).1)
+local notation "kerₚ" => (fun i : Fin 3 ↦ (terminalMaterialRowBooks (inverse i) (kernel i) (row i)).2)
+local notation "rawₚ" => (fun i : Fin 3 ↦ MaterialGridKernelCosts.rates u (invₚ i))
+local notation "bufₚ" => (fun i : Fin 3 ↦ (rawₚ i).buffered)
+local notation "locₚ" => site.withMaterialPhases phase wave
+local notation "winₚ" => (⟨site.window,site.closed,site.inside⟩ : MixedPriceGeometry site.atlas)
+local notation "parₚ" => pricedGridParameters (κ := κ) (q := q) j β u site.atlas winₚ r m rawₚ cost
+local notation "depₚ" => nativeGridFeedbackDepth n r
+local notation "tarₚ" => cost.physicalAtlasPrices site.atlas site.window site.closed site.inside r m
+local notation "rateₚ" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M)
+  j β u r m depₚ bufₚ tarₚ (nativeGridCountRate ι n) parₚ
+local notation "cutₚ" => (Finset.univ ×ˢ box : Finset (ι × (Fin n → ℤ)))
+variable (U : MixedPhysicalWeight κ n M) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
+local notation "stageₚ" => (fun (i : Fin 3) (V Z : MixedPhysicalWeight κ n M) ↦
+  MixedStageInput (Cut := cutₚ) (q := q) j β u locₚ (bufₚ i) (rateₚ i)
+    (quarticFeedbackBase m depₚ i) depₚ U V Z i cover)
+local notation "receiptₚ" => MaterialGridReturn j β u site phase wave r m rawₚ cost box U cover
+local notation "geometryₚ" => CommonGridTerminalMeanGeometry (q := q) j β u invₚ kerₚ cost
+  site phase wave r m o b box U cover
+
+/-- Assemble the source expected by the finite-law solve on its returned mesh.
+The first and final sources use the terminal geometry of this purchase. The
+middle source supplies its surviving words, with the cubic mean computed by the solve. -/
+def CommonGridFourthSourceStages.of_prepaid_terminal_geometry
+    (stencil : ∀ a z, z ∈ tsupport (site.atlas.part a) →
+      gridCardinalStencil (nativeChart (site.chart a) (o a) b z) ⊆ box)
+    (purchase : ∀ i : Fin 3, PhysicalGridSelectedPurchase (q := q) locₚ o b box j β u (invₚ i) (kerₚ i)
+      (quarticFeedbackSourceOrder m depₚ i) (site.amplitude^(parₚ).detLoss) (cost.det i) stencil)
+    (firstGeometry : geometryₚ U U 0 (row 0))
+    (secondWords : ∀ s : stageₚ 0 U U, receiptₚ s → SelectedMaterialGridWords
+      j β u site phase wave r m rawₚ cost o b box U cover (s.output j β u) U 1)
+    (finalGeometry : ∀ (s : stageₚ 0 U U) (t : stageₚ 1 (s.output j β u) U), receiptₚ s → receiptₚ t →
+      (t.output j β u).weight.mean = 0 →
+      let T := mixedFourthZeroTensor locₚ U (s.output j β u) (t.output j β u)
+      let A₀ := (site.amplitude^(blockExponent r))^(-3:ℝ)*site.amplitude^(-(blockExponent r/32))
+      let v : Pos := ⟨Real.sqrt (site.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+      (∀ a z, z ∈ (locₚ).obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ ((locₚ).chart a).target ∧
+        ForcingJet (quarticFeedbackSourceOrder m depₚ 2) v O {z} (A₀⁻¹ • chartTensorField ((locₚ).chart a) T.val) 1) →
+      (∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+        ContDiffOn ℝ ∞ (A₀⁻¹ • chartTensorField ob T.val) ob.target) →
+      Nonempty (geometryₚ (s.output j β u) (t.output j β u) 2 (row 2))) :
+    CommonGridFourthSourceStages (q := q) j β u invₚ kerₚ cost site phase wave r m o b box U cover := by
+  let material (V Z : MixedPhysicalWeight κ n M) (i : Fin 3) (G : geometryₚ V Z i (row i)) :
+      CommonGridMaterialData (q := q) j β u invₚ kerₚ cost site phase wave r m o b box U cover V Z i :=
+    (CommonGridMaterialData.of_terminal_mean_geometry (q := q) j β u invₚ kerₚ cost
+      site phase wave r m o b box U cover V Z i G.exponent G.determinant G.band G.detBudget G.mean
+      G.block G.book (row i) G.phasePrice (le_max_right (inverse i).shapeJet (row i))
+      (le_max_right (kernel i).rowSlope (row i)) G.src G.letter G.offset G.phaseCap G.jetCap G.hessianCap
+      G.domain G.frame G.strength G.centerKernel G.nominal G.measured stencil (purchase i)).1
+  exact ⟨material U U 0 firstGeometry, secondWords, fun s t hs ht zero priced regular ↦
+    (finalGeometry s t hs ht zero priced regular).map (material (s.output j β u) (t.output j β u) 2)⟩
+
+end TerminalFourthSource
+
+#print axioms CommonGridFourthSourceStages.of_prepaid_terminal_geometry
+
 end TerminalRowPurchase
 
 section Mask
