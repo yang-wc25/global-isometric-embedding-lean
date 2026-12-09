@@ -278,11 +278,10 @@ private theorem run_charts_of_block_jets (F U : ℕ → M → Y) (step : ∀ j x
   exact ⟨C,hC,J,fun N hN z hm ↦ (hJ N hN z hm).trans
     (mul_le_mul_of_nonneg_left (physicalRunTail_le_dyadic entry strict hz t ht hs hρ blocks N) hC)⟩
 
-/-- On this very run, all orders converge uniformly to the derivatives
-of the actual limiting map on each preferred chart. Every finite prefix
-and the limit retain the same lower height margins, and the unspent
-value and componentwise chord costs decay with the attained block. -/
-theorem physicalRunConvergence_of_physical_run
+/-- The sum of this run induces the prescribed metric and is an embedding.
+All orders converge to its derivatives on each preferred chart. Its finite
+prefixes and the limit retain the height margins with the stated tail costs. -/
+theorem physicalRunConvergence_of_physical_run_with_metric
     (A : BufferedScalarAtlas ι n M) (B : ℕ → TransferBlock) (g auxiliary : Reference.Draft.Metric n M)
     (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar)
     (grades : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r)) (heps : ∀ r, (B r).ε = blockExponent r/2048)
@@ -306,7 +305,7 @@ theorem physicalRunConvergence_of_physical_run
     let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
     Reference.Draft.heightMargins (project ∘ installedPosition Fstar start.position σ) d cb db →
     chord*(ρ/4) < cb → 2*(value*(ρ/4)) < db →
-      ContMDiff IM IY ∞ P ∧ PhysicalRunChartConvergence F U t tail ∧
+      Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence F U t tail ∧
       PhysicalRunHeightConvergence (fun j ↦ project ∘ F j) (project ∘ P) d tail chord value (ρ/4) cb db := by
   let σ := (s : ℝ)*μ
   let stage := stageIndex entry
@@ -324,8 +323,8 @@ theorem physicalRunConvergence_of_physical_run
   letI : IsContinuousRiemannianBundle X (TangentSpace IM : M → Type _) :=
     ⟨⟨auxiliary.inner, auxiliary.contMDiff.continuous, fun _ _ _ ↦ rfl⟩⟩
   let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
-  intro height reserve separation
-  obtain ⟨hp,_,_,fees,_⟩ := physicalMetricSeries_of_physical_run A B g auxiliary Fstar hstar grades heps β threshold
+  refine fun height reserve separation ↦ ?_
+  obtain ⟨hp,derivativeTotal,valueTotal,fees,_⟩ := physicalMetricSeries_of_physical_run A B g auxiliary Fstar hstar grades heps β threshold
     hβ0 hβ ρ hρ under c s hs μ hμ hμ1 entry hzero strict start state hstart legal
   have hprice : 0 < price := hp
   have hC (r : ℕ) : 0 ≤ C r := (B r).velocityPrice.property
@@ -352,11 +351,26 @@ theorem physicalRunConvergence_of_physical_run
     under entry hzero strict state legal
   have charts : PhysicalRunChartConvergence F U t tail :=
     run_charts_of_block_jets F U step first entry strict hzero t ht ρ hρ books jets
-  have hP : ContMDiff IM IY ∞ P := by
-    intro x
-    obtain ⟨O,ho,hx,hq,_⟩ := charts x
-    exact contMDiffAt_of_contDiffOn_extChartAt ho hx hq.1
-  refine ⟨hP,charts,?_⟩
+  have scaleF (j : ℕ) : installedPosition Fstar ((s : ℝ) • (state j).position) μ = F j :=
+    installedPosition_change_units Fstar (state j).position (s : ℝ) μ
+  have residual : Endpoint.FixedChartResidualBounds g F μ h := by
+    simpa only [scaleF] using fixedChartResidual_of_standard_states A B g Fstar c s hs hμ.ne'
+      stage state (fun j ↦ (legal j).input)
+  have derivativeBudget : ‖project‖*(∑' j, ((price*μ*t j).toNNReal : ℝ)) ≤ chord*(ρ/4) :=
+    (mul_le_mul_of_nonneg_left derivativeTotal (norm_nonneg project)).trans_eq
+      (mul_assoc ‖project‖ (price*μ) (ρ/4)).symm
+  have valueBudget : ‖project‖*(∑' j, price*σ*t j) ≤ value*(ρ/4) :=
+    (mul_le_mul_of_nonneg_left valueTotal (norm_nonneg project)).trans_eq
+      (mul_assoc ‖project‖ (price*σ) (ρ/4)).symm
+  have witness : Endpoint.PrescribedMetricWitness g P :=
+    Endpoint.physicalSeries_embedding_of_derivative_budgets g auxiliary F U step first
+      t (movementQuota ρ) (fun r ↦ Finset.Ico (entry r) (entry (r+1)))
+      blockExponent blockExponent_zero blockExponent_succ ht (hasSum_movementQuota ρ).summable
+      (Endpoint.scheduled_block_cover entry strict hzero) books jets μ hμ h (hpos 0) (state 0).small
+      (fun j ↦ (legal j).amplitude) (original_basis_bounds_of_fixed_chart g F μ hμ h hpos residual)
+      project _ _ fees.valueNonneg fees.derivativeSummable fees.valueSummable derivativeBudget valueBudget
+      fees.valueStep (by simpa only [Function.comp_def,F,hstart] using height) reserve separation fees.derivativeStep
+  refine ⟨witness,charts,?_⟩
   have hσ : 0 ≤ σ := mul_nonneg s.property.le hμ.le
   have hv : 0 ≤ value := mul_nonneg (norm_nonneg project) (mul_nonneg hprice.le hσ)
   have hc : 0 ≤ chord := mul_nonneg (norm_nonneg project) (mul_nonneg hprice.le hμ.le)
@@ -380,9 +394,44 @@ theorem physicalRunConvergence_of_physical_run
       ((mul_le_mul_of_nonneg_left (fees.valueStep j x) (norm_nonneg project)).trans_eq (by dsimp [value, σ]; ring))
   · simpa only [Function.comp_def, F, hstart] using height
 
+/-- The chart and height conclusions of the same prescribed-metric run. -/
+theorem physicalRunConvergence_of_physical_run
+    (A : BufferedScalarAtlas ι n M) (B : ℕ → TransferBlock) (g auxiliary : Reference.Draft.Metric n M)
+    (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar)
+    (grades : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r)) (heps : ∀ r, (B r).ε = blockExponent r/2048)
+    (β threshold : ℕ → ℝ) (hβ0 : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
+    (ρ : ℝ) (hρ : 0 < ρ) (under : ∀ r, threshold r ≤ movementThreshold (B r).velocityPrice ρ hρ r)
+    (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1)
+    (entry : ℕ → ℕ) (hzero : entry 0 = 0) (strict : StrictMono entry)
+    (start : State) (state : ℕ → State) (hstart : state 0 = start)
+    (legal : ∀ j, PhysicalFiniteStep A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ
+      (stageIndex entry j) (state j) (state (j+1))) {a : ℕ} (project : Y →L[ℝ] E a) {cb db : ℝ} :
+    let σ := (s : ℝ)*μ
+    let F := fun j ↦ installedPosition Fstar (state j).position σ
+    let U := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+    let P := fun x ↦ F 0 x + ∑' j, U j x
+    let price := physicalRunMetricPrice A auxiliary
+    let chord := ‖project‖*(price*μ)
+    let value := ‖project‖*(price*σ)
+    let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
+    let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    Reference.Draft.heightMargins (project ∘ installedPosition Fstar start.position σ) d cb db →
+    chord*(ρ/4) < cb → 2*(value*(ρ/4)) < db →
+      ContMDiff IM IY ∞ P ∧ PhysicalRunChartConvergence F U t tail ∧
+      PhysicalRunHeightConvergence (fun j ↦ project ∘ F j) (project ∘ P) d tail chord value (ρ/4) cb db := by
+  refine fun height reserve separation ↦ ?_
+  obtain ⟨witness,charts,margins⟩ := physicalRunConvergence_of_physical_run_with_metric
+    A B g auxiliary Fstar hstar grades heps β threshold hβ0 hβ ρ hρ under c s hs μ hμ hμ1
+    entry hzero strict start state hstart legal project height reserve separation
+  exact ⟨witness.1,charts,margins⟩
+
 #print axioms physicalRunTail_le_dyadic
 #print axioms physical_chart_prefix_series
 #print axioms physicalRunConvergence_of_physical_run
+#print axioms physicalRunConvergence_of_physical_run_with_metric
 
 end CriticalEmbedding.Convergence
 end
+
