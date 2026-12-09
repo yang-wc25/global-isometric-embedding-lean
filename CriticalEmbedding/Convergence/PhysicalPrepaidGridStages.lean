@@ -515,6 +515,40 @@ def mixedStageInput_of_prepaid_native_grid
 
 end Grid
 
+/-- Restrict the inspected derivatives of a realized stage. Its output,
+source identity and all movement and error fees are the original ones. -/
+def PaidQuarticStage.lower_order {L : Site} {m high : ℕ} {U V Z : Weight} {i : Fin 3} {price : ℝ × ℝ}
+    (stage : PaidQuarticStage L high U V Z i price) (order : m ≤ high) :
+    PaidQuarticStage L m U V Z i price where
+  output := stage.output
+  native := stage.native.lower (Nat.add_le_add_right order 2)
+  usesSource := stage.usesSource
+  weightPrices := fun priorB priorC b z hz ↦
+    (stage.weightPrices priorB priorC b z hz).map (fun p ↦ p.lower_order order)
+
+/-- Three realized stages bought with the observation reserve assemble the
+same four fields at the block's output grade. Their original prices apply
+whether each stage used a pure or a mixed word construction. -/
+theorem quarticPacketPrices_of_reserved_paid_stages (L : Site) (m N d : ℕ) (block : TransferBlock)
+    (U : Weight) (price : Fin 3 → ℝ × ℝ)
+    (s : PaidQuarticStage L (quarticFeedbackBase (max m N) d 0) U U U 0 (price 0))
+    (t : PaidQuarticStage L (quarticFeedbackBase (max m N) d 1) U s.output U 1 (price 1))
+    (u : PaidQuarticStage L (quarticFeedbackBase (max m N) d 2) U s.output t.output 2 (price 2))
+    (K₀ E₀ : ℝ) (primary : ∀ b z, z ∈ L.obs b →
+      Nonempty (QuarticWeightPrices 0 0 U.weight L.reference (L.chart b) z m
+        (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K₀ E₀))
+    (K E₁ : ℝ) (pos : 0 ≤ K) (baseK : K₀ ≤ K) (baseE : E₀ ≤ E₁)
+    (budget : 4*K ≤ block.velocityPrice ∧ 4*E₁+2^m*(10*K^2) ≤ block.comparisonPrice)
+    (caps : ∀ i, (price i).1 ≤ K ∧ (price i).2 ≤ E₁) :
+    let ws : Fin 4 → QuarticWeight n M := ![U.weight,s.output.weight,t.output.weight,u.output.weight]
+    ∀ b z, z ∈ L.obs b → Nonempty (QuarticPacketPrices (QuarticPacketFamily.ofWeights ws)
+      L.demand L.reference (L.chart b) z block m (Real.sqrt L.amplitude) L.σ L.amplitude L.δ) := by
+  have order (i : Fin 3) : quarticFeedbackBase m d i ≤ quarticFeedbackBase (max m N) d i :=
+    Nat.add_le_add_right (Nat.le_max_left m N) _
+  exact quarticPacketPrices_of_paidStages L m d block U price
+    (s.lower_order (order 0)) (t.lower_order (order 1)) (u.lower_order (order 2))
+    K₀ E₀ primary K E₁ pos baseK baseE budget caps
+
 section ReservedOrder
 
 variable {Cuts : Type*} [DecidableEq Cuts]
@@ -562,23 +596,12 @@ theorem quarticPacketPrices_of_reserved_grid_stages (block : TransferBlock)
       omega
     exact ⟨(step.geometry a).seed_pos,
       ⟨paid.1,paid.2.1,paid.2.2.1,fun k hk z hz ↦ paid.2.2.2 k (hk.trans hn) z hz⟩,step.seedBound a⟩
-  refine ⟨source s,source t,source u,?_⟩
-  intro b z hz
-  have low (i : Fin 3) : m ≤ gradeₕ i :=
-    (Nat.le_max_left m N).trans (quarticFeedbackBase_ge (max m N) depthₕ i)
-  have hv : 0 ≤ L.δ := Real.rpow_nonneg L.positive.le _
-  refine ⟨quarticPacketPrices_of_weightPrices ws L.demand L.reference (L.chart b) z block m
-    (Real.sqrt L.amplitude) L.σ L.amplitude L.δ K E₁ pos budget.1 budget.2 ?_⟩
-  intro i
-  fin_cases i
-  · exact (primary b z hz).some.enlarge L.positive.le hv baseK baseE
-  · have w := (s.weightPrices j β basis (fun no ↦ by omega) (fun no ↦ by omega) b z hz).some
-    exact (w.lower_order (low 0)).enlarge L.positive.le hv (caps 0).1 (caps 0).2
-  · have w := (t.weightPrices j β basis (fun _ ↦ s.uses_source j β basis) (fun no ↦ by omega) b z hz).some
-    exact (w.lower_order (low 1)).enlarge L.positive.le hv (caps 1).1 (caps 1).2
-  · have w := (u.weightPrices j β basis (fun _ ↦ s.uses_source j β basis)
-      (fun _ ↦ t.uses_source j β basis) b z hz).some
-    exact (w.lower_order (low 2)).enlarge L.positive.le hv (caps 2).1 (caps 2).2
+  let price (i : Fin 3) := mixedChainPrices (q := q) j β basis L (R i) (ratesₕ i)
+    (gradeₕ i) depthₕ (i.val+2) cover.countRate
+  exact ⟨source s,source t,source u,
+    quarticPacketPrices_of_reserved_paid_stages L m N depthₕ block U price
+      (s.paidStage j β basis) (t.paidStage j β basis) (u.paidStage j β basis)
+      K₀ E₀ primary K E₁ pos baseK baseE budget caps⟩
 
 end ReservedOrder
 
@@ -588,6 +611,8 @@ end ReservedOrder
 #print axioms nativeGridFeedbackParameters_reserve
 #print axioms prepaid_nativeGrid_band
 #print axioms prepaidGridWord_into_later_weight
+#print axioms PaidQuarticStage.lower_order
+#print axioms quarticPacketPrices_of_reserved_paid_stages
 #print axioms quarticPacketPrices_of_reserved_grid_stages
 #print axioms prepaidGridReturn_at_cell
 #print axioms prepaidGridCap_spec
