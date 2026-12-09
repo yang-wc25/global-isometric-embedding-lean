@@ -57,41 +57,18 @@ variable {n q : ℕ}
 theorem native_held_gain_lower {p : ℕ} (f : OldFrame n p q) (C : ℝ) (hC : 1 ≤ C)
     (y : Eu n) (i : Fin q)
     (cut : f.kind i = .ordinary → 0 ≤ f.cutoff i y ∧ f.cutoff i y ≤ 1) :
-    C⁻¹ ≤ f.gain C i y := by
-  have pos : 0 < C := zero_lt_one.trans_le hC
-  cases kind : f.kind i with
-  | ordinary =>
-    rw [OldFrame.gain,kind,inv_eq_one_div]
-    apply (div_le_iff₀ pos).mpr
-    have nonneg := mul_nonneg (sub_nonneg.mpr hC) (sub_nonneg.mpr (cut kind).2)
-    have cancel : (f.cutoff i y / C) * C = f.cutoff i y := div_mul_cancel₀ _ pos.ne'
-    nlinarith only [nonneg,cancel]
-  | pulse =>
-    rw [OldFrame.gain,kind,inv_eq_one_div]
-    exact (div_le_one pos).mpr hC
-  | spare =>
-    rw [OldFrame.gain,kind,inv_eq_one_div]
-    exact (div_le_one pos).mpr hC
+    C⁻¹ ≤ f.gain C i y :=
+  OldFrame.gain_lower f C hC y i cut
 
 /-- The reciprocal uses the same finite ordinary gains as the performed reader. -/
 def nativeHeldReciprocal {p : ℕ} (f : OldFrame n p q) (C : ℝ) (y : Eu n) : Eu q →L[ℝ] Eu q :=
-  let e := EuclideanSpace.basisFun (Fin q) ℝ
-  ∑ i, (innerSL ℝ (e i)).smulRight ((f.gain C i y)⁻¹ • e i)
+  OldFrame.reciprocalReader f C y
 
 private theorem native_held_reciprocal_basis {p : ℕ} (f : OldFrame n p q) (C : ℝ)
     (y : Eu n) (i : Fin q) :
     nativeHeldReciprocal f C y (EuclideanSpace.basisFun (Fin q) ℝ i) =
-      (f.gain C i y)⁻¹ • EuclideanSpace.basisFun (Fin q) ℝ i := by
-  classical
-  let e := EuclideanSpace.basisFun (Fin q) ℝ
-  unfold nativeHeldReciprocal
-  rw [ContinuousLinearMap.sum_apply,Finset.sum_eq_single i]
-  · change inner ℝ (e i) (e i) • ((f.gain C i y)⁻¹ • e i) = _
-    rw [real_inner_self_eq_norm_sq,e.norm_eq_one,one_pow,one_smul]
-  · intro j _ hji
-    change inner ℝ (e j) (e i) • ((f.gain C j y)⁻¹ • e j) = (0 : Eu q)
-    rw [e.orthonormal.inner_eq_zero hji,zero_smul]
-  · simp
+      (f.gain C i y)⁻¹ • EuclideanSpace.basisFun (Fin q) ℝ i :=
+  OldFrame.reciprocalReader_basis f C y i
 
 theorem native_held_strength_reciprocal {p : ℕ} (f : OldFrame n p q) (C : ℝ) (hC : 1 ≤ C)
     (y : Eu n) (cut : ∀ i, f.kind i = .ordinary → 0 ≤ f.cutoff i y ∧ f.cutoff i y ≤ 1)
@@ -130,35 +107,8 @@ theorem native_old_reader_reconstruct {p : ℕ} (f : OldFrame n p q) (C : ℝ) (
 the original number of normal coordinates. -/
 theorem native_held_reciprocal_norm {p : ℕ} (f : OldFrame n p q) (C : ℝ) (hC : 1 ≤ C)
     (y : Eu n) (cut : ∀ i, f.kind i = .ordinary → 0 ≤ f.cutoff i y ∧ f.cutoff i y ≤ 1) :
-    ‖nativeHeldReciprocal f C y‖ ≤ (q : ℝ) * C := by
-  classical
-  have pc : 0 < C := zero_lt_one.trans_le hC
-  let e := EuclideanSpace.basisFun (Fin q) ℝ
-  have gainPos (i : Fin q) : 0 < f.gain C i y :=
-    (inv_pos.mpr pc).trans_le (native_held_gain_lower f C hC y i (cut i))
-  have reciprocal (i : Fin q) : (f.gain C i y)⁻¹ ≤ C := by
-    have lower : 1 / C ≤ f.gain C i y := by
-      simpa only [one_div] using native_held_gain_lower f C hC y i (cut i)
-    rw [inv_eq_one_div]
-    exact (div_le_iff₀ (gainPos i)).mpr (((div_le_iff₀ pc).mp lower).trans_eq (mul_comm _ _))
-  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (Nat.cast_nonneg q) pc.le)
-  intro v
-  change ‖(∑ i : Fin q, (innerSL ℝ (e i)).smulRight ((f.gain C i y)⁻¹ • e i)) v‖ ≤ _
-  rw [ContinuousLinearMap.sum_apply]
-  calc
-    _ ≤ ∑ i : Fin q, ‖(innerSL ℝ (e i)).smulRight ((f.gain C i y)⁻¹ • e i) v‖ := norm_sum_le _ _
-    _ ≤ ∑ _i : Fin q, ‖v‖ * C := by
-      apply Finset.sum_le_sum
-      intro i _
-      change ‖inner ℝ (e i) v • ((f.gain C i y)⁻¹ • e i)‖ ≤ _
-      rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,e.norm_eq_one,mul_one,
-        abs_of_pos (inv_pos.mpr (gainPos i))]
-      have pair : |inner ℝ (e i) v| ≤ ‖v‖ := by
-        simpa only [e.norm_eq_one,one_mul] using abs_real_inner_le_norm (e i) v
-      exact mul_le_mul pair (reciprocal i) (inv_nonneg.mpr (gainPos i).le) (norm_nonneg v)
-    _ = ((q : ℝ) * C) * ‖v‖ := by
-      simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
-      ring
+    ‖nativeHeldReciprocal f C y‖ ≤ (q : ℝ) * C :=
+  OldFrame.reciprocalReader_norm f C hC y cut
 
 #print axioms native_held_gain_lower
 #print axioms native_held_strength_reciprocal
@@ -9717,6 +9667,84 @@ private theorem native_fixed_body_spatial_column {Z : Type*}
       ((↑):body→Z) continuous_subtype_val (fun x hx θ=>⟨hx,inside x hx θ.property⟩)
 
 open CriticalEmbedding.Endpoint.GaussianPrimary in
+private abbrev native_centered_ground_menu {Z:Type*} [NormedAddCommGroup Z]
+    [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] (body:Set Z)
+    (T:GrowingPrimaryMenu (Fin 1) (ℝ×(Model×Z)) n) (offset:Model→Z)
+    (smooth:ContDiff ℝ ∞ offset) (a:ℝ) (plateau:∀ u:Model,‖u‖<1 → T.cutoff u=1) :
+    CenteredGaussianMenu body n :=
+  let key := fun (θ:body) (p:ℝ×Model) => (p.1,(p.2,offset p.2+a • θ.val))
+  let sk (θ:body) : ContDiff ℝ ∞ (key θ) :=
+    contDiff_fst.prodMk (contDiff_snd.prodMk ((smooth.comp contDiff_snd).add contDiff_const))
+  { size := 1
+    coordinate := T.coordinate
+    grade := T.grade
+    multi := T.powers
+    cutoff := T.cutoff
+    regularCutoff := T.smoothCutoff
+    compactCutoff := T.compactCutoff
+    plateau := plateau
+    data := fun θ p=>T.mark (key θ p)
+    smooth := fun θ=>⟨T.smoothMark.width.comp (sk θ),T.smoothMark.weight.comp (sk θ),
+      T.smoothMark.frequency.comp (sk θ),T.smoothMark.damping.comp (sk θ),T.smoothMark.chirp.comp (sk θ),
+      fun i=>(T.smoothMark.realCoeff i).comp (sk θ),fun i=>(T.smoothMark.imagCoeff i).comp (sk θ)⟩ }
+
+open CriticalEmbedding.Endpoint.GaussianPrimary in
+private theorem native_fixed_ground_source {Θ:Type*} (A:CenteredGaussianMenu Θ n)
+    (e:OpenPartialHomeomorph M Model) (maximal:e∈maximalAtlas IM ∞ M)
+    (K U:Set Model) (compact:IsCompact K) (inside:U⊆e.target)
+    {W:Set Model} (tube:GaussianSourceTube K W U) (support:tsupport A.cutoff⊆W)
+    (x:Model) (hx:x∈K) (d:{b:ℝ // 0<b}) (ρ:ℝ) (hr:ρ≠0) (small:|(d:ℝ)/ρ|≤tube.cap) (θ:Θ) :
+    let m := A.mark θ (d,x)
+    let profile := m.chartAmplitude A.cutoff A.coordinate A.grade A.multi true
+    ∃ S:FixedGaussianSite n M,S.chart=e ∧ S.center=x ∧ S.width=d ∧ S.covector=m.frequency ∧ S.observation=K ∧
+      S.cutoff=(fun u=>A.cutoff (ρ • u)) ∧ S.realProfile=profile false ρ ∧ S.imagProfile=profile true ρ ∧
+      S.footprint⊆U ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ S.realPosition ∧
+      ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ S.imagPosition ∧
+      tsupport S.realPosition⊆e.symm '' U ∧ tsupport S.imagPosition⊆e.symm '' U ∧
+      (∀ z∈e.target,
+        S.realPosition ∘ (e.symm:Model→M) =ᶠ[𝓝 z] GaussianPrimary.realPosition m.frequency (profile false ρ) (profile true ρ) x d ∧
+        S.imagPosition ∘ (e.symm:Model→M) =ᶠ[𝓝 z] GaussianPrimary.imagPosition m.frequency (profile false ρ) (profile true ρ) x d) ∧
+      (∀ z∈S.footprint∪K,S.materialPhase ∘ (e.symm:Model→M) =ᶠ[𝓝 z] GaussianPrimary.phase m.frequency x) ∧
+      ∀ (ob:OpenPartialHomeomorph M Model) (z:Model),z∈ob.target → ∀ k:ℕ,
+        (ob.symm z∈S.physicalBody →
+          iteratedFDeriv ℝ k (S.realPosition ∘ (ob.symm:Model→M)) z=
+            iteratedFDeriv ℝ k (S.localReal ∘ ((e:M→Model) ∘ (ob.symm:Model→M))) z ∧
+          iteratedFDeriv ℝ k (S.imagPosition ∘ (ob.symm:Model→M)) z=
+            iteratedFDeriv ℝ k (S.localImag ∘ ((e:M→Model) ∘ (ob.symm:Model→M))) z) ∧
+        (ob.symm z∉S.physicalBody →
+          iteratedFDeriv ℝ k (S.realPosition ∘ (ob.symm:Model→M)) z=0 ∧
+          iteratedFDeriv ℝ k (S.imagPosition ∘ (ob.symm:Model→M)) z=0) := by
+  intro m profile
+  have fit := tube.cutoff_body A.cutoff support x (tube.centers hx) d hr small
+  let S:FixedGaussianSite n M :=
+    { chart := e
+      maximal := maximal
+      center := x
+      width := d
+      covector := m.frequency
+      cutoff := fun y=>A.cutoff (ρ • y)
+      smoothCutoff := A.regularCutoff.comp (contDiff_id.const_smul ρ)
+      compactCutoff := A.compactCutoff.comp_smul hr
+      reAmplitude := A.amplitude θ (d,x) false
+      imAmplitude := A.amplitude θ (d,x) true
+      smoothReal := A.amplitude_regular θ (d,x) false
+      smoothImag := A.amplitude_regular θ (d,x) true
+      footprintIn := fit.trans inside
+      observation := K
+      compactObservation := compact
+      observationIn := (tube.centers.trans tube.inside).trans inside }
+  have qr : S.realProfile=profile false ρ := A.cut_amplitude θ (d,x) false ρ
+  have qi : S.imagProfile=profile true ρ := A.cut_amplitude θ (d,x) true ρ
+  refine ⟨S,rfl,rfl,rfl,rfl,rfl,rfl,qr,qi,fit,S.real_placement.1,S.imag_placement.1,
+    S.real_placement.2.1.trans (image_mono fit),S.imag_placement.2.1.trans (image_mono fit),?_,
+    fun _ hz=>S.material_phase_germ hz,fun ob z hz k=>S.transported_jets ob hz k⟩
+  intro z hz
+  have re := S.real_placement.2.2 z hz
+  have im := S.imag_placement.2.2 z hz
+  simpa only [FixedGaussianSite.localReal,FixedGaussianSite.localImag,qr,qi] using And.intro re im
+
+open CriticalEmbedding.Endpoint.GaussianPrimary in
 /-- Localize the real and imaginary ground fields on the image of the entire
 selected angular body. All subsequent source widths use that same image. -/
 private theorem native_compact_affine_ground_menu {Z:Type*} [NormedAddCommGroup Z]
@@ -10297,11 +10325,55 @@ private abbrev native_prepaid_template_columns
           (J:ℕ) (ρ:ℝ) (small:ρ∈Icc (0:ℝ) 1) (Y:Set Model) =>
         T₀.paid J small (paid.2.2.2.2.1 x hx θ ht d hd) Y
       And.intro made (And.intro read (And.intro lower jets))
-    And.intro (And.intro count (And.intro reached.1 (And.intro reached.2.1 (And.intro normalized reached.2.2)))) materials
-  let initial := (perSite primary (subset_tsupport _ selected.choose_spec.ne')).1
+    let centered := fun (K:Set Model) (ck:IsCompact K) (inK:K⊆rows.window)
+        (χ:Model→ℝ) (sc:ContDiff ℝ ∞ χ) (cc:HasCompactSupport χ) (one:∀ u:Model,‖u‖<1 → χ u=1) (t:T) =>
+      let made := (materials K ck inK χ sc cc t).1
+      let T₀ := made.choose_spec.choose
+      let data := made.choose_spec.choose_spec
+      let collar := Classical.choice (PrimaryGaussianTransport.exists_nativeMaterialBuffer K active ck openActive (inK.trans inActive))
+      let A := native_centered_ground_menu (body t) T₀ (collar.extend (shift t))
+        (collar.extend_smooth openActive _ (smooth t)) a (fun u hu=>by rw [data.2.1]; exact one u hu)
+      let track := fun (x:Model) (θ:body t)=>(x,shift t x+a • θ.val)
+      let menu : ∃ P:CenteredGaussianMenu (body t) n,P.size=1 ∧ P.cutoff=χ ∧
+          (∀ j,P.grade j=0 ∧ ∀ l,P.multi j l=0) ∧
+          ∀ x∈K,∀ (θ:body t) (d:ℝ),
+            let m := P.mark θ (d,x)
+            let ground := T₀.mark (d,track x θ)
+            m.width=d ∧ m.weight=ground.weight ∧ m.frequency=ground.frequency ∧
+              m.damping=ground.damping ∧ m.chirp=ground.chirp ∧
+              ∀ i,m.realCoeff i=ground.realCoeff 0 ∧ m.imagCoeff i=ground.imagCoeff 0 := by
+        refine ⟨A,rfl,data.2.1,data.2.2.1,?_⟩
+        intro x hx θ d m ground
+        have offsetEq : collar.extend (shift t) x=shift t x := (collar.extend_germ (shift t) (collar.includes hx)).eq_of_nhds
+        have onBody := made.choose.includes (show track x θ ∈ _ from ⟨(x,θ.val),⟨hx,θ.property⟩,rfl⟩)
+        have original := data.2.2.2.1 _ onBody d
+        have read : m=ground := by
+          change { T₀.mark (d,(x,collar.extend (shift t) x+a • θ.val)) with width:=d }=T₀.mark (d,track x θ)
+          rw [offsetEq]
+          change { T₀.mark (d,track x θ) with width:=d }=T₀.mark (d,track x θ)
+          rw [original]
+        refine ⟨rfl,?_,?_,?_,?_,?_⟩
+        · exact congrArg (fun m=>m.weight) read
+        · exact congrArg (fun m=>m.frequency) read
+        · exact congrArg (fun m=>m.damping) read
+        · exact congrArg (fun m=>m.chirp) read
+        · intro i
+          have hi : i=(0:Fin 1) := Subsingleton.elim _ _
+          subst i
+          exact ⟨congrArg (fun m=>m.realCoeff 0) read,congrArg (fun m=>m.imagCoeff 0) read⟩
+      let P := menu.choose
+      let saved : tsupport P.cutoff⊆tsupport χ := by
+        simpa only [menu.choose_spec.2.1] using (Subset.rfl : tsupport χ⊆tsupport χ)
+      let placed := fun (U:Set Model) (inside:U⊆ep.target) (tube:GaussianSourceTube K (tsupport χ) U)
+          (maximal:ep∈maximalAtlas IM ∞ M) (x:Model) (hx:x∈K) (d:{b:ℝ // 0<b})
+          (ρ:ℝ) (hr:ρ≠0) (small:|(d:ℝ)/ρ|≤tube.cap) (θ:body t) =>
+        native_fixed_ground_source P ep maximal K U ck inside tube saved x hx d ρ hr small θ
+      And.intro menu placed
+    And.intro (And.intro (And.intro count (And.intro reached.1 (And.intro reached.2.1 (And.intro normalized reached.2.2)))) materials) centered
+  let initial := (perSite primary (subset_tsupport _ selected.choose_spec.ne')).1.1
   let participants := Finset.univ.filter (fun s:↥sites => par y∈tsupport (part s))
   let elected := fun s:↥participants => perSite s.val (Finset.mem_filter.mp s.property).2
-  let fund := fun s:↥participants => (elected s).1
+  let fund := fun s:↥participants => (elected s).1.1
   let rows := fun s:↥participants => (fund s).2.2.2.2.2.choose
   let off := Finset.univ \ participants
   let outside := fun s:↥off => V∩par ⁻¹' (tsupport (part s.val))ᶜ
@@ -10490,7 +10562,7 @@ private abbrev native_prepaid_template_columns
     (closedBall (0:Model) 1) (ball 0 2) (isCompact_closedBall _ _) isOpen_ball
     (closedBall_subset_ball (by norm_num : (1:ℝ)<2)))
   let materials := fun (s:↥participants) (t:↥(tags s.val)) =>
-    (elected s).2 K₀ (isCompact_closedBall _ _) (inW.trans (subWindow s))
+    (elected s).1.2 K₀ (isCompact_closedBall _ _) (inW.trans (subWindow s))
       cutoff.cutoff cutoff.smooth cutoff.compact t
   let damping := fun (s:↥participants) (t:↥(tags s.val)) => (materials s t).1.choose_spec.choose.dampingFloor
   let positiveDamping (s:↥participants) (t:↥(tags s.val)) : 0<damping s t := (materials s t).1.choose_spec.choose.positive
@@ -10511,7 +10583,65 @@ private abbrev native_prepaid_template_columns
   let buffer := And.intro positiveRadius (And.intro buffered (And.intro cutoff.compact
     (And.intro cutoff.smooth (fun x (hx:x∈closedBall (0:Model) 1)=>cutoff.plateau (cutoff.includes hx)))))
   let ground := And.intro buffer (And.intro materials (And.intro floorPos common))
-  And.intro (And.intro (And.intro aggregate positions) covers) ground
+  let tube := Classical.choice (exists_gaussianSourceTube K₀ (tsupport cutoff.cutoff) coreRoom.choose
+    (isCompact_closedBall _ _) cutoff.compact coreRoom.choose_spec.1 buffered)
+  let inside : coreRoom.choose⊆ep.target := fun _ hx=>upd.inside (onD (coreRoom.choose_spec.2.2.1 hx).1.1)
+  let source := fun (s:↥participants) (t:↥(tags s.val)) =>
+    (elected s).2 K₀ (isCompact_closedBall _ _) (inW.trans (subWindow s)) cutoff.cutoff cutoff.smooth
+      cutoff.compact (fun u hu=>cutoff.plateau (cutoff.includes (by simpa only [mem_closedBall,dist_zero_right] using hu.le))) t
+  let actual := fun (maximal:ep∈maximalAtlas IM ∞ M) =>
+    let place := fun (x:Model) (hx:x∈K₀) (d:{b:ℝ // 0<b}) (ρ:ℝ) (hr:ρ≠0) (small:|(d:ℝ)/ρ|≤tube.cap)
+        (s:↥participants) (t:↥(tags s.val)) (θ:↥(srcBody s t)) =>
+      (source s t).2 coreRoom.choose inside tube maximal x hx d ρ hr small θ
+    let sourceLaw (s:↥participants) (t:↥(tags s.val)) :=
+      let lab := labelAt t.val.val false
+      μ i₀ 1 lab.val.val (cells (addr false) lab).d
+    let column := fun (x:Model) (hx:x∈K₀) (d:{b:ℝ // 0<b}) (ρ:ℝ) (hr:ρ≠0) (small:|(d:ℝ)/ρ|≤tube.cap)
+        (s:↥participants) (t:↥(tags s.val)) =>
+      let raw := (source s t).1
+      let P := raw.choose
+      let j : Fin P.size := ⟨0,by simpa only [raw.choose_spec.1] using (one_pos : 0<(1:ℕ))⟩
+      let sites := fun θ:↥(srcBody s t) => (place x hx d ρ hr small s t θ).choose
+      show (∫ θ:↥(srcBody s t),let m := P.mark θ (d,x)
+        (nativeGaussianMass m.damping*(1/2:ℝ)*(‖m.realCoeff j‖^2+‖m.imagCoeff j‖^2)) •
+          mixedStressCovector upd.stress (sites θ).covector (sites θ).covector
+            ∂compactMaterialHaar (srcBody s t) (sourceLaw s t))=(rows s).column x t from by
+        apply Eq.trans ?_ ((materials s t).2.1 x hx (d:ℝ))
+        apply integral_congr_ae
+        apply ae_of_all
+        intro θ
+        let eq := raw.choose_spec.2.2.2 x hx θ (d:ℝ)
+        have cov := (place x hx d ρ hr small s t θ).choose_spec.2.2.2.1
+        rw [cov,eq.2.2.1,eq.2.2.2.1,(eq.2.2.2.2.2 j).1,(eq.2.2.2.2.2 j).2]
+    let family := fun (x:Model) (hx:x∈K₀) (d:{b:ℝ // 0<b}) (ρ:ℝ) (hr:ρ≠0) (small:|(d:ℝ)/ρ|≤tube.cap) =>
+      let Ω := Σ s:↥participants,Σ t:↥(tags s.val),↥(srcBody s t)
+      let sites := fun θ:Ω=>(place x hx d ρ hr small θ.1 θ.2.1 θ.2.2).choose
+      show ∃ F:GlobalSamplingPrimary Ω n M,∀ θ,
+          F.realPosition θ=(sites θ).realPosition ∧ F.imagPosition θ=(sites θ).imagPosition ∧
+            tsupport (F.realPosition θ)⊆ep.symm '' coreRoom.choose ∧ tsupport (F.imagPosition θ)⊆ep.symm '' coreRoom.choose from by
+        refine ⟨fixedGaussianPrimary sites,?_⟩
+        intro θ
+        obtain ⟨_,_,_,_,_,_,_,_,_,_,_,re,im,_,_⟩ :=
+          (place x hx d ρ hr small θ.1 θ.2.1 θ.2.2).choose_spec
+        exact ⟨rfl,rfl,re,im⟩
+    let schedule := fun (ν:ℝ) (nonneg:0≤ν) (short:ν<1) =>
+      let positive : ∀ᶠ d in 𝓝[>] (0:ℝ),d^ν≠0 := by
+        filter_upwards [self_mem_nhdsWithin : Ioi (0:ℝ)∈𝓝[>] (0:ℝ)] with d hd
+        exact (Real.rpow_pos_of_pos hd ν).ne'
+      let available := exists_gaussian_radius_width tube.cap tube.positive (gaussian_power_effective_radius short) positive
+      let cap := min 1 available.choose
+      let uniform := fun (d:ℝ) (hd:d∈Ioc 0 cap) =>
+        let p : {b:ℝ // 0<b} := ⟨d,hd.1⟩
+        let scale := available.choose_spec.2 d ⟨hd.1,hd.2.trans (min_le_right _ _)⟩
+        let bounded : d∈Icc (0:ℝ) 1 := ⟨hd.1.le,hd.2.trans (min_le_left _ _)⟩
+        let hρ : d^ν∈Icc (0:ℝ) 1 := ⟨(Real.rpow_pos_of_pos hd.1 ν).le,Real.rpow_le_one hd.1.le bounded.2 nonneg⟩
+        let original := fun (x:Model) (hx:x∈K₀) (s:↥participants) (t:↥(tags s.val)) (θ:↥(srcBody s t)) =>
+          And.intro (place x hx p (d^ν) scale.1 scale.2 s t θ)
+            (fun (J:ℕ) (Y:Set Model)=>(materials s t).2.2.2 x hx θ.val θ.property d bounded J (d^ν) hρ Y)
+        And.intro hρ (And.intro scale.2 original)
+      And.intro (lt_min zero_lt_one available.choose_spec.1) uniform
+    And.intro (fun (s:↥participants) (t:↥(tags s.val))=>(source s t).1) (And.intro place (And.intro column (And.intro family schedule)))
+  And.intro (And.intro (And.intro (And.intro aggregate positions) covers) ground) actual
 
 open scoped ENNReal in
 /-- The elected owner supplies the angular field on its original guard, with the
@@ -10753,9 +10883,9 @@ theorem native_funded_room_signed_primary_column
 
 #print axioms native_funded_room_signed_primary_column
 
-/-- On one buffered ball, the growing real and imaginary ground menus integrate
-to the original supported columns on their complete selected angular bodies. -/
-abbrev native_funded_room_ground_primary
+/-- The real and imaginary fields of the selected ground material are global
+smooth positions on the original manifold, with their source and observer jets. -/
+abbrev native_funded_room_fixed_ground_positions
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (cW : ∀ i l,IsCompact (W i l))
     (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
@@ -10848,7 +10978,8 @@ abbrev native_funded_room_ground_primary
     (fun y hy=>⟨(named y).symm.toContinuousLinearEquiv,(jet y hy).2.1,(jet y hy).2.2⟩)
     sameStress haar compactBody mass x hx recorded.2.1
   fun a ha har {dim} (coordinates:(upd.row x).ker≃L[ℝ]CriticalEmbedding.E dim) =>
-    let ground := paid a ha har coordinates
+    let fixed := paid a ha har coordinates
+    let ground := fixed.1
     let data := ground.1
     let augmented := data.1
     let pickedColumns := augmented.1
@@ -10865,7 +10996,36 @@ abbrev native_funded_room_ground_primary
       let chart := nativeChart_mem_maximalAtlas (ag.smoothChart i) (centers i) terminalWidth
       augmented.2 (fun z hz => ((smoothNow.contMDiffAt.comp z (contMDiffAt_symm_of_mem_maximalAtlas chart
         (upd.inside (atState.choose_spec.1 hz)))).contDiffAt).of_le (by simp))
-    And.intro (And.intro (And.intro supported normal) data.2) ground.2
+    let chart := nativeChart_mem_maximalAtlas (ag.smoothChart i) (centers i) terminalWidth
+    And.intro (And.intro (And.intro (And.intro supported normal) data.2) ground.2) (fixed.2 chart)
+
+#print axioms native_funded_room_fixed_ground_positions
+
+/-- On one buffered ball, the growing real and imaginary ground menus integrate
+to the original supported columns on their complete selected angular bodies. -/
+abbrev native_funded_room_ground_primary
+    (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
+    (cW : ∀ i l,IsCompact (W i l))
+    (regNom : ∀ i,ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+    (regFast : ∀ i,ContinuousOn (HistFast i) (Tg.smoothDomain i))
+    (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
+    (haar : ∀ i s w d,(μ i s w d).IsAddHaarMeasure)
+    (compactBody : ∀ i s w d,IsCompact (L i s w d)) (mass : ∀ i s w d,0<μ i s w d (L i s w d))
+    (bought : RoomBook) (spent : SpentRoom bought) :=
+  let funded := native_funded_room_fixed_ground_positions
+    (Tg:=Tg) (ag:=ag) (ug:=ug) (rg:=rg) (sg:=sg) (jg:=jg)
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (names:=names) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
+    (subK:=subK) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+    (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+    (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
+    shared cW regNom regFast gmPos one haar compactBody mass bought spent
+  fun mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har {dim} coordinates =>
+    let data := funded mOrd requestedN centers l rawForce hr x hx state low b₀ hb h1 hs D₀ a ha har
+      (dim:=dim) coordinates
+    data.1
 
 #print axioms native_funded_room_ground_primary
 
