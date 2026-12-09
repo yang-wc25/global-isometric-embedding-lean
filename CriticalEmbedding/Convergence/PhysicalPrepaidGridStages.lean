@@ -229,6 +229,36 @@ theorem nativeGridFeedbackParameters_reserve (r m : ℕ) (R : Fin 3 → MixedInv
   exact (add_le_add_right (add_le_add_left (mul_le_mul_of_nonneg_left hl (by positivity : 0 ≤ ((i.val+2:ℕ):ℝ))) 0)
     (((book.1 i).loss:ℝ)*(P.β+P.η))).trans cap
 
+/-- The three velocity lists of the elected book pay the fourth Gram source,
+including the loss from the width exponent `blockExponent r + 2 * P.β`. -/
+theorem nativeGridFeedbackParameters_fourth_reserve (r m : ℕ) (R : Fin 3 → MixedInverseRates)
+    (cost : NativeGridSeedCosts) (count : ℝ≥0) (N : ℕ) :
+    let L := nativeGridFeedbackDepth n r
+    let bk := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m L R cost count
+    let rate := quarticGramSeedRate N (bk.2 0) (bk.2 1) (bk.2 2) 2
+    let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R cost count
+    (rate.loss : ℝ) * (P.β + P.η) + 6 * P.β < blockExponent r / 64 := by
+  intro L bk rate P
+  let inv := nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R cost count
+  let K := feedbackLossTotal Finset.univ inv
+  have hK : 0 ≤ K := feedbackLossTotal_nonneg _ _
+  have stage : bk.1 2 = foldedPhysicalSeedRate j (quarticFeedbackSourceOrder m L 2) 1
+      (cost.mask 2) (bk.2 0) (bk.2 1) (bk.2 2) 2 :=
+    prepaidGridBook_stage (κ := κ) (ι := ι) (q := q) (M := M) j β basis m L R cost count 2
+  have fold : rate.loss ≤ (bk.1 2).loss := by
+    rw [stage]
+    change rate.loss ≤ (0 + (cost.mask 2).loss) + max rate.loss rate.loss
+    rw [zero_add, max_self]
+    exact le_add_of_nonneg_left bot_le
+  have budget : (rate.loss : ℝ) ≤ K := by
+    apply le_trans _ (feedbackLossTotal_term Finset.univ inv (Finset.mem_univ (2 : Fin 3)))
+    change (rate.loss : ℝ) ≤ 4 * (cost.primaryCount.loss : ℝ) + ((bk.1 2).loss : ℝ)
+    have bound : (rate.loss : ℝ) ≤ ((bk.1 2).loss : ℝ) := by exact_mod_cast fold
+    linarith only [bound, cost.primaryCount.loss.property]
+  have fee := (mul_le_mul_of_nonneg_right budget (add_nonneg P.beta_pos.le P.eta_pos.le)).trans
+    (show K * (P.β + P.η) ≤ blockExponent r / 160 from physicalSamplingParameters_stage_total_fee n r K hK)
+  linarith only [fee, P.fine_width, blockExponent_pos r]
+
 theorem nativeGridFeedbackParameters_separated (r m : ℕ) (R : Fin 3 → MixedInverseRates)
     (K : NativeGridSeedCosts) (count : ℝ≥0) :
     let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
@@ -495,3 +525,4 @@ end Grid
 #print axioms prepaidGridCap_spec
 end CriticalEmbedding.Convergence
 end
+

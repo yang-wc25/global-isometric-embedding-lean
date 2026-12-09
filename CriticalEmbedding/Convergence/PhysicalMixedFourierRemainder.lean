@@ -104,6 +104,56 @@ def mixedChartLift (L : Site) (U V Z : Weight) :
   | 2 => .fourth U.weight V.weight Z.weight _ _ _ (fun b ↦ U.carriers (L.phase b) (L.wavelength b))
       (fun b ↦ V.carriers (L.phase b) (L.wavelength b)) (fun b ↦ Z.carriers (L.phase b) (L.wavelength b)) (fun _ _ ↦ rfl)
 
+/-- The zero label of the fourth source reads the selected formal mean in
+both tangent slots, with the same carriers on the observation chart. -/
+theorem mixed_fourth_zero_read (L : Site) (A B C : Weight) (o : ι) (z u v : X) :
+    let k := fun T : Weight ↦ T.carriers (L.phase o) (L.wavelength o)
+    (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) z 0 2).1 u v =
+      (mixedChartLift L A B C 2).formalMean o (L.chart o) u v z := by
+  intro k
+  let gram (P Q : Weight) := physicalGramCoefficients (k P) (k Q) (L.chart o) z u v
+  calc
+    _ = (L.forcing A B C 2 o u v z).1 0 :=
+      (quarticIntegerBinary_apply (k A) (k B) (k C) (L.chart o) z u v 0 2).1
+    _ = _ := by
+      change (-(gram A C + gram C A + gram B B)).1 0 =
+        -(formalTrigMean (gram A C) + formalTrigMean (gram C A) + formalTrigMean (gram B B))
+      simp only [formalTrigMean, Prod.fst_neg, Prod.fst_add, Finsupp.neg_apply, Finsupp.add_apply]
+
+section FourthMeanJets
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+/-- A paid jet of the normalized fourth source controls the actual selected
+mean at the same normalization and observation width. The two tangent
+directions enter only through their norms. -/
+theorem mixed_fourth_normalized_mean_jet (L : Site) (A B C : Weight) (o : ι)
+    (N : ℕ) (ell : {r : ℝ // 0 < r}) (O K : Set X) (opened : IsOpen O) (inside : K ⊆ O)
+    (amp fee : ℝ) (u v : X) :
+    let k := fun T : Weight ↦ T.carriers (L.phase o) (L.wavelength o)
+    ForcingJet N ell O K
+      (amp⁻¹ • fun z ↦ (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) z 0 2).1) fee →
+    ForcingJet N ell O K (amp⁻¹ • (mixedChartLift L A B C 2).formalMean o (L.chart o) u v)
+      (‖u‖ * ‖v‖ * fee) := by
+  intro k paid
+  let read : (X →L[ℝ] X →L[ℝ] ℝ) →L[ℝ] ℝ :=
+    (ContinuousLinearMap.apply ℝ ℝ v).comp (ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) u)
+  have norm_read : ‖read‖ ≤ ‖u‖ * ‖v‖ := by
+    apply read.opNorm_le_bound (mul_nonneg (norm_nonneg u) (norm_nonneg v))
+    intro H
+    change ‖H u v‖ ≤ (‖u‖ * ‖v‖) * ‖H‖
+    calc
+      _ ≤ ‖H u‖ * ‖v‖ := (H u).le_opNorm v
+      _ ≤ (‖H‖ * ‖u‖) * ‖v‖ := mul_le_mul_of_nonneg_right (H.le_opNorm u) (norm_nonneg v)
+      _ = _ := by ring
+  apply ForcingJet.congr opened inside ((ForcingJet.linear opened inside read paid).increase
+    (mul_le_mul_of_nonneg_right norm_read paid.budget.2.1))
+  intro z _
+  change amp⁻¹ * (mixedChartLift L A B C 2).formalMean o (L.chart o) u v z =
+    amp⁻¹ * (quarticIntegerBinary (k A) (k B) (k C) (L.chart o) z 0 2).1 u v
+  exact congrArg (amp⁻¹ * ·) (mixed_fourth_zero_read L A B C o z u v).symm
+
+end FourthMeanJets
+
 theorem mixedChartLift_oscillatory (L : Site) (U V Z : Weight) (i : Fin 3) (b : ι) (z u v : X) :
     let Q := mixedChartSelection L.demand U V Z L.phase L.wavelength i
     let K := mixedChartLift L U V Z i
@@ -397,3 +447,4 @@ end MixedFourierCells
 
 end CriticalEmbedding.Convergence
 end
+

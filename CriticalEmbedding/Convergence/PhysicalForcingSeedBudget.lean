@@ -162,6 +162,56 @@ theorem quarticSourcePrice_pays {A B C : QuarticWeight n M} {pa : WeightCarrierT
       (integerGramSourcePrice_pays kc ka N m c a c'.1 ua.1 hh hδ c'.2 ua.2)).add hh small hδ hτ
       (integerGramSourcePrice_pays kb kb N m b b b'.1 b'.1 hh hδ b'.2 b'.2)
 
+/-- The normalized fourth-order zero Fourier coefficient of the original
+three velocity tables. The real component includes the negative of the
+two ordered first–third Grams and the second self-Gram. -/
+theorem normalized_fourth_seed_fee
+    {A B C : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
+    {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label)
+    (kc : LiftedWeightCarriers pc Label) (ob : OpenPartialHomeomorph M X)
+    (N : ℕ) (ell : {s : ℝ // 0 < s}) (U Z : Set X) (ho : IsOpen U) (hz : Z ⊆ U)
+    (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Option (Fin C.count) → ℝ)
+    (P₁ P₂ P₃ : ForcingSeedRate) {h e x τ : ℝ} (hh : 0 < h) (h1 : h ≤ 1) (hτ : 0 ≤ τ)
+    (ja : FullVelocityJetTable pa ob N ell U Z a) (jb : FullVelocityJetTable pb ob N ell U Z b)
+    (jc : FullVelocityJetTable pc ob N ell U Z c)
+    (ma : P₁.Pays h (h^x) τ 0 (∑ l,a l)) (mb : P₂.Pays h (h^x) τ 1 (∑ l,b l))
+    (mc : P₃.Pays h (h^x) τ 2 (∑ l,c l)) :
+    let fee := quarticGramSeedRate N P₁ P₂ P₃ 2
+    let A₀ := (h^e)^(-3:ℝ)*h^(-(e/32))
+    ForcingJet N ell U Z (A₀⁻¹ • fun z ↦ (quarticIntegerBinary ka kb kc ob z 0 2).1)
+      ((fee.coefficient:ℝ)*h^(e/32-(fee.loss:ℝ)*τ-3*(x-e))) := by
+  intro fee A₀
+  let price := quarticSourcePrice ka kb kc N a b c 0 2
+  have jet := (quarticIntegerBinary_jet ka kb kc ob N ell U Z ho hz a b c 0 2
+    ja (fun _ ↦ jb) (fun _ ↦ jc)).1
+  have paid : price ≤ fee.value h (h^x) τ 2 :=
+    (quarticSourcePrice_pays ka kb kc N 2 0 a b c hh h1 (Real.rpow_pos_of_pos hh x) hτ
+      ⟨fun l ↦ (ja l).1.budget.2.1,ma⟩ (fun _ ↦ ⟨fun l ↦ (jb l).1.budget.2.1,mb⟩)
+      (fun _ ↦ ⟨fun l ↦ (jc l).1.budget.2.1,mc⟩)).bound
+  have amp : A₀ = h^(e*(-3:ℝ)+(-(e/32))) := by
+    change (h^e)^(-3:ℝ)*h^(-(e/32)) = _
+    rw [← Real.rpow_mul hh.le, ← Real.rpow_add hh]
+  have ampPos : 0 < A₀ := by
+    rw [amp]
+    exact Real.rpow_pos_of_pos hh _
+  have inverse : A₀⁻¹ = h^(-(e*(-3:ℝ)+(-(e/32)))) :=
+    (congrArg Inv.inv amp).trans (Real.rpow_neg hh.le _).symm
+  have width : (h^x)^(-3*(2:ℝ)/2) = h^(x*(-3:ℝ)) := by
+    rw [show (-3*(2:ℝ)/2) = -3 by norm_num, ← Real.rpow_mul hh.le]
+  apply (ForcingJet.scale ho hz A₀⁻¹ jet).increase
+  rw [abs_of_pos (inv_pos.mpr ampPos)]
+  apply (mul_le_mul_of_nonneg_left paid (inv_nonneg.mpr ampPos.le)).trans_eq
+  change A₀⁻¹*((fee.coefficient:ℝ)*h^(-(fee.loss:ℝ)*τ)*(h^x)^(-3*(2:ℝ)/2)) = _
+  calc
+    _ = (fee.coefficient:ℝ) *
+          ((h^(-(e*(-3:ℝ)+(-(e/32)))) * h^(-(fee.loss:ℝ)*τ)) * h^(x*(-3:ℝ))) := by
+          rw [inverse,width]
+          ring
+    _ = _ := by
+      rw [← Real.rpow_add hh, ← Real.rpow_add hh]
+      apply congrArg (fun t : ℝ ↦ (fee.coefficient:ℝ)*h^t)
+      ring
+
 /-- Rates of the two-chart tensor reader, the cutoff product, both signs
 of the selected character and each actual ordered lower-weight Gram. -/
 def foldedPhysicalSeedRate {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -670,6 +720,7 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
     ((cuts i:ℝ)+((i.val+2:ℕ):ℝ)*(primary:ℝ)+((seed i).loss:ℝ))*(P.β+P.η) by ring,less]
 
 #print axioms elected_folded_word_from_velocity_tables
+#print axioms normalized_fourth_seed_fee
 #print axioms forcingSeed_observed_mixed_weight_mass
 #print axioms quarticFoldedSourceRows_prepaid_seed
 #print axioms exists_purchasedWord_seed_rate
@@ -678,3 +729,4 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
 #print axioms exists_seed_feedback_parameters
 end CriticalEmbedding.Convergence
 end
+

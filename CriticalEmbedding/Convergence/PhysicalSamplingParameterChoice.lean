@@ -31,7 +31,12 @@ theorem feedbackLossTotal_term {D : Type*} (I : Finset D) (loss : D → ℝ)
 
 def feedbackSamplingEta (n r : ℕ) (K : ℝ) : ℝ :=
   min (blockExponent r / 8192)
-    (min (physicalFeedbackMargin r / (4 * (1 + 2 * (n : ℝ)))) (1 / (320 * (1 + K))))
+    (min (physicalFeedbackMargin r / (4 * (1 + 2 * (n : ℝ))))
+      (blockExponent r / (320 * (1 + K))))
+
+theorem feedbackSamplingEta_block (n r : ℕ) (K : ℝ) :
+    feedbackSamplingEta n r K ≤ blockExponent r / (320 * (1 + K)) :=
+  (min_le_right _ _).trans (min_le_right _ _)
 
 def feedbackSamplingDenominator (n : ℕ) (K : ℝ) : ℝ :=
   128 * (1 + (n : ℝ)) * (1 + K)
@@ -43,9 +48,11 @@ theorem feedbackSamplingEta_spec (n r : ℕ) {K : ℝ} (hK : 0 ≤ K) :
       feedbackSamplingEta n r K ≤ 1 / (320 * (1 + K)) := by
   refine ⟨lt_min (div_pos (blockExponent_pos r) (by norm_num))
     (lt_min (div_pos (physicalFeedbackMargin_pos r) (by positivity))
-      (div_pos zero_lt_one (by positivity))), min_le_left _ _, ?_, ?_⟩
+      (div_pos (blockExponent_pos r) (by positivity))), min_le_left _ _, ?_, ?_⟩
   · exact (min_le_right _ _).trans (min_le_left _ _)
-  · exact (min_le_right _ _).trans (min_le_right _ _)
+  · exact (feedbackSamplingEta_block n r K).trans (div_le_div_of_nonneg_right
+      (show blockExponent r ≤ 1 by linarith only [blockExponent_le r])
+      (by positivity : 0 ≤ 320 * (1 + K)))
 
 theorem feedbackSamplingDenominator_bounds (n : ℕ) {K : ℝ} (hK : 0 ≤ K) :
     128 ≤ feedbackSamplingDenominator n K ∧
@@ -132,6 +139,18 @@ theorem physicalSamplingParameters_total_fee (n r : ℕ) (K : ℝ) (hK : 0 ≤ K
   have small : P.β ≤ P.η := (physicalSamplingParameters_separated n r K hK).le
   have paid := (le_div_iff₀ (by positivity : 0 < 320 * (1 + K))).mp eta.2.2.2
   change P.η * (320 * (1 + K)) ≤ 1 at paid
+  have reduce := mul_le_mul_of_nonneg_left (add_le_add_right small P.η) hK
+  nlinarith only [reduce, paid, P.eta_pos]
+
+/-- The same elected pair pays the total loss in units of this block's exponent. -/
+theorem physicalSamplingParameters_stage_total_fee (n r : ℕ) (K : ℝ) (hK : 0 ≤ K) :
+    let P := physicalSamplingParameters n r K hK
+    K * (P.β + P.η) ≤ blockExponent r / 160 := by
+  intro P
+  have small : P.β ≤ P.η := (physicalSamplingParameters_separated n r K hK).le
+  have paid := (le_div_iff₀ (by positivity : 0 < 320 * (1 + K))).mp
+    (feedbackSamplingEta_block n r K)
+  change P.η * (320 * (1 + K)) ≤ blockExponent r at paid
   have reduce := mul_le_mul_of_nonneg_left (add_le_add_right small P.η) hK
   nlinarith only [reduce, paid, P.eta_pos]
 
@@ -335,3 +354,4 @@ end SpatialCutoff
 
 end CriticalEmbedding.Convergence
 end
+
