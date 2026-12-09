@@ -24,7 +24,7 @@ open Installation.TerminalMetricBudget TerminalMetricBudget.InstalledPacket
 
 universe u v w
 variable {n aDim : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] {ι : Type v} [Fintype ι]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] {«ι» : Type v} [Fintype «ι»]
 local notation "X" => E n
 local notation "V" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, X)
@@ -44,17 +44,17 @@ theorem quarticAdditionalRows_spec (m depth : ℕ) :
 
 /-- Actual common source on the elected blocks. The physical kernel of
 the original block and the next output grade have distinct roles. -/
-def allQuarticOrders {A : BufferedScalarAtlas ι n M} (B : PhysicalTransferBlocks A)
+def allQuarticOrders {A : BufferedScalarAtlas «ι» n M} (B : PhysicalTransferBlocks A)
     (depth : ℕ → ℕ) (r : ℕ) : ℕ := quarticFeedbackOrder (B.block (r+1)).grade (depth r)
 
 /-- The depth is fixed before any loss is evaluated. The same pair of
 exponents pays all three finite price tables and is used for every
 return on its own block. -/
-theorem exists_full_quartic_sampling_parameters (n : ℕ) (D : Type w) :
+theorem exists_full_quartic_sampling_parameters (n : ℕ) («D» : Type w) :
     ∃ depth : ℕ → ℕ,
       (∀ r, 4 < ((depth r+1 : ℕ) : ℝ)*physicalFeedbackMargin r ∧
         3 ≤ physicalFeedbackGain r*((depth r+1 : ℕ) : ℝ)) ∧
-      ∀ (pieces : ℕ → Finset D) (loss : ℕ → Fin 3 → ℕ → D → ℝ),
+      ∀ (pieces : ℕ → Finset «D») (loss : ℕ → Fin 3 → ℕ → «D» → ℝ),
         ∃ P : (r : ℕ) → PhysicalFeedbackParameters n r, ∀ r i d, d ∈ pieces r →
           loss r i (quarticFeedbackSourceOrder (Convergence.Checks.outputGrade (blockExponent (r+1)))
             (depth r) i) d*((P r).β+(P r).η) ≤ 1/160 := by
@@ -62,7 +62,7 @@ theorem exists_full_quartic_sampling_parameters (n : ℕ) (D : Type w) :
   have buy (r : ℕ) :
       ∃ ell : ℕ, (4 < ((ell+1 : ℕ) : ℝ)*physicalFeedbackMargin r ∧
         3 ≤ physicalFeedbackGain r*((ell+1 : ℕ) : ℝ)) ∧
-        ∀ (I : Finset D) (loss : Fin 3 → ℕ → D → ℝ),
+        ∀ (I : Finset «D») (loss : Fin 3 → ℕ → «D» → ℝ),
           ∃ P : PhysicalFeedbackParameters n r, ∀ i d, d ∈ I →
             loss i (quarticFeedbackSourceOrder (Convergence.Checks.outputGrade (blockExponent (r+1))) ell i)
               d*(P.β+P.η) ≤ 1/160 := by
@@ -84,7 +84,7 @@ variable {W : X → Type*} [∀ x, NormedAddCommGroup (W x)]
 
 /-- At each attained site the block observation can be restricted to
 the source order of each weight and to the rows of each actual pass. -/
-theorem observed_quartic_feedback_passes {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+theorem observed_quartic_feedback_passes {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {depth : ℕ → ℕ} (obs : ∀ r, CorrectionSourceObservation A (B.block r) (allQuarticOrders B depth r)) :
     ∀ r (i : Fin 3),
       CorrectionSourceObservation A (B.block r) (quarticFeedbackSourceOrder (B.block (r+1)).grade (depth r) i) ∧
@@ -101,15 +101,15 @@ theorem observed_quartic_feedback_passes {A : BufferedScalarAtlas ι n M} {B : P
 terminal strength, histories, backward ratios and first amplitude. The
 performed source, smooth terminal map and priced continuation all refer
 to the installation at this common order and its original amplitude. -/
-theorem exists_full_quartic_feedback_endpoint_with_slope_jets (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
-    (hA : ∀ i z, |A.cutoff i z| ≤ 1) (D : Type w) :
+theorem exists_full_quartic_feedback_endpoint_with_slope_jets (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) («D» : Type w) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
       ∀ {aDim : ℕ} (projection : V →L[ℝ] E aDim) {cb db : ℝ}, 0 < cb → 0 < db →
       ∃ radius : ℝ, 0 < radius ∧ (‖projection‖*price)*radius < cb/2 ∧
         2*((‖projection‖*price)*radius) < db/2 ∧
       ∃ depth : ℕ → ℕ, (∀ r, 4 < ((depth r+1 : ℕ) : ℝ)*physicalFeedbackMargin r ∧
         3 ≤ physicalFeedbackGain r*((depth r+1 : ℕ) : ℝ)) ∧
-      ∀ (pieces : ℕ → Finset D) (loss : ℕ → Fin 3 → ℕ → D → ℝ),
+      ∀ (pieces : ℕ → Finset «D») (loss : ℕ → Fin 3 → ℕ → «D» → ℝ),
       ∃ P : (r : ℕ) → PhysicalFeedbackParameters n r,
       ∀ (K fee : ℕ → Fin 4 → ℝ≥0), ∃ B : PhysicalTransferBlocks A,
         QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
@@ -140,7 +140,7 @@ theorem exists_full_quartic_feedback_endpoint_with_slope_jets (g auxiliary : Met
   refine ⟨price,L,α,hprice,hL,hα,?_⟩
   intro aDim projection cb db hcb hdb
   obtain ⟨radius,hradius,chord,value,blocks⟩ := serve projection hcb hdb
-  obtain ⟨depth,deep,exponents⟩ := exists_full_quartic_sampling_parameters n D
+  obtain ⟨depth,deep,exponents⟩ := exists_full_quartic_sampling_parameters n «D»
   refine ⟨radius,hradius,chord,value,depth,deep,?_⟩
   intro pieces loss
   obtain ⟨P,paid⟩ := exponents pieces loss
@@ -164,7 +164,7 @@ theorem exists_full_quartic_feedback_endpoint_with_slope_jets (g auxiliary : Met
 /-- Drop the derivative price after following the same material election,
 widths and performed terminal stage. -/
 theorem UniformFeedbackPricedInstallationWithSlopeJets.withSource
-    {g auxiliary : MetricData} {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {g auxiliary : MetricData} {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {orders : ℕ → ℕ} {projection : V →L[ℝ] E aDim} {cb db L α : ℝ}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {ρ : ℝ} {hρ : 0 < ρ} {T : Labels → TerminalFourierData Reg Res Mode X W}
@@ -190,23 +190,23 @@ theorem UniformFeedbackPricedInstallationWithSlopeJets.withSource
   intro a ha size r₀ hr₀
   obtain ⟨width,s,hs,own,finalWidth,read⟩ := scales a ha size r₀ hr₀
   refine ⟨width,s,hs,own,finalWidth,?_⟩
-  intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+  intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P «D» slope e
     start strengths step smooth tensors split height first recur earlier last
-  have result := read hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+  have result := read hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P «D» slope e
     start strengths step smooth tensors split height first recur earlier last
   exact ⟨result.1,result.2.1⟩
 
 /-- Project the performed source and priced continuation of the same
 four-weight installation and the same sampling exponents. -/
-theorem exists_full_quartic_feedback_endpoint_with_source (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
-    (hA : ∀ i z, |A.cutoff i z| ≤ 1) (D : Type w) :
+theorem exists_full_quartic_feedback_endpoint_with_source (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) («D» : Type w) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
       ∀ {aDim : ℕ} (projection : V →L[ℝ] E aDim) {cb db : ℝ}, 0 < cb → 0 < db →
       ∃ radius : ℝ, 0 < radius ∧ (‖projection‖*price)*radius < cb/2 ∧
         2*((‖projection‖*price)*radius) < db/2 ∧
       ∃ depth : ℕ → ℕ, (∀ r, 4 < ((depth r+1 : ℕ) : ℝ)*physicalFeedbackMargin r ∧
         3 ≤ physicalFeedbackGain r*((depth r+1 : ℕ) : ℝ)) ∧
-      ∀ (pieces : ℕ → Finset D) (loss : ℕ → Fin 3 → ℕ → D → ℝ),
+      ∀ (pieces : ℕ → Finset «D») (loss : ℕ → Fin 3 → ℕ → «D» → ℝ),
       ∃ P : (r : ℕ) → PhysicalFeedbackParameters n r,
       ∀ (K fee : ℕ → Fin 4 → ℝ≥0), ∃ B : PhysicalTransferBlocks A,
         QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
@@ -233,7 +233,7 @@ theorem exists_full_quartic_feedback_endpoint_with_source (g auxiliary : MetricD
   obtain ⟨price,L,α,hprice,hL,hα,serve⟩ :=
     exists_full_quartic_feedback_endpoint_with_slope_jets (Donor:=Donor) (Copy:=Copy) (Harm:=Harm)
       (Channel:=Channel) (Leaves:=Leaves) (Pulses:=Pulses) (Labels:=Labels) (Reg:=Reg) (Res:=Res)
-      (Mode:=Mode) (W:=W) (Ord:=Ord) (Ax:=Ax) (Site:=Site) g auxiliary A hA D
+      (Mode:=Mode) (W:=W) (Ord:=Ord) (Ax:=Ax) (Site:=Site) g auxiliary A hA «D»
   refine ⟨price,L,α,hprice,hL,hα,?_⟩
   intro aDim projection cb db hcb hdb
   obtain ⟨radius,hradius,chord,value,depth,deep,chooseSampling⟩ := serve projection hcb hdb
@@ -257,7 +257,7 @@ theorem exists_full_quartic_feedback_endpoint_with_source (g auxiliary : MetricD
 /-- Keep the individual material choices of a performed installation and
 use its priced continuation to serve the component-solve interface. -/
 theorem UniformFeedbackPricedInstallationWithSource.components
-    {g auxiliary : MetricData} {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {g auxiliary : MetricData} {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
     {orders : ℕ → ℕ} {projection : V →L[ℝ] E aDim} {cb db L α : ℝ}
     {K fee : ℕ → Fin 4 → ℝ≥0} {initial β : ℕ → ℝ} {positive : ∀ r, 0 < initial r}
     {ρ : ℝ} {hρ : 0 < ρ} {T : Labels → TerminalFourierData Reg Res Mode X W}
@@ -283,23 +283,23 @@ theorem UniformFeedbackPricedInstallationWithSource.components
   intro a ha size r₀ hr₀
   obtain ⟨width,s,hs,own,finalWidth,read⟩ := scales a ha size r₀ hr₀
   refine ⟨width,s,hs,own,finalWidth,?_⟩
-  intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+  intro hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P «D» slope e
     start strengths step smooth tensors split height first recur earlier last
-  have result := read hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P D slope e
+  have result := read hn g' b₀ δgraph f fRef u debit Cs sprayAmplitude ηs spray native c F P «D» slope e
     start strengths step smooth tensors split height first recur earlier last
   exact ⟨result.1,UniformFeedbackPricedContinuation.components result.2.2⟩
 
 /-- The component-solve endpoint uses the same block family, sampling
 exponents, material choices and terminal map as the performed installation. -/
-theorem exists_full_quartic_feedback_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
-    (hA : ∀ i z, |A.cutoff i z| ≤ 1) (D : Type w) :
+theorem exists_full_quartic_feedback_endpoint (g auxiliary : MetricData) (A : BufferedScalarAtlas «ι» n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) («D» : Type w) :
     ∃ price L α : ℝ, 0 < price ∧ 0 < L ∧ 0 < α ∧
       ∀ {aDim : ℕ} (projection : V →L[ℝ] E aDim) {cb db : ℝ}, 0 < cb → 0 < db →
       ∃ radius : ℝ, 0 < radius ∧ (‖projection‖*price)*radius < cb/2 ∧
         2*((‖projection‖*price)*radius) < db/2 ∧
       ∃ depth : ℕ → ℕ, (∀ r, 4 < ((depth r+1 : ℕ) : ℝ)*physicalFeedbackMargin r ∧
         3 ≤ physicalFeedbackGain r*((depth r+1 : ℕ) : ℝ)) ∧
-      ∀ (pieces : ℕ → Finset D) (loss : ℕ → Fin 3 → ℕ → D → ℝ),
+      ∀ (pieces : ℕ → Finset «D») (loss : ℕ → Fin 3 → ℕ → «D» → ℝ),
       ∃ P : (r : ℕ) → PhysicalFeedbackParameters n r,
       ∀ (K fee : ℕ → Fin 4 → ℝ≥0), ∃ B : PhysicalTransferBlocks A,
         QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
@@ -326,7 +326,7 @@ theorem exists_full_quartic_feedback_endpoint (g auxiliary : MetricData) (A : Bu
   obtain ⟨price,L,α,hprice,hL,hα,serve⟩ :=
     exists_full_quartic_feedback_endpoint_with_source (Donor:=Donor) (Copy:=Copy) (Harm:=Harm)
       (Channel:=Channel) (Leaves:=Leaves) (Pulses:=Pulses) (Labels:=Labels) (Reg:=Reg) (Res:=Res)
-      (Mode:=Mode) (W:=W) (Ord:=Ord) (Ax:=Ax) (Site:=Site) g auxiliary A hA D
+      (Mode:=Mode) (W:=W) (Ord:=Ord) (Ax:=Ax) (Site:=Site) g auxiliary A hA «D»
   refine ⟨price,L,α,hprice,hL,hα,?_⟩
   intro aDim projection cb db hcb hdb
   obtain ⟨radius,hradius,chord,value,depth,deep,chooseSampling⟩ := serve projection hcb hdb
@@ -361,14 +361,14 @@ local instance (priority := 2100) feedbackPassChartForm {Z : Type*}
 /-- The rows used by every return of every weight, with the fee of the
 source that was actually purchased. In particular the smoothed position
 and demand belong to the same operation on the incoming state. -/
-def QuarticFeedbackPassRows (A : BufferedScalarAtlas ι n M) (B : PhysicalTransferBlocks A)
-    (depth : ℕ → ℕ) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+def QuarticFeedbackPassRows (A : BufferedScalarAtlas «ι» n M) (B : PhysicalTransferBlocks A)
+    (depth : ℕ → ℕ) (c : «ι» → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
     (g : MetricData) (F : M → V) (μ ρ : ℝ) (r : ℕ) (p : State) : Prop :=
   let width := p.width*p.amplitude^(B.block r).ε
   let σ := (s : ℝ)*μ
-  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  let «D» := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
   let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
-  let pair := smoothedCorrectionPair (B.block r).grade width G.part G.chart G.cutoff p.position D
+  let pair := smoothedCorrectionPair (B.block r).grade width G.part G.chart G.cutoff p.position «D»
   let Fbar := installedPosition F pair.1 σ
   ∀ i : Fin 3, ∀ a z, z ∈ A.observationSet c s a → ∀ pass : Fin (depth r+1),
     let grade := integerReturnGrade (quarticFeedbackBase (B.block (r+1)).grade (depth r) i) (depth r) pass
@@ -379,8 +379,8 @@ def QuarticFeedbackPassRows (A : BufferedScalarAtlas ι n M) (B : PhysicalTransf
       (fun y ↦ chartComparisonDemand p.amplitude (G.chart a) pair.2 y) z‖ ≤
       p.amplitude*exitGainPrice (n := n) (B.block r) (allQuarticOrders B depth r) ρ
 
-theorem quarticFeedbackPassRows_of_source {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {depth : ℕ → ℕ} {c : ι → X} {s : Scale} (hs : (s : ℝ) ≤ 1)
+theorem quarticFeedbackPassRows_of_source {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {depth : ℕ → ℕ} {c : «ι» → X} {s : Scale} (hs : (s : ℝ) ≤ 1)
     {g : MetricData} {F : M → V} {μ L α ρ : ℝ} {r : ℕ} {p : State}
     (source : PhysicalCorrectionOrderAt A c s B.block g F μ L α ρ r (allQuarticOrders B depth r) p) :
     QuarticFeedbackPassRows A B depth c s hs g F μ ρ r p :=
@@ -389,8 +389,8 @@ theorem quarticFeedbackPassRows_of_source {A : BufferedScalarAtlas ι n M} {B : 
 /-- The first-block Hessian from the installed waveform is paid at each
 pass with its actual incoming width. There is no choice of a new initial
 amplitude between the second, third and fourth weights. -/
-theorem firstBlockFeedbackHessianAt.pass {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
-    {depth : ℕ → ℕ} {c : ι → X} {s : Scale} {F : M → V} {r : ℕ} {p : State}
+theorem firstBlockFeedbackHessianAt.pass {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A}
+    {depth : ℕ → ℕ} {c : «ι» → X} {s : Scale} {F : M → V} {r : ℕ} {p : State}
     (held : FirstBlockFeedbackHessianAt A B (allQuarticOrders B depth) c s F r p)
     (i : Fin 3) (pass : Fin (depth r+1)) (first : r = 0) :
     let grade := integerReturnGrade (quarticFeedbackBase (B.block (r+1)).grade (depth r) i) (depth r) pass
@@ -406,8 +406,8 @@ theorem firstBlockFeedbackHessianAt.pass {A : BufferedScalarAtlas ι n M} {B : P
 physical displacements. The final witness is for the recorded four-field
 series and its original metric. -/
 theorem quarticFeedbackPassRows_of_recorded_series [CompactSpace M] [T2Space M]
-    {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
-    {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : ι → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
+    {A : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks A} {depth : ℕ → ℕ}
+    {g : MetricData} {Fstar : M → V} {μ : ℝ} {c : «ι» → X} {s : Scale} {hs : (s : ℝ) ≤ 1}
     {K fee : ℕ → Fin 4 → ℝ≥0} {analytic β : ℕ → ℝ} {ρ : ℝ} {hρ : 0 < ρ}
     {h : ℝ} {hp : 0 < h} {hsmall : h < 1} {L α rowPrice : ℝ}
     (series : UniformFeedbackPhysicalSeries A B (allQuarticOrders B depth) g Fstar μ c s hs
