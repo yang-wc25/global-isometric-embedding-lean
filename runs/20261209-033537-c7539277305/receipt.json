@@ -1,0 +1,74 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796787340208",
+  "timestamp_utc": "2026-12-09T03:36:35Z",
+  "commit_sha": "3aed975bc93c6b7907352d8f9294de941c50e99b",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 0,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeHeldHomotopy",
+    "CriticalEmbedding.Coefficients.NativeHeldKernelTransport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.vertical_onto",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.originalProbes_injective",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.chartProbes_original",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.chartProbes_injective",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.table_rank",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.chart_blend_ae",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.ae_originalPath_surjective",
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.original_surjective_homotopy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport.kernelStep_apply",
+    "CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport.pathOperator_smoothAt",
+    "CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport.diagonal_mesh",
+    "CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport.original_kernel_comparison"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeHeldHomotopy.lean": {
+      "bytes": 28222,
+      "git_blob_sha": "9ed29b80f2c676417c53e12b060012b1e16e5f59"
+    },
+    "CriticalEmbedding/Coefficients/NativeHeldKernelTransport.lean": {
+      "bytes": 28371,
+      "git_blob_sha": "73410a3f4b5af2d17a8fc558cc8fa5ab0735c46a"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeHeldHomotopy CriticalEmbedding.Coefficients.NativeHeldKernelTransport",
+      "exit_code": 1,
+      "duration_sec": 41.44,
+      "output_bytes": 801070
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 11936,
+      "git_blob_sha": "da7a081d06938d05c06dd1463fbca68109c7a0c9"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 73.14
+}
