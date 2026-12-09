@@ -1,0 +1,66 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-3-1796847870455",
+  "timestamp_utc": "2026-12-09T20:24:59Z",
+  "commit_sha": "9229ca04f39036b853867ff129ddb6a9c8496b66",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 9,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.MarkedDerivativeNaturality"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.frame_at_zero",
+    "CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.chart_change",
+    "CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.parameter_change"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/MarkedDerivativeNaturality.lean": {
+      "bytes": 3893,
+      "git_blob_sha": "7d98e67fef3861c259fe0fa1422e43efadb4834e"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.MarkedDerivativeNaturality",
+      "exit_code": 0,
+      "duration_sec": 6.38,
+      "output_bytes": 2104
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.29,
+      "output_bytes": 2381
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 38.68
+}

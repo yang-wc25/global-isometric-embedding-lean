@@ -1,0 +1,67 @@
+$ lake build CriticalEmbedding.Coefficients.MarkedDerivativeNaturality
+[exit=0 duration=6.38s]
+⚠ [2019/2019] Built CriticalEmbedding.Coefficients.MarkedDerivativeNaturality (3.4s)
+warning: CriticalEmbedding/Coefficients/MarkedDerivativeNaturality.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/MarkedDerivativeNaturality.lean: imports `Mathlib.Analysis.Asymptotics.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/MarkedDerivativeNaturality.lean:39:22: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: CriticalEmbedding/Coefficients/MarkedDerivativeNaturality.lean:55:13: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+info: CriticalEmbedding/Coefficients/MarkedDerivativeNaturality.lean:76:0: 'CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.frame_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/MarkedDerivativeNaturality.lean:77:0: 'CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.chart_change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/MarkedDerivativeNaturality.lean:78:0: 'CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.parameter_change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2019 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.29s]
+@CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.frame_at_zero : ∀ {P : Type u_1} {D : Type u_2}
+  {D' : Type u_3} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup D]
+  [inst_3 : NormedSpace ℝ D] [inst_4 : NormedAddCommGroup D'] [inst_5 : NormedSpace ℝ D'] (f : P → D) (B : P →L[ℝ] D)
+  (x : P),
+  HasFDerivAt f B x →
+    f x = 0 → ∀ (M : P → D →L[ℝ] D'), ContinuousAt M x → HasFDerivAt (fun p => (M p) (f p)) (M x ∘SL B) x
+'CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.frame_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.chart_change : ∀ {P : Type u_1} {P' : Type u_2}
+  {D : Type u_3} {D' : Type u_4} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P]
+  [inst_2 : NormedAddCommGroup P'] [inst_3 : NormedSpace ℝ P'] [inst_4 : NormedAddCommGroup D]
+  [inst_5 : NormedSpace ℝ D] [inst_6 : NormedAddCommGroup D'] [inst_7 : NormedSpace ℝ D'] (f : P → D) (f' : P' → D')
+  (u : P → P') (x : P),
+  DifferentiableAt ℝ f x →
+    DifferentiableAt ℝ f' (u x) →
+      DifferentiableAt ℝ u x →
+        f x = 0 →
+          ∀ (M : P → D →L[ℝ] D'),
+            ContinuousAt M x →
+              (f' ∘ u =ᶠ[nhds x] fun p => (M p) (f p)) → fderiv ℝ f' (u x) ∘SL fderiv ℝ u x = M x ∘SL fderiv ℝ f x
+'CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.chart_change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.parameter_change : ∀ {P : Type u_1} {P' : Type u_2}
+  {D : Type u_3} {D' : Type u_4} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P]
+  [inst_2 : NormedAddCommGroup P'] [inst_3 : NormedSpace ℝ P'] [inst_4 : NormedAddCommGroup D]
+  [inst_5 : NormedSpace ℝ D] [inst_6 : NormedAddCommGroup D'] [inst_7 : NormedSpace ℝ D'] (f : P → D) (f' : P' → D')
+  (u : P → P') (x : P),
+  DifferentiableAt ℝ f x →
+    DifferentiableAt ℝ f' (u x) →
+      DifferentiableAt ℝ u x →
+        ∀ (M : D →L[ℝ] D'), f' ∘ u =ᶠ[nhds x] ⇑M ∘ f → fderiv ℝ f' (u x) ∘SL fderiv ℝ u x = M ∘SL fderiv ℝ f x
+'CriticalEmbedding.Coefficients.MarkedDerivativeNaturality.parameter_change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
