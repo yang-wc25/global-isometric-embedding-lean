@@ -78,15 +78,15 @@ theorem reads_sign (w : Dom) : globalSign S i U e μ m eq (E w)=sign S i m w :=
 section Bad
 
 variable {Z W : Type} [TopologicalSpace Z] [TopologicalSpace W] (A₀ : Set Z) (B₀ : Set W)
-  (U₀ : Set Z) (V₀ : Set W) (b : U₀ ≃ₜ V₀) (matches : ∀ z : U₀,z.val∈A₀ ↔ (b z).val∈B₀)
+  (U₀ : Set Z) (V₀ : Set W) (b : U₀ ≃ₜ V₀) («matches» : ∀ z : U₀,z.val∈A₀ ↔ (b z).val∈B₀)
 
 /-- Interchange the two subtype restrictions after applying the
 actual parameter homeomorphism on a rectangle. -/
 def badCoordinates : {z : U₀ // z.val∉A₀} ≃ₜ {w : (B₀ᶜ : Set W) // w.val∈V₀} where
-  toFun z := ⟨⟨(b z.val).val,fun good => z.property ((matches z.val).mpr good)⟩,(b z.val).property⟩
+  toFun z := ⟨⟨(b z.val).val,fun good => z.property ((«matches» z.val).mpr good)⟩,(b z.val).property⟩
   invFun w := by
     let v : V₀ := ⟨w.val.val,w.property⟩
-    exact ⟨b.symm v,fun h => w.val.property ((b.apply_symm_apply v) ▸ (matches _).mp h)⟩
+    exact ⟨b.symm v,fun h => w.val.property ((b.apply_symm_apply v) ▸ («matches» _).mp h)⟩
   left_inv z := Subtype.ext (b.symm_apply_apply z.val)
   right_inv w := Subtype.ext (Subtype.ext (congrArg Subtype.val (b.apply_symm_apply ⟨w.val.val,w.property⟩)))
   continuous_toFun := (((continuous_subtype_val.comp b.continuous).comp continuous_subtype_val).subtype_mk _).subtype_mk _
@@ -104,6 +104,7 @@ variable {D' A' : Type} [TopologicalSpace D'] [TopologicalSpace A']
   (j : C(D,D')) (overMark : ∀ v,μ v=ν (j v)) (h : C(A,A'))
   (overPatch : ∀ v,j (e v).val=(l (h v)).val)
 
+include eq nl overMark overPatch in
 private theorem root_same (a : A) : m a=n (h a) :=
   (eq a).trans ((overMark _).trans ((congrArg ν (overPatch a)).trans (nl _).symm))
 
@@ -118,6 +119,7 @@ local notation "Φ" => globalLift S μ ν j overMark
 
 theorem globalLift_deck (w : Atlas.PullbackTotal S μ) : Φ (fullFlip S μ w)=fullFlip S ν (Φ w) := rfl
 
+include e l h overPatch in
 theorem into (w : Rng) : Φ w.val∈markedSet S i V ν := by
   let v : U := ⟨w.val.val.1,w.property.1⟩
   have back : (e (e.symm v)).val=w.val.val.1 := congrArg Subtype.val (e.apply_symm_apply v)
@@ -138,3 +140,4 @@ theorem global_square (w : Dom) :
 
 end Map
 end CriticalEmbedding.Coefficients.MarkedRectangleRestrictions
+
