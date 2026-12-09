@@ -383,6 +383,65 @@ theorem exists_uniform_inverse_riesz_block_norm_bound_on_compact
   exact ⟨(min c 1)⁻¹, inv_pos.mpr (lt_min hc zero_lt_one),
     fun t ht B hs => inverse_riesz_block_norm_bound_of_coercivity (A t) hc (hlow t ht) B hs⟩
 
+section RieszBlockDerivatives
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+local notation "EndV" => (V →L[ℝ] V)
+
+/-- Bounds on the Riesz projection, the changed metric and the actual inverse block
+control the joint derivatives of the weighted projection reconstruction.
+The original row enters only through its Riesz projection. -/
+theorem exists_uniform_inverse_riesz_block_jet_bound (RP RL RU : ℝ) (r : ℕ) :
+    let H := fun z : EndV × EndV => z.1.comp (z.2.comp z.1) + (ContinuousLinearMap.id ℝ V - z.1)
+    let F := fun z : EndV × EndV => (H z).inverse.comp (z.1.comp z.2)
+    ∃ C : ℝ, 0 < C ∧ ∀ k ≤ r, ∀ P L U : EndV,
+      ‖P‖ ≤ RP → ‖L‖ ≤ RL → ‖U‖ ≤ RU →
+      (H (P,L)).comp U = ContinuousLinearMap.id ℝ V →
+      U.comp (H (P,L)) = ContinuousLinearMap.id ℝ V →
+      ‖iteratedFDeriv ℝ k F (P,L)‖ ≤ C := by
+  intro H F
+  have hP : ContDiff ℝ ∞ (Prod.fst : EndV × EndV → EndV) := contDiff_fst
+  have hL : ContDiff ℝ ∞ (Prod.snd : EndV × EndV → EndV) := contDiff_snd
+  have hH : ContDiff ℝ ∞ H :=
+    (hP.clm_comp (hL.clm_comp hP)).add (contDiff_const.sub hP)
+  let Z : Set ((EndV × EndV) × EndV) :=
+    ((Metric.closedBall 0 RP).prod (Metric.closedBall 0 RL)).prod (Metric.closedBall 0 RU) ∩
+      {z | (H z.1).comp z.2 = ContinuousLinearMap.id ℝ V ∧
+        z.2.comp (H z.1) = ContinuousLinearMap.id ℝ V}
+  have hHZ : Continuous (fun z : (EndV × EndV) × EndV => H z.1) :=
+    hH.continuous.comp continuous_fst
+  have hU : Continuous (Prod.snd : (EndV × EndV) × EndV → EndV) := continuous_snd
+  have hZ : IsCompact Z :=
+    (((isCompact_closedBall _ RP).prod (isCompact_closedBall _ RL)).prod
+      (isCompact_closedBall _ RU)).inter_right
+      ((isClosed_eq (hHZ.clm_comp hU) continuous_const).inter
+        (isClosed_eq (hU.clm_comp hHZ) continuous_const))
+  let K := Prod.fst '' Z
+  have hK : IsCompact K := hZ.image continuous_fst
+  have each (k : ℕ) : ∃ b : ℝ, ∀ z ∈ K, ‖iteratedFDeriv ℝ k F z‖ ≤ b := by
+    apply hK.exists_bound_of_continuousOn
+    rintro z ⟨t, ht, rfl⟩
+    have inv : (H t.1).IsInvertible := ContinuousLinearMap.IsInvertible.of_inverse ht.2.1 ht.2.2
+    have smooth : ContDiffAt ℝ ∞ F t.1 :=
+      ((inv.contDiffAt_map_inverse (n := ∞)).comp t.1 hH.contDiffAt).clm_comp
+        (hP.clm_comp hL).contDiffAt
+    exact (smooth.continuousAt_iteratedFDeriv (by simp)).continuousWithinAt
+  choose b hb using each
+  obtain ⟨c, hc⟩ := (Set.finite_range (fun i : Fin (r+1) => b i.val)).bddAbove
+  refine ⟨max 1 c, zero_lt_one.trans_le (le_max_left _ _), ?_⟩
+  intro k hk P L U hP' hL' hU' hHU hUH
+  have mem : (P,L) ∈ K := by
+    refine ⟨((P,L),U), ⟨⟨⟨?_, ?_⟩, ?_⟩, hHU, hUH⟩, rfl⟩
+    · simpa only [Metric.mem_closedBall, dist_zero_right] using hP'
+    · simpa only [Metric.mem_closedBall, dist_zero_right] using hL'
+    · simpa only [Metric.mem_closedBall, dist_zero_right] using hU'
+  have bound : b k ≤ c := hc ⟨⟨k, Nat.lt_succ_of_le hk⟩, rfl⟩
+  exact (hb k (P,L) mem).trans (bound.trans (le_max_right _ _))
+
+end RieszBlockDerivatives
+
 /-- On one neighborhood within the parameter domain, the weighted kernel projection
 and its inverse on the moving kernel have operator norm at most two. -/
 theorem eventuallyWithin_metricKernelProjection_equiv_norm_le_two
