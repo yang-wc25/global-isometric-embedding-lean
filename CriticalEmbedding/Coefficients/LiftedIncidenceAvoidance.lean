@@ -249,22 +249,22 @@ theorem original_orientation_pullback_removals
     let T := NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code) x D raw z m ρ sf θ d ds b metric ε δ C s
       hn inj κ frames hf hsol
-    let π : C(T.Total,Marks) := ⟨T.proj,T.isCoveringMap.continuous⟩
-    let large := MarkedPullback z.oldRows K Rows c R π
-    let small := {u : large // PullbackSmall z.oldRows K Rows c R π u}
+    let «π» : C(T.Total,Marks) := ⟨T.proj,T.isCoveringMap.continuous⟩
+    let large := MarkedPullback z.oldRows K Rows c R «π»
+    let small := {u : large // PullbackSmall z.oldRows K Rows c R «π» u}
     let bJ := n+6-(n+1-n/20)
     SimplexRemoval {u : small | (u.val.val.1.val.2.1,u.val.val.1.val.2.2)∈Bad IdP} bJ ∧
       SimplexRemoval {u : large | (u.val.1.val.2.1,u.val.1.val.2.2)∈Bad IdP} bJ := by
-  intro T π large small bJ
+  intro T «π» large small bJ
   let mark : C(EnergyInc,Marks) := ⟨fun u => u.val.1,continuous_fst.comp continuous_subtype_val⟩
   let smallMark : C(SmallInc,Marks) := ⟨fun u => u.val.val.1,mark.continuous.comp continuous_subtype_val⟩
   let U : Set EnergyInc := {u | u.val.2.2=0}
   obtain ⟨_,_,smallBase,largeBase⟩ := original_four_simplex_removals (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
     metric hn inj κ frames hR hf hsol
-  have smallLift := simplexRemoval_markFiber smallMark π T.isCoveringMap smallBase
-  have largeLift := simplexRemoval_markFiber mark π T.isCoveringMap largeBase
-  exact ⟨simplexRemoval_under_homeomorph smallLift (restrictMarkFiber mark π U),largeLift⟩
+  have smallLift := simplexRemoval_markFiber smallMark «π» T.isCoveringMap smallBase
+  have largeLift := simplexRemoval_markFiber mark «π» T.isCoveringMap largeBase
+  exact ⟨simplexRemoval_under_homeomorph smallLift (restrictMarkFiber mark «π» U),largeLift⟩
 
 #print axioms original_orientation_pullback_removals
 
