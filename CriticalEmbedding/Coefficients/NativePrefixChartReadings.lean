@@ -22,7 +22,7 @@ local notation "Y" => CriticalEmbedding.E N
 
 variable (data : Recipe M m k) (bank : InitialColumns M N m k) (F : M → Y)
   (chart : OpenPartialHomeomorph M X) (O : Set X) (J : ℕ)
-  (width : Fin m → Scale) (pulse : Scale) (slopes : Fin m → ℝ) (pSlope L B a C cap : ℝ)
+  (width : Fin m → Installation.FiniteInstallationFamily.Scale) (pulse : Installation.FiniteInstallationFamily.Scale) (slopes : Fin m → ℝ) (pSlope L B a C cap : ℝ)
 
 local notation "d₀" => data.inChart chart
 local notation "b₀" => bank.inChart chart
@@ -30,7 +30,7 @@ local notation "F₀" => (F ∘ (chart.symm : X → M))
 local notation "actual" => realize (n := n) data bank F width slopes pulse pSlope
 local notation "old" => ordinaryPrefix (n := n) d₀ b₀ F₀ width slopes m
 local notation "post" => pulseStep (n := n) d₀ b₀ old pulse pSlope
-local notation "menu" => ordinaryInventory b₀ (fun j x => (d₀).weight j x • (b₀).weak j x)
+local notation "menu" => ordinaryInventory b₀ (fun j x => Recipe.weight d₀ j x • InitialColumns.weak b₀ j x)
 
 /-- These bounds use the unnormalized slope L and error cap of the
 original pulse. The first two fields identify both constitutive maps
@@ -59,7 +59,7 @@ theorem cut_prefix_chart {source : State M N} {representative : State X N}
 
 /-- The native local terminal realization agrees with the actual pulse
 step and the preceding state with its ordinary prefix. -/
-theorem prefixChartReadings_of_realization {P e₀ : ℝ} {r₀ : Scale} {Ω : ℕ → Set X}
+theorem prefixChartReadings_of_realization {P e₀ : ℝ} {r₀ : Installation.FiniteInstallationFamily.Scale} {Ω : ℕ → Set X}
     (inDomain : O⊆Ω m)
     (before : (actual m).InChart (realize (n := n) d₀ b₀ F₀ width slopes pulse pSlope m) chart (Ω m))
     (after : (actual (m+1)).InChart (realize (n := n) d₀ b₀ F₀ width slopes pulse pSlope (m+1)) chart O)
