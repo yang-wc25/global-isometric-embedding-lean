@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Topology Module MeasureTheory Measure GlobalEmbedding.Upgrade GlobalEmbedding.Paper
 open CriticalEmbedding.Phase1 CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients.Continuation
-open scoped ContDiff ENNReal Matrix.Norms.Elementwise
+open scoped ContDiff ENNReal Matrix.Norms.Elementwise ComplexOrder
 
 namespace CriticalEmbedding.SignedPencils.P04
 
