@@ -440,6 +440,52 @@ def AppliedLastWaveform.of_applied_displacement
     (w:=w) (F:=F) (slope:=slope) (i:=m) (e:=e) applied.strength y inside actual
   exact ⟨z₀,hz₀,paid.trans fee.property⟩
 
+open Correction.Phase1 Installation.NativeCircleJets CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+  CriticalEmbedding.NewBatch09 in
+/-- The physical displacement and the old chart reading determine the new
+position up to the measured displacement of the chart center. The same
+displacement at the observed sample pays the absolute anchor. -/
+def AppliedLastWaveform.of_physical_stage
+    {T₀ : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
+    {data : SlowDebit.FourPartData Ord Res Ax Mode Site X} {S₀ : FourPartEntryMaterial (W := «W») T₀ data}
+    {hist : HistoryPrices} {shapeHist : ShapePrices} {J q m : ℕ} {C a oldError oldWidth : ℝ}
+    {F : ℕ → M → V} {D : ℕ → Debit} {slope : ℕ → ℝ}
+    {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale} (fee : ℝ≥0)
+    (w : Window Reg (Label data) Donor Copy n (criticalDim n) (criticalDim n))
+    (frame : OldFrame n (criticalDim n) q) (geometry : FourPartEntryWindow S₀ J C hist w a)
+    (position : TerminalPositionInputs w J S₀.compact S₀.openSet S₀.initial)
+    (shape : ShapeInputs J S₀.compact S₀.openSet S₀.initial shapeHist w frame)
+    (previousError : w.eOld ≤ oldError) (previousWidth : (shape.previousWidth : ℝ) = oldWidth)
+    (finalWidth : w.scale = s) (strength : slope m = w.μ)
+    (smoothOld : ContMDiff IM IV ∞ (F m)) (smoothNew : ContMDiff IM IV ∞ (F (m+1)))
+    (maximal : e ∈ IsManifold.maximalAtlas IM ∞ M) (insideChart : MapsTo w.point w.domain e.target)
+    (old : EqOn (nativePosition (F m ∘ (e.symm : X → M)) w.center w.scale) w.old w.domain)
+    (purchased : ∀ y ∈ w.domain, ∀ v t : X, D m (e.symm (w.point y))
+      (inverseChartTangent e (w.point y) v) (inverseChartTangent e (w.point y) t) =
+        terminalDebit T₀ data a (w.point y) v t)
+    (sample : terminalObservation w.center w.scale c s z ∈ w.observations)
+    (displacement : ∀ y ∈ w.domain, (F (m+1)-F m) (e.symm (w.point y)) = (w.scale : ℝ) • w.Z y) :
+    AppliedLastWaveform (Donor:=Donor) (Copy:=Copy) T₀ data S₀ hist shapeHist J q m C a fee oldError oldWidth
+      F D slope e c z s := by
+  let center := e.symm w.center
+  have reading : TerminalStageReading w (terminalDebit T₀ data a) F D slope m e := by
+    refine ⟨strength,smoothOld,smoothNew,maximal,insideChart,old,?_,purchased⟩
+    refine ⟨(w.scale : ℝ)⁻¹ • (F (m+1) center - F m center),?_⟩
+    intro y hy
+    change nativePosition (F (m+1) ∘ (e.symm : X → M)) w.center w.scale y =
+      w.old y + w.Z y - (w.scale : ℝ)⁻¹ • (F (m+1) center - F m center)
+    rw [← old hy]
+    let point := e.symm (w.point y)
+    have moved : F (m+1) point = F m point + (w.scale : ℝ) • w.Z y :=
+      (sub_eq_iff_eq_add.mp (displacement y hy)).trans (add_comm _ _)
+    change (w.scale : ℝ)⁻¹ • (F (m+1) point - F (m+1) center) =
+      (w.scale : ℝ)⁻¹ • (F m point - F m center) + w.Z y -
+        (w.scale : ℝ)⁻¹ • (F (m+1) center - F m center)
+    rw [moved]
+    simp only [smul_sub, smul_add, smul_smul, inv_mul_cancel₀ w.scale.property.ne', one_smul] <;> abel
+  exact AppliedLastWaveform.of_applied_displacement fee w frame geometry position shape previousError
+    previousWidth finalWidth reading sample displacement
+
 /-- Reading the final-to-previous radius from the actual shape input
 recovers the elected terminal ratio, before applying either estimator. -/
 theorem AppliedLastWaveform.width_ratio {T₀ : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
