@@ -514,10 +514,15 @@ theorem originalLastSplit_close (mark : PaidMark n M lo hi)
   have hd := (Installation.PulseRotation.denominator_pos u v hu hv (HeldLine.close_not_antipodal hu close)).ne'
   let Q := Installation.PulseRotation.lineRotation u v
   have eq := Installation.PulseRotation.rotation_eq_lineRotation u v hu hv hd
-  have send : Q u=v := (DFunLike.congr_fun eq u).symm.trans (Installation.PulseRotation.rotation_sends_held u v hu hv hd)
+  have rotate_apply (p : Native (0,mark.1)) : Installation.PulseRotation.rotation u v p = Q p :=
+    congrArg (fun T : Native (0,mark.1) →L[ℝ] Native (0,mark.1) => T p) eq
+  have send : Q u=v := (rotate_apply u).symm.trans (Installation.PulseRotation.rotation_sends_held u v hu hv hd)
   refine ⟨HeldLine.cancelAlong a f Q send,?_⟩
   intro w
-  exact (HeldLine.cancelAlong_original a f Q send w).trans ((DFunLike.congr_fun eq (a (w,0))).symm)
+  let p : Native (0,mark.1) := a (w,0)
+  calc
+    f (HeldLine.cancelAlong a f Q send w,0) = Q p := HeldLine.cancelAlong_original a f Q send w
+    _ = Installation.PulseRotation.rotation u v p := (rotate_apply p).symm
 
 #print axioms HeldLine.transport_unit_homotopy
 #print axioms HeldLine.displayChain_original

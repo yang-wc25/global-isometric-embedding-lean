@@ -57,7 +57,13 @@ private theorem disjoint_basic_ordinary :
   change (Sum.inl (.inr (.inr (.inr (.inr (.inl i))))) : D.Inputs) =
     (slowLabel D).toFun ((fundedTorusAxis n).symm u) at h
   rcases he : (fundedTorusAxis n).symm u with j | (j | j) <;>
-    simp [he,slowLabel] at h
+    simp only [he] at h
+  · change (Sum.inl (.inr (.inr (.inr (.inr (.inl i))))) : D.Inputs) = .inl (.inl j) at h
+    cases Sum.inl.inj h
+  · change (Sum.inl (.inr (.inr (.inr (.inr (.inl i))))) : D.Inputs) = .inl (.inr (.inl j)) at h
+    cases Sum.inr.inj (Sum.inl.inj h)
+  · change (Sum.inl (.inr (.inr (.inr (.inr (.inl i))))) : D.Inputs) = .inl (.inr (.inr (.inl j))) at h
+    cases Sum.inr.inj (Sum.inr.inj (Sum.inl.inj h))
 
 def nativeBasicFirstMatrix (raw : D.Inputs → M → ℝ) (x : M)
     (β : Module.Basis (Fin n) ℝ (TangentSpace I x)) (a : RetainedBasicRegister) :
