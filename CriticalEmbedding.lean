@@ -1498,5 +1498,203 @@ theorem _root_.CriticalEmbedding.Endpoint.exists_priced_charged_double_normal_mo
 
 end SampledPureReturn
 
+section RegisteredMixedCenterPlacement
+
+open MeasureTheory Metric GaussianPrimary IsManifold CriticalEmbedding.NewBatch09
+open scoped Classical MeasureTheory BigOperators
+
+variable {L : Type*} [Fintype L] {h : ℕ}
+  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M → L}
+  {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S} {H : L → Type*} {r : ℝ}
+  (Rᵣ : ∀ x : M, OriginalSpatialSiteRoom (h := h) (Hh := H (owner x)) site (owner x) tensor metric
+    (nativeRadialLaws (fun _ k ↦ (volume : Measure (NativeMarkSource 96 k))))
+    (nativeRadialBodies (fun _ k ↦ nativeSamplingUnitBall k)) r x)
+  (Eᵣ : ReachedGaussianPartition Rᵣ)
+
+/-- The two positive Gaussian moment tables serve every occupied solving cell.
+Each mixed word reads its determinant on the same nodes that built the two
+charged phase registers and their buffered covers. -/
+theorem ReachedGaussianPartition.exists_registered_mixed_cell_draws [DecidableEq L] {I : Type*} [Fintype I] [DecidableEq I]
+    (order p N sheets degree slots:ℕ) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (x:Fin 2→ℝ) (band:∀t,x t=blockExponent stage ∨ x t=blockExponent stage+2*par.β)
+    (step:Fin 2→{s:ℝ//0<s})
+    (spacing:∀t,(step t:ℝ)=Real.sqrt (site.amplitude^(x t))*site.amplitude^par.β)
+    (w:{s:ℝ//0<s})
+    (widthEq:(w:ℝ)=33*site.amplitude^(blockExponent stage/2-blockExponent stage/640)/128)
+    (within:∀t,Real.sqrt (site.amplitude^(x t))≤(w:ℝ))
+    (bumps:Eᵣ.PhysicalBumps Rᵣ w) (wide:∀i:↥Eᵣ.labels,8*(w:ℝ)≤Eᵣ.width i.val)
+    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.count≤sheets)
+    (cut:∀i:↥Eᵣ.labels,(Rᵣ i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate)
+    (early:∀i:↥Eᵣ.labels,(Rᵣ i.val).packet.PolynomialGaussianBounds r rate value)
+    (admitted:∀t i a,Eᵣ.admitsBand Rᵣ order par (x t) site.amplitude i a)
+    (arity:∀i:↥Eᵣ.labels,Fin (Rᵣ i.val).packet.count→ℕ)
+    (selected:∀i,(Rᵣ i.val).packet.arity=fun j=>arity i j+1)
+    (A δ fee tolerance:ℝ) (hA:1≤A) (hδ:0<δ) (feeNN:0≤fee) (tol:0<tolerance)
+    (compare:ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A)
+    (carried:∀o:L,tsupport (site.atlas.part o)⊆site.window o)
+    (widths : ∀ i, Eᵣ.width i ≤ 16*(w:ℝ)) (reserve : ℝ≥0) (hr : 0 < reserve)
+    (strata : ∀ i : ↥Eᵣ.labels, RadialMomentStrata (arity i) degree slots reserve) :
+    let entry:=(exists_charged_lattice_reference_entry_with_span par A δ fee tolerance hA hδ feeNN tol).choose
+    let e:=blockExponent stage
+    let h₀:=site.amplitude
+    let span:=(A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+    let halo:=span*h₀^(e/2-par.β)
+    let b:{s:ℝ//0<s}:=⟨Real.sqrt (h₀^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let d:=fun t:Fin 2=>(⟨Real.sqrt (h₀^(x t)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩:{s:ℝ//0<s})
+    let Sites:=fun t:Fin 2=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
+    let Node:=Σt:Fin 2,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
+    let center:=fun a:Node=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+    let zone:=chargedVisibleClusterZone site.chart (fun a:Node=>owner a.2.1.val) center
+      (fun a:Node=>(Rᵣ a.2.1.val).packet.window) halo
+    h₀ ≤ entry →
+    let Θ:=fun a:Node=>radialMomentBody (arity a.2.1)
+    let μ:=fun a:Node=>radialMomentHaar (arity a.2.1)
+    let roomCap:=materialClusterRoomPrice (n:=n) M L
+    let cap:=⌈∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n⌉₊
+    ∀(basis:QuarticStratumTest Node→I→StrongDual ℝ X) (rows:QuarticStratumTest Node→I→S)
+      (ratio:∀a,Θ a→ℝ) (freq:∀e:QuarticStratumTest Node,∀a,Θ a→StrongDual ℝ X)
+      (wave:Node→ℝ) (fast:QuarticStratumTest Node→ℝ) (ordinary mixed:ℝ) (one two:ℝ≥0),
+      (∀e a,Measurable (freq e a)) →
+      (∀a,(μ a).real (spectralFailure (ratio a) ordinary)≤one) →
+      (∀(s:Fin 4→Fin 3)(l:Fin 4→Node),(some s,l)∈registeredClusterTests zone→
+        let e:QuarticStratumTest Node:=(some s,l)
+        let m:=quarticOccurrenceWord s l
+        let c:=fun i=>(m i:ℝ)*(fast e/wave i)
+        ∃a∈m.support,∃b∈m.support,a≠b ∧ ∀shift:StrongDual ℝ X,
+          ((μ a).prod (μ b)).real {x:Θ a×Θ b | |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
+            (shift+c a • freq e a x.1+c b • freq e b x.2)).det|≤mixed}≤two) →
+      Real.exp 1*((one:ℝ)/reserve+(two:ℝ)/(reserve:ℝ)^2)*
+        ((4*(Fintype.card (Option (Fin 4→Fin 3))*cap^4):ℕ)+1:ℝ)<1 →
+      ∃packets:∀t:Fin 2,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
+        let draw:=fun a:Node=>(packets a.1 ⟨a.2.1,a.2.2.1⟩).rule.node a.2.2.2
+        (∀a,a∈zone a→draw a∉spectralFailure (ratio a) ordinary) ∧
+        ∀(other:Fin 2→(ℕ⊕ℕ)→M→ℝ) (later:Fin 2→(ℕ⊕ℕ)→ℝ),
+      let index:=fun (t:Fin 2) (i:↥Eᵣ.labels)=>(Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i (step t))).symm
+      let atoms:=fun t i l=>Eᵣ.radialSiteMomentAtoms Rᵣ order i (arity i) (selected i) (packets t ⟨i,index t i l⟩)
+      let prim:=fun t i=>Eᵣ.chargedGridPrimary Rᵣ order p C par (band t) i (d t) (step t)
+      let U:=fun t:Fin 2=>(⟨originalSiteLatticeWeight (atoms t) (prim t) (fun _=>(d t:ℝ)^2),
+        sampledPrimaryLabel⟩:MixedPhysicalWeight (ℕ⊕ℕ) n M)
+      let lay:=fun t:Fin 2=>Σp:(Σi:↥Eᵣ.labels,Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t)))),
+        Fin 1×Fin slots
+      let room:=fun (t:Fin 2) (l:Fin (U t).weight.count)=>((Fintype.equivFin (lay t)).symm l).1.1
+      let ticket:=fun a:Node=>Fintype.equivFin (lay a.1)
+        ⟨⟨a.2.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.2.1 (step a.1)) a.2.2.1⟩,0,a.2.2.2⟩
+      ∃(src:∀t:Fin 2,Fin (U t).weight.count→FixedGaussianMaterial site)
+        (cover:∀t:Fin 2,MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister (src t) (other t))
+          (chargedWaveRegister (U t).weight.count (d t) (later t))) (U t)),
+        (∀t,(cover t).countRate=(primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*slots) 2 2).coefficient ∧
+          (cover t).loss=(primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*slots) 2 2).loss*
+            ⟨par.β,par.beta_pos.le⟩ ∧ Eᵣ.ChargedBufferedLayout Rᵣ (cover t) (src t)
+              (Eᵣ.chargedGridPhaseData Rᵣ order (step t) (d t) (atoms t)) (room t)) ∧
+        ∀(origins:L→X) (o:L) (idx:Fin n→ℤ),
+          (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
+          2*materialGridRadius n b≤site.atlas.radius →
+          let occupied:=Finset.univ.filter fun a:Node=>∃z∈nativeGridPaletteWindow site origins b o idx,
+            (site.chart o).symm z∈(site.chart ((cover a.1).source (ticket a))).symm '' (cover a.1).body (ticket a)
+          ∀m:Node→₀ℤ,m∈integerPrimaryWords occupied 4 → 2≤m.support.card →
+            ∃sign:Fin 4→Fin 3,∃ℓ:Fin 4→Node,
+              (some sign,ℓ)∈registeredClusterTests zone ∧ quarticOccurrenceWord sign ℓ=m ∧
+              (∀j,ℓ j∈m.support) ∧
+              let test : QuarticStratumTest Node := (some sign,ℓ)
+              mixed < |(nativeRegisteredPencilMatrix tensor (basis test) (rows test)
+                (∑ a∈m.support,((m a:ℝ)*(fast test/wave a)) • freq test a (draw a))).det| := by
+  classical
+  intro entry e h₀ span halo b d Sites Node center zone low Θ μ roomCap cap
+    basis rows ratio freq wave fast ordinary mixed one two measurable singlePrice pairPrice dependency
+  obtain ⟨hn,hw,layouts⟩ := Eᵣ.charged_visible_radial_cell_words Rᵣ order p N sheets degree slots C par
+    x band step spacing w widthEq within bumps wide siteSmall sheetBound cut rate value positive early admitted
+    arity selected A δ fee tolerance hA hδ feeNN tol compare carried low
+  obtain ⟨packets,single,passed,_⟩ := Eᵣ.registered_visible_radial_moment_grids Rᵣ w bumps widths
+    step degree slots sheets reserve sheetBound arity selected hr strata halo hn hw basis rows ratio freq
+    wave fast ordinary mixed one two measurable singlePrice pairPrice dependency
+  refine ⟨packets,single,?_⟩
+  intro other later index atoms prim U lay room ticket
+  obtain ⟨src,cover,layout,visible⟩ := layouts packets other later
+  refine ⟨src,cover,layout,?_⟩
+  intro origins o idx active observed occupied m hm multiple
+  obtain ⟨sg,letters,tested,word,retained⟩ := (visible origins o idx active observed m hm).2 multiple
+  refine ⟨sg,letters,tested,word,retained,?_⟩
+  simpa only [word] using passed sg letters tested
+
+#print axioms ReachedGaussianPartition.exists_registered_mixed_cell_draws
+
+/-- A carrier returned by the registered-band purchase gives the two physical
+positions on the grid cutoff. The lower weights enter through their measured
+velocity windows. The scalar inverse fees are fixed before the cell is chosen. -/
+theorem _root_.CriticalEmbedding.Convergence.MaterialGridCarrierSource.exists_prepaid_placed_grid_word
+    {Idx F : Type*} [Fintype Idx] [DecidableEq Idx] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (dual : Module.Basis Idx ℝ (StrongDual ℝ X))
+    (basis : Module.Basis Idx ℝ F) (site : MixedPhysicalSite (ℕ⊕ℕ) L n M)
+    (R : MixedInverseRates) (cost : MaterialGridKernelCosts) (m depth : ℕ)
+    (origins : L → X) (b : {s:ℝ // 0<s}) (o : L) (idx : Fin n → ℤ)
+    (label : (ℕ⊕ℕ) →₀ ℤ) (x Δ : ℝ) (hd : 0 < Δ) (h1 : Δ ≤ 1)
+    (mass : (∑ l∈label.support, |(label l:ℝ)|) ≤ 4)
+    (size : materialGridRadius n b ≤ (cost.spectralFraction j dual basis R:ℝ)*Δ)
+    (small : (b:ℝ) ≤ 1) (fit : Real.sqrt (site.amplitude^x) ≤ b)
+    (source : MaterialGridCarrierSource (q:=q) site j dual basis R cost (m+3+depth) o label
+      (nativeGridCenter (origins o) b idx) (materialGridRadius n b) x Δ) :
+    let N := m+3+depth
+    let rates := (MaterialGridKernelCosts.rates basis R).buffered
+    let fees := mixedUnitFees (κ:=ℕ⊕ℕ) (ι:=L) (q:=q) (M:=M) j dual basis rates m depth
+    let cut := ForcingSeedRate.fixed (carrierObservationCutoffPrice site.atlas N)
+    let mask := physicalGridMask site.atlas site.center site.scale origins b o idx ∘
+      ((site.chart o).symm : X → M)
+    let ell : {s:ℝ // 0<s} := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr
+      (Real.rpow_pos_of_pos site.positive _)⟩
+    ∃ word : MixedIntegerWord (ℕ⊕ℕ) L S F n q,
+      MaterialGridWordReceipt site j dual basis R cost N origins b o idx label x Δ source word ∧
+      ∀ (U V Z : MixedPhysicalWeight (ℕ⊕ℕ) n M) (grade : Fin 3)
+        (primary second third : ForcingSeedRate) (τ : ℝ), 0 ≤ τ →
+        (∀ z ∈ site.obs o, site.observedVelocityWindow U o N ell primary τ 0 z) →
+        (1 ≤ grade.val → ∀ z ∈ site.obs o, site.observedVelocityWindow V o N ell second τ 1 z) →
+        (2 ≤ grade.val → ∀ z ∈ site.obs o, site.observedVelocityWindow Z o N ell third τ 2 z) →
+        let actual := word.prepaidMaterialCell j site U V Z grade mask N cut primary second third τ
+        actual.sourcePlaced j (site.chart o) site.G m depth site.slope site.amplitude fees.1 fees.2 ∧
+          (site.chart o).symm '' actual.body ⊆ tsupport (physicalGridMask site.atlas site.center site.scale
+            origins b o idx) := by
+  classical
+  intro N rates fees cut mask ell
+  obtain ⟨word,receipt⟩ := exists_materialGridWordReceipt site j dual basis R cost N origins b o idx label
+    x Δ hd h1 mass size source
+  refine ⟨word,receipt,?_⟩
+  intro U V Z grade primary second third τ nonnegative first priorSecond priorThird actual
+  have raw := receipt.raw
+  have whereRead := receipt.origin
+  subst o
+  have narrow : site.amplitude^word.exponent ≤ 1 := by
+    rw [receipt.exponent,←Real.sq_sqrt (Real.rpow_nonneg site.positive.le x)]
+    simpa using pow_le_pow_left₀ (Real.sqrt_nonneg _) (fit.trans small) 2
+  have outside (y : X) (hy : y ∈ word.domain) (off : y ∉ word.outerBody) : mask y = 0 :=
+    (notMem_tsupport_iff_eventuallyEq.mp (fun h ↦ off (receipt.maskSupport ⟨hy,h⟩))).eq_of_nhds
+  have tables (z : X) (hz : z ∈ word.samples ∩ tsupport mask) :
+      MixedCellPointTables word site U V Z grade N mask cut primary second third τ z := by
+    have inBody : z ∈ physicalGridSourceBody site.atlas site.center site.scale origins b word.source idx := by
+      rw [←receipt.samples]
+      exact hz.1
+    have obs := receipt.observed hz.1
+    apply Nonempty.some
+    apply word.observedGridPointTable site origins b idx N small (by rwa [receipt.exponent])
+      raw.openDomain raw.inChart z (receipt.solving hz.1) inBody U V Z grade primary second third τ
+    · simpa only [receipt.exponent] using first z obs
+    · exact fun h ↦ by simpa only [receipt.exponent] using priorSecond h z obs
+    · exact fun h ↦ by simpa only [receipt.exponent] using priorThird h z obs
+  have paid := word.prepaid_geometry_of_mask_samples j dual basis site rates U V Z grade N mask
+    cut primary second third τ nonnegative raw outside narrow tables
+  have placed := (mixedUnitFees_spec (κ:=ℕ⊕ℕ) (ι:=L) (q:=q) (M:=M) j dual basis rates m depth).2.2 actual
+    (site.chart word.source) (nativeChart_mem_maximalAtlas (site.atlas.smoothChart _) _ _) site.G
+    (contMDiff_const_rescale site.reference site.smooth (site.scale:ℝ)⁻¹) site.slope site.amplitude
+    site.slope_ne site.positive (show 0 < word.determinant by rw [receipt.determinant]; exact half_pos hd) narrow paid
+  refine ⟨placed,?_⟩
+  have support : actual.body ⊆ word.outerBody :=
+    mixedWordBody_subset actual.forcing paid.compact.isClosed paid.input.2.2.1
+  rw [←receipt.physicalSupport]
+  exact Set.image_mono support
+
+#print axioms CriticalEmbedding.Convergence.MaterialGridCarrierSource.exists_prepaid_placed_grid_word
+
+end RegisteredMixedCenterPlacement
+
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
