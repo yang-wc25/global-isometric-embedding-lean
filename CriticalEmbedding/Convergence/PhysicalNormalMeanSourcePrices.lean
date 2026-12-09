@@ -302,6 +302,21 @@ local notation "Mt" => Reference.Draft.Metric n M
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 local notation "Q" => E q
 
+private theorem lastWave_mixedSite_widths {A : BufferedScalarAtlas ι n M} {c : ι → X}
+    {s : Scale} {hs : (s:ℝ) ≤ 1} {B : ℕ → TransferBlock} {g : Mt} {F : M → Y} {σ : ℝ} {r : ℕ} {p : State}
+    (std : PhysicalIterationStandard A c s hs B g F σ r p) (atScale : ℝ → ℝ → Prop)
+    (available : ∀ (ell : Scale) (Δ : ℝ), (ell:ℝ) ≤ p.width*p.amplitude^(B r).ε → (ell:ℝ) ≤ Δ → atScale ell Δ) :
+    (∀ (ell : Scale) (Δ : ℝ), (ell:ℝ) ≤ p.width*p.amplitude^(B r).ε → (ell:ℝ) ≤ Δ → atScale ell Δ) ∧
+      ((B r).ε = blockExponent r/2048 → ∀ _P : PhysicalFeedbackParameters n r,
+        let v := Real.sqrt (p.amplitude^(blockExponent r))
+        v ≤ p.width*p.amplitude^(B r).ε ∧ v ≤ 1 ∧ atScale v v) := by
+  refine ⟨available,?_⟩
+  intro exp feedback v
+  have widths := std.feedback_windows exp feedback (C := 1) (Δ := p.amplitude^feedback.detLoss)
+    (x := blockExponent r) zero_lt_one (by rw [one_mul]) (Or.inl rfl)
+  let meanScale : Scale := ⟨v,Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩
+  exact ⟨widths.2.2.1,widths.2.2.1.trans widths.2.2.2.1,available meanScale v widths.2.2.1 le_rfl⟩
+
 /-- The attained mixed site reads the last wave in the receiving chart, with
 its translated frame and held strength. One material purchase pays every
 eligible scale and, under the feedback window, the normal mean scale. -/
@@ -377,15 +392,95 @@ theorem exists_uniformLastWave_mixedSite_sourceRowGeometry_with_values [Decidabl
   have same : G = nativeReferenceMap A c s (physicalSourceComparison A s (B r) g (F (m+1)) (a*rFinal) p) i :=
     (physicalMixedSite_sourceComparison A windows c s hs (B r) g (F (m+1)) entrance.reference_regular.2
       (a*rFinal) pos unit r fine hFine smallFine p phase wave).2 i
-  have available (ell : Scale) (Δ : ℝ) (eb : (ell:ℝ) ≤ b) (ed : (ell:ℝ) ≤ Δ) : atScale ell Δ := by
-    have native := next r p hm nOrder capAt std low buffer ell Δ eb ed Ω Z op sub observed inside j
-    simpa only [atScale,frame,same] using native
-  refine ⟨available,?_⟩
-  intro exp feedback v
-  have widths := std.feedback_windows exp feedback (C := 1) (Δ := p.amplitude^feedback.detLoss)
-    (x := blockExponent r) zero_lt_one (by rw [one_mul]) (Or.inl rfl)
-  let meanScale : Scale := ⟨v,Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
-  exact ⟨widths.2.2.1,widths.2.2.1.trans widths.2.2.2.1,available meanScale v widths.2.2.1 le_rfl⟩
+  apply lastWave_mixedSite_widths (p := p) std atScale
+  intro ell Δ eb ed
+  have native := next r p hm nOrder capAt std low buffer ell Δ eb ed Ω Z op sub observed inside j
+  simpa only [atScale,frame,same] using native
+
+/-- Read the actual last wave on its translated mixed-site chart. The old model
+sheets and the compact spanning set of full-model values pay the component
+bounds and the common row floor at every eligible width. -/
+theorem exists_uniformLastWave_mixedSite_sourceRowGeometry_of_old_model_sheets [DecidableEq κ]
+    (A : BufferedScalarAtlas ι n M) (g : Mt)
+    (U : LastWaveOldMaterialSheets I n (criticalDim n) q)
+    (models : Set (X →L[ℝ] X →L[ℝ] E q)) (compact : IsCompact models)
+    (span : ∀ H ∈ models, Submodule.span ℝ (Set.range (fun ab : X × X ↦ H ab.1 ab.2)) = ⊤)
+    (J N grade m : ℕ) (hN : 1 ≤ N) (hNJ : N ≤ J)
+    (L γ : ℝ) (hγ : 0 < γ) (history : Labels → HistoryPrices) (sh : Labels → ShapePrices)
+    (bg : Labels → TerminalBackground Ord X) (rFinal : ℝ) (l : Labels) :
+    ∃ α > (0:ℝ), ∃ μCap radius R₀ F₀ E₀ Czero : ℝ, 0 < μCap ∧ 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ F₀ ∧ 0 ≤ E₀ ∧ 0 ≤ Czero ∧
+    ∀ (B : ℕ → TransferBlock) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (hi : ∀ r, 0 < initial r)
+      (returns : ℕ → ℕ) (aux : Mt) (R : Y →L[ℝ] E d) (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ)
+      (fee : Labels → ℝ≥0) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+      (F P : ℕ → M → Y) (D : ℕ → Debit) (sl : ℕ → ℝ),
+      UniformInstalledWaveform (W := «W») (T := T₁) (base := base) (S := mat) (Donor := Donor) (Copy := Copy)
+        A B initial ρ hρ hi g aux R cb db J q m C δ shapeTol gainPrice gainTol history sh bg rFinal a err oldWidth fee
+        c s hs F P D sl →
+      ∀ entrance : QuarticSourceEntrance A B initial ρ hρ hi returns g (F (m+1)) (a*rFinal) L γ c s hs,
+      shapeTol ≤ α/2 → a*rFinal ≤ μCap →
+      let orders := fun r ↦ quarticFeedbackOrder (B (r+1)).grade (returns r)
+      let h₀ := physicalInitialAmplitude A B initial ρ hρ
+      ∃ cap : ℕ → ℝ, cap 0 = h₀ ∧ (∀ r, 0 < cap r) ∧
+      ∀ (i : ι) (z : X) (w : AppliedLastWaveform (W := «W») (Donor := Donor) (Copy := Copy) (T₁ l)
+        ((bg l).install (base l) rFinal) (terminalMaterialWithBackground (mat l) (bg l) rFinal)
+        (history l) (sh l) J q m C a (fee l) err oldWidth F D sl (A.chart i) (c i) z s),
+      AppliedLastOldMaterialGerms U models w → ∀ τ : ℝ, (s : ℝ) = τ*oldWidth →
+      w.window.eOld ≤ min err δ ∧ (w.shape.previousWidth : ℝ) = oldWidth ∧ w.window.t = τ ∧
+      sl m = a*rFinal ∧ w.window.scale = s ∧
+      ∀ (r : ℕ) (p : State), (B r).grade = grade → N = orders r → p.amplitude ≤ cap r →
+      PhysicalIterationStandard A c s hs B g (F (m+1)) ((s : ℝ)*(a*rFinal)) r p → ‖p.low A c s‖ ≤ min ρ radius →
+      let b := p.width*p.amplitude^(B r).ε
+      2*b ≤ A.radius → ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω → Ω ⊆ A.observationSet c s i →
+      let shift := fun x ↦ lastWaveOffset w.window.center (c i) s+x
+      MapsTo shift Ω w.window.observations →
+      ∀ (windows : MixedPriceGeometry A) (fine : ℝ) (hFine : 0 ≤ fine)
+        (smallFine : 2*fine ≤ blockExponent r/4096) (phase : ι → κ → X → ℝ) (wave : ι → κ → ℝ),
+      let slopeEq : w.window.μ = a*rFinal := w.geometry.amplitude
+      let pos : 0 < a*rFinal := slopeEq ▸ w.shape.valid.μ_pos
+      let unit : a*rFinal ≤ 1 := slopeEq ▸ w.shape.valid.μ_le
+      let site := physicalMixedSite A windows c s hs (B r) g (F (m+1)) entrance.reference_regular.2
+        (a*rFinal) pos unit r fine hFine smallFine p phase wave
+      let G := site.G ∘ ((site.chart i).symm : X → M)
+      let oldFrame := terminalCarrierFrame w.window w.frame ∘ shift
+      let strength := terminalHeldStrength w.frame w.window.C ∘ shift
+      let frame := carrierTransportedFrame (nativeReferenceMap A c s (F (m+1)) i) G oldFrame
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X),
+      let atScale := fun (ell Δ : ℝ) ↦ PhysicalShapeRowSource site.slope (α/4) G frame strength Ω ∧
+        PhysicalSourceRowGeometry j site.slope G frame strength Ω Z ell Δ N (γ^2) (max L 1)
+          R₀ (physicalShapeRieszPrice j/(α/4)) F₀ E₀ ∧
+        (∀ t : Fin q, ∀ x ∈ Ω, ‖normalizedNormalShapeRow site.slope G
+          (physicalShapeColumns frame strength t) x‖ ≤ Czero) ∧
+        (∀ x ∈ Ω, ∀ v : Q, (α/4)*‖v‖ ≤
+          ‖normalRowSynthesis site.slope G (physicalShapeColumns frame strength) x v‖)
+      (∀ (ell : Scale) (Δ : ℝ), (ell:ℝ) ≤ b → (ell:ℝ) ≤ Δ → atScale ell Δ) ∧
+        ((B r).ε = blockExponent r/2048 → ∀ _P : PhysicalFeedbackParameters n r,
+          let v := Real.sqrt (site.amplitude^(blockExponent r))
+          v ≤ b ∧ v ≤ 1 ∧ atScale v v) := by
+  obtain ⟨α,hα,μCap,radius,R₀,F₀,E₀,Czero,hμ,hr,hr₁,hR,hF,hE,hC,buy⟩ :=
+    exists_uniformLastWave_sourceRowGeometry_of_old_model_sheets (W := «W») (Donor := Donor) (Copy := Copy) (d := d)
+      T₁ base mat A g U models compact span J N grade m hN hNJ L γ hγ history sh bg rFinal l
+  refine ⟨α,hα,μCap,radius,R₀,F₀,E₀,Czero,hμ,hr,hr₁,hR,hF,hE,hC,?_⟩
+  intro B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P D sl
+    run entrance half small orders h₀
+  obtain ⟨cap,zero,positive,applyRoom⟩ :=
+    buy B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P D sl
+      run entrance half small
+  refine ⟨cap,zero,positive,?_⟩
+  intro i z w material τ elected
+  obtain ⟨error,width,ratio,slope,scale,next⟩ := applyRoom i z w material τ elected
+  refine ⟨error,width,ratio,slope,scale,?_⟩
+  intro r p hm nOrder capAt std low b buffer Ω Z op sub observed shift inside windows fine hFine smallFine
+    phase wave slopeEq pos unit site G oldFrame strength frame S _ _ _ j atScale
+  have same : G = nativeReferenceMap A c s (physicalSourceComparison A s (B r) g (F (m+1)) (a*rFinal) p) i :=
+    (physicalMixedSite_sourceComparison A windows c s hs (B r) g (F (m+1)) entrance.reference_regular.2
+      (a*rFinal) pos unit r fine hFine smallFine p phase wave).2 i
+  apply lastWave_mixedSite_widths (p := p) std atScale
+  intro ell Δ eb ed
+  have native := next r p hm nOrder capAt std low buffer ell Δ eb ed Ω Z op sub observed inside j
+  simpa only [atScale,frame,same] using native
+
+#print axioms exists_uniformLastWave_mixedSite_sourceRowGeometry_of_old_model_sheets
 
 end LastWaveMeanScale
 
@@ -1440,6 +1535,77 @@ theorem normalMean_source_fiber_bound (slot : U → I) (c : I) (difference : U �
     _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast many) nonneg
 
 end Overlap
+
+open scoped Classical in
+/-- An enumeration of every occupied grid cell gives total mass one even after
+the owner-chart and placement-domain guards. Reading one tensor in these cells
+recovers its observer component with both arguments transported by the chart Jacobian. -/
+theorem physicalGrid_effective_mask_read [DecidableEq κ] {count : ℕ}
+    (L : MixedPhysicalSite κ ι n M) (o : ι → X) (b : Pos) (box : Finset (Fin n → ℤ))
+    (enough : ∀ i z, z ∈ tsupport (L.atlas.part i) →
+      gridCardinalStencil (nativeChart (L.chart i) (o i) b z) ⊆ box)
+    (slot : Fin count ↪ ↥((Finset.univ : Finset ι) ×ˢ box))
+    (covered : ∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),
+      (physicalGridSourceBody L.atlas L.center L.scale o b c.val.1 c.val.2).Nonempty →
+        ∃ a, slot a = c)
+    (Ω : Fin count → Set X)
+    (buffered : ∀ a, physicalGridSourceBody L.atlas L.center L.scale o b (slot a).val.1
+      (slot a).val.2 ⊆ Ω a) :
+    let own := fun a : Fin count ↦ (slot a).val.1
+    let mask := fun a : Fin count ↦ physicalGridMask L.atlas L.center L.scale o b (own a) (slot a).val.2
+    let mass := fun (a : Fin count) (p : M) ↦
+      if p ∈ (L.chart (own a)).source ∧ (L.chart (own a)) p ∈ Ω a then mask a p else 0
+    (∀ a p, mass a p = mask a p) ∧ (∀ p, ∑ a, mass a p = 1) ∧
+    ∀ (i : ι) (T : TensorSection (I := IM) (M := M)) (u t : X),
+      let x := ((L.chart i).symm : X → M)
+      let R := fun a : Fin count ↦ ((L.chart (own a)) : M → X) ∘ x
+      EqOn (fun y ↦ ∑ a, mass a (x y) * quarticPacketComponent (L.chart (own a))
+          (fderiv ℝ (R a) y u) (fderiv ℝ (R a) y t) T (R a y))
+        (quarticPacketComponent (L.chart i) u t T) (L.chart i).target := by
+  classical
+  intro own mask mass
+  have maskEq (a : Fin count) (p : M) : mass a p = mask a p := by
+    by_cases zero : mask a p = 0
+    · simp [mass,zero]
+    · have hp : p ∈ tsupport (mask a) := subset_tsupport (mask a) zero
+      exact if_pos ⟨(physicalGridMask_window L.atlas L.center L.scale o b (own a) (slot a).val.2 hp).1,
+        buffered a ⟨p,hp,rfl⟩⟩
+  let cuts := (Finset.univ : Finset ι) ×ˢ box
+  let chosen : Finset ↥cuts := (Finset.univ : Finset (Fin count)).map slot
+  let partition := physicalGridPartition L.atlas L.center L.scale o b box enough
+  have part (c : ↥cuts) : ⇑(partition c) =
+      physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 :=
+    (physicalGridPartition_spec L.atlas L.center L.scale o b box enough).1 c
+  have massOne (p : M) : ∑ a, mass a p = 1 := by
+    have omitted (c : ↥cuts) (hc : c ∉ chosen) : partition c p = 0 := by
+      by_contra nonzero
+      have live : physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 p ≠ 0 := by
+        rw [← part c]
+        exact nonzero
+      obtain ⟨a,ha⟩ := covered c ⟨L.chart c.val.1 p,p,subset_tsupport _ live,rfl⟩
+      exact hc (Finset.mem_map.mpr ⟨a,Finset.mem_univ a,ha⟩)
+    calc
+      _ = ∑ a, partition (slot a) p := Finset.sum_congr rfl
+        (fun a _ ↦ (maskEq a p).trans (congrFun (part (slot a)) p).symm)
+      _ = ∑ c ∈ chosen, partition c p :=
+        (Finset.sum_map (Finset.univ : Finset (Fin count)) slot (fun c : ↥cuts ↦ partition c p)).symm
+      _ = ∑ c : ↥cuts, partition c p :=
+        Finset.sum_subset (Finset.subset_univ chosen) (fun c _ hc ↦ omitted c hc)
+      _ = 1 := by simpa only [finsum_fintype] using partition.sum_eq_one (Set.mem_univ p)
+  refine ⟨maskEq,massOne,?_⟩
+  intro i T u t x R y hy
+  have maximal (j : ι) : L.chart j ∈ maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (L.atlas.smoothChart j) (L.center j) L.scale
+  calc
+    _ = ∑ a, mass a (x y) * quarticPacketComponent (L.chart i) u t T y := by
+      apply Finset.sum_congr rfl
+      intro a _
+      by_cases hit : x y ∈ (L.chart (own a)).source ∧ (L.chart (own a)) (x y) ∈ Ω a
+      · exact congrArg (fun h : ℝ ↦ mass a (x y) * h)
+          (quarticPacketComponent_chart_transition (L.chart (own a)) (L.chart i)
+            (maximal (own a)) (maximal i) T y u t hy hit.1).symm
+      · simp only [show mass a (x y) = 0 from if_neg hit,zero_mul]
+    _ = _ := by rw [← Finset.sum_mul,massOne,one_mul]
 
 section NativeSum
 variable {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] [DecidableEq κ]
@@ -3317,6 +3483,7 @@ end LatticeCubicSource
 #print axioms exists_placed_prepaid_actualSourceRow_meanJets
 #print axioms exists_uniformLastWave_mixedSite_sourceRowGeometry_with_values
 #print axioms PhysicalSourceRowGeometry.at_selected_width
+#print axioms physicalGrid_effective_mask_read
 #print axioms MaterialGridCarrierSource.of_terminal_mean_geometry
 #print axioms terminalMaterialRowBooks
 #print axioms MaterialGridCarrierSource.of_prepaid_terminal_mean_geometry

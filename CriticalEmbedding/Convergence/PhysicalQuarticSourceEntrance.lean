@@ -23,7 +23,7 @@ set_option maxHeartbeats 1500000
 set_option synthInstance.maxHeartbeats 120000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-universe u v
+universe u v uMat
 variable {n : ℕ} {M : Type u} {ι : Type v} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
 local notation "X" => E n
@@ -499,6 +499,21 @@ structure LastWaveMaterialMenu (I : Type*) (n k q : ℕ) where
   smoothModel : ∀ i, ContDiffOn ℝ ∞ (model i) (domain i)
   spans : ∀ i, ∀ x ∈ compact i, Submodule.span ℝ (Set.range (fun uv : E n × E n ↦ model i x uv.1 uv.2)) = ⊤
 
+/-- Smooth material sheets for the old frame, ordinary cutoffs and old tensor,
+before adding the acceleration of the selected terminal packet. -/
+structure LastWaveOldMaterialSheets (I : Type*) (n k q : ℕ) where
+  domain : I → Set (E n)
+  compact : I → Set (E n)
+  openDomain : ∀ i, IsOpen (domain i)
+  compactSet : ∀ i, IsCompact (compact i)
+  inside : ∀ i, compact i ⊆ domain i
+  basis : I → Fin q → E n → E k
+  cutoff : I → Fin q → E n → ℝ
+  oldModel : I → E n → E n →L[ℝ] E n →L[ℝ] E q
+  smoothBasis : ∀ i l, ContDiffOn ℝ ∞ (basis i l) (domain i)
+  smoothCutoff : ∀ i l, ContDiffOn ℝ ∞ (cutoff i l) (domain i)
+  smoothOldModel : ∀ i, ContDiffOn ℝ ∞ (oldModel i) (domain i)
+
 variable {I : Type*} [Fintype I] {T : TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»}
   {data : SlowDebit.FourPartData Ord Res Ax Mode Site (CriticalEmbedding.E n)}
   {S₀ : FourPartEntryMaterial (W := «W») T data}
@@ -522,6 +537,25 @@ structure AppliedLastMaterialGerms (U : LastWaveMaterialMenu I n (criticalDim n)
   modelCompact : MapsTo w.window.point w.window.observations (U.compact modelLeaf)
   modelEq : EqOn (terminalShapeModel w.window w.frame) (U.model modelLeaf ∘ w.window.point) w.window.domain
 
+/-- The old material is identified on the open window. Only the values of
+the full tensor must belong to the compact spanning set. -/
+structure AppliedLastOldMaterialGerms (U : LastWaveOldMaterialSheets I n (criticalDim n) q)
+    (models : Set Model)
+    {J m : ℕ} {C a A₀ e₀ rOld : ℝ} {F : ℕ → M → Y} {D : ℕ → Debit} {sl : ℕ → ℝ}
+    {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale}
+    (w : AppliedLastWaveform (W := «W») (Donor := Donor) (Copy := Copy) T data S₀ hist shapeHist J q m C a A₀ e₀ rOld F D sl e c z s) where
+  leaf : Fin q → I
+  modelLeaf : I
+  domain : ∀ i, MapsTo w.window.point w.window.domain (U.domain (leaf i))
+  compact : ∀ i, MapsTo w.window.point w.window.observations (U.compact (leaf i))
+  col : ∀ i, EqOn (fun x ↦ w.frame.frame x (EuclideanSpace.single i (1 : ℝ)))
+    (U.basis (leaf i) i ∘ w.window.point) w.window.domain
+  chi : ∀ i, w.frame.kind i = .ordinary → EqOn (w.frame.cutoff i) (U.cutoff (leaf i) i ∘ w.window.point) w.window.domain
+  modelDomain : MapsTo w.window.point w.window.domain (U.domain modelLeaf)
+  modelCompact : MapsTo w.window.point w.window.observations (U.compact modelLeaf)
+  oldEq : EqOn (w.frame.model w.window.C w.window.point) (U.oldModel modelLeaf ∘ w.window.point) w.window.domain
+  member : ∀ y ∈ w.window.observations, terminalShapeModel w.window w.frame y ∈ models
+
 private theorem LastWaveMaterialMenu.exists_conorm (U : LastWaveMaterialMenu I n (criticalDim n) q) :
     ∃ α : ℝ, 0 < α ∧ ∀ i x, x ∈ U.compact i → ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v (U.model i x)‖ := by
   classical
@@ -540,6 +574,28 @@ def LastWaveMaterialMenu.conorm (U : LastWaveMaterialMenu I n (criticalDim n) q)
 
 theorem LastWaveMaterialMenu.conorm_pos (U : LastWaveMaterialMenu I n (criticalDim n) q) : 0 < U.conorm :=
   U.exists_conorm.choose_spec.1
+
+private theorem lastWave_model_sheet_jet {O Z U K : Set X} (openO : IsOpen O) (inDomain : Z ⊆ O)
+    (c : X) (s : Scale) (unit : (s : ℝ) ≤ 1) {sheet field : X → Model}
+    (inside : MapsTo (fun y ↦ c+(s:ℝ) • y) O U) (samples : MapsTo (fun y ↦ c+(s:ℝ) • y) Z K)
+    (regular : ContDiffOn ℝ ∞ sheet U)
+    (same : EqOn field (fun y ↦ sheet (c+(s:ℝ) • y)) O)
+    {J : ℕ} {price : ℝ} (pos : 0 ≤ price)
+    (paid : ∀ j ≤ J, ∀ x ∈ K, ‖iteratedFDeriv ℝ j sheet x‖ ≤ price) :
+    JetBudget J nativeScale O Z field price := by
+  have affine : ContDiff ℝ ∞ (fun y : X ↦ c+(s:ℝ) • y) :=
+    contDiff_const.add (contDiff_id.const_smul (s:ℝ))
+  have smooth : ContDiffOn ℝ ∞ field O := (regular.comp affine.contDiffOn inside).congr same
+  refine ⟨smooth.of_le (by simp),pos,?_⟩
+  intro j hj x hx
+  rw [((same.eventuallyEq_of_mem (openO.mem_nhds (inDomain hx))).iteratedFDeriv ℝ j).eq_of_nhds]
+  have scale := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling sheet c
+    (inv_ne_zero s.property.ne') j x
+  simp only [inv_inv] at scale
+  rw [scale,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg s.property.le _)]
+  simp only [nativeScale,one_pow,one_mul]
+  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ s.property.le unit)).trans
+    (paid j hj _ (samples hx))
 
 theorem exists_lastWave_material_prices (U : LastWaveMaterialMenu I n (criticalDim n) q)
     (J : ℕ) (shapeHist : ShapePrices) :
@@ -564,24 +620,54 @@ theorem exists_lastWave_material_prices (U : LastWaveMaterialMenu I n (criticalD
   have v := w.shape.valid
   have observed := materials w.window.domain w.window.observations v.openDomain v.observed w.frame raw.leaf
     w.window.center w.window.scale v.scale_le (fun i x hx ↦ raw.domain i hx) (fun i x hx ↦ raw.compact i hx) raw.col raw.chi
-  have smoothPoint : ContDiff ℝ ∞ w.window.point := contDiff_const.add (contDiff_id.const_smul (w.window.scale : ℝ))
-  have smooth := ((U.smoothModel raw.modelLeaf).comp smoothPoint.contDiffOn raw.modelDomain).congr raw.modelEq
-  refine ⟨ops _ _ _ _ _ w.shape small observed,⟨smooth.of_le (by simp),hSm,?_⟩,?_⟩
-  · intro j hj x hx
-    have germ := raw.modelEq.eventuallyEq_of_mem (v.openDomain.mem_nhds (v.observed hx))
-    rw [(germ.iteratedFDeriv ℝ j).eq_of_nhds]
-    have scale := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling (U.model raw.modelLeaf)
-      w.window.center (inv_ne_zero w.window.scale.property.ne') j x
-    simp only [inv_inv] at scale
-    change (nativeScale : ℝ)^j*‖iteratedFDeriv ℝ j
-      (fun y ↦ U.model raw.modelLeaf (w.window.center+(w.window.scale : ℝ) • y)) x‖ ≤ _
-    rw [scale,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg w.window.scale.property.le _)]
-    simp only [nativeScale,one_pow,one_mul]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ w.window.scale.property.le v.scale_le)).trans
-      (by simpa only [Nat.add_zero] using modelJet raw.modelLeaf j hj _ (raw.modelCompact hx))
-  · intro y hy
-    rw [raw.modelEq (v.observed hy)]
-    exact U.exists_conorm.choose_spec.2 raw.modelLeaf _ (raw.modelCompact hy)
+  have table := lastWave_model_sheet_jet (J := J) (sheet := U.model raw.modelLeaf)
+    (field := terminalShapeModel w.window w.frame) v.openDomain v.observed w.window.center w.window.scale v.scale_le
+    raw.modelDomain raw.modelCompact (U.smoothModel raw.modelLeaf) raw.modelEq hSm
+    (fun j hj y hy ↦ by simpa only [Nat.add_zero] using modelJet raw.modelLeaf j hj y hy)
+  refine ⟨ops _ _ _ _ _ w.shape small observed,table,?_⟩
+  intro y hy
+  rw [raw.modelEq (v.observed hy)]
+  exact U.exists_conorm.choose_spec.2 raw.modelLeaf _ (raw.modelCompact hy)
+
+/-- The old model sheet and the actual packet buy the complete model jet table. -/
+theorem exists_lastWave_oldMaterial_prices (U : LastWaveOldMaterialSheets I n (criticalDim n) q)
+    (models : Set Model) {α : ℝ}
+    (floor : ∀ H ∈ models, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v H‖)
+    (J : ℕ) (shapeHist : ShapePrices) :
+    ∃ μCap F₀ E₀ Vr Sm : ℝ, 0 < μCap ∧ 0 ≤ F₀ ∧ 0 ≤ E₀ ∧ 0 ≤ Vr ∧ 0 ≤ Sm ∧
+    ∀ {m : ℕ} {C a A₀ e₀ rOld : ℝ} {F : ℕ → M → Y} {D : ℕ → Debit} {sl : ℕ → ℝ}
+      {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale}
+      (w : AppliedLastWaveform (W := «W») (Donor := Donor) (Copy := Copy) T data S₀ hist shapeHist J q m C a A₀ e₀ rOld F D sl e c z s),
+      w.window.μ ≤ μCap → AppliedLastOldMaterialGerms U models w →
+      TerminalFrameStrengthBudget w.window w.frame J F₀ E₀ Vr ∧
+      JetBudget J nativeScale w.window.domain w.window.observations (terminalShapeModel w.window w.frame) Sm ∧
+      ∀ y ∈ w.window.observations, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel w.window w.frame y)‖ := by
+  classical
+  obtain ⟨b₀,c₀,materials⟩ := exists_compact_oldOperatorMaterials J U.domain U.compact U.openDomain U.compactSet
+    U.inside U.basis U.cutoff U.smoothBasis U.smoothCutoff
+  obtain ⟨cap,F₀,E₀,Vr,hcap,hF,hE,hV,ops⟩ := exists_terminal_frame_strength_budget (n := n) (k := criticalDim n)
+    (Reg := Reg) (Id := Label data) (Donor := Donor) (Copy := Copy) (d := criticalDim n)
+    J shapeHist (fun _ : Fin q ↦ b₀) (fun _ ↦ c₀)
+  obtain ⟨Sold,hOld,modelJet⟩ := exists_compact_coefficient_jet_price U.compact U.compactSet U.oldModel
+    (fun i y hy ↦ (U.smoothOldModel i).contDiffAt ((U.openDomain i).mem_nhds (U.inside i hy))) 0 J
+  obtain ⟨packetFee,nonneg,complete⟩ := exists_terminal_packet_model_jet_price (Reg := Reg)
+    (Donor := Donor) (Copy := Copy) (d := criticalDim n) (p := criticalDim n) (q := q)
+    J (materialPhase T data) S₀.compact S₀.openSet S₀.isCompact S₀.isOpen S₀.included S₀.phases shapeHist
+  refine ⟨cap,F₀,E₀,Vr,Sold+packetFee,hcap,hF,hE,hV,add_nonneg hOld nonneg,?_⟩
+  intro m C a A₀ e₀ rOld F D sl e c z s w small raw
+  have v := w.shape.valid
+  have observed := materials w.window.domain w.window.observations v.openDomain v.observed w.frame raw.leaf
+    w.window.center w.window.scale v.scale_le (fun i x hx ↦ raw.domain i hx) (fun i x hx ↦ raw.compact i hx) raw.col raw.chi
+  have old := lastWave_model_sheet_jet (J := J) (sheet := U.oldModel raw.modelLeaf)
+    (field := w.frame.model w.window.C w.window.point) v.openDomain v.observed w.window.center w.window.scale v.scale_le
+    raw.modelDomain raw.modelCompact (U.smoothOldModel raw.modelLeaf) raw.oldEq hOld
+    (fun j hj y hy ↦ by simpa only [Nat.add_zero] using modelJet raw.modelLeaf j hj y hy)
+  have phase : w.window.main.phase = materialPhase T data := by
+    rw [w.geometry.actual]
+    funext i x
+    cases i <;> rfl
+  exact ⟨ops _ _ _ _ _ w.shape small observed,complete S₀.initial w.window w.frame w.shape phase Sold old,
+    fun y hy ↦ floor _ (raw.member y hy)⟩
 
 /-- The first state of this particular installed source has zero displacement.
 Its original metric already satisfies the half-relative bound needed by the
@@ -824,6 +910,145 @@ history. All row and inverse prices are chosen before its common amplitude and
 last chart. Numerical bounds on the material apply on the translated patch
 covered by that receipt. The inherited error, slope and terminal width ratio
 are retained in the output. -/
+private theorem exists_uniformLastWave_sourceRowGeometry_of_prices (A : BufferedScalarAtlas ι n M) (g : Mt)
+    (J N grade m : ℕ) (hN : 1 ≤ N) (hNJ : N ≤ J)
+    (L γ : ℝ) (hγ : 0 < γ) (history : Labels → HistoryPrices) (sh : Labels → ShapePrices)
+    (bg : Labels → TerminalBackground Ord X) (rFinal : ℝ) (l : Labels)
+    (α : ℝ) (hα : 0 < α)
+    (material : ∀ {m₁ : ℕ} {C a A₀ e₀ rOld : ℝ} {F : ℕ → M → Y} {D : ℕ → Debit} {sl : ℕ → ℝ}
+      {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale}
+      (w : AppliedLastWaveform (W := «W») (Donor := Donor) (Copy := Copy) (T₁ l)
+        ((bg l).install (base l) rFinal) (terminalMaterialWithBackground (mat l) (bg l) rFinal)
+        (history l) (sh l) J q m₁ C a A₀ e₀ rOld F D sl e c z s), Sort uMat)
+    (pricing : ∃ μCap F₀ E₀ Vr Sm : ℝ, 0 < μCap ∧ 0 ≤ F₀ ∧ 0 ≤ E₀ ∧ 0 ≤ Vr ∧ 0 ≤ Sm ∧
+      ∀ {m₁ : ℕ} {C a A₀ e₀ rOld : ℝ} {F : ℕ → M → Y} {D : ℕ → Debit} {sl : ℕ → ℝ}
+      {e : OpenPartialHomeomorph M X} {c z : X} {s : Scale}
+      (w : AppliedLastWaveform (W := «W») (Donor := Donor) (Copy := Copy) (T₁ l)
+        ((bg l).install (base l) rFinal) (terminalMaterialWithBackground (mat l) (bg l) rFinal)
+        (history l) (sh l) J q m₁ C a A₀ e₀ rOld F D sl e c z s),
+      w.window.μ ≤ μCap → material w →
+      TerminalFrameStrengthBudget w.window w.frame J F₀ E₀ Vr ∧
+      JetBudget J nativeScale w.window.domain w.window.observations (terminalShapeModel w.window w.frame) Sm ∧
+      ∀ y ∈ w.window.observations, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel w.window w.frame y)‖) :
+    ∃ μCap radius R₀ F₀ E₀ Czero : ℝ, 0 < μCap ∧ 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ F₀ ∧ 0 ≤ E₀ ∧ 0 ≤ Czero ∧
+    ∀ (B : ℕ → TransferBlock) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (hi : ∀ r, 0 < initial r)
+      (returns : ℕ → ℕ) (aux : Mt) (R : Y →L[ℝ] E d) (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ)
+      (fee : Labels → ℝ≥0) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+      (F P : ℕ → M → Y) (D : ℕ → Debit) (sl : ℕ → ℝ),
+      UniformInstalledWaveform (W := «W») (T := T₁) (base := base) (S := mat) (Donor := Donor) (Copy := Copy)
+        A B initial ρ hρ hi g aux R cb db J q m C δ shapeTol gainPrice gainTol history sh bg rFinal a err oldWidth fee
+        c s hs F P D sl →
+      QuarticSourceEntrance A B initial ρ hρ hi returns g (F (m+1)) (a*rFinal) L γ c s hs →
+      shapeTol ≤ α/2 → a*rFinal ≤ μCap →
+      let orders := fun r ↦ quarticFeedbackOrder (B (r+1)).grade (returns r)
+      let h₀ := physicalInitialAmplitude A B initial ρ hρ
+      ∃ cap : ℕ → ℝ, cap 0 = h₀ ∧ (∀ r, 0 < cap r) ∧
+      ∀ (i : ι) (z : X) (w : AppliedLastWaveform (W := «W») (Donor := Donor) (Copy := Copy) (T₁ l)
+        ((bg l).install (base l) rFinal) (terminalMaterialWithBackground (mat l) (bg l) rFinal)
+        (history l) (sh l) J q m C a (fee l) err oldWidth F D sl (A.chart i) (c i) z s),
+      material w → ∀ τ : ℝ, (s : ℝ) = τ*oldWidth →
+      w.window.eOld ≤ min err δ ∧ (w.shape.previousWidth : ℝ) = oldWidth ∧ w.window.t = τ ∧
+      sl m = a*rFinal ∧ w.window.scale = s ∧
+      ∀ (r : ℕ) (p : State), (B r).grade = grade → N = orders r → p.amplitude ≤ cap r →
+      PhysicalIterationStandard A c s hs B g (F (m+1)) ((s : ℝ)*(a*rFinal)) r p → ‖p.low A c s‖ ≤ min ρ radius →
+      let b := p.width*p.amplitude^(B r).ε
+      2*b ≤ A.radius → ∀ (ell : Scale) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
+      ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω → Ω ⊆ A.observationSet c s i →
+      let shift := fun x ↦ lastWaveOffset w.window.center (c i) s+x
+      MapsTo shift Ω w.window.observations →
+      let oldFrame := terminalCarrierFrame w.window w.frame ∘ shift
+      let strength := terminalHeldStrength w.frame w.window.C ∘ shift
+      let Fbar := physicalSourceComparison A s (B r) g (F (m+1)) (a*rFinal) p
+      let G := nativeReferenceMap A c s Fbar i
+      let frame := carrierTransportedFrame (nativeReferenceMap A c s (F (m+1)) i) G oldFrame
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X), PhysicalShapeRowSource (a*rFinal) (α/4) G frame strength Ω ∧
+          PhysicalSourceRowGeometry j (a*rFinal) G frame strength
+          Ω Z ell Δ N (γ^2) (max L 1) R₀ (physicalShapeRieszPrice j/(α/4)) F₀ E₀ ∧
+          (∀ t : Fin q, ∀ x ∈ Ω, ‖normalizedNormalShapeRow (a*rFinal) G
+            (physicalShapeColumns frame strength t) x‖ ≤ Czero) ∧
+          (∀ x ∈ Ω, ∀ v : Q, (α/4)*‖v‖ ≤
+            ‖normalRowSynthesis (a*rFinal) G (physicalShapeColumns frame strength) x v‖) := by
+  classical
+  obtain ⟨μCap,Fp,Ep,Vr,Sm,hcap,hF,hE,_,_,materials⟩ := pricing
+  obtain ⟨rMap,R₀,Rframe,Czero,hrMap,hrMap1,hR,hFrame,hCzero,buy⟩ :=
+    exists_physicalSourceRow_prices_with_values (q := q)
+      A grade N L γ 1 Fp Ep Vr (α/2+Sm) hγ hF hE
+  obtain ⟨rSh,hrSh,_,safe⟩ := exists_physical_comparison_row_floor A g q (max 1 Vr)
+    (α/2) (half_pos hα)
+  refine ⟨μCap,min rMap rSh,R₀,Rframe,Ep,Czero,hcap,lt_min hrMap hrSh,
+    (min_le_left ..).trans hrMap1,hR,hFrame,hE,hCzero,?_⟩
+  intro B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P D sl
+    run entrance half small orders h₀
+  let Fstar := F (m+1)
+  obtain ⟨ellF,smoothF⟩ := entrance.reference_regular
+  obtain ⟨analytics,prices,_,threshold,_,_,sourceClass,table⟩ := entrance
+  have lowRef := run.2.2.1
+  obtain ⟨hcap,zero,positive,hessian⟩ := exists_physicalSourceRow_reference_caps A c s B orders Fstar
+    smoothF (1/2) lowRef h₀ (physicalInitialAmplitude_spec A B initial ρ hρ hi).1 table
+  let cap := fun r ↦ min (hcap r) (physicalUniformThreshold A B analytics ρ hρ r)
+  refine ⟨cap,by simp only [cap,zero,threshold,min_self],fun r ↦ lt_min (positive r)
+    (physicalUniformThreshold_spec A B analytics ρ hρ (fun k ↦ (prices k).1) r).1,?_⟩
+  intro i z w raw τ elected
+  have same : w.window.μ = a*rFinal := w.geometry.amplitude
+  have hμ : 0 < a*rFinal := same ▸ w.shape.valid.μ_pos
+  have hμ1 : a*rFinal ≤ 1 := same ▸ w.shape.valid.μ_le
+  obtain ⟨oldError,_,read⟩ := run.2.2.2.2 l i z w
+  obtain ⟨ops,model,modelFloor⟩ := materials w (same.trans_le small) raw
+  refine ⟨le_min w.previousError oldError,w.previousWidth,w.width_ratio τ elected,w.applied.strength.trans same,w.finalWidth,?_⟩
+  intro r p hm nOrder bounded std paidLow b buffer ell Δ eb ed Ω Z hopen sample observed shift inside
+    oldFrame strength Fbar G frame S _ _ _ j
+  have large := sourceClass r p std (bounded.trans (min_le_right ..)) (paidLow.trans (min_le_left ..))
+  have source : PhysicalCorrectionOrderAt A c s B g Fstar (a*rFinal) L γ ρ r N p := nOrder.symm ▸ large
+  have low := paidLow.trans (min_le_right ..)
+  have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have hb1 : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
+    (Real.rpow_le_one p.positive.le p.small.le (B r).ε_pos.le)
+  let old := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) s
+  let nativeF := fun (H : M → Y) ↦ nativePosition (H ∘ ((A.chart i).symm : X → M)) (c i) s
+  let cols := physicalShapeColumns oldFrame strength
+  have baseRows := lastWave_row_materials w read hNJ hb.le hb1 Ω hopen inside ops model
+    (Hf := 1) (fun k hk x hx ↦ (hessian r p (bounded.trans (min_le_left ..)) i Ω observed k (hk.trans nOrder.le) x hx).trans (by norm_num))
+  have inputs : PhysicalReferenceRowMaterials b (a*rFinal) old oldFrame strength Ω N 1 Fp Ep Vr (α/2+Sm) := by
+    rw [← same]
+    exact {baseRows with columns := fun l k hk x hx ↦
+      ⟨(baseRows.columns l k hk x hx).1,((baseRows.columns l k hk x hx).2).trans (add_le_add_right half _)⟩}
+  let σ := (s : ℝ)*(a*rFinal)
+  let D₀ := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+  have guard := (safe c s hs _ hμ hμ1 Fstar p.position smoothF p.smooth ellF.relative
+    (low.trans (min_le_right ..)) (B r).grade b hb buffer D₀).2 i Ω hopen observed
+  have lowCols (l : Fin q) : ContDiffOn ℝ ∞ (cols l) Ω :=
+    inputs.frameSmooth.clm_apply (inputs.strengthSmooth.clm_apply contDiffOn_const)
+  have floor := guard (fun x hx ↦ ⟨((lowRef i x (observed hx)).1.trans (by linarith [le_max_left (1:ℝ) Vr])),
+    ((lowRef i x (observed hx)).2.trans (by linarith [le_max_left (1:ℝ) Vr]))⟩) cols (fun l x hx ↦
+      ⟨((lowCols l).contDiffAt (hopen.mem_nhds hx)).differentiableAt (by simp),inputs.normal x hx _,
+        (show ‖cols l x‖ ≤ Vr by simpa only [Nat.zero_sub,pow_zero,one_mul,norm_iteratedFDeriv_zero]
+          using (inputs.columns l 0 (Nat.zero_le _) x hx).1).trans (le_max_right ..),
+        (show ‖fderiv ℝ (cols l) x‖ ≤ Vr by simpa only [Nat.sub_self,pow_zero,one_mul,norm_iteratedFDeriv_one]
+          using (inputs.columns l 1 hN x hx).1).trans (le_max_right ..)⟩)
+    (fun x hx ↦ by rw [← same]; exact lastWave_reference_floor w read half modelFloor x (inside hx))
+  let compared := comparisonNormalColumns (A.chart i) (c i) s (a*rFinal) Fstar Fbar cols
+  have transported : compared = physicalShapeColumns (carrierTransportedFrame (nativeF Fstar) (nativeF Fbar) oldFrame) strength :=
+    comparisonNormalColumns_eq_frame (A.chart i) (c i) s hμ.ne' Fstar Fbar oldFrame strength
+  have rows := carrier_native_rows_eq_global A c s Fstar Fbar i (a*rFinal) oldFrame strength
+  have shRow : PhysicalShapeRowSource (a*rFinal) (α/4) G frame strength Ω := by
+    refine ⟨by linarith only [hα],fun x hx ↦ nativeReferenceMap_smooth A c s Fbar
+      (physicalComparison_contMDiff A s (a*rFinal) (B r).grade b Fstar p.position smoothF p.smooth D₀)
+      i x (observed hx),?_⟩
+    intro x hx v
+    have actual : α/2/2*‖v‖ ≤ ‖normalRowSynthesis (a*rFinal) (nativeF Fbar) compared x v‖ :=
+      (floor x hx).1 v
+    rw [show α/2/2=α/4 by ring,transported] at actual
+    apply actual.trans_eq
+    apply congrArg norm
+    simp only [normalRowSynthesis_apply]
+    apply Finset.sum_congr rfl
+    intro t _
+    exact congrArg (fun H : X →L[ℝ] X →L[ℝ] ℝ ↦ v t • H) (congrFun (rows.2 t) x)
+  exact ⟨shRow,buy c s hs B g Fstar smoothF (a*rFinal) ρ hμ hμ1 r p hm source (low.trans (min_le_left ..))
+    buffer ell Δ eb ed i Ω Z hopen observed sample oldFrame strength inputs (α/4) shRow j⟩
+
+/-- Place the same physical row geometry from an identified full-model sheet. -/
 theorem exists_uniformLastWave_sourceRowGeometry_with_values (A : BufferedScalarAtlas ι n M) (g : Mt)
     (U : LastWaveMaterialMenu I n (criticalDim n) q) (J N grade m : ℕ) (hN : 1 ≤ N) (hNJ : N ≤ J)
     (L γ : ℝ) (hγ : 0 < γ) (history : Labels → HistoryPrices) (sh : Labels → ShapePrices)
@@ -867,87 +1092,69 @@ theorem exists_uniformLastWave_sourceRowGeometry_with_values (A : BufferedScalar
             (physicalShapeColumns frame strength t) x‖ ≤ Czero) ∧
           (∀ x ∈ Ω, ∀ v : Q, (U.conorm/4)*‖v‖ ≤
             ‖normalRowSynthesis (a*rFinal) G (physicalShapeColumns frame strength) x v‖) := by
-  classical
-  obtain ⟨μCap,Fp,Ep,Vr,Sm,hcap,hF,hE,_,_,materials⟩ :=
-    exists_lastWave_material_prices (T := T₁ l) (data := (bg l).install (base l) rFinal)
+  exact exists_uniformLastWave_sourceRowGeometry_of_prices (W := «W») (Donor := Donor) (Copy := Copy) (d := d)
+    T₁ base mat A g J N grade m hN hNJ L γ hγ history sh bg rFinal l U.conorm U.conorm_pos
+    (fun {m₁ C a A₀ e₀ rOld F D sl e c z s} w ↦ AppliedLastMaterialGerms U w)
+    (exists_lastWave_material_prices (T := T₁ l) (data := (bg l).install (base l) rFinal)
       (S₀ := terminalMaterialWithBackground (mat l) (bg l) rFinal) (hist := history l)
-      (Donor := Donor) (Copy := Copy) (M := M) U J (sh l)
-  obtain ⟨rMap,R₀,Rframe,Czero,hrMap,hrMap1,hR,hFrame,hCzero,buy⟩ :=
-    exists_physicalSourceRow_prices_with_values (q := q)
-      A grade N L γ 1 Fp Ep Vr (U.conorm/2+Sm) hγ hF hE
-  obtain ⟨rSh,hrSh,_,safe⟩ := exists_physical_comparison_row_floor A g q (max 1 Vr)
-    (U.conorm/2) (half_pos U.conorm_pos)
-  refine ⟨μCap,min rMap rSh,R₀,Rframe,Ep,Czero,hcap,lt_min hrMap hrSh,
-    (min_le_left ..).trans hrMap1,hR,hFrame,hE,hCzero,?_⟩
-  intro B initial ρ hρ hi returns aux R cb db C δ shapeTol gainPrice gainTol a err oldWidth fee c s hs F P D sl
-    run entrance half small orders h₀
-  let Fstar := F (m+1)
-  obtain ⟨ellF,smoothF⟩ := entrance.reference_regular
-  obtain ⟨analytics,prices,_,threshold,_,_,sourceClass,table⟩ := entrance
-  have lowRef := run.2.2.1
-  obtain ⟨hcap,zero,positive,hessian⟩ := exists_physicalSourceRow_reference_caps A c s B orders Fstar
-    smoothF (1/2) lowRef h₀ (physicalInitialAmplitude_spec A B initial ρ hρ hi).1 table
-  let cap := fun r ↦ min (hcap r) (physicalUniformThreshold A B analytics ρ hρ r)
-  refine ⟨cap,by simp only [cap,zero,threshold,min_self],fun r ↦ lt_min (positive r)
-    (physicalUniformThreshold_spec A B analytics ρ hρ (fun k ↦ (prices k).1) r).1,?_⟩
-  intro i z w raw τ elected
-  have same : w.window.μ = a*rFinal := w.geometry.amplitude
-  have hμ : 0 < a*rFinal := same ▸ w.shape.valid.μ_pos
-  have hμ1 : a*rFinal ≤ 1 := same ▸ w.shape.valid.μ_le
-  obtain ⟨oldError,_,read⟩ := run.2.2.2.2 l i z w
-  obtain ⟨ops,model,modelFloor⟩ := materials w (same.trans_le small) raw
-  refine ⟨le_min w.previousError oldError,w.previousWidth,w.width_ratio τ elected,w.applied.strength.trans same,w.finalWidth,?_⟩
-  intro r p hm nOrder bounded std paidLow b buffer ell Δ eb ed Ω Z hopen sample observed shift inside
-    oldFrame strength Fbar G frame S _ _ _ j
-  have large := sourceClass r p std (bounded.trans (min_le_right ..)) (paidLow.trans (min_le_left ..))
-  have source : PhysicalCorrectionOrderAt A c s B g Fstar (a*rFinal) L γ ρ r N p := nOrder.symm ▸ large
-  have low := paidLow.trans (min_le_right ..)
-  have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
-  have hb1 : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
-    (Real.rpow_le_one p.positive.le p.small.le (B r).ε_pos.le)
-  let old := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) s
-  let nativeF := fun (H : M → Y) ↦ nativePosition (H ∘ ((A.chart i).symm : X → M)) (c i) s
-  let cols := physicalShapeColumns oldFrame strength
-  have baseRows := lastWave_row_materials w read hNJ hb.le hb1 Ω hopen inside ops model
-    (Hf := 1) (fun k hk x hx ↦ (hessian r p (bounded.trans (min_le_left ..)) i Ω observed k (hk.trans nOrder.le) x hx).trans (by norm_num))
-  have inputs : PhysicalReferenceRowMaterials b (a*rFinal) old oldFrame strength Ω N 1 Fp Ep Vr (U.conorm/2+Sm) := by
-    rw [← same]
-    exact {baseRows with columns := fun l k hk x hx ↦
-      ⟨(baseRows.columns l k hk x hx).1,((baseRows.columns l k hk x hx).2).trans (add_le_add_right half _)⟩}
-  let σ := (s : ℝ)*(a*rFinal)
-  let D₀ := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
-  have guard := (safe c s hs _ hμ hμ1 Fstar p.position smoothF p.smooth ellF.relative
-    (low.trans (min_le_right ..)) (B r).grade b hb buffer D₀).2 i Ω hopen observed
-  have lowCols (l : Fin q) : ContDiffOn ℝ ∞ (cols l) Ω :=
-    inputs.frameSmooth.clm_apply (inputs.strengthSmooth.clm_apply contDiffOn_const)
-  have floor := guard (fun x hx ↦ ⟨((lowRef i x (observed hx)).1.trans (by linarith [le_max_left (1:ℝ) Vr])),
-    ((lowRef i x (observed hx)).2.trans (by linarith [le_max_left (1:ℝ) Vr]))⟩) cols (fun l x hx ↦
-      ⟨((lowCols l).contDiffAt (hopen.mem_nhds hx)).differentiableAt (by simp),inputs.normal x hx _,
-        (show ‖cols l x‖ ≤ Vr by simpa only [Nat.zero_sub,pow_zero,one_mul,norm_iteratedFDeriv_zero]
-          using (inputs.columns l 0 (Nat.zero_le _) x hx).1).trans (le_max_right ..),
-        (show ‖fderiv ℝ (cols l) x‖ ≤ Vr by simpa only [Nat.sub_self,pow_zero,one_mul,norm_iteratedFDeriv_one]
-          using (inputs.columns l 1 hN x hx).1).trans (le_max_right ..)⟩)
-    (fun x hx ↦ by rw [← same]; exact lastWave_reference_floor w read half modelFloor x (inside hx))
-  let compared := comparisonNormalColumns (A.chart i) (c i) s (a*rFinal) Fstar Fbar cols
-  have transported : compared = physicalShapeColumns (carrierTransportedFrame (nativeF Fstar) (nativeF Fbar) oldFrame) strength :=
-    comparisonNormalColumns_eq_frame (A.chart i) (c i) s hμ.ne' Fstar Fbar oldFrame strength
-  have rows := carrier_native_rows_eq_global A c s Fstar Fbar i (a*rFinal) oldFrame strength
-  have shRow : PhysicalShapeRowSource (a*rFinal) (U.conorm/4) G frame strength Ω := by
-    refine ⟨by linarith only [U.conorm_pos],fun x hx ↦ nativeReferenceMap_smooth A c s Fbar
-      (physicalComparison_contMDiff A s (a*rFinal) (B r).grade b Fstar p.position smoothF p.smooth D₀)
-      i x (observed hx),?_⟩
-    intro x hx v
-    have actual : U.conorm/2/2*‖v‖ ≤ ‖normalRowSynthesis (a*rFinal) (nativeF Fbar) compared x v‖ :=
-      (floor x hx).1 v
-    rw [show U.conorm/2/2=U.conorm/4 by ring,transported] at actual
-    apply actual.trans_eq
-    apply congrArg norm
-    simp only [normalRowSynthesis_apply]
-    apply Finset.sum_congr rfl
-    intro t _
-    exact congrArg (fun H : X →L[ℝ] X →L[ℝ] ℝ ↦ v t • H) (congrFun (rows.2 t) x)
-  exact ⟨shRow,buy c s hs B g Fstar smoothF (a*rFinal) ρ hμ hμ1 r p hm source (low.trans (min_le_left ..))
-    buffer ell Δ eb ed i Ω Z hopen observed sample oldFrame strength inputs (U.conorm/4) shRow j⟩
+      (Donor := Donor) (Copy := Copy) (M := M) U J (sh l))
+
+/-- Buy the row geometry on the translated native chart from old material
+sheets and the compact spanning set of actual full-model values. -/
+theorem exists_uniformLastWave_sourceRowGeometry_of_old_model_sheets (A : BufferedScalarAtlas ι n M) (g : Mt)
+    (U : LastWaveOldMaterialSheets I n (criticalDim n) q) (models : Set Model)
+    (compact : IsCompact models)
+    (span : ∀ H ∈ models, Submodule.span ℝ (Set.range (fun ab : X×X ↦ H ab.1 ab.2)) = ⊤)
+    (J N grade m : ℕ) (hN : 1 ≤ N) (hNJ : N ≤ J)
+    (L γ : ℝ) (hγ : 0 < γ) (history : Labels → HistoryPrices) (sh : Labels → ShapePrices)
+    (bg : Labels → TerminalBackground Ord X) (rFinal : ℝ) (l : Labels) :
+    ∃ α > (0:ℝ), ∃ μCap radius R₀ F₀ E₀ Czero : ℝ, 0 < μCap ∧ 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ F₀ ∧ 0 ≤ E₀ ∧ 0 ≤ Czero ∧
+    ∀ (B : ℕ → TransferBlock) (initial : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (hi : ∀ r, 0 < initial r)
+      (returns : ℕ → ℕ) (aux : Mt) (R : Y →L[ℝ] E d) (cb db C δ shapeTol gainPrice gainTol a err oldWidth : ℝ)
+      (fee : Labels → ℝ≥0) (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1)
+      (F P : ℕ → M → Y) (D : ℕ → Debit) (sl : ℕ → ℝ),
+      UniformInstalledWaveform (W := «W») (T := T₁) (base := base) (S := mat) (Donor := Donor) (Copy := Copy)
+        A B initial ρ hρ hi g aux R cb db J q m C δ shapeTol gainPrice gainTol history sh bg rFinal a err oldWidth fee
+        c s hs F P D sl →
+      QuarticSourceEntrance A B initial ρ hρ hi returns g (F (m+1)) (a*rFinal) L γ c s hs →
+      shapeTol ≤ α/2 → a*rFinal ≤ μCap →
+      let orders := fun r ↦ quarticFeedbackOrder (B (r+1)).grade (returns r)
+      let h₀ := physicalInitialAmplitude A B initial ρ hρ
+      ∃ cap : ℕ → ℝ, cap 0 = h₀ ∧ (∀ r, 0 < cap r) ∧
+      ∀ (i : ι) (z : X) (w : AppliedLastWaveform (W := «W») (Donor := Donor) (Copy := Copy) (T₁ l)
+        ((bg l).install (base l) rFinal) (terminalMaterialWithBackground (mat l) (bg l) rFinal)
+        (history l) (sh l) J q m C a (fee l) err oldWidth F D sl (A.chart i) (c i) z s),
+      AppliedLastOldMaterialGerms U models w → ∀ τ : ℝ, (s : ℝ) = τ*oldWidth →
+      w.window.eOld ≤ min err δ ∧ (w.shape.previousWidth : ℝ) = oldWidth ∧ w.window.t = τ ∧
+      sl m = a*rFinal ∧ w.window.scale = s ∧
+      ∀ (r : ℕ) (p : State), (B r).grade = grade → N = orders r → p.amplitude ≤ cap r →
+      PhysicalIterationStandard A c s hs B g (F (m+1)) ((s : ℝ)*(a*rFinal)) r p → ‖p.low A c s‖ ≤ min ρ radius →
+      let b := p.width*p.amplitude^(B r).ε
+      2*b ≤ A.radius → ∀ (ell : Scale) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
+      ∀ Ω Z : Set X, IsOpen Ω → Z ⊆ Ω → Ω ⊆ A.observationSet c s i →
+      let shift := fun x ↦ lastWaveOffset w.window.center (c i) s+x
+      MapsTo shift Ω w.window.observations →
+      let oldFrame := terminalCarrierFrame w.window w.frame ∘ shift
+      let strength := terminalHeldStrength w.frame w.window.C ∘ shift
+      let Fbar := physicalSourceComparison A s (B r) g (F (m+1)) (a*rFinal) p
+      let G := nativeReferenceMap A c s Fbar i
+      let frame := carrierTransportedFrame (nativeReferenceMap A c s (F (m+1)) i) G oldFrame
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X), PhysicalShapeRowSource (a*rFinal) (α/4) G frame strength Ω ∧
+          PhysicalSourceRowGeometry j (a*rFinal) G frame strength
+          Ω Z ell Δ N (γ^2) (max L 1) R₀ (physicalShapeRieszPrice j/(α/4)) F₀ E₀ ∧
+          (∀ t : Fin q, ∀ x ∈ Ω, ‖normalizedNormalShapeRow (a*rFinal) G
+            (physicalShapeColumns frame strength t) x‖ ≤ Czero) ∧
+          (∀ x ∈ Ω, ∀ v : Q, (α/4)*‖v‖ ≤
+            ‖normalRowSynthesis (a*rFinal) G (physicalShapeColumns frame strength) x v‖) := by
+  obtain ⟨α,hα,floor⟩ := exists_shape_model_family_floor models compact span
+  refine ⟨α,hα,?_⟩
+  exact exists_uniformLastWave_sourceRowGeometry_of_prices (W := «W») (Donor := Donor) (Copy := Copy) (d := d)
+    T₁ base mat A g J N grade m hN hNJ L γ hγ history sh bg rFinal l α hα
+    (fun {m₁ C a A₀ e₀ rOld F D sl e c z s} w ↦ AppliedLastOldMaterialGerms U models w)
+    (exists_lastWave_oldMaterial_prices (T := T₁ l) (data := (bg l).install (base l) rFinal)
+      (S₀ := terminalMaterialWithBackground (mat l) (bg l) rFinal) (hist := history l)
+      (Donor := Donor) (Copy := Copy) (M := M) U models floor J (sh l))
 
 /-- Retain the shape floor and geometry from the same translated material purchase. -/
 theorem exists_uniformLastWave_sourceRowGeometry_with_shape (A : BufferedScalarAtlas ι n M) (g : Mt)
@@ -1062,6 +1269,8 @@ theorem exists_uniformLastWave_sourceRowGeometry (A : BufferedScalarAtlas ι n M
   intro r p hm hN capAt std low b buffer ell Δ eb ed Ω Z op sub observed shift inside oldFrame strength Fbar G frame S _ _ _ j
   exact (next r p hm hN capAt std low buffer ell Δ eb ed Ω Z op sub observed inside j).2
 
+#print axioms exists_lastWave_oldMaterial_prices
+#print axioms exists_uniformLastWave_sourceRowGeometry_of_old_model_sheets
 #print axioms exists_uniformLastWave_sourceRowGeometry_with_values
 #print axioms exists_uniformLastWave_sourceRowGeometry_with_shape
 
