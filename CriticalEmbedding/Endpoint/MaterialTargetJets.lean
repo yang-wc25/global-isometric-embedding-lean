@@ -5790,7 +5790,6 @@ the center collar use the actual power law of this family. -/
 theorem SpatialGaussianFamily.exists_power_placed_history_center_mean_jet
     (T : SymmetricTensorSection (I := 𝓘(ℝ,X)) (M := M)) (scalar : ℝ) (degree : ℕ)
     (reg : ContDiffOn ℝ ∞ (chartTensorField (site.chart i) T.val) D.domain)
-    (chart : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M)
     (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,E (criticalDim n)) ∞ F) (slope : σ ≠ 0)
     (cut : X → ℝ) (hc : ContDiffOn ℝ ∞ cut D.domain)
     (outside : ∀ x ∈ D.domain, x ∉ D.support → cut x = 0)
@@ -5819,6 +5818,8 @@ theorem SpatialGaussianFamily.exists_power_placed_history_center_mean_jet
               quarticPacketComponent (site.chart i) u v (linearStrain (I := 𝓘(ℝ,X)) σ F (V d).field) y -
               mean d y u v) z j δ ((δ^j * (C*d^(degree+1)))*(‖u‖*‖v‖))) := by
   classical
+  have chart : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
   intro tab stages coeff packet L weight family ν mean
   choose V support reading using fun d : ℝ ↦
     (G.exists_placed_history_normal_reading pol T scalar degree reg chart cut hc outside coeff d).2
