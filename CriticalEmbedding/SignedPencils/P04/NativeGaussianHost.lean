@@ -69,6 +69,14 @@ variable {V S N K A M ι ι' : Type*}
     [TopologicalSpace M] [ChartedSpace V M] [IsManifold 𝓘(ℝ,V) ∞ M]
     [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 
+private abbrev nativeChartCometric
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (m₀ m : M) : QuadraticForm ℝ (StrongDual ℝ V) :=
+  let Fib : M → Type _ := TangentSpace 𝓘(ℝ,V)
+  let form : V →L[ℝ] StrongDual ℝ V := ContinuousLinearMap.inCoordinates V Fib
+    (StrongDual ℝ V) (fun y : M => StrongDual ℝ (Fib y)) m₀ m m₀ m (g.inner m)
+  LinearMap.BilinMap.toQuadraticMap (dualMetricInCoordinates form).toLinearMap₁₂
+
 /-- At a high physical point satisfying the two cubic tests, the original
 smooth raw family and its material jet produce a single native host.
 The physical Gaussian uses the unnormalized covector inside the same
@@ -97,11 +105,8 @@ theorem exists_native_gaussian_host_of_rank_and_readings {r : ℕ} (hr : 4 ≤ r
       9 ≤ ((phaseRowGram U F).map Complex.re).rank ∧ ∃ a : ι' → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms U F i a))
     (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
     (base : A → M) (hbase : ContMDiffOn 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base O) :
-    let κ := fun p (v : P) => finrank ℝ (mixedStressPencil j (C p) (chart (1,v))).ker
-    let Fib := (TangentSpace 𝓘(ℝ,V) : M → Type _)
-    let G := fun p => LinearMap.BilinMap.toQuadraticMap (dualMetricInCoordinates
-      (ContinuousLinearMap.inCoordinates V Fib (StrongDual ℝ V) (fun y => StrongDual ℝ (Fib y))
-        (base p₀) (base p) (base p₀) (base p) (g.inner (base p)))).toLinearMap₁₂
+    let κ := fun (p : A) (v : P) => finrank ℝ (mixedStressPencil j (C p) (chart (1,v))).ker
+    let G := fun p : A => nativeChartCometric g (base p₀) (base p)
     ∃ d : ℕ,
       let Z₀ := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
       ∃ H : OpenPartialHomeomorph Z₀ {v : P // κ p₀ v = 2}, ∃ Ψ : P → Z₀, ∃ z₀ : Z₀,
@@ -109,8 +114,8 @@ theorem exists_native_gaussian_host_of_rank_and_readings {r : ℕ} (hr : 4 ≤ r
       ∃ τ : A → ℝ, ∃ θ : A → P, ∃ q : ℚ, ∃ k : ℝ, ∃ b : A → Fin 2 → StrongDual ℝ V,
       ∃ Q : A → Fin 2 → S, ∃ root : A → ℂ, ∃ Hess : A → Matrix ι ι ℂ,
         let loc := Ψ ∘ θ
-        let ξ := fun p z => chart (1,ψ (p,z))
-        let ν := fun p z => (Real.sqrt (G p (ξ p z)))⁻¹ • ξ p z
+        let ξ := fun (p : A) (z : Z₀) => chart (1,ψ (p,z))
+        let ν := fun (p : A) (z : Z₀) => (Real.sqrt (G p (ξ p z)))⁻¹ • ξ p z
         finrank ℝ Z₀ + 5 = finrank ℝ V ∧ z₀ ∈ H.source ∧ (H z₀).val = θ p₀ ∧
         IsOpen U ∧ p₀ ∈ U ∧ IsOpen W ∧ z₀ ∈ W ∧ W ⊆ H.source ∧ IsOpen X ∧ θ p₀ ∈ X ∧
         0 < δ ∧ IsCompact (Metric.closedBall z₀ δ) ∧ Metric.closedBall z₀ δ ⊆ W ∧
@@ -126,7 +131,7 @@ theorem exists_native_gaussian_host_of_rank_and_readings {r : ℕ} (hr : 4 ≤ r
           ContDiffAt ℝ ∞ τ p ∧ ContDiffAt ℝ ∞ θ p ∧ ContDiffAt ℝ ∞ loc p ∧
           (fderiv ℝ Ψ (θ p)).comp (fderiv ℝ (fun z => ψ (p,z)) (loc p)) = ContinuousLinearMap.id ℝ Z₀ ∧
           ActualGaussianSpectralMark j metric e (C p,dC p) (ξ p (loc p)) q k (b p) (Q p) (root p) (Hess p) := by
-  intro κ Fib G
+  intro κ G
   let u := chart (1,0)
   let D := affineAngularSlice chart slice
   have hfull : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j (C p₀) u)).comp (mixedStressRieszPencil j (C p₀))) := by
