@@ -29,44 +29,85 @@ theorem singularValues_adjoint_of_finrank_eq (T : E →ₗ[ℝ] F)
 
 #print axioms singularValues_adjoint_of_finrank_eq
 
-/-- A lower bound on the positive singular values gives a controlled section on the actual
-range. Its extension to the whole target first takes the orthogonal projection onto that range. -/
-theorem exists_bounded_range_section_of_singularValue_floor (A : E →ₗ[ℝ] F) {γ : ℝ}
-    (hγ : 0 < γ) (hfloor : ∀ i < finrank ℝ A.range, γ ≤ A.singularValues i) :
-    ∃ T : F →L[ℝ] E, (∀ f, A (T f) = A.range.starProjection f) ∧ ‖T‖ ≤ γ⁻¹ := by
-  classical
-  by_cases hz : finrank ℝ A.range = 0
-  · have hbot : A.range = ⊥ := Submodule.finrank_eq_zero.mp hz
-    exact ⟨0, fun f => by simp [hbot], by simpa using (inv_nonneg.mpr hγ.le)⟩
-  have hr : 0 < finrank ℝ A.range := Nat.pos_of_ne_zero hz
+private theorem exists_rangeRestrict_section (A : E →ₗ[ℝ] F) :
+    ∃ R : A.range →ₗ[ℝ] E, ∀ u, A.rangeRestrict (R u) = u := by
   obtain ⟨R, hR⟩ := A.rangeRestrict.exists_rightInverse_of_surjective
     (LinearMap.range_eq_top.mpr (fun y => by
       obtain ⟨x, hx⟩ := y.property
       exact ⟨x, Subtype.ext hx⟩))
-  let T : F →L[ℝ] E := A.kerᗮ.starProjection.comp
-    (R.toContinuousLinearMap.comp A.range.orthogonalProjectionOnto)
-  have hT (f : F) : A (T f) = A.range.starProjection f := by
-    let u := A.range.orthogonalProjectionOnto f
-    have hker : A (A.ker.starProjection (R u)) = 0 :=
-      LinearMap.mem_ker.mp (A.ker.starProjection_apply_mem (R u))
-    have hback : A.rangeRestrict (R u) = u := DFunLike.congr_fun hR u
-    change A (A.kerᗮ.starProjection (R u)) = _
-    rw [Submodule.starProjection_orthogonal_val, map_sub, hker, sub_zero]
-    exact congrArg Subtype.val hback
-  refine ⟨T, hT, T.opNorm_le_bound (inv_nonneg.mpr hγ.le) ?_⟩
+  exact ⟨R, fun u => DFunLike.congr_fun hR u⟩
+
+/-- The orthogonal range section of `A` lifts the range projection through `A` and
+takes the representative orthogonal to its kernel. -/
+noncomputable def orthogonalRangeSection (A : E →ₗ[ℝ] F) : F →L[ℝ] E :=
+  A.kerᗮ.starProjection.comp
+    ((exists_rangeRestrict_section A).choose.toContinuousLinearMap.comp
+      A.range.orthogonalProjectionOnto)
+
+theorem orthogonalRangeSection_mem_ker_orthogonal (A : E →ₗ[ℝ] F) (f : F) :
+    orthogonalRangeSection A f ∈ A.kerᗮ :=
+  A.kerᗮ.starProjection_apply_mem _
+
+theorem apply_orthogonalRangeSection (A : E →ₗ[ℝ] F) (f : F) :
+    A (orthogonalRangeSection A f) = A.range.starProjection f := by
+  let R := (exists_rangeRestrict_section A).choose
+  let u := A.range.orthogonalProjectionOnto f
+  have hker : A (A.ker.starProjection (R u)) = 0 :=
+    LinearMap.mem_ker.mp (A.ker.starProjection_apply_mem (R u))
+  have hback : A.rangeRestrict (R u) = u := (exists_rangeRestrict_section A).choose_spec u
+  change A (A.kerᗮ.starProjection (R u)) = _
+  rw [Submodule.starProjection_orthogonal_val, map_sub, hker, sub_zero]
+  exact congrArg Subtype.val hback
+
+theorem norm_orthogonalRangeSection_le_of_singularValue_floor (A : E →ₗ[ℝ] F) {γ : ℝ}
+    (hγ : 0 < γ) (hfloor : ∀ i < finrank ℝ A.range, γ ≤ A.singularValues i) :
+    ‖orthogonalRangeSection A‖ ≤ γ⁻¹ := by
+  apply (orthogonalRangeSection A).opNorm_le_bound (inv_nonneg.mpr hγ.le)
   intro f
-  have hmem : T f ∈ A.kerᗮ := A.kerᗮ.starProjection_apply_mem _
+  by_cases hz : finrank ℝ A.range = 0
+  · have hbot : A.range = ⊥ := Submodule.finrank_eq_zero.mp hz
+    have hu (u : A.range) : u = 0 := Subtype.ext (Submodule.mem_bot.mp (hbot.le u.property))
+    have hzero : orthogonalRangeSection A f = 0 := by
+      change A.kerᗮ.starProjection
+        ((exists_rangeRestrict_section A).choose (A.range.orthogonalProjectionOnto f)) = 0
+      rw [hu (A.range.orthogonalProjectionOnto f), map_zero, map_zero]
+    rw [hzero, norm_zero]
+    exact mul_nonneg (inv_nonneg.mpr hγ.le) (norm_nonneg f)
+  have hr : 0 < finrank ℝ A.range := Nat.pos_of_ne_zero hz
+  let T := orthogonalRangeSection A
   have hbound : γ * ‖T f‖ ≤ ‖f‖ := calc
     γ * ‖T f‖ ≤ A.singularValues (finrank ℝ A.range - 1) * ‖T f‖ :=
       mul_le_mul_of_nonneg_right (hfloor _ (by omega)) (norm_nonneg _)
-    _ ≤ ‖A (T f)‖ := singularValue_mul_norm_le_of_mem_ker_orthogonal A hr (T f) hmem
-    _ = ‖A.range.starProjection f‖ := by rw [hT]
+    _ ≤ ‖A (T f)‖ := singularValue_mul_norm_le_of_mem_ker_orthogonal A hr (T f)
+      (orthogonalRangeSection_mem_ker_orthogonal A f)
+    _ = ‖A.range.starProjection f‖ :=
+      congrArg (fun y : F => ‖y‖) (apply_orthogonalRangeSection A f)
     _ ≤ ‖f‖ := A.range.norm_starProjection_apply_le f
   calc
     ‖T f‖ ≤ ‖f‖ / γ := (le_div_iff₀ hγ).mpr (by simpa [mul_comm] using hbound)
     _ = γ⁻¹ * ‖f‖ := by rw [div_eq_mul_inv, mul_comm]
 
+/-- A lower bound on the positive singular values gives a controlled section on the actual
+range. Its extension to the whole target first takes the orthogonal projection onto that range. -/
+theorem exists_bounded_range_section_of_singularValue_floor (A : E →ₗ[ℝ] F) {γ : ℝ}
+    (hγ : 0 < γ) (hfloor : ∀ i < finrank ℝ A.range, γ ≤ A.singularValues i) :
+    ∃ T : F →L[ℝ] E, (∀ f, A (T f) = A.range.starProjection f) ∧ ‖T‖ ≤ γ⁻¹ :=
+  ⟨orthogonalRangeSection A, apply_orthogonalRangeSection A,
+    norm_orthogonalRangeSection_le_of_singularValue_floor A hγ hfloor⟩
+
 #print axioms exists_bounded_range_section_of_singularValue_floor
+
+/-- On a compact constant-rank family the orthogonal range sections admit a common price. -/
+theorem exists_uniform_orthogonalRangeSection_bound_of_constant_rank
+    {X : Type*} [TopologicalSpace X] {K : Set X} (hK : IsCompact K)
+    (A : X → E →L[ℝ] F) (hA : ContinuousOn A K) {r : ℕ}
+    (hrank : ∀ x ∈ K, finrank ℝ (A x).toLinearMap.range = r) :
+    ∃ price : ℝ, 0 < price ∧ ∀ x ∈ K, ‖orthogonalRangeSection (A x).toLinearMap‖ ≤ price := by
+  obtain ⟨γ, hγ, hfloor⟩ := exists_uniform_singularValue_floor_of_constant_rank hK A hA hrank
+  refine ⟨γ⁻¹, inv_pos.mpr hγ, ?_⟩
+  intro x hx
+  exact norm_orthogonalRangeSection_le_of_singularValue_floor (A x).toLinearMap hγ
+    (fun i hi => hfloor x hx i ((hrank x hx) ▸ hi))
 
 /-- Choose sections for a continuous family of constant rank on a compact set, with one
 operator-norm bound for the entire set. Each section solves in the range of its own operator. -/
@@ -76,16 +117,10 @@ theorem exists_uniform_range_section_of_constant_rank
     (hrank : ∀ x ∈ K, finrank ℝ (A x).toLinearMap.range = r) :
     ∃ price : ℝ, 0 < price ∧ ∃ T : X → F →L[ℝ] E, ∀ x ∈ K,
       (∀ f, A x (T x f) = (A x).toLinearMap.range.starProjection f) ∧ ‖T x‖ ≤ price := by
-  classical
-  obtain ⟨γ, hγ, hfloor⟩ := exists_uniform_singularValue_floor_of_constant_rank hK A hA hrank
-  have hsection (x : X) (hx : x ∈ K) : ∃ S : F →L[ℝ] E,
-      (∀ f, A x (S f) = (A x).toLinearMap.range.starProjection f) ∧ ‖S‖ ≤ γ⁻¹ :=
-    exists_bounded_range_section_of_singularValue_floor (A x).toLinearMap hγ
-      (fun i hi => hfloor x hx i ((hrank x hx) ▸ hi))
-  let T (x : X) : F →L[ℝ] E := if hx : x ∈ K then (hsection x hx).choose else 0
-  refine ⟨γ⁻¹, inv_pos.mpr hγ, T, ?_⟩
-  intro x hx
-  simpa only [T, dif_pos hx] using (hsection x hx).choose_spec
+  obtain ⟨price, hp, hbound⟩ := exists_uniform_orthogonalRangeSection_bound_of_constant_rank
+    hK A hA hrank
+  exact ⟨price, hp, fun x => orthogonalRangeSection (A x).toLinearMap, fun x hx =>
+    ⟨apply_orthogonalRangeSection (A x).toLinearMap, hbound x hx⟩⟩
 
 #print axioms exists_uniform_range_section_of_constant_rank
 
