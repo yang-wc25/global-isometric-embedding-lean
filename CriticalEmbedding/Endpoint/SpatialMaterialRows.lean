@@ -1418,7 +1418,8 @@ theorem exists_buffered_physical_width_taylor (centers : Set X) (compact : IsCom
       have nv : ‖v‖ ≤ 1 := by simp [v,Prod.norm_def]
       apply ((iteratedFDeriv ℝ (q+1) F ((θ.val,(s,x)),y)).le_opNorm (fun _ ↦ v)).trans
       apply (mul_le_of_le_one_right (norm_nonneg _) _).trans (all (θ.val,(s,x)) ⟨θ.property,dSlab hs⟩ y (q+1) le_rfl)
-      simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using pow_le_one₀ (norm_nonneg v) nv (n := q+1)
+      simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+      exact pow_le_one₀ (norm_nonneg v) nv
     have rem := materialTaylor_remainder (q := q) (f θ) hd.1
       (fun _ _ ↦ (regular θ).contDiffAt.of_le (by simp)) highest ⟨hd.1.le,le_rfl⟩
     have poly : materialTaylorPolynomial q (f θ) d = ∑ j ∈ Finset.range (q+1), d^j • coefficient j θ := by
@@ -2042,6 +2043,149 @@ local notation "table" => (G.table pol)
 local notation "history" => constructedMeanGrade A (fun z ↦ D.readGlobalMeanTensor T z.1) C table.operator
 local notation "Term" => (q : Fin (degree+1)) × (I × Fin (q.val+1))
 local notation "input" => (fun q : Fin (degree+1) ↦ (history (degree-q.val)).2)
+
+private theorem finite_history_polynomial (d : ℝ) (z : D.domain) :
+    (∑ h ∈ Finset.range (degree+1), d^h • ∑ l ∈ Finset.range (degree-h+1),
+      d^l • table.operator l (history h).2 z) =
+    D.readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1),
+      d^l • D.materialMeanDifference A table T C l z.1 := by
+  classical
+  let f := fun h l : ℕ ↦ d^(h+l) • table.operator l (history h).2 z
+  let coeff := fun k ↦ ∑ l : Fin (k+1), table.operator l.val (history (k-l.val)).2 z
+  have group : (∑ h ∈ Finset.range (degree+1), d^h • ∑ l ∈ Finset.range (degree-h+1),
+      d^l • table.operator l (history h).2 z) = ∑ k ∈ Finset.range (degree+1), d^k • coeff k := by
+    calc
+      _ = ∑ h ∈ Finset.range (degree+1), ∑ l ∈ Finset.range (degree+1-h), f h l := by
+        apply Finset.sum_congr rfl
+        intro h hh
+        have eq : degree+1-h = degree-h+1 := by have := Finset.mem_range.mp hh; omega
+        simp only [eq,f,Finset.smul_sum,smul_smul,pow_add]
+      _ = ∑ k ∈ Finset.range (degree+1), ∑ h ∈ Finset.range (k+1), f h (k-h) :=
+        (Finset.sum_range_diag_flip (degree+1) f).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro k _
+        let g := fun l : ℕ ↦ d^k • table.operator l (history (k-l)).2 z
+        have refl : (∑ h ∈ Finset.range (k+1), f h (k-h)) =
+            ∑ h ∈ Finset.range (k+1), g (k+1-1-h) := by
+          apply Finset.sum_congr rfl
+          intro h hh
+          have le : h ≤ k := by have := Finset.mem_range.mp hh; omega
+          simp only [f,g,Nat.add_sub_cancel,Nat.sub_sub_self le,Nat.add_sub_of_le le]
+        rw [refl,Finset.sum_range_reflect]
+        simp only [coeff,Finset.smul_sum,Fin.sum_univ_eq_sum_range,g]
+  obtain ⟨base,higher⟩ := D.materialMeanDifference_coefficients A table T C z
+  have zero : coeff 0 = D.readGlobalMeanTensor T z.1 + D.materialMeanDifference A table T C 0 z.1 := by
+    simpa only [coeff,Fin.sum_univ_one,Fin.val_zero,Nat.sub_zero] using sub_eq_iff_eq_add.mp base
+  have succ (k : ℕ) : coeff (k+1) = D.materialMeanDifference A table T C (k+1) z.1 := by
+    change (∑ j : Fin ((k+1)+1), table.operator j.val (history ((k+1)-j.val)).2 z) = _
+    rw [Fin.sum_univ_succ]
+    simpa only [Fin.val_zero,Fin.val_succ,Nat.sub_zero] using sub_eq_zero.mp (higher k)
+  rw [group,Finset.sum_range_succ',Finset.sum_range_succ' (f := fun l ↦ d^l • D.materialMeanDifference A table T C l z.1)]
+  simp only [zero,succ,pow_zero,one_smul]
+  abel
+
+/-- Buy the high-order remainder before combining the signed grades of
+the constructed intensity history. The positive-width evaluation uses
+one intensity on each original mother. Its Taylor polynomial is the
+original target plus the normal material differences of that history. -/
+theorem exists_constructed_history_continuum_remainder
+    (E : ∀ (j : Fin (degree+1)) (a : I), G.Coefficients a (input j))
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let packet := fun (d : ℝ) ↦ fun z b l ↦ ∑ j : Fin (degree+1), d^j.val * (history j.val).2 z b l
+    ∃ r > 0, (∀ a, r ≤ (G.plan a).cap) ∧ ∃ flight > 0,
+      ∀ N : ℕ, ∃ fee ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+        (∀ a, G.radius a d ∈ Ioc (0:ℝ) 1 ∧ |d/G.radius a d| ≤ flight) →
+        ∀ z : D.domain, z.1 ∈ centers →
+        let src := fun a ↦ (G.mother pol a).atNativeCenter z.1
+        (∀ a, Integrable (fun y ↦ (src a).physicalAmplitude (packet d) y d) (src a).nativeMeasure) ∧
+        ‖(∑ a, (src a).transport (∫ y, (src a).physicalAmplitude (packet d) y d ∂(src a).nativeMeasure)) -
+          (D.readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l z.1)‖ ≤
+          fee*(d^(degree+1)+∑ a, (G.radius a d)^N) := by
+  classical
+  intro packet
+  let J := Fin (degree+1)
+  let hist := fun (j : J) ↦ (history j.val).2
+  have data (j : J) (a : I) : G.Coefficients a (hist j) := by
+    let v : Fin (degree+1) := ⟨degree-j.val,by omega⟩
+    have eq : degree-v.val = j.val := by dsimp [v]; omega
+    simpa only [hist,eq] using E v a
+  choose rad hr cap trav ht buy using fun p : J × I ↦
+    G.exists_mother_continuum_taylor_remainder pol p.2 (hist p.1) (data p.1 p.2) centers compact inside
+  have small : ∀ᶠ s in 𝓝[>] (0:ℝ), ∀ p : J × I, s < min (rad p) (trav p) :=
+    eventually_all.2 (fun p ↦ (eventually_lt_nhds (lt_min (hr p) (ht p))).filter_mono nhdsWithin_le_nhds)
+  obtain ⟨s,hs,h⟩ := ((self_mem_nhdsWithin : Ioi (0:ℝ) ∈ 𝓝[>] (0:ℝ)).and small).exists
+  have fit (p : J × I) := (h p).le.trans (min_le_left ..)
+  have go (p : J × I) := (h p).le.trans (min_le_right ..)
+  refine ⟨min s 1,lt_min hs one_pos,fun a ↦ (min_le_left ..).trans ((fit ((0:J),a)).trans (cap _)),s,hs,?_⟩
+  intro N
+  choose cost pos price using fun p : J × I ↦ buy p (degree-p.1.val) N
+  refine ⟨∑ a : I, ∑ j : J, cost (j,a),Finset.sum_nonneg (fun _ _ ↦ Finset.sum_nonneg (fun _ _ ↦ pos _)),?_⟩
+  intro d hd bounds z hz src
+  let f := fun (j : J) (a : I) y ↦ (src a).physicalAmplitude (hist j) y d
+  let P := fun (j : J) (a : I) ↦ ∑ l ∈ Finset.range (degree-j.val+1),
+    d^l • (src a).toTaylor.coefficient (hist j) l
+  let V := fun (j : J) (a : I) ↦ (src a).transport (∫ y, f j a y ∂(src a).nativeMeasure)
+  have paid (j : J) (a : I) : Integrable (f j a) (src a).nativeMeasure ∧
+      ‖V j a - P j a‖ ≤ cost (j,a)*(d^(degree-j.val+1)+(G.radius a d)^N) :=
+    price (j,a) z.1 hz d ⟨hd.1,hd.2.trans ((min_le_left ..).trans (fit _))⟩
+      (bounds a).1 ((bounds a).2.trans (go _))
+  have intensity (L : MaterialPrimarySource A) (x : X) :
+      L.siteIntensity (packet d) x = ∑ j : J, d^j.val * L.siteIntensity (hist j) x := by
+    cases hsite : L.site x with
+    | none => simp [MaterialPrimarySource.siteIntensity,hsite]
+    | some label =>
+      rcases label with ⟨w,b,l⟩
+      simp [MaterialPrimarySource.siteIntensity,hsite,packet,hist,J]
+  have amplitude (a : I) (y : X) :
+      (src a).physicalAmplitude (packet d) y d = ∑ j : J, d^j.val • f j a y := by
+    simp only [f,MaterialPrimarySource.physicalAmplitude,intensity,Finset.sum_mul,Finset.sum_smul,smul_smul,mul_assoc]
+  have int (a : I) : Integrable (fun y ↦ (src a).physicalAmplitude (packet d) y d) (src a).nativeMeasure := by
+    rw [funext (amplitude a)]
+    exact integrable_finsetSum _ (fun j _ ↦ (paid j a).1.smul (d^j.val))
+  have continuum (a : I) : (src a).transport (∫ y, (src a).physicalAmplitude (packet d) y d ∂(src a).nativeMeasure) =
+      ∑ j : J, d^j.val • V j a := by
+    simp_rw [amplitude,integral_finsetSum _ (fun j _ ↦ (paid j a).1.smul (d^j.val)),integral_smul,map_sum,map_smul] <;> rfl
+  have tableSum (t : MeanIntensityField A) (l : ℕ) : table.operator l t z = ∑ a, (src a).toTaylor.coefficient t l := by
+    let term := fun u : (b : Fin (A z).count) × Fin ((A z).menu b).count ↦ (table.source z u.1 u.2).toTaylor.coefficient t l
+    calc
+      _ = ∑ u, term u := (Fintype.sum_sigma term).symm
+      _ = ∑ a, term (G.labels z a) := ((G.labels z).sum_comp term).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro a _
+        change ((G.mother pol ((G.labels z).symm (G.labels z a))).atNativeCenter z.1).toTaylor.coefficient t l = _
+        rw [Equiv.symm_apply_apply]
+  have regroup : (∑ a : I, ∑ j : J, d^j.val • P j a) =
+      D.readGlobalMeanTensor T z.1 + ∑ l ∈ Finset.range (degree+1), d^l • D.materialMeanDifference A table T C l z.1 := by
+    rw [←G.finite_history_polynomial pol T C degree d z,Finset.sum_comm]
+    dsimp only [P,hist,J]
+    rw [Fin.sum_univ_eq_sum_range]
+    apply Finset.sum_congr rfl
+    intro j _
+    simp only [P,hist,tableSum,Finset.smul_sum,smul_smul]
+    rw [Finset.sum_comm]
+  refine ⟨int,?_⟩
+  simp only [continuum,←regroup,←Finset.sum_sub_distrib]
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro a _
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro j _
+  rw [←smul_sub,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hd.1.le _)]
+  have power : d^j.val*d^(degree-j.val+1) = d^(degree+1) := by rw [←pow_add]; congr 1; omega
+  have unit : d^j.val ≤ 1 := pow_le_one₀ hd.1.le (hd.2.trans (min_le_right ..))
+  have tail : d^j.val*(G.radius a d)^N ≤ ∑ b, (G.radius b d)^N :=
+    (mul_le_of_le_one_left (pow_nonneg (bounds a).1.1.le _) unit).trans
+      (Finset.single_le_sum (fun b _ ↦ pow_nonneg (bounds b).1.1.le _) (Finset.mem_univ a))
+  calc
+    _ ≤ d^j.val*(cost (j,a)*(d^(degree-j.val+1)+(G.radius a d)^N)) :=
+      mul_le_mul_of_nonneg_left (paid j a).2 (pow_nonneg hd.1.le _)
+    _ = cost (j,a)*(d^(degree+1)+d^j.val*(G.radius a d)^N) := by rw [←power]; ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_left tail _) (pos _)
 
 /-- Purchase all native terms of the actual lower-triangular intensity
 history. The finite set of physical labels is held fixed when z varies.
