@@ -226,7 +226,12 @@ theorem smooth_full_jet_native_sampling_reserve [CompleteSpace A] [FiniteDimensi
       apply Metric.mem_ball.mpr
       change max (dist p p₀) (max (dist C' C₀) (dist d' d₀)) < η
       have hCdist : dist C' C₀ ≤ η / 2 := by simpa only [dist_eq_norm] using hC'
-      have hDdist : dist d' d₀ ≤ η / 2 := by simpa only [dist_eq_norm] using hd'
+      have hDdist : dist d' d₀ ≤ η / 2 := by
+        with_unfolding_all
+          calc
+            dist d' d₀ = ‖d' - d₀‖ :=
+              @dist_eq_norm (V →L[ℝ] S →L[ℝ] N) ContinuousLinearMap.toSeminormedAddCommGroup d' d₀
+            _ ≤ η / 2 := hd'
       exact (max_le hp (max_le hCdist hDdist)).trans_lt (half_lt_self hη)
     obtain ⟨⟨hreg,hh⟩,hbelongs⟩ := hball hv
     obtain ⟨hr,hq,hsym,hmul,hpos,_,hgram,_⟩ := hws (v,z v) hbelongs.1
