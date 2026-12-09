@@ -422,6 +422,47 @@ private theorem harmonic_postcomp_seminorm_bounds {D F G : Type*}
   exact ⟨by simpa only [hn] using estimate m⁻¹ ei,
     by simpa only [hneg] using estimate (-m⁻¹) er⟩
 
+private theorem harmonic_section_schwartz_estimates {D F G : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] (M : G →ₗ[ℝ] F) (T : F →L[ℝ] G)
+    {price : ℝ} (bound : ContinuousLinearMap.opNorm (E := F) (F := G) (σ₁₂ := RingHom.id ℝ) T ≤ price)
+    {m : ℝ} (hm : m ≠ 0) (er ei : SchwartzMap D F)
+    (hr : ∀ y, M (T (er y)) = er y) (hi : ∀ y, M (T (ei y)) = ei y) :
+    let post := SchwartzMap.postcompCLM (𝕜 := ℝ) (E := D) T
+    let a := m⁻¹ • post ei
+    let b := (-m⁻¹) • post er
+    (∀ y, (-m) • M (b y) = er y ∧ m • M (a y) = ei y) ∧ ∀ k n : ℕ,
+      SchwartzMap.seminorm ℝ k n a ≤ |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n ei ∧
+      SchwartzMap.seminorm ℝ k n b ≤ |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n er := by
+  intro post a b
+  constructor
+  · intro y
+    constructor
+    · change (-m) • M ((-m⁻¹) • T (er y)) = er y
+      rw [map_smul, smul_smul, neg_mul_neg, mul_inv_cancel₀ hm, one_smul, hr y]
+    · change m • M (m⁻¹ • T (ei y)) = ei y
+      rw [map_smul, smul_smul, mul_inv_cancel₀ hm, one_smul, hi y]
+  · exact harmonic_postcomp_seminorm_bounds T bound m er ei
+
+private theorem dual_harmonic_section_estimates {D K W : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (M : StrongDual ℝ W →ₗ[ℝ] StrongDual ℝ K) (T : StrongDual ℝ K →L[ℝ] StrongDual ℝ W)
+    {price : ℝ} (bound : ContinuousLinearMap.opNorm (E := StrongDual ℝ K)
+      (F := StrongDual ℝ W) (σ₁₂ := RingHom.id ℝ) T ≤ price) {m : ℝ} (hm : m ≠ 0)
+    (er ei : SchwartzMap D (StrongDual ℝ K))
+    (hr : ∀ y, M (T (er y)) = er y) (hi : ∀ y, M (T (ei y)) = ei y) :
+    let post := SchwartzMap.postcompCLM (𝕜 := ℝ) (E := D) (F := StrongDual ℝ K)
+      (G := StrongDual ℝ W) (by with_unfolding_all exact T)
+    let a := m⁻¹ • post ei
+    let b := (-m⁻¹) • post er
+    (∀ y, (-m) • M (b y) = er y ∧ m • M (a y) = ei y) ∧ ∀ k n : ℕ,
+      SchwartzMap.seminorm ℝ k n a ≤ |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n ei ∧
+      SchwartzMap.seminorm ℝ k n b ≤ |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n er := by
+  exact harmonic_section_schwartz_estimates (D := D) (F := StrongDual ℝ K) (G := StrongDual ℝ W)
+    (by with_unfolding_all exact M) (by with_unfolding_all exact T) (price := price)
+    (by with_unfolding_all exact bound) hm er ei hr hi
+
 /-- The fixed section solves the two original compatible residuals at a nonzero harmonic.
 Every Schwartz seminorm of the resulting amplitudes uses the same section bound. -/
 theorem mixedStressPencil_schwartz_section_estimates (j : S ≃ₗ[ℝ] SymmetricSquare V)
@@ -440,14 +481,9 @@ theorem mixedStressPencil_schwartz_section_estimates (j : S ≃ₗ[ℝ] Symmetri
       m • mixedStressPencil j C ξ (a y) = ei y) ∧ ∀ k n : ℕ,
       SchwartzMap.seminorm ℝ k n a ≤ |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n ei ∧
       SchwartzMap.seminorm ℝ k n b ≤ |m|⁻¹ * price * SchwartzMap.seminorm ℝ k n er := by
-  intro post a b
-  constructor
-  · intro y
-    constructor <;> simp [a, b, post, SchwartzMap.postcompCLM_apply, map_smul, smul_smul, hm,
-      right _ (her y), right _ (hei y)]
-  · exact harmonic_postcomp_seminorm_bounds (D := V) (F := StrongDual ℝ C.ker)
-      (G := StrongDual ℝ V) (by with_unfolding_all exact T) (price := price)
-      (by with_unfolding_all exact bound) m er ei
+  exact dual_harmonic_section_estimates (D := V) (K := C.ker) (W := V)
+    (mixedStressPencil j C ξ : StrongDual ℝ V →ₗ[ℝ] StrongDual ℝ C.ker) T bound hm er ei
+    (fun y => right _ (her y)) (fun y => right _ (hei y))
 
 end UniformMixedSection
 
