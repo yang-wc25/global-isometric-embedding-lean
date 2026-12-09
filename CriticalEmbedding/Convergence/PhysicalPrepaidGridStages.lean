@@ -836,6 +836,148 @@ theorem exists_reserved_prepaid_grid_block
 scale. At a later state the primary and three paid stages solve the packet
 problem on its smoothed demand. The same four weights retain their pointwise
 prices and their displacement is the move of the resulting finite step. -/
+theorem exists_reserved_prepaid_grid_packets_and_steps_with_first
+    (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A) (first : TransferBlock)
+    (demand : ℕ → ℕ) (inverse : ℕ → Fin 3 → MixedInverseRates) (cost : ℕ → NativeGridSeedCosts)
+    (count primaryCount : ℕ → ℝ≥0) (primaryMove primaryError : ℕ → ℝ) :
+    let output := fun r : ℕ ↦ Checks.outputGrade (blockExponent (r+1))
+    let top := fun r ↦ max (output r) (demand r)
+    let depth := nativeGridFeedbackDepth n
+    let params := fun r ↦ nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M)
+      j β basis r (top r) (inverse r) (cost r) (count r)
+    let rates := fun r ↦ prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M)
+      j β basis r (top r) (depth r) (inverse r) (cost r) (count r) (params r)
+    let total := fun r ↦ earlyMixedTotals (κ := κ) (q := q) j β basis A windows (top r) (depth r)
+      (inverse r) (rates r) (primaryCount r) (primaryMove r) (primaryError r)
+    first.grade = Checks.outputGrade (blockExponent 0) → first.ε = blockExponent 0/2048 →
+    4*(total 0).1 ≤ first.velocityPrice →
+    4*(total 0).2+2^(output 0)*(10*(total 0).1^2) ≤ first.comparisonPrice →
+    CorrectionSourceObservation A first (quarticFeedbackOrder (top 0) (depth 0)) →
+    ∃ blocks : ℕ → TransferBlock, blocks 0 = first ∧
+      (∀ r, (blocks r).grade = Checks.outputGrade (blockExponent r) ∧
+        (blocks r).ε = blockExponent r/2048 ∧
+        CorrectionSourceObservation A (blocks r) (quarticFeedbackOrder (top r) (depth r))) ∧
+      (∀ (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s:ℝ) ≤ 1) r i z,
+        z ∈ A.observationSet c s i → ExitObservation (TransferAtlas.ofBufferedScalarAtlas A c s hs)
+          (blocks r) (blocks (r+1)).grade (A.nativeCharts c s i) z) ∧
+      ∀ (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s:ℝ) ≤ 1)
+        (g : Reference.Draft.Metric n M) (Fstar : M → Y) (smooth : ContMDiff IM 𝓘(ℝ,Y) ∞ Fstar)
+        (μ : ℝ) (positive : 0 < μ) (unit : μ ≤ 1) (cap : ℕ → ℝ) (ρ : ℝ) (r : ℕ)
+        (p : PhysicalIterationState (n := n) (M := M))
+        (phase : ι → κ → X → ℝ) (wavelength : ι → κ → ℝ),
+        let site := physicalMixedSite A windows c s hs (blocks r) g Fstar smooth μ positive unit
+          r (params r).β (params r).beta_pos.le (params r).fine_width p phase wavelength
+        let amount := fun i : Fin 3 ↦ mixedChainPrices (q := q) j β basis site (inverse r i)
+          (rates r i) (quarticFeedbackBase (top r) (depth r) i) (depth r) (i.val+2) (primaryCount r)
+        ∀ (U : Weight)
+          (second : PaidQuarticStage site (quarticFeedbackBase (top r) (depth r) 0) U U U 0 (amount 0))
+          (third : PaidQuarticStage site (quarticFeedbackBase (top r) (depth r) 1) U second.output U 1 (amount 1))
+          (fourth : PaidQuarticStage site (quarticFeedbackBase (top r) (depth r) 2) U second.output third.output 2 (amount 2)),
+        (∀ a z, z ∈ site.obs a → Nonempty (QuarticWeightPrices 0 0 U.weight site.reference (site.chart a) z
+          (output r) (Real.sqrt p.amplitude) site.σ p.amplitude site.δ (primaryMove r) (primaryError r))) →
+        PhysicalIterationStandard A c s hs blocks g Fstar ((s:ℝ)*μ) r p →
+        p.amplitude ≤ cap r → ‖p.low A c s‖ < ρ →
+        let W : Fin 4 → QuarticWeight n M := ![U.weight,second.output.weight,third.output.weight,fourth.output.weight]
+        PhysicalQuarticPacketSolve A c s hs blocks g Fstar ((s:ℝ)*μ) r (params r).β p ∧
+        (∀ a z, z ∈ site.obs a → Nonempty (QuarticPacketPrices (QuarticPacketFamily.ofWeights W)
+          site.demand site.reference (site.chart a) z (blocks r) (blocks (r+1)).grade
+          (Real.sqrt p.amplitude) site.σ p.amplitude site.δ)) ∧
+        ∃ next, PhysicalFiniteStep A c s hs blocks g Fstar ((s:ℝ)*μ) (fun i ↦ (params i).β) cap ρ r p next ∧
+          p.move next = (QuarticPacketFamily.ofWeights W).displacement (Real.sqrt p.amplitude) := by
+  classical
+  intro output top depth params rates total firstGrade firstExp firstMove firstError firstObs
+  have bounds (r : ℕ) := earlyMixedTotals_spec (κ := κ) (q := q) j β basis A windows (top r)
+    (depth r) (inverse r) (rates r) (primaryCount r).property (primaryMove r) (primaryError r)
+  let speed (r : ℕ) : ℝ≥0 := if r = 0 then first.velocityPrice else
+    ⟨4*(total r).1,by
+      have h : 0 ≤ (total r).1 := (bounds r).1
+      positivity⟩
+  let error (r : ℕ) : ℝ≥0 := if r = 0 then first.comparisonPrice else
+    ⟨4*(total r).2+2^(output r)*(10*(total r).1^2),by
+      have h : 0 ≤ (total r).2 := (bounds r).2.1
+      positivity⟩
+  obtain ⟨blocks,sameFirst,numerical,sourceObservation⟩ := exists_correctionOrder_blockFamily_with_first
+    A (fun r ↦ quarticFeedbackOrder (top r) (depth r)) first error speed firstGrade firstExp
+    (by simp only [error,if_pos rfl]) (by simp only [speed,if_pos rfl]) firstObs
+  have grades (r : ℕ) := (numerical r).1
+  have moveBudget (r : ℕ) : 4*(total r).1 ≤ (blocks r).velocityPrice := by
+    rw [(numerical r).2.2.2]
+    by_cases hz : r = 0
+    · subst r
+      simpa only [speed,if_pos rfl] using firstMove
+    · simp only [speed,if_neg hz] <;> exact le_rfl
+  have errorBudget (r : ℕ) : 4*(total r).2+2^(output r)*(10*(total r).1^2) ≤
+      (blocks r).comparisonPrice := by
+    rw [(numerical r).2.2.1]
+    by_cases hz : r = 0
+    · subst r
+      simpa only [error,if_pos rfl] using firstError
+    · simp only [error,if_neg hz] <;> exact le_rfl
+  refine ⟨blocks,sameFirst,fun r ↦ ⟨grades r,(numerical r).2.1,sourceObservation r⟩,?_,?_⟩
+  · intro c s hs r i z hz
+    apply (sourceObservation r c s hs i z hz).lower_grade
+    rw [grades (r+1)]
+    apply (Nat.le_max_left (output r) (demand r)).trans
+    change top r ≤ top r + 5 + 3 * depth r
+    omega
+  intro c s hs g Fstar smooth μ positive unit cap ρ r p phase wavelength site amount U second third fourth
+    primary standard entry low W
+  let table (r : ℕ) := earlyMixedWeightPrices (κ := κ) (q := q) j β basis A windows (top r) (depth r)
+    (inverse r) (rates r) (primaryCount r)
+  have nonneg (r : ℕ) (i : Fin 3) : 0 ≤ (table r i).1 ∧ 0 ≤ (table r i).2 :=
+    earlyMixedPrice_nonneg (κ := κ) (q := q) j β basis A windows (inverse r i) (rates r i)
+      _ _ _ (primaryCount r).property
+  let K (r : ℕ) : Fin 4 → ℝ≥0 := Fin.cases (⟨max 0 (primaryMove r),le_max_left _ _⟩ : ℝ≥0)
+    (fun i ↦ ⟨(table r i).1,(nonneg r i).1⟩)
+  let E₁ (r : ℕ) : Fin 4 → ℝ≥0 := Fin.cases (⟨max 0 (primaryError r),le_max_left _ _⟩ : ℝ≥0)
+    (fun i ↦ ⟨(table r i).2,(nonneg r i).2⟩)
+  have sumK : ∑ i, (K r i : ℝ) = (total r).1 := Fin.sum_univ_succ (fun i : Fin 4 ↦ (K r i : ℝ))
+  have sumE : ∑ i, (E₁ r i : ℝ) = (total r).2 := Fin.sum_univ_succ (fun i : Fin 4 ↦ (E₁ r i : ℝ))
+  have velocity : quarticBlockVelocityPrice (K r) ≤ (blocks r).velocityPrice := by
+    change (↑(4 * ∑ i, K r i : ℝ≥0) : ℝ) ≤ _
+    push_cast
+    rw [sumK]
+    exact moveBudget r
+  have comparison : quarticBlockComparisonPrice (blocks (r+1)).grade (K r) (E₁ r) ≤ (blocks r).comparisonPrice := by
+    change (↑(4 * (∑ i, E₁ r i) + 2^(blocks (r+1)).grade * (10 * (∑ i, K r i)^2) : ℝ≥0) : ℝ) ≤ _
+    push_cast
+    rw [sumE,sumK,grades (r+1)]
+    exact errorBudget r
+  have slot (i : Fin 3) : (amount i).1 ≤ (K r i.succ : ℝ) ∧ (amount i).2 ≤ (E₁ r i.succ : ℝ) := by
+    have same : amount i = table r i :=
+      mixedChainPrices_eq_early j β basis A windows site rfl rfl _ _ _ _ _ _
+    change (amount i).1 ≤ (table r i).1 ∧ (amount i).2 ≤ (table r i).2
+    rw [same]
+    exact ⟨le_rfl,le_rfl⟩
+  have order (i : Fin 3) : output r ≤ quarticFeedbackBase (top r) (depth r) i :=
+    (Nat.le_max_left (output r) (demand r)).trans (quarticFeedbackBase_ge _ _ _)
+  have hv : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
+  have fees : PricedQuarticWeights A c s hs blocks g Fstar ((s:ℝ)*μ) r (params r).β p (K r) (E₁ r) W := by
+    intro i a z hz
+    change Nonempty (QuarticWeightPrices i ((QuarticPacketFamily.ofWeights W).forcing site.demand i)
+      (W i) site.reference (site.chart a) z (blocks (r+1)).grade (Real.sqrt p.amplitude)
+      site.σ p.amplitude site.δ (K r i) (E₁ r i))
+    rw [grades (r+1)]
+    fin_cases i
+    · exact (primary a z hz).map (fun w ↦ w.enlarge site.positive.le hv (le_max_right _ _) (le_max_right _ _))
+    · have w := (second.weightPrices (fun no ↦ by omega) (fun no ↦ by omega) a z hz).some
+      exact ⟨(w.lower_order (order 0)).enlarge site.positive.le hv (slot 0).1 (slot 0).2⟩
+    · have w := (third.weightPrices (fun _ ↦ second.usesSource) (fun no ↦ by omega) a z hz).some
+      exact ⟨(w.lower_order (order 1)).enlarge site.positive.le hv (slot 1).1 (slot 1).2⟩
+    · have w := (fourth.weightPrices (fun _ ↦ second.usesSource) (fun _ ↦ third.usesSource) a z hz).some
+      exact ⟨(w.lower_order (order 2)).enlarge site.positive.le hv (slot 2).1 (slot 2).2⟩
+  have monotone : (blocks r).grade ≤ (blocks (r+1)).grade := by
+    rw [grades r,grades (r+1)]
+    exact physicalOutputGrade_mono r
+  have packet := PricedQuarticWeights.packet A c s hs blocks g Fstar ((s:ℝ)*μ)
+    fees velocity comparison
+  refine ⟨⟨QuarticPacketFamily.ofWeights W,packet⟩,packet,?_⟩
+  exact exists_step_of_priced_quartic_weights A c s hs blocks g Fstar ((s:ℝ)*μ) smooth
+    (mul_pos s.property positive).ne' (fun i ↦ (params i).β) cap ρ K E₁ r p (params r).beta_pos.le
+    (params r).fine_width monotone velocity comparison standard entry low fees
+
+/-- Purchase the first block from the original grid book and extend that very block
+to a full schedule with its high-order observations and paid steps. -/
 theorem exists_reserved_prepaid_grid_packets_and_steps
     (A : BufferedScalarAtlas ι n M) (windows : MixedPriceGeometry A)
     (demand : ℕ → ℕ) (inverse : ℕ → Fin 3 → MixedInverseRates) (cost : ℕ → NativeGridSeedCosts)
@@ -878,76 +1020,14 @@ theorem exists_reserved_prepaid_grid_packets_and_steps
           (Real.sqrt p.amplitude) site.σ p.amplitude site.δ)) ∧
         ∃ next, PhysicalFiniteStep A c s hs blocks g Fstar ((s:ℝ)*μ) (fun i ↦ (params i).β) cap ρ r p next ∧
           p.move next = (QuarticPacketFamily.ofWeights W).displacement (Real.sqrt p.amplitude) := by
-  classical
   intro output top depth params rates
-  choose blocks purchased using fun r ↦ exists_reserved_prepaid_grid_block (κ := κ) (q := q)
-    j β basis A windows r (output r) (demand r) (inverse r) (cost r) (count r)
-    (primaryCount r) (primaryMove r) (primaryError r)
-  have grades (r : ℕ) := (purchased r).1
-  refine ⟨blocks,fun r ↦ ⟨grades r,(purchased r).2.1,(purchased r).2.2.2.2.1⟩,?_,?_⟩
-  · intro c s hs r i z hz
-    apply ((purchased r).2.2.2.2.1 c s hs i z hz).lower_grade
-    rw [grades (r+1)]
-    apply (Nat.le_max_left (output r) (demand r)).trans
-    change top r ≤ top r + 5 + 3 * depth r
-    omega
-  intro c s hs g Fstar smooth μ positive unit cap ρ r p phase wavelength site amount U second third fourth
-    primary standard entry low W
-  let table (r : ℕ) := earlyMixedWeightPrices (κ := κ) (q := q) j β basis A windows (top r) (depth r)
-    (inverse r) (rates r) (primaryCount r)
-  have nonneg (r : ℕ) (i : Fin 3) : 0 ≤ (table r i).1 ∧ 0 ≤ (table r i).2 :=
-    earlyMixedPrice_nonneg (κ := κ) (q := q) j β basis A windows (inverse r i) (rates r i)
-      _ _ _ (primaryCount r).property
-  let K (r : ℕ) : Fin 4 → ℝ≥0 := Fin.cases (⟨max 0 (primaryMove r),le_max_left _ _⟩ : ℝ≥0)
-    (fun i ↦ ⟨(table r i).1,(nonneg r i).1⟩)
-  let E₁ (r : ℕ) : Fin 4 → ℝ≥0 := Fin.cases (⟨max 0 (primaryError r),le_max_left _ _⟩ : ℝ≥0)
-    (fun i ↦ ⟨(table r i).2,(nonneg r i).2⟩)
-  let total := earlyMixedTotals (κ := κ) (q := q) j β basis A windows (top r) (depth r)
-    (inverse r) (rates r) (primaryCount r) (primaryMove r) (primaryError r)
-  have sumK : ∑ i, (K r i : ℝ) = total.1 := Fin.sum_univ_succ (fun i : Fin 4 ↦ (K r i : ℝ))
-  have sumE : ∑ i, (E₁ r i : ℝ) = total.2 := Fin.sum_univ_succ (fun i : Fin 4 ↦ (E₁ r i : ℝ))
-  have velocity : quarticBlockVelocityPrice (K r) ≤ (blocks r).velocityPrice := by
-    change (↑(4 * ∑ i, K r i : ℝ≥0) : ℝ) ≤ _
-    push_cast
-    rw [sumK]
-    exact (purchased r).2.2.1
-  have comparison : quarticBlockComparisonPrice (blocks (r+1)).grade (K r) (E₁ r) ≤ (blocks r).comparisonPrice := by
-    change (↑(4 * (∑ i, E₁ r i) + 2^(blocks (r+1)).grade * (10 * (∑ i, K r i)^2) : ℝ≥0) : ℝ) ≤ _
-    push_cast
-    rw [sumE,sumK,grades (r+1)]
-    exact (purchased r).2.2.2.1
-  have slot (i : Fin 3) : (amount i).1 ≤ (K r i.succ : ℝ) ∧ (amount i).2 ≤ (E₁ r i.succ : ℝ) := by
-    have same : amount i = table r i :=
-      mixedChainPrices_eq_early j β basis A windows site rfl rfl _ _ _ _ _ _
-    change (amount i).1 ≤ (table r i).1 ∧ (amount i).2 ≤ (table r i).2
-    rw [same]
-    exact ⟨le_rfl,le_rfl⟩
-  have order (i : Fin 3) : output r ≤ quarticFeedbackBase (top r) (depth r) i :=
-    (Nat.le_max_left (output r) (demand r)).trans (quarticFeedbackBase_ge _ _ _)
-  have hv : 0 ≤ site.δ := Real.rpow_nonneg site.positive.le _
-  have fees : PricedQuarticWeights A c s hs blocks g Fstar ((s:ℝ)*μ) r (params r).β p (K r) (E₁ r) W := by
-    intro i a z hz
-    change Nonempty (QuarticWeightPrices i ((QuarticPacketFamily.ofWeights W).forcing site.demand i)
-      (W i) site.reference (site.chart a) z (blocks (r+1)).grade (Real.sqrt p.amplitude)
-      site.σ p.amplitude site.δ (K r i) (E₁ r i))
-    rw [grades (r+1)]
-    fin_cases i
-    · exact (primary a z hz).map (fun w ↦ w.enlarge site.positive.le hv (le_max_right _ _) (le_max_right _ _))
-    · have w := (second.weightPrices (fun no ↦ by omega) (fun no ↦ by omega) a z hz).some
-      exact ⟨(w.lower_order (order 0)).enlarge site.positive.le hv (slot 0).1 (slot 0).2⟩
-    · have w := (third.weightPrices (fun _ ↦ second.usesSource) (fun no ↦ by omega) a z hz).some
-      exact ⟨(w.lower_order (order 1)).enlarge site.positive.le hv (slot 1).1 (slot 1).2⟩
-    · have w := (fourth.weightPrices (fun _ ↦ second.usesSource) (fun _ ↦ third.usesSource) a z hz).some
-      exact ⟨(w.lower_order (order 2)).enlarge site.positive.le hv (slot 2).1 (slot 2).2⟩
-  have monotone : (blocks r).grade ≤ (blocks (r+1)).grade := by
-    rw [grades r,grades (r+1)]
-    exact physicalOutputGrade_mono r
-  have packet := PricedQuarticWeights.packet A c s hs blocks g Fstar ((s:ℝ)*μ)
-    fees velocity comparison
-  refine ⟨⟨QuarticPacketFamily.ofWeights W,packet⟩,packet,?_⟩
-  exact exists_step_of_priced_quartic_weights A c s hs blocks g Fstar ((s:ℝ)*μ) smooth
-    (mul_pos s.property positive).ne' (fun i ↦ (params i).β) cap ρ K E₁ r p (params r).beta_pos.le
-    (params r).fine_width monotone velocity comparison standard entry low fees
+  obtain ⟨first,grade,exponent,move,error,observation,_⟩ := exists_reserved_prepaid_grid_block
+    (κ := κ) (q := q) j β basis A windows 0 (output 0) (demand 0) (inverse 0) (cost 0)
+    (count 0) (primaryCount 0) (primaryMove 0) (primaryError 0)
+  obtain ⟨blocks,_,paid⟩ := exists_reserved_prepaid_grid_packets_and_steps_with_first (κ := κ) (q := q)
+    j β basis A windows first demand inverse cost count primaryCount primaryMove primaryError
+    grade exponent move error observation
+  exact ⟨blocks,paid⟩
 
 /-- The finite-step projection of the same prepaid blocks and packet families. -/
 theorem exists_reserved_prepaid_grid_steps
@@ -995,6 +1075,7 @@ theorem exists_reserved_prepaid_grid_steps
     U second third fourth primary standard entry low).2.2
 
 #print axioms exists_reserved_prepaid_grid_packets_and_steps
+#print axioms exists_reserved_prepaid_grid_packets_and_steps_with_first
 #print axioms exists_reserved_prepaid_grid_steps
 #print axioms mixedStageInput_of_prepaid_native_grid
 #print axioms mixedStageInput_of_prepaid_native_grid_on_mask

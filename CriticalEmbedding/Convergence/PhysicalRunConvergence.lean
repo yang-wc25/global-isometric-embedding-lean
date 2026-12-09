@@ -1276,6 +1276,147 @@ local instance (priority := 2100) runInitialFormSeminorm {V : Type*} [NormedAddC
     [NormedSpace ℝ V] : SeminormedAddCommGroup (ChartForm V) :=
   inferInstanceAs (SeminormedAddCommGroup (V →L[ℝ] (V →L[ℝ] ℝ)))
 
+/-- The actual first block and its analytic cap buy the initial graph. Every
+completion with that same block uses the same graph, entrance and material
+radius. The completion and its later prices may depend on those choices. -/
+theorem exists_short_seed_guarded_run_with_late_blocks (hn : 7 ≤ n)
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (g auxiliary : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    let d := fun x y : M ↦ (riemannianEDist IM x y).toReal
+    let project := Reference.criticalHeightReadout n hn
+    ∃ refUpper refFloor : ℝ, 0 < refUpper ∧ 0 < refFloor ∧
+    ∃ (seed : M → Y) (H : M → E ((n-2)*(n-1)/2)), project ∘ seed = H ∧
+      ContMDiff IM IY ∞ seed ∧ Topology.IsClosedEmbedding seed ∧
+      (∀ x, Function.Injective (mfderiv IM IY seed x)) ∧
+      (∀ x v, (1/2:ℝ)*g.inner x v v ≤ g.inner x v v - inducedMetric (I := IM) seed x v v) ∧
+      ContMDiff IM 𝓘(ℝ,E ((n-2)*(n-1)/2)) ∞ H ∧ Function.Injective H ∧
+      (∀ x, Function.Injective (mfderiv IM 𝓘(ℝ,E ((n-2)*(n-1)/2)) H x)) ∧
+    ∃ cb db upper floor ρ : ℝ, Reference.Draft.heightMargins H d cb db ∧ 0 < upper ∧ 0 < floor ∧
+      ∃ hρ : 0 < ρ, ρ ≤ 1 ∧
+      ∀ (firstBlock : TransferBlock) (firstCap : ℝ) (positive : 0 < firstCap),
+        let h := physicalInitialAmplitude A (fun _ ↦ firstBlock) (fun _ ↦ firstCap) ρ hρ
+        let hp : 0 < h := (physicalInitialAmplitude_spec A (fun _ ↦ firstBlock) (fun _ ↦ firstCap) ρ hρ
+          (fun _ ↦ positive)).1
+        let hsmall : h < 1 := (physicalInitialAmplitude_spec A (fun _ ↦ firstBlock) (fun _ ↦ firstCap)
+          ρ hρ (fun _ ↦ positive)).2.1.trans_lt (by norm_num)
+        ∃ η : ℝ, 0 < η ∧ ∃ Fstar : M → Y, ContMDiff IM IY ∞ Fstar ∧ project ∘ Fstar = H ∧
+          (∀ x v, |originalResidual g Fstar x v v| ≤ η*g.inner x v v) ∧
+          (∀ x v, (1/2:ℝ)*g.inner x v v ≤ inducedMetric (I := IM) Fstar x v v ∧
+            inducedMetric (I := IM) Fstar x v v ≤ g.inner x v v) ∧
+          ∀ J : ℕ, ∀ cap : ℝ, 0 < cap → ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+            ∀ c : ι → X,
+            (∀ i, ∀ y ∈ A.observationSet c s i,
+              let native := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) s
+              fderiv ℝ native y ∈ FirstJetClass.firstJets refUpper refFloor ∧
+                (∀ k, 2 ≤ k → k ≤ max J firstBlock.grade → ‖iteratedFDeriv ℝ k native y‖ ≤ h) ∧
+                ∀ k, 1 ≤ k → k ≤ max J firstBlock.grade →
+                  ‖iteratedFDeriv ℝ k (fun z ↦ chartTensorField (A.chart i) (originalResidual g Fstar)
+                    (c i + (s:ℝ) • z)) y‖ ≤ h) ∧
+            ∀ (B : ℕ → TransferBlock) (analytic : ℕ → ℝ), B 0 = firstBlock → analytic 0 = firstCap →
+            let threshold := physicalUniformThreshold A B analytic ρ hρ
+            physicalInitialAmplitude A B analytic ρ hρ = h ∧
+            PhysicalEntryAtScale A c s hs B g Fstar 1 h hp hsmall threshold ρ (max J firstBlock.grade) ∧
+            ∀ (β : ℕ → ℝ), (∀ r, (B r).grade = Checks.outputGrade (blockExponent r)) →
+            (∀ r, (B r).ε = blockExponent r/2048) → (∀ r, 0 < analytic r) →
+            (∀ r, 0 ≤ β r) → (∀ r, 2*β r ≤ blockExponent r/4096) →
+            (∀ r i z, z ∈ A.observationSet c s i → ExitObservation
+              (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z) →
+            GuardedPhysicalQuarticPackets A c s hs B g Fstar 1 β threshold ρ upper floor project d
+              ((cb/2)/2) ((db/2)/2) →
+            let σ := (s : ℝ)
+            ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧
+              state 0 = PhysicalIterationState.first h hp hsmall ∧
+              (∀ j, PhysicalFiniteStep A c s hs B g Fstar σ β threshold ρ
+                (stageIndex entry j) (state j) (state (j+1))) ∧
+              (∀ j, ‖(state j).low A c s‖ < ρ/4) ∧
+              let maps := fun j ↦ installedPosition Fstar (state j).position σ
+              let moves := fun j ↦ σ • PhysicalIterationState.move (state j) (state (j+1))
+              let P := fun x ↦ maps 0 x + ∑' j, moves j x
+              let t := fun j ↦ ((B (stageIndex entry j)).velocityPrice : ℝ)*(state j).amplitude^(1/3 : ℝ)
+              let tail := fun N ↦ (1/2 : ℝ)^(stageIndex entry N)*(ρ/4)
+              let price := physicalRunMetricPrice A auxiliary
+              Endpoint.PrescribedMetricWitness g P ∧ PhysicalRunChartConvergence maps moves t tail ∧
+                PhysicalRunHeightConvergence (fun j ↦ project ∘ maps j) (project ∘ P) d tail
+                  (‖project‖*price) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2) := by
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  let project := Reference.criticalHeightReadout n hn
+  obtain ⟨refUpper,hUpper,refFloor,hFloor,first⟩ :=
+    NativeEllipticity.exists_finite_native_firstJetClass g A.chart A.smoothChart
+      (fun i ↦ tsupport (A.cutoff i)) A.compactCutoff A.supportCutoff
+  obtain ⟨seed,H,read,smoothSeed,embed,rank,short,heightSmooth,injective,immersion⟩ :=
+    exists_short_critical_seed_with_height hn g
+  obtain ⟨cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,run⟩ :=
+    exists_guarded_quartic_run_with_metric A hA g auxiliary project H
+      (heightSmooth.of_le (by simp)) injective immersion
+  obtain ⟨C,hC,chartPrice⟩ := exists_initial_physical_metric_price A g
+  refine ⟨refUpper,refFloor,hUpper,hFloor,seed,H,read,smoothSeed,embed,rank,short,heightSmooth,injective,immersion,
+    cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
+  intro firstBlock firstCap positive h hp hsmall
+  let P := max 1 C
+  have hP : 0 < P := zero_lt_one.trans_le (le_max_left _ _)
+  have denom : 0 < 2*P^2 := mul_pos (by norm_num) (sq_pos_of_pos hP)
+  let η := h / (2*P^2)
+  have hη : 0 < η := div_pos hp denom
+  obtain ⟨Fstar,smooth,height,metric⟩ :=
+    exists_small_residual_graph_with_metric_bounds hn g seed H read smoothSeed short heightSmooth η hη
+  have accurate := fun x v ↦ (metric x v).1
+  have relative (x : M) (v : TangentSpace IM x) :
+      |originalResidual g Fstar x v v| ≤ (1/2:ℝ)*g.inner x v v := by
+    obtain ⟨lower,upper⟩ := (metric x v).2
+    change |g.inner x v v - inducedMetric (I := IM) Fstar x v v| ≤ _
+    rw [abs_of_nonneg (sub_nonneg.mpr upper)]
+    linarith only [lower]
+  have square : C^2 ≤ P^2 := (sq_le_sq₀ hC.le hP.le).mpr (le_max_right _ _)
+  have paid : η*C^2 ≤ h := calc
+    η*C^2 ≤ η*(2*P^2) := mul_le_mul_of_nonneg_left (by linarith only [square,sq_nonneg P]) hη.le
+    _ = h := div_mul_cancel₀ h denom.ne'
+  have zeroOrder := chartPrice Fstar 1 η h hη.le hp.le paid
+    (fun x v ↦ by simpa only [one_pow,div_one] using accurate x v)
+  obtain ⟨installed,_,_,_,_,_⟩ := exists_physicalInstallationTo_of_preserved_height auxiliary H project
+    (fun _ ↦ Fstar) 0 (half_pos margins.1).le (show 0 ≤ db/4 by linarith [margins.2.1]) (fun _ _ ↦ height)
+  refine ⟨η,hη,Fstar,smooth,height,accurate,fun x v ↦ (metric x v).2,?_⟩
+  intro J cap hcap
+  let early := physicalUniformThreshold A (fun _ ↦ firstBlock) (fun _ ↦ firstCap) ρ hρ
+  have fits : h ≤ early 0 :=
+    (physicalInitialAmplitude_spec A (fun _ ↦ firstBlock) (fun _ ↦ firstCap) ρ hρ (fun _ ↦ positive)).2.2
+  obtain ⟨δ,hδ,size,unit,entrances⟩ := exists_radius_physicalBlockEntrance A (fun _ ↦ firstBlock)
+    g Fstar smooth 1 h zero_lt_one hp hsmall early ρ fits (max J firstBlock.grade)
+    (le_max_right _ _) zeroOrder cap hcap
+  let s : {r : ℝ // 0 < r} := ⟨δ,hδ⟩
+  refine ⟨s,size,unit,?_⟩
+  intro c
+  have observed := entrances s le_rfl c unit
+  constructor
+  · intro i y hy native
+    have physical : c i + (s:ℝ) • y ∈ tsupport (A.cutoff i) := by
+      change y ∈ tsupport (nativeOuterCutoff (A.cutoff i) (c i) s) at hy
+      rwa [nativeOuterCutoff_tsupport] at hy
+    refine ⟨first Fstar smooth relative i (c i) s y physical,?_,?_⟩
+    · intro k hk hJ
+      simpa only [div_one] using observed.referencePosition i y hy k hk hJ
+    · intro k _ hJ
+      have jet := observed.tensor i y hy k hJ
+      change ‖iteratedFDeriv ℝ k (chartHistoryTensor g ((s:ℝ)*1) Fstar
+        (nativeChart (A.chart i) (c i) s)) y‖ ≤ h at jet
+      rw [physicalMultiplier_nativeHistory_jet g Fstar 1 (A.chart i) (A.smoothChart i) (c i) s
+        (A.supportCutoff i physical) k] at jet
+      simpa only [chartHistoryTensor,one_pow,inv_one,one_smul] using jet
+  · intro B analytic sameBlock sameCap threshold
+    have sameHeight : physicalInitialAmplitude A B analytic ρ hρ = h :=
+      physicalInitialAmplitude_initial_congr A B (fun _ ↦ firstBlock) analytic (fun _ ↦ firstCap) ρ hρ
+        sameBlock sameCap
+    have transported : PhysicalEntryAtScale A c s unit B g Fstar 1 h hp hsmall threshold ρ
+        (max J firstBlock.grade) := by
+      refine ⟨?_,observed.tensor,observed.referencePosition⟩
+      simpa only [BlockEntrance,PhysicalIterationStandard,threshold,early,physicalUniformThreshold,
+        sameBlock,sameCap] using observed.entrance
+    refine ⟨sameHeight,transported,?_⟩
+    intro β grades exponents ha hβ0 hβ observe packets
+    simpa only [mul_one] using
+      run B grades exponents β analytic ha hβ0 hβ c s unit observe 1 zero_lt_one le_rfl Fstar smooth
+        installed relative h hp hsmall transported.entrance packets
+
 /-- The first derivative class is fixed by the metric and atlas. After the
 graph and a finite order are known, one smaller radius pays its higher
 derivatives on every observed chart and is used in the guarded run. -/
@@ -1334,51 +1475,24 @@ theorem exists_short_seed_guarded_run_with_initial_jet_bounds (hn : 7 ≤ n)
                 PhysicalRunHeightConvergence (fun j ↦ project ∘ maps j) (project ∘ P) d tail
                   (‖project‖*price) (‖project‖*(price*σ)) (ρ/4) (cb/2) (db/2)) := by
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
-  let project := Reference.criticalHeightReadout n hn
-  obtain ⟨refUpper,hUpper,refFloor,hFloor,first⟩ :=
-    NativeEllipticity.exists_finite_native_firstJetClass g A.chart A.smoothChart
-      (fun i ↦ tsupport (A.cutoff i)) A.compactCutoff A.supportCutoff
-  obtain ⟨seed,H,read,smoothSeed,embed,rank,short,heightSmooth,injective,immersion⟩ :=
-    exists_short_critical_seed_with_height hn g
-  obtain ⟨cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,prices⟩ :=
-    exists_small_residual_guarded_quartic_run_with_metric A hA g auxiliary project H
-      (heightSmooth.of_le (by simp)) injective immersion
+  obtain ⟨refUpper,refFloor,hUpper,hFloor,seed,H,read,smoothSeed,embed,rank,short,heightSmooth,injective,
+    immersion,cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,prepare⟩ :=
+    exists_short_seed_guarded_run_with_late_blocks hn A hA g auxiliary
   refine ⟨refUpper,refFloor,hUpper,hFloor,seed,H,read,smoothSeed,embed,rank,short,heightSmooth,injective,immersion,
     cb,db,upper,floor,ρ,margins,hu,hf,hρ,hρ1,?_⟩
   intro comparison velocity
-  obtain ⟨B,price,schedules⟩ := prices comparison velocity
-  refine ⟨B,price,?_⟩
+  obtain ⟨B,prices,observe⟩ := exists_physicalBlockFamily A comparison velocity
+  refine ⟨B,prices,?_⟩
   intro β analytic ha hβ0 hβ threshold h hp hsmall
-  obtain ⟨η,hη,run⟩ := schedules β analytic ha hβ0 hβ
-  obtain ⟨Fstar,smooth,height,metric⟩ :=
-    exists_small_residual_graph_with_metric_bounds hn g seed H read smoothSeed short heightSmooth η hη
-  have accurate := fun x v ↦ (metric x v).1
-  have relative (x : M) (v : TangentSpace IM x) :
-      |originalResidual g Fstar x v v| ≤ (1/2:ℝ)*g.inner x v v := by
-    obtain ⟨lower,upper⟩ := (metric x v).2
-    change |g.inner x v v - inducedMetric (I := IM) Fstar x v v| ≤ _
-    rw [abs_of_nonneg (sub_nonneg.mpr upper)]
-    linarith only [lower]
-  refine ⟨η,hη,Fstar,smooth,height,accurate,fun x v ↦ (metric x v).2,?_⟩
+  obtain ⟨η,hη,Fstar,smooth,height,accurate,metric,scales⟩ := prepare (B 0) (analytic 0) (ha 0)
+  refine ⟨η,hη,Fstar,smooth,height,accurate,metric,?_⟩
   intro J cap hcap
-  obtain ⟨rad,hrad,slow⟩ := exists_finite_native_slow_radius Fstar smooth A.chart A.smoothChart
-    (fun i ↦ chartTensorField (A.chart i) (originalResidual g Fstar))
-    (fun i ↦ chartTensorField_originalResidual_contDiffOn (A.chart i) (A.smoothChart i) g Fstar smooth)
-    (fun i ↦ tsupport (A.cutoff i)) A.compactCutoff A.supportCutoff 1 h zero_lt_one hp (max J (B 0).grade)
-  obtain ⟨s,hsize,hs,atCenter⟩ := run Fstar smooth height accurate (min cap rad) (lt_min hcap hrad)
-  refine ⟨s,hsize.trans (min_le_left _ _),hs,?_⟩
+  obtain ⟨s,hsCap,hs,centers⟩ := scales J cap hcap
+  refine ⟨s,hsCap,hs,?_⟩
   intro c
-  refine ⟨?_,atCenter c⟩
-  intro i y hy native
-  have physical : c i + (s:ℝ) • y ∈ tsupport (A.cutoff i) := by
-    change y ∈ tsupport (nativeOuterCutoff (A.cutoff i) (c i) s) at hy
-    rwa [nativeOuterCutoff_tsupport] at hy
-  obtain ⟨position,tensor⟩ := slow i s (hsize.trans (min_le_right _ _)) (c i) y physical
-  refine ⟨first Fstar smooth relative i (c i) s y physical,?_,?_⟩
-  · intro k hk hJ
-    simpa only [div_one] using position k hk hJ
-  · intro k hk hJ
-    simpa only [one_pow,inv_one,one_smul] using tensor k hk hJ
+  obtain ⟨jets,tails⟩ := centers c
+  obtain ⟨_,_,run⟩ := tails B analytic rfl rfl
+  exact ⟨jets,run β (fun r ↦ (prices r).1) (fun r ↦ (prices r).2.1) ha hβ0 hβ (observe c s hs)⟩
 
 end InitialReferenceJets
 
@@ -1614,6 +1728,7 @@ theorem exists_short_seed_chart_priced_run_with_metric (hn : 7 ≤ n)
 #print axioms exists_small_residual_guarded_quartic_run_with_metric
 #print axioms exists_small_residual_graph_with_metric_bounds
 #print axioms exists_small_residual_graph_of_short_seed
+#print axioms exists_short_seed_guarded_run_with_late_blocks
 #print axioms exists_short_seed_guarded_run_with_initial_jet_bounds
 #print axioms exists_short_seed_small_residual_guarded_quartic_run_with_metric
 #print axioms physicalInstallationNativeCost_le_of_chart_bounds
