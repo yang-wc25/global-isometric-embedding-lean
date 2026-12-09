@@ -30,8 +30,8 @@ local instance (priority := 2100) coefficientClassFormNorm {Z : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] : SeminormedAddCommGroup (ChartForm Z) :=
   inferInstanceAs (SeminormedAddCommGroup (Z →L[ℝ] (Z →L[ℝ] ℝ)))
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
 
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -42,7 +42,7 @@ local notation "State" => PhysicalIterationState (n := n) (M := M)
 /-- Later source allowances can change after the reference is attained.
 At block zero, using exactly the attained initial amplitude preserves the
 initial amplitude and pays all of its original non-analytic guards. -/
-theorem physicalInitialAmplitude_at_initial_height (A : BufferedScalarAtlas ι n M)
+theorem physicalInitialAmplitude_at_initial_height (A : BufferedScalarAtlas «ι» n M)
     (B : ℕ → TransferBlock) (initial analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (same : analytic 0 = physicalInitialAmplitude A B initial ρ hρ) :
     physicalUniformThreshold A B analytic ρ hρ 0 = physicalInitialAmplitude A B initial ρ hρ ∧
@@ -61,18 +61,18 @@ theorem physicalInitialAmplitude_at_initial_height (A : BufferedScalarAtlas ι n
 /-- The finite solver consumes these actual first arrays at the incoming
 state, with the original demand and the original physical comparison.
 No positive-order norm of that incoming state is an extra input. -/
-def PhysicalComparisonCoefficientClass (A : BufferedScalarAtlas ι n M)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (B : ℕ → TransferBlock)
+def PhysicalComparisonCoefficientClass (A : BufferedScalarAtlas «ι» n M)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (B : ℕ → TransferBlock)
     (g : Reference.Draft.Metric n M) (Fstar : M → Y)
     (analytic : ℕ → ℝ) (ρ : ℝ) : Prop :=
   ∀ r (p : State), p.amplitude ≤ analytic r → ‖p.low A c s‖ ≤ ρ →
     ∀ μ : ℝ, 0 < μ → μ ≤ 1 →
     let width := p.width*p.amplitude^(B r).ε
     let σ := (s : ℝ)*μ
-    let D := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+    let «D» := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
     ∀ j : ℕ, 2 ≤ j → j ≤ (B (r+1)).grade → ∀ a z, z ∈ A.observationSet c s a →
       width^(j-1) * ‖iteratedFDeriv ℝ j
-        (physicalComparisonFirstArray A c s (B r).grade width μ Fstar p.position D a) z‖ ≤ 1
+        (physicalComparisonFirstArray A c s (B r).grade width μ Fstar p.position «D» a) z‖ ≤ 1
 
 /-- Prepay the first perturbation allowance using only the elected first
 block, next grade and low radius. The remaining block family, physical
@@ -84,12 +84,12 @@ The first analytic cap is clamped to the already installed h₀. All later
 caps are chosen from the actual fixed reference. This supplies the full
 comparison coefficient class on every admissible repetition of every
 block, and leaves the initial amplitude unchanged. -/
-theorem exists_prepaid_physical_coefficient_class (A : BufferedScalarAtlas ι n M)
+theorem exists_prepaid_physical_coefficient_class (A : BufferedScalarAtlas «ι» n M)
     (first : TransferBlock) (nextGrade : ℕ) (ρ : ℝ) (hρ : 0 < ρ) :
     ∃ firstCap : ℝ, 0 < firstCap ∧ ∀ initial : ℕ → ℝ,
       (∀ r, 0 < initial r) → initial 0 ≤ firstCap →
       ∀ B : ℕ → TransferBlock, B 0 = first → (B 1).grade = nextGrade →
-      ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+      ∀ (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
         (g : Reference.Draft.Metric n M) (Fstar : M → Y), ContMDiff IM IY ∞ Fstar →
       (∀ h u : ℝ, 0 < h → h ≤ physicalInitialAmplitude A B initial ρ hρ → 0 < u → u ≤ 1 →
         ∀ a j, 2 ≤ j → j ≤ (B 1).grade → ∀ z ∈ A.observationSet c s a,
@@ -122,29 +122,29 @@ theorem exists_prepaid_physical_coefficient_class (A : BufferedScalarAtlas ι n 
     | succ r => exact ⟨lt_min (hi _) (positive r),min_le_left _ _⟩
   have unchanged := physicalInitialAmplitude_at_initial_height A B initial analytic ρ hρ rfl
   refine ⟨analytic,booked,rfl,unchanged.1,unchanged.2,?_⟩
-  intro r p entry low μ hμ hμ1 width σ D j hj hJ a z hz
+  intro r p entry low μ hμ hμ1 width σ «D» j hj hJ a z hz
   cases r with
   | zero =>
     have hp : p.amplitude ≤ h₀ := entry
     have cap : p.amplitude ≤ firstCap := (hp.trans initialPaid).trans hfirst
     obtain ⟨_,_,_,rows⟩ := firstRows p.amplitude p.width p.positive cap p.width_pos p.width_le_one
     have ref := reference p.amplitude p.width p.positive hp p.width_pos p.width_le_one a j hj hJ z hz
-    have bound := (rows c s hs μ hμ.le hμ1 p.position p.smooth low).2 Fstar hstar D a j hj
+    have bound := (rows c s hs μ hμ.le hμ1 p.position p.smooth low).2 Fstar hstar «D» a j hj
       (by simpa only [next] using hJ) z hz (by simpa only [same] using ref)
     simpa only [width,same] using bound
   | succ r =>
     have cap : p.amplitude ≤ tail r := entry.trans (min_le_right _ _)
     exact laterRows r p.amplitude p.width p.positive cap p.width_pos p.width_le_one μ hμ.le hμ1
-      p.position p.smooth low D j hj hJ a z hz
+      p.position p.smooth low «D» j hj hJ a z hz
 
 /-- The original first state still enters the scheduler after clamping
 its analytic allowance to its attained amplitude. No installation datum,
 scale, reference position or positive-order table changes here. -/
-theorem physical_first_entrance_at_coefficient_cap (A : BufferedScalarAtlas ι n M)
+theorem physical_first_entrance_at_coefficient_cap (A : BufferedScalarAtlas «ι» n M)
     (B : ℕ → TransferBlock) (initial analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (hi : ∀ r, 0 < initial r)
     (same : analytic 0 = physicalInitialAmplitude A B initial ρ hρ)
-    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+    (c : «ι» → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
     (g : Reference.Draft.Metric n M) (Fstar : M → Y) (μ : ℝ) :
     let h := physicalInitialAmplitude A B initial ρ hρ
     let hp := (physicalInitialAmplitude_spec A B initial ρ hρ hi).1
@@ -165,7 +165,7 @@ theorem physical_first_entrance_at_coefficient_cap (A : BufferedScalarAtlas ι n
 comparison's first-array high table are supplied together. They refer to
 the same pair normalized by the physical multiplier sμ. -/
 theorem PhysicalComparisonCoefficientClass.actual_tables
-    {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : {r : ℝ // 0 < r}}
+    {A : BufferedScalarAtlas «ι» n M} {c : «ι» → X} {s : {r : ℝ // 0 < r}}
     {B : ℕ → TransferBlock} {g : Reference.Draft.Metric n M} {Fstar : M → Y}
     {analytic : ℕ → ℝ} {ρ : ℝ}
     (coefficients : PhysicalComparisonCoefficientClass A c s B g Fstar analytic ρ)
@@ -176,19 +176,19 @@ theorem PhysicalComparisonCoefficientClass.actual_tables
     (standard : PhysicalIterationStandard A c s hs B g Fstar ((s : ℝ)*μ) r p)
     (entry : p.amplitude ≤ physicalUniformThreshold A B analytic ρ hρ r)
     (low : ‖p.low A c s‖ ≤ ρ)
-    (i : ι) (z : X) (hz : z ∈ A.observationSet c s i)
+    (i : «ι») (z : X) (hz : z ∈ A.observationSet c s i)
     (observe : ExitObservation (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r)
       (B (r+1)).grade (A.nativeCharts c s i) z) :
     let width := p.width*p.amplitude^(B r).ε
     let σ := (s : ℝ)*μ
-    let D := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
-    let pair := smoothedCorrectionPair (B r).grade ((s : ℝ)*width) A.part A.chart A.cutoff p.position D
+    let «D» := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
+    let pair := smoothedCorrectionPair (B r).grade ((s : ℝ)*width) A.part A.chart A.cutoff p.position «D»
     (∀ k ≤ (B (r+1)).grade, width^k * ‖iteratedFDeriv ℝ k
       (fun y ↦ chartComparisonDemand p.amplitude (A.nativeCharts c s i) pair.2 y) z‖ ≤
         p.amplitude * exitGainPrice (n := n) (B r) (B (r+1)).grade ρ) ∧
       ∀ j : ℕ, 2 ≤ j → j ≤ (B (r+1)).grade → width^(j-1) * ‖iteratedFDeriv ℝ j
-        (physicalComparisonFirstArray A c s (B r).grade width μ Fstar p.position D i) z‖ ≤ 1 := by
-  intro width σ D pair
+        (physicalComparisonFirstArray A c s (B r).grade width μ Fstar p.position «D» i) z‖ ≤ 1 := by
+  intro width σ «D» pair
   have analyticPaid := entry.trans (physicalUniformThreshold_spec A B analytic ρ hρ ha r).2.2.1
   have exitPaid := entry.trans (physicalUniformThreshold_native A B analytic ρ hρ c s hs r).2
   refine ⟨?_,fun j hj hJ ↦ coefficients r p analyticPaid low μ hμ hμ1 j hj hJ i z hz⟩
