@@ -273,7 +273,7 @@ local notation "actualIso" => RealizedRoomReadings.rectangleIso H₀' U₀ E₀'
 local notation "num₀" => ResidualOrientationCover.Chart.numeric (NChart j₀) (show 0<cDim by omega)
 
 def fullRoomNumeric : localGroup trueGood V₀ cDim ≃+ ℤ :=
-  (NormalOrientationClass.underlyingGroup ((integral cDim).mapIso actualIso.symm ≪≫
+  (NormalOrientationClass.underlyingGroup ((integral cDim).mapIso (actualIso).symm ≪≫
     fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim)).trans num₀
 
 local notation "roomNum" => fullRoomNumeric (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
@@ -284,7 +284,7 @@ theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueG
   let p := place j₀ t
   have hp : p∈A₀' := hit.2
   have ht := hit.1
-  have eq : E₀' p=t.val.val := E₀'.right_inv ht
+  have eq : E₀' p=t.val.val := (E₀').right_inv ht
   have keep : E₀' p∈remaining := i.keep hp
   have bad : p∉U₀ := by
     intro ok
@@ -301,7 +301,7 @@ theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueG
     exact RealizedRoomReadings.to_ambient H₀' U₀ (H j₀).good E₀' remaining i.radii i.keep t.val hit
       ambientGood hg.choose hg.choose_spec.1 match₀ t.property cDim v
   rw [S.read j₀ t ht (i.guard_inside hp).1 bad v]
-  change num₀ (((integral cDim).map actualIso.inv ≫
+  change num₀ (((integral cDim).map (actualIso).inv ≫
       (fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim).hom)
         (v.val ⟨V₀,nearZ i t hit⟩))=num₀ _
   rw [fullIso_hom,← (integral cDim).map_comp]
@@ -313,12 +313,12 @@ theorem fullRoomNumeric_value (t : Disc) (hit : t.val∈V₀) (v : costalk trueG
 def fullRoomTangent : X₀ i ⟶ TopCat.of (Base (F := (H j₀).germ.residual) (a := origin j₀) i.radii.s) := by
   let u : X₀ i → ModelAt j₀ := fun w => place j₀ (π₀ i w)
   have onBase : Continuous (fun w : X₀ i => (π₀ i w).val) :=
-    foot.hom.continuous.comp continuous_subtype_val
+    (foot).hom.continuous.comp continuous_subtype_val
   have c : Continuous (fun w : X₀ i => (π₀ i w).val.val) := continuous_subtype_val.comp onBase
-  have cu : Continuous u := E₀'.symm.continuousOn.comp_continuous c (fun w => w.property.1)
-  have cp : Continuous fun w : X₀ i => H₀'.chart (u w) :=
-    H₀'.chart.continuousOn.comp_continuous cu (fun w => w.property.2.1)
-  exact TopCat.ofHom ⟨fun w => ⟨(H₀'.chart (u w)).1,w.property.2.2.1⟩,cp.fst.subtype_mk _⟩
+  have cu : Continuous u := (E₀').symm.continuousOn.comp_continuous c (fun w => w.property.1)
+  have cp : Continuous fun w : X₀ i => (H₀').chart (u w) :=
+    (H₀').chart.continuousOn.comp_continuous cu (fun w => w.property.2.1)
+  exact TopCat.ofHom ⟨fun w => ⟨((H₀').chart (u w)).1,w.property.2.2.1⟩,cp.fst.subtype_mk _⟩
 
 local notation "base₀" => fullRoomTangent (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H i
@@ -327,8 +327,8 @@ local notation "negχ" => fullRoomSheet_deck (f := f) (lo := lo) (hi := hi) (cod
 
 include S in
 def fullRoomOperator : Operator (τ₀ i) cDim (NestedNormalFlags.region deckFull trueGood (carrier i)) :=
-  move actualIso.hom (original H₀' U₀ (H j₀).good (τ₀ i) base₀ (χ i) (fun _ => rfl) negχ
-    cDim (by omega) (H j₀).dim (num₀.symm 1) i.radii.hr i.radii.box)
+  move (actualIso).hom (original H₀' U₀ (H j₀).good (τ₀ i) base₀ (χ i) (fun _ => rfl) negχ
+    cDim (by omega) (H j₀).dim ((num₀).symm 1) i.radii.hr i.radii.box)
 
 local notation "entry" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R
   hR hf hs metric hn inj η frames H S
@@ -338,31 +338,31 @@ theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
     classOf _ cDim (atVertex (entry i) σ)=(prim w.val).val ⟨V₀,nearZ i (π₀ i w) w.property⟩ := by
   intro w
   let A := original H₀' U₀ (H j₀).good (τ₀ i) base₀ (χ i) (fun _ => rfl) negχ
-    cDim (by omega) (H j₀).dim (num₀.symm 1) i.radii.hr i.radii.box
-  apply roomNum.injective
+    cDim (by omega) (H j₀).dim ((num₀).symm 1) i.radii.hr i.radii.box
+  apply (roomNum).injective
   rw [fullRoomNumeric_value (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i
     (π₀ i w) w.property (prim w.val)]
-  change num₀ (((integral cDim).map actualIso.inv ≫ (fullIso H₀' U₀ (H j₀).good i.radii.s
-    i.radii.r i.radii.hs i.radii.hr i.radii.box cDim).hom) (classOf _ _ (atVertex (move actualIso.hom A) σ)))=_
+  change num₀ (((integral cDim).map (actualIso).inv ≫ (fullIso H₀' U₀ (H j₀).good i.radii.s
+    i.radii.r i.radii.hs i.radii.hr i.radii.box cDim).hom) (classOf _ _ (atVertex (move (actualIso).hom A) σ)))=_
   rw [move_vertex]
-  have cancel : (integral cDim).map actualIso.inv ((integral cDim).map actualIso.hom (classOf _ _ (atVertex A σ)))=
+  have cancel : (integral cDim).map (actualIso).inv ((integral cDim).map (actualIso).hom (classOf _ _ (atVertex A σ)))=
       classOf _ _ (atVertex A σ) := by
     change ((integral cDim).mapIso actualIso).inv (((integral cDim).mapIso actualIso).hom _)=_
     exact ((NormalOrientationClass.underlyingGroup ((integral cDim).mapIso actualIso)).symm_apply_apply _)
   change num₀ ((fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs i.radii.hr i.radii.box cDim).hom
-    ((integral cDim).map actualIso.inv ((integral cDim).map actualIso.hom _)))=_
+    ((integral cDim).map (actualIso).inv ((integral cDim).map (actualIso).hom _)))=_
   rw [cancel,fullIso_hom]
   change num₀ ((integral cDim).map (read H₀' U₀ (H j₀).good i.radii.s i.radii.r)
     (classOf _ _ (atVertex A σ)))=_
   rw [OriginalNormalProductComparison.read_vertex H₀' U₀ (H j₀).good (τ₀ i) base₀ (χ i) (fun _ => rfl)
-    negχ cDim (by omega) (H j₀).dim (num₀.symm 1) i.radii.hr i.radii.box σ,
+    negχ cDim (by omega) (H j₀).dim ((num₀).symm 1) i.radii.hr i.radii.box σ,
     map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
   exact fullRoomSheet_at (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H S i w
 
 theorem fullRoom_off_degree (k : ℕ) (neq : k≠cDim) :
     IsZero (Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
   IsZero.of_iso (original_off (H j₀).germ.read.ker cDim (by omega) (H j₀).dim k neq)
-    ((integral k).mapIso actualIso.symm ≪≫ fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs
+    ((integral k).mapIso (actualIso).symm ≪≫ fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs
       i.radii.hr i.radii.box k)
 
 theorem fullRoom_off (k : ℕ) (high : cDim<k) :
@@ -403,7 +403,7 @@ theorem fullEnergyPrimitive_stable :
       (fullEnergyRoomGuard_near (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames H)
       (fullEnergyRoom_sign (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c b R hR H) t V hV
     have roomNear : inside i ∈ 𝓝 (foot w) := mem_interior_iff_mem_nhds.mp atW
-    have sheetNear : foot ⁻¹' inside i ∈ 𝓝 w := foot.hom.continuous.continuousAt.tendsto roomNear
+    have sheetNear : foot ⁻¹' inside i ∈ 𝓝 w := (foot).hom.continuous.continuousAt.tendsto roomNear
     exact ⟨i,mem_interior_iff_mem_nhds.mpr sheetNear,small⟩
   · intro i w
     have singleton : ({χ i w} : Set Sheet)∈𝓝 (χ i w) := (isOpen_discrete _).mem_nhds rfl

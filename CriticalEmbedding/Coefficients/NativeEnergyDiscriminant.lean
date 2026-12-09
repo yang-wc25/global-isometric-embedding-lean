@@ -256,7 +256,7 @@ theorem retained_discriminants_closed
   have large : IsClosed BigΔ := by
     rw [eq]
     exact isClosedMap_fst_of_compactSpace _ closed
-  exact ⟨large.preimage smallToBig.hom.continuous,large⟩
+  exact ⟨large.preimage (smallToBig).hom.continuous,large⟩
 
 /-- The original projection identifies the retained nonpolar incidence
 with the entire discriminant, using the same energy and polynomial. -/

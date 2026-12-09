@@ -147,7 +147,7 @@ theorem materialPairRead_smooth (ord : lo≤hi) (radius : OldLine n → M×ℝ �
 
 def materialMarkColumn (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (v : UnitMark) (q : Parameter) (l : OldLine n) : FourEnergy →L[ℝ] Nrm v.1.1 :=
-  (Nrm v.1.1).orthogonalProjectionOnto.comp ((Ωat B radius ord) (materialRawDecode q) v.1 (ℓ.symm l))
+  (Nrm v.1.1).orthogonalProjectionOnto.comp ((Ωat B radius ord) (materialRawDecode q) v.1 ((ℓ).symm l))
 
 theorem materialMarkColumn_residual_eq (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (v : UnitMark) (p q : Parameter)

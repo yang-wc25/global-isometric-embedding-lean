@@ -204,10 +204,10 @@ the central sphere and polynomial. The fixed polynomial leaves the
 mark derivative and the held equation coordinates unchanged. -/
 theorem energy_normal_derivatives (v : Par) (w : Tg) :
     trueQuotient G.read B₀ valid
-        (B₀.toLinearMap.range.mkQ (fderiv ℝ (fun p => Eqn fr (p,k)) (0,u) v))=
+        ((B₀).toLinearMap.range.mkQ (fderiv ℝ (fun p => Eqn fr (p,k)) (0,u) v))=
         fderiv ℝ G.residual (0,u) v ∧
       trueQuotient G.read B₀ valid
-        (B₀.toLinearMap.range.mkQ (fderiv ℝ (fun t : Tg => Eqn fr ((t,u),k)) 0 w))=
+        ((B₀).toLinearMap.range.mkQ (fderiv ℝ (fun t : Tg => Eqn fr ((t,u),k)) 0 w))=
         fderiv ℝ (fun t : Tg => G.residual (t,u)) 0 w := by
   have mv : G.mark (0,u)=k := G.mark_at
   have regular : Bijective (G.read.comp (fderiv ℝ (fun v => Eqn fr ((0,u),v)) (G.mark (0,u)))) := by

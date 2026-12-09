@@ -235,7 +235,7 @@ local notation "coordSheet" => Bundle.Trivialization.preimageHomeomorph (S.atlas
 
 include S in
 def fullRoomCoordinates : X₀ i ≃ₜ tan × Sheet :=
-  pre.trans (coordSheet.trans (baseChart.prodCongr (Homeomorph.refl Sheet)))
+  (pre).trans ((coordSheet).trans ((baseChart).prodCongr (Homeomorph.refl Sheet)))
 
 local notation "roomChart" => fullRoomCoordinates (f := f) (lo := lo) (hi := hi) (code := code)
   D raw z m ρ sf θ d ds δ C ε x s c b R

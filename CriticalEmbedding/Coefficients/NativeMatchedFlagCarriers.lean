@@ -192,7 +192,7 @@ theorem covered_near {B₁ I₁ X : Type} [TopologicalSpace X] [TopologicalSpace
 
 theorem center_mark : ν p=(H).mark := by
   have hit := mark_is_root (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R canonical (fDisc p)
-  exact fullEnergy_root_singleton (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R a (H).basis 0 p.val.property
+  exact fullEnergy_root_singleton (f := f) (lo := lo) (hi := hi) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R a (H).basis 0 (p).val.property
     (H).mark (H).center_hit _ hit
 
 /-- The actual two marked supports are neighborhoods of each lift of

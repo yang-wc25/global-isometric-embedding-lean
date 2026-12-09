@@ -186,7 +186,7 @@ local notation "AtMark" => fullEnergyMarkedRoot (M := M) (n := n) (pos := pos) (
 local notation "Chart" => originalProjectorChart z.oldRows basis idx
 local notation "Rep" => energyHemisphereFamily R a.val
 
-def chartNonpolarIncidence : Set ((Tg×P)×Model) := {q | q.2∈Chart.source ∧
+def chartNonpolarIncidence : Set ((Tg×P)×Model) := {q | q.2∈(Chart).source ∧
   (∀ i,Rep q.1.1 i-(Chart q.2).val.2.2 i (Rep q.1.1 i)≠0) ∧ AtMark (Rep q.1.1) (pol q.1.2) (Chart q.2)}
 
 local notation "InChart" => chartNonpolarIncidence (M := M) (n := n) (pos := pos) (Nmin := Nmin)
@@ -265,25 +265,25 @@ theorem exceptional_in_real_coordinates (metric : ContMDiffRiemannianMetric 𝓘
       have inTarget := smoothImagesIn.source_le_target marked where'
       have hL : L≠0 := inTarget.2.1
       have markEq : leftRecord z.oldRows (AngleLift v) L hL=Chart k := Subtype.ext same
-      have target : leftRecord z.oldRows (AngleLift v) L hL ∈ Chart.target := by
+      have target : leftRecord z.oldRows (AngleLift v) L hL ∈ (Chart).target := by
         rw [markEq]
-        exact Chart.map_source hk
+        exact (Chart).map_source hk
       have mU := (rawProjectorDomain_iff z.oldRows basis idx (v,L) hL).mpr target
       refine ⟨q,⟨where',inU t,mU⟩,Prod.ext (Prod.ext (rec t) rfl) ?_⟩
       exact (rawProjector_coordinates_record z.oldRows basis idx (v,L) hL).trans
-        ((congrArg Chart.symm markEq).trans (Chart.left_inv hk))
+        ((congrArg (Chart).symm markEq).trans ((Chart).left_inv hk))
     · rintro y ⟨⟨⟨A,p⟩,v,L⟩,⟨⟨en,hL,nonpolar,hit⟩,positive,markOpen⟩,rfl⟩
       have eq := reverse A positive en
       let m' := leftRecord z.oldRows (AngleLift v) L hL
       have mem := (rawProjectorDomain_iff z.oldRows basis idx (v,L) hL).mp markOpen
-      have coord : rawProjectorCoordinates basis idx (v,L)=Chart.symm m' :=
+      have coord : rawProjectorCoordinates basis idx (v,L)=(Chart).symm m' :=
         rawProjector_coordinates_record z.oldRows basis idx (v,L) hL
       have restore : Chart (rawProjectorCoordinates basis idx (v,L))=m' :=
-        (congrArg (fun k : Model => Chart k) coord).trans (Chart.right_inv mem)
+        (congrArg (fun k : Model => Chart k) coord).trans ((Chart).right_inv mem)
       refine ⟨?_,?_,?_⟩
-      · change rawProjectorCoordinates basis idx (v,L) ∈ Chart.source
+      · change rawProjectorCoordinates basis idx (v,L) ∈ (Chart).source
         rw [coord]
-        exact Chart.map_target mem
+        exact (Chart).map_target mem
       · change ∀ i,Rep (energyProductCoordinates R a.val A) i-
           (Chart (rawProjectorCoordinates basis idx (v,L))).val.2.2 i (Rep (energyProductCoordinates R a.val A) i)≠0
         rw [eq,restore]
