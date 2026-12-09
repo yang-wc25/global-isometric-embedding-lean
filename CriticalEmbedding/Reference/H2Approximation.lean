@@ -1124,7 +1124,8 @@ private theorem contMDiff_real_rankOne_self {F D M : Type*}
     (hN : ContMDiff 𝓘(ℝ,D) 𝓘(ℝ,F) ∞ N) :
     ContMDiff 𝓘(ℝ,D) 𝓘(ℝ,F →L[ℝ] F) ∞ (fun x ↦ InnerProductSpace.rankOne ℝ (N x) (N x)) := by
   let B : F →L[ℝ] (F →L[ℝ] (F →L[ℝ] F)) := InnerProductSpace.rankOne ℝ
-  have hB : ContMDiff 𝓘(ℝ,F) 𝓘(ℝ,F →L[ℝ] (F →L[ℝ] F)) ∞ B := B.contDiff.contMDiff
+  have hB : ContMDiff 𝓘(ℝ,F) 𝓘(ℝ,F →L[ℝ] (F →L[ℝ] F)) ∞ B :=
+    ContinuousLinearMap.contMDiff (𝕜 := ℝ) (E := F) (F := F →L[ℝ] (F →L[ℝ] F)) (n := ∞) B
   exact (hB.comp hN).clm_apply hN
 
 theorem residualNormalSpace_smooth_rank {n : ℕ} {M : Type*} [TopologicalSpace M]
