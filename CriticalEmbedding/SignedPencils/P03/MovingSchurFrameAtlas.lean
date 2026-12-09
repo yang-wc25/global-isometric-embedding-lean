@@ -29,6 +29,10 @@ variable {S : Type s} {X : Type x} {Z : Type z} {K : Type k} {Y : Type t}
 
 private local instance movingSchurFrameAtlasWAddCommGroup (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
+private local instance movingSchurFrameAtlasBilinAddCommGroup : AddCommGroup (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (AddCommGroup (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
+private local instance movingSchurFrameAtlasBilinFinite : FiniteDimensional ℝ (LinearMap.BilinForm ℝ X) :=
+  inferInstanceAs (FiniteDimensional ℝ (X →ₗ[ℝ] X →ₗ[ℝ] ℝ))
 
 abbrev MovingSchurTupleSpace (S K Z X : Type*) [AddCommGroup K] [Module ℝ K]
     [AddCommGroup Z] [Module ℝ Z] [AddCommGroup X] [Module ℝ X] (G : ℕ) :=
@@ -73,8 +77,7 @@ private theorem chartTest_range (s₀ : S) (ht : Function.Injective (τ s₀)) (
     exact congrArg (τ s) ((testDomainEquiv τ s₀ ht).symm_apply_apply y)
 
 section Charts
-set_option maxHeartbeats 600000
-set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
 
 variable {G r J : ℕ} (O : Set S) (hO : IsOpen O) (hM : ContDiffOn ℝ ∞ M O) (hτ : ContDiffOn ℝ ∞ τ O)
   (hZ : finrank ℝ Z = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
@@ -148,7 +151,13 @@ theorem movingSchurFailure_local (s₀ : S) (hs₀ : s₀ ∈ O) (T₀ : K →�
       (Module.finrank_eq_card_basis (R' i)).trans (Module.finrank_eq_card_basis (R i)).symm
     have hbase : E (markTuple s T v) ∈ B := hB'
     rw [ha s T v] at hbase
-    obtain ⟨i,hi⟩ := mem_iUnion.mp (hcover s (row T) v hbase hsy hll hrr hf)
+    have hcov1 := hcover s (row T) v
+    have hcov2 := hcov1 hbase
+    have hcov3 := hcov2 hsy
+    have hcov4 := hcov3 hll
+    have hcov5 := hcov4 hrr
+    have hcov6 := hcov5 hf
+    obtain ⟨i,hi⟩ := mem_iUnion.mp hcov6
     obtain ⟨t,ht,he⟩ := hi
     exact mem_iUnion.mpr ⟨i,t,ht,(congrArg E.symm (he.trans (ha s T v).symm)).trans (E.symm_apply_apply _)⟩
 
