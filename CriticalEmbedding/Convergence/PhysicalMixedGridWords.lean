@@ -282,6 +282,7 @@ theorem mixedGrid_active_cuts {N : ℕ} [DecidableEq Cut] (chart : «ι» → Op
     (carried : ∀ a, (chart (W a).source).symm '' (W a).body ⊆ tsupport («π» (cut a))) (b : «ι») (z : X) :
     (activeIntegerPacketModes chart (fun a ↦ (W a).source) (fun a ↦ (W a).body) b z).image cut ⊆
       «π».fintsupport ((chart b).symm z) := by
+  classical
   intro c hc
   obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hc
   exact («π».mem_fintsupport_iff _ _).mpr (carried a (Finset.mem_filter.mp ha).2)
@@ -404,7 +405,7 @@ theorem mixedGrid_physical_fourier_sum (site : Site) (phase : κ → M → ℝ) 
   congr 1
   apply Finset.sum_congr rfl
   intro a _
-  simp only [angles,materialIntegerPhase_value]
+  simp only [angles,rows,materialIntegerPhase_value]
 
 end Installed
 
@@ -464,7 +465,7 @@ theorem mixedGrid_observed_principal (L : Site) (j : V ≃ₗ[ℝ] SymmetricSqua
     change integerReturnPrincipal j W.forcing (J u) (J v) y = _ at read
     have same : mask y = «π» c x := congrArg («π» c) (e.left_inv hit)
     have principal : integerReturnPrincipal j W.forcing (J u) (J v) y = ((«π» c x:ℝ):ℂ)*(f u v+f v u)/2 := by
-      simpa only [idJ,Function.comp_apply,e.right_inv target,same] using read
+      simpa only [f,MixedPhysicalSite.forcing,idJ,Function.comp_apply,e.right_inv target,same] using read
     simp only [observedIntegerCarrier,observedIntegerPrincipal,if_pos h]
     change (p*integerReturnPrincipal j W.forcing (J u) (J v) y).re = _
     rw [principal,grid_real_principal]
@@ -597,12 +598,13 @@ variable (base : Base → OpenPartialHomeomorph M (E n)) (window : Base → Set 
   (m d : ℕ) (U B C : MixedPhysicalWeight κ n M) (i : Fin 3)
   (cover : MixedPrimaryCover (site.withMaterialPhases phase wavelength) U)
   (origin : I → «ι») (P : I → Finset κ) (O : I → Set (E n)) (geometry : I → (κ →₀ ℤ) → MixedIntegerWord κ «ι» V F n q)
+set_option quotPrecheck false
 local notation "Lₘ" => site.withMaterialPhases phase wavelength
-local notation "labels" => (fun cut : I ↦ selectedReturnWordSet (P cut) (i.val+2) (O cut) (Lₘ.forcing U B C i (origin cut)))
+local notation "labels" => (fun cut : I ↦ selectedReturnWordSet (P cut) (i.val+2) (O cut) ((Lₘ).forcing U B C i (origin cut)))
 local notation "Nₘ" => Fintype.card (MixedGridEntries labels)
 local notation "cell" => mixedGridCell labels
 local notation "word" => mixedGridWord Lₘ labels origin geometry
-local notation "mask" => (fun (a : Fin Nₘ) (y : X) ↦ «π» (cell a) ((Lₘ.chart (word a).source).symm y))
+local notation "mask" => (fun (a : Fin Nₘ) (y : X) ↦ «π» (cell a) (((Lₘ).chart (word a).source).symm y))
 local notation "fees" => mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis R m d
 
 /-- Feed the elected finite grid directly to the stage constructor.
@@ -610,18 +612,18 @@ Only raw per-cell geometry, slow signed source charges and the mean
 sampler remain. The number of cells, label uniqueness and the final
 cutoff count are derived uniformly from the indicated partition. -/
 def mixedStageInput_of_native_grid
-    (raw : ∀ a, R.words j β basis (word a).blank (Lₘ.chart (word a).source) Lₘ.G Lₘ.slope Lₘ.amplitude (m+3+d))
+    (raw : ∀ a, R.words j β basis (word a).blank ((Lₘ).chart (word a).source) (Lₘ).G (Lₘ).slope (Lₘ).amplitude (m+3+d))
     (slow : ∀ a, MixedWordNativeSource j (word a) Lₘ U B C i (m+3+d) (mask a))
-    (inWindow : ∀ a, (Lₘ.chart (word a).source).symm '' (word a).outerBody ⊆ Lₘ.window (word a).source)
-    (band : ∀ a, let w := Lₘ.amplitude^(word a).exponent
-      Lₘ.δ ≤ w ∧ w ≤ 1 ∧ 0 < (word a).determinant ∧ Lₘ.δ^(1/2:ℝ) ≤ c.determinant*(word a).determinant ∧
-        w/(Real.sqrt w*(word a).determinant) ≤ c.determinant*Lₘ.amplitude^c.gap)
-    (depth : 3 ≤ c.gap*((d+1:ℕ):ℝ)) (gain : fees.1*((c.determinant:ℝ)*Lₘ.amplitude^c.gap) ≤ 1)
+    (inWindow : ∀ a, ((Lₘ).chart (word a).source).symm '' (word a).outerBody ⊆ (Lₘ).window (word a).source)
+    (band : ∀ a, let w := (Lₘ).amplitude^(word a).exponent
+      (Lₘ).δ ≤ w ∧ w ≤ 1 ∧ 0 < (word a).determinant ∧ (Lₘ).δ^(1/2:ℝ) ≤ c.determinant*(word a).determinant ∧
+        w/(Real.sqrt w*(word a).determinant) ≤ c.determinant*(Lₘ).amplitude^c.gap)
+    (depth : 3 ≤ c.gap*((d+1:ℕ):ℝ)) (gain : fees.1*((c.determinant:ℝ)*(Lₘ).amplitude^c.gap) ≤ 1)
     (reserve : c.cutLoss+((i.val+2:ℕ):ℝ)*cover.loss+c.seedLoss ≤ 1/40)
-    (seed : ∀ a, (word a).seed ≤ (c.seed:ℝ)*Lₘ.amplitude^(-c.seedLoss)*Lₘ.δ^(-3*(i.val:ℝ)/2))
+    (seed : ∀ a, (word a).seed ≤ (c.seed:ℝ)*(Lₘ).amplitude^(-c.seedLoss)*(Lₘ).δ^(-3*(i.val:ℝ)/2))
     (cutRate : (Fintype.card Base:ℝ)*2^n ≤ c.cut) (loss : 0 ≤ c.cutLoss) :=
   let W := fun a ↦ (word a).withFoldedSource j Lₘ U B C i (mask a)
-  have target (a : Fin Nₘ) : (W a).body ⊆ (Lₘ.chart (W a).source).target := by
+  have target (a : Fin Nₘ) : (W a).body ⊆ ((Lₘ).chart (W a).source).target := by
     have contains : (W a).body ⊆ (word a).outerBody := by
       apply mixedWordBody_subset _ (raw a).compact.isClosed
       intro y hy outside
@@ -630,11 +632,11 @@ def mixedStageInput_of_native_grid
     exact contains.trans ((raw a).sampledBody.trans ((raw a).sample.trans (raw a).inChart))
   have count := mixedGrid_cutCount_of_partition base window o s I «π» subordinate Lₘ j U B C i word cell mask
     (fun _ _ _ h ↦ h) target
-  have bound (b : «ι») (z : X) (_ : z ∈ Lₘ.obs b) :
-      (((activeIntegerPacketModes Lₘ.chart (fun a ↦ (W a).source) (fun a ↦ (W a).body) b z).image cell).card:ℝ) ≤
-        (c.cut:ℝ)*Lₘ.amplitude^(-c.cutLoss) := by
-    have large : (1:ℝ) ≤ Lₘ.amplitude^(-c.cutLoss) := by
-      simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge Lₘ.positive Lₘ.small
+  have bound (b : «ι») (z : X) (_ : z ∈ (Lₘ).obs b) :
+      (((activeIntegerPacketModes (Lₘ).chart (fun a ↦ (W a).source) (fun a ↦ (W a).body) b z).image cell).card:ℝ) ≤
+        (c.cut:ℝ)*(Lₘ).amplitude^(-c.cutLoss) := by
+    have large : (1:ℝ) ≤ (Lₘ).amplitude^(-c.cutLoss) := by
+      simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge (Lₘ).positive (Lₘ).small
         (show -c.cutLoss ≤ 0 by linarith)
     exact ((count b z).trans cutRate).trans (le_mul_of_one_le_right c.cut.2 large)
   mixedStageInput_of_material_cells j β basis site phase wavelength R c m d U B C i cover Nₘ word cell mask
