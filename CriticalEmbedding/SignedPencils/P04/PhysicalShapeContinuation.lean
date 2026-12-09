@@ -1,3 +1,5 @@
+import CriticalEmbedding.Foundations.Phase1.MetricProjection
+import CriticalEmbedding.SignedPencils.P02.SingularAdjoint
 import CriticalEmbedding.SignedPencils.P04.ActualCubicShapeDerivative
 import CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch
 
@@ -146,6 +148,146 @@ def ambientMixedAngularPencil (j : S ≃ₗ[ℝ] SymmetricSquare V) :
     StrongDual ℝ V →L[ℝ] (StrongDual ℝ V →L[ℝ] StrongDual ℝ S) :=
   (ContinuousLinearMap.precomp (StrongDual ℝ S) (contractionKernelCovectorOperator j.toLinearMap)).comp
     (ContinuousLinearMap.compL ℝ S V ℝ)
+
+/-- Extend the actual mixed pencil from the current stress kernel to the fixed ambient dual
+by orthogonal projection. -/
+def projectedMixedStressPencil (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] N)
+    (ξ : StrongDual ℝ V) : StrongDual ℝ V →L[ℝ] StrongDual ℝ S :=
+  ((ContinuousLinearMap.compL ℝ S S ℝ).flip C.ker.starProjection).comp (ambientMixedAngularPencil j ξ)
+
+theorem projectedMixedStressPencil_eq_extend (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] N)
+    (ξ β : StrongDual ℝ V) :
+    projectedMixedStressPencil j C ξ β = (mixedStressPencil j C ξ β).comp C.ker.orthogonalProjectionOnto := by
+  ext σ
+  rfl
+
+theorem projectedMixedStressPencil_read (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] N)
+    (ξ β : StrongDual ℝ V) (q : C.ker) :
+    projectedMixedStressPencil j C ξ β (q : S) = mixedStressPencil j C ξ β q := by
+  rw [projectedMixedStressPencil_eq_extend, ContinuousLinearMap.comp_apply,
+    C.ker.orthogonalProjectionOnto_mem_subspace_eq_self]
+
+/-- Extending a residual on the true kernel preserves its operator norm. -/
+theorem norm_extend_shapeKernelCovector (C : S →L[ℝ] N) (f : StrongDual ℝ C.ker) :
+    ‖f.comp C.ker.orthogonalProjectionOnto‖ = ‖f‖ := by
+  apply le_antisymm
+  · exact (f.opNorm_comp_le _).trans (by
+      simpa only [mul_one] using
+        mul_le_mul_of_nonneg_left C.ker.orthogonalProjectionOnto_norm_le (norm_nonneg f))
+  · apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    intro q
+    simpa only [ContinuousLinearMap.comp_apply, C.ker.orthogonalProjectionOnto_mem_subspace_eq_self]
+      using (f.comp C.ker.orthogonalProjectionOnto).le_opNorm (q : S)
+
+theorem projectedMixedStressPencil_ker (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] N)
+    (ξ : StrongDual ℝ V) : (projectedMixedStressPencil j C ξ).ker = (mixedStressPencil j C ξ).ker := by
+  ext β
+  change projectedMixedStressPencil j C ξ β = 0 ↔ mixedStressPencil j C ξ β = 0
+  constructor
+  · intro h
+    ext q
+    simpa only [projectedMixedStressPencil_read, ContinuousLinearMap.zero_apply] using
+      DFunLike.congr_fun h (q : S)
+  · intro h
+    simp [projectedMixedStressPencil_eq_extend, h]
+
+theorem projectedMixedStressPencil_finrank_range (j : S ≃ₗ[ℝ] SymmetricSquare V) (C : S →L[ℝ] N)
+    (ξ : StrongDual ℝ V) :
+    finrank ℝ (projectedMixedStressPencil j C ξ).range = finrank ℝ (mixedStressPencil j C ξ).range := by
+  have he : finrank ℝ (projectedMixedStressPencil j C ξ).range +
+      finrank ℝ (projectedMixedStressPencil j C ξ).ker = finrank ℝ (StrongDual ℝ V) :=
+    (projectedMixedStressPencil j C ξ).toLinearMap.finrank_range_add_finrank_ker
+  have hm := (mixedStressPencil j C ξ).finrank_range_add_finrank_ker
+  rw [projectedMixedStressPencil_ker] at he
+  omega
+
+theorem extend_mem_projectedMixedStressPencil_range_iff (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (C : S →L[ℝ] N) (ξ : StrongDual ℝ V) (f : StrongDual ℝ C.ker) :
+    f.comp C.ker.orthogonalProjectionOnto ∈ (projectedMixedStressPencil j C ξ).range ↔
+      f ∈ (mixedStressPencil j C ξ).range := by
+  constructor
+  · rintro ⟨β, hβ⟩
+    refine ⟨β, ?_⟩
+    ext q
+    change projectedMixedStressPencil j C ξ β = f.comp C.ker.orthogonalProjectionOnto at hβ
+    simpa only [projectedMixedStressPencil_read, ContinuousLinearMap.comp_apply,
+      C.ker.orthogonalProjectionOnto_mem_subspace_eq_self] using DFunLike.congr_fun hβ (q : S)
+  · rintro ⟨β, rfl⟩
+    exact ⟨β, projectedMixedStressPencil_eq_extend j C ξ β⟩
+
+/-- The fixed ambient representative depends continuously on the actual row and angle
+throughout the full-row-rank locus. -/
+theorem projectedMixedStressPencil_continuousOn (j : S ≃ₗ[ℝ] SymmetricSquare V) :
+    ContinuousOn (fun z : (S →L[ℝ] N) × StrongDual ℝ V => projectedMixedStressPencil j z.1 z.2)
+      {z | Function.Surjective z.1} := by
+  let Ω : Set ((S →L[ℝ] N) × StrongDual ℝ V) := {z | Function.Surjective z.1}
+  let e := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  have reg : ContDiffOn ℝ ∞ (fun z => metricKernelProjection e z.1) Ω :=
+    contDiffOn_metricKernelProjection (fun _ => e) Prod.fst contDiffOn_const contDiffOn_fst
+      (fun _ _ u hu => real_inner_self_pos.mpr hu) (fun _ hz => hz)
+  have proj : ContinuousOn (fun z => z.1.ker.starProjection) Ω :=
+    reg.continuousOn.congr fun z hz => (metricKernelProjection_eq_starProjection e
+      (fun _ _ => rfl) z.1 hz).symm
+  have pull := (ContinuousLinearMap.compL ℝ S S ℝ).flip.continuous.comp_continuousOn proj
+  exact pull.clm_comp ((ambientMixedAngularPencil j).continuous.comp continuous_snd).continuousOn
+
+private def rieszDualInnerProduct (D : Type*) [NormedAddCommGroup D] [InnerProductSpace ℝ D]
+    [FiniteDimensional ℝ D] : InnerProductSpace ℝ (StrongDual ℝ D) := by
+  let e : StrongDual ℝ D ≃ₗᵢ[ℝ] D := (InnerProductSpace.toDual ℝ D).symm
+  exact { toNormedSpace := inferInstance
+          inner x y := inner ℝ (e x) (e y)
+          norm_sq_eq_re_inner x := by
+            simpa only [e.norm_map] using (norm_sq_eq_re_inner (𝕜 := ℝ) (e x))
+          conj_inner_symm x y := inner_conj_symm (e x) (e y)
+          add_left x y z := by rw [map_add, inner_add_left]
+          smul_left x y r := by rw [map_smul, inner_smul_left] }
+
+/-- One norm bound for sections of the actual moving-kernel pencil on a compact
+family of surjective rows and angles of constant corank. -/
+theorem exists_uniform_mixedStressPencil_section {W : Type*} [NormedAddCommGroup W]
+    [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {X : Type*} [TopologicalSpace X]
+    {K : Set X} (hK : IsCompact K) (j : S ≃ₗ[ℝ] SymmetricSquare W)
+    (C : X → S →L[ℝ] N) (ξ : X → StrongDual ℝ W) (hC : ContinuousOn C K)
+    (hξ : ContinuousOn ξ K) (onto : ∀ x ∈ K, Function.Surjective (C x)) {k : ℕ}
+    (hker : ∀ x ∈ K, finrank ℝ (mixedStressPencil j (C x) (ξ x)).ker = k) :
+    ∃ price : ℝ, 0 < price ∧ ∃ T : (x : X) → StrongDual ℝ (C x).ker →L[ℝ] StrongDual ℝ W,
+      ∀ x ∈ K, (∀ f ∈ (mixedStressPencil j (C x) (ξ x)).range,
+        mixedStressPencil j (C x) (ξ x) (T x f) = f) ∧ ‖T x‖ ≤ price := by
+  letI := rieszDualInnerProduct W
+  letI := rieszDualInnerProduct S
+  let A := fun x => projectedMixedStressPencil j (C x) (ξ x)
+  have hA : ContinuousOn A K := (projectedMixedStressPencil_continuousOn (N := N) j).comp
+    (hC.prodMk hξ) (fun x hx => onto x hx)
+  have hrank (x : X) (hx : x ∈ K) :
+      finrank ℝ (A x).toLinearMap.range = finrank ℝ (StrongDual ℝ W) - k := by
+    change finrank ℝ (projectedMixedStressPencil j (C x) (ξ x)).range = _
+    rw [projectedMixedStressPencil_finrank_range]
+    have h := (mixedStressPencil j (C x) (ξ x)).finrank_range_add_finrank_ker
+    rw [hker x hx] at h
+    omega
+  obtain ⟨price, hp, U, hU⟩ :=
+    CriticalEmbedding.SignedPencils.P02.exists_uniform_range_section_of_constant_rank hK A hA hrank
+  let extend (x : X) : StrongDual ℝ (C x).ker →L[ℝ] StrongDual ℝ S :=
+    (ContinuousLinearMap.compL ℝ S (C x).ker ℝ).flip (C x).ker.orthogonalProjectionOnto
+  let T := fun x => (U x).comp (extend x)
+  refine ⟨price, hp, T, ?_⟩
+  intro x hx
+  obtain ⟨back, bound⟩ := hU x hx
+  constructor
+  · intro f hf
+    have mem : extend x f ∈ (A x).toLinearMap.range :=
+      (extend_mem_projectedMixedStressPencil_range_iff j (C x) (ξ x) f).mpr hf
+    have hb := (back (extend x f)).trans ((A x).toLinearMap.range.starProjection_eq_self_iff.mpr mem)
+    change projectedMixedStressPencil j (C x) (ξ x) (T x f) = f.comp (C x).ker.orthogonalProjectionOnto at hb
+    ext q
+    simpa only [projectedMixedStressPencil_read, ContinuousLinearMap.comp_apply,
+      (C x).ker.orthogonalProjectionOnto_mem_subspace_eq_self] using DFunLike.congr_fun hb (q : S)
+  · apply (T x).opNorm_le_bound hp.le
+    intro f
+    calc
+      ‖T x f‖ ≤ ‖U x‖ * ‖extend x f‖ := (U x).le_opNorm _
+      _ = ‖U x‖ * ‖f‖ := by rw [show ‖extend x f‖ = ‖f‖ from norm_extend_shapeKernelCovector _ _]
+      _ ≤ price * ‖f‖ := mul_le_mul_of_nonneg_right bound (norm_nonneg _)
 
 /-- Pull the moving stress kernel back to its reference fiber by the *actual*
 shape's kernel graph, and use the Euclidean Riesz map there. -/
@@ -356,3 +498,8 @@ end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_ordinary_angular_pivot
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_ordinary_mark_for_nearby_shapes
+#print axioms CriticalEmbedding.SignedPencils.P04.projectedMixedStressPencil_continuousOn
+#print axioms CriticalEmbedding.SignedPencils.P04.projectedMixedStressPencil_finrank_range
+#print axioms CriticalEmbedding.SignedPencils.P04.extend_mem_projectedMixedStressPencil_range_iff
+#print axioms CriticalEmbedding.SignedPencils.P04.norm_extend_shapeKernelCovector
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_uniform_mixedStressPencil_section
