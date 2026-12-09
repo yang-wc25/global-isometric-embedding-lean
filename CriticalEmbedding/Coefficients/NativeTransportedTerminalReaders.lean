@@ -23,7 +23,7 @@ local notation "IV" => 𝓘(ℝ,V)
 local notation "IG" => 𝓘(ℝ,G)
 local notation "IR" => 𝓘(ℝ,ℝ)
 
-variable (data : Recipe M m k) (f u : M → V) (b : M → Q) (δ : ℝ)
+variable (data : Recipe M m k) (f u : M → CriticalEmbedding.E d) (b : M → CriticalEmbedding.E (m+1)) (δ : ℝ)
     (hu : ContMDiff IM IV ∞ u) (hb : ContMDiff IM 𝓘(ℝ,Q) ∞ b)
     (hi : ∀ x,Injective (mfderiv IM IV u x)) (door : ProjectionDoor (n := n) f u)
     (weak : Fin k → M → V)
