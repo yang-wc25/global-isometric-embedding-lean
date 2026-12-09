@@ -231,6 +231,51 @@ theorem TerminalOldOperatorMaterials.held {J : ℕ} {O Z : Set X} {f : OldFrame 
 variable {Reg Id Donor Copy : Type*} [Fintype Id] [Fintype Donor] [Fintype Copy] {d : ℕ}
 local notation "Win" => Window Reg Id Donor Copy n d k
 
+/-- A complete normal-tensor table on the open observed room prices the full
+model. Regularity on the window domain follows from the installed raw
+Hessian, the updated reader, and the residual on that domain. -/
+theorem terminal_model_jet_of_full_normal {J : ℕ} {K U : Set X} {p : ShapePrices}
+    {initial : MainPacket.Event Id d → ℝ} {w : Win} {f : OldFrame n k q}
+    (history : ShapeInputs J K U initial p w f) (opened : IsOpen w.observations)
+    (ref : X → Y) (same : EqOn (nativeSecondFormArray ref)
+      (nativeSecondFormArray (w.old+w.Z)) w.observations)
+    {readerFee normalFee residualFee : ℝ}
+    (reader : JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) readerFee)
+    (full : JetBudget J nativeScale w.observations w.observations
+      (fun y ↦ w.μ⁻¹ • nativeSecondFormArray ref y) normalFee)
+    (residual : JetBudget J nativeScale w.domain w.observations (shapeResidual w f) residualFee) :
+    JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f)
+      ((2:ℝ)^J*readerFee*normalFee+residualFee) := by
+  let obs := w.observations
+  have moved : EqOn (fun y ↦ w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y)
+      (fun y ↦ w.μ⁻¹ • nativeSecondFormArray ref y) obs :=
+    fun y hy ↦ congrArg (fun H ↦ w.μ⁻¹ • H) (same hy).symm
+  have normal : JetBudget J nativeScale obs obs
+      (fun y ↦ w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y) normalFee := by
+    refine ⟨full.1.congr (fun _ hy ↦ moved hy),full.2.1,?_⟩
+    intro j hj y hy
+    rw [((moved.eventuallyEq_of_mem (opened.mem_nhds hy)).iteratedFDeriv ℝ j).eq_of_nhds]
+    exact full.2.2 j hj y hy
+  have localModel := terminal_shape_model_jet_of_updated_normal w f opened Subset.rfl history.valid.μ_pos
+    (show JetBudget J nativeScale obs obs (terminalCarrierReader w f) readerFee from
+      ⟨reader.1.mono history.valid.observed,reader.2⟩) normal
+    (show JetBudget J nativeScale obs obs (shapeResidual w f) residualFee from
+      ⟨residual.1.mono history.valid.observed,residual.2⟩)
+  have disp : ContDiffOn ℝ ∞ w.Z w.domain := by
+    have paid := history.displacementSmooth.const_smul w.μ
+    change ContDiffOn ℝ ∞ (w.μ • (w.μ⁻¹ • w.Z)) w.domain at paid
+    simpa only [smul_smul,mul_inv_cancel₀ history.valid.μ_pos.ne',one_smul] using paid
+  have raw := ((history.nativeOldSmooth.add disp).fderiv_of_isOpen history.valid.openDomain
+    (m := ∞) (by simp)).fderiv_of_isOpen history.valid.openDomain (m := ∞) (by simp)
+  have regular : ContDiffOn ℝ J (fun y ↦ readTensor (terminalCarrierReader w f y)
+      (fderiv ℝ (fderiv ℝ (w.old+w.Z)) y)) w.domain :=
+    ((ContinuousLinearMap.compL ℝ X Y Q).contDiff.comp_contDiffOn reader.1).clm_comp
+      (raw.of_le (by simp))
+  refine ⟨((regular.const_smul w.μ⁻¹).sub residual.1).congr ?_,localModel.2⟩
+  intro y _
+  change terminalShapeModel w f y = _ - (_ - terminalShapeModel w f y)
+  exact (sub_sub_cancel _ _).symm
+
 /-- Physical fields from the preceding stage, at its actual width and on the
 physical images of the observed points. -/
 abbrev PerformedTerminalField {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -875,6 +920,112 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_compact_materials
   exact geometry K U initial w f history small sameC (budget.trans (min_le_left ..)) oldMaterials
     modelTable.2 reader residual guard
 
+/-- The actual position recorded by the terminal installation determines its
+normal tensor on the open room. Both target constants disappear upon
+differentiating the position identity. -/
+theorem terminal_native_normal_eq_of_installed_position (atlas : BufferedScalarAtlas ι n M)
+    (c : ι → X) (s : {r : ℝ // 0 < r}) (F : M → Target) (i : ι) (u : X → Target)
+    {O : Set X} (opened : IsOpen O) (offset : Target)
+    (installed : EqOn (nativePosition (F ∘ ((atlas.chart i).symm : X → M)) (c i) s)
+      (fun y ↦ u y-offset) O) :
+    EqOn (nativeSecondFormArray (nativeReferenceMap atlas c s F i)) (nativeSecondFormArray u) O := by
+  let ref := nativeReferenceMap atlas c s F i
+  let fc := nativePosition (F ∘ ((atlas.chart i).symm : X → M)) (c i) s
+  have centered : fc = ref - fun _ ↦ (s:ℝ)⁻¹ • F ((atlas.chart i).symm (c i)) := by
+    funext y
+    exact smul_sub (s:ℝ)⁻¹ _ _
+  have df : fderiv ℝ fc = fderiv ℝ ref := by funext y; rw [centered,fderiv_sub_const]
+  have du : fderiv ℝ (fun y ↦ u y-offset) = fderiv ℝ u := by funext y; rw [fderiv_sub_const]
+  intro y hy
+  have germ : fc =ᶠ[𝓝 y] (fun t ↦ u t-offset) := installed.eventuallyEq_of_mem (opened.mem_nhds hy)
+  have d₁ : fderiv ℝ ref y = fderiv ℝ u y := by simpa only [df,du] using germ.fderiv_eq
+  have d₂ : fderiv ℝ (fderiv ℝ ref) y = fderiv ℝ (fderiv ℝ u) y := by
+    simpa only [df,du] using ((germ.fderiv (𝕜 := ℝ)).fderiv_eq)
+  change nativeSecondFormArray ref y = nativeSecondFormArray u y
+  simp only [nativeSecondFormArray,d₁,d₂]
+
+/-- The same four-part purchase uses either the observed updated normal tensor
+or the preterminal row table. Its selected price precedes the applied window. -/
+theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
+    (atlas : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (m N J : ℕ) (hJ : 1 ≤ J) (order : N ≤ J) (L a : ℝ) (ha : 0 < a)
+    (T : TerminalFourierData Reg Res Mode X Fib) (base : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label base) (criticalDim n) → ℝ)
+    (K U : Set X) (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T base i) U)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T base e) U) (hi : ∀ e, 0 ≤ initial e)
+    (α : ℝ) (hα : 0 < α) :
+    ∃ Cmin ≥ (1 : ℝ), ∀ C ≥ Cmin, ∀ (hist : ShapePrices)
+      (basisCost cutoffCost : Fin q → ℝ≥0) (useFullNormal : Bool) (roomPrice : ℝ),
+    ∃ δ radius R₀ framePrice strengthPrice Czero : ℝ, 0 < δ ∧ 0 < radius ∧ radius ≤ 1 ∧
+      0 ≤ R₀ ∧ 0 ≤ framePrice ∧ 0 ≤ strengthPrice ∧ 0 ≤ Czero ∧
+      ∀ (weight : Ord → X → ℝ) (pulseAmp pulseE : X → ℝ) (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
+      let data := terminalObservationData base weight pulseAmp pulseE rOrd rPulse rTerm
+      ∀ (w : Window Reg (Installation.TerminalMetricBudget.InstalledPacket.Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (f : OldFrame n (criticalDim n) q) (A : ℝ)
+      (ar ai : Res → (x : X) → Fin 2 → Fib x) (read : (x : X) → Fib x →ₗᵢ[ℝ] Target)
+      (axis : Ax → X → Target) (ratio phase : Ax → X → ℝ),
+      let Tact := {T with cosAccel := ar, sinAccel := ai}
+      T.PreservesEnergy ar ai → w.main = packet Tact data read axis → w.receiverSize = receivingScale data axis ratio →
+      w.receiverFirst = receivingFirst data (fun i ↦ fderiv ℝ (phase i)) → w.C = C →
+      w.μ = A*data.terminalRatio → (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+      ∀ history : ShapeInputs J K U initial hist w f, w.eOld+w.t+w.μ ≤ δ →
+      TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
+      (if useFullNormal = true then
+        IsOpen w.observations ∧ ∃ (c : ι → X) (i : ι) (F : M → Target) (offset : Target),
+          EqOn (nativePosition (F ∘ ((atlas.chart i).symm : X → M)) (c i) w.scale)
+            (fun y ↦ (w.old+w.Z) y-offset) w.observations ∧
+          JetBudget J nativeScale w.observations w.observations
+            (fun y ↦ w.μ⁻¹ • nativeSecondFormArray (nativeReferenceMap atlas c w.scale F i) y) roomPrice
+       else JetBudget J nativeScale w.domain w.observations (f.model w.C w.point) roomPrice) →
+      (∀ y ∈ w.observations, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel w f y)‖) →
+      TerminalSourceRowGeometryObservation atlas g m N L a α radius R₀ framePrice strengthPrice Czero
+        w f history.physicalOld := by
+  let admissible := fun H : Model ↦ ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v H‖
+  obtain ⟨K₀,_,Cmin,hmin,purchase⟩ := exists_four_part_terminal_smoothed_shape_floor_of_model_floor
+    (q := q) (Donor := Donor) (Copy := Copy) atlas g J hJ T base initial K U
+    hK hU hKU hφ hψ hi α hα admissible (fun _ h ↦ h)
+  refine ⟨Cmin,hmin,?_⟩
+  intro C hC hist basisCost cutoffCost useFullNormal roomPrice
+  obtain ⟨packetFee,_,modelOfHistory⟩ := exists_terminal_packet_model_jet_price
+    (Reg := Reg) (Donor := Donor) (Copy := Copy) (d := criticalDim n) (p := criticalDim n) (q := q)
+    J (materialPhase T base) K U hK hU hKU hφ hist
+  obtain ⟨KC,hKC,δ,hδ,V,_,rs,hrs,_,actual⟩ := purchase C hC hist
+  let modelPrice := if useFullNormal = true then (2:ℝ)^J*V*roomPrice+(K₀/C^2+KC*δ)
+    else roomPrice+packetFee
+  obtain ⟨cap,radius,R₀,P,E₀,Czero,hcap,hr,hr1,hR₀,hP,hE₀,hzero,geometry⟩ :=
+    exists_source_geometry_of_smoothed_rows (Reg := Reg) (Id := Installation.TerminalMetricBudget.InstalledPacket.Label base)
+      (Donor := Donor) (Copy := Copy) (d := criticalDim n) atlas g m N J order L a ha hist
+      basisCost cutoffCost C K₀ KC δ modelPrice V α rs hKC hα hrs
+  refine ⟨min δ cap,radius,R₀,P,E₀,Czero,lt_min hδ hcap,hr,hr1,hR₀,hP,hE₀,hzero,?_⟩
+  intro weight pulseAmp pulseE rOrd rPulse rTerm data w f A ar ai read axis ratio phase Tact energy realized
+    sizes first sameC amplitude unit history budget material roomJets floor
+  have packetPhase : w.main.phase = materialPhase T base := by
+    rw [realized]
+    funext l x
+    cases l <;> rfl
+  have small : w.μ ≤ cap := (le_add_of_nonneg_left (add_nonneg history.valid.oldError_nonneg history.valid.t_nonneg)).trans
+    (budget.trans (min_le_right ..))
+  obtain ⟨reader,residual,guard⟩ := actual weight pulseAmp pulseE rOrd rPulse rTerm w f A ar ai read axis ratio phase
+    energy realized sizes first sameC amplitude unit history (budget.trans (min_le_left ..)) (by
+      intro accel y hy
+      simpa only [admissible,terminalShapeModel,sameC,accel y (history.valid.observed hy)] using floor y hy)
+  have modelTable : JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) modelPrice := by
+    by_cases use : useFullNormal = true
+    · rw [if_pos use] at roomJets
+      obtain ⟨openV,c,i,F,offset,installed,full⟩ := roomJets
+      have same := terminal_native_normal_eq_of_installed_position atlas c w.scale F i (w.old+w.Z)
+        openV offset installed
+      have table := terminal_model_jet_of_full_normal history openV _ same reader full residual
+      have reserve : w.eOld+w.t+w.μ ≤ δ := budget.trans (min_le_left ..)
+      have fee : K₀/C^2+KC*(w.eOld+w.t+w.μ) ≤ K₀/C^2+KC*δ :=
+        add_le_add_left (mul_le_mul_of_nonneg_left reserve hKC.le) _
+      simpa only [modelPrice,if_pos use] using table.le (add_le_add_left fee ((2:ℝ)^J*V*roomPrice))
+    · rw [if_neg use] at roomJets
+      simpa only [modelPrice,if_neg use] using modelOfHistory initial w f history packetPhase roomPrice roomJets
+  exact geometry K U initial w f history small sameC (budget.trans (min_le_left ..)) material
+    modelTable reader residual guard
+
 /-- Purchase the source-row geometry for an installed model whose old rows
 have a paid jet table and whose complete tensor has the specified normal
 lower bound. The four-part packet pays for the remaining derivatives. -/
@@ -907,36 +1058,11 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_old_jets
       (∀ y ∈ w.observations, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel w f y)‖) →
       TerminalSourceRowGeometryObservation atlas g m N L a α radius R₀ framePrice strengthPrice Czero
         w f history.physicalOld := by
-  let admissible := fun H : Model ↦ ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v H‖
-  obtain ⟨K₀,_,Cmin,hmin,purchase⟩ := exists_four_part_terminal_smoothed_shape_floor_of_model_floor
-    (q := q) (Donor := Donor) (Copy := Copy) atlas g J hJ T base initial K U
-    hK hU hKU hφ hψ hi α hα admissible (fun _ h ↦ h)
-  refine ⟨Cmin,hmin,?_⟩
-  intro C hC hist basisCost cutoffCost Sold
-  obtain ⟨packetFee,_,modelOfHistory⟩ := exists_terminal_packet_model_jet_price
-    (Reg := Reg) (Donor := Donor) (Copy := Copy) (d := criticalDim n) (p := criticalDim n) (q := q)
-    J (materialPhase T base) K U hK hU hKU hφ hist
-  obtain ⟨KC,hKC,δ,hδ,V,_,rs,hrs,_,actual⟩ := purchase C hC hist
-  obtain ⟨cap,radius,R₀,P,E₀,Czero,hcap,hr,hr1,hR₀,hP,hE₀,hzero,geometry⟩ :=
-    exists_source_geometry_of_smoothed_rows (Reg := Reg) (Id := Installation.TerminalMetricBudget.InstalledPacket.Label base)
-      (Donor := Donor) (Copy := Copy) (d := criticalDim n) atlas g m N J order L a ha hist
-      basisCost cutoffCost C K₀ KC δ (Sold+packetFee) V α rs hKC hα hrs
-  refine ⟨min δ cap,radius,R₀,P,E₀,Czero,lt_min hδ hcap,hr,hr1,hR₀,hP,hE₀,hzero,?_⟩
-  intro weight pulseAmp pulseE rOrd rPulse rTerm data w f A ar ai read axis ratio phase Tact energy realized
-    sizes first sameC amplitude unit history budget material oldJet floor
-  have packetPhase : w.main.phase = materialPhase T base := by
-    rw [realized]
-    funext l x
-    cases l <;> rfl
-  have modelTable := modelOfHistory initial w f history packetPhase Sold oldJet
-  have small : w.μ ≤ cap := (le_add_of_nonneg_left (add_nonneg history.valid.oldError_nonneg history.valid.t_nonneg)).trans
-    (budget.trans (min_le_right ..))
-  obtain ⟨reader,residual,guard⟩ := actual weight pulseAmp pulseE rOrd rPulse rTerm w f A ar ai read axis ratio phase
-    energy realized sizes first sameC amplitude unit history (budget.trans (min_le_left ..)) (by
-      intro accel y hy
-      simpa only [admissible,terminalShapeModel,sameC,accel y (history.valid.observed hy)] using floor y hy)
-  exact geometry K U initial w f history small sameC (budget.trans (min_le_left ..)) material
-    modelTable reader residual guard
+  obtain ⟨Cmin,hmin,buy⟩ := exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
+    (q := q) (Donor := Donor) (Copy := Copy) atlas g m N J hJ order L a ha T base initial K U
+    hK hU hKU hφ hψ hi α hα
+  exact ⟨Cmin,hmin,fun C hC hist basisCost cutoffCost Sold ↦
+    buy C hC hist basisCost cutoffCost false Sold⟩
 
 /-- Buy the old jet table from its physical sheets and the model floor from the compact spanning family. -/
 theorem exists_four_part_terminal_sourceRowGeometry_of_old_model_sheets
@@ -1018,6 +1144,9 @@ end Source
 #print axioms exists_four_part_terminal_sourceRowGeometry_of_compact_materials
 #print axioms exists_four_part_terminal_sourceRowGeometry_of_old_model_sheets
 #print axioms exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_old_jets
+#print axioms exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
+#print axioms terminal_model_jet_of_full_normal
+#print axioms terminal_native_normal_eq_of_installed_position
 
 #print axioms TerminalOldOperatorMaterials.of_performed_fields
 #print axioms exists_terminal_frame_strength_budget_of_performed_fields

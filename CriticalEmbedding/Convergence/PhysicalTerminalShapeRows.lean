@@ -325,6 +325,57 @@ private theorem terminal_basis_row_reading (w : Win) (f : OldFrame n p q) (hμ :
   simp only [e,EuclideanSpace.basisFun_apply]
   exact congrArg (fun z : Q ↦ w.μ⁻¹*inner ℝ (EuclideanSpace.single i (1:ℝ)) z) absorb
 
+theorem terminal_shape_residual_add_model_eq_updated_normal (w : Win) (f : OldFrame n p q)
+    (hμ : 0 < w.μ) (y : X) :
+    shapeResidual w f y + terminalShapeModel w f y =
+      readTensor (terminalCarrierReader w f y) (w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y) := by
+  apply ContinuousLinearMap.ext
+  intro a
+  apply ContinuousLinearMap.ext
+  intro b
+  let z := fderiv ℝ (fderiv ℝ (w.old+w.Z)) y a b
+  let N := firstJetNormal (fderiv ℝ (w.old+w.Z) y)
+  have absorb : terminalCarrierReader w f y (N.starProjection z) = terminalCarrierReader w f y z :=
+    congrArg (fun B : Y →L[ℝ] Q ↦ B z) (terminalCarrierReader_comp_normalProjection w f hμ y)
+  change (w.μ⁻¹ • terminalCarrierReader w f y z - terminalShapeModel w f y a b) +
+    terminalShapeModel w f y a b = terminalCarrierReader w f y (w.μ⁻¹ • N.starProjection z)
+  rw [sub_add_cancel, map_smul, absorb]
+
+private theorem terminal_read_tensor_jets {J : ℕ} {O Z : Set X} {readerFee tensorFee : ℝ}
+    {L : X → (Y →L[ℝ] Q)} {H : X → (X →L[ℝ] X →L[ℝ] Y)}
+    (opened : IsOpen O) (inside : Z ⊆ O)
+    (reader : JetBudget J nativeScale O Z L readerFee) (tensor : JetBudget J nativeScale O Z H tensorFee) :
+    JetBudget J nativeScale O Z (fun y ↦ readTensor (L y) (H y)) ((2:ℝ)^J*readerFee*tensorFee) := by
+  let first := ContinuousLinearMap.compL ℝ X Y Q
+  let second := ContinuousLinearMap.compL ℝ X (X →L[ℝ] Y) (X →L[ℝ] Q)
+  have normOne : ‖second.comp first‖ ≤ 1 := (second.opNorm_comp_le first).trans <|
+    (mul_le_mul (ContinuousLinearMap.norm_compL_le ℝ X (X →L[ℝ] Y) (X →L[ℝ] Q))
+      (ContinuousLinearMap.norm_compL_le ℝ X Y Q) first.opNorm_nonneg zero_le_one).trans_eq (one_mul _)
+  exact JetBudget.bilinear opened inside (second.comp first) normOne reader tensor
+
+/-- The reader of the performed graph and its normalized ambient second form
+pay the full terminal model on the room where their jets were measured. -/
+theorem terminal_shape_model_jet_of_updated_normal (w : Win) (f : OldFrame n p q)
+    {J : ℕ} {O Z : Set X} {readerFee normalFee residualFee : ℝ}
+    (opened : IsOpen O) (inside : Z ⊆ O) (hμ : 0 < w.μ)
+    (reader : JetBudget J nativeScale O Z (terminalCarrierReader w f) readerFee)
+    (normal : JetBudget J nativeScale O Z (fun y ↦ w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y) normalFee)
+    (residual : JetBudget J nativeScale O Z (shapeResidual w f) residualFee) :
+    JetBudget J nativeScale O Z (terminalShapeModel w f) ((2:ℝ)^J*readerFee*normalFee+residualFee) := by
+  let read := fun y ↦ readTensor (terminalCarrierReader w f y) (w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y)
+  have measured : JetBudget J nativeScale O Z read ((2:ℝ)^J*readerFee*normalFee) :=
+    terminal_read_tensor_jets opened inside reader normal
+  have same : terminalShapeModel w f = read + (-1:ℝ) • shapeResidual w f := by
+    funext y
+    change terminalShapeModel w f y =
+      readTensor (terminalCarrierReader w f y) (w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y) +
+        (-1:ℝ) • shapeResidual w f y
+    rw [← terminal_shape_residual_add_model_eq_updated_normal w f hμ y, neg_one_smul]
+    rw [add_comm (shapeResidual w f y) (terminalShapeModel w f y), add_assoc, add_neg_cancel, add_zero]
+  rw [same]
+  simpa only [abs_neg,abs_one,one_mul] using
+    JetBudget.add opened inside measured (JetBudget.const_smul opened inside (-1:ℝ) residual)
+
 /-- The bought main-packet Hessian and its error have the same price before
 the window is chosen. Their difference is the actual oscillatory acceleration. -/
 theorem exists_terminal_packet_model_jet_price (J : ℕ) (φ : Label → X → ℝ)
@@ -356,12 +407,7 @@ theorem exists_terminal_packet_model_jet_price (J : ℕ) (φ : Label → X → �
   have accel : JetBudget J nativeScale w.domain w.observations A (2*B) := by
     change JetBudget J nativeScale w.domain w.observations (H+(-1:ℝ) • (H-A)) (B + abs (-1:ℝ) * B) at raw
     simpa only [neg_one_smul,add_neg_eq_sub,sub_sub_cancel,abs_neg,abs_one,one_mul,two_mul] using raw
-  let first := ContinuousLinearMap.compL ℝ X Y Q
-  let second := ContinuousLinearMap.compL ℝ X (X →L[ℝ] Y) (X →L[ℝ] Q)
-  have normOne : ‖second.comp first‖ ≤ 1 := (second.opNorm_comp_le first).trans <|
-    (mul_le_mul (ContinuousLinearMap.norm_compL_le ℝ X (X →L[ℝ] Y) (X →L[ℝ] Q))
-      (ContinuousLinearMap.norm_compL_le ℝ X Y Q) first.opNorm_nonneg zero_le_one).trans_eq (one_mul _)
-  have read := JetBudget.bilinear valid.openDomain valid.observed (second.comp first) normOne history.oldReading accel
+  have read := terminal_read_tensor_jets valid.openDomain valid.observed history.oldReading accel
   exact JetBudget.add valid.openDomain valid.observed old read
 
 /-- A normal reader sends the projected Hessian to its raw reading.
@@ -1502,6 +1548,8 @@ end Smoothing
 #print axioms exists_four_part_terminal_smoothed_shape_floor_of_stress_error
 #print axioms exists_four_part_terminal_smoothed_shape_floor_of_isometric_stress_fit
 #print axioms exists_terminal_packet_model_jet_price
+#print axioms terminal_shape_residual_add_model_eq_updated_normal
+#print axioms terminal_shape_model_jet_of_updated_normal
 
 end CriticalEmbedding.Convergence
 end
