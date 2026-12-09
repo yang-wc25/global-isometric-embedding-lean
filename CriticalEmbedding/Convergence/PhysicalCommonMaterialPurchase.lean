@@ -1795,6 +1795,128 @@ def CompactSourceMetricMenu.PricesWord {H : Type*} (models : CompactSourceMetric
       (fun x ↦ (models.metric h (center+(zoom:ℝ) • x)).toContinuousLinearMap) D.domain →
     D.VaryingProjectedSourcePrice chosen L book τ i N fee
 
+section OriginalStressMenu
+
+open CriticalEmbedding.Phase1 GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+
+private local instance menuStressRelationsClosed {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) :=
+  Submodule.closed_of_finiteDimensional _
+
+private local instance menuStressSquareNorm {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] : NormedAddCommGroup (SymmetricSquare V) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
+
+private local instance menuStressFiberNorm (x : M) :
+    NormedAddCommGroup ((stressBundleCore 𝓘(ℝ,E n) M).Fiber x) :=
+  inferInstanceAs (NormedAddCommGroup (SymmetricSquare (E n)))
+
+private local instance menuStressFiberSpace (x : M) :
+    NormedSpace ℝ ((stressBundleCore 𝓘(ℝ,E n) M).Fiber x) :=
+  inferInstanceAs (NormedSpace ℝ (SymmetricSquare (E n)))
+
+/-- Use the prescribed stress form in the original tangent chart containing each
+buffered chart. The anchor and its material coordinates are fixed for the
+entire chart. The stored cutoff fixes its compact sample set before rescaling. -/
+def BufferedScalarAtlas.prescribedStressMetricMenu (A : BufferedScalarAtlas ι n M)
+    (g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (material : ι → S ≃ₗ[ℝ] SymmetricSquare X) (anchor : ι → M)
+    (parent : ∀ i, (A.chart i).source ⊆ (chartAt X (anchor i)).source) :
+    {models : CompactSourceMetricMenu ι S n //
+      models.domain = (fun i ↦ (A.chart i).target) ∧
+      models.samples = (fun i ↦ tsupport (A.cutoff i)) ∧
+      ∀ i y, y ∈ (A.chart i).target → ∀ u v : S,
+        let x := (A.chart i).symm y
+        let tr := trivializationAt (SymmetricSquare X) (stressBundleCore IM M).Fiber (anchor i)
+        models.metric i y u v = stressMetricForm g x
+          (tr.symmL ℝ x (material i u)) (tr.symmL ℝ x (material i v))} := by
+  classical
+  letI : (stressBundleCore IM M).IsContMDiff IM ∞ := stressBundleCore_isContMDiff IM M
+  let tr (i : ι) := trivializationAt (SymmetricSquare X) (stressBundleCore IM M).Fiber (anchor i)
+  let foot (i : ι) (y : X) := (A.chart i).symm y
+  have base (i : ι) {y : X} (hy : y ∈ (A.chart i).target) : foot i y ∈ (tr i).baseSet := by
+    change (A.chart i).symm y ∈ (chartAt X (anchor i)).source
+    exact parent i ((A.chart i).map_target hy)
+  let frame (i : ι) (x : M) (hx : x ∈ (tr i).baseSet) :=
+    (material i).toContinuousLinearEquiv.trans ((tr i).continuousLinearEquivAt ℝ x hx).symm
+  let atX (i : ι) (x : M) (hx : x ∈ (tr i).baseSet) : S ≃L[ℝ] StrongDual ℝ S :=
+    ((frame i x hx).trans (stressMetricFlat g x)).trans
+      ((frame i x hx).symm.arrowCongr (ContinuousLinearEquiv.refl ℝ ℝ))
+  let met (i : ι) (y : X) := if hx : foot i y ∈ (tr i).baseSet then atX i (foot i y) hx
+    else atX i (anchor i) (mem_baseSet_trivializationAt _ _ _)
+  have read (i : ι) (y : X) (hy : y ∈ (A.chart i).target) (u v : S) :
+      met i y u v = stressMetricForm g (foot i y)
+        ((tr i).symmL ℝ (foot i y) (material i u)) ((tr i).symmL ℝ (foot i y) (material i v)) := by
+    rw [show met i y = atX i (foot i y) (base i hy) from dif_pos (base i hy),
+      (tr i).symmL_apply (base i hy), (tr i).symmL_apply (base i hy)]
+    <;> rfl
+  have smooth (i : ι) : ContDiffOn ℝ ∞ (fun y ↦ (met i y).toContinuousLinearMap)
+      (A.chart i).target := by
+    intro y hy
+    apply contDiffWithinAt_clm_apply.mpr
+    intro u
+    apply contDiffWithinAt_clm_apply.mpr
+    intro v
+    let sec (a : S) (x : M) := (tr i).symmL ℝ x (material i a)
+    have sectionAt (a : S) : ContMDiffAt IM (IM.prod 𝓘(ℝ,SymmetricSquare X)) ∞
+        (fun x ↦ TotalSpace.mk' (SymmetricSquare X) x (sec a x)) (foot i y) :=
+      contMDiffAt_inverse_frame_vector (IB := IM) (tr i) (base i hy) (material i a)
+    have reg : ContMDiffAt IM (IM.prod 𝓘(ℝ)) ∞
+        (fun x ↦ TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) x
+          (stressMetricCLM g x (sec u x) (sec v x))) (foot i y) :=
+      ((contMDiff_stressMetricCLM g).contMDiffAt (x := foot i y)).clm_bundle_apply₂
+        (sectionAt u) (sectionAt v)
+    have scalar : ContMDiffAt IM 𝓘(ℝ) ∞
+        (fun x ↦ stressMetricForm g x (sec u x) (sec v x)) (foot i y) :=
+      (contMDiffAt_totalSpace.mp reg).2
+    apply ContDiffAt.contDiffWithinAt
+    apply ((scalar.comp y (contMDiffAt_symm_of_mem_maximalAtlas (A.smoothChart i) hy)).contDiffAt).congr_of_eventuallyEq
+    filter_upwards [(A.chart i).open_target.mem_nhds hy] with y' hy'
+    exact read i y' hy' u v
+  have positive (i : ι) (y : X) (hy : y ∈ (A.chart i).target) (u : S) (hu : u ≠ 0) :
+      0 < met i y u u := by
+    rw [show met i y = atX i (foot i y) (base i hy) from dif_pos (base i hy)]
+    exact stressMetricForm_pos g _ _ ((frame i (foot i y) (base i hy)).map_ne_zero_iff.mpr hu)
+  exact ⟨⟨fun i ↦ (A.chart i).target,fun i ↦ tsupport (A.cutoff i),
+    fun i ↦ (A.chart i).open_target,A.compactCutoff,A.supportCutoff,met,smooth,positive⟩,
+    rfl,rfl,read⟩
+
+/-- Specialize the same purchased word to the physical stress form. Its scalar
+read in the original chart identifies the moving metric on the solving domain. -/
+theorem MixedIntegerWord.purchased_prescribed_stress_source_price
+    (D : MixedIntegerWord κ ι S F n q) (L : Site) (book : ForcingSeedRate)
+    (τ : ℝ) (i : Fin 3) (N : ℕ) (fees : CompactSourceMetricMenu ι S n → ℝ≥0)
+    (paid : ∀ models : CompactSourceMetricMenu ι S n, models.PricesWord D L book τ i N (fees models))
+    (A : BufferedScalarAtlas ι n M)
+    (g : ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _))
+    (material : ι → S ≃ₗ[ℝ] SymmetricSquare X) (anchor : ι → M)
+    (parent : ∀ h, (A.chart h).source ⊆ (chartAt X (anchor h)).source)
+    (h : ι) (center : X) (zoom : Pos) (chosen : X → S ≃L[ℝ] StrongDual ℝ S)
+    (scale : Real.sqrt (L.amplitude^D.exponent)*(zoom:ℝ) ≤ 1)
+    (domain : MapsTo (fun x ↦ center+(zoom:ℝ) • x) D.domain (A.chart h).target)
+    (samples : MapsTo (fun x ↦ center+(zoom:ℝ) • x) D.samples (tsupport (A.cutoff h)))
+    (read : ∀ x ∈ D.domain, ∀ u v : S,
+      let z := (A.chart h).symm (center+(zoom:ℝ) • x)
+      let tr := trivializationAt (SymmetricSquare X) (stressBundleCore IM M).Fiber (anchor h)
+      chosen x u v = stressMetricForm g z (tr.symmL ℝ z (material h u)) (tr.symmL ℝ z (material h v))) :
+    D.VaryingProjectedSourcePrice chosen L book τ i N
+      (fees (BufferedScalarAtlas.prescribedStressMetricMenu A g material anchor parent).1) := by
+  let source := BufferedScalarAtlas.prescribedStressMetricMenu A g material anchor parent
+  apply paid source.1 h center zoom chosen scale
+  · simpa only [source.2.1] using domain
+  · simpa only [source.2.2.1] using samples
+  · intro x hx
+    apply ContinuousLinearMap.ext
+    intro u
+    apply ContinuousLinearMap.ext
+    intro v
+    exact (read x hx u v).trans (source.2.2.2 h _ (domain hx) u v).symm
+
+end OriginalStressMenu
+
 universe uMetricCut
 
 /-- The three menu fees are fixed before the cut type, physical site, or word.
@@ -2283,6 +2405,8 @@ end ReservedMaterialQuartic
 #print axioms exists_prepaid_projected_source_price_before_cuts
 #print axioms exists_prepaid_varying_projected_source_price
 #print axioms exists_compact_menu_stage_source_prices
+#print axioms BufferedScalarAtlas.prescribedStressMetricMenu
+#print axioms MixedIntegerWord.purchased_prescribed_stress_source_price
 #print axioms PhysicalIterationStandard.exists_common_material_quartic_with_projected_source_prices
 #print axioms PhysicalIterationStandard.exists_common_material_quartic_with_metric_menu_source_prices
 #print axioms CommonGridPrimitiveStages.exists_history_with_purchased_rows
