@@ -7605,6 +7605,30 @@ theorem OriginalInstalledCorrectionAt.chartHistoryTensor_le
 
 #print axioms OriginalInstalledCorrectionAt.chartHistoryTensor_le
 
+/-- Endpoint data on the map, widths and blocks elected by one installation. -/
+structure NativeInstalledEndpointData (blocks : PhysicalTransferBlocks atlas)
+    (analytic : ℕ→ℝ) (hα : ∀ j, 0<analytic j) (guard : ℝ) (hg : 0<guard)
+    (grade : ℕ) (L₀ α₀ : ℝ) : Prop where
+  entrance : OriginalInstalledCorrectionAt (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+    (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg)
+  installedHeight : OriginalInstalledHeight (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+  firstTable : OriginalInstalledFirstTable (atlas:=atlas) (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks analytic guard hg)
+  feedback : OriginalMeasuredFeedbackAt (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+    (ratios:=ratios) (rp:=rp) (rt:=rt) (strength:=strength)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
+    (analytic:=analytic) (guard:=guard) (hg:=hg) grade L₀ α₀
+
 end InstalledCutoff
 
 /-- The final width, slope, smooth map and physical metric estimate of the same installation. -/
@@ -8181,7 +8205,10 @@ private theorem native_funded_rooms_from_tight_history
     let tol := min (κ/2) (ηRow/(1+‖terminalTensorStressRead (q:=qFrame) material‖))
     ∃ L₀ α₀ radius : ℝ,0<L₀ ∧ 0<α₀ ∧ 0<radius ∧ radius≤1 ∧ radius≤r ∧
     ∀ guard : ℝ,∀ hg : 0<guard,guard≤radius → ∀ comparison velocity : ℕ→ℝ≥0,
-    ∃ blocks : PhysicalTransferBlocks ag,QuarticBlockPrices blocks comparison velocity ∧
+    ∃ blocks : PhysicalTransferBlocks ag,
+      (ObservedQuarticBlockPrices blocks comparison velocity ∧ ∀ r,
+        CorrectionSourceObservation ag (blocks.block r)
+          (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
     ∃ mc : ℝ,∃ mcPos : 0<mc,WeightMetricAllowance g ag mc ∧
     ∀ request : ℕ→ℝ,∀ req : ∀ k,0<request k,
     let analytic := weightInitialAllowance request mc
@@ -8236,7 +8263,7 @@ private theorem native_funded_rooms_from_tight_history
     ∃ oldCap : ℝ,oldCap≤τ^2*(entryD/4)/((bCount:ℝ)+2) ∧
     ∃ starts : Tg.ids→Model→Window (Register n) (physicalTerminalLabels H)
       (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),
-    native_installed_stage_data (Tg:=Tg) (ag:=ag) (entry:=entryD)
+    (native_installed_stage_data (Tg:=Tg) (ag:=ag) (entry:=entryD)
       (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
       (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
       (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=dsGap)
@@ -8248,22 +8275,27 @@ private theorem native_funded_rooms_from_tight_history
       (strength:=held) (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (names:=names) (doors:=dsGap)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=oldCap) (τ:=τ)
       ord frame nom starts j ηRow r tol Kname qRad
-      (fun m₀ N₀ => (atLow.choose_spec.2.2 m₀ N₀).choose) := by
+      (fun m₀ N₀ => (atLow.choose_spec.2.2 m₀ N₀).choose)) ∧
+    NativeInstalledEndpointData (atlas:=ag) (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
+      (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
+      (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=dsGap)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) blocks analytic hα guard hg
+      gradeHigh L₀ α₀ := by
   classical
   intro j nomTicket Kname ζ ηRow limitE hηRow purchased αCore kp κ atLow r tol
   have oneGrade : 1≤j := le_max_left 1 requestedJ
   have limitEPos : 0<limitE :=
     div_pos (lt_min hρ hδ) (by nlinarith only [nomTicket.choose_spec.1])
-  obtain ⟨L₀,α₀,rD,hL₀,hα₀,hrD,oneD,atGuard⟩ := elect_original_tight_polar_history
+  obtain ⟨L₀,α₀,rD,hL₀,hα₀,hrD,oneD,atGuard⟩ := elect_first_feedback_polar_history
     (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
     (atlas:=ag) (names:=names) j unitCut refSmooth refImm regular ranged hsf hds hd outer layer
     firsts hn hz solved debits
   refine ⟨L₀,α₀,min rD r,hL₀,hα₀,lt_min hrD atLow.choose_spec.1,
     (min_le_left _ _).trans oneD,min_le_right _ _,?_⟩
   intro guard hg inside comparison velocity
-  obtain ⟨blocks,blockReceipts,mc,mcPos,metricAt,atRequest⟩ :=
+  obtain ⟨blocks,blockReceipts,highObservation,mc,mcPos,metricAt,atRequest⟩ :=
     atGuard guard hg (inside.trans (min_le_left _ _)) comparison velocity
-  refine ⟨blocks,blockReceipts,mc,mcPos,metricAt,?_⟩
+  refine ⟨blocks,⟨blockReceipts,highObservation⟩,mc,mcPos,metricAt,?_⟩
   intro request req analytic hα gradeHigh
   obtain ⟨ug,rg,charge,posCharge,hldFloor,floorOne,atStrength⟩ := atRequest request req
   refine ⟨ug,rg,charge,posCharge,?_⟩
@@ -8334,7 +8366,7 @@ private theorem native_funded_rooms_from_tight_history
     lt_min hCeil (lt_min capU.choose_spec.1
       (lt_min radialTicket.choose_spec.2.choose_spec.1 limitEPos))
   obtain ⟨base,hbase,baseOne,horiz,widths,pulse,e,payment,dsGap,entrance,heightOk,
-    first,analyticAt,axisAt,err₀,init₀,fixed,oldCap,oldBound,reads,starts,components⟩ :=
+    first,feedbackAt,axisAt,err₀,init₀,fixed,oldCap,oldBound,reads,starts,components⟩ :=
     atWidth joint hJoint
   have requestedBase := hbase.trans (min_le_left _ _)
   have restB := hbase.trans (min_le_right _ _)
@@ -8355,7 +8387,8 @@ private theorem native_funded_rooms_from_tight_history
   obtain ⟨eOne,_,_,elliptic,_,_⟩ := entrance (fun _ => 0)
   refine ⟨base,requestedBase,baseOne,baseRad,widths,pulse,e,pulseBelow,eNamed,eLimit,?_⟩
   intro data₀ cols₀ bank₀ initial₀ entryD run₀
-  refine ⟨payment,dsGap,oldCap,oldBound,starts,?_,?_,?_⟩
+  refine ⟨payment,dsGap,oldCap,oldBound,starts,⟨?_,?_,?_⟩,
+    ⟨entrance,heightOk,first,feedbackAt⟩⟩
   · exact ⟨eOne,μPos,μLate.trans late.choose_spec.2.1,heightOk.1,
       OriginalInstalledCorrectionAt.chartHistoryTensor_le entrance⟩
   · have dq : 0<qRad+1 := by linarith only [radialTicket.choose_spec.1]
@@ -9144,6 +9177,320 @@ end SpentRoomHistory
 include b rawSmooth hh in
 /-- Elect the grouped cells and realize their funded history with the physical cutoff
 estimate on its installed terminal map. -/
+theorem native_grouped_cell_book_and_funded_history_with_entrance
+    (hlarge : exactNativeGroupThreshold≤n)
+    (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (K₀ O₀ : Site → Set M) (dw : ℝ)
+    (sites : InstalledRewrittenSites (I:=IM) pos «D».name raw choices ρ sf θ sw K₀ O₀ d ds dw)
+    (H₀ : NativeHeldNormalAtlas (V:=CriticalEmbedding.E ((2*n-1)-n))
+      «D» raw z b m ρ θ d ds δ C code lowerₚ upperₚ ε f Tg)
+    (primal : Tg.ids → Module.Basis (Fin n) ℝ Model)
+    (terms : ∀ i a (ha : a∈Tg.K i),nativeFiniteTerminalInputsAt «D» raw z m ρ sf θ d ds
+      b δ C code ε Tg i a ha (primal i))
+    (baseRows : Finset M) (centG : M → «D».atlas.centers)
+    (anchors : ∀ i:Tg.ids, i.val.1∈baseRows ∧ Tg.center i=centG i.val.1 ∧ H₀.anchor i=i.val.1)
+    (chartDesc : ∀ j : Tg.ids, ag.chart j = (chartAt Model (Tg.center j:M)).restr
+      (nativePhysicalFrameWindow (I:=IM) f j.val.1))
+    (sectors : ∀ (i : Tg.ids) x, x∈ag.observationBody i →
+      ∀ v : (Fin (n/20) → Icc (-Real.pi) Real.pi) × Icc lowerₚ upperₚ,
+        ∃ j : Tg.ids, j.val.1=i.val.1 ∧ ag.chart j=ag.chart i ∧ (x,v)∈interior (Tg.core j))
+    (ord : Tg.ids → Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
+    (frame : Tg.ids → ∀ x : M, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
+    (frameOn : ∀ j k,ContMDiffOn IM 𝓘(ℝ,Amb) ∞
+      (fun x => (frame j x (EuclideanSpace.basisFun Rnormal ℝ k)).val)
+      (nativePhysicalFrameWindow (I:=IM) f j.val.1))
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (refImm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (padM : M→Set Model) (compactPad : ∀ i:Tg.ids,IsCompact (padM i.val.1))
+    (inChartPad : ∀ i:Tg.ids,padM i.val.1⊆(ag.chart i).target)
+    (seenPad : ∀ i:Tg.ids,tsupport (ag.cutoff i)⊆padM i.val.1)
+    (requestedJ : ℕ)
+    (gain gainTol : ℝ) (hGain : 0<gainTol) (unitCut : ∀ i y,|ag.cutoff i y|≤1)
+    (regular : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged : ∀ i,range (χ i)⊆Icc 0 1)
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
+    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε
+      (solvedScalarFamily (nativeMeasuring «D») ds
+        (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (debits : GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code
+      g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields refImm) :
+    let gm : Fibre ≃L[ℝ] StrongDual ℝ Fibre := by
+      letI : CompleteSpace Fibre := FiniteDimensional.complete ℝ Fibre
+      exact (InnerProductSpace.toDual ℝ Fibre).toContinuousLinearEquiv
+    let coords : Module.Basis (Fin n) ℝ Model := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    let μ : Tg.ids→ℝ→CoreMark×Fibre→∀ d,Measure (NativeMarkSource 96 d) :=
+      fun _ _ _ d => volume
+    let L : Tg.ids→ℝ→CoreMark×Fibre→∀ d,Set (NativeMarkSource 96 d) :=
+      fun _ _ _ d => Metric.closedBall (0 : NativeMarkSource 96 d) 1
+    (∀ v:Fibre,v≠0 → 0<gm v v) ∧
+      Module.finrank ℝ Fibre=Module.finrank ℝ (CriticalEmbedding.E qFrame)+Module.finrank ℝ Model ∧
+      qFrame<Module.finrank ℝ Fibre ∧
+      (∀ i s z d,0<(μ i s z d) (L i s z d)) ∧
+    ∃ Lbook aBook rBase : ℝ, 0<Lbook ∧
+    ∃ (haBook : 0<aBook) (hrBase : 0<rBase) (hrOne : rBase≤1)
+      (lowBook : UniformPhysicalComparisonLowJets g ag (1/2) Lbook aBook rBase),
+    (∀ i j:Tg.ids, i.val.1=j.val.1 → (Tg.center i:M)=(Tg.center j:M)) ∧
+    ∃ E : UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε (lo:=lowerₚ) (hi:=upperₚ),
+    ∃ (V : Set (M×ℝ)) (B₁ : M×ℝ → Arr), IsOpen V ∧ (univ:Set M) ×ˢ Icc lowerₚ upperₚ ⊆ V ∧
+      ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B₁ V ∧
+      (∀ y∈V,∀ l,(∀ v,energyColumnOperator (B₁ y l) v∈Nrm y.1) ∧ ‖B₁ y l‖=1) ∧
+      (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+        (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+      ∃ sp : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B₁,
+      ∃ (Bg : M×ℝ → Arr) (O : Set ℝ), IsOpen O ∧ Icc lowerₚ upperₚ ⊆ O ∧
+        EqOn Bg B₁ ((univ:Set M) ×ˢ O) ∧ ContMDiff IS 𝓘(ℝ,Arr) ∞ Bg ∧
+        (∀ y l,‖Bg y l‖=1) ∧ (∀ y l v,(coreCols Bg) l y v ∈ Nrm y.1) ∧
+      ∃ hΩ : ∀ a y l v,referenceNormalSprayGlobalFamily (I:=IM) f Prod.fst radius₁ radius₁
+        (coreCols Bg) a y l v∈Nrm y.1,
+      ∃ e : Parameter ≃L[ℝ] GBChart,
+        (∀ (p : Parameter) l,originalSprayRawDecode (OldLine n) (2*n-1) (e p) l =
+          materialRawDecode (n:=n) p ((sprayLabel n).symm l)) ∧
+      ∃ r>0,∀ extra : Parameter → Prop,(∀ᵐ p : Parameter,extra p) →
+        ∀ W : Set Parameter,IsOpen W → (0:Parameter)∈W →
+        ∃ q₀∈W,∃ p∈W,extra p ∧ e p∈Metric.ball 0 r ∧
+          let groupRead := fun (i : Tg.ids) (a : CoreMark) => nativeFrameFourierRead z f
+            radius₁ radius₁ (coreCols Bg) hΩ (Tg.center i:M) (frame i) 0 (0,e p,a)
+          (∀ i a,a∈Tg.K i → GBaccepted Tg i (primal i) (groupRead i a) a) ∧
+          (∀ mk : PaidMark n M lowerₚ upperₚ,∃ i a,a∈Tg.K i ∧ Tg.decode i a=mk ∧
+            GBaccepted Tg i (primal i) (groupRead i a) a) ∧
+          ∃ nom : Tg.ids → CoreMark → Fibre →L[ℝ] CriticalEmbedding.E qFrame,
+          let fast := fun (i : Tg.ids) (key : CoreMark) =>
+            let β := fderiv ℝ (masterSlowMap (fundedTorusAxis n) raw ∘
+              (extChartAt IM (Tg.center i:M)).symm) key.1
+            (fderiv ℝ (nom i) key).comp ((0 : Model →L[ℝ] Model).prod (β.prod 0))
+          ∃ (regOpen : ∀ i, ContDiffOn ℝ ∞ (nom i) (Tg.smoothDomain i))
+            (ontoNom : ∀ i a,a∈Tg.K i → Surjective (nom i a)),
+          (∀ i a (ha : a∈Tg.smoothDomain i) (_hpulse : a.2.2∈Icc lowerₚ upperₚ),
+            nom i a = earlyRead B₁ sp p (Tg.decode i a) (ord i)
+              (frame i (Tg.decode i a).1) ((extChartAt IM (Tg.center i:M)).map_target ha.2)) ∧
+          (∀ i,ContinuousOn (fast i) (Tg.smoothDomain i)) ∧
+          OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B₁ refImm p ∧
+          OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B₁ refImm p ∧
+          (∀ (y : PhysicalSlow) (l : Label),seedColumnEnergy (accel B₁ p y l)=1) ∧
+          OriginalGaussianReads («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
+            (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (χ:=χ)
+            (weight:=weight) (weak:=weak) (fields:=fields) sp p ∧
+          MaterialPairRegular z (f:=f) orderₚ radius₁ B₁ p ∧
+          (∀ y∈GBunits B₁,y.val.1=p → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
+            OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
+              orderₚ radius₁ B₁ refImm q₀ sign y) ∧
+          (∀ y : MovingOriginalStressMarks «D» raw z m ρ sf θ d ds ε δ C code
+            (f:=f) (lo:=lowerₚ) (hi:=upperₚ) radius₁ B₁,y.val.1=p → y.val.2.1.snd≠0 →
+            ∀ sign : ℝ,sign=1 ∨ sign= -1 → SignedGaussianDirection (b:=b) (refImm:=refImm)
+              (radius:=radius₁) (B:=B₁) (q:=q₀) (sign:=sign) (ord:=orderₚ) y) ∧
+          ∀ order : ℕ,∃ r₁ κ cap : ℝ,0<r₁ ∧ 0<κ ∧ 0<cap ∧ (∀ sign : ℝ,sign=1 ∨ sign= -1 →
+            FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code g orderₚ radius₁ B₁
+              refImm q₀ p sign order r₁ κ cap ∧
+            ∀ (i : Tg.ids) (key : CoreMark) (hk : key∈Tg.K i)
+              (gm : Fibre ≃L[ℝ] StrongDual ℝ Fibre) (_ : ∀ v:Fibre,v≠0 → 0<gm v v)
+              (coords : Module.Basis (Fin n) ℝ Model) (σ : Fibre),nom i key σ=0 →
+              let mk := Tg.decode i key
+              let t := (originalChartTensorEquiv jg (Tg.K_point i key hk).1).symm σ
+              stressMetricForm g mk.1 t t=1 →
+              InstalledCubicSuccess jg gm coords (nom i key) (fast i key) σ sign) ∧
+          ∃ (I : ∀ i,Finset (↥(Tg.K i))) (W : ∀ i,↥(I i)→Set CoreMark)
+            (base : ∀ i,↥(I i)→Model→M) (sub : ∀ i l,W i l⊆Tg.K i),
+            (∀ i l,IsCompact (W i l) ∧ ContMDiff IM IM ∞ (base i l) ∧
+              ∀ k∈W i l,base i l =ᶠ[𝓝 k.1] (extChartAt IM (Tg.center i:M)).symm) ∧
+            (∀ i k,k∈Tg.K i → ∃ l,k∈W i l) ∧
+            let P := Σ i : Tg.ids, (↥(I i)×Bool)
+            let K := fun p : P => W p.1 p.2.1
+            let sg := fun p : P => if p.2.2 then (-1:ℝ) else 1
+            let energy := fun (p:P) (z:(↥(K p))×Fibre) =>
+              let h := sub p.1 p.2.1 z.1.property
+              let tensorAt := (originalChartTensorEquiv jg (Tg.K_point p.1 z.1.val h).1).symm z.2
+              stressMetricForm g (Tg.decode p.1 z.1.val).1 tensorAt tensorAt
+            ∃ bought : NativeSignedUnitCellBook jg gm coords K (fun p => nom p.1) (fun p => fast p.1) energy sg
+              (fun p z d => μ p.1 (sg p) z d) (fun p z d => L p.1 (sg p) z d),
+            let radii := bought.choose_spec.choose_spec.choose_spec.choose_spec
+            let ρCell := radii.choose
+            let deltaTicket := radii.choose_spec.2
+            let δCell := deltaTicket.choose
+            let hρ := radii.choose_spec.1
+            let hδ := deltaTicket.choose_spec.1
+            let regNom := fun i => (regOpen i).mono (Tg.K_subset_smoothDomain i)
+            let j := max 1 requestedJ
+            let nomTicket := native_grouped_nominal_derivative_price (Tg:=Tg) nom regOpen
+            let Kname := nomTicket.choose
+            let ζ := min ρCell δCell
+            let ηRow := ζ/16
+            let limitE := ζ/(8*(Kname+1))
+            let hηRow : 0<ηRow := div_pos (lt_min hρ hδ) (by norm_num)
+            let purchased := CriticalEmbedding.Installation.TerminalSampledShape.native_performed_normal_mean_charts_of_full_nominal
+              (M:=M) (ι:=Tg.ids) (q:=qFrame) jg Tg.K Tg.compactK nom
+              (fun i => (regNom i).continuousOn) ontoNom
+            let αCore := purchased.choose
+            let kp := purchased.choose_spec.2
+            let κ := kp.choose
+            let atLow := kp.choose_spec.2 g ag Lbook aBook rBase 2 ηRow haBook hrBase hrOne lowBook (by norm_num) hηRow
+            let r := atLow.choose
+            let tol := min (κ/2) (ηRow/(1+‖terminalTensorStressRead (q:=qFrame) jg‖))
+            ∃ L₀ α₀ radius : ℝ,0<L₀ ∧ 0<α₀ ∧ 0<radius ∧ radius≤1 ∧ radius≤r ∧
+            ∀ guard : ℝ,∀ hg : 0<guard,guard≤radius → ∀ comparison velocity : ℕ→ℝ≥0,
+            ∃ blocks : PhysicalTransferBlocks ag,
+              (ObservedQuarticBlockPrices blocks comparison velocity ∧ ∀ r,
+                CorrectionSourceObservation ag (blocks.block r)
+                  (quarticFeedbackOrder (blocks.block (r+1)).grade (nativeGridFeedbackDepth n r))) ∧
+            ∃ mc : ℝ,∃ mcPos : 0<mc,WeightMetricAllowance g ag mc ∧
+            ∀ request : ℕ→ℝ,∀ req : ∀ k,0<request k,
+            let analytic := weightInitialAllowance request mc
+            let hα := weightInitialAllowance_pos req mcPos
+            let gradeHigh := max (j+1) (max 2 (max (blocks.block 0).grade (blocks.block 1).grade))
+            ∃ UG : PrefixChartCollars ag bCount,
+            ∃ RG : FundedPolarChartCover ag UG (referencePolarPatch f),
+            ∃ charge : ℝ,∃ posCharge : 0<charge,
+            let zeroTime := fun _ : M => (⟨0,by simp⟩ : Time)
+            let roomTable := fun l : ↥RG.centers => terminalFourierChartData (Tread B₁ sp p zeroTime) ((ag.chart (RG.chart l.val)).symm : Model→M)
+            let roomDebit := fun l : ↥RG.centers => terminalDebitChartData (Hdebit ε (fun _ => 1) 1 1 1) ((ag.chart (RG.chart l.val)).symm : Model→M)
+            let roomMaterialAt := fun l : ↥RG.centers => funded_original_room_material
+              (seed:=seed) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields) (B:=B₁) (spray:=sp) (q:=p)
+              (atlas:=ag) (U:=UG) (rooms:=RG) (rawSmooth:=rawSmooth) (charge:=charge) l.val hn hz posCharge
+            let shapePay := CriticalEmbedding.Installation.TerminalSampledShape.funded_dependent_room_shape_readings
+              (Donor:=Fin bCount) (Copy:=Fin 2) roomTable roomDebit (fun l=>(roomMaterialAt l).choose)
+              j qFrame tol gain gainTol (lt_min (half_pos kp.choose_spec.1) (div_pos hηRow (by positivity))) hGain
+            ∃ minimum : ℝ,1≤minimum ∧ ∀ held : ℝ,minimum≤held →
+            let radialTicket := native_grouped_incoming_radial_price (Tg:=Tg) (ag:=ag)
+              padM compactPad inChartPad seenPad (innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight).pulsePhase
+              ((contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)) weight fields.1 (fun k x => (fields.2.1 k x).2)
+            let qRad := radialTicket.choose
+            let rRad := radialTicket.choose_spec.2.choose
+            let limitTau := limitE/(qRad+1)
+            ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2≤initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
+            ∃ stages : ℝ,0<stages ∧ ∃ col : ℝ,0<col ∧ ∃ fund : ℝ,0<fund ∧
+            ∃ hist : Tg.ids→HistoryPrices,∃ fees : Tg.ids→FundedShapeCaps,∃ bill : ℝ,0≤bill ∧
+            ∃ τ : ℝ,τ∈Ioc 0 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+            ∃ maxA : ℝ,0<maxA ∧ ∃ price : ℝ,0<price ∧
+            ∀ A : ℝ,A∈Ioo 0 maxA → ∃ η : ℝ,η∈Ioc 0 (1/4) ∧ ∃ u : M→Amb,
+            let rat := fun k : Fin bCount => prefixRatio t k.castSucc
+            let rp₀ := prefixRatio t (Fin.last bCount)
+            let rt₀ := totalRatio τ t
+            let H := Hdebit ε rat rp₀ rt₀ held
+            ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f (H.family (n:=n) A) A price η u,
+            ∃ sg₀ : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε held weight weak fields u height s h₇
+              pl.smooth hh pl.immersive pl.door RG names,
+            let capU := native_named_room_output_radius (Tg:=Tg) (ag:=ag) (ug:=UG) (rg:=RG)
+              (sg:=sg₀) (names:=names) chartDesc ord frame frameOn refSmooth refImm
+            ∀ ceiling : ℝ,0<ceiling → ∃ base : Scale,(base:ℝ)≤ceiling ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤rRad ∧
+            ∃ (widths : Fin bCount→Scale) (pulse e : Scale),
+            (pulse:ℝ)≤base ∧ (e:ℝ)≤capU.choose ∧ (e:ℝ)≤limitE ∧
+            let data₀ := innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight
+            let cols₀ := actualGraphColumns data₀ f u physicalHeight s pl.immersive pl.door weak member₄
+            let bank₀ := criticalHistoryColumns «D» h₇ cols₀
+            let initial₀ := criticalGraphCoordinates n h₇ ∘ referenceGraph u height s
+            let entryD := installedQuarticAmplitude ag blocks analytic guard hg
+            let run₀ := realize (n:=n) data₀ cols₀ (referenceGraph u physicalHeight s) widths
+              (fun k => A*rat k) pulse (A*rp₀)
+            NativePrefixPayment UG data₀ bank₀ initial₀ (blocks.block 0).grade t τ (entryD/4) A base widths pulse e ∧
+            ∃ dsGap : ∀ k≤bCount,ProjectionDoor (n:=n) (run₀ k).F (run₀ (k+1)).F,
+            ∃ oldCap : ℝ,oldCap≤τ^2*(entryD/4)/((bCount:ℝ)+2) ∧
+            ∃ starts : Tg.ids→Model→Window (Register n) (physicalTerminalLabels H)
+              (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),
+            (native_installed_stage_data (Tg:=Tg) (ag:=ag) (entry:=entryD)
+              (hh:=hh) (place:=pl) (seed:=seed) (spray:=sp) (q:=p)
+              (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
+              (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=dsGap)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) ∧
+            native_funded_room_history_spent
+              (Tg:=Tg) (ag:=ag) (ug:=UG) (rg:=RG) (sg:=sg₀) (jg:=jg)
+              (hh:=hh) (place:=pl) (seed:=seed) (spray:=sp) (q:=p) (ratios:=rat) (rp:=rp₀) (rt:=rt₀)
+              (strength:=held) (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (names:=names) (doors:=dsGap)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (fund:=fund) (cap:=oldCap) (τ:=τ)
+              (subK:=sub) (gm:=gm) (coords:=coords) (μ:=μ) (L:=L)
+              (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
+              (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad)
+              (high:=fun m₀ N₀ => (atLow.choose_spec.2.2 m₀ N₀).choose) bought) ∧
+            NativeInstalledEndpointData (atlas:=ag) (hh:=hh) (place:=pl) (seed:=seed) (spray:=sp) (q:=p)
+              (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
+              (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=dsGap)
+              (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) blocks analytic hα guard hg
+              gradeHigh L₀ α₀ := by
+  classical
+  intro gm coords μ L
+  have gmPos (v : Fibre) (hv : v≠0) : 0<gm v v := by
+    change 0<inner ℝ v v
+    exact real_inner_self_pos.mpr hv
+  have fiberCount : Module.finrank ℝ Fibre=qFrame+n :=
+    (jg.trans (NativeStress.coordinateEquiv coords).toLinearEquiv).finrank_eq.trans
+      (native_euclidean_packet_stress_dim («D»:=«D») names).2
+  have dim : Module.finrank ℝ Fibre=
+      Module.finrank ℝ (CriticalEmbedding.E qFrame)+Module.finrank ℝ Model := by
+    simpa only [finrank_euclideanSpace_fin] using fiberCount
+  have strictDim : qFrame<Module.finrank ℝ Fibre := by
+    rw [fiberCount]
+    omega
+  have haar : ∀ i s z d,(μ i s z d).IsAddHaarMeasure := fun _ _ _ _ => inferInstance
+  have hL : ∀ i s z d,IsCompact (L i s z d) := fun _ _ _ _ => isCompact_closedBall _ _
+  have mass : ∀ i s z d,0<(μ i s z d) (L i s z d) := by
+    intro i sg z d
+    change 0 < (volume : Measure (NativeMarkSource 96 d))
+      (Metric.closedBall (0 : NativeMarkSource 96 d) 1)
+    exact Metric.measure_closedBall_pos (volume : Measure (NativeMarkSource 96 d))
+      (0 : NativeMarkSource 96 d) zero_lt_one
+  refine ⟨gmPos,dim,strictDim,mass,?_⟩
+  obtain ⟨Lbook,aBook,rBase,hLbook,haBook,hrBase,hrOne,lowBook⟩ :=
+    CriticalEmbedding.Convergence.exists_prepaid_physicalComparison_low_jets g ag (1/2)
+  have sharedCenter (i j : Tg.ids) (h : i.val.1=j.val.1) : (Tg.center i:M)=(Tg.center j:M) :=
+    congrArg (fun c:«D».atlas.centers => (c:M)) (((anchors i).2.1).trans
+      ((congrArg centG h).trans ((anchors j).2.1).symm))
+  refine ⟨Lbook,aBook,rBase,hLbook,haBook,hrBase,hrOne,lowBook,sharedCenter,?_⟩
+  have inAnchor (i : Tg.ids) (k : Rnormal) :
+      ContMDiffOn IM 𝓘(ℝ,Amb) ∞
+        (fun x => (frame i x (EuclideanSpace.basisFun Rnormal ℝ k)).val)
+        (nativePhysicalFrameWindow (I:=IM) f (H₀.anchor i)) := by
+    rw [(anchors i).2.2]
+    exact frameOn i k
+  obtain ⟨ep₀,V₀,B₁,openV,slab,regB,normB,isIso₀,sp,Bg,O,openO,band,sameB,regBg,
+      unitBg,normalBg,hΩ,equiv₀,dec,r₀,posR,pick⟩ :=
+    native_grouped_nominal_with_frozen_success (GReg:=GReg) (GLab:=GLab) (GDon:=GDon)
+      (GCopy:=GCopy) (GS:=GS) (GF:=GF) (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁)
+      (d₁:=d₁) (p₁:=p₁) (jg:=jg) (rawSmooth:=rawSmooth) hlarge sw choices K₀ O₀ dw sites
+      Tg H₀ primal terms ord frame inAnchor refSmooth refImm hsf hds solved program
+  refine ⟨ep₀,V₀,B₁,openV,slab,regB,normB,isIso₀,sp,Bg,O,openO,band,sameB,regBg,
+    unitBg,normalBg,hΩ,equiv₀,dec,r₀,posR,?_⟩
+  intro extra ae Wp openWp origin
+  obtain ⟨q₀,hq₀,p,hp,eligible,pSmall,accepted,covered,nom,regOpen,ontoNom,readOpen,
+      fastCont,rotated,fourRot,energy₀,reads₀,pairReg,shelter,signed,orderAt⟩ :=
+    pick extra ae Wp openWp origin
+  refine ⟨q₀,hq₀,p,hp,eligible,pSmall,accepted,covered,nom,?_⟩
+  intro fast
+  refine ⟨regOpen,ontoNom,readOpen,fastCont,rotated,fourRot,energy₀,reads₀,
+    pairReg,shelter,signed,?_⟩
+  intro order
+  obtain ⟨r₁,κ₁,cap₁,hr₁,hκ₁,hcap₁,bySign,menu⟩ := orderAt order
+  refine ⟨r₁,κ₁,cap₁,hr₁,hκ₁,hcap₁,bySign,?_⟩
+  obtain ⟨ids,patch,baseAt,subsetAt,geometry,cover,bought⟩ :=
+    menu gm gmPos coords dim μ haar L hL
+  refine ⟨ids,patch,baseAt,subsetAt,geometry,cover,?_⟩
+  intro P K signAt energyAt
+  refine ⟨bought,?_⟩
+  intro radii ρCell deltaTicket δCell hρ hδ regNom
+  have readK (i : Tg.ids) (key : CoreMark) (hk : key∈Tg.K i) :=
+    readOpen i key (Tg.K_subset_smoothDomain i hk) (Tg.K_pulse i key hk)
+  have hStrictE : Module.finrank ℝ (CriticalEmbedding.E qFrame)<Module.finrank ℝ Fibre := by
+    simpa only [finrank_euclideanSpace_fin] using strictDim
+  simp only [native_funded_room_history_spent_iff (Tg:=Tg) (jg:=jg) (nom:=nom)
+    (I:=ids) (W:=patch) (subK:=subsetAt) (bought:=bought) (shared:=sharedCenter)
+    (covered:=cover) (gmPos:=gmPos) (one:=le_max_left 1 requestedJ) (strict:=hStrictE)]
+  exact native_funded_rooms_from_tight_history (Tg:=Tg) (ag:=ag) (material:=jg)
+    (b:=b) (seed:=seed) (names:=names) (B:=B₁) (spray:=sp) (q:=p)
+    (hh:=hh) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    chartDesc sectors ord frame frameOn refSmooth refImm nom regNom ontoNom readK regOpen readOpen
+    padM compactPad inChartPad seenPad Lbook aBook rBase haBook hrBase hrOne lowBook
+    ρCell δCell hρ hδ requestedJ gain gainTol hGain unitCut regular ranged hsf hds hd outer layer
+    firsts hn hz solved debits
+
+#print axioms native_grouped_cell_book_and_funded_history_with_entrance
+
+/-- Transport a pointwise projection through the original order of purchases. -/
+private theorem native_project_funded_forall {α : Sort*} {P Q : α→Prop}
+    (project : ∀ a, P a→Q a) : (∀ a, P a)→∀ a, Q a := fun old a => project a (old a)
+
+include b rawSmooth hh in
+/-- Retain the original grouped history and stage data of the same elected installation. -/
 theorem native_grouped_cell_book_and_funded_history
     (hlarge : exactNativeGroupThreshold≤n)
     (sw : Fin 2 → M → ℝ) (choices : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
@@ -9367,80 +9714,28 @@ theorem native_grouped_cell_book_and_funded_history
               (ord:=ord) (frame:=frame) (nom:=nom) (starts:=starts) (j:=j)
               (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad)
               (high:=fun m₀ N₀ => (atLow.choose_spec.2.2 m₀ N₀).choose) bought := by
-  classical
-  intro gm coords μ L
-  have gmPos (v : Fibre) (hv : v≠0) : 0<gm v v := by
-    change 0<inner ℝ v v
-    exact real_inner_self_pos.mpr hv
-  have fiberCount : Module.finrank ℝ Fibre=qFrame+n :=
-    (jg.trans (NativeStress.coordinateEquiv coords).toLinearEquiv).finrank_eq.trans
-      (native_euclidean_packet_stress_dim («D»:=«D») names).2
-  have dim : Module.finrank ℝ Fibre=
-      Module.finrank ℝ (CriticalEmbedding.E qFrame)+Module.finrank ℝ Model := by
-    simpa only [finrank_euclideanSpace_fin] using fiberCount
-  have strictDim : qFrame<Module.finrank ℝ Fibre := by
-    rw [fiberCount]
-    omega
-  have haar : ∀ i s z d,(μ i s z d).IsAddHaarMeasure := fun _ _ _ _ => inferInstance
-  have hL : ∀ i s z d,IsCompact (L i s z d) := fun _ _ _ _ => isCompact_closedBall _ _
-  have mass : ∀ i s z d,0<(μ i s z d) (L i s z d) := by
-    intro i sg z d
-    change 0 < (volume : Measure (NativeMarkSource 96 d))
-      (Metric.closedBall (0 : NativeMarkSource 96 d) 1)
-    exact Metric.measure_closedBall_pos (volume : Measure (NativeMarkSource 96 d))
-      (0 : NativeMarkSource 96 d) zero_lt_one
-  refine ⟨gmPos,dim,strictDim,mass,?_⟩
-  obtain ⟨Lbook,aBook,rBase,hLbook,haBook,hrBase,hrOne,lowBook⟩ :=
-    CriticalEmbedding.Convergence.exists_prepaid_physicalComparison_low_jets g ag (1/2)
-  have sharedCenter (i j : Tg.ids) (h : i.val.1=j.val.1) : (Tg.center i:M)=(Tg.center j:M) :=
-    congrArg (fun c:«D».atlas.centers => (c:M)) (((anchors i).2.1).trans
-      ((congrArg centG h).trans ((anchors j).2.1).symm))
-  refine ⟨Lbook,aBook,rBase,hLbook,haBook,hrBase,hrOne,lowBook,sharedCenter,?_⟩
-  have inAnchor (i : Tg.ids) (k : Rnormal) :
-      ContMDiffOn IM 𝓘(ℝ,Amb) ∞
-        (fun x => (frame i x (EuclideanSpace.basisFun Rnormal ℝ k)).val)
-        (nativePhysicalFrameWindow (I:=IM) f (H₀.anchor i)) := by
-    rw [(anchors i).2.2]
-    exact frameOn i k
-  obtain ⟨ep₀,V₀,B₁,openV,slab,regB,normB,isIso₀,sp,Bg,O,openO,band,sameB,regBg,
-      unitBg,normalBg,hΩ,equiv₀,dec,r₀,posR,pick⟩ :=
-    native_grouped_nominal_with_frozen_success (GReg:=GReg) (GLab:=GLab) (GDon:=GDon)
-      (GCopy:=GCopy) (GS:=GS) (GF:=GF) (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁)
-      (d₁:=d₁) (p₁:=p₁) (jg:=jg) (rawSmooth:=rawSmooth) hlarge sw choices K₀ O₀ dw sites
-      Tg H₀ primal terms ord frame inAnchor refSmooth refImm hsf hds solved program
-  refine ⟨ep₀,V₀,B₁,openV,slab,regB,normB,isIso₀,sp,Bg,O,openO,band,sameB,regBg,
-    unitBg,normalBg,hΩ,equiv₀,dec,r₀,posR,?_⟩
-  intro extra ae Wp openWp origin
-  obtain ⟨q₀,hq₀,p,hp,eligible,pSmall,accepted,covered,nom,regOpen,ontoNom,readOpen,
-      fastCont,rotated,fourRot,energy₀,reads₀,pairReg,shelter,signed,orderAt⟩ :=
-    pick extra ae Wp openWp origin
-  refine ⟨q₀,hq₀,p,hp,eligible,pSmall,accepted,covered,nom,?_⟩
-  intro fast
-  refine ⟨regOpen,ontoNom,readOpen,fastCont,rotated,fourRot,energy₀,reads₀,
-    pairReg,shelter,signed,?_⟩
-  intro order
-  obtain ⟨r₁,κ₁,cap₁,hr₁,hκ₁,hcap₁,bySign,menu⟩ := orderAt order
-  refine ⟨r₁,κ₁,cap₁,hr₁,hκ₁,hcap₁,bySign,?_⟩
-  obtain ⟨ids,patch,baseAt,subsetAt,geometry,cover,bought⟩ :=
-    menu gm gmPos coords dim μ haar L hL
-  refine ⟨ids,patch,baseAt,subsetAt,geometry,cover,?_⟩
-  intro P K signAt energyAt
-  refine ⟨bought,?_⟩
-  intro radii ρCell deltaTicket δCell hρ hδ regNom
-  have readK (i : Tg.ids) (key : CoreMark) (hk : key∈Tg.K i) :=
-    readOpen i key (Tg.K_subset_smoothDomain i hk) (Tg.K_pulse i key hk)
-  have hStrictE : Module.finrank ℝ (CriticalEmbedding.E qFrame)<Module.finrank ℝ Fibre := by
-    simpa only [finrank_euclideanSpace_fin] using strictDim
-  simp only [native_funded_room_history_spent_iff (Tg:=Tg) (jg:=jg) (nom:=nom)
-    (I:=ids) (W:=patch) (subK:=subsetAt) (bought:=bought) (shared:=sharedCenter)
-    (covered:=cover) (gmPos:=gmPos) (one:=le_max_left 1 requestedJ) (strict:=hStrictE)]
-  exact native_funded_rooms_from_tight_history (Tg:=Tg) (ag:=ag) (material:=jg)
-    (b:=b) (seed:=seed) (names:=names) (B:=B₁) (spray:=sp) (q:=p)
-    (hh:=hh) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-    chartDesc sectors ord frame frameOn refSmooth refImm nom regNom ontoNom readK regOpen readOpen
-    padM compactPad inChartPad seenPad Lbook aBook rBase haBook hrBase hrOne lowBook
-    ρCell δCell hρ hδ requestedJ gain gainTol hGain unitCut regular ranged hsf hds hd outer layer
-    firsts hn hz solved debits
+  have installed := native_grouped_cell_book_and_funded_history_with_entrance
+    (GReg:=GReg) (GLab:=GLab) (GDon:=GDon) (GCopy:=GCopy) (GS:=GS) (GF:=GF)
+    (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
+    (names:=names) (refSmooth:=refSmooth) (refImm:=refImm)
+    (Tg:=Tg) (ag:=ag) (jg:=jg) (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth)
+    (core:=core) (copies:=copies)
+    (hlarge:=hlarge) (sw:=sw) (choices:=choices) (K₀:=K₀) (O₀:=O₀) (dw:=dw) (sites:=sites)
+    (H₀:=H₀) (primal:=primal) (terms:=terms) (baseRows:=baseRows) (centG:=centG) (anchors:=anchors)
+    (chartDesc:=chartDesc) (sectors:=sectors) (ord:=ord) (frame:=frame) (frameOn:=frameOn)
+    (padM:=padM) (compactPad:=compactPad) (inChartPad:=inChartPad) (seenPad:=seenPad)
+    (requestedJ:=requestedJ) (gain:=gain) (gainTol:=gainTol) (hGain:=hGain) (unitCut:=unitCut)
+    (regular:=regular) (ranged:=ranged) (hsf:=hsf) (hds:=hds) (hd:=hd)
+    (outer:=outer) (layer:=layer) (firsts:=firsts) (hn:=hn) (hz:=hz) (solved:=solved)
+    (debits:=debits) (program:=program)
+  exact (show _ → _ from by
+    repeat' first
+      | exact id
+      | exact And.left
+      | exact fun ticket => ticket.1.prices
+      | apply And.imp
+      | apply Exists.imp; intro a
+      | apply native_project_funded_forall; intro a) installed
 
 #print axioms native_grouped_cell_book_and_funded_history
 end FrozenFundedCells

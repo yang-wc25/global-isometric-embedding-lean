@@ -931,9 +931,10 @@ abbrev GlobalCarrierMetricIdentity
             (μ : ℂ) * (((TR x q + w * L CR : ℝ) : ℂ) +
               Complex.I * ((TI x q + w * L CI : ℝ) : ℂ))
 
-/-- In the true tangent slots of the same global comparison map, the two induced
-metric curves of the placed packet have the frozen forcing and covariant envelope derivative. -/
-theorem mixed_integer_carrier_global_metric_identity
+open CriticalEmbedding.NewBatch09 in
+/-- The actual normal fields determine the smooth normalized rows and the smooth full
+shape map. The resulting metric identity then uses the solved pencil at each point. -/
+theorem mixed_integer_carrier_global_metric_identity_of_physical_rows
     {ι : Type*} {S : Type*} {X : Type*} {n p k : ℕ}
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     [TopologicalSpace X] [T2Space X] [ChartedSpace (Eu n) X]
@@ -951,8 +952,7 @@ theorem mixed_integer_carrier_global_metric_identity
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
     (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
     (hH : ∀ y ∈ Ω, ∀ t : S, t ≠ 0 → 0 < H y t t)
-    (B : Eu n → S →L[ℝ] Eu k) (hB : ContDiffOn ℝ ∞ B Ω)
-    (hs : ∀ y ∈ Ω, Function.Surjective (B y))
+    (B : Eu n → S →L[ℝ] Eu k)
     (TR TI : Eu n → StrongDual ℝ S)
     (hTR : ContDiffOn ℝ ∞ TR Ω) (hTI : ContDiffOn ℝ ∞ TI Ω)
     (hzero : ∀ y ∈ Ω, y ∉ K → TR y = 0 ∧ TI y = 0)
@@ -971,10 +971,36 @@ theorem mixed_integer_carrier_global_metric_identity
     let ξ := fun y : Eu n => ∑ l ∈ m.support,
       ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
     let M := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
-    (∀ y ∈ Ω, Function.Bijective (M y)) →
-    GlobalCarrierMetricIdentity G d Ω K w μ j H B TR TI frame strength a ξ := by
+    (∀ i : Fin k, ContDiffOn ℝ ∞ (normalizedNormalShapeRow μ F
+      (fun y => frame y (strength y (EuclideanSpace.single i (1 : ℝ))))) Ω) ∧
+    ContDiffOn ℝ ∞ B Ω ∧
+    ((∀ y ∈ Ω, Function.Surjective (B y)) → (∀ y ∈ Ω, Function.Bijective (M y)) →
+      GlobalCarrierMetricIdentity G d Ω K w μ j H B TR TI frame strength a ξ) := by
   classical
-  intro F hn hshape a ξ M hM
+  intro F hn hshape a ξ M
+  have hF : ContDiffOn ℝ ∞ F Ω :=
+    ((hG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hd)).contDiffOn).mono hΩd
+  let axis (i : Fin k) (y : Eu n) := frame y (strength y (EuclideanSpace.single i (1 : ℝ)))
+  have hrow (i : Fin k) : ContDiffOn ℝ ∞ (normalizedNormalShapeRow μ F (axis i)) Ω := by
+    apply contDiffOn_infty.mpr
+    intro r
+    have hsmooth : ContDiffOn ℝ ∞ (axis i) Ω :=
+      hframe.clm_apply (hstrength.clm_apply contDiffOn_const)
+    exact contDiffOn_normalizedNormalShapeRow μ F (axis i) hΩ r
+      (contDiffOn_infty.mp hF (r+2)) (contDiffOn_infty.mp hsmooth r)
+      (fun y hy => hn y hy (EuclideanSpace.single i 1))
+  have hB : ContDiffOn ℝ ∞ B Ω := by
+    obtain ⟨_, _, rebuild⟩ :=
+      CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds j
+    apply contDiffOn_infty.mpr
+    intro q
+    have smooth := rebuild k p (q+2) 0 μ (by omega) le_rfl Ω hΩ F frame strength B hshape
+      (fun _ => 0) (fun i => contDiffOn_infty.mp (hrow i) (q+2)) (by
+        intro i y hy
+        simp [show q+2-1 = q+1 by omega])
+    exact smooth.1.of_le (by exact_mod_cast (show q ≤ q+2 by omega))
+  refine ⟨hrow, hB, ?_⟩
+  intro hs hM
   delta GlobalCarrierMetricIdentity
   intro solve cR cI eR eI CR CI νR νI P Q UR UI ZR ZI WR WI
   obtain ⟨hWR, hWI, hsR, hsI, hcR, hcI, hgerm⟩ := mixed_integer_carrier_global_packet
@@ -984,8 +1010,6 @@ theorem mixed_integer_carrier_global_metric_identity
   intro x hx v z push γ A Γ L q
   have hxΩ := hΩ.mem_nhds hx
   have hmem : ∀ᶠ y in 𝓝 x, y ∈ Ω := hxΩ
-  have hF : ContDiffOn ℝ ∞ F Ω :=
-    ((hG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hd)).contDiffOn).mono hΩd
   obtain ⟨hCR, hCI, hνR, hνI⟩ :=
     mixed_integer_carrier_coefficients_contDiffAt 1 x m φ wavelength w
       (fun l hl => contDiffAt_infty.mp ((hφ l hl x hx).contDiffAt hxΩ) 2)
@@ -1049,6 +1073,53 @@ theorem mixed_integer_carrier_global_metric_identity
   refine ⟨hR, hI, ?_⟩
   rw [hdR, hdI]
   exact hmetric
+
+/-- In the true tangent slots of the same global comparison map, the two induced
+metric curves of the placed packet have the frozen forcing and covariant envelope derivative. -/
+theorem mixed_integer_carrier_global_metric_identity
+    {ι : Type*} {S : Type*} {X : Type*} {n p k : ℕ}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [TopologicalSpace X] [T2Space X] [ChartedSpace (Eu n) X]
+    [IsManifold 𝓘(ℝ, Eu n) ∞ X]
+    (G : X → Eu p) (hG : ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ G)
+    (d : OpenPartialHomeomorph X (Eu n))
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ, Eu n) ∞ X)
+    {Ω K : Set (Eu n)} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω)
+    (hΩd : Ω ⊆ d.target)
+    (himm : ∀ y ∈ Ω, Function.Injective (fderiv ℝ (G ∘ (d.symm : Eu n → X)) y))
+    (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ)
+    {w μ : ℝ} (hw : 0 < w) (hμ : μ ≠ 0)
+    (hfast : ∀ l ∈ m.support, w ≤ wavelength l)
+    (hφ : ∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+    (hH : ∀ y ∈ Ω, ∀ t : S, t ≠ 0 → 0 < H y t t)
+    (B : Eu n → S →L[ℝ] Eu k) (hB : ContDiffOn ℝ ∞ B Ω)
+    (hs : ∀ y ∈ Ω, Function.Surjective (B y))
+    (TR TI : Eu n → StrongDual ℝ S)
+    (hTR : ContDiffOn ℝ ∞ TR Ω) (hTI : ContDiffOn ℝ ∞ TI Ω)
+    (hzero : ∀ y ∈ Ω, y ∉ K → TR y = 0 ∧ TI y = 0)
+    (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+    (hframe : ContDiffOn ℝ ∞ frame Ω) (hstrength : ContDiffOn ℝ ∞ strength Ω) :
+    let F : Eu n → Eu p := G ∘ (d.symm : Eu n → X)
+    (∀ y ∈ Ω, ∀ b : Eu k, frame y (strength y b) ∈
+      (LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ) →
+    (∀ y ∈ Ω, ∀ v z : Eu n,
+      B y (j.symm (symmetricSquareProduct (Eu n) v z)) =
+        μ⁻¹ • ((frame y).comp (strength y)).adjoint
+          ((LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ.starProjection
+            (fderiv ℝ (fderiv ℝ F) y v z))) →
+    let a := fun y : Eu n => ∏ l ∈ m.support,
+      Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let M := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    (∀ y ∈ Ω, Function.Bijective (M y)) →
+    GlobalCarrierMetricIdentity G d Ω K w μ j H B TR TI frame strength a ξ := by
+  intro F hn hshape a ξ M hM
+  exact (mixed_integer_carrier_global_metric_identity_of_physical_rows G hG d hd hΩ hK hKΩ hΩd
+    himm m φ wavelength hw hμ hfast hφ j H hH B TR TI hTR hTI hzero frame strength
+    hframe hstrength hn hshape).2.2 hs hM
 
 /-- Nominal determinant reserve on the closed interaction ball pays for the actual
 mixed solve of the global packet, including both parameter derivatives of its metric. -/
@@ -4757,24 +4828,9 @@ theorem mixed_integer_carrier_global_metric_identity_of_physical_row_floor
     hframe hstrength hn hshape hfloor hdrift γ V Dcol kcol hεγ Qbar
   have ho : o ∈ Ω := Metric.mem_ball_self hr
   have hΩ : IsOpen Ω := Metric.isOpen_ball
-  have hf : ContDiffOn ℝ ∞ f Ω :=
-    ((hG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hd)).contDiffOn).mono hΩd
-  let axis (i : Fin k) (y : Eu n) := frame y (strength y (EuclideanSpace.single i (1 : ℝ)))
-  have haxis (i : Fin k) : ContDiffOn ℝ ∞ (axis i) Ω :=
-    hframe.clm_apply (hstrength.clm_apply contDiffOn_const)
-  have hB : ContDiffOn ℝ ∞ B Ω := by
-    obtain ⟨_, _, rebuild⟩ := CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds j
-    apply contDiffOn_infty.mpr
-    intro q
-    have rows (i : Fin k) : ContDiffOn ℝ (q+2 : ℕ) (normalizedNormalShapeRow μ f (axis i)) Ω :=
-      contDiffOn_normalizedNormalShapeRow μ f (axis i) hΩ (q+2)
-        (contDiffOn_infty.mp hf ((q+2)+2)) (contDiffOn_infty.mp (haxis i) (q+2))
-        (fun y hy => hn y hy (EuclideanSpace.single i 1))
-    have finiteOrder := rebuild k p (q+2) 0 μ (by omega) le_rfl Ω hΩ f frame strength B
-      hshape (fun _ => 0) rows (by
-        intro i y hy
-        simp [show q+2-1 = q+1 by omega])
-    exact finiteOrder.1.of_le (by exact_mod_cast (show q ≤ q+2 by omega))
+  obtain ⟨_, hB, metric⟩ := mixed_integer_carrier_global_metric_identity_of_physical_rows
+    G hG d hd hΩ hK hKΩ hΩd himm m φ wavelength hw hμ hfast hφ j H hH B
+    TR TI hTR hTI hzero frame strength hframe hstrength hn hshape
   obtain ⟨_, _, c, hdom, hcenter, hs, _, hcols, hdiff⟩ :=
     chart u μ f frame strength B o r α ε hr hα hB (hshape o ho) hfloor hdrift e hεγ
   have hchart : Ω ⊆ c.domain := hdom.ge
@@ -4806,9 +4862,7 @@ theorem mixed_integer_carrier_global_metric_identity_of_physical_row_floor
     rw [(reading y (hchart hy) hreg).1] at gap
     exact bijective_of_full_reading_det_ne_zero β u (c.fiberEquiv y (hchart hy))
       (normedMixedStressPencil j (B y) (ξ y)) (abs_pos.mp (hΔ.trans_le gap))
-  exact mixed_integer_carrier_global_metric_identity G hG d hd Metric.isOpen_ball hK hKΩ hΩd
-    himm m φ wavelength hw hμ hfast hφ j H hH B hB hs TR TI hTR hTI hzero
-    frame strength hframe hstrength hn hshape hsolve
+  exact metric hs hsolve
 
 end CriticalEmbedding.Correction.IntegerCarriers
 

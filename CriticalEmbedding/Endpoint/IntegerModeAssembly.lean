@@ -283,30 +283,15 @@ theorem exists_priced_placed_integer_mode_of_physical_rows
     det hframeval hright hcost K hK hKΩ hzero solve cR cI eR eI CR CI νR νI a P Q UR UI Epacket principal transport
   have hG : ContDiffOn ℝ ∞ G Ω :=
     ((smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn).mono hΩe
-  have hrow (i : Fin k) : ContDiffOn ℝ ∞ (row i) Ω := by
-    apply contDiffOn_infty.mpr
-    intro order
-    let axis := fun y : Eu n => frame y (strength y (EuclideanSpace.single i (1 : ℝ)))
-    have axisSmooth : ContDiffOn ℝ ∞ axis Ω :=
-      hframe.clm_apply (hstrength.clm_apply contDiffOn_const)
-    exact CriticalEmbedding.NewBatch09.contDiffOn_normalizedNormalShapeRow μ G axis hΩ order
-      (contDiffOn_infty.mp hG (order+2)) (contDiffOn_infty.mp axisSmooth order)
-      (fun y hy => normal y hy (EuclideanSpace.single i 1))
+  obtain ⟨hrow, _, placedMetric⟩ := mixed_integer_carrier_global_metric_identity_of_physical_rows
+    Fstar smooth e he hΩ hK hKΩ hΩe himm m φ wavelength hw hμ hfast hφ j H hH B TR TI
+    hTR hTI hzero frame strength hframe hstrength normal hshape
   obtain ⟨_, _, _, _, position, velocity⟩ := price ell Δ hell hΔ hΔ₁ Ω Z hΩ hZ m φ wavelength w
     hw hwℓ hfast hm hφ hφ₀ hφ₁ G μ H B TR TI frame strength hG himm reserve hGj hH hs hshape
     hrow hrowj hTR hTI hframe hstrength i₀ c hchart det hframeval hright hcost
   have error := errorPrice ell Δ hell hΔ hΔ₁ Ω Z hΩ hZ m φ wavelength w hw hwℓ hfast hm hφ hφ₀ hφ₁
     G μ H B TR TI frame strength hG himm reserve hGj hH hs hshape hrow hrowj hTR hTI hframe hstrength
     i₀ c hchart det hframeval hright hcost
-  obtain ⟨_, _, rows⟩ := CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds j
-  have hB : ContDiffOn ℝ ∞ B Ω := by
-    apply contDiffOn_infty.mpr
-    intro d
-    have regular := rows k (criticalDim n) (d+2) 0 μ (by omega) le_rfl Ω hΩ G frame strength B hshape
-      (fun _ ↦ 0) (fun i ↦ contDiffOn_infty.mp (hrow i) (d+2)) (by
-        intro i y hy
-        simp [show d+2-1 = d+1 by omega])
-    exact regular.1.of_le (by exact_mod_cast (show d ≤ d+2 by omega))
   have invert (y : Eu n) (hy : y ∈ Ω) : Function.Bijective (mixed y) := by
     let E := c.fiberEquiv y (hchart hy)
     let mat : Matrix J J ℝ := fun i l ↦ mixed y (β l) (E (u i))
@@ -339,9 +324,7 @@ theorem exists_priced_placed_integer_mode_of_physical_rows
     · intro t
       obtain ⟨v, eq⟩ := (Matrix.mulVec_surjective_iff_isUnit.mpr unit) (read t)
       exact ⟨β.equivFun.symm v, faithful ((eval v).trans eq)⟩
-  obtain ⟨hR, hI, hsR, hsI, _, _, metric⟩ := mixed_integer_carrier_global_metric_identity
-    Fstar smooth e he hΩ hK hKΩ hΩe himm m φ wavelength hw hμ hfast hφ j H hH B hB hs TR TI
-    hTR hTI hzero frame strength hframe hstrength normal hshape invert
+  obtain ⟨hR, hI, hsR, hsI, _, _, metric⟩ := placedMetric hs invert
   let WR := e.source.indicator (Ω.indicator UR ∘ (e : Nₘ → Eu n))
   let WI := e.source.indicator (Ω.indicator UI ∘ (e : Nₘ → Eu n))
   let Vmode : QuarticModeField n Nₘ := ⟨WR, WI, hR⟩
