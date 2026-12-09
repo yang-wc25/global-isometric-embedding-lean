@@ -198,6 +198,61 @@ theorem NormalMeanChart.material_pullback_source_projection
   rw [eq]
   exact D.materialMeanDifference_kills_kernel cover table target scalar 0 (back z) room (transfer p) ht
 
+private theorem material_leading_sub_difference_slot
+    {Θ : Type*} [MeasurableSpace Θ] (D : NormalMeanChart S k F e σ)
+    (cover : ∀ z : D.domain, PhysicalMeanCover D z.1 z.2 Θ) (table : MaterialPrimaryTable cover)
+    (target : SymmetricTensorSection (I := 𝓘(ℝ,E n)) (M := M))
+    (scalar : ℝ) (z : E n) (hz : z ∈ D.domain) (u t : E n) :
+    normalMeanStressForm D.stress (D.primaryMeanLeadingOnChart cover table target scalar z) u t -
+      D.materialMeanDifference cover table target scalar 0 z (D.stress.symm (symmetricSquareProduct (E n) u t)) =
+      chartTensorField e target.val z u t := by
+  let q := D.stress.symm (symmetricSquareProduct (E n) u t)
+  refine Eq.trans ?_ (D.readGlobalMeanTensor_slot target z u t)
+  change D.primaryMeanLeadingOnChart cover table target scalar z q -
+    D.materialMeanDifference cover table target scalar 0 z q = D.readGlobalMeanTensor target z q
+  simpa only [NormalMeanChart.primaryMeanLeadingOnChart, dif_pos hz, ContinuousLinearMap.sub_apply] using
+    congrArg (fun f : StrongDual ℝ S ↦ f q)
+      (D.materialMeanDifference_coefficients cover table target scalar ⟨z,hz⟩).1
+
+/-- On a sampled chart the actual projected strain row reads the pulled leading
+form of the original room. Only nonzero mask values need a room overlap. -/
+theorem NormalMeanChart.material_pullback_owner_strain
+    {F' : M → E (criticalDim n)} {e' : OpenPartialHomeomorph M (E n)} {σ' : ℝ}
+    {Θ : Type*} [MeasurableSpace Θ] (D : NormalMeanChart S k F e σ)
+    (C : NormalMeanChart S k F' e' σ') (cover : ∀ z : D.domain, PhysicalMeanCover D z.1 z.2 Θ)
+    (table : MaterialPrimaryTable cover) (target : SymmetricTensorSection (I := 𝓘(ℝ,E n)) (M := M))
+    (scalar : ℝ) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) (z : E n) (hz : z ∈ C.domain) (cut : ℝ) :
+    let back := (e : M → E n) ∘ (e'.symm : E n → M)
+    let J := fderiv ℝ back z
+    let transfer := D.stress.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+      ((symmetricSquareMapL J).comp C.stress.toContinuousLinearEquiv.toContinuousLinearMap)
+    let H := D.materialMeanDifference cover table target scalar 0 (back z)
+    let source := integerFeedbackStressRead C.stress ((normalMeanStressForm D.stress H).bilinearComp J J)
+    let lead := (normalMeanStressForm D.stress
+      (D.primaryMeanLeadingOnChart cover table target scalar (back z))).bilinearComp J J
+    (cut ≠ 0 → e'.symm z ∈ e.source ∧ back z ∈ D.domain ∧ C.row z = (D.row (back z)).comp transfer) →
+      ∀ u t : E n, let ξ := C.stress.symm (symmetricSquareProduct (E n) u t)
+        -(cut * (source ξ - source (metricKernelProjection (C.metric z) (C.row z) ξ))) =
+          cut * (chartTensorField e' target.val z u t - lead u t) := by
+  intro back J transfer H source lead overlap u t ξ
+  by_cases zero : cut = 0
+  · simp only [zero, zero_mul, neg_zero]
+  obtain ⟨hit, room, row⟩ := overlap zero
+  obtain ⟨same, kill⟩ := D.material_pullback_source_projection C cover table target scalar back z room hz row
+  let q := D.stress.symm (symmetricSquareProduct (E n) (J u) (J t))
+  have product : transfer ξ = q := by
+    change D.stress.symm (symmetricSquareMapL J (C.stress (C.stress.symm _))) = _
+    rw [C.stress.apply_symm_apply, symmetricSquareMapL_product]
+  have coeff : lead u t - H q = chartTensorField e' target.val z u t :=
+    (material_leading_sub_difference_slot D cover table target scalar (back z) room (J u) (J t)).trans
+      (quarticPacketComponent_chart_transition e e' he he' target.val z u t (C.inside hz) hit).symm
+  change -(cut * (source ξ - source (metricKernelProjection (C.metric z) (C.row z) ξ))) = _
+  rw [kill ξ, sub_zero]
+  have read : source ξ = H q := (DFunLike.congr_fun same ξ).trans (congrArg H product)
+  rw [read, ← coeff]
+  ring
+
 /-- The global tensor and the fixed stress reader evaluate the same two chart slots. -/
 theorem NormalMeanChart.readGlobalMeanTensor_eq_fixedStressRead
     (D : NormalMeanChart S k F e σ)
@@ -3531,9 +3586,9 @@ theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_move
   simpa only [loss0, NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one] using paid
 
 
-/-- Transfer material readings of the placed fields to the whole observing chart.
-Masks with incomplete coverage retain the corresponding part of the target. -/
-theorem broad_material_target_sub_placed_read_eqOn
+/-- Transport the target and the supplied leading form in both slots of each occupied chart.
+The field vanishes off its placed support, and the uncovered part of the target is retained. -/
+theorem broad_material_target_sub_placed_owner_eqOn
     {n cnt : ℕ} {ι κ M : Type*} {S : Type}
     [Fintype ι] [DecidableEq ι] [DecidableEq κ]
     [TopologicalSpace M] [ChartedSpace (E n) M]
@@ -3542,25 +3597,22 @@ theorem broad_material_target_sub_placed_read_eqOn
     (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : {w : ℝ // 0 < w})
     (own : Fin cnt → ι) (idx : Fin cnt → Fin n → ℤ) (rank : Fin cnt → ℕ)
     (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (own a)) L.slope)
-    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]
-    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))
-    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)
+    (ownerLead : Fin cnt → E n → ChartForm (E n))
     (means : Fin cnt → QuarticMeanField n M)
     (support : ∀ a, tsupport (means a).field ⊆ (L.chart (own a)).symm '' (D a).support) :
     let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b (own a) (idx a)
     (∀ a z, z ∈ (D a).domain → ∀ u t : E n,
       quarticPacketComponent (L.chart (own a)) u t
         (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (means a).field) z =
-        -(mask a ((L.chart (own a)).symm z) * (D a).materialMeanDifference (A a) (P a) L.demand scalar 0 z
-          ((D a).stress.symm (symmetricSquareProduct (E n) u t)))) →
+        mask a ((L.chart (own a)).symm z) *
+          (chartTensorField (L.chart (own a)) L.demand.val z u t - ownerLead a z u t)) →
     ∀ i : ι,
     let x := ((L.chart i).symm : E n → M)
     let R := fun a : Fin cnt ↦ ((L.chart (own a)) : M → E n) ∘ x
     let m := fun (a : Fin cnt) (y : E n) ↦
       if x y ∈ (L.chart (own a)).source ∧ R a y ∈ (D a).domain then mask a (x y) else 0
     let lead := fun (a : Fin cnt) (y : E n) ↦
-      (normalMeanStressForm (D a).stress
-        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp
+      (ownerLead a (R a y)).bilinearComp
         (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)
     EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -
       chartTensorField (L.chart i)
@@ -3591,36 +3643,15 @@ theorem broad_material_target_sub_placed_read_eqOn
     by_cases hit : x y ∈ (L.chart (own a)).source ∧ R a y ∈ (D a).domain
     · let ju := fderiv ℝ (R a) y u
       let jt := fderiv ℝ (R a) y t
-      let q := (D a).stress.symm (symmetricSquareProduct (E n) ju jt)
-      have back : (L.chart (own a)).symm (R a y) = x y :=
-        (L.chart (own a)).left_inv hit.1
+      have back : (L.chart (own a)).symm (R a y) = x y := (L.chart (own a)).left_inv hit.1
       have mm : m a y = mask a (x y) := if_pos hit
-      have leadAt : lead a y u t =
-          (D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y) q := rfl
-      have ownerStrain : chartTensorField (L.chart (own a)) (strain a) (R a y) ju jt =
-          -(mask a (x y) * (D a).materialMeanDifference (A a) (P a) L.demand scalar 0 (R a y) q) := by
-        have hs := owner a (R a y) hit.2 ju jt
-        change chartTensorField (L.chart (own a)) (strain a) (R a y) ju jt =
-          -(mask a ((L.chart (own a)).symm (R a y)) *
-            (D a).materialMeanDifference (A a) (P a) L.demand scalar 0 (R a y) q) at hs
-        simpa only [back] using hs
-      have coeff : (D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y) q -
-          (D a).materialMeanDifference (A a) (P a) L.demand scalar 0 (R a y) q =
-            chartTensorField (L.chart (own a)) L.demand.val (R a y) ju jt := by
-        refine Eq.trans ?_ ((D a).readGlobalMeanTensor_slot L.demand (R a y) ju jt)
-        simpa only [NormalMeanChart.primaryMeanLeadingOnChart, dif_pos hit.2,
-          ContinuousLinearMap.sub_apply] using
-          (congrArg (fun f : StrongDual ℝ S ↦ f q)
-            ((D a).materialMeanDifference_coefficients (A a) (P a) L.demand scalar
-              ⟨R a y, hit.2⟩).1)
+      have leadAt : lead a y u t = ownerLead a (R a y) ju jt := rfl
       calc
-        _ = -(mask a (x y) * (D a).materialMeanDifference (A a) (P a) L.demand scalar 0 (R a y) q) :=
-          (transport a hit.1 (strain a) u t).trans ownerStrain
-        _ = mask a (x y) * (chartTensorField (L.chart (own a)) L.demand.val (R a y) ju jt -
-              (D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y) q) := by
-          rw [← coeff]
-          ring
-        _ = _ := by rw [mm, leadAt, transport a hit.1 L.demand.val u t]
+        _ = mask a ((L.chart (own a)).symm (R a y)) *
+            (chartTensorField (L.chart (own a)) L.demand.val (R a y) ju jt -
+              ownerLead a (R a y) ju jt) :=
+          (transport a hit.1 (strain a) u t).trans (owner a (R a y) hit.2 ju jt)
+        _ = _ := by rw [back, mm, leadAt, transport a hit.1 L.demand.val u t]
     · have off : x y ∉ tsupport (means a).field := by
         intro hx
         obtain ⟨z, hz, hzx⟩ := support a hx
@@ -3661,6 +3692,52 @@ theorem broad_material_target_sub_placed_read_eqOn
   rw [sumAt u t]
   simp_rw [piece]
   simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul]
+  ring
+
+/-- Transfer material readings of the placed fields to the whole observing chart.
+Masks with incomplete coverage retain the corresponding part of the target. -/
+theorem broad_material_target_sub_placed_read_eqOn
+    {n cnt : ℕ} {ι κ M : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [DecidableEq κ]
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b : {w : ℝ // 0 < w})
+    (own : Fin cnt → ι) (idx : Fin cnt → Fin n → ℤ) (rank : Fin cnt → ℕ)
+    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (own a)) L.slope)
+    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]
+    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))
+    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)
+    (means : Fin cnt → QuarticMeanField n M)
+    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (own a)).symm '' (D a).support) :
+    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b (own a) (idx a)
+    (∀ a z, z ∈ (D a).domain → ∀ u t : E n,
+      quarticPacketComponent (L.chart (own a)) u t
+        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (means a).field) z =
+        -(mask a ((L.chart (own a)).symm z) * (D a).materialMeanDifference (A a) (P a) L.demand scalar 0 z
+          ((D a).stress.symm (symmetricSquareProduct (E n) u t)))) →
+    ∀ i : ι,
+    let x := ((L.chart i).symm : E n → M)
+    let R := fun a : Fin cnt ↦ ((L.chart (own a)) : M → E n) ∘ x
+    let m := fun (a : Fin cnt) (y : E n) ↦
+      if x y ∈ (L.chart (own a)).source ∧ R a y ∈ (D a).domain then mask a (x y) else 0
+    let lead := fun (a : Fin cnt) (y : E n) ↦
+      (normalMeanStressForm (D a).stress
+        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp
+        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)
+    EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -
+      chartTensorField (L.chart i)
+        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y)
+      (fun y ↦ (1 - ∑ a, m a y) • chartTensorField (L.chart i) L.demand.val y +
+        ∑ a, m a y • lead a y) (L.chart i).target := by
+  classical
+  intro mask owner i
+  refine broad_material_target_sub_placed_owner_eqOn L o b own idx rank D
+    (fun a z ↦ normalMeanStressForm (D a).stress
+      ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar z)) means support ?_ i
+  intro a z hz u t
+  rw [owner a z hz u t]
+  rw [← material_leading_sub_difference_slot (D a) (A a) (P a) L.demand scalar z hz u t]
   ring
 
 /-- The same placed broad means retain their full original tensor defect in every observer.
@@ -5502,6 +5579,76 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_placed_je
     rw [pay]
     exact le_of_eq (mul_left_comm _ _ _)
 
+/-- Assemble the original placed summands from the leading form read in each
+cell's chart and the two observer error budgets. The record uses the same
+fields for the movement, the position price and the remaining readings. -/
+def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_placed_owner_jets
+    (width : site.exponent = blockExponent r + 2*(P₀).β)
+    (means : Fin count → QuarticMeanField n M)
+    (placed : ∀ a, NormalMeanChart S (rank a) (L).G ((L).chart (own a)) (L).slope)
+    (support : ∀ a, tsupport (means a).field ⊆ ((L).chart (own a)).symm '' (placed a).support)
+    (germ : ∀ a y, y ∈ (placed a).domain →
+      (means a).field ∘ (((L).chart (own a)).symm : X → M) =ᶠ[𝓝 y] (placed a).position)
+    (jets : MaterialGridMeanJets (q := q) j β basis site phase wave r m rates raw₀ (0 : Fin 2).castSucc means)
+    (position : ∀ x : M, (∑ a, ‖(means a).field x‖) ≤ (((raw₀).mean 0).coefficient:ℝ) *
+      site.amplitude^(-(((raw₀).mean 0).loss:ℝ)*τ) * (L).δ^(-1:ℝ))
+    (ownerLead : Fin count → X → ChartForm X)
+    (owner : ∀ a y, y ∈ (placed a).domain → ∀ u t : X,
+      quarticPacketComponent ((L).chart (own a)) u t
+        (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G (means a).field) y =
+      ownerCut a y * (chartTensorField ((L).chart (own a)) (L).demand.val y u t - ownerLead a y u t))
+    (U V Z : MixedPhysicalWeight (ℕ ⊕ ℕ) n M) :
+    let residual := fun (i : ι) (y : X) ↦
+      let x := ((L).chart i).symm y
+      let R := fun a : Fin count ↦ ((L).chart (own a) : M → X) ∘ (((L).chart i).symm : X → M)
+      let mass := fun a : Fin count ↦ if x ∈ ((L).chart (own a)).source ∧ R a y ∈ (placed a).domain then
+        physicalGridMask (L).atlas (L).center (L).scale o b (own a) (idx a) x else 0
+      let lead := fun a : Fin count ↦ (ownerLead a (R a y)).bilinearComp (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)
+      (1 - ∑ a, mass a) • chartTensorField ((L).chart i) (L).demand.val y + ∑ a, mass a • lead a
+    let error := ((raw₀).meanError 0 : ℝ) * site.amplitude^(1+1/8:ℝ)
+    (∀ i z, z ∈ (L).obs i → ∀ k ≤ gridGrade, ∀ u t : X,
+      ∃ (continuum : X → ℝ) (left right : ℝ), left + right ≤ error * (‖u‖ * ‖t‖) ∧
+        Nonempty (QuarticComponentJet (fun y ↦
+          (mixedChartLift L U V Z (0 : Fin 2).castSucc).formalMean i ((L).chart i) u t y -
+            continuum y) z k (L).δ left) ∧
+        Nonempty (QuarticComponentJet (fun y ↦ continuum y -
+          quarticPacketComponent ((L).chart i) u t (L).demand.val y + residual i y u t)
+          z k (L).δ right)) →
+    MaterialGridMeanData (q := q) j β basis site phase wave r m rates raw₀ U V Z (0 : Fin 2).castSucc := by
+  classical
+  intro residual error costs
+  have same (i : ι) : EqOn (fun y ↦ chartTensorField ((L).chart i) (L).demand.val y -
+      chartTensorField ((L).chart i) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G
+        (finiteNormalMean Finset.univ means).field) y) (residual i) ((L).chart i).target :=
+    CriticalEmbedding.Endpoint.broad_material_target_sub_placed_owner_eqOn L o b own idx rank placed
+      ownerLead means support owner i
+  apply MaterialGridMeanData.of_broad_placed_jets (q := q) (j := j) (β := β) (basis := basis)
+    (site := site) (phase := phase) (wave := wave) (r := r) (m := m) (rates := rates)
+    (raw := raw) (prices := prices) (count := count) (rank := rank) width means own placed support germ
+    jets position U V Z
+  intro i z hz k hk u t
+  obtain ⟨continuum, left, right, pay, leftJet, ⟨rightJet⟩⟩ := costs i z hz k hk u t
+  refine ⟨continuum, left, right, pay, leftJet, ?_⟩
+  let W := rightJet.window ∩ ((L).chart i).target
+  have openW : IsOpen W := rightJet.isOpen.inter ((L).chart i).open_target
+  have memW : z ∈ W := ⟨rightJet.mem,
+    nativeOuterCutoff_support_in_chart ((L).atlas.supportCutoff i) ((L).center i) (L).scale hz⟩
+  let strain := fun y ↦ quarticPacketComponent ((L).chart i) u t
+    (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G (finiteNormalMean Finset.univ means).field) y
+  have concord : EqOn (fun y ↦ continuum y - strain y)
+      (fun y ↦ continuum y - quarticPacketComponent ((L).chart i) u t (L).demand.val y + residual i y u t) W := by
+    intro y hy
+    have point := congrArg (fun Q : ChartForm X ↦ Q u t) (same i hy.2)
+    change quarticPacketComponent ((L).chart i) u t (L).demand.val y - strain y = residual i y u t at point
+    rw [← point]
+    ring
+  change Nonempty (QuarticComponentJet (fun y ↦ continuum y - strain y) z k (L).δ right)
+  refine ⟨⟨W, openW, memW, ?_, ?_⟩⟩
+  · exact (rightJet.reg.mono (show W ⊆ rightJet.window from Set.inter_subset_left)).congr_of_mem
+      (fun _ hy ↦ concord hy) memW
+  · rw [concord.iteratedFDerivWithin (𝕜 := ℝ) k memW]
+    exact rightJet.restrict_bound openW memW
+
 include enough in
 /-- Choose the placed row means before the three physical weights. The formal mean of
 those weights and the actual strain of the chosen fields are read on the same observer. -/
@@ -5772,11 +5919,26 @@ private theorem prepaid_menu_material_rowPart
       quarticPacketComponent ((L).chart (own a)) u t
         (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G (means a).field) y = read a u t y :=
     ((placed a).2.2.2 y hy u t).trans (congrFun (congrFun (congrFun (readEq a) u) t) y)
+  let ownerLead := fun (a : Fin count) (y : X) ↦ normalMeanStressForm (charts a).stress
+    ((charts a).primaryMeanLeadingOnChart (cover a) (table a) (L).demand scalar y)
+  have ownerLeading (a : Fin count) (y : X) (hy : y ∈ Ω a) (u t : X) :
+      quarticPacketComponent ((L).chart (own a)) u t
+        (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G (means a).field) y =
+        ownerCut a y * (chartTensorField ((L).chart (own a)) (L).demand.val y u t - ownerLead a y u t) := by
+    rw [owner a y hy u t]
+    change -(ownerCut a y * (charts a).materialMeanDifference (cover a) (table a) (L).demand scalar 0 y
+      ((charts a).stress.symm (symmetricSquareProduct X u t))) =
+      ownerCut a y * (chartTensorField ((L).chart (own a)) (L).demand.val y u t -
+        normalMeanStressForm (charts a).stress
+          ((charts a).primaryMeanLeadingOnChart (cover a) (table a) (L).demand scalar y) u t)
+    rw [← CriticalEmbedding.Endpoint.material_leading_sub_difference_slot (charts a) (cover a) (table a)
+      (L).demand scalar y hy u t]
+    ring
   have same (i : ι) : EqOn (fun y ↦ chartTensorField ((L).chart i) (L).demand.val y -
       chartTensorField ((L).chart i) (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G
         (finiteNormalMean Finset.univ means).field) y) (residual i) ((L).chart i).target :=
-    CriticalEmbedding.Endpoint.broad_material_target_sub_placed_read_eqOn L o b own idx rank charts
-      Angles cover table scalar means (fun a ↦ (placed a).1) owner i
+    CriticalEmbedding.Endpoint.broad_material_target_sub_placed_owner_eqOn L o b own idx rank charts
+      ownerLead means (fun a ↦ (placed a).1) ownerLeading i
   have position (x : M) : (∑ a, ‖(means a).field x‖) ≤ (((purchasedCosts).mean 0).coefficient:ℝ) *
       site.amplitude^(-(((purchasedCosts).mean 0).loss:ℝ)*purchasedLossScale) * (L).δ^(-1:ℝ) := by
     simpa only [expo] using rawPosition x
@@ -5790,32 +5952,11 @@ private theorem prepaid_menu_material_rowPart
       (placed a).1.trans (Set.image_mono (by
         change cellSet a ⊆ cellSet a ∩ cellSet a
         exact fun _ hx ↦ ⟨hx, hx⟩))
-    refine ⟨MaterialGridMeanData.of_broad_placed_jets (q := q) (j := j) (β := β) (basis := basis)
+    exact ⟨MaterialGridMeanData.of_broad_placed_owner_jets (q := q) (j := j) (β := β) (basis := basis)
       (site := site) (phase := phase) (wave := wave) (r := r) (m := m) (rates := rates)
-      (raw := raw) (prices := terminalPrices) (count := count) (rank := rank) width means own C
-      support (fun a ↦ (placed a).2.1) jets position U V Z ?_, rfl, HEq.rfl⟩
-    intro i z hz k hk u t
-    obtain ⟨continuum, left, right, pay, leftJet, ⟨rightJet⟩⟩ := costs i z hz k hk u t
-    refine ⟨continuum, left, right, pay, leftJet, ?_⟩
-    let W := rightJet.window ∩ ((L).chart i).target
-    have openW : IsOpen W := rightJet.isOpen.inter ((L).chart i).open_target
-    have memW : z ∈ W := ⟨rightJet.mem,
-      nativeOuterCutoff_support_in_chart ((L).atlas.supportCutoff i) ((L).center i) (L).scale hz⟩
-    let strain := fun y ↦ quarticPacketComponent ((L).chart i) u t
-      (linearStrain (I := 𝓘(ℝ,E n)) (L).slope (L).G (finiteNormalMean Finset.univ means).field) y
-    have concord : EqOn (fun y ↦ continuum y - strain y)
-        (fun y ↦ continuum y - quarticPacketComponent ((L).chart i) u t (L).demand.val y + residual i y u t) W := by
-      intro y hy
-      have point := congrArg (fun Q : ChartForm X ↦ Q u t) (same i hy.2)
-      change quarticPacketComponent ((L).chart i) u t (L).demand.val y - strain y = residual i y u t at point
-      rw [← point]
-      ring
-    change Nonempty (QuarticComponentJet (fun y ↦ continuum y - strain y) z k (L).δ right)
-    refine ⟨⟨W, openW, memW, ?_, ?_⟩⟩
-    · exact (rightJet.reg.mono (show W ⊆ rightJet.window from Set.inter_subset_left)).congr_of_mem
-        (fun _ hy ↦ concord hy) memW
-    · rw [concord.iteratedFDerivWithin (𝕜 := ℝ) k memW]
-      exact rightJet.restrict_bound openW memW
+      (raw := raw) (prices := terminalPrices) (o := o) (b := b) (box := box) (count := count)
+      (slot := slot) (rank := rank) width means C support (fun a ↦ (placed a).2.1) jets position
+      ownerLead ownerLeading U V Z costs, rfl, HEq.rfl⟩
 
 end MenuPlacedGrid
 
