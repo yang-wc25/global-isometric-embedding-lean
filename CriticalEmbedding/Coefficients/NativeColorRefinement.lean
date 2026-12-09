@@ -55,14 +55,15 @@ theorem ae_no_material_ties (K : Set X) (compact : IsCompact K) (s : X → Fin p
 excessive sublist. A repeated label is never charged. -/
 theorem tieGap {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] (s : Y → Fin p → ℝ) (hs : Continuous s)
     (ht : ∀ y,∀ e : Fin (d+2) ↪ Fin p,tieDifferences e (s y)≠0) :
-    ∃ δ : ℝ,0<δ ∧ ∀ y,∀ e : Fin (d+2) ↪ Fin p,∃ j : Fin (d+1),δ<|s y (e j.succ)-s y (e 0)| := by
-  have each (e : Fin (d+2) ↪ Fin p) : ∀ᶠ t in 𝓝 (0:ℝ),∀ y,∃ j : Fin (d+1),t<|s y (e j.succ)-s y (e 0)| := by
-    apply compact_mark_eventually (0:ℝ)
+    ∃ δ : ℝ,0<δ ∧ ∀ y,∀ e : Fin (d+2) ↪ Fin p,∃ j : Fin (d+1),δ < |s y (e j.succ)-s y (e 0)| := by
+  have each (e : Fin (d+2) ↪ Fin p) : ∀ᶠ t in 𝓝 (0:ℝ),∀ y,∃ j : Fin (d+1),t < |s y (e j.succ)-s y (e 0)| := by
+    apply compact_mark_eventually (0 : ℝ) (fun v : ℝ × Y =>
+      ∃ j : Fin (d+1), v.1 < |s v.2 (e j.succ) - s v.2 (e 0)|)
     intro y
     obtain ⟨j,hj⟩ : ∃ j,tieDifferences e (s y) j≠0 := by
       by_contra! h
       exact ht y e (funext h)
-    have eq : 0<|s y (e j.succ)-s y (e 0)| := abs_pos.mpr hj
+    have eq : 0 < |s y (e j.succ)-s y (e 0)| := abs_pos.mpr hj
     have fn : Continuous (fun v : ℝ × Y => |s v.2 (e j.succ)-s v.2 (e 0)|) :=
       ((((continuous_apply _).comp hs).comp continuous_snd).sub (((continuous_apply _).comp hs).comp continuous_snd)).abs
     filter_upwards [(isOpen_lt continuous_fst fn).mem_nhds eq] with v hv
@@ -79,6 +80,7 @@ variable {V H X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ V H} [I.Boundaryless] [TopologicalSpace X]
   [ChartedSpace H X] [T2Space X] [SigmaCompactSpace X] [IsManifold I ∞ X] {d p : ℕ}
 
+include I in
 /-- A finite, arbitrarily prescribed open cover has continuous subordinate
 weights with at most `d+1` active labels. The original labels are retained. -/
 theorem boundedMultiplicity (K : Set X) (compact : IsCompact K) (U : Fin p → Set X)
@@ -156,7 +158,7 @@ theorem boundedMultiplicity (K : Set X) (compact : IsCompact K) (U : Fin p → S
     have low (j : Fin (d+2)) : top x-τ<f x (e j) :=
       (active _ _).mp ((Finset.mem_filter.mp (hS (enum j).property)).2)
     obtain ⟨j,strict⟩ := gap (⟨x,hx⟩ : K) e
-    change δ<|f x (e j.succ)-f x (e 0)| at strict
+    change δ < |f x (e j.succ)-f x (e 0)| at strict
     have sep : |f x (e j.succ)-f x (e 0)|<δ := by
       rw [abs_lt]
       constructor <;> linarith [low j.succ,low 0,leTop (e j.succ) x,leTop (e 0) x,min_le_left δ r]
@@ -289,7 +291,6 @@ variable {n p : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmb
 
 local notation "Slo" => M × Icc lo hi
 local notation "Full" => M × ℝ
-local notation "IS" => (𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)
 
 /-- A finite open cover of the actual closed slow slab receives a partition
 with `n+2` colors. A positive index belongs to every original open set named
@@ -310,7 +311,8 @@ theorem material_slab_colored_weights (ord : lo≤hi) (U : Fin p → Set Slo)
   let V (i : Fin p) := ret ⁻¹' U i
   have all : K ⊆ ⋃ i,V i := fun x _ => mem_iUnion.mpr (cover (ret x))
   have dim : Module.finrank ℝ (CriticalEmbedding.E n × ℝ)=n+1 := by simp [Module.finrank_prod,CriticalEmbedding.E]
-  obtain ⟨w,cw,nw,live,paid,order⟩ := boundedMultiplicity (I := IS) K (isCompact_univ.prod isCompact_Icc)
+  obtain ⟨w,cw,nw,live,paid,order⟩ := boundedMultiplicity
+    (I := (𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)) K (isCompact_univ.prod isCompact_Icc)
     V (fun i => (op i).preimage cr) all dim
   obtain ⟨W,cW,nW,one,support,color⟩ := coloredWeights (d := n+1) (fun i y => w i (emb y))
     (fun i => (cw i).comp ce) (fun i y => nw i (emb y)) (fun y => live (emb y) (mem y))
