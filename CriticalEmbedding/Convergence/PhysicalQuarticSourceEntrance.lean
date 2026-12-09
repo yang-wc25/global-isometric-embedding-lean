@@ -23,6 +23,13 @@ set_option maxHeartbeats 1500000
 set_option synthInstance.maxHeartbeats 120000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private local instance pqseFirstNorm {n k : ℕ} : NormedAddCommGroup (E n →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pqseFirstSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E k) := inferInstance
+private local instance pqseSecondNorm {n k : ℕ} : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pqseSecondSpace {n k : ℕ} : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E k) := inferInstance
+
 universe u v uMat
 variable {n : ℕ} {M : Type u} {«ι» : Type v} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype «ι»]
@@ -705,7 +712,7 @@ section Installed
 variable [CompactSpace M] [T2Space M]
 variable {Labels : Type*} [Fintype Labels] {d : ℕ}
 variable (T₁ : Labels → TerminalFourierData Reg Res Mode (CriticalEmbedding.E n) «W»)
-  (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site X)
+  (base : Labels → SlowDebit.FourPartData Ord Res Ax Mode Site (CriticalEmbedding.E n))
   (mat : ∀ l, FourPartEntryMaterial (W := «W») (T₁ l) (base l))
 
 /-- C's uniform installation supplies its first entrance, low arrays and every
