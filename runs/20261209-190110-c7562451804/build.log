@@ -1,0 +1,114 @@
+$ lake build CriticalEmbedding.Endpoint.SpatialLatticeQuadrature
+[exit=0 duration=15.45s]
+⚠ [3146/3332] Replayed GlobalEmbedding.Paper.SchwartzLatticeJetBounds
+warning: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticeJetBounds.lean: imports `Mathlib.Algebra.Module.ZLattice.Summable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticeJetBounds.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticeJetBounds.lean:67:0: 'GlobalEmbedding.Paper.schwartz_lattice_jet_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3796/3797] Built GlobalEmbedding.Paper.SchwartzLatticePeriodization (4.0s)
+warning: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticePeriodization.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticePeriodization.lean:100:0: 'GlobalEmbedding.Paper.schwartz_lattice_periodization_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3797/3797] Built CriticalEmbedding.Endpoint.SpatialLatticeQuadrature (7.9s)
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.Normed.Module.HahnBanach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.Fourier.AddCircleMulti` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Fourier` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Algebra.Module.ZLattice.Summable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.LinearAlgebra.Basis.Submodule` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Algebra.Module.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Algebra.Group.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Measure.Haar.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Group.FundamentalDomain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Group` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:91:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:149:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:159:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:161:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:288:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:289:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:388:20: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:388:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:503:31: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, hzeroGrid, smul_zero, UnitAddTorus.mFourier_zero, ContinuousMap.one_apply, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:535:0: 'CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:579:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:579:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:591:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:680:0: 'CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound_banach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3797 jobs).
