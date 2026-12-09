@@ -113,6 +113,7 @@ theorem subspace_map_eq :
   simp only [← Category.assoc,Iso.hom_inv_id,Category.id_comp]
   exact boundary_natural f IntObject k
 
+include pHigh pLow qHigh qLow in
 theorem subspace_map_isIso (compare : IsIso ((integral (k+1)).map f)) :
     IsIso (SSet.homologyMap (TopCat.toSSet.map (TopPair.Hom.snd f)) IntObject k) := by
   letI := compare
