@@ -237,6 +237,135 @@ theorem compact_native_sampled_stress_cover
   exact (compact_smooth_native_sampled_stress_cover j metric hm e hdim B hB C₀ D₀ hc hd
     τ sg ht hs elect g base hbase μ haar L hL).toNativeSignedSamplingCover
 
+section PricedSignedCover
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {W Y : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    [TopologicalSpace Y] [ChartedSpace W Y] [IsManifold 𝓘(ℝ,W) ∞ Y]
+
+local notation "JetW" => W →L[ℝ] Shape
+local notation "RawW" => A × (Shape × JetW)
+
+/-- The original signed sampling cover together with one bound for the fixed sections
+of all radial mixed pencils on its cells. The strict sign uses the cover tolerance,
+and the section estimate holds up to each cell's own sampling scale. -/
+def PricedSmoothNativeSignedSamplingCover (j : S ≃ₗ[ℝ] SymmetricSquare W) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis ι ℝ W) (B : Set A) (C₀ : A → Shape) (D₀ : A → JetW) (τ : ∀ x, (C₀ x).ker) (sg : A → ℝ)
+    (μ : B → ∀ d, Measure (NativeMarkSource 96 d)) (L : B → ∀ d, Set (NativeMarkSource 96 d)) : Prop :=
+    ∃ l : B → StrongDual ℝ (StrongDual ℝ W), ∃ s : ∀ x : B, NativeCubicCenter 96 j metric e (C₀ x) (D₀ x) (l x).ker (l x).ker (Fin 96),
+      (∀ x : B, (s x).stress = τ x ∧ (s x).sign = sg x) ∧
+      ∃ centers : Finset B, ∃ c : (i : centers) → NativeMarkedCell 96 A (l i.val).ker W S N ι,
+      ∃ U : centers → Set B, ∃ ρ price : ℝ, 0 < ρ ∧ 0 < price ∧ (∀ z : B, ∃ i, z ∈ U i) ∧
+        ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
+        (c i).smoothOnGuard ∧ ∀ z ∈ U i, ∀ p : A, dist p (z:A) ≤ ρ → ∀ C : Shape, ‖C-C₀ z‖ ≤ ρ → ∀ D : JetW, ‖D-D₀ z‖ ≤ ρ →
+        ∀ σ : S, ‖σ-(τ z:S)‖ ≤ ρ → ∀ a : ℝ, |a-sg z| ≤ ρ →
+          (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,D)) ∧
+          (∀ scale : ℝ, 0 ≤ scale → scale ≤ ρ → ∀ t ∈ L i.val (c i).d,
+            ρ < (c i).sampledStress j (s i.val).chart (p,(C,D)) σ a scale t) ∧ Function.Surjective C ∧
+          ∀ scale ∈ Icc (0 : ℝ) (c i).scale, ∀ t ∈ L i.val (c i).d, ∀ radius : ℝ, 1 ≤ radius →
+            ContinuousLinearMap.opNorm (E := StrongDual ℝ C.ker) (F := StrongDual ℝ W) (σ₁₂ := RingHom.id ℝ)
+              (mixedStressRangeSection j C (radius • (s i.val).chart
+                (1,(c i).angle ((p,(C,D)),(c i).sectionPoint (p,(C,D)) + scale • t)))) ≤ radius⁻¹ * price
+
+theorem PricedSmoothNativeSignedSamplingCover.toSmoothNativeSignedSamplingCover
+    {j : S ≃ₗ[ℝ] SymmetricSquare W} {metric : S ≃L[ℝ] StrongDual ℝ S}
+    {e : Basis ι ℝ W} {B : Set A} {C₀ : A → Shape} {D₀ : A → JetW}
+    {τ : ∀ x, (C₀ x).ker} {sg : A → ℝ}
+    {μ : B → ∀ d, Measure (NativeMarkSource 96 d)} {L : B → ∀ d, Set (NativeMarkSource 96 d)}
+    (h : PricedSmoothNativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L) :
+    SmoothNativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L := by
+  obtain ⟨l,s,hmark,centers,c,U,ρ,_,hρ,_,cover,hcell⟩ := h
+  refine ⟨l,s,hmark,centers,c,U,ρ,hρ,cover,?_⟩
+  intro i
+  obtain ⟨hU,hi,hscale,hconstant,hguard,hsmooth,hraw⟩ := hcell i
+  refine ⟨hU,hi,hscale,hconstant,hguard,hsmooth,?_⟩
+  intro z hz p hp C hC D hD σ hσ a ha
+  have raw := hraw z hz p hp C hC D hD σ hσ a ha
+  exact ⟨raw.1,raw.2.1⟩
+
+/-- Price each original signed cell before taking a finite subcover of the joint
+material, stress and sign neighborhoods. -/
+theorem compact_priced_smooth_native_sampled_stress_cover [FiniteDimensional ℝ A]
+    (j : S ≃ₗ[ℝ] SymmetricSquare W) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ W) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ W)
+    (B : Set A) (hB : IsCompact B) (C₀ : A → Shape) (D₀ : A → JetW)
+    (hc : ContinuousOn C₀ B) (hd : ContinuousOn D₀ B)
+    (τ : ∀ x, (C₀ x).ker) (sg : A → ℝ) (ht : ContinuousOn (fun x => ((τ x : (C₀ x).ker) : S)) B) (hs : ContinuousOn sg B)
+    (elect : ∀ x ∈ B, InstalledCubicSuccess j metric e (C₀ x) (D₀ x) (τ x) (sg x))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,W) ∞ W (TangentSpace 𝓘(ℝ,W) : Y → Type _))
+    (base : A → Y) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,W) ∞ base)
+    (μ : B → ∀ d, Measure (NativeMarkSource 96 d)) (haar : ∀ x d, (μ x d).IsAddHaarMeasure)
+    (L : B → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
+    PricedSmoothNativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L := by
+  classical
+  letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
+  choose l s hτ hsg _ _ using fun x : B =>
+    InstalledCubicSuccess.exists_native_cubic_center j metric e (C₀ x) (D₀ x) hdim (τ x) (sg x) (elect x x.property)
+  choose c hconst hguard hsmooth η hη hscale hwork using fun x : B =>
+    exists_smooth_native_sampled_stress_window (by decide) j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val base hbase (μ x) (haar x) (L x) (hL x)
+  let o := fun x : B => ((x:A),(C₀ x,D₀ x))
+  have rawWorks (x : B) (v : RawW) (hv : v ∈ Metric.ball (o x) (η x)) :
+      (c x).works j metric e (s x) (μ x (c x).d) (L x (c x).d) v := by
+    let mark : S × ℝ := ((s x).stress,(s x).sign)
+    have inside : (v,mark) ∈ Metric.ball (o x,mark) (η x) := by
+      change max (dist v (o x)) (dist mark mark) < η x
+      rw [dist_self]
+      exact max_lt (Metric.mem_ball.mp hv) (hη x)
+    exact (hwork x (v,mark) inside).1
+  choose rad fee hrad _shrink hfee closed using fun x : B =>
+    (c x).exists_closedBall_radial_mixedStressRangeSection_bound j metric e (s x) x.val
+      (hL x (c x).d) (hη x) (rawWorks x) (hsmooth x) ((hη x).trans_le (hscale x))
+  let width := fun x : B => min (η x) (rad x)
+  have positive (x : B) : 0 < width x := lt_min (hη x) (hrad x)
+  let nom := fun x : B => (o x,((τ x:S),sg x))
+  have cont : Continuous nom := (continuous_subtype_val.prodMk
+    ((continuousOn_iff_continuous_restrict.mp hc).prodMk (continuousOn_iff_continuous_restrict.mp hd))).prodMk
+    ((continuousOn_iff_continuous_restrict.mp ht).prodMk (continuousOn_iff_continuous_restrict.mp hs))
+  let U := fun x : B => nom ⁻¹' Metric.ball (nom x) (width x/2)
+  have opened (x : B) : IsOpen (U x) := Metric.isOpen_ball.preimage cont
+  have center (x : B) : x ∈ U x := Metric.mem_ball_self (half_pos (positive x))
+  obtain ⟨centers, cover⟩ := isCompact_univ.elim_finite_subcover U opened
+    (show (univ : Set B) ⊆ ⋃ x, U x from fun x _ => mem_iUnion.mpr ⟨x,center x⟩)
+  obtain ⟨ρ,hρ,floor⟩ := positive_floor_on_finset (fun x => width x/2) (fun x => half_pos (positive x)) centers
+  let price : ℝ := max 1 (centers.sum fee)
+  have fee_le (i : centers) : fee i.val ≤ price :=
+    (show fee i.val ≤ centers.sum fee from Finset.single_le_sum (fun x _ => (hfee x).le) i.property).trans
+      (le_max_right _ _)
+  refine ⟨l,s,(fun x => ⟨hτ x,hsg x⟩),centers,(fun i => c i.val),(fun i => U i.val),ρ,price,hρ,
+    zero_lt_one.trans_le (le_max_left _ _),?_,?_⟩
+  · intro z
+    obtain ⟨x,hx⟩ := mem_iUnion.mp (cover (mem_univ z))
+    obtain ⟨hi,hz⟩ := mem_iUnion.mp hx
+    exact ⟨⟨x,hi⟩,hz⟩
+  · intro i
+    let x := i.val
+    have small : ρ ≤ width x/2 := floor x i.property
+    have hρη : ρ ≤ η x := (small.trans (half_le_self (positive x).le)).trans (min_le_left _ _)
+    refine ⟨opened _,center _,hρη.trans (hscale x),hconst _,hguard _,hsmooth _,?_⟩
+    intro z hz p hp C hC D hD σ hσ a ha
+    let y : RawW × (S × ℝ) := ((p,(C,D)),(σ,a))
+    have hdist : dist y (nom z) ≤ ρ := by
+      change max (max (dist p (z:A)) (max (dist C (C₀ z)) (dist D (D₀ z)))) (max (dist σ (τ z:S)) (dist a (sg z))) ≤ ρ
+      exact max_le (max_le hp (max_le (by simpa only [dist_eq_norm] using hC) (by simpa only [dist_eq_norm] using hD)))
+        (max_le (by simpa only [dist_eq_norm] using hσ) (by simpa only [Real.dist_eq] using ha))
+    have hz' : dist (nom z) (nom x) < width x/2 := Metric.mem_ball.mp hz
+    have near : dist y (nom x) < width x :=
+      (dist_triangle y (nom z) (nom x)).trans_lt (by linarith only [hdist,hz',small])
+    have hcenter : nom x = (o x,(((s x).stress:S),(s x).sign)) := by simp only [nom,hτ,hsg]
+    have signedInside : y ∈ Metric.ball (nom x) (η x) := Metric.mem_ball.mpr (near.trans_le (min_le_left _ _))
+    have signed := (hwork x y (hcenter ▸ signedInside)).2
+    have projected : dist y.1 (o x) ≤ dist y (nom x) := le_max_left _ _
+    have rawInside : y.1 ∈ Metric.closedBall (o x) (rad x) :=
+      Metric.mem_closedBall.mpr ((projected.trans near.le).trans (min_le_right _ _))
+    obtain ⟨works,onto,bound⟩ := closed x y.1 rawInside
+    refine ⟨works,(fun b hb hbρ t ht => hρη.trans_lt (signed b hb (hbρ.trans hρη) t ht)),onto,?_⟩
+    intro scale hsize t ht radius hr
+    exact (bound scale hsize t ht radius hr).trans
+      (mul_le_mul_of_nonneg_left (fee_le i) (inv_nonneg.mpr (zero_le_one.trans hr)))
+
+end PricedSignedCover
+
 end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_native_sampled_stress_window
@@ -245,3 +374,5 @@ end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_smooth_native_sampled_stress_window
 #print axioms CriticalEmbedding.SignedPencils.P04.compact_smooth_native_sampled_stress_cover
+#print axioms CriticalEmbedding.SignedPencils.P04.PricedSmoothNativeSignedSamplingCover.toSmoothNativeSignedSamplingCover
+#print axioms CriticalEmbedding.SignedPencils.P04.compact_priced_smooth_native_sampled_stress_cover

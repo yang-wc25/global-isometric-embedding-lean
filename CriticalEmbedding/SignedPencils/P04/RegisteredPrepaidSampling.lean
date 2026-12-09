@@ -103,6 +103,15 @@ local notation "Cov" => StrongDual ℝ (Eu n)
 local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
 local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) := Fintype.ofFinite _
 
+private theorem prepaid_jet_component_bounds {E G : Type*}
+    [NormedAddCommGroup E] [NormedAddCommGroup G] {x anchor nominal : E × G} {ρ : ℝ}
+    (physical : dist x anchor ≤ ρ/2) (reference : dist anchor nominal ≤ ρ/2) :
+    ‖x.1-nominal.1‖ ≤ ρ ∧ ‖x.2-nominal.2‖ ≤ ρ := by
+  have bound : dist x nominal ≤ ρ :=
+    (dist_triangle x anchor nominal).trans ((add_le_add physical reference).trans_eq (add_halves ρ))
+  change max (dist x.1 nominal.1) (dist x.2 nominal.2) ≤ ρ at bound
+  simpa only [dist_eq_norm] using (max_le_iff.mp bound)
+
 /-- All finite native cells and all three tolerances are fixed before
 the material window, old frame or observation map. A particular window
 then receives a positive ordinary coupling radius. Its actual complete
@@ -202,15 +211,122 @@ theorem registered_prepaid_smooth_installed_sampling {pos : 0<n}
       hreader hresidual absorb (observed z.property) F T)
     have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y)≤ρ/2 :=
       physical.trans (hprice price small)
-    have hd : dist (physicalShapeJetAt (actual ε) y) (nominal z,nominalJet z)≤ρ := by
-      apply (dist_triangle _ (physicalShapeJetAt anchor y) _).trans
-      exact (add_le_add hphysical hgap).trans_eq (add_halves ρ)
-    change max (dist (actual ε y) (nominal z)) (dist (fderiv ℝ (actual ε) y) (nominalJet z))≤ρ at hd
-    have hvalue : ‖actual ε y-nominal z‖≤ρ := by simpa only [dist_eq_norm] using (max_le_iff.mp hd).1
-    have hjet : ‖fderiv ℝ (actual ε) y-nominalJet z‖≤ρ := by simpa only [dist_eq_norm] using (max_le_iff.mp hd).2
+    obtain ⟨hvalue,hjet⟩ := prepaid_jet_component_bounds hphysical hgap
     obtain ⟨_,_,_,_,_,_,use⟩ := hcell i
     exact use z hz (z:Z) (by simpa only [dist_self] using hρ.le)
       (actual ε y) hvalue (fderiv ℝ (actual ε) y) hjet (σ:S) hσ sign' hsign
+
+/-- The registered material jet enters the elected priced cell. Its positive section
+price is fixed before the material window and controls the canonical inverse on the
+entire radial sampling tube of that same cell. -/
+theorem registered_prepaid_smooth_installed_sampling_with_radial_section_bound {pos : 0<n}
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (b : Basis (Fin n) ℝ (Eu n)) (T : Eu q →L[ℝ] F) (K : Set Z) (hK : IsCompact K)
+    (a : Z → Fin ((n+1).choose 2) → Eu q) (A₁ : Z → Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q)
+    (μ : K → ∀ d, Measure (NativeMarkSource 96 d)) (support : K → ∀ d, Set (NativeMarkSource 96 d)) :
+    let L₀ := registeredColumnReconstruction b j T
+    let nominal := fun z => L₀ (a z)
+    let nominalJet := fun z => L₀.comp (ContinuousLinearMap.pi (A₁ z))
+    ∀ (τ : ∀ z, (nominal z).ker) (sign : Z → ℝ),
+    PricedSmoothNativeSignedSamplingCover j metric b K nominal nominalJet τ sign μ support →
+    ∃ l : K → StrongDual ℝ Cov, ∃ seed : ∀ x : K, NativeCubicCenter 96 j metric b (nominal x) (nominalJet x)
+      (l x).ker (l x).ker (Fin 96),
+    (∀ x : K, (seed x).stress = τ x ∧ (seed x).sign = sign x) ∧
+    ∃ centers : Finset K, ∃ c : (i : centers) → NativeMarkedCell 96 Z (l i.val).ker (Eu n) S F (Fin n),
+    ∃ O : centers → Set K, ∃ ρ sectionPrice ηcol δ : ℝ, 0<ρ ∧ 0<sectionPrice ∧ 0<ηcol ∧ 0<δ ∧
+      (∀ z : K, ∃ i, z∈O i) ∧
+      (∀ i, IsOpen (O i) ∧ i.val∈O i ∧ ρ≤(c i).scale ∧ 0<(c i).constant ∧ IsOpen (c i).guard ∧ (c i).smoothOnGuard) ∧
+      (∀ B C₀ C₁ C₂ C₃ : ℝ, 0≤B → 0≤C₀ → 0≤C₁ → 0≤C₂ → 0≤C₃ →
+        ∃ reserve : ℝ, 0<reserve ∧ ∀ scale pulse : ℝ, 0≤scale → 0<pulse →
+          scale<reserve → scale/pulse<reserve → B*max (scale*C₀+(scale/pulse)*C₁) (scale*C₂+(scale/pulse)*C₃)<ηcol) ∧
+      ∀ (w : Window Reg Lab Donor Copy n d p) (f : OldFrame n p q) (rows : OrdinaryFramePosition f ≃ Fin m)
+        (base : Recipe M m k) (slots : Fin m ↪ Fin s) (ord : Fin v ≃ PhysicalRegisterNames n W)
+        (numbers : PhysicalNumericWeights n U L R) (input : PhysicalRegister.RawNames n W L R U ↪ N)
+        (A : FiniteJetAtlas IM M) (params : (Fin h → ℝ) ≃L[ℝ] FiniteJetParameters A N) (f₀ : N → M → ℝ),
+      (∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ a)) →
+      ∀ (t : Fin h → ℝ) (mark : PhysicalRegister.Mark n s pos W)
+        (banks : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
+        (e : OpenPartialHomeomorph M (Eu n)), e∈IsManifold.maximalAtlas IM ∞ M →
+      ∀ (color : Site → Color) (target : Site → Fin s) (assign : Fin 2 → Quints n → Option Color)
+        (η : Site → M → ℝ), (∀ a, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (η a)) →
+      ∀ atMark : Z → Eu n, ContinuousOn atMark K → IsOpen w.domain →
+        MapsTo atMark K w.domain → MapsTo atMark K w.observations →
+        MapsTo w.point w.domain e.target → 1≤w.C →
+        (∀ i : OrdinaryFramePosition f, ∀ y∈w.domain, 0≤f.cutoff i y ∧ f.cutoff i y≤1) →
+      let field := affineGlobalField A f₀ (params t)
+      let baseline := fundedBaselineFields ord numbers input field mark banks
+      let layout := fullPositionMeasuringLayout mark.name color target assign
+      let frame := fun ε => frameFromOrdinaryRecipe f rows (namedCoupledOrdinaryRecipe base slots layout η baseline ε) e
+      let P := fullRegisteredChartSample ord numbers input field b e.symm
+      let first := completeFundedFirst banks mark.enabled mark.shift mark.name (physicalColumnOrder ord)
+      let columns := registeredMaterialColumn w f rows slots b P first
+      let actual := fun ε y => T.comp (terminalPhysicalShape j w (frame ε) y)
+      ∃ r : ℝ, 0<r ∧ ∀ i, ∀ z∈O i, ∀ D : Fin ((n+1).choose 2) → Eu n →L[ℝ] Eu q,
+        (∀ h, HasFDerivAt (fun y => columns y h) (D h) (atMark z)) →
+        (∀ h, ‖columns (atMark z) h-a z h‖≤ηcol) → (∀ h, ‖D h-A₁ z h‖≤ηcol) →
+        ∀ ε : ℝ, |ε|≤r → ∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
+        ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ Rbudget price : ℝ,
+        JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) Rbudget →
+        JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price → price≤δ →
+        (∀ y∈w.domain, (terminalCarrierReader w (frame ε) y).comp
+          (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection=terminalCarrierReader w (frame ε) y) →
+        let y := atMark z
+        let point := ((z:Z),(actual ε y,fderiv ℝ (actual ε) y))
+        (c i).works j metric b (seed i.val) (μ i.val (c i).d) (support i.val (c i).d) point ∧
+          (∀ σ : (actual ε y).ker, ‖(σ:S)-(τ z:S)‖≤ρ → ∀ sign' : ℝ, |sign'-sign z|≤ρ →
+            ∀ scale : ℝ, 0≤scale → scale≤ρ → ∀ u∈support i.val (c i).d,
+              ρ<(c i).sampledStress j (seed i.val).chart point (σ:S) sign' scale u) ∧
+          Function.Surjective (actual ε y) ∧
+          ∀ scale ∈ Icc (0 : ℝ) (c i).scale, ∀ u ∈ support i.val (c i).d,
+            ∀ radius : ℝ, 1 ≤ radius →
+              ContinuousLinearMap.opNorm (E := StrongDual ℝ (actual ε y).ker) (F := Cov)
+                (σ₁₂ := RingHom.id ℝ)
+                (mixedStressRangeSection j (actual ε y)
+                  (radius • (seed i.val).chart (1,(c i).angle (point,(c i).sectionPoint point + scale • u)))) ≤
+                  radius⁻¹ * sectionPrice := by
+  intro L₀ nominal nominalJet τ sign cover
+  obtain ⟨l,seed,hseed,centers,c,O,ρ,sectionPrice,hρ,hsectionPrice,hcover,hcell⟩ := cover
+  let ηcol := (ρ/2)/(‖L₀‖+1)
+  have hp : 0<‖L₀‖+1 := by positivity
+  have hηcol : 0<ηcol := div_pos (half_pos hρ) hp
+  have hcolumn : ‖L₀‖*ηcol≤ρ/2 := by
+    calc
+      _ ≤ (‖L₀‖+1)*ηcol := mul_le_mul_of_nonneg_right (by linarith) hηcol.le
+      _ = ρ/2 := by dsimp only [ηcol]; field_simp [hp.ne']
+  obtain ⟨δ,hδ,hprice⟩ := prepaid_terminal_shape_price
+    ‖terminalTargetChange (S:=S) T‖ ‖terminalTensorStressRead (q:=q) j‖ ρ
+    (norm_nonneg _) (norm_nonneg _) hρ
+  refine ⟨l,seed,hseed,centers,c,O,ρ,sectionPrice,ηcol,δ,hρ,hsectionPrice,hηcol,hδ,hcover,?_,?_,?_⟩
+  · intro i
+    obtain ⟨ho,hi,hs,hc,hg,hm,_⟩ := hcell i
+    exact ⟨ho,hi,hs,hc,hg,hm⟩
+  · intro B C₀ C₁ C₂ C₃ hB h₀ h₁ h₂ h₃
+    exact registered_split_scale_reserve B C₀ C₁ C₂ C₃ ηcol hB h₀ h₁ h₂ h₃ hηcol
+  · intro w f rows base slots ord numbers input A params f₀ hf₀ t mark banks e chart
+      color target assign η smoothEta atMark hpos domain within observed into hC cutoff
+      field baseline layout frame P first columns actual
+    have hsub : atMark '' K⊆w.domain := image_subset_iff.mpr within
+    obtain ⟨r,hr,hreal⟩ := registeredOrdinaryModel_uniform j w f rows base slots ord numbers input A params f₀ hf₀ t
+      mark banks b e chart color target assign η smoothEta (atMark '' K) (hK.image_of_continuousOn hpos)
+      domain hsub into hC cutoff δ hδ
+    refine ⟨r,hr,?_⟩
+    intro i z hz D diff values derivatives ε hε J Ω₀ Ω₁ initial history hist hJ Rbudget price
+      hreader hresidual small absorb y point
+    let anchor := fun x => T.comp (registeredReferenceShape j w f rows slots b P first x)
+    have hgap : dist (physicalShapeJetAt anchor y) (nominal z,nominalJet z)≤ρ/2 :=
+      (registeredReferenceShape_column_jet_error j w f rows slots b P first y T D diff
+        (a z) (A₁ z) ηcol hηcol.le values derivatives).trans hcolumn
+    have hy : y∈atMark '' K := ⟨(z:Z),z.property,rfl⟩
+    have physical := (((hreal y hy).2 ε hε).2.2 J Ω₀ Ω₁ initial history hist hJ Rbudget price
+      hreader hresidual absorb (observed z.property) F T)
+    have hphysical : dist (physicalShapeJetAt (actual ε) y) (physicalShapeJetAt anchor y)≤ρ/2 :=
+      physical.trans (hprice price small)
+    obtain ⟨hvalue,hjet⟩ := prepaid_jet_component_bounds hphysical hgap
+    obtain ⟨_,_,_,_,_,_,use⟩ := hcell i
+    have raw := use z hz (z:Z) (by simpa only [dist_self] using hρ.le)
+      (actual ε y) hvalue (fderiv ℝ (actual ε) y) hjet
+    obtain ⟨works,_,onto,radial⟩ := raw (τ z:S) (by simpa using hρ.le) (sign z) (by simpa using hρ.le)
+    exact ⟨works,fun σ hσ sign' hsign => (raw (σ:S) hσ sign' hsign).2.1,onto,radial⟩
 
 section NamedColumns
 
@@ -258,4 +374,5 @@ end CriticalEmbedding.SignedPencils.P04
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_two_scale_reserve
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_split_scale_reserve
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_prepaid_smooth_installed_sampling
+#print axioms CriticalEmbedding.SignedPencils.P04.registered_prepaid_smooth_installed_sampling_with_radial_section_bound
 #print axioms CriticalEmbedding.SignedPencils.P04.registered_named_columns_prepaid_budget
