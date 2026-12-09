@@ -13,6 +13,7 @@ import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.Topology.Instances.Matrix
 import GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
 import CriticalEmbedding.Installation.PulseRotation
+import CriticalEmbedding.NewBatch10.SectionZeroDerivative
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
@@ -417,7 +418,8 @@ theorem stableNormalBubble_projection_two_regular_zeros {n : ℕ}
   have hiT : Function.Injective T := by
     rintro ⟨v, t⟩ ⟨w, u⟩ hvu
     have h : (v, t • e) = (w, u • e) := (graphConcat n 1).injective hvu
-    apply Prod.ext (congrArg Prod.fst h)
+    refine Prod.ext ?_ ?_
+    · exact congrArg Prod.fst h
     apply sub_eq_zero.mp
     exact (smul_eq_zero.mp ((sub_smul t u e).trans (sub_eq_zero.mpr (congrArg Prod.snd h)))).resolve_right he0
   have hT0 (d : E n) : T (d, 0) = graphLeft n 1 d := by
@@ -1398,11 +1400,16 @@ theorem simpleZero_sphereHomotopy {n : ℕ} {f : E n → E n} (cont : Continuous
   have avoids (t : Set.Icc (0:ℝ) 1) (z : sphere (0:E n) r) : path (t.1,z.1) ≠ 0 := by
     have hz : z.1 ∈ ball (0:E n) R := by simpa [mem_ball, dist_zero_right, radius z] using rlt
     have bound : ‖A.symm (f (p+z.1)) - z.1‖ ≤ 1/2*‖z.1‖ := by
-      simpa only [Function.comp_apply,zero,map_zero,sub_zero,ContinuousLinearMap.id_apply] using close hz
+      have estimate := close hz
+      change ‖A.symm (f (p+z.1)) - A.symm (f p) - z.1‖ ≤ 1/2*‖z.1‖ at estimate
+      simpa only [zero,map_zero,sub_zero] using estimate
     intro van
     have van' : z.1 + t.1 • (A.symm (f (p+z.1)) - z.1) = 0 := A.injective (van.trans A.map_zero.symm)
-    have neg : z.1 = -(t.1 • (A.symm (f (p+z.1)) - z.1)) := by
-      rw [← zero_sub (t.1 • (A.symm (f (p+z.1)) - z.1)), ← van', add_sub_cancel_right]
+    let w := t.1 • (A.symm (f (p+z.1)) - z.1)
+    have neg : z.1 = -w := calc
+      z.1 = z.1 + w - w := (add_sub_cancel_right _ _).symm
+      _ = 0 - w := congrArg (fun v => v - w) van'
+      _ = -w := zero_sub _
     have hle : ‖z.1‖ ≤ ‖A.symm (f (p+z.1)) - z.1‖ := calc
       ‖z.1‖ = ‖t.1 • (A.symm (f (p+z.1)) - z.1)‖ := (congrArg norm neg).trans (norm_neg _)
       _ = t.1 * ‖A.symm (f (p+z.1)) - z.1‖ := by rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg t.2.1]
@@ -1415,8 +1422,11 @@ theorem simpleZero_sphereHomotopy {n : ℕ} {f : E n → E n} (cont : Continuous
         (continuous_subtype_val.comp continuous_snd))).subtype_mk _⟩
   let L := H.comp ((ContinuousMap.const (sphere (0:E n) r) (0 : Set.Icc (0:ℝ) 1)).prodMk (ContinuousMap.id _))
   let F := H.comp ((ContinuousMap.const (sphere (0:E n) r) (1 : Set.Icc (0:ℝ) 1)).prodMk (ContinuousMap.id _))
-  refine ⟨r,rpos,L,F,?_,?_,⟨{ toContinuousMap := H, map_zero_left := fun _ => rfl,
-    map_one_left := fun _ => rfl }⟩⟩
+  let J : L.Homotopy F := {
+    toContinuousMap := H
+    map_zero_left := fun _ => rfl
+    map_one_left := fun _ => rfl }
+  refine ⟨r,rpos,L,F,?_,?_,⟨J⟩⟩
   · intro z
     change A (z.1 + (0:ℝ) • (A.symm (f (p+z.1)) - z.1)) = A z.1
     simp
@@ -1524,8 +1534,11 @@ theorem normalTubeTrace_pinchHomotopy {r q : ℕ} (f : ℝ × E r → E q) (hc :
        (continuous_subtype_val.comp continuous_snd)))).subtype_mk _⟩
   let B := H.comp ((ContinuousMap.const (normalTubeSphere r) (0 : Icc (0:ℝ) 1)).prodMk (ContinuousMap.id _))
   let P := H.comp ((ContinuousMap.const (normalTubeSphere r) (1 : Icc (0:ℝ) 1)).prodMk (ContinuousMap.id _))
-  refine ⟨B,P,?_,fun _ => rfl,⟨{toContinuousMap := H, map_zero_left := fun _ => rfl,
-    map_one_left := fun _ => rfl}⟩⟩
+  let J : B.Homotopy P := {
+    toContinuousMap := H
+    map_zero_left := fun _ => rfl
+    map_one_left := fun _ => rfl }
+  refine ⟨B,P,?_,fun _ => rfl,⟨J⟩⟩
   intro z
   change f (normalTubePinch 0 z.1) = f z.1
   simp [normalTubePinch]
@@ -2066,7 +2079,8 @@ theorem normalPinchedTube_nullhomotopy_of_capHomotopy {r q : ℕ} (hq : 2 < q)
       (R.continuous.comp (normalCapDirection_continuous.comp continuous_snd)).continuousOn
     intro p hp
     rw [normalCapDirection_equator p.2 hp,neck,base]
-  let deform : P.Homotopy D := { toContinuousMap := ⟨h,hc⟩
+  let deform : P.Homotopy D := {
+    toContinuousMap := ⟨h,hc⟩
     map_zero_left := by
       intro p
       change (if p.1.1 ≤ 0 then K (0,normalCapDirection p) else R (normalCapDirection p)) = P p
@@ -2142,7 +2156,9 @@ theorem normalRegularCapTrace {r q : ℕ} (f : ℝ × E r → E q) (fc : Continu
       change ‖δ • p.1‖ < R
       rw [norm_smul,Real.norm_of_nonneg dp.le]
       exact (mul_le_of_le_one_right dp.le (normalTubeSphere_norm_le p)).trans_lt dr
-    simpa only [err,Function.comp_apply,zero_add,fz,map_zero,sub_zero,ContinuousLinearMap.id_apply] using close hb
+    have estimate := close hb
+    change ‖A.symm (f (0+y p)) - A.symm (f 0) - y p‖ ≤ 1/2*‖y p‖ at estimate
+    simpa only [err,zero_add,fz,map_zero,sub_zero] using estimate
   let k := fun t : Icc (0:ℝ) 1 => (1-t.1)/δ + t.1
   have kp (t : Icc (0:ℝ) 1) : 0 < k t := by
     by_cases h : t.1 = 0
@@ -2173,7 +2189,8 @@ theorem normalRegularCapTrace {r q : ℕ} (f : ℝ × E r → E q) (fc : Continu
       (A.continuous.comp continuous_subtype_val).subtype_mk _⟩
   let D : C(normalTubeSphere r,{v : E q // v ≠ 0}) :=
     ⟨fun p => ⟨f (y p),nz δ dp db p⟩,(fc.comp yc).subtype_mk _⟩
-  let J : L.Homotopy D := {toContinuousMap := H
+  let J : L.Homotopy D := {
+    toContinuousMap := H
     map_zero_left := by
       intro z
       apply Subtype.ext
@@ -2192,7 +2209,8 @@ theorem normalRegularCapTrace {r q : ℕ} (f : ℝ × E r → E q) (fc : Continu
   let F : C(normalTubeSphere r,{v : E q // v ≠ 0}) :=
     ⟨fun p => ⟨f ((1/2:ℝ) • p.1),nz _ (by norm_num) le_rfl p⟩,
       (fc.comp (continuous_const.smul continuous_subtype_val)).subtype_mk _⟩
-  let G : D.Homotopy F := {toContinuousMap :=
+  let G : D.Homotopy F := {
+    toContinuousMap :=
       ⟨fun p => ⟨f (s p.1 • p.2.1), nz _ (sL p.1) (sU p.1) p.2⟩,
         (fc.comp ((continuous_const.add ((continuous_subtype_val.comp continuous_fst).mul
           continuous_const)).smul (continuous_subtype_val.comp continuous_snd))).subtype_mk _⟩
@@ -2704,5 +2722,82 @@ theorem opposite_tubeJacobian_of_stable_indices {n : ℕ} {V : Type*}
   have pos : 0 < L.toLinearMap.det^2 := sq_pos_of_ne_zero L.toLinearEquiv.isUnit_det'.ne_zero
   rw [rel] at prod
   exact (mul_neg_iff.mp prod.2).resolve_left (fun h => (not_lt_of_ge pos.le) h.2) |>.1
+
+end CriticalEmbedding.Reference
+
+namespace CriticalEmbedding.Reference
+
+/-- Stabilization by the fixed last normal multiplies every old relative
+determinant by the same nonzero real scalar. Thus the old signed matching
+in odd dimension uses the actual stabilized indices, on every component. -/
+theorem stableNormalBlockDet_stabilization {n : ℕ} (e : E 1) (he : e ≠ 0) :
+    ∃ c : ℝ, c ≠ 0 ∧ ∀ (T D : E n →ₗ[ℝ] E (2*n)),
+      stableNormalBlockDet ((graphLeft (2*n) 1).toLinearMap.comp T)
+        ((graphLeft (2*n) 1).toLinearMap.comp D) (graphRight (2*n) 1 e) =
+      c * NewBatch10.relativeZeroDet (EuclideanSpace.basisFun (Fin n) ℝ).toBasis T D := by
+  classical
+  let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+  let order : Fin n ⊕ Fin n ≃ Fin (2*n) := finSumFinEquiv.trans (finCongr (two_mul n).symm)
+  let amb := (EuclideanSpace.basisFun (Fin (2*n)) ℝ).toBasis.reindex order.symm
+  let mat := b.prod b
+  let W := mat.equiv amb (Equiv.refl _)
+  let r := LinearEquiv.prodAssoc ℝ (E n) (E n) ℝ
+  let l := (LinearMap.id : ℝ →ₗ[ℝ] ℝ).smulRight e
+  let pack := (stableNormalBlockCoordinates n).symm.toLinearMap.comp
+    ((graphConcat (2*n) 1).toLinearMap.comp ((W.toLinearMap.prodMap l).comp r.symm.toLinearMap))
+  have packInj : Function.Injective pack := by
+    apply (stableNormalBlockCoordinates n).symm.injective.comp
+    apply (graphConcat (2*n) 1).injective.comp
+    apply Function.Injective.comp _ r.symm.injective
+    rintro ⟨v,t⟩ ⟨w,s⟩ h
+    have vw := W.injective (congrArg Prod.fst h)
+    have ts : t = s := by
+      have ee : (t-s) • e = 0 := by
+        rw [sub_smul,sub_eq_zero]
+        exact congrArg Prod.snd h
+      exact sub_eq_zero.mp ((smul_eq_zero.mp ee).resolve_right he)
+    exact Prod.ext vw ts
+  refine ⟨pack.det,fun h => (LinearMap.det_eq_zero_iff_ker_ne_bot.mp h) (LinearMap.ker_eq_bot.mpr packInj),?_⟩
+  intro T D
+  let A := T.coprod D
+  let C := W.symm.toLinearMap.comp A
+  have idM : LinearMap.toMatrix amb mat W.symm.toLinearMap = 1 := by
+    ext i j
+    simp [LinearMap.toMatrix_apply,W,mat,Matrix.one_apply]
+  have read : C.det = NewBatch10.relativeZeroDet b T D := by
+    rw [← LinearMap.det_toMatrix mat C]
+    change (LinearMap.toMatrix mat mat (W.symm.toLinearMap.comp A)).det =
+      (LinearMap.toMatrix mat amb A).det
+    rw [LinearMap.toMatrix_comp _ amb _,idM,Matrix.one_mul]
+  let changePair := r.toLinearMap.comp ((C.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).comp r.symm.toLinearMap)
+  have changeDet : changePair.det = C.det := by
+    change (r.toLinearMap.comp ((C.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).comp r.symm.toLinearMap)).det = _
+    rw [LinearMap.det_conj,LinearMap.det_prodMap,LinearMap.det_id,mul_one]
+  have factor : stableNormalBlockMap ((graphLeft (2*n) 1).toLinearMap.comp T)
+      ((graphLeft (2*n) 1).toLinearMap.comp D) (graphRight (2*n) 1 e) =
+      pack.comp changePair := by
+    apply LinearMap.ext
+    rintro ⟨u,v,t⟩
+    change (stableNormalBlockCoordinates n).symm
+      (graphLeft (2*n) 1 (T u) + (graphLeft (2*n) 1 (D v) + t • graphRight (2*n) 1 e)) =
+      (stableNormalBlockCoordinates n).symm
+        (graphConcat (2*n) 1 (W (W.symm (T u + D v)), t • e))
+    rw [W.apply_symm_apply,graphLeft_apply,graphLeft_apply,graphRight_apply,← map_smul,
+      ← map_add,← map_add]
+    rfl
+  change (stableNormalBlockMap _ _ _).det = _
+  rw [factor,LinearMap.det_comp,changeDet,read]
+
+/-- Reading the unstable determinant on material coordinates agrees with
+reading it on the pushed-forward tangent basis used by normalZeroIndex. -/
+theorem relativeZeroDet_push_basis {n : ℕ} {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (U : E n ≃ₗ[ℝ] V) (T D : V →ₗ[ℝ] E (2*n)) :
+    NewBatch10.relativeZeroDet ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map U) T D =
+      NewBatch10.relativeZeroDet (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+        (T.comp U.toLinearMap) (D.comp U.toLinearMap) := by
+  unfold NewBatch10.relativeZeroDet
+  congr 1
+  ext i j
+  rcases j with j | j <;> simp [LinearMap.toMatrix_apply,Module.Basis.prod_apply]
 
 end CriticalEmbedding.Reference

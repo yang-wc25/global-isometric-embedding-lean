@@ -492,7 +492,8 @@ private theorem finite_even_zeros_on_clopen
     intro x
     by_cases hx : x ∈ C
     · exact (hs x).congr_of_eventuallyEq (hgerm x hx)
-    · refine contMDiffAt_const.congr_of_eventuallyEq ?_
+    · refine (show ContMDiffAt J 𝓘(ℝ, F) ∞ (fun _ : X ↦ v) x from
+        contMDiffAt_const).congr_of_eventuallyEq ?_
       filter_upwards [hC.isClosed.isOpen_compl.mem_nhds hx] with y hy
       exact if_neg hy
   have hset : {x : X | g x = 0} = {x : X | x ∈ C ∧ s x = 0} := by
@@ -500,10 +501,10 @@ private theorem finite_even_zeros_on_clopen
     constructor
     · intro hx
       by_cases hc : x ∈ C
-      · exact ⟨hc, by simpa only [g, if_pos hc] using hx⟩
-      · exact (hv (by simpa only [g, if_neg hc] using hx)).elim
+      · exact ⟨hc, by simpa only [Set.mem_setOf_eq, g, if_pos hc] using hx⟩
+      · exact (hv (by simpa only [Set.mem_setOf_eq, g, if_neg hc] using hx)).elim
     · rintro ⟨hc,hx⟩
-      simpa only [g, if_pos hc] using hx
+      simpa only [Set.mem_setOf_eq, g, if_pos hc] using hx
   have hr (x : X) (hx : g x = 0) : Surjective (mvfderiv J g x) := by
     have hxC : x ∈ C ∧ s x = 0 := by
       have hx' : x ∈ {x : X | g x = 0} := hx
