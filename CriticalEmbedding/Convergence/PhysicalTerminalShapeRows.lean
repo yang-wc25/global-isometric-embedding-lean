@@ -341,18 +341,28 @@ theorem terminal_shape_residual_add_model_eq_updated_normal (w : Win) (f : OldFr
     terminalShapeModel w f y a b = terminalCarrierReader w f y (w.μ⁻¹ • N.starProjection z)
   rw [sub_add_cancel, map_smul, absorb]
 
-private local instance (priority := 2500) termShapeMidNorm (n p q : ℕ) :
-    NormedAddCommGroup ((E n →L[ℝ] E p) →L[ℝ] (E n →L[ℝ] E q)) :=
+private local instance termMapYNorm : NormedAddCommGroup (X →L[ℝ] Y) := inferInstance
+private local instance termMapYSpace : NormedSpace ℝ (X →L[ℝ] Y) := inferInstance
+private local instance termMapQNorm : NormedAddCommGroup (X →L[ℝ] Q) := inferInstance
+private local instance termMapQSpace : NormedSpace ℝ (X →L[ℝ] Q) := inferInstance
+private local instance termHessYNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] Y) :=
   ContinuousLinearMap.toNormedAddCommGroup
-private local instance (priority := 2500) termShapeMidSpace (n p q : ℕ) :
-    NormedSpace ℝ ((E n →L[ℝ] E p) →L[ℝ] (E n →L[ℝ] E q)) :=
-  ContinuousLinearMap.toNormedSpace
-private local instance (priority := 2500) termShapeHessNorm (n p q : ℕ) :
-    NormedAddCommGroup ((E n →L[ℝ] E n →L[ℝ] E p) →L[ℝ] (E n →L[ℝ] E n →L[ℝ] E q)) :=
+private local instance termHessYSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] Y) := inferInstance
+private local instance termHessQNorm : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] Q) :=
   ContinuousLinearMap.toNormedAddCommGroup
-private local instance (priority := 2500) termShapeHessSpace (n p q : ℕ) :
-    NormedSpace ℝ ((E n →L[ℝ] E n →L[ℝ] E p) →L[ℝ] (E n →L[ℝ] E n →L[ℝ] E q)) :=
-  ContinuousLinearMap.toNormedSpace
+private local instance termHessQSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] Q) := inferInstance
+private local instance termMidNorm : NormedAddCommGroup ((X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] Q)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance termMidSpace : NormedSpace ℝ ((X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] Q)) := inferInstance
+private local instance termHessOpNorm : NormedAddCommGroup ((X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] Q)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance termHessOpSpace : NormedSpace ℝ ((X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] Q)) := inferInstance
+private local instance termComp1Norm : NormedAddCommGroup ((Y →L[ℝ] Q) →L[ℝ] (X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] Q)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance termComp2Norm : NormedAddCommGroup (((X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] Q)) →L[ℝ] (X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] Q)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance termBilinNorm : NormedAddCommGroup ((Y →L[ℝ] Q) →L[ℝ] (X →L[ℝ] X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X →L[ℝ] Q)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
 
 private theorem terminal_read_tensor_jets {J : ℕ} {O Z : Set X} {readerFee tensorFee : ℝ}
     {L : X → (Y →L[ℝ] Q)} {H : X → (X →L[ℝ] X →L[ℝ] Y)}
@@ -380,11 +390,12 @@ theorem terminal_shape_model_jet_of_updated_normal (w : Win) (f : OldFrame n p q
     terminal_read_tensor_jets opened inside reader normal
   have same : terminalShapeModel w f = read + (-1:ℝ) • shapeResidual w f := by
     funext y
-    change terminalShapeModel w f y =
-      readTensor (terminalCarrierReader w f y) (w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y) +
-        (-1:ℝ) • shapeResidual w f y
-    rw [← terminal_shape_residual_add_model_eq_updated_normal w f hμ y, neg_smul, one_smul]
-    abel
+    ext a b i
+    have h0 := congrArg (fun T : X →L[ℝ] X →L[ℝ] Q => T a b i)
+      (terminal_shape_residual_add_model_eq_updated_normal w f hμ y)
+    simp only [read, Pi.add_apply, Pi.smul_apply, ContinuousLinearMap.add_apply,
+      ContinuousLinearMap.smul_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at h0 ⊢
+    linarith
   rw [same]
   simpa only [abs_neg,abs_one,one_mul] using
     JetBudget.add opened inside measured (JetBudget.const_smul opened inside (-1:ℝ) residual)
@@ -420,8 +431,11 @@ theorem exists_terminal_packet_model_jet_price (J : ℕ) (φ : Label → X → �
   have accel : JetBudget J nativeScale w.domain w.observations A (2*B) := by
     have hfun : H + (-1 : ℝ) • (H - A) = A := by
       funext y
-      simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, neg_smul, one_smul]
-      abel
+      ext a b i
+      simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, ContinuousLinearMap.add_apply,
+        ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply,
+        PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
+      ring
     have hprice : B + |(-1 : ℝ)| * B = 2 * B := by
       rw [abs_neg, abs_one, one_mul, two_mul]
     rw [← hfun, ← hprice]
