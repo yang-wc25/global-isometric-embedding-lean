@@ -148,7 +148,8 @@ theorem paste_boundary (c : J → ι) (T : Finset J) (inj : colorful c T)
   classical
   let S := {s : Finset J // s⊂T}
   let index (s : S) : T.powerset := ⟨s.val,Finset.mem_powerset.mpr s.property.le⟩
-  letI : Fintype S := Fintype.ofInjective index (fun _ _ h => Subtype.ext (congrArg Subtype.val h))
+  letI : Fintype S := Fintype.ofInjective index
+    (fun _ _ h => Subtype.ext (congrArg (fun u : T.powerset => u.val) h))
   let dom := boundary (colors c T)
   let U (s : S) : Set dom := {w | w.val.val∈face (colors c s.val)}
   have closed (s : S) : IsClosed (U s) := (face_closed _).preimage (continuous_subtype_val.comp continuous_subtype_val)
@@ -215,7 +216,7 @@ theorem extend_layer (c : J → ι) (P Q : Finset J → Prop) (inc : ∀ s,P s �
     exact (hg ⟨u,hu⟩).trans (hG ⟨s,st⟩ w)
   let g (s : Finset J) (h : Q s) := if hs : P s then old.map s hs else (newCell s h hs).choose
   have prev (s : Finset J) (hs : P s) (h : Q s) : g s h=old.map s hs := dif_pos hs
-  refine ⟨⟨g,?_⟩,fun s hs => prev s hs _⟩
+  refine ⟨⟨g,?_⟩,fun s hs => prev s hs (inc s hs)⟩
   intro s t hs ht st w
   by_cases eq : s=t
   · subst t
@@ -272,7 +273,7 @@ theorem common_cone_neighborhood {L : Type*} [Fintype L] {D : L → Type*}
     ∃ V : Set Y,IsOpen V ∧ y∈V ∧ (∀ v∈V,∀ l u,(v,f l u)∈O) ∧
       ∀ v∈V,∀ a,v∈K a → y∈K a := by
   have keep (l : L) : ∀ᶠ v in 𝓝 y,∀ u : D l,(v,f l u)∈O := by
-    apply FlagStarRows.compact_mark_eventually y
+    apply FlagStarRows.compact_mark_eventually y (fun p : Y × D l => (p.1,f l p.2) ∈ O)
     intro u
     exact (op.preimage (continuous_fst.prodMk ((f l).continuous.comp continuous_snd))).mem_nhds (good l u)
   have miss (a : A) : ∀ᶠ v in 𝓝 y,v∈K a → y∈K a := by
