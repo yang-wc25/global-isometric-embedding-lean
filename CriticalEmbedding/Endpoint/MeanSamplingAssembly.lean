@@ -1180,6 +1180,39 @@ theorem registered_exact_moment_weights_spatial_jet_price
   exact (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg L) normL)).trans
     (joint i k hk (x, θ) ⟨hx, hθ⟩)
 
+/-- Uniform spatial derivative bounds on every fixed vector give the same
+bound on the operator field, including at order zero. -/
+theorem norm_iteratedFDeriv_operator_le_of_fixed_vectors
+    {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (A : X → V →L[ℝ] F) (x : X) (k : ℕ) (smooth : ContDiffAt ℝ k A x)
+    {ell C : ℝ} (hell : 0 ≤ ell) (hC : 0 ≤ C)
+    (fixed : ∀ v : V, ell^k * ‖iteratedFDeriv ℝ k (fun y ↦ A y v) x‖ ≤ C * ‖v‖) :
+    ell^k * ‖iteratedFDeriv ℝ k A x‖ ≤ C := by
+  have hscale := pow_nonneg hell k
+  have scaled : ‖ell^k • iteratedFDeriv ℝ k A x‖ = ell^k * ‖iteratedFDeriv ℝ k A x‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hscale]
+  rw [← scaled]
+  apply ContinuousMultilinearMap.opNorm_le_bound hC
+  intro directions
+  have hprod : 0 ≤ ∏ j, ‖directions j‖ := Finset.prod_nonneg (fun _ _ ↦ norm_nonneg _)
+  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hC hprod)
+  intro v
+  let eval : (V →L[ℝ] F) →L[ℝ] F := ContinuousLinearMap.apply ℝ F v
+  have read : (iteratedFDeriv ℝ k A x directions) v =
+      iteratedFDeriv ℝ k (fun y ↦ A y v) x directions := by
+    change eval.compContinuousMultilinearMap (iteratedFDeriv ℝ k A x) directions =
+      iteratedFDeriv ℝ k (eval ∘ A) x directions
+    rw [eval.iteratedFDeriv_comp_left smooth le_rfl]
+  change ‖ell^k • ((iteratedFDeriv ℝ k A x directions) v)‖ ≤ (C * ∏ j, ‖directions j‖) * ‖v‖
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hscale, read]
+  calc
+    _ ≤ ell^k * (‖iteratedFDeriv ℝ k (fun y ↦ A y v) x‖ * ∏ j, ‖directions j‖) :=
+      mul_le_mul_of_nonneg_left ((iteratedFDeriv ℝ k (fun y ↦ A y v) x).le_opNorm directions) hscale
+    _ = (ell^k * ‖iteratedFDeriv ℝ k (fun y ↦ A y v) x‖) * ∏ j, ‖directions j‖ := (mul_assoc _ _ _).symm
+    _ ≤ (C * ‖v‖) * ∏ j, ‖directions j‖ := mul_le_mul_of_nonneg_right (fixed v) hprod
+    _ = _ := by ring
+
 end CriticalEmbedding.Endpoint
 end
 

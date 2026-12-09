@@ -5694,7 +5694,6 @@ Every contributing center is transported into that collar at the actual cutoff s
 theorem SpatialGaussianFamily.exists_placed_history_center_mean_jet_of_center_collar
     (T : SymmetricTensorSection (I := 𝓘(ℝ,X)) (M := M)) (scalar : ℝ) (degree : ℕ)
     (reg : ContDiffOn ℝ ∞ (chartTensorField (site.chart i) T.val) D.domain)
-    (chart : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M)
     (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,E (criticalDim n)) ∞ F) (slope : σ ≠ 0)
     (cut : X → ℝ) (hc : ContDiffOn ℝ ∞ cut D.domain)
     (outside : ∀ x ∈ D.domain, x ∉ D.support → cut x = 0)
@@ -5722,6 +5721,8 @@ theorem SpatialGaussianFamily.exists_placed_history_center_mean_jet_of_center_co
               quarticPacketComponent (site.chart i) u v (linearStrain (I := 𝓘(ℝ,X)) σ F (V d).field) y -
               mean d y u v) z j δ ((δ^j * (C*(d^(degree+1)+∑ a, (G.radius a d)^N)))*(‖u‖*‖v‖))) := by
   classical
+  have chart : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
   intro tab stages coeff packet L weight family ν mean
   obtain ⟨O,openO,chartO,observe,b,hb,sign⟩ := exists_collar_cutoff_sign G pol centers K compact buffer inside
   have obsDomain : centers ⊆ D.domain := buffer.trans (interior_subset.trans inside)
@@ -5743,7 +5744,6 @@ Every contributing center is transported into that collar at the actual cutoff s
 theorem SpatialGaussianFamily.exists_placed_history_center_mean_value_jet_of_center_collar
     (T : SymmetricTensorSection (I := 𝓘(ℝ,X)) (M := M)) (scalar : ℝ) (degree : ℕ)
     (reg : ContDiffOn ℝ ∞ (chartTensorField (site.chart i) T.val) D.domain)
-    (chart : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ M)
     (smooth : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,E (criticalDim n)) ∞ F) (slope : σ ≠ 0)
     (cut : X → ℝ) (hc : ContDiffOn ℝ ∞ cut D.domain)
     (outside : ∀ x ∈ D.domain, x ∉ D.support → cut x = 0)
@@ -5773,7 +5773,7 @@ theorem SpatialGaussianFamily.exists_placed_history_center_mean_value_jet_of_cen
   classical
   intro tab stages coeff packet L weight family ν mean
   obtain ⟨V,support,r,hr,cap,s,hs,buy⟩ := G.exists_placed_history_center_mean_jet_of_center_collar pol T scalar degree
-    reg chart smooth slope cut hc outside centers K compact buffer inside coeff
+    reg smooth slope cut hc outside centers K compact buffer inside coeff
   refine ⟨r,hr,cap,s,hs,?_⟩
   intro N
   obtain ⟨C,hC,paid⟩ := buy 0 N
