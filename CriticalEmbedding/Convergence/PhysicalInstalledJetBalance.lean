@@ -231,6 +231,52 @@ theorem nativeInstallation_jet_le (g : MetricData) (F : ℕ → M → Y) (H : �
   exact bound.trans (mul_le_mul_of_nonneg_left
     (stages i (Finset.mem_range.mp hi)) (sq_nonneg (slope i / μ)))
 
+/-- Pull a zeroth-order bound back from every dilated observation point to the physical cutoff. -/
+theorem chartHistoryTensor_le_of_native_cutoff (A : BufferedScalarAtlas ι n M)
+    (g : MetricData) (F : M → Y) (μ h : ℝ) (c : ι → X) (s : {r : ℝ // 0 < r})
+    (native : ∀ i, ∀ y ∈ A.observationSet c s i,
+      ‖chartHistoryTensor g ((s : ℝ) * μ) F (A.nativeCharts c s i) y‖ ≤ h) :
+    ∀ i, ∀ z ∈ tsupport (A.cutoff i), ‖chartHistoryTensor g μ F (A.chart i) z‖ ≤ h := by
+  intro i z hz
+  let y := nativeCoordinateHomeomorph (c i) s z
+  have point : c i + (s : ℝ) • y = z := (nativeCoordinateHomeomorph (c i) s).symm_apply_apply z
+  have hy : y ∈ A.observationSet c s i := by
+    change y ∈ tsupport (nativeOuterCutoff (A.cutoff i) (c i) s)
+    rw [nativeOuterCutoff_tsupport]
+    change c i + (s : ℝ) • y ∈ tsupport (A.cutoff i)
+    rwa [point]
+  have target := nativeOuterCutoff_support_in_chart (A.supportCutoff i) (c i) s hy
+  have estimate := native i y hy
+  change ‖chartHistoryTensor g ((s : ℝ) * μ) F (nativeChart (A.chart i) (c i) s) y‖ ≤ h at estimate
+  rwa [physicalMultiplier_nativeHistory g F μ (A.chart i) (A.smoothChart i) (c i) s target,
+    point] at estimate
+
+/-- The measured slow remainder and the actual Gram increments pay the zeroth-order
+physical chart bound on the entire cutoff of the same installed terminal map. -/
+theorem installed_chartHistoryTensor_le (A : BufferedScalarAtlas ι n M) (g : MetricData)
+    (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (m : ℕ)
+    {μ h : ℝ} (hμ : 0 < μ) (hh : 0 ≤ h) (hslope : ∀ j < m, 0 < slope j)
+    (hF : ∀ j ≤ m, ContMDiff IM IY ∞ (F j))
+    (hD : ∀ j < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D j))
+    (c : ι → X) (s : {r : ℝ // 0 < r})
+    (slow : ∀ i, ∀ y ∈ A.observationSet c s i,
+      ‖nativeInstallationRemainder g (F 0) D m μ (A.chart i) (c i) s y‖ ≤ h / 2)
+    (stages : ∀ j < m, ∀ i, ∀ y ∈ A.observationSet c s i,
+      ‖nativeInstallationStage F D slope j (A.chart i) (c i) s y‖ ≤
+        initialStageTolerance μ slope m (h / 2) j) :
+    ∀ i, ∀ z ∈ tsupport (A.cutoff i), ‖chartHistoryTensor g μ (F m) (A.chart i) z‖ ≤ h := by
+  apply chartHistoryTensor_le_of_native_cutoff A g (F m) μ h c s
+  intro i y hy
+  have target := nativeOuterCutoff_support_in_chart (A.supportCutoff i) (c i) s hy
+  have estimate := nativeInstallation_jet_le g F D slope m hμ hslope hF hD
+    (A.chart i) (A.smoothChart i) (c i) s target 0 (h / 2)
+    (initialStageTolerance μ slope m (h / 2))
+    (by simpa only [norm_iteratedFDeriv_zero] using slow i y hy)
+    (fun j hj ↦ by simpa only [norm_iteratedFDeriv_zero] using stages j hj i y hy)
+  rw [norm_iteratedFDeriv_zero] at estimate
+  have charge := initialStageTolerance_charge slope m (half_nonneg hh) hμ hslope
+  exact estimate.trans ((add_le_add_left charge (h / 2)).trans_eq (add_halves h))
+
 /-- The fixed installed chart may already have been selected to satisfy
 geometric shape margins. Its actual finite debit and error jets at orders
 0 through the first grade suffice to start the global physical state at

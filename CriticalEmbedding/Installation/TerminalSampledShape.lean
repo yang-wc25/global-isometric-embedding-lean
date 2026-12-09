@@ -6,6 +6,7 @@ import CriticalEmbedding.Coefficients.NativeMeasuredShapeInputs
 import CriticalEmbedding.Coefficients.NativeFundedLowShapeColumns
 import CriticalEmbedding.Coefficients.NativeFourPartStressModel
 import CriticalEmbedding.Convergence.PhysicalTerminalSourceBuffers
+import CriticalEmbedding.Convergence.PhysicalInstalledJetBalance
 import CriticalEmbedding.Endpoint.MeanModeAssembly
 import CriticalEmbedding.Endpoint.TerminalShapeCoordinates
 import Upgrade.RankQSchurRank
@@ -7581,8 +7582,9 @@ private theorem native_funded_grouped_paid_jet
 #print axioms native_funded_grouped_paid_jet
 
 
-private abbrev native_installed_stage_data : Prop :=
-  (terminalWidth:ℝ)≤1 ∧ 0<αt ∧ αt≤1 ∧ ContMDiff IM 𝓘(ℝ,Target) ∞ Fout
+private abbrev native_installed_stage_data (entry : ℝ) : Prop :=
+  (terminalWidth:ℝ)≤1 ∧ 0<αt ∧ αt≤1 ∧ ContMDiff IM 𝓘(ℝ,Target) ∞ Fout ∧
+    ∀ i, ∀ z ∈ tsupport (ag.cutoff i), ‖chartHistoryTensor g αt Fout (ag.chart i) z‖ ≤ entry
 
 #print axioms native_installed_stage_data
 
@@ -8208,7 +8210,7 @@ private theorem native_funded_rooms_from_tight_history
     ∃ oldCap : ℝ,oldCap≤τ^2*(entryD/4)/((bCount:ℝ)+2) ∧
     ∃ starts : Tg.ids→Model→Window (Register n) (physicalTerminalLabels H)
       (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),
-    native_installed_stage_data
+    native_installed_stage_data (Tg:=Tg) (ag:=ag) (entry:=entryD)
       (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
       (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
       (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=dsGap)
@@ -8324,11 +8326,14 @@ private theorem native_funded_rooms_from_tight_history
       exact (payment.ordinary_nesting i).trans (ih (by omega))
   have pulseBelow := payment.pulse_nesting.trans (past bCount le_rfl)
   have pulseOne := pulseBelow.trans baseOne
-  obtain ⟨eOne,_,_,elliptic,_,_⟩ := entrance (fun _ => 0)
+  obtain ⟨eOne,terminalJets,_,elliptic,_,_⟩ := entrance (fun _ => 0)
   refine ⟨base,requestedBase,baseOne,baseRad,widths,pulse,e,pulseBelow,eNamed,eLimit,?_⟩
   intro data₀ cols₀ bank₀ initial₀ entryD run₀
   refine ⟨payment,dsGap,oldCap,oldBound,starts,?_,?_,?_⟩
-  · exact ⟨eOne,μPos,μLate.trans late.choose_spec.2.1,heightOk.1⟩
+  · refine ⟨eOne,μPos,μLate.trans late.choose_spec.2.1,heightOk.1,?_⟩
+    apply chartHistoryTensor_le_of_native_cutoff ag g _ _ entryD (fun _ => 0) e
+    intro i y hy
+    simpa only [norm_iteratedFDeriv_zero] using terminalJets i y hy 0 (Nat.zero_le _)
   · have dq : 0<qRad+1 := by linarith only [radialTicket.choose_spec.1]
     have dk : 0<8*(Kname+1) := by linarith only [nomTicket.choose_spec.1]
     have radialUnder : τ*qRad≤limitE :=
@@ -9023,7 +9028,7 @@ private theorem native_grouped_cell_book_and_funded_history
             ∃ oldCap : ℝ,oldCap≤τ^2*(entryD/4)/((bCount:ℝ)+2) ∧
             ∃ starts : Tg.ids→Model→Window (Register n) (physicalTerminalLabels H)
               (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),
-            native_installed_stage_data
+            native_installed_stage_data (Tg:=Tg) (ag:=ag) (entry:=entryD)
               (hh:=hh) (place:=pl) (seed:=seed) (spray:=sp) (q:=p)
               (ratios:=rat) (rp:=rp₀) (rt:=rt₀) (strength:=held)
               (width:=widths) (pulseWidth:=pulse) (terminalWidth:=e) (doors:=dsGap)
@@ -9122,3 +9127,4 @@ end ActualFullPolarModel
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
+

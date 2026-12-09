@@ -4564,4 +4564,78 @@ theorem exists_normalized_kernel_chart_of_row_drift
   · intro z
     exact mixed_carrier_kernel_projection_joint_floor b R hright R_B hnorm e z
 
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.Installation in
+/-- A floor for the installed normal rows gives a section of the same center row and
+normalized kernel columns on the prescribed ball. The columns use the center isometry
+that enters the nominal determinant of the integer carrier. -/
+theorem exists_normalized_kernel_chart_of_physical_row_floor
+    {n : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
+    ∃ Krow : ℝ, 0 < Krow ∧ ∀ {p k : ℕ} {F J : Type*} [NormedAddCommGroup F]
+      [NormedSpace ℝ F] [Fintype J] (u : Module.Basis J ℝ F)
+      (μ : ℝ) (G : Eu n → Eu p) (frame : Eu n → Eu k →L[ℝ] Eu p)
+      (strength : Eu n → Eu k →L[ℝ] Eu k) (B : Eu n → S →L[ℝ] Eu k)
+      (o : Eu n) (r α ε : ℝ), 0 < r → 0 < α →
+      ContDiffOn ℝ ∞ B (Metric.ball o r) → Function.Surjective (B o) →
+      (∀ v t : Eu n, B o (j.symm (symmetricSquareProduct (Eu n) v t)) =
+        μ⁻¹ • ((frame o).comp (strength o)).adjoint
+          ((LinearMap.range (fderiv ℝ G o).toLinearMap)ᗮ.starProjection
+            (fderiv ℝ (fderiv ℝ G) o v t))) →
+      (∀ z : Eu k, α * ‖z‖ ≤ ‖normalRowSynthesis μ G
+        (fun (i : Fin k) y => frame y (strength y (EuclideanSpace.single i 1))) o z‖) →
+      (∀ y ∈ Metric.ball o r, ‖B y - B o‖ ≤ ε) → ∀ e : (B o).ker ≃ₗᵢ[ℝ] F,
+      let R := metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (B o)
+      let R_B := Krow / α
+      let γ := 1 / max 1 R_B
+      let V := (∑ i, ‖u i‖) / (γ - ε)
+      ε < γ → Function.RightInverse R (B o) ∧ ‖R‖ ≤ R_B ∧
+        ∃ c : KernelAtlasChart B F o, c.domain = Metric.ball o r ∧
+          c.inclusion o = (B o).ker.subtypeL.comp e.symm.toContinuousLinearEquiv.toContinuousLinearMap ∧
+          (∀ y ∈ Metric.ball o r, Function.Surjective (B y)) ∧
+          (∀ z : S, γ * ‖z‖ ≤ ‖c.coordinates z‖ + ‖B o z‖) ∧
+          (∀ y ∈ Metric.ball o r, ∀ i, ‖c.inclusion y (u i)‖ ≤ V) ∧
+          ∀ y ∈ Metric.ball o r, ∀ i, ‖c.inclusion y (u i) - c.inclusion o (u i)‖ ≤ ε * V / γ := by
+  obtain ⟨Krow, hKrow, transfer⟩ := mixed_carrier_shape_row_conorm_transfer j
+  refine ⟨Krow, hKrow, ?_⟩
+  intro p k F J _ _ _ u μ G frame strength B o r α ε hr hα hB hs hshape hfloor hdrift e
+    R R_B γ V hεγ
+  have hadj (z : Eu k) : (α / Krow) * ‖z‖ ≤ ‖(B o).adjoint z‖ := by
+    calc
+      _ = (α * ‖z‖) / Krow := by ring
+      _ ≤ _ := (div_le_iff₀ hKrow).mpr
+        ((hfloor z).trans ((transfer p k μ G frame strength B o hshape z).trans_eq (mul_comm _ _)))
+  have hR : Function.RightInverse R (B o) := metricRowRightInverse_rightInverse
+    (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+    (fun z hz => real_inner_self_pos.mpr hz) (B o) hs
+  have hnorm : ‖R‖ ≤ R_B := by
+    simpa only [R, R_B, inv_div] using
+      mixed_carrier_riesz_row_inverse_norm_le (B o) hs (div_pos hα hKrow) hadj
+  have ho : o ∈ Metric.ball o r := Metric.mem_ball_self hr
+  have hε : 0 ≤ ε := (norm_nonneg _).trans (hdrift o ho)
+  have hmax : 0 < max 1 R_B := zero_lt_one.trans_le (le_max_left _ _)
+  have hsmall : R_B * ε < 1 := calc
+    R_B * ε = ε * R_B := mul_comm _ _
+    _ ≤ ε * max 1 R_B := mul_le_mul_of_nonneg_left (le_max_right _ _) hε
+    _ < 1 := (lt_div_iff₀ hmax).mp hεγ
+  obtain ⟨c, hdom, _, hcenter, hγ, hanchor⟩ := exists_normalized_kernel_chart_of_row_drift
+    R_B ε hsmall B Metric.isOpen_ball o ho hB R hR hnorm hdrift e
+  have hchart : Metric.ball o r ⊆ c.domain := hdom.ge
+  have onto (y : Eu n) (hy : y ∈ Metric.ball o r) : Function.Surjective (B y) := by
+    have hker : Module.finrank ℝ (B y).ker = Module.finrank ℝ (B o).ker :=
+      ((c.fiberEquiv y (hchart hy)).symm.trans (c.fiberEquiv o (hchart ho))).toLinearEquiv.finrank_eq
+    have top : (B o).toLinearMap.range = ⊤ := LinearMap.range_eq_top.mpr hs
+    have full : Module.finrank ℝ (B o).toLinearMap.range = Module.finrank ℝ (Eu k) := by simp [top]
+    have atCenter := (B o).toLinearMap.finrank_range_add_finrank_ker
+    have atPoint := (B y).toLinearMap.finrank_range_add_finrank_ker
+    change Module.finrank ℝ (B y).toLinearMap.ker = Module.finrank ℝ (B o).toLinearMap.ker at hker
+    rw [full] at atCenter
+    rw [hker] at atPoint
+    apply LinearMap.range_eq_top.mp
+    apply Submodule.eq_top_of_finrank_eq
+    omega
+  have hcols := mixed_carrier_kernel_columns_of_row_drift c u o r
+    hchart γ ε hγ hε hεγ (fun _ => hanchor) hdrift
+  exact ⟨hR, hnorm, c, hdom, hcenter, onto, hanchor, hcols.1, hcols.2⟩
+
 end CriticalEmbedding.Correction.IntegerCarriers
+

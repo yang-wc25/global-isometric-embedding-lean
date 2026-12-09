@@ -1,6 +1,8 @@
 import CriticalEmbedding.Convergence.PhysicalInstalledJetBalance
 import CriticalEmbedding.Convergence.ReferenceCoefficientThresholds
 import CriticalEmbedding.Installation.H2SingleWitness
+import CriticalEmbedding.Reference.C1Realization
+import CriticalEmbedding.Reference.HeightExistence
 
 /-!
 # The H2 horizontal witness pays the slow part of the physical entrance
@@ -248,6 +250,50 @@ theorem exists_rawGraph_physicalEntry [CompactSpace M] (hn : 7 ≤ n) (A : Buffe
       b δ f u (family a) C a _ raw J grade μ R hμ table c s hs hsR
       F D slope m start split hslopes maps debits ops
 
+/-- The horizontal start and the prescribed metric fix one height embedding,
+one reduced metric, and one C¹ horizontal reference before the physical
+prices are chosen. For these data the raw graph pays the native slow-error
+tables and gives the first block entrance after the stated finite stages. -/
+theorem exists_rawGraph_physicalEntry_of_horizontalStart [T2Space M] [CompactSpace M]
+    (hn : 7 ≤ n) (g : MetricData) (hstart : Reference.Draft.horizontalStart n M) :
+    ∃ b : M → V, ContMDiff IM IV ∞ b ∧ IsEmbedding b ∧
+      (∀ x, Function.Injective (mfderiv IM IV b x)) ∧
+    ∃ δ : ℝ, 0 < δ ∧ ∃ g' : MetricData,
+      (∀ x v w, g'.inner x v w = g.inner x v w - δ^2 * inducedMetric (I := IM) b x v w) ∧
+      (∀ x v, (1/2 : ℝ) * g.inner x v v ≤ g'.inner x v v) ∧
+    ∃ f : M → U, Reference.Draft.c1Realizes g' f ∧
+    ∀ (A : BufferedScalarAtlas ι n M) (blocks : ℕ → TransferBlock)
+      (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ r, 0 < analytic r)
+      (K : ℝ), 0 ≤ K →
+    let h := physicalInitialAmplitude A blocks analytic ρ hρ
+    let hp := (physicalInitialAmplitude_spec A blocks analytic ρ hρ ha).1
+    let hsmall : h < 1 := (physicalInitialAmplitude_spec A blocks analytic ρ hρ ha).2.1.trans_lt (by norm_num)
+    ∃ B a₀ C : ℝ, 0 < B ∧ 0 < a₀ ∧ 0 < C ∧
+      ∀ (family : ℝ → Debit) (a : ℝ), 0 < a → a < a₀ → K*a^2 < 1 →
+      CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (family a) →
+      (∀ x v, |family a x v v| ≤ K*a^2*g'.inner x v v) → ∀ μ : ℝ, 0 < μ →
+      ∃ u : M → U, RawHorizontalReference hn g g' b δ f u (family a) C a ((h/2)*μ^2/B^2) ∧
+      ∀ J : ℕ, (blocks 0).grade ≤ J → ∀ cap : ℝ, 0 < cap →
+      ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ cap ∧ ∃ hs : (s : ℝ) ≤ 1,
+        RawHorizontalNativeTables A g' (family a) u μ h J (s : ℝ) ∧
+        ∀ (c : ι → X) (F : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ) (m : ℕ),
+          F 0 = initialCriticalGraph hn δ u b → (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = family a x v w) →
+          (∀ i < m, 0 < slope i) → (∀ i ≤ m, ContMDiff IM IY ∞ (F i)) →
+          (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+          (∀ i < m, ∀ j, ∀ y ∈ A.observationSet c s j, ∀ k ≤ (blocks 0).grade,
+            ‖iteratedFDeriv ℝ k (nativeInstallationStage F D slope i (A.chart j) (c j) s) y‖ ≤
+              initialStageTolerance μ slope m (h/2) i) →
+          BlockEntrance (PhysicalIterationStandard A c s hs blocks g (F m) ((s : ℝ)*μ))
+            PhysicalIterationState.amplitude (PhysicalIterationState.low A c s) 0 (physicalUniformThreshold A blocks analytic ρ hρ)
+            ρ 0 (PhysicalIterationState.first h hp hsmall) := by
+  obtain ⟨b,hb,hemb,hdb⟩ := Reference.heightExists_of_compact (n := n) (M := M)
+  obtain ⟨δ,hδ,g',reserved,half⟩ := Reference.exists_reserved_height_metric g b hb
+  obtain ⟨f,hf,H2⟩ := Reference.exists_c1_reference_of_horizontalStart (by omega : 3 ≤ n) g' hstart
+  refine ⟨b,hb,hemb,hdb,δ,hδ,g',reserved,half,f,hf,?_⟩
+  intro A blocks analytic ρ hρ ha K hK
+  exact exists_rawGraph_physicalEntry hn A blocks g g' analytic ρ hρ ha
+    b hδ hb hemb.injective reserved f hf H2 K hK
+
 /-- After the terminal graph and material scale have been attained, later
 block prices and reference-jet caps may be elected using that same map.
 The first block, first height and actual entrance state are preserved. -/
@@ -282,6 +328,7 @@ theorem exists_reference_tail_at_installed_entrance (A : BufferedScalarAtlas ι 
 #print axioms exists_rawHorizontalReference_tables
 #print axioms rawHorizontalReference_installed_entrance
 #print axioms exists_rawGraph_physicalEntry
+#print axioms exists_rawGraph_physicalEntry_of_horizontalStart
 #print axioms exists_reference_tail_at_installed_entrance
 
 end CriticalEmbedding.Convergence
