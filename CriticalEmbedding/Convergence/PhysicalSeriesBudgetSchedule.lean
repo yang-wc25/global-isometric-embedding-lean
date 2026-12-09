@@ -149,10 +149,10 @@ theorem chart_jets_of_scheduled_velocity
     (table : ∀ x, MaterialVelocityTable (obs x) U s μ (stageIndex entry) h C β) :
     ∀ x : M, ∃ W : Set (E n), IsOpen W ∧ extChartAt IM x x ∈ W ∧
       (∀ j, ContDiffOn ℝ ∞ (U j ∘ (extChartAt IM x).symm) W) ∧
-      (∀ k : ℕ, ∃ D : ℝ, ∀ r, k ≤ Checks.observedGrade (blockExponent r) →
+      (∀ k : ℕ, ∃ «D» : ℝ, ∀ r, k ≤ Checks.observedGrade (blockExponent r) →
         ∀ j ∈ Finset.Ico (entry r) (entry (r+1)), ∀ y ∈ W,
         ‖iteratedFDerivWithin ℝ k (U j ∘ (extChartAt IM x).symm) W y‖ ≤
-          D * (C (stageIndex entry j) * h j ^ (1 / 3 : ℝ))) := by
+          «D» * (C (stageIndex entry j) * h j ^ (1 / 3 : ℝ))) := by
   intro x
   let a := obs x
   let v := table x
@@ -337,7 +337,7 @@ theorem exists_price_for_scheduled_physical_embedding [CompactSpace M] [T2Space 
 
 section LocalCorrections
 
-variable {S X ι : Type*} [PseudoMetricSpace X] [Fintype ι]
+variable {S X «ι» : Type*} [PseudoMetricSpace X] [Fintype «ι»]
 
 /-- A finite correction represents its own physical increment in a material
 chart. Only legal triples have to produce a native function. Its value and
@@ -400,7 +400,7 @@ theorem exists_scheduled_embedding_of_local_operations [CompactSpace M] [T2Space
     ∀ {a : ℕ} (project : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
     ∃ cap : ℝ, 0 < cap ∧ (‖project‖ * price) * cap < cb ∧
       2 * ((‖project‖ * price) * cap) < db ∧
-    ∀ (A : TransferAtlas n M ι) (b : ℕ → TransferBlock)
+    ∀ (A : TransferAtlas n M «ι») (b : ℕ → TransferBlock)
       (ρ : ℝ) (hρ : 0 < ρ) (hcap : ρ ≤ cap)
       (raw : ℕ → S → S → Prop) (standard : ℕ → S → Prop)
       (amplitude : S → ℝ) (low : S → X) (C β analytic : ℕ → ℝ) (R P : ℕ → S → ℝ)

@@ -13,7 +13,7 @@ open scoped ContDiff Topology BigOperators NNReal
 namespace CriticalEmbedding.Convergence
 open Correction.Phase1 Installation Smoothing
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -285,8 +285,8 @@ abbrev QuarticCarrierStrain
       tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
       HasCompactSupport WR ∧ HasCompactSupport WI ∧
       ∀ x ∈ Ω, ∀ v z : Eu n,
-        let D := fderiv ℝ F x
-        let Γ := (D.adjoint.comp D).inverse (D.adjoint (fderiv ℝ (fderiv ℝ F) x v z))
+        let «D» := fderiv ℝ F x
+        let Γ := («D».adjoint.comp «D»).inverse («D».adjoint (fderiv ℝ (fderiv ℝ F) x v z))
         let L := fun C : Eu n → Eu n =>
           inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
         let q := j.symm (symmetricSquareProduct (Eu n) v z)
@@ -339,7 +339,7 @@ theorem quarticCarrierStrain_of_global_metric_identity
   let WR := d.source.indicator (ZR ∘ (d : N → Eu n))
   let WI := d.source.indicator (ZI ∘ (d : N → Eu n))
   refine ⟨WR, WI, hR, hI, hRS, hIS, hRC, hIC, ?_⟩
-  intro x hx v z D Γ L q principal transport γ
+  intro x hx v z «D» Γ L q principal transport γ
   have unit := hunit x hx
   obtain ⟨_, _, hdem⟩ := observed x hx v z
   have dem : (a x)⁻¹ * (Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ))) =
@@ -359,7 +359,7 @@ integer-carrier mixed solve. Its covariant transport remainder is computed
 from the right-inverse envelope. These identities supply both the
 demodulated input of a quartic packet and its real strain in tangent slots. -/
 theorem exists_guarded_quartic_packet
-    {ι : Type*} {J : Type*} {T : Type*} {S : Type*} {N : Type*} {n k : ℕ}
+    {«ι» : Type*} {J : Type*} {T : Type*} {S : Type*} {N : Type*} {n k : ℕ}
     [Fintype J] [DecidableEq J] [NormedAddCommGroup T] [NormedSpace ℝ T]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [TopologicalSpace N] [T2Space N] [ChartedSpace (Eu n) N]
@@ -370,7 +370,7 @@ theorem exists_guarded_quartic_packet
     (o : Eu n) (r : ℝ) (hr : 0 ≤ r) {K : Set (Eu n)} (hK : IsCompact K) (hKΩ : K ⊆ Metric.ball o r)
     (hΩd : Metric.ball o r ⊆ d.target)
     (himm : ∀ y ∈ Metric.ball o r, Function.Injective (fderiv ℝ (G ∘ (d.symm : Eu n → N)) y))
-    (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ)
+    (m : «ι» →₀ ℤ) (φ : «ι» → Eu n → ℝ) (wavelength : «ι» → ℝ)
     {w μ : ℝ} (hw : 0 < w) (hμ : μ ≠ 0)
     (hfast : ∀ l ∈ m.support, w ≤ wavelength l)
     (H₂ : ℝ) (hH₂ : 0 ≤ H₂) (hm : (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4)
@@ -424,8 +424,8 @@ theorem exists_guarded_quartic_packet
       tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
       HasCompactSupport WR ∧ HasCompactSupport WI ∧
       ∀ x ∈ Metric.ball o r, ∀ v z : Eu n,
-        let D := fderiv ℝ F x
-        let Γ := (D.adjoint.comp D).inverse (D.adjoint (fderiv ℝ (fderiv ℝ F) x v z))
+        let «D» := fderiv ℝ F x
+        let Γ := («D».adjoint.comp «D»).inverse («D».adjoint (fderiv ℝ (fderiv ℝ F) x v z))
         let L := fun C : Eu n → Eu n =>
           inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
         let q := j.symm (symmetricSquareProduct (Eu n) v z)
@@ -456,11 +456,11 @@ theorem exists_quartic_packet_of_physical_row_floor
     {n : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
     ∃ Krow : ℝ, 0 < Krow ∧
-    ∀ {ι : Type*} {J : Type*} {F : Type*} {N : Type*} {k : ℕ}
+    ∀ {«ι» : Type*} {J : Type*} {F : Type*} {N : Type*} {k : ℕ}
       [Fintype J] [DecidableEq J] [NormedAddCommGroup F] [NormedSpace ℝ F]
       [TopologicalSpace N] [T2Space N] [ChartedSpace (Eu n) N] [IsManifold 𝓘(ℝ, Eu n) ∞ N]
       (G : N → Eu (criticalDim n)) (d : OpenPartialHomeomorph N (Eu n)) (o : Eu n) (r : ℝ) (K : Set (Eu n))
-      (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w μ : ℝ)
+      (m : «ι» →₀ ℤ) (φ : «ι» → Eu n → ℝ) (wavelength : «ι» → ℝ) (w μ : ℝ)
       (H : Eu n → S ≃L[ℝ] StrongDual ℝ S) (B : Eu n → S →L[ℝ] Eu k)
       (TR TI : Eu n → StrongDual ℝ S)
       (frame : Eu n → Eu k →L[ℝ] Eu (criticalDim n)) (strength : Eu n → Eu k →L[ℝ] Eu k)
@@ -512,7 +512,7 @@ theorem exists_quartic_packet_of_physical_row_floor
   obtain ⟨Krow, hKrow, packets⟩ :=
     Correction.IntegerCarriers.mixed_integer_carrier_global_metric_identity_of_physical_row_floor j
   refine ⟨Krow, hKrow, ?_⟩
-  intro ι J F N k _ _ _ _ _ _ _ _ G d o r K m φ wavelength w μ H B TR TI frame strength
+  intro «ι» J F N k _ _ _ _ _ _ _ _ G d o r K m φ wavelength w μ H B TR TI frame strength
     β u e α ε Ω f hr hw hμ hα hG hd hK hKΩ hΩd himm hfast hm hφ hH hTR hTI hzero
     hframe hstrength hn hshape hfloor hdrift γ V Dcol kcol hεγ Qbar
   obtain ⟨Kdet, hbox, metric⟩ := packets G d o r K m φ wavelength w μ H B TR TI frame strength
@@ -530,14 +530,14 @@ theorem exists_quartic_packet_of_physical_row_floor
 end GuardedMode
 
 
-variable [Fintype ι]
+variable [Fintype «ι»]
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
 /-- The local existence input is for the means and the real and imaginary
 finite packets of one solve at the actual inherited width. Chart-dependent
 symbols and prices are chosen after the single global family. -/
 def PhysicalQuarticPacketSolve
-    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (g : MetricData) (Fstar : M → Y) (σ : ℝ) (r : ℕ) (β : ℝ) (p : State) : Prop :=
   let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
@@ -554,7 +554,7 @@ def PhysicalQuarticPacketSolve
 one-step correction consumed by the physical continuation. Its value bound
 uses the same native observation cover, including for a vacant manifold. -/
 theorem physicalCorrection_of_quarticPackets
-    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (g : MetricData) (Fstar : M → Y) (σ : ℝ) (hstar : ContMDiff IM IY ∞ Fstar) (hσ : σ ≠ 0)
     (r : ℕ) (β : ℝ) (hβ : 2 * β ≤ blockExponent r / 4096)
@@ -584,7 +584,7 @@ theorem physicalCorrection_of_quarticPackets
   have hF : ContMDiff IM IY ∞ (installedPosition Fstar pair.1 σ) :=
     hstar.add (contMDiff_const_rescale _ pairSpec.2.2.1 σ)
   obtain ⟨Q, raw⟩ := solve
-  have localReturn (a : ι) (z : X) (hz : z ∈ A.observationSet c s a) :
+  have localReturn (a : «ι») (z : X) (hz : z ∈ A.observationSet c s a) :
       ‖Q.displacement t ((atlas.chart a).symm z)‖ ≤ (b r).velocityPrice * p.amplitude ^ (2/5 : ℝ) ∧
       ExitCorrectionAt atlas (b r) (b (r+1)).grade g Fstar p.position (Q.displacement t)
         σ p.amplitude p.width v (atlas.chart a) z := by
@@ -613,7 +613,7 @@ native velocity, finite step and high exit measurements. The state stores
 the dimensionless displacement, so the physical multiplier here is the
 product of the chart scale and the native slope. -/
 theorem physicalFiniteContinuation_of_quarticPackets
-    (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → X)
     (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
     (g : MetricData) (Fstar : M → Y) (σ : ℝ)
     (hA : ∀ i w, |A.cutoff i w| ≤ 1) (hstar : ContMDiff IM IY ∞ Fstar) (hσ : σ ≠ 0)
