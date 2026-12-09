@@ -757,6 +757,36 @@ theorem MaterialGridReturn.observed_of_zero_cubic_mean
       (Set.singleton_subset_iff.2 hit) target zero f modes
   · simpa only [Fintype.sum_option,Option.elim',zero_add,add_zero] using paid
 
+/-- Read every slot of this selected return at the actual width of its words.
+The stored mean pays its original rate at this very radius. The unit inverse
+keeps its coefficient and the incoming seed keeps its positive-rate loss. -/
+theorem MaterialGridReturn.observed_same_width
+    (l : Fin 2) (k : Fin 3) (s : stageₓ l.castSucc V Z) (stored : retₓ s)
+    (width : site.exponent = fine) (small : site.amplitude ≤ cap) (earlier : l.castSucc < k)
+    (uses : 1 ≤ l.castSucc.val → L.uses V (L.forcing U U U 0))
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (y : ℝ) (kind : y = coarse ∨ y = fine) (sameWidth : ∀ a, (s.words a).exponent = y)
+    (a : ι) (z : X) (hz : z ∈ L.obs a) :
+    let w : Pos := ⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩
+    let unitReturn := (prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis
+      (R l.castSucc) (grade l.castSucc) d (Q.det l.castSucc)).2
+    let feeRate := (Q.mean l).plus (mixedActiveSeedRate (l.val+2) Q.primaryCount
+      (ForcingSeedRate.fixed (nativeGridCountRate ι n)) ((ForcingSeedRate.fixed (Q.chart l)).times
+        ((book.1 l.castSucc).positiveRate.times (ForcingSeedRate.fixed unitReturn.coefficient))))
+    L.observedVelocityWindow (s.output j β basis) a (order k) w feeRate τ (l.val+1) z := by
+  intro w unitReturn feeRate
+  obtain ⟨meanFee,paid,jet⟩ := stored.2 l rfl k earlier y kind a z hz
+  have chartFee := (rawCost.physicalAtlasPrices_spec L r m).2.2 l k
+  refine s.returned_velocity_window_same_width j β basis r m d R Q (nativeGridCountRate ι n) P
+    site phase wave U V Z l k width small earlier y kind sameWidth (fun c ↦ (stored.1 c).2.1) ?_
+    uses many loss chartFee a z hz meanFee paid jet
+  intro c
+  let D := s.words c
+  change materialIntegerPhase D.label (L.phase D.source) (L.wavelength D.source) =
+    materialIntegerPhase D.label D.phase D.wavelength
+  rw [(stored.1 c).2.2.1,(stored.1 c).2.2.2]
+
 include enough in
 /-- Construct the three successive outputs in order. The second and
 third geometry and mean solvers receive the preceding *chosen* stages.
@@ -1724,6 +1754,7 @@ end FiniteMenu
 #print axioms exists_selected_history_with_zero_cubic_mean
 #print axioms exists_selected_history_with_zero_cubic_mean_and_geometry
 #print axioms MaterialGridReturn.observed_of_zero_cubic_mean
+#print axioms MaterialGridReturn.observed_same_width
 #print axioms MaterialGridReturn.normalized_fourth_at_coarse_width
 #print axioms MaterialGridReturn.normalized_fourth_tensor_at_coarse_width
 #print axioms MaterialGridReturn.normalized_fourth_tensor_regular
