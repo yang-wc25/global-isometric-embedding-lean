@@ -1,0 +1,69 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-2-1796813136577",
+  "timestamp_utc": "2026-12-09T10:48:22Z",
+  "commit_sha": "f32dd8cf8653704a8b801ab89fb92ec1ce67700a",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.InstalledGroupOpening",
+    "CriticalEmbedding.SignedPencils.P04.CompactNativeJetSampling"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P03.installedOpeningRight_independent",
+    "CriticalEmbedding.SignedPencils.P03.installedGroup_signed_opening_frames",
+    "CriticalEmbedding.SignedPencils.P03.installedGroup_opened_phase_of_rank_and_readings",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube",
+    "CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.exists_closedBall_radial_mixedStressRangeSection_bound",
+    "CriticalEmbedding.SignedPencils.P04.compact_smooth_native_full_jet_gaussian_sampling_with_radial_section_bound",
+    "CriticalEmbedding.SignedPencils.P04.compact_native_full_jet_gaussian_sampling"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/InstalledGroupOpening.lean": {
+      "bytes": 7760,
+      "git_blob_sha": "aad8429f6f2568a46ba48132f7c1037ed55e3392"
+    },
+    "CriticalEmbedding/SignedPencils/P04/CompactNativeJetSampling.lean": {
+      "bytes": 44288,
+      "git_blob_sha": "65e9aa6e0e98a11995c72ccabd95d09d1048834b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.InstalledGroupOpening CriticalEmbedding.SignedPencils.P04.CompactNativeJetSampling",
+      "exit_code": 1,
+      "duration_sec": 133.14,
+      "output_bytes": 649410
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 103312,
+      "git_blob_sha": "040cf75ba85374b17a21428de654357e70a825e4"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 198.47
+}
