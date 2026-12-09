@@ -1,6 +1,8 @@
 import CriticalEmbedding.Endpoint.FeedbackSourceEndpoint
 import CriticalEmbedding.Endpoint.PulseWaveformSource
+import CriticalEmbedding.Endpoint.UniformWaveform
 import CriticalEmbedding.Convergence.PhysicalFeedbackReferenceJets
+import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
 
 /-!
 # The extra feedback derivative on the same installed map
@@ -43,6 +45,74 @@ local notation "MetricData" => Reference.Draft.Metric n M
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 set_option synthInstance.maxHeartbeats 120000
+
+/-- Read the divided raw Hessian of the final reference on its original
+native chart. Its order `k` is position order `k+2` of that same map. -/
+theorem TerminalReferenceSlopeJets.divided_rawHessian {A : BufferedScalarAtlas ι n M}
+    {c : ι → X} {s : Scale} {F : M → V} {μ price : ℝ} {J : ℕ}
+    (paid : TerminalReferenceSlopeJets A c s F μ J price) (hμ : 0 < μ) (smooth : ContMDiff IM IV ∞ F)
+    (j : ι) (z : X) (hz : z ∈ A.observationSet c s j) (k : ℕ) (order : k+1 ≤ J) :
+    ‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s F j)) z‖ ≤ price := by
+  let G := nativeReferenceMap A c s F j
+  have sg : ContDiffAt ℝ ∞ G z := nativeReferenceMap_smooth A c s F smooth j z hz
+  have sh : ContDiffAt ℝ ∞ (ShapeResponse.rawHessian G) z :=
+    (sg.fderiv_right (m:=∞) (by simp)).fderiv_right (by simp)
+  have bound := paid j z hz (k+1) (by omega) order
+  change ‖iteratedFDeriv ℝ k (μ⁻¹ • ShapeResponse.rawHessian G) z‖ ≤ price
+  rw [iteratedFDeriv_const_smul_apply (sh.of_le (by simp)),norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr hμ.le)]
+  change μ⁻¹ * ‖iteratedFDeriv ℝ k (fderiv ℝ (fderiv ℝ G)) z‖ ≤ price
+  rw [norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
+  calc
+    _ ≤ μ⁻¹*(μ*price) := mul_le_mul_of_nonneg_left bound (inv_nonneg.mpr hμ.le)
+    _ = price := by rw [← mul_assoc,inv_mul_cancel₀ hμ.ne',one_mul]
+
+/-- The performed path and its terminal slope table give the whole Hessian
+jet on the original observation, with the same early waveform price. -/
+theorem PerformedWaveformSource.divided_rawHessian_jet {A : BufferedScalarAtlas ι n M}
+    {c : ι → X} {s : Scale} {F P : ℕ → M → V} {m J N : ℕ} {μ h price : ℝ}
+    (source : PerformedWaveformSource A F P m J s μ h)
+    (smooth : ContMDiff IM IV ∞ (F m))
+    (paid : TerminalReferenceSlopeJets A c s (F m) μ J price) (nonneg : 0 ≤ price)
+    (order : N+1 ≤ J) (j : ι) (ell : Scale) (unit : (ell : ℝ) ≤ 1) :
+    let O := A.observationSet c s j
+    ForcingJet N ell O O (μ⁻¹ • ShapeResponse.rawHessian (nativeReferenceMap A c s (F m) j)) price := by
+  intro O
+  let G := nativeReferenceMap A c s (F m) j
+  have sh : ContDiffOn ℝ ∞ (μ⁻¹ • ShapeResponse.rawHessian G) O := by
+    intro z hz
+    have sg : ContDiffAt ℝ ∞ G z := nativeReferenceMap_smooth A c s (F m) smooth j z hz
+    have raw : ContDiffAt ℝ ∞ (ShapeResponse.rawHessian G) z :=
+      (sg.fderiv_right (m:=∞) (by simp)).fderiv_right (by simp)
+    exact (raw.const_smul μ⁻¹).contDiffWithinAt
+  refine ⟨sh,sh.of_le (by simp),nonneg,?_⟩
+  intro k hk z hz
+  exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ ell.property.le unit)).trans
+    (paid.divided_rawHessian source.amplitude_pos smooth j z hz k (by omega))
+
+/-- The change of the full tangent map between two receivers costs their
+separation times the terminal price, after division by the actual slope. -/
+theorem TerminalReferenceSlopeJets.divided_tangent_sub_le {A : BufferedScalarAtlas ι n M}
+    {c : ι → X} {s : Scale} {F : M → V} {μ price : ℝ} {J : ℕ}
+    (paid : TerminalReferenceSlopeJets A c s F μ J price) (hμ : 0 < μ) (smooth : ContMDiff IM IV ∞ F)
+    (order : 1 ≤ J) (j : ι) (x y : X) (inside : segment ℝ x y ⊆ A.observationSet c s j) :
+    let G := nativeReferenceMap A c s F j
+    ‖μ⁻¹ • (fderiv ℝ G y - fderiv ℝ G x)‖ ≤ price*‖y-x‖ := by
+  intro G
+  have diff (z : X) (hz : z ∈ segment ℝ x y) : DifferentiableAt ℝ (fderiv ℝ G) z := by
+    have sg : ContDiffAt ℝ ∞ G z := nativeReferenceMap_smooth A c s F smooth j z (inside hz)
+    exact (sg.fderiv_right (m:=∞) (by simp)).differentiableAt (by simp)
+  have bound (z : X) (hz : z ∈ segment ℝ x y) :
+      ‖fderiv ℝ (fun w ↦ μ⁻¹ • fderiv ℝ G w) z‖ ≤ price := by
+    rw [fderiv_fun_const_smul (diff z hz)]
+    simpa only [norm_iteratedFDeriv_zero,ShapeResponse.rawHessian,Pi.smul_apply] using
+      paid.divided_rawHessian hμ smooth j z (inside hz) 0 order
+  rw [smul_sub]
+  exact (convex_segment x y).norm_image_sub_le_of_norm_fderiv_le
+    (fun z hz ↦ (diff z hz).const_smul μ⁻¹) bound (left_mem_segment ℝ x y) (right_mem_segment ℝ x y)
+
+#print axioms TerminalReferenceSlopeJets.divided_rawHessian
+#print axioms PerformedWaveformSource.divided_rawHessian_jet
+#print axioms TerminalReferenceSlopeJets.divided_tangent_sub_le
 
 /-- The same positive position table pays the first array and the
 additional Hessian derivative. No comparison between different

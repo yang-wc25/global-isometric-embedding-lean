@@ -3,6 +3,7 @@ import CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 import CriticalEmbedding.Endpoint.PhysicalPrimaryMetricSum
 import CriticalEmbedding.Endpoint.ReconstructedGaussianPlacement
 import CriticalEmbedding.Endpoint.NativePrimaryMaterialFamily
+import CriticalEmbedding.Endpoint.UniformWaveform
 import CriticalEmbedding.Installation.NativeTangentialLeakageJets
 import CriticalEmbedding.Installation.PulseStageMetricBudget
 import GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric
@@ -1751,6 +1752,214 @@ theorem exists_terminal_divided_native_second_form_jets (J : ℕ) (a M : ℝ)
     op opΩ (fun _ h => points _ h) (reg.of_le (by simp)) shift same (smooth.of_le (by simp)) model) tensor
 
 end TerminalNormalTensor
+
+section TerminalSlopeTaylor
+
+open Installation.NativeAccelerationJets Installation.DonorGramJets
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M]
+  {ι : Type*} [Fintype ι]
+
+/-- The installed reference receipt controls the difference of its actual
+differential at two points of one observed segment. Its positive jets use
+the same terminal slope as the zeroth-order difference. -/
+theorem terminal_slope_reference_difference_jets (A : BufferedScalarAtlas ι n M)
+    (center : ι → X) (s : Pos) (F : M → Y) (i : ι) (μ price : ℝ) (hp : 0 ≤ μ*price)
+    (Q : ℕ) (paid : TerminalReferenceSlopeJets A center s F μ (Q+1) price)
+    (z x : X) {O : Set X} (op : IsOpen O)
+    (smooth : ContDiffOn ℝ ∞ (nativeReferenceMap A center s F i) O)
+    (inside : segment ℝ z x ⊆ O) (seen : segment ℝ z x ⊆ A.observationSet center s i) :
+    let G := nativeReferenceMap A center s F i
+    JetBudget (Q+1) nativeScale O (segment ℝ z x)
+      (fun y => fderiv ℝ G x-fderiv ℝ G y) ((μ*price)*max 1 ‖x-z‖) := by
+  intro G
+  let D := fderiv ℝ G
+  have reg : ContDiffOn ℝ ∞ D O := smooth.fderiv_of_isOpen op (by simp)
+  have ball : segment ℝ z x ⊆ Metric.closedBall x ‖x-z‖ := by
+    apply (convex_closedBall x _).segment_subset
+    · rw [Metric.mem_closedBall,dist_eq_norm,norm_sub_rev]
+    · simp
+  have normD (y) (hy : y ∈ segment ℝ z x) : ‖fderiv ℝ D y‖ ≤ μ*price := by
+    calc
+      _ = ‖iteratedFDeriv ℝ 1 D y‖ := (norm_iteratedFDeriv_one D).symm
+      _ = ‖iteratedFDeriv ℝ (1+1) G y‖ := norm_iteratedFDeriv_fderiv
+      _ ≤ μ*price := paid i y (seen hy) 1 le_rfl (by omega)
+  have scale : 0 ≤ max (1:ℝ) ‖x-z‖ := zero_le_one.trans (le_max_left _ _)
+  refine ⟨(contDiffOn_const.sub reg).of_le (by simp),mul_nonneg hp scale,?_⟩
+  intro j hj y hy
+  simp only [nativeScale,one_pow,one_mul]
+  cases j with
+  | zero =>
+    rw [norm_iteratedFDeriv_zero]
+    have bound := (convex_segment z x).norm_image_sub_le_of_norm_fderiv_le
+      (fun w hw => (reg.contDiffAt (op.mem_nhds (inside hw))).differentiableAt (by simp))
+      normD hy (right_mem_segment ℝ z x)
+    apply bound.trans
+    apply mul_le_mul_of_nonneg_left _ hp
+    have hball := ball hy
+    rw [Metric.mem_closedBall,dist_eq_norm,norm_sub_rev y x] at hball
+    exact hball.trans (le_max_right _ _)
+  | succ j =>
+    have h := (reg.contDiffAt (op.mem_nhds (inside hy))).of_le (by simp : ((j+1:ℕ):ℕ∞ω) ≤ ∞)
+    rw [iteratedFDeriv_sub_apply contDiffAt_const h,iteratedFDeriv_const_of_ne (by omega : j+1≠0),
+      Pi.zero_apply,zero_sub,norm_neg,norm_iteratedFDeriv_fderiv]
+    exact (paid i y (seen hy) (j+1) (by omega) hj).trans
+      (le_mul_of_one_le_right hp (le_max_left _ _))
+
+/-- At the receiving point, lowering the frozen normal Taylor remainder
+by the actual differential leaves the terminal slope in every spatial
+derivative of that frozen read. The coefficient and its normal projection
+are the original ones along the entire center-to-observer segment. -/
+theorem terminal_slope_normal_taylor_read (A : BufferedScalarAtlas ι n M)
+    (center : ι → X) (s : Pos) (F : M → Y) (i : ι) (μ price : ℝ) (hp : 0 ≤ μ*price)
+    (Q : ℕ) (paid : TerminalReferenceSlopeJets A center s F μ (Q+1) price)
+    (z V : X) (d : ℝ) (hd : 0 ≤ d) (f : X → Y) {O : Set X} (op : IsOpen O)
+    (smooth : ContDiffOn ℝ ∞ (nativeReferenceMap A center s F i) O) (sf : ContDiffOn ℝ ∞ f O)
+    (imm : ∀ y ∈ O, Injective (fderiv ℝ (nativeReferenceMap A center s F i) y))
+    (W : ℝ) :
+    let G := nativeReferenceMap A center s F i
+    let ν := primaryNormal G f
+    let x := z+d • V
+    let seg := segment ℝ z x
+    seg ⊆ O → seg ⊆ A.observationSet center s i →
+    WeightedJetBound (Q+1) nativeScale seg ν W →
+    ∀ j ≤ Q, d^j*‖iteratedFDeriv ℝ j
+      (fun v => (fderiv ℝ G x).adjoint (ν (z+v)-frechetTaylor ν Q z v)) (d • V)‖ ≤
+      (2^(Q+1)*((μ*price)*max 1 ‖x-z‖)*W)*d^(Q+1)*‖V‖^(Q-j+1)/((Q-j).factorial:ℝ) := by
+  intro G ν x seg inside seen norms j hj
+  let D := fderiv ℝ G
+  let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
+  let L := adj.toContinuousLinearEquiv.toContinuousLinearMap
+  have Lnorm : ‖L‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    (fun T => by change ‖adj T‖ ≤ 1*‖T‖; rw [adj.norm_map,one_mul])
+  have dg : ContDiffOn ℝ ∞ D O := smooth.fderiv_of_isOpen op (by simp)
+  have right := (freeGramRightInverse_contMDiffOn D dg.contMDiffOn imm).contDiffOn
+  have normalReg : ContDiffOn ℝ ∞ ν O :=
+    sf.sub (right.clm_apply ((adj.contDiff.comp_contDiffOn dg).clm_apply sf))
+  have diff := terminal_slope_reference_difference_jets A center s F i μ price hp Q paid z x op smooth inside seen
+  let test := fun y => (D x).adjoint (ν y)
+  have eqn : EqOn test (fun y => L (D x-D y) (ν y)) O := by
+    intro y hy
+    have orth := primaryNormal_orthogonal G f y (imm y hy)
+    rw [ContinuousLinearMap.orthogonal_range] at orth
+    have zero : (D y).adjoint (ν y) = 0 := orth
+    change (D x).adjoint (ν y) = adj (D x-D y) (ν y)
+    rw [map_sub,ContinuousLinearMap.sub_apply]
+    change (D x).adjoint (ν y) = (D x).adjoint (ν y)-(D y).adjoint (ν y)
+    rw [zero,sub_zero]
+  have tReg : ContDiffOn ℝ ∞ test O := (D x).adjoint.contDiff.comp_contDiffOn normalReg
+  have budget := JetBudget.bilinear op inside L Lnorm diff
+    (show JetBudget (Q+1) nativeScale O seg ν W from ⟨normalReg.of_le (by simp),norms⟩)
+  have track (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : z+t • (d • V) ∈ seg := by
+    refine ⟨1-t,t,sub_nonneg.mpr ht.2,ht.1,sub_add_cancel 1 t,?_⟩
+    change (1-t) • z+t • (z+d • V) = _
+    rw [sub_smul,one_smul,smul_add]
+    abel
+  have cost := primaryTaylor_scaled_coefficient op tReg Q j hj z V d
+    (2^(Q+1)*((μ*price)*max 1 ‖x-z‖)*W) hd (fun t ht => inside (track t ht)) (by
+      intro t ht
+      rw [((eqn.eventuallyEq_of_mem (op.mem_nhds (inside (track t ht)))).iteratedFDeriv ℝ (Q+1)).eq_of_nhds]
+      simpa only [nativeScale,one_pow,one_mul] using budget.2.2 (Q+1) le_rfl _ (track t ht))
+  have zIn : z ∈ O := inside (left_mem_segment ℝ z x)
+  have term (v : X) := primaryTaylor_map (D x).adjoint ν Q z v
+    (normalReg.contDiffAt (op.mem_nhds zIn))
+  have same : (fun v => (D x).adjoint (ν (z+v)-frechetTaylor ν Q z v)) =
+      (fun v => test (z+v)-frechetTaylor test Q z v) := by
+    funext v
+    rw [map_sub,term v] <;> rfl
+  rw [show (fun v => (fderiv ℝ G x).adjoint (ν (z+v)-frechetTaylor ν Q z v)) = _ from same]
+  exact cost
+
+/-- The lowering differential now moves with the observer. The correction
+to the fixed-observer read is a product of the same paid differential
+difference and the original normal Taylor remainder. -/
+theorem terminal_slope_moving_normal_taylor_jets (A : BufferedScalarAtlas ι n M)
+    (center : ι → X) (s : Pos) (F : M → Y) (i : ι) (μ price : ℝ) (hp : 0 ≤ μ*price)
+    (Q : ℕ) (paid : TerminalReferenceSlopeJets A center s F μ (Q+1) price)
+    (z V : X) (d : Pos) (hd : (d:ℝ) ≤ 1) (f : X → Y) {O : Set X} (op : IsOpen O)
+    (smooth : ContDiffOn ℝ ∞ (nativeReferenceMap A center s F i) O) (sf : ContDiffOn ℝ ∞ f O)
+    (imm : ∀ y ∈ O, Injective (fderiv ℝ (nativeReferenceMap A center s F i) y)) (W : ℝ) :
+    let G := nativeReferenceMap A center s F i
+    let ν := primaryNormal G f
+    let x := z+(d:ℝ) • V
+    let seg := segment ℝ z x
+    let U := (fun w : X => z+w) ⁻¹' O
+    let C := (μ*price)*max 1 ‖x-z‖
+    let R := (d:ℝ)^(Q+1)*(max 1 ‖V‖)^(Q+1)
+    seg ⊆ O → seg ⊆ A.observationSet center s i →
+    WeightedJetBound (Q+1) nativeScale seg ν W →
+    ForcingJet Q d U {(d:ℝ) • V}
+      (fun w => (fderiv ℝ G (z+w)).adjoint (ν (z+w)-frechetTaylor ν Q z w))
+      ((2^(Q+1)*C*W)*R + 2^Q*C*(W*R)) := by
+  intro G ν x seg U C R inside seen norms
+  let D := fderiv ℝ G
+  let adj : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
+  let L := adj.toContinuousLinearEquiv.toContinuousLinearMap
+  let err := fun w : X => ν (z+w)-frechetTaylor ν Q z w
+  let diff := fun w : X => D x-D (z+w)
+  have W₀ := norms.1
+  have C₀ : 0 ≤ C := mul_nonneg hp (le_trans zero_le_one (le_max_left _ _))
+  have R₀ : 0 ≤ R := by dsimp [R]; positivity
+  have dg : ContDiffOn ℝ ∞ D O := smooth.fderiv_of_isOpen op (by simp)
+  have right := (freeGramRightInverse_contMDiffOn D dg.contMDiffOn imm).contDiffOn
+  have normalReg : ContDiffOn ℝ ∞ ν O :=
+    sf.sub (right.clm_apply ((adj.contDiff.comp_contDiffOn dg).clm_apply sf))
+  have translate : ContDiff ℝ ∞ (fun w : X => z+w) := contDiff_const.add contDiff_id
+  have mapped : MapsTo (fun w : X => z+w) U O := fun _ h => h
+  have openU : IsOpen U := op.preimage translate.continuous
+  have singleton : ({(d:ℝ) • V} : Set X) ⊆ U := singleton_subset_iff.mpr
+    (show x ∈ O from inside (right_mem_segment ℝ z x))
+  have poly : ContDiff ℝ ∞ (frechetTaylor ν Q z) := by
+    unfold frechetTaylor
+    apply ContDiff.sum
+    intro k _
+    exact ((iteratedFDeriv ℝ k ν z).contDiff.comp (contDiff_pi.mpr (fun _ => contDiff_id))).const_smul _
+  have eReg : ContDiffOn ℝ ∞ err U := (normalReg.comp translate.contDiffOn mapped).sub poly.contDiffOn
+  have track (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : z+t • ((d:ℝ) • V) ∈ seg := by
+    refine ⟨1-t,t,sub_nonneg.mpr ht.2,ht.1,sub_add_cancel 1 t,?_⟩
+    change (1-t) • z+t • (z+(d:ℝ) • V) = _
+    rw [sub_smul,one_smul,smul_add]
+    abel
+  have relax (B : ℝ) (hB : 0 ≤ B) (k : ℕ) (hk : k ≤ Q) :
+      B*(d:ℝ)^(Q+1)*‖V‖^(Q-k+1)/((Q-k).factorial:ℝ) ≤ B*R := by
+    apply (div_le_self (by positivity) (by exact_mod_cast Nat.factorial_pos (Q-k))).trans
+    change B*(d:ℝ)^(Q+1)*‖V‖^(Q-k+1) ≤ B*((d:ℝ)^(Q+1)*(max 1 ‖V‖)^(Q+1))
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_left
+      ((pow_le_pow_left₀ (norm_nonneg _) (le_max_right 1 _) _).trans
+        (pow_le_pow_right₀ (le_max_left 1 ‖V‖) (by omega))) (by positivity)
+  have er := primaryTaylor_point Q d U ((d:ℝ) • V) err (W*R) eReg (mul_nonneg W₀ R₀) (by
+    intro k hk
+    have bound := primaryTaylor_scaled_coefficient op normalReg Q k hk z V (d:ℝ) W d.property.le
+      (fun t ht => inside (track t ht)) (fun t ht => by
+        simpa only [nativeScale,one_pow,one_mul] using norms.2 (Q+1) le_rfl _ (track t ht))
+    exact bound.trans (relax W W₀ k hk))
+  have anchor := primaryTaylor_point Q d U ((d:ℝ) • V) (fun w => (D x).adjoint (err w))
+    ((2^(Q+1)*C*W)*R) ((D x).adjoint.contDiff.comp_contDiffOn eReg) (by positivity) (by
+      intro k hk
+      have bound := terminal_slope_normal_taylor_read A center s F i μ price hp Q paid z V (d:ℝ)
+        d.property.le f op smooth sf imm W inside seen norms k hk
+      exact bound.trans (relax _ (by positivity) k hk))
+  have diffReg : ContDiffOn ℝ ∞ diff U := contDiffOn_const.sub (dg.comp translate.contDiffOn mapped)
+  have delta := terminal_slope_reference_difference_jets A center s F i μ price hp Q paid z x op smooth inside seen
+  have variation := primaryTaylor_point Q d U ((d:ℝ) • V) diff C diffReg C₀ (by
+    intro k hk
+    have shift : diff = fun w => (fun t => D x-D t) (z+w) := rfl
+    rw [shift,iteratedFDeriv_comp_add_left k z]
+    apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ d.property.le hd)).trans
+    simpa only [nativeScale,one_pow,one_mul] using
+      delta.2.2 k (by omega) x (right_mem_segment ℝ z x))
+  have Lnorm : ‖L‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    (fun T => by change ‖adj T‖ ≤ 1*‖T‖; rw [adj.norm_map,one_mul])
+  have product := ForcingJet.bilinear openU singleton L Lnorm variation er
+  apply ForcingJet.congr openU singleton (ForcingJet.sub openU singleton anchor product)
+  intro w _
+  change (D (z+w)).adjoint (err w) = (D x).adjoint (err w)-adj (D x-D (z+w)) (err w)
+  rw [map_sub,ContinuousLinearMap.sub_apply]
+  change (D (z+w)).adjoint (err w) = (D x).adjoint (err w)-((D x).adjoint (err w)-(D (z+w)).adjoint (err w))
+  abel
+
+end TerminalSlopeTaylor
 
 private theorem primary_undo_rotation (θ a b p q g h : ℝ)
     (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =

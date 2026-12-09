@@ -1,4 +1,4 @@
-import CriticalEmbedding.Endpoint.AbsoluteEndpointThreshold
+import CriticalEmbedding.Endpoint.ComplexOrdinaryDimension
 import CriticalEmbedding.Coefficients.NamedBasicRestriction
 import CriticalEmbedding.Coefficients.FundedRestrictedRelations
 import CriticalEmbedding.Coefficients.AffineFundedStallElection
@@ -849,11 +849,11 @@ theorem installedMaterial_signedGroups {Sign Site Meas Color G : Type*} [Countab
     (sign : MaterialRankInertia I (affineGlobalField A f₀ (coords t)) joint basic color sold signNames active siteNames)
     (x : M) (d : D) (z : Sign) (ref : M → EuclideanSpace ℝ (Fin (2*n-1)))
     (href : Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin (2*n-1))) ref x))
-    (j : S ≃ₗ[ℝ] SymmetricSquare (TangentSpace I x)) (C : S →L[ℝ] F)
-    (b : Basis (Fin n) ℝ (StrongDual ℝ (TangentSpace I x)))
+    (j : S ≃ₗ[ℝ] SymmetricSquare E) (C : S →L[ℝ] F)
+    (b : Basis (Fin n) ℝ (StrongDual ℝ E))
     (B : PencilStressCoordinates n →ₗ[ℝ] (Fin (verticalSlotCount n) → ℝ))
     (R : PencilStressCoordinates n →ₗ[ℝ] (normalSpace (I := I) ref x))
-    (a : InstalledPencilRows j C b B R) (hC : Function.Surjective C) (w : C.ker) (hw : w ≠ 0)
+    (a : InstalledPencilRows (X := E) j C b B R) (hC : Function.Surjective C) (w : C.ker) (hw : w ≠ 0)
     (L : MeasuringLayout Meas Color N) (η : Meas → M → ℝ) (Φ : M → N → ℝ) (ε : ℝ)
     (solve : ∀ y, couplingOperator (L.operator η) (ε,y) (Φ y) = fun i => affineGlobalField A f₀ (coords t) i y)
     (live : ∀ i, L.slot (names d i) = none)
@@ -878,7 +878,7 @@ theorem installedMaterial_signedGroups {Sign Site Meas Color G : Type*} [Countab
     (omitted : Finset (Fin ((n-1).choose 2))) (drop : omitted.card ≤ 35*(Nat.sqrt n+1))
     (chart : A.centers) (atx : x ∈ (extChartAt I (chart : M)).source)
     (graph : SparseStarMenu n v 6000000000 (extendedDegree (oldDegree n)))
-    (entries : a.heldTensorEntries) (β : G → StrongDual ℝ (TangentSpace I x)) (mask : G → ℝ) :
+    (entries : a.heldTensorEntries) (β : G → StrongDual ℝ E) (mask : G → ℝ) :
     let y := extChartAt I (chart : M) x
     let α := affineRestrictedElementaryReadings A f₀ b₀ inputs (Equiv.refl (Fin n)).toEmbedding (chart : M) (coords t,y)
     let slot := ordinarySlot pos
