@@ -86,7 +86,7 @@ theorem integerMode_placed_germ (e : OpenPartialHomeomorph M X) {Ω : Set X}
 times the tensor entry of the smoothed pair formed with the physical
 multiplier `s*μ`. The units for the position and tensor are tracked
 simultaneously in this identity. -/
-theorem integerMode_native_forcing_units {ι : Type*} [Fintype ι] (A : BufferedScalarAtlas ι n M)
+theorem integerMode_native_forcing_units {«ι» : Type*} [Fintype «ι»] (A : BufferedScalarAtlas «ι» n M)
     (g : Reference.Draft.Metric n M) (F W : M → Y) (s : {r : ℝ // 0 < r})
     {μ : ℝ} (hμ : μ ≠ 0) (h width : ℝ) (m : ℕ) (e : OpenPartialHomeomorph M X) (z : X) :
     let σ := (s : ℝ) * μ
@@ -148,7 +148,7 @@ attribute [local instance 2300] integerModeBilinearSeminorm
 jets pay both sampled prices of the compactly placed pair. The comparison
 map in the induced metric is exactly the one differentiated in the Gram term. -/
 theorem exists_priced_placed_integer_mode_of_physical_rows
-    {ι : Type*} {J : Type*} {S : Type*} {F : Type*} {n k : ℕ} {Nₘ : Type*}
+    {«ι» : Type*} {J : Type*} {S : Type*} {F : Type*} {n k : ℕ} {Nₘ : Type*}
     [TopologicalSpace Nₘ] [T2Space Nₘ] [ChartedSpace (Eu n) Nₘ]
     [IsManifold 𝓘(ℝ, Eu n) ∞ Nₘ]
     [Fintype J] [DecidableEq J]
@@ -187,7 +187,7 @@ theorem exists_priced_placed_integer_mode_of_physical_rows
       GlobalEmbedding.Paper.incrementsFastMultiplierConstant N (4 * max P₀ P₁)
     ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
     ∀ (Ω Z : Set (Eu n)), IsOpen Ω → Z ⊆ Ω →
-    ∀ (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w : ℝ),
+    ∀ (m : «ι» →₀ ℤ) (φ : «ι» → Eu n → ℝ) (wavelength : «ι» → ℝ) (w : ℝ),
     0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
     (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
     (∀ x ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) x‖ ≤ P₀) →
@@ -259,7 +259,7 @@ theorem exists_priced_placed_integer_mode_of_physical_rows
       ((TR y q : ℝ) : ℂ) + Complex.I * ((TI y q : ℝ) : ℂ)
     let transport := fun u v y ↦
       let D := fderiv ℝ G y
-      let Γ := (D.adjoint.comp D).inverse (D.adjoint (fderiv ℝ (fderiv ℝ G) y u v))
+      let Γ := («D».adjoint.comp «D»).inverse («D».adjoint (fderiv ℝ (fderiv ℝ G) y u v))
       let L := fun C : Eu n → Eu n ↦
         inner ℝ (fderiv ℝ C y u) v + inner ℝ (fderiv ℝ C y v) u - 2 * inner ℝ Γ (C y)
       ((L CR : ℝ) : ℂ) + Complex.I * ((L CI : ℝ) : ℂ)
@@ -267,9 +267,9 @@ theorem exists_priced_placed_integer_mode_of_physical_rows
       (Cfast*Epacket/(w*Δ)) (Cmod*w*Ct/(ell*Δ)) a principal transport UR UI) := by
   classical
   obtain ⟨Kshape, hshapePrice, book⟩ := mixed_integer_carrier_physical_packet_weighted_position_velocity
-    (ι := ι) (J := J) (F := F) (k := k) (p := criticalDim n) j
+    («ι» := «ι») (J := J) (F := F) (k := k) (p := criticalDim n) j
   obtain ⟨Kerror, herrorPrice, errorBook⟩ := mixed_integer_carrier_physical_packet_weighted_transport_at_width
-    (ι := ι) (J := J) (F := F) (k := k) (p := criticalDim n) j
+    («ι» := «ι») (J := J) (F := F) (k := k) (p := criticalDim n) j
   refine ⟨Kshape, Kerror, hshapePrice, herrorPrice, ?_⟩
   intro β u g P₀ P₁ R₀ V R_B T₀ F₀ E₀ cG G₀ hp₀ hp₁ hr₀ hV hb₀ ht₀ hf₀ he₀ hcG hg₀ N Kj K₀ M Merr W U
   obtain ⟨Cadj, hCadj, box, price⟩ :=
@@ -364,7 +364,7 @@ theorem exists_priced_placed_integer_mode_of_physical_rows
 
 /-- The placed packet also accepts a precomputed table of smooth normalized rows. -/
 theorem exists_priced_placed_integer_mode
-    {ι : Type*} {J : Type*} {S : Type*} {F : Type*} {n k : ℕ} {Nₘ : Type*}
+    {«ι» : Type*} {J : Type*} {S : Type*} {F : Type*} {n k : ℕ} {Nₘ : Type*}
     [TopologicalSpace Nₘ] [T2Space Nₘ] [ChartedSpace (Eu n) Nₘ]
     [IsManifold 𝓘(ℝ, Eu n) ∞ Nₘ]
     [Fintype J] [DecidableEq J]
@@ -403,7 +403,7 @@ theorem exists_priced_placed_integer_mode
       GlobalEmbedding.Paper.incrementsFastMultiplierConstant N (4 * max P₀ P₁)
     ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
     ∀ (Ω Z : Set (Eu n)), IsOpen Ω → Z ⊆ Ω →
-    ∀ (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w : ℝ),
+    ∀ (m : «ι» →₀ ℤ) (φ : «ι» → Eu n → ℝ) (wavelength : «ι» → ℝ) (w : ℝ),
     0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
     (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
     (∀ x ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) x‖ ≤ P₀) →
@@ -476,14 +476,14 @@ theorem exists_priced_placed_integer_mode
       ((TR y q : ℝ) : ℂ) + Complex.I * ((TI y q : ℝ) : ℂ)
     let transport := fun u v y ↦
       let D := fderiv ℝ G y
-      let Γ := (D.adjoint.comp D).inverse (D.adjoint (fderiv ℝ (fderiv ℝ G) y u v))
+      let Γ := («D».adjoint.comp «D»).inverse («D».adjoint (fderiv ℝ (fderiv ℝ G) y u v))
       let L := fun C : Eu n → Eu n ↦
         inner ℝ (fderiv ℝ C y u) v + inner ℝ (fderiv ℝ C y v) u - 2 * inner ℝ Γ (C y)
       ((L CR : ℝ) : ℂ) + Complex.I * ((L CI : ℝ) : ℂ)
     Nonempty (PlacedIntegerMode Fstar e Ω Z K μ w g (Cfast*Epacket/Δ)
       (Cfast*Epacket/(w*Δ)) (Cmod*w*Ct/(ell*Δ)) a principal transport UR UI) := by
   obtain ⟨Kshape, Kerror, hshape, herror, book⟩ :=
-    exists_priced_placed_integer_mode_of_physical_rows (ι := ι) (J := J) (F := F) (Nₘ := Nₘ) (k := k) j
+    exists_priced_placed_integer_mode_of_physical_rows («ι» := «ι») (J := J) (F := F) (Nₘ := Nₘ) (k := k) j
   refine ⟨Kshape, Kerror, hshape, herror, ?_⟩
   intro β u g P₀ P₁ R₀ V R_B T₀ F₀ E₀ cG G₀ hp₀ hp₁ hr₀ hV hb₀ ht₀ hf₀ he₀ hcG hg₀ N Kj K₀ M Merr W U
   obtain ⟨Cadj, Dadj, hCadj, hDadj, box, place⟩ :=
@@ -595,8 +595,8 @@ theorem integerMode_metric_path_congr (G : M → Y) (e : OpenPartialHomeomorph M
 /-- Data from the actual physical carrier construction at one active
 observation. The restrict-to-chart equalities compare the prescribed global
 mode with both members of that construction on an open manifold patch. -/
-structure IntegerModeObservation {ι : Type*} {N : ℕ} (D : QuarticComponentData n ι N)
-    (b : ι) (j : Fin N) (e : OpenPartialHomeomorph M X) (z : X) (G : M → Y)
+structure IntegerModeObservation {«ι» : Type*} {N : ℕ} («D» : QuarticComponentData n «ι» N)
+    (b : «ι») (j : Fin N) (e : OpenPartialHomeomorph M X) (z : X) (G : M → Y)
     (σ δ : ℝ) (m : ℕ) (V : QuarticModeField n M) where
   domain : Set X
   samples : Set X
@@ -612,26 +612,26 @@ structure IntegerModeObservation {ι : Type*} {N : ℕ} (D : QuarticComponentDat
   realPosition : X → Y
   imagPosition : X → Y
   transport : X → X → X → ℂ
-  charged : PlacedIntegerMode G e domain samples support σ (D.wavelength j) grade value velocity errorFee
-    (D.carrier b j) (D.principal b j) transport realPosition imagPosition
+  charged : PlacedIntegerMode G e domain samples support σ («D».wavelength j) grade value velocity errorFee
+    («D».carrier b j) («D».principal b j) transport realPosition imagPosition
   patch : Set M
   openPatch : IsOpen patch
   mem : e.symm z ∈ patch
   realEq : EqOn V.realField charged.mode.realField patch
   imagEq : EqOn V.imagField charged.mode.imagField patch
-  valuePaid : integerModeNativePrice (D.wavelength j) δ grade value velocity ≤ D.packetValue b z j
-  errorPaid : ∀ k ≤ m, integerModeWidthCost (D.wavelength j) δ grade * errorFee ≤ D.packetError b z k j
+  valuePaid : integerModeNativePrice («D».wavelength j) δ grade value velocity ≤ «D».packetValue b z j
+  errorPaid : ∀ k ≤ m, integerModeWidthCost («D».wavelength j) δ grade * errorFee ≤ «D».packetError b z k j
 
 /-- Both the scalar demodulation equation and the native position bound
 pass to the chosen global mode. Matching the positions only at the sample
 would not determine either its spatial jets or its metric variation. -/
-theorem IntegerModeObservation.active {ι : Type*} {N : ℕ} {D : QuarticComponentData n ι N}
-    {b : ι} {j : Fin N} {e : OpenPartialHomeomorph M X} {z : X} {G : M → Y}
+theorem IntegerModeObservation.active {«ι» : Type*} {N : ℕ} {«D» : QuarticComponentData n «ι» N}
+    {b : «ι»} {j : Fin N} {e : OpenPartialHomeomorph M X} {z : X} {G : M → Y}
     {σ δ : ℝ} {m : ℕ} {V : QuarticModeField n M}
-    (fit : IntegerModeObservation D b j e z G σ δ m V) (hz : z ∈ e.target) (hδ : 0 ≤ δ) :
-    NativePacketBound e z (m+2) δ V.realField (D.packetValue b z j) ∧
-      ∀ k ≤ m, ∀ u v, Nonempty (QuarticModeGerm V G e u v z k σ δ (D.wavelength j)
-        (D.packetError b z k j * (‖u‖*‖v‖)) (D.carrier b j) (D.principal b j u v)) := by
+    (fit : IntegerModeObservation «D» b j e z G σ δ m V) (hz : z ∈ e.target) (hδ : 0 ≤ δ) :
+    NativePacketBound e z (m+2) δ V.realField («D».packetValue b z j) ∧
+      ∀ k ≤ m, ∀ u v, Nonempty (QuarticModeGerm V G e u v z k σ δ («D».wavelength j)
+        («D».packetError b z k j * (‖u‖*‖v‖)) («D».carrier b j) («D».principal b j u v)) := by
   let O := e.target ∩ (e.symm : X → M) ⁻¹' fit.patch
   have hO : IsOpen O := e.isOpen_inter_preimage_symm fit.openPatch
   have mem : z ∈ O := ⟨hz, fit.mem⟩
@@ -640,7 +640,7 @@ theorem IntegerModeObservation.active {ι : Type*} {N : ℕ} {D : QuarticCompone
       filter_upwards [hO.mem_nhds mem] with y hy
       exact fit.realEq hy.2
   obtain ⟨native, germs⟩ := fit.charged.active fit.openDomain fit.inside fit.sample fit.enough hδ fit.valuePaid
-    (fun k ↦ D.packetError b z k j) fit.errorPaid
+    (fun k ↦ «D».packetError b z k j) fit.errorPaid
   refine ⟨⟨?_, ?_⟩, ?_⟩
   · rw [fit.realEq fit.mem]
     exact native.1
@@ -660,7 +660,7 @@ theorem IntegerModeObservation.active {ι : Type*} {N : ℕ} {D : QuarticCompone
     have here : ∀ᶠ p in 𝓝 (e.symm y), p ∈ fit.patch := fit.openPatch.mem_nhds hy.2.2
     have re : V.realField =ᶠ[𝓝 (e.symm y)] fit.charged.mode.realField := here.mono (fun _ h ↦ fit.realEq h)
     have im : V.imagField =ᶠ[𝓝 (e.symm y)] fit.charged.mode.imagField := here.mono (fun _ h ↦ fit.imagEq h)
-    change (D.carrier b j y)⁻¹ * (Complex.ofReal (deriv (γ V.realField : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ V.imagField : ℝ → ℝ) (0 : ℝ))) = _
+    change («D».carrier b j y)⁻¹ * (Complex.ofReal (deriv (γ V.realField : ℝ → ℝ) (0 : ℝ)) + Complex.I * Complex.ofReal (deriv (γ V.imagField : ℝ → ℝ) (0 : ℝ))) = _
     rw [show deriv (γ V.realField) 0 = _ from integerMode_metric_path_congr G e u v y re,
       show deriv (γ V.imagField) 0 = _ from integerMode_metric_path_congr G e u v y im]
     exact q.demodulated y hy.1
@@ -668,17 +668,17 @@ theorem IntegerModeObservation.active {ι : Type*} {N : ℕ} {D : QuarticCompone
 /-- All observations on a closed carrier body can use different material
 chart representatives of one mode. The exterior contribution and its jets
 are supplied by the closed-support theorem. -/
-theorem modeReady_of_integer_observations {ι : Type*} {N : ℕ} (D : QuarticComponentData n ι N)
-    (chart : ι → OpenPartialHomeomorph M X) (observe : ι → Set X)
+theorem modeReady_of_integer_observations {«ι» : Type*} {N : ℕ} («D» : QuarticComponentData n «ι» N)
+    (chart : «ι» → OpenPartialHomeomorph M X) (observe : «ι» → Set X)
     (target : ∀ b, observe b ⊆ (chart b).target) (G : M → Y) (σ δ : ℝ) (hδ : 0 ≤ δ)
     (m : ℕ) (j : Fin N) (V : QuarticModeField n M) (body : Set M) (closed : IsClosed body)
     (realSupport : tsupport V.realField ⊆ body) (imagSupport : tsupport V.imagField ⊆ body)
-    (outside : ∀ b y, y ∈ (chart b).target → (chart b).symm y ∉ body → D.carrier b j y ≠ 0 ∧
-      ∀ u v, D.principal b j u v y = 0)
-    (nonnegative : ∀ b, ∀ z ∈ observe b, 0 ≤ D.packetValue b z j ∧ ∀ k ≤ m, 0 ≤ D.packetError b z k j)
+    (outside : ∀ b y, y ∈ (chart b).target → (chart b).symm y ∉ body → «D».carrier b j y ≠ 0 ∧
+      ∀ u v, «D».principal b j u v y = 0)
+    (nonnegative : ∀ b, ∀ z ∈ observe b, 0 ≤ «D».packetValue b z j ∧ ∀ k ≤ m, 0 ≤ «D».packetError b z k j)
     (paid : ∀ b, ∀ z ∈ observe b, (chart b).symm z ∈ body →
-      Nonempty (IntegerModeObservation D b j (chart b) z G σ δ m V)) :
-    D.ModeReady chart observe G σ δ m j V := by
+      Nonempty (IntegerModeObservation «D» b j (chart b) z G σ δ m V)) :
+    «D».ModeReady chart observe G σ δ m j V := by
   intro b z hz
   by_cases active : (chart b).symm z ∈ body
   · obtain ⟨fit⟩ := paid b z hz active
@@ -688,40 +688,40 @@ theorem modeReady_of_integer_observations {ι : Type*} {N : ℕ} (D : QuarticCom
   have fees := nonnegative b z hz
   refine ⟨⟨zero.1.trans fees.1, fun k hk ↦ (zero.2 k hk).trans fees.1⟩, ?_⟩
   intro k hk u v
-  exact ⟨QuarticModeGerm.off_body V G (chart b) u v z k σ δ (D.wavelength j) _
+  exact ⟨QuarticModeGerm.off_body V G (chart b) u v z k σ δ («D».wavelength j) _
     (mul_nonneg (fees.2 k hk) (mul_nonneg (norm_nonneg u) (norm_nonneg v)))
-    (D.carrier b j) (D.principal b j u v) body closed realSupport imagSupport (target b hz) active
+    («D».carrier b j) («D».principal b j u v) body closed realSupport imagSupport (target b hz) active
     (fun y hy hbody ↦ ⟨(outside b y hy hbody).1, (outside b y hy hbody).2 u v⟩)⟩
 
 /-- A mean and separately placed integer modes give exactly the single-
 weight component solve. The degree and transport accounts are the sums of
 the fees used for those modes on these observations. The output set can
 retain the actual earlier fields when constructing the next forcing. -/
-theorem quarticComponentSolve_of_integer_modes {ι : Type*} {N : ℕ}
-    (D : QuarticComponentData n ι N) (chart : ι → OpenPartialHomeomorph M X) (observe : ι → Set X)
+theorem quarticComponentSolve_of_integer_modes {«ι» : Type*} {N : ℕ}
+    («D» : QuarticComponentData n «ι» N) (chart : «ι» → OpenPartialHomeomorph M X) (observe : «ι» → Set X)
     (target : ∀ b, observe b ⊆ (chart b).target)
     (i : Fin 4) (H : TensorSection (I := IM) (M := M)) (G : M → Y)
     (m : ℕ) (t σ h δ K L : ℝ) (hδ : 0 ≤ δ) (out : Set (QuarticWeight n M))
     (means : Set (QuarticMeanField n M))
     (modes : QuarticMeanField n M → (j : Fin N) → Set (QuarticModeField n M))
-    (selected : quarticComponentOutputs D.wavelength means modes ⊆ out)
-    (value : ∀ b, ∀ z ∈ observe b, |t|^(i.val+1) * (D.meanValue b z + ∑ j, D.packetValue b z j) ≤
+    (selected : quarticComponentOutputs «D».wavelength means modes ⊆ out)
+    (value : ∀ b, ∀ z ∈ observe b, |t|^(i.val+1) * («D».meanValue b z + ∑ j, «D».packetValue b z j) ≤
       K * (h ^ (((i.val : ℝ)+1)/2-1/40) * δ ^ (-3*(i.val : ℝ)/2)))
-    (error : ∀ b, ∀ z ∈ observe b, ∀ k ≤ m, |t|^(i.val+1) * (D.meanError b z k + ∑ j, D.packetError b z k j) ≤
+    (error : ∀ b, ∀ z ∈ observe b, ∀ k ≤ m, |t|^(i.val+1) * («D».meanError b z k + ∑ j, «D».packetError b z k j) ≤
       L * h ^ (2 + 1/8 : ℝ))
-    (mean : ∃ P ∈ means, D.MeanReady chart observe H G σ δ m P)
-    (integerModes : ∀ P ∈ means, D.MeanReady chart observe H G σ δ m P → ∀ j,
+    (mean : ∃ P ∈ means, «D».MeanReady chart observe H G σ δ m P)
+    (integerModes : ∀ P ∈ means, «D».MeanReady chart observe H G σ δ m P → ∀ j,
       ∃ V ∈ modes P j, ∃ body : Set M, IsClosed body ∧ tsupport V.realField ⊆ body ∧ tsupport V.imagField ⊆ body ∧
         (∀ b y, y ∈ (chart b).target → (chart b).symm y ∉ body →
-          D.carrier b j y ≠ 0 ∧ ∀ u v, D.principal b j u v y = 0) ∧
-        (∀ b, ∀ z ∈ observe b, 0 ≤ D.packetValue b z j ∧ ∀ k ≤ m, 0 ≤ D.packetError b z k j) ∧
+          «D».carrier b j y ≠ 0 ∧ ∀ u v, «D».principal b j u v y = 0) ∧
+        (∀ b, ∀ z ∈ observe b, 0 ≤ «D».packetValue b z j ∧ ∀ k ≤ m, 0 ≤ «D».packetError b z k j) ∧
         ∀ b, ∀ z ∈ observe b, (chart b).symm z ∈ body →
-          Nonempty (IntegerModeObservation D b j (chart b) z G σ δ m V)) :
+          Nonempty (IntegerModeObservation «D» b j (chart b) z G σ δ m V)) :
     QuarticComponentSolve chart observe i H G m t σ h δ K L out := by
-  refine ⟨N, D, means, modes, selected, value, error, mean, ?_⟩
+  refine ⟨N, «D», means, modes, selected, value, error, mean, ?_⟩
   intro P hP hmean j
   obtain ⟨V, hV, body, closed, re, im, inactive, nonneg, active⟩ := integerModes P hP hmean j
-  exact ⟨V, hV, modeReady_of_integer_observations D chart observe target G σ δ hδ m j V body closed
+  exact ⟨V, hV, modeReady_of_integer_observations «D» chart observe target G σ δ hδ m j V body closed
     re im inactive nonneg active⟩
 
 end CriticalEmbedding.Endpoint
