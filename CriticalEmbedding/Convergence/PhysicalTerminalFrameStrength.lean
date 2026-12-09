@@ -709,7 +709,7 @@ private theorem exists_source_geometry_of_smoothed_rows
       TerminalOldOperatorMaterials J w.domain w.observations f basisCost cutoffCost →
       JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
       JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) V →
-      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C^2+KC*(w.eOld+w.t+w.μ)) →
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C ^ 2+KC*(w.eOld+w.t+w.μ)) →
       (∀ (i : ι) (c : ι → X), c i = w.center → ∀ Ω : Set X, IsOpen Ω → Ω ⊆ w.observations →
         Ω ⊆ atlas.observationSet c w.scale i →
         TerminalHistorySmoothedRowObservation atlas g w f α rs i c Ω history.physicalOld) →
@@ -718,7 +718,7 @@ private theorem exists_source_geometry_of_smoothed_rows
     (Reg := Reg) (Id := Id) (Donor := Donor)
     (Copy := Copy) (d := d) (n := n) (k := criticalDim n) J hist basisCost cutoffCost
   let Hf := 2*(hist.firsts : ℝ)
-  let Rold := K₀/C^2+KC*δ+Smodel
+  let Rold := K₀/C ^ 2+KC*δ+Smodel
   obtain ⟨rm,R₀,P,Czero,hrm,hr1,hR₀,hP,hzero,build⟩ := exists_physicalSourceRow_prices_with_values
     (q := q) atlas m N L a Hf F₀ E₀ V Rold ha hF₀ hE₀
   refine ⟨cap,min rm rs,R₀,P,E₀,Czero,hcap,lt_min hrm hrs,(min_le_left ..).trans hr1,hR₀,hP,hE₀,hzero,?_⟩
@@ -991,7 +991,7 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
     (Reg := Reg) (Donor := Donor) (Copy := Copy) (d := criticalDim n) (p := criticalDim n) (q := q)
     J (materialPhase T base) K U hK hU hKU hφ hist
   obtain ⟨KC,hKC,δ,hδ,V,_,rs,hrs,_,actual⟩ := purchase C hC hist
-  let modelPrice := if useFullNormal = true then (2:ℝ)^J*V*roomPrice+(K₀/C^2+KC*δ)
+  let modelPrice := if useFullNormal = true then (2:ℝ)^J*V*roomPrice+(K₀/C ^ 2+KC*δ)
     else roomPrice+packetFee
   obtain ⟨cap,radius,R₀,P,E₀,Czero,hcap,hr,hr1,hR₀,hP,hE₀,hzero,geometry⟩ :=
     exists_source_geometry_of_smoothed_rows (Reg := Reg) (Id := Installation.TerminalMetricBudget.InstalledPacket.Label base)
@@ -1018,7 +1018,7 @@ theorem exists_four_part_terminal_sourceRowGeometry_of_model_floor_and_room_jets
         openV offset installed
       have table := terminal_model_jet_of_full_normal history openV _ same reader full residual
       have reserve : w.eOld+w.t+w.μ ≤ δ := budget.trans (min_le_left ..)
-      have fee : K₀/C^2+KC*(w.eOld+w.t+w.μ) ≤ K₀/C^2+KC*δ :=
+      have fee : K₀/C ^ 2+KC*(w.eOld+w.t+w.μ) ≤ K₀/C ^ 2+KC*δ :=
         add_le_add_left (mul_le_mul_of_nonneg_left reserve hKC.le) _
       simpa only [modelPrice,if_pos use] using table.le (add_le_add_left fee ((2:ℝ)^J*V*roomPrice))
     · rw [if_neg use] at roomJets
