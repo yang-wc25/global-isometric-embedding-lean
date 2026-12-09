@@ -1,5 +1,4 @@
 import CriticalEmbedding.Coefficients.NativeInvoiceEventBounds
-import CriticalEmbedding.Endpoint.NativePacketPrices
 
 /-! Weighted derivative estimates for the signed events of a carried
 terminal packet. Only its actual marked reference slots, master scalars
@@ -99,9 +98,9 @@ theorem carried_invoice_event_jets
         rw [MainPacket.amplitude,receiver_signed_scalar]
         split_ifs <;> ring
       rw [name]
-      by_cases on : h=0 ∧ side=false
-      · simpa only [if_pos on] using (recv j).le (le_max_right R V)
-      · simpa only [if_neg on] using zero.le (le_max_left R V)
+      by_cases receiverActive : h=0 ∧ side=false
+      · simpa only [if_pos receiverActive] using (recv j).le (le_max_right R V)
+      · simpa only [if_neg receiverActive] using zero.le (le_max_left R V)
   | inl pair =>
     change JetBudget J r U K (fun x => if p.eventRow (.inl pair)=0 then 0 else p.quadCoeff pair x) _
     by_cases canceled : p.eventRow (.inl pair)=0
