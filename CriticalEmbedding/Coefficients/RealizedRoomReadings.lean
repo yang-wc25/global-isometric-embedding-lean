@@ -23,7 +23,7 @@ variable {P Y B : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimens
   (good : ∀ p∈H.chart.source,p∈U ↔ (H.chart p).2≠0) (e : OpenPartialHomeomorph P B)
   (W : Set B) (G : Set W) (i : RadiusPair H)
 
-local notation "A" => (neighborhood H i).val
+local notation "A" => Subtype.val (neighborhood H i)
 local notation "V" => realized e W A
 
 variable (src : (neighborhood H i).val⊆e.source) (kept : MapsTo e (neighborhood H i).val W)
