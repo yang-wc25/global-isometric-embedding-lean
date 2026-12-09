@@ -1,6 +1,8 @@
 import CriticalEmbedding.Convergence.PhysicalSpatialLetterGeometry
 import CriticalEmbedding.Convergence.PhysicalSpatialPrimaryBudgets
+import CriticalEmbedding.Convergence.PhysicalPrimaryTransportBridge
 import CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices
+import CriticalEmbedding.Endpoint.CubicPrimaryMean
 
 /-! Reconstruction and the three mixed stages use one spatial law, one
 list of angular marks, and one collared scalar register. Local phase
@@ -200,7 +202,9 @@ structure CollaredSpatialStageSources where
   first : centers Uᴾ Uᴾ 0
   meanFirst : mean Uᴾ Uᴾ 0
   second : ∀ s : stage 0 Uᴾ Uᴾ, receipt s → centers (s.output j β u) Uᴾ 1
-  meanSecond : ∀ s : stage 0 Uᴾ Uᴾ, receipt s → Nonempty (mean (s.output j β u) Uᴾ 1)
+  meanSecond : ∀ s : stage 0 Uᴾ Uᴾ, receipt s → Nonempty (mean (s.output j β u) Uᴾ 1) :=
+    fun s _ ↦ ⟨actualSecondReturn_cubicMeanData j β u site phases₁ waves₁ r m rates₁ raw₁
+      (buf 0) (stageRates 0) (quarticFeedbackBase m d₁ 0) d₁ Uᴾ Uᴾ coverᴾ rfl s⟩
   third : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
     centers (s.output j β u) (t.output j β u) 2
   meanThird : ∀ (s : stage 0 Uᴾ Uᴾ) (t : stage 1 (s.output j β u) Uᴾ), receipt s → receipt t →
@@ -370,6 +374,54 @@ structure SpatialPrimaryReconstruction (S₀ : ℕ) (buffer : Pos) (E₀ : ℝ�
     site.δ^k*‖iteratedFDeriv ℝ k (row a v w) z‖ ≤ (E₀:ℝ)*‖v‖*‖w‖
 
 local notation "rebuild" => SpatialPrimaryReconstruction R A site ν source center radius param target window m
+
+open Endpoint.PrimaryGaussianTransport CriticalEmbedding.Phase1 in
+/-- Reconstruct the primary row on each selected spatial and angular node
+from its finite covector expansion. The common price only charges the
+coefficients above the vanishing order and the kernel argument bound. -/
+def spatialPrimaryReconstruction_of_kernel_covectors {k : ℕ}
+    (α : ℝ) (length steps : ℕ) (buffer : Pos) (price : Fin length → ℝ≥0) (K : ℝ≥0)
+    (Ω : slot → Set X) (op : ∀ a, IsOpen (Ω a)) (C₀ : slot → X → X)
+    (terms : slot → Fin length → X → X)
+    (frame : slot → X → E k →L[ℝ] Y) (strength : slot → X → E k →L[ℝ] E k) :
+    let D := fun a : slot ↦ (Bnode a).spatialSite
+    let t := fun a : slot ↦ (dₛ a : ℝ)/buffer
+    let G := fun a : slot ↦ site.reference ∘ ((D a).chart.symm : X → M)
+    let B := fun a : slot ↦ physicalMaterialShapeRow j site.σ (G a) (frame a) (strength a)
+    let arg := fun a : slot ↦ primaryKernelArgument j (B a)
+    let coeff := fun (a : slot) (l : Fin length) (x : X) ↦
+      (2 : ℝ) • homogeneousStress j (G a) (terms a l) x
+    let scale : Pos := ⟨site.δ, Real.rpow_pos_of_pos site.positive _⟩
+    let fee : ℝ≥0 := 2^m * (∑ l ∈ primaryHighCoefficients length steps, price l) * K
+    (∀ a, (dₛ a : ℝ) ≤ buffer) → (∀ a, (Bnode a).body ⊆ Ω a) →
+    (∀ a, Ω a ⊆ (D a).chart.target) →
+    (∀ a, PhysicalShapeRowSource site.σ α (G a) (frame a) (strength a) (Ω a)) →
+    (∀ a x, x ∈ Ω a → Injective (fderiv ℝ (G a) x)) →
+    (∀ a, ContDiffOn ℝ ∞ (frame a) (Ω a)) →
+    (∀ a, ContDiffOn ℝ ∞ (strength a) (Ω a)) →
+    (∀ a x, x ∈ Ω a → ∀ z : E k, frame a x (strength a x z) ∈ (LinearMap.range (fderiv ℝ (G a) x).toLinearMap)ᗮ) →
+    (∀ a, EqOn (D a).localReal (reconstructedPosition j site.σ (G a) (C₀ a) (frame a) (strength a)) (Ω a)) →
+    (∀ a l, ContDiffOn ℝ ∞ (terms a l) (Ω a)) →
+    (∀ a, EqOn (C₀ a) (fun x ↦ ∑ l, ((dₛ a : ℝ)^2*(t a)^l.val) • terms a l x) (Ω a)) →
+    (∀ a l, l.val < steps → ∀ x ∈ Ω a, ∀ v w, coeff a l x (arg a v w x) = 0) →
+    (∀ a l, steps ≤ l.val → ForcingJet m scale (Ω a) (Bnode a).body (coeff a l) (price l)) →
+    (∀ a v w, ForcingJet m scale (Ω a) (Bnode a).body (arg a v w) ((K : ℝ)*(‖v‖*‖w‖))) →
+    rebuild steps buffer fee := by
+  intro D t G B arg coeff scale fee narrow body chart physical imm hf hs normal same smooth poly low high kernel
+  have nonzero : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
+  have hc (a : slot) : ContDiffOn ℝ ∞ (C₀ a) (Ω a) := by
+    refine ContDiffOn.congr ?_ (poly a)
+    exact ContDiffOn.sum (fun l _ ↦ (smooth a l).const_smul _)
+  have rows (a : slot) := placed_primary_projection_of_kernel_coefficients (D a) site.reference site.smooth j
+    site.σ α nonzero (C₀ a) (frame a) (strength a) (Ω a) (op a) (body a) (chart a)
+    length steps m buffer scale (narrow a) (coeff a) price K (physical a) (imm a) (hc a) (hf a) (hs a)
+    (normal a) (same a) (fun _ hx ↦ primaryStress_of_finite_covector j (G a) (C₀ a) length
+      ((dₛ a : ℝ)^2) (t a) (terms a) (Ω a) (op a) (smooth a) (poly a) hx) (low a) (high a) (kernel a)
+  refine ⟨fun a ↦ primaryFiniteKernelRow (coeff a) (arg a) steps (t a), fun a ↦ (rows a).1,
+    fun a ↦ (rows a).2.1, ?_⟩
+  intro a z hz l hl v w
+  simpa [fee] using (rows a).2.2 z hz l hl v w
+
 local notation "buffer" => (⟨p.width*p.amplitude^(blocks r).ε,
   mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)⟩ : Pos)
 local notation "nativeFee" => packetTransitionPrice (site.transition maxOrder) maxOrder*

@@ -635,6 +635,44 @@ theorem absoluteEndpoint_finiteEntrance {n : ℕ} (hn : absoluteEndpointThreshol
     rw [same]
     exact (heightMargins_referenceGraph Q margins hδ).1
 
+/-- The block prices and initial amplitude can be committed before the
+entrance map. At every sufficiently small scale the actual packet solves
+on that map produce the fixed-scale quartic series realizing the metric. -/
+theorem absoluteEndpoint_fixedScale_of_packets {n : ℕ} (hn : absoluteEndpointThreshold ≤ n)
+    {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
+    (g : Draft.Metric n M) (A : BufferedScalarAtlas ι n M) (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    ∃ reserve : ℝ, 0 < reserve ∧ ∀ comparison velocity : ℕ → ℝ≥0, ∃ B : PhysicalTransferBlocks A,
+      QuarticBlockPrices B comparison velocity ∧ ∀ (ρ : ℝ) (hρ : 0 < ρ), ρ ≤ reserve →
+      ∀ (analytic β : ℕ → ℝ) (positive : ∀ r, 0 < analytic r), (∀ r, 0 ≤ β r) →
+        (∀ r, 2*β r ≤ blockExponent r/4096) → ∀ (μ : ℝ), 0 < μ → μ ≤ 1 →
+        let cap := finiteExitCap A B analytic ρ hρ
+        let h := installedQuarticAmplitude A B analytic ρ hρ
+        let seed := installedQuarticAmplitude_spec A B analytic positive ρ hρ
+        ∃ F : M → E (criticalDim n), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F ∧
+          ∀ upper : ℝ, 0 < upper → ∃ δ : ℝ, 0 < δ ∧ δ ≤ upper ∧ δ ≤ 1 ∧
+            ∀ (s : {a : ℝ // 0 < a}), (s : ℝ) ≤ δ → ∀ (c : ι → E n) (hs : (s : ℝ) ≤ 1),
+              QuarticReturnAvailable A c s hs B.block g F ((s : ℝ)*μ) β cap ρ →
+              FixedScaleQuarticResult A B.block g F c s hs μ β cap ρ h seed.1 seed.2.1 := by
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨R,cb,db,hcb,hdb,select⟩ := absoluteEndpoint_finiteEntrance.{u,v} hn g
+  obtain ⟨price,_,fixed⟩ := exists_fixed_scale_quartic_endpoint g g A hA
+  obtain ⟨reserve,hr,_,_,blocks⟩ := fixed R hcb hdb
+  refine ⟨reserve,hr,?_⟩
+  intro comparison velocity
+  obtain ⟨B,prices,use⟩ := blocks comparison velocity
+  refine ⟨B,prices,?_⟩
+  intro ρ hρ within analytic β positive hβ₀ hβ μ hμ hμ₁ cap h seed
+  obtain ⟨F,hF,zeroOrder,height⟩ := select A μ h hμ seed.1
+  refine ⟨F,hF,?_⟩
+  intro upper hupper
+  obtain ⟨δ,hδ,hupper',hδ₁,enter⟩ := exists_radius_physicalBlockEntrance A B.block g F hF μ h
+    hμ seed.1 seed.2.1 cap ρ seed.2.2 (B.block 0).grade le_rfl zeroOrder upper hupper
+  refine ⟨δ,hδ,hupper',hδ₁,?_⟩
+  intro s hsδ c hs packets
+  exact use ρ hρ within analytic β positive hβ₀ hβ F hF c s hs μ hμ hμ₁ h seed.1 seed.2.1
+    (enter s hsδ c hs).entrance.1 seed.2.2 packets height
+
 end FiniteEntrance
 
 /-- Choose the dimension before the manifold, metric, finite atlas and
