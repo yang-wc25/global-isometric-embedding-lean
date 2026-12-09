@@ -485,6 +485,35 @@ theorem CommonGridMaterialData.purchased_stage_support (i : Fin 3) (V Z : Weight
   exact ⟨body,sampled,physical,union_subset ((s.piece j β u a).paid.realSupport.trans carried)
     ((s.piece j β u a).paid.imagSupport.trans carried)⟩
 
+/-- Each installed material word retains the Riesz metric of the original
+purchase. Its metric and inverse therefore have unit jet budgets at every
+order and observing width, also when the stress space is zero-dimensional. -/
+theorem CommonGridMaterialData.purchased_stage_metric (i : Fin 3) (V Z : Weight)
+    (D : raw₃ V Z i) (s : stage₃ i V Z)
+    (rows : ∀ a, D.PurchasedRow j β u inverse kernel cost site phase wave r m o b box U cover V Z i
+      (s.cut a) (s.words a).label (s.words a).B (s.words a).samples (s.words a).H) :
+    ∀ a, let W := s.words a
+      W.H = (fun _ ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv) ∧
+      ∀ (N : ℕ) (ell : Pos),
+        ForcingJet N ell W.domain W.samples (fun x ↦ (W.H x).toContinuousLinearMap) 1 ∧
+        ForcingJet N ell W.domain W.samples (fun x ↦ (W.H x).symm.toContinuousLinearMap) 1 := by
+  intro a W
+  obtain ⟨_,_,original,receipt,_,_,same⟩ := rows a
+  have fixed : W.H = (fun _ ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv) :=
+    same.trans receipt.metric
+  refine ⟨fixed,?_⟩
+  intro N ell
+  rw [fixed]
+  constructor
+  · apply (ForcingJet.const (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv.toContinuousLinearMap).increase
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    simpa only [one_mul] using ((InnerProductSpace.toDual ℝ S).norm_map v).le
+  · apply (ForcingJet.const (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv.symm.toContinuousLinearMap).increase
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro v
+    simpa only [one_mul] using ((InnerProductSpace.toDual ℝ S).symm.norm_map v).le
+
 /-- All three primitive material suppliers retain their purchased rows and
 sampling sets on the same history. The second source uses the zero cubic mean
 of the actual first return while keeping its original nonzero words. -/
@@ -1700,16 +1729,15 @@ theorem MixedIntegerWord.RestoredGridHermiteJets.metricProjectedTests_of_rows
   exact restore.metricProjectedTests opened inside met row
     (ForcingJet.metricKernelProjection_of_rows met row opened inside rowPaid inversePaid)
 
-private theorem exists_projection_composition_price {H : Type*}
-    [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
-    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+private theorem exists_weighted_composition_price {V H : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup H] [NormedSpace ℝ H]
+    (f : V → H)
     (N : ℕ) (A Mrow : ℝ) (hA : 0 ≤ A) :
-    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (ell : Pos) (Ω Z : Set X) (row : X → S →L[ℝ] H),
-    IsOpen Ω → Z ⊆ Ω → (∀ x ∈ Ω, Surjective (row x)) → ContDiffOn ℝ ∞ row Ω →
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (ell : Pos) (Ω Z : Set X) (row : X → V),
+    IsOpen Ω → Z ⊆ Ω → ContDiffOn ℝ ∞ row Ω → ContDiffOn ℝ ∞ (f ∘ row) Ω →
     (∀ i, 1 ≤ i → i ≤ N → ∀ x ∈ Z, (ell : ℝ)^i * ‖iteratedFDeriv ℝ i row x‖ ≤ Mrow) →
-    (∀ x ∈ Z, ContDiffAt ℝ ∞ (metricKernelProjection met : (S →L[ℝ] H) → (S →L[ℝ] S)) (row x) ∧
-      ∀ i ≤ N, ‖iteratedFDeriv ℝ i (metricKernelProjection met : (S →L[ℝ] H) → (S →L[ℝ] S)) (row x)‖ ≤ A) →
-    ForcingJet N ell Ω Z (fun x ↦ metricKernelProjection met (row x)) fee := by
+    (∀ x ∈ Z, ContDiffAt ℝ ∞ f (row x) ∧ ∀ i ≤ N, ‖iteratedFDeriv ℝ i f (row x)‖ ≤ A) →
+    ForcingJet N ell Ω Z (f ∘ row) fee := by
   classical
   let m₀ := max 1 Mrow
   have one : (1 : ℝ) ≤ m₀ := le_max_left _ _
@@ -1718,9 +1746,7 @@ private theorem exists_projection_composition_price {H : Type*}
   have debit (k : ℕ) : 0 ≤ (k.factorial : ℝ)*A*m₀^k :=
     mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hA) (pow_nonneg nonneg _)
   refine ⟨price,Finset.sum_nonneg (fun k _ ↦ debit k),?_⟩
-  intro ell Ω Z row opened inside onto smoothRow inner operator
-  have smooth := contDiffOn_metricKernelProjection (fun _ ↦ met) row contDiffOn_const smoothRow
-    (fun _ _ ↦ positive) onto
+  intro ell Ω Z row opened inside smoothRow smooth inner operator
   refine ⟨smooth,smooth.of_le (by simp),Finset.sum_nonneg (fun k _ ↦ debit k),?_⟩
   intro k hk x hx
   have inDomain := inside hx
@@ -1754,6 +1780,24 @@ private theorem exists_projection_composition_price {H : Type*}
       rw [div_pow]
       field_simp [ell.property.ne'] <;> ring
     _ ≤ price := Finset.single_le_sum (fun l _ ↦ debit l) (Finset.mem_range.mpr (by omega))
+
+private theorem exists_projection_composition_price {H : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
+    (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
+    (N : ℕ) (A Mrow : ℝ) (hA : 0 ≤ A) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (ell : Pos) (Ω Z : Set X) (row : X → S →L[ℝ] H),
+    IsOpen Ω → Z ⊆ Ω → (∀ x ∈ Ω, Surjective (row x)) → ContDiffOn ℝ ∞ row Ω →
+    (∀ i, 1 ≤ i → i ≤ N → ∀ x ∈ Z, (ell : ℝ)^i * ‖iteratedFDeriv ℝ i row x‖ ≤ Mrow) →
+    (∀ x ∈ Z, ContDiffAt ℝ ∞ (metricKernelProjection met : (S →L[ℝ] H) → (S →L[ℝ] S)) (row x) ∧
+      ∀ i ≤ N, ‖iteratedFDeriv ℝ i (metricKernelProjection met : (S →L[ℝ] H) → (S →L[ℝ] S)) (row x)‖ ≤ A) →
+    ForcingJet N ell Ω Z (fun x ↦ metricKernelProjection met (row x)) fee := by
+  obtain ⟨fee,hfee,pay⟩ := exists_weighted_composition_price (n := n)
+    (metricKernelProjection met : (S →L[ℝ] H) → (S →L[ℝ] S)) N A Mrow hA
+  refine ⟨fee,hfee,?_⟩
+  intro ell Ω Z row opened inside onto smoothRow
+  exact pay ell Ω Z row opened inside smoothRow
+    (contDiffOn_metricKernelProjection (fun _ ↦ met) row contDiffOn_const smoothRow
+      (fun _ _ ↦ positive) onto)
 
 /-- Buy a projection price before the word and its normal row are selected.
 The chosen word supplies the adjoint floor from its original right-inverse cap.
@@ -1836,6 +1880,107 @@ theorem exists_metricKernelProjection_field_jet_price {W : Type*}
   intro x hx
   obtain ⟨R,right,paid⟩ := sections x hx
   exact outer (row x) R right paid
+
+section VaryingMetricProjection
+local notation "EndS" => (S →L[ℝ] S)
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+/-- The jets of the Riesz projection and the actual metric control their joint
+reconstruction. The lower bound on the metric is needed only on the samples. -/
+theorem exists_varying_metricKernelProjection_jet_price [FiniteDimensional ℝ W]
+    (Mproj Mmetric c : ℝ) (hc : 0 < c) (N : ℕ) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (ell : Pos) (Ω Z : Set X)
+      (met : X → S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] W),
+    IsOpen Ω → Z ⊆ Ω → (∀ x ∈ Ω, ∀ v : S, v ≠ 0 → 0 < met x v v) →
+    (∀ x ∈ Ω, Surjective (row x)) → (∀ x ∈ Z, ∀ v : S, c * ‖v‖^2 ≤ met x v v) →
+    ForcingJet N ell Ω Z (fun x ↦ metricKernelProjection
+      (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (row x)) Mproj →
+    ForcingJet N ell Ω Z (fun x ↦ (met x).toContinuousLinearMap) Mmetric →
+    ForcingJet N ell Ω Z (fun x ↦ metricKernelProjection (met x) (row x)) fee := by
+  classical
+  let J₀ := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  let lowerMetric : (S →L[ℝ] StrongDual ℝ S) →L[ℝ] EndS :=
+    ContinuousLinearMap.compL ℝ S (StrongDual ℝ S) S J₀.symm.toContinuousLinearMap
+  let left := ContinuousLinearMap.inl ℝ EndS EndS
+  let right := ContinuousLinearMap.inr ℝ EndS EndS
+  let ML := ‖lowerMetric‖ * Mmetric
+  let Mpair := ‖left‖ * Mproj + ‖right‖ * ML
+  let H := fun z : EndS × EndS ↦ z.1.comp (z.2.comp z.1) + (ContinuousLinearMap.id ℝ S - z.1)
+  let Fblock := fun z : EndS × EndS ↦ (H z).inverse.comp (z.1.comp z.2)
+  obtain ⟨A,hA,outer⟩ := SignedPencils.P03.exists_uniform_inverse_riesz_block_jet_bound
+    (V := S) Mproj ML (min c 1)⁻¹ N
+  obtain ⟨fee,hfee,pay⟩ := exists_weighted_composition_price (n := n) Fblock N A Mpair hA.le
+  refine ⟨fee,hfee,?_⟩
+  intro ell Ω Z met row opened inside positive onto coercive projection metric
+  let P := fun x ↦ metricKernelProjection J₀ (row x)
+  let L := fun x ↦ lowerMetric (met x).toContinuousLinearMap
+  let pair := fun x ↦ (P x,L x)
+  have lj : ForcingJet N ell Ω Z L ML := ForcingJet.linear opened inside lowerMetric metric
+  have paired : ForcingJet N ell Ω Z pair Mpair := by
+    apply ForcingJet.congr opened inside (ForcingJet.add opened inside
+      (ForcingJet.linear opened inside left projection) (ForcingJet.linear opened inside right lj))
+    intro x _
+    change (P x,L x) = (P x,0) + (0,L x)
+    simp
+  have invertible (x : X) (hx : x ∈ Ω) : (H (pair x)).IsInvertible :=
+    (SignedPencils.P03.metricKernelProjection_eq_inverse_riesz_block
+      (met x) (positive x hx) (row x) (onto x hx)).1
+  have smoothP : ContDiff ℝ ∞ (Prod.fst : EndS × EndS → EndS) := contDiff_fst
+  have smoothL : ContDiff ℝ ∞ (Prod.snd : EndS × EndS → EndS) := contDiff_snd
+  have smoothH : ContDiff ℝ ∞ H :=
+    (smoothP.clm_comp (smoothL.clm_comp smoothP)).add (contDiff_const.sub smoothP)
+  have regular (x : X) (hx : x ∈ Ω) : ContDiffAt ℝ ∞ Fblock (pair x) :=
+    (((invertible x hx).contDiffAt_map_inverse (n := ∞)).comp (pair x) smoothH.contDiffAt).clm_comp
+      (smoothP.clm_comp smoothL).contDiffAt
+  apply ForcingJet.congr opened inside (f := Fblock ∘ pair)
+  · apply pay ell Ω Z pair opened inside paired.smooth
+      (fun x hx ↦ ((regular x hx).comp x (paired.smooth.contDiffAt (opened.mem_nhds hx))).contDiffWithinAt)
+      (fun k _ hk ↦ paired.budget.2.2 k hk)
+    intro x hx
+    refine ⟨regular x (inside hx),?_⟩
+    intro k hk
+    have pbound : ‖P x‖ ≤ Mproj := by
+      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+        projection.budget.2.2 0 (Nat.zero_le _) x hx
+    have lbound : ‖L x‖ ≤ ML := by
+      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using lj.budget.2.2 0 (Nat.zero_le _) x hx
+    have inv := invertible x (inside hx)
+    apply outer k hk (P x) (L x) (H (pair x)).inverse pbound lbound
+      (SignedPencils.P03.inverse_riesz_block_norm_bound_of_coercivity
+        (met x) hc (coercive x hx) (row x) (onto x (inside hx)))
+    · exact ContinuousLinearMap.ext (fun v ↦ inv.self_apply_inverse v)
+    · exact ContinuousLinearMap.ext (fun v ↦ inv.inverse_apply_self v)
+  · intro x hx
+    exact (SignedPencils.P03.metricKernelProjection_eq_inverse_riesz_block
+      (met x) (positive x hx) (row x) (onto x hx)).2
+
+/-- Buy the variable-metric projection price before the row and metric fields
+are chosen. The row supplies only positive derivative bounds and sampled
+right inverses. The metric supplies its own jet and lower quadratic bound. -/
+theorem exists_varying_metricKernelProjection_field_jet_price {W : Type*}
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (R_B Mrow Mmetric c : ℝ) (hc : 0 < c) (N : ℕ) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (ell : Pos) (Ω Z : Set X)
+      (met : X → S ≃L[ℝ] StrongDual ℝ S) (row : X → S →L[ℝ] W),
+    IsOpen Ω → Z ⊆ Ω → (∀ x ∈ Ω, ∀ v : S, v ≠ 0 → 0 < met x v v) →
+    (∀ x ∈ Ω, Surjective (row x)) → ContDiffOn ℝ ∞ row Ω →
+    (∀ k, 1 ≤ k → k ≤ N → ∀ x ∈ Z, (ell : ℝ)^k * ‖iteratedFDeriv ℝ k row x‖ ≤ Mrow) →
+    (∀ x ∈ Z, ∃ R : W →L[ℝ] S, (row x).comp R = ContinuousLinearMap.id ℝ W ∧ ‖R‖ ≤ R_B) →
+    (∀ x ∈ Z, ∀ v : S, c * ‖v‖^2 ≤ met x v v) →
+    ForcingJet N ell Ω Z (fun x ↦ (met x).toContinuousLinearMap) Mmetric →
+    ForcingJet N ell Ω Z (fun x ↦ metricKernelProjection (met x) (row x)) fee := by
+  let J₀ := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  have jpos (v : S) (hv : v ≠ 0) : 0 < J₀ v v := real_inner_self_pos.mpr hv
+  obtain ⟨Mproj,_,price⟩ := exists_metricKernelProjection_field_jet_price
+    (W := W) (n := n) J₀ jpos R_B Mrow N
+  obtain ⟨fee,hfee,pay⟩ := exists_varying_metricKernelProjection_jet_price
+    (S := S) (W := W) (n := n) Mproj Mmetric c hc N
+  refine ⟨fee,hfee,?_⟩
+  intro ell Ω Z met row opened inside positive onto smooth inner sections coercive metric
+  exact pay ell Ω Z met row opened inside positive onto coercive
+    (price ell Ω Z row opened inside onto smooth inner sections) metric
+
+end VaryingMetricProjection
 
 /-- Purchase the chosen metric's kernel projection before selecting a word.
 The original inverse rates pay for the operator field at its physical width. -/
@@ -2380,6 +2525,8 @@ end ReservedMaterialQuartic
 #print axioms exists_raw_metricProjectedTests_of_rates
 #print axioms exists_raw_metricKernelProjection_jet_price
 #print axioms exists_metricKernelProjection_field_jet_price
+#print axioms exists_varying_metricKernelProjection_jet_price
+#print axioms exists_varying_metricKernelProjection_field_jet_price
 #print axioms exists_prepaid_stage_projected_source_price
 #print axioms exists_prepaid_projected_source_price_before_cuts
 #print axioms PhysicalIterationStandard.exists_common_material_quartic_with_projected_source_prices
