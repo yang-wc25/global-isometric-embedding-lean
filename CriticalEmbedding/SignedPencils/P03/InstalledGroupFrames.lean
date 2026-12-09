@@ -30,7 +30,7 @@ variable {n : ℕ} {X S F Y : Type*}
 local notation "W₀" => measuredHeldForms b B
 local notation "C₀" => measuredHeldResidual b B (R.domRestrict B.ker)
 
-def installedGroupKernelEquiv : C.ker ≃ₗ[ℝ] C₀.ker :=
+def installedGroupKernelEquiv : C.ker ≃ₗ[ℝ] (C₀).ker :=
   a.groupKernel
 
 theorem installedGroupForm (q : C.ker) :
@@ -203,11 +203,11 @@ theorem installedPatch_normalized_group_frames [Countable ι] [Fintype I]
   have hnull := C.toLinearMap.finrank_range_add_finrank_ker
   change finrank ℝ C.range + finrank ℝ C.ker = finrank ℝ S at hnull
   rw [LinearMap.range_eq_top.mpr hC,finrank_top] at hnull
-  have hsq : finrank ℝ C₀.ker = finrank ℝ (StrongDual ℝ X) := by
+  have hsq : finrank ℝ (C₀).ker = finrank ℝ (StrongDual ℝ X) := by
     rw [← (installedGroupKernelEquiv a).finrank_eq,hnX]
     have hx := sheetModelDimension b
     omega
-  have hK (z : C₀.ker) (hz : z ≠ 0) : k ≤ finrank ℝ (kernelForm W₀ C₀ z).range := by
+  have hK (z : (C₀).ker) (hz : z ≠ 0) : k ≤ finrank ℝ (kernelForm W₀ C₀ z).range := by
     obtain ⟨t,rfl⟩ := (installedGroupKernelEquiv a).surjective z
     rw [installedGroupForm]
     exact hrank t (fun ht => hz (by rw [ht,map_zero]))
