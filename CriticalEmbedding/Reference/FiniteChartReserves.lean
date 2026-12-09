@@ -172,7 +172,8 @@ private theorem tube_material_change {n : ℕ} {V M : Type*}
       (mvfderiv I₀ h (tube z)).comp (mfderiv J I₀ tube z) := calc
     _ = mvfderiv J (h ∘ tube) z := mvfderiv_eq_fderiv.symm
     _ = _ := mvfderiv_comp z (hh.mdifferentiable (by simp) _) (ht.mdifferentiable (by simp) _)
-  ext v
+  apply LinearMap.ext
+  intro v
   have hv := DFunLike.congr_fun he (A.symm (e v))
   change fderiv ℝ (h ∘ tube) z (A (A.symm (e v))) =
     mvfderiv I₀ h (tube z) (T (A.symm (e v))) at hv
@@ -246,10 +247,18 @@ theorem cancel_normal_pair_in_given_tube
     rcases honly (tube z) (tube.map_source (hsrc' z)) ((hread z h).2.mp hz) with hz | hz
     · exact Or.inl (tube.injOn (hsrc' _) (hsrc' _) (hz.trans hL.symm))
     · exact Or.inr (tube.injOn (hsrc' _) (hsrc' _) (hz.trans hR.symm))
-  have hl : ‖l‖ ≤ 2 := by norm_num [l,Prod.norm_def]
-  have hr : ‖r‖ ≤ 2 := by norm_num [r,Prod.norm_def]
-  have hzl : f l = 0 := (hread _ (hl.trans (by norm_num))).2.mpr (by simpa [l,hL] using hx)
-  have hzr : f r = 0 := (hread _ (hr.trans (by norm_num))).2.mpr (by simpa [r,hR] using hy)
+  have hl : ‖l‖ ≤ 2 := by
+    change max ‖(-1/2:ℝ)‖ ‖(0 : E (n-1))‖ ≤ 2
+    rw [max_le_iff]
+    constructor <;> norm_num [Real.norm_eq_abs]
+  have hr : ‖r‖ ≤ 2 := by
+    change max ‖(1/2:ℝ)‖ ‖(0 : E (n-1))‖ ≤ 2
+    rw [max_le_iff]
+    constructor <;> norm_num [Real.norm_eq_abs]
+  have htl : tube l = x := hL
+  have htr : tube r = y := hR
+  have hzl : f l = 0 := (hread _ (hl.trans (by norm_num))).2.mpr (htl.symm ▸ hx)
+  have hzr : f r = 0 := (hread _ (hr.trans (by norm_num))).2.mpr (htr.symm ▸ hy)
   obtain ⟨g,hg,hgext,hgz⟩ := cancelOppositeJacobianPair_inTube hn f hf
     (fun z h ↦ hcenter z (hnorm z (h.trans (by norm_num))))
     (fun z hlo hhi hz ↦ by have he := hrad z (hcenter z (hnorm z hhi) hz); linarith)
@@ -260,7 +269,8 @@ theorem cancel_normal_pair_in_given_tube
     rw [dist_zero_right] at ho
     have h4 : 4 ≤ normalTubeRadiusSq z := by nlinarith [norm_sq_le_normalTubeRadiusSq z]
     rw [hgext h4]
-    exact (hread z (by simpa [Metric.mem_ball,dist_zero_right] using hz.le)).1
+    have hz3 : ‖z‖ < 3 := by simpa only [Metric.mem_ball,dist_zero_right] using hz
+    exact (hread z hz3.le).1
   obtain ⟨s',hs',hmem,hfar,hform⟩ := exists_subbundle_section_after_tube_replacement K s hs hsK
     tube hsrc ht hti 0 (show (2:ℝ) < 3 by norm_num) B (fun j ↦ (hBs j).mono hsub)
     (fun z hz ↦ hB z (hsub hz)) g hg.contDiffOn hgagree
@@ -323,7 +333,9 @@ private theorem opposite_normals_give_opposite_tube_jacobians
     (((hb.comp ht).contDiff.continuous_fderiv (by simp)).clm_apply continuous_const).continuousOn
   have hAcont (v : E n) : ContinuousOn (fun z ↦ A z v) U := by
     simp_rw [ha]
-    exact (ContDiffOn.sum (fun j _ ↦ contDiffOn_const.smul (hBs j))).continuousOn
+    have each (j : Fin n) : ContDiffOn ℝ ∞ (fun z : V ↦ v j • B j z) U :=
+      (show ContDiffOn ℝ ∞ (fun _ : V ↦ v j) U from contDiffOn_const).smul (hBs j)
+    exact (ContDiffOn.sum (fun j _ ↦ each j)).continuousOn
   have hdet := stableNormalBlockDet_continuousOn T A (N ∘ tube) hTcont hAcont
     (hN.continuous.comp ht.continuous).continuousOn
   have hNZ (z : V) (hz : z ∈ U) : stableNormalBlockDet (T z) (A z) (N (tube z)) ≠ 0 := by
@@ -361,11 +373,13 @@ private theorem opposite_normals_give_opposite_tube_jacobians
   obtain ⟨c,hc,hcr⟩ := stableNormalZeroDet_in_tube b S N hb hS tube hsrc ht hti e r
   have heL : (fderiv ℝ (S ∘ tube) l).toLinearMap.comp e.toLinearMap =
       (A l).comp (e.trans JL).toLinearMap := by
-    ext v
+    apply LinearMap.ext
+    intro v
     exact (hL (e v)).trans (ha l (JL (e v))).symm
   have heR : (fderiv ℝ (S ∘ tube) r).toLinearMap.comp e.toLinearMap =
       (A r).comp (e.trans JR).toLinearMap := by
-    ext v
+    apply LinearMap.ext
+    intro v
     exact (hR (e v)).trans (ha r (JR (e v))).symm
   apply opposite_tubeJacobian_of_stable_indices e (T l) (A l) (T r) (A r)
     (N (tube l)) (N (tube r)) JL JR hframe
@@ -414,8 +428,14 @@ theorem cancel_residual_normal_zero_pair
   have h₅ (z : V) (hz : ‖z‖ < 3) : z ∈ ball (0:V) 5 := by
     rw [Metric.mem_ball,dist_zero_right]
     linarith
-  have hl3 : ‖l‖ < 3 := by norm_num [l,Prod.norm_def]
-  have hr3 : ‖r‖ < 3 := by norm_num [r,Prod.norm_def]
+  have hl3 : ‖l‖ < 3 := by
+    change max ‖(-1/2:ℝ)‖ ‖(0 : E (n-1))‖ < 3
+    rw [max_lt_iff]
+    constructor <;> norm_num [Real.norm_eq_abs]
+  have hr3 : ‖r‖ < 3 := by
+    change max ‖(1/2:ℝ)‖ ‖(0 : E (n-1))‖ < 3
+    rw [max_lt_iff]
+    constructor <;> norm_num [Real.norm_eq_abs]
   have only (a : M) (ha' : a ∈ t.target) (hz : S a = 0) : a = x ∨ a = y := by
     by_contra bad
     push_neg at bad
@@ -435,11 +455,13 @@ theorem cancel_residual_normal_zero_pair
       ob hob hnear h0 (hreg _ h0)
     let J := (LinearEquiv.ofBijective (fderiv ℝ f z).toLinearMap hbi).toContinuousLinearEquiv
     exact ⟨J,((hf.differentiable (by simp)) z).hasFDerivAt,hjet⟩
-  obtain ⟨JL,dL,hJL⟩ := jac l hl3 (by simpa [l,hl] using hx)
-  obtain ⟨JR,dR,hJR⟩ := jac r hr3 (by simpa [r,hr] using hy)
+  have htl : t l = x := hl
+  have htr : t r = y := hr
+  obtain ⟨JL,dL,hJL⟩ := jac l hl3 (htl.symm ▸ hx)
+  obtain ⟨JR,dR,hJR⟩ := jac r hr3 (htr.symm ▸ hy)
   have hop' := opposite_normals_give_opposite_tube_jacobians b S N hb hS hi hN hnormal hunit
     t hsrc ht hti e B hBs hB (h₅ l hl3) (h₅ r hr3) JL JR hJL hJR
-    (by simpa [l,r,hl,hr] using hop)
+    (by rwa [htl,htr])
   obtain ⟨S',hs',hm,hzeros,hgerms,_⟩ := cancel_normal_pair_in_given_tube hn K S hS hmem hx hy
     t hsrc ht hti hl hr only B hBs hB f hf hread JL JR dL dR hop'
   exact ⟨S',hs',hm,hzeros,hgerms⟩
@@ -448,7 +470,8 @@ theorem normal_section_jet_of_eventuallyEq
     {n m : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
     {s t : M → E m} {x : M} (h : s =ᶠ[𝓝 x] t) :
     mvfderiv 𝓘(ℝ,E n) s x = mvfderiv 𝓘(ℝ,E n) t x := by
-  ext v
+  apply ContinuousLinearMap.ext
+  intro v
   exact congrArg (fun L : TangentSpace 𝓘(ℝ,E n) x →L[ℝ] TangentSpace 𝓘(ℝ,E m) (s x) ↦
     NormedSpace.fromTangentSpace (𝕜 := ℝ) (s x) (L v))
     (h.mfderiv_eq (I := 𝓘(ℝ,E n)) (I' := 𝓘(ℝ,E m)))

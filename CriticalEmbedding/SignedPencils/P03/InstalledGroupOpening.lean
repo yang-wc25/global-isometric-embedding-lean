@@ -44,35 +44,35 @@ private def installedOpeningRightEquiv :
   LinearEquiv.ofEq _ _ ((a.groupRight (f.mark g).u).symm.trans
     (mixedStressRieszPencil_ker j C (f.mark g).u).symm)
 
+private def transportIndependentFrame
+    {V W Z : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
+    {v : Fin 2 → V} {L : V →ₗ[ℝ] Z} (h : Orthonormal ℝ (L ∘ v)) (e : V ≃ₗ[ℝ] W) :
+    {w : Fin 2 → W // LinearIndependent ℝ w} :=
+  ⟨e.toLinearMap ∘ v, (LinearIndependent.of_comp (v := v) L h.linearIndependent).map'
+    e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)⟩
+
+set_option maxHeartbeats 800000 in
+private def installedOpeningFrame :=
+  transportIndependentFrame
+    (v := reframe (f.mark g).rightPair (f.frame g))
+    (L := a.groupNormal hC (f.mark g).u)
+    (f.normal g) (installedOpeningRightEquiv f g)
+
 /-- The same enclosed pair in the Riesz kernel of the full shape. -/
 def installedOpeningRight : Fin 2 → (mixedStressRieszPencil j C (f.mark g).u).ker :=
-  (installedOpeningRightEquiv f g).toLinearMap ∘ reframe (f.mark g).rightPair (f.frame g)
+  (installedOpeningFrame f g).1
 
 /-- The original elected stress coordinates on the actual physical left
 space, with no second choice of basis. -/
 def installedOpeningLeft : Basis (Fin 96) ℝ (mixedStressRieszPencil j C (f.mark g).u).rangeᗮ :=
   (f.mark g).leftBasis.map (a.groupLeft (f.mark g).u).symm
 
-private theorem independent_transport_of_orthonormal_image
-    {V W Z : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
-    [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
-    (e : V ≃ₗ[ℝ] W) (L : V →ₗ[ℝ] Z) (v : Fin 2 → V) (h : Orthonormal ℝ (L ∘ v)) :
-    LinearIndependent ℝ (e.toLinearMap ∘ v) :=
-  (LinearIndependent.of_comp (v := v) L h.linearIndependent).map'
-    e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
-
 set_option maxHeartbeats 800000 in
 /-- The full physical normal identity gives independence of the central
 right pair, even when the held target has smaller dimension. -/
-theorem installedOpeningRight_independent : LinearIndependent ℝ (installedOpeningRight f g) := by
-  let V := rightAt W₀ C₀ (f.mark g).u
-  let K := (mixedStressRieszPencil j C (f.mark g).u).ker
-  let v : Fin 2 → V := reframe (f.mark g).rightPair (f.frame g)
-  let T : V →ₗ[ℝ] F := a.groupNormal hC (f.mark g).u
-  let e : V ≃ₗ[ℝ] K := installedOpeningRightEquiv f g
-  have h : Orthonormal ℝ (T ∘ v) := f.normal g
-  change LinearIndependent ℝ (e.toLinearMap ∘ v)
-  exact independent_transport_of_orthonormal_image (V := ↥V) (W := ↥K) (Z := F) e T v h
+theorem installedOpeningRight_independent : LinearIndependent ℝ (installedOpeningRight f g) :=
+  (installedOpeningFrame f g).2
 
 set_option maxHeartbeats 800000 in
 /-- The elected group opens to an ordinary signed corank-two pencil. On
