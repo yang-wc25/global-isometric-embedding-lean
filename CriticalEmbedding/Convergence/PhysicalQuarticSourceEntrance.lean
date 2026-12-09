@@ -394,8 +394,7 @@ theorem lastWave_native_row (w : AppliedLastWaveform (W := «W») (Donor := Dono
   intro b f col x hx
   obtain ⟨_,_,array⟩ := lastWave_native_arrays w
   obtain ⟨first,second⟩ := array x hx
-  dsimp only [normalizedNormalShapeRow,nativeSecondFormArray,f]
-  dsimp only [b] at first second
+  dsimp only [normalizedNormalShapeRow,nativeSecondFormArray,f,b]
   rw [first,second]
 
 /-- The model error and its reader are taken from C's actual last-stage
