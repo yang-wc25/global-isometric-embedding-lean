@@ -69,7 +69,7 @@ variable {B I : Type} [TopologicalSpace B] {L : B → Type} [∀ b,AddCommGroup 
   (U : Set D) (e : A ≃ₜ U) (μ : C(D,B)) (m : C(A,B)) (eq : ∀ a,m a=μ (e a).val)
 
 def markedSet : Set (Atlas.PullbackTotal S μ) := {p | p.val.1∈U ∧ μ p.val.1∈S.domain i}
-local notation "Dom" => Domain S i m
+local notation "Dom" => Domain (X := TopCat.of A) S i m
 local notation "Rng" => markedSet S i U μ
 
 def fullFlip : TopCat.of (Atlas.PullbackTotal S μ) ⟶ TopCat.of (Atlas.PullbackTotal S μ) :=
@@ -89,19 +89,19 @@ def inCover (z : Dom) : Atlas.PullbackTotal S μ :=
   ⟨((e z.val.val.1).val,z.val.val.2),(eq _).symm.trans z.val.property⟩
 
 theorem continuous_inCover : Continuous (inCover S i U e μ m eq) := by
-  let h : C(Dom,A) := (base S i m).hom
+  let h : C(Dom,A) := (base (X := TopCat.of A) S i m).hom
   have left : Continuous (fun z : Dom => (e (h z)).val) :=
     continuous_subtype_val.comp (e.continuous.comp h.continuous)
   exact (left.prodMk (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val))).subtype_mk _
 
 def toFull : Dom ≃ₜ Rng where
-  toFun z := ⟨inCover S i U e μ m eq z,(e z.val.val.1).property,(eq _) ▸ z.property⟩
+  toFun z := ⟨inCover S i U e μ m eq z,(e z.val.val.1).property,(congrArg (fun a : B => a ∈ S.domain i) (eq z.val.val.1)).mp z.property⟩
   invFun w := by
     let t : U := ⟨w.val.val.1,w.property.1⟩
     let q := e.symm t
     have read : m q=μ w.val.val.1 := (eq q).trans
       (congrArg (fun v : U => μ v.val) (e.apply_symm_apply t))
-    exact ⟨⟨(q,w.val.val.2),read.trans w.val.property⟩,read.symm ▸ w.property.2⟩
+    exact ⟨⟨(q,w.val.val.2),read.trans w.val.property⟩,(congrArg (fun a : B => a ∈ S.domain i) read).mpr w.property.2⟩
   left_inv z := Subtype.ext (Subtype.ext (Prod.ext (e.symm_apply_apply _) rfl))
   right_inv w := Subtype.ext (Subtype.ext (Prod.ext
     (congrArg Subtype.val (e.apply_symm_apply ⟨w.val.val.1,w.property.1⟩)) rfl))
@@ -117,13 +117,13 @@ local notation "deck₀" => SignedSubspaceChains.deck (fullFlip S μ) Rng (invar
 
 theorem same_orientation (w : Dom) : (E w).val.val.2=w.val.val.2 := rfl
 
-theorem deck_square (w : Dom) : E (flipAt S i m w)=deck₀ (E w) := rfl
+theorem deck_square (w : Dom) : E (flipAt (X := TopCat.of A) S i m w)=deck₀ (E w) := rfl
 
 def globalSign : C(Rng,Sheet) :=
-  (sign S i m).comp ⟨(E).symm,(E).symm.continuous⟩
+  (sign (X := TopCat.of A) S i m).comp ⟨(E).symm,(E).symm.continuous⟩
 
-theorem reads_sign (w : Dom) : globalSign S i U e μ m eq (E w)=sign S i m w :=
-  congrArg (sign S i m) ((E).symm_apply_apply w)
+theorem reads_sign (w : Dom) : globalSign S i U e μ m eq (E w)=sign (X := TopCat.of A) S i m w :=
+  congrArg (sign (X := TopCat.of A) S i m) ((E).symm_apply_apply w)
 
 section Bad
 
@@ -136,9 +136,13 @@ def badCoordinates : {z : U₀ // z.val∉A₀} ≃ₜ {w : (B₀ᶜ : Set W) //
   toFun z := ⟨⟨(b z.val).val,fun good => z.property ((«matches» z.val).mpr good)⟩,(b z.val).property⟩
   invFun w := by
     let v : V₀ := ⟨w.val.val,w.property⟩
-    exact ⟨b.symm v,fun h => w.val.property ((b.apply_symm_apply v) ▸ («matches» _).mp h)⟩
+    refine ⟨b.symm v, ?_⟩
+    intro ha
+    have hb := («matches» (b.symm v)).mp ha
+    rw [b.apply_symm_apply] at hb
+    exact w.val.property hb
   left_inv z := Subtype.ext (b.symm_apply_apply z.val)
-  right_inv w := Subtype.ext (Subtype.ext (congrArg Subtype.val (b.apply_symm_apply ⟨w.val.val,w.property⟩)))
+  right_inv w := Subtype.ext (Subtype.ext (congrArg (fun z : V₀ => z.val) (b.apply_symm_apply ⟨w.val.val,w.property⟩)))
   continuous_toFun := (((continuous_subtype_val.comp b.continuous).comp continuous_subtype_val).subtype_mk _).subtype_mk _
   continuous_invFun := by
     let v : C({w : (B₀ᶜ : Set W) // w.val∈V₀},V₀) :=
@@ -158,7 +162,7 @@ include eq nl overMark overPatch in
 private theorem root_same (a : A) : m a=n (h a) :=
   (eq a).trans ((overMark _).trans ((congrArg ν (overPatch a)).trans (nl _).symm))
 
-local notation "loc" => lift S i m n (TopCat.ofHom h) (root_same U e μ m eq V l ν n nl j overMark h overPatch)
+local notation "loc" => lift (X := TopCat.of A) (Y := TopCat.of A') S i m n (TopCat.ofHom h) (root_same U e μ m eq V l ν n nl j overMark h overPatch)
 
 def globalLift : C(Atlas.PullbackTotal S μ,Atlas.PullbackTotal S ν) :=
   ⟨fun w => ⟨(j w.val.1,w.val.2),(overMark _).symm.trans w.property⟩,
@@ -174,7 +178,8 @@ theorem into (w : Rng) : Φ w.val∈markedSet S i V ν := by
   let v : U := ⟨w.val.val.1,w.property.1⟩
   have back : (e (e.symm v)).val=w.val.val.1 := congrArg Subtype.val (e.apply_symm_apply v)
   have val : j w.val.val.1=(l (h (e.symm v))).val := (congrArg j back).symm.trans (overPatch _)
-  exact ⟨val.symm ▸ (l (h (e.symm v))).property,(overMark _) ▸ w.property.2⟩
+  exact ⟨(congrArg (fun y : D' => y ∈ V) val).mpr (l (h (e.symm v))).property,
+    (congrArg (fun y : B => y ∈ S.domain i) (overMark w.val.val.1)).mp w.property.2⟩
 
 def onRestriction : C(Rng,markedSet S i V ν) :=
   ⟨fun w => ⟨Φ w.val,into S i U e μ V l ν j overMark h overPatch w⟩,
