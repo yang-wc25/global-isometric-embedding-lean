@@ -4,6 +4,7 @@ import CriticalEmbedding.Endpoint.ManifoldCases
 import CriticalEmbedding.Coefficients.CommonSparseSupports
 import CriticalEmbedding.Coefficients.BasicRestrictionElection
 import CriticalEmbedding.Coefficients.ComplexPrefixFrame
+import CriticalEmbedding.Coefficients.NativeEmbeddedMetricStart
 import CriticalEmbedding.Reference.CriticalSeed
 import CriticalEmbedding.Reference.H2Approximation
 import CriticalEmbedding.Convergence.PhysicalInitialClass
@@ -757,6 +758,37 @@ theorem absoluteEndpoint_recordedEntrance {n : ℕ} (hn : absoluteEndpointThresh
   intro s hsδ c hs weights
   exact use ρ hρ within analytic β positive hβ₀ hβ F hF c s hs μ hμ hμ₁ h seed.1 seed.2.1
     (enter s hsδ c hs).entrance.1 seed.2.2 weights height
+
+/-- Run the recorded continuation at the terminal width of an already
+installed metric start. The finite installation witness and the initial
+block entrance come from that start at the chosen chart centers. -/
+theorem absoluteEndpoint_run_of_installed_start {n : ℕ} (h₇ : 7 ≤ n)
+    {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] {ι : Type v} [Fintype ι]
+    {g : Draft.Metric n M} {A : BufferedScalarAtlas ι n M} {B : PhysicalTransferBlocks A}
+    {height₀ : M → E ((n-2)*(n-1)/2)} {cb db reserve ρ : ℝ} {K fee : ℕ → Fin 4 → ℝ≥0}
+    (evaluator : WaveformPricedEvaluator A B g g (criticalHeightReadout n h₇) (cb/2) (db/2) reserve K fee)
+    (hρ : 0 < ρ) (within : ρ ≤ reserve) (analytic β : ℕ → ℝ) (positive : ∀ r, 0 < analytic r)
+    (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2*β r ≤ blockExponent r/4096)
+    {F : M → E (criticalDim n)} {e : {s : ℝ // 0 < s}} {μ : ℝ} (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+    (installed : Coefficients.FlagStarRows.SmallPaths.EmbeddedMetricStart (g:=g) (h₇:=h₇)
+      (blocks:=B) (analytic:=analytic) (hα:=positive) (guard:=ρ) (hg:=hρ) height₀ cb db F e μ) :
+    let h := installedQuarticAmplitude A B analytic ρ hρ
+    let seed := installedQuarticAmplitude_spec A B analytic positive ρ hρ
+    ∃ I : FiniteInstallationTo g height₀ (criticalHeightReadout n h₇) F (cb/2) (db/4),
+      2 ≤ I.K ∧ ∀ c : ι → E n, ∃ narrow : (e : ℝ) ≤ 1,
+        ReachablePricedQuarticWeights A c e narrow B.block g F ((e : ℝ)*μ) K fee β
+          (finiteExitCap A B analytic ρ hρ) ρ (PhysicalIterationState.first h seed.1 seed.2.1) →
+        RecordedWeightResult A c e narrow B.block g F K fee β
+          (finiteExitCap A B analytic ρ hρ) ρ μ h seed.1 seed.2.1 := by
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro h seed
+  obtain ⟨smooth, _, height, ⟨I, length⟩, atCenters⟩ := installed
+  refine ⟨I, length, ?_⟩
+  intro c
+  obtain ⟨narrow, _, entrance, _⟩ := atCenters c
+  exact ⟨narrow, fun weights ↦ evaluator ρ hρ within analytic β positive hβ₀ hβ F smooth c e narrow
+    μ hμ hμ₁ h seed.1 seed.2.1 entrance height weights⟩
 
 end FiniteEntrance
 
