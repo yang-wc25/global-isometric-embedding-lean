@@ -53,7 +53,10 @@ def hemispherePositive (a : I → V) : Set (I → V) := {B | ∀ i, 0 < inner �
 theorem isOpen_hemispherePositive (a : I → V) : IsOpen (hemispherePositive a) := by
   change IsOpen {B : I → V | ∀ i, 0 < inner ℝ (a i) (B i)}
   simp only [Set.setOf_forall]
-  exact isOpen_iInter_of_finite fun i => (isOpen_hemisphereHalfSpace (a i)).preimage (continuous_apply i)
+  apply isOpen_iInter_of_finite
+  intro i
+  have eval : Continuous (fun B : I → V => B i) := continuous_apply i
+  exact (isOpen_hemisphereHalfSpace (a i)).preimage eval
 
 def energyProductCoordinates (R : I → ℝ) (a : I → V) (B : I → V) : EnergyTangentProduct a :=
   fun i => (innerSL ℝ (a i)).toLinearMap.ker.orthogonalProjectionOnto (hemisphereCoordinates (R i) (a i) (B i))
@@ -143,7 +146,7 @@ theorem energyTangentProduct_finrank {I V : Type*} [Fintype I] [NormedAddCommGro
     Module.finrank ℝ (EnergyTangentProduct a) = ∑ i : I, Module.finrank ℝ (innerSL ℝ (a i)).toLinearMap.ker :=
       Module.finrank_pi_fintype ℝ
     _ = ∑ _ : I, (Module.finrank ℝ V - 1) := Finset.sum_congr rfl (fun i _ => dim i)
-    _ = _ := by simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+    _ = _ := by simp [nsmul_eq_mul]
 
 /-- Holding the entire polynomial fixed, the marked section derivative
 on the product-sphere variables is onto. It uses the same four-column
@@ -168,7 +171,7 @@ theorem energyProduct_read_onto (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
   let t : EnergyTangentProduct a.val := fun i => ⟨fourEnergyColumns (v.val i),by
     change inner ℝ (a.val i) (fourEnergyColumns (v.val i))=0
     rw [← hB i]
-    exact v.property i (Finset.mem_univ _)⟩
+    exact v.property i (Set.mem_univ i)⟩
   have embedded : energyProductInclusion a.val t = fun i => fourEnergyColumns (v.val i) :=
     funext fun _ => rfl
   refine ⟨t,?_⟩
