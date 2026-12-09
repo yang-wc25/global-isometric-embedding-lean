@@ -122,7 +122,7 @@ theorem exists_material_signed_group_patch
     (houtside : ∀ x : X, x ≠ 0 → x ∉ bad →
       Function.Surjective (intrinsicTerminalSchur W ⊤ C x) ∧
         Function.Surjective (intrinsicTerminalSchur W P₀ C x))
-    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = q y x)
+    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
     (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm W C q).range)
     (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y) ≤ J)
     (hleft : r*G+n < (k-1-r*r)+R) (hweak : 2*G+J < k-1-r*r) :
@@ -208,6 +208,7 @@ theorem exists_material_signed_group_patch
   obtain ⟨Jb,hJb,⟨B⟩⟩ := intrinsicCubicBadCharts_of_transverse_conic_equations W C β mask τ s badᶜ D
     T ell rfl hDplane hdk F O hO ρ hρ hconicZero htrans hcodim hbadCover
   letI : Countable Jb := hJb
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
   have hnull := C.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hC,finrank_top,hE,hW] at hnull
   have hK : finrank ℝ C.ker=finrank ℝ X := by omega
@@ -246,7 +247,7 @@ theorem exists_material_signed_group_step
     (houtside : ∀ x : X, x ≠ 0 → x ∉ bad →
       Function.Surjective (intrinsicTerminalSchur W ⊤ C x) ∧
         Function.Surjective (intrinsicTerminalSchur W P₀ C x))
-    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = q y x)
+    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
     (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm W C q).range)
     (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y) ≤ J)
     (hleft : r*G+n < (k-1-r*r)+R) (hweak : 2*G+J < k-1-r*r) :
@@ -280,7 +281,7 @@ theorem exists_material_signed_groups
     (houtside : ∀ x : X, x ≠ 0 → x ∉ bad →
       Function.Surjective (intrinsicTerminalSchur W ⊤ C x) ∧
         Function.Surjective (intrinsicTerminalSchur W P₀ C x))
-    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y=q y x)
+    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
     (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm W C q).range)
     (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤J)
     (hleft : r*G+n < (k-1-r*r)+R) (hweak : 2*G+J < k-1-r*r) :
@@ -304,7 +305,7 @@ theorem exists_material_patch_of_angular_branch_bounds
     (hinertia : k≤signedInertiaIndex (materialStressQuadratic W C τ) s)
     (P : Submodule ℝ X) (β : I → X) (mask : I → ℝ)
     (hcubic : MaterialCubicConicCharts W C P β mask r)
-    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y=q y x)
+    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
     (hJ : J<t) (ht : t+(pencilTestDim r n+1)≤n)
     (hsingle : ∀ x : X, x≠0 → finrank ℝ (W.subtype.flip x).ker≤finrank ℝ X-1+J)
     (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤J)
@@ -381,7 +382,7 @@ theorem exists_material_groups_of_angular_branch_bounds
     (hinertia : k≤signedInertiaIndex (materialStressQuadratic W C τ) s)
     (P : Submodule ℝ X) (β : I → X) (mask : I → ℝ)
     (hcubic : MaterialCubicConicCharts W C P β mask r)
-    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y=q y x)
+    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x)
     (hJ : J<t) (ht : t+(pencilTestDim r n+1)≤n)
     (hsingle : ∀ x : X, x≠0 → finrank ℝ (W.subtype.flip x).ker≤finrank ℝ X-1+J)
     (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤J)
@@ -417,7 +418,7 @@ theorem eventually_exists_original_material_signed_groups (c : ℝ) (hc : 0≤c)
         finrank ℝ X=n → finrank ℝ W=2*n-1 → finrank ℝ E=n-1 →
         n/9≤signedInertiaIndex (materialStressQuadratic W C τ) s →
         MaterialCubicConicCharts W C P β mask 96 →
-        (∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y=q y x) →
+        (∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = (q : LinearMap.BilinForm ℝ X) y x) →
         (∀ x : X, x≠0 → finrank ℝ (W.subtype.flip x).ker≤n-1+J) →
         (∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤J) →
         (∀ x : X, x≠0 → Function.Surjective (W.subtype.flip x) →
@@ -455,3 +456,4 @@ end CriticalEmbedding.SignedPencils.P03
 #print axioms CriticalEmbedding.SignedPencils.P03.exists_material_signed_groups
 #print axioms CriticalEmbedding.SignedPencils.P03.exists_material_groups_of_angular_branch_bounds
 #print axioms CriticalEmbedding.SignedPencils.P03.eventually_exists_original_material_signed_groups
+

@@ -60,11 +60,18 @@ theorem exists_projective_direction_independent_of_spans
     have hγ := ((hcharts i).2.1.differentiableOn (by simp)).mono (show Z' i ⊆ Z i from inter_subset_left)
     exact read.differentiable.comp_differentiableOn
       (((ell.differentiable.comp_differentiableOn hγ).inv (fun _ hx => hx.2)).smul hγ)
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
   let F := RealChartSpace (finrank ℝ C.ker)
   let e : C.ker ≃ₗ[ℝ] F := (finBasis ℝ C.ker).equivFun
   letI : NormedAddCommGroup C.ker := NormedAddCommGroup.induced C.ker F e e.injective
   letI : NormedSpace ℝ C.ker := NormedSpace.induced ℝ C.ker F e
-  let Q := (continuousFormRows.comp (kernelForm W C)).toContinuousLinearMap
+  let rows : C.ker →ₗ[ℝ] (X →L[ℝ] StrongDual ℝ X) := continuousFormRows.comp (kernelForm W C)
+  let Q : C.ker →L[ℝ] X →L[ℝ] StrongDual ℝ X :=
+    { toLinearMap := rows
+      cont := by
+        with_unfolding_all
+          exact LinearMap.continuous_of_finiteDimensional
+            (𝕜 := ℝ) (E := C.ker) (F' := X →L[ℝ] StrongDual ℝ X) rows }
   have hR (q : H) (hq : q ≠ 0) : R ≤ finrank ℝ (Q (q:C.ker)).range := by
     change R ≤ finrank ℝ (continuousFormRows (kernelForm W C (q:C.ker))).range
     rw [continuousFormRows_rank]
@@ -155,6 +162,8 @@ theorem exists_independent_projective_direction_tuple
       obtain ⟨z,hz,hdis,havoid⟩ := exists_projective_direction_independent_of_spans W C hW hsym J R
         hsingle hdouble hrank U hU hne φ hφ hi ell hn H L (by omega) (by omega)
       let br := Module.finBasisOfFinrankEq ℝ (rightAt W C (φ z)) (hlevel z hz)
+      letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+      letI : AddCommGroup (leftAt W C (φ z)) := Module.addCommMonoidToAddCommGroup ℝ
       let bl := Module.finBasisOfFinrankEq ℝ (leftAt W C (φ z))
         ((leftAt_finrank_eq_rightAt_of_square W C hsquare (φ z)).trans (hlevel z hz))
       let p : P := ⟨φ z,mem_image_of_mem φ hz,br,bl⟩

@@ -58,7 +58,7 @@ theorem SignedFrameAvoids.injective {Q : QuadraticForm ℝ X} {s : ℝ} {A : Set
   have hz : T (v-w) = 0 := by rw [map_sub,hvw,sub_self]
   by_contra hne
   have hp := (h (v-w) (sub_ne_zero.mpr hne)).1
-  simpa only [hz,map_zero,mul_zero] using hp
+  exact (lt_irrefl (0 : ℝ)) (by simpa only [hz,map_zero,mul_zero] using hp)
 
 /-- Compactness is used on the original unit sphere, with the actual
 linear evaluation map. Thus the whole family retains both the strict
@@ -137,3 +137,4 @@ theorem exists_open_definite_frames_avoiding_bad {ι : Type*} [Countable ι]
   exact havoid i z hz (he ▸ smul_ne_zero ht hne) (he ▸ D.smul_mem t hu)
 
 end CriticalEmbedding.SignedPencils.P03
+
