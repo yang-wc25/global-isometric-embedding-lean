@@ -306,7 +306,7 @@ private theorem cross_original (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i
     (onto : Surjective (L P u.1.1 (toMark u.2))) :
     (Display c lo (liftCoords (I := I) c u.2,u.1.2.val)).comp
       (Solve c lo (liftCoords (I := I) c u.2,u.1.1.val))=Cross u := by
-  ext y
+  ext y : 1
   let k := u.2
   let v := fun j => (k.2.1 j:ℝ)
   let coords := liftCoords (I := I) c k
@@ -315,6 +315,7 @@ private theorem cross_original (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i
   have lift := displayedSolve_original b g D raw z m ρ θ d ds δ C code ε P hf hs c k.1 hx v k.2.2 u.1.1 onto y
   exact read.trans (congrArg (L P u.1.2 (toMark k)) lift)
 
+include b in
 theorem cross_continuous (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (hd : ∀ s, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d s)) (hs : ContMDiff I 𝓘(ℝ,Values) ∞ Sols)
     (onto : ∀ (τ : ℝ) (k : Marks), Surjective (L P τ k)) :
@@ -339,6 +340,7 @@ theorem cross_continuous (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
   filter_upwards [hx] with u hu
   exact (cross_original b g D raw z m ρ θ d ds δ C code ε P hf hs c u hu (onto _ _)).symm
 
+include b in
 theorem path_mesh (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (hd : ∀ s, ContMDiff I 𝓘(ℝ,ℝ) ∞ (d s)) (hs : ContMDiff I 𝓘(ℝ,Values) ∞ Sols)
     (onto : ∀ (τ : ℝ) (k : Marks), Surjective (L P τ k)) :
@@ -351,7 +353,7 @@ theorem path_mesh (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     rw [hopen.interior_eq]
     change IsUnit (Cross ((s,s),x))
     have same : Cross ((s,s),x)=1 := by
-      ext y
+      ext y : 1
       exact (HeldSplitting.lift_spec _ _ (stressMetricForm_pos g (toMark x).1) (onto s _) y).1
     rw [same]
     exact isUnit_one
@@ -420,7 +422,7 @@ theorem chartComparison_smoothAt (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw
   intro j
   have eq : (Display c lo (y,t (j+1))).comp (Solve c lo (y,t j)) =
       (L P (t (j+1)) k).comp (R (t j) k) := by
-    ext f
+    ext f : 1
     let w := Solve c lo (y,t j) f
     have read := modelPath_original b D raw z m ρ θ d ds δ C code ε hf hs c c (mem_extChartAt_source (I := I) c)
       v s (t (j+1)) P w

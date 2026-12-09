@@ -360,6 +360,7 @@ theorem originalPath_right (P : Param) (s : ℝ) (hs : 3/4≤s) (k : Marks) :
       Hold (heldReferenceMark n (k.2.2.property.1.trans k.2.2.property.2) k.1) := by
   simp [originalPath,timeClock_right s hs]
 
+include b in
 /-- The complete mark underlying the Schur count includes one real
 homotopy time in addition to the full angular torus and the pulse. -/
 theorem chart_fee (large : 4≤n) :
@@ -437,6 +438,7 @@ theorem modelPath_clock_smooth (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i
     ((chartProbes_smooth D.atlas b c).comp (contDiff_fst.comp contDiff_fst).contDiffOn (fun _ h => h.1.1))
     contDiffOn_const (timeClock_smooth.comp contDiff_snd).contDiffOn
 
+include b in
 /-- A single original perturbation works in the entire material family,
 for the full torus, the closed pulse interval, and every homotopy time.
 Only the two endpoint stacks have to be onto. They are both true marks
