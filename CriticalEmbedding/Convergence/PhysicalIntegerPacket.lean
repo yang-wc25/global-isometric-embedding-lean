@@ -13,7 +13,7 @@ open scoped ContDiff Topology BigOperators
 namespace CriticalEmbedding.Convergence
 open Correction.Phase1 Installation Smoothing Endpoint
 
-variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+variable {n : ℕ} {M «ι» : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -99,7 +99,7 @@ theorem integerPacketLC_apply (G : M → Y) (e : OpenPartialHomeomorph M X) (CR 
     integerPacketLC G e CR CI a b y =
       let f := G ∘ (e.symm : X → M)
       let D := fderiv ℝ f y
-      let Γ := (D.adjoint.comp D).inverse (D.adjoint (fderiv ℝ (fderiv ℝ f) y a b))
+      let Γ := («D».adjoint.comp «D»).inverse («D».adjoint (fderiv ℝ (fderiv ℝ f) y a b))
       let L := fun (C : X → X) ↦ inner ℝ (fderiv ℝ C y a) b + inner ℝ (fderiv ℝ C y b) a -
         2 * inner ℝ Γ (C y)
       ((L CR : ℝ) : ℂ) + Complex.I * ((L CI : ℝ) : ℂ) := rfl
@@ -228,13 +228,13 @@ end Source
 
 /-- The transition price is chosen before the scale, centers and solves, on
 fixed physical carrier windows in the solving charts. -/
-def Smoothing.BufferedScalarAtlas.integerPacketTransitionCost [Fintype ι] (A : BufferedScalarAtlas ι n M)
-    (window : ι → Set M) (closed : ∀ i, IsClosed (window i))
+def Smoothing.BufferedScalarAtlas.integerPacketTransitionCost [Fintype «ι»] (A : BufferedScalarAtlas «ι» n M)
+    (window : «ι» → Set M) (closed : ∀ i, IsClosed (window i))
     (inside : ∀ i, window i ⊆ (A.chart i).source) (m : ℕ) : ℝ :=
   Classical.choose (A.exists_packet_transition_price window closed inside (m+2))
 
-theorem Smoothing.BufferedScalarAtlas.integerPacketTransitionCost_spec [Fintype ι] (A : BufferedScalarAtlas ι n M)
-    (window : ι → Set M) (closed : ∀ i, IsClosed (window i))
+theorem Smoothing.BufferedScalarAtlas.integerPacketTransitionCost_spec [Fintype «ι»] (A : BufferedScalarAtlas «ι» n M)
+    (window : «ι» → Set M) (closed : ∀ i, IsClosed (window i))
     (inside : ∀ i, window i ⊆ (A.chart i).source) (m : ℕ) :
     let T := A.integerPacketTransitionCost window closed inside m
     1 ≤ T ∧ ∀ c (s : {a : ℝ // 0 < a}), (s : ℝ) ≤ 1 → ∀ i b z,
@@ -246,11 +246,11 @@ theorem Smoothing.BufferedScalarAtlas.integerPacketTransitionCost_spec [Fintype 
 /-- All data are selected from the source phases, principal rows and numeric
 price tables before a field is placed. A chart pays only for packets whose
 closed body it actually observes. -/
-def integerPacketComponentData {N : ℕ} (chart : ι → OpenPartialHomeomorph M X) (source : Fin N → ι)
+def integerPacketComponentData {N : ℕ} (chart : «ι» → OpenPartialHomeomorph M X) (source : Fin N → «ι»)
     (Ω K : Fin N → Set X) (wavelength : Fin N → ℝ) (grade : Fin N → ℕ)
     (carrier : Fin N → X → ℂ) (principal : Fin N → X → X → X → ℂ)
     (value velocity err : Fin N → ℝ) (T δ : ℝ) (m : ℕ)
-    (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ) : QuarticComponentData n ι N := by
+    (meanValue : «ι» → X → ℝ) (meanError : «ι» → X → ℕ → ℝ) : QuarticComponentData n «ι» N := by
   classical
   exact {
     wavelength := wavelength
@@ -269,14 +269,14 @@ def integerPacketComponentData {N : ℕ} (chart : ι → OpenPartialHomeomorph M
 The normalized reference gives the source equation, the native atlas pays for
 the overlaps, and exactly one reference scaling restores the physical
 coefficient in the metric path. No price is required away from the carrier. -/
-theorem physicalIntegerMode_ready [Fintype ι] [T2Space M] {N : ℕ}
-    (A : BufferedScalarAtlas ι n M) (window : ι → Set M) (closed : ∀ i, IsClosed (window i))
-    (inside : ∀ i, window i ⊆ (A.chart i).source) (c : ι → X) (s : {a : ℝ // 0 < a})
+theorem physicalIntegerMode_ready [Fintype «ι»] [T2Space M] {N : ℕ}
+    (A : BufferedScalarAtlas «ι» n M) (window : «ι» → Set M) (closed : ∀ i, IsClosed (window i))
+    (inside : ∀ i, window i ⊆ (A.chart i).source) (c : «ι» → X) (s : {a : ℝ // 0 < a})
     (hs : (s : ℝ) ≤ 1) (Fbar : M → Y) (hF : ContMDiff IM IY ∞ Fbar) (μ δ : ℝ)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (m : ℕ)
-    (source : Fin N → ι) (Ω K : Fin N → Set X) (wavelength : Fin N → ℝ) (grade : Fin N → ℕ)
+    (source : Fin N → «ι») (Ω K : Fin N → Set X) (wavelength : Fin N → ℝ) (grade : Fin N → ℕ)
     (carrier : Fin N → X → ℂ) (principal : Fin N → X → X → X → ℂ) (value velocity err : Fin N → ℝ)
-    (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ)
+    (meanValue : «ι» → X → ℝ) (meanError : «ι» → X → ℕ → ℝ)
     (j : Fin N) (Z : Set X) (CR CI : X → X) (UR UI : X → Y)
     (openΩ : IsOpen (Ω j)) (compact : IsCompact (K j)) (sampleK : K j ⊆ Z) (sample : Z ⊆ Ω j)
     (inChart : Ω j ⊆ (A.nativeCharts c s (source j)).target)
@@ -290,14 +290,14 @@ theorem physicalIntegerMode_ready [Fintype ι] [T2Space M] {N : ℕ}
       value velocity err T δ m meanValue meanError
     ∀ packet : PlacedIntegerMode G e (Ω j) Z (K j) μ (wavelength j) (grade j)
       (value j) (velocity j) (err j) (carrier j) (principal j) (integerPacketLC G e CR CI) UR UI,
-      D.ModeReady (A.nativeCharts c s) (A.observationSet c s) Fbar ((s : ℝ)*μ) δ m j packet.mode ∧
+      «D».ModeReady (A.nativeCharts c s) (A.observationSet c s) Fbar ((s : ℝ)*μ) δ m j packet.mode ∧
       ∀ b, ∀ z ∈ A.observationSet c s b,
-        NativePacketBound (A.nativeCharts c s b) z (m+2) δ packet.mode.imagField (D.packetValue b z j) := by
+        NativePacketBound (A.nativeCharts c s b) z (m+2) δ packet.mode.imagField («D».packetValue b z j) := by
   classical
-  intro G e T D packet
+  intro G e T «D» packet
   let body := e.symm '' K j
-  have atlas (b : ι) := nativeChart_mem_maximalAtlas (A.smoothChart b) (c b) s
-  have read (b : ι) : A.observationSet c s b ⊆ (A.nativeCharts c s b).target :=
+  have atlas (b : «ι») := nativeChart_mem_maximalAtlas (A.smoothChart b) (c b) s
+  have read (b : «ι») : A.observationSet c s b ⊆ (A.nativeCharts c s b).target :=
     nativeOuterCutoff_support_in_chart (A.supportCutoff b) _ _
   have closedBody : IsClosed body :=
     (compact.image_of_continuousOn (e.symm.continuousOn.mono (sampleK.trans (sample.trans inChart)))).isClosed
@@ -310,7 +310,7 @@ theorem physicalIntegerMode_ready [Fintype ι] [T2Space M] {N : ℕ}
   have geometry := A.integerPacketTransitionCost_spec window closed inside m
   have hT : 1 ≤ T := geometry.1
   have hT0 : 0 ≤ T := zero_le_one.trans hT
-  have transitions (b : ι) (z : X) (hz : z ∈ A.observationSet c s b)
+  have transitions (b : «ι») (z : X) (hz : z ∈ A.observationSet c s b)
       (hb : (A.nativeCharts c s b).symm z ∈ body) :=
     geometry.2 c s hs (source j) b z hz (inWindow hb)
   have fieldFee : 0 ≤ packetTransitionPrice T (m+2) *
@@ -321,23 +321,23 @@ theorem physicalIntegerMode_ready [Fintype ι] [T2Space M] {N : ℕ}
       (integerModeWidthCost (wavelength j) δ (grade j) * err j) := by
     have ht : 0 ≤ packetTransportPrice T k := by unfold packetTransportPrice; positivity
     exact mul_nonneg ht (mul_nonneg (pow_nonneg (zero_le_one.trans (le_max_left _ _)) _) herr)
-  have charged (b : ι) (z : X) : 0 ≤ D.packetValue b z j ∧ ∀ k, 0 ≤ D.packetError b z k j := by
+  have charged (b : «ι») (z : X) : 0 ≤ «D».packetValue b z j ∧ ∀ k, 0 ≤ «D».packetError b z k j := by
     by_cases hb : (A.nativeCharts c s b).symm z ∈ body
     · change (A.nativeCharts c s b).symm z ∈ (A.nativeCharts c s (source j)).symm '' K j at hb
-      simpa only [D,integerPacketComponentData,if_pos hb] using And.intro fieldFee scalarFee
+      simpa only [«D»,integerPacketComponentData,if_pos hb] using And.intro fieldFee scalarFee
     · change (A.nativeCharts c s b).symm z ∉ (A.nativeCharts c s (source j)).symm '' K j at hb
-      simp only [D,integerPacketComponentData,if_neg hb,le_refl,implies_true,true_and]
-  have both (b : ι) (z : X) (hz : z ∈ A.observationSet c s b)
+      simp only [«D»,integerPacketComponentData,if_neg hb,le_refl,implies_true,true_and]
+  have both (b : «ι») (z : X) (hz : z ∈ A.observationSet c s b)
       (hb : (A.nativeCharts c s b).symm z ∈ body) :
-      NativePacketBound (A.nativeCharts c s b) z (m+2) δ packet.mode.realField (D.packetValue b z j) ∧
-      NativePacketBound (A.nativeCharts c s b) z (m+2) δ packet.mode.imagField (D.packetValue b z j) := by
+      NativePacketBound (A.nativeCharts c s b) z (m+2) δ packet.mode.realField («D».packetValue b z j) ∧
+      NativePacketBound (A.nativeCharts c s b) z (m+2) δ packet.mode.imagField («D».packetValue b z j) := by
     obtain ⟨src,sampled⟩ := bodySample _ hb
     change (A.nativeCharts c s b).symm z ∈ (A.nativeCharts c s (source j)).symm '' K j at hb
-    simpa only [D,integerPacketComponentData,if_pos hb] using
+    simpa only [«D»,integerPacketComponentData,if_pos hb] using
       placedIntegerMode_observed_positions (n:=n) packet (A.nativeCharts c s b) (atlas (source j)) (atlas b)
         order hδ.le hδ1 hT z (read b hz) src sampled (transitions b z hz hb)
-  have ready : D.ModeReady (A.nativeCharts c s) (A.observationSet c s) G μ δ m j packet.mode := by
-    apply D.modeReady_of_closed_body (A.nativeCharts c s) (A.observationSet c s) read G μ δ m j
+  have ready : «D».ModeReady (A.nativeCharts c s) (A.observationSet c s) G μ δ m j packet.mode := by
+    apply «D».modeReady_of_closed_body (A.nativeCharts c s) (A.observationSet c s) read G μ δ m j
       packet.mode body closedBody packet.realSupport packet.imagSupport
     · intro b y _ hy
       exact observedIntegerSymbols_off_body e (A.nativeCharts c s b) (carrier j) (principal j)
@@ -351,8 +351,8 @@ theorem physicalIntegerMode_ready [Fintype ι] [T2Space M] {N : ℕ}
       change (A.nativeCharts c s b).symm z ∈ (A.nativeCharts c s (source j)).symm '' K j at hb
       exact placedIntegerMode_observed_metric (n:=n) packet (A.nativeCharts c s b) (atlas (source j)) (atlas b)
         openΩ sample order hδ hδ1 hT herr z (read b hz) src sampled (transitions b z hz hb)
-        a d k hk (by simp only [D,integerPacketComponentData,if_pos hb,le_refl])
-  refine ⟨QuarticComponentData.ModeReady.of_normalized_reference D (A.nativeCharts c s)
+        a d k hk (by simp only [«D»,integerPacketComponentData,if_pos hb,le_refl])
+  refine ⟨QuarticComponentData.ModeReady.of_normalized_reference «D» (A.nativeCharts c s)
     (A.observationSet c s) s Fbar hF μ δ m j packet.mode packet.imagSmooth ready,?_⟩
   intro b z hz
   by_cases hb : (A.nativeCharts c s b).symm z ∈ body
@@ -362,45 +362,45 @@ theorem physicalIntegerMode_ready [Fintype ι] [T2Space M] {N : ℕ}
     exact ⟨zero.1.trans (charged b z).1,fun i hi ↦ (zero.2 i hi).trans (charged b z).1⟩
 
 /-- Closed carrier bodies present at a given observation. -/
-def activeIntegerPacketModes {N : ℕ} (chart : ι → OpenPartialHomeomorph M X)
-    (source : Fin N → ι) (K : Fin N → Set X) (b : ι) (z : X) : Finset (Fin N) := by
+def activeIntegerPacketModes {N : ℕ} (chart : «ι» → OpenPartialHomeomorph M X)
+    (source : Fin N → «ι») (K : Fin N → Set X) (b : «ι») (z : X) : Finset (Fin N) := by
   classical
   exact Finset.univ.filter (fun j ↦ (chart b).symm z ∈ (chart (source j)).symm '' K j)
 
 /-- The finite price ledger sums only the actual closed carrier bodies at
 this observation. This applies to the map price and every scalar error
 order, including the empty mode family. -/
-theorem integerPacketComponentData_fee_sum {N : ℕ} (chart : ι → OpenPartialHomeomorph M X)
-    (source : Fin N → ι) (Ω K : Fin N → Set X) (wavelength : Fin N → ℝ) (grade : Fin N → ℕ)
+theorem integerPacketComponentData_fee_sum {N : ℕ} (chart : «ι» → OpenPartialHomeomorph M X)
+    (source : Fin N → «ι») (Ω K : Fin N → Set X) (wavelength : Fin N → ℝ) (grade : Fin N → ℕ)
     (carrier : Fin N → X → ℂ) (principal : Fin N → X → X → X → ℂ)
     (value velocity err : Fin N → ℝ) (T δ : ℝ) (m : ℕ)
-    (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ) (b : ι) (z : X) :
+    (meanValue : «ι» → X → ℝ) (meanError : «ι» → X → ℕ → ℝ) (b : «ι») (z : X) :
     let D := integerPacketComponentData chart source Ω K wavelength grade carrier principal
       value velocity err T δ m meanValue meanError
     let active := activeIntegerPacketModes chart source K b z
-    (∑ j, D.packetValue b z j) = ∑ j ∈ active,
+    (∑ j, «D».packetValue b z j) = ∑ j ∈ active,
       packetTransitionPrice T (m+2) * integerModeNativePrice (wavelength j) δ (grade j) (value j) (velocity j) ∧
-    ∀ k, (∑ j, D.packetError b z k j) = ∑ j ∈ active,
+    ∀ k, (∑ j, «D».packetError b z k j) = ∑ j ∈ active,
       packetTransportPrice T k * (integerModeWidthCost (wavelength j) δ (grade j) * err j) := by
   classical
-  intro D active
+  intro «D» active
   constructor
-  · simp only [D,integerPacketComponentData,active,activeIntegerPacketModes,Finset.sum_filter]
+  · simp only [«D»,integerPacketComponentData,active,activeIntegerPacketModes,Finset.sum_filter]
   · intro k
-    simp only [D,integerPacketComponentData,active,activeIntegerPacketModes,Finset.sum_filter]
+    simp only [«D»,integerPacketComponentData,active,activeIntegerPacketModes,Finset.sum_filter]
 
 /-- A finite mean solve and one genuine placed integer solve per source
 mode give one physical quartic weight. Every observation uses the same
 family of selected global fields. The remaining scalar inequalities pay
 for finite sums of the original solver fees. -/
-theorem quarticWeight_of_placedIntegerModes [Fintype ι] [T2Space M] {N : ℕ}
-    (A : BufferedScalarAtlas ι n M) (window : ι → Set M) (closed : ∀ i, IsClosed (window i))
-    (inside : ∀ i, window i ⊆ (A.chart i).source) (c : ι → X) (s : {a : ℝ // 0 < a})
+theorem quarticWeight_of_placedIntegerModes [Fintype «ι»] [T2Space M] {N : ℕ}
+    (A : BufferedScalarAtlas «ι» n M) (window : «ι» → Set M) (closed : ∀ i, IsClosed (window i))
+    (inside : ∀ i, window i ⊆ (A.chart i).source) (c : «ι» → X) (s : {a : ℝ // 0 < a})
     (hs : (s : ℝ) ≤ 1) (Fbar : M → Y) (hF : ContMDiff IM IY ∞ Fbar) (μ δ : ℝ)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (m : ℕ)
-    (source : Fin N → ι) (Ω Z K : Fin N → Set X) (wavelength : Fin N → ℝ) (grade : Fin N → ℕ)
+    (source : Fin N → «ι») (Ω Z K : Fin N → Set X) (wavelength : Fin N → ℝ) (grade : Fin N → ℕ)
     (carrier : Fin N → X → ℂ) (principal : Fin N → X → X → X → ℂ) (value velocity err : Fin N → ℝ)
-    (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ)
+    (meanValue : «ι» → X → ℝ) (meanError : «ι» → X → ℕ → ℝ)
     (openΩ : ∀ j, IsOpen (Ω j)) (compact : ∀ j, IsCompact (K j))
     (sampleK : ∀ j, K j ⊆ Z j) (sample : ∀ j, Z j ⊆ Ω j)
     (inChart : ∀ j, Ω j ⊆ (A.nativeCharts c s (source j)).target)
@@ -415,14 +415,14 @@ theorem quarticWeight_of_placedIntegerModes [Fintype ι] [T2Space M] {N : ℕ}
     let T := A.integerPacketTransitionCost window closed inside m
     let D := integerPacketComponentData chart source Ω K wavelength grade carrier principal
       value velocity err T δ m meanValue meanError
-    D.MeanReady chart (A.observationSet c s) H G μ δ m P →
+    «D».MeanReady chart (A.observationSet c s) H G μ δ m P →
     (∀ j, ∃ (CR CI : X → X) (UR UI : X → Y),
       Nonempty (PlacedIntegerMode G (chart (source j)) (Ω j) (Z j) (K j) μ (wavelength j) (grade j)
         (value j) (velocity j) (err j) (carrier j) (principal j) (integerPacketLC G (chart (source j)) CR CI) UR UI)) →
-    (∀ b, ∀ z ∈ A.observationSet c s b, |t|^(i.val+1) * (D.meanValue b z + ∑ j, D.packetValue b z j) ≤
+    (∀ b, ∀ z ∈ A.observationSet c s b, |t|^(i.val+1) * («D».meanValue b z + ∑ j, «D».packetValue b z j) ≤
       velocityPrice * (h ^ (((i.val : ℝ)+1)/2-1/40) * δ ^ (-3*(i.val : ℝ)/2))) →
     (∀ b, ∀ z ∈ A.observationSet c s b, ∀ k ≤ m,
-      |t|^(i.val+1) * (D.meanError b z k + ∑ j, D.packetError b z k j) ≤ comparisonPrice * h^(2+1/8 : ℝ)) →
+      |t|^(i.val+1) * («D».meanError b z k + ∑ j, «D».packetError b z k j) ≤ comparisonPrice * h^(2+1/8 : ℝ)) →
     ∃ V : Fin N → QuarticModeField n M,
       (∀ j, ∃ (CR CI : X → X) (UR UI : X → Y),
         ∃ packet : PlacedIntegerMode G (chart (source j)) (Ω j) (Z j) (K j) μ (wavelength j) (grade j)
@@ -432,23 +432,23 @@ theorem quarticWeight_of_placedIntegerModes [Fintype ι] [T2Space M] {N : ℕ}
         Nonempty (QuarticWeightPrices i H (QuarticWeight.fromComponents wavelength P V) Fbar (chart b) z m
           t σ h δ velocityPrice comparisonPrice) := by
   classical
-  intro chart G σ T D mean solve moveCost errorCost
+  intro chart G σ T «D» mean solve moveCost errorCost
   choose CR CI UR UI packets using solve
   let packet (j : Fin N) := (packets j).some
   let V (j : Fin N) := (packet j).mode
-  have physicalMean := QuarticComponentData.MeanReady.of_normalized_reference D chart (A.observationSet c s)
+  have physicalMean := QuarticComponentData.MeanReady.of_normalized_reference «D» chart (A.observationSet c s)
     H s Fbar hF μ δ m P mean
-  have ready (j : Fin N) : D.ModeReady chart (A.observationSet c s) Fbar σ δ m j (V j) :=
+  have ready (j : Fin N) : «D».ModeReady chart (A.observationSet c s) Fbar σ δ m j (V j) :=
     (physicalIntegerMode_ready A window closed inside c s hs Fbar hF μ δ hδ hδ1 m source Ω K wavelength
       grade carrier principal value velocity err meanValue meanError j (Z j) (CR j) (CI j) (UR j) (UI j)
       (openΩ j) (compact j) (sampleK j) (sample j) (inChart j) (inWindow j) (order j) (hvalue j) (herr j)
       (exterior j) (packet j)).1
   refine ⟨V,fun j ↦ ⟨CR j,CI j,UR j,UI j,packet j,rfl⟩,?_⟩
   intro b z hz
-  refine ⟨⟨D.meanValue b z,D.packetValue b z,fun k ↦ D.meanError b z k + ∑ j, D.packetError b z k j,
+  refine ⟨⟨«D».meanValue b z,«D».packetValue b z,fun k ↦ «D».meanError b z k + ∑ j, «D».packetError b z k j,
     (physicalMean b z hz).1,fun j ↦ (ready j b z hz).1,moveCost b z hz,errorCost b z hz,?_⟩⟩
   intro k hk a d
-  exact ⟨quarticWeightSlot_of_componentGerms D b H Fbar (chart b) σ δ a d z k P V
+  exact ⟨quarticWeightSlot_of_componentGerms «D» b H Fbar (chart b) σ δ a d z k P V
     ((physicalMean b z hz).2 k hk a d).some (fun j ↦ ((ready j b z hz).2 k hk a d).some)⟩
 
 end CriticalEmbedding.Convergence
