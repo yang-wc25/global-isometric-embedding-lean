@@ -218,16 +218,16 @@ def MixedIntegerWord.withFoldedSource (D : Word) (j : S ≃ₗ[ℝ] SymmetricSqu
 /-- All cross-chart readings used by the mixed solver are now conclusions
 of the single source construction on the global material phases. -/
 theorem MixedIntegerWord.withFoldedSource_reads (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) (site : Site)
-    (phase : κ → M → ℝ) (λ₀ : κ → ℝ) (U V Z : Weight) (stage : Fin 3) (mask : X → ℝ)
+    (phase : κ → M → ℝ) («λ₀» : κ → ℝ) (U V Z : Weight) (stage : Fin 3) (mask : X → ℝ)
     (inside : D.domain ⊆ (site.chart D.source).target) :
-    let L := site.withMaterialPhases phase λ₀
+    let L := site.withMaterialPhases phase «λ₀»
     let W := D.withFoldedSource j L U V Z stage mask
     ∀ b, W.reads j (L.chart W.source) (L.chart b) mask (L.forcing U V Z stage b) := by
   intro L W
   exact W.reads_all_charts j L U V Z stage mask inside rfl
-    (fun b y hy hit ↦ U.materialAgreement_of_pullback site phase λ₀ (inside hy) hit)
-    (fun _ b y hy hit ↦ V.materialAgreement_of_pullback site phase λ₀ (inside hy) hit)
-    (fun _ b y hy hit ↦ Z.materialAgreement_of_pullback site phase λ₀ (inside hy) hit)
+    (fun b y hy hit ↦ U.materialAgreement_of_pullback site phase «λ₀» (inside hy) hit)
+    (fun _ b y hy hit ↦ V.materialAgreement_of_pullback site phase «λ₀» (inside hy) hit)
+    (fun _ b y hy hit ↦ Z.materialAgreement_of_pullback site phase «λ₀» (inside hy) hit)
 
 section NativeSource
 variable {J : Type*} [Fintype J] [DecidableEq J] [Fintype ι] [T2Space M]
@@ -310,13 +310,13 @@ structure MixedWordNativeSource (j : S ≃ₗ[ℝ] SymmetricSquare X) (D : Word)
       ⟨Real.sqrt (L.amplitude^D.exponent),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
     let e := L.chart D.source
     let φ := L.phase D.source
-    let λ₀ := L.wavelength D.source
-    let Q := quarticSourcePrice (U.carriers φ λ₀) (V.carriers φ λ₀) (Z.carriers φ λ₀) N first second third
+    let «λ₀» := L.wavelength D.source
+    let Q := quarticSourcePrice (U.carriers φ «λ₀») (V.carriers φ «λ₀») (Z.carriers φ «λ₀») N first second third
     ForcingJet N ell D.domain D.samples mask cutoffPrice ∧
     (∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0) ∧
-    FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label φ λ₀) e N ell D.domain D.samples first ∧
-    (1 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer V.weight V.label φ λ₀) e N ell D.domain D.samples second) ∧
-    (2 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer Z.weight Z.label φ λ₀) e N ell D.domain D.samples third) ∧
+    FullVelocityJetTable (WeightCarrierTable.integer U.weight U.label φ «λ₀») e N ell D.domain D.samples first ∧
+    (1 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer V.weight V.label φ «λ₀») e N ell D.domain D.samples second) ∧
+    (2 ≤ i.val → FullVelocityJetTable (WeightCarrierTable.integer Z.weight Z.label φ «λ₀») e N ell D.domain D.samples third) ∧
     2^N*cutoffPrice*(‖integerFeedbackStressRead j‖*(forcingTransitionPrice 1 N*(Q D.label i+Q (-D.label) i))) ≤ D.seed
 
 /-- Construct all source and observation fields of one mixed stage from

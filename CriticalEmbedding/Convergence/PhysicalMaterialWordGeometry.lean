@@ -334,8 +334,11 @@ cell and the integer word. No row operator or phase array is a separate
 patch field. -/
 structure MaterialWordPatch (L : Site) (j : S ≃ₗ[ℝ] SymmetricSquare X) (i : ι)
     (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] (q : ℕ) where
-  exponent determinant : ℝ
-  domain samples body : Set X
+  exponent : ℝ
+  determinant : ℝ
+  domain : Set X
+  samples : Set X
+  body : Set X
   frame : X → E q →L[ℝ] Y
   strength : X → E q →L[ℝ] E q
   center : X
