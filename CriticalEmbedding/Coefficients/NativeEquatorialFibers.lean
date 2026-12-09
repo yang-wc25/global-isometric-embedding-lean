@@ -91,13 +91,15 @@ variable (D : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : F
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J]
+  (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
-local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
-local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
-local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
-local notation "Inc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c (fun _ => 1)
+local notation "Hold" => originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C ε
+local notation "K" => (fun a : Torus (n/20) => (Hold (x,a,s)).ker)
+local notation "Rows" => (fun _ : Torus (n/20) => originalMaskedOptional (I := I₀) D raw z sf ds x)
+local notation "Inc" => NonpolarIncidence (n := n) (E := Nrm x) (V := Old x) (J := J) z.oldRows K Rows c (fun _ => 1)
 
 theorem original_sectionValue (a : Angles) (B : OldLine n → FourEnergy →ₗ[ℝ] Nrm x)
     (u : J → Old x →L[ℝ] Nrm x) (Q : Old x) :
@@ -130,7 +132,7 @@ theorem original_root_admissible (a : Angles) (l : UnitLeft (Nrm x))
 squares, and all finite angular coefficients furnish the equivalence. -/
 def original_small_inclusion :
     ContinuousMap.HomotopyEquiv {j : Inc // Small z.oldRows K Rows c (fun _ => 1) j} Inc :=
-  small_inclusion_equiv z.oldRows K Rows c (fun _ => 1)
+  small_inclusion_equiv (n := n) (E := Nrm x) (V := Old x) (J := J) z.oldRows K Rows c (fun _ => 1)
 
 theorem original_small_inclusion_over_mark (j : Inc) (τ : unitInterval) :
     (homotopy z.oldRows K Rows c (fun _ => 1) τ j).val.1=j.val.1 := rfl
@@ -218,7 +220,8 @@ theorem choose_mixed_endpoint_root_free (b : Module.Basis (Fin n) ℝ (CriticalE
       Installed b D raw z sf ds seed m ρ θ d δ C code e (lo := lo) (hi := hi) ∧
       ∃ (t : Finset Angles) (c₁ : t → Freq →₀ ℂ) (u : ∀ x : M, Icc lo hi → t → Old x →L[ℝ] Nrm x),
         ∀ (x : M) (s : Icc lo hi) (a : Angles) (l : UnitLeft (Nrm x)),
-          ∃ Q∈(originalIntegerHeld D raw z m ρ θ d ds δ C code e (x,a,s)).ker,
+          ∃ Q∈(originalIntegerHeld (I := I₀) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+            (lo := lo) (hi := hi) (code := code) D raw z m ρ θ d ds δ C e (x,a,s)).ker,
             inner ℝ (l:Nrm x) (originalFourierResidual D raw z sf ds x (fun _ => (seed.normalColumn x).toLinearMap) a Q+
               angularPolynomialValue c₁ (u x s) a Q)≠0 := by
   obtain ⟨e,he,κ,hκ,geometry,marks,mixed,kernel,endpoint⟩ := PolynomialEndpoint.choose_mixed_endpoint
