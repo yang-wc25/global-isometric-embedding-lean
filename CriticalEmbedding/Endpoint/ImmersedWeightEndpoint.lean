@@ -349,7 +349,12 @@ end Preparation
 
 section Endpoint
 
-open scoped Bundle
+private local instance (priority := 2500) immersedWeightRiemannianENorm
+    [RiemannianBundle (TangentSpace IM : M → Type _)] (x : M) :
+    ENorm (TangentSpace IM x) :=
+  letI : NormedAddCommGroup (TangentSpace IM x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+  SeminormedAddGroup.toESeminormedAddMonoid.toENorm
 
 variable [CompactSpace M] [T2Space M]
 
