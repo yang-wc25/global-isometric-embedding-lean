@@ -1,0 +1,61 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "lean-builder-1796843580006",
+  "timestamp_utc": "2026-12-09T19:19:12Z",
+  "commit_sha": "7f37125e47bc6dd11cbf5497a1d926d6aa061bb9",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 27,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P03.MaterialAngularFailureCover",
+    "CriticalEmbedding.SignedPencils.P03.MovingMeasuredStressForms"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P03/MaterialAngularFailureCover.lean": {
+      "bytes": 7947,
+      "git_blob_sha": "a55a730baf8b17d34c9330359e1830acde965236"
+    },
+    "CriticalEmbedding/SignedPencils/P03/MovingMeasuredStressForms.lean": {
+      "bytes": 18634,
+      "git_blob_sha": "25f3d9d5263790a8e61932d48cf162009bc31ce5"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P03.MaterialAngularFailureCover CriticalEmbedding.SignedPencils.P03.MovingMeasuredStressForms",
+      "exit_code": 1,
+      "duration_sec": 329.27,
+      "output_bytes": 697798
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 164393,
+      "git_blob_sha": "5b9bbde60a66ece5db7388261e956aac29201d1a"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 389.27
+}
