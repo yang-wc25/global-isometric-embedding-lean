@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NormalCycleRepresentatives
+import CriticalEmbedding.Coefficients.NormalProductPatches
 import CriticalEmbedding.Coefficients.NativeRelativeDiskClasses
 
 /-!

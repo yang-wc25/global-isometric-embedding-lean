@@ -1,5 +1,4 @@
 import CriticalEmbedding.Coefficients.IntegralHomologyComparison
-import CriticalEmbedding.Coefficients.NormalProductPatches
 
 /-!
 # Integral chains representing normal classes
