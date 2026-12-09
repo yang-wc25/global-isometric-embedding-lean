@@ -82,9 +82,13 @@ theorem ae_radial_pair_fiber (U : Set Src) (oU : IsOpen U)
     have dG : HasFDerivAt (fun q => g (q,z.2)) L z.1 := dg.differentiableAt.hasFDerivAt
     have dr : HasFDerivAt (fun q => read (q,z.2)) (b.comp L) z.1 := by
       change HasFDerivAt (fun q => materialGraphEvaluation (F z.2) (g (q,z.2))) _ _
-      simp_rw [affine]
+      have affineRead :
+          (fun q : Q => materialGraphEvaluation (F z.2) (g (q,z.2))) =
+          (fun q : Q => materialGraphEvaluation (F z.2) 0 + b (g (q,z.2))) :=
+        funext fun q => affine (F z.2) (g (q,z.2))
+      rw [affineRead]
       simpa only [zero_add] using
-        (hasFDerivAt_const z.1 (materialGraphEvaluation (F z.2) 0)).add (b.hasFDerivAt.comp z.1 dG)
+        (hasFDerivAt_const (materialGraphEvaluation (F z.2) 0) z.1).add (b.hasFDerivAt.comp z.1 dG)
     have eq : (fderiv ℝ read z).comp insert=b.comp L :=
       ((((smooth.contDiffAt (oU.mem_nhds hz.1)).differentiableAt (by simp)).hasFDerivAt).comp z.1 di).unique dr
     have sur : Surjective (fderiv ℝ read z) := by

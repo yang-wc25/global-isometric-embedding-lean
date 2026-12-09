@@ -285,7 +285,7 @@ theorem markedFrameSchurEquations_rank (s : B) (he : embed s=W.subtype) (ha : �
     exact schurFramePivot_self _
   have eq : movingJointSchurEquations W C P u L R=F ∘ f :=
     funext fun t => (markedFrameSchurEquations_fixed W C P u L R embed axis s he ha t).symm
-  have ds : DifferentiableAt ℝ f z := differentiableAt_const.prodMk differentiableAt_id
+  have ds : DifferentiableAt ℝ f z := (differentiableAt_const s).prodMk differentiableAt_id
   have bound := movingJointSchur_rank W C P u L R Λ sym indL indR dimW pos radial ne J double
   rw [eq,fderiv_comp z (sm.differentiableAt (by simp)) ds] at bound
   exact bound.trans (Submodule.finrank_mono (LinearMap.range_comp_le_range _ _))

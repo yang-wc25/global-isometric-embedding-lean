@@ -164,7 +164,7 @@ theorem originalDirection_add_radial {v «ω» : Ang} {l dl : Nrm x} {a : HostCo
   have dv : DifferentiableAt ℝ V 0 := originalValue_differentiable (n := n) (M := M)
     (pos := pos) (Nmin := Nmin) (f := f) D raw z sf ds x c a u v «ω» q hq
   let H t := inner ℝ l (V t)
-  have dH : DifferentiableAt ℝ H 0 := differentiableAt_const.inner ℝ dv
+  have dH : DifferentiableAt ℝ H 0 := (differentiableAt_const l).inner ℝ dv
   have q0 : q 0∈K (AngleLift v) := by simpa only [zero_smul,add_zero] using live.self_of_nhds
   have z₀ : H 0=0 := by simpa only [H,V,zero_smul,add_zero] using hit (q 0) q0
   have extra : HasDerivAt (fun t : ℝ => (t*r)*H t) 0 0 := by

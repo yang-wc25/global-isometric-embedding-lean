@@ -217,7 +217,7 @@ theorem slice_radial_branch {N a : ℕ} (e : RealChartSpace N ≃L[ℝ] X)
   · exact e.contDiff.comp_contDiffOn ((fun y hy => ((b.analytic y hy).contDiffAt.of_le (by simp)).contDiffWithinAt :
         ContDiffOn ℝ ∞ b.map b.domain).comp smooth.contDiffOn (fun _ hy => hy))
   · intro x hx
-    have dt : HasFDerivAt t j x := by simpa only [zero_add] using (hasFDerivAt_const x z).add j.hasFDerivAt
+    have dt : HasFDerivAt t j x := by simpa only [zero_add] using (hasFDerivAt_const z x).add j.hasFDerivAt
     have hm := (b.analytic (t x) hx).differentiableAt.hasFDerivAt
     rw [show fderiv ℝ φ x=e.toContinuousLinearMap.comp ((fderiv ℝ b.map (t x)).comp j) from
       (e.toContinuousLinearMap.hasFDerivAt.comp x (hm.comp x dt)).fderiv]
