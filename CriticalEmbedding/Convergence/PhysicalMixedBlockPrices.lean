@@ -196,8 +196,9 @@ theorem exists_early_mixedBlock (A : BufferedScalarAtlas «ι» n M) (P : MixedP
       4*K ≤ block.velocityPrice ∧ 4*E+2^m*(10*K^2) ≤ block.comparisonPrice ∧
       CorrectionSourceObservation A block (quarticFeedbackOrder m depth) ∧
       ∀ L : Site, L.atlas = A → L.window = P.window →
-        (∀ i : Fin 3, let fee := mixedChainPrices (q := q) j β basis L (R i) (rates i)
-          (quarticFeedbackBase m depth i) depth (i.val+2) p
+        (∀ i : Fin 3,
+          let fee := mixedChainPrices (q := q) j β basis L (R i) (rates i)
+            (quarticFeedbackBase m depth i) depth (i.val+2) p
           fee.1 ≤ K ∧ fee.2 ≤ E) ∧
         (L.amplitude ≤ cap → ∀ i : Fin 3, physicalFeedbackGain r ≤ (rates i).gap →
           (mixedUnitFees (κ := κ) («ι» := «ι») (q := q) (M := M) j β basis (R i)
@@ -215,8 +216,8 @@ theorem exists_early_mixedBlock (A : BufferedScalarAtlas «ι» n M) (P : MixedP
     (quarticFeedbackOrder m depth) error velocity
   refine ⟨total.1,total.2,cap,totalSpec.1,totalSpec.2.1,totalSpec.2.2.1,totalSpec.2.2.2.1,
     capSpec.1,capSpec.2.1,block,grade,exponent,?_,?_,observation,?_⟩
-  · simpa only [movement] using (le_refl (4*total.1))
-  · simpa only [comparison] using (le_refl (4*total.2+2^m*(10*total.1^2)))
+  · rw [movement]; exact le_rfl
+  · rw [comparison]; exact le_rfl
   intro L atlas window
   constructor
   · intro i
