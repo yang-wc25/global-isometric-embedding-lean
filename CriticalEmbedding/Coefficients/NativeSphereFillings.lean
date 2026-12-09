@@ -187,7 +187,8 @@ theorem restore_continuous (i : ι) : Continuous (fun v : simplexBody J => resto
   · by_cases mem : i∈s.erase a
     · simp only [restore,if_neg eq,dif_pos mem]
       exact (continuous_apply _).comp continuous_subtype_val
-    · simp [restore,eq,mem]
+    · simpa only [restore,if_neg eq,dif_neg mem] using
+        (continuous_const : Continuous (fun _ : simplexBody J => (0 : ℝ)))
 
 /-- Omit the named vertex and recover it by the sum equation; all other
 inactive coordinates remain identically zero. -/
