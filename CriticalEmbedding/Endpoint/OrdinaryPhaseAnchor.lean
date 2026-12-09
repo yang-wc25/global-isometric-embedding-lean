@@ -721,8 +721,7 @@ theorem registeredOrdinaryModel_uniform_with_difference {pos : 0<n} (j : S ≃�
         ((DifferentiableAt ℝ (total ε) y ↔ DifferentiableAt ℝ raw y) ∧
         (DifferentiableAt ℝ (total ε) y → dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ) ∧
         (∀ (J : ℕ) (Ω₀ Ω₁ : Set (Eu n)) (initial : MainPacket.Event Lab d → ℝ) (history : ShapePrices),
-          ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ R price : ℝ,
-          JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w (frame ε)) R →
+          ShapeInputs J Ω₀ Ω₁ initial history w (frame ε) → 1≤J → ∀ price : ℝ,
           JetBudget J nativeScale w.domain w.observations (shapeResidual w (frame ε)) price →
           y ∈ w.observations → ∀ (Hout : Type*) [NormedAddCommGroup Hout] [NormedSpace ℝ Hout]
             (T : Eu q →L[ℝ] Hout),
@@ -772,7 +771,7 @@ theorem registeredOrdinaryModel_uniform_with_difference {pos : 0<n} (j : S ≃�
   have modelDiff (der : DifferentiableAt ℝ (total ε) y) :
       dist (physicalShapeJetAt (total ε) y) (physicalShapeJetAt raw y) < δ := eqJet ▸ bound der
   refine ⟨smoothEq.trans rawSmooth,modelDiff,?_⟩
-  intro J Ω₀ Ω₁ initial history hist hJ R bill reader budget seen Hout instG instV T real anchor
+  intro J Ω₀ Ω₁ initial history hist hJ bill budget seen Hout instG instV T real anchor
   exact terminalPhysicalShape_jetDistance_of_model_difference j w (frame ε) hist hJ budget raw y seen
     ⟨relative,diffBound⟩ T
 
@@ -824,7 +823,12 @@ theorem registeredOrdinaryModel_uniform {pos : 0<n} (j : S ≃ₗ[ℝ] Symmetric
   refine ⟨r,hr,?_⟩
   intro y hy
   obtain ⟨anchor,small⟩ := paid y hy
-  exact ⟨anchor,fun ε inside => (small ε inside).1⟩
+  refine ⟨anchor,?_⟩
+  intro ε inside
+  obtain ⟨⟨regular,bound,physical⟩,_⟩ := small ε inside
+  refine ⟨regular,bound,?_⟩
+  intro J Ω₀ Ω₁ initial history hist hJ _R price _reader
+  exact physical J Ω₀ Ω₁ initial history hist hJ price
 
 end Affine
 
