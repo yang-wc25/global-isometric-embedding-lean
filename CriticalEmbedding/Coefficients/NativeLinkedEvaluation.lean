@@ -84,15 +84,15 @@ local notation "Mk" => ProjectiveMark (E := Nrm x) z.oldRows
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
 local notation "compression" => fullEnergyCompression (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
-local notation "good" a => {p : EnergyTangentProduct (a : Sphere).val × Pol |
-  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (a : Sphere).val p.1) p.2 α)}
+local notation "good" a => {p : EnergyTangentProduct (Subtype.val (a : Sphere)) × Pol |
+  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val (a : Sphere)) (Prod.fst p)) (Prod.snd p) α)}
 local notation "except" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (q.1.val,q.2)∉except} : Set (Sphere×Pol))
+local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
 local notation "ambientGood" => prescribedEnergyGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
 local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
-local notation "hemi" a => (energyProductHemisphere R hR a).prod (OpenPartialHomeomorph.refl Pol)
+local notation "hemi" a => OpenPartialHomeomorph.prod (energyProductHemisphere R hR a) (OpenPartialHomeomorph.refl Pol)
 local notation "atMark" => fullEnergyMarkedRoot (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c
 
@@ -117,7 +117,7 @@ local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) 
 open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCarriers
   ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
 open CategoryTheory MarkedSliceProduct
-local notation "smallBad" => ({v : Sphere | (v.val,(0 : Pol))∈except} : Set Sphere)
+local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
 local notation "smallG" => prescribedSmallGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "smallGood" => ((Subtype.val : smallBadᶜ → Sphere) ⁻¹' smallG)
@@ -127,8 +127,8 @@ open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
 local notation "inclP" => deletedAmbientInclusion (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "fDisc" => retainedDiscriminantInclusion D raw z m ρ sf θ d ds δ C code ε x s c R
-local notation "inclD" => (⟨fDisc,by exact ((((continuous_subtype_val.comp continuous_subtype_val).prodMk
-  continuous_const).subtype_mk _).subtype_mk _)⟩ : C(smallDisc,Disc))
+local notation "inclD" => (⟨fDisc,Continuous.subtype_mk (Continuous.subtype_mk
+  (Continuous.prodMk (continuous_subtype_val.comp continuous_subtype_val) continuous_const) _) _⟩ : C(smallDisc,Disc))
 local notation "Charts" q => EnergySliceProductCharts D raw z m ρ sf θ d ds δ C code ε x s c b R q
 local notation "Real" q B U V => EnergySliceProductCharts.Realization D raw z m ρ sf θ d ds δ C code ε
   x s c b R hR q B U V
@@ -138,14 +138,15 @@ local notation "canonical" => Module.finBasisOfFinrankEq ℝ (Nrm x)
   (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
 local notation "μ" => EnergySliceProductCharts.fullMark D raw z m ρ sf θ d ds δ C code ε x s c b R
   hR hf hs metric η frames canonical
-local notation "ν" => (μ).comp inclD
+local notation "ν" => ContinuousMap.comp μ inclD
 local notation "φ" => TopCat.ofHom (globalLift full ν μ inclD (fun _ => rfl))
 local notation "τ" => fullFlip full ν
 local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
-variable (T : Z)
+variable (T : MatchedEnergyRoom (f := f) (lo := lo) (hi := hi) (code := code)
+  D raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames)
 local notation "p" => T.center
 local notation "H" => T.physical
 local notation "a" => T.center.val.val
@@ -154,9 +155,9 @@ local notation "eL" => hemi a
 local notation "j₀" => T.boxes.target
 local notation "N₀" => T.boxes.sourceBound
 local notation "f₀" => EnergySliceProductCharts.inclusionGerm D raw z m ρ sf θ d ds δ C code ε x s c R p
-local notation "src" => carrier (H).small (H).big f₀ j₀ N₀
-local notation "Bs" => (neighborhood (H).small src).val
-local notation "Bl" => (neighborhood (H).big j₀).val
+local notation "src" => carrier T.physical.small T.physical.big f₀ j₀ N₀
+local notation "Bs" => Subtype.val (neighborhood T.physical.small src)
+local notation "Bl" => Subtype.val (neighborhood T.physical.big j₀)
 local notation "rS" => realized eS (smallBadᶜ) Bs
 local notation "rL" => realized eL remaining Bl
 local notation "locS" => ((Subtype.val : smallDisc → (smallBadᶜ)) ⁻¹' rS)
@@ -178,22 +179,24 @@ local notation "smallN" => smallNodes τ υ φ inclP F
 local notation "largeN" => largeNodes τ υ φ inclP F
 local notation "X₁" => (Atlas.PullbackTotal full ν)
 local notation "X₂" => (Atlas.PullbackTotal full μ)
-local notation "π₁" => (TopCat.ofHom (⟨fun w : X₁ => w.val.1.val,
+local notation "π₁" => (TopCat.ofHom (⟨fun w : X₁ => Subtype.val (Prod.fst (Subtype.val w)),
   continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)⟩ : C(X₁,smallBadᶜ)))
 local notation "π₂" => fullEnergyCarrierFoot D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames
 local notation "Patch" t => EnergyOrientationPatch D raw z m ρ sf θ d ds δ C code ε x s c b R
-  (t : Disc).val.val.1 (t : Disc).val.val.2
+  (Prod.fst (Subtype.val (Subtype.val (t : Disc)))) (Prod.snd (Subtype.val (Subtype.val (t : Disc))))
 
-variable (P₀ : (t : Disc) → Patch t)
+variable (P₀ : (t : Disc) → EnergyOrientationPatch (f := f) (lo := lo) (hi := hi) (code := code)
+    D raw z m ρ sf θ d ds δ C ε x s c b R (Prod.fst (Subtype.val (Subtype.val t)))
+    (Prod.snd (Subtype.val (Subtype.val t))))
 open NestedCarrierResolution
-local notation "atE" t => (t : Disc).val.val.1
+local notation "atE" t => Prod.fst (Subtype.val (Subtype.val (t : Disc)))
 local notation "chartE" => (fun t : Disc => hemi (atE t))
-local notation "coords" => (fun t : Disc => (P₀ t).coord)
+local notation "coords" => (fun t : Disc => EnergyOrientationPatch.coord (P₀ t))
 local notation "guards" => fullEnergyRoomGuard D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "JJ" => FullEnergyRoomIndex D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "fullRoom" => RealizedAtlas.room remaining trueGood chartE coords guards
 local notation "fullN" => RealizedAtlas.carrierNodes remaining trueGood chartE coords guards υ π₂ (fun _ => rfl)
-local notation "πD" => (TopCat.ofHom (⟨fun w : X₁ => w.val.1,continuous_fst.comp continuous_subtype_val⟩ : C(X₁,smallDisc)))
+local notation "πD" => (TopCat.ofHom (⟨fun w : X₁ => Prod.fst (Subtype.val w),continuous_fst.comp continuous_subtype_val⟩ : C(X₁,smallDisc)))
 local notation "feet" => footprint D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames
 
 
@@ -224,12 +227,12 @@ local notation "comm₁" => (show τ ≫ id₁=id₁ ≫ τ from by simp only [C
 local notation "comm₂" => (show τ ≫ φ=φ ≫ υ from TopCat.ext fun _ => rfl)
 local notation "pres" => (show MapsTo inclP smallGood trueGood from fun _ h => h)
 local notation "pres₂" => (show MapsTo id₂ trueGood trueGood from fun _ h => h)
-local notation "send₁" => (fun (l : L) => (show MapsTo id₁ (N l).val.1 (smallN (getM l)).val.1 from fun _ h => h))
-local notation "send₂" => (fun (l : L) => (show MapsTo φ (N l).val.1 (fullN (getF l)).val.1 from
-  fun _ h => l.property.1 ((F (getM l)).parameter_maps h.1)))
-local notation "land₁" => (fun (l : L) => (show MapsTo inclP (smallN (getM l)).val.2 (N l).val.2 from
-  fun _ h => l.property.1 ((F (getM l)).parameter_maps h)))
-local notation "land₂" => (fun (l : L) => (show MapsTo id₂ (fullN (getF l)).val.2 (N l).val.2 from fun _ h => h))
+local notation "send₁" => (fun (l : L) => (show MapsTo id₁ (Prod.fst (Subtype.val (N l))) (Prod.fst (Subtype.val (smallN (getM l)))) from fun _ h => h))
+local notation "send₂" => (fun (l : L) => (show MapsTo φ (Prod.fst (Subtype.val (N l))) (Prod.fst (Subtype.val (fullN (getF l)))) from
+  fun _ h => (And.left (Subtype.property l)) (MatchedNormalCarriers.Rooms.parameter_maps (F (getM l)) (And.left h))))
+local notation "land₁" => (fun (l : L) => (show MapsTo inclP (Prod.snd (Subtype.val (smallN (getM l)))) (Prod.snd (Subtype.val (N l))) from
+  fun _ h => (And.left (Subtype.property l)) (MatchedNormalCarriers.Rooms.parameter_maps (F (getM l)) h)))
+local notation "land₂" => (fun (l : L) => (show MapsTo id₂ (Prod.snd (Subtype.val (fullN (getF l)))) (Prod.snd (Subtype.val (N l))) from fun _ h => h))
 open NestedFlagTransport SignedNormalTotalHomotopy
 local notation "v₁" => onCover τ N τ smallN getM id₁ send₁
 local notation "v₂" => onCover τ N υ fullN getF φ send₂

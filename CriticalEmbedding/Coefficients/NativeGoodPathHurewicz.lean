@@ -82,7 +82,7 @@ local notation "SmallG" => prescribedSmallGood (n := n) (M := M) (pos := pos) (N
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "LargeG" => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R IdP
-local notation "ZeroG" => ({v : LargeG | v.val.2=0})
+local notation "ZeroG" => ({v : LargeG | Prod.snd (Subtype.val v)=0})
 
 local notation "Fpair" => nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R

@@ -73,21 +73,21 @@ variable (R : OldLine n → ℝ)
 local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
-local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
+local notation "SmallInc" => {y : EnergyInc // Prod.snd (Prod.snd (Subtype.val y))=0}
 local notation "Bad" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
 local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
 
-local notation "SmallBad" => ({a : SphereFam | (a.val,(0:Pol))∈Bad IdP})
-local notation "LargeBad" => ({p : SphereFam×Pol | (p.1.val,p.2)∈Bad IdP})
+local notation "SmallBad" => ({a : SphereFam | (Subtype.val a,(0:Pol))∈Bad IdP})
+local notation "LargeBad" => ({p : SphereFam×Pol | (Subtype.val (Prod.fst p),Prod.snd p)∈Bad IdP})
 
 
 local notation "SmallG" => prescribedSmallGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 local notation "LargeG" => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R IdP
-local notation "ZeroG" => ({v : LargeG | v.val.2=0})
+local notation "ZeroG" => ({v : LargeG | Prod.snd (Subtype.val v)=0})
 
 local notation "SmG" => ((Subtype.val : SmallBadᶜ → SphereFam) ⁻¹' SmallG)
 local notation "LgG" => ((Subtype.val : LargeBadᶜ → SphereFam×Pol) ⁻¹' LargeG)
@@ -130,7 +130,7 @@ local notation "qin" => targetPatchIn (n := n) (M := M) (pos := pos) (Nmin := Nm
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
 theorem original_patch_square {U : Set SmallBadᶜ} {V : Set LargeBadᶜ} (cut : MapsTo smallToBig U V) :
-    onPatch smallToBig.hom (show MapsTo smallToBig SmG LgG from fun _ h => h) cut ≫ qin V =
+    onPatch (smallToBig).hom (show MapsTo smallToBig SmG LgG from fun _ h => h) cut ≫ qin V =
       pin U ≫ Fpair := by
   apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro p <;> rfl
 
@@ -149,7 +149,7 @@ theorem original_cofinal_open_slice
     (q : SmallBadᶜ) (exc : q∉SmG) (N : Neighborhood q) (M' : Neighborhood (smallToBig q)) :
     ∃ (U : Set SmallBadᶜ) (V : Set LargeBadᶜ), IsOpen U ∧ q∈U ∧ U⊆N.val ∧
       IsOpen V ∧ smallToBig q∈V ∧ V⊆M'.val ∧ ∃ cut : MapsTo smallToBig U V,
-        let arrow := onPatch smallToBig.hom (show MapsTo smallToBig SmG LgG from fun _ h => h) cut
+        let arrow := onPatch (smallToBig).hom (show MapsTo smallToBig SmG LgG from fun _ h => h) cut
         arrow ≫ qin V = pin U ≫ Fpair ∧ ∀ k,IsIso ((integral k).map arrow) ∧
           (integral k).map arrow ≫ (integral k).map (qin V) = (integral k).map (pin U) ≫ (integral k).map Fpair := by
   obtain ⟨U,V,uo,qu,us,vo,qv,vs,cut,iso⟩ :=

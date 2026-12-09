@@ -86,8 +86,8 @@ local notation "Point" => (Slo × Vary) × unitInterval
 local notation "Good" => materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) (f := f) D raw z m ρ sf θ d ds ε δ C e.fourier
 
-local notation "TruePath" y:max => {p : C(unitInterval,Arr × Pol) // (Ept y).Genuine (Good y) p}
-local notation "IS" => (𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)
+local notation "TruePath" y:max => {p : C(unitInterval,Arr × Pol) // Endpoint.Genuine (Ept y) (Good y) p}
+local notation "IS" => ModelWithCorners.prod 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ)
 
 include g in
 /-- Continuously select one ambient path over the entire slab from the

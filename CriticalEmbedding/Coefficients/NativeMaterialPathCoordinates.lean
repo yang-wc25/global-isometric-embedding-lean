@@ -157,16 +157,16 @@ local notation "Point" => (Slo × Vary) × unitInterval
 local notation "Good" => materialGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) (f := f) «D» raw z m ρ sf θ d ds ε δ C e.fourier
 
-local notation "TruePath" y:max => {p : C(unitInterval,Arr × Pol) // (Ept y).Genuine (Good y) p}
-local notation "IS" => (𝓘(ℝ,CriticalEmbedding.E n)).prod 𝓘(ℝ,ℝ)
+local notation "TruePath" y:max => {p : C(unitInterval,Arr × Pol) // Endpoint.Genuine (Ept y) (Good y) p}
+local notation "IS" => ModelWithCorners.prod 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ)
 
-local notation "NF" y:max => EnergyColumnSpace (Nrm (y : Slo).1)
-local notation "NP" y:max => (e.samples → Old (y : Slo).1 →L[ℝ] Nrm y.1)
+local notation "NF" y:max => EnergyColumnSpace (Nrm (Prod.fst (y : Slo)))
+local notation "NP" y:max => (e.samples → Old (Prod.fst (y : Slo)) →L[ℝ] Nrm (Prod.fst y))
 local notation "Intr" y:max => ((OldLine n → NF y) × NP y)
-local notation "Sect" y:max => ((Ept y).goodSpace (Good y))
-local notation "IntGood" y:max => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε (y : Slo).1 y.2
+local notation "Sect" y:max => Endpoint.goodSpace (Ept y) (Good y)
+local notation "IntGood" y:max => prescribedEnergyGood (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε (Prod.fst (y : Slo)) (Prod.snd y)
   e.fourier (fun i => R i y) (ContinuousLinearMap.id ℝ (NP y))
-local notation "Pair" y:max => nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε (y : Slo).1 y.2 e.fourier (fun i => R i y)
+local notation "Pair" y:max => nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) «D» raw z m ρ sf θ d ds δ C code ε (Prod.fst (y : Slo)) (Prod.snd y) e.fourier (fun i => R i y)
 
 variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g e «λ₀» R hR}
 

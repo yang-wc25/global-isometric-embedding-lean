@@ -29,7 +29,7 @@ local notation "L" => MarkedPullback A kernel row c radius π
 local notation "S" => {v : L // PullbackSmall A kernel row c radius π v}
 local notation "σ" => smallPullbackDeck A kernel row c radius π flip overBase
 local notation "τ" => pullbackDeck A kernel row c radius π flip overBase
-local notation "incl" => TopCat.ofHom (pullbackSmallEquiv A kernel row c radius π).toFun
+local notation "incl" => TopCat.ofHom (ContinuousMap.HomotopyEquiv.toFun (pullbackSmallEquiv A kernel row c radius π))
 local notation "deckEq" => pullbackDeck_forward A kernel row c radius π flip overBase
 
 /-- The actual map on retained generators is the lifted equatorial
@@ -127,7 +127,7 @@ variable (R : OldLine n → ℝ)
 local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
 local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
-local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
+local notation "SmallInc" => {y : EnergyInc // Prod.snd (Prod.snd (Subtype.val y))=0}
 local notation "Bad" => exceptionalOriginalSet (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) D raw z m ρ sf θ d ds δ C ε x s c R
 
