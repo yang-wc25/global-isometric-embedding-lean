@@ -220,12 +220,56 @@ def physicalSourceComparison (A : BufferedScalarAtlas ι n M) (s : {u : ℝ // 0
   let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
   installedPosition F (smoothedCorrectionPair B.grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position D).1 σ
 
+/-- The divided displacement changes the normalized row by two contractions with
+the true Hessians. Both use the original scale at the same base point. -/
+private theorem transportedRow_value_le (μ : ℝ) (hμ : μ ≠ 0) (f u ν : X → Y)
+    {Ω : Set X} (hΩ : IsOpen Ω) (hf : ContDiffOn ℝ 2 f Ω) (hu : ContDiffOn ℝ 2 u Ω)
+    (hn : ∀ x ∈ Ω, ν x ∈ firstJetNormal (fderiv ℝ f x)) (x : X) (hx : x ∈ Ω) :
+    let newCol := ShapeResponse.transportedColumn f u μ ν
+    let response := NormalColumns.actualColumnResponse f u μ ν
+    ‖normalizedNormalShapeRow μ (f+μ • u) newCol x‖ ≤
+      ‖normalizedNormalShapeRow μ f ν x‖ + ‖response x‖ * ‖ShapeResponse.rawHessian f x‖ +
+        ‖newCol x‖ * ‖ShapeResponse.rawHessian u x‖ := by
+  intro newCol response
+  let pair := normalHessianPair («X» := X) (H := Y)
+  have normPair (z : Y) (H : X →L[ℝ] X →L[ℝ] Y) : ‖pair z H‖ ≤ ‖z‖*‖H‖ :=
+    ((pair z).le_opNorm H).trans (mul_le_mul_of_nonneg_right
+      ((pair.le_opNorm z).trans (mul_le_of_le_one_left (norm_nonneg z) (norm_normalHessianPair_le_one («X» := X) (H := Y))))
+      (norm_nonneg H))
+  have hn' (y : X) (_ : y ∈ Ω) : newCol y ∈ firstJetNormal (fderiv ℝ (f+μ • u) y) := by
+    change actualPolarOperator (firstJetNormal (fderiv ℝ (f+μ • u) y)).starProjection _ _ ∈ _
+    rw [actualPolarOperator_eq_compression_formula]
+    exact SetLike.coe_mem _
+  have formula : normalizedNormalShapeRow μ (f+μ • u) newCol x =
+      normalizedNormalShapeRow μ f ν x + pair (response x) (ShapeResponse.rawHessian f x) +
+        pair (newCol x) (ShapeResponse.rawHessian u x) := by
+    rw [normalizedNormalShapeRow_eqOn_hessian μ (f+μ • u) newCol hn' hx,
+      normalizedNormalShapeRow_eqOn_hessian μ f ν hn hx]
+    apply ContinuousLinearMap.ext
+    intro v
+    apply ContinuousLinearMap.ext
+    intro w
+    change μ⁻¹*inner ℝ (newCol x) (ShapeResponse.rawHessian (f+μ • u) x v w) =
+      μ⁻¹*inner ℝ (ν x) (ShapeResponse.rawHessian f x v w) +
+        inner ℝ (response x) (ShapeResponse.rawHessian f x v w) +
+        inner ℝ (newCol x) (ShapeResponse.rawHessian u x v w)
+    have diff := (ShapeResponse.dividedEntry_eventuallyEq f u hμ ν v w Ω hΩ hf hu x hx).eq_of_nhds
+    change μ⁻¹*(inner ℝ (newCol x) (ShapeResponse.rawHessian (f+μ • u) x v w) -
+      inner ℝ (ν x) (ShapeResponse.rawHessian f x v w)) =
+      inner ℝ (response x) (ShapeResponse.rawHessian f x v w) +
+        inner ℝ (newCol x) (ShapeResponse.rawHessian u x v w) at diff
+    rw [mul_sub] at diff
+    exact (sub_eq_iff_eq_add.mp diff).trans (by abel)
+  rw [formula]
+  exact (norm_add_le _ _).trans (add_le_add
+    ((norm_add_le _ _).trans (add_le_add le_rfl (normPair _ _))) (normPair _ _))
+
 /-- The constants are selected before the state, the smoothing width, and
 the sampled kernel chart. The full terminal frame and its original strength
 are the only inputs for the transported operators. -/
-theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas ι n M) (m N : ℕ)
+theorem exists_physicalSourceRow_prices_with_values (A : BufferedScalarAtlas ι n M) (m N : ℕ)
     (L α Hf F₀ E₀ V Rold : ℝ) (ha : 0 < α) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀) :
-    ∃ radius R₀ framePrice : ℝ, 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ framePrice ∧
+    ∃ radius R₀ framePrice Czero : ℝ, 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ framePrice ∧ 0 ≤ Czero ∧
       ∀ (c : ι → X) (s : {u : ℝ // 0 < u}) (hs : (s : ℝ) ≤ 1) (blocks : ℕ → TransferBlock)
       (g : Reference.Draft.Metric n M) (F : M → Y), ContMDiff IM IY ∞ F →
       ∀ (μ ρ : ℝ), 0 < μ → μ ≤ 1 → ∀ (r : ℕ) (p : State), (blocks r).grade = m →
@@ -243,14 +287,19 @@ theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas ι n M) (m N : 
       ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
         (j : S ≃ₗ[ℝ] SymmetricSquare X),
       PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N
-        (α^2) (max L 1) R₀ (physicalShapeRieszPrice j/arow) framePrice E₀ := by
+        (α^2) (max L 1) R₀ (physicalShapeRieszPrice j/arow) framePrice E₀ ∧
+      (∀ l : Fin q, ∀ x ∈ Ω, ‖normalizedNormalShapeRow μ G (physicalShapeColumns frame strength l) x‖ ≤ Czero) ∧
+      (∀ x ∈ Ω, ∀ z : Q, arow*‖z‖ ≤ ‖normalRowSynthesis μ G (physicalShapeColumns frame strength) x z‖) := by
   obtain ⟨radius,hr,hr1,smLow⟩ := A.exists_common_lowPosition_radius (F := Y)
     (show 0 < α/12 by positivity)
   obtain ⟨K,hK,displacement⟩ := exists_actual_carrier_displacement_hessian A m N
   obtain ⟨R₀,hR₀,rowFee⟩ := exists_carrier_transported_row_price (n := n) N L α Hf K ha
     (fun _ : Fin q ↦ V) (fun _ : Fin q ↦ Rold)
   obtain ⟨C,hC,frameFee⟩ := exists_carrier_transported_frame_price (n := n) (q := q) N L α Hf K ha
-  refine ⟨radius,R₀,F₀+2^N*C*F₀,hr,hr1,hR₀,by positivity,?_⟩
+  obtain ⟨C₁,hC₁,_,_,columnResponse⟩ :=
+    NormalColumns.exists_uniform_actual_column_bounds (E := X) (F := Y) L α ha
+  let Czero := max 0 (Rold + (C₁*(α/12)*V)*Hf + V*K)
+  refine ⟨radius,R₀,F₀+2^N*C*F₀,Czero,hr,hr1,hR₀,by positivity,le_max_left _ _,?_⟩
   intro c s hs blocks g F smoothF μ ρ hμ μ1 r p hm source low b buffer ell Δ eb ed i Ω Z
     hopen observed sample oldFrame strength old materials Fbar G frame arow shape S _ _ _ j
   let σ := (s : ℝ)*μ
@@ -335,6 +384,53 @@ theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas ι n M) (m N : 
     intro k
     exact contDiffOn_normalizedNormalShapeRow μ G _ hopen k (rg.of_le (by simp))
       ((rf.clm_apply (materials.strengthSmooth.clm_apply contDiffOn_const)).of_le (by simp)) (fun x hx ↦ normal x hx _)
+  have upd : old+μ • u = centered := by
+    dsimp only [u]
+    rw [smul_smul,mul_inv_cancel₀ hμ.ne',one_smul]
+    abel
+  have values (l : Fin q) (x : X) (hx : x ∈ Ω) :
+      ‖normalizedNormalShapeRow μ G (physicalShapeColumns frame strength l) x‖ ≤ Czero := by
+    let ν := physicalShapeColumns oldFrame strength l
+    let newCol := ShapeResponse.transportedColumn old u μ ν
+    let response := NormalColumns.actualColumnResponse old u μ ν
+    have normalOld (y : X) (hy : y ∈ Ω) : ν y ∈ firstJetNormal (fderiv ℝ old y) :=
+      materials.normal y hy _
+    have colReg : DifferentiableAt ℝ ν x :=
+      ((column l).contDiffAt (hopen.mem_nhds hx)).differentiableAt (by simp)
+    have v₀ : ‖ν x‖ ≤ V ∧ ‖normalizedNormalShapeRow μ old ν x‖ ≤ Rold := by
+      simpa only [Nat.zero_sub,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+        materials.columns l 0 (Nat.zero_le _) x hx
+    have h₀ : ‖ShapeResponse.rawHessian old x‖ ≤ Hf ∧ ‖ShapeResponse.rawHessian u x‖ ≤ K := by
+      simpa only [Nat.zero_sub,pow_zero,one_mul,norm_iteratedFDeriv_zero] using hess 0 (Nat.zero_le _) x hx
+    have df : DifferentiableAt ℝ old x := (hf.contDiffAt (hopen.mem_nhds hx)).differentiableAt (by simp)
+    have du' : DifferentiableAt ℝ u x := (hu.contDiffAt (hopen.mem_nhds hx)).differentiableAt (by simp)
+    have small₆ : ‖fderiv ℝ u x‖ ≤ α/6 := (du x hx).trans (by linarith only [ha])
+    have estimate := (columnResponse old u Ω hopen (hf.of_le (by simp)) (hu.of_le (by simp)) x hx
+      (first x hx) μ hμ μ1 small₆ ν colReg ((hopen.mem_nhds hx).mono (fun y hy ↦ normalOld y hy))).2.1
+    have price : ‖response x‖ ≤ C₁*(α/12)*V := estimate.trans
+      (mul_le_mul (mul_le_mul_of_nonneg_left (du x hx) hC₁.le) v₀.1 (norm_nonneg _) (by positivity))
+    obtain ⟨iso,hiso⟩ := ShapeResponse.transportedColumn_eq_normal_isometry old u μ α L ν x
+      df du' ha hμ μ1 (first x hx) small₆ (normalOld x hx)
+    have moved : ‖newCol x‖ ≤ V := by
+      change ‖ShapeResponse.transportedColumn old u μ ν x‖ ≤ V
+      rw [hiso]
+      change ‖iso ⟨ν x,normalOld x hx⟩‖ ≤ V
+      rw [iso.norm_map]
+      exact v₀.1
+    have sameRow : normalizedNormalShapeRow μ centered (physicalShapeColumns cf strength l) =
+        normalizedNormalShapeRow μ (old+μ • u) newCol := by
+      change normalizedNormalShapeRow μ centered
+        (physicalShapeColumns (carrierTransportedFrame old centered oldFrame) strength l) = _
+      rw [← upd] <;> rfl
+    have globalRow : normalizedNormalShapeRow μ centered (physicalShapeColumns cf strength l) =
+        normalizedNormalShapeRow μ G (physicalShapeColumns frame strength l) := relate.2 l
+    rw [← globalRow,sameRow]
+    apply (transportedRow_value_le μ hμ.ne' old u ν hopen (hf.of_le (by simp)) (hu.of_le (by simp))
+      normalOld x hx).trans
+    refine le_trans ?_ (le_max_right 0 _)
+    exact add_le_add (add_le_add v₀.2 (mul_le_mul price h₀.1 (norm_nonneg _)
+      ((norm_nonneg _).trans price))) (mul_le_mul moved h₀.2 (norm_nonneg _) ((norm_nonneg _).trans moved))
+  refine ⟨?_,values,shape.floor⟩
   refine ⟨rg,mapPrice.2.1,mapPrice.2.2.1,mapPrice.2.2.2,
     physicalMaterialShapeRow_smooth j μ G frame strength components,shape.material_onto j,
     fun x hx ↦ physicalMaterialShapeRow_read j μ G frame strength (shape.regular x hx),normal,components,?_,
@@ -351,6 +447,36 @@ theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas ι n M) (m N : 
     have entry := frames.2.2 k hk x (sample hx)
     change (ell : ℝ)^k*‖iteratedFDeriv ℝ k cf x‖ ≤ _ ∧ _ at entry
     rwa [cfEqual] at entry
+
+/-- Geometry alone from the same early choice, for the integer feedback consumers. -/
+theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas ι n M) (m N : ℕ)
+    (L α Hf F₀ E₀ V Rold : ℝ) (ha : 0 < α) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀) :
+    ∃ radius R₀ framePrice : ℝ, 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ framePrice ∧
+      ∀ (c : ι → X) (s : {u : ℝ // 0 < u}) (hs : (s : ℝ) ≤ 1) (blocks : ℕ → TransferBlock)
+      (g : Reference.Draft.Metric n M) (F : M → Y), ContMDiff IM IY ∞ F →
+      ∀ (μ ρ : ℝ), 0 < μ → μ ≤ 1 → ∀ (r : ℕ) (p : State), (blocks r).grade = m →
+      PhysicalCorrectionOrderAt A c s blocks g F μ L α ρ r N p → ‖p.low A c s‖ ≤ radius →
+      let b := p.width*p.amplitude^(blocks r).ε
+      2*b ≤ A.radius → ∀ (ell : {v : ℝ // 0 < v}) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
+      ∀ (i : ι) (Ω Z : Set X), IsOpen Ω → Ω ⊆ A.observationSet c s i → Z ⊆ Ω →
+      ∀ (oldFrame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q),
+      let old := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s
+      PhysicalReferenceRowMaterials b μ old oldFrame strength Ω N Hf F₀ E₀ V Rold →
+      let Fbar := physicalSourceComparison A s (blocks r) g F μ p
+      let G := nativeReferenceMap A c s Fbar i
+      let frame := carrierTransportedFrame (nativeReferenceMap A c s F i) G oldFrame
+      ∀ arow : ℝ, PhysicalShapeRowSource μ arow G frame strength Ω →
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X),
+      PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N
+        (α^2) (max L 1) R₀ (physicalShapeRieszPrice j/arow) framePrice E₀ := by
+  obtain ⟨radius,R₀,framePrice,_,hr,hr1,hR,hF,_,buy⟩ :=
+    exists_physicalSourceRow_prices_with_values (q := q) A m N L α Hf F₀ E₀ V Rold ha hF₀ hE₀
+  refine ⟨radius,R₀,framePrice,hr,hr1,hR,hF,?_⟩
+  intro c s hs blocks g F smoothF μ ρ hμ μ1 r p hm source low b buf ell Δ eb ed i Ω Z
+    hopen observed sample oldFrame strength old materials Fbar G frame arow shape S _ _ _ j
+  exact (buy c s hs blocks g F smoothF μ ρ hμ μ1 r p hm source low buf ell Δ eb ed i Ω Z
+    hopen observed sample oldFrame strength materials arow shape j).1
 
 /-- The first allowance is exactly the already installed amplitude, and all
 later allowances use that installation at the original material scale. The
