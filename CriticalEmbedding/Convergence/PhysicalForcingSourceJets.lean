@@ -659,6 +659,22 @@ theorem fullVelocityJetTable_of_slots {W : QuarticWeight n M} (tab : WeightCarri
   | none => exact meanPaid
   | some i => exact mode i
 
+/-- Every installed quadrature of a zero-mean weight is priced on its
+original carrier table. The derivative of its actual mean has zero cost. -/
+theorem fullVelocityJetTable_of_zero_mean_modes {W : QuarticWeight n M} (tab : WeightCarrierTable W)
+    (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) (N : ℕ) (ell : Pos)
+    (U Z : Set X) (openU : IsOpen U) (inside : Z ⊆ U) (target : U ⊆ e.target)
+    (mean : W.mean = 0) (cost : Fin W.count → ℝ)
+    (mode : ∀ i, ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators tab e y (some i)).1) (cost i) ∧
+      ForcingJet N ell U Z (fun y ↦ (fullIntegerVelocityOperators tab e y (some i)).2) (cost i)) :
+    FullVelocityJetTable tab e N ell U Z (Option.elim' 0 cost) := by
+  refine fullVelocityJetTable_of_slots tab e N ell U Z 0 cost ?_ mode
+  apply fullIntegerVelocityOperators_mean tab e he N ell U Z openU inside target 0 le_rfl
+  intro k _ z _
+  rw [mean]
+  change (ell:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (fun _ : X ↦ (0:Y)) z‖ ≤ 0
+  rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0:Y),Pi.zero_apply,norm_zero,mul_zero]
+
 section MixedSource
 open CriticalEmbedding.Phase1 Correction.IntegerCarriers
 variable {ι J S V : Type*} {q : ℕ} [Fintype J] [DecidableEq J]
@@ -1001,12 +1017,8 @@ theorem quarticFourth_zero_mode_jet {A B C : QuarticWeight n M} {pa : WeightCarr
   let C' : QuarticWeight n M := {C with mean := 0, meanSmooth := contMDiff_const}
   let pc' : WeightCarrierTable C' := ⟨pc.phase,pc.unit⟩
   let kc' : LiftedWeightCarriers pc' Label := ⟨kc.label,kc.angle,kc.reads⟩
-  have paid : FullVelocityJetTable pc' ob N ell U Z (Option.elim' 0 c) := by
-    refine fullVelocityJetTable_of_slots pc' ob N ell U Z 0 c ?_ (fun i ↦ modes i)
-    apply fullIntegerVelocityOperators_mean pc' ob he N ell U Z ho hz inside 0 le_rfl
-    intro k _ z _
-    change (ell:ℝ)^k*‖iteratedFDeriv ℝ (k+1) (fun _ : X ↦ (0 : Y)) z‖ ≤ 0
-    rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) (0 : Y),Pi.zero_apply,norm_zero,mul_zero]
+  have paid := fullVelocityJetTable_of_zero_mean_modes pc' ob he N ell U Z ho hz inside rfl c
+    (fun i ↦ modes i)
   apply ForcingJet.congr ho hz
     (quarticIntegerBinary_jet ka kb kc' ob N ell U Z ho hz a b (Option.elim' 0 c) 0 2
       first (fun _ ↦ second) (fun _ ↦ paid)).1
@@ -1022,6 +1034,7 @@ theorem quarticFourth_zero_mode_jet {A B C : QuarticWeight n M} {pa : WeightCarr
 #print axioms fullIntegerVelocityOperators_of_envelope
 #print axioms PhysicalReturnWordPiece.full_velocity_jets
 #print axioms fullVelocityJetTable_of_slots
+#print axioms fullVelocityJetTable_of_zero_mean_modes
 
 end CriticalEmbedding.Convergence
 end

@@ -1,4 +1,4 @@
-import CriticalEmbedding.Convergence.PhysicalPricedQuarticChain
+import CriticalEmbedding.Endpoint.CubicPrimaryMean
 import CriticalEmbedding.Convergence.PhysicalMaterialGridGeometry
 import CriticalEmbedding.Convergence.PhysicalPrimaryProfileBudgets
 
@@ -457,6 +457,9 @@ theorem selectedGridInputs_of_material (inverse : MixedInverseRates) (C : Materi
   · rw [calibrated,row.origin]
     exact row.raw
 
+/-- Only the selected nonzero words and their physical chart geometry. -/
+abbrev SelectedMaterialGridWords : Prop := ∀ c l, ∃ W : Word, entry c l W
+
 /-- Raw data for one selected spectrum. Its geometric input is only
 indexed by actual selected labels; its mean still reads the original
 quadratures including their zero character. -/
@@ -477,6 +480,45 @@ include enough in
 third geometry and mean solvers receive the preceding *chosen* stages.
 The smooth primary is the only independent earlier velocity. The other
 two slots are purchased here from the returned positions and means. -/
+private theorem selected_history_with_purchased_mean
+    (small : (b:ℝ) ≤ 1) (fits : ∀ y, y = coarse ∨ y = fine → Real.sqrt (site.amplitude^y) ≤ b)
+    (width : site.exponent = fine) (amplitudeCap : site.amplitude ≤ cap)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (primary : ∀ i : Fin 3, velₓ U i 0)
+    (firstData : supplyₓ U U 0)
+    (secondData : ∀ s : stageₓ 0 U U, retₓ s → supplyₓ (s.output j β basis) U 1)
+    (thirdData : ∀ (s : stageₓ 0 U U) (hs : retₓ s) (t : stageₓ 1 (s.output j β basis) U),
+       retₓ t → (t.output j β basis).weight.mean = (finiteNormalMean Finset.univ (secondData s hs).mean.summands).field →
+       Nonempty (supplyₓ (s.output j β basis) (t.output j β basis) 2)) :
+    ∃ (s : stageₓ 0 U U) (hs : retₓ s) (t : stageₓ 1 (s.output j β basis) U), retₓ t ∧
+      (t.output j β basis).weight.mean = (finiteNormalMean Finset.univ (secondData s hs).mean.summands).field ∧
+      ∃ v : stageₓ 2 (s.output j β basis) (t.output j β basis), retₓ v := by
+  have build (V Z : Weight) (i : Fin 3) (supplier : supplyₓ V Z i) :=
+    exists_selected_material_grid_stage j β basis site phase wave r m rawRates rawCost o b box enough U cover
+      V Z i supplier.mean supplier.word
+  obtain ⟨s,_,hs⟩ := build U U 0 firstData (fun no ↦ by omega) (fun no ↦ by omega)
+    small fits width amplitudeCap loss carry (primary 0) (fun no ↦ by omega) (fun no ↦ by omega)
+  let B := s.output j β basis
+  have useB : L.uses B (L.forcing U U U 0) := s.uses_source j β basis
+  have readB (k : Fin 3) (before : (0 : Fin 3) < k) : velₓ B k 1 :=
+    MaterialGridReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
+      (0:Fin 2) k s hs width amplitudeCap before (fun no ↦ by omega) many loss
+  obtain ⟨t,sameMean,ht⟩ := build B U 1 (secondData s hs) (fun _ ↦ useB) (fun no ↦ by omega) small fits width amplitudeCap
+    loss carry (primary 1) (fun _ ↦ readB 1 (by decide)) (fun no ↦ by omega)
+  let C := t.output j β basis
+  have useC : L.uses C (L.forcing U B U 1) := t.uses_source j β basis
+  have readC : velₓ C 2 2 :=
+    MaterialGridReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
+      (1:Fin 2) 2 t ht width amplitudeCap (by decide) (fun _ ↦ useB) many loss
+  obtain ⟨third⟩ := thirdData s hs t ht sameMean
+  obtain ⟨v,_,hv⟩ := build B C 2 third (fun _ ↦ useB) (fun _ ↦ useC) small fits width amplitudeCap
+    loss carry (primary 2) (fun _ ↦ readB 2 (by decide)) (fun _ ↦ readC)
+  exact ⟨s,hs,t,ht,sameMean,v,hv⟩
+
+include enough in
+/-- Retain the original history interface for arbitrary material means. -/
 theorem exists_selected_material_grid_history
     (small : (b:ℝ) ≤ 1) (fits : ∀ y, y = coarse ∨ y = fine → Real.sqrt (site.amplitude^y) ≤ b)
     (width : site.exponent = fine) (amplitudeCap : site.amplitude ≤ cap)
@@ -490,28 +532,45 @@ theorem exists_selected_material_grid_history
        retₓ s → retₓ t → Nonempty (supplyₓ (s.output j β basis) (t.output j β basis) 2)) :
     ∃ s : stageₓ 0 U U, retₓ s ∧ ∃ t : stageₓ 1 (s.output j β basis) U, retₓ t ∧
       ∃ v : stageₓ 2 (s.output j β basis) (t.output j β basis), retₓ v := by
-  have build (V Z : Weight) (i : Fin 3) (supplier : supplyₓ V Z i) :=
-    exists_selected_material_grid_stage j β basis site phase wave r m rawRates rawCost o b box enough U cover
-      V Z i supplier.mean supplier.word
-  obtain ⟨s,_,hs⟩ := build U U 0 firstData (fun no ↦ by omega) (fun no ↦ by omega)
-    small fits width amplitudeCap loss carry (primary 0) (fun no ↦ by omega) (fun no ↦ by omega)
-  let B := s.output j β basis
-  have useB : L.uses B (L.forcing U U U 0) := s.uses_source j β basis
-  have readB (k : Fin 3) (before : (0 : Fin 3) < k) : velₓ B k 1 :=
-    MaterialGridReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
-      (0:Fin 2) k s hs width amplitudeCap before (fun no ↦ by omega) many loss
-  obtain ⟨second⟩ := secondData s hs
-  obtain ⟨t,_,ht⟩ := build B U 1 second (fun _ ↦ useB) (fun no ↦ by omega) small fits width amplitudeCap
-    loss carry (primary 1) (fun _ ↦ readB 1 (by decide)) (fun no ↦ by omega)
-  let C := t.output j β basis
-  have useC : L.uses C (L.forcing U B U 1) := t.uses_source j β basis
-  have readC : velₓ C 2 2 :=
-    MaterialGridReturn.observed j β basis site phase wave r m rawRates rawCost box U cover
-      (1:Fin 2) 2 t ht width amplitudeCap (by decide) (fun _ ↦ useB) many loss
-  obtain ⟨third⟩ := thirdData s t hs ht
-  obtain ⟨v,_,hv⟩ := build B C 2 third (fun _ ↦ useB) (fun _ ↦ useC) small fits width amplitudeCap
-    loss carry (primary 2) (fun _ ↦ readB 2 (by decide)) (fun _ ↦ readC)
+  classical
+  obtain ⟨s,hs,t,ht,_,v,hv⟩ :=
+    selected_history_with_purchased_mean j β basis site phase wave r m rawRates rawCost o b box enough U cover
+      small fits width amplitudeCap many loss carry primary firstData (fun s hs ↦ (secondData s hs).some)
+      (fun s hs t ht _ ↦ thirdData s t hs ht)
   exact ⟨s,hs,t,ht,v,hv⟩
+
+include enough in
+/-- The actual first return supplies the empty cubic mean. Only nonzero words
+are purchased for the next return, whose precise mean field is retained. -/
+theorem exists_selected_history_with_zero_cubic_mean
+    (small : (b:ℝ) ≤ 1) (fits : ∀ y, y = coarse ∨ y = fine → Real.sqrt (site.amplitude^y) ≤ b)
+    (width : site.exponent = fine) (amplitudeCap : site.amplitude ≤ cap)
+    (many : cover.countRate ≤ rawCost.primaryCount.coefficient)
+    (loss : (cover.loss:ℝ) ≤ (rawCost.primaryCount.loss:ℝ)*τ)
+    (carry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (primary : ∀ i : Fin 3, velₓ U i 0)
+    (firstData : supplyₓ U U 0)
+    (primaryZero : U.weight.mean = 0)
+    (secondWords : ∀ s : stageₓ 0 U U, retₓ s → SelectedMaterialGridWords j β basis site phase wave
+      r m rawRates rawCost o b box U cover (s.output j β basis) U 1)
+    (thirdData : ∀ (s : stageₓ 0 U U) (t : stageₓ 1 (s.output j β basis) U),
+       retₓ s → retₓ t → (t.output j β basis).weight.mean = 0 →
+       Nonempty (supplyₓ (s.output j β basis) (t.output j β basis) 2)) :
+    ∃ s : stageₓ 0 U U, retₓ s ∧ ∃ t : stageₓ 1 (s.output j β basis) U, retₓ t ∧
+      (t.output j β basis).weight.mean = 0 ∧ ∃ v : stageₓ 2 (s.output j β basis) (t.output j β basis), retₓ v := by
+  let data (s : stageₓ 0 U U) (hs : retₓ s) : supplyₓ (s.output j β basis) U 1 :=
+    ⟨secondWords s hs, actualSecondReturn_cubicMeanData j β basis site phase wave r m rawRates rawCost
+      (R 0) (rates 0) (grade 0) d U U cover primaryZero s⟩
+  have empty (s : stageₓ 0 U U) (hs : retₓ s) :
+      (finiteNormalMean Finset.univ (data s hs).mean.summands).field = 0 := by
+    let means : Fin 0 → QuarticMeanField n M := fun i ↦ Fin.elim0 i
+    change (finiteNormalMean Finset.univ means).field = 0
+    simp [finiteNormalMean]
+  obtain ⟨s,hs,t,ht,same,v,hv⟩ :=
+    selected_history_with_purchased_mean j β basis site phase wave r m rawRates rawCost o b box enough U cover
+      small fits width amplitudeCap many loss carry primary firstData data
+      (fun s hs t ht same ↦ thirdData s t hs ht (same.trans (empty s hs)))
+  exact ⟨s,hs,t,ht,same.trans (empty s hs),v,hv⟩
 
 /-- On the coarse observation width, the two returned stages and their original
 primary give the normalized fourth source at the third solve's purchased order.
@@ -747,6 +806,70 @@ Gaussian velocities, the actual preceding returns, their primitive
 normal means and their own surviving material words. The block charge
 uses N chosen before the late spectral rule, without an occupancy or
 primary velocity-table hypothesis. -/
+theorem exists_fixedMoment_selected_quartic_with_zero_cubic_mean
+    (stencil : ∀ a x, x ∈ tsupport (base.atlas.part a) → gridCardinalStencil (nativeChart (base.chart a) (o a) b x) ⊆ box)
+    (mesh : (b:ℝ) ≤ 1)
+    (fit : ∀ y, y = blockExponent r ∨ y = blockExponent r+2*(Pₘ).β → Real.sqrt (base.amplitude^y) ≤ b)
+    (width : base.exponent = blockExponent r+2*(Pₘ).β) (small : base.amplitude ≤ capₘ)
+    (carried : ∀ a, tsupport (base.atlas.part a) ⊆ base.window a)
+    (x : Fin N → ℝ) (radius : ∀ t, ((D (rule.node t)).width:ℝ) = Real.sqrt (base.amplitude^(x t)))
+    (bands : ∀ t, x t = blockExponent r ∨ x t = blockExponent r+2*(Pₘ).β)
+    (profile : ∀ t : Fin N, let B := D (rule.node t)
+      let Z := GaussianPrimary.offset B.center B.width '' B.body
+      ForcingJet (orderₘ+1) unitWidth univ Z B.cutoff cut₀ ∧
+      ForcingJet (orderₘ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.cosine y) shape₀ ∧
+      ForcingJet (orderₘ+1) unitWidth univ Z (fun y ↦ GaussianPrimary.envelope y • B.sine y) shape₀)
+    (frequency : ∀ t, ‖(D (rule.node t)).frequency‖ ≤ freq₀)
+    (firstData : sourceₘ Uₘ Uₘ 0)
+    (secondWords : ∀ s : stageₘ 0 Uₘ Uₘ, receiptₘ s → SelectedMaterialGridWords j β basis base φₘ λₘ
+      r m rawRates rawₘ o b box Uₘ coverₘ (s.output j β basis) Uₘ 1)
+    (thirdData : ∀ (s : stageₘ 0 Uₘ Uₘ) (t : stageₘ 1 (s.output j β basis) Uₘ),
+      receiptₘ s → receiptₘ t → (t.output j β basis).weight.mean = 0 →
+      let T := mixedFourthZeroTensor Lₘ Uₘ (s.output j β basis) (t.output j β basis)
+      let A₀ := (base.amplitude^(blockExponent r))^(-3:ℝ)*base.amplitude^(-(blockExponent r/32))
+      let w : Pos := ⟨Real.sqrt (base.amplitude^(blockExponent r)),Real.sqrt_pos.2 (Real.rpow_pos_of_pos base.positive _)⟩
+      let rate := quarticGramSeedRate (order 2) ((bookₘ).2 0) ((bookₘ).2 1) ((bookₘ).2 2) 2
+      (∀ a z, z ∈ (Lₘ).obs a → ∃ O : Set X, IsOpen O ∧ z ∈ O ∧ O ⊆ ((Lₘ).chart a).target ∧
+        ForcingJet (order 2) w O {z} (A₀⁻¹ • chartTensorField ((Lₘ).chart a) T.val)
+          ((rate.coefficient:ℝ)*base.amplitude^(blockExponent r/64))) →
+      (∀ ob : OpenPartialHomeomorph M X, ob ∈ maximalAtlas IM ∞ M →
+        ContDiffOn ℝ ∞ (A₀⁻¹ • chartTensorField ob T.val) ob.target) →
+      Nonempty (sourceₘ (s.output j β basis) (t.output j β basis) 2))
+    (block : TransferBlock) :
+    let total := earlyMixedTotals (κ := Key) (q := q) j β basis base.atlas winₘ m d Rₘ cₘ N K₀ E₀
+    (4*total.1 ≤ block.velocityPrice ∧ 4*total.2+2^m*(10*total.1^2) ≤ block.comparisonPrice) →
+    ∃ pack : QuarticPacketFamily n M, pack.field 0 = (rule.weightField (FixedGaussianMaterial.family D) wₘ).field ∧
+      pack.mean 2 = 0 ∧ ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
+        (Real.sqrt base.amplitude) (Lₘ).σ base.amplitude (Lₘ).δ) := by
+  intro total budget
+  have many : (coverₘ).countRate ≤ (rawₘ).primaryCount.coefficient := le_rfl
+  have loss : ((coverₘ).loss:ℝ) ≤ ((rawₘ).primaryCount.loss:ℝ)*((Pₘ).β+(Pₘ).η) := by change (0:ℝ) ≤ 0*_; simp
+  have primary (i : Fin 3) (y : ℝ) (hy : y = blockExponent r ∨ y = blockExponent r+2*(Pₘ).β)
+      (a : ι) (z : X) (hz : z ∈ (Lₘ).obs a) :
+      let ell : Pos := ⟨Real.sqrt (base.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos base.positive _)⟩
+      (Lₘ).observedVelocityWindow Uₘ a (order i) ell ((bookₘ).2 0) ((Pₘ).β+(Pₘ).η) 0 z := by
+    let chart := returnedVelocityAtlasBudget base.atlas base.window base.closed base.inside m d
+    exact (fixedGaussianMaterial_primary_window base D rule other oldWave prim orderₘ (order i)
+      (quarticFeedbackSourceOrder_le m d i) (blockExponent r) (Pₘ).β (Pₘ).η (blockExponent_pos r).le
+      (Pₘ).beta_pos.le (Pₘ).eta_pos.le x radius bands y hy cut₀ shape₀ freq₀ chart profile frequency
+      (returnedVelocityAtlasBudget_covers Lₘ m d i) a z hz).2.2
+  obtain ⟨s,_,t,_,zero,v,_⟩ := exists_selected_history_with_zero_cubic_mean j β basis base φₘ λₘ r m rawRates rawₘ
+    o b box stencil Uₘ coverₘ mesh fit width small many loss carried primary firstData rfl secondWords
+    (fun s t hs ht zero ↦ thirdData s t hs ht zero
+      (MaterialGridReturn.normalized_fourth_tensor_of_modes j β basis base φₘ λₘ r m rawRates rawₘ
+        box Uₘ coverₘ s t hs ht.1 width small many loss rfl (primary 2))
+      (MaterialGridReturn.normalized_fourth_tensor_regular_of_modes j β basis base φₘ λₘ r m rawRates rawₘ
+        box Uₘ coverₘ s t hs ht.1 width small many loss rfl (primary 2)))
+  obtain ⟨W,mem,price⟩ := QuarticComponentSolve.exists_weight (componentsₘ).componentSolve
+  have same : W = (Uₘ).weight := mem
+  subst W
+  let pack := QuarticPacketFamily.ofWeights ![(Uₘ).weight,(s.output j β basis).weight,(t.output j β basis).weight,(v.output j β basis).weight]
+  refine ⟨pack,rfl,zero,?_⟩
+  exact quarticPackets_of_prepaid_grid_history j β basis base φₘ λₘ r m rawRates rawₘ box Uₘ coverₘ
+    s t v block K₀ E₀ price many budget
+
+/-- Fixed-moment callers with a full second supplier may use its selected
+word geometry. The cubic mean is already provided by the first return. -/
 theorem exists_fixedMoment_selected_quartic_with_fourth_source
     (stencil : ∀ a x, x ∈ tsupport (base.atlas.part a) → gridCardinalStencil (nativeChart (base.chart a) (o a) b x) ⊆ box)
     (mesh : (b:ℝ) ≤ 1)
@@ -782,31 +905,12 @@ theorem exists_fixedMoment_selected_quartic_with_fourth_source
       ∀ a z, z ∈ (Lₘ).obs a → Nonempty (QuarticPacketPrices pack (Lₘ).demand (Lₘ).reference ((Lₘ).chart a) z block m
         (Real.sqrt base.amplitude) (Lₘ).σ base.amplitude (Lₘ).δ) := by
   intro total budget
-  have many : (coverₘ).countRate ≤ (rawₘ).primaryCount.coefficient := le_rfl
-  have loss : ((coverₘ).loss:ℝ) ≤ ((rawₘ).primaryCount.loss:ℝ)*((Pₘ).β+(Pₘ).η) := by change (0:ℝ) ≤ 0*_; simp
-  have primary (i : Fin 3) (y : ℝ) (hy : y = blockExponent r ∨ y = blockExponent r+2*(Pₘ).β)
-      (a : ι) (z : X) (hz : z ∈ (Lₘ).obs a) :
-      let ell : Pos := ⟨Real.sqrt (base.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos base.positive _)⟩
-      (Lₘ).observedVelocityWindow Uₘ a (order i) ell ((bookₘ).2 0) ((Pₘ).β+(Pₘ).η) 0 z := by
-    let chart := returnedVelocityAtlasBudget base.atlas base.window base.closed base.inside m d
-    exact (fixedGaussianMaterial_primary_window base D rule other oldWave prim orderₘ (order i)
-      (quarticFeedbackSourceOrder_le m d i) (blockExponent r) (Pₘ).β (Pₘ).η (blockExponent_pos r).le
-      (Pₘ).beta_pos.le (Pₘ).eta_pos.le x radius bands y hy cut₀ shape₀ freq₀ chart profile frequency
-      (returnedVelocityAtlasBudget_covers Lₘ m d i) a z hz).2.2
-  obtain ⟨s,_,t,_,v,_⟩ := exists_selected_material_grid_history j β basis base φₘ λₘ r m rawRates rawₘ
-    o b box stencil Uₘ coverₘ mesh fit width small many loss carried primary firstData secondData
-    (fun s t hs ht ↦ thirdData s t hs ht
-      (MaterialGridReturn.normalized_fourth_tensor_of_modes j β basis base φₘ λₘ r m rawRates rawₘ
-        box Uₘ coverₘ s t hs ht.1 width small many loss rfl (primary 2))
-      (MaterialGridReturn.normalized_fourth_tensor_regular_of_modes j β basis base φₘ λₘ r m rawRates rawₘ
-        box Uₘ coverₘ s t hs ht.1 width small many loss rfl (primary 2)))
-  obtain ⟨W,mem,price⟩ := QuarticComponentSolve.exists_weight (componentsₘ).componentSolve
-  have same : W = (Uₘ).weight := mem
-  subst W
-  let pack := QuarticPacketFamily.ofWeights ![(Uₘ).weight,(s.output j β basis).weight,(t.output j β basis).weight,(v.output j β basis).weight]
-  refine ⟨pack,rfl,?_⟩
-  exact quarticPackets_of_prepaid_grid_history j β basis base φₘ λₘ r m rawRates rawₘ box Uₘ coverₘ
-    s t v block K₀ E₀ price many budget
+  obtain ⟨pack,first,_,prices⟩ :=
+    exists_fixedMoment_selected_quartic_with_zero_cubic_mean j β basis r m rawRates o b box base D rule
+      other oldWave cut₀ shape₀ freq₀ rawFee prim stencil mesh fit width small carried x radius bands profile
+      frequency firstData (fun s hs ↦ (secondData s hs).some.word)
+      (fun s t hs ht _ ↦ thirdData s t hs ht) block budget
+  exact ⟨pack,first,prices⟩
 
 /-- The original fixed-moment interface for fourth-stage suppliers that use the
 previous physical receipts directly. -/
@@ -923,12 +1027,14 @@ end FiniteMenu
 #print axioms selectedGridInputs_of_material
 #print axioms exists_selected_material_grid_stage_with_exponent
 #print axioms exists_selected_material_grid_stage
+#print axioms exists_selected_history_with_zero_cubic_mean
 #print axioms MaterialGridReturn.normalized_fourth_at_coarse_width
 #print axioms MaterialGridReturn.normalized_fourth_tensor_at_coarse_width
 #print axioms MaterialGridReturn.normalized_fourth_tensor_regular
 #print axioms MaterialGridReturn.normalized_fourth_tensor_of_modes
 #print axioms MaterialGridReturn.normalized_fourth_tensor_regular_of_modes
 #print axioms exists_fixedMoment_selected_quartic_with_fourth_source
+#print axioms exists_fixedMoment_selected_quartic_with_zero_cubic_mean
 #print axioms exists_fixedMoment_selected_quartic
 end CriticalEmbedding.Convergence
 end

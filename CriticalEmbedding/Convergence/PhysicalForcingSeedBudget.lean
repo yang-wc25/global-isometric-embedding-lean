@@ -684,6 +684,49 @@ theorem elected_folded_word_from_velocity_tables
     maskPaid reg maps tr first primary second third
   exact ⟨rfl,rfl,D.withFoldedSeed_input rows N ell hh hδ i rate base both.1 both.2⟩
 
+/-- Elect the two signed fourth-source rows on the original word when the
+third weight's actual mean vanishes. Its entire incoming velocity price is
+the sum over the installed modes, for every elected Fourier label. -/
+theorem elected_fourth_word_from_zero_mean_modes
+    (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
+    (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
+    (e ob : OpenPartialHomeomorph M X) (he : ob ∈ maximalAtlas (𝓘(ℝ,X)) ∞ M) (mask : X → ℝ)
+    (N : ℕ) (ell : {s : ℝ // 0 < s}) (one : (ell:ℝ) ≤ 1) (U : Set X)
+    (openU : IsOpen U) (target : U ⊆ ob.target) (openΩ : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+    (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Fin C.count → ℝ)
+    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell D.domain D.samples mask P)
+    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0)
+    (cut R₁ R₂ R₃ : ForcingSeedRate) (base : MixedStageRates) {h δ τ : ℝ}
+    (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ) (maskPaid : cut.Pays h δ τ 0 P)
+    (mean : C.mean = 0) :
+    let R := (ob : M → X) ∘ (e.symm : X → M)
+    let rows := quarticFoldedSourceRows j ka kb kc e ob D.label 2 mask
+    let rate := foldedPhysicalSeedRate j N T cut R₁ R₂ R₃ 2
+    let out := D.withFoldedSeed rows rate h δ τ 2
+    let prices := rate.stageRates base τ
+    ContDiffOn ℝ ∞ R D.domain → MapsTo R D.domain U →
+    (∀ z ∈ D.samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
+    FullVelocityJetTable pa ob N ell U (R '' D.samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
+    FullVelocityJetTable pb ob N ell U (R '' D.samples) b → R₂.Pays h δ τ 1 (∑ l,b l) →
+    (∀ l, ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).1) (c l) ∧
+      ForcingJet N ell U (R '' D.samples) (fun z ↦ (fullIntegerVelocityOperators pc ob z (some l)).2) (c l)) →
+    R₃.Pays h δ τ 2 (∑ l,c l) →
+    out.forcing = rows ∧ out.label = D.label ∧ 0 < out.seed ∧
+      IntegerReturnInput D.domain D.samples D.outerBody ell N out.seed out.forcing ∧
+      out.seed ≤ (prices.seed:ℝ)*h^(-prices.seedLoss)*δ^(-3*(2:ℝ)/2) := by
+  intro R rows rate out prices reg maps transition first firstPaid second secondPaid modes modePaid
+  have samples : R '' D.samples ⊆ U := by
+    rintro _ ⟨z,hz,rfl⟩
+    exact maps (inside hz)
+  have third := fullVelocityJetTable_of_zero_mean_modes pc ob he N ell U (R '' D.samples)
+    openU samples target mean c modes
+  have total : R₃.Pays h δ τ 2 (∑ l : Option (Fin C.count),(Option.elim' 0 c) l) := by
+    simpa only [Fintype.sum_option,Option.elim',zero_add,add_zero] using modePaid
+  exact elected_folded_word_from_velocity_tables D j ka kb kc e ob 2 mask N ell one U openU openΩ inside
+    a b (Option.elim' 0 c) T P cutoff off cut R₁ R₂ R₃ base hh small hδ hτ maskPaid
+    reg maps transition first firstPaid (fun _ ↦ ⟨second,secondPaid⟩) (fun _ ↦ ⟨third,total⟩)
+
 end Elected
 
 /-- A cutoff selected on cells of size h to the power of its geometric
@@ -780,6 +823,7 @@ theorem exists_seed_feedback_parameters (n r : ℕ) :
     ((cuts i:ℝ)+((i.val+2:ℕ):ℝ)*(primary:ℝ)+((seed i).loss:ℝ))*(P.β+P.η) by ring,less]
 
 #print axioms elected_folded_word_from_velocity_tables
+#print axioms elected_fourth_word_from_zero_mean_modes
 #print axioms normalized_fourth_seed_fee
 #print axioms forcingSeed_observed_mixed_weight_mass
 #print axioms quarticFoldedSourceRows_prepaid_seed
