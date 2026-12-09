@@ -341,6 +341,19 @@ theorem terminal_shape_residual_add_model_eq_updated_normal (w : Win) (f : OldFr
     terminalShapeModel w f y a b = terminalCarrierReader w f y (w.μ⁻¹ • N.starProjection z)
   rw [sub_add_cancel, map_smul, absorb]
 
+private local instance (priority := 2500) termShapeMidNorm (n p q : ℕ) :
+    NormedAddCommGroup ((E n →L[ℝ] E p) →L[ℝ] (E n →L[ℝ] E q)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance (priority := 2500) termShapeMidSpace (n p q : ℕ) :
+    NormedSpace ℝ ((E n →L[ℝ] E p) →L[ℝ] (E n →L[ℝ] E q)) :=
+  ContinuousLinearMap.toNormedSpace
+private local instance (priority := 2500) termShapeHessNorm (n p q : ℕ) :
+    NormedAddCommGroup ((E n →L[ℝ] E n →L[ℝ] E p) →L[ℝ] (E n →L[ℝ] E n →L[ℝ] E q)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance (priority := 2500) termShapeHessSpace (n p q : ℕ) :
+    NormedSpace ℝ ((E n →L[ℝ] E n →L[ℝ] E p) →L[ℝ] (E n →L[ℝ] E n →L[ℝ] E q)) :=
+  ContinuousLinearMap.toNormedSpace
+
 private theorem terminal_read_tensor_jets {J : ℕ} {O Z : Set X} {readerFee tensorFee : ℝ}
     {L : X → (Y →L[ℝ] Q)} {H : X → (X →L[ℝ] X →L[ℝ] Y)}
     (opened : IsOpen O) (inside : Z ⊆ O)
@@ -370,8 +383,8 @@ theorem terminal_shape_model_jet_of_updated_normal (w : Win) (f : OldFrame n p q
     change terminalShapeModel w f y =
       readTensor (terminalCarrierReader w f y) (w.μ⁻¹ • nativeSecondFormArray (w.old+w.Z) y) +
         (-1:ℝ) • shapeResidual w f y
-    rw [← terminal_shape_residual_add_model_eq_updated_normal w f hμ y, neg_one_smul]
-    rw [add_comm (shapeResidual w f y) (terminalShapeModel w f y), add_assoc, add_neg_cancel, add_zero]
+    rw [← terminal_shape_residual_add_model_eq_updated_normal w f hμ y, neg_smul, one_smul]
+    abel
   rw [same]
   simpa only [abs_neg,abs_one,one_mul] using
     JetBudget.add opened inside measured (JetBudget.const_smul opened inside (-1:ℝ) residual)
@@ -405,8 +418,14 @@ theorem exists_terminal_packet_model_jet_price (J : ℕ) (φ : Label → X → �
   have raw := JetBudget.add valid.openDomain valid.observed hessian
     (JetBudget.const_smul valid.openDomain valid.observed (-1:ℝ) diff)
   have accel : JetBudget J nativeScale w.domain w.observations A (2*B) := by
-    change JetBudget J nativeScale w.domain w.observations (H+(-1:ℝ) • (H-A)) (B + abs (-1:ℝ) * B) at raw
-    simpa only [neg_one_smul,add_neg_eq_sub,sub_sub_cancel,abs_neg,abs_one,one_mul,two_mul] using raw
+    have hfun : H + (-1 : ℝ) • (H - A) = A := by
+      funext y
+      simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, neg_smul, one_smul]
+      abel
+    have hprice : B + |(-1 : ℝ)| * B = 2 * B := by
+      rw [abs_neg, abs_one, one_mul, two_mul]
+    rw [← hfun, ← hprice]
+    exact raw
   have read := terminal_read_tensor_jets valid.openDomain valid.observed history.oldReading accel
   exact JetBudget.add valid.openDomain valid.observed old read
 
@@ -734,7 +753,7 @@ theorem terminal_installed_first_jets_of_history {J : ℕ} {hist : ShapePrices} 
   rw [abs_of_pos history.valid.μ_pos] at bound
   have cost := mul_le_of_le_one_left hist.firsts.property history.valid.μ_le
   rw [two_mul]
-  exact bound.trans (add_le_add_left cost _)
+  exact bound.trans (add_le_add le_rfl cost)
 
 /-- The realized terminal row tensor budget gives a genuine smooth
 upper table when the terminal model is priced on the same observations.
