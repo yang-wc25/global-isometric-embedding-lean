@@ -363,6 +363,40 @@ def signedSpatialMoment_rows (T : B →L[ℝ] B) (N r : ℕ) (H : X × X → B) 
 
 end Observation
 
+section Regularity
+variable {Z B Θ : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup B] [NormedSpace ℝ B]
+  [CompleteSpace B] [MeasurableSpace Θ] {O : Set Z} {μ : Measure Θ} {f : Θ → Z → B}
+
+/-- In the presence of all finite purchases the integral is genuinely
+smooth. At each order use the next actual envelope for differentiation,
+including at order zero. -/
+theorem materialIntegral_smooth (op : IsOpen O)
+    (data : ∀ N, Nonempty (MaterialIntegralRows N ⟨1,one_pos⟩ O μ f)) :
+    ContDiffOn ℝ ∞ (fun z ↦ ∫ θ, f θ z ∂μ) O := by
+  apply contDiffOn_of_differentiableOn
+  intro k _ z hz
+  obtain ⟨R⟩ := data (k+1)
+  let g := fun x ↦ ∫ θ, iteratedFDeriv ℝ k (f θ) x ∂μ
+  let c := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k+1) ↦ Z) B
+  have diff : HasFDerivAt g (∫ θ, fderiv ℝ (iteratedFDeriv ℝ k (f θ)) z ∂μ) z := by
+    apply hasFDerivAt_integral_of_dominated_of_fderiv_le (μ := μ) (s := O) (bound := R.envelope (k+1)) (op.mem_nhds hz)
+    · exact (op.mem_nhds hz).mono (fun x hx ↦ R.measurable k (by omega) x hx)
+    · exact R.jet_integrable (by omega) hz
+    · exact c.continuous.comp_aestronglyMeasurable (R.measurable (k+1) le_rfl z hz)
+    · filter_upwards [R.bound (k+1) le_rfl] with θ bd
+      intro x hx
+      simpa only [norm_fderiv_iteratedFDeriv,one_pow,one_mul] using bd x hx
+    · exact R.integrable _ le_rfl
+    · filter_upwards [R.regular] with θ sθ
+      intro x hx
+      exact ((sθ.contDiffAt (op.mem_nhds hx)).differentiableAt_iteratedFDeriv (by simp)).hasFDerivAt
+  have same : iteratedFDerivWithin ℝ k (fun x ↦ ∫ θ, f θ x ∂μ) O =ᶠ[𝓝 z] g :=
+    (op.mem_nhds hz).mono fun x hx ↦ ((iteratedFDerivWithin_of_isOpen k op) hx).trans
+      (R.integral_jet (by omega) hx)
+  exact (diff.congr_of_eventuallyEq same).differentiableAt.differentiableWithinAt
+
+end Regularity
+
 section Mothers
 variable {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
@@ -1161,7 +1195,7 @@ theorem exists_physicalAmplitude_jet_remainder (centers : Set X) (compact : IsCo
 The same cutoff regions work on a neighborhood of every observing
 center, so differentiation under the volume integral uses one common
 Gaussian majorant through the requested order. -/
-theorem exists_physicalAmplitude_integral_jet_remainder (centers : Set X) (compact : IsCompact centers)
+theorem exists_smooth_physicalAmplitude_integral_remainder (centers : Set X) (compact : IsCompact centers)
     (inside : centers ⊆ D.domain) :
     let L := G.mother pol a
     let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
@@ -1171,7 +1205,9 @@ theorem exists_physicalAmplitude_integral_jet_remainder (centers : Set X) (compa
         let ρ := G.radius a d
         ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight → ∀ z ∈ centers,
           Integrable (fun y ↦ (L.atNativeCenter z).physicalAmplitude t y d) L.nativeMeasure ∧
-          Integrable (fun y : X ↦ F₀ ((0,z),y)) L.nativeMeasure ∧ ∀ j ≤ m,
+          Integrable (fun y : X ↦ F₀ ((0,z),y)) L.nativeMeasure ∧
+          ContDiffAt ℝ ∞ (fun x ↦ (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
+            ∫ y, F₀ ((0,x),y) ∂L.nativeMeasure) z ∧ ∀ j ≤ m,
           ‖iteratedFDeriv ℝ j (fun x ↦
             (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
             ∫ y, F₀ ((0,x),y) ∂L.nativeMeasure) z‖ ≤ C*(d+ρ^N) := by
@@ -1232,38 +1268,43 @@ theorem exists_physicalAmplitude_integral_jet_remainder (centers : Set X) (compa
   have op : IsOpen O := isOpen_interior
   have paid (x : X) (hx : x ∈ O) (j : ℕ) (hj : j ≤ m) := price x (interior_subset hx) d
     ⟨hd.1,d₁⟩ hρ (fit.trans (min_le_left ..)) j hj
-  let rows : MaterialIntegralRows m ⟨1,one_pos⟩ O volume f := {
-    openDomain := op
-    regular := ae_of_all _ (fun y ↦ by
-      by_cases hy : y ∈ mask
-      · exact (sr.comp (contDiff_id.prodMk contDiff_const)).contDiffOn.congr
-          (fun x hx ↦ by simpa only [if_pos hy] using sectionEq x hx y)
-      · exact (sf.neg.comp (contDiff_id.prodMk contDiff_const)).contDiffOn.congr
-          (fun x hx ↦ by simpa only [if_neg hy] using sectionEq x hx y))
-    envelope := fun _ y ↦ (C*gain)*Real.exp (-c*‖y‖^2)
-    nonnegative := fun _ _ ↦ ae_of_all _ (fun _ ↦ mul_nonneg
-      (mul_nonneg hC (add_nonneg hd.1.le (pow_nonneg hρ.1.le N))) (Real.exp_pos _).le)
-    integrable := fun _ _ ↦ (integrable_floor_gaussian n hc).const_mul _
-    bound := fun j hj ↦ ae_of_all _ (fun y x hx ↦ by
-      simpa only [one_pow,one_mul] using (paid x hx j hj).1 y)
-    measurable := by
-      intro j hj x hx
-      let eval : ((X × X) [×j]→L[ℝ] Cov) →L[ℝ] (X [×j]→L[ℝ] Cov) :=
-        ContinuousMultilinearMap.compContinuousLinearMapL (fun _ ↦ ContinuousLinearMap.inl ℝ X X)
-      let read := fun (g : X × X → Cov) y ↦ eval (iteratedFDeriv ℝ j g (x,y))
-      have continuousRead (g : X × X → Cov) (sg : ContDiff ℝ ∞ g) : Continuous (read g) :=
-        eval.continuous.comp ((sg.iteratedFDeriv_right (i := j) (m := ∞) (by simp)).continuous.comp
-          (continuous_const.prodMk continuous_id))
-      have jets (y : X) : iteratedFDeriv ℝ j (f y) x = if y ∈ mask then read run y else read (-frozen) y := by
-        have germ : f y =ᶠ[𝓝 x] fun u ↦ if y ∈ mask then run (u,y) else -frozen (u,y) :=
-          (op.mem_nhds hx).mono (fun u hu ↦ sectionEq u hu y)
-        by_cases active : y ∈ mask
-        · simp only [if_pos active] at germ ⊢
-          exact ((germ.iteratedFDeriv ℝ j).eq_of_nhds).trans (nativeFreeze run sr x y j)
-        · simp only [if_neg active] at germ ⊢
-          exact ((germ.iteratedFDeriv ℝ j).eq_of_nhds).trans (nativeFreeze (-frozen) sf.neg x y j)
-      rw [funext jets]
-      exact (Measurable.ite maskMeas (continuousRead run sr).measurable (continuousRead (-frozen) sf.neg).measurable).aestronglyMeasurable }
+  have rows (l : ℕ) : Nonempty (MaterialIntegralRows l ⟨1,one_pos⟩ O volume f) := by
+    obtain ⟨Q,hQ,quote⟩ := errPrice l N
+    have est (x : X) (hx : x ∈ O) (j : ℕ) (hj : j ≤ l) := quote x (interior_subset hx) d
+      ⟨hd.1,d₁⟩ hρ (fit.trans (min_le_left ..)) j hj
+    exact ⟨{
+      openDomain := op
+      regular := ae_of_all _ (fun y ↦ by
+        by_cases hy : y ∈ mask
+        · exact (sr.comp (contDiff_id.prodMk contDiff_const)).contDiffOn.congr
+            (fun x hx ↦ by simpa only [if_pos hy] using sectionEq x hx y)
+        · exact (sf.neg.comp (contDiff_id.prodMk contDiff_const)).contDiffOn.congr
+            (fun x hx ↦ by simpa only [if_neg hy] using sectionEq x hx y))
+      envelope := fun _ y ↦ (Q*gain)*Real.exp (-c*‖y‖^2)
+      nonnegative := fun _ _ ↦ ae_of_all _ (fun _ ↦ mul_nonneg
+        (mul_nonneg hQ (add_nonneg hd.1.le (pow_nonneg hρ.1.le N))) (Real.exp_pos _).le)
+      integrable := fun _ _ ↦ (integrable_floor_gaussian n hc).const_mul _
+      bound := fun j hj ↦ ae_of_all _ (fun y x hx ↦ by
+        simpa only [one_pow,one_mul] using (est x hx j hj).1 y)
+      measurable := by
+        intro j hj x hx
+        let eval : ((X × X) [×j]→L[ℝ] Cov) →L[ℝ] (X [×j]→L[ℝ] Cov) :=
+          ContinuousMultilinearMap.compContinuousLinearMapL (fun _ ↦ ContinuousLinearMap.inl ℝ X X)
+        let read := fun (g : X × X → Cov) y ↦ eval (iteratedFDeriv ℝ j g (x,y))
+        have continuousRead (g : X × X → Cov) (sg : ContDiff ℝ ∞ g) : Continuous (read g) :=
+          eval.continuous.comp ((sg.iteratedFDeriv_right (i := j) (m := ∞) (by simp)).continuous.comp
+            (continuous_const.prodMk continuous_id))
+        have jets (y : X) : iteratedFDeriv ℝ j (f y) x = if y ∈ mask then read run y else read (-frozen) y := by
+          have germ : f y =ᶠ[𝓝 x] fun u ↦ if y ∈ mask then run (u,y) else -frozen (u,y) :=
+            (op.mem_nhds hx).mono (fun u hu ↦ sectionEq u hu y)
+          by_cases active : y ∈ mask
+          · simp only [if_pos active] at germ ⊢
+            exact ((germ.iteratedFDeriv ℝ j).eq_of_nhds).trans (nativeFreeze run sr x y j)
+          · simp only [if_neg active] at germ ⊢
+            exact ((germ.iteratedFDeriv ℝ j).eq_of_nhds).trans (nativeFreeze (-frozen) sf.neg x y j)
+        rw [funext jets]
+        exact (Measurable.ite maskMeas (continuousRead run sr).measurable (continuousRead (-frozen) sf.neg).measurable).aestronglyMeasurable }⟩
+  obtain ⟨R⟩ := rows m
   have intBase (x : X) (hx : x ∈ O) : Integrable (fun y : X ↦ F₀ ((0,x),y)) := by
     have eq : (fun y : X ↦ F₀ ((0,x),y)) = fun y ↦ frozen (x,y) := funext (base x hx)
     have cont : Continuous (fun y ↦ frozen (x,y)) := sf.continuous.comp (continuous_const.prodMk continuous_id)
@@ -1274,17 +1315,45 @@ theorem exists_physicalAmplitude_integral_jet_remainder (centers : Set X) (compa
     simpa only [norm_iteratedFDeriv_zero] using based (0,x) hv y 0 le_rfl
   have intPhys (x : X) (hx : x ∈ O) : Integrable (fun y ↦ (L.atNativeCenter x).physicalAmplitude t y d) := by
     let curry := (continuousMultilinearCurryFin0 ℝ X Cov).toContinuousLinearEquiv.toContinuousLinearMap
-    have iErr : Integrable (fun y ↦ f y x) := curry.integrable_comp (rows.jet_integrable (j := 0) (Nat.zero_le m) hx)
+    have iErr : Integrable (fun y ↦ f y x) := curry.integrable_comp (R.jet_integrable (j := 0) (Nat.zero_le m) hx)
     exact (iErr.add (intBase x hx)).congr (ae_of_all _ (fun y ↦ sub_add_cancel _ _))
   intro z hz
   have hzO := cover hz
-  refine ⟨intPhys z hzO,intBase z hzO,?_⟩
-  intro j hj
   have germ : (fun x ↦ (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
       ∫ y, F₀ ((0,x),y) ∂L.nativeMeasure) =ᶠ[𝓝 z] fun x ↦ ∫ y, f y x :=
     (op.mem_nhds hzO).mono (fun x hx ↦ (integral_sub (intPhys x hx) (intBase x hx)).symm)
-  rw [((germ.iteratedFDeriv ℝ j).eq_of_nhds),rows.integral_jet hj hzO]
+  refine ⟨intPhys z hzO,intBase z hzO,
+    ((materialIntegral_smooth op rows).contDiffAt (op.mem_nhds hzO)).congr_of_eventuallyEq germ,?_⟩
+  intro j hj
+  rw [((germ.iteratedFDeriv ℝ j).eq_of_nhds),R.integral_jet hj hzO]
   exact (paid z hzO j hj).2.trans_eq (by dsimp [gain,mass]; ring)
+
+/-- The physical and frozen amplitude integrals are individually integrable,
+with a common bound for the observing-center jets of their difference. -/
+theorem exists_physicalAmplitude_integral_jet_remainder (centers : Set X) (compact : IsCompact centers)
+    (inside : centers ⊆ D.domain) :
+    let L := G.mother pol a
+    let F₀ := fun w : Phase × X ↦ GaussianSourcePlan.materialAngularIntegrand
+      (G.plan a) (G.measureData a) (pol a) G.order (G.shrink a) t w.2 w.1
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0,
+      ∀ m N : ℕ, ∃ C ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+        let ρ := G.radius a d
+        ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight → ∀ z ∈ centers,
+          Integrable (fun y ↦ (L.atNativeCenter z).physicalAmplitude t y d) L.nativeMeasure ∧
+          Integrable (fun y : X ↦ F₀ ((0,z),y)) L.nativeMeasure ∧ ∀ j ≤ m,
+          ‖iteratedFDeriv ℝ j (fun x ↦
+            (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
+            ∫ y, F₀ ((0,x),y) ∂L.nativeMeasure) z‖ ≤ C*(d+ρ^N) := by
+  intro L F₀
+  obtain ⟨r,hr,cap,s,hs,buy⟩ := E.exists_smooth_physicalAmplitude_integral_remainder
+    (pol := pol) centers compact inside
+  refine ⟨r,hr,cap,s,hs,?_⟩
+  intro m N
+  obtain ⟨C,hC,paid⟩ := buy m N
+  refine ⟨C,hC,?_⟩
+  intro d hd ρ hρ fit z hz
+  obtain ⟨p,f,_,estimate⟩ := paid d hd hρ fit z hz
+  exact ⟨p,f,estimate⟩
 
 end Coefficients
 
@@ -1312,6 +1381,67 @@ theorem transport_frozen_integral (a : I) (t : MeanIntensityField A) (z : X) :
       iteratedFDeriv ℝ 0 (L.toTaylor.centerAmplitude t 0 y) z (fun _ : Fin 0 ↦ -y))
   simp [iteratedFDeriv_zero_apply,PrimaryTaylorSource.centerAmplitude,MaterialPrimarySource.toTaylor,
     MaterialPrimarySource.kernelCoefficient,iteratedDeriv_zero]
+
+/-- Read the genuine positive-width mother through the original stress
+map. Its frozen term is precisely the signed intensity times the
+original angular column at the named site. Both are read on the same
+open chart before any observing-center derivative is taken. -/
+theorem exists_mother_mean_jet_remainder (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t)
+    (centers : Set X) (compact : IsCompact centers) (inside : centers ⊆ D.domain) :
+    let L := G.mother pol a
+    let stress := normalMeanStressReader D.stress
+    let read := stress.comp (G.transport a).toContinuousLinearMap
+    let leading := fun x : X ↦ if hx : x ∈ D.domain then
+      let z : D.domain := ⟨x,hx⟩
+      let label := G.labels z a
+      t z label.1 label.2 • ((A z).menu label.1).column label.2 else 0
+    ∃ r > 0, r ≤ (G.plan a).cap ∧ ∃ flight > 0,
+      ∀ m N : ℕ, ∃ C ≥ 0, ∀ d ∈ Ioc (0:ℝ) r,
+        let ρ := G.radius a d
+        ρ ∈ Ioc (0:ℝ) 1 → |d/ρ| ≤ flight →
+        let difference := fun x ↦ read (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure)
+          - stress (leading x)
+        ∀ z ∈ centers, ContDiffAt ℝ ∞ difference z ∧
+          ∀ j ≤ m, ‖iteratedFDeriv ℝ j difference z‖ ≤ C*(d+ρ^N) := by
+  classical
+  intro L stress read leading
+  let F₀ := fun x y : X ↦ GaussianSourcePlan.materialAngularIntegrand (G.plan a) (G.measureData a)
+    (pol a) G.order (G.shrink a) t y (0,x)
+  have atSite (x : X) (hx : x ∈ D.domain) :
+      (G.transport a) (∫ y, F₀ x y ∂L.nativeMeasure) = leading x := by
+    let z : D.domain := ⟨x,hx⟩
+    let label := G.labels z a
+    let src := L.atNativeCenter x
+    have named : src.site src.center = some ⟨z,label.1,label.2⟩ := by
+      change spatialMaterialName G.labels a z.1 = some ⟨z,(G.labels z a).1,(G.labels z a).2⟩
+      exact spatialMaterialName_center G.labels z a
+    calc
+      _ = ∫ y, G.nativeReading pol a t 0 0 y x ∂L.nativeMeasure := G.transport_frozen_integral pol a t x
+      _ = src.toTaylor.moment t 0 0 := (src.moment_eq_integral t 0 0).symm
+      _ = src.toTaylor.coefficient t 0 :=
+        (src.toTaylor.moment_zero t 0).trans (src.toTaylor.coefficient_zero t).symm
+      _ = _ := by simpa only [leading,dif_pos hx] using src.zero_coefficient t z label.1 label.2 named
+  obtain ⟨r,hr,cap,s,hs,buy⟩ :=
+    E.exists_smooth_physicalAmplitude_integral_remainder (pol := pol) centers compact inside
+  refine ⟨r,hr,cap,s,hs,?_⟩
+  intro m N
+  obtain ⟨B,hB,paid⟩ := buy m N
+  refine ⟨‖read‖*B,mul_nonneg (norm_nonneg _) hB,?_⟩
+  intro d hd ρ hρ fit difference z hz
+  let raw := fun x ↦ (∫ y, (L.atNativeCenter x).physicalAmplitude t y d ∂L.nativeMeasure) -
+    ∫ y, F₀ x y ∂L.nativeMeasure
+  obtain ⟨_,_,reg,bound⟩ := paid d hd hρ fit z hz
+  have germ : difference =ᶠ[𝓝 z] read ∘ raw := by
+    filter_upwards [D.openDomain.mem_nhds (inside hz)] with x hx
+    change read _ - stress (leading x) = read (_ - _)
+    rw [map_sub]
+    change _ - stress (leading x) = _ - stress ((G.transport a) _)
+    rw [atSite x hx]
+  refine ⟨(read.contDiff.contDiffAt.comp z reg).congr_of_eventuallyEq germ,?_⟩
+  intro j hj
+  rw [((germ.iteratedFDeriv ℝ j).eq_of_nhds),read.iteratedFDeriv_comp_left reg (by simp)]
+  exact (read.norm_compContinuousMultilinearMap_le _).trans
+    ((mul_le_mul_of_nonneg_left (bound j hj) (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm)
 
 theorem exists_nativeReading_rows (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t) (j r N : ℕ) :
     ∃ fee ≥ 0, ∀ v : Pos, (v:ℝ) ≤ 1 →
@@ -1437,40 +1567,6 @@ theorem MaterialIntegralRows.value_integrable {f : Θ → Z → Y} (row : Materi
   exact C.integrable_comp (row.jet_integrable (j := 0) (Nat.zero_le N) hz)
 
 end Sums
-
-section Regularity
-variable {Z B Θ : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup B] [NormedSpace ℝ B]
-  [CompleteSpace B] [MeasurableSpace Θ] {O : Set Z} {μ : Measure Θ} {f : Θ → Z → B}
-
-/-- In the presence of all finite purchases the integral is genuinely
-smooth. At each order use the next actual envelope for differentiation,
-including at order zero. -/
-theorem materialIntegral_smooth (op : IsOpen O)
-    (data : ∀ N, Nonempty (MaterialIntegralRows N ⟨1,one_pos⟩ O μ f)) :
-    ContDiffOn ℝ ∞ (fun z ↦ ∫ θ, f θ z ∂μ) O := by
-  apply contDiffOn_of_differentiableOn
-  intro k _ z hz
-  obtain ⟨R⟩ := data (k+1)
-  let g := fun x ↦ ∫ θ, iteratedFDeriv ℝ k (f θ) x ∂μ
-  let c := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k+1) ↦ Z) B
-  have diff : HasFDerivAt g (∫ θ, fderiv ℝ (iteratedFDeriv ℝ k (f θ)) z ∂μ) z := by
-    apply hasFDerivAt_integral_of_dominated_of_fderiv_le (μ := μ) (s := O) (bound := R.envelope (k+1)) (op.mem_nhds hz)
-    · exact (op.mem_nhds hz).mono (fun x hx ↦ R.measurable k (by omega) x hx)
-    · exact R.jet_integrable (by omega) hz
-    · exact c.continuous.comp_aestronglyMeasurable (R.measurable (k+1) le_rfl z hz)
-    · filter_upwards [R.bound (k+1) le_rfl] with θ bd
-      intro x hx
-      simpa only [norm_fderiv_iteratedFDeriv,one_pow,one_mul] using bd x hx
-    · exact R.integrable _ le_rfl
-    · filter_upwards [R.regular] with θ sθ
-      intro x hx
-      exact ((sθ.contDiffAt (op.mem_nhds hx)).differentiableAt_iteratedFDeriv (by simp)).hasFDerivAt
-  have same : iteratedFDerivWithin ℝ k (fun x ↦ ∫ θ, f θ x ∂μ) O =ᶠ[𝓝 z] g :=
-    (op.mem_nhds hz).mono fun x hx ↦ ((iteratedFDerivWithin_of_isOpen k op) hx).trans
-      (R.integral_jet (by omega) hx)
-  exact (diff.congr_of_eventuallyEq same).differentiableAt.differentiableWithinAt
-
-end Regularity
 
 section Diagonal
 variable {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
