@@ -31,11 +31,11 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := IM) f
 
-variable (D : NativeInventory IM M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ)
-  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := Model) f)
+variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ)
+  (z : NativeInteger n pos Nmin) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -61,11 +61,11 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) :=
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 
-local notation "target₀" => upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))
-local notation "layout₀" => CoupledQuint.measuring pos D.name target₀ (paidSiteColor (n := n))
-local notation "base₀" => fun (x : M) (i : Fin (D.beforePulse+1)) =>
-  restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x
-local notation "angles₀" s x => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
+local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n))
+local notation "layout₀" => CoupledQuint.measuring pos «D».name target₀ (paidSiteColor (n := n))
+local notation "base₀" => fun (x : M) (i : Fin («D».beforePulse+1)) =>
+  restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
+local notation "angles₀" s:max x:max => physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x
 
 
 open Endpoint SignedPencils.P04
@@ -74,61 +74,61 @@ include seed in
 reading. Subtracting its own diagonal leaves the same master for any
 selector. This permits paying its gain with the independent inner
 selector without changing any solved phase. -/
-theorem master_difference_selectors {lo hi : ℝ} (σ : RetainedSite n (D.beforePulse+1) → M → ℝ)
-    (s : Scale) (x : M) (pulse : M → Icc lo hi) (a : NormalCoefficientParameters n)
-    (i : Fin (D.beforePulse+1)) (Q : Old x) :
+theorem master_difference_selectors {lo hi : ℝ} (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
+    (s : FiniteInstallationFamily.Scale) (x : M) (pulse : M → Icc lo hi) (a : NormalCoefficientParameters n)
+    (i : Fin («D».beforePulse+1)) (Q : Old x) :
     let mark : PaidMark n M lo hi := (x,angles₀ s x,pulse x)
-    let diff (cut : RetainedSite n (D.beforePulse+1) → M → ℝ) :=
-      let L := nativeOriginalHeldOperator D raw z m ρ θ d cut δ C code ε mark
+    let diff (cut : RetainedSite n («D».beforePulse+1) → M → ℝ) :=
+      let L := nativeOriginalHeldOperator «D» raw z m ρ θ d cut δ C code ε mark
       let Φ := fun u => solvedScalarFamily layout₀ cut base₀ ε u i
-      L Q i - pulseDiagonal (Fin.last D.beforePulse) (pulse x).val i *
+      L Q i - pulseDiagonal (Fin.last «D».beforePulse) (pulse x).val i *
         originalSquare (I := IM) x (mvfderiv IM Φ x) Q
     diff ds = diff σ := by
   intro mark diff
-  have h₁ := original_held_packet_columns D raw z seed ds pulse a m ρ θ d δ C code ε s x (pulse x) i Q
-  have h₂ := original_held_packet_columns D raw z seed σ pulse a m ρ θ d δ C code ε s x (pulse x) i Q
+  have h₁ := original_held_packet_columns «D» raw z seed ds pulse a m ρ θ d δ C code ε s x (pulse x) i Q
+  have h₂ := original_held_packet_columns «D» raw z seed σ pulse a m ρ θ d δ C code ε s x (pulse x) i Q
   dsimp only [diff]
   rw [h₁,h₂]
   ring
 
 include seed in
-theorem inner_gain_master {lo hi : ℝ} (σ : RetainedSite n (D.beforePulse+1) → M → ℝ)
+theorem inner_gain_master {lo hi : ℝ} (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
     (marked : ∀ site, tsupport (d site) ⊆ interior {x | σ site x=1}) (strength : ℝ)
-    (s : Scale) (x : M) (pulse : M → Icc lo hi) (a : NormalCoefficientParameters n)
-    (i : Fin (D.beforePulse+1)) (Q : Old x) :
+    (s : FiniteInstallationFamily.Scale) (x : M) (pulse : M → Icc lo hi) (a : NormalCoefficientParameters n)
+    (i : Fin («D».beforePulse+1)) (Q : Old x) :
     let mark : PaidMark n M lo hi := (x,angles₀ s x,pulse x)
-    let L := nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark
+    let L := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
     let Φ := fun u => solvedScalarFamily layout₀ ds base₀ ε u i
-    let h := L Q i - pulseDiagonal (Fin.last D.beforePulse) (pulse x).val i *
+    let h := L Q i - pulseDiagonal (Fin.last «D».beforePulse) (pulse x).val i *
       originalSquare (I := IM) x (mvfderiv IM Φ x) Q
-    paidSlotGain D σ strength i x * h = h := by
+    paidSlotGain «D» σ strength i x * h = h := by
   intro mark L Φ h
-  have paid := paidSlotGain_master D raw z seed m ρ θ d σ ε δ C code strength
+  have paid := paidSlotGain_master «D» raw z seed m ρ θ d σ ε δ C code strength
     (fun site y hy => physicalDonorWeight_on_mark σ target₀ strength site y (interior_subset (marked site hy)))
     s x pulse a i Q
-  have swap := master_difference_selectors D raw z seed m ρ θ d ds ε δ C code σ s x pulse a i Q
-  change paidSlotGain D σ strength i x * h = h
+  have swap := master_difference_selectors «D» raw z seed m ρ θ d ds ε δ C code σ s x pulse a i Q
+  change paidSlotGain «D» σ strength i x * h = h
   change h = _ at swap
   rw [swap]
   exact paid
 
 section Complete
 
-local notation "Rows" => Fin (D.beforePulse+1)
+local notation "Rows" => Fin («D».beforePulse+1)
 local notation "Rest" => Fin ((2*n-1)-n)
-local notation "Target" => CriticalEmbedding.E ((2*n-1)+(D.beforePulse+1))
+local notation "Target" => CriticalEmbedding.E ((2*n-1)+(«D».beforePulse+1))
 
-variable (σ : RetainedSite n (D.beforePulse+1) → M → ℝ)
+variable (σ : RetainedSite n («D».beforePulse+1) → M → ℝ)
   (strength : ℝ) (weight : Fin 4 → M → ℝ)
-  (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E (D.beforePulse+1)) (h₀ : ℝ)
-  (hu : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ u)
-  (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (D.beforePulse+1)) ∞ height)
-  (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) u x))
+  (u : M → ReferenceAmbient n) (height : M → CriticalEmbedding.E («D».beforePulse+1)) (h₀ : ℝ)
+  (hu : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) ∞ u)
+  (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E («D».beforePulse+1)) ∞ height)
+  (hi : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) u x))
   (door : ProjectionDoor (n := n) f u) (weak : Fin 4 → M → ReferenceAmbient n)
-  (hw : ∀ i x, weight i x ≠ 0 → weak i x ∈ Nrm x) (hw₁ : ∀ i x, |weight i x| ≤ 1)
+  (hw : ∀ i x, weight i x ≠ 0 → weak i x ∈ normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x) (hw₁ : ∀ i x, |weight i x| ≤ 1)
   (hunit : ∀ i x, weight i x ≠ 0 → inner ℝ (weak i x) (weak i x) = 1)
 
-local notation "data₁" => innerPulseRecipe D raw z m ρ θ ds σ ε strength weight
+local notation "data₁" => innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
 local notation "graph₀" => Reference.referenceGraph u height h₀
 local notation "graphCols" => actualGraphColumns data₁ f u height h₀ hi door weak hw
 local notation "graphValid" => actualGraphColumns_valid data₁ f u height h₀ hu hh hi door weak hw hw₁ hunit
@@ -144,7 +144,7 @@ include hw₁ hunit in
 on an actual chart of the predetermined horizontal reference normal.
 The inner-strength graph columns determine its ordinary and pulse
 entries. Its remaining slots use C's horizontal graph placement. -/
-theorem exists_inner_complete_frame {q : ℕ} (names : Fin q ≃ Fin D.beforePulse ⊕ (Unit ⊕ Rest))
+theorem exists_inner_complete_frame {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Rest))
     (href : ContMDiff IM 𝓘(ℝ,ReferenceAmbient n) ∞ f)
     (hrefi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,ReferenceAmbient n) f x)) (x₀ : M) :
     let patch := {x : M | ‖(Nrm x).starProjection-(Nrm x₀).starProjection‖ < 1}
@@ -154,7 +154,7 @@ theorem exists_inner_complete_frame {q : ℕ} (names : Fin q ≃ Fin D.beforePul
         ContMDiffOn IM 𝓘(ℝ,CriticalEmbedding.E ((2*n-1)-n) →L[ℝ] ReferenceAmbient n) ∞ smoothBasis patch ∧
         (∀ x∈patch, smoothBasis x = (Nrm x).subtypeL.comp (basis x).toContinuousLinearEquiv.toContinuousLinearMap) ∧
       ∃ S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := IM) graph₀ x,
-        recipeInitialColumns names graph₀ S graphCols.weak = graphCols ∧
+        recipeInitialColumns names graph₀ S (graphCols).weak = graphCols ∧
         ∀ x (j : Rest), (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
           (refMap x (basis x ((EuclideanSpace.basisFun Rest ℝ) j))).val := by
   intro patch
@@ -165,35 +165,42 @@ theorem exists_inner_complete_frame {q : ℕ} (names : Fin q ≃ Fin D.beforePul
     cases i with
     | none =>
       cases j with
-      | none => simpa [initialRegisteredAxis] using graphValid.spare_inner x
-      | some j => simpa [initialRegisteredAxis,real_inner_comm (graphCols.spare x)] using graphValid.measured_spare j x
+      | none => simpa [initialRegisteredAxis] using (graphValid).spare_inner x
+      | some j => simpa [initialRegisteredAxis,real_inner_comm ((graphCols).spare x) ((graphCols).measured j x)] using (graphValid).measured_spare j x
     | some i =>
       cases j with
-      | none => simpa [initialRegisteredAxis] using graphValid.measured_spare i x
-      | some j => simpa [initialRegisteredAxis] using graphValid.measured_inner i j x
-  have mem (x : M) (h : Option (Fin D.beforePulse)) :
+      | none => simpa [initialRegisteredAxis] using (graphValid).measured_spare i x
+      | some j => simpa [initialRegisteredAxis] using (graphValid).measured_inner i j x
+  have mem (x : M) (h : Option (Fin «D».beforePulse)) :
       initialRegisteredAxis graphCols h x∈normalSpace (I := IM) graph₀ x := by
     cases h with
-    | none => exact graphValid.spare_mem x
-    | some i => exact graphValid.measured_mem i x
-  let placed := fun x => (refMap x).comp (basis x).toLinearIsometry
+    | none => exact (graphValid).spare_mem x
+    | some i => exact (graphValid).measured_mem i x
+  let placed (x : M) : CriticalEmbedding.E ((2*n-1)-n) →ₗᵢ[ℝ]
+      initialRegisteredResidual (n := n) graph₀ graphCols x :=
+    LinearIsometry.comp (σ₁₂ := RingHom.id ℝ) (σ₂₃ := RingHom.id ℝ) (σ₁₃ := RingHom.id ℝ)
+      (refMap x) (basis x).toLinearIsometry
   obtain ⟨S,first,last,rest⟩ := exists_registered_split_seed names graph₀ graphCols ortho mem placed
   refine ⟨op,hx,basis,B,hB,read,S,?_,rest⟩
-  have hfirst : (recipeInitialColumns names graph₀ S graphCols.weak).measured = graphCols.measured :=
+  have hfirst : (recipeInitialColumns names graph₀ S (graphCols).weak).measured = (graphCols).measured :=
     funext fun i => funext fun x => first x i
-  have hlast : (recipeInitialColumns names graph₀ S graphCols.weak).spare = graphCols.spare := funext last
-  exact congrArg₂ (fun v p => (⟨v,p,graphCols.weak⟩ : InitialColumns M _ _ _)) hfirst hlast
+  have hlast : (recipeInitialColumns names graph₀ S (graphCols).weak).spare = (graphCols).spare := funext last
+  exact congrArg₂ (fun v p => (⟨v,p,(graphCols).weak⟩ : InitialColumns M _ _ _)) hfirst hlast
 
-variable (radii : Fin D.beforePulse → Scale) (slopes : Fin D.beforePulse → ℝ) (rp : Scale) (up : ℝ)
+variable (radii : Fin «D».beforePulse → FiniteInstallationFamily.Scale) (slopes : Fin «D».beforePulse → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ)
 local notation "states" => realize (n := n) data₁ graphCols graph₀ radii slopes rp up
-variable (gap : ∀ j ≤ D.beforePulse, ProjectionDoor (n := n) (states j).F (states (j+1)).F)
-local notation "endState" => states (D.beforePulse+1)
-local notation "endCarry" => realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap (D.beforePulse+1)
-local notation "prior" => states D.beforePulse
+variable (gap : ∀ j ≤ «D».beforePulse,
+  let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+  let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
+  let history := realize (n := n) recipe columns (Reference.referenceGraph u height h₀) radii slopes rp up
+  ProjectionDoor (n := n) (history j).F (history (j+1)).F)
+local notation "endState" => states («D».beforePulse+1)
+local notation "endCarry" => realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap («D».beforePulse+1)
+local notation "prior" => states «D».beforePulse
 local notation "pulse₁" => incomingPulseMark data₁ graphCols graph₀ prior graphValid
-  (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap D.beforePulse) rp
+  (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
 local notation "splitAt" => realizedTerminalSplit data₁ f u height h₀ hu hh hi door weak hw hw₁ hunit radii slopes rp up gap
-local notation "fraction" => fun i : Fin D.beforePulse => donorFraction σ target₀ i.castSucc
+local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ (Fin.castSucc i)
 
 /-- The output label of a registered ordinary or pulse axis, in a
 full output ordering which also enumerates the horizontal complement. -/
@@ -202,16 +209,22 @@ def completePaidLabel {q m : ℕ} {R : Type*} (names : Fin q ≃ Fin m ⊕ (Unit
   | some i => names.symm (.inl i)
   | none => recipePulseIndex names
 
-variable {q : ℕ} (names : Fin q ≃ Fin D.beforePulse ⊕ (Unit ⊕ Rest))
-  (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := IM) graph₀ x)
-  (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
-  (same : recipeInitialColumns names graph₀ S graphCols.weak = graphCols)
-  (horizontal : ∀ x (j : Rest), (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
-    (refMap x (basis x ((EuclideanSpace.basisFun Rest ℝ) j))).val)
+variable {q : ℕ} (names : Fin q ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
+  (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n))
+    (Reference.referenceGraph u height h₀) x)
+  (basis : ∀ x, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
+  (same : let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+    let columns := actualGraphColumns recipe f u height h₀ hi door weak hw
+    recipeInitialColumns names (Reference.referenceGraph u height h₀) S columns.weak = columns)
+  (horizontal : ∀ x (j : Fin ((2*n-1)-n)),
+    let recipe := innerPulseRecipe «D» raw z m ρ θ ds σ ε strength weight
+    (S x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j))))).val =
+      (graphRegisteredResidual recipe f u height h₀ hu hh hi door weak hw x
+        (basis x ((EuclideanSpace.basisFun (Fin ((2*n-1)-n)) ℝ) j))).val)
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
-local notation "fullFrame" inv point => recipeTerminalFrame names data₁ fraction inv point
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*(data₁).pulsePhase x)
+local notation "fullFrame" inv:max point:max => recipeTerminalFrame names data₁ fraction inv point
   (fun y => carried (inv (point y))) pulseVector
 
 include same horizontal in
@@ -219,7 +232,7 @@ include same horizontal in
 column of the graph's orthogonal terminal splitting. Horizontal
 columns follow exactly the same sequence of projection doors. -/
 theorem completeSeed_carried_columns (x : M) :
-    (∀ h : Option (Fin D.beforePulse), carried x ((EuclideanSpace.basisFun (Fin q) ℝ) (completePaidLabel names h)) =
+    (∀ h : Option (Fin «D».beforePulse), carried x ((EuclideanSpace.basisFun (Fin q) ℝ) (completePaidLabel names h)) =
       terminalNamedAxis (splitAt x) (terminalOptionSlot h)) ∧
     ∀ j : Rest, carried x ((EuclideanSpace.basisFun (Fin q) ℝ) (names.symm (.inr (.inr j)))) =
       terminalWeakReader (splitAt x) (basis x ((EuclideanSpace.basisFun Rest ℝ) j)) := by
@@ -230,16 +243,16 @@ theorem completeSeed_carried_columns (x : M) :
     rw [split.2 h]
     cases h with
     | none =>
-      have h := recipeCarriedAxes_pulse names graph₀ S graphCols.weak endState endCarry x
+      have h := recipeCarriedAxes_pulse names graph₀ S (graphCols).weak endState endCarry x
       rw [same] at h
       exact h
     | some j =>
-      have h := recipeCarriedAxes_measured names graph₀ S graphCols.weak endState endCarry j x
+      have h := recipeCarriedAxes_measured names graph₀ S (graphCols).weak endState endCarry j x
       rw [same] at h
       exact h
   · intro j
     rw [split.1]
-    exact congrArg (endState.G x) (horizontal x j)
+    exact congrArg ((endState).G x) (horizontal x j)
 
 /-- Compute the realization using any proof that the columns of the
 complete seed equal the applied columns. Both sides contain the same
@@ -251,7 +264,7 @@ theorem realizedRecipeFrame_withColumns {m k n p q : ℕ} {X R : Type*}
     (S : ∀ x, CriticalEmbedding.E q →ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) F x)
     (weak : Fin k → X → CriticalEmbedding.E p) (cols : InitialColumns X p m k)
     (same : recipeInitialColumns names F S weak=cols)
-    (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ) (inv : CriticalEmbedding.E n → X)
+    (r : Fin m → FiniteInstallationFamily.Scale) (μ : Fin m → ℝ) (rp : FiniteInstallationFamily.Scale) (up : ℝ) (inv : CriticalEmbedding.E n → X)
     (point : CriticalEmbedding.E n → CriticalEmbedding.E n) :
     let data := strengthRecipe base χ C
     let st := realize (n := n) data cols F r μ rp up
@@ -267,14 +280,14 @@ theorem realizedRecipeFrame_withColumns {m k n p q : ℕ} {X R : Type*}
   rfl
 
 private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model → Model) (y : Model)
-    (hs : 1 ≤ strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1) (h : Option (Fin D.beforePulse)) :
+    (hs : 1 ≤ strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1) (h : Option (Fin «D».beforePulse)) :
     let F := fullFrame inv point
     let i := completePaidLabel names h
     let j := terminalOptionSlot h
     let x := inv (point y)
     F.phase i = (fun u => solvedScalarFamily layout₀ ds base₀ ε u j) ∘ inv ∧
-      F.gain strength i y = paidSlotGain D σ strength j x ∧
-      F.gain strength i y*F.modelWeight strength i y = pulseDiagonal (Fin.last D.beforePulse) (pulse₁ x).val j := by
+      F.gain strength i y = paidSlotGain «D» σ strength j x ∧
+      F.gain strength i y*F.modelWeight strength i y = pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val j := by
   intro F i j x
   cases h with
   | none =>
@@ -287,14 +300,14 @@ private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model �
     · simpa only [terminalOptionSlot,paidSlotGain,if_pos rfl] using gain
     · change F.gain strength (recipePulseIndex names) y*F.modelWeight strength (recipePulseIndex names) y = _
       rw [gain,form.2.2]
-      change 1 * (1 * ‖pulseVector x‖) = pulseDiagonal (Fin.last D.beforePulse) (pulse₁ x).val (Fin.last D.beforePulse)
+      change 1 * (1 * ‖pulseVector x‖) = pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val (Fin.last «D».beforePulse)
       simp only [one_mul,pulseDiagonal,if_pos rfl]
       <;> rfl
   | some a =>
     have form := recipeTerminalFrame_ordinary names
-      (originalPulseRecipe D raw z m ρ θ ds ε strength weight) fraction strength inv point
+      (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) fraction strength inv point
       (fun y => carried (inv (point y))) pulseVector a y
-    have fresh : a.castSucc ≠ Fin.last D.beforePulse := Fin.castSucc_ne_last a
+    have fresh : a.castSucc ≠ Fin.last «D».beforePulse := Fin.castSucc_ne_last a
     have gain : F.gain strength i y = physicalLeftMultiplier σ target₀ strength a.castSucc x := by
       change (fullFrame inv point).gain strength (names.symm (.inl a)) y = _
       simp [OldFrame.gain,recipeTerminalFrame,recipeKind,physicalLeftMultiplier,x]
@@ -304,7 +317,7 @@ private theorem fullFrame_paid_coefficients (inv : Model → M) (point : Model �
       change F.gain strength (names.symm (.inl a)) y*F.modelWeight strength (names.symm (.inl a)) y = _
       rw [gain,form.2.2]
       change _ * (physicalLeftMultiplier σ target₀ strength a.castSucc x)⁻¹ =
-        pulseDiagonal (Fin.last D.beforePulse) _ a.castSucc
+        pulseDiagonal (Fin.last «D».beforePulse) _ a.castSucc
       rw [mul_inv_cancel₀ nz,pulseDiagonal,if_neg fresh]
 
 private theorem fullFrame_horizontal_coefficients (inv : Model → M) (point : Model → Model) (y : Model) (j : Rest) :
@@ -316,9 +329,9 @@ private theorem fullFrame_horizontal_coefficients (inv : Model → M) (point : M
     (fun y => carried (inv (point y))) pulseVector j y
   exact ⟨by simp [OldFrame.gain,F,i,recipeTerminalFrame,recipeKind],row.2⟩
 
-variable (ord : Fin D.beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
-local notation "debit" => nativeSlowDebit D raw z m ρ sf θ d ds ε δ C code ord pulseRatio terminalRatio
-  data₁.amplitude data₁.pulseAmplitude (fun x =>
+variable (ord : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio : ℝ)
+local notation "debit" => nativeSlowDebit «D» raw z m ρ sf θ d ds ε δ C code ord pulseRatio terminalRatio
+  (data₁).amplitude (data₁).pulseAmplitude (fun x =>
     PulseCompanion.energy (2*Real.pi) (fun t => pulseK data₁ graphCols (start graph₀) (x,t)))
 
 private theorem split_weak_read {k N : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
@@ -342,27 +355,27 @@ theorem completeFrame_reader_of_decomposition (hf : ∀ i, ContMDiff IM 𝓘(ℝ
     (hsolved : ContMDiff IM 𝓘(ℝ,Rows → ℝ) ∞ (solvedScalarFamily layout₀ ds base₀ ε))
     (hs : 1≤strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1)
     (marked : ∀ j, tsupport (d j) ⊆ interior {x | σ j x=1})
-    (c : M) (center : Model) (s : Scale) (y v w : Model)
+    (c : M) (center : Model) (s : FiniteInstallationFamily.Scale) (y v w : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target)
     (acc : Target) (residual : Nrm ((extChartAt IM c).symm (center+(s:ℝ) • y))) :
     let inv := (extChartAt IM c).symm
     let point := fun b : Model => center+(s:ℝ) • b
     let r := point y
     let x := inv r
-    let hx := (extChartAt IM c).map_target hy
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let tangent := (chart_tangent_equiv hx).choose.symm
     let Q := stressProductProbe x (tangent v) (tangent w)
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
-    let Γ := nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark
+    let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε mark
     let solved (i : Rows) (b : M) := solvedScalarFamily layout₀ ds base₀ ε b i
-    let diag (i : Rows) := pulseDiagonal (Fin.last D.beforePulse) (pulse₁ x).val i *
+    let diag (i : Rows) := pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val i *
       originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
     let L := splitAt x
     let F := fullFrame inv point
     let measured := F.model strength point y v w + F.reader strength y acc
     acc + ∑ i,diag i • terminalNamedAxis L i =
       terminalWeakReader L residual + ∑ i,Γ i (tangent v) (tangent w) • terminalNamedAxis L i →
-    (∀ h : Option (Fin D.beforePulse),measured (completePaidLabel names h)=
+    (∀ h : Option (Fin «D».beforePulse),measured (completePaidLabel names h)=
       Γ (terminalOptionSlot h) (tangent v) (tangent w)) ∧
       ∀ j : Rest,measured (names.symm (.inr (.inr j)))=
         inner ℝ (basis x ((EuclideanSpace.basisFun Rest ℝ) j)) residual := by
@@ -371,21 +384,21 @@ theorem completeFrame_reader_of_decomposition (hf : ∀ i, ContMDiff IM 𝓘(ℝ
   let place := terminalWeakReader L
   let axis (i : Rows) := terminalNamedAxis L i
   let g (i : Rows) := Γ i (tangent v) (tangent w)
-  have axes := completeSeed_carried_columns (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ)
+  have axes := completeSeed_carried_columns («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ)
     (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight)
     (u := u) (height := height) (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door)
     (weak := weak) (hw := hw) (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes)
     (rp := rp) (up := up) (gap := gap) (names := names) (S := S) (basis := basis) same horizontal x
-  have fixed (j : Rows) : paidSlotGain D σ strength j x * (g j-diag j) = g j-diag j := by
-    have swap := native_original_products D raw hf z m ρ θ d ds δ C code ε mark (tangent v) (tangent w) j
+  have fixed (j : Rows) : paidSlotGain «D» σ strength j x * (g j-diag j) = g j-diag j := by
+    have swap := native_original_products «D» raw hf z m ρ θ d ds δ C code ε mark (tangent v) (tangent w) j
     change _ * (Γ j (tangent v) (tangent w) - diag j) = Γ j (tangent v) (tangent w) - diag j
     rw [← swap]
-    exact inner_gain_master D raw z seed m ρ θ d ds ε δ C code σ marked strength s x pulse₁ 0 j Q
+    exact inner_gain_master «D» raw z seed m ρ θ d ds ε δ C code σ marked strength s x pulse₁ 0 j Q
   constructor
   · intro h
     let i := completePaidLabel names h
     let j := terminalOptionSlot h
-    have coeff := fullFrame_paid_coefficients (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ)
+    have coeff := fullFrame_paid_coefficients («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ)
       (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height)
       (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak) (hw := hw)
       (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp) (up := up)
@@ -400,18 +413,18 @@ theorem completeFrame_reader_of_decomposition (hf : ∀ i, ContMDiff IM 𝓘(ℝ
       change _ * (fderiv ℝ (F.phase i) r v * fderiv ℝ (F.phase i) r w) = diag j
       rw [deriv,deriv]
       exact (congrArg (_ * ·) (originalSquare_product x (mvfderiv IM (solved j) x) (tangent v) (tangent w))).symm
-    have read : (F.reader strength y acc) i = paidSlotGain D σ strength j x * inner ℝ (axis j) acc := by
+    have read : (F.reader strength y acc) i = paidSlotGain «D» σ strength j x * inner ℝ (axis j) acc := by
       rw [oldFrame_reader_coordinate,coeff.2.1]
-      exact congrArg (fun v : Target => paidSlotGain D σ strength j x * inner ℝ v acc) (axes.1 h)
+      exact congrArg (fun v : Target => paidSlotGain «D» σ strength j x * inner ℝ v acc) (axes.1 h)
     change (F.model strength point y v w) i + (F.reader strength y acc) i = g j
     rw [model,read]
     exact read_packet_slot (fun j => axis j) acc (place residual) diag g
-      (fun j => paidSlotGain D σ strength j x) (terminalNamedAxis_inner L)
+      (fun j => paidSlotGain «D» σ strength j x) (terminalNamedAxis_inner L)
       (fun j => (real_inner_comm _ _).trans (terminalWeak_named L residual j)) decomp fixed j
   · intro j
     let i := names.symm (.inr (.inr j))
     let ξ := basis x ((EuclideanSpace.basisFun Rest ℝ) j)
-    have coeff := fullFrame_horizontal_coefficients (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
+    have coeff := fullFrame_horizontal_coefficients («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ)
       (θ := θ) (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight) (u := u)
       (height := height) (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak)
       (hw := hw) (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp)
@@ -432,26 +445,26 @@ theorem completeFrame_model_reader (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
     (hsolved : ContMDiff IM 𝓘(ℝ,Rows → ℝ) ∞ (solvedScalarFamily layout₀ ds base₀ ε))
     (hs : 1≤strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1)
     (marked : ∀ j, tsupport (d j) ⊆ interior {x | σ j x=1})
-    (a : NormalCoefficientParameters n) (c : M) (center : Model) (s : Scale) (y v w : Model)
+    (a : NormalCoefficientParameters n) (c : M) (center : Model) (s : FiniteInstallationFamily.Scale) (y v w : Model)
     (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
     let inv := (extChartAt IM c).symm
     let point := fun b : Model => center+(s:ℝ) • b
     let r := point y
     let x := inv r
-    let hx := (extChartAt IM c).map_target hy
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let tangent := (chart_tangent_equiv hx).choose.symm
     let Q := stressProductProbe x (tangent v) (tangent w)
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
-    let Γ := nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark
+    let Γ := nativeCoupledGammaRows «D» raw z m ρ θ d ds δ C code ε mark
     let P := fun l => (terminalSpray seed inv (pulse₁ ∘ inv) a l r).toLinearMap
-    let R := originalFourierResidual D raw z sf ds x P mark.2.1
-    let T := paidNativeFourier D raw z seed inv (pulse₁ ∘ inv) a
+    let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+    let T := paidNativeFourier «D» raw z seed inv (pulse₁ ∘ inv) a
     let H := chartTerminalDebit debit inv
     let L := fun b : Model => splitAt (inv b)
     let packet := carriedMainPacket T H L id
     let F := fullFrame inv point
     let measured := F.model strength point y v w + F.reader strength y (packetAcceleration packet center s y v w)
-    (∀ h : Option (Fin D.beforePulse), measured (completePaidLabel names h) =
+    (∀ h : Option (Fin «D».beforePulse), measured (completePaidLabel names h) =
       Γ (terminalOptionSlot h) (tangent v) (tangent w)) ∧
       ∀ j : Rest, measured (names.symm (.inr (.inr j))) =
         inner ℝ (basis x ((EuclideanSpace.basisFun Rest ℝ) j)) (R Q) := by
@@ -461,18 +474,24 @@ theorem completeFrame_model_reader (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
   let axis (i : Rows) (b : Model) := terminalNamedAxis (L b) i
   let acc := packetAcceleration packet center s y v w
   let solved (i : Rows) (b : M) := solvedScalarFamily layout₀ ds base₀ ε b i
-  let diag (i : Rows) := pulseDiagonal (Fin.last D.beforePulse) (pulse₁ x).val i *
+  let diag (i : Rows) := pulseDiagonal (Fin.last «D».beforePulse) (pulse₁ x).val i *
     originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
   let g (i : Rows) := Γ i (tangent v) (tangent w)
   have decomp : acc + ∑ i, diag i • axis i r = place r (R Q) + ∑ i, g i • axis i r := by
-    have read := innerPulse_installedAcceleration_gamma D raw hf z m seed ρ sf θ d ds σ ε δ strength C code
+    have read := innerPulse_installedAcceleration_gamma «D» raw hf z m seed ρ sf θ d ds σ ε δ strength C code
       weight graph₀ graphCols radii slopes rp up ord pulseRatio terminalRatio a c center s y v w hy
       place axis graphValid gap
-    have pEq : data₁.pulseAmplitude x * ‖pulseVector x‖ = (pulse₁ x).val := one_mul _
+    let p := (data₁).pulseAmplitude x * ‖pulseVector x‖
+    let diagonalAt (t : ℝ) (i : Rows) := pulseDiagonal (Fin.last «D».beforePulse) t i *
+      originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
+    change installedAcceleration T H place axis center s y v w + (∑ i, diagonalAt p i • axis i r) =
+      place r (R Q) + ∑ i, g i • axis i r at read
+    have pEq : p = (pulse₁ x).val := one_mul _
+    rw [pEq] at read
     change packetAcceleration (carriedMainPacket T H L id) center s y v w + _ = _
     rw [carriedMainPacket_installedAcceleration]
-    simpa only [diag,pEq] using read
-  exact completeFrame_reader_of_decomposition (D := D) (raw := raw) (z := z) (seed := seed)
+    exact read
+  exact completeFrame_reader_of_decomposition («D» := «D») (raw := raw) (z := z) (seed := seed)
     (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
     (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height) (h₀ := h₀)
     (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak) (hw := hw)
@@ -509,7 +528,7 @@ theorem completePacketOperator_ker {q m r : ℕ} {V W : Type*} [AddCommGroup V] 
     · apply b.symm.injective
       rw [map_zero]
       ext i
-      rw [← EuclideanSpace.basisFun_inner]
+      rw [← EuclideanSpace.basisFun_inner _ _ (b.symm (R v)) i]
       have hz : inner ℝ (b ((EuclideanSpace.basisFun (Fin r) ℝ) i)) (R v)=0 := by
         simpa [completePacketOperator] using congrFun h (names.symm (.inr (.inr i)))
       calc
@@ -530,17 +549,17 @@ theorem completeFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) �
     (hs : 1≤strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1)
     (marked : ∀ j, tsupport (d j) ⊆ interior {x | σ j x=1})
     (a : NormalCoefficientParameters n) (b : Basis (Fin n) ℝ Model) (c : M) (center : Model)
-    (s : Scale) (y : Model) (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
+    (s : FiniteInstallationFamily.Scale) (y : Model) (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target) :
     let inv := (extChartAt IM c).symm
     let point := fun v : Model => center+(s:ℝ) • v
     let r := point y
     let x := inv r
-    let hx := (extChartAt IM c).map_target hy
+    let hx : x ∈ (extChartAt IM c).source := (extChartAt IM c).map_target hy
     let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
-    let G := nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε mark
+    let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
     let P := fun l => (terminalSpray seed inv (pulse₁ ∘ inv) a l r).toLinearMap
-    let R := originalFourierResidual D raw z sf ds x P mark.2.1
-    let T := paidNativeFourier D raw z seed inv (pulse₁ ∘ inv) a
+    let R := originalFourierResidual «D» raw z sf ds x P mark.2.1
+    let T := paidNativeFourier «D» raw z seed inv (pulse₁ ∘ inv) a
     let H := chartTerminalDebit debit inv
     let L := fun v : Model => splitAt (inv v)
     let packet := carriedMainPacket T H L id
@@ -553,7 +572,7 @@ theorem completeFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) �
     exact ⟨h,by rw [h,completePacketOperator_ker]⟩
   apply installedFrameContraction_eq
   intro j k i
-  have entry := completeFrame_model_reader (D := D) (raw := raw) (z := z) (seed := seed) (m := m)
+  have entry := completeFrame_model_reader («D» := «D») (raw := raw) (z := z) (seed := seed) (m := m)
     (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
     (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height) (h₀ := h₀)
     (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak) (hw := hw) (hw₁ := hw₁)
@@ -561,14 +580,14 @@ theorem completeFrame_original_stress (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) �
     (names := names) (S := S) (basis := basis) (same := same) (horizontal := horizontal)
     (ord := ord) (pulseRatio := pulseRatio) (terminalRatio := terminalRatio)
     hf hsolved hs rangeσ marked a c center s y (b j) (b k) hy
-  have paid (i : Rows) := native_original_products D raw hf z m ρ θ d ds δ C code ε mark
+  have paid (i : Rows) := native_original_products «D» raw hf z m ρ θ d ds δ C code ε mark
     (materialChartBasis b hx j) (materialChartBasis b hx k) i
   obtain ⟨h,rfl⟩ := names.symm.surjective i
   rcases h with h | (⟨⟩ | h)
   · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
       LinearMap.proj_apply] using (entry.1 (some h)).trans (paid h.castSucc).symm
   · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
-      LinearMap.proj_apply] using (entry.1 none).trans (paid (Fin.last D.beforePulse)).symm
+      LinearMap.proj_apply] using (entry.1 none).trans (paid (Fin.last «D».beforePulse)).symm
   · simpa only [completePacketOperator,LinearMap.pi_apply,names.apply_symm_apply,LinearMap.comp_apply,
       ContinuousLinearMap.coe_coe,innerSL_apply_apply] using entry.2 h
 
@@ -576,7 +595,7 @@ end Complete
 
 section Election
 
-local notation "Site" => RetainedSite n (D.beforePulse+1)
+local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
 
 /-- Keep both levels of the same cutoff system and a positive interval
@@ -584,37 +603,37 @@ of couplings. The smooth measuring inverse, original pencil geometry
 and physical invoice hold at the same positive coupling for every
 deformation of the already chosen coefficient ball. -/
 theorem completePacket_elected_materials
-    (f₀ : D.Inputs → M → ℝ) (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
+    (f₀ : «D».Inputs → M → ℝ) (t : Fin (Module.finrank ℝ (Incidence.FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
     (b : Basis (Fin n) ℝ Model) (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
     (sw : Fin 2 → M → ℝ) (K O : Site → Set M)
     (w : AllCoordinates n pos (RemainingRegister n) (MasterRegister n)) (floor rad : ℝ)
-    (sites : InstalledRewrittenSites (I := IM) pos D.name (affineGlobalField D.atlas f₀ (D.jetCoordinates t))
+    (sites : InstalledRewrittenSites (I := IM) pos «D».name (affineGlobalField «D».atlas f₀ («D».jetCoordinates t))
       w ρ sf θ sw K O d ds floor)
-    (cand : NativeFourierCandidate D 35 f₀ t b g ρ sf θ sw d ds (materialPulseLower 4) (materialPulseUpper 4) C code z m)
-    (window : ElectedPaymentWindow D seed rad (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) z m
+    (cand : NativeFourierCandidate «D» 35 f₀ t b g ρ sf θ sw d ds (materialPulseLower 4) (materialPulseUpper 4) C code z m)
+    (window : ElectedPaymentWindow «D» seed rad (affineGlobalField «D».atlas f₀ («D».jetCoordinates t)) z m
       ρ sf θ d ds b g (materialPulseLower 4) (materialPulseUpper 4) δ C code) :
-    let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
-    let base := fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x
+    let raw := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
+    let base := fun (x : M) (i : Fin («D».beforePulse+1)) => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x
     ∃ σ : Site → M → ℝ, (∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ j) ∧ range (σ j)⊆Icc 0 1) ∧
       (∀ j, tsupport (d j)⊆interior {x | σ j x=1} ∧ tsupport (σ j)⊆interior {x | ds j x=1}) ∧
       (∀ l : Finset Site, (⋂ i∈l, tsupport (σ i))=∅ ↔ (⋂ i∈l, tsupport (d i))=∅) ∧
       ∃ ψ : (j : Group) → SmoothPartitionOfUnity (Fin 2) IM M
-          (typeSites (fun s => tsupport (ds s)) upperSiteLabel (fundedReceiver D.name) j.1),
+          (typeSites (fun s => tsupport (ds s)) upperSiteLabel (fundedReceiver «D».name) j.1),
       ∃ e κ : ℝ, 0<e ∧ 0<κ ∧ ∀ ε∈Ioc 0 e,
-        let Φ := solvedScalarFamily (nativeMeasuring D) ds base ε
-        ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Φ ∧
-        (∀ x, couplingOperator ((nativeMeasuring D).operator ds) (ε,x) (Φ x) = base x) ∧
-        NativeMainlineGeometry D raw z m ρ sf θ d ds b g
+        let Φ := solvedScalarFamily (nativeMeasuring «D») ds base ε
+        ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Φ ∧
+        (∀ x, couplingOperator ((nativeMeasuring «D»).operator ds) (ε,x) (Φ x) = base x) ∧
+        NativeMainlineGeometry «D» raw z m ρ sf θ d ds b g
           (materialPulseLower 4) (materialPulseUpper 4) δ C code ε κ ∧
-        PaidAngularFrames D seed rad raw z m ρ sf θ d ds b (materialPulseLower 4) (materialPulseUpper 4) δ C code ε ∧
+        PaidAngularFrames «D» seed rad raw z m ρ sf θ d ds b (materialPulseLower 4) (materialPulseUpper 4) δ C code ε ∧
         ∀ a∈Metric.closedBall (0 : NormalCoefficientParameters n) rad,
-          InnerTerminalFields D z m raw ρ sf θ d ds σ (materialPulseLower 4) (materialPulseUpper 4)
+          InnerTerminalFields «D» z m raw ρ sf θ d ds σ (materialPulseLower 4) (materialPulseUpper 4)
             ε δ C code seed a ∧
-          InnerPhysicalPayment D z m raw ρ sf θ d ds σ (materialPulseLower 4) (materialPulseUpper 4)
+          InnerPhysicalPayment «D» z m raw ρ sf θ d ds σ (materialPulseLower 4) (materialPulseUpper 4)
             ε δ C code (fun j c x => ψ j c x) seed a := by
   intro raw base
   obtain ⟨σ,reg,nested,inc,ψ,e,κ,he,hκ,paid⟩ :=
-    elected_inner_physical_payment D z m f₀ t b g ρ sf θ sw K O d ds w floor
+    elected_inner_physical_payment «D» z m f₀ t b g ρ sf θ sw K O d ds w floor
       (materialPulseLower 4) (materialPulseUpper 4) δ C code seed rad sites cand window
   obtain ⟨_,_,_,_,r,_,hr,_,_,_,_,_,solve,_⟩ := window
   refine ⟨σ,reg,nested,inc,ψ,min e r,κ,lt_min he hr,hκ,?_⟩
